@@ -9,6 +9,7 @@ band supplies both at delta to the power minus three halves. A separate
 loss pays changes of slow observation width and local multiplicities. -/
 
 noncomputable section
+set_option quotPrecheck false
 open Set Function Manifold IsManifold GlobalEmbedding.Paper GlobalEmbedding.Offline
 open scoped BigOperators ContDiff Topology NNReal
 namespace CriticalEmbedding.Convergence
@@ -233,8 +234,8 @@ theorem normalized_fourth_seed_fee
   exact normalize_fourth_jet (e := e) fee hh ho hz jet paid
 
 section PrimaryFourth
-variable {ι : Type*} [Fintype ι] (L : MixedPhysicalSite κ ι n M)
-  (A B C : MixedPhysicalWeight κ n M) (o : ι)
+variable {«ι» : Type*} [Fintype «ι»] (L : MixedPhysicalSite κ «ι» n M)
+  (A B C : MixedPhysicalWeight κ n M) (o : «ι»)
 local notation "primaryLift" => A.carriers (L.phase o) (L.wavelength o)
 local notation "secondLift" => B.carriers (L.phase o) (L.wavelength o)
 local notation "thirdLift" => C.carriers (L.phase o) (L.wavelength o)
@@ -457,10 +458,10 @@ private theorem returned_native_fee_seed_bound (N depth : ℕ) (phase Ct Cn det 
 
 section Returned
 open CriticalEmbedding.Phase1 Filter
-variable {ι J S V : Type*} {q : ℕ} [Fintype J] [DecidableEq J] [Fintype ι] [T2Space M]
+variable {«ι» J S V : Type*} {q : ℕ} [Fintype J] [DecidableEq J] [Fintype «ι»] [T2Space M]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
-local notation "Word" => MixedIntegerWord κ ι S V n q
+local notation "Word" => MixedIntegerWord κ «ι» S V n q
 local notation "Y" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,X)
 
@@ -471,46 +472,46 @@ theorem exists_rawWord_native_velocity_price_of_germ
     (j : S ≃ₗ[ℝ] SymmetricSquare X) (basisX : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ V)
     (R : MixedInverseRates) (m L : ℕ) (det : ℝ≥0) :
     ∃ gain : ℝ, ∃ slot : ForcingSeedRate, 1 ≤ gain ∧ slot.loss = (m+2:ℕ) ∧
-      ∀ (D : Word) (e : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M)
+      ∀ («D» : Word) (e : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M)
       (G : M → Y), ContMDiff IM 𝓘(ℝ,Y) ∞ G → ∀ (μ h δ : ℝ), |μ| ≤ 1 →
       ∀ (hh : 0 < h), 0 < δ →
-      let w := h^D.exponent
-      δ ≤ w → w ≤ 1 → δ^(1/2:ℝ) ≤ (det:ℝ)*D.determinant →
-      gain*(w/(Real.sqrt w*D.determinant)) ≤ 1 →
-      ∀ raw : R.words j basisX basis D e G μ h (m+3+L),
+      let w := h^«D».exponent
+      δ ≤ w → w ≤ 1 → δ^(1/2:ℝ) ≤ (det:ℝ)*«D».determinant →
+      gain*(w/(Real.sqrt w*«D».determinant)) ≤ 1 →
+      ∀ raw : R.words j basisX basis «D» e G μ h (m+3+L),
       let ell : {s : ℝ // 0 < s} := ⟨Real.sqrt w,Real.sqrt_pos.2 (Real.rpow_pos_of_pos hh _)⟩
-      let geo := D.geometry j e G μ h
-      let A := fun d : Fin (L+1) ↦ (geo.envelopes D.forcing d.val).1
-      let B := fun d : Fin (L+1) ↦ (geo.envelopes D.forcing d.val).2
-      ∃ fee : ℝ, 0 ≤ fee ∧ fee ≤ (slot.coefficient:ℝ)*δ^(-3/2:ℝ)*D.seed ∧
+      let geo := «D».geometry j e G μ h
+      let A := fun d : Fin (L+1) ↦ (geo.envelopes «D».forcing d.val).1
+      let B := fun d : Fin (L+1) ↦ (geo.envelopes «D».forcing d.val).2
+      ∃ fee : ℝ, 0 ≤ fee ∧ fee ≤ (slot.coefficient:ℝ)*δ^(-3/2:ℝ)*«D».seed ∧
         ∀ (W : QuarticWeight n M) (tab : WeightCarrierTable W) (i : Fin W.count),
-        tab.phase i = materialIntegerPhase D.label D.phase D.wavelength →
-        (∀ y ∈ D.domain, ∀ c : Fin (criticalDim n),
+        tab.phase i = materialIntegerPhase «D».label «D».phase «D».wavelength →
+        (∀ y ∈ «D».domain, ∀ c : Fin (criticalDim n),
           (fun z ↦ (W.realField i (e.symm z) c:ℂ)+Complex.I*(W.imagField i (e.symm z) c:ℂ))
             =ᶠ[𝓝 y] fun z ↦ tab.phase i z*integerComplexEnvelope (∑ d,A d) (∑ d,B d) c z) →
-        ForcingJet (m+2) ell D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).1) fee ∧
-        ForcingJet (m+2) ell D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).2) fee := by
+        ForcingJet (m+2) ell «D».domain «D».samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).1) fee ∧
+        ForcingJet (m+2) ell «D».domain «D».samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).2) fee := by
   obtain ⟨gain,Ct,Cn,hgain,hCt,hCn,select⟩ := exists_mixedWord_feedback_forcing_envelopes
-    (κ := κ) (M := M) (ι := ι) (q := q) j basisX basis m L R.phase R.phaseJet R.shapeJet R.kernel
+    (κ := κ) (M := M) («ι» := «ι») (q := q) j basisX basis m L R.phase R.phaseJet R.shapeJet R.kernel
     R.rightInverse R.frame R.strength R.immersion R.position R.phase.2 R.phaseJet.2 R.shapeJet.2
     R.kernel.2 R.rightInverse.2 R.frame.2 R.strength.2 R.immersion.2 R.position.2
   let P := max R.phase R.phaseJet
   let t : ℝ≥0 := ⟨Ct,hCt⟩
   let c : ℝ≥0 := ⟨Cn,hCn⟩
   refine ⟨gain,mixedVelocitySeedRate (m+2) L P t c det,hgain,rfl,?_⟩
-  intro D e he G smooth μ h δ hμ hh hδ w dw w1 floor small raw ell geo A B
-  have hΔ : 0 < D.determinant := by
+  intro «D» e he G smooth μ h δ hμ hh hδ w dw w1 floor small raw ell geo A B
+  have hΔ : 0 < «D».determinant := by
     by_contra! bad
     exact (not_lt_of_ge (mul_nonpos_of_nonneg_of_nonpos det.2 bad))
       ((Real.rpow_pos_of_pos hδ (1/2:ℝ)).trans_le floor)
-  let ratio := gain*(w/((ell:ℝ)*D.determinant))
-  let ep := (|μ| *w*Ct+Cn)/D.determinant
-  let p (d : Fin (L+1)) := ratio^d.val*D.seed*ep
+  let ratio := gain*(w/((ell:ℝ)*«D».determinant))
+  let ep := (|μ| *w*Ct+Cn)/«D».determinant
+  let p (d : Fin (L+1)) := ratio^d.val*«D».seed*ep
   let amp (d : Fin (L+1)) := w⁻¹*p d
   let der (d : Fin (L+1)) := (ell:ℝ)⁻¹*p d
   let N := m+2
   have hw := hδ.trans_le dw
-  have phase (l : κ) (hl : l ∈ D.label.support) : ForcingJet N ell D.domain D.samples (fderiv ℝ (D.phase l)) P := by
+  have phase (l : κ) (hl : l ∈ «D».label.support) : ForcingJet N ell «D».domain «D».samples (fderiv ℝ («D».phase l)) P := by
     apply ForcingJet.derivative raw.openDomain (raw.phaseSmooth l hl) P.2
     intro k hk z hz
     cases k with
@@ -520,21 +521,21 @@ theorem exists_rawWord_native_velocity_price_of_germ
     | succ k =>
       have result := raw.phaseJet (k+1) (by omega) (by dsimp [N] at hk; omega) z hz l hl
       exact result.trans ((mul_le_of_le_one_right R.phaseJet.2 raw.determinant_le_one).trans (le_max_right _ _))
-  have env := select D e he G smooth μ h hh hΔ w1 raw
-  let phaseSum := ∑ l ∈ D.label.support, |(D.label l:ℝ)*(w/D.wavelength l)| *(P:ℝ)
+  have env := select «D» e he G smooth μ h hh hΔ w1 raw
+  let phaseSum := ∑ l ∈ «D».label.support, |(«D».label l:ℝ)*(w/«D».wavelength l)| *(P:ℝ)
   let fee := (∑ d,der d)+(2:ℝ)^N*phaseSum*(∑ d,amp d)
   have zero : 0 ≤ phaseSum := Finset.sum_nonneg fun l _ ↦ mul_nonneg (abs_nonneg _) P.2
-  have pBound := forcingSeed_phase_sum D.label D.wavelength hw P.2 raw.fastest raw.mass
+  have pBound := forcingSeed_phase_sum «D».label «D».wavelength hw P.2 raw.fastest raw.mass
   have gain0 : 0 ≤ ratio := mul_nonneg (zero_le_one.trans hgain) (div_nonneg hw.le (mul_nonneg ell.property.le hΔ.le))
-  have summed : ForcingEnvelopePrices N ell D.domain D.samples w (∑ d,A d) (∑ d,B d)
+  have summed : ForcingEnvelopePrices N ell «D».domain «D».samples w (∑ d,A d) (∑ d,B d)
       (∑ d,amp d) (∑ d,der d) :=
     ForcingEnvelopePrices.sum raw.openDomain raw.sample w Finset.univ A B amp der (fun d _ ↦ env d)
   have amp0 : 0 ≤ ∑ d, amp d := summed.amplitudeReal.budget.2.1
   refine ⟨fee,add_nonneg summed.derivative_nonneg (mul_nonneg (mul_nonneg (by positivity) zero) amp0),
     returned_native_fee_seed_bound N L P t c det hδ dw w1 hΔ floor hμ zero pBound gain0 small raw.seed_pos.le,?_⟩
   intro W tab i same placed
-  exact fullIntegerVelocityOperators_of_envelope_germ tab e he i D.label D.phase D.wavelength w hw same
-    raw.fastest N ell D.domain D.samples raw.openDomain raw.sample raw.inChart (∑ d,A d) (∑ d,B d)
+  exact fullIntegerVelocityOperators_of_envelope_germ tab e he i «D».label «D».phase «D».wavelength w hw same
+    raw.fastest N ell «D».domain «D».samples raw.openDomain raw.sample raw.inChart (∑ d,A d) (∑ d,B d)
     (fun _ ↦ (P:ℝ)) _ _ summed raw.phaseSmooth phase placed
 
 /-- The raw velocity quote also applies when the installed imaginary field
@@ -543,31 +544,31 @@ theorem exists_rawWord_native_velocity_price
     (j : S ≃ₗ[ℝ] SymmetricSquare X) (basisX : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ V)
     (R : MixedInverseRates) (m L : ℕ) (det : ℝ≥0) :
     ∃ gain : ℝ, ∃ slot : ForcingSeedRate, 1 ≤ gain ∧ slot.loss = (m+2:ℕ) ∧
-      ∀ (D : Word) (e : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M)
+      ∀ («D» : Word) (e : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M)
       (G : M → Y), ContMDiff IM 𝓘(ℝ,Y) ∞ G → ∀ (μ h δ : ℝ), |μ| ≤ 1 →
       ∀ (hh : 0 < h), 0 < δ →
-      let w := h^D.exponent
-      δ ≤ w → w ≤ 1 → δ^(1/2:ℝ) ≤ (det:ℝ)*D.determinant →
-      gain*(w/(Real.sqrt w*D.determinant)) ≤ 1 →
-      ∀ raw : R.words j basisX basis D e G μ h (m+3+L),
+      let w := h^«D».exponent
+      δ ≤ w → w ≤ 1 → δ^(1/2:ℝ) ≤ (det:ℝ)*«D».determinant →
+      gain*(w/(Real.sqrt w*«D».determinant)) ≤ 1 →
+      ∀ raw : R.words j basisX basis «D» e G μ h (m+3+L),
       let ell : {s : ℝ // 0 < s} := ⟨Real.sqrt w,Real.sqrt_pos.2 (Real.rpow_pos_of_pos hh _)⟩
-      let geo := D.geometry j e G μ h
-      let A := fun d : Fin (L+1) ↦ (geo.envelopes D.forcing d.val).1
-      let B := fun d : Fin (L+1) ↦ (geo.envelopes D.forcing d.val).2
-      ∃ fee : ℝ, 0 ≤ fee ∧ fee ≤ (slot.coefficient:ℝ)*δ^(-3/2:ℝ)*D.seed ∧
+      let geo := «D».geometry j e G μ h
+      let A := fun d : Fin (L+1) ↦ (geo.envelopes «D».forcing d.val).1
+      let B := fun d : Fin (L+1) ↦ (geo.envelopes «D».forcing d.val).2
+      ∃ fee : ℝ, 0 ≤ fee ∧ fee ≤ (slot.coefficient:ℝ)*δ^(-3/2:ℝ)*«D».seed ∧
         ∀ (W : QuarticWeight n M) (tab : WeightCarrierTable W) (i : Fin W.count),
         ContMDiff IM 𝓘(ℝ,Y) ∞ (W.imagField i) →
-        tab.phase i = materialIntegerPhase D.label D.phase D.wavelength →
-        (∀ y ∈ D.domain, ∀ c : Fin (criticalDim n),
+        tab.phase i = materialIntegerPhase «D».label «D».phase «D».wavelength →
+        (∀ y ∈ «D».domain, ∀ c : Fin (criticalDim n),
           (fun z ↦ (W.realField i (e.symm z) c:ℂ)+Complex.I*(W.imagField i (e.symm z) c:ℂ))
             =ᶠ[𝓝 y] fun z ↦ tab.phase i z*integerComplexEnvelope (∑ d,A d) (∑ d,B d) c z) →
-        ForcingJet (m+2) ell D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).1) fee ∧
-        ForcingJet (m+2) ell D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).2) fee := by
+        ForcingJet (m+2) ell «D».domain «D».samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).1) fee ∧
+        ForcingJet (m+2) ell «D».domain «D».samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).2) fee := by
   obtain ⟨gain,slot,hgain,loss,buy⟩ := exists_rawWord_native_velocity_price_of_germ
-    (κ := κ) (M := M) (ι := ι) (q := q) j basisX basis R m L det
+    (κ := κ) (M := M) («ι» := «ι») (q := q) j basisX basis R m L det
   refine ⟨gain,slot,hgain,loss,?_⟩
-  intro D e he G smooth μ h δ hμ hh hδ w dw w1 floor small raw ell geo A B
-  obtain ⟨fee,hfee,bound,read⟩ := buy D e he G smooth μ h δ hμ hh hδ dw w1 floor small raw
+  intro «D» e he G smooth μ h δ hμ hh hδ w dw w1 floor small raw ell geo A B
+  obtain ⟨fee,hfee,bound,read⟩ := buy «D» e he G smooth μ h δ hμ hh hδ dw w1 floor small raw
   exact ⟨fee,hfee,bound,fun W tab i _ same placed ↦ read W tab i same placed⟩
 
 /-- One native fee serves every placement of the purchased word. For each
@@ -577,38 +578,38 @@ theorem exists_purchasedWord_velocity_prices_by_order
     (j : S ≃ₗ[ℝ] SymmetricSquare X) (basisX : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ V)
     (R : MixedInverseRates) (m L : ℕ) (det : ℝ≥0) :
     ∃ gain : ℝ, ∃ coefficient : ℝ≥0, 1 ≤ gain ∧
-      ∀ (D : Word) (e : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M)
+      ∀ («D» : Word) (e : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M)
       (G : M → Y), ContMDiff IM 𝓘(ℝ,Y) ∞ G → ∀ (μ h δ : ℝ), |μ| ≤ 1 →
       ∀ (hh : 0 < h), 0 < δ →
-      let w := h^D.exponent
-      δ ≤ w → w ≤ 1 → δ^(1/2:ℝ) ≤ (det:ℝ)*D.determinant →
-      gain*(w/(Real.sqrt w*D.determinant)) ≤ 1 →
-      ∀ raw : R.words j basisX basis D e G μ h (m+3+L),
+      let w := h^«D».exponent
+      δ ≤ w → w ≤ 1 → δ^(1/2:ℝ) ≤ (det:ℝ)*«D».determinant →
+      gain*(w/(Real.sqrt w*«D».determinant)) ≤ 1 →
+      ∀ raw : R.words j basisX basis «D» e G μ h (m+3+L),
       let ell : {s : ℝ // 0 < s} := ⟨Real.sqrt w,Real.sqrt_pos.2 (Real.rpow_pos_of_pos hh _)⟩
-      ∃ nativeFee : ℝ, 0 ≤ nativeFee ∧ nativeFee ≤ (coefficient:ℝ)*δ^(-3/2:ℝ)*D.seed ∧
-        ∀ C K (paid : D.sourcePlaced j e G m L μ h C K),
-        let piece := D.purchasedPiece j e G m L μ h C K raw.openDomain raw.inChart paid
+      ∃ nativeFee : ℝ, 0 ≤ nativeFee ∧ nativeFee ≤ (coefficient:ℝ)*δ^(-3/2:ℝ)*«D».seed ∧
+        ∀ C K (paid : «D».sourcePlaced j e G m L μ h C K),
+        let piece := «D».purchasedPiece j e G m L μ h C K raw.openDomain raw.inChart paid
         ∀ (W : QuarticWeight n M) (tab : WeightCarrierTable W) (i : Fin W.count),
         W.realField i = piece.paid.mode.realField → W.imagField i = piece.paid.mode.imagField →
-        tab.phase i = materialIntegerPhase D.label D.phase D.wavelength →
+        tab.phase i = materialIntegerPhase «D».label «D».phase «D».wavelength →
         let re := fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).1
         let im := fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).2
-        ForcingJet (m+2) ell D.domain D.samples re nativeFee ∧
-        ForcingJet (m+2) ell D.domain D.samples im nativeFee ∧
+        ForcingJet (m+2) ell «D».domain «D».samples re nativeFee ∧
+        ForcingJet (m+2) ell «D».domain «D».samples im nativeFee ∧
         ∀ N ≤ m+2, ∀ a β η y : ℝ, h ≤ 1 → 0 ≤ β → 0 ≤ η →
-          (D.exponent = a ∨ D.exponent = a+2*β) → (y = a ∨ y = a+2*β) →
+          («D».exponent = a ∨ «D».exponent = a+2*β) → (y = a ∨ y = a+2*β) →
           let v : {s : ℝ // 0 < s} := ⟨Real.sqrt (h^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos hh _)⟩
           let fee := (max 1 ((v:ℝ)/(ell:ℝ)))^N*nativeFee
           let slot : ForcingSeedRate := ⟨coefficient,N⟩
-          ForcingJet N v D.domain D.samples re fee ∧ ForcingJet N v D.domain D.samples im fee ∧
-          fee ≤ D.seed*slot.value h δ (β+η) 1 ∧
-          ∀ (old : ForcingSeedRate) (degree : ℕ), old.Pays h δ (β+η) degree D.seed →
+          ForcingJet N v «D».domain «D».samples re fee ∧ ForcingJet N v «D».domain «D».samples im fee ∧
+          fee ≤ «D».seed*slot.value h δ (β+η) 1 ∧
+          ∀ (old : ForcingSeedRate) (degree : ℕ), old.Pays h δ (β+η) degree «D».seed →
             (old.times slot).Pays h δ (β+η) (degree+1) fee := by
   obtain ⟨gain,original,hgain,_,buy⟩ := exists_rawWord_native_velocity_price_of_germ
-    (κ := κ) (M := M) (ι := ι) (q := q) j basisX basis R m L det
+    (κ := κ) (M := M) («ι» := «ι») (q := q) j basisX basis R m L det
   refine ⟨gain,original.coefficient,hgain,?_⟩
-  intro D e he G smooth μ h δ hμ hh hδ w dw w1 floor small raw ell
-  obtain ⟨nativeFee,fee0,bound,read⟩ := buy D e he G smooth μ h δ hμ hh hδ dw w1 floor small raw
+  intro «D» e he G smooth μ h δ hμ hh hδ w dw w1 floor small raw ell
+  obtain ⟨nativeFee,fee0,bound,read⟩ := buy «D» e he G smooth μ h δ hμ hh hδ dw w1 floor small raw
   refine ⟨nativeFee,fee0,bound,?_⟩
   intro C K paid piece W tab i hr hi same re im
   have jets := read W tab i same (by
@@ -617,12 +618,12 @@ theorem exists_purchasedWord_velocity_prices_by_order
     exact piece.position_germ z hz c)
   refine ⟨jets.1,jets.2,?_⟩
   intro N grade a β η y h1 hβ hη oldWidth nextWidth v fee slot
-  have proportional : fee ≤ D.seed*slot.value h δ (β+η) 1 := by
+  have proportional : fee ≤ «D».seed*slot.value h δ (β+η) 1 := by
     have width := forcingSeed_width_ratio hh h1 hβ hη oldWidth nextWidth N
     apply (mul_le_mul width bound fee0 (Real.rpow_nonneg hh.le _)).trans_eq
     simp only [slot,ForcingSeedRate.value,NNReal.coe_natCast,Nat.cast_one,mul_one]
     ring
-  have jr : ForcingJet N v D.domain D.samples re fee := jets.1.change_width grade Subset.rfl Subset.rfl
+  have jr : ForcingJet N v «D».domain «D».samples re fee := jets.1.change_width grade Subset.rfl Subset.rfl
   exact ⟨jr,jets.2.change_width grade Subset.rfl Subset.rfl,proportional,
     fun _ _ seed ↦ seed.mul_slot hh hδ jr.budget.2.1 proportional⟩
 
@@ -633,27 +634,27 @@ theorem exists_purchasedWord_native_velocity_proportional
     (j : S ≃ₗ[ℝ] SymmetricSquare X) (basisX : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ V)
     (R : MixedInverseRates) (m L : ℕ) (det : ℝ≥0) :
     ∃ gain : ℝ, ∃ slot : ForcingSeedRate, 1 ≤ gain ∧ slot.loss = (m+2:ℕ) ∧
-      ∀ (D : Word) (e : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M)
+      ∀ («D» : Word) (e : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M)
       (G : M → Y), ContMDiff IM 𝓘(ℝ,Y) ∞ G → ∀ (μ h δ : ℝ), |μ| ≤ 1 →
       ∀ (hh : 0 < h), 0 < δ →
-      let w := h^D.exponent
-      δ ≤ w → w ≤ 1 → δ^(1/2:ℝ) ≤ (det:ℝ)*D.determinant →
-      gain*(w/(Real.sqrt w*D.determinant)) ≤ 1 →
-      ∀ raw : R.words j basisX basis D e G μ h (m+3+L),
-      ∀ C K (paid : D.sourcePlaced j e G m L μ h C K),
-      let piece := D.purchasedPiece j e G m L μ h C K raw.openDomain raw.inChart paid
+      let w := h^«D».exponent
+      δ ≤ w → w ≤ 1 → δ^(1/2:ℝ) ≤ (det:ℝ)*«D».determinant →
+      gain*(w/(Real.sqrt w*«D».determinant)) ≤ 1 →
+      ∀ raw : R.words j basisX basis «D» e G μ h (m+3+L),
+      ∀ C K (paid : «D».sourcePlaced j e G m L μ h C K),
+      let piece := «D».purchasedPiece j e G m L μ h C K raw.openDomain raw.inChart paid
       ∀ (W : QuarticWeight n M) (tab : WeightCarrierTable W) (i : Fin W.count),
       W.realField i = piece.paid.mode.realField → W.imagField i = piece.paid.mode.imagField →
-      tab.phase i = materialIntegerPhase D.label D.phase D.wavelength →
+      tab.phase i = materialIntegerPhase «D».label «D».phase «D».wavelength →
       ∃ fee : ℝ, let v : {s : ℝ // 0 < s} := ⟨Real.sqrt w,Real.sqrt_pos.2 (Real.rpow_pos_of_pos hh _)⟩
-      ForcingJet (m+2) v D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).1) fee ∧
-      ForcingJet (m+2) v D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).2) fee ∧
-      fee ≤ (slot.coefficient:ℝ)*δ^(-3/2:ℝ)*D.seed := by
+      ForcingJet (m+2) v «D».domain «D».samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).1) fee ∧
+      ForcingJet (m+2) v «D».domain «D».samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).2) fee ∧
+      fee ≤ (slot.coefficient:ℝ)*δ^(-3/2:ℝ)*«D».seed := by
   obtain ⟨gain,coefficient,hgain,buy⟩ := exists_purchasedWord_velocity_prices_by_order
-    (κ := κ) (M := M) (ι := ι) (q := q) j basisX basis R m L det
+    (κ := κ) (M := M) («ι» := «ι») (q := q) j basisX basis R m L det
   refine ⟨gain,⟨coefficient,(m+2:ℕ)⟩,hgain,rfl,?_⟩
-  intro D e he G smooth μ h δ hμ hh hδ w dw w1 floor small raw C K paid piece W tab i hr hi same
-  obtain ⟨fee,_,bound,read⟩ := buy D e he G smooth μ h δ hμ hh hδ dw w1 floor small raw
+  intro «D» e he G smooth μ h δ hμ hh hδ w dw w1 floor small raw C K paid piece W tab i hr hi same
+  obtain ⟨fee,_,bound,read⟩ := buy «D» e he G smooth μ h δ hμ hh hδ dw w1 floor small raw
   have jets := read C K paid W tab i hr hi same
   exact ⟨fee,jets.1,jets.2.1,bound⟩
 
@@ -664,29 +665,29 @@ theorem exists_purchasedWord_velocity_proportional
     (j : S ≃ₗ[ℝ] SymmetricSquare X) (basisX : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ V)
     (R : MixedInverseRates) (m L : ℕ) (det : ℝ≥0) :
     ∃ gain : ℝ, ∃ slot : ForcingSeedRate, 1 ≤ gain ∧ slot.loss = (m+2:ℕ) ∧
-      ∀ (D : Word) (e : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M)
+      ∀ («D» : Word) (e : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M)
       (G : M → Y), ContMDiff IM 𝓘(ℝ,Y) ∞ G → ∀ (μ h δ a β η y : ℝ), |μ| ≤ 1 →
       ∀ (hh : 0 < h), h ≤ 1 → 0 < δ → 0 ≤ β → 0 ≤ η →
-      (D.exponent = a ∨ D.exponent = a+2*β) → (y = a ∨ y = a+2*β) →
-      let w := h^D.exponent
-      δ ≤ w → w ≤ 1 → 0 < D.determinant → δ^(1/2:ℝ) ≤ (det:ℝ)*D.determinant →
-      gain*(w/(Real.sqrt w*D.determinant)) ≤ 1 →
-      ∀ raw : R.words j basisX basis D e G μ h (m+3+L),
-      ∀ C K (paid : D.sourcePlaced j e G m L μ h C K),
-      let piece := D.purchasedPiece j e G m L μ h C K raw.openDomain raw.inChart paid
+      («D».exponent = a ∨ «D».exponent = a+2*β) → (y = a ∨ y = a+2*β) →
+      let w := h^«D».exponent
+      δ ≤ w → w ≤ 1 → 0 < «D».determinant → δ^(1/2:ℝ) ≤ (det:ℝ)*«D».determinant →
+      gain*(w/(Real.sqrt w*«D».determinant)) ≤ 1 →
+      ∀ raw : R.words j basisX basis «D» e G μ h (m+3+L),
+      ∀ C K (paid : «D».sourcePlaced j e G m L μ h C K),
+      let piece := «D».purchasedPiece j e G m L μ h C K raw.openDomain raw.inChart paid
       ∀ (W : QuarticWeight n M) (tab : WeightCarrierTable W) (i : Fin W.count),
       W.realField i = piece.paid.mode.realField → W.imagField i = piece.paid.mode.imagField →
-      tab.phase i = materialIntegerPhase D.label D.phase D.wavelength →
+      tab.phase i = materialIntegerPhase «D».label «D».phase «D».wavelength →
       ∃ fee : ℝ, let v : {s : ℝ // 0 < s} := ⟨Real.sqrt (h^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos hh _)⟩
-      ForcingJet (m+2) v D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).1) fee ∧
-      ForcingJet (m+2) v D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).2) fee ∧
-      fee ≤ D.seed*slot.value h δ (β+η) 1 := by
+      ForcingJet (m+2) v «D».domain «D».samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).1) fee ∧
+      ForcingJet (m+2) v «D».domain «D».samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).2) fee ∧
+      fee ≤ «D».seed*slot.value h δ (β+η) 1 := by
   obtain ⟨gain,coefficient,hgain,buy⟩ := exists_purchasedWord_velocity_prices_by_order
-    (κ := κ) (M := M) (ι := ι) (q := q) j basisX basis R m L det
+    (κ := κ) (M := M) («ι» := «ι») (q := q) j basisX basis R m L det
   refine ⟨gain,⟨coefficient,(m+2:ℕ)⟩,hgain,rfl,?_⟩
-  intro D e he G smooth μ h δ a β η y hμ hh h1 hδ hβ hη oldWidth nextWidth w dw w1 _ floor small
+  intro «D» e he G smooth μ h δ a β η y hμ hh h1 hδ hβ hη oldWidth nextWidth w dw w1 _ floor small
     raw C K paid piece W tab i hr hi same
-  obtain ⟨nativeFee,_,_,read⟩ := buy D e he G smooth μ h δ hμ hh hδ dw w1 floor small raw
+  obtain ⟨nativeFee,_,_,read⟩ := buy «D» e he G smooth μ h δ hμ hh hδ dw w1 floor small raw
   have jets := (read C K paid W tab i hr hi same).2.2 (m+2) le_rfl a β η y h1 hβ hη oldWidth nextWidth
   exact ⟨_,jets.1,jets.2.1,jets.2.2.1⟩
 
@@ -695,30 +696,30 @@ theorem exists_purchasedWord_seed_rate
     (j : S ≃ₗ[ℝ] SymmetricSquare X) (basisX : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ V)
     (R : MixedInverseRates) (m L : ℕ) (det : ℝ≥0) :
     ∃ gain : ℝ, ∃ slot : ForcingSeedRate, 1 ≤ gain ∧ slot.loss = (m+2:ℕ) ∧
-      ∀ (D : Word) (e : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M)
+      ∀ («D» : Word) (e : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M)
       (G : M → Y), ContMDiff IM 𝓘(ℝ,Y) ∞ G → ∀ (μ h δ a β η y : ℝ), |μ| ≤ 1 →
       ∀ (hh : 0 < h), h ≤ 1 → 0 < δ → 0 ≤ β → 0 ≤ η →
-      (D.exponent = a ∨ D.exponent = a+2*β) → (y = a ∨ y = a+2*β) →
-      let w := h^D.exponent
-      δ ≤ w → w ≤ 1 → 0 < D.determinant → δ^(1/2:ℝ) ≤ (det:ℝ)*D.determinant →
-      gain*(w/(Real.sqrt w*D.determinant)) ≤ 1 →
-      ∀ raw : R.words j basisX basis D e G μ h (m+3+L),
-      ∀ C K (paid : D.sourcePlaced j e G m L μ h C K),
-      let piece := D.purchasedPiece j e G m L μ h C K raw.openDomain raw.inChart paid
+      («D».exponent = a ∨ «D».exponent = a+2*β) → (y = a ∨ y = a+2*β) →
+      let w := h^«D».exponent
+      δ ≤ w → w ≤ 1 → 0 < «D».determinant → δ^(1/2:ℝ) ≤ (det:ℝ)*«D».determinant →
+      gain*(w/(Real.sqrt w*«D».determinant)) ≤ 1 →
+      ∀ raw : R.words j basisX basis «D» e G μ h (m+3+L),
+      ∀ C K (paid : «D».sourcePlaced j e G m L μ h C K),
+      let piece := «D».purchasedPiece j e G m L μ h C K raw.openDomain raw.inChart paid
       ∀ (W : QuarticWeight n M) (tab : WeightCarrierTable W) (i : Fin W.count),
       W.realField i = piece.paid.mode.realField → W.imagField i = piece.paid.mode.imagField →
-      tab.phase i = materialIntegerPhase D.label D.phase D.wavelength →
-      ∀ (old : ForcingSeedRate) (degree : ℕ), old.Pays h δ (β+η) degree D.seed →
+      tab.phase i = materialIntegerPhase «D».label «D».phase «D».wavelength →
+      ∀ (old : ForcingSeedRate) (degree : ℕ), old.Pays h δ (β+η) degree «D».seed →
       ∃ fee : ℝ, let v : {s : ℝ // 0 < s} := ⟨Real.sqrt (h^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos hh _)⟩
-      ForcingJet (m+2) v D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).1) fee ∧
-      ForcingJet (m+2) v D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).2) fee ∧
+      ForcingJet (m+2) v «D».domain «D».samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).1) fee ∧
+      ForcingJet (m+2) v «D».domain «D».samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).2) fee ∧
       (old.times slot).Pays h δ (β+η) (degree+1) fee := by
   obtain ⟨gain,coefficient,hgain,buy⟩ := exists_purchasedWord_velocity_prices_by_order
-    (κ := κ) (M := M) (ι := ι) (q := q) j basisX basis R m L det
+    (κ := κ) (M := M) («ι» := «ι») (q := q) j basisX basis R m L det
   refine ⟨gain,⟨coefficient,(m+2:ℕ)⟩,hgain,rfl,?_⟩
-  intro D e he G smooth μ h δ a β η y hμ hh h1 hδ hβ hη oldWidth nextWidth w dw w1 _ floor small
+  intro «D» e he G smooth μ h δ a β η y hμ hh h1 hδ hβ hη oldWidth nextWidth w dw w1 _ floor small
     raw C K paid piece W tab i hr hi phase old degree seed
-  obtain ⟨nativeFee,_,_,read⟩ := buy D e he G smooth μ h δ hμ hh hδ dw w1 floor small raw
+  obtain ⟨nativeFee,_,_,read⟩ := buy «D» e he G smooth μ h δ hμ hh hδ dw w1 floor small raw
   have jets := (read C K paid W tab i hr hi phase).2.2 (m+2) le_rfl a β η y h1 hβ hη oldWidth nextWidth
   exact ⟨_,jets.1,jets.2.1,jets.2.2.2 old degree seed⟩
 
@@ -791,29 +792,29 @@ def ForcingSeedRate.stageRates (A : ForcingSeedRate) (base : MixedStageRates) (�
   { base with seed := A.positiveRate.coefficient, seedLoss := (A.loss:ℝ)*τ }
 
 section Elected
-variable {ι S V : Type*} {q : ℕ}
+variable {«ι» S V : Type*} {q : ℕ}
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
-local notation "Word" => MixedIntegerWord κ ι S V n q
+local notation "Word" => MixedIntegerWord κ «ι» S V n q
 local notation "Rows" => (X → StrongDual ℝ S) × (X → StrongDual ℝ S)
 
 /-- Create the two input fields and price before invoking the mixed
 inverse. The body remains the true nonzero support of these very fields.
 The window, old phases, determinant and shape geometry are inherited
 from the geometric cell. -/
-def MixedIntegerWord.withFoldedSeed (D : Word) (rows : Rows) (rate : ForcingSeedRate)
+def MixedIntegerWord.withFoldedSeed («D» : Word) (rows : Rows) (rate : ForcingSeedRate)
     (h δ τ : ℝ) (i : Fin 3) : Word :=
-  { D with forcing := rows, seed := rate.positiveRate.value h δ τ i.val }
+  { «D» with forcing := rows, seed := rate.positiveRate.value h δ τ i.val }
 
 /-- The algebraic stage bound and the genuine dual jet input hold for
 the same elected word. The computed seed did not have to be known
 before differentiating the old fields. -/
-theorem MixedIntegerWord.withFoldedSeed_input (D : Word) (rows : Rows) (N : ℕ) (ell : ℝ)
+theorem MixedIntegerWord.withFoldedSeed_input («D» : Word) (rows : Rows) (N : ℕ) (ell : ℝ)
     {h δ τ actual : ℝ} (hh : 0 < h) (hδ : 0 < δ) (i : Fin 3)
     (rate : ForcingSeedRate) (template : MixedStageRates)
-    (computed : IntegerReturnInput D.domain D.samples D.outerBody ell N actual rows)
+    (computed : IntegerReturnInput «D».domain «D».samples «D».outerBody ell N actual rows)
     (price : rate.Pays h δ τ i.val actual) :
-    let out := D.withFoldedSeed rows rate h δ τ i
+    let out := «D».withFoldedSeed rows rate h δ τ i
     let chosen := rate.stageRates template τ
     0 < out.seed ∧ IntegerReturnInput out.domain out.samples out.outerBody ell N out.seed out.forcing ∧
       out.seed ≤ (chosen.seed:ℝ)*h^(-chosen.seedLoss)*δ^(-3*(i.val:ℝ)/2) := by
@@ -831,76 +832,76 @@ theorem MixedIntegerWord.withFoldedSeed_input (D : Word) (rows : Rows) (N : ℕ)
 and the positive seed are computed from the old velocity tables on the
 same geometric cell. No bound on a preexisting outgoing seed is supplied. -/
 theorem elected_folded_word_from_velocity_tables
-    (D : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X) {A B C : QuarticWeight n M} {pa : WeightCarrierTable A}
+    («D» : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X) {A B C : QuarticWeight n M} {pa : WeightCarrierTable A}
     {pb : WeightCarrierTable B} {pc : WeightCarrierTable C} (ka : LiftedWeightCarriers pa Label)
     (kb : LiftedWeightCarriers pb Label) (kc : LiftedWeightCarriers pc Label)
     (e ob : OpenPartialHomeomorph M X) (i : Fin 3) (mask : X → ℝ)
     (N : ℕ) (ell : {s : ℝ // 0 < s}) (one : (ell:ℝ) ≤ 1) (U : Set X)
-    (openU : IsOpen U) (openΩ : IsOpen D.domain) (inside : D.samples ⊆ D.domain)
+    (openU : IsOpen U) (openΩ : IsOpen «D».domain) (inside : «D».samples ⊆ «D».domain)
     (a : Option (Fin A.count) → ℝ) (b : Option (Fin B.count) → ℝ) (c : Option (Fin C.count) → ℝ)
-    (T : ℝ≥0) (P : ℝ) (cutoff : ForcingJet N ell D.domain D.samples mask P)
-    (off : ∀ y ∈ D.domain, y ∉ D.outerBody → mask y = 0)
+    (T : ℝ≥0) (P : ℝ) (cutoff : ForcingJet N ell «D».domain «D».samples mask P)
+    (off : ∀ y ∈ «D».domain, y ∉ «D».outerBody → mask y = 0)
     (cut R₁ R₂ R₃ : ForcingSeedRate) (base : MixedStageRates) {h δ τ : ℝ}
     (hh : 0 < h) (small : h ≤ 1) (hδ : 0 < δ) (hτ : 0 ≤ τ) (maskPaid : cut.Pays h δ τ 0 P) :
     let R := (ob : M → X) ∘ (e.symm : X → M)
-    let rows := quarticFoldedSourceRows j ka kb kc e ob D.label i mask
+    let rows := quarticFoldedSourceRows j ka kb kc e ob «D».label i mask
     let rate := foldedPhysicalSeedRate j N T cut R₁ R₂ R₃ i
-    let out := D.withFoldedSeed rows rate h δ τ i
+    let out := «D».withFoldedSeed rows rate h δ τ i
     let prices := rate.stageRates base τ
-    ContDiffOn ℝ ∞ R D.domain → MapsTo R D.domain U →
-    (∀ z ∈ D.samples, ∀ k, 1 ≤ k → k ≤ N+1 → ‖iteratedFDeriv ℝ k R z‖ ≤ (T:ℝ)^k) →
-    FullVelocityJetTable pa ob N ell U (R '' D.samples) a → R₁.Pays h δ τ 0 (∑ l,a l) →
-    (1 ≤ i.val → FullVelocityJetTable pb ob N ell U (R '' D.samples) b ∧ R₂.Pays h δ τ 1 (∑ l,b l)) →
-    (2 ≤ i.val → FullVelocityJetTable pc ob N ell U (R '' D.samples) c ∧ R₃.Pays h δ τ 2 (∑ l,c l)) →
-    out.forcing = rows ∧ out.label = D.label ∧ 0 < out.seed ∧
-      IntegerReturnInput D.domain D.samples D.outerBody ell N out.seed out.forcing ∧
+    ContDiffOn ℝ ∞ R «D».domain → MapsTo R «D».domain U →
+    (∀ z ∈ «D».samples, ∀ k, 1 ≤ k → k ≤ N+1 → ‖iteratedFDeriv ℝ k R z‖ ≤ (T:ℝ)^k) →
+    FullVelocityJetTable pa ob N ell U (R '' «D».samples) a → R₁.Pays h δ τ 0 (∑ l,a l) →
+    (1 ≤ i.val → FullVelocityJetTable pb ob N ell U (R '' «D».samples) b ∧ R₂.Pays h δ τ 1 (∑ l,b l)) →
+    (2 ≤ i.val → FullVelocityJetTable pc ob N ell U (R '' «D».samples) c ∧ R₃.Pays h δ τ 2 (∑ l,c l)) →
+    out.forcing = rows ∧ out.label = «D».label ∧ 0 < out.seed ∧
+      IntegerReturnInput «D».domain «D».samples «D».outerBody ell N out.seed out.forcing ∧
       out.seed ≤ (prices.seed:ℝ)*h^(-prices.seedLoss)*δ^(-3*(i.val:ℝ)/2) := by
   intro R rows rate out prices reg maps tr first primary second third
-  have both := quarticFoldedSourceRows_prepaid_seed j ka kb kc e ob D.label i mask N ell one U
-    D.domain D.samples D.outerBody openU openΩ inside a b c T P cutoff off cut R₁ R₂ R₃ hh small hδ hτ
+  have both := quarticFoldedSourceRows_prepaid_seed j ka kb kc e ob «D».label i mask N ell one U
+    «D».domain «D».samples «D».outerBody openU openΩ inside a b c T P cutoff off cut R₁ R₂ R₃ hh small hδ hτ
     maskPaid reg maps tr first primary second third
-  exact ⟨rfl,rfl,D.withFoldedSeed_input rows N ell hh hδ i rate base both.1 both.2⟩
+  exact ⟨rfl,rfl,«D».withFoldedSeed_input rows N ell hh hδ i rate base both.1 both.2⟩
 
 /-- Elect the two signed fourth-source rows on the original word when the
 third weight's actual mean vanishes. Its entire incoming velocity price is
 the sum over the installed modes, for every elected Fourier label. -/
 theorem elected_fourth_word_from_zero_mean_modes
-    (D : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X) {A B C : QuarticWeight n M} {pa : WeightCarrierTable A}
+    («D» : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X) {A B C : QuarticWeight n M} {pa : WeightCarrierTable A}
     {pb : WeightCarrierTable B} {pc : WeightCarrierTable C} (ka : LiftedWeightCarriers pa Label)
     (kb : LiftedWeightCarriers pb Label) (kc : LiftedWeightCarriers pc Label)
     (e ob : OpenPartialHomeomorph M X) (he : ob ∈ maximalAtlas (𝓘(ℝ,X)) ∞ M) (mask : X → ℝ)
     (N : ℕ) (ell : {s : ℝ // 0 < s}) (one : (ell:ℝ) ≤ 1) (U : Set X)
-    (openU : IsOpen U) (target : U ⊆ ob.target) (openΩ : IsOpen D.domain) (inside : D.samples ⊆ D.domain)
+    (openU : IsOpen U) (target : U ⊆ ob.target) (openΩ : IsOpen «D».domain) (inside : «D».samples ⊆ «D».domain)
     (a : Option (Fin A.count) → ℝ) (b : Option (Fin B.count) → ℝ) (c : Fin C.count → ℝ)
-    (T : ℝ≥0) (P : ℝ) (cutoff : ForcingJet N ell D.domain D.samples mask P)
-    (off : ∀ y ∈ D.domain, y ∉ D.outerBody → mask y = 0)
+    (T : ℝ≥0) (P : ℝ) (cutoff : ForcingJet N ell «D».domain «D».samples mask P)
+    (off : ∀ y ∈ «D».domain, y ∉ «D».outerBody → mask y = 0)
     (cut R₁ R₂ R₃ : ForcingSeedRate) (base : MixedStageRates) {h δ τ : ℝ}
     (hh : 0 < h) (small : h ≤ 1) (hδ : 0 < δ) (hτ : 0 ≤ τ) (maskPaid : cut.Pays h δ τ 0 P)
     (mean : C.mean = 0) :
     let R := (ob : M → X) ∘ (e.symm : X → M)
-    let rows := quarticFoldedSourceRows j ka kb kc e ob D.label 2 mask
+    let rows := quarticFoldedSourceRows j ka kb kc e ob «D».label 2 mask
     let rate := foldedPhysicalSeedRate j N T cut R₁ R₂ R₃ 2
-    let out := D.withFoldedSeed rows rate h δ τ 2
+    let out := «D».withFoldedSeed rows rate h δ τ 2
     let prices := rate.stageRates base τ
-    ContDiffOn ℝ ∞ R D.domain → MapsTo R D.domain U →
-    (∀ z ∈ D.samples, ∀ k, 1 ≤ k → k ≤ N+1 → ‖iteratedFDeriv ℝ k R z‖ ≤ (T:ℝ)^k) →
-    FullVelocityJetTable pa ob N ell U (R '' D.samples) a → R₁.Pays h δ τ 0 (∑ l,a l) →
-    FullVelocityJetTable pb ob N ell U (R '' D.samples) b → R₂.Pays h δ τ 1 (∑ l,b l) →
-    (∀ l, ForcingJet N ell U (R '' D.samples) (fun z ↦ (fullIntegerVelocityOperators pc ob z (some l)).1) (c l) ∧
-      ForcingJet N ell U (R '' D.samples) (fun z ↦ (fullIntegerVelocityOperators pc ob z (some l)).2) (c l)) →
+    ContDiffOn ℝ ∞ R «D».domain → MapsTo R «D».domain U →
+    (∀ z ∈ «D».samples, ∀ k, 1 ≤ k → k ≤ N+1 → ‖iteratedFDeriv ℝ k R z‖ ≤ (T:ℝ)^k) →
+    FullVelocityJetTable pa ob N ell U (R '' «D».samples) a → R₁.Pays h δ τ 0 (∑ l,a l) →
+    FullVelocityJetTable pb ob N ell U (R '' «D».samples) b → R₂.Pays h δ τ 1 (∑ l,b l) →
+    (∀ l, ForcingJet N ell U (R '' «D».samples) (fun z ↦ (fullIntegerVelocityOperators pc ob z (some l)).1) (c l) ∧
+      ForcingJet N ell U (R '' «D».samples) (fun z ↦ (fullIntegerVelocityOperators pc ob z (some l)).2) (c l)) →
     R₃.Pays h δ τ 2 (∑ l,c l) →
-    out.forcing = rows ∧ out.label = D.label ∧ 0 < out.seed ∧
-      IntegerReturnInput D.domain D.samples D.outerBody ell N out.seed out.forcing ∧
+    out.forcing = rows ∧ out.label = «D».label ∧ 0 < out.seed ∧
+      IntegerReturnInput «D».domain «D».samples «D».outerBody ell N out.seed out.forcing ∧
       out.seed ≤ (prices.seed:ℝ)*h^(-prices.seedLoss)*δ^(-3*(2:ℝ)/2) := by
   intro R rows rate out prices reg maps transition first firstPaid second secondPaid modes modePaid
-  have samples : R '' D.samples ⊆ U := by
+  have samples : R '' «D».samples ⊆ U := by
     rintro _ ⟨z,hz,rfl⟩
     exact maps (inside hz)
-  have third := fullVelocityJetTable_of_zero_mean_modes pc ob he N ell U (R '' D.samples)
+  have third := fullVelocityJetTable_of_zero_mean_modes pc ob he N ell U (R '' «D».samples)
     openU samples target mean c modes
   have total : R₃.Pays h δ τ 2 (∑ l : Option (Fin C.count),(Option.elim' 0 c) l) := by
     simpa only [Fintype.sum_option,Option.elim',zero_add,add_zero] using modePaid
-  exact elected_folded_word_from_velocity_tables D j ka kb kc e ob 2 mask N ell one U openU openΩ inside
+  exact elected_folded_word_from_velocity_tables «D» j ka kb kc e ob 2 mask N ell one U openU openΩ inside
     a b (Option.elim' 0 c) T P cutoff off cut R₁ R₂ R₃ base hh small hδ hτ maskPaid
     reg maps transition first firstPaid (fun _ ↦ ⟨second,secondPaid⟩) (fun _ ↦ ⟨third,total⟩)
 
@@ -908,47 +909,47 @@ theorem elected_fourth_word_from_zero_mean_modes
 and the original physical powers. Both stress tests retain their actual
 jet prices at the native width before the source is read at radius d. -/
 theorem elected_fourth_word_tested_source_jets
-    (D : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X) {A B C : QuarticWeight n M} {pa : WeightCarrierTable A}
+    («D» : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X) {A B C : QuarticWeight n M} {pa : WeightCarrierTable A}
     {pb : WeightCarrierTable B} {pc : WeightCarrierTable C} (ka : LiftedWeightCarriers pa Label)
     (kb : LiftedWeightCarriers pb Label) (kc : LiftedWeightCarriers pc Label)
     (e ob : OpenPartialHomeomorph M X) (he : ob ∈ maximalAtlas (𝓘(ℝ,X)) ∞ M) (mask : X → ℝ)
     (N : ℕ) (ell : {s : ℝ // 0 < s}) (one : (ell:ℝ) ≤ 1) (U : Set X)
-    (openU : IsOpen U) (target : U ⊆ ob.target) (openΩ : IsOpen D.domain) (inside : D.samples ⊆ D.domain)
+    (openU : IsOpen U) (target : U ⊆ ob.target) (openΩ : IsOpen «D».domain) (inside : «D».samples ⊆ «D».domain)
     (a : Option (Fin A.count) → ℝ) (b : Option (Fin B.count) → ℝ) (c : Fin C.count → ℝ)
-    (T : ℝ≥0) (P : ℝ) (cutoff : ForcingJet N ell D.domain D.samples mask P)
-    (off : ∀ y ∈ D.domain, y ∉ D.outerBody → mask y = 0)
+    (T : ℝ≥0) (P : ℝ) (cutoff : ForcingJet N ell «D».domain «D».samples mask P)
+    (off : ∀ y ∈ «D».domain, y ∉ «D».outerBody → mask y = 0)
     (cut R₁ R₂ R₃ : ForcingSeedRate) (base : MixedStageRates) {h δ τ : ℝ}
     (hh : 0 < h) (small : h ≤ 1) (hδ : 0 < δ) (hτ : 0 ≤ τ) (maskPaid : cut.Pays h δ τ 0 P)
-    (mean : C.mean = 0) (compact : IsCompact D.outerBody) (body : D.outerBody ⊆ D.samples)
+    (mean : C.mean = 0) (compact : IsCompact «D».outerBody) (body : «D».outerBody ⊆ «D».samples)
     (d : {s : ℝ // 0 < s}) (vp vq : X → S) (Lre Lim : ℝ →L[ℝ] ℂ) (P₁ P₂ : ℝ)
-    (jp : ForcingJet N ell D.domain D.samples vp P₁) (jq : ForcingJet N ell D.domain D.samples vq P₂) :
+    (jp : ForcingJet N ell «D».domain «D».samples vp P₁) (jq : ForcingJet N ell «D».domain «D».samples vq P₂) :
     let R := (ob : M → X) ∘ (e.symm : X → M)
-    let rows := quarticFoldedSourceRows j ka kb kc e ob D.label 2 mask
+    let rows := quarticFoldedSourceRows j ka kb kc e ob «D».label 2 mask
     let rate := foldedPhysicalSeedRate j N T cut R₁ R₂ R₃ 2
-    let out := D.withFoldedSeed rows rate h δ τ 2
+    let out := «D».withFoldedSeed rows rate h δ τ 2
     let prices := rate.stageRates base τ
     let seedBudget := (prices.seed:ℝ)*h^(-prices.seedLoss)*δ^(-3*(2:ℝ)/2)
     let testCost := (2:ℝ)^N*(‖Lre‖*P₁+‖Lim‖*P₂)
-    let source := integerReturnTestedSource D.domain out.forcing vp vq Lre Lim
-    ContDiffOn ℝ ∞ R D.domain → MapsTo R D.domain U →
-    (∀ z ∈ D.samples, ∀ k, 1 ≤ k → k ≤ N+1 → ‖iteratedFDeriv ℝ k R z‖ ≤ (T:ℝ)^k) →
-    FullVelocityJetTable pa ob N ell U (R '' D.samples) a → R₁.Pays h δ τ 0 (∑ l,a l) →
-    FullVelocityJetTable pb ob N ell U (R '' D.samples) b → R₂.Pays h δ τ 1 (∑ l,b l) →
-    (∀ l, ForcingJet N ell U (R '' D.samples) (fun z ↦ (fullIntegerVelocityOperators pc ob z (some l)).1) (c l) ∧
-      ForcingJet N ell U (R '' D.samples) (fun z ↦ (fullIntegerVelocityOperators pc ob z (some l)).2) (c l)) →
+    let source := integerReturnTestedSource «D».domain out.forcing vp vq Lre Lim
+    ContDiffOn ℝ ∞ R «D».domain → MapsTo R «D».domain U →
+    (∀ z ∈ «D».samples, ∀ k, 1 ≤ k → k ≤ N+1 → ‖iteratedFDeriv ℝ k R z‖ ≤ (T:ℝ)^k) →
+    FullVelocityJetTable pa ob N ell U (R '' «D».samples) a → R₁.Pays h δ τ 0 (∑ l,a l) →
+    FullVelocityJetTable pb ob N ell U (R '' «D».samples) b → R₂.Pays h δ τ 1 (∑ l,b l) →
+    (∀ l, ForcingJet N ell U (R '' «D».samples) (fun z ↦ (fullIntegerVelocityOperators pc ob z (some l)).1) (c l) ∧
+      ForcingJet N ell U (R '' «D».samples) (fun z ↦ (fullIntegerVelocityOperators pc ob z (some l)).2) (c l)) →
     R₃.Pays h δ τ 2 (∑ l,c l) →
-    out.forcing = rows ∧ out.label = D.label ∧ 0 < out.seed ∧ out.seed ≤ seedBudget ∧
-      ContDiff ℝ ∞ source ∧ tsupport source ⊆ D.outerBody ∧ HasCompactSupport source ∧
+    out.forcing = rows ∧ out.label = «D».label ∧ 0 < out.seed ∧ out.seed ≤ seedBudget ∧
+      ContDiff ℝ ∞ source ∧ tsupport source ⊆ «D».outerBody ∧ HasCompactSupport source ∧
       (∀ j ≤ N, ∀ z ∈ tsupport source, (d:ℝ)^j*‖iteratedFDeriv ℝ j source z‖ ≤
         ((d:ℝ)/ell)^j*(testCost*seedBudget)) ∧
       (∀ j ≤ N, ∀ z ∈ tsupport source, (d:ℝ)^j*‖iteratedFDeriv ℝ j source z‖ ≤
         (max 1 ((d:ℝ)/ell))^N*(testCost*seedBudget)) := by
   intro R rows rate out prices seedBudget testCost source reg maps transition first firstPaid second secondPaid modes modePaid
   obtain ⟨sameRows,sameLabel,positive,input,bound⟩ :=
-    elected_fourth_word_from_zero_mean_modes D j ka kb kc e ob he mask N ell one U openU target openΩ inside
+    elected_fourth_word_from_zero_mean_modes «D» j ka kb kc e ob he mask N ell one U openU target openΩ inside
       a b c T P cutoff off cut R₁ R₂ R₃ base hh small hδ hτ maskPaid mean
       reg maps transition first firstPaid second secondPaid modes modePaid
-  have tested := integerReturnInput_tested_source_jets D.domain D.samples D.outerBody openΩ inside compact.isClosed
+  have tested := integerReturnInput_tested_source_jets «D».domain «D».samples «D».outerBody openΩ inside compact.isClosed
     body ell d N out.seed positive.le out.forcing input vp vq Lre Lim P₁ P₂ jp jq
   have cost0 : 0 ≤ testCost := mul_nonneg (by positivity)
     (add_nonneg (mul_nonneg (norm_nonneg _) jp.budget.2.1) (mul_nonneg (norm_nonneg _) jq.budget.2.1))
@@ -969,48 +970,48 @@ theorem elected_fourth_word_tested_source_jets
 two tested fourth rows. Reading a coarse table at the installed band's
 physical radius incurs a width factor of one. -/
 theorem elected_fourth_word_rescaled_schwartz
-    (D : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X) {A B C : QuarticWeight n M} {pa : WeightCarrierTable A}
+    («D» : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X) {A B C : QuarticWeight n M} {pa : WeightCarrierTable A}
     {pb : WeightCarrierTable B} {pc : WeightCarrierTable C} (ka : LiftedWeightCarriers pa Label)
     (kb : LiftedWeightCarriers pb Label) (kc : LiftedWeightCarriers pc Label)
     (e ob : OpenPartialHomeomorph M X) (he : ob ∈ maximalAtlas (𝓘(ℝ,X)) ∞ M) (mask : X → ℝ)
     (N : ℕ) (ell : {s : ℝ // 0 < s}) (one : (ell:ℝ) ≤ 1) (U : Set X)
-    (openU : IsOpen U) (target : U ⊆ ob.target) (openΩ : IsOpen D.domain) (inside : D.samples ⊆ D.domain)
+    (openU : IsOpen U) (target : U ⊆ ob.target) (openΩ : IsOpen «D».domain) (inside : «D».samples ⊆ «D».domain)
     (a : Option (Fin A.count) → ℝ) (b : Option (Fin B.count) → ℝ) (c : Fin C.count → ℝ)
-    (T : ℝ≥0) (P : ℝ) (cutoff : ForcingJet N ell D.domain D.samples mask P)
-    (off : ∀ y ∈ D.domain, y ∉ D.outerBody → mask y = 0)
+    (T : ℝ≥0) (P : ℝ) (cutoff : ForcingJet N ell «D».domain «D».samples mask P)
+    (off : ∀ y ∈ «D».domain, y ∉ «D».outerBody → mask y = 0)
     (cut R₁ R₂ R₃ : ForcingSeedRate) (base : MixedStageRates) {h δ τ : ℝ}
     (hh : 0 < h) (small : h ≤ 1) (hδ : 0 < δ) (hτ : 0 ≤ τ) (maskPaid : cut.Pays h δ τ 0 P)
-    (mean : C.mean = 0) (compact : IsCompact D.outerBody) (body : D.outerBody ⊆ D.samples)
+    (mean : C.mean = 0) (compact : IsCompact «D».outerBody) (body : «D».outerBody ⊆ «D».samples)
     (center : X) (d : {s : ℝ // 0 < s}) (vp vq : X → S) (Lre Lim : ℝ →L[ℝ] ℂ) (P₁ P₂ : ℝ)
-    (jp : ForcingJet N ell D.domain D.samples vp P₁) (jq : ForcingJet N ell D.domain D.samples vq P₂) :
+    (jp : ForcingJet N ell «D».domain «D».samples vp P₁) (jq : ForcingJet N ell «D».domain «D».samples vq P₂) :
     let R := (ob : M → X) ∘ (e.symm : X → M)
-    let rows := quarticFoldedSourceRows j ka kb kc e ob D.label 2 mask
+    let rows := quarticFoldedSourceRows j ka kb kc e ob «D».label 2 mask
     let rate := foldedPhysicalSeedRate j N T cut R₁ R₂ R₃ 2
-    let out := D.withFoldedSeed rows rate h δ τ 2
+    let out := «D».withFoldedSeed rows rate h δ τ 2
     let prices := rate.stageRates base τ
     let seedBudget := (prices.seed:ℝ)*h^(-prices.seedLoss)*δ^(-3*(2:ℝ)/2)
     let testCost := (2:ℝ)^N*(‖Lre‖*P₁+‖Lim‖*P₂)
-    let source := integerReturnTestedSource D.domain out.forcing vp vq Lre Lim
+    let source := integerReturnTestedSource «D».domain out.forcing vp vq Lre Lim
     let widthFactor := (max 1 ((d:ℝ)/ell))^N
-    ContDiffOn ℝ ∞ R D.domain → MapsTo R D.domain U →
-    (∀ z ∈ D.samples, ∀ k, 1 ≤ k → k ≤ N+1 → ‖iteratedFDeriv ℝ k R z‖ ≤ (T:ℝ)^k) →
-    FullVelocityJetTable pa ob N ell U (R '' D.samples) a → R₁.Pays h δ τ 0 (∑ l,a l) →
-    FullVelocityJetTable pb ob N ell U (R '' D.samples) b → R₂.Pays h δ τ 1 (∑ l,b l) →
-    (∀ l, ForcingJet N ell U (R '' D.samples) (fun z ↦ (fullIntegerVelocityOperators pc ob z (some l)).1) (c l) ∧
-      ForcingJet N ell U (R '' D.samples) (fun z ↦ (fullIntegerVelocityOperators pc ob z (some l)).2) (c l)) →
+    ContDiffOn ℝ ∞ R «D».domain → MapsTo R «D».domain U →
+    (∀ z ∈ «D».samples, ∀ k, 1 ≤ k → k ≤ N+1 → ‖iteratedFDeriv ℝ k R z‖ ≤ (T:ℝ)^k) →
+    FullVelocityJetTable pa ob N ell U (R '' «D».samples) a → R₁.Pays h δ τ 0 (∑ l,a l) →
+    FullVelocityJetTable pb ob N ell U (R '' «D».samples) b → R₂.Pays h δ τ 1 (∑ l,b l) →
+    (∀ l, ForcingJet N ell U (R '' «D».samples) (fun z ↦ (fullIntegerVelocityOperators pc ob z (some l)).1) (c l) ∧
+      ForcingJet N ell U (R '' «D».samples) (fun z ↦ (fullIntegerVelocityOperators pc ob z (some l)).2) (c l)) →
     R₃.Pays h δ τ 2 (∑ l,c l) →
-    out.forcing = rows ∧ out.label = D.label ∧ 0 < out.seed ∧ out.seed ≤ seedBudget ∧
+    out.forcing = rows ∧ out.label = «D».label ∧ 0 < out.seed ∧ out.seed ≤ seedBudget ∧
       ∃ f : SchwartzMap X ℂ, (∀ y, f y = source (center+(d:ℝ) • y)) ∧
-        tsupport source ⊆ D.outerBody ∧ 0 ≤ widthFactor*(testCost*seedBudget) ∧
+        tsupport source ⊆ «D».outerBody ∧ 0 ≤ widthFactor*(testCost*seedBudget) ∧
         (∀ j ≤ N, ∀ z ∈ tsupport source, (d:ℝ)^j*‖iteratedFDeriv ℝ j source z‖ ≤
           ((d:ℝ)/ell)^j*(testCost*seedBudget)) ∧
         (∀ j ≤ N, ∀ z ∈ tsupport source, (d:ℝ)^j*‖iteratedFDeriv ℝ j source z‖ ≤
           widthFactor*(testCost*seedBudget)) ∧
-        (∀ a β : ℝ, 0 ≤ β → (D.exponent = a ∨ D.exponent = a+2*β) →
-          (d:ℝ) = Real.sqrt (h^D.exponent) → (ell:ℝ) = Real.sqrt (h^a) → widthFactor = 1) := by
+        (∀ a β : ℝ, 0 ≤ β → («D».exponent = a ∨ «D».exponent = a+2*β) →
+          (d:ℝ) = Real.sqrt (h^«D».exponent) → (ell:ℝ) = Real.sqrt (h^a) → widthFactor = 1) := by
   intro R rows rate out prices seedBudget testCost source widthFactor reg maps transition first firstPaid second secondPaid modes modePaid
   obtain ⟨sameRows,sameLabel,positive,bound,smooth,supported,compactSource,exactWidth,uniform⟩ :=
-    elected_fourth_word_tested_source_jets D j ka kb kc e ob he mask N ell one U openU target openΩ inside
+    elected_fourth_word_tested_source_jets «D» j ka kb kc e ob he mask N ell one U openU target openΩ inside
       a b c T P cutoff off cut R₁ R₂ R₃ base hh small hδ hτ maskPaid mean compact body d vp vq Lre Lim P₁ P₂ jp jq
       reg maps transition first firstPaid second secondPaid modes modePaid
   let f := rescaledSchwartzOfCompactSource source smooth compactSource center d
@@ -1020,7 +1021,7 @@ theorem elected_fourth_word_rescaled_schwartz
   refine ⟨sameRows,sameLabel,positive,bound,f.1,f.2,supported,
     mul_nonneg width0 (mul_nonneg cost0 (positive.le.trans bound)),exactWidth,uniform,?_⟩
   intro a β hβ band actualWidth coarseWidth
-  have exponent : a ≤ D.exponent := by
+  have exponent : a ≤ «D».exponent := by
     rcases band with old | fine
     · exact old.ge
     · rw [fine]
@@ -1035,49 +1036,49 @@ theorem elected_fourth_word_rescaled_schwartz
 pay the tests at every order. On either physical band the uniform source
 estimate uses the original seed budget with width factor one. -/
 theorem elected_fourth_word_fixed_tests_rescaled_schwartz
-    (D : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X) {A B C : QuarticWeight n M} {pa : WeightCarrierTable A}
+    («D» : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X) {A B C : QuarticWeight n M} {pa : WeightCarrierTable A}
     {pb : WeightCarrierTable B} {pc : WeightCarrierTable C} (ka : LiftedWeightCarriers pa Label)
     (kb : LiftedWeightCarriers pb Label) (kc : LiftedWeightCarriers pc Label)
     (e ob : OpenPartialHomeomorph M X) (he : ob ∈ maximalAtlas (𝓘(ℝ,X)) ∞ M) (mask : X → ℝ)
     (N : ℕ) (ell : {s : ℝ // 0 < s}) (one : (ell:ℝ) ≤ 1) (U : Set X)
-    (openU : IsOpen U) (target : U ⊆ ob.target) (openΩ : IsOpen D.domain) (inside : D.samples ⊆ D.domain)
+    (openU : IsOpen U) (target : U ⊆ ob.target) (openΩ : IsOpen «D».domain) (inside : «D».samples ⊆ «D».domain)
     (a : Option (Fin A.count) → ℝ) (b : Option (Fin B.count) → ℝ) (c : Fin C.count → ℝ)
-    (T : ℝ≥0) (P : ℝ) (cutoff : ForcingJet N ell D.domain D.samples mask P)
-    (off : ∀ y ∈ D.domain, y ∉ D.outerBody → mask y = 0)
+    (T : ℝ≥0) (P : ℝ) (cutoff : ForcingJet N ell «D».domain «D».samples mask P)
+    (off : ∀ y ∈ «D».domain, y ∉ «D».outerBody → mask y = 0)
     (cut R₁ R₂ R₃ : ForcingSeedRate) (base : MixedStageRates) {h δ τ : ℝ}
     (hh : 0 < h) (small : h ≤ 1) (hδ : 0 < δ) (hτ : 0 ≤ τ) (maskPaid : cut.Pays h δ τ 0 P)
-    (mean : C.mean = 0) (compact : IsCompact D.outerBody) (body : D.outerBody ⊆ D.samples)
+    (mean : C.mean = 0) (compact : IsCompact «D».outerBody) (body : «D».outerBody ⊆ «D».samples)
     (center : X) (d : {s : ℝ // 0 < s}) (u v : S) (Lre Lim : ℝ →L[ℝ] ℂ) :
     let R := (ob : M → X) ∘ (e.symm : X → M)
-    let rows := quarticFoldedSourceRows j ka kb kc e ob D.label 2 mask
+    let rows := quarticFoldedSourceRows j ka kb kc e ob «D».label 2 mask
     let rate := foldedPhysicalSeedRate j N T cut R₁ R₂ R₃ 2
-    let out := D.withFoldedSeed rows rate h δ τ 2
+    let out := «D».withFoldedSeed rows rate h δ τ 2
     let prices := rate.stageRates base τ
     let seedBudget := (prices.seed:ℝ)*h^(-prices.seedLoss)*δ^(-3*(2:ℝ)/2)
     let testCost := (2:ℝ)^N*(‖Lre‖*‖u‖+‖Lim‖*‖v‖)
-    let source := integerReturnTestedSource D.domain out.forcing (fun _ ↦ u) (fun _ ↦ v) Lre Lim
+    let source := integerReturnTestedSource «D».domain out.forcing (fun _ ↦ u) (fun _ ↦ v) Lre Lim
     let widthFactor := (max 1 ((d:ℝ)/ell))^N
-    ContDiffOn ℝ ∞ R D.domain → MapsTo R D.domain U →
-    (∀ z ∈ D.samples, ∀ k, 1 ≤ k → k ≤ N+1 → ‖iteratedFDeriv ℝ k R z‖ ≤ (T:ℝ)^k) →
-    FullVelocityJetTable pa ob N ell U (R '' D.samples) a → R₁.Pays h δ τ 0 (∑ l,a l) →
-    FullVelocityJetTable pb ob N ell U (R '' D.samples) b → R₂.Pays h δ τ 1 (∑ l,b l) →
-    (∀ l, ForcingJet N ell U (R '' D.samples) (fun z ↦ (fullIntegerVelocityOperators pc ob z (some l)).1) (c l) ∧
-      ForcingJet N ell U (R '' D.samples) (fun z ↦ (fullIntegerVelocityOperators pc ob z (some l)).2) (c l)) →
+    ContDiffOn ℝ ∞ R «D».domain → MapsTo R «D».domain U →
+    (∀ z ∈ «D».samples, ∀ k, 1 ≤ k → k ≤ N+1 → ‖iteratedFDeriv ℝ k R z‖ ≤ (T:ℝ)^k) →
+    FullVelocityJetTable pa ob N ell U (R '' «D».samples) a → R₁.Pays h δ τ 0 (∑ l,a l) →
+    FullVelocityJetTable pb ob N ell U (R '' «D».samples) b → R₂.Pays h δ τ 1 (∑ l,b l) →
+    (∀ l, ForcingJet N ell U (R '' «D».samples) (fun z ↦ (fullIntegerVelocityOperators pc ob z (some l)).1) (c l) ∧
+      ForcingJet N ell U (R '' «D».samples) (fun z ↦ (fullIntegerVelocityOperators pc ob z (some l)).2) (c l)) →
     R₃.Pays h δ τ 2 (∑ l,c l) →
-    out.forcing = rows ∧ out.label = D.label ∧ 0 < out.seed ∧ out.seed ≤ seedBudget ∧
+    out.forcing = rows ∧ out.label = «D».label ∧ 0 < out.seed ∧ out.seed ≤ seedBudget ∧
       ∃ f : SchwartzMap X ℂ, (∀ y, f y = source (center+(d:ℝ) • y)) ∧
-        tsupport source ⊆ D.outerBody ∧ 0 ≤ widthFactor*(testCost*seedBudget) ∧
+        tsupport source ⊆ «D».outerBody ∧ 0 ≤ widthFactor*(testCost*seedBudget) ∧
         (∀ j ≤ N, ∀ z ∈ tsupport source, (d:ℝ)^j*‖iteratedFDeriv ℝ j source z‖ ≤
           ((d:ℝ)/ell)^j*(testCost*seedBudget)) ∧
         (∀ j ≤ N, ∀ z ∈ tsupport source, (d:ℝ)^j*‖iteratedFDeriv ℝ j source z‖ ≤
           widthFactor*(testCost*seedBudget)) ∧
-        (∀ a β : ℝ, 0 ≤ β → (D.exponent = a ∨ D.exponent = a+2*β) →
-          (d:ℝ) = Real.sqrt (h^D.exponent) → (ell:ℝ) = Real.sqrt (h^a) →
+        (∀ a β : ℝ, 0 ≤ β → («D».exponent = a ∨ «D».exponent = a+2*β) →
+          (d:ℝ) = Real.sqrt (h^«D».exponent) → (ell:ℝ) = Real.sqrt (h^a) →
           widthFactor = 1 ∧ ∀ j ≤ N, ∀ z ∈ tsupport source,
             (d:ℝ)^j*‖iteratedFDeriv ℝ j source z‖ ≤ testCost*seedBudget) := by
   intro R rows rate out prices seedBudget testCost source widthFactor reg maps transition first firstPaid second secondPaid modes modePaid
   obtain ⟨sameRows,sameLabel,positive,bound,f,read,supported,nonnegative,exactWidth,uniform,bandWidth⟩ :=
-    elected_fourth_word_rescaled_schwartz D j ka kb kc e ob he mask N ell one U openU target openΩ inside
+    elected_fourth_word_rescaled_schwartz «D» j ka kb kc e ob he mask N ell one U openU target openΩ inside
       a b c T P cutoff off cut R₁ R₂ R₃ base hh small hδ hτ maskPaid mean compact body center d
       (fun _ ↦ u) (fun _ ↦ v) Lre Lim ‖u‖ ‖v‖ (ForcingJet.const u) (ForcingJet.const v)
       reg maps transition first firstPaid second secondPaid modes modePaid
@@ -1148,15 +1149,15 @@ theorem forcingSeed_observed_mixed_weight_mass {I Cut : Type*} [Fintype I] [Deci
 
 section SelectedGrid
 
-variable {ι Base : Type*} [Fintype Base] [DecidableEq Base]
-variable (L : MixedPhysicalSite κ ι n M) (U V Z : MixedPhysicalWeight κ n M)
+variable {«ι» Base : Type*} [Fintype Base] [DecidableEq Base]
+variable (L : MixedPhysicalSite κ «ι» n M) (U V Z : MixedPhysicalWeight κ n M)
   (cover : MixedPrimaryCover L U) (i : Fin 3)
 variable (base : Base → OpenPartialHomeomorph M (E n)) (originalWindow : Base → Set M)
   (o : Base → (E n)) (spacing : {s : ℝ // 0 < s}) (I : Finset (Base × (Fin n → ℤ)))
-  (π : SmoothPartitionOfUnity I 𝓘(ℝ,(E n)) M univ)
-  (subordinate : π.IsSubordinate (fun c ↦ nativeGridWindow (base c.val.1) (originalWindow c.val.1)
+  («π» : SmoothPartitionOfUnity I 𝓘(ℝ,(E n)) M univ)
+  (subordinate : «π».IsSubordinate (fun c ↦ nativeGridWindow (base c.val.1) (originalWindow c.val.1)
     (o c.val.1) spacing c.val.2))
-  (origin : I → ι) (window cell : I → Set (E n))
+  (origin : I → «ι») (window cell : I → Set (E n))
 local notation "poolₛ" => (Finset.univ.image cover.primary)
 local notation "paletteₛ" => (fun c : I ↦ fourierCellPrimaryPalette L U cover (origin c) (window c))
 local notation "labelsₛ" => (fun c : I ↦ selectedReturnWordSet (paletteₛ c) (i.val+2) (cell c)
@@ -1167,7 +1168,7 @@ local notation "labelₛ" => mixedGridLabel labelsₛ
 variable (source :
     let selected := fun c : I ↦ selectedReturnWordSet (fourierCellPrimaryPalette L U cover (origin c) (window c))
       (i.val+2) (cell c) (L.forcing U V Z i (origin c))
-    Fin (Fintype.card (MixedGridEntries selected)) → ι)
+    Fin (Fintype.card (MixedGridEntries selected)) → «ι»)
   (body :
     let selected := fun c : I ↦ selectedReturnWordSet (fourierCellPrimaryPalette L U cover (origin c) (window c))
       (i.val+2) (cell c) (L.forcing U V Z i (origin c))
@@ -1175,8 +1176,8 @@ variable (source :
   (carried :
     let selected := fun c : I ↦ selectedReturnWordSet (fourierCellPrimaryPalette L U cover (origin c) (window c))
       (i.val+2) (cell c) (L.forcing U V Z i (origin c))
-    ∀ a, (L.chart (source a)).symm '' body a ⊆ tsupport (π (mixedGridCell selected a)))
-  (b : ι) (z : (E n))
+    ∀ a, (L.chart (source a)).symm '' body a ⊆ tsupport («π» (mixedGridCell selected a)))
+  (b : «ι») (z : (E n))
 local notation "activeₛ" => activeIntegerPacketModes L.chart source body b z
 local notation "primaryₛ" => ForcingSeedRate.fixed (U.weight.count : ℝ≥0)
 local notation "cutsₛ" => ForcingSeedRate.fixed ((Fintype.card Base : ℝ≥0)*2^n)
@@ -1193,12 +1194,12 @@ theorem selectedGrid_occupied_seed_geometry :
   classical
   have marks : (poolₛ).card ≤ U.weight.count :=
     Finset.card_image_le.trans_eq (by simp)
-  have occupied : (activeₛ).image cutₛ ⊆ π.fintsupport ((L.chart b).symm z) := by
+  have occupied : (activeₛ).image cutₛ ⊆ «π».fintsupport ((L.chart b).symm z) := by
     intro c hc
     obtain ⟨a,ha,rfl⟩ := Finset.mem_image.mp hc
-    exact (π.mem_fintsupport_iff _ _).2 (carried a (Finset.mem_filter.mp ha).2)
+    exact («π».mem_fintsupport_iff _ _).2 (carried a (Finset.mem_filter.mp ha).2)
   have overlap := (Finset.card_le_card occupied).trans
-    (nativeGrid_partition_overlap base originalWindow o spacing I π subordinate ((L.chart b).symm z))
+    (nativeGrid_partition_overlap base originalWindow o spacing I «π» subordinate ((L.chart b).symm z))
   refine ⟨by exact_mod_cast marks,by exact_mod_cast overlap,?_,mixedGridCell_label_injective labelsₛ⟩
   apply mixedGridLabel_ancestry paletteₛ (i.val+2) cell (fun c ↦ L.forcing U V Z i (origin c)) poolₛ
   intro c k hk
@@ -1214,7 +1215,7 @@ theorem selectedGrid_occupied_seed_mass (r : ℕ) (fee : Slotₛ → ℝ) (word 
     (mixedActiveSeedRate (i.val+2) primaryₛ cutsₛ word).Pays h δ τ r (∑ a ∈ activeₛ,fee a) := by
   classical
   obtain ⟨marks,occupied,ancestry,unique⟩ := selectedGrid_occupied_seed_geometry
-    L U V Z cover i base originalWindow o spacing I π subordinate origin window cell source body carried b z
+    L U V Z cover i base originalWindow o spacing I «π» subordinate origin window cell source body carried b z
   apply forcingSeed_mixed_slot_mass activeₛ ((activeₛ).image cutₛ) cutₛ labelₛ poolₛ (i.val+2) r fee
     hh small hδ hτ primaryₛ cutsₛ word (ForcingSeedRate.fixed_pays (by positivity) marks)
     (ForcingSeedRate.fixed_pays (by positivity) (by simpa using occupied))
@@ -1233,7 +1234,7 @@ theorem forcingSeed_observed_selected_grid_weight_mass (r : ℕ) (fees : Option 
     (mean.plus (mixedActiveSeedRate (i.val+2) primaryₛ cutsₛ ((ForcingSeedRate.fixed T).times word))).Pays
       h δ τ r (∑ a,fees a) := by
   apply forcingSeed_weight_mass activeₛ fees off hh small hδ hτ r _ _ meanPaid
-  apply selectedGrid_occupied_seed_mass L U V Z cover i base originalWindow o spacing I π subordinate
+  apply selectedGrid_occupied_seed_mass L U V Z cover i base originalWindow o spacing I «π» subordinate
     origin window cell source body carried b z r (fun a ↦ fees (some a)) _ hh small hδ hτ
   intro a ha
   exact (nativePaid a ha).chart hh hδ T (transferred a ha).1 (transferred a ha).2
