@@ -159,15 +159,15 @@ theorem installed_endpoint_root_free (b : Module.Basis (Fin n) ℝ E₀) (seed :
       ∀ (a : Angles) (l : UnitLeft (Nrm x)), ∃ Q∈(Hold (x,a,s)).ker,
         inner ℝ (l:Nrm x) (originalFourierResidual D raw z sf ds x (fun _ => (seed.normalColumn x).toLinearMap) a Q+
           angularPolynomialValue c₁ u a Q)≠0 := by
-  obtain ⟨F,_,t,c₁,λ₀,_,_,_,_,onto⟩ := endpoint
+  obtain ⟨F,_,t,c₁,«λ₀»,_,_,_,_,onto⟩ := endpoint
   let P := polynomial D F t c₁
   let u := sampledCoefficients x s F t
-  refine ⟨t,c₁,λ₀ • u,?_⟩
+  refine ⟨t,c₁,«λ₀» • u,?_⟩
   intro a l
   let k : PaidMark n M lo hi := (x,a,s)
-  obtain ⟨Q,hit⟩ := onto λ₀ le_rfl k l.val
-  have poly : angularPolynomialValue c₁ (λ₀ • u) a Q =
-      λ₀ • trial D raw z m ρ θ d ds δ C code ε f P k Q := by
+  obtain ⟨Q,hit⟩ := onto «λ₀» le_rfl k l.val
+  have poly : angularPolynomialValue c₁ («λ₀» • u) a Q =
+      «λ₀» • trial D raw z m ρ θ d ds δ C code ε f P k Q := by
     rw [← sampledPolynomial_on_original D raw z m ρ θ d ds δ C code ε x s F t c₁ a Q]
     simp only [angularPolynomialValue,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,
       Pi.smul_apply,Finset.smul_sum]
@@ -177,10 +177,10 @@ theorem installed_endpoint_root_free (b : Module.Basis (Fin n) ℝ E₀) (seed :
   refine ⟨Q.val,Q.property,?_⟩
   rw [poly]
   change inner ℝ l.val ((residual D raw z sf ds seed k).comp (Hold k).ker.subtypeL Q+
-    λ₀ • trial D raw z m ρ θ d ds δ C code ε f P k Q)≠0
-  change residual D raw z sf ds seed k Q+λ₀ • trial D raw z m ρ θ d ds δ C code ε f P k Q=l.val at hit
+    «λ₀» • trial D raw z m ρ θ d ds δ C code ε f P k Q)≠0
+  change residual D raw z sf ds seed k Q+«λ₀» • trial D raw z m ρ θ d ds δ C code ε f P k Q=l.val at hit
   rw [show (residual D raw z sf ds seed k).comp (Hold k).ker.subtypeL Q+
-    λ₀ • trial D raw z m ρ θ d ds δ C code ε f P k Q=l.val from hit]
+    «λ₀» • trial D raw z m ρ θ d ds δ C code ε f P k Q=l.val from hit]
   exact (real_inner_self_pos.mpr (left_ne_zero l)).ne'
 
 #print axioms nonpolar_of_rank
@@ -189,3 +189,4 @@ theorem installed_endpoint_root_free (b : Module.Basis (Fin n) ℝ E₀) (seed :
 #print axioms installed_endpoint_root_free
 
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
+
