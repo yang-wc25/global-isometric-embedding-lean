@@ -102,7 +102,8 @@ private theorem local_normalizedPlaneZero_image (hU : IsOpen U) (hρ : ContDiffO
       exact ⟨hy,show f y = 0 from Prod.ext h₁ (sub_eq_zero.mpr h₂)⟩
   refine ⟨V,e ⁻¹' A,T ∘ g ∘ e,hV,hwV,hA.preimage e.continuous,
     T.contDiff.comp_contDiffOn (hg.comp e.contDiff.contDiffOn (fun _ hy => hy)),by
-      dsimp [m]; omega,?_⟩
+      change k - (finrank ℝ Z + 1) + finrank ℝ Z + 1 = k
+      omega,?_⟩
   rw [Set.image_comp,Set.image_comp,Set.image_preimage_eq _ e.surjective,himage,hset]
 
 /-- The actual ambient equation system of codimension c yields a countable
@@ -121,7 +122,7 @@ theorem normalizedPlaneZero_countable_images (hU : IsOpen U) (hρ : ContDiffOn �
   choose V A g ho hcenter hop hsm hdim him using
     local_normalizedPlaneZero_image T l U ρ hU hρ hray htrans
   obtain ⟨S,hS,hunion⟩ := TopologicalSpace.isOpen_iUnion_countable V ho
-  refine ⟨S,fun i => A i.val,fun i => g i.val,hS,fun i => ⟨hop _,hsm _,hdim _⟩,?_⟩
+  refine ⟨S,fun i => A i.val,fun i => g i.val,hS,fun i => ⟨hop i.val,hsm i.val,hdim i.val⟩,?_⟩
   ext x
   constructor
   · intro hx
@@ -185,14 +186,15 @@ theorem intrinsicCubicBadCharts_of_transverse_conic_equations
   · intro y hy hb
     obtain ⟨i,hi,hzero⟩ := hcover y hy hb
     obtain ⟨w,hw⟩ := hplane y hy
+    have hTw : T w = P.φ y := by with_unfolding_all exact hw
     have hn : l (P.φ y) = 1 := by
       have h := P.normalized y hy
       rw [hell] at h
       exact h
     have hx : P.φ y ∈ T '' normalizedPlaneZero T l (U i) (ρ i) := by
-      refine ⟨w,?_,hw⟩
+      refine ⟨w,?_,hTw⟩
       change T w ∈ U i ∧ ρ i (T w) = 0 ∧ l (T w) = 1
-      rw [hw]
+      rw [hTw]
       exact ⟨hi,hzero,hn⟩
     rw [← him i] at hx
     obtain ⟨j,hj⟩ := mem_iUnion.mp hx
