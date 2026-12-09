@@ -1,5 +1,6 @@
 import CriticalEmbedding.Convergence.PhysicalSelectedGridStages
 import CriticalEmbedding.Convergence.PhysicalRunConvergence
+import CriticalEmbedding.Endpoint.GaussianPacketBounds
 import CriticalEmbedding.Endpoint.PhysicalHermiteTransport
 import CriticalEmbedding.Coefficients.NativeSmoothedMaterialRows
 
@@ -1363,6 +1364,70 @@ theorem PhysicalIterationStandard.exists_fixedMoment_material_factory
 
 #print axioms PhysicalIterationStandard.MaterialFactorySupply.of_fixedMomentMenu
 #print axioms PhysicalIterationStandard.exists_fixedMoment_material_factory
+
+local notation "bufferᵣ" => (⟨p.width*p.amplitude^(B r).ε,
+  mul_pos p.width_pos (Real.rpow_pos_of_pos p.positive _)⟩ : Pos)
+local notation "ratioᵣ" => (fun θ : Θ ↦ (spatial θ:ℝ)/(bufferᵣ:ℝ))
+local notation "materialᵣ" => (fun θ ↦ menu.material site (origin θ) (center θ) (ξ θ) (spatial θ)
+  (target θ) (windows θ) (coordinate θ) (ratioᵣ θ))
+local notation "phaseᵣ" => fixedGaussianMaterial_phases site materialᵣ rule other
+local notation "waveᵣ" => fixedGaussianMaterial_waves site materialᵣ rule oldWave
+local notation "Lᵣ" => site.withMaterialPhases phaseᵣ waveᵣ
+local notation "marksᵣ" => ((FixedGaussianMaterial.family materialᵣ).select rule.node)
+
+/-- Reconstruct the primary from its source-chart remainder on the
+reached buffer and buy the terminal factory grid for that same primary. -/
+theorem PhysicalIterationStandard.exists_reconstructed_fixedMoment_material_factory
+    (std : PhysicalIterationStandard site.atlas site.center site.scale site.smallScale B metric Fstar σ r p)
+    (same : site.amplitude = p.amplitude) (exp : (B r).ε = blockExponent r/2048)
+    (cap : site.amplitude ≤ commonMaterialGridCap (κ := Key) (q := q) j β u rowsₜ kernelsₜ rawₘ site.atlas winₘ r m)
+    (width : site.exponent = blockExponent r+2*(paramsₜ).β) {out : ℕ} (order : out ≤ m)
+    (parameters : ∀ θ, coordinate θ ∈ menu.parameters) (sizes : ∀ θ, (spatial θ:ℝ) ≤ menu.widthCap)
+    (fit : ∀ θ, (spatial θ:ℝ) ≤ (bufferᵣ:ℝ)) (frequency : ∀ θ, ‖ξ θ‖ ≤ (freq:ℝ))
+    (x : Fin N → ℝ) (radius : ∀ i, (spatial (rule.node i):ℝ) = Real.sqrt (site.amplitude^(x i)))
+    (bands : ∀ i, x i = blockExponent r ∨ x i = blockExponent r+2*(paramsₜ).β) (roomFee : ℝ≥0) :
+    let family := chirpedPacketMarks menu site origin center ξ spatial target windows coordinate bufferᵣ
+      freq parameters sizes fit frequency rule other oldWave
+    let native := (chirpedPacketModel menu freq).atlasPrice site.atlas site.window site.closed site.inside ordₘ
+    let move := Real.sqrt N*native.price
+    let error := Real.sqrt N*(gaussianProjectionFactor site.atlas site.window site.closed site.inside m*(roomFee:ℝ))
+    family.ProjectionRemainder rule m (dₘ+1) bufferᵣ (roomFee:ℝ) →
+    ∃ primary : SampledPrimaryCosts cellsₘ rule.indexMass id marksᵣ wₘ Lᵣ m dₘ move error,
+      let U := (primary.components cellsₘ rule.indexMass id marksᵣ wₘ).selected
+      let cover := fixedGaussianMaterial_primaryCover site materialᵣ rule other oldWave primary
+      ∃ b : Pos, (b:ℝ) = physicalGridSpacing site.amplitude p.width (B r).ε (paramsₜ).detLoss fractionₜ ∧
+        (b:ℝ) ≤ 1 ∧ (∀ y, y = blockExponent r ∨ y = blockExponent r+2*(paramsₜ).β →
+          Real.sqrt (site.amplitude^y) ≤ b) ∧ ∀ o : ι → X, ∃ box : Finset (Fin n → ℤ),
+        ∃ stencil : ∀ a z, z ∈ tsupport (site.atlas.part a) →
+          gridCardinalStencil (nativeChart (site.chart a) (o a) b z) ⊆ box,
+        (∀ i : Fin 3, PhysicalGridSelectedPurchase (q := q) Lᵣ o b box j β u (rowsₜ i) (kernelsₜ i)
+          (quarticFeedbackSourceOrder m dₘ i) (site.amplitude^(paramsₜ).detLoss) ((rawₘ).det i) stencil) ∧
+        (CommonGridFourthSourceStages (q := q) j β u rowsₜ kernelsₜ rawₘ site phaseᵣ waveᵣ r m
+          o b box U cover → supplyₜ std out move error) := by
+  intro family native move error remainder
+  have margin (i : Fin N) : ratioᵣ (rule.node i) ≤ site.amplitude^(physicalFeedbackMargin r) := by
+    change (spatial (rule.node i):ℝ)/(p.width*p.amplitude^(B r).ε) ≤ _
+    rw [radius i,same]
+    apply gaussian_radius_buffer_margin std exp
+    rcases bands i with h | h
+    · exact h.ge
+    · rw [h]
+      exact le_add_of_nonneg_right (mul_nonneg (by norm_num) (paramsₜ).beta_pos.le)
+  let bought := family.primaryCostsAndCover_of_reconstruction rule m dₘ r (dₘ+1) native
+    (nativeGridDepth_pays_gaussianProjection (n := n) r) (paramsₜ).β (paramsₜ).beta_pos.le
+    width x bands radius bufferᵣ margin (roomFee:ℝ) roomFee.property remainder
+  let primary : SampledPrimaryCosts cellsₘ rule.indexMass id marksᵣ wₘ Lᵣ m dₘ move error := bought.1
+  refine ⟨primary,?_⟩
+  exact PhysicalIterationStandard.exists_fixedMoment_material_factory
+    (q := q) (j := j) (β := β) (u := u) (inverse := inverse) (kernel := kernel) (cost := cost)
+    (terminalRow := terminalRow) (r := r) (m := m) (menu := menu) (site := site) (origin := origin)
+    (center := center) (ξ := ξ) (spatial := spatial) (target := target) (windows := windows)
+    (coordinate := coordinate) (factor := ratioᵣ) (rule := rule) (other := other) (oldWave := oldWave)
+    (freq := freq) (primary := primary) std same exp cap order x radius bands (fun i ↦ parameters _)
+    (fun i ↦ ⟨by linarith [(spatial (rule.node i)).property,sizes (rule.node i)],sizes _⟩)
+    (fun i ↦ PrimaryChirpedMenu.buffer_ratio_admitted (fit (rule.node i))) (fun i ↦ frequency _)
+
+#print axioms PhysicalIterationStandard.exists_reconstructed_fixedMoment_material_factory
 
 end FixedMomentFactory
 

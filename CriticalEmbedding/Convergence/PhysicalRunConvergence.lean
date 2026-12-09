@@ -1,6 +1,7 @@
 import CriticalEmbedding.Convergence.PhysicalRunMetricSeries
 import CriticalEmbedding.Convergence.PhysicalGuardedEndpoint
 import CriticalEmbedding.Convergence.PhysicalForcingSourceJets
+import CriticalEmbedding.Endpoint.FiniteExitAssembly
 import CriticalEmbedding.Endpoint.FiniteInstallationAssembly
 import CriticalEmbedding.Endpoint.InstalledHeight
 import CriticalEmbedding.Reference.CriticalSeed
@@ -241,6 +242,32 @@ local notation "Y" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,X)
 local notation "IY" => 𝓘(ℝ,Y)
 local notation "State" => PhysicalIterationState (n := n) (M := M)
+
+/-- Restrict each analytic budget by the installed amplitude. The cap at grade zero
+still pays this same amplitude, and every subsequent request meets both bounds
+used by the material producer on the installed map. -/
+theorem quarticReturnAvailable_at_installed_amplitude (A : BufferedScalarAtlas ι n M)
+    (B : Endpoint.PhysicalTransferBlocks A) (c : ι → X) (s : {v : ℝ // 0 < v})
+    (hs : (s : ℝ) ≤ 1) (g : Reference.Draft.Metric n M) (F : M → Y) (σ : ℝ)
+    (β budget : ℕ → ℝ) (paid : ∀ r, 0 < budget r) (ρ : ℝ) (hρ : 0 < ρ)
+    (h : ℝ) (positive : 0 < h) (entered : h ≤ Endpoint.finiteExitCap A B budget ρ hρ 0)
+    (packets : ∀ r (p : State), PhysicalIterationStandard A c s hs B.block g F σ r p →
+      p.amplitude ≤ h → p.amplitude ≤ Endpoint.finiteExitCap A B budget ρ hρ r →
+      ‖p.low A c s‖ < ρ → PhysicalQuarticPacketSolve A c s hs B.block g F σ r (β r) p) :
+    let clipped := fun r ↦ min (budget r) h
+    (∀ r, 0 < clipped r) ∧ h ≤ Endpoint.finiteExitCap A B clipped ρ hρ 0 ∧
+      Endpoint.QuarticReturnAvailable A c s hs B.block g F σ β (Endpoint.finiteExitCap A B clipped ρ hρ) ρ := by
+  intro clipped
+  have cap (r : ℕ) : Endpoint.finiteExitCap A B clipped ρ hρ r =
+      min (Endpoint.finiteExitCap A B budget ρ hρ r) h := by
+    simp only [clipped, Endpoint.finiteExitCap, Endpoint.localConstructionCap,
+      Endpoint.PhysicalTransferBlocks.analyticCap, physicalUniformThreshold, min_assoc, min_left_comm, min_comm]
+  refine ⟨fun r ↦ lt_min (paid r) positive, ?_, ?_⟩
+  · rw [cap]
+    exact le_min entered le_rfl
+  · intro r p standard fits low
+    rw [cap] at fits
+    exact packets r p standard (le_min_iff.mp fits).2 (le_min_iff.mp fits).1 low
 
 /-- Every derivative order uses the same receiving chart window and the
 same physical limit. Its explicit geometric tail depends on the stage
@@ -1762,6 +1789,7 @@ theorem exists_short_seed_chart_priced_run_with_metric (hn : 7 ≤ n)
 #print axioms exists_small_residual_graph_with_metric_bounds
 #print axioms exists_small_residual_graph_of_short_seed
 #print axioms PhysicalEntryAtScale.originalTransferDemand_jet
+#print axioms quarticReturnAvailable_at_installed_amplitude
 #print axioms exists_short_seed_guarded_run_with_late_blocks
 #print axioms exists_short_seed_guarded_run_with_initial_jet_bounds
 #print axioms exists_short_seed_small_residual_guarded_quartic_run_with_metric
