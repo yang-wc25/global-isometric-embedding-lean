@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeBufferedGaussianHistory
+import CriticalEmbedding.Coefficients.NativeEmbeddedMetricStart
 import CriticalEmbedding.Coefficients.NativeGaussianFullShapeGroup
 import CriticalEmbedding.Installation.GroupedTerminalMarkAtlas
 import CriticalEmbedding.Coefficients.NativeSmoothedMaterialRows
@@ -7629,6 +7630,30 @@ structure NativeInstalledEndpointData (blocks : PhysicalTransferBlocks atlas)
     (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
     (analytic:=analytic) (guard:=guard) (hg:=hg) grade L₀ α₀
 
+/-- The saved installation gives the embedded metric start on its literal terminal map. -/
+theorem NativeInstalledEndpointData.embedded_start
+    {blocks : PhysicalTransferBlocks atlas} {analytic : ℕ→ℝ} {hα : ∀ j,0<analytic j}
+    {guard : ℝ} {hg : 0<guard} {G : ℕ} {L₀ α₀ : ℝ}
+    (data : NativeInstalledEndpointData (atlas:=atlas) (hh:=hh) (place:=place) (seed:=seed)
+      (q:=q) (spray:=spray) (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
+      (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) blocks analytic hα guard hg G L₀ α₀) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+    dist=(fun x y : M => (riemannianEDist IM x y).toReal) →
+      EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=blocks) (analytic:=analytic) (hα:=hα)
+        (guard:=guard) (hg:=hg) (fun x => s • height x) cb db Fout terminalWidth αt := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+  intro hd
+  obtain ⟨smooth,⟨installed,len,_,_⟩,heightAt⟩ := data.installedHeight
+  obtain ⟨margin,closed⟩ := heightAt hd
+  have exactHeight : criticalHeightReadout n h₇ ∘ physical = (fun x => s • height x) :=
+    funext (criticalHeightReadout_graph h₇ u height s)
+  refine ⟨smooth,closed,margin,?_,data.entrance⟩
+  rw [← exactHeight]
+  exact ⟨installed,len.symm ▸ (by omega : 2≤bCount+2)⟩
+
+#print axioms NativeInstalledEndpointData.embedded_start
+
 /-- Request the full first feedback order before electing the installed history. Its block
 prices then pay the correction at the original state for any later chart centers. -/
 theorem NativeInstalledEndpointData.first_quartic_at_preordered
@@ -9768,14 +9793,14 @@ theorem native_grouped_cell_book_and_funded_history
     (regular:=regular) (ranged:=ranged) (hsf:=hsf) (hds:=hds) (hd:=hd)
     (outer:=outer) (layer:=layer) (firsts:=firsts) (hn:=hn) (hz:=hz) (solved:=solved)
     (debits:=debits) (program:=program)
-  exact (show _ → _ from by
-    repeat' first
-      | exact id
-      | exact And.left
-      | exact fun ticket => ticket.1.prices
-      | apply And.imp
-      | apply Exists.imp; intro a
-      | apply native_project_funded_forall; intro a) installed
+  revert installed
+  repeat' first
+    | exact id
+    | exact And.left
+    | exact fun ticket => ticket.1.prices
+    | apply And.imp
+    | apply Exists.imp; intro a
+    | apply native_project_funded_forall; intro a
 
 #print axioms native_grouped_cell_book_and_funded_history
 end FrozenFundedCells
