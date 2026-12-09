@@ -405,7 +405,7 @@ theorem mixedGrid_physical_fourier_sum (site : Site) (phase : κ → M → ℝ) 
   congr 1
   apply Finset.sum_congr rfl
   intro a _
-  simp only [angles,rows,materialIntegerPhase_value]
+  simp only [angles,rows,materialIntegerPhase_value,S]
 
 end Installed
 
