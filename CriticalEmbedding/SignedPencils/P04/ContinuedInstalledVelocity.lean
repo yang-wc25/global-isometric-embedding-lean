@@ -101,11 +101,51 @@ def continuedVelocityColumns (j : S ≃ₗ[ℝ] SymmetricSquare X) (metric : S �
     Matrix ι (Fin 96) ℂ × Matrix ι (Fin 96) ℂ :=
   markedShapeJetColumns j metric e ξ right left (C z.1,held z.1 + residualShapeDerivative j β mask inj z.2) g
 
+private theorem held_residual_velocity_smooth (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (β : I → StrongDual ℝ X) (mask : I → ℝ) (inj : Y →L[ℝ] F)
+    (held : (I → Y) → X →L[ℝ] S →L[ℝ] F) (val vel : I → Y)
+    (hh : ContDiffAt ℝ ∞ held val) :
+    ContDiffAt ℝ ∞ (fun z : (I → Y) × (I → Y) => held z.1 + residualShapeDerivative j β mask inj z.2)
+      (val,vel) := by
+  let L := residualVelocityOperator j β mask inj
+  have hread (v : I → Y) : L v = residualShapeDerivative j β mask inj v := rfl
+  have hres : ContDiffAt ℝ ∞ (fun z : (I → Y) × (I → Y) => L z.2) (val,vel) :=
+    ContDiffAt.comp (f := Prod.snd) (g := fun v : I → Y => L v) (val,vel)
+      L.contDiff.contDiffAt contDiffAt_snd
+  have hheld : ContDiffAt ℝ ∞ (fun z : (I → Y) × (I → Y) => held z.1) (val,vel) :=
+    hh.comp (val,vel) contDiffAt_fst
+  exact hheld.add (by simpa only [hread] using hres)
+
+private theorem independent_submodule_values {E κ : Type*} [AddCommGroup E] [Module ℝ E]
+    (K : Submodule ℝ E) (v : κ → K) (h : LinearIndependent ℝ v) :
+    LinearIndependent ℝ (fun i => (v i : E)) :=
+  h.map' K.subtype (LinearMap.ker_eq_bot.mpr K.subtype_injective)
+
+private theorem eventually_independent_frame {Z E κ : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [Fintype κ]
+    (frame : Z → κ → E) (z : Z) (hs : ∀ i, ContDiffAt ℝ ∞ (fun x => frame x i) z)
+    (hi : LinearIndependent ℝ (frame z)) : ∀ᶠ x in 𝓝 z, LinearIndependent ℝ (frame x) := by
+  have hc : ContinuousAt frame z := continuousAt_pi.mpr fun i => (hs i).continuousAt
+  have ho : IsOpen {v : κ → E | LinearIndependent ℝ v} := isOpen_setOfPred_linearIndependent
+  exact hc.eventually (ho.mem_nhds hi)
+
 variable {n : ℕ} {j : S ≃ₗ[ℝ] SymmetricSquare X} {C₀ : S →L[ℝ] F}
     {b : Basis (Fin n) ℝ (StrongDual ℝ X)} {B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ)}
     {R : PencilStressCoordinates n →ₗ[ℝ] Y} (a : InstalledPencilRows j C₀ b B R)
     {hC : Function.Surjective C₀} {σ : C₀.ker} {sign : ℝ} {sheet : Set (StrongDual ℝ X)}
     {β : I → StrongDual ℝ X} {mask : I → ℝ}
+
+private theorem installed_center_frames_independent (f : InstalledGroupFrames a hC σ sign sheet β mask)
+    (g : Fin (installedGroupCount n)) :
+    LinearIndependent ℝ (fun ν => (installedCubicRight a f g ν : StrongDual ℝ X)) ∧
+    LinearIndependent ℝ (fun k => ((installedCubicLeftBasis a f g k : C₀.ker) : S)) := by
+  have hr : LinearIndependent ℝ (installedCubicRight a f g) :=
+    LinearIndependent.of_comp (a.groupNormal hC (f.mark g).u) (f.normal g).linearIndependent
+  let left := installedCubicLeftBasis a f g
+  have hl : LinearIndependent ℝ (fun k => (left k : C₀.ker)) :=
+    independent_submodule_values _ left left.linearIndependent
+  exact ⟨independent_submodule_values _ (installedCubicRight a f g) hr,
+    independent_submodule_values C₀.ker _ hl⟩
 
 theorem exists_continued_installed_velocity_columns (f : InstalledGroupFrames a hC σ sign sheet β mask)
     {D : Submodule ℝ (StrongDual ℝ X)} {l : StrongDual ℝ (StrongDual ℝ X)} {u₀ : StrongDual ℝ X}
@@ -155,8 +195,8 @@ theorem exists_continued_installed_velocity_columns (f : InstalledGroupFrames a 
     let d := fun z : (I → Y) × (I → Y) => held z.1 + residualShapeDerivative j β mask (installedResidualInclusion a) z.2
     have hloc := (hnear g).self_of_nhds
     have hshape : ContDiffAt ℝ ∞ c O := hc.comp O contDiffAt_fst
-    have hd : ContDiffAt ℝ ∞ d O := (hh.comp O contDiffAt_fst).add
-      ((residualVelocityOperator j β mask (installedResidualInclusion a)).contDiff.contDiffAt.comp O contDiffAt_snd)
+    have hd : ContDiffAt ℝ ∞ d O :=
+      held_residual_velocity_smooth j β mask (installedResidualInclusion a) held val vel hh
     have hn : c O = C₀ := h₀
     exact markedShapeJetColumns_smooth j metric hm e ξ right left c d O g hshape hd
       (hn.symm ▸ hC) (hn.symm ▸ hloc.2.1) (hn.symm ▸ hloc.2.2.1) (hn.symm ▸ hloc.2.2.2.1)
@@ -171,26 +211,15 @@ theorem exists_continued_installed_velocity_columns (f : InstalledGroupFrames a 
   · apply eventually_all.mpr
     intro g
     have hc := (hnear g).self_of_nhds
-    have hr₀ : LinearIndependent ℝ (right C₀ g) := by
-      have hi : LinearIndependent ℝ (installedCubicRight a f g) :=
-        LinearIndependent.of_comp (a.groupNormal hC (u g)) (f.normal g).linearIndependent
-      rw [show right C₀ g = fun i => (installedCubicRight a f g i : StrongDual ℝ X) from funext (hr g)]
-      exact hi.map' (SignedPencilScratch.rightAt (measuredHeldForms b B)
-        (measuredHeldResidual b B (R.domRestrict B.ker)) (u g)).subtype
-        (LinearMap.ker_eq_bot.mpr (Submodule.subtype_injective _))
-    have hQ₀ : LinearIndependent ℝ (left C₀ g) := by
-      let L := (mixedStressRieszPencil j C₀ (u g)).rangeᗮ
-      let emb := C₀.ker.subtype.comp L.subtype
-      rw [show left C₀ g = fun k => emb (left₀ g k) from funext (hQ g)]
-      exact (left₀ g).linearIndependent.map' emb
-        (LinearMap.ker_eq_bot.mpr (C₀.ker.subtype_injective.comp L.subtype_injective))
-    have hrc : ContinuousAt (fun C' => right C' g) C₀ := continuousAt_pi.mpr fun i => (hc.2.2.1 i).continuousAt
-    have hQc : ContinuousAt (fun C' => left C' g) C₀ := continuousAt_pi.mpr fun i => (hc.2.2.2.1 i).continuousAt
+    obtain ⟨hr₀,hQ₀⟩ := installed_center_frames_independent a f g
+    have right_eq : right C₀ g = fun i => (installedCubicRight a f g i : StrongDual ℝ X) := funext (hr g)
+    have left_eq : left C₀ g = fun k => ((installedCubicLeftBasis a f g k : C₀.ker) : S) := funext (hQ g)
+    have hri := eventually_independent_frame (fun C' => right C' g) C₀ (hc.2.2.1) (right_eq.symm ▸ hr₀)
+    have hQi := eventually_independent_frame (fun C' => left C' g) C₀ (hc.2.2.2.1) (left_eq.symm ▸ hQ₀)
     have hpair : Tendsto (fun C' => (C',ξ C' g)) (𝓝 C₀) (𝓝 (C₀,u g)) := by
       rw [← hξ g]
       exact (continuousAt_id.prodMk hc.2.1.continuousAt).tendsto
-    filter_upwards [hnear g,hrc.eventually (isOpen_setOfPred_linearIndependent.mem_nhds hr₀),
-      hQc.eventually (isOpen_setOfPred_linearIndependent.mem_nhds hQ₀),
+    filter_upwards [hnear g,hri,hQi,
       hpair.eventually (eventually_actual_shape_angular_transverse j C₀ hC (u g) cut (pt g).normal)] with C' h hr' hQ' hTrans
     obtain ⟨hs,hξ',hrs,hQs,hcor,_,hsg,hR,hL⟩ := h
     exact ⟨hs,hξ',hrs,hQs,hcor,hsg,hR,hL,hr',hQ',hTrans⟩
