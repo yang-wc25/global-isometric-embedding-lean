@@ -21,22 +21,24 @@ open scoped ContDiff
 namespace CriticalEmbedding.Reference
 
 /-- In coordinates on the space of all linear maps, almost every parameter
-simultaneously keeps every nonzero member of a smooth family nonzero whenever
+simultaneously sends every nonzero member of a smooth family away from a fixed
+value whenever
 the number of output coordinates exceeds the dimension of the parameterizing
 manifold. No regularity of the exceptional zero set is needed. -/
-theorem ae_linear_projection_avoids_family
+theorem ae_linear_projection_avoids_value
     {p k N : ℕ} {V Y : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [FiniteDimensional ℝ V] [TopologicalSpace Y] [ChartedSpace V Y]
     [IsManifold 𝓘(ℝ, V) ∞ Y] [SecondCountableTopology Y]
     (e : (Fin p → ℝ) ≃L[ℝ] (E N →L[ℝ] (Fin k → ℝ)))
     (v : Y → E N) (hv : ContMDiff 𝓘(ℝ, V) 𝓘(ℝ, E N) ∞ v)
-    (hdim : Module.finrank ℝ V < k) :
-    ∀ᵐ t : (Fin p → ℝ) ∂volume, ∀ y, v y ≠ 0 → e t (v y) ≠ 0 := by
-  let D (z : (Fin p → ℝ) × Y) := e z.1 (v z.2)
+    (hdim : Module.finrank ℝ V < k) (b : Fin k → ℝ) :
+    ∀ᵐ t : (Fin p → ℝ) ∂volume, ∀ y, v y ≠ 0 → e t (v y) ≠ b := by
+  let D (z : (Fin p → ℝ) × Y) := e z.1 (v z.2) - b
   let R : Set ((Fin p → ℝ) × Y) := {z | v z.2 ≠ 0 ∧ D z = 0}
   let I := (𝓘(ℝ, Fin p → ℝ)).prod (𝓘(ℝ, V))
   have hD : ContMDiff I 𝓘(ℝ, Fin k → ℝ) ∞ D :=
-    (e.toContinuousLinearMap.contMDiff.comp contMDiff_fst).clm_apply (hv.comp contMDiff_snd)
+    ((e.toContinuousLinearMap.contMDiff.comp contMDiff_fst).clm_apply
+      (hv.comp contMDiff_snd)).sub contMDiff_const
   have hnull : volume (Prod.fst '' R) = 0 := by
     apply GlobalEmbedding.Paper.finite_parameter_avoidance rfl univ isOpen_univ D
       hD.contMDiffOn R (fun z hz ↦ ⟨mem_univ _, hz.2⟩) hdim
@@ -47,7 +49,9 @@ theorem ae_linear_projection_avoids_family
     have hslice : (mfderiv I 𝓘(ℝ, Fin k → ℝ) D (t, y)).comp
         (mfderiv 𝓘(ℝ, Fin p → ℝ) I j t) = L := by
       rw [← mfderiv_comp t (hD.mdifferentiableAt (by simp)) (hj.mdifferentiableAt (by simp))]
-      exact L.mfderiv_eq
+      change mfderiv 𝓘(ℝ, Fin p → ℝ) 𝓘(ℝ, Fin k → ℝ) ((fun s ↦ L s) - (fun _ ↦ b)) t = L
+      rw [mfderiv_sub (L.differentiableAt.mdifferentiableAt) mdifferentiableAt_const,
+        L.mfderiv_eq, mfderiv_const, sub_zero]
     have hsurj : Surjective (mfderiv I 𝓘(ℝ, Fin k → ℝ) D (t, y)) := by
       intro w
       change Fin k → ℝ at w
@@ -65,7 +69,18 @@ theorem ae_linear_projection_avoids_family
     change k ≤ Module.finrank ℝ (Fin k → ℝ)
     simp
   filter_upwards [compl_mem_ae_iff.mpr hnull] with t ht y hy hzero
-  exact ht ⟨(t, y), ⟨hy, hzero⟩, rfl⟩
+  exact ht ⟨(t, y), ⟨hy, sub_eq_zero.mpr hzero⟩, rfl⟩
+
+/-- The zero-value specialization used for the height embedding. -/
+theorem ae_linear_projection_avoids_family
+    {p k N : ℕ} {V Y : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [FiniteDimensional ℝ V] [TopologicalSpace Y] [ChartedSpace V Y]
+    [IsManifold 𝓘(ℝ, V) ∞ Y] [SecondCountableTopology Y]
+    (e : (Fin p → ℝ) ≃L[ℝ] (E N →L[ℝ] (Fin k → ℝ)))
+    (v : Y → E N) (hv : ContMDiff 𝓘(ℝ, V) 𝓘(ℝ, E N) ∞ v)
+    (hdim : Module.finrank ℝ V < k) :
+    ∀ᵐ t : (Fin p → ℝ) ∂volume, ∀ y, v y ≠ 0 → e t (v y) ≠ 0 :=
+  ae_linear_projection_avoids_value e v hv hdim 0
 
 private theorem tangentBundle_secondCountable {n : ℕ} {M : Type*}
     [TopologicalSpace M] [CompactSpace M] [ChartedSpace (E n) M]
@@ -154,5 +169,85 @@ theorem heightExists_of_compact {n : ℕ} {M : Type*} [TopologicalSpace M]
   obtain ⟨A, hA, hdA⟩ := exists_linear_height_projection f hf hclosed.injective hdf
   have hAf := A.contMDiff.comp hf
   exact ⟨A ∘ f, hAf, (hAf.continuous.isClosedEmbedding hA).isEmbedding, hdA⟩
+
+/-- A generic projection into one auxiliary coordinate more than the desired
+target can avoid both zero and the last basis vector on all nonzero velocities.
+By linearity it then misses the whole last coordinate line there. Dropping
+that coordinate gives an immersion in dimension twice the source dimension. -/
+theorem exists_linear_immersion_projection {n N : ℕ} {M : Type*}
+    [TopologicalSpace M] [CompactSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ, E n) ∞ M] (f : M → E N)
+    (hf : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E N) ∞ f)
+    (hdf : ∀ x, Injective (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E N) f x)) :
+    ∃ A : E N →L[ℝ] E (2 * n),
+      ∀ x, Injective (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E (2 * n)) (A ∘ f) x) := by
+  let k := 2 * n
+  let P := E N →L[ℝ] (Fin (k + 1) → ℝ)
+  let p := Module.finrank ℝ P
+  let e : (Fin p → ℝ) ≃L[ℝ] P := ContinuousLinearEquiv.ofFinrankEq (by simp [p])
+  let vel (q : TangentBundle 𝓘(ℝ, E n) M) :=
+    mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E N) f q.proj q.2
+  have : SecondCountableTopology (TangentBundle 𝓘(ℝ, E n) M) := tangentBundle_secondCountable
+  have htanM : IsManifold (𝓘(ℝ, E n)).tangent ∞ (TangentBundle 𝓘(ℝ, E n) M) := inferInstance
+  let : ChartedSpace (E n × E n) (TangentBundle 𝓘(ℝ, E n) M) :=
+    inferInstanceAs (ChartedSpace (ModelProd (E n) (E n)) (TangentBundle 𝓘(ℝ, E n) M))
+  have : IsManifold 𝓘(ℝ, E n × E n) ∞ (TangentBundle 𝓘(ℝ, E n) M) := by
+    rw [modelWithCornersSelf_prod]
+    exact htanM
+  have hvel : ContMDiff 𝓘(ℝ, E n × E n) 𝓘(ℝ, E N) ∞ vel := by
+    rw [modelWithCornersSelf_prod]
+    exact (contMDiff_snd_tangentBundle_modelSpace (E N) 𝓘(ℝ, E N)).comp
+      (hf.contMDiff_tangentMap (by simp))
+  have hdim : Module.finrank ℝ (E n × E n) < k + 1 := by
+    simp [k, Module.finrank_prod]; omega
+  let w : Fin (k + 1) → ℝ := Fin.lastCases 1 (fun _ ↦ 0)
+  obtain ⟨t, ht0, htw⟩ := ((ae_linear_projection_avoids_family e vel hvel hdim).and
+    (ae_linear_projection_avoids_value e vel hvel hdim w)).exists
+  let R : (Fin (k + 1) → ℝ) →L[ℝ] (Fin k → ℝ) :=
+    ContinuousLinearMap.pi (fun i : Fin k ↦ ContinuousLinearMap.proj i.castSucc)
+  let B := (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin k ↦ ℝ)).symm
+  let A := B.toContinuousLinearMap.comp (R.comp (e t))
+  refine ⟨A, fun x ↦ ?_⟩
+  rw [mfderiv_comp x A.differentiableAt.mdifferentiableAt (hf.mdifferentiableAt (by simp)),
+    A.mfderiv_eq]
+  let df := mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E N) f x
+  intro u v huv
+  by_contra hne
+  let z := df (u - v)
+  have hz : z ≠ 0 := fun h ↦ hne (sub_eq_zero.mp ((hdf x) (h.trans (map_zero df).symm)))
+  let y := e t z
+  have hy : y ≠ 0 := ht0 ⟨x, u - v⟩ hz
+  have hR : R y = 0 := by
+    apply B.injective
+    exact (map_sub (A.comp df) u v).trans ((sub_eq_zero.mpr huv).trans (map_zero B).symm)
+  let c := y (Fin.last k)
+  have hyw : y = c • w := by
+    funext i
+    refine Fin.lastCases (motive := fun j ↦ y j = (c • w) j) ?_ (fun j ↦ ?_) i
+    · simp [c, w]
+    · have hj : y j.castSucc = 0 := congrFun hR j
+      simp [w, hj]
+  have hc : c ≠ 0 := by
+    intro h
+    exact hy (hyw.trans (by rw [h, zero_smul]))
+  have hscaled : df (c⁻¹ • (u - v)) ≠ 0 := by
+    rw [map_smul]
+    exact smul_ne_zero (inv_ne_zero hc) hz
+  apply htw ⟨x, c⁻¹ • (u - v)⟩ hscaled
+  change e t (df (c⁻¹ • (u - v))) = w
+  rw [map_smul, map_smul]
+  change c⁻¹ • y = w
+  rw [hyw, smul_smul, inv_mul_cancel₀ hc, one_smul]
+
+/-- The weak Whitney immersion bound in the literal Euclidean target. -/
+theorem exists_immersion_two_mul_of_compact {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ, E n) ∞ M] :
+    ∃ u : M → E (2 * n), ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (2 * n)) ∞ u ∧
+      ∀ x, Injective (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E (2 * n)) u x) := by
+  obtain ⟨N, f, hf, _, hdf⟩ :=
+    exists_embedding_euclidean_of_compact (I := 𝓘(ℝ, E n)) (M := M)
+  obtain ⟨A, hA⟩ := exists_linear_immersion_projection f hf hdf
+  exact ⟨A ∘ f, A.contMDiff.comp hf, hA⟩
 
 end CriticalEmbedding.Reference
