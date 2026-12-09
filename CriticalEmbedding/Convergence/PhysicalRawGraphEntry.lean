@@ -32,8 +32,8 @@ local instance (priority := 2100) rawEntryFormSeminorm {X : Type*} [NormedAddCom
     [NormedSpace ℝ X] : SeminormedAddCommGroup (ChartForm X) :=
   inferInstanceAs (SeminormedAddCommGroup (X →L[ℝ] (X →L[ℝ] ℝ)))
 
-variable {n : ℕ} {M ι : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
-  [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype ι]
+variable {n : ℕ} {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype «ι»]
 
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
@@ -46,31 +46,31 @@ local notation "IV" => 𝓘(ℝ, V)
 local notation "MetricData" => ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)
 local notation "Debit" => CriticalEmbedding.Phase1.CovariantTwoTensorField n M
 
-private theorem nativeDebit_sum_eval (D : ℕ → Debit) (m : ℕ) (e : OpenPartialHomeomorph M X)
+private theorem nativeDebit_sum_eval («D» : ℕ → Debit) (m : ℕ) (e : OpenPartialHomeomorph M X)
     (c : X) (s : {r : ℝ // 0 < r}) (y p q : X) :
     let z := c + (s : ℝ) • y
     let J := inverseChartTangent e z
-    (∑ i ∈ Finset.range m, nativeInstallationDebit (D i) e c s y) p q =
-      ∑ i ∈ Finset.range m, D i (e.symm z) (J p) (J q) := by
+    (∑ i ∈ Finset.range m, nativeInstallationDebit («D» i) e c s y) p q =
+      ∑ i ∈ Finset.range m, «D» i (e.symm z) (J p) (J q) := by
   intro z J
   induction m with
   | zero => simp
   | succ m ih =>
     rw [Finset.sum_range_succ, Finset.sum_range_succ]
-    change (∑ i ∈ Finset.range m, nativeInstallationDebit (D i) e c s y) p q +
-      D m (e.symm z) (J p) (J q) = _
+    change (∑ i ∈ Finset.range m, nativeInstallationDebit («D» i) e c s y) p q +
+      «D» m (e.symm z) (J p) (J q) = _
     rw [ih]
 
 /-- The actual chart remainder of the raw height graph is the initial slow
 defect of its very own horizontal component. The calculation also accepts
 any genuine splitting of the same total slow debit into stage debits. -/
 theorem nativeInstallationRemainder_eq_horizontal (g g' : MetricData) (raw : M → Y)
-    (u : M → U) (H : Debit) (D : ℕ → Debit) (m : ℕ)
+    (u : M → U) (H : Debit) («D» : ℕ → Debit) (m : ℕ)
     (gram : ∀ x v w, originalResidual g raw x v w =
       g'.inner x v w - inducedMetric (I := IM) u x v w)
-    (split : ∀ x v w, (∑ i ∈ Finset.range m, D i x v w) = H x v w)
+    (split : ∀ x v w, (∑ i ∈ Finset.range m, «D» i x v w) = H x v w)
     (μ : ℝ) (e : OpenPartialHomeomorph M X) (c : X) (s : {r : ℝ // 0 < r}) :
-    nativeInstallationRemainder g raw D m μ e c s =
+    nativeInstallationRemainder g raw «D» m μ e c s =
       fun y ↦ (μ^2)⁻¹ • initialSlowDefectCoordinates g' H u e (c + (s : ℝ) • y) := by
   funext y
   ext p q
@@ -78,14 +78,14 @@ theorem nativeInstallationRemainder_eq_horizontal (g g' : MetricData) (raw : M �
   let J := inverseChartTangent e z
   let x := e.symm z
   change (μ^2)⁻¹ * (originalResidual g raw x (J p) (J q) -
-    (∑ i ∈ Finset.range m, nativeInstallationDebit (D i) e c s y) p q) =
+    (∑ i ∈ Finset.range m, nativeInstallationDebit («D» i) e c s y) p q) =
     (μ^2)⁻¹ * (g'.inner x (J p) (J q) - H x (J p) (J q) - inducedMetric (I := IM) u x (J p) (J q))
   rw [nativeDebit_sum_eval, split, gram]
   ring
 
 /-- Both fields concern the same horizontal immersion and the same physical
 cutoff supports. Slow position jets start at two; the tensor includes zero. -/
-structure RawHorizontalNativeTables (A : BufferedScalarAtlas ι n M) (g' : MetricData) (H : Debit)
+structure RawHorizontalNativeTables (A : BufferedScalarAtlas «ι» n M) (g' : MetricData) (H : Debit)
     (u : M → U) (μ h : ℝ) (J : ℕ) (radius : ℝ) : Prop where
   tensor : ∀ i (c : X) (s : {r : ℝ // 0 < r}), (s : ℝ) ≤ radius →
     ∀ y : X, c + (s : ℝ) • y ∈ tsupport (A.cutoff i) → ∀ k ≤ J,
@@ -120,7 +120,7 @@ installation slope. Choosing the horizontal witness at that accuracy pays
 order zero; choosing the subsequent common material scale pays the positive
 orders of the very same slow tensor. -/
 theorem exists_rawHorizontalReference_tables [CompactSpace M] (hn : 7 ≤ n)
-    (A : BufferedScalarAtlas ι n M) (g g' : MetricData) (b : M → V) {δ : ℝ} (hδ : 0 < δ)
+    (A : BufferedScalarAtlas «ι» n M) (g g' : MetricData) (b : M → V) {δ : ℝ} (hδ : 0 < δ)
     (hb : ContMDiff IM IV ∞ b) (inject : Function.Injective b)
     (reserved : ∀ x v w, g'.inner x v w = g.inner x v w - δ^2 * inducedMetric (I := IM) b x v w)
     (f : M → U) (hf : Reference.Draft.c1Realizes g' f) (H2 : Reference.Draft.approximationContract g' f)
@@ -166,19 +166,19 @@ theorem exists_rawHorizontalReference_tables [CompactSpace M] (hn : 7 ≤ n)
 /-- For the raw H2 graph, its own native slow table removes the slow
 remainder premise from the finite-history entrance. The splittings, maps
 and individual stage budgets are allowed to depend on the elected scale. -/
-theorem rawHorizontalReference_installed_entrance (hn : 7 ≤ n) (A : BufferedScalarAtlas ι n M)
+theorem rawHorizontalReference_installed_entrance (hn : 7 ≤ n) (A : BufferedScalarAtlas «ι» n M)
     (blocks : ℕ → TransferBlock) (g g' : MetricData) (analytic : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ)
     (ha : ∀ r, 0 < analytic r) (b : M → V) (δ : ℝ) (f u : M → U) (H : Debit) (C a η : ℝ)
     (raw : RawHorizontalReference hn g g' b δ f u H C a η) (J : ℕ) (hJ : (blocks 0).grade ≤ J)
     (μ radius : ℝ) (hμ : 0 < μ)
     (tables : RawHorizontalNativeTables A g' H u μ (physicalInitialAmplitude A blocks analytic ρ hρ) J radius)
-    (c : ι → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1) (hsR : (s : ℝ) ≤ radius)
-    (F : ℕ → M → Y) (D : ℕ → Debit) (slope : ℕ → ℝ) (m : ℕ)
-    (start : F 0 = initialCriticalGraph hn δ u b) (split : ∀ x v w, (∑ i ∈ Finset.range m, D i x v w) = H x v w)
+    (c : «ι» → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1) (hsR : (s : ℝ) ≤ radius)
+    (F : ℕ → M → Y) («D» : ℕ → Debit) (slope : ℕ → ℝ) (m : ℕ)
+    (start : F 0 = initialCriticalGraph hn δ u b) (split : ∀ x v w, (∑ i ∈ Finset.range m, «D» i x v w) = H x v w)
     (hslope : ∀ i < m, 0 < slope i) (hF : ∀ i ≤ m, ContMDiff IM IY ∞ (F i))
-    (hD : ∀ i < m, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor (D i))
+    (hD : ∀ i < m, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor («D» i))
     (stages : ∀ i < m, ∀ a, ∀ y ∈ A.observationSet c s a, ∀ k ≤ (blocks 0).grade,
-      ‖iteratedFDeriv ℝ k (nativeInstallationStage F D slope i (A.chart a) (c a) s) y‖ ≤
+      ‖iteratedFDeriv ℝ k (nativeInstallationStage F «D» slope i (A.chart a) (c a) s) y‖ ≤
         initialStageTolerance μ slope m (physicalInitialAmplitude A blocks analytic ρ hρ / 2) i) :
     let h := physicalInitialAmplitude A blocks analytic ρ hρ
     let hp := (physicalInitialAmplitude_spec A blocks analytic ρ hρ ha).1
@@ -187,13 +187,13 @@ theorem rawHorizontalReference_installed_entrance (hn : 7 ≤ n) (A : BufferedSc
       PhysicalIterationState.amplitude (PhysicalIterationState.low A c s) 0 (physicalUniformThreshold A blocks analytic ρ hρ)
       ρ 0 (PhysicalIterationState.first h hp hsmall) := by
   intro h hp hsmall
-  refine uniform_physicalBlockEntrance_of_installed_jets A blocks g analytic ρ hρ ha F D slope m μ hμ hslope hF hD
+  refine uniform_physicalBlockEntrance_of_installed_jets A blocks g analytic ρ hρ ha F «D» slope m μ hμ hslope hF hD
     c s hs ?_ stages
   intro i y hy k hk
   have hz : c i + (s : ℝ) • y ∈ tsupport (A.cutoff i) := by
     change y ∈ tsupport (nativeOuterCutoff (A.cutoff i) (c i) s) at hy
     rwa [nativeOuterCutoff_tsupport] at hy
-  rw [start, nativeInstallationRemainder_eq_horizontal g g' (initialCriticalGraph hn δ u b) u H D m
+  rw [start, nativeInstallationRemainder_eq_horizontal g g' (initialCriticalGraph hn δ u b) u H «D» m
     raw.graphGram split μ (A.chart i) (c i) s]
   exact tables.tensor i (c i) s hsR y hz k (hk.trans hJ)
 
@@ -202,7 +202,7 @@ before the terminal installation. After their election, every finite
 realization of those same slow debits with the specified individual C^M
 errors enters the physical scheduler on that single scale. The C¹ closeness
 and embedding conclusions are retained on the chosen horizontal witness. -/
-theorem exists_rawGraph_physicalEntry [CompactSpace M] (hn : 7 ≤ n) (A : BufferedScalarAtlas ι n M)
+theorem exists_rawGraph_physicalEntry [CompactSpace M] (hn : 7 ≤ n) (A : BufferedScalarAtlas «ι» n M)
     (blocks : ℕ → TransferBlock) (g g' : MetricData) (analytic : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ)
     (ha : ∀ r, 0 < analytic r) (b : M → V) {δ : ℝ} (hδ : 0 < δ)
     (hb : ContMDiff IM IV ∞ b) (inject : Function.Injective b)
@@ -220,12 +220,12 @@ theorem exists_rawGraph_physicalEntry [CompactSpace M] (hn : 7 ≤ n) (A : Buffe
       ∀ J : ℕ, (blocks 0).grade ≤ J → ∀ cap : ℝ, 0 < cap →
       ∃ s : {r : ℝ // 0 < r}, (s : ℝ) ≤ cap ∧ ∃ hs : (s : ℝ) ≤ 1,
         RawHorizontalNativeTables A g' (family a) u μ h J (s : ℝ) ∧
-        ∀ (c : ι → X) (F : ℕ → M → Y) (D : ℕ → Debit) (slope : ℕ → ℝ) (m : ℕ),
-          F 0 = initialCriticalGraph hn δ u b → (∀ x v w, (∑ i ∈ Finset.range m, D i x v w) = family a x v w) →
+        ∀ (c : «ι» → X) (F : ℕ → M → Y) («D» : ℕ → Debit) (slope : ℕ → ℝ) (m : ℕ),
+          F 0 = initialCriticalGraph hn δ u b → (∀ x v w, (∑ i ∈ Finset.range m, «D» i x v w) = family a x v w) →
           (∀ i < m, 0 < slope i) → (∀ i ≤ m, ContMDiff IM IY ∞ (F i)) →
-          (∀ i < m, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor (D i)) →
+          (∀ i < m, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor («D» i)) →
           (∀ i < m, ∀ j, ∀ y ∈ A.observationSet c s j, ∀ k ≤ (blocks 0).grade,
-            ‖iteratedFDeriv ℝ k (nativeInstallationStage F D slope i (A.chart j) (c j) s) y‖ ≤
+            ‖iteratedFDeriv ℝ k (nativeInstallationStage F «D» slope i (A.chart j) (c j) s) y‖ ≤
               initialStageTolerance μ slope m (h/2) i) →
           BlockEntrance (PhysicalIterationStandard A c s hs blocks g (F m) ((s : ℝ)*μ))
             PhysicalIterationState.amplitude (PhysicalIterationState.low A c s) 0 (physicalUniformThreshold A blocks analytic ρ hρ)
@@ -245,24 +245,24 @@ theorem exists_rawGraph_physicalEntry [CompactSpace M] (hn : 7 ≤ n) (A : Buffe
   refine ⟨s,min_le_left _ _,hs,?_,?_⟩
   · exact ⟨fun i c t ht ↦ table.tensor i c t (ht.trans hsR),
       fun i c t ht ↦ table.horizontal i c t (ht.trans hsR)⟩
-  · intro c F D slope m start split hslopes maps debits ops
+  · intro c F «D» slope m start split hslopes maps debits ops
     exact rawHorizontalReference_installed_entrance hn A blocks g g' analytic ρ hρ ha
       b δ f u (family a) C a _ raw J grade μ R hμ table c s hs hsR
-      F D slope m start split hslopes maps debits ops
+      F «D» slope m start split hslopes maps debits ops
 
-/-- The horizontal start and the prescribed metric fix one height embedding,
+/-- Compactness and the prescribed metric fix one height embedding,
 one reduced metric, and one C¹ horizontal reference before the physical
 prices are chosen. For these data the raw graph pays the native slow-error
 tables and gives the first block entrance after the stated finite stages. -/
 theorem exists_rawGraph_physicalEntry_of_horizontalStart [T2Space M] [CompactSpace M]
-    (hn : 7 ≤ n) (g : MetricData) (hstart : Reference.Draft.horizontalStart n M) :
+    (hn : 7 ≤ n) (g : MetricData) :
     ∃ b : M → V, ContMDiff IM IV ∞ b ∧ IsEmbedding b ∧
       (∀ x, Function.Injective (mfderiv IM IV b x)) ∧
     ∃ δ : ℝ, 0 < δ ∧ ∃ g' : MetricData,
       (∀ x v w, g'.inner x v w = g.inner x v w - δ^2 * inducedMetric (I := IM) b x v w) ∧
       (∀ x v, (1/2 : ℝ) * g.inner x v v ≤ g'.inner x v v) ∧
     ∃ f : M → U, Reference.Draft.c1Realizes g' f ∧
-    ∀ (A : BufferedScalarAtlas ι n M) (blocks : ℕ → TransferBlock)
+    ∀ (A : BufferedScalarAtlas «ι» n M) (blocks : ℕ → TransferBlock)
       (analytic : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ) (ha : ∀ r, 0 < analytic r)
       (K : ℝ), 0 ≤ K →
     let h := physicalInitialAmplitude A blocks analytic ρ hρ
@@ -276,19 +276,19 @@ theorem exists_rawGraph_physicalEntry_of_horizontalStart [T2Space M] [CompactSpa
       ∀ J : ℕ, (blocks 0).grade ≤ J → ∀ cap : ℝ, 0 < cap →
       ∃ s : {r : ℝ // 0 < r}, (s : ℝ) ≤ cap ∧ ∃ hs : (s : ℝ) ≤ 1,
         RawHorizontalNativeTables A g' (family a) u μ h J (s : ℝ) ∧
-        ∀ (c : ι → X) (F : ℕ → M → Y) (D : ℕ → Debit) (slope : ℕ → ℝ) (m : ℕ),
-          F 0 = initialCriticalGraph hn δ u b → (∀ x v w, (∑ i ∈ Finset.range m, D i x v w) = family a x v w) →
+        ∀ (c : «ι» → X) (F : ℕ → M → Y) («D» : ℕ → Debit) (slope : ℕ → ℝ) (m : ℕ),
+          F 0 = initialCriticalGraph hn δ u b → (∀ x v w, (∑ i ∈ Finset.range m, «D» i x v w) = family a x v w) →
           (∀ i < m, 0 < slope i) → (∀ i ≤ m, ContMDiff IM IY ∞ (F i)) →
-          (∀ i < m, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor (D i)) →
+          (∀ i < m, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor («D» i)) →
           (∀ i < m, ∀ j, ∀ y ∈ A.observationSet c s j, ∀ k ≤ (blocks 0).grade,
-            ‖iteratedFDeriv ℝ k (nativeInstallationStage F D slope i (A.chart j) (c j) s) y‖ ≤
+            ‖iteratedFDeriv ℝ k (nativeInstallationStage F «D» slope i (A.chart j) (c j) s) y‖ ≤
               initialStageTolerance μ slope m (h/2) i) →
           BlockEntrance (PhysicalIterationStandard A c s hs blocks g (F m) ((s : ℝ)*μ))
             PhysicalIterationState.amplitude (PhysicalIterationState.low A c s) 0 (physicalUniformThreshold A blocks analytic ρ hρ)
             ρ 0 (PhysicalIterationState.first h hp hsmall) := by
   obtain ⟨b,hb,hemb,hdb⟩ := Reference.heightExists_of_compact (n := n) (M := M)
   obtain ⟨δ,hδ,g',reserved,half⟩ := Reference.exists_reserved_height_metric g b hb
-  obtain ⟨f,hf,H2⟩ := Reference.exists_c1_reference_of_horizontalStart (by omega : 3 ≤ n) g' hstart
+  obtain ⟨f,hf,H2⟩ := Reference.exists_c1_reference (by omega : 3 ≤ n) g'
   refine ⟨b,hb,hemb,hdb,δ,hδ,g',reserved,half,f,hf,?_⟩
   intro A blocks analytic ρ hρ ha K hK
   exact exists_rawGraph_physicalEntry hn A blocks g g' analytic ρ hρ ha
@@ -297,7 +297,7 @@ theorem exists_rawGraph_physicalEntry_of_horizontalStart [T2Space M] [CompactSpa
 /-- After the terminal graph and material scale have been attained, later
 block prices and reference-jet caps may be elected using that same map.
 The first block, first height and actual entrance state are preserved. -/
-theorem exists_reference_tail_at_installed_entrance (A : BufferedScalarAtlas ι n M) (c : ι → X)
+theorem exists_reference_tail_at_installed_entrance (A : BufferedScalarAtlas «ι» n M) (c : «ι» → X)
     (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1) (g : MetricData)
     (Fstar : M → Y) (hstar : ContMDiff IM IY ∞ Fstar) (μ : ℝ)
     (first tail : ℕ → TransferBlock) (identical : tail 0 = first 0)
