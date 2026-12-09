@@ -50,8 +50,14 @@ theorem actual_plane_normalization_schur
       rw [map_sub,map_smul,hl,smul_eq_mul,mul_one,sub_self]⟩
     refine ⟨w,?_⟩
     change L (v-l v • u) = z
-    rw [map_sub,map_smul,hrad,smul_zero,sub_zero]
-    exact hv
+    rw [map_sub,map_smul,hrad]
+    apply ContinuousLinearMap.ext
+    intro a
+    apply Subtype.ext
+    have h := congrArg (fun B : (A u).ker →L[ℝ] (A u).rangeᗮ => (B a : H)) hv
+    simpa only [ContinuousLinearMap.sub_apply,ContinuousLinearMap.smul_apply,
+      ContinuousLinearMap.zero_apply,Submodule.coe_sub,Submodule.coe_smul,
+      Submodule.coe_zero,smul_zero,sub_zero] using h
   · have hs : Function.Surjective l := fun t => ⟨t • u,by
       rw [map_smul,hl,smul_eq_mul,mul_one]⟩
     have hd := l.toLinearMap.finrank_range_add_finrank_ker
@@ -186,7 +192,7 @@ theorem exists_original_signed_projective_sheet_below_high_point
     (isOpen_lt continuous_const ((continuous_original_stress_sign W C τ s).comp hshift))
   have hG0 : (0 : P) ∈ G := by
     change (u : X) + ((0 : P) : X) ∈ sheet ∧ _
-    simpa only [Submodule.coe_zero,add_zero] using And.intro huSheet hSign
+    simpa only [shift,Submodule.coe_zero,add_zero] using And.intro huSheet hSign
   obtain ⟨γ,hγ0,hγa,hnear⟩ := guarded_transverse_exact_corank_arc hr (A u) hsquare hk
     (A.comp P.subtypeL) honto G (hG.mem_nhds hG0)
   obtain ⟨t,hcor,hguard,hregular⟩ := hnear.exists
@@ -200,7 +206,7 @@ theorem exists_original_signed_projective_sheet_below_high_point
     intro hz
     simpa [hz] using hvSign
   obtain ⟨ell,hell⟩ := Module.Projective.exists_dual_eq_one ℝ hvne
-  obtain ⟨D,hd,he,hplane,han,hreg⟩ := exists_original_signed_projective_sheet
+  obtain ⟨D,hd,he,hplane,han,hreg⟩ := exists_original_signed_projective_sheet (r := r)
     W C A hsquare hactual P v ell.toContinuousLinearMap hell τ s sheet hSheet hvSheet hvSign
     (by rw [hAv]; exact hcor) (by rw [hAv]; exact hregular)
   exact ⟨D,hd,hplane,han,hreg⟩
@@ -221,8 +227,9 @@ theorem ExactSignedProjectiveSheet.immersive
     Function.Injective (fderiv ℝ D.φ y) := by
   have hφ : DifferentiableAt ℝ D.φ y :=
     (D.smooth.contDiffAt (D.openU.mem_nhds hy)).differentiableAt (by simp)
-  have he : (fun z => D.read (D.φ z)+D.offset) =ᶠ[𝓝 y] id :=
-    (D.openU.mem_nhds hy).mono fun z hz => D.read_eq z hz
+  have he : (fun z => D.read (D.φ z)+D.offset) =ᶠ[𝓝 y] id := by
+    filter_upwards [D.openU.mem_nhds hy] with z hz
+    exact D.read_eq z hz
   have hd := (D.read.hasFDerivAt.comp y hφ.hasFDerivAt).add_const D.offset
   have hi : HasFDerivAt id (D.read.comp (fderiv ℝ D.φ y)) y :=
     hd.congr_of_eventuallyEq he.symm
