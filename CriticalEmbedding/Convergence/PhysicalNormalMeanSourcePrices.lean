@@ -1,4 +1,5 @@
 import CriticalEmbedding.Convergence.PhysicalSpatialQuarticAssembly
+import CriticalEmbedding.Convergence.PhysicalTerminalFrameStrength
 import GlobalEmbedding.Paper.SymmetricSquareLinearMap
 
 /-! Local prices for the same physical grid, signed mean and already
@@ -218,6 +219,71 @@ theorem exists_physicalMixedSite_terminal_sourceRowGeometry [DecidableEq κ]
       r fine hFine smallFine p phase wave).2 i
   refine ⟨native.1,native.2.1,?_⟩
   simpa only [frame,same] using native.2.2
+/-- At the attained mean scale the original terminal history pays the installed
+Hessian and the separate frame and strength prices for this cell. -/
+theorem exists_physicalMixedSite_terminal_sourceRowGeometry_of_history [DecidableEq κ]
+    (A : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+    (m N J : ℕ) (hJ : 1 ≤ J) (order : N ≤ J) (hist : ShapePrices)
+    (basisCost cutoffCost : Fin q → ℝ≥0) (L a R Smodel Emax : ℝ) (ha : 0 < a)
+    (models : Set Model) (compact : IsCompact models)
+    (span : ∀ T ∈ models, Submodule.span ℝ (Set.range (fun uv : X × X ↦ T uv.1 uv.2)) = ⊤) :
+    ∃ η α radius R₀ framePrice strengthPrice Czero : ℝ, 0 < η ∧ 0 < α ∧ 0 < radius ∧ radius ≤ 1 ∧
+      0 ≤ R₀ ∧ 0 ≤ framePrice ∧ 0 ≤ strengthPrice ∧ 0 ≤ Czero ∧
+      ∀ (K U : Set X) (initial : MainPacket.Event Label d₀ → ℝ) (w : Win)
+        (f : OldFrame n (criticalDim n) q) (history : ShapeInputs J K U initial hist w f), w.μ ≤ η →
+      TerminalOldOperatorMaterials J w.domain w.observations f basisCost cutoffCost →
+      ∀ K₀ KC : ℝ, let fee := K₀/w.C^2+KC*(w.eOld+w.t+w.μ)
+      fee ≤ α/2 → fee ≤ Emax → JetBudget J nativeScale w.domain w.observations (shapeResidual w f) fee →
+      JetBudget J nativeScale w.domain w.observations (terminalShapeModel w f) Smodel →
+      (∀ y ∈ w.observations, terminalShapeModel w f y ∈ models) →
+      ∀ (i : ι) (c : ι → X), c i = w.center → ∀ Ω Z : Set X, IsOpen Ω → Z ⊆ Ω →
+      Ω ⊆ w.observations → Ω ⊆ A.observationSet c w.scale i →
+      ∀ (F : M → Y) (hF : ContMDiff IM IY ∞ F),
+      (∀ y ∈ Ω, F ∘ ((A.chart i).symm : X → M) =ᶠ[𝓝 (w.point y)]
+        NativeShapePhysicalization.physicalUpdate history.physicalOld (w.μ⁻¹ • w.Z) w.center w.scale w.μ) →
+      (∀ x v, |originalResidual g F x v v| ≤ (1/2 : ℝ)*g.inner x v v) →
+      NativeReferenceSecondThird A c w.scale R F →
+      ∀ (blocks : ℕ → TransferBlock) (r : ℕ) (p : State) (ρ : ℝ), (blocks r).grade = m →
+      PhysicalCorrectionOrderAt A c w.scale blocks g F w.μ L a ρ r N p → ‖p.low A c w.scale‖ ≤ radius →
+      let b := p.width*p.amplitude^(blocks r).ε
+      2*b ≤ A.radius →
+      PhysicalIterationStandard A c w.scale history.valid.scale_le blocks g F ((w.scale:ℝ)*w.μ) r p →
+      (blocks r).ε = blockExponent r/2048 → PhysicalFeedbackParameters n r →
+      ∀ (windows : MixedPriceGeometry A) (fine : ℝ) (hFine : 0 ≤ fine)
+        (smallFine : 2*fine ≤ blockExponent r/4096) (phase : ι → κ → X → ℝ) (wave : ι → κ → ℝ),
+      let site := physicalMixedSite A windows c w.scale history.valid.scale_le (blocks r) g F hF
+        w.μ history.valid.μ_pos history.valid.μ_le r fine hFine smallFine p phase wave
+      let G := site.G ∘ ((site.chart i).symm : X → M)
+      let frame := carrierTransportedFrame (nativeReferenceMap A c w.scale F i) G (terminalCarrierFrame w f)
+      let v := Real.sqrt (site.amplitude^(blockExponent r))
+      ∀ {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+        (j : S ≃ₗ[ℝ] SymmetricSquare X),
+      v ≤ b ∧ v ≤ 1 ∧
+        PhysicalSourceRowGeometry j site.slope G frame (terminalHeldStrength f w.C) Ω Z v v N
+          (a^2) (max L 1) R₀ (physicalShapeRieszPrice j/(α/4)) framePrice strengthPrice ∧
+        (∀ t : Fin q, ∀ x ∈ Ω, ‖normalizedNormalShapeRow site.slope G
+          (physicalShapeColumns frame (terminalHeldStrength f w.C) t) x‖ ≤ Czero) ∧
+        (∀ x ∈ Ω, ∀ z : E q, (α/4)*‖z‖ ≤
+          ‖normalRowSynthesis site.slope G (physicalShapeColumns frame (terminalHeldStrength f w.C)) x z‖) := by
+  obtain ⟨η,α,radius,R₀,F₀,E₀,Czero,hη,hα,hr,hr₁,hR₀,hF₀,hE₀,hCzero,buy⟩ :=
+    exists_terminal_material_sourceRowGeometry_of_history (Reg := Reg) (Id := Label)
+      (Donor := Donor) (Copy := Copy) (d := d₀) A g m N J hJ order hist basisCost cutoffCost
+      L a R Smodel Emax ha models compact span
+  refine ⟨η,α,radius,R₀,F₀,E₀,Czero,hη,hα,hr,hr₁,hR₀,hF₀,hE₀,hCzero,?_⟩
+  intro K U initial w f history small material K₀ KC fee half bound residual model belongs
+    i c center Ω Z openΩ sample inside body F hF installed relative lowRef blocks r p ρ
+    hm source low b hbuf std exp P windows fine hFine smallFine phase wave site G frame v S _ _ _ j
+  have widths := std.feedback_windows exp P (C := 1) (Δ := p.amplitude^P.detLoss) (x := blockExponent r)
+    zero_lt_one (by rw [one_mul]) (Or.inl rfl)
+  let width : Pos := ⟨v, Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
+  have native := buy K U initial w f history small material K₀ KC half bound residual model belongs
+    i c center Ω Z openΩ sample inside body F hF installed relative lowRef blocks r p ρ
+    hm source low hbuf width v widths.2.2.1 le_rfl j
+  have same : G = nativeReferenceMap A c w.scale (physicalSourceComparison A w.scale (blocks r) g F w.μ p) i :=
+    (physicalMixedSite_sourceComparison A windows c w.scale history.valid.scale_le (blocks r) g F hF
+      w.μ history.valid.μ_pos history.valid.μ_le r fine hFine smallFine p phase wave).2 i
+  refine ⟨widths.2.2.1, widths.2.2.1.trans widths.2.2.2.1, ?_⟩
+  simpa only [frame, same] using native
 end TerminalMeanScale
 
 section Mask
@@ -2379,6 +2445,7 @@ end Consumer
 #print axioms physicalMixedSite_sourceComparison
 #print axioms exists_terminal_sourceRowGeometry_at_mean_scale
 #print axioms exists_physicalMixedSite_terminal_sourceRowGeometry
+#print axioms exists_physicalMixedSite_terminal_sourceRowGeometry_of_history
 #print axioms placedNormalMean_grid_support
 #print axioms NormalGridMeanMaterial.sourcePrices
 #print axioms NativeGridSeedCosts.withGridNormalMeans_movement0
