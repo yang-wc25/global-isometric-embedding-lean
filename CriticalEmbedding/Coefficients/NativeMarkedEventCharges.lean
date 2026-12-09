@@ -127,7 +127,7 @@ theorem carried_invoice_event_jets
           funext fun x => (mixed_pair_invoices_zero T H L id j i k h ch x).2
         rwa [eqn]
       | inr j =>
-        have both : JetBudget J r U K (fun x => if id i.1=id j.1 then
+        have both : JetBudget J r U K (fun x => if (i.1 : Fin (m+1)) = (j.1 : Fin (m+1)) then
             masterInvoiceScalar H i h x*masterInvoiceScalar H j k x else 0) R := by
           split_ifs
           · exact JetBudget.smul o seen (scalar i h) (scalar j k)
