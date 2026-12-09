@@ -231,17 +231,8 @@ theorem physicalGridNormalMean_forcing (J : ℕ) (v : Pos) (small : (b:ℝ) ≤ 
     exact ((ForcingJet.zero (n := n) (V := ChartForm X) (N := J) (ell := v) (U := D.domain) (Z := D.domain)).budget.2.2 t ht z hz).trans fee.budget.2.1
 
 private theorem normalGridMean_shape_smooth (a : Fin k) :
-    ContDiffOn ℝ ∞ (normalizedNormalShapeRow L.slope Fc (cols a)) D.domain := by
-  have smoothG : ContMDiff IM 𝓘(ℝ,Y) ∞ L.G :=
-    contMDiff_const_rescale L.reference L.smooth (L.scale : ℝ)⁻¹
-  have smoothFc : ContDiffOn ℝ ∞ Fc D.domain :=
-    (smoothG.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas
-      (nativeChart_mem_maximalAtlas (L.atlas.smoothChart i) (L.center i) L.scale))).contDiffOn.mono D.inside
-  apply contDiffOn_infty.mpr
-  intro d
-  exact contDiffOn_normalizedNormalShapeRow L.slope Fc (cols a) D.openDomain d
-    (smoothFc.of_le (by simp)) ((D.frameSmooth.clm_apply contDiffOn_const).of_le (by simp))
-    (fun z hz ↦ D.normal z hz _)
+    ContDiffOn ℝ ∞ (normalizedNormalShapeRow L.slope Fc (cols a)) D.domain :=
+  RealizedNormalMean.normalizedShapeRow_smooth D a
 
 /-- The original quantities at a single cell and a single material
 mean. Geometry and the uncut stress covector are priced separately.
