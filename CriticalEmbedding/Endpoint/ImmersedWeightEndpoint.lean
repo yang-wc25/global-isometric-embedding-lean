@@ -428,7 +428,12 @@ private theorem immersed_weight_from_paid_geometry (g auxiliary : MetricData) (A
     ImmersedWeightEndpoint g auxiliary A cap R L α radius price hcap := by
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
   intro a P raw hs cb db height
-  obtain ⟨reserve,hr,chord,value,family⟩ := endpoint P raw hs cb db (by with_unfolding_all exact height)
+  have hen : (fun x : M => (NNNorm.toENorm : ENorm (TangentSpace IM x))) =
+      (fun x : M => (SeminormedAddGroup.toESeminormedAddMonoid.toENorm : ENorm (TangentSpace IM x))) :=
+    funext fun x => DFunLike.ext _ _ fun v => rfl
+  obtain ⟨reserve,hr,chord,value,family⟩ := endpoint P raw hs cb db (by
+    rw [← hen]
+    exact height)
   have cost : 0 ≤ ‖P‖*price := mul_nonneg (norm_nonneg _) hprice.le
   have shrink : (‖P‖*price)*min reserve radius ≤ (‖P‖*price)*reserve :=
     mul_le_mul_of_nonneg_left (min_le_left _ _) cost
