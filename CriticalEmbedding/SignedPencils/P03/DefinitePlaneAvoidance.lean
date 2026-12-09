@@ -121,14 +121,15 @@ theorem testPlaneGraph_bad_image_null (D W : Submodule ℝ X) (h : IsCompl D W)
             (f := fun L : T => (L,p.2)) (f' := inc) (g := f) (g' := fderiv ℝ f p)
             p.1 derivative hi
       have heval : HasFDerivAt (fun L : T => θ (γ p.2)-L (π (γ p.2))) eval p.1 := by
-        have constant : HasFDerivAt (fun _ : T => θ (γ p.2)) (0 : T →L[ℝ] W) p.1 :=
-          hasFDerivAt_const (θ (γ p.2)) p.1
         have linear : HasFDerivAt (fun L : T => L (π (γ p.2)))
             (ContinuousLinearMap.apply ℝ W (π (γ p.2))) p.1 :=
           ContinuousLinearMap.hasFDerivAt (𝕜 := ℝ) (E := T) (F := W)
             (ContinuousLinearMap.apply ℝ W (π (γ p.2)))
         with_unfolding_all
-          simpa only [zero_sub] using constant.sub linear
+          exact HasFDerivAt.const_sub (𝕜 := ℝ) (E := T) (F := W)
+            (f := fun L : T => L (π (γ p.2)))
+            (f' := ContinuousLinearMap.apply ℝ W (π (γ p.2))) (x := p.1)
+            linear (θ (γ p.2))
       exact hd.unique heval
     have honto : Function.Surjective (fderiv ℝ f p) := by
       intro w
@@ -271,3 +272,4 @@ theorem exists_unit_signed_mixedStress_highNode_avoiding_images {ι : Type*} [Co
 end PhysicalStress
 
 end CriticalEmbedding.SignedPencils.P03
+
