@@ -1,0 +1,62 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-accel-1-1796817592022",
+  "timestamp_utc": "2026-12-09T12:02:15Z",
+  "commit_sha": "8980b8d5c9427652f678af743a31365130bc491f",
+  "worker_session": "lean-accel-1",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 11,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.PhysicalMaterialCenterReadings"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.exists_mixed_riesz_pencil_regular_ray",
+    "CriticalEmbedding.Convergence.materialCenterCoefficientMatrix_det_ne_zero_of_injective",
+    "CriticalEmbedding.Convergence.exists_material_mixed_center_regular_radial_line",
+    "CriticalEmbedding.Convergence.exists_material_mixed_word_radial_sublevel",
+    "CriticalEmbedding.Convergence.exists_material_mixed_word_from_installed_sheets"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/PhysicalMaterialCenterReadings.lean": {
+      "bytes": 43762,
+      "git_blob_sha": "3c6dc0b56317050a84864aed92cd9d78c458ba86"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.PhysicalMaterialCenterReadings",
+      "exit_code": 1,
+      "duration_sec": 127.59,
+      "output_bytes": 1244041
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 104290,
+      "git_blob_sha": "862c7dbe6f751ea6b6824ea5bd7607f9ae48c4dd"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 164.25
+}
