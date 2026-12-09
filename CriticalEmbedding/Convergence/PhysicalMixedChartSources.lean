@@ -9,6 +9,15 @@ open Set Filter Function Manifold IsManifold Bundle GlobalEmbedding.Paper Global
 open scoped BigOperators ContDiff Topology
 namespace CriticalEmbedding.Convergence
 open Endpoint Installation Correction.Phase1 Smoothing
+set_option synthInstance.maxHeartbeats 120000
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance pmcsDualXNorm {n : ℕ} : NormedAddCommGroup (E n →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance pmcsDualXSpace {n : ℕ} : NormedSpace ℝ (E n →L[ℝ] ℝ) := inferInstance
+private local instance pmcsChartFormNorm {n : ℕ} : NormedAddCommGroup (ChartForm (E n)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance pmcsChartFormSpace {n : ℕ} : NormedSpace ℝ (ChartForm (E n)) := inferInstance
 
 variable {n : ℕ} {κ «ι» M : Type*} [DecidableEq κ] [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M]
@@ -95,7 +104,7 @@ theorem MixedPhysicalWeight.realVelocity_chart_transition (U : Weight) (L : Site
         have goneR := (same (U.weight.realField k)).symm.trans zeroR
         have goneI := (same (U.weight.imagField k)).symm.trans zeroI
         funext c
-        simp [weightFourierVelocity,weightRealSlot,weightImagSlot,demodulatedVelocity,zeroR,zeroI,goneR,goneI]
+        simp [R,weightFourierVelocity,weightRealSlot,weightImagSlot,demodulatedVelocity,zeroR,zeroI,goneR,goneI]
   unfold realVelocityCoefficients
   rw [eq]
 
@@ -200,7 +209,7 @@ theorem MixedPhysicalWeight.materialAgreement_of_pullback (U : Weight) (L : Site
     (wavelength : κ → ℝ) {a b : «ι»} {z : X} (hz : z ∈ (L.chart a).target)
     (hit : (L.chart a).symm z ∈ (L.chart b).source) :
     U.materialAgreement (L.withMaterialPhases phase wavelength) a b z := by
-  apply U.materialAgreement_of_character _ (fun l x ↦ Complex.exp (Complex.I*((phase l x/wavelength l : ℝ):ℂ)))
+  apply U.materialAgreement_of_character (L.withMaterialPhases phase wavelength) (fun l x ↦ Complex.exp (Complex.I*((phase l x/wavelength l : ℝ):ℂ)))
     _ hz hit
   intro b k l hs y hy hp
   rfl
@@ -211,9 +220,9 @@ and its preselected sampling sets remain available. -/
 def MixedIntegerWord.withFoldedSource («D» : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X) (L : Site)
     (U V Z : Weight) (stage : Fin 3) (mask : X → ℝ) : Word :=
   let a := «D».source
-  {«D» with forcing := quarticFoldedSourceRows j (U.carriers (L.phase a) (L.wavelength a))
+  {«D» with forcing := (quarticFoldedSourceRows j (U.carriers (L.phase a) (L.wavelength a))
     (V.carriers (L.phase a) (L.wavelength a)) (Z.carriers (L.phase a) (L.wavelength a))
-    (L.chart a) (L.chart a) «D».label stage mask}
+    (L.chart a) (L.chart a) «D».label stage mask)}
 
 /-- All cross-chart readings used by the mixed solver are now conclusions
 of the single source construction on the global material phases. -/
