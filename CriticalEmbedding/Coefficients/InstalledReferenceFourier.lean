@@ -84,7 +84,8 @@ theorem nativeFourierTable_public_phase {X : Type*} (point : X → M) (l : Publi
     rcases l with ⟨a,k⟩
     fin_cases a <;> simp [masterSlowMap,basicInput]
   fin_cases i <;>
-    change dotProduct (fun j => ((extendRegister (S := ℤ) _ _ j : ℤ) : ℝ)) _ = _ <;>
+    change dotProduct (fun j => ((extendRegister (S := ℤ) _ _ j : ℤ) : ℝ))
+      (masterSlowMap (fundedTorusAxis n) raw (point x)) = _ <;>
     rw [dot_extend,publicScalar_eq] <;> simp only [hr,firstPublic,secondPublic]
 
 /-- Only the earlier pulse energy and slow amplitudes of the installation
@@ -166,7 +167,8 @@ theorem nativeFourierTable.preserves_slice_energy {X Pulse : Type*} (point : X �
   have hΩ (v : NormalCoefficientParameters n) (y : M × Pulse) (i : OldLine n) (u : FourEnergy) :
       Ω v y i u ∈ Nrm y.1 := seed.deformed_normal v i y.1 u
   have energy (i : OldLine n) (x : X) : (∑ k : Fin 4, ‖A i (point x,pulse x) (EuclideanSpace.single k 1)‖^2)
-      = R i (point x,pulse x)^2 := by simpa only [A,R,one_pow] using seed.energy (point x)
+      = R i (point x,pulse x)^2 := by
+    simpa only [A,R,one_pow,seedColumnEnergy,columnEnergy] using seed.energy (point x)
   have paid (i : OldLine n) (x : X) : (1/2:ℝ)*(∑ k : Fin 2,
       (‖(nativeFourierTable D raw z seed point).cosAccel i x k‖^2+‖(nativeFourierTable D raw z seed point).sinAccel i x k‖^2)/
         (TerminalFourierData.harmonicOrder k:ℝ)^2) = R i (point x,pulse x)^2 :=

@@ -240,7 +240,7 @@ theorem neighborhood_good [BoundarylessManifold I M] (large : 4≤n)
   have he : IsOpen e.target := isOpen_extChartAt_target (I := I) c
   have hc := mem_extChartAt_source (I := I) c
   have h₀ : y₀∈e.target := e.map_source hc
-  have hmat := contMDiffOn_extChartAt_symm (I := I) c
+  have hmat := contMDiffOn_extChartAt_symm (I := I) (n := ∞) c
   obtain ⟨U,hU,hyU,hUt,F,hF,frame⟩ :=
     sourceChart b D raw z m ρ θ d ds δ C code ε hf hd hs onto c s
   obtain ⟨W,hW,hyW,hWt,_,normal⟩ :=
