@@ -47,6 +47,87 @@ def RegisteredSignedSheet (A : Data) (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
     (groups : InstalledGroupFrames a hC τ sign patch.carrier β mask),
     finrank ℝ plane=n/9 ∧ AnalyticOnNhd ℝ patch.φ patch.U ∧ ∀ g, (groups.mark g).u∈patch.carrier
 
+/-- Transport the actual residual kernel between cotangent bases and apply
+the positive and negative inertia estimates to the preimage of the same
+installed stress. Only residual forms are tested for rank and inertia. -/
+theorem registered_signed_groups_from_local_residual
+    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    (A : Data) (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) (basis : Basis (Fin n) ℝ X)
+    (B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ)) (hB : A.held=B)
+    (β : Label → X) (mask : Label → ℝ) (J b e l : ℕ)
+    (hlow : n/20-1≤finrank ℝ (span ℝ (range β)))
+    (hupp : finrank ℝ (span ℝ (range β))≤l)
+    (hlabels : ∀ L : Finset Label, L.card=b → span ℝ (measuredTerminalLabel β '' (L : Set Label))=⊤)
+    (hcount : e+b≤(Finset.univ.filter (fun i => mask i≠0)).card+1)
+    (hsquares : ∀ L : Finset Label, L.card=e → (∀ i∈L, mask i≠0) →
+      span ℝ (heldCubicSquare (measuredHeldForms basis B) (span ℝ (range β))
+        (measuredTerminalLabel β) mask '' (L : Set Label))=⊤)
+    (htwo : ∀ u v : X, LinearIndependent ℝ ![u,v] →
+      finrank ℝ (doubleStressKernel (measuredHeldForms basis B) u v)≤J)
+    (hrank : let W := measuredHeldForms basis B
+      let D := measuredHeldResidual basis B (A.residual.domRestrict B.ker)
+      ∀ w : D.ker, w ≠ 0 → 97*n/100 ≤ finrank ℝ (kernelForm W D w).range)
+    (hindices : let W := measuredHeldForms basis B
+      let D := measuredHeldResidual basis B (A.residual.domRestrict B.ker)
+      ∀ w : D.ker, w ≠ 0 → n/9 ≤ signedInertiaIndex (materialStressQuadratic W D w) 1 ∧
+        n/9 ≤ signedInertiaIndex (materialStressQuadratic W D w) (-1)) :
+    let γ := fun i => pencilBasisCoordinates basis (terminalCovectorBasis A.primal) (β i)
+    RegisteredMaterialGroupConclusion A j γ mask J b e l →
+    ∃ a : InstalledPencilRows j (A.full j) (terminalCovectorBasis A.primal) A.held A.residual,
+      a.source=registeredStressCoordinates A.primal j ∧ a.target=A.split ∧ a.heldTensorEntries ∧
+      ∃ hC : Function.Surjective (A.full j), ∀ τ : (A.full j).ker, τ≠0 →
+        RegisteredSignedSheet A j a hC τ 1 γ mask ∧ RegisteredSignedSheet A j a hC τ (-1) γ mask := by
+  subst B
+  intro γ hselected
+  let c := terminalCovectorBasis A.primal
+  let W := measuredHeldForms c A.held
+  let D := measuredHeldResidual c A.held (A.residual.domRestrict A.held.ker)
+  obtain ⟨hlo,hup,hgen,hcard,herase⟩ := measured_signed_label_inputs_change_basis
+    basis c A.held β mask b e l hlow hupp hlabels hcount hsquares
+  let e := pencilBasisCoordinates basis c
+  have h₂ (u v : Cov) (h : LinearIndependent ℝ ![u,v]) :
+      finrank ℝ (doubleStressKernel W u v) ≤ J := by
+    have hi : LinearIndependent ℝ ![e.symm u,e.symm v] := by
+      convert h.map' e.symm.toLinearMap (LinearMap.ker_eq_bot.mpr e.symm.injective) using 1
+      funext i
+      fin_cases i <;> rfl
+    have hd : finrank ℝ (doubleStressKernel W u v) =
+        finrank ℝ (doubleStressKernel (measuredHeldForms basis A.held) (e.symm u) (e.symm v)) := by
+      simpa only [e.apply_symm_apply] using
+        measuredDoubleKernelBasis_finrank basis c A.held (e.symm u) (e.symm v)
+    exact hd.trans_le (htwo _ _ hi)
+  have h₁ := measured_single_stress_kernel_bound_of_double_all_dimensions c A.held h₂
+  let K := measuredResidualBasisEquiv basis c A.held (A.residual.domRestrict A.held.ker)
+  have h₃ (q : D.ker) (hq : q ≠ 0) : 97*n/100 ≤ finrank ℝ (kernelForm W D q).range := by
+    obtain ⟨w,rfl⟩ := K.surjective q
+    have hw : w ≠ 0 := fun hz => hq (hz ▸ K.map_zero)
+    exact (hrank w hw).trans_eq
+      (measuredResidualBasisEquiv_rank basis c A.held (A.residual.domRestrict A.held.ker) w).symm
+  obtain ⟨a,hsource,htarget,hrows,hC,hgroups⟩ :=
+    hselected hlo hup hgen hcard herase h₁ h₂ h₃
+  refine ⟨a,hsource,htarget,hrows,hC,?_⟩
+  intro τ hτ
+  let w := K.symm (a.groupKernel τ)
+  have hw : w ≠ 0 := by
+    intro hz
+    have hk := K.apply_symm_apply (a.groupKernel τ)
+    change K w = a.groupKernel τ at hk
+    rw [hz,map_zero] at hk
+    exact hτ (a.groupKernel.injective (hk.symm.trans a.groupKernel.map_zero.symm))
+  obtain ⟨hp,hn⟩ := hindices w hw
+  let T := measuredHeldBasisEquiv basis c A.held
+  have he : T w.val = (a.groupKernel τ : W) :=
+    congrArg Subtype.val (K.apply_symm_apply (a.groupKernel τ))
+  have hindex (sign : ℝ) :
+      signedInertiaIndex (physicalStressBilinear j (A.full j) τ).toQuadraticMap sign =
+        signedInertiaIndex (w.val : LinearMap.BilinForm ℝ X).toQuadraticMap sign := by
+    have h := measuredHeldBasisEquiv_signedIndex basis c A.held w.val sign
+    change signedInertiaIndex (T w.val : LinearMap.BilinForm ℝ Cov).toQuadraticMap sign = _ at h
+    rw [he] at h
+    change signedInertiaIndex (kernelForm W D (a.groupKernel τ)).toQuadraticMap sign = _ at h
+    rwa [a.groupForm] at h
+  exact ⟨hgroups τ 1 (by rw [hindex]; exact hp),hgroups τ (-1) (by rw [hindex]; exact hn)⟩
+
 /-- Consume the original pointwise native estimates in its own cotangent
 basis. The equality of held tables is a full operator equality; its
 primitive columns are supplied by the physical registered-row comparison.
@@ -79,49 +160,14 @@ theorem registered_signed_groups_from_local_coordinates
       a.source=registeredStressCoordinates A.primal j ∧ a.target=A.split ∧ a.heldTensorEntries ∧
       ∃ hC : Function.Surjective (A.full j), ∀ τ : (A.full j).ker, τ≠0 →
         RegisteredSignedSheet A j a hC τ 1 γ mask ∧ RegisteredSignedSheet A j a hC τ (-1) γ mask := by
-  subst B
-  intro γ hselected
-  let c := terminalCovectorBasis A.primal
-  let W := measuredHeldForms c A.held
-  let D := measuredHeldResidual c A.held (A.residual.domRestrict A.held.ker)
-  obtain ⟨hlo,hup,hgen,hcard,herase⟩ := measured_signed_label_inputs_change_basis
-    basis c A.held β mask b e l hlow hupp hlabels hcount hsquares
-  obtain ⟨h₁,h₂,h₃⟩ := measured_residual_bounds_change_basis basis c A.held D J (97*n/100)
-    hone htwo hwhole
-  obtain ⟨a,hsource,htarget,hrows,hC,hgroups⟩ :=
-    hselected hlo hup hgen hcard herase h₁ h₂ h₃
-  refine ⟨a,hsource,htarget,hrows,hC,?_⟩
-  intro τ hτ
-  let T := measuredHeldBasisEquiv basis c A.held
-  let w : measuredHeldForms basis A.held := T.symm (a.groupKernel τ : W)
-  have hw : w≠0 := by
-    intro hz
-    have hy : (a.groupKernel τ : W)=0 := by
-      calc
-        (a.groupKernel τ : W)=T w := (T.apply_symm_apply (a.groupKernel τ : W)).symm
-        _=0 := by rw [hz,map_zero]
-    have hk : a.groupKernel τ=0 := Subtype.ext hy
-    exact hτ (a.groupKernel.injective (hk.trans a.groupKernel.map_zero.symm))
-  obtain ⟨hp,hn⟩ := hindices w hw
-  have hindex (sign : ℝ) :
-      signedInertiaIndex (physicalStressBilinear j (A.full j) τ).toQuadraticMap sign=
-        signedInertiaIndex (w : LinearMap.BilinForm ℝ X).toQuadraticMap sign := by
-    have h := measuredHeldBasisEquiv_signedIndex basis c A.held w sign
-    change signedInertiaIndex (T (T.symm (a.groupKernel τ : W)) : LinearMap.BilinForm ℝ Cov).toQuadraticMap sign=
-      signedInertiaIndex (w : LinearMap.BilinForm ℝ X).toQuadraticMap sign at h
-    rw [T.apply_symm_apply] at h
-    change signedInertiaIndex (kernelForm W D (a.groupKernel τ)).toQuadraticMap sign=
-      signedInertiaIndex (w : LinearMap.BilinForm ℝ X).toQuadraticMap sign at h
-    rw [a.groupForm] at h
-    exact h
-  have hsize : n/9≤n/8 := by omega
-  constructor
-  · apply hgroups τ 1
-    rw [hindex]
-    exact hsize.trans hp
-  · apply hgroups τ (-1)
-    rw [hindex]
-    exact hsize.trans hn
+  have hsize : n/9 ≤ n/8 := by omega
+  refine registered_signed_groups_from_local_residual A j basis B hB β mask J b e l hlow hupp hlabels
+    hcount hsquares htwo ?_ ?_
+  · intro w hw
+    exact hwhole w.val (fun hz => hw (Subtype.ext hz))
+  · intro w hw
+    obtain ⟨hp,hn⟩ := hindices w.val (fun hz => hw (Subtype.ext hz))
+    exact ⟨hsize.trans hp,hsize.trans hn⟩
 
 section OriginalMaterial
 

@@ -118,15 +118,32 @@ The definition is valid even where the dimension of that span changes. -/
 def measuredTerminalLabel (β : I → X) (i : I) : span ℝ (range β) :=
   ⟨β i,subset_span ⟨i,rfl⟩⟩
 
-/-- For symmetric forms vanishing at a nonzero direction, evaluation
-at a second, independent direction takes values in the annihilator of
-the first one. The double-kernel bound then bounds the single kernel. -/
-theorem single_stress_kernel_bound_of_double
-    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (hX : 1 < finrank ℝ X)
+/-- In dimension at most one a nonzero direction spans the whole space.
+In higher dimension, evaluation at an independent direction takes the
+single kernel into the annihilator of the first direction. -/
+theorem single_stress_kernel_bound_of_double_all_dimensions
+    (W : Submodule ℝ (LinearMap.BilinForm ℝ X))
     (hsym : ∀ w : W, ∀ x y : X, (w : LinearMap.BilinForm ℝ X) x y = (w : LinearMap.BilinForm ℝ X) y x)
     {J : ℕ} (hdouble : ∀ x y : X, LinearIndependent ℝ ![x,y] →
       finrank ℝ (doubleStressKernel W x y) ≤ J) (x : X) (hx : x ≠ 0) :
     finrank ℝ (W.subtype.flip x).ker ≤ finrank ℝ X - 1 + J := by
+  by_cases hX : 1 < finrank ℝ X
+  case neg =>
+    have hspan : span ℝ ({x} : Set X) = ⊤ := by
+      apply Submodule.eq_top_of_finrank_eq
+      apply le_antisymm (Submodule.finrank_le _)
+      rw [finrank_span_singleton hx]
+      omega
+    have hzero : (W.subtype.flip x).ker = ⊥ := by
+      apply bot_unique
+      intro w hw
+      have hker : span ℝ ({x} : Set X) ≤ (w : LinearMap.BilinForm ℝ X).ker :=
+        Submodule.span_le.mpr (Set.singleton_subset_iff.mpr hw)
+      rw [hspan] at hker
+      change w = 0
+      exact Subtype.ext (LinearMap.ker_eq_top.mp (top_unique hker))
+    rw [hzero,finrank_bot]
+    exact Nat.zero_le _
   obtain ⟨y,hxy⟩ := exists_linearIndependent_pair_of_one_lt_finrank hX hx
   let K := (W.subtype.flip x).ker
   let T := (W.subtype.flip y).comp K.subtype
@@ -149,6 +166,16 @@ theorem single_stress_kernel_bound_of_double
   have ht := T.finrank_range_add_finrank_ker
   change finrank ℝ K ≤ finrank ℝ X - 1 + J
   omega
+
+/-- Specialization of the single-kernel estimate to spaces with an
+independent second direction. -/
+theorem single_stress_kernel_bound_of_double
+    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (hX : 1 < finrank ℝ X)
+    (hsym : ∀ w : W, ∀ x y : X, (w : LinearMap.BilinForm ℝ X) x y = (w : LinearMap.BilinForm ℝ X) y x)
+    {J : ℕ} (hdouble : ∀ x y : X, LinearIndependent ℝ ![x,y] →
+      finrank ℝ (doubleStressKernel W x y) ≤ J) (x : X) (hx : x ≠ 0) :
+    finrank ℝ (W.subtype.flip x).ker ≤ finrank ℝ X - 1 + J :=
+  single_stress_kernel_bound_of_double_all_dimensions W hsym hdouble x hx
 
 /-- Elect one original raw parameter for the complete signed-group step.
 The material form image and terminal labels may depend on both the slow
@@ -217,8 +244,7 @@ theorem ae_supported_material_signed_patches_of_double {n p J b e l : ℕ}
   let W := materialCubicHeld (T s)
   let D := supportedMaterialResidual (T s) hi (C (q,a))
   let P := span ℝ (range (β s))
-  have hdim : 1 < finrank ℝ X := by rw [hX]; omega
-  have hsingle' := single_stress_kernel_bound_of_double W hdim hsym hdouble
+  have hsingle' := single_stress_kernel_bound_of_double_all_dimensions W hsym hdouble
   obtain ⟨hfull,hterminal⟩ := hqa a haΩ hs hi hPlower hsym hsingle' hdouble hrank
   have hhigh := hqh a haΩ hs hi
   have hcone : MaterialCubicConicCharts W D P (β s) (mask s) 96 :=

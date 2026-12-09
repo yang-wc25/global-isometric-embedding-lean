@@ -146,7 +146,7 @@ theorem ae_original_measured_signed_group_patches {n p J b e l : ℕ}
         (β s) (mask s) n J b e l := by
   classical
   let T := fun s => measuredStressMaterialOperator (frame s) (read s)
-  have hall := ae_supported_material_signed_patches (b := b) (e := e) c hc hn hJ anchor hanchor T β mask hX hZ hN
+  have hall := ae_supported_material_signed_patches_of_double (b := b) (e := e) c hc hn hJ anchor hanchor T β mask hX hZ hN
     hmarks O hO (measuredStressMaterialOperator_smooth O frame read hf hr) hβ hmask Ω hΩ C second
     hpivot hΨ hraw hl
   filter_upwards [hall] with q hq
@@ -166,9 +166,9 @@ theorem ae_original_measured_signed_group_patches {n p J b e l : ℕ}
   let D' := (C (q,a)).toLinearMap.comp j.symm.toLinearMap
   have hactual : measuredSignedPatchConclusion W D (β s) (mask s) n J b e l := by
     dsimp only [measuredSignedPatchConclusion]
-    intro hPlower hPupper hlabels hcard herase hsingle hdouble hrank
+    intro hPlower hPupper hlabels hcard herase _ hdouble hrank
     exact hpoint hT hPlower hPupper hlabels hcard herase
-      (measuredStressMaterialOperator_symm (frame s) _) hsingle hdouble hrank
+      (measuredStressMaterialOperator_symm (frame s) _) hdouble hrank
   have hW : W = measuredHeldForms basis B := measuredStressMaterialOperator_held basis B (frame s) hframe
   have hCj : (D'.comp j.toLinearMap).toContinuousLinearMap = C (q,a) := by
     apply ContinuousLinearMap.ext
@@ -246,10 +246,82 @@ variable {E H M N Deletion Site I X R : Type*}
     {live : ∀ d, Fin (count d) ↪ N} {active : Deletion → Finset Site}
     {name : Site → Finset (Fin (2*(n/2)))}
 
+section MeasuredBound
+
+local instance measuredRegisterSubmoduleGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+  Module.addCommMonoidToAddCommGroup ℝ
+
+/-- Evaluation at a second direction in the actual symmetric held table
+bounds the radical at each nonzero first direction. -/
+theorem measured_single_stress_kernel_bound_of_double_all_dimensions
+    (basis : Basis (Fin n) ℝ X)
+    (B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ))
+    (htwo : ∀ u v : X, LinearIndependent ℝ ![u,v] →
+      finrank ℝ (doubleStressKernel (measuredHeldForms basis B) u v) ≤ J) :
+    ∀ u : X, u ≠ 0 → finrank ℝ ((measuredHeldForms basis B).subtype.flip u).ker ≤ n-1+J := by
+  have hdim : finrank ℝ X = n := by simpa using Module.finrank_eq_card_basis basis
+  have hsym (q : measuredHeldForms basis B) (u v : X) :
+      (q : LinearMap.BilinForm ℝ X) u v = (q : LinearMap.BilinForm ℝ X) v u := by
+    obtain ⟨w,rfl⟩ := (measuredHeldEquiv basis B).surjective q
+    exact materialStress_symm (w : PencilStressCoordinates n) _ _
+  intro u hu
+  simpa only [hdim] using
+    single_stress_kernel_bound_of_double_all_dimensions (measuredHeldForms basis B) hsym htwo u hu
+
+/-- The measured single-kernel estimate in dimension at least two. -/
+theorem measured_single_stress_kernel_bound_of_double
+    (basis : Basis (Fin n) ℝ X)
+    (B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ))
+    (hn : 2 ≤ n)
+    (htwo : ∀ u v : X, LinearIndependent ℝ ![u,v] →
+      finrank ℝ (doubleStressKernel (measuredHeldForms basis B) u v) ≤ J) :
+    ∀ u : X, u ≠ 0 → finrank ℝ ((measuredHeldForms basis B).subtype.flip u).ker ≤ n-1+J :=
+  measured_single_stress_kernel_bound_of_double_all_dimensions basis B htwo
+
+end MeasuredBound
+
 /-- Consume the original scalar register and the measured masked-score
 floor at the very same material point. All five label inputs of the
 common-parameter patch are discharged here; no terminal-plane basis,
 erasure atlas or independent list of square columns is supplied. -/
+theorem measured_signed_patch_from_actual_register_of_double
+    (hmaterial : MaterialRankInertia IM g joint basic color count live active name)
+    (x : M) (hg : ∀ i, MDifferentiableAt IM 𝓘(ℝ,ℝ) (g (basic i)) x)
+    (σ : StrongDual ℝ (TangentSpace IM x) ≃ₗ[ℝ] X) (A : Matrix I (Fin (n/20)) ℤ)
+    (hdet : ∀ e : Fin (n/20) ↪ I, ((A.submatrix e id).map (Int.cast : ℤ → ℝ)).det≠0)
+    (hcard : Fintype.card I=4*n)
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (E₀ : V ≃ₗ[ℝ] PencilStressCoordinates n) (basis : Basis (Fin n) ℝ X)
+    (B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ))
+    (C : measuredHeldForms basis B →ₗ[ℝ] R) (mask : I → ℝ)
+    (loss cost : ℕ) (hn : 6400*(cost+1)≤n)
+    (hcost : loss^2≤cost*n) (hmask : (Finset.univ.filter fun i => mask i=0).card≤loss)
+    (κ : ℝ) (hκ : 0<κ)
+    (hfloor : let jet := fun i => (g (basic i) x,basis.equivFun (σ (mvfderiv IM (g (basic i)) x)))
+      ∀ L : Finset I, L.card=(31*n+9)/10 → ∀ q : V, B (E₀ q)=0 →
+      κ*‖q‖^2≤∑ i∈L, (mask i*dotProduct (optionalCharacterRows A id jet i) (E₀ q))^2)
+    (hdouble : ∀ u v : X, LinearIndependent ℝ ![u,v] →
+      finrank ℝ (doubleStressKernel (measuredHeldForms basis B) u v)≤J)
+    (hrank : ∀ v : C.ker, v≠0 →
+      97*n/100≤finrank ℝ (kernelForm (measuredHeldForms basis B) C v).range) :
+    let β := fun i => σ (mvfderiv IM
+      (fun y => dotProduct (fun k => (A i k : ℝ)) (fun k => g (basic k) y)) x)
+    measuredSignedPatchConclusion (measuredHeldForms basis B) C β mask n J
+      (n/20) ((31*n+9)/10) (n/20) →
+    ∃ hC : Function.Surjective C, ∀ (τ : C.ker) (sign : ℝ),
+      n/9≤signedInertiaIndex (materialStressQuadratic (measuredHeldForms basis B) C τ) sign →
+      let P := span ℝ (range β)
+      let bad := materialAngularFailureCone (measuredHeldForms basis B) C ⊤ ∪
+        materialAngularFailureCone (measuredHeldForms basis B) C P
+      Nonempty (MaterialSignedGroupPatch (measuredHeldForms basis B) C hC τ sign bad β mask
+        96 (n/(17*96)) (n/9)) := by
+  intro β hpatch
+  have hsingle := measured_single_stress_kernel_bound_of_double_all_dimensions basis B hdouble
+  obtain ⟨hlo,hup,hspan,hcount,herase⟩ := physical_register_signed_inputs hmaterial x hg σ A hdet hcard
+    E₀ basis B mask loss cost hn hcost hmask κ hκ hfloor
+  exact hpatch hlo hup hspan hcount (fun L hL _ => herase L hL) hsingle hdouble hrank
+
+/-- The physical-register election with both measured radical bounds supplied. -/
 theorem measured_signed_patch_from_actual_register
     (hmaterial : MaterialRankInertia IM g joint basic color count live active name)
     (x : M) (hg : ∀ i, MDifferentiableAt IM 𝓘(ℝ,ℝ) (g (basic i)) x)
@@ -281,11 +353,9 @@ theorem measured_signed_patch_from_actual_register
       let bad := materialAngularFailureCone (measuredHeldForms basis B) C ⊤ ∪
         materialAngularFailureCone (measuredHeldForms basis B) C P
       Nonempty (MaterialSignedGroupPatch (measuredHeldForms basis B) C hC τ sign bad β mask
-        96 (n/(17*96)) (n/9)) := by
-  intro β hpatch
-  obtain ⟨hlo,hup,hspan,hcount,herase⟩ := physical_register_signed_inputs hmaterial x hg σ A hdet hcard
-    E₀ basis B mask loss cost hn hcost hmask κ hκ hfloor
-  exact hpatch hlo hup hspan hcount (fun L hL _ => herase L hL) hsingle hdouble hrank
+        96 (n/(17*96)) (n/9)) :=
+  measured_signed_patch_from_actual_register_of_double hmaterial x hg σ A hdet hcard
+    E₀ basis B C mask loss cost hn hcost hmask κ hκ hfloor hdouble hrank
 
 end PhysicalRegister
 
