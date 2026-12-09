@@ -7629,6 +7629,46 @@ structure NativeInstalledEndpointData (blocks : PhysicalTransferBlocks atlas)
     (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
     (analytic:=analytic) (guard:=guard) (hg:=hg) grade L₀ α₀
 
+/-- Request the full first feedback order before electing the installed history. Its block
+prices then pay the correction at the original state for any later chart centers. -/
+theorem NativeInstalledEndpointData.first_quartic_at_preordered
+    {blocks : PhysicalTransferBlocks atlas} {analytic : ℕ→ℝ} {hα : ∀ k,0<analytic k}
+    {guard : ℝ} {hg : 0<guard} {L₀ α₀ : ℝ} {comparison velocity : ℕ→ℝ≥0}
+    (requestedJ : ℕ)
+    (data : let need := physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)
+            let j := max 1 (max requestedJ (need+1))
+            let G := max (j+1) (max 2 (max (blocks.block 0).grade (blocks.block 1).grade))
+            NativeInstalledEndpointData (atlas:=atlas) (hh:=hh) (place:=place) (seed:=seed)
+              (q:=q) (spray:=spray) (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
+              (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
+              (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) blocks analytic hα guard hg G L₀ α₀)
+    (book : ObservedQuarticBlockPrices blocks comparison velocity) (centers : «ι»→Model) :
+    let entry := installedQuarticAmplitude atlas blocks analytic guard hg
+    let spec := installedQuarticAmplitude_spec atlas blocks analytic hα guard hg
+    let start := PhysicalIterationState.first (n:=n) (M:=M) entry spec.1 spec.2.1
+    ∃ small:(terminalWidth:ℝ)≤1,∃ budget:ℕ→ℝ,
+      (∀ k,0<budget k ∧ budget k≤analytic k) ∧ budget 0=analytic 0 ∧
+      installedQuarticAmplitude atlas blocks budget guard hg=entry ∧
+      EndpointReferenceTable atlas blocks centers terminalWidth Fout budget guard hg ∧
+      PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout
+        ((terminalWidth:ℝ)*αt) 0 start ∧
+      PhysicalCorrectionOrderAt atlas centers terminalWidth blocks.block g Fout αt L₀ α₀ guard 0
+        (quarticFeedbackOrder (blocks.block 1).grade (nativeGridFeedbackDepth n 0)) start := by
+  let need := physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)
+  let j := max 1 (max requestedJ (need+1))
+  let G := max (j+1) (max 2 (max (blocks.block 0).grade (blocks.block 1).grade))
+  have full : firstMeasuredFeedbackOrder blocks G 0 =
+      quarticFeedbackOrder (blocks.block 1).grade (nativeGridFeedbackDepth n 0) := by
+    apply firstMeasuredFeedbackOrder_full blocks
+    rw [(book.prices 1).1]
+    change need ≤ G
+    have enough : need ≤ j := ((Nat.le_succ need).trans (le_max_right requestedJ (need+1))).trans
+      (le_max_right 1 (max requestedJ (need+1)))
+    exact (enough.trans (Nat.le_succ j)).trans (le_max_left _ _)
+  exact (data.feedback.installed_first_quartic data.entrance full).2 centers
+
+#print axioms NativeInstalledEndpointData.first_quartic_at_preordered
+
 end InstalledCutoff
 
 /-- The final width, slope, smooth map and physical metric estimate of the same installation. -/
