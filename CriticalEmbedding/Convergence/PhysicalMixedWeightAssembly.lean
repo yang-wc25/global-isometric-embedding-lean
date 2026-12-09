@@ -174,9 +174,17 @@ def MixedIntegerWord.carrier (D : Word) (y : X) : ℂ :=
 
 def MixedIntegerWord.body (D : Word) := mixedWordBody D.domain D.forcing
 
-private abbrev mixedShapeJetNorm {n : ℕ} (d : ℕ)
-    (row : E n → E n →L[ℝ] E n →L[ℝ] ℝ) (x : E n) : ℝ :=
-  ‖iteratedFDeriv ℝ d row x‖
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private abbrev mixedWordDualSeminorm (n : ℕ) : SeminormedAddCommGroup (E n →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := E n) (F := ℝ)
+
+attribute [local instance 2300] mixedWordDualSeminorm
+
+private abbrev mixedWordFormSeminorm (n : ℕ) : SeminormedAddCommGroup (E n →L[ℝ] E n →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := E n) (F := E n →L[ℝ] ℝ)
+
+attribute [local instance 2300] mixedWordFormSeminorm
 
 /-- All raw inputs in the window that are read by the mixed inverse. The
 source norm is the full dual norm on its actual sampling set. -/
@@ -210,8 +218,8 @@ structure MixedIntegerWord.Raw (D : Word) (e : OpenPartialHomeomorph M X) (Fᵣ 
   rowSmooth : ∀ i : Fin q, ContDiffOn ℝ ∞ (NewBatch09.normalizedNormalShapeRow μ (Fᵣ ∘ (e.symm : X → M))
     (fun y ↦ D.frame y (D.strength y (EuclideanSpace.single i 1)))) D.domain
   rowJet : ∀ d, 1 ≤ d → d ≤ N → ∀ x ∈ D.samples, (∑ i : Fin q, (Real.sqrt (h^D.exponent))^d *
-    mixedShapeJetNorm d (NewBatch09.normalizedNormalShapeRow μ (Fᵣ ∘ (e.symm : X → M))
-      (fun y ↦ D.frame y (D.strength y (EuclideanSpace.single i (1 : ℝ))))) x) ≤ R₀*D.determinant
+    ‖iteratedFDeriv ℝ d (NewBatch09.normalizedNormalShapeRow μ (Fᵣ ∘ (e.symm : X → M))
+      (fun y ↦ D.frame y (D.strength y (EuclideanSpace.single i (1 : ℝ))))) x‖) ≤ R₀*D.determinant
   frameSmooth : ContDiffOn ℝ ∞ D.frame D.domain
   strengthSmooth : ContDiffOn ℝ ∞ D.strength D.domain
   inKernel : D.domain ⊆ D.kernel.domain
