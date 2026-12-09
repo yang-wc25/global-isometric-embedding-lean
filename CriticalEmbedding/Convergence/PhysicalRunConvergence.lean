@@ -1,5 +1,6 @@
 import CriticalEmbedding.Convergence.PhysicalRunMetricSeries
 import CriticalEmbedding.Convergence.PhysicalGuardedEndpoint
+import CriticalEmbedding.Endpoint.FiniteInstallationAssembly
 import CriticalEmbedding.Endpoint.InstalledHeight
 import GlobalEmbedding.Offline.ChartSeriesLimit
 
@@ -588,12 +589,95 @@ theorem exists_original_installation_guarded_quartic_run_with_metric {a : ℕ}
   exact run B grades heps β analytic ha hβ0 hβ c s hs observe μ hμ hμ1 (F m) smooth installed
     relative h hp hsmall (initial c).entrance packets
 
+/-- The finite height account and the entrance come from the same installed
+prefix. The finite displacement germs and their total derivative cost pay
+for its projected height, and the original tensor errors pay for its metric
+entrance. The later packet solve uses the terminal map of that prefix. -/
+theorem exists_native_installation_guarded_quartic_run_with_metric {a : ℕ}
+    (A : BufferedScalarAtlas ι n M) (hA : ∀ i w, |A.cutoff i w| ≤ 1)
+    (g auxiliary : Reference.Draft.Metric n M) (project : Y →L[ℝ] E a) (H : M → E a)
+    (hH : ContMDiff IM 𝓘(ℝ,E a) 1 H) (injective : Function.Injective H)
+    (immersion : ∀ x, Function.Injective (mfderiv IM 𝓘(ℝ,E a) H x)) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+    let d := fun x y : M ↦ (riemannianEDist IM x y).toReal
+    ∃ cb db upper floor ρ : ℝ, Reference.Draft.heightMargins H d cb db ∧ 0 < upper ∧ 0 < floor ∧
+      ∃ hρ : 0 < ρ, ρ ≤ 1 ∧
+      ∀ (B : ℕ → TransferBlock) (grades : ∀ r, (B r).grade = Checks.outputGrade (blockExponent r))
+        (heps : ∀ r, (B r).ε = blockExponent r/2048)
+        (β analytic : ℕ → ℝ) (ha : ∀ r, 0 < analytic r) (hβ0 : ∀ r, 0 ≤ β r)
+        (hβ : ∀ r, 2*β r ≤ blockExponent r/4096),
+        let threshold := physicalUniformThreshold A B analytic ρ hρ
+        let h := physicalInitialAmplitude A B analytic ρ hρ
+        let hp : 0 < h := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).1
+        let hsmall : h < 1 := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).2.1.trans_lt (by norm_num)
+        ∃ η allowance : ℝ, 0 < η ∧ 0 < allowance ∧ ∀ (F : ℕ → M → Y)
+          (debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M)
+          (width : ℕ → {r : ℝ // 0 < r}) (slope cost : ℕ → ℝ) (m J : ℕ) (μ : ℝ),
+          project ∘ F 0 = H → ContMDiff IM IY ∞ (F 0) → (B 0).grade ≤ J →
+          0 < μ → μ ≤ 1 → (∀ i < m, 0 < slope i) → (∀ i < m, (width i : ℝ) ≤ 1) →
+          Endpoint.FiniteInstallationNativeSteps A F m width slope cost →
+          Endpoint.installationDerivativeCost slope cost m ≤ allowance →
+          (∀ x p, |(originalResidual g (F 0) x p p - ∑ i ∈ Finset.range m, debit i x p p)/μ^2| ≤
+            η*g.inner x p p) →
+          (∀ i < m, ∀ x p, |ActualMetricHistory.stageError F debit slope i x p p| ≤
+            initialStageTolerance μ slope m η i*g.inner x p p) →
+          ∃ I : Endpoint.FiniteInstallationTo auxiliary (project ∘ F 0) project (F m) (cb/2) (db/4),
+            I.K = m ∧ I.F = F ∧ I.U = (fun j ↦ F (j+1) - F j) ∧
+            ∀ cap : ℝ, 0 < cap → ∃ s : {r : ℝ // 0 < r}, (s : ℝ) ≤ cap ∧ ∃ hs : (s : ℝ) ≤ 1,
+              ∀ c : ι → X,
+              (∀ r i z, z ∈ A.observationSet c s i → ExitObservation
+                (TransferAtlas.ofBufferedScalarAtlas A c s hs) (B r) (B (r+1)).grade (A.nativeCharts c s i) z) →
+              GuardedPhysicalQuarticPackets A c s hs B g (F m) μ β threshold ρ upper floor project d
+                ((cb/2)/2) ((db/2)/2) →
+              let σ := (s : ℝ)*μ
+              ∃ (entry : ℕ → ℕ) (state : ℕ → State), entry 0 = 0 ∧ StrictMono entry ∧
+                state 0 = PhysicalIterationState.first h hp hsmall ∧
+                (∀ j, PhysicalFiniteStep A c s hs B g (F m) σ β threshold ρ
+                  (stageIndex entry j) (state j) (state (j+1))) ∧
+                (∀ j, ‖(state j).low A c s‖ < ρ/4) ∧
+                let maps := fun j ↦ installedPosition (F m) (state j).position σ
+                let moves := fun j ↦ σ • PhysicalIterationState.move (state j) (state (j+1))
+                let P := fun x ↦ maps 0 x + ∑' j, moves j x
+                let t := fun j ↦ ((B (stageIndex entry j)).velocityPrice : ℝ)*(state j).amplitude^(1/3 : ℝ)
+                let tail := fun N ↦ (1/2 : ℝ)^(stageIndex entry N)*(ρ/4)
+                let price := physicalRunMetricPrice A auxiliary
+                Endpoint.PrescribedMetricWitness g P ∧ PhysicalRunChartConvergence maps moves t tail ∧
+                  PhysicalRunHeightConvergence (fun j ↦ project ∘ maps j) (project ∘ P) d tail
+                    (‖project‖*(price*μ)) (‖project‖*(price*σ)) (ρ/4) (cb/2) (db/2) := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+  let d := fun x y : M ↦ (riemannianEDist IM x y).toReal
+  obtain ⟨cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,run⟩ :=
+    exists_guarded_quartic_run_with_metric A hA g auxiliary project H hH injective immersion
+  refine ⟨cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,?_⟩
+  intro B grades heps β analytic ha hβ0 hβ threshold h hp hsmall
+  obtain ⟨C,η,_,hη,prepare⟩ :=
+    Endpoint.exists_finite_installation_height_and_entry g auxiliary A B analytic ρ hρ ha a
+  obtain ⟨allowance,positive,_,_,buy⟩ := prepare project cb db margins.1 margins.2.1
+  refine ⟨η,allowance,hη,positive,?_⟩
+  intro F debit width slope cost m J μ firstHeight rawSmooth grade hμ hμ1 slopes widths steps paid source errors
+  have initialHeight : Reference.Draft.heightMargins (project ∘ F 0) d cb db := by
+    rw [firstHeight]
+    exact margins
+  obtain ⟨I,length,path,moves,smooth,relative,scales⟩ :=
+    buy F debit width slope cost m J μ rawSmooth initialHeight grade hμ hμ1 slopes widths steps paid source errors
+  have installed : Endpoint.FiniteInstallationTo auxiliary H project (F m) (cb/2) (db/4) := by
+    rw [← firstHeight]
+    exact I
+  refine ⟨I,length,path,moves,?_⟩
+  intro cap hcap
+  obtain ⟨s,scap,hs,_,initial⟩ := scales cap hcap
+  refine ⟨s,scap,hs,?_⟩
+  intro c observe packets
+  exact run B grades heps β analytic ha hβ0 hβ c s hs observe μ hμ hμ1 (F m) smooth installed
+    relative h hp hsmall (initial c).entrance packets
+
 #print axioms physicalRunTail_le_dyadic
 #print axioms physical_chart_prefix_series
 #print axioms physicalRunConvergence_of_physical_run
 #print axioms physicalRunConvergence_of_physical_run_with_metric
 #print axioms exists_guarded_quartic_run_with_metric
 #print axioms exists_original_installation_guarded_quartic_run_with_metric
+#print axioms exists_native_installation_guarded_quartic_run_with_metric
 
 end CriticalEmbedding.Convergence
 end

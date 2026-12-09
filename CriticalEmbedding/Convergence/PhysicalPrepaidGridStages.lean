@@ -135,32 +135,6 @@ theorem prepaidGridCap_spec (r m d : ℕ) (R : Fin 3 → MixedInverseRates) (K :
   exact ⟨(mul_le_mul_of_nonneg_right (le_max_left (fast i) (slow i)) pos).trans paid,
     (mul_le_mul_of_nonneg_right (le_max_right (fast i) (slow i)) pos).trans paid⟩
 
-/-- Pick the depth, then the graded raw geometric prices, then beta and
-eta once. The three reserve inequalities and two contractions are
-available before choosing a state or an amplitude. -/
-theorem exists_prepaid_nativeGrid_parameters (r m : ℕ) :
-    ∃ d : ℕ, 4 < ((d+1:ℕ):ℝ)*physicalFeedbackMargin r ∧
-      3 ≤ physicalFeedbackGain r*((d+1:ℕ):ℝ) ∧
-      ∀ (R : Fin 3 → MixedInverseRates) (K : NativeGridSeedCosts) (count : ℝ≥0),
-      ∃ P : PhysicalFeedbackParameters n r,
-      let rates := prepaidGridRates (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m d R K count P
-      (∀ i : Fin 3, (rates i).cutLoss+((i.val+2:ℕ):ℝ)*((K.primaryCount.loss:ℝ)*(P.β+P.η))+
-        (rates i).seedLoss ≤ 1/40) ∧
-      let cap := prepaidGridCap (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m d R K
-      0 < cap ∧ cap < 1 ∧ ∀ i : Fin 3, ∀ h : ℝ, 0 < h → h ≤ cap →
-        let g := quarticFeedbackBase m d i
-        let fast := mixedUnitFees (κ := κ) (ι := ι) (q := q) (M := M) j β basis (R i) g d
-        let slow := prepaidGridReturn (κ := κ) (ι := ι) (q := q) (M := M) j β basis (R i) g d (K.det i)
-        fast.1*((rates i).determinant*h^(rates i).gap) ≤ 1 ∧ slow.1*((rates i).determinant*h^(rates i).gap) ≤ 1 := by
-  obtain ⟨d,large,deep,buy⟩ := exists_seed_feedback_parameters n r
-  refine ⟨d,large,deep,?_⟩
-  intro R K count
-  let book := prepaidGridBook (κ := κ) (ι := ι) (q := q) (M := M) j β basis m d R K count
-  obtain ⟨P,paid⟩ := buy K.primaryCount.loss (fun _ ↦ 0) book.1
-  refine ⟨P,?_,prepaidGridCap_spec (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m d R K⟩
-  intro i
-  simpa only [NNReal.coe_zero,zero_mul] using paid i
-
 /-- The measured determinant floor on the elected cell implies every
 inequality of the stage band. The word may cancel fast letters and
 therefore take the coarser of the two physical wavelengths. -/
@@ -226,8 +200,36 @@ theorem nativeGridFeedbackParameters_reserve (r m : ℕ) (R : Fin 3 → MixedInv
   change (((i.val+2:ℕ):ℝ)*(K.primaryCount.loss:ℝ)+((book.1 i).loss:ℝ))*(P.β+P.η) ≤ 1/160 at p
   have cap : 0+((i.val+2:ℕ):ℝ)*((K.primaryCount.loss:ℝ)*(P.β+P.η))+
       ((book.1 i).loss:ℝ)*(P.β+P.η) ≤ 1/40 := by nlinarith only [p]
-  exact (add_le_add_right (add_le_add_left (mul_le_mul_of_nonneg_left hl (by positivity : 0 ≤ ((i.val+2:ℕ):ℝ))) 0)
-    (((book.1 i).loss:ℝ)*(P.β+P.η))).trans cap
+  exact (add_le_add (add_le_add (le_refl (0:ℝ))
+    (mul_le_mul_of_nonneg_left hl (by positivity : 0 ≤ ((i.val+2:ℕ):ℝ))))
+    (le_refl (((book.1 i).loss:ℝ)*(P.β+P.η)))).trans cap
+
+/-- Pick the depth, then the graded raw geometric prices, then beta and
+eta once. The three reserve inequalities and two contractions are
+available before choosing a state or an amplitude. -/
+theorem exists_prepaid_nativeGrid_parameters (r m : ℕ) :
+    ∃ d : ℕ, 4 < ((d+1:ℕ):ℝ)*physicalFeedbackMargin r ∧
+      3 ≤ physicalFeedbackGain r*((d+1:ℕ):ℝ) ∧
+      ∀ (R : Fin 3 → MixedInverseRates) (K : NativeGridSeedCosts) (count : ℝ≥0),
+      ∃ P : PhysicalFeedbackParameters n r,
+      let rates := prepaidGridRates (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m d R K count P
+      (∀ i : Fin 3, (rates i).cutLoss+((i.val+2:ℕ):ℝ)*((K.primaryCount.loss:ℝ)*(P.β+P.η))+
+        (rates i).seedLoss ≤ 1/40) ∧
+      let cap := prepaidGridCap (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m d R K
+      0 < cap ∧ cap < 1 ∧ ∀ i : Fin 3, ∀ h : ℝ, 0 < h → h ≤ cap →
+        let g := quarticFeedbackBase m d i
+        let fast := mixedUnitFees (κ := κ) (ι := ι) (q := q) (M := M) j β basis (R i) g d
+        let slow := prepaidGridReturn (κ := κ) (ι := ι) (q := q) (M := M) j β basis (R i) g d (K.det i)
+        fast.1*((rates i).determinant*h^(rates i).gap) ≤ 1 ∧ slow.1*((rates i).determinant*h^(rates i).gap) ≤ 1 := by
+  refine ⟨nativeGridFeedbackDepth n r,(nativeGridFeedbackDepth_spec n r).1,
+    (nativeGridFeedbackDepth_spec n r).2,?_⟩
+  intro R K count
+  let d := nativeGridFeedbackDepth n r
+  let P := nativeGridFeedbackParameters (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m R K count
+  refine ⟨P,?_,prepaidGridCap_spec (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m d R K⟩
+  intro i
+  exact nativeGridFeedbackParameters_reserve (κ := κ) (ι := ι) (q := q) (M := M)
+    j β basis r m R K count i ((K.primaryCount.loss:ℝ)*(P.β+P.η)) le_rfl
 
 /-- The three velocity lists of the elected book pay the fourth Gram source,
 including the loss from the width exponent `blockExponent r + 2 * P.β`. -/
@@ -687,6 +689,59 @@ theorem quarticPacketPrices_of_reserved_grid_stages (block : TransferBlock)
 
 end ReservedOrder
 
+/-- Reserve the actual high-order three-stage book before the material site.
+The same block pays the four weights at order `m` and retains the three original
+word sources at order `N`. -/
+theorem exists_reserved_prepaid_grid_block
+    (A : BufferedScalarAtlas ι n M) (windows : MixedPriceGeometry A)
+    (r m N : ℕ) (R : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
+    (count primaryCount : ℝ≥0) (K₀ E₀ : ℝ) :
+    let d := nativeGridFeedbackDepth n r
+    let top := max m N
+    let P := nativeGridFeedbackParameters (κ := κ) (ι := ι) (q := q) (M := M) j β basis r top R cost count
+    let rates := prepaidGridRates (κ := κ) (ι := ι) (q := q) (M := M) j β basis r top d R cost count P
+    let total := earlyMixedTotals (κ := κ) (q := q) j β basis A windows top d R rates primaryCount K₀ E₀
+    ∃ block : TransferBlock,
+      block.grade = Checks.outputGrade (blockExponent r) ∧ block.ε = blockExponent r/2048 ∧
+      4*total.1 ≤ block.velocityPrice ∧ 4*total.2+2^m*(10*total.1^2) ≤ block.comparisonPrice ∧
+      CorrectionSourceObservation A block (quarticFeedbackOrder top d) ∧
+      ∀ (Cuts : Type*) [DecidableEq Cuts] (L : Site) (U : Weight) (cover : MixedPrimaryCover L U),
+        L.atlas = A → L.window = windows.window → cover.countRate = primaryCount →
+        let stage := fun (i : Fin 3) (V Z : Weight) ↦
+          MixedStageInput (Cut := Cuts) (q := q) j β basis L (R i) (rates i)
+            (quarticFeedbackBase top d i) d U V Z i cover
+        ∀ (s : stage 0 U U) (t : stage 1 (s.output j β basis) U)
+          (u : stage 2 (s.output j β basis) (t.output j β basis)),
+        (∀ b z, z ∈ L.obs b → Nonempty (QuarticWeightPrices 0 0 U.weight L.reference (L.chart b) z m
+          (Real.sqrt L.amplitude) L.σ L.amplitude L.δ K₀ E₀)) →
+        let source := fun (i : Fin 3) (D : Word) ↦ 0 < D.seed ∧
+          IntegerReturnInput D.domain D.samples D.outerBody (Real.sqrt (L.amplitude^D.exponent)) N D.seed D.forcing ∧
+          D.seed ≤ ((rates i).seed:ℝ)*L.amplitude^(-(rates i).seedLoss)*L.δ^(-3*(i.val:ℝ)/2)
+        let ws : Fin 4 → QuarticWeight n M :=
+          ![U.weight,(s.output j β basis).weight,(t.output j β basis).weight,(u.output j β basis).weight]
+        (∀ a, source 0 (s.words a)) ∧ (∀ a, source 1 (t.words a)) ∧ (∀ a, source 2 (u.words a)) ∧
+          ∀ b z, z ∈ L.obs b → Nonempty (QuarticPacketPrices (QuarticPacketFamily.ofWeights ws)
+            L.demand L.reference (L.chart b) z block m (Real.sqrt L.amplitude) L.σ L.amplitude L.δ) := by
+  intro d top P rates total
+  have bounds := earlyMixedTotals_spec (κ := κ) (q := q) j β basis A windows top d R rates
+    primaryCount.property K₀ E₀
+  have movement : 0 ≤ total.1 := bounds.1
+  have remainder : 0 ≤ total.2 := bounds.2.1
+  let velocity : ℝ≥0 := ⟨4*total.1,by positivity⟩
+  let comparison : ℝ≥0 := ⟨4*total.2+2^m*(10*total.1^2),by positivity⟩
+  obtain ⟨block,grade,exponent,error,speed,observe⟩ :=
+    exists_correctionOrder_block A r (quarticFeedbackOrder top d) comparison velocity
+  have budget : 4*total.1 ≤ block.velocityPrice ∧ 4*total.2+2^m*(10*total.1^2) ≤ block.comparisonPrice :=
+    ⟨by simpa only [speed] using (le_refl (4*total.1)),
+      by simpa only [error] using (le_refl (4*total.2+2^m*(10*total.1^2)))⟩
+  refine ⟨block,grade,exponent,budget.1,budget.2,observe,?_⟩
+  intro Cuts _ L U cover atlas window population stage s t u primary
+  apply quarticPacketPrices_of_reserved_grid_stages (Cuts := Cuts) j β basis r m N R cost count L U cover
+    block s t u K₀ E₀ primary total.1 total.2 movement bounds.2.2.1 bounds.2.2.2.1 budget
+  intro i
+  rw [mixedChainPrices_eq_early j β basis A windows L atlas window, population]
+  exact bounds.2.2.2.2 i
+
 #print axioms mixedStageInput_of_prepaid_native_grid
 #print axioms mixedStageInput_of_prepaid_native_grid_on_mask
 #print axioms exists_prepaid_nativeGrid_parameters
@@ -697,6 +752,7 @@ end ReservedOrder
 #print axioms quarticPacketPrices_of_reserved_paid_stages
 #print axioms quarticPacketPrices_of_reserved_components
 #print axioms quarticPacketPrices_of_reserved_grid_stages
+#print axioms exists_reserved_prepaid_grid_block
 #print axioms prepaidGridReturn_at_cell
 #print axioms prepaidGridReturn_at_cell_proportional
 #print axioms prepaidGridCap_spec
