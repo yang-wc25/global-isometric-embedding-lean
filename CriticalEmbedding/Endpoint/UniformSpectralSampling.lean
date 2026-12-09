@@ -191,6 +191,70 @@ theorem MeanSamplingCells.exists_spectral_nodes {r : ℝ} (P : MeanSamplingCells
   · intro j zero
     simp [pick,zero]
 
+/-- Positive-mass representatives can retain a property holding almost
+everywhere for the original source law. The exceptional null set is
+discarded in each original cell before spectral avoidance; no source
+measure, cell weight or sampling radius changes. -/
+theorem MeanSamplingCells.exists_spectral_nodes_ae {r : ℝ} (P : MeanSamplingCells Θ r) (hr : 0 < r)
+    (μ : Measure Θ) [IsFiniteMeasure μ] {I : Type*} [Fintype I]
+    (Φ : I → Θ → ℝ) (price : I → ℝ) (nonnegative : ∀ i, 0 ≤ price i)
+    (bounds : ∀ ε : ℝ, 0 ≤ ε → ε ≤ 1 → ∀ i,
+      μ (spectralFailure (Φ i) ε) ≤ ENNReal.ofReal (price i*ε))
+    (good : Θ → Prop) (full : ∀ᵐ θ ∂μ, good θ) :
+    ∃ ε > 0, ε ≤ 1 ∧ ∃ pick : Fin P.count → Θ,
+      (∀ j, dist (pick j) (P.origin j) < r) ∧
+      (∀ j, μ (P.cell j) ≠ 0 → pick j ∈ P.cell j ∧ ∀ i, SpectralSeparated (Φ i (pick j)) ε) ∧
+      (∀ j, μ (P.cell j) ≠ 0 → good (pick j)) ∧
+      ∀ j, μ (P.cell j) = 0 → pick j = P.origin j := by
+  classical
+  obtain ⟨η,hη,floor⟩ := P.exists_positive_mass_floor μ
+  let B := ∑ i,price i
+  have hB : 0 ≤ B := Finset.sum_nonneg (fun i _ ↦ nonnegative i)
+  let ε := min 1 (η/(2*(B+1)))
+  have hden : 0 < 2*(B+1) := by positivity
+  have he : 0 < ε := lt_min one_pos (div_pos hη hden)
+  have he₁ : ε ≤ 1 := min_le_left _ _
+  have paid : B*ε < η := by
+    have h := (le_div_iff₀ hden).mp (min_le_right 1 (η/(2*(B+1))))
+    change ε*(2*(B+1)) ≤ η at h
+    nlinarith [mul_nonneg hB he.le]
+  let bad := ⋃ i,spectralFailure (Φ i) ε
+  have badBound : μ bad ≤ ENNReal.ofReal (B*ε) :=
+    finite_spectral_failure_bound μ Φ price nonnegative he.le (bounds ε he.le he₁)
+  have chooseGood (j : Fin P.count) (nonzero : μ (P.cell j) ≠ 0) :
+      ∃ θ ∈ P.cell j, θ ∉ bad ∧ good θ := by
+    have same : μ (P.cell j ∩ {θ | good θ}) = μ (P.cell j) := by
+      apply measure_congr
+      filter_upwards [full] with θ hθ
+      simp only [mem_inter_iff,mem_setOf_eq,hθ,and_true]
+    have small : μ bad < μ (P.cell j ∩ {θ | good θ}) := by
+      rw [same]
+      exact badBound.trans_lt
+        (((ENNReal.ofReal_lt_ofReal_iff hη).mpr paid).trans (floor j nonzero))
+    by_contra none
+    have included : P.cell j ∩ {θ | good θ} ⊆ bad := by
+      intro θ hθ
+      by_contra outside
+      exact none ⟨θ,hθ.1,outside,hθ.2⟩
+    exact (not_le_of_gt small) (measure_mono included)
+  let pick : Fin P.count → Θ := fun j ↦
+    if h : μ (P.cell j) = 0 then P.origin j else (chooseGood j h).choose
+  have picked (j : Fin P.count) (nonzero : μ (P.cell j) ≠ 0) :
+      pick j ∈ P.cell j ∧ pick j ∉ bad ∧ good (pick j) := by
+    simpa only [pick,dif_neg nonzero] using (chooseGood j nonzero).choose_spec
+  refine ⟨ε,he,he₁,pick,?_,?_,fun j hj ↦ (picked j hj).2.2,?_⟩
+  · intro j
+    by_cases zero : μ (P.cell j) = 0
+    · simpa [pick,zero] using hr
+    · exact P.close j _ (picked j zero).1
+  · intro j nonzero
+    refine ⟨(picked j nonzero).1,?_⟩
+    intro i
+    exact spectralSeparated_of_not_failure (fun failure ↦ (picked j nonzero).2.1
+      (mem_iUnion.mpr ⟨i,failure⟩))
+  · intro j zero
+    simp [pick,zero]
+
 end Nodes
 
 section Quadrature
@@ -222,6 +286,31 @@ theorem exists_spectral_mean_sample (A : MaterialObservationFamily Γ ι Θ X B 
   intro Φ price nonnegative bounds
   obtain ⟨ε,he,he₁,pick,close,good,zero⟩ := P.exists_spectral_nodes hr μ Φ price nonnegative bounds
   exact ⟨ε,he,he₁,pick,close,good,zero,quadrature pick close⟩
+
+/-- The same late representatives preserve an almost-everywhere source
+identity or sign while retaining all original simultaneous jet prices.
+The cells are fixed before this property and the divisor values. -/
+theorem exists_spectral_mean_sample_ae (A : MaterialObservationFamily Γ ι Θ X B m)
+    (μ : Measure Θ) [IsFiniteMeasure μ] (δ tol : ℝ) (hδ : 0 ≤ δ) (htol : 0 < tol) :
+    ∃ r > 0, ∃ P : MeanSamplingCells Θ r,
+      ∀ (Φ : I → Θ → ℝ) (price : I → ℝ), (∀ i, 0 ≤ price i) →
+      (∀ ε : ℝ, 0 ≤ ε → ε ≤ 1 → ∀ i,
+        μ (spectralFailure (Φ i) ε) ≤ ENNReal.ofReal (price i*ε)) →
+      ∀ (good : Θ → Prop), (∀ᵐ θ ∂μ, good θ) →
+      ∃ ε > 0, ε ≤ 1 ∧ ∃ pick : Fin P.count → Θ,
+        (∀ j, dist (pick j) (P.origin j) < r) ∧
+        (∀ j, μ (P.cell j) ≠ 0 → pick j ∈ P.cell j ∧ ∀ i, SpectralSeparated (Φ i (pick j)) ε) ∧
+        (∀ j, μ (P.cell j) ≠ 0 → good (pick j)) ∧
+        (∀ j, μ (P.cell j) = 0 → pick j = P.origin j) ∧
+        ∀ p b, ∀ z ∈ A.window b, ∀ k ≤ m,
+          δ^k*‖iteratedFDeriv ℝ k
+            (P.sampled μ pick (A.atInput p b)-(A.atInput p b).mean μ) z‖ ≤ tol := by
+  obtain ⟨r,hr,P,quadrature⟩ := exists_simultaneous_mean_sample A μ δ tol hδ htol
+  refine ⟨r,hr,P,?_⟩
+  intro Φ price nonnegative bounds good full
+  obtain ⟨ε,he,he₁,pick,close,separated,kept,zero⟩ :=
+    P.exists_spectral_nodes_ae hr μ Φ price nonnegative bounds good full
+  exact ⟨ε,he,he₁,pick,close,separated,kept,zero,quadrature pick close⟩
 
 end Quadrature
 
@@ -257,6 +346,34 @@ theorem GlobalPrimaryObservations.exists_spectral_global_sample
   intro Φ price nonnegative bounds
   obtain ⟨ε,he,he₁,pick,close,good,zero⟩ := P.exists_spectral_nodes hr μ Φ price nonnegative bounds
   exact ⟨ε,he,he₁,pick,close,good,zero,quadrature pick close⟩
+
+/-- Real and imaginary physical positions are sampled at the same
+representatives retaining the original law's almost-everywhere property.
+Their masses and every two-slot mean error are those of the original
+cells, including zero-mass cells. -/
+theorem GlobalPrimaryObservations.exists_spectral_global_sample_ae
+    (A : GlobalPrimaryObservations Γ ι Θ n M m) (μ : Measure Θ) [IsFiniteMeasure μ]
+    (δ tol : ℝ) (hδ : 0 ≤ δ) (htol : 0 < tol) :
+    ∃ r > 0, ∃ P : MeanSamplingCells Θ r,
+      ∀ (Φ : I → Θ → ℝ) (price : I → ℝ), (∀ i, 0 ≤ price i) →
+      (∀ ε : ℝ, 0 ≤ ε → ε ≤ 1 → ∀ i,
+        μ (spectralFailure (Φ i) ε) ≤ ENNReal.ofReal (price i*ε)) →
+      ∀ (good : Θ → Prop), (∀ᵐ θ ∂μ, good θ) →
+      ∃ ε > 0, ε ≤ 1 ∧ ∃ pick : Fin P.count → Θ,
+        (∀ j, dist (pick j) (P.origin j) < r) ∧
+        (∀ j, μ (P.cell j) ≠ 0 → pick j ∈ P.cell j ∧ ∀ i, SpectralSeparated (Φ i (pick j)) ε) ∧
+        (∀ j, μ (P.cell j) ≠ 0 → good (pick j)) ∧
+        (∀ j, μ (P.cell j) = 0 → pick j = P.origin j) ∧
+        ∀ p b, ∀ z ∈ A.window b, ∀ k ≤ m, ∀ u v : E n,
+          Nonempty (QuarticComponentJet (fun y ↦
+            A.finiteDiagonal P μ pick p b y u v-A.continuum μ p b y u v)
+            z k δ (tol*(‖u‖*‖v‖))) := by
+  obtain ⟨r,hr,P,quadrature⟩ := A.exists_global_primary_sample μ δ tol hδ htol
+  refine ⟨r,hr,P,?_⟩
+  intro Φ price nonnegative bounds good full
+  obtain ⟨ε,he,he₁,pick,close,separated,kept,zero⟩ :=
+    P.exists_spectral_nodes_ae hr μ Φ price nonnegative bounds good full
+  exact ⟨ε,he,he₁,pick,close,separated,kept,zero,quadrature pick close⟩
 
 end GlobalPositions
 
@@ -335,4 +452,3 @@ theorem exists_uniform_haar_spectral_mean_sample
 end ActualHaarSource
 
 end CriticalEmbedding.Endpoint
-
