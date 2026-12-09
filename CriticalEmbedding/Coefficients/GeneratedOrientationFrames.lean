@@ -31,6 +31,8 @@ structure Family (ι S E : Type*) [Fintype ι] [NormedAddCommGroup E] [NormedSpa
   probes : ∀ p,∃ probe : ∀ x,V x →ₗ[ℝ] E,Injective (probe p) ∧
     ∀ s,ContinuousAt (fun x => probe x (sectionAt x s)) p
 
+namespace Family
+
 variable {S E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   (F : Family ι S E V)
 
@@ -47,7 +49,10 @@ theorem independent_near (p : X) : ∀ᶠ x in 𝓝 p,LinearIndependent ℝ (F.s
   obtain ⟨embed,inj,read⟩ := F.probes p
   obtain ⟨j,unit⟩ := retraction embed p inj (F.centerBasis p)
   let M (x : X) : Matrix ι ι ℝ := fun i k => j i (embed x (F.sections p x k))
-  have center : M p=1 := by simpa only [M,sections,ambient_at,testMatrix] using unit
+  have center : M p=1 := by
+    convert unit using 1
+    funext i k
+    simp only [M,sections,ambient_at,testMatrix]
   have mc : ContinuousAt M p := by
     apply continuousAt_pi.mpr
     intro i
@@ -82,6 +87,13 @@ theorem signed_overlap (p q x : X) (inside : x∈F.domain p∩F.domain q) :
     filter_upwards [isOpen_interior.mem_nhds ha] with u hu
     exact congrArg (embed u) (F.basis_on a u hu i)
   exact change_near embed (F.basis p) (F.basis q) x inj (local_read p inside.1) (local_read q inside.2)
+
+end Family
+
+export Family (centerBasis ambient ambient_at sections independent_near domain at_domain basis basis_on signed_overlap)
+
+variable {S E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  (F : Family ι S E V)
 
 variable {κ S' E' : Type*} [Fintype κ] [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
   {W : X → Type*} [∀ x,AddCommGroup (W x)] [∀ x,Module ℝ (W x)] [∀ x,FiniteDimensional ℝ (W x)]

@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeEquatorialFibers
+import CriticalEmbedding.Coefficients.NativeShapePrelude
 import CriticalEmbedding.Coefficients.OriginalSlowCompression
 
 /-!
@@ -33,15 +34,7 @@ open Incidence Incidence.OldRows Incidence.FundedGraph Incidence.PhysicalRegiste
   Incidence.OldClassification Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.FundedInventory
   Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding
   FundedInertia Continuation Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
-open scoped AtlasParameterInstances
-
-attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
-private local instance relationsClosed {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
-    [FiniteDimensional ℝ U] : IsClosed (symmetricSquareRelations U : Set (U ⊗[ℝ] U)) :=
-  Submodule.closed_of_finiteDimensional _
-private local instance squareNorm {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
-    [FiniteDimensional ℝ U] : NormedAddCommGroup (SymmetricSquare U) :=
-  Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations U)
+open scoped AtlasParameterInstances CriticalEmbedding.Coefficients.NativeShapePrelude
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
@@ -55,12 +48,6 @@ local notation "Y" => StressCoordinateModel n
 local notation "Angles" => Torus (n/20)
 local notation "Freq" => Frequency (n/20)
 local notation "Lifts" => HeldChartMark E₀ (n/20)
-private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) :=
-  inferInstanceAs (NormedAddCommGroup (SymmetricSquare E₀))
-private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) :=
-  inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
-private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) :=
-  inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
   (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
@@ -258,7 +245,8 @@ theorem endpoint_onto («λ» : ℝ) («hλ» : e.threshold≤«λ») (x : M) (s
       (fun _ => (seed.normalColumn x).toLinearMap) (e.coefficientsAt «λ» x s) a =
       (Res (x,a,s)).comp (Hold (x,a,s)).ker.subtypeL +
         «λ» • Test (polynomial D e.field e.samples e.fourier) (x,a,s) := by
-    ext Q
+    apply ContinuousLinearMap.ext
+    intro Q
     exact congrArg (fun u : Nrm x => Res (x,a,s) Q+u)
       (e.coefficient_polynomial_original «λ» x s a Q)
   rw [eq]
@@ -507,9 +495,6 @@ section MainlineElection
 
 open MeasureTheory Matrix
 
-attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
-  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
-
 /-- The polynomial endpoint and the candidate's angular parameter tests use the same
 reference seed, solved scalar family and positive coupling. -/
 theorem choose_parameter_global_endpoint (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
@@ -644,6 +629,7 @@ def MainlineEndpointFiber (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M
           RewrittenPrefix.plateauInitialBound pos D.name D.reserve D.atlas b held ∧
           RewrittenPrefix.RestoredPrefixPass 35 pos D.name D.reserve D.atlas b held
 
+set_option maxHeartbeats 800000 in
 /-- One endpoint and one global kernel comparison work at every mark of the
 elected coupling. The reading on the reference kernel uses the inverse of the
 same equivalence whose original and chart representatives are specified here. -/
@@ -751,7 +737,7 @@ theorem MainlineEndpointFiber.frozen_root_free
   obtain ⟨Q,hQ,hread⟩ := endpoint.endpoint_root_free scale hscale k.1 k.2.2 k.2.1 l
   let u : (originalIntegerHeld D raw z m ρ θ d ds δ C code ε k).ker := ⟨Q,hQ⟩
   refine ⟨equiv u,?_⟩
-  simpa only [ContinuousLinearEquiv.symm_apply_apply] using hread
+  simpa only [ContinuousLinearEquiv.symm_apply_apply, u, raw] using hread
 
 #print axioms MainlineEndpointFiber.frozen_root_free
 

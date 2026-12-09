@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.MixedRootTranslation
+import CriticalEmbedding.Coefficients.NativeShapePrelude
 import CriticalEmbedding.Coefficients.OriginalPrimitiveFrames
 import CriticalEmbedding.Coefficients.NativeProbeRetraction
 
@@ -14,13 +15,7 @@ open Set Function Filter MeasureTheory Matrix Bundle Manifold Stress GlobalEmbed
 open GlobalEmbedding.Paper.SymmetricSquareNorms
 open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
 open NativeStress
-open scoped Topology ContDiff InnerProductSpace BigOperators Classical AtlasParameterInstances TensorProduct Bundle
-
-attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
-private local instance relationsClosed {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] :
-    IsClosed (symmetricSquareRelations E : Set (E ⊗[ℝ] E)) := Submodule.closed_of_finiteDimensional _
-private local instance squareNorm {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] :
-    NormedAddCommGroup (SymmetricSquare E) := Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations E)
+open scoped Topology ContDiff InnerProductSpace BigOperators Classical AtlasParameterInstances TensorProduct Bundle CriticalEmbedding.Coefficients.NativeShapePrelude
 
 /-- The coordinates of any differentiable curve in a smooth moving subspace
 are differentiable. A Gram left inverse only uses the fixed ambient metric. -/
@@ -67,17 +62,6 @@ local notation "Frm" => (Fin (2*n-1) → ℝ)
 local notation "Host" => HeldChartMark (CriticalEmbedding.E n) (n/20)
 local notation "Par" => NormalCoefficientParameters n
 local notation "Nrm" => normalSpace (I := Iₘ) f
-private local instance originalNorm (x : M) : NormedAddCommGroup (Old x) :=
-  inferInstanceAs (NormedAddCommGroup (SymmetricSquare (CriticalEmbedding.E n)))
-private local instance originalSpace (x : M) : NormedSpace ℝ (Old x) :=
-  inferInstanceAs (NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E n)))
-
-private local instance rootDirectionFramesCompactAngle : CompactSpace Real.Angle := by
-  letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
-  change CompactSpace (AddCircle (2*Real.pi))
-  infer_instance
-attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
-  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
@@ -113,8 +97,11 @@ theorem heldRootDirection.of_frame_zero {a : NormalCoefficientParameters n} {u d
   let rd (i : OldLine n) : Module.Dual ℝ Frm := (fderiv ℝ (R i) y (0,du.1,0)).toLinearMap
   let S (t : ℝ) : Frm := fixedMarkProfile seed x a (row t) (u.2+t•du.2) (integerEnergyValue z.oldRows (torusLine ζ du.1 t))
   have h0 : line 0=y := kernelFrameAngleLine_zero _ _
-  have dline : HasDerivAt line (0,du.1,0) 0 := by
-    simpa only [line,kernelFrameAngleLine,one_smul] using ((hasDerivAt_id (0:ℝ)).smul_const (0,du.1,0 : Host)).const_add y
+  have dline : HasDerivAt line ((0,du.1,0) : Host) 0 := by
+    rw [hasDerivAt_iff_hasFDerivAt,hasFDerivAt_iff_isLittleOTVS]
+    refine (Asymptotics.IsLittleOTVS.zero _ _).congr_left fun t => ?_
+    change (0 : Host) = (y+t•((0,du.1,0) : Host)) - (y+(0:ℝ)•((0,du.1,0) : Host)) - (t-0)•((0,du.1,0) : Host)
+    simp
   have near : ∀ᶠ t in 𝓝 (0:ℝ),line t∈U := dline.continuousAt (by rw [h0]; exact ho.mem_nhds hy)
   have base : S 0=0 := by
     simpa only [S,row,h0,zero_smul,add_zero,torusLine_zero] using fixedSlowRoot.frame_zero (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code) seed D raw z m ρ sf θ d ds b
@@ -136,7 +123,7 @@ theorem heldRootDirection.of_frame_zero {a : NormalCoefficientParameters n} {u d
   have dsj (j : Fin (2*n-1)) := hasDerivAt_pi.mp ray j
   have dcj (j : Fin (2*n-1)) := hasDerivAt_pi.mp dc.hasDerivAt j
   have product : HasDerivAt (fun t => ∑ j,c t j*S t j) 0 0 := by
-    simpa only [base,Pi.zero_apply,mul_zero,add_zero,Finset.sum_const_zero] using
+    simpa only [Pi.mul_apply,base,Pi.zero_apply,mul_zero,add_zero,Finset.sum_const_zero] using
       HasDerivAt.fun_sum (u := Finset.univ) (fun j _ => (dcj j).mul (dsj j))
   apply HasDerivAt.deriv
   apply product.congr_of_eventuallyEq
@@ -145,7 +132,8 @@ theorem heldRootDirection.of_frame_zero {a : NormalCoefficientParameters n} {u d
     (fun i => seed.parameterNormal x (a i))
   change (∑ i,chartOptionalRow (I := Iₘ) (n := n) (M := M) (pos := pos) (Nmin := Nmin) D raw z sf ds b x i (line t) (q t) * _) = ∑ j,c t j*dualEntries _ L j
   rw [dualEntries_evaluate,← ht]
-  simp only [L,scalarIncidenceVariation_apply,row,R,frameOptionalRow,rowInFrame_apply]
+  simp only [L,scalarIncidenceVariation_apply,row,R,frameOptionalRow,ContinuousLinearMap.coe_coe,rowInFrame_apply]
+  rfl
 
 /-- The local smooth marked section whose derivative appears in the normal
 quotient of the discriminant. The real lifts cover the original angle torus. -/
@@ -174,7 +162,7 @@ theorem markedFrameSection_fderiv (a : NormalCoefficientParameters n) (u du : An
       (fun i => (hr i).comp hs.contDiffOn (fun _ h => h))
   let line (t : ℝ) := u+t•du
   have dl : HasDerivAt line du 0 := by
-    simpa only [one_smul] using ((hasDerivAt_id (0:ℝ)).smul_const du).const_add u
+    simpa only [one_smul] using ((hasDerivAt_id' (0:ℝ)).smul_const du).const_add u
   have dS : HasFDerivAt S (fderiv ℝ S u) (line 0) := by
     simpa only [line,zero_smul,add_zero] using ((hS.contDiffAt (op.mem_nhds hy)).differentiableAt (by simp)).hasFDerivAt
   let row (t : ℝ) (i : OldLine n) : Module.Dual ℝ Frm := (R i (kernelFrameAngleLine y du.1 t)).toLinearMap
@@ -185,11 +173,12 @@ theorem markedFrameSection_fderiv (a : NormalCoefficientParameters n) (u du : An
   have eq (t : ℝ) : S (line t)=fixedMarkProfile seed x a (row t) (u.2+t•du.2) (integerEnergyValue z.oldRows (torusLine ζ du.1 t)) := by
     have pt : mark (line t)=kernelFrameAngleLine y du.1 t := by
       apply Prod.ext (by simp [mark,kernelFrameAngleLine,y])
-      apply Prod.ext rfl (by simp [mark,kernelFrameAngleLine,y])
+      apply Prod.ext (by simp [mark,kernelFrameAngleLine,y,line]) (by simp [mark,kernelFrameAngleLine,y])
     have angle : (fun j => ((line t).1 j : Real.Angle))=torusLine ζ du.1 t :=
       funext fun j => Real.Angle.coe_add _ _
     change fixedMarkProfile seed x a (fun i => (R i (mark (line t))).toLinearMap) (line t).2 _=_
     rw [pt,angle]
+    rfl
   have ray := (dS.comp_hasDerivAt 0 dl).unique (h.congr_of_eventuallyEq (Filter.Eventually.of_forall eq))
   simpa only [row,kernelFrameAngleLine_zero] using ray
 

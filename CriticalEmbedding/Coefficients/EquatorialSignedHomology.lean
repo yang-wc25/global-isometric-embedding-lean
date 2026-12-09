@@ -31,9 +31,9 @@ variable (A : Matrix (OldLine n) (Fin (n/20)) ℤ)
 local notation "Mk" => ProjectiveMark (E := E) A
 
 variable {O : Type} [TopologicalSpace O]
-local notation "Lift" π => MarkedPullback A kernel row c radius π
-local notation "Little" π => {t : Lift π // PullbackSmall A kernel row c radius π t}
-local notation "equiv" π => pullbackSmallEquiv A kernel row c radius π
+local notation "Lift" π:max => MarkedPullback (E := E) (O := O) A kernel row c radius π
+local notation "Little" π:max => {t : Lift π // PullbackSmall A kernel row c radius π t}
+local notation "equiv" π:max => pullbackSmallEquiv (E := E) (O := O) A kernel row c radius π
 
 def originalSmallHomotopy (π : C(O,Mk)) :
     TopCat.Homotopy
@@ -55,7 +55,7 @@ def originalLargeHomotopy (π : C(O,Mk)) :
   map_zero_left x := rfl
   map_one_left := pullbackHomotopy_one A kernel row c radius π
 
-variable (π : C(O,Mk)) (δ : C(O,O)) (overBase : ∀ o,π (δ o)=π o)
+variable (π : C(O, ProjectiveMark (E := E) A)) (δ : C(O,O)) (overBase : ∀ o,π (δ o)=π o)
 
 def pullbackDeck : TopCat.of (Lift π) ⟶ TopCat.of (Lift π) :=
   TopCat.ofHom (pullbackMap A kernel row c radius π π δ overBase)
@@ -78,27 +78,31 @@ theorem smallPullbackDeck_involutive (hδ : Involutive δ) :
 theorem pullbackDeck_forward :
     smallPullbackDeck A kernel row c radius π δ overBase ≫ TopCat.ofHom (equiv π).toFun=
       TopCat.ofHom (equiv π).toFun ≫ pullbackDeck A kernel row c radius π δ overBase := by
-  ext x
+  apply TopCat.hom_ext
+  apply ContinuousMap.ext
+  intro x
   rfl
 
 theorem pullbackDeck_inverse :
     pullbackDeck A kernel row c radius π δ overBase ≫ TopCat.ofHom (equiv π).invFun=
       TopCat.ofHom (equiv π).invFun ≫ smallPullbackDeck A kernel row c radius π δ overBase := by
-  ext x
+  apply TopCat.hom_ext
+  apply ContinuousMap.ext
+  intro x
   rfl
 
 /-- Equivariance holds throughout the actual original homotopy. -/
 theorem originalSmallHomotopy_equivariant (t : unitInterval) (x : Little π) :
-    originalSmallHomotopy A kernel row c radius π
+    originalSmallHomotopy (E := E) (O := O) A kernel row c radius π
         (t,smallPullbackDeck A kernel row c radius π δ overBase x)=
       smallPullbackDeck A kernel row c radius π δ overBase
-        (originalSmallHomotopy A kernel row c radius π (t,x)) := rfl
+        (originalSmallHomotopy (E := E) (O := O) A kernel row c radius π (t,x)) := rfl
 
 theorem originalLargeHomotopy_equivariant (t : unitInterval) (x : Lift π) :
-    originalLargeHomotopy A kernel row c radius π
+    originalLargeHomotopy (E := E) (O := O) A kernel row c radius π
         (t,pullbackDeck A kernel row c radius π δ overBase x)=
       pullbackDeck A kernel row c radius π δ overBase
-        (originalLargeHomotopy A kernel row c radius π (t,x)) := rfl
+        (originalLargeHomotopy (E := E) (O := O) A kernel row c radius π (t,x)) := rfl
 
 /-- The forward map is induced by the very same polynomial-zero
 inclusion, on the two actual signed chain complexes. -/
@@ -111,8 +115,8 @@ def signedPullbackHomologyIso (k : ℕ) :
     (TopCat.ofHom (equiv π).toFun) (TopCat.ofHom (equiv π).invFun)
     (pullbackDeck_forward A kernel row c radius π δ overBase)
     (pullbackDeck_inverse A kernel row c radius π δ overBase)
-    (originalSmallHomotopy A kernel row c radius π)
-    (originalLargeHomotopy A kernel row c radius π)
+    (originalSmallHomotopy (E := E) (O := O) A kernel row c radius π)
+    (originalLargeHomotopy (E := E) (O := O) A kernel row c radius π)
     (originalSmallHomotopy_equivariant A kernel row c radius π δ overBase)
     (originalLargeHomotopy_equivariant A kernel row c radius π δ overBase) k
 

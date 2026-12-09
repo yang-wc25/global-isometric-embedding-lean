@@ -84,7 +84,7 @@ variable {O O' O'' : Type w} [TopologicalSpace O] [TopologicalSpace O'] [Topolog
 
 /-- An arbitrary marking pullback, in particular an orientation cover,
 with its literal fiber-product topology. -/
-def MarkedPullback (π : C(O,Mk)) :=
+abbrev MarkedPullback (π : C(O,Mk)) :=
   {t : Inc×O // t.1.val.1=π t.2}
 
 local notation "Lift" π => MarkedPullback A kernel row c radius π
@@ -176,7 +176,8 @@ theorem pullbackSmall_forward_natural (π : C(O,Mk)) (π' : C(O',Mk)) (φ : C(O,
         (pullbackSmallMap A kernel row c radius π π' φ overBase)=
       (pullbackMap A kernel row c radius π π' φ overBase).comp
         (pullbackSmallEquiv A kernel row c radius π).toFun := by
-  ext t
+  apply ContinuousMap.ext
+  intro t
   rfl
 
 theorem pullbackSmall_inverse_natural (π : C(O,Mk)) (π' : C(O',Mk)) (φ : C(O,O'))
@@ -185,7 +186,8 @@ theorem pullbackSmall_inverse_natural (π : C(O,Mk)) (π' : C(O',Mk)) (φ : C(O,
         (pullbackSmallEquiv A kernel row c radius π).invFun=
       (pullbackSmallEquiv A kernel row c radius π').invFun.comp
         (pullbackMap A kernel row c radius π π' φ overBase) := by
-  ext t
+  apply ContinuousMap.ext
+  intro t
   rfl
 
 section Homology
@@ -211,7 +213,9 @@ theorem pullbackHomology_natural (π : C(O,Mk)) (π' : C(O',Mk)) (φ : C(O,O'))
   change H.map _ ≫ H.map _=H.map _ ≫ H.map _
   rw [← H.map_comp,← H.map_comp]
   apply congrArg H.map
-  ext t
+  apply TopCat.hom_ext
+  apply ContinuousMap.ext
+  intro t
   rfl
 
 /-- The unsheeted original inclusion is also an isomorphism on every

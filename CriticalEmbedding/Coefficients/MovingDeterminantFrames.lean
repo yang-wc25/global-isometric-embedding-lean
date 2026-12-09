@@ -50,9 +50,9 @@ theorem sign_near {f : X → ℝ} {p : X} (co : ContinuousAt f p) (nonzero : f p
     ∀ᶠ x in 𝓝 p,sign (f x)=sign (f p) := by
   rcases lt_or_gt_of_ne nonzero with neg|pos
   · have near := co.preimage_mem_nhds (Iio_mem_nhds neg)
-    exact near.mono fun x hx => by simp [sign,neg,show f x<0 from hx]
+    exact Filter.mem_of_superset near fun x hx => by simp [sign,neg,show f x<0 from hx]
   · have near := co.preimage_mem_nhds (Ioi_mem_nhds pos)
-    exact near.mono fun x hx => by simp [sign,not_lt_of_ge pos.le,not_lt_of_ge (show 0<f x from hx).le]
+    exact Filter.mem_of_superset near fun x hx => by simp [sign,not_lt_of_ge pos.le,not_lt_of_ge (show 0<f x from hx).le,(show 0<f x from hx).le]
 
 theorem test_continuous (j : ι → E →L[ℝ] ℝ) (embed : ∀ x,V x →ₗ[ℝ] E)
     (b : ∀ x,Basis ι ℝ (V x)) {p : X} (continuous_b : ∀ i,ContinuousAt (fun x => embed x (b x i)) p) :
@@ -125,6 +125,7 @@ def relativeAtlas {B S κ J : Type*} [TopologicalSpace B] [Fintype J] [Fintype �
     intro z
     change (basisSign (t i b) (t j b)*basisSign (e i b) (e j b))*z=_
     rw [both.1,both.2]
+    rfl
 
 #print axioms change_near
 #print axioms relativeAtlas

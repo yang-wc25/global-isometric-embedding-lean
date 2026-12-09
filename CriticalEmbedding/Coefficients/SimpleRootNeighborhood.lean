@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.RootDirectionFrames
+import CriticalEmbedding.Coefficients.NativeShapePrelude
 
 /-! Local separation of a normalized simple root in the original coefficient and mark charts. -/
 
@@ -11,13 +12,7 @@ open Set Function Filter MeasureTheory Matrix Bundle Manifold Stress GlobalEmbed
   Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding
 open GlobalEmbedding.Paper.SymmetricSquareNorms
 open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
-open scoped Topology ContDiff InnerProductSpace BigOperators Classical AtlasParameterInstances TensorProduct Bundle
-
-attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
-private local instance relationsClosed {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] :
-    IsClosed (symmetricSquareRelations E : Set (E ⊗[ℝ] E)) := Submodule.closed_of_finiteDimensional _
-private local instance squareNorm {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] :
-    NormedAddCommGroup (SymmetricSquare E) := Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations E)
+open scoped Topology ContDiff InnerProductSpace BigOperators Classical AtlasParameterInstances TensorProduct Bundle CriticalEmbedding.Coefficients.NativeShapePrelude
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
@@ -29,17 +24,6 @@ local notation "Frm" => (Fin (2*n-1) → ℝ)
 local notation "Host" => HeldChartMark (CriticalEmbedding.E n) (n/20)
 local notation "Par" => NormalCoefficientParameters n
 local notation "Nrm" => normalSpace (I := Iₘ) f
-private local instance originalNorm (x : M) : NormedAddCommGroup (Old x) :=
-  inferInstanceAs (NormedAddCommGroup (SymmetricSquare (CriticalEmbedding.E n)))
-private local instance originalSpace (x : M) : NormedSpace ℝ (Old x) :=
-  inferInstanceAs (NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E n)))
-
-private local instance simpleRootNeighborhoodCompactAngle : CompactSpace Real.Angle := by
-  letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
-  change CompactSpace (AddCircle (2*Real.pi))
-  infer_instance
-attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
-  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 section LocalImmersion
 
@@ -66,7 +50,7 @@ theorem injective_smooth_chart (F : P → Y) {Ω : Set P} (ho : IsOpen Ω) (hf :
     exact strict
   let e := norm.toOpenPartialHomeomorph H
   let V := Ω∩(fderiv ℝ F) ⁻¹' {d | Injective d}
-  have hv : IsOpen V := (hf.fderiv_of_isOpen ho (by simp)).continuousOn.isOpen_inter_preimage ho ContinuousLinearMap.isOpen_injective
+  have hv : IsOpen V := (hf.fderiv_of_isOpen (m := 0) ho (by simp)).continuousOn.isOpen_inter_preimage ho ContinuousLinearMap.isOpen_injective
   refine ⟨e.source∩V,e.open_source.inter hv,⟨norm.mem_toOpenPartialHomeomorph_source,hp,inj⟩,fun _ h => h.2.1,?_,fun _ h => h.2.2⟩
   intro a ha b hb he
   exact e.injOn ha.1 hb.1 (congrArg T he)
@@ -143,10 +127,10 @@ theorem simpleRoot_local_separation (a : Par) (u : Ang×Nrm x) (hu : u.2≠0)
   let height := (innerSL ℝ u.2).comp (ContinuousLinearMap.snd ℝ Ang (Nrm x))
   let aug (q : Par×(Ang×Nrm x)) := (height q.2,S q)
   have smooth : ContDiffOn ℝ ∞ aug O := (height.contDiff.comp contDiff_snd).contDiffOn.prodMk hS
-  have partial : DifferentiableAt ℝ (fun v => S (a,v)) u :=
+  have hpartial : DifferentiableAt ℝ (fun v => S (a,v)) u :=
     ((hS.contDiffAt (hO.mem_nhds hy)).differentiableAt (by simp)).comp u (hasFDerivAt_prodMk_right (𝕜 := ℝ) a u).differentiableAt
   have markInj : Injective (fderiv ℝ (fun v => aug (a,v)) u) := by
-    rw [(height.hasFDerivAt.prodMk partial.hasFDerivAt).fderiv]
+    rw [(height.hasFDerivAt.prodMk hpartial.hasFDerivAt).fderiv]
     apply LinearMap.ker_eq_bot.mp
     apply LinearMap.ker_eq_bot'.mpr
     intro v hv
@@ -158,7 +142,7 @@ theorem simpleRoot_local_separation (a : Par) (u : Ang×Nrm x) (hu : u.2≠0)
     obtain ⟨c,hc⟩ := Submodule.mem_span_singleton.mp hline
     rw [← hc,real_inner_smul_right] at hheight
     have hc₀ : c=0 := (mul_eq_zero.mp hheight).resolve_right (real_inner_self_pos.mpr hu).ne'
-    exact Prod.ext hangle (by rw [← hc,hc₀,zero_smul])
+    exact Prod.ext hangle (by rw [← hc,hc₀,zero_smul]; rfl)
   have inj := marked_graph_injective aug a u ((smooth.contDiffAt (hO.mem_nhds hy)).differentiableAt (by simp)) markInj
   obtain ⟨V,openV,localV,inO,one,regular⟩ := injective_smooth_chart H hO (contDiff_fst.contDiffOn.prodMk smooth) hy inj
   refine ⟨V,openV,localV,one,regular,?_⟩
@@ -199,15 +183,15 @@ theorem markedFrameSection_radial {a : Par} {u : Ang×Nrm x}
         rw [add_smul,one_smul]
     rw [lu]
     funext j
-    change (∑ i, frameOptionalRow (I := Iₘ) D raw z sf ds b x fr i (extChartAt Iₘ x x,u.1,pulse.val) (Pi.single j 1) *
-      inner ℝ ((1+t)•u.2) (seed.parameterNormal x (a i) (integerEnergyValue z.oldRows (fun j => (u.1 j : Real.Angle)) i)))=0
-    simp only [real_inner_smul_left]
+    unfold S markedFrameSection fixedMarkProfile
+    simp only [Pi.zero_apply, dualEntries_apply, scalarIncidenceVariation_apply]
     calc
       _ = (1+t)*S u j := by
         unfold S markedFrameSection fixedMarkProfile
         simp only [dualEntries_apply,scalarIncidenceVariation_apply,Finset.mul_sum]
         apply Finset.sum_congr rfl
         intro i _
+        rw [@real_inner_smul_left (↥(normalSpace (I := Iₘ) f x)) _ (normalSpace (I := Iₘ) f x).innerProductSpace u.2 _ (1+t)]
         ring
       _=0 := by rw [show S u=0 from root,Pi.zero_apply,mul_zero]
   have ray : HasDerivAt (fun t : ℝ => S (line t)) (fderiv ℝ S u v) 0 := dj.comp_hasDerivAt 0 dl
@@ -225,11 +209,15 @@ theorem simple_of_fixed_height {A V F : Type*} [NormedAddCommGroup A] [NormedSpa
     {v : A×V} (hv : D v=0) : v.1=0 ∧ v.2∈Submodule.span ℝ {l} := by
   let α := inner ℝ c v.2 / inner ℝ c l
   let w : A×V := v-α•(0,l)
-  have d : D w=0 := by simp [w,hv,radial]
+  have d : D w=0 := by
+    change D (v - α • (0,l)) = 0
+    rw [map_sub,map_smul,hv,radial,smul_zero,sub_zero]
   have h : inner ℝ c w.2=0 := by
     change inner ℝ c (v.2-α•l)=0
     rw [inner_sub_right,real_inner_smul_right]
-    field_simp [α,hcl]
+    dsimp only [α]
+    field_simp [hcl]
+    ring
   let J := ((innerSL ℝ c).comp (ContinuousLinearMap.snd ℝ A V)).prod D
   have jw : J w=0 := Prod.ext h d
   have wz : w=0 := inj (jw.trans (map_zero J).symm)

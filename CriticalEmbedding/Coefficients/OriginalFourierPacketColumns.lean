@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.OriginalPrimitiveFrames
+import CriticalEmbedding.Coefficients.NativeShapePrelude
 import CriticalEmbedding.Coefficients.InstalledReferenceFourier
 import CriticalEmbedding.Installation.TerminalShapeBudget
 
@@ -20,7 +21,7 @@ open FlagStarRows Continuation Incidence Incidence.OldRows Incidence.FundedInven
 open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow Installation.TerminalShapeBudget
   Installation.TerminalMetricBudget
 open GlobalEmbedding.Paper.SymmetricSquareNorms CriticalEmbedding.Phase1
-open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle AtlasParameterInstances
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle AtlasParameterInstances CriticalEmbedding.Coefficients.NativeShapePrelude
 
 section Waves
 
@@ -68,29 +69,7 @@ local notation "Nrm" => normalSpace (I := IM) f
 variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ)
   (z : NativeInteger n pos Nmin) (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
 
-attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
-  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
-
-private local instance originalFourierPacketColumnsCompactAngle : CompactSpace Real.Angle := by
-  letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
-  change CompactSpace (AddCircle (2*Real.pi))
-  infer_instance
-
-attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
-
-private local instance relationsClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-    [FiniteDimensional ℝ V] : IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) :=
-  Submodule.closed_of_finiteDimensional _
-
-private local instance squareNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-    [FiniteDimensional ℝ V] : NormedAddCommGroup (SymmetricSquare V) :=
-  Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations V)
-
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
-private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) :=
-  inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
-private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) :=
-  inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 
 /-- These are the literal updated fields occurring in the selected
 terminal four-part installation, at its chosen pulse and parameter. -/
@@ -120,7 +99,8 @@ theorem packetResidualWave_original {X Pulse : Type*} (point : X → M) (pulse :
         (physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s (point w)) l := by
   unfold packetResidualWave
   dsimp only [selectedPacketTable]
-  rw [packetWave_eq_energyColumn,terminalFourierVector,oldAngle_on_material (fundedTorusAxis n) z raw l s (point w)]
+  unfold terminalFourierVector
+  rw [packetWave_eq_energyColumn,oldAngle_on_material (fundedTorusAxis n) z raw l s (point w)]
   exact congrArg (fun r : ℝ => terminalSpray seed point pulse a l w
     (accelerationEnergyCoordinates (fourHarmonicColumn (r/s : ℝ))))
       (nativeFourierTable_old_phase D raw z seed point l w)
@@ -134,6 +114,7 @@ theorem packetResidualWave_original_ambient {X Pulse : Type*} (point : X → M) 
   rw [packetResidualWave_original]
   exact terminalSpray_same_parameter seed point pulse a l w _
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The phase at positive scale keeps its full base value in this
 chart and reads the same integer character as the paid mark. -/
 theorem packet_native_phase {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -146,13 +127,14 @@ theorem packet_native_phase {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ 
   intro T x
   rw [oldAngle_on_material (fundedTorusAxis n) z raw l s (point x)]
   apply congrArg (fun t : ℝ => (t : Real.Angle))
-  change (s:ℝ)⁻¹ * (nativeFourierTable D raw z seed point).read (z.oldRows l) x = _
+  change (s:ℝ)⁻¹ * (nativeFourierTable D raw z seed point).read ((nativeFourierTable D raw z seed point).residualRow l) x = _
   rw [nativeFourierTable_old_phase D raw z seed point l x]
   exact inv_mul_eq_div _ _
 
 variable (sf : OldLine n → M → ℝ) (ds : RetainedSite n (D.beforePulse+1) → M → ℝ)
   (b : Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Every original primitive receives the two actual physical modes of
 each selected label, with its mask and chart square coefficient. -/
 theorem original_residual_packet_columns {X Pulse : Type*} (point : X → M) (pulse : X → Pulse)
@@ -168,7 +150,9 @@ theorem original_residual_packet_columns {X Pulse : Type*} (point : X → M) (pu
   intro x angles B
   rw [originalPrimitive_residual]
   simp only [residualPrimitiveColumn,packetResidualWave_original]
+  rfl
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Actual weak contribution to the material acceleration at an
 arbitrary original tangent product. -/
 theorem original_residual_packet_product {X Pulse : Type*} (point : X → M) (pulse : X → Pulse)
@@ -207,6 +191,9 @@ theorem packet_three_master_phases {X Pulse : Type*} (point : X → M) (pulse : 
   · have ha := (T.physicalReading 1 w).map_add (T.primaryU l) (T.primaryV l)
     change T.read (T.primaryU l + T.primaryV l) w / 1 =
       T.read (T.primaryU l) w / 1 + T.read (T.primaryV l) w / 1 at ha
+    change T.read (T.primaryU l + T.primaryV l) w =
+      publicScalar (fundedTorusAxis n) z raw l.1 l.2 0 (point w) +
+      publicScalar (fundedTorusAxis n) z raw l.1 l.2 1 (point w)
     simpa only [div_one,h₀,h₁] using ha
 
 variable {Pulse : Type*} (pulse : M → Pulse) (a : NormalCoefficientParameters n)
@@ -236,6 +223,7 @@ theorem packetMasterStress_group (s : ℝ) (x : M) (l : PublicMode n) (Q : Old x
   simp only [originalPublicHarmonic,id_eq,ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,
     smul_eq_mul,ha,hb,← Real.Angle.coe_add,Real.Angle.cos_coe,← add_div]
   simp [packetMasterStress,h,Fin.sum_univ_succ,u,v,add_assoc]
+  ring
 
 /-- Every primitive column of a single master entry is the original
 square of the signed physical covector. -/
@@ -291,11 +279,13 @@ private theorem physical_master_entries {J K Site L : Type*} [DecidableEq J] [De
       intro l _
       apply Finset.sum_congr rfl
       intro k _
+      simp only [ite_true]
       ring
     · simp [he]
   simp only [chose]
   simp
 
+set_option backward.isDefEq.respectTransparency false in
 /-- At positive physical scale this is the full original held reading.
 It includes the differential of the coupled solved ordinary or pulse
 potential and the complete list of signed packet entries. -/
@@ -312,8 +302,8 @@ theorem original_held_packet_columns {lo hi : ℝ} (s : {r : ℝ // 0<r}) (x : M
   intro mark solved A w
   let amp := Incidence.siteAmplitude (upperSiteLabel (p := D.beforePulse+1)
     (d := siteColorBound (oldDegree n))) d i x
-  let entries (e : Fin 2) (l : Fin (count n)) (k : Fin 3) := packetMasterStress D raw z seed pulse a s x (e,l) k Q
-  let hGroup (e : Fin 2) (l : Fin (count n)) := packetMasterStress_group D raw z seed pulse a s x (e,l) Q
+  let entries (e : Fin 2) (l : Fin (count n)) (k : Fin 3) := packetMasterStress D raw z seed pulse a s x ⟨e,l⟩ k Q
+  let hGroup (e : Fin 2) (l : Fin (count n)) := packetMasterStress_group D raw z seed pulse a s x ⟨e,l⟩ Q
   let H (e : Fin 2) (l : Fin (count n)) := originalPublicHarmonic (I := IM) (id : M → M)
     (fun t g k u => publicAngle (fundedTorusAxis n) z.elementary t g k (physicalAngles s u))
     sourceFields (0,x) e l Q
@@ -324,10 +314,15 @@ theorem original_held_packet_columns {lo hi : ℝ} (s : {r : ℝ // 0<r}) (x : M
         (fun e g k u => publicAngle (fundedTorusAxis n) z.elementary e g k u.2.1)
           sourceFields (ε,mark) (recv i) l) Q) = _
   simp only [ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,smul_eq_mul]
-  apply congrArg (_ + ·)
+  apply congrArg (fun t => pulseDiagonal (Fin.last D.beforePulse) p.val i * originalSquare (I := IM) x (mvfderiv IM solved x) Q + t)
   change (δ*amp) * (∑ l, C.mulVec (detector i) l * H (recv i) l) = _
   simp only [group]
-  exact physical_master_entries upperSiteLabel d recv (fun j => C.mulVec (detector j)) entries i x δ
+  have hpe := physical_master_entries upperSiteLabel d recv (fun j => C.mulVec (detector j)) entries i x δ
+  refine hpe.trans ?_
+  apply Finset.sum_congr rfl
+  intro site _
+  rw [Fintype.sum_prod_type]
+  exact (Fintype.sum_sigma (fun e : PublicMode n => ∑ k : Fin 3, d site x * (δ * w e) * packetMasterStress D raw z seed pulse a s x e k Q)).symm
 
 /-- Pull the complete slow debit back to a native chart before forming
 the packet. The target sets and site multiplicities remain part of
@@ -404,6 +399,7 @@ variable (ordinaryRatio : Fin D.beforePulse → ℝ) (pulseRatio terminalRatio :
 local notation "fourParts" => nativeSlowDebit D raw z m ρ sf θ d ds ε δ C code ordinaryRatio
   pulseRatio terminalRatio weight pulseAmp pulseEnergy
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The actual physical acceleration in the installed packet is the
 placed original Fourier residual plus the master part of the original
 held row. The subtracted diagonal is precisely the prior ordinary or
@@ -470,6 +466,8 @@ theorem installedAcceleration_original_products {N : ℕ} (hf : ∀ i, ContMDiff
       _ = ∑ l : ↥H.residual, weak l := by
         apply Finset.sum_congr rfl
         intro l _
+        change ((fderiv ℝ (T.read (T.residualRow ↑l)) r) v * (fderiv ℝ (T.read (T.residualRow ↑l)) r) w *
+          H.residualMask ↑l r) • place r (packetResidualWave D raw z seed point (pulse ∘ point) a r s ↑l) = weak ↑l
         simp only [oldRead]
         rfl
       _ = ∑ l, weak l := by

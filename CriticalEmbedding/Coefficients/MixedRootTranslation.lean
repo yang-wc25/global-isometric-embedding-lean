@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.TwoRootTranslation
+import CriticalEmbedding.Coefficients.NativeShapePrelude
 
 /-! Angular critical directions of the actual moving held kernel. -/
 
@@ -11,13 +12,7 @@ open Set Function Filter MeasureTheory Matrix Bundle Manifold Stress GlobalEmbed
   Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding
 open GlobalEmbedding.Paper.SymmetricSquareNorms
 open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
-open scoped Topology ContDiff InnerProductSpace BigOperators Classical AtlasParameterInstances TensorProduct Bundle
-
-attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
-private local instance relationsClosed {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] :
-    IsClosed (symmetricSquareRelations E : Set (E ⊗[ℝ] E)) := Submodule.closed_of_finiteDimensional _
-private local instance squareNorm {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] :
-    NormedAddCommGroup (SymmetricSquare E) := Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations E)
+open scoped Topology ContDiff InnerProductSpace BigOperators Classical AtlasParameterInstances TensorProduct Bundle CriticalEmbedding.Coefficients.NativeShapePrelude
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
@@ -29,17 +24,6 @@ local notation "Frm" => (Fin (2*n-1) → ℝ)
 local notation "Host" => HeldChartMark (CriticalEmbedding.E n) (n/20)
 local notation "Par" => NormalCoefficientParameters n
 local notation "Nrm" => normalSpace (I := Iₘ) f
-private local instance originalNorm (x : M) : NormedAddCommGroup (Old x) :=
-  inferInstanceAs (NormedAddCommGroup (SymmetricSquare (CriticalEmbedding.E n)))
-private local instance originalSpace (x : M) : NormedSpace ℝ (Old x) :=
-  inferInstanceAs (NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E n)))
-
-private local instance mixedRootTranslationCompactAngle : CompactSpace Real.Angle := by
-  letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
-  change CompactSpace (AddCircle (2*Real.pi))
-  infer_instance
-attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
-  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 private theorem mixedMark_line_derivative {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (v u : V) :
     HasDerivAt (fun t : ℝ => v+t•u) u 0 := by
@@ -142,7 +126,7 @@ theorem heldRootDirection.frame_zero {a : Par} {u du : Ang×Nrm x}
     intro i _
     have hfr := ((hs i).contDiffAt (ho.mem_nhds hy)).differentiableAt (by simp)
     have hfr' : DifferentiableAt ℝ (fr i) (line 0) := by rw [h0]; exact hfr
-    exact (hfr'.comp 0 hd.differentiableAt).const_smul _
+    exact (hfr'.comp 0 hd.differentiableAt).const_smul (w i : ℝ)
   have hk : ∀ᶠ t in 𝓝 (0:ℝ),q t∈LinearMap.ker (ContinuousLinearMap.toLinearMap
       (nativeIntegerHeldChart (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
         (code := code) b x D raw z m ρ θ d ds δ C ε (line t))) := by
@@ -154,9 +138,9 @@ theorem heldRootDirection.frame_zero {a : Par} {u du : Ang×Nrm x}
   have eq (t : ℝ) : fixedMarkProfile seed x a (row t) (u.2+t•du.2) (integerEnergyValue z.oldRows (torusLine ζ du.1 t)) j=
       ∑ i,chartOptionalRow (I := Iₘ) D raw z sf ds b x i (line t) (q t) *
         inner ℝ (u.2+t•du.2) (seed.parameterNormal x (a i) (integerEnergyValue z.oldRows (torusLine ζ du.1 t) i)) := by
-    simp only [fixedMarkProfile,dualEntries_apply,scalarIncidenceVariation_apply,row,R,frameOptionalRow,rowInFrame_apply,q,w]
+    simp only [fixedMarkProfile,dualEntries_apply,scalarIncidenceVariation_apply,row,R,frameOptionalRow,ContinuousLinearMap.coe_coe,rowInFrame_apply,q,w]
   simp_rw [eq] at obs
-  simpa only [row,h0] using obs.symm.trans hz
+  simpa only [row,h0,Pi.zero_apply] using obs.symm.trans hz
 
 /-- The velocity of the integer Fourier row is smooth in both the lifted
 angle and its velocity. Identify it by differentiating the actual value. -/
@@ -180,6 +164,7 @@ theorem integerEnergyVelocity_lift_smooth (A : Matrix (OldLine n) (Fin (n/20)) �
     (df.comp contDiff_fst).clm_apply (contDiff_snd : ContDiff ℝ ∞ (Prod.snd : Ang×Ang → Ang))
   simpa only [eq] using smooth
 
+set_option synthInstance.maxHeartbeats 80000 in
 theorem fixedMarkProfile_smooth {U : Set X} {p : X → Par} {l : X → Nrm x} {r : OldLine n → X → FourEnergy}
     {row : OldLine n → X → Frm →L[ℝ] ℝ} (hp : ContDiffOn ℝ ∞ p U) (hl : ContDiffOn ℝ ∞ l U)
     (hr : ∀ i,ContDiffOn ℝ ∞ (r i) U) (hrow : ∀ i,ContDiffOn ℝ ∞ (row i) U) :
@@ -189,6 +174,8 @@ theorem fixedMarkProfile_smooth {U : Set X} {p : X → Par} {l : X → Nrm x} {r
   simp only [fixedMarkProfile,dualEntries_apply,scalarIncidenceVariation_apply]
   apply ContDiffOn.sum
   intro i _
+  letI : NormedSpace ℝ (EnergyColumnSpace (Nrm x)) :=
+    PiLp.normedSpace (p := 2) (𝕜 := ℝ) (β := fun _ : Fin 4 => Nrm x)
   letI : NormedAddCommGroup (FourEnergy →L[ℝ] Nrm x) :=
     ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := FourEnergy) (F := Nrm x)
   let op : EnergyColumnSpace (Nrm x) →L[ℝ] (FourEnergy →L[ℝ] Nrm x) := energyColumnOperator
@@ -202,8 +189,12 @@ theorem fixedMarkProfile_smooth {U : Set X} {p : X → Par} {l : X → Nrm x} {r
   have hi : ContDiffOn ℝ ∞ (fun t => op (seed.parameterColumns x (p t i))) U := hop.comp_contDiffOn cols
   have read := hl.inner ℝ (hi.clm_apply (hr i))
   have scale := (hrow i).clm_apply (show ContDiffOn ℝ ∞ (fun _ : X => (Pi.single j 1 : Frm)) U from contDiffOn_const)
-  simpa only [fixedMarkProfile,dualEntries_apply,scalarIncidenceVariation_apply,op,
-    UnitReferenceSeed.parameterColumns,energyColumnOperator_apply] using scale.mul read
+  have hmul : ContDiffOn ℝ ∞ (fun t =>
+      (row i t) (Pi.single j 1) * inner ℝ (l t) (seed.parameterNormal x (p t i) (r i t))) U := by
+    convert scale.mul read using 1
+    funext t
+    simp only [Function.comp_apply, op, UnitReferenceSeed.parameterColumns, energyColumnOperator_apply]
+  exact hmul
 
 include g in
 theorem mixedRoot_translation_projection_null (r κ : ℝ)
