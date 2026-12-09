@@ -1,6 +1,7 @@
 import CriticalEmbedding.Convergence.PhysicalMixedWeightAssembly
 import CriticalEmbedding.Convergence.PhysicalCarrierGeometry
 import CriticalEmbedding.Convergence.PhysicalQuarticFeedbackOrders
+import CriticalEmbedding.Installation.NativeAccelerationJets
 import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
 
 /-! Full stress-dual inputs of the three nonlinear weight solves. The
@@ -14,6 +15,7 @@ open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Paper Global
 open scoped BigOperators ContDiff Topology InnerProductSpace
 namespace CriticalEmbedding.Convergence
 open Smoothing Endpoint Installation Installation.FirstJetClass Installation.PolarGap Correction.Phase1
+open Installation.NativeAccelerationJets
 variable {n : ℕ} {M κ : Type*} [DecidableEq κ] [TopologicalSpace M]
   [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
 local notation "X" => E n
@@ -26,6 +28,20 @@ local notation "Pos" => {t : ℝ // 0 < t}
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 set_option maxHeartbeats 1000000
 set_option synthInstance.maxHeartbeats 100000
+
+private abbrev forcingMapSeminorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : SeminormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev forcingMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev forcingMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
+
+attribute [local instance 2300] forcingMapNorm forcingMapSeminorm forcingMapSpace
 
 /-- Smoothness on the buffer and a weighted finite price on its sampling set. -/
 structure ForcingJet {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -155,8 +171,8 @@ coefficient have the same bound. A half factor from the trigonometric
 product cancels the two contractions at each selected resonance. -/
 def forcingResonancePrice {I : Type*} [Fintype I] (N : ℕ) (k : I → Label)
     (p q : I → ℝ) (m : Label) : ℝ :=
-  ∑ i, ∑ j, (if k i-k j = m then (2:ℝ)^N*p i*q j else 0)+
-    (if k i+k j = m then (2:ℝ)^N*p i*q j else 0)
+  ∑ i, ∑ j, ((if k i-k j = m then (2:ℝ)^N*p i*q j else 0) +
+    (if k i+k j = m then (2:ℝ)^N*p i*q j else 0))
 
 def integerGramSourcePrice {A B : QuarticWeight n M} {pa : WeightCarrierTable A} {pb : WeightCarrierTable B}
     (ka : LiftedWeightCarriers pa Label) (kb : LiftedWeightCarriers pb Label)
@@ -367,8 +383,8 @@ section LowerVelocity
 
 /-- The normalized spatial covector of the actual word. Wavelength
 ratios and multiplicities are kept in every phase derivative. -/
-def forcingWordFrequency (m : Label) (φ : κ → X → ℝ) (λ₀ : κ → ℝ) (w : ℝ) (z : X) : StrongDual ℝ X :=
-  ∑ l ∈ m.support, ((m l : ℝ)*(w/λ₀ l)) • fderiv ℝ (φ l) z
+def forcingWordFrequency (m : Label) (φ : κ → X → ℝ) («λ₀» : κ → ℝ) (w : ℝ) (z : X) : StrongDual ℝ X :=
+  ∑ l ∈ m.support, ((m l : ℝ)*(w/«λ₀» l)) • fderiv ℝ (φ l) z
 
 theorem ForcingJet.derivative {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {f : X → V} {N : ℕ} {ell : Pos} {U Z : Set X} (openU : IsOpen U)
@@ -381,24 +397,24 @@ theorem ForcingJet.derivative {V : Type*} [NormedAddCommGroup V] [NormedSpace �
   rw [norm_iteratedFDeriv_fderiv]
   exact jets k hk z hz
 
-theorem forcingWordFrequency_jet (m : Label) (φ : κ → X → ℝ) (λ₀ : κ → ℝ) (w : ℝ)
+theorem forcingWordFrequency_jet (m : Label) (φ : κ → X → ℝ) («λ₀» : κ → ℝ) (w : ℝ)
     (N : ℕ) (ell : Pos) (U Z : Set X) (openU : IsOpen U) (inside : Z ⊆ U)
     (p : κ → ℝ) (raw : ∀ l ∈ m.support, ForcingJet N ell U Z (fderiv ℝ (φ l)) (p l)) :
-    ForcingJet N ell U Z (forcingWordFrequency m φ λ₀ w)
-      (∑ l ∈ m.support, |(m l : ℝ)*(w/λ₀ l)| *p l) := by
+    ForcingJet N ell U Z (forcingWordFrequency m φ «λ₀» w)
+      (∑ l ∈ m.support, |(m l : ℝ)*(w/«λ₀» l)| *p l) := by
   exact ForcingJet.sum openU inside m.support
-    (fun l ↦ ((m l : ℝ)*(w/λ₀ l)) • fderiv ℝ (φ l)) _ (fun l hl ↦ ForcingJet.scale openU inside _ (raw l hl))
+    (fun l ↦ ((m l : ℝ)*(w/«λ₀» l)) • fderiv ℝ (φ l)) _ (fun l hl ↦ ForcingJet.scale openU inside _ (raw l hl))
 
-private theorem forcingWord_log_derivative (m : Label) (φ : κ → X → ℝ) (λ₀ : κ → ℝ) (w : ℝ)
-    (hw : 0 < w) (fast : ∀ l ∈ m.support, w ≤ λ₀ l) (y : X)
+private theorem forcingWord_log_derivative (m : Label) (φ : κ → X → ℝ) («λ₀» : κ → ℝ) (w : ℝ)
+    (hw : 0 < w) (fast : ∀ l ∈ m.support, w ≤ «λ₀» l) (y : X)
     (reg : ∀ l ∈ m.support, ContDiffAt ℝ ∞ (φ l) y) :
-    let a := materialIntegerPhase m φ λ₀
+    let a := materialIntegerPhase m φ «λ₀»
     DifferentiableAt ℝ a y ∧ ∀ u, (a y)⁻¹*fderiv ℝ a y u =
-      Complex.I*((forcingWordFrequency m φ λ₀ w y u:ℝ):ℂ)/(w:ℂ) := by
+      Complex.I*((forcingWordFrequency m φ «λ₀» w y u:ℝ):ℂ)/(w:ℂ) := by
   intro a
-  let angle := fun z ↦ ∑ l ∈ m.support, (m l : ℝ)*φ l z/λ₀ l
+  let angle := fun z ↦ ∑ l ∈ m.support, (m l : ℝ)*φ l z/«λ₀» l
   have same : a = fun z ↦ Complex.exp (Complex.I*(angle z:ℂ)) :=
-    Correction.IntegerCarriers.integer_carrier_product_eq_exp m φ λ₀
+    Correction.IntegerCarriers.integer_carrier_product_eq_exp m φ «λ₀»
   have ca : ContDiffAt ℝ ∞ angle y := by
     apply ContDiffAt.sum
     intro l hl
@@ -409,14 +425,14 @@ private theorem forcingWord_log_derivative (m : Label) (φ : κ → X → ℝ) (
     Complex.ofRealCLM.differentiableAt.comp y da
   refine ⟨by rw [same]; exact (differentiableAt_const.mul comp).cexp,?_⟩
   intro u
-  have cov := (Correction.IntegerCarriers.normalized_carrier_fderiv_and_jet_bound m φ λ₀ hw fast 0 y
+  have cov := (Correction.IntegerCarriers.normalized_carrier_fderiv_and_jet_bound m φ «λ₀» hw fast 0 y
     (fun l hl ↦ (reg l hl).of_le (by simp))).1
   have read := congrArg (fun L : X →L[ℝ] ℂ ↦ L u) cov
   change (-Complex.I*(w:ℂ)*(Complex.exp (Complex.I*(angle y:ℂ)))⁻¹)*
       (fderiv ℝ (fun z ↦ Complex.exp (Complex.I*(angle z:ℂ))) y u) =
-      ((forcingWordFrequency m φ λ₀ w y u:ℝ):ℂ) at read
+      ((forcingWordFrequency m φ «λ₀» w y u:ℝ):ℂ) at read
   have original : (-Complex.I*(w:ℂ)*(a y)⁻¹)*fderiv ℝ a y u =
-      ((forcingWordFrequency m φ λ₀ w y u:ℝ):ℂ) := by rw [same]; exact read
+      ((forcingWordFrequency m φ «λ₀» w y u:ℝ):ℂ) := by rw [same]; exact read
   apply (eq_div_iff (by exact_mod_cast hw.ne' : (w:ℂ) ≠ 0)).2
   calc
     _ = (Complex.I*(-Complex.I))*((w:ℂ)*(a y)⁻¹*fderiv ℝ a y u) := by
@@ -467,8 +483,8 @@ in the resulting price. -/
 theorem fullIntegerVelocityOperators_of_envelope
     {W : QuarticWeight n M} (T : WeightCarrierTable W) (ob : OpenPartialHomeomorph M X)
     (hob : ob ∈ maximalAtlas IM ∞ M) (i : Fin W.count) (hI : ContMDiff IM 𝓘(ℝ,Y) ∞ (W.imagField i))
-    (m : Label) (φ : κ → X → ℝ) (λ₀ : κ → ℝ) (w : ℝ) (hw : 0 < w)
-    (same : T.phase i = materialIntegerPhase m φ λ₀) (fast : ∀ l ∈ m.support, w ≤ λ₀ l)
+    (m : Label) (φ : κ → X → ℝ) («λ₀» : κ → ℝ) (w : ℝ) (hw : 0 < w)
+    (same : T.phase i = materialIntegerPhase m φ «λ₀») (fast : ∀ l ∈ m.support, w ≤ «λ₀» l)
     (N : ℕ) (ell : Pos) (U Z : Set X) (openU : IsOpen U) (inside : Z ⊆ U) (target : U ⊆ ob.target)
     (P Q : X → Y) (p : κ → ℝ) (A D : ℝ) (env : ForcingEnvelopePrices N ell U Z w P Q A D)
     (phaseSmooth : ∀ l ∈ m.support, ContDiffOn ℝ ∞ (φ l) U)
@@ -476,13 +492,13 @@ theorem fullIntegerVelocityOperators_of_envelope
     (placed : ∀ y ∈ U, ∀ c : Fin (criticalDim n),
       (fun z ↦ (W.realField i (ob.symm z) c:ℂ)+Complex.I*(W.imagField i (ob.symm z) c:ℂ))
         =ᶠ[𝓝 y] fun z ↦ T.phase i z*integerComplexEnvelope P Q c z) :
-    let fee := D+(2:ℝ)^N*(∑ l ∈ m.support, |(m l : ℝ)*(w/λ₀ l)| *p l)*A
+    let fee := D+(2:ℝ)^N*(∑ l ∈ m.support, |(m l : ℝ)*(w/«λ₀» l)| *p l)*A
     ForcingJet N ell U Z (fun y ↦ (fullIntegerVelocityOperators T ob y (some i)).1) fee ∧
     ForcingJet N ell U Z (fun y ↦ (fullIntegerVelocityOperators T ob y (some i)).2) fee := by
   intro fee
-  let ξ := forcingWordFrequency m φ λ₀ w
+  let ξ := forcingWordFrequency m φ «λ₀» w
   let rank := ContinuousLinearMap.smulRightL ℝ X Y
-  have bx := forcingWordFrequency_jet m φ λ₀ w N ell U Z openU inside p phasePaid
+  have bx := forcingWordFrequency_jet m φ «λ₀» w N ell U Z openU inside p phasePaid
   have dp := ForcingJet.derivative openU env.smoothReal env.derivative_nonneg env.derivativeReal
   have dq := ForcingJet.derivative openU env.smoothImag env.derivative_nonneg env.derivativeImag
   have rq := ForcingJet.bilinear openU inside rank forcingRankOne_norm bx env.amplitudeImag
@@ -493,12 +509,12 @@ theorem fullIntegerVelocityOperators_of_envelope
   have im : ForcingJet N ell U Z imagOp fee := ForcingJet.sub openU inside (ForcingJet.neg openU inside dq) rp
   have eqs (y : X) (hy : y ∈ U) :
       fullIntegerVelocityOperators T ob y (some i) = (realOp y,imagOp y) := by
-    have logd := forcingWord_log_derivative m φ λ₀ w hw fast y
+    have logd := forcingWord_log_derivative m φ «λ₀» w hw fast y
       (fun l hl ↦ (phaseSmooth l hl).contDiffAt (openU.mem_nhds hy))
     have dp' := (env.smoothReal.contDiffAt (openU.mem_nhds hy)).differentiableAt (by simp)
     have dq' := (env.smoothImag.contDiffAt (openU.mem_nhds hy)).differentiableAt (by simp)
-    have nonzero : materialIntegerPhase m φ λ₀ y ≠ 0 := fun zero ↦ by
-      have unit := materialIntegerPhase_unit m φ λ₀ y
+    have nonzero : materialIntegerPhase m φ «λ₀» y ≠ 0 := fun zero ↦ by
+      have unit := materialIntegerPhase_unit m φ «λ₀» y
       rw [zero,norm_zero] at unit
       exact zero_ne_one unit
     have read (u : X) (c : Fin (criticalDim n)) :
@@ -586,16 +602,16 @@ theorem ForcingEnvelopePrices.sum {I : Type*} {N : ℕ} {ell : Pos} {U Z : Set X
 
 namespace PhysicalReturnWordPiece
 variable {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
-    {q : ℕ} {F : M → (E (criticalDim n))} {e : OpenPartialHomeomorph M (E n)} {m : (κ →₀ ℤ)} {φ : κ → (E n) → ℝ} {λ₀ : κ → ℝ}
+    {q : ℕ} {F : M → (E (criticalDim n))} {e : OpenPartialHomeomorph M (E n)} {m : (κ →₀ ℤ)} {φ : κ → (E n) → ℝ} {«λ₀» : κ → ℝ}
 
 /-- Consume the original source-dependent envelopes of the mixed inverse,
 through its last finite feedback. The only spatial inputs are the slower
 envelopes and the primary material phases on this very solving chart. -/
-theorem full_velocity_jets (p : PhysicalReturnWordPiece S q F e m φ λ₀) (he : e ∈ maximalAtlas IM ∞ M)
+theorem full_velocity_jets (p : PhysicalReturnWordPiece S q F e m φ «λ₀») (he : e ∈ maximalAtlas IM ∞ M)
     {W : QuarticWeight n M} (tab : WeightCarrierTable W) (i : Fin W.count)
     (realField : W.realField i = p.paid.mode.realField) (imagField : W.imagField i = p.paid.mode.imagField)
-    (same : tab.phase i = materialIntegerPhase m φ λ₀)
-    (positive : 0 < p.geometry.width) (fast : ∀ l ∈ m.support, p.geometry.width ≤ λ₀ l)
+    (same : tab.phase i = materialIntegerPhase m φ «λ₀»)
+    (positive : 0 < p.geometry.width) (fast : ∀ l ∈ m.support, p.geometry.width ≤ «λ₀» l)
     (N : ℕ) (ell : Pos) (U Z : Set X) (openU : IsOpen U) (inside : Z ⊆ U) (native : U ⊆ p.domain)
     (phaseCost : κ → ℝ) (phaseSmooth : ∀ l ∈ m.support, ContDiffOn ℝ ∞ (φ l) U)
     (phaseJet : ∀ l ∈ m.support, ForcingJet N ell U Z (fderiv ℝ (φ l)) (phaseCost l))
@@ -603,14 +619,14 @@ theorem full_velocity_jets (p : PhysicalReturnWordPiece S q F e m φ λ₀) (he 
     (raw : ∀ d : Fin (p.depth+1), ForcingEnvelopePrices N ell U Z p.geometry.width
       (p.geometry.envelopes p.firstSource d.val).1 (p.geometry.envelopes p.firstSource d.val).2 (amp d) (derivCost d)) :
     let fee := (∑ d, derivCost d)+(2:ℝ)^N*
-      (∑ l ∈ m.support, |(m l : ℝ)*(p.geometry.width/λ₀ l)| *phaseCost l)*(∑ d, amp d)
+      (∑ l ∈ m.support, |(m l : ℝ)*(p.geometry.width/«λ₀» l)| *phaseCost l)*(∑ d, amp d)
     ForcingJet N ell U Z (fun y ↦ (fullIntegerVelocityOperators tab e y (some i)).1) fee ∧
       ForcingJet N ell U Z (fun y ↦ (fullIntegerVelocityOperators tab e y (some i)).2) fee := by
   let P := fun d : Fin (p.depth+1) ↦ (p.geometry.envelopes p.firstSource d.val).1
   let Q := fun d : Fin (p.depth+1) ↦ (p.geometry.envelopes p.firstSource d.val).2
   have paid := ForcingEnvelopePrices.sum openU inside p.geometry.width Finset.univ P Q amp derivCost (fun d _ ↦ raw d)
   apply fullIntegerVelocityOperators_of_envelope tab e he i (by rw [imagField]; exact p.paid.imagSmooth)
-    m φ λ₀ p.geometry.width positive same fast N ell U Z openU inside (native.trans p.inChart)
+    m φ «λ₀» p.geometry.width positive same fast N ell U Z openU inside (native.trans p.inChart)
     (∑ d, P d) (∑ d,Q d) phaseCost _ _ paid phaseSmooth phaseJet
   intro y hy c
   rw [realField,imagField,same]

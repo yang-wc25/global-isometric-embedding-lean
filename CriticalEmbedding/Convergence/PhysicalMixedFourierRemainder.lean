@@ -54,13 +54,13 @@ theorem physicalGram_zero_transpose {A B : QuarticWeight n M} {pa : WeightCarrie
 
 private theorem gridGram_realize_transpose (L : Site) (U V : Weight) (b : ι) (z u v : X) :
     let φ := L.phase b
-    let λ₀ := L.wavelength b
-    let θ := materialIntegerAngle φ λ₀ z
-    trigRealize θ (physicalGramCoefficients (U.carriers φ λ₀) (V.carriers φ λ₀) (L.chart b) z u v) =
-      trigRealize θ (physicalGramCoefficients (V.carriers φ λ₀) (U.carriers φ λ₀) (L.chart b) z v u) := by
-  intro φ λ₀ θ
-  have a := physicalGramCoefficients_realize (U.carriers φ λ₀) (V.carriers φ λ₀) (L.chart b) z u v rfl
-  have d := physicalGramCoefficients_realize (V.carriers φ λ₀) (U.carriers φ λ₀) (L.chart b) z v u rfl
+    let «λ₀» := L.wavelength b
+    let θ := materialIntegerAngle φ «λ₀» z
+    trigRealize θ (physicalGramCoefficients (U.carriers φ «λ₀») (V.carriers φ «λ₀») (L.chart b) z u v) =
+      trigRealize θ (physicalGramCoefficients (V.carriers φ «λ₀») (U.carriers φ «λ₀») (L.chart b) z v u) := by
+  intro φ «λ₀» θ
+  have a := physicalGramCoefficients_realize (U.carriers φ «λ₀») (V.carriers φ «λ₀») (L.chart b) z u v rfl
+  have d := physicalGramCoefficients_realize (V.carriers φ «λ₀») (U.carriers φ «λ₀») (L.chart b) z v u rfl
   rw [weightFourierPairing_eq] at a d
   exact a.trans ((real_inner_comm _ _).trans d.symm)
 

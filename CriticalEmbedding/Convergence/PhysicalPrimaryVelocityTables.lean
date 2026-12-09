@@ -107,11 +107,11 @@ theorem primary_affine_phase_jet (N : ℕ) (d : Pos) (U Z : Set X) (openU : IsOp
 original open solving patch. The material phase only needs to agree
 with the affine letter there. -/
 theorem sampled_gaussian_native_velocity {W : QuarticWeight n M} (i : Fin W.count)
-    (key : Key) (tab : WeightCarrierTable W) (φ : Key → X → ℝ) (λ₀ : Key → ℝ)
-    (sameKey : tab.phase i = materialIntegerPhase (Finsupp.single key 1) φ λ₀)
+    (key : Key) (tab : WeightCarrierTable W) (φ : Key → X → ℝ) («λ₀» : Key → ℝ)
+    (sameKey : tab.phase i = materialIntegerPhase (Finsupp.single key 1) φ «λ₀»)
     (e : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M)
     (hI : ContMDiff IM 𝓘(ℝ,Y) ∞ (W.imagField i))
-    (N : ℕ) (d : Pos) (small : (d:ℝ) ≤ 1) (wave : λ₀ key = (d:ℝ)^2)
+    (N : ℕ) (d : Pos) (small : (d:ℝ) ≤ 1) (wave : «λ₀» key = (d:ℝ)^2)
     (U Q Z : Set X) (openU : IsOpen U) (openQ : IsOpen Q) (inside : Z ⊆ U) (target : U ⊆ e.target)
     (center : X) (ξ : StrongDual ℝ X) (a b : X → Y) (ρ C : ℝ)
     (maps : MapsTo (GaussianPrimary.offset center d) U Q) (letter : EqOn (φ key) (GaussianPrimary.phase ξ center) U)
@@ -121,7 +121,7 @@ theorem sampled_gaussian_native_velocity {W : QuarticWeight n M} (i : Fin W.coun
       (fun y ↦ GaussianPrimary.envelope y • a y) C)
     (imagProfile : ForcingJet (N+1) oneWidth Q (GaussianPrimary.offset center d '' Z)
       (fun y ↦ GaussianPrimary.envelope y • b y) C) :
-    let fee := |ρ|*C*(1+(2:ℝ)^N*‖ξ‖)
+    let fee := |ρ| * C*(1+(2:ℝ)^N*‖ξ‖)
     ForcingJet N d U Z (fun y ↦ (fullIntegerVelocityOperators tab e y (some i)).1) fee ∧
     ForcingJet N d U Z (fun y ↦ (fullIntegerVelocityOperators tab e y (some i)).2) fee := by
   classical
@@ -140,9 +140,9 @@ theorem sampled_gaussian_native_velocity {W : QuarticWeight n M} (i : Fin W.coun
   have carrier (y : X) (hy : y ∈ U) :
       tab.phase i y = Complex.exp (((GaussianPrimary.phase ξ center y / (d:ℝ)^2 : ℝ) : ℂ)*Complex.I) := by
     rw [sameKey]
-    change (∏ l ∈ m.support, Complex.exp (Complex.I*((φ l y/λ₀ l:ℝ):ℂ))^(m l)) = _
+    change (∏ l ∈ m.support, Complex.exp (Complex.I*((φ l y/«λ₀» l:ℝ):ℂ))^(m l)) = _
     simp only [support,Finset.prod_singleton,m,Finsupp.single_eq_same,zpow_one,wave,letter hy,mul_comm Complex.I]
-  have both := fullIntegerVelocityOperators_of_envelope tab e he i hI m φ λ₀ w hw sameKey
+  have both := fullIntegerVelocityOperators_of_envelope tab e he i hI m φ «λ₀» w hw sameKey
     (fun l hl ↦ by rw [mem l hl,wave]; exact le_rfl)
     N d U Z openU inside target (ρ • P) (ρ • S) (fun _ ↦ ‖ξ‖) _ _ env
     (fun l hl ↦ by rw [mem l hl]; exact phaseJet.1)
@@ -163,13 +163,13 @@ theorem sampled_gaussian_native_velocity {W : QuarticWeight n M} (i : Fin W.coun
       calc
         _ = (ρ:ℂ)*((B.re:ℂ)+Complex.I*(B.im:ℂ)) := by ring
         _ = _ := by rw [eq]; dsimp only [B,integerComplexEnvelope]; ring)
-  have freq : (∑ l ∈ m.support, |(m l:ℝ)*(w/λ₀ l)|*‖ξ‖) = ‖ξ‖ := by
+  have freq : (∑ l ∈ m.support, |(m l:ℝ)*(w/«λ₀» l)| * ‖ξ‖) = ‖ξ‖ := by
     simp [support,m,wave,w,d.property.ne']
-  have bound : (d:ℝ)⁻¹*(|ρ|*((d:ℝ)^2*C)) +
-      (2:ℝ)^N*(∑ l ∈ m.support, |(m l:ℝ)*(w/λ₀ l)|*‖ξ‖)*(w⁻¹*(|ρ|*((d:ℝ)^2*C))) ≤ fee := by
+  have bound : (d:ℝ)⁻¹*(|ρ| * ((d:ℝ)^2*C)) +
+      (2:ℝ)^N*(∑ l ∈ m.support, |(m l:ℝ)*(w/«λ₀» l)| * ‖ξ‖)*(w⁻¹*(|ρ| * ((d:ℝ)^2*C))) ≤ fee := by
     rw [freq]
-    have ec : w⁻¹*(|ρ|*((d:ℝ)^2*C)) = |ρ|*C := by dsimp [w]; field_simp [d.property.ne'] <;> ring
-    have dc : (d:ℝ)⁻¹*(|ρ|*((d:ℝ)^2*C)) = (d:ℝ)*(|ρ|*C) := by field_simp [d.property.ne'] <;> ring
+    have ec : w⁻¹*(|ρ| * ((d:ℝ)^2*C)) = |ρ| * C := by dsimp [w]; field_simp [d.property.ne'] <;> ring
+    have dc : (d:ℝ)⁻¹*(|ρ| * ((d:ℝ)^2*C)) = (d:ℝ)*(|ρ| * C) := by field_simp [d.property.ne'] <;> ring
     rw [dc,ec]
     have lo := mul_le_of_le_one_left (mul_nonneg (abs_nonneg ρ) realProfile.budget.2.1) small
     dsimp only [fee]
@@ -350,8 +350,8 @@ def sampledPrimarySeedRate (count : ForcingSeedRate) (sample shape phase chart :
   count.times ⟨chart*(sample*shape*(1+(2:ℝ≥0)^N*phase)),N⟩
 
 variable [Fintype ι]
-variable (site : MixedPhysicalSite Key ι n M) (phase : Key → M → ℝ) (λ₀ : Key → ℝ)
-local notation "Lₚ" => site.withMaterialPhases phase λ₀
+variable (site : MixedPhysicalSite Key ι n M) (phase : Key → M → ℝ) («λ₀» : Key → ℝ)
+local notation "Lₚ" => site.withMaterialPhases phase «λ₀»
 local notation "U₀" => (⟨W₀,sampledPrimaryLabel⟩ : MixedPhysicalWeight Key n M)
 variable {m d : ℕ} {K fee : ℝ}
 variable (cost : SampledPrimaryCosts cells law pick G₀ wave Lₚ m d K fee)
@@ -398,7 +398,7 @@ theorem primary_observed_velocity_of_native_jets (W : MixedPhysicalWeight Key n 
     have atP : e ((Lₚ.chart b).symm z) = p := by rw [← eqp]; exact e.right_inv htarget
     have physical := inWindow i ⟨p,hp,eqp⟩
     have tr := site.atlas.integerPacketTransitionCost_spec site.window site.closed site.inside N
-    obtain ⟨O,op,mem,re,im⟩ := returnedVelocity_at_observer W site phase λ₀ (cover.source i) b (some i)
+    obtain ⟨O,op,mem,re,im⟩ := returnedVelocity_at_observer W site phase «λ₀» (cover.source i) b (some i)
       N v vSmall D (cover.body i) opened z target hit T (by exact_mod_cast tr.1)
       (by change e ((Lₚ.chart b).symm z) ∈ D; rw [atP]; exact body hp)
       (by change e ((Lₚ.chart b).symm z) ∈ cover.body i; rw [atP]; exact hp)
@@ -452,7 +452,7 @@ private theorem sampledPrimary_window_of_width_ratio
     (order N : ℕ) (grade : N ≤ order)
     (raw : ∀ i : Fin cells.count, SampledGaussianMaterial (Lₚ.chart (cover.source i)) (cover.body i)
       (G.realPosition (pick i)) (G.imagPosition (pick i))
-      (Lₚ.phase (cover.source i) (.inl i.val)) (λ₀ (.inl i.val)) order)
+      (Lₚ.phase (cover.source i) (.inl i.val)) («λ₀» (.inl i.val)) order)
     (inWindow : ∀ i, (Lₚ.chart (cover.source i)).symm '' cover.body i ⊆ site.window (cover.source i))
     (v : Pos) (vSmall : (v:ℝ) ≤ 1) (smallSource : ∀ i, ((raw i).spatial:ℝ) ≤ 1)
     (τ : ℝ) (loss : ℝ≥0)
@@ -470,7 +470,7 @@ private theorem sampledPrimary_window_of_width_ratio
   let tab := fun b ↦ WeightCarrierTable.integer U.weight U.label (Lₚ.phase b) (Lₚ.wavelength b)
   let scalar := fun i ↦ Real.sqrt (cells.weight law i)*Real.sqrt (intensity (pick i))
   let unitCost := (sample:ℝ)*shape*(1+(2:ℝ)^order*freq)
-  refine primary_observed_velocity_of_native_jets site phase λ₀ U cover rfl inWindow N v vSmall τ count
+  refine primary_observed_velocity_of_native_jets site phase «λ₀» U cover rfl inWindow N v vSmall τ count
     (sample*shape*(1+(2:ℝ≥0)^order*freq)) chart loss countBound lossBound chartBound ?_ b z hz
   intro i
   let B := raw i
@@ -483,7 +483,7 @@ private theorem sampledPrimary_window_of_width_ratio
     ((cells.positions law pick G₀).imagSmooth i) order B.spatial (smallSource i) B.width B.native B.normalized
     (cover.body i) B.openNative B.openNormalized B.marked B.target B.center B.frequency B.realShape B.imagShape
     (scalar i) B.profile B.maps B.phase placed.1 placed.2 B.realJets B.imagJets
-  let srcFee := |scalar i|*(B.profile:ℝ)*(1+(2:ℝ)^order*‖B.frequency‖)
+  let srcFee := |scalar i| * (B.profile:ℝ)*(1+(2:ℝ)^order*‖B.frequency‖)
   let ratio := (max 1 ((v:ℝ)/(B.spatial:ℝ)))^N
   have rr : ForcingJet N v B.native (cover.body i)
       (fun t ↦ (fullIntegerVelocityOperators (tab (cover.source i)) e t (some i)).1) (ratio*srcFee) :=
@@ -515,7 +515,7 @@ theorem sampledPrimary_observed_velocity_at_material_width
     (order N : ℕ) (grade : N ≤ order)
     (raw : ∀ i : Fin cells.count, SampledGaussianMaterial (Lₚ.chart (cover.source i)) (cover.body i)
       (G.realPosition (pick i)) (G.imagPosition (pick i))
-      (Lₚ.phase (cover.source i) (.inl i.val)) (λ₀ (.inl i.val)) order)
+      (Lₚ.phase (cover.source i) (.inl i.val)) («λ₀» (.inl i.val)) order)
     (inWindow : ∀ i, (Lₚ.chart (cover.source i)).symm '' cover.body i ⊆ site.window (cover.source i))
     (v : Pos) (vSmall : (v:ℝ) ≤ 1) (sameWidth : ∀ i, (raw i).spatial = v) (τ : ℝ)
     (count : ForcingSeedRate) (sample shape freq chart : ℝ≥0)
@@ -526,7 +526,7 @@ theorem sampledPrimary_observed_velocity_at_material_width
     (b : ι) (z : X) (hz : z ∈ Lₚ.obs b) :
     Lₚ.observedVelocityWindow (cost.components cells law pick G₀ wave).selected b N v
       (count.times (ForcingSeedRate.fixed (chart*(sample*shape*(1+(2:ℝ≥0)^order*freq))))) τ 0 z := by
-  refine sampledPrimary_window_of_width_ratio cells law pick G intensity wave site phase λ₀ cost cover
+  refine sampledPrimary_window_of_width_ratio cells law pick G intensity wave site phase «λ₀» cost cover
     order N grade raw inWindow v vSmall (fun i ↦ by rw [sameWidth i]; exact vSmall)
     τ 0 ?_ count sample shape freq chart countBound lossBound sampled profile frequency chartBound b z hz
   intro i
@@ -541,7 +541,7 @@ theorem sampledPrimary_observed_velocity_window
     (order N : ℕ) (grade : N ≤ order)
     (raw : ∀ i : Fin cells.count, SampledGaussianMaterial (Lₚ.chart (cover.source i)) (cover.body i)
       (G.realPosition (pick i)) (G.imagPosition (pick i))
-      (Lₚ.phase (cover.source i) (.inl i.val)) (λ₀ (.inl i.val)) order)
+      (Lₚ.phase (cover.source i) (.inl i.val)) («λ₀» (.inl i.val)) order)
     (inWindow : ∀ i, (Lₚ.chart (cover.source i)).symm '' cover.body i ⊆ site.window (cover.source i))
     (a β η : ℝ) (ha : 0 ≤ a) (hβ : 0 ≤ β) (hη : 0 ≤ η)
     (x : Fin cells.count → ℝ) (radii : ∀ i, ((raw i).spatial:ℝ) = Real.sqrt (site.amplitude^(x i)))
@@ -562,7 +562,7 @@ theorem sampledPrimary_observed_velocity_window
   classical
   by_cases same : ∀ i, (raw i).spatial = v
   · obtain ⟨O,prices,opened,here,target,table,paid⟩ :=
-      sampledPrimary_observed_velocity_at_material_width cells law pick G intensity wave site phase λ₀ cost
+      sampledPrimary_observed_velocity_at_material_width cells law pick G intensity wave site phase «λ₀» cost
         cover order N grade raw inWindow v (smallRadius y receiver) same (β+η) count sample shape freq chart
         countBound lossBound sampled profile frequency chartBound b z hz
     refine ⟨O,prices,opened,here,target,table,paid.1,paid.2.trans ?_⟩
@@ -573,7 +573,7 @@ theorem sampledPrimary_observed_velocity_window
     push_cast
     nlinarith [mul_nonneg (Nat.cast_nonneg order : (0:ℝ) ≤ order) (add_nonneg hβ hη)]
   ·
-    refine sampledPrimary_window_of_width_ratio cells law pick G intensity wave site phase λ₀ cost cover
+    refine sampledPrimary_window_of_width_ratio cells law pick G intensity wave site phase «λ₀» cost cover
       order N grade raw inWindow v (smallRadius y receiver) (fun i ↦ (radii i).le.trans (smallRadius _ (bands i)))
       (β+η) order ?_ count sample shape freq chart countBound lossBound sampled profile frequency chartBound b z hz
     intro i

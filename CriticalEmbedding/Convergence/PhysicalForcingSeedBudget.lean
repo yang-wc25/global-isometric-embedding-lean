@@ -350,9 +350,9 @@ theorem forcingSeed_width_ratio {h a β η x y : ℝ} (hh : 0 < h) (small : h �
 /-- There are at most four normalized material derivatives in the
 one-word logarithmic derivative, including repeated primary indices.
 All wavelength ratios are retained until their individual fast bound. -/
-theorem forcingSeed_phase_sum (m : Label) (λ₀ : κ → ℝ) {w P : ℝ} (hw : 0 < w) (hP : 0 ≤ P)
-    (fast : ∀ l ∈ m.support, w ≤ λ₀ l) (mass : (∑ l ∈ m.support, |(m l:ℝ)|) ≤ 4) :
-    ∑ l ∈ m.support, |(m l:ℝ)*(w/λ₀ l)| *P ≤ 4*P := by
+theorem forcingSeed_phase_sum (m : Label) («λ₀» : κ → ℝ) {w P : ℝ} (hw : 0 < w) (hP : 0 ≤ P)
+    (fast : ∀ l ∈ m.support, w ≤ «λ₀» l) (mass : (∑ l ∈ m.support, |(m l:ℝ)|) ≤ 4) :
+    ∑ l ∈ m.support, |(m l:ℝ)*(w/«λ₀» l)| *P ≤ 4*P := by
   calc
     _ ≤ ∑ l ∈ m.support, |(m l:ℝ)| *P := by
       apply Finset.sum_le_sum
