@@ -831,6 +831,73 @@ local notation "Cs" => (fun a : Fin count ↦ physicalGridNormalMean L o b (own 
 local notation "unit" => (prices l).unit
 local notation "expo" => ((1-3*((l.val+1:ℕ):ℝ))/2)
 
+/-- The first normal mean is an actual term in the stage-one velocity and
+Gram inventory of the parameters used by the physical grid. -/
+theorem pricedGridParameters_mean0_loss (A : BufferedScalarAtlas ι n M)
+    (windows : MixedPriceGeometry A) (book : NativeGridSeedCosts) :
+    let params := pricedGridParameters (κ := κ) (q := q) j β basis A windows r m rates book
+    ((book.mean 0).loss : ℝ) * (params.β + params.η) ≤ 1/160 := by
+  intro params
+  let cost := book.physicalAtlasPrices A windows.window windows.closed windows.inside r m
+  let buffered := fun i : Fin 3 ↦ (rates i).buffered
+  let cuts := nativeGridCountRate ι n
+  let d := nativeGridFeedbackDepth n r
+  let seeds := prepaidGridBook (κ := κ) (ι := ι) (q := q) (M := M) j β basis m d buffered cost cuts
+  let gram := quarticGramSeedRate (quarticFeedbackSourceOrder m d 1)
+    (seeds.2 0) (seeds.2 1) (seeds.2 2) 1
+  have meanVel : (cost.mean 0).loss ≤ (seeds.2 1).loss := le_max_left _ _
+  have velGram : (seeds.2 1).loss ≤ gram.loss := by
+    change _ ≤ max (0 + (seeds.2 0).loss + (seeds.2 1).loss)
+      (0 + (seeds.2 1).loss + (seeds.2 0).loss)
+    exact (le_add_of_nonneg_left (zero_le (0 + (seeds.2 0).loss))).trans (le_max_left _ _)
+  have stage : seeds.1 1 = foldedPhysicalSeedRate j (quarticFeedbackSourceOrder m d 1) 1
+      (cost.mask 1) (seeds.2 0) (seeds.2 1) (seeds.2 2) 1 :=
+    prepaidGridBook_stage (κ := κ) (ι := ι) (q := q) (M := M) j β basis m d buffered cost cuts 1
+  have gramFold : gram.loss ≤ (seeds.1 1).loss := by
+    rw [stage]
+    change gram.loss ≤ (0 + (cost.mask 1).loss) + max gram.loss gram.loss
+    rw [max_self]
+    exact le_add_of_nonneg_left (zero_le _)
+  have included : ((cost.mean 0).loss : ℝ) ≤ 3 * (cost.primaryCount.loss : ℝ) + ((seeds.1 1).loss : ℝ) := by
+    have folded : ((cost.mean 0).loss : ℝ) ≤ ((seeds.1 1).loss : ℝ) := meanVel.trans (velGram.trans gramFold)
+    linarith only [folded, cost.primaryCount.loss.property]
+  let inventory := nativeGridParameterLoss (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m buffered cost cuts
+  have fee := physicalSamplingParameters_fee n r Finset.univ inventory (Finset.mem_univ (1 : Fin 3))
+  change (3 * (cost.primaryCount.loss : ℝ) + ((seeds.1 1).loss : ℝ)) * (params.β + params.η) ≤ 1/160 at fee
+  exact (mul_le_mul_of_nonneg_right included (add_nonneg params.beta_pos.le params.eta_pos.le)).trans fee
+
+/-- Pay the actual first-slot position sum from the same book that chose
+the sampling exponents, including every observed order and the source loss. -/
+theorem physicalGridNormalMean_position_movement
+    (position : ∀ x : M, (∑ a, ‖(means a).field x‖) ≤
+      (((raw₀).mean 0).coefficient:ℝ)*site.amplitude^(-(((raw₀).mean 0).loss:ℝ)*τ)*(L).δ^(-1:ℝ)) :
+    let grade := quarticFeedbackBase m (nativeGridFeedbackDepth n r) (0 : Fin 2).castSucc
+    ∀ x : M, (Real.sqrt site.amplitude)^2 * (((grade+3:ℕ):ℝ) * ∑ a, ‖(means a).field x‖) ≤
+      ((raw₀).meanMovement 0 : ℝ) * (site.amplitude^(1-1/40:ℝ) * (L).δ^(-1:ℝ)) := by
+  intro grade x
+  let C : ℝ≥0 := ((grade+3:ℕ):ℝ≥0) * ((raw₀).mean 0).coefficient
+  let height := site.amplitude^(-(((raw₀).mean 0).loss:ℝ)*τ)
+  have cap : (C : ℝ) ≤ ((raw₀).meanMovement 0 : ℝ) :=
+    raw.withGridNormalMeans_movement0 site.atlas win r m prices
+  have loss := pricedGridParameters_mean0_loss (κ := κ) (q := q) (j := j) (β := β) (basis := basis)
+    (r := r) (m := m) (rates := rates) site.atlas win raw₀
+  have heightPaid : site.amplitude * height ≤ site.amplitude^(1-1/40:ℝ) := by
+    calc
+      site.amplitude * height = site.amplitude^(1 + -(((raw₀).mean 0).loss:ℝ)*τ) := by
+        rw [Real.rpow_add site.positive, Real.rpow_one]
+      _ ≤ _ := Real.rpow_le_rpow_of_exponent_ge site.positive site.small (by linarith only [loss])
+  have height0 : 0 ≤ height := Real.rpow_nonneg site.positive.le _
+  have δ0 : 0 ≤ (L).δ^(-1:ℝ) := Real.rpow_nonneg (Real.rpow_nonneg site.positive.le _) _
+  rw [Real.sq_sqrt site.positive.le]
+  calc
+    _ ≤ site.amplitude * (((grade+3:ℕ):ℝ) * ((((raw₀).mean 0).coefficient:ℝ)*height*(L).δ^(-1:ℝ))) :=
+      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (position x) (Nat.cast_nonneg _)) site.positive.le
+    _ = (C : ℝ) * ((site.amplitude * height) * (L).δ^(-1:ℝ)) := by
+      simp only [C,NNReal.coe_mul,NNReal.coe_natCast]
+      ring
+    _ ≤ _ := mul_le_mul cap (mul_le_mul_of_nonneg_right heightPaid δ0)
+      (mul_nonneg (mul_nonneg site.positive.le height0) δ0) ((raw₀).meanMovement 0).property
+
 /-- Discharge the actual stage's normal source from the uncut material
 differences of its existing global summands. The original large
 support and original position germ suffice. The output uses their
@@ -1485,11 +1552,147 @@ theorem exists_placed_prescribedSourceRow_meanJets_with_uniform_price
     Δ cG G₀ (fun _ ↦ R_B) (fun _ ↦ R₀) F₀ E₀ geometry smallDelta frameCap w hw rowZero values floor
     charge source' rowCap stress many bill
 
+/-- Price the two normal mean grades before selecting a state or a grid.
+The uncut material source pays both its value and its metric-kernel projection. -/
+def PhysicalNormalMeanPrices.of_prescribedSourceRows
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare X) (order blockGrade : ℕ) (atlas : BufferedScalarAtlas ι n M)
+    (metric : ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _))
+    (origin : ι → M) (parent : ∀ h, (atlas.chart h).source ⊆ (chartAt X (origin h)).source)
+    (α : Fin 2 → Pos) (zeroPrice rowsPrice framePrice strengthPrice sourceUnit sourceLoss : Fin 2 → ℝ≥0)
+    (multiplicity : Fin 2 → ℕ) (band : Fin 2) : PhysicalNormalMeanPrices :=
+  let N := quarticFeedbackBase blockGrade (nativeGridFeedbackDepth n order) band.castSucc+2+1
+  let menu := (BufferedScalarAtlas.prescribedStressMetricMenu atlas metric (fun _ : ι ↦ tensor) origin parent).1
+  let lower : Pos := ⟨(α band:ℝ)/4,div_pos (α band).property (by norm_num)⟩
+  let projection := uniformPhysicalMetricMenuProjectionPrice tensor N (rowsPrice band)
+    (physicalShapeRieszPrice tensor/(lower:ℝ)) menu.domain menu.samples menu.openDomain menu.compact
+    menu.inside menu.metric menu.smooth menu.positive
+  { reserve := lower
+    rows := ⟨(Module.finrank ℝ S:ℝ)*max (zeroPrice band:ℝ) (rowsPrice band:ℝ),
+      mul_nonneg (Nat.cast_nonneg _) ((zeroPrice band).2.trans (le_max_left ..))⟩
+    frame := ⟨(2:ℝ)^N*(framePrice band:ℝ)*(strengthPrice band:ℝ),by positivity⟩
+    stress := ‖normalMeanStressReader tensor‖₊
+    unit := ⟨(sourceUnit band:ℝ)*(1+(2:ℝ)^N*(projection:ℝ)),by positivity⟩
+    loss := sourceLoss band
+    components := multiplicity band }
+
+section TerminalMeanPrices
+variable (g : ContMDiffRiemannianMetric 𝓘(ℝ,E n) ∞ (E n) (TangentSpace 𝓘(ℝ,E n) : M → Type _))
+  (anchor : ι → M) (parent : ∀ h, (site.atlas.chart h).source ⊆ (chartAt (E n) (anchor h)).source)
+  (α : Fin 2 → Pos) (Czero R₀ F₀ E₀ sourceUnit sourceLoss : Fin 2 → ℝ≥0) (components : Fin 2 → ℕ)
+local notation "terminalPrices" => PhysicalNormalMeanPrices.of_prescribedSourceRows j r m site.atlas g anchor parent
+  α Czero R₀ F₀ E₀ sourceUnit sourceLoss components
+local notation "purchasedCosts" => raw.withGridNormalMeans site.atlas win r m terminalPrices
+local notation "purchasedParameters" => pricedGridParameters (κ := κ) (q := q) j β basis site.atlas win r m rates purchasedCosts
+local notation "purchasedLossScale" => ((purchasedParameters).β+(purchasedParameters).η)
+local notation "terminalFloor" => ((α l:ℝ)/4)
+local notation "terminalInverse" => (physicalShapeRieszPrice j/terminalFloor)
+local notation "materialCharge" => ((sourceUnit l:ℝ)*site.amplitude^(-(sourceLoss l:ℝ)*purchasedLossScale)*(L).δ^expo)
+
+include enough in
+/-- Apply the terminal bounds and the full material covector table to the
+purchased book. A single choice gives the stress readings and both field estimates. -/
+theorem exists_placed_prepaid_prescribedSourceRow_meanJets
+    (width : site.exponent = blockExponent r+2*(purchasedParameters).β)
+    (carry : ∀ i, tsupport (site.atlas.part i) ⊆ site.window i)
+    (Ω : Fin count → Set X) (openDomain : ∀ a, IsOpen (Ω a))
+    (inside : ∀ a, Ω a ⊆ ((L).chart (own a)).target) (buffered : ∀ a, cellSet a ⊆ Ω a)
+    (frame : (a : Fin count) → X → E (rank a) →L[ℝ] Y)
+    (strength : (a : Fin count) → X → E (rank a) →L[ℝ] E (rank a))
+    (Δ cG G₀ : Fin count → ℝ)
+    (geometry : ∀ a, PhysicalSourceRowGeometry j (L).slope (gridFc a) (frame a) (strength a)
+      (Ω a) (cellSet a) v (Δ a) (J+1) (cG a) (G₀ a) (R₀ l) terminalInverse (F₀ l) (E₀ l))
+    (smallDelta : ∀ a, Δ a ≤ 1)
+    (w : Fin count → X → StrongDual ℝ S) (hw : ∀ a, ContDiffOn ℝ ∞ (w a) (Ω a))
+    (values : ∀ a t z, z ∈ cellSet a →
+      ‖normalizedNormalShapeRow (L).slope (gridFc a) (physicalShapeColumns (frame a) (strength a) t) z‖ ≤ Czero l)
+    (floor : ∀ a z, z ∈ Ω a → ∀ t : E (rank a), terminalFloor*‖t‖ ≤
+      ‖normalRowSynthesis (L).slope (gridFc a) (physicalShapeColumns (frame a) (strength a)) z t‖)
+    (source : ∀ a, WeightedJetBound (J+1) v (cellSet a) (w a) materialCharge)
+    (many : ∀ c, (Finset.univ.filter (fun a ↦ slot a = c)).card ≤ components l) :
+    let menu := (BufferedScalarAtlas.prescribedStressMetricMenu (L).atlas g (fun _ : ι ↦ j) anchor parent).1
+    let family := fun a : Fin count ↦ physicalSourceRowPrescribedMeanChart L o b (own a) (idx a)
+      g (fun _ : ι ↦ j) anchor parent (Ω a) (openDomain a) (inside a) (buffered a)
+      (frame a) (strength a) (geometry a)
+    let charts := fun a : Fin count ↦ (family a).1
+    let cuts := fun a ↦ normalMean_physical_mask_jets L o b (own a) (idx a) (J+1) v small fit
+      (Ω a) (openDomain a) (inside a)
+    let outside := fun a z (hz : z ∈ Ω a) (out : z ∉ cellSet a) ↦
+      (physicalGridMask_native_germ_off L o b (own a) (idx a) (inside a hz) out).eq_of_nhds
+    let C := fun a ↦ physicalGridNormalMean L o b (own a) (idx a) (charts a)
+      (w a) (hw a) (cuts a).smooth (outside a)
+    let read := fun (a : Fin count) (u t y : X) ↦
+      let ξ := j.symm (symmetricSquareProduct X u t)
+      -(ownerCut a y*(w a y ξ-w a y (metricKernelProjection
+        (menu.metric (own a) ((L).center (own a)+((L).scale:ℝ) • y))
+        (physicalMaterialShapeRow j (L).slope (gridFc a) (frame a) (strength a) y) ξ)))
+    ∃ means : Fin count → QuarticMeanField n M,
+      (∀ a, tsupport (means a).field ⊆ ((L).chart (own a)).symm '' cellSet a ∧
+        (∀ y ∈ Ω a, (means a).field ∘ (((L).chart (own a)).symm : X → M) =ᶠ[𝓝 y] (C a).position) ∧
+        NormalMeanReading (L).G ((L).chart (own a)) (L).slope (means a) (Ω a) (read a) ∧
+        ∀ y ∈ Ω a, ∀ u t : X, quarticPacketComponent ((L).chart (own a)) u t
+          (linearStrain (I := IM) (L).slope (L).G (means a).field) y = read a u t y) ∧
+      MaterialGridMeanJets (q := q) j β basis site phase wave r m rates purchasedCosts l.castSucc means ∧
+      ∀ x : M, (∑ a, ‖(means a).field x‖) ≤
+        (((purchasedCosts).mean l).coefficient:ℝ)*site.amplitude^(-(((purchasedCosts).mean l).loss:ℝ)*purchasedLossScale)*(L).δ^expo := by
+  classical
+  intro menu
+  let cellΔ := fun a : Fin count ↦ if (cellSet a).Nonempty then Δ a else 0
+  let cellZero := fun a : Fin count ↦ if (cellSet a).Nonempty then Czero l else 0
+  have geom (a : Fin count) : PhysicalSourceRowGeometry j (L).slope (gridFc a) (frame a) (strength a)
+      (Ω a) (cellSet a) v (cellΔ a) (J+1) (cG a) (G₀ a) (R₀ l) terminalInverse (F₀ l) (E₀ l) := by
+    by_cases live : (cellSet a).Nonempty
+    · simpa only [cellΔ,if_pos live] using geometry a
+    · exact {geometry a with rows := fun d h₁ hd z hz ↦ (live ⟨z,hz⟩).elim}
+  have capΔ (a : Fin count) : cellΔ a ≤ 1 := by
+    by_cases live : (cellSet a).Nonempty
+    · simpa only [cellΔ,if_pos live] using smallDelta a
+    · simp [cellΔ,live]
+  have zeroValue (a : Fin count) (t : Fin (rank a)) (z : X) (hz : z ∈ cellSet a) :
+      ‖normalizedNormalShapeRow (L).slope (gridFc a) (physicalShapeColumns (frame a) (strength a) t) z‖ ≤
+        cellZero a := by
+    simpa only [cellZero,if_pos (show (cellSet a).Nonempty from ⟨z,hz⟩)] using values a t z hz
+  have capRows (a : Fin count) : (rank a:ℝ)*max (cellZero a:ℝ) ((R₀ l:ℝ)*cellΔ a) ≤
+      ((terminalPrices l).rows:ℝ) := by
+    change (rank a:ℝ)*max (cellZero a:ℝ) ((R₀ l:ℝ)*cellΔ a) ≤
+      (Module.finrank ℝ S:ℝ)*max (Czero l:ℝ) (R₀ l:ℝ)
+    by_cases live : (cellSet a).Nonempty
+    · obtain ⟨z,hz⟩ := live
+      have rankBound : (rank a:ℝ) ≤ (Module.finrank ℝ S:ℝ) := by
+        exact_mod_cast (geometry a).rank_le_finrank (buffered a hz)
+      have rowBound : (R₀ l:ℝ)*Δ a ≤ R₀ l :=
+        (mul_le_mul_of_nonneg_left (smallDelta a) (R₀ l).2).trans_eq (mul_one _)
+      simp only [cellZero,cellΔ,if_pos (show (cellSet a).Nonempty from ⟨z,hz⟩)]
+      exact mul_le_mul rankBound (max_le_max_left _ rowBound)
+        ((Czero l).2.trans (le_max_left ..)) (Nat.cast_nonneg _)
+    · simp only [cellZero,cellΔ,if_neg live,NNReal.coe_zero,mul_zero,max_self]
+      exact mul_nonneg (Nat.cast_nonneg _) ((Czero l).2.trans (le_max_left ..))
+  let B := (uniformPhysicalMetricMenuProjectionPrice j (J+1) (R₀ l) terminalInverse
+    menu.domain menu.samples menu.openDomain menu.compact menu.inside menu.metric menu.smooth menu.positive : ℝ)
+  have primitive (a : Fin count) (_ : (cellSet a).Nonempty) : materialCharge+2^(J+1)*materialCharge*B ≤
+      ((terminalPrices l).unit:ℝ)*site.amplitude^(-(sourceLoss l:ℝ)*purchasedLossScale)*(L).δ^expo := by
+    change materialCharge+2^(J+1)*materialCharge*B ≤
+      ((sourceUnit l:ℝ)*(1+2^(J+1)*B))*site.amplitude^(-(sourceLoss l:ℝ)*purchasedLossScale)*(L).δ^expo
+    exact le_of_eq (by ring)
+  exact exists_placed_prescribedSourceRow_meanJets_with_uniform_price
+    (q := q) (j := j) (β := β) (basis := basis) (site := site) (phase := phase) (wave := wave)
+    (r := r) (m := m) (rates := rates) (raw := raw) (prices := terminalPrices)
+    (o := o) (b := b) (box := box) (enough := enough) (l := l) (count := count) (slot := slot)
+    (rank := rank) (small := small) (fit := fit) g anchor parent (R₀ l) terminalInverse width carry
+    Ω openDomain inside buffered frame strength cellΔ cG G₀ (fun _ ↦ F₀ l) (fun _ ↦ E₀ l)
+    geom capΔ (fun _ ↦ le_rfl) w hw cellZero zeroValue floor (fun _ ↦ materialCharge) source
+    capRows le_rfl many primitive
+
+end TerminalMeanPrices
+
 end Consumer
 #print axioms placedNormalMean_grid_support
 #print axioms NormalGridMeanMaterial.sourcePrices
 #print axioms NativeGridSeedCosts.withGridNormalMeans_movement0
 #print axioms NativeGridSeedCosts.withGridNormalMeans_movement_mono
+#print axioms pricedGridParameters_mean0_loss
+#print axioms physicalGridNormalMean_position_movement
+#print axioms PhysicalNormalMeanPrices.of_prescribedSourceRows
+#print axioms exists_placed_prepaid_prescribedSourceRow_meanJets
 #print axioms physicalGridNormalMean_rowPart_observed
 #print axioms physicalGridNormalMean_local_prices
 #print axioms SpatialNormalMeanSources.of_physicalGrid
