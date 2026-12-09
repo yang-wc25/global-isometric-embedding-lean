@@ -164,7 +164,7 @@ local notation "carrier" => RealizedAtlas.carrierNodes remaining trueGood chartA
 open IntegralOrientationCover IncidenceOrientation NormalDisk NormalHomologyDegrees
 open ResidualHomologyPatch NormalHomologyCostalk DiscriminantCostalkTransport SignedNormalChainComparison
 open SingularChainComparison LocalRelativeHomology OriginalNormalProductComparison SignedSubspaceChains
-open SingularSubdivision.Realization NestedNormalFlags NormalCostalkEvaluation SignedSingular
+open SingularSubdivision.Realization NestedNormalFlags NormalCostalkEvaluation SignedSingular NormalChains
 
 local notation "NChart" j => normalChart (At j) (PolAt j) (H j)
 local notation "place" i:max t:max => OpenPartialHomeomorph.symm (chartAtMark (i : Disc)) (Subtype.val (Subtype.val (t : Disc)))
