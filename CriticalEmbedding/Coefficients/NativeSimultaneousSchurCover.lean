@@ -212,11 +212,15 @@ private theorem MaterialKernelPatch.local_schur_failure_charts {r : ℕ} (hn : 2
     (fun x hx => P.movingSchurEmbedding_smooth b s₀ hs hf hflag hsite _ (step x hx)) on sym hL hR
     (by rwa [dx]) (by omega) radial (originalSchurJ n) two
   have span := P.schurRegister_dimension b s₀ ok.2.2.2 (by omega)
+  have dirDim : finrank ℝ (Fin 64 → Cov) = 64*n := by
+    simp [Module.finrank_pi_fintype, dx]
   have dim : finrank ℝ Src=Kdim+Gdim+(n+1+n/20)+64*n := by
-    change finrank ℝ ((Parameter × (Ker₀ →L[ℝ] Ker₀)) × (ChartSpace × (Fin 64 → Cov)))=_
-    simp only [Module.finrank_prod,Module.finrank_pi_fintype,Module.finrank_self,
-      Module.finrank_fin_fun,Fintype.card_fin,materialChartSpace_finrank,dx,gaugeDim]
-    omega
+    calc
+      finrank ℝ Src = (finrank ℝ Parameter + Gdim) +
+          (finrank ℝ ChartSpace + finrank ℝ (Fin 64 → Cov)) := by
+        simp only [MaterialKernelPatch.schurAugmentedSource, Module.finrank_prod, gaugeDim]
+      _ = _ := by
+        simp only [Module.finrank_fin_fun, materialChartSpace_finrank, dirDim, Nat.add_assoc]
   refine ⟨N,I,c,d,V,γ,openN,live,?_,?_⟩
   · intro i
     obtain ⟨_,sm,bill⟩ := rows i
@@ -260,6 +264,8 @@ theorem MaterialKernelPatch.ae_actual_ordered_schur_escape {r : ℕ} (hn : 2≤n
   let S := P.actualGaugedSchurSet b r
   choose N A c d O γ openN live rows hit using fun x : S => P.local_schur_failure_charts b g hn cost
     imm geom hf hflag hsite x.val x.property
+  let coordinates := (finBasis ℝ Src).equivFun.toContinuousLinearEquiv
+  letI : SecondCountableTopology Src := coordinates.toHomeomorph.secondCountableTopology
   obtain ⟨I,count,cover⟩ := TopologicalSpace.isOpen_iUnion_countable N openN
   letI : Countable I := count.to_subtype
   letI (i : I) : Countable (A i.val) := c i.val
