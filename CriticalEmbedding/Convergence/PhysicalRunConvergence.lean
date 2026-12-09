@@ -1052,6 +1052,92 @@ theorem exists_short_seed_native_installation_run_with_metric (hn : 7 ≤ n)
     (fun j hj ↦ (slopes j hj).ne')
   exact install F debit width slope cost m J μ read smoothSeed grade hμ hμ1 slopes widths steps
 
+/-- Choose the blocks from their two prices and the installation amplitude
+from the finite chart rates. The physical increments then pay the short
+seed's height account before the guarded run is started at the endpoint
+of that same finite path. -/
+theorem exists_short_seed_chart_priced_run_with_metric (hn : 7 ≤ n)
+    (A : BufferedScalarAtlas ι n M) (hA : ∀ i w, |A.cutoff i w| ≤ 1)
+    (g auxiliary : Reference.Draft.Metric n M) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+    let d := fun x y : M ↦ (riemannianEDist IM x y).toReal
+    let project := Reference.criticalHeightReadout n hn
+    ∃ seed : M → Y, ContMDiff IM IY ∞ seed ∧ Topology.IsClosedEmbedding seed ∧
+      (∀ x, Function.Injective (mfderiv IM IY seed x)) ∧
+      (∀ x v, (1/2:ℝ)*g.inner x v v ≤ g.inner x v v - inducedMetric (I := IM) seed x v v) ∧
+    ∃ cb db upper floor ρ : ℝ, Reference.Draft.heightMargins (project ∘ seed) d cb db ∧ 0 < upper ∧ 0 < floor ∧
+      ∃ hρ : 0 < ρ, ρ ≤ 1 ∧
+      ∀ comparison velocity : ℕ → ℝ≥0, ∃ B : ℕ → TransferBlock,
+        (∀ r, (B r).grade = Checks.outputGrade (blockExponent r) ∧ (B r).ε = blockExponent r/2048 ∧
+          (B r).comparisonPrice = comparison r ∧ (B r).velocityPrice = velocity r) ∧
+        ∀ (β analytic : ℕ → ℝ) (ha : ∀ r, 0 < analytic r) (hβ0 : ∀ r, 0 ≤ β r)
+        (hβ : ∀ r, 2*β r ≤ blockExponent r/4096),
+        let threshold := physicalUniformThreshold A B analytic ρ hρ
+        let h := physicalInitialAmplitude A B analytic ρ hρ
+        let hp : 0 < h := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).1
+        let hsmall : h < 1 := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).2.1.trans_lt (by norm_num)
+        ∃ η : ℝ, 0 < η ∧ ∀ (m : ℕ) (rate : ℕ → ℝ≥0), ∃ ampCap : ℝ, 0 < ampCap ∧
+          ∀ a : ℝ≥0, (a:ℝ) ≤ ampCap → ∀ (later : ℕ → M → Y)
+          (debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M)
+          (width : ℕ → {r : ℝ // 0 < r}) (slope : ℕ → ℝ) (J : ℕ) (μ : ℝ),
+          let F : ℕ → M → Y := fun | 0 => seed | i+1 => later i
+          (∀ i < m, ContMDiff IM IY ∞ (later i)) → (B 0).grade ≤ J →
+          0 < μ → μ ≤ 1 → (∀ i < m, 0 < slope i) → (∀ i < m, (width i : ℝ) ≤ 1) →
+          (∀ j < m, ∀ i z, z ∈ tsupport (A.cutoff i) →
+            ‖(F (j+1)-F j) ((A.chart i).symm z)‖ ≤ (width j:ℝ) * ((a:ℝ) * rate j) ∧
+            ‖fderiv ℝ ((F (j+1)-F j) ∘ ((A.chart i).symm : X → M)) z‖ ≤ (a:ℝ) * rate j) →
+          (∀ x p, |(originalResidual g (F 0) x p p - ∑ i ∈ Finset.range m, debit i x p p)/μ^2| ≤
+            η*g.inner x p p) →
+          (∀ i < m, ∀ x p, |ActualMetricHistory.stageError F debit slope i x p p| ≤
+            initialStageTolerance μ slope m η i*g.inner x p p) →
+          ∃ I : Endpoint.FiniteInstallationTo auxiliary (project ∘ F 0) project (F m) (cb/2) (db/4),
+            I.K = m ∧ I.F = F ∧ I.U = (fun j ↦ F (j+1) - F j) ∧
+            ∀ cap : ℝ, 0 < cap → ∃ s : {r : ℝ // 0 < r}, (s : ℝ) ≤ cap ∧ ∃ hs : (s : ℝ) ≤ 1,
+              ∀ c : ι → X, GuardedPhysicalQuarticPackets A c s hs B g (F m) μ β threshold ρ upper floor project d
+                ((cb/2)/2) ((db/2)/2) →
+              let σ := (s : ℝ)*μ
+              ∃ (entry : ℕ → ℕ) (state : ℕ → State), entry 0 = 0 ∧ StrictMono entry ∧
+                state 0 = PhysicalIterationState.first h hp hsmall ∧
+                (∀ j, PhysicalFiniteStep A c s hs B g (F m) σ β threshold ρ
+                  (stageIndex entry j) (state j) (state (j+1))) ∧
+                (∀ j, ‖(state j).low A c s‖ < ρ/4) ∧
+                let maps := fun j ↦ installedPosition (F m) (state j).position σ
+                let moves := fun j ↦ σ • PhysicalIterationState.move (state j) (state (j+1))
+                let P := fun x ↦ maps 0 x + ∑' j, moves j x
+                let t := fun j ↦ ((B (stageIndex entry j)).velocityPrice : ℝ)*(state j).amplitude^(1/3 : ℝ)
+                let tail := fun N ↦ (1/2 : ℝ)^(stageIndex entry N)*(ρ/4)
+                let price := physicalRunMetricPrice A auxiliary
+                Endpoint.PrescribedMetricWitness g P ∧ PhysicalRunChartConvergence maps moves t tail ∧
+                  PhysicalRunHeightConvergence (fun j ↦ project ∘ maps j) (project ∘ P) d tail
+                    (‖project‖*(price*μ)) (‖project‖*(price*σ)) (ρ/4) (cb/2) (db/2) := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+  obtain ⟨seed,smooth,embedded,rank,short,cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,run⟩ :=
+    exists_short_seed_native_installation_run_with_metric hn A hA g auxiliary
+  refine ⟨seed,smooth,embedded,rank,short,cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,?_⟩
+  intro comparison velocity
+  obtain ⟨B,prices,observe⟩ := exists_physicalBlockFamily A comparison velocity
+  refine ⟨B,prices,?_⟩
+  intro β analytic ha hβ0 hβ threshold h hp hsmall
+  obtain ⟨η,allowance,hη,allow,install⟩ := run B (fun r ↦ (prices r).1) (fun r ↦ (prices r).2.1)
+    β analytic ha hβ0 hβ
+  refine ⟨η,hη,?_⟩
+  intro m rate
+  obtain ⟨ampCap,hcap,buy⟩ := exists_physicalInstallation_chart_amplitude A m rate allow
+  refine ⟨ampCap,hcap,?_⟩
+  intro a small later debit width slope J μ F regular grade hμ hμ1 slopes widths measured source errors
+  have prefix (i : ℕ) (hi : i ≤ m) : ContMDiff IM IY ∞ (F i) := by
+    cases i with
+    | zero => exact smooth
+    | succ i => exact regular i (by omega)
+  have paid := buy a small F width slope prefix slopes measured
+  obtain ⟨I,length,path,moves,scales⟩ :=
+    install later debit width slope m J μ regular grade hμ hμ1 slopes widths paid source errors
+  refine ⟨I,length,path,moves,?_⟩
+  intro cap positive
+  obtain ⟨s,scap,hs,atCenter⟩ := scales cap positive
+  exact ⟨s,scap,hs,fun c ↦ atCenter c (observe c s hs)⟩
+
+#print axioms exists_short_seed_chart_priced_run_with_metric
 #print axioms physicalInstallationNativeCost_le_of_chart_bounds
 #print axioms physicalInstallationDerivativeCost_le_of_chart_bounds
 #print axioms exists_physicalInstallation_chart_amplitude
