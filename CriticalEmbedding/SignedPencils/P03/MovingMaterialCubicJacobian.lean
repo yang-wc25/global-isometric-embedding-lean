@@ -18,6 +18,8 @@ namespace CriticalEmbedding.SignedPencils.P03
 open Set Module Submodule Filter Topology
 open scoped ContDiff
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
 section Forms
 
 variable {X Z : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -81,10 +83,12 @@ theorem materialCubicEquations_smooth (U : Set S)
   let V := S × FourFullLeftRowCoordinates r a
   let O : Set V := U ×ˢ univ
   have hfst : MapsTo (Prod.fst : V → S) O U := fun _ hx => hx.1
+  have hsnd : ContDiff ℝ ∞
+      (Prod.snd : S × FourFullLeftRowCoordinates r a → FourFullLeftRowCoordinates r a) := contDiff_snd
   have hrow (i l) : ContDiffOn ℝ ∞ (fun x : V => materialRowCombination frame x.1 x.2 i l) O := by
     apply ContDiffOn.sum
     intro j _
-    have hj : ContDiff ℝ ∞ (fun x : V => x.2 i l j) := by fun_prop
+    have hj := contDiff_pi.mp (contDiff_pi.mp (contDiff_pi.mp hsnd i) l) j
     exact hj.contDiffOn.smul ((hf i j).comp contDiff_fst.contDiffOn hfst)
   let Q := fun (i : Fin 4) (l : Fin r) (x : V) => T x.1 (materialRowCombination frame x.1 x.2 i l)
   have hQ (i l) : ContDiffOn ℝ ∞ (Q i l) O :=
@@ -111,7 +115,8 @@ variable {X S Z J : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDim
     [NormedAddCommGroup S] [NormedSpace ℝ S] [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     [Fintype J] {r : ℕ} {a : Fin 4 → ℕ}
 
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+local instance materialCubicJacobianHeldFormsAddCommGroup
+    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
 /-- The ambient, moving-material row coordinates specialize to the
@@ -139,10 +144,14 @@ private theorem materialCubicEquations_at (T : MaterialCubicOperator Z X) (P : S
     fourMovingCubicEquations W P β mask f (fun _ => right) (fun _ => witness) (s,x) =
       materialCubicEquations (fun _ : S => T) (fun _ j => (β j : X)) (fun _ => mask)
         (fun i _ => v i) (fun _ => right) (fun _ => witness) (s,x) := by
+  intro W f
   funext i j
-  dsimp only [fourMovingCubicEquations,cubicWitnessReadout,materialCubicEquations]
-  simp only [materialCubicRow_coordinates]
-  rfl
+  have hrows : fourMovingLeftRows W f s x i =
+      fun l => materialCubicRow T (∑ k, x i l k • v i k) :=
+    funext fun l => materialCubicRow_coordinates T v s x i l
+  change cubicWitnessReadout W P β mask (right i) (witness i).toLinearMap
+    (fourMovingLeftRows W f s x i) j = _
+  rw [hrows] <;> rfl
 
 /-- Fix the material data at the nominated point while leaving every
 row coordinate variable. The derivative of that restriction factors
@@ -174,12 +183,14 @@ theorem materialCubicEquations_derivative_rank
   let G := fourMovingCubicEquations W P β' (mask z.1) f
     (fun _ i => right z.1 i ∘ pick) (fun _ => witness z.1)
   let hold := fun t : S × FourFullLeftRowCoordinates r a => (z.1,t.2)
-  have hhold : DifferentiableAt ℝ hold z := differentiableAt_const.prodMk differentiableAt_snd
+  have hhold : DifferentiableAt ℝ hold z := (differentiableAt_const z.1).prodMk differentiableAt_snd
   have heq : G = F ∘ hold := by
     funext t
     have h := materialCubicEquations_at (T z.1) P β' (mask z.1) (fun i => frame i z.1)
       (fun i => right z.1 i ∘ pick) (witness z.1) t.1 t.2
-    simpa only [hβ] using h
+    refine h.trans ?_
+    funext i j
+    simp only [F,hold,Function.comp_apply,materialCubicEquations,materialRowCombination,hβ]
   have hdiff' : DifferentiableAt ℝ G z := by
     rw [heq]
     exact hdiff.comp z hhold
@@ -187,7 +198,11 @@ theorem materialCubicEquations_derivative_rank
     exact (hB i j).trans ((cubicKernelCoordinatesEquiv W).symm_apply_apply _).symm
   have hσ' (i) : Function.Surjective
       (restrictedCubicSchur W P (fourMovingLeftRows W f z.1 z.2 i) (right z.1 i)) := by
-    simpa only [f,materialCubicRow_coordinates] using hσ i
+    have hrows : fourMovingLeftRows W f z.1 z.2 i =
+        fun l => materialCubicRow (T z.1) (materialRowCombination frame z.1 z.2 i l) :=
+      funext fun l => materialCubicRow_coordinates (T z.1) (fun i => frame i z.1) z.1 z.2 i l
+    rw [hrows]
+    exact hσ i
   have hr := fourMovingCubicEquations_derivative_rank W P β' (mask z.1) f
     (fun _ => right z.1) pick (fun _ => witness z.1) z X₀ u B hB' hσ' hΛ p e hgen hbudget herase hdiff'
   change _ ≤ finrank ℝ (fderiv ℝ G z).range at hr
@@ -208,7 +223,8 @@ variable {S : Type u} {X Z J Y : Type*}
     (frame : (i : Fin 4) → S → Fin (a i) → Z) (right : S → Fin 4 → Fin r → X)
     (pick : Fin 2 ↪ Fin r)
 
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+local instance movingMaterialCubicChartsHeldFormsAddCommGroup
+    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
 /-- Actual masked columns for the moving material. The mask applies
@@ -248,8 +264,8 @@ theorem moving_material_four_cubic_bad_row_charts
     (hr : ∀ i j, ContDiffOn ℝ ∞ (fun s => right s i j) U)
     (d p e : ℕ) (projection : S × FourFullLeftRowCoordinates r a → Y)
     (hprojection : ContDiffOn ℝ ∞ projection (U ×ˢ univ)) :
-    ∃ (I : Type u) (_ : Countable I) (m : I → ℕ) (O : ∀ i, Set (RealChartSpace (m i)))
-      (g : ∀ i, RealChartSpace (m i) → Y),
+    ∃ (I : Type u) (_ : Countable I) (m : I → ℕ) (O : ∀ i, Set (Fin (m i) → ℝ))
+      (g : ∀ i, (Fin (m i) → ℝ) → Y),
       (∀ i, IsOpen (O i) ∧ ContDiffOn ℝ ∞ (g i) (O i) ∧
         m i+d+4 ≤ finrank ℝ S+(∑ i,r*a i)+4*(2*r*r)) ∧
       ∀ x : S × FourFullLeftRowCoordinates r a, x.1 ∈ U →
@@ -301,7 +317,7 @@ theorem moving_material_four_cubic_bad_row_charts
   letI : ∀ k : K, Countable (B k) := fun k => (hB k).to_subtype
   let I := (k : K) × B k
   have hA : finrank ℝ A = ∑ i,r*a i := by
-    simp [A,FourFullLeftRowCoordinates,RealChartSpace,Module.finrank_pi_fintype]
+    simp [A,FourFullLeftRowCoordinates,Module.finrank_pi_fintype]
   refine ⟨I,inferInstance,fun i => m i.1 i.2,fun i => O i.1 i.2,fun i => g i.1 i.2,?_,?_⟩
   · rintro ⟨k,i⟩
     have h := (hchart k i).2.2
@@ -309,7 +325,9 @@ theorem moving_material_four_cubic_bad_row_charts
     change finrank ℝ (H k)+4=4*(2*r*r) at hw
     change m k i+d ≤ finrank ℝ ((S × H k) × A) at h
     rw [Module.finrank_prod,Module.finrank_prod,hA] at h
-    exact ⟨(hchart k i).1,(hchart k i).2.1,by omega⟩
+    refine ⟨(hchart k i).1,(hchart k i).2.1,?_⟩
+    change m k i + d + 4 ≤ finrank ℝ S + (∑ j, r*a j) + 4*(2*r*r)
+    omega
   · intro x hx hel hbad
     obtain ⟨P,v,X₀,u,B₀,hv,hB₀,hσ,hgen,hbudget,herase,hfee⟩ := hel
     let W := materialCubicHeld (T x.1)

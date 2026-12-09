@@ -20,7 +20,8 @@ variable {X E : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensi
     [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E)
 
-local instance : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+local instance directionTupleHeldFormsAddCommGroup : AddCommGroup W :=
+  Module.addCommMonoidToAddCommGroup ℝ
 
 /-- A single point on the branch keeps both its full direction reading
 map injective modulo L and its actual left kernel disjoint from H. -/

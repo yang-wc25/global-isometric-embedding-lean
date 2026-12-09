@@ -121,7 +121,7 @@ def sharedGrassmannFrameOpen (ρ : E →L[ℝ] (J → ℝ)) : Set (J → E) :=
 
 theorem sharedGrassmannFrameOpen_open (ρ : E →L[ℝ] (J → ℝ)) : IsOpen (sharedGrassmannFrameOpen ρ) := by
   have h : ContDiff ℝ ∞ (fun v : J → E => ρ.comp (commonColumnOperator v)) :=
-    contDiff_const.clm_comp commonColumnOperator.contDiff
+    contDiff_const.clm_comp (commonColumnOperator (J := J) (E := E)).contDiff
   exact ContinuousLinearMap.isOpen_setOfPred_isInvertible.preimage h.continuous
 
 /-- Divide the actual column array by its readout block. The result
@@ -132,9 +132,9 @@ def sharedGrassmannSection (ρ : E →L[ℝ] (J → ℝ)) (v : J → E) : (J →
 theorem sharedGrassmannSection_smooth (ρ : E →L[ℝ] (J → ℝ)) :
     ContDiffOn ℝ ∞ (sharedGrassmannSection ρ) (sharedGrassmannFrameOpen ρ) := by
   have h : ContDiff ℝ ∞ (fun v : J → E => ρ.comp (commonColumnOperator v)) :=
-    contDiff_const.clm_comp commonColumnOperator.contDiff
+    contDiff_const.clm_comp (commonColumnOperator (J := J) (E := E)).contDiff
   intro v hv
-  exact (commonColumnOperator.contDiff.contDiffAt.clm_comp
+  exact ((commonColumnOperator (J := J) (E := E)).contDiff.contDiffAt.clm_comp
     ((show (ρ.comp (commonColumnOperator v)).IsInvertible from hv).contDiffAt_map_inverse.comp v
       h.contDiffAt)).contDiffWithinAt
 
@@ -152,6 +152,7 @@ theorem sharedGrassmannSection_recovers (ρ : E →L[ℝ] (J → ℝ)) (v : J �
     apply (Pi.basisFun ℝ J).ext
     intro j
     obtain ⟨k,hk⟩ := hv j
+    change G k = v j at hk
     change commonColumnOperator v ((Pi.basisFun ℝ J) j) =
       G (ρ (commonColumnOperator v ((Pi.basisFun ℝ J) j)))
     rw [commonColumnOperator_basis,← hk,hρ]
@@ -194,6 +195,7 @@ theorem exists_standard_coordinate_completion
   have hd : k = finrank ℝ (span ℝ (range w)) := by
     rw [hw,finrank_top]
     change finrank ℝ (E ⧸ L) + finrank ℝ L = finrank ℝ E at hsum
+    change k = finrank ℝ (E ⧸ L)
     omega
   obtain ⟨f,hf,_,hi⟩ := Submodule.exists_fun_fin_finrank_span_eq ℝ (range w)
   choose j hj using hf
@@ -201,7 +203,8 @@ theorem exists_standard_coordinate_completion
   let s := j ∘ e
   have hs : LinearIndependent ℝ (fun l => L.mkQ (b (s l))) := by
     change LinearIndependent ℝ (fun l => w (j (e l)))
-    simpa only [hj] using hi.comp e e.injective
+    with_unfolding_all
+      simpa only [Function.comp_def,hj] using hi.comp e e.injective
   let q' : I → L := fun i => ⟨q i,subset_span ⟨i,rfl⟩⟩
   have hq' : LinearIndependent ℝ q' := LinearIndependent.of_comp L.subtype hq
   exact ⟨s,hq'.sumElim_of_quotient (fun l => b (s l)) hs⟩
@@ -241,6 +244,7 @@ theorem marked_graph_has_readout_pivot {E : Type*}
     have h : (G.toLinearMap ∘ (ρ ∘ v)) = v := by
       funext i
       obtain ⟨z,hz⟩ := hint i
+      change G z = v i at hz
       change G (ρ (v i)) = v i
       rw [← hz,hρ]
     rwa [h]
@@ -263,7 +267,8 @@ variable {X : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
     {r k : ℕ} (piv : Fin 4 → CubicWitnessPivot X ℝ)
     (D : Fin 4 → Submodule ℝ X) (R : (i : Fin 4) → Basis (Fin r) ℝ (D i))
 
-local instance : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+local instance variableCubicCompletionHeldFormsAddCommGroup : AddCommGroup W :=
+  Module.addCommMonoidToAddCommGroup ℝ
 
 /-- In the original full Grassmann coordinate system, every compatible
 marked graph is recovered by a chart over the same moving axes. The

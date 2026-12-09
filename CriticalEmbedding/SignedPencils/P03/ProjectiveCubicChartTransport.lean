@@ -39,7 +39,8 @@ theorem affineRepresentativeChart_hits (l : StrongDual ℝ X) (γ : P → X) (Z 
     u ∈ affineRepresentativeChart l γ '' affineRepresentativeDomain l γ Z := by
   have hξ : l (γ z) = t := by rw [←he,map_smul,hu,smul_eq_mul,mul_one]
   refine ⟨z,⟨hz,hξ.trans_ne ht⟩,?_⟩
-  simp only [affineRepresentativeChart,hξ,← he,smul_smul,inv_mul_cancel₀ ht,one_smul]
+  change (l (γ z))⁻¹ • γ z = u
+  rw [hξ, ← he, smul_smul, inv_mul_cancel₀ ht, one_smul]
 
 theorem mem_affineRepresentativeChart_iff (l : StrongDual ℝ X) (γ : P → X) (Z : Set P)
     {u : X} (hu : l u = 1) :
@@ -48,7 +49,8 @@ theorem mem_affineRepresentativeChart_iff (l : StrongDual ℝ X) (γ : P → X) 
   constructor
   · rintro ⟨z,hz,rfl⟩
     refine ⟨z,hz.1,l (γ z),hz.2,?_⟩
-    simp [affineRepresentativeChart,smul_smul,hz.2]
+    change l (γ z) • ((l (γ z))⁻¹ • γ z) = γ z
+    rw [smul_smul, mul_inv_cancel₀ (show l (γ z) ≠ 0 from hz.2), one_smul]
   · rintro ⟨z,hz,t,ht,he⟩
     exact affineRepresentativeChart_hits l γ Z hu hz ht he
 
@@ -72,7 +74,7 @@ theorem allPairsCubicFailure_smul_iff {E I : Type*} [AddCommGroup E] [Module ℝ
       rw [map_smul] <;> rfl
     simp [he,ht]
   let failure (L : Submodule ℝ C.ker) (R : Submodule ℝ X) :=
-    ∀ z : Fin 2 → ℂ ⊗[ℝ] R, span ℂ (range (fun i => complexLabelCubicTensor R
+    ∀ z : Fin 2 → ℂ ⊗[ℝ] R, Submodule.span ℂ (range (fun i => complexLabelCubicTensor R
       ((kernelForm W C).comp L.subtype) (β i) (mask i) z)) ≠ ⊤
   change failure (leftAt W C (t • u)) (rightAt W C (t • u)) ↔
     failure (leftAt W C u) (rightAt W C u)
