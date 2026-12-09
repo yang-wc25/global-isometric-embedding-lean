@@ -264,7 +264,7 @@ theorem exists_pos_coercivity_of_metric
     _ = A (‖v‖ • u) (‖v‖ • u) := (hscale _ _).symm
     _ = A v v := by rw [hr]
 
-/-- The inverses of the Riesz blocks for a fixed metric admit one operator
+/-- The inverses of the Riesz blocks for a fixed metric have one operator
 norm bound as the surjective row and its kernel vary. -/
 theorem exists_uniform_inverse_riesz_block_norm_bound
     {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
