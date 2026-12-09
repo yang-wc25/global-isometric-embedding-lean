@@ -122,11 +122,11 @@ theorem exists_strictly_short_critical_embedding {n : ℕ} (hn : 7 ≤ n)
     · exact (g.pos x v hv).le
   linarith [hshort x v]
 
-/-- Compatibility with callers supplying the horizontal immersion. -/
+/-- The former horizontal-start entry point now uses the unconditional short seed. -/
 theorem exists_strictly_short_critical_embedding_of_horizontalStart {n : ℕ} (hn : 7 ≤ n)
     {M : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
     [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
-    (g : Draft.Metric n M) (hstart : Draft.horizontalStart n M) :
+    (g : Draft.Metric n M) :
     letI : RiemannianBundle (TangentSpace 𝓘(ℝ, E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
     ∃ F : M → E (criticalDim n),
       ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ F ∧ IsClosedEmbedding F ∧
