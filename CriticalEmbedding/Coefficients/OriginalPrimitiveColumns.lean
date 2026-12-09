@@ -35,7 +35,7 @@ variable {n q : ℕ} {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace �
 
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I M)
 local notation "Cot" x => (TangentSpace I x →L[ℝ] ℝ)
-local notation "Coeff" n => (Fin (Nat.choose (n + 1) 2) → ℝ)
+local notation "Coeff" n:max => (Fin (Nat.choose (n + 1) 2) → ℝ)
 
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) :=
   inferInstanceAs (NormedAddCommGroup (SymmetricSquare E))
@@ -192,11 +192,12 @@ theorem terminalCovector_span (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i)
     (x : M) (a : Fin (n/20) ↪ OldLine n) :
     span ℝ (range fun i => terminalCovector D raw z x (a i)) =
       span ℝ (range (originalBasicCovectors D raw x .full)) := by
-  have h := materialCharacterSpan z.oldRows a (z.primeTests.fullMinor a)
-    (masterSlowMap (fundedTorusAxis n) raw) x ((masterSlowMap_smooth _ raw hf).mdifferentiable (by simp) x)
   rw [show originalBasicCovectors D raw x .full =
     (fun j : Fin (n/20) => mvfderiv I (fun y => masterSlowMap (fundedTorusAxis n) raw y j) x) from rfl]
-  simpa only [terminalCovector_formula] using h
+  simp only [terminalCovector_formula]
+  with_unfolding_all exact materialCharacterSpan (I := I) (p := n/20) z.oldRows a
+    (z.primeTests.fullMinor a) (masterSlowMap (fundedTorusAxis n) raw) x
+    ((masterSlowMap_smooth _ raw hf).mdifferentiable (by simp) x)
 
 theorem terminalCovector_finset_span (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i))
     (x : M) (s : Finset (OldLine n)) (hs : s.card=n/20) :
@@ -355,7 +356,10 @@ theorem native_original_fourier_tangents {Y : Type*} [NormedAddCommGroup Y] [Inn
   refine ⟨H,?_,?_,fun i => hval i 1⟩
   · intro i _
     change Stress.coefficientRadial (EuclideanSpace.basisFun (Fin 4) ℝ) (C i) (H i) = 0
-    simpa only [Stress.coefficientRadial,EuclideanSpace.basisFun_apply] using hrad i
+    change (∑ j : Fin 4, inner ℝ (C i (EuclideanSpace.basisFun (Fin 4) ℝ j))
+      (H i (EuclideanSpace.basisFun (Fin 4) ℝ j))) = 0
+    simp_rw [EuclideanSpace.basisFun_apply]
+    exact hrad i
   · apply LinearMap.ext
     intro w
     change originalFourierResidual D raw z sf ds mark.1 H mark.2.1 w.val = T w
