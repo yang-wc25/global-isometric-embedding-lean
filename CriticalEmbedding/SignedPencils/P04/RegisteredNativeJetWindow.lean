@@ -165,6 +165,141 @@ theorem elect_registered_smooth_native_anchor_with_radial_section_bound {pos : 0
 
 end Elected
 
+private theorem projected_jet_dist_of_difference
+    {X E G : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup G] [NormedSpace ℝ G]
+    (L : E →L[ℝ] G) (a b : X → E) (x : X) {price : ℝ}
+    (hd : DifferentiableAt ℝ (fun z => a z - b z) x) (hv : ‖a x - b x‖ ≤ price)
+    (hj : ‖fderiv ℝ (fun z => a z - b z) x‖ ≤ price) :
+    dist ((L (a x), fderiv ℝ (L ∘ a) x) : G × (X →L[ℝ] G))
+      (L (b x), fderiv ℝ (L ∘ b) x) ≤ ‖L‖ * price := by
+  let d := fun z => a z - b z
+  let D := L.comp (fderiv ℝ d x)
+  have hD : HasFDerivAt (L ∘ d) D x := L.hasFDerivAt.comp x hd.hasFDerivAt
+  rw [Prod.dist_eq]
+  apply max_le
+  · rw [dist_eq_norm, ← map_sub]
+    exact (L.le_opNorm _).trans (mul_le_mul_of_nonneg_left hv (norm_nonneg L))
+  · by_cases hb : DifferentiableAt ℝ (L ∘ b) x
+    · have heq : L ∘ a = fun z => (L ∘ d) z + (L ∘ b) z := by
+        funext z
+        simp only [Function.comp_apply, d, map_sub, sub_add_cancel]
+      have ha : HasFDerivAt (L ∘ a) (D + fderiv ℝ (L ∘ b) x) x := by
+        rw [heq]
+        exact hD.add hb.hasFDerivAt
+      rw [dist_eq_norm, ha.fderiv, add_sub_cancel_right]
+      exact (L.opNorm_comp_le _).trans (mul_le_mul_of_nonneg_left hj (norm_nonneg L))
+    · have ha : ¬ DifferentiableAt ℝ (L ∘ a) x := by
+        intro h
+        apply hb
+        have heq : L ∘ b = fun z => (L ∘ a) z - (L ∘ d) z := by
+          funext z
+          simp only [Function.comp_apply, d, map_sub]
+          abel
+        rw [heq]
+        exact h.sub hD.differentiableAt
+      rw [fderiv_zero_of_not_differentiableAt ha, fderiv_zero_of_not_differentiableAt hb, dist_self]
+      exact mul_nonneg (norm_nonneg L) ((norm_nonneg _).trans hv)
+
+private theorem registered_projected_reference_uniform {pos : 0<n} (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
+    (w : Window Reg Lab Donor Copy n d p) (f : OldFrame n p q) (rows : OrdinaryFramePosition f → Fin m)
+    (base : Recipe M m k) (slots : Fin m → Fin s) (ord : Fin v ≃ PhysicalRegisterNames n W)
+    (numbers : PhysicalNumericWeights n U L R) (input : PhysicalRegister.RawNames n W L R U ↪ N)
+    (A : FiniteJetAtlas IM M) (params : (Fin h → ℝ) ≃L[ℝ] FiniteJetParameters A N) (f₀ : N → M → ℝ)
+    (hf₀ : ∀ a, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (f₀ a)) (t : Fin h → ℝ) (mark : PhysicalRegister.Mark n s pos W)
+    (banks : Fin 2 → Layout (Fin (count n)) (Quints n) (Triples n))
+    (b : Basis (Fin n) ℝ (Eu n)) (e : OpenPartialHomeomorph M (Eu n)) (chart : e ∈ IsManifold.maximalAtlas IM ∞ M)
+    (color : Site → Color) (target : Site → Fin s) (assign : Fin 2 → Quints n → Option Color)
+    (η : Site → M → ℝ) (smoothEta : ∀ a, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (η a))
+    (K : Set (Eu n)) (compact : IsCompact K) (domain : IsOpen w.domain) (within : K ⊆ w.domain)
+    (into : MapsTo w.point w.domain e.target) (hC : 1≤w.C)
+    (cutoff : ∀ i : OrdinaryFramePosition f, ∀ y ∈ w.domain, 0≤f.cutoff i y ∧ f.cutoff i y≤1)
+    (δ : ℝ) (positive : 0 < δ) (T : Eu q →L[ℝ] F) :
+    let G := affineGlobalField A f₀ (params t)
+    let baseline := fundedBaselineFields ord numbers input G mark banks
+    let first := completeFundedFirst banks mark.enabled mark.shift mark.name (physicalColumnOrder ord)
+    let P := fullRegisteredChartSample ord numbers input G b e.symm
+    let raw := registeredReferenceShape j w f rows slots b P first
+    let layout := fullPositionMeasuringLayout mark.name color target assign
+    let data := fun ε => namedCoupledOrdinaryRecipe base slots layout η baseline ε
+    let frame := fun ε => frameFromOrdinaryRecipe f rows (data ε) e
+    ∃ r > (0:ℝ), ∀ y ∈ K, ∀ ε : ℝ, |ε| ≤ r →
+      ∀ (J : ℕ) (Ω₀ Ω₁ : Set (Eu n)) (initial : MainPacket.Event Lab d → ℝ) (history : ShapePrices),
+      ShapeInputs J Ω₀ Ω₁ initial history w (frame ε) → 1 ≤ J → ∀ price : ℝ,
+      JetBudget J nativeScale w.domain w.observations (shapeResidual w (frame ε)) price →
+      y ∈ w.observations →
+      dist (physicalShapeJetAt (fun x => T.comp (terminalPhysicalShape j w (frame ε) x)) y)
+        (physicalShapeJetAt (fun x => T.comp (raw x)) y) ≤
+        ‖terminalTargetChange (S := S) T‖ * (‖terminalTensorStressRead (q := q) j‖*price+δ) := by
+  intro G baseline first P raw layout data frame
+  let total := fun ε => terminalModelShape j w (frame ε)
+  let localPhases := fun ε => localSolvedObservations slots layout (fun i => η i ∘ e.symm) (baseline ∘ e.symm) ε
+  let ordinary := fun ε => ordinaryPhaseStress j f rows (localPhases ε) w.point
+  have phases (ε : ℝ) : (fun i => (data ε).phase i ∘ (e.symm : Eu n → M)) = localPhases ε :=
+    funext (namedCoupledOrdinaryRecipe_chart base slots layout η baseline e ε)
+  have flat : localPhases 0 = fun i x => baseline (e.symm x) (slots i) := localSolvedObservations_zero _ _ _ _
+  have rg (a : N) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (G a) := (hf₀ a).add (finiteJetField_contMDiff A (params t) a)
+  have gf (i : Fin s) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x => baseline x i) :=
+    linearMaterialPotential_smooth _ _ (fun a => rg (input a))
+  have smooth (i : Fin s) : ContDiffOn ℝ ∞ (fun x => baseline (e.symm x) i) e.target :=
+    ((gf i).comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas chart)).contDiffOn
+  have sel (i : Site) : ContDiffOn ℝ ∞ (η i ∘ e.symm) e.target :=
+    ((smoothEta i).comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas chart)).contDiffOn
+  have reg (a : PhysicalRegister.RawNames n W L R U) (x : Eu n) (hx : x ∈ e.target) :
+      DifferentiableAt ℝ (G (input a) ∘ e.symm) x :=
+    (((rg (input a)).comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas chart)).contDiffOn.contDiffAt
+      (e.open_target.mem_nhds hx)).differentiableAt (by simp)
+  have point : ContDiff ℝ ∞ w.point := contDiff_const.add (contDiff_id.const_smul _)
+  obtain ⟨r,hr,ordinaryJets⟩ := coupledOrdinaryStress_uniform j f rows slots layout (fun i => η i ∘ e.symm)
+    (baseline ∘ e.symm) w.point point e.target K e.open_target compact (fun y hy => into (within hy))
+    sel (contDiffOn_pi.mpr smooth) δ positive
+  have split (ε : ℝ) (z : Eu n) (hz : z ∈ w.domain) :
+      total ε z = ordinary ε z + terminalTensorStressRead j (nonordinaryTerminalTensor w f z) := by
+    exact (frameFromOrdinaryRecipe_model j w f rows (data ε) e z hC (fun i => cutoff i z hz)).trans
+      (by rw [phases ε])
+  refine ⟨r,hr,?_⟩
+  intro y hy ε hε J Ω₀ Ω₁ initial history hist hJ price budget seen
+  have ho := ordinaryJets ε hε y hy
+  change DifferentiableAt ℝ (ordinary ε) y ∧ DifferentiableAt ℝ (ordinaryPhaseStress j f rows
+    (fun i x => baseline (e.symm x) (slots i)) w.point) y ∧ _ at ho
+  rw [← flat] at ho
+  have diff : (fun z => total ε z - raw z) =ᶠ[𝓝 y] fun z => ordinary ε z - ordinary 0 z := by
+    filter_upwards [domain.mem_nhds (within hy)] with z hz
+    have anchor : total 0 z = raw z := registeredReferenceShape_anchor j w f rows base slots ord numbers input
+      G mark banks b e layout η z hC (fun i => cutoff i z hz) (fun a => reg a _ (into hz))
+    rw [← anchor,split ε z hz,split 0 z hz]
+    abel
+  have hdiff : HasFDerivAt (fun z => total ε z - raw z)
+      (fderiv ℝ (ordinary ε) y - fderiv ℝ (ordinary 0) y) y :=
+    (ho.1.hasFDerivAt.sub ho.2.1.hasFDerivAt).congr_of_eventuallyEq diff
+  have ordinaryBound := ho.2.2
+  change max (dist (ordinary ε y) (ordinary 0 y))
+    (dist (fderiv ℝ (ordinary ε) y) (fderiv ℝ (ordinary 0) y)) < δ at ordinaryBound
+  simp only [dist_eq_norm, max_lt_iff] at ordinaryBound
+  let changeTarget := terminalTargetChange (S := S) T
+  have modelBound := projected_jet_dist_of_difference changeTarget (total ε) raw y hdiff.differentiableAt (price := δ)
+    (by rw [show total ε y - raw y = ordinary ε y - ordinary 0 y from diff.eq_of_nhds]; exact ordinaryBound.1.le)
+    (by rw [hdiff.fderiv]; exact ordinaryBound.2.le)
+  let physical := terminalPhysicalShape j w (frame ε)
+  let gap := fun z => physical z - total ε z
+  have paid : JetBudget J nativeScale w.domain w.observations gap (‖terminalTensorStressRead (q:=q) j‖*price) :=
+    terminalPhysicalShape_errorJets j w (frame ε) hist.valid.μ_pos hist.valid.openDomain hist.valid.observed
+      price budget (fun z _ => terminalCarrierReader_comp_normalProjection w (frame ε) hist.valid.μ_pos z)
+  have one : (1 : ℕ∞ω) ≤ J := by exact_mod_cast hJ
+  have hgap : DifferentiableAt ℝ gap y :=
+    ((paid.1.of_le one).contDiffAt (domain.mem_nhds (hist.valid.observed seen))).differentiableAt_one
+  have physicalBound := projected_jet_dist_of_difference changeTarget physical (total ε) y hgap
+    (price := ‖terminalTensorStressRead (q:=q) j‖*price)
+    (by simpa only [nativeScale,pow_zero,one_mul,norm_iteratedFDeriv_zero] using paid.2.2 0 (Nat.zero_le _) y seen)
+    (by simpa only [nativeScale,one_pow,one_mul,norm_iteratedFDeriv_one] using paid.2.2 1 hJ y seen)
+  calc
+    _ ≤ dist (physicalShapeJetAt (changeTarget ∘ physical) y) (physicalShapeJetAt (changeTarget ∘ total ε) y) +
+        dist (physicalShapeJetAt (changeTarget ∘ total ε) y) (physicalShapeJetAt (changeTarget ∘ raw) y) :=
+      dist_triangle _ _ _
+    _ ≤ ‖changeTarget‖*(‖terminalTensorStressRead (q:=q) j‖*price) + ‖changeTarget‖*δ :=
+      add_le_add physicalBound modelBound
+    _ = _ := (mul_add _ _ _).symm
+
 /-- A single positive ordinary-coupling allowance and a single positive
 shape residual price suffice for a prescribed full-jet error radius. -/
 private theorem paid_jet_price (A B ρ : ℝ) (hA : 0 ≤ A) (hB : 0 ≤ B) (hρ : 0 < ρ) :
@@ -218,8 +353,7 @@ theorem registered_native_installed_sampling_of_reference_error {pos : 0<n}
       ∀ i, IsOpen (U i) ∧ i.val ∈ U i ∧ ρ ≤ (c i).scale ∧ 0 < (c i).constant ∧ IsOpen (c i).guard ∧
       ∀ z ∈ U i, dist (physicalShapeJetAt anchor (atMark z)) (nominal z,nominalJet z) ≤ ρ/2 →
       ∀ ε : ℝ, |ε| ≤ r → ∀ (J : ℕ) (Ω₀ Ω₁ : Set (Eu n)) (initial : MainPacket.Event Lab d → ℝ) (history : ShapePrices),
-      ShapeInputs J Ω₀ Ω₁ initial history w (frame ε) → 1 ≤ J → ∀ Rbudget price : ℝ,
-      JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w (frame ε)) Rbudget →
+      ShapeInputs J Ω₀ Ω₁ initial history w (frame ε) → 1 ≤ J → ∀ price : ℝ,
       JetBudget J nativeScale w.domain w.observations (shapeResidual w (frame ε)) price → price ≤ δ →
       let y := atMark z
       let v := ((z:Z),(actual ε y,fderiv ℝ (actual ε) y))
@@ -232,16 +366,15 @@ theorem registered_native_installed_sampling_of_reference_error {pos : 0<n}
   obtain ⟨δ,hδ,hprice⟩ := paid_jet_price ‖terminalTargetChange (S:=S) T‖ ‖terminalTensorStressRead (q:=q) j‖
     (ρ/2) (norm_nonneg _) (norm_nonneg _) (half_pos hρ)
   have hsub : atMark '' K ⊆ w.domain := image_subset_iff.mpr within
-  obtain ⟨r,hr,hreal⟩ := registeredOrdinaryModel_uniform j w f rows base slots ord numbers input A params f₀ hf₀ t
-    mark banks b e chart color target assign η smoothEta (atMark '' K) (hK.image_of_continuousOn hpos) domain hsub into hC cutoff δ hδ
+  obtain ⟨r,hr,hreal⟩ := registered_projected_reference_uniform j w f rows base slots ord numbers input A params f₀ hf₀ t
+    mark banks b e chart color target assign η smoothEta (atMark '' K) (hK.image_of_continuousOn hpos) domain hsub into hC cutoff δ hδ T
   refine ⟨l,seed,hmark,centers,c,U,ρ,δ,r,hρ,hδ,hr,hcov,?_⟩
   intro i
   obtain ⟨ho,hi,hscale,hconstant,hguard,huse⟩ := hnom i
   refine ⟨ho,hi,hscale,hconstant,hguard,?_⟩
-  intro z hz hgap ε hε J Ω₀ Ω₁ initial history hist hJ Rbudget price hreader hresidual small y v σ hσ a ha
+  intro z hz hgap ε hε J Ω₀ Ω₁ initial history hist hJ price hresidual small y v σ hσ a ha
   have hy : y ∈ atMark '' K := ⟨(z:Z),z.property,rfl⟩
-  have h := (((hreal y hy).2 ε hε).2.2 J Ω₀ Ω₁ initial history hist hJ Rbudget price hreader hresidual
-    (observed z.property) F T)
+  have h := hreal y hy ε hε J Ω₀ Ω₁ initial history hist hJ price hresidual (observed z.property)
   have hphysical : dist (physicalShapeJetAt (actual ε) y) (physicalShapeJetAt anchor y) ≤ ρ/2 := h.trans (hprice price small)
   have hdist : dist (physicalShapeJetAt (actual ε) y) (nominal z,nominalJet z) ≤ ρ := by
     apply (dist_triangle _ (physicalShapeJetAt anchor y) _).trans
@@ -294,8 +427,7 @@ theorem registered_native_installed_sampling {pos : 0<n}
     ∃ U : centers → Set K, ∃ ρ δ r : ℝ, 0 < ρ ∧ 0 < δ ∧ 0 < r ∧ (∀ z : K, ∃ i, z ∈ U i) ∧
       ∀ i, IsOpen (U i) ∧ i.val ∈ U i ∧ ρ ≤ (c i).scale ∧ 0 < (c i).constant ∧ IsOpen (c i).guard ∧
       ∀ z ∈ U i, ∀ ε : ℝ, |ε| ≤ r → ∀ (J : ℕ) (Ω₀ Ω₁ : Set (Eu n)) (initial : MainPacket.Event Lab d → ℝ) (history : ShapePrices),
-      ShapeInputs J Ω₀ Ω₁ initial history w (frame ε) → 1 ≤ J → ∀ Rbudget price : ℝ,
-      JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w (frame ε)) Rbudget →
+      ShapeInputs J Ω₀ Ω₁ initial history w (frame ε) → 1 ≤ J → ∀ price : ℝ,
       JetBudget J nativeScale w.domain w.observations (shapeResidual w (frame ε)) price → price ≤ δ →
       let y := atMark z
       let v := ((z:Z),(actual ε y,fderiv ℝ (actual ε) y))
@@ -352,8 +484,7 @@ theorem registered_smooth_native_installed_sampling_of_reference_error {pos : 0<
       ∀ i, IsOpen (U i) ∧ i.val ∈ U i ∧ ρ ≤ (c i).scale ∧ 0 < (c i).constant ∧ IsOpen (c i).guard ∧
       (c i).smoothOnGuard ∧ ∀ z ∈ U i, dist (physicalShapeJetAt anchor (atMark z)) (nominal z,nominalJet z) ≤ ρ/2 →
       ∀ ε : ℝ, |ε| ≤ r → ∀ (J : ℕ) (Ω₀ Ω₁ : Set (Eu n)) (initial : MainPacket.Event Lab d → ℝ) (history : ShapePrices),
-      ShapeInputs J Ω₀ Ω₁ initial history w (frame ε) → 1 ≤ J → ∀ Rbudget price : ℝ,
-      JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w (frame ε)) Rbudget →
+      ShapeInputs J Ω₀ Ω₁ initial history w (frame ε) → 1 ≤ J → ∀ price : ℝ,
       JetBudget J nativeScale w.domain w.observations (shapeResidual w (frame ε)) price → price ≤ δ →
       let y := atMark z
       let v := ((z:Z),(actual ε y,fderiv ℝ (actual ε) y))
@@ -366,16 +497,15 @@ theorem registered_smooth_native_installed_sampling_of_reference_error {pos : 0<
   obtain ⟨δ,hδ,hprice⟩ := paid_jet_price ‖terminalTargetChange (S:=S) T‖ ‖terminalTensorStressRead (q:=q) j‖
     (ρ/2) (norm_nonneg _) (norm_nonneg _) (half_pos hρ)
   have hsub : atMark '' K ⊆ w.domain := image_subset_iff.mpr within
-  obtain ⟨r,hr,hreal⟩ := registeredOrdinaryModel_uniform j w f rows base slots ord numbers input A params f₀ hf₀ t
-    mark banks b e chart color target assign η smoothEta (atMark '' K) (hK.image_of_continuousOn hpos) domain hsub into hC cutoff δ hδ
+  obtain ⟨r,hr,hreal⟩ := registered_projected_reference_uniform j w f rows base slots ord numbers input A params f₀ hf₀ t
+    mark banks b e chart color target assign η smoothEta (atMark '' K) (hK.image_of_continuousOn hpos) domain hsub into hC cutoff δ hδ T
   refine ⟨l,seed,hmark,centers,c,U,ρ,δ,r,hρ,hδ,hr,hcov,?_⟩
   intro i
   obtain ⟨ho,hi,hscale,hconstant,hguard,hsmooth,huse⟩ := hnom i
   refine ⟨ho,hi,hscale,hconstant,hguard,hsmooth,?_⟩
-  intro z hz hgap ε hε J Ω₀ Ω₁ initial history hist hJ Rbudget price hreader hresidual small y v σ hσ a ha
+  intro z hz hgap ε hε J Ω₀ Ω₁ initial history hist hJ price hresidual small y v σ hσ a ha
   have hy : y ∈ atMark '' K := ⟨(z:Z),z.property,rfl⟩
-  have h := (((hreal y hy).2 ε hε).2.2 J Ω₀ Ω₁ initial history hist hJ Rbudget price hreader hresidual
-    (observed z.property) F T)
+  have h := hreal y hy ε hε J Ω₀ Ω₁ initial history hist hJ price hresidual (observed z.property)
   have hphysical : dist (physicalShapeJetAt (actual ε) y) (physicalShapeJetAt anchor y) ≤ ρ/2 := h.trans (hprice price small)
   have hdist : dist (physicalShapeJetAt (actual ε) y) (nominal z,nominalJet z) ≤ ρ := by
     apply (dist_triangle _ (physicalShapeJetAt anchor y) _).trans
@@ -426,8 +556,7 @@ theorem registered_smooth_native_installed_sampling {pos : 0<n}
     ∃ U : centers → Set K, ∃ ρ δ r : ℝ, 0 < ρ ∧ 0 < δ ∧ 0 < r ∧ (∀ z : K, ∃ i, z ∈ U i) ∧
       ∀ i, IsOpen (U i) ∧ i.val ∈ U i ∧ ρ ≤ (c i).scale ∧ 0 < (c i).constant ∧ IsOpen (c i).guard ∧
       (c i).smoothOnGuard ∧ ∀ z ∈ U i, ∀ ε : ℝ, |ε| ≤ r → ∀ (J : ℕ) (Ω₀ Ω₁ : Set (Eu n)) (initial : MainPacket.Event Lab d → ℝ) (history : ShapePrices),
-      ShapeInputs J Ω₀ Ω₁ initial history w (frame ε) → 1 ≤ J → ∀ Rbudget price : ℝ,
-      JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w (frame ε)) Rbudget →
+      ShapeInputs J Ω₀ Ω₁ initial history w (frame ε) → 1 ≤ J → ∀ price : ℝ,
       JetBudget J nativeScale w.domain w.observations (shapeResidual w (frame ε)) price → price ≤ δ →
       let y := atMark z
       let v := ((z:Z),(actual ε y,fderiv ℝ (actual ε) y))
@@ -508,8 +637,7 @@ theorem elect_registered_smooth_native_installed_sampling_with_radial_section_bo
       let actual := fun κ y => T.comp (terminalPhysicalShape j (w u) (frame κ) y)
       ∃ r : ℝ, 0 < r ∧ ∀ i, ∀ z ∈ O i, ∀ κ : ℝ, |κ| ≤ r →
         ∀ (J : ℕ) (Ω₀ Ω₁ : Set (Eu n)) (initial : MainPacket.Event Lab d → ℝ) (history : ShapePrices),
-        ShapeInputs J Ω₀ Ω₁ initial history (w u) (frame κ) → 1 ≤ J → ∀ Rbudget price : ℝ,
-        JetBudget J nativeScale (w u).domain (w u).observations (terminalCarrierReader (w u) (frame κ)) Rbudget →
+        ShapeInputs J Ω₀ Ω₁ initial history (w u) (frame κ) → 1 ≤ J → ∀ price : ℝ,
         JetBudget J nativeScale (w u).domain (w u).observations (shapeResidual (w u) (frame κ)) price → price ≤ δ →
         let y := atMark z
         let point := ((z:Z),(actual κ y,fderiv ℝ (actual κ) y))
@@ -536,14 +664,13 @@ theorem elect_registered_smooth_native_installed_sampling_with_radial_section_bo
   · intro recipe hf₀ chart color target assign η smoothEta hpos domain within observed into hC cutoff
       G baseline layout frame actual
     have hsub : atMark '' K ⊆ (w u).domain := image_subset_iff.mpr within
-    obtain ⟨r,hr,hreal⟩ := registeredOrdinaryModel_uniform j (w u) (f u) (rows u) recipe slots ord numbers input
+    obtain ⟨r,hr,hreal⟩ := registered_projected_reference_uniform j (w u) (f u) (rows u) recipe slots ord numbers input
       A params f₀ hf₀ t mark banks b e chart color target assign η smoothEta (atMark '' K)
-      (hK.image_of_continuousOn hpos) domain hsub into hC cutoff δ hδ
+      (hK.image_of_continuousOn hpos) domain hsub into hC cutoff δ hδ T
     refine ⟨r,hr,?_⟩
-    intro i z hz κ hκ J Ω₀ Ω₁ initial history hist hJ Rbudget price hreader hresidual small y point
+    intro i z hz κ hκ J Ω₀ Ω₁ initial history hist hJ price hresidual small y point
     have hy : y ∈ atMark '' K := ⟨(z:Z),z.property,rfl⟩
-    have physical := (((hreal y hy).2 κ hκ).2.2 J Ω₀ Ω₁ initial history hist hJ Rbudget price
-      hreader hresidual (observed z.property) F T)
+    have physical := hreal y hy κ hκ J Ω₀ Ω₁ initial history hist hJ price hresidual (observed z.property)
     have distJet : dist (physicalShapeJetAt (actual κ) y) (physicalShapeJetAt (anchor u) y) ≤ ρ :=
       (physical.trans (terminal price small)).trans (half_le_self hρ.le)
     change max (dist (actual κ y) (C (u,z))) (dist (fderiv ℝ (actual κ) y) (D (u,z))) ≤ ρ at distJet
