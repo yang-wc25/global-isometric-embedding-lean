@@ -37,7 +37,8 @@ structure MixedInverseRates where
   position : ℝ≥0
 
 variable [Fintype J] [DecidableEq J]
-variable (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
+variable (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J ℝ (StrongDual ℝ (E n)))
+  (basis : Module.Basis J ℝ F)
 
 abbrev MixedInverseRates.words (R : MixedInverseRates) (D : Word) (e : OpenPartialHomeomorph M X)
     (G : M → Y) (μ h : ℝ) (N : ℕ) := D.Raw j β basis e G μ h R.phase R.phaseJet R.shapeJet R.kernel
@@ -359,11 +360,10 @@ def PaidQuarticStage.ofComponents {L : Site} {m N : ℕ} {U V Z : Weight} {i : F
     ⟨D.weightPricesOfComponents (i := i.succ) P modes mean mode (sums priorB priorC) b z hz⟩
 
 namespace MixedStageInput
-variable {L : Site} {R : MixedInverseRates} {c : MixedStageRates} {m depth : ℕ} {U V Z : Weight}
+variable {L : MixedPhysicalSite κ ι n M} {R : MixedInverseRates} {c : MixedStageRates} {m depth : ℕ}
+  {U V Z : MixedPhysicalWeight κ n M}
   {i : Fin 3} {cover : MixedPrimaryCover L U}
-local notation "Input" => MixedStageInput (Cut := Cut) (q := q) j β basis L R c m depth U V Z i cover
-
-variable (S₀ : Input)
+variable (S₀ : MixedStageInput (Cut := Cut) (q := q) j β basis L R c m depth U V Z i cover)
 local notation "fees" => mixedUnitFees (κ := κ) (ι := ι) (q := q) (M := M) j β basis R m depth
 
 def piece (a : Fin S₀.count) : PhysicalReturnWordPiece S q L.G (L.chart (S₀.words a).source)
