@@ -1018,16 +1018,14 @@ open NewBatch09 Installation.FirstJetClass Installation.PolarGap Installation.Na
 open Installation.TerminalShapeBudget Installation.TerminalMetricBudget
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
-/-- The component rows of the paid word recover its full row jet. The
-undifferentiated row on the samples is charged separately. -/
-theorem MixedIntegerWord.Raw.forcingRowJet_of_value {D : MixedIntegerWord κ ι S F n q}
+/-- The raw product readings identify the installed row with the assembled
+material row throughout the solving domain. -/
+theorem MixedIntegerWord.Raw.eq_materialShapeRow {D : MixedIntegerWord κ ι S F n q}
     {j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n)} {β₀ : Module.Basis J ℝ (StrongDual ℝ (E n))}
     {u₀ : Module.Basis J ℝ F} {e : OpenPartialHomeomorph M (E n)} {G : M → E (criticalDim n)}
-    {μ h P₀ P₁ R₀ V₀ R_B F₀ E₀ cG G₀ B₀ : ℝ} {N : ℕ}
-    (raw : D.Raw j₀ β₀ u₀ e G μ h P₀ P₁ R₀ V₀ R_B F₀ E₀ cG G₀ N)
-    (hpos : 0 < h) (hR : 0 ≤ R₀) (value : ∀ x ∈ D.samples, ‖D.B x‖ ≤ B₀) :
-    ForcingJet N ⟨Real.sqrt (h^D.exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos hpos _)⟩ D.domain D.samples D.B
-      (max 0 B₀ + ‖Coefficients.ReachedShape.assembleShapeRows q j₀‖*R₀) := by
+    {μ h P₀ P₁ R₀ V₀ R_B F₀ E₀ cG G₀ : ℝ} {N : ℕ}
+    (raw : D.Raw j₀ β₀ u₀ e G μ h P₀ P₁ R₀ V₀ R_B F₀ E₀ cG G₀ N) :
+    EqOn D.B (physicalMaterialShapeRow j₀ μ (G ∘ (e.symm : X → M)) D.frame D.strength) D.domain := by
   classical
   let A := Coefficients.ReachedShape.assembleShapeRows q j₀
   let g := G ∘ (e.symm : X → M)
@@ -1061,6 +1059,69 @@ theorem MixedIntegerWord.Raw.forcingRowJet_of_value {D : MixedIntegerWord κ ι 
     have eq := descended (j₀ t)
     change D.B x (j₀.symm (j₀ t)) = A (H x) (j₀.symm (j₀ t)) at eq
     simpa only [j₀.symm_apply_apply,Function.comp_apply] using eq
+  exact joined
+
+/-- At a sampled point the actual divided Hessian and both frame prices pay
+the zeroth row. This uses the normality and the zeroth frame jet of that word. -/
+theorem MixedIntegerWord.Raw.rowValue_of_dividedHessian {D : MixedIntegerWord κ ι S F n q}
+    {j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n)} {β₀ : Module.Basis J ℝ (StrongDual ℝ (E n))}
+    {u₀ : Module.Basis J ℝ F} {e : OpenPartialHomeomorph M (E n)} {G : M → E (criticalDim n)}
+    {μ h P₀ P₁ R₀ V₀ R_B F₀ E₀ cG G₀ Hcap : ℝ} {N : ℕ}
+    (raw : D.Raw j₀ β₀ u₀ e G μ h P₀ P₁ R₀ V₀ R_B F₀ E₀ cG G₀ N)
+    (x : X) (hx : x ∈ D.samples)
+    (hessian : ‖μ⁻¹ • ShapeResponse.rawHessian (G ∘ (e.symm : X → M)) x‖ ≤ Hcap) :
+    ‖D.B x‖ ≤ ‖Coefficients.ReachedShape.assembleShapeRows q j₀‖*(F₀*E₀*Hcap) := by
+  classical
+  let A := Coefficients.ReachedShape.assembleShapeRows q j₀
+  let g := G ∘ (e.symm : X → M)
+  let pair := normalHessianPair («X» := X) (H := Y)
+  have values : ‖D.frame x‖ ≤ F₀ ∧ ‖D.strength x‖ ≤ E₀ := by
+    simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using raw.frameJet 0 (Nat.zero_le N) x hx
+  have hF := (norm_nonneg _).trans values.1
+  have hE := (norm_nonneg _).trans values.2
+  have hH := (norm_nonneg _).trans hessian
+  rw [raw.eq_materialShapeRow (raw.sample hx),Coefficients.ReachedShape.assembled_material_shape]
+  apply (A.le_opNorm _).trans
+  apply mul_le_mul_of_nonneg_left _ (norm_nonneg A)
+  apply (pi_norm_le_iff_of_nonneg (mul_nonneg (mul_nonneg hF hE) hH)).mpr
+  intro i
+  let v : E q := EuclideanSpace.single i 1
+  let col := physicalShapeColumns D.frame D.strength i
+  have held : ‖D.strength x v‖ ≤ E₀ := by
+    simpa only [v,EuclideanSpace.single,PiLp.norm_single,norm_one,mul_one] using
+      ((D.strength x).le_opNorm v).trans (mul_le_mul_of_nonneg_right values.2 (norm_nonneg v))
+  have column : ‖col x‖ ≤ F₀*E₀ := ((D.frame x).le_opNorm (D.strength x v)).trans
+    (mul_le_mul values.1 held (norm_nonneg _) hF)
+  have normal (z : X) (hz : z ∈ D.domain) : col z ∈ firstJetNormal (fderiv ℝ g z) :=
+    raw.normal z hz v
+  have read : normalizedNormalShapeRow μ g col x = pair (col x) (μ⁻¹ • ShapeResponse.rawHessian g x) :=
+    (normalizedNormalShapeRow_eqOn_hessian μ g col normal (raw.sample hx)).trans
+      ((pair (col x)).map_smul μ⁻¹ (ShapeResponse.rawHessian g x)).symm
+  change ‖normalizedNormalShapeRow μ g col x‖ ≤ _
+  rw [read]
+  calc
+    _ ≤ ‖pair‖*‖col x‖*‖μ⁻¹ • ShapeResponse.rawHessian g x‖ := pair.le_opNorm₂ _ _
+    _ ≤ (1*(F₀*E₀))*Hcap := mul_le_mul
+      (mul_le_mul (norm_normalHessianPair_le_one («X» := X) (H := Y)) column (norm_nonneg _) zero_le_one)
+      hessian (norm_nonneg _) (mul_nonneg (by norm_num) (mul_nonneg hF hE))
+    _ = _ := by rw [one_mul]
+
+/-- The component rows of the paid word recover its full row jet. The
+undifferentiated row on the samples is charged separately. -/
+theorem MixedIntegerWord.Raw.forcingRowJet_of_value {D : MixedIntegerWord κ ι S F n q}
+    {j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n)} {β₀ : Module.Basis J ℝ (StrongDual ℝ (E n))}
+    {u₀ : Module.Basis J ℝ F} {e : OpenPartialHomeomorph M (E n)} {G : M → E (criticalDim n)}
+    {μ h P₀ P₁ R₀ V₀ R_B F₀ E₀ cG G₀ B₀ : ℝ} {N : ℕ}
+    (raw : D.Raw j₀ β₀ u₀ e G μ h P₀ P₁ R₀ V₀ R_B F₀ E₀ cG G₀ N)
+    (hpos : 0 < h) (hR : 0 ≤ R₀) (value : ∀ x ∈ D.samples, ‖D.B x‖ ≤ B₀) :
+    ForcingJet N ⟨Real.sqrt (h^D.exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos hpos _)⟩ D.domain D.samples D.B
+      (max 0 B₀ + ‖Coefficients.ReachedShape.assembleShapeRows q j₀‖*R₀) := by
+  classical
+  let A := Coefficients.ReachedShape.assembleShapeRows q j₀
+  let g := G ∘ (e.symm : X → M)
+  let row := fun i : Fin q ↦ normalizedNormalShapeRow μ g (physicalShapeColumns D.frame D.strength i)
+  let H := fun z (i : Fin q) ↦ row i z
+  have joined : EqOn D.B (A ∘ H) D.domain := raw.eq_materialShapeRow
   refine ForcingJet.congr raw.openDomain raw.sample ?_ joined
   have reg : ContDiffOn ℝ ∞ H D.domain := contDiffOn_pi.mpr raw.rowSmooth
   have smooth := A.contDiff.comp_contDiffOn reg
@@ -1294,6 +1355,49 @@ theorem exists_raw_metricProjectedTests_of_row_value
   exact restore D T R outOrder K C L o b cell e G μ rates.phase rates.phaseJet rates.shapeJet
     rates.kernel rates.frame rates.strength rates.immersion rates.position raw receipt
     (MixedIntegerWord.Raw.forcingRowJet_of_value raw L.positive rates.shapeJet.2 value)
+
+/-- Once the physical site and its inverse rates are fixed, its original
+position ticket at order one bounds the divided Hessian on every stage
+word. The price retains the loss from the inverse slope and from the
+reciprocal square root of the site's minimum squared width. -/
+theorem exists_stage_metricProjectedTests {Cut : Type*} [DecidableEq Cut]
+    (L : Site) (rates : MixedInverseRates) (met : S ≃L[ℝ] StrongDual ℝ S)
+    (positive : ∀ v : S, v ≠ 0 → 0 < met v v) (N : ℕ) :
+    ∃ projectionFee : ℝ, 0 ≤ projectionFee ∧
+    ∀ (stageRates : MixedStageRates) (grade depth : ℕ) (U V Z : Weight) (i : Fin 3)
+      (cover : MixedPrimaryCover L U)
+      (stage : MixedStageInput (Cut := Cut) (q := q) j β u L rates stageRates grade depth U V Z i cover),
+    N ≤ grade+3+depth → ∀ (a : Fin stage.count)
+      (T : SchwartzMap X ℂ →L[ℝ] SchwartzMap X ℂ) (R : ℝ) (outOrder K : ℕ) (C : ℝ)
+      (o : ι → X) (b : Pos) (cell : Fin n → ℤ),
+    let W := stage.words a
+    W.RestoredGridHermiteJets T R outOrder K N C L o b cell →
+    W.RestoredProjectedGridHermiteJets T R outOrder K N C L o b cell met W.B projectionFee := by
+  let Hcap := |L.slope|⁻¹ * ((rates.position : ℝ)/Real.sqrt L.δ)
+  let B₀ := ‖Coefficients.ReachedShape.assembleShapeRows q j‖*
+    ((rates.frame : ℝ)*(rates.strength : ℝ)*Hcap)
+  obtain ⟨fee,hfee,buy⟩ := exists_raw_metricProjectedTests_of_row_value
+    (κ := κ) (ι := ι) (q := q) (M := M) j β u met positive B₀ rates N
+  refine ⟨fee,hfee,?_⟩
+  intro stageRates grade depth U V Z i cover stage reserve a T R outOrder K C o b cell W receipt
+  have raw := stage.geometry a
+  apply buy W T R outOrder K C L o b cell (L.chart W.source) L.G L.slope
+    (MixedIntegerWord.Raw.forcingOrder raw reserve) receipt
+  intro x hx
+  let G := L.G ∘ ((L.chart W.source).symm : X → M)
+  have position : Real.sqrt (L.amplitude^W.exponent)*‖iteratedFDeriv ℝ 2 G x‖ ≤ rates.position := by
+    simpa only [pow_one] using raw.position 1 (by omega) x hx
+  have width := Real.sqrt_le_sqrt (stage.band a).1
+  have smallest : 0 < Real.sqrt L.δ := Real.sqrt_pos.2 (Real.rpow_pos_of_pos L.positive _)
+  have hessian : ‖Installation.ShapeResponse.rawHessian G x‖ ≤ (rates.position : ℝ)/Real.sqrt L.δ := by
+    rw [(Installation.ShapeResponse.raw_jet_norms G x).1]
+    apply (le_div_iff₀ smallest).2
+    rw [mul_comm]
+    exact (mul_le_mul_of_nonneg_right width (norm_nonneg _)).trans position
+  apply MixedIntegerWord.Raw.rowValue_of_dividedHessian raw x hx
+    (Hcap := Hcap)
+  rw [norm_smul,Real.norm_eq_abs,abs_inv]
+  exact mul_le_mul_of_nonneg_left hessian (inv_nonneg.mpr (abs_nonneg _))
 
 end ProjectedTests
 end HermiteSource
@@ -1537,11 +1641,14 @@ end ReservedMaterialQuartic
 #print axioms exists_metricKernelProjection_derivative_price
 #print axioms MixedIntegerWord.Raw.adjoint_floor
 #print axioms MixedIntegerWord.Raw.forcingRowJet_of_value
+#print axioms MixedIntegerWord.Raw.eq_materialShapeRow
+#print axioms MixedIntegerWord.Raw.rowValue_of_dividedHessian
 #print axioms ForcingJet.metricKernelProjection_of_rows
 #print axioms MixedIntegerWord.RestoredGridHermiteJets.metricProjectedTests
 #print axioms MixedIntegerWord.RestoredGridHermiteJets.metricProjectedTests_of_rows
 #print axioms exists_raw_metricProjectedTests
 #print axioms exists_raw_metricProjectedTests_of_row_value
+#print axioms exists_stage_metricProjectedTests
 #print axioms exists_grid_word_untransport_L2_price
 #print axioms exists_grid_word_untransport_rectangle_price
 #print axioms exists_grid_word_untransport_jet_price
