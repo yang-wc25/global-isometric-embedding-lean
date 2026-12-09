@@ -150,7 +150,7 @@ theorem realized_history_maps_smooth (base : ContMDiff IM IV ∞ F)
   have weighted (i : Fin k) : ContMDiff IM IV ∞ (fun x => data.weight i x • st.read (cols.weak i) x) := by
     have original := read (fun x => data.weight i x • cols.weak i x) (weak i)
     change ContMDiff IM IV ∞ (fun x => st.G x (data.weight i x • cols.weak i x)) at original
-    simpa only [map_smul] using original
+    simpa only [State.read,map_smul] using original
   rw [realize_pulse]
   exact pulseStep_smooth data cols st rp up hF (immersive m (by omega)) (read _ spare) weight weighted pulseAmp pulsePhase
 
