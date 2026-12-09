@@ -43,22 +43,23 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
 
-variable (D : NativeInventory I₀ M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  (ε : ℝ) {lo hi : ℝ} {f : M → Amb} (x : M) (s : Icc lo hi) {J : Type} [Fintype J] (c : J → Freq →₀ ℂ)
+  (ε : ℝ) {lo hi : ℝ} {f : M → ReferenceAmbient n} (x : M) (s : Icc lo hi) {J : Type} [Fintype J] (c : J → Frequency (n/20) →₀ ℂ)
 
 local notation "Nrm" => normalSpace (I := I₀) f
-local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "K" => (fun a : Angles => (Hold (x,a,s)).ker)
-local notation "Rows" => (fun _ : Angles => originalMaskedOptional D raw z sf ds x)
+local notation "Hold" => originalIntegerHeld (I := I₀) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
+local notation "K" => (fun α : Torus (n/20) => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,α,s))))
+local notation "Rows" => (fun _ : Torus (n/20) => originalMaskedOptional (I := I₀) D raw z sf ds x)
 
 local notation "Ang" => (Fin (n/20) → ℝ)
 local notation "Host" => HeldChartMark E₀ (n/20)
 local notation "Y₀" => StressCoordinateModel n
 local notation "Fr" => (Fin (2*n-1) → Host → Y₀)
-local notation "Pol" => (J → Old x →L[ℝ] Nrm x)
+local notation "Pol" => (J → VectorBundleCore.Fiber (stressBundleCore I₀ M) x →L[ℝ] normalSpace (I := I₀) f x)
 local notation "FC" => (Fin (2*n-1) → ℝ)
 local notation "axis" => fundedTorusAxis n
 local notation "layout" => CoupledQuint.measuring pos D.name
@@ -66,7 +67,7 @@ local notation "layout" => CoupledQuint.measuring pos D.name
 local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
 local notation "Sols" => solvedScalarFamily layout ds base ε
 
-variable (b : Module.Basis (Fin n) ℝ E₀)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 
 local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
@@ -79,15 +80,15 @@ local notation "Sphere" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) 
 local notation "Mod" => ProjectorModel n (n-1)
 local notation "Mk" => ProjectiveMark (E := Nrm x) z.oldRows
 open NormalHomologyCostalk CostalkMapGerms ResidualSliceCostalk
-local notation "compression" => fullEnergyCompression D raw z m ρ sf θ d ds δ C code ε x s c
-local notation "good" a => {p : EnergyTangentProduct (a : Sphere).val × Pol |
+local notation "compression" => fullEnergyCompression (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c
+local notation "good" a:max => {p : EnergyTangentProduct (a : Sphere).val × Pol |
   ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (a : Sphere).val p.1) p.2 α)}
-local notation "except" => exceptionalOriginalSet D raw z m ρ sf θ d ds δ C code ε x s c R (ContinuousLinearMap.id ℝ Pol)
+local notation "except" => exceptionalOriginalSet (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
 local notation "remaining" => ({q : Sphere×Pol | (q.1.val,q.2)∉except} : Set (Sphere×Pol))
-local notation "ambientGood" => prescribedEnergyGood D raw z m ρ sf θ d ds δ C code ε x s c R (ContinuousLinearMap.id ℝ Pol)
+local notation "ambientGood" => prescribedEnergyGood (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
 local notation "trueGood" => ((Subtype.val : remaining → Sphere×Pol) ⁻¹' ambientGood)
-local notation "hemi" a => (energyProductHemisphere R hR a).prod (OpenPartialHomeomorph.refl Pol)
-local notation "atMark" => fullEnergyMarkedRoot D raw z m ρ sf θ d ds δ C code ε x s c
+local notation "hemi" a:max => (energyProductHemisphere R hR a).prod (OpenPartialHomeomorph.refl Pol)
+local notation "atMark" => fullEnergyMarkedRoot (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c
 
 open IntegralOrientationCover ResidualOrientationCover
 local notation "Disc" => ((trueGood)ᶜ : Set remaining)
@@ -95,36 +96,42 @@ local notation "cDim" => (n+1-n/20)
 local notation "mDim" => (n/20+(n-1-1))
 local notation "Orientation" => markOrientation z.oldRows K (Fin mDim) (Fin cDim)
 
-variable (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
-  (hs : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
-  (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
-  (hn : 100≤n) (inj : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (η : ℝ)
-  (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε η)
+variable (hf : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw i))
+  (hs : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞
+    (solvedScalarFamily (CoupledQuint.measuring pos D.name
+      (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n)))
+      (paidSiteColor (n := n))) ds (fun (point : M) (i : Fin (D.beforePulse+1)) =>
+        restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw i point) ε))
+  (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+  (hn : 100≤n) (inj : Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)) (η : ℝ)
+  (frames : NativeOptionalFramesOn (I := 𝓘(ℝ,CriticalEmbedding.E n)) (n := n) (M := M)
+    (pos := pos) (Nmin := Nmin) (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε η)
 
-local notation "full" => NativeOptionalFramesOn.mark_orientation_atlas x D raw z m ρ sf θ d ds b metric
-  lo hi ε δ C code s hn inj η frames hf hs
+local notation "full" => NativeOptionalFramesOn.mark_orientation_atlas (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code) x D raw z m ρ sf θ d ds b metric ε δ C s hn inj η frames hf hs
 
 open FlagStarRows.ClosedIncidence DiscriminantCostalkTransport NormalGermChainCarriers
   ResidualHomologyPatch SignedNormalChainComparison OriginalNormalProductComparison
 open CategoryTheory MarkedSliceProduct
 local notation "smallBad" => ({v : Sphere | (v.val,(0 : Pol))∈except} : Set Sphere)
-local notation "smallG" => prescribedSmallGood D raw z m ρ sf θ d ds δ C code ε x s c R
+local notation "smallG" => prescribedSmallGood (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
 local notation "smallGood" => ((Subtype.val : smallBadᶜ → Sphere) ⁻¹' smallG)
 local notation "smallDisc" => ((smallGood)ᶜ : Set smallBadᶜ)
 open MarkedRectangleRestrictions MatchedNormalCarriers NormalSlicePatches
   CategoryTheory.Limits NormalHomologyDegrees LocalRelativeHomology NormalChains
-local notation "inclP" => deletedAmbientInclusion D raw z m ρ sf θ d ds δ C code ε x s c R
-local notation "fDisc" => retainedDiscriminantInclusion D raw z m ρ sf θ d ds δ C code ε x s c R
+local notation "inclP" => deletedAmbientInclusion (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
+local notation "fDisc" => retainedDiscriminantInclusion (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
 local notation "inclD" => (⟨fDisc,by exact ((((continuous_subtype_val.comp continuous_subtype_val).prodMk
   continuous_const).subtype_mk _).subtype_mk _)⟩ : C(smallDisc,Disc))
-local notation "Charts" q => EnergySliceProductCharts D raw z m ρ sf θ d ds δ C code ε x s c b R q
-local notation "Real" q B U V => EnergySliceProductCharts.Realization D raw z m ρ sf θ d ds δ C code ε
+local notation "Charts" q:max => EnergySliceProductCharts (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R q
+local notation "Real" q:max B:max U:max V:max => EnergySliceProductCharts.Realization (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε
   x s c b R hR q B U V
 
-local notation "Z" => MatchedEnergyRoom D raw z m ρ sf θ d ds δ C code ε x s c b R hR hf hs metric hn inj η frames
+local notation "Z" => MatchedEnergyRoom (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 local notation "canonical" => Module.finBasisOfFinrankEq ℝ (Nrm x)
   (referenceHorizontalNormal_finrank (I := I₀) f (by simp [CriticalEmbedding.E]) x inj)
-local notation "μ" => EnergySliceProductCharts.fullMark D raw z m ρ sf θ d ds δ C code ε x s c b R
+local notation "μ" => EnergySliceProductCharts.fullMark (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric η frames canonical
 local notation "ν" => (μ).comp inclD
 local notation "φ" => TopCat.ofHom (globalLift full ν μ inclD (fun _ => rfl))
@@ -133,7 +140,8 @@ local notation "υ" => fullFlip full μ
 
 namespace MatchedEnergyRoom
 
-variable (T : Z)
+variable (T : MatchedEnergyRoom (f := f) (lo := lo) (hi := hi) (code := code)
+  D raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames)
 local notation "p" => T.center
 local notation "H" => T.physical
 local notation "a" => T.center.val.val
@@ -141,7 +149,7 @@ local notation "eS" => energyProductHemisphere R hR a
 local notation "eL" => hemi a
 local notation "j₀" => T.boxes.target
 local notation "N₀" => T.boxes.sourceBound
-local notation "f₀" => EnergySliceProductCharts.inclusionGerm D raw z m ρ sf θ d ds δ C code ε x s c R p
+local notation "f₀" => EnergySliceProductCharts.inclusionGerm (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R p
 local notation "src" => carrier (H).small (H).big f₀ j₀ N₀
 local notation "Bs" => (neighborhood (H).small src).val
 local notation "Bl" => (neighborhood (H).big j₀).val
@@ -151,10 +159,10 @@ local notation "locS" => ((Subtype.val : smallDisc → (smallBadᶜ)) ⁻¹' rS)
 local notation "locL" => ((Subtype.val : Disc → remaining) ⁻¹' rL)
 local notation "sS" => markedSet full T.markChart locS ν
 local notation "sL" => markedSet full T.markChart locL μ
-local notation "maps" => EnergySliceProductCharts.maps_rooms D raw z m ρ sf θ d ds δ C code ε x s c b R hR
+local notation "maps" => EnergySliceProductCharts.maps_rooms (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R hR
   p H T.first T.second T.boxes
 
-local notation "F" => rooms D raw z m ρ sf θ d ds δ C code ε x s c b R hR hf hs metric hn inj η frames
+local notation "F" => rooms (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 
 local notation "Idx" => MatchedNormalCarriers.Index τ υ φ inclP F
 
@@ -166,15 +174,15 @@ local notation "Ds" => TopCat.of {v : Bs // v.val∉G₀}
 local notation "Dt" => TopCat.of {v : Bl // v.val∉good a}
 local notation "ref" => (fun (v : EnergyTangentProduct (a).val) (_ : v∈Bs) (hb : v∉G₀) => hb)
 local notation "fd" => locusArrow (H).small (H).big f₀ j₀ N₀ ref
-local notation "ml" => EnergySliceProductCharts.markOn D raw z m ρ sf θ d ds δ C code ε x s c b R p H j₀
+local notation "ml" => EnergySliceProductCharts.markOn (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R p H j₀
 local notation "ms" => (ml).comp (fd).hom
-local notation "qS" => EnergySliceProductCharts.smallRootBox D raw z m ρ sf θ d ds δ C code ε x s c b R
+local notation "qS" => EnergySliceProductCharts.smallRootBox (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
   hR p H T.first T.second T.boxes
-local notation "qL" => EnergySliceProductCharts.largeRootBox D raw z m ρ sf θ d ds δ C code ε x s c b R
+local notation "qL" => EnergySliceProductCharts.largeRootBox (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
   hR p H T.first T.second T.boxes
-local notation "cs" => EnergySliceProductCharts.small_mark D raw z m ρ sf θ d ds δ C code ε x s c b R
+local notation "cs" => EnergySliceProductCharts.small_mark (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric η frames p H T.first T.second T.boxes canonical
-local notation "cl" => EnergySliceProductCharts.chart_mark D raw z m ρ sf θ d ds δ C code ε x s c b R
+local notation "cl" => EnergySliceProductCharts.chart_mark (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric η frames p H T.first T.second T.boxes canonical
 local notation "e₁" => toFull full T.markChart locS qS ν ms cs
 local notation "e₂" => toFull full T.markChart locL qL μ ml cl
@@ -190,28 +198,28 @@ local notation "ef" => enter_commutes τ υ φ inclP F (TopCat.ext fun _ => rfl)
 local notation "sj" => TopCat.ofHom (⟨(e₁).symm,(e₁).symm.continuous⟩ : C(sS,Domain full T.markChart ms))
 local notation "lj" => TopCat.ofHom (⟨(e₂).symm,(e₂).symm.continuous⟩ : C(sL,Domain full T.markChart ml))
 
-private theorem inverse_commutes {X Y : TopCat.{0}} (a : X ⟶ X) (b : Y ⟶ Y) (e : X ≃ₜ Y)
-    (eq : ∀ x,e (a x)=b (e x)) :
-    b ≫ TopCat.ofHom (⟨e.symm,e.symm.continuous⟩ : C(Y,X))=
-      TopCat.ofHom (⟨e.symm,e.symm.continuous⟩ : C(Y,X)) ≫ a := by
+private theorem inverse_commutes {X Y : TopCat.{0}} (sourceDeck : X ⟶ X) (targetDeck : Y ⟶ Y) (e : X ≃ₜ Y)
+    (eq : ∀ x,e (sourceDeck x)=targetDeck (e x)) :
+    targetDeck ≫ TopCat.ofHom (⟨e.symm,e.symm.continuous⟩ : C(Y,X))=
+      TopCat.ofHom (⟨e.symm,e.symm.continuous⟩ : C(Y,X)) ≫ sourceDeck := by
   apply TopCat.ext
   intro y
   apply e.injective
-  change e (e.symm (b y))=e (a (e.symm y))
+  change e (e.symm (targetDeck y))=e (sourceDeck (e.symm y))
   rw [e.apply_symm_apply,eq,e.apply_symm_apply]
 
 private theorem smallGoodOn : ∀ v∈Bs,v∈G₀ ↔ (eS) v∈smallG := fun y hy =>
-  ⟨fun h => ⟨(not_exceptional_energy D raw z m ρ sf θ d ds δ C code ε x s c R
+  ⟨fun h => ⟨(not_exceptional_energy (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
     ((eS) y) 0 (T.boxes.keepSmall hy)).1,h⟩,And.right⟩
 
 private theorem largeGoodOn : ∀ v∈Bl,v∈good a ↔ (eL) v∈ambientGood := fun y hy =>
-  ⟨fun h => ⟨(not_exceptional_energy D raw z m ρ sf θ d ds δ C code ε x s c R
+  ⟨fun h => ⟨(not_exceptional_energy (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
     ((eL) y).1 ((eL) y).2 (T.boxes.keepLarge hy)).1,h⟩,And.right⟩
 
 local notation "pairS" => chartPair eS (fun _ _ => mem_univ _) T.boxes.keepSmall
-  (smallGoodOn D raw z m ρ sf θ d ds δ C code ε x s c b R hR hf hs metric hn inj η frames T)
+  (smallGoodOn (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames T)
 local notation "pairL" => chartPair eL (fun _ _ => ⟨mem_univ _,mem_univ _⟩) T.boxes.keepLarge
-  (largeGoodOn D raw z m ρ sf θ d ds δ C code ε x s c b R hR hf hs metric hn inj η frames T)
+  (largeGoodOn (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames T)
 
 /-- Both endpoints of the returned comparison are operators on the
 original global cover restricted to the particular flagged support. -/
@@ -225,7 +233,7 @@ def vertex_products : Products f₁ ef f₂ cDim := by
     change e₂ (j₁ ((e₁).symm w))=e₂ ((e₂).symm (f₁ w))
     rw [Homeomorph.apply_symm_apply]
     apply Subtype.ext
-    have point := EnergySliceProductCharts.physical_cover_square D raw z m ρ sf θ d ds δ C code ε
+    have point := EnergySliceProductCharts.physical_cover_square (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε
       x s c b R hR hf hs metric hn inj η frames p H T.first T.second T.boxes canonical T.markChart ((e₁).symm w)
     rw [Homeomorph.apply_symm_apply] at point
     exact point.symm
@@ -233,10 +241,10 @@ def vertex_products : Products f₁ ef f₂ cDim := by
     apply MorphismProperty.Arrow.Hom.ext <;> apply TopCat.ext <;> intro w <;> rfl
   exact products j₁ sj lj f₁ (lifted_deck full T.markChart ms ml fd (fun _ => rfl)) es el ef coverSq
     j₂ (pairS).hom (pairL).hom f₂ pairSq
-    (EnergySliceProductCharts.signed_product_square D raw z m ρ sf θ d ds δ C code ε x s c b R
+    (EnergySliceProductCharts.signed_product_square (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
       hf hs metric hn inj η frames p H j₀ N₀ T.markChart)
 
-local notation "vp" => vertex_products D raw z m ρ sf θ d ds δ C code ε x s c b R hR hf hs metric hn inj η frames
+local notation "vp" => vertex_products (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 local notation "smallN" => smallNodes τ υ φ inclP F
 local notation "largeN" => largeNodes τ υ φ inclP F
 

@@ -64,7 +64,8 @@ local notation "layout" => CoupledQuint.measuring pos D.name
 local notation "base" => fun (y : M) (i : Fin (D.beforePulse+1)) =>
   restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw i y
 local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "K" => (fun v : AngularPolynomial.Torus (n/20) => (Hold (x,v,pulse)).ker)
+local notation "K" => (fun v : AngularPolynomial.Torus (n/20) =>
+  LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,v,pulse))))
 
 
 private local instance projectedClosed {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
@@ -83,12 +84,12 @@ theorem NativeOptionalFramesOn.simple_root_local_homology (hn : 100≤n)
     (simple : ∀ v : Ang×Nrm x,
       heldRootDirection seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse a (α,l) v →
       v.1=0 ∧ v.2∈Submodule.span ℝ {(l:Nrm x)}) :
-    let ω := fun i => (α i : Real.Angle)
-    let mark := Equatorial.markOf z.oldRows ω l
+    let «ω» : AngularPolynomial.Torus (n/20) := fun i => (α i : Real.Angle)
+    let mark := Equatorial.markOf z.oldRows «ω» l
     let T := Equatorial.tangentFiber z.oldRows mark
     let y : Host := (extChartAt Iₘ x x,α,pulse.val)
     ∃ fr : Fin (2*n-1) → Host → StressCoordinateModel n,
-      ∃ bW : Basis (Fin (2*n-1)) ℝ (K ω),
+      ∃ bW : Basis (Fin (2*n-1)) ℝ (K «ω»),
       (∀ i,(bW i : Old x)=originalStressFrame b x x (mem_extChartAt_source (I := Iₘ) x) (fr i y)) ∧
       let A := originalParameterDerivative seed x D raw z sf ds b lo hi pulse a fr (α,l)
       let B := originalMarkDerivative seed x D raw z sf ds b lo hi pulse a fr (α,l)
@@ -98,7 +99,7 @@ theorem NativeOptionalFramesOn.simple_root_local_homology (hn : 100≤n)
         let O := Equatorial.markOrientation z.oldRows K (Fin (Module.finrank ℝ T)) (Fin c) mark
         Module.finrank ℝ Q=c ∧ Nonempty (O ≃+ (LocalRelativeHomology.integral c).obj (LocalRelativeHomology.normalPair Q)) ∧
           ∀ r : ℝ,0 < r → Nonempty (O ≃+ (LocalRelativeHomology.integral c).obj (LocalRelativeHomology.diskPair Q r)) := by
-  intro ω mark T y
+  intro «ω» mark T y
   obtain ⟨fr,bW,basisEq,onto,kerB,⟨ori⟩⟩ :=
     NativeOptionalFramesOn.simple_root_orientation seed x D raw z m ρ sf θ d ds b g lo hi ε δ C code pulse
       hn hiRef η frames hraw hsol a α l rank root simple
