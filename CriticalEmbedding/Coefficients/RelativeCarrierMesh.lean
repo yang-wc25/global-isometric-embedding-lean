@@ -13,6 +13,7 @@ namespace CriticalEmbedding.Coefficients.RelativeCarrierResolution
 open CategoryTheory Set Filter Function
 open SingularSubdivision SingularSubdivision.Realization SingularSubdivision.SmallChains
 open NestedNormalFlags SignedSingular SupportedSingular
+open TwoOpenExcision (inside)
 open scoped Classical Topology Simplicial
 
 variable {M : TopCat.{0}} (G : Set M) {I : Type} [Preorder I] (room : I →o Set M)
