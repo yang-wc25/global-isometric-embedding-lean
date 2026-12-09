@@ -108,6 +108,294 @@ theorem reduced_fill {B : TopCat.{0}} (b : B)
   rw [push_id,killed,add_zero] at e
   exact ⟨(K.hom 0 1) a,e.symm⟩
 
+private structure ModelPresentation (A : TopCat.{0} ⥤ IntMod) where
+  Label : Type
+  dim : Label → ℕ
+  generator : ∀ i, A.obj (Standard (dim i))
+  descend : ∀ (G : TopCat.{0} ⥤ IntMod) (v : ∀ i, G.obj (Standard (dim i))),
+    ∃ H : A ⟶ G, ∀ i, H.app (Standard (dim i)) (generator i)=v i
+  detect : ∀ {G : TopCat.{0} ⥤ IntMod} (H K : A ⟶ G),
+    (∀ i, H.app (Standard (dim i)) (generator i)=K.app (Standard (dim i)) (generator i)) → H=K
+
+private abbrev atDegree (F : TopCat.{0} ⥤ ChainComplex IntMod ℕ) (n : ℕ) :=
+  F ⋙ HomologicalComplex.eval IntMod (ComplexShape.down ℕ) n
+
+private def tubeComplexes (Y : Type) [NormedAddCommGroup Y] : TopCat.{0} ⥤ ChainComplex IntMod ℕ where
+  obj B := relative (NormalTube Y B)
+  map f := relativeMap (tubeArrow Y f)
+  map_id B := by
+    have e : tubeArrow Y (𝟙 B)=𝟙 (NormalTube Y B) := by
+      apply MorphismProperty.Arrow.Hom.ext <;> apply TopCat.ext <;> intro x <;> rfl
+    rw [e,relativeMap_id]
+  map_comp f g := by rw [tubeArrow_comp,relativeMap_comp]
+
+section TubeModels
+
+open RelativeNormalPrism
+
+variable {Y : Type} [NormedAddCommGroup Y] {n : ℕ}
+
+private abbrev tubeDegree (Y : Type) [NormedAddCommGroup Y] (n : ℕ) :=
+  atDegree (tubeComplexes Y) n
+
+private abbrev TubeSimplex (Y : Type) [NormedAddCommGroup Y] (B : TopCat.{0}) (n : ℕ) :=
+  Simplex (NormalTube Y B).fst n
+
+private def tubeBase {B : TopCat.{0}} (s : TubeSimplex Y B n) : Standard n ⟶ B :=
+  let v := TopCat.toSSetObjEquiv (NormalTube Y B).fst _ s
+  TopCat.ofHom ⟨fun t => (v t).1,continuous_fst.comp v.continuous⟩
+
+private def tubeNormal {B : TopCat.{0}} (s : TubeSimplex Y B n) : C(Standard n,Y) :=
+  let v := TopCat.toSSetObjEquiv (NormalTube Y B).fst _ s
+  ⟨fun t => (v t).2,continuous_snd.comp v.continuous⟩
+
+private def tubeGraph (η : C(Standard n,Y)) : TubeSimplex Y (Standard n) n :=
+  native (⟨fun t => (t,η t),continuous_id.prodMk η.continuous⟩ : C(Standard n, Standard n × Y))
+
+private theorem tubeBase_post {B D : TopCat.{0}} (f : B ⟶ D) (s : TubeSimplex Y B n) :
+    tubeBase (post (TopPair.Hom.fst (tubeArrow Y f)) s)=tubeBase s ≫ f := by
+  apply TopCat.ext
+  intro t
+  change ((TopCat.toSSetObjEquiv _ _ (post _ s)) t).1=_
+  rw [post_map] <;> rfl
+
+private theorem tubeNormal_post {B D : TopCat.{0}} (f : B ⟶ D) (s : TubeSimplex Y B n) :
+    tubeNormal (post (TopPair.Hom.fst (tubeArrow Y f)) s)=tubeNormal s := by
+  apply ContinuousMap.ext
+  intro t
+  change ((TopCat.toSSetObjEquiv _ _ (post _ s)) t).2=_
+  rw [post_map] <;> rfl
+
+private theorem tubeBase_graph (η : C(Standard n,Y)) : tubeBase (tubeGraph η)=𝟙 (Standard n) := by
+  apply TopCat.ext
+  intro t
+  change ((TopCat.toSSetObjEquiv _ _ (tubeGraph η)) t).1=t
+  simp [tubeGraph,native_read]
+
+private theorem tubeNormal_graph (η : C(Standard n,Y)) : tubeNormal (tubeGraph η)=η := by
+  apply ContinuousMap.ext
+  intro t
+  change ((TopCat.toSSetObjEquiv _ _ (tubeGraph η)) t).2=η t
+  simp [tubeGraph,native_read]
+
+private theorem tubePost_graph {B : TopCat.{0}} (s : TubeSimplex Y B n) :
+    post (TopPair.Hom.fst (tubeArrow Y (tubeBase s))) (tubeGraph (tubeNormal s))=s := by
+  apply (TopCat.toSSetObjEquiv _ _).injective
+  rw [post_map]
+  apply ContinuousMap.ext
+  intro t
+  simp only [tubeGraph,native_read,ContinuousMap.comp_apply]
+  change (((TopCat.toSSetObjEquiv _ _ s) t).1,((TopCat.toSSetObjEquiv _ _ s) t).2)=_
+  rfl
+
+private abbrev TubeLabel (Y : Type) [NormedAddCommGroup Y] (n : ℕ) :=
+  {η : C(Standard n,Y) // ¬ ∀ t, η t ≠ 0}
+
+private def tubeAtom {B : TopCat.{0}} (s : TubeSimplex Y B n) : (tubeDegree Y n).obj B :=
+  proj (NormalTube Y B) n (atom s)
+
+private theorem tubeAtom_map {B D : TopCat.{0}} (f : B ⟶ D) (s : TubeSimplex Y B n) :
+    (tubeDegree Y n).map f (tubeAtom s)=tubeAtom (post (TopPair.Hom.fst (tubeArrow Y f)) s) := by
+  have e := congrArg (fun L : (complex (NormalTube Y B).fst).X n ⟶ (relative (NormalTube Y D)).X n => L (atom s))
+    (proj_map (tubeArrow Y f) n)
+  change _=proj (NormalTube Y D) n (push (TopPair.Hom.fst (tubeArrow Y f)) n (atom s)) at e
+  simpa only [tubeAtom,push_atom] using e
+
+private theorem tubeHom_ext {B : TopCat.{0}} {M : IntMod} (u v : (tubeDegree Y n).obj B ⟶ M)
+    (h : ∀ s : TubeSimplex Y B n, u (tubeAtom s)=v (tubeAtom s)) : u=v := by
+  letI := epi_proj (NormalTube Y B) n
+  apply (cancel_epi (proj (NormalTube Y B) n)).mp
+  apply ModuleCat.hom_ext
+  apply LinearMap.ext
+  intro x
+  exact on_integral_atoms (u.hom.comp (proj (NormalTube Y B) n).hom)
+    (v.hom.comp (proj (NormalTube Y B) n).hom) h x
+
+private def modelVal (G : TopCat.{0} ⥤ IntMod) (v : TubeLabel Y n → G.obj (Standard n))
+    (η : C(Standard n,Y)) : G.obj (Standard n) :=
+  if h : ¬ ∀ t, η t ≠ 0 then v ⟨η,h⟩ else 0
+
+private def tubeExtendAt (G : TopCat.{0} ⥤ IntMod) (v : TubeLabel Y n → G.obj (Standard n)) (B : TopCat.{0}) :
+    {u : (tubeDegree Y n).obj B ⟶ G.obj B // ∀ s : TubeSimplex Y B n,
+      u (tubeAtom s)=G.map (tubeBase s) (modelVal G v (tubeNormal s))} := by
+  classical
+  let P := NormalTube Y B
+  let L : SingularChain P.fst n →ₗ[ℤ] G.obj B := Finsupp.linearCombination ℤ
+    (fun s => G.map (tubeBase s) (modelVal G v (tubeNormal s)))
+  have kills : (mapComplex P.map).f n ≫ ModuleCat.ofHom L=0 := by
+    apply ModuleCat.hom_ext
+    apply LinearMap.ext
+    intro x
+    refine on_integral_atoms (L.comp (push P.map n)) 0 ?_ x
+    intro s
+    change L (push P.map n (atom s))=0
+    rw [push_atom]
+    have dead : ∀ t, tubeNormal (Y := Y) (B := B) (post P.map s) t ≠ 0 := by
+      intro t
+      change ((TopCat.toSSetObjEquiv P.fst _ (post P.map s)) t).2 ≠ 0
+      rw [post_map]
+      exact ((TopCat.toSSetObjEquiv P.snd _ s) t).property
+    simp [L,atom,modelVal,dead]
+  obtain ⟨u,hu⟩ := CokernelCofork.IsColimit.desc' (degreeColimit P n) (ModuleCat.ofHom L) kills
+  refine ⟨u,?_⟩
+  intro s
+  have eq := congrArg (fun l : (complex P.fst).X n ⟶ G.obj B => l (atom s)) hu
+  change u (tubeAtom s)=L (atom s) at eq
+  simpa [L,atom] using eq
+
+private theorem tubeAtom_dead {B : TopCat.{0}} (s : TubeSimplex Y B n)
+    (dead : ∀ t, tubeNormal s t ≠ 0) : tubeAtom s=0 := by
+  let P := NormalTube Y B
+  let read := TopCat.toSSetObjEquiv P.fst _ s
+  let wMap : C(Standard n,P.snd) := ⟨fun t => ⟨read t,dead t⟩,read.continuous.subtype_mk _⟩
+  let w : Simplex P.snd n := native wMap
+  have postw : post P.map w=s := by
+    apply (TopCat.toSSetObjEquiv _ _).injective
+    rw [post_map,show TopCat.toSSetObjEquiv P.snd _ w=wMap from native_read wMap] <;> rfl
+  have e := congrArg (fun l : (complex P.snd).X n ⟶ (relative P).X n => l (atom w)) (proj_condition P n)
+  change proj P n (push P.map n (atom w))=0 at e
+  simpa only [tubeAtom,push_atom,postw] using e
+
+private def tubePresentation (Y : Type) [NormedAddCommGroup Y] (n : ℕ) : ModelPresentation (tubeDegree Y n) where
+  Label := TubeLabel Y n
+  dim _ := n
+  generator i := tubeAtom (tubeGraph i.val)
+  descend G v := by
+    let H : tubeDegree Y n ⟶ G := {
+      app := fun B => (tubeExtendAt G v B).val
+      naturality := by
+        intro B D f
+        apply tubeHom_ext
+        intro s
+        change (tubeExtendAt G v D).val ((tubeDegree Y n).map f (tubeAtom s))=G.map f ((tubeExtendAt G v B).val (tubeAtom s))
+        rw [tubeAtom_map,(tubeExtendAt G v D).property,(tubeExtendAt G v B).property,tubeBase_post,tubeNormal_post,G.map_comp] <;> rfl }
+    refine ⟨H,?_⟩
+    intro i
+    change (tubeExtendAt G v (Standard n)).val (tubeAtom (tubeGraph i.val))=v i
+    rw [(tubeExtendAt G v (Standard n)).property,tubeBase_graph,tubeNormal_graph,G.map_id]
+    simp [modelVal,i.property]
+  detect := by
+    intro G H K agreed
+    ext B : 1
+    apply tubeHom_ext
+    intro s
+    by_cases dead : ∀ t, tubeNormal s t ≠ 0
+    · rw [tubeAtom_dead s dead,map_zero,map_zero]
+    let i : TubeLabel Y n := ⟨tubeNormal s,dead⟩
+    let f := tubeBase s
+    let z := tubeAtom (tubeGraph i.val)
+    have atomEq : (tubeDegree Y n).map f z=tubeAtom s :=
+      (tubeAtom_map f (tubeGraph i.val)).trans (congrArg (fun t : TubeSimplex Y B n => tubeAtom t) (tubePost_graph s))
+    have nat (L : tubeDegree Y n ⟶ G) : L.app B (tubeAtom s)=G.map f (L.app (Standard n) z) := by
+      rw [← atomEq]
+      exact congrArg (fun u : (tubeDegree Y n).obj (Standard n) ⟶ G.obj B => u z) (L.naturality f)
+    have hi : H.app (Standard n) z=K.app (Standard n) z := agreed i
+    rw [nat H,nat K,hi]
+
+end TubeModels
+
+private def ordinaryPresentation (n : ℕ) : ModelPresentation (atDegree complexes n) where
+  Label := Unit
+  dim _ := n
+  generator _ := atom (modelSimplex n)
+  descend G v := by
+    let ℓ (D : TopCat.{0}) : SingularChain D n →ₗ[ℤ] G.obj D :=
+      Finsupp.linearCombination ℤ (fun σ => G.map (simplexArrow σ) (v ()))
+    have eval (D : TopCat.{0}) (σ : Simplex D n) : ℓ D (atom σ)=G.map (simplexArrow σ) (v ()) := by
+      simp [ℓ,atom]
+    let H : atDegree complexes n ⟶ G := {
+      app D := ModuleCat.ofHom (ℓ D)
+      naturality := by
+        intro D E f
+        apply ModuleCat.hom_ext
+        apply LinearMap.ext
+        intro z
+        refine on_integral_atoms ((ℓ E).comp (push f n)) ((G.map f).hom.comp (ℓ D)) ?_ z
+        intro σ
+        change ℓ E (push f n (atom σ))=G.map f (ℓ D (atom σ))
+        rw [push_atom,eval,eval,simplexArrow_post,G.map_comp]
+        rfl }
+    refine ⟨H,?_⟩
+    rintro ⟨⟩
+    change ℓ (Standard n) (atom (modelSimplex n))=v ()
+    have modelId : simplexArrow (modelSimplex n)=𝟙 (Standard n) := by
+      apply TopCat.ext
+      intro x
+      change (TopCat.toSSetObjEquiv (Standard n) _ (modelSimplex n)) x=x
+      simp [modelSimplex]
+    rw [eval,modelId,G.map_id]
+    rfl
+  detect := by
+    intro G H K h
+    ext D : 1
+    apply ModuleCat.hom_ext
+    apply LinearMap.ext
+    intro z
+    refine on_integral_atoms (H.app D).hom (K.app D).hom ?_ z
+    intro σ
+    have move (L : atDegree complexes n ⟶ G) :
+        L.app D (atom σ)=G.map (simplexArrow σ) (L.app (Standard n) (atom (modelSimplex n))) := by
+      have eq := congrArg (fun g : (atDegree complexes n).obj (Standard n) ⟶ G.obj D => g (atom (modelSimplex n)))
+        (L.naturality (simplexArrow σ))
+      change L.app D (push (simplexArrow σ) n (atom (modelSimplex n)))=_ at eq
+      rwa [push_atom,post_model] at eq
+    rw [move H,move K,h ()]
+
+private def boundaryNat (F : TopCat.{0} ⥤ ChainComplex IntMod ℕ) (n : ℕ) :
+    atDegree F (n+1) ⟶ atDegree F n where
+  app D := (F.obj D).d (n+1) n
+  naturality _ _ f := (F.map f).comm (n+1) n
+
+private theorem fill_natural_residual (F : TopCat.{0} ⥤ ChainComplex IntMod ℕ) (n : ℕ)
+    (P : ModelPresentation (atDegree F n)) (r : atDegree F n ⟶ atDegree F n)
+    (closed : ∀ i, (F.obj (Standard (P.dim i))).d n (n-1)
+      (r.app (Standard (P.dim i)) (P.generator i))=0)
+    (fill : ∀ (m : ℕ) (z : (F.obj (Standard m)).X n),
+      (F.obj (Standard m)).d n (n-1) z=0 → ∃ w, (F.obj (Standard m)).d (n+1) n w=z) :
+    ∃ H : atDegree F n ⟶ atDegree F (n+1), H ≫ boundaryNat F n=r := by
+  have existsValue (i : P.Label) := fill (P.dim i) _ (closed i)
+  obtain ⟨H,hH⟩ := P.descend (atDegree F (n+1)) (fun i => (existsValue i).choose)
+  refine ⟨H,P.detect _ _ ?_⟩
+  intro i
+  change (F.obj (Standard (P.dim i))).d (n+1) n (H.app _ (P.generator i))=_
+  rw [hH]
+  exact (existsValue i).choose_spec
+
+private theorem transfer_model_fillings (F : TopCat.{0} ⥤ ChainComplex IntMod ℕ)
+    (presentation : ∀ n, ModelPresentation (atDegree F n))
+    (fill : ∀ (n m : ℕ) (z : (F.obj (Standard m)).X n),
+      (F.obj (Standard m)).d n (n-1) z=0 → ∃ w, (F.obj (Standard m)).d (n+1) n w=z)
+    (n : ℕ) :
+    ∃ H : atDegree F n ⟶ atDegree F (n+1), ∀ (D : TopCat.{0}) (z : (F.obj D).X n),
+      (F.obj D).d n (n-1) z=0 → (F.obj D).d (n+1) n (H.app D z)=z := by
+  induction n with
+  | zero =>
+    have closed (D : TopCat.{0}) (z : (F.obj D).X 0) : (F.obj D).d 0 (0-1) z=0 := by
+      rw [(F.obj D).shape 0 0 (by decide)]
+      rfl
+    obtain ⟨H,eq⟩ := fill_natural_residual F 0 (presentation 0) (𝟙 _)
+      (fun i => closed _ _) (fill 0)
+    refine ⟨H,fun D z _ => ?_⟩
+    exact congrArg (fun f : atDegree F 0 ⟶ atDegree F 0 => f.app D z) eq
+  | succ k ih =>
+    obtain ⟨prev,hprev⟩ := ih
+    let r : atDegree F (k+1) ⟶ atDegree F (k+1) := 𝟙 _ - boundaryNat F k ≫ prev
+    have closed (D : TopCat.{0}) (z : (F.obj D).X (k+1)) :
+        (F.obj D).d (k+1) k (r.app D z)=0 := by
+      have square : (F.obj D).d k (k-1) ((F.obj D).d (k+1) k z)=0 :=
+        congrArg (fun f : (F.obj D).X (k+1) ⟶ (F.obj D).X (k-1) => f z)
+          ((F.obj D).d_comp_d (k+1) k (k-1))
+      change (F.obj D).d (k+1) k (z-prev.app D ((F.obj D).d (k+1) k z))=0
+      rw [map_sub,hprev D _ square,sub_self]
+    obtain ⟨H,eq⟩ := fill_natural_residual F (k+1) (presentation _) r
+      (fun i => by simpa only [Nat.add_sub_cancel] using closed _ ((presentation (k+1)).generator i))
+      (fill (k+1))
+    refine ⟨H,fun D z hz => ?_⟩
+    have h := congrArg (fun f : atDegree F (k+1) ⟶ atDegree F (k+1) => f.app D z) eq
+    change (F.obj D).d (k+2) (k+1) (H.app D z)=z-prev.app D ((F.obj D).d (k+1) k z) at h
+    have dz : (F.obj D).d (k+1) k z=0 := by simpa only [Nat.add_sub_cancel] using hz
+    simpa only [dz,map_zero,sub_zero] using h
+
 section Chart
 
 open SignedNormalCharts
