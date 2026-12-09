@@ -60,6 +60,7 @@ theorem ae_raw_avoids_of_gauged_charts
   let e := joinRaw k g
   let μ : Measure (RealChartSpace k × RealChartSpace g) :=
     (volume : Measure (RealChartSpace k)).prod volume
+  haveI : (Measure.map e μ).IsAddHaarMeasure := e.isAddHaarMeasure_map μ
   have measure : QuasiMeasurePreserving e μ volume :=
     ⟨e.continuous.measurable,absolutelyContinuous_of_isAddLeftInvariant
       (Measure.map e μ) volume (NeZero.ne _)⟩
@@ -130,8 +131,9 @@ theorem ae_original_ordered_schur_of_charts
       IsOpen V → z∈V → ContDiffAt ℝ ∞ F z → Injective (fderiv ℝ F z) →
         ∃ y∈V,∀ (a : Z) (ha : eligible q a),
           ¬orderedSchurFailureTuple (W a) (P a) r (T q a ha) (F y) := by
-  let bad := fun q z u => ∃ hz : eligible q z,orderedSchurFailureTuple (W z) (P z) r (T q z hz) u
-  let lifted := fun q a z u => ∃ hz : eligible q z,
+  let bad := fun q z (u : Fin G → X) => ∃ hz : eligible q z,
+    orderedSchurFailureTuple (W z) (P z) r (T q z hz) u
+  let lifted := fun q a z (u : Fin G → X) => ∃ hz : eligible q z,
     orderedSchurFailureTuple (W z) (P z) r ((T q z hz).comp (gaugeReadout K a).toLinearMap) u
   have preserve (q a) (ha : a∈invertibleGauges K) (z : Z) (u : Fin G → X)
       (h : bad q z u) : lifted q a z u := by
@@ -165,7 +167,7 @@ dimension. The square-root allowance includes perfect-square n. -/
 theorem original_registered_schur_fee {n r : ℕ} (large : 1000000000000≤n)
     (logarithmic : pencilTestDim 96 n+1≤n/1000) (corank : r<2*(Nat.sqrt n+1)) :
     64*n+(n+1+n/20)<64*originalHighDimension n+originalRestrictedFee n r := by
-  have root : 1000000≤Nat.sqrt n := Nat.le_sqrt'.mpr (by norm_num; omega)
+  have root : 1000000≤Nat.sqrt n := Nat.le_sqrt'.mpr large
   have scale : 1000000*Nat.sqrt n≤n :=
     (Nat.mul_le_mul_right (Nat.sqrt n) root).trans (by simpa only [pow_two] using Nat.sqrt_le' n)
   unfold originalHighDimension originalRestrictedFee originalSchurJ
