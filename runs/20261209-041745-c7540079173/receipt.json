@@ -1,0 +1,73 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-3-1796789869246",
+  "timestamp_utc": "2026-12-09T04:19:26Z",
+  "commit_sha": "65805a5c67ea2843e71e9ae89520459902a13432",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 16,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.FeedbackHessianEndpoint",
+    "CriticalEmbedding.Endpoint.QuarticFeedbackEndpoint"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.nativeReferenceMap_contDiffOn_target",
+    "CriticalEmbedding.Endpoint.native_partition_ball_observed",
+    "CriticalEmbedding.Endpoint.native_partition_segment_observed",
+    "CriticalEmbedding.Endpoint.PerformedWaveformSource.divided_rawHessian_target_jet",
+    "CriticalEmbedding.Endpoint.PerformedWaveformSource.divided_rawHessian_partition_jet",
+    "CriticalEmbedding.Endpoint.PerformedWaveformSource.divided_rawHessian_jet",
+    "CriticalEmbedding.Endpoint.TerminalReferenceSlopeJets.divided_tangent_sub_le",
+    "CriticalEmbedding.Endpoint.exists_full_quartic_feedback_endpoint_with_slope_jets",
+    "CriticalEmbedding.Endpoint.UniformFeedbackPricedInstallationWithSlopeJets.withSource",
+    "CriticalEmbedding.Endpoint.TerminalReferenceSlopeJets.divided_rawHessian",
+    "CriticalEmbedding.Endpoint.exists_mixed_feedback_reference_source"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/FeedbackHessianEndpoint.lean": {
+      "bytes": 34449,
+      "git_blob_sha": "54134daf188a4d57fe7de304e6de97ddc3bb799c"
+    },
+    "CriticalEmbedding/Endpoint/QuarticFeedbackEndpoint.lean": {
+      "bytes": 27416,
+      "git_blob_sha": "732091ee7e3616c6454ddfff415e61ef2e33c076"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.FeedbackHessianEndpoint CriticalEmbedding.Endpoint.QuarticFeedbackEndpoint",
+      "exit_code": 1,
+      "duration_sec": 81.52,
+      "output_bytes": 757476
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 31627,
+      "git_blob_sha": "43ccd38684e8a7fcf3e23e39becfed5ab3a25ad4"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 134.47
+}
