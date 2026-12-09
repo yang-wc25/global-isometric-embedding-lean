@@ -100,7 +100,7 @@ private theorem native_composite_jet_on_germ
     ‖iteratedFDeriv ℝ k actual z‖ ≤ a * ((k.factorial : ℝ) * t * J ^ k) := by
   have hpre : transition ⁻¹' D ∈ 𝓝 z :=
     (hf.continuousOn.continuousAt (hQ.mem_nhds hz)).preimage_mem_nhds (hD.mem_nhds hmem)
-  obtain ⟨S, hsub, hS, hzS⟩ := mem_nhds_iff.mp ((hQ.mem_nhds hz).inter hpre)
+  obtain ⟨S, hsub, hS, hzS⟩ := mem_nhds_iff.mp (inter_mem (hQ.mem_nhds hz) hpre)
   have hfS := hf.mono (show S ⊆ Q from fun _ hy ↦ (hsub hy).1)
   have maps : MapsTo transition S D := fun _ hy ↦ (hsub hy).2
   have hc := (hn.comp hfS maps).contDiffAt (hS.mem_nhds hzS)
