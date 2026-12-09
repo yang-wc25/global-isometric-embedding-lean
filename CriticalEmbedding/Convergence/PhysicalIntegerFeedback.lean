@@ -128,9 +128,9 @@ theorem integerFeedback_lc_symmetric {G : X → Y} {z : X} (smooth : ContDiffAt 
   let D := fderiv ℝ G z
   let H := fderiv ℝ (fderiv ℝ G) z
   change inner ℝ (fderiv ℝ C z a) b + inner ℝ (fderiv ℝ C z b) a -
-      2*inner ℝ ((D.adjoint.comp D).inverse (D.adjoint (H a b))) (C z) =
+      2*inner ℝ ((«D».adjoint.comp «D»).inverse («D».adjoint (H a b))) (C z) =
     inner ℝ (fderiv ℝ C z b) a + inner ℝ (fderiv ℝ C z a) b -
-      2*inner ℝ ((D.adjoint.comp D).inverse (D.adjoint (H b a))) (C z)
+      2*inner ℝ ((«D».adjoint.comp «D»).inverse («D».adjoint (H b a))) (C z)
   have swap : H a b = H b a := (smooth.isSymmSndFDerivAt (by simp)).eq a b
   rw [swap, add_comm]
 
@@ -302,19 +302,19 @@ theorem integerReturnCovectors_smul (B : X → S →L[ℝ] E k)
 /-- On the solving domain the Levi-Civita operator is homogeneous in the
 actual covector field, including its first derivative. -/
 theorem integerFeedbackRow_smul_germ (j : S ≃ₗ[ℝ] SymmetricSquare X) (w r : ℝ)
-    (G : X → Y) (C D : X → X) {z : X} (germ : D =ᶠ[𝓝 z] r • C) :
-    integerFeedbackRow j w G D z = r • integerFeedbackRow j w G C z := by
-  have der : fderiv ℝ D z = r • fderiv ℝ C z := by
+    (G : X → Y) (C «D» : X → X) {z : X} (germ : «D» =ᶠ[𝓝 z] r • C) :
+    integerFeedbackRow j w G «D» z = r • integerFeedbackRow j w G C z := by
+  have der : fderiv ℝ «D» z = r • fderiv ℝ C z := by
     rw [germ.fderiv_eq,fderiv_const_smul_field] <;> rfl
-  have val : D z = r • C z := germ.eq_of_nhds
-  have form : packetLeviCivitaForm G D z = r • packetLeviCivitaForm G C z := by
+  have val : «D» z = r • C z := germ.eq_of_nhds
+  have form : packetLeviCivitaForm G «D» z = r • packetLeviCivitaForm G C z := by
     ext a b
-    change inner ℝ (fderiv ℝ D z a) b + inner ℝ (fderiv ℝ D z b) a - 2 * inner ℝ _ (D z) =
+    change inner ℝ (fderiv ℝ «D» z a) b + inner ℝ (fderiv ℝ «D» z b) a - 2 * inner ℝ _ («D» z) =
       r * (inner ℝ (fderiv ℝ C z a) b + inner ℝ (fderiv ℝ C z b) a - 2 * inner ℝ _ (C z))
     rw [der,val]
     simp only [ContinuousLinearMap.smul_apply, real_inner_smul_left, real_inner_smul_right]
     ring
-  change ((-w) • integerFeedbackStressRead j) (packetLeviCivitaForm G D z) = _
+  change ((-w) • integerFeedbackStressRead j) (packetLeviCivitaForm G «D» z) = _
   rw [form,map_smul] <;> rfl
 
 /-- The incoming data of a single finite inverse, including both full
@@ -442,15 +442,15 @@ theorem integerReturnRows_finite_budget (j : S ≃ₗ[ℝ] SymmetricSquare X)
           mul_le_mul_of_nonneg_right (le_max_right _ _) (div_nonneg hw.le (mul_nonneg hell.le hΔ.le))
         exact ⟨(payR.2 q hq z hz).trans enlarge,(payI.2 q hq z hz).trans enlarge⟩
     have oldEq : v • P = old := by dsimp [P]; rw [smul_smul,mul_inv_cancel₀ hv.ne',one_smul]
-    have scaled (z : X) (hz : z ∈ Ω) : D.1 z = v • C.1 z ∧ D.2 z = v • C.2 z := by
+    have scaled (z : X) (hz : z ∈ Ω) : «D».1 z = v • C.1 z ∧ «D».2 z = v • C.2 z := by
       have s := integerReturnCovectors_smul B mixed P v (bij z hz)
       rw [oldEq] at s
       exact s
     have agree (z : X) (hz : z ∈ Ω) :
         (rows (i+1)).1 z = v • R.1 z ∧ (rows (i+1)).2 z = v • R.2 z :=
-      ⟨integerFeedbackRow_smul_germ j w v G C.1 D.1
+      ⟨integerFeedbackRow_smul_germ j w v G C.1 «D».1
         (Filter.eventuallyEq_of_mem (openΩ.mem_nhds hz) fun y hy ↦ (scaled y hy).1),
-       integerFeedbackRow_smul_germ j w v G C.2 D.2
+       integerFeedbackRow_smul_germ j w v G C.2 «D».2
         (Filter.eventuallyEq_of_mem (openΩ.mem_nhds hz) fun y hy ↦ (scaled y hy).2)⟩
     have result := normedOut.rescale openΩ sample hv.le agree
     have scale : gain^(i+1)*u = gain*v := by dsimp [v]; rw [pow_succ]; ring
@@ -471,7 +471,7 @@ local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 determinant, chart, graded forcing or compact support has been supplied.
 The canonical mixed-carrier estimate supplies both actual fixed-slot rows. -/
 theorem exists_integerFeedback_unit_transport_price
-    {ι J S F : Type*} {n k : ℕ} [Fintype J] [DecidableEq J]
+    {«ι» J S F : Type*} {n k : ℕ} [Fintype J] [DecidableEq J]
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) (β : Module.Basis J ℝ (StrongDual ℝ (Eu n))) (u : Module.Basis J ℝ F)
@@ -482,7 +482,7 @@ theorem exists_integerFeedback_unit_transport_price
     let N := g+1
     ∀ (ell Δ : ℝ), 0 < ell → 0 < Δ → Δ ≤ 1 →
     ∀ (Ω Z : Set (Eu n)), IsOpen Ω → Z ⊆ Ω →
-    ∀ (m : ι →₀ ℤ) (φ : ι → Eu n → ℝ) (wavelength : ι → ℝ) (w : ℝ),
+    ∀ (m : «ι» →₀ ℤ) (φ : «ι» → Eu n → ℝ) (wavelength : «ι» → ℝ) (w : ℝ),
     0 < w → w ≤ ell → (∀ l ∈ m.support, w ≤ wavelength l) → (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4 →
     (∀ l ∈ m.support, ContDiffOn ℝ ∞ (φ l) Ω) →
     (∀ x ∈ Z, ∀ l ∈ m.support, ‖fderiv ℝ (φ l) x‖ ≤ P₀) →
@@ -522,7 +522,7 @@ theorem exists_integerFeedback_unit_transport_price
       IntegerReturnSlowTransport Ω Z ell Δ g Cslow G (integerReturnCovectors B mixed P) := by
   classical
   obtain ⟨shape,_,choosePrice⟩ := Correction.IntegerCarriers.mixed_integer_carrier_physical_packet_weighted_transport
-    (ι := ι) (J := J) (F := F) (p := criticalDim n) (k := k) j
+    («ι» := «ι») (J := J) (F := F) (p := criticalDim n) (k := k) j
   obtain ⟨adj,_,_,book⟩ := choosePrice β u g P₀ P₁ R₀ V R_B 1 F₀ E₀ cG G₀ hP₀ hP₁ hR₀ hV hR
     zero_le_one hF hE hcG hG₀
   let Kj := ‖contractionKernelCovectorOperator j.toLinearMap‖
@@ -589,7 +589,7 @@ before the width and source are supplied, pays the descending-order ledger
 for the exact repeated word. The determinant guard gives the inverse used
 to restore each original amplitude. -/
 theorem exists_integerReturn_geometry_budget
-    {ι J S F : Type*} {n k : ℕ} [Fintype J] [DecidableEq J]
+    {«ι» J S F : Type*} {n k : ℕ} [Fintype J] [DecidableEq J]
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) (β : Module.Basis J ℝ (StrongDual ℝ (Eu n))) (u : Module.Basis J ℝ F)
@@ -600,7 +600,7 @@ theorem exists_integerReturn_geometry_budget
     let N := grade+3+depth
     ∀ (ell Δ : ℝ), 0 < ell → 0 < Δ → Δ ≤ 1 →
     ∀ (Ω Z : Set (Eu n)), IsOpen Ω → Z ⊆ Ω →
-    ∀ (m : ι →₀ ℤ) (φ : ι → Eu n → ℝ) (wavelength : ι → ℝ) (w : ℝ),
+    ∀ (m : «ι» →₀ ℤ) (φ : «ι» → Eu n → ℝ) (wavelength : «ι» → ℝ) (w : ℝ),
     0 < w → w ≤ ell → (∀ l ∈ m.support, w ≤ wavelength l) → (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4 →
     (∀ l ∈ m.support, ContDiffOn ℝ ∞ (φ l) Ω) →
     (∀ x ∈ Z, ∀ l ∈ m.support, ‖fderiv ℝ (φ l) x‖ ≤ P₀) →
@@ -643,7 +643,7 @@ theorem exists_integerReturn_geometry_budget
       ∀ i ≤ depth, IntegerReturnInput Ω Z K ell (grade+3+(depth-i)) (gain^i*u₀) (rows i) := by
   classical
   choose C hC book using fun g : Fin (grade+3+depth) ↦
-    exists_integerFeedback_unit_transport_price (ι := ι) (k := k) j β u g.val
+    exists_integerFeedback_unit_transport_price («ι» := «ι») (k := k) j β u g.val
       P₀ P₁ R₀ V R_B F₀ E₀ cG G₀ hP₀ hP₁ hR₀ hV hR hF hE hcG hG₀
   let total := ∑ g, C g
   have ht : 0 ≤ total := Finset.sum_nonneg fun g _ ↦ hC g
