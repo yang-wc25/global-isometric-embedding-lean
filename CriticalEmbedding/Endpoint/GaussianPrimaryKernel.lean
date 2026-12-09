@@ -37,7 +37,12 @@ def envelope (y : X) : ℝ := Real.exp ((-(1/2 : ℝ)) * ‖y‖^2)
 
 theorem envelope_smooth : ContDiff ℝ ∞ (envelope (n := n)) := by
   unfold envelope
-  fun_prop
+  have hsq : ContDiff ℝ ∞ (fun y : X => ‖y‖ ^ 2) := by
+    have heq : (fun y : X => ‖y‖ ^ 2) = fun y : X => inner ℝ y y :=
+      funext fun y => (real_inner_self_eq_norm_sq y).symm
+    rw [heq]
+    exact (contDiff_id (E := X)).inner ℝ contDiff_id
+  exact (contDiff_const.mul hsq).exp
 
 theorem envelope_sq (y : X) : envelope y ^ 2 = Real.exp (-‖y‖^2) := by
   rw [envelope,pow_two,← Real.exp_add]
@@ -61,13 +66,15 @@ theorem offset_centered {d : ℝ} (hd : d ≠ 0) (z y : X) :
 
 private theorem offset_hasFDeriv (z : X) (d : ℝ) (x : X) :
     HasFDerivAt (offset z d) (d⁻¹ • ContinuousLinearMap.id ℝ X) x := by
-  exact ((hasFDerivAt_id x).sub_const z).const_smul _
+  exact ((hasFDerivAt_id x).sub_const z).const_smul d⁻¹
 
 def phase (ξ : X →L[ℝ] ℝ) (z x : X) : ℝ := ξ (x-z)
 
 private theorem phase_hasFDeriv (ξ : X →L[ℝ] ℝ) (z x : X) :
     HasFDerivAt (phase ξ z) ξ x := by
-  simpa using ξ.hasFDerivAt.comp x ((hasFDerivAt_id x).sub_const z)
+  have h : HasFDerivAt (phase ξ z) (ξ.comp (ContinuousLinearMap.id ℝ X)) x :=
+    ξ.hasFDerivAt.comp x ((hasFDerivAt_id x).sub_const z)
+  rwa [ContinuousLinearMap.comp_id] at h
 
 /-- A true native position envelope of size `w=d²`. -/
 def positionAmplitude (a : X → V) (z : X) (d : ℝ) (x : X) : V :=
@@ -87,9 +94,10 @@ private theorem envelopeProduct_derivative (a : X → V) (y u : X)
 
 private theorem amplitude_differentiable (a : X → V) {z x : X} {d : ℝ}
     (ha : DifferentiableAt ℝ a (offset z d x)) :
-    DifferentiableAt ℝ (positionAmplitude a z d) x :=
-  (((envelope_smooth.differentiable (by simp) _).smul ha).comp x
-    (offset_hasFDeriv z d x).differentiableAt).const_smul _
+    DifferentiableAt ℝ (positionAmplitude a z d) x := by
+  have h1 : DifferentiableAt ℝ (fun t : X => envelope t • a t) (offset z d x) :=
+    (envelope_smooth.differentiable (by simp) (offset z d x)).smul ha
+  exact (h1.comp x (offset_hasFDeriv z d x).differentiableAt).const_smul (d ^ 2)
 
 private theorem amplitude_derivative (a : X → V) {d : ℝ} (hd : d ≠ 0) (z y u : X)
     (ha : DifferentiableAt ℝ a y) :
@@ -238,7 +246,7 @@ theorem constant_kernel (ξ : X →L[ℝ] ℝ) (B : V) (d : ℝ) (y u v : X) :
     kernel ξ (fun _ ↦ B) (fun _ ↦ 0) d y u v =
       (1/2 : ℝ) * ‖B‖^2 * Real.exp (-‖y‖^2) *
         (ξ u * ξ v + d^2 * inner ℝ y u * inner ℝ y v) := by
-  simp only [kernel,realRow,imagRow,envelopeRow,fderiv_fun_const,zero_apply,smul_zero,
+  simp only [kernel,realRow,imagRow,envelopeRow,fderiv_fun_const,Pi.zero_apply,zero_apply,smul_zero,
     zero_sub,sub_zero,zero_add,smul_neg,neg_zero,inner_neg_left,inner_neg_right,neg_neg,
     real_inner_smul_left,real_inner_smul_right,real_inner_self_eq_norm_sq]
   ring
@@ -304,8 +312,11 @@ theorem familyKernel_smooth (ξ : P → X →L[ℝ] ℝ) (a b : T → V) (u v : 
       imagRow (ξ p.1.2) (fun y ↦ a (p.1,y)) (fun y ↦ b (p.1,y)) p.1.1 p.2 w :=
     ((contDiff_fst.comp contDiff_fst).smul (familyEnvelopeRow_smooth b hb w)).add ((dir w).smul ha)
   unfold familyKernel kernel
-  exact (show ContDiff ℝ ∞ (fun p : T ↦ (1/2 : ℝ)*Real.exp (-‖p.2‖^2)) by fun_prop).mul
-    (((rr u).inner ℝ (rr v)).add ((ii u).inner ℝ (ii v)))
+  have hsq : ContDiff ℝ ∞ (fun p : T ↦ ‖p.2‖ ^ 2) := by
+    simpa only [real_inner_self_eq_norm_sq] using contDiff_snd.inner ℝ contDiff_snd
+  have hgauss : ContDiff ℝ ∞ (fun p : T ↦ (1 / 2 : ℝ) * Real.exp (-‖p.2‖ ^ 2)) :=
+    contDiff_const.mul hsq.neg.exp
+  exact hgauss.mul (((rr u).inner ℝ (rr v)).add ((ii u).inner ℝ (ii v)))
 
 /-- Every mixed derivative has a joint extension across width zero,
 including the envelope and angular derivatives present in the data. -/
@@ -385,7 +396,7 @@ theorem finite_kernel_jet_majorant {J : Type*} [Fintype J] (ξ : P → X →L[�
     apply (le_abs_self _).trans
     exact h.trans (by dsimp [C]; linarith [le_abs_self (bound i)])
   · have loc : ∀ᶠ s : T in 𝓝 t, s.2 ∉ tsupport χ :=
-      continuous_snd.continuousAt ((isClosed_tsupport χ).isOpen_compl.mem_nhds hit)
+      continuous_snd.continuousAt ((isClosed_tsupport χ).isOpen_compl.mem_nhds (show t.2 ∈ (tsupport χ)ᶜ from hit))
     have van : f =ᶠ[𝓝 t] (fun _ ↦ 0) :=
       loc.mono fun s hs ↦ by dsimp only [f]; rw [finiteKernel_off ξ χ grade a b u v hs,mul_zero]
     have zero := (van.iteratedFDeriv ℝ j).self_of_nhds
@@ -416,7 +427,19 @@ theorem chirpedPiece_smooth (imag : Bool) (q h : T → Form) (a b : T → V)
     ContDiff ℝ ∞ (fun p : T ↦ chirpedPiece imag (q p) (h p) (a p) (b p) p.2) := by
   have qc := (hq.clm_apply contDiff_snd).clm_apply contDiff_snd
   have hc := (hh.clm_apply contDiff_snd).clm_apply contDiff_snd
-  cases imag <;> simp only [chirpedPiece,Bool.false_eq_true,if_false,if_true] <;> fun_prop
+  have hsq : ContDiff ℝ ∞ (fun p : T ↦ ‖p.2‖ ^ 2) := by
+    simpa only [real_inner_self_eq_norm_sq] using contDiff_snd.inner ℝ contDiff_snd
+  have hexp : ContDiff ℝ ∞ (fun p : T ↦ Real.exp ((‖p.2‖ ^ 2 - q p p.2 p.2) / 2)) :=
+    ((hsq.sub qc).div_const 2).exp
+  have hcos : ContDiff ℝ ∞ (fun p : T ↦ Real.cos (h p p.2 p.2 / 2)) := (hc.div_const 2).cos
+  have hsin : ContDiff ℝ ∞ (fun p : T ↦ Real.sin (h p p.2 p.2 / 2)) := (hc.div_const 2).sin
+  cases imag
+  · change ContDiff ℝ ∞ (fun p : T => Real.exp ((‖p.2‖ ^ 2 - q p p.2 p.2) / 2) •
+      (Real.cos (h p p.2 p.2 / 2) • a p - Real.sin (h p p.2 p.2 / 2) • b p))
+    exact hexp.smul ((hcos.smul ha).sub (hsin.smul hb))
+  · change ContDiff ℝ ∞ (fun p : T => Real.exp ((‖p.2‖ ^ 2 - q p p.2 p.2) / 2) •
+      (Real.sin (h p p.2 p.2 / 2) • a p + Real.cos (h p p.2 p.2 / 2) • b p))
+    exact hexp.smul ((hsin.smul ha).add (hcos.smul hb))
 
 private theorem chirped_damping (q : Form) (y : X) :
     envelope y * Real.exp ((‖y‖^2-q y y)/2) = Real.exp (-(q y y)/2) := by
@@ -453,8 +476,9 @@ theorem chirped_zero_width (ξ : X →L[ℝ] ℝ) (q h : Form) (a b : X → V) (
       Real.sin_sq_add_cos_sq t
   have damping : Real.exp (-‖y‖^2)*e^2 = Real.exp (-(q y y)) := by
     dsimp only [e]
-    rw [pow_two,← Real.exp_add,← Real.exp_add]
+    rw [← Real.exp_nat_mul, ← Real.exp_add]
     congr 1
+    push_cast
     ring
   rw [zero_width,gram,← damping]
   ring
@@ -552,15 +576,17 @@ theorem finite_kernel_integralTaylor {J : Type*} [Fintype J] (ξ : P → X →L[
   refine ⟨base,coeff,?_⟩
   let approx := fun y : X ↦ materialTaylorPolynomial q (fun s ↦ f ((s,p),y)) d
   have terms (j : ℕ) (hj : j ∈ Finset.range (q+1)) :
-      Integrable (fun y : X ↦ (d^j * (j.factorial : ℝ)⁻¹) • iteratedDeriv j (fun s ↦ f ((s,p),y)) 0) :=
-    (coeff j (by have := Finset.mem_range.mp hj; omega)).smul _
+      Integrable (fun y : X ↦ (d^j * (j.factorial : ℝ)⁻¹) • iteratedDeriv j (fun s ↦ f ((s,p),y)) 0) := by
+    simpa only [smul_eq_mul] using
+      (coeff j (by have := Finset.mem_range.mp hj; omega)).const_mul (d ^ j * (j.factorial : ℝ)⁻¹)
   have integralApprox : (∫ y : X, approx y) = _ :=
     calc
       _ = ∑ j ∈ Finset.range (q+1), ∫ y : X, (d^j * (j.factorial : ℝ)⁻¹) •
           iteratedDeriv j (fun s ↦ f ((s,p),y)) 0 := integral_finsetSum _ terms
       _ = ∑ j ∈ Finset.range (q+1), (d^j * (j.factorial : ℝ)⁻¹) •
           (∫ y : X, iteratedDeriv j (fun s ↦ f ((s,p),y)) 0) := by simp only [integral_smul]
-  rw [← integralApprox,← integral_sub base (integrable_finsetSum _ terms)]
+  have happroxInt : Integrable approx := integrable_finsetSum _ terms
+  rw [← integralApprox, ← integral_sub base happroxInt]
   let scale := d^(q+1)/(q.factorial : ℝ)
   have point (y : X) : ‖f ((d,p),y)-approx y‖ ≤ scale*(C*quadraticGaussian y) := by
     have reg : ContDiff ℝ ∞ (fun s ↦ f ((s,p),y)) := smooth.comp (by fun_prop)
@@ -588,8 +614,9 @@ variable {n k : ℕ} {M : Type*} {S : Type} [TopologicalSpace M] [ChartedSpace (
   {Ω : Type*} [MeasurableSpace Ω]
 local notation "X" => E n
 local notation "V" => E (criticalDim n)
-variable {F : M → V} {e : OpenPartialHomeomorph M X} {σ : ℝ} {D : NormalMeanChart S k F e σ}
-variable {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω}
+variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
+  {D : NormalMeanChart (n := n) S k F e σ}
+variable {A : (z : D.domain) → PhysicalMeanCover (n := n) D z.1 z.2 Ω}
 
 /-- The two placement germs are statements about the actual global
 positions. They permit compactly supported chart gluing outside the
@@ -606,7 +633,9 @@ theorem MaterialPrimarySource.gaussian_position_reading (L : MaterialPrimarySour
       L.scalar d z y θ * GaussianPrimary.kernel ξ a b d y u v := by
   rw [L.physicalRepresentative_native hd z y θ chart (by rwa [observed]) u v]
   unfold MaterialPrimarySource.nativeKernelSlot
-  rw [observed,real.fderiv_eq (𝕜 := ℝ),imag.fderiv_eq (𝕜 := ℝ)]
+  rw [observed]
+  dsimp only
+  rw [real.fderiv_eq (𝕜 := ℝ), imag.fderiv_eq (𝕜 := ℝ)]
   exact congrArg (fun h : ℝ ↦ L.scalar d z y θ * h) (actual_hermitian ξ a b hd.ne' z y u v ha hb)
 
 /-- Spatial Taylor expansion of an actual chart-placed, finite, windowed
@@ -681,7 +710,7 @@ theorem NormalMeanChart.gaussian_leading_integral (D : NormalMeanChart S k F e �
     dsimp [c]
     ring
   simp only [eq,integral_const_mul]
-  rw [GaussianFourier.integral_rexp_neg_mul_sq_norm (V := X) (b := 1) zero_lt_one,D.primaryIntegrand_slot,mass]
+  rw [GaussianFourier.integral_rexp_neg_mul_sq_norm zero_lt_one, D.primaryIntegrand_slot, mass]
   simp only [finrank_euclideanSpace,Fintype.card_fin,div_one]
   dsimp [c]
   ring
@@ -719,8 +748,16 @@ theorem NormalMeanChart.gaussian_actual_integral (D : NormalMeanChart S k F e σ
       rw [Real.norm_eq_abs]
       simp only [abs_mul,abs_of_nonneg (by positivity : (0:ℝ) ≤ 1/2),
         abs_of_nonneg (sq_nonneg ‖B‖),abs_of_pos (Real.exp_pos _)]
-      nlinarith [mul_nonneg (mul_nonneg (mul_nonneg (sq_nonneg ‖B‖) (norm_nonneg u))
-        (norm_nonneg v)) (Real.exp_pos (-‖y‖^2)).le]
+      have h1 : ‖y‖ * ‖u‖ * (‖y‖ * ‖v‖) = ‖y‖ ^ 2 * (‖u‖ * ‖v‖) := by ring
+      have h2 : ‖y‖ ^ 2 ≤ 1 + ‖y‖ ^ 2 := by linarith
+      calc
+        1 / 2 * ‖B‖ ^ 2 * Real.exp (-‖y‖ ^ 2) * |inner ℝ y u| * |inner ℝ y v|
+            = 1 / 2 * ‖B‖ ^ 2 * Real.exp (-‖y‖ ^ 2) * (|inner ℝ y u| * |inner ℝ y v|) := by ring
+        _ ≤ 1 / 2 * ‖B‖ ^ 2 * Real.exp (-‖y‖ ^ 2) * (‖y‖ * ‖u‖ * (‖y‖ * ‖v‖)) := he
+        _ = 1 / 2 * ‖B‖ ^ 2 * ‖u‖ * ‖v‖ * (‖y‖ ^ 2 * Real.exp (-‖y‖ ^ 2)) := by rw [h1]; ring
+        _ ≤ 1 / 2 * ‖B‖ ^ 2 * ‖u‖ * ‖v‖ * ((1 + ‖y‖ ^ 2) * Real.exp (-‖y‖ ^ 2)) := by
+            apply mul_le_mul_of_nonneg_left _ (by positivity)
+            exact mul_le_mul_of_nonneg_right h2 (Real.exp_pos _).le
   have lead : Integrable leading := by
     apply ((quadraticGaussian_integrable n).const_mul
       ((1/2 : ℝ)*‖B‖^2*(1+‖m.direction‖^2)*‖u‖*‖v‖)).mono'
@@ -734,7 +771,7 @@ theorem NormalMeanChart.gaussian_actual_integral (D : NormalMeanChart S k F e σ
     funext y
     change (1/2 : ℝ)*(_+_) = _
     rw [actual_hermitian m.direction (fun _ ↦ B) (fun _ ↦ 0) hd z y u v
-      differentiableAt_const differentiableAt_const]
+      (differentiableAt_const B) (differentiableAt_const (0 : V))]
     dsimp only [leading,correction]
     rw [constant_kernel,constant_kernel]
     ring
