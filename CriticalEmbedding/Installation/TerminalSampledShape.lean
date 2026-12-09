@@ -53,6 +53,120 @@ attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 variable {n q : ℕ}
 
+/-- The held ordinary multiplier has a lower bound fixed before the terminal slope. -/
+theorem native_held_gain_lower {p : ℕ} (f : OldFrame n p q) (C : ℝ) (hC : 1 ≤ C)
+    (y : Eu n) (i : Fin q)
+    (cut : f.kind i = .ordinary → 0 ≤ f.cutoff i y ∧ f.cutoff i y ≤ 1) :
+    C⁻¹ ≤ f.gain C i y := by
+  have pos : 0 < C := zero_lt_one.trans_le hC
+  cases kind : f.kind i with
+  | ordinary =>
+    rw [OldFrame.gain,kind,inv_eq_one_div]
+    apply (div_le_iff₀ pos).mpr
+    have nonneg := mul_nonneg (sub_nonneg.mpr hC) (sub_nonneg.mpr (cut kind).2)
+    have cancel : (f.cutoff i y / C) * C = f.cutoff i y := div_mul_cancel₀ _ pos.ne'
+    nlinarith only [nonneg,cancel]
+  | pulse =>
+    rw [OldFrame.gain,kind,inv_eq_one_div]
+    exact (div_le_one pos).mpr hC
+  | spare =>
+    rw [OldFrame.gain,kind,inv_eq_one_div]
+    exact (div_le_one pos).mpr hC
+
+/-- The reciprocal uses the same finite ordinary gains as the performed reader. -/
+def nativeHeldReciprocal {p : ℕ} (f : OldFrame n p q) (C : ℝ) (y : Eu n) : Eu q →L[ℝ] Eu q :=
+  let e := EuclideanSpace.basisFun (Fin q) ℝ
+  ∑ i, (innerSL ℝ (e i)).smulRight ((f.gain C i y)⁻¹ • e i)
+
+private theorem native_held_reciprocal_basis {p : ℕ} (f : OldFrame n p q) (C : ℝ)
+    (y : Eu n) (i : Fin q) :
+    nativeHeldReciprocal f C y (EuclideanSpace.basisFun (Fin q) ℝ i) =
+      (f.gain C i y)⁻¹ • EuclideanSpace.basisFun (Fin q) ℝ i := by
+  classical
+  let e := EuclideanSpace.basisFun (Fin q) ℝ
+  unfold nativeHeldReciprocal
+  rw [ContinuousLinearMap.sum_apply,Finset.sum_eq_single i]
+  · change inner ℝ (e i) (e i) • ((f.gain C i y)⁻¹ • e i) = _
+    rw [real_inner_self_eq_norm_sq,e.norm_eq_one,one_pow,one_smul]
+  · intro j _ hji
+    change inner ℝ (e j) (e i) • ((f.gain C j y)⁻¹ • e j) = (0 : Eu q)
+    rw [e.orthonormal.inner_eq_zero hji,zero_smul]
+  · simp
+
+theorem native_held_strength_reciprocal {p : ℕ} (f : OldFrame n p q) (C : ℝ) (hC : 1 ≤ C)
+    (y : Eu n) (cut : ∀ i, f.kind i = .ordinary → 0 ≤ f.cutoff i y ∧ f.cutoff i y ≤ 1)
+    (v : Eu q) : nativeHeldReciprocal f C y (terminalHeldStrength f C y v) = v := by
+  classical
+  let e := EuclideanSpace.basisFun (Fin q) ℝ
+  have expand : (∑ i : Fin q, v i • e i) = v := by
+    simpa only [e,EuclideanSpace.basisFun_repr] using e.sum_repr v
+  rw [← expand]
+  simp only [map_sum,map_smul]
+  apply Finset.sum_congr rfl
+  intro i _
+  apply congrArg (fun w : Eu q => v i • w)
+  have gainPos : 0 < f.gain C i y :=
+    (inv_pos.mpr (zero_lt_one.trans_le hC)).trans_le (native_held_gain_lower f C hC y i (cut i))
+  rw [terminalHeldStrength_basis,map_smul,native_held_reciprocal_basis,smul_smul,
+    mul_inv_cancel₀ gainPos.ne',one_smul]
+
+/-- The complete old normal reader can be undone on its actual frame image. -/
+theorem native_old_reader_reconstruct {p : ℕ} (f : OldFrame n p q) (C : ℝ) (hC : 1 ≤ C)
+    (y : Eu n) (cut : ∀ i, f.kind i = .ordinary → 0 ≤ f.cutoff i y ∧ f.cutoff i y ≤ 1)
+    (v : Eu p) (inside : v ∈ LinearMap.range (f.frame y).toLinearMap) :
+    f.frame y (nativeHeldReciprocal f C y (f.reader C y v)) = v := by
+  classical
+  obtain ⟨u,rfl⟩ := inside
+  have same : f.reader C y (f.frame y u) = terminalHeldStrength f C y u := by
+    simp only [OldFrame.reader,terminalHeldStrength,ContinuousLinearMap.sum_apply]
+    apply Finset.sum_congr rfl
+    intro i _
+    change inner ℝ (f.frame y (EuclideanSpace.basisFun (Fin q) ℝ i)) (f.frame y u) • _ =
+      inner ℝ (EuclideanSpace.basisFun (Fin q) ℝ i) u • _
+    rw [(f.frame y).inner_map_map]
+  rw [same,native_held_strength_reciprocal f C hC y cut]
+
+/-- A bound for the true reciprocal reader depending only on the held C and
+the original number of normal coordinates. -/
+theorem native_held_reciprocal_norm {p : ℕ} (f : OldFrame n p q) (C : ℝ) (hC : 1 ≤ C)
+    (y : Eu n) (cut : ∀ i, f.kind i = .ordinary → 0 ≤ f.cutoff i y ∧ f.cutoff i y ≤ 1) :
+    ‖nativeHeldReciprocal f C y‖ ≤ (q : ℝ) * C := by
+  classical
+  have pc : 0 < C := zero_lt_one.trans_le hC
+  let e := EuclideanSpace.basisFun (Fin q) ℝ
+  have gainPos (i : Fin q) : 0 < f.gain C i y :=
+    (inv_pos.mpr pc).trans_le (native_held_gain_lower f C hC y i (cut i))
+  have reciprocal (i : Fin q) : (f.gain C i y)⁻¹ ≤ C := by
+    have lower : 1 / C ≤ f.gain C i y := by
+      simpa only [one_div] using native_held_gain_lower f C hC y i (cut i)
+    rw [inv_eq_one_div]
+    exact (div_le_iff₀ (gainPos i)).mpr (((div_le_iff₀ pc).mp lower).trans_eq (mul_comm _ _))
+  apply ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg (Nat.cast_nonneg q) pc.le)
+  intro v
+  change ‖(∑ i : Fin q, (innerSL ℝ (e i)).smulRight ((f.gain C i y)⁻¹ • e i)) v‖ ≤ _
+  rw [ContinuousLinearMap.sum_apply]
+  calc
+    _ ≤ ∑ i : Fin q, ‖(innerSL ℝ (e i)).smulRight ((f.gain C i y)⁻¹ • e i) v‖ := norm_sum_le _ _
+    _ ≤ ∑ _i : Fin q, ‖v‖ * C := by
+      apply Finset.sum_le_sum
+      intro i _
+      change ‖inner ℝ (e i) v • ((f.gain C i y)⁻¹ • e i)‖ ≤ _
+      rw [norm_smul,norm_smul,Real.norm_eq_abs,Real.norm_eq_abs,e.norm_eq_one,mul_one,
+        abs_of_pos (inv_pos.mpr (gainPos i))]
+      have pair : |inner ℝ (e i) v| ≤ ‖v‖ := by
+        simpa only [e.norm_eq_one,one_mul] using abs_real_inner_le_norm (e i) v
+      exact mul_le_mul pair (reciprocal i) (inv_nonneg.mpr (gainPos i).le) (norm_nonneg v)
+    _ = ((q : ℝ) * C) * ‖v‖ := by
+      simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
+      ring
+
+#print axioms native_held_gain_lower
+#print axioms native_held_strength_reciprocal
+#print axioms native_old_reader_reconstruct
+#print axioms native_held_reciprocal_norm
+
+
+
 /-- Buy the shape readings before the scales, allowing each room its own fiber. -/
 private theorem funded_dependent_room_shape_readings
     {Room Reg Res Mode Site Ord Ax Donor Copy : Type*}
@@ -1768,6 +1882,175 @@ private theorem native_same_center_performed_physical_row
     exact SetLike.coe_mem _
 
 #print axioms native_same_center_performed_physical_row
+
+/-- The polar carries the entire old orthonormal frame onto the new normal.
+The actual terminal reader on that normal returns all its gained coordinates. -/
+theorem native_terminal_full_normal_coordinates
+    {Reg Id Donor Copy : Type*} [Fintype Id] [Fintype Donor] [Fintype Copy]
+    {d k J : ℕ} {K Ω : Set (Eu n)} {p : ShapePrices}
+    {initial : MainPacket.Event Id d → ℝ}
+    {w : Window Reg Id Donor Copy n d k} {f : OldFrame n k q}
+    (h : ShapeInputs J K Ω initial p w f) (cap : w.μ*(p.firsts:ℝ) ≤ p.elliptic/6)
+    (y : Eu n) (hy : y ∈ w.domain) :
+    ∀ z ∈ firstJetNormal (fderiv ℝ (w.old+w.Z) y), ∃ u : Eu q,
+      terminalCarrierFrame w f y u = z ∧ ‖u‖ = ‖z‖ ∧
+      ∀ i, (terminalCarrierReader w f y z) i = f.gain w.C i y * u i := by
+  let D := fderiv ℝ (w.μ⁻¹ • w.Z) y
+  let A := fderiv ℝ w.old y
+  let K₀ := firstJetNormal A
+  let K₁ := firstJetNormal (fderiv ℝ (w.old+w.Z) y)
+  have size : ‖D‖ ≤ p.firsts := by
+    simpa only [D,pow_zero,one_mul,norm_iteratedFDeriv_zero] using
+      h.firstDisplacement.2 0 (Nat.zero_le _) y hy
+  have small := (mul_le_mul_of_nonneg_left size h.valid.μ_pos.le).trans cap
+  have update : w.old+w.μ • (w.μ⁻¹ • w.Z) = w.old+w.Z := by
+    rw [smul_smul,mul_inv_cancel₀ h.valid.μ_pos.ne',one_smul]
+  have df := (h.nativeOldSmooth.contDiffAt (h.valid.openDomain.mem_nhds hy)).differentiableAt (by simp)
+  have du := (h.displacementSmooth.contDiffAt (h.valid.openDomain.mem_nhds hy)).differentiableAt (by simp)
+  have derivative : fderiv ℝ (w.old+w.Z) y = A + w.μ • D := by
+    rw [← update]
+    exact (df.hasFDerivAt.add (du.hasFDerivAt.const_smul w.μ)).fderiv
+  have gap : ‖K₁.starProjection - K₀.starProjection‖ < 1 := by
+    change ‖(firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection - K₀.starProjection‖ < 1
+    have project := congrArg (fun L : Eu n →L[ℝ] Eu k => (firstJetNormal L).starProjection) derivative
+    rw [project]
+    have pos := p.elliptic_pos
+    have estimate := normal_projection_gap A D p.elliptic w.μ pos h.valid.μ_pos.le (h.lower y hy)
+      (show w.μ * ‖D‖ ≤ p.elliptic/2 by linarith)
+    have bound := mul_le_mul_of_nonneg_right small (show 0 ≤ 3/p.elliptic by positivity)
+    have half : (p.elliptic/6)*(3/p.elliptic) = 1/2 := by field_simp [pos.ne'] <;> ring
+    exact (estimate.trans bound).trans_lt (by rw [half]; norm_num)
+  let polar := actualNormalPolarEquiv K₁ K₀ gap
+  have mem (v : Eu q) : f.frame y v ∈ K₀ := by
+    change f.frame y v ∈ firstJetNormal (fderiv ℝ w.old y)
+    rw [← h.frameImage y hy]
+    exact ⟨v,rfl⟩
+  let old (v : Eu q) : K₀ := ⟨f.frame y v,mem v⟩
+  have moved (v : Eu q) : terminalCarrierFrame w f y v = (polar (old v) : Eu k) := by
+    change actualPolarOperator K₁.starProjection K₀.starProjection (old v : Eu k) = _
+    rw [← actualNormalPolarEquiv_operator K₁ K₀ gap]
+    simp [polar,ContinuousLinearMap.comp_apply]
+  intro z hz
+  let t : K₀ := polar.symm ⟨z,hz⟩
+  have ht : (t : Eu k) ∈ LinearMap.range (f.frame y).toLinearMap := by
+    rw [h.frameImage y hy]
+    exact t.property
+  obtain ⟨u,hu⟩ := ht
+  have oldEq : old u = t := Subtype.ext hu
+  have hu' : terminalCarrierFrame w f y u = z := by
+    rw [moved,oldEq]
+    exact congrArg Subtype.val (polar.apply_symm_apply ⟨z,hz⟩)
+  have pair (v : Eu q) : inner ℝ (terminalCarrierFrame w f y v) z = inner ℝ v u := by
+    rw [← hu',moved,moved]
+    change inner ℝ (polar (old v)) (polar (old u)) = _
+    rw [polar.inner_map_map]
+    exact (f.frame y).inner_map_map v u
+  refine ⟨u,hu',?_,?_⟩
+  · rw [← hu',moved]
+    change ‖u‖ = ‖polar (old u)‖
+    rw [polar.norm_map]
+    exact ((f.frame y).norm_map u).symm
+  · intro i
+    let e := EuclideanSpace.basisFun (Fin q) ℝ i
+    rw [← EuclideanSpace.basisFun_inner (terminalCarrierReader w f y z) i]
+    change inner ℝ e (terminalCarrierReader w f y z) = _
+    rw [← ContinuousLinearMap.adjoint_inner_left]
+    have col : (terminalCarrierReader w f y).adjoint e = terminalCarrierFrame w f y (f.gain w.C i y • e) := by
+      have v : (terminalCarrierReader w f y).adjoint e = terminalCarrierFrame w f y
+          (terminalHeldStrength f w.C y e) := by
+        simpa only [e,EuclideanSpace.basisFun_apply,terminalCarrierColumn] using
+          terminalCarrier_reader_column w f h.valid.μ_pos i y
+      exact v.trans (congrArg (terminalCarrierFrame w f y) (terminalHeldStrength_basis f w.C y i))
+    rw [col,pair,real_inner_smul_left,EuclideanSpace.basisFun_inner]
+
+/-- The paid modeled tensor and its residual measure every coordinate of
+this actual normalized ambient second fundamental form in the terminal frame. -/
+theorem native_terminal_full_normal_shape_reading
+    {Reg Id Donor Copy : Type*} [Fintype Id] [Fintype Donor] [Fintype Copy]
+    {d k J : ℕ} {K Ω : Set (Eu n)} {p : ShapePrices}
+    {initial : MainPacket.Event Id d → ℝ}
+    {w : Window Reg Id Donor Copy n d k} {f : OldFrame n k q}
+    (h : ShapeInputs J K Ω initial p w f) (cap : w.μ*(p.firsts:ℝ) ≤ p.elliptic/6)
+    (y : Eu n) (hy : y ∈ w.domain) (a b : Eu n) :
+    ∃ u : Eu q, terminalCarrierFrame w f y u = w.μ⁻¹ • nativeSecondFormArray (w.old+w.Z) y a b ∧
+      ‖u‖ = ‖w.μ⁻¹ • nativeSecondFormArray (w.old+w.Z) y a b‖ ∧
+      ∀ i, ((shapeResidual w f y + terminalShapeModel w f y) a b) i = f.gain w.C i y * u i := by
+  let z := fderiv ℝ (fderiv ℝ (w.old+w.Z)) y a b
+  let N := firstJetNormal (fderiv ℝ (w.old+w.Z) y)
+  have normal : w.μ⁻¹ • nativeSecondFormArray (w.old+w.Z) y a b ∈ N :=
+    N.smul_mem _ (N.orthogonalProjectionOnto z).property
+  obtain ⟨u,move,norm,coords⟩ := native_terminal_full_normal_coordinates h cap y hy _ normal
+  refine ⟨u,move,norm,?_⟩
+  have absorb : terminalCarrierReader w f y (N.starProjection z) = terminalCarrierReader w f y z :=
+    congrArg (fun B : Eu k →L[ℝ] Eu q => B z) (terminalCarrierReader_comp_normalProjection w f h.valid.μ_pos y)
+  have eq : (shapeResidual w f y + terminalShapeModel w f y) a b =
+      terminalCarrierReader w f y (w.μ⁻¹ • nativeSecondFormArray (w.old+w.Z) y a b) := by
+    change (w.μ⁻¹ • terminalCarrierReader w f y z - terminalShapeModel w f y a b) +
+      terminalShapeModel w f y a b = terminalCarrierReader w f y (w.μ⁻¹ • N.starProjection z)
+    rw [sub_add_cancel,map_smul,absorb]
+  intro i
+  rw [eq]
+  exact coords i
+
+#print axioms native_terminal_full_normal_shape_reading
+
+/-- Recover the ambient second fundamental form of the map actually performed by
+this history from the full model plus residual, on its original centered room. -/
+theorem native_performed_full_normal_shape_recovery
+    (A : BufferedScalarAtlas ι n M) (c : ι → Eu n) (s : {r : ℝ // 0 < r})
+    (F : ℕ → M → Eu (criticalDim n)) (i : ι)
+    {z : Eu n} {debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M}
+    {sl : ℕ → ℝ} {T : TerminalFourierData Reg Res Mode (Eu n) W}
+    {data : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n)}
+    {mat : FourPartEntryMaterial T data} {hist : HistoryPrices} {sh : ShapePrices}
+    {C amp fee err prev : ℝ}
+    (app : AppliedLastWaveform (Donor:=Donor) (Copy:=Copy) T data mat hist sh J q steps
+      C amp fee err prev F debit sl (A.chart i) (c i) z s)
+    (hc : app.window.center = c i) (cap : app.window.μ*(sh.firsts:ℝ) ≤ sh.elliptic/6) :
+    let w := app.window
+    let fr := app.frame
+    let ref := nativeReferenceMap A c s (F (steps+1)) i
+    ∀ y ∈ w.domain, ∀ a b : Eu n,
+      w.μ⁻¹ • nativeSecondFormArray ref y a b = terminalCarrierFrame w fr y
+        (nativeHeldReciprocal fr w.C y ((shapeResidual w fr y + terminalShapeModel w fr y) a b)) := by
+  classical
+  intro w fr ref y hy a b
+  let fc := nativePosition (F (steps+1) ∘ ((A.chart i).symm : Eu n → M)) (c i) s
+  have centered := native_centered_position_eq A c s (F (steps+1)) i
+  have df : fderiv ℝ fc = fderiv ℝ ref := by funext t; rw [centered,fderiv_sub_const]
+  have off : lastWaveOffset app.window.center (c i) s = 0 := by
+    simp only [lastWaveOffset,hc,sub_self,smul_zero]
+  obtain ⟨_,_,arrays⟩ := lastWave_native_arrays app
+  have jets := arrays y (show lastWaveOffset app.window.center (c i) s + y ∈ app.window.domain by
+    simpa only [off,zero_add] using hy)
+  let g := w.old+w.Z
+  change fderiv ℝ fc y = fderiv ℝ g (lastWaveOffset app.window.center (c i) s+y) ∧
+    fderiv ℝ (fderiv ℝ fc) y = fderiv ℝ (fderiv ℝ g) (lastWaveOffset app.window.center (c i) s+y) at jets
+  simp only [off,zero_add,df] at jets
+  have same : nativeSecondFormArray ref y a b = nativeSecondFormArray g y a b := by
+    simp only [nativeSecondFormArray,jets.1,jets.2]
+  let B := (shapeResidual w fr y + terminalShapeModel w fr y) a b
+  obtain ⟨u,rep,_,coord⟩ := native_terminal_full_normal_shape_reading app.shape cap y hy a b
+  let e := EuclideanSpace.basisFun (Fin q) ℝ
+  have expand (v : Eu q) : (∑ i, v i • e i) = v := e.sum_repr v
+  have gained : B = terminalHeldStrength fr w.C y u := by
+    calc
+      B = ∑ l, B l • e l := (expand B).symm
+      _ = ∑ l, u l • terminalHeldStrength fr w.C y (e l) := by
+        apply Finset.sum_congr rfl
+        intro l _
+        change ((shapeResidual w fr y + terminalShapeModel w fr y) a b) l • e l = _
+        rw [coord l]
+        simp only [e,terminalHeldStrength_basis,smul_smul,mul_comm]
+      _ = terminalHeldStrength fr w.C y (∑ l, u l • e l) := by rw [map_sum]; simp only [map_smul]
+      _ = terminalHeldStrength fr w.C y u := congrArg _ (expand u)
+  change w.μ⁻¹ • nativeSecondFormArray ref y a b = terminalCarrierFrame w fr y (nativeHeldReciprocal fr w.C y B)
+  rw [same,gained,native_held_strength_reciprocal fr w.C app.shape.valid.C_ge y
+    (fun l => app.shape.cutoff_range l y hy)]
+  exact rep.symm
+
+#print axioms native_performed_full_normal_shape_recovery
+
 
 private theorem native_performed_reference_mean_chart_at_regular_fields
     (A : BufferedScalarAtlas ι n M) (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
