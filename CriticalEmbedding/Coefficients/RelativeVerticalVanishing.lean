@@ -18,7 +18,7 @@ variable (fills : FillsBelow G room c)
 
 include fills in
 theorem total_fills_below (k : ℕ) (below : k<c) (q : SignedFiniteSupports.Cycle T k) :
-    ∃ w : T.X (k+1),T.d (k+1) k w=q.val := by
+    ∃ w : (T).X (k+1),(T).d (k+1) k w=q.val := by
   let z : diagonal G room k := q.val
   have dz : CarrierGrid.differential B z.val=0 := funext fun r => funext fun j =>
     ((Augmented.source_closed_iff G room k z).mp q.property) r j
@@ -38,7 +38,7 @@ theorem total_fills_below (k : ℕ) (below : k<c) (q : SignedFiniteSupports.Cycl
   exact (sub_eq_zero.mp eq).symm
 
 include fills in
-theorem total_homology_below (k : ℕ) (below : k<c) : IsZero (T.homology k) := by
+theorem total_homology_below (k : ℕ) (below : k<c) : IsZero ((T).homology k) := by
   apply IsZero.iff_id_eq_zero.mpr
   apply ModuleCat.hom_ext
   apply LinearMap.ext
