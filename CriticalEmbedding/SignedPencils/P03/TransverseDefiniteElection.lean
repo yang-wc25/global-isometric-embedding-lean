@@ -16,6 +16,7 @@ noncomputable section
 namespace CriticalEmbedding.SignedPencils.P03
 
 open Set Module
+open scoped ContDiff
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
 

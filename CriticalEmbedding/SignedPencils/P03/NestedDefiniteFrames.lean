@@ -16,6 +16,7 @@ noncomputable section
 namespace CriticalEmbedding.SignedPencils.P03
 
 open Module Set Filter Topology MeasureTheory
+open scoped ContDiff
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
 
@@ -42,7 +43,7 @@ theorem euclidean_surjection_quasiMeasurePreserving {p q : ℕ}
       have h₁ : R x = R y := congrArg Prod.fst h
       have h₂ : x - s (R x) = y - s (R y) := congrArg Subtype.val (congrArg Prod.snd h)
       rw [h₁] at h₂
-      exact sub_right_cancel h₂
+      simpa only [sub_add_cancel] using congrArg (fun v : P => v + s (R y)) h₂
     · rintro ⟨y,z⟩
       have hz : R (z : P) = 0 := z.property
       have hh : R (s y + (z:P)) = y := by rw [map_add,hright,hz,add_zero]
@@ -58,7 +59,8 @@ theorem euclidean_surjection_quasiMeasurePreserving {p q : ℕ}
   have he : QuasiMeasurePreserving e volume μ :=
     ⟨e.continuous.measurable,absolutelyContinuous_of_isAddLeftInvariant (Measure.map e volume) μ
       (NeZero.ne μ)⟩
-  have hp : QuasiMeasurePreserving (Prod.fst : Q × M → Q) μ volume := quasiMeasurePreserving_fst
+  have hp : QuasiMeasurePreserving (Prod.fst : Q × M → Q) μ volume :=
+    Measure.quasiMeasurePreserving_fst (μ := (volume : Measure Q)) (ν := (volume : Measure M))
   exact hp.comp he
 
 /-- Restricting a full frame to an embedded source is a surjective
@@ -87,7 +89,12 @@ theorem ae_nested_frame_restriction {t k : ℕ}
     rw [α.apply_symm_apply,he,β.symm_apply_apply]
   filter_upwards [(euclidean_surjection_quasiMeasurePreserving R hR).ae hp] with y hy
   change P (β (β.symm (restrict (α y)))) at hy
-  simpa only [β.apply_symm_apply] using hy
+  rw [β.apply_symm_apply] at hy
+  have hmap : restrict (α y) = (linearFrameCoordinates (Fin k → ℝ) X y).comp inc := by
+    apply ContinuousLinearMap.ext
+    intro z
+    rfl
+  exact hmap ▸ hy
 
 /-- A nonempty open family of full signed frames whose fixed smaller
 restriction avoids the exceptional cone. Only the test dimension t is
