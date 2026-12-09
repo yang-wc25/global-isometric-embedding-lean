@@ -102,7 +102,7 @@ private local instance (j : ℕ) (pj : 0<j) : Fintype (RetainedFlag (RetainedPla
   Fintype.ofFinite _
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code seed σ weight weak fields B spray q}
-variable {ι : Type*} [Finite ι]
+variable {«ι» : Type*} [Finite «ι»]
 
 variable (core : RetainedSite n («D».beforePulse+1) → Set M) (copies : ClosedCopyPrograms «D».name core d ds)
 local notation "pieces" => originalPaidCopyWeight core copies
@@ -122,9 +122,9 @@ private theorem abs_le_finiteFee {A : Type*} [Fintype A] (f : A → ℝ) (i : A)
 /-- One strictly positive derivative fee for all the actual copies on
 the selected numerical and material data. Its zero-order analogue is
 the separate pre-held initial charge. -/
-theorem elected_occurrence_jet_prices (J : ℕ) (e : ι → OpenPartialHomeomorph M Model)
+theorem elected_occurrence_jet_prices (J : ℕ) (e : «ι» → OpenPartialHomeomorph M Model)
     (he : ∀ l,e l∈IsManifold.maximalAtlas IM ∞ M)
-    (K U : ι → Set Model) (hc : ∀ l,IsCompact (K l)) (ho : ∀ l,IsOpen (U l))
+    (K U : «ι» → Set Model) (hc : ∀ l,IsCompact (K l)) (ho : ∀ l,IsOpen (U l))
     (sub : ∀ l,K l⊆U l) (chart : ∀ l,U l⊆(e l).target)
     (φ : M → ℝ) (hφ : ContMDiff IM 𝓘(ℝ,ℝ) ∞ φ)
     (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
@@ -134,7 +134,7 @@ theorem elected_occurrence_jet_prices (J : ℕ) (e : ι → OpenPartialHomeomorp
     ∀ {N m' : ℕ} (data : Recipe M m' 4),data.weight=weight → data.pulsePhase=φ →
     ∀ (cols : InitialColumns M N m' 4) (F : M → CriticalEmbedding.E N) (st : State M N)
       (valid : cols.Valid (n:=n) data F) (carry : Carries (n:=n) F st)
-      (o : Fin «D».beforePulse → ℝ) (up rt strength : ℝ) (L : Split) (l : ι),
+      (o : Fin «D».beforePulse → ℝ) (up rt strength : ℝ) (L : Split) (l : «ι»),
     let p := incomingPulseMark data cols F st valid carry rp
     let pull := ((e l).symm : Model → M)
     let T := terminalFourierChartData (Table (fun x => physicalPulseCoordinate (materialPulseInterval 4).2.1 (p x))) pull
@@ -146,21 +146,21 @@ theorem elected_occurrence_jet_prices (J : ℕ) (e : ι → OpenPartialHomeomorp
     ∀ i : plan.Entry,JetBudget J rp (U l) (K l)
       (plan.slowCharge (packet₀.amplitude (receivingScale H axes size)) i) fund := by
   classical
-  letI := Fintype.ofFinite ι
+  letI := Fintype.ofFinite «ι»
   obtain ⟨A,posA,limit,hlim,hlim₁,events⟩ := elected_event_jet_prices (seed:=seed) (B:=B) (spray:=spray) (q:=q)
     (weight:=weight) (weak:=weak) (fields:=fields) J e he K U hc ho sub chart φ hφ hsf hds hd marked
   let share := fun (j : Ev × Fin 2) (x : M) => (Share) j.1 j.2 x
-  let read (l : ι) (j : Ev × Fin 2) := share j ∘ ((e l).symm : Model → M)
+  let read (l : «ι») (j : Ev × Fin 2) := share j ∘ ((e l).symm : Model → M)
   have smooth (j : Ev × Fin 2) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (share j) := by
     let program := ClosedCopyPrograms.partitions (I:=IM) «D».name core d ds copies
     exact native_funded_partition_smooth (N:=criticalDim n) «D» reference _ program.choose j.1 j.2
-  have reg (l : ι) (j : Ev × Fin 2) : ContDiffOn ℝ ∞ (read l j) (U l) :=
+  have reg (l : «ι») (j : Ev × Fin 2) : ContDiffOn ℝ ∞ (read l j) (U l) :=
     ((smooth j).comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas (he l))).contDiffOn.mono (chart l)
   choose price nn paid using fun l => fixed_packet_field_prices (read l) (K l) (U l) (hc l) (ho l) (sub l) (reg l) J
-  let part (l : ι) := finiteFee (price l)
+  let part (l : «ι») := finiteFee (price l)
   let coeff (j : Occ) := ((Scheme) j.1 j.2.1).weight j.2.2
   let V := finiteFee coeff
-  let fees (l : ι) := V*((2:ℝ)^J*part l*A l)
+  let fees (l : «ι») := V*((2:ℝ)^J*part l*A l)
   refine ⟨finiteFee fees,finiteFee_pos _,limit,hlim,hlim₁,?_⟩
   intro base rp narrow below N m' data hw ph cols F st valid carry o up rt strength L l
     p foot T H axes size packet₀ plan i
