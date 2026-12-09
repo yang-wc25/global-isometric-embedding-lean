@@ -943,7 +943,7 @@ theorem continuousOn_normalHomotopyOrientation (f : M → E (2*n)) (G : ℝ × M
       (fun q ↦ e.mem_target.mpr q.property.2)
     convert h using 1
     funext q
-    exact (e.symm_apply_eq_mk_continuousLinearEquivAt_symm (R := ℝ) _ q.property.2 v).symm
+    rfl
   have htime (s : ℝ) : Continuous (fun q : X ↦
       (⟨t q,s⟩ : TangentBundle 𝓘(ℝ,ℝ) ℝ)) :=
     (tangentBundleModelSpaceHomeomorph 𝓘(ℝ,ℝ)).symm.continuous.comp
@@ -1118,6 +1118,7 @@ theorem normalEulerNumberOn_eq_of_transverse_normal_sections [T2Space M] [Compac
   have hne (w : ↥Z) (ht : T w=0 ∨ T w=1) : mvfderiv IW T w ≠ 0 := by
     obtain ⟨v,hv⟩ := (hregT w ht).2 1
     intro h
+    change mvfderiv IW T w v = 1 at hv
     rw [h] at hv
     exact zero_ne_one hv
   let label (w : ↥Z) : Bool := if (j w).2 ∈ C then true else false
@@ -1128,7 +1129,8 @@ theorem normalEulerNumberOn_eq_of_transverse_normal_sections [T2Space M] [Compac
     by_cases h : (j w).2 ∈ C
     · apply continuousAt_const.congr_of_eventuallyEq (f := fun _ ↦ true)
       filter_upwards [hmat.continuousAt.preimage_mem_nhds (hC.isOpen.mem_nhds h)] with u hu
-      simp [label,hu]
+      have hcu : (j u).2 ∈ C := hu
+      simp [label,hcu]
     · apply continuousAt_const.congr_of_eventuallyEq (f := fun _ ↦ false)
       filter_upwards [hmat.continuousAt.preimage_mem_nhds (hC.isClosed.isOpen_compl.mem_nhds h)]
         with u hu
@@ -1156,13 +1158,14 @@ theorem normalEulerNumberOn_eq_of_transverse_normal_sections [T2Space M] [Compac
       have ht' : (j z.val).1 = t := z.property
       have hz' : G ((j z.val).1,(j z.val).2) = 0 := (hZ _).mp z.val.property
       rw [ht',hc] at hz'
-      exact Set.Finite.mem_toFinset.mpr ⟨hmem,hz'⟩
+      simpa only [Set.Finite.mem_toFinset,Set.mem_setOf_eq] using And.intro hmem hz'
     · intro a _ b _ hab
       apply Subtype.ext
       apply Subtype.ext
       exact Prod.ext ((show T a.val = t from a.property).trans (show T b.val = t from b.property).symm) hab
     · intro x hx
-      obtain ⟨hxC,hx0⟩ := Set.Finite.mem_toFinset.mp hx
+      obtain ⟨hxC,hx0⟩ : x ∈ C ∧ s x = 0 := by
+        simpa only [Set.Finite.mem_toFinset,Set.mem_setOf_eq] using hx
       let w : ↥Z := ⟨(t,x),(hZ _).mpr ((hc x).trans hx0)⟩
       let z : ↥(T ⁻¹' ({t} : Set ℝ)) := ⟨w,rfl⟩
       refine ⟨z,Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_⟩,rfl⟩
@@ -1184,7 +1187,10 @@ theorem normalEulerNumberOn_eq_of_transverse_normal_sections [T2Space M] [Compac
     have h : (5/6:ℝ) < (j w).1 := by change 5/6 < T w; rw [hw]; norm_num
     filter_upwards [continuous_fst.continuousAt.preimage_mem_nhds (Ioi_mem_nhds h)] with q hq
     exact hright q.1 hq.le q.2)
-  exact hl.symm.trans ((hbalance u₀ u₁ hu₀ hu₁ true).trans hr)
+  rw [← hl,← hr]
+  have hdec : instDecidableEqBool = (fun x y : Bool ↦ Classical.propDecidable (x = y)) :=
+    Subsingleton.elim _ _
+  simpa only [hdec] using hbalance u₀ u₁ hu₀ hu₁ true
 
 /-- In odd dimension every transverse section of the normal bundle of a compact
 immersion has signed count zero on each clopen part, including each component. -/
