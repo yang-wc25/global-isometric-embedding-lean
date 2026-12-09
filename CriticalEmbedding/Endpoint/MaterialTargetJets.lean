@@ -4823,8 +4823,7 @@ def _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_registere
     [∀ c : C, IsFiniteMeasure (law (nodeX c))] (moments : C → Θ → V₀)
     (rule : ∀ c, PositiveMomentRule (samplingProbability (law (nodeX c))) (moments c) N)
     (spatialMass : C → ℝ) (nonneg : ∀ c, 0 ≤ spatialMass c)
-    (family : Ξ → GlobalSamplingPrimary Θ n M) (carrierWave : C → Fin N → ℝ)
-    (leading : ι → E n → ChartForm (E n)) :
+    (family : Ξ → GlobalSamplingPrimary Θ n M) (carrierWave : C → Fin N → ℝ) :
     let L := site.withMaterialPhases phase wave
     let win : MixedPriceGeometry site.atlas := ⟨site.window, site.closed, site.inside⟩
     let params := pricedGridParameters (κ := ℕ ⊕ ℕ) (q := q) stress βbasis basis site.atlas win r m rates raw
@@ -4838,23 +4837,23 @@ def _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_registere
       (family p).chartMean (L.chart i) θ y ∂(law p) ∂ν
     let sampled := fun (i : ι) (y : E n) ↦ ∑ c, space c •
       (∑ h, (rule c).weight h • (family (nodeX c)).chartMean (L.chart i) ((rule c).node h) y)
+    let placedResidual := fun (i : ι) (y : E n) ↦ chartTensorField (L.chart i) L.demand.val y -
+      chartTensorField (L.chart i) (linearStrain (I := 𝓘(ℝ,E n)) L.slope L.G
+        (finiteNormalMean Finset.univ means).field) y
     site.exponent = blockExponent r + 2 * params.β → (raw.mean 0).loss = 0 →
     movement ≤ raw.meanMovement 0 →
-    (∀ i, EqOn (fun y ↦ chartTensorField (L.chart i) L.demand.val y -
-      chartTensorField (L.chart i) (linearStrain (I := 𝓘(ℝ,E n)) L.slope L.G
-        (finiteNormalMean Finset.univ means).field) y) (leading i) (L.chart i).target) →
     (∀ i z, z ∈ L.obs i → ∀ k ≤ grade, ∀ u t : E n,
       ∃ left right : ℝ, left + right ≤ error * (‖u‖ * ‖t‖) ∧
         Nonempty (QuarticComponentJet (fun y ↦ A i y u t - sampled i y u t) z k L.δ left) ∧
-        Nonempty (QuarticComponentJet (fun y ↦ leading i y u t - A i y u t) z k L.δ right)) →
+        Nonempty (QuarticComponentJet (fun y ↦ placedResidual i y u t - A i y u t) z k L.δ right)) →
     MaterialGridMeanData (q := q) stress βbasis basis site phase wave r m rates raw U U U
       (0 : Fin 2).castSucc := by
   classical
-  intro L win params grade movement error space U A sampled width loss0 reserve read costs
+  intro L win params grade movement error space U A sampled placedResidual width loss0 reserve costs
   have nonnegSpace (c : C) : 0 ≤ space c := mul_nonneg (nonneg c) ENNReal.toReal_nonneg
   exact MaterialGridMeanData.of_broad_registered_cell_error_jets (q := q) stress βbasis basis
     site phase wave r m rates raw means source rule space nonnegSpace (fun c ↦ family (nodeX c))
-    carrierWave leading A width loss0 reserve read costs
+    carrierWave placedResidual A width loss0 reserve (fun _ _ _ ↦ rfl) costs
 
 /-- The same positive-width primary gives its full cutoff tensor in every observer,
 including the zero germ outside its source chart and the original angular integral. -/
