@@ -77,6 +77,66 @@ private abbrev nativeChartCometric
     (StrongDual ℝ V) (fun y : M => StrongDual ℝ (Fib y)) m₀ m m₀ m (g.inner m)
   LinearMap.BilinMap.toQuadraticMap (dualMetricInCoordinates form).toLinearMap₁₂
 
+private abbrev nativeGaussianPivotSpace (r d : ℕ) := RectPivotData (r-2) 2 2 × (Fin d → ℝ)
+
+/-- The actual chart, measure bound and moving spectral mark in a fixed pivot dimension. -/
+private abbrev nativeGaussianHostData (r d : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare V)
+    (metric : S ≃L[ℝ] StrongDual ℝ S) (e : Basis ι ℝ V) (C : A → S →L[ℝ] N)
+    (dC : A → V →L[ℝ] S →L[ℝ] N) (p₀ : A) (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V)
+    (κ : A → P → ℕ) (G : A → QuadraticForm ℝ (StrongDual ℝ V)) : Prop :=
+  ∃ H : OpenPartialHomeomorph (nativeGaussianPivotSpace r d) {v : P // κ p₀ v = 2},
+  ∃ Ψ : P → nativeGaussianPivotSpace r d, ∃ z₀ : nativeGaussianPivotSpace r d,
+  ∃ U : Set A, ∃ W : Set (nativeGaussianPivotSpace r d), ∃ X : Set P,
+  ∃ ψ : A × nativeGaussianPivotSpace r d → P, ∃ δ : ℝ,
+  ∃ τ : A → ℝ, ∃ θ : A → P, ∃ q : ℚ, ∃ k : ℝ, ∃ b : A → Fin 2 → StrongDual ℝ V,
+  ∃ Q : A → Fin 2 → S, ∃ root : A → ℂ, ∃ Hess : A → Matrix ι ι ℂ,
+    let loc := Ψ ∘ θ
+    let ξ := fun (p : A) (z : nativeGaussianPivotSpace r d) => chart (1,ψ (p,z))
+    let ν := fun (p : A) (z : nativeGaussianPivotSpace r d) => (Real.sqrt (G p (ξ p z)))⁻¹ • ξ p z
+    finrank ℝ (nativeGaussianPivotSpace r d) + 5 = finrank ℝ V ∧ z₀ ∈ H.source ∧ (H z₀).val = θ p₀ ∧
+    IsOpen U ∧ p₀ ∈ U ∧ IsOpen W ∧ z₀ ∈ W ∧ W ⊆ H.source ∧ IsOpen X ∧ θ p₀ ∈ X ∧
+    0 < δ ∧ IsCompact (Metric.closedBall z₀ δ) ∧ Metric.closedBall z₀ δ ⊆ W ∧
+    ContDiffOn ℝ ∞ ψ (U ×ˢ W) ∧ (∀ z ∈ W, ψ (p₀,z) = (H z).val) ∧
+    (∀ p ∈ U, ∀ z ∈ W, ψ (p,z) ∈ X ∧ Ψ (ψ (p,z)) = z ∧ ∀ y ∈ X, (κ p y = 2 ∧ Ψ y = z) ↔ ψ (p,z) = y) ∧
+    (∀ p ∈ U, ∀ z ∈ W, G p (ν p z) = 1 ∧ (mixedStressPencil j (C p) (ν p z)).ker =
+      (mixedStressPencil j (C p) (ξ p z)).ker ∧ finrank ℝ (mixedStressPencil j (C p) (ν p z)).ker = 2) ∧
+    (∀ T : Set A, IsCompact T → T ⊆ U → ∀ μ : Measure (nativeGaussianPivotSpace r d), IsAddHaarMeasure μ →
+      ∃ D ε : ℝ, ∃ m : ℕ, 0 < D ∧ 0 < ε ∧ 0 < m ∧ ∀ p ∈ T, ∀ q : QuadraticForm ℝ (StrongDual ℝ V),
+        homogeneousCoefficientNorm (q.comp chart.toLinearMap) = 1 → ∀ t : ℝ, 0 < t → t < ε →
+          μ {z ∈ Metric.closedBall z₀ δ | |q (ν p z)| ≤ t} ≤ ENNReal.ofReal (D * t ^ ((m:ℝ)⁻¹))) ∧
+    0 < k ∧ loc p₀ = z₀ ∧ ∀ᶠ p in 𝓝 p₀, p ∈ U ∧ loc p ∈ Metric.ball z₀ δ ∧ ψ (p,loc p) = θ p ∧
+      ContDiffAt ℝ ∞ τ p ∧ ContDiffAt ℝ ∞ θ p ∧ ContDiffAt ℝ ∞ loc p ∧
+      (fderiv ℝ Ψ (θ p)).comp (fderiv ℝ (fun z => ψ (p,z)) (loc p)) = ContinuousLinearMap.id ℝ (nativeGaussianPivotSpace r d) ∧
+      ActualGaussianSpectralMark j metric e (C p,dC p) (ξ p (loc p)) q k (b p) (Q p) (root p) (Hess p)
+
+/-- Pull the selected spectral crossing back along the two original material fields. -/
+private theorem nativeGaussianPathOfWindow
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S) (e : Basis ι ℝ V)
+    (C : A → S →L[ℝ] N) (dC : A → V →L[ℝ] S →L[ℝ] N) (p₀ : A)
+    {O : Set A} (hO : IsOpen O) (hpO : p₀ ∈ O) (hC : ContDiffOn ℝ ∞ C O) (hdC : ContDiffOn ℝ ∞ dC O)
+    (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (slice : K →L[ℝ] P) (σ : (C p₀).ker) (sign : ℝ)
+    (U₀ : Set P) (b₀ : Fin 2 → StrongDual ℝ V)
+    (win : FullShapeSpectralWindow j metric e (C p₀) (dC p₀) (chart (1,0)) (affineAngularSlice chart slice)
+      σ sign b₀ 1 ((fun v => (chart.symm v).2) ⁻¹' U₀)) :
+    ∃ (τ : A → ℝ) (θ : A → P) (q : ℚ) (k : ℝ) (b : A → Fin 2 → StrongDual ℝ V)
+      (Q : A → Fin 2 → S) (root : A → ℂ) (Hess : A → Matrix ι ι ℂ),
+      0 < k ∧ θ p₀ ∈ U₀ ∧ finrank ℝ (mixedStressPencil j (C p₀) (chart (1,θ p₀))).ker = 2 ∧
+      ∀ᶠ p in 𝓝 p₀, ContDiffAt ℝ ∞ τ p ∧ ContDiffAt ℝ ∞ θ p ∧
+        ActualGaussianSpectralMark j metric e (C p,dC p) (chart (1,θ p)) q k (b p) (Q p) (root p) (Hess p) := by
+  let good := fun y : P => y ∈ U₀ ∧ finrank ℝ (mixedStressPencil j (C p₀) (chart (1,y))).ker = 2
+  obtain ⟨path,t,s,k,q,_,hk,_,_,hu,_,b,Q,root,Hess,hnear⟩ :=
+    exists_moving_gaussian_mark_with_guard good j metric (C p₀) (dC p₀) e chart slice σ sign U₀
+      (fun _ hy h₂ => ⟨hy,h₂⟩) b₀ 1 win
+  let J := (S →L[ℝ] N) × (V →L[ℝ] S →L[ℝ] N)
+  let jet : A → J × ℝ := fun p => ((C p,dC p),s)
+  let angle : J × ℝ → P := fun y => slice (path (y,t y))
+  have hjet (p : A) (hp : p ∈ O) : ContDiffAt ℝ ∞ jet p :=
+    ((hC.contDiffAt (hO.mem_nhds hp)).prodMk (hdC.contDiffAt (hO.mem_nhds hp))).prodMk contDiffAt_const
+  refine ⟨t ∘ jet,angle ∘ jet,q,k,b ∘ jet,Q ∘ jet,root ∘ jet,Hess ∘ jet,hk,hu.1,hu.2,?_⟩
+  filter_upwards [(hjet p₀ hpO).continuousAt.tendsto.eventually hnear,hO.mem_nhds hpO] with p hp ho
+  obtain ⟨ht,hθ,_,_,_,hg⟩ := hp
+  exact ⟨ht.comp p (hjet p ho),hθ.comp p (hjet p ho),hg⟩
+
 /-- At a high physical point satisfying the two cubic tests, the original
 smooth raw family and its material jet produce a single native host.
 The physical Gaussian uses the unnormalized covector inside the same
@@ -107,30 +167,7 @@ theorem exists_native_gaussian_host_of_rank_and_readings {r : ℕ} (hr : 4 ≤ r
     (base : A → M) (hbase : ContMDiffOn 𝓘(ℝ,A) 𝓘(ℝ,V) ∞ base O) :
     let κ := fun (p : A) (v : P) => finrank ℝ (mixedStressPencil j (C p) (chart (1,v))).ker
     let G := fun p : A => nativeChartCometric g (base p₀) (base p)
-    ∃ d : ℕ,
-      let Z₀ := RectPivotData (r-2) 2 2 × (Fin d → ℝ)
-      ∃ H : OpenPartialHomeomorph Z₀ {v : P // κ p₀ v = 2}, ∃ Ψ : P → Z₀, ∃ z₀ : Z₀,
-      ∃ U : Set A, ∃ W : Set Z₀, ∃ X : Set P, ∃ ψ : A × Z₀ → P, ∃ δ : ℝ,
-      ∃ τ : A → ℝ, ∃ θ : A → P, ∃ q : ℚ, ∃ k : ℝ, ∃ b : A → Fin 2 → StrongDual ℝ V,
-      ∃ Q : A → Fin 2 → S, ∃ root : A → ℂ, ∃ Hess : A → Matrix ι ι ℂ,
-        let loc := Ψ ∘ θ
-        let ξ := fun (p : A) (z : Z₀) => chart (1,ψ (p,z))
-        let ν := fun (p : A) (z : Z₀) => (Real.sqrt (G p (ξ p z)))⁻¹ • ξ p z
-        finrank ℝ Z₀ + 5 = finrank ℝ V ∧ z₀ ∈ H.source ∧ (H z₀).val = θ p₀ ∧
-        IsOpen U ∧ p₀ ∈ U ∧ IsOpen W ∧ z₀ ∈ W ∧ W ⊆ H.source ∧ IsOpen X ∧ θ p₀ ∈ X ∧
-        0 < δ ∧ IsCompact (Metric.closedBall z₀ δ) ∧ Metric.closedBall z₀ δ ⊆ W ∧
-        ContDiffOn ℝ ∞ ψ (U ×ˢ W) ∧ (∀ z ∈ W, ψ (p₀,z) = (H z).val) ∧
-        (∀ p ∈ U, ∀ z ∈ W, ψ (p,z) ∈ X ∧ Ψ (ψ (p,z)) = z ∧ ∀ y ∈ X, (κ p y = 2 ∧ Ψ y = z) ↔ ψ (p,z) = y) ∧
-        (∀ p ∈ U, ∀ z ∈ W, G p (ν p z) = 1 ∧ (mixedStressPencil j (C p) (ν p z)).ker =
-          (mixedStressPencil j (C p) (ξ p z)).ker ∧ finrank ℝ (mixedStressPencil j (C p) (ν p z)).ker = 2) ∧
-        (∀ T : Set A, IsCompact T → T ⊆ U → ∀ μ : Measure Z₀, IsAddHaarMeasure μ →
-          ∃ D ε : ℝ, ∃ m : ℕ, 0 < D ∧ 0 < ε ∧ 0 < m ∧ ∀ p ∈ T, ∀ q : QuadraticForm ℝ (StrongDual ℝ V),
-            homogeneousCoefficientNorm (q.comp chart.toLinearMap) = 1 → ∀ t : ℝ, 0 < t → t < ε →
-              μ {z ∈ Metric.closedBall z₀ δ | |q (ν p z)| ≤ t} ≤ ENNReal.ofReal (D * t ^ ((m:ℝ)⁻¹))) ∧
-        0 < k ∧ loc p₀ = z₀ ∧ ∀ᶠ p in 𝓝 p₀, p ∈ U ∧ loc p ∈ Metric.ball z₀ δ ∧ ψ (p,loc p) = θ p ∧
-          ContDiffAt ℝ ∞ τ p ∧ ContDiffAt ℝ ∞ θ p ∧ ContDiffAt ℝ ∞ loc p ∧
-          (fderiv ℝ Ψ (θ p)).comp (fderiv ℝ (fun z => ψ (p,z)) (loc p)) = ContinuousLinearMap.id ℝ Z₀ ∧
-          ActualGaussianSpectralMark j metric e (C p,dC p) (ξ p (loc p)) q k (b p) (Q p) (root p) (Hess p) := by
+    ∃ d : ℕ, nativeGaussianHostData r d j metric e C dC p₀ chart κ G := by
   intro κ G
   let u := chart (1,0)
   let D := affineAngularSlice chart slice
@@ -138,44 +175,42 @@ theorem exists_native_gaussian_host_of_rank_and_readings {r : ℕ} (hr : 4 ≤ r
     intro T
     obtain ⟨v,hv⟩ := hn T
     exact ⟨D v,hv⟩
-  obtain ⟨d,U₀,hU₀,h₀,_,hd,hosts⟩ := exists_native_ordinary_family_at_elected_mixedStress_angle
+  obtain ⟨d,ordinary⟩ := exists_native_ordinary_family_at_elected_mixedStress_angle
     (M := M) hr j C p₀ hO hpO hC hon hdim chart hcor hfull
+  refine ⟨d, ?_⟩
+  obtain ⟨U₀,hU₀,h₀,_,hd,hosts⟩ := ordinary
   let guard := (fun v : StrongDual ℝ V => (chart.symm v).2) ⁻¹' U₀
-  have mem : guard ∈ 𝓝 u := (hU₀.preimage (continuous_snd.comp chart.symm.continuous)).mem_nhds
-    (by simpa [guard,u] using h₀)
+  have hguard : IsOpen guard := hU₀.preimage (continuous_snd.comp chart.symm.continuous)
+  have mem : u ∈ guard := by simpa only [guard,u,mem_preimage,ContinuousLinearEquiv.symm_apply_apply] using h₀
   obtain ⟨b₀,_,hw⟩ := exists_full_shape_spectral_time_of_rank_and_readings_in j metric hm e
-    (C p₀) (dC p₀) hon hdim u D σ sign hsign hn b₁ b₂ target hgood zero_lt_one guard mem
-  obtain ⟨path,t,s,k,q,hs,hk,_,hθ,hu,_,b,Q,root,Hess,hnear⟩ := exists_moving_gaussian_mark_with_guard
-    (fun y => y ∈ U₀ ∧ κ p₀ y = 2) j metric (C p₀) (dC p₀) e chart slice σ sign U₀
-    (fun y hy h2 => ⟨hy,h2⟩) b₀ 1 hw
-  let jet := fun p : A => ((C p,dC p),s)
-  let angle := fun y => slice (path (y,t y))
-  let θ := angle ∘ jet
-  have hjet (p) (hp : p ∈ O) : ContDiffAt ℝ ∞ jet p :=
-    ((hC.contDiffAt (hO.mem_nhds hp)).prodMk (hdC.contDiffAt (hO.mem_nhds hp))).prodMk contDiffAt_const
-  have hactive := (hjet p₀ hpO).continuousAt.tendsto.eventually hnear
-  have hψdir : ∀ᶠ p in 𝓝 p₀, ContDiffAt ℝ ∞ θ p ∧ κ p (θ p) = 2 := by
-    filter_upwards [hactive,hO.mem_nhds hpO] with p hp ho
-    exact ⟨hp.2.1.comp p (hjet p ho),hp.2.2.2.2.2.1⟩
-  obtain ⟨H,Ψ,z₀,hz₀,hcenter,hΨ,host⟩ := hosts (θ p₀) hu.1 hu.2
+    (C p₀) (dC p₀) hon hdim u D σ sign hsign hn b₁ b₂ target hgood zero_lt_one guard (hguard.mem_nhds mem)
+  obtain ⟨τ,θ,q,k,b,Q,root,Hess,hk,hu,h₂,active⟩ := nativeGaussianPathOfWindow
+    j metric e C dC p₀ hO hpO hC hdC chart slice σ sign U₀ b₀ hw
+  obtain ⟨H,Ψ,z₀,hz₀,hcenter,hΨ,host⟩ := hosts (θ p₀) hu h₂
+  refine ⟨H,Ψ,z₀,?_⟩
   obtain ⟨U,W,X,ψ,δ,hU,hpU,_,hW,hzW,hWH,hX,hθX,hδ,hK,hKW,hψ,href,hpoints,_,hunit,hmeasure⟩ :=
     host g base O hO hpO hbase
+  refine ⟨U,W,X,ψ,δ,τ,θ,q,k,b,Q,root,Hess,?_⟩
+  intro loc ξ ν
   have center : ψ (p₀,z₀) = θ p₀ := (href z₀ hzW).trans hcenter
+  have hpath : ∀ᶠ p in 𝓝 p₀, ContDiffAt ℝ ∞ θ p ∧ κ p (θ p) = 2 :=
+    active.mono fun _ hp => ⟨hp.2.1,hp.2.2.1⟩
   obtain ⟨hcoord,hmaterial⟩ := native_coordinates_of_ordinary_path θ p₀ κ ψ Ψ z₀ U W X
-    hU hpU hW hzW hX hθX hψ center hΨ hpoints hψdir
-  let loc := Ψ ∘ θ
+    hU hpU hW hzW hX hθX hψ center hΨ hpoints hpath
   have hc : ContinuousAt loc p₀ := hmaterial.self_of_nhds.2.2.2.1.continuousAt
-  have hb := hc.eventually (hcoord.symm ▸ Metric.ball_mem_nhds z₀ hδ)
-  refine ⟨d,H,Ψ,z₀,U,W,X,ψ,δ,t ∘ jet,θ,q,k,b ∘ jet,Q ∘ jet,root ∘ jet,Hess ∘ jet,hd,hz₀,hcenter,
-    hU,hpU,hW,hzW,hWH,hX,hθX,hδ,hK,hKW,hψ,href,hpoints,fun p hp z hz => hunit (p,z) ⟨hp,hz⟩,hmeasure,
-    hk,hcoord,?_⟩
-  filter_upwards [hactive,hmaterial,hb,hO.mem_nhds hpO] with p hp hc hb ho
-  obtain ⟨hτ,hθ,_,_,_,hg⟩ := hp
-  obtain ⟨hU',_,he,hl,hD⟩ := hc
-  refine ⟨hU',hb,he,hτ.comp p (hjet p ho),hθ.comp p (hjet p ho),hl,hD,?_⟩
-  change ActualGaussianSpectralMark j metric e (C p,dC p) (chart (1,ψ (p,loc p))) q k _ _ _ _
-  rw [he]
-  exact hg
+  have hb : ∀ᶠ p in 𝓝 p₀, loc p ∈ Metric.ball z₀ δ := hc.eventually (by
+    change Metric.ball z₀ δ ∈ 𝓝 ((Ψ ∘ θ) p₀)
+    rw [hcoord]
+    exact Metric.ball_mem_nhds z₀ hδ)
+  refine ⟨hd,hz₀,hcenter,hU,hpU,hW,hzW,hWH,hX,hθX,hδ,hK,hKW,hψ,href,hpoints,?_,?_,hk,hcoord,?_⟩
+  · exact fun p hp z hz => hunit (p,z) ⟨hp,hz⟩
+  · exact hmeasure
+  · filter_upwards [active,hmaterial,hb] with p hp hc hball
+    obtain ⟨hU',_,he,hl,hD⟩ := hc
+    refine ⟨hU',hball,he,hp.1,hp.2.1,hl,hD,?_⟩
+    change ActualGaussianSpectralMark j metric e (C p,dC p) (chart (1,ψ (p,loc p))) q k _ _ _ _
+    rw [he]
+    exact hp.2.2
 
 end CriticalEmbedding.SignedPencils.P04
 
