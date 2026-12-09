@@ -77,9 +77,11 @@ private theorem graph_original_tensor (u : M → Amb) (hu : ContMDiff IM 𝓘(�
   let P := referenceGraph u height s
   have sm := contMDiff_referenceGraph hu hh s
   change g.inner x v w-inducedMetric (I := IM) ((criticalGraphCoordinates n h₇).toLinearIsometry ∘ P) x v w=_
-  rw [inducedMetric_linear_isometry _ (sm.mdifferentiableAt (by simp))]
+  rw [inducedMetric_linear_isometry (criticalGraphCoordinates n h₇).toLinearIsometry
+    (sm.mdifferentiableAt (by simp)) v w]
   change g.inner x v w-inducedMetric (I := IM) (referenceGraph u height s) x v w=_
-  rw [inducedMetric_referenceGraph (hu.mdifferentiableAt (by simp)) (hh.mdifferentiableAt (by simp)),exactReserve]
+  rw [inducedMetric_referenceGraph (hu.mdifferentiableAt (by simp))
+    (hh.mdifferentiableAt (by simp)) s v w,exactReserve x v w]
   ring
 
 /-- For a responding horizontal map, assemble the actual critical graph
