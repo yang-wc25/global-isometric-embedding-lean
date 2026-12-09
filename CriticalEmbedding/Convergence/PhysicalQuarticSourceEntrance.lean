@@ -366,8 +366,9 @@ theorem lastWave_native_arrays (w : AppliedLastWaveform (W := «W») (Donor := D
   have eq : EqOn f (fun y ↦ g (b+y)-(off+f₁ b)) ((fun y ↦ b+y) ⁻¹' w.window.domain) := by
     intro y hy
     change f y = _
-    rw [show f y = f₁ (b+y) - f₁ b from congrFun shift y,same hy]
-    dsimp only [g,Pi.add_apply]
+    rw [show f y = f₁ (b+y) - f₁ b from congrFun shift y]
+    change f₁ (b+y) - f₁ b = g (b+y) - (off + f₁ b)
+    rw [show f₁ (b+y) = g (b+y) - off from same hy]
     abel
   refine ⟨off+f₁ b,eq,?_⟩
   intro y hy
@@ -925,7 +926,6 @@ history. All row and inverse prices are chosen before its common amplitude and
 last chart. Numerical bounds on the material apply on the translated patch
 covered by that receipt. The inherited error, slope and terminal width ratio
 are retained in the output. -/
-set_option maxHeartbeats 4000000 in
 private theorem exists_uniformLastWave_sourceRowGeometry_of_prices (A : BufferedScalarAtlas «ι» n M) (g : Mt)
     (J N grade m : ℕ) (hN : 1 ≤ N) (hNJ : N ≤ J)
     (L γ : ℝ) (hγ : 0 < γ) (history : Labels → HistoryPrices) (sh : Labels → ShapePrices)
@@ -1028,7 +1028,7 @@ private theorem exists_uniformLastWave_sourceRowGeometry_of_prices (A : Buffered
   have inputs : PhysicalReferenceRowMaterials b (a*rFinal) old oldFrame strength Ω N 1 Fp Ep Vr (α/2+Sm) := by
     rw [← same]
     exact {baseRows with columns := fun l k hk x hx ↦
-      ⟨(baseRows.columns l k hk x hx).1,((baseRows.columns l k hk x hx).2).trans (add_le_add_right half _)⟩}
+      ⟨(baseRows.columns l k hk x hx).1,((baseRows.columns l k hk x hx).2).trans (by linarith only [half])⟩}
   let σ := (s : ℝ)*(a*rFinal)
   let D₀ := originalTransferDemand g (installedPosition Fstar p.position σ) σ p.amplitude
   have guard := (safe c s hs _ hμ hμ1 Fstar p.position smoothF p.smooth ellF.relative
