@@ -150,6 +150,7 @@ theorem ae_movingSchur_original_kernelGraph
     (liftDomain_open D hD) (orderedReadout j T) (orderedReadout_smooth j D T hT)
     (orderedReadout_fixed_mark_onto j D hD T hT hsub) hcost
   let μ : Measure (RealChartSpace p × GaugeSpace K) := (volume : Measure (RealChartSpace p)).prod volume
+  haveI : (Measure.map e μ).IsAddHaarMeasure := e.isAddHaarMeasure_map μ
   have he : QuasiMeasurePreserving e μ volume :=
     ⟨e.continuous.measurable,absolutelyContinuous_of_isAddLeftInvariant (Measure.map e μ) volume (NeZero.ne _)⟩
   have hopen : IsOpen {g : GaugeSpace K | (gaugeIso g).IsInvertible} :=
@@ -224,9 +225,7 @@ theorem ae_measured_movingSchur_kernel_frames
       Function.Surjective (fderiv ℝ (fun q => T (q,x.2)) x.1) := by
     let f := fun q : RealChartSpace p => (T (q,x.2),second (q,x.2))
     have hf : HasFDerivAt f (fderiv ℝ f x.1) x.1 := (hraw x hx).1
-    let «π» := ContinuousLinearMap.fst ℝ (B.ker →L[ℝ] B.kerᗮ) A
-    have h := «π».hasFDerivAt.comp x.1 hf
-    change Function.Surjective (fderiv ℝ («π» ∘ f) x.1)
+    have h := hf.fst
     rw [h.fderiv]
     intro y
     obtain ⟨v,hv⟩ := (hraw x hx).2 (y,0)
@@ -258,8 +257,10 @@ theorem liftedKernelGraphFrame_joint_submersion (f : Q → (K →L[ℝ] H) × V)
   let df := fderiv ℝ f q
   have hf' := hf.hasFDerivAt.comp z (ContinuousLinearMap.fst ℝ Q (K →L[ℝ] K)).hasFDerivAt
   let j := joinKernelFrame (K := K) (Y := H)
-  have hd := (j.hasFDerivAt.comp z (G.hasFDerivAt.prodMk (hf'.fst.clm_comp G.hasFDerivAt))).prodMk hf'.snd
-  rw [hd.fderiv]
+  have hd' : HasFDerivAt (fun x : Q × (K →L[ℝ] K) => (liftedKernelGraphFrame (f x.1).1 x.2, (f x.1).2))
+      _ (q, g) :=
+    (j.hasFDerivAt.comp z (G.hasFDerivAt.prodMk (hf'.fst.clm_comp G.hasFDerivAt))).prodMk hf'.snd
+  rw [hd'.fderiv]
   rintro ⟨L,v⟩
   let a := (j.symm L).1
   let b := (j.symm L).2
@@ -311,7 +312,7 @@ private theorem jointOrderedReadout_onto (w : RawWithGauge K p × S) (hw : w ∈
   let f := fun q : RealChartSpace p => F (q,w.2)
   have ha : (a.1,w.2) ∈ D := hw.1
   have hf : DifferentiableAt ℝ f a.1 := ((hF.contDiffAt (hD.mem_nhds ha)).differentiableAt (by simp)).comp a.1
-    (differentiableAt_id.prodMk differentiableAt_const)
+    (differentiableAt_id.prodMk (differentiableAt_const w.2))
   let L := fun z : RealChartSpace p × (K →L[ℝ] K) => (liftedKernelGraphFrame (f z.1).1 z.2,(f z.1).2)
   let e := (frameIso j).prodCongr (ContinuousLinearEquiv.refl ℝ V)
   have hraw := liftedKernelGraphFrame_joint_submersion f a.1 hf (hr _ ha) a.2 hw.2
@@ -351,6 +352,7 @@ theorem ae_graph_frame_second_matching {I : Type*} [Countable I]
     m U mark reading direction (fun i => hrank.symm ▸ hcost i) hU hm hread hdir
   let e := rawIso (K := K) p
   let μ := (volume : Measure (RealChartSpace p)).prod (volume : Measure (GaugeSpace K))
+  haveI : (Measure.map e μ).IsAddHaarMeasure := e.isAddHaarMeasure_map μ
   have he : QuasiMeasurePreserving e μ volume :=
     ⟨e.continuous.measurable,absolutelyContinuous_of_isAddLeftInvariant (Measure.map e μ) volume (NeZero.ne _)⟩
   have hopen : IsOpen {g : GaugeSpace K | (gaugeIso g).IsInvertible} :=
@@ -382,6 +384,7 @@ theorem ae_graph_frame_second_matching {I : Type*} [Countable I]
       rw [LinearEquiv.symm_apply_apply]
       change (cubicKernelCoordinatesEquiv _).symm (orderedReadout j (fun x => (F x).1) (e (q,g),s)) = _
       rw [orderedReadout_at,← hc]
+      rfl
     · change (F (data (K := K) (e (q,g),s)).1).2 = _
       rw [data_at]
   exact hmiss i y hy (hm'.symm ▸ hDom) (hm'.symm ▸ hval) hdir'
