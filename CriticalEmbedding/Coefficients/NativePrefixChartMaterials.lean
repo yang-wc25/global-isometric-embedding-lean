@@ -18,20 +18,20 @@ open Installation Installation.FiniteInstallationFamily Installation.NativeAccel
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
-  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M] {ι : Type*} [Fintype ι]
+  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M] {«ι» : Type*} [Fintype «ι»]
 local notation "X" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,X)
 
-variable (atlas : BufferedScalarAtlas ι n M)
+variable (atlas : BufferedScalarAtlas «ι» n M)
 
 /-- The terminal observations lie in the terminal patches. Every
 ordinary step has its own compact interior collar in the same chart. -/
 structure PrefixChartCollars (m : ℕ) where
-  initial : ι → Set X
-  patch : ι → Set X
-  pulse : ι → Set X
-  domain : ι → ℕ → Set X
-  compactStage : ι → Fin m → Set X
+  initial : «ι» → Set X
+  patch : «ι» → Set X
+  pulse : «ι» → Set X
+  domain : «ι» → ℕ → Set X
+  compactStage : «ι» → Fin m → Set X
   initial_compact : ∀ i, IsCompact (initial i)
   initial_target : ∀ i, initial i⊆(atlas.chart i).target
   patch_open : ∀ i, IsOpen (patch i)
@@ -56,7 +56,7 @@ theorem exists_prefix_chart_collars (m : ℕ) : Nonempty (PrefixChartCollars atl
 variable {atlas}
 
 theorem PrefixChartCollars.covers {m : ℕ} (U : PrefixChartCollars atlas m) (x : M) :
-    ∃ i : ι,∃ y∈U.patch i,(atlas.chart i).symm y=x := by
+    ∃ i : «ι»,∃ y∈U.patch i,(atlas.chart i).symm y=x := by
   obtain ⟨i,pos⟩ := atlas.part.exists_pos_of_mem (mem_univ x)
   have active : x∈tsupport (atlas.part i) := subset_tsupport _ pos.ne'
   have one : atlas.cutoff i (atlas.chart i x)=1 :=
@@ -74,19 +74,19 @@ theorem PrefixChartCollars.pulse_weight_prices {m : ℕ} (U : PrefixChartCollars
       (∀ j : Fin 4,ContDiffOn ℝ ∞ (weight j ∘ ((atlas.chart i).symm : X → M)) (U.domain i 0) ∧
         WeightedJetBound J r (U.domain i 0) (weight j ∘ ((atlas.chart i).symm : X → M)) price) ∧
       WeightedJetBound J r (U.domain i 0) (fun _ : X => (1:ℝ)) price := by
-  let read (p : ι × (Fin 4 ⊕ Unit)) : X → ℝ :=
+  let read (p : «ι» × (Fin 4 ⊕ Unit)) : X → ℝ :=
     Sum.elim (fun j => weight j ∘ ((atlas.chart p.1).symm : X → M)) (fun _ _ => (1:ℝ)) p.2
-  have sm (p : ι × (Fin 4 ⊕ Unit)) : ContDiffOn ℝ ∞ (read p) (atlas.chart p.1).target := by
+  have sm (p : «ι» × (Fin 4 ⊕ Unit)) : ContDiffOn ℝ ∞ (read p) (atlas.chart p.1).target := by
     rcases p with ⟨i,j|j⟩
     · exact ((smooth j).comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas (atlas.smoothChart i))).contDiffOn
     · exact contDiffOn_const
-  have bd (p : ι × (Fin 4 ⊕ Unit)) (x : X) (_ : x∈U.initial p.1) : ‖read p x‖≤1 := by
+  have bd (p : «ι» × (Fin 4 ⊕ Unit)) (x : X) (_ : x∈U.initial p.1) : ‖read p x‖≤1 := by
     rcases p with ⟨i,j|j⟩
     · exact (Real.norm_eq_abs _).trans_le (bounded j _)
     · change ‖(1:ℝ)‖≤1
       simp
   obtain ⟨cut,hcut,unit,price⟩ := exists_initial_material_width J 1 1 zero_le_one zero_lt_one
-    (fun p : ι × (Fin 4 ⊕ Unit) => U.initial p.1) (fun p => (atlas.chart p.1).target)
+    (fun p : «ι» × (Fin 4 ⊕ Unit) => U.initial p.1) (fun p => (atlas.chart p.1).target)
     (fun p => U.initial_compact p.1) (fun p => (atlas.chart p.1).open_target)
     (fun p => U.initial_target p.1) read sm bd
   refine ⟨cut,hcut,unit,?_⟩
