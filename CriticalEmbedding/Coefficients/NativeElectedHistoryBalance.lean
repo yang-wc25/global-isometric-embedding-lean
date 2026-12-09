@@ -182,13 +182,14 @@ include hh doors in
 private theorem pulse_paid (x : M) (v w : TangentSpace IM x) :
     rows bCount x v w=A^2 * (rp^2 * ((H₁).pulseAmplitude x)^2 * (H₁).pulseEnergy x *
       (mvfderiv IM (H₁).pulsePhase x v * mvfderiv IM (H₁).pulsePhase x w)) := by
-  rw [(history_pulse (n := n) innerData columns initial width α pulseWidth αp).2.2]
-  have he := (pulseEnergy_from_initial innerData columns initial prior valid carry x (2*Real.pi)).trans
-    (actualGraph_pulse_energy innerData f u physicalHeight s place.immersive place.door weak member₄ x (2*Real.pi))
+  rw [historyPulseDebit_from_initial innerData columns initial width α pulseWidth αp valid doors]
+  have he : PulseCompanion.energy (2*Real.pi) (fun t => pulseK innerData columns (start initial) (x,t)) =
+      (H₁).pulseEnergy x := by
+    rw [electedInnerDebit_pulse]
+    exact actualGraph_pulse_energy innerData f u physicalHeight s place.immersive place.door weak member₄ x (2*Real.pi)
   change ((A*rp)^2 * (((H₁).pulseAmplitude x)^2 *
-    PulseCompanion.energy (2*Real.pi) (fun t => pulseK innerData columns prior (x,t)))) *
+    PulseCompanion.energy (2*Real.pi) (fun t => pulseK innerData columns (start initial) (x,t)))) *
     (mvfderiv IM (H₁).pulsePhase x v * mvfderiv IM (H₁).pulsePhase x w) = _
-  change PulseCompanion.energy (2*Real.pi) _ = (H₁).pulseEnergy x at he
   rw [he]
   ring
 
