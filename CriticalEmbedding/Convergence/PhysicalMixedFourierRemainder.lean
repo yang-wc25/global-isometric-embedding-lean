@@ -189,7 +189,7 @@ theorem mixed_fourth_normalized_mean_jet (L : Site) (A B C : Weight) (o : «ι»
     rw [read.iteratedFDeriv_comp_left reg le_rfl]
     have hmult : ‖read.compContinuousMultilinearMap (iteratedFDeriv ℝ m f z)‖ ≤
         (‖u‖ * ‖v‖) * ‖iteratedFDeriv ℝ m f z‖ := by
-      apply ContinuousMultilinearMap.opNorm_le_bound _
+      apply ContinuousMultilinearMap.opNorm_le_bound
         (mul_nonneg (mul_nonneg (norm_nonneg u) (norm_nonneg v)) (norm_nonneg _))
       intro x
       change ‖(iteratedFDeriv ℝ m f z x) u v‖ ≤ ((‖u‖ * ‖v‖) * ‖iteratedFDeriv ℝ m f z‖) * ∏ i, ‖x i‖
