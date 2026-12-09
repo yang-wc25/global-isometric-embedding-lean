@@ -19,6 +19,7 @@ namespace CriticalEmbedding.Coefficients.RelativeCarrierResolution
 open CategoryTheory CategoryTheory.Limits HomologicalComplex Function Set
 open SingularSubdivision.Realization SingularSubdivision.SmallChains
 open SingularChainComparison NestedNormalFlags
+open TwoOpenExcision (inside)
 open scoped Classical BigOperators
 
 variable {M : TopCat.{0}} (G : Set M) {I : Type} [Preorder I] (room : I →o Set M)
