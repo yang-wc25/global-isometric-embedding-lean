@@ -80,7 +80,7 @@ theorem integerReturnPlace_physical_germ (e : OpenPartialHomeomorph M X) (Ω : S
   exact integerModulatedPositions_complex a P Q c y
 
 /-- Finite summation is performed before reading either quadrature. -/
-theorem integerModulatedPositions_sum {D : Type*} (I : Finset D) (a : X → ℂ) (P Q : D → X → Y) :
+theorem integerModulatedPositions_sum {«D» : Type*} (I : Finset «D») (a : X → ℂ) (P Q : «D» → X → Y) :
     (∑ j ∈ I, (integerModulatedPositions a (P j) (Q j)).1) = (integerModulatedPositions a (∑ j ∈ I, P j) (∑ j ∈ I, Q j)).1 ∧
     (∑ j ∈ I, (integerModulatedPositions a (P j) (Q j)).2) = (integerModulatedPositions a (∑ j ∈ I, P j) (∑ j ∈ I, Q j)).2 := by
   classical
@@ -93,8 +93,8 @@ theorem integerModulatedPositions_sum {D : Type*} (I : Finset D) (a : X → ℂ)
     constructor <;> funext z <;> ext c <;>
       simp [integerModulatedPositions,Complex.mul_re,Complex.mul_im] <;> ring
 
-theorem integerReturnPlace_sum {D V : Type*} [AddCommMonoid V] (I : Finset D)
-    (e : OpenPartialHomeomorph M X) (Ω : Set X) (U : D → X → V) :
+theorem integerReturnPlace_sum {«D» V : Type*} [AddCommMonoid V] (I : Finset «D»)
+    (e : OpenPartialHomeomorph M X) (Ω : Set X) (U : «D» → X → V) :
     (∑ j ∈ I, integerReturnPlace e Ω (U j)) = integerReturnPlace e Ω (∑ j ∈ I, U j) := by
   classical
   funext x
@@ -102,8 +102,8 @@ theorem integerReturnPlace_sum {D V : Type*} [AddCommMonoid V] (I : Finset D)
 
 /-- Every feedback application may have a different envelope. The
 finite sum still has precisely the original formal character. -/
-theorem integerFiniteReturn_formal_character {D : Type*} (I : Finset D) (e : OpenPartialHomeomorph M X) (Ω : Set X)
-    (m : Label) (P Q : D → X → Y) (θ : Label →+ ℝ) (x : M) (c : Fin (criticalDim n)) :
+theorem integerFiniteReturn_formal_character {«D» : Type*} (I : Finset «D») (e : OpenPartialHomeomorph M X) (Ω : Set X)
+    (m : Label) (P Q : «D» → X → Y) (θ : Label →+ ℝ) (x : M) (c : Fin (criticalDim n)) :
     let a : ℂ := Complex.exp ((θ m : ℂ)*Complex.I)
     let R := ∑ j ∈ I, integerReturnPlace e Ω (integerModulatedPositions (fun _ ↦ a) (P j) (Q j)).1
     let T := ∑ j ∈ I, integerReturnPlace e Ω (integerModulatedPositions (fun _ ↦ a) (P j) (Q j)).2
@@ -119,8 +119,8 @@ theorem integerFiniteReturn_formal_character {D : Type*} (I : Finset D) (e : Ope
 placed finite sum. The differentiated carrier contributes its logarithmic
 derivative; the cutoff, frame and each feedback envelope stay inside the
 spatial derivative. -/
-theorem finiteReturn_full_velocity {D : Type*} (I : Finset D) (e : OpenPartialHomeomorph M X)
-    (he : e ∈ maximalAtlas IM ∞ M) (Ω : Set X) (openΩ : IsOpen Ω) (P Q : D → X → Y)
+theorem finiteReturn_full_velocity {«D» : Type*} (I : Finset «D») (e : OpenPartialHomeomorph M X)
+    (he : e ∈ maximalAtlas IM ∞ M) (Ω : Set X) (openΩ : IsOpen Ω) (P Q : «D» → X → Y)
     (W : QuarticWeight n M) (phase : Fin W.count → X → ℂ) (i : Fin W.count)
     (WR : W.realField i = ∑ j ∈ I, integerReturnPlace e Ω (integerModulatedPositions (phase i) (P j) (Q j)).1)
     (WI : W.imagField i = ∑ j ∈ I, integerReturnPlace e Ω (integerModulatedPositions (phase i) (P j) (Q j)).2)
@@ -212,39 +212,39 @@ structure IntegerWordGeometry (S : Type*) [NormedAddCommGroup S] [NormedSpace �
   width : ℝ
 
 namespace IntegerWordGeometry
-variable (D : IntegerWordGeometry S n q)
+variable («D» : IntegerWordGeometry S n q)
 
-def mixed (y : X) : StrongDual ℝ X →L[ℝ] StrongDual ℝ (D.shape y).ker :=
-  normedMixedStressPencil D.quotient (D.shape y) (D.frequency y)
+def mixed (y : X) : StrongDual ℝ X →L[ℝ] StrongDual ℝ («D».shape y).ker :=
+  normedMixedStressPencil «D».quotient («D».shape y) («D».frequency y)
 
 def rows (T : Rows) (d : ℕ) : Rows :=
-  integerReturnRows D.quotient D.width D.reference D.shape D.mixed T d
+  integerReturnRows «D».quotient «D».width «D».reference «D».shape «D».mixed T d
 
 def envelopes (T : Rows) (d : ℕ) : (X → Y) × (X → Y) :=
-  integerCarrierEnvelopes D.quotient D.frequency D.metric D.shape D.frame D.strength D.reference
-    D.slope D.width (D.rows T d)
+  integerCarrierEnvelopes «D».quotient «D».frequency «D».metric «D».shape «D».frame «D».strength «D».reference
+    «D».slope «D».width («D».rows T d)
 
 def positions (T : Rows) (a : X → ℂ) (d : ℕ) : (X → Y) × (X → Y) :=
-  integerModulatedPositions a (D.envelopes T d).1 (D.envelopes T d).2
+  integerModulatedPositions a («D».envelopes T d).1 («D».envelopes T d).2
 
 theorem positions_zero_on (T : Rows) (a : X → ℂ) (U : Set X) (openU : IsOpen U)
-    (inj : ∀ y ∈ U, Injective (D.mixed y)) (initial : ∀ y ∈ U, T.1 y = 0 ∧ T.2 y = 0)
-    (d : ℕ) (y : X) (hy : y ∈ U) : (D.positions T a d).1 y = 0 ∧ (D.positions T a d).2 y = 0 := by
-  let R := D.rows T d
-  let C := integerReturnCovectors D.shape D.mixed R
-  have van := integerReturnRows_zero_on D.quotient D.width D.reference D.shape D.mixed T U openU inj initial d
+    (inj : ∀ y ∈ U, Injective («D».mixed y)) (initial : ∀ y ∈ U, T.1 y = 0 ∧ T.2 y = 0)
+    (d : ℕ) (y : X) (hy : y ∈ U) : («D».positions T a d).1 y = 0 ∧ («D».positions T a d).2 y = 0 := by
+  let R := «D».rows T d
+  let C := integerReturnCovectors «D».shape «D».mixed R
+  have van := integerReturnRows_zero_on «D».quotient «D».width «D».reference «D».shape «D».mixed T U openU inj initial d
   have rows₀ : R.1 y = 0 ∧ R.2 y = 0 := van.1 y hy
   have cov₀ : C.1 y = 0 ∧ C.2 y = 0 := van.2 y hy
   have env₀ (sign : ℝ) :
-      integerCarrierEnvelopeAt D.quotient (D.frequency y) (D.metric y) (D.shape y) (D.frame y) (D.strength y)
-        (fderiv ℝ D.reference y) D.slope D.width sign 0 0 0 = 0 := by
-    simpa only [zero_smul] using integerCarrierEnvelopeAt_source_smul D.quotient
-      (D.frequency y) (D.metric y) (D.shape y) (D.frame y) (D.strength y)
-      (fderiv ℝ D.reference y) D.slope D.width sign 0 0 0 0
-  have left : (D.envelopes T d).1 y = 0 := by
+      integerCarrierEnvelopeAt «D».quotient («D».frequency y) («D».metric y) («D».shape y) («D».frame y) («D».strength y)
+        (fderiv ℝ «D».reference y) «D».slope «D».width sign 0 0 0 = 0 := by
+    simpa only [zero_smul] using integerCarrierEnvelopeAt_source_smul «D».quotient
+      («D».frequency y) («D».metric y) («D».shape y) («D».frame y) («D».strength y)
+      (fderiv ℝ «D».reference y) «D».slope «D».width sign 0 0 0 0
+  have left : («D».envelopes T d).1 y = 0 := by
     change integerCarrierEnvelopeAt _ _ _ _ _ _ _ _ _ _ (C.1 y) (C.2 y) (R.1 y) = 0
     rw [cov₀.1,cov₀.2,rows₀.1]; exact env₀ _
-  have right : (D.envelopes T d).2 y = 0 := by
+  have right : («D».envelopes T d).2 y = 0 := by
     change integerCarrierEnvelopeAt _ _ _ _ _ _ _ _ _ _ (C.2 y) (C.1 y) (R.2 y) = 0
     rw [cov₀.2,cov₀.1,rows₀.2]; exact env₀ _
   constructor <;> ext c <;> simp [positions,integerModulatedPositions,left,right]
@@ -279,13 +279,13 @@ theorem foldedIntegerSource_ne_zero_iff (f : (Label →₀ ℝ) × (Label →₀
       exact sub_eq_zero.mpr (sub_eq_zero.mp reverse).symm
 
 private theorem actual_integer_word_source_support_of_zero
-    (D : IntegerWordGeometry S n q) (T : Rows) (depth : ℕ) (m : Label) (a : X → ℂ)
+    («D» : IntegerWordGeometry S n q) (T : Rows) (depth : ℕ) (m : Label) (a : X → ℂ)
     (F : M → Y) (e ob : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M) (hob : ob ∈ maximalAtlas IM ∞ M)
     (Ω Z K : Set X) (openΩ : IsOpen Ω) (target : Ω ⊆ e.target)
-    (injective : ∀ y ∈ Ω, Injective (D.mixed y)) (grade : ℕ) (value velocity error : ℝ)
+    (injective : ∀ y ∈ Ω, Injective («D».mixed y)) (grade : ℕ) (value velocity error : ℝ)
     (principal transport : X → X → X → ℂ)
-    (packet : PlacedIntegerMode F e Ω Z K D.slope D.width grade value velocity error a principal transport
-      (∑ d : Fin (depth+1), (D.positions T a d.val).1) (∑ d : Fin (depth+1), (D.positions T a d.val).2))
+    (packet : PlacedIntegerMode F e Ω Z K «D».slope «D».width grade value velocity error a principal transport
+      (∑ d : Fin (depth+1), («D».positions T a d.val).1) (∑ d : Fin (depth+1), («D».positions T a d.val).2))
     (source : X → X → X → (Label →₀ ℝ) × (Label →₀ ℝ))
     (O : Set X) (openO : IsOpen O) (obTarget : O ⊆ ob.target)
     (readZero : ∀ y ∈ Ω, e.symm y ∈ ob.source → ob (e.symm y) ∈ O →
@@ -305,7 +305,7 @@ private theorem actual_integer_word_source_support_of_zero
   have first (y : X) (hy : y ∈ U) : T.1 y = 0 ∧ T.2 y = 0 := by
     exact readZero y hy.2 hy.1.1.2 hy.1.2 (fun u v ↦ absent (R y) hy.1.2 u v)
   have localZero (d : Fin (depth+1)) (y : X) (hy : y ∈ U) :=
-    D.positions_zero_on T a U op (fun y hy ↦ injective y hy.2) first d.val y hy
+    «D».positions_zero_on T a U op (fun y hy ↦ injective y hy.2) first d.val y hy
   have next (x : M) (hx : x ∈ ob.source) (inside : ob x ∈ O) :
       packet.mode.realField x = 0 ∧ packet.mode.imagField x = 0 := by
     rw [packet.realPlacement,packet.imagPlacement]
@@ -336,26 +336,26 @@ whole actual returned position has zero germ there. The initial reading
 uses the same two pushed tangent slots as the Fourier forcing. The
 observation chart need not be the solving chart. -/
 theorem actual_integer_word_source_support
-    (D : IntegerWordGeometry S n q) (T : Rows) (depth : ℕ) (m : Label) (a : X → ℂ)
+    («D» : IntegerWordGeometry S n q) (T : Rows) (depth : ℕ) (m : Label) (a : X → ℂ)
     (F : M → Y) (e ob : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M) (hob : ob ∈ maximalAtlas IM ∞ M)
     (Ω Z K : Set X) (openΩ : IsOpen Ω) (target : Ω ⊆ e.target)
-    (injective : ∀ y ∈ Ω, Injective (D.mixed y)) (grade : ℕ) (value velocity error : ℝ)
+    (injective : ∀ y ∈ Ω, Injective («D».mixed y)) (grade : ℕ) (value velocity error : ℝ)
     (principal transport : X → X → X → ℂ)
-    (packet : PlacedIntegerMode F e Ω Z K D.slope D.width grade value velocity error a principal transport
-      (∑ d : Fin (depth+1), (D.positions T a d.val).1) (∑ d : Fin (depth+1), (D.positions T a d.val).2))
+    (packet : PlacedIntegerMode F e Ω Z K «D».slope «D».width grade value velocity error a principal transport
+      (∑ d : Fin (depth+1), («D».positions T a d.val).1) (∑ d : Fin (depth+1), («D».positions T a d.val).2))
     (source : X → X → X → (Label →₀ ℝ) × (Label →₀ ℝ)) (weight : X → ℂ)
     (O : Set X) (openO : IsOpen O) (obTarget : O ⊆ ob.target)
     (read : ∀ y ∈ Ω, e.symm y ∈ ob.source → ob (e.symm y) ∈ O → ∀ u v,
       let transition := (ob : M → X) ∘ (e.symm : X → M)
-      integerReturnPrincipal D.quotient T u v y = weight y *
+      integerReturnPrincipal «D».quotient T u v y = weight y *
         foldedIntegerSource (source (fderiv ℝ transition y u) (fderiv ℝ transition y v) (transition y)) m)
     (z : X) (hz : z ∈ O)
     (active : ob.symm z ∈ tsupport packet.mode.realField ∪ tsupport packet.mode.imagField) :
     ∃ y ∈ O, ∃ u v, foldedIntegerSource (source u v y) m ≠ 0 := by
-  apply actual_integer_word_source_support_of_zero D T depth m a F e ob he hob Ω Z K openΩ target
+  apply actual_integer_word_source_support_of_zero «D» T depth m a F e ob he hob Ω Z K openΩ target
     injective grade value velocity error principal transport packet source O openO obTarget _ z hz active
   intro y hy here inside absent
-  apply integerReturnPrincipal_zero_at D.quotient T y
+  apply integerReturnPrincipal_zero_at «D».quotient T y
   intro u v
   rw [read y hy here inside u v]
   exact mul_eq_zero_of_right _ (absent _ _)
@@ -753,25 +753,25 @@ theorem quartic_actual_feedback_uses_source
     (stage : Fin 3) (ob : OpenPartialHomeomorph M X) (hob : ob ∈ maximalAtlas IM ∞ M)
     (O : Set X) (openO : IsOpen O) (inside : O ⊆ ob.target)
     {N : ℕ} (F : M → Y) (e : Fin N → OpenPartialHomeomorph M X) (he : ∀ i, e i ∈ maximalAtlas IM ∞ M)
-    (D : Fin N → IntegerWordGeometry S n q) (sameReference : ∀ i, (D i).reference = F ∘ ((e i).symm : X → M))
+    («D» : Fin N → IntegerWordGeometry S n q) (sameReference : ∀ i, («D» i).reference = F ∘ ((e i).symm : X → M))
     (m : Fin N → Label) (φ : Fin N → κ → X → ℝ) («λ₀» : Fin N → κ → ℝ)
     (obφ : κ → X → ℝ) («obλ» : κ → ℝ) (mask : Fin N → X → ℝ) (Ω Z K : Fin N → Set X)
     (openΩ : ∀ i, IsOpen (Ω i)) (target : ∀ i, Ω i ⊆ (e i).target)
-    (guard : ∀ i y, y ∈ Ω i → Injective ((D i).mixed y)) (depth grade : Fin N → ℕ)
+    (guard : ∀ i y, y ∈ Ω i → Injective ((«D» i).mixed y)) (depth grade : Fin N → ℕ)
     (value velocity error : Fin N → ℝ) (mean : QuarticMeanField n M) :
-    let T := fun i ↦ quarticFoldedSourceRows (D i).quotient ka kb kc (e i) ob (m i) stage (mask i)
+    let T := fun i ↦ quarticFoldedSourceRows («D» i).quotient ka kb kc (e i) ob (m i) stage (mask i)
     let carrier := fun i ↦ materialIntegerPhase (m i) (φ i) («λ₀» i)
-    let last := fun i ↦ integerReturnCovectors (D i).shape (D i).mixed ((D i).rows (T i) (depth i))
-    ∀ packet : ∀ i, PlacedIntegerMode F (e i) (Ω i) (Z i) (K i) (D i).slope (D i).width
-      (grade i) (value i) (velocity i) (error i) (carrier i) (integerReturnPrincipal (D i).quotient (T i))
+    let last := fun i ↦ integerReturnCovectors («D» i).shape («D» i).mixed ((«D» i).rows (T i) (depth i))
+    ∀ packet : ∀ i, PlacedIntegerMode F (e i) (Ω i) (Z i) (K i) («D» i).slope («D» i).width
+      (grade i) (value i) (velocity i) (error i) (carrier i) (integerReturnPrincipal («D» i).quotient (T i))
       (integerPacketLC F (e i) (last i).1 (last i).2)
-      (∑ d : Fin (depth i+1), ((D i).positions (T i) (carrier i) d.val).1)
-      (∑ d : Fin (depth i+1), ((D i).positions (T i) (carrier i) d.val).2),
-    let W := QuarticWeight.fromComponents (fun i ↦ (D i).width) mean (fun i ↦ (packet i).mode)
+      (∑ d : Fin (depth i+1), ((«D» i).positions (T i) (carrier i) d.val).1)
+      (∑ d : Fin (depth i+1), ((«D» i).positions (T i) (carrier i) d.val).2),
+    let W := QuarticWeight.fromComponents (fun i ↦ («D» i).width) mean (fun i ↦ (packet i).mode)
     let source := fun u v y ↦ integerQuarticForcingTable ka kb kc ob u v y stage
     PhysicalReturnUsesSource (LiftedWeightCarriers.integer W m obφ «obλ») ob O source ∧
       ∀ i, ∃ piece : PhysicalReturnWordPiece S q F (e i) (m i) (φ i) («λ₀» i),
-        piece.geometry = D i ∧ piece.firstSource = T i ∧ piece.paid.mode = (packet i).mode := by
+        piece.geometry = «D» i ∧ piece.firstSource = T i ∧ piece.paid.mode = (packet i).mode := by
   intro T carrier last packet W source
   constructor
   · intro z hz i active
@@ -780,24 +780,24 @@ theorem quartic_actual_feedback_uses_source
         (_inside : ob ((e i).symm y) ∈ O)
         (off : ∀ u v, foldedIntegerSource (source u v (ob ((e i).symm y))) (m i) = 0) :
         (T i).1 y = 0 ∧ (T i).2 y = 0 := by
-      apply integerReturnPrincipal_zero_at (D i).quotient (T i) y
+      apply integerReturnPrincipal_zero_at («D» i).quotient (T i) y
       intro a b
-      change integerReturnPrincipal (D i).quotient
-        (quarticFoldedSourceRows (D i).quotient ka kb kc (e i) ob (m i) stage (mask i)) a b y = 0
+      change integerReturnPrincipal («D» i).quotient
+        (quarticFoldedSourceRows («D» i).quotient ka kb kc (e i) ob (m i) stage (mask i)) a b y = 0
       rw [quarticFoldedSourceRows_principal]
       let R := (ob : M → X) ∘ ((e i).symm : X → M)
       have ab := off (fderiv ℝ R y a) (fderiv ℝ R y b)
       have ba := off (fderiv ℝ R y b) (fderiv ℝ R y a)
       dsimp only [source,R] at ab ba
       simp only [Function.comp_apply,ab,ba,zero_add,mul_zero,zero_div]
-    obtain ⟨y,hy,u,v,present⟩ := actual_integer_word_source_support_of_zero (D i) (T i) (depth i)
+    obtain ⟨y,hy,u,v,present⟩ := actual_integer_word_source_support_of_zero («D» i) (T i) (depth i)
       (m i) (carrier i) F (e i) ob (he i) hob (Ω i) (Z i) (K i) (openΩ i) (target i)
       (guard i) (grade i) (value i) (velocity i) (error i) _ _ (packet i) source O openO inside
       firstZero z hz active
     exact ⟨y,hy,u,v,(foldedIntegerSource_ne_zero_iff _ _).1 present⟩
   · intro i
     let piece : PhysicalReturnWordPiece S q F (e i) (m i) (φ i) («λ₀» i) :=
-      { geometry := D i, sameReference := sameReference i, firstSource := T i,
+      { geometry := «D» i, sameReference := sameReference i, firstSource := T i,
         domain := Ω i, observed := Z i, body := K i, openDomain := openΩ i, inChart := target i,
         depth := depth i, grade := grade i, value := value i, velocity := velocity i, error := error i,
         paid := packet i }

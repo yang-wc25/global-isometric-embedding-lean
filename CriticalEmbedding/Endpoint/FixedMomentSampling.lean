@@ -172,28 +172,28 @@ end Centered
 
 section Weights
 
-variable {ι V : Type*} [Fintype ι] [Nonempty ι]
+variable {«ι» V : Type*} [Fintype «ι»] [Nonempty «ι»]
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
 /-- The selected weights are computed from the selected evaluations,
 after all representatives have been chosen. -/
-def centeredMomentMass (v : ι → V) : ℝ :=
+def centeredMomentMass (v : «ι» → V) : ℝ :=
   ∑ i, Real.exp (inner ℝ (v i) (matrixExponentialMomentInverse v 0))
 
-def centeredMomentWeight (v : ι → V) (i : ι) : ℝ :=
+def centeredMomentWeight (v : «ι» → V) (i : «ι») : ℝ :=
   Real.exp (inner ℝ (v i) (matrixExponentialMomentInverse v 0)) / centeredMomentMass v
 
-theorem centeredMomentMass_pos (v : ι → V) : 0 < centeredMomentMass v :=
+theorem centeredMomentMass_pos (v : «ι» → V) : 0 < centeredMomentMass v :=
   Finset.sum_pos (fun _ _ => Real.exp_pos _) Finset.univ_nonempty
 
-theorem centeredMomentWeight_pos (v : ι → V) (i : ι) : 0 < centeredMomentWeight v i :=
+theorem centeredMomentWeight_pos (v : «ι» → V) (i : «ι») : 0 < centeredMomentWeight v i :=
   div_pos (Real.exp_pos _) (centeredMomentMass_pos v)
 
-theorem centeredMomentWeight_total (v : ι → V) : ∑ i, centeredMomentWeight v i = 1 := by
+theorem centeredMomentWeight_total (v : «ι» → V) : ∑ i, centeredMomentWeight v i = 1 := by
   simp only [centeredMomentWeight,← Finset.sum_div]
   exact div_self (centeredMomentMass_pos v).ne'
 
-theorem centeredMomentWeight_zero (v : ι → V)
+theorem centeredMomentWeight_zero (v : «ι» → V)
     (sign : ∀ u : V, u ≠ 0 → ∃ i, 0 < inner ℝ (v i) u) :
     ∑ i, centeredMomentWeight v i • v i = 0 := by
   have zero : (∑ i, Real.exp (inner ℝ (v i) (matrixExponentialMomentInverse v 0)) • v i) = 0 :=
@@ -206,10 +206,10 @@ theorem centeredMomentWeight_zero (v : ι → V)
 
 /-- The Hessian is built from these actual evaluations. It supplies an
 explicit right inverse of the centered moment map. -/
-def centeredMomentSolve (v : ι → V) (y : V) (i : ι) : ℝ :=
+def centeredMomentSolve (v : «ι» → V) (y : V) (i : «ι») : ℝ :=
   inner ℝ (v i) ((matrixExponentialHessian v 0).inverse y)
 
-theorem centeredMomentSolve_read (v : ι → V)
+theorem centeredMomentSolve_read (v : «ι» → V)
     (sign : ∀ u : V, u ≠ 0 → ∃ i, 0 < inner ℝ (v i) u) (y : V) :
     ∑ i, centeredMomentSolve v y i • v i = y := by
   have gram (u : V) : matrixExponentialHessian v 0 u =
@@ -222,9 +222,9 @@ theorem centeredMomentSolve_read (v : ι → V)
 /-- Remove the mass of the moment solve using the same positive
 zero-moment vector. The augmented moment matrix therefore has full row
 rank; this is a consequence of the actual centered evaluations. -/
-theorem centered_augmented_moments_surjective (v : ι → V)
+theorem centered_augmented_moments_surjective (v : «ι» → V)
     (sign : ∀ u : V, u ≠ 0 → ∃ i, 0 < inner ℝ (v i) u) :
-    Function.Surjective (fun a : ι → ℝ => (∑ i, a i, ∑ i, a i • v i)) := by
+    Function.Surjective (fun a : «ι» → ℝ => (∑ i, a i, ∑ i, a i • v i)) := by
   rintro ⟨mass,y⟩
   let a := centeredMomentSolve v y
   let total := ∑ i, a i
