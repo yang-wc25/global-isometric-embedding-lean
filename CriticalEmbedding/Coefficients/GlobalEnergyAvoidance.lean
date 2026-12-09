@@ -1,4 +1,5 @@
-import CriticalEmbedding.Coefficients.GoodFiberAvoidance
+import CriticalEmbedding.Coefficients.RelativeChartAvoidance
+import CriticalEmbedding.Coefficients.EnergyProductHemisphere
 
 /-! Relative avoidance across all hemispheres of the actual product of
 energy spheres. Independent radii supply exactly one real variable per

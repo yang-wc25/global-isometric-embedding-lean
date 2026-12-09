@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.GlobalEnergyAvoidance
+import CriticalEmbedding.Coefficients.GoodFiberAvoidance
 import CriticalEmbedding.Coefficients.NativeAmbientSphereConnectivity
 
 /-! Disk fillings in the actual small and enlarged good fibers. The same
