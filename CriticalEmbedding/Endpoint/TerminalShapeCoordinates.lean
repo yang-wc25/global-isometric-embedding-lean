@@ -88,7 +88,10 @@ theorem terminalShapeCoordinate_identity (w : Window Reg Lab Donor Copy n d p) (
   rw [normalRowSynthesis_apply,Finset.sum_eq_single i] at hs
   · simpa only [v,EuclideanSpace.basisFun_apply,PiLp.single_apply,if_pos rfl,ite_true,one_smul] using hs
   · intro k _ hki
-    simp [v, EuclideanSpace.basisFun_apply, PiLp.single_apply, hki, hki.symm, zero_smul]
+    have hvk : v.ofLp k = 0 := by simp [v, EuclideanSpace.basisFun_apply, hki]
+    rw [hvk]
+    ext a b
+    simp
   · simp
 
 /-- The full actual material operator is TB09's original held operator,
@@ -542,8 +545,9 @@ theorem terminalSquare_referenceNormalSpray (x : M) (j : S ≃ₗ[ℝ] Symmetric
     (stress : (stressBundleCore I M).Fiber x) (ξ : StrongDual ℝ (TangentSpace I x)) :
     integerFeedbackStressRead j (ξ.smulRight ξ) (j.symm (stressFiberEquiv I M x stress)) =
       Stress.referenceNormalSprayStressQuadratic I M x stress ξ := by
-  rw [terminalSquare_originalStress,j.apply_symm_apply]
-  exact ((Stress.referenceNormalSprayStressQuadratic_spec (I := I) x).2 stress ξ).symm
+  exact (terminalSquare_originalStress j ξ (j.symm (stressFiberEquiv I M x stress))).trans <| by
+    rw [j.apply_symm_apply]
+    exact ((Stress.referenceNormalSprayStressQuadratic_spec (I := I) x).2 stress ξ).symm
 
 end Reference
 
