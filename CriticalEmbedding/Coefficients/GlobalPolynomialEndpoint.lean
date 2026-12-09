@@ -478,6 +478,45 @@ theorem elect_mainline_global_endpoint (D : NativeInventory 𝓘(ℝ,CriticalEmb
 
 #print axioms elect_mainline_global_endpoint
 
+/-- Choose the inventory inside the prescribed neighborhoods and use the zero
+offset for the common affine election and its global polynomial endpoints. -/
+theorem exists_native_mainline_global_endpoint (f : M → ReferenceAmbient n)
+    (hfRef : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) ∞ f)
+    (hinj : ∀ x, Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x))
+    (hn : nativeBasicRankThreshold ≤ n)
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+    (U : M → Set M) (hU : ∀ x, U x ∈ 𝓝 x) (Nmin : Fin 2 → ℕ) (lo hi : ℝ) (hl : 0<lo) :
+    ∃ hpos : 0<n, ∃ D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n hpos,
+      (∀ c, tsupport (D.atlas.bump c : M → ℝ) ⊆ U c) ∧
+      let hd : Module.finrank ℝ (CriticalEmbedding.E n) = n := by simp [CriticalEmbedding.E]
+      let b := (Module.finBasis ℝ (CriticalEmbedding.E n)).reindex (finCongr hd)
+      let f₀ : D.Inputs → M → ℝ := fun _ _ => 0
+      ∃ seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f,
+        ∃ C : Matrix (Fin (count n)) (Fin (colors n)) ℝ, CodeMinorsNonzero C ∧
+          (∀ v, v ≠ 0 → 13 ≤ supportCard (C.mulVec v)) ∧
+      ∃ old : Set (OldLine n → M → ℝ), old.Countable ∧
+      ∃ bank : Set (Fin 2 → M → ℝ), bank.Countable ∧ BankCutoffLibrary (I := 𝓘(ℝ,CriticalEmbedding.E n)) bank ∧
+      ∃ w : CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n),
+      ∃ t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ,
+        NativeRewrittenSeed D 35 Nmin f₀ t b old bank w ∧
+        NativeBasicSeed D (affineGlobalField D.atlas f₀ (D.jetCoordinates t)) b ∧
+        ∀ region : Set (Fin ((D.beforePulse+1)*colors n) → ℝ), 0 < volume region →
+          MainlineEndpointFiber D seed Nmin f₀ t b g old bank w region lo hi C := by
+  have hnat : nativeCoefficientThreshold 35 ≤ n :=
+    (le_max_left _ _).trans ((le_max_right _ _).trans hn)
+  have hpos : 0<n := by
+    dsimp only [nativeCoefficientThreshold] at hnat
+    omega
+  obtain ⟨D,hD⟩ := exists_native_inventory (I := 𝓘(ℝ,CriticalEmbedding.E n)) (M := M) hpos 35 hnat U hU
+  let f₀ : D.Inputs → M → ℝ := fun _ _ => 0
+  have hf₀ : ∀ i, ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (f₀ i) := fun _ => contMDiff_const
+  obtain ⟨seed,C,hC,dist,old,ho,bank,hbank,lib,w,_,t,rewritten,basic,regions⟩ :=
+    elect_mainline_global_endpoint D f hfRef hinj hn g f₀ hf₀ Nmin lo hi hl univ isOpen_univ ⟨0,mem_univ _⟩
+  exact ⟨hpos,D,hD,seed,C,hC,dist,old,ho,bank,hbank,lib,w,t,rewritten,basic,regions⟩
+
+#print axioms exists_native_mainline_global_endpoint
+
 end MainlineElection
 
 end CriticalEmbedding.Coefficients.FlagStarRows.GlobalPolynomialEndpoint
