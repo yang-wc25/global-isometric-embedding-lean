@@ -1,0 +1,229 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-1796793921961",
+  "timestamp_utc": "2026-12-09T05:27:19Z",
+  "commit_sha": "1cf1ac04df97f81c236d2dbddab2b8867f340a06",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 3,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.SignedPencils.P03.DefinitePlaneAvoidance",
+    "CriticalEmbedding.SignedPencils.P03.FourPointGrassmannImages",
+    "CriticalEmbedding.SignedPencils.P03.SignedGroupStepFromPoint",
+    "CriticalEmbedding.SignedPencils.P03.FourPointKernelReconstruction",
+    "CriticalEmbedding.SignedPencils.P03.MeasuredSignedGroupElection",
+    "CriticalEmbedding.SignedPencils.P03.FourPointFrameDimension",
+    "CriticalEmbedding.SignedPencils.P03.TransverseDefiniteElection",
+    "CriticalEmbedding.SignedPencils.P03.NestedDefiniteFrames",
+    "CriticalEmbedding.SignedPencils.P03.VariableCubicFrameAxes",
+    "CriticalEmbedding.SignedPencils.P03.VariableCubicWitnessJacobian",
+    "CriticalEmbedding.SignedPencils.P03.WeakRadicalStratification",
+    "CriticalEmbedding.SignedPencils.P03.OriginalExactColumnElection",
+    "CriticalEmbedding.SignedPencils.P03.RegisteredSignedMaterial",
+    "CriticalEmbedding.SignedPencils.P03.NativeMasterRowIdentification",
+    "CriticalEmbedding.SignedPencils.P03.NativeRegisteredSignedWindow",
+    "CriticalEmbedding.SignedPencils.P03.DirectionReadingStrata",
+    "CriticalEmbedding.SignedPencils.P03.SchurFailureStratification"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.SignedPencils.P03.testPlaneGraph_bad_image_null",
+    "CriticalEmbedding.SignedPencils.P03.exists_unit_signed_mixedStress_highNode_avoiding_images",
+    "CriticalEmbedding.SignedPencils.P03.four_full_bad_grassmann_images",
+    "CriticalEmbedding.SignedPencils.P03.actual_four_cubic_bad_grassmann_charts",
+    "CriticalEmbedding.SignedPencils.P03.actual_four_cubic_bad_grassmann_charts_of_left_dimensions",
+    "CriticalEmbedding.SignedPencils.P03.actual_four_cubic_bad_grassmann_charts_of_graph",
+    "CriticalEmbedding.SignedPencils.P03.fourGrassmann_rightAt_le",
+    "CriticalEmbedding.SignedPencils.P03.fourGrassmann_rightAt_eq_of_left_finrank",
+    "CriticalEmbedding.SignedPencils.P03.fourGrassmann_left_finrank_near",
+    "CriticalEmbedding.SignedPencils.P03.exists_signed_group_on_election_chart",
+    "CriticalEmbedding.SignedPencils.P03.signedGroupStep_of_sheet_charts",
+    "CriticalEmbedding.SignedPencils.P03.exists_normalized_signed_groups_on_sheet",
+    "CriticalEmbedding.SignedPencils.P03.fourPoint_recover_nearby_grassmann",
+    "CriticalEmbedding.SignedPencils.P03.fourPoint_recover_nearby_grassmann_of_graph",
+    "CriticalEmbedding.SignedPencils.P03.fourPoint_grassmann_chart_surjective",
+    "CriticalEmbedding.SignedPencils.P03.fourUnfreeze_dimensions",
+    "CriticalEmbedding.SignedPencils.P03.metricKernelProjection_smooth_inverse_on",
+    "CriticalEmbedding.SignedPencils.P03.metricKernelProjection_eq_of_ker_eq",
+    "CriticalEmbedding.SignedPencils.P03.metricKernelProjection_smul_row",
+    "CriticalEmbedding.SignedPencils.P03.metricKernelProjection_eq_inverse_riesz_block",
+    "CriticalEmbedding.SignedPencils.P03.exists_pos_coercivity_of_metric",
+    "CriticalEmbedding.SignedPencils.P03.exists_uniform_inverse_riesz_block_norm_bound",
+    "CriticalEmbedding.SignedPencils.P03.single_stress_kernel_bound_of_double_all_dimensions",
+    "CriticalEmbedding.SignedPencils.P03.ae_supported_material_signed_patches_of_double",
+    "CriticalEmbedding.SignedPencils.P03.fourUnfrozenRows_exact_dimension",
+    "CriticalEmbedding.SignedPencils.P03.normalized_four_row_dimension",
+    "CriticalEmbedding.SignedPencils.P03.four_ordered_frames_and_right_planes_dimension",
+    "CriticalEmbedding.SignedPencils.P03.four_normalized_frames_and_right_planes_dimension",
+    "CriticalEmbedding.SignedPencils.P03.exists_definite_plane_transverse_conic_charts",
+    "CriticalEmbedding.SignedPencils.P03.exists_signed_transverse_highCorank_outside_bad",
+    "CriticalEmbedding.SignedPencils.P03.exists_unit_signed_transverse_mixedStress_highNode",
+    "CriticalEmbedding.SignedPencils.P03.euclidean_surjection_quasiMeasurePreserving",
+    "CriticalEmbedding.SignedPencils.P03.ae_nested_frame_restriction",
+    "CriticalEmbedding.SignedPencils.P03.exists_open_nested_definite_frames",
+    "CriticalEmbedding.SignedPencils.P03.exists_nested_definite_transverse_frames",
+    "CriticalEmbedding.SignedPencils.P03.smooth_constraint_kernel_basis",
+    "CriticalEmbedding.SignedPencils.P03.fourCubicAxes_dimension",
+    "CriticalEmbedding.SignedPencils.P03.fourCubicAxes_cover",
+    "CriticalEmbedding.SignedPencils.P03.movingCommonCoordinateOperator_apply",
+    "CriticalEmbedding.SignedPencils.P03.movingCommonCoordinateOperator_surjective",
+    "CriticalEmbedding.SignedPencils.P03.four_variable_cubic_kernel_frames",
+    "CriticalEmbedding.SignedPencils.P03.exists_variable_cubic_actual_spaces",
+    "CriticalEmbedding.SignedPencils.P03.fourMovingCubicEquations_smooth",
+    "CriticalEmbedding.SignedPencils.P03.fourMovingCubicEquations_derivative_rank",
+    "CriticalEmbedding.SignedPencils.P03.projectiveCubicWitnessCLM_smooth",
+    "CriticalEmbedding.SignedPencils.P03.projectiveCubicWitnessCLM_ne_zero",
+    "CriticalEmbedding.SignedPencils.P03.fourProjectiveCubicWitness_dimension",
+    "CriticalEmbedding.SignedPencils.P03.four_bad_tables_have_normalized_witnesses",
+    "CriticalEmbedding.SignedPencils.P03.moving_four_cubic_bad_row_charts",
+    "CriticalEmbedding.SignedPencils.P03.analytic_vector_zero_branches",
+    "CriticalEmbedding.SignedPencils.P03.normalized_pencil_kernel_stratum_branches",
+    "CriticalEmbedding.SignedPencils.P03.earlierRadicalBadCone_closed",
+    "CriticalEmbedding.SignedPencils.P03.earlierRight_smul_ne_zero",
+    "CriticalEmbedding.SignedPencils.P03.earlierRadicalBadCone_smul",
+    "CriticalEmbedding.SignedPencils.P03.earlierRadicalBadCone_projective_cover",
+    "CriticalEmbedding.SignedPencils.P03.exists_nested_frames_avoiding_earlier_radical",
+    "CriticalEmbedding.SignedPencils.P03.measured_frame_injective_of_range",
+    "CriticalEmbedding.SignedPencils.P03.ae_original_measured_signed_group_patches_of_range",
+    "CriticalEmbedding.SignedPencils.P03.measured_single_stress_kernel_bound_of_double_all_dimensions",
+    "CriticalEmbedding.SignedPencils.P03.measured_signed_patch_from_actual_register_of_double",
+    "CriticalEmbedding.SignedPencils.P03.measured_signed_patches_both_signs_of_double",
+    "CriticalEmbedding.SignedPencils.P03.ae_original_spray_exact_columns_of_range",
+    "CriticalEmbedding.SignedPencils.P03.registered_signed_groups_from_local_residual",
+    "CriticalEmbedding.SignedPencils.P03.registered_signed_groups_of_original_material_of_double",
+    "CriticalEmbedding.SignedPencils.P03.ae_registered_signed_groups_from_local_residual",
+    "CriticalEmbedding.SignedPencils.P03.ae_registered_signed_groups_of_original_material",
+    "CriticalEmbedding.SignedPencils.P03.ae_registered_material_group_patches",
+    "CriticalEmbedding.SignedPencils.P03.measuredHeldForms_eq_nativeOriginal",
+    "CriticalEmbedding.SignedPencils.P03.nativeMeasuredTable_pairing",
+    "CriticalEmbedding.SignedPencils.P03.nativeMeasuredTable_complex_held",
+    "CriticalEmbedding.SignedPencils.P03.nativeMeasuredPencilBounds_of_paid_mark",
+    "CriticalEmbedding.SignedPencils.P03.nativeBasicRankWindow_measured_pencil",
+    "CriticalEmbedding.SignedPencils.P03.nativeMeasuredPencilBounds_residual",
+    "CriticalEmbedding.SignedPencils.P03.elect_native_measured_signed_ranks",
+    "CriticalEmbedding.SignedPencils.P03.native_registered_signed_groups_at",
+    "CriticalEmbedding.SignedPencils.P03.nativeBasicRankWindow_signed_every_plateau",
+    "CriticalEmbedding.SignedPencils.P03.nativeBasicRankWindow_registered_signed_groups",
+    "CriticalEmbedding.SignedPencils.P03.nativeBasicRankWindow_registered_atlas_ae",
+    "CriticalEmbedding.SignedPencils.P03.exists_pos_coercivity_of_metric_on_compact",
+    "CriticalEmbedding.SignedPencils.P03.exists_uniform_inverse_riesz_block_norm_bound_on_compact",
+    "CriticalEmbedding.SignedPencils.P03.inverse_riesz_block_norm_bound_of_coercivity",
+    "CriticalEmbedding.SignedPencils.P03.exists_uniform_inverse_riesz_block_jet_bound",
+    "CriticalEmbedding.SignedPencils.P03.parallel_quadratic_branch_dimension",
+    "CriticalEmbedding.SignedPencils.P03.positive_reading_radical_branch_dimension",
+    "CriticalEmbedding.SignedPencils.P03.materialDirectionReading_mem_iff",
+    "CriticalEmbedding.SignedPencils.P03.directionReading_projective_cover",
+    "CriticalEmbedding.SignedPencils.P03.fullStressEvaluation_failure_projective_cover",
+    "CriticalEmbedding.SignedPencils.P03.normalized_simultaneous_nullity_branches",
+    "CriticalEmbedding.SignedPencils.P03.schurFailureCone_closed",
+    "CriticalEmbedding.SignedPencils.P03.schurFailureCone_smul_iff",
+    "CriticalEmbedding.SignedPencils.P03.schurFailureCone_normalized_branches",
+    "CriticalEmbedding.SignedPencils.P03.dense_invertible_of_schurFailureCone_interior_empty"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/SignedPencils/P03/DefinitePlaneAvoidance.lean": {
+      "bytes": 15086,
+      "git_blob_sha": "237084a5a08b20a1ebd4f73e94dab51fd1eaaa52"
+    },
+    "CriticalEmbedding/SignedPencils/P03/FourPointGrassmannImages.lean": {
+      "bytes": 48362,
+      "git_blob_sha": "28b02d1c95b3366dc96e6b91d18af58eb3186718"
+    },
+    "CriticalEmbedding/SignedPencils/P03/SignedGroupStepFromPoint.lean": {
+      "bytes": 9420,
+      "git_blob_sha": "218466c6425f20c7a7de0498de29bba2e826db8f"
+    },
+    "CriticalEmbedding/SignedPencils/P03/FourPointKernelReconstruction.lean": {
+      "bytes": 67406,
+      "git_blob_sha": "21f46d93ce7ce34433bfaa6ac9fc6264b3f10b62"
+    },
+    "CriticalEmbedding/SignedPencils/P03/MeasuredSignedGroupElection.lean": {
+      "bytes": 17234,
+      "git_blob_sha": "a45ce0abf252a6cc1ce29c53585ba531895f7b1d"
+    },
+    "CriticalEmbedding/SignedPencils/P03/FourPointFrameDimension.lean": {
+      "bytes": 16063,
+      "git_blob_sha": "f666fed4b422c064d0f4922b079ab741d77ef9fb"
+    },
+    "CriticalEmbedding/SignedPencils/P03/TransverseDefiniteElection.lean": {
+      "bytes": 9195,
+      "git_blob_sha": "e119ba6f249d2c3a68805784b18727ef82a3cf99"
+    },
+    "CriticalEmbedding/SignedPencils/P03/NestedDefiniteFrames.lean": {
+      "bytes": 12083,
+      "git_blob_sha": "7119d91c5535671ff0d3c8ee532d621c2aeaa136"
+    },
+    "CriticalEmbedding/SignedPencils/P03/VariableCubicFrameAxes.lean": {
+      "bytes": 25705,
+      "git_blob_sha": "49d06e455473004a8c5c47c7f783928762ea0474"
+    },
+    "CriticalEmbedding/SignedPencils/P03/VariableCubicWitnessJacobian.lean": {
+      "bytes": 26451,
+      "git_blob_sha": "56661194086657f90ef192718c8cf4bd24f0a692"
+    },
+    "CriticalEmbedding/SignedPencils/P03/WeakRadicalStratification.lean": {
+      "bytes": 13767,
+      "git_blob_sha": "a82e0ca974e1e2b1d04312087a77a3c3c0055f6b"
+    },
+    "CriticalEmbedding/SignedPencils/P03/OriginalExactColumnElection.lean": {
+      "bytes": 11381,
+      "git_blob_sha": "c7c43b1bae3e8c6fc652c9f8d1684d1d854f76b6"
+    },
+    "CriticalEmbedding/SignedPencils/P03/RegisteredSignedMaterial.lean": {
+      "bytes": 29831,
+      "git_blob_sha": "5ea799509d9e8764a3f1f8970f0221482ca420e1"
+    },
+    "CriticalEmbedding/SignedPencils/P03/NativeMasterRowIdentification.lean": {
+      "bytes": 23785,
+      "git_blob_sha": "699cf0a2a3ac23595ec9850854f054a40c2c34d6"
+    },
+    "CriticalEmbedding/SignedPencils/P03/NativeRegisteredSignedWindow.lean": {
+      "bytes": 17028,
+      "git_blob_sha": "c74b223426d16605c89a2acb50b62714a085ff71"
+    },
+    "CriticalEmbedding/SignedPencils/P03/DirectionReadingStrata.lean": {
+      "bytes": 13900,
+      "git_blob_sha": "46ee68dfa166eaca66ae254d45cefea0ccdcede9"
+    },
+    "CriticalEmbedding/SignedPencils/P03/SchurFailureStratification.lean": {
+      "bytes": 13992,
+      "git_blob_sha": "3c645dace45dfdba4c20f48a634a500f1dec205b"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.SignedPencils.P03.DefinitePlaneAvoidance CriticalEmbedding.SignedPencils.P03.FourPointGrassmannImages CriticalEmbedding.SignedPencils.P03.SignedGroupStepFromPoint CriticalEmbedding.SignedPencils.P03.FourPointKernelReconstruction CriticalEmbedding.SignedPencils.P03.MeasuredSignedGroupElection CriticalEmbedding.SignedPencils.P03.FourPointFrameDimension CriticalEmbedding.SignedPencils.P03.TransverseDefiniteElection CriticalEmbedding.SignedPencils.P03.NestedDefiniteFrames CriticalEmbedding.SignedPencils.P03.VariableCubicFrameAxes CriticalEmbedding.SignedPencils.P03.VariableCubicWitnessJacobian CriticalEmbedding.SignedPencils.P03.WeakRadicalStratification CriticalEmbedding.SignedPencils.P03.OriginalExactColumnElection CriticalEmbedding.SignedPencils.P03.RegisteredSignedMaterial CriticalEmbedding.SignedPencils.P03.NativeMasterRowIdentification CriticalEmbedding.SignedPencils.P03.NativeRegisteredSignedWindow CriticalEmbedding.SignedPencils.P03.DirectionReadingStrata CriticalEmbedding.SignedPencils.P03.SchurFailureStratification",
+      "exit_code": 1,
+      "duration_sec": 105.99,
+      "output_bytes": 2010217
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 103312,
+      "git_blob_sha": "040cf75ba85374b17a21428de654357e70a825e4"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 998.07
+}
