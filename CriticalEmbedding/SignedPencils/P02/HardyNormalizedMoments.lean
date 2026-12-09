@@ -55,6 +55,7 @@ private theorem moment_factorial_product {m : ℕ} (hm : 0 < m) (a : Fin m → �
   | h n ih =>
     by_cases ha : a = 0
     · subst a
+      rw [← hn₀]
       simp [totalDegree,monoFactorial]
     obtain ⟨i,hi⟩ := Function.ne_iff.mp ha
     let b (j : Fin m) := if j = i then a j-1 else a j
@@ -62,9 +63,8 @@ private theorem moment_factorial_product {m : ℕ} (hm : 0 < m) (a : Fin m → �
       funext j
       by_cases hj : j = i
       · subst j
-        simp only [Pi.add_apply,monomialUnitIndex,b,if_pos rfl]
         change a i ≠ 0 at hi
-        omega
+        simpa [monomialUnitIndex,b] using (show a i = 1 + (a i-1) by omega)
       · simp [b,monomialUnitIndex,hj]
     have hn : n = totalDegree b+1 := hn₀.symm.trans (by rw [hb,totalDegree_succ])
     have hh := ih (totalDegree b) (by omega) b rfl
@@ -76,7 +76,7 @@ private theorem moment_factorial_product {m : ℕ} (hm : 0 < m) (a : Fin m → �
     have hden : (Nat.factorial (totalDegree a + (m-1)) : ℝ) = d*p := by
       rw [hb,totalDegree_succ,show totalDegree b + 1 + (m-1) = totalDegree b + (m-1) + 1 by omega,
         Nat.factorial_succ,Nat.cast_mul,hcast]
-    rw [hden,hb,monoFactorial_succ]
+    rw [← hn₀,hden,hb,monoFactorial_succ]
     calc
       _ = p * (d * sphereMonomialMoment (monomialUnitIndex i+b)) := by ring
       _ = (b i + 1 : ℝ) * (p * sphereMonomialMoment b) := by 
@@ -97,7 +97,8 @@ theorem normalizedHardySurfaceMeasure_probability {m : ℕ} (hm : 0 < m) :
     intro hz
     simp [Measure.real,hz] at h0
   constructor
-  simp [normalizedHardySurfaceMeasure,Measure.smul_apply,hμ,measure_ne_top]
+  rw [normalizedHardySurfaceMeasure, Measure.smul_apply]
+  exact ENNReal.inv_mul_cancel hμ (measure_ne_top (hardySurfaceMeasure m) univ)
 
 theorem normalizedHardySphere_monomial_integral {m : ℕ} (hm : 0 < m) (a : Fin m → ℕ) :
     ∫ z, ‖sphereMonomial a z‖^2 ∂(normalizedHardySurfaceMeasure m) =
@@ -114,3 +115,4 @@ theorem normalizedHardySphere_monomial_integral {m : ℕ} (hm : 0 < m) (a : Fin 
   field_simp [h0,hd] <;> linear_combination moment_factorial_product hm a
 
 end CriticalEmbedding.SignedPencils.P02
+
