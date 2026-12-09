@@ -162,7 +162,7 @@ theorem integerReturn_telescope {L : ℕ} (w : ℂ) (P R : Fin (L+1) → ℂ)
   rw [Finset.sum_neg_distrib]
   abel
 
-variable {n : ℕ} {M ι : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+variable {n : ℕ} {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M]
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
@@ -187,15 +187,15 @@ private theorem integerReturn_metric_sum {J : Type*} (I : Finset J) (G : M → Y
     let p := inverseChartTangent e z a
     let q := inverseChartTangent e z b
     let D := actualVelocity (I := IM) G x
-    change inner ℝ (D p) (actualVelocity (I := IM) (U+V) x q) +
-      inner ℝ (actualVelocity (I := IM) (U+V) x p) (D q) = _
+    change inner ℝ («D» p) (actualVelocity (I := IM) (U+V) x q) +
+      inner ℝ (actualVelocity (I := IM) (U+V) x p) («D» q) = _
     have vel : actualVelocity (I := IM) (U+V) x = actualVelocity (I := IM) U x + actualVelocity (I := IM) V x :=
       ambientDerivative_add U V hu hv x
     rw [vel]
-    change inner ℝ (D p) (actualVelocity (I := IM) U x q + actualVelocity (I := IM) V x q) +
-      inner ℝ (actualVelocity (I := IM) U x p + actualVelocity (I := IM) V x p) (D q) =
-      (inner ℝ (D p) (actualVelocity (I := IM) U x q) + inner ℝ (actualVelocity (I := IM) U x p) (D q)) +
-      (inner ℝ (D p) (actualVelocity (I := IM) V x q) + inner ℝ (actualVelocity (I := IM) V x p) (D q))
+    change inner ℝ («D» p) (actualVelocity (I := IM) U x q + actualVelocity (I := IM) V x q) +
+      inner ℝ (actualVelocity (I := IM) U x p + actualVelocity (I := IM) V x p) («D» q) =
+      (inner ℝ («D» p) (actualVelocity (I := IM) U x q) + inner ℝ (actualVelocity (I := IM) U x p) («D» q)) +
+      (inner ℝ («D» p) (actualVelocity (I := IM) V x q) + inner ℝ (actualVelocity (I := IM) V x p) («D» q))
     rw [inner_add_right,inner_add_left]
     ring
   induction I using Finset.induction_on with
