@@ -44,7 +44,7 @@ def NativeGridSeedCosts.det (K : NativeGridSeedCosts) (i : Fin 3) : ℝ≥0 :=
 def nativeGridCountRate (B : Type*) [Fintype B] (n : ℕ) : ℝ≥0 :=
   (Fintype.card B:ℝ≥0)*2^n
 
-variable (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J ℝ (StrongDual ℝ X))
+variable (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J ℝ (StrongDual ℝ (E n)))
   (basis : Module.Basis J ℝ F)
 
 /-- The gain and the slow velocity rate belong to the same preselected
@@ -379,10 +379,10 @@ theorem prepaidGridWord_into_later_weight (r m d : ℕ) (R : Fin 3 → MixedInve
   exact ⟨fee,lowerPurchasedVelocity jr degree,lowerPurchasedVelocity ji degree,charge⟩
 
 section Grid
-variable (base : Base → OpenPartialHomeomorph M X) (window : Base → Set M) (o : Base → X)
+variable (base : Base → OpenPartialHomeomorph M (E n)) (window : Base → Set M) (o : Base → E n)
   (s : {a : ℝ // 0 < a}) (I : Finset (Base × (Fin n → ℤ)))
-  (site : Site) (phase : κ → M → ℝ) (wavelength : κ → ℝ) (R : Fin 3 → MixedInverseRates)
-  (K : NativeGridSeedCosts) (r m : ℕ) (U B C : Weight) (i : Fin 3)
+  (site : MixedPhysicalSite κ ι n M) (phase : κ → M → ℝ) (wavelength : κ → ℝ) (R : Fin 3 → MixedInverseRates)
+  (K : NativeGridSeedCosts) (r m : ℕ) (U B C : MixedPhysicalWeight κ n M) (i : Fin 3)
   (cover : MixedPrimaryCover (site.withMaterialPhases phase wavelength) U)
   (grid : MixedFourierCells (Cut := I) (S := S) (F := F) (q := q)
     (site.withMaterialPhases phase wavelength) U B C i)
@@ -607,7 +607,7 @@ section ReservedOrder
 
 variable {Cuts : Type*} [DecidableEq Cuts]
 variable (r m N : ℕ) (R : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts) (count : ℝ≥0)
-variable (L : Site) (U : Weight) (cover : MixedPrimaryCover L U)
+variable (L : MixedPhysicalSite κ ι n M) (U : MixedPhysicalWeight κ n M) (cover : MixedPrimaryCover L U)
 local notation "depthₕ" => nativeGridFeedbackDepth n r
 local notation "gradeₕ" => quarticFeedbackBase (max m N) depthₕ
 local notation "paramsₕ" => nativeGridFeedbackParameters (κ := κ) (ι := ι) (q := q) (M := M)

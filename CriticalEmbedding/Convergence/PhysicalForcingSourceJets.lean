@@ -36,7 +36,7 @@ structure ForcingJet {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 namespace ForcingJet
 variable {V P Q : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup P] [NormedSpace ℝ P] [NormedAddCommGroup Q] [NormedSpace ℝ Q]
-  {N : ℕ} {ell : Pos} {U Z : Set X} {f g : X → V} {C D : ℝ}
+  {N : ℕ} {ell : Pos} {U Z : Set (E n)} {f g : (E n) → V} {C D : ℝ}
 
 theorem zero : ForcingJet N ell U Z (0 : X → V) 0 := by
   refine ⟨contDiffOn_const,contDiffOn_const,le_rfl,?_⟩
@@ -581,7 +581,7 @@ theorem ForcingEnvelopePrices.sum {I : Type*} {N : ℕ} {ell : Pos} {U Z : Set X
 
 namespace PhysicalReturnWordPiece
 variable {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
-    {q : ℕ} {F : M → Y} {e : OpenPartialHomeomorph M X} {m : Label} {φ : κ → X → ℝ} {λ₀ : κ → ℝ}
+    {q : ℕ} {F : M → (E (criticalDim n))} {e : OpenPartialHomeomorph M (E n)} {m : (κ →₀ ℤ)} {φ : κ → (E n) → ℝ} {λ₀ : κ → ℝ}
 
 /-- Consume the original source-dependent envelopes of the mixed inverse,
 through its last finite feedback. The only spatial inputs are the slower

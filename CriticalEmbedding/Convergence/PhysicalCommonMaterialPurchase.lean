@@ -44,7 +44,7 @@ theorem le_commonMaterialDeterminantPrice (p : Fin 3 → Pos) (i : Fin 3) :
   · exact (le_max_left _ _).trans (le_max_right _ _)
   · exact (le_max_right _ _).trans (le_max_right _ _)
 
-variable (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J ℝ (StrongDual ℝ X)) (u : Module.Basis J ℝ F)
+variable (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J ℝ (StrongDual ℝ (E n))) (u : Module.Basis J ℝ F)
 variable (inverse : Fin 3 → MixedInverseRates) (kernel : Fin 3 → MaterialGridKernelCosts) (cost : NativeGridSeedCosts)
 local notation "frac" => commonMaterialSpectralFraction (fun i ↦ (kernel i).spectralFraction j β u (inverse i))
 local notation "price" => commonMaterialDeterminantPrice cost.determinant
@@ -99,8 +99,8 @@ theorem commonMaterialGridCap_fourth_price {h : ℝ} (positive : 0 < h)
 
 end CommonCap
 
-variable (L : Site) {B : ℕ → TransferBlock} {metric : ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)}
-  {Fstar : M → Y} {σ : ℝ} {r : ℕ} {p : PhysicalIterationState (n := n) (M := M)}
+variable (L : (MixedPhysicalSite κ ι n M)) {B : ℕ → TransferBlock} {metric : ContMDiffRiemannianMetric 𝓘(ℝ,E n) ∞ (E n) (TangentSpace 𝓘(ℝ,E n) : M → Type _)}
+  {Fstar : M → (E (criticalDim n))} {σ : ℝ} {r : ℕ} {p : PhysicalIterationState (n := n) (M := M)}
 local notation "windows₀" => (⟨L.window,L.closed,L.inside⟩ : MixedPriceGeometry L.atlas)
 variable (m : ℕ)
 local notation "depth₀" => nativeGridFeedbackDepth n r
@@ -148,16 +148,16 @@ theorem PhysicalIterationStandard.exists_common_material_grid
     x Δ collar (fun c l ↦ ⟨right c l,(floors c l).1,locality c l⟩) material
 
 section ActualStage
-variable (site : Site) (phase : κ → M → ℝ) (wave : κ → ℝ) (r m : ℕ)
+variable (site : (MixedPhysicalSite κ ι n M)) (phase : κ → M → ℝ) (wave : κ → ℝ) (r m : ℕ)
 local notation "siteₐ" => site.withMaterialPhases phase wave
 local notation "winₐ" => (⟨site.window,site.closed,site.inside⟩ : MixedPriceGeometry site.atlas)
 local notation "Pₐ" => pricedGridParameters (κ := κ) (q := q) j β u site.atlas winₐ r m raw cost
 local notation "depthₐ" => nativeGridFeedbackDepth n r
-variable (o : ι → X) (b : Pos) (box : Finset (Fin n → ℤ))
+variable (o : ι → (E n)) (b : Pos) (box : Finset (Fin n → ℤ))
 local notation "Iₐ" => (Finset.univ ×ˢ box : Finset (ι × (Fin n → ℤ)))
 local notation "Bₐ" => (fun c : Iₐ ↦ physicalGridSourceBody site.atlas site.center site.scale o b c.val.1 c.val.2)
 local notation "centerₐ" => (fun c : Iₐ ↦ nativeGridCenter (o c.val.1) b c.val.2)
-variable (U : Weight) (cover : MixedPrimaryCover siteₐ U) (V Z : Weight) (i : Fin 3)
+variable (U : (MixedPhysicalWeight κ n M)) (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) U) (V Z : (MixedPhysicalWeight κ n M)) (i : Fin 3)
 local notation "Nₐ" => quarticFeedbackSourceOrder m depthₐ i
 local notation "paletteₐ" => (fun c : Iₐ ↦ fourierCellPrimaryPalette siteₐ U cover c.val.1
   (nativeGridPaletteWindow siteₐ o b c.val.1 c.val.2))
@@ -262,8 +262,8 @@ theorem CommonGridMaterialData.exists_stage_preserving_exponent
 end ActualStage
 
 section ThreeWeights
-variable (site : Site) (phase : κ → M → ℝ) (wave : κ → ℝ) (r m : ℕ)
-  (o : ι → X) (b : Pos) (box : Finset (Fin n → ℤ))
+variable (site : (MixedPhysicalSite κ ι n M)) (phase : κ → M → ℝ) (wave : κ → ℝ) (r m : ℕ)
+  (o : ι → (E n)) (b : Pos) (box : Finset (Fin n → ℤ))
 local notation "L₃" => site.withMaterialPhases phase wave
 local notation "w₃" => (⟨site.window,site.closed,site.inside⟩ : MixedPriceGeometry site.atlas)
 local notation "P₃" => pricedGridParameters (κ := κ) (q := q) j β u site.atlas w₃ r m raw cost
@@ -271,7 +271,7 @@ local notation "d₃" => nativeGridFeedbackDepth n r
 local notation "K₃" => cost.physicalAtlasPrices site.atlas site.window site.closed site.inside r m
 local notation "c₃" => prepaidGridRates (κ := κ) (ι := ι) (q := q) (M := M) j β u r m d₃ buffered K₃ (nativeGridCountRate ι n) P₃
 local notation "I₃" => (Finset.univ ×ˢ box : Finset (ι × (Fin n → ℤ)))
-variable (U : Weight) (cover : MixedPrimaryCover L₃ U)
+variable (U : (MixedPhysicalWeight κ n M)) (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) U)
 local notation "raw₃" => CommonGridMaterialData (q := q) j β u inverse kernel cost site phase wave r m o b box U cover
 local notation "stage₃" => (fun (i : Fin 3) (V Z : Weight) ↦ MixedStageInput (Cut := I₃) (q := q)
   j β u L₃ (buffered i) (c₃ i) (quarticFeedbackBase m d₃ i) d₃ U V Z i cover)
@@ -344,7 +344,7 @@ variable {Θ Vₘ : Type*} [MeasurableSpace Θ] [NormedAddCommGroup Vₘ] [Inner
 local notation "Key" => (ℕ ⊕ ℕ)
 variable {Index Param : Type*} [Fintype Index] [NormedAddCommGroup Param] [NormedSpace ℝ Param]
   (menu : PrimaryChirpedMenu Index Param n) (site : MixedPhysicalSite Key ι n M) (origin : Θ → ι)
-  (center : Θ → X) (ξ : Θ → StrongDual ℝ X) (spatial : Θ → Pos)
+  (center : Θ → (E n)) (ξ : Θ → StrongDual ℝ (E n)) (spatial : Θ → Pos)
   (target : ∀ θ, primaryCutoffBody menu.cutoff (center θ) (spatial θ) ⊆ (site.chart (origin θ)).target)
   (windows : ∀ θ, (site.chart (origin θ)).symm '' primaryCutoffBody menu.cutoff (center θ) (spatial θ) ⊆ site.window (origin θ))
   (coordinate : Θ → Param) (factor : Θ → ℝ) (rule : PositiveMomentRule μ φ N)
@@ -511,9 +511,119 @@ theorem exists_grid_word_untransport_L2_price
   intro j hj z hz
   simpa only [div_self ell.property.ne',one_pow,one_mul] using tested.2.2.1 j hj z hz
 
+/-- Buy a finite source order for every derivative of a fixed Hermite
+operator up to the requested output order. The source is the actual
+zero extension of the same tested rows, and its original grid support
+pays the radius loss in the oscillator coordinates. -/
+theorem exists_grid_word_untransport_jet_price
+    (T : SchwartzMap X ℂ →L[ℝ] SchwartzMap X ℂ) (R : ℝ) (hR : 1 ≤ R) (outOrder : ℕ) :
+    ∃ K N : ℕ, ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (m : ℝ) (ξ : X →L[ℝ] ℝ) (B : X →L[ℝ] X →L[ℝ] ℝ) (e : X ≃L[ℝ] X),
+      ‖(m,ξ,B,(0 : X))‖ ≤ R → ‖e.toContinuousLinearMap‖ ≤ R → ‖e.symm.toContinuousLinearMap‖ ≤ R →
+      ∀ (L : Site) (o : ι → X) (mesh : Pos) (cell : Fin n → ℤ)
+        (D : MixedIntegerWord κ ι S F n q) (c : X) (ell d : Pos)
+        (opened : IsOpen D.domain) (inside : D.samples ⊆ D.domain)
+        (compact : IsCompact D.outerBody) (body : D.outerBody ⊆ D.samples),
+      D.outerBody ⊆ physicalGridSourceBody L.atlas L.center L.scale o mesh D.source cell →
+      ∀ (hu : 0 ≤ D.seed)
+        (paid : IntegerReturnInput D.domain D.samples D.outerBody ell N D.seed D.forcing)
+        (p q' : X → S) (Lre Lim : ℝ →L[ℝ] ℂ) (P Q : ℝ)
+        (jp : ForcingJet N ell D.domain D.samples p P) (jq : ForcingJet N ell D.domain D.samples q' Q),
+      let f := integerReturnInput_rescaledSchwartz opened inside compact body hu paid Lre Lim jp jq c d
+      let radius := materialGridRadius n mesh + dist (nativeGridCenter (o D.source) mesh cell) c
+      let price := ‖Lre‖*((2:ℝ)^N*D.seed*P) + ‖Lim‖*((2:ℝ)^N*D.seed*Q)
+      ForcingJet outOrder ⟨1,one_pos⟩ univ univ
+        (T (physicalSchwartzUntransport m ξ B e 0 f.1) : X → ℂ)
+        (C*(max 1 (radius/(d:ℝ)))^K*(max 1 ((d:ℝ)/(ell:ℝ)))^N*price) := by
+  classical
+  let seminorms := schwartzSeminormFamily ℝ X ℂ
+  let output : Finset (ℕ × ℕ) := Finset.Iic (0,outOrder)
+  choose inputs fee _hne operatorPrice using
+    fun i : ℕ × ℕ ↦ physicalSchwartz_finite_seminorm_price T i.1 i.2
+  let slots := output.biUnion inputs
+  let opFee := ∑ i ∈ output, (fee i : ℝ)
+  have ho : 0 ≤ opFee := Finset.sum_nonneg fun i _ ↦ (fee i).property
+  have onOperator (v : SchwartzMap X ℂ) :
+      (output.sup seminorms) (T v) ≤ opFee*(slots.sup seminorms) v := by
+    apply Seminorm.finset_sup_apply_le (mul_nonneg ho (apply_nonneg _ _))
+    intro i hi
+    have subset : inputs i ⊆ slots := fun a ha ↦ Finset.mem_biUnion.mpr ⟨i,hi,ha⟩
+    have unit : (fee i : ℝ) ≤ opFee := Finset.single_le_sum (fun j _ ↦ (fee j).property) hi
+    have bound : seminorms i (T v) ≤ (fee i : ℝ)*((inputs i).sup seminorms) v := operatorPrice i v
+    exact bound.trans (mul_le_mul unit (Seminorm.le_def.1 (Finset.sup_mono subset) v)
+      (apply_nonneg _ _) ho)
+  choose loss cost hc inversePrice using fun i : ℕ × ℕ ↦
+    physicalSchwartzUntransport_centered_uniform_prices (X := X) R hR i.1 i.2
+  let K := slots.sup (fun i ↦ loss i+i.1)
+  let N := slots.sup Prod.snd
+  let invFee := ∑ i ∈ slots, cost i
+  have hiFee : 0 ≤ invFee := Finset.sum_nonneg fun i _ ↦ hc i
+  refine ⟨K,N,opFee*invFee,mul_nonneg ho hiFee,?_⟩
+  intro m ξ B e hm he hei L o mesh cell D c ell d opened inside compact body inCell
+    hu paid p q' Lre Lim P Q jp jq f radius price
+  let source := integerReturnTestedSource D.domain D.forcing p q' Lre Lim
+  have tested := integerReturnInput_tested_source_jets D.domain D.samples D.outerBody opened inside
+    compact.isClosed body ell ell N D.seed hu D.forcing paid p q' Lre Lim P Q jp jq
+  have supported : tsupport source ⊆ closedBall c radius := by
+    intro z hz
+    have near := Metric.mem_ball.1 (physicalGridSourceBody_ball L o mesh D.source cell (inCell (tested.2.1 hz)))
+    exact Metric.mem_closedBall.2 ((dist_triangle z (nativeGridCenter (o D.source) mesh cell) c).trans
+      (add_le_add_right near.le _))
+  have nonnegative : 0 ≤ price := add_nonneg
+    (mul_nonneg (norm_nonneg _) (mul_nonneg (mul_nonneg (by positivity) hu) jp.budget.2.1))
+    (mul_nonneg (norm_nonneg _) (mul_nonneg (mul_nonneg (by positivity) hu) jq.budget.2.1))
+  let v := physicalSchwartzUntransport m ξ B e 0 f.1
+  let sourceBox := ((Finset.Iic (K,N)).sup seminorms) f.1
+  have hbox : 0 ≤ sourceBox := apply_nonneg _ _
+  have onInverse : (slots.sup seminorms) v ≤ invFee*sourceBox := by
+    apply Seminorm.finset_sup_apply_le (mul_nonneg hiFee hbox)
+    intro i hi
+    have weight : loss i+i.1 ≤ K := Finset.le_sup hi
+    have order : i.2 ≤ N := Finset.le_sup hi
+    have rectangle : Finset.Iic (loss i+i.1,i.2) ⊆ Finset.Iic (K,N) := by
+      intro a ha
+      have h := Finset.mem_Iic.mp ha
+      exact Finset.mem_Iic.mpr ⟨h.1.trans weight,h.2.trans order⟩
+    exact (inversePrice i m ξ B e hm he hei f.1).trans (mul_le_mul
+      (Finset.single_le_sum (fun j _ ↦ hc j) hi)
+      (Seminorm.le_def.1 (Finset.sup_mono rectangle) f.1) (apply_nonneg _ _) hiFee)
+  have ratio : 1 ≤ max 1 ((d:ℝ)/(ell:ℝ)) := le_max_left _ _
+  have sourcePrice : sourceBox ≤ (max 1 (radius/(d:ℝ)))^K*
+      ((max 1 ((d:ℝ)/(ell:ℝ)))^N*price) := by
+    apply physicalSchwartzRescaledSource_rectangle K N c d radius d.property source f.1 f.2 supported _
+      (mul_nonneg (pow_nonneg (zero_le_one.trans ratio) _) nonnegative)
+    intro j hj z hz
+    have scale : ((d:ℝ)/(ell:ℝ))^j ≤ (max 1 ((d:ℝ)/(ell:ℝ)))^N :=
+      (pow_le_pow_left₀ (div_nonneg d.property.le ell.property.le) (le_max_right _ _) j).trans
+        (pow_le_pow_right₀ ratio hj)
+    have input : (ell:ℝ)^j*‖iteratedFDeriv ℝ j source z‖ ≤ price := by
+      simpa only [div_self ell.property.ne',one_pow,one_mul] using tested.2.2.1 j hj z hz
+    calc
+      _ = ((d:ℝ)/(ell:ℝ))^j*((ell:ℝ)^j*‖iteratedFDeriv ℝ j source z‖) := by
+        rw [← mul_assoc,← mul_pow,div_mul_cancel₀ (d:ℝ) ell.property.ne']
+      _ ≤ _ := mul_le_mul scale input
+        (mul_nonneg (pow_nonneg ell.property.le _) (norm_nonneg _))
+        (pow_nonneg (zero_le_one.trans ratio) _)
+  have entire : (output.sup seminorms) (T v) ≤
+      (opFee*invFee)*(max 1 (radius/(d:ℝ)))^K*(max 1 ((d:ℝ)/(ell:ℝ)))^N*price := by
+    calc
+      _ ≤ opFee*(invFee*((max 1 (radius/(d:ℝ)))^K*((max 1 ((d:ℝ)/(ell:ℝ)))^N*price))) :=
+        (onOperator v).trans (mul_le_mul_of_nonneg_left
+          (onInverse.trans (mul_le_mul_of_nonneg_left sourcePrice hiFee)) ho)
+      _ = _ := by ring
+  have smooth : ContDiffOn ℝ ∞ (T v : X → ℂ) univ := ((T v).smooth ⊤).contDiffOn
+  refine ⟨smooth,smooth.of_le (by simp),(apply_nonneg _ _).trans entire,?_⟩
+  intro j hj z _
+  have slot : (0,j) ∈ output := Finset.mem_Iic.mpr ⟨le_rfl,hj⟩
+  have selected : seminorms (0,j) (T v) ≤ (output.sup seminorms) (T v) :=
+    Seminorm.le_def.1 (Finset.le_sup slot) (T v)
+  have point := (SchwartzMap.le_seminorm ℝ 0 j (T v) z).trans (selected.trans entire)
+  simpa only [pow_zero,one_mul,one_pow] using point
+
 end HermiteSource
 
 #print axioms exists_grid_word_untransport_L2_price
+#print axioms exists_grid_word_untransport_jet_price
 #print axioms commonMaterialGridCap_spec
 #print axioms commonMaterialGridCap_fourth_price
 #print axioms MaterialGridReturn.normalized_fourth_tensor_under_common_cap

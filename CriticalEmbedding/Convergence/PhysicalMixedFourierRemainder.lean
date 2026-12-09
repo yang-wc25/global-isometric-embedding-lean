@@ -446,9 +446,9 @@ def MixedFourierCells.of_previous (L : Site) (U V Z : Weight) (i : Fin 3) (P : M
     (fun bad ↦ by omega) y hy a active
 
 namespace MixedFourierCells
-variable (site : Site) (phase : κ → M → ℝ) (wave : κ → ℝ) (U V Z : Weight) (i : Fin 3)
+variable (site : (MixedPhysicalSite κ ι n M)) (phase : κ → M → ℝ) (wave : κ → ℝ) (U V Z : (MixedPhysicalWeight κ n M)) (i : Fin 3)
 local notation "Lₚ" => site.withMaterialPhases phase wave
-variable (G : MixedFourierCells (Cut := Cut) (S := S) (F := F) (q := q) Lₚ U V Z i)
+variable (G : MixedFourierCells (Cut := Cut) (S := S) (F := F) (q := q) (site.withMaterialPhases phase wave) U V Z i)
 local notation "labels" => (fun c ↦ selectedReturnWordSet (G.palette c) (i.val+2) (G.window c) (Lₚ.forcing U V Z i (G.origin c)))
 local notation "slots" => Fintype.card (MixedGridEntries labels)
 
@@ -457,8 +457,8 @@ def words (j : S ≃ₗ[ℝ] SymmetricSquare X) (a : Fin slots) : Word :=
   let c := mixedGridCell labels a
   raw.withFoldedSource j Lₚ U V Z i (fun y ↦ G.partition c ((Lₚ.chart (G.origin c)).symm y))
 
-variable (j : S ≃ₗ[ℝ] SymmetricSquare X)
-  (d m : ℕ) (gain price T δ : ℝ) (meanValue : ι → X → ℝ) (meanError : ι → X → ℕ → ℝ)
+variable (j : S ≃ₗ[ℝ] SymmetricSquare (E n))
+  (d m : ℕ) (gain price T δ : ℝ) (meanValue : ι → (E n) → ℝ) (meanError : ι → (E n) → ℕ → ℝ)
 local notation "Dₚ" => mixedComponentData (G.words site phase wave U V Z i j) j Lₚ.chart d m Lₚ.slope
   Lₚ.amplitude gain price T δ meanValue meanError
 local notation "Qₚ" => mixedChartSelection Lₚ.demand U V Z Lₚ.phase Lₚ.wavelength i

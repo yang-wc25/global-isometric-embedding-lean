@@ -214,8 +214,8 @@ theorem cubic_formalMean_zero_of_quadratic_labels (L : Site) (U V Z : Weight) (c
   rw [cross u v,right]
   simp
 
-variable (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
-  (site : Site) (phase : κ → M → ℝ) (wave : κ → ℝ) (r m : ℕ)
+variable (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J ℝ (StrongDual ℝ (E n))) (basis : Module.Basis J ℝ F)
+  (site : (MixedPhysicalSite κ ι n M)) (phase : κ → M → ℝ) (wave : κ → ℝ) (r m : ℕ)
   (rawRates : Fin 3 → MixedInverseRates) (rawCost : NativeGridSeedCosts)
 local notation "L" => site.withMaterialPhases phase wave
 local notation "d" => nativeGridFeedbackDepth n r
@@ -307,17 +307,17 @@ def selectedGridComponents_cubicMeanData {Cut : Type*} [Fintype Cut]
   let entry := mixedGridIndex labels a
   exact ⟨origin entry.1,palette entry.1,cell entry.1,entry.2.property⟩
 
-variable (o : ι → X) (b : Pos) (box : Finset (Fin n → ℤ))
+variable (o : ι → (E n)) (b : Pos) (box : Finset (Fin n → ℤ))
   (enough : ∀ a x, x ∈ tsupport (site.atlas.part a) → gridCardinalStencil (nativeChart (site.chart a) (o a) b x) ⊆ box)
 local notation "Cuts" => (Finset.univ ×ˢ box : Finset (ι × (Fin n → ℤ)))
 local notation "partition" => physicalGridPartition site.atlas site.center site.scale o b box enough
 local notation "body" => (fun t : Cuts ↦ physicalGridSourceBody site.atlas site.center site.scale o b t.val.1 t.val.2)
 local notation "search" => (fun t : Cuts ↦ nativeGridPaletteWindow L o b t.val.1 t.val.2)
-variable (U : Weight) (cover : MixedPrimaryCover L U)
+variable (U : (MixedPhysicalWeight κ n M)) (cover : MixedPrimaryCover L U)
 local notation "palette" => (fun t : Cuts ↦ fourierCellPrimaryPalette L U cover t.val.1 (search t))
 
 section SelectedAssembly
-variable (V Z : Weight) (i : Fin 3)
+variable (V Z : (MixedPhysicalWeight κ n M)) (i : Fin 3)
 local notation "base" => (fun c : Cuts ↦ c.val.1)
 local notation "labels" => (fun c : Cuts ↦ selectedReturnWordSet (palette c) (i.val+2) (body c) (L.forcing U V Z i (base c)))
 local notation "slotCount" => Fintype.card (MixedGridEntries labels)
@@ -1219,7 +1219,7 @@ variable {Θ Vₘ : Type*} [MeasurableSpace Θ] [NormedAddCommGroup Vₘ] [Inner
 local notation "Key" => (ℕ ⊕ ℕ)
 variable {Index Param : Type*} [Fintype Index] [NormedAddCommGroup Param] [NormedSpace ℝ Param]
   (menu : PrimaryChirpedMenu Index Param n) (base : MixedPhysicalSite Key ι n M) (origin : Θ → ι)
-  (center : Θ → X) (ξ : Θ → StrongDual ℝ X) (spatial : Θ → Pos)
+  (center : Θ → (E n)) (ξ : Θ → StrongDual ℝ (E n)) (spatial : Θ → Pos)
   (target : ∀ θ, primaryCutoffBody menu.cutoff (center θ) (spatial θ) ⊆ (base.chart (origin θ)).target)
   (windows : ∀ θ, (base.chart (origin θ)).symm '' primaryCutoffBody menu.cutoff (center θ) (spatial θ) ⊆ base.window (origin θ))
   (coordinate : Θ → Param) (factor : Θ → ℝ) (rule : PositiveMomentRule μ φ N)

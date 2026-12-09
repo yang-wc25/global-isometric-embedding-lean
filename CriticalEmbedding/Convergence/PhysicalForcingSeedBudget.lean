@@ -1,5 +1,6 @@
 import CriticalEmbedding.Convergence.PhysicalForcingSourceJets
 import CriticalEmbedding.Convergence.PhysicalMixedQuarticChain
+import CriticalEmbedding.Convergence.PhysicalMixedFourierRemainder
 
 /-! Prices of the original two folded stress-dual rows before the mixed
 solve. The normalized slow velocity of a returned mode costs one power
@@ -910,6 +911,90 @@ theorem forcingSeed_observed_mixed_weight_mass {I Cut : Type*} [Fintype I] [Deci
   intro i hi
   exact (nativePaid i hi).chart hh hδ T (transferred i hi).1 (transferred i hi).2
 
+section SelectedGrid
+
+variable {ι Base : Type*} [Fintype Base] [DecidableEq Base]
+variable (L : MixedPhysicalSite κ ι n M) (U V Z : MixedPhysicalWeight κ n M)
+  (cover : MixedPrimaryCover L U) (i : Fin 3)
+variable (base : Base → OpenPartialHomeomorph M (E n)) (originalWindow : Base → Set M)
+  (o : Base → (E n)) (spacing : {s : ℝ // 0 < s}) (I : Finset (Base × (Fin n → ℤ)))
+  (π : SmoothPartitionOfUnity I 𝓘(ℝ,(E n)) M univ)
+  (subordinate : π.IsSubordinate (fun c ↦ nativeGridWindow (base c.val.1) (originalWindow c.val.1)
+    (o c.val.1) spacing c.val.2))
+  (origin : I → ι) (window cell : I → Set (E n))
+local notation "poolₛ" => (Finset.univ.image cover.primary)
+local notation "paletteₛ" => (fun c : I ↦ fourierCellPrimaryPalette L U cover (origin c) (window c))
+local notation "labelsₛ" => (fun c : I ↦ selectedReturnWordSet (paletteₛ c) (i.val+2) (cell c)
+  (L.forcing U V Z i (origin c)))
+local notation "Slotₛ" => Fin (Fintype.card (MixedGridEntries labelsₛ))
+local notation "cutₛ" => mixedGridCell labelsₛ
+local notation "labelₛ" => mixedGridLabel labelsₛ
+variable (source : Slotₛ → ι) (body : Slotₛ → Set (E n))
+  (carried : ∀ a, (L.chart (source a)).symm '' body a ⊆ tsupport (π (cutₛ a)))
+  (b : ι) (z : (E n))
+local notation "activeₛ" => activeIntegerPacketModes L.chart source body b z
+local notation "primaryₛ" => ForcingSeedRate.fixed (U.weight.count : ℝ≥0)
+local notation "cutsₛ" => ForcingSeedRate.fixed ((Fintype.card Base : ℝ≥0)*2^n)
+
+include subordinate carried in
+/-- The fixed list of primary marks covers every whole-cell palette. The
+grid overlap counts the distinct occupied cells, and the dependent grid
+index counts each selected cell and label pair once. -/
+theorem selectedGrid_occupied_seed_geometry :
+    ((poolₛ).card:ℝ) ≤ U.weight.count ∧
+    (((activeₛ).image cutₛ).card:ℝ) ≤ (Fintype.card Base:ℝ)*2^n ∧
+    (∀ a, labelₛ a ∈ integerPrimaryWords poolₛ (i.val+2)) ∧
+    Injective (fun a ↦ (cutₛ a,labelₛ a)) := by
+  classical
+  have marks : (poolₛ).card ≤ U.weight.count :=
+    Finset.card_image_le.trans_eq (by simp)
+  have occupied : (activeₛ).image cutₛ ⊆ π.fintsupport ((L.chart b).symm z) := by
+    intro c hc
+    obtain ⟨a,ha,rfl⟩ := Finset.mem_image.mp hc
+    exact (π.mem_fintsupport_iff _ _).2 (carried a (Finset.mem_filter.mp ha).2)
+  have overlap := (Finset.card_le_card occupied).trans
+    (nativeGrid_partition_overlap base originalWindow o spacing I π subordinate ((L.chart b).symm z))
+  refine ⟨by exact_mod_cast marks,by exact_mod_cast overlap,?_,mixedGridCell_label_injective labelsₛ⟩
+  apply mixedGridLabel_ancestry paletteₛ (i.val+2) cell (fun c ↦ L.forcing U V Z i (origin c)) poolₛ
+  intro c k hk
+  obtain ⟨a,_,rfl⟩ := Finset.mem_image.mp hk
+  exact Finset.mem_image.mpr ⟨a,Finset.mem_univ _,rfl⟩
+
+include subordinate carried in
+/-- Charge the native seeds on these occupied component slots to the
+fixed-mark and native-grid rates, before the chart transport. -/
+theorem selectedGrid_occupied_seed_mass (r : ℕ) (fee : Slotₛ → ℝ) (word : ForcingSeedRate)
+    {h δ τ : ℝ} (hh : 0 < h) (small : h ≤ 1) (hδ : 0 < δ) (hτ : 0 ≤ τ)
+    (each : ∀ a ∈ activeₛ, word.Pays h δ τ r (fee a)) :
+    (mixedActiveSeedRate (i.val+2) primaryₛ cutsₛ word).Pays h δ τ r (∑ a ∈ activeₛ,fee a) := by
+  classical
+  obtain ⟨marks,occupied,ancestry,unique⟩ := selectedGrid_occupied_seed_geometry
+    L U V Z cover i base originalWindow o spacing I π subordinate origin window cell source body carried b z
+  apply forcingSeed_mixed_slot_mass activeₛ ((activeₛ).image cutₛ) cutₛ labelₛ poolₛ (i.val+2) r fee
+    hh small hδ hτ primaryₛ cutsₛ word (ForcingSeedRate.fixed_pays (by positivity) marks)
+    (ForcingSeedRate.fixed_pays (by positivity) (by simpa using occupied))
+    (fun a ha ↦ Finset.mem_image_of_mem _ ha) (fun a _ ↦ ancestry a) unique.injOn each
+
+include subordinate carried in
+/-- Add the actual mean and charted mode fees on this selected grid. The
+fixed-mark and occupied-cut factors are the same as in its native seed
+purchase. The positions outside the observer retain their zero fee. -/
+theorem forcingSeed_observed_selected_grid_weight_mass (r : ℕ) (fees : Option Slotₛ → ℝ) (native : Slotₛ → ℝ)
+    {h δ τ : ℝ} (hh : 0 < h) (small : h ≤ 1) (hδ : 0 < δ) (hτ : 0 ≤ τ)
+    (word mean : ForcingSeedRate) (T : ℝ≥0)
+    (nativePaid : ∀ a ∈ activeₛ, word.Pays h δ τ r (native a))
+    (transferred : ∀ a ∈ activeₛ, 0 ≤ fees (some a) ∧ fees (some a) ≤ (T:ℝ)*native a)
+    (off : ∀ a, a ∉ activeₛ → fees (some a) = 0) (meanPaid : mean.Pays h δ τ r (fees none)) :
+    (mean.plus (mixedActiveSeedRate (i.val+2) primaryₛ cutsₛ ((ForcingSeedRate.fixed T).times word))).Pays
+      h δ τ r (∑ a,fees a) := by
+  apply forcingSeed_weight_mass activeₛ fees off hh small hδ hτ r _ _ meanPaid
+  apply selectedGrid_occupied_seed_mass L U V Z cover i base originalWindow o spacing I π subordinate
+    origin window cell source body carried b z r (fun a ↦ fees (some a)) _ hh small hδ hτ
+  intro a ha
+  exact (nativePaid a ha).chart hh hδ T (transferred a ha).1 (transferred a ha).2
+
+end SelectedGrid
+
 /-- Propagate the actual source receipts in chronological weight order.
 The first prior source feeds the second velocity list, then the second
 source feeds the third list. The mean and occupied-cell rates are supplied
@@ -955,6 +1040,9 @@ theorem exists_seed_feedback_parameters (n r : ℕ) :
 #print axioms elected_fourth_word_rescaled_schwartz
 #print axioms normalized_fourth_seed_fee
 #print axioms forcingSeed_observed_mixed_weight_mass
+#print axioms selectedGrid_occupied_seed_geometry
+#print axioms selectedGrid_occupied_seed_mass
+#print axioms forcingSeed_observed_selected_grid_weight_mass
 #print axioms quarticFoldedSourceRows_prepaid_seed
 #print axioms exists_purchasedWord_seed_rate
 #print axioms forcingSeed_mixed_slot_mass

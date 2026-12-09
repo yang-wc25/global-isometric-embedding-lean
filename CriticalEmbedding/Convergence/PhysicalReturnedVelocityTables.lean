@@ -212,7 +212,7 @@ private theorem seedMass_chart_slot (p s word : ForcingSeedRate) (degree : ℕ) 
 
 section WeightReturns
 variable [Fintype ι] [T2Space M]
-variable (W : Weight) (site : Site) (phase : κ → M → ℝ) (wave : κ → ℝ)
+variable (W : (MixedPhysicalWeight κ n M)) (site : (MixedPhysicalSite κ ι n M)) (phase : κ → M → ℝ) (wave : κ → ℝ)
 local notation "Lᵣ" => site.withMaterialPhases phase wave
 local notation "tabᵣ" => (fun b ↦ WeightCarrierTable.integer W.weight W.label (Lᵣ.phase b) (Lᵣ.wavelength b))
 
@@ -355,14 +355,116 @@ theorem MixedPhysicalWeight.returned_velocity_window_of_modes
   have total := meanPaid.add Lᵣ.positive Lᵣ.small (Real.rpow_pos_of_pos Lᵣ.positive _) hτ pay
   simpa only [Fintype.sum_option,Option.elim',add_comm] using total
 
+section SelectedGridReturns
+
+variable {Base : Type*} [Fintype Base] [DecidableEq Base]
+variable (U V Z : (MixedPhysicalWeight κ n M)) (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) U) (i : Fin 3)
+variable (base : Base → OpenPartialHomeomorph M (E n)) (originalWindow : Base → Set M)
+  (o : Base → (E n)) (spacing : Pos) (I : Finset (Base × (Fin n → ℤ)))
+  (π : SmoothPartitionOfUnity I 𝓘(ℝ,E n) M univ)
+  (subordinate : π.IsSubordinate (fun c ↦ nativeGridWindow (base c.val.1) (originalWindow c.val.1)
+    (o c.val.1) spacing c.val.2))
+  (origin : I → ι) (window cell : I → Set (E n))
+local notation "gridLabels" => (fun c : I ↦ selectedReturnWordSet
+  (fourierCellPrimaryPalette Lᵣ U cover (origin c) (window c)) (i.val+2) (cell c)
+  (Lᵣ.forcing U V Z i (origin c)))
+local notation "GridSlot" => Fin (Fintype.card (MixedGridEntries gridLabels))
+local notation "gridCut" => mixedGridCell gridLabels
+variable (countEq : W.weight.count = Fintype.card (MixedGridEntries gridLabels))
+local notation "gridSlot" => Fin.cast countEq
+variable (source : GridSlot → ι) (domain samples body : GridSlot → Set (E n))
+local notation "originalSlots" => activeIntegerPacketModes Lᵣ.chart
+  (fun a : Fin W.weight.count ↦ source (gridSlot a)) (fun a ↦ body (gridSlot a))
+local notation "cutRate" => ForcingSeedRate.fixed ((Fintype.card Base : ℝ≥0)*2^n)
+
+include subordinate in
+/-- Return the selected grid modes of this very weight. Its label and the
+support of each of its two fields identify its original partition cell.
+The fixed material purchase pays the whole primary list. -/
+theorem MixedPhysicalWeight.returned_velocity_mode_window_on_selected_grid
+    (labels : ∀ a, W.label a = mixedGridLabel gridLabels (gridSlot a))
+    (geometry : ∀ a, IsOpen (domain a) ∧ body a ⊆ samples a ∧ samples a ⊆ domain a ∧
+      domain a ⊆ (Lᵣ.chart (source a)).target ∧ (Lᵣ.chart (source a)).symm '' body a ⊆ Lᵣ.window (source a))
+    (support : ∀ a, tsupport (W.weight.realField a) ∪ tsupport (W.weight.imagField a) ⊆
+      (Lᵣ.chart (source (gridSlot a))).symm '' body (gridSlot a))
+    (onCell : ∀ a, tsupport (W.weight.realField a) ∪ tsupport (W.weight.imagField a) ⊆
+      tsupport (π (gridCut (gridSlot a))))
+    (N : ℕ) (v : Pos) (hv : (v:ℝ) ≤ 1) (fee seed : Fin W.weight.count → ℝ)
+    (native : ∀ a, let t := gridSlot a; let e := Lᵣ.chart (source t)
+      ForcingJet N v (domain t) (samples t) (fun x ↦ (fullIntegerVelocityOperators (tabᵣ (source t)) e x (some a)).1) (fee a) ∧
+      ForcingJet N v (domain t) (samples t) (fun x ↦ (fullIntegerVelocityOperators (tabᵣ (source t)) e x (some a)).2) (fee a))
+    (chart : ℝ≥0) (chartBudget : returnedVelocityChartPrice
+      (Lᵣ.atlas.returnedVelocityTransition Lᵣ.window Lᵣ.closed Lᵣ.inside N) N ≤ chart)
+    (r : ℕ) (primary incoming slot : ForcingSeedRate) (τ : ℝ) (hτ : 0 ≤ τ)
+    (b : ι) (z : X) (hz : z ∈ Lᵣ.obs b)
+    (globalCount : primary.Pays Lᵣ.amplitude Lᵣ.δ τ 0 (U.weight.count:ℝ))
+    (seedPaid : ∀ a ∈ originalSlots b z, incoming.Pays Lᵣ.amplitude Lᵣ.δ τ r (seed a))
+    (single : ∀ a ∈ originalSlots b z, fee a ≤ seed a*slot.value Lᵣ.amplitude Lᵣ.δ τ 1) :
+    ∃ O : Set X, ∃ fees : Fin W.weight.count → ℝ, IsOpen O ∧ z ∈ O ∧ O ⊆ (Lᵣ.chart b).target ∧
+      (∀ a, ForcingJet N v O {z} (fun x ↦ (fullIntegerVelocityOperators (tabᵣ b) (Lᵣ.chart b) x (some a)).1) (fees a) ∧
+        ForcingJet N v O {z} (fun x ↦ (fullIntegerVelocityOperators (tabᵣ b) (Lᵣ.chart b) x (some a)).2) (fees a)) ∧
+      (mixedActiveSeedRate (i.val+2) primary cutRate
+        ((ForcingSeedRate.fixed chart).times (incoming.times slot))).Pays Lᵣ.amplitude Lᵣ.δ τ (r+1) (∑ a,fees a) := by
+  classical
+  let marked := fun t : GridSlot ↦ body t ∩ (Lᵣ.chart (source t)).symm ⁻¹' tsupport (π (gridCut t))
+  have inCell (t : GridSlot) : (Lᵣ.chart (source t)).symm '' marked t ⊆ tsupport (π (gridCut t)) := by
+    rintro _ ⟨p,hp,rfl⟩
+    exact hp.2
+  obtain ⟨marks,cutCount,ancestry,unique⟩ := selectedGrid_occupied_seed_geometry
+    Lᵣ U V Z cover i base originalWindow o spacing I π subordinate origin window cell source marked inCell b z
+  let active := activeIntegerPacketModes Lᵣ.chart (fun a : Fin W.weight.count ↦ source (gridSlot a))
+    (fun a ↦ marked (gridSlot a)) b z
+  let gridActive := activeIntegerPacketModes Lᵣ.chart source marked b z
+  have earlier (a) (ha : a ∈ active) : a ∈ originalSlots b z :=
+    Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Set.image_mono (show marked (gridSlot a) ⊆ body (gridSlot a)
+      from Set.inter_subset_left)) (Finset.mem_filter.mp ha).2⟩
+  have cuts : active.image (fun a ↦ gridCut (gridSlot a)) ⊆ gridActive.image gridCut := by
+    intro c hc
+    obtain ⟨a,ha,rfl⟩ := Finset.mem_image.mp hc
+    exact Finset.mem_image.mpr ⟨gridSlot a,Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp ha).2⟩,rfl⟩
+  have cutBound : ((active.image (fun a ↦ gridCut (gridSlot a))).card:ℝ) ≤ (Fintype.card Base:ℝ)*2^n :=
+    (show ((active.image (fun a ↦ gridCut (gridSlot a))).card:ℝ) ≤ ((gridActive.image gridCut).card:ℝ)
+      by exact_mod_cast Finset.card_le_card cuts).trans cutCount
+  have localGeometry (a : Fin W.weight.count) :
+      IsOpen (domain (gridSlot a)) ∧ marked (gridSlot a) ⊆ samples (gridSlot a) ∧
+      samples (gridSlot a) ⊆ domain (gridSlot a) ∧
+      domain (gridSlot a) ⊆ (Lᵣ.chart (source (gridSlot a))).target ∧
+      (Lᵣ.chart (source (gridSlot a))).symm '' marked (gridSlot a) ⊆ Lᵣ.window (source (gridSlot a)) := by
+    obtain ⟨op,bs,sd,dc,inWindow⟩ := geometry (gridSlot a)
+    have sub : marked (gridSlot a) ⊆ body (gridSlot a) := Set.inter_subset_left
+    exact ⟨op,sub.trans bs,sd,dc,(Set.image_mono sub).trans inWindow⟩
+  have localSupport (a : Fin W.weight.count) :
+      tsupport (W.weight.realField a) ∪ tsupport (W.weight.imagField a) ⊆
+        (Lᵣ.chart (source (gridSlot a))).symm '' marked (gridSlot a) := by
+    intro y hy
+    obtain ⟨p,hp,eq⟩ := support a hy
+    exact ⟨p,⟨hp,eq.symm ▸ onCell a hy⟩,eq⟩
+  apply W.returned_velocity_mode_window_of_occupied_seeds site phase wave N v hv
+    (fun a ↦ source (gridSlot a)) (fun a ↦ domain (gridSlot a)) (fun a ↦ samples (gridSlot a))
+    (fun a ↦ marked (gridSlot a)) localGeometry localSupport fee native chart chartBudget seed (fun a ↦ gridCut (gridSlot a))
+    (Finset.univ.image cover.primary) (i.val+2) r primary cutRate incoming slot τ hτ b z hz
+    (globalCount.down (by positivity) marks)
+  · exact ForcingSeedRate.fixed_pays (by positivity) (by simpa using cutBound)
+  · intro a _
+    rw [labels a]
+    exact ancestry _
+  · intro a _ d _ eq
+    change (gridCut (gridSlot a),W.label a) = (gridCut (gridSlot d),W.label d) at eq
+    rw [labels a,labels d] at eq
+    exact Fin.ext (congrArg Fin.val (unique eq))
+  · exact fun a ha ↦ seedPaid a (earlier a ha)
+  · exact fun a ha ↦ single a (earlier a ha)
+
+end SelectedGridReturns
+
 end WeightReturns
 
 section PaidReturns
 variable [Fintype ι] [T2Space M]
-variable (site : Site) (phase : κ → M → ℝ) (wave : κ → ℝ)
+variable (site : (MixedPhysicalSite κ ι n M)) (phase : κ → M → ℝ) (wave : κ → ℝ)
 local notation "Lᵣ" => site.withMaterialPhases phase wave
-variable {g : ℕ} {U V Z : Weight} {i : Fin 3} {prices : ℝ × ℝ}
-variable (s : PaidQuarticStage Lᵣ g U V Z i prices)
+variable {g : ℕ} {U V Z : (MixedPhysicalWeight κ n M)} {i : Fin 3} {prices : ℝ × ℝ}
+variable (s : PaidQuarticStage (site.withMaterialPhases phase wave) g U V Z i prices)
 local notation "outᵣ" => s.output
 local notation "tabᵣ" => (fun b ↦ WeightCarrierTable.integer outᵣ.weight outᵣ.label (Lᵣ.phase b) (Lᵣ.wavelength b))
 
@@ -411,10 +513,10 @@ variable {J Cut S F : Type*} [Fintype J] [DecidableEq J] [Fintype ι] [Decidable
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 local notation "Word" => MixedIntegerWord κ ι S F n q
-variable (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
+variable (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J ℝ (StrongDual ℝ (E n))) (basis : Module.Basis J ℝ F)
 variable (r m d : ℕ) (R : Fin 3 → MixedInverseRates) (K : NativeGridSeedCosts) (count : ℝ≥0)
-variable (P : PhysicalFeedbackParameters n r) (site : Site) (phase : κ → M → ℝ) (wave : κ → ℝ)
-variable (U V Z : Weight) (i : Fin 2) (k : Fin 3)
+variable (P : PhysicalFeedbackParameters n r) (site : (MixedPhysicalSite κ ι n M)) (phase : κ → M → ℝ) (wave : κ → ℝ)
+variable (U V Z : (MixedPhysicalWeight κ n M)) (i : Fin 2) (k : Fin 3)
 local notation "Lₚ" => site.withMaterialPhases phase wave
 local notation "g₀" => quarticFeedbackBase m d i.castSucc
 local notation "Nₖ" => quarticFeedbackSourceOrder m d k
@@ -424,8 +526,8 @@ local notation "rates" => prepaidGridRates (κ := κ) (ι := ι) (q := q) (M := 
 local notation "slotRate" => (prepaidGridReturn (κ := κ) (ι := ι) (q := q) (M := M) j β basis (R i.castSucc) g₀ d (K.det i.castSucc)).2
 local notation "cap" => prepaidGridCap (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m d R K
 local notation "atlasT" => Lₚ.atlas.returnedVelocityTransition Lₚ.window Lₚ.closed Lₚ.inside Nₖ
-variable {cover : MixedPrimaryCover Lₚ U} (S₀ : MixedStageInput (Cut := Cut) (q := q)
-  j β basis Lₚ (R i.castSucc) rates g₀ d U V Z i.castSucc cover)
+variable {cover : MixedPrimaryCover (site.withMaterialPhases phase wave) U} (S₀ : MixedStageInput (Cut := Cut) (q := q)
+  j β basis (site.withMaterialPhases phase wave) (R i.castSucc) rates g₀ d U V Z i.castSucc cover)
 local notation "out" => S₀.output j β basis
 local notation "tab" => (fun b ↦ WeightCarrierTable.integer out.weight out.label (Lₚ.phase b) (Lₚ.wavelength b))
 local notation "rawFee" => mixedUnitFees (κ := κ) (ι := ι) (q := q) (M := M) j β basis (R i.castSucc) g₀ d
@@ -720,6 +822,7 @@ end Returned
 #print axioms MixedStageInput.purchased_native_velocity_at_later_grade
 #print axioms MixedPhysicalWeight.returned_velocity_mode_window
 #print axioms MixedPhysicalWeight.returned_velocity_mode_window_of_occupied_seeds
+#print axioms MixedPhysicalWeight.returned_velocity_mode_window_on_selected_grid
 #print axioms MixedPhysicalWeight.returned_velocity_window_of_modes
 #print axioms PaidQuarticStage.returned_velocity_mode_window
 #print axioms PaidQuarticStage.returned_velocity_window_of_modes

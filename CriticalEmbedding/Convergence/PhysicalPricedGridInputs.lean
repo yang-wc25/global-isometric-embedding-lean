@@ -51,7 +51,7 @@ theorem NativeGridSeedCosts.physicalAtlasPrices_spec (K : NativeGridSeedCosts) (
       returnedVelocityChartPrice (L.atlas.returnedVelocityTransition L.window L.closed L.inside N) N ≤ Q.chart i :=
   ⟨fun _ ↦ rfl,fun _ ↦ rfl,fun _ k ↦ returnedVelocityAtlasBudget_covers L m (nativeGridFeedbackDepth n r) k⟩
 
-variable (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
+variable (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J ℝ (StrongDual ℝ (E n))) (basis : Module.Basis J ℝ F)
 
 /-- Early parameter election from the actual installed coefficients.
 No late grid, source chart origin, determinant reading or h occurs in
@@ -209,7 +209,7 @@ theorem exists_priced_grid_spacing {A : BufferedScalarAtlas ι n M} (windows : M
   exact ⟨b,rfl,mesh.2.1,mesh.2.2.1,mesh.2.2.2,exists_gridStencil_truncation A c s o b⟩
 
 section Material
-variable (site : Site) (phase : κ → M → ℝ) (wave : κ → ℝ) (r m : ℕ)
+variable (site : MixedPhysicalSite κ ι n M) (phase : κ → M → ℝ) (wave : κ → ℝ) (r m : ℕ)
   (rawRates : Fin 3 → MixedInverseRates) (rawCost : NativeGridSeedCosts)
 local notation "Lᵖ" => site.withMaterialPhases phase wave
 local notation "dᵖ" => nativeGridFeedbackDepth n r
@@ -219,14 +219,14 @@ local notation "Pᵖ" => nativeGridFeedbackParameters (κ := κ) (ι := ι) (q :
 local notation "τᵖ" => ((Pᵖ).β+(Pᵖ).η)
 local notation "bookᵖ" => prepaidGridBook (κ := κ) (ι := ι) (q := q) (M := M) j β basis m dᵖ Rᵖ Qᵖ (nativeGridCountRate ι n)
 local notation "capᵖ" => prepaidGridCap (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m dᵖ Rᵖ Qᵖ
-variable (o : ι → X) (b : Pos) (box : Finset (Fin n → ℤ))
+variable (o : ι → E n) (b : Pos) (box : Finset (Fin n → ℤ))
   (enough : ∀ a x, x ∈ tsupport (site.atlas.part a) → gridCardinalStencil (nativeChart (site.chart a) (o a) b x) ⊆ box)
 local notation "Iᵖ" => (Finset.univ ×ˢ box : Finset (ι × (Fin n → ℤ)))
 local notation "πᵖ" => physicalGridPartition site.atlas site.center site.scale o b box enough
 local notation "baseᵖ" => (fun a : Iᵖ ↦ a.val.1)
 local notation "bodyᵖ" => (fun a : Iᵖ ↦ physicalGridSourceBody site.atlas site.center site.scale o b a.val.1 a.val.2)
 local notation "searchᵖ" => (fun a : Iᵖ ↦ nativeGridPaletteWindow Lᵖ o b a.val.1 a.val.2)
-variable (U V Z : Weight) (i : Fin 3) (cover : MixedPrimaryCover Lᵖ U)
+variable (U V Z : MixedPhysicalWeight κ n M) (i : Fin 3) (cover : MixedPrimaryCover Lᵖ U)
 local notation "gradeᵖ" => quarticFeedbackBase m dᵖ i
 local notation "Nᵖ" => quarticFeedbackSourceOrder m dᵖ i
 local notation "cᵖ" => prepaidGridRates (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m dᵖ Rᵖ Qᵖ (nativeGridCountRate ι n) Pᵖ i
@@ -402,7 +402,7 @@ end Material
 
 section Returned
 variable {Cut : Type*} [DecidableEq Cut]
-variable (site : Site) (phase : κ → M → ℝ) (wave : κ → ℝ) (r m : ℕ)
+variable (site : MixedPhysicalSite κ ι n M) (phase : κ → M → ℝ) (wave : κ → ℝ) (r m : ℕ)
   (rawRates : Fin 3 → MixedInverseRates) (rawCost : NativeGridSeedCosts)
 local notation "Lᵥ" => site.withMaterialPhases phase wave
 local notation "dᵥ" => nativeGridFeedbackDepth n r
@@ -412,7 +412,7 @@ local notation "Pᵥ" => nativeGridFeedbackParameters (κ := κ) (ι := ι) (q :
 local notation "τᵥ" => ((Pᵥ).β+(Pᵥ).η)
 local notation "bookᵥ" => prepaidGridBook (κ := κ) (ι := ι) (q := q) (M := M) j β basis m dᵥ Rᵥ Qᵥ (nativeGridCountRate ι n)
 local notation "capᵥ" => prepaidGridCap (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m dᵥ Rᵥ Qᵥ
-variable (U V Z : Weight) (i : Fin 2) (k : Fin 3)
+variable (U V Z : MixedPhysicalWeight κ n M) (i : Fin 2) (k : Fin 3)
 local notation "gᵥ" => quarticFeedbackBase m dᵥ i.castSucc
 local notation "Nᵥ" => quarticFeedbackSourceOrder m dᵥ k
 local notation "cᵥ" => prepaidGridRates (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m dᵥ Rᵥ Qᵥ (nativeGridCountRate ι n) Pᵥ i.castSucc

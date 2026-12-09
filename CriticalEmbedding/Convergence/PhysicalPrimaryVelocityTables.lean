@@ -350,7 +350,7 @@ def sampledPrimarySeedRate (count : ForcingSeedRate) (sample shape phase chart :
   count.times ⟨chart*(sample*shape*(1+(2:ℝ≥0)^N*phase)),N⟩
 
 variable [Fintype ι]
-variable (site : Site) (phase : Key → M → ℝ) (λ₀ : Key → ℝ)
+variable (site : MixedPhysicalSite Key ι n M) (phase : Key → M → ℝ) (λ₀ : Key → ℝ)
 local notation "Lₚ" => site.withMaterialPhases phase λ₀
 local notation "U₀" => (⟨W₀,sampledPrimaryLabel⟩ : MixedPhysicalWeight Key n M)
 variable {m d : ℕ} {K fee : ℝ}
