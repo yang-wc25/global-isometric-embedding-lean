@@ -1,5 +1,7 @@
 import CriticalEmbedding.Coefficients.ActualMixedAngularVariation
 import CriticalEmbedding.Coefficients.NativeOptionalKernelCharts
+import CriticalEmbedding.Coefficients.NativeMainlineElection
+import CriticalEmbedding.Coefficients.NativeHeldKernelTransport
 
 /-! The genuine optional rows in an installed moving kernel frame give
 the full mixed rank on one common coupling interval. The angular line
@@ -105,6 +107,35 @@ theorem NativeExactHeldWindow.mixed_angular_frame (seed : UnitReferenceSeed (E :
   refine ⟨a,κ,ha,hκ,fun ε hε => ⟨frames ε hε,?_⟩⟩
   exact NativeOptionalFramesOn.mixed D raw z sf ds b m ρ θ d metric lo hi δ C code seed ε κ (frames ε hε)
 
+/-- On one positive coupling interval, the optional and mixed frame bounds,
+the original kernel comparison, and the marked rank and direction bounds
+hold for the same elected data. The optional Gram floor is unchanged. -/
+theorem NativeBasicRankWindow.mixed_angular_kernel_frame (seed : UnitReferenceSeed (E := E) f)
+    (hn : 100 ≤ n) (hf : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hsf : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (d i))
+    (win : NativeBasicRankWindow D raw z m ρ sf θ d ds b metric lo hi δ C code) :
+    ∃ a κ : ℝ, 0 < a ∧ 0 < κ ∧ ∀ ε ∈ Ioc 0 a,
+      NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ ∧
+      InstalledMixedFrames D raw z sf ds b m ρ θ d lo hi δ C code seed ε ∧
+      KernelTransport.ActualKernelComparison b metric D raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε ∧
+      ∀ mark : PaidMark n M lo hi,
+        NativeBasicRankAt D raw b mark.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark) ∧
+        RewrittenPrefix.PlateauDirections D.atlas b mark.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark) := by
+  have held := NativeBasicRankWindow.exact_held D raw z m ρ sf θ d ds b metric lo hi δ C code win
+  obtain ⟨am,κ,hm,hκ,mixed⟩ := NativeExactHeldWindow.mixed_angular_frame D raw z sf ds b m ρ θ d
+    metric lo hi δ C code seed hn hf hsf hds hd held
+  obtain ⟨ak,hk,kernel⟩ := KernelTransport.original_kernel_comparison b metric D raw z m ρ θ d ds δ C code
+    (lo := lo) (hi := hi) sf (by omega : 4 ≤ n) hf hd held
+  obtain ⟨ar,hr,ranks⟩ := NativeBasicRankWindow.rank_direction_interval D raw z m ρ sf θ d ds b
+    metric lo hi δ C code win
+  refine ⟨min am (min ak ar),κ,lt_min hm (lt_min hk hr),hκ,?_⟩
+  intro ε hε
+  obtain ⟨opt,frame⟩ := mixed ε ⟨hε.1,hε.2.trans (min_le_left _ _)⟩
+  have hrest : ε ≤ min ak ar := hε.2.trans (min_le_right _ _)
+  exact ⟨opt,frame,kernel ε ⟨hε.1,hrest.trans (min_le_left _ _)⟩,
+    ranks ε ⟨hε.1,hrest.trans (min_le_right _ _)⟩⟩
+
 def NativeMixedAngularFiber (seed : UnitReferenceSeed (E := E) f) (Cdrop : ℕ) (Nmin : Fin 2 → ℕ) (f₀ : D.Inputs → M → ℝ)
     (t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ) (b : Module.Basis (Fin n) ℝ E)
     (g : ContMDiffRiemannianMetric 𝓘(ℝ,E) ∞ E (TangentSpace 𝓘(ℝ,E) : M → Type _))
@@ -181,6 +212,7 @@ theorem NativeInventory.elect_mixed_angular (f : M → ReferenceAmbient n)
   exact NativeExactHeldFiber.mixed_angular D seed Cdrop Nmin f₀ hf t b g old bank w region lo hi C (hit region hreg)
 
 #print axioms NativeExactHeldWindow.mixed_angular_frame
+#print axioms NativeBasicRankWindow.mixed_angular_kernel_frame
 #print axioms NativeInventory.elect_mixed_angular
 
 end CriticalEmbedding.Coefficients.FlagStarRows

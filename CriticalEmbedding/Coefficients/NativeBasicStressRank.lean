@@ -246,6 +246,23 @@ def NativeBasicRankWindow {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ)
     (physicalOptionalReading (n := n) foot σ (fun l => G (.inl (.inl l))))
     (fun v j => oldOptionalMask (retainedPointStar pos) tag sf (oldDonorSelectors ren upperSiteLabel ds) j (foot v.2))
 
+/-- Every positive coupling in the original paid interval satisfies both
+the basic stress rank and the plateau direction bounds at each mark. -/
+theorem NativeBasicRankWindow.rank_direction_interval {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ)
+    (z : NativeInteger n pos Nmin) (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+    (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (b : Module.Basis (Fin n) ℝ E)
+    (metric : ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _)) (lo hi δ : ℝ)
+    (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+    (paid : NativeBasicRankWindow D raw z m ρ sf θ d ds b metric lo hi δ C code) :
+    ∃ a : ℝ, 0 < a ∧ ∀ ε ∈ Ioc 0 a, ∀ mark : PaidMark n M lo hi,
+      NativeBasicRankAt D raw b mark.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark) ∧
+      PlateauDirections D.atlas b mark.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark) := by
+  obtain ⟨_,_,a,_,ha,_,_,_,_,_,_,hpaid⟩ := paid
+  refine ⟨a,ha,?_⟩
+  intro ε hε mark
+  have h := hpaid ε hε
+  exact ⟨h.2 mark,h.1.2 mark⟩
+
 /-- The same paid interval now carries absolute and restricted ranks
 for every complex stress. Unassigned ordinary rows are unchanged for
 the entire interval on which the exact solving identity holds. -/
