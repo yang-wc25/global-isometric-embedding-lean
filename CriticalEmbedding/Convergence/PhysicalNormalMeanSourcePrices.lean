@@ -234,6 +234,53 @@ private theorem normalGridMean_shape_smooth (a : Fin k) :
     ContDiffOn ℝ ∞ (normalizedNormalShapeRow L.slope Fc (cols a)) D.domain :=
   RealizedNormalMean.normalizedShapeRow_smooth D a
 
+/-- Observe the original placed position of an arbitrary cut covector.
+The mask, covector, kernel projection and geometry are charged on the
+original chart support intersected with this grid cell. -/
+theorem physicalGridNormalMean_rowPart_observed (J : ℕ) (v : Pos) (small : (b:ℝ) ≤ 1)
+    (fit : (v:ℝ) ≤ b) (w : X → StrongDual ℝ S) (hw : ContDiffOn ℝ ∞ w D.domain)
+    (off : ∀ y ∈ D.domain, y ∉ D.support → cut y = 0)
+    {upper lower frame A B : ℝ} (row : Fin k → ℝ) (positive : 0 < lower)
+    (guard : ∀ z ∈ D.support ∩ K, normalRowEntryMap L.slope Fc cols z ∈ FirstJetClass.firstJets upper lower)
+    (rows : ∀ a, WeightedJetBound (J+1) v (D.support ∩ K) (normalizedNormalShapeRow L.slope Fc (cols a)) (row a))
+    (columns : JetBudget (J+1) v D.domain (D.support ∩ K) D.frame frame)
+    (source : WeightedJetBound (J+1) v (D.support ∩ K) w A)
+    (projection : WeightedJetBound (J+1) v (D.support ∩ K)
+      (fun z ↦ metricKernelProjection (D.metric z) (D.row z)) B)
+    (P : QuarticMeanField n M) (support : tsupport P.field ⊆ e.symm '' D.support)
+    (germ : let mask := normalMean_physical_mask_jets L o b i m (J+1) v small fit D.domain D.openDomain D.inside
+      ∀ z ∈ D.domain, P.field ∘ (e.symm : X → M) =ᶠ[𝓝 z] (D.withPrimaryDifference w cut hw mask.smooth off).position)
+    (carry : tsupport (L.atlas.part i) ⊆ L.window i) (observer : ι) (z : X) (hz : z ∈ L.obs observer)
+    (t : ℕ) (ht : t ≤ J) :
+    (v:ℝ)^t*‖iteratedFDeriv ℝ (t+1) (P.field ∘ ((L.chart observer).symm : X → M)) z‖ ≤
+      (normalMeanChartPrice L J:ℝ)*((normalMeanGeometryPrice n J lower (∑ a,row a) frame*
+        ((2:ℝ)^(J+1)*(carrierObservationCutoffPrice L.atlas (J+1):ℝ))*‖normalMeanStressReader D.stress‖)*
+        (A+2^(J+1)*A*B)/(v:ℝ)) := by
+  let Z := D.support ∩ K
+  have inside : Z ⊆ D.domain := Set.inter_subset_left.trans D.buffered
+  let mask := normalMean_physical_mask_jets L o b i m (J+1) v small fit D.domain D.openDomain D.inside
+  let C := physicalGridNormalMean L o b i m D w hw mask.smooth off
+  have placed := placedNormalMean_grid_support L o b i m D w hw mask.smooth off P support germ
+  have maskJet : ForcingJet (J+1) v D.domain Z cut (carrierObservationCutoffPrice L.atlas (J+1)) :=
+    ⟨mask.smooth,mask.budget.1,mask.budget.2.1,fun j hj y hy ↦ mask.budget.2.2 j hj y (inside hy)⟩
+  have difference : ForcingJet (J+1) v D.domain Z w A := ⟨hw,hw.of_le (by simp),source⟩
+  have forcing := ForcingJet.neg D.openDomain inside (ForcingJet.product D.openDomain inside maskJet difference)
+  have native := RealizedNormalMean.placed_rowPart_native_velocity_on_samples C inside row positive
+    guard rows columns forcing.budget.2 projection P placed.2.2
+  have full := RealizedNormalMean.placed_native_velocity_of_support_subset C P (Z := Z)
+    (Subset.rfl) placed.2.2 native
+  have window : e.symm '' C.support ⊆ L.window i :=
+    placed.2.1.trans ((physicalGridMask_tsupport L.atlas L.center L.scale o b i m).trans carry)
+  have observed := placedNormalMean_observed L i C P (fit.trans small) window placed.1 full observer z hz t ht
+  exact observed.trans_eq (by
+    let K₀ : ℝ := (2:ℝ)^(J+1)*(carrierObservationCutoffPrice L.atlas (J+1):ℝ)*A
+    change (normalMeanChartPrice L J:ℝ) * ((2^(J+1)*(2^(J+1)*frame*1)*
+      halfCoefficientJetBudget (J+1) lower (‖bilinearEntries n‖*∑ a,row a)
+        (‖bilinearEntries n‖*(‖normalMeanStressReader D.stress‖*(K₀+2^(J+1)*K₀*B))))/(v:ℝ)) = _
+    unfold normalMeanGeometryPrice halfCoefficientJetBudget
+    dsimp only [K₀]
+    ring)
+
 /-- The original quantities at a single cell and a single material
 mean. Geometry and the uncut stress covector are priced separately.
 The full derivative table of the cut product is produced below. -/
@@ -544,6 +591,7 @@ def SpatialNormalMeanSources.of_physicalGrid
 end Consumer
 #print axioms placedNormalMean_grid_support
 #print axioms NormalGridMeanMaterial.sourcePrices
+#print axioms physicalGridNormalMean_rowPart_observed
 #print axioms physicalGridNormalMean_local_prices
 #print axioms SpatialNormalMeanSources.of_physicalGrid
 end CriticalEmbedding.Convergence
