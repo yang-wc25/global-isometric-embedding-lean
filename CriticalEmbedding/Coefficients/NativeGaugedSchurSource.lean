@@ -44,11 +44,11 @@ private theorem gaugeInputs_epi (F : Q×B → Slope K H × V) (x : Source (Q := 
     Surjective (fderiv ℝ (gaugeInputs («D» := «D») F) x) := by
   let y := (x.1.1,x.2.1)
   let T := fderiv ℝ F y
-  have partial := (d.hasFDerivAt.comp x.1.1 (hasFDerivAt_prodMk_left (𝕜 := ℝ) x.1.1 x.2.1)).fderiv
+  have hPartial := (d.hasFDerivAt.comp x.1.1 (hasFDerivAt_prodMk_left (𝕜 := ℝ) x.1.1 x.2.1)).fderiv
   have raw : ∀ v : Slope K H × V,∃ q,T (q,0)=v := by
     intro v
     obtain ⟨q,h⟩ := epi v
-    exact ⟨q,by simpa only [partial] using h⟩
+    exact ⟨q,by simpa only [hPartial] using h⟩
   let df := (hasFDerivAt_fst (𝕜 := ℝ) x)
   let ds := (hasFDerivAt_snd (𝕜 := ℝ) x)
   have g := d.hasFDerivAt.comp x (df.fst.prodMk ds.fst)
