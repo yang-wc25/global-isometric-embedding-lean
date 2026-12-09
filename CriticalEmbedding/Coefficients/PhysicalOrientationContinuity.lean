@@ -50,47 +50,54 @@ private local instance originalNorm (x : M) : NormedAddCommGroup (Old x) :=
 private local instance originalSpace (x : M) : NormedSpace ℝ (Old x) :=
   inferInstanceAs (NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E n)))
 
-local instance : CompactSpace Real.Angle := by
+private local instance physicalOrientationContinuityCompactAngle : CompactSpace Real.Angle := by
   letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
-  Fintype.ofFinite _
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
-variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (D : NativeInventory Iₘ M n pos)
+variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
-  (g : ContMDiffRiemannianMetric Iₘ ∞ (CriticalEmbedding.E n) (TangentSpace Iₘ : M → Type _))
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
   (lo hi ε δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
 
 variable (x : M) (pulse : Icc lo hi)
-local notation "Root" => fixedSlowRoot seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse
+local notation "Root" => fixedSlowRoot (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (code := code)
+      seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse
 local notation "Model" => Equatorial.ProjectorModel n (n-1)
 
 local notation "Marks" => Equatorial.ProjectiveMark (E := Nrm x) z.oldRows
-local notation "Roots" => rootSet seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse
-local notation "Reg" => Regular seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse
-local notation "Disc" => discriminant seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse
-local notation "unique" => uniqueMark seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse
+local notation "Roots" => rootSet (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (code := code)
+      seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse
+local notation "Reg" => Regular (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (code := code)
+      seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse
+local notation "Disc" => discriminant (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (code := code)
+      seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse
+local notation "unique" => uniqueMark (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (code := code)
+      seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse
 
 
 open ResidualMarkedGerm ResidualMarkedSplitting IncidenceOrientation DiscriminantCostalkTransport
-local notation "comp₀" => fixedSlowCompression seed x D raw z m ρ sf θ d ds b lo hi ε δ C code pulse
+local notation "comp₀" => fixedSlowCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (code := code)
+  seed x D raw z m ρ sf θ d ds b lo hi ε δ C pulse
 local notation "good₀" => ({p : Par | ∀ v : Ang,Surjective (comp₀ p v)} : Set Par)
 
 open Equatorial NormalHomologyCostalk ResidualOrientationCover MarkedCostalkChange
 
 local notation "Frame" => (Fin (2*n-1) → Host → StressCoordinateModel n)
-local notation "rows" r fr lift => markedFrameSection seed D raw z sf ds b lo hi x pulse r fr lift
-local notation "hold₀" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "K₀" => (fun ω : AngularPolynomial.Torus (n/20) => (hold₀ (x,ω,pulse)).ker)
+local notation "hold₀" => originalIntegerHeld (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
+local notation "K₀" => (fun ω : AngularPolynomial.Torus (n/20) => LinearMap.ker (ContinuousLinearMap.toLinearMap (hold₀ (x,ω,pulse))))
 local notation "win" => heldWindow x D raw z m ρ θ d ds b lo hi ε δ C code pulse
 local notation "atRow" => originalReadAt x b lo hi pulse
 local notation "markDim" => (n/20+(n-1-1))
 local notation "codim" => (n+1-n/20)
-local notation "Hchart" => nativeIntegerHeldChart b x D raw z m ρ θ d ds δ C code ε
+local notation "Hchart" => nativeIntegerHeldChart (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (code := code) b x D raw z m ρ θ d ds δ C ε
 local notation "host₀" α => ((extChartAt Iₘ x x,α,pulse.val) : Host)
 
 local notation "Patch" => PhysicalOrientationPatch seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse
@@ -113,10 +120,11 @@ local notation "Hnorm" => normalChart seed D raw z m ρ sf θ d ds b lo hi ε δ
 local notation "coef" => coefficient seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse hf hs H
 local notation "chosenBasis" => materialBasis seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse hf hs H
 
-theorem read_at_center (i : Marks) (atI : unique (u a)∈full.domain i) :
-    let value (v : X) := (full.read i (unique (u v))).symm.trans
+include anchor ci in
+theorem read_at_center (i : Marks) (atI : unique (u a)∈(full).domain i) :
+    let value (v : X) := ((full).read i (unique (u v))).symm.trans
       ((coef (u v) (inside v) (bad v)).trans
-        (Hnorm.reading (by omega) (u v).val.val (H.inside (inside v)) (bad v)))
+        ((Hnorm).reading (by omega) (u v).val.val (H.inside (inside v)) (bad v)))
     ∀ᶠ v in 𝓝 a,value v=value a := by
   intro value
   let p (v : X) : Par := (u v).val.val
@@ -148,9 +156,9 @@ theorem read_at_center (i : Marks) (atI : unique (u a)∈full.domain i) :
   have identify (v : X) (m₀ : ℤ) : value v m₀=
       chartSignedRead z.oldRows K₀ H.basis b₀ H.chart.pivot localFrames size mark k eq W T B ok zT qT i v m₀ := by
     let posC : 0<codim := by omega
-    let pt := Hnorm.point (p v) (H.inside (inside v)) (bad v)
+    let pt := (Hnorm).point (p v) (H.inside (inside v)) (bad v)
     let normal := orientation H.coord good₀ H.good codim posC H.dim pt
-    let src := (full.read i (mark v)).symm m₀
+    let src := ((full).read i (mark v)).symm m₀
     let f₀ := relativeTransport (tangentAtRecord z.oldRows H.basis H.chart.pivot (k v) (mark v) (eq v)).symm
       (equationAtRecord z.oldRows K₀ H.basis H.chart.pivot (k v) (mark v) (eq v) (W v)) src
     let value₀ := determinant T (B v) (ok v) zT qT f₀
