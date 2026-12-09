@@ -35,7 +35,7 @@ local notation "coord" => cubicKernelCoordinatesEquiv (Module.Dual ℝ C.ker)
 direction arguments have been evaluated. -/
 def originalDirectionOperator : X →L[ℝ] (X →L[ℝ] Y) :=
   LinearMap.toContinuousLinearMap
-    { toFun := fun u => (coord.toLinearMap.comp (pencilAt W C u)).toContinuousLinearMap
+    { toFun := fun u => ((coord).toLinearMap.comp (pencilAt W C u)).toContinuousLinearMap
       map_add' := fun u v => by
         apply ContinuousLinearMap.ext
         intro b
@@ -62,7 +62,7 @@ theorem originalDirectionOperator_apply (u b : X) : op u b=coord (pencilAt W C u
 theorem originalDirectionOperator_ker (u : X) : (op u).ker=rightAt W C u := by
   ext b
   change coord (pencilAt W C u b)=0 ↔ pencilAt W C u b=0
-  exact coord.map_eq_zero_iff
+  exact (coord).map_eq_zero_iff
 
 private theorem original_range_annihilator (u : X) :
     (pencilAt W C u).range=(leftAt W C u).dualAnnihilator := by
@@ -76,7 +76,7 @@ private theorem direction_read_in_range (u : X) (p : Module.Dual ℝ C.ker) :
   have h : coord p∈(op u).range ↔ p∈(pencilAt W C u).range := by
     constructor
     · rintro ⟨b,hb⟩
-      exact ⟨b,coord.injective hb⟩
+      exact ⟨b,(coord).injective hb⟩
     · rintro ⟨b,rfl⟩
       exact ⟨b,rfl⟩
   rw [h,original_range_annihilator]
@@ -126,15 +126,15 @@ private theorem same_kernel_onto_iff {A B H : Type*} [AddCommGroup A] [Module �
     exact LinearMap.range_eq_top.mp (Submodule.eq_top_of_finrank_eq (by omega))
 
 private theorem operator_space_finrank : finrank ℝ Y=finrank ℝ C.ker :=
-  coord.symm.finrank_eq.trans Subspace.dual_finrank_eq
+  (coord).symm.finrank_eq.trans Subspace.dual_finrank_eq
 
 /-- Surjectivity on the true registered plane is equivalent to
 surjectivity of the actual Schur block on that very same plane. -/
 theorem original_schur_normal_onto_iff (square : finrank ℝ C.ker=finrank ℝ X) (P : Submodule ℝ X) (u : X) :
-    Surjective ((rankQNormalBlock (op u)).comp (op.comp P.subtypeL)) ↔
+    Surjective ((rankQNormalBlock (op u)).comp ((op).comp P.subtypeL)) ↔
       Surjective (intrinsicTerminalSchur W P C u) := by
   let B := op u
-  let F := ((rankQNormalBlock B).comp (op.comp P.subtypeL)).toLinearMap
+  let F := ((rankQNormalBlock B).comp ((op).comp P.subtypeL)).toLinearMap
   let G := intrinsicTerminalSchur W P C u
   apply same_kernel_onto_iff F G
   · ext v
@@ -156,8 +156,8 @@ theorem original_schur_normal_onto_iff (square : finrank ℝ C.ker=finrank ℝ X
         rw [Module.finrank_linearMap,Subspace.dual_finrank_eq,Nat.mul_comm]
 
 private theorem normalized_plane_onto (P : Submodule ℝ X) (u : X) (piv : CubicWitnessPivot X ℝ)
-    (hu : piv.read u=1) (onP : Surjective ((rankQNormalBlock (op u)).comp (op.comp P.subtypeL))) :
-    Surjective ((rankQNormalBlock (op u)).comp (op.comp piv.read.ker.subtypeL)) := by
+    (hu : piv.read u=1) (onP : Surjective ((rankQNormalBlock (op u)).comp ((op).comp P.subtypeL))) :
+    Surjective ((rankQNormalBlock (op u)).comp ((op).comp piv.read.ker.subtypeL)) := by
   let B := op u
   let L := (rankQNormalBlock B).comp op
   have radial : L u=0 := rankQBlockD_self B
@@ -186,12 +186,12 @@ theorem original_regular_normalized_sheet (square : finrank ℝ C.ker=finrank �
         BijOn ψ U (O ∩ {v | finrank ℝ (rightAt W C (u+(v:X)))=r}) ∧
         (∀ y∈U,read (ψ y)=y) ∧ (∀ v∈O,Surjective (intrinsicTerminalSchur W P C (u+(v:X)))) := by
   let B := op u
-  let «D» := op.comp pivot.read.ker.subtypeL
-  let E₀ := op.comp P.subtypeL
+  let «D» := (op).comp pivot.read.ker.subtypeL
+  let E₀ := (op).comp P.subtypeL
   let shift (p : pivot.read.ker) := u+(p:X)
   have hs : Continuous shift := continuous_const.add pivot.read.ker.subtypeL.continuous
   let G := {p : pivot.read.ker | Surjective ((rankQNormalBlock (op (shift p))).comp E₀)}
-  have openG : IsOpen G := (isOpen_surjective_angular_normal E₀).preimage (op.continuous.comp hs)
+  have openG : IsOpen G := (isOpen_surjective_angular_normal E₀).preimage ((op).continuous.comp hs)
   have hs0 : shift 0=u := by simp only [shift,Submodule.coe_zero,add_zero]
   have onP := (original_schur_normal_onto_iff W C square P u).mpr schur
   have hG : (0 : pivot.read.ker)∈G := by
@@ -301,13 +301,15 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) («D» : NativeInventory IM M n pos)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+  («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
-  {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
-  (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+  {lo hi : ℝ} {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
 
@@ -338,21 +340,23 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
 section Patch
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
-variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
-variable (P : Patch ord radius B μ)
-local notation "Velocities" P => (Label → Nrm (μ P.center.2).1.1)
-local notation "Point" P => (ChartSpace×Velocities P)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (P.cubicOperator b s)
+variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
+  {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
+    (M × Icc (0:ℝ) 1) × Torus (n/20)}
+variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
+local notation "Velocities" P:arg => (Label → Nrm (Prod.fst (Prod.fst (μ (Prod.snd (MaterialKernelPatch.center P))))))
+local notation "Point" P:arg => (ChartSpace×Velocities P)
+local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (MaterialKernelPatch.cubicOperator (b := b) (P := P) s)
 
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
-local notation "Kmark" s:arg => sprayMark ord (μ s.1)
+local notation "Kmark" s:arg => sprayMark ord (μ (Prod.fst s))
 local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 local notation "Dim₄" => (n-1-96*96)
 local notation "Dirs" => (Fin 4 → RealRowCoordinates Cov)
-local notation "RegSpace" P:arg s:arg => Submodule.span ℝ (Set.range (P.cubicBeta s))
+local notation "RegSpace" P:arg s:arg => Submodule.span ℝ (Set.range (MaterialKernelPatch.cubicBeta (P := P) s))
 
 /-- Through a normalized regular direction of the actual measured
 pencil there is a full local real analytic sheet. Its bad charts use

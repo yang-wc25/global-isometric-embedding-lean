@@ -151,7 +151,11 @@ private theorem anchored_graph_rank_null (oU : IsOpen U)
   let V := materialGraphVertical (π.comp (F z.2))
   have dc : HasFDerivAt (fun u : Par => C (u,z.2)) (V.comp (fderiv ℝ sl z.1)) z.1 := by
     change HasFDerivAt (fun u => materialGraphEvaluation (π.comp (F z.2)) (sl u)) _ _
-    simp_rw [materialGraphEvaluation_affine]
+    have affine :
+        (fun u : Par => materialGraphEvaluation (π.comp (F z.2)) (sl u)) =
+        (fun u : Par => materialGraphEvaluation (π.comp (F z.2)) 0 + V (sl u)) :=
+      funext fun u => materialGraphEvaluation_affine (π.comp (F z.2)) (sl u)
+    rw [affine]
     simpa only [zero_add] using
       (hasFDerivAt_const (materialGraphEvaluation (π.comp (F z.2)) 0) z.1).add (V.hasFDerivAt.comp z.1 slD)
   have dN := ((sm.contDiffAt (op.mem_nhds hn)).differentiableAt (by simp)).hasFDerivAt

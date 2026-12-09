@@ -26,20 +26,20 @@ private local instance descentHeldGroup : AddCommGroup W := Module.addCommMonoid
 variable (C : W →ₗ[ℝ] E)
 
 local notation "op" => originalDirectionOperator W C
-local notation "Y" => CubicKernelCoordinates (Module.Dual ℝ C.ker)
+local notation "Y" => CubicKernelCoordinates (Module.Dual ℝ (LinearMap.ker C))
 
 /-- Removing the radial variation keeps every actual normal reading.
 Here the difference remains in the original allowed plane. -/
-theorem original_plane_tangent_onto (D : Submodule ℝ X) (pivot : CubicWitnessPivot X ℝ)
-    (u : X) (inside : u∈D) (normed : pivot.read u=1)
-    (schur : Surjective ((rankQNormalBlock (op u)).comp (op.comp D.subtypeL))) :
-    Surjective ((rankQNormalBlock (op u)).comp (op.comp (D ⊓ pivot.read.ker).subtypeL)) := by
+theorem original_plane_tangent_onto («D» : Submodule ℝ X) (pivot : CubicWitnessPivot X ℝ)
+    (u : X) (inside : u∈«D») (normed : pivot.read u=1)
+    (schur : Surjective ((rankQNormalBlock (op u)).comp ((originalDirectionOperator W C).comp «D».subtypeL))) :
+    Surjective ((rankQNormalBlock (op u)).comp ((originalDirectionOperator W C).comp («D» ⊓ pivot.read.ker).subtypeL)) := by
   let L := (rankQNormalBlock (op u)).comp op
   have radial : L u=0 := rankQBlockD_self (op u)
   intro z
   obtain ⟨v,hv⟩ := schur z
   let v' := (v:X)-pivot.read (v:X) • u
-  have kept : v'∈D := D.sub_mem v.property (D.smul_mem _ inside)
+  have kept : v'∈«D» := «D».sub_mem v.property («D».smul_mem _ inside)
   have zero : pivot.read v'=0 := by simp [v',normed]
   refine ⟨⟨v',kept,zero⟩,?_⟩
   change L ((v:X)-pivot.read (v:X) • u)=z
@@ -63,22 +63,22 @@ private theorem eval_same_stress (τ : C.ker) (sign : ℝ) :
 specified neighborhood of that node. Its points have exactly the
 requested smaller nullity, with both transverse normals still onto. -/
 theorem original_signed_descent_in_plane (square : finrank ℝ C.ker=finrank ℝ X)
-    (D P : Submodule ℝ X) (pivot : CubicWitnessPivot X ℝ) (u : X) (inside : u∈D)
+    («D» P : Submodule ℝ X) (pivot : CubicWitnessPivot X ℝ) (u : X) (inside : u∈«D»)
     (normed : pivot.read u=1) (τ : C.ker) (sign : ℝ) (positive : 0<sign*kernelForm W C τ u u)
     {k r : ℕ} (fee : r≤k) (rank : finrank ℝ (rightAt W C u)=k)
-    (onD : Surjective (intrinsicTerminalSchur W D C u)) (onP : Surjective (intrinsicTerminalSchur W P C u))
+    (onD : Surjective (intrinsicTerminalSchur W «D» C u)) (onP : Surjective (intrinsicTerminalSchur W P C u))
     (G : Set X) (hG : G∈𝓝 u) :
-    let H := D ⊓ pivot.read.ker
+    let H := «D» ⊓ pivot.read.ker
     ∃ γ : ℝ → H,γ 0=0 ∧ AnalyticAt ℝ γ 0 ∧ ∀ᶠ t in 𝓝[≠] (0:ℝ),
       let v := u+(γ t:X)
-      v∈G ∧ v∈D ∧ pivot.read v=1 ∧ 0<sign*kernelForm W C τ v v ∧
+      v∈G ∧ v∈«D» ∧ pivot.read v=1 ∧ 0<sign*kernelForm W C τ v v ∧
       finrank ℝ (rightAt W C v)=r ∧ Surjective (intrinsicTerminalSchur W H C v) ∧
       Surjective (intrinsicTerminalSchur W P C v) := by
   intro H
   let B := op u
   let shift (h : H) := u+(h:X)
-  let D₀ := op.comp H.subtypeL
-  let P₀ := op.comp P.subtypeL
+  let «D»₀ := (originalDirectionOperator W C).comp H.subtypeL
+  let P₀ := (originalDirectionOperator W C).comp P.subtypeL
   let value (x : X) := sign*kernelForm W C τ x x
   have hs : Continuous shift := continuous_const.add H.subtypeL.continuous
   have hs0 : shift 0=u := by simp [shift]
@@ -90,52 +90,52 @@ theorem original_signed_descent_in_plane (square : finrank ℝ C.ker=finrank ℝ
     ((isOpen_Ioi.preimage ((eval_same_stress W C τ sign).comp hs)).mem_nhds
       (by change 0<value (shift 0); rw [hs0]; exact positive))
   have normnear : ∀ᶠ h : H in 𝓝 0,Surjective ((rankQNormalBlock (op (shift h))).comp P₀) :=
-    ((isOpen_surjective_angular_normal P₀).preimage (op.continuous.comp hs)).mem_nhds
+    ((isOpen_surjective_angular_normal P₀).preimage ((originalDirectionOperator W C).continuous.comp hs)).mem_nhds
       (by change Surjective ((rankQNormalBlock (op (shift 0))).comp P₀); rw [hs0]; exact hnormal)
   have hr : finrank ℝ B.ker=k := by rw [show B.ker=rightAt W C u from originalDirectionOperator_ker W C u,rank]
-  have ht : Surjective ((rankQNormalBlock B).comp D₀) := original_plane_tangent_onto W C D pivot u inside normed
-    ((original_schur_normal_onto_iff W C square D u).mpr onD)
+  have ht : Surjective ((rankQNormalBlock B).comp «D»₀) := original_plane_tangent_onto W C «D» pivot u inside normed
+    ((original_schur_normal_onto_iff W C square «D» u).mpr onD)
   obtain ⟨γ,start,analytic,near⟩ := guarded_transverse_exact_corank_arc fee B (square_operator W C square) hr
-    D₀ ht guard (first.and (signnear.and normnear))
+    «D»₀ ht guard (first.and (signnear.and normnear))
   refine ⟨γ,start,analytic,near.mono ?_⟩
   rintro t ⟨rank',⟨hG',positive',hP⟩,hD⟩
-  have he : op (shift (γ t))=B+D₀ (γ t) := map_add op u ((γ t):X)
+  have he : op (shift (γ t))=B+«D»₀ (γ t) := map_add op u ((γ t):X)
   rw [←he,originalDirectionOperator_ker] at rank'
   rw [←he] at hD
   have normalized : pivot.read (shift (γ t))=1 := by
     simp only [shift,map_add,normed,show pivot.read (γ t:X)=0 from (γ t).property.2,add_zero]
-  exact ⟨hG',D.add_mem inside (γ t).property.1,normalized,positive',rank',
+  exact ⟨hG',«D».add_mem inside (γ t).property.1,normalized,positive',rank',
     (original_schur_normal_onto_iff W C square H _).mp hD,(original_schur_normal_onto_iff W C square P _).mp hP⟩
 
 /-- Once an exact node has been opened, an affine neighborhood inside
 the same plane yields all the nearby points of that nullity. The
 dimension lost to normalization is precisely one. -/
 theorem original_signed_exact_plane_sheet (square : finrank ℝ C.ker=finrank ℝ X)
-    (D P : Submodule ℝ X) (pivot : CubicWitnessPivot X ℝ) (u : X) (inside : u∈D)
+    («D» P : Submodule ℝ X) (pivot : CubicWitnessPivot X ℝ) (u : X) (inside : u∈«D»)
     (normed : pivot.read u=1) (τ : C.ker) (sign : ℝ) (positive : 0<sign*kernelForm W C τ u u)
     {r : ℕ} (rank : finrank ℝ (rightAt W C u)=r)
-    (onH : Surjective (intrinsicTerminalSchur W (D⊓pivot.read.ker) C u))
+    (onH : Surjective (intrinsicTerminalSchur W («D»⊓pivot.read.ker) C u))
     (onP : Surjective (intrinsicTerminalSchur W P C u)) :
-    let H := D⊓pivot.read.ker
-    ∃ d : ℕ,d+1+r*r=finrank ℝ D ∧ ∃ (ψ : (Fin d → ℝ) → H) (read : H →L[ℝ] (Fin d → ℝ))
+    let H := «D»⊓pivot.read.ker
+    ∃ d : ℕ,d+1+r*r=finrank ℝ «D» ∧ ∃ (ψ : (Fin d → ℝ) → H) (read : H →L[ℝ] (Fin d → ℝ))
       (U : Set (Fin d → ℝ)) (O : Set H),
       IsOpen U ∧ 0∈U ∧ IsOpen O ∧ 0∈O ∧ ψ 0=0 ∧ AnalyticOnNhd ℝ ψ U ∧
       BijOn ψ U (O∩{h | finrank ℝ (rightAt W C (u+(h:X)))=r}) ∧ (∀ y∈U,read (ψ y)=y) ∧
       ∀ h∈O,let v := u+(h:X)
-        v∈D ∧ pivot.read v=1 ∧ 0<sign*kernelForm W C τ v v ∧
+        v∈«D» ∧ pivot.read v=1 ∧ 0<sign*kernelForm W C τ v v ∧
         Surjective (intrinsicTerminalSchur W H C v) ∧ Surjective (intrinsicTerminalSchur W P C v) := by
   intro H
   let B := op u
-  let F := op.comp H.subtypeL
-  let T := op.comp P.subtypeL
+  let F := (originalDirectionOperator W C).comp H.subtypeL
+  let T := (originalDirectionOperator W C).comp P.subtypeL
   let shift (h : H) := u+(h:X)
   let value (x : X) := sign*kernelForm W C τ x x
   let guard := {h : H | 0<value (shift h) ∧ Surjective ((rankQNormalBlock (op (shift h))).comp F) ∧
     Surjective ((rankQNormalBlock (op (shift h))).comp T)}
   have hs : Continuous shift := continuous_const.add H.subtypeL.continuous
   have openG : IsOpen guard := (isOpen_Ioi.preimage ((eval_same_stress W C τ sign).comp hs)).inter
-    (((isOpen_surjective_angular_normal F).preimage (op.continuous.comp hs)).inter
-      ((isOpen_surjective_angular_normal T).preimage (op.continuous.comp hs)))
+    (((isOpen_surjective_angular_normal F).preimage ((originalDirectionOperator W C).continuous.comp hs)).inter
+      ((isOpen_surjective_angular_normal T).preimage ((originalDirectionOperator W C).continuous.comp hs)))
   have hs0 : shift 0=u := by simp [shift]
   have full := (original_schur_normal_onto_iff W C square H u).mpr onH
   have zero : (0:H)∈guard := by
@@ -146,7 +146,7 @@ theorem original_signed_exact_plane_sheet (square : finrank ℝ C.ker=finrank �
   have center : finrank ℝ B.ker=r := by rw [show B.ker=rightAt W C u from originalDirectionOperator_ker W C u,rank]
   obtain ⟨d,dim,ψ,read,U,O,openU,zu,openO,zo,good,start,analytic,bij,inv,_⟩ :=
     exists_exact_corank_sheet_coordinates B (square_operator W C square) center F full guard (openG.mem_nhds zero)
-  let L := pivot.read.comp D.subtype
+  let L := pivot.read.comp «D».subtype
   let e : L.ker ≃ₗ[ℝ] H :=
     { toFun := fun z => ⟨z.val.val,z.val.property,z.property⟩
       invFun := fun z => ⟨⟨z.val,z.property.1⟩,z.property.2⟩
@@ -154,7 +154,7 @@ theorem original_signed_exact_plane_sheet (square : finrank ℝ C.ker=finrank �
       right_inv := fun _ => rfl
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl }
-  have hL : Surjective L := fun a => ⟨a • (⟨u,inside⟩ : D),by change pivot.read (a • u)=a; simp [normed]⟩
+  have hL : Surjective L := fun a => ⟨a • (⟨u,inside⟩ : «D»),by change pivot.read (a • u)=a; simp [normed]⟩
   have dimL := L.finrank_range_add_finrank_ker
   rw [LinearMap.range_eq_top.mpr hL,finrank_top,Module.finrank_self,e.finrank_eq] at dimL
   have levels : {h : H | finrank ℝ (B+F h).ker=r}={h | finrank ℝ (rightAt W C (shift h))=r} := by
@@ -167,7 +167,7 @@ theorem original_signed_exact_plane_sheet (square : finrank ℝ C.ker=finrank �
   intro h hh
   obtain ⟨positive',full',given⟩ := good hh
   have normalized : pivot.read (shift h)=1 := by simp only [shift,map_add,normed,show pivot.read (h:X)=0 from h.property.2,add_zero]
-  exact ⟨D.add_mem inside h.property.1,normalized,positive',
+  exact ⟨«D».add_mem inside h.property.1,normalized,positive',
     (original_schur_normal_onto_iff W C square H _).mp full',(original_schur_normal_onto_iff W C square P _).mp given⟩
 
 /-- The actual projective sheet object consumed by the signed group
@@ -175,24 +175,24 @@ election. Its coordinates lie in the prescribed plane, meet the chosen
 neighborhood, and keep both normals onto. The affine inverse is extended
 linearly from the normalized tangent plane to the ambient directions. -/
 theorem original_plane_signed_projective_sheet (square : finrank ℝ C.ker=finrank ℝ X)
-    (D P : Submodule ℝ X) (pivot : CubicWitnessPivot X ℝ) (u : X) (inside : u∈D)
+    («D» P : Submodule ℝ X) (pivot : CubicWitnessPivot X ℝ) (u : X) (inside : u∈«D»)
     (normed : pivot.read u=1) (τ : C.ker) (sign : ℝ) (positive : 0<sign*kernelForm W C τ u u)
     {k r : ℕ} (fee : r≤k) (rank : finrank ℝ (rightAt W C u)=k)
-    (onD : Surjective (intrinsicTerminalSchur W D C u)) (onP : Surjective (intrinsicTerminalSchur W P C u))
+    (onD : Surjective (intrinsicTerminalSchur W «D» C u)) (onP : Surjective (intrinsicTerminalSchur W P C u))
     (G : Set X) (openG : IsOpen G) (base : u∈G) :
-    let sheet := G∩(D:Set X)∩{v | pivot.read v=1}
+    let sheet := G∩(«D»:Set X)∩{v | pivot.read v=1}
     ∃ Q : ExactSignedProjectiveSheet W C τ sign sheet r,
-      Q.d+1+r*r=finrank ℝ D ∧ AnalyticOnNhd ℝ Q.φ Q.U ∧
-      (∀ y∈Q.U,Surjective (intrinsicTerminalSchur W (D⊓pivot.read.ker) C (Q.φ y))) ∧
+      Q.d+1+r*r=finrank ℝ «D» ∧ AnalyticOnNhd ℝ Q.φ Q.U ∧
+      (∀ y∈Q.U,Surjective (intrinsicTerminalSchur W («D»⊓pivot.read.ker) C (Q.φ y))) ∧
       ∀ y∈Q.U,Surjective (intrinsicTerminalSchur W P C (Q.φ y)) := by
   intro sheet
-  let H := D⊓pivot.read.ker
+  let H := «D»⊓pivot.read.ker
   obtain ⟨γ,_,_,near⟩ :=
-    original_signed_descent_in_plane W C square D P pivot u inside normed τ sign positive fee rank onD onP G (openG.mem_nhds base)
+    original_signed_descent_in_plane W C square «D» P pivot u inside normed τ sign positive fee rank onD onP G (openG.mem_nhds base)
   obtain ⟨t,hg,hd,hn,hpos,hr,hH,hP⟩ := near.exists
   let v := u+(γ t:X)
   obtain ⟨d,dim,ψ,read,U,O,openU,zu,_,_,ψ0,an,bij,inv,guard⟩ :=
-    original_signed_exact_plane_sheet W C square D P pivot v hd hn τ sign hpos hr hH hP
+    original_signed_exact_plane_sheet W C square «D» P pivot v hd hn τ sign hpos hr hH hP
   let φ (y : Fin d → ℝ) := v+(ψ y:X)
   have analytic : AnalyticOnNhd ℝ φ U := fun y hy => analyticAt_const.add ((H.subtypeL.analyticAt _).comp (an y hy))
   let V := U∩interior (φ ⁻¹' G)
@@ -264,13 +264,15 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
-  {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+  («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
-  (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+  {lo hi : ℝ} {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
 
@@ -289,9 +291,9 @@ local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
 local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Patch" => MaterialKernelPatch D raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
-local notation "Runtime" => NativeMainlineGeometry D raw z m ρ sf θ d ds b g lo hi δ C code ε
+local notation "Runtime" => NativeMainlineGeometry «D» raw z m ρ sf θ d ds b g lo hi δ C code ε
 
 open CriticalEmbedding.SignedPencils
 open CriticalEmbedding.SignedPencils.P03
@@ -300,22 +302,24 @@ open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
 section Patch
-variable {D raw z m ρ sf θ d ds ε δ C code}
-variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
-variable (P : Patch ord radius B μ)
-local notation "Velocities" P => (Label → Nrm (μ P.center.2).1.1)
-local notation "Point" P => (ChartSpace×Velocities P)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (P.cubicOperator b s)
+variable {«D» raw z m ρ sf θ d ds ε δ C code}
+variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
+  {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
+    (M × Icc (0:ℝ) 1) × Torus (n/20)}
+variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
+local notation "Velocities" P:arg => (Label → Nrm (Prod.fst (Prod.fst (μ (Prod.snd (MaterialKernelPatch.center P))))))
+local notation "Point" P:arg => (ChartSpace×Velocities P)
+local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (MaterialKernelPatch.cubicOperator (b := b) (P := P) s)
 
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
-local notation "Kmark" s:arg => sprayMark ord (μ s.1)
-local notation "MC" => materialCompression D raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "Kmark" s:arg => sprayMark ord (μ (Prod.fst s))
+local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 local notation "Dim₄" => (n-1-96*96)
 local notation "Dirs" => (Fin 4 → RealRowCoordinates Cov)
-local notation "RegSpace" P:arg s:arg => Submodule.span ℝ (Set.range (P.cubicBeta s))
+local notation "RegSpace" P:arg s:arg => Submodule.span ℝ (Set.range (MaterialKernelPatch.cubicBeta P s))
 
 /-- Opening the elected material compression in the prescribed signed
 plane. The point, stress, sign, allowed plane, integer register and
@@ -323,12 +327,12 @@ rotation parameter are those of the inputs. -/
 theorem MaterialKernelPatch.original_signed_plane_descent (hn : 2≤n)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) {κ : ℝ} (geom : Runtime κ)
     (q : Parameter) (s : Point P) (hq : (q,s.1)∈P.rawSource)
-    (onto : Surjective (MC radius B (materialRawDecode q) (Kmark s)))
+    (onto : Surjective (MC radius B (materialRawDecode (n := n) q) (Kmark s)))
     (A : Submodule ℝ Cov) (dimA : finrank ℝ A=n/9) (pivot : CubicWitnessPivot Cov ℝ)
     (u : Cov) (inside : u∈A) (hu : pivot.read u=1) (k : ℕ) (hk : 96≤k)
     (G : Set Cov) (openG : IsOpen G) (base : u∈G) :
     let W := Forms b P s
-    let hs := P.within_support (materialRawDecode q,s.1) hq
+    let hs := P.within_support (materialRawDecode (n := n) q,s.1) hq
     let C₀ := P.cubicCompression b q s hs imm
     ∀ (τ : C₀.ker) (sign : ℝ),0<sign*kernelForm W C₀ τ u u →
       finrank ℝ (rightAt W C₀ u)=k → Surjective (intrinsicTerminalSchur W A C₀ u) →

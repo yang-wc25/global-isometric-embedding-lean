@@ -49,25 +49,27 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
-  {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+  («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
-  (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+  {lo hi : ℝ} {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
-local notation "G" => (Probe D.atlas → ℝ)
+local notation "G" => (Probe «D».atlas → ℝ)
 local notation "EC" => EnergyColumnSpace Amb
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "KP" => kernelProbe D raw z m ρ θ d ds δ C code ε g
-local notation "Proj" => heldProjection D raw z m ρ θ d ds δ C code ε g
-local notation "sol" => terminalSolvedScalars D raw z m ρ θ ds ε
-local notation "Read" => ambientRead D raw z sf ds
-local notation "Endp" ε' => UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+local notation "Hold" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
+local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
+local notation "Proj" => heldProjection «D» raw z m ρ θ d ds δ C code ε g
+local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
+local notation "Read" => ambientRead «D» raw z sf ds
+local notation "Endp" ε' => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
 
 
 open CategoryTheory
@@ -76,41 +78,41 @@ open scoped Manifold
 local notation "Pulse" => Icc (0:ℝ) 1
 local notation "UnitSlow" => M × Pulse
 local notation "UnitMark" => UnitSlow × Angles
-local notation "UnitModel" => IM.prod (𝓡∂ 1)
+local notation "UnitModel" => ModelWithCorners.prod IM (𝓡∂ 1)
 local notation "HeldIndex" => Fin ((n-2)*(n-1)/2)
 local notation "Label" => Fin (4*n)
 local notation "axis" => fundedTorusAxis n
-local notation "recv" => fundedReceiver D.name
-local notation "Sol" => terminalSolvedScalars D raw z m ρ θ ds ε
-local notation "Detector" => restoredMasterCode z D.name recv (rowCode code)
+local notation "recv" => fundedReceiver «D».name
+local notation "Sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
+local notation "Detector" => restoredMasterCode z «D».name recv (rowCode code)
 
 attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-local notation "MarkModel" => UnitModel.prod 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
-local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
-local notation "Held" => sprayHeld D raw z m ρ θ d ds ε δ C code
-local notation "Row" => sprayRow D raw z sf ds
+local notation "MarkModel" => ModelWithCorners.prod UnitModel 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
+local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
+local notation "Held" => sprayHeld «D» raw z m ρ θ d ds ε δ C code
+local notation "Row" => sprayRow «D» raw z sf ds
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 local notation "ℓ" => sprayLabel n
-local notation "wk" => SmallEndpoint.weak D raw z m ρ sf θ d ds ε δ C code f
+local notation "wk" => SmallEndpoint.weak «D» raw z m ρ sf θ d ds ε δ C code f
 
 local notation "SF" => SymmetricSquare Model
 local notation "HomTo" T:arg => (fun x : M => Old x →L[ℝ] (Bundle.Trivial M T) x)
 
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
 local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
-local notation "Primitives" => (Fin ((n+1).choose 2) → ℝ)
+local notation "Primitives" => (Fin (Nat.choose (n+1) 2) → ℝ)
 local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Pressed" ord v => (Hold (sprayMark ord v)).ker
-local notation "Patch" => MaterialKernelPatch D raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "Pressed" ord:arg v:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (sprayMark ord v)))
+local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 
 local notation "Numerical" => AllCoordinates n pos (RemainingRegister n) (MasterRegister n)
-local notation "Site" => RetainedSite n (D.beforePulse+1)
-local notation "Runtime" => NativeMainlineGeometry D raw z m ρ sf θ d ds b g lo hi δ C code ε
-local notation "C05" => OriginalOptionalFloor D raw z sf ds m ρ θ d g lo hi δ C code ε
+local notation "Site" => RetainedSite n («D».beforePulse+1)
+local notation "Runtime" => NativeMainlineGeometry «D» raw z m ρ sf θ d ds b g lo hi δ C code ε
+local notation "C05" => OriginalOptionalFloor «D» raw z sf ds m ρ θ d g lo hi δ C code ε
 
 /-- If a selector suppresses no more factors than the counting mask,
 every zero of the realized mask is included in the old changed set.
@@ -137,18 +139,18 @@ point have the absolute retained-mask budget. The active labels satisfy
 the sum of the erasure size and the common-register size. -/
 theorem installed_cubic_label_budget (tail : 6400*(2048+1)≤n)
     (numeric : Numerical) (sw : Fin 2 → M → ℝ) (K O : Site → Set M) (η : ℝ)
-    (installed : InstalledRewrittenSites (I := IM) pos D.name raw numeric ρ sf θ sw K O d ds η)
+    (installed : InstalledRewrittenSites (I := IM) pos «D».name raw numeric ρ sf θ sw K O d ds η)
     (x : M) :
-    let mask := fun j : Label => installedOptionalMask D sf ds (ℓ j) x
+    let mask := fun j : Label => installedOptionalMask «D» sf ds (ℓ j) x
     let zeros := (Finset.univ.filter fun j => mask j=0).card
     zeros≤retainedOldMaskLoss n ∧ zeros^2≤2048*n ∧
       (31*n+9)/10+n/20 ≤ (Finset.univ.filter (fun j => mask j≠0)).card+1 := by
   intro mask zeros
-  let ren := D.name.trans expandName
+  let ren := «D».name.trans expandName
   let fallback : OldLine n := .inl ⟨0,by omega⟩
   let tag (s : Site) := boundedOldTag fallback (ren (upperSiteLabel s))
   let major := fun i => oldOptionalMask (retainedPointStar pos) tag sf ds i x
-  let actual := fun i => installedOptionalMask D sf ds i x
+  let actual := fun i => installedOptionalMask «D» sf ds i x
   have compare (i : OldLine n) : major i≤actual i :=
     oldOptionalMask_le_actual (retainedPointStar pos) fallback ren upperSiteLabel sf ds
       installed.layout.flag_selector_range installed.layout.selector_range i x
@@ -178,10 +180,12 @@ private theorem span_internal {X J : Type*} [AddCommGroup X] [Module ℝ X]
 
 section Patch
 
-variable {D raw z m ρ sf θ d ds ε δ C code}
-variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
-variable (P : Patch ord radius B μ)
-local notation "Velocities" P => (Label → Nrm (μ P.center.2).1.1)
+variable {«D» raw z m ρ sf θ d ds ε δ C code}
+variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
+  {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
+    (M × Icc (0:ℝ) 1) × Torus (n/20)}
+variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
+local notation "Velocities" P:arg => (Label → Nrm (Prod.fst (Prod.fst (μ (Prod.snd (MaterialKernelPatch.center P))))))
 
 /-- Chart and label dimensions on the actual held kernel and on the
 actual normal space. The coordinate graph has the expected size at
@@ -195,7 +199,7 @@ theorem MaterialKernelPatch.cubic_dimensions {κ : ℝ} (geom : Runtime κ)
       Module.finrank ℝ ((P.compression P.center).ker →L[ℝ] (P.compression P.center).kerᗮ)=n*(n-1) ∧
       Module.finrank ℝ ChartSpace=n+1+n/20 := by
   let k := sprayMark ord (μ p.1)
-  let L := nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code ε k
+  let L := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε k
   have a := geom.2.2 k
   have hdim : Module.finrank ℝ L.ker=2*n-1 := (originalHeldForms_finrank k.1 L).symm.trans a.2.1
   have dom : Module.finrank ℝ P.domain=2*n-1 := (P.heldCoord p.1 hp).finrank_eq.trans hdim
@@ -242,7 +246,7 @@ of the active integer covectors. -/
 theorem MaterialKernelPatch.cubic_active_register (tail : 6400*(2048+1)≤n)
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) {κ κframe : ℝ} (hκ : 0<κ) (geom : Runtime κframe) (floor : C05 κ)
     (numeric : Numerical) (sw : Fin 2 → M → ℝ) (K O : Site → Set M) (η : ℝ)
-    (installed : InstalledRewrittenSites (I := IM) pos D.name raw numeric ρ sf θ sw K O d ds η)
+    (installed : InstalledRewrittenSites (I := IM) pos «D».name raw numeric ρ sf θ sw K O d ds η)
     (p : ChartSpace×Velocities P) (hp : p.1∈P.support) :
     ∃ (U : Submodule ℝ Cov) (u : Label → U),
       (∀ i,(u i : Cov)=P.cubicBeta p i) ∧
@@ -257,7 +261,7 @@ theorem MaterialKernelPatch.cubic_active_register (tail : 6400*(2048+1)≤n)
           Submodule.span ℝ ((fun i => maskedFormSquare (P.materialForm b p).range (u i : Cov)
             (P.cubicMask p i)) '' (active : Set Label))=⊤ := by
   obtain ⟨U,u,hu,dim,span,full⟩ := P.cubic_register_labels b g (by omega) hf hκ geom floor p hp
-  have budget := (installed_cubic_label_budget D raw ρ sf θ d ds tail numeric sw K O η installed (μ p.1).1.1).2.2
+  have budget := (installed_cubic_label_budget «D» raw ρ sf θ d ds tail numeric sw K O η installed (μ p.1).1.1).2.2
   let live := Finset.univ.filter (fun i => P.cubicMask p i≠0)
   change (31*n+9)/10+n/20≤live.card+1 at budget
   refine ⟨U,u,hu,dim,span,budget,full,?_⟩
@@ -304,17 +308,17 @@ chosen before any chart center, four target directions, or raw rotation. -/
 theorem original_cubic_label_window (tail : 6400*(2048+1)≤n)
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (numeric : Numerical) (sw : Fin 2 → M → ℝ) (K O : Site → Set M) (η : ℝ)
-    (installed : InstalledRewrittenSites (I := IM) pos D.name raw numeric ρ sf θ sw K O d ds η)
-    (win : NativeMainlineWindow D raw z m ρ sf θ d ds b g lo hi δ C code) :
+    (installed : InstalledRewrittenSites (I := IM) pos «D».name raw numeric ρ sf θ sw K O d ds η)
+    (win : NativeMainlineWindow «D» raw z m ρ sf θ d ds b g lo hi δ C code) :
     ∃ a : ℝ,0<a ∧ ∀ ε'∈Ioc 0 a,∀ (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
       (μ : ChartSpace → UnitMark)
-      (P : MaterialKernelPatch D raw z m ρ sf θ d ds ε' δ C code (f := f) ord radius B μ)
+      (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε' δ C code (f := f) ord radius B μ)
       (p : ChartSpace×(Label → Nrm (μ P.center.2).1.1)),p.1∈P.support →
       P.registerData b p ∧ Module.finrank ℝ Cov=n ∧ Module.finrank ℝ P.domain=n+(n-1) ∧
         Module.finrank ℝ (Nrm (μ P.center.2).1.1)=n-1 ∧ Module.finrank ℝ (P.compression P.center).ker=n ∧
         Module.finrank ℝ ((P.compression P.center).ker →L[ℝ] (P.compression P.center).kerᗮ)=n*(n-1) ∧
         Module.finrank ℝ ChartSpace=n+1+n/20 := by
-  obtain ⟨a,κframe,κ,ha,_,hκ,works⟩ := NativeMainlineWindow.original_floor_and_geometry D raw z m ρ sf θ d ds
+  obtain ⟨a,κframe,κ,ha,_,hκ,works⟩ := NativeMainlineWindow.original_floor_and_geometry «D» raw z m ρ sf θ d ds
     b g lo hi δ C code win
   refine ⟨a,ha,?_⟩
   intro ε' he ord radius B μ P p hp
