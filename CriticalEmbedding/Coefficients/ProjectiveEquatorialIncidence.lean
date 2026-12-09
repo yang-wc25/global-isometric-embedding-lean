@@ -39,16 +39,32 @@ theorem angular_column_continuous (i : OldLine n) : Continuous (fun θ : Angles 
     unfold markedIntegerAngle
     fun_prop
   have harmonic : Continuous fourHarmonicColumn := by
-    let h (x : Real.Angle) := ![x.cos,x.sin,((2:ℕ) • x).cos,((2:ℕ) • x).sin]
-    have hc : Continuous h := continuous_pi fun j => by fin_cases j <;> simp [h] <;> fun_prop
-    exact (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 4 => ℝ)).symm.continuous.comp hc
+    let h (x : Real.Angle) : Fin 4 → ℝ := ![x.cos,x.sin,((2:ℕ) • x).cos,((2:ℕ) • x).sin]
+    have hc : Continuous h := continuous_pi fun j => by fin_cases j <;> dsimp [h] <;> fun_prop
+    let toColumn : (Fin 4 → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin 4) :=
+      (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 4 => ℝ)).symm
+    have same : fourHarmonicColumn = toColumn ∘ h := by
+      funext x
+      apply PiLp.ext
+      intro j
+      fin_cases j <;> simp only [Function.comp_apply,toColumn,h,fourHarmonicColumn,
+        PiLp.coe_symm_continuousLinearEquiv] <;> rfl
+    rw [same]
+    exact toColumn.continuous.comp hc
   exact accelerationEnergyCoordinates.toContinuousLinearEquiv.continuous.comp (harmonic.comp angle)
 
 theorem riesz_continuous : Continuous (fun z : E × FourEnergy => heightRieszColumns z.1 z.2) := by
-  apply (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 4 => E)).symm.continuous.comp
-  apply continuous_pi
-  intro i
-  exact (continuous_const.inner continuous_snd).smul continuous_fst
+  let coordinates (z : E × FourEnergy) (i : Fin 4) : E :=
+    inner ℝ (EuclideanSpace.basisFun (Fin 4) ℝ i) z.2 • z.1
+  have hc : Continuous coordinates := continuous_pi fun i =>
+    (continuous_const.inner continuous_snd).smul continuous_fst
+  let toColumns : (Fin 4 → E) ≃L[ℝ] EnergyColumnSpace E :=
+    (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 4 => E)).symm
+  have same : (fun z : E × FourEnergy => heightRieszColumns z.1 z.2) = toColumns ∘ coordinates := by
+    funext z
+    exact PiLp.ext fun i => rfl
+  rw [same]
+  exact toColumns.continuous.comp hc
 
 abbrev UnitLeft (E : Type*) [NormedAddCommGroup E] := Metric.sphere (0:E) 1
 
@@ -71,13 +87,13 @@ theorem mark_record_continuous : Continuous (fun x : Angles × UnitLeft E => rec
   let l (x : Angles × UnitLeft E) := (x.2:E)
   have hl : Continuous l := continuous_subtype_val.comp continuous_snd
   have first : Continuous (fun x : Angles × UnitLeft E => lineMap (l x)) :=
-    continuous_iff_continuousAt.mpr fun x => (lineMap_continuousAt _ (left_ne_zero x.2)).comp x hl.continuousAt
+    continuous_iff_continuousAt.mpr fun x => (lineMap_continuousAt (l x) (left_ne_zero x.2)).comp hl.continuousAt
   refine continuous_fst.prodMk (first.prodMk (continuous_pi ?_))
   intro i
   let u (x : Angles × UnitLeft E) := heightRieszColumns (l x) (integerEnergyValue A x.1 i)
-  have h := riesz_continuous.comp (hl.prodMk ((angular_column_continuous A i).comp continuous_fst))
-  exact continuous_iff_continuousAt.mpr fun x => (lineMap_continuousAt _ (riesz_ne_zero (l x) _
-    (left_ne_zero x.2) (angular_column_nonzero A x.1 i))).comp x h.continuousAt
+  have h : Continuous u := riesz_continuous.comp (hl.prodMk ((angular_column_continuous A i).comp continuous_fst))
+  exact continuous_iff_continuousAt.mpr fun x => (lineMap_continuousAt (u x) (riesz_ne_zero (l x) _
+    (left_ne_zero x.2) (angular_column_nonzero A x.1 i))).comp h.continuousAt
 
 private local instance compactAngle : CompactSpace Real.Angle := by
   letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
@@ -234,7 +250,8 @@ theorem continuous_homotopy : Continuous (fun z : unitInterval × Inc => homotop
   intro z
   have hp := (continuous_apply i).comp (continuous_snd.comp (continuous_snd.comp (continuous_subtype_val.comp hk)))
   have hv := (continuous_apply i).comp hf
-  exact (flatten_continuousAt _ _ _ (z.2.property.1 i).2).comp z (ht.continuousAt.prodMk (hp.continuousAt.prodMk hv.continuousAt))
+  exact (flatten_continuousAt (z.1:ℝ) ((K z).val.2.2 i) (F z i) (z.2.property.1 i).2).comp
+    (ht.continuousAt.prodMk (hp.continuousAt.prodMk hv.continuousAt))
 
 theorem homotopy_one (x : Inc) : homotopy A kernel row c radius 1 x=x := by
   apply Subtype.ext
@@ -305,3 +322,4 @@ theorem homotopy_over_mark (τ : unitInterval) (x : Inc) :
 #print axioms small_inclusion_equiv
 
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
+

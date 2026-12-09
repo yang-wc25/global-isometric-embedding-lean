@@ -111,11 +111,18 @@ theorem flatten_norm (τ : unitInterval) (P : V →L[ℝ] V) (v : V)
 theorem flatten_continuousAt (τ : ℝ) (P : V →L[ℝ] V) (v : V) (hn : v-P v≠0) :
     ContinuousAt (fun z : ℝ × (V →L[ℝ] V) × V => flatten z.1 z.2.1 z.2.2) (τ,P,v) := by
   let z : ℝ × (V →L[ℝ] V) × V := (τ,P,v)
+  have hP : ContinuousAt (fun w : ℝ × (V →L[ℝ] V) × V => w.2.1) z :=
+    ContinuousAt.comp (f := Prod.snd) (g := Prod.fst) (x := z) continuousAt_fst continuousAt_snd
+  have hv : ContinuousAt (fun w : ℝ × (V →L[ℝ] V) × V => w.2.2) z :=
+    ContinuousAt.comp (f := Prod.snd) (g := Prod.snd) (x := z) continuousAt_snd continuousAt_snd
   have hp : ContinuousAt (fun z : ℝ × (V →L[ℝ] V) × V => z.2.1 z.2.2) z :=
-    (continuousAt_fst.comp z continuousAt_snd).clm_apply (continuousAt_snd.comp z continuousAt_snd)
-  have hq := (continuousAt_snd.comp z continuousAt_snd).sub hp
-  have hc := (continuousAt_const.add (((continuousAt_const.sub (continuousAt_fst.pow 2)).mul
-    (hp.norm.pow 2)).div (hq.norm.pow 2) (pow_ne_zero _ (norm_ne_zero_iff.mpr hn)))).sqrt
+    hP.clm_apply hv
+  have hq := hv.sub hp
+  have hc : ContinuousAt (fun w : ℝ × (V →L[ℝ] V) × V =>
+      transverseScale w.1 (w.2.1 w.2.2) (w.2.2 - w.2.1 w.2.2)) z := by
+    unfold transverseScale
+    exact (continuousAt_const.add (((continuousAt_const.sub (continuousAt_fst.pow 2)).mul
+      (hp.norm.pow 2)).div (hq.norm.pow 2) (pow_ne_zero _ (norm_ne_zero_iff.mpr hn)))).sqrt
   exact (continuousAt_fst.smul hp).add (hc.smul hq)
 
 end Coefficient
@@ -181,3 +188,4 @@ theorem energy_sphere_preserved (l : E) (r : FourEnergy) (hl : l≠0) (hr : r≠
 end Physical
 
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
+

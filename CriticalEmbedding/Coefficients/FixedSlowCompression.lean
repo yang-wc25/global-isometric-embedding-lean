@@ -93,14 +93,20 @@ theorem fixedSlowEquation_smooth (R : OldLine n → Ang → Frm →L[ℝ] ℝ) (
     ((univ : Set (Fin k → ℝ)) ×ˢ (U ×ˢ (univ : Set (Nrm x))))
   apply ContDiffOn.sum
   intro i _
-  have hcoef : ContDiff ℝ ∞ (fun z : Src => energyColumnOperator (seed.parameterColumns x (coord z.1 i))) :=
-    (energyColumnOperator (V := Nrm x)).contDiff.comp ((seed.parameterColumns_contDiff x).comp
-      ((contDiff_apply ℝ _ i).comp (coord.contDiff.comp contDiff_fst)))
+  let op : EnergyColumnSpace (Nrm x) →L[ℝ] (FourEnergy →L[ℝ] Nrm x) := energyColumnOperator
+  have hparam : ContDiff ℝ ∞ (fun y : Src => coord y.1 i) :=
+    (contDiff_apply ℝ (fun _ : OldLine n => FourEnergy →L[ℝ] ReferenceAmbient n) i).fun_comp
+      (coord.contDiff.fun_comp (contDiff_fst : ContDiff ℝ ∞ (Prod.fst : Src → (Fin k → ℝ))))
+  have hcolumns : ContDiff ℝ ∞ (fun y : Src => seed.parameterColumns x (coord y.1 i)) :=
+    (seed.parameterColumns_contDiff x).fun_comp hparam
+  have hcoef : ContDiff ℝ ∞ (fun y : Src => op (seed.parameterColumns x (coord y.1 i))) :=
+    ContDiff.fun_comp (g := ⇑op) (f := fun y : Src => seed.parameterColumns x (coord y.1 i))
+      (ContinuousLinearMap.contDiff op) hcolumns
   have hval := hcoef.clm_apply ((integerEnergyValue_lift_smooth A i).comp hv)
   have maps : MapsTo v ((univ : Set (Fin k → ℝ)) ×ˢ (U ×ˢ (univ : Set (Nrm x)))) U := fun _ hz => hz.2.1
   have hfac := ((hR i).comp hv.contDiffOn maps).clm_apply
     (contDiffOn_const (c := (Pi.single w 1 : Frm)))
-  simpa only [v,Function.comp_apply,UnitReferenceSeed.parameterColumns,energyColumnOperator_apply] using
+  simpa only [v,op,Function.comp_apply,UnitReferenceSeed.parameterColumns,energyColumnOperator_apply] using
     hfac.mul (hl.inner ℝ hval).contDiffOn
 
 include seed x coord A in
@@ -123,12 +129,16 @@ theorem fixedSlowEquation_submersive (R : OldLine n → Ang → Frm →L[ℝ] �
     calc
       _ = ∑ i,row i (Pi.single w 1)*c i := Finset.sum_congr rfl fun i _ => congrArg (fun d : ℝ => row i (Pi.single w 1)*d) (hr i)
       _ = F (Pi.single w 1) := hc _
-      _ = t w := (Pi.basisFun ℝ (Fin (2*n-1))).constr_basis ℝ t w
+      _ = t w := by
+        simpa only [F,Pi.basisFun_apply] using (Pi.basisFun ℝ (Fin (2*n-1))).constr_basis ℝ t w
   let direction : Src := (coord.symm u,0)
   let ray (s : ℝ) := z+s•direction
   have h0 : ray 0=z := by simp [ray]
   have dr : HasDerivAt ray direction 0 := by
-    simpa only [one_smul] using ((hasDerivAt_id (0:ℝ)).smul_const direction).const_add z
+    rw [hasDerivAt_iff_hasFDerivAt,hasFDerivAt_iff_isLittleOTVS]
+    refine (Asymptotics.IsLittleOTVS.zero _ _).congr_left fun s => ?_
+    change (0 : Src) = (z+s•direction) - (z+(0:ℝ)•direction) - (s-0)•direction
+    simp
   have hj : HasFDerivAt (fixedSlowEquation seed x coord A R) (fderiv ℝ (fixedSlowEquation seed x coord A R) z) (ray 0) := by
     simpa only [h0] using hd.hasFDerivAt
   have jac := hj.comp_hasDerivAt 0 dr
@@ -237,8 +247,15 @@ theorem fixedSlowCompression_bad_null (hn : 100≤n) (hinj : Injective (mfderiv 
     change inner ℝ t.2.2 (fixedSlowCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
       seed x D raw z m ρ sf θ d ds b lo hi ε δ C pulse (coord t.1) t.2.1 ⟨q,hker⟩)=0 at hz
     rw [fixedSlowCompression_apply,inner_sum] at hz
-    simp only [real_inner_smul_right] at hz
-    simpa only [eqn,fixedSlowEquation,R,frameOptionalRow,rowInFrame_apply,u,q,y,slow] using hz
+    let coefficient (i : OldLine n) := chartOptionalRow (I := Iₘ) D raw z sf ds b x i y q
+    let column (i : OldLine n) : Nrm x :=
+      seed.parameterNormal x (coord t.1 i) (integerEnergyValue z.oldRows (fun l => (t.2.1 l : Real.Angle)) i)
+    have scalar : (∑ i, coefficient i * inner ℝ t.2.2 (column i)) = 0 := calc
+      _ = ∑ i, inner ℝ t.2.2 (coefficient i • column i) :=
+        Finset.sum_congr rfl fun i _ => (real_inner_smul_right t.2.2 (column i) (coefficient i)).symm
+      _ = 0 := hz
+    change eqn t j = (0 : ℝ)
+    simpa only [eqn,fixedSlowEquation,R,frameOptionalRow,rowInFrame_apply,coefficient,column,u,q,y,slow] using scalar
   have count : (31*n+9)/10≤(Finset.univ : Finset (OldLine n)).card := by
     simp only [Finset.card_univ,OldLine,RetainedOldLineName,Fintype.card_sum,Fintype.card_fin]
     omega
@@ -267,10 +284,16 @@ theorem elect_fixedSlowCompression (hn : 100≤n) (hinj : Injective (mfderiv I�
     (P : Set (Fin k → ℝ)) (hP : 0<volume P) (hsub : ∀ p∈P,coord p∈Metric.closedBall (0 : Par) r) :
     ∃ p∈P,∀ v : Ang,Surjective (fixedSlowCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
       seed x D raw z m ρ sf θ d ds b lo hi ε δ C pulse (coord p) v) := by
-  by_contra! h
-  have hz := fixedSlowCompression_bad_null (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+  by_contra h
+  let bad : Set (Fin k → ℝ) := {p | coord p ∈ Metric.closedBall (0 : Par) r ∧ ∃ v : Ang,
+    ¬Surjective (fixedSlowCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+      seed x D raw z m ρ sf θ d ds b lo hi ε δ C pulse (coord p) v)}
+  have hz : volume bad = 0 := fixedSlowCompression_bad_null (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
     seed x coord D raw z m ρ sf θ d ds b g lo hi ε δ C hn hinj r κ rank frames pulse
-  exact (ne_of_gt hP) (measure_mono_null (fun p hp => ⟨hsub p hp,h p hp⟩) hz)
+  have sub : P ⊆ bad := by
+    intro p hp
+    exact ⟨hsub p hp,not_forall.mp (fun all => h ⟨p,hp,all⟩)⟩
+  exact (ne_of_gt hP) (measure_mono_null sub hz)
 
 #print axioms fixedSlowCompression_bad_null
 #print axioms elect_fixedSlowCompression

@@ -31,9 +31,10 @@ private local instance movedTwoMarkRankCompactAngle : CompactSpace Real.Angle :=
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
-variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (a : Param) (x : M)
+variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (a : NormalCoefficientParameters n) (x : M)
 local notation "Nrm" => normalSpace (I := Iₘ) f
 
+include a in
 theorem moved_two_readings (rank : ∀ i,3≤Module.finrank ℝ (seed.deformed a i x).toLinearMap.range)
     (A : Matrix (OldLine n) (Fin (n/20)) ℤ) (tests : ElectedOldRowTests n A) (θ φ : Fin (n/20) → Real.Angle)
     (row₀ row₁ : OldLine n → Module.Dual ℝ FC)
@@ -44,15 +45,17 @@ theorem moved_two_readings (rank : ∀ i,3≤Module.finrank ℝ (seed.deformed a
     (∀ l m : Nrm x,l≠0 → m∉Submodule.span ℝ {l} → Surjective ((F l).prod (G m))) ∧
     (θ≠φ → ∀ l : Nrm x,l≠0 → (2*n-1)+2*(n/20)+8 < Module.finrank ℝ ((F l).prod (G l)).range) := by
   intro F G
-  let B (i : OldLine n) := seed.parameterNormal x (a i)
-  let r := electedReadings A (fun _ => accelerationEnergyCoordinates) θ φ
+  let B (i : OldLine n) : FourEnergy →ₗ[ℝ] Nrm x := seed.parameterNormal x (a i)
+  let r : OldLine n → Fin 2 → FourEnergy := electedReadings A (fun _ => accelerationEnergyCoordinates) θ φ
   have hB (i) : 3≤Module.finrank ℝ (B i).range := seed.moved_normal_rank a x i (rank i)
   have hr (i : OldLine n) (j : Fin 2) : r i j ≠ 0 := by
     fin_cases j <;> exact (fourHarmonic_energy_coordinates accelerationEnergyCoordinates).1 _
   constructor
   · intro l m hl hm u
     obtain ⟨K,hK⟩ := distinct_left_incidence_surjective row₀ row₁ detect₀ detect₁ B l m hl hm r hr hB u
-    obtain ⟨v,hv⟩ := seed.normalVelocity_lifts a x K.val K.property
+    have tangent : K.val ∈ sphereCoefficientTangents (fun i => seed.parameterNormal x (a i)) := K.property
+    obtain ⟨v,hv⟩ := UnitReferenceSeed.normalVelocity_lifts (E := CriticalEmbedding.E n) (M := M)
+      (n := n) (f := f) seed a x K.val tangent
     refine ⟨v,?_⟩
     change (scalarIncidenceVariation row₀ l (fun i => r i 0) (seed.normalVelocity a x v),
       scalarIncidenceVariation row₁ m (fun i => r i 1) (seed.normalVelocity a x v))=u
@@ -92,23 +95,27 @@ theorem moved_two_readings (rank : ∀ i,3≤Module.finrank ℝ (seed.deformed a
   have h := second s hs
   omega
 
-variable (D : NativeInventory Iₘ M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ)
+variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ)
   (z : NativeInteger n pos Nmin) (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
-  (g : ContMDiffRiemannianMetric Iₘ ∞ (CriticalEmbedding.E n) (TangentSpace Iₘ : M → Type _))
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
   (lo hi ε δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
 
+include g in
 theorem NativeOptionalFramesOn.two_moved_marks (hn : 100≤n) (κ : ℝ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε κ)
+    (frames : NativeOptionalFramesOn (I := 𝓘(ℝ,CriticalEmbedding.E n)) (M := M) (n := n)
+      (pos := pos) (Nmin := Nmin) (code := code) D raw z sf ds b m ρ θ d g lo hi δ C ε κ)
     (s : Icc lo hi) (v₀ v₁ : Fin (n/20) → ℝ) :
-    let y (v : Fin (n/20) → ℝ) : Host := (extChartAt Iₘ x x,v,s.val)
-    let hh := nativeIntegerHeldChart b x D raw z m ρ θ d ds δ C code ε
+    let y (v : Fin (n/20) → ℝ) : HeldChartMark (CriticalEmbedding.E n) (n/20) := (extChartAt Iₘ x x,v,s.val)
+    let hh := nativeIntegerHeldChart (I := 𝓘(ℝ,CriticalEmbedding.E n)) (M := M) (n := n)
+      (pos := pos) (Nmin := Nmin) (code := code) b x D raw z m ρ θ d ds δ C ε
     let frameAt (v : Fin (n/20) → ℝ) (fr : Fin (2*n-1) → Host → StressCoordinateModel n) :=
       ∃ U : Set Host, IsOpen U ∧ y v∈U ∧ (∀ i,ContDiffOn ℝ ∞ (fr i) U) ∧
         ∀ h∈U, LinearIndependent ℝ (fun i => fr i h) ∧ Submodule.span ℝ (range fun i => fr i h)=(hh h).ker
     ∃ fr₀ fr₁,frameAt v₀ fr₀ ∧ frameAt v₁ fr₁ ∧
       let R (v : Fin (n/20) → ℝ) (fr : Fin (2*n-1) → Host → StressCoordinateModel n) (i : OldLine n) :=
-        (frameOptionalRow D raw z sf ds b x fr i (y v)).toLinearMap
+        (frameOptionalRow (I := 𝓘(ℝ,CriticalEmbedding.E n)) D raw z sf ds b x fr i (y v)).toLinearMap
       let angle (v : Fin (n/20) → ℝ) := fun j => (v j : Real.Angle)
       ∀ a : Param,(∀ i,3≤Module.finrank ℝ (seed.deformed a i x).toLinearMap.range) →
         let F (l : Nrm x) := seed.movedReading a x (R v₀ fr₀) l (integerEnergyValue z.oldRows (angle v₀))
@@ -131,3 +138,4 @@ theorem NativeOptionalFramesOn.two_moved_marks (hn : 100≤n) (κ : ℝ)
 #print axioms NativeOptionalFramesOn.two_moved_marks
 
 end CriticalEmbedding.Coefficients.FlagStarRows
+
