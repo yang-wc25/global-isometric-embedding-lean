@@ -79,7 +79,7 @@ theorem analytic_cubic_kernel_frame {ι : Type*} [Fintype ι]
       Submodule.subtype_apply,e.apply_symm_apply] using hli)
   have hcard := (Module.finrank_eq_card_basis b).symm.trans he.symm
   let b' := Basis.mk hvi (hvi.span_eq_top_of_card_eq_finrank' hcard).ge
-  exact ⟨b',fun i => by simp [b',v]⟩
+  exact ⟨b',fun i => by simp [b',v,e]⟩
 
 end Frames
 
@@ -126,7 +126,8 @@ private theorem real_cubic_witness_in_basis {κ : Type*} [Fintype κ] [Decidable
     univ isOpen_univ ⟨0,mem_univ _⟩
   let v : Fin 2 → R := rightPairOfCoordinates y
   refine ⟨σ,v,?_⟩
-  simpa only [maskedCubicMinor_eval_real,rightPairOfCoordinates_repr,v] using hy
+  change MvPolynomial.eval y (maskedCubicMinor R Q β mask σ) ≠ 0 at hy
+  simpa only [maskedCubicMinor_eval_real,rightPairOfCoordinates_repr,v,Q] using hy
 
 /-- At every center there is one ball and one analytic scalar function
 on it which detects all failures by vanishing and is nonzero somewhere
@@ -164,7 +165,10 @@ theorem exists_analytic_minor_on_cubic_ball {n : ℕ} (O : Set (RealChartSpace n
   have hco (y) (hy : y ∈ U) (i) : AnalyticAt ℝ (fun z => b z i) y := by
     apply Finset.univ.analyticAt_fun_sum
     intro j _
-    exact (contDiffAt_const.smul (((he hy).2.2.1 j).comp (hφ y (hsub hy))).contDiffAt).analyticAt
+    have hscalar : ContDiffAt ℝ ω (fun _ : RealChartSpace n => (c i j : ℝ)) y := contDiffAt_const
+    have hvector : ContDiffAt ℝ ω (fun z : RealChartSpace n => v (φ z) j) y :=
+      (((he hy).2.2.1 j).comp (hφ y (hsub hy))).contDiffAt
+    exact (hscalar.smul hvector).analyticAt
   have hfun : AnalyticOnNhd ℝ f U := fun y hy =>
     analyticAt_continuedCubicMinor W C β mask y σ (fun z => q (φ z)) b
       (fun i => ((he hy).2.1.1 i).comp (hφ y (hsub hy))) (hco y hy)
@@ -175,9 +179,9 @@ theorem exists_analytic_minor_on_cubic_ball {n : ℕ} (O : Set (RealChartSpace n
     simp only [map_sum,map_smul,Submodule.subtype_apply,hbr]
   refine ⟨ε,f,hε,hsub,hfun,⟨g,hg,?_⟩,?_⟩
   · have hvg (i) : (v₀ i : X)=(cubicKernelCoordinatesEquiv X).symm (b g i) := by
-      have h := hrepresent g rg hrg i
-      rw [show (∑ j, c i j • rg j)=v₀ i from rg.sum_repr _] at h
-      exact h
+      have hsum : (∑ j, c i j • rg j : rightAt W C (φ g)) = v₀ i := rg.sum_repr (v₀ i)
+      have hval := congrArg (Subtype.val : rightAt W C (φ g) → X) hsum
+      exact hval.symm.trans (hrepresent g rg hrg i)
     rw [show f g=_ from continuedCubicMatrix_at_frames W C β mask σ (φ g) _ _ bg v₀ hbg hvg]
     exact hnz
   · intro y hy hbad

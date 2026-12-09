@@ -269,7 +269,10 @@ theorem continuedSchurFrameReading_contDiffAt_pivot {Z : Type*} [NormedAddCommGr
       change _ = scalarBilinearOperator (E.symm (E (T s)))
       rw [E.symm_apply_apply]
     rw [he]
-    exact tests.contDiff.contDiffAt.comp z hT
+    have htests : ContDiff ℝ ∞ (fun w : HC (A →ₗ[ℝ] B →ₗ[ℝ] ℝ) => tests w) :=
+      ContinuousLinearMap.contDiff (𝕜 := ℝ) (n := ∞)
+        (E := HC (A →ₗ[ℝ] B →ₗ[ℝ] ℝ)) (F := HC A →L[ℝ] HC B →L[ℝ] ℝ) tests
+    exact htests.contDiffAt.comp z hT
   let i : (bilinearKernelOperator Q).ker := ⟨schurCoordinates A a,bilinearKernelOperator_kills Q _ a.property⟩
   let j : (bilinearKernelOperator Q.flip).ker := ⟨schurCoordinates B b,bilinearKernelOperator_kills Q.flip _ b.property⟩
   have hi' := graph_contDiffAt_pivot _ _ i hp.1
