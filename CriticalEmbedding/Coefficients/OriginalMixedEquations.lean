@@ -112,13 +112,15 @@ private theorem mixedCoefficient_ray (A : Matrix (OldLine n) (Fin (n/20)) ℤ)
   intro k
   let w := (Pi.single k 1 : FC)
   have hb (i : OldLine n) :
-      HasDerivAt (fun t : ℝ => B i (integerEnergyValue A (torusLine (AngleLift v) «ω» t) i))
-        (B i (integerEnergyVelocity A (AngleLift v) «ω» i)) 0 :=
-    (B i).toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt 0
+      HasDerivAt (fun t : ℝ => B i (integerEnergyValue A (AngleLift (v+t•«ω»)) i))
+        (B i (integerEnergyVelocity A (AngleLift v) «ω» i)) 0 := by
+    have straight := (B i).toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt 0
       (integerEnergyValue_hasDerivAt A (AngleLift v) «ω» i)
+    apply straight.congr_of_eventuallyEq
+    exact Filter.Eventually.of_forall fun t =>
+      congrArg (fun α => B i (integerEnergyValue A α i)) (lift t)
   simp only [columnMixedRead,ContinuousLinearMap.add_apply,Pi.add_apply,columnFirstRead_eval,
     energyColumnOperator_apply]
-  simp_rw [lift]
   rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
   apply HasDerivAt.fun_sum
   intro i _
@@ -136,6 +138,7 @@ private theorem originalOffset_mark_smooth (fr : Fr) (U : Set Host) (hfr : ∀ k
     (contDiff_fst.comp contDiff_fst).contDiffOn (contDiff_snd.comp contDiff_fst).contDiffOn contDiff_snd.contDiffOn
     (fun k => (hfr k).comp hm.contDiffOn (mapsTo_preimage _ _))
 
+set_option maxHeartbeats 2000000 in
 /-- The derivative in one actual material frame contains the polynomial
 angle derivative and its action on the moving frame and moving left line.
 The polynomial parameter itself is frozen in this mark derivative. -/
@@ -152,7 +155,7 @@ theorem original_frame_mixed_ray (fr : Fr) (U : Set Host) (hU : IsOpen U) (sm : 
     refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> simp [line,kernelFrameAngleLine,y]
   let row (t : ℝ) (i : OldLine n) : Module.Dual ℝ FC := (Row fr i (line t)).toLinearMap
   let drow (i : OldLine n) : Module.Dual ℝ FC := (fderiv ℝ (Row fr i) y (0,«ω»,0)).toLinearMap
-  have obs := mixedCoefficient_ray x z.oldRows B row drow l dl v «ω»
+  have obs := mixedCoefficient_ray (n := n) (M := M) (f := f) x z.oldRows B row drow l dl v «ω»
     (kernelFrameAngleLine_optional_derivative hU y mem «ω» (Row fr) sr)
   have read : HasDerivAt (fun t : ℝ => Read fr (v+t•«ω») (l+t•dl) a)
       (originalMixedRead D raw z sf ds x s b fr v «ω» l dl a) 0 := by
@@ -260,9 +263,9 @@ theorem originalNominatedDirection_iff (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) 
       simpa only [e.apply_symm_apply] using hq
     obtain ⟨m,dm,synth⟩ := differentiable_frame_curve_coordinates fr hU sm (fun y hy => (ker y hy).1)
       path dp mem0 q dq member
-    have hterm k := (hasDerivAt_pi.mp dm.hasDerivAt k).mul (hasDerivAt_pi.mp hcol k)
+    have hterm (k : Fin (2*n-1)) := (hasDerivAt_pi.mp dm.hasDerivAt k).mul (hasDerivAt_pi.mp hcol k)
     have sum : HasDerivAt (fun t => ∑ k,m t k*S t k) 0 0 := by
-      simpa only [van,Pi.zero_apply,mul_zero,add_zero,Finset.sum_const_zero] using
+      simpa only [Pi.mul_apply,van,Pi.zero_apply,mul_zero,add_zero,Finset.sum_const_zero] using!
         HasDerivAt.fun_sum (u := Finset.univ) (fun k _ => hterm k)
     apply sum.congr_of_eventuallyEq
     filter_upwards [synth] with t ht
