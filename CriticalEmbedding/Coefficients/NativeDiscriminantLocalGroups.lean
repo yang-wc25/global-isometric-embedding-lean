@@ -73,6 +73,7 @@ local notation "unique" => uniqueMark (n := n) (M := M) (pos := pos) (Nmin := Nm
   (lo := lo) (hi := hi) (code := code) seed D raw z m ρ sf θ d ds b ε δ C x pulse
 
 
+include g in
 /-- Original parameter neighborhoods, regular locus and all-angle good
 parameters are retained in the computed relative pair. -/
 theorem original_discriminant_local_groups (hn : 100≤n)
