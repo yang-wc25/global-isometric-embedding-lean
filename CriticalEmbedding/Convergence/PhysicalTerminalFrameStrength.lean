@@ -32,11 +32,12 @@ structure TerminalOldOperatorMaterials (J : ℕ) (O Z : Set X) (f : OldFrame n k
   cutoffSmooth : ∀ i, f.kind i = .ordinary → ContDiffOn ℝ ∞ (f.cutoff i) O
   cutoffJet : ∀ i, f.kind i = .ordinary → JetBudget J nativeScale O Z (f.cutoff i) (cutoffCost i)
 
-private theorem native_operator_material {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+private theorem native_operator_material_at_width {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {J : ℕ} {K U O Z : Set X} (hO : IsOpen O) (hZ : Z ⊆ O) (c : X) (s : {r : ℝ // 0 < r})
-    (small : (s : ℝ) ≤ 1) (inside : ∀ x ∈ O, c+(s : ℝ) • x ∈ U) (sample : ∀ x ∈ Z, c+(s : ℝ) • x ∈ K)
+    (previous : {r : ℝ // 0 < r}) (small : (s : ℝ) ≤ previous)
+    (inside : ∀ x ∈ O, c+(s : ℝ) • x ∈ U) (sample : ∀ x ∈ Z, c+(s : ℝ) • x ∈ K)
     {f u : X → V} (smooth : ContDiffOn ℝ ∞ f U) {C : ℝ≥0}
-    (raw : ∀ j ≤ J, ∀ y ∈ K, ‖iteratedFDeriv ℝ j f y‖ ≤ C)
+    (raw : ∀ j ≤ J, ∀ y ∈ K, (previous : ℝ)^j*‖iteratedFDeriv ℝ j f y‖ ≤ C)
     (same : EqOn u (fun x ↦ f (c+(s : ℝ) • x)) O) :
     ContDiffOn ℝ ∞ u O ∧ JetBudget J nativeScale O Z u C := by
   let a := fun x : X ↦ c+(s : ℝ) • x
@@ -50,8 +51,19 @@ private theorem native_operator_material {V : Type*} [NormedAddCommGroup V] [Nor
   simp only [inv_inv] at scaling
   rw [germ,scaling,norm_smul,Real.norm_eq_abs,abs_of_nonneg (pow_nonneg s.property.le _)]
   simp only [nativeScale,one_pow,one_mul]
-  exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ s.property.le small)).trans
+  exact (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ s.property.le small j) (norm_nonneg _)).trans
     (raw j hj _ (sample x hx))
+
+private theorem native_operator_material {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {J : ℕ} {K U O Z : Set X} (hO : IsOpen O) (hZ : Z ⊆ O) (c : X) (s : {r : ℝ // 0 < r})
+    (small : (s : ℝ) ≤ 1) (inside : ∀ x ∈ O, c+(s : ℝ) • x ∈ U) (sample : ∀ x ∈ Z, c+(s : ℝ) • x ∈ K)
+    {f u : X → V} (smooth : ContDiffOn ℝ ∞ f U) {C : ℝ≥0}
+    (raw : ∀ j ≤ J, ∀ y ∈ K, ‖iteratedFDeriv ℝ j f y‖ ≤ C)
+    (same : EqOn u (fun x ↦ f (c+(s : ℝ) • x)) O) :
+    ContDiffOn ℝ ∞ u O ∧ JetBudget J nativeScale O Z u C := by
+  refine native_operator_material_at_width hO hZ c s nativeScale small inside sample smooth (C := C) ?_ same
+  intro j hj y hy
+  simpa only [nativeScale,one_pow,one_mul] using raw j hj y hy
 
 /-- A fixed finite menu of physical source columns and cutoffs admits prices
 before the incoming window or its scale is realized. A later chart supplies
@@ -219,6 +231,38 @@ theorem TerminalOldOperatorMaterials.held {J : ℕ} {O Z : Set X} {f : OldFrame 
 variable {Reg Id Donor Copy : Type*} [Fintype Id] [Fintype Donor] [Fintype Copy] {d : ℕ}
 local notation "Win" => Window Reg Id Donor Copy n d k
 
+/-- Physical fields from the preceding stage, at its actual width and on the
+physical images of the observed points. -/
+abbrev PerformedTerminalField {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (J : ℕ) (Ω : Set X) (w : Win) (previous : {r : ℝ // 0 < r})
+    (value : X → V) (price : ℝ≥0) : Prop :=
+  ∃ field : X → V, ContDiffOn ℝ ∞ field Ω ∧ EqOn value (field ∘ w.point) w.domain ∧
+    JetBudget J previous Ω (w.point '' w.observations) field price
+
+/-- Read the actual performed columns and ordinary cutoffs in the terminal
+chart. The width ratio recorded in the same history pays every derivative. -/
+theorem TerminalOldOperatorMaterials.of_performed_fields {J : ℕ} {K Ω : Set X} {p : ShapePrices}
+    {initial : MainPacket.Event Id d → ℝ} {w : Win} {f : OldFrame n k q}
+    (history : ShapeInputs J K Ω initial p w f) (basisCost cutoffCost : Fin q → ℝ≥0)
+    (axes : ∀ i, PerformedTerminalField J Ω w history.previousWidth
+      (fun x ↦ f.frame x (EuclideanSpace.single i 1)) (basisCost i))
+    (cuts : ∀ i, f.kind i = .ordinary → PerformedTerminalField J Ω w history.previousWidth
+      (f.cutoff i) (cutoffCost i)) :
+    TerminalOldOperatorMaterials J w.domain w.observations f basisCost cutoffCost := by
+  have width : (w.scale : ℝ) ≤ history.previousWidth := (div_le_one history.previousWidth.property).mp (by
+    rw [← history.ratio]
+    exact history.valid.t_le)
+  have pull {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {value : X → V} {price : ℝ≥0}
+      (receipt : PerformedTerminalField J Ω w history.previousWidth value price) :
+      ContDiffOn ℝ ∞ value w.domain ∧ JetBudget J nativeScale w.domain w.observations value price := by
+    obtain ⟨field,smooth,same,paid⟩ := receipt
+    exact native_operator_material_at_width (K := w.point '' w.observations) (U := Ω)
+      (f := field) (u := value) history.valid.openDomain history.valid.observed w.center w.scale
+      history.previousWidth width (fun _ hy ↦ history.valid.material hy)
+      (fun y hy ↦ ⟨y,hy,rfl⟩) smooth (C := price) paid.2.2 same
+  exact ⟨fun i ↦ (pull (axes i)).1,fun i ↦ (pull (axes i)).2,
+    fun i hi ↦ (pull (cuts i hi)).1,fun i hi ↦ (pull (cuts i hi)).2⟩
+
 private theorem adjoint_jet {J : ℕ} {O Z : Set X} {Q₁ Q₂ : Type*}
     [NormedAddCommGroup Q₁] [InnerProductSpace ℝ Q₁] [FiniteDimensional ℝ Q₁]
     [NormedAddCommGroup Q₂] [InnerProductSpace ℝ Q₂] [FiniteDimensional ℝ Q₂]
@@ -361,6 +405,25 @@ theorem exists_terminal_frame_strength_budget (J : ℕ) (p : ShapePrices)
     hReader.2.2 y hy
   have moved := congrArg (fun B : Y →L[ℝ] Y ↦ read.comp B) (project y)
   exact moved.symm.trans previous
+
+/-- The same early frame and strength prices apply to the columns read from
+the performed preceding stage, including the ordinary cutoff prices. -/
+theorem exists_terminal_frame_strength_budget_of_performed_fields (J : ℕ) (p : ShapePrices)
+    (basisCost cutoffCost : Fin q → ℝ≥0) :
+    ∃ η F₀ E₀ R : ℝ, 0 < η ∧ 0 ≤ F₀ ∧ 0 ≤ E₀ ∧ 0 ≤ R ∧
+    ∀ (K Ω : Set X) (initial : MainPacket.Event Id d → ℝ) (w : Win) (f : OldFrame n k q),
+      ∀ history : ShapeInputs J K Ω initial p w f, w.μ ≤ η →
+      (∀ i, PerformedTerminalField J Ω w history.previousWidth
+        (fun x ↦ f.frame x (EuclideanSpace.single i 1)) (basisCost i)) →
+      (∀ i, f.kind i = .ordinary → PerformedTerminalField J Ω w history.previousWidth
+        (f.cutoff i) (cutoffCost i)) →
+      TerminalFrameStrengthBudget w f J F₀ E₀ R := by
+  obtain ⟨η,F₀,E₀,R,hη,hF,hE,hR,buy⟩ := exists_terminal_frame_strength_budget (Reg := Reg)
+    (Id := Id) (Donor := Donor) (Copy := Copy) (d := d) (n := n) (k := k) J p basisCost cutoffCost
+  refine ⟨η,F₀,E₀,R,hη,hF,hE,hR,?_⟩
+  intro K Ω initial w f history small axes cuts
+  exact buy K Ω initial w f history small
+    (TerminalOldOperatorMaterials.of_performed_fields history basisCost cutoffCost axes cuts)
 
 section Source
 
@@ -956,6 +1019,8 @@ end Source
 #print axioms exists_four_part_terminal_sourceRowGeometry_of_old_model_sheets
 #print axioms exists_four_part_terminal_sourceRowGeometry_of_model_floor_and_old_jets
 
+#print axioms TerminalOldOperatorMaterials.of_performed_fields
+#print axioms exists_terminal_frame_strength_budget_of_performed_fields
 #print axioms terminal_installed_hessian_of_history
 #print axioms exists_terminal_material_sourceRowGeometry_of_history
 

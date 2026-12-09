@@ -165,6 +165,26 @@ theorem linear (ho : IsOpen U) (hz : Z ⊆ U) (L : V →L[ℝ] P) (a : ForcingJe
     _ = ‖L‖*((ell : ℝ)^k*‖iteratedFDeriv ℝ k f z‖) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left (a.budget.2.2 k hk z h) (norm_nonneg _)
 
+/-- Read both slots of the same tensor jet. The scalar price keeps the
+original observing width and the norms of the two actual test vectors. -/
+theorem bilinear_component {T : X → Form} (ho : IsOpen U) (hz : Z ⊆ U)
+    (h : ForcingJet N ell U Z T C) (v w : X) :
+    ForcingJet N ell U Z (fun y ↦ T y v w) (C*(‖v‖*‖w‖)) := by
+  have regular : ContDiffOn ℝ ∞ (fun y ↦ T y v w) U :=
+    (h.smooth.clm_apply contDiffOn_const).clm_apply contDiffOn_const
+  refine ⟨regular,regular.of_le (by simp),
+    mul_nonneg h.budget.2.1 (mul_nonneg (norm_nonneg _) (norm_nonneg _)),?_⟩
+  intro k hk z hit
+  have reg : ContDiffAt ℝ k T z := (h.smooth.contDiffAt (ho.mem_nhds (hz hit))).of_le (by simp)
+  have coefficient := bilinear_coefficient_jet_norm_le reg v w
+  calc
+    _ ≤ (ell:ℝ)^k*(‖iteratedFDeriv ℝ k T z‖*‖v‖*‖w‖) :=
+      mul_le_mul_of_nonneg_left coefficient (pow_nonneg ell.property.le _)
+    _ = ((ell:ℝ)^k*‖iteratedFDeriv ℝ k T z‖)*‖v‖*‖w‖ := by ring
+    _ ≤ C*‖v‖*‖w‖ := mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (h.budget.2.2 k hk z hit) (norm_nonneg _)) (norm_nonneg _)
+    _ = _ := by ring
+
 theorem bilinear (ho : IsOpen U) (hz : Z ⊆ U) (L : V →L[ℝ] P →L[ℝ] Q) (one : ‖L‖ ≤ 1)
     {v : X → P} (a : ForcingJet N ell U Z f C) (b : ForcingJet N ell U Z v D) :
     ForcingJet N ell U Z (fun x ↦ L (f x) (v x)) ((2:ℝ)^N*C*D) :=
@@ -184,6 +204,8 @@ theorem product (ho : IsOpen U) (hz : Z ⊆ U) {s : X → ℝ} (a : ForcingJet N
   exact bilinear ho hz L one a b
 
 end ForcingJet
+
+#print axioms ForcingJet.bilinear_component
 
 private def forcingGramReader {n : ℕ} :
     (E n →L[ℝ] E (criticalDim n)) →L[ℝ] (E n →L[ℝ] E (criticalDim n)) →L[ℝ] ChartForm (E n) :=

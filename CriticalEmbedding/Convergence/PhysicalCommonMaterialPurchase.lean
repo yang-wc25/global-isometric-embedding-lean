@@ -851,6 +851,39 @@ def CommonGridFourthNormalMeans.materialMean (V Z : Weight)
     have lt := l.isLt
     omega
 
+/-- Install the observed finite means on these fourth words using a single
+tensor estimate on each observer window. Evaluating that estimate in the
+two tangent directions pays every scalar error in the material record. -/
+def CommonGridTerminalWordGeometry.with_sampled_fourth_tensor (V Z : Weight) (rowPrice : ℝ≥0)
+    (words : CommonGridTerminalWordGeometry (q := q) j β u inverse kernel cost
+      site phase wave r m o b box U cover V Z 2 rowPrice)
+    {count : ℕ} (means : Fin count → QuarticMeanField n M)
+    (movement : ∀ a z, z ∈ (L₃).obs a →
+      meanObservationPrice ((finiteNormalMean Finset.univ means).field ∘ (((L₃).chart a).symm : X → M))
+        z (quarticFeedbackBase m d₃ 2) (L₃).δ ≤
+        (cost.meanMovement 2:ℝ)*site.amplitude^(-(1/40:ℝ))*(L₃).δ^(-9/2:ℝ))
+    (reading : ∀ a z, z ∈ (L₃).obs a → ∃ (O : Set X) (read : Fin count → X → X → X → ℝ),
+      IsOpen O ∧ z ∈ O ∧ ∀ l, NormalMeanReading (L₃).G ((L₃).chart a) (L₃).slope (means l) O (read l))
+    (sampled : ∀ a z, z ∈ (L₃).obs a → ∃ O : Set X, IsOpen O ∧ z ∈ O ∧
+      ForcingJet (quarticFeedbackBase m d₃ 2) ⟨(L₃).δ,Real.rpow_pos_of_pos site.positive _⟩ O {z}
+        (chartTensorField ((L₃).chart a) (mixedFourthZeroTensor L₃ U V Z).val -
+          chartTensorField ((L₃).chart a) (linearStrain (I := IM) (L₃).slope (L₃).G
+            (finiteNormalMean Finset.univ means).field))
+        ((cost.meanError 2:ℝ)*site.amplitude^(1/8:ℝ))) :
+    CommonGridTerminalMeanGeometry (q := q) j β u inverse kernel cost site phase wave r m
+      o b box U cover V Z 2 rowPrice := by
+  let normal : CommonGridFourthNormalMeans cost site phase wave r m U V Z :=
+    { count := count, means := means, movement := movement, reading := reading, strainError := by
+        intro a z hz k hk v w
+        obtain ⟨O,opened,hit,tensor⟩ := sampled a z hz
+        have component := ForcingJet.bilinear_component opened (singleton_subset_iff.mpr hit) tensor v w
+        refine ⟨⟨O,opened,hit,?_,?_⟩⟩
+        · exact (component.smooth z hit).of_le (by simp)
+        · rw [iteratedFDerivWithin_of_isOpen k opened hit]
+          exact component.budget.2.2 k hk z (mem_singleton _) }
+  exact words.withMean j β u inverse kernel cost site phase wave r m o b box U cover V Z 2 rowPrice
+    (normal.materialMean (q := q) j β u inverse cost site phase wave r m U V Z)
+
 /-- Use the actual fourth placements and their strain error after the
 second return. The nonzero words, their tensor and their grid all come
 from the same two realized stages. -/
@@ -4925,6 +4958,7 @@ end PrepaidPhysicalRun
 #print axioms exists_short_seed_chart_priced_terminal_material_run_with_metric
 #print axioms CommonGridTerminalHistory.of_fourth_source_geometry
 #print axioms CommonGridFourthNormalMeans.materialMean
+#print axioms CommonGridTerminalWordGeometry.with_sampled_fourth_tensor
 #print axioms CommonGridTerminalFourthSourceGeometry.of_fourth_normal_means
 #print axioms PhysicalIterationStandard.TerminalRunSupply.of_fourth_source_geometry
 #print axioms exists_short_seed_chart_priced_terminal_run_with_fourth_source
