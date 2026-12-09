@@ -1611,8 +1611,8 @@ theorem exists_metricKernelProjection_derivative_price_of_rightInverse
       simpa only [Finset.prod_const,Finset.card_univ,Fintype.card_fin] using
         (iteratedFDeriv ℝ k proj (g B)).norm_compContinuousLinearMap_le (fun _ : Fin k ↦ g)
     _ ≤ A*D^N := mul_le_mul (known.2 k hk)
-      ((pow_le_pow_left₀ (norm_nonneg _) cost k).trans (pow_le_pow_right₀ one hk))
-      (pow_nonneg (norm_nonneg _) _) hA
+      ((pow_le_pow_left₀ g.opNorm_nonneg cost k).trans (pow_le_pow_right₀ one hk))
+      (pow_nonneg g.opNorm_nonneg k) hA
 
 end NormalizedProjectionPrice
 
@@ -1828,7 +1828,7 @@ attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 private theorem metricMenu_jet_norm_smul {U V : Type*}
     [NormedAddCommGroup U] [NormedSpace ℝ U] [NormedAddCommGroup V] [NormedSpace ℝ V]
-    {k : ℕ} (r : ℝ) (T : U [×k]→L[ℝ] V) : ‖r • T‖ = |r|*‖T‖ := by
+    {k : ℕ} (r : ℝ) (T : U [×k]→L[ℝ] V) : ‖r • T‖ = |r| * ‖T‖ := by
   rw [norm_smul,Real.norm_eq_abs]
 
 /-- A finite menu of physical metric fields pays for every later affine
