@@ -178,7 +178,8 @@ theorem sign_locally_constant (i : Mk) (loc : μ p∈(full).domain i) :
   have cb : ContinuousAt B p := (graph_mark_derivative_continuous (f := f) (lo := lo) (hi := hi) (code := code)
     D raw z m ρ sf θ d ds δ C ε x s c b R a u
     H (y p) (inside p)).comp cy
-  have cr := (heldWindow_reads x D raw z m ρ θ d ds b lo hi ε δ C code s H.fr (k p).1 (H.material _ (inside p))).1
+  have cr := (heldWindow_reads (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (code := code) x D raw z m ρ θ d ds b ε δ C s H.fr (k p).1 (H.material _ (inside p))).1
   have cw (j : Fin (2*n-1)) : ContinuousAt (fun v => (W v j : Old x)) p :=
     ((cr j).comp ck.fst).congr_of_eventuallyEq (Eventually.of_forall fun v => (chosen _ (inside v) _ (hits v)).choose_spec j)
   have stable := read_locally_constant z.oldRows K H.basis b₀ H.idx.pivot localFrames size
