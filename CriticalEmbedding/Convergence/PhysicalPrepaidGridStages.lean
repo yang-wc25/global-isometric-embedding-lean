@@ -546,6 +546,49 @@ def mixedStageInput_of_prepaid_native_grid
 
 end Grid
 
+/-- Both prices of the actual mixed weight increase with the primary
+count coefficient. The cut and seed factors and the degree of the
+signed word count stay at their original stage values. -/
+theorem mixedChainPrices_mono_primaryCount (L : Site) (R : MixedInverseRates) (c : MixedStageRates)
+    (m depth degree : ℕ) {actual prepaid : ℝ≥0} (many : actual ≤ prepaid) :
+    let seen := mixedChainPrices (q := q) j β basis L R c m depth degree actual
+    let bought := mixedChainPrices (q := q) j β basis L R c m depth degree prepaid
+    seen.1 ≤ bought.1 ∧ seen.2 ≤ bought.2 := by
+  let fees := mixedUnitFees (κ := κ) (ι := ι) (q := q) (M := M) j β basis R m depth
+  have spec := mixedUnitFees_spec (κ := κ) (ι := ι) (q := q) (M := M) j β basis R m depth
+  have hC : 0 ≤ fees.1 := zero_le_one.trans spec.1
+  have hK : 0 ≤ fees.2 := spec.2.1
+  have hT : 0 ≤ L.transition m :=
+    zero_le_one.trans (L.atlas.integerPacketTransitionCost_spec L.window L.closed L.inside m).1
+  have move : 0 ≤ mixedMovementPrice (L.transition m) c.determinant fees.2 m depth := by
+    dsimp [mixedMovementPrice,packetTransitionPrice]
+    positivity
+  have err : 0 ≤ mixedLastPrice (L.transition m) fees.1 c.determinant fees.2 m depth := by
+    dsimp [mixedLastPrice,packetTransportPrice]
+    positivity
+  have letters : 1+2*(actual:ℝ) ≤ 1+2*(prepaid:ℝ) :=
+    add_le_add_left (mul_le_mul_of_nonneg_left (show (actual:ℝ) ≤ prepaid from many) (by norm_num)) _
+  have mass : (c.cut:ℝ)*(1+2*(actual:ℝ))^degree*c.seed ≤ (c.cut:ℝ)*(1+2*(prepaid:ℝ))^degree*c.seed :=
+    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
+      (pow_le_pow_left₀ (by positivity) letters degree) c.cut.property) c.seed.property
+  exact ⟨add_le_add_left (mul_le_mul_of_nonneg_left mass move) _,
+    add_le_add_left (mul_le_mul_of_nonneg_left mass err) _⟩
+
+/-- Send the observed cover's stage to a block that has prepaid an upper
+bound on its count. The same output, character support, native prices and
+observation width are used for the following two weights. -/
+def MixedStageInput.paidStage_at_primaryCount {Cut : Type*} [DecidableEq Cut]
+    {L : Site} {R : MixedInverseRates} {c : MixedStageRates} {m depth : ℕ} {U V Z : Weight}
+    {i : Fin 3} {cover : MixedPrimaryCover L U}
+    (stage : MixedStageInput (Cut := Cut) (q := q) j β basis L R c m depth U V Z i cover)
+    (primaryCount : ℝ≥0) (many : cover.countRate ≤ primaryCount) :
+    PaidQuarticStage L m U V Z i (mixedChainPrices (q := q) j β basis L R c m depth (i.val+2) primaryCount) := by
+  let paid := stage.paidStage j β basis
+  have lift := mixedChainPrices_mono_primaryCount (q := q) j β basis L R c m depth (i.val+2) many
+  exact ⟨paid.output,paid.native,paid.usesSource,fun priorB priorC b z hz ↦
+    (paid.weightPrices priorB priorC b z hz).map (fun w ↦
+      w.enlarge L.positive.le (Real.rpow_nonneg L.positive.le _) lift.1 lift.2)⟩
+
 /-- Restrict the inspected derivatives of a realized stage. Its output,
 source identity and all movement and error fees are the original ones. -/
 def PaidQuarticStage.lower_order {L : Site} {m high : ℕ} {U V Z : Weight} {i : Fin 3} {price : ℝ × ℝ}
@@ -693,7 +736,7 @@ end ReservedOrder
 /-- Reserve the actual high-order three-stage book before the material site.
 The same block pays the four weights at order `m` and retains the three original
 word sources at order `N`. -/
-theorem exists_reserved_prepaid_grid_block
+theorem exists_reserved_prepaid_grid_block_of_count_bound
     (A : BufferedScalarAtlas ι n M) (windows : MixedPriceGeometry A)
     (r m N : ℕ) (R : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
     (count primaryCount : ℝ≥0) (K₀ E₀ : ℝ) :
@@ -707,7 +750,7 @@ theorem exists_reserved_prepaid_grid_block
       4*total.1 ≤ block.velocityPrice ∧ 4*total.2+2^m*(10*total.1^2) ≤ block.comparisonPrice ∧
       CorrectionSourceObservation A block (quarticFeedbackOrder top d) ∧
       ∀ (Cuts : Type*) [DecidableEq Cuts] (L : Site) (U : Weight) (cover : MixedPrimaryCover L U),
-        L.atlas = A → L.window = windows.window → cover.countRate = primaryCount →
+        L.atlas = A → L.window = windows.window → cover.countRate ≤ primaryCount →
         let stage := fun (i : Fin 3) (V Z : Weight) ↦
           MixedStageInput (Cut := Cuts) (q := q) j β basis L (R i) (rates i)
             (quarticFeedbackBase top d i) d U V Z i cover
@@ -740,8 +783,54 @@ theorem exists_reserved_prepaid_grid_block
   apply quarticPacketPrices_of_reserved_grid_stages (Cuts := Cuts) j β basis r m N R cost count L U cover
     block s t u K₀ E₀ primary total.1 total.2 movement bounds.2.2.1 bounds.2.2.2.1 budget
   intro i
-  rw [mixedChainPrices_eq_early j β basis A windows L atlas window, population]
-  exact bounds.2.2.2.2 i
+  let bought := mixedChainPrices (q := q) j β basis L (R i) (rates i)
+    (quarticFeedbackBase top d i) d (i.val+2) primaryCount
+  have charges : bought.1 ≤ total.1 ∧ bought.2 ≤ total.2 := by
+    dsimp only [bought]
+    rw [mixedChainPrices_eq_early j β basis A windows L atlas window]
+    exact bounds.2.2.2.2 i
+  have grow := mixedChainPrices_mono_primaryCount (q := q) j β basis L (R i) (rates i)
+    (quarticFeedbackBase top d i) d (i.val+2) population
+  exact ⟨grow.1.trans charges.1,grow.2.trans charges.2⟩
+
+/-- The exact-count specialization uses the same block and all its original observations. -/
+theorem exists_reserved_prepaid_grid_block
+    (A : BufferedScalarAtlas ι n M) (windows : MixedPriceGeometry A)
+    (r m N : ℕ) (R : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
+    (count primaryCount : ℝ≥0) (K₀ E₀ : ℝ) :
+    let d := nativeGridFeedbackDepth n r
+    let top := max m N
+    let P := nativeGridFeedbackParameters (κ := κ) (ι := ι) (q := q) (M := M) j β basis r top R cost count
+    let rates := prepaidGridRates (κ := κ) (ι := ι) (q := q) (M := M) j β basis r top d R cost count P
+    let total := earlyMixedTotals (κ := κ) (q := q) j β basis A windows top d R rates primaryCount K₀ E₀
+    ∃ block : TransferBlock,
+      block.grade = Checks.outputGrade (blockExponent r) ∧ block.ε = blockExponent r/2048 ∧
+      4*total.1 ≤ block.velocityPrice ∧ 4*total.2+2^m*(10*total.1^2) ≤ block.comparisonPrice ∧
+      CorrectionSourceObservation A block (quarticFeedbackOrder top d) ∧
+      ∀ (Cuts : Type*) [DecidableEq Cuts] (L : Site) (U : Weight) (cover : MixedPrimaryCover L U),
+        L.atlas = A → L.window = windows.window → cover.countRate = primaryCount →
+        let stage := fun (i : Fin 3) (V Z : Weight) ↦
+          MixedStageInput (Cut := Cuts) (q := q) j β basis L (R i) (rates i)
+            (quarticFeedbackBase top d i) d U V Z i cover
+        ∀ (s : stage 0 U U) (t : stage 1 (s.output j β basis) U)
+          (u : stage 2 (s.output j β basis) (t.output j β basis)),
+        (∀ b z, z ∈ L.obs b → Nonempty (QuarticWeightPrices 0 0 U.weight L.reference (L.chart b) z m
+          (Real.sqrt L.amplitude) L.σ L.amplitude L.δ K₀ E₀)) →
+        let source := fun (i : Fin 3) (D : Word) ↦ 0 < D.seed ∧
+          IntegerReturnInput D.domain D.samples D.outerBody (Real.sqrt (L.amplitude^D.exponent)) N D.seed D.forcing ∧
+          D.seed ≤ ((rates i).seed:ℝ)*L.amplitude^(-(rates i).seedLoss)*L.δ^(-3*(i.val:ℝ)/2)
+        let ws : Fin 4 → QuarticWeight n M :=
+          ![U.weight,(s.output j β basis).weight,(t.output j β basis).weight,(u.output j β basis).weight]
+        (∀ a, source 0 (s.words a)) ∧ (∀ a, source 1 (t.words a)) ∧ (∀ a, source 2 (u.words a)) ∧
+          ∀ b z, z ∈ L.obs b → Nonempty (QuarticPacketPrices (QuarticPacketFamily.ofWeights ws)
+            L.demand L.reference (L.chart b) z block m (Real.sqrt L.amplitude) L.σ L.amplitude L.δ) := by
+  intro d top P rates total
+  obtain ⟨block,grade,exponent,velocity,comparison,observed,assemble⟩ :=
+    exists_reserved_prepaid_grid_block_of_count_bound (κ := κ) (q := q)
+      j β basis A windows r m N R cost count primaryCount K₀ E₀
+  refine ⟨block,grade,exponent,velocity,comparison,observed,?_⟩
+  intro Cuts _ L U cover atlas window countEq
+  exact assemble Cuts L U cover atlas window countEq.le
 
 /-- Buy blocks and their exit observations before the chart centers and
 scale. At a later state the primary and three paid stages solve the packet
@@ -914,10 +1003,13 @@ theorem exists_reserved_prepaid_grid_steps
 #print axioms prepaid_nativeGrid_band
 #print axioms prepaidGridWord_into_later_weight
 #print axioms PaidQuarticStage.lower_order
+#print axioms mixedChainPrices_mono_primaryCount
+#print axioms MixedStageInput.paidStage_at_primaryCount
 #print axioms quarticPacketPrices_of_reserved_paid_stages
 #print axioms quarticPacketPrices_of_reserved_components
 #print axioms quarticPacketPrices_of_reserved_grid_stages
 #print axioms exists_reserved_prepaid_grid_block
+#print axioms exists_reserved_prepaid_grid_block_of_count_bound
 #print axioms prepaidGridReturn_at_cell
 #print axioms prepaidGridReturn_at_cell_proportional
 #print axioms prepaidGridCap_spec

@@ -570,6 +570,62 @@ theorem exists_rawWord_native_velocity_price
   obtain ⟨fee,hfee,bound,read⟩ := buy D e he G smooth μ h δ hμ hh hδ dw w1 floor small raw
   exact ⟨fee,hfee,bound,fun W tab i _ same placed ↦ read W tab i same placed⟩
 
+/-- One native fee serves every placement of the purchased word. For each
+receiving grade the two quadratures use its actual width ratio, and the
+incoming seed receipt pays exactly one additional determinant degree. -/
+theorem exists_purchasedWord_velocity_prices_by_order
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (basisX : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ V)
+    (R : MixedInverseRates) (m L : ℕ) (det : ℝ≥0) :
+    ∃ gain : ℝ, ∃ coefficient : ℝ≥0, 1 ≤ gain ∧
+      ∀ (D : Word) (e : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M)
+      (G : M → Y), ContMDiff IM 𝓘(ℝ,Y) ∞ G → ∀ (μ h δ : ℝ), |μ| ≤ 1 →
+      ∀ (hh : 0 < h), 0 < δ →
+      let w := h^D.exponent
+      δ ≤ w → w ≤ 1 → δ^(1/2:ℝ) ≤ (det:ℝ)*D.determinant →
+      gain*(w/(Real.sqrt w*D.determinant)) ≤ 1 →
+      ∀ raw : R.words j basisX basis D e G μ h (m+3+L),
+      let ell : {s : ℝ // 0 < s} := ⟨Real.sqrt w,Real.sqrt_pos.2 (Real.rpow_pos_of_pos hh _)⟩
+      ∃ nativeFee : ℝ, 0 ≤ nativeFee ∧ nativeFee ≤ (coefficient:ℝ)*δ^(-3/2:ℝ)*D.seed ∧
+        ∀ C K (paid : D.sourcePlaced j e G m L μ h C K),
+        let piece := D.purchasedPiece j e G m L μ h C K raw.openDomain raw.inChart paid
+        ∀ (W : QuarticWeight n M) (tab : WeightCarrierTable W) (i : Fin W.count),
+        W.realField i = piece.paid.mode.realField → W.imagField i = piece.paid.mode.imagField →
+        tab.phase i = materialIntegerPhase D.label D.phase D.wavelength →
+        let re := fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).1
+        let im := fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).2
+        ForcingJet (m+2) ell D.domain D.samples re nativeFee ∧
+        ForcingJet (m+2) ell D.domain D.samples im nativeFee ∧
+        ∀ N ≤ m+2, ∀ a β η y : ℝ, h ≤ 1 → 0 ≤ β → 0 ≤ η →
+          (D.exponent = a ∨ D.exponent = a+2*β) → (y = a ∨ y = a+2*β) →
+          let v : {s : ℝ // 0 < s} := ⟨Real.sqrt (h^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos hh _)⟩
+          let fee := (max 1 ((v:ℝ)/(ell:ℝ)))^N*nativeFee
+          let slot : ForcingSeedRate := ⟨coefficient,N⟩
+          ForcingJet N v D.domain D.samples re fee ∧ ForcingJet N v D.domain D.samples im fee ∧
+          fee ≤ D.seed*slot.value h δ (β+η) 1 ∧
+          ∀ (old : ForcingSeedRate) (degree : ℕ), old.Pays h δ (β+η) degree D.seed →
+            (old.times slot).Pays h δ (β+η) (degree+1) fee := by
+  obtain ⟨gain,original,hgain,_,buy⟩ := exists_rawWord_native_velocity_price_of_germ
+    (κ := κ) (M := M) (ι := ι) (q := q) j basisX basis R m L det
+  refine ⟨gain,original.coefficient,hgain,?_⟩
+  intro D e he G smooth μ h δ hμ hh hδ w dw w1 floor small raw ell
+  obtain ⟨nativeFee,fee0,bound,read⟩ := buy D e he G smooth μ h δ hμ hh hδ dw w1 floor small raw
+  refine ⟨nativeFee,fee0,bound,?_⟩
+  intro C K paid piece W tab i hr hi same re im
+  have jets := read W tab i same (by
+    intro z hz c
+    rw [hr,hi,same]
+    exact piece.position_germ z hz c)
+  refine ⟨jets.1,jets.2,?_⟩
+  intro N grade a β η y h1 hβ hη oldWidth nextWidth v fee slot
+  have proportional : fee ≤ D.seed*slot.value h δ (β+η) 1 := by
+    have width := forcingSeed_width_ratio hh h1 hβ hη oldWidth nextWidth N
+    apply (mul_le_mul width bound fee0 (Real.rpow_nonneg hh.le _)).trans_eq
+    simp only [slot,ForcingSeedRate.value,NNReal.coe_natCast,Nat.cast_one,mul_one]
+    ring
+  have jr : ForcingJet N v D.domain D.samples re fee := jets.1.change_width grade Subset.rfl Subset.rfl
+  exact ⟨jr,jets.2.change_width grade Subset.rfl Subset.rfl,proportional,
+    fun _ _ seed ↦ seed.mul_slot hh hδ jr.budget.2.1 proportional⟩
+
 /-- At a purchased word's own slow width the two velocity quadratures
 are paid by its seed and determinant scale. The quote precedes the
 choice of a receiving width. -/
@@ -593,16 +649,13 @@ theorem exists_purchasedWord_native_velocity_proportional
       ForcingJet (m+2) v D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).1) fee ∧
       ForcingJet (m+2) v D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).2) fee ∧
       fee ≤ (slot.coefficient:ℝ)*δ^(-3/2:ℝ)*D.seed := by
-  obtain ⟨gain,slot,hgain,loss,buy⟩ := exists_rawWord_native_velocity_price_of_germ
+  obtain ⟨gain,coefficient,hgain,buy⟩ := exists_purchasedWord_velocity_prices_by_order
     (κ := κ) (M := M) (ι := ι) (q := q) j basisX basis R m L det
-  refine ⟨gain,slot,hgain,loss,?_⟩
+  refine ⟨gain,⟨coefficient,(m+2:ℕ)⟩,hgain,rfl,?_⟩
   intro D e he G smooth μ h δ hμ hh hδ w dw w1 floor small raw C K paid piece W tab i hr hi same
   obtain ⟨fee,_,bound,read⟩ := buy D e he G smooth μ h δ hμ hh hδ dw w1 floor small raw
-  have jets := read W tab i same (by
-    intro y hy c
-    rw [hr,hi,same]
-    exact piece.position_germ y hy c)
-  exact ⟨fee,jets.1,jets.2,bound⟩
+  have jets := read C K paid W tab i hr hi same
+  exact ⟨fee,jets.1,jets.2.1,bound⟩
 
 /-- From a purchased physical word to a slow jet receipt for each of
 its actual velocity quadratures. All shape, Gram and feedback constants
@@ -628,21 +681,14 @@ theorem exists_purchasedWord_velocity_proportional
       ForcingJet (m+2) v D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).1) fee ∧
       ForcingJet (m+2) v D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).2) fee ∧
       fee ≤ D.seed*slot.value h δ (β+η) 1 := by
-  obtain ⟨gain,slot,hgain,loss,native⟩ := exists_purchasedWord_native_velocity_proportional
+  obtain ⟨gain,coefficient,hgain,buy⟩ := exists_purchasedWord_velocity_prices_by_order
     (κ := κ) (M := M) (ι := ι) (q := q) j basisX basis R m L det
-  refine ⟨gain,slot,hgain,loss,?_⟩
+  refine ⟨gain,⟨coefficient,(m+2:ℕ)⟩,hgain,rfl,?_⟩
   intro D e he G smooth μ h δ a β η y hμ hh h1 hδ hβ hη oldWidth nextWidth w dw w1 _ floor small
     raw C K paid piece W tab i hr hi same
-  obtain ⟨fee,re,im,bound⟩ := native D e he G smooth μ h δ hμ hh hδ dw w1 floor small raw C K paid
-    W tab i hr hi same
-  let ell : {s : ℝ // 0 < s} := ⟨Real.sqrt w,Real.sqrt_pos.2 (Real.rpow_pos_of_pos hh _)⟩
-  let v : {s : ℝ // 0 < s} := ⟨Real.sqrt (h^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos hh _)⟩
-  refine ⟨(max 1 ((v:ℝ)/(ell:ℝ)))^(m+2)*fee,re.change_width le_rfl Subset.rfl Subset.rfl,
-    im.change_width le_rfl Subset.rfl Subset.rfl,?_⟩
-  have width := forcingSeed_width_ratio hh h1 hβ hη oldWidth nextWidth (m+2)
-  apply (mul_le_mul width bound re.budget.2.1 (Real.rpow_nonneg hh.le _)).trans_eq
-  simp only [ForcingSeedRate.value,loss,NNReal.coe_natCast,Nat.cast_one,mul_one]
-  ring
+  obtain ⟨nativeFee,_,_,read⟩ := buy D e he G smooth μ h δ hμ hh hδ dw w1 floor small raw
+  have jets := (read C K paid W tab i hr hi same).2.2 (m+2) le_rfl a β η y h1 hβ hη oldWidth nextWidth
+  exact ⟨_,jets.1,jets.2.1,jets.2.2.1⟩
 
 /-- Charge the proportional velocity quote to the incoming seed at its original degree. -/
 theorem exists_purchasedWord_seed_rate
@@ -667,14 +713,14 @@ theorem exists_purchasedWord_seed_rate
       ForcingJet (m+2) v D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).1) fee ∧
       ForcingJet (m+2) v D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).2) fee ∧
       (old.times slot).Pays h δ (β+η) (degree+1) fee := by
-  obtain ⟨gain,slot,hgain,loss,velocity⟩ := exists_purchasedWord_velocity_proportional
+  obtain ⟨gain,coefficient,hgain,buy⟩ := exists_purchasedWord_velocity_prices_by_order
     (κ := κ) (M := M) (ι := ι) (q := q) j basisX basis R m L det
-  refine ⟨gain,slot,hgain,loss,?_⟩
-  intro D e he G smooth μ h δ a β η y hμ hh h1 hδ hβ hη oldWidth nextWidth w dw w1 hΔ floor small
+  refine ⟨gain,⟨coefficient,(m+2:ℕ)⟩,hgain,rfl,?_⟩
+  intro D e he G smooth μ h δ a β η y hμ hh h1 hδ hβ hη oldWidth nextWidth w dw w1 _ floor small
     raw C K paid piece W tab i hr hi phase old degree seed
-  obtain ⟨fee,re,im,bound⟩ := velocity D e he G smooth μ h δ a β η y hμ hh h1 hδ hβ hη oldWidth nextWidth
-    dw w1 hΔ floor small raw C K paid W tab i hr hi phase
-  exact ⟨fee,re,im,seed.mul_slot hh hδ re.budget.2.1 bound⟩
+  obtain ⟨nativeFee,_,_,read⟩ := buy D e he G smooth μ h δ hμ hh hδ dw w1 floor small raw
+  have jets := (read C K paid W tab i hr hi phase).2.2 (m+2) le_rfl a β η y h1 hβ hη oldWidth nextWidth
+  exact ⟨_,jets.1,jets.2.1,jets.2.2.2 old degree seed⟩
 
 end Returned
 
@@ -1247,6 +1293,7 @@ theorem exists_seed_feedback_parameters (n r : ℕ) :
 #print axioms exists_purchasedWord_seed_rate
 #print axioms exists_rawWord_native_velocity_price_of_germ
 #print axioms exists_rawWord_native_velocity_price
+#print axioms exists_purchasedWord_velocity_prices_by_order
 #print axioms exists_purchasedWord_native_velocity_proportional
 #print axioms exists_purchasedWord_velocity_proportional
 #print axioms forcingSeed_mixed_slot_mass
