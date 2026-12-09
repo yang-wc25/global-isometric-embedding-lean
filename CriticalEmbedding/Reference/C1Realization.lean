@@ -833,8 +833,8 @@ theorem normalHomotopyOrientation_sign_scale (f : M → E (2*n)) (G : ℝ × M �
   simpa only [normalHomotopyOrientation, map_smul] using h.2.2.1 a
 
 private theorem continuous_mvfderiv_apply_tangentBundle
-    {D H Y : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D]
-    [TopologicalSpace H] {I : ModelWithCorners ℝ D H}
+    {«D» H Y : Type*} [NormedAddCommGroup «D»] [NormedSpace ℝ «D»]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ «D» H}
     {P : Type*} [TopologicalSpace P] [ChartedSpace H P] [IsManifold I ∞ P]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y] (g : P → Y)
     (hg : ContMDiff I 𝓘(ℝ,Y) ∞ g) :
@@ -958,7 +958,7 @@ theorem normalHomotopyOrientation_at_collar (f s : M → E (2*n)) (G : ℝ × M 
     normalHomotopyOrientation f G j ⟨w,v⟩ = normalZeroIndex f s (j w).2 := by
   let B := (mvfderiv IM s (j w).2).toLinearMap
   let L := (mvfderiv IT G (j w)).toLinearMap
-  let D := mfderiv IW IT j w
+  let «D» := mfderiv IW IT j w
   have hL (z : ℝ × TangentSpace IM (j w).2) : L z = B z.2 := by
     change mvfderiv IT G (j w) z = mvfderiv IM s (j w).2 z.2
     have heq : mvfderiv IT G (j w) = mvfderiv IT (s ∘ Prod.snd) (j w) := by
@@ -970,20 +970,20 @@ theorem normalHomotopyOrientation_at_collar (f s : M → E (2*n)) (G : ℝ × M 
     rw [heq]
     rw [mvfderiv_comp_apply (f := Prod.snd) (g := s) (j w)
       (hs.mdifferentiableAt (by simp)) mdifferentiableAt_snd z, mfderiv_snd] <;> rfl
-  have ht (u : TangentSpace IW w) : mvfderiv IW (Prod.fst ∘ j) w u = (D u).1 := by
+  have ht (u : TangentSpace IW w) : mvfderiv IW (Prod.fst ∘ j) w u = («D» u).1 := by
     rw [mvfderiv_comp_apply (f := j) (g := Prod.fst) w mdifferentiableAt_fst
       (hj.mdifferentiableAt (by simp)) u]
-    change mfderiv IT 𝓘(ℝ,ℝ) Prod.fst (j w) (D u) = _
+    change mfderiv IT 𝓘(ℝ,ℝ) Prod.fst (j w) («D» u) = _
     rw [mfderiv_fst] <;> rfl
   have hx : (1,0) ∈ L.ker := (hL (1,0)).trans B.map_zero
   obtain ⟨u,hu⟩ := hk.ge hx
   have huv : u = v := hti ((ht u).trans ((congrArg Prod.fst hu).trans htv.symm))
-  have hv : D v = (1,0) := huv ▸ hu
-  have hne : D v ≠ 0 := by rw [hv]; simp
+  have hv : «D» v = (1,0) := huv ▸ hu
+  have hne : «D» v ≠ 0 := by rw [hv]; simp
   let b := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis.map
     (tangentSpaceCastModel IM (j w).2).symm.toLinearEquiv
   have h := (NewBatch10.relativeKernelOrientation_properties b
-    (mvfderiv IM f (j w).2).toLinearMap L (D v) hr (hk.le ⟨v,rfl⟩) hne).2.2.2.2 B hL 1 hv
+    (mvfderiv IM f (j w).2).toLinearMap L («D» v) hr (hk.le ⟨v,rfl⟩) hne).2.2.2.2 B hL 1 hv
   simpa only [sign_one, SignType.coe_one, one_mul] using h
 
 /-- Negating a transverse normal section multiplies its signed count by the
@@ -1049,8 +1049,8 @@ theorem normalEulerNumberOn_eq_of_transverse_normal_sections [T2Space M] [Compac
       (e : Trivialization K (TotalSpace.proj : TotalSpace K ν → M))
       [MemTrivializationAtlas e] (he : x ∈ e.baseSet) :
       Surjective ((e.symmL ℝ x).comp (mvfderiv IT (fun q ↦ (e (σ q)).2) (t,x))) := by
-    let D := (e.symmL ℝ x).comp (mvfderiv IT (fun q ↦ (e (σ q)).2) (t,x))
-    have hD : mvfderiv IT G (t,x) = (normalSpace (I := IM) f x).subtypeL.comp D :=
+    let «D» := (e.symmL ℝ x).comp (mvfderiv IT (fun q ↦ (e (σ q)).2) (t,x))
+    have hD : mvfderiv IT G (t,x) = (normalSpace (I := IM) f x).subtypeL.comp «D» :=
       mvfderiv_bundleMap_apply_at_param_zero (I := IM) (IY := IT) (F := K) (E := ν)
         (Z := Y) (y := (t,x)) e (fun y ↦ (normalSpace (I := IM) f y).subtypeL) σ he hz
         (hσ.mdifferentiableAt (by simp)) ((hinc (TotalSpace.mk' K x (0 : ν x))).mdifferentiableAt
@@ -1288,8 +1288,8 @@ theorem exists_stable_normal_opposite_pair_of_even (hn : Even n)
   obtain ⟨hfax,hgsx⟩ := hgerm x hx hxy
   have hdx : mvfderiv IM G x=mvfderiv IM S x := by
     ext v
-    exact congrArg (fun D : TangentSpace IM x →L[ℝ] TangentSpace 𝓘(ℝ,Y) (G x) ↦
-      NormedSpace.fromTangentSpace (𝕜 := ℝ) (G x) (D v)) (hgsx.mfderiv_eq (I := IM) (I' := 𝓘(ℝ,Y)))
+    exact congrArg (fun «D» : TangentSpace IM x →L[ℝ] TangentSpace 𝓘(ℝ,Y) (G x) ↦
+      NormedSpace.fromTangentSpace (𝕜 := ℝ) (G x) («D» v)) (hgsx.mfderiv_eq (I := IM) (I' := 𝓘(ℝ,Y)))
   have hix : stableNormalZeroDet b G F x=stableNormalZeroDet b S N x := by
     simp only [stableNormalZeroDet,stableMaterialDerivative,hdx,hfax.self_of_nhds]
   have hiy : stableNormalZeroDet b G F y= -stableNormalZeroDet b S N y := by
@@ -1297,9 +1297,9 @@ theorem exists_stable_normal_opposite_pair_of_even (hn : Even n)
     rw [hGy,hFy]
     let T := (mvfderiv IM b y).toLinearMap.comp
       (tangentSpaceCastModel IM y).symm.toLinearMap
-    let D := (mvfderiv IM S y).toLinearMap.comp
+    let «D» := (mvfderiv IM S y).toLinearMap.comp
       (tangentSpaceCastModel IM y).symm.toLinearMap
-    change stableNormalBlockDet T (-D) (-N y) = -stableNormalBlockDet T D (N y)
+    change stableNormalBlockDet T (-«D») (-N y) = -stableNormalBlockDet T «D» (N y)
     rw [stableNormalBlockDet_neg,pow_succ,hn.neg_one_pow,one_mul,neg_one_mul]
   exact ⟨y,F,G,hy,hsy,hxy,hF,hG,hFG,hgerm,Or.inr ⟨hFy,hGy⟩,by
     rw [hix,hiy,mul_neg]
@@ -1339,11 +1339,11 @@ private theorem residual_regular_zero_stable_det_ne_zero (b S N : M → Y)
 private theorem zero_count_removing_two {F : Type*} [Zero F] (S H : M → F)
     (hf : {p : M | S p=0}.Finite) {x y : M} (hx : S x=0) (hy : S y=0) (hne : x≠y)
     (heq : ∀ p, H p=0 ↔ S p=0 ∧ p≠x ∧ p≠y)
-    (D : Set M) (hxD : x∈D) (hyD : y∈D) :
-    {p : M | p∈D ∧ S p=0}.ncard = {p : M | p∈D ∧ H p=0}.ncard + 2 := by
+    («D» : Set M) (hxD : x∈«D») (hyD : y∈«D») :
+    {p : M | p∈«D» ∧ S p=0}.ncard = {p : M | p∈«D» ∧ H p=0}.ncard + 2 := by
   classical
-  let A := {p : M | p∈D ∧ H p=0}
-  let B := {p : M | p∈D ∧ S p=0}
+  let A := {p : M | p∈«D» ∧ H p=0}
+  let B := {p : M | p∈«D» ∧ S p=0}
   have ha : A.Finite := hf.subset (fun p hp ↦ ((heq p).mp hp.2).1)
   have ax : x∉A := fun h ↦ ((heq x).mp h.2).2.1 rfl
   have ay : y∉A := fun h ↦ ((heq y).mp h.2).2.2 rfl
@@ -1380,8 +1380,8 @@ theorem exists_nowhere_zero_residual_section_of_even_normal_counts (hn : 2<n) (h
     ∀ z, F z ∈ normalSpace (I := IM) b z ∧ ‖F z‖=1 ∧ G z∈residualNormalSpace b F z ∧ G z≠0
   have der {F G : M → Y} {z : M} (h : F =ᶠ[𝓝 z] G) : mvfderiv IM F z=mvfderiv IM G z := by
     ext v
-    exact congrArg (fun D : TangentSpace IM z →L[ℝ] TangentSpace 𝓘(ℝ,Y) (F z) ↦
-      NormedSpace.fromTangentSpace (𝕜 := ℝ) (F z) (D v)) (h.mfderiv_eq (I := IM) (I' := 𝓘(ℝ,Y)))
+    exact congrArg (fun «D» : TangentSpace IM z →L[ℝ] TangentSpace 𝓘(ℝ,Y) (F z) ↦
+      NormedSpace.fromTangentSpace (𝕜 := ℝ) (F z) («D» v)) (h.mfderiv_eq (I := IM) (I' := 𝓘(ℝ,Y)))
   have solve (k : ℕ) : ∀ S N : M → Y, ContMDiff IM 𝓘(ℝ,Y) ∞ N →
       (∀ z, N z∈normalSpace (I := IM) b z) → (∀ z, ‖N z‖=1) → ContMDiff IM 𝓘(ℝ,Y) ∞ S →
       (∀ z, S z∈residualNormalSpace b N z) →
@@ -1439,31 +1439,31 @@ theorem exists_nowhere_zero_residual_section_of_even_normal_counts (hn : 2<n) (h
           rw [der (hHlocal z hz)]
           exact hgr z ((hzeros z).mp hz).1
         have hparH (p : M) : Even {z : M | z∈connectedComponent p ∧ H z=0}.ncard := by
-          let D := connectedComponent p
-          by_cases hxD : x∈D
-          · have hyD : y∈D := by
+          let «D» := connectedComponent p
+          by_cases hxD : x∈«D»
+          · have hyD : y∈«D» := by
               change y∈connectedComponent p
               rw [connectedComponent_eq hxD]
               exact hxy
-            have hdrop := zero_count_removing_two S H hfin hx hy hne hreplace D hxD hyD
+            have hdrop := zero_count_removing_two S H hfin hx hy hne hreplace «D» hxD hyD
             obtain ⟨a,ha⟩ := hpar p
-            change Even {z : M | z∈D ∧ H z=0}.ncard
-            change {z : M | z∈D ∧ S z=0}.ncard = a+a at ha
+            change Even {z : M | z∈«D» ∧ H z=0}.ncard
+            change {z : M | z∈«D» ∧ S z=0}.ncard = a+a at ha
             refine ⟨a-1,?_⟩
             omega
-          · have hyD : y∉D := by
+          · have hyD : y∉«D» := by
               intro h
               apply hxD
-              rw [show D = connectedComponent y from connectedComponent_eq h,← connectedComponent_eq hxy]
+              rw [show «D» = connectedComponent y from connectedComponent_eq h,← connectedComponent_eq hxy]
               exact mem_connectedComponent
-            have heq : {z : M | z∈D ∧ H z=0} = {z : M | z∈D ∧ S z=0} := by
+            have heq : {z : M | z∈«D» ∧ H z=0} = {z : M | z∈«D» ∧ S z=0} := by
               ext z
-              change (z∈D ∧ H z=0) ↔ z∈D ∧ S z=0
+              change (z∈«D» ∧ H z=0) ↔ z∈«D» ∧ S z=0
               rw [hreplace]
               constructor
               · exact fun hz ↦ ⟨hz.1,hz.2.1⟩
               · exact fun hz ↦ ⟨hz.1,hz.2,fun e ↦ hxD (e ▸ hz.1),fun e ↦ hyD (e ▸ hz.1)⟩
-            change Even {z : M | z∈D ∧ H z=0}.ncard
+            change Even {z : M | z∈«D» ∧ H z=0}.ncard
             rw [heq]
             exact hpar p
         have drop := zero_count_removing_two S H hfin hx hy hne hreplace Set.univ
