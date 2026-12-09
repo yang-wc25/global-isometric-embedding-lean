@@ -4655,7 +4655,7 @@ theorem mixed_integer_carrier_global_metric_identity_of_physical_row_floor
     (∀ l ∈ m.support, w ≤ wavelength l) → (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4 →
     (∀ l ∈ m.support, ContDiffOn ℝ ∞ (φ l) Ω) →
     (∀ y ∈ Ω, ∀ t : S, t ≠ 0 → 0 < H y t t) →
-    ContDiffOn ℝ ∞ B Ω → ContDiffOn ℝ ∞ TR Ω → ContDiffOn ℝ ∞ TI Ω →
+    ContDiffOn ℝ ∞ TR Ω → ContDiffOn ℝ ∞ TI Ω →
     (∀ y ∈ Ω, y ∉ K → TR y = 0 ∧ TI y = 0) →
     ContDiffOn ℝ ∞ frame Ω → ContDiffOn ℝ ∞ strength Ω →
     (∀ y ∈ Ω, ∀ b : Eu k, frame y (strength y b) ∈ (LinearMap.range (fderiv ℝ f y).toLinearMap)ᗮ) →
@@ -4693,9 +4693,28 @@ theorem mixed_integer_carrier_global_metric_identity_of_physical_row_floor
   obtain ⟨Krow, hKrow, chart⟩ := exists_normalized_kernel_chart_of_physical_row_floor j
   refine ⟨Krow, hKrow, ?_⟩
   intro ι J F X p k _ _ _ _ _ _ _ _ G d o r K m φ wavelength w μ H B TR TI frame strength
-    β u e α ε Ω f hr hw hμ hα hG hd hK hKΩ hΩd himm hfast hm hφ hH hB hTR hTI hzero
+    β u e α ε Ω f hr hw hμ hα hG hd hK hKΩ hΩd himm hfast hm hφ hH hTR hTI hzero
     hframe hstrength hn hshape hfloor hdrift γ V Dcol kcol hεγ Qbar
   have ho : o ∈ Ω := Metric.mem_ball_self hr
+  have hΩ : IsOpen Ω := Metric.isOpen_ball
+  have hf : ContDiffOn ℝ ∞ f Ω :=
+    ((hG.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas hd)).contDiffOn).mono hΩd
+  let axis (i : Fin k) (y : Eu n) := frame y (strength y (EuclideanSpace.single i (1 : ℝ)))
+  have haxis (i : Fin k) : ContDiffOn ℝ ∞ (axis i) Ω :=
+    hframe.clm_apply (hstrength.clm_apply contDiffOn_const)
+  have hB : ContDiffOn ℝ ∞ B Ω := by
+    obtain ⟨_, _, rebuild⟩ := CriticalEmbedding.ThirdBatch09.exists_actual_shape_map_jet_bound_of_normalized_row_bounds j
+    apply contDiffOn_infty.mpr
+    intro q
+    have rows (i : Fin k) : ContDiffOn ℝ (q+2 : ℕ) (normalizedNormalShapeRow μ f (axis i)) Ω :=
+      contDiffOn_normalizedNormalShapeRow μ f (axis i) hΩ (q+2)
+        (contDiffOn_infty.mp hf ((q+2)+2)) (contDiffOn_infty.mp (haxis i) (q+2))
+        (fun y hy => hn y hy (EuclideanSpace.single i 1))
+    have finiteOrder := rebuild k p (q+2) 0 μ (by omega) le_rfl Ω hΩ f frame strength B
+      hshape (fun _ => 0) rows (by
+        intro i y hy
+        simp [show q+2-1 = q+1 by omega])
+    exact finiteOrder.1.of_le (by exact_mod_cast (show q ≤ q+2 by omega))
   obtain ⟨_, _, c, hdom, hcenter, hs, _, hcols, hdiff⟩ :=
     chart u μ f frame strength B o r α ε hr hα hB (hshape o ho) hfloor hdrift e hεγ
   have hchart : Ω ⊆ c.domain := hdom.ge

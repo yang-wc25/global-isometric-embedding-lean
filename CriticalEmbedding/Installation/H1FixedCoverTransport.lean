@@ -1,4 +1,4 @@
-import CriticalEmbedding.Installation.H1LocalNormalPair
+import CriticalEmbedding.Installation.H1SimultaneousHeight
 import CriticalEmbedding.Installation.PolarGap
 import Initialization.Geometry.CoframeFreezing
 
@@ -24,21 +24,19 @@ def moveNormalColumn (P Q : M → E N) (v : M → E N) (x : M) : E N :=
   actualPolarOperator (normalSpace (I := 𝓘(ℝ,E n)) Q x).starProjection
     (normalSpace (I := 𝓘(ℝ,E n)) P x).starProjection (v x)
 
-/-- A quantitative physical differential estimate supplies immersion and the
-projection gap for the new map. The floor is chosen from the independently
-prescribed metric and old immersion before the later map or tolerance. -/
-theorem exists_metric_normal_gap_radius [CompactSpace M] (g : Reference.Draft.Metric n M)
-    (P : M → E N) (hP : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ P)
-    (hi : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E N) P x)) :
+/-- A lower bound for the Gram form fixes the perturbation radius explicitly.
+It controls the full normal projection of every subsequent differential. -/
+theorem normal_gap_of_metric_gram_lower (g : Reference.Draft.Metric n M)
+    (P : M → E N) {β : ℝ} (hβ : 0 < β)
+    (hfloor : ∀ x w, β * g.inner x w w ≤ inducedMetric (I := 𝓘(ℝ,E n)) P x w w) :
     letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
-    ∃ a > (0:ℝ), (∀ x w, a*‖w‖ ≤ ‖mvfderiv 𝓘(ℝ,E n) P x w‖) ∧
-      ∀ (Q : M → E N) (τ : ℝ), 0 ≤ τ → τ ≤ a/6 →
+    (∀ x w, Real.sqrt β * ‖w‖ ≤ ‖mvfderiv 𝓘(ℝ,E n) P x w‖) ∧
+      ∀ (Q : M → E N) (τ : ℝ), 0 ≤ τ → τ ≤ Real.sqrt β / 6 →
         (∀ x w, ‖mvfderiv 𝓘(ℝ,E n) Q x w - mvfderiv 𝓘(ℝ,E n) P x w‖ ≤ τ*‖w‖) →
         (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E N) Q x)) ∧
         ∀ x, ‖(normalSpace (I := 𝓘(ℝ,E n)) Q x).starProjection -
-          (normalSpace (I := 𝓘(ℝ,E n)) P x).starProjection‖ ≤ 3*τ/a := by
+          (normalSpace (I := 𝓘(ℝ,E n)) P x).starProjection‖ ≤ 3*τ / Real.sqrt β := by
   let : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
-  obtain ⟨β,hβ,hfloor⟩ := Reference.exists_uniform_immersion_gram_lower g P hP hi
   let a := Real.sqrt β
   have ha : 0 < a := Real.sqrt_pos.mpr hβ
   have hA (x : M) (w : TangentSpace 𝓘(ℝ,E n) x) : a*‖w‖ ≤ ‖mvfderiv 𝓘(ℝ,E n) P x w‖ := by
@@ -46,8 +44,9 @@ theorem exists_metric_normal_gap_radius [CompactSpace M] (g : Reference.Draft.Me
     rw [mul_pow,Real.sq_sqrt hβ.le,← real_inner_self_eq_norm_sq]
     rw [← real_inner_self_eq_norm_sq]
     exact hfloor x w
-  refine ⟨a,ha,hA,?_⟩
+  refine ⟨hA,?_⟩
   intro Q τ hτ hsmall hdiff
+  change τ ≤ a/6 at hsmall
   have point (x : M) :
       Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E N) Q x) ∧
       ‖(normalSpace (I := 𝓘(ℝ,E n)) Q x).starProjection -
@@ -76,6 +75,56 @@ theorem exists_metric_normal_gap_radius [CompactSpace M] (g : Reference.Draft.Me
         _ ≤ τ*(3/a) := mul_le_mul_of_nonneg_right hD (by positivity)
         _ = _ := by ring
   exact ⟨fun x => (point x).1,fun x => (point x).2⟩
+
+/-- A quantitative physical differential estimate supplies immersion and the
+projection gap for the new map. The floor is chosen from the independently
+prescribed metric and old immersion before the later map or tolerance. -/
+theorem exists_metric_normal_gap_radius [CompactSpace M] (g : Reference.Draft.Metric n M)
+    (P : M → E N) (hP : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ P)
+    (hi : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E N) P x)) :
+    letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+    ∃ a > (0:ℝ), (∀ x w, a*‖w‖ ≤ ‖mvfderiv 𝓘(ℝ,E n) P x w‖) ∧
+      ∀ (Q : M → E N) (τ : ℝ), 0 ≤ τ → τ ≤ a/6 →
+        (∀ x w, ‖mvfderiv 𝓘(ℝ,E n) Q x w - mvfderiv 𝓘(ℝ,E n) P x w‖ ≤ τ*‖w‖) →
+        (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E N) Q x)) ∧
+        ∀ x, ‖(normalSpace (I := 𝓘(ℝ,E n)) Q x).starProjection -
+          (normalSpace (I := 𝓘(ℝ,E n)) P x).starProjection‖ ≤ 3*τ/a := by
+  obtain ⟨β,hβ,hfloor⟩ := Reference.exists_uniform_immersion_gram_lower g P hP hi
+  exact ⟨Real.sqrt β, Real.sqrt_pos.mpr hβ, normal_gap_of_metric_gram_lower g P hβ hfloor⟩
+
+/-- The height fixes the same differential radius for every smooth horizontal
+placement. A subsequent perturbation of the full graph has a quantitative
+normal-projection bound even when the horizontal placement has singular
+differential. The two metric identities refer to this same height and graph. -/
+theorem exists_fixed_height_normal_gap_radius [T2Space M] [CompactSpace M]
+    (hn : 7 ≤ n) (g : Reference.Draft.Metric n M) :
+    letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let d := fun x y : M => (riemannianEDist 𝓘(ℝ,E n) x y).toReal
+    ∃ (b : M → E (2*n+1)) (δ : ℝ) (g' : Reference.Draft.Metric n M) (cb db a : ℝ),
+      0 < δ ∧ 0 < cb ∧ 0 < db ∧ 0 < a ∧
+      (∀ x v w, g'.inner x v w = g.inner x v w -
+        δ^2 * inducedMetric (I := 𝓘(ℝ,E n)) b x v w) ∧
+      (∀ x v, (1/2 : ℝ) * g.inner x v v ≤ g'.inner x v v) ∧
+      ∀ Q : M → E (2*n-1), ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) ∞ Q →
+        let F := initialCriticalGraph hn δ Q b
+        ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ F ∧ IsClosedEmbedding F ∧
+        Reference.Draft.heightMargins F d cb db ∧
+        (∀ x v w, originalResidual g F x v w =
+          g'.inner x v w - inducedMetric (I := 𝓘(ℝ,E n)) Q x v w) ∧
+        (∀ x w, a * ‖w‖ ≤ ‖mvfderiv 𝓘(ℝ,E n) F x w‖) ∧
+        ∀ (G : M → E (criticalDim n)) (τ : ℝ), 0 ≤ τ → τ ≤ a/6 →
+          (∀ x w, ‖mvfderiv 𝓘(ℝ,E n) G x w - mvfderiv 𝓘(ℝ,E n) F x w‖ ≤ τ*‖w‖) →
+          (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) G x)) ∧
+          ∀ x, ‖(normalSpace (I := 𝓘(ℝ,E n)) G x).starProjection -
+            (normalSpace (I := 𝓘(ℝ,E n)) F x).starProjection‖ ≤ 3*τ/a := by
+  let : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+  intro d
+  obtain ⟨b,δ,g',cb,db,β,hδ,hcb,hdb,hβ,hbase,hhalf,graph⟩ :=
+    exists_fixed_height_with_uniform_gram_lower hn g
+  refine ⟨b,δ,g',cb,db,Real.sqrt β,hδ,hcb,hdb,Real.sqrt_pos.mpr hβ,hbase,hhalf,?_⟩
+  intro Q hQ F
+  obtain ⟨hF,closed,height,residual,floor,_⟩ := graph Q hQ
+  exact ⟨hF,closed,height,residual,normal_gap_of_metric_gram_lower g F hβ floor⟩
 
 /-- The complete physical derivative change from the original map is at
 most the sum of the actual step bounds. This permits transport directly from
@@ -240,7 +289,9 @@ theorem exists_fixed_cover_normal_transport [CompactSpace M] (P : M → E N)
     exact exists_column_compact_chart_budget U (fun i => (ho i).1)
       (fun i j => moveNormalColumn (n := n) P Q (v i j)) (fun i => (moved i).1) slot e he K hK hsub J
 
+#print axioms normal_gap_of_metric_gram_lower
 #print axioms exists_metric_normal_gap_radius
+#print axioms exists_fixed_height_normal_gap_radius
 #print axioms derivative_displacement_of_stage_bounds
 #print axioms moveNormalColumn_smooth_orthonormal
 #print axioms exists_column_compact_chart_budget
