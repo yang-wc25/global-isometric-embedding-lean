@@ -1533,14 +1533,14 @@ variable {Fib : E n → Type*} [∀ x, NormedAddCommGroup (Fib x)]
 then fixes the response radius and the remaining price for every compatible
 terminal realization. The physical equality uses the same final width and
 the same perturbation as the quantitative tensor bound. -/
-theorem exists_four_part_terminal_shape_budget
+theorem exists_four_part_terminal_shape_budget_with_reader
     (J : ℕ) (T : TerminalFourierData Reg Res Mode D Fib)
     (data : SlowDebit.FourPartData Ord Res Ax Mode Site D)
     (initial : MainPacket.Event (Label data) (criticalDim n) → ℝ) (K Ω : Set D)
     (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω)
     (hφ : ∀ i, ContDiffOn ℝ ∞ (materialPhase T data i) Ω)
     (hψ : ∀ e, ContDiffOn ℝ ∞ (materialEventPhase T data e) Ω) (hi : ∀ e, 0 ≤ initial e) :
-    ∃ K₀ > (0:ℝ), ∀ C ≥ (1:ℝ), ∀ history : ShapePrices, ∃ η > (0:ℝ), ∃ K_C > (0:ℝ),
+    ∃ K₀ > (0:ℝ), ∀ C ≥ (1:ℝ), ∀ history : ShapePrices, ∃ η > (0:ℝ), ∃ K_C > (0:ℝ), ∃ readerPrice > (0:ℝ),
     ∀ (w : Window Reg (Label data) κ G n (criticalDim n) (criticalDim n))
       (frame : OldFrame n (criticalDim n) q) (A : ℝ)
       (a b : Res → (x : D) → Fin 2 → Fib x) (Q : (x : D) → Fib x →ₗᵢ[ℝ] E (criticalDim n))
@@ -1552,6 +1552,8 @@ theorem exists_four_part_terminal_shape_budget
     w.C = C → w.μ = A*data.terminalRatio → w.μ ≤ η →
     (∀ y ∈ w.domain, ∀ i : ↥data.axes, ‖axis i (w.point y)‖ = 1) →
     ∀ h : ShapeInputs J K Ω initial history w frame,
+      JetBudget J nativeScale w.domain w.observations
+        (terminalReader w.old (w.μ⁻¹ • w.Z) w.μ (frame.reader w.C)) readerPrice ∧
       JetBudget J nativeScale w.domain w.observations (shapeResidual w frame)
         (K₀/C ^ 2 + K_C*(w.eOld+w.t+w.μ)) ∧
       (∀ y ∈ w.domain, ∀ v z : D, packetAcceleration w.main w.center w.scale y v z =
@@ -1583,7 +1585,7 @@ theorem exists_four_part_terminal_shape_budget
     J p.elliptic p.firsts p.reader p.elliptic_pos p.firsts.coe_nonneg p.reader.coe_nonneg
   let K_C := 1+(p.oldRows:ℝ)+slopeCost p J C cap D_C M+amplitudeCost p J C cap D_C M Y
   have hKC : 0 < K_C := by dsimp [K_C,slopeCost,amplitudeCost]; positivity
-  refine ⟨η,hη,K_C,hKC,?_⟩
+  refine ⟨η,hη,K_C,hKC,(p.reader:ℝ)+D_C,add_pos_of_nonneg_of_pos p.reader.coe_nonneg hD,?_⟩
   intro w frame A a b Q axis ρ phase Tact energy actual sizes first strength amplitude small unit h
   let v := h.valid
   let O := w.domain
@@ -1635,7 +1637,7 @@ theorem exists_four_part_terminal_shape_budget
     by_contra! hneg
     have bad := mul_nonpos_of_nonpos_of_nonneg hneg w.scale.property.le
     linarith only [h.slope_eq,v.μ_pos,bad]
-  refine ⟨?_,?_,?_,?_,?_⟩
+  refine ⟨readNew,?_,?_,?_,?_,?_⟩
   · apply raw.le
     simpa only [strength,K_C] using ub
   · intro y hy z v'
@@ -1662,9 +1664,130 @@ theorem exists_four_part_terminal_shape_budget
     exact realizes_true_shape h.physicalOld w.old u w.center w.scale w.μ h.stageSlope L₀
       O v.openDomain hh h.slope_eq h.oldNative normal
 
+/-- The original four-part shape conclusion for the same purchase. -/
+theorem exists_four_part_terminal_shape_budget
+    (J : ℕ) (T : TerminalFourierData Reg Res Mode D Fib)
+    (data : SlowDebit.FourPartData Ord Res Ax Mode Site D)
+    (initial : MainPacket.Event (Label data) (criticalDim n) → ℝ) (K Ω : Set D)
+    (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω)
+    (hφ : ∀ i, ContDiffOn ℝ ∞ (materialPhase T data i) Ω)
+    (hψ : ∀ e, ContDiffOn ℝ ∞ (materialEventPhase T data e) Ω) (hi : ∀ e, 0 ≤ initial e) :
+    ∃ K₀ > (0:ℝ), ∀ C ≥ (1:ℝ), ∀ history : ShapePrices, ∃ η > (0:ℝ), ∃ K_C > (0:ℝ),
+    ∀ (w : Window Reg (Label data) κ G n (criticalDim n) (criticalDim n))
+      (frame : OldFrame n (criticalDim n) q) (A : ℝ)
+      (a b : Res → (x : D) → Fin 2 → Fib x) (Q : (x : D) → Fib x →ₗᵢ[ℝ] E (criticalDim n))
+      (axis : Ax → D → E (criticalDim n)) (ρ : Ax → D → ℝ) (phase : Ax → D → ℝ),
+    let Tact := {T with cosAccel := a, sinAccel := b}
+    T.PreservesEnergy a b → w.main = packet Tact data Q axis →
+    w.receiverSize = receivingScale data axis ρ →
+    w.receiverFirst = receivingFirst data (fun i => fderiv ℝ (phase i)) →
+    w.C = C → w.μ = A*data.terminalRatio → w.μ ≤ η →
+    (∀ y ∈ w.domain, ∀ i : ↥data.axes, ‖axis i (w.point y)‖ = 1) →
+    ∀ h : ShapeInputs J K Ω initial history w frame,
+      JetBudget J nativeScale w.domain w.observations (shapeResidual w frame)
+        (K₀/C ^ 2 + K_C*(w.eOld+w.t+w.μ)) ∧
+      (∀ y ∈ w.domain, ∀ v z : D, packetAcceleration w.main w.center w.scale y v z =
+        installedAcceleration Tact data Q axis w.center w.scale y v z) ∧
+      (∀ y ∈ w.domain, (terminalReader w.old (w.μ⁻¹ • w.Z) w.μ (frame.reader C) y).comp
+        (PolarGap.firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection =
+          terminalReader w.old (w.μ⁻¹ • w.Z) w.μ (frame.reader C) y) ∧
+      (∀ (i : Fin q) (L : ℝ), JetBudget J nativeScale w.domain w.observations (frame.cutoff i) L →
+        JetBudget J nativeScale w.domain w.observations
+          (fun y => frame.gain C i y - frame.limitingGain i y) (L/C)) ∧
+      ReadsTrueShape h.physicalOld w.old (w.μ⁻¹ • w.Z) w.center w.scale w.μ
+        h.stageSlope (frame.reader C) w.domain := by
+  obtain ⟨K₀,hK₀,price⟩ := exists_four_part_terminal_shape_budget_with_reader
+    (κ:=κ) (G:=G) (q:=q) J T data initial K Ω hK hΩ hKΩ hφ hψ hi
+  refine ⟨K₀,hK₀,?_⟩
+  intro C hC history
+  obtain ⟨η,hη,K_C,hK_C,_,_,applyShape⟩ := price C hC history
+  refine ⟨η,hη,K_C,hK_C,?_⟩
+  intro w frame A a b Q axis ρ phase Tact energy actual sizes first strength amplitude small unit h
+  exact (applyShape w frame A a b Q axis ρ phase energy actual sizes first strength amplitude small unit h).2
+
 /-- A common response radius and pair of shape prices for all later scale
 ratios and slow background weights. The estimate is evaluated on the
 actual window, including the physical stage slope in its shape reading. -/
+theorem exists_four_part_terminal_shape_budget_uniform_ratios_with_reader
+    (J : ℕ) (T : TerminalFourierData Reg Res Mode D Fib)
+    (base : SlowDebit.FourPartData Ord Res Ax Mode Site D)
+    (initial : MainPacket.Event (Label base) (criticalDim n) → ℝ) (K Ω : Set D)
+    (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω)
+    (hφ : ∀ i, ContDiffOn ℝ ∞ (materialPhase T base i) Ω)
+    (hψ : ∀ e, ContDiffOn ℝ ∞ (materialEventPhase T base e) Ω) (hi : ∀ e, 0 ≤ initial e) :
+    ∃ K₀ > (0:ℝ), ∀ C ≥ (1:ℝ), ∀ history : ShapePrices, ∃ η > (0:ℝ), ∃ K_C > (0:ℝ), ∃ readerPrice > (0:ℝ),
+    ∀ (weight : Ord → D → ℝ) (pulseAmp pulseE : D → ℝ)
+      (rOrd : Ord → ℝ) (rPulse rTerm : ℝ),
+    let data : SlowDebit.FourPartData Ord Res Ax Mode Site D :=
+      { base with
+        ordinaryWeight := weight
+        pulseAmplitude := pulseAmp
+        pulseEnergy := pulseE
+        ordinaryRatio := rOrd
+        pulseRatio := rPulse
+        terminalRatio := rTerm }
+    ∀ (w : Window Reg (Label data) κ G n (criticalDim n) (criticalDim n))
+      (frame : OldFrame n (criticalDim n) q) (A : ℝ)
+      (a b : Res → (x : D) → Fin 2 → Fib x) (Q : (x : D) → Fib x →ₗᵢ[ℝ] E (criticalDim n))
+      (axis : Ax → D → E (criticalDim n)) (ρ : Ax → D → ℝ) (phase : Ax → D → ℝ),
+    let Tact := {T with cosAccel := a, sinAccel := b}
+    T.PreservesEnergy a b → w.main = packet Tact data Q axis →
+    w.receiverSize = receivingScale data axis ρ →
+    w.receiverFirst = receivingFirst data (fun i => fderiv ℝ (phase i)) →
+    w.C = C → w.μ = A*data.terminalRatio → w.μ ≤ η →
+    (∀ y ∈ w.domain, ∀ i : ↥data.axes, ‖axis i (w.point y)‖ = 1) →
+    ∀ h : ShapeInputs J K Ω initial history w frame,
+      JetBudget J nativeScale w.domain w.observations
+        (terminalReader w.old (w.μ⁻¹ • w.Z) w.μ (frame.reader w.C)) readerPrice ∧
+      JetBudget J nativeScale w.domain w.observations (shapeResidual w frame)
+        (K₀/C ^ 2 + K_C*(w.eOld+w.t+w.μ)) ∧
+      (∀ y ∈ w.domain, ∀ v z : D, packetAcceleration w.main w.center w.scale y v z =
+        installedAcceleration Tact data Q axis w.center w.scale y v z) ∧
+      (∀ y ∈ w.domain, (terminalReader w.old (w.μ⁻¹ • w.Z) w.μ (frame.reader C) y).comp
+        (PolarGap.firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection =
+          terminalReader w.old (w.μ⁻¹ • w.Z) w.μ (frame.reader C) y) ∧
+      (∀ (i : Fin q) (L : ℝ), JetBudget J nativeScale w.domain w.observations (frame.cutoff i) L →
+        JetBudget J nativeScale w.domain w.observations
+          (fun y => frame.gain C i y - frame.limitingGain i y) (L/C)) ∧
+      ReadsTrueShape h.physicalOld w.old (w.μ⁻¹ • w.Z) w.center w.scale w.μ
+        h.stageSlope (frame.reader C) w.domain := by
+  let seed : SlowDebit.FourPartData Ord Res Ax Mode Site D := {base with terminalRatio := 1}
+  have hr : baseRow T seed = baseRow T base := by
+    funext i; cases i <;> rfl
+  have hph : materialPhase T seed = materialPhase T base := by
+    funext i x; simp only [materialPhase, hr]
+  have hev : materialEventPhase T seed = materialEventPhase T base := by
+    funext e x; cases e <;> simp only [materialEventPhase, hr]
+  obtain ⟨K₀,hK₀,price⟩ := exists_four_part_terminal_shape_budget_with_reader
+    (κ:=κ) (G:=G) (q:=q) J T seed initial K Ω hK hΩ hKΩ
+      (by rwa [hph]) (by rwa [hev]) hi
+  refine ⟨K₀,hK₀,?_⟩
+  intro C hC history
+  obtain ⟨η,hη,K_C,hK_C,readerPrice,hRead,applyShape⟩ := price C hC history
+  refine ⟨η,hη,K_C,hK_C,readerPrice,hRead,?_⟩
+  intro weight pulseAmp pulseE rOrd rPulse rTerm data w frame A a b Q axis ρ phase Tact
+    energy actual size first strength amplitude small unit h
+  have hpkt : packet Tact data Q axis = packet Tact seed Q axis := by
+    unfold packet
+    congr 1 <;> (funext l; cases l <;> rfl)
+  have hrs : receivingScale data axis ρ = receivingScale seed axis ρ := by
+    funext lk; rcases lk with ⟨l,k⟩; cases l <;> rfl
+  have hrf : receivingFirst data (fun i => fderiv ℝ (phase i)) =
+      receivingFirst seed (fun i => fderiv ℝ (phase i)) := by
+    funext l; cases l <;> rfl
+  have normalized : w.μ=w.μ*seed.terminalRatio := by
+    change w.μ=w.μ*1
+    rw [mul_one]
+  obtain ⟨reader,budget,_,rest⟩ := applyShape w frame w.μ a b Q axis ρ phase energy
+    (actual.trans hpkt) (size.trans hrs) (first.trans hrf) strength
+    normalized small unit h
+  refine ⟨reader,budget,?_,rest⟩
+  intro y hy v z
+  rw [actual]
+  exact packetAcceleration_installed_apply Tact data Q axis w.center w.scale y v z (unit y hy)
+
+/-- The original scale-ratio conclusion follows from the same reader and
+shape purchase before any ratio or background field is chosen. -/
 theorem exists_four_part_terminal_shape_budget_uniform_ratios
     (J : ℕ) (T : TerminalFourierData Reg Res Mode D Fib)
     (base : SlowDebit.FourPartData Ord Res Ax Mode Site D)
@@ -1706,40 +1829,19 @@ theorem exists_four_part_terminal_shape_budget_uniform_ratios
           (fun y => frame.gain C i y - frame.limitingGain i y) (L/C)) ∧
       ReadsTrueShape h.physicalOld w.old (w.μ⁻¹ • w.Z) w.center w.scale w.μ
         h.stageSlope (frame.reader C) w.domain := by
-  let seed : SlowDebit.FourPartData Ord Res Ax Mode Site D := {base with terminalRatio := 1}
-  have hr : baseRow T seed = baseRow T base := by
-    funext i; cases i <;> rfl
-  have hph : materialPhase T seed = materialPhase T base := by
-    funext i x; simp only [materialPhase, hr]
-  have hev : materialEventPhase T seed = materialEventPhase T base := by
-    funext e x; cases e <;> simp only [materialEventPhase, hr]
-  obtain ⟨K₀,hK₀,price⟩ := exists_four_part_terminal_shape_budget
-    (κ:=κ) (G:=G) (q:=q) J T seed initial K Ω hK hΩ hKΩ
-      (by rwa [hph]) (by rwa [hev]) hi
+  obtain ⟨K₀,hK₀,price⟩ := exists_four_part_terminal_shape_budget_uniform_ratios_with_reader
+    (κ:=κ) (G:=G) (q:=q) J T base initial K Ω hK hΩ hKΩ hφ hψ hi
   refine ⟨K₀,hK₀,?_⟩
   intro C hC history
-  obtain ⟨η,hη,K_C,hK_C,applyShape⟩ := price C hC history
+  obtain ⟨η,hη,K_C,hK_C,_,_,applyShape⟩ := price C hC history
   refine ⟨η,hη,K_C,hK_C,?_⟩
   intro weight pulseAmp pulseE rOrd rPulse rTerm data w frame A a b Q axis ρ phase Tact
-    energy actual size first strength amplitude small unit h
-  have hpkt : packet Tact data Q axis = packet Tact seed Q axis := by
-    unfold packet
-    congr 1 <;> (funext l; cases l <;> rfl)
-  have hrs : receivingScale data axis ρ = receivingScale seed axis ρ := by
-    funext lk; rcases lk with ⟨l,k⟩; cases l <;> rfl
-  have hrf : receivingFirst data (fun i => fderiv ℝ (phase i)) =
-      receivingFirst seed (fun i => fderiv ℝ (phase i)) := by
-    funext l; cases l <;> rfl
-  have normalized : w.μ=w.μ*seed.terminalRatio := by
-    change w.μ=w.μ*1
-    rw [mul_one]
-  obtain ⟨budget,_,rest⟩ := applyShape w frame w.μ a b Q axis ρ phase energy
-    (actual.trans hpkt) (size.trans hrs) (first.trans hrf) strength
-    normalized small unit h
-  refine ⟨budget,?_,rest⟩
-  intro y hy v z
-  rw [actual]
-  exact packetAcceleration_installed_apply Tact data Q axis w.center w.scale y v z (unit y hy)
+    energy actual sizes first strength amplitude small unit h
+  exact (applyShape weight pulseAmp pulseE rOrd rPulse rTerm w frame A a b Q axis ρ phase
+    energy actual sizes first strength amplitude small unit h).2
+
+#print axioms exists_four_part_terminal_shape_budget_with_reader
+#print axioms exists_four_part_terminal_shape_budget_uniform_ratios_with_reader
 
 end InstalledPacket
 end CriticalEmbedding.Installation.TerminalShapeBudget
