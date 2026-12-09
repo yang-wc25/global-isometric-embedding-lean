@@ -145,7 +145,85 @@ private theorem gain_sub_limit (C : ℝ) (i : Fin q) (y : D) :
       | _ => 0 := by
   cases h : f.kind i <;> simp [gain,limitingGain,h]
 
+/-- The held ordinary multiplier has a lower bound fixed before the terminal slope. -/
+theorem gain_lower {p : ℕ} (f : OldFrame n p q) (C : ℝ) (hC : 1 ≤ C)
+    (y : E n) (i : Fin q)
+    (cut : f.kind i = .ordinary → 0 ≤ f.cutoff i y ∧ f.cutoff i y ≤ 1) :
+    C⁻¹ ≤ f.gain C i y := by
+  have pos : 0 < C := zero_lt_one.trans_le hC
+  cases kind : f.kind i with
+  | ordinary =>
+    rw [OldFrame.gain,kind,inv_eq_one_div]
+    apply (div_le_iff₀ pos).mpr
+    have nonneg := mul_nonneg (sub_nonneg.mpr hC) (sub_nonneg.mpr (cut kind).2)
+    have cancel : (f.cutoff i y / C) * C = f.cutoff i y := div_mul_cancel₀ _ pos.ne'
+    nlinarith only [nonneg,cancel]
+  | pulse =>
+    rw [OldFrame.gain,kind,inv_eq_one_div]
+    exact (div_le_one pos).mpr hC
+  | spare =>
+    rw [OldFrame.gain,kind,inv_eq_one_div]
+    exact (div_le_one pos).mpr hC
+
+/-- The reciprocal uses the same finite ordinary gains as the performed reader. -/
+def reciprocalReader {p : ℕ} (f : OldFrame n p q) (C : ℝ) (y : E n) : E q →L[ℝ] E q :=
+  let e := EuclideanSpace.basisFun (Fin q) ℝ
+  ∑ i, (innerSL ℝ (e i)).smulRight ((f.gain C i y)⁻¹ • e i)
+
+theorem reciprocalReader_basis {p : ℕ} (f : OldFrame n p q) (C : ℝ)
+    (y : E n) (i : Fin q) :
+    reciprocalReader f C y (EuclideanSpace.basisFun (Fin q) ℝ i) =
+      (f.gain C i y)⁻¹ • EuclideanSpace.basisFun (Fin q) ℝ i := by
+  classical
+  let e := EuclideanSpace.basisFun (Fin q) ℝ
+  unfold reciprocalReader
+  rw [ContinuousLinearMap.sum_apply,Finset.sum_eq_single i]
+  · change inner ℝ (e i) (e i) • ((f.gain C i y)⁻¹ • e i) = _
+    rw [real_inner_self_eq_norm_sq,e.norm_eq_one,one_pow,one_smul]
+  · intro j _ hji
+    change inner ℝ (e j) (e i) • ((f.gain C j y)⁻¹ • e j) = (0 : E q)
+    rw [e.orthonormal.inner_eq_zero hji,zero_smul]
+  · simp
+
+/-- A bound for the true reciprocal reader depending only on the held C and
+the original number of normal coordinates. -/
+theorem reciprocalReader_norm {p : ℕ} (f : OldFrame n p q) (C : ℝ) (hC : 1 ≤ C)
+    (y : E n) (cut : ∀ i, f.kind i = .ordinary → 0 ≤ f.cutoff i y ∧ f.cutoff i y ≤ 1) :
+    ‖reciprocalReader f C y‖ ≤ (q : ℝ) * C := by
+  classical
+  have pc : 0 < C := zero_lt_one.trans_le hC
+  let e := EuclideanSpace.basisFun (Fin q) ℝ
+  have gainPos (i : Fin q) : 0 < f.gain C i y :=
+    (inv_pos.mpr pc).trans_le (gain_lower f C hC y i (cut i))
+  have reciprocal (i : Fin q) : (f.gain C i y)⁻¹ ≤ C := by
+    have lower : 1 / C ≤ f.gain C i y := by
+      simpa only [one_div] using gain_lower f C hC y i (cut i)
+    rw [inv_eq_one_div]
+    exact (div_le_iff₀ (gainPos i)).mpr (((div_le_iff₀ pc).mp lower).trans_eq (mul_comm _ _))
+  apply ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg (Nat.cast_nonneg q) pc.le)
+  intro v
+  change ‖(∑ i : Fin q, (innerSL ℝ (e i)).smulRight ((f.gain C i y)⁻¹ • e i)) v‖ ≤ _
+  rw [ContinuousLinearMap.sum_apply]
+  calc
+    _ ≤ ∑ i : Fin q, ‖(innerSL ℝ (e i)).smulRight ((f.gain C i y)⁻¹ • e i) v‖ := norm_sum_le _ _
+    _ ≤ ∑ _i : Fin q, ‖v‖ * C := by
+      apply Finset.sum_le_sum
+      intro i _
+      change ‖inner ℝ (e i) v • ((f.gain C i y)⁻¹ • e i)‖ ≤ _
+      rw [norm_smul,norm_smul,Real.norm_eq_abs,Real.norm_eq_abs,e.norm_eq_one,mul_one,
+        abs_of_pos (inv_pos.mpr (gainPos i))]
+      have pair : |inner ℝ (e i) v| ≤ ‖v‖ := by
+        simpa only [e.norm_eq_one,one_mul] using abs_real_inner_le_norm (e i) v
+      exact mul_le_mul pair (reciprocal i) (inv_nonneg.mpr (gainPos i).le) (norm_nonneg v)
+    _ = ((q : ℝ) * C) * ‖v‖ := by
+      simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
+      ring
+
 end OldFrame
+
+#print axioms OldFrame.gain_lower
+#print axioms OldFrame.reciprocalReader_basis
+#print axioms OldFrame.reciprocalReader_norm
 
 section PacketHessian
 
@@ -1666,3 +1744,4 @@ theorem exists_four_part_terminal_shape_budget_uniform_ratios
 end InstalledPacket
 end CriticalEmbedding.Installation.TerminalShapeBudget
 end
+
