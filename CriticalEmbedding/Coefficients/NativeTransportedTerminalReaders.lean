@@ -30,7 +30,7 @@ variable (data : Recipe M m k) (f u : M → V) (b : M → Q) (δ : ℝ)
     (mem : ∀ i x,data.weight i x≠0 → weak i x∈normalSpace (I := IM) f x)
     (val : ∀ i x,|data.weight i x|≤1)
     (unitW : ∀ i x,data.weight i x≠0 → inner ℝ (weak i x) (weak i x)=1)
-    (r : Fin m → Scale) (slope : Fin m → ℝ) (rp : Scale) (up : ℝ)
+    (r : Fin m → Installation.FiniteInstallationFamily.Scale) (slope : Fin m → ℝ) (rp : Installation.FiniteInstallationFamily.Scale) (up : ℝ)
 local notation "init" => referenceGraph u b δ
 local notation "cols" => actualGraphColumns data f u b δ hi door weak mem
 local notation "rec" => realize (n := n) data cols init r slope rp up
@@ -54,13 +54,13 @@ theorem realized_terminal_readers_smooth
   have baseI (x : M) : Injective (mfderiv IM IG init x) :=
     injective_mfderiv_referenceGraph ((hu x).mdifferentiableAt (by simp))
       ((hb x).mdifferentiableAt (by simp)) (hi x) δ
-  have axes := actualHeightColumns_vertical_contMDiff rfl data f u b δ hu hb hi door weak mem
+  have axes := actualHeightColumns_vertical_contMDiff (rfl : d+(m+1)=d+(m+1)) data f u b δ hu hb hi door weak mem
   have weakSmooth (j : Fin k) : ContMDiff IM IG ∞ (fun x => data.weight j x • (cols).weak j x) :=
-    contMDiffOn_univ.mp (actualHeightColumns_weighted_weak_contMDiffOn rfl data f u b δ hf hfI hu hi door weak mem
+    contMDiffOn_univ.mp (actualHeightColumns_weighted_weak_contMDiffOn (rfl : d+(m+1)=d+(m+1)) data f u b δ hf hfI hu hi door weak mem
       univ j (hw j).contMDiffOn)
   have valid := actualGraphColumns_valid data f u b δ hu hb hi door weak mem val unitW
-  have act := post_pulse_smooth_readers (data := data) (cols := cols) (F := init) (valid := valid)
-    (rp := rp) (r := r) (slope := slope) (up := up) base baseI doors amp phase axes.1 axes.2
+  have act := post_pulse_smooth_readers (n := n) data cols init valid rp r slope up
+    base baseI doors amp phase axes.1 axes.2
     weight weakSmooth pulseAmp pulsePhase
   constructor
   · intro j
@@ -73,8 +73,8 @@ theorem realized_terminal_readers_smooth
       (0:normalSpace (I := IM) f x))) = ((rec) (m+1)).G x (v x)
     rw [realizedTerminalSplit_apply,map_zero,add_zero,graphVerticalReader_basis]
   · intro v hv
-    let T := fun x => normalTransport f u x (v x : V)
-    have hT : ContMDiff IM IV ∞ T := polar_on_smooth door hf hu hfI _ hv
+    let T : M → V := fun x => normalTransport (n := n) f u x (v x : V)
+    have hT : ContMDiff IM IV ∞ T := polar_on_smooth (n := n) door hf hu hfI (fun x => (v x : V)) hv
     let inc := (graphLeft d (m+1)).toContinuousLinearMap
     have h := act (fun x => inc (T x)) (inc.contDiff.comp_contMDiff hT)
     apply contMDiffOn_univ.mp
@@ -83,9 +83,9 @@ theorem realized_terminal_readers_smooth
     change L x (WithLp.toLp 2 ((0:Q),v x)) = ((rec) (m+1)).G x (inc (T x))
     rw [realizedTerminalSplit_apply,map_zero,zero_add]
     apply congrArg (((rec) (m+1)).G x)
-    apply congrArg inc
-    change ((actualNormalPolarEquiv _ _ (door x) (v x) : normalSpace (I := IM) u x) : V) =
-      normalTransport f u x (v x : V)
+    apply congrArg (fun y : V => inc y)
+    change (actualNormalPolarEquiv (normalSpace (I := IM) u x) (normalSpace (I := IM) f x)
+      (door x) (v x) : V) = normalTransport (n := n) f u x (v x : V)
     unfold normalTransport
     rw [←actualNormalPolarEquiv_operator _ _ (door x)]
     simp [ContinuousLinearMap.comp_apply]
