@@ -530,22 +530,45 @@ private theorem installed_reframed_cubic (a : InstalledPencilRows j C b B R)
       (congrArg (kernelForm W₀ C₀) (a.groupKernel.apply_symm_apply (v.leftVector k)))
   exact forms.symm ▸ cubic
 
+private def InstalledPencilRows.normalizedGroupWitness (a : InstalledPencilRows j C b B R)
+    (hC : Function.Surjective C) (q : C.ker) (s : ℝ) (sheet : Set Cov) (β : I → Cov) (mask : I → ℝ) : Prop :=
+  ∃ v : Fin (installedGroupCount n) → SignedGroupMark W₀ C₀ (a.groupKernel q) s sheet β mask 96,
+    LinearIndependent ℝ (fun i : Fin (installedGroupCount n) × Fin 96 ↦ (v i.1).leftVector i.2) ∧
+    ∃ A : Fin (installedGroupCount n) → (Fin 2 → ℝ) ≃ₗ[ℝ] (Fin 2 → ℝ),
+      let pair := fun g ↦ reframe (v g).rightPair (A g)
+      (∀ g, Orthonormal ℝ (a.groupNormal hC (v g).u ∘ pair g)) ∧
+      LinearIndependent ℝ (fun i : Fin (installedGroupCount n) × Fin 2 ↦
+        weakReading W₀ C₀ (a.group_surjective hC) (v i.1).u (pair i.1 i.2)) ∧
+      ∀ g, span ℝ (Set.range (fun i ↦ mask i • markedCubicColumn
+        (fun k ↦ kernelForm W₀ C₀ ((v g).leftVector k)) (fun ν ↦ (pair g ν).val) (β i))) = ⊤
+
+private theorem InstalledPencilRows.normalizedGroupWitness_of_steps [Fintype I] (a : InstalledPencilRows j C b B R)
+    (hC : Function.Surjective C) (hrows : a.heldTensorEntries)
+    (q : C.ker) (s : ℝ) (sheet : Set Cov) (β : I → Cov) (mask : I → ℝ)
+    (step : SignedGroupStep W₀ C₀ (a.group_surjective hC) (a.groupKernel q) s sheet β mask 96
+      (installedGroupCount n)) : a.normalizedGroupWitness hC q s sheet β mask :=
+  exists_normalized_independent_signed_groups (X := Cov) (N := F) (J := I)
+    W₀ C₀ (a.group_surjective hC) (a.groupKernel q) s sheet β mask
+    96 (installedGroupCount n) step (C.toLinearMap.comp a.groupHeldSource) (a.groupNormal hC)
+    (fun u _ w t ↦ a.groupNormal_on_held hC hrows u w t)
+
+private theorem InstalledPencilRows.frames_of_normalizedGroupWitness (a : InstalledPencilRows j C b B R)
+    (hC : Function.Surjective C) (q : C.ker) (s : ℝ) (sheet : Set Cov) (β : I → Cov) (mask : I → ℝ)
+    (data : a.normalizedGroupWitness hC q s sheet β mask) : Nonempty (InstalledGroupFrames a hC q s sheet β mask) := by
+  obtain ⟨v,independent,A,normal,weak,cubic⟩ := data
+  let left := fun i : Fin (installedGroupCount n) × Fin 96 ↦ (v i.1).leftVector i.2
+  have transported := group_independent_after_equiv a.groupKernel.symm left independent
+  exact ⟨InstalledGroupFrames.mk (a := a) (hC := hC) (q := q) (s := s) (sheet := sheet)
+    (β := β) (mask := mask) v transported A normal weak
+    (fun g ↦ installed_reframed_cubic a q s sheet β mask (v g) (A g) (cubic g))⟩
+
 theorem InstalledPencilRows.frames_of_steps [Fintype I] (a : InstalledPencilRows j C b B R)
     (hC : Function.Surjective C) (hrows : a.heldTensorEntries)
     (q : C.ker) (s : ℝ) (sheet : Set Cov) (β : I → Cov) (mask : I → ℝ)
     (step : SignedGroupStep W₀ C₀ (a.group_surjective hC) (a.groupKernel q) s sheet β mask 96
-      (installedGroupCount n)) :
-    Nonempty (InstalledGroupFrames a hC q s sheet β mask) := by
-  obtain ⟨v,hl,A,hn,hw,hc⟩ := exists_normalized_independent_signed_groups W₀ C₀ (a.group_surjective hC)
-    (a.groupKernel q) s sheet β mask 96 (installedGroupCount n) step
-    (C.toLinearMap.comp a.groupHeldSource) (a.groupNormal hC) (fun u _ w t => a.groupNormal_on_held hC hrows u w t)
-  exact ⟨{
-    mark := v
-    left_independent := group_independent_after_equiv a.groupKernel.symm _ hl
-    frame := A
-    normal := hn
-    weak_independent := hw
-    cubic := fun g ↦ installed_reframed_cubic a q s sheet β mask (v g) (A g) (hc g) }⟩
+      (installedGroupCount n)) : Nonempty (InstalledGroupFrames a hC q s sheet β mask) :=
+  a.frames_of_normalizedGroupWitness hC q s sheet β mask
+    (a.normalizedGroupWitness_of_steps hC hrows q s sheet β mask step)
 
 /-- Membership in the physical left cokernel of the same point. -/
 theorem InstalledGroupFrames.left_mem {a : InstalledPencilRows j C b B R} {hC : Function.Surjective C}
@@ -595,7 +618,7 @@ theorem InstalledGroupChart.groups.{uBad} [Fintype I] (a : InstalledPencilRows j
     (P : InstalledGroupChart j C q s D l ξ)
     (hn : realSliceDimensionThreshold ≤ n) (hC : Function.Surjective C) (hY : finrank ℝ Y = n-1)
     (hD : finrank ℝ D = n/9) (h : InstalledGroupRankBounds a) (hrows : a.heldTensorEntries)
-    (β : I → Cov) (mask : I → ℝ) : InstalledPatchGroups.{uBad} a hC q s P β mask := by
+    (β : I → Cov) (mask : I → ℝ) : InstalledPatchGroups.{_,_,_,_,_,uBad} a hC q s P β mask := by
   constructor
   · rintro ⟨x,hx,hc⟩
     exact a.frames_of_steps hC hrows q s P.carrier β mask (P.step_of_one_cubic a hn hC hY hD h β mask x hx hc)
@@ -629,13 +652,13 @@ def InstalledGroupArc.{uBad} (a : InstalledPencilRows j C b B R) (hC : Function.
     96 ≤ finrank ℝ (mixedStressRieszPencil j C u).rangeᗮ ∧
     ∃ γ : ℝ → materialChartTangent D l, γ 0 = 0 ∧ AnalyticAt ℝ γ 0 ∧
       ∀ᶠ t in 𝓝[≠] (0 : ℝ), let ξ := (u : Cov) + (γ t : Cov)
-        ∃ P : InstalledGroupChart j C q s D l ξ, InstalledPatchGroups.{uBad} a hC q s P β mask
+        ∃ P : InstalledGroupChart j C q s D l ξ, InstalledPatchGroups.{_,_,_,_,_,uBad} a hC q s P β mask
 
 theorem InstalledPencilRows.groupArc.{uBad} [Fintype I] (a : InstalledPencilRows j C b B R)
     (hn : realSliceDimensionThreshold ≤ n) (hC : Function.Surjective C) (hY : finrank ℝ Y = n-1)
     {q : C.ker} {s : ℝ} {D T : Submodule ℝ Cov} (hD : finrank ℝ D = n/9)
     (h : InstalledGroupRankBounds a) (hrows : a.heldTensorEntries) (β : I → Cov) (mask : I → ℝ)
-    (harc : InstalledSheetArc a q s 96 D T) : InstalledGroupArc.{uBad} a hC q s D T β mask := by
+    (harc : InstalledSheetArc a q s 96 D T) : InstalledGroupArc.{_,_,_,_,_,uBad} a hC q s D T β mask := by
   obtain ⟨u,l,hu,hl,hlu,hsg,hr,hlft,γ,hγ,han,hnear⟩ := harc
   refine ⟨u,l,hu,hl,hlu,hsg,?_,?_,γ,hγ,han,?_⟩
   · rwa [a.right]
@@ -655,15 +678,15 @@ def InstalledSignedGroupFamily.{uBad} (a : InstalledPencilRows j C b B R) (hC : 
       (∃ u : P, ‖u‖ = 1 ∧ 0 < s*mixedStressPencil j C u u q ∧
         96 ≤ finrank ℝ (mixedStressPencil j C u).ker ∧
         96 ≤ finrank ℝ (mixedStressRieszPencil j C u).rangeᗮ) ∧
-      (GoodMaterialTest j C 96 P → InstalledGroupArc.{uBad} a hC q s P P β mask) ∧
+      (GoodMaterialTest j C 96 P → InstalledGroupArc.{_,_,_,_,_,uBad} a hC q s P P β mask) ∧
       ∀ T : Submodule ℝ Cov, T ≤ P → finrank ℝ T = SignedPencilScratch.pencilTestDim 96 n+1 →
-        GoodMaterialTest j C 96 T → InstalledGroupArc.{uBad} a hC q s P T β mask
+        GoodMaterialTest j C 96 T → InstalledGroupArc.{_,_,_,_,_,uBad} a hC q s P T β mask
 
 theorem InstalledPencilRows.groups_of_signed_family.{uBad} [Fintype I] (a : InstalledPencilRows j C b B R)
     (hn : realSliceDimensionThreshold ≤ n) (hC : Function.Surjective C) (hY : finrank ℝ Y = n-1)
     (h : InstalledGroupRankBounds a) (hrows : a.heldTensorEntries) (β : I → Cov) (mask : I → ℝ)
     {q : C.ker} {s : ℝ} (hs : InstalledSignedSheetFamily a q s 96) :
-    InstalledSignedGroupFamily.{uBad} a hC q s β mask := by
+    InstalledSignedGroupFamily.{_,_,_,_,_,uBad} a hC q s β mask := by
   obtain ⟨D,V,hDV,hD,U,hU,h₀,hall⟩ := hs
   refine ⟨D,V,hDV,hD,U,hU,h₀,?_⟩
   intro L hL
@@ -710,8 +733,8 @@ theorem MaterialRankInertia.signedGroupFamilies.{uBadPos,uBadNeg}
       IsMeasuredSquare b B (mvfderiv I (g (joint i)) x + mvfderiv I (g (joint k)) x))
     (h : InstalledGroupRankBounds a) (hrows : a.heldTensorEntries)
     (β : J → StrongDual ℝ V) (mask : J → ℝ) :
-    InstalledSignedGroupFamily.{uBadPos} a hC q 1 β mask ∧
-      InstalledSignedGroupFamily.{uBadNeg} a hC q (-1) β mask := by
+    InstalledSignedGroupFamily.{_,_,_,_,_,uBadPos} a hC q 1 β mask ∧
+      InstalledSignedGroupFamily.{_,_,_,_,_,uBadNeg} a hC q (-1) β mask := by
   have fixed := realSlice_fixed hn
   have hY := pencil_referenceNormal_finrank fixed hdim ref x href
   obtain ⟨hp,hm⟩ := hreal.signedSheetFamilies fixed hdim x d ref href j C b B R a hC q hq
