@@ -74,11 +74,11 @@ variable {M D : Type} [TopologicalSpace M] [TopologicalSpace D]
   (T : Atlas (ι := I) O) (μ : C(D,M)) (i : I) (V : Set D)
   (whole : ∀ x∈V,μ x∈T.domain i)
 local notation "Lift" => Atlas.PullbackTotal T μ
-local notation "within" => ({w : Lift | w.val.1∈V ∧ μ w.val.1∈T.domain i} : Set Lift)
+local notation "within" => ({w : Lift | Prod.fst (Subtype.val w)∈V ∧ μ (Prod.fst (Subtype.val w))∈T.domain i} : Set Lift)
 local notation "S" => T.pulled μ μ.continuous
-local notation "ch" => (S).core.localTriv i
+local notation "ch" => FiberBundleCore.localTriv (Atlas.core S) i
 local notation "w₀" => Atlas.pullbackHomeomorph T μ μ.continuous
-local notation "foot" => (fun w : Lift => w.val.1)
+local notation "foot" => (fun w : Lift => Prod.fst (Subtype.val w))
 
 private def restrictAll : within ≃ₜ {w : Lift // foot w∈V} where
   toFun w := ⟨w.val,w.property.1⟩
@@ -92,8 +92,8 @@ include whole in
 private theorem contain : V ⊆ (S).domain i := fun v hv => whole v hv
 
 local notation "all₀" => restrictAll T μ i V whole
-local notation "localE" => (ch).preimageHomeomorph (s := V) (contain T μ i V whole)
-local notation "pre" => SplitRoomHomology.restrictedCover (w₀).symm foot (S).proj (fun _ => rfl) V
+local notation "localE" => Bundle.Trivialization.preimageHomeomorph ch (s := V) (contain T μ i V whole)
+local notation "pre" => SplitRoomHomology.restrictedCover (Homeomorph.symm w₀) foot (Atlas.proj S) (fun _ => rfl) V
 
 def markedCoordinates : within ≃ₜ V × Sheet := (all₀).trans ((pre).trans localE)
 
@@ -101,7 +101,7 @@ theorem markedCoordinates_base (w : within) : ((markedCoordinates T μ i V whole
   exact congrArg (fun z : V × Sheet => z.1.val)
     ((ch).preimageHomeomorph_apply (contain T μ i V whole) (pre (all₀ w)))
 
-local notation "τ₀" => (fun w : within => (⟨Atlas.pullbackNeg T μ w.val,w.property⟩ : within))
+local notation "τ₀" => (fun w : within => (⟨Atlas.pullbackNeg T μ (Subtype.val w),Subtype.property w⟩ : within))
 local notation "mc" => markedCoordinates T μ i V whole
 
 theorem markedCoordinates_flip (w : within) : mc (τ₀ w)=((mc w).1,flip (mc w).2) := by

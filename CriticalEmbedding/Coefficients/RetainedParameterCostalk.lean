@@ -94,15 +94,15 @@ open NormalHomologyCostalk CostalkMapGerms ResidualSliceCostalk
 local notation "A₀" => z.oldRows
 local notation "compression" => fullEnergyCompression (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c
-local notation "good" a => {p : EnergyTangentProduct (a : Sphere).val × Pol |
-  ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (a : Sphere).val p.1) p.2 α)}
+local notation "good" a:max => {p : EnergyTangentProduct (Subtype.val (a : Sphere)) × Pol |
+  ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (Subtype.val (a : Sphere)) (Prod.fst p)) (Prod.snd p) α)}
 local notation "except" => exceptionalOriginalSet (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
-local notation "remaining" => ({q : Sphere×Pol | (q.1.val,q.2)∉except} : Set (Sphere×Pol))
+local notation "remaining" => ({q : Sphere×Pol | (Subtype.val (Prod.fst q),Prod.snd q)∉except} : Set (Sphere×Pol))
 local notation "ambientGood" => prescribedEnergyGood (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
 local notation "trueGood" => ((Subtype.val : remaining → Sphere×Pol) ⁻¹' ambientGood)
-local notation "hemi" a => (energyProductHemisphere R hR a).prod (OpenPartialHomeomorph.refl Pol)
+local notation "hemi" a:max => OpenPartialHomeomorph.prod (energyProductHemisphere R hR a) (OpenPartialHomeomorph.refl Pol)
 local notation "atMark" => fullEnergyMarkedRoot (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c
 
@@ -142,7 +142,9 @@ local notation "chG" => chart_to_physical_germ (f := f) (lo := lo) (hi := hi) (c
 def physicalChart (k : ℕ) : costalk (good a) p k ≃+ costalk ambientGood q.val k :=
   AddEquiv.ofBijective ((chG).choose.push k) ((chG).choose_spec.2 k)
 
-variable (opened : IsOpen remaining)
+variable (opened : IsOpen ({q : Sphere×Pol | (Subtype.val (Prod.fst q),Prod.snd q)∉
+  exceptionalOriginalSet (f := f) (lo := lo) (hi := hi) (code := code)
+    D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)} : Set (Sphere×Pol)))
 
 def retainedChart (k : ℕ) : costalk (good a) p k ≃+ costalk trueGood q k :=
   (physicalChart (f := f) (lo := lo) (hi := hi) (code := code)
@@ -159,7 +161,7 @@ local notation "changeG" => energyCostalkChange (f := f) (lo := lo) (hi := hi) (
   D raw z m ρ sf θ d ds δ C ε x s c R hR a₁ a₂
 local notation "pc" a p e => physicalChart (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c R hR a p q e
-local notation "rc" a p e => retainedChart (f := f) (lo := lo) (hi := hi) (code := code)
+local notation "rc" a:max p:max e:max => retainedChart (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c R hR a p q e opened
 
 theorem chart_change_same_point (y : EnergyTangentProduct a₁.val × Pol) (hy : y∈dom) :
@@ -194,12 +196,16 @@ theorem retained_chart_change (y : EnergyTangentProduct a₁.val × Pol) (hy : y
     g₂.push k (h.push k v) = (h.trans g₂).push k v := (h.push_trans g₂ k v).symm
     _ = g₁.push k v := (h.trans g₂).equal_on g₁ same k v
 
-variable (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
-  (hs : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
+variable (hf : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw i))
+  (hs : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞
+    (solvedScalarFamily (CoupledQuint.measuring pos D.name
+      (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n)))
+      (paidSiteColor (n := n))) ds (fun (point : M) (i : Fin (D.beforePulse+1)) =>
+        restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw i point) ε))
 
-local notation "patch" a u => EnergyOrientationPatch (f := f) (lo := lo) (hi := hi) (code := code)
+local notation "patch" a:max u:max => EnergyOrientationPatch (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c b R a u
-local notation "coef" a u => EnergyOrientationPatch.coefficient (f := f) (lo := lo) (hi := hi) (code := code)
+local notation "coef" a:max u:max => EnergyOrientationPatch.coefficient (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c b R a u hf hs
 local notation "cDim" => (n+1-n/20)
 local notation "mDim" => (n/20+(n-1-1))

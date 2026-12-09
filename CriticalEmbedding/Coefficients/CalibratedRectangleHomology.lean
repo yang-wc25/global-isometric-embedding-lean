@@ -24,9 +24,9 @@ variable {V Y : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensio
   {X : TopCat.{0}} (τ : X ⟶ X) (round : τ ≫ τ=𝟙 X) (free : ∀ x,τ x≠x)
   (c : ℕ) (pos : 0<c) (b : Module.Basis (Fin c) ℝ Y)
 local notation "B" => TopCat.of (Base (F := F) (a := a) i.s)
-local notation "E" => (integral c).mapIso R.symm ≪≫ fullIso H G good i.s i.r i.hs i.hr i.box c
+local notation "E" => CategoryTheory.Functor.mapIso (integral c) R.symm ≪≫ fullIso H G good i.s i.r i.hs i.hr i.box c
 local notation "ν" => SignedNormalCharts.normalRead Y pos b
-local notation "num" => (NormalOrientationClass.underlyingGroup E).trans ν
+local notation "num" => AddEquiv.trans (NormalOrientationClass.underlyingGroup E) ν
 
 variable (e : X ≃ₜ Base (F := F) (a := a) i.s × Sheet) (de : ∀ x,e (τ x)=((e x).1,flip (e x).2))
   (v : X → Group P c) (prim : ∀ x,∃ r : Group P c ≃+ ℤ,r (v x)=1)
@@ -40,7 +40,7 @@ def readSheet : C(X,Sheet) :=
   ⟨fun x => primEquiv num (⟨v x,prim x⟩ : Primitive (Group P c)),co.subtype_mk _⟩
 
 local notation "χ" => readSheet H G good i R c pos b v prim co
-local notation "π" => (TopCat.ofHom (⟨fun x => (e x).1,continuous_fst.comp e.continuous⟩ : C(X,B)))
+local notation "π" => (TopCat.ofHom (⟨fun x => Prod.fst (e x),continuous_fst.comp e.continuous⟩ : C(X,B)))
 
 include odd in
 theorem readSheet_flip (x : X) : χ (τ x)=flip (χ x) := by
@@ -51,7 +51,7 @@ theorem readSheet_flip (x : X) : χ (τ x)=flip (χ x) := by
 local notation "anti" => readSheet_flip H G good i R τ c pos b v prim co odd
 local notation "fix" => (fun x => congrArg Prod.fst (de x))
 local notation "dim" => (show Module.finrank ℝ Y=c by simpa using Module.finrank_eq_card_basis b)
-local notation "prod₀" => original H G good τ π χ fix anti c pos dim ((ν).symm 1) i.hr i.box
+local notation "prod₀" => original H G good τ π χ fix anti c pos dim ((AddEquiv.symm ν) 1) i.hr i.box
 
 include round free in
 /-- Compare the given operator, with its actual values in the original

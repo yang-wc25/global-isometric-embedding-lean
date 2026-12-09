@@ -311,7 +311,7 @@ local notation "Small" => prescribedSmallGood (n := n) (M := M) (pos := pos) (Nm
 local notation "Large" => prescribedEnergyGood (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
 
-local notation "ZeroPol" => ({q : Large | q.val.2=0})
+local notation "ZeroPol" => ({q : Large | Prod.snd (Subtype.val q)=0})
 
 /-- At this slow point the original zero-polynomial good subspace has
 relative disk contractions through the stated initial range. This uses

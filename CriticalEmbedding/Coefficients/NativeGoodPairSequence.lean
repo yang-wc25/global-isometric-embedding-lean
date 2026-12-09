@@ -72,14 +72,14 @@ variable (R : OldLine n → ℝ)
 local notation "SphereFam" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R
 local notation "Marks" => ProjectiveMark (E := Nrm x) z.oldRows
 local notation "EnergyInc" => NonpolarIncidence (E := Nrm x) z.oldRows K Rows c R
-local notation "SmallInc" => {y : EnergyInc // y.val.2.2=0}
+local notation "SmallInc" => {y : EnergyInc // Prod.snd (Prod.snd (Subtype.val y))=0}
 local notation "Bad" => exceptionalOriginalSet (M := M) (n := n) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
 
 local notation "IdP" => (ContinuousLinearMap.id ℝ Pol)
 
-local notation "SmallBad" => ({a : SphereFam | (a.val,(0:Pol))∈Bad IdP})
-local notation "LargeBad" => ({p : SphereFam×Pol | (p.1.val,p.2)∈Bad IdP})
+local notation "SmallBad" => ({a : SphereFam | (Subtype.val a,(0:Pol))∈Bad IdP})
+local notation "LargeBad" => ({p : SphereFam×Pol | (Subtype.val (Prod.fst p),Prod.snd p)∈Bad IdP})
 
 local notation "Compression" => fullEnergyCompression (M := M) (n := n) (pos := pos) (Nmin := Nmin)
     (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c
@@ -87,7 +87,7 @@ local notation "SmallG" => prescribedSmallGood (M := M) (n := n) (pos := pos) (N
     (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
 local notation "LargeG" => prescribedEnergyGood (M := M) (n := n) (pos := pos) (Nmin := Nmin)
     (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R IdP
-local notation "ZeroG" => ({v : LargeG | v.val.2=0})
+local notation "ZeroG" => ({v : LargeG | Prod.snd (Subtype.val v)=0})
 
 theorem large_good_retained : LargeG ⊆ LargeBadᶜ := by
   intro y hy exc

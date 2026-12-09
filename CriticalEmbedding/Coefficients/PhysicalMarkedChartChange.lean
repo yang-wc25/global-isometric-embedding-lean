@@ -85,10 +85,14 @@ open Equatorial MarkedDerivativeNaturality
 local notation "Mod" => ProjectorModel n (n-1)
 local notation "Frame" => (Fin (2*n-1) → Host → StressCoordinateModel n)
 local notation "physical" => physicalMarkSection seed x D raw z m ρ sf θ d ds lo hi ε δ C code pulse
-local notation "rows" r fr lift => markedFrameSection seed D raw z sf ds b lo hi x pulse r fr lift
+local notation "rows" r:max fr:max lift:max => markedFrameSection seed D raw z sf ds b lo hi x pulse r fr lift
 
-variable (hf : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i))
-  (hs : ContMDiff Iₘ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (solvedScalarFamily layout ds base ε))
+variable (hf : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw i))
+  (hs : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞
+    (solvedScalarFamily (CoupledQuint.measuring pos D.name
+      (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n)))
+      (paidSiteColor (n := n))) ds (fun (point : M) (i : Fin (D.beforePulse+1)) =>
+        restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw i point) ε))
 
 def originalReadAt (fr : Fin (2*n-1) → HeldChartMark (CriticalEmbedding.E n) (n/20) → StressCoordinateModel n)
     (u : Fin (n/20) → ℝ) (i : Fin (2*n-1)) : Old x := ephys (fr i (host₀ u))
@@ -114,7 +118,7 @@ theorem heldWindow_reads (fr : Frame) (u : Ang) (valid : win fr u) :
       ContinuousAt.comp (f := fun v : Ang => host₀ v) (g := fr i) (x := u)
         ((sm i).continuousOn.continuousAt (op.mem_nhds atU)) foot.continuousAt
     exact ContinuousAt.comp (f := fun v : Ang => fr i (host₀ v)) (g := ⇑ephys) (x := u)
-      ephys.continuous.continuousAt inChart
+      (ephys).continuous.continuousAt inChart
   · exact (foot.continuousAt.preimage_mem_nhds (op.mem_nhds atU)).mono fun v hv => ker _ hv
 
 include hf hs in
@@ -152,12 +156,12 @@ variable (b₁ b₂ : Basis (Fin (n-1)) ℝ (normalSpace (I := 𝓘(ℝ,Critical
 
 local notation "A₀" => z.oldRows
 local notation "sw" => switchChart A₀ b₁ j b₂ d₂
-local notation "mark₁" k => chartMark A₀ b₁ j k
+local notation "mark₁" k:max => chartMark A₀ b₁ j k
 local notation "mark₂" k => chartMark A₀ b₂ d₂.pivot k
 local notation "left₁" k => normalizedMarkLift b₁ j k
 local notation "left₂" k => normalizedMarkLift b₂ d₂.pivot k
-local notation "S₁" => (fun v : Par×Mod => rows v.1 fr₁ (left₁ v.2))
-local notation "S₂" => (fun v : Par×Mod => rows v.1 fr₂ (left₂ v.2))
+local notation "S₁" => (fun v : Par×Mod => rows (Prod.fst v) fr₁ (left₁ (Prod.snd v)))
+local notation "S₂" => (fun v : Par×Mod => rows (Prod.fst v) fr₂ (left₂ (Prod.snd v)))
 local notation "readEq" => physical_equation_at_record seed x D raw z m ρ sf θ d ds b lo hi ε δ C code pulse hf hs
 local notation "actualBasis" => physical_basis_at_record (f := f) x D raw z m ρ θ d ds b lo hi ε δ C code pulse hf hs
 local notation "windowRead" => heldWindow_reads x D raw z m ρ θ d ds b lo hi ε δ C code pulse

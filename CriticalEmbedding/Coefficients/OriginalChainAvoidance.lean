@@ -115,7 +115,7 @@ local notation "SphereFam" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x
 local notation "Marks" => ProjectiveMark (E := Nrm x) z.oldRows
 local notation "RootAt" => fullEnergyMarkedRoot D raw z m ρ sf θ d ds δ C code ε x s c
 local notation "EnergyInc" => NonpolarIncidence (E := Nrm x) z.oldRows K Rows c R
-local notation "SmallInc" => {y : EnergyInc // y.val.2.2=0}
+local notation "SmallInc" => {y : EnergyInc // Prod.snd (Prod.snd (Subtype.val y))=0}
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
 variable (pol : P →L[ℝ] (J → VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x →L[ℝ]
   normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x))
