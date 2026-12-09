@@ -80,14 +80,14 @@ def cutTotal : ChainComplex IntMod ℕ :=
 theorem cutTotal_d (n : ℕ) :
     (cutTotal G room c).d (n+1) n=ModuleCat.ofHom (cutBoundary G room c n) := ChainComplex.of_d _ _ n
 
-def cutInclusion (n : ℕ) : (cutTotal G room c).X n ⟶ T.X (c+n) := ModuleCat.ofHom (cutAt G room c n).subtype
+def cutInclusion (n : ℕ) : (cutTotal G room c).X n ⟶ (T).X (c+n) := ModuleCat.ofHom (cutAt G room c n).subtype
 
 private theorem closed_iff {n : ℕ} (q : diagonal G room n) :
-    T.d n (n-1) q=0 ↔ dₜ q.val=0 := by
+    (T).d n (n-1) q=0 ↔ dₜ q.val=0 := by
   rw [Augmented.source_closed_iff]
   exact ⟨fun h => funext fun r => funext fun k => h r k,fun h r k => congrFun (congrFun h r) k⟩
 
-theorem floor_zero_chain_closed (q : cutAt G room c 0) : T.d (c+0) (c+0-1) q.val=0 := by
+theorem floor_zero_chain_closed (q : cutAt G room c 0) : (T).d (c+0) (c+0-1) q.val=0 := by
   apply (closed_iff G room _).mpr
   have cl := (boundary_above G room c q.property).1
   funext r k
@@ -97,34 +97,34 @@ theorem floor_zero_chain_closed (q : cutAt G room c 0) : T.d (c+0) (c+0-1) q.val
     rw [q.val.property _ _ (by omega),q.val.property _ _ (by omega),map_zero,map_zero,smul_zero,add_zero]
 
 local notation "D" => cutTotal G room c
-private def cutRight : (k : ℕ) → D.X (k-1) ⟶ T.X (c+k-1)
+private def cutRight : (k : ℕ) → (D).X (k-1) ⟶ (T).X (c+k-1)
   | 0 => 0
   | j+1 => cutInclusion G room c j
 
-def cutArrow (n : ℕ) : D.sc' (n+1) n (n-1) ⟶ T.sc' (c+n+1) (c+n) (c+n-1) where
+def cutArrow (n : ℕ) : (D).sc' (n+1) n (n-1) ⟶ (T).sc' (c+n+1) (c+n) (c+n-1) where
   τ₁ := cutInclusion G room c (n+1)
   τ₂ := cutInclusion G room c n
   τ₃ := cutRight G room c n
   comm₁₂ := by
-    change _=D.d (n+1) n ≫ _
+    change _=(D).d (n+1) n ≫ _
     rw [cutTotal_d,total_d] <;> rfl
   comm₂₃ := by
     cases n with
     | zero =>
-      change _=_ ≫ (0 : D.X 0 ⟶ T.X (c+0-1))
+      change _=_ ≫ (0 : (D).X 0 ⟶ (T).X (c+0-1))
       rw [comp_zero]
       apply ModuleCat.hom_ext
       exact LinearMap.ext (floor_zero_chain_closed G room c)
     | succ k =>
-      change _=D.d (k+1) k ≫ _
+      change _=(D).d (k+1) k ≫ _
       rw [cutTotal_d,total_d] <;> rfl
 
 private theorem lifted_closed (n : ℕ) (q : cutAt G room c n) (closed : dₜ q.val.val=0) :
-    D.d n (n-1) q=0 := by
+    (D).d n (n-1) q=0 := by
   cases n with
-  | zero => rw [D.shape 0 0 (by decide)] <;> rfl
+  | zero => rw [(D).shape 0 0 (by decide)] <;> rfl
   | succ n =>
-    change D.d (n+1) n q=0
+    change (D).d (n+1) n q=0
     rw [cutTotal_d]
     apply Subtype.ext
     apply Subtype.ext
@@ -146,20 +146,20 @@ theorem cutArrow_isIso (n : ℕ) : IsIso (ShortComplex.homologyMap (cutArrow G r
       rw [map_sub,dz,CarrierGrid.differential_squared,sub_self]
     let a : cutAt G room c n := ⟨q,above⟩
     refine ⟨⟨a,lifted_closed G room c n a cq⟩,⟨w,hw⟩,?_⟩
-    change T.d (c+n+1) (c+n) _=z-q
+    change (T).d (c+n+1) (c+n) _=z-q
     rw [total_d]
     apply Subtype.ext
     change dₜ w=z.val-(z.val-dₜ w)
     abel
   · rintro z ⟨w,hw⟩
-    change T.d (c+n+1) (c+n) w=z.val.val at hw
+    change (T).d (c+n+1) (c+n) w=z.val.val at hw
     rw [total_d] at hw
     have eq : dₜ w.val=z.val.val.val := congrArg Subtype.val hw
     have cl : Clear G room c (dₜ w.val) := eq.symm ▸ z.val.property.1
     obtain ⟨u,hu,above⟩ := normalize G room c fills (c+n+1) w.val w.property cl
     let q : diagonal G room (c+n+1) := ⟨w.val-dₜ u,CarrierGrid.degree_sub B w.property (CarrierGrid.differential_degree B hu)⟩
     refine ⟨(⟨q,above⟩ : cutAt G room c (n+1)),?_⟩
-    change D.d (n+1) n _=z.val
+    change (D).d (n+1) n _=z.val
     rw [cutTotal_d]
     apply Subtype.ext
     apply Subtype.ext
@@ -167,7 +167,7 @@ theorem cutArrow_isIso (n : ℕ) : IsIso (ShortComplex.homologyMap (cutArrow G r
     rw [map_sub,CarrierGrid.differential_squared,sub_zero,eq]
 
 include fills in
-def cutHomologyIso (n : ℕ) : D.homology n ≅ T.homology (c+n) :=
+def cutHomologyIso (n : ℕ) : (D).homology n ≅ (T).homology (c+n) :=
   letI := cutArrow_isIso G room c fills n
   ShortComplex.homologyMapIso (chainAt D n) ≪≫ asIso (ShortComplex.homologyMap (cutArrow G room c n)) ≪≫
     (ShortComplex.homologyMapIso (chainAt T (c+n))).symm
