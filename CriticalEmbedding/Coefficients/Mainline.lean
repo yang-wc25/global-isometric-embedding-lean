@@ -12,6 +12,9 @@ import CriticalEmbedding.Coefficients.OptionalMaskBudget
 import CriticalEmbedding.Coefficients.NativeMainlineElection
 import CriticalEmbedding.Coefficients.NativeKernelJetWindows
 import CriticalEmbedding.Coefficients.KernelJetTransport
+import CriticalEmbedding.Coefficients.MovedAngularVariation
+import CriticalEmbedding.Coefficients.InstalledMixedAngularRank
+import CriticalEmbedding.Coefficients.OriginalPrimitiveColumns
 
 /-!
 # Incidence and coefficient mainline
