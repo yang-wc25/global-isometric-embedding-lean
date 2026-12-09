@@ -33,7 +33,7 @@ private theorem norm_exp_jet (j : ℕ) (x : ℝ) :
 /-- Polynomial factors of any prescribed degree are paid by one half
 of a positive quadratic damping floor. The constant contains no support
 radius. -/
-theorem absorb_gaussian_power (N : ℕ) {«λ₀» : ℝ} (hλ : 0 < «λ₀») (r : ℝ) (hr : 0 ≤ r) :
+theorem absorb_gaussian_power (N : ℕ) {«λ₀» : ℝ} («hλ» : 0 < «λ₀») (r : ℝ) (hr : 0 ≤ r) :
     (1+r)^N * Real.exp (-«λ₀»*r^2) ≤
       ((N.factorial : ℝ)*Real.exp (1+1/(2*«λ₀»))) * Real.exp (-(«λ₀»/2)*r^2) := by
   have v := Real.pow_div_factorial_le_exp (show 0 ≤ 1+r by linarith) N
@@ -41,7 +41,7 @@ theorem absorb_gaussian_power (N : ℕ) {«λ₀» : ℝ} (hλ : 0 < «λ₀») 
     have := (div_le_iff₀ (show 0 < (N.factorial : ℝ) by positivity)).mp v
     linarith
   have e : («λ₀»*r-1)^2/(2*«λ₀») = («λ₀»/2)*r^2-r+1/(2*«λ₀») := by
-    field_simp [hλ.ne'] <;> ring
+    field_simp [«hλ».ne'] <;> ring
   have ne := div_nonneg (sq_nonneg («λ₀»*r-1)) (show 0 ≤ 2*«λ₀» by positivity)
   have comp : 1+r+(-«λ₀»*r^2) ≤ (1+1/(2*«λ₀»))+(-(«λ₀»/2)*r^2) := by rw [e] at ne; linarith
   apply (mul_le_mul_of_nonneg_right p (Real.exp_pos _).le).trans
@@ -99,7 +99,7 @@ orders through m are estimated. Compactness is used for the material
 parameters, never for the unbounded offset y. -/
 theorem gaussian_mixed_moment (A Q : P × X → ℝ)
     (a : Function.HasTemperateGrowth A) (q : Function.HasTemperateGrowth Q)
-    (K : Set P) (hk : IsCompact K) {«λ₀» : ℝ} (hλ : 0 < «λ₀»)
+    (K : Set P) (hk : IsCompact K) {«λ₀» : ℝ} («hλ» : 0 < «λ₀»)
     (floor : ∀ p ∈ K, ∀ y, «λ₀»*‖y‖^2 ≤ Q (p,y)) (m N : ℕ) :
     ∃ C > 0, ∀ p ∈ K, ∀ y, ∀ j ≤ m,
       ‖y‖^N * ‖iteratedFDeriv ℝ j (fun z ↦ A z * Real.exp (-(Q z))) (p,y)‖ ≤
@@ -131,7 +131,7 @@ theorem gaussian_mixed_moment (A Q : P × X → ℝ)
     calc
       _ = (B*(1+|L|)^k)*((1+‖y‖)^J * Real.exp (-«λ₀»*‖y‖^2)) := by dsimp [J]; rw [mul_pow,pow_add]; ring
       _ ≤ (B*(1+|L|)^k)*(((J.factorial : ℝ)*Real.exp (1+1/(2*«λ₀»)))*Real.exp (-(«λ₀»/2)*‖y‖^2)) :=
-        mul_le_mul_of_nonneg_left (absorb_gaussian_power J hλ _ (norm_nonneg _)) (by positivity)
+        mul_le_mul_of_nonneg_left (absorb_gaussian_power J «hλ» _ (norm_nonneg _)) (by positivity)
       _ = _ := by dsimp [C]; ring
   choose unit positive bound using single
   let C := 1 + ∑ i, unit i
@@ -155,7 +155,7 @@ theorem integrable_floor_gaussian (n : ℕ) {c : ℝ} (hc : 0 < c) :
 /-- A single concrete polynomial times a positive quadratic Gaussian
 defines a Schwartz function on the full native Euclidean space. -/
 def polynomialGaussian (A Q : X → ℝ) (a : Function.HasTemperateGrowth A)
-    (q : Function.HasTemperateGrowth Q) {«λ₀» : ℝ} (hλ : 0 < «λ₀») (floor : ∀ y, «λ₀»*‖y‖^2 ≤ Q y) :
+    (q : Function.HasTemperateGrowth Q) {«λ₀» : ℝ} («hλ» : 0 < «λ₀») (floor : ∀ y, «λ₀»*‖y‖^2 ≤ Q y) :
     𝓢(X,ℝ) where
   toFun y := A y*Real.exp (-(Q y))
   smooth' := a.1.mul q.1.neg.exp
@@ -172,9 +172,9 @@ def polynomialGaussian (A Q : X → ℝ) (a : Function.HasTemperateGrowth A)
     calc
       _ = B*((1+‖y‖)^t*Real.exp (-«λ₀»*‖y‖^2)) := by dsimp [t]; rw [pow_add]; ring
       _ ≤ B*(((t.factorial : ℝ)*Real.exp (1+1/(2*«λ₀»)))*Real.exp (-(«λ₀»/2)*‖y‖^2)) :=
-        mul_le_mul_of_nonneg_left (absorb_gaussian_power t hλ _ (norm_nonneg _)) hB
+        mul_le_mul_of_nonneg_left (absorb_gaussian_power t «hλ» _ (norm_nonneg _)) hB
       _ ≤ C := by
-        have small : Real.exp (-(«λ₀»/2)*‖y‖^2) ≤ 1 := Real.exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (half_pos hλ).le) (sq_nonneg _))
+        have small : Real.exp (-(«λ₀»/2)*‖y‖^2) ≤ 1 := Real.exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (half_pos «hλ»).le) (sq_nonneg _))
         dsimp [C]
         nlinarith [mul_nonneg (mul_nonneg hB (show 0 ≤ (t.factorial : ℝ)*Real.exp (1+1/(2*«λ₀»)) by positivity))
           (sub_nonneg.mpr small)]
@@ -182,11 +182,11 @@ def polynomialGaussian (A Q : X → ℝ) (a : Function.HasTemperateGrowth A)
 /-- The periodization majorant is that of the very same Gaussian as the
 continuum estimate. Translates cover full norm balls and dimension zero. -/
 theorem polynomialGaussian_lattice (A Q : X → ℝ) (a : Function.HasTemperateGrowth A)
-    (q : Function.HasTemperateGrowth Q) {«λ₀» : ℝ} (hλ : 0 < «λ₀») (floor : ∀ y, «λ₀»*‖y‖^2 ≤ Q y)
+    (q : Function.HasTemperateGrowth Q) {«λ₀» : ℝ} («hλ» : 0 < «λ₀») (floor : ∀ y, «λ₀»*‖y‖^2 ≤ Q y)
     (L : Submodule ℤ X) [DiscreteTopology L] (j : ℕ) {r : ℝ} (hr : 0 ≤ r) :
     ∃ v : L → ℝ, Summable v ∧ ∀ z : L, ∀ x : X, ‖x‖ ≤ r →
       ‖iteratedFDeriv ℝ j (fun y ↦ A y*Real.exp (-(Q y))) (x+z)‖ ≤ v z :=
-  schwartz_lattice_jet_majorant L (polynomialGaussian A Q a q hλ floor) j hr
+  schwartz_lattice_jet_majorant L (polynomialGaussian A Q a q «hλ» floor) j hr
 
 end Decay
 
@@ -395,7 +395,7 @@ theorem physical_growing_window_jets (χ : X → ℝ) (Q d weight : T → ℝ) (
     (q : Function.HasTemperateGrowth Q) (hd : Function.HasTemperateGrowth d)
     (hw : Function.HasTemperateGrowth weight) (hξ : Function.HasTemperateGrowth ξ)
     (ha : Function.HasTemperateGrowth a) (hb : Function.HasTemperateGrowth b)
-    (K : Set P) (hk : IsCompact K) {«λ₀» : ℝ} (hλ : 0 < «λ₀»)
+    (K : Set P) (hk : IsCompact K) {«λ₀» : ℝ} («hλ» : 0 < «λ₀»)
     (floor : ∀ ρ ∈ Icc (0:ℝ) 1, ∀ p ∈ K, ∀ y, «λ₀»*‖y‖^2 ≤ Q ((ρ,p),y)) (m k : ℕ) :
     let E := physicalWindowDifference χ Q d weight ξ a b u v
     ∃ C > 0, Integrable (fun y : X ↦ C*Real.exp (-(«λ₀»/2)*‖y‖^2)) ∧
@@ -410,8 +410,8 @@ theorem physical_growing_window_jets (χ : X → ℝ) (Q d weight : T → ℝ) (
   have factor : E = fun t ↦ A t * Real.exp (-(Q t)) :=
     physicalWindowDifference_eq χ Q d weight ξ a b u v hs q.1 ha.1 hb.1
   obtain ⟨C,hC,price⟩ := gaussian_mixed_moment A Q ac q (Icc (0:ℝ) 1 ×ˢ K) (isCompact_Icc.prod hk)
-    hλ (fun s hp y ↦ floor s.1 hp.1 s.2 hp.2 y) m k
-  refine ⟨C,hC,(integrable_floor_gaussian n (half_pos hλ)).const_mul C,?_⟩
+    «hλ» (fun s hp y ↦ floor s.1 hp.1 s.2 hp.2 y) m k
+  refine ⟨C,hC,(integrable_floor_gaussian n (half_pos «hλ»)).const_mul C,?_⟩
   intro ρ hρ p hp y j hj
   let t : T := ((ρ,p),y)
   by_cases inside : ‖ρ • y‖ < 1
@@ -526,7 +526,7 @@ of the two Hermitian means is paid on the full native space. -/
 theorem finite_polynomial_growing_tail (G : P → PolynomialMark J n N) (sg : PolynomialMarkSmooth G)
     (χ : X → ℝ) (hc : HasCompactSupport χ) (hs : ContDiff ℝ ∞ χ) (plateau : ∀ y, ‖y‖ < 1 → χ y = 1)
     (coordinate : Fin n → X →L[ℝ] ℝ) (grade : J → ℕ) (multi : J → Fin n → ℕ) (u v : X)
-    (K : Set P) (hk : IsCompact K) {«λ₀» : ℝ} (hλ : 0 < «λ₀»)
+    (K : Set P) (hk : IsCompact K) {«λ₀» : ℝ} («hλ» : 0 < «λ₀»)
     (floor : ∀ p ∈ K, ∀ y, «λ₀»*‖y‖^2 ≤ (G p).damping y y) (m k : ℕ) :
     let E := fun t : T ↦ (G t.1.2).windowDifference χ coordinate grade multi u v t.1.1 t.2
     ∃ C > 0, Integrable (fun y : X ↦ C*Real.exp (-(«λ₀»/2)*‖y‖^2)) ∧
@@ -583,7 +583,7 @@ theorem finite_polynomial_growing_tail (G : P → PolynomialMark J n N) (sg : Po
     dsimp only [F]
     rw [(localEq p hp).self_of_nhds,PolynomialMark.localize_one]
   obtain ⟨C,hC,integrable,all⟩ := physical_growing_window_jets χ Q width weight ξ a b u v hc hs plateau
-    q wd wt xi ar bi K hk hλ (fun ρ _ p hp y ↦ by
+    q wd wt xi ar bi K hk «hλ» (fun ρ _ p hp y ↦ by
       change «λ₀»*‖y‖^2 ≤ (F p).damping y y
       rw [fEq p hp]; exact floor p hp y) m k
   have same (ρ : ℝ) (p : P) (hp : p ∈ K) (y : X) :
@@ -626,7 +626,7 @@ after the single price. The absolute integrals obey the same gain. -/
 theorem finite_polynomial_growing_integral (G : P → PolynomialMark J n N) (sg : PolynomialMarkSmooth G)
     (χ : X → ℝ) (hc : HasCompactSupport χ) (hs : ContDiff ℝ ∞ χ) (plateau : ∀ y, ‖y‖ < 1 → χ y = 1)
     (coordinate : Fin n → X →L[ℝ] ℝ) (grade : J → ℕ) (multi : J → Fin n → ℕ) (u v : X)
-    (K : Set P) (hk : IsCompact K) {«λ₀» : ℝ} (hλ : 0 < «λ₀»)
+    (K : Set P) (hk : IsCompact K) {«λ₀» : ℝ} («hλ» : 0 < «λ₀»)
     (floor : ∀ p ∈ K, ∀ y, «λ₀»*‖y‖^2 ≤ (G p).damping y y) (m k : ℕ) :
     let E := fun t : T ↦ (G t.1.2).windowDifference χ coordinate grade multi u v t.1.1 t.2
     ∃ charge ≥ 0, ∀ {h ν : ℝ}, h ∈ Ioc 0 1 → 0 ≤ ν → ∀ p ∈ K, ∀ U : Set X, ∀ j ≤ m,
@@ -634,7 +634,7 @@ theorem finite_polynomial_growing_integral (G : P → PolynomialMark J n N) (sg 
       Integrable row ∧ (∫ y in U, ‖row y‖) ≤ h^((k:ℝ)*ν)*charge := by
   intro E
   obtain ⟨C,hC,integrable,_,regular,all⟩ := finite_polynomial_growing_tail G sg χ hc hs plateau coordinate grade multi
-    u v K hk hλ floor m k
+    u v K hk «hλ» floor m k
   let g := fun y : X ↦ C*Real.exp (-(«λ₀»/2)*‖y‖^2)
   refine ⟨∫ y, g y,integral_nonneg (fun _ ↦ mul_nonneg hC.le (Real.exp_pos _).le),?_⟩
   intro h ν hh hν p hp U j hj row
@@ -659,7 +659,7 @@ with one additional half of the damping floor. -/
 theorem comoving_growing_tail (G : (ℝ × X) → PolynomialMark J n N) (sg : PolynomialMarkSmooth G)
     (χ : X → ℝ) (hc : HasCompactSupport χ) (hs : ContDiff ℝ ∞ χ) (plateau : ∀ y, ‖y‖ < 1 → χ y = 1)
     (coordinate : Fin n → X →L[ℝ] ℝ) (grade : J → ℕ) (multi : J → Fin n → ℕ) (u v : X)
-    (K : Set (ℝ × X)) (hk : IsCompact K) {«λ₀» : ℝ} (hλ : 0 < «λ₀»)
+    (K : Set (ℝ × X)) (hk : IsCompact K) {«λ₀» : ℝ} («hλ» : 0 < «λ₀»)
     (floor : ∀ p ∈ K, ∀ y, «λ₀»*‖y‖^2 ≤ (G p).damping y y) (m k : ℕ) :
     let line := fun (ρ : ℝ) (x y : X) (s : ℝ) ↦
       (G (s,x+s • (-y))).windowDifference χ coordinate grade multi u v ρ y
@@ -671,7 +671,7 @@ theorem comoving_growing_tail (G : (ℝ × X) → PolynomialMark J n N) (sg : Po
   let Z := (ℝ × (ℝ × X)) × X
   let E := fun t : Z ↦ (G t.1.2).windowDifference χ coordinate grade multi u v t.1.1 t.2
   obtain ⟨C,hC,_,⟨f,regular,coincide⟩,_,all⟩ := finite_polynomial_growing_tail G sg χ hc hs plateau coordinate
-    grade multi u v K hk hλ floor m k
+    grade multi u v K hk «hλ» floor m k
   let B := (m.factorial : ℝ)*Real.exp (1+1/(2*(«λ₀»/2)))
   have pos : 0 < C*B := by dsimp [B]; positivity
   refine ⟨C*B,pos,(integrable_floor_gaussian n (show 0 < «λ₀»/4 by positivity)).const_mul _,?_⟩
@@ -710,7 +710,7 @@ theorem comoving_growing_tail (G : (ℝ × X) → PolynomialMark J n N) (sg : Po
   apply normBound.trans
   simp only [Finset.prod_const,Finset.card_univ,Fintype.card_fin]
   apply raw.trans
-  have g := mul_le_mul_of_nonneg_left (absorb_gaussian_power m (half_pos hλ) ‖y‖ (norm_nonneg _))
+  have g := mul_le_mul_of_nonneg_left (absorb_gaussian_power m (half_pos «hλ») ‖y‖ (norm_nonneg _))
     (show 0 ≤ h^((k:ℝ)*ν)*C from mul_nonneg (Real.rpow_nonneg hh.1.le _) hC.le)
   rw [show «λ₀»/2/2 = «λ₀»/4 by ring] at g
   dsimp only [B]
@@ -723,7 +723,7 @@ amplitude and radius are selected. -/
 theorem comoving_growing_taylor (G : (ℝ × X) → PolynomialMark J n N) (sg : PolynomialMarkSmooth G)
     (χ : X → ℝ) (hc : HasCompactSupport χ) (hs : ContDiff ℝ ∞ χ) (plateau : ∀ y, ‖y‖ < 1 → χ y = 1)
     (coordinate : Fin n → X →L[ℝ] ℝ) (grade : J → ℕ) (multi : J → Fin n → ℕ) (u v : X)
-    (K : Set (ℝ × X)) (hk : IsCompact K) {«λ₀» : ℝ} (hλ : 0 < «λ₀»)
+    (K : Set (ℝ × X)) (hk : IsCompact K) {«λ₀» : ℝ} («hλ» : 0 < «λ₀»)
     (floor : ∀ p ∈ K, ∀ y, «λ₀»*‖y‖^2 ≤ (G p).damping y y) (q k : ℕ) :
     let line := fun (ρ : ℝ) (x y : X) (s : ℝ) ↦ (G (s,x+s • (-y))).windowDifference χ coordinate grade multi u v ρ y
     ∃ C > 0, Integrable (fun y : X ↦ C*Real.exp (-(«λ₀»/4)*‖y‖^2)) ∧
@@ -732,7 +732,7 @@ theorem comoving_growing_taylor (G : (ℝ × X) → PolynomialMark J n N) (sg : 
         ‖line (h^ν) x y d - materialTaylorPolynomial q (line (h^ν) x y) d‖ ≤
           (h^((k:ℝ)*ν)*(C*Real.exp (-(«λ₀»/4)*‖y‖^2)))*d^(q+1)/(q.factorial : ℝ) := by
   intro line
-  obtain ⟨C,hC,int,price⟩ := comoving_growing_tail G sg χ hc hs plateau coordinate grade multi u v K hk hλ floor (q+1) k
+  obtain ⟨C,hC,int,price⟩ := comoving_growing_tail G sg χ hc hs plateau coordinate grade multi u v K hk «hλ» floor (q+1) k
   refine ⟨C,hC,int,?_⟩
   intro h ν d cap hh hν hcap hd x y track
   exact materialTaylor_remainder (line (h^ν) x y) hcap
@@ -776,7 +776,7 @@ private theorem chartAmplitude_smooth (x : PolynomialMark J n (criticalDim n)) (
     fun_prop
   have phase : ContDiff ℝ ∞ (fun y : X ↦ x.chirp y y / 2) := by fun_prop
   have gaussian : ContDiff ℝ ∞ (relativeFactor (fun y : X ↦ x.damping y y)) :=
-    relativeFactor_smooth ((x.damping.contDiff.clm_apply contDiff_id).clm_apply contDiff_id)
+    relativeFactor_smooth (x.damping.contDiff.clm_apply contDiff_id)
   have wave : ContDiff ℝ ∞ (x.chirped coordinate grade multi imag) := by
     cases imag
     · exact (phase.cos.smul (poly _)).sub (phase.sin.smul (poly _))
@@ -794,7 +794,7 @@ theorem MaterialPrimarySource.growing_window_native_integral (G : P → Polynomi
     (sg : PolynomialMarkSmooth G) (χ : X → ℝ) (hc : HasCompactSupport χ) (hs : ContDiff ℝ ∞ χ)
     (plateau : ∀ y, ‖y‖ < 1 → χ y = 1)
     (coordinate : Fin n → X →L[ℝ] ℝ) (grade : J → ℕ) (multi : J → Fin n → ℕ) (u v : X)
-    (K : Set P) (hk : IsCompact K) {«λ₀» : ℝ} (hλ : 0 < «λ₀»)
+    (K : Set P) (hk : IsCompact K) {«λ₀» : ℝ} («hλ» : 0 < «λ₀»)
     (floor : ∀ p ∈ K, ∀ y, «λ₀»*‖y‖^2 ≤ (G p).damping y y) (N : ℕ) :
     ∃ charge ≥ 0, ∀ {h ν : ℝ}, h ∈ Ioc 0 1 → 0 ≤ ν → ∀ p ∈ K,
       ∀ U : Set X, MeasurableSet U → ∀ (L : MaterialPrimarySource A) (z : X) (θ : Ω),
@@ -812,7 +812,7 @@ theorem MaterialPrimarySource.growing_window_native_integral (G : P → Polynomi
         x.weight*kernel x.frequency (c false false ρ) (c false true ρ) d y u v‖ ∂L.nativeMeasure) ≤
         h^((N:ℝ)*ν)*charge := by
   obtain ⟨charge,hc',paid⟩ := finite_polynomial_growing_integral G sg χ hc hs plateau coordinate grade multi
-    u v K hk hλ floor 0 N
+    u v K hk «hλ» floor 0 N
   refine ⟨charge,hc',?_⟩
   intro h ν hh hν p hp U hU L z θ x ρ d c hd measure chart placed
   have bound := (paid hh hν p hp U 0 le_rfl).2
@@ -857,7 +857,7 @@ theorem MaterialPrimarySource.growing_window_continuum_tail (G : P → Polynomia
     (sg : PolynomialMarkSmooth G) (χ : X → ℝ) (hc : HasCompactSupport χ) (hs : ContDiff ℝ ∞ χ)
     (plateau : ∀ y, ‖y‖ < 1 → χ y = 1)
     (coordinate : Fin n → X →L[ℝ] ℝ) (grade : J → ℕ) (multi : J → Fin n → ℕ) (u v : X)
-    (K : Set P) (hk : IsCompact K) {«λ₀» : ℝ} (hλ : 0 < «λ₀»)
+    (K : Set P) (hk : IsCompact K) {«λ₀» : ℝ} («hλ» : 0 < «λ₀»)
     (floor : ∀ p ∈ K, ∀ y, «λ₀»*‖y‖^2 ≤ (G p).damping y y) (N : ℕ) :
     ∃ charge ≥ 0, ∀ {h ν : ℝ}, h ∈ Ioc 0 1 → 0 ≤ ν →
       ∀ (L : MaterialPrimarySource A) (intensity : MeanIntensityField A) (mark : X → Ω → P) (d B : ℝ),
@@ -877,7 +877,7 @@ theorem MaterialPrimarySource.growing_window_continuum_tail (G : P → Polynomia
           GrowingGaussianPlacement L (G (mark y θ)) χ coordinate grade multi d ρ (z y) y θ) →
       Integrable outer L.nativeMeasure ∧ ∫ y, outer y ∂L.nativeMeasure ≤ h^((N:ℝ)*ν)*B*charge := by
   obtain ⟨C,hC,major,_,_,paid⟩ := finite_polynomial_growing_tail G sg χ hc hs plateau coordinate grade multi
-    u v K hk hλ floor 0 N
+    u v K hk «hλ» floor 0 N
   let g := fun y : X ↦ C*Real.exp (-(«λ₀»/2)*‖y‖^2)
   refine ⟨∫ y, g y,integral_nonneg (fun _ ↦ mul_nonneg hC.le (Real.exp_pos _).le),?_⟩
   intro h ν hh hν L intensity mark d B ρ z w err outer hd hB measure chart measurable bound
