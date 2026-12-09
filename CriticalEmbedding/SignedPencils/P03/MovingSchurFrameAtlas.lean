@@ -69,8 +69,8 @@ private theorem chartTest_range (s₀ : S) (ht : Function.Injective (τ s₀)) (
     exact ⟨(testDomainEquiv τ s₀ ht).symm y,rfl⟩
   · rintro ⟨y,rfl⟩
     refine ⟨testDomainEquiv τ s₀ ht y,?_⟩
-    change τ s ((testDomainEquiv τ s₀ ht).symm (testDomainEquiv τ s₀ ht y)) = _
-    rw [ContinuousLinearEquiv.symm_apply_apply]
+    change τ s ((testDomainEquiv τ s₀ ht).symm (testDomainEquiv τ s₀ ht y)) = τ s y
+    exact congrArg (τ s) ((testDomainEquiv τ s₀ ht).symm_apply_apply y)
 
 section Charts
 
@@ -93,9 +93,9 @@ theorem movingSchurFailure_local (s₀ : S) (hs₀ : s₀ ∈ O) (T₀ : K →�
   let w := materialCubicRowEquiv (M s₀) hM₀
   let f := (materialCubicRow (M s₀)).comp T₀
   let C := f.range.mkQ
-  let e := (LinearEquiv.ofInjective f hbad₀.1).trans
+  let e : K ≃ₗ[ℝ] C.ker := (LinearEquiv.ofInjective f hbad₀.1).trans
     (LinearEquiv.ofEq _ _ (Submodule.ker_mkQ f.range).symm)
-  let row := e.arrowCongr w
+  let row : (K →ₗ[ℝ] Z) ≃ₗ[ℝ] (C.ker →ₗ[ℝ] W) := e.arrowCongr w
   have hrow (T : K →ₗ[ℝ] Z) : row T = w.toLinearMap.comp (T.comp e.symm.toLinearMap) := rfl
   have hc : f.comp e.symm.toLinearMap = C.ker.subtype := by
     ext1 a
@@ -169,6 +169,7 @@ theorem movingSchurFailure_global :
   let frame (b : B) := (cubicKernelCoordinatesEquiv (K →ₗ[ℝ] Z)).symm b.val.2.1
   let axis (b : B) (i : Fin G) := (cubicKernelCoordinatesEquiv X).symm (b.val.2.2 i)
   have hb (b : B) : markTuple b.val.1 (frame b) (axis b) = b.val := by
+    dsimp only [markTuple]
     apply Prod.ext rfl
     apply Prod.ext ((cubicKernelCoordinatesEquiv _).apply_symm_apply _)
     funext i
@@ -185,7 +186,8 @@ theorem movingSchurFailure_global :
   let b : B := ⟨x,hx⟩
   have hcov : x ∈ ⋃ i ∈ T, A i := by
     rw [hunion]
-    exact mem_iUnion.mpr ⟨b,hb b ▸ hc b⟩
+    have hbx : markTuple b.val.1 (frame b) (axis b) = x := hb b
+    exact mem_iUnion.mpr ⟨b, hbx ▸ hc b⟩
   obtain ⟨a,ha⟩ := mem_iUnion.mp hcov
   obtain ⟨haT,hxa⟩ := mem_iUnion.mp ha
   obtain ⟨i,hi⟩ := mem_iUnion.mp
