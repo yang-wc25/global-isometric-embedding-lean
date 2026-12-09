@@ -25,7 +25,7 @@ open Installation.TerminalMetricBudget TerminalMetricBudget.InstalledPacket
 
 universe u v
 variable {n aDim : ℕ} {M : Type u} [TopologicalSpace M] [ChartedSpace (E n) M]
-  [IsManifold 𝓘(ℝ, E n) ∞ M] {ι : Type v} [Fintype ι]
+  [IsManifold 𝓘(ℝ, E n) ∞ M] {«ι» : Type v} [Fintype «ι»]
 local notation "X" => E n
 local notation "V" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ, X)
@@ -35,21 +35,36 @@ local notation "Debit" => CriticalEmbedding.Phase1.CovariantTwoTensorField n M
 local notation "MetricData" => Reference.Draft.Metric n M
 local notation "State" => PhysicalIterationState (n := n) (M := M)
 
+set_option synthInstance.maxHeartbeats 120000
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance ufeFirstNorm {n k : ℕ} : NormedAddCommGroup (E n →L[ℝ] E k) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance ufeFirstSpace {n k : ℕ} : NormedSpace ℝ (E n →L[ℝ] E k) := inferInstance
+private local instance ufeSecondNorm {n k : ℕ} : NormedAddCommGroup (E n →L[ℝ] E n →L[ℝ] E k) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance ufeSecondSpace {n k : ℕ} : NormedSpace ℝ (E n →L[ℝ] E n →L[ℝ] E k) := inferInstance
+
+@[reducible] private local instance (priority := 2500) ufeRiemannianENorm
+    [RiemannianBundle (TangentSpace IM : M → Type _)] (x : M) :
+    ENorm (TangentSpace IM x) :=
+  letI : NormedAddCommGroup (TangentSpace IM x) :=
+    Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal x
+  SeminormedAddGroup.toESeminormedAddMonoid.toENorm
 
 /-- Every point in the first block is read at its *actual* state width
 and amplitude. The installed table is independent of the number of
 returns to that block. -/
-def FirstBlockFeedbackHessianAt (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
-    (orders : ℕ → ℕ) (c : ι → X) (s : Scale) (Fstar : M → V) (r : ℕ) (p : State) : Prop :=
+def FirstBlockFeedbackHessianAt (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A)
+    (orders : ℕ → ℕ) (c : «ι» → X) (s : Scale) (Fstar : M → V) (r : ℕ) (p : State) : Prop :=
   r = 0 → ∀ j, ∀ z ∈ A.observationSet c s j, ∀ k ≤ orders r,
     let width := p.width*p.amplitude^(B.block r).ε
     (2 ≤ k → width^(k-1)*‖iteratedFDeriv ℝ k (fderiv ℝ (nativeReferenceMap A c s Fstar j)) z‖ ≤ 1/2) ∧
     width^(k-1)*‖iteratedFDeriv ℝ k (ShapeResponse.rawHessian
       (nativePosition (Fstar ∘ ((A.chart j).symm : X → M)) (c j) s)) z‖ ≤ 1/2
 
-theorem firstBlockFeedbackHessianAt_of_table {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
-    {orders : ℕ → ℕ} {c : ι → X} {s : Scale} {Fstar : M → V} {h : ℝ}
+theorem firstBlockFeedbackHessianAt_of_table {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A}
+    {orders : ℕ → ℕ} {c : «ι» → X} {s : Scale} {Fstar : M → V} {h : ℝ}
     (table : FeedbackReferenceTables A c s Fstar h (B.block 0).ε (orders 0))
     (r : ℕ) (p : State) (small : p.amplitude ≤ h) :
     FirstBlockFeedbackHessianAt A B orders c s Fstar r p := by
@@ -63,8 +78,8 @@ variable [CompactSpace M] [T2Space M]
 /-- The outstanding finite problem is evaluated on a reached standard
 state. On the first block both feedback tables belong to the same old
 reference, at the same order and true source scale. -/
-def FiniteFeedbackQuarticProvider (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
-    (orders : ℕ → ℕ) (g : MetricData) (Fstar : M → V) (μ : ℝ) (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
+def FiniteFeedbackQuarticProvider (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A)
+    (orders : ℕ → ℕ) (g : MetricData) (Fstar : M → V) (μ : ℝ) (c : «ι» → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
     (K fee : ℕ → Fin 4 → ℝ≥0) (analytic β : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ)
     (h : ℝ) (hp : 0 < h) (hsmall : h < 1) (L α rowPrice : ℝ) : Prop :=
   let σ := (s : ℝ)*μ
@@ -80,8 +95,8 @@ def FiniteFeedbackQuarticProvider (A : BufferedScalarAtlas ι n M) (B : Physical
 
 /-- The reached operation returns four actual weights with their native prices
 after reading the incoming source, reference rows, and first-block Hessian. -/
-def FiniteFeedbackPricedQuarticProvider (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
-    (orders : ℕ → ℕ) (g : MetricData) (Fstar : M → V) (μ : ℝ) (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
+def FiniteFeedbackPricedQuarticProvider (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A)
+    (orders : ℕ → ℕ) (g : MetricData) (Fstar : M → V) (μ : ℝ) (c : «ι» → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
     (K fee : ℕ → Fin 4 → ℝ≥0) (analytic β : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ)
     (h : ℝ) (hp : 0 < h) (hsmall : h < 1) (L α rowPrice : ℝ) : Prop :=
   let σ := (s : ℝ)*μ
@@ -96,8 +111,8 @@ def FiniteFeedbackPricedQuarticProvider (A : BufferedScalarAtlas ι n M) (B : Ph
     ∃ W, PricedQuarticWeights A c s hs B.block g Fstar σ r (β r) p (K r) (fee r) W
 
 /-- A component solve yields the prices of its four installed global weights. -/
-theorem FiniteFeedbackQuarticProvider.priced {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
-    {orders : ℕ → ℕ} {g : MetricData} {Fstar : M → V} {μ : ℝ} {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
+theorem FiniteFeedbackQuarticProvider.priced {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A}
+    {orders : ℕ → ℕ} {g : MetricData} {Fstar : M → V} {μ : ℝ} {c : «ι» → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
     {K fee : ℕ → Fin 4 → ℝ≥0} {analytic β : ℕ → ℝ} {ρ : ℝ} {hρ : 0 < ρ}
     {h : ℝ} {hp : 0 < h} {hsmall : h < 1} {L α rowPrice : ℝ}
     (solve : FiniteFeedbackQuarticProvider A B orders g Fstar μ c s hs K fee analytic β ρ hρ h hp hsmall L α rowPrice) :
@@ -111,8 +126,8 @@ theorem FiniteFeedbackQuarticProvider.priced {A : BufferedScalarAtlas ι n M} {B
 /-- Supply the extra Hessian on the reached state to the finite
 component solver. The cap bound here is inherited from the reached
 chain starting at the installed first amplitude. -/
-theorem feedback_component_solves_of_first_hessian {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
-    {orders : ℕ → ℕ} {g : MetricData} {Fstar : M → V} {μ : ℝ} {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
+theorem feedback_component_solves_of_first_hessian {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A}
+    {orders : ℕ → ℕ} {g : MetricData} {Fstar : M → V} {μ : ℝ} {c : «ι» → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
     {K fee : ℕ → Fin 4 → ℝ≥0} {analytic β : ℕ → ℝ} {ρ : ℝ} {hρ : 0 < ρ}
     {h : ℝ} {hp : 0 < h} {hsmall : h < 1} {L α rowPrice : ℝ}
     (reference : FeedbackReferenceTables A c s Fstar h (B.block 0).ε (orders 0))
@@ -130,8 +145,8 @@ theorem feedback_component_solves_of_first_hessian {A : BufferedScalarAtlas ι n
 identifies the single map in the critical Euclidean space on which
 smoothness, topology, differential injectivity and the original
 metric are all certified. -/
-def UniformFeedbackPhysicalSeries (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
-    (orders : ℕ → ℕ) (g : MetricData) (Fstar : M → V) (μ : ℝ) (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
+def UniformFeedbackPhysicalSeries (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A)
+    (orders : ℕ → ℕ) (g : MetricData) (Fstar : M → V) (μ : ℝ) (c : «ι» → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
     (K fee : ℕ → Fin 4 → ℝ≥0) (analytic β : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ)
     (h : ℝ) (hp : 0 < h) (hsmall : h < 1) (L α rowPrice : ℝ) : Prop :=
   let σ := (s : ℝ)*μ
@@ -149,8 +164,8 @@ def UniformFeedbackPhysicalSeries (A : BufferedScalarAtlas ι n M) (B : Physical
     PrescribedMetricWitness g (fun x ↦ Fstar x + ∑' j, σ •
       (QuarticPacketFamily.ofWeights (fields j)).displacement (Real.sqrt (H.state j).amplitude) x)
 
-private theorem uniformFeedbackPhysicalSeries_of_source {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
-    {orders : ℕ → ℕ} {g : MetricData} {Fstar : M → V} {μ : ℝ} {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
+private theorem uniformFeedbackPhysicalSeries_of_source {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A}
+    {orders : ℕ → ℕ} {g : MetricData} {Fstar : M → V} {μ : ℝ} {c : «ι» → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
     {K fee : ℕ → Fin 4 → ℝ≥0} {analytic β : ℕ → ℝ} {ρ : ℝ} {hρ : 0 < ρ}
     {h : ℝ} {hp : 0 < h} {hsmall : h < 1} {L α rowPrice : ℝ}
     (table : FeedbackReferenceTables A c s Fstar h (B.block 0).ε (orders 0))
@@ -169,8 +184,8 @@ private theorem uniformFeedbackPhysicalSeries_of_source {A : BufferedScalarAtlas
 installation. Only its own finite component provider is required by
 the execution clause. Its feedback reference is available before and
 after restricting the later caps. -/
-def UniformFeedbackContinuation (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
-    (orders : ℕ → ℕ) (g : MetricData) (Fstar : M → V) (μ : ℝ) (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
+def UniformFeedbackContinuation (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A)
+    (orders : ℕ → ℕ) (g : MetricData) (Fstar : M → V) (μ : ℝ) (c : «ι» → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
     (K fee : ℕ → Fin 4 → ℝ≥0) (initial β : ℕ → ℝ) (positive : ∀ r, 0 < initial r)
     (ρ : ℝ) (hρ : 0 < ρ) (L α : ℝ) : Prop :=
   let h := installedQuarticAmplitude A B initial ρ hρ
@@ -187,8 +202,8 @@ def UniformFeedbackContinuation (A : BufferedScalarAtlas ι n M) (B : PhysicalTr
 
 /-- The continuation consumes the priced weights on the reached state and
 returns their physical series, with the same attained tail and source. -/
-def UniformFeedbackPricedContinuation (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
-    (orders : ℕ → ℕ) (g : MetricData) (Fstar : M → V) (μ : ℝ) (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
+def UniformFeedbackPricedContinuation (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A)
+    (orders : ℕ → ℕ) (g : MetricData) (Fstar : M → V) (μ : ℝ) (c : «ι» → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
     (K fee : ℕ → Fin 4 → ℝ≥0) (initial β : ℕ → ℝ) (positive : ∀ r, 0 < initial r)
     (ρ : ℝ) (hρ : 0 < ρ) (L α : ℝ) : Prop :=
   let h := installedQuarticAmplitude A B initial ρ hρ
@@ -205,25 +220,27 @@ def UniformFeedbackPricedContinuation (A : BufferedScalarAtlas ι n M) (B : Phys
 
 /-- The component-solver interface runs on the same analytic tail as the
 priced continuation and retains its reader and measured tables. -/
-theorem UniformFeedbackPricedContinuation.components {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
-    {orders : ℕ → ℕ} {g : MetricData} {Fstar : M → V} {μ : ℝ} {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
+theorem UniformFeedbackPricedContinuation.components {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A}
+    {orders : ℕ → ℕ} {g : MetricData} {Fstar : M → V} {μ : ℝ} {c : «ι» → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
     {K fee : ℕ → Fin 4 → ℝ≥0} {initial β : ℕ → ℝ} {positive : ∀ r, 0 < initial r}
     {ρ : ℝ} {hρ : 0 < ρ} {L α : ℝ}
     (receipt : UniformFeedbackPricedContinuation A B orders g Fstar μ c s hs K fee initial β positive ρ hρ L α) :
     UniformFeedbackContinuation A B orders g Fstar μ c s hs K fee initial β positive ρ hρ L α := by
+  unfold UniformFeedbackContinuation
   intro h seed
   obtain ⟨analytic,rowPrice,prices,atZero,same,nonnegative,reference,measured,reader,hessian,run⟩ := receipt
   exact ⟨analytic,rowPrice,prices,atZero,same,nonnegative,reference,measured,reader,hessian,
     fun solve ↦ run (FiniteFeedbackQuarticProvider.priced solve)⟩
 
-theorem uniformFeedbackContinuation_of_preparation {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
-    {orders : ℕ → ℕ} {g : MetricData} {Fstar : M → V} {μ : ℝ} {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
+theorem uniformFeedbackContinuation_of_preparation {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A}
+    {orders : ℕ → ℕ} {g : MetricData} {Fstar : M → V} {μ : ℝ} {c : «ι» → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
     {K fee : ℕ → Fin 4 → ℝ≥0} {initial β : ℕ → ℝ} {positive : ∀ r, 0 < initial r}
     {ρ : ℝ} {hρ : 0 < ρ} {L α : ℝ}
     (prepared : FeedbackSourcePreparation A B orders g Fstar μ c s hs K fee initial β positive ρ hρ L α)
     (table : FeedbackReferenceTables A c s Fstar (installedQuarticAmplitude A B initial ρ hρ)
       (B.block 0).ε (orders 0)) :
     UniformFeedbackContinuation A B orders g Fstar μ c s hs K fee initial β positive ρ hρ L α := by
+  unfold UniformFeedbackContinuation
   intro h seed
   obtain ⟨analytic,rowPrice,prices,atZero,same,nonnegative,reference,measured,reader,run⟩ := prepared
   refine ⟨analytic,rowPrice,prices,atZero,same,nonnegative,reference,measured,reader,
@@ -233,14 +250,15 @@ theorem uniformFeedbackContinuation_of_preparation {A : BufferedScalarAtlas ι n
 
 /-- Supply all three tables at the actual reached state and execute the
 priced preparation on its own analytic cap and measured row price. -/
-theorem uniformFeedbackPricedContinuation_of_preparation {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
-    {orders : ℕ → ℕ} {g : MetricData} {Fstar : M → V} {μ : ℝ} {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
+theorem uniformFeedbackPricedContinuation_of_preparation {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A}
+    {orders : ℕ → ℕ} {g : MetricData} {Fstar : M → V} {μ : ℝ} {c : «ι» → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
     {K fee : ℕ → Fin 4 → ℝ≥0} {initial β : ℕ → ℝ} {positive : ∀ r, 0 < initial r}
     {ρ : ℝ} {hρ : 0 < ρ} {L α : ℝ}
     (prepared : FeedbackPricedSourcePreparation A B orders g Fstar μ c s hs K fee initial β positive ρ hρ L α)
     (table : FeedbackReferenceTables A c s Fstar (installedQuarticAmplitude A B initial ρ hρ)
       (B.block 0).ε (orders 0)) :
     UniformFeedbackPricedContinuation A B orders g Fstar μ c s hs K fee initial β positive ρ hρ L α := by
+  unfold UniformFeedbackPricedContinuation
   intro h seed
   obtain ⟨analytic,rowPrice,prices,atZero,same,nonnegative,reference,measured,reader,run⟩ := prepared
   refine ⟨analytic,rowPrice,prices,atZero,same,nonnegative,reference,measured,reader,
@@ -262,8 +280,8 @@ the *attained* tail. It receives the chosen analytic cap, measured row
 price, held reference and order source before it is asked to solve a
 single reached operation. The conclusion is the physical packet series
 on that tail and records its equality at the initial amplitude. -/
-theorem UniformFeedbackContinuation.execute {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
-    {orders : ℕ → ℕ} {g : MetricData} {Fstar : M → V} {μ : ℝ} {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
+theorem UniformFeedbackContinuation.execute {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A}
+    {orders : ℕ → ℕ} {g : MetricData} {Fstar : M → V} {μ : ℝ} {c : «ι» → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
     {K fee : ℕ → Fin 4 → ℝ≥0} {initial β : ℕ → ℝ} {positive : ∀ r, 0 < initial r}
     {ρ : ℝ} {hρ : 0 < ρ} {L α : ℝ}
     (receipt : UniformFeedbackContinuation A B orders g Fstar μ c s hs K fee initial β positive ρ hρ L α)
@@ -284,13 +302,14 @@ theorem UniformFeedbackContinuation.execute {A : BufferedScalarAtlas ι n M} {B 
   intro h seed
   obtain ⟨analytic,rowPrice,caps,atZero,same,priced,reference,measured,source,hessian,run⟩ := receipt
   have held : FeedbackReferenceTables A c s Fstar h (B.block 0).ε (orders 0) := by
+    dsimp only [h]
     rw [← same]
     exact hessian
   exact ⟨analytic,rowPrice,caps,atZero,same,run (provide analytic rowPrice caps atZero priced reference measured source held)⟩
 /-- Run the installed continuation with the four weights returned after reading
 the actual reached-state source, incoming rows, and first-block Hessian. -/
-theorem UniformFeedbackPricedContinuation.execute {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
-    {orders : ℕ → ℕ} {g : MetricData} {Fstar : M → V} {μ : ℝ} {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
+theorem UniformFeedbackPricedContinuation.execute {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A}
+    {orders : ℕ → ℕ} {g : MetricData} {Fstar : M → V} {μ : ℝ} {c : «ι» → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
     {K fee : ℕ → Fin 4 → ℝ≥0} {initial β : ℕ → ℝ} {positive : ∀ r, 0 < initial r}
     {ρ : ℝ} {hρ : 0 < ρ} {L α : ℝ}
     (receipt : UniformFeedbackPricedContinuation A B orders g Fstar μ c s hs K fee initial β positive ρ hρ L α)
@@ -311,6 +330,7 @@ theorem UniformFeedbackPricedContinuation.execute {A : BufferedScalarAtlas ι n 
   intro h seed
   obtain ⟨analytic,rowPrice,caps,atZero,same,priced,reference,measured,source,hessian,run⟩ := receipt
   have held : FeedbackReferenceTables A c s Fstar h (B.block 0).ε (orders 0) := by
+    dsimp only [h]
     rw [← same]
     exact hessian
   exact ⟨analytic,rowPrice,caps,atZero,same,run (provide analytic rowPrice caps atZero priced reference measured source held)⟩
@@ -333,11 +353,11 @@ argument used for installation is the joint physical threshold from
 the original request. Its attained amplitude is therefore the start
 of the recorded correction sequence. -/
 theorem uniformFeedbackContinuation_of_performed_waveform
-    {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {orders : ℕ → ℕ}
+    {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A} {orders : ℕ → ℕ}
     {g auxiliary : MetricData} {R : V →L[ℝ] E aDim} {cb db reserve L α firstCap ρ : ℝ} {hρ : 0 < ρ}
     {K fee : ℕ → Fin 4 → ℝ≥0} {initial β : ℕ → ℝ} {LW αW metricCap weightRad : ℝ}
     (metric : WeightMetricAllowance g A metricCap) (guard : UniformPhysicalComparisonLowJets g A (1/2) LW αW weightRad)
-    (within : ρ ≤ reserve) (near : ρ ≤ weightRad) (capped : ∀ r, initial r ≤ metricCap)
+    (within : ρ ≤ reserve) (hnear : ρ ≤ weightRad) (capped : ∀ r, initial r ≤ metricCap)
     (useSeries : WaveformRecordedEvaluator A B g auxiliary R (cb/2) (db/2) reserve K fee)
     (quoteSource : FeedbackFiniteSourceQuote A B orders g L α firstCap ρ hρ)
     (positive : ∀ r, 0 < initial r) (firstSmall : initial 0 ≤ firstCap)
@@ -345,17 +365,17 @@ theorem uniformFeedbackContinuation_of_performed_waveform
     {q m : ℕ} {C δ shapeTol gainPrice gainTol : ℝ}
     {hist : Labels → HistoryPrices} {shapeHist : Labels → ShapePrices}
     {p : Labels → TerminalBackground Ord X} {rFinal a err oldWidth : ℝ} {anchorFee : Labels → ℝ≥0}
-    {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1} {F P : ℕ → M → V}
-    {D : ℕ → Debit} {slope : ℕ → ℝ}
+    {c : «ι» → X} {s : Scale} {hs : (s : ℝ) ≤ 1} {F P : ℕ → M → V}
+    {«D» : ℕ → Debit} {slope : ℕ → ℝ}
     {capPos : ∀ r, 0 < finiteExitCap A B initial ρ hρ r}
     (performed : UniformInstalledWaveform (Donor:=Donor) (Copy:=Copy) (T:=T) (base:=base) (S:=S)
       A B.block (finiteExitCap A B initial ρ hρ) ρ hρ capPos g auxiliary R cb db (orders 0+1) q m C δ
-      shapeTol gainPrice gainTol hist shapeHist p rFinal a err oldWidth anchorFee c s hs F P D slope ∧
+      shapeTol gainPrice gainTol hist shapeHist p rFinal a err oldWidth anchorFee c s hs F P «D» slope ∧
       PerformedWaveformSource A F P (m+1) (orders 0+1) s (a*rFinal) (installedQuarticAmplitude A B initial ρ hρ))
     (step : ∀ i < m+1, F (i+1) = F i + ((s : ℝ)*slope i) • P i) :
     UniformFeedbackContinuation A B orders g (F (m+1)) (a*rFinal) c s hs K fee initial β positive ρ hρ L α := by
   have prepared := feedback_source_of_uniform_waveform (Donor:=Donor) (Copy:=Copy) (T:=T) (base:=base) (S:=S)
-    useSeries within quoteSource metric guard near positive capped firstSmall hβ₀ hβ
+    useSeries within quoteSource metric guard hnear positive capped firstSmall hβ₀ hβ
     (Nat.le_succ (orders 0)) performed
   obtain ⟨installed,source⟩ := performed
   have table := installed_feedback_reference_of_position_rows A B initial positive ρ hρ c s F P slope (m+1)
@@ -376,11 +396,11 @@ private theorem applied_steps_of_waveform_height {auxiliary : MetricData} {R : V
 /-- The same performed terminal map supplies the entrance, height margins,
 position rows, and first-block Hessian for the priced series. -/
 theorem uniformFeedbackPricedContinuation_of_performed_waveform
-    {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {orders : ℕ → ℕ}
+    {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A} {orders : ℕ → ℕ}
     {g auxiliary : MetricData} {R : V →L[ℝ] E aDim} {cb db reserve L α firstCap ρ : ℝ} {hρ : 0 < ρ}
     {K fee : ℕ → Fin 4 → ℝ≥0} {initial β : ℕ → ℝ} {LW αW metricCap weightRad : ℝ}
     (metric : WeightMetricAllowance g A metricCap) (guard : UniformPhysicalComparisonLowJets g A (1/2) LW αW weightRad)
-    (within : ρ ≤ reserve) (near : ρ ≤ weightRad) (capped : ∀ r, initial r ≤ metricCap)
+    (within : ρ ≤ reserve) (hnear : ρ ≤ weightRad) (capped : ∀ r, initial r ≤ metricCap)
     (useSeries : WaveformPricedEvaluator A B g auxiliary R (cb/2) (db/2) reserve K fee)
     (quoteSource : FeedbackFiniteSourceQuote A B orders g L α firstCap ρ hρ)
     (positive : ∀ r, 0 < initial r) (firstSmall : initial 0 ≤ firstCap)
@@ -388,23 +408,23 @@ theorem uniformFeedbackPricedContinuation_of_performed_waveform
     {q m : ℕ} {C δ shapeTol gainPrice gainTol : ℝ}
     {hist : Labels → HistoryPrices} {shapeHist : Labels → ShapePrices}
     {p : Labels → TerminalBackground Ord X} {rFinal a err oldWidth : ℝ} {anchorFee : Labels → ℝ≥0}
-    {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1} {F P : ℕ → M → V}
-    {D : ℕ → Debit} {slope : ℕ → ℝ}
+    {c : «ι» → X} {s : Scale} {hs : (s : ℝ) ≤ 1} {F P : ℕ → M → V}
+    {«D» : ℕ → Debit} {slope : ℕ → ℝ}
     {capPos : ∀ r, 0 < finiteExitCap A B initial ρ hρ r}
     (performed : UniformInstalledWaveform (Donor:=Donor) (Copy:=Copy) (T:=T) (base:=base) (S:=S)
       A B.block (finiteExitCap A B initial ρ hρ) ρ hρ capPos g auxiliary R cb db (orders 0+1) q m C δ
-      shapeTol gainPrice gainTol hist shapeHist p rFinal a err oldWidth anchorFee c s hs F P D slope ∧
+      shapeTol gainPrice gainTol hist shapeHist p rFinal a err oldWidth anchorFee c s hs F P «D» slope ∧
       PerformedWaveformSource A F P (m+1) (orders 0+1) s (a*rFinal) (installedQuarticAmplitude A B initial ρ hρ)) :
     UniformFeedbackPricedContinuation A B orders g (F (m+1)) (a*rFinal) c s hs K fee initial β positive ρ hρ L α := by
   have prepared := feedback_source_of_uniform_waveform (Donor:=Donor) (Copy:=Copy) (T:=T) (base:=base) (S:=S)
-    (WaveformPricedEvaluator.recorded useSeries) within quoteSource metric guard near positive capped firstSmall hβ₀ hβ
+    (WaveformPricedEvaluator.recorded useSeries) within quoteSource metric guard hnear positive capped firstSmall hβ₀ hβ
     (Nat.le_succ (orders 0)) performed
   obtain ⟨installed,source⟩ := performed
   obtain ⟨terminal,height,low,rows,_⟩ := installed
   have step := applied_steps_of_waveform_height height
   have smooth := installed_maps_smooth F P (m+1) s slope source.initial_smooth source.increment_smooth
     step (m+1) le_rfl
-  have entered := waveform_weight_entrance_of_terminal metric guard near positive capped (F (m+1)) smooth
+  have entered := waveform_weight_entrance_of_terminal metric guard hnear positive capped (F (m+1)) smooth
     (a*rFinal) source.amplitude_pos source.amplitude_le_one c s hs capPos terminal low
   have paid := FeedbackSourcePreparation.with_reachable_prices prepared useSeries within hβ₀ hβ
     source.amplitude_pos source.amplitude_le_one smooth height entered
@@ -415,11 +435,11 @@ theorem uniformFeedbackPricedContinuation_of_performed_waveform
 
 /-- Recover the continuation from separately supplied installation readings. -/
 theorem uniformFeedbackContinuation_of_installed_waveform
-    {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {orders : ℕ → ℕ}
+    {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A} {orders : ℕ → ℕ}
     {g auxiliary : MetricData} {R : V →L[ℝ] E aDim} {cb db reserve L α firstCap ρ : ℝ} {hρ : 0 < ρ}
     {K fee : ℕ → Fin 4 → ℝ≥0} {initial β : ℕ → ℝ} {LW αW metricCap weightRad : ℝ}
     (metric : WeightMetricAllowance g A metricCap) (guard : UniformPhysicalComparisonLowJets g A (1/2) LW αW weightRad)
-    (within : ρ ≤ reserve) (near : ρ ≤ weightRad) (capped : ∀ r, initial r ≤ metricCap)
+    (within : ρ ≤ reserve) (hnear : ρ ≤ weightRad) (capped : ∀ r, initial r ≤ metricCap)
     (useSeries : WaveformRecordedEvaluator A B g auxiliary R (cb/2) (db/2) reserve K fee)
     (quoteSource : FeedbackFiniteSourceQuote A B orders g L α firstCap ρ hρ)
     (positive : ∀ r, 0 < initial r) (firstSmall : initial 0 ≤ firstCap)
@@ -427,12 +447,12 @@ theorem uniformFeedbackContinuation_of_installed_waveform
     {q m : ℕ} {C δ shapeTol gainPrice gainTol : ℝ}
     {hist : Labels → HistoryPrices} {shapeHist : Labels → ShapePrices}
     {p : Labels → TerminalBackground Ord X} {rFinal a err oldWidth : ℝ} {anchorFee : Labels → ℝ≥0}
-    {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1} {F P : ℕ → M → V}
-    {D : ℕ → Debit} {slope : ℕ → ℝ}
+    {c : «ι» → X} {s : Scale} {hs : (s : ℝ) ≤ 1} {F P : ℕ → M → V}
+    {«D» : ℕ → Debit} {slope : ℕ → ℝ}
     (capPos : ∀ r, 0 < finiteExitCap A B initial ρ hρ r)
     (installed : UniformInstalledWaveform (Donor:=Donor) (Copy:=Copy) (T:=T) (base:=base) (S:=S)
       A B.block (finiteExitCap A B initial ρ hρ) ρ hρ capPos g auxiliary R cb db (orders 0+1) q m C δ
-      shapeTol gainPrice gainTol hist shapeHist p rFinal a err oldWidth anchorFee c s hs F P D slope)
+      shapeTol gainPrice gainTol hist shapeHist p rFinal a err oldWidth anchorFee c s hs F P «D» slope)
     (hμ : 0 < a*rFinal) (hμ₁ : a*rFinal ≤ 1)
     (raw : ContMDiff IM IV ∞ (F 0)) (smooth : ∀ i < m+1, ContMDiff IM IV ∞ (P i))
     (actualStep : ∀ i < m+1, F (i+1) = F i + ((s : ℝ)*slope i) • P i)
@@ -440,7 +460,7 @@ theorem uniformFeedbackContinuation_of_installed_waveform
       (orders 0+2) s) :
     UniformFeedbackContinuation A B orders g (F (m+1)) (a*rFinal) c s hs K fee initial β positive ρ hρ L α := by
   exact uniformFeedbackContinuation_of_performed_waveform (Donor:=Donor) (Copy:=Copy) (T:=T) (base:=base) (S:=S)
-    metric guard within near capped useSeries quoteSource positive firstSmall hβ₀ hβ
+    metric guard within hnear capped useSeries quoteSource positive firstSmall hβ₀ hβ
     (capPos:=capPos) ⟨installed,hμ,hμ₁,raw,smooth,rawSource⟩ actualStep
 
 private inductive FeedbackInstallationOutput where
@@ -466,7 +486,7 @@ private theorem FeedbackInstallationOutput.withSlopePrice_intro (output : Feedba
 returned by the backward choice at the held price. The material maps
 and the amplitude follow it. The finite solver is charged only after
 the attained installation has supplied the reference and its source. -/
-private def uniformFeedbackInstallationFor (output : FeedbackInstallationOutput) (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+private def uniformFeedbackInstallationFor (output : FeedbackInstallationOutput) (g auxiliary : MetricData) (A : BufferedScalarAtlas «ι» n M)
     (B : PhysicalTransferBlocks A) (orders : ℕ → ℕ) (R : V →L[ℝ] E aDim) (cb db L α : ℝ)
     (K fee : ℕ → Fin 4 → ℝ≥0) (initial β : ℕ → ℝ) (positive : ∀ r, 0 < initial r)
     (ρ : ℝ) (hρ : 0 < ρ) (T : Labels → TerminalFourierData Reg Res Mode X W)
@@ -496,28 +516,28 @@ private def uniformFeedbackInstallationFor (output : FeedbackInstallationOutput)
         (f fRef u : M → E (2*n-1)) (debit : Debit) (Cs sprayAmplitude ηs : ℝ),
       PhysicalSpraySource hn g g' b₀ δgraph f fRef u debit Cs sprayAmplitude ηs →
       RealizedSprayNativeClass A g' debit fRef u (initialCriticalGraph hn δgraph u b₀) (a*rFinal) h (J+1) s →
-      ∀ (c : ι → X) (F P : ℕ → M → V) (D : ℕ → Debit) (slope : ℕ → ℝ) (e : ℕ → ℝ≥0),
+      ∀ (c : «ι» → X) (F P : ℕ → M → V) («D» : ℕ → Debit) (slope : ℕ → ℝ) (e : ℕ → ℝ≥0),
         F 0 = initialCriticalGraph hn δgraph u b₀ → (∀ i < m+1, slope i = a*fullTerminalRatio τ t i) →
         (∀ i < m+1, F (i+1) = F i + ((s : ℝ)*slope i) • P i) →
         (∀ i < m+1, ContMDiff IM IV ∞ (P i)) →
-        (∀ i < m+1, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor (D i)) →
-        (∀ x v w, (∑ i ∈ Finset.range (m+1), D i x v w) = debit x v w) →
+        (∀ i < m+1, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor («D» i)) →
+        (∀ x v w, (∑ i ∈ Finset.range (m+1), «D» i x v w) = debit x v w) →
         Reference.Draft.heightMargins (R ∘ F 0) dist cb db →
         (e 0 : ℝ) ≤ d*rFinal^2 → (∀ i : Fin m, (e (i.val+1) : ℝ) ≤ stagePrice*((e i.val : ℝ)+t i+slope i.val)) →
         (∀ i : Fin m, ∀ j, ∀ z ∈ A.observationSet c s j,
           (∃ (l : Pulses) (oldWidth : Scale), (oldWidth : ℝ) = (r₀ : ℝ)*stagePrecedingRatio t i ∧
-            Nonempty (FinitePulseChart (pulse l) J F D slope i.val (A.chart j) (c j) s (width i) oldWidth z
+            Nonempty (FinitePulseChart (pulse l) J F «D» slope i.val (A.chart j) (c j) s (width i) oldWidth z
               (a/(r₀ : ℝ)) (e i.val))) ∨
-          Nonempty (NativeStageMetricWindow (b 0).grade F D slope i.val (A.chart j) (c j) s (width i) z
+          Nonempty (NativeStageMetricWindow (b 0).grade F «D» slope i.val (A.chart j) (c j) s (width i) z
             (other*((e i.val : ℝ)+t i+slope i.val))) ∧
           StrongPositionObservation strong J (F i.val) (F (i.val+1)) (slope i.val) (A.chart j) (c j) s z) →
         (∀ j, ∀ z ∈ A.observationSet c s j, ∃ l, Nonempty
           (AppliedLastWaveform (Donor:=Donor) (Copy:=Copy) (T l) ((p l).install (base l) rFinal)
             (terminalMaterialWithBackground (S l) (p l) rFinal) (hist l) (shapeHist l)
-            J q m C a (anchorFee l) (e m) ((r₀ : ℝ)*(∏ i, t i)) F D slope (A.chart j) (c j) z s)) →
+            J q m C a (anchorFee l) (e m) ((r₀ : ℝ)*(∏ i, t i)) F «D» slope (A.chart j) (c j) z s)) →
         UniformInstalledWaveform (Donor:=Donor) (Copy:=Copy) (T:=T) (base:=base) (S:=S)
           A b cap ρ hρ capPositive g auxiliary R cb db J q m C δ shapeTol gainPrice gainTol
-          hist shapeHist p rFinal a (e m) ((r₀ : ℝ)*(∏ i, t i)) anchorFee c s hs F P D slope ∧
+          hist shapeHist p rFinal a (e m) ((r₀ : ℝ)*(∏ i, t i)) anchorFee c s hs F P «D» slope ∧
         (let continuation := UniformFeedbackPricedContinuation A B orders g (F (m+1)) (a*rFinal) c s hs
             K fee initial β positive ρ hρ L α
          match output with
@@ -531,7 +551,7 @@ private def uniformFeedbackInstallationFor (output : FeedbackInstallationOutput)
              TerminalReferenceSlopeJets A c s (F (m+1)) (a*rFinal) J jetPrice)
 
 /-- Late installations whose continuation accepts local component solves. -/
-def UniformFeedbackInstallation (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+def UniformFeedbackInstallation (g auxiliary : MetricData) (A : BufferedScalarAtlas «ι» n M)
     (B : PhysicalTransferBlocks A) (orders : ℕ → ℕ) (R : V →L[ℝ] E aDim) (cb db L α : ℝ)
     (K fee : ℕ → Fin 4 → ℝ≥0) (initial β : ℕ → ℝ) (positive : ∀ r, 0 < initial r)
     (ρ : ℝ) (hρ : 0 < ρ) (T : Labels → TerminalFourierData Reg Res Mode X W)
@@ -542,7 +562,7 @@ def UniformFeedbackInstallation (g auxiliary : MetricData) (A : BufferedScalarAt
     T base S q m shapeTol gainPrice gainTol
 
 /-- Late installations whose continuation accepts the four priced weights on each reached state. -/
-def UniformFeedbackPricedInstallation (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+def UniformFeedbackPricedInstallation (g auxiliary : MetricData) (A : BufferedScalarAtlas «ι» n M)
     (B : PhysicalTransferBlocks A) (orders : ℕ → ℕ) (R : V →L[ℝ] E aDim) (cb db L α : ℝ)
     (K fee : ℕ → Fin 4 → ℝ≥0) (initial β : ℕ → ℝ) (positive : ∀ r, 0 < initial r)
     (ρ : ℝ) (hρ : 0 < ρ) (T : Labels → TerminalFourierData Reg Res Mode X W)
@@ -554,7 +574,7 @@ def UniformFeedbackPricedInstallation (g auxiliary : MetricData) (A : BufferedSc
 
 /-- The priced installation retains the performed source and smooth terminal
 map used to define the physical mixed site of every later reached block. -/
-def UniformFeedbackPricedInstallationWithSource (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+def UniformFeedbackPricedInstallationWithSource (g auxiliary : MetricData) (A : BufferedScalarAtlas «ι» n M)
     (B : PhysicalTransferBlocks A) (orders : ℕ → ℕ) (R : V →L[ℝ] E aDim) (cb db L α : ℝ)
     (K fee : ℕ → Fin 4 → ℝ≥0) (initial β : ℕ → ℝ) (positive : ∀ r, 0 < initial r)
     (ρ : ℝ) (hρ : 0 < ρ) (T : Labels → TerminalFourierData Reg Res Mode X W)
@@ -566,7 +586,7 @@ def UniformFeedbackPricedInstallationWithSource (g auxiliary : MetricData) (A : 
 
 /-- The performed source and the priced continuation share the terminal reference
 whose Hessian and higher native derivatives are charged at its actual slope. -/
-def UniformFeedbackPricedInstallationWithSlopeJets (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+def UniformFeedbackPricedInstallationWithSlopeJets (g auxiliary : MetricData) (A : BufferedScalarAtlas «ι» n M)
     (B : PhysicalTransferBlocks A) (orders : ℕ → ℕ) (R : V →L[ℝ] E aDim) (cb db L α : ℝ)
     (K fee : ℕ → Fin 4 → ℝ≥0) (initial β : ℕ → ℝ) (positive : ∀ r, 0 < initial r)
     (ρ : ℝ) (hρ : 0 < ρ) (T : Labels → TerminalFourierData Reg Res Mode X W)
@@ -580,12 +600,12 @@ def UniformFeedbackPricedInstallationWithSlopeJets (g auxiliary : MetricData) (A
 The source bound, metric admissibility and projected movement price have
 all been chosen for the same first request. The performed source supplies
 the terminal amplitude bounds and the extra order for the reference Hessian. -/
-private theorem uniformFeedbackInstallation_for_early_prices (output : FeedbackInstallationOutput) {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
+private theorem uniformFeedbackInstallation_for_early_prices (output : FeedbackInstallationOutput) {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A}
     {orders : ℕ → ℕ} {g auxiliary : MetricData} {R : V →L[ℝ] E aDim}
     {cb db reserve L α sourceCap ρ : ℝ} {hρ : 0 < ρ} (hcb : 0 < cb) (hdb : 0 < db)
     {K fee : ℕ → Fin 4 → ℝ≥0} {initial β : ℕ → ℝ} {LW αW metricCap weightRad : ℝ}
     (metric : WeightMetricAllowance g A metricCap) (guard : UniformPhysicalComparisonLowJets g A (1/2) LW αW weightRad)
-    (within : ρ ≤ reserve) (near : ρ ≤ weightRad) (capped : ∀ r, initial r ≤ metricCap)
+    (within : ρ ≤ reserve) (hnear : ρ ≤ weightRad) (capped : ∀ r, initial r ≤ metricCap)
     (useSeries : match output with
       | .components => WaveformRecordedEvaluator A B g auxiliary R (cb/2) (db/2) reserve K fee
       | _ => WaveformPricedEvaluator A B g auxiliary R (cb/2) (db/2) reserve K fee)
@@ -601,6 +621,7 @@ private theorem uniformFeedbackInstallation_for_early_prices (output : FeedbackI
       (Leaves:=Leaves) (Pulses:=Pulses) output g auxiliary A B orders R cb db L α K fee initial β positive ρ hρ
       T base S q m shapeTol gainPrice gainTol := by
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+  unfold uniformFeedbackInstallationFor
   intro dist b cap capPositive h J
   have orderJ : 2 ≤ J := by dsimp only [J]; omega
   have next : (b 1).grade ≤ J := by dsimp only [J,b]; omega
@@ -628,21 +649,21 @@ private theorem uniformFeedbackInstallation_for_early_prices (output : FeedbackI
   intro a ha size r₀ hr₀
   obtain ⟨width,s,hs,own,finalWidth,install⟩ := chooseScale a ha size r₀ hr₀
   refine ⟨width,s,hs,own,finalWidth,?_⟩
-  intro hn g' b₀ δgraph f fRef u debit Cs sprayAmplitude ηs spray native c F P D slope e
+  intro hn g' b₀ δgraph f fRef u debit Cs sprayAmplitude ηs spray native c F P «D» slope e
     start strengths step smooth tensors split height e₀ recur earlier last
   obtain ⟨performed,terminalJets⟩ := install hn g' b₀ δgraph f fRef u debit Cs sprayAmplitude ηs spray native
-    c F P D slope e start strengths step smooth tensors split height e₀ recur earlier last
+    c F P «D» slope e start strengths step smooth tensors split height e₀ recur earlier last
   refine ⟨performed.1,?_⟩
   have fromPrices (evaluator : WaveformPricedEvaluator A B g auxiliary R (cb/2) (db/2) reserve K fee) :=
     And.intro (And.intro performed.2 (installed_maps_smooth F P (m+1) s slope
       performed.2.initial_smooth performed.2.increment_smooth (applied_steps_of_waveform_height performed.1.2.1)
       (m+1) le_rfl))
       (uniformFeedbackPricedContinuation_of_performed_waveform (Donor:=Donor) (Copy:=Copy) (T:=T) (base:=base) (S:=S)
-        metric guard within near capped evaluator quoteSource positive firstSmall hβ₀ hβ performed)
+        metric guard within hnear capped evaluator quoteSource positive firstSmall hβ₀ hβ performed)
   cases output with
   | components =>
     exact uniformFeedbackContinuation_of_performed_waveform (Donor:=Donor) (Copy:=Copy) (T:=T) (base:=base) (S:=S)
-      metric guard within near capped useSeries quoteSource positive firstSmall hβ₀ hβ performed step
+      metric guard within hnear capped useSeries quoteSource positive firstSmall hβ₀ hβ performed step
   | priced => exact (fromPrices useSeries).2
   | withSource => exact fromPrices useSeries
   | withSlopeJets =>
@@ -651,12 +672,12 @@ private theorem uniformFeedbackInstallation_for_early_prices (output : FeedbackI
     exact terminalJets
 
 /-- The component evaluator uses the cap and scales selected before the terminal material. -/
-theorem uniformFeedbackInstallation_of_early_prices {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
+theorem uniformFeedbackInstallation_of_early_prices {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A}
     {orders : ℕ → ℕ} {g auxiliary : MetricData} {R : V →L[ℝ] E aDim}
     {cb db reserve L α sourceCap ρ : ℝ} {hρ : 0 < ρ} (hcb : 0 < cb) (hdb : 0 < db)
     {K fee : ℕ → Fin 4 → ℝ≥0} {initial β : ℕ → ℝ} {LW αW metricCap weightRad : ℝ}
     (metric : WeightMetricAllowance g A metricCap) (guard : UniformPhysicalComparisonLowJets g A (1/2) LW αW weightRad)
-    (within : ρ ≤ reserve) (near : ρ ≤ weightRad) (capped : ∀ r, initial r ≤ metricCap)
+    (within : ρ ≤ reserve) (hnear : ρ ≤ weightRad) (capped : ∀ r, initial r ≤ metricCap)
     (useSeries : WaveformRecordedEvaluator A B g auxiliary R (cb/2) (db/2) reserve K fee)
     (quoteSource : FeedbackFiniteSourceQuote A B orders g L α sourceCap ρ hρ)
     (positive : ∀ r, 0 < initial r) (firstSmall : initial 0 ≤ sourceCap)
@@ -670,16 +691,16 @@ theorem uniformFeedbackInstallation_of_early_prices {A : BufferedScalarAtlas ι 
       (Leaves:=Leaves) (Pulses:=Pulses) g auxiliary A B orders R cb db L α K fee initial β positive ρ hρ
       T base S q m shapeTol gainPrice gainTol := by
   exact uniformFeedbackInstallation_for_early_prices (Donor:=Donor) (Copy:=Copy) (Harm:=Harm) (Channel:=Channel)
-    (Leaves:=Leaves) (Pulses:=Pulses) .components hcb hdb metric guard within near capped useSeries quoteSource
+    (Leaves:=Leaves) (Pulses:=Pulses) .components hcb hdb metric guard within hnear capped useSeries quoteSource
     positive firstSmall hβ₀ hβ grow enough order T base S q m shapeTol gainPrice gainTol hshape hgain
 
 /-- The priced evaluator uses the same late-ratio construction and the performed terminal source. -/
-theorem uniformFeedbackPricedInstallation_of_early_prices {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
+theorem uniformFeedbackPricedInstallation_of_early_prices {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A}
     {orders : ℕ → ℕ} {g auxiliary : MetricData} {R : V →L[ℝ] E aDim}
     {cb db reserve L α sourceCap ρ : ℝ} {hρ : 0 < ρ} (hcb : 0 < cb) (hdb : 0 < db)
     {K fee : ℕ → Fin 4 → ℝ≥0} {initial β : ℕ → ℝ} {LW αW metricCap weightRad : ℝ}
     (metric : WeightMetricAllowance g A metricCap) (guard : UniformPhysicalComparisonLowJets g A (1/2) LW αW weightRad)
-    (within : ρ ≤ reserve) (near : ρ ≤ weightRad) (capped : ∀ r, initial r ≤ metricCap)
+    (within : ρ ≤ reserve) (hnear : ρ ≤ weightRad) (capped : ∀ r, initial r ≤ metricCap)
     (useSeries : WaveformPricedEvaluator A B g auxiliary R (cb/2) (db/2) reserve K fee)
     (quoteSource : FeedbackFiniteSourceQuote A B orders g L α sourceCap ρ hρ)
     (positive : ∀ r, 0 < initial r) (firstSmall : initial 0 ≤ sourceCap)
@@ -693,16 +714,16 @@ theorem uniformFeedbackPricedInstallation_of_early_prices {A : BufferedScalarAtl
       (Leaves:=Leaves) (Pulses:=Pulses) g auxiliary A B orders R cb db L α K fee initial β positive ρ hρ
       T base S q m shapeTol gainPrice gainTol := by
   exact uniformFeedbackInstallation_for_early_prices (Donor:=Donor) (Copy:=Copy) (Harm:=Harm) (Channel:=Channel)
-    (Leaves:=Leaves) (Pulses:=Pulses) .priced hcb hdb metric guard within near capped useSeries quoteSource
+    (Leaves:=Leaves) (Pulses:=Pulses) .priced hcb hdb metric guard within hnear capped useSeries quoteSource
     positive firstSmall hβ₀ hβ grow enough order T base S q m shapeTol gainPrice gainTol hshape hgain
 
 /-- Pay for the reached weights and keep the source of the smooth installed map. -/
-theorem uniformFeedbackPricedInstallationWithSource_of_early_prices {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
+theorem uniformFeedbackPricedInstallationWithSource_of_early_prices {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A}
     {orders : ℕ → ℕ} {g auxiliary : MetricData} {R : V →L[ℝ] E aDim}
     {cb db reserve L α sourceCap ρ : ℝ} {hρ : 0 < ρ} (hcb : 0 < cb) (hdb : 0 < db)
     {K fee : ℕ → Fin 4 → ℝ≥0} {initial β : ℕ → ℝ} {LW αW metricCap weightRad : ℝ}
     (metric : WeightMetricAllowance g A metricCap) (guard : UniformPhysicalComparisonLowJets g A (1/2) LW αW weightRad)
-    (within : ρ ≤ reserve) (near : ρ ≤ weightRad) (capped : ∀ r, initial r ≤ metricCap)
+    (within : ρ ≤ reserve) (hnear : ρ ≤ weightRad) (capped : ∀ r, initial r ≤ metricCap)
     (useSeries : WaveformPricedEvaluator A B g auxiliary R (cb/2) (db/2) reserve K fee)
     (quoteSource : FeedbackFiniteSourceQuote A B orders g L α sourceCap ρ hρ)
     (positive : ∀ r, 0 < initial r) (firstSmall : initial 0 ≤ sourceCap)
@@ -716,14 +737,14 @@ theorem uniformFeedbackPricedInstallationWithSource_of_early_prices {A : Buffere
       (Leaves:=Leaves) (Pulses:=Pulses) g auxiliary A B orders R cb db L α K fee initial β positive ρ hρ
       T base S q m shapeTol gainPrice gainTol := by
   exact uniformFeedbackInstallation_for_early_prices (Donor:=Donor) (Copy:=Copy) (Harm:=Harm) (Channel:=Channel)
-    (Leaves:=Leaves) (Pulses:=Pulses) .withSource hcb hdb metric guard within near capped useSeries quoteSource
+    (Leaves:=Leaves) (Pulses:=Pulses) .withSource hcb hdb metric guard within hnear capped useSeries quoteSource
     positive firstSmall hβ₀ hβ grow enough order T base S q m shapeTol gainPrice gainTol hshape hgain
 
 /-- Prepay the physical series, the low geometry, and all feedback orders.
 The first cap uses the actual first elected block and the requested
 number of returns. Its choice precedes the terminal strength, the
 ordinary weights, every backward installation ratio and the amplitude. -/
-private theorem exists_uniform_feedback_endpoint_for (output : FeedbackInstallationOutput) (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+private theorem exists_uniform_feedback_endpoint_for (output : FeedbackInstallationOutput) (g auxiliary : MetricData) (A : BufferedScalarAtlas «ι» n M)
     (hA : ∀ i z, |A.cutoff i z| ≤ 1) :
     ∃ price L α : ℝ, 0 < price ∧ 0 < L ∧ 0 < α ∧
       ∀ {aDim : ℕ} (R : V →L[ℝ] E aDim) {cb db : ℝ}, 0 < cb → 0 < db →
@@ -792,7 +813,7 @@ private theorem exists_uniform_feedback_endpoint_for (output : FeedbackInstallat
   | withSource | withSlopeJets => exact evaluator
 
 /-- Prepay the physical series and all requested source orders for component solvers. -/
-theorem exists_uniform_feedback_endpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+theorem exists_uniform_feedback_endpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas «ι» n M)
     (hA : ∀ i z, |A.cutoff i z| ≤ 1) :
     ∃ price L α : ℝ, 0 < price ∧ 0 < L ∧ 0 < α ∧
       ∀ {aDim : ℕ} (R : V →L[ℝ] E aDim) {cb db : ℝ}, 0 < cb → 0 < db →
@@ -817,7 +838,7 @@ theorem exists_uniform_feedback_endpoint (g auxiliary : MetricData) (A : Buffere
     (Leaves:=Leaves) (Pulses:=Pulses) .components g auxiliary A hA
 
 /-- Prepay the physical series and all requested source orders for reached priced weights. -/
-theorem exists_uniform_priced_feedback_endpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+theorem exists_uniform_priced_feedback_endpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas «ι» n M)
     (hA : ∀ i z, |A.cutoff i z| ≤ 1) :
     ∃ price L α : ℝ, 0 < price ∧ 0 < L ∧ 0 < α ∧
       ∀ {aDim : ℕ} (R : V →L[ℝ] E aDim) {cb db : ℝ}, 0 < cb → 0 < db →
@@ -843,7 +864,7 @@ theorem exists_uniform_priced_feedback_endpoint (g auxiliary : MetricData) (A : 
 
 /-- The same early prices give the full source, its terminal map regularity,
 and the priced continuation on that map at its actual amplitude. -/
-theorem exists_uniform_priced_feedback_endpoint_with_source (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+theorem exists_uniform_priced_feedback_endpoint_with_source (g auxiliary : MetricData) (A : BufferedScalarAtlas «ι» n M)
     (hA : ∀ i z, |A.cutoff i z| ≤ 1) :
     ∃ price L α : ℝ, 0 < price ∧ 0 < L ∧ 0 < α ∧
       ∀ {aDim : ℕ} (R : V →L[ℝ] E aDim) {cb db : ℝ}, 0 < cb → 0 < db →
@@ -869,7 +890,7 @@ theorem exists_uniform_priced_feedback_endpoint_with_source (g auxiliary : Metri
 
 /-- Retain the positive-order reference jets of the performed terminal map at a
 price fixed before the physical amplitude and the receiving chart scale. -/
-theorem exists_uniform_priced_feedback_endpoint_with_slope_jets (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+theorem exists_uniform_priced_feedback_endpoint_with_slope_jets (g auxiliary : MetricData) (A : BufferedScalarAtlas «ι» n M)
     (hA : ∀ i z, |A.cutoff i z| ≤ 1) :
     ∃ price L α : ℝ, 0 < price ∧ 0 < L ∧ 0 < α ∧
       ∀ {aDim : ℕ} (R : V →L[ℝ] E aDim) {cb db : ℝ}, 0 < cb → 0 < db →
