@@ -104,8 +104,8 @@ theorem section_of_weights {J : Type*} [Fintype J] (l : J → CoreName k Y) (nam
       · exact ht.2 j (fun h => out (Finset.mem_inter.mpr ⟨has,h⟩))
       · exact hs.2 j has
     let v : face (colors coreColor r) := ⟨b y,onFace ri y here⟩
-    exact (A.cells.agree r s.val paid _ sub v).trans
-      (A.cells.agree r t.val paid _ Finset.inter_subset_right v).symm)
+    exact (A.cells.agree r s.val paid (live s) sub v).trans
+      (A.cells.agree r t.val paid (live t) Finset.inter_subset_right v).symm)
   refine ⟨F,fun y => ?_⟩
   obtain ⟨s,hs⟩ := cover y
   rw [glued y s hs]

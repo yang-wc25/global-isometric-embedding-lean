@@ -157,8 +157,9 @@ theorem extend_cores {O : Set (Y×X)} (op : IsOpen O) (fill : ∀ y : Y,FillsFac
     · exact old
     · obtain ⟨b,_,rfl⟩ := Finset.mem_image.mp new
       exact (ne (hs.2.1 hl na rfl)).elim
-  have inside (s : Finset (CoreName k Y)) (a y : Y) (na : (c,a)∈s) (hy : meeting K s y) : y∈(E a).zone :=
-    ((buffer a).2 (show y∈B a from addCore_fresh a ▸ hy _ na)).2
+  have inside (s : Finset (CoreName k Y)) (a y : Y) (na : (c,a)∈s) (hy : meeting K s y) : y∈(E a).zone := by
+    have hb : y∈B a := by simpa only [K,addCore_fresh] using hy (c,a) na
+    exact ((buffer a).2 hb).2
   have cone (s : Finset (CoreName k Y)) (hs : P s) (a : Y) (na : (c,a)∈s) : coneCell A.names A.core c a s := by
     obtain ⟨y,hy⟩ := hs.2.2
     have zone := inside s a y na hy
@@ -202,8 +203,14 @@ theorem extend_cores {O : Set (Y×X)} (op : IsOpen O) (fill : ∀ y : Y,FillsFac
       subst b
       rw [new s hs a nb]
       exact (E a).maps.agree s t (cone s hs a nb) kt st w
-  refine ⟨{names := L,core := K,closed := ?_,earlier := ?_,cover := ?_,
-    cells := ⟨chosen,compatible⟩,good := ?_}⟩
+  refine ⟨{
+    names := L
+    core := K
+    closed := ?_
+    earlier := ?_
+    cover := ?_
+    cells := ⟨chosen,compatible⟩
+    good := ?_}⟩
   · intro l
     by_cases eq : l.1=c
     · simpa [K,addCore,eq] using (buffer l.2).1.isClosed

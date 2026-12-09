@@ -185,8 +185,8 @@ private def readState (y : Slo) : C(Arr × Pol, Intr y) where
         ((p.2 j).comp (originalProbes «D».atlas y.1)))
       exact continuous_const.clm_comp (((continuous_apply j).comp continuous_snd).clm_comp continuous_const)))
 
-local notation "liftY" y:max => liftState («D» := «D») (f := f) (e := e) y
-local notation "readY" y:max => readState («D» := «D») (f := f) (e := e) y
+local notation:max "liftY" y:max => liftState («D» := «D») (f := f) (e := e) y
+local notation:max "readY" y:max => readState («D» := «D») (f := f) (e := e) y
 
 private theorem read_lift (y : Slo) (p : Intr y) : readY y (liftY y p)=p := by
   apply Prod.ext
@@ -228,9 +228,13 @@ def materialGoodCoordinates (y : Slo) : Sect y ≃ₜ IntGood y := by
     have restore := congrArg (fun z : Arr × Pol => z.1 i) (lift_read (e := e) (R := R) (hR := hR) («λ₀» := «λ₀») y p)
     exact (normal_column_norm (Nrm y.1) ((r p).1 i)).symm.trans ((congrArg norm restore).trans (p.property.1 i).2)
   let forget (q : IntGood y) : Intr y := (q.val.1.val,q.val.2)
-  refine {toFun := fun p => ⟨(⟨(r p).1,radius p⟩,(r p).2),?_⟩,
-    invFun := fun q => ⟨liftY y (forget q),?_⟩,
-    left_inv := ?_,right_inv := ?_,continuous_toFun := ?_,continuous_invFun := ?_}
+  refine {
+    toFun := fun p => ⟨(⟨(r p).1,radius p⟩,(r p).2),?_⟩
+    invFun := fun q => ⟨liftY y (forget q),?_⟩
+    left_inv := ?_
+    right_inv := ?_
+    continuous_toFun := ?_
+    continuous_invFun := ?_}
   · exact (liftedGood_iff (e := e) y (r p)).mp ((lift_read (e := e) («λ₀» := «λ₀») (R := R) (hR := hR) y p).symm ▸ p.property.2.2)
   · let u := forget q
     refine ⟨fun i => ⟨?_,(normal_column_norm (Nrm y.1) (u.1 i)).trans (q.val.1.property i)⟩,?_,?_⟩
@@ -252,7 +256,7 @@ def materialGoodCoordinates (y : Slo) : Sect y ≃ₜ IntGood y := by
     exact (liftY y).continuous.comp (((continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val))).prodMk
       (continuous_snd.comp continuous_subtype_val))
 
-local notation "Ecoord" y:max => materialGoodCoordinates (e := e) (R := R) (hR := hR) («λ₀» := «λ₀») y
+local notation:max "Ecoord" y:max => materialGoodCoordinates (e := e) (R := R) (hR := hR) («λ₀» := «λ₀») y
 
 /-- On the literal zero-polynomial locus both presentations use the same
 zero. No angular or polynomial evaluation has been discarded. -/
