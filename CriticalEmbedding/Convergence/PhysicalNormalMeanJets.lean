@@ -301,6 +301,27 @@ theorem placed_native_velocity_on_samples {J : ℕ} {v : Pos} {Z : Set X}
   rw [((same.fderiv (𝕜 := ℝ)).iteratedFDeriv ℝ t).eq_of_nhds]
   exact velocity.2.2 t ht z hz
 
+/-- Outside the chart's compact forcing support the placed position has
+a zero germ. A sample containing this support therefore pays its velocity
+on the whole solving domain at the same price. -/
+theorem placed_native_velocity_of_support_subset {J : ℕ} {v : Pos} {Z : Set X} {price : ℝ}
+    (P : QuarticMeanField n M) (covered : D.support ⊆ Z)
+    (germ : ∀ z ∈ D.domain, P.field ∘ (e.symm : X → M) =ᶠ[𝓝 z] D.position)
+    (native : ForcingJet J v D.domain Z (fderiv ℝ (P.field ∘ (e.symm : X → M))) price) :
+    ForcingJet J v D.domain D.domain (fderiv ℝ (P.field ∘ (e.symm : X → M))) price := by
+  refine ⟨native.smooth,native.budget.1,native.budget.2.1,?_⟩
+  intro t ht z hz
+  by_cases sampled : z ∈ Z
+  · exact native.budget.2.2 t ht z sampled
+  · have off : z ∉ D.support := fun member ↦ sampled (covered member)
+    have zero : P.field ∘ (e.symm : X → M) =ᶠ[𝓝 z] fun _ : X ↦ (0 : Y) := by
+      apply (germ z hz).trans
+      filter_upwards [D.openDomain.mem_nhds hz,D.compact.isClosed.isOpen_compl.mem_nhds off] with y hy away
+      exact D.position_zero hy away
+    rw [norm_iteratedFDeriv_fderiv,(zero.iteratedFDeriv ℝ (t+1)).eq_of_nhds,
+      iteratedFDeriv_const_of_ne (Nat.succ_ne_zero t) (0:Y),Pi.zero_apply,norm_zero,mul_zero]
+    exact native.budget.2.1
+
 /-- Keep the part of the stress covector read by the row, on the same chart
 and compact support as the original forcing. -/
 def rowPartChart : NormalMeanChart S k F e σ :=
@@ -551,11 +572,11 @@ theorem placedNormalMean_zero_off (L : Site) (V₀ : QuarticMeanField n M) (b : 
 /-- Transport dV as a covector with ambient values once. At an
 observation outside this summand's physical support, use its zero
 germ. The owner may differ for every summand and observer. -/
-theorem placedNormalMean_observed {J : ℕ} {v : Pos} (L : Site) (owner : ι)
+theorem placedNormalMean_observed_on_samples {J : ℕ} {v : Pos} {Z : Set X} (L : Site) (owner : ι)
     (D : NormalMeanChart S k L.G (L.chart owner) L.slope) (V₀ : QuarticMeanField n M)
     (hv : (v:ℝ) ≤ 1) (inWindow : (L.chart owner).symm '' D.support ⊆ L.window owner)
-    (supp : tsupport V₀.field ⊆ (L.chart owner).symm '' D.support) {p : ℝ}
-    (native : ForcingJet J v D.domain D.domain (fderiv ℝ (V₀.field ∘ ((L.chart owner).symm : X → M))) p)
+    (supp : tsupport V₀.field ⊆ (L.chart owner).symm '' D.support) (sampled : D.support ⊆ Z) {p : ℝ}
+    (native : ForcingJet J v D.domain Z (fderiv ℝ (V₀.field ∘ ((L.chart owner).symm : X → M))) p)
     (b : ι) (z : X) (hz : z ∈ L.obs b) (t : ℕ) (ht : t ≤ J) :
     (v:ℝ)^t*‖iteratedFDeriv ℝ (t+1) (V₀.field ∘ ((L.chart b).symm : X → M)) z‖ ≤
       (normalMeanChartPrice L J:ℝ)*p := by
@@ -581,7 +602,7 @@ theorem placedNormalMean_observed {J : ℕ} {v : Pos} (L : Site) (owner : ι)
     let T := L.atlas.returnedVelocityTransition L.window L.closed L.inside J
     have transition := L.atlas.integerPacketTransitionCost_spec L.window L.closed L.inside J
     have transported := native.velocity_pullback hv openO D.openDomain mem R (reg.mono Set.inter_subset_left)
-      (show MapsTo R O D.domain from fun y hy ↦ hy.2) mem.2 T (by exact_mod_cast transition.1)
+      (show MapsTo R O D.domain from fun y hy ↦ hy.2) (rx.symm ▸ sampled hx) T (by exact_mod_cast transition.1)
       (fun k hk hk' ↦ transition.2 L.center L.scale L.smallScale owner b z hz (inWindow ⟨x,hx,same⟩) k hk (by omega))
     have deriv : EqOn (fderiv ℝ (V₀.field ∘ (ob.symm : X → M)))
         (fun y ↦ (fderiv ℝ old (R y)).comp (fderiv ℝ R y)) O := by
@@ -598,6 +619,17 @@ theorem placedNormalMean_observed {J : ℕ} {v : Pos} (L : Site) (owner : ι)
   · have off : ob.symm z ∉ tsupport V₀.field := fun h ↦ hit (supp h)
     rw [placedNormalMean_zero_off L V₀ b z hz off t,norm_zero,mul_zero]
     exact mul_nonneg (normalMeanChartPrice L J).2 native.budget.2.1
+
+/-- Observe a velocity whose price was supplied on the entire owner's domain. -/
+theorem placedNormalMean_observed {J : ℕ} {v : Pos} (L : Site) (owner : ι)
+    (D : NormalMeanChart S k L.G (L.chart owner) L.slope) (V₀ : QuarticMeanField n M)
+    (hv : (v:ℝ) ≤ 1) (inWindow : (L.chart owner).symm '' D.support ⊆ L.window owner)
+    (supp : tsupport V₀.field ⊆ (L.chart owner).symm '' D.support) {p : ℝ}
+    (native : ForcingJet J v D.domain D.domain (fderiv ℝ (V₀.field ∘ ((L.chart owner).symm : X → M))) p)
+    (b : ι) (z : X) (hz : z ∈ L.obs b) (t : ℕ) (ht : t ≤ J) :
+    (v:ℝ)^t*‖iteratedFDeriv ℝ (t+1) (V₀.field ∘ ((L.chart b).symm : X → M)) z‖ ≤
+      (normalMeanChartPrice L J:ℝ)*p :=
+  placedNormalMean_observed_on_samples L owner D V₀ hv inWindow supp D.buffered native b z hz t ht
 
 end Observation
 
@@ -713,6 +745,8 @@ end Grid
 #print axioms RealizedNormalMean.placed_rowPart_native_velocity
 #print axioms RealizedNormalMean.placed_native_velocity_on_samples
 #print axioms RealizedNormalMean.placed_rowPart_native_velocity_on_samples
+#print axioms RealizedNormalMean.placed_native_velocity_of_support_subset
+#print axioms placedNormalMean_observed_on_samples
 
 end CriticalEmbedding.Convergence
 end
