@@ -1,5 +1,5 @@
 import CriticalEmbedding.Coefficients.MarkEquationGenerators
-import CriticalEmbedding.Coefficients.ResidualMarkedGerm
+import CriticalEmbedding.Coefficients.RegularProjectedIncidence
 
 /-!
 # Intrinsic tangent and equation coordinates at an original projector
