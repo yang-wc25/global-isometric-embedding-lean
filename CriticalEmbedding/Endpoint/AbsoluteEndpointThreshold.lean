@@ -538,14 +538,13 @@ open scoped NNReal
 
 /-- Choose the dimension before the manifold, metric, finite atlas and
 arbitrary sequence of later feedback orders. Both the critical readout
-and the priced native derivatives here belong to the same raw reference.
-The horizontal immersion is the geometric input to this reference stage. -/
+and the priced native derivatives here belong to the same raw reference. -/
 theorem absoluteEndpoint_reference_orders :
     ∃ n₀ : ℕ, n₀ = absoluteEndpointThreshold ∧
       ∀ (n : ℕ) (hn : n₀ ≤ n), EndpointDimensionData n ∧
       ∀ (M : Type u) [TopologicalSpace M] [T2Space M] [CompactSpace M]
         [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
-        (g : Reference.Draft.Metric n M), Reference.Draft.horizontalStart n M →
+        (g : Reference.Draft.Metric n M),
         letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
         ∃ (I : Finset M) (A : BufferedScalarAtlas I n M) (raw : M → E (criticalDim n)),
           (∀ i z, |A.cutoff i z| ≤ 1) ∧ ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ raw ∧
@@ -568,11 +567,11 @@ theorem absoluteEndpoint_reference_orders :
   intro n hn
   have dimensions := absoluteEndpointDimensionData hn
   refine ⟨dimensions,?_⟩
-  intro M _ _ _ _ _ g horiz
+  intro M _ _ _ _ _ g
   letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
   have h7 : 7 ≤ n := by have h := dimensions.source; omega
   obtain ⟨raw,smooth,closed,injective,short,cb,db,height,_⟩ :=
-    Reference.exists_strictly_short_critical_embedding_of_horizontalStart h7 g horiz
+    Reference.exists_strictly_short_critical_embedding h7 g
   obtain ⟨I,A,hA⟩ := exists_unit_bufferedScalarAtlas (n := n) (M := M)
   refine ⟨I,A,raw,hA,smooth,closed,injective,short,h7,cb,db,height,?_⟩
   intro returns K fee
@@ -583,3 +582,4 @@ theorem absoluteEndpoint_reference_orders :
 end Reference
 
 end CriticalEmbedding.Endpoint
+

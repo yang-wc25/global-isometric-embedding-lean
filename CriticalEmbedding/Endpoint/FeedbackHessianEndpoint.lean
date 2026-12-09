@@ -42,6 +42,7 @@ local notation "Debit" => CriticalEmbedding.Phase1.CovariantTwoTensorField n M
 local notation "MetricData" => Reference.Draft.Metric n M
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+set_option synthInstance.maxHeartbeats 120000
 
 /-- The same positive position table pays the first array and the
 additional Hessian derivative. No comparison between different
@@ -185,8 +186,8 @@ end Preparation
 section MixedWaveforms
 
 variable [CompactSpace M] [T2Space M]
-variable {Ord Res Ax Mode Site Reg Donor Copy Labels Harm Channel Leaves Pulses : Type*}
-  [Fintype Reg] [Fintype Donor] [Fintype Copy] [Fintype Labels] [Fintype Leaves] [Fintype Pulses]
+variable {Ord Res Ax Mode Site Reg Labels Harm Channel Leaves Pulses : Type*}
+  [Fintype Reg] [Fintype Labels] [Fintype Leaves] [Fintype Pulses]
 variable {W : X → Type*} [∀ x, NormedAddCommGroup (W x)]
   [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
 
@@ -194,7 +195,8 @@ variable {W : X → Type*} [∀ x, NormedAddCommGroup (W x)]
 order N+1. The cap is then selected after the finite ratios, but before
 the amplitude, raw graph and maps of the performed installation.
 Every reference conclusion belongs to F m at the original h₀. -/
-theorem exists_mixed_feedback_reference_source (auxiliary : MetricData)
+theorem exists_mixed_feedback_reference_source {Donor Copy : Type*} [Fintype Donor] [Fintype Copy]
+    (auxiliary : MetricData)
     (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
     (initial : ℕ → ℝ) (positive : ∀ r, 0 < initial r) (ρ : ℝ) (hρ : 0 < ρ)
     (R : V →L[ℝ] E a) (cb db : ℝ) (hcb : 0 < cb) (hdb : 0 < db)
