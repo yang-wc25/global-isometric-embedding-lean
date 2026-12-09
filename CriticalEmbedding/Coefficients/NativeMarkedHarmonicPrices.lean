@@ -156,17 +156,17 @@ theorem markedChartHarmonic_read {k : ℕ} (e : OpenPartialHomeomorph M Model)
 /-- Derivative and value prices of all four actual slots on every
 buffered chart, uniform in a compact set of rotation parameters.
 The width cutoff may depend on the later weights. The price does not. -/
-theorem elected_marked_harmonic_prices {ι : Type*} [Finite ι] (k J : ℕ)
-    (e : ι → OpenPartialHomeomorph M Model) (he : ∀ l,e l∈IsManifold.maximalAtlas IM ∞ M)
-    (Kpar : Set Raw) (hpar : IsCompact Kpar) (K U : ι → Set Model)
+theorem elected_marked_harmonic_prices {«ι» : Type*} [Finite «ι»] (k J : ℕ)
+    (e : «ι» → OpenPartialHomeomorph M Model) (he : ∀ l,e l∈IsManifold.maximalAtlas IM ∞ M)
+    (Kpar : Set Raw) (hpar : IsCompact Kpar) (K U : «ι» → Set Model)
     (compact : ∀ l, IsCompact (K l)) (opened : ∀ l, IsOpen (U l)) (seen : ∀ l, K l⊆U l)
     (chart : ∀ l,U l⊆(e l).target)
     (φ : M → ℝ) (smooth : ContMDiff IM 𝓘(ℝ,ℝ) ∞ φ) :
-    ∃ Q > (0:ℝ), ∀ w : ι → Model → Fin k → ℝ,
+    ∃ Q > (0:ℝ), ∀ w : «ι» → Model → Fin k → ℝ,
       (∀ l,ContDiffOn ℝ ∞ (w l) (U l)) → (∀ l,∀ x∈U l,∀ i,|w l x i|≤1) →
       ∃ rmax > (0:ℝ), rmax≤1 ∧ ∀ r₀ : Installation.FiniteInstallationFamily.Scale,(r₀:ℝ)≤rmax →
-      ∀ rp : ι → Installation.FiniteInstallationFamily.Scale,(∀ l,(rp l:ℝ)≤r₀) → ∀ q∈Kpar,
-      ∀ (l : ι) (V S : Set Model),IsOpen V → V⊆U l → S⊆V∩K l →
+      ∀ rp : «ι» → Installation.FiniteInstallationFamily.Scale,(∀ l,(rp l:ℝ)≤r₀) → ∀ q∈Kpar,
+      ∀ (l : «ι») (V S : Set Model),IsOpen V → V⊆U l → S⊆V∩K l →
       ∀ (Y : Type*) [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
         (p : Model → Y) (v : Fin k → Model → Y),
       (∀ x∈V,inner ℝ (p x) (p x)=1) →
@@ -175,9 +175,9 @@ theorem elected_marked_harmonic_prices {ι : Type*} [Finite ι] (k J : ℕ)
       ∀ j : Entry,JetBudget J (rp l) V S (fun x => Harm k (e l) j (q,(x,speed x))) Q ∧
         ∀ x∈S,‖Harm k (e l) j (q,(x,speed x))‖≤Q := by
   classical
-  let domains (l : ι) (_ : Entry) := markedFieldDomain (n := n) k (e l)
-  let phase (l : ι) := φ ∘ ((e l).symm : Model → M)
-  have hs (l : ι) : ContDiffOn ℝ ∞ (phase l) (U l) :=
+  let domains (l : «ι») (_ : Entry) := markedFieldDomain (n := n) k (e l)
+  let phase (l : «ι») := φ ∘ ((e l).symm : Model → M)
+  have hs (l : «ι») : ContDiffOn ℝ ∞ (phase l) (U l) :=
     ((smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas (he l))).contDiffOn).mono (chart l)
   obtain ⟨Q,hQ,pay⟩ := exists_prepaid_marked_pulse_price_bank k J Kpar K U (fun _ => feasiblePulseRange k)
     hpar compact opened seen (fun _ => feasiblePulseRange_compact k) (fun l j => Harm k (e l) j)
