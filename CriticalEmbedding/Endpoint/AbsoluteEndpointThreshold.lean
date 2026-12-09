@@ -1233,12 +1233,11 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_buffered_fiber_compon
 #print axioms CriticalEmbedding.Endpoint.absoluteEndpoint_buffered_fiber_components
 
 include requestedJ in
-/-- On the original metric, the horizontal immersion gives the exact C¹
-realization of the reserved metric. The resulting smooth approximation
+/-- The closed source supplies the horizontal immersion and the exact C¹
+realization of the reserved metric on the original prescribed manifold. The resulting smooth approximation
 supplies the material and its full-measure code region for the grouped run. -/
 theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_atlas_schedules
-    (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n)
-    (horizontal : Reference.Draft.horizontalStart n M) :
+    (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n) :
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
     let distance := fun x y : M ↦ (riemannianEDist IM x y).toReal
     ∃ (h7 : 7 ≤ n) (heightMap : M → CriticalEmbedding.E Q) (scale : ℝ), 0 < scale ∧
@@ -1257,7 +1256,7 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_atlas
   let heightMap := inclusion ∘ b₀
   have hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ heightMap :=
     inclusion.toContinuousLinearMap.contMDiff.comp smoothHeight
-  obtain ⟨lim,exactMetric,contract⟩ := Reference.exists_c1_reference_of_horizontalStart (by omega) reserved horizontal
+  obtain ⟨lim,exactMetric,contract⟩ := Reference.exists_c1_reference (by omega) reserved
   obtain ⟨P,a,_,_,smooth,imm,_,_,material⟩ := elect lim exactMetric contract
   obtain ⟨seed,weight,weak,fields,r,_,hpos,inventory,_,C,_,_,old,_,bank,_,library,w,t,_,_,atRegion⟩ := material
   have room : 0 < volume (univ : Set (Fin ((inventory.beforePulse+1)*colors n) → ℝ)) :=
@@ -1276,8 +1275,7 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_atlas
 include requestedJ in
 /-- Keep all four prices free on the elected atlas for a previously specified sampling schedule. -/
 theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_atlas_prices
-    (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n)
-    (horizontal : Reference.Draft.horizontalStart n M) :
+    (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n) :
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
     let distance := fun x y : M ↦ (riemannianEDist IM x y).toReal
     ∃ (h7 : 7 ≤ n) (heightMap : M → CriticalEmbedding.E Q) (scale : ℝ), 0 < scale ∧
@@ -1287,7 +1285,7 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_atlas
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
   obtain ⟨h7,heightMap,scale,posScale,chord,gap,bounds,hpos,inventory,late⟩ :=
     Endpoint.absoluteEndpoint_original_metric_atlas_schedules (κ:=κ) (g:=g)
-      (requestedJ:=requestedJ) dimension horizontal
+      (requestedJ:=requestedJ) dimension
   refine ⟨h7,heightMap,scale,posScale,chord,gap,bounds,hpos,inventory,?_⟩
   exact specialize_grouped_native_schedule (κ:=κ) (sampling:=sampling)
     («D»:=inventory) (h₇:=h7) (height:=heightMap) (s:=scale) bounds late
@@ -1297,8 +1295,7 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_atlas
 include requestedJ in
 /-- Specialize the tariffs of the actual grouped atlas to the supplied four-slot prices. -/
 theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_components
-    (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n)
-    (horizontal : Reference.Draft.horizontalStart n M) :
+    (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n) :
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
     let distance := fun x y : M ↦ (riemannianEDist IM x y).toReal
     ∃ (h7 : 7 ≤ n) (heightMap : M → CriticalEmbedding.E Q) (scale : ℝ), 0 < scale ∧
@@ -1308,7 +1305,7 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_compo
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
   obtain ⟨h7,heightMap,scale,posScale,chord,gap,bounds,hpos,inventory,late⟩ :=
     Endpoint.absoluteEndpoint_original_metric_atlas_prices (κ:=κ) (g:=g) (sampling:=sampling)
-      (requestedJ:=requestedJ) dimension horizontal
+      (requestedJ:=requestedJ) dimension
   refine ⟨h7,heightMap,scale,posScale,chord,gap,bounds,hpos,inventory,?_⟩
   exact specialize_grouped_native_prices (K:=K) (fee:=fee) (κ:=κ) (sampling:=sampling)
     («D»:=inventory) (h₇:=h7) (height:=heightMap) (s:=scale) bounds late

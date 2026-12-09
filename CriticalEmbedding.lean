@@ -38,7 +38,7 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_spatial_component_pri
     [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
     (j : S ≃ₗ[ℝ] SymmetricSquare X) (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
     (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n)
-    (g : Reference.Draft.Metric n M) (horizontal : Reference.Draft.horizontalStart n M)
+    (g : Reference.Draft.Metric n M)
     (sampling : (r : ℕ) → PhysicalFeedbackParameters n r) (requestedJ : ℕ) :
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
     let distance := fun x y : M ↦ (riemannianEDist IM x y).toReal
@@ -61,7 +61,7 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_spatial_component_pri
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
   obtain ⟨h7,height,scale,posScale,chord,gap,bounds,hpos,inventory,Tg,ag,cut,L,α,guard,hg,hL,hα,within,buy⟩ :=
     Endpoint.absoluteEndpoint_original_metric_atlas_prices (κ:=Key) (g:=g) (sampling:=sampling)
-      (requestedJ:=requestedJ) dimension horizontal
+      (requestedJ:=requestedJ) dimension
   refine ⟨h7,height,scale,posScale,chord,gap,bounds,Tg.ids,inferInstance,inferInstance,
     ag,cut,L,α,guard,hg,hL,hα,within,?_⟩
   intro primaryK primaryFee inverse seed book K fee
@@ -146,7 +146,7 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_spatial_grid_installa
     [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
     (j : S ≃ₗ[ℝ] SymmetricSquare X) (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
     (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n)
-    (g : Reference.Draft.Metric n M) (horizontal : Reference.Draft.horizontalStart n M)
+    (g : Reference.Draft.Metric n M)
     (requestedJ : ℕ) :
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
     let distance := fun x y : M ↦ (riemannianEDist IM x y).toReal
@@ -168,7 +168,7 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_spatial_grid_installa
   classical
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
   obtain ⟨h7,height,scale,posScale,chord,gap,bounds,hpos,inventory,Tg,ag,cut,L,α,guard,hg,hL,hα,within,buy⟩ :=
-    Endpoint.absoluteEndpoint_original_metric_atlas_schedules (κ:=Key) (g:=g) (requestedJ:=requestedJ) dimension horizontal
+    Endpoint.absoluteEndpoint_original_metric_atlas_schedules (κ:=Key) (g:=g) (requestedJ:=requestedJ) dimension
   refine ⟨h7,height,scale,posScale,chord,gap,bounds,Tg.ids,inferInstance,inferInstance,ag,cut,L,α,guard,hg,hL,hα,within,?_⟩
   intro geometry
   obtain ⟨collar⟩ := exists_materialPhaseCollar ag geometry.window geometry.closed geometry.inside
@@ -196,7 +196,7 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_spatial_material_inst
     (j : S ≃ₗ[ℝ] SymmetricSquare X) (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
     {Index Param : Type*} [Fintype Index] [NormedAddCommGroup Param] [NormedSpace ℝ Param] [FiniteDimensional ℝ Param]
     (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n)
-    (g : Reference.Draft.Metric n M) (horizontal : Reference.Draft.horizontalStart n M)
+    (g : Reference.Draft.Metric n M)
     (requestedJ : ℕ) :
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
     let distance := fun x y : M ↦ (riemannianEDist IM x y).toReal
@@ -230,7 +230,7 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_spatial_material_inst
   classical
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
   obtain ⟨h7,height,scale,posScale,chord,gap,bounds,idx,finite,decideIdx,ag,cut,L,α,guard,hg,hL,hα,within,collar,buy⟩ :=
-    Endpoint.absoluteEndpoint_spatial_grid_installation (q:=q) j dual basis dimension g horizontal requestedJ
+    Endpoint.absoluteEndpoint_spatial_grid_installation (q:=q) j dual basis dimension g requestedJ
   letI := finite
   letI := decideIdx
   refine ⟨h7,height,scale,posScale,chord,gap,bounds,idx,finite,decideIdx,ag,cut,L,α,guard,hg,hL,hα,within,?_⟩
