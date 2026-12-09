@@ -106,8 +106,6 @@ theorem cut_prefix_chart {source : State M N} {representative : State X N}
 
 set_option Elab.async false in
 set_option autoImplicit false in
-set_option trace.Elab.definition.header true in
-set_option trace.Elab.definition.value true in
 /-- The native local terminal realization agrees with the actual pulse
 step and the preceding state with its ordinary prefix. -/
 theorem prefixChartReadings_of_realization
