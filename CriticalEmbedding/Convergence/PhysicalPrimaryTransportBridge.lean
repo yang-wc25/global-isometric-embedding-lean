@@ -1235,21 +1235,13 @@ theorem nativeTaylor_material_position_jets
 
 end FrozenCarrier
 
-/-- Transfer a forward-node projection estimate to the actual frozen node
-on its source chart. One more derivative of the position difference is
-required because the metric differentiates the position. -/
-theorem primary_projection_of_position_remainder (S T : FixedGaussianSite n M)
-    (chart : T.chart = S.chart) (F : M → Y) (smoothF : ContMDiff IM IY ∞ F)
-    (σ : ℝ) (u v : X) (m : ℕ) (ell δ : Pos) (within : (δ:ℝ) ≤ ell) (Ω Z : Set X) (op : IsOpen Ω)
-    (seen : Z ⊆ Ω) (inside : Ω ⊆ S.chart.target) (A E₀ C : ℝ) :
-    let G := F ∘ (S.chart.symm : X → M)
-    ForcingJet m δ Ω Z (fderiv ℝ G) A →
-    ForcingJet (m+1) ell Ω Z (S.localReal-T.localReal) E₀ →
-    ForcingJet m δ Ω Z (T.sourceProjection F σ u v) C →
-    ForcingJet m δ Ω Z (S.sourceProjection F σ u v)
-      (C+|σ⁻¹|*((2:ℝ)^(m+1)*A*(E₀/(ell:ℝ))*‖u‖*‖v‖)) := by
-  intro G reference remainder forward
-  let Δ := S.localReal-T.localReal
+private theorem primary_position_error_inner_jet (G Δ : X → Y) (u v : X) (m : ℕ) (ell δ : Pos)
+    (within : (δ:ℝ) ≤ ell) (Ω Z : Set X) (op : IsOpen Ω) (seen : Z ⊆ Ω) (A E₀ : ℝ)
+    (reference : ForcingJet m δ Ω Z (fderiv ℝ G) A)
+    (remainder : ForcingJet (m+1) ell Ω Z Δ E₀) :
+    ForcingJet m δ Ω Z (fun x ↦ inner ℝ (fderiv ℝ G x u) (fderiv ℝ Δ x v)+
+      inner ℝ (fderiv ℝ Δ x u) (fderiv ℝ G x v))
+      ((2:ℝ)^(m+1)*A*(E₀/(ell:ℝ))*‖u‖*‖v‖) := by
   have atWidth : ForcingJet m ell Ω Z (fderiv ℝ Δ) (E₀/(ell:ℝ)) := by
     apply ForcingJet.derivative op remainder.smooth (div_nonneg remainder.budget.2.1 ell.property.le)
     intro k hk x hx
@@ -1277,11 +1269,27 @@ theorem primary_projection_of_position_remainder (S T : FixedGaussianSite n M)
     exact norm_inner_le_norm y z
   have first := ForcingJet.bilinear op seen I contract (evaluate reference u) (evaluate velocity v)
   have second := ForcingJet.bilinear op seen I contract (evaluate velocity u) (evaluate reference v)
-  have combined := ForcingJet.add op seen forward
-    (ForcingJet.scale op seen σ⁻¹ (ForcingJet.add op seen first second))
-  refine ForcingJet.congr op seen (combined.increase (le_of_eq ?_)) ?_
-  · rw [pow_succ (2:ℝ) m]
-    ring
+  apply (ForcingJet.add op seen first second).increase (le_of_eq ?_)
+  rw [pow_succ (2:ℝ) m]
+  ring
+
+/-- Transfer a forward-node projection estimate to the actual frozen node
+on its source chart. One more derivative of the position difference is
+required because the metric differentiates the position. -/
+theorem primary_projection_of_position_remainder (S T : FixedGaussianSite n M)
+    (chart : T.chart = S.chart) (F : M → Y) (smoothF : ContMDiff IM IY ∞ F)
+    (σ : ℝ) (u v : X) (m : ℕ) (ell δ : Pos) (within : (δ:ℝ) ≤ ell) (Ω Z : Set X) (op : IsOpen Ω)
+    (seen : Z ⊆ Ω) (inside : Ω ⊆ S.chart.target) (A E₀ C : ℝ) :
+    let G := F ∘ (S.chart.symm : X → M)
+    ForcingJet m δ Ω Z (fderiv ℝ G) A →
+    ForcingJet (m+1) ell Ω Z (S.localReal-T.localReal) E₀ →
+    ForcingJet m δ Ω Z (T.sourceProjection F σ u v) C →
+    ForcingJet m δ Ω Z (S.sourceProjection F σ u v)
+      (C+|σ⁻¹|*((2:ℝ)^(m+1)*A*(E₀/(ell:ℝ))*‖u‖*‖v‖)) := by
+  intro G reference remainder forward
+  let Δ := S.localReal-T.localReal
+  have error := primary_position_error_inner_jet G Δ u v m ell δ within Ω Z op seen A E₀ reference remainder
+  apply ForcingJet.congr op seen (ForcingJet.add op seen forward (ForcingJet.scale op seen σ⁻¹ error))
   · intro x hx
     have hG : DifferentiableAt ℝ G x :=
       (((smoothF.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas S.maximal)).contDiffOn x
@@ -1301,6 +1309,141 @@ theorem primary_projection_of_position_remainder (S T : FixedGaussianSite n M)
       from fderiv_sub (S.local_smooth.1.differentiable (by simp) x) (T.local_smooth.1.differentiable (by simp) x)]
     simp only [ContinuousLinearMap.sub_apply,inner_sub_left,inner_sub_right]
     ring
+
+open PrimaryGaussianTransport in
+/-- Project the actual frozen material on the source chart of its elected forward
+node. The Taylor error loses one wavelength. The annular correction is already a
+mixed variation and enters with exactly its own derivative order and price. -/
+theorem nativeTaylor_projection_of_cut_strain {ι P J S₀ : Type*} [Fintype ι] [Fintype J]
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    [NormedAddCommGroup S₀] [InnerProductSpace ℝ S₀] [FiniteDimensional ℝ S₀] {k : ℕ}
+    (menu : GrowingPrimaryMenu J P n) (site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M)
+    (i : ι) (key : P) (z : X) (d ρ : Pos)
+    (target : primaryCutoffBody (fun y ↦ menu.cutoff ((ρ:ℝ) • y)) z d ⊆ (site.chart i).target)
+    (window : (site.chart i).symm '' primaryCutoffBody (fun y ↦ menu.cutoff ((ρ:ℝ) • y)) z d ⊆ site.window i)
+    (T : FixedGaussianSite n M) (chart : T.chart = site.chart i) (F : M → Y) (sf : ContMDiff IM IY ∞ F)
+    (j : S₀ ≃ₗ[ℝ] SymmetricSquare X) (σ : ℝ) (C : X → X)
+    (frame : X → E k →L[ℝ] Y) (strength : X → E k →L[ℝ] E k)
+    (u w : X) (m : ℕ) (δ : Pos) (fast : (δ:ℝ) ≤ (d:ℝ)^2)
+    (O Z : Set X) (op : IsOpen O) (inside : Z ⊆ O) (chartIn : O ⊆ (site.chart i).target)
+    (refPrice posPrice annPrice forwardPrice : ℝ) :
+    let S := (menu.material site i key z d ρ target window).spatialSite
+    let G := F ∘ ((site.chart i).symm : X → M)
+    let θ := observationCut menu.cutoff z d ρ
+    let outer := fun y ↦ θ y • reconstructedPosition j σ G C frame strength y
+    let cutForward := reconstructedPosition j σ G (fun y ↦ θ y • C y) frame strength
+    let ell : Pos := ⟨(d:ℝ)^2,pow_pos d.property _⟩
+    EqOn T.localReal cutForward O →
+    ForcingJet m δ O Z (fderiv ℝ G) refPrice →
+    ForcingJet (m+1) ell O Z (S.localReal - outer) posPrice →
+    ForcingJet m δ O Z (fun y ↦ incrementsCoordinateMetricVariation G (fun x ↦ outer x-cutForward x) y u w) annPrice →
+    ForcingJet m δ O Z (T.sourceProjection F σ u w) forwardPrice →
+    ForcingJet m δ O Z (S.sourceProjection F σ u w)
+      (forwardPrice+|σ⁻¹|*((2:ℝ)^(m+1)*refPrice*(posPrice/(d:ℝ)^2)*‖u‖*‖w‖+annPrice)) := by
+  intro S G θ outer cutForward ell elected reference frozen annular forward
+  let Δ := S.localReal - outer
+  let corr := fun x ↦ outer x-cutForward x
+  have err := primary_position_error_inner_jet G Δ u w m ell δ fast O Z op inside refPrice posPrice reference frozen
+  apply ForcingJet.congr op inside
+    (ForcingJet.add op inside forward (ForcingJet.scale op inside σ⁻¹ (ForcingJet.add op inside err annular)))
+  intro x hx
+  have hg : DifferentiableAt ℝ G x :=
+    (((sf.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas S.maximal)).contDiffOn x (chartIn hx)).contDiffAt
+      (S.chart.open_target.mem_nhds (chartIn hx))).differentiableAt (by simp)
+  have ds := S.local_smooth.1.differentiable (by simp) x
+  have dt := T.local_smooth.1.differentiable (by simp) x
+  have dd : DifferentiableAt ℝ Δ x := (frozen.smooth.contDiffAt (op.mem_nhds hx)).differentiableAt (by simp)
+  have same : corr =ᶠ[𝓝 x] (S.localReal-T.localReal-Δ) := by
+    filter_upwards [op.mem_nhds hx] with y hy
+    change outer y-cutForward y = S.localReal y-T.localReal y-(S.localReal y-outer y)
+    rw [elected hy]
+    abel
+  have dc : DifferentiableAt ℝ corr x := ((ds.sub dt).sub dd).congr_of_eventuallyEq same
+  have dcRead : fderiv ℝ corr x = fderiv ℝ S.localReal x-fderiv ℝ T.localReal x-fderiv ℝ Δ x := by
+    rw [same.fderiv_eq,fderiv_sub (ds.sub dt) dd,fderiv_sub ds dt]
+  have variation (V : X → Y) (dv : DifferentiableAt ℝ V x) :
+      incrementsCoordinateMetricVariation G V x u w =
+        inner ℝ (fderiv ℝ G x u) (fderiv ℝ V x w) + inner ℝ (fderiv ℝ V x u) (fderiv ℝ G x w) :=
+    (increments_inducedMetric_hasDerivAt G V x u w hg dv).deriv
+  have sRead := primaryGaussianProjection_metric S F sf σ x u w (chartIn hx)
+  have tRead := primaryGaussianProjection_metric T F sf σ x u w (by simpa only [chart] using chartIn hx)
+  rw [chart] at tRead
+  change S.sourceProjection F σ u w x = T.sourceProjection F σ u w x + σ⁻¹*
+    ((inner ℝ (fderiv ℝ G x u) (fderiv ℝ Δ x w) + inner ℝ (fderiv ℝ Δ x u) (fderiv ℝ G x w)) +
+      incrementsCoordinateMetricVariation G corr x u w)
+  rw [sRead,tRead,variation S.localReal ds,variation T.localReal dt,variation corr dc,dcRead]
+  simp only [ContinuousLinearMap.sub_apply,inner_sub_left,inner_sub_right]
+  ring
+
+open PrimaryGaussianTransport SignedPencils.P04 NewBatch06 in
+/-- Purchase the cutoff contribution on the material family before selecting a
+node. At the node the original transport columns, carrier and kernel projector
+supply the annular strain in the full frozen projection estimate. -/
+theorem exists_nativeTaylor_projection_from_columns {ι P J S₀ : Type*} [Fintype ι] [Fintype J]
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    [NormedAddCommGroup S₀] [InnerProductSpace ℝ S₀] [FiniteDimensional ℝ S₀] {k : ℕ}
+    (menu : GrowingPrimaryMenu J P n) (site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M) (i : ι)
+    (j : S₀ ≃ₗ[ℝ] SymmetricSquare X) (α : ℝ) (frame : X → E k →L[ℝ] Y) (str : X → E k →L[ℝ] E k)
+    (O K : Set X) (op : IsOpen O) (ck : IsCompact K) (inside : K ⊆ O)
+    (chartIn : O ⊆ (site.chart i).target)
+    (H : P → Matrix (Fin n) (Fin n) ℂ) (regH : ∀ a l, ContinuousOn (fun p ↦ H p a l) menu.parameters)
+    (symm : ∀ p ∈ menu.parameters, (H p).transpose = H p)
+    (positive : ∀ p ∈ menu.parameters, (phaseImaginaryWeight (H p)).PosDef)
+    (plateau : ∀ y : X, ‖y‖ < 1 → menu.cutoff y = 1) (m N D : ℕ) :
+    let G := site.reference ∘ ((site.chart i).symm : X → M)
+    PhysicalShapeRowSource site.σ α G frame str O →
+    (∀ x ∈ O, Injective (fderiv ℝ G x)) → ContDiffOn ℝ ∞ frame O → ContDiffOn ℝ ∞ str O →
+    (∀ x ∈ O, ∀ v : E k, frame x (str x v) ∈ (LinearMap.range (fderiv ℝ G x).toLinearMap)ᗮ) →
+    ∃ c > (0:ℝ), ∃ B > (0:ℝ), ∃ cut ≥ (0:ℝ), ∃ projector ≥ (0:ℝ),
+    ∀ p (hp : p ∈ menu.parameters) (z x : X), x ∈ K → ∀ (δ d b ρ : Pos),
+      (d:ℝ) ≤ 1 → (d:ℝ) ≤ b → (δ:ℝ) ≤ (d:ℝ)^2 → (ρ:ℝ) ≤ 1 →
+      ∀ target : primaryCutoffBody (fun y ↦ menu.cutoff ((ρ:ℝ) • y)) z d ⊆ (site.chart i).target,
+      ∀ window : (site.chart i).symm '' primaryCutoffBody (fun y ↦ menu.cutoff ((ρ:ℝ) • y)) z d ⊆ site.window i,
+      ∀ (T : FixedGaussianSite n M), T.chart = site.chart i →
+      ∀ (vs : List (Fin n → MvPolynomial (Fin n) ℂ)) (amp : ℝ), 0 ≤ amp →
+      let W := physicalCoframe (H p) (symm p hp) (positive p hp)
+      let Y₀ := primaryNormalized 1 (W z) d (W x)
+      (∀ f ∈ normalizeHistory ((b:ℝ):ℂ) vs, ∀ a, SpatialObserverJet m Y₀
+        (fun y ↦ MvPolynomial.eval (fun i ↦ (y i:ℂ)) (f a)) (amp*(1+‖Y₀‖)^D)) →
+      let ξ := (menu.mark p).frequency
+      let C := covectorChannel false (pulledPrimary (H p) (symm p hp) (positive p hp) ξ z d vs)
+      let S := (menu.material site i p z d ρ target window).spatialSite
+      let θ := observationCut menu.cutoff z d ρ
+      let ell : Pos := ⟨(d:ℝ)^2,pow_pos d.property _⟩
+      EqOn T.localReal (reconstructedPosition j site.σ G (fun y ↦ θ y • C y) frame str) O →
+      ∀ (A E₀ P₀ : ℝ) (u w : X),
+        ForcingJet m δ O {x} (fderiv ℝ G) A →
+        ForcingJet (m+1) ell O {x} (S.localReal - fun y ↦ θ y • reconstructedPosition j site.σ G C frame str y) E₀ →
+        (∃ U : Set X, IsOpen U ∧ x ∈ U ∧ U ⊆ T.chart.target ∧
+          ForcingJet m δ U {x} (T.sourceProjection site.reference site.σ u w) P₀) →
+        let t := j.symm (symmetricSquareProduct X u w)
+        let tail := whitenedCutStressPrice j W m N D vs.length false d ρ B c amp cut (primaryOffset z d x)
+        ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ U ⊆ S.chart.target ∧
+          ForcingJet m δ U {x} (S.sourceProjection site.reference site.σ u w)
+            (P₀+|site.σ⁻¹|*((2:ℝ)^(m+1)*A*(E₀/(d:ℝ)^2)*‖u‖*‖w‖+
+              |2*site.σ|*(‖t‖*tail + (2:ℝ)^m*tail*(‖t‖*projector)))) := by
+  intro G phys imm hf hs normal
+  have nz : site.σ ≠ 0 := mul_ne_zero site.scale.property.ne' site.slope_ne
+  obtain ⟨c,hc,B,hB,cut,hcut,projector,hproj,ann⟩ := reconstructed_cutoff_outer_strain_jet j site.σ α nz G
+    frame str O K op ck inside phys imm hf hs normal menu.parameters menu.compactParameters H
+    (fun p ↦ (menu.mark p).frequency) regH menu.smoothMark.frequency.continuous.continuousOn symm positive
+    menu.cutoff menu.compactCutoff menu.smoothCutoff plateau m N D
+  refine ⟨c,hc,B,hB,cut,hcut,projector,hproj,?_⟩
+  intro p hp z x hx δ d b ρ d1 db fast small target window T chart vs amp nn W Y₀ columns
+    ξ C S θ ell elected A E₀ P₀ u w reference frozen forward t tail
+  have stress := ann p hp z x hx δ d b d1 db fast ρ ⟨ρ.property.le,small⟩ vs amp nn columns false u w
+  obtain ⟨U,ou,xu,_,forward⟩ := forward
+  have hit : x ∈ O ∩ U := ⟨inside hx,xu⟩
+  have inChart : O ∩ U ⊆ (site.chart i).target := inter_subset_left.trans chartIn
+  have restrict {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+      {r : ℕ} {w : Pos} {D₁ D₂ : Set X} {f : X → V} {price : ℝ}
+      (sub : D₁ ⊆ D₂) (jet : ForcingJet r w D₂ {x} f price) : ForcingJet r w D₁ {x} f price :=
+    ⟨jet.smooth.mono sub,jet.budget.1.mono sub,jet.budget.2⟩
+  refine ⟨O ∩ U,op.inter ou,hit,inChart,?_⟩
+  exact nativeTaylor_projection_of_cut_strain menu site i p z d ρ target window T chart site.reference site.smooth
+    j site.σ C frame str u w m δ fast (O ∩ U) {x} (op.inter ou) (singleton_subset_iff.mpr hit) inChart
+    A E₀ _ P₀ (elected.mono inter_subset_left) (restrict inter_subset_left reference)
+    (restrict inter_subset_left frozen) (restrict inter_subset_left stress) (restrict inter_subset_right forward)
 
 private theorem primary_undo_rotation (θ a b p q g h : ℝ)
     (frame : Complex.exp (-((θ:ℝ):ℂ)*Complex.I)*((a:ℂ)+Complex.I*(b:ℂ)) =
