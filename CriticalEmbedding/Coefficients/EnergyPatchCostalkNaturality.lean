@@ -69,7 +69,7 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 
 local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
-local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
+local notation "yAt" => (fun (v : Ang) => ((extChartAt I₀ x x,v,s.val) : Host))
 local notation "Row" => frameOptionalRow D raw z sf ds b x
 local notation "Read" => originalNominatedRead D raw z sf ds x s b
 local notation "Offset" => originalNominatedOffset x s c b
