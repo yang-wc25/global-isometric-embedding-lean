@@ -110,13 +110,13 @@ variable (hf : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i))
 def physicalHeldBasis (α : Ang) (ind : LinearIndependent ℝ (fun i => fr i (host₀ α)))
     (sp : Submodule.span ℝ (range fun i => fr i (host₀ α))=(Hchart (host₀ α)).ker) :
     Basis (Fin (2*n-1)) ℝ (K (ω₀ α)) :=
-  materialBasis _ _ ephys.toLinearEquiv (physical_held_iff x D raw z m ρ θ d ds b lo hi ε δ C code pulse hf hs α)
+  materialBasis _ _ (ephys).toLinearEquiv (physical_held_iff x D raw z m ρ θ d ds b lo hi ε δ C code pulse hf hs α)
     (fun i => fr i (host₀ α)) ind sp
 
 theorem physicalHeldBasis_apply (α : Ang) (ind : LinearIndependent ℝ (fun i => fr i (host₀ α)))
     (sp : Submodule.span ℝ (range fun i => fr i (host₀ α))=(Hchart (host₀ α)).ker) (j : Fin (2*n-1)) :
     (physicalHeldBasis x D raw z m ρ θ d ds b lo hi ε δ C code pulse hf hs fr α ind sp j : Old x)=ephys (fr j (host₀ α)) :=
-  materialBasis_apply _ _ ephys.toLinearEquiv _ _ _ _ j
+  materialBasis_apply _ _ (ephys).toLinearEquiv _ _ _ _ j
 
 theorem original_marked_section_coordinates (bN : Basis (Fin (n-1)) ℝ (Nrm x)) (pivot : Fin (n-1))
     (v : Equatorial.ProjectorModel n (n-1))
