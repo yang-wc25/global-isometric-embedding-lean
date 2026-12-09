@@ -40,7 +40,9 @@ private theorem gridGram_zero_slots {A B : QuarticWeight n M} {pa : WeightCarrie
   classical
   intro x y
   have eq := physicalGramCoefficients_mean ka kb e z u v
-  simpa only [formalTrigMean,Fintype.sum_sum_type,jointVelocityLabels,jointLeftVelocity,jointRightVelocity,x,y] using eq
+  simpa only [formalTrigMean,Fintype.sum_sum_type,jointVelocityLabels,jointLeftVelocity,jointRightVelocity,
+    Sum.elim_inl,Sum.elim_inr,Prod.fst_zero,Prod.snd_zero,inner_zero_left,inner_zero_right,
+    add_zero,zero_add,sub_zero,zero_div,ite_self,Finset.sum_const_zero,x,y] using eq
 
 theorem physicalGram_zero_transpose {A B : QuarticWeight n M} {pa : WeightCarrierTable A} {pb : WeightCarrierTable B}
     (ka : LiftedWeightCarriers pa Row) (kb : LiftedWeightCarriers pb Row) (e : OpenPartialHomeomorph M X)
@@ -155,6 +157,12 @@ theorem mixed_fourth_zero_chart_transition (site : Site) (phase : κ → M → �
 
 section FourthMeanJets
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+@[reducible] private local instance pmfrDualXNorm : NormedAddCommGroup (X →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+@[reducible] private local instance pmfrBilinXNorm : NormedAddCommGroup (X →L[ℝ] X →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+@[reducible] private local instance pmfrBilinDualNorm : NormedAddCommGroup ((X →L[ℝ] X →L[ℝ] ℝ) →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
 
 /-- A paid jet of the normalized fourth source controls the actual selected
 mean at the same normalization and observation width. The two tangent
@@ -362,7 +370,9 @@ theorem mixedChartLift_oscillatory (L : Site) (U V Z : Weight) (i : Fin 3) (b : 
   let gram := fun (A B : Weight) ↦ physicalGramCoefficients (A.carriers (L.phase b) (L.wavelength b))
     (B.carriers (L.phase b) (L.wavelength b)) (L.chart b) z u v
   let pair := fun (A B : Weight) ↦ weightFourierPairing (tab A) (tab B) (L.chart b) z u v
-  have reads (A B : Weight) : trigRealize θ (gram A B) = pair A B := physicalGramCoefficients_realize _ _ _ _ _ _ rfl
+  have reads (A B : Weight) : trigRealize θ (gram A B) = pair A B :=
+    physicalGramCoefficients_realize (A.carriers (L.phase b) (L.wavelength b))
+      (B.carriers (L.phase b) (L.wavelength b)) (L.chart b) z u v rfl
   fin_cases i
   · change _-(_-formalTrigMean (gram U U)) = trigRealize θ (-(gram U U))-(-(gram U U)).1 0
     change (quarticPacketComponent (L.chart b) u v L.demand.val z-selfFourierGram (tab U) (L.chart b) z u v)-_ = _
