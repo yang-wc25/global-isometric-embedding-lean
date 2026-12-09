@@ -126,13 +126,17 @@ theorem uniform_homogeneous_sublevel_from_angular_readings
       have he : Q.comp χ.symm.toLinearEquiv.toLinearMap = q := by ext w; simp [Q]
       change ‖quadraticCoefficientFunctional (Q.comp χ.symm.toLinearEquiv.toLinearMap)‖ = 1
       rw [he]
-      simpa using hℓ
+      have hnorm : ‖quadraticCoefficientLinearMap m q‖ = 1 := by simpa using hℓ
+      rw [show quadraticCoefficientLinearMap m q = quadraticCoefficientFunctional q from rfl] at hnorm
+      exact hnorm
     obtain ⟨a,ha,e,hv⟩ := read p hp Q hQ x hx
     exact ⟨a,ha,e,by simpa only [hval] using hv⟩)
   refine ⟨D,ε,A,hD,hε,hA,?_⟩
   intro p hp Q hQ t ht hsmall
   let q := Q.comp χ.symm.toLinearEquiv.toLinearMap
-  have hmem : (quadraticCoefficientFunctional q,p) ∈ G := ⟨⟨by simpa using hQ,⟨q,rfl⟩⟩,hp⟩
+  have hqnorm : ‖quadraticCoefficientFunctional q‖ = 1 := by
+    simpa only [q,χ,m,homogeneousCoefficientNorm] using hQ
+  have hmem : (quadraticCoefficientFunctional q,p) ∈ G := ⟨⟨by simpa using hqnorm,⟨q,rfl⟩⟩,hp⟩
   have he (w : Z) : f ((quadraticCoefficientFunctional q,p),w) = Q (1,ψ (p,w)) := by
     rw [hval]
     exact congrArg Q (χ.symm_apply_apply _)
