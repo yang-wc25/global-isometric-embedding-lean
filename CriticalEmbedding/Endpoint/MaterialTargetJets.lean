@@ -4861,5 +4861,160 @@ theorem SpatialGaussianFamily.mother_centerIntegral_eq_native_physicalAmplitude
   apply G.mother_centerIntegral_eq_native_physicalAmplitude_of_ae_nonneg pol a t d
   exact ae_of_all ν fun x ↦ ae_of_all (L.siteLaw x) (nonneg x)
 
+section MovingCutHermitian
+
+open GaussianPrimary
+
+variable {n k : ℕ} {ι M I P : Type*} {S : Type} [Fintype ι] [Fintype I]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
+  [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P] [MeasurableSpace P] [BorelSpace P]
+local notation "X" => E n
+variable {Kθ : Set P} {site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M} {i : ι}
+  {F : M → E (criticalDim n)} {σ : ℝ} {D : NormalMeanChart S k F (site.chart i) σ}
+  {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ}
+  {G : SpatialGaussianFamily A I}
+  (pol : ∀ a, GaussianSourcePlan.EnergyAgreement (G.plan a) (G.measureData a))
+  {a : I} {t : MeanIntensityField A}
+
+private theorem cutSlot_zero_off {J : Type*} [Fintype J] (m : PolynomialMark J n (criticalDim n))
+    (χ : X → ℝ) (coord : Fin n → X →L[ℝ] ℝ) (grade : J → ℕ) (multi : J → Fin n → ℕ)
+    (ρ : ℝ) (y u v : X) (off : ρ • y ∉ tsupport χ) :
+    m.cutSlot χ coord grade multi ρ y u v = 0 := by
+  let amp := m.chartAmplitude χ coord grade multi true
+  have outside : ∀ᶠ w in 𝓝 y, ρ • w ∉ tsupport χ :=
+    (continuous_const.smul continuous_id).continuousAt.preimage_mem_nhds
+      ((isClosed_tsupport χ).isOpen_compl.mem_nhds off)
+  have vanish (im : Bool) : amp im ρ =ᶠ[𝓝 y] fun _ ↦ 0 := by
+    filter_upwards [outside] with w hw
+    simp [amp,PolynomialMark.chartAmplitude,image_eq_zero_of_notMem_tsupport hw]
+  change m.weight * kernel m.frequency (amp false ρ) (amp true ρ) m.width y u v = 0
+  simp [kernel,realRow,imagRow,envelopeRow,(vanish false).fderiv_eq (𝕜 := ℝ),
+    (vanish true).fderiv_eq (𝕜 := ℝ),(vanish false).eq_of_nhds,(vanish true).eq_of_nhds]
+
+/-- The positive-width mother, evaluated at its shifted physical center, reads the
+two original Hermitian slots against the fixed angle law. Only offsets on the support
+of the actual growing cutoff need to lie in the coefficient buffer. -/
+theorem SpatialGaussianFamily.Coefficients.physicalAmplitude_cutSlot
+    (E₁ : G.Coefficients a t) {d : ℝ} (hd : d ∈ Ioc 0 (G.plan a).cap)
+    (z y u v : X) (hz : z ∈ (site.chart i).target)
+    (covered : (G.radius a d) • y ∈ tsupport (G.menu a).cutoff → (d,z-d • y) ∈ E₁.buffer) :
+    let L := G.mother pol a
+    let g := G.menu a
+    L.transport ((L.atNativeCenter z).physicalAmplitude t y d) (D.stress.symm (symmetricSquareProduct X u v)) =
+      ∫ θ : ↥Kθ, (weightedGaussianMark (E₁.density (θ.val,(d,z-d • y))) (E₁.raw (θ.val,(d,z-d • y)))).cutSlot
+        g.cutoff g.coordinate g.grade g.multi (G.radius a d) y u v ∂G.law₀ := by
+  classical
+  intro L g
+  letI := G.law₀_finite
+  letI : CompactSpace ↥Kθ := isCompact_iff_compactSpace.mp G.compactAngle
+  let x := z-d • y
+  let ρ := G.radius a d
+  let q := D.stress.symm (symmetricSquareProduct X u v)
+  let W := fun θ : ↥Kθ ↦ L.transport (L.physicalKernel x y θ d)
+  let τ := L.siteIntensity t x * L.centerJacobian x
+  have observe : x+d • y ∈ (site.chart i).target := by simpa only [x,sub_add_cancel] using hz
+  have moved : (L.atNativeCenter z).shiftedCenter y d = x := by
+    change z+d • (-y) = z-d • y
+    rw [smul_neg,sub_eq_add_neg]
+  have source : L.transport ((L.atNativeCenter z).physicalAmplitude t y d) =
+      τ • ∫ θ, W θ ∂L.siteLaw x := by
+    unfold MaterialPrimarySource.physicalAmplitude
+    rw [moved]
+    change L.transport (τ • ∫ θ, L.physicalKernel x y θ d ∂L.siteLaw x) = _
+    rw [map_smul,← L.transport.integral_comp_comm]
+  have physical (active : x ∈ (G.plan a).tube.centerWindow) (θ : ↥Kθ) (u' v' : X) :
+      W θ (D.stress.symm (symmetricSquareProduct X u' v')) =
+        (g.mark θ (d,x)).cutSlot g.cutoff g.coordinate g.grade g.multi ρ y u' v' := by
+    dsimp only [W,MaterialPrimarySource.physicalKernel]
+    rw [L.transport.apply_symm_apply]
+    change (if x ∈ (G.plan a).tube.centerWindow then _ else (0:ℝ)) * _ = _
+    rw [if_pos active]
+    exact (G.plan a).actual_slot (D := D) hd active y u' v' θ observe
+  rw [source]
+  by_cases onBody : ρ • y ∈ tsupport g.cutoff
+  · have hbuf : (d,x) ∈ E₁.buffer := covered onBody
+    let z₀ : D.domain := ⟨x,E₁.inside _ hbuf⟩
+    let slot := fun (p : P) (u' v' : X) ↦ (E₁.raw (p,(d,x))).cutSlot
+      g.cutoff g.coordinate g.grade g.multi ρ y u' v'
+    have smooth (u' v' : X) : ContDiff ℝ ∞ (fun p ↦ slot p u' v') :=
+      (PolynomialMark.cutSlot_joint E₁.raw E₁.smooth g.cutoff g.regularCutoff g.coordinate g.grade
+        g.multi (fun _ ↦ ρ) contDiff_const u' v').comp
+          ((contDiff_id.prodMk contDiff_const).prodMk contDiff_const)
+    have read (θ : ↥Kθ) (u' v' : X) : W θ (D.stress.symm (symmetricSquareProduct X u' v')) =
+        slot θ.val u' v' := by
+      dsimp only [slot]
+      rw [E₁.marks _ hbuf θ]
+      exact physical (E₁.placed _ hbuf) θ u' v'
+    have recon (θ : ↥Kθ) : W θ = D.ofNativeSlots (fun j : Fin n × Fin n ↦
+        slot θ.val (nativeSlotBasis n j.1) (nativeSlotBasis n j.2)) := by
+      have slots : D.nativeSlotMap (W θ) = fun j : Fin n × Fin n ↦
+          slot θ.val (nativeSlotBasis n j.1) (nativeSlotBasis n j.2) :=
+        funext fun j ↦ read θ _ _
+      rw [← slots,D.ofNativeSlots_read]
+    have reg : Continuous W := by
+      have eq := funext recon
+      rw [eq]
+      apply D.ofNativeSlots.continuous.comp
+      exact continuous_pi fun j ↦ ((smooth _ _).continuous.comp continuous_subtype_val)
+    let law := L.siteLaw x
+    have law_eq : law = G.law₀.withDensity (fun θ ↦ (G.weights a x θ : ℝ≥0∞)) := G.mother_law pol a z₀
+    letI : IsFiniteMeasure law := by
+      rw [law_eq]
+      exact compactMaterialHaar_weight_finite G.law₀ _ (G.weightsContinuous a x)
+    have int : Integrable W law := reg.integrable_of_hasCompactSupport (isClosed_tsupport _).isCompact
+    change τ * (∫ θ, W θ ∂law) q = _
+    rw [ContinuousLinearMap.integral_apply int q,law_eq,
+      integral_withDensity_eq_integral_smul₀ (G.weightsContinuous a x).aemeasurable,← integral_const_mul]
+    apply integral_congr_ae
+    filter_upwards with θ
+    change τ * ((G.weights a x θ : ℝ) * W θ q) = _
+    rw [weightedGaussianMark_slot,E₁.certified (d,x) hbuf θ]
+    have val : τ = t z₀ (G.labels z₀ a).1 (G.labels z₀ a).2 * G.jacobian a x :=
+      congrArg (fun b : ℝ ↦ b * G.jacobian a x) (G.mother_intensity pol a z₀ t)
+    change τ * ((G.weights a x θ : ℝ) * W θ q) =
+      ((t z₀ (G.labels z₀ a).1 (G.labels z₀ a).2 * G.jacobian a x) * (G.weights a x θ : ℝ)) * slot θ.val u v
+    rw [← val,← read θ u v,mul_assoc]
+  · have zero (θ : ↥Kθ) : W θ = 0 := by
+      by_cases active : x ∈ (G.plan a).tube.centerWindow
+      · apply D.nativeSlotMap_injective
+        funext j
+        change W θ (D.stress.symm (symmetricSquareProduct X (nativeSlotBasis n j.1) (nativeSlotBasis n j.2))) = 0
+        rw [physical active]
+        exact cutSlot_zero_off _ _ _ _ _ _ _ _ _ onBody
+      · dsimp only [W,MaterialPrimarySource.physicalKernel]
+        rw [L.transport.apply_symm_apply]
+        change (if x ∈ (G.plan a).tube.centerWindow then _ else (0:ℝ)) • _ = _
+        rw [if_neg active,zero_smul]
+    rw [show W = fun _ ↦ 0 from funext zero,integral_zero,smul_zero]
+    symm
+    change (∫ θ : ↥Kθ, (weightedGaussianMark _ _).cutSlot _ _ _ _ _ _ _ _ ∂G.law₀) = 0
+    exact integral_eq_zero_of_ae (ae_of_all _ fun θ ↦ cutSlot_zero_off _ _ _ _ _ _ _ _ _ onBody)
+
+/-- Uniform placement of the same positive-width reading on a compact set of observing
+centers. The flight uses the ratio of the actual width to its actual cutoff scale. -/
+theorem SpatialGaussianFamily.Coefficients.exists_physicalAmplitude_cutSlot
+    (E₁ : G.Coefficients a t) (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ D.domain) :
+    ∃ r > 0, r ≤ (G.plan a).cap ∧ ∃ b > 0, ∀ d ∈ Ioc (0:ℝ) r,
+      G.radius a d ≠ 0 → |d / G.radius a d| ≤ b → ∀ z ∈ centers, ∀ y u v : X,
+      let L := G.mother pol a
+      let g := G.menu a
+      L.transport ((L.atNativeCenter z).physicalAmplitude t y d) (D.stress.symm (symmetricSquareProduct X u v)) =
+        ∫ θ : ↥Kθ, (weightedGaussianMark (E₁.density (θ.val,(d,z-d • y))) (E₁.raw (θ.val,(d,z-d • y)))).cutSlot
+          g.cutoff g.coordinate g.grade g.multi (G.radius a d) y u v ∂G.law₀ := by
+  obtain ⟨r,hr,cap,K,_,cover,buffer,_⟩ := E₁.exists_buffered_angular_menu centers compact inside
+  obtain ⟨tube⟩ := exists_gaussianSourceTube centers (tsupport (G.menu a).cutoff) (interior K)
+    compact (G.menu a).compactCutoff isOpen_interior cover
+  refine ⟨r,hr,cap,tube.cap,tube.positive,?_⟩
+  intro d hd radius flight z hz y u v
+  apply E₁.physicalAmplitude_cutSlot pol ⟨hd.1,hd.2.trans cap⟩ z y u v (D.inside (inside hz))
+  intro support
+  have moved := tube.flight (-(d / G.radius a d)) (by simpa only [abs_neg] using flight)
+    z (tube.centers hz) ((G.radius a d) • y) support
+  rw [smul_smul,neg_mul,div_mul_cancel₀ _ radius,neg_smul,← sub_eq_add_neg] at moved
+  exact buffer ⟨⟨by linarith [hd.1,hr],hd.2⟩,interior_subset moved⟩
+
+end MovingCutHermitian
+
 end CriticalEmbedding.Endpoint
 
