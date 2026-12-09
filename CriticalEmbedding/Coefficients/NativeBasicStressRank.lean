@@ -191,7 +191,11 @@ theorem nativeBasicRankAt_of_solve (seedRaw : D.Inputs → M → ℝ)
         _ = _ := congrFun (FundedInertia.restored_ordinary pos axis z m name ρ θ seedRaw i) x
     let α (l : Fin n) := intrinsicScalarFirst (I := I) (seedRaw (ordinaryInput D i)) x (β l)
     let sc : ℂ := pulseDiagonal (Fin.last D.beforePulse) y.2.2.val j
-    have hsc : sc ≠ 0 := by exact_mod_cast (pulseDiagonal_pos (Fin.last D.beforePulse) (hlo.trans_le y.2.2.property.1) j).ne'
+    have hsc : sc ≠ 0 := by
+      change (↑(pulseDiagonal (Fin.last D.beforePulse) y.2.2.val j) : ℂ) ≠ 0
+      intro hzero
+      exact (pulseDiagonal_pos (Fin.last D.beforePulse) (hlo.trans_le y.2.2.property.1) j).ne'
+        (congrArg Complex.re hzero)
     have hz := siteAmplitude_eq_zero_off_targets upperSiteLabel d x j hkeep
     have he : complexHeldCoordinates β (nativeCoupledGammaRows D seedRaw z m ρ θ d ds δ C code ε y) j =
         sc • ordinaryRow (realCoefficientSlice n α) := by
@@ -254,8 +258,19 @@ theorem NativeDirectionalHeldWindow.withBasicRanks {Nmin : Fin 2 → ℕ}
     (seed : NativeBasicSeed D raw b) (active : ∀ x, (activeSiteNames d x).card ≤ siteColorBound (oldDegree n))
     (paid : NativeDirectionalHeldWindow D raw z m ρ sf θ d ds b metric lo hi δ C code) :
     NativeBasicRankWindow D raw z m ρ sf θ d ds b metric lo hi δ C code := by
+  letI : CompactSpace Real.Angle := by
+    letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+    change CompactSpace (AddCircle (2*Real.pi))
+    infer_instance
+  let foot : PaidMark n M lo hi → M := Prod.fst
+  letI : RiemannianBundle (NativeStress.core (I := I) b foot continuous_fst).Fiber :=
+    ⟨(NativeStress.continuousMetric metric b foot continuous_fst).toRiemannianMetric⟩
+  unfold NativeDirectionalHeldWindow at paid
   unfold NativeBasicRankWindow
-  apply PaidPhysicalWindow.add_of_solve _ _ _ _ _ _ _ _ paid
+  refine PaidPhysicalWindow.add_of_solve (I := I) (V := (NativeStress.core (I := I) b foot continuous_fst).Fiber)
+    _ (fun ε => ∀ mark : PaidMark n M lo hi,
+      NativeBasicRankAt D raw b mark.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark))
+    _ ds _ _ _ _ paid ?_
   intro ε _ solve mark
   exact nativeBasicRankAt_of_solve D raw hr b seed z m ρ θ d ds active δ ε C code hlo mark solve
 
@@ -303,11 +318,11 @@ theorem NativeDirectionalHeldFiber.withBasicRanks (Nmin : Fin 2 → ℕ) (f₀ :
     simpa only [Fintype.card_fin] using colored_site_tsupport_card_le K d upperSiteColor sites.separate
       (fun j => (sites.layout.donor_incidence j).mpr) x
   intro δ hδ J hJ hbase
-  obtain ⟨z,m,hm,cand,paid,initial,prefix⟩ := choose δ hδ J hJ hbase
+  obtain ⟨z,m,hm,cand,paid,initial,hprefix⟩ := choose δ hδ J hJ hbase
   have hrows := NativeDirectionalHeldWindow.withBasicRanks D raw
     (fun i => (hf i).add (finiteJetField_contMDiff D.atlas (D.jetCoordinates t) i))
     z m ρ sf θ d ds b g lo hi δ hlo C code seed hsite paid
-  exact ⟨z,m,hm,cand,hrows,initial,prefix⟩
+  exact ⟨z,m,hm,cand,hrows,initial,hprefix⟩
 
 /-- The absolute threshold combines the already elected material,
 inertia, and named register fees before choosing the manifold or metric. -/
