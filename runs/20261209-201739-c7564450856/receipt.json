@@ -1,0 +1,66 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-v5e-1-1796847459232",
+  "timestamp_utc": "2026-12-09T20:17:56Z",
+  "commit_sha": "22a4c4e3a34cfa42e602ccfa101f91d17f34734a",
+  "worker_session": "lean-v5e-1",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=24 ram=47Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 1,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.InstalledPhaseBudgets"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.carrierPhase_smooth",
+    "CriticalEmbedding.Coefficients.FlagStarRows.installed_carrier_jet_budget",
+    "CriticalEmbedding.Coefficients.FlagStarRows.fitted_master_jet_budget"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/InstalledPhaseBudgets.lean": {
+      "bytes": 13974,
+      "git_blob_sha": "55cb063cbdc5c7a5696b6cd1269348f99191b7d5"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.InstalledPhaseBudgets",
+      "exit_code": 0,
+      "duration_sec": 6.67,
+      "output_bytes": 748396
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 3.29,
+      "output_bytes": 7878
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 24.54
+}
