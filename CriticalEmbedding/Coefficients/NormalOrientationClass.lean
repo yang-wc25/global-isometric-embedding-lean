@@ -62,7 +62,13 @@ theorem reading_transition (a b : Frame E n) (x : (integral (n+1)).obj (normalPa
   have hy : H.map (normalLinear A) y=H.map (normalLinear (coordinates b)) x :=
     congrArg (fun g : H.obj (normalPair E) ⟶ H.obj (normalPair (Vec n)) => g x) coords
   change (coordinateGenerator n).hom (H.map (normalLinear (coordinates b)) x)=basisSign a b*(coordinateGenerator n).hom y
-  have hs : sign (b.toMatrix a).det=basisSign b a := by rw [basisSign,Basis.det_apply]
+  have hs : sign (b.toMatrix a).det = basisSign b a := by
+    let matrixSign (dec : DecidableEq (Fin (n+1))) : ℤ := by
+      letI : DecidableEq (Fin (n+1)) := dec
+      exact sign (b.toMatrix a).det
+    exact congrArg matrixSign (Subsingleton.elim
+      (inferInstance : DecidableEq (Fin (n+1)))
+      (fun i j => Classical.propDecidable (i = j)))
   calc
     _=(coordinateGenerator n).hom (H.map (normalLinear A) y) := congrArg (coordinateGenerator n).hom hy.symm
     _=sign (b.toMatrix a).det*(coordinateGenerator n).hom y := matrix_action_sign _ (change_det a b) y

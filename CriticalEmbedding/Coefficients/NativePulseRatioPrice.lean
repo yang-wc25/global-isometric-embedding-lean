@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeTransportedTranspose
+import CriticalEmbedding.Coefficients.NativeIncomingPulseSpeed
 
 /-! A uniform first-derivative price for the actual incoming pulse.
 Both pulse and terminal radii are free after the material weights,
@@ -16,7 +16,19 @@ private def waveformSpeed {k : ℕ} (z : (Fin k → ℝ)×ℝ) : ℝ :=
 
 private theorem speed_smooth_at {k : ℕ} (w : Fin k → ℝ) (hw : ∀ i,|w i|≤1) (t : ℝ) :
     ContDiffAt ℝ ∞ waveformSpeed (w,t) := by
-  have pos := (materialPulseInterval k).1.trans (weight_speed_between w hw t).1
+  have pos : 0 < Real.sqrt (pulseWeightSquare (w,t)) := by
+    let b := EuclideanSpace.basisFun (Fin 2) ℝ
+    let p := b 0
+    let v (_ : Fin k) := b 1
+    have gram := orthonormal_iff_ite.mp b.orthonormal
+    have hp : inner ℝ p p = 1 := by simpa [p] using gram (0 : Fin 2) 0
+    have hv (i : Fin k) (_ : w i ≠ 0) :
+        inner ℝ p (v i) = 0 ∧ inner ℝ (v i) (v i) = 1 := by
+      exact ⟨by simpa [p,v] using gram (0 : Fin 2) 1,
+        by simpa [v] using gram (1 : Fin 2) 1⟩
+    have price := (exists_waveform_prices k).choose_spec.2.2.2 2 p w v hp hw hv t
+    rw [← square_for_profile p w v t hp hv, Real.sqrt_sq (norm_nonneg _)]
+    exact (materialPulseInterval k).1.trans price.1
   have nz : pulseWeightSquare (w,t)≠0 := by
     intro hz
     rw [hz,Real.sqrt_zero] at pos
@@ -30,7 +42,8 @@ private theorem speed_derivative_periodic {k : ℕ} (w : Fin k → ℝ) :
     funext z
     rcases z with ⟨v,t⟩
     change Real.sqrt (pulseWeightSquare (v+0,t+2*Real.pi))=Real.sqrt (pulseWeightSquare (v,t))
-    rw [add_zero,pulseWeightSquare_periodic v t]
+    rw [add_zero]
+    exact congrArg Real.sqrt (pulseWeightSquare_periodic v t)
   intro t
   have move := fderiv_comp_add_right (𝕜 := ℝ) (f := waveformSpeed (k := k)) (x := (w,t)) shift
   rw [same] at move
@@ -58,11 +71,14 @@ theorem waveformSpeed_uniform_derivative (k : ℕ) :
   have repr : t=a+(j:ℝ)*(2*Real.pi) := by rw [mul_comm (j:ℝ) (2*Real.pi)]; linarith only [hj]
   have equal := (speed_derivative_periodic w).int_mul j a
   have bounded : (w,a)∈box := by
-    refine ⟨?_,(Real.Angle.neg_pi_lt_toReal _).le,Real.Angle.toReal_le_pi _⟩
+    refine ⟨?_,(Real.Angle.neg_pi_lt_toReal (t : Real.Angle)).le,
+      Real.Angle.toReal_le_pi (t : Real.Angle)⟩
     rw [Metric.mem_closedBall,dist_zero_right]
     exact (pi_norm_le_iff_of_nonneg zero_le_one).mpr hw
   change ‖fderiv ℝ waveformSpeed (w,t)‖≤_
-  rw [repr,equal]
+  have shifted : fderiv ℝ waveformSpeed (w,t) = fderiv ℝ waveformSpeed (w,a) :=
+    (congrArg (fun q : ℝ => fderiv ℝ waveformSpeed (w,q)) repr).trans equal
+  rw [shifted]
   exact (hL ⟨(w,a),bounded,rfl⟩).trans (le_max_right _ _)
 
 section Material
@@ -112,8 +128,11 @@ theorem incomingPulseMark_ratio_price (data : Recipe M m k)
   let z (y : Model) := (W y,d*ψ y)
   have dpulse : p=waveformSpeed ∘ z := by
     funext y
-    have eq := congrFun (incomingPulseMark_eq_weights data cols F st valid carry rp valid.weight_abs) (chart.symm y)
-    exact congrArg Subtype.val eq
+    let x := chart.symm y
+    let angle := (rp : ℝ)⁻¹ * data.pulsePhase x
+    change ‖pulseK data cols st (x,angle)‖ =
+      Real.sqrt (pulseWeightSquare (fun i => data.weight i x,angle))
+    rw [← incomingPulse_square data cols F st valid carry x angle, Real.sqrt_sq (norm_nonneg _)]
   have feasible (i : Fin k) : |W u i|≤1 := valid.weight_abs i _
   have hu : u∈chart.target := chart.map_source (hc hx)
   have wd := ((wsm.contDiffAt (openC.mem_nhds hu)).differentiableAt (by simp)).hasFDerivAt
@@ -132,9 +151,13 @@ theorem incomingPulseMark_ratio_price (data : Recipe M m k)
     rw [Prod.norm_def,max_le_iff]
     have base : 0≤J*‖v‖ := mul_nonneg jpos.le (norm_nonneg v)
     exact ⟨wv.trans (le_add_of_nonneg_right (mul_nonneg dpos base)),pvd.trans (le_add_of_nonneg_left base)⟩
-  rw [dpulse,chain]
   let reader := fderiv ℝ waveformSpeed (W u,t)
-  change s * ‖reader (fderiv ℝ W u v,d • fderiv ℝ ψ u v)‖≤_
+  have applied : fderiv ℝ (waveformSpeed ∘ z) u v =
+      reader (fderiv ℝ W u v,d • fderiv ℝ ψ u v) :=
+    congrArg (fun A : Model →L[ℝ] ℝ => A v) chain
+  rw [dpulse]
+  change s * ‖fderiv ℝ (waveformSpeed ∘ z) u v‖ ≤ _
+  rw [applied]
   calc
     _ ≤ s*(L*(J*‖v‖+d*(J*‖v‖))) := by
       apply mul_le_mul_of_nonneg_left _ spos

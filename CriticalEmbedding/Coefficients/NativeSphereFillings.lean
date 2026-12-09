@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeColorSection
 import Mathlib.Analysis.Convex.GaugeRescale
+import Mathlib.Topology.Homotopy.Equiv
 
 /-! # Filling barycentric faces from nullhomotopies of ordinary spheres
 
@@ -113,19 +114,25 @@ variable (s : Finset ι) (a : ι) (ha : a∈s)
 
 local notation "J" => ↥(s.erase a)
 
-def omit (w : face s) (j : J) := weight w.val j.val
+def «omit» (w : face s) (j : J) := weight w.val j.val
 
-theorem omit_sum (w : face s) : (∑ j : J,omit s a w j)+weight w.val a=1 := by
+theorem omit_sum (w : face s) : (∑ j : J,«omit» s a w j)+weight w.val a=1 := by
   have sub : ∑ i∈s,weight w.val i=1 := by
     calc
       _ = ∑ i,weight w.val i := Finset.sum_subset (Finset.subset_univ s) (fun i _ hi => w.property i hi)
       _ = 1 := w.val.property
   change (∑ j : J,weight w.val j.val)+weight w.val a=1
-  rw [Finset.sum_coe_sort,Finset.sum_erase_add _ _ ha]
-  exact sub
+  rw [Finset.sum_coe_sort]
+  by_cases h : a ∈ s
+  · rw [Finset.sum_erase_add _ _ h]
+    exact sub
+  · rw [Finset.erase_eq_of_notMem h,w.property a h,add_zero]
+    exact sub
 
-theorem omit_mem (w : face s) : omit s a w∈simplexBody J :=
-  ⟨fun j => (w.val.val j.val).property.1,by linarith [omit_sum s a ha w,(w.val.val a).property.1]⟩
+theorem omit_mem (w : face s) : «omit» s a w∈simplexBody J :=
+  ⟨fun j => (w.val.val j.val).property.1,by
+    have h : 0 ≤ weight w.val a := (w.val.val a).property.1
+    linarith [omit_sum s a w]⟩
 
 def restore (v : J → ℝ) (i : ι) : ℝ :=
   if i=a then 1-∑ j,v j else if h : i∈s.erase a then v ⟨i,h⟩ else 0
@@ -135,14 +142,20 @@ theorem restore_at (v : J → ℝ) : restore s a v a=1-∑ j,v j := if_pos rfl
 theorem restore_kept (v : J → ℝ) (j : J) : restore s a v j.val=v j := by
   simp [restore,(Finset.mem_erase.mp j.property).1,j.property]
 
+include ha in
 theorem restore_outside (v : J → ℝ) (i : ι) (h : i∉s) : restore s a v i=0 := by
   have ne : i≠a := fun eq => h (eq.symm ▸ ha)
   have miss : i∉s.erase a := fun hi => h (Finset.mem_of_mem_erase hi)
   simp [restore,ne,miss]
 
 theorem restore_sum (v : J → ℝ) : ∑ i,restore s a v i=1 := by
-  rw [← Finset.sum_subset (Finset.subset_univ s) (fun i _ hi => restore_outside s a ha v i hi),
-    ← Finset.sum_erase_add _ _ ha,restore_at]
+  have outside (i : ι) (hi : i ∉ insert a (s.erase a)) : restore s a v i = 0 := by
+    have ne : i ≠ a := fun eq => hi (Finset.mem_insert.mpr (Or.inl eq))
+    have miss : i ∉ s.erase a := fun h => hi (Finset.mem_insert_of_mem h)
+    simp [restore,ne,miss]
+  have erased : a ∉ s.erase a := fun h => (Finset.mem_erase.mp h).1 rfl
+  rw [← Finset.sum_subset (Finset.subset_univ (insert a (s.erase a)))
+    (fun i _ hi => outside i hi),Finset.sum_insert erased,restore_at]
   have kept : ∑ i∈s.erase a,restore s a v i=∑ j : J,v j := by
     rw [← Finset.sum_coe_sort]
     exact Finset.sum_congr rfl (fun j _ => restore_kept s a v j)
@@ -162,7 +175,7 @@ theorem restore_nonnegative (v : simplexBody J) (i : ι) : 0≤restore s a v.val
 def restoreFace (v : simplexBody J) : face s := by
   let u (i : ι) := restore s a v.val i
   have pos (i : ι) : 0≤u i := restore_nonnegative s a v i
-  have sum : ∑ i,u i=1 := restore_sum s a ha v.val
+  have sum : ∑ i,u i=1 := restore_sum s a v.val
   have le (i : ι) : u i≤1 := (Finset.single_le_sum (fun j _ => pos j) (Finset.mem_univ i)).trans_eq sum
   exact ⟨⟨fun i => ⟨u i,pos i,le i⟩,sum⟩,fun i hi => restore_outside s a ha v.val i hi⟩
 
@@ -179,18 +192,18 @@ theorem restore_continuous (i : ι) : Continuous (fun v : simplexBody J => resto
 /-- Omit the named vertex and recover it by the sum equation; all other
 inactive coordinates remain identically zero. -/
 def face_body_equiv : face s ≃ₜ simplexBody J where
-  toFun w := ⟨omit s a w,omit_mem s a ha w⟩
+  toFun w := ⟨«omit» s a w,omit_mem s a w⟩
   invFun := restoreFace s a ha
   left_inv w := by
     apply Subtype.ext
     apply Subtype.ext
     funext i
     apply Subtype.ext
-    change restore s a (omit s a w) i=weight w.val i
+    change restore s a («omit» s a w) i=weight w.val i
     by_cases eq : i=a
     · subst i
       rw [restore_at]
-      linarith [omit_sum s a ha w]
+      linarith [omit_sum s a w]
     · by_cases mem : i∈s
       · exact restore_kept s a _ ⟨i,Finset.mem_erase.mpr ⟨eq,mem⟩⟩
       · rw [restore_outside s a ha _ i mem,w.property i mem]
@@ -201,19 +214,20 @@ def face_body_equiv : face s ≃ₜ simplexBody J where
   continuous_toFun := (continuous_pi fun j => (weight_continuous j.val).comp continuous_subtype_val).subtype_mk _
   continuous_invFun := ((continuous_pi fun i => (restore_continuous s a i).subtype_mk _).subtype_mk _).subtype_mk _
 
+include ha in
 theorem boundary_iff_frontier (w : face s) :
-    w∈boundary s ↔ omit s a w∈frontier (simplexBody J) := by
-  rw [simplexBody_frontier _ (omit_mem s a ha w)]
+    w∈boundary s ↔ «omit» s a w∈frontier (simplexBody J) := by
+  rw [simplexBody_frontier _ (omit_mem s a w)]
   constructor
   · rintro ⟨i,hi,hzero⟩
     by_cases eq : i=a
     · subst i
       right
-      linarith [omit_sum s a ha w]
+      linarith [omit_sum s a w]
     · exact Or.inl ⟨⟨i,Finset.mem_erase.mpr ⟨eq,hi⟩⟩,hzero⟩
   · rintro (⟨i,hi⟩|eq)
     · exact ⟨i.val,Finset.mem_of_mem_erase i.property,hi⟩
-    · exact ⟨a,ha,by linarith [omit_sum s a ha w]⟩
+    · exact ⟨a,ha,by linarith [omit_sum s a w]⟩
 
 end Coordinates
 
@@ -225,7 +239,7 @@ theorem body_disk_coordinates (κ : Type*) [Fintype κ] :
   let V := CriticalEmbedding.E (Fintype.card κ)
   let T : (κ → ℝ) ≃L[ℝ] V := ContinuousLinearEquiv.ofFinrankEq (by simp [V,CriticalEmbedding.E,Module.finrank_pi])
   let h := T.toHomeomorph
-  let D := h '' simplexBody κ
+  let D : Set V := h '' simplexBody κ
   have compact : IsCompact D := simplexBody_compact.image h.continuous
   have conv : Convex ℝ D := simplexBody_convex.linear_image T.toLinearMap
   have ne : (interior D).Nonempty := by
@@ -235,9 +249,10 @@ theorem body_disk_coordinates (κ : Type*) [Fintype κ] :
   rw [compact.isClosed.closure_eq] at disk
   refine ⟨h.trans g,?_,?_⟩
   · change (g ∘ h) '' simplexBody κ=_
-    rwa [Set.image_comp]
+    exact (Set.image_comp g h _).trans disk
   · change (g ∘ h) '' frontier (simplexBody κ)=_
-    rwa [Set.image_comp,h.image_frontier]
+    rw [Set.image_comp,h.image_frontier]
+    exact sphere
 
 abbrev Disk (m : ℕ) := ↥(Metric.closedBall (0 : CriticalEmbedding.E m) 1)
 abbrev Sphere (m : ℕ) := ↥(Metric.sphere (0 : CriticalEmbedding.E m) 1)
@@ -265,7 +280,7 @@ theorem fillsFaces_of_diskExtensions {k : ℕ} (hk : 0<k) (fill : DiskExtensions
       simp only [Fintype.card_fin] at max
       omega
     obtain ⟨e,hd,hb⟩ := body_disk_coordinates J
-    let b := face_body_equiv s a ha
+    let b : face s ≃ₜ simplexBody J := face_body_equiv s a ha
     have ed (v : J → ℝ) : e v∈Metric.closedBall 0 1 ↔ v∈simplexBody J := by
       rw [← hd,e.injective.mem_set_image]
     have eb (v : J → ℝ) : e v∈Metric.sphere 0 1 ↔ v∈frontier (simplexBody J) := by
@@ -339,14 +354,18 @@ theorem diskExtensions_of_nullhomotopies {d : ℕ} (null : SphereNullhomotopies 
     cases i
     · exact isClosed_le cr continuous_const
     · exact isClosed_le continuous_const cr
-  let radius (u : U true) : unitInterval := ⟨2*(1-r u.val),by constructor <;> linarith [u.property,le u.val]⟩
+  have half_le (u : U true) : (1 : ℝ) / 2 ≤ r u.val := u.property
+  have outer_pos (u : U true) : 0 < r u.val :=
+    lt_of_lt_of_le (by norm_num : (0 : ℝ) < 1/2) (half_le u)
+  have outer_cont : Continuous (fun u : U true => r u.val) :=
+    cr.comp continuous_subtype_val
+  let radius (u : U true) : unitInterval :=
+    ⟨2*(1-r u.val),by constructor <;> linarith [half_le u,le u.val]⟩
   let direction (u : U true) : Sphere m := ⟨(r u.val)⁻¹ • u.val.val,by
-    have pr : 0<r u.val := lt_of_lt_of_le (by norm_num : (0:ℝ)<1/2) u.property
-    rw [Metric.mem_sphere,dist_zero_right,norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr pr)]
-    exact inv_mul_cancel₀ pr.ne'⟩
-  have ct : Continuous radius := (continuous_const.mul (continuous_const.sub (cr.comp continuous_subtype_val))).subtype_mk _
-  have cd : Continuous direction := (((cr.comp continuous_subtype_val).inv₀ (fun u =>
-    (lt_of_lt_of_le (by norm_num : (0:ℝ)<1/2) u.property).ne')).smul
+    rw [Metric.mem_sphere,dist_zero_right,norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr (outer_pos u))]
+    exact inv_mul_cancel₀ (outer_pos u).ne'⟩
+  have ct : Continuous radius := (continuous_const.mul (continuous_const.sub outer_cont)).subtype_mk _
+  have cd : Continuous direction := ((outer_cont.inv₀ (fun u => (outer_pos u).ne')).smul
       (continuous_subtype_val.comp continuous_subtype_val)).subtype_mk _
   let piece : ∀ i : Bool,C(U i,X) := fun i => match i with
     | false => ContinuousMap.const _ x
@@ -384,9 +403,10 @@ each original fiber. There is no extra cover, triangulation, or simplex datum. -
 theorem material_section_of_sphere_nullhomotopies (ord : lo≤hi) (O : Set (Slab×X)) (op : IsOpen O)
     (null : ∀ y : Slab,SphereNullhomotopies (n+1) {x : X // (y,x)∈O}) :
     ∃ F : C(Slab,X),∀ y,(y,F y)∈O := by
-  apply material_section_of_face_fillings ord O op
+  apply material_section_of_face_fillings (n := n) ord O op
   intro y
-  exact fillsFaces_of_diskExtensions (by omega) (by simpa only [Nat.add_sub_cancel] using diskExtensions_of_nullhomotopies (null y))
+  exact fillsFaces_of_diskExtensions (k := n + 2) (by omega)
+    (diskExtensions_of_nullhomotopies (null y))
 
 end Material
 

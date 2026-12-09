@@ -67,8 +67,7 @@ theorem normal_column_norm (N : Submodule ℝ V) (a : EnergyColumnSpace N) :
     rw [PiLp.norm_sq_eq_of_L2,PiLp.norm_sq_eq_of_L2]
     apply Finset.sum_congr rfl
     intro i _
-    rw [changeColumns_entry]
-    rfl
+    exact congrArg (fun v : V => ‖v‖^2) (changeColumns_entry N.subtypeL a i)
   nlinarith [norm_nonneg (changeColumns N.subtypeL a),norm_nonneg a]
 
 theorem normal_column_rank (N : Submodule ℝ V) (a : EnergyColumnSpace N) :
@@ -89,8 +88,7 @@ theorem ambient_columns_read_back (N : Submodule ℝ V) (a : EnergyColumnSpace V
   change _ = changeColumns N.starProjection a
   apply PiLp.ext
   intro i
-  rw [changeColumns_entry,changeColumns_entry,changeColumns_entry]
-  rfl
+  simp only [changeColumns_entry] <;> rfl
 end NormalColumns
 
 /-- Transport relative fillings along explicit inverse continuous coordinate
@@ -217,8 +215,7 @@ private theorem liftedGood_iff (y : Slo) (p : Intr y) :
       (code := code) «D» raw z sf ds m ρ θ d δ C ε e.fourier y.1 y.2
       (fun i => ((Nrm y.1).orthogonalProjectionOnto.comp (energyColumnOperator ((liftY y p).1 i))).toLinearMap)
       (fun j => compressPoly «D» y.1 ((liftY y p).2 j)) k)) ↔ _
-  simp_rw [normal_column_rank,B,U]
-  rfl
+  simp_rw [normal_column_rank,B,U] <;> rfl
 
 /-- The two actual good spaces in the same slow fiber are homeomorphic.
 The first coordinates preserve the Hilbert norms of all four-column arrays. -/
@@ -250,7 +247,8 @@ def materialGoodCoordinates (y : Slo) : Sect y ≃ₜ IntGood y := by
     have inv := read_lift (e := e) y (forget q)
     exact Subtype.ext (Prod.ext (Subtype.ext (congrArg Prod.fst inv)) (congrArg Prod.snd inv))
   · apply Continuous.subtype_mk
-    have cr := (readY y).continuous.comp continuous_subtype_val
+    have cr : Continuous (fun p : Sect y => readY y p.val) :=
+      (readY y).continuous.comp continuous_subtype_val
     exact (cr.fst.subtype_mk _).prodMk cr.snd
   · apply Continuous.subtype_mk
     exact (liftY y).continuous.comp (((continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val))).prodMk

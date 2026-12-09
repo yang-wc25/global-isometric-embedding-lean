@@ -106,8 +106,9 @@ theorem material_section_of_genuine_paths (ord : lo≤hi) (rc : ∀ i,Continuous
     (m := m) (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C)
     (code := code) (seed := seed) (g := g) (e := e) («λ₀» := «λ₀») (R := R) (hR := hR)
     rc href imm hf hflag hsite hinner hs paid
-  exact ColorCarrier.material_section_of_sphere_nullhomotopies ord O openO
-    (fun y => ColorCarrier.sphereNullhomotopies_of_equiv (Endpoint.fiberEquiv (Ept y) (Good y)) (spheres y))
+  have fibers (y : Slo) : ColorCarrier.SphereNullhomotopies (n+1) {h : Vary // (y,h)∈O} :=
+    ColorCarrier.sphereNullhomotopies_of_equiv (Endpoint.fiberEquiv (Ept y) (Good y)) (spheres y)
+  exact ColorCarrier.material_section_of_sphere_nullhomotopies (n := n) ord O openO fibers
 
 include g in
 /-- The time-zero small matrices live in the given normal bundle, have the
