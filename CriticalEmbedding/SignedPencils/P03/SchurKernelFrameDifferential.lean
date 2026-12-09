@@ -244,10 +244,11 @@ theorem continuedSchurFrameReading_contDiffAt_pivot {Z : Type*} [NormedAddCommGr
   let left := (bilinearKernelOperator.toLinearMap.comp E.symm.toLinearMap).toContinuousLinearMap
   let right := ((bilinearKernelOperator (A := B) (B := A)).toLinearMap.comp
     (LinearMap.lflip.toLinearMap.comp E.symm.toLinearMap)).toContinuousLinearMap
-  let tests := (LinearMap.toContinuousLinearMap :
-      (HC (A →ₗ[ℝ] B →ₗ[ℝ] ℝ) →ₗ[ℝ] (HC A →L[ℝ] HC B →L[ℝ] ℝ)) ≃ₗ[ℝ]
-      (HC (A →ₗ[ℝ] B →ₗ[ℝ] ℝ) →L[ℝ] (HC A →L[ℝ] HC B →L[ℝ] ℝ)))
-    ((scalarBilinearOperator (A := A) (B := B)).toLinearMap.comp E.symm.toLinearMap)
+  let testsLinear : HC (A →ₗ[ℝ] B →ₗ[ℝ] ℝ) →ₗ[ℝ] (HC A →L[ℝ] HC B →L[ℝ] ℝ) :=
+    (scalarBilinearOperator (A := A) (B := B)).toLinearMap.comp E.symm.toLinearMap
+  let tests : HC (A →ₗ[ℝ] B →ₗ[ℝ] ℝ) →L[ℝ] (HC A →L[ℝ] HC B →L[ℝ] ℝ) :=
+    ⟨testsLinear, LinearMap.continuous_of_finiteDimensional
+      (E := HC (A →ₗ[ℝ] B →ₗ[ℝ] ℝ)) (F' := HC A →L[ℝ] HC B →L[ℝ] ℝ) testsLinear⟩
   have hl : ContDiffAt ℝ ∞ (fun s => bilinearKernelOperator (F s)) z := by
     have he : (fun s => bilinearKernelOperator (F s)) = left ∘ (fun s => E (F s)) := by
       funext s

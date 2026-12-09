@@ -64,12 +64,13 @@ theorem normalize_actual_material_bad_tuple
   have he (i) : originalRightFrameDirections piv z i = w i := by
     change (piv i).chart ((realRowCoordinates _).symm (realRowCoordinates _ (t i))) = _
     rw [LinearEquiv.symm_apply_apply,ht]
+  have hdirs : originalRightFrameDirections piv z = w := funext he
   refine ⟨z,⟨hM,hG,?_,?_⟩,⟨?_,P,v,hv,hl,?_,hgen,hbudget,herase,?_⟩,?_⟩
-  · simp only [Prod.snd,Prod.fst,he]
+  · rw [hdirs]
     exact ⟨B,fun _ _ => rfl⟩
   · simp only [Prod.snd,Prod.fst,he]
     exact hB
-  · simp only [Prod.snd,Prod.fst,he]
+  · rw [hdirs]
     exact ⟨L,hL⟩
   · intro i
     change Function.Surjective (intrinsicTerminalSchur W P C (originalRightFrameDirections piv z i))

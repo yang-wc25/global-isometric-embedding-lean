@@ -39,9 +39,10 @@ local notation "C₀" => measuredHeldResidual b B (R.domRestrict B.ker)
 
 /-- The same enclosed pair in the Riesz kernel of the full shape. -/
 def installedOpeningRight : Fin 2 → (mixedStressRieszPencil j C (f.mark g).u).ker :=
-  fun ν => ⟨reframe (f.mark g).rightPair (f.frame g) ν, by
-    rw [mixedStressRieszPencil_ker]
-    exact f.right_mem g ν⟩
+  let u := (f.mark g).u
+  let e : rightAt W₀ C₀ u ≃ₗ[ℝ] (mixedStressRieszPencil j C u).ker :=
+    LinearEquiv.ofEq _ _ ((a.groupRight u).symm.trans (mixedStressRieszPencil_ker j C u).symm)
+  fun ν => e (reframe (f.mark g).rightPair (f.frame g) ν)
 
 /-- The original elected stress coordinates on the actual physical left
 space, with no second choice of basis. -/
@@ -61,6 +62,7 @@ theorem installedOpeningRight_independent : LinearIndependent ℝ (installedOpen
 variable {D : Submodule ℝ Cov} {l : StrongDual ℝ Cov} {ξ : Cov}
     (P : InstalledGroupChart j C τ s D l ξ) (hsheet : sheet ⊆ P.carrier)
 
+include P hsheet in
 /-- The elected group opens to an ordinary signed corank-two pencil. On
 its central line the two right columns are exactly the physical Riesz
 vectors selected by the finite group election. -/
@@ -72,7 +74,7 @@ theorem installedGroup_signed_opening_frames (hn : fixedDimensionThreshold ≤ n
     let row := fun z : Fin 96 → ℝ => (L.dualBasis.equivFun.symm z).toContinuousLinearMap.comp red
     ∃ ψ : ℝ × ℝ → materialChartTangent D l, ∃ r : ℝ × ℝ → Fin 2 → Cov,
       ∃ left : ℝ × ℝ → Fin 2 → StrongDual ℝ C.ker,
-        let θ := fun z => u + (ψ z : Cov)
+        let θ := fun z => u + (materialChartTangent D l).subtypeL (ψ z)
         (∀ t, θ (0,t) = u ∧ r (0,t) = fun ν => (installedOpeningRight f g ν : Cov)) ∧
         (∀ t, left (0,t) = ![row a₀,row (c₀+t • c₁)]) ∧
         ∀ᶠ z in 𝓝 ((0,0):ℝ × ℝ), ContDiffAt ℝ ∞ θ z ∧
@@ -86,6 +88,7 @@ theorem installedGroup_signed_opening_frames (hn : fixedDimensionThreshold ≤ n
     (materialChartTangent D l).subtypeL τ s pt.sign pt.normal (installedOpeningRight f g)
     (installedOpeningRight_independent f g) (installedOpeningLeft f g) a₀ c₀ c₁ hrows
 
+include P hsheet in
 /-- Use spectral readings on this group's own two physical columns. The
 ordinary phase, irrational and finite correction then belong to the very
 same elected group and shape derivative. -/
