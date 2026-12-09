@@ -31,6 +31,11 @@ variable {V S N P K A M ι κ : Type*}
 local notation "Shape" => S →L[ℝ] N
 local notation "Jet" => V →L[ℝ] S →L[ℝ] N
 
+private abbrev nativeRawPseudoMetric : PseudoMetricSpace (A × (Shape × Jet)) :=
+  @Prod.pseudoMetricSpaceMax A (Shape × Jet) inferInstance
+    (@Prod.pseudoMetricSpaceMax Shape Jet ContinuousLinearMap.toPseudoMetricSpace
+      ContinuousLinearMap.toPseudoMetricSpace)
+
 /-- Data read at the actual elected high point. The target row covectors
 are the coordinates on its physical left kernel. -/
 structure NativeCubicCenter (r : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
@@ -205,6 +210,7 @@ theorem NativeMarkedCell.exists_uniform_mixedStressRangeSection_bound_on_tube {r
     have guard : MapsTo tube D c.guard := by
       rintro ⟨v,a,t⟩ ⟨hv,ha,ht⟩
       change (v,c.sectionPoint v + a • t) ∈ c.guard
+      change a ∈ Icc (0 : ℝ) ρ at ha
       rcases eq_or_lt_of_le ha.1 with hzero | hpos
       · subst a
         simpa only [zero_smul, add_zero] using (works v hv).1
@@ -231,6 +237,21 @@ private theorem nonneg_smul_opNorm_le {D G : Type*} [NormedAddCommGroup D] [Norm
   rw [norm_smul, Real.norm_of_nonneg ha]
   exact mul_le_mul_of_nonneg_left bound ha
 
+private theorem mixedStressRangeSection_radial_opNorm_le
+    (j : S ≃ₗ[ℝ] SymmetricSquare W) (C : Shape) (ξ : StrongDual ℝ W) {a price : ℝ}
+    (ha : 1 ≤ a)
+    (bound : ContinuousLinearMap.opNorm (E := StrongDual ℝ C.ker) (F := StrongDual ℝ W)
+      (σ₁₂ := RingHom.id ℝ) (mixedStressRangeSection j C ξ) ≤ price) :
+    ContinuousLinearMap.opNorm (E := StrongDual ℝ C.ker) (F := StrongDual ℝ W)
+      (σ₁₂ := RingHom.id ℝ) (mixedStressRangeSection j C (a • ξ)) ≤ a⁻¹ * price := by
+  have pos : 0 < a := zero_lt_one.trans_le ha
+  let op := fun T : StrongDual ℝ C.ker →L[ℝ] StrongDual ℝ W =>
+    ContinuousLinearMap.opNorm (E := StrongDual ℝ C.ker) (F := StrongDual ℝ W)
+      (σ₁₂ := RingHom.id ℝ) T
+  exact (congrArg op (mixedStressRangeSection_smul j C ξ pos.ne')).le.trans
+    (nonneg_smul_opNorm_le (D := StrongDual ℝ C.ker) (G := StrongDual ℝ W)
+      (mixedStressRangeSection j C ξ) (inv_nonneg.mpr pos.le) bound)
+
 /-- On the same closed tube, multiplying the physical frequency by a radial factor
 of at least one divides the bound for its fixed section by that factor. -/
 theorem NativeMarkedCell.exists_uniform_radial_mixedStressRangeSection_bound_on_tube {r : ℕ}
@@ -251,11 +272,8 @@ theorem NativeMarkedCell.exists_uniform_radial_mixedStressRangeSection_bound_on_
     j metric e s hH hL works smooth onto hρ
   refine ⟨price, hp, ?_⟩
   intro v hv scale hscale t ht a ha
-  let ξ := s.chart (1,c.angle (v,c.sectionPoint v + scale • t))
-  have hpos : 0 < a := zero_lt_one.trans_le ha
-  rw [mixedStressRangeSection_smul j v.2.1 ξ hpos.ne']
-  exact nonneg_smul_opNorm_le (D := StrongDual ℝ (v.2.1).ker) (G := StrongDual ℝ W)
-    (mixedStressRangeSection j v.2.1 ξ) (inv_nonneg.mpr hpos.le) (bound v hv scale hscale t ht)
+  exact mixedStressRangeSection_radial_opNorm_le j v.2.1
+    (s.chart (1,c.angle (v,c.sectionPoint v + scale • t))) ha (bound v hv scale hscale t ht)
 
 /-- Shrink the material ball of the given cell around its surjective center. A single
 price then controls its fixed sections at every original scale and radial frequency. -/
@@ -274,12 +292,16 @@ theorem NativeMarkedCell.exists_closedBall_radial_mixedStressRangeSection_bound 
             (σ₁₂ := RingHom.id ℝ)
             (mixedStressRangeSection j v.2.1 (a • s.chart (1,c.angle (v,c.sectionPoint v + scale • t)))) ≤
               a⁻¹ * price := by
+  letI : PseudoMetricSpace CellRaw := nativeRawPseudoMetric (A := A) (V := W) (S := S) (N := N)
   let o : CellRaw := (x,(C₀,D₀))
   have row : Continuous (fun v : CellRaw => v.2.1) := continuous_fst.comp continuous_snd
   have near : {v : CellRaw | Function.Surjective v.2.1} ∈ 𝓝 o :=
     (row.continuousAt (x := o)).eventually
       (CriticalEmbedding.Stress.isOpen_surjective_finite_target.mem_nhds s.onto)
-  obtain ⟨ε, hε, rows⟩ := Metric.mem_nhds_iff.mp near
+  have ball : ∃ ε > 0, Metric.ball o ε ⊆ {v : CellRaw | Function.Surjective v.2.1} := by
+    apply (Metric.mem_nhds_iff (x := o) (s := {v : CellRaw | Function.Surjective v.2.1})).mp
+    with_unfolding_all exact near
+  obtain ⟨ε, hε, rows⟩ := ball
   let δ' := min δ ε / 2
   have pos : 0 < δ' := half_pos (lt_min hδ hε)
   have small : δ' < min δ ε := half_lt_self (lt_min hδ hε)
@@ -368,6 +390,7 @@ theorem exists_smooth_native_marked_cell {r : ℕ} (hr : 4 ≤ r)
     (L : ∀ d, Set (NativeMarkSource r d)) (hL : ∀ d, IsCompact (L d)) :
     ∃ c : NativeMarkedCell r A P V S N ι, 0 < c.scale ∧ 0 < c.constant ∧ IsOpen c.guard ∧ c.smoothOnGuard ∧
       ∃ δ : ℝ, 0 < δ ∧ ∀ v ∈ Metric.ball (x,(C₀,D₀)) δ, c.works j metric e s (μ c.d) (L c.d) v := by
+  letI : PseudoMetricSpace Raw := nativeRawPseudoMetric (A := A) (V := V) (S := S) (N := N)
   obtain ⟨d,Φ,Ψ,z₀,U,W,E,ψ,q,_,_,hU,_,hW,_,_,_,_,hψ,_,hpts,h⟩ :=
     exists_smooth_native_full_jet_gaussian_sampling hr j metric hm e C₀ D₀ s.onto hdim s.chart s.slice s.stress s.sign
       s.positive s.corank s.normal (s.right 0) (s.right 1) s.target s.readings g x base hbase
@@ -393,7 +416,11 @@ theorem exists_smooth_native_marked_cell {r : ℕ} (hr : 4 ≤ r)
     filter_upwards [Metric.ball_mem_nhds o hρ, ho.mem_nhds hp,
       hreg.continuousAt.eventually (hw.mem_nhds center)] with v hv hop hzv
     exact ⟨hv,hop,hzv⟩
-  obtain ⟨δ,hδ,hball⟩ := Metric.mem_nhds_iff.mp hnb
+  let good : Set Raw := {v | v ∈ Metric.ball o ρ ∧ v ∈ Op ∧ z v ∈ Wb}
+  have ball : ∃ δ > 0, Metric.ball o δ ⊆ good := by
+    apply (Metric.mem_nhds_iff (x := o) (s := good)).mp
+    with_unfolding_all exact hnb
+  obtain ⟨δ,hδ,hball⟩ := ball
   have hsmooth : c.smoothOnGuard := ⟨hbSmooth,hQSmooth,hHSmooth,hψ.mono hsub⟩
   refine ⟨c,ha,hC,hG,hsmooth,δ,hδ,?_⟩
   intro v hv
@@ -452,6 +479,7 @@ theorem compact_smooth_native_full_jet_gaussian_sampling {r : ℕ} (hr : 4 ≤ r
       (c i).smoothOnGuard ∧ ∀ z ∈ U i, ∀ p : A, dist p (z:A) ≤ ρ → ∀ C : Shape, ‖C-C₀ z‖ ≤ ρ → ∀ D : Jet, ‖D-D₀ z‖ ≤ ρ →
         (c i).works j metric e (s i.val) (μ i.val (c i).d) (L i.val (c i).d) (p,(C,D)) := by
   classical
+  letI : PseudoMetricSpace Raw := nativeRawPseudoMetric (A := A) (V := V) (S := S) (N := N)
   letI : CompactSpace B := isCompact_iff_compactSpace.mp hB
   choose c hc hconst hguard hsmooth δ hδ hwork using fun x : B =>
     exists_smooth_native_marked_cell hr j metric hm e hdim (C₀ x) (D₀ x) (s x) g x.val base hbase (μ x) (haar x) (L x) (hL x)
@@ -526,6 +554,8 @@ theorem compact_smooth_native_full_jet_gaussian_sampling_with_radial_section_bou
               (mixedStressRangeSection j C (a • (s i.val).chart (1,(c i).angle (v,(c i).sectionPoint v + scale • t)))) ≤
                 a⁻¹ * price := by
   classical
+  letI : PseudoMetricSpace (A × (Shape × JetW)) :=
+    nativeRawPseudoMetric (A := A) (V := W) (S := S) (N := N)
   letI : CompactSpace B := isCompact_iff_compactSpace.mp hB
   choose cell hscale hconst hguard hsmooth δ hδ hworks using fun x : B =>
     exists_smooth_native_marked_cell hr j metric hm e hdim (C₀ x) (D₀ x) (s x) g x.val base hbase (μ x) (haar x) (L x) (hL x)
