@@ -144,8 +144,10 @@ theorem mixedReturn_uses_forcing {N : ℕ} (W : Fin N → Word) (chart : ι → 
     PhysicalReturnUsesSource (U.carriers φ «λ₀») (chart b) O source := by
   intro U z hz a active
   right
+  change (chart b).symm z ∈ tsupport (modes a).realField ∨
+    (chart b).symm z ∈ tsupport (modes a).imagField at active
   have charged : (chart b).symm z ∈ (chart (W a).source).symm '' (W a).body :=
-    active.elim (realBody a) (imagBody a)
+    active.elim (fun hr ↦ realBody a hr) (fun hi ↦ imagBody a hi)
   obtain ⟨y,hy,hit,near,nonzero⟩ := mixedWordBody_overlap (chart (W a).source) (chart b) openO (inside hz) hz
     (domainIn a) (W a).forcing (bodyIn a) charged
   refine ⟨chart b ((chart (W a).source).symm y),near,?_⟩
@@ -173,7 +175,9 @@ structure MixedPhysicalSite (κ ι : Type*) (n : ℕ) (M : Type*) [TopologicalSp
   reference : M → E (criticalDim n)
   smooth : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ reference
   demand : SymmetricTensorSection (I := 𝓘(ℝ,E n)) (M := M)
-  slope amplitude exponent : ℝ
+  slope : ℝ
+  amplitude : ℝ
+  exponent : ℝ
   slope_ne : slope ≠ 0
   slope_le : |slope| ≤ 1
   positive : 0 < amplitude
@@ -209,16 +213,22 @@ structure MixedPrimaryCover (L : Site) (U : Weight) where
   realBody : ∀ a, tsupport (U.weight.realField a) ⊆ (L.chart (source a)).symm '' body a
   imagBody : ∀ a, tsupport (U.weight.imagField a) ⊆ (L.chart (source a)).symm '' body a
   label : ∀ a, U.label a = Finsupp.single (primary a) 1 ∨ U.label a = Finsupp.single (primary a) (-1)
-  countRate loss : ℝ≥0
+  countRate : ℝ≥0
+  loss : ℝ≥0
   count : ∀ b z, z ∈ L.obs b →
     ((activeIntegerPacketModes L.chart source body b z).card:ℝ) ≤ (countRate:ℝ)*L.amplitude^(-(loss:ℝ))
 
 /-- Positive rates payable by the cutoff family and the initial slow duals,
 and the prefixed width gap paying for the inner returns. -/
 structure MixedStageRates where
-  cut seed determinant : ℝ≥0
-  cutLoss seedLoss gap : ℝ
-  meanMovement meanError : ℝ≥0
+  cut : ℝ≥0
+  seed : ℝ≥0
+  determinant : ℝ≥0
+  cutLoss : ℝ
+  seedLoss : ℝ
+  gap : ℝ
+  meanMovement : ℝ≥0
+  meanError : ℝ≥0
 
 variable [Fintype ι] [T2Space M]
 
