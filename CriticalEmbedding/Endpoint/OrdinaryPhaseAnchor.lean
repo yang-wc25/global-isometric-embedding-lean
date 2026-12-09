@@ -421,6 +421,63 @@ theorem fullOrdinaryRecipe_uniform {s : ℕ} {Site Color : Type*} [Fintype Site]
 
 end Model
 
+section ReferenceJet
+
+variable {n d p q J : ℕ} {Reg Lab Donor Copy S Hout : Type*}
+  [Fintype Lab] [Fintype Donor] [Fintype Copy]
+  [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup Hout] [NormedSpace ℝ Hout]
+  {K Ω : Set (Eu n)} {initial : MainPacket.Event Lab d → ℝ} {history : ShapePrices}
+
+/-- At a sampled reference point the complete column derivative makes the model
+differentiable through the registered comparison. The signed residual then gives
+the derivative of the physical shape at the same point and coupling radius. -/
+theorem terminalPhysicalShape_reference_jet_of_model
+    (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) (w : Window Reg Lab Donor Copy n d p)
+    (f : OldFrame n p q) (hist : ShapeInputs J K Ω initial history w f) (hJ : 1 ≤ J)
+    {price δ : ℝ} (budget : JetBudget J nativeScale w.domain w.observations (shapeResidual w f) price)
+    (raw : Eu n → S →L[ℝ] Eu q) (y : Eu n) (seen : y ∈ w.observations)
+    (hraw : DifferentiableAt ℝ raw y)
+    (coupling : (DifferentiableAt ℝ (terminalModelShape j w f) y ↔ DifferentiableAt ℝ raw y) ∧
+      (DifferentiableAt ℝ (terminalModelShape j w f) y →
+        dist (physicalShapeJetAt (terminalModelShape j w f) y) (physicalShapeJetAt raw y) < δ))
+    (T : Eu q →L[ℝ] Hout) :
+    DifferentiableAt ℝ (terminalPhysicalShape j w f) y ∧ DifferentiableAt ℝ (terminalModelShape j w f) y ∧
+      dist (physicalShapeJetAt (fun x => T.comp (terminalPhysicalShape j w f x)) y)
+        (physicalShapeJetAt (fun x => T.comp (raw x)) y) ≤
+          ‖terminalTargetChange (S := S) T‖ * (‖terminalTensorStressRead (q := q) j‖*price+δ) := by
+  let real := terminalPhysicalShape j w f
+  let model := terminalModelShape j w f
+  let difference := fun x => real x-model x
+  have paid : JetBudget J nativeScale w.domain w.observations difference
+      (‖terminalTensorStressRead (q := q) j‖*price) :=
+    terminalPhysicalShape_errorJets j w f hist.valid.μ_pos hist.valid.openDomain hist.valid.observed
+      price budget (fun z _ => terminalCarrierReader_comp_normalProjection w f hist.valid.μ_pos z)
+  have one : (1 : ℕ∞ω) ≤ J := by exact_mod_cast hJ
+  have hd : DifferentiableAt ℝ difference y :=
+    ((paid.1.of_le one).contDiffAt (hist.valid.openDomain.mem_nhds (hist.valid.observed seen))).differentiableAt_one
+  have hm : DifferentiableAt ℝ model y := coupling.1.mpr hraw
+  have hr : DifferentiableAt ℝ real y := by
+    rw [show real = fun x => difference x + model x from
+      funext fun x => (sub_add_cancel (real x) (model x)).symm]
+    exact hd.add hm
+  have der : fderiv ℝ real y-fderiv ℝ model y = fderiv ℝ difference y :=
+    (hr.hasFDerivAt.sub hm.hasFDerivAt).fderiv.symm
+  have funded : dist (physicalShapeJetAt real y) (physicalShapeJetAt model y) ≤
+      ‖terminalTensorStressRead (q := q) j‖*price := by
+    change max (dist (real y) (model y)) (dist (fderiv ℝ real y) (fderiv ℝ model y)) ≤ _
+    apply max_le
+    · simpa only [dist_eq_norm, nativeScale, pow_zero, one_mul, norm_iteratedFDeriv_zero] using
+        paid.2.2 0 (Nat.zero_le _) y seen
+    · rw [dist_eq_norm, der]
+      simpa only [nativeScale, one_pow, one_mul, norm_iteratedFDeriv_one] using paid.2.2 1 hJ y seen
+  have bound := (dist_triangle (physicalShapeJetAt real y) (physicalShapeJetAt model y)
+    (physicalShapeJetAt raw y)).trans (add_le_add funded (coupling.2 hm).le)
+  exact ⟨hr,hm,(terminalTargetChange_jet T real raw y hr hraw).trans
+    (mul_le_mul_of_nonneg_left bound (norm_nonneg _))⟩
+
+end ReferenceJet
+
 section Affine
 
 open Incidence.OldClassification Incidence.OldRows Incidence.BaselineBlocks
@@ -600,12 +657,11 @@ theorem registeredOrdinaryModel_uniform {pos : 0<n} (j : S ≃ₗ[ℝ] Symmetric
       dist (physicalShapeJetAt (total ε) y) (physicalShapeJetAt raw y) < δ := eqJet ▸ bound der
   refine ⟨smoothEq.trans rawSmooth,modelDiff,?_⟩
   intro J Ω₀ Ω₁ initial history hist hJ R bill reader budget seen Hout instG instV T real anchor
-  obtain ⟨hphys,hmodel,funded⟩ := terminalPhysicalShape_jetDistance j w (frame ε) hist hJ reader budget
-    (fun z _ => terminalCarrierReader_comp_normalProjection w (frame ε) hist.valid.μ_pos z) y seen
+  have hmodel := (terminalPhysicalShape_jetDistance j w (frame ε) hist hJ reader budget
+    (fun z _ => terminalCarrierReader_comp_normalProjection w (frame ε) hist.valid.μ_pos z) y seen).2.1
   have rawReg := rawSmooth.mp (smoothEq.mp hmodel)
-  have net := (dist_triangle (physicalShapeJetAt (terminalPhysicalShape j w (frame ε)) y)
-    (physicalShapeJetAt (total ε) y) (physicalShapeJetAt raw y)).trans (add_le_add funded (modelDiff hmodel).le)
-  exact (terminalTargetChange_jet T _ raw y hphys rawReg).trans (mul_le_mul_of_nonneg_left net (norm_nonneg _))
+  exact (terminalPhysicalShape_reference_jet_of_model j w (frame ε) hist hJ budget raw y seen rawReg
+    ⟨smoothEq.trans rawSmooth,modelDiff⟩ T).2.2
 
 end Affine
 
