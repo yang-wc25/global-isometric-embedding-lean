@@ -39,25 +39,39 @@ theorem UnitReferenceSeed.normalVelocity_lifts (a : Param) (x : M)
 
 theorem UnitReferenceSeed.normalVelocity_hasDerivAt (a v : Param) (i : OldLine n) (x : M) (u : FourEnergy) :
     HasDerivAt (fun s : ℝ => seed.parameterNormal x ((a+s•v) i) u) (seed.normalVelocity a x v i u) 0 := by
+  letI : NormedSpace ℝ (EnergyColumnSpace (Sₓ x)) :=
+    PiLp.normedSpace (p := 2) (𝕜 := ℝ) (β := fun _ : Fin 4 => Sₓ x)
   let ev : EnergyColumnSpace (Sₓ x) →L[ℝ] Sₓ x := ({
     toFun := fun H => (energyColumnEquiv.symm H : FourEnergy →ₗ[ℝ] Sₓ x) u
     map_add' := fun H K => by rw [map_add]; rfl
     map_smul' := fun c H => by rw [map_smul]; rfl } : EnergyColumnSpace (Sₓ x) →ₗ[ℝ] Sₓ x).toContinuousLinearMap
   have he (p) : ev (seed.parameterColumns x p) = seed.parameterNormal x p u :=
     congrArg (fun H : FourEnergy →ₗ[ℝ] Sₓ x => H u) (energyColumnEquiv.symm_apply_apply (seed.parameterNormal x p))
+  have vz : (0 : ℝ) • v i = 0 := by
+    apply ContinuousLinearMap.ext
+    intro y
+    apply PiLp.ext
+    intro j
+    change (0 : ℝ) * (v i y) j = 0
+    exact zero_mul _
   have ray : HasDerivAt (fun s : ℝ => a i + s • v i) (v i) 0 := by
     rw [hasDerivAt_iff_hasFDerivAt, hasFDerivAt_iff_isLittleOTVS]
     refine (Asymptotics.IsLittleOTVS.zero _ _).congr_left fun t => ?_
     change (0 : FourEnergy →L[ℝ] ReferenceAmbient n) =
       (a i + t • v i) - (a i + (0 : ℝ) • v i) - (t - 0) • v i
-    simp
+    simp [vz]
   have d := (seed.parameterColumns_contDiff x).differentiable (by simp) (a i)
   have base : HasFDerivAt (seed.parameterColumns x) (fderiv ℝ (seed.parameterColumns x) (a i)) (a i+(0:ℝ)•v i) := by
-    simpa only [zero_smul,add_zero] using d.hasFDerivAt
+    simpa only [vz,add_zero] using d.hasFDerivAt
   have hv : HasDerivAt (fun s : ℝ => ev (seed.parameterColumns x (a i + s • v i)))
       (ev (fderiv ℝ (seed.parameterColumns x) (a i) (v i))) 0 :=
     ev.hasFDerivAt.comp_hasDerivAt 0 (base.comp_hasDerivAt 0 ray)
-  simpa only [he] using hv
+  have pathEq : (fun s : ℝ => ev (seed.parameterColumns x (a i + s • v i))) =
+      (fun s : ℝ => seed.parameterNormal x ((a + s • v) i) u) :=
+    funext fun s => he (a i + s • v i)
+  have velocityEq : ev (fderiv ℝ (seed.parameterColumns x) (a i) (v i)) = seed.normalVelocity a x v i u := rfl
+  rw [← pathEq, ← velocityEq]
+  exact hv
 
 theorem UnitReferenceSeed.moved_normal_rank (a : Param) (x : M) (i : OldLine n)
     (rank : 3≤Module.finrank ℝ (seed.deformed a i x).toLinearMap.range) :
@@ -147,7 +161,8 @@ theorem UnitReferenceSeed.moved_mixed_onto (a : Param) (x : M) (rank : ∀ i, 3�
   have second (i) : inner ℝ l (J i (integerEnergyVelocity A θ «ω» i)) = d i := by
     by_cases hi : i∈s
     · have h := (J i).toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt 0 (integerEnergyValue_hasDerivAt A θ «ω» i)
-      rw [h.unique (velocity i hi),hy]
+      have hv : J i (integerEnergyVelocity A θ «ω» i) = y i := h.unique (velocity i hi)
+      exact (congrArg (fun q : Sₓ x => inner ℝ l q) hv).trans (hy i)
     · have hzero : markedIntegerRate (A i) «ω»=0 := by
         by_contra hz
         exact hi (Finset.mem_filter.mpr ⟨Finset.mem_univ i,hz⟩)
