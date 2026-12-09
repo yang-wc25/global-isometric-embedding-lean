@@ -107,11 +107,14 @@ private theorem held_residual_velocity_smooth (j : S ≃ₗ[ℝ] SymmetricSquare
     (hh : ContDiffAt ℝ ∞ held val) :
     ContDiffAt ℝ ∞ (fun z : (I → Y) × (I → Y) => held z.1 + residualShapeDerivative j β mask inj z.2)
       (val,vel) := by
-  let L := residualVelocityOperator j β mask inj
+  let L : (I → Y) →L[ℝ] (X →L[ℝ] S →L[ℝ] F) := residualVelocityOperator j β mask inj
   have hread (v : I → Y) : L v = residualShapeDerivative j β mask inj v := rfl
+  have hL : ContDiff ℝ ∞ (fun v : I → Y => L v) := by
+    with_unfolding_all exact ContinuousLinearMap.contDiff (𝕜 := ℝ) (n := ∞)
+      (E := I → Y) (F := X →L[ℝ] S →L[ℝ] F) L
   have hres : ContDiffAt ℝ ∞ (fun z : (I → Y) × (I → Y) => L z.2) (val,vel) :=
     ContDiffAt.comp (f := Prod.snd) (g := fun v : I → Y => L v) (val,vel)
-      L.contDiff.contDiffAt contDiffAt_snd
+      (hL.contDiffAt (x := vel)) contDiffAt_snd
   have hheld : ContDiffAt ℝ ∞ (fun z : (I → Y) × (I → Y) => held z.1) (val,vel) :=
     hh.comp (val,vel) contDiffAt_fst
   exact hheld.add (by simpa only [hread] using hres)

@@ -67,7 +67,10 @@ theorem physical_crossing_traces_in_full_jet_reserve (j : S ≃ₗ[ℝ] Symmetri
   let wj := w ∘ y
   let t₀ := τ (jet,s)
   have hangj (t : ℝ) : chart (1,0) + affineAngularSlice chart slice (p ((jet,s),t)) = ξ (y t) := hang (y t)
-  have hws : ContDiff ℝ ∞ wj := contDiff_const.prodMk contDiff_id
+  have hws : ContDiff ℝ ∞ wj := by
+    change ContDiff ℝ ∞ (fun t : ℝ => ((jet,s),t))
+    have fixed : ContDiff ℝ ∞ (fun _ : ℝ => (jet,s)) := contDiff_const
+    exact fixed.prodMk (contDiff_id : ContDiff ℝ ∞ (id : ℝ → ℝ))
   obtain ⟨hon,_,_,hτ,_,_,point,ht,hhit,_,_,hdiv,gauss⟩ :=
     window jet hj s (half_pos hρ) (half_le_self hρ.le)
   have he : ∀ᶠ t in 𝓝 t₀, t ∈ Icc L R := (isOpen_Ioo.mem_nhds ht).mono (fun _ h => ⟨h.1.le,h.2.le⟩)
