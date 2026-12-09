@@ -88,7 +88,7 @@ theorem terminalShapeCoordinate_identity (w : Window Reg Lab Donor Copy n d p) (
   rw [normalRowSynthesis_apply,Finset.sum_eq_single i] at hs
   · simpa only [v,EuclideanSpace.basisFun_apply,PiLp.single_apply,if_pos rfl,ite_true,one_smul] using hs
   · intro k _ hki
-    simp [v,EuclideanSpace.basisFun_apply,hki,zero_smul]
+    simp [v, EuclideanSpace.basisFun_apply, PiLp.single_apply, hki, hki.symm, zero_smul]
   · simp
 
 /-- The full actual material operator is TB09's original held operator,
@@ -319,7 +319,7 @@ theorem exists_fourPart_terminalPhysicalShape_budget
     w.C = C → w.μ = A*data.terminalRatio → w.μ ≤ η →
     (∀ y ∈ w.domain, ∀ i : ↥data.axes, ‖axis i (w.point y)‖ = 1) →
     ∀ h : ShapeInputs J K Ω initial history w frame,
-      let bill := ‖terminalTensorStressRead (q := q) j‖*(K₀/C^2+K_C*(w.eOld+w.t+w.μ))
+      let bill := ‖terminalTensorStressRead (q := q) j‖*(K₀ / C ^ 2 + K_C*(w.eOld+w.t+w.μ))
       JetBudget J nativeScale w.domain w.observations
         (fun y => terminalPhysicalShape j w frame y-terminalModelShape j w frame y) bill ∧
       (∀ y ∈ w.observations, DifferentiableAt ℝ (terminalPhysicalShape j w frame) y ∧
@@ -529,6 +529,12 @@ theorem terminalSquare_originalStress {V : Type*} [NormedAddCommGroup V] [Normed
 /-- In a chart the square read by the terminal reconstruction evaluates
 the reference normal spray on the actual tensor in the stress fiber.
 The spectral kernel stress is transported through its source map. -/
+private local instance tscTangentNormed (x : M) : NormedAddCommGroup (TangentSpace I x) :=
+  inferInstanceAs (NormedAddCommGroup E)
+
+private local instance tscTangentSpace (x : M) : NormedSpace ℝ (TangentSpace I x) :=
+  inferInstanceAs (NormedSpace ℝ E)
+
 private local instance tscTangentFinite (x : M) : FiniteDimensional ℝ (TangentSpace I x) :=
   inferInstanceAs (FiniteDimensional ℝ E)
 
