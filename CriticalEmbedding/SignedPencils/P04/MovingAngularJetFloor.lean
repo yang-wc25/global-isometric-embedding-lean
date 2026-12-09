@@ -212,7 +212,8 @@ private theorem angular_floor_on_smaller_ball [FiniteDimensional ℝ Z]
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ : S →L[ℝ] N) (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V)
     (σ : C₀.ker) (sign : ℝ) (p₀ : P) (src : Z → P) (ψ : (S →L[ℝ] N) × Z → P)
     (z : Z) (rad : ℝ) (menu : Finset (ℕ × Z)) (n : ℕ) (c : ℝ)
-    (hsize : finrank ℝ Z + 5 = finrank ℝ V) (hrad : 0 < rad) (hc : 0 < c)
+    (hsize : finrank ℝ Z + 5 = finrank ℝ V) (hrad : 0 < rad)
+    (hcompact : IsCompact (Metric.closedBall z rad)) (hc : 0 < c)
     (href : (fun w => ψ (C₀,w)) =ᶠ[𝓝 z] src) (hcen : ψ (C₀,z) = p₀)
     (hgood : ∀ᶠ a in 𝓝 (C₀,z), angularFloorPoint j C₀ chart σ sign ψ a)
     (hfloor : ∀ Q : QuadraticForm ℝ (StrongDual ℝ V), homogeneousCoefficientNorm (Q.comp chart.toLinearMap) = 1 →
@@ -248,7 +249,9 @@ private theorem angular_floor_on_smaller_ball [FiniteDimensional ℝ Z]
       change Q (1,ψ (C₀,t)) = Q (chart.symm (chart (1,src t)))
       rw [ht,chart.symm_apply_apply]
     exact ⟨k,hk,hn,by rw [(he.iteratedFDeriv (𝕜 := ℝ) k.1).self_of_nhds]; exact hl⟩
-  have hmenu := eventually_same_homogeneous_angular_menu C₀ ψ K (isCompact_closedBall _ _) O hO
+  have hK : IsCompact K :=
+    hcompact.of_isClosed_subset Metric.isClosed_closedBall (Metric.closedBall_subset_closedBall hle)
+  have hmenu := eventually_same_homogeneous_angular_menu C₀ ψ K hK O hO
     (fun w hw => ⟨Metric.mem_ball_self hε,hKball w hw⟩) hψO menu n c hbase
   refine ⟨rad',hsize,hcen,hrad',hc,?_⟩
   filter_upwards [Metric.ball_mem_nhds C₀ hε,hmenu] with C hCb bound
@@ -285,6 +288,7 @@ private theorem transported_angular_floor_at_chart [FiniteDimensional ℝ Z]
     (H : OpenPartialHomeomorph Z (ordinaryAngularNodes j chart C₀)) (z : Z) (rad : ℝ)
     (menu : Finset (ℕ × Z)) (n : ℕ) (c : ℝ) (hsize : finrank ℝ Z + 5 = finrank ℝ V)
     (hrad : 0 < rad) (hz : z ∈ H.source) (hmark : (H z).val = p₀)
+    (hcompact : IsCompact (Metric.closedBall z rad))
     (ha : AnalyticOnNhd ℝ (fun w => (H w).val) H.source)
     (hsign : 0 < sign * mixedStressPencil j C₀ (chart (1,(H z).val)) (chart (1,(H z).val)) σ)
     (hc : 0 < c)
@@ -307,7 +311,7 @@ private theorem transported_angular_floor_at_chart [FiniteDimensional ℝ Z]
   obtain ⟨href,hcen,hgeo⟩ := angular_transport_geometry j C₀ hC chart σ sign p₀ src z hmark hs
     (fun w => (H w).property) positive θ hθ₀ hθ
   obtain ⟨δ,hδ⟩ := angular_floor_on_smaller_ball j C₀ chart σ sign p₀ src ψ z rad menu n c
-    hsize hrad hc href hcen hgeo hfloor
+    hsize hrad hcompact hc href hcen hgeo hfloor
   exact ⟨δ,hδ,transported_angular_cover j C₀ chart p₀ H z hz hmark θ hθ₀ hθ⟩
 
 theorem exists_covering_moving_ordinary_quadratic_floor (r : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ : S →L[ℝ] N)
@@ -322,12 +326,12 @@ theorem exists_covering_moving_ordinary_quadratic_floor (r : ℕ) (j : S ≃ₗ[
         ∃ coord : (S →L[ℝ] N) × P → Z, coord (C₀,p₀) = z ∧ ContinuousAt coord (C₀,p₀) ∧
           ∀ᶠ v in 𝓝 (C₀,p₀), finrank ℝ (mixedStressPencil j v.1 (chart (1,v.2))).ker = 2 →
             ψ (v.1,coord v) = v.2 := by
-  obtain ⟨d,H,z,rad,menu,n,c,hsize,hrad,hz,hmark,_,_,ha,hsign,hc,hfloor⟩ := hhost
+  obtain ⟨d,H,z,rad,menu,n,c,hsize,hrad,hz,hmark,hcompact,_,ha,hsign,hc,hfloor⟩ := hhost
   obtain ⟨θ,hθ₀,hθ⟩ := exists_moving_angular_host j C₀ hC chart p₀ hn
   have transport : ∀ᶠ v in 𝓝 (C₀,p₀), angularTransportAt j C₀ chart θ v :=
     hθ.mono fun v hv => ⟨hv.1,hv.2.1,hv.2.2.2⟩
   obtain ⟨δ,floor,cover⟩ := transported_angular_floor_at_chart j C₀ hC chart σ sign p₀
-    H z rad menu n c hsize hrad hz hmark ha (hsign z (Metric.mem_closedBall_self hrad.le))
+    H z rad menu n c hsize hrad hz hmark hcompact ha (hsign z (Metric.mem_closedBall_self hrad.le))
     hc hfloor θ hθ₀ transport
   exact ⟨d,fun a => θ (a.1,(H a.2).val),z,δ,menu,n,c,floor,cover⟩
 
