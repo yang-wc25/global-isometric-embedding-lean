@@ -443,7 +443,11 @@ private theorem immersed_weight_from_paid_geometry (g auxiliary : MetricData) (A
     apply congr_fun
     refine congrArg _ (funext fun z => ?_)
     refine enorm_eq_of_enorm_eq fun v => ?_
-    first | rfl | simp [ENorm.enorm])
+    set_option pp.explicit true in
+    change ((‖v‖₊ : ℝ≥0) : ℝ≥0∞) = ((‖v‖₊ : ℝ≥0) : ℝ≥0∞)
+    congr 1
+    ext
+    simp only [coe_nnnorm])
   have cost : 0 ≤ ‖P‖*price := mul_nonneg (norm_nonneg _) hprice.le
   have shrink : (‖P‖*price)*min reserve radius ≤ (‖P‖*price)*reserve :=
     mul_le_mul_of_nonneg_left (min_le_left _ _) cost
