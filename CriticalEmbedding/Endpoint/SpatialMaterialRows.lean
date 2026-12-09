@@ -1,5 +1,6 @@
 import CriticalEmbedding.Endpoint.AngularGaussianSourceRows
-import CriticalEmbedding.Convergence.PhysicalSpatialLetterGeometry
+import CriticalEmbedding.Convergence.PhysicalMaterialPhaseCollars
+import CriticalEmbedding.Convergence.PhysicalSpatialPrimaryFamilies
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Analysis.Analytic.CPolynomial
 
@@ -2865,7 +2866,7 @@ theorem lattice_collared_carrier (P₀ : MaterialPhaseCollar site.atlas site.win
     (a : Fin count) (x : M) :
     let b := (label a).1
     let θ := (R b).node (label a).2
-    let B₀ := spatialMaterialSlot site placed R a
+    let B₀ := placed b θ
     x ∈ tsupport ((family b).realPosition θ) ∪ tsupport ((family b).imagPosition θ) →
       Complex.exp (Complex.I*((B₀.extension.phase x/(width b:ℝ)^2:ℝ):ℂ)) =
         Complex.exp (Complex.I*((B₀.collaredPhase P₀ x/(width b:ℝ)^2:ℝ):ℂ)) := by
