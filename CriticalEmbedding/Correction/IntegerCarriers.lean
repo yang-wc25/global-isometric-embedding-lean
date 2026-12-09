@@ -4673,7 +4673,10 @@ theorem exists_normalized_kernel_chart_of_physical_row_floor
     have hker : Module.finrank ℝ (B y).ker = Module.finrank ℝ (B o).ker :=
       ((c.fiberEquiv y (hchart hy)).symm.trans (c.fiberEquiv o (hchart ho))).toLinearEquiv.finrank_eq
     have top : (B o).toLinearMap.range = ⊤ := LinearMap.range_eq_top.mpr hs
-    have full : Module.finrank ℝ (B o).toLinearMap.range = Module.finrank ℝ (Eu k) := by simp [top]
+    have full : Module.finrank ℝ (B o).toLinearMap.range = Module.finrank ℝ (Eu k) := calc
+      _ = Module.finrank ℝ (⊤ : Submodule ℝ (Eu k)) :=
+        congrArg (fun V : Submodule ℝ (Eu k) => Module.finrank ℝ V) top
+      _ = _ := by simp
     have atCenter := (B o).toLinearMap.finrank_range_add_finrank_ker
     have atPoint := (B y).toLinearMap.finrank_range_add_finrank_ker
     change Module.finrank ℝ (B y).toLinearMap.ker = Module.finrank ℝ (B o).toLinearMap.ker at hker
