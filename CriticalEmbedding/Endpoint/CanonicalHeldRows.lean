@@ -184,11 +184,15 @@ theorem markedCoordinateFormal_inactive (mark : PhysicalRegister.Mark n q hpos W
     (hz : mark.amplitude k = 0) :
     markedCoordinateFormal mark rows k = mark.pulse k • Funded.covectorSquare
       (tableFirst rows mark.enabled (old mark.shift) (fallback mark.shift) (mark.name k)) := by
-  change combination _ (fun i => mark.pulse i * Pi.single k (1 : ℝ) i) +
-    ∑ a, combination (tableHessian mark.angle₁ mark.angle₂ a)
-      (mark.character.mulVec (actualMasterOutput mark.receiver mark.amplitude mark.code mark.strength (Pi.single k 1) a)) = _
+  change (combination (fun j => Funded.covectorSquare
+      (tableFirst rows mark.enabled (old mark.shift) (fallback mark.shift) (mark.name j)))
+      (fun i => mark.pulse i * (Pi.single k (1 : ℝ) : Fin q → ℝ) i) :
+      Matrix (PhysicalVertices n W) (PhysicalVertices n W) ℝ) +
+    ∑ a, (combination (tableHessian mark.angle₁ mark.angle₂ a)
+      (mark.character.mulVec (actualMasterOutput mark.receiver mark.amplitude mark.code mark.strength (Pi.single k 1) a)) :
+      Matrix (PhysicalVertices n W) (PhysicalVertices n W) ℝ) = _
   simp only [unitMasterOutput_zero _ _ _ _ k hz,Matrix.mulVec_zero]
-  have one (i : Fin q) : mark.pulse i * Pi.single k (1 : ℝ) i =
+  have one (i : Fin q) : mark.pulse i * (Pi.single k (1 : ℝ) : Fin q → ℝ) i =
       if i = k then mark.pulse k else 0 := by
     by_cases h : i=k
     · subst i
@@ -261,7 +265,7 @@ theorem markedStressOutput_inactive (b : Basis (Fin n) ℝ X) (ord : Fin v ≃ P
   rw [markedMaterialMatrix_inactive ord mark rows P k hz]
   congr 1
   ext i j
-  simp [materialProductRow,f]
+  simp only [materialProductRow,Matrix.of_apply,LinearEquiv.apply_symm_apply,fundedOuter_apply,f]
 
 def erasedMarkedTargets (amplitude : Fin q → ℝ) (extra : Finset (Fin q)) : Finset (Fin q) :=
   Finset.univ.filter (fun i => amplitude i ≠ 0) ∪ extra
@@ -319,6 +323,15 @@ theorem ordinary_marked_mulVec {hn : 0<n} {q : ℕ}
 including its master terms at the erased targets. All surviving rows
 are measured by that same table. The remaining physical firsts are the
 differentials of the solved material fields on the full position set. -/
+private local instance canonicalHeldRowsTangentNormed (x : M) : NormedAddCommGroup (TangentSpace I x) :=
+  inferInstanceAs (NormedAddCommGroup E)
+
+private local instance canonicalHeldRowsTangentSpace (x : M) : NormedSpace ℝ (TangentSpace I x) :=
+  inferInstanceAs (NormedSpace ℝ E)
+
+private local instance canonicalHeldRowsTangentFinite (x : M) : FiniteDimensional ℝ (TangentSpace I x) :=
+  inferInstanceAs (FiniteDimensional ℝ E)
+
 theorem canonicalHeldRows_at_source (hn : absoluteEndpointThreshold ≤ n) (hpos : 0<n)
     (atlas : FiniteJetAtlas I M) (coords : (Fin p → ℝ) ≃L[ℝ] FiniteJetParameters atlas N)
     (f₀ : N → M → ℝ) (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (f₀ i)) (b₀ : Basis (Fin n) ℝ E)
@@ -372,10 +385,12 @@ theorem canonicalHeldRows_at_source (hn : absoluteEndpointThreshold ≤ n) (hpos
   have remainRead (i : Fin (remaining slot keep d).card) : IsMeasuredSquare b B (fresh i) := by
     let s := remainingNames slot keep d i
     have hrw : b.equivFun (fresh i) = P.mulVec (first (slot s)) :=
-      (freshRead i).trans (ordinary_marked_mulVec ord w mark banks _ s).symm
+      (freshRead i).trans (ordinary_marked_mulVec ord w mark banks
+        (affineRestrictedElementaryReadings atlas f₀ b₀ input (Equiv.refl (Fin n)).toEmbedding (chart : M) (coords t,y)) s).symm
     have he : fresh i = b.equivFun.symm (P.mulVec (first (slot s))) := by
       apply b.equivFun.injective
-      simpa using hrw
+      rw [LinearEquiv.apply_symm_apply]
+      exact hrw
     rw [he]
     exact markedStressOutput_inactive b ord mark banks P _
       (inactive_outside_erased _ _ (remaining_not_erased slot keep d i)) (pulse _)
@@ -422,18 +437,20 @@ theorem markedMaterialMatrix_eq_coordinateMasterRows (ord : Fin v ≃ PhysicalRe
   have transfer := PhysicalRegister.congruence_reindex e actual (markedCoordinateFormal mark rows i)
   rw [order] at transfer
   let ev : Matrix (PhysicalVertices n W) (PhysicalVertices n W) ℝ →ₗ[ℝ] Matrix (Fin n) (Fin n) ℝ := {
-    toFun := evaluate actual
-    map_add' := by intro x z; simp [evaluate,Matrix.mul_add,Matrix.add_mul]
-    map_smul' := by intro s x; simp [evaluate,Matrix.mul_smul,Matrix.smul_mul] }
+    toFun := Incidence.evaluate actual
+    map_add' := by intro x z; simp [Incidence.evaluate,Matrix.mul_add,Matrix.add_mul]
+    map_smul' := by intro s x; simp [Incidence.evaluate,Matrix.mul_smul,Matrix.smul_mul] }
   let master := coordinateMasterRows actual base mark.receiver mark.pulse mark.amplitude mark.strength mark.character mark.code H
   have full (t : Fin q → ℝ) : ev (({mark with relation := t} : PhysicalRegister.Mark n q hpos W).table rows) =
       combination master t := by
+    dsimp only [master,coordinateMasterRows]
     rw [combination_masterRows_eq]
     change ev (combination base (fun i => mark.pulse i*t i) +
       ∑ b, combination (H b) (mark.character.mulVec (actualMasterOutput mark.receiver mark.amplitude mark.code mark.strength t b))) = _
     simp only [map_add,map_sum,combination,map_smul,actualRows] <;> rfl
   refine transfer.trans ((full (Pi.single i 1)).trans ?_)
   simp [combination,Pi.single_apply,ite_smul]
+  rfl
 
 end Master
 
@@ -468,7 +485,14 @@ theorem terminalDonorStressRead_square (w : Window Reg Lab Donor Copy n depth ta
     terminalDonorStressRead w b y j t =
       pencilStressReading (terminalCovectorBasis b) t (w.donorFirst j (w.point y)) (w.donorFirst j (w.point y)) := by
   unfold terminalDonorStressRead
-  rw [terminalRank_square]
+  have hrank : Matrix.of (fun i k => w.rank j y (b i) (b k)) =
+      fundedOuter (fun i => w.donorFirst j (w.point y) (b i)) (fun i => w.donorFirst j (w.point y) (b i)) := by
+    ext i k
+    change (2 : ℝ)⁻¹ * (w.donorFirst j (w.point y) (b i) * w.donorFirst j (w.point y) (b k) +
+      w.donorFirst j (w.point y) (b i) * w.donorFirst j (w.point y) (b k)) =
+      w.donorFirst j (w.point y) (b i) * w.donorFirst j (w.point y) (b k)
+    ring
+  rw [hrank]
   have mat (u : Cov) : fundedOuter (fun i => u (b i)) (fun i => u (b i)) =
       materialProductRow (terminalCovectorBasis b) u u := by
     ext i k
@@ -511,7 +535,18 @@ theorem terminalDonorStressRead_paid (w : Window Reg Lab Donor Copy n depth targ
   have read := valid.measured e.1 e.2.1 y hy active
   have mat : Matrix.of (fun i k => w.rank (w.plan.payName e) y (b i) (b k)) =
       materialProductRow (terminalCovectorBasis b) (terminalEntryFirst w y e) (terminalEntryFirst w y e) := by
-    rw [terminalRank_square]
+    have hrank : Matrix.of (fun i k => w.rank (w.plan.payName e) y (b i) (b k)) =
+        fundedOuter (fun i => w.donorFirst (w.plan.payName e) (w.point y) (b i))
+          (fun i => w.donorFirst (w.plan.payName e) (w.point y) (b i)) := by
+      ext i k
+      change (2 : ℝ)⁻¹ * (w.donorFirst (w.plan.payName e) (w.point y) (b i) *
+          w.donorFirst (w.plan.payName e) (w.point y) (b k) +
+        w.donorFirst (w.plan.payName e) (w.point y) (b i) *
+          w.donorFirst (w.plan.payName e) (w.point y) (b k)) =
+        w.donorFirst (w.plan.payName e) (w.point y) (b i) *
+          w.donorFirst (w.plan.payName e) (w.point y) (b k)
+      ring
+    rw [hrank]
     ext i k
     simpa only [fundedOuter_apply,materialProductRow,Matrix.of_apply,terminalCovectorBasis_apply,
       terminalEntryFirst,CopyPlan.payName] using paidOuter _ _ _ _ _ _ _ _ read e.2.2 (b i) (b k)
