@@ -130,6 +130,7 @@ private theorem funded_dependent_room_shape_readings
     (J q : ℕ) (tol gainPrice gainTol : ℝ) (htol : 0 < tol) (hGain : 0 < gainTol) :
     ∃ minimum : ℝ, 1 ≤ minimum ∧ ∀ held ≥ minimum, ∀ sh : Room → ShapePrices,
       ∃ cut : ℝ, 0 < cut ∧ cut ≤ 1 ∧
+      ∃ readerPrice : Room → ℝ, (∀ l, 0 < readerPrice l) ∧
       ∀ (l : Room) (Sl : FourPartEntryMaterial (T l) (base l)),
         Sl.compact = (S0 l).compact → Sl.openSet = (S0 l).openSet →
         Sl.initial = (S0 l).initial → ∀ (bg : TerminalBackground Ord (Eu n)) (rt : ℝ),
@@ -141,10 +142,11 @@ private theorem funded_dependent_room_shape_readings
           w.eOld ≤ cut → w.t ≤ cut → w.μ ≤ cut →
           ∀ (fr : OldFrame n (criticalDim n) q)
             (H : ShapeInputs J mat.compact mat.openSet mat.initial (sh l) w fr),
-            TerminalShapeReadingAt fr H held tol gainPrice gainTol := by
+            TerminalShapeReadingAt fr H held tol gainPrice gainTol ∧
+            JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w fr) (readerPrice l) := by
   classical
   choose lead leadPos byHeld using fun l : Room =>
-    TerminalShapeBudget.InstalledPacket.exists_four_part_terminal_shape_budget_uniform_ratios
+    TerminalShapeBudget.InstalledPacket.exists_four_part_terminal_shape_budget_uniform_ratios_with_reader
       (κ := Donor) (G := Copy) (q := q) J (T l) (base l) (S0 l).initial
       (S0 l).compact (S0 l).openSet (S0 l).isCompact (S0 l).isOpen (S0 l).included
       (S0 l).phases (S0 l).eventPhases (S0 l).ceiling
@@ -162,13 +164,13 @@ private theorem funded_dependent_room_shape_readings
   have leadPay (l : Room) : lead l / held^2 ≤ tol/2 :=
     (div_le_div_of_nonneg_left (leadPos l).le (sq_pos_of_pos (zero_lt_one.trans_le hFloor))
       (pow_le_pow_left₀ (zero_le_one.trans hFloor) grow 2)).trans (leadHalf l)
-  choose resp respPos slow slowPos read using fun l : Room => byHeld l held one (sh l)
+  choose resp respPos slow slowPos readerPrice readerPos read using fun l : Room => byHeld l held one (sh l)
   obtain ⟨d, hd, dOne, small⟩ := exists_common_terminal_cutoff slow (fun _ => tol)
     slowPos (fun _ => htol)
   obtain ⟨response, hResponse, responseBound⟩ := exists_common_installation_amplitude
     (fun l : Room => (resp l)⁻¹) (fun l => (inv_pos.mpr (respPos l)).le)
     (δ := 1) zero_lt_one
-  refine ⟨min d response, lt_min hd hResponse, (min_le_left _ _).trans dOne, ?_⟩
+  refine ⟨min d response, lt_min hd hResponse, (min_le_left _ _).trans dOne, readerPrice, readerPos, ?_⟩
   intro l Sl hK hO hI
   have sameMaterial {X Y : FourPartEntryMaterial (T l) (base l)}
       (ec : X.compact = Y.compact) (eo : X.openSet = Y.openSet)
@@ -195,12 +197,12 @@ private theorem funded_dependent_room_shape_readings
     (step.trans (min_le_left _ _)) (slope.trans (min_le_left _ _))
   have paid : lead l / held^2 + slow l*(w.eOld+w.t+w.μ) ≤ tol :=
     (add_le_add (leadPay l) rest).trans_eq (by ring)
-  have out := read l bg.weight bg.pulseAmplitude bg.pulseEnergy bg.ordinaryRatio
+  obtain ⟨reader,out⟩ := read l bg.weight bg.pulseAmplitude bg.pulseEnergy bg.ordinaryRatio
     bg.pulseRatio rt w fr amp geo.cosine geo.sine geo.frame geo.axis geo.size geo.receivingPhase
     geo.energy geo.actual geo.receivingSize geo.receivingFirsts geo.strength geo.amplitude smallMu
     (fun y hy k => (geo.orthonormal _ ⟨y,hy,rfl⟩).norm_eq_one k) H
-  exact ⟨out.1.le paid, out.2.2.2.2, out.2.2.1,
-    fun k table => (out.2.2.2.1 k gainPrice table).le gain⟩
+  exact ⟨⟨out.1.le paid, out.2.2.2.2, out.2.2.1,
+    fun k table => (out.2.2.2.1 k gainPrice table).le gain⟩,reader⟩
 
 #print axioms funded_dependent_room_shape_readings
 
@@ -2000,6 +2002,374 @@ theorem native_performed_full_normal_shape_recovery
   exact rep.symm
 
 #print axioms native_performed_full_normal_shape_recovery
+
+/-- The compact interval belongs to the held coefficient before any terminal
+waveform is selected.  The same price applies to every admissible gain field. -/
+theorem exists_native_held_inverse_jet_price (J : ℕ) (C B : ℝ) (large : 1 ≤ C) :
+    ∃ R : ℝ, 0 ≤ R ∧ ∀ (O S : Set (Eu n)) (g : Eu n → ℝ), IsOpen O → S ⊆ O →
+      (∀ y ∈ O, C⁻¹ ≤ g y) → JetBudget J nativeScale O S g B →
+      JetBudget J nativeScale O S (fun y => (g y)⁻¹) R := by
+  let interval := Set.Icc C⁻¹ B
+  let U := Set.Ioi (0:ℝ)
+  have hc : 0 < C⁻¹ := inv_pos.mpr (zero_lt_one.trans_le large)
+  have smooth (x : ℝ) (hx : x ∈ interval) : ContDiffAt ℝ ∞ (fun v : ℝ => v⁻¹) x :=
+    contDiffAt_inv (hc.trans_le hx.1).ne'
+  obtain ⟨P,hP,price⟩ := Convergence.exists_compact_coefficient_jet_price (fun _ : Unit => interval)
+    (fun _ => isCompact_Icc) (fun _ : Unit => fun v : ℝ => v⁻¹) (fun _ => smooth) 0 J
+  let D := max (1:ℝ) B
+  have oneD : 1 ≤ D := le_max_left _ _
+  have nnD := zero_le_one.trans oneD
+  refine ⟨(J.factorial:ℝ)*P*D^J,by positivity,?_⟩
+  intro O S g opened subset lower jets
+  have positive (y : Eu n) (hy : y ∈ O) := hc.trans_le (lower y hy)
+  have mapped : MapsTo g O U := fun y hy => positive y hy
+  have invSmooth : ContDiffOn ℝ (J:ℕ∞ω) (fun v : ℝ => v⁻¹) U :=
+    fun _ hx => (contDiffAt_inv (ne_of_gt hx)).contDiffWithinAt
+  refine ⟨jets.1.inv (fun y hy => (positive y hy).ne'),by positivity,?_⟩
+  intro k hk y hy
+  have place : g y ∈ interval := by
+    refine ⟨lower y (subset hy),?_⟩
+    have top : ‖g y‖ ≤ B := by simpa only [one_pow,one_mul,norm_iteratedFDeriv_zero] using
+      jets.2.2 0 (Nat.zero_le _) y hy
+    simpa only [Real.norm_eq_abs,abs_of_pos (positive y (subset hy))] using top
+  have outer (i : ℕ) (hi : i ≤ k) : ‖iteratedFDerivWithin ℝ i (fun v : ℝ => v⁻¹) U (g y)‖ ≤ P := by
+    rw [iteratedFDerivWithin_of_isOpen i isOpen_Ioi (mapped (subset hy))]
+    simpa only [Nat.add_zero] using price () i (hi.trans hk) (g y) place
+  have inner (i : ℕ) (one : 1 ≤ i) (hi : i ≤ k) : ‖iteratedFDerivWithin ℝ i g O y‖ ≤ D^i := by
+    rw [iteratedFDerivWithin_of_isOpen i opened (subset hy)]
+    have b : ‖iteratedFDeriv ℝ i g y‖ ≤ B := by simpa only [one_pow,one_mul] using
+      jets.2.2 i (hi.trans hk) y hy
+    exact ((b.trans (le_max_right _ _)).trans_eq (pow_one D).symm).trans (pow_le_pow_right₀ oneD one)
+  have bound := norm_iteratedFDerivWithin_comp_le (𝕜:=ℝ) (N:=(J:ℕ∞ω)) (n:=k) (s:=O) (t:=U)
+    (x:=y) (g:=fun v : ℝ => v⁻¹) (f:=g) (C:=P) (D:=D) invSmooth jets.1 (by exact_mod_cast hk)
+    isOpen_Ioi.uniqueDiffOn opened.uniqueDiffOn mapped (subset hy) outer inner
+  rw [iteratedFDerivWithin_of_isOpen k opened (subset hy)] at bound
+  simp only [one_pow,one_mul]
+  have fac : (k.factorial:ℝ) ≤ (J.factorial:ℝ) := by exact_mod_cast Nat.factorial_le hk
+  exact bound.trans (mul_le_mul (mul_le_mul_of_nonneg_right fac hP) (pow_le_pow_right₀ oneD hk)
+    (pow_nonneg nnD _) (mul_nonneg (Nat.cast_nonneg _) hP))
+
+private theorem native_terminal_linear_jet_price {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] {J : ℕ} {O S : Set (Eu n)} (opened : IsOpen O) (seen : S ⊆ O)
+    (L : E →L[ℝ] F) {g : Eu n → E} {b : ℝ} (jets : JetBudget J nativeScale O S g b) :
+    JetBudget J nativeScale O S (L ∘ g) (‖L‖*b) := by
+  refine ⟨L.contDiff.comp_contDiffOn jets.1,mul_nonneg (norm_nonneg _) jets.2.1,?_⟩
+  intro k hk y hy
+  have h := L.norm_iteratedFDeriv_comp_left (jets.1.contDiffAt (opened.mem_nhds (seen hy)))
+    (by exact_mod_cast hk : (k:ℕ∞ω) ≤ J)
+  have paid : ‖iteratedFDeriv ℝ k g y‖ ≤ b := by simpa only [one_pow,one_mul] using jets.2.2 k hk y hy
+  simpa only [one_pow,one_mul] using h.trans (mul_le_mul_of_nonneg_left paid (norm_nonneg L))
+
+/-- Post-composition reads both tangent slots of the original tensor. -/
+private theorem native_terminal_tensor_jet_price {k l J : ℕ} {O S : Set (Eu n)} (op : IsOpen O) (sub : S ⊆ O)
+    {L : Eu n → Eu k →L[ℝ] Eu l} {T : Eu n → Eu n →L[ℝ] Eu n →L[ℝ] Eu k} {a b : ℝ}
+    (left : JetBudget J nativeScale O S L a) (right : JetBudget J nativeScale O S T b) :
+    JetBudget J nativeScale O S (fun y => readTensor (L y) (T y)) ((2:ℝ)^J*a*b) := by
+  let lift := (ContinuousLinearMap.compL ℝ (Eu n) (Eu n →L[ℝ] Eu k) (Eu n →L[ℝ] Eu l)).comp
+    (ContinuousLinearMap.compL ℝ (Eu n) (Eu k) (Eu l))
+  have norm : ‖lift‖ ≤ 1 := by
+    apply (ContinuousLinearMap.opNorm_comp_le _ _).trans
+    exact (mul_le_mul (ContinuousLinearMap.norm_compL_le _ _ _ _) (ContinuousLinearMap.norm_compL_le _ _ _ _)
+      (norm_nonneg _) zero_le_one).trans_eq (one_mul 1)
+  exact JetBudget.bilinear op sub lift norm left right
+
+private theorem native_terminal_jet_sum {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {I : Type*} [Fintype I] {J : ℕ} {O S : Set (Eu n)} (op : IsOpen O) (sub : S ⊆ O)
+    (g : I → Eu n → E) (P : I → ℝ) (jets : ∀ i, JetBudget J nativeScale O S (g i) (P i)) :
+    JetBudget J nativeScale O S (fun y => ∑ i, g i y) (∑ i, P i) := by
+  classical
+  refine ⟨ContDiffOn.sum (fun i _ => (jets i).1),Finset.sum_nonneg (fun i _ => (jets i).2.1),?_⟩
+  intro k hk y hy
+  have order : (k:ℕ∞ω) ≤ J := by exact_mod_cast hk
+  rw [iteratedFDeriv_fun_sum_apply (fun i _ => ((jets i).1.contDiffAt (op.mem_nhds (sub hy))).of_le order)]
+  simp only [one_pow,one_mul]
+  exact (norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => by
+    simpa only [one_pow,one_mul] using (jets i).2.2 k hk y hy)
+
+/-- The synthesis bill is fixed by the order, the held strength and the two
+material ceilings. Its formula contains no realized window or label type. -/
+noncomputable def nativeTerminalSynthesisJetPrice (n k q J : ℕ) (C cut read : ℝ) (large : 1 ≤ C) : ℝ :=
+  let R := (exists_native_held_inverse_jet_price (n:=n) J C (1+cut) large).choose
+  ∑ i : Fin q, ‖ContinuousLinearMap.smulRightL ℝ (Eu q) (Eu k) (EuclideanSpace.proj i)‖ *
+    ((2:ℝ)^J*R*((2:ℝ)^J*R*read))
+
+/-- Price the actual inverse on the new normal by the gained columns of its
+own reader. The two reciprocal factors undo the gain in both analysis and
+synthesis. All prices precede the window and the terminal slope. -/
+theorem native_terminal_synthesis_jet_budget {n k q J : ℕ} (C cut read : ℝ)
+    (large : 1 ≤ C) (cutNN : 0 ≤ cut)
+    {Reg Id Donor Copy : Type*} [Fintype Id] [Fintype Donor] [Fintype Copy]
+    {d : ℕ} (w : Window Reg Id Donor Copy n d k) (fr : OldFrame n k q) (fixed : w.C = C) :
+      IsOpen w.domain → w.observations ⊆ w.domain → 0 < w.μ →
+      (∀ i y, y ∈ w.domain → fr.kind i = .ordinary → 0 ≤ fr.cutoff i y ∧ fr.cutoff i y ≤ 1) →
+      (∀ i, fr.kind i = .ordinary → JetBudget J nativeScale w.domain w.observations (fr.cutoff i) cut) →
+      JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w fr) read →
+      JetBudget J nativeScale w.domain w.observations
+        (fun y => (terminalCarrierFrame w fr y).comp (nativeHeldReciprocal fr w.C y))
+        (nativeTerminalSynthesisJetPrice n k q J C cut read large) := by
+  classical
+  let inverse := exists_native_held_inverse_jet_price (n:=n) J C (1+cut) large
+  let R := inverse.choose
+  have buyInv := inverse.choose_spec.2
+  let insert (i : Fin q) : Eu k →L[ℝ] (Eu q →L[ℝ] Eu k) :=
+    ContinuousLinearMap.smulRightL ℝ (Eu q) (Eu k) (EuclideanSpace.proj i)
+  let price := fun i : Fin q => ‖insert i‖ * ((2:ℝ)^J*R*((2:ℝ)^J*R*read))
+  intro op sub positive cutRange cutoff reader
+  let inv := fun i y => (fr.gain w.C i y)⁻¹
+  let col := terminalCarrierColumn w fr
+  let atom := fun i y => insert i (inv i y • (inv i y • col i y))
+  have largeW : 1 ≤ w.C := fixed.symm ▸ large
+  have reciprocal (i : Fin q) : JetBudget J nativeScale w.domain w.observations (inv i) R := by
+    apply buyInv w.domain w.observations (fr.gain w.C i) op sub
+    · intro y hy
+      rw [← fixed]
+      exact native_held_gain_lower fr w.C largeW y i (cutRange i y hy)
+    · exact oldFrame_gain_budget fr w.C largeW i op sub cutNN (cutoff i)
+  have cols := terminal_carrier_column_budget w fr J positive op sub reader
+  have atoms (i : Fin q) : JetBudget J nativeScale w.domain w.observations (atom i) (price i) :=
+    native_terminal_linear_jet_price op sub (insert i)
+      (JetBudget.smul op sub (reciprocal i) (JetBudget.smul op sub (reciprocal i) (cols i)))
+  have total := native_terminal_jet_sum op sub atom price atoms
+  have same : EqOn (fun y => (terminalCarrierFrame w fr y).comp (nativeHeldReciprocal fr w.C y))
+      (fun y => ∑ i, atom i y) w.domain := by
+    intro y hy
+    ext v : 1
+    change terminalCarrierFrame w fr y (nativeHeldReciprocal fr w.C y v) = (∑ i, atom i y) v
+    unfold nativeHeldReciprocal OldFrame.reciprocalReader
+    rw [ContinuousLinearMap.sum_apply,map_sum,ContinuousLinearMap.sum_apply]
+    apply Finset.sum_congr rfl
+    intro i _
+    let e := EuclideanSpace.basisFun (Fin q) ℝ i
+    have gainPos := (inv_pos.mpr (zero_lt_one.trans_le largeW)).trans_le
+      (native_held_gain_lower fr w.C largeW y i (cutRange i y hy))
+    have column : col i y = terminalCarrierFrame w fr y (fr.gain w.C i y • e) := by
+      have eq := congrArg (terminalCarrierFrame w fr y) (terminalHeldStrength_basis fr w.C y i)
+      simpa only [col,terminalCarrierColumn,e,EuclideanSpace.basisFun_apply] using eq
+    change terminalCarrierFrame w fr y (inner ℝ e v • ((fr.gain w.C i y)⁻¹ • e)) =
+      v i • ((fr.gain w.C i y)⁻¹ • ((fr.gain w.C i y)⁻¹ • col i y))
+    rw [column,EuclideanSpace.basisFun_inner]
+    simp only [map_smul,smul_smul]
+    congr 1
+    field_simp [gainPos.ne']
+  refine ⟨total.1.congr (fun _ hy => same hy),total.2.1,?_⟩
+  intro j hj y hy
+  rw [((same.eventuallyEq_of_mem (op.mem_nhds (sub hy))).iteratedFDeriv ℝ j).eq_of_nhds]
+  exact total.2.2 j hj y hy
+
+/-- The same early Hessian purchase pays the actual leading acceleration.
+Both the Hessian and its difference from this acceleration use that purchase. -/
+private theorem native_main_acceleration_jet_price
+    {Reg Id Donor Copy : Type*} [Fintype Id] [Fintype Donor] [Fintype Copy]
+    {d k J : ℕ} {K Ω : Set (Eu n)} {sh : ShapePrices} {init : MainPacket.Event Id d → ℝ}
+    {w : Window Reg Id Donor Copy n d k} {fr : OldFrame n k q}
+    (h : ShapeInputs J K Ω init sh w fr) (φ : Id → Eu n → ℝ) (phase : w.main.phase = φ)
+    (compact : IsCompact K) (opened : IsOpen Ω) (included : K ⊆ Ω) (reg : ∀ i, ContDiffOn ℝ ∞ (φ i) Ω) :
+    let paid := exists_packet_hessian_prices (pD:=k) (pF:=d) (pReg:=Reg) J φ K Ω compact opened included reg
+      sh.mainMask sh.mainTransport sh.mainAccel sh.mainMask.property sh.mainTransport.property sh.mainAccel.property
+    JetBudget J nativeScale w.domain w.observations (packetAcceleration w.main w.center w.scale) (2*paid.choose) := by
+  intro paid
+  let H := fderiv ℝ (fderiv ℝ (w.main.position w.center w.scale))
+  let acc := packetAcceleration w.main w.center w.scale
+  have width : (w.scale:ℝ) ≤ w.t := by
+    rw [h.ratio]
+    exact (le_div_iff₀ h.previousWidth.property).mpr (mul_le_of_le_one_right w.scale.property.le h.width_le_one)
+  obtain ⟨remainder,hess,_⟩ := paid.choose_spec.2 w.main w.mainPrices w.center w.scale w.domain w.observations w.t
+    phase h.valid.openDomain h.valid.observed h.valid.material h.valid.compactMaterial width h.valid.t_nonneg
+    h.valid.t_le h.valid.regularMain h.mainBound
+  have delta : JetBudget J nativeScale w.domain w.observations (H-acc) (paid.choose*w.t) := remainder
+  have diff := JetBudget.const_smul h.valid.openDomain h.valid.observed (-1:ℝ) delta
+  have total := JetBudget.add h.valid.openDomain h.valid.observed hess diff
+  have eq : H + (-1:ℝ) • (H - acc) = acc := by
+    simp only [neg_one_smul]
+    abel
+  change JetBudget J nativeScale w.domain w.observations (H+(-1:ℝ) • (H-acc))
+    (paid.choose+|(-1:ℝ)|*(paid.choose*w.t)) at total
+  rw [eq] at total
+  apply total.le
+  have le := mul_le_of_le_one_right paid.choose_spec.1.le h.valid.t_le
+  rw [abs_neg,abs_one,one_mul]
+  linarith
+
+private theorem native_smulRight_norm_le {X V : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] : ‖ContinuousLinearMap.smulRightL ℝ X V‖ ≤ 1 := by
+  apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+  intro f
+  rw [one_mul]
+  apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg f)
+  intro v
+  apply ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg (norm_nonneg f) (norm_nonneg v))
+  intro x
+  change ‖f x • v‖ ≤ (‖f‖*‖v‖)*‖x‖
+  rw [norm_smul]
+  exact (mul_le_mul_of_nonneg_right (f.le_opNorm x) (norm_nonneg v)).trans_eq (by ring)
+
+/-- In a fitted row the ordinary gain cancels, the spare vanishes and the
+pulse has precisely its physical scalar weight. All slots use the original
+material phase covectors. -/
+private theorem native_fitted_row_jet_price {J k : ℕ} {O S : Set (Eu n)}
+    (op : IsOpen O) (sub : S ⊆ O) (fr : OldFrame n k q) (C : ℝ) (large : 1 ≤ C)
+    (cut : ∀ i y, y ∈ O → fr.kind i = .ordinary → 0 ≤ fr.cutoff i y ∧ fr.cutoff i y ≤ 1)
+    (point : Eu n → Eu n) (i : Fin q) {D pulse : ℝ}
+    (ph : JetBudget J nativeScale O S (fun y => fderiv ℝ (fr.phase i) (point y)) D)
+    (radial : fr.kind i = .pulse → JetBudget J nativeScale O S
+      (fun y => fr.pulseAmplitude i y * ‖fr.pulseAcceleration i y‖) pulse) :
+    JetBudget J nativeScale O S (fr.rowModel C i point)
+      ((2:ℝ)^J*D*((2:ℝ)^J*D*(max 1 pulse))) := by
+  let e := EuclideanSpace.basisFun (Fin q) ℝ i
+  let coeff := fun y => fr.gain C i y * fr.modelWeight C i y
+  have constant (t : ℝ) : JetBudget J nativeScale O S (fun _ : Eu n => t) |t| := by
+    refine ⟨contDiffOn_const,abs_nonneg _,?_⟩
+    intro j hj y hy
+    cases j with
+    | zero => simp [Real.norm_eq_abs]
+    | succ j => simp [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero j),abs_nonneg]
+  have scalar : JetBudget J nativeScale O S coeff (max 1 pulse) := by
+    cases tag : fr.kind i with
+    | ordinary =>
+      have eq : EqOn coeff (fun _ : Eu n => (1:ℝ)) O := by
+        intro y hy
+        have nz := (inv_pos.mpr (zero_lt_one.trans_le large)).trans_le (native_held_gain_lower fr C large y i (cut i y hy))
+        simp only [coeff,OldFrame.modelWeight,tag,mul_inv_cancel₀ nz.ne']
+      have one : JetBudget J nativeScale O S (fun _ : Eu n => (1:ℝ)) (max 1 pulse) :=
+        (constant 1).le (by simpa using (le_max_left (1:ℝ) pulse))
+      refine ⟨one.1.congr (fun _ hy => eq hy),one.2.1,?_⟩
+      intro a ha y hy
+      rw [((eq.eventuallyEq_of_mem (op.mem_nhds (sub hy))).iteratedFDeriv ℝ a).eq_of_nhds]
+      exact one.2.2 a ha y hy
+    | pulse => simpa only [coeff,OldFrame.gain,OldFrame.modelWeight,tag,one_mul] using (radial tag).le (le_max_right 1 pulse)
+    | spare =>
+      have z : |(0:ℝ)| ≤ max 1 pulse := by simpa using (zero_le_one.trans (le_max_left (1:ℝ) pulse))
+      simpa only [coeff,OldFrame.gain,OldFrame.modelWeight,tag,one_mul] using (constant 0).le z
+  let line : ℝ →L[ℝ] Eu q := (ContinuousLinearMap.id ℝ ℝ).smulRight e
+  have unit : ‖line‖ ≤ 1 := by
+    apply line.opNorm_le_bound zero_le_one
+    intro t
+    change ‖t • e‖ ≤ 1*‖t‖
+    rw [norm_smul,(EuclideanSpace.basisFun (Fin q) ℝ).norm_eq_one i,mul_one,one_mul]
+  have amp := (native_terminal_linear_jet_price op sub line scalar).le
+    (mul_le_of_le_one_left scalar.2.1 unit)
+  have once := JetBudget.bilinear op sub (ContinuousLinearMap.smulRightL ℝ (Eu n) (Eu q)) native_smulRight_norm_le ph amp
+  exact JetBudget.bilinear op sub (ContinuousLinearMap.smulRightL ℝ (Eu n) (Eu n →L[ℝ] Eu q)) native_smulRight_norm_le ph once
+
+/-- Pull an original scalar or covector budget through the chosen native affine
+coordinates. No new radius is selected. -/
+private theorem native_terminal_pull_field {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {J : ℕ} {Ω O S : Set (Eu n)} (c : Eu n) (s r : {v : ℝ // 0 < v}) (width : (s:ℝ) ≤ r)
+    (mapped : MapsTo (fun y : Eu n => c+(s:ℝ) • y) O Ω) {field : Eu n → V} {P : ℝ}
+    (paid : JetBudget J r Ω ((fun y : Eu n => c+(s:ℝ) • y) '' S) field P) :
+    JetBudget J nativeScale O S (field ∘ fun y => c+(s:ℝ) • y) P := by
+  have affine : ContDiff ℝ J (fun y : Eu n => c+(s:ℝ) • y) := contDiff_const.add (contDiff_id.const_smul _)
+  refine ⟨paid.1.comp affine.contDiffOn mapped,paid.2.1,?_⟩
+  intro j hj y hy
+  have scale := GlobalEmbedding.Initialization.iteratedFDeriv_centered_rescaling field c (inv_ne_zero s.property.ne') j y
+  simp only [inv_inv] at scale
+  change (1:ℝ)^j * ‖iteratedFDeriv ℝ j (fun z => field (c+(s:ℝ) • z)) y‖ ≤ P
+  rw [one_pow,one_mul,scale,norm_smul,Real.norm_of_nonneg (pow_nonneg s.property.le _)]
+  exact (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ s.property.le width j) (norm_nonneg _)).trans
+    (paid.2.2 j hj _ ⟨y,hy,rfl⟩)
+
+/-- Price a fixed physical material phase on its compact chart set before
+choosing any center or width. -/
+private theorem native_terminal_phase_covector_price (J : ℕ) (K Ω : Set (Eu n)) (compact : IsCompact K)
+    (op : IsOpen Ω) (sub : K ⊆ Ω) (phase : Eu n → ℝ) (regular : ContDiffOn ℝ ∞ phase Ω) :
+    ∃ P : ℝ, 0 ≤ P ∧ ∀ (c : Eu n) (s : {v : ℝ // 0 < v}) (O S : Set (Eu n)), (s:ℝ) ≤ 1 →
+      MapsTo (fun y : Eu n => c+(s:ℝ) • y) O Ω → MapsTo (fun y : Eu n => c+(s:ℝ) • y) S K →
+      JetBudget J nativeScale O S (fun y => fderiv ℝ phase (c+(s:ℝ) • y)) P := by
+  have diff := regular.fderiv_of_isOpen op (m:=∞) (by simp)
+  obtain ⟨P,hP,price⟩ := Convergence.exists_compact_coefficient_jet_price (fun _ : Unit => K)
+    (fun _ => compact) (fun _ : Unit => fderiv ℝ phase) (fun _ y hy => diff.contDiffAt (op.mem_nhds (sub hy))) 0 J
+  refine ⟨P,hP,?_⟩
+  intro c s O S width mapped seen
+  apply native_terminal_pull_field c s nativeScale width mapped
+  refine ⟨diff.of_le (by simp),hP,?_⟩
+  intro j hj y hy
+  obtain ⟨z,hz,rfl⟩ := hy
+  simpa only [one_pow,one_mul,Nat.add_zero] using price () j hj _ (seen hz)
+
+/-- The preterminal fitted rows, the actual four-part residual and the complete
+reader pay the normalized ambient tensor of the performed reference. Its
+leading packet, reciprocal gains and transported columns are paid internally. -/
+theorem native_performed_full_normal_shape_jet_budget
+    (A : BufferedScalarAtlas ι n M) (c : ι → Eu n) (s : {r : ℝ // 0 < r})
+    (F : ℕ → M → Eu (criticalDim n)) (i : ι)
+    {z : Eu n} {debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M}
+    {sl : ℕ → ℝ} {T : TerminalFourierData Reg Res Mode (Eu n) W}
+    {data : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n)}
+    {mat : FourPartEntryMaterial T data} {hist : HistoryPrices} {sh : ShapePrices}
+    {C amp fee err prev : ℝ}
+    (app : AppliedLastWaveform (Donor:=Donor) (Copy:=Copy) T data mat hist sh J q steps
+      C amp fee err prev F debit sl (A.chart i) (c i) z s)
+    (hc : app.window.center = c i) (cap : app.window.μ*(sh.firsts:ℝ) ≤ sh.elliptic/6)
+    (cut read residual pulse : ℝ) (cutNN : 0 ≤ cut)
+    (phaseRegular : ∀ l, ContDiffOn ℝ ∞ (app.frame.phase l) mat.openSet) :
+    let w := app.window
+    let fr := app.frame
+    let ref := nativeReferenceMap A c s (F (steps+1)) i
+    let phase := materialPhase T data
+    let main := exists_packet_hessian_prices (pD:=criticalDim n) (pF:=criticalDim n) (pReg:=Reg) J phase
+      mat.compact mat.openSet mat.isCompact mat.isOpen mat.included mat.phases sh.mainMask sh.mainTransport sh.mainAccel
+      sh.mainMask.property sh.mainTransport.property sh.mainAccel.property
+    let back := nativeTerminalSynthesisJetPrice n (criticalDim n) q J w.C cut read app.shape.valid.C_ge
+    let D := fun l => (native_terminal_phase_covector_price J mat.compact mat.openSet mat.isCompact mat.isOpen
+      mat.included (fr.phase l) (phaseRegular l)).choose
+    let physical := fun (g : Eu n → ℝ) (P : ℝ) => ∃ raw : Eu n → ℝ,
+      EqOn g (raw ∘ w.point) w.domain ∧ JetBudget J app.shape.previousWidth mat.openSet (w.point '' w.observations) raw P
+    (∀ l, fr.kind l = .ordinary → physical (fr.cutoff l) cut) →
+    (∀ l, fr.kind l = .pulse → physical (fun y => fr.pulseAmplitude l y * ‖fr.pulseAcceleration l y‖) pulse) →
+    JetBudget J nativeScale w.domain w.observations (shapeResidual w fr) residual →
+    JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w fr) read →
+    JetBudget J nativeScale w.domain w.observations (fun y => w.μ⁻¹ • nativeSecondFormArray ref y)
+      ((2:ℝ)^J*back*(residual+((∑ l, (2:ℝ)^J*D l*((2:ℝ)^J*D l*(max 1 pulse)))+(2:ℝ)^J*(sh.reader:ℝ)*(2*main.choose)))) := by
+  classical
+  intro w fr ref phase main back D physical cutRows pulseRows delta measured
+  have op := app.shape.valid.openDomain
+  have sub := app.shape.valid.observed
+  have pull {g : Eu n → ℝ} {P : ℝ} (row : physical g P) : JetBudget J nativeScale w.domain w.observations g P := by
+    obtain ⟨raw,eq,paid⟩ := row
+    have width : (w.scale:ℝ) ≤ app.shape.previousWidth :=
+      (div_le_one app.shape.previousWidth.property).mp (by rw [← app.shape.ratio]; exact app.shape.valid.t_le)
+    have val := native_terminal_pull_field w.center w.scale app.shape.previousWidth width app.shape.valid.material paid
+    refine ⟨val.1.congr (fun _ hy => eq hy),val.2.1,?_⟩
+    intro j hj y hy
+    rw [((eq.eventuallyEq_of_mem (op.mem_nhds (sub hy))).iteratedFDeriv ℝ j).eq_of_nhds]
+    exact val.2.2 j hj y hy
+  have phases (l : Fin q) : JetBudget J nativeScale w.domain w.observations
+      (fun y => fderiv ℝ (fr.phase l) (w.point y)) (D l) :=
+    (native_terminal_phase_covector_price J mat.compact mat.openSet mat.isCompact mat.isOpen mat.included
+      (fr.phase l) (phaseRegular l)).choose_spec.2 w.center w.scale w.domain w.observations
+      app.shape.valid.scale_le app.shape.valid.material app.shape.valid.compactMaterial
+  have shapePhase : w.main.phase = phase := by
+    change app.window.main.phase = materialPhase T data
+    rw [app.geometry.actual]
+    funext l y
+    cases l <;> rfl
+  have leading := native_main_acceleration_jet_price app.shape phase shapePhase
+    mat.isCompact mat.isOpen mat.included mat.phases
+  let row := fun l => (2:ℝ)^J*D l*((2:ℝ)^J*D l*(max 1 pulse))
+  have old : JetBudget J nativeScale w.domain w.observations (fr.model w.C w.point) (∑ l, row l) :=
+    native_terminal_jet_sum op sub (fun l => fr.rowModel w.C l w.point) row (fun l => native_fitted_row_jet_price
+      op sub fr w.C app.shape.valid.C_ge app.shape.cutoff_range w.point l (phases l) (fun tag => pull (pulseRows l tag)))
+  have refModel : JetBudget J nativeScale w.domain w.observations (terminalShapeModel w fr)
+      ((∑ l, (2:ℝ)^J*D l*((2:ℝ)^J*D l*(max 1 pulse)))+(2:ℝ)^J*(sh.reader:ℝ)*(2*main.choose)) :=
+    JetBudget.add op sub old (native_terminal_tensor_jet_price op sub app.shape.oldReading leading)
+  have backPrice := native_terminal_synthesis_jet_budget (J:=J) w.C cut read app.shape.valid.C_ge cutNN w fr rfl
+    op sub app.shape.valid.μ_pos app.shape.cutoff_range (fun l tag => pull (cutRows l tag)) measured
+  have built := native_terminal_tensor_jet_price op sub backPrice (JetBudget.add op sub delta refModel)
+  let T₀ := fun y => readTensor ((terminalCarrierFrame w fr y).comp (nativeHeldReciprocal fr w.C y))
+    ((shapeResidual w fr+terminalShapeModel w fr) y)
+  have same : EqOn (fun y => w.μ⁻¹ • nativeSecondFormArray ref y) T₀ w.domain := by
+    intro y hy
+    ext a b : 2
+    exact native_performed_full_normal_shape_recovery A c s F i app hc cap y hy a b
+  refine ⟨built.1.congr (fun _ hy => same hy),built.2.1,?_⟩
+  intro j hj y hy
+  rw [((same.eventuallyEq_of_mem (op.mem_nhds (sub hy))).iteratedFDeriv ℝ j).eq_of_nhds]
+  exact built.2.2 j hj y hy
+
+#print axioms exists_native_held_inverse_jet_price
+#print axioms native_terminal_synthesis_jet_budget
+#print axioms native_performed_full_normal_shape_jet_budget
+
 
 
 private theorem native_performed_reference_mean_chart_at_regular_fields
@@ -7102,6 +7472,40 @@ private theorem native_grouped_nominal_derivative_price
   exact (bound j key hk).trans ((le_max_right 0 (per j)).trans
     (Finset.single_le_sum (fun k _ => le_max_left 0 (per k)) (Finset.mem_univ j)))
 
+/-- The price and cap cover all requested derivative orders for the same incoming physical mark. -/
+private theorem native_grouped_incoming_radial_price_through (Jrad : ℕ)
+    (pad : M → Set Model)
+    (compact : ∀ i:Tg.ids, IsCompact (pad i.val.1))
+    (inChart : ∀ i:Tg.ids, pad i.val.1 ⊆ (ag.chart i).target)
+    (seen : ∀ i:Tg.ids, tsupport (ag.cutoff i) ⊆ pad i.val.1)
+    (φ : M → ℝ) (phaseReg : ContMDiff IM 𝓘(ℝ,ℝ) ∞ φ)
+    (weight : Fin 4 → M → ℝ) (weightReg : ∀ k, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight k))
+    (weightBound : ∀ k x, |weight k x|≤1) :
+    ∃ qRad : ℝ, 0<qRad ∧ ∃ rRad : ℝ, 0<rRad ∧ rRad≤1 ∧
+      ∀ (base pulse : Scale), (base:ℝ)≤rRad → (pulse:ℝ)≤base →
+      ∀ {N m' : ℕ} (data : Recipe M m' 4), data.weight=weight → data.pulsePhase=φ →
+      ∀ (cols : InitialColumns M N m' 4) (F : M → CriticalEmbedding.E N) (st : State M N)
+        (validAt : cols.Valid (n:=n) data F) (carried : Carries (n:=n) F st)
+        (i : Tg.ids) (S : Set Model), S⊆tsupport (ag.cutoff i) →
+        let mark := incomingPulseMark data cols F st validAt carried pulse
+        ∀ h≤Jrad, JetBudget h pulse (ag.chart i).target S (fun y => (mark ((ag.chart i).symm y)).val) qRad := by
+  classical
+  obtain ⟨qRad,hq,useWeight⟩ := incoming_radial_jet_prices 4 Jrad ag.chart ag.smoothChart
+    (fun i => pad i.val.1) (fun i => (ag.chart i).target) compact (fun i => (ag.chart i).open_target)
+    inChart (fun _ => Subset.rfl) φ phaseReg
+  obtain ⟨rRad,hr,one,read⟩ := useWeight weight weightReg weightBound
+  refine ⟨qRad,hq,rRad,hr,one,?_⟩
+  intro base pulse small below N m' data hw hp cols F st validAt carried i S hS
+  have obs : S ⊆ (ag.chart i).target ∩ pad i.val.1 := by
+    intro y hy
+    have hpad := seen i (hS hy)
+    exact ⟨inChart i hpad,hpad⟩
+  have full := read base pulse small below data hw hp cols F st validAt carried i
+    (ag.chart i).target S (ag.chart i).open_target Subset.rfl obs
+  intro h hh
+  exact ⟨full.1.of_le (by exact_mod_cast hh),full.2.1,
+    fun k hk y hy => full.2.2 k (hk.trans hh) y hy⟩
+
 private theorem native_grouped_incoming_radial_price
     (pad : M → Set Model)
     (compact : ∀ i:Tg.ids, IsCompact (pad i.val.1))
@@ -7118,20 +7522,15 @@ private theorem native_grouped_incoming_radial_price
         (i : Tg.ids) (S : Set Model), S⊆tsupport (ag.cutoff i) →
         let mark := incomingPulseMark data cols F st validAt carried pulse
         JetBudget 1 pulse (ag.chart i).target S (fun y => (mark ((ag.chart i).symm y)).val) qRad := by
-  classical
-  obtain ⟨qRad,hq,useWeight⟩ := incoming_radial_jet_prices 4 1 ag.chart ag.smoothChart
-    (fun i => pad i.val.1) (fun i => (ag.chart i).target) compact (fun i => (ag.chart i).open_target)
-    inChart (fun _ => Subset.rfl) φ phaseReg
-  obtain ⟨rRad,hr,one,read⟩ := useWeight weight weightReg weightBound
+  obtain ⟨qRad,hq,rRad,hr,one,read⟩ :=
+    native_grouped_incoming_radial_price_through (Tg:=Tg) (ag:=ag) 1
+      pad compact inChart seen φ phaseReg weight weightReg weightBound
   refine ⟨qRad,hq,rRad,hr,one,?_⟩
   intro base pulse small below N m' data hw hp cols F st validAt carried i S hS
-  apply read base pulse small below data hw hp cols F st validAt carried i
-    (ag.chart i).target S (ag.chart i).open_target Subset.rfl
-  intro y hy
-  have hpad := seen i (hS hy)
-  exact ⟨inChart i hpad,hpad⟩
+  exact read base pulse small below data hw hp cols F st validAt carried i S hS 1 le_rfl
 
 #print axioms native_grouped_nominal_derivative_price
+#print axioms native_grouped_incoming_radial_price_through
 #print axioms native_grouped_incoming_radial_price
 
 include b rawSmooth in
@@ -8202,7 +8601,7 @@ private theorem native_funded_grouped_mean_rooms
       (∀ k (S : Set Model), S⊆Ω → JetBudget J pulseWidth Ω S (fraction k ∘ (e.symm : Model→M)) 2)) :
     let nomTicket := native_grouped_nominal_derivative_price (Tg:=Tg) nom regOpen
     let Kname := nomTicket.choose
-    let radialTicket := native_grouped_incoming_radial_price (Tg:=Tg) (ag:=ag)
+    let radialTicket := native_grouped_incoming_radial_price_through (Tg:=Tg) (ag:=ag) (max 1 j)
       padM compactPad inChartPad seenPad innerData.pulsePhase
       ((contMDiff_pi_module_iff.mp solved.2.1) (Fin.last bCount)) weight fields.1
       (fun k x => (fields.2.1 k x).2)
@@ -8297,7 +8696,7 @@ private theorem native_funded_grouped_mean_rooms
   let allD := fun k : ℕ => if k=bCount+1 then finalDebit else pref k
   let allSl := fun k : ℕ => if k=bCount+1 then αt else historySlope α αp k
   have stageEq : path (bCount+1+1)=Fout := if_neg (by omega)
-  have readForApp := late.choose_spec.2.2 l Sl
+  obtain ⟨readForApp,readerForApp⟩ := late.choose_spec.2.2.choose_spec.2 l Sl
     (hK.trans (roomMaterialAt l).choose_spec.1.symm) (hO.trans (roomMaterialAt l).choose_spec.2.1.symm)
     (hI.trans (roomMaterialAt l).choose_spec.2.2.symm)
     bg rt (hist i) app.window A app.geometry
@@ -8392,8 +8791,9 @@ private theorem native_funded_grouped_mean_rooms
       Metric.closedBall_subset_closedBall
         (show rg.radius l.val/8≤rg.radius l.val by linarith [rg.positive l.val]) hz
     exact subset_tsupport _ ((rg.supported l.val z₀ hz').2.1.trans_ne one_ne_zero)
-  have radialBill := radialTicket.choose_spec.2.choose_spec.2.2 baseSel pulseWidth bRad pulseBelow
+  have radialOrders := radialTicket.choose_spec.2.choose_spec.2.2 baseSel pulseWidth bRad pulseBelow
     innerData rfl rfl columns initial prior valid carry i radSet cutRad
+  have radialBill := radialOrders 1 (le_max_left 1 j)
   have roomPaid (one:1≤j) := native_funded_grouped_paid_jet
     (Tg:=Tg) (ag:=ag) (ug:=ug) (rg:=rg) (sg:=sg) (material:=material)
     (b:=b) (hh:=hh) (rawSmooth:=rawSmooth) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
@@ -8613,7 +9013,7 @@ private theorem native_funded_rooms_from_tight_history
       (Donor:=Fin bCount) (Copy:=Fin 2) roomTable roomDebit (fun l=>(roomMaterialAt l).choose)
       j qFrame tol gain gainTol (lt_min (half_pos kp.choose_spec.1) (div_pos hηRow (by positivity))) hGain
     ∃ minimum : ℝ,1≤minimum ∧ ∀ held : ℝ,minimum≤held →
-    let radialTicket := native_grouped_incoming_radial_price (Tg:=Tg) (ag:=ag)
+    let radialTicket := native_grouped_incoming_radial_price_through (Tg:=Tg) (ag:=ag) (max 1 j)
       padM compactPad inChartPad seenPad (innerPulseRecipe «D» raw z m ρ θ ds χ ε held weight).pulsePhase
       ((contMDiff_pi_module_iff.mp solved.2.1) (Fin.last bCount)) weight fields.1 (fun k x => (fields.2.1 k x).2)
     let qRad := radialTicket.choose
@@ -9667,6 +10067,63 @@ private theorem native_fixed_body_spatial_column {Z : Type*}
       ((↑):body→Z) continuous_subtype_val (fun x hx θ=>⟨hx,inside x hx θ.property⟩)
 
 open CriticalEmbedding.Endpoint.GaussianPrimary in
+private theorem native_single_ground_profile {c:ℕ} (size:c=1)
+    {p:PolynomialMark (Fin c) n (criticalDim n)} {q:PolynomialMark (Fin 1) n (criticalDim n)}
+    (coord coord':Fin n→Model→L[ℝ]ℝ) (g:Fin c→ℕ) (g':Fin 1→ℕ)
+    (m:Fin c→Fin n→ℕ) (m':Fin 1→Fin n→ℕ) {χ ψ:Model→ℝ} (cutoff:χ=ψ)
+    (old:∀ j,g j=0 ∧ ∀ l,m j l=0) (ground:∀ j,g' j=0 ∧ ∀ l,m' j l=0)
+    (damp:p.damping=q.damping) (chirp:p.chirp=q.chirp)
+    (slots:∀ j,p.realCoeff j=q.realCoeff 0 ∧ p.imagCoeff j=q.imagCoeff 0)
+    (im:Bool) (ρ:ℝ) :
+    growingPrimaryProfile p χ coord g m true im ρ=growingPrimaryProfile q ψ coord' g' m' true im ρ := by
+  subst c
+  have re : p.realCoeff=q.realCoeff := by
+    funext j
+    have same : j=(0:Fin 1) := Subsingleton.elim _ _
+    simpa only [same] using (slots j).1
+  have imag : p.imagCoeff=q.imagCoeff := by
+    funext j
+    have same : j=(0:Fin 1) := Subsingleton.elim _ _
+    simpa only [same] using (slots j).2
+  funext y
+  simp only [growingPrimaryProfile_eq,PolynomialMark.chirped,PolynomialMark.polynomial,damp,chirp,cutoff,
+    fun j=>(old j).1,fun j=>(old j).2,fun j=>(ground j).1,fun j=>(ground j).2,
+    pow_zero,Finset.prod_const_one,re,imag]
+
+private theorem native_sampled_fixed_source (S:FixedGaussianSite n M) (J:ℕ) (price:ℝ≥0)
+    (realJets:ForcingJet (J+1) (⟨1,one_pos⟩ : {b:ℝ // 0<b}) univ (GaussianPrimary.offset S.center S.width '' S.footprint)
+      (fun y=>GaussianPrimary.envelope y • S.realProfile y) price)
+    (imagJets:ForcingJet (J+1) (⟨1,one_pos⟩ : {b:ℝ // 0<b}) univ (GaussianPrimary.offset S.center S.width '' S.footprint)
+      (fun y=>GaussianPrimary.envelope y • S.imagProfile y) price) :
+    ∃ raw:SampledGaussianMaterial S.chart S.footprint S.realPosition S.imagPosition
+        (S.materialPhase ∘ (S.chart.symm:Model→M)) ((S.width:ℝ)^2) J,
+      raw.center=S.center ∧ raw.spatial=S.width ∧ raw.frequency=S.covector ∧ raw.profile=price ∧
+        raw.realShape=S.realProfile ∧ raw.imagShape=S.imagProfile := by
+  let phase := extendMaterialPhase S.localPhase
+  let raw : SampledGaussianMaterial S.chart S.footprint S.realPosition S.imagPosition
+      (S.materialPhase ∘ (S.chart.symm:Model→M)) ((S.width:ℝ)^2) J :=
+    { center := S.center
+      frequency := S.covector
+      spatial := S.width
+      width := rfl
+      realShape := S.realProfile
+      imagShape := S.imagProfile
+      native := phase.buffer
+      normalized := univ
+      openNative := phase.openBuffer
+      openNormalized := isOpen_univ
+      marked := fun _ hx=>phase.bodyIn (Or.inl hx)
+      target := phase.domainIn
+      maps := fun _ _=>mem_univ _
+      phase := phase.agrees
+      realPosition := fun y hy=>(S.real_placement.2.2 y (phase.domainIn hy)).eq_of_nhds
+      imagPosition := fun y hy=>(S.imag_placement.2.2 y (phase.domainIn hy)).eq_of_nhds
+      profile := price
+      realJets := realJets
+      imagJets := imagJets }
+  exact ⟨raw,rfl,rfl,rfl,rfl,rfl,rfl⟩
+
+open CriticalEmbedding.Endpoint.GaussianPrimary in
 private abbrev native_centered_ground_menu {Z:Type*} [NormedAddCommGroup Z]
     [NormedSpace ℝ Z] [FiniteDimensional ℝ Z] (body:Set Z)
     (T:GrowingPrimaryMenu (Fin 1) (ℝ×(Model×Z)) n) (offset:Model→Z)
@@ -10640,7 +11097,49 @@ private abbrev native_prepaid_template_columns
             (fun (J:ℕ) (Y:Set Model)=>(materials s t).2.2.2 x hx θ.val θ.property d bounded J (d^ν) hρ Y)
         And.intro hρ (And.intro scale.2 original)
       And.intro (lt_min zero_lt_one available.choose_spec.1) uniform
-    And.intro (fun (s:↥participants) (t:↥(tags s.val))=>(source s t).1) (And.intro place (And.intro column (And.intro family schedule)))
+    let profileCost := fun (J:ℕ) (s:↥participants) (t:↥(tags s.val)) =>
+      (materials s t).1.choose_spec.choose.positionPrice (J+1)
+    let price := fun J:ℕ => ∑ s:↥participants,∑ t:↥(tags s.val),profileCost J s t
+    let bound (J:ℕ) (s:↥participants) (t:↥(tags s.val)) : profileCost J s t≤price J :=
+      (Finset.single_le_sum (s:=Finset.univ) (f:=profileCost J s) (fun _ _=>zero_le _) (Finset.mem_univ t)).trans
+        (Finset.single_le_sum (s:=Finset.univ) (f:=fun s=>∑ t:↥(tags s.val),profileCost J s t)
+          (fun _ _=>zero_le _) (Finset.mem_univ s))
+    let sampled := fun (x:Model) (hx:x∈K₀) (d:{b:ℝ // 0<b}) (short:(d:ℝ)≤1)
+        (ρ:ℝ) (positive:0<ρ) (unit:ρ≤1) (small:|(d:ℝ)/ρ|≤tube.cap)
+        (s:↥participants) (t:↥(tags s.val)) (θ:↥(srcBody s t)) (J:ℕ) =>
+      let raw := (source s t).1
+      let P := raw.choose
+      let T₀ := (materials s t).1.choose_spec.choose
+      let ground := (materials s t).1.choose_spec.choose_spec
+      let m := P.mark θ (d,x)
+      let paid := raw.choose_spec.2.2.2 x hx θ (d:ℝ)
+      let receipt := place x hx d ρ positive.ne' small s t θ
+      let S := receipt.choose
+      let real := receipt.choose_spec.2.2.2.2.2.2.1
+      let imag := receipt.choose_spec.2.2.2.2.2.2.2.1
+      let shape := fun im:Bool=>native_single_ground_profile (p:=m) raw.choose_spec.1 P.coordinate T₀.coordinate
+        P.grade T₀.grade P.multi T₀.powers (raw.choose_spec.2.1.trans ground.2.1.symm)
+        raw.choose_spec.2.2.1 ground.2.2.1 paid.2.2.2.1 paid.2.2.2.2.1 paid.2.2.2.2.2 im ρ
+      let multiply := fun (f:Model→CriticalEmbedding.E (criticalDim n)) (u:Model)=>GaussianPrimary.envelope u • f u
+      let re := (congrArg multiply real).trans (shape false)
+      let im := (congrArg multiply imag).trans (shape true)
+      let jets := (materials s t).2.2.2 x hx θ.val θ.property (d:ℝ) ⟨d.property.le,short⟩ (J+1) ρ ⟨positive.le,unit⟩
+        (GaussianPrimary.offset S.center S.width '' S.footprint)
+      let output := native_sampled_fixed_source S J (profileCost J s t)
+        (by rw [re]; exact jets.2 true false) (by rw [im]; exact jets.2 true true)
+      let cost : output.choose.profile≤price J := output.choose_spec.2.2.2.1.le.trans (bound J s t)
+      And.intro output cost
+    let power := fun (ν:ℝ) (hν:0≤ν) (short:ν<1) =>
+      let original := schedule ν hν short
+      let realized := fun (d:ℝ) hd =>
+        let reached := original.2 d hd
+        let p : {b:ℝ // 0<b} := ⟨d,hd.1⟩
+        let small : d≤1 := hd.2.trans (min_le_left _ _)
+        fun (x:Model) (hx:x∈K₀) (s:↥participants) (t:↥(tags s.val)) (θ:↥(srcBody s t)) (J:ℕ) =>
+          sampled x hx p small (d^ν) (Real.rpow_pos_of_pos hd.1 ν) reached.1.2 reached.2.1 s t θ J
+      And.intro original.1 realized
+    let tables := And.intro bound (And.intro sampled power)
+    And.intro (And.intro (fun (s:↥participants) (t:↥(tags s.val))=>(source s t).1) (And.intro place (And.intro column (And.intro family schedule)))) tables
   And.intro (And.intro (And.intro (And.intro aggregate positions) covers) ground) actual
 
 open scoped ENNReal in
@@ -10883,9 +11382,9 @@ theorem native_funded_room_signed_primary_column
 
 #print axioms native_funded_room_signed_primary_column
 
-/-- The real and imaginary fields of the selected ground material are global
-smooth positions on the original manifold, with their source and observer jets. -/
-abbrev native_funded_room_fixed_ground_positions
+/-- Each actual placed quadrature site carries its normalized sampled Gaussian
+profiles at every finite order, with one price across the paid finite labels. -/
+abbrev native_funded_room_sampled_ground_material
     (shared : ∀ i k:Tg.ids,i.val.1=k.val.1 → (Tg.center i:M)=(Tg.center k:M))
     (cW : ∀ i l,IsCompact (W i l))
     (regNom : ∀ i,ContDiffOn ℝ ∞ (nom i) (Tg.smoothDomain i))
@@ -10997,7 +11496,36 @@ abbrev native_funded_room_fixed_ground_positions
       augmented.2 (fun z hz => ((smoothNow.contMDiffAt.comp z (contMDiffAt_symm_of_mem_maximalAtlas chart
         (upd.inside (atState.choose_spec.1 hz)))).contDiffAt).of_le (by simp))
     let chart := nativeChart_mem_maximalAtlas (ag.smoothChart i) (centers i) terminalWidth
-    And.intro (And.intro (And.intro (And.intro supported normal) data.2) ground.2) (fixed.2 chart)
+    let actual := fixed.2 chart
+    And.intro (And.intro (And.intro (And.intro (And.intro supported normal) data.2) ground.2) actual.1) actual.2
+
+#print axioms native_funded_room_sampled_ground_material
+
+/-- The real and imaginary fields of the selected ground material are global
+smooth positions on the original manifold, with their source and observer jets. -/
+abbrev native_funded_room_fixed_ground_positions
+    (shared : ∀ i k:Tg.ids,i.val.1=k.val.1 → (Tg.center i:M)=(Tg.center k:M))
+    (cW : ∀ i l,IsCompact (W i l))
+    (regNom : ∀ i,ContDiffOn ℝ ∞ (nom i) (Tg.smoothDomain i))
+    (regFast : ∀ i,ContinuousOn (HistFast i) (Tg.smoothDomain i))
+    (gmPos : ∀ v:Fibre,v≠0 → 0<gm v v) (one : 1≤j)
+    (haar : ∀ i s w d,(μ i s w d).IsAddHaarMeasure)
+    (compactBody : ∀ i s w d,IsCompact (L i s w d)) (mass : ∀ i s w d,0<μ i s w d (L i s w d))
+    (bought : RoomBook) (spent : SpentRoom bought) :=
+  let funded := native_funded_room_sampled_ground_material
+    (Tg:=Tg) (ag:=ag) (ug:=ug) (rg:=rg) (sg:=sg) (jg:=jg)
+    (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+    (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
+    (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (names:=names) (doors:=doors)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (fund:=fund) (cap:=cap) (τ:=τ)
+    (subK:=subK) (gm:=gm) (coords:=coords) (μ:=μ) (L:=L)
+    (ord:=ord) (frame:=frame) (nom:=nom) (starts:=starts) (j:=j)
+    (ηRow:=ηRow) (r:=r) (tol:=tol) (Kname:=Kname) (qRad:=qRad) (high:=high)
+    shared cW regNom regFast gmPos one haar compactBody mass bought spent
+  fun mOrd requestedN centers l rawForce hr x hx state low b₀ hb h1 hs D₀ a ha har {dim} coordinates =>
+    let data := funded mOrd requestedN centers l rawForce hr x hx state low b₀ hb h1 hs D₀ a ha har
+      (dim:=dim) coordinates
+    data.1
 
 #print axioms native_funded_room_fixed_ground_positions
 
@@ -11466,7 +11994,7 @@ theorem native_grouped_cell_book_and_funded_history_with_entrance
               (Donor:=Fin bCount) (Copy:=Fin 2) roomTable roomDebit (fun l=>(roomMaterialAt l).choose)
               j qFrame tol gain gainTol (lt_min (half_pos kp.choose_spec.1) (div_pos hηRow (by positivity))) hGain
             ∃ minimum : ℝ,1≤minimum ∧ ∀ held : ℝ,minimum≤held →
-            let radialTicket := native_grouped_incoming_radial_price (Tg:=Tg) (ag:=ag)
+            let radialTicket := native_grouped_incoming_radial_price_through (Tg:=Tg) (ag:=ag) (max 1 j)
               padM compactPad inChartPad seenPad (innerPulseRecipe «D» raw z m ρ θ ds χ ε held weight).pulsePhase
               ((contMDiff_pi_module_iff.mp solved.2.1) (Fin.last bCount)) weight fields.1 (fun k x => (fields.2.1 k x).2)
             let qRad := radialTicket.choose
@@ -11840,7 +12368,7 @@ theorem native_grouped_cell_book_and_funded_history
               (Donor:=Fin bCount) (Copy:=Fin 2) roomTable roomDebit (fun l=>(roomMaterialAt l).choose)
               j qFrame tol gain gainTol (lt_min (half_pos kp.choose_spec.1) (div_pos hηRow (by positivity))) hGain
             ∃ minimum : ℝ,1≤minimum ∧ ∀ held : ℝ,minimum≤held →
-            let radialTicket := native_grouped_incoming_radial_price (Tg:=Tg) (ag:=ag)
+            let radialTicket := native_grouped_incoming_radial_price_through (Tg:=Tg) (ag:=ag) (max 1 j)
               padM compactPad inChartPad seenPad (innerPulseRecipe «D» raw z m ρ θ ds χ ε held weight).pulsePhase
               ((contMDiff_pi_module_iff.mp solved.2.1) (Fin.last bCount)) weight fields.1 (fun k x => (fields.2.1 k x).2)
             let qRad := radialTicket.choose
