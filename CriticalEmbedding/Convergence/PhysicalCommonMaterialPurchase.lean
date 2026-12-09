@@ -742,6 +742,55 @@ structure CommonGridTerminalHistory where
     Nonempty (CommonGridTerminalMeanGeometry (q := q) j β u inverse kernel cost site phase wave r m
       o b box U cover (s.output j β u) (t.output j β u) 2 (terminalRow 2))
 
+/-- The fourth material supplier may use the paid normalized tensor of the
+two preceding returns on the same charts and their actual row receipts. -/
+structure CommonGridTerminalFourthSourceGeometry where
+  first : CommonGridTerminalMeanGeometry (q := q) j β u inverse kernel cost site phase wave r m
+    o b box U cover U U 0 (terminalRow 0)
+  second : ∀ (s : stage₃ 0 U U), receipt₃ s → ∀ D : raw₃ U U 0, rowReceipt₃ 0 U U D s →
+    Nonempty (CommonGridTerminalWordGeometry (q := q) j β u inverse kernel cost site phase wave r m
+      o b box U cover (s.output j β u) U 1 (terminalRow 1))
+  third : ∀ (s : stage₃ 0 U U) (t : stage₃ 1 (s.output j β u) U), receipt₃ s → receipt₃ t →
+    ∀ (D : raw₃ U U 0) (E : raw₃ (s.output j β u) U 1),
+    rowReceipt₃ 0 U U D s → rowReceipt₃ 1 (s.output j β u) U E t → (t.output j β u).weight.mean = 0 →
+    let T := mixedFourthZeroTensor L₃ U (s.output j β u) (t.output j β u)
+    let A₀ := (site.amplitude^(blockExponent r))^(-3:ℝ)*site.amplitude^(-(blockExponent r/32))
+    let w : Pos := ⟨Real.sqrt (site.amplitude^(blockExponent r)),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
+    (∀ a z, z ∈ (L₃).obs a → ∃ O : Set X, IsOpen O ∧ z ∈ O ∧ O ⊆ ((L₃).chart a).target ∧
+      ForcingJet (order₃ 2) w O {z} (A₀⁻¹ • chartTensorField ((L₃).chart a) T.val) 1) →
+    (∀ ob : OpenPartialHomeomorph M X, ob ∈ maximalAtlas IM ∞ M →
+      ContDiffOn ℝ ∞ (A₀⁻¹ • chartTensorField ob T.val) ob.target) →
+    Nonempty (CommonGridTerminalMeanGeometry (q := q) j β u inverse kernel cost site phase wave r m
+      o b box U cover (s.output j β u) (t.output j β u) 2 (terminalRow 2))
+
+/-- Use the band, determinant and material phase identities stored on the
+actual second return to pay the fourth tensor and its global regularity. -/
+def CommonGridTerminalHistory.of_fourth_source_geometry
+    (G : CommonGridTerminalFourthSourceGeometry (q := q) j β u inverse kernel cost terminalRow
+      site phase wave r m o b box U cover)
+    (width : site.exponent = blockExponent r+2*(P₃).β)
+    (cap : site.amplitude ≤ commonMaterialGridCap (κ := κ) (q := q)
+      j β u inverse kernel cost site.atlas w₃ r m)
+    (many : cover.countRate ≤ cost.primaryCount.coefficient)
+    (loss : (cover.loss:ℝ) ≤ (cost.primaryCount.loss:ℝ)*((P₃).β+(P₃).η))
+    (primaryMean : U.weight.mean = 0) (primary : vel₃ U 2 0) :
+    CommonGridTerminalHistory (q := q) j β u inverse kernel cost terminalRow
+      site phase wave r m o b box U cover where
+  first := G.first
+  second := G.second
+  third := by
+    intro s t hs ht D E rs rt zero
+    have paid := MaterialGridReturn.normalized_fourth_tensor_under_common_cap
+      (κ := κ) (q := q) (j := j) (β := β) (u := u) (inverse := inverse) (kernel := kernel) (cost := cost)
+      (site := site) (phase := phase) (wave := wave) (r := r) (m := m) (box := box) (U := U) (cover := cover)
+      s t hs ht.1 width cap many loss primaryMean primary
+    apply G.third s t hs ht D E rs rt zero paid
+    intro ob maximal
+    refine mixed_fourth_zero_tensor_regular L₃ U (s.output j β u) (t.output j β u) _ ?_ ob maximal
+    intro a z hz
+    obtain ⟨O,opened,hit,_,jet⟩ := paid a z hz
+    exact ⟨O,opened,hit,jet.smooth⟩
+
 /-- The paid factory at the run's fixed primary count uses the actual three
 stage words, with their original receipts passed to the later suppliers. -/
 theorem CommonGridTerminalHistory.exists_paid_stages
@@ -927,6 +976,16 @@ def TerminalMaterialRunReadings (out : ℕ) (K E₀ : ℝ) : Prop :=
     ∀ a z, z ∈ (L₃).obs a → Nonempty (QuarticWeightPrices 0 0 U.weight (L₃).reference ((L₃).chart a) z
       out (Real.sqrt site.amplitude) (L₃).σ site.amplitude (L₃).δ K E₀)
 
+def TerminalFourthSourceRunReadings (out : ℕ) (K E₀ : ℝ) : Prop :=
+  ∃ (U : Weight) (cover : MixedPrimaryCover L₃ U),
+    cover.countRate ≤ cost.primaryCount.coefficient ∧
+    (cover.loss:ℝ) ≤ (cost.primaryCount.loss:ℝ)*((P₃).β+(P₃).η) ∧
+    (∀ i : Fin 3, vel₃ U i 0) ∧ U.weight.mean = 0 ∧
+    Nonempty (CommonGridTerminalFourthSourceGeometry (q := q) j β u inverse kernel cost terminalRow site phase wave
+      r m o b box U cover) ∧
+    ∀ a z, z ∈ (L₃).obs a → Nonempty (QuarticWeightPrices 0 0 U.weight (L₃).reference ((L₃).chart a) z
+      out (Real.sqrt site.amplitude) (L₃).σ site.amplitude (L₃).δ K E₀)
+
 end ThreeWeights
 
 section TerminalRunFactory
@@ -953,6 +1012,42 @@ def PhysicalIterationStandard.TerminalRunSupply
     let mesh := grid.choose
     let boxes := grid.choose_spec.2.2.2 origin
     TerminalMaterialRunReadings (q := q) j β u gR gC cost terminalRow base phase wave r m origin mesh boxes.choose out K E₀
+
+def PhysicalIterationStandard.TerminalFourthSourceSupply
+    (std : PhysicalIterationStandard base.atlas base.center base.scale base.smallScale B metric Fstar σ r p)
+    (same : base.amplitude = p.amplitude) (exp : (B r).ε = blockExponent r/2048)
+    (cap : base.amplitude ≤ commonMaterialGridCap (κ := κ) (q := q) j β u gR gC cost base.atlas gwin r m)
+    (width : base.exponent = blockExponent r+2*(gP).β)
+    (carry : ∀ a, tsupport (base.atlas.part a) ⊆ base.window a) (out : ℕ) (K E₀ : ℝ) : Prop :=
+  ∃ (phase : κ → M → ℝ) (wave : κ → ℝ) (origin : ι → X),
+    let grid := PhysicalIterationStandard.exists_prepaid_terminal_material_stages
+      (κ := κ) (q := q) (j := j) (β := β) (u := u) (inverse := inverse) (kernel := kernel)
+      (cost := cost) (terminalRow := terminalRow) (site := base) (phase := phase) (wave := wave)
+      (r := r) (m := m) std same exp cap width carry
+    let mesh := grid.choose
+    let boxes := grid.choose_spec.2.2.2 origin
+    TerminalFourthSourceRunReadings (q := q) j β u gR gC cost terminalRow base phase wave r m origin mesh boxes.choose out K E₀
+
+/-- The original terminal run factory, using observations of the fourth
+source on its actual chosen mesh. -/
+theorem PhysicalIterationStandard.TerminalRunSupply.of_fourth_source_geometry
+    {std : PhysicalIterationStandard base.atlas base.center base.scale base.smallScale B metric Fstar σ r p}
+    {same : base.amplitude = p.amplitude} {exp : (B r).ε = blockExponent r/2048}
+    {cap : base.amplitude ≤ commonMaterialGridCap (κ := κ) (q := q) j β u gR gC cost base.atlas gwin r m}
+    {width : base.exponent = blockExponent r+2*(gP).β}
+    {carry : ∀ a, tsupport (base.atlas.part a) ⊆ base.window a} {out : ℕ} {K E₀ : ℝ}
+    (read : PhysicalIterationStandard.TerminalFourthSourceSupply (κ := κ) (q := q) (j := j) (β := β) (u := u)
+      (inverse := inverse) (kernel := kernel) (cost := cost) (terminalRow := terminalRow)
+      (base := base) (m := m) std same exp cap width carry out K E₀) :
+    PhysicalIterationStandard.TerminalRunSupply (κ := κ) (q := q) (j := j) (β := β) (u := u)
+      (inverse := inverse) (kernel := kernel) (cost := cost) (terminalRow := terminalRow)
+      (base := base) (m := m) std same exp cap width carry out K E₀ := by
+  obtain ⟨phase,wave,origin,U,cover,many,loss,velocity,zero,⟨G⟩,primaryPaid⟩ := read
+  refine ⟨phase,wave,origin,U,cover,many,loss,velocity,zero,⟨?_⟩,primaryPaid⟩
+  exact CommonGridTerminalHistory.of_fourth_source_geometry
+    (j := j) (β := β) (u := u) (inverse := gR) (kernel := gC) (cost := cost) (terminalRow := terminalRow)
+    (site := base) (phase := phase) (wave := wave) (r := r) (m := m) (U := U) (cover := cover)
+    (o := origin) (b := _) (box := _) G width cap many loss zero (velocity 2)
 
 theorem PhysicalIterationStandard.TerminalRunSupply.paid
     {std : PhysicalIterationStandard base.atlas base.center base.scale base.smallScale B metric Fstar σ r p}
@@ -3464,6 +3559,126 @@ theorem exists_short_seed_chart_priced_terminal_material_run_with_metric (hn : 7
   have paid := buy a small F₀ width slope prefix slopes measured
   exact install later debit width slope m J₀ μ regular grade hμ hμ1 slopes widths paid
 
+/-- The fourth terminal material supplier receives the normalized tensor of
+the actual two returns at unit cost in the chart-priced run. -/
+theorem exists_short_seed_chart_priced_terminal_run_with_fourth_source (hn : 7 ≤ n)
+    (A : BufferedScalarAtlas ι n M) (hA : ∀ i w, |A.cutoff i w| ≤ 1)
+    (g auxiliary : Reference.Draft.Metric n M) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+    let d := fun x y : M ↦ (riemannianEDist IM x y).toReal
+    let project := Reference.criticalHeightReadout n hn
+    ∃ seed : M → Y, ContMDiff IM 𝓘(ℝ,Y) ∞ seed ∧ Topology.IsClosedEmbedding seed ∧
+      (∀ x, Function.Injective (mfderiv IM 𝓘(ℝ,Y) seed x)) ∧
+      (∀ x v, (1/2:ℝ)*g.inner x v v ≤ g.inner x v v - inducedMetric (I := IM) seed x v v) ∧
+    ∃ cb db upper floor ρ : ℝ, Reference.Draft.heightMargins (project ∘ seed) d cb db ∧ 0 < upper ∧ 0 < floor ∧
+      ∃ hρ : 0 < ρ, ρ ≤ 1 ∧
+      ∀ (windows : MixedPriceGeometry A) (carry : ∀ a, tsupport (A.part a) ⊆ windows.window a)
+        (demand : ℕ → ℕ) (baseRows : ℕ → Fin 3 → MixedInverseRates)
+        (baseKernel : ℕ → Fin 3 → MaterialGridKernelCosts) (row : ℕ → Fin 3 → ℝ≥0)
+        (bills : ℕ → NativeGridSeedCosts) (primaryMove primaryError : ℕ → ℝ),
+        let output := fun r : ℕ ↦ Checks.outputGrade (blockExponent (r+1))
+        let top := fun r ↦ max (output r) (demand r)
+        let books := fun r i ↦ terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)
+        let rows := fun r i ↦ (books r i).1
+        let kernel := fun r i ↦ (books r i).2
+        let inputRates : ℕ → Fin 3 → MixedInverseRates := fun r i ↦ MaterialGridKernelCosts.rates u (rows r i)
+        let params := fun r ↦ pricedGridParameters (κ := κ) (q := q) j β u A windows r (top r) (inputRates r) (bills r)
+        let analytic := fun r ↦ commonMaterialGridCap (κ := κ) (q := q)
+          j β u (rows r) (kernel r) (bills r) A windows r (top r)
+        let ha : ∀ r, 0 < analytic r := fun r ↦ (commonMaterialGridCap_spec (κ := κ) (q := q)
+          j β u (rows r) (kernel r) (bills r) A windows r (top r)).1
+        ∃ (B : ℕ → TransferBlock)
+          (shape : ∀ r, (B r).grade = Checks.outputGrade (blockExponent r) ∧ (B r).ε = blockExponent r/2048 ∧
+            CorrectionSourceObservation A (B r) (quarticFeedbackOrder (top r) (nativeGridFeedbackDepth n r))),
+          let threshold := physicalUniformThreshold A B analytic ρ hρ
+          let h := physicalInitialAmplitude A B analytic ρ hρ
+          let hp : 0 < h := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).1
+          let hsmall : h < 1 := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).2.1.trans_lt (by norm_num)
+          ∃ η : ℝ, 0 < η ∧ ∀ (m : ℕ) (rate : ℕ → ℝ≥0), ∃ ampCap : ℝ, 0 < ampCap ∧
+            ∀ a : ℝ≥0, (a:ℝ) ≤ ampCap → ∀ (later : ℕ → M → Y)
+              (debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M)
+              (width : ℕ → Pos) (slope : ℕ → ℝ) (J₀ : ℕ) (μ : ℝ),
+              let F₀ : ℕ → M → Y := fun | 0 => seed | k+1 => later k
+              (∀ i < m, ContMDiff IM 𝓘(ℝ,Y) ∞ (later i)) → (B 0).grade ≤ J₀ →
+              ∀ (hμ : 0 < μ) (hμ1 : μ ≤ 1), (∀ i < m, 0 < slope i) → (∀ i < m, (width i : ℝ) ≤ 1) →
+              (∀ j < m, ∀ i z, z ∈ tsupport (A.cutoff i) →
+                ‖(F₀ (j+1)-F₀ j) ((A.chart i).symm z)‖ ≤ (width j:ℝ)*((a:ℝ)*rate j) ∧
+                ‖fderiv ℝ ((F₀ (j+1)-F₀ j) ∘ ((A.chart i).symm : X → M)) z‖ ≤ (a:ℝ)*rate j) →
+              (∀ x v, |(originalResidual g (F₀ 0) x v v - ∑ i ∈ Finset.range m, debit i x v v)/μ^2| ≤
+                η*g.inner x v v) →
+              (∀ i < m, ∀ x v, |ActualMetricHistory.stageError F₀ debit slope i x v v| ≤
+                initialStageTolerance μ slope m η i*g.inner x v v) →
+              ∃ I : Endpoint.FiniteInstallationTo auxiliary (project ∘ F₀ 0) project (F₀ m) (cb/2) (db/4),
+                I.K = m ∧ I.F = F₀ ∧ I.U = (fun i ↦ F₀ (i+1) - F₀ i) ∧
+                ∃ smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ (F₀ m),
+                ∀ cap : ℝ, 0 < cap → ∃ s : Pos, (s : ℝ) ≤ cap ∧ ∃ hs : (s : ℝ) ≤ 1,
+                ∀ c : ι → X,
+                let σ := (s : ℝ)*μ
+                (∀ r (p : PhysicalIterationState (n := n) (M := M)),
+                  ∀ std : PhysicalIterationStandard A c s hs B g (F₀ m) σ r p,
+                  p.amplitude ≤ threshold r → ∀ small : p.amplitude ≤ analytic r, ‖p.low A c s‖ < ρ →
+                  let D := originalTransferDemand g (installedPosition (F₀ m) p.position σ) σ p.amplitude
+                  let G := TransferAtlas.ofBufferedScalarAtlas A c s hs
+                  let pair := smoothedCorrectionPair (B r).grade (p.width*p.amplitude^(B r).ε)
+                    G.part G.chart G.cutoff p.position D
+                  PhysicalImmersionGuard A c s μ upper floor (F₀ m) p.position →
+                  PhysicalImmersionGuard A c s μ upper floor (F₀ m) pair.1 →
+                  Reference.Draft.heightMargins (project ∘ installedPosition (F₀ m) p.position σ) d ((cb/2)/2) ((db/2)/2) →
+                  Reference.Draft.heightMargins (project ∘ installedPosition (F₀ m) pair.1 σ) d ((cb/2)/2) ((db/2)/2) →
+                  let base := physicalMixedSite A windows c s hs (B r) g (F₀ m) smooth μ hμ hμ1
+                    r (params r).β (params r).beta_pos.le (params r).fine_width p
+                    (fun (_ : ι) (_ : κ) (_ : X) ↦ 0) (fun _ _ ↦ 1)
+                  PhysicalIterationStandard.TerminalFourthSourceSupply (κ := κ) (q := q) (j := j) (β := β) (u := u)
+                    (inverse := baseRows r) (kernel := baseKernel r) (cost := bills r) (terminalRow := row r)
+                    (base := base) (m := top r) std rfl (shape r).2.1 small rfl carry
+                    (output r) (primaryMove r) (primaryError r)) →
+                ∃ (entry : ℕ → ℕ) (state : ℕ → PhysicalIterationState (n := n) (M := M)),
+                  entry 0 = 0 ∧ StrictMono entry ∧ state 0 = PhysicalIterationState.first h hp hsmall ∧
+                  (∀ i, PhysicalFiniteStep A c s hs B g (F₀ m) σ (fun r ↦ (params r).β) threshold ρ
+                    (stageIndex entry i) (state i) (state (i+1))) ∧
+                  (∀ i, ‖(state i).low A c s‖ < ρ/4) ∧
+                  let maps := fun i ↦ installedPosition (F₀ m) (state i).position σ
+                  let moves := fun i ↦ σ • PhysicalIterationState.move (state i) (state (i+1))
+                  let P := fun x ↦ maps 0 x + ∑' i, moves i x
+                  let t := fun i ↦ ((B (stageIndex entry i)).velocityPrice : ℝ)*(state i).amplitude^(1/3 : ℝ)
+                  let tail := fun N ↦ (1/2 : ℝ)^(stageIndex entry N)*(ρ/4)
+                  let price := physicalRunMetricPrice A auxiliary
+                  Endpoint.PrescribedMetricWitness g P ∧ PhysicalRunChartConvergence maps moves t tail ∧
+                    PhysicalRunHeightConvergence (fun i ↦ project ∘ maps i) (project ∘ P) d tail
+                      (‖project‖*(price*μ)) (‖project‖*(price*σ)) (ρ/4) (cb/2) (db/2) := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+  obtain ⟨seed,smoothSeed,embedded,seedRank,reserve,cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,run⟩ :=
+    exists_short_seed_chart_priced_terminal_material_run_with_metric (κ := κ) (q := q) j β u hn A hA g auxiliary
+  refine ⟨seed,smoothSeed,embedded,seedRank,reserve,cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,?_⟩
+  intro windows carry demand baseRows baseKernel row bills primaryMove primaryError output top books rows kernels
+    inputRates params analytic ha
+  obtain ⟨B,shape,installed⟩ := run windows carry demand baseRows baseKernel row bills primaryMove primaryError
+  refine ⟨B,shape,?_⟩
+  intro threshold h hp hsmall
+  obtain ⟨η,positive,buy⟩ := installed
+  refine ⟨η,positive,?_⟩
+  intro m rate
+  obtain ⟨ampCap,hcap,bounded⟩ := buy m rate
+  refine ⟨ampCap,hcap,?_⟩
+  intro a small later debit width slope J₀ μ F₀ regular grade hμ hμ1 slopes widths measured source errors
+  obtain ⟨I,length,path,moves,smooth,scales⟩ :=
+    bounded a small later debit width slope J₀ μ regular grade hμ hμ1 slopes widths measured source errors
+  refine ⟨I,length,path,moves,smooth,?_⟩
+  intro limit positiveLimit
+  obtain ⟨s,scap,hs,atCenter⟩ := scales limit positiveLimit
+  refine ⟨s,scap,hs,?_⟩
+  intro c σ supply
+  apply atCenter c
+  intro r p std entry smallGrid low D G pair rawGuard smoothed rawHeight smoothedHeight
+  let base := physicalMixedSite A windows c s hs (B r) g (F₀ m) smooth μ hμ hμ1
+    r (params r).β (params r).beta_pos.le (params r).fine_width p
+    (fun (_ : ι) (_ : κ) (_ : X) ↦ 0) (fun _ _ ↦ 1)
+  exact PhysicalIterationStandard.TerminalRunSupply.of_fourth_source_geometry
+    (κ := κ) (q := q) (j := j) (β := β) (u := u) (inverse := baseRows r) (kernel := baseKernel r)
+    (cost := bills r) (terminalRow := row r) (base := base) (m := top r) (std := std) (same := rfl)
+    (exp := (shape r).2.1) (cap := smallGrid) (width := rfl) (carry := carry)
+    (supply r p std entry smallGrid low rawGuard smoothed rawHeight smoothedHeight)
+
 end PrepaidPhysicalRun
 
 #print axioms exists_prepaid_material_installation_run_with_metric
@@ -3473,6 +3688,9 @@ end PrepaidPhysicalRun
 #print axioms PhysicalIterationStandard.TerminalRunSupply.paid
 #print axioms exists_short_seed_terminal_material_run_of_smooth_prefix
 #print axioms exists_short_seed_chart_priced_terminal_material_run_with_metric
+#print axioms CommonGridTerminalHistory.of_fourth_source_geometry
+#print axioms PhysicalIterationStandard.TerminalRunSupply.of_fourth_source_geometry
+#print axioms exists_short_seed_chart_priced_terminal_run_with_fourth_source
 
 #print axioms exists_raw_metricRowRightInverse_value_price
 #print axioms MixedIntegerWord.Raw.adjoint_floor

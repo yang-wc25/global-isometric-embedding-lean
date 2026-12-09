@@ -592,6 +592,131 @@ theorem exists_original_installation_guarded_quartic_run_with_metric {a : ℕ}
   exact run B grades heps β analytic ha hβ0 hβ c s hs observe μ hμ hμ1 (F m) smooth installed
     relative h hp hsmall (initial c).entrance packets
 
+/-- When each map of a performed prefix has the same projected height,
+the actual increments have identically zero projected values and
+derivatives, regardless of their size in the other coordinates. -/
+theorem exists_physicalInstallationTo_of_preserved_height {a : ℕ}
+    (auxiliary : Reference.Draft.Metric n M) (project : Y →L[ℝ] E a)
+    (H : M → E a) (F : ℕ → M → Y) (m : ℕ) {L η : ℝ} (hL : 0 ≤ L) (hη : 0 ≤ η)
+    (held : ∀ j ≤ m, project ∘ F j = H) :
+    ∃ I : Endpoint.FiniteInstallationTo auxiliary H project (F m) L η,
+      I.K = m ∧ I.F = F ∧ I.U = (fun j ↦ F (j+1)-F j) ∧ I.lip = 0 ∧ I.value = 0 := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+  let U := fun j ↦ F (j+1)-F j
+  have zero (j : ℕ) (hj : j < m) : project ∘ U j = fun _ : M ↦ (0 : E a) := by
+    funext x
+    change project (F (j+1) x - F j x) = 0
+    rw [map_sub,sub_eq_zero]
+    exact (congrFun (held (j+1) (by omega)) x).trans (congrFun (held j hj.le) x).symm
+  let I : Endpoint.FiniteInstallationTo auxiliary H project (F m) L η := {
+    K := m, F := F, U := U, lip := 0, value := 0
+    rawHeight := congrFun (held 0 (Nat.zero_le _))
+    installed := rfl
+    step := fun j _ x ↦ by
+      change F (j+1) x = F j x + (F (j+1) x - F j x)
+      abel
+    regular := by
+      intro j hj
+      change ContMDiff IM 𝓘(ℝ,E a) 1 (project ∘ U j)
+      rw [zero j hj]
+      exact contMDiff_const
+    derivativeBound := by
+      intro j hj x
+      change ‖mfderiv IM 𝓘(ℝ,E a) (project ∘ U j) x‖ ≤ 0
+      simp only [zero j hj,mfderiv_const,norm_zero,le_refl]
+    valueBound := by
+      intro j hj x
+      have eq : project (U j x) = 0 := congrFun (zero j hj) x
+      simp only [eq,norm_zero,Pi.zero_apply,le_refl]
+    derivativeBudget := by simpa using hL
+    valueBudget := by simpa using hη }
+  exact ⟨I,rfl,rfl,rfl,rfl,rfl⟩
+
+/-- The horizontal maps of a reference graph can move at every stage.
+Its fixed vertical coordinates produce a zero-cost height installation
+for the complete critical-dimensional graph path. -/
+theorem exists_criticalGraph_height_installation (hn : 7 ≤ n) (auxiliary : Reference.Draft.Metric n M)
+    (horizontal : ℕ → M → E (2*n-1)) (vertical : M → E ((n-2)*(n-1)/2)) (δ : ℝ) (m : ℕ) :
+    let project := Reference.criticalHeightReadout n hn
+    let F := fun j x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal j) vertical δ x)
+    ∃ I : Endpoint.FiniteInstallationTo auxiliary (fun x ↦ δ • vertical x) project (F m) 0 0,
+      I.K = m ∧ I.F = F ∧ I.U = (fun j ↦ F (j+1)-F j) ∧ I.lip = 0 ∧ I.value = 0 := by
+  intro project F
+  apply exists_physicalInstallationTo_of_preserved_height auxiliary project _ F m le_rfl le_rfl
+  intro j _
+  funext x
+  exact Reference.criticalHeightReadout_graph hn (horizontal j) vertical δ x
+
+/-- A height-preserving finite path enters the guarded physical run
+without a bound on its full displacement. The prescribed-metric
+entrance still uses the debit and stage errors of that path. -/
+theorem exists_height_preserving_installation_guarded_quartic_run_with_metric {a : ℕ}
+    (A : BufferedScalarAtlas ι n M) (hA : ∀ i w, |A.cutoff i w| ≤ 1)
+    (g auxiliary : Reference.Draft.Metric n M) (project : Y →L[ℝ] E a) (H : M → E a)
+    (hH : ContMDiff IM 𝓘(ℝ,E a) 1 H) (injective : Function.Injective H)
+    (immersion : ∀ x, Function.Injective (mfderiv IM 𝓘(ℝ,E a) H x)) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+    let d := fun x y : M ↦ (riemannianEDist IM x y).toReal
+    ∃ cb db upper floor ρ : ℝ, Reference.Draft.heightMargins H d cb db ∧ 0 < upper ∧ 0 < floor ∧
+      ∃ hρ : 0 < ρ, ρ ≤ 1 ∧
+      ∀ comparison velocity : ℕ → ℝ≥0, ∃ B : ℕ → TransferBlock,
+        (∀ r, (B r).grade = Checks.outputGrade (blockExponent r) ∧ (B r).ε = blockExponent r/2048 ∧
+          (B r).comparisonPrice = comparison r ∧ (B r).velocityPrice = velocity r) ∧
+        ∀ (β analytic : ℕ → ℝ) (ha : ∀ r, 0 < analytic r) (hβ0 : ∀ r, 0 ≤ β r)
+        (hβ : ∀ r, 2*β r ≤ blockExponent r/4096),
+        let threshold := physicalUniformThreshold A B analytic ρ hρ
+        let h := physicalInitialAmplitude A B analytic ρ hρ
+        let hp : 0 < h := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).1
+        let hsmall : h < 1 := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).2.1.trans_lt (by norm_num)
+        ∃ η : ℝ, 0 < η ∧ ∀ (F : ℕ → M → Y)
+          (debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M)
+          (slope : ℕ → ℝ) (m J : ℕ) (μ : ℝ), (B 0).grade ≤ J → ContMDiff IM IY ∞ (F m) →
+          0 < μ → μ ≤ 1 → (∀ i < m, 0 < slope i) →
+          (∀ x p, |(originalResidual g (F 0) x p p - ∑ i ∈ Finset.range m, debit i x p p)/μ^2| ≤
+            η*g.inner x p p) →
+          (∀ i < m, ∀ x p, |ActualMetricHistory.stageError F debit slope i x p p| ≤
+            initialStageTolerance μ slope m η i*g.inner x p p) →
+          (∀ j ≤ m, project ∘ F j = H) →
+          ∃ I : Endpoint.FiniteInstallationTo auxiliary H project (F m) (cb/2) (db/4),
+          I.K = m ∧ I.F = F ∧ I.U = (fun j ↦ F (j+1)-F j) ∧ I.lip = 0 ∧ I.value = 0 ∧
+          ∀ cap : ℝ, 0 < cap → ∃ s : {r : ℝ // 0 < r}, (s : ℝ) ≤ cap ∧ ∃ hs : (s : ℝ) ≤ 1,
+            ∀ c : ι → X,
+            GuardedPhysicalQuarticPackets A c s hs B g (F m) μ β threshold ρ upper floor project d
+              ((cb/2)/2) ((db/2)/2) →
+            let σ := (s : ℝ)*μ
+            ∃ (entry : ℕ → ℕ) (state : ℕ → State), entry 0 = 0 ∧ StrictMono entry ∧
+              state 0 = PhysicalIterationState.first h hp hsmall ∧
+              (∀ j, PhysicalFiniteStep A c s hs B g (F m) σ β threshold ρ
+                (stageIndex entry j) (state j) (state (j+1))) ∧
+              (∀ j, ‖(state j).low A c s‖ < ρ/4) ∧
+              let maps := fun j ↦ installedPosition (F m) (state j).position σ
+              let moves := fun j ↦ σ • PhysicalIterationState.move (state j) (state (j+1))
+              let P := fun x ↦ maps 0 x + ∑' j, moves j x
+              let t := fun j ↦ ((B (stageIndex entry j)).velocityPrice : ℝ)*(state j).amplitude^(1/3 : ℝ)
+              let tail := fun N ↦ (1/2 : ℝ)^(stageIndex entry N)*(ρ/4)
+              let price := physicalRunMetricPrice A auxiliary
+              Endpoint.PrescribedMetricWitness g P ∧ PhysicalRunChartConvergence maps moves t tail ∧
+                PhysicalRunHeightConvergence (fun j ↦ project ∘ maps j) (project ∘ P) d tail
+                  (‖project‖*(price*μ)) (‖project‖*(price*σ)) (ρ/4) (cb/2) (db/2) := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+  obtain ⟨cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,run⟩ :=
+    exists_original_installation_guarded_quartic_run_with_metric A hA g auxiliary project H hH injective immersion
+  refine ⟨cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,?_⟩
+  intro comparison velocity
+  obtain ⟨B,prices,observe⟩ := exists_physicalBlockFamily A comparison velocity
+  refine ⟨B,prices,?_⟩
+  intro β analytic ha hβ0 hβ threshold h hp hsmall
+  obtain ⟨η,hη,install⟩ := run B (fun r ↦ (prices r).1) (fun r ↦ (prices r).2.1) β analytic ha hβ0 hβ
+  refine ⟨η,hη,?_⟩
+  intro F debit slope m J μ grade smooth hμ hμ1 slopes source errors held
+  obtain ⟨I,length,path,moves,lip,value⟩ :=
+    exists_physicalInstallationTo_of_preserved_height auxiliary project H F m
+      (half_pos margins.1).le (div_nonneg margins.2.1.le (by norm_num : (0:ℝ) ≤ 4)) held
+  refine ⟨I,length,path,moves,lip,value,?_⟩
+  intro cap positive
+  obtain ⟨s,scap,hs,atCenter⟩ := install F debit slope m J μ grade smooth hμ hμ1 slopes source errors I cap positive
+  exact ⟨s,scap,hs,fun c ↦ atCenter c (observe c s hs)⟩
+
 /-- The finite height account and the entrance come from the same installed
 prefix. The finite displacement germs and their total derivative cost pay
 for its projected height, and the original tensor errors pay for its metric
@@ -1138,6 +1263,9 @@ theorem exists_short_seed_chart_priced_run_with_metric (hn : 7 ≤ n)
   exact ⟨s,scap,hs,fun c ↦ atCenter c (observe c s hs)⟩
 
 #print axioms exists_short_seed_chart_priced_run_with_metric
+#print axioms exists_physicalInstallationTo_of_preserved_height
+#print axioms exists_criticalGraph_height_installation
+#print axioms exists_height_preserving_installation_guarded_quartic_run_with_metric
 #print axioms physicalInstallationNativeCost_le_of_chart_bounds
 #print axioms physicalInstallationDerivativeCost_le_of_chart_bounds
 #print axioms exists_physicalInstallation_chart_amplitude
