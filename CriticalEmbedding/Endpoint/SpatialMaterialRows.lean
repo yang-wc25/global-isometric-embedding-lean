@@ -151,7 +151,8 @@ variable {n k : ℕ} {M Ω I : Type*} {S : Type} [TopologicalSpace M] [ChartedSp
 local notation "X" => E n
 local notation "V" => E (criticalDim n)
 local notation "Cov" => StrongDual ℝ S
-variable {e : OpenPartialHomeomorph M X} {σ : ℝ} {F : M → V} {D : NormalMeanChart S k F e σ}
+variable {e : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {σ : ℝ}
+  {F : M → CriticalEmbedding.E (criticalDim n)} {D : NormalMeanChart S k F e σ}
 variable {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω}
 local notation "Slots" => (fun z : D.domain ↦ (a : Fin (A z).count) × Fin ((A z).menu a).count)
 
@@ -566,7 +567,8 @@ theorem compactMaterialHaar_weight_finite (ν : Measure Kθ) [IsFiniteMeasure ν
     simpa only [withDensity_const] using withDensity_mono cap
   exact isFiniteMeasure_of_le _ dom
 
-variable {site : Site} {i : ι} {σ : ℝ} {F : M → V} {D : NormalMeanChart S k F (site.chart i) σ}
+variable {site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M} {i : ι} {σ : ℝ}
+  {F : M → CriticalEmbedding.E (criticalDim n)} {D : NormalMeanChart S k F (site.chart i) σ}
 variable {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ}
 local notation "Slots" => (fun z : D.domain ↦ (b : Fin (A z).count) × Fin ((A z).menu b).count)
 
@@ -2290,12 +2292,13 @@ local notation "Cov" => StrongDual ℝ S
 local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "IM" => 𝓘(ℝ,X)
-variable {Kθ : Set P} {site : Site} {i : ι} {σ : ℝ} {F : M → V} {D : NormalMeanChart S k F (site.chart i) σ}
+variable {Kθ : Set P} {site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M} {i : ι} {σ : ℝ}
+  {F : M → CriticalEmbedding.E (criticalDim n)} {D : NormalMeanChart S k F (site.chart i) σ}
 variable {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ}
 
 namespace SpatialGaussianFamily
 variable (G : SpatialGaussianFamily A I) (pol : ∀ a, GaussianSourcePlan.EnergyAgreement (G.plan a) (G.measureData a))
-variable (T : SymmetricTensorSection (I := IM) (M := M)) (C : ℝ) (degree : ℕ)
+variable (T : SymmetricTensorSection (I := 𝓘(ℝ,CriticalEmbedding.E n)) (M := M)) (C : ℝ) (degree : ℕ)
 local notation "table" => (G.table pol)
 local notation "history" => constructedMeanGrade A (fun z ↦ D.readGlobalMeanTensor T z.1) C table.operator
 local notation "Term" => (q : Fin (degree+1)) × (I × Fin (q.val+1))
@@ -2759,7 +2762,8 @@ local notation "V" => E (criticalDim n)
 local notation "Cov" => StrongDual ℝ S
 local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
 local notation "Pos" => {s : ℝ // 0 < s}
-variable {Kθ : Set P} {site : Site} {i : ι} {σ : ℝ} {F : M → V} {D : NormalMeanChart S k F (site.chart i) σ}
+variable {Kθ : Set P} {site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M} {i : ι} {σ : ℝ}
+  {F : M → CriticalEmbedding.E (criticalDim n)} {D : NormalMeanChart S k F (site.chart i) σ}
 variable {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ}
 namespace SpatialGaussianFamily
 variable (G : SpatialGaussianFamily A I) (pol : ∀ a, GaussianSourcePlan.EnergyAgreement (G.plan a) (G.measureData a))
@@ -2816,17 +2820,20 @@ theorem growingMaterial_eq_selected {a : I} {t : MeanIntensityField A} (E : G.Co
 section Lattice
 variable {C Tag V₀ : Type*} [Fintype C] [NormedAddCommGroup V₀] [InnerProductSpace ℝ V₀]
   [FiniteDimensional ℝ V₀] {N : ℕ}
-variable (owner : C → I) (tag : C → Tag) (origin : Tag → X) (mesh : Tag → Pos) (index : C → Fin n → ℤ)
-  (width : C → Pos)
+variable (owner : C → I) (tag : C → Tag) (origin : Tag → CriticalEmbedding.E n)
+  (mesh : Tag → Pos) (index : C → Fin n → ℤ) (width : C → Pos)
 local notation "atCenter" => (fun b : C ↦ nativeGridCenter (origin (tag b)) (mesh (tag b)) (index b))
 local notation "label" => spatialPrimaryIndex C N
 local notation "count" => Fintype.card (C × Fin N)
 local notation "law" => (fun b : C ↦ (G.mother pol (owner b)).siteLaw (atCenter b))
 local notation "family" => (fun b : C ↦ (G.plan (owner b)).family (width b) (atCenter b))
 variable (fits : ∀ b, ((width b):ℝ) ∈ Ioc 0 (G.plan (owner b)).cap)
-  (centers : ∀ b, atCenter b ∈ (G.plan (owner b)).tube.centerWindow)
+  (centers : ∀ b, nativeGridCenter (origin (tag b)) (mesh (tag b)) (index b) ∈
+    (G.plan (owner b)).tube.centerWindow)
 local notation "placed" => (fun b (θ : Kθ) ↦ (G.plan (owner b)).selected (width b) (fits b) (atCenter b) (centers b) θ)
-variable {moment : C → Kθ → V₀} (R : ∀ b, PositiveMomentRule (law b) (moment b) N)
+variable {moment : C → Kθ → V₀} (R : ∀ b, PositiveMomentRule
+  ((G.mother pol (owner b)).siteLaw (nativeGridCenter (origin (tag b)) (mesh (tag b)) (index b)))
+  (moment b) N)
 variable (intensity : C → Kθ → ℝ)
 local notation "original" => (fun b : C ↦ (family b).reweight (intensity b))
 local notation "spatial" => (fun δ (b : C) ↦ site.amplitude^((n:ℝ)*δ))
@@ -2881,7 +2888,8 @@ local notation "Cov" => StrongDual ℝ S
 local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
 local notation "Phase" => ℝ × X
 local notation "Par" => P × Phase
-variable {Kθ : Set P} {site : Site} {i : ι} {σ : ℝ} {F : M → V} {D : NormalMeanChart S k F (site.chart i) σ}
+variable {Kθ : Set P} {site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M} {i : ι} {σ : ℝ}
+  {F : M → CriticalEmbedding.E (criticalDim n)} {D : NormalMeanChart S k F (site.chart i) σ}
 variable {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ}
 
 private theorem spatialMark_comp {J : Type*} [Fintype J] {V W : Type*}
