@@ -24,6 +24,66 @@ private abbrev integerUnitFormSeminorm (n : ℕ) : SeminormedAddCommGroup (Eu n 
 
 attribute [local instance 2300] integerUnitFormSeminorm
 
+open GlobalEmbedding.Continuation in
+/-- The two quadratures of a single character pay the same native price from
+the slow envelope jets. The sampled fields are the actual placed fields. -/
+theorem nativePacketBounds_of_trig_envelopes {n : ℕ} {M : Type*} [TopologicalSpace M]
+    [ChartedSpace (Eu n) M] [IsManifold 𝓘(ℝ,Eu n) ∞ M]
+    (e : OpenPartialHomeomorph M (Eu n)) (Ω : Set (Eu n)) (hΩ : IsOpen Ω)
+    {z : Eu n} (hz : z ∈ Ω) (target : z ∈ e.target) (g : ℕ)
+    (ψ : Eu n → ℝ) (P Q : Eu n → Eu (criticalDim n))
+    (hψ : ContDiffOn ℝ ∞ ψ Ω) (hP : ContDiffOn ℝ ∞ P Ω) (hQ : ContDiffOn ℝ ∞ Q Ω)
+    {w ell phaseCost p q : ℝ} (hw : 0 < w) (fit : w ≤ ell) (small : ell ≤ 1)
+    (hp : 0 ≤ p) (hq : 0 ≤ q)
+    (phase : ∀ i < g+1, ell^i * ‖iteratedFDeriv ℝ (i+1) ψ z‖ ≤ phaseCost)
+    (realSlow : ∀ i ≤ g+1, ell^i * ‖iteratedFDeriv ℝ i P z‖ ≤ p)
+    (imagSlow : ∀ i ≤ g+1, ell^i * ‖iteratedFDeriv ℝ i Q z‖ ≤ q)
+    (U V : M → Eu (criticalDim n))
+    (realGerm : U ∘ (e.symm : Eu n → M) =ᶠ[𝓝 z]
+      actualTrigModulation false ψ w P - actualTrigModulation true ψ w Q)
+    (imagGerm : V ∘ (e.symm : Eu n → M) =ᶠ[𝓝 z]
+      actualTrigModulation true ψ w P + actualTrigModulation false ψ w Q) :
+    let A := euclideanTargetCoordinateCost (criticalDim n) * incrementsFastMultiplierConstant (g+1) phaseCost * (p+q)
+    ∀ δ : ℝ, 0 ≤ δ →
+      NativePacketBound e z g δ U (integerModeNativePrice w δ g A (A/w)) ∧
+      NativePacketBound e z g δ V (integerModeNativePrice w δ g A (A/w)) := by
+  intro A δ hδ
+  let modulate := fun (s : Bool) (T : Eu n → Eu (criticalDim n)) ↦ actualTrigModulation s ψ w T
+  have reg (s : Bool) (T : Eu n → Eu (criticalDim n)) (hT : ContDiffOn ℝ ∞ T Ω) (d : ℕ) :
+      ContDiffAt ℝ d (modulate s T) z :=
+    ((actualTrigModulation_contDiffOn s ψ w T Ω hψ hT).contDiffAt (hΩ.mem_nhds hz)).of_le (by simp)
+  have fast (s : Bool) (T : Eu n → Eu (criticalDim n)) (hT : ContDiffOn ℝ ∞ T Ω)
+      (c : ℝ) (hc : 0 ≤ c) (slow : ∀ i ≤ g+1, ell^i * ‖iteratedFDeriv ℝ i T z‖ ≤ c)
+      (d : ℕ) (hd : d ≤ g+1) :
+      w^d * ‖iteratedFDeriv ℝ d (modulate s T) z‖ ≤
+        euclideanTargetCoordinateCost (criticalDim n) * incrementsFastMultiplierConstant (g+1) phaseCost * c :=
+    actualTrigModulation_weighted_jet_bound s (g+1) d hd Ω hΩ ψ T hψ hT z hz
+      w ell phaseCost c hw fit small hc phase slow
+  have native (W : M → Eu (criticalDim n)) (T : Eu n → Eu (criticalDim n))
+      (same : W ∘ (e.symm : Eu n → M) =ᶠ[𝓝 z] T)
+      (paid : ∀ d ≤ g+1, w^d * ‖iteratedFDeriv ℝ d T z‖ ≤ A) :
+      NativePacketBound e z g δ W (integerModeNativePrice w δ g A (A/w)) := by
+    apply nativePacketBound_of_integer_mode e z target W T same hw hδ g
+    · simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using paid 0 (Nat.zero_le _)
+    · intro i hi
+      rw [norm_iteratedFDeriv_fderiv,le_div_iff₀ hw]
+      calc
+        _ = w^(i+1) * ‖iteratedFDeriv ℝ (i+1) T z‖ := by rw [pow_succ]; ring
+        _ ≤ A := paid (i+1) (Nat.succ_le_succ hi)
+  constructor
+  · apply native U (modulate false P - modulate true Q) realGerm
+    intro d hd
+    rw [iteratedFDeriv_sub_apply (reg false P hP d) (reg true Q hQ d)]
+    apply (mul_le_mul_of_nonneg_left (norm_sub_le _ _) (pow_nonneg hw.le d)).trans
+    simpa only [A,mul_add] using
+      add_le_add (fast false P hP p hp realSlow d hd) (fast true Q hQ q hq imagSlow d hd)
+  · apply native V (modulate true P + modulate false Q) imagGerm
+    intro d hd
+    rw [iteratedFDeriv_add_apply (reg true P hP d) (reg false Q hQ d)]
+    apply (mul_le_mul_of_nonneg_left (norm_add_le _ _) (pow_nonneg hw.le d)).trans
+    simpa only [A,mul_add] using
+      add_le_add (fast true P hP p hp realSlow d hd) (fast false Q hQ q hq imagSlow d hd)
+
 /-- Increase the three prices on the same placed pair. The original
 position maps, exterior support and exact metric equation are retained. -/
 def repricePlacedIntegerMode {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M]
@@ -557,6 +617,7 @@ theorem exists_combinedIntegerWord_of_geometry {ι J S F Nₘ : Type*} {n k : �
       _ = _ := by ring
   exact ⟨repricePlacedIntegerMode packet le_rfl le_rfl tail⟩
 
+#print axioms nativePacketBounds_of_trig_envelopes
 #print axioms exists_integerUnitPlacement_finite_prices
 #print axioms exists_integerUnitPlacement_prices_of_shape_floor
 #print axioms conjugatePlacedIntegerMode
