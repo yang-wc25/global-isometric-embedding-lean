@@ -185,6 +185,87 @@ theorem eventuallyWithin_metricKernelProjection_bijective
   rw [hmap]
   exact e.bijective
 
+/-- The weighted projections identify the center kernel with its nearby fibers.
+Their inverses on these fibers extend to one smooth family of maps on the
+ambient space by first applying the fixed center projection. -/
+theorem metricKernelProjection_smooth_inverse_on
+    {T V W : Type*} [NormedAddCommGroup T] [NormedSpace ℝ T]
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    {U : Set T} {c : T} (hU : IsOpen U) (hc : c ∈ U)
+    (A : T → V ≃L[ℝ] StrongDual ℝ V) (B : T → V →L[ℝ] W)
+    (hA : ContDiffOn ℝ ∞ (fun x => (A x).toContinuousLinearMap) U)
+    (hB : ContDiffOn ℝ ∞ B U)
+    (hp : ∀ x ∈ U, ∀ v : V, v ≠ 0 → 0 < A x v v)
+    (hs : ∀ x ∈ U, Function.Surjective (B x)) :
+    let P := fun x => (Phase1.metricKernelProjection (A x) (B x)).comp (B c).ker.subtypeL
+    let R₀ : V →L[ℝ] (B c).ker :=
+      (Phase1.metricKernelProjection (A c) (B c)).codRestrict (B c).ker
+        (fun v => Phase1.metricKernelProjection_mem (A c) (hp c hc) (B c) (hs c hc) v)
+    let M := fun x => R₀.comp (P x)
+    let R := fun x => (M x).inverse.comp R₀
+    ∃ O : Set T, IsOpen O ∧ c ∈ O ∧ O ⊆ U ∧ (∀ x ∈ O, (M x).IsInvertible) ∧
+      ContDiffOn ℝ ∞ R O ∧ ∀ x ∈ O,
+        (∀ k : (B c).ker, R x (P x k) = k) ∧
+        (∀ v : (B x).ker, P x (R x (v : V)) = (v : V)) ∧
+        ‖P x‖ ≤ 2 ∧ ‖(R x).comp (B x).ker.subtypeL‖ ≤ 2 := by
+  intro P R₀ M R
+  have hP : ContDiffOn ℝ ∞ P U :=
+    (Phase1.contDiffOn_metricKernelProjection A B hA hB hp hs).clm_comp contDiffOn_const
+  have hM : ContDiffOn ℝ ∞ M U := contDiffOn_const.clm_comp hP
+  have hcenter : P c = (B c).ker.subtypeL := by
+    apply ContinuousLinearMap.ext
+    intro k
+    exact Phase1.metricKernelProjection_of_mem (A c) (B c) (k : V) k.property
+  have hMc : M c = ContinuousLinearMap.id ℝ (B c).ker := by
+    change R₀.comp (P c) = _
+    rw [hcenter]
+    apply ContinuousLinearMap.ext
+    intro k
+    apply Subtype.ext
+    exact Phase1.metricKernelProjection_of_mem (A c) (B c) (k : V) k.property
+  let G : Set T := U ∩ {x | (M x).IsInvertible}
+  have hG : IsOpen G := hM.continuousOn.isOpen_inter_preimage hU
+    ContinuousLinearMap.isOpen_setOfPred_isInvertible
+  have hcG : c ∈ G := by
+    refine ⟨hc, ?_⟩
+    change (M c).IsInvertible
+    rw [hMc]
+    exact ⟨ContinuousLinearEquiv.refl ℝ (B c).ker, rfl⟩
+  have heqv : ∀ᶠ x in 𝓝 c, ∃ e : (B c).ker ≃L[ℝ] (B x).ker,
+      (∀ k : (B c).ker, (e k : V) = P x k) ∧
+      ‖e.toContinuousLinearMap‖ ≤ 2 ∧ ‖e.symm.toContinuousLinearMap‖ ≤ 2 := by
+    simpa only [nhdsWithin_of_mem (hU.mem_nhds hc)] using
+      eventuallyWithin_metricKernelProjection_equiv_norm_le_two hc A B hA hB hp hs
+  have hg : ∀ᶠ x in 𝓝 c, x ∈ G := hG.mem_nhds hcG
+  obtain ⟨O, hsub, hO, hcO⟩ := mem_nhds_iff.mp (hg.and heqv)
+  have hOU : O ⊆ U := fun _ hx => (hsub hx).1.1
+  have hInv (x : T) (hx : x ∈ O) : (M x).IsInvertible := (hsub hx).1.2
+  refine ⟨O, hO, hcO, hOU, hInv, ?_, ?_⟩
+  · intro x hx
+    have hi : ContDiffAt ℝ ∞ (fun y => (M y).inverse) x :=
+      (hInv x hx).contDiffAt_map_inverse.comp x (hM.contDiffAt (hU.mem_nhds (hOU hx)))
+    exact (hi.clm_comp contDiffAt_const).contDiffWithinAt
+  · intro x hx
+    obtain ⟨e, he, hf, hi⟩ := (hsub hx).2
+    have hleft (k : (B c).ker) : R x (P x k) = k := (hInv x hx).inverse_apply_self k
+    have hpre (v : (B x).ker) : P x (e.symm v) = (v : V) :=
+      (he _).symm.trans (congrArg Subtype.val (e.apply_symm_apply v))
+    have hback (v : (B x).ker) : R x (v : V) = e.symm v := by
+      rw [← hpre v]
+      exact hleft (e.symm v)
+    refine ⟨hleft, fun v => (congrArg (P x) (hback v)).trans (hpre v), ?_, ?_⟩
+    · apply ContinuousLinearMap.opNorm_le_bound _ (by norm_num)
+      intro k
+      rw [← he k]
+      exact (e.toContinuousLinearMap.le_opNorm k).trans
+        (mul_le_mul_of_nonneg_right hf (norm_nonneg k))
+    · have hsame : (R x).comp (B x).ker.subtypeL = e.symm.toContinuousLinearMap := by
+        apply ContinuousLinearMap.ext
+        exact hback
+      rw [hsame]
+      exact hi
+
 section RecoverMarks
 
 variable {I K H Z : Type*} [Fintype I]
