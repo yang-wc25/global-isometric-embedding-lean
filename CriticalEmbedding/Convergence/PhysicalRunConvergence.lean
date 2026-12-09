@@ -142,7 +142,9 @@ theorem physical_chart_prefix_series {O : Set Z} (hO : IsOpen O)
     intro ε hε
     filter_upwards [jetUniform ε hε] with N hn
     intro z hz
-    simpa only [partialJet N z hz, final z hz, dist_eq_norm, add_sub_add_left_eq_sub] using hn z hz
+    change dist (iteratedFDerivWithin ℝ k P O z) (iteratedFDerivWithin ℝ k (F N) O z) < ε
+    rw [final z hz, partialJet N z hz]
+    simpa only [dist_eq_norm, add_sub_add_left_eq_sub] using hn z hz
   · intro N hN z hz
     have split := (absSum z hz).of_norm.sum_add_tsum_nat_add N
     have diff : iteratedFDerivWithin ℝ k P O z - iteratedFDerivWithin ℝ k (F N) O z =
