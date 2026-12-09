@@ -18,13 +18,12 @@ local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,X)
 local notation "Pos" => {s : ℝ // 0 < s}
-local notation "Site" => MixedPhysicalSite κ ι n M
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 set_option maxHeartbeats 1400000
 set_option synthInstance.maxHeartbeats 120000
 
 section Mask
-variable [DecidableEq κ] (L : Site) (o : ι → X) (b : Pos) (i : ι) (m : Fin n → ℤ)
+variable [DecidableEq κ] (L : MixedPhysicalSite κ ι n M) (o : ι → E n) (b : Pos) (i : ι) (m : Fin n → ℤ)
 local notation "e" => L.chart i
 local notation "K" => physicalGridSourceBody L.atlas L.center L.scale o b i m
 local notation "π" => physicalGridMask L.atlas L.center L.scale o b i m
@@ -50,10 +49,11 @@ theorem normalMean_physical_mask_jets (J : ℕ) (v : Pos) (small : (b:ℝ) ≤ 1
     exact (carrierObservationCutoffPrice L.atlas J).2
 
 variable {S : Type} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
-variable (D : NormalMeanChart S k L.G e L.slope) (w : X → StrongDual ℝ S)
+variable (D : NormalMeanChart S k L.G (L.chart i) L.slope) (w : E n → StrongDual ℝ S)
   (hw : ContDiffOn ℝ ∞ w D.domain)
-  (hc : ContDiffOn ℝ ∞ cut D.domain)
-  (off : ∀ z ∈ D.domain, z ∉ D.support → cut z = 0)
+  (hc : ContDiffOn ℝ ∞ (physicalGridMask L.atlas L.center L.scale o b i m ∘ ((L.chart i).symm : E n → M)) D.domain)
+  (off : ∀ z ∈ D.domain, z ∉ D.support →
+    (physicalGridMask L.atlas L.center L.scale o b i m ∘ ((L.chart i).symm : E n → M)) z = 0)
 local notation "N" => D.withPrimaryDifference w cut hw hc off
 
 /-- Restrict the support carrier of a genuine localized mean while
@@ -162,7 +162,7 @@ theorem normalMeanGeometryPrice_mono {J : ℕ} {a b R T f g : ℝ}
     half first (mul_nonneg (by positivity) (mul_nonneg (by positivity) (f0.trans fg)))) (norm_nonneg _)
 
 variable {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
-variable {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ}
+variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
 variable (D : NormalMeanChart S k F e σ) {J : ℕ} {v : Pos}
 
 /-- Factor the actual NB09 price. In particular a vanishing uncut
@@ -182,13 +182,13 @@ theorem normalMean_positionPrice_le (cost : RealizedNormalMean.SourcePrices D J 
 end Scalar
 
 section Material
-variable [DecidableEq κ] (L : Site) (o : ι → X) (b : Pos) (i : ι) (m : Fin n → ℤ)
+variable [DecidableEq κ] (L : MixedPhysicalSite κ ι n M) (o : ι → E n) (b : Pos) (i : ι) (m : Fin n → ℤ)
 local notation "e" => L.chart i
 local notation "K" => physicalGridSourceBody L.atlas L.center L.scale o b i m
 local notation "π" => physicalGridMask L.atlas L.center L.scale o b i m
 local notation "cut" => (π ∘ (e.symm : X → M))
 variable {S : Type} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
-variable (D : NormalMeanChart S k L.G e L.slope)
+variable (D : NormalMeanChart S k L.G (L.chart i) L.slope)
 local notation "Fc" => (L.G ∘ (e.symm : X → M))
 local notation "cols" => (fun (i : Fin k) (x : X) ↦ D.frame x (EuclideanSpace.single i 1))
 
@@ -390,15 +390,14 @@ end Overlap
 
 section NativeSum
 variable {S : Type} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S] [DecidableEq κ]
-variable {count J : ℕ} {v : Pos} (L : Site) (o : ι → X) (b : Pos) (box : Finset (Fin n → ℤ))
+variable {count J : ℕ} {v : Pos} (L : MixedPhysicalSite κ ι n M) (o : ι → E n) (b : Pos) (box : Finset (Fin n → ℤ))
 variable (enough : ∀ i z, z ∈ tsupport (L.atlas.part i) → gridCardinalStencil (nativeChart (L.chart i) (o i) b z) ⊆ box)
-local notation "Cuts" => (Finset.univ ×ˢ box : Finset (ι × (Fin n → ℤ)))
 local notation "π" => physicalGridPartition L.atlas L.center L.scale o b box enough
-variable (slot : Fin count → Cuts) (rank : Fin count → ℕ)
+variable (slot : Fin count → (Finset.univ ×ˢ box : Finset (ι × (Fin n → ℤ)))) (rank : Fin count → ℕ)
 local notation "own" => (fun a : Fin count ↦ (slot a).val.1)
 local notation "idx" => (fun a : Fin count ↦ (slot a).val.2)
-variable (D : ∀ a, NormalMeanChart S (rank a) L.G (L.chart (own a)) L.slope)
-  (H : ∀ a, NormalGridMeanMaterial L o b (own a) (idx a) (D a) J v)
+variable (D : ∀ a, NormalMeanChart S (rank a) L.G (L.chart (slot a).val.1) L.slope)
+  (H : ∀ a, NormalGridMeanMaterial L o b (slot a).val.1 (slot a).val.2 (D a) J v)
   (small : (b:ℝ) ≤ 1) (fit : (v:ℝ) ≤ b)
 local notation "mask" => (fun a : Fin count ↦ normalMean_physical_mask_jets L o b (own a) (idx a) (J+1) v small fit
   (D a).domain (D a).openDomain (D a).inside)
@@ -466,8 +465,8 @@ def NativeGridSeedCosts.withGridNormalMeans (K : NativeGridSeedCosts) (A : Buffe
 section Consumer
 variable {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [DecidableEq κ]
 variable {J₀ F : Type*} [Fintype J₀] [DecidableEq J₀] [NormedAddCommGroup F] [NormedSpace ℝ F] {q : ℕ}
-variable (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J₀ ℝ (StrongDual ℝ X)) (basis : Module.Basis J₀ ℝ F)
-  (site : Site) (phase : κ → M → ℝ) (wave : κ → ℝ) (r m : ℕ) (rates : Fin 3 → MixedInverseRates)
+variable (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J₀ ℝ (StrongDual ℝ (E n))) (basis : Module.Basis J₀ ℝ F)
+  (site : MixedPhysicalSite κ ι n M) (phase : κ → M → ℝ) (wave : κ → ℝ) (r m : ℕ) (rates : Fin 3 → MixedInverseRates)
   (raw : NativeGridSeedCosts) (prices : Fin 2 → PhysicalNormalMeanPrices)
 local notation "win" => (⟨site.window,site.closed,site.inside⟩ : MixedPriceGeometry site.atlas)
 local notation "raw₀" => raw.withGridNormalMeans site.atlas win r m prices
@@ -475,17 +474,19 @@ local notation "P₀" => pricedGridParameters (κ := κ) (q := q) j β basis sit
 local notation "τ" => ((P₀).β+(P₀).η)
 local notation "L" => site.withMaterialPhases phase wave
 local notation "v" => (⟨Real.sqrt (site.amplitude^(blockExponent r)), Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩ : Pos)
-variable (o : ι → X) (b : Pos) (box : Finset (Fin n → ℤ))
+variable (o : ι → E n) (b : Pos) (box : Finset (Fin n → ℤ))
   (enough : ∀ i z, z ∈ tsupport (site.atlas.part i) → gridCardinalStencil (nativeChart (site.chart i) (o i) b z) ⊆ box)
-local notation "Cuts" => (Finset.univ ×ˢ box : Finset (ι × (Fin n → ℤ)))
 variable (l : Fin 2) (count : ℕ) (means : Fin count → QuarticMeanField n M)
 local notation "J" => (quarticFeedbackBase m (nativeGridFeedbackDepth n r) l.castSucc+2)
-variable (slot : Fin count → Cuts) (rank : Fin count → ℕ)
+variable (slot : Fin count → (Finset.univ ×ˢ box : Finset (ι × (Fin n → ℤ)))) (rank : Fin count → ℕ)
 local notation "own" => (fun a : Fin count ↦ (slot a).val.1)
 local notation "idx" => (fun a : Fin count ↦ (slot a).val.2)
-variable (D : ∀ a, NormalMeanChart S (rank a) (L).G ((L).chart (own a)) (L).slope)
-  (H : ∀ a, NormalGridMeanMaterial L o b (own a) (idx a) (D a) J v)
-  (small : (b:ℝ) ≤ 1) (fit : (v:ℝ) ≤ b)
+variable (D : let material := site.withMaterialPhases phase wave
+    ∀ a, NormalMeanChart S (rank a) material.G (material.chart (slot a).val.1) material.slope)
+  (H : ∀ a, NormalGridMeanMaterial (site.withMaterialPhases phase wave) o b (slot a).val.1 (slot a).val.2
+    (D a) (quarticFeedbackBase m (nativeGridFeedbackDepth n r) l.castSucc+2)
+    ⟨Real.sqrt (site.amplitude^(blockExponent r)),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩)
+  (small : (b:ℝ) ≤ 1) (fit : Real.sqrt (site.amplitude^(blockExponent r)) ≤ b)
 local notation "mask" => (fun a : Fin count ↦ normalMean_physical_mask_jets L o b (own a) (idx a) (J+1) v small fit
   (D a).domain (D a).openDomain (D a).inside)
 local notation "old" => (fun a : Fin count ↦ (D a).withPrimaryDifference (H a).difference
