@@ -38,7 +38,7 @@ def normalMeanStressReader (j : S ≃ₗ[ℝ] SymmetricSquare X) : StrongDual �
     map_smul' := fun r f ↦ by ext x y; rfl }
 
 namespace RealizedNormalMean
-variable {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ}
+variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
 variable (D : NormalMeanChart S k F e σ)
 local notation "Fc" => (F ∘ (e.symm : X → M))
 local notation "cols" => (fun (i : Fin k) (x : X) ↦ D.frame x (EuclideanSpace.single i 1))
@@ -167,7 +167,7 @@ end RealizedNormalMean
 
 section Material
 variable {S₀ : Type} [NormedAddCommGroup S₀] [NormedSpace ℝ S₀] [FiniteDimensional ℝ S₀]
-variable {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ} (D : NormalMeanChart S₀ k F e σ)
+variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ} (D : NormalMeanChart S₀ k F e σ)
 
 namespace RealizedNormalMean
 
@@ -238,7 +238,7 @@ end Material
 
 section ActualSource
 variable {S₀ : Type} [NormedAddCommGroup S₀] [NormedSpace ℝ S₀] [FiniteDimensional ℝ S₀]
-variable {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ} (D : NormalMeanChart S₀ k F e σ)
+variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ} (D : NormalMeanChart S₀ k F e σ)
 variable {Ω : Type*} [MeasurableSpace Ω] [T2Space M]
 
 /-- One invocation of the original primary-mean placement supplies
@@ -377,8 +377,8 @@ variable {κ ι J₀ A₀ B₀ : Type*} {q : ℕ} [DecidableEq κ] [Fintype ι] 
   [NormedAddCommGroup B₀] [NormedSpace ℝ B₀] [Fintype J₀] [DecidableEq J₀]
   [T2Space M] [CompactSpace M]
 local notation "Site" => MixedPhysicalSite κ ι n M
-variable (j : A₀ ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J₀ ℝ (StrongDual ℝ X))
-  (basis : Module.Basis J₀ ℝ B₀) (site : Site) (phase : κ → M → ℝ) (wave : κ → ℝ)
+variable (j : A₀ ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J₀ ℝ (StrongDual ℝ (E n)))
+  (basis : Module.Basis J₀ ℝ B₀) (site : MixedPhysicalSite κ ι n M) (phase : κ → M → ℝ) (wave : κ → ℝ)
   (r m : ℕ) (rawRates : Fin 3 → MixedInverseRates) (rawCost : NativeGridSeedCosts)
 local notation "L" => site.withMaterialPhases phase wave
 local notation "Q" => rawCost.physicalAtlasPrices site.atlas site.window site.closed site.inside r m
