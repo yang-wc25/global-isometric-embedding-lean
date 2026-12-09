@@ -132,7 +132,7 @@ section Readings
 
 variable (W : Submodule ℝ (LinearMap.BilinForm ℝ X))
 
-local instance : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+local instance directionReadingHeldFormsAddCommGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
 /-- The bilinear reading denoted by [u b] in the fixed pencil. -/
 def materialDirectionReading (u b : X) : Module.Dual ℝ W :=

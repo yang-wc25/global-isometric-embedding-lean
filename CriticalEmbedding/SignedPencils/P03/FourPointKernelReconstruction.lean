@@ -421,13 +421,17 @@ theorem exists_uniform_inverse_riesz_block_jet_bound (RP RL RU : ℝ) (r : ℕ) 
   let K := Prod.fst '' Z
   have hK : IsCompact K := hZ.image continuous_fst
   have each (k : ℕ) : ∃ b : ℝ, ∀ z ∈ K, ‖iteratedFDeriv ℝ k F z‖ ≤ b := by
-    apply hK.exists_bound_of_continuousOn
-    rintro z ⟨t, ht, rfl⟩
-    have inv : (H t.1).IsInvertible := ContinuousLinearMap.IsInvertible.of_inverse ht.2.1 ht.2.2
-    have smooth : ContDiffAt ℝ ∞ F t.1 :=
-      ((inv.contDiffAt_map_inverse (n := ∞)).comp t.1 hH.contDiffAt).clm_comp
-        (hP.clm_comp hL).contDiffAt
-    exact (smooth.continuousAt_iteratedFDeriv (by simp)).continuousWithinAt
+    have hc : ContinuousOn (iteratedFDeriv ℝ k F) K := by
+      rintro z ⟨t, ht, rfl⟩
+      have inv : (H t.1).IsInvertible := ContinuousLinearMap.IsInvertible.of_inverse ht.2.1 ht.2.2
+      have smooth : ContDiffAt ℝ ∞ F t.1 :=
+        ((inv.contDiffAt_map_inverse (n := ∞)).comp t.1 hH.contDiffAt).clm_comp
+          (hP.clm_comp hL).contDiffAt
+      exact (smooth.continuousAt_iteratedFDeriv (by simp)).continuousWithinAt
+    have hnorm := hc.norm
+    obtain ⟨b, hb⟩ := hK.bddAbove_image (f := fun z => ‖iteratedFDeriv ℝ k F z‖)
+      (by with_unfolding_all exact hnorm)
+    exact ⟨b, fun z hz => hb ⟨z, hz, rfl⟩⟩
   choose b hb using each
   obtain ⟨c, hc⟩ := (Set.finite_range (fun i : Fin (r+1) => b i.val)).bddAbove
   refine ⟨max 1 c, zero_lt_one.trans_le (le_max_left _ _), ?_⟩

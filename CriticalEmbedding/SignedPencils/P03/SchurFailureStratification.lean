@@ -193,6 +193,20 @@ private theorem normalized_nonsurjective_family_branches {n : ℕ} {S T : Type*}
       (hb l).symm ▸ (mem_iUnion.mpr ⟨s,hs⟩)
     exact ⟨hm.1,hm.2.1,(he x).mpr (hm.2.2.symm ▸ l.property)⟩
 
+private theorem contDiff_sum_fixed_compositions {E Z T U Y : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    [NormedAddCommGroup T] [NormedSpace ℝ T] [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (base : Z →L[ℝ] Y) (left : E →L[ℝ] (T →L[ℝ] Y)) (p : Z →L[ℝ] T)
+    (right : E →L[ℝ] (U →L[ℝ] Y)) (q : Z →L[ℝ] U) :
+    ContDiff ℝ ω (fun x => base + (left x).comp p + (right x).comp q) := by
+  have hbase : ContDiff ℝ ω (fun _ : E => base) := contDiff_const
+  have hp : ContDiff ℝ ω (fun _ : E => p) := contDiff_const
+  have hq : ContDiff ℝ ω (fun _ : E => q) := contDiff_const
+  have hl : ContDiff ℝ ω (fun x : E => (left x).comp p) := left.contDiff.clm_comp hp
+  have hr : ContDiff ℝ ω (fun x : E => (right x).comp q) := right.contDiff.clm_comp hq
+  exact (hbase.add hl).add hr
+
 /-- Every point of a branch has the original normalized direction, the given
 kernel dimension, and a genuinely nonsurjective angular Schur map. -/
 theorem schurFailureCone_normalized_branches {n : ℕ}
@@ -201,9 +215,14 @@ theorem schurFailureCone_normalized_branches {n : ℕ}
     ∃ (I : Type) (_ : Countable I) (b : I → RealAnalyticBranch n),
       {x | x j = 1 ∧ finrank ℝ (A x).ker = k ∧ x ∈ schurFailureCone A D} =
         ⋃ i, (b i).image := by
-  have horb : ContDiff ℝ ω (fun B : V →L[ℝ] W => orbitPacket B D) :=
-    (contDiff_const.add ((ContinuousLinearMap.compL ℝ V W W).flip.contDiff.clm_comp
-      contDiff_const)).add ((ContinuousLinearMap.compL ℝ V V W).contDiff.clm_comp contDiff_const)
+  have horb : ContDiff ℝ ω (fun B : V →L[ℝ] W => orbitPacket B D) := by
+    let pair := ContinuousLinearMap.snd ℝ P ((W →L[ℝ] W) × (V →L[ℝ] V))
+    let p := (ContinuousLinearMap.fst ℝ (W →L[ℝ] W) (V →L[ℝ] V)).comp pair
+    let q := (ContinuousLinearMap.snd ℝ (W →L[ℝ] W) (V →L[ℝ] V)).comp pair
+    let base := D.comp (ContinuousLinearMap.fst ℝ P ((W →L[ℝ] W) × (V →L[ℝ] V)))
+    unfold orbitPacket
+    exact contDiff_sum_fixed_compositions base (ContinuousLinearMap.compL ℝ V W W).flip p
+      (ContinuousLinearMap.compL ℝ V V W) q
   have hsets :
       {x | x j = 1 ∧ finrank ℝ (A x).ker = k ∧ x ∈ schurFailureCone A D} =
       {x | x j = 1 ∧ finrank ℝ (A x).ker = k ∧ ¬ Function.Surjective (orbitPacket (A x) D)} := by
