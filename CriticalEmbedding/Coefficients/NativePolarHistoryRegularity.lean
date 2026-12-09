@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeCriticalHistoryTransport
+import CriticalEmbedding.Installation.FiniteInstallationFamily
 import NormalPolar.Smooth
 
 /-! A strict gap makes the two actual normal spaces isometric. Thus
