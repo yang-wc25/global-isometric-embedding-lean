@@ -5270,10 +5270,10 @@ theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_prepaid
     (inside : ∀ a, Ω a ⊆ ((L).chart (own a)).target) (buffered : ∀ a, cellSet a ⊆ Ω a)
     (frame : (a : Fin count) → X → E (rank a) →L[ℝ] E (criticalDim n))
     (strength : (a : Fin count) → X → E (rank a) →L[ℝ] E (rank a))
-    (cG G₀ : Fin count → ℝ)
+    (Δ cG G₀ : Fin count → ℝ) (smallDelta : ∀ a, Δ a ≤ 1)
     (terminal : ∀ a, PhysicalSourceRowGeometry j (L).slope (gridFc a) (frame a) (strength a)
-        (Ω a) (cellSet a) v (v:ℝ) (J+1) (cG a) (G₀ a) (R₀ 0) terminalInverse (F₀ 0) (E₀ 0) ∧
-      (∀ t : Fin (rank a), ∀ z ∈ Ω a,
+        (Ω a) (cellSet a) v (Δ a) (J+1) (cG a) (G₀ a) (R₀ 0) terminalInverse (F₀ 0) (E₀ 0) ∧
+      (∀ t : Fin (rank a), ∀ z ∈ cellSet a,
         ‖normalizedNormalShapeRow (L).slope (gridFc a) (physicalShapeColumns (frame a) (strength a) t) z‖ ≤ Czero 0) ∧
       ∀ z ∈ Ω a, ∀ t : E (rank a), terminalFloor*‖t‖ ≤
         ‖normalRowSynthesis (L).slope (gridFc a) (physicalShapeColumns (frame a) (strength a)) z t‖)
@@ -5337,9 +5337,9 @@ theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_prepaid
     (l := (0 : Fin 2)) (count := count) (slot := slot) (rank := rank) (small := small) (fit := fit)
     (g := g) (anchor := anchor) (parent := parent) (α := α) (Czero := Czero) (R₀ := R₀)
     (F₀ := F₀) (E₀ := E₀) (sourceUnit := sourceUnit) (sourceLoss := sourceLoss) (components := components)
-    width carry Ω openDomain inside buffered frame strength (fun _ ↦ (v:ℝ)) cG G₀
-    (fun a ↦ (terminal a).1) (fun _ ↦ fit.trans small) w (fun a ↦ (bill a).1)
-    (fun a t z hz ↦ (terminal a).2.1 t z (buffered a hz)) (fun a ↦ (terminal a).2.2)
+    width carry Ω openDomain inside buffered frame strength Δ cG G₀
+    (fun a ↦ (terminal a).1) smallDelta w (fun a ↦ (bill a).1)
+    (fun a t z hz ↦ (terminal a).2.1 t z hz) (fun a ↦ (terminal a).2.2)
     (fun a ↦ by simpa only [expo] using (bill a).2) many
   let menu := (BufferedScalarAtlas.prescribedStressMetricMenu (L).atlas g (fun _ : ι ↦ j) anchor parent).1
   let rawRead := fun (a : Fin count) (u t y : X) ↦
