@@ -764,6 +764,127 @@ structure CommonGridTerminalFourthSourceGeometry where
     Nonempty (CommonGridTerminalMeanGeometry (q := q) j β u inverse kernel cost site phase wave r m
       o b box U cover (s.output j β u) (t.output j β u) 2 (terminalRow 2))
 
+/-- Physical readings and the strain error of the finite list placed for
+the actual fourth tensor. Both estimates use the fourth entries of the
+already chosen movement and error prices. -/
+structure CommonGridFourthNormalMeans (V Z : Weight) where
+  count : ℕ
+  means : Fin count → QuarticMeanField n M
+  movement : ∀ a z, z ∈ (L₃).obs a →
+    meanObservationPrice ((finiteNormalMean Finset.univ means).field ∘ (((L₃).chart a).symm : X → M))
+      z (quarticFeedbackBase m d₃ 2) (L₃).δ ≤
+      (cost.meanMovement 2:ℝ)*site.amplitude^(-(1/40:ℝ))*(L₃).δ^(-9/2:ℝ)
+  reading : ∀ a z, z ∈ (L₃).obs a → ∃ (O : Set X) (read : Fin count → X → X → X → ℝ),
+    IsOpen O ∧ z ∈ O ∧ ∀ l, NormalMeanReading (L₃).G ((L₃).chart a) (L₃).slope (means l) O (read l)
+  strainError : ∀ a z, z ∈ (L₃).obs a → ∀ k ≤ quarticFeedbackBase m d₃ 2, ∀ v w : X,
+    Nonempty (QuarticComponentJet (fun y ↦
+      chartBilinCoefficient ((L₃).chart a) (mixedFourthZeroTensor L₃ U V Z).val v w y -
+        quarticPacketComponent ((L₃).chart a) v w (linearStrain (I := IM) (L₃).slope (L₃).G
+          (finiteNormalMean Finset.univ means).field) y) z k (L₃).δ
+        (((cost.meanError 2:ℝ)*site.amplitude^(1/8:ℝ))*(‖v‖*‖w‖)))
+
+/-- The quartic continuum is the global fourth zero tensor. Its formal
+mean error is zero. The other error is exactly the measured strain
+error of these placed fields, and their movement pays the fourth debit. -/
+def CommonGridFourthNormalMeans.materialMean (V Z : Weight)
+    (H : CommonGridFourthNormalMeans cost site phase wave r m U V Z) :
+    MaterialGridMeanData (q := q) j β u site phase wave r m raw cost U V Z 2 := by
+  classical
+  have fourth : (Real.sqrt site.amplitude)^4 = site.amplitude^2 := by
+    calc
+      _ = ((Real.sqrt site.amplitude)^2)^2 := by ring
+      _ = _ := by rw [Real.sq_sqrt site.positive.le]
+  have smoothG : ContMDiff IM 𝓘(ℝ,Y) ∞ (L₃).G :=
+    (show ContDiff ℝ ∞ (fun w : Y ↦ ((L₃).scale : ℝ)⁻¹ • w) from
+      contDiff_id.const_smul (((L₃).scale : ℝ)⁻¹)).contMDiff.comp (L₃).smooth
+  refine { count := H.count, summands := H.means,
+    value := fun _ _ ↦ (cost.meanMovement 2:ℝ)*site.amplitude^(-(1/40:ℝ))*(L₃).δ^(-9/2:ℝ),
+    error := fun _ _ _ ↦ (cost.meanError 2:ℝ)*site.amplitude^(1/8:ℝ),
+    movement := H.movement, remaining := ?_, paidPosition := ?_, paidError := ?_, jets := ?_ }
+  · intro a z hz k hk v w
+    obtain ⟨O,read,opened,hit,seen⟩ := H.reading a z hz
+    obtain ⟨jet⟩ := H.strainError a z hz k hk v w
+    let continuum := chartBilinCoefficient ((L₃).chart a) (mixedFourthZeroTensor L₃ U V Z).val v w
+    let error := ((cost.meanError 2:ℝ)*site.amplitude^(1/8:ℝ))*(‖v‖*‖w‖)
+    refine ⟨O,read,continuum,0,error,opened,hit,fun l _ ↦ seen l,(zero_add _).le,?_,?_⟩
+    · let rem := fun y ↦ (mixedChartLift L₃ U V Z 2).formalMean a ((L₃).chart a) v w y-continuum y
+      have eq : EqOn rem (0 : X → ℝ) ((L₃).chart a).target := fun y hy ↦
+        sub_eq_zero.mpr (mixed_fourth_zero_tensor_mean site phase wave U V Z a y v w hy).symm
+      have ht : z ∈ ((L₃).chart a).target :=
+        nativeOuterCutoff_support_in_chart ((L₃).atlas.supportCutoff a) _ _ hz
+      refine ⟨⟨((L₃).chart a).target,((L₃).chart a).open_target,ht,?_,?_⟩⟩
+      · exact (show ContDiffOn ℝ k (0 : X → ℝ) ((L₃).chart a).target from contDiffOn_const).congr eq z ht
+      · rw [eq.iteratedFDerivWithin (𝕜 := ℝ) k ht,iteratedFDerivWithin_zero,norm_zero,mul_zero]
+    · let W := jet.window ∩ O
+      have openW : IsOpen W := jet.isOpen.inter opened
+      have memW : z ∈ W := ⟨jet.mem,hit⟩
+      have maximal : (L₃).chart a ∈ maximalAtlas IM ∞ M :=
+        nativeChart_mem_maximalAtlas ((L₃).atlas.smoothChart a) ((L₃).center a) (L₃).scale
+      have same : EqOn (fun y ↦ continuum y - ∑ l, read l v w y)
+          (fun y ↦ continuum y - quarticPacketComponent ((L₃).chart a) v w
+            (linearStrain (I := IM) (L₃).slope (L₃).G (finiteNormalMean Finset.univ H.means).field) y) W := by
+        intro y hy
+        have terms (l : Fin H.count) (_ : l ∈ (Finset.univ : Finset (Fin H.count))) :=
+          (seen l).eq_strain smoothG maximal (L₃).slope_ne opened y hy.2 v w
+        have total := (finite_normal_mean_strain Finset.univ H.means (L₃).G (L₃).slope).2
+          (((L₃).chart a).symm y) (inverseChartTangent ((L₃).chart a) y v) (inverseChartTangent ((L₃).chart a) y w)
+        exact congrArg (fun x : ℝ ↦ continuum y-x) (total.trans (Finset.sum_congr rfl terms)).symm
+      refine ⟨⟨W,openW,memW,?_,?_⟩⟩
+      · exact (jet.reg.mono (show W ⊆ jet.window from Set.inter_subset_left)).congr_of_mem
+          (fun _ hy ↦ same hy) memW
+      · rw [same.iteratedFDerivWithin (𝕜 := ℝ) k memW]
+        exact jet.restrict_bound openW memW
+  · intro a z hz
+    change (Real.sqrt site.amplitude)^4 * _ ≤ (cost.meanMovement 2:ℝ)*
+      (site.amplitude^(((3:ℝ)+1)/2-1/40)*(L₃).δ^(-3*(3:ℝ)/2))
+    apply le_of_eq
+    rw [fourth,show ((3:ℝ)+1)/2-1/40 = 2 + (-(1/40:ℝ)) by norm_num,
+      show -3*(3:ℝ)/2 = -9/2 by norm_num,Real.rpow_add site.positive,Real.rpow_two]
+    ring
+  · intro a z hz k hk
+    change (Real.sqrt site.amplitude)^4 * _ ≤ (cost.meanError 2:ℝ)*site.amplitude^(2+1/8:ℝ)
+    apply le_of_eq
+    rw [fourth,Real.rpow_add site.positive,Real.rpow_two]
+    ring
+  · intro l impossible
+    have atEnd : l.val = 2 := congrArg Fin.val impossible
+    have lt := l.isLt
+    omega
+
+/-- Use the actual fourth placements and their strain error after the
+second return. The nonzero words, their tensor and their grid all come
+from the same two realized stages. -/
+def CommonGridTerminalFourthSourceGeometry.of_fourth_normal_means
+    (first : CommonGridTerminalMeanGeometry (q := q) j β u inverse kernel cost site phase wave r m
+      o b box U cover U U 0 (terminalRow 0))
+    (second : ∀ (s : stage₃ 0 U U), receipt₃ s → ∀ D : raw₃ U U 0, rowReceipt₃ 0 U U D s →
+      Nonempty (CommonGridTerminalWordGeometry (q := q) j β u inverse kernel cost site phase wave r m
+        o b box U cover (s.output j β u) U 1 (terminalRow 1)))
+    (place : ∀ (s : stage₃ 0 U U) (t : stage₃ 1 (s.output j β u) U), receipt₃ s → receipt₃ t →
+      ∀ (D : raw₃ U U 0) (E : raw₃ (s.output j β u) U 1),
+      rowReceipt₃ 0 U U D s → rowReceipt₃ 1 (s.output j β u) U E t → (t.output j β u).weight.mean = 0 →
+      let T := mixedFourthZeroTensor L₃ U (s.output j β u) (t.output j β u)
+      let A₀ := (site.amplitude^(blockExponent r))^(-3:ℝ)*site.amplitude^(-(blockExponent r/32))
+      let w : Pos := ⟨Real.sqrt (site.amplitude^(blockExponent r)),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
+      (∀ a z, z ∈ (L₃).obs a → ∃ O : Set X, IsOpen O ∧ z ∈ O ∧ O ⊆ ((L₃).chart a).target ∧
+        ForcingJet (order₃ 2) w O {z} (A₀⁻¹ • chartTensorField ((L₃).chart a) T.val) 1) →
+      (∀ ob : OpenPartialHomeomorph M X, ob ∈ maximalAtlas IM ∞ M →
+        ContDiffOn ℝ ∞ (A₀⁻¹ • chartTensorField ob T.val) ob.target) →
+      Nonempty (CommonGridTerminalWordGeometry (q := q) j β u inverse kernel cost site phase wave r m
+        o b box U cover (s.output j β u) (t.output j β u) 2 (terminalRow 2) ×
+        CommonGridFourthNormalMeans cost site phase wave r m U (s.output j β u) (t.output j β u))) :
+    CommonGridTerminalFourthSourceGeometry (q := q) j β u inverse kernel cost terminalRow
+      site phase wave r m o b box U cover where
+  first := first
+  second := second
+  third := by
+    intro s t hs ht D E rowsS rowsT zero
+    refine fun paid regular ↦ ?_
+    obtain ⟨⟨words,normal⟩⟩ := place s t hs ht D E rowsS rowsT zero paid regular
+    exact ⟨words.withMean j β u inverse kernel cost site phase wave r m o b box U cover
+      (s.output j β u) (t.output j β u) 2 (terminalRow 2)
+      (normal.materialMean (q := q) j β u inverse cost site phase wave r m U (s.output j β u) (t.output j β u))⟩
+
 /-- Use the band, determinant and material phase identities stored on the
 actual second return to pay the fourth tensor and its global regularity. -/
 def CommonGridTerminalHistory.of_fourth_source_geometry
@@ -4803,6 +4924,8 @@ end PrepaidPhysicalRun
 #print axioms exists_short_seed_terminal_material_run_of_smooth_prefix
 #print axioms exists_short_seed_chart_priced_terminal_material_run_with_metric
 #print axioms CommonGridTerminalHistory.of_fourth_source_geometry
+#print axioms CommonGridFourthNormalMeans.materialMean
+#print axioms CommonGridTerminalFourthSourceGeometry.of_fourth_normal_means
 #print axioms PhysicalIterationStandard.TerminalRunSupply.of_fourth_source_geometry
 #print axioms exists_short_seed_chart_priced_terminal_run_with_fourth_source
 #print axioms exists_short_seed_fixed_height_terminal_run_with_fourth_source
