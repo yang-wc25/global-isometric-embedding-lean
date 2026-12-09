@@ -246,6 +246,8 @@ theorem exists_material_signed_projective_sheet_below_high_point
       D.d + r*r + 1 = finrank ℝ P ∧ (∀ y ∈ D.U, D.φ y ∈ P) ∧
       AnalyticOnNhd ℝ D.φ D.U ∧
       (∀ y ∈ D.U, Function.Surjective (intrinsicTerminalSchur W P C (D.φ y))) := by
+  letI : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+  letI : AddCommGroup C.ker := Module.addCommMonoidToAddCommGroup ℝ
   let A := materialKernelRieszPencil W C
   have hd : finrank ℝ X = finrank ℝ (CubicKernelCoordinates C.ker) :=
     hsquare.symm.trans (cubicKernelCoordinatesEquiv C.ker).finrank_eq
@@ -274,6 +276,7 @@ theorem exists_held_signed_projective_sheet_below_high_point
       D.d + r*r + 1 = finrank ℝ P ∧ (∀ y ∈ D.U, D.φ y ∈ P) ∧
       AnalyticOnNhd ℝ D.φ D.U ∧
       (∀ y ∈ D.U, Function.Surjective (intrinsicTerminalSchur W P C (D.φ y))) := by
+  letI : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
   have hdim := C.finrank_range_add_finrank_ker
   rw [LinearMap.range_eq_top.mpr hC,finrank_top,hE,hW] at hdim
   have hsquare : finrank ℝ C.ker = finrank ℝ X := by omega

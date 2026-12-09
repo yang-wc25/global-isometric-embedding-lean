@@ -44,13 +44,14 @@ theorem projective_tuple_independence_persists {G r : ℕ} (u : Fin G → X)
         LinearIndependent ℝ (fun k : Fin G × Fin r => (L' k.1 k.2 : C.ker)) ∧
         LinearIndependent ℝ (fun k : Fin G × Fin r => materialDirectionReading W (y k.1) (R' k.1 k.2)) := by
   classical
-  let ML := (kernelForm W C).flip
-  let MR : X →ₗ[ℝ] X →ₗ[ℝ] C.ker →ₗ[ℝ] ℝ := LinearMap.lflip.toLinearMap.comp ML
+  letI : AddCommGroup C.ker := Module.addCommMonoidToAddCommGroup ℝ
   let el := cubicKernelCoordinatesEquiv C.ker
   let er := cubicKernelCoordinatesEquiv X
   let ew := cubicKernelCoordinatesEquiv (Module.Dual ℝ W)
-  choose q hq hqs hqmem using fun i => exists_cubic_kernel_basis_sections ML (u i) (L i)
-  choose v hv hvs hvmem using fun i => exists_cubic_kernel_basis_sections MR (u i) (R i)
+  choose q hq hqs hqmem using fun i =>
+    exists_cubic_kernel_basis_sections (kernelForm W C).flip (u i) (L i)
+  choose v hv hvs hvmem using fun i =>
+    exists_cubic_kernel_basis_sections (rightKernelFamily W C) (u i) (R i)
   let left := fun (y : Fin G → X) (k : Fin G × Fin r) => q k.1 (y k.1) k.2
   let right := fun (y : Fin G → X) (k : Fin G × Fin r) =>
     tupleReadingCoordinates W (y k.1) (er.symm (v k.1 (y k.1) k.2))
