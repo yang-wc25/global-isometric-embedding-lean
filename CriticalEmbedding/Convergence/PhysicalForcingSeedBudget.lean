@@ -929,8 +929,18 @@ local notation "labelsₛ" => (fun c : I ↦ selectedReturnWordSet (paletteₛ c
 local notation "Slotₛ" => Fin (Fintype.card (MixedGridEntries labelsₛ))
 local notation "cutₛ" => mixedGridCell labelsₛ
 local notation "labelₛ" => mixedGridLabel labelsₛ
-variable (source : Slotₛ → ι) (body : Slotₛ → Set (E n))
-  (carried : ∀ a, (L.chart (source a)).symm '' body a ⊆ tsupport (π (cutₛ a)))
+variable (source :
+    let selected := fun c : I ↦ selectedReturnWordSet (fourierCellPrimaryPalette L U cover (origin c) (window c))
+      (i.val+2) (cell c) (L.forcing U V Z i (origin c))
+    Fin (Fintype.card (MixedGridEntries selected)) → ι)
+  (body :
+    let selected := fun c : I ↦ selectedReturnWordSet (fourierCellPrimaryPalette L U cover (origin c) (window c))
+      (i.val+2) (cell c) (L.forcing U V Z i (origin c))
+    Fin (Fintype.card (MixedGridEntries selected)) → Set (E n))
+  (carried :
+    let selected := fun c : I ↦ selectedReturnWordSet (fourierCellPrimaryPalette L U cover (origin c) (window c))
+      (i.val+2) (cell c) (L.forcing U V Z i (origin c))
+    ∀ a, (L.chart (source a)).symm '' body a ⊆ tsupport (π (mixedGridCell selected a)))
   (b : ι) (z : (E n))
 local notation "activeₛ" => activeIntegerPacketModes L.chart source body b z
 local notation "primaryₛ" => ForcingSeedRate.fixed (U.weight.count : ℝ≥0)

@@ -313,7 +313,8 @@ local notation "Cuts" => (Finset.univ ×ˢ box : Finset (ι × (Fin n → ℤ)))
 local notation "partition" => physicalGridPartition site.atlas site.center site.scale o b box enough
 local notation "body" => (fun t : Cuts ↦ physicalGridSourceBody site.atlas site.center site.scale o b t.val.1 t.val.2)
 local notation "search" => (fun t : Cuts ↦ nativeGridPaletteWindow L o b t.val.1 t.val.2)
-variable (U : (MixedPhysicalWeight κ n M)) (cover : MixedPrimaryCover L U)
+variable (U : (MixedPhysicalWeight κ n M))
+  (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) U)
 local notation "palette" => (fun t : Cuts ↦ fourierCellPrimaryPalette L U cover t.val.1 (search t))
 
 section SelectedAssembly
@@ -326,7 +327,13 @@ local notation "Word" => MixedIntegerWord κ ι S F n q
 local notation "Geo" => ((c : Cuts) → ↥(labels c) → Word)
 local notation "F0" => (mixedChartSelection L.demand U V Z L.phase L.wavelength i)
 local notation "lift0" => (mixedChartLift L U V Z i)
-variable (geometry : Geo)
+variable (geometry :
+  let material := site.withMaterialPhases phase wave
+  (c : ↥(Finset.univ ×ˢ box : Finset (ι × (Fin n → ℤ)))) →
+    ↥(selectedReturnWordSet
+      (fourierCellPrimaryPalette material U cover c.val.1 (nativeGridPaletteWindow material o b c.val.1 c.val.2))
+      (i.val+2) (physicalGridSourceBody site.atlas site.center site.scale o b c.val.1 c.val.2)
+      (material.forcing U V Z i c.val.1)) → MixedIntegerWord κ ι S F n q)
 local notation "raw" => selectedGridWord L labels base geometry
 local notation "mask" => (fun (a : Fin slotCount) (y : X) ↦ partition (cell a) ((L.chart (raw a).source).symm y))
 local notation "words" => (fun a : Fin slotCount ↦ (raw a).prepaidMaterialCell j L U V Z i (mask a) (order i)
@@ -934,7 +941,10 @@ local notation "bookₘ" => prepaidGridBook (κ := Key) (ι := ι) (q := q) (M :
 local notation "orderₘ" => quarticFeedbackOrder m d
 local notation "unitWidth" => (⟨1,one_pos⟩ : Pos)
 variable {K₀ E₀ : ℝ}
-variable (prim : SampledPrimaryCosts cellsₘ rule.indexMass id marks wₘ Lₘ m d K₀ E₀)
+variable (prim : SampledPrimaryCosts (fixedLabelCells N) rule.indexMass id
+  ((FixedGaussianMaterial.family D).select rule.node) (fun t : Fin N ↦ ((D (rule.node t)).width:ℝ)^2)
+  (base.withMaterialPhases (fixedGaussianMaterial_phases base D rule other)
+    (fixedGaussianMaterial_waves base D rule oldWave)) m (nativeGridFeedbackDepth n r) K₀ E₀)
 local notation "componentsₘ" => prim.components cellsₘ rule.indexMass id marks wₘ
 local notation "Uₘ" => (componentsₘ).selected
 local notation "coverₘ" => fixedGaussianMaterial_primaryCover base D rule other oldWave prim
@@ -1135,7 +1145,10 @@ local notation "bookₕ" => prepaidGridBook (κ := Key) (ι := ι) (q := q) (M :
   j β basis topₕ d Rₘ Qₕ (nativeGridCountRate ι n)
 local notation "maxOrderₕ" => quarticFeedbackOrder topₕ d
 local notation "orderₕ" => quarticFeedbackSourceOrder topₕ d
-variable (reserved : SampledPrimaryCosts cellsₘ rule.indexMass id marks wₘ Lₘ topₕ d K₀ E₀)
+variable (reserved : SampledPrimaryCosts (fixedLabelCells N) rule.indexMass id
+  ((FixedGaussianMaterial.family D).select rule.node) (fun t : Fin N ↦ ((D (rule.node t)).width:ℝ)^2)
+  (base.withMaterialPhases (fixedGaussianMaterial_phases base D rule other)
+    (fixedGaussianMaterial_waves base D rule oldWave)) (max m demand) (nativeGridFeedbackDepth n r) K₀ E₀)
 local notation "componentsₕ" => reserved.components cellsₘ rule.indexMass id marks wₘ
 local notation "Uₕ" => (componentsₕ).selected
 local notation "coverₕ" => fixedGaussianMaterial_primaryCover base D rule other oldWave reserved
@@ -1246,7 +1259,13 @@ local notation "bookₘ" => prepaidGridBook (κ := Key) (ι := ι) (q := q) (M :
 local notation "orderₘ" => quarticFeedbackOrder m d
 local notation "unitWidth" => (⟨1,one_pos⟩ : Pos)
 variable {K₀ E₀ : ℝ}
-variable (prim : SampledPrimaryCosts cellsₘ rule.indexMass id marks wₘ Lₘ m d K₀ E₀)
+variable (prim :
+  let material := fun θ : Θ ↦ menu.material base (origin θ) (center θ) (ξ θ) (spatial θ)
+    (target θ) (windows θ) (coordinate θ) (factor θ)
+  SampledPrimaryCosts (fixedLabelCells N) rule.indexMass id ((FixedGaussianMaterial.family material).select rule.node)
+    (fun t : Fin N ↦ ((material (rule.node t)).width:ℝ)^2)
+    (base.withMaterialPhases (fixedGaussianMaterial_phases base material rule other)
+      (fixedGaussianMaterial_waves base material rule oldWave)) m (nativeGridFeedbackDepth n r) K₀ E₀)
 local notation "componentsₘ" => prim.components cellsₘ rule.indexMass id marks wₘ
 local notation "Uₘ" => (componentsₘ).selected
 local notation "coverₘ" => fixedGaussianMaterial_primaryCover base materialₘ rule other oldWave prim

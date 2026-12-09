@@ -511,12 +511,11 @@ theorem exists_grid_word_untransport_L2_price
   intro j hj z hz
   simpa only [div_self ell.property.ne',one_pow,one_mul] using tested.2.2.1 j hj z hz
 
-/-- Buy a finite source order for every derivative of a fixed Hermite
-operator up to the requested output order. The source is the actual
-zero extension of the same tested rows, and its original grid support
-pays the radius loss in the oscillator coordinates. -/
-theorem exists_grid_word_untransport_jet_price
-    (T : SchwartzMap X ℂ →L[ℝ] SchwartzMap X ℂ) (R : ℝ) (hR : 1 ≤ R) (outOrder : ℕ) :
+/-- Price a whole rectangle of weighted output seminorms before choosing
+the word. Both polynomial weights and ordinary derivatives of the fixed
+operator are charged to its actual rescaled grid source. -/
+theorem exists_grid_word_untransport_rectangle_price
+    (T : SchwartzMap X ℂ →L[ℝ] SchwartzMap X ℂ) (R : ℝ) (hR : 1 ≤ R) (outWeight outOrder : ℕ) :
     ∃ K N : ℕ, ∃ C : ℝ, 0 ≤ C ∧
       ∀ (m : ℝ) (ξ : X →L[ℝ] ℝ) (B : X →L[ℝ] X →L[ℝ] ℝ) (e : X ≃L[ℝ] X),
       ‖(m,ξ,B,(0 : X))‖ ≤ R → ‖e.toContinuousLinearMap‖ ≤ R → ‖e.symm.toContinuousLinearMap‖ ≤ R →
@@ -532,12 +531,12 @@ theorem exists_grid_word_untransport_jet_price
       let f := integerReturnInput_rescaledSchwartz opened inside compact body hu paid Lre Lim jp jq c d
       let radius := materialGridRadius n mesh + dist (nativeGridCenter (o D.source) mesh cell) c
       let price := ‖Lre‖*((2:ℝ)^N*D.seed*P) + ‖Lim‖*((2:ℝ)^N*D.seed*Q)
-      ForcingJet outOrder ⟨1,one_pos⟩ univ univ
-        (T (physicalSchwartzUntransport m ξ B e 0 f.1) : X → ℂ)
-        (C*(max 1 (radius/(d:ℝ)))^K*(max 1 ((d:ℝ)/(ell:ℝ)))^N*price) := by
+      ((Finset.Iic (outWeight,outOrder)).sup (schwartzSeminormFamily ℝ X ℂ))
+          (T (physicalSchwartzUntransport m ξ B e 0 f.1)) ≤
+        C*(max 1 (radius/(d:ℝ)))^K*(max 1 ((d:ℝ)/(ell:ℝ)))^N*price := by
   classical
   let seminorms := schwartzSeminormFamily ℝ X ℂ
-  let output : Finset (ℕ × ℕ) := Finset.Iic (0,outOrder)
+  let output : Finset (ℕ × ℕ) := Finset.Iic (outWeight,outOrder)
   choose inputs fee _hne operatorPrice using
     fun i : ℕ × ℕ ↦ physicalSchwartz_finite_seminorm_price T i.1 i.2
   let slots := output.biUnion inputs
@@ -611,19 +610,121 @@ theorem exists_grid_word_untransport_jet_price
         (onOperator v).trans (mul_le_mul_of_nonneg_left
           (onInverse.trans (mul_le_mul_of_nonneg_left sourcePrice hiFee)) ho)
       _ = _ := by ring
-  have smooth : ContDiffOn ℝ ∞ (T v : X → ℂ) univ := ((T v).smooth ⊤).contDiffOn
-  refine ⟨smooth,smooth.of_le (by simp),(apply_nonneg _ _).trans entire,?_⟩
+  exact entire
+
+private theorem grid_forcingJet_of_schwartz_seminorms (g : SchwartzMap X ℂ) (order : ℕ) (bound : ℝ)
+    (paid : ∀ j ≤ order, SchwartzMap.seminorm ℝ 0 j g ≤ bound) :
+    ForcingJet order ⟨1,one_pos⟩ univ univ (g : X → ℂ) bound := by
+  have smooth : ContDiffOn ℝ ∞ (g : X → ℂ) univ := (g.smooth ⊤).contDiffOn
+  refine ⟨smooth,smooth.of_le (by simp),(apply_nonneg _ _).trans (paid 0 (Nat.zero_le _)),?_⟩
   intro j hj z _
-  have slot : (0,j) ∈ output := Finset.mem_Iic.mpr ⟨le_rfl,hj⟩
-  have selected : seminorms (0,j) (T v) ≤ (output.sup seminorms) (T v) :=
-    Seminorm.le_def.1 (Finset.le_sup slot) (T v)
-  have point := (SchwartzMap.le_seminorm ℝ 0 j (T v) z).trans (selected.trans entire)
+  have point := (SchwartzMap.le_seminorm ℝ 0 j g z).trans (paid j hj)
   simpa only [pow_zero,one_mul,one_pow] using point
+
+/-- Buy a finite source order for every derivative of a fixed Hermite
+operator up to the requested output order. The source is the actual
+zero extension of the same tested rows, and its original grid support
+pays the radius loss in the oscillator coordinates. -/
+theorem exists_grid_word_untransport_jet_price
+    (T : SchwartzMap X ℂ →L[ℝ] SchwartzMap X ℂ) (R : ℝ) (hR : 1 ≤ R) (outOrder : ℕ) :
+    ∃ K N : ℕ, ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (m : ℝ) (ξ : X →L[ℝ] ℝ) (B : X →L[ℝ] X →L[ℝ] ℝ) (e : X ≃L[ℝ] X),
+      ‖(m,ξ,B,(0 : X))‖ ≤ R → ‖e.toContinuousLinearMap‖ ≤ R → ‖e.symm.toContinuousLinearMap‖ ≤ R →
+      ∀ (L : Site) (o : ι → X) (mesh : Pos) (cell : Fin n → ℤ)
+        (D : MixedIntegerWord κ ι S F n q) (c : X) (ell d : Pos)
+        (opened : IsOpen D.domain) (inside : D.samples ⊆ D.domain)
+        (compact : IsCompact D.outerBody) (body : D.outerBody ⊆ D.samples),
+      D.outerBody ⊆ physicalGridSourceBody L.atlas L.center L.scale o mesh D.source cell →
+      ∀ (hu : 0 ≤ D.seed)
+        (paid : IntegerReturnInput D.domain D.samples D.outerBody ell N D.seed D.forcing)
+        (p q' : X → S) (Lre Lim : ℝ →L[ℝ] ℂ) (P Q : ℝ)
+        (jp : ForcingJet N ell D.domain D.samples p P) (jq : ForcingJet N ell D.domain D.samples q' Q),
+      let f := integerReturnInput_rescaledSchwartz opened inside compact body hu paid Lre Lim jp jq c d
+      let radius := materialGridRadius n mesh + dist (nativeGridCenter (o D.source) mesh cell) c
+      let price := ‖Lre‖*((2:ℝ)^N*D.seed*P) + ‖Lim‖*((2:ℝ)^N*D.seed*Q)
+      ForcingJet outOrder ⟨1,one_pos⟩ univ univ
+        (T (physicalSchwartzUntransport m ξ B e 0 f.1) : X → ℂ)
+        (C*(max 1 (radius/(d:ℝ)))^K*(max 1 ((d:ℝ)/(ell:ℝ)))^N*price) := by
+  classical
+  obtain ⟨K,N,C,hC,receipt⟩ := exists_grid_word_untransport_rectangle_price
+    (κ := κ) (ι := ι) (q := q) (S := S) (F := F) (M := M) T R hR 0 outOrder
+  refine ⟨K,N,C,hC,?_⟩
+  intro m ξ B e hm he hei L o mesh cell D c ell d opened inside compact body inCell
+    hu paid p q' Lre Lim P Q jp jq f radius price
+  have rectangle := receipt m ξ B e hm he hei L o mesh cell D c ell d opened inside compact body inCell
+    hu paid p q' Lre Lim P Q jp jq
+  let g := T (physicalSchwartzUntransport m ξ B e 0 f.1)
+  apply grid_forcingJet_of_schwartz_seminorms g outOrder
+  intro j hj
+  have slot : ((0 : ℕ),j) ∈ Finset.Iic (0,outOrder) := Finset.mem_Iic.mpr ⟨le_rfl,hj⟩
+  have below : SchwartzMap.seminorm ℝ 0 j g ≤
+      ((Finset.Iic (0,outOrder)).sup (schwartzSeminormFamily ℝ X ℂ)) g :=
+    Seminorm.le_def.1 (Finset.le_sup slot) g
+  exact below.trans rectangle
+
+/-- The fixed operator acts between the two physical coordinate changes.
+The restoring chirp uses the polynomially weighted output seminorms at
+every requested derivative order on that same intermediate profile. -/
+theorem exists_grid_word_restored_jet_price
+    (T : SchwartzMap X ℂ →L[ℝ] SchwartzMap X ℂ) (R : ℝ) (hR : 1 ≤ R) (outOrder : ℕ) :
+    ∃ K N : ℕ, ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (m : ℝ) (ξ : X →L[ℝ] ℝ) (B : X →L[ℝ] X →L[ℝ] ℝ) (e : X ≃L[ℝ] X),
+      ‖(m,ξ,B,(0 : X))‖ ≤ R → ‖e.toContinuousLinearMap‖ ≤ R → ‖e.symm.toContinuousLinearMap‖ ≤ R →
+      ∀ (L : Site) (o : ι → X) (mesh : Pos) (cell : Fin n → ℤ)
+        (D : MixedIntegerWord κ ι S F n q) (c : X) (ell d : Pos)
+        (opened : IsOpen D.domain) (inside : D.samples ⊆ D.domain)
+        (compact : IsCompact D.outerBody) (body : D.outerBody ⊆ D.samples),
+      D.outerBody ⊆ physicalGridSourceBody L.atlas L.center L.scale o mesh D.source cell →
+      ∀ (hu : 0 ≤ D.seed)
+        (paid : IntegerReturnInput D.domain D.samples D.outerBody ell N D.seed D.forcing)
+        (p q' : X → S) (Lre Lim : ℝ →L[ℝ] ℂ) (P Q : ℝ)
+        (jp : ForcingJet N ell D.domain D.samples p P) (jq : ForcingJet N ell D.domain D.samples q' Q),
+      let f := integerReturnInput_rescaledSchwartz opened inside compact body hu paid Lre Lim jp jq c d
+      let radius := materialGridRadius n mesh + dist (nativeGridCenter (o D.source) mesh cell) c
+      let price := ‖Lre‖*((2:ℝ)^N*D.seed*P) + ‖Lim‖*((2:ℝ)^N*D.seed*Q)
+      ForcingJet outOrder ⟨1,one_pos⟩ univ univ
+        (physicalSchwartzTransport m ξ B e 0 (T (physicalSchwartzUntransport m ξ B e 0 f.1)) : X → ℂ)
+        (C*(max 1 (radius/(d:ℝ)))^K*(max 1 ((d:ℝ)/(ell:ℝ)))^N*price) := by
+  classical
+  choose loss fee positive restore using fun j : Fin (outOrder+1) ↦
+    physicalSchwartzTransport_uniform_prices (X := X) R hR 0 j.val
+  let weight := Finset.univ.sup loss
+  let restoreFee := ∑ j, fee j
+  have nonnegative : 0 ≤ restoreFee := Finset.sum_nonneg fun j _ ↦ positive j
+  obtain ⟨K,N,C,hC,receipt⟩ := exists_grid_word_untransport_rectangle_price
+    (κ := κ) (ι := ι) (q := q) (S := S) (F := F) (M := M) T R hR weight outOrder
+  refine ⟨K,N,restoreFee*C,mul_nonneg nonnegative hC,?_⟩
+  intro m ξ B e hm he hei L o mesh cell D c ell d opened inside compact body inCell
+    hu paid p q' Lre Lim P Q jp jq f radius price
+  let g := T (physicalSchwartzUntransport m ξ B e 0 f.1)
+  let seminorms := schwartzSeminormFamily ℝ X ℂ
+  have rectangle : ((Finset.Iic (weight,outOrder)).sup seminorms) g ≤
+      C*(max 1 (radius/(d:ℝ)))^K*(max 1 ((d:ℝ)/(ell:ℝ)))^N*price :=
+    receipt m ξ B e hm he hei L o mesh cell D c ell d opened inside compact body inCell
+      hu paid p q' Lre Lim P Q jp jq
+  apply grid_forcingJet_of_schwartz_seminorms (physicalSchwartzTransport m ξ B e 0 g) outOrder
+  intro j hj
+  let index : Fin (outOrder+1) := ⟨j,Nat.lt_succ_of_le hj⟩
+  have weightBound : loss index ≤ weight := Finset.le_sup (Finset.mem_univ index)
+  have sub : Finset.Iic (loss index+0,index.val) ⊆ Finset.Iic (weight,outOrder) := by
+    intro p hp
+    obtain ⟨h₁,h₂⟩ := Finset.mem_Iic.mp hp
+    exact Finset.mem_Iic.mpr ⟨h₁.trans (by simpa only [Nat.add_zero] using weightBound),h₂.trans hj⟩
+  have feeBound : fee index ≤ restoreFee := Finset.single_le_sum (fun a _ ↦ positive a) (Finset.mem_univ index)
+  calc
+    _ ≤ fee index*((Finset.Iic (loss index+0,index.val)).sup seminorms) g := restore index m ξ B e 0 hm he hei g
+    _ ≤ restoreFee*((Finset.Iic (weight,outOrder)).sup seminorms) g :=
+      mul_le_mul feeBound (Seminorm.le_def.1 (Finset.sup_mono sub) g) (apply_nonneg _ _) nonnegative
+    _ ≤ restoreFee*(C*(max 1 (radius/(d:ℝ)))^K*(max 1 ((d:ℝ)/(ell:ℝ)))^N*price) :=
+      mul_le_mul_of_nonneg_left rectangle nonnegative
+    _ = _ := by ring
 
 end HermiteSource
 
 #print axioms exists_grid_word_untransport_L2_price
+#print axioms exists_grid_word_untransport_rectangle_price
 #print axioms exists_grid_word_untransport_jet_price
+#print axioms exists_grid_word_restored_jet_price
 #print axioms commonMaterialGridCap_spec
 #print axioms commonMaterialGridCap_fourth_price
 #print axioms MaterialGridReturn.normalized_fourth_tensor_under_common_cap

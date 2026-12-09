@@ -199,6 +199,33 @@ def terminalShapeModel (w : Win) (f : OldFrame n p q) (y : X) : Tensor :=
 def terminalCarrierReader (w : Win) (f : OldFrame n p q) :=
   terminalReader w.old (w.μ⁻¹ • w.Z) w.μ (f.reader w.C)
 
+/-- The transported reader factors through the normal space of the updated
+graph. This identity uses the range of the actual polar operator. -/
+theorem terminalCarrierReader_comp_normalProjection (w : Win) (f : OldFrame n p q)
+    (hμ : 0 < w.μ) (y : X) : (terminalCarrierReader w f y).comp
+      (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w f y := by
+  let N := firstJetNormal (fderiv ℝ (w.old+w.Z) y)
+  let T := GlobalEmbedding.NormalPolar.actualPolarOperator N.starProjection
+    (firstJetNormal (fderiv ℝ w.old y)).starProjection
+  have range : N.starProjection.comp T = T := by
+    apply ContinuousLinearMap.ext
+    intro z
+    apply Submodule.starProjection_eq_self_iff.mpr
+    dsimp only [T]
+    rw [GlobalEmbedding.NormalPolar.actualPolarOperator_eq_compression_formula]
+    exact SetLike.coe_mem _
+  have self : N.starProjection.adjoint = N.starProjection :=
+    ContinuousLinearMap.isSelfAdjoint_iff'.mp (isSelfAdjoint_starProjection N)
+  have pull := congrArg (fun B : Y →L[ℝ] Y ↦ B.adjoint) range
+  rw [ContinuousLinearMap.adjoint_comp,self] at pull
+  have update : w.old+w.μ • (w.μ⁻¹ • w.Z) = w.old+w.Z := by
+    rw [smul_smul,mul_inv_cancel₀ hμ.ne',one_smul]
+  unfold terminalCarrierReader terminalReader
+  rw [update]
+  apply ContinuousLinearMap.ext
+  intro z
+  exact congrArg (f.reader w.C y) (congrArg (fun B : Y →L[ℝ] Y ↦ B z) pull)
+
 /-- The terminal comparison is the reference of the following convergence
 step. Its frame excludes the diagonal, which is supplied separately. -/
 def terminalCarrierFrame (w : Win) (f : OldFrame n p q) :=
@@ -284,7 +311,8 @@ theorem terminal_shape_floor_of_model (w : Win) (f : OldFrame n p q) (J : ℕ)
     (residual : JetBudget J nativeScale w.domain w.observations (shapeResidual w f)
       (K₀/w.C ^ 2 + K_C*(w.eOld+w.t+w.μ)))
     (absorbs : ∀ y ∈ w.domain, (terminalCarrierReader w f y).comp
-      (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w f y)
+      (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w f y :=
+      fun y _ ↦ terminalCarrierReader_comp_normalProjection w f hμ y)
     (observed : w.observations ⊆ w.domain)
     (model : ∀ y ∈ w.observations, ∀ v : Q, α*‖v‖ ≤ ‖normalHessianPair v (terminalShapeModel w f y)‖) :
     ∀ y ∈ w.observations, ∀ v : Q, (α-(K₀/w.C ^ 2+K_C*(w.eOld+w.t+w.μ)))*‖v‖ ≤
@@ -386,7 +414,8 @@ theorem terminal_old_row_jets (w : Win) (f : OldFrame n p q) (J : ℕ)
       (K₀/w.C ^ 2+K_C*(w.eOld+w.t+w.μ)))
     (model : JetBudget J nativeScale w.domain w.observations (terminalShapeModel w f) S)
     (absorbs : ∀ y ∈ w.domain, (terminalCarrierReader w f y).comp
-      (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w f y) :
+      (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w f y :=
+      fun y _ ↦ terminalCarrierReader_comp_normalProjection w f hμ y) :
     ∀ i : Fin q, JetBudget J nativeScale w.domain w.observations
       (normalizedNormalShapeRow w.μ (w.old+w.Z) (terminalCarrierColumn w f i))
       ((K₀/w.C ^ 2+K_C*(w.eOld+w.t+w.μ))+S) := by
@@ -540,11 +569,8 @@ theorem exists_four_part_terminal_row_floor (J : ℕ) (T : TerminalFourierData R
   obtain ⟨δ,hδ,pay⟩ := after C hC K_C hKC
   refine ⟨η,hη,K_C,hKC,δ,hδ,?_⟩
   intro w f A a b Q₁ axis ρ phase Tact energy realized sizes first sameC amplitude small unit inputs budget modeled
-  obtain ⟨residual,accel,projection,_,_⟩ := actual w f A a b Q₁ axis ρ phase energy realized sizes first sameC
+  obtain ⟨residual,accel,_,_,_⟩ := actual w f A a b Q₁ axis ρ phase energy realized sizes first sameC
     amplitude small unit inputs
-  have absorbs (y : X) (hy : y ∈ w.domain) : (terminalCarrierReader w f y).comp
-      (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w f y := by
-    simpa only [terminalCarrierReader,sameC] using projection y hy
   have resid : JetBudget J nativeScale w.domain w.observations (shapeResidual w f)
       (K₀/w.C ^ 2+K_C*(w.eOld+w.t+w.μ)) := by rwa [sameC]
   have contains (y : X) (hy : y ∈ w.observations) : terminalShapeModel w f y ∈ models := by
@@ -556,9 +582,10 @@ theorem exists_four_part_terminal_row_floor (J : ℕ) (T : TerminalFourierData R
       exact (accel y (inputs.valid.observed hy) v z).trans
         (terminalInstalledAcceleration_apply Tact data Q₁ axis w.center w.scale y v z).symm
     simpa only [terminalShapeModel,sameC,same] using modeled y hy
-  have floor := terminal_shape_floor_of_model w f J inputs.valid.μ_pos K₀ K_C α resid absorbs
-    inputs.valid.observed (fun y hy ↦ modelFloor _ (contains y hy))
-  refine ⟨residual,absorbs,?_⟩
+  have floor := terminal_shape_floor_of_model w f J inputs.valid.μ_pos K₀ K_C α resid
+    (absorbs := fun y _ ↦ terminalCarrierReader_comp_normalProjection w f inputs.valid.μ_pos y)
+    (observed := inputs.valid.observed) (model := fun y hy ↦ modelFloor _ (contains y hy))
+  refine ⟨residual,fun y _ ↦ terminalCarrierReader_comp_normalProjection w f inputs.valid.μ_pos y,?_⟩
   intro y hy v
   have paid := pay w.eOld w.t w.μ budget
   rw [← sameC] at paid
@@ -581,12 +608,13 @@ pays the terminal residual; half of the remainder pays smoothing. -/
 theorem exists_terminal_smoothed_shape_floor (A : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
     (R α : ℝ) (ha : 0 < α) :
     ∃ ρ : ℝ, 0 < ρ ∧ ρ ≤ 1 ∧ ∀ (w : Wₜ) (f : OldFrame n (criticalDim n) q) (J : ℕ), 1 ≤ J →
-      IsOpen w.domain → w.observations ⊆ w.domain → (w.scale : ℝ) ≤ 1 → 0 < w.μ → w.μ ≤ 1 →
+      IsOpen w.domain → w.observations ⊆ w.domain → (w.scale : ℝ) ≤ 1 → ∀ hμ : 0 < w.μ, w.μ ≤ 1 →
       ∀ (K₀ K_C : ℝ), K₀/w.C ^ 2+K_C*(w.eOld+w.t+w.μ) ≤ α/2 →
       JetBudget J nativeScale w.domain w.observations (shapeResidual w f) (K₀/w.C ^ 2+K_C*(w.eOld+w.t+w.μ)) →
       JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w f) R →
-      (∀ y ∈ w.domain, (terminalCarrierReader w f y).comp
-        (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w f y) →
+      ∀ (absorb : ∀ y ∈ w.domain, (terminalCarrierReader w f y).comp
+        (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w f y :=
+        fun y _ ↦ terminalCarrierReader_comp_normalProjection w f hμ y),
       (∀ y ∈ w.observations, ∀ v : E q, α*‖v‖ ≤ ‖normalHessianPair v (terminalShapeModel w f y)‖) →
       ∀ (i : ι) (c : ι → X), c i = w.center → ∀ (O : Set X), IsOpen O →
       O ⊆ w.observations → O ⊆ A.observationSet c w.scale i → ∀ (oldChart : X → Amb),
@@ -642,6 +670,10 @@ theorem exists_terminal_smoothed_shape_floor (A : BufferedScalarAtlas ι n M) (g
     bound.2 i O hopen buffered high (terminalCarrierColumn w f) column lower y hy
 
 end Smoothing
+
+#print axioms terminalCarrierReader_comp_normalProjection
+
 end CriticalEmbedding.Convergence
 end
+
 

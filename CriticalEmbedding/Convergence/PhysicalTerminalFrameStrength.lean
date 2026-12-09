@@ -429,11 +429,15 @@ theorem exists_terminal_material_sourceRowGeometry (A : BufferedScalarAtlas ι n
   have sub := inside.trans history.valid.observed
   exact make w f J hJ order history.valid.openDomain history.valid.observed history.valid.scale_le
     history.valid.μ_pos (small.trans (min_le_right ..)) K₀ KC half bound residual model
-    (actual.reader.le (le_max_right ..)) actual.absorbs belongs i c center Ω Z hopen sampled inside body
+    (actual.reader.le (le_max_right ..)) (fun y _ ↦ terminalCarrierReader_absorbs w f history.valid.μ_pos y)
+    belongs i c center Ω Z hopen sampled inside body
     history.physicalOld (history.oldNative.mono sub) F hF installed relative lower (actual.frameReg.mono sub)
     (actual.strengthReg.mono sub) actual.frameTable actual.strengthTable blocks r p ρ grade source close
     buf ell Δ eb ed hess j
 
 end Source
+
+#print axioms exists_terminal_material_sourceRowGeometry
+
 end CriticalEmbedding.Convergence
 end
