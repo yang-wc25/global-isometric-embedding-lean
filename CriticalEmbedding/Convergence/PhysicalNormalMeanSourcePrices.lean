@@ -230,6 +230,18 @@ theorem physicalGridNormalMean_forcing (J : ℕ) (v : Pos) (small : (b:ℝ) ≤ 
     rw [(zero.iteratedFDeriv ℝ t).eq_of_nhds]
     exact ((ForcingJet.zero (n := n) (V := ChartForm X) (N := J) (ell := v) (U := D.domain) (Z := D.domain)).budget.2.2 t ht z hz).trans fee.budget.2.1
 
+private theorem normalGridMean_shape_smooth (a : Fin k) :
+    ContDiffOn ℝ ∞ (normalizedNormalShapeRow L.slope Fc (cols a)) D.domain := by
+  have smoothG : ContMDiff IM 𝓘(ℝ,Y) ∞ L.G := contMDiff_const.smul L.smooth
+  have smoothFc : ContDiffOn ℝ ∞ Fc D.domain :=
+    (smoothG.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas
+      (nativeChart_mem_maximalAtlas (L.atlas.smoothChart i) (L.center i) L.scale))).contDiffOn.mono D.inside
+  apply contDiffOn_infty.mpr
+  intro d
+  exact contDiffOn_normalizedNormalShapeRow L.slope Fc (cols a) D.openDomain d
+    (smoothFc.of_le (by simp)) ((D.frameSmooth.clm_apply contDiffOn_const).of_le (by simp))
+    (fun z hz ↦ D.normal z hz _)
+
 /-- The original quantities at a single cell and a single material
 mean. Geometry and the uncut stress covector are priced separately.
 The full derivative table of the cut product is produced below. -/
@@ -242,7 +254,8 @@ structure NormalGridMeanMaterial (J : ℕ) (v : Pos) where
   rowPrice : Fin k → ℝ
   lower_pos : 0 < lower
   frame : JetBudget (J+1) v D.domain D.domain D.frame framePrice
-  shape : ∀ a, ContDiffOn ℝ ∞ (normalizedNormalShapeRow L.slope Fc (cols a)) D.domain
+  shape : ∀ a, ContDiffOn ℝ ∞ (normalizedNormalShapeRow L.slope Fc (cols a)) D.domain :=
+    normalGridMean_shape_smooth (L := L) (i := i) (D := D)
   classBound : ∀ z ∈ D.domain, normalRowEntryMap L.slope Fc cols z ∈ FirstJetClass.firstJets upper lower
   rows : ∀ a, WeightedJetBound (J+1) v D.domain (normalizedNormalShapeRow L.slope Fc (cols a)) (rowPrice a)
   differenceJets : WeightedJetBound (J+1) v (D.domain ∩ K) difference differencePrice
@@ -306,16 +319,8 @@ def NormalGridMeanMaterial.of_continuousPrimary {Ω : Type*} [MeasurableSpace Ω
     (supported : ∀ z ∈ D.domain, z ∉ D.support → cut z = 0)
     (upper lower frame difference : ℝ) (row : Fin k → ℝ) (positive : 0 < lower)
     (columns : JetBudget (J+1) v D.domain D.domain D.frame frame)
-    (shape : ∀ a, ContDiffOn ℝ ∞ (normalizedNormalShapeRow L.slope Fc (cols a)) D.domain := fun a ↦ by
-      have smoothG : ContMDiff IM 𝓘(ℝ,Y) ∞ L.G := contMDiff_const.smul L.smooth
-      have smoothFc : ContDiffOn ℝ ∞ Fc D.domain :=
-        (smoothG.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas
-          (nativeChart_mem_maximalAtlas (L.atlas.smoothChart i) (L.center i) L.scale))).contDiffOn.mono D.inside
-      apply contDiffOn_infty.mpr
-      intro d
-      exact contDiffOn_normalizedNormalShapeRow L.slope Fc (cols a) D.openDomain d
-        (smoothFc.of_le (by simp)) ((D.frameSmooth.clm_apply contDiffOn_const).of_le (by simp))
-        (fun z hz ↦ D.normal z hz _))
+    (shape : ∀ a, ContDiffOn ℝ ∞ (normalizedNormalShapeRow L.slope Fc (cols a)) D.domain :=
+      normalGridMean_shape_smooth (L := L) (i := i) (D := D))
     (bounds : ∀ z ∈ D.domain, normalRowEntryMap L.slope Fc cols z ∈ FirstJetClass.firstJets upper lower)
     (rows : ∀ a, WeightedJetBound (J+1) v D.domain (normalizedNormalShapeRow L.slope Fc (cols a)) (row a))
     (forcing : WeightedJetBound (J+1) v (D.domain ∩ K) (D.materialMeanDifference A primary T scalar grade) difference) :
