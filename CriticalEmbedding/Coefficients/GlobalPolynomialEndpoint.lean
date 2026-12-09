@@ -227,7 +227,7 @@ theorem coefficient_polynomial_original («λ» : ℝ) (x : M) (s : Icc lo hi)
 
 /-- The total enlarged endpoint is surjective simultaneously for every
 slow point, every pulse and every angle, with one common multiplier. -/
-theorem endpoint_onto («λ» : ℝ) (hλ : e.threshold≤«λ») (x : M) (s : Icc lo hi) (a : Angles) :
+theorem endpoint_onto («λ» : ℝ) («hλ» : e.threshold≤«λ») (x : M) (s : Icc lo hi) (a : Angles) :
     Surjective (indexedOperator D raw z sf ds m ρ θ d δ C code ε e.fourier x s
       (fun _ => (seed.normalColumn x).toLinearMap) (e.coefficientsAt «λ» x s) a) := by
   have eq : indexedOperator D raw z sf ds m ρ θ d δ C code ε e.fourier x s
@@ -238,16 +238,16 @@ theorem endpoint_onto («λ» : ℝ) (hλ : e.threshold≤«λ») (x : M) (s : I
     exact congrArg (fun u : Nrm x => Res (x,a,s) Q+u)
       (e.coefficient_polynomial_original «λ» x s a Q)
   rw [eq]
-  exact e.onto «λ» hλ (x,a,s)
+  exact e.onto «λ» «hλ» (x,a,s)
 
 /-- A direct root-free certificate on the original projective incidence,
 without choosing a separate finite polynomial space at each slow point. -/
-theorem endpoint_root_free («λ» : ℝ) (hλ : e.threshold≤«λ») (x : M) (s : Icc lo hi)
+theorem endpoint_root_free («λ» : ℝ) («hλ» : e.threshold≤«λ») (x : M) (s : Icc lo hi)
     (a : Angles) (l : UnitLeft (Nrm x)) :
     ∃ Q∈(Hold (x,a,s)).ker, inner ℝ (l:Nrm x)
       (originalFourierResidual D raw z sf ds x (fun _ => (seed.normalColumn x).toLinearMap) a Q+
         angularPolynomialValue e.fourier (e.coefficientsAt «λ» x s) a Q)≠0 := by
-  obtain ⟨Q,hQ⟩ := e.endpoint_onto «λ» hλ x s a l.val
+  obtain ⟨Q,hQ⟩ := e.endpoint_onto «λ» «hλ» x s a l.val
   refine ⟨Q.val,Q.property,?_⟩
   change inner ℝ l.val
     (indexedOperator D raw z sf ds m ρ θ d δ C code ε e.fourier x s

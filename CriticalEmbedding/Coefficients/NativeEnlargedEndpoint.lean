@@ -88,18 +88,18 @@ theorem large_scale {C P : K → G →L[ℝ] F} (R : K → G →L[ℝ] F)
   let b := max B 0+1
   have hb : 0<b := by dsimp [b]; linarith [le_max_right B (0:ℝ)]
   refine ⟨2*b/δ,div_pos (by positivity) hd,?_⟩
-  intro «λ» hλ
-  have hp : 0<«λ» := (div_pos (by positivity : 0<2*b) hd).trans_le hλ
+  intro scale hscale
+  have hp : 0<scale := (div_pos (by positivity : 0<2*b) hd).trans_le hscale
   refine ⟨hp,?_⟩
   intro k
   have bound : ‖R k‖≤b := (cap k (mem_univ k)).trans (by dsimp [b]; linarith [le_max_left B (0:ℝ)])
-  have fee : «λ»⁻¹*‖R k‖≤δ/2 := by
+  have fee : scale⁻¹*‖R k‖≤δ/2 := by
     rw [← div_eq_inv_mul,div_le_iff₀ hp]
-    have paid := (div_le_iff₀ hd).mp hλ
+    have paid := (div_le_iff₀ hd).mp hscale
     linarith
   calc
-    ‖(P k+«λ»⁻¹ • R k)-C k‖ = ‖(P k-C k)+«λ»⁻¹ • R k‖ := by congr 1; abel
-    _ ≤ ‖P k-C k‖+‖«λ»⁻¹ • R k‖ := norm_add_le _ _
+    ‖(P k+scale⁻¹ • R k)-C k‖ = ‖(P k-C k)+scale⁻¹ • R k‖ := by congr 1; abel
+    _ ≤ ‖P k-C k‖+‖scale⁻¹ • R k‖ := norm_add_le _ _
     _ < δ := by rw [norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr hp)]; linarith [near k]
 
 end Uniform
@@ -221,20 +221,20 @@ theorem large_multiple (A P : Marks → G →L[ℝ] Amb) (r L : ℝ) (margin : R
       Surjective ((R k).comp (Hold k).ker.subtypeL + «λ» • Test P k) := by
   obtain ⟨a,ha,paid⟩ := large_scale (shadow D f R) r margin.1 near bounded
   refine ⟨a,ha,?_⟩
-  intro «λ» hλ k goal
-  obtain ⟨pos,close⟩ := paid «λ» hλ
-  let T := fun j => P j+«λ»⁻¹ • shadow D f R j
-  obtain ⟨_,_,Q,_,hit⟩ := margin.2.2 T close k («λ»⁻¹ • goal)
-  have eq : Test T k Q=Test P k Q+«λ»⁻¹ • R k Q := by
+  intro scale hscale k target
+  obtain ⟨positive,nearby⟩ := paid scale hscale
+  let T (j : Marks) := P j + scale⁻¹ • shadow D f R j
+  obtain ⟨_,_,Q,_,hit⟩ := margin.2.2 T nearby k (scale⁻¹ • target)
+  have eq : Test T k Q=Test P k Q+scale⁻¹ • R k Q := by
     change (Nrm k.1).orthogonalProjectionOnto
-      (P k (originalProbes D.atlas k.1 Q)+«λ»⁻¹ • shadow D f R k (originalProbes D.atlas k.1 Q))=_
-    rw [map_add,map_smul,shadow_probes,Submodule.orthogonalProjectionOnto_mem_subspace_eq_self]
-    rfl
+      (P k (originalProbes D.atlas k.1 Q)+scale⁻¹ • shadow D f R k (originalProbes D.atlas k.1 Q))=_
+    rw [map_add,map_smul,shadow_probes,Submodule.orthogonalProjectionOnto_mem_subspace_eq_self] <;> rfl
   rw [eq] at hit
   refine ⟨Q,?_⟩
-  have scaled := congrArg (fun u : Nrm k.1 => «λ» • u) hit
-  change R k Q+«λ» • Test P k Q=goal
-  rwa [smul_add,smul_smul,smul_smul,mul_inv_cancel₀ pos.ne',one_smul,one_smul,add_comm] at scaled
+  have scaled := congrArg (fun u : Nrm k.1 => scale • u) hit
+  change R k Q + scale • Test P k Q = target
+  simp only [smul_add,smul_smul,mul_inv_cancel₀ positive.ne',one_smul] at scaled
+  exact (add_comm _ _).trans scaled
 
 /-- Take the actual enlarged moving section from the common paid
 coupling window. Its shadow and the uniform radius are chosen together. -/
@@ -254,8 +254,9 @@ theorem paid_margin [BoundarylessManifold I M] (sf : OldLine n → M → ℝ) (l
   intro e he
   have h₀ : e∈Ioc 0 a₀ := ⟨he.1,he.2.trans (min_le_right _ _)⟩
   obtain ⟨P,t,N,T,full,smooth,agree⟩ := epi e ⟨he.1,he.2.trans (min_le_left _ _)⟩
-  let R := movingRead D raw z m ρ θ d ds δ C code e f g P t N T
-  let A := fun c => chartRead b D raw z m ρ θ d ds δ C code e f g c lo P t N T
+  let R : ∀ k : Marks, Old k.1 →L[ℝ] Nrm k.1 :=
+    movingRead (lo := lo) (hi := hi) D raw z m ρ θ d ds δ C code e f g P t N T
+  let A (c : M) : Lifts → Y →L[ℝ] Amb := chartRead b D raw z m ρ θ d ds δ C code e f g c lo P t N T
   have onto (k : Marks) := ((paid e h₀).2.2.2 k).1.1
   have hs := (works e (by rw [abs_of_pos he.1]; exact h₀.2)).1
   obtain ⟨r,L,margin⟩ := original_margin b D raw z m ρ θ d ds δ C code e f g hf hd hs hmap inj onto R A full smooth agree
