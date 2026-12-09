@@ -138,6 +138,7 @@ def NativePhysicalCrossingTrace (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : 
       (phaseRowGram (pair t).1 (pair t).2).PosDef ∧ (H t).transpose = H t ∧ H t * (pair t).1 = (pair t).2 ∧
       (phaseImaginaryWeight (H t)).PosDef
 
+omit [FiniteDimensional ℝ P] in
 /-- In a native source chart the complete shape is allowed to vary with
 the raw parameter. A real crossing of its central fiber gives the full
 Haar sampling estimate for the actual ratio of all nearby full shapes.
