@@ -1896,6 +1896,86 @@ private theorem physicalSchwartz_rectangle_mono {q q' n n' : ℕ}
     exact Finset.mem_Iic.mpr ⟨h.1.trans hq,h.2.trans hn⟩
   exact Seminorm.le_def.1 (Finset.sup_mono sub) f
 
+section RescaledSourceLp
+open MeasureTheory
+variable {dimension : ℕ}
+local notation "Model" => EuclideanSpace ℝ (Fin dimension)
+
+/-- Price a fixed Schwartz operator on the unwhitened forcing in physical
+`L²`. The support radius, Hermite width and source jet width are measured
+separately. The operator and the coordinate bound precede the source. -/
+theorem physicalSchwartzUntransport_rescaledSource_L2_price
+    (T : SchwartzMap Model ℂ →L[ℝ] SchwartzMap Model ℂ) (R : ℝ) (hR : 1 ≤ R) :
+    ∃ K N : ℕ, ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (m : ℝ) (ξ : Model →L[ℝ] ℝ) (B : Model →L[ℝ] Model →L[ℝ] ℝ)
+        (e : Model ≃L[ℝ] Model), ‖(m,ξ,B,(0 : Model))‖ ≤ R →
+        ‖e.toContinuousLinearMap‖ ≤ R → ‖e.symm.toContinuousLinearMap‖ ≤ R →
+      ∀ (c : Model) (d δ b : ℝ), 0 < d → 0 < δ →
+      ∀ (source : Model → ℂ) (f : SchwartzMap Model ℂ), (∀ y, f y = source (c+d • y)) →
+        tsupport source ⊆ Metric.closedBall c b → ∀ M : ℝ, 0 ≤ M →
+        (∀ j ≤ N, ∀ x ∈ tsupport source, δ^j*‖iteratedFDeriv ℝ j source x‖ ≤ M) →
+        ‖(T (physicalSchwartzUntransport m ξ B e 0 f)).toLp 2 (volume : Measure Model)‖ ≤
+          C*(max 1 (b/d))^K*(max 1 (d/δ))^N*M := by
+  classical
+  let p := schwartzSeminormFamily ℝ Model ℂ
+  obtain ⟨k,A,hA,lp⟩ := SchwartzMap.norm_toLp_le_seminorm (E := Model) ℝ ℂ 2 volume
+  let out : Finset (ℕ × ℕ) := Finset.Iic (k,0)
+  choose inputs fee _hne operatorPrice using
+    fun i : ℕ × ℕ => physicalSchwartz_finite_seminorm_price T i.1 i.2
+  let slots := out.biUnion inputs
+  let opFee := ∑ i ∈ out, (fee i : ℝ)
+  have ho : 0 ≤ opFee := Finset.sum_nonneg fun i _ => (fee i).property
+  have onOperator (v : SchwartzMap Model ℂ) : (out.sup p) (T v) ≤ opFee*(slots.sup p) v := by
+    apply Seminorm.finset_sup_apply_le (mul_nonneg ho (apply_nonneg _ _))
+    intro i hi
+    have subset : inputs i ⊆ slots := fun a ha => Finset.mem_biUnion.mpr ⟨i,hi,ha⟩
+    have unit : (fee i : ℝ) ≤ opFee := Finset.single_le_sum (fun j _ => (fee j).property) hi
+    have bound : p i (T v) ≤ (fee i : ℝ)*((inputs i).sup p) v := operatorPrice i v
+    exact bound.trans (mul_le_mul unit (Seminorm.le_def.1 (Finset.sup_mono subset) v)
+      (apply_nonneg _ _) ho)
+  choose loss cost hc inversePrice using fun i : ℕ × ℕ =>
+    physicalSchwartzUntransport_centered_uniform_prices (X := Model) R hR i.1 i.2
+  let K := slots.sup (fun i => loss i+i.1)
+  let N := slots.sup Prod.snd
+  let invFee := ∑ i ∈ slots, cost i
+  have hiFee : 0 ≤ invFee := Finset.sum_nonneg fun i _ => hc i
+  refine ⟨K,N,A*opFee*invFee,mul_nonneg (mul_nonneg hA ho) hiFee,?_⟩
+  intro m ξ B e hp he hei c d δ b hd hδ source f read support M hM jets
+  let v := physicalSchwartzUntransport m ξ B e 0 f
+  let Q := ((Finset.Iic (K,N)).sup p) f
+  have hQ : 0 ≤ Q := apply_nonneg _ _
+  have onInverse : (slots.sup p) v ≤ invFee*Q := by
+    apply Seminorm.finset_sup_apply_le (mul_nonneg hiFee hQ)
+    intro i hi
+    have weight : loss i+i.1 ≤ K := Finset.le_sup hi
+    have order : i.2 ≤ N := Finset.le_sup hi
+    exact (inversePrice i m ξ B e hp he hei f).trans (mul_le_mul
+      (Finset.single_le_sum (fun j _ => hc j) hi) (physicalSchwartz_rectangle_mono weight order f)
+      (apply_nonneg _ _) hiFee)
+  have ratio : 1 ≤ max 1 (d/δ) := le_max_left _ _
+  have sourcePrice : Q ≤ (max 1 (b/d))^K*((max 1 (d/δ))^N*M) := by
+    apply physicalSchwartzRescaledSource_rectangle K N c d b hd source f read support _
+      (mul_nonneg (pow_nonneg (zero_le_one.trans ratio) _) hM)
+    intro j hj x hx
+    have scale : (d/δ)^j ≤ (max 1 (d/δ))^N :=
+      (pow_le_pow_left₀ (div_nonneg hd.le hδ.le) (le_max_right _ _) j).trans
+        (pow_le_pow_right₀ ratio hj)
+    calc
+      _ = (d/δ)^j*(δ^j*‖iteratedFDeriv ℝ j source x‖) := by
+        rw [← mul_assoc,← mul_pow,div_mul_cancel₀ d hδ.ne']
+      _ ≤ _ := mul_le_mul scale (jets j hj x hx)
+        (mul_nonneg (pow_nonneg hδ.le _) (norm_nonneg _)) (pow_nonneg (zero_le_one.trans ratio) _)
+  calc
+    _ ≤ A*(out.sup p) (T v) := lp (T v)
+    _ ≤ A*(opFee*(invFee*((max 1 (b/d))^K*((max 1 (d/δ))^N*M)))) :=
+      mul_le_mul_of_nonneg_left ((onOperator v).trans (mul_le_mul_of_nonneg_left
+        (onInverse.trans (mul_le_mul_of_nonneg_left sourcePrice hiFee)) ho)) hA
+    _ = _ := by ring
+
+end RescaledSourceLp
+
+#print axioms physicalSchwartzUntransport_rescaledSource_L2_price
+
 /-- One rectangle and one polynomial radius price cover every derivative
 up to the chosen order. The choices precede the radius and all physical
 data, so no derivative order selects a new whitening or amplitude. -/
