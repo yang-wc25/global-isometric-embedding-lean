@@ -563,8 +563,6 @@ theorem registeredOrdinaryModel_uniform {pos : 0<n} (j : S ≃ₗ[ℝ] Symmetric
           ShapeInputs J Ω₀ Ω₁ initial history w (frame ε) → 1≤J → ∀ R price : ℝ,
           JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w (frame ε)) R →
           JetBudget J nativeScale w.domain w.observations (shapeResidual w (frame ε)) price →
-          (∀ z ∈ w.domain, (terminalCarrierReader w (frame ε) z).comp
-            (firstJetNormal (fderiv ℝ (w.old+w.Z) z)).starProjection = terminalCarrierReader w (frame ε) z) →
           y ∈ w.observations → ∀ (Hout : Type*) [NormedAddCommGroup Hout] [NormedSpace ℝ Hout]
             (T : Eu q →L[ℝ] Hout),
           let real := fun x => T.comp (terminalPhysicalShape j w (frame ε) x)
@@ -601,8 +599,9 @@ theorem registeredOrdinaryModel_uniform {pos : 0<n} (j : S ≃ₗ[ℝ] Symmetric
   have modelDiff (der : DifferentiableAt ℝ (total ε) y) :
       dist (physicalShapeJetAt (total ε) y) (physicalShapeJetAt raw y) < δ := eqJet ▸ bound der
   refine ⟨smoothEq.trans rawSmooth,modelDiff,?_⟩
-  intro J Ω₀ Ω₁ initial history hist hJ R bill reader budget absorb seen Hout instG instV T real anchor
-  obtain ⟨hphys,hmodel,funded⟩ := terminalPhysicalShape_jetDistance j w (frame ε) hist hJ reader budget absorb y seen
+  intro J Ω₀ Ω₁ initial history hist hJ R bill reader budget seen Hout instG instV T real anchor
+  obtain ⟨hphys,hmodel,funded⟩ := terminalPhysicalShape_jetDistance j w (frame ε) hist hJ reader budget
+    (fun z _ => terminalCarrierReader_comp_normalProjection w (frame ε) hist.valid.μ_pos z) y seen
   have rawReg := rawSmooth.mp (smoothEq.mp hmodel)
   have net := (dist_triangle (physicalShapeJetAt (terminalPhysicalShape j w (frame ε)) y)
     (physicalShapeJetAt (total ε) y) (physicalShapeJetAt raw y)).trans (add_le_add funded (modelDiff hmodel).le)
