@@ -1,0 +1,177 @@
+$ lake build CriticalEmbedding.Coefficients.NativeSmoothNormalCoefficients
+[exit=0 duration=1.58s]
+ℹ [2463/2464] Replayed CriticalEmbedding.Coefficients.Continuation.FiniteOrderBounds
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:163:0: 'CriticalEmbedding.Coefficients.Continuation.compactChartFiniteOrders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:164:0: 'CriticalEmbedding.Coefficients.Continuation.compactIteratedFDerivBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:165:0: 'CriticalEmbedding.Coefficients.Continuation.compactParameterFiniteOrders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:166:0: 'CriticalEmbedding.Coefficients.Continuation.compactChartPullbackFiniteOrders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:167:0: 'CriticalEmbedding.Coefficients.Continuation.spatialIteratedFDerivOnChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:168:0: 'CriticalEmbedding.Coefficients.Continuation.continuousOn_spatialIteratedFDeriv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:169:0: 'CriticalEmbedding.Coefficients.Continuation.compactSmoothParameterFiniteOrdersOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:170:0: 'CriticalEmbedding.Coefficients.Continuation.compactSmoothParameterFiniteOrders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2464/2464] Replayed CriticalEmbedding.Coefficients.NativeSmoothNormalCoefficients
+warning: CriticalEmbedding/Coefficients/NativeSmoothNormalCoefficients.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/NativeSmoothNormalCoefficients.lean: imports `Mathlib.LinearAlgebra.Dual.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/NativeSmoothNormalCoefficients.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/NativeSmoothNormalCoefficients.lean:42:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Coefficients.FlagStarRows.ProbeRetraction.gram_invertible`:
+  [FiniteDimensional ℝ G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Coefficients/NativeSmoothNormalCoefficients.lean:107:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Coefficients/NativeSmoothNormalCoefficients.lean:130:16: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵s̲u̲m̲_̲a̲p̲p̲l̲y̲
+warning: CriticalEmbedding/Coefficients/NativeSmoothNormalCoefficients.lean:130:16: This simp argument is unused:
+  ContinuousLinearMap.sum_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [pairing, ContinuousLinearMap.smulRight_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/Coefficients/NativeSmoothNormalCoefficients.lean:171:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Coefficients.NativeNormalCoefficients.transpose_reading`:
+  [FiniteDimensional ℝ V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Coefficients/NativeSmoothNormalCoefficients.lean:186:27: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+warning: CriticalEmbedding/Coefficients/NativeSmoothNormalCoefficients.lean:175:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Coefficients.NativeNormalCoefficients.transpose_injective`:
+  [FiniteDimensional ℝ V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Coefficients/NativeSmoothNormalCoefficients.lean:275:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Coefficients.NativeNormalCoefficients.transpose_output`:
+  [FiniteDimensional ℝ V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: CriticalEmbedding/Coefficients/NativeSmoothNormalCoefficients.lean:474:0: 'CriticalEmbedding.Coefficients.NativeNormalCoefficients.coefficients_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/NativeSmoothNormalCoefficients.lean:475:0: 'CriticalEmbedding.Coefficients.NativeNormalCoefficients.coefficients_change_of_frame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/NativeSmoothNormalCoefficients.lean:476:0: 'CriticalEmbedding.Coefficients.NativeNormalCoefficients.coefficients_change_of_output' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/NativeSmoothNormalCoefficients.lean:477:0: 'CriticalEmbedding.Coefficients.NativeNormalCoefficients.solution_smoothOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/NativeSmoothNormalCoefficients.lean:478:0: 'CriticalEmbedding.Coefficients.NativeNormalCoefficients.compact_solution_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/NativeSmoothNormalCoefficients.lean:479:0: 'CriticalEmbedding.Coefficients.NativeNormalCoefficients.compact_coefficient_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/NativeSmoothNormalCoefficients.lean:480:0: 'CriticalEmbedding.Coefficients.NativeNormalCoefficients.solution_fderiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/NativeSmoothNormalCoefficients.lean:481:0: 'CriticalEmbedding.Coefficients.NativeNormalCoefficients.compact_solution_first_price' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/NativeSmoothNormalCoefficients.lean:482:0: 'CriticalEmbedding.Coefficients.NativeNormalCoefficients.compact_parameter_coefficient_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2464 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=2.42s]
+@CriticalEmbedding.Coefficients.NativeNormalCoefficients.solution_fderiv : ∀ {V : Type u_1} {X : Type u_2}
+  [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [inst_2 : FiniteDimensional ℝ V]
+  [inst_3 : NormedAddCommGroup X] [inst_4 : NormedSpace ℝ X] {q : ℕ} (F : X → V →L[ℝ] Fin q → ℝ) (L : X → V →L[ℝ] ℝ)
+  (a : X → Fin q → ℝ) (U : Set X),
+  IsOpen U →
+    ContDiffOn ℝ (↑⊤) F U →
+      ContDiffOn ℝ (↑⊤) L U →
+        (∀ x ∈ U, Function.Surjective ⇑(F x)) →
+          (∀ x ∈ U, ∀ (w : V), ∑ i, a x i * (F x) w i = (L x) w) →
+            ∀ x ∈ U,
+              ∀ (v : X),
+                (fderiv ℝ a x) v =
+                  (CriticalEmbedding.Coefficients.NativeNormalCoefficients.coefficients (F x)) ((fderiv ℝ L x) v) +
+                    ((fderiv ℝ (fun y => CriticalEmbedding.Coefficients.NativeNormalCoefficients.coefficients (F y)) x)
+                        v)
+                      (L x)
+'CriticalEmbedding.Coefficients.NativeNormalCoefficients.solution_fderiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.NativeNormalCoefficients.compact_solution_first_price : ∀ {V : Type u_1} {X : Type u_2}
+  [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [FiniteDimensional ℝ V] [inst_3 : NormedAddCommGroup X]
+  [inst_4 : NormedSpace ℝ X] {q : ℕ} (F : X → V →L[ℝ] Fin q → ℝ) (K U : Set X),
+  IsCompact K →
+    IsOpen U →
+      K ⊆ U →
+        ContDiffOn ℝ (↑⊤) F U →
+          (∀ x ∈ U, Function.Surjective ⇑(F x)) →
+            ∃ B,
+              0 < B ∧
+                ∀ (L : X → V →L[ℝ] ℝ) (a : X → Fin q → ℝ),
+                  ContDiffOn ℝ (↑⊤) L U →
+                    (∀ x ∈ U, ∀ (w : V), ∑ i, a x i * (F x) w i = (L x) w) →
+                      ∀ x ∈ K,
+                        ‖a x‖ ≤ B * ‖L x‖ ∧ ∀ (v : X), ‖(fderiv ℝ a x) v‖ ≤ B * (‖(fderiv ℝ L x) v‖ + ‖L x‖ * ‖v‖)
+'CriticalEmbedding.Coefficients.NativeNormalCoefficients.compact_solution_first_price' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.NativeNormalCoefficients.compact_parameter_coefficient_jets : ∀ {V : Type u_1}
+  {X : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [inst_2 : FiniteDimensional ℝ V]
+  [inst_3 : NormedAddCommGroup X] [inst_4 : NormedSpace ℝ X] {q : ℕ} {I : Type u_3} {P : Type u_4} [Finite I]
+  [inst_6 : NormedAddCommGroup P] [inst_7 : NormedSpace ℝ P] (r : ℕ) (F : I → P × X → V →L[ℝ] Fin q → ℝ)
+  (U : I → Set (P × X)),
+  (∀ (i : I), IsOpen (U i)) →
+    (∀ (i : I), ContDiffOn ℝ (↑⊤) (F i) (U i)) →
+      (∀ (i : I), ∀ z ∈ U i, Function.Surjective ⇑(F i z)) →
+        ∀ (A : Set P) (K : Set X),
+          IsCompact A →
+            IsCompact K →
+              (∀ (i : I), A ×ˢ K ⊆ U i) →
+                ∃ C,
+                  0 < C ∧
+                    ∀ (i : I),
+                      ∀ j ≤ r,
+                        ∀ p ∈ A,
+                          ∀ x ∈ K,
+                            ‖iteratedFDeriv ℝ j
+                                  (fun y =>
+                                    CriticalEmbedding.Coefficients.NativeNormalCoefficients.coefficients (F i (p, y)))
+                                  x‖ ≤
+                              C
+'CriticalEmbedding.Coefficients.NativeNormalCoefficients.compact_parameter_coefficient_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
