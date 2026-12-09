@@ -306,7 +306,16 @@ def NormalGridMeanMaterial.of_continuousPrimary {Ω : Type*} [MeasurableSpace Ω
     (supported : ∀ z ∈ D.domain, z ∉ D.support → cut z = 0)
     (upper lower frame difference : ℝ) (row : Fin k → ℝ) (positive : 0 < lower)
     (columns : JetBudget (J+1) v D.domain D.domain D.frame frame)
-    (shape : ∀ a, ContDiffOn ℝ ∞ (normalizedNormalShapeRow L.slope Fc (cols a)) D.domain)
+    (shape : ∀ a, ContDiffOn ℝ ∞ (normalizedNormalShapeRow L.slope Fc (cols a)) D.domain := fun a ↦ by
+      have smoothG : ContMDiff IM 𝓘(ℝ,Y) ∞ L.G := contMDiff_const.smul L.smooth
+      have smoothFc : ContDiffOn ℝ ∞ Fc D.domain :=
+        (smoothG.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas
+          (nativeChart_mem_maximalAtlas (L.atlas.smoothChart i) (L.center i) L.scale))).contDiffOn.mono D.inside
+      apply contDiffOn_infty.mpr
+      intro d
+      exact contDiffOn_normalizedNormalShapeRow L.slope Fc (cols a) D.openDomain d
+        (smoothFc.of_le (by simp)) ((D.frameSmooth.clm_apply contDiffOn_const).of_le (by simp))
+        (fun z hz ↦ D.normal z hz _))
     (bounds : ∀ z ∈ D.domain, normalRowEntryMap L.slope Fc cols z ∈ FirstJetClass.firstJets upper lower)
     (rows : ∀ a, WeightedJetBound (J+1) v D.domain (normalizedNormalShapeRow L.slope Fc (cols a)) (row a))
     (forcing : WeightedJetBound (J+1) v (D.domain ∩ K) (D.materialMeanDifference A primary T scalar grade) difference) :
@@ -534,3 +543,4 @@ end Consumer
 #print axioms SpatialNormalMeanSources.of_physicalGrid
 end CriticalEmbedding.Convergence
 end
+
