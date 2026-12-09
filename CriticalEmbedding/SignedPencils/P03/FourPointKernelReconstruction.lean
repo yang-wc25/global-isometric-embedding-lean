@@ -234,16 +234,11 @@ theorem metricKernelProjection_eq_inverse_riesz_block
   change p = H.inverse (P (L v))
   rw [heq, ← onKernel p hmem, hH.inverse_apply_self]
 
-/-- A fixed positive metric has one quadratic lower bound in every direction. -/
-theorem exists_pos_coercivity_of_metric
-    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
-    (A : V ≃L[ℝ] StrongDual ℝ V) (hp : ∀ v : V, v ≠ 0 → 0 < A v v) :
-    ∃ c : ℝ, 0 < c ∧ ∀ v : V, c * ‖v‖ ^ 2 ≤ A v v := by
-  have hf : Continuous (fun v : V => A v v) := A.continuous.clm_apply continuous_id
-  obtain ⟨c, hc, hunit⟩ := (isCompact_sphere (0 : V) (1 : ℝ)).exists_forall_le'
-    hf.continuousOn (fun x hx => hp x (by rintro rfl; simpa using hx))
-  refine ⟨c, hc, ?_⟩
-  intro v
+private theorem metric_lower_bound_of_sphere
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (A : V ≃L[ℝ] StrongDual ℝ V) {c : ℝ}
+    (hunit : ∀ u ∈ Metric.sphere (0 : V) 1, c ≤ A u u) (v : V) :
+    c * ‖v‖ ^ 2 ≤ A v v := by
   by_cases hv : v = 0
   · simp [hv]
   have hn : ‖v‖ ≠ 0 := (norm_pos_iff.mpr hv).ne'
@@ -264,23 +259,55 @@ theorem exists_pos_coercivity_of_metric
     _ = A (‖v‖ • u) (‖v‖ • u) := (hscale _ _).symm
     _ = A v v := by rw [hr]
 
-/-- The inverses of the Riesz blocks for a fixed metric have one operator
-norm bound as the surjective row and its kernel vary. -/
-theorem exists_uniform_inverse_riesz_block_norm_bound
+/-- A fixed positive metric has one quadratic lower bound in every direction. -/
+theorem exists_pos_coercivity_of_metric
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    (A : V ≃L[ℝ] StrongDual ℝ V) (hp : ∀ v : V, v ≠ 0 → 0 < A v v) :
+    ∃ c : ℝ, 0 < c ∧ ∀ v : V, c * ‖v‖ ^ 2 ≤ A v v := by
+  have hf : Continuous (fun v : V => A v v) := A.continuous.clm_apply continuous_id
+  obtain ⟨c, hc, hunit⟩ := (isCompact_sphere (0 : V) (1 : ℝ)).exists_forall_le'
+    hf.continuousOn (fun x hx => hp x (by rintro rfl; simpa using hx))
+  exact ⟨c, hc, metric_lower_bound_of_sphere A hunit⟩
+
+/-- All metrics in a compact continuous family have a common quadratic lower bound. -/
+theorem exists_pos_coercivity_of_metric_on_compact
+    {T V : Type*} [TopologicalSpace T] [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [FiniteDimensional ℝ V] {K : Set T} (hK : IsCompact K)
+    (A : T → V ≃L[ℝ] StrongDual ℝ V)
+    (hA : ContinuousOn (fun t => (A t).toContinuousLinearMap) K)
+    (hp : ∀ t ∈ K, ∀ v : V, v ≠ 0 → 0 < A t v v) :
+    ∃ c : ℝ, 0 < c ∧ ∀ t ∈ K, ∀ v : V, c * ‖v‖ ^ 2 ≤ A t v v := by
+  let Z := K ×ˢ Metric.sphere (0 : V) 1
+  have hZ : IsCompact Z := hK.prod (isCompact_sphere _ _)
+  have hA' : ContinuousOn (fun z : T × V => (A z.1).toContinuousLinearMap) Z :=
+    hA.comp continuous_fst.continuousOn (fun _ hz => hz.1)
+  have hf : ContinuousOn (fun z : T × V => A z.1 z.2 z.2) Z :=
+    (hA'.clm_apply continuous_snd.continuousOn).clm_apply continuous_snd.continuousOn
+  have hpos (z : T × V) (hz : z ∈ Z) : 0 < A z.1 z.2 z.2 := by
+    apply hp z.1 hz.1
+    intro he
+    have hdist : dist z.2 0 = 1 := hz.2
+    rw [he, dist_self] at hdist
+    exact zero_ne_one hdist
+  obtain ⟨c, hc, hunit⟩ := hZ.exists_forall_le' hf hpos
+  exact ⟨c, hc, fun t ht => metric_lower_bound_of_sphere (A t)
+    (fun v hv => hunit (t,v) ⟨ht,hv⟩)⟩
+
+private theorem inverse_riesz_block_norm_bound_of_coercivity
     {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
     [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
-    (A : V ≃L[ℝ] StrongDual ℝ V) (hp : ∀ v : V, v ≠ 0 → 0 < A v v) :
-    ∃ D : ℝ, 0 < D ∧ ∀ B : V →L[ℝ] W, Function.Surjective B →
-      let J : V ≃L[ℝ] StrongDual ℝ V := (InnerProductSpace.toDual ℝ V).toContinuousLinearEquiv
-      let P := Phase1.metricKernelProjection J B
-      let L := J.symm.toContinuousLinearMap.comp A.toContinuousLinearMap
-      let H := P.comp (L.comp P) + (ContinuousLinearMap.id ℝ V - P)
-      ‖H.inverse‖ ≤ D := by
-  obtain ⟨c, hc, hA⟩ := exists_pos_coercivity_of_metric A hp
+    (A : V ≃L[ℝ] StrongDual ℝ V) (hp : ∀ v : V, v ≠ 0 → 0 < A v v)
+    {c : ℝ} (hc : 0 < c) (hA : ∀ v : V, c * ‖v‖ ^ 2 ≤ A v v)
+    (B : V →L[ℝ] W) (hs : Function.Surjective B) :
+    let J : V ≃L[ℝ] StrongDual ℝ V := (InnerProductSpace.toDual ℝ V).toContinuousLinearEquiv
+    let P := Phase1.metricKernelProjection J B
+    let L := J.symm.toContinuousLinearMap.comp A.toContinuousLinearMap
+    let H := P.comp (L.comp P) + (ContinuousLinearMap.id ℝ V - P)
+    ‖H.inverse‖ ≤ (min c 1)⁻¹ := by
   let d : ℝ := min c 1
   have hd : 0 < d := lt_min hc zero_lt_one
-  refine ⟨d⁻¹, inv_pos.mpr hd, ?_⟩
-  intro B hs J P L H
+  intro J P L H
+  change ‖H.inverse‖ ≤ d⁻¹
   have hI : H.IsInvertible := (metricKernelProjection_eq_inverse_riesz_block A hp B hs).1
   have hstar : P = B.ker.starProjection :=
     Phase1.metricKernelProjection_eq_starProjection J (fun _ _ => rfl) B hs
@@ -317,6 +344,40 @@ theorem exists_uniform_inverse_riesz_block_norm_bound
       rw [← mul_assoc, inv_mul_cancel₀ hd.ne', one_mul]
     _ ≤ d⁻¹ * ‖w‖ := mul_le_mul_of_nonneg_left
       (by simpa only [hI.self_apply_inverse] using hbelow (H.inverse w)) (inv_nonneg.mpr hd.le)
+
+/-- The inverses of the Riesz blocks for a fixed metric have one operator
+norm bound as the surjective row and its kernel vary. -/
+theorem exists_uniform_inverse_riesz_block_norm_bound
+    {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
+    (A : V ≃L[ℝ] StrongDual ℝ V) (hp : ∀ v : V, v ≠ 0 → 0 < A v v) :
+    ∃ D : ℝ, 0 < D ∧ ∀ B : V →L[ℝ] W, Function.Surjective B →
+      let J : V ≃L[ℝ] StrongDual ℝ V := (InnerProductSpace.toDual ℝ V).toContinuousLinearEquiv
+      let P := Phase1.metricKernelProjection J B
+      let L := J.symm.toContinuousLinearMap.comp A.toContinuousLinearMap
+      let H := P.comp (L.comp P) + (ContinuousLinearMap.id ℝ V - P)
+      ‖H.inverse‖ ≤ D := by
+  obtain ⟨c, hc, hA⟩ := exists_pos_coercivity_of_metric A hp
+  exact ⟨(min c 1)⁻¹, inv_pos.mpr (lt_min hc zero_lt_one),
+    fun B hs => inverse_riesz_block_norm_bound_of_coercivity A hp hc hA B hs⟩
+
+/-- The same inverse bound holds for every metric in the compact family and
+every surjective row, with the Riesz projection formed from that row. -/
+theorem exists_uniform_inverse_riesz_block_norm_bound_on_compact
+    {T V W : Type*} [TopologicalSpace T] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [FiniteDimensional ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
+    {K : Set T} (hK : IsCompact K) (A : T → V ≃L[ℝ] StrongDual ℝ V)
+    (hA : ContinuousOn (fun t => (A t).toContinuousLinearMap) K)
+    (hp : ∀ t ∈ K, ∀ v : V, v ≠ 0 → 0 < A t v v) :
+    ∃ D : ℝ, 0 < D ∧ ∀ t ∈ K, ∀ B : V →L[ℝ] W, Function.Surjective B →
+      let J : V ≃L[ℝ] StrongDual ℝ V := (InnerProductSpace.toDual ℝ V).toContinuousLinearEquiv
+      let P := Phase1.metricKernelProjection J B
+      let L := J.symm.toContinuousLinearMap.comp (A t).toContinuousLinearMap
+      let H := P.comp (L.comp P) + (ContinuousLinearMap.id ℝ V - P)
+      ‖H.inverse‖ ≤ D := by
+  obtain ⟨c, hc, hlow⟩ := exists_pos_coercivity_of_metric_on_compact hK A hA hp
+  exact ⟨(min c 1)⁻¹, inv_pos.mpr (lt_min hc zero_lt_one),
+    fun t ht B hs => inverse_riesz_block_norm_bound_of_coercivity (A t) (hp t ht) hc (hlow t ht) B hs⟩
 
 /-- On one neighborhood within the parameter domain, the weighted kernel projection
 and its inverse on the moving kernel have operator norm at most two. -/
