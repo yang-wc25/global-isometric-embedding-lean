@@ -27,12 +27,11 @@ variable {P Y : Type} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensio
   (good : ∀ p∈H.chart.source,p∈G ↔ (H.chart p).2≠0)
 
 theorem residual_smooth : ContDiffOn ℝ ∞ F H.chart.source := by
-  have eq : F=(fun p : P => (H.chart p).2) := funext fun p => (H.normal_coordinate p).symm
-  rw [eq]
-  exact contDiff_snd.comp_contDiffOn H.to_smooth
+  exact (contDiff_snd.comp_contDiffOn H.to_smooth).congr fun p _ => (H.normal_coordinate p).symm
 
 def readNeighborhood {N : Set P} (inside : N⊆H.chart.source) : neighborhoodPair G N ⟶ normalPair Y := by
-  let v : C(N,Y) := ⟨fun p => F p.val,(residual_smooth H).continuousOn.comp_continuous continuous_subtype_val inside⟩
+  let v : C(N,Y) := ⟨fun p => F p.val,(residual_smooth H).continuousOn.comp_continuous
+    continuous_subtype_val (fun p : N => inside p.property)⟩
   exact TopPair.ofHom (TopCat.ofHom v) (TopCat.ofHom
     ⟨fun p => ⟨v p.val,by simpa only [H.normal_coordinate] using (good p.val.val (inside p.val.property)).mp p.property⟩,
       (v.continuous.comp continuous_subtype_val).subtype_mk _⟩) rfl
@@ -82,7 +81,8 @@ theorem evaluate (p : Locus H) (N : Neighborhood p.val) (inside : N.val⊆H.char
   rw [x.property A N inc] at point
   change (model H G good i k).hom (f.inTarget k x T)=_
   rw [f.inTarget_on k x T A subD hits]
-  change (fullIso H G good i.s i.r i.hs i.hr i.box k).hom (_ _)=_
+  change (fullIso H G good i.s i.r i.hs i.hr i.box k).hom
+    ((integral k).map (f.pairMap subD hits) (x.val A))=_
   rw [fullIso_hom,← read_on_box H G good i]
   exact point
 
