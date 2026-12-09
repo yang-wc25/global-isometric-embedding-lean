@@ -1,0 +1,67 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-3-1796812945384",
+  "timestamp_utc": "2026-12-09T11:06:24Z",
+  "commit_sha": "3142a02935ab49a6b7a37ecd33d0a8d27b182235",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "full",
+    "written": 25,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Reference.horizontalStart_of_compact_manifold",
+    "CriticalEmbedding.Reference.exists_c1_reference",
+    "CriticalEmbedding.Reference.exists_strictly_short_critical_embedding",
+    "CriticalEmbedding.Reference.exists_strictly_short_critical_embedding_of_horizontalStart",
+    "CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_atlas_schedules",
+    "CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_atlas_prices",
+    "CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_components",
+    "CriticalEmbedding.Endpoint.absoluteEndpoint_spatial_component_prices",
+    "CriticalEmbedding.Endpoint.absoluteEndpoint_spatial_grid_installation",
+    "CriticalEmbedding.Endpoint.absoluteEndpoint_spatial_material_installation"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding.lean": {
+      "bytes": 103126,
+      "git_blob_sha": "43c176a94656a6695a2708e5729697cc68ce3662"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding",
+      "exit_code": 1,
+      "duration_sec": 1421.53,
+      "output_bytes": 47554544
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 103126,
+      "git_blob_sha": "43c176a94656a6695a2708e5729697cc68ce3662"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 1568.13
+}
