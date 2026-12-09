@@ -29,6 +29,54 @@ attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 abbrev NativeHeldForm (n : ℕ) := Eu n →L[ℝ] Eu n →L[ℝ] ℝ
 
+private theorem clm_opNorm_sum_le {ι E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] (s : Finset ι) (f : ι → E →L[ℝ] F) :
+    ‖∑ i ∈ s, f i‖ ≤ ∑ i ∈ s, ‖f i‖ := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+    simp only [Finset.sum_empty]
+    exact le_of_eq ContinuousLinearMap.opNorm_zero
+  | @insert a s ha ih =>
+    rw [Finset.sum_insert ha, Finset.sum_insert ha]
+    exact (ContinuousLinearMap.opNorm_add_le (f a) (∑ i ∈ s, f i)).trans (add_le_add le_rfl ih)
+
+private theorem terminalHeldCLMFinite {A B : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] [FiniteDimensional ℝ B] :
+    FiniteDimensional ℝ (A →L[ℝ] B) :=
+  Module.Finite.of_injective
+    ({ toFun := ContinuousLinearMap.toLinearMap
+       map_add' := fun _ _ => rfl
+       map_smul' := fun _ _ => rfl } : (A →L[ℝ] B) →ₗ[ℝ] (A →ₗ[ℝ] B))
+    (fun _ _ h => ContinuousLinearMap.ext fun x => LinearMap.congr_fun h x)
+
+private local instance (priority := 2200) terminalHeldDualNorm (n : ℕ) :
+    NormedAddCommGroup (Eu n →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance (priority := 2200) terminalHeldDualSpace (n : ℕ) :
+    NormedSpace ℝ (Eu n →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
+
+private local instance (priority := 2200) terminalHeldFormNorm (n : ℕ) :
+    NormedAddCommGroup (NativeHeldForm n) := ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance (priority := 2200) terminalHeldFormSpace (n : ℕ) :
+    NormedSpace ℝ (NativeHeldForm n) := ContinuousLinearMap.toNormedSpace
+
+private local instance (priority := 2200) terminalHeldFormFinite (n : ℕ) :
+    FiniteDimensional ℝ (NativeHeldForm n) := by
+  haveI : FiniteDimensional ℝ (Eu n →L[ℝ] ℝ) := terminalHeldCLMFinite
+  exact terminalHeldCLMFinite
+
+private local instance (priority := 2200) terminalHeldFormOpNorm (n : ℕ) {S N : Type*}
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [NormedAddCommGroup N] [NormedSpace ℝ N] :
+    NormedAddCommGroup (NativeHeldForm n →L[ℝ] (S →L[ℝ] N)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance (priority := 2200) terminalHeldFormOpSpace (n : ℕ) {S N : Type*}
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [NormedAddCommGroup N] [NormedSpace ℝ N] :
+    NormedSpace ℝ (NativeHeldForm n →L[ℝ] (S →L[ℝ] N)) :=
+  ContinuousLinearMap.toNormedSpace
+
 section Insert
 
 variable {n : ℕ} {S N : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
@@ -47,10 +95,11 @@ finite target stack. Its operator norm includes all costs of the chosen
 basis, the stress coordinates, and the target vector. -/
 def insertNativeHeldForm (b : Basis (Fin n) ℝ (Eu n)) (source : S →L[ℝ] PencilStressCoordinates n)
     (v : N) : NativeHeldForm n →L[ℝ] (S →L[ℝ] N) :=
-  LinearMap.toContinuousLinearMap {
+  LinearMap.toContinuousLinearMap ({
     toFun := fun A => ∑ i, ∑ k, A (b i) (b k) • stressAxisInsertion b source v i k
     map_add' := by intro A B; simp [add_smul,Finset.sum_add_distrib]
-    map_smul' := by intro a A; simp [Finset.smul_sum,smul_smul,smul_eq_mul] }
+    map_smul' := by intro a A; simp [Finset.smul_sum,smul_smul,smul_eq_mul] } :
+      NativeHeldForm n →ₗ[ℝ] (S →L[ℝ] N))
 
 theorem insertNativeHeldForm_apply (b : Basis (Fin n) ℝ (Eu n)) (source : S →L[ℝ] PencilStressCoordinates n)
     (v : N) (A : NativeHeldForm n) (s : S) :
@@ -95,8 +144,9 @@ theorem donorDiscrepancy_firstJet (w : Window Reg Lab Donor Copy n d a) (valid :
   refine ⟨?_,?_,?_⟩
   · simpa only [nativeDonorDiscrepancy,nativeScale,pow_zero,one_mul,norm_iteratedFDeriv_zero] using
       bill.2.2 0 (Nat.zero_le _) y hy
-  · simpa only [nativeDonorDiscrepancy,nativeScale,one_pow,one_mul,norm_iteratedFDeriv_one] using
-      bill.2.2 1 hJ y hy
+  · have h1 := bill.2.2 1 hJ y hy
+    simp only [nativeScale, one_pow, one_mul, norm_iteratedFDeriv_one] at h1
+    exact h1
   · have hone : (1 : ℕ∞ω) ≤ J := by exact_mod_cast hJ
     exact ((bill.1.of_le hone).contDiffAt (valid.openDomain.mem_nhds (valid.observed hy))).differentiableAt_one.hasFDerivAt
 
@@ -168,7 +218,7 @@ theorem nativeDonorShapeBlock_firstJet (w : Window Reg Lab Donor Copy n d a) (va
     exact Finset.sum_le_sum fun j _ => ((L j).le_opNorm _).trans
       (mul_le_mul_of_nonneg_left (budgets j).1 (norm_nonneg _))
   · rw [eqn,deriv.fderiv]
-    apply (norm_sum_le _ _).trans
+    apply (clm_opNorm_sum_le Finset.univ (fun j => L j ∘SL fderiv ℝ (nativeDonorDiscrepancy w j) y)).trans
     exact Finset.sum_le_sum fun j _ => ((L j).opNorm_comp_le _).trans
       (mul_le_mul_of_nonneg_left (budgets j).2.1 (norm_nonneg _))
   · rw [eqn,deriv.fderiv]
@@ -209,11 +259,22 @@ theorem nativeHeldStack_jetDistance (w : Window Reg Lab Donor Copy n d a) (valid
   have dre : HasFDerivAt real (fderiv ℝ model y+(fderiv ℝ diff y+fderiv ℝ delta y)) y := by
     rw [hreal]
     exact hm.hasFDerivAt.add (hd.hasFDerivAt.add hdelt)
-  have hval : real y-model y = diff y + delta y := by rw [hreal]; abel
+  have hval : real y-model y = diff y + delta y := by rw [hreal]; dsimp only; abel
   have hder : fderiv ℝ real y-fderiv ℝ model y = fderiv ℝ diff y + fderiv ℝ delta y := by rw [dre.fderiv]; abel
   change max (dist (real y) (model y)) (dist (fderiv ℝ real y) (fderiv ℝ model y)) ≤ _
-  simp only [dist_eq_norm,hval,hder]
-  exact max_le ((norm_add_le _ _).trans (add_le_add hv vShrink)) ((norm_add_le _ _).trans (add_le_add hdv dShrink))
+  have hvalDist : dist (real y) (model y) ≤ otherBill + donorShapeErrorPrice w b source column := by
+    rw [dist_eq_norm, hval]
+    exact (norm_add_le _ _).trans (add_le_add hv vShrink)
+  have hderDist : dist (fderiv ℝ real y) (fderiv ℝ model y) ≤ otherBill + donorShapeErrorPrice w b source column := by
+    with_unfolding_all
+      calc
+        dist (fderiv ℝ real y) (fderiv ℝ model y) = ‖fderiv ℝ real y - fderiv ℝ model y‖ :=
+          @dist_eq_norm (Eu n →L[ℝ] S →L[ℝ] N) ContinuousLinearMap.toSeminormedAddCommGroup _ _
+        _ = ‖fderiv ℝ diff y + fderiv ℝ delta y‖ := by rw [hder]
+        _ ≤ ‖fderiv ℝ diff y‖ + ‖fderiv ℝ delta y‖ :=
+          ContinuousLinearMap.opNorm_add_le (fderiv ℝ diff y) (fderiv ℝ delta y)
+        _ ≤ otherBill + donorShapeErrorPrice w b source column := add_le_add hdv dShrink
+  exact max_le hvalDist hderDist
 
 /-- A fixed open-window radius can be paid by first bounding the sum of
 the weighted physical row errors and then taking a sufficiently small
@@ -248,7 +309,7 @@ def movingDonorFrameRemainder (w : Window Reg Lab Donor Copy n d a)
 private theorem flip_at_norm_le {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
     (L : E →L[ℝ] F →L[ℝ] G) (u : F) : ‖L.flip u‖ ≤ ‖L‖*‖u‖ := by
-  apply ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg (norm_nonneg _) (norm_nonneg _))
+  apply ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg (ContinuousLinearMap.opNorm_nonneg L) (norm_nonneg u))
   intro v
   calc
     ‖L.flip u v‖ ≤ ‖L v‖*‖u‖ := (L v).le_opNorm u
@@ -273,7 +334,7 @@ theorem movingDonorFrameRemainder_firstJet (w : Window Reg Lab Donor Copy n d a)
   refine ⟨?_,deriv.differentiableAt,?_⟩
   · simp [R,movingDonorFrameRemainder]
   · rw [deriv.fderiv]
-    apply (norm_sum_le _ _).trans
+    apply (clm_opNorm_sum_le Finset.univ (fun j => (fderiv ℝ (L j) y).flip (nativeDonorDiscrepancy w j y))).trans
     exact Finset.sum_le_sum fun j _ => (flip_at_norm_le _ _).trans
       (mul_le_mul_of_nonneg_left (one j).1 (norm_nonneg _))
 
@@ -417,7 +478,7 @@ theorem nativeHeldStack_stable_floors (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
   have pay : dist actual reference ≤ otherBill+donorShapeErrorPrice w b source column :=
     nativeHeldStack_jetDistance w valid hJ b source column y hy realOther modelOther otherBill modelD remD val der
   have close : dist actual (C₀,d₀) < min rs ra :=
-    lt_of_le_of_lt ((dist_triangle actual reference (C₀,d₀)).trans (add_le_add_right pay _)) small
+    lt_of_le_of_lt ((dist_triangle actual reference (C₀,d₀)).trans (add_le_add pay le_rfl)) small
   have hfirst : dist (real y) C₀ ≤ dist actual (C₀,d₀) := le_max_left _ _
   exact ⟨branch actual (close.le.trans (min_le_left _ _)),tests _ (lt_of_le_of_lt hfirst (lt_of_lt_of_le close (min_le_right _ _)))⟩
 
