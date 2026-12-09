@@ -322,6 +322,7 @@ local notation "W₀" => measuredHeldForms b B
 local notation "C₀" => measuredHeldResidual b B (D.domRestrict B.ker)
 local notation "A₀" => mixedStressRieszPencil j C
 
+include a in
 /-- The actual kernel-to-cokernel normal is onto exactly when the
 intrinsic mixed Schur readings are onto. The row, column and both
 physical kernel identifications are those of the installed pencil. -/
@@ -341,6 +342,7 @@ theorem installed_normal_iff_intrinsic_schur (P : Submodule ℝ Cov) (u : Cov) :
     exact hv
   · exact restrictedCubicSchur_onto_of_intrinsic W₀ P C₀ u L R
 
+include a in
 /-- In the installed physical pencil the angular and corank readouts
 are derived. The codimension of every ambient system is strictly
 larger than the tangent cost of the corank 96 stratum. -/
