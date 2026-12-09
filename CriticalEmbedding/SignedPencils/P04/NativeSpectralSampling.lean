@@ -212,6 +212,7 @@ theorem smooth_joint_native_haar_of_physical_crossing
   · intro y hy
     exact (hU hy).2.2.2.1.contDiffWithinAt
 
+omit [FiniteDimensional ℝ P] in
 /-- Retain the original public conclusion by forgetting only the extra
 smoothness fields of these same selected families. -/
 theorem joint_native_haar_of_physical_crossing
