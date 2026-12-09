@@ -126,17 +126,115 @@ def signedChartIso : SignedChainComplex.complex (deck T i) ≅ complex (Patch T 
 variable (Y : Type) [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
   (c : ℕ) (pos : 0<c) (a : Module.Basis (Fin c) ℝ Y)
 
-private theorem projection_chains (h : Group (LocalRelativeHomology.normalPair Y) c) (q : SingularChain (Patch T i) 0) :
-    (relativeMap (NormalProductPatches.projection (Patch T i) (deletedNormal Y))).f c
-      (lift Y c 0 (firstCycle Y c h).val (Patch T i) q)=(augment (Patch T i) q) • (representative h).val := by
-  let π := relativeMap (NormalProductPatches.projection (Patch T i) (deletedNormal Y))
+private theorem projection_chains (D : TopCat.{0}) (h : Group (LocalRelativeHomology.normalPair Y) c)
+    (q : SingularChain D 0) :
+    (relativeMap (NormalProductPatches.projection D (deletedNormal Y))).f c
+      (lift Y c 0 (firstCycle Y c h).val D q)=augment D q • (representative h).val := by
+  let π := relativeMap (NormalProductPatches.projection D (deletedNormal Y))
   let scale := (LinearMap.id : ℤ →ₗ[ℤ] ℤ).smulRight (representative h).val
-  refine on_integral_atoms ((π.f c).hom.comp (lift Y c 0 (firstCycle Y c h).val (Patch T i)))
-    (scale.comp (augment (Patch T i))) ?_ q
+  refine on_integral_atoms ((π.f c).hom.comp (lift Y c 0 (firstCycle Y c h).val D))
+    (scale.comp (augment D)) ?_ q
   intro σ
-  change (π.f c) (lift Y c 0 _ _ (atom σ))=augment (Patch T i) (atom σ) • (representative h).val
+  change (π.f c) (lift Y c 0 _ _ (atom σ))=augment D (atom σ) • (representative h).val
   rw [augment_atom,one_smul]
-  exact project_first Y c h _ σ
+  exact project_first Y c h D σ
+
+private abbrev ordinaryProduct (D : TopCat.{0}) (k : ℕ) :=
+  lift Y c k (fundamental Y c pos (by simpa using Module.finrank_eq_card_basis a)
+    ((normalRead Y pos a).symm 1) k) D
+
+private def ordinaryZeroCycle (D : TopCat.{0}) (q : SingularChain D 0) :
+    Cycle (NormalTube Y D) c :=
+  ⟨ordinaryProduct Y c pos a D 0 q,first_closed Y c _ D q⟩
+
+private theorem ordinary_zero_read (D : TopCat.{0}) (q : SingularChain D 0) :
+    normalRead Y pos a ((LocalRelativeHomology.integral c).map
+      (NormalProductPatches.projection D (deletedNormal Y))
+      (classOf _ c (ordinaryZeroCycle Y c pos a D q)))=augment D q := by
+  let π := NormalProductPatches.projection D (deletedNormal Y)
+  let h := (normalRead Y pos a).symm 1
+  have eq : send π c (ordinaryZeroCycle Y c pos a D q)=augment D q • representative h := by
+    apply Subtype.ext
+    exact projection_chains Y c D h q
+  change normalRead Y pos a ((LocalRelativeHomology.integral c).map π (classOf _ c _))=_
+  rw [← classOf_send,eq,signed_read,map_zsmul]
+  simp only [h,AddEquiv.apply_symm_apply,zsmul_eq_mul,mul_one]
+
+private theorem model_zero_representative (m : ℕ) (y : Cycle (NormalTube Y (Standard m)) c) :
+    ∃ q : SingularChain (Standard m) 0, ∃ w : (relative (NormalTube Y (Standard m))).X (c+1),
+      (relative (NormalTube Y (Standard m))).d (c+1) c w=y.val-ordinaryProduct Y c pos a (Standard m) 0 q := by
+  let D := Standard m
+  let e := standardProjectionIso Y m c
+  let z := normalRead Y pos a (e.hom (classOf _ c y))
+  let v : Simplex D 0 := native (ContinuousMap.const _ (StdSimplex.single 0))
+  let q : SingularChain D 0 := z • atom v
+  refine ⟨q,(classOf_eq _ c y (ordinaryZeroCycle Y c pos a D q)).mp ?_⟩
+  apply (ModuleCat.mono_iff_injective e.hom).mp inferInstance
+  apply (normalRead Y pos a).injective
+  change z=normalRead Y pos a ((LocalRelativeHomology.integral c).map
+    (NormalProductPatches.projection D (deletedNormal Y)) (classOf _ c (ordinaryZeroCycle Y c pos a D q)))
+  rw [ordinary_zero_read]
+  simp [q]
+
+private theorem model_zero_filling (m : ℕ) (q : SingularChain (Standard m) 0)
+    (bound : ∃ w : (relative (NormalTube Y (Standard m))).X (c+1),
+      (relative (NormalTube Y (Standard m))).d (c+1) c w=ordinaryProduct Y c pos a (Standard m) 0 q) :
+    ∃ v, differential (Standard m) 0 v=q := by
+  apply reduced_fill (StdSimplex.single 0) (standardContraction m) q
+  have hz := (classOf_eq_zero _ c (ordinaryZeroCycle Y c pos a (Standard m) q)).mpr bound
+  rw [← ordinary_zero_read Y c pos a (Standard m) q,hz,map_zero,map_zero]
+
+include pos a in
+private theorem model_off_filling (m j : ℕ) (hj : j ≠ c) (y : Cycle (NormalTube Y (Standard m)) j) :
+    ∃ w : (relative (NormalTube Y (Standard m))).X (j+1),
+      (relative (NormalTube Y (Standard m))).d (j+1) j w=y.val := by
+  have dim : Module.finrank ℝ Y=c := by simpa using Module.finrank_eq_card_basis a
+  exact fill_of_vanishing _ j
+    (IsZero.of_iso (NormalHomologyDegrees.original_off Y c pos dim j hj) (standardProjectionIso Y m j)) y
+
+private theorem model_positive_filling (m k : ℕ) (q : SingularChain (Standard m) (k+1))
+    (closed : differential (Standard m) k q=0) : ∃ v,differential (Standard m) (k+1) v=q := by
+  let D := Standard m
+  let K := complex D
+  have vanish : IsZero (K.homology (k+1)) :=
+    IsZero.of_iso (LocalRelativeHomology.isZero_of_contraction D (StdSimplex.single 0) (standardContraction m) IntObject k)
+      ((homologyFunctor IntMod _ (k+1)).mapIso (chainIso D))
+  have exactAt := (K.exactAt_iff_isZero_homology _).mpr vanish
+  have exactCut := (K.exactAt_iff' (k+2) (k+1) k (ChainComplex.prev ℕ (k+1)) (ChainComplex.next_nat_succ k)).mp exactAt
+  have hq : (K.sc' (k+2) (k+1) k).g q=0 := by
+    change (complex D).d (k+1) k q=0
+    simpa only [complex_d] using closed
+  obtain ⟨v,hv⟩ := (K.sc' (k+2) (k+1) k).moduleCat_exact_iff.mp exactCut q hq
+  refine ⟨v,?_⟩
+  change (complex D).d (k+2) (k+1) v=q at hv
+  simpa only [complex_d] using hv
+
+private theorem model_cone_filling (m k : ℕ) (q : SingularChain (Standard m) k)
+    (closed : (complex (Standard m)).d k (k-1) q=0)
+    (y : (relative (NormalTube Y (Standard m))).X (c+k+1))
+    (boundary : (relative (NormalTube Y (Standard m))).d (c+k+1) (c+k) y=
+      ordinaryProduct Y c pos a (Standard m) k q) :
+    ∃ v : SingularChain (Standard m) (k+1), differential (Standard m) k v=q ∧
+      ∃ w : (relative (NormalTube Y (Standard m))).X (c+k+2),
+        (relative (NormalTube Y (Standard m))).d (c+k+2) (c+k+1) w=
+          y-ordinaryProduct Y c pos a (Standard m) (k+1) v := by
+  have source : ∃ v,differential (Standard m) k v=q := by
+    cases k with
+    | zero => exact model_zero_filling Y c pos a m q ⟨y,boundary⟩
+    | succ j =>
+      apply model_positive_filling m j q
+      simpa only [Nat.add_sub_cancel,complex_d] using closed
+  obtain ⟨v,hv⟩ := source
+  refine ⟨v,hv,?_⟩
+  let z := y-ordinaryProduct Y c pos a (Standard m) (k+1) v
+  have hz : (relative (NormalTube Y (Standard m))).d (c+k+1) (c+k) z=0 := by
+    change (relative (NormalTube Y (Standard m))).d (c+k+1) (c+k)
+      (y-lift Y c (k+1) _ (Standard m) v)=0
+    rw [map_sub,boundary,product_chain_boundary,hv,sub_self]
+  let cycle : Cycle (NormalTube Y (Standard m)) (c+k+1) := ⟨z,by
+    change (relative (NormalTube Y (Standard m))).d (c+k+1) (c+k+1-1) z=0
+    simpa only [Nat.add_sub_cancel] using hz⟩
+  exact model_off_filling Y c pos a m (c+k+1) (by omega) cycle
 
 def zeroOutput (q : ChainGroup (deck T i) 0) : Cycle (NormalTube Y (Patch T i)) c :=
   ⟨(product T Y i c pos a).value 0 q,(product T Y i c pos a).zero_cycle q⟩
@@ -145,15 +243,7 @@ theorem projection_read (q : ChainGroup (deck T i) 0) :
     normalRead Y pos a ((LocalRelativeHomology.integral c).map
       (NormalProductPatches.projection (Patch T i) (deletedNormal Y))
       (classOf _ c (zeroOutput T i Y c pos a q)))=augment (Patch T i) (read T i 0 q) := by
-  let π := NormalProductPatches.projection (Patch T i) (deletedNormal Y)
-  let h := (normalRead Y pos a).symm 1
-  let n := augment (Patch T i) (read T i 0 q)
-  have eq : send π c (zeroOutput T i Y c pos a q)=n • representative h := by
-    apply Subtype.ext
-    exact projection_chains T i Y c h (read T i 0 q)
-  change normalRead Y pos a ((LocalRelativeHomology.integral c).map π (classOf _ c _))=n
-  rw [← classOf_send,eq,signed_read,map_zsmul]
-  simp only [h,AddEquiv.apply_symm_apply,zsmul_eq_mul,mul_one]
+  exact ordinary_zero_read Y c pos a (Patch T i) (read T i 0 q)
 
 variable (b : Patch T i) (H : TopCat.Homotopy (TopCat.ofHom (ContinuousMap.const (Patch T i) b)) (𝟙 (Patch T i)))
 
@@ -223,3 +313,4 @@ theorem product_isIso (k : ℕ) : IsIso (induced (product T Y i c pos a) k) := b
 end Chart
 
 end CriticalEmbedding.Coefficients.NormalProductHomology
+
