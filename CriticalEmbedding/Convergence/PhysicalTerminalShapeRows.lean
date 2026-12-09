@@ -141,6 +141,42 @@ private abbrev rowMapSpace (V W : Type*) [NormedAddCommGroup V] [NormedSpace ℝ
 
 attribute [local instance 2300] rowMapNorm rowMapSeminorm rowMapSpace
 
+private abbrev rowMapOpNorm (V W : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] : Norm (V →L[ℝ] W) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := V) (F := W)
+
+attribute [local instance 2300] rowMapOpNorm
+
+private abbrev rowDualSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (StrongDual ℝ V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := ℝ)
+
+attribute [local instance 2400] rowDualSeminorm
+
+private abbrev rowFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedAddCommGroup (V →L[ℝ] V →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+private abbrev rowFormSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (V →L[ℝ] V →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2400] rowFormNorm rowFormSeminorm
+
+private abbrev rowFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedSpace ℝ (V →L[ℝ] V →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2400] rowFormSpace
+
+private abbrev rowStressReaderOpNorm (V S : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] :
+    Norm ((V →L[ℝ] V →L[ℝ] ℝ) →L[ℝ] StrongDual ℝ S) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ)
+    (E := V →L[ℝ] V →L[ℝ] ℝ) (F := StrongDual ℝ S)
+
+attribute [local instance 2400] rowStressReaderOpNorm
+
 variable {n p q d : ℕ}
 local notation "X" => E n
 local notation "Y" => E p
@@ -318,7 +354,7 @@ theorem exists_terminal_packet_model_jet_price (J : ℕ) (φ : Label → X → �
   have raw := JetBudget.add valid.openDomain valid.observed hessian
     (JetBudget.const_smul valid.openDomain valid.observed (-1:ℝ) diff)
   have accel : JetBudget J nativeScale w.domain w.observations A (2*B) := by
-    change JetBudget J nativeScale w.domain w.observations (H+(-1:ℝ) • (H-A)) (B+|(-1:ℝ)|*B) at raw
+    change JetBudget J nativeScale w.domain w.observations (H+(-1:ℝ) • (H-A)) (B + abs (-1:ℝ) * B) at raw
     simpa only [neg_one_smul,add_neg_eq_sub,sub_sub_cancel,abs_neg,abs_one,one_mul,two_mul] using raw
   let first := ContinuousLinearMap.compL ℝ X Y Q
   let second := ContinuousLinearMap.compL ℝ X (X →L[ℝ] Y) (X →L[ℝ] Q)
@@ -498,7 +534,9 @@ theorem terminal_shape_floor_of_isometric_stress_fit (α : ℝ) (ha : 0 < α)
   have bound := floor (U v)
   change α*‖U v‖ ≤ ‖(innerSL ℝ (U v)).comp (L.comp A)‖ at bound
   rw [U.norm_map,read,normalHessianPair_output_isometry U v T] at bound
-  have paid := bound.trans (R.le_opNorm _)
+  have op : ‖R (normalHessianPair v T)‖ ≤ ‖R‖ * ‖normalHessianPair v T‖ :=
+    R.le_opNorm (normalHessianPair v T)
+  have paid := bound.trans op
   calc
     (α/(1+‖R‖))*‖v‖ = (α*‖v‖)/(1+‖R‖) := by ring
     _ ≤ ‖normalHessianPair v T‖ := (div_le_iff₀ pos).mpr (by nlinarith only [paid,norm_nonneg (normalHessianPair v T)])
@@ -649,7 +687,8 @@ theorem terminal_installed_first_jets_of_history {J : ℕ} {hist : ShapePrices} 
   have bound := joined.2.2 k hk x (inside hx)
   rw [abs_of_pos history.valid.μ_pos] at bound
   have cost := mul_le_of_le_one_left hist.firsts.property history.valid.μ_le
-  linarith only [cost,bound]
+  rw [two_mul]
+  exact bound.trans (add_le_add_left cost _)
 
 /-- The realized terminal row tensor budget gives a genuine smooth
 upper table when the terminal model is priced on the same observations.
@@ -779,8 +818,13 @@ theorem terminalInstalledAcceleration_apply (T : TerminalFourierData Reg Res Mod
 abbrev terminalObservationData (base : SlowDebit.FourPartData Ord Res Ax Mode Site X)
     (weight : Ord → X → ℝ) (pulseAmp pulseE : X → ℝ) (rOrd : Ord → ℝ) (rPulse rTerm : ℝ) :
     SlowDebit.FourPartData Ord Res Ax Mode Site X :=
-  {base with ordinaryWeight := weight, pulseAmplitude := pulseAmp, pulseEnergy := pulseE,
-    ordinaryRatio := rOrd, pulseRatio := rPulse, terminalRatio := rTerm}
+  { base with
+    ordinaryWeight := weight
+    pulseAmplitude := pulseAmp
+    pulseEnergy := pulseE
+    ordinaryRatio := rOrd
+    pulseRatio := rPulse
+    terminalRatio := rTerm }
 
 /-- The reader, residual and row margin are purchased before the slow fields or ratios.
 The window's total error also controls its amplitude by validity. -/
@@ -1302,7 +1346,11 @@ theorem exists_four_part_terminal_smoothed_shape_floor_of_isometric_stress_fit
   intro accel y hy
   obtain ⟨l,x,U,hx,fit⟩ := matched accel y hy
   refine ⟨l,x,U,hx,?_⟩
-  simpa only [fit,sub_self,norm_zero] using ha.le
+  change ‖U.toContinuousLinearEquiv.toContinuousLinearMap.comp (read (f.model C w.point y +
+    readTensor (f.reader C y) (terminalInstalledAcceleration Tact data Q₁ axis w.center w.scale y))) -
+    nominal l x‖ ≤ α
+  rw [fit, sub_self, norm_zero]
+  exact ha.le
 
 /-- Purchase the comparison radius from a compact spanning family of terminal tensors. -/
 theorem exists_four_part_terminal_smoothed_shape_floor_uniform_ratios
