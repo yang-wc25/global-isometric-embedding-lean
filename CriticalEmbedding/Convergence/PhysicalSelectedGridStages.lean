@@ -682,6 +682,29 @@ theorem MaterialGridReturn.normalized_fourth_tensor_of_modes
     A₀⁻¹ • mixedFourthZeroForm L U B C a y
   exact congrArg (A₀⁻¹ • ·) (mixed_fourth_zero_tensor_chart site phase wave U B C a y (target (sub₁ hy)))
 
+/-- The mode-only purchase on each observer supplies the smooth germs of
+the same normalized global tensor on every maximal chart. -/
+theorem MaterialGridReturn.normalized_fourth_tensor_regular_of_modes
+    (s : stageₓ 0 U U) (t : stageₓ 1 (s.output j β basis) U) (hs : retₓ s)
+    (geometry : ∀ l, let D := t.words l
+      (D.exponent = coarse ∨ D.exponent = fine) ∧ site.amplitude^P.detLoss ≤ (Q.det 1:ℝ)*D.determinant ∧
+      D.phase = L.phase D.source ∧ D.wavelength = L.wavelength D.source)
+    (width : site.exponent = fine) (small : site.amplitude ≤ cap)
+    (many : cover.countRate ≤ rawCost.primaryCount.coefficient)
+    (loss : (cover.loss:ℝ) ≤ (rawCost.primaryCount.loss:ℝ)*τ)
+    (primaryMean : U.weight.mean = 0) (primary : velₓ U 2 0)
+    (ob : OpenPartialHomeomorph M X) (ho : ob ∈ maximalAtlas IM ∞ M) :
+    let A₀ := (site.amplitude^coarse)^(-3:ℝ)*site.amplitude^(-(coarse/32))
+    ContDiffOn ℝ ∞ (A₀⁻¹ • chartTensorField ob
+      (mixedFourthZeroTensor L U (s.output j β basis) (t.output j β basis)).val) ob.target := by
+  intro A₀
+  refine mixed_fourth_zero_tensor_regular L U (s.output j β basis) (t.output j β basis) A₀⁻¹ ?_ ob ho
+  intro a z hz
+  obtain ⟨O,opened,hit,_,jet⟩ :=
+    MaterialGridReturn.normalized_fourth_tensor_of_modes j β basis site phase wave r m rawRates rawCost
+      box U cover s t hs geometry width small many loss primaryMean primary a z hz
+  exact ⟨O,opened,hit,jet.smooth⟩
+
 
 end SelectedAssembly
 
@@ -724,6 +747,69 @@ Gaussian velocities, the actual preceding returns, their primitive
 normal means and their own surviving material words. The block charge
 uses N chosen before the late spectral rule, without an occupancy or
 primary velocity-table hypothesis. -/
+theorem exists_fixedMoment_selected_quartic_with_fourth_source
+    (stencil : ∀ a x, x ∈ tsupport (base.atlas.part a) → gridCardinalStencil (nativeChart (base.chart a) (o a) b x) ⊆ box)
+    (mesh : (b:ℝ) ≤ 1)
+    (fit : ∀ y, y = blockExponent r ∨ y = blockExponent r+2*(Pₘ).β → Real.sqrt (base.amplitude^y) ≤ b)
+    (width : base.exponent = blockExponent r+2*(Pₘ).β) (small : base.amplitude ≤ capₘ)
+    (carried : ∀ a, tsupport (base.atlas.part a) ⊆ base.window a)
+    (x : Fin N → ℝ) (radius : ∀ t, ((D (rule.node t)).width:ℝ) = Real.sqrt (base.amplitude^(x t)))
+    (bands : ∀ t, x t = blockExponent r ∨ x t = blockExponent r+2*(Pₘ).β)
+    (profile : ∀ t : Fin N, let B := D (rule.node t)
+      let Z := GaussianPrimary.offset B.center B.width '' B.body
+      ForcingJet (orderₘ+1) unitWidth univ Z B.cutoff cut₀ ∧
+      ForcingJet (orderₘ+1) unitWidth univ Z (fun y ↦ GaussianPrimary.envelope y • B.cosine y) shape₀ ∧
+      ForcingJet (orderₘ+1) unitWidth univ Z (fun y ↦ GaussianPrimary.envelope y • B.sine y) shape₀)
+    (frequency : ∀ t, ‖(D (rule.node t)).frequency‖ ≤ freq₀)
+    (firstData : sourceₘ Uₘ Uₘ 0)
+    (secondData : ∀ s : stageₘ 0 Uₘ Uₘ, receiptₘ s → Nonempty (sourceₘ (s.output j β basis) Uₘ 1))
+    (thirdData : ∀ (s : stageₘ 0 Uₘ Uₘ) (t : stageₘ 1 (s.output j β basis) Uₘ),
+      receiptₘ s → receiptₘ t →
+      let T := mixedFourthZeroTensor Lₘ Uₘ (s.output j β basis) (t.output j β basis)
+      let A₀ := (base.amplitude^(blockExponent r))^(-3:ℝ)*base.amplitude^(-(blockExponent r/32))
+      let w : Pos := ⟨Real.sqrt (base.amplitude^(blockExponent r)),Real.sqrt_pos.2 (Real.rpow_pos_of_pos base.positive _)⟩
+      let rate := quarticGramSeedRate (order 2) ((bookₘ).2 0) ((bookₘ).2 1) ((bookₘ).2 2) 2
+      (∀ a z, z ∈ (Lₘ).obs a → ∃ O : Set X, IsOpen O ∧ z ∈ O ∧ O ⊆ ((Lₘ).chart a).target ∧
+        ForcingJet (order 2) w O {z} (A₀⁻¹ • chartTensorField ((Lₘ).chart a) T.val)
+          ((rate.coefficient:ℝ)*base.amplitude^(blockExponent r/64))) →
+      (∀ ob : OpenPartialHomeomorph M X, ob ∈ maximalAtlas IM ∞ M →
+        ContDiffOn ℝ ∞ (A₀⁻¹ • chartTensorField ob T.val) ob.target) →
+      Nonempty (sourceₘ (s.output j β basis) (t.output j β basis) 2))
+    (block : TransferBlock) :
+    let total := earlyMixedTotals (κ := Key) (q := q) j β basis base.atlas winₘ m d Rₘ cₘ N K₀ E₀
+    (4*total.1 ≤ block.velocityPrice ∧ 4*total.2+2^m*(10*total.1^2) ≤ block.comparisonPrice) →
+    ∃ pack : QuarticPacketFamily n M, pack.field 0 = (rule.weightField (FixedGaussianMaterial.family D) wₘ).field ∧
+      ∀ a z, z ∈ (Lₘ).obs a → Nonempty (QuarticPacketPrices pack (Lₘ).demand (Lₘ).reference ((Lₘ).chart a) z block m
+        (Real.sqrt base.amplitude) (Lₘ).σ base.amplitude (Lₘ).δ) := by
+  intro total budget
+  have many : (coverₘ).countRate ≤ (rawₘ).primaryCount.coefficient := le_rfl
+  have loss : ((coverₘ).loss:ℝ) ≤ ((rawₘ).primaryCount.loss:ℝ)*((Pₘ).β+(Pₘ).η) := by change (0:ℝ) ≤ 0*_; simp
+  have primary (i : Fin 3) (y : ℝ) (hy : y = blockExponent r ∨ y = blockExponent r+2*(Pₘ).β)
+      (a : ι) (z : X) (hz : z ∈ (Lₘ).obs a) :
+      let ell : Pos := ⟨Real.sqrt (base.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos base.positive _)⟩
+      (Lₘ).observedVelocityWindow Uₘ a (order i) ell ((bookₘ).2 0) ((Pₘ).β+(Pₘ).η) 0 z := by
+    let chart := returnedVelocityAtlasBudget base.atlas base.window base.closed base.inside m d
+    exact (fixedGaussianMaterial_primary_window base D rule other oldWave prim orderₘ (order i)
+      (quarticFeedbackSourceOrder_le m d i) (blockExponent r) (Pₘ).β (Pₘ).η (blockExponent_pos r).le
+      (Pₘ).beta_pos.le (Pₘ).eta_pos.le x radius bands y hy cut₀ shape₀ freq₀ chart profile frequency
+      (returnedVelocityAtlasBudget_covers Lₘ m d i) a z hz).2.2
+  obtain ⟨s,_,t,_,v,_⟩ := exists_selected_material_grid_history j β basis base φₘ λₘ r m rawRates rawₘ
+    o b box stencil Uₘ coverₘ mesh fit width small many loss carried primary firstData secondData
+    (fun s t hs ht ↦ thirdData s t hs ht
+      (MaterialGridReturn.normalized_fourth_tensor_of_modes j β basis base φₘ λₘ r m rawRates rawₘ
+        box Uₘ coverₘ s t hs ht.1 width small many loss rfl (primary 2))
+      (MaterialGridReturn.normalized_fourth_tensor_regular_of_modes j β basis base φₘ λₘ r m rawRates rawₘ
+        box Uₘ coverₘ s t hs ht.1 width small many loss rfl (primary 2)))
+  obtain ⟨W,mem,price⟩ := QuarticComponentSolve.exists_weight (componentsₘ).componentSolve
+  have same : W = (Uₘ).weight := mem
+  subst W
+  let pack := QuarticPacketFamily.ofWeights ![(Uₘ).weight,(s.output j β basis).weight,(t.output j β basis).weight,(v.output j β basis).weight]
+  refine ⟨pack,rfl,?_⟩
+  exact quarticPackets_of_prepaid_grid_history j β basis base φₘ λₘ r m rawRates rawₘ box Uₘ coverₘ
+    s t v block K₀ E₀ price many budget
+
+/-- The original fixed-moment interface for fourth-stage suppliers that use the
+previous physical receipts directly. -/
 theorem exists_fixedMoment_selected_quartic
     (stencil : ∀ a x, x ∈ tsupport (base.atlas.part a) → gridCardinalStencil (nativeChart (base.chart a) (o a) b x) ⊆ box)
     (mesh : (b:ℝ) ≤ 1)
@@ -748,27 +834,9 @@ theorem exists_fixedMoment_selected_quartic
     ∃ pack : QuarticPacketFamily n M, pack.field 0 = (rule.weightField (FixedGaussianMaterial.family D) wₘ).field ∧
       ∀ a z, z ∈ (Lₘ).obs a → Nonempty (QuarticPacketPrices pack (Lₘ).demand (Lₘ).reference ((Lₘ).chart a) z block m
         (Real.sqrt base.amplitude) (Lₘ).σ base.amplitude (Lₘ).δ) := by
-  intro total budget
-  have many : (coverₘ).countRate ≤ (rawₘ).primaryCount.coefficient := le_rfl
-  have loss : ((coverₘ).loss:ℝ) ≤ ((rawₘ).primaryCount.loss:ℝ)*((Pₘ).β+(Pₘ).η) := by change (0:ℝ) ≤ 0*_; simp
-  have primary (i : Fin 3) (y : ℝ) (hy : y = blockExponent r ∨ y = blockExponent r+2*(Pₘ).β)
-      (a : ι) (z : X) (hz : z ∈ (Lₘ).obs a) :
-      let ell : Pos := ⟨Real.sqrt (base.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos base.positive _)⟩
-      (Lₘ).observedVelocityWindow Uₘ a (order i) ell ((bookₘ).2 0) ((Pₘ).β+(Pₘ).η) 0 z := by
-    let chart := returnedVelocityAtlasBudget base.atlas base.window base.closed base.inside m d
-    exact (fixedGaussianMaterial_primary_window base D rule other oldWave prim orderₘ (order i)
-      (quarticFeedbackSourceOrder_le m d i) (blockExponent r) (Pₘ).β (Pₘ).η (blockExponent_pos r).le
-      (Pₘ).beta_pos.le (Pₘ).eta_pos.le x radius bands y hy cut₀ shape₀ freq₀ chart profile frequency
-      (returnedVelocityAtlasBudget_covers Lₘ m d i) a z hz).2.2
-  obtain ⟨s,_,t,_,v,_⟩ := exists_selected_material_grid_history j β basis base φₘ λₘ r m rawRates rawₘ
-    o b box stencil Uₘ coverₘ mesh fit width small many loss carried primary firstData secondData thirdData
-  obtain ⟨W,mem,price⟩ := QuarticComponentSolve.exists_weight (componentsₘ).componentSolve
-  have same : W = (Uₘ).weight := mem
-  subst W
-  let pack := QuarticPacketFamily.ofWeights ![(Uₘ).weight,(s.output j β basis).weight,(t.output j β basis).weight,(v.output j β basis).weight]
-  refine ⟨pack,rfl,?_⟩
-  exact quarticPackets_of_prepaid_grid_history j β basis base φₘ λₘ r m rawRates rawₘ box Uₘ coverₘ
-    s t v block K₀ E₀ price many budget
+  exact exists_fixedMoment_selected_quartic_with_fourth_source j β basis r m rawRates o b box base D rule
+    other oldWave cut₀ shape₀ freq₀ rawFee prim stencil mesh fit width small carried x radius bands profile
+    frequency firstData secondData (fun s t hs ht _ _ ↦ thirdData s t hs ht) block
 
 end FixedMoment
 
@@ -859,6 +927,8 @@ end FiniteMenu
 #print axioms MaterialGridReturn.normalized_fourth_tensor_at_coarse_width
 #print axioms MaterialGridReturn.normalized_fourth_tensor_regular
 #print axioms MaterialGridReturn.normalized_fourth_tensor_of_modes
+#print axioms MaterialGridReturn.normalized_fourth_tensor_regular_of_modes
+#print axioms exists_fixedMoment_selected_quartic_with_fourth_source
 #print axioms exists_fixedMoment_selected_quartic
 end CriticalEmbedding.Convergence
 end
