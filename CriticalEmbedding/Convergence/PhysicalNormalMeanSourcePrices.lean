@@ -289,6 +289,45 @@ theorem Smoothing.exists_bufferedScalarAtlas_with_prescribedStressMetricMenu
   let menu := BufferedScalarAtlas.prescribedStressMetricMenu A g (fun _ ↦ j) anchor parent
   exact ⟨menu.1,rfl,menu.2⟩
 
+/-- The actual primary-table difference reads its full signed stress on the
+prescribed chart. Both readings are functions on the entire native chart. -/
+theorem physicalSourceRowPrescribed_material_read {Θ : Type*} [MeasurableSpace Θ]
+    (g : ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _))
+    (material : ι → S ≃ₗ[ℝ] SymmetricSquare X) (anchor : ι → M)
+    (parent : ∀ h, (L.atlas.chart h).source ⊆ (chartAt X (anchor h)).source)
+    (Ω : Set X) (openDomain : IsOpen Ω) (inside : Ω ⊆ e.target) (buffered : K ⊆ Ω)
+    (frame : X → E k →L[ℝ] Y) (strength : X → E k →L[ℝ] E k)
+    {ell Δ cG G₀ R₀ R_B F₀ E₀ : ℝ} {N : ℕ}
+    (geom : PhysicalSourceRowGeometry (material i) L.slope Fc frame strength
+      Ω K ell Δ N cG G₀ R₀ R_B F₀ E₀) :
+    let D := (physicalSourceRowPrescribedMeanChart L o b i m g material anchor parent
+      Ω openDomain inside buffered frame strength geom).1
+    let menu := (BufferedScalarAtlas.prescribedStressMetricMenu L.atlas g material anchor parent).1
+    ∀ (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Θ) (primary : MaterialPrimaryTable A)
+      (T : SymmetricTensorSection (I := IM) (M := M)) (scalar : ℝ) (grade : ℕ),
+      let w := D.materialMeanDifference A primary T scalar grade
+      let cut := physicalGridMask L.atlas L.center L.scale o b i m ∘ ((L.chart i).symm : X → M)
+      (fun (u t y : X) ↦
+        let ξ := (material i).symm (symmetricSquareProduct X u t)
+        -(cut y * (w y ξ - w y (metricKernelProjection
+          (menu.metric i (L.center i + (L.scale : ℝ) • y))
+          (physicalMaterialShapeRow (material i) L.slope Fc frame strength y) ξ)))) =
+      fun (u t y : X) ↦ -(cut y * w y ((material i).symm (symmetricSquareProduct X u t))) := by
+  intro D menu A primary T scalar grade w cut
+  have project := (physicalSourceRowPrescribedMeanChart_read L o b i m g material anchor parent
+    Ω openDomain inside buffered frame strength geom).2
+  have zero (y : X) (ξ : S) : w y (metricKernelProjection
+      (menu.metric i (L.center i + (L.scale : ℝ) • y))
+      (physicalMaterialShapeRow (material i) L.slope Fc frame strength y) ξ) = 0 := by
+    rw [← project y]
+    by_cases hy : y ∈ D.domain
+    · exact D.materialMeanDifference_kills_kernel A primary T scalar grade y hy _
+        (metricKernelProjection_mem (D.metric y) (D.positive y hy) (D.row y) (D.onto y hy) ξ)
+    · simp [w, CriticalEmbedding.Endpoint.NormalMeanChart.materialMeanDifference, hy]
+  funext u t y
+  simp only [zero, sub_zero]
+
+
 end PrescribedReading
 
 /-- Use the constant Riesz metric for the physical mean chart. -/
@@ -643,6 +682,30 @@ def NormalGridMeanMaterial.of_continuousPrimary {Ω : Type*} [MeasurableSpace Ω
   classBound := bounds
   rows := rows
   differenceJets := forcing
+
+/-- The observed degree-zero material receipt supplies the original smooth covector
+and its coarse jet price on this buffered physical cell. -/
+theorem physicalGrid_zeroMean_material_source {Θ : Type*} [MeasurableSpace Θ]
+    (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Θ) (primary : MaterialPrimaryTable A)
+    (T : SymmetricTensorSection (I := IM) (M := M)) (scalar : ℝ) (order : ℕ) (width : Pos)
+    (unit : ℝ≥0) (buffered : K ⊆ D.domain)
+    (paid : ForcingJet order width D.domain (D.domain ∩ L.obs i)
+      (D.materialMeanDifference A primary T scalar 0) (unit : ℝ)) :
+    ContDiffOn ℝ ∞ (D.materialMeanDifference A primary T scalar 0) D.domain ∧
+    WeightedJetBound order width K (D.materialMeanDifference A primary T scalar 0)
+      ((unit : ℝ) * L.δ ^ (-1 : ℝ)) := by
+  have hδ : 0 < L.δ := Real.rpow_pos_of_pos L.positive _
+  have hδ₁ : L.δ ≤ 1 := Real.rpow_le_one L.positive.le L.small L.exponent_nonneg
+  have gain : (1 : ℝ) ≤ L.δ ^ (-1 : ℝ) := by
+    simpa only [Real.rpow_zero] using
+      Real.rpow_le_rpow_of_exponent_ge hδ hδ₁ (by norm_num : (-1 : ℝ) ≤ 0)
+  have fee : (unit : ℝ) ≤ (unit : ℝ) * L.δ ^ (-1 : ℝ) := by
+    simpa only [mul_one] using mul_le_mul_of_nonneg_left gain unit.property
+  refine ⟨paid.smooth, unit.property.trans fee, ?_⟩
+  intro d hd y hy
+  have seen : y ∈ L.obs i :=
+    (physicalGridSourceBody_spec L.atlas L.center L.scale o b i m L.smallScale).2.1 hy
+  exact (paid.budget.2.2 d hd y ⟨buffered hy, seen⟩).trans fee
 
 end Material
 
@@ -1702,6 +1765,8 @@ end Consumer
 #print axioms physicalSourceRowNormalMeanChartWithMetric
 #print axioms physicalSourceRowPrescribedMeanChart
 #print axioms physicalSourceRowPrescribedMeanChart_read
+#print axioms physicalSourceRowPrescribed_material_read
+#print axioms physicalGrid_zeroMean_material_source
 #print axioms exists_placed_prescribedSourceRow_meanJets_with_position
 #print axioms exists_placed_prescribedSourceRow_meanJets_with_uniform_price
 #print axioms Smoothing.exists_bufferedScalarAtlas_with_prescribedStressMetricMenu
