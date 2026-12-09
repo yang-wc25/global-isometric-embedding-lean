@@ -135,9 +135,11 @@ theorem integerModulatedPositions_of_phase_extension («D» : κ → LocalMateri
   have same := materialIntegerPhase_observed_extension «D» P m «λ» e hz letterBody
   constructor
   · filter_upwards [same] with y hy
-    simp only [integerModulatedPositions,hy]
+    simp only [integerModulatedPositions]
+    congr 1; funext i; rw [hy]
   · filter_upwards [same] with y hy
-    simp only [integerModulatedPositions,hy]
+    simp only [integerModulatedPositions]
+    congr 1; funext i; rw [hy]
 
 theorem integerModulatedPositions_extension_jets («D» : κ → LocalMaterialPhase n M)
     (P : ∀ l, MaterialPhaseExtension («D» l)) (m : Row) («λ» : κ → ℝ)
@@ -205,7 +207,7 @@ theorem integerReturnPlace_unchanged_after_phase_extension
 
 end Letters
 
-section Site
+section SiteSection
 variable {κ «ι» : Type*} [DecidableEq κ]
 local notation "Weight" => MixedPhysicalWeight κ n M
 local notation "Site" => MixedPhysicalSite κ «ι» n M
@@ -274,7 +276,7 @@ theorem mixed_material_extension_folded_readings
   exact W.withFoldedSource_reads j L (fun l ↦ (extendMaterialPhase («D» l)).phase)
     «λ» U B C i mask inside b
 
-end Site
+end SiteSection
 
 section FinitePalette
 variable {κ «ι» : Type*} [DecidableEq κ]
