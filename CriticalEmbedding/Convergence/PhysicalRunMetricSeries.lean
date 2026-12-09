@@ -14,6 +14,8 @@ namespace CriticalEmbedding.Convergence
 open Installation Correction.Phase1 Smoothing
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+attribute [local instance 2100] physicalMetricFiberSeminorm
+attribute [local instance 2400] physicalMetricFiberNorm physicalTangentDualContinuousAdd
 
 variable {n : ℕ} {M ι : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype ι] [CompactSpace M] [T2Space M]
@@ -127,8 +129,10 @@ theorem physicalMetricSeries_of_physical_run
       (localPrices U s μ hμ.le stage h C β hpos hsmall hC germs)
   have derivativeTotal : (∑' j, (a j : ℝ)) ≤ S := by
     have coeff (j : ℕ) : (a j : ℝ) = price*μ*t j := Real.coe_toNNReal _ (mul_nonneg (mul_nonneg hprice.le hμ.le) (ht j))
-    simp only [coeff, hsum.tsum_mul_left]
-    exact mul_le_mul_of_nonneg_left total (mul_nonneg hprice.le hμ.le)
+    calc
+      (∑' j, (a j : ℝ)) = ∑' j, (price*μ)*t j := tsum_congr coeff
+      _ = (price*μ)*(∑' j, t j) := (show Summable t from hsum).tsum_mul_left _
+      _ ≤ S := mul_le_mul_of_nonneg_left total (mul_nonneg hprice.le hμ.le)
   have valueTotal : (∑' j, value j) ≤ price*σ*(ρ/4) := by
     rw [show (∑' j, value j) = (price*σ)*(∑' j, t j) from hsum.tsum_mul_left _]
     exact mul_le_mul_of_nonneg_left total (mul_nonneg hprice.le (mul_nonneg s.property.le hμ.le))
@@ -147,7 +151,7 @@ theorem physicalMetricSeries_of_physical_run
   have hused : 0 ≤ used := tsum_nonneg fun j ↦ (a j).property
   have hS : 0 ≤ S := hused.trans derivativeTotal
   have cap : 2*(C₀+used)*used ≤ 2*(C₀+S)*S := mul_le_mul
-    (mul_le_mul_of_nonneg_left (add_le_add_left derivativeTotal C₀) (by norm_num)) derivativeTotal hused (by positivity)
+    (mul_le_mul_of_nonneg_left (add_le_add (le_refl C₀) derivativeTotal) (by norm_num)) derivativeTotal hused (by positivity)
   exact ⟨table, table.variation.trans (add_le_add cap (pow_le_pow_left₀ hused derivativeTotal 2)),
     fun N ↦ physicalMetricChange_telescope F x N, sum, components⟩
 
