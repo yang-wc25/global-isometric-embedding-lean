@@ -48,7 +48,8 @@ theorem incoming_rotation_smooth
   have nz (x : M) : (pSpeed x).val ≠ 0 :=
     ((materialPulseInterval k).1.trans_le (pSpeed x).property.1).ne'
   have scalar : ContMDiff IM IR ∞ (fun x : M => (pSpeed x).val⁻¹) :=
-    fun x => (contDiffAt_inv ℝ (nz x)).comp_contMDiffAt (norm x)
+    fun x => (contDiffAt_inv ℝ (nz x)).comp_contMDiffAt
+      (f := fun y : M => (pSpeed y).val) (x := x) (norm x)
   have us : ContMDiff IM IV ∞ unit := scalar.smul hk
   refine ⟨us,?_⟩
   intro x
@@ -59,7 +60,8 @@ theorem incoming_rotation_smooth
     simpa only [real_inner_smul_right,div_eq_inv_mul] using pos.ne'
   have smooth : ContDiffAt ℝ ∞ (fun t : V × V => PulseRotation.rotation t.1 t.2) z :=
     PulseRotation.rotation_contDiffAt contDiffAt_fst contDiffAt_snd nonzero
-  exact smooth.comp_contMDiffAt ((spare x).prodMk_space (us x))
+  exact smooth.comp_contMDiffAt
+    (f := fun y : M => (st.read cols.spare y, unit y)) (x := x) ((spare x).prodMk_space (us x))
 
 variable (r : Fin m → Scale) (slope : Fin m → ℝ) (up : ℝ)
 local notation "run" => realize (n := n) data cols F r slope rp up
