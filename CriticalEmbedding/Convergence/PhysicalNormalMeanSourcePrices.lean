@@ -12,6 +12,32 @@ open scoped ContDiff Topology BigOperators NNReal
 namespace CriticalEmbedding.Convergence
 open Endpoint Installation Correction.Phase1 Smoothing NewBatch09 Installation.NativeAccelerationJets CriticalEmbedding.Phase1
 
+/-- Choose the finite atlas from preferred charts and retain the points
+which index those charts, along with the partition and cutoff buffers. -/
+theorem Smoothing.exists_bufferedScalarAtlas_with_parents {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [ChartedSpace (E n) M] [CompactSpace M] [T2Space M]
+    [IsManifold 𝓘(ℝ,E n) ∞ M] :
+    ∃ (I : Finset M) (A : BufferedScalarAtlas I n M) (anchor : I → M),
+      ∀ i, A.chart i = chartAt (E n) (anchor i) := by
+  classical
+  let U (x : M) := (chartAt (E n) x).source
+  have cover : univ ⊆ ⋃ x, U x := fun x _ ↦ mem_iUnion.mpr ⟨x,mem_chart_source (E n) x⟩
+  obtain ⟨I,hI⟩ := isCompact_univ.elim_finite_subcover U (fun x ↦ (chartAt (E n) x).open_source) cover
+  let e (i : I) := chartAt (E n) i.val
+  have finiteCover : univ ⊆ ⋃ i : I, (e i).source := by
+    intro x hx
+    obtain ⟨i,hi⟩ := mem_iUnion.mp (hI hx)
+    obtain ⟨hi,hx'⟩ := mem_iUnion.mp hi
+    exact mem_iUnion.mpr ⟨⟨i,hi⟩,hx'⟩
+  obtain ⟨part,cutoff,radius,subordinate,positive,buffers⟩ :=
+    exists_finite_chart_buffers e (fun i ↦ (e i).source) (fun i ↦ (e i).open_source) finiteCover
+      (fun _ ↦ Subset.rfl)
+  let A : BufferedScalarAtlas I n M :=
+    ⟨e,fun i ↦ chart_mem_maximalAtlas (I := 𝓘(ℝ,E n)) i.val,part,subordinate,cutoff,
+      fun i ↦ (buffers i).1,fun i ↦ (buffers i).2.1,fun i ↦ (buffers i).2.2.1,
+      radius,positive,fun i ↦ (buffers i).2.2.2.2⟩
+  exact ⟨I,A,fun i ↦ i.val,fun _ ↦ rfl⟩
+
 variable {n k : ℕ} {M ι κ : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
   [T2Space M] [CompactSpace M] [Fintype ι] [DecidableEq ι]
 local notation "X" => E n
@@ -111,14 +137,16 @@ local notation "e" => L.chart i
 local notation "K" => physicalGridSourceBody L.atlas L.center L.scale o b i m
 local notation "Fc" => L.G ∘ (e.symm : X → M)
 
-/-- The actual physical row and strengthened frame determine the mean chart.
-The initial forcing is zero; the given material difference is inserted by
-the grid constructor below, on the same compact physical body. -/
-def physicalSourceRowNormalMeanChart (j : S ≃ₗ[ℝ] SymmetricSquare X)
+/-- Build the physical mean chart with the supplied stress metric field.
+The grid constructor inserts the material difference on its compact support. -/
+def physicalSourceRowNormalMeanChartWithMetric (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (Ω : Set X) (openDomain : IsOpen Ω) (inside : Ω ⊆ e.target) (buffered : K ⊆ Ω)
     (frame : X → E k →L[ℝ] Y) (strength : X → E k →L[ℝ] E k)
     {ell Δ cG G₀ R₀ R_B F₀ E₀ : ℝ} {N : ℕ}
-    (geom : PhysicalSourceRowGeometry j L.slope Fc frame strength Ω K ell Δ N cG G₀ R₀ R_B F₀ E₀) :
+    (geom : PhysicalSourceRowGeometry j L.slope Fc frame strength Ω K ell Δ N cG G₀ R₀ R_B F₀ E₀)
+    (H : X → S ≃L[ℝ] StrongDual ℝ S)
+    (smoothH : ContDiffOn ℝ ∞ (fun z ↦ (H z).toContinuousLinearMap) Ω)
+    (positiveH : ∀ z ∈ Ω, ∀ s : S, s ≠ 0 → 0 < H z s s) :
     NormalMeanChart S k L.G e L.slope where
   domain := Ω
   openDomain := openDomain
@@ -127,19 +155,67 @@ def physicalSourceRowNormalMeanChart (j : S ≃ₗ[ℝ] SymmetricSquare X)
   compact := (physicalGridSourceBody_spec L.atlas L.center L.scale o b i m L.smallScale).1
   buffered := buffered
   stress := j
-  metric := fun _ ↦ (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv
+  metric := H
   row := physicalMaterialShapeRow j L.slope Fc frame strength
   frame := fun z ↦ (frame z).comp (strength z)
   forcing := fun _ ↦ 0
-  metricSmooth := contDiffOn_const
+  metricSmooth := smoothH
   rowSmooth := geom.rowSmooth
   frameSmooth := geom.frameSmooth.clm_comp geom.strengthSmooth
   forcingSmooth := contDiffOn_const
-  positive := fun _ _ v hv ↦ real_inner_self_pos.mpr hv
+  positive := positiveH
   onto := geom.onto
   vanishes := fun _ _ _ ↦ rfl
   normal := geom.normal
   shape := geom.reading
+
+/-- The prescribed stress metric is read in the original chart before
+rescaling. The physical cell maps into that chart's original compact cutoff. -/
+def physicalSourceRowPrescribedMeanChart
+    (g : ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _))
+    (material : ι → S ≃ₗ[ℝ] SymmetricSquare X) (anchor : ι → M)
+    (parent : ∀ h, (L.atlas.chart h).source ⊆ (chartAt X (anchor h)).source)
+    (Ω : Set X) (openDomain : IsOpen Ω) (inside : Ω ⊆ e.target) (buffered : K ⊆ Ω)
+    (frame : X → E k →L[ℝ] Y) (strength : X → E k →L[ℝ] E k)
+    {ell Δ cG G₀ R₀ R_B F₀ E₀ : ℝ} {N : ℕ}
+    (geom : PhysicalSourceRowGeometry (material i) L.slope Fc frame strength
+      Ω K ell Δ N cG G₀ R₀ R_B F₀ E₀) :
+    let menu := BufferedScalarAtlas.prescribedStressMetricMenu L.atlas g material anchor parent
+    let affinePoint := fun y : X ↦ L.center i + (L.scale:ℝ) • y
+    {chart : NormalMeanChart S k L.G e L.slope //
+      chart.metric = (fun y ↦ menu.1.metric i (affinePoint y)) ∧
+      MapsTo affinePoint chart.domain (menu.1.domain i) ∧
+      MapsTo affinePoint chart.support (menu.1.samples i)} := by
+  intro menu affinePoint
+  have inDomain : MapsTo affinePoint Ω (menu.1.domain i) := by
+    rw [menu.2.1]
+    exact fun _ hy ↦ inside hy
+  have inSamples : MapsTo affinePoint K (menu.1.samples i) := by
+    rw [menu.2.2.1]
+    intro y hy
+    have seen := (physicalGridSourceBody_spec L.atlas L.center L.scale o b i m L.smallScale).2.1 hy
+    change y ∈ tsupport (nativeOuterCutoff (L.atlas.cutoff i) (L.center i) L.scale) at seen
+    rw [nativeOuterCutoff_tsupport] at seen
+    exact seen
+  let chosen := fun y : X ↦ menu.1.metric i (affinePoint y)
+  have smoothAffine : ContDiff ℝ ∞ affinePoint := contDiff_const.add (contDiff_const.smul contDiff_id)
+  have smoothH : ContDiffOn ℝ ∞ (fun y ↦ (chosen y).toContinuousLinearMap) Ω :=
+    (menu.1.smooth i).comp smoothAffine.contDiffOn inDomain
+  have positiveH (y : X) (hy : y ∈ Ω) (a : S) (ha : a ≠ 0) : 0 < chosen y a a :=
+    menu.1.positive i (affinePoint y) (inDomain hy) a ha
+  exact ⟨physicalSourceRowNormalMeanChartWithMetric L o b i m (material i) Ω openDomain inside
+    buffered frame strength geom chosen smoothH positiveH, rfl, inDomain, inSamples⟩
+
+/-- Use the constant Riesz metric for the physical mean chart. -/
+def physicalSourceRowNormalMeanChart (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (Ω : Set X) (openDomain : IsOpen Ω) (inside : Ω ⊆ e.target) (buffered : K ⊆ Ω)
+    (frame : X → E k →L[ℝ] Y) (strength : X → E k →L[ℝ] E k)
+    {ell Δ cG G₀ R₀ R_B F₀ E₀ : ℝ} {N : ℕ}
+    (geom : PhysicalSourceRowGeometry j L.slope Fc frame strength Ω K ell Δ N cG G₀ R₀ R_B F₀ E₀) :
+    NormalMeanChart S k L.G e L.slope :=
+  physicalSourceRowNormalMeanChartWithMetric L o b i m j Ω openDomain inside buffered frame strength geom
+    (fun _ ↦ (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv) contDiffOn_const
+    (fun _ _ s hs ↦ real_inner_self_pos.mpr hs)
 
 end SourceGeometry
 
@@ -1105,6 +1181,9 @@ end Consumer
 #print axioms SpatialNormalMeanSources.of_physicalGrid
 #print axioms materialGridMeanJets_of_physicalGrid_rowPart
 #print axioms exists_placed_physicalGrid_rowPart_meanJets
+#print axioms Smoothing.exists_bufferedScalarAtlas_with_parents
+#print axioms physicalSourceRowNormalMeanChartWithMetric
+#print axioms physicalSourceRowPrescribedMeanChart
 #print axioms physicalSourceRowNormalMeanChart
 #print axioms exists_placed_physicalSourceRow_meanJets
 #print axioms physicalGridNormalMean_rowPart_value
