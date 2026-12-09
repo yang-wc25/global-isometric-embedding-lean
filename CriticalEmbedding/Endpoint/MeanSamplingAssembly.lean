@@ -1085,6 +1085,47 @@ theorem registered_exact_moment_weights_with_jet_price
       (fun i x ↦ w x i) (fun i x hx ↦ (smooth i).contDiffAt (openG.mem_nhds (subset hx))) 0 J
     exact ⟨C, hC, fun i k hk x hx ↦ by simpa only [Nat.add_zero] using bound i k hk x hx⟩
 
+/-- A change of linear coordinates preserves each registered exponential weight.
+The inverse moment variable pulls back by the adjoint of the change of coordinates. -/
+theorem registered_exact_moment_weight_change_coordinates
+    {ι V W : Type*} [Fintype ι] [Nonempty ι]
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    (v : ι → V) (signed : ∀ u : V, u ≠ 0 → ∃ i, 0 < inner ℝ (v i) u)
+    (target : V) (L : V ≃L[ℝ] W) (i : ι) :
+    1 + Real.exp (inner ℝ (v i) (matrixExponentialMomentInverse v (target - ∑ j, v j))) =
+      1 + Real.exp (inner ℝ (L (v i)) (matrixExponentialMomentInverse (fun j ↦ L (v j))
+        (L target - ∑ j, L (v j)))) := by
+  classical
+  letI : CompleteSpace V := FiniteDimensional.complete ℝ V
+  letI : CompleteSpace W := FiniteDimensional.complete ℝ W
+  let A := L.toContinuousLinearMap
+  let moved := fun j ↦ L (v j)
+  let aim := target - ∑ j, v j
+  let z := matrixExponentialMomentInverse moved (L target - ∑ j, moved j)
+  have pair (x : V) (y : W) : inner ℝ x (A.adjoint y) = inner ℝ (L x) y :=
+    A.adjoint_inner_right _ _
+  have signedMoved (y : W) (hy : y ≠ 0) : ∃ j, 0 < inner ℝ (moved j) y := by
+    have nonzero : A.adjoint y ≠ 0 := by
+      intro h
+      have eq := pair (L.symm y) y
+      rw [h, inner_zero_right, L.apply_symm_apply] at eq
+      exact hy (inner_self_eq_zero.mp eq.symm)
+    obtain ⟨j, hj⟩ := signed (A.adjoint y) nonzero
+    exact ⟨j, hj.trans_eq (pair (v j) y)⟩
+  have pulled : matrixExponentialMoment v (A.adjoint z) = aim := by
+    apply L.injective
+    calc
+      L (matrixExponentialMoment v (A.adjoint z)) = matrixExponentialMoment moved z := by
+        simp only [matrixExponentialMoment, moved, map_sum, map_smul, pair]
+      _ = L target - ∑ j, moved j := matrixExponentialMomentInverse_moment moved signedMoved _
+      _ = L aim := by simp only [aim, moved, map_sub, map_sum]
+  have roots : matrixExponentialMomentInverse v aim = A.adjoint z :=
+    matrixExponentialMoment_injective v signed ((matrixExponentialMomentInverse_moment v signed aim).trans pulled.symm)
+  change 1 + Real.exp (inner ℝ (v i) (matrixExponentialMomentInverse v aim)) =
+    1 + Real.exp (inner ℝ (moved i) z)
+  rw [roots, pair]
+
 end CriticalEmbedding.Endpoint
 end
 
