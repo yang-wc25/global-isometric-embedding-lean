@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeCompactPulseRange
+import CriticalEmbedding.Coefficients.NativeElectedPulseMean
 
 /-! A common pre-pulse price for the four original harmonic acceleration
 vectors. The fields are evaluated in the elected normal spray at the
