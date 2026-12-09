@@ -622,6 +622,75 @@ abbrev terminalObservationData (base : SlowDebit.FourPartData Ord Res Ax Mode Si
 
 /-- The reader, residual and row margin are purchased before the slow fields or ratios.
 The window's total error also controls its amplitude by validity. -/
+theorem exists_four_part_terminal_row_floor_of_model_floor (J : ℕ) (T : TerminalFourierData Reg Res Mode X Fib)
+    (base : SlowDebit.FourPartData Ord Res Ax Mode Site X)
+    (initial : MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label base) (criticalDim n) → ℝ) (K Ω : Set X)
+    (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω)
+    (hφ : ∀ i, ContDiffOn ℝ ∞ (materialPhase T base i) Ω)
+    (hψ : ∀ e, ContDiffOn ℝ ∞ (materialEventPhase T base e) Ω) (hi : ∀ e, 0 ≤ initial e)
+    (α : ℝ) (ha : 0 < α) (admissible : Tensor → Prop)
+    (modelFloor : ∀ H, admissible H → ∀ v : E q, α*‖v‖ ≤ ‖normalHessianPair v H‖) :
+    ∃ K₀ : ℝ, 0 < K₀ ∧ ∃ Cmin : ℝ, 1 ≤ Cmin ∧
+      ∀ C ≥ Cmin, ∀ history : ShapePrices, ∃ K_C : ℝ, 0 < K_C ∧ ∃ δ : ℝ, 0 < δ ∧ ∃ readerPrice : ℝ, 0 < readerPrice ∧
+      ∀ (weight : Ord → X → ℝ) (pulseAmp pulseE : X → ℝ) (rOrd : Ord → ℝ) (rPulse rTerm : ℝ),
+      let data := terminalObservationData base weight pulseAmp pulseE rOrd rPulse rTerm
+      ∀ (w : Window Reg (Installation.TerminalMetricBudget.InstalledPacket.Label data) Donor Copy n (criticalDim n) (criticalDim n))
+      (f : OldFrame n (criticalDim n) q) (A : ℝ)
+      (a b : Res → (x : X) → Fin 2 → Fib x) (Q₁ : (x : X) → Fib x →ₗᵢ[ℝ] E (criticalDim n))
+      (axis : Ax → X → E (criticalDim n)) (ρ : Ax → X → ℝ) (phase : Ax → X → ℝ),
+      let Tact := {T with cosAccel := a,sinAccel := b}
+      T.PreservesEnergy a b → w.main = packet Tact data Q₁ axis → w.receiverSize = receivingScale data axis ρ →
+      w.receiverFirst = receivingFirst data (fun i ↦ fderiv ℝ (phase i)) → w.C = C →
+      w.μ = A*data.terminalRatio → (∀ y ∈ w.domain, ∀ i : ↥data.axes, ‖axis i (w.point y)‖ = 1) →
+      ShapeInputs J K Ω initial history w f → w.eOld+w.t+w.μ ≤ δ →
+      ((∀ y ∈ w.domain, packetAcceleration w.main w.center w.scale y =
+          terminalInstalledAcceleration Tact data Q₁ axis w.center w.scale y) →
+        ∀ y ∈ w.observations, admissible (f.model C w.point y+readTensor (f.reader C y)
+          (terminalInstalledAcceleration Tact data Q₁ axis w.center w.scale y))) →
+      JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w f) readerPrice ∧
+      JetBudget J nativeScale w.domain w.observations (shapeResidual w f) (K₀/C ^ 2+K_C*(w.eOld+w.t+w.μ)) ∧
+      (∀ y ∈ w.domain, (terminalCarrierReader w f y).comp
+        (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w f y) ∧
+      ∀ y ∈ w.observations, ∀ v : E q, (α/2)*‖v‖ ≤
+        ‖normalRowSynthesis w.μ (w.old+w.Z) (terminalCarrierColumn w f) y v‖ := by
+  obtain ⟨K₀,hK₀,buy⟩ := Installation.TerminalShapeBudget.InstalledPacket.exists_four_part_terminal_shape_budget_uniform_ratios_with_reader.{_,_,_,_,_,_,_,_,_,0}
+    (q := q) (κ := Donor) (G := Copy) J T base initial K Ω hK hΩ hKΩ hφ hψ hi
+  obtain ⟨Cmin,hmin,after⟩ := exists_terminal_shape_error_reserve hK₀ ha
+  refine ⟨K₀,hK₀,Cmin,hmin,?_⟩
+  intro C hC history
+  obtain ⟨η,hη,K_C,hKC,readerPrice,hreader,actual⟩ := buy C (hmin.trans hC) history
+  obtain ⟨δ,hδ,pay⟩ := after C hC K_C hKC
+  refine ⟨K_C,hKC,min η δ,lt_min hη hδ,readerPrice,hreader,?_⟩
+  intro weight pulseAmp pulseE rOrd rPulse rTerm data w f A a b Q₁ axis ρ phase Tact energy realized sizes first sameC amplitude unit inputs budget modeled
+  have small : w.μ ≤ η := by
+    have total := budget.trans (min_le_left η δ)
+    linarith only [total,inputs.valid.oldError_nonneg,inputs.valid.t_nonneg]
+  obtain ⟨reader,residual,accel,_,_,_⟩ := actual weight pulseAmp pulseE rOrd rPulse rTerm w f A a b Q₁ axis ρ phase energy realized sizes first sameC
+    amplitude small unit inputs
+  have resid : JetBudget J nativeScale w.domain w.observations (shapeResidual w f)
+      (K₀/w.C ^ 2+K_C*(w.eOld+w.t+w.μ)) := by rwa [sameC]
+  have realizedAcceleration (y : X) (hy : y ∈ w.domain) : packetAcceleration w.main w.center w.scale y =
+      terminalInstalledAcceleration Tact data Q₁ axis w.center w.scale y := by
+    apply ContinuousLinearMap.ext
+    intro v
+    apply ContinuousLinearMap.ext
+    intro z
+    exact (accel y hy v z).trans
+      (terminalInstalledAcceleration_apply Tact data Q₁ axis w.center w.scale y v z).symm
+  have contains (y : X) (hy : y ∈ w.observations) : admissible (terminalShapeModel w f y) := by
+    simpa only [terminalShapeModel,sameC,realizedAcceleration y (inputs.valid.observed hy)] using
+      modeled realizedAcceleration y hy
+  have floor := terminal_shape_floor_of_model w f J inputs.valid.μ_pos K₀ K_C α resid
+    (absorbs := fun y _ ↦ terminalCarrierReader_comp_normalProjection w f inputs.valid.μ_pos y)
+    (observed := inputs.valid.observed) (model := fun y hy ↦ modelFloor _ (contains y hy))
+  refine ⟨reader,residual,fun y _ ↦ terminalCarrierReader_comp_normalProjection w f inputs.valid.μ_pos y,?_⟩
+  intro y hy v
+  have paid := pay w.eOld w.t w.μ (budget.trans (min_le_right η δ))
+  rw [← sameC] at paid
+  exact (mul_le_mul_of_nonneg_right (by linarith only [paid] : α/2 ≤ α-(K₀/w.C ^ 2+K_C*(w.eOld+w.t+w.μ)))
+    (norm_nonneg _)).trans (floor y hy v)
+
+/-- Purchase the row estimate from a compact spanning family of terminal tensors. -/
 theorem exists_four_part_terminal_row_floor_uniform_ratios (J : ℕ) (T : TerminalFourierData Reg Res Mode X Fib)
     (base : SlowDebit.FourPartData Ord Res Ax Mode Site X)
     (initial : MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label base) (criticalDim n) → ℝ) (K Ω : Set X)
@@ -655,42 +724,8 @@ theorem exists_four_part_terminal_row_floor_uniform_ratios (J : ℕ) (T : Termin
       ∀ y ∈ w.observations, ∀ v : E q, (α/2)*‖v‖ ≤
         ‖normalRowSynthesis w.μ (w.old+w.Z) (terminalCarrierColumn w f) y v‖ := by
   obtain ⟨α,ha,modelFloor⟩ := exists_shape_model_family_floor models compact span
-  obtain ⟨K₀,hK₀,buy⟩ := Installation.TerminalShapeBudget.InstalledPacket.exists_four_part_terminal_shape_budget_uniform_ratios_with_reader.{_,_,_,_,_,_,_,_,_,0}
-    (q := q) (κ := Donor) (G := Copy) J T base initial K Ω hK hΩ hKΩ hφ hψ hi
-  obtain ⟨Cmin,hmin,after⟩ := exists_terminal_shape_error_reserve hK₀ ha
-  refine ⟨α,ha,modelFloor,K₀,hK₀,Cmin,hmin,?_⟩
-  intro C hC history
-  obtain ⟨η,hη,K_C,hKC,readerPrice,hreader,actual⟩ := buy C (hmin.trans hC) history
-  obtain ⟨δ,hδ,pay⟩ := after C hC K_C hKC
-  refine ⟨K_C,hKC,min η δ,lt_min hη hδ,readerPrice,hreader,?_⟩
-  intro weight pulseAmp pulseE rOrd rPulse rTerm data w f A a b Q₁ axis ρ phase Tact energy realized sizes first sameC amplitude unit inputs budget modeled
-  have small : w.μ ≤ η := by
-    have total := budget.trans (min_le_left η δ)
-    linarith only [total,inputs.valid.oldError_nonneg,inputs.valid.t_nonneg]
-  obtain ⟨reader,residual,accel,_,_,_⟩ := actual weight pulseAmp pulseE rOrd rPulse rTerm w f A a b Q₁ axis ρ phase energy realized sizes first sameC
-    amplitude small unit inputs
-  have resid : JetBudget J nativeScale w.domain w.observations (shapeResidual w f)
-      (K₀/w.C ^ 2+K_C*(w.eOld+w.t+w.μ)) := by rwa [sameC]
-  have realizedAcceleration (y : X) (hy : y ∈ w.domain) : packetAcceleration w.main w.center w.scale y =
-      terminalInstalledAcceleration Tact data Q₁ axis w.center w.scale y := by
-    apply ContinuousLinearMap.ext
-    intro v
-    apply ContinuousLinearMap.ext
-    intro z
-    exact (accel y hy v z).trans
-      (terminalInstalledAcceleration_apply Tact data Q₁ axis w.center w.scale y v z).symm
-  have contains (y : X) (hy : y ∈ w.observations) : terminalShapeModel w f y ∈ models := by
-    simpa only [terminalShapeModel,sameC,realizedAcceleration y (inputs.valid.observed hy)] using
-      modeled realizedAcceleration y hy
-  have floor := terminal_shape_floor_of_model w f J inputs.valid.μ_pos K₀ K_C α resid
-    (absorbs := fun y _ ↦ terminalCarrierReader_comp_normalProjection w f inputs.valid.μ_pos y)
-    (observed := inputs.valid.observed) (model := fun y hy ↦ modelFloor _ (contains y hy))
-  refine ⟨reader,residual,fun y _ ↦ terminalCarrierReader_comp_normalProjection w f inputs.valid.μ_pos y,?_⟩
-  intro y hy v
-  have paid := pay w.eOld w.t w.μ (budget.trans (min_le_right η δ))
-  rw [← sameC] at paid
-  exact (mul_le_mul_of_nonneg_right (by linarith only [paid] : α/2 ≤ α-(K₀/w.C ^ 2+K_C*(w.eOld+w.t+w.μ)))
-    (norm_nonneg _)).trans (floor y hy v)
+  exact ⟨α,ha,modelFloor,exists_four_part_terminal_row_floor_of_model_floor (q := q) (Donor := Donor) (Copy := Copy)
+    J T base initial K Ω hK hΩ hKΩ hφ hψ hi α ha (· ∈ models) modelFloor⟩
 
 /-- Apply the terminal budget to the very four-part installation. The
 algebraic test is on the held old model plus the installed four-slot
@@ -918,6 +953,69 @@ variable {Ord Res Ax Mode Site : Type*} [Fintype Reg]
 
 /-- The comparison radius, residual allowance and reader price precede the
 ordinary weights, pulse fields and three ratios of the installation. -/
+theorem exists_four_part_terminal_smoothed_shape_floor_of_model_floor
+    (atlas : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+    (J : ℕ) (hJ : 1 ≤ J) (T : TerminalFourierData Reg Res Mode X Fib)
+    (base : SlowDebit.FourPartData Ord Res Ax Mode Site X)
+    (initial : MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label base) (criticalDim n) → ℝ) (K Ω : Set X)
+    (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω)
+    (hφ : ∀ i, ContDiffOn ℝ ∞ (materialPhase T base i) Ω)
+    (hψ : ∀ e, ContDiffOn ℝ ∞ (materialEventPhase T base e) Ω) (hi : ∀ e, 0 ≤ initial e)
+    (α : ℝ) (ha : 0 < α) (admissible : Tensor → Prop)
+    (modelFloor : ∀ H, admissible H → ∀ v : E q, α*‖v‖ ≤ ‖normalHessianPair v H‖) :
+    ∃ K₀ : ℝ, 0 < K₀ ∧ ∃ Cmin : ℝ, 1 ≤ Cmin ∧
+      ∀ C ≥ Cmin, ∀ history : ShapePrices, ∃ K_C : ℝ, 0 < K_C ∧ ∃ δ : ℝ, 0 < δ ∧ ∃ readerPrice : ℝ, 0 < readerPrice ∧
+      ∃ radius : ℝ, 0 < radius ∧ radius ≤ 1 ∧
+      ∀ (weight : Ord → X → ℝ) (pulseAmp pulseE : X → ℝ) (rOrd : Ord → ℝ) (rPulse rTerm : ℝ),
+      let data := terminalObservationData base weight pulseAmp pulseE rOrd rPulse rTerm
+      ∀ (w : Window Reg (Installation.TerminalMetricBudget.InstalledPacket.Label data) Donor Copy n (criticalDim n) (criticalDim n))
+      (f : OldFrame n (criticalDim n) q) (A : ℝ)
+      (a b : Res → (x : X) → Fin 2 → Fib x) (Q₁ : (x : X) → Fib x →ₗᵢ[ℝ] E (criticalDim n))
+      (axis : Ax → X → E (criticalDim n)) (ρ : Ax → X → ℝ) (phase : Ax → X → ℝ),
+      let Tact := {T with cosAccel := a,sinAccel := b}
+      T.PreservesEnergy a b → w.main = packet Tact data Q₁ axis → w.receiverSize = receivingScale data axis ρ →
+      w.receiverFirst = receivingFirst data (fun i ↦ fderiv ℝ (phase i)) → w.C = C →
+      w.μ = A*data.terminalRatio → (∀ y ∈ w.domain, ∀ i : ↥data.axes, ‖axis i (w.point y)‖ = 1) →
+      ∀ inputs : ShapeInputs J K Ω initial history w f, w.eOld+w.t+w.μ ≤ δ →
+      ((∀ y ∈ w.domain, packetAcceleration w.main w.center w.scale y =
+          terminalInstalledAcceleration Tact data Q₁ axis w.center w.scale y) →
+        ∀ y ∈ w.observations, admissible (f.model C w.point y+readTensor (f.reader C y)
+          (terminalInstalledAcceleration Tact data Q₁ axis w.center w.scale y))) →
+      JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w f) readerPrice ∧
+      JetBudget J nativeScale w.domain w.observations (shapeResidual w f) (K₀/C ^ 2+K_C*(w.eOld+w.t+w.μ)) ∧
+      ∀ (i : ι) (c : ι → X), c i = w.center → ∀ O : Set X, IsOpen O →
+        O ⊆ w.observations → O ⊆ atlas.observationSet c w.scale i →
+        TerminalHistorySmoothedRowObservation atlas g w f α radius i c O inputs.physicalOld := by
+  obtain ⟨K₀,hK₀,Cmin,hmin,purchase⟩ :=
+    exists_four_part_terminal_row_floor_of_model_floor (q := q) (Donor := Donor) (Copy := Copy)
+      J T base initial K Ω hK hΩ hKΩ hφ hψ hi α ha admissible modelFloor
+  refine ⟨K₀,hK₀,Cmin,hmin,?_⟩
+  intro C hC history
+  obtain ⟨K_C,hKC,δ,hδ,readerPrice,hreader,actual⟩ := purchase C hC history
+  obtain ⟨radius,hr,hr1,guard⟩ := exists_terminal_smoothed_shape_floor_of_rows
+    (Reg := Reg) (Label := Installation.TerminalMetricBudget.InstalledPacket.Label base)
+    (Donor := Donor) (Copy := Copy) (q := q) (d := criticalDim n) atlas g (max (2*(history.firsts : ℝ)) readerPrice) α ha
+  refine ⟨K_C,hKC,δ,hδ,readerPrice,hreader,radius,hr,hr1,?_⟩
+  intro weight pulseAmp pulseE rOrd rPulse rTerm data w f A a b Q₁ axis ratio phase Tact energy realized sizes first sameC amplitude unit inputs budget modeled
+  obtain ⟨reader,residual,_,lower⟩ := actual weight pulseAmp pulseE rOrd rPulse rTerm w f A a b Q₁ axis ratio phase
+    energy realized sizes first sameC amplitude unit inputs budget modeled
+  refine ⟨reader,residual,?_⟩
+  intro i c center O hopen inside buffered
+  have compared := guard w f J hJ inputs.valid.openDomain inputs.valid.observed inputs.valid.scale_le
+    inputs.valid.μ_pos inputs.valid.μ_le (reader.le (le_max_right ..)) lower
+    i c center O hopen inside buffered inputs.physicalOld (inputs.oldNative.mono (inside.trans inputs.valid.observed))
+  intro Fstar W hF hW installed half low
+  have table := terminal_installed_first_jets_of_history inputs hopen (inside.trans inputs.valid.observed)
+    (Fstar ∘ ((atlas.chart i).symm : X → M)) installed
+  refine compared Fstar W hF hW installed half low ?_
+  intro y hy
+  have d2 := table.2.2 1 (by omega) y hy
+  have d3 := table.2.2 2 (by omega) y hy
+  simp only [nativeScale,one_pow,one_mul,norm_iteratedFDeriv_fderiv] at d2 d3
+  simpa only [center] using And.intro (d2.trans (le_max_left (2*(history.firsts : ℝ)) readerPrice))
+    (d3.trans (le_max_left (2*(history.firsts : ℝ)) readerPrice))
+
+/-- Purchase the comparison radius from a compact spanning family of terminal tensors. -/
 theorem exists_four_part_terminal_smoothed_shape_floor_uniform_ratios
     (atlas : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
     (J : ℕ) (hJ : 1 ≤ J) (T : TerminalFourierData Reg Res Mode X Fib)
@@ -952,34 +1050,9 @@ theorem exists_four_part_terminal_smoothed_shape_floor_uniform_ratios
       ∀ (i : ι) (c : ι → X), c i = w.center → ∀ O : Set X, IsOpen O →
         O ⊆ w.observations → O ⊆ atlas.observationSet c w.scale i →
         TerminalHistorySmoothedRowObservation atlas g w f α radius i c O inputs.physicalOld := by
-  obtain ⟨α,ha,modelFloor,K₀,hK₀,Cmin,hmin,purchase⟩ :=
-    exists_four_part_terminal_row_floor_uniform_ratios (q := q) (Donor := Donor) (Copy := Copy)
-      J T base initial K Ω hK hΩ hKΩ hφ hψ hi models compact span
-  refine ⟨α,ha,modelFloor,K₀,hK₀,Cmin,hmin,?_⟩
-  intro C hC history
-  obtain ⟨K_C,hKC,δ,hδ,readerPrice,hreader,actual⟩ := purchase C hC history
-  obtain ⟨radius,hr,hr1,guard⟩ := exists_terminal_smoothed_shape_floor_of_rows
-    (Reg := Reg) (Label := Installation.TerminalMetricBudget.InstalledPacket.Label base)
-    (Donor := Donor) (Copy := Copy) (q := q) (d := criticalDim n) atlas g (max (2*(history.firsts : ℝ)) readerPrice) α ha
-  refine ⟨K_C,hKC,δ,hδ,readerPrice,hreader,radius,hr,hr1,?_⟩
-  intro weight pulseAmp pulseE rOrd rPulse rTerm data w f A a b Q₁ axis ratio phase Tact energy realized sizes first sameC amplitude unit inputs budget modeled
-  obtain ⟨reader,residual,_,lower⟩ := actual weight pulseAmp pulseE rOrd rPulse rTerm w f A a b Q₁ axis ratio phase
-    energy realized sizes first sameC amplitude unit inputs budget modeled
-  refine ⟨reader,residual,?_⟩
-  intro i c center O hopen inside buffered
-  have compared := guard w f J hJ inputs.valid.openDomain inputs.valid.observed inputs.valid.scale_le
-    inputs.valid.μ_pos inputs.valid.μ_le (reader.le (le_max_right ..)) lower
-    i c center O hopen inside buffered inputs.physicalOld (inputs.oldNative.mono (inside.trans inputs.valid.observed))
-  intro Fstar W hF hW installed half low
-  have table := terminal_installed_first_jets_of_history inputs hopen (inside.trans inputs.valid.observed)
-    (Fstar ∘ ((atlas.chart i).symm : X → M)) installed
-  refine compared Fstar W hF hW installed half low ?_
-  intro y hy
-  have d2 := table.2.2 1 (by omega) y hy
-  have d3 := table.2.2 2 (by omega) y hy
-  simp only [nativeScale,one_pow,one_mul,norm_iteratedFDeriv_fderiv] at d2 d3
-  simpa only [center] using And.intro (d2.trans (le_max_left (2*(history.firsts : ℝ)) readerPrice))
-    (d3.trans (le_max_left (2*(history.firsts : ℝ)) readerPrice))
+  obtain ⟨α,ha,modelFloor⟩ := exists_shape_model_family_floor models compact span
+  exact ⟨α,ha,modelFloor,exists_four_part_terminal_smoothed_shape_floor_of_model_floor (q := q) (Donor := Donor) (Copy := Copy)
+    atlas g J hJ T base initial K Ω hK hΩ hKΩ hφ hψ hi α ha (· ∈ models) modelFloor⟩
 
 /-- The same four-part installation pays its reader and supplies the normal-row margin
 for the chosen physical smoothing. The comparison radius precedes the window. -/
@@ -1082,6 +1155,8 @@ end Smoothing
 #print axioms exists_four_part_terminal_smoothed_shape_floor_of_history
 #print axioms exists_four_part_terminal_row_floor_uniform_ratios
 #print axioms exists_four_part_terminal_smoothed_shape_floor_uniform_ratios
+#print axioms exists_four_part_terminal_smoothed_shape_floor_of_model_floor
+#print axioms exists_four_part_terminal_row_floor_of_model_floor
 #print axioms exists_terminal_packet_model_jet_price
 
 end CriticalEmbedding.Convergence
