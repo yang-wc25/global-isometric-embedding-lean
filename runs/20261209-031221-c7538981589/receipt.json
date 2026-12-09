@@ -1,0 +1,69 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-1796785947313",
+  "timestamp_utc": "2026-12-09T03:13:20Z",
+  "commit_sha": "89c889d80ad283199083ad8c38b8a82aa4c87e4b",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 12,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.InstalledMixedAngularRank"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.mixedOnFrame_of_span",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeExactHeldWindow.mixed_angular_frame",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeBasicRankWindow.mixed_angular_kernel_frame",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeMainlineWindow.choose_mixed_kernel",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeMainlineWindow.choose_mixed_kernel_complex",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeMainlineWindow.choose_reference_mixed_kernel",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeInventory.elect_mixed_angular",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeMainlineMixedFiber.mainline",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeMainlineFiber.mixed_kernel",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeInventory.elect_mainline_mixed_kernel",
+    "CriticalEmbedding.Coefficients.FlagStarRows.exists_native_mainline_mixed_kernel",
+    "CriticalEmbedding.Coefficients.FlagStarRows.exists_native_complex_directions"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/InstalledMixedAngularRank.lean": {
+      "bytes": 32809,
+      "git_blob_sha": "52e905b62ed65708a369931eb8fdbc477aac8ba5"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.InstalledMixedAngularRank",
+      "exit_code": 1,
+      "duration_sec": 32.54,
+      "output_bytes": 904941
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 5729,
+      "git_blob_sha": "8a5b03a1d731f7b203afff8e7996ad4faa477691"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 95.71
+}
