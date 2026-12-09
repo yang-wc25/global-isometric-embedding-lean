@@ -133,8 +133,8 @@ def NativeTerminalFiber (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n
           NativeMainlineWindow D raw z m ρ sf θ d ds b g lo hi δ C code ∧
           TerminalMixedWindow D raw z m ρ sf θ d ds b g lo hi δ C code seed r ∧
           let held := restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw
-          plateauInitialBound pos D.name D.reserve D.atlas b held ∧
-          RestoredPrefixPass 35 pos D.name D.reserve D.atlas b held
+          RewrittenPrefix.plateauInitialBound pos D.name D.reserve D.atlas b held ∧
+          RewrittenPrefix.RestoredPrefixPass 35 pos D.name D.reserve D.atlas b held
 
 include g in
 theorem NativeMainlineFiber.terminal (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (r : ℝ)
