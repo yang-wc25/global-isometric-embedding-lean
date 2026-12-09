@@ -28,38 +28,38 @@ local notation "FrameCoord" => (Fin (2*n-1) → ℝ)
 
 def MixedOnFrame (seed : UnitReferenceSeed (E := E) f) (A : Matrix (OldLine n) (Fin (n/20)) ℤ)
     (x : M) (y : X) (R : OldLine n → X → FrameCoord →L[ℝ] ℝ) : Prop :=
-  ∀ (ω : Fin (n/20) → ℝ), ω≠0 →
+  ∀ («ω» : Fin (n/20) → ℝ), «ω»≠0 →
     let θ := fun j => (y.2.1 j : Real.Angle)
     let r := fun j => (R j y).toLinearMap
-    let rd := fun j => (fderiv ℝ (R j) y (0,ω,0)).toLinearMap
+    let rd := fun j => (fderiv ℝ (R j) y (0,«ω»,0)).toLinearMap
     ∀ (l leftDot : normalSpace (I := 𝓘(ℝ,E)) f x), l≠0 →
       let J₀ := seed.scalarParameterVariation x r l (integerEnergyValue A θ)
-      let J₁ := seed.mixedParameterVariation x r rd l leftDot A θ ω
+      let J₁ := seed.mixedParameterVariation x r rd l leftDot A θ «ω»
       Surjective (J₀.prod J₁) ∧ Module.finrank ℝ (J₀.prod J₁).range = 2*(2*n-1) ∧
       ∀ (leftPath : ℝ → normalSpace (I := 𝓘(ℝ,E)) f x), leftPath 0 = l → HasDerivAt leftPath leftDot 0 →
       ∀ (a : NormalCoefficientParameters n) (w : FrameCoord),
         HasDerivAt (fun t => seed.scalarParameterVariation x
-          (fun j => (R j (kernelFrameAngleLine y ω t)).toLinearMap) (leftPath t)
-          (integerEnergyValue A (fun j => ((kernelFrameAngleLine y ω t).2.1 j : Real.Angle))) a w) (J₁ a w) 0
+          (fun j => (R j (kernelFrameAngleLine y «ω» t)).toLinearMap) (leftPath t)
+          (integerEnergyValue A (fun j => ((kernelFrameAngleLine y «ω» t).2.1 j : Real.Angle))) a w) (J₁ a w) 0
 
 theorem mixedOnFrame_of_span (seed : UnitReferenceSeed (E := E) f)
     (A : Matrix (OldLine n) (Fin (n/20)) ℤ) (x : M) (y : X)
     (U : Set X) (hU : IsOpen U) (hy : y∈U) (R : OldLine n → X → FrameCoord →L[ℝ] ℝ)
     (hs : ∀ j, ContDiffOn ℝ ∞ (R j) U)
-    (span : ∀ ω : Fin (n/20) → ℝ, ω≠0 →
-      Submodule.span ℝ (range fun i : varyingTorusRows A ω => (R i.val y).toLinearMap)=⊤) :
+    (span : ∀ «ω» : Fin (n/20) → ℝ, «ω»≠0 →
+      Submodule.span ℝ (range fun i : varyingTorusRows A «ω» => (R i.val y).toLinearMap)=⊤) :
     MixedOnFrame seed A x y R := by
-  intro ω hn θ r rd l dl hl J₀ J₁
-  have hr := seed.mixed_rank x r rd l dl hl A θ ω (span ω hn)
-  refine ⟨seed.full_mixed_parameter_surjective x r rd l dl hl A θ ω (span ω hn),
+  intro «ω» hn θ r rd l dl hl J₀ J₁
+  have hr := seed.mixed_rank x r rd l dl hl A θ «ω» (span «ω» hn)
+  refine ⟨seed.full_mixed_parameter_surjective x r rd l dl hl A θ «ω» (span «ω» hn),
     by simpa only [Module.finrank_fin_fun] using hr,?_⟩
   intro line hline hder a w
-  let rt (t : ℝ) (j : OldLine n) := (R j (kernelFrameAngleLine y ω t)).toLinearMap
+  let rt (t : ℝ) (j : OldLine n) := (R j (kernelFrameAngleLine y «ω» t)).toLinearMap
   have hd (j : OldLine n) (u : FrameCoord) : HasDerivAt (fun t => rt t j u) (rd j u) 0 :=
-    kernelFrameAngleLine_optional_derivative hU y hy ω R hs j u
-  have h := seed.mixedParameterVariation_hasDerivAt x rt rd line dl hd hder A θ ω a w
-  have angle (t : ℝ) : (fun j => ((kernelFrameAngleLine y ω t).2.1 j : Real.Angle)) = torusLine θ ω t :=
-    funext (kernelFrameAngleLine_coe y ω t)
+    kernelFrameAngleLine_optional_derivative hU y hy «ω» R hs j u
+  have h := seed.mixedParameterVariation_hasDerivAt x rt rd line dl hd hder A θ «ω» a w
+  have angle (t : ℝ) : (fun j => ((kernelFrameAngleLine y «ω» t).2.1 j : Real.Angle)) = torusLine θ «ω» t :=
+    funext (kernelFrameAngleLine_coe y «ω» t)
   simpa only [J₁,r,rt,kernelFrameAngleLine_zero,hline,angle] using h
 
 private local instance installedMixedAngularRankCompactAngle : CompactSpace Real.Angle := by
