@@ -113,9 +113,9 @@ local notation "cDim" => (n+1-n/20)
 local notation "mDim" => (n/20+(n-1-1))
 local notation "Orientation" => markOrientation z.oldRows K (Fin mDim) (Fin cDim)
 local notation "Tangent" a => (EnergyTangentProduct (Subtype.val (a : Sphere)) × Pol)
-local notation "Patch" a u => EnergyOrientationPatch (f := f) (lo := lo) (hi := hi) (code := code)
+local notation "Patch" a:max u:max => EnergyOrientationPatch (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c b R a u
-local notation "normalChart" a u H => EnergyOrientationPatch.normChart (f := f) (lo := lo) (hi := hi) (code := code)
+local notation "normalChart" a:max u:max H:max => EnergyOrientationPatch.normChart (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c b R a u H
 
 variable (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
@@ -129,8 +129,8 @@ variable (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
 local notation "full" => NativeOptionalFramesOn.mark_orientation_atlas (M := M) (n := n) (pos := pos)
   (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) (code := code)
   x D raw z m ρ sf θ d ds b metric ε δ C s hn inj η frames hf hs
-local notation "coordinate" a u H => EnergyOrientationPatch.coefficient (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R a u hf hs H
-local notation "ambient" a p q eq op => retainedChart (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R hR a p q eq op cDim
+local notation "coordinate" a:max u:max H:max => EnergyOrientationPatch.coefficient (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R a u hf hs H
+local notation "ambient" a:max p:max q:max eq:max op:max => retainedChart (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R hR a p q eq op cDim
 local notation "qAt" => (fun t : Disc => Subtype.val (Subtype.val t))
 local notation "centerAt" => (fun t : Disc => Prod.fst (Subtype.val (Subtype.val t)))
 local notation "polAt" => (fun t : Disc => Prod.snd (Subtype.val (Subtype.val t)))
