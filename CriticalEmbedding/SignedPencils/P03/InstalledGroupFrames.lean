@@ -66,7 +66,7 @@ theorem installed_full_tensor_reading
   let Z : S →L[ℝ] F := 0
   let a₀ : InstalledPencilRows j Z b (0 : PencilStressCoordinates n →ₗ[ℝ]
       (Fin (verticalSlotCount n) → ℝ)) (0 : PencilStressCoordinates n →ₗ[ℝ] Y) :=
-    InstalledPencilRows.ofTensorBasis a.source a.target (by intro h; simp [Z]) hreading
+    InstalledPencilRows.ofTensorBasis a.source a.target (fun _ => a.target.toLinearMap.map_zero) hreading
   exact a₀.read (⟨t,by simp [Z]⟩ : Z.ker) u v
 
 /-- The unique full physical normal readout is linear in the actual right
@@ -210,7 +210,8 @@ theorem installedPatch_normalized_group_frames [Countable ι] [Fintype I]
   have hK (z : (C₀).ker) (hz : z ≠ 0) : k ≤ finrank ℝ (kernelForm W₀ C₀ z).range := by
     obtain ⟨t,rfl⟩ := (installedGroupKernelEquiv a).surjective z
     rw [installedGroupForm]
-    exact hrank t (fun ht => hz (by rw [ht,map_zero]))
+    exact hrank t (fun ht => hz ((congrArg (fun v : C.ker => installedGroupKernelEquiv a v) ht).trans
+      (installedGroupKernelEquiv a).toLinearMap.map_zero))
   let step := signedGroupStep_outside_cubic_bad_charts W₀ C₀ hC₀ q s sheet β mask
     r k G J T' badCharts hW hsq installedHeld_symm hr hK hdouble
     (by change r*G + finrank ℝ (StrongDual ℝ X) < T.d+k; omega)
@@ -224,7 +225,7 @@ theorem installedPatch_normalized_group_frames [Countable ι] [Fintype I]
           (reframe (v i.1).rightPair (A i.1) i.2)) ∧
         ∀ g, span ℝ (range (fun i => mask i • markedCubicColumn
           (fun k => physicalStressBilinear j C (a.groupKernel.symm ((v g).leftVector k)))
-          (fun ν => (reframe (v g).rightPair (A g) ν : StrongDual ℝ X)) (β i))) = ⊤ := by
+          (fun ν => (reframe (v g).rightPair (A g) ν).val) (β i))) = ⊤ := by
     by_cases fixed : r = 96 ∧ G = installedGroupCount n
     · obtain ⟨rfl,rfl⟩ := fixed
       obtain ⟨f⟩ := a.frames_of_steps hC (a.heldTensorEntries_of_basis hreading) τ s good β mask step
@@ -267,6 +268,31 @@ material point or nominated stress. -/
 def installedGroupDimensionThreshold (c : ℝ) (hc : 0 ≤ c) : ℕ :=
   max fixedDimensionThreshold (absoluteSignedGroupDimension_affine c hc).choose
 
+private theorem installedGroup96_budgets (c : ℝ) (hc : 0 ≤ c)
+    (hn : installedGroupDimensionThreshold c hc ≤ n) (J : ℕ)
+    (hJ : (J : ℝ) ≤ c * Real.sqrt (n : ℝ)) :
+    fixedDimensionThreshold ≤ n ∧
+      96*(n/(17*96)) + n + 96*96 + 1 < n/9 + (97*n)/100 ∧
+      2*(n/(17*96)) + J + 96*96 + 1 < n/9 := by
+  change max fixedDimensionThreshold (absoluteSignedGroupDimension_affine c hc).choose ≤ n at hn
+  obtain ⟨_,_,hleft,hbudget⟩ :=
+    (absoluteSignedGroupDimension_affine c hc).choose_spec n ((le_max_right _ _).trans hn)
+  have hl := (hleft (96*(n/(17*96))) le_rfl).2
+  obtain ⟨_,_,hsize,_,hw,_⟩ := hbudget J hJ
+  refine ⟨(le_max_left _ _).trans hn,?_,?_⟩
+  · norm_num1 at hl hsize ⊢
+    omega
+  · norm_num1 at hw hsize ⊢
+    omega
+
+private theorem installedGroup96_patch_of_arc (τ : C.ker) (s : ℝ)
+    (D T : Submodule ℝ (StrongDual ℝ X)) (arc : InstalledSheetArc a τ s 96 D T) :
+    ∃ (l : StrongDual ℝ (StrongDual ℝ X)) (ξ : StrongDual ℝ X),
+      InstalledSheetPatch a τ s 96 D l ξ := by
+  obtain ⟨u,l,_,_,_,_,_,_,γ,_,_,hnear⟩ := arc
+  obtain ⟨t,ht⟩ := hnear.exists
+  exact ⟨l,(u : StrongDual ℝ X) + (γ t : StrongDual ℝ X),ht⟩
+
 /-- On the absolute tail a tested definite material plane produces its
 actual installed patch. A cubic failure cover on that plane then yields
 all the normalized physical groups on a single chart of that patch. -/
@@ -294,25 +320,16 @@ theorem installed_testPlane_normalized_groups96 [Countable ι] [Fintype I]
           T₀.d + 96*96 + 1 = finrank ℝ D ∧ T₀.φ 0 = ξ ∧ T₀.ell = l.toLinearMap ∧
           InstalledSignedCubicGroupFrames a hC τ s 96 (n/(17*96)) D l β mask
             (T₀.φ '' T₀.U) (⋃ i, bad i '' Z i) := by
-  have hn₀ : fixedDimensionThreshold ≤ n := (le_max_left _ _).trans hn
-  have hN := (absoluteSignedGroupDimension_affine c hc).choose_spec n ((le_max_right _ _).trans hn)
-  obtain ⟨_,_,hleft,hbudget⟩ := hN
-  have hl := (hleft (96*(n/(17*96))) le_rfl).2
-  obtain ⟨_,_,hsize,_,hw,_⟩ := hbudget J hJ
+  obtain ⟨hn₀,hl,hw⟩ := installedGroup96_budgets c hc hn J hJ
   obtain ⟨hB,hR⟩ := a.surjective_iff.mp hC
-  obtain ⟨u,l,_,_,_,_,_,_,γ,_,_,hnear⟩ :=
-    a.signedSheetOnTest hn₀ hY hB hR τ s (by decide : 1 ≤ 96) le_rfl D T hTD hdef hT htrans
-  obtain ⟨t,ht⟩ := hnear.exists
-  refine ⟨l,(u : StrongDual ℝ X) + (γ t : StrongDual ℝ X),ht,?_⟩
+  obtain ⟨l,ξ,patch⟩ := installedGroup96_patch_of_arc a τ s D T
+    (a.signedSheetOnTest hn₀ hY hB hR τ s (r := 96) (by decide) le_rfl D T hTD hdef hT htrans)
+  refine ⟨l,ξ,patch,?_⟩
   intro m Z bad hd hsmall hcover
-  apply installedPatch_normalized_group_frames a hn₀ hY hC ht (by decide : 3 ≤ 96)
-    β mask hreading hrank hdouble _ _ m Z bad hd _ hcover
-  · rw [hD]
-    norm_num1 at hl hsize ⊢
-    omega
-  · rw [hD]
-    norm_num1 at hw hsize ⊢
-    omega
-  · simpa only [hD] using hsmall
+  exact installedPatch_normalized_group_frames a hn₀ hY hC
+    (τ := τ) (s := s) (r := 96) (G := n/(17*96)) (k := (97*n)/100) (J := J)
+    (D := D) (l := l) (ξ := ξ) patch (by decide) β mask hreading hrank hdouble
+    (by simpa only [hD] using hl) (by simpa only [hD] using hw)
+    m Z bad hd (by simpa only [hD] using hsmall) hcover
 
 end CriticalEmbedding.SignedPencils.P03
