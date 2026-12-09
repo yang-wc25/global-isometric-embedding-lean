@@ -143,6 +143,44 @@ theorem eventuallyWithin_kernel_codRestrict_bijective {T : Type*} [TopologicalSp
 
 end MovingKernel
 
+/-- For a fixed positive metric the weighted projection depends only on
+the kernel of a surjective row, even when the row targets differ. -/
+theorem metricKernelProjection_eq_of_ker_eq
+    {V W W' : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
+    [NormedAddCommGroup W'] [NormedSpace ℝ W'] [FiniteDimensional ℝ W']
+    (A : V ≃L[ℝ] StrongDual ℝ V) (hp : ∀ v : V, v ≠ 0 → 0 < A v v)
+    (B : V →L[ℝ] W) (B' : V →L[ℝ] W') (hs : Function.Surjective B)
+    (hs' : Function.Surjective B') (hker : B.ker = B'.ker) :
+    Phase1.metricKernelProjection A B = Phase1.metricKernelProjection A B' := by
+  apply ContinuousLinearMap.ext
+  intro v
+  apply Phase1.metricKernelProjection_unique A hp B' hs'
+  · rw [← hker]
+    exact Phase1.metricKernelProjection_mem A hp B hs v
+  · intro q hq
+    rw [← hker] at hq
+    exact Phase1.metricKernelProjection_orthogonal A B v q hq
+
+/-- Rescaling a surjective row by a nonzero scalar leaves its weighted
+kernel projection unchanged for the same metric on the stress space. -/
+theorem metricKernelProjection_smul_row
+    {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
+    (A : V ≃L[ℝ] StrongDual ℝ V) (hp : ∀ v : V, v ≠ 0 → 0 < A v v)
+    (B : V →L[ℝ] W) (hs : Function.Surjective B) (μ : ℝ) (hμ : μ ≠ 0) :
+    Phase1.metricKernelProjection A (μ • B) = Phase1.metricKernelProjection A B := by
+  have hsμ : Function.Surjective (μ • B) := by
+    intro w
+    obtain ⟨v, hv⟩ := hs (μ⁻¹ • w)
+    refine ⟨v, ?_⟩
+    change μ • B v = w
+    rw [hv, smul_smul, mul_inv_cancel₀ hμ, one_smul]
+  apply metricKernelProjection_eq_of_ker_eq A hp (μ • B) B hsμ hs
+  ext v
+  change μ • B v = 0 ↔ B v = 0
+  simp [hμ]
+
 /-- On one neighborhood within the parameter domain, the weighted kernel projection
 and its inverse on the moving kernel have operator norm at most two. -/
 theorem eventuallyWithin_metricKernelProjection_equiv_norm_le_two

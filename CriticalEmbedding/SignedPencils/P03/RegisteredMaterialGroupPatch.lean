@@ -231,7 +231,9 @@ theorem ae_registered_material_group_patches {raw J b e l : ℕ}
   have hall := ae_original_measured_signed_group_patches (b := b) (e := e) c hc hn hJ anchor
     hanchor frame read β mask hX hZ hY hmarks O hO hf hr hβ hmask Ω hΩ C second hpivot hΨ hraw hl
   filter_upwards [hall] with q₀ hq
-  intro m₀ hm hs hread hframe hinj
+  intro m₀ hm
+  dsimp only
+  intro hs hread hframe hinj
   let z := (q₀,m₀)
   let s₀ := (m₀,second z)
   let row := A z
