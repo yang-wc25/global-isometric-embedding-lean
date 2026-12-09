@@ -4,6 +4,7 @@ import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.LocallyConvex.SeparatingDual
+import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
 import Mathlib.Geometry.Manifold.Diffeomorph
@@ -181,7 +182,7 @@ private theorem punctured_chart_neighborhood (hn : 2 ≤ n)
   have hT : T.Finite := hS.preimage hci.injOn
   have hdim : 1 < Module.rank ℝ (E n) := by
     rw [← Module.finrank_eq_rank]
-    exact_mod_cast (show 1 < Module.finrank ℝ (E n) by simpa using hn)
+    exact_mod_cast (show 1 < Module.finrank ℝ (E n) by rw [finrank_euclideanSpace_fin]; omega)
   letI : Nontrivial (E n) := (rank_pos_iff_nontrivial (R := ℝ)).mp (zero_lt_one.trans hdim)
   have him : c '' Tᶜ = c.target \ S := by
     ext x
@@ -216,7 +217,7 @@ theorem joinedIn_compl_finite_of_mem_connectedComponent (hn : 2 ≤ n)
     have ha' : JoinedIn Sᶜ x a := ha
     have hu : U \ S ⊆ A := by
       intro w hw
-      exact ha'.trans ((hp.joinedIn ⟨haU,ha'.target_mem⟩ hw).mono fun _ h ↦ h.2)
+      exact ha'.trans ((hp.joinedIn a ⟨haU,ha'.target_mem⟩ w hw).mono fun _ h ↦ h.2)
     exact ⟨U,hU,hzU,hd.trans (closure_mono hu),hu⟩
   have hcl : IsClopen (closure A) := by
     refine ⟨isClosed_closure,isOpen_iff_mem_nhds.mpr ?_⟩
@@ -261,7 +262,7 @@ private theorem eventually_commonAvoidingChart [IsManifold 𝓘(ℝ, E n) ∞ M]
     rwa [c.right_inv hw] at h
   have hsm : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E n) ∞ c := by
     intro v
-    have hbsm : ContDiff ℝ ∞ b := OpenPartialHomeomorph.contDiff_univBall _ _
+    have hbsm : ContDiff ℝ ∞ b := OpenPartialHomeomorph.contDiff_univBall
     exact ((contMDiffOn_chart_symm (I := 𝓘(ℝ, E n)) (x := z)).contMDiffAt
       (e.open_target.mem_nhds (hball (hb v)).1)).comp v (hbsm.contMDiff v)
   have hinv : ContMDiffOn 𝓘(ℝ, E n) 𝓘(ℝ, E n) ∞ c.symm c.target := by
@@ -271,7 +272,7 @@ private theorem eventually_commonAvoidingChart [IsManifold 𝓘(ℝ, E n) ∞ M]
       rw [← OpenPartialHomeomorph.univBall_target (e z) hr]
       exact hw.2
     have hbs : ContDiffOn ℝ ∞ b.symm (ball (e z) r) :=
-      OpenPartialHomeomorph.contDiffOn_univBall_symm _ _
+      OpenPartialHomeomorph.contDiffOn_univBall_symm
     exact (((hbs.contDiffAt (isOpen_ball.mem_nhds h2)).contMDiffAt).comp w
       ((contMDiffOn_chart (I := 𝓘(ℝ, E n)) (x := z)).contMDiffAt
         (e.open_source.mem_nhds h1))).contMDiffWithinAt
@@ -293,7 +294,7 @@ theorem finite_avoiding_chart_chain_of_mem_connectedComponent
     exact ⟨c,hf,hc,hb,ha,hs,hi⟩
   have hloc (w : ↥(Sᶜ)) : ∀ᶠ v : ↥(Sᶜ) in 𝓝 w, edge w.val v.val :=
     continuous_subtype_val.continuousAt.preimage_mem_nhds
-      (eventually_commonAvoidingChart S hS.isClosed.isOpen_compl w.val w.property)
+      (eventually_commonAvoidingChart (n := n) S hS.isClosed.isOpen_compl w.val w.property)
   have hcl : IsClopen A := by
     constructor
     · apply isOpen_compl_iff.mp
@@ -332,16 +333,17 @@ theorem exists_smooth_tube_of_commonAvoidingChart
       W.subtypeL.comp (ContinuousLinearMap.snd ℝ ℝ W)
   have hφL (z : ℝ × W) : φ (L z) = z.1 := by
     change φ (z.1 • v + z.2.val) = _
-    rw [map_add,map_smul,hφ,LinearMap.mem_ker.mp z.2.property,add_zero]
+    have hzero : φ z.2.val = 0 := z.2.property
+    rw [map_add,map_smul,hφ,hzero,add_zero]
     simp
   have hbi : Injective L := by
     rintro ⟨t,w⟩ ⟨s,w'⟩ he
     have hts : t = s :=
       (hφL (t,w)).symm.trans ((congrArg φ he).trans (hφL (s,w')))
     subst s
-    apply Prod.ext rfl
-    apply Subtype.ext
-    exact add_left_cancel (show t • v + w.val = t • v + w'.val from he)
+    have hww : w = w' := Subtype.ext (add_left_cancel
+      (show t • v + w.val = t • v + w'.val from he))
+    exact congrArg (Prod.mk t) hww
   have hbs : Surjective L := by
     intro u
     have hker : u - φ u • v ∈ W := by
@@ -489,8 +491,7 @@ private theorem lift_compact_coordinate_move [T2Space M]
         simp [extend,hqt,he _ hqK,c.right_inv hqt]
       · simp [extend,hqt]
   have hdi (z : E n) (hz : z ∉ K) : d.symm z = z := by
-    apply d.injective
-    rw [d.apply_symm_apply,hd z hz]
+    exact (congrArg d.symm (hd z hz).symm).trans (d.symm_apply_apply z)
   let D : M ≃ₘ^∞⟮𝓘(ℝ,E n),𝓘(ℝ,E n)⟯ M :=
     { toFun := extend d, invFun := extend d.symm
       left_inv := hinv d, right_inv := hinv d.symm
@@ -501,7 +502,7 @@ private theorem eventually_diffeomorph_moving_point [T2Space M] [IsManifold 𝓘
     (S : Set M) (hS : IsClosed S) (x : M) (hx : x ∉ S) :
     ∀ᶠ y in 𝓝 x, ∃ d : M ≃ₘ^∞⟮𝓘(ℝ,E n),𝓘(ℝ,E n)⟯ M, d x = y ∧ ∀ z ∈ S, d z = z := by
   obtain ⟨c,hfull,havoid,hxt,_,hc,hci⟩ :=
-    (eventually_commonAvoidingChart S hS.isOpen_compl x hx).self_of_nhds
+    (eventually_commonAvoidingChart (n := n) S hS.isOpen_compl x hx).self_of_nhds
   have hloc := (hci.contMDiffAt (c.open_target.mem_nhds hxt)).continuousAt.preimage_mem_nhds
     (eventually_euclidean_compact_move (c.symm x))
   filter_upwards [hloc,c.open_target.mem_nhds hxt] with y hy hyt
@@ -539,8 +540,7 @@ theorem exists_diffeomorph_moving_point_fixing_finite [T2Space M] [IsManifold �
       · intro z hz
         change d.symm (e z) = z
         rw [hg z hz]
-        apply d.injective
-        rw [d.apply_symm_apply,hf z hz]
+        exact (congrArg d.symm (hf z hz).symm).trans (d.symm_apply_apply z)
     · refine isOpen_iff_mem_nhds.mpr ?_
       intro q hq
       obtain ⟨e,he,hg⟩ := hq
@@ -564,7 +564,7 @@ theorem commonAvoidingChart_of_mem_connectedComponent [T2Space M] [IsManifold �
     commonAvoidingChart (n := n) S x y := by
   classical
   obtain ⟨c,hfull,havoid,hxt,_,hc,hci⟩ :=
-    (eventually_commonAvoidingChart S hS.isClosed.isOpen_compl x hx).self_of_nhds
+    (eventually_commonAvoidingChart (n := n) S hS.isClosed.isOpen_compl x hx).self_of_nhds
   have hd : 0 < Module.finrank ℝ (E n) := by simpa using (show 0 < n by omega)
   letI : Nontrivial (E n) := Module.finrank_pos_iff.mp hd
   obtain ⟨a,ha⟩ := exists_ne (c.symm x)
@@ -589,8 +589,7 @@ theorem commonAvoidingChart_of_mem_connectedComponent [T2Space M] [IsManifold �
     change (z ∈ univ ∧ d.symm z ∈ c.target) ↔ _
     simp
   have hfi (z : M) (hz : z ∈ insert x S) : d.symm z = z := by
-    apply d.injective
-    rw [d.apply_symm_apply,hfix z hz]
+    exact (congrArg d.symm (hfix z hz).symm).trans (d.symm_apply_apply z)
   refine ⟨t,hsrc,?_,?_,?_,d.contMDiff.comp hc,?_⟩
   · intro z hz hzS
     have h := (ht z).mp hz
@@ -642,7 +641,8 @@ theorem exists_centered_smooth_tube_avoiding_finite
     simp
   refine ⟨tube,hsrc,by rwa [htgt],?_,?_,?_,?_⟩
   · change t ((1/2:ℝ) + (-1/2), (0:W) + e 0) = x
-    simpa using h₀
+    rw [show (1/2:ℝ) + (-1/2) = 0 by norm_num,map_zero,add_zero]
+    exact h₀
   · change t ((1/2:ℝ) + 1/2, (0:W) + e 0) = y
     norm_num
     exact h₁

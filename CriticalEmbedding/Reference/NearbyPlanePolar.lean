@@ -1,6 +1,7 @@
 import CriticalEmbedding.Reference.GraphSeed
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
+import Mathlib.Geometry.Manifold.Algebra.Structures
 import Mathlib.Geometry.Manifold.BumpFunction
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import CriticalEmbedding.NewBatch10.LocalImmersionCoercivity
@@ -320,14 +321,16 @@ theorem exists_flattened_normal_section {n N : ℕ} {M : Type*} [TopologicalSpac
   have hqg : ∀ᶠ x in 𝓝 p, 0 < inner ℝ a (q x) :=
     (isOpen_lt continuous_const hqc).mem_nhds (by change 0 < inner ℝ a (q p); rwa [hap])
   have hpg : ∀ᶠ x in 𝓝 p, ‖P x - P p‖ < 1 :=
-    (hP.continuous.sub continuous_const).norm.continuousAt.eventually_lt_const (by simp)
+    (hP.continuous.sub (show Continuous (fun _ : M ↦ P p) from continuous_const)).norm.continuousAt.eventually_lt_const (by
+      change ‖P p - P p‖ < 1
+      simp)
   let B := U ∩ {x | 0 < inner ℝ a (s x)} ∩ {x | 0 < inner ℝ a (q x)}
   have hB : B ∈ 𝓝 p := Filter.inter_mem (Filter.inter_mem hU hsg) hqg
   obtain ⟨χ, _, hχ⟩ := (SmoothBumpFunction.nhds_basis_tsupport (I := I) p).mem_iff.mp hB
   let K := tsupport (χ : M → ℝ)
   let g (x : M) := (1 - χ x) • s x + χ x • q x
   have hg : ContMDiff I 𝓘(ℝ, E N) ∞ g :=
-    ((((show ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun _ : M ↦ (1 : ℝ)) from contMDiff_const).sub
+    (((show ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun _ : M ↦ (1 : ℝ)) from contMDiff_const).sub
       χ.contMDiff).smul hs).add (χ.contMDiff.smul hq)
   have hoff : Set.EqOn g s Kᶜ := by
     intro x hx
@@ -358,7 +361,8 @@ theorem exists_flattened_normal_section {n N : ℕ} {M : Type*} [TopologicalSpac
     · rw [hoff hx]
   · intro x hx
     have hKclosed : IsClosed K := isClosed_closure
-    exact (hKclosed.isOpen_compl.mem_nhds (hskip x hx)).mono fun y hy ↦ hoff hy
+    filter_upwards [hKclosed.isOpen_compl.mem_nhds (hskip x hx)] with y hy
+    exact hoff hy
   · filter_upwards [χ.eventuallyEq_one, hpg] with x hx hnorm
     have hreverse : ‖P p - P x‖ < 1 := by rw [norm_sub_rev]; exact hnorm
     refine ⟨nearby_planeProjection_bijective _ _ hreverse, ?_⟩
@@ -413,7 +417,9 @@ theorem exists_smooth_disk_insertion_chart {n : ℕ} {M Y : Type*} [TopologicalS
       have hdist : dist (φ x) (φ p) ≤ χ.rIn := by
         rw [dist_eq_norm,← he,norm_smul,Real.norm_of_nonneg hr.le]
         exact (mul_le_mul_of_nonneg_left h hr.le).trans hrad
-      rw [χ.one_of_dist_le hx hdist,one_smul]
+      have hs : x ∈ (chartAt (E n) p).source := by
+        simpa only [φ, extChartAt_source] using hx
+      rw [χ.one_of_dist_le hs hdist,one_smul]
     · rw [hzero _ (le_of_not_ge h),smul_zero]
   · intro u hu
     let y := φ p + r • u
@@ -426,7 +432,8 @@ theorem exists_smooth_disk_insertion_chart {n : ℕ} {M Y : Type*} [TopologicalS
     have hy := φ.right_inv ht
     refine ⟨subset_closure (show φ.symm y ∈ support (χ : M → ℝ) from ?_),hy⟩
     have hχ' : χ (φ.symm y) = 1 :=
-      χ.one_of_dist_le (φ.map_target ht) (by rw [hy]; exact hd')
+      χ.one_of_dist_le (by simpa only [φ, extChartAt_source] using φ.map_target ht)
+        (by change dist (φ (φ.symm y)) (φ p) ≤ χ.rIn; rw [hy]; exact hd')
     change χ (φ.symm y) ≠ 0
     rw [hχ']
     exact one_ne_zero
@@ -495,8 +502,9 @@ theorem exists_normal_single_zero_flip {n : ℕ} {M Y : Type*} [TopologicalSpace
       · change ContMDiffAt I 𝓘(ℝ,ℝ) ∞ (fun y ↦ 2 * χ y / d y) x
         simp only [div_eq_mul_inv]
         exact (h2.mul χ.contMDiffAt).mul hi
-    · have hh : ∀ᶠ y in 𝓝 x, c y = 1 ∧ b y = 0 :=
-        (hKclosed.isOpen_compl.mem_nhds hx).mono (fun y hy ↦ hcn y (hχ0 y hy))
+    · have hh : ∀ᶠ y in 𝓝 x, c y = 1 ∧ b y = 0 := by
+        filter_upwards [hKclosed.isOpen_compl.mem_nhds hx] with y hy
+        exact hcn y (hχ0 y hy)
       have h1 : ContMDiffAt I 𝓘(ℝ,ℝ) ∞ (fun _ : M ↦ (1:ℝ)) x := contMDiffAt_const
       have h0 : ContMDiffAt I 𝓘(ℝ,ℝ) ∞ (fun _ : M ↦ (0:ℝ)) x := contMDiffAt_const
       exact ⟨h1.congr_of_eventuallyEq (hh.mono (fun _ h ↦ h.1)),
@@ -556,7 +564,9 @@ theorem exists_normal_single_zero_flip {n : ℕ} {M Y : Type*} [TopologicalSpace
       (P y).sub_mem ((P y).smul_mem _ (hSP y)) ((P y).smul_mem _ (hNP y)),hnorm y⟩
   · intro y hy hne
     have hnotK : y ∉ K := fun h ↦ (hχ h).2 ⟨hy,hne⟩
-    have hg := (hKclosed.isOpen_compl.mem_nhds hnotK).mono (fun z hz ↦ hoff z hz)
+    have hg : ∀ᶠ z in 𝓝 y, N' z = N z ∧ S' z = S z := by
+      filter_upwards [hKclosed.isOpen_compl.mem_nhds hnotK] with z hz
+      exact hoff z hz
     exact ⟨hg.mono (fun _ h ↦ h.1),hg.mono (fun _ h ↦ h.2)⟩
   · simp [N',hp,hcp]
   · change mvfderiv I (c • S - (b*a) • N) p = _
@@ -565,7 +575,7 @@ theorem exists_normal_single_zero_flip {n : ℕ} {M Y : Type*} [TopologicalSpace
       mvfderiv_smul (hcs.mdifferentiableAt (by simp)) (hS.mdifferentiableAt (by simp)),
       mvfderiv_smul ((hbs.mul ha).mdifferentiableAt (by simp)) (hN.mdifferentiableAt (by simp)),
       hp,hcp,hba]
-    simp [hap]
+    simp [hap] <;> rfl
 
 open Filter Function Set Topology Manifold in
 open scoped ContDiff in

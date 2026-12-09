@@ -915,7 +915,9 @@ theorem exists_normal_basis_on_smooth_tube_ball
   intro z hz
   have hzs : z ∈ tube.source := hsrc.symm ▸ mem_univ z
   have hz' : tube z ∈ tube.target ∩ tube.symm ⁻¹' Metric.ball c R :=
-    ⟨tube.map_source hzs,by change tube.symm (tube z) ∈ _; rwa [tube.left_inv hzs]⟩
+    ⟨tube.map_source hzs,by
+      change tube.symm (tube z) ∈ Metric.ball c R
+      rwa [tube.left_inv hzs]⟩
   obtain ⟨hm,ho⟩ := horth (tube z) hz'
   rw [tube.left_inv hzs] at hm ho
   let N := normalSpace (I := 𝓘(ℝ,E n)) i (tube z)
@@ -1097,7 +1099,7 @@ private theorem starProjection_inf_orthogonal_of_le {F : Type*}
 
 /-- The rank-n residual space after stabilizing the immersion and choosing
 its first unit normal. -/
-def residualNormalSpace {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+noncomputable def residualNormalSpace {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
     (b N : M → E (2*n+1)) (x : M) : Submodule ℝ (E (2*n+1)) :=
   normalSpace (I := 𝓘(ℝ,E n)) b x ⊓ (ℝ ∙ N x)ᗮ
 
@@ -1107,7 +1109,9 @@ theorem residualNormalSpace_projection {n : ℕ} {M : Type*} [TopologicalSpace M
     (residualNormalSpace b N x).starProjection =
       (normalSpace (I := 𝓘(ℝ,E n)) b x).starProjection -
         InnerProductSpace.rankOne ℝ (N x) (N x) := by
-  rw [residualNormalSpace,starProjection_inf_orthogonal_of_le (Submodule.span_singleton_le_iff_mem.mpr hv)]
+  have line : (ℝ ∙ N x) ≤ normalSpace (I := 𝓘(ℝ,E n)) b x :=
+    Submodule.span_le.mpr (Set.singleton_subset_iff.mpr hv)
+  rw [residualNormalSpace,starProjection_inf_orthogonal_of_le line]
   congr 1
   ext w
   exact Submodule.starProjection_unit_singleton ℝ h1 w
@@ -1123,18 +1127,26 @@ theorem residualNormalSpace_smooth_rank {n : ℕ} {M : Type*} [TopologicalSpace 
       (fun x ↦ (residualNormalSpace b N x).starProjection) ∧
       ∀ x, Module.finrank ℝ (residualNormalSpace b N x) = n := by
   constructor
-  · simp only [residualNormalSpace_projection b N _ (hn _) (h1 _)]
-    exact (smooth_immersion_normal_projection b hb hi).sub
-      (((InnerProductSpace.rankOne ℝ : E (2*n+1) →L[ℝ] E (2*n+1) →L[ℝ]
-        E (2*n+1) →L[ℝ] E (2*n+1)).contMDiff.comp hN).clm_apply hN)
+  · let F := E (2*n+1)
+    let B : F →L[ℝ] (F →L[ℝ] (F →L[ℝ] F)) := InnerProductSpace.rankOne ℝ
+    have hB : ContMDiff 𝓘(ℝ,F) 𝓘(ℝ,F →L[ℝ] (F →L[ℝ] F)) ∞ B :=
+      B.contDiff.contMDiff
+    have hNN : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,F →L[ℝ] F) ∞ (fun x ↦ B (N x) (N x)) :=
+      (hB.comp hN).clm_apply hN
+    have eq : (fun x ↦ (residualNormalSpace b N x).starProjection) =
+        (fun x ↦ (normalSpace (I := 𝓘(ℝ,E n)) b x).starProjection - B (N x) (N x)) :=
+      funext fun x ↦ residualNormalSpace_projection b N x (hn x) (h1 x)
+    rw [eq]
+    exact (smooth_immersion_normal_projection b hb hi).sub hNN
   · intro x
     have hν := immersion_normal_rank (I := 𝓘(ℝ,E n)) b x (hi x)
     change Module.finrank ℝ (normalSpace (I := 𝓘(ℝ,E n)) b x) =
       2*n+1 - Module.finrank ℝ (E n) at hν
     rw [finrank_euclideanSpace_fin] at hν
     have he : N x ≠ 0 := fun hz ↦ by simpa [hz] using h1 x
-    have hr := Submodule.finrank_add_inf_finrank_orthogonal
-      (Submodule.span_singleton_le_iff_mem.mpr (hn x))
+    have line : (ℝ ∙ N x) ≤ normalSpace (I := 𝓘(ℝ,E n)) b x :=
+      Submodule.span_le.mpr (Set.singleton_subset_iff.mpr (hn x))
+    have hr := Submodule.finrank_add_inf_finrank_orthogonal line
     rw [finrank_span_singleton he,inf_comm] at hr
     unfold residualNormalSpace
     omega
@@ -1197,8 +1209,8 @@ theorem exists_smooth_subbundle_coordinates_on_tube
     refine contDiff_iff_contDiffAt.mpr fun z ↦ ?_
     by_cases hz : z ∈ Metric.ball (0:V) 5
     · exact ((η.contDiff.contDiffOn.smul hread).contDiffAt (Metric.isOpen_ball.mem_nhds hz))
-    · have h4 : 4 < ‖z‖ := lt_of_lt_of_le (by norm_num) (by
-        simpa [Metric.mem_ball,dist_zero_right] using not_lt.mp hz)
+    · have h5 : ¬ ‖z‖ < 5 := by simpa only [Metric.mem_ball,dist_zero_right] using hz
+      have h4 : 4 < ‖z‖ := (show (4:ℝ) < 5 by norm_num).trans_le (le_of_not_gt h5)
       have hnear := continuous_norm.continuousAt.eventually_const_lt h4
       apply contDiffAt_const.congr_of_eventuallyEq
       filter_upwards [hnear] with v hv
@@ -1329,4 +1341,5 @@ theorem subbundle_coordinates_regular_at_zero
     hread hzero hreg).1
 
 end CriticalEmbedding.Reference
+
 
