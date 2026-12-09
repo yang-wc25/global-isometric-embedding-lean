@@ -237,10 +237,11 @@ theorem exists_fixed_height_primitive_update [T2Space M] [CompactSpace M]
     (v j) (hv j) (cols j) (fun x _ ↦ (gap x).trans half)
   let C : ℝ≥0 := ⟨cb/2, (half_pos hcb).le⟩
   have hD (x : M) : ‖mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) (G-F) x‖ ≤ (C : ℝ) := by
-    change ‖mvfderiv 𝓘(ℝ,E n) (G-F) x‖ ≤ _
-    rw [mvfderiv_sub (hG.mdifferentiableAt (by simp)) (hF.mdifferentiableAt (by simp))]
     apply ContinuousLinearMap.opNorm_le_bound _ C.property
     intro w
+    rw [norm_tangentSpace_vectorSpace]
+    change ‖mvfderiv 𝓘(ℝ,E n) (G-F) x w‖ ≤ (C : ℝ)*‖w‖
+    rw [mvfderiv_sub (hG.mdifferentiableAt (by simp)) (hF.mdifferentiableAt (by simp)), sub_apply]
     exact (hdiff x w).trans (mul_le_mul_of_nonneg_right (min_le_right _ _) (norm_nonneg w))
   have hm := Reference.heightMargins_add_of_mfderiv_bound g (b := F) (e := G-F)
     (cb := cb) (db := db) (η := db/4)
