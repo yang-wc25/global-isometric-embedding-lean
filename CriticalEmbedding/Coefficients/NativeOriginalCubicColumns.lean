@@ -26,11 +26,11 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Nrm" => normalSpace (I := IM) f
 
-variable (D : NativeInventory IM M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ)
-  (z : NativeInteger n pos Nmin) (seed : UnitReferenceSeed (E := Model) f)
+variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ)
+  (z : NativeInteger n pos Nmin) (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
 
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
@@ -59,10 +59,10 @@ private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) :=
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) :=
   inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-local notation "target₀" => upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n))
-local notation "layout₀" => CoupledQuint.measuring pos D.name target₀ (paidSiteColor (n := n))
-local notation "base₀" => fun (x : M) (i : Fin (D.beforePulse+1)) =>
-  restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw i x
+local notation "target₀" => upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))
+local notation "layout₀" => CoupledQuint.measuring pos «D».name target₀ (paidSiteColor (n := n))
+local notation "base₀" => fun (x : M) (i : Fin («D».beforePulse+1)) =>
+  restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x
 local notation "angles₀" s x => physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s x
 
 
@@ -77,8 +77,8 @@ local notation "Angles" => Torus (n/20)
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
 local notation "UnitMark" => ((M × Icc (0:ℝ) 1) × Angles)
 local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Hold" => nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code ε
-local notation "MC" => materialCompression D raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "Hold" => nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε
+local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 variable {lo hi : ℝ} (radius : OldLine n → M×ℝ → ℝ)
   (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
@@ -91,17 +91,19 @@ attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance torusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-variable {D raw z m ρ sf θ d ds ε δ C code radius B}
-variable {ord : lo≤hi} {μ : ChartSpace → UnitMark}
-variable (P : MaterialKernelPatch D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
-variable (b : Basis (Fin n) ℝ Model)
+variable {«D» raw z m ρ sf θ d ds ε δ C code radius B}
+variable {ord : lo≤hi} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
+    (M × Icc (0:ℝ) 1) × Torus (n/20)}
+variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
+variable (b : Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
-local notation "Vel" => (Fin (4*n) → Nrm (μ P.center.2).1.1)
-local notation "ModelKer" => (P.compression P.center).ker
+local notation "Vel" => (Fin (4*n) → Nrm (Prod.fst (Prod.fst (μ (Prod.snd (MaterialKernelPatch.center P))))))
+local notation "ModelKer" => LinearMap.ker (ContinuousLinearMap.toLinearMap
+  (MaterialKernelPatch.compression P (MaterialKernelPatch.center P)))
 local notation "Forms" s:arg => materialCubicHeld (P.cubicOperator b s)
 
 
-local notation "Kmark" s:arg => sprayMark ord (μ s.1)
+local notation "Kmark" s:arg => sprayMark ord (μ (Prod.fst s))
 local notation "C₀" q:arg s:arg hs:arg => P.cubicCompression b q s hs
 
 
@@ -123,8 +125,8 @@ theorem originalStressTangent_read (x : M) (Q : Old x) (η ξ : TangentSpace IM 
 
 theorem MaterialKernelPatch.cotangentReindex_beta (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
     (s : ChartSpace × Vel) (hs : s.1∈P.support) (j : Fin (4*n)) :
-    P.cotangentReindex s hs (P.cubicBeta s j)=terminalCovector D raw z (μ s.1).1.1 (sprayLabel n j) :=
-  materialCovectorInChart_pullback D raw z P.anchor _ (P.material_source s.1 hs) hf j
+    P.cotangentReindex s hs (P.cubicBeta s j)=terminalCovector «D» raw z (μ s.1).1.1 (sprayLabel n j) :=
+  materialCovectorInChart_pullback «D» raw z P.anchor _ (P.material_source s.1 hs) hf j
 
 /-- Include the P03 held form into the original stress fiber even
 when it lies outside the residual kernel. -/
@@ -146,18 +148,18 @@ theorem MaterialKernelPatch.actual_cubic_column (hf : ∀ i,ContMDiff IM 𝓘(�
     {N : ℕ} (Q : Fin N → (C₀ q s hs imm).ker) (right : Fin 2 → Cov)
     (j : Fin (4*n)) (ν : Fin 2) (c a : Fin N) :
     let x := (μ s.1).1.1
-    let cov := terminalCovector D raw z x (sprayLabel n j)
+    let cov := terminalCovector «D» raw z x (sprayLabel n j)
     let Y := fun i => P.heldTensor b s hs (Q i).val
     let k := originalStressTangent x (Y c) (P.cotangentReindex s hs (right ν))
     (P.cubicMask s j • markedCubicColumn (fun i => kernelForm (Forms s) (C₀ q s hs imm) (Q i))
       right (P.cubicBeta s j)) ν c a =
-      installedOptionalMask D sf ds (sprayLabel n j) x * originalSquare (I := IM) x cov (Y a) * cov k := by
+      installedOptionalMask «D» sf ds (sprayLabel n j) x * originalSquare (I := IM) x cov (Y a) * cov k := by
   intro x cov Y k
   change P.cubicMask s j * ((Q c).val.val (P.cubicBeta s j) (right ν) *
     (Q a).val.val (P.cubicBeta s j) (P.cubicBeta s j))=_
   rw [P.heldTensor_read b s hs (Q c).val,P.heldTensor_read b s hs (Q a).val,P.cotangentReindex_beta hf s hs j]
   rw [originalPolarRow_diagonal]
-  change installedOptionalMask D sf ds (sprayLabel n j) x *
+  change installedOptionalMask «D» sf ds (sprayLabel n j) x *
     (originalPolarRow x cov (P.cotangentReindex s hs (right ν)) (Y c) * originalSquare (I := IM) x cov (Y a))=_
   rw [show cov k=originalPolarRow x cov (P.cotangentReindex s hs (right ν)) (Y c) from originalStressTangent_read _ _ _ _]
   ring
@@ -174,13 +176,13 @@ theorem MaterialKernelPatch.physical_cubic_readings (hf : ∀ i,ContMDiff IM �
     let x := (μ s.1).1.1
     let Y := fun h => P.heldTensor b s hs ((g i.1).leftVector h).val
     let k := originalStressTangent x (Y c) (P.cotangentReindex s hs ((g i.1).rightPair ν).val)
-    let cov := fun j => terminalCovector D raw z x (sprayLabel n j)
+    let cov := fun j => terminalCovector «D» raw z x (sprayLabel n j)
     let Λ := fun h : Fin N × Fin 2 => P.physicalWeakReading b q s hs imm onto (g h.1).u ((g h.1).rightPair h.2)
     let cols := fun h j => P.cubicMask s j • markedCubicColumn
       (fun k => kernelForm (Forms s) (C₀ q s hs imm) ((g h).leftVector k))
       (fun e => ((g h).rightPair e : Cov)) (P.cubicBeta s j)
     SignedPencils.P04.maskedCubicReadings Λ cols velocity i ν c a =
-      ∑ j,installedOptionalMask D sf ds (sprayLabel n j) x * Λ i (velocity j) *
+      ∑ j,installedOptionalMask «D» sf ds (sprayLabel n j) x * Λ i (velocity j) *
         originalSquare (I := IM) x (cov j) (Y a) * cov j k := by
   intro x Y k cov Λ cols
   change (∑ j,(((Λ i).toContinuousLinearMap).comp (ContinuousLinearMap.proj j)).smulRight (cols i.1 j)) velocity ν c a=_

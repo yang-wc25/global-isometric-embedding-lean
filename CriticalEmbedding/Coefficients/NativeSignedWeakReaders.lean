@@ -27,11 +27,11 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Nrm" => normalSpace (I := IM) f
 
-variable (D : NativeInventory IM M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ)
-  (z : NativeInteger n pos Nmin) (seed : UnitReferenceSeed (E := Model) f)
+variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ)
+  (z : NativeInteger n pos Nmin) (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
 
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
@@ -60,10 +60,10 @@ private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) :=
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) :=
   inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-local notation "target₀" => upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n))
-local notation "layout₀" => CoupledQuint.measuring pos D.name target₀ (paidSiteColor (n := n))
-local notation "base₀" => fun (x : M) (i : Fin (D.beforePulse+1)) =>
-  restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw i x
+local notation "target₀" => upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))
+local notation "layout₀" => CoupledQuint.measuring pos «D».name target₀ (paidSiteColor (n := n))
+local notation "base₀" => fun (x : M) (i : Fin («D».beforePulse+1)) =>
+  restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x
 local notation "angles₀" s x => physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s x
 
 
@@ -78,8 +78,8 @@ local notation "Angles" => Torus (n/20)
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
 local notation "UnitMark" => ((M × Icc (0:ℝ) 1) × Angles)
 local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Hold" => nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code ε
-local notation "MC" => materialCompression D raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "Hold" => nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε
+local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 variable {lo hi : ℝ} (radius : OldLine n → M×ℝ → ℝ)
   (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
@@ -92,17 +92,19 @@ attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance torusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-variable {D raw z m ρ sf θ d ds ε δ C code radius B}
-variable {ord : lo≤hi} {μ : ChartSpace → UnitMark}
-variable (P : MaterialKernelPatch D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
-variable (b : Basis (Fin n) ℝ Model)
+variable {«D» raw z m ρ sf θ d ds ε δ C code radius B}
+variable {ord : lo≤hi}
+  {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
+    (M × Icc (0:ℝ) 1) × Torus (n/20)}
+variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
+variable (b : Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
-local notation "Vel" => (Fin (4*n) → Nrm (μ P.center.2).1.1)
-local notation "ModelKer" => (P.compression P.center).ker
+local notation "Vel" => (Fin (4*n) → Nrm (Prod.fst (Prod.fst (μ (Prod.snd P.center)))))
+local notation "ModelKer" => LinearMap.ker (ContinuousLinearMap.toLinearMap (P.compression P.center))
 local notation "Forms" s:arg => materialCubicHeld (P.cubicOperator b s)
 
 
-local notation "Kmark" s:arg => sprayMark ord (μ s.1)
+local notation "Kmark" s:arg => sprayMark ord (μ (Prod.fst s))
 local notation "C₀" q:arg s:arg hs:arg => P.cubicCompression b q s hs
 
 /-- Express the weak covector elected by the Schur calculation in the
@@ -168,21 +170,21 @@ physical reading on the entire normal fiber. -/
 theorem MaterialKernelPatch.signed_weak_vector (width : lo<hi) (q : Parameter) (s : ChartSpace × Vel)
     (hs : s.1∈P.support) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,ReferenceAmbient n) f x))
     (onto : Surjective (C₀ q s hs imm)) (gonto : Surjective (Hold (Kmark s)))
-    (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
-    {h r : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ s.1).1.1)
     (u : Cov) (v : rightAt (Forms s) (C₀ q s hs imm) u) :
     let k := Kmark s
-    let col := electedSliceColumn D raw z m ρ sf θ d ds ε δ C code ord radius B spray (materialRawDecode q)
+    let col := electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code ord radius B spray (materialRawDecode q)
       (fun _ => physicalPulseCoordinate width k.2.2)
-    let R := originalFourierResidual D raw z sf ds k.1 (fun l => (col l k.1).toLinearMap) k.2.1
+    let R := originalFourierResidual «D» raw z sf ds k.1 (fun l => (col l k.1).toLinearMap) k.2.1
     let F := completePacketOperator names basis (Hold k) R
     let L := originalPolarRow k.1 (P.cotangentReindex s hs u) (P.cotangentReindex s hs v.val)
     ∃! e : Fin h → ℝ,(∀ t,∑ i,e i*F t i=L t) ∧
       weakNormalCovector names basis e=P.physicalWeakReading b q s hs imm onto u v := by
   intro k col R F L
   have eq : R.domRestrict (Hold k).ker=(MC radius B (materialRawDecode q) k).toLinearMap :=
-    electedSlice_compression D raw z m ρ sf θ d ds ε δ C code width radius B spray (materialRawDecode q)
+    electedSlice_compression «D» raw z m ρ sf θ d ds ε δ C code width radius B spray (materialRawDecode q)
       (fun _ => k.2.2) k.1 k.2.1
   have ronto : Surjective (R.domRestrict (Hold k).ker) := by
     intro y
