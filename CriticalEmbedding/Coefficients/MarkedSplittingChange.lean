@@ -31,10 +31,12 @@ variable {Z Y Z' Y' : Type}
   (t : Z ≃L[ℝ] Z') (d : Y ≃L[ℝ] Y')
   (comm : ∀ z,d (B z)=B' (t z))
 
+include comm in
 theorem inverse_commutes (z : Z') : d.symm (B' z)=B (t.symm z) := by
   apply d.injective
   rw [d.apply_symm_apply,comm,t.apply_symm_apply]
 
+include comm in
 /-- Both sides are defined for every vector of the equation space,
 independently of its choice of representative modulo marked columns. -/
 theorem same_projection (y : Y) :
