@@ -2853,22 +2853,16 @@ private theorem physical_rescaled_jet_at {F : Type*} [NormedAddCommGroup F] [Nor
       (mul_nonneg (pow_nonneg b.property.le _) (norm_nonneg _))
       (pow_nonneg (zero_le_one.trans (le_max_left 1 _)) _)
 
-/-- The projected ordinary column on the center normal section is read on
-the physical row variation. Both centered differences keep their factors of
-the Hermite width. The original scalar quadrature pays the two spatial
-weights left by those differences. -/
-theorem physicalHermite_cut_normal_row_variation_price
-    (met : S ≃L[ℝ] StrongDual ℝ S) (B : X → S →L[ℝ] Q) (c : X)
+private theorem physicalHermite_cut_row_composition_bound
+    (B : X → S →L[ℝ] Q) (P : X → S →L[ℝ] S) (R₀ : Q →L[ℝ] S) (c : X)
     {Ω K : Set X} (op : IsOpen Ω) (convex : Convex ℝ K) (inside : K ⊆ Ω) (hc : c ∈ K)
     (b bχ : Width) {N : ℕ} (first : 1 ≤ N) {d : ℝ} (hd : 0 < d) (fit : d ≤ (b:ℝ))
     {MB MP Cχ : ℝ} (smooth : ContDiffOn ℝ ∞ B Ω)
     (row : ∀ i, 1 ≤ i → i ≤ N → ∀ z ∈ K, (b:ℝ)^i * ‖iteratedFDeriv ℝ i B z‖ ≤ MB)
-    (proj : ForcingJet N b Ω K (fun z => metricKernelProjection met (B z)) MP)
+    (proj : ForcingJet N b Ω K P MP)
     (χ : X → ℝ) (cut : ForcingJet N bχ univ univ χ Cχ) (supp : tsupport χ ⊆ K)
     (m : ℝ) (p : SchwartzMap X ℝ) (L : StrongDual ℝ S) (w : ℕ) :
     let x := fun Y : X => c + d • Y
-    let P := fun z => metricKernelProjection met (B z)
-    let R₀ := metricRowRightInverse met (B c)
     let price := ((2:ℝ)^N)^4 * ((max 1 (d/(bχ:ℝ)))^N * Cχ) *
       |m| * ‖L‖ * ‖R₀‖ * MP^2 * MB * (d/(b:ℝ)^2)
     let rectangle := ∑ i ∈ Finset.range (N+1),
@@ -2878,7 +2872,7 @@ theorem physicalHermite_cut_normal_row_variation_price
       ‖Y‖^w * ‖iteratedFDeriv ℝ k (fun Z =>
         χ (x Z) * ((m/d) * (p Z * L ((P (x Z)-P c) (R₀ ((B (x Z)-B c) (P (x Z) t))))))) Y‖ ≤
         price * ‖t‖ * rectangle := by
-  intro x P R₀ price rectangle t Y k hk
+  intro x price rectangle t Y k hk
   let O := x ⁻¹' Ω
   let grow := 1 + ‖Y‖
   let cutFee := (max 1 (d/(bχ:ℝ)))^N * Cχ
@@ -2980,6 +2974,34 @@ theorem physicalHermite_cut_normal_row_variation_price
     rw [(zeroGerm.iteratedFDeriv ℝ k).eq_of_nhds,iteratedFDeriv_zero,Pi.zero_apply,norm_zero,mul_zero]
     exact mul_nonneg (mul_nonneg priceNN (norm_nonneg _)) rectNN
 
+/-- The projected ordinary column on the center normal section is read on
+the physical row variation. Both centered differences keep their factors of
+the Hermite width. The original scalar quadrature pays the two spatial
+weights left by those differences. -/
+theorem physicalHermite_cut_normal_row_variation_price
+    (met : S ≃L[ℝ] StrongDual ℝ S) (B : X → S →L[ℝ] Q) (c : X)
+    {Ω K : Set X} (op : IsOpen Ω) (convex : Convex ℝ K) (inside : K ⊆ Ω) (hc : c ∈ K)
+    (b bχ : Width) {N : ℕ} (first : 1 ≤ N) {d : ℝ} (hd : 0 < d) (fit : d ≤ (b:ℝ))
+    {MB MP Cχ : ℝ} (smooth : ContDiffOn ℝ ∞ B Ω)
+    (row : ∀ i, 1 ≤ i → i ≤ N → ∀ z ∈ K, (b:ℝ)^i * ‖iteratedFDeriv ℝ i B z‖ ≤ MB)
+    (proj : ForcingJet N b Ω K (fun z => metricKernelProjection met (B z)) MP)
+    (χ : X → ℝ) (cut : ForcingJet N bχ univ univ χ Cχ) (supp : tsupport χ ⊆ K)
+    (m : ℝ) (p : SchwartzMap X ℝ) (L : StrongDual ℝ S) (w : ℕ) :
+    let x := fun Y : X => c + d • Y
+    let P := fun z => metricKernelProjection met (B z)
+    let R₀ := metricRowRightInverse met (B c)
+    let price := ((2:ℝ)^N)^4 * ((max 1 (d/(bχ:ℝ)))^N * Cχ) *
+      |m| * ‖L‖ * ‖R₀‖ * MP^2 * MB * (d/(b:ℝ)^2)
+    let rectangle := ∑ i ∈ Finset.range (N+1),
+      (SchwartzMap.seminorm ℝ w i p + 2 * SchwartzMap.seminorm ℝ (w+1) i p +
+        SchwartzMap.seminorm ℝ (w+2) i p)
+    ∀ (t : S) (Y : X) (k : ℕ), k ≤ N →
+      ‖Y‖^w * ‖iteratedFDeriv ℝ k (fun Z =>
+        χ (x Z) * ((m/d) * (p Z * L ((P (x Z)-P c) (R₀ ((B (x Z)-B c) (P (x Z) t))))))) Y‖ ≤
+        price * ‖t‖ * rectangle := by
+  exact physicalHermite_cut_row_composition_bound B (fun z => metricKernelProjection met (B z))
+    (metricRowRightInverse met (B c)) c op convex inside hc b bχ first hd fit smooth row proj χ cut supp m p L w
+
 #print axioms physicalHermite_cut_normal_row_variation_price
 
 /-- Buy the moving projection before the physical row is chosen. At the
@@ -3071,30 +3093,14 @@ local notation "Q" => E q
 local notation "Form" => X →L[ℝ] X →L[ℝ] ℝ
 local notation "Width" => {s : ℝ // 0 < s}
 
-/-- The actual component rows carry an extra factor of Δ at every positive
-order. Use it in the row difference inside the cut normal column, while
-pricing the moving projection before the geometry or the profile is given. -/
-theorem exists_physicalHermite_geometry_normal_row_variation_price
-    (tensor : S ≃ₗ[ℝ] SymmetricSquare X) (met : S ≃L[ℝ] StrongDual ℝ S)
-    (positive : ∀ v : S, v ≠ 0 → 0 < met v v) (Rrows R_B : ℝ) (N : ℕ) (first : 1 ≤ N) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (b : Width) (Ω K : Set X) (Δ : ℝ), 0 ≤ Δ → Δ ≤ 1 →
-      IsOpen Ω → Convex ℝ K → K ⊆ Ω → ∀ (μ cG G₀ F₀ E₀ : ℝ) (G : X → Y₀)
-        (frame : X → Q →L[ℝ] Y₀) (strength : X → Q →L[ℝ] Q),
+private theorem exists_physicalHermite_geometry_row_cost
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare X) (Rrows R_B : ℝ) (N : ℕ) :
+    ∃ MB : ℝ, 0 ≤ MB ∧ ∀ (b : Width) (Ω K : Set X) (Δ : ℝ), 0 ≤ Δ → IsOpen Ω → K ⊆ Ω →
+      ∀ (μ cG G₀ F₀ E₀ : ℝ) (G : X → Y₀) (frame : X → Q →L[ℝ] Y₀) (strength : X → Q →L[ℝ] Q),
       PhysicalSourceRowGeometry tensor μ G frame strength Ω K b Δ N cG G₀ Rrows R_B F₀ E₀ →
-      ∀ c ∈ K, ∀ d : ℝ, 0 < d → d ≤ (b:ℝ) →
-      ∀ (χ : X → ℝ) (bχ : Width) (Cχ : ℝ), ForcingJet N bχ univ univ χ Cχ → tsupport χ ⊆ K →
-      ∀ (m : ℝ) (p : SchwartzMap X ℝ) (L : StrongDual ℝ S) (w : ℕ),
-        let B := physicalMaterialShapeRow tensor μ G frame strength
-        let P := fun z => metricKernelProjection met (B z)
-        let R₀ := metricRowRightInverse met (B c)
-        let x := fun Y : X => c + d • Y
-        let rectangle := ∑ i ∈ Finset.range (N+1),
-          (SchwartzMap.seminorm ℝ w i p + 2 * SchwartzMap.seminorm ℝ (w+1) i p +
-            SchwartzMap.seminorm ℝ (w+2) i p)
-        ∀ (t : S) (Y : X) (k : ℕ), k ≤ N →
-          ‖Y‖^w * ‖iteratedFDeriv ℝ k (fun Z =>
-            χ (x Z) * ((m/d) * (p Z * L ((P (x Z)-P c) (R₀ ((B (x Z)-B c) (P (x Z) t))))))) Y‖ ≤
-            ((max 1 (d/(bχ:ℝ)))^N * Cχ) * |m| * ‖L‖ * C * (Δ*d/(b:ℝ)^2) * ‖t‖ * rectangle := by
+      let B := physicalMaterialShapeRow tensor μ G frame strength
+      (∀ j, 1 ≤ j → j ≤ N → ∀ z ∈ K, (b:ℝ)^j * ‖iteratedFDeriv ℝ j B z‖ ≤ MB*Δ) ∧
+        (∀ z ∈ K, ∃ R : Q →L[ℝ] S, (B z).comp R = ContinuousLinearMap.id ℝ Q ∧ ‖R‖ ≤ R_B) := by
   classical
   let reads : (Fin q → Form) →L[ℝ] (Fin q → StrongDual ℝ S) :=
     ContinuousLinearMap.pi fun i => (integerFeedbackStressRead tensor).comp (ContinuousLinearMap.proj i)
@@ -3104,14 +3110,8 @@ theorem exists_physicalHermite_geometry_normal_row_variation_price
         ((ContinuousLinearMap.piEquivL ℝ S (fun _ : Fin q => ℝ)).toContinuousLinearMap.comp reads)
   let MB := ‖A‖ * max 0 Rrows
   have hMB : 0 ≤ MB := mul_nonneg (norm_nonneg _) (le_max_left _ _)
-  obtain ⟨MP,hP,buy⟩ := exists_metricKernelProjection_field_jet_price (n := n) (W := Q)
-    met positive R_B MB N
-  obtain ⟨MR,hR,transfer⟩ := exists_metricRowRightInverse_transfer_price (W := Q) met positive
-  let cap := (1+MR)*max 0 R_B
-  have capNN : 0 ≤ cap := mul_nonneg (add_nonneg zero_le_one hR) (le_max_left _ _)
-  refine ⟨((2:ℝ)^N)^4 * cap * MP^2 * MB, by positivity, ?_⟩
-  intro b Ω K Δ hΔ Δone op convex inside μ cG G₀ F₀ E₀ G frame strength geo c hc d hd fit
-    χ bχ Cχ cut supp m p L w B P R₀ x rectangle t Y k hk
+  refine ⟨MB,hMB,?_⟩
+  intro b Ω K Δ hΔ op inside μ cG G₀ F₀ E₀ G frame strength geo B
   let row := fun i : Fin q => normalizedNormalShapeRow μ G (physicalShapeColumns frame strength i)
   let H := fun z (i : Fin q) => row i z
   have reg : ContDiffOn ℝ ∞ H Ω := contDiffOn_pi.mpr geo.components
@@ -3148,13 +3148,47 @@ theorem exists_physicalHermite_geometry_normal_row_variation_price
   let R := fun z => metricRowRightInverse h (B z)
   have right (z : X) (hz : z ∈ K) : Function.RightInverse (R z) (B z) :=
     metricRowRightInverse_rightInverse h (fun v hv => real_inner_self_pos.mpr hv) (B z) (geo.onto z (inside hz))
-  have proj := buy b Ω K B op inside geo.onto geo.rowSmooth
-    (fun j hp hj z hz => (localBill j hp hj z hz).trans (mul_le_of_le_one_right hMB Δone))
-    (fun z hz => ⟨R z, ContinuousLinearMap.ext (right z hz), geo.inverse z hz⟩)
-  have center : ‖R₀‖ ≤ cap := ((transfer (B c) (R c) (right c hc)).2.2).trans
-    (mul_le_mul_of_nonneg_left ((geo.inverse c hc).trans (le_max_right _ _)) (add_nonneg zero_le_one hR))
-  have paid := physicalHermite_cut_normal_row_variation_price met B c op convex inside hc b bχ
-    first hd fit geo.rowSmooth localBill proj χ cut supp m p L w t Y k hk
+  exact ⟨localBill,fun z hz => ⟨R z,ContinuousLinearMap.ext (right z hz),geo.inverse z hz⟩⟩
+
+private theorem physicalHermite_geometry_cut_price_from_projection
+    (chosen : X → S ≃L[ℝ] StrongDual ℝ S) (B : X → S →L[ℝ] Q) (c : X)
+    {Ω K : Set X} (op : IsOpen Ω) (convex : Convex ℝ K) (inside : K ⊆ Ω) (hc : c ∈ K)
+    (b bχ : Width) {N : ℕ} (first : 1 ≤ N) {d : ℝ} (hd : 0 < d) (fit : d ≤ (b:ℝ))
+    {MB MP Δ R_B Cχ : ℝ} (hMB : 0 ≤ MB) (hΔ : 0 ≤ Δ) (smooth : ContDiffOn ℝ ∞ B Ω)
+    (localBill : ∀ j, 1 ≤ j → j ≤ N → ∀ z ∈ K, (b:ℝ)^j * ‖iteratedFDeriv ℝ j B z‖ ≤ MB*Δ)
+    (proj : ForcingJet N b Ω K (fun z => metricKernelProjection (chosen z) (B z)) MP)
+    (sectionAt : ∃ R : Q →L[ℝ] S, (B c).comp R = ContinuousLinearMap.id ℝ Q ∧ ‖R‖ ≤ R_B)
+    (χ : X → ℝ) (cut : ForcingJet N bχ univ univ χ Cχ) (supp : tsupport χ ⊆ K)
+    (m : ℝ) (p : SchwartzMap X ℝ) (L : StrongDual ℝ S) (w : ℕ) :
+    let x := fun Y : X => c + d • Y
+    let P := fun z => metricKernelProjection (chosen z) (B z)
+    let R₀ := metricRowRightInverse (chosen c) (B c)
+    let cap := (1+MP)*max 0 R_B
+    let rectangle := ∑ i ∈ Finset.range (N+1),
+      (SchwartzMap.seminorm ℝ w i p + 2 * SchwartzMap.seminorm ℝ (w+1) i p +
+        SchwartzMap.seminorm ℝ (w+2) i p)
+    ∀ (t : S) (Y : X) (k : ℕ), k ≤ N →
+      ‖Y‖^w * ‖iteratedFDeriv ℝ k (fun Z =>
+        χ (x Z) * ((m/d) * (p Z * L ((P (x Z)-P c) (R₀ ((B (x Z)-B c) (P (x Z) t))))))) Y‖ ≤
+        ((max 1 (d/(bχ:ℝ)))^N * Cχ) * |m| * ‖L‖ * (((2:ℝ)^N)^4 * cap * MP^2 * MB) *
+          (Δ*d/(b:ℝ)^2) * ‖t‖ * rectangle := by
+  intro x P R₀ cap rectangle t Y k hk
+  obtain ⟨R,right,bound⟩ := sectionAt
+  have centerP : ‖P c‖ ≤ MP := by
+    simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using proj.budget.2.2 0 (Nat.zero_le N) c hc
+  have transfer : R₀ = (ContinuousLinearMap.id ℝ S - P c).comp R := by
+    apply ContinuousLinearMap.ext
+    intro v
+    have restore : B c (R v) = v := DFunLike.congr_fun right v
+    change R₀ v = R v - (R v - R₀ (B c (R v)))
+    rw [restore,sub_sub_cancel]
+  have center : ‖R₀‖ ≤ cap := by
+    rw [transfer]
+    exact ((ContinuousLinearMap.id ℝ S - P c).opNorm_comp_le R).trans
+      (mul_le_mul ((norm_sub_le _ _).trans (add_le_add ContinuousLinearMap.norm_id_le centerP))
+        (bound.trans (le_max_right _ _)) (norm_nonneg R) (add_nonneg zero_le_one proj.budget.2.1))
+  have paid := physicalHermite_cut_row_composition_bound B P R₀ c op convex inside hc b bχ
+    first hd fit smooth localBill proj χ cut supp m p L w t Y k hk
   apply paid.trans
   let pre := ((2:ℝ)^N)^4 * ((max 1 (d/(bχ:ℝ)))^N * Cχ) * |m| * ‖L‖
   have preNN : 0 ≤ pre := by
@@ -3171,6 +3205,44 @@ theorem exists_physicalHermite_geometry_normal_row_variation_price
           (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left center preNN) (sq_nonneg MP))
           (mul_nonneg hMB hΔ)) (div_nonneg hd.le (sq_nonneg _))) (norm_nonneg t)) rectNN
     _ = _ := by dsimp only [pre]; ring
+
+/-- The actual component rows carry an extra factor of Δ at every positive
+order. Use it in the row difference inside the cut normal column, while
+pricing the moving projection before the geometry or the profile is given. -/
+theorem exists_physicalHermite_geometry_normal_row_variation_price
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare X) (met : S ≃L[ℝ] StrongDual ℝ S)
+    (positive : ∀ v : S, v ≠ 0 → 0 < met v v) (Rrows R_B : ℝ) (N : ℕ) (first : 1 ≤ N) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (b : Width) (Ω K : Set X) (Δ : ℝ), 0 ≤ Δ → Δ ≤ 1 →
+      IsOpen Ω → Convex ℝ K → K ⊆ Ω → ∀ (μ cG G₀ F₀ E₀ : ℝ) (G : X → Y₀)
+        (frame : X → Q →L[ℝ] Y₀) (strength : X → Q →L[ℝ] Q),
+      PhysicalSourceRowGeometry tensor μ G frame strength Ω K b Δ N cG G₀ Rrows R_B F₀ E₀ →
+      ∀ c ∈ K, ∀ d : ℝ, 0 < d → d ≤ (b:ℝ) →
+      ∀ (χ : X → ℝ) (bχ : Width) (Cχ : ℝ), ForcingJet N bχ univ univ χ Cχ → tsupport χ ⊆ K →
+      ∀ (m : ℝ) (p : SchwartzMap X ℝ) (L : StrongDual ℝ S) (w : ℕ),
+        let B := physicalMaterialShapeRow tensor μ G frame strength
+        let P := fun z => metricKernelProjection met (B z)
+        let R₀ := metricRowRightInverse met (B c)
+        let x := fun Y : X => c + d • Y
+        let rectangle := ∑ i ∈ Finset.range (N+1),
+          (SchwartzMap.seminorm ℝ w i p + 2 * SchwartzMap.seminorm ℝ (w+1) i p +
+            SchwartzMap.seminorm ℝ (w+2) i p)
+        ∀ (t : S) (Y : X) (k : ℕ), k ≤ N →
+          ‖Y‖^w * ‖iteratedFDeriv ℝ k (fun Z =>
+            χ (x Z) * ((m/d) * (p Z * L ((P (x Z)-P c) (R₀ ((B (x Z)-B c) (P (x Z) t))))))) Y‖ ≤
+            ((max 1 (d/(bχ:ℝ)))^N * Cχ) * |m| * ‖L‖ * C * (Δ*d/(b:ℝ)^2) * ‖t‖ * rectangle := by
+  obtain ⟨MB,hMB,rows⟩ := exists_physicalHermite_geometry_row_cost (q := q) tensor Rrows R_B N
+  obtain ⟨MP,hP,buy⟩ := exists_metricKernelProjection_field_jet_price (n := n) (W := Q)
+    met positive R_B MB N
+  let cap := (1+MP)*max 0 R_B
+  have capNN : 0 ≤ cap := mul_nonneg (add_nonneg zero_le_one hP) (le_max_left _ _)
+  refine ⟨((2:ℝ)^N)^4 * cap * MP^2 * MB, by positivity, ?_⟩
+  intro b Ω K Δ hΔ Δone op convex inside μ cG G₀ F₀ E₀ G frame strength geo c hc d hd fit
+    χ bχ Cχ cut supp m p L w B P R₀ x rectangle t Y k hk
+  obtain ⟨localBill,sections⟩ := rows b Ω K Δ hΔ op inside μ cG G₀ F₀ E₀ G frame strength geo
+  have proj := buy b Ω K B op inside geo.onto geo.rowSmooth
+    (fun j hp hj z hz => (localBill j hp hj z hz).trans (mul_le_of_le_one_right hMB Δone)) sections
+  exact physicalHermite_geometry_cut_price_from_projection (fun _ => met) B c op convex inside hc b bχ
+    first hd fit hMB hΔ geo.rowSmooth localBill proj (sections c hc) χ cut supp m p L w t Y k hk
 
 #print axioms exists_physicalHermite_geometry_normal_row_variation_price
 
@@ -3239,6 +3311,73 @@ theorem exists_physicalHermite_geometry_normal_row_variation_price_all_ranks
   exact mul_le_mul_of_nonneg_left covered preNN
 
 #print axioms exists_physicalHermite_geometry_normal_row_variation_price_all_ranks
+
+/-- The same compact chart menu pays for the physical projection at each
+observation and for its metric right inverse at the center. The fee is
+chosen before the observing chart, affine coordinates and normal dimension. -/
+theorem exists_physicalHermite_metric_menu_normal_row_variation_price
+    {H : Type*} [Fintype H] (tensor : S ≃ₗ[ℝ] SymmetricSquare X)
+    (Rrows R_B : ℝ) (N : ℕ) (first : 1 ≤ N) (U samples : H → Set X)
+    (opened : ∀ h, IsOpen (U h)) (compact : ∀ h, IsCompact (samples h))
+    (body : ∀ h, samples h ⊆ U h) (met : H → X → S ≃L[ℝ] StrongDual ℝ S)
+    (smooth : ∀ h, ContDiffOn ℝ ∞ (fun x => (met h x).toContinuousLinearMap) (U h))
+    (positive : ∀ h z, z ∈ U h → ∀ v : S, v ≠ 0 → 0 < met h z v v) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (q : ℕ) (h : H) (origin : X) (s b : Width) (Ω K : Set X)
+      (chosen : X → S ≃L[ℝ] StrongDual ℝ S) (Δ : ℝ), 0 ≤ Δ → Δ ≤ 1 →
+      (b:ℝ)*(s:ℝ) ≤ 1 → IsOpen Ω → Convex ℝ K → K ⊆ Ω →
+      MapsTo (fun z => origin+(s:ℝ) • z) Ω (U h) →
+      MapsTo (fun z => origin+(s:ℝ) • z) K (samples h) →
+      EqOn (fun z => (chosen z).toContinuousLinearMap)
+        (fun z => (met h (origin+(s:ℝ) • z)).toContinuousLinearMap) Ω →
+      ∀ (μ cG G₀ F₀ E₀ : ℝ) (G : X → Y₀)
+        (frame : X → E q →L[ℝ] Y₀) (strength : X → E q →L[ℝ] E q),
+      PhysicalSourceRowGeometry tensor μ G frame strength Ω K b Δ N cG G₀ Rrows R_B F₀ E₀ →
+      ∀ c ∈ K, ∀ d : ℝ, 0 < d → d ≤ (b:ℝ) →
+      ∀ (χ : X → ℝ) (bχ : Width) (Cχ : ℝ), ForcingJet N bχ univ univ χ Cχ → tsupport χ ⊆ K →
+      ∀ (m : ℝ) (p : SchwartzMap X ℝ) (L : StrongDual ℝ S) (w : ℕ),
+        let B := physicalMaterialShapeRow tensor μ G frame strength
+        let P := fun z => metricKernelProjection (chosen z) (B z)
+        let R₀ := metricRowRightInverse (chosen c) (B c)
+        let x := fun Y : X => c + d • Y
+        let rectangle := ∑ i ∈ Finset.range (N+1),
+          (SchwartzMap.seminorm ℝ w i p + 2 * SchwartzMap.seminorm ℝ (w+1) i p +
+            SchwartzMap.seminorm ℝ (w+2) i p)
+        ∀ (t : S) (Y : X) (k : ℕ), k ≤ N →
+          ‖Y‖^w * ‖iteratedFDeriv ℝ k (fun Z =>
+            χ (x Z) * ((m/d) * (p Z * L ((P (x Z)-P c) (R₀ ((B (x Z)-B c) (P (x Z) t))))))) Y‖ ≤
+            ((max 1 (d/(bχ:ℝ)))^N * Cχ) * |m| * ‖L‖ * C * (Δ*d/(b:ℝ)^2) * ‖t‖ * rectangle := by
+  classical
+  choose rowCost rowNN geometry using fun j : Fin (Module.finrank ℝ S + 1) =>
+    exists_physicalHermite_geometry_row_cost (q := j.val) tensor Rrows R_B N
+  let MB := ∑ i, rowCost i
+  have hMB : 0 ≤ MB := Finset.sum_nonneg fun i _ => rowNN i
+  choose projectionCost projNN field using fun j : Fin (Module.finrank ℝ S + 1) =>
+    exists_compact_metric_menu_projection_jet_price (W := E j.val)
+      R_B MB N U samples opened compact body met smooth positive
+  let MP := ∑ i, projectionCost i
+  have hP : 0 ≤ MP := Finset.sum_nonneg fun i _ => projNN i
+  let cap := (1+MP)*max 0 R_B
+  have capNN : 0 ≤ cap := mul_nonneg (add_nonneg zero_le_one hP) (le_max_left _ _)
+  refine ⟨((2:ℝ)^N)^4 * cap * MP^2 * MB, by positivity, ?_⟩
+  intro q h origin s b Ω K chosen Δ hΔ Δone scale op convex inside maps reached same μ cG G₀ F₀ E₀
+    G frame strength geo c hc d hd fit χ bχ Cχ cut supp m p L w B P R₀ x rectangle t Y k hk
+  have dimension : Module.finrank ℝ (EuclideanSpace ℝ (Fin q)) ≤ Module.finrank ℝ S :=
+    LinearMap.finrank_le_finrank_of_surjective (f := (B c).toLinearMap) (geo.onto c (inside hc))
+  rw [finrank_euclideanSpace_fin] at dimension
+  let j : Fin (Module.finrank ℝ S + 1) := ⟨q,Nat.lt_succ_of_le dimension⟩
+  obtain ⟨bill,sections⟩ := geometry j b Ω K Δ hΔ op inside μ cG G₀ F₀ E₀ G frame strength geo
+  have rowCover : rowCost j ≤ MB := Finset.single_le_sum (fun i _ => rowNN i) (Finset.mem_univ j)
+  have localBill (l : ℕ) (hp : 1 ≤ l) (hl : l ≤ N) (z : X) (hz : z ∈ K) :
+      (b:ℝ)^l * ‖iteratedFDeriv ℝ l B z‖ ≤ MB*Δ :=
+    (bill l hp hl z hz).trans (mul_le_mul_of_nonneg_right rowCover hΔ)
+  have projected := field j h origin s b Ω K chosen B scale op inside maps reached same geo.onto geo.rowSmooth
+    (fun l hp hl z hz => (localBill l hp hl z hz).trans (mul_le_of_le_one_right hMB Δone)) sections
+  have projCover : projectionCost j ≤ MP := Finset.single_le_sum (fun i _ => projNN i) (Finset.mem_univ j)
+  exact physicalHermite_geometry_cut_price_from_projection chosen B c op convex inside hc b bχ
+    first hd fit hMB hΔ geo.rowSmooth localBill (projected.increase projCover) (sections c hc)
+    χ cut supp m p L w t Y k hk
+
+#print axioms exists_physicalHermite_metric_menu_normal_row_variation_price
 
 end VaryingNormalDimension
 
