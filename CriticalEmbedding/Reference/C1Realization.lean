@@ -1187,18 +1187,19 @@ theorem normalEulerNumberOn_eq_of_transverse_normal_sections [T2Space M] [Compac
     have h : (5/6:ℝ) < (j w).1 := by change 5/6 < T w; rw [hw]; norm_num
     filter_upwards [continuous_fst.continuousAt.preimage_mem_nhds (Ioi_mem_nhds h)] with q hq
     exact hright q.1 hq.le q.2)
-  have decideSum {A : Type*} [Fintype A] (q : A → Bool) (v : A → ℤ) :
-      (∑ z, @ite ℤ (q z = true) (instDecidableEqBool (q z) true) (v z) 0) =
-      (∑ z, @ite ℤ (q z = true) (Classical.propDecidable _) (v z) 0) := by
+  have decideSum (t : ℝ) [Fintype ↥(T ⁻¹' ({t} : Set ℝ))]
+      (v : ↥(T ⁻¹' ({t} : Set ℝ)) → ℤ) :
+      (∑ z : ↥(T ⁻¹' ({t} : Set ℝ)), @ite ℤ (label z.val = true)
+        (instDecidableEqBool (label z.val) true) (v z) 0) =
+      (∑ z : ↥(T ⁻¹' ({t} : Set ℝ)), @ite ℤ (label z.val = true)
+        (Classical.propDecidable _) (v z) 0) := by
     apply Finset.sum_congr rfl
     intro z _
-    exact congrArg (fun d : Decidable (q z = true) ↦ @ite ℤ (q z = true) d (v z) 0)
+    exact congrArg (fun d : Decidable (label z.val = true) ↦ @ite ℤ (label z.val = true) d (v z) 0)
       (Subsingleton.elim _ _)
   rw [← hl,← hr]
-  exact (decideSum (fun z : ↥(T ⁻¹' ({0} : Set ℝ)) ↦ label z.val)
-    (fun z : ↥(T ⁻¹' ({0} : Set ℝ)) ↦ o ⟨z.val,u₀ z⟩)).trans ((hbalance u₀ u₁ hu₀ hu₁ true).trans
-      (decideSum (fun z : ↥(T ⁻¹' ({1} : Set ℝ)) ↦ label z.val)
-        (fun z : ↥(T ⁻¹' ({1} : Set ℝ)) ↦ o ⟨z.val,u₁ z⟩)).symm)
+  exact (decideSum 0 (fun z : ↥(T ⁻¹' ({0} : Set ℝ)) ↦ o ⟨z.val,u₀ z⟩)).trans
+    ((hbalance u₀ u₁ hu₀ hu₁ true).trans (decideSum 1 (fun z : ↥(T ⁻¹' ({1} : Set ℝ)) ↦ o ⟨z.val,u₁ z⟩)).symm)
 
 /-- In odd dimension every transverse section of the normal bundle of a compact
 immersion has signed count zero on each clopen part, including each component. -/
