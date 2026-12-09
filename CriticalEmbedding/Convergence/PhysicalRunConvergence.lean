@@ -243,6 +243,25 @@ local notation "IM" => 𝓘(ℝ,X)
 local notation "IY" => 𝓘(ℝ,Y)
 local notation "State" => PhysicalIterationState (n := n) (M := M)
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup physicalMetricFiberSeminorm
+attribute [local instance 2400] physicalMetricFiberNorm physicalTangentDualContinuousAdd
+
+private local instance (priority := 2450) runTangentGroup
+    [bundle : RiemannianBundle (TangentSpace IM : M → Type _)] (x : M) :
+    NormedAddCommGroup (TangentSpace IM x) :=
+  (bundle.g.toCore x).toNormedAddCommGroupOfTopology
+    (bundle.g.continuousAt x) (bundle.g.isVonNBounded x)
+
+private local instance (priority := 2450) runTangentInner
+    [bundle : RiemannianBundle (TangentSpace IM : M → Type _)] (x : M) :
+    InnerProductSpace ℝ (TangentSpace IM x) :=
+  .ofCoreOfTopology (bundle.g.toCore x) (bundle.g.continuousAt x) (bundle.g.isVonNBounded x)
+
+private local instance (priority := 2450) runTangentENorm
+    [RiemannianBundle (TangentSpace IM : M → Type _)] (x : M) : ENorm (TangentSpace IM x) :=
+  (show ESeminormedAddMonoid (TangentSpace IM x) from
+    SeminormedAddGroup.toESeminormedAddMonoid).toENorm
+
 /-- Restrict each analytic budget by the installed amplitude. The cap at grade zero
 still pays this same amplitude, and every subsequent request meets both bounds
 used by the material producer on the installed map. -/
@@ -413,7 +432,9 @@ theorem physicalRunConvergence_of_physical_run_with_metric
       (Endpoint.scheduled_block_cover entry strict hzero) books jets μ hμ h (hpos 0) (state 0).small
       (fun j ↦ (legal j).amplitude) (original_basis_bounds_of_fixed_chart g F μ hμ h hpos residual)
       project _ _ fees.valueNonneg fees.derivativeSummable fees.valueSummable derivativeBudget valueBudget
-      fees.valueStep (by simpa only [Function.comp_def,F,hstart] using height) reserve separation fees.derivativeStep
+      fees.valueStep (by
+        simp only [Function.comp_def,F,hstart] at height ⊢
+        with_unfolding_all exact height) reserve separation fees.derivativeStep
   refine ⟨witness,charts,?_⟩
   have hσ : 0 ≤ σ := mul_nonneg s.property.le hμ.le
   have hv : 0 ≤ value := mul_nonneg (norm_nonneg project) (mul_nonneg hprice.le hσ)
@@ -534,7 +555,7 @@ theorem exists_guarded_quartic_run_with_metric {a : ℕ}
   let ρ := min cap allowance
   have hρ : 0 < ρ := lt_min hcap positive
   have allowed : ρ ≤ cap := min_le_left _ _
-  refine ⟨cb,db,upper,floor,ρ,raw,hu,hf,hρ,allowed.trans capSmall,?_⟩
+  refine ⟨cb,db,upper,floor,ρ,(by with_unfolding_all exact raw),hu,hf,hρ,allowed.trans capSmall,?_⟩
   refine fun B grades heps β analytic ha hβ0 hβ c s hs observe μ hμ hμ1 Fstar smooth installed relative
     h hp hsmall entrance solve ↦ ?_
   let σ := (s : ℝ)*μ
@@ -542,7 +563,7 @@ theorem exists_guarded_quartic_run_with_metric {a : ℕ}
   let start : State := PhysicalIterationState.first h hp hsmall
   obtain ⟨entry,state,zero,strict,initial,legal,lowBound,_⟩ :=
     generate ρ hρ allowed B grades heps β analytic ha hβ0 hβ c s hs observe μ hμ hμ1 Fstar smooth
-      installed relative h hp hsmall entrance solve
+      installed relative h hp hsmall entrance (by with_unfolding_all exact solve)
   have under (r : ℕ) : threshold r ≤ movementThreshold (B r).velocityPrice ρ hρ r :=
     (physicalUniformThreshold_spec A B analytic ρ hρ ha r).2.2.2
   have paid (u : ℝ) (small : u ≤ 1) : ‖project‖*(price*u)*(ρ/4) ≤ (‖project‖*price)*allowance := by
@@ -550,8 +571,10 @@ theorem exists_guarded_quartic_run_with_metric {a : ℕ}
       ((show ρ/4 ≤ ρ by linarith).trans (min_le_right cap allowance)) (by positivity) (mul_nonneg (norm_nonneg project) hprice.le)
   have height : Reference.Draft.heightMargins (project ∘ installedPosition Fstar start.position σ) d (cb/2) (db/2) := by
     have held := installed.heightMargins raw (half_lt_self raw.1) (show 2*(db/4) < db by linarith [raw.2.1])
-    simpa only [start,PhysicalIterationState.first,installedPosition,smul_zero,add_zero,Function.comp_def,
-      show cb-cb/2 = cb/2 by ring,show db-2*(db/4) = db/2 by ring] using held
+    simp only [start,PhysicalIterationState.first,installedPosition,smul_zero,add_zero,Function.comp_def,
+      show cb-cb/2 = cb/2 by ring,show db-2*(db/4) = db/2 by ring] at held ⊢
+    dsimp only [d]
+    with_unfolding_all exact held
   refine ⟨entry,state,zero,strict,initial,legal,lowBound,?_⟩
   exact physicalRunConvergence_of_physical_run_with_metric A B g auxiliary Fstar smooth grades heps
     β threshold hβ0 hβ ρ hρ under c s hs μ hμ hμ1 entry zero strict start state initial legal project
@@ -655,8 +678,7 @@ theorem exists_physicalInstallationTo_of_preserved_height {a : ℕ}
       exact contMDiff_const
     derivativeBound := by
       intro j hj x
-      change ‖mfderiv IM 𝓘(ℝ,E a) (project ∘ U j) x‖ ≤ 0
-      simp only [zero j hj,mfderiv_const,norm_zero,le_refl]
+      simp only [zero j hj,mfderiv_const,norm_zero,Pi.zero_apply,le_refl]
     valueBound := by
       intro j hj x
       have eq : project (U j x) = 0 := congrFun (zero j hj) x
@@ -884,7 +906,8 @@ theorem exists_native_installation_guarded_quartic_run_with_metric {a : ℕ}
     rw [firstHeight]
     exact margins
   obtain ⟨I,length,path,moves,smooth,relative,scales⟩ :=
-    buy F debit width slope cost m J μ rawSmooth initialHeight grade hμ hμ1 slopes widths steps paid source errors
+    buy F debit width slope cost m J μ rawSmooth (by with_unfolding_all exact initialHeight)
+      grade hμ hμ1 slopes widths steps paid source errors
   have installed : Endpoint.FiniteInstallationTo auxiliary H project (F m) (cb/2) (db/4) := by
     rw [← firstHeight]
     exact I
@@ -1013,7 +1036,13 @@ theorem physicalInstallationNativeCost_le_of_chart_bounds (A : BufferedScalarAtl
       slope⁻¹ • fderiv ℝ G z := by
     calc
       _ = ((s:ℝ)*slope)⁻¹ • (fderiv ℝ G z).comp scale := by
-        simpa only [Endpoint.nativeInstallationDisplacement,zero_add] using chain
+        have same : Endpoint.nativeInstallationDisplacement f e 0 s slope =
+            ((s:ℝ)*slope)⁻¹ • (G ∘ (scale : X → X)) := by
+          funext y
+          change _ • f (e.symm ((0:X)+(s:ℝ) • y)) = _ • f (e.symm ((s:ℝ) • y))
+          rw [zero_add]
+        rw [same]
+        exact chain
       _ = _ := by
         apply ContinuousLinearMap.ext
         intro v
@@ -1079,8 +1108,9 @@ theorem exists_physicalInstallation_chart_amplitude (A : BufferedScalarAtlas «�
   have den : 0 < 1+total := by linarith
   refine ⟨allowance/(1+total),div_pos allow den,?_⟩
   intro a small F width slope smooth pos raw
-  let deriv := fun j ↦ a * rate j
-  let value := fun j ↦ (⟨(width j:ℝ),(width j).property.le⟩ : ℝ≥0) * deriv j
+  let deriv : ℕ → NNReal := fun j ↦ a * rate j
+  let value : ℕ → NNReal := fun j ↦
+    ⟨(width j:ℝ)*(deriv j:ℝ), mul_nonneg (width j).property.le (deriv j).property⟩
   have estimate := physicalInstallationDerivativeCost_le_of_chart_bounds A F m width slope value deriv
     smooth pos raw
   have cancel (j : ℕ) : max ((value j:ℝ)/(width j:ℝ)) (deriv j:ℝ) = (a:ℝ) * rate j := by
@@ -1125,15 +1155,21 @@ theorem physicalInstallationNativeSteps_of_smooth_prefix (A : BufferedScalarAtla
     have composed : ContDiffOn ℝ ∞ ((f ∘ ((A.chart i).symm : X → M)) ∘ scale) domain :=
       chart.comp ds.contDiffOn (fun _ h ↦ h)
     have hu : ContDiffOn ℝ ∞ (u i) domain := by
-      simpa only [u,Endpoint.nativeInstallationDisplacement,zero_add,scale,Function.comp_def] using
-        (ContDiffOn.const_smul (((s:ℝ)*slope j)⁻¹) composed)
+      have same : u i = ((s:ℝ)*slope j)⁻¹ • ((f ∘ ((A.chart i).symm : X → M)) ∘ scale) := by
+        funext y
+        change _ • f ((A.chart i).symm ((0:X)+(s:ℝ) • y)) = _ • f ((A.chart i).symm ((s:ℝ) • y))
+        rw [zero_add]
+      rw [same]
+      exact ContDiffOn.const_smul _ composed
     have hd : ContDiffOn ℝ ∞ (fderiv ℝ (u i)) domain := hu.fderiv_of_isOpen op (by simp)
     have lands : MapsTo rescale (tsupport (A.cutoff i)) domain := by
       intro z hz
       change (s:ℝ) • ((s:ℝ)⁻¹ • z) ∈ (A.chart i).target
       simpa only [smul_smul,mul_inv_cancel₀ s.property.ne',one_smul] using A.supportCutoff i hz
-    exact (A.compactCutoff i).image_of_continuousOn
-      ((hu.continuousOn.comp dr.continuousOn lands).norm.max (hd.continuousOn.comp dr.continuousOn lands).norm)
+    apply (A.compactCutoff i).image_of_continuousOn
+    intro z hz
+    exact Filter.Tendsto.max ((hu.continuousOn.comp dr.continuousOn lands).norm z hz)
+      ((hd.continuousOn.comp dr.continuousOn lands).norm z hz)
   have paid : ∀ v ∈ prices, v ≤ sSup prices := fun _ hv ↦ le_csSup compact.bddAbove hv
   refine ⟨paid 0 (Set.mem_insert _ _),?_⟩
   intro x
@@ -1254,9 +1290,10 @@ theorem exists_small_residual_graph_with_metric_bounds (hn : 7 ≤ n) (g : Refer
       calc
         _ = inducedMetric (I := IM) graph x v v :=
           Reference.inducedMetric_linear_isometry coordinates (smoothGraph.mdifferentiableAt (by simp)) v v
-        _ = _ := by simpa only [one_pow,one_mul] using
-            Reference.inducedMetric_referenceGraph (hu.mdifferentiableAt (by simp))
-              (heightSmooth.mdifferentiableAt (by simp)) (1:ℝ) v v
+        _ = _ := by
+          simpa only [one_pow,one_mul] using
+            (Reference.inducedMetric_referenceGraph (hu.mdifferentiableAt (by simp))
+              (heightSmooth.mdifferentiableAt (by simp)) (1:ℝ) v v)
     have residual : originalResidual g Fstar x v v =
         reserved.inner x v v - inducedMetric (I := IM) u x v v := by
       change g.inner x v v - inducedMetric (I := IM) Fstar x v v =
@@ -1327,7 +1364,8 @@ theorem PhysicalEntryAtScale.originalTransferDemand_jet {A : BufferedScalarAtlas
       (chartTensorField e (originalTransferDemand g Fstar ((s : ℝ)*μ) h).val) e.target := by
     change ContDiffOn ℝ ∞ (chartTensorField e (h⁻¹ • ((((s : ℝ)*μ)^2)⁻¹ • originalResidual g Fstar))) e.target
     rw [chartTensorField_smul,chartTensorField_smul]
-    exact ((chartTensorField_originalResidual_contDiffOn e maximal g Fstar smooth).const_smul _).const_smul _
+    exact ((chartTensorField_originalResidual_contDiffOn e maximal g Fstar smooth).const_smul
+      ((((s : ℝ)*μ)^2)⁻¹)).const_smul (h⁻¹ : ℝ)
   refine ⟨regular,regular.of_le (by simp),zero_le_one,?_⟩
   intro k hk y hy
   have physical : c i + (s:ℝ) • y ∈ tsupport (A.cutoff i) := by
@@ -1431,9 +1469,9 @@ theorem exists_short_seed_guarded_run_with_late_blocks (hn : 7 ≤ n)
     change |g.inner x v v - inducedMetric (I := IM) Fstar x v v| ≤ _
     rw [abs_of_nonneg (sub_nonneg.mpr upper)]
     linarith only [lower]
-  have square : C^2 ≤ P^2 := (sq_le_sq₀ hC.le hP.le).mpr (le_max_right _ _)
-  have paid : η*C^2 ≤ h := calc
-    η*C^2 ≤ η*(2*P^2) := mul_le_mul_of_nonneg_left (by linarith only [square,sq_nonneg P]) hη.le
+  have squareBound : C ^ 2 ≤ P ^ 2 := (sq_le_sq₀ hC.le hP.le).mpr (le_max_right _ _)
+  have paid : η * C ^ 2 ≤ h := calc
+    η * C ^ 2 ≤ η*(2*P^2) := mul_le_mul_of_nonneg_left (by linarith only [squareBound,sq_nonneg P]) hη.le
     _ = h := div_mul_cancel₀ h denom.ne'
   have zeroOrder := chartPrice Fstar 1 η h hη.le hp.le paid
     (fun x v ↦ by simpa only [one_pow,div_one] using accurate x v)
@@ -1646,7 +1684,7 @@ theorem exists_short_seed_native_installation_run_with_metric (hn : 7 ≤ n)
         ∃ η allowance : ℝ, 0 < η ∧ 0 < allowance ∧ ∀ (later : ℕ → M → Y)
           (debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M)
           (width : ℕ → {r : ℝ // 0 < r}) (slope : ℕ → ℝ) (m J : ℕ) (μ : ℝ),
-          let F : ℕ → M → Y := fun | 0 => seed | i+1 => later i
+          let F : ℕ → M → Y := fun i ↦ Nat.casesOn i seed later
           let cost := fun i ↦ physicalInstallationNativeCost A (F (i+1)-F i) (width i) (slope i)
           (∀ i < m, ContMDiff IM IY ∞ (later i)) → (B 0).grade ≤ J →
           0 < μ → μ ≤ 1 → (∀ i < m, 0 < slope i) → (∀ i < m, (width i : ℝ) ≤ 1) →
@@ -1692,11 +1730,11 @@ theorem exists_short_seed_native_installation_run_with_metric (hn : 7 ≤ n)
   obtain ⟨η,allowance,hη,allow,install⟩ := run B grades heps β analytic ha hβ0 hβ
   refine ⟨η,allowance,hη,allow,?_⟩
   intro later debit width slope m J μ F cost regular grade hμ hμ1 slopes widths
-  have prefix (i : ℕ) (hi : i ≤ m) : ContMDiff IM IY ∞ (F i) := by
+  have prefixSmooth (i : ℕ) (hi : i ≤ m) : ContMDiff IM IY ∞ (F i) := by
     cases i with
     | zero => exact smoothSeed
     | succ i => exact regular i (by omega)
-  have steps := physicalInstallationNativeSteps_of_smooth_prefix A F m width slope prefix
+  have steps := physicalInstallationNativeSteps_of_smooth_prefix A F m width slope prefixSmooth
     (fun j hj ↦ (slopes j hj).ne')
   exact install F debit width slope cost m J μ read smoothSeed grade hμ hμ1 slopes widths steps
 
@@ -1728,7 +1766,7 @@ theorem exists_short_seed_chart_priced_run_with_metric (hn : 7 ≤ n)
           ∀ a : ℝ≥0, (a:ℝ) ≤ ampCap → ∀ (later : ℕ → M → Y)
           (debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M)
           (width : ℕ → {r : ℝ // 0 < r}) (slope : ℕ → ℝ) (J : ℕ) (μ : ℝ),
-          let F : ℕ → M → Y := fun | 0 => seed | i+1 => later i
+          let F : ℕ → M → Y := fun i ↦ Nat.casesOn i seed later
           (∀ i < m, ContMDiff IM IY ∞ (later i)) → (B 0).grade ≤ J →
           0 < μ → μ ≤ 1 → (∀ i < m, 0 < slope i) → (∀ i < m, (width i : ℝ) ≤ 1) →
           (∀ j < m, ∀ i z, z ∈ tsupport (A.cutoff i) →
@@ -1773,11 +1811,11 @@ theorem exists_short_seed_chart_priced_run_with_metric (hn : 7 ≤ n)
   obtain ⟨ampCap,hcap,buy⟩ := exists_physicalInstallation_chart_amplitude A m rate allow
   refine ⟨ampCap,hcap,?_⟩
   intro a small later debit width slope J μ F regular grade hμ hμ1 slopes widths measured source errors
-  have prefix (i : ℕ) (hi : i ≤ m) : ContMDiff IM IY ∞ (F i) := by
+  have prefixSmooth (i : ℕ) (hi : i ≤ m) : ContMDiff IM IY ∞ (F i) := by
     cases i with
     | zero => exact smooth
     | succ i => exact regular i (by omega)
-  have paid := buy a small F width slope prefix slopes measured
+  have paid := buy a small F width slope prefixSmooth slopes measured
   obtain ⟨I,length,path,moves,scales⟩ :=
     install later debit width slope m J μ regular grade hμ hμ1 slopes widths paid source errors
   refine ⟨I,length,path,moves,?_⟩
