@@ -1,5 +1,5 @@
 import CriticalEmbedding.Coefficients.SingularPrismNaturality
-import CriticalEmbedding.Coefficients.ResidualPatchOrientation
+import CriticalEmbedding.Coefficients.LocalRelativeHomology
 
 /-!
 # Relative prisms on original parameter pairs
@@ -17,8 +17,7 @@ namespace CriticalEmbedding.Coefficients.RelativeNormalPrism
 
 open CategoryTheory CategoryTheory.Limits HomologicalComplex Function Set
 open SingularChainComparison SingularSubdivision.Realization EquivariantSingularHomotopy
-open LocalRelativeHomology NormalDisk ResidualHomologyPatch ResidualPatchOrientation
-open FlagStarRows.ClosedIncidence ResidualChartTransition
+open LocalRelativeHomology NormalDisk
 open scoped Classical Topology
 
 local notation "K" P => SingularChainComparison.relative P

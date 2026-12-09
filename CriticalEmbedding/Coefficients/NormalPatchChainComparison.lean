@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.RelativeNormalPrism
+import CriticalEmbedding.Coefficients.ResidualPatchOrientation
 
 /-!
 # Chain comparison inside a genuine common normal carrier
