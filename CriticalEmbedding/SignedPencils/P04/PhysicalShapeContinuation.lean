@@ -399,7 +399,29 @@ theorem schwartz_seminorm_postcompCLM_le {D F G : Type*}
     _ = ‖T‖ * (‖y‖ ^ k * ‖iteratedFDeriv ℝ n f y‖) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left (SchwartzMap.le_seminorm ℝ k n f y) (norm_nonneg T)
 
-set_option backward.isDefEq.respectTransparency false in
+private theorem harmonic_postcomp_seminorm_bounds {D F G : Type*}
+    [NormedAddCommGroup D] [NormedSpace ℝ D] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup G] [NormedSpace ℝ G] (T : F →L[ℝ] G) {price : ℝ}
+    (bound : ContinuousLinearMap.opNorm (E := F) (F := G) (σ₁₂ := RingHom.id ℝ) T ≤ price)
+    (m : ℝ) (er ei : SchwartzMap D F) :
+    ∀ k n : ℕ,
+      SchwartzMap.seminorm ℝ k n (m⁻¹ • SchwartzMap.postcompCLM T ei) ≤
+        |m|⁻¹ * price * SchwartzMap.seminorm ℝ k n ei ∧
+      SchwartzMap.seminorm ℝ k n ((-m⁻¹) • SchwartzMap.postcompCLM T er) ≤
+        |m|⁻¹ * price * SchwartzMap.seminorm ℝ k n er := by
+  intro k n
+  have estimate (c : ℝ) (f : SchwartzMap D F) :
+      SchwartzMap.seminorm ℝ k n (c • SchwartzMap.postcompCLM T f) ≤
+        ‖c‖ * price * SchwartzMap.seminorm ℝ k n f := by
+    rw [map_smul_eq_mul, mul_assoc]
+    apply mul_le_mul_of_nonneg_left _ (norm_nonneg c)
+    exact (schwartz_seminorm_postcompCLM_le T f k n).trans
+      (mul_le_mul_of_nonneg_right bound (apply_nonneg _ _))
+  have hn : ‖m⁻¹‖ = |m|⁻¹ := by rw [norm_inv, Real.norm_eq_abs]
+  have hneg : ‖-m⁻¹‖ = |m|⁻¹ := (norm_neg _).trans hn
+  exact ⟨by simpa only [hn] using estimate m⁻¹ ei,
+    by simpa only [hneg] using estimate (-m⁻¹) er⟩
+
 /-- The fixed section solves the two original compatible residuals at a nonzero harmonic.
 Every Schwartz seminorm of the resulting amplitudes uses the same section bound. -/
 theorem mixedStressPencil_schwartz_section_estimates (j : S ≃ₗ[ℝ] SymmetricSquare V)
@@ -419,23 +441,13 @@ theorem mixedStressPencil_schwartz_section_estimates (j : S ≃ₗ[ℝ] Symmetri
       SchwartzMap.seminorm ℝ k n a ≤ |m|⁻¹ * price * SchwartzMap.seminorm ℝ k n ei ∧
       SchwartzMap.seminorm ℝ k n b ≤ |m|⁻¹ * price * SchwartzMap.seminorm ℝ k n er := by
   intro post a b
-  have estimate (c : ℝ) (f : SchwartzMap V (StrongDual ℝ C.ker)) (k n : ℕ) :
-      SchwartzMap.seminorm ℝ k n (c • post f) ≤
-        ‖c‖ * price * SchwartzMap.seminorm ℝ k n f := by
-    rw [map_smul_eq_mul, mul_assoc]
-    apply mul_le_mul_of_nonneg_left _ (norm_nonneg c)
-    exact (schwartz_seminorm_postcompCLM_le (D := V) (F := StrongDual ℝ C.ker)
-      (G := StrongDual ℝ V) (by with_unfolding_all exact T) f k n).trans
-      (mul_le_mul_of_nonneg_right bound (apply_nonneg _ _))
   constructor
   · intro y
     constructor <;> simp [a, b, post, SchwartzMap.postcompCLM_apply, map_smul, smul_smul, hm,
       right _ (her y), right _ (hei y)]
-  · intro k n
-    have hn : ‖m⁻¹‖ = |m|⁻¹ := by rw [norm_inv, Real.norm_eq_abs]
-    have hneg : ‖-m⁻¹‖ = |m|⁻¹ := (norm_neg _).trans hn
-    exact ⟨by simpa only [a, hn] using estimate m⁻¹ ei k n,
-      by simpa only [b, hneg] using estimate (-m⁻¹) er k n⟩
+  · exact harmonic_postcomp_seminorm_bounds (D := V) (F := StrongDual ℝ C.ker)
+      (G := StrongDual ℝ V) (by with_unfolding_all exact T) (price := price)
+      (by with_unfolding_all exact bound) m er ei
 
 end UniformMixedSection
 
