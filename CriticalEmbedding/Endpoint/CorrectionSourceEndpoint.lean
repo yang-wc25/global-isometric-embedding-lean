@@ -34,6 +34,13 @@ local notation "V" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ, X)
 local notation "IV" => 𝓘(ℝ, V)
 local notation "MetricData" => Reference.Draft.Metric n M
+
+@[reducible] private local instance (priority := 2500) correctionSourceRiemannianENorm
+    [RiemannianBundle (TangentSpace IM : M → Type _)] (x : M) :
+    ENorm (TangentSpace IM x) :=
+  letI : NormedAddCommGroup (TangentSpace IM x) :=
+    Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal x
+  SeminormedAddGroup.toESeminormedAddMonoid.toENorm
 local notation "State" => PhysicalIterationState (n := n) (M := M)
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
@@ -282,7 +289,7 @@ theorem reached_weight_amplitude_le_initial {A : BufferedScalarAtlas «ι» n M}
       (finiteExitCap A B analytic ρ hρ) ρ).Reached record (PhysicalIterationState.first h hp hsmall) r p) :
     p.amplitude ≤ h := by
   let «D» := finiteExitSystem A c s hs B.block g Fstar ((s : ℝ)*μ) β (finiteExitCap A B analytic ρ hρ) ρ
-  obtain ⟨j,_,power⟩ := LocalCorrectionSystem.Reached.amplitude_power (D := «D»)
+  obtain ⟨j,_,power⟩ := LocalCorrectionSystem.Reached.amplitude_power
     (start := PhysicalIterationState.first h hp hsmall) hp.le
     (fun r p q op ↦ (show PhysicalFiniteStep A c s hs B.block g Fstar ((s : ℝ)*μ) β
       (finiteExitCap A B analytic ρ hρ) ρ r p q from op).amplitude) chain
