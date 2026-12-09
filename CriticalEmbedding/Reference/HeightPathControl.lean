@@ -419,7 +419,7 @@ private theorem eventually_euclidean_compact_move (a : E n) :
       right
       change k < ‖ContinuousLinearMap.id ℝ (E n)‖₊⁻¹
       simpa using hk
-  let h := hap.toHomeomorph hthreshold
+  let h := hap.toHomeomorph f hthreshold
   have hgs : ContDiff ℝ ∞ g := hη.smul contDiff_const
   have hfs : ContDiff ℝ ∞ f := contDiff_id.add hgs
   let Df := fun z ↦ ContinuousLinearMap.id ℝ (E n) + fderiv ℝ g z
