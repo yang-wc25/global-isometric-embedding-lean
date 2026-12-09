@@ -47,7 +47,9 @@ private theorem chart_product_volume_null {p q m : ℕ} (h : m < p+q)
       _ = _ := Real.dimH_univ_eq_finrank _
   have hlt : dimH (g '' O) < (finrank ℝ A : ℝ≥0) :=
     hb.trans_lt (by exact_mod_cast hdim)
-  exact (Measure.absolutelyContinuous_isAddHaarMeasure (volume : Measure A)
+  rw [Measure.volume_eq_prod (RealChartSpace p) (RealChartSpace q)]
+  exact (Measure.absolutelyContinuous_isAddHaarMeasure
+    ((volume : Measure (RealChartSpace p)).prod (volume : Measure (RealChartSpace q)))
     (μH[finrank ℝ A] : Measure A)) (hausdorffMeasure_of_dimH_lt hlt)
 
 /-- The family of available readings is fixed before the parameter is
@@ -83,8 +85,7 @@ theorem ae_joint_minor_fibers_null {I : Type*} [Countable I] {p q : ℕ}
       ∀ i, z ∉ jointMinorImage (O i) (parameter i) (directions i) s := by
     apply ae_all_iff.mpr
     intro i
-    apply ae_iff.mpr
-    simpa only [not_not] using hj i
+    exact measure_eq_zero_iff_ae_notMem.mp (hj i)
   exact Measure.ae_ae_of_ae_prod havoid
 
 end JointNull
@@ -105,27 +106,23 @@ theorem finiteMinorReading_exists_surjective (D : T →L[ℝ] X) (hD : Function.
   let scores := fun i => pull (b i)
   let A := range scores
   have honto : Function.Surjective pull := LinearMap.dualMap_surjective_of_injective hD
-  have hspan : span ℝ A = ⊤ := by
-    have hr : A = pull '' range b := by
-      ext v
-      constructor
-      · rintro ⟨i,rfl⟩
-        exact ⟨b i,⟨i,rfl⟩,rfl⟩
-      · rintro ⟨_,⟨i,rfl⟩,rfl⟩
-        exact ⟨i,rfl⟩
+  have hspan : Submodule.span ℝ A = ⊤ := by
+    have hr : A = pull '' range b := Set.range_comp pull b
     rw [hr,← Submodule.map_span,b.span_eq,Submodule.map_top,LinearMap.range_eq_top.mpr honto]
   obtain ⟨f,hf,_,hi⟩ := Submodule.exists_fun_fin_finrank_span_eq ℝ A
   choose j hj using hf
-  have hd : finrank ℝ T = finrank ℝ (span ℝ A) := by
+  have hd : finrank ℝ T = finrank ℝ (Submodule.span ℝ A) := by
     rw [hspan,finrank_top,Subspace.dual_finrank_eq]
   let e := finCongr hd
   let s := j ∘ e
   have hind : LinearIndependent ℝ (fun i => scores (s i)) := by
-    simpa only [s,Function.comp_def,hj] using hi.comp e e.injective
+    change LinearIndependent ℝ (fun i => scores (j (e i)))
+    with_unfolding_all
+      simpa only [Function.comp_def,hj] using hi.comp e e.injective
   have hf' : LinearIndependent ℝ (fun i z => scores (s i) z) :=
     hind.map' (LinearMap.ltoFun ℝ T ℝ ℝ) (LinearMap.ker_eq_bot.mpr DFunLike.coe_injective)
   have h := span_flip_eq_top_iff_linearIndependent.mpr hf'
-  change span ℝ ((LinearMap.pi fun i => scores (s i)).range : Set (RealChartSpace (finrank ℝ T))) = ⊤ at h
+  change Submodule.span ℝ ((LinearMap.pi fun i => scores (s i)).range : Set (RealChartSpace (finrank ℝ T))) = ⊤ at h
   have hs : Function.Surjective (LinearMap.pi fun i => scores (s i)) :=
     LinearMap.range_eq_top.mp (by simpa only [Submodule.span_eq] using h)
   exact ⟨s,hs⟩

@@ -70,6 +70,7 @@ local notation "W₀" => measuredHeldForms b B
 local notation "C₀" => measuredHeldResidual b B (D.domRestrict B.ker)
 local notation "M" => mixedStressRieszPencil j C
 
+include a in
 /-- Equivalence between the true restricted angular normal in the installed
 full shape and the array of the material evaluations in the held kernels. -/
 theorem installed_schur_onto_iff_framed {ι κ : Type*} [Fintype ι] [Fintype κ]
@@ -78,7 +79,7 @@ theorem installed_schur_onto_iff_framed {ι κ : Type*} [Fintype ι] [Fintype κ
     Function.Surjective ((rankQNormalBlock (M u)).comp ((M).comp P.subtypeL)) ↔
       Function.Surjective (restrictedCubicSchur W₀ P (fun i => ((L i : (C₀).ker) : W₀))
         (fun t => (R t : Cov))) := by
-  let Lh := L.map (a.groupLeft u).symm
+  let Lh := L.map (installedGroupLeftEquiv a u).symm
   let Rh := R.map (installedGroupRightEquiv a u)
   let e := normalFrameEntries Lh Rh
   let N := (rankQNormalBlock (M u)).comp ((M).comp P.subtypeL)
@@ -107,11 +108,12 @@ theorem installed_schur_onto_iff_framed {ι κ : Type*} [Fintype ι] [Fintype κ
     obtain ⟨p,hp⟩ := hs (e y)
     exact ⟨p,e.injective ((h p).trans hp)⟩
 
+include a in
 /-- A point of the actual Schur failure cone supplies a nonzero witness
 for the original symmetric rows in the very same material kernel. -/
 theorem installed_schurFailure_witness {r : ℕ} (P : Submodule ℝ Cov) (u : Cov)
     (L : Basis (Fin r) ℝ (leftAt W₀ C₀ u)) (R : Basis (Fin r) ℝ (rightAt W₀ C₀ u))
-    (hu : u ∈ schurFailureCone M ((M).comp P.subtypeL)) :
+    (hu : u ∈ schurFailureCone (P := ↥P) M ((M).comp (P.subtypeL : P →L[ℝ] Cov))) :
     ∃ Λ : Matrix (Fin r) (Fin r) ℝ, Λ ≠ 0 ∧
       schurWitnessEquation W₀ P (fun i => ((L i : (C₀).ker) : W₀)) (rightAt W₀ C₀ u) R Λ = 0 := by
   apply exists_nonzero_witness_of_schur_failure
@@ -130,6 +132,7 @@ def InstalledSchurFailureTuple {r G : ℕ} (P : Submodule ℝ Cov) (u : Fin G �
     ∀ g, Λ g ≠ 0 ∧ schurWitnessEquation W₀ P (fun i => ((L g i : (C₀).ker) : W₀))
       (rightAt W₀ C₀ (u g)) (R g) (Λ g) = 0
 
+include a in
 /-- All normalized failed directions at the given corank are covered.
 Every branch whose dimension exceeds the two directness budgets supplies
 an open, immersed product of actual original incidence tuples. -/
@@ -141,7 +144,7 @@ theorem installed_schurFailure_branch_fibers {r G : ℕ} (P : Submodule ℝ Cov)
     let e := b.equivFun.toContinuousLinearEquiv
     ∃ (I : Type) (_ : Countable I) (B₀ : I → RealAnalyticBranch n),
       {x : RealChartSpace n | x j₀ = 1 ∧ finrank ℝ (M (e.symm x)).ker = r ∧
-        e.symm x ∈ schurFailureCone M ((M).comp P.subtypeL)} = (⋃ i, (B₀ i).image) ∧
+        e.symm x ∈ schurFailureCone (P := ↥P) M ((M).comp (P.subtypeL : P →L[ℝ] Cov))} = (⋃ i, (B₀ i).image) ∧
       ∀ i, (B₀ i).domain.Nonempty → r*G+finrank ℝ Cov < (B₀ i).dim+k →
         r*G+J < (B₀ i).dim →
         let T := fun z : Fin G → RealChartSpace (B₀ i).dim => fun g => e.symm ((B₀ i).map (z g))
@@ -153,13 +156,15 @@ theorem installed_schurFailure_branch_fibers {r G : ℕ} (P : Submodule ℝ Cov)
   letI : AddCommGroup W₀ := Module.addCommMonoidToAddCommGroup ℝ
   let e := b.equivFun.toContinuousLinearEquiv
   let A := (M).comp e.symm.toContinuousLinearMap
-  obtain ⟨I,hI,B₀,hB⟩ := schurFailureCone_normalized_branches A ((M).comp P.subtypeL) j₀ r
+  obtain ⟨I,hI,B₀,hB⟩ := schurFailureCone_normalized_branches (P := ↥P)
+    A ((M).comp (P.subtypeL : P →L[ℝ] Cov)) j₀ r
   refine ⟨I,hI,B₀,hB,?_⟩
   intro i hne hleft hright
   let φ := e.symm ∘ (B₀ i).map
   let ell := (ContinuousLinearMap.proj j₀ : RealChartSpace n →L[ℝ] ℝ).comp e.toContinuousLinearMap
   have hpt (v) (hv : v ∈ (B₀ i).domain) :
-      (B₀ i).map v j₀ = 1 ∧ finrank ℝ (M (φ v)).ker = r ∧ φ v ∈ schurFailureCone M ((M).comp P.subtypeL) := by
+        (B₀ i).map v j₀ = 1 ∧ finrank ℝ (M (φ v)).ker = r ∧
+          φ v ∈ schurFailureCone (P := ↥P) M ((M).comp (P.subtypeL : P →L[ℝ] Cov)) := by
     have h : (B₀ i).map v ∈ ⋃ j, (B₀ j).image := mem_iUnion.mpr ⟨i,mem_image_of_mem _ hv⟩
     rw [← hB] at h
     exact h
