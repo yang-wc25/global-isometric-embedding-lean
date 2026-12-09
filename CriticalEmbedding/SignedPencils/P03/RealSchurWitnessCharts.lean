@@ -24,7 +24,7 @@ section LinearWitness
 variable {X : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (P : Submodule ℝ X) {r : ℕ}
 
-local instance : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+local instance realSchurLinearWitnessHeldFormsAddCommGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 local instance (H : Submodule ℝ W) : AddCommGroup H :=
   Module.addCommMonoidToAddCommGroup ℝ
 
@@ -129,7 +129,7 @@ variable {X S : Type*}
     (D : S →ₗ[ℝ] (Fin r → W)) (Q : Fin r → W)
     (R : Submodule ℝ X) (b : Basis (Fin r) ℝ R)
 
-local instance : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+local instance realSchurLocalChartsHeldFormsAddCommGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 local instance : AddCommGroup H := Module.addCommMonoidToAddCommGroup ℝ
 
 /-- The rank fee is paid on each nonzero actual witness; the remaining
@@ -246,7 +246,7 @@ variable {X S Y : Type*}
     [AddCommGroup Y] [Module ℝ Y] [FiniteDimensional ℝ Y]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (P : Submodule ℝ X)
 
-local instance : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+local instance realSchurActualDirectionsHeldFormsAddCommGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 local instance (H : Submodule ℝ W) : AddCommGroup H :=
   Module.addCommMonoidToAddCommGroup ℝ
 
