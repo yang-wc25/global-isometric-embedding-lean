@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.ActualMixedAngularVariation
+import CriticalEmbedding.Coefficients.MovedAngularVariation
 import CriticalEmbedding.Coefficients.NativeOptionalKernelCharts
 import CriticalEmbedding.Coefficients.NativeMainlineElection
 import CriticalEmbedding.Coefficients.NativeHeldKernelTransport
@@ -62,6 +63,45 @@ theorem mixedOnFrame_of_span (seed : UnitReferenceSeed (E := E) f)
   have angle (t : ℝ) : (fun j => ((kernelFrameAngleLine y «ω» t).2.1 j : Real.Angle)) = torusLine θ «ω» t :=
     funext (kernelFrameAngleLine_coe y «ω» t)
   simpa only [J₁,r,rt,kernelFrameAngleLine_zero,hline,angle] using h
+
+/-- The mixed readings on a frame at the prescribed coefficient parameter. -/
+def MovedMixedOnFrame (seed : UnitReferenceSeed (E := E) f) (A : Matrix (OldLine n) (Fin (n/20)) ℤ)
+    (a : NormalCoefficientParameters n) (x : M) (y : X) (R : OldLine n → X → FrameCoord →L[ℝ] ℝ) : Prop :=
+  ∀ («ω» : Fin (n/20) → ℝ), «ω»≠0 →
+    let θ := fun j => (y.2.1 j : Real.Angle)
+    let r := fun j => (R j y).toLinearMap
+    let rd := fun j => (fderiv ℝ (R j) y (0,«ω»,0)).toLinearMap
+    ∀ (l leftDot : normalSpace (I := 𝓘(ℝ,E)) f x), l≠0 →
+      let J₀ := seed.movedReading a x r l (integerEnergyValue A θ)
+      let J₁ := seed.movedMixed a x r rd l leftDot A θ «ω»
+      Surjective (J₀.prod J₁) ∧ Module.finrank ℝ (J₀.prod J₁).range = 2*(2*n-1) ∧
+      ∀ (leftPath : ℝ → normalSpace (I := 𝓘(ℝ,E)) f x), leftPath 0 = l → HasDerivAt leftPath leftDot 0 →
+      ∀ (v : NormalCoefficientParameters n) (w : FrameCoord),
+        HasDerivAt (fun t => seed.movedReading a x
+          (fun j => (R j (kernelFrameAngleLine y «ω» t)).toLinearMap) (leftPath t)
+          (integerEnergyValue A (fun j => ((kernelFrameAngleLine y «ω» t).2.1 j : Real.Angle))) v w) (J₁ v w) 0
+
+theorem movedMixedOnFrame_of_span (seed : UnitReferenceSeed (E := E) f)
+    (A : Matrix (OldLine n) (Fin (n/20)) ℤ) (a : NormalCoefficientParameters n) (x : M) (y : X)
+    (U : Set X) (hU : IsOpen U) (hy : y∈U) (R : OldLine n → X → FrameCoord →L[ℝ] ℝ)
+    (hs : ∀ j, ContDiffOn ℝ ∞ (R j) U)
+    (rank : ∀ i, 3 ≤ Module.finrank ℝ (seed.deformed a i x).toLinearMap.range)
+    (span : ∀ «ω» : Fin (n/20) → ℝ, «ω»≠0 →
+      Submodule.span ℝ (range fun i : varyingTorusRows A «ω» => (R i.val y).toLinearMap)=⊤) :
+    MovedMixedOnFrame seed A a x y R := by
+  intro «ω» hn θ r rd l dl hl J₀ J₁
+  have onto : Surjective (J₀.prod J₁) := seed.moved_mixed_onto a x rank r rd l dl hl A θ «ω» (span «ω» hn)
+  refine ⟨onto,?_,?_⟩
+  · rw [LinearMap.range_eq_top.mpr onto, finrank_top, Module.finrank_prod,
+      Subspace.dual_finrank_eq, Module.finrank_fin_fun, two_mul (2*n-1)]
+  · intro line hline hder v w
+    let rt (t : ℝ) (j : OldLine n) := (R j (kernelFrameAngleLine y «ω» t)).toLinearMap
+    have hd (j : OldLine n) (u : FrameCoord) : HasDerivAt (fun t => rt t j u) (rd j u) 0 :=
+      kernelFrameAngleLine_optional_derivative hU y hy «ω» R hs j u
+    have h := seed.movedMixed_hasDerivAt a x rt rd line dl hd hder A θ «ω» v w
+    have angle (t : ℝ) : (fun j => ((kernelFrameAngleLine y «ω» t).2.1 j : Real.Angle)) = torusLine θ «ω» t :=
+      funext (kernelFrameAngleLine_coe y «ω» t)
+    simpa only [J₁,r,rt,kernelFrameAngleLine_zero,hline,angle] using h
 
 private local instance installedMixedAngularRankCompactAngle : CompactSpace Real.Angle := by
   letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
@@ -143,6 +183,58 @@ theorem NativeOptionalFramesOn.finite_mixed_jets (seed : UnitReferenceSeed (E :=
   simpa only [he] using rows.2.2.1
 
 #print axioms NativeOptionalFramesOn.finite_mixed_jets
+
+/-- One parameter ball works for every mark of every compact buffer, with the
+same frame and optional-row jet bounds at every parameter. -/
+theorem NativeOptionalFramesOn.finite_moved_mixed_jets (seed : UnitReferenceSeed (E := E) f)
+    (hfRef : ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ReferenceAmbient n) ∞ f)
+    (hinj : ∀ x, Injective (mfderiv 𝓘(ℝ,E) 𝓘(ℝ,ReferenceAmbient n) f x))
+    (hn : 100 ≤ n) (hraw : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (raw i))
+    (ε κ κoriginal : ℝ) (hκoriginal : 0 < κoriginal)
+    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (hsol : ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞
+      (nativeWindowSolution D raw z m ρ θ ds ε))
+    (floor : OriginalOptionalFloor D raw z sf ds m ρ θ d metric lo hi δ C code ε κoriginal)
+    (center : M) (K : Set X) (hK : IsCompact K)
+    (inside : ∀ y∈K, y.1∈(extChartAt 𝓘(ℝ,E) center).target ∧ y.2.2∈Icc lo hi) :
+    let H₀ := nativeIntegerHeldChart b center D raw z m ρ θ d ds δ C code ε
+    ∃ radius : ℝ, 0 < radius ∧
+      ∃ (t : Finset K) (U B : t → Set X) (frame : t → Fin (2*n-1) → X → Y),
+        (K ⊆ ⋃ c : t, interior (B c)) ∧
+        (∀ c, IsOpen (U c) ∧ IsCompact (B c) ∧ B c ⊆ U c) ∧
+        (∀ c i, ContDiffOn ℝ ∞ (frame c i) (U c)) ∧
+        (∀ c y, y∈U c → LinearIndependent ℝ (fun i => frame c i y) ∧
+          Submodule.span ℝ (range fun i => frame c i y) = (H₀ y).ker) ∧
+        (∀ c j, ContDiffOn ℝ ∞ (frameOptionalRow D raw z sf ds b center (frame c) j) (U c)) ∧
+        (∀ r : ℕ, ∃ C₀ : ℝ, 0<C₀ ∧
+          (∀ c i a, a≤r → ∀ y∈B c, ‖iteratedFDeriv ℝ a (frame c i) y‖≤C₀) ∧
+          ∀ c j a, a≤r → ∀ y∈B c,
+            ‖iteratedFDeriv ℝ a (frameOptionalRow D raw z sf ds b center (frame c) j) y‖≤C₀) ∧
+        ∀ a ∈ Metric.closedBall (0 : NormalCoefficientParameters n) radius, ∀ c y, y∈K ∩ B c →
+          MovedMixedOnFrame seed z.oldRows a ((extChartAt 𝓘(ℝ,E) center).symm y.1) y
+            (frameOptionalRow D raw z sf ds b center (frame c)) := by
+  intro H₀
+  obtain ⟨radius,hr,rank⟩ := seed.rank_neighborhood hfRef hinj
+  obtain ⟨t,U,B,frame,cover,buffer,smoothFrame,kernel,smoothRows,prices⟩ :=
+    NativeOptionalFramesOn.finite_jets D raw z m ρ sf θ d ds b metric lo hi δ C code
+      ε κ frames center K hK inside
+  refine ⟨radius,hr,t,U,B,frame,cover,buffer,smoothFrame,kernel,smoothRows,prices,?_⟩
+  intro a ha c y hy
+  have hyU := (buffer c).2.2 hy.2
+  obtain ⟨htarget,hpulse⟩ := inside y hy.1
+  let x := (extChartAt 𝓘(ℝ,E) center).symm y.1
+  have hx : x ∈ (extChartAt 𝓘(ℝ,E) center).source := (extChartAt 𝓘(ℝ,E) center).map_target htarget
+  have he : (extChartAt 𝓘(ℝ,E) center x,y.2.1,y.2.2) = y :=
+    congrArg (fun q : E => (q,y.2)) ((extChartAt 𝓘(ℝ,E) center).right_inv htarget)
+  have rows := kernel_frame_original_rows D raw z m ρ sf θ d ds b metric lo hi δ C code
+    hn hraw ε κoriginal hκoriginal hsol floor center x hx y.2.1 ⟨y.2.2,hpulse⟩ (frame c)
+    (by simpa only [he] using (kernel c y hyU).1)
+    (by simpa only [he] using (kernel c y hyU).2)
+  apply movedMixedOnFrame_of_span seed z.oldRows a x y (U c) (buffer c).1 hyU
+    (frameOptionalRow D raw z sf ds b center (frame c)) (smoothRows c) (fun i => rank a ha i x)
+  simpa only [he] using rows.2.2.1
+
+#print axioms NativeOptionalFramesOn.finite_moved_mixed_jets
 
 theorem NativeExactHeldWindow.mixed_angular_frame (seed : UnitReferenceSeed (E := E) f) (hn : 100≤n)
     (hf : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (raw i)) (hsf : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (sf i))

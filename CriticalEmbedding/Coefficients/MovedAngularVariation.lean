@@ -195,9 +195,30 @@ theorem UnitReferenceSeed.moved_mixed_onto (a : Param) (x : M) (rank : ∀ i, 3�
     rw [map_add,Gpay]
     abel
 
+/-- On one closed parameter ball, the moved reading and its angular
+derivative have full joint rank at every point and for every spanning row family. -/
+theorem UnitReferenceSeed.moved_mixed_neighborhood
+    (hfRef : ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ReferenceAmbient n) ∞ f)
+    (hinj : ∀ x, Injective (mfderiv 𝓘(ℝ,E) 𝓘(ℝ,ReferenceAmbient n) f x)) :
+    ∃ r : ℝ, 0 < r ∧ ∀ a ∈ Metric.closedBall (0 : Param) r,
+      ∀ (x : M) (row rowDot : OldLine n → Module.Dual ℝ W) (l leftDot : Sₓ x), l ≠ 0 →
+      ∀ (A : Matrix (OldLine n) (Fin (n/20)) ℤ) (θ : Fin (n/20) → Real.Angle) («ω» : Fin (n/20) → ℝ),
+        Submodule.span ℝ (Set.range fun i : varyingTorusRows A «ω» => row i.val) = ⊤ →
+        let J := (seed.movedReading a x row l (integerEnergyValue A θ)).prod
+          (seed.movedMixed a x row rowDot l leftDot A θ «ω»)
+        Surjective J ∧ Module.finrank ℝ J.range = 2 * Module.finrank ℝ W := by
+  obtain ⟨r,hr,rank⟩ := seed.rank_neighborhood hfRef hinj
+  refine ⟨r,hr,?_⟩
+  intro a ha x row rowDot l leftDot hl A θ «ω» hspan J
+  have onto : Surjective J :=
+    seed.moved_mixed_onto a x (fun i => rank a ha i x) row rowDot l leftDot hl A θ «ω» hspan
+  refine ⟨onto,?_⟩
+  rw [LinearMap.range_eq_top.mpr onto,finrank_top,Module.finrank_prod,Subspace.dual_finrank_eq,two_mul]
+
 #print axioms UnitReferenceSeed.movedReading_hasDerivAt
 #print axioms UnitReferenceSeed.movedMixed_hasDerivAt
 #print axioms UnitReferenceSeed.moved_mixed_onto
+#print axioms UnitReferenceSeed.moved_mixed_neighborhood
 
 end CriticalEmbedding.Coefficients.FlagStarRows
 
