@@ -14,7 +14,7 @@ noncomputable section
 namespace CriticalEmbedding.SignedPencils.P03
 
 open Set Module Metric SignedPencilScratch
-open scoped ContDiff
+open scoped ContDiff Matrix.Norms.Elementwise
 
 section Projection
 

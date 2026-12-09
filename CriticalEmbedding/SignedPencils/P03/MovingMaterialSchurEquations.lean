@@ -15,7 +15,7 @@ noncomputable section
 namespace CriticalEmbedding.SignedPencils.P03
 
 open Module Submodule Set SignedPencilScratch
-open scoped ContDiff
+open scoped ContDiff Matrix.Norms.Elementwise
 
 section AlgebraicCoordinates
 
