@@ -1,4 +1,5 @@
 import CriticalEmbedding.Convergence.PhysicalSelectedGridStages
+import CriticalEmbedding.Endpoint.PhysicalHermiteTransport
 
 /-! One physical partition serves the three orders of the successive
 quartic. Its early spectral fraction is the least of the three fractions,
@@ -465,6 +466,54 @@ theorem PhysicalIterationStandard.exists_common_material_quartic
 
 end FixedMenu
 
+section HermiteSource
+
+open Endpoint.PrimaryGaussianTransport Correction.IntegerCarriers
+
+/-- A fixed Hermite operator and coordinate bound select the required jet order
+before any word is read. The original compact body lies in the source grid
+cell. Its distance to the Hermite center is charged in the support radius. -/
+theorem exists_grid_word_untransport_L2_price
+    (T : SchwartzMap X ℂ →L[ℝ] SchwartzMap X ℂ) (R : ℝ) (hR : 1 ≤ R) :
+    ∃ K N : ℕ, ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (m : ℝ) (ξ : X →L[ℝ] ℝ) (B : X →L[ℝ] X →L[ℝ] ℝ) (e : X ≃L[ℝ] X),
+      ‖(m,ξ,B,(0 : X))‖ ≤ R → ‖e.toContinuousLinearMap‖ ≤ R → ‖e.symm.toContinuousLinearMap‖ ≤ R →
+      ∀ (L : Site) (o : ι → X) (mesh : Pos) (cell : Fin n → ℤ)
+        (D : MixedIntegerWord κ ι S F n q) (c : X) (ell d : Pos)
+        (opened : IsOpen D.domain) (inside : D.samples ⊆ D.domain)
+        (compact : IsCompact D.outerBody) (body : D.outerBody ⊆ D.samples),
+      D.outerBody ⊆ physicalGridSourceBody L.atlas L.center L.scale o mesh D.source cell →
+      ∀ (hu : 0 ≤ D.seed)
+        (paid : IntegerReturnInput D.domain D.samples D.outerBody ell N D.seed D.forcing)
+        (p q' : X → S) (Lre Lim : ℝ →L[ℝ] ℂ) (P Q : ℝ)
+        (jp : ForcingJet N ell D.domain D.samples p P) (jq : ForcingJet N ell D.domain D.samples q' Q),
+      let f := integerReturnInput_rescaledSchwartz opened inside compact body hu paid Lre Lim jp jq c d
+      let radius := materialGridRadius n mesh + dist (nativeGridCenter (o D.source) mesh cell) c
+      let price := ‖Lre‖*((2:ℝ)^N*D.seed*P) + ‖Lim‖*((2:ℝ)^N*D.seed*Q)
+      ‖(T (physicalSchwartzUntransport m ξ B e 0 f.1)).toLp 2 (volume : Measure X)‖ ≤
+        C*(max 1 (radius/(d:ℝ)))^K*(max 1 ((d:ℝ)/(ell:ℝ)))^N*price := by
+  obtain ⟨K,N,C,hC,priceL2⟩ := physicalSchwartzUntransport_rescaledSource_L2_price T R hR
+  refine ⟨K,N,C,hC,?_⟩
+  intro m ξ B e hm he hei L o mesh cell D c ell d opened inside compact body inCell
+    hu paid p q' Lre Lim P Q jp jq f radius price
+  let source := integerReturnTestedSource D.domain D.forcing p q' Lre Lim
+  have tested := integerReturnInput_tested_source_jets D.domain D.samples D.outerBody opened inside
+    compact.isClosed body ell ell N D.seed hu D.forcing paid p q' Lre Lim P Q jp jq
+  have supported : tsupport source ⊆ closedBall c radius := by
+    intro z hz
+    have near := Metric.mem_ball.1 (physicalGridSourceBody_ball L o mesh D.source cell (inCell (tested.2.1 hz)))
+    exact Metric.mem_closedBall.2 ((dist_triangle z (nativeGridCenter (o D.source) mesh cell) c).trans
+      (add_le_add_right near.le _))
+  have nonnegative : 0 ≤ price := add_nonneg
+    (mul_nonneg (norm_nonneg _) (mul_nonneg (mul_nonneg (by positivity) hu) jp.budget.2.1))
+    (mul_nonneg (norm_nonneg _) (mul_nonneg (mul_nonneg (by positivity) hu) jq.budget.2.1))
+  apply priceL2 m ξ B e hm he hei c d ell radius d.property ell.property source f.1 f.2 supported price nonnegative
+  intro j hj z hz
+  simpa only [div_self ell.property.ne',one_pow,one_mul] using tested.2.2.1 j hj z hz
+
+end HermiteSource
+
+#print axioms exists_grid_word_untransport_L2_price
 #print axioms commonMaterialGridCap_spec
 #print axioms commonMaterialGridCap_fourth_price
 #print axioms MaterialGridReturn.normalized_fourth_tensor_under_common_cap

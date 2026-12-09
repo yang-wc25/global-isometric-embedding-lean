@@ -515,12 +515,80 @@ def mixedStageInput_of_prepaid_native_grid
 
 end Grid
 
+section ReservedOrder
+
+variable {Cuts : Type*} [DecidableEq Cuts]
+variable (r m N : ℕ) (R : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts) (count : ℝ≥0)
+variable (L : Site) (U : Weight) (cover : MixedPrimaryCover L U)
+local notation "depthₕ" => nativeGridFeedbackDepth n r
+local notation "gradeₕ" => quarticFeedbackBase (max m N) depthₕ
+local notation "paramsₕ" => nativeGridFeedbackParameters (κ := κ) (ι := ι) (q := q) (M := M)
+  j β basis r (max m N) R cost count
+local notation "ratesₕ" => prepaidGridRates (κ := κ) (ι := ι) (q := q) (M := M)
+  j β basis r (max m N) depthₕ R cost count paramsₕ
+local notation "stageₕ" => (fun (i : Fin 3) (V Z : Weight) ↦
+  MixedStageInput (Cut := Cuts) (q := q) j β basis L (R i) (ratesₕ i) (gradeₕ i) depthₕ U V Z i cover)
+local notation "sourceₕ" => (fun (i : Fin 3) (D : Word) ↦ 0 < D.seed ∧
+  IntegerReturnInput D.domain D.samples D.outerBody (Real.sqrt (L.amplitude^D.exponent)) N D.seed D.forcing ∧
+  D.seed ≤ ((ratesₕ i).seed:ℝ)*L.amplitude^(-(ratesₕ i).seedLoss)*L.δ^(-3*(i.val:ℝ)/2))
+
+/-- Buy the three source orders at the fixed observation demand before
+choosing the shared exponents and words. The actual rows retain their
+seeds at order N, while the same four weights pay the block at order m. -/
+theorem quarticPacketPrices_of_reserved_grid_stages (block : TransferBlock)
+    (s : stageₕ 0 U U) (t : stageₕ 1 (s.output j β basis) U)
+    (u : stageₕ 2 (s.output j β basis) (t.output j β basis))
+    (K₀ E₀ : ℝ) (primary : ∀ b z, z ∈ L.obs b →
+      Nonempty (QuarticWeightPrices 0 0 U.weight L.reference (L.chart b) z m
+        (Real.sqrt L.amplitude) L.σ L.amplitude L.δ K₀ E₀))
+    (K E₁ : ℝ) (pos : 0 ≤ K) (baseK : K₀ ≤ K) (baseE : E₀ ≤ E₁)
+    (budget : 4*K ≤ block.velocityPrice ∧ 4*E₁+2^m*(10*K^2) ≤ block.comparisonPrice)
+    (caps : ∀ i : Fin 3, let price := mixedChainPrices (q := q) j β basis L (R i) (ratesₕ i)
+      (gradeₕ i) depthₕ (i.val+2) cover.countRate
+      price.1 ≤ K ∧ price.2 ≤ E₁) :
+    let ws : Fin 4 → QuarticWeight n M :=
+      ![U.weight,(s.output j β basis).weight,(t.output j β basis).weight,(u.output j β basis).weight]
+    (∀ a, sourceₕ 0 (s.words a)) ∧ (∀ a, sourceₕ 1 (t.words a)) ∧ (∀ a, sourceₕ 2 (u.words a)) ∧
+      ∀ b z, z ∈ L.obs b → Nonempty (QuarticPacketPrices (QuarticPacketFamily.ofWeights ws)
+        L.demand L.reference (L.chart b) z block m (Real.sqrt L.amplitude) L.σ L.amplitude L.δ) := by
+  classical
+  intro ws
+  have source {i : Fin 3} {V Z : Weight} (step : stageₕ i V Z) (a : Fin step.count) :
+      sourceₕ i (step.words a) := by
+    have paid := (step.geometry a).input
+    have hn : N ≤ gradeₕ i+3+depthₕ := by
+      have base := quarticFeedbackBase_ge (max m N) depthₕ i
+      have reserve := Nat.le_max_right m N
+      omega
+    exact ⟨(step.geometry a).seed_pos,
+      ⟨paid.1,paid.2.1,paid.2.2.1,fun k hk z hz ↦ paid.2.2.2 k (hk.trans hn) z hz⟩,step.seedBound a⟩
+  refine ⟨source s,source t,source u,?_⟩
+  intro b z hz
+  have low (i : Fin 3) : m ≤ gradeₕ i :=
+    (Nat.le_max_left m N).trans (quarticFeedbackBase_ge (max m N) depthₕ i)
+  have hv : 0 ≤ L.δ := Real.rpow_nonneg L.positive.le _
+  refine ⟨quarticPacketPrices_of_weightPrices ws L.demand L.reference (L.chart b) z block m
+    (Real.sqrt L.amplitude) L.σ L.amplitude L.δ K E₁ pos budget.1 budget.2 ?_⟩
+  intro i
+  fin_cases i
+  · exact (primary b z hz).some.enlarge L.positive.le hv baseK baseE
+  · have w := (s.weightPrices j β basis (fun no ↦ by omega) (fun no ↦ by omega) b z hz).some
+    exact (w.lower_order (low 0)).enlarge L.positive.le hv (caps 0).1 (caps 0).2
+  · have w := (t.weightPrices j β basis (fun _ ↦ s.uses_source j β basis) (fun no ↦ by omega) b z hz).some
+    exact (w.lower_order (low 1)).enlarge L.positive.le hv (caps 1).1 (caps 1).2
+  · have w := (u.weightPrices j β basis (fun _ ↦ s.uses_source j β basis)
+      (fun _ ↦ t.uses_source j β basis) b z hz).some
+    exact (w.lower_order (low 2)).enlarge L.positive.le hv (caps 2).1 (caps 2).2
+
+end ReservedOrder
+
 #print axioms mixedStageInput_of_prepaid_native_grid
 #print axioms mixedStageInput_of_prepaid_native_grid_on_mask
 #print axioms exists_prepaid_nativeGrid_parameters
 #print axioms nativeGridFeedbackParameters_reserve
 #print axioms prepaid_nativeGrid_band
 #print axioms prepaidGridWord_into_later_weight
+#print axioms quarticPacketPrices_of_reserved_grid_stages
 #print axioms prepaidGridReturn_at_cell
 #print axioms prepaidGridCap_spec
 end CriticalEmbedding.Convergence
