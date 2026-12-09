@@ -230,7 +230,7 @@ theorem exists_gain_inverse_jet_price (J : ℕ) (C B : ℝ) (large : 1 ≤ C) :
   let U := Set.Ioi (0:ℝ)
   have hc : 0 < C⁻¹ := inv_pos.mpr (zero_lt_one.trans_le large)
   have smooth (x : ℝ) (hx : x ∈ interval) : ContDiffAt ℝ ∞ (fun v : ℝ => v⁻¹) x :=
-    contDiffAt_inv (hc.trans_le hx.1).ne'
+    contDiffAt_inv ℝ (hc.trans_le hx.1).ne'
   have orderPrice (k : ℕ) : ∃ T : ℝ, ∀ x ∈ interval,
       ‖iteratedFDeriv ℝ k (fun v : ℝ => v⁻¹) x‖ ≤ T :=
     (show IsCompact interval from isCompact_Icc).exists_bound_of_continuousOn
@@ -251,21 +251,23 @@ theorem exists_gain_inverse_jet_price (J : ℕ) (C B : ℝ) (large : 1 ≤ C) :
   have positive (y : E n) (hy : y ∈ O) := hc.trans_le (lower y hy)
   have mapped : MapsTo g O U := fun y hy => positive y hy
   have invSmooth : ContDiffOn ℝ (J:ℕ∞ω) (fun v : ℝ => v⁻¹) U :=
-    fun _ hx => (contDiffAt_inv (ne_of_gt hx)).contDiffWithinAt
+    fun x hx => (contDiffAt_inv ℝ (show 0 < x from hx).ne').contDiffWithinAt
   refine ⟨jets.1.inv (fun y hy => (positive y hy).ne'),by positivity,?_⟩
   intro k hk y hy
   have place : g y ∈ interval := by
     refine ⟨lower y (subset hy),?_⟩
-    have top : ‖g y‖ ≤ B := by simpa only [DonorGramJets.nativeScale,one_pow,one_mul,norm_iteratedFDeriv_zero] using
-      jets.2.2 0 (Nat.zero_le _) y hy
+    have top : ‖g y‖ ≤ B := by
+      simpa only [DonorGramJets.nativeScale,one_pow,one_mul,norm_iteratedFDeriv_zero] using
+        (jets.2.2 0 (Nat.zero_le _) y hy)
     simpa only [Real.norm_eq_abs,abs_of_pos (positive y (subset hy))] using top
   have outer (i : ℕ) (hi : i ≤ k) : ‖iteratedFDerivWithin ℝ i (fun v : ℝ => v⁻¹) U (g y)‖ ≤ P := by
     rw [iteratedFDerivWithin_of_isOpen i isOpen_Ioi (mapped (subset hy))]
     exact price i (hi.trans hk) (g y) place
   have inner (i : ℕ) (one : 1 ≤ i) (hi : i ≤ k) : ‖iteratedFDerivWithin ℝ i g O y‖ ≤ growth^i := by
     rw [iteratedFDerivWithin_of_isOpen i opened (subset hy)]
-    have b : ‖iteratedFDeriv ℝ i g y‖ ≤ B := by simpa only [DonorGramJets.nativeScale,one_pow,one_mul] using
-      jets.2.2 i (hi.trans hk) y hy
+    have b : ‖iteratedFDeriv ℝ i g y‖ ≤ B := by
+      simpa only [DonorGramJets.nativeScale,one_pow,one_mul] using
+        (jets.2.2 i (hi.trans hk) y hy)
     exact ((b.trans (le_max_right _ _)).trans_eq (pow_one growth).symm).trans (pow_le_pow_right₀ oneD one)
   have bound := norm_iteratedFDerivWithin_comp_le (𝕜:=ℝ) (N:=(J:ℕ∞ω)) (n:=k) (s:=O) (t:=U)
     (x:=y) (g:=fun v : ℝ => v⁻¹) (f:=g) (C:=P) («D»:=growth) invSmooth jets.1 (by exact_mod_cast hk)
