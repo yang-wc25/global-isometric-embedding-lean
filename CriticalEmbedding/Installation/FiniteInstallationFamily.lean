@@ -6496,6 +6496,17 @@ end FiniteHistoryCloseness
 end CriticalEmbedding.Installation.FiniteInstallationFamily
 end
 
+noncomputable section FiniteInstallationMetricNorm
+open scoped Bundle
+
+/-- The operator norms in the material histories use the prescribed fiber metric.
+On Euclidean targets this is the standard tangent metric of the vector space. -/
+local instance (priority := 2000) finiteInstallationRiemannianTangentNorm
+    {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+    [h : Bundle.RiemannianBundle (TangentSpace (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) : M → Type _)] (x : M) :
+    NormedAddCommGroup (TangentSpace (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) x) :=
+  (h.g.toCore x).toNormedAddCommGroupOfTopology (h.g.continuousAt x) (h.g.isVonNBounded x)
+
 noncomputable section
 namespace CriticalEmbedding.Installation.FiniteInstallationFamily
 
@@ -7755,7 +7766,7 @@ theorem exists_fitted_recipe_material_price
     (C : ℝ) (hC : 1 ≤ C) :
     ∃ R : ℝ, 1 ≤ R ∧ C ≤ R ∧ (∀ l i z, z ∈ K l → ‖fderiv ℝ (φ l i) z‖ ≤ R) ∧
       ∀ (recipe : Recipe M m k) (ell : Fin m → M → ℝ),
-        (∀ i x, ell i x ∈ Icc 0 1) →
+        (∀ i x, ell i x ∈ Icc (0 : ℝ) 1) →
         (∀ i x, recipe.amplitude i x = (1 - ell i x + ell i x / C)⁻¹) →
         (∀ x, recipe.pulseAmplitude x = 1) →
         (∀ i x, recipe.amplitude i x ∈ Icc 1 C) ∧
@@ -7784,7 +7795,7 @@ theorem exists_fitted_recipe_material_price
     have hC₀ : 0 < C := zero_lt_one.trans_le hC
     have fitted (i : Fin m) (x : M) : recipe.amplitude i x ∈ Icc 1 C := by
       let u := ell i x
-      have hu : u ∈ Icc 0 1 := hell i x
+      have hu : u ∈ Icc (0 : ℝ) 1 := hell i x
       have hfrac : u / C ≤ u := (div_le_iff₀ hC₀).mpr
         (by nlinarith only [mul_nonneg hu.1 (sub_nonneg.mpr hC)])
       have prod : (1 - u + u / C) * C = 1 + (1-u)*(C-1) := by
@@ -8042,7 +8053,7 @@ private theorem actual_debit_preterminal_early_prices.{uM, uMenu, uFiber, uReg, 
       ∀ (recipe : Recipe M m k) (ell : Fin m → M → ℝ) (v : Fin k → M → E (2*n-1))
         (hv : ∀ j x, recipe.weight j x ≠ 0 → v j x ∈ normalSpace (I:=𝓘(ℝ,E n)) refF x),
         recipe.phase = «D».ordinaryPhase → recipe.pulsePhase = «D».pulsePhase →
-        (∀ i x, ell i x ∈ Icc 0 1) →
+        (∀ i x, ell i x ∈ Icc (0 : ℝ) 1) →
         (∀ i x, recipe.amplitude i x = (1-ell i x+ell i x/strength)⁻¹) →
         (∀ x, recipe.pulseAmplitude x=1) →
         (∀ l i, ContDiffOn ℝ ∞ ((recipe.inChart (chart l)).amplitude i) (ΩInit l)) →
@@ -8324,7 +8335,7 @@ theorem exists_reference_first_h2_actual_four_part_preterminal.{uM, uMenu, uFibe
       ∀ (recipe : Recipe M m k) (ell : Fin m → M → ℝ) (v : Fin k → M → E (2*n-1))
         (hv : ∀ j x, recipe.weight j x ≠ 0 → v j x ∈ normalSpace (I:=𝓘(ℝ,E n)) refF x),
         recipe.phase = «D».ordinaryPhase → recipe.pulsePhase = «D».pulsePhase →
-        (∀ i x, ell i x ∈ Icc 0 1) →
+        (∀ i x, ell i x ∈ Icc (0 : ℝ) 1) →
         (∀ i x, recipe.amplitude i x = (1-ell i x+ell i x/strength)⁻¹) →
         (∀ x, recipe.pulseAmplitude x=1) →
         (∀ l i, ContDiffOn ℝ ∞ ((recipe.inChart (chart l)).amplitude i) (ΩInit l)) →
@@ -11378,7 +11389,7 @@ theorem exists_same_h2_terminal_entry_early_prices_at_orders.{uM, uMenu, uFiber,
       ∀ (recipe : Recipe M m k) (ell : Fin m → M → ℝ) (v : Fin k → M → E (2*n-1))
         (hv : ∀ j x, recipe.weight j x ≠ 0 → v j x ∈ normalSpace (I:=𝓘(ℝ,E n)) refF x),
         recipe.phase = «D».ordinaryPhase → recipe.pulsePhase = «D».pulsePhase →
-        (∀ i x, ell i x ∈ Icc 0 1) →
+        (∀ i x, ell i x ∈ Icc (0 : ℝ) 1) →
         (∀ i x, recipe.amplitude i x = (1-ell i x+ell i x/strength)⁻¹) →
         (∀ x, recipe.pulseAmplitude x=1) →
         (∀ l i, ContDiffOn ℝ ∞ ((recipe.inChart (chart l)).amplitude i) (ΩInit l)) →
@@ -11754,7 +11765,7 @@ theorem exists_same_h2_terminal_entry_early_prices.{uM, uMenu, uFiber, uReg, uRe
       ∀ (recipe : Recipe M m k) (ell : Fin m → M → ℝ) (v : Fin k → M → E (2*n-1))
         (hv : ∀ j x, recipe.weight j x ≠ 0 → v j x ∈ normalSpace (I:=𝓘(ℝ,E n)) refF x),
         recipe.phase = «D».ordinaryPhase → recipe.pulsePhase = «D».pulsePhase →
-        (∀ i x, ell i x ∈ Icc 0 1) →
+        (∀ i x, ell i x ∈ Icc (0 : ℝ) 1) →
         (∀ i x, recipe.amplitude i x = (1-ell i x+ell i x/strength)⁻¹) →
         (∀ x, recipe.pulseAmplitude x=1) →
         (∀ l i, ContDiffOn ℝ ∞ ((recipe.inChart (chart l)).amplitude i) (ΩInit l)) →
@@ -11985,7 +11996,7 @@ theorem exists_same_h2_terminal_entry.{uM, uMenu, uFiber, uReg, uRes, uAx, uMode
       ∀ (recipe : Recipe M m k) (ell : Fin m → M → ℝ) (v : Fin k → M → E (2*n-1))
         (hv : ∀ j x, recipe.weight j x ≠ 0 → v j x ∈ normalSpace (I:=𝓘(ℝ,E n)) refF x),
         recipe.phase = «D».ordinaryPhase → recipe.pulsePhase = «D».pulsePhase →
-        (∀ i x, ell i x ∈ Icc 0 1) →
+        (∀ i x, ell i x ∈ Icc (0 : ℝ) 1) →
         (∀ i x, recipe.amplitude i x = (1-ell i x+ell i x/strength)⁻¹) →
         (∀ x, recipe.pulseAmplitude x=1) →
         (∀ l i, ContDiffOn ℝ ∞ ((recipe.inChart (chart l)).amplitude i) (ΩInit l)) →
@@ -12911,3 +12922,5 @@ theorem exists_prepaid_marked_pulse_price_bank {n : ℕ} {Atlas Entry Param Targ
 
 end CriticalEmbedding.Installation.FiniteInstallationFamily
 end
+
+end FiniteInstallationMetricNorm
