@@ -28,10 +28,14 @@ local notation "E" => (integral c).mapIso R.symm ≪≫ fullIso H G good i.s i.r
 local notation "ν" => SignedNormalCharts.normalRead Y pos b
 local notation "num" => (NormalOrientationClass.underlyingGroup E).trans ν
 
-variable (e : X ≃ₜ B × Sheet) (de : ∀ x,e (τ x)=((e x).1,flip (e x).2))
+variable (e : X ≃ₜ Base (F := F) (a := a) i.s × Sheet) (de : ∀ x,e (τ x)=((e x).1,flip (e x).2))
   (v : X → Group P c) (prim : ∀ x,∃ r : Group P c ≃+ ℤ,r (v x)=1)
-  (co : Continuous fun x => num (v x)) (odd : ∀ x,v (τ x)= -v x)
+  (co : Continuous fun x : X => ((NormalOrientationClass.underlyingGroup
+    ((integral c).mapIso R.symm ≪≫ fullIso H G good i.s i.r i.hs i.hr i.box c)).trans
+      (SignedNormalCharts.normalRead Y pos b)) (v x))
+  (odd : ∀ x,v (τ x)= -v x)
 
+include prim co in
 def readSheet : C(X,Sheet) :=
   ⟨fun x => primEquiv num (⟨v x,prim x⟩ : Primitive (Group P c)),co.subtype_mk _⟩
 
@@ -42,13 +46,14 @@ include odd in
 theorem readSheet_flip (x : X) : χ (τ x)=flip (χ x) := by
   apply Subtype.ext
   change num (v (τ x))= -(num (v x))
-  rw [odd,map_neg]
+  exact (congrArg num (odd x)).trans ((num).map_neg (v x))
 
 local notation "anti" => readSheet_flip H G good i R τ c pos b v prim co odd
 local notation "fix" => (fun x => congrArg Prod.fst (de x))
 local notation "dim" => (show Module.finrank ℝ Y=c by simpa using Module.finrank_eq_card_basis b)
 local notation "prod₀" => original H G good τ π χ fix anti c pos dim ((ν).symm 1) i.hr i.box
 
+include round free in
 /-- Compare the given operator, with its actual values in the original
 pair, to the true normal product after realizing the coordinate chart. -/
 def compare (A : Operator τ c P)
@@ -59,31 +64,38 @@ def compare (A : Operator τ c P)
     rw [ev,move_vertex]
     apply (num).injective
     let w := CostalkFlagProducts.vertexPoint σ
-    let z := classOf _ c (atVertex prod₀ σ)
-    change num (v w)=ν (((integral c).map R.inv ≫
-      (fullIso H G good i.s i.r i.hs i.hr i.box c).hom) ((integral c).map R.hom z))
+    let z : Group (originalPair H G i.s i.r) c := classOf _ c (atVertex prod₀ σ)
     have cancel : (integral c).map R.inv ((integral c).map R.hom z)=z :=
       (NormalOrientationClass.underlyingGroup ((integral c).mapIso R)).symm_apply_apply z
+    have normal : (fullIso H G good i.s i.r i.hs i.hr i.box c).hom z =
+        LocalSignedNormalProduct.weight χ σ • (ν).symm 1 := by
+      rw [fullIso_hom]
+      exact read_vertex H G good τ π χ fix anti c pos dim ((ν).symm 1) i.hr i.box σ
     change num (v w)=ν ((fullIso H G good i.s i.r i.hs i.hr i.box c).hom
       ((integral c).map R.inv ((integral c).map R.hom z)))
-    rw [cancel,fullIso_hom,read_vertex H G good τ π χ fix anti c pos dim ((ν).symm 1) i.hr i.box σ,
-      map_zsmul,AddEquiv.apply_symm_apply,zsmul_eq_mul,mul_one]
-    rfl
+    rw [cancel,normal,map_zsmul,AddEquiv.apply_symm_apply,zsmul_eq_mul,mul_one] <;> rfl
   · intro k
     exact IsZero.of_iso (NormalHomologyDegrees.original_off Y c pos dim _ (by omega))
       ((integral (c+k+1)).mapIso R.symm ≪≫ fullIso H G good i.s i.r i.hs i.hr i.box (c+k+1))
 
+include H G good i R round free pos b e de prim co odd in
 theorem induced_isIso (A : Operator τ c P)
     (ev : ∀ σ : Simplex X 0,classOf P c (atVertex A σ)=v (CostalkFlagProducts.vertexPoint σ)) (k : ℕ) :
     IsIso (induced A k) := by
-  let C := compare H G good i R τ round free c pos b e de v prim co odd A ev
-  let E' := PrimitiveSheetCoordinates.calibrated e χ
+  let C : Comparison A (move R.hom prod₀) := compare H G good i R τ round free c pos b e de v prim co odd A ev
+  let E' : X ≃ₜ B × Sheet := PrimitiveSheetCoordinates.calibrated e χ
   have calibrates (x : X) : E' x=(π x,χ x) :=
     PrimitiveSheetCoordinates.calibrated_read τ e de χ anti x
   haveI : IsIso (induced prod₀ k) :=
     SplitRoomHomology.split_rectangle_isIso τ H G good i.hs i.hr i.box π χ fix anti c pos b E' calibrates k
-  rw [homotopic_induced C,OriginalRectangleThom.induced_move]
+  have actual : induced A k = induced prod₀ k ≫ (integral (c+k)).map R.hom :=
+    (homotopic_induced C k).trans (OriginalRectangleThom.induced_move R.hom prod₀ k)
+  rw [actual]
   infer_instance
 
+#print axioms readSheet
+#print axioms readSheet_flip
+#print axioms compare
 #print axioms induced_isIso
 end CriticalEmbedding.Coefficients.CalibratedRectangleHomology
+

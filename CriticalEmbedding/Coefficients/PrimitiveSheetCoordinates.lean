@@ -74,7 +74,7 @@ variable {M D : Type} [TopologicalSpace M] [TopologicalSpace D]
   (T : Atlas (ι := I) O) (μ : C(D,M)) (i : I) (V : Set D)
   (whole : ∀ x∈V,μ x∈T.domain i)
 local notation "Lift" => Atlas.PullbackTotal T μ
-local notation "within" => MarkedRectangleRestrictions.markedSet T i V μ
+local notation "within" => ({w : Lift | w.val.1∈V ∧ μ w.val.1∈T.domain i} : Set Lift)
 local notation "S" => T.pulled μ μ.continuous
 local notation "ch" => (S).core.localTriv i
 local notation "w₀" => Atlas.pullbackHomeomorph T μ μ.continuous
@@ -88,7 +88,8 @@ private def restrictAll : within ≃ₜ {w : Lift // foot w∈V} where
   continuous_toFun := continuous_subtype_val.subtype_mk _
   continuous_invFun := continuous_subtype_val.subtype_mk _
 
-private theorem contain (v : D) (hv : v∈V) : v∈(S).domain i := whole v hv
+include whole in
+private theorem contain : V ⊆ (S).domain i := fun v hv => whole v hv
 
 local notation "all₀" => restrictAll T μ i V whole
 local notation "localE" => (ch).preimageHomeomorph (s := V) (contain T μ i V whole)
@@ -97,24 +98,28 @@ local notation "pre" => SplitRoomHomology.restrictedCover (w₀).symm foot (S).p
 def markedCoordinates : within ≃ₜ V × Sheet := (all₀).trans ((pre).trans localE)
 
 theorem markedCoordinates_base (w : within) : ((markedCoordinates T μ i V whole w).1).val=foot w.val := by
-  change ((localE (pre (all₀ w))).1).val=_
-  rw [(ch).preimageHomeomorph_apply]
-  rfl
+  exact congrArg (fun z : V × Sheet => z.1.val)
+    ((ch).preimageHomeomorph_apply (contain T μ i V whole) (pre (all₀ w)))
 
-local notation "τ₀" => SignedSubspaceChains.deck (MarkedRectangleRestrictions.fullFlip T μ) within
-  (MarkedRectangleRestrictions.invariant T i V μ)
+local notation "τ₀" => (fun w : within => (⟨Atlas.pullbackNeg T μ w.val,w.property⟩ : within))
 local notation "mc" => markedCoordinates T μ i V whole
 
 theorem markedCoordinates_flip (w : within) : mc (τ₀ w)=((mc w).1,flip (mc w).2) := by
   apply Prod.ext
   · apply Subtype.ext
-    rw [markedCoordinates_base,markedCoordinates_base]
-    rfl
-  · change (localE (pre (all₀ (τ₀ w)))).2=flip (localE (pre (all₀ w))).2
-    rw [(ch).preimageHomeomorph_apply,(ch).preimageHomeomorph_apply]
-    exact (S).chart_deck i _
+    exact (markedCoordinates_base T μ i V whole (τ₀ w)).trans
+      (markedCoordinates_base T μ i V whole w).symm
+  · have read (u : within) : (mc u).2=((ch) ((w₀).symm u.val)).2 :=
+      congrArg Prod.snd ((ch).preimageHomeomorph_apply (contain T μ i V whole) (pre (all₀ u)))
+    have deckPoint : (w₀).symm (τ₀ w).val=(S).deck ((w₀).symm w.val) := rfl
+    calc
+      (mc (τ₀ w)).2 = ((ch) ((w₀).symm (τ₀ w).val)).2 := read _
+      _ = ((ch) ((S).deck ((w₀).symm w.val))).2 := congrArg (fun y : (S).Total => ((ch) y).2) deckPoint
+      _ = flip ((ch) ((w₀).symm w.val)).2 := (S).chart_deck i _
+      _ = flip (mc w).2 := congrArg flip (read w).symm
 
 end OriginalCover
 #print axioms calibrated_read
 #print axioms markedCoordinates_flip
 end CriticalEmbedding.Coefficients.PrimitiveSheetCoordinates
+
