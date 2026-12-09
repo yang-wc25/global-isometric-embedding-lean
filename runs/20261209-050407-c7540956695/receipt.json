@@ -1,0 +1,147 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-1796792650283",
+  "timestamp_utc": "2026-12-09T05:09:40Z",
+  "commit_sha": "127311df1b08a55fd2db4902b1962cc782b80373",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 2,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.PhysicalSourceRowGeometry",
+    "CriticalEmbedding.Convergence.PhysicalMixedQuarticChain",
+    "CriticalEmbedding.Convergence.PhysicalNormalMeanJets",
+    "CriticalEmbedding.Convergence.PhysicalMixedGridWords",
+    "CriticalEmbedding.Convergence.PhysicalMixedBlockPrices",
+    "CriticalEmbedding.Convergence.PhysicalNormalMeanSourcePrices",
+    "CriticalEmbedding.Convergence.PhysicalMaterialWordGeometry"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.terminalCarrierReader_absorbs",
+    "CriticalEmbedding.Convergence.terminalReferenceRowMaterials",
+    "CriticalEmbedding.Convergence.exists_terminal_sourceRowGeometry",
+    "CriticalEmbedding.Convergence.exists_physicalSourceRow_feedback",
+    "CriticalEmbedding.Convergence.exists_physicalSourceRow_prices",
+    "CriticalEmbedding.Convergence.exists_physicalSourceRow_reference_caps",
+    "CriticalEmbedding.Convergence.exists_mixedWord_supplier",
+    "CriticalEmbedding.Convergence.exists_mixedWeight_of_sources",
+    "CriticalEmbedding.Convergence.mixedComponentData_charges",
+    "CriticalEmbedding.Convergence.mixedComponentData_source_sum",
+    "CriticalEmbedding.Convergence.MixedIntegerWord.purchasedPiece",
+    "CriticalEmbedding.Convergence.mixedPurchasedPiece_ready",
+    "CriticalEmbedding.Convergence.MixedInverseRates.words_of_folded_tables",
+    "CriticalEmbedding.Convergence.exists_mixed_feedback_envelope_table",
+    "CriticalEmbedding.Convergence.MixedStageInput.uses_source",
+    "CriticalEmbedding.Convergence.MixedStageInput.native",
+    "CriticalEmbedding.Convergence.MixedStageInput.weightPrices",
+    "CriticalEmbedding.Convergence.MixedPhysicalWeight.nativeOfComponents",
+    "CriticalEmbedding.Convergence.QuarticComponentData.weightPricesOfComponents",
+    "CriticalEmbedding.Convergence.PaidQuarticStage.ofComponents",
+    "CriticalEmbedding.Convergence.MixedStageInput.paidStage",
+    "CriticalEmbedding.Convergence.quarticPacketPrices_of_paidStages",
+    "CriticalEmbedding.Convergence.exists_quarticPackets_of_mixedStages",
+    "CriticalEmbedding.Convergence.mixedChain_uniform_prices",
+    "CriticalEmbedding.Convergence.trigRealize_selectedReturnWordSet",
+    "CriticalEmbedding.Convergence.mixedGridIndex_covers",
+    "CriticalEmbedding.Convergence.mixedGrid_cutCount_of_partition",
+    "CriticalEmbedding.Convergence.mixedGrid_physical_principal_sum",
+    "CriticalEmbedding.Convergence.mixedForcing_supported_by_prior_words",
+    "CriticalEmbedding.Convergence.mixedStageInput_of_native_grid",
+    "CriticalEmbedding.Convergence.exists_early_mixedBlock",
+    "CriticalEmbedding.Convergence.earlyMixedAmplitudeCap_spec",
+    "CriticalEmbedding.Convergence.physicalQuarticPacketSolve_of_mixedSite",
+    "CriticalEmbedding.Convergence.physicalCorrection_of_mixedSite",
+    "CriticalEmbedding.Convergence.NormalGridMeanMaterial.of_continuousPrimary",
+    "CriticalEmbedding.Convergence.placedNormalMean_grid_support",
+    "CriticalEmbedding.Convergence.NormalGridMeanMaterial.sourcePrices",
+    "CriticalEmbedding.Convergence.physicalGridNormalMean_local_prices",
+    "CriticalEmbedding.Convergence.SpatialNormalMeanSources.of_physicalGrid",
+    "CriticalEmbedding.Convergence.MixedPhysicalSite.exists_materialWord_unitGeometry",
+    "CriticalEmbedding.Convergence.MaterialWordPatch.Measured.prepaid_folded",
+    "CriticalEmbedding.Convergence.exists_terminal_material_sourceRowGeometry",
+    "CriticalEmbedding.Convergence.RealizedNormalMean.signedForm_smooth",
+    "CriticalEmbedding.Convergence.RealizedNormalMean.synthesis_pair",
+    "CriticalEmbedding.Convergence.RealizedNormalMean.position_eq_inImage",
+    "CriticalEmbedding.Convergence.RealizedNormalMean.placed_native_velocity",
+    "CriticalEmbedding.Convergence.normalMean_cut_difference_budget",
+    "CriticalEmbedding.Convergence.exists_continuousPrimaryMean_with_native_velocity",
+    "CriticalEmbedding.Convergence.placedNormalMean_zero_off",
+    "CriticalEmbedding.Convergence.placedNormalMean_observed",
+    "CriticalEmbedding.Convergence.normalMean_source_prices_pay",
+    "CriticalEmbedding.Convergence.materialGridMeanJets_of_normalSources",
+    "CriticalEmbedding.Convergence.RealizedNormalMean.SourcePrices",
+    "CriticalEmbedding.Convergence.RealizedNormalMean.SourcePrices.mk",
+    "CriticalEmbedding.Convergence.normalMeanSourcePrices_of_primaryDifference",
+    "CriticalEmbedding.Convergence.RealizedNormalMean.normalizedShapeRow_smooth",
+    "CriticalEmbedding.Convergence.RealizedNormalMean.rowPartChart_annihilates",
+    "CriticalEmbedding.Convergence.RealizedNormalMean.rowPartChart_position",
+    "CriticalEmbedding.Convergence.RealizedNormalMean.rowPart_signedForm_jets",
+    "CriticalEmbedding.Convergence.RealizedNormalMean.placed_rowPart_native_velocity"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/PhysicalSourceRowGeometry.lean": {
+      "bytes": 32764,
+      "git_blob_sha": "f6cb13f67a97b065fe8ae296414dfb528da35ec3"
+    },
+    "CriticalEmbedding/Convergence/PhysicalMixedQuarticChain.lean": {
+      "bytes": 49319,
+      "git_blob_sha": "4c4d55d927450ae4582976ea6ed84529812db8aa"
+    },
+    "CriticalEmbedding/Convergence/PhysicalNormalMeanJets.lean": {
+      "bytes": 33588,
+      "git_blob_sha": "ced67f145c3e2880c15532959b8d3975bcebc750"
+    },
+    "CriticalEmbedding/Convergence/PhysicalMixedGridWords.lean": {
+      "bytes": 37145,
+      "git_blob_sha": "8ed254e2cc34897e415d3942eb2086477650a06f"
+    },
+    "CriticalEmbedding/Convergence/PhysicalMixedBlockPrices.lean": {
+      "bytes": 19613,
+      "git_blob_sha": "739fe2985040b09230a41e8f7b3736fe9a060499"
+    },
+    "CriticalEmbedding/Convergence/PhysicalNormalMeanSourcePrices.lean": {
+      "bytes": 33012,
+      "git_blob_sha": "7ea4b8590e16962b01d4584471c4c3565b6e715a"
+    },
+    "CriticalEmbedding/Convergence/PhysicalMaterialWordGeometry.lean": {
+      "bytes": 29891,
+      "git_blob_sha": "c0a56188705a542b8db45f400a8314fcaa0c6870"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.PhysicalSourceRowGeometry CriticalEmbedding.Convergence.PhysicalMixedQuarticChain CriticalEmbedding.Convergence.PhysicalNormalMeanJets CriticalEmbedding.Convergence.PhysicalMixedGridWords CriticalEmbedding.Convergence.PhysicalMixedBlockPrices CriticalEmbedding.Convergence.PhysicalNormalMeanSourcePrices CriticalEmbedding.Convergence.PhysicalMaterialWordGeometry",
+      "exit_code": 1,
+      "duration_sec": 318.52,
+      "output_bytes": 2306515
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 103312,
+      "git_blob_sha": "040cf75ba85374b17a21428de654357e70a825e4"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 352.06
+}
