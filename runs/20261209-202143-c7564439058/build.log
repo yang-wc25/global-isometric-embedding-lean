@@ -1,0 +1,148 @@
+$ lake build CriticalEmbedding.Coefficients.KernelJetTransport
+[exit=0 duration=2.97s]
+⚠ [2495/2498] Replayed Upgrade.RankQSchur
+warning: src/Upgrade/Upgrade/RankQSchur.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Upgrade/Upgrade/RankQSchur.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Upgrade/Upgrade/RankQSchur.lean: imports `Mathlib.Analysis.Calculus.FDeriv.CompCLM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Upgrade/Upgrade/RankQSchur.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Upgrade/Upgrade/RankQSchur.lean:34:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQRangeSection_spec`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Upgrade/Upgrade/RankQSchur.lean:68:8: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQBlockN_self`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Upgrade/Upgrade/RankQSchur.lean:76:4: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+warning: src/Upgrade/Upgrade/RankQSchur.lean:80:8: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQBlockD_self`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Upgrade/Upgrade/RankQSchur.lean:88:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQBlockA_contDiff`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Upgrade/Upgrade/RankQSchur.lean:91:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQBlockN_contDiff`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Upgrade/Upgrade/RankQSchur.lean:94:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQBlockM_contDiff`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Upgrade/Upgrade/RankQSchur.lean:97:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQBlockD_contDiff`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2496/2498] Replayed Upgrade.RankQSchurRank
+warning: src/Upgrade/Upgrade/RankQSchurRank.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Upgrade/Upgrade/RankQSchurRank.lean:56:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQKernelGraph_range_block`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Upgrade/Upgrade/RankQSchurRank.lean:65:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQKernelGraph_normal_block`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2497/2498] Replayed Upgrade.RankQSchurDifferential
+warning: src/Upgrade/Upgrade/RankQSchurDifferential.lean:29:8: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQNormalBlock_apply`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2498/2498] Replayed CriticalEmbedding.Coefficients.KernelJetTransport
+warning: CriticalEmbedding/Coefficients/KernelJetTransport.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/KernelJetTransport.lean:146:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.kernel_nearby_bound`:
+  [FiniteDimensional ℝ S]
+  [FiniteDimensional ℝ A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] [FiniteDimensional ℝ A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: CriticalEmbedding/Coefficients/KernelJetTransport.lean:205:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.surjective_kernel_section' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/KernelJetTransport.lean:206:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.kernel_fderiv_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/KernelJetTransport.lean:207:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.kernel_fderiv_operator_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/KernelJetTransport.lean:208:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.kernel_fderiv_reader_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/KernelJetTransport.lean:209:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.kernel_nearby_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/KernelJetTransport.lean:210:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.kernel_jet_nearby_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2498 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=3.69s]
+@CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.surjective_kernel_section : ∀ {X : Type u_1} {S : Type u_2}
+  {A : Type u_3} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup S]
+  [inst_3 : NormedSpace ℝ S] [FiniteDimensional ℝ S] [inst_5 : NormedAddCommGroup A] [inst_6 : InnerProductSpace ℝ A]
+  [FiniteDimensional ℝ A] (F : X → S →L[ℝ] A) (x : X),
+  DifferentiableAt ℝ F x →
+    Function.Surjective ⇑(F x) →
+      ∀ (Q : ↥(↑(F x)).ker), ∃ σ, σ x = ↑Q ∧ DifferentiableAt ℝ σ x ∧ ∀ᶠ (y : X) in nhds x, (F y) (σ y) = 0
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.surjective_kernel_section' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.kernel_fderiv_reader_transport : ∀ {X : Type u_1} {S : Type u_2}
+  {A : Type u_3} {B : Type u_4} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup S]
+  [inst_3 : NormedSpace ℝ S] [FiniteDimensional ℝ S] [inst_5 : NormedAddCommGroup A] [inst_6 : InnerProductSpace ℝ A]
+  [FiniteDimensional ℝ A] [inst_8 : NormedAddCommGroup B] [inst_9 : NormedSpace ℝ B] (F : X → S →L[ℝ] A)
+  (G : X → S →L[ℝ] B) (x : X),
+  DifferentiableAt ℝ F x →
+    DifferentiableAt ℝ G x →
+      Function.Surjective ⇑(F x) →
+        (∀ᶠ (y : X) in nhds x, (↑(F y)).ker ≤ (↑(G y)).ker) →
+          ∀ (T : B →L[ℝ] A),
+            F x = T ∘SL G x →
+              ∀ (row : A →L[ℝ] ℝ) (original : B →L[ℝ] ℝ),
+                row ∘SL T = original →
+                  ∀ (Q : ↥(↑(F x)).ker) (v : X), row (((fderiv ℝ F x) v) ↑Q) = original (((fderiv ℝ G x) v) ↑Q)
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.kernel_fderiv_reader_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.kernel_jet_nearby_bound : ∀ {X : Type u_1} {S : Type u_2}
+  {A : Type u_3} {B : Type u_4} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup S]
+  [inst_3 : NormedSpace ℝ S] [FiniteDimensional ℝ S] [inst_5 : NormedAddCommGroup A] [inst_6 : InnerProductSpace ℝ A]
+  [FiniteDimensional ℝ A] [inst_8 : NormedAddCommGroup B] [inst_9 : NormedSpace ℝ B] (C F : S →L[ℝ] A) (R : A →L[ℝ] S),
+  C ∘SL R = ContinuousLinearMap.id ℝ A →
+    ∀ (D : X →L[ℝ] S →L[ℝ] B) {δ : ℝ},
+      0 ≤ δ →
+        (∀ (v : X) (q : ↥(↑C).ker), ‖(D v) ↑q‖ ≤ δ * ‖v‖ * ‖↑q‖) →
+          ∀ (v : X) (Q : ↥(↑F).ker),
+            ‖(D v) ↑Q‖ ≤ (δ * ‖ContinuousLinearMap.id ℝ S - R ∘SL C‖ + ‖D‖ * ‖R‖ * ‖C - F‖) * ‖v‖ * ‖↑Q‖
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.kernel_jet_nearby_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
