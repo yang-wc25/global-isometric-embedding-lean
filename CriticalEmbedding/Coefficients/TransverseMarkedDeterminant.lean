@@ -74,7 +74,7 @@ theorem marked_push {ι : Type} [Fintype ι] (c : ℕ) (pos : 0<c)
       (orientation J G' other c pos d₂ b).symm
         (determinant T' M' inv' z' w' (relativeTransport t.toLinearEquiv d.toLinearEquiv v)) := by
   apply (orientation J G' other c pos d₂ b).injective
-  rw [AddEquiv.apply_symm_apply,chart_change H J good other a b f D₀ der same op inside sm,
+  rw [AddEquiv.apply_symm_apply,chart_change H J good other a b f D₀ der same op inside sm c pos d₁ d₂ _,
     AddEquiv.apply_symm_apply]
   exact determinant_natural T M inv T' M' inv' t d comm z z' w w' v
 
