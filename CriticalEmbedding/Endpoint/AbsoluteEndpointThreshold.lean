@@ -1223,6 +1223,147 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_native_priced_guard
 #print axioms CriticalEmbedding.Endpoint.absoluteEndpoint_native_selected_components
 #print axioms CriticalEmbedding.Endpoint.absoluteEndpoint_native_priced_guard
 
+section GroupedInstallation
+
+open SignedPencils SignedPencils.P03 SignedPencils.P04 Correction.IntegerCarriers
+open GlobalEmbedding.Upgrade GlobalEmbedding.NormalPolar SignedPencilScratch
+local notation "lowerₚ" => materialPulseLower 4
+local notation "upperₚ" => materialPulseUpper 4
+local notation "Rnormal" => Fin ((2*n-1)-n)
+
+include rawSmooth hh requestedJ in
+/-- The grouped sectors supply their own unit cutoff and physical readers.
+At a common reserve the grouped installation elects the priced blocks, then
+realizes every requested allowance on a single terminal map. Its four
+component weights enter the series at the displayed measured budget. -/
+theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_grouped_native_components
+    (b : Module.Basis (Fin n) ℝ Model)
+    (hlarge : exactNativeGroupThreshold ≤ n)
+    (sw : Fin 2 → M → ℝ) (choices : AllCoordinates n pos (RemainingRegister n) (MasterRegister n))
+    (K₀ O₀ : Site → Set M) (dw : ℝ)
+    (sites : InstalledRewrittenSites (I:=IM) pos «D».name raw choices ρ sf θ sw K₀ O₀ d ds dw)
+    (rankWindow : NativeBasicRankWindow «D» raw z m ρ sf θ d ds b g lowerₚ upperₚ δ C code)
+    (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (refImm : ∀ x, Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (regular : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i, range (χ i) ⊆ Icc 0 1)
+    (hsf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i, tsupport (d i) ⊆ interior {x | ds i x=1})
+    (layer : ∀ i, tsupport (d i) ⊆ interior {x | χ i x=1} ∧ tsupport (χ i) ⊆ interior {x | ds i x=1})
+    (hn : 100 ≤ n) (hz : z.normalized (fundedTorusAxis n) ∈ separatedPublicNumbers hn)
+    (margins : Reference.Draft.heightMargins (fun x ↦ s • height x) dist cb db) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+    dist = (fun x y : M ↦ (riemannianEDist IM x y).toReal) →
+    ∃ upper : ℝ, 0 < upper ∧ ∀ ε ∈ Ioc 0 upper,
+      WholePaymentFirsts «D» z m raw sf d ds C code ψ ε (solvedScalarFamily (nativeMeasuring «D») ds
+        (fun x i => restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x) ε) →
+      SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε →
+      GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields →
+      BufferedGaussianProgram b «D» raw z m ρ sf θ d ds ε δ C code seed g χ weight weak fields refImm →
+    ∃ (Tg : NativeCompactMarkAtlas «D».atlas n lowerₚ upperₚ)
+      (ag : BufferedScalarAtlas Tg.ids n M) (unitCut : ∀ i y, |ag.cutoff i y| ≤ 1),
+    ∃ (L₀ α₀ guard : ℝ) (hg : 0 < guard), 0 < L₀ ∧ 0 < α₀ ∧
+      guard ≤ ((exists_uniform_waveform_priced_evaluator g g ag unitCut).choose_spec.2
+        (criticalHeightReadout n h₇) (half_pos margins.1) (half_pos margins.2.1)).choose ∧
+    ∃ blocks : PhysicalTransferBlocks ag,
+      (ObservedQuarticBlockPrices blocks (fun r ↦ quarticBlockComparisonPrice
+        (Convergence.Checks.outputGrade (blockExponent (r+1))) (K r) (fee r)) (fun r ↦ quarticBlockVelocityPrice (K r)) ∧
+        ∀ r, CorrectionSourceObservation ag (blocks.block r)
+          (quarticFeedbackOrder (blocks.block (r+1)).grade (nativeGridFeedbackDepth n r))) ∧
+    ∃ (mc : ℝ) (mcPos : 0 < mc), WeightMetricAllowance g ag mc ∧ ∀ request : ℕ → ℝ, ∀ req : ∀ j, 0 < request j,
+      let analytic := weightInitialAllowance request mc
+      let h := installedQuarticAmplitude ag blocks analytic guard hg
+      let spec := installedQuarticAmplitude_spec ag blocks analytic (weightInitialAllowance_pos req mcPos) guard hg
+      let depth := nativeGridFeedbackDepth n
+      ∃ (F : M → CriticalEmbedding.E (criticalDim n)) (smooth : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ F)
+        (e : Scale) (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
+        (I : FiniteInstallationTo g (fun x ↦ s • height x) (criticalHeightReadout n h₇) F (cb/2) (db/4)),
+        2 ≤ I.K ∧ ∀ c : Tg.ids → Model, ∃ narrow : (e:ℝ) ≤ 1, ∃ (budget : ℕ → ℝ) (rowPrice : ℝ),
+          (∀ r, 0 < budget r ∧ budget r ≤ analytic r) ∧ budget 0 = analytic 0 ∧
+          installedQuarticAmplitude ag blocks budget guard hg = h ∧ 0 ≤ rowPrice ∧
+          EndpointReferenceTable ag blocks c e F budget guard hg ∧
+          InstalledReferenceRows ag blocks.block c e F h (fun _ _ ↦ rowPrice) (fun _ _ ↦ rowPrice) ∧
+          EndpointCorrectionOrderReader ag blocks (allQuarticOrders blocks depth) c e narrow g F μ L₀ α₀ h budget guard hg ∧
+          FeedbackReferenceTables ag c e F h (blocks.block 0).ε (allQuarticOrders blocks depth 0) ∧
+          (ReachedFeedbackComponents (κ:=κ) ag blocks depth g F smooth μ hμ hμ₁ c e narrow K fee budget
+            sampling guard hg h spec.1 spec.2.1 L₀ α₀ rowPrice →
+            UniformFeedbackPhysicalSeries ag blocks (allQuarticOrders blocks depth) g F μ c e narrow K fee budget
+              (fun r ↦ (sampling r).β) guard hg h spec.1 spec.2.1 L₀ α₀ rowPrice) := by
+  classical
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+  intro hdist
+  obtain ⟨upper,scoreFloor,posUpper,_,atMaterial⟩ :=
+    Installation.GroupedTerminalMarkAtlas.exists_grouped_registered_window_with_physical_readers
+      (Reg:=Register n) (Lab:=Fin (4*n)) (Donor:=Fin bCount) (Copy:=Fin 2)
+      (S:=StressCoordinateModel n) (F:=CriticalEmbedding.E (criticalDim n))
+      (q₁:=n) (m₁:=n) (s₁:=n) (v₁:=n) (d₁:=n) (p₁:=n)
+      (D:=«D») (raw:=raw) (z:=z) (b:=b) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
+      (δ:=δ) (C:=C) (code:=code) (lo:=lowerₚ) (hi:=upperₚ) (f:=f) (hr:=rawSmooth)
+      (bandOrdered:=orderₚ) (hlarge:=hlarge) (hN:=by change 2*n-1=n+(n-1); omega)
+      (sw:=sw) (choices:=choices) (K₀:=K₀) (O₀:=O₀) (dw:=dw) (sites:=sites)
+      (metric:=g) (hw:=rankWindow) (hf:=refSmooth) (hinj:=refImm)
+  refine ⟨upper,posUpper,?_⟩
+  intro ε hε firsts solved debits program
+  obtain ⟨_,baseRows,centG,groups,Tg,H₀,_,_,anchors,_,terms,ag,pad,frame,unitCut,frameSmooth,geom,sectors,_⟩ :=
+    atMaterial ε hε
+  let names := (Fintype.equivFin (Fin bCount ⊕ (Unit ⊕ Rnormal))).symm
+  let preordered := max requestedJ (physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)+1)
+  have installed := native_grouped_cell_book_and_funded_history_with_entrance
+    (GReg:=Register n) (GLab:=Fin (4*n)) (GDon:=Fin bCount) (GCopy:=Fin 2)
+    (GS:=StressCoordinateModel n) (GF:=CriticalEmbedding.E (criticalDim n))
+    (q₁:=n) (m₁:=n) (s₁:=n) (v₁:=n) (d₁:=n) (p₁:=n)
+    (names:=names) (refSmooth:=refSmooth) (refImm:=refImm) (Tg:=Tg) (ag:=ag)
+    (jg:=(NativeStress.coordinateEquiv b).toLinearEquiv.symm)
+    (hh:=hh) (seed:=seed) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+    (hlarge:=hlarge) (sw:=sw) (choices:=choices) (K₀:=K₀) (O₀:=O₀) (dw:=dw) (sites:=sites)
+    (H₀:=H₀) (primal:=fun _ ↦ b) (terms:=terms (fun _ ↦ b)) (baseRows:=baseRows) (centG:=centG) (anchors:=anchors)
+    (chartDesc:=fun i ↦ (geom i).1)
+    (sectors:=fun i x hx v ↦ by
+      obtain ⟨j,hj,chart,_,_,inside⟩ := sectors i x hx v
+      exact ⟨j,hj,chart,inside⟩)
+    (ord:=fun _ ↦ names) (frame:=fun i ↦ frame i.val.1) (frameOn:=fun i ↦ frameSmooth i.val.1)
+    (padM:=pad) (compactPad:=fun i ↦ (geom i).2.1) (inChartPad:=fun i ↦ (geom i).2.2.2.1)
+    (seenPad:=fun i z hz ↦ interior_subset ((geom i).2.2.1 (Or.inl hz)))
+    (requestedJ:=preordered) (gain:=1) (gainTol:=1) (hGain:=zero_lt_one) (unitCut:=unitCut)
+    (regular:=regular) (ranged:=ranged) (hsf:=hsf) (hds:=hds) (hd:=hd) (outer:=outer)
+    (layer:=layer) (firsts:=firsts) (hn:=hn) (hz:=hz) (solved:=solved) (debits:=debits) (program:=program)
+  obtain ⟨_,_,_,_,Lbook,aBook,rBase,_,haBook,hrBase,hrOne,lowBook,_,elect⟩ := installed
+  obtain ⟨ep,V,B₁,_,_,_,_,_,sp,Bg,O,_,_,_,_,_,_,hΩ,equiv,_,r₀,_,pick⟩ := elect
+  obtain ⟨q₀,_,p,_,_,_,_,_,nom,regOpen,ontoNom,_,_,_,_,_,_,_,_,_,atOrder⟩ :=
+    pick (fun _ ↦ True) (Filter.Eventually.of_forall (fun _ ↦ trivial)) Set.univ isOpen_univ (Set.mem_univ _)
+  obtain ⟨r₁,κ₁,cap₁,_,_,_,_,ids,patch,baseAt,subsetAt,_,_,bought,atCell⟩ := atOrder preordered
+  obtain ⟨L₀,α₀,radius,hL₀,hα₀,hradius,_,_,atGuard⟩ := atCell
+  let reserve := (exists_uniform_waveform_priced_evaluator g g ag unitCut).choose_spec.2
+    (criticalHeightReadout n h₇) (half_pos margins.1) (half_pos margins.2.1)
+  let guard := min radius reserve.choose
+  have hg : 0 < guard := lt_min hradius reserve.choose_spec.1
+  obtain ⟨within,blocks,ticket,mc,mcPos,metric,atRequest⟩ :=
+    Endpoint.absoluteEndpoint_native_priced_guard (K:=K) (fee:=fee) (g:=g) (h₇:=h₇)
+      (hA:=unitCut) (hcb:=margins.1) (hdb:=margins.2.1) radius hradius atGuard
+  refine ⟨Tg,ag,unitCut,L₀,α₀,guard,hg,hL₀,hα₀,within,blocks,ticket,mc,mcPos,metric,?_⟩
+  intro request req analytic h spec depth
+  obtain ⟨UG,RG,charge,posCharge,minimum,_,atStrength⟩ := atRequest request req
+  obtain ⟨ax,_,initialPrice,_,B₀,low,hl,stages,_,col,_,fund,_,hist,fees,bill,_,τ,_,_,t,_,maxA,maxPos,price,_,atAmplitude⟩ :=
+    atStrength minimum le_rfl
+  let A := maxA/2
+  obtain ⟨η,_,u,pl,sg,atCeiling⟩ := atAmplitude A ⟨half_pos maxPos,half_lt_self maxPos⟩
+  obtain ⟨base,_,_,_,widths,pulse,e,_,_,_,_,doors,oldCap,_,starts,selected⟩ := atCeiling 1 zero_lt_one
+  obtain ⟨I,length,ready⟩ := Endpoint.absoluteEndpoint_native_selected_components (κ:=κ)
+    (place:=pl) (seed:=seed) (spray:=sp) (q:=p) (hh:=hh) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+    (u:=u) (A:=A) (η:=η) (price:=price) (strength:=minimum) (ratios:=fun k ↦ prefixRatio t k.castSucc)
+    (rp:=prefixRatio t (Fin.last bCount)) (rt:=totalRatio τ t)
+    (width:=widths) (pulseWidth:=pulse) (terminalWidth:=e) (doors:=doors)
+    (atlas:=ag) (blocks:=blocks) (analytic:=analytic) (hα:=weightInitialAllowance_pos req mcPos)
+    (guard:=guard) (hg:=hg) (L₀:=L₀) (α₀:=α₀)
+    (K:=K) (fee:=fee) (requestedJ:=requestedJ) (hA:=unitCut) (hcb:=margins.1) (hdb:=margins.2.1)
+    (sampling:=sampling) (ticket:=ticket) (within:=within) selected hdist
+  refine ⟨_,selected.2.installedHeight.1,e,_,selected.1.1.2.1,selected.1.1.2.2.1,I,length,?_⟩
+  intro c
+  obtain ⟨narrow,budget,rowPrice,under,zero,same,nonneg,reference,measured,reader,hessian,_,run⟩ := ready c
+  exact ⟨narrow,budget,rowPrice,under,zero,same,nonneg,reference,measured,reader,hessian,run⟩
+
+#print axioms CriticalEmbedding.Endpoint.absoluteEndpoint_grouped_native_components
+
+end GroupedInstallation
+
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 
