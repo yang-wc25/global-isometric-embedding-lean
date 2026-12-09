@@ -1063,19 +1063,19 @@ theorem exists_four_part_terminal_row_floor (J : ℕ) (T : TerminalFourierData R
 end FourPart
 
 section Smoothing
-variable {M ι : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
-  [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype ι]
+variable {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype «ι»]
 local notation "Iₘ" => 𝓘(ℝ,E n)
 local notation "Amb" => E (criticalDim n)
 local notation "Iₐ" => 𝓘(ℝ,Amb)
 local notation "Wₜ" => Window Reg Label Donor Copy n d (criticalDim n)
 
 /-- The smoothed map and its transported normal rows on the actual observation window. -/
-abbrev TerminalSmoothedRowConclusion (A : BufferedScalarAtlas ι n M)
-    (w : Wₜ) (f : OldFrame n (criticalDim n) q) (α : ℝ) (i : ι) (c : ι → X)
+abbrev TerminalSmoothedRowConclusion (A : BufferedScalarAtlas «ι» n M)
+    (w : Wₜ) (f : OldFrame n (criticalDim n) q) (α : ℝ) (i : «ι») (c : «ι» → X)
     (O : Set X) (Fstar W : M → Amb) : Prop :=
-  ∀ (m : ℕ) (b : ℝ), 0 < b → 2*b ≤ A.radius → ∀ D : SymmetricTensorSection (I := Iₘ) (M := M),
-  let pair := smoothedCorrectionPair m ((w.scale : ℝ)*b) A.part A.chart A.cutoff W D
+  ∀ (m : ℕ) (b : ℝ), 0 < b → 2*b ≤ A.radius → ∀ «D» : SymmetricTensorSection (I := Iₘ) (M := M),
+  let pair := smoothedCorrectionPair m ((w.scale : ℝ)*b) A.part A.chart A.cutoff W «D»
   let Fbar := installedPosition Fstar pair.1 ((w.scale : ℝ)*w.μ)
   let B := nativePosition (Fbar ∘ ((A.chart i).symm : X → M)) (c i) w.scale
   let N := comparisonNormalColumns (A.chart i) (c i) w.scale w.μ Fstar Fbar (terminalCarrierColumn w f)
@@ -1084,8 +1084,8 @@ abbrev TerminalSmoothedRowConclusion (A : BufferedScalarAtlas ι n M)
       Function.Injective (normalRowEntryMap w.μ B N y)
 
 /-- The comparison estimate on one chart of the smoothed physical graph. -/
-abbrev TerminalSmoothedRowObservation (A : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
-    (w : Wₜ) (f : OldFrame n (criticalDim n) q) (α ρ R : ℝ) (i : ι) (c : ι → X)
+abbrev TerminalSmoothedRowObservation (A : BufferedScalarAtlas «ι» n M) (g : Reference.Draft.Metric n M)
+    (w : Wₜ) (f : OldFrame n (criticalDim n) q) (α ρ R : ℝ) (i : «ι») (c : «ι» → X)
     (O : Set X) (oldChart : X → Amb) : Prop :=
   ∀ (Fstar W : M → Amb) (hF : ContMDiff Iₘ Iₐ ∞ Fstar) (hW : ContMDiff Iₘ Iₐ ∞ W),
   (∀ y ∈ O, Fstar ∘ ((A.chart i).symm : X → M) =ᶠ[𝓝 (w.point y)]
@@ -1098,8 +1098,8 @@ abbrev TerminalSmoothedRowObservation (A : BufferedScalarAtlas ι n M) (g : Refe
 
 /-- The comparison statement when the terminal history has already paid for the
 second and third derivatives of its own installed chart. -/
-abbrev TerminalHistorySmoothedRowObservation (A : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
-    (w : Wₜ) (f : OldFrame n (criticalDim n) q) (α ρ : ℝ) (i : ι) (c : ι → X)
+abbrev TerminalHistorySmoothedRowObservation (A : BufferedScalarAtlas «ι» n M) (g : Reference.Draft.Metric n M)
+    (w : Wₜ) (f : OldFrame n (criticalDim n) q) (α ρ : ℝ) (i : «ι») (c : «ι» → X)
     (O : Set X) (oldChart : X → Amb) : Prop :=
   ∀ (Fstar W : M → Amb) (hF : ContMDiff Iₘ Iₐ ∞ Fstar) (hW : ContMDiff Iₘ Iₐ ∞ W),
   (∀ y ∈ O, Fstar ∘ ((A.chart i).symm : X → M) =ᶠ[𝓝 (w.point y)]
@@ -1109,21 +1109,21 @@ abbrev TerminalHistorySmoothedRowObservation (A : BufferedScalarAtlas ι n M) (g
   TerminalSmoothedRowConclusion A w f α i c O Fstar W
 
 /-- Transport the measured row lower bound and its reader jets to the same smoothed comparison. -/
-theorem exists_terminal_smoothed_shape_floor_of_rows (A : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+theorem exists_terminal_smoothed_shape_floor_of_rows (A : BufferedScalarAtlas «ι» n M) (g : Reference.Draft.Metric n M)
     (R α : ℝ) (ha : 0 < α) :
     ∃ ρ : ℝ, 0 < ρ ∧ ρ ≤ 1 ∧ ∀ (w : Wₜ) (f : OldFrame n (criticalDim n) q) (J : ℕ), 1 ≤ J →
       IsOpen w.domain → w.observations ⊆ w.domain → (w.scale : ℝ) ≤ 1 → ∀ hμ : 0 < w.μ, w.μ ≤ 1 →
       JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w f) R →
       (∀ y ∈ w.observations, ∀ v : E q, (α/2)*‖v‖ ≤
         ‖normalRowSynthesis w.μ (w.old+w.Z) (terminalCarrierColumn w f) y v‖) →
-      ∀ (i : ι) (c : ι → X), c i = w.center → ∀ (O : Set X), IsOpen O →
+      ∀ (i : «ι») (c : «ι» → X), c i = w.center → ∀ (O : Set X), IsOpen O →
       O ⊆ w.observations → O ⊆ A.observationSet c w.scale i → ∀ (oldChart : X → Amb),
       EqOn w.old (nativePosition oldChart w.center w.scale) O →
       TerminalSmoothedRowObservation A g w f α ρ R i c O oldChart := by
   obtain ⟨ρ,hρ,hρ1,guard⟩ := exists_physical_comparison_row_floor A g q R (α/2) (half_pos ha)
   refine ⟨ρ,hρ,hρ1,?_⟩
   intro w f J order openO obs hs hp hp1 reader terminal i c center O hopen
-    inside buffered oldChart source Fstar W hF hW installed half low high m b hb radius D pair Fbar B N
+    inside buffered oldChart source Fstar W hF hW installed half low high m b hb radius «D» pair Fbar B N
   let U := nativePosition (Fstar ∘ ((A.chart i).symm : X → M)) (c i) w.scale
   have native := terminal_native_shape_identity w f oldChart (Fstar ∘ ((A.chart i).symm : X → M))
     hopen hp source installed
@@ -1147,14 +1147,14 @@ theorem exists_terminal_smoothed_shape_floor_of_rows (A : BufferedScalarAtlas ι
     exact ⟨hd,terminal_carrier_column_normal w f hp y (terminalCarrierReader_comp_normalProjection w f hp y) j,
       by simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using h.2.2 0 (Nat.zero_le _) y (inside hy),
       by simpa only [nativeScale,one_pow,one_mul,norm_iteratedFDeriv_one] using h.2.2 1 order y (inside hy)⟩
-  have bound := guard c w.scale hs w.μ hp hp1 Fstar W hF hW half low m b hb radius D
+  have bound := guard c w.scale hs w.μ hp hp1 Fstar W hF hW half low m b hb radius «D»
   refine ⟨bound.1,?_⟩
   intro y hy
   simpa only [show α/2/2 = α/4 by ring] using
     bound.2 i O hopen buffered high (terminalCarrierColumn w f) column lower y hy
 
 /-- Obtain the measured row lower bound from the model and the terminal residual. -/
-theorem exists_terminal_smoothed_shape_floor (A : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+theorem exists_terminal_smoothed_shape_floor (A : BufferedScalarAtlas «ι» n M) (g : Reference.Draft.Metric n M)
     (R α : ℝ) (ha : 0 < α) :
     ∃ ρ : ℝ, 0 < ρ ∧ ρ ≤ 1 ∧ ∀ (w : Wₜ) (f : OldFrame n (criticalDim n) q) (J : ℕ), 1 ≤ J →
       IsOpen w.domain → w.observations ⊆ w.domain → (w.scale : ℝ) ≤ 1 → ∀ hμ : 0 < w.μ, w.μ ≤ 1 →
@@ -1165,7 +1165,7 @@ theorem exists_terminal_smoothed_shape_floor (A : BufferedScalarAtlas ι n M) (g
         (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w f y :=
         fun y _ ↦ terminalCarrierReader_comp_normalProjection w f hμ y),
       (∀ y ∈ w.observations, ∀ v : E q, α*‖v‖ ≤ ‖normalHessianPair v (terminalShapeModel w f y)‖) →
-      ∀ (i : ι) (c : ι → X), c i = w.center → ∀ (O : Set X), IsOpen O →
+      ∀ (i : «ι») (c : «ι» → X), c i = w.center → ∀ (O : Set X), IsOpen O →
       O ⊆ w.observations → O ⊆ A.observationSet c w.scale i → ∀ (oldChart : X → Amb),
       EqOn w.old (nativePosition oldChart w.center w.scale) O →
       ∀ (Fstar W : M → Amb) (hF : ContMDiff Iₘ Iₐ ∞ Fstar) (hW : ContMDiff Iₘ Iₐ ∞ W),
@@ -1175,8 +1175,8 @@ theorem exists_terminal_smoothed_shape_floor (A : BufferedScalarAtlas ι n M) (g
       ‖A.lowPosition c w.scale W hW‖ ≤ ρ →
       (∀ y ∈ O, let U := nativePosition (Fstar ∘ ((A.chart i).symm : X → M)) (c i) w.scale
         ‖iteratedFDeriv ℝ 2 U y‖ ≤ R ∧ ‖iteratedFDeriv ℝ 3 U y‖ ≤ R) →
-      ∀ (m : ℕ) (b : ℝ), 0 < b → 2*b ≤ A.radius → ∀ D : SymmetricTensorSection (I := Iₘ) (M := M),
-      let pair := smoothedCorrectionPair m ((w.scale : ℝ)*b) A.part A.chart A.cutoff W D
+      ∀ (m : ℕ) (b : ℝ), 0 < b → 2*b ≤ A.radius → ∀ «D» : SymmetricTensorSection (I := Iₘ) (M := M),
+      let pair := smoothedCorrectionPair m ((w.scale : ℝ)*b) A.part A.chart A.cutoff W «D»
       let Fbar := installedPosition Fstar pair.1 ((w.scale : ℝ)*w.μ)
       let B := nativePosition (Fbar ∘ ((A.chart i).symm : X → M)) (c i) w.scale
       let N := comparisonNormalColumns (A.chart i) (c i) w.scale w.μ Fstar Fbar (terminalCarrierColumn w f)
@@ -1206,7 +1206,7 @@ variable {Ord Res Ax Mode Site : Type*} [Fintype Reg]
 /-- The comparison radius, residual allowance and reader price precede the
 ordinary weights, pulse fields and three ratios of the installation. -/
 theorem exists_four_part_terminal_smoothed_shape_floor_of_model_floor
-    (atlas : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+    (atlas : BufferedScalarAtlas «ι» n M) (g : Reference.Draft.Metric n M)
     (J : ℕ) (hJ : 1 ≤ J) (T : TerminalFourierData Reg Res Mode X Fib)
     (base : SlowDebit.FourPartData Ord Res Ax Mode Site X)
     (initial : MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label base) (criticalDim n) → ℝ) (K Ω : Set X)
@@ -1235,7 +1235,7 @@ theorem exists_four_part_terminal_smoothed_shape_floor_of_model_floor
           (terminalInstalledAcceleration Tact data Q₁ axis w.center w.scale y))) →
       JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w f) readerPrice ∧
       JetBudget J nativeScale w.domain w.observations (shapeResidual w f) (K₀/C ^ 2+K_C*(w.eOld+w.t+w.μ)) ∧
-      ∀ (i : ι) (c : ι → X), c i = w.center → ∀ O : Set X, IsOpen O →
+      ∀ (i : «ι») (c : «ι» → X), c i = w.center → ∀ O : Set X, IsOpen O →
         O ⊆ w.observations → O ⊆ atlas.observationSet c w.scale i →
         TerminalHistorySmoothedRowObservation atlas g w f α radius i c O inputs.physicalOld := by
   obtain ⟨K₀,hK₀,Cmin,hmin,purchase⟩ :=
@@ -1272,7 +1272,7 @@ lower bound and the allowed norm error of the installed stress operator. -/
 theorem exists_four_part_terminal_smoothed_shape_floor_of_stress_error
     {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
     {Piece : Type*} {Mark : Piece → Type*}
-    (atlas : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+    (atlas : BufferedScalarAtlas «ι» n M) (g : Reference.Draft.Metric n M)
     (J : ℕ) (hJ : 1 ≤ J) (T : TerminalFourierData Reg Res Mode X Fib)
     (base : SlowDebit.FourPartData Ord Res Ax Mode Site X)
     (initial : MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label base) (criticalDim n) → ℝ) (K Ω : Set X)
@@ -1310,7 +1310,7 @@ theorem exists_four_part_terminal_smoothed_shape_floor_of_stress_error
             (terminalInstalledAcceleration Tact data Q₁ axis w.center w.scale y))) - nominal l x‖ ≤ fitError) →
       JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w f) readerPrice ∧
       JetBudget J nativeScale w.domain w.observations (shapeResidual w f) (K₀/C ^ 2+K_C*(w.eOld+w.t+w.μ)) ∧
-      ∀ (i : ι) (c : ι → X), c i = w.center → ∀ O : Set X, IsOpen O →
+      ∀ (i : «ι») (c : «ι» → X), c i = w.center → ∀ O : Set X, IsOpen O →
         O ⊆ w.observations → O ⊆ atlas.observationSet c w.scale i →
         TerminalHistorySmoothedRowObservation atlas g w f κ radius i c O inputs.physicalOld := by
   intro κ
@@ -1330,7 +1330,7 @@ coordinates needs to land in the nominal family. -/
 theorem exists_four_part_terminal_smoothed_shape_floor_of_isometric_stress_fit
     {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
     {Piece : Type*} [Finite Piece] {Mark : Piece → Type*} [∀ l, TopologicalSpace (Mark l)]
-    (atlas : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+    (atlas : BufferedScalarAtlas «ι» n M) (g : Reference.Draft.Metric n M)
     (J : ℕ) (hJ : 1 ≤ J) (T : TerminalFourierData Reg Res Mode X Fib)
     (base : SlowDebit.FourPartData Ord Res Ax Mode Site X)
     (initial : MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label base) (criticalDim n) → ℝ) (K Ω : Set X)
@@ -1367,7 +1367,7 @@ theorem exists_four_part_terminal_smoothed_shape_floor_of_isometric_stress_fit
             (terminalInstalledAcceleration Tact data Q₁ axis w.center w.scale y))) = nominal l x) →
       JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w f) readerPrice ∧
       JetBudget J nativeScale w.domain w.observations (shapeResidual w f) (K₀/C ^ 2+K_C*(w.eOld+w.t+w.μ)) ∧
-      ∀ (i : ι) (c : ι → X), c i = w.center → ∀ O : Set X, IsOpen O →
+      ∀ (i : «ι») (c : «ι» → X), c i = w.center → ∀ O : Set X, IsOpen O →
         O ⊆ w.observations → O ⊆ atlas.observationSet c w.scale i →
         TerminalHistorySmoothedRowObservation atlas g w f κ radius i c O inputs.physicalOld := by
   classical
@@ -1400,7 +1400,7 @@ theorem exists_four_part_terminal_smoothed_shape_floor_of_isometric_stress_fit
 
 /-- Purchase the comparison radius from a compact spanning family of terminal tensors. -/
 theorem exists_four_part_terminal_smoothed_shape_floor_uniform_ratios
-    (atlas : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+    (atlas : BufferedScalarAtlas «ι» n M) (g : Reference.Draft.Metric n M)
     (J : ℕ) (hJ : 1 ≤ J) (T : TerminalFourierData Reg Res Mode X Fib)
     (base : SlowDebit.FourPartData Ord Res Ax Mode Site X)
     (initial : MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label base) (criticalDim n) → ℝ) (K Ω : Set X)
@@ -1430,7 +1430,7 @@ theorem exists_four_part_terminal_smoothed_shape_floor_uniform_ratios
           (terminalInstalledAcceleration Tact data Q₁ axis w.center w.scale y) ∈ models) →
       JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w f) readerPrice ∧
       JetBudget J nativeScale w.domain w.observations (shapeResidual w f) (K₀/C ^ 2+K_C*(w.eOld+w.t+w.μ)) ∧
-      ∀ (i : ι) (c : ι → X), c i = w.center → ∀ O : Set X, IsOpen O →
+      ∀ (i : «ι») (c : «ι» → X), c i = w.center → ∀ O : Set X, IsOpen O →
         O ⊆ w.observations → O ⊆ atlas.observationSet c w.scale i →
         TerminalHistorySmoothedRowObservation atlas g w f α radius i c O inputs.physicalOld := by
   obtain ⟨α,ha,modelFloor⟩ := exists_shape_model_family_floor models compact span
@@ -1440,7 +1440,7 @@ theorem exists_four_part_terminal_smoothed_shape_floor_uniform_ratios
 /-- The same four-part installation pays its reader and supplies the normal-row margin
 for the chosen physical smoothing. The comparison radius precedes the window. -/
 theorem exists_four_part_terminal_smoothed_shape_floor_of_history
-    (atlas : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+    (atlas : BufferedScalarAtlas «ι» n M) (g : Reference.Draft.Metric n M)
     (J : ℕ) (hJ : 1 ≤ J) (T : TerminalFourierData Reg Res Mode X Fib)
     (data : SlowDebit.FourPartData Ord Res Ax Mode Site X)
     (initial : MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label data) (criticalDim n) → ℝ) (K Ω : Set X)
@@ -1466,7 +1466,7 @@ theorem exists_four_part_terminal_smoothed_shape_floor_of_history
         (terminalInstalledAcceleration Tact data Q₁ axis w.center w.scale y) ∈ models) →
       JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w f) readerPrice ∧
       JetBudget J nativeScale w.domain w.observations (shapeResidual w f) (K₀/C ^ 2+K_C*(w.eOld+w.t+w.μ)) ∧
-      ∀ (i : ι) (c : ι → X), c i = w.center → ∀ O : Set X, IsOpen O →
+      ∀ (i : «ι») (c : «ι» → X), c i = w.center → ∀ O : Set X, IsOpen O →
         O ⊆ w.observations → O ⊆ atlas.observationSet c w.scale i →
         TerminalHistorySmoothedRowObservation atlas g w f α radius i c O inputs.physicalOld := by
   obtain ⟨α,ha,modelFloor,K₀,hK₀,Cmin,hmin,purchase⟩ :=
@@ -1483,7 +1483,7 @@ theorem exists_four_part_terminal_smoothed_shape_floor_of_history
 
 /-- Preserve the chart-bound interface using the same purchase with its reference jets already paid. -/
 theorem exists_four_part_terminal_smoothed_shape_floor
-    (atlas : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M) (Rref : ℝ)
+    (atlas : BufferedScalarAtlas «ι» n M) (g : Reference.Draft.Metric n M) (Rref : ℝ)
     (J : ℕ) (hJ : 1 ≤ J) (T : TerminalFourierData Reg Res Mode X Fib)
     (data : SlowDebit.FourPartData Ord Res Ax Mode Site X)
     (initial : MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label data) (criticalDim n) → ℝ) (K Ω : Set X)
@@ -1509,7 +1509,7 @@ theorem exists_four_part_terminal_smoothed_shape_floor
         (terminalInstalledAcceleration Tact data Q₁ axis w.center w.scale y) ∈ models) →
       JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w f) readerPrice ∧
       JetBudget J nativeScale w.domain w.observations (shapeResidual w f) (K₀/C ^ 2+K_C*(w.eOld+w.t+w.μ)) ∧
-      ∀ (i : ι) (c : ι → X), c i = w.center → ∀ O : Set X, IsOpen O →
+      ∀ (i : «ι») (c : «ι» → X), c i = w.center → ∀ O : Set X, IsOpen O →
         O ⊆ w.observations → O ⊆ atlas.observationSet c w.scale i →
         TerminalSmoothedRowObservation atlas g w f α radius Rref i c O inputs.physicalOld := by
   obtain ⟨α,ha,modelFloor,K₀,hK₀,Cmin,hmin,purchase⟩ :=
