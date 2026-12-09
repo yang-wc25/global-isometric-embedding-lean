@@ -3,6 +3,8 @@ import CriticalEmbedding.Endpoint.PrimaryGaussianTransport
 import CriticalEmbedding.Endpoint.PhysicalPrimaryMetricSum
 import CriticalEmbedding.Endpoint.ReconstructedGaussianPlacement
 import CriticalEmbedding.Endpoint.NativePrimaryMaterialFamily
+import CriticalEmbedding.Installation.NativeTangentialLeakageJets
+import CriticalEmbedding.Installation.PulseStageMetricBudget
 import GlobalEmbedding.Paper.IncrementsComplexLinearizedMetric
 import Mathlib.Analysis.Calculus.Taylor
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
@@ -1541,6 +1543,215 @@ theorem markedReceiverRow_cross_point_projection
 
 end ProjectedTaylor
 
+section TerminalNormalTensor
+
+open Installation.NativeTangentialLeakageJets
+  Installation.NativeAccelerationJets Installation.DonorGramJets Installation.PolarGap
+  Installation.PulseStageMetricBudget
+
+local notation "NativeHess" => X →L[ℝ] X →L[ℝ] Y
+
+/-- The full native second form of the installed map, before any terminal
+row reader. The translation is exactly the centering shift in the
+installed position receipt. The old fitted tensor and its error are
+evaluated at the same physical point as the tangential leakage. -/
+theorem terminal_divided_native_second_form (Fout F inc : X → Y) (c : X) (s : Pos)
+    (L : ℝ) (hL : 0 < L) {O Ω : Set X} (opened : IsOpen O) (openedΩ : IsOpen Ω)
+    (points : MapsTo (fun y : X => c+(s:ℝ) • y) O Ω)
+    (reg : ContDiffOn ℝ 2 F Ω) (shift : Y)
+    (same : EqOn (nativePosition Fout c s)
+      (fun y => (nativePosition F c s+inc) y-shift) O)
+    (smooth : ContDiffOn ℝ 2 ((L*(s:ℝ))⁻¹ • inc) O) (model : X → NativeHess) :
+    let μ := L*(s:ℝ)
+    let δ := μ⁻¹ • inc
+    let G := nativePosition Fout c s
+    let N := fun y => (firstJetNormal (fderiv ℝ G y)).starProjection
+    EqOn (fun y => μ⁻¹ • nativeSecondFormArray G y)
+      (fun y => postTensor (N y)
+          (oldError F L model (c+(s:ℝ) • y) + model (c+(s:ℝ) • y) +
+            fderiv ℝ (fderiv ℝ δ) y) + leakage F δ c s L y) O := by
+  intro μ δ G N y hy
+  let P := nativePosition F c s
+  let Q := P + μ • δ
+  let z := c+(s:ℝ) • y
+  have nz : μ ≠ 0 := mul_ne_zero hL.ne' s.property.ne'
+  have restore : μ • δ = inc := by
+    dsimp only [δ]
+    rw [smul_smul,mul_inv_cancel₀ nz,one_smul]
+  have near : G =ᶠ[𝓝 y] fun t => Q t+(-shift) := by
+    filter_upwards [opened.mem_nhds hy] with t ht
+    simpa only [G,Q,P,restore,sub_eq_add_neg] using same ht
+  have derivShift : fderiv ℝ (fun t => Q t+(-shift)) = fderiv ℝ Q :=
+    funext (fun _ => fderiv_add_const _)
+  have first : fderiv ℝ G =ᶠ[𝓝 y] fderiv ℝ Q := by
+    simpa only [derivShift] using near.fderiv (𝕜:=ℝ)
+  have affine : ContDiff ℝ 2 (fun t : X => c+(s:ℝ) • t) :=
+    contDiff_const.add (contDiff_id.const_smul _)
+  have pReg : ContDiffOn ℝ 2 P O :=
+    ((reg.comp affine.contDiffOn points).sub (contDiffOn_const (c:=F c))).const_smul ((s:ℝ)⁻¹)
+  have firstSum : fderiv ℝ Q =ᶠ[𝓝 y] fderiv ℝ P + μ • fderiv ℝ δ := by
+    filter_upwards [opened.mem_nhds hy] with t ht
+    have hp := (pReg.contDiffAt (opened.mem_nhds ht)).differentiableAt (by norm_num)
+    have hd := (smooth.contDiffAt (opened.mem_nhds ht)).differentiableAt (by norm_num)
+    change fderiv ℝ (P+μ • δ) t = fderiv ℝ P t+μ • fderiv ℝ δ t
+    rw [fderiv_add hp (hd.const_smul μ),fderiv_const_smul hd]
+  have d (f : X → Y) (h : ContDiffOn ℝ 2 f O) : DifferentiableAt ℝ (fderiv ℝ f) y :=
+    ((h.fderiv_of_isOpen opened (m:=1) (by norm_num)).contDiffAt
+      (opened.mem_nhds hy)).differentiableAt one_ne_zero
+  have second : fderiv ℝ (fderiv ℝ G) y =
+      fderiv ℝ (fderiv ℝ P) y + μ • fderiv ℝ (fderiv ℝ δ) y := by
+    rw [first.fderiv_eq,firstSum.fderiv_eq,
+      fderiv_add (d P pReg) ((d δ smooth).const_smul μ),fderiv_const_smul (d δ smooth)]
+  have cancel : μ⁻¹*(s:ℝ) = L⁻¹ := by
+    dsimp only [μ]
+    field_simp [hL.ne',s.property.ne']
+  let T := LinearMap.range (fderiv ℝ F z).toLinearMap
+  have fitted : oldError F L model z + model z = L⁻¹ • nativeSecondFormArray F z :=
+    sub_add_cancel _ _
+  rw [show c+(s:ℝ) • y=z from rfl,fitted]
+  apply ContinuousLinearMap.ext
+  intro v
+  apply ContinuousLinearMap.ext
+  intro w
+  rw [leakage_apply]
+  change μ⁻¹ • (N y) (fderiv ℝ (fderiv ℝ G) y v w) =
+    (N y) (L⁻¹ • Tᗮ.starProjection (fderiv ℝ (fderiv ℝ F) z v w) +
+      fderiv ℝ (fderiv ℝ δ) y v w) +
+    L⁻¹ • (firstJetNormal (fderiv ℝ Q y)).starProjection
+      (T.starProjection (fderiv ℝ (fderiv ℝ F) z v w))
+  rw [←first.eq_of_nhds,second]
+  change μ⁻¹ • (N y) (fderiv ℝ (fderiv ℝ P) y v w+μ • fderiv ℝ (fderiv ℝ δ) y v w) =
+    (N y) (L⁻¹ • Tᗮ.starProjection (fderiv ℝ (fderiv ℝ F) z v w) +
+      fderiv ℝ (fderiv ℝ δ) y v w) + L⁻¹ • (N y) (T.starProjection (fderiv ℝ (fderiv ℝ F) z v w))
+  rw [native_hessian_apply F c s y v w (reg.contDiffAt (openedΩ.mem_nhds (points hy))),
+    Submodule.starProjection_orthogonal_val]
+  simp only [map_add,map_smul,map_sub,sub_apply,smul_add,smul_sub,smul_smul,cancel,inv_mul_cancel₀ nz,one_smul]
+  abel
+
+private theorem terminal_native_budget_congr {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {J : ℕ} {O : Set X} (op : IsOpen O) {f g : X → V} {B : ℝ} (eqn : EqOn g f O)
+    (h : JetBudget J nativeScale O O f B) : JetBudget J nativeScale O O g B := by
+  refine ⟨h.1.congr eqn,h.2.1,?_⟩
+  intro j hj y hy
+  rw [((eqn.eventuallyEq_of_mem (op.mem_nhds hy)).iteratedFDeriv ℝ j).eq_of_nhds]
+  exact h.2.2 j hj y hy
+
+private theorem terminal_pull_tensor {J : ℕ} {Ω O : Set X} (c : X) (s r : Pos)
+    (sr : (s:ℝ) ≤ r) (points : MapsTo (fun y : X => c+(s:ℝ) • y) O Ω)
+    (f : X → NativeHess) {B : ℝ} (h : JetBudget J r Ω Ω f B) :
+    JetBudget J nativeScale O O (fun y => f (c+(s:ℝ) • y)) B := by
+  have affine : ContDiff ℝ J (fun y : X => c+(s:ℝ) • y) :=
+    contDiff_const.add (contDiff_id.const_smul _)
+  refine ⟨h.1.comp affine.contDiffOn points,h.2.1,?_⟩
+  intro j hj y hy
+  have scale := GlobalEmbedding.Initialization.iteratedFDeriv_centered_rescaling f c
+    (inv_ne_zero s.property.ne') j y
+  simp only [inv_inv] at scale
+  simp only [nativeScale,one_pow,one_mul]
+  rw [scale,norm_smul,Real.norm_of_nonneg (pow_nonneg s.property.le _)]
+  exact (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ s.property.le sr j) (norm_nonneg _)).trans
+    (h.2.2 j hj _ (points hy))
+
+open GlobalEmbedding.Continuation Installation.UniformPolar
+
+/-- The two constants are fixed before the terminal width and slope.
+The old fitted tensor and the old pulse residual are read at their paid
+physical width. The normalized displacement is the same one used to
+buy the tangential leakage, the new projection and the new Hessian. -/
+theorem exists_terminal_divided_native_second_form_jets (J : ℕ) (a M : ℝ)
+    (ha : 0 < a) (hM : 0 ≤ M) :
+    ∃ K > 0, ∃ P > 0, ∀ (L : ℝ), 0 < L → ∀ (c : X) (s r : Pos), (s:ℝ) ≤ r →
+    L*(s:ℝ) ≤ 1 → L*(s:ℝ)*M ≤ a/2 → ∀ (O Ω : Set X), IsOpen O → IsOpen Ω →
+    ∀ (Fout F inc : X → Y), ContDiffOn ℝ ∞ F Ω →
+    (∀ y ∈ O, c+(s:ℝ) • y ∈ Ω) →
+    (∀ y ∈ O, ∀ v, a*‖v‖ ≤ ‖fderiv ℝ F (c+(s:ℝ) • y) v‖) →
+    (∀ j ≤ J+1, ∀ y ∈ O, (r:ℝ)^j*‖iteratedFDeriv ℝ (j+1) F (c+(s:ℝ) • y)‖ ≤ M) →
+    ∀ shift : Y, EqOn (nativePosition Fout c s)
+      (fun y => (nativePosition F c s+inc) y-shift) O →
+    let μ := L*(s:ℝ)
+    let δ := μ⁻¹ • inc
+    ContDiffOn ℝ ∞ δ O → WeightedJetBound (J+2) nativeScale O δ M →
+    ∀ (model : X → NativeHess) (cap fitted : ℝ),
+      JetBudget J r Ω Ω (oldError F L model) cap → JetBudget J r Ω Ω model fitted →
+      JetBudget J nativeScale O O (fun y => μ⁻¹ • nativeSecondFormArray (nativePosition Fout c s) y)
+        (2^J*P*(cap+fitted+M)+K*((s:ℝ)/r)) := by
+  obtain ⟨K,hK,leakCost⟩ := exists_physical_leakage_jets (n:=n) (N:=criticalDim n) J a M ha hM
+  let U := M+M
+  let low := (a/2)^2
+  let P := 1+2^J*(2^J*U*slowInverseMajorant low⁻¹ (2^J*U^2) J)*U
+  have U₀ : 0 ≤ U := add_nonneg hM hM
+  have low₀ : 0 < low := sq_pos_of_pos (half_pos ha)
+  have P₀ : 0 < P := by
+    have nn := slowInverseMajorant_nonneg (inv_nonneg.mpr low₀.le)
+      (show 0 ≤ (2:ℝ)^J*U^2 by positivity) J
+    dsimp only [P]
+    positivity
+  refine ⟨K,hK,P,P₀,?_⟩
+  intro L hL c s r sr hμ small O Ω op opΩ Fout F inc reg points floor cols shift same
+    μ δ smooth priced model cap fitted errorPrice modelPrice
+  let G := nativePosition Fout c s
+  let Pold := nativePosition F c s
+  let A := fun y : X => fderiv ℝ F (c+(s:ℝ) • y)
+  let W := fderiv ℝ δ
+  let B := A+μ • W
+  have μ₀ : 0 < μ := mul_pos hL s.property
+  have restore : μ • δ = inc := by dsimp only [δ]; rw [smul_smul,mul_inv_cancel₀ μ₀.ne',one_smul]
+  have paid (j) (hj : j ≤ J+2) (y) (hy : y∈O) : ‖iteratedFDeriv ℝ j δ y‖ ≤ M := by
+    simpa only [nativeScale,one_pow,one_mul] using priced.2 j hj y hy
+  have leak := leakCost L hL c s r sr hμ small O Ω op opΩ F δ reg smooth points floor cols
+    ⟨hM,fun j hj y hy => priced.2 j (by omega) y hy⟩
+  obtain ⟨rA,_,bA,_⟩ := old_physical_budgets J F c s r sr O Ω opΩ M hM reg points cols
+  have rW : ContDiffOn ℝ ∞ W O := smooth.fderiv_of_isOpen op (by simp)
+  have bW : JetBudget J nativeScale O O W M := by
+    refine ⟨rW.of_le (by simp),hM,?_⟩
+    intro j hj y hy
+    simpa only [nativeScale,one_pow,one_mul,W,norm_iteratedFDeriv_fderiv] using paid (j+1) (by omega) y hy
+  have bB : JetBudget J nativeScale O O B U :=
+    (JetBudget.add op Subset.rfl
+      (show JetBudget J nativeScale O O A M from ⟨rA.of_le (by simp),bA⟩)
+      (JetBudget.const_smul op Subset.rfl μ bW)).le (by
+        rw [abs_of_pos μ₀]
+        exact add_le_add le_rfl (mul_le_of_le_one_left hM hμ))
+  have lower (y) (hy : y∈O) (v : X) : low*‖v‖^2 ≤ ‖B y v‖^2 := by
+    have Wbd : ‖W y‖ ≤ M := by simpa only [nativeScale,one_pow,one_mul,norm_iteratedFDeriv_zero]
+      using bW.2.2 0 (Nat.zero_le _) y hy
+    have f := perturbed_frame_lower (A y) (W y) a μ μ₀.le (floor y hy)
+      ((mul_le_mul_of_nonneg_left Wbd μ₀.le).trans small) v
+    change (a/2)^2*‖v‖^2 ≤ _
+    rw [←mul_pow]
+    exact pow_le_pow_left₀ (mul_nonneg (half_pos ha).le (norm_nonneg _)) f _
+  obtain ⟨pReg,pBound⟩ := actual_normal_projection_slow_jets B O op
+    (rA.add (rW.const_smul μ)) J 1 low U zero_lt_one low₀ U₀ lower bB.2.2
+  have first (y) (hy : y∈O) : fderiv ℝ G y = B y := by
+    have near : G =ᶠ[𝓝 y] fun t => (Pold+μ • δ) t + (-shift) := by
+      filter_upwards [op.mem_nhds hy] with t ht
+      simpa only [G,Pold,restore,sub_eq_add_neg] using same ht
+    have hf := (reg.contDiffAt (opΩ.mem_nhds (points _ hy))).differentiableAt (by simp)
+    have hd := (smooth.contDiffAt (op.mem_nhds hy)).differentiableAt (by simp)
+    have hp : DifferentiableAt ℝ Pold y :=
+      ((hf.comp y ((differentiableAt_id.const_smul (s:ℝ)).const_add c)).sub_const (F c)).const_smul ((s:ℝ)⁻¹)
+    rw [near.fderiv_eq,fderiv_add_const,fderiv_add hp (hd.const_smul μ),fderiv_const_smul hd,
+      nativePosition_fderiv F c s y hf] <;> rfl
+  have projection : JetBudget J nativeScale O O (fun y => (firstJetNormal (fderiv ℝ G y)).starProjection) P :=
+    terminal_native_budget_congr op (fun y hy => congrArg
+      (fun T : X →L[ℝ] Y => (firstJetNormal T).starProjection) (first y hy))
+      (show JetBudget J nativeScale O O (fun y => (firstJetNormal (B y)).starProjection) P from
+        ⟨pReg.of_le (by simp),P₀.le,pBound⟩)
+  have hess : JetBudget J nativeScale O O (fderiv ℝ (fderiv ℝ δ)) M := by
+    refine ⟨(rW.fderiv_of_isOpen op (m:=∞) (by simp)).of_le (by simp),hM,?_⟩
+    intro j hj y hy
+    simpa only [nativeScale,one_pow,one_mul,norm_iteratedFDeriv_fderiv] using paid (j+1+1) (by omega) y hy
+  have old := JetBudget.add op Subset.rfl
+    (terminal_pull_tensor c s r sr (fun _ h => points _ h) _ errorPrice)
+    (terminal_pull_tensor c s r sr (fun _ h => points _ h) _ modelPrice)
+  have tensor := JetBudget.add op Subset.rfl
+    (JetBudget.bilinear op Subset.rfl postTensor norm_postTensor_le projection
+      (JetBudget.add op Subset.rfl old hess)) leak
+  exact terminal_native_budget_congr op (terminal_divided_native_second_form Fout F inc c s L hL
+    op opΩ (fun _ h => points _ h) (reg.of_le (by simp)) shift same (smooth.of_le (by simp)) model) tensor
+
+end TerminalNormalTensor
+
 private theorem primary_undo_rotation (θ a b p q g h : ℝ)
     (frame : Complex.exp (-((θ:ℝ):ℂ)*Complex.I)*((a:ℂ)+Complex.I*(b:ℂ)) =
       (p:ℂ)+Complex.I*(q:ℂ)+Complex.I*((g:ℂ)+Complex.I*(h:ℂ))) :
@@ -2501,16 +2712,12 @@ theorem normalSynthesisMap_divided_strain (j : S ≃ₗ[ℝ] SymmetricSquare X)
   change μ⁻¹ * (-2 * (μ * T x (R x (B x t)))) = -2 * T x (R x (B x t))
   field_simp [nonzero] <;> ring
 
-/-- The variation of the true normal projection on an actual tangent
-vector is the negative full second fundamental form. This identifies
-the geometric derivative needed when the Taylor center and receiver differ. -/
-theorem native_normal_projection_derivative_tangent (G : X → Y) {Ω : Set X} (op : IsOpen Ω)
-    (reg : ContDiffOn ℝ ∞ G Ω) (imm : ∀ z ∈ Ω, Injective (fderiv ℝ G z))
-    (x : X) (hx : x ∈ Ω) (u v : X) :
+private theorem native_normal_projection_gram (G : X → Y) {Ω : Set X} (op : IsOpen Ω)
+    (reg : ContDiffOn ℝ ∞ G Ω) (imm : ∀ z ∈ Ω, Injective (fderiv ℝ G z)) :
+    let A := fderiv ℝ G
     let P := fun z ↦ (LinearMap.range (fderiv ℝ G z).toLinearMap)ᗮ.starProjection
-    fderiv ℝ P x u (fderiv ℝ G x v) = -primaryNormalHessian G x u v := by
-  intro P
-  let A := fderiv ℝ G
+    ContDiffOn ℝ ∞ P Ω ∧ ∀ z ∈ Ω, ∀ b, P z b = b-freeGramRightInverse (A z) ((A z).adjoint b) := by
+  intro A P
   let R := fun z ↦ freeGramRightInverse (A z)
   let adj : (X →L[ℝ] Y) ≃ₗᵢ[ℝ] (Y →L[ℝ] X) := ContinuousLinearMap.adjoint
   have sa : ContDiffOn ℝ ∞ A Ω := reg.fderiv_of_isOpen op (m:=∞) (by simp)
@@ -2518,11 +2725,7 @@ theorem native_normal_projection_derivative_tangent (G : X → Y) {Ω : Set X} (
   have sadj : ContDiffOn ℝ ∞ (fun z ↦ (A z).adjoint) Ω := adj.contDiff.comp_contDiffOn sa
   have gram : ContDiffOn ℝ ∞ (fun z ↦ ContinuousLinearMap.id ℝ Y - (R z).comp (A z).adjoint) Ω :=
     contDiffOn_const.sub (sr.clm_comp sadj)
-  have sp : ContDiffOn ℝ ∞ P Ω := by
-    apply gram.congr
-    intro z hz
-    apply ContinuousLinearMap.ext
-    intro b
+  have coordinate (z : X) (hz : z ∈ Ω) (b : Y) : P z b = b-R z ((A z).adjoint b) := by
     let t := R z ((A z).adjoint b)
     have mem : t ∈ LinearMap.range (A z).toLinearMap := ⟨_,rfl⟩
     have killed : P z t = 0 := by
@@ -2533,6 +2736,20 @@ theorem native_normal_projection_derivative_tangent (G : X → Y) {Ω : Set X} (
     have fixed : P z (b-t) = b-t := Submodule.starProjection_eq_self_iff.mpr perp
     rw [map_sub,killed,sub_zero] at fixed
     exact fixed
+  exact ⟨gram.congr (fun z hz ↦ ContinuousLinearMap.ext (coordinate z hz)),coordinate⟩
+
+/-- The variation of the true normal projection on an actual tangent
+vector is the negative full second fundamental form. This identifies
+the geometric derivative needed when the Taylor center and receiver differ. -/
+theorem native_normal_projection_derivative_tangent (G : X → Y) {Ω : Set X} (op : IsOpen Ω)
+    (reg : ContDiffOn ℝ ∞ G Ω) (imm : ∀ z ∈ Ω, Injective (fderiv ℝ G z))
+    (x : X) (hx : x ∈ Ω) (u v : X) :
+    let P := fun z ↦ (LinearMap.range (fderiv ℝ G z).toLinearMap)ᗮ.starProjection
+    fderiv ℝ P x u (fderiv ℝ G x v) = -primaryNormalHessian G x u v := by
+  intro P
+  let A := fderiv ℝ G
+  have sa : ContDiffOn ℝ ∞ A Ω := reg.fderiv_of_isOpen op (m:=∞) (by simp)
+  have sp := (native_normal_projection_gram G op reg imm).1
   have da := (sa.contDiffAt (op.mem_nhds hx)).differentiableAt (by simp)
   have dp := (sp.contDiffAt (op.mem_nhds hx)).differentiableAt (by simp)
   have b : DifferentiableAt ℝ (fun z ↦ A z v) x := da.clm_apply (differentiableAt_const v)
@@ -2551,6 +2768,144 @@ theorem native_normal_projection_derivative_tangent (G : X → Y) {Ω : Set X} (
   rw [add_comm]
   simpa using derivative.symm
 
+/-- The differential of the actual normal projection is determined by the
+full second fundamental form and the tangent coordinates of this same jet. -/
+theorem native_normal_projection_derivative_eq (G : X → Y) {Ω : Set X} (op : IsOpen Ω)
+    (reg : ContDiffOn ℝ ∞ G Ω) (imm : ∀ z ∈ Ω, Injective (fderiv ℝ G z))
+    (x : X) (hx : x ∈ Ω) (u : X) :
+    let A := fderiv ℝ G x
+    let P := fun z ↦ (LinearMap.range (fderiv ℝ G z).toLinearMap)ᗮ.starProjection
+    let J := (A.adjoint.comp A).inverse.comp A.adjoint
+    let C := ((P x).comp (fderiv ℝ (fderiv ℝ G) x u)).comp J
+    fderiv ℝ P x u = -C-C.adjoint := by
+  intro A P J C
+  let D := fderiv ℝ P x u
+  let T := (LinearMap.range A.toLinearMap).starProjection
+  let adj : (Y →L[ℝ] Y) ≃ₗᵢ[ℝ] (Y →L[ℝ] Y) := ContinuousLinearMap.adjoint
+  have smooth := (native_normal_projection_gram G op reg imm).1
+  have dp : DifferentiableAt ℝ P x := (smooth.contDiffAt (op.mem_nhds hx)).differentiableAt (by simp)
+  have self (z : X) : adj (P z) = P z :=
+    ContinuousLinearMap.isSelfAdjoint_iff'.mp (isSelfAdjoint_starProjection _)
+  have sT : T.adjoint = T :=
+    ContinuousLinearMap.isSelfAdjoint_iff'.mp (isSelfAdjoint_starProjection _)
+  have same : adj ∘ P = P := funext self
+  have dself : D.adjoint = D := by
+    have h := congrArg (fun L : X →L[ℝ] (Y →L[ℝ] Y) ↦ L u)
+      (adj.toContinuousLinearEquiv.toContinuousLinearMap.fderiv_comp_left dp)
+    change fderiv ℝ (adj ∘ P) x u = adj D at h
+    rw [same] at h
+    exact h.symm
+  have idem : (fun z ↦ (P z).comp (P z)) = P := by
+    funext z
+    apply ContinuousLinearMap.ext
+    intro w
+    exact Submodule.starProjection_eq_self_iff.mpr (Submodule.starProjection_apply_mem _ w)
+  have product (w : Y) : D w = P x (D w) + D (P x w) := by
+    have h := congrArg (fun L : X →L[ℝ] (Y →L[ℝ] Y) ↦ L u w) (fderiv_clm_comp dp dp)
+    rw [idem] at h
+    exact h
+  have split (w : Y) : T w = w-P x w := by
+    change (LinearMap.range A.toLinearMap).starProjection w =
+      w-(LinearMap.range A.toLinearMap)ᗮ.starProjection w
+    rw [Submodule.starProjection_orthogonal_val]
+    abel
+  have block : D.comp T = -C := by
+    apply ContinuousLinearMap.ext
+    intro w
+    have coordinates : T w = A (J w) := by
+      rw [split,(native_normal_projection_gram G op reg imm).2 x hx w]
+      change w-(w-A (J w)) = _
+      abel
+    change D (T w) = -(C w)
+    rw [coordinates]
+    exact native_normal_projection_derivative_tangent G op reg imm x hx u (J w)
+  have dual : T.comp D = -C.adjoint := by
+    have h := congrArg (fun B : Y →L[ℝ] Y ↦ B.adjoint) block
+    rw [ContinuousLinearMap.adjoint_comp,sT,dself,map_neg] at h
+    exact h
+  calc
+    D = D.comp T + T.comp D := by
+      apply ContinuousLinearMap.ext
+      intro w
+      change D w = D (T w) + T (D w)
+      rw [split,split,map_sub]
+      calc
+        D w = D w + (D w - (P x (D w) + D (P x w))) := by rw [← product w]; abel
+        _ = _ := by abel
+    _ = -C-C.adjoint := by rw [block,dual]; abel
+
+open Installation.FirstJetClass Installation.PolarGap Installation.NativeAccelerationJets
+  Installation.TerminalMetricBudget Installation.TerminalShapeBudget in
+/-- A lower singular-value bound and the divided full second fundamental
+form of this very map bound the derivative of its entire normal projector. -/
+theorem norm_divided_native_normal_projection_derivative_le (G : X → Y) {Ω : Set X} (op : IsOpen Ω)
+    (reg : ContDiffOn ℝ ∞ G Ω) (imm : ∀ z ∈ Ω, Injective (fderiv ℝ G z))
+    (x : X) (hx : x ∈ Ω) (a μ : ℝ) (ha : 0 < a)
+    (floor : ∀ v, a*‖v‖ ≤ ‖fderiv ℝ G x v‖) :
+    let P := fun z ↦ (LinearMap.range (fderiv ℝ G z).toLinearMap)ᗮ.starProjection
+    ‖μ⁻¹ • fderiv ℝ P x‖ ≤ (2/a)*‖μ⁻¹ • nativeSecondFormArray G x‖ := by
+  intro P
+  let A := fderiv ℝ G x
+  let J := (A.adjoint.comp A).inverse.comp A.adjoint
+  let adj : (Y →L[ℝ] Y) ≃ₗᵢ[ℝ] (Y →L[ℝ] Y) := ContinuousLinearMap.adjoint
+  let II := μ⁻¹ • nativeSecondFormArray G x
+  have jbound : ‖J‖ ≤ a⁻¹ := by
+    apply ContinuousLinearMap.opNorm_le_bound _ (inv_nonneg.mpr ha.le)
+    intro w
+    have tangent := (native_normal_projection_gram G op reg imm).2 x hx w
+    change (LinearMap.range A.toLinearMap)ᗮ.starProjection w = w-A (J w) at tangent
+    rw [Submodule.starProjection_orthogonal_val] at tangent
+    have coord := sub_right_injective tangent
+    rw [mul_comm,← div_eq_mul_inv]
+    apply (le_div_iff₀ ha).mpr
+    calc
+      ‖J w‖*a = a*‖J w‖ := mul_comm _ _
+      _ ≤ ‖A (J w)‖ := floor _
+      _ ≤ ‖w‖ := by
+        rw [← coord]
+        exact (LinearMap.range A.toLinearMap).norm_starProjection_apply_le w
+  apply ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg (div_nonneg (by norm_num) ha.le) (norm_nonneg _))
+  intro u
+  let C := ((P x).comp (fderiv ℝ (fderiv ℝ G) x u)).comp J
+  have d := native_normal_projection_derivative_eq G op reg imm x hx u
+  change fderiv ℝ P x u = -C-adj C at d
+  have scale : (II u).comp J = μ⁻¹ • C := by
+    apply ContinuousLinearMap.ext
+    intro w
+    rfl
+  change ‖μ⁻¹ • (fderiv ℝ P x u)‖ ≤ (2/a)*‖II‖*‖u‖
+  rw [d,smul_sub,smul_neg,← adj.map_smul,← scale]
+  calc
+    ‖-((II u).comp J)-adj ((II u).comp J)‖ ≤ ‖-((II u).comp J)‖+‖adj ((II u).comp J)‖ := norm_sub_le _ _
+    _ = 2*‖(II u).comp J‖ := by rw [norm_neg,adj.norm_map]; ring
+    _ ≤ 2*((‖II‖*‖u‖)*a⁻¹) := mul_le_mul_of_nonneg_left
+      (((II u).opNorm_comp_le J).trans (mul_le_mul (II.le_opNorm u) jbound (norm_nonneg _) (by positivity)))
+        (by norm_num)
+    _ = (2/a)*‖II‖*‖u‖ := by ring
+
+open Installation.FirstJetClass Installation.PolarGap Installation.NativeAccelerationJets
+  Installation.TerminalMetricBudget Installation.TerminalShapeBudget in
+/-- Compare the actual normal projectors at a Taylor center and receiver
+using only the full curvature price on their common segment. -/
+theorem divided_native_normal_projection_sub_le (G : X → Y) {Ω : Set X} (op : IsOpen Ω)
+    (reg : ContDiffOn ℝ ∞ G Ω) (imm : ∀ z ∈ Ω, Injective (fderiv ℝ G z))
+    (x y : X) (inside : segment ℝ x y ⊆ Ω) (a μ K : ℝ) (ha : 0 < a)
+    (floor : ∀ z ∈ segment ℝ x y, ∀ v, a*‖v‖ ≤ ‖fderiv ℝ G z v‖)
+    (curvature : ∀ z ∈ segment ℝ x y, ‖μ⁻¹ • nativeSecondFormArray G z‖ ≤ K) :
+    let P := fun z ↦ (LinearMap.range (fderiv ℝ G z).toLinearMap)ᗮ.starProjection
+    ‖μ⁻¹ • (P y - P x)‖ ≤ ((2/a)*K)*‖y-x‖ := by
+  intro P
+  have dp (z : X) (hz : z ∈ segment ℝ x y) : DifferentiableAt ℝ P z :=
+    ((native_normal_projection_gram G op reg imm).1.contDiffAt (op.mem_nhds (inside hz))).differentiableAt (by simp)
+  have bound (z : X) (hz : z ∈ segment ℝ x y) :
+      ‖fderiv ℝ (fun w ↦ μ⁻¹ • P w) z‖ ≤ (2/a)*K := by
+    rw [fderiv_fun_const_smul (dp z hz)]
+    exact (norm_divided_native_normal_projection_derivative_le G op reg imm z (inside hz) a μ ha
+      (floor z hz)).trans (mul_le_mul_of_nonneg_left (curvature z hz) (by positivity))
+  rw [smul_sub]
+  exact (convex_segment x y).norm_image_sub_le_of_norm_fderiv_le
+    (fun z hz ↦ (dp z hz).const_smul μ⁻¹) bound (left_mem_segment ℝ x y) (right_mem_segment ℝ x y)
+
 end PhysicalSlope
 
 #print axioms metricRowRightInverse_scalar
@@ -2562,6 +2917,9 @@ end PhysicalSlope
 #print axioms exists_uniform_slope_markedReceiver_cut_position_jet
 #print axioms normalSynthesisMap_divided_strain
 #print axioms native_normal_projection_derivative_tangent
+#print axioms native_normal_projection_derivative_eq
+#print axioms norm_divided_native_normal_projection_derivative_le
+#print axioms divided_native_normal_projection_sub_le
 
 
 end CriticalEmbedding.Convergence
