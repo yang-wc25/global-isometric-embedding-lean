@@ -800,6 +800,160 @@ theorem original_primary_metric_projection (j : S ≃ₗ[ℝ] SymmetricSquare X)
   change _ - 2*(μ*(T x (R x (B x t)))) = _
   linear_combination -μ * score
 
+/-- Reconstruct the row forcing and the prescribed covector in one actual ambient
+position. Its metric derivative tests the covector stress on the kernel of
+the same paid shape row, with the material stress metric used by the packet. -/
+theorem material_forcing_covector_metric
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (met : S ≃L[ℝ] StrongDual ℝ S)
+    (positive : ∀ t : S, t ≠ 0 → 0 < met t t)
+    {μ : ℝ} (nonzero : μ ≠ 0) (G : X → Y) (C : X → X) (T : X → StrongDual ℝ S)
+    (frame : X → N →L[ℝ] Y) (strength : X → N →L[ℝ] N)
+    {Ω Z : Set X} (op : IsOpen Ω) {ℓ Δ cG G₀ R₀ R_B F₀ E₀ : ℝ} {p : ℕ}
+    (geo : PhysicalSourceRowGeometry j μ G frame strength Ω Z ℓ Δ p cG G₀ R₀ R_B F₀ E₀)
+    (covector : ContDiffOn ℝ ∞ C Ω) (forcing : ContDiffOn ℝ ∞ T Ω) :
+    let B := physicalMaterialShapeRow j μ G frame strength
+    let H := homogeneousStress j G C
+    let coeff := fun x ↦ metricRowCoefficient met (B x) (H x - (1/2 : ℝ) • T x)
+    let V := fun x ↦ freeGramRightInverse (fderiv ℝ G x) (μ • C x) +
+      frame x (strength x ((InnerProductSpace.toDual ℝ N).symm (coeff x)))
+    ContDiffOn ℝ ∞ V Ω ∧ ∀ x ∈ Ω, ∀ u v : X,
+      let t := j.symm (symmetricSquareProduct X u v)
+      let P := metricKernelProjection met (B x)
+      HasDerivAt (fun a : ℝ ↦ inducedMetric (I := 𝓘(ℝ,X)) (fun y ↦ G y + a • V y) x
+        ((tangentSpaceCastModel 𝓘(ℝ,X) x).symm u) ((tangentSpaceCastModel 𝓘(ℝ,X) x).symm v))
+        (μ * (T x t - T x (P t) + 2 * H x (P t))) 0 := by
+  intro B H coeff V
+  let R := fun x ↦ metricRowRightInverse met (B x)
+  let ν := fun x ↦ frame x (strength x ((InnerProductSpace.toDual ℝ N).symm (coeff x)))
+  have right : ContDiffOn ℝ ∞ R Ω :=
+    (contMDiffOn_metricRowRightInverse (fun _ ↦ met) B contMDiffOn_const
+      geo.rowSmooth.contMDiffOn (fun _ _ ↦ positive) geo.onto).contDiffOn
+  have regularH := homogeneousStress_smooth j G C op geo.smooth geo.immersion covector
+  have regCoeff : ContDiffOn ℝ ∞ coeff Ω :=
+    (regularH.sub (forcing.const_smul (1/2 : ℝ))).clm_comp right
+  let sharp := (InnerProductSpace.toDual ℝ N).symm.toContinuousLinearEquiv.toContinuousLinearMap
+  have regν : ContDiffOn ℝ ∞ ν Ω :=
+    geo.frameSmooth.clm_apply (geo.strengthSmooth.clm_apply (sharp.contDiff.comp_contDiffOn regCoeff))
+  have dg := geo.smooth.fderiv_of_isOpen op (m := ∞) (by simp)
+  have gram := (freeGramRightInverse_contMDiffOn (fderiv ℝ G) dg.contMDiffOn geo.immersion).contDiffOn
+  refine ⟨(gram.clm_apply (covector.const_smul μ)).add regν, ?_⟩
+  intro x hx u v t P
+  have dc := (covector.contDiffAt (op.mem_nhds hx)).differentiableAt (by simp)
+  have dn := (regν.contDiffAt (op.mem_nhds hx)).differentiableAt (by simp)
+  have geometric := increments_gram_linearized_metric Ω op G geo.smooth geo.immersion
+    (fun y ↦ μ • C y) ν (fun y hy ↦ geo.normal y hy _) x hx (dc.const_smul μ) dn u v
+  let A := fderiv ℝ G x
+  let J := fderiv ℝ (fderiv ℝ G) x u v
+  let II := (LinearMap.range A.toLinearMap)ᗮ.starProjection J
+  let K := (frame x).comp (strength x)
+  have row : B x t = μ⁻¹ • K.adjoint II := geo.reading x hx u v
+  have pair : inner ℝ II (ν x) = μ * coeff x (B x t) := by
+    calc
+      _ = inner ℝ (K.adjoint II) ((InnerProductSpace.toDual ℝ N).symm (coeff x)) :=
+        (K.adjoint_inner_left _ II).symm
+      _ = coeff x (K.adjoint II) := (real_inner_comm _ _).trans InnerProductSpace.toDual_symm_apply
+      _ = _ := by rw [row,map_smul,smul_eq_mul,← mul_assoc,mul_inv_cancel₀ nonzero,one_mul]
+  have score := homogeneousStress_product j G C (geo.smooth.contDiffAt (op.mem_nhds hx)) u v
+  change 2 * H x t = inner ℝ (fderiv ℝ C x u) v + inner ℝ (fderiv ℝ C x v) u -
+    2 * inner ℝ ((A.adjoint.comp A).inverse (A.adjoint J)) (C x) at score
+  apply geometric.congr_deriv
+  change inner ℝ (fderiv ℝ (fun y ↦ μ • C y) x u) v +
+    inner ℝ (fderiv ℝ (fun y ↦ μ • C y) x v) u -
+    2 * inner ℝ ((A.adjoint.comp A).inverse (A.adjoint J)) (μ • C x) -
+    2 * inner ℝ II (ν x) = _
+  rw [fderiv_fun_const_smul dc,ContinuousLinearMap.smul_apply,ContinuousLinearMap.smul_apply,
+    real_inner_smul_left,real_inner_smul_left,real_inner_smul_right,pair]
+  change _ - 2 * (μ * ((H x - (1/2 : ℝ) • T x) (R x (B x t)))) =
+    μ * (T x t - T x (t - R x (B x t)) + 2 * H x (t - R x (B x t)))
+  rw [ContinuousLinearMap.sub_apply,ContinuousLinearMap.smul_apply,smul_eq_mul,map_sub,map_sub]
+  linear_combination -μ * score
+
+/-- Place a cut-off covector and the actual tensor forcing on their shared
+buffer. The chart strain is computed throughout the domain, including the
+derivative of the cutoff on its transition region. -/
+theorem exists_placed_material_forcing_covector
+    {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M]
+    (F : M → Y) (smooth : ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,Y) ∞ F)
+    (e : OpenPartialHomeomorph M X) (chart : e ∈ IsManifold.maximalAtlas 𝓘(ℝ,X) ∞ M)
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (met : S ≃L[ℝ] StrongDual ℝ S)
+    (positive : ∀ t : S, t ≠ 0 → 0 < met t t) {μ : ℝ} (nonzero : μ ≠ 0)
+    (χ : X → ℝ) (C : X → X) (T : X → StrongDual ℝ S)
+    (frame : X → N →L[ℝ] Y) (strength : X → N →L[ℝ] N)
+    {Ω Z K : Set X} (op : IsOpen Ω) (inside : Ω ⊆ e.target) (compact : IsCompact K)
+    (buffer : K ⊆ Ω) (cutoff : tsupport χ ⊆ K) (supportT : ∀ x ∈ Ω, x ∉ K → T x = 0)
+    (hχ : ContDiffOn ℝ ∞ χ Ω) (hc : ContDiffOn ℝ ∞ C Ω) (hT : ContDiffOn ℝ ∞ T Ω)
+    {ℓ Δ cG G₀ R₀ R_B F₀ E₀ : ℝ} {p : ℕ} :
+    let G := F ∘ (e.symm : X → M)
+    let B := physicalMaterialShapeRow j μ G frame strength
+    let C₀ := fun x ↦ χ x • C x
+    let H := homogeneousStress j G C₀
+    let coeff := fun x ↦ metricRowCoefficient met (B x) (H x - (1/2 : ℝ) • T x)
+    let V := fun x ↦ freeGramRightInverse (fderiv ℝ G x) (μ • C₀ x) +
+      frame x (strength x ((InnerProductSpace.toDual ℝ N).symm (coeff x)))
+    PhysicalSourceRowGeometry j μ G frame strength Ω Z ℓ Δ p cG G₀ R₀ R_B F₀ E₀ →
+    ∃ U : M → Y, ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,Y) ∞ U ∧ tsupport U ⊆ e.symm '' K ∧
+      (∀ x ∈ Ω, U ∘ (e.symm : X → M) =ᶠ[𝓝 x] V) ∧ ∀ x ∈ Ω, ∀ u v : X,
+        let t := j.symm (symmetricSquareProduct X u v)
+        let P := metricKernelProjection met (B x)
+        quarticPacketComponent e u v (linearStrain (I := 𝓘(ℝ,X)) μ F U) x =
+          T x t - T x (P t) + 2 * H x (P t) := by
+  classical
+  intro G B C₀ H coeff V geo
+  obtain ⟨regular,measured⟩ := material_forcing_covector_metric j met positive nonzero G C₀ T
+    frame strength op geo (hχ.smul hc) hT
+  let f := Ω.indicator V
+  have germ {x : X} (hx : x ∈ Ω) : f =ᶠ[𝓝 x] V :=
+    (op.mem_nhds hx).mono fun y hy ↦ indicator_of_mem hy _
+  have vanishes {x : X} (out : x ∉ K) : f x = 0 := by
+    by_cases hx : x ∈ Ω
+    · have nearχ := notMem_tsupport_iff_eventuallyEq.mp (fun h ↦ out (cutoff h))
+      have near : C₀ =ᶠ[𝓝 x] (fun _ ↦ (0 : X)) :=
+        nearχ.mono (fun y hy ↦ by simp only [C₀,hy,zero_smul])
+      have form : packetLeviCivitaForm G C₀ x = 0 := by
+        ext u v
+        change inner ℝ (fderiv ℝ C₀ x u) v + inner ℝ (fderiv ℝ C₀ x v) u -
+          2 * inner ℝ _ (C₀ x) = 0
+        rw [near.fderiv_eq,near.eq_of_nhds]
+        simp
+      have hs : H x = 0 := by simp [H,homogeneousStress,form]
+      have zero : coeff x = 0 := by
+        simp [coeff,hs,supportT x hx out,metricRowCoefficient]
+      rw [show f x = V x from indicator_of_mem hx _]
+      simp [V,zero,near.eq_of_nhds]
+    · exact indicator_of_notMem hx _
+  have smoothf : ContDiff ℝ ∞ f := by
+    apply contDiff_iff_contDiffAt.mpr
+    intro x
+    by_cases hx : x ∈ Ω
+    · exact (regular.contDiffAt (op.mem_nhds hx)).congr_of_eventuallyEq (germ hx)
+    · have outer : x ∉ K := fun h ↦ hx (buffer h)
+      have zero : f =ᶠ[𝓝 x] (fun _ ↦ (0 : Y)) :=
+        (compact.isClosed.compl_mem_nhds outer).mono (fun y hy ↦ vanishes hy)
+      exact (contDiffAt_const (c := (0 : Y))).congr_of_eventuallyEq zero
+  have supp : tsupport f ⊆ K := closure_minimal (fun _ h ↦ by
+    by_contra out
+    exact h (vanishes out)) compact.isClosed
+  have image := compact.image_of_continuousOn (e.continuousOn_symm.mono (buffer.trans inside))
+  have buffered : closure (e.symm '' K) ⊆ e.source := by
+    rw [image.isClosed.closure_eq]
+    rintro _ ⟨z,hz,rfl⟩
+    exact e.map_target (inside (buffer hz))
+  obtain ⟨regU,suppU,_,placed⟩ := CriticalEmbedding.NewBatch09.chartSourceIndicator_contMDiff_of_support_buffer
+    e chart f smoothf.contDiffOn supp buffered
+  let U := e.source.indicator (f ∘ (e : M → X))
+  have localU (x : X) (hx : x ∈ Ω) : U ∘ (e.symm : X → M) =ᶠ[𝓝 x] V :=
+    (placed x (inside hx)).symm.trans (germ hx)
+  refine ⟨U,regU,by simpa only [image.isClosed.closure_eq] using suppU,localU,?_⟩
+  intro x hx u v t P
+  have speed := increments_inducedMetric_hasDerivAt G V x u v
+    ((geo.smooth.contDiffAt (op.mem_nhds hx)).differentiableAt (by simp))
+    ((regular.contDiffAt (op.mem_nhds hx)).differentiableAt (by simp))
+  have read := speed.unique (measured x hx u v)
+  have cross := metricCrossTerm_chart_eqOn e chart F U smooth regU u v (inside hx)
+  rw [(localU x hx).fderiv_eq] at cross
+  change μ⁻¹ * chartBilinCoefficient e (metricCrossTerm (I := 𝓘(ℝ,X)) F U) u v x = _
+  rw [cross,read,← mul_assoc,inv_mul_cancel₀ nonzero,one_mul]
+
 /-- At every point of an actual Gaussian footprint the placed reference
 projection equals the stress reading left after normal reconstruction.
 The local position formula is the only identification needed when a
