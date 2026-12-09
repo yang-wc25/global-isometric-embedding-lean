@@ -103,7 +103,7 @@ local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W 
 
 private def firstTwoCubicRows : Fin 2 ↪ Fin 96 where
   toFun i := ⟨i.val,by have := i.isLt; omega⟩
-  inj' _ _ he := Fin.ext (congrArg Fin.val he)
+  inj' _ _ he := Fin.ext (congrArg (Fin.val : Fin 96 → ℕ) he)
 
 /-- The same raw parameter works at every mark in the actual supported
 kernel chart. Both the completion coordinates and the kernel-image

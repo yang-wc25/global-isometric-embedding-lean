@@ -185,7 +185,7 @@ variable {K H Z V S X : Type*}
   [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
-  {p cut : ℕ} (j : K × H ≃L[ℝ] Z)
+  {p cut : ℕ} (j : (K × H) ≃L[ℝ] Z)
   (M : S × V → MaterialCubicOperator Z X) (O : Set (S × V)) (hO : IsOpen O) (hM : ContDiffOn ℝ ∞ M O)
   (D : Set (RealChartSpace p × S)) (hD : IsOpen D)
   (F : RealChartSpace p × S → (K →L[ℝ] H) × V) (hF : ContDiffOn ℝ ∞ F D)

@@ -131,7 +131,7 @@ variable {X S K H Z Y : Type*}
   [NormedAddCommGroup H] [NormedSpace ℝ H] [FiniteDimensional ℝ H]
   [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
   [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
-  {p t G r J : ℕ} (j : K × H ≃L[ℝ] Z) (M : S → MaterialCubicOperator Z X) (τ : S → Y →L[ℝ] X)
+  {p t G r J : ℕ} (j : (K × H) ≃L[ℝ] Z) (M : S → MaterialCubicOperator Z X) (τ : S → Y →L[ℝ] X)
   (O : Set S) (hO : IsOpen O) (hM : ContDiffOn ℝ ∞ M O) (hτ : ContDiffOn ℝ ∞ τ O)
   (hZ : finrank ℝ Z = 2*finrank ℝ X-1) (hn : 1 ≤ finrank ℝ X)
   (D : Set (RealChartSpace p × S)) (hD : IsOpen D)

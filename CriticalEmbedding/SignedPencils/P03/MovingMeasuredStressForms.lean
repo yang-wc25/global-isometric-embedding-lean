@@ -20,6 +20,8 @@ open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.Continuation 
 open SignedPencilScratch
 open scoped ContDiff
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
 section Family
 
 variable {X Z S : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
