@@ -375,8 +375,72 @@ local notation "Model" => X →L[ℝ] X →L[ℝ] Q
 /-- Prices for the single actual row geometry, selected before the realized
 terminal operation. The old graph is the physical reference recorded in its
 own shape history. The derivative prices of the separate old material
-columns and ordinary cutoffs are the two primitive inputs. The shape
-residual is the one measured by the four-part terminal estimate. -/
+columns and ordinary cutoffs are the two primitive inputs. The same
+transported rows retain their common value bound and synthesis lower bound
+on the entire solving domain. -/
+theorem exists_terminal_material_sourceRowGeometry_with_values (A : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+    (m N J : ℕ) (hJ : 1 ≤ J) (order : N ≤ J) (hist : ShapePrices)
+    (basisCost cutoffCost : Fin q → ℝ≥0) (L a R Hf Smodel Emax : ℝ) (ha : 0 < a)
+    (models : Set Model) (compact : IsCompact models)
+    (span : ∀ T ∈ models, Submodule.span ℝ (Set.range (fun uv : X × X ↦ T uv.1 uv.2)) = ⊤) :
+    ∃ η α radius R₀ framePrice strengthPrice Czero : ℝ, 0 < η ∧ 0 < α ∧ 0 < radius ∧ radius ≤ 1 ∧
+      0 ≤ R₀ ∧ 0 ≤ framePrice ∧ 0 ≤ strengthPrice ∧ 0 ≤ Czero ∧
+      ∀ (K U : Set X) (initial : MainPacket.Event Id d → ℝ) (w : Window₀) (f : OldFrame n (criticalDim n) q)
+        (history : ShapeInputs J K U initial hist w f), w.μ ≤ η →
+      TerminalOldOperatorMaterials J w.domain w.observations f basisCost cutoffCost →
+      ∀ K₀ KC : ℝ, let fee := K₀/w.C^2+KC*(w.eOld+w.t+w.μ)
+      fee ≤ α/2 → fee ≤ Emax → JetBudget J nativeScale w.domain w.observations (shapeResidual w f) fee →
+      JetBudget J nativeScale w.domain w.observations (terminalShapeModel w f) Smodel →
+      (∀ y ∈ w.observations, terminalShapeModel w f y ∈ models) →
+      ∀ (i : ι) (c : ι → X), c i = w.center → ∀ Ω Z : Set X, IsOpen Ω → Z ⊆ Ω →
+      Ω ⊆ w.observations → Ω ⊆ A.observationSet c w.scale i →
+      ∀ F : M → Target, ContMDiff IM IY ∞ F →
+      (∀ y ∈ Ω, F ∘ ((A.chart i).symm : X → M) =ᶠ[𝓝 (w.point y)]
+        NativeShapePhysicalization.physicalUpdate history.physicalOld (w.μ⁻¹ • w.Z) w.center w.scale w.μ) →
+      (∀ x v, |originalResidual g F x v v| ≤ (1/2 : ℝ)*g.inner x v v) →
+      NativeReferenceSecondThird A c w.scale R F →
+      ∀ (blocks : ℕ → TransferBlock) (r : ℕ) (p : State) (ρ : ℝ), (blocks r).grade = m →
+      PhysicalCorrectionOrderAt A c w.scale blocks g F w.μ L a ρ r N p → ‖p.low A c w.scale‖ ≤ radius →
+      let b := p.width*p.amplitude^(blocks r).ε
+      2*b ≤ A.radius → ∀ (ell : {t : ℝ // 0 < t}) (Δ : ℝ), (ell : ℝ) ≤ b → (ell : ℝ) ≤ Δ →
+      (∀ k ≤ N, ∀ x ∈ Ω, b^(k-1)*‖iteratedFDeriv ℝ k (ShapeResponse.rawHessian
+        (nativePosition (F ∘ ((A.chart i).symm : X → M)) (c i) w.scale)) x‖ ≤ Hf) →
+      let Fbar := physicalSourceComparison A w.scale (blocks r) g F w.μ p
+      let G := nativeReferenceMap A c w.scale Fbar i
+      let frame := carrierTransportedFrame (nativeReferenceMap A c w.scale F i) G (terminalCarrierFrame w f)
+      ∀ {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+        (j : S ≃ₗ[ℝ] SymmetricSquare X),
+      PhysicalSourceRowGeometry j w.μ G frame (terminalHeldStrength f w.C) Ω Z ell Δ N (a^2) (max L 1)
+        R₀ (physicalShapeRieszPrice j/(α/4)) framePrice strengthPrice ∧
+      (∀ l : Fin q, ∀ x ∈ Ω, ‖normalizedNormalShapeRow w.μ G
+        (physicalShapeColumns frame (terminalHeldStrength f w.C) l) x‖ ≤ Czero) ∧
+      (∀ x ∈ Ω, ∀ z : Q, (α/4)*‖z‖ ≤ ‖normalRowSynthesis w.μ G
+        (physicalShapeColumns frame (terminalHeldStrength f w.C)) x z‖) := by
+  obtain ⟨η,F₀,E₀,D,hη,hF₀,hE₀,_,ops⟩ := exists_terminal_frame_strength_budget (n := n) (k := criticalDim n)
+    (Reg := Reg) (Id := Id) (Donor := Donor) (Copy := Copy) (d := d) J hist basisCost cutoffCost
+  let B := max R D
+  obtain ⟨α,radius,R₀,P,Czero,hα,hr,h1,hR₀,hP,hzero,make⟩ := exists_terminal_sourceRowGeometry_with_values
+    (Reg := Reg) (Label := Id) (Donor := Donor) (Copy := Copy) (d₀ := d)
+    A g m N L a B Hf F₀ E₀ Smodel Emax ha hF₀ hE₀ models compact span
+  refine ⟨min η 1,α,radius,R₀,P,E₀,Czero,lt_min hη zero_lt_one,hα,hr,h1,hR₀,hP,hE₀,hzero,?_⟩
+  intro K U initial w f history small material K₀ KC fee half bound residual model belongs i c center
+    Ω Z hopen sampled inside body F hF installed relative low blocks r p ρ grade source close b buf
+    ell Δ eb ed hess Fbar G frame S _ _ _ j
+  have actual := ops K U initial w f history (small.trans (min_le_left ..)) material
+  have lower : NativeReferenceSecondThird A c w.scale B F := by
+    intro i y hy
+    obtain ⟨h₂,h₃⟩ := low i y hy
+    exact ⟨h₂.trans (le_max_left ..),h₃.trans (le_max_left ..)⟩
+  have sub := inside.trans history.valid.observed
+  exact make w f J hJ order history.valid.openDomain history.valid.observed history.valid.scale_le
+    history.valid.μ_pos (small.trans (min_le_right ..)) K₀ KC half bound residual model
+    (actual.reader.le (le_max_right ..)) (fun y _ ↦ terminalCarrierReader_absorbs w f history.valid.μ_pos y)
+    belongs i c center Ω Z hopen sampled inside body
+    history.physicalOld (history.oldNative.mono sub) F hF installed relative lower (actual.frameReg.mono sub)
+    (actual.strengthReg.mono sub) actual.frameTable actual.strengthTable blocks r p ρ grade source close
+    buf ell Δ eb ed hess j
+
+/-- Project the material geometry from the same terminal purchase. -/
 theorem exists_terminal_material_sourceRowGeometry (A : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
     (m N J : ℕ) (hJ : 1 ≤ J) (order : N ≤ J) (hist : ShapePrices)
     (basisCost cutoffCost : Fin q → ℝ≥0) (L a R Hf Smodel Emax : ℝ) (ha : 0 < a)
@@ -411,33 +475,22 @@ theorem exists_terminal_material_sourceRowGeometry (A : BufferedScalarAtlas ι n
         (j : S ≃ₗ[ℝ] SymmetricSquare X),
       PhysicalSourceRowGeometry j w.μ G frame (terminalHeldStrength f w.C) Ω Z ell Δ N (a^2) (max L 1)
         R₀ (physicalShapeRieszPrice j/(α/4)) framePrice strengthPrice := by
-  obtain ⟨η,F₀,E₀,D,hη,hF₀,hE₀,_,ops⟩ := exists_terminal_frame_strength_budget (n := n) (k := criticalDim n)
-    (Reg := Reg) (Id := Id) (Donor := Donor) (Copy := Copy) (d := d) J hist basisCost cutoffCost
-  let B := max R D
-  obtain ⟨α,radius,R₀,P,hα,hr,h1,hR₀,hP,make⟩ := exists_terminal_sourceRowGeometry
-    (Reg := Reg) (Label := Id) (Donor := Donor) (Copy := Copy) (d₀ := d)
-    A g m N L a B Hf F₀ E₀ Smodel Emax ha hF₀ hE₀ models compact span
-  refine ⟨min η 1,α,radius,R₀,P,E₀,lt_min hη zero_lt_one,hα,hr,h1,hR₀,hP,hE₀,?_⟩
+  obtain ⟨η,α,radius,R₀,P,E₀,_,hη,hα,hr,h1,hR₀,hP,hE₀,_,buy⟩ :=
+    exists_terminal_material_sourceRowGeometry_with_values (Reg := Reg) (Id := Id)
+      (Donor := Donor) (Copy := Copy) (d := d) A g m N J hJ order hist basisCost cutoffCost
+      L a R Hf Smodel Emax ha models compact span
+  refine ⟨η,α,radius,R₀,P,E₀,hη,hα,hr,h1,hR₀,hP,hE₀,?_⟩
   intro K U initial w f history small material K₀ KC fee half bound residual model belongs i c center
     Ω Z hopen sampled inside body F hF installed relative low blocks r p ρ grade source close b buf
     ell Δ eb ed hess Fbar G frame S _ _ _ j
-  have actual := ops K U initial w f history (small.trans (min_le_left ..)) material
-  have lower : NativeReferenceSecondThird A c w.scale B F := by
-    intro i y hy
-    obtain ⟨h₂,h₃⟩ := low i y hy
-    exact ⟨h₂.trans (le_max_left ..),h₃.trans (le_max_left ..)⟩
-  have sub := inside.trans history.valid.observed
-  exact make w f J hJ order history.valid.openDomain history.valid.observed history.valid.scale_le
-    history.valid.μ_pos (small.trans (min_le_right ..)) K₀ KC half bound residual model
-    (actual.reader.le (le_max_right ..)) (fun y _ ↦ terminalCarrierReader_absorbs w f history.valid.μ_pos y)
-    belongs i c center Ω Z hopen sampled inside body
-    history.physicalOld (history.oldNative.mono sub) F hF installed relative lower (actual.frameReg.mono sub)
-    (actual.strengthReg.mono sub) actual.frameTable actual.strengthTable blocks r p ρ grade source close
-    buf ell Δ eb ed hess j
+  exact (buy K U initial w f history small material K₀ KC half bound residual model belongs i c center
+    Ω Z hopen sampled inside body F hF installed relative low blocks r p ρ grade source close buf
+    ell Δ eb ed hess j).1
 
 end Source
 
 #print axioms exists_terminal_material_sourceRowGeometry
+#print axioms exists_terminal_material_sourceRowGeometry_with_values
 
 end CriticalEmbedding.Convergence
 end
