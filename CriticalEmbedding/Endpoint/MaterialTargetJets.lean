@@ -2933,10 +2933,8 @@ private theorem placedNormalMean_value_le_occupied
     have zero : U.field x = 0 := (notMem_tsupport_iff_eventuallyEq.mp off).eq_of_nhds
     simp only [zero, norm_zero, normalMeanOccupiedPrice, if_neg hit, le_rfl]
 
-/-- The original broad mean has one pointwise movement price on every observing chart.
-The same price pays the installed movement rate when the book reserves its coefficient. -/
 open scoped NNReal in
-theorem _root_.CriticalEmbedding.Convergence.SpatialNormalMeanSources.broad_movement_bound
+private theorem broad_movement_of_position_and_jets
     {n q cnt : ℕ} {κ ι M S BIdx F : Type*}
     [DecidableEq κ] [Fintype ι] [DecidableEq ι] [Fintype BIdx] [DecidableEq BIdx]
     [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
@@ -2948,8 +2946,8 @@ theorem _root_.CriticalEmbedding.Convergence.SpatialNormalMeanSources.broad_move
     (site : MixedPhysicalSite κ ι n M) (phase : κ → M → ℝ) (wave : κ → ℝ)
     (r m : ℕ) (rates : Fin 3 → MixedInverseRates) (raw : NativeGridSeedCosts)
     (means : Fin cnt → QuarticMeanField n M)
-    (source : SpatialNormalMeanSources (q := q) stress βbasis basis site phase wave r m rates raw
-      (0 : Fin 2).castSucc cnt means 0) :
+    (jets : MaterialGridMeanJets (q := q) stress βbasis basis site phase wave r m rates raw
+      (0 : Fin 2).castSucc means) :
     let L := site.withMaterialPhases phase wave
     let win : MixedPriceGeometry site.atlas := ⟨site.window, site.closed, site.inside⟩
     let params := pricedGridParameters (κ := κ) (q := q) stress βbasis basis site.atlas win r m rates raw
@@ -2957,6 +2955,8 @@ theorem _root_.CriticalEmbedding.Convergence.SpatialNormalMeanSources.broad_move
     let C : ℝ≥0 := ((grade + 3 : ℕ) : ℝ≥0) * (raw.mean 0).coefficient
     let value : ι → E n → ℝ := fun _ _ ↦ (C : ℝ) * L.δ ^ (-3 / 2 : ℝ)
     site.exponent = blockExponent r + 2 * params.β → (raw.mean 0).loss = 0 →
+      (∀ a z, z ∈ L.obs a → (∑ i, ‖(means i).field ((L.chart a).symm z)‖) ≤
+        ((raw.mean 0).coefficient : ℝ) * L.δ ^ (-1 : ℝ)) →
       (∀ a z, z ∈ L.obs a →
         meanObservationPrice ((finiteNormalMean Finset.univ means).field ∘
           ((L.chart a).symm : E n → M)) z grade L.δ ≤ value a z) ∧
@@ -2964,7 +2964,7 @@ theorem _root_.CriticalEmbedding.Convergence.SpatialNormalMeanSources.broad_move
         (Real.sqrt site.amplitude)^2 * value a z ≤ (raw.meanMovement 0 : ℝ) *
           (site.amplitude ^ (1 - 1 / 40 : ℝ) * L.δ ^ (-3 / 2 : ℝ))) := by
   classical
-  intro L win params grade C value width loss0
+  intro L win params grade C value width loss0 position
   let v : ℝ := Real.sqrt (site.amplitude ^ blockExponent r)
   let coef : ℝ := (raw.mean 0).coefficient
   let perOrder : ℝ := coef * L.δ ^ (-3 / 2 : ℝ)
@@ -2992,34 +2992,15 @@ theorem _root_.CriticalEmbedding.Convergence.SpatialNormalMeanSources.broad_move
     change (C : ℝ) * L.δ ^ (-3 / 2 : ℝ) = _
     rw [coeff_eq]
     exact mul_assoc _ _ _
-  have jets := materialGridMeanJets_of_normalSources (q := q) stress βbasis basis site phase wave
-    r m rates raw (0 : Fin 2).castSucc means source.owner source.rank source.chart width
-    source.body source.support source.kernel source.germ (fun _ _ ↦ source.source)
-    (fun l hl a z hz ↦ by
-      have eq : l = (0 : Fin 2) := Fin.ext (congrArg Fin.val hl)
-      subst l
-      exact source.price a z hz)
   constructor
   · intro a z hz
     let x : M := (L.chart a).symm z
     let f := (finiteNormalMean Finset.univ means).field ∘ ((L.chart a).symm : E n → M)
-    let toll (i : Fin cnt) := normalMeanOccupiedPrice
-      ((L.chart (source.owner i)).symm '' (source.chart i).support) x
-      ((normalMeanChartPrice L (grade+2) : ℝ) * (source.source i).positionPrice (source.chart i))
-    have total : ∑ i, toll i ≤ coef * L.δ ^ (-1 : ℝ) := by
-      have exp0 : (1 - 3 * (((0 : Fin 2).val+1 : ℕ) : ℝ)) / 2 = (-1 : ℝ) := by norm_num
-      have bound := source.price a z hz
-      rw [exp0] at bound
-      simpa only [loss0, NNReal.coe_zero, neg_zero, zero_mul, Real.rpow_zero, mul_one] using bound
     have actual : ‖f z‖ ≤ perOrder := calc
       ‖f z‖ = ‖∑ i : Fin cnt, (means i).field x‖ := by
         simp only [f, x, Function.comp_apply, finiteNormalMean, Finset.sum_apply]
       _ ≤ ∑ i : Fin cnt, ‖(means i).field x‖ := norm_sum_le _ _
-      _ ≤ ∑ i, toll i := Finset.sum_le_sum fun i _ ↦
-        CriticalEmbedding.Endpoint.placedNormalMean_value_le_occupied L (source.owner i)
-          (source.chart i) (source.source i) (means i) (source.support i)
-          (source.kernel i) (source.germ i) x
-      _ ≤ coef * L.δ ^ (-1 : ℝ) := total
+      _ ≤ coef * L.δ ^ (-1 : ℝ) := position a z hz
       _ ≤ perOrder := mul_le_mul_of_nonneg_left
         (Real.rpow_le_rpow_of_exponent_ge hd hd₁ (by norm_num : (-3 / 2 : ℝ) ≤ -1)) coef0
     obtain ⟨fee, feePaid, each⟩ := jets 0 rfl a z hz
@@ -3056,6 +3037,65 @@ theorem _root_.CriticalEmbedding.Convergence.SpatialNormalMeanSources.broad_move
       _ = (C : ℝ) * (site.amplitude * L.δ ^ (-3 / 2 : ℝ)) := by ring
       _ ≤ _ := mul_le_mul cap (mul_le_mul_of_nonneg_right hbase hfactor)
         (mul_nonneg site.positive.le hfactor) (raw.meanMovement 0).property
+
+/-- The original broad mean has one pointwise movement price on every observing chart.
+The same price pays the installed movement rate when the book reserves its coefficient. -/
+open scoped NNReal in
+theorem _root_.CriticalEmbedding.Convergence.SpatialNormalMeanSources.broad_movement_bound
+    {n q cnt : ℕ} {κ ι M S BIdx F : Type*}
+    [DecidableEq κ] [Fintype ι] [DecidableEq ι] [Fintype BIdx] [DecidableEq BIdx]
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    [T2Space M] [CompactSpace M]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (stress : S ≃ₗ[ℝ] SymmetricSquare (E n))
+    (βbasis : Module.Basis BIdx ℝ (StrongDual ℝ (E n))) (basis : Module.Basis BIdx ℝ F)
+    (site : MixedPhysicalSite κ ι n M) (phase : κ → M → ℝ) (wave : κ → ℝ)
+    (r m : ℕ) (rates : Fin 3 → MixedInverseRates) (raw : NativeGridSeedCosts)
+    (means : Fin cnt → QuarticMeanField n M)
+    (source : SpatialNormalMeanSources (q := q) stress βbasis basis site phase wave r m rates raw
+      (0 : Fin 2).castSucc cnt means 0) :
+    let L := site.withMaterialPhases phase wave
+    let win : MixedPriceGeometry site.atlas := ⟨site.window, site.closed, site.inside⟩
+    let params := pricedGridParameters (κ := κ) (q := q) stress βbasis basis site.atlas win r m rates raw
+    let grade := quarticFeedbackBase m (nativeGridFeedbackDepth n r) (0 : Fin 2).castSucc
+    let C : ℝ≥0 := ((grade + 3 : ℕ) : ℝ≥0) * (raw.mean 0).coefficient
+    let value : ι → E n → ℝ := fun _ _ ↦ (C : ℝ) * L.δ ^ (-3 / 2 : ℝ)
+    site.exponent = blockExponent r + 2 * params.β → (raw.mean 0).loss = 0 →
+      (∀ a z, z ∈ L.obs a →
+        meanObservationPrice ((finiteNormalMean Finset.univ means).field ∘
+          ((L.chart a).symm : E n → M)) z grade L.δ ≤ value a z) ∧
+      (C ≤ raw.meanMovement 0 → ∀ a z, z ∈ L.obs a →
+        (Real.sqrt site.amplitude)^2 * value a z ≤ (raw.meanMovement 0 : ℝ) *
+          (site.amplitude ^ (1 - 1 / 40 : ℝ) * L.δ ^ (-3 / 2 : ℝ))) := by
+  classical
+  intro L win params grade C value width loss0
+  have jets := materialGridMeanJets_of_normalSources (q := q) stress βbasis basis site phase wave
+    r m rates raw (0 : Fin 2).castSucc means source.owner source.rank source.chart width
+    source.body source.support source.kernel source.germ (fun _ _ ↦ source.source)
+    (fun l hl a z hz ↦ by
+      have eq : l = (0 : Fin 2) := Fin.ext (congrArg Fin.val hl)
+      subst l
+      exact source.price a z hz)
+  apply CriticalEmbedding.Endpoint.broad_movement_of_position_and_jets (q := q)
+    stress βbasis basis site phase wave r m rates raw means jets width loss0
+  intro a z hz
+  let x := (L.chart a).symm z
+  let coef : ℝ := (raw.mean 0).coefficient
+  let toll (i : Fin cnt) := normalMeanOccupiedPrice
+    ((L.chart (source.owner i)).symm '' (source.chart i).support) x
+    ((normalMeanChartPrice L (grade+2) : ℝ) * (source.source i).positionPrice (source.chart i))
+  have total : ∑ i, toll i ≤ coef * L.δ ^ (-1 : ℝ) := by
+    have exp0 : (1 - 3 * (((0 : Fin 2).val+1 : ℕ) : ℝ)) / 2 = (-1 : ℝ) := by norm_num
+    have bound := source.price a z hz
+    rw [exp0] at bound
+    simpa only [loss0, NNReal.coe_zero, neg_zero, zero_mul, Real.rpow_zero, mul_one] using bound
+  calc
+    (∑ i, ‖(means i).field x‖) ≤ ∑ i, toll i := Finset.sum_le_sum fun i _ ↦
+      CriticalEmbedding.Endpoint.placedNormalMean_value_le_occupied L (source.owner i)
+        (source.chart i) (source.source i) (means i) (source.support i)
+        (source.kernel i) (source.germ i) x
+    _ ≤ coef * L.δ ^ (-1 : ℝ) := total
 
 
 /-- The same placed broad means retain their full original tensor defect in every observer.
@@ -4877,6 +4917,181 @@ def _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_registere
   exact MaterialGridMeanData.of_broad_registered_cell_error_jets (q := q) stress βbasis basis
     site phase wave r m rates raw means source rule space nonnegSpace (fun c ↦ family (nodeX c))
     carrierWave placedResidual A width loss0 reserve (fun _ _ _ ↦ rfl) costs
+
+section RegisteredPlacedGrid
+
+open GlobalEmbedding.Continuation
+open scoped NNReal
+
+variable {n q N : ℕ} {M ι J₀ F Cell Ξ Θ V₀ : Type*} {S : Type}
+  [Fintype ι] [DecidableEq ι] [Fintype J₀] [DecidableEq J₀] [Fintype Cell]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [MeasurableSpace Ξ] [MeasurableSpace Θ]
+  [NormedAddCommGroup V₀] [InnerProductSpace ℝ V₀] [FiniteDimensional ℝ V₀]
+local notation "X" => E n
+local notation "Pos" => {s : ℝ // 0 < s}
+variable (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J₀ ℝ (StrongDual ℝ (E n))) (basis : Module.Basis J₀ ℝ F)
+  (site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M) (phase : (ℕ ⊕ ℕ) → M → ℝ) (wave : (ℕ ⊕ ℕ) → ℝ) (r m : ℕ) (rates : Fin 3 → MixedInverseRates)
+  (raw : NativeGridSeedCosts) (prices : Fin 2 → PhysicalNormalMeanPrices)
+local notation "win" => (⟨site.window,site.closed,site.inside⟩ : MixedPriceGeometry site.atlas)
+local notation "raw₀" => raw.withGridNormalMeans site.atlas win r m prices
+local notation "P₀" => pricedGridParameters (κ := ℕ ⊕ ℕ) (q := q) j β basis site.atlas win r m rates raw₀
+local notation "τ" => ((P₀).β+(P₀).η)
+local notation "L" => site.withMaterialPhases phase wave
+local notation "v" => (⟨Real.sqrt (site.amplitude^(blockExponent r)), Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩ : Pos)
+variable (o : ι → E n) (b : Pos) (box : Finset (Fin n → ℤ))
+  (enough : ∀ i z, z ∈ tsupport (site.atlas.part i) → gridCardinalStencil (nativeChart (site.chart i) (o i) b z) ⊆ box)
+variable (count : ℕ)
+local notation "gridGrade" => quarticFeedbackBase m (nativeGridFeedbackDepth n r) (0 : Fin 2).castSucc
+local notation "J" => (gridGrade + 2)
+variable (slot : Fin count → (Finset.univ ×ˢ box : Finset (ι × (Fin n → ℤ)))) (rank : Fin count → ℕ)
+local notation "own" => (fun a : Fin count ↦ (slot a).val.1)
+local notation "idx" => (fun a : Fin count ↦ (slot a).val.2)
+variable (D : let material := site.withMaterialPhases phase wave
+    ∀ a, NormalMeanChart S (rank a) material.G (material.chart (slot a).val.1) material.slope)
+  (small : (b:ℝ) ≤ 1) (fit : Real.sqrt (site.amplitude^(blockExponent r)) ≤ b)
+local notation "mask" => (fun a : Fin count ↦ normalMean_physical_mask_jets L o b (own a) (idx a) (J+1) v small fit
+  (D a).domain (D a).openDomain (D a).inside)
+local notation "cellSet" => (fun a : Fin count ↦ physicalGridSourceBody site.atlas site.center site.scale o b (own a) (idx a))
+local notation "sampleSet" => (fun a : Fin count ↦ (D a).support ∩ cellSet a)
+local notation "ownerCut" => (fun a : Fin count ↦ physicalGridMask site.atlas site.center site.scale o b (own a) (idx a) ∘
+  (((L).chart (own a)).symm : X → M))
+local notation "gridFc" => (fun a : Fin count ↦ (L).G ∘ (((L).chart (own a)).symm : X → M))
+local notation "gridCols" => (fun (a : Fin count) (t : Fin (rank a)) (z : X) ↦ (D a).frame z (EuclideanSpace.single t 1))
+
+include enough in
+/-- Place the normal grid once, then price the registered quadrature errors for those
+same fields. The row construction provides both the position sum and the velocity jets. -/
+theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_broad_registered_physicalGrid_rowPart
+    (width : site.exponent = blockExponent r+2*(P₀).β)
+    (carry : ∀ i, tsupport (site.atlas.part i) ⊆ site.window i)
+    (w : Fin count → X → StrongDual ℝ S) (hw : ∀ a, ContDiffOn ℝ ∞ (w a) (D a).domain)
+    (off : ∀ a z, z ∈ (D a).domain → z ∉ (D a).support → ownerCut a z = 0)
+    (upper A B : Fin count → ℝ) (row : (a : Fin count) → Fin (rank a) → ℝ)
+    (guards : ∀ a z, z ∈ sampleSet a → normalRowEntryMap (L).slope (gridFc a) (gridCols a) z ∈
+      FirstJetClass.firstJets (upper a) (prices 0).reserve)
+    (rows : ∀ a t, WeightedJetBound (J+1) v (sampleSet a)
+      (normalizedNormalShapeRow (L).slope (gridFc a) (gridCols a t)) (row a t))
+    (columns : ∀ a, JetBudget (J+1) v (D a).domain (sampleSet a) (D a).frame (prices 0).frame)
+    (source : ∀ a, WeightedJetBound (J+1) v (sampleSet a) (w a) (A a))
+    (projection : ∀ a, WeightedJetBound (J+1) v (sampleSet a)
+      (fun z ↦ metricKernelProjection ((D a).metric z) ((D a).row z)) (B a))
+    (rowCap : ∀ a, ∑ t,row a t ≤ (prices 0).rows)
+    (stress : ∀ a, ‖normalMeanStressReader (D a).stress‖ ≤ (prices 0).stress)
+    (many : ∀ c, (Finset.univ.filter (fun a ↦ slot a = c)).card ≤ (prices 0).components)
+    (primitive : ∀ a, A a+2^(J+1)*A a*B a ≤
+      ((prices 0).unit:ℝ)*site.amplitude^(-((prices 0).loss:ℝ)*τ)*(L).δ^(-1:ℝ))
+    (loss0 : ((raw₀).mean 0).loss = 0)
+    (reserve : ((gridGrade + 3 : ℕ) : ℝ≥0) * ((raw₀).mean 0).coefficient ≤ (raw₀).meanMovement 0)
+    (ν : Measure Ξ) (law : Ξ → Measure Θ) (nodeX : Cell → Ξ)
+    [∀ c : Cell, IsFiniteMeasure (law (nodeX c))] (moments : Cell → Θ → V₀)
+    (rule : ∀ c, PositiveMomentRule (samplingProbability (law (nodeX c))) (moments c) N)
+    (spatialMass : Cell → ℝ) (nonneg : ∀ c, 0 ≤ spatialMass c)
+    (family : Ξ → GlobalSamplingPrimary Θ n M) (carrierWave : Cell → Fin N → ℝ) :
+    let charts := fun a : Fin count ↦ physicalGridNormalMean L o b (own a) (idx a) (D a)
+      (w a) (hw a) (mask a).smooth (off a)
+    let ownerRead := fun (a : Fin count) (u t y : X) ↦
+      let ξ := (D a).stress.symm (symmetricSquareProduct X u t)
+      -(ownerCut a y*(w a y ξ-w a y (metricKernelProjection ((D a).metric y) ((D a).row y) ξ)))
+    let space := fun c : Cell ↦ spatialMass c * (law (nodeX c)).real Set.univ
+    let U : MixedPhysicalWeight (ℕ ⊕ ℕ) n M :=
+      ⟨spatialPrimaryWeight rule space (fun c ↦ family (nodeX c)) carrierWave, sampledPrimaryLabel⟩
+    let integrated := fun (i : ι) (y : X) ↦ ∫ p, ∫ θ,
+      (family p).chartMean ((L).chart i) θ y ∂(law p) ∂ν
+    let sampled := fun (i : ι) (y : X) ↦ ∑ c, space c •
+      (∑ h, (rule c).weight h • (family (nodeX c)).chartMean ((L).chart i) ((rule c).node h) y)
+    let error := ((raw₀).meanError 0 : ℝ) * site.amplitude^(1+1/8:ℝ)
+    ∃ means : Fin count → QuarticMeanField n M,
+      (∀ a, tsupport (means a).field ⊆ ((L).chart (own a)).symm '' sampleSet a ∧
+        (∀ y ∈ (D a).domain, (means a).field ∘ (((L).chart (own a)).symm : X → M) =ᶠ[𝓝 y] (charts a).position) ∧
+        NormalMeanReading (L).G ((L).chart (own a)) (L).slope (means a) (D a).domain (ownerRead a) ∧
+        ∀ y ∈ (D a).domain, ∀ u t : X, quarticPacketComponent ((L).chart (own a)) u t
+          (linearStrain (I := 𝓘(ℝ,E n)) (L).slope (L).G (means a).field) y = ownerRead a u t y) ∧
+      MaterialGridMeanJets (q := q) j β basis site phase wave r m rates raw₀ (0 : Fin 2).castSucc means ∧
+      (∀ x : M, (∑ a, ‖(means a).field x‖) ≤ (((raw₀).mean 0).coefficient:ℝ)*(L).δ^(-1:ℝ)) ∧
+      ((∀ i z, z ∈ (L).obs i → ∀ k ≤ gridGrade, ∀ u t : X,
+        ∃ left right : ℝ, left + right ≤ error * (‖u‖ * ‖t‖) ∧
+          Nonempty (QuarticComponentJet (fun y ↦ integrated i y u t - sampled i y u t) z k (L).δ left) ∧
+          Nonempty (QuarticComponentJet (fun y ↦
+            (quarticPacketComponent ((L).chart i) u t (L).demand.val y -
+              quarticPacketComponent ((L).chart i) u t (linearStrain (I := 𝓘(ℝ,E n)) (L).slope (L).G
+                (finiteNormalMean Finset.univ means).field) y) - integrated i y u t) z k (L).δ right)) →
+        ∃ record : MaterialGridMeanData (q := q) j β basis site phase wave r m rates raw₀ U U U
+          (0 : Fin 2).castSucc, record.count = count ∧ HEq record.summands means) := by
+  classical
+  intro charts ownerRead space U integrated sampled error
+  have expo : (1 - 3 * (((0 : Fin 2).val+1 : ℕ) : ℝ)) / 2 = (-1 : ℝ) := by norm_num
+  obtain ⟨means, placed, jets, position⟩ := exists_placed_physicalGrid_rowPart_meanJets_with_position
+    (q := q) (j := j) (β := β) (basis := basis) (site := site) (phase := phase) (wave := wave)
+    (r := r) (m := m) (rates := rates) (raw := raw) (prices := prices) (o := o) (b := b)
+    (box := box) (enough := enough) (l := (0 : Fin 2)) (count := count) (slot := slot) (rank := rank)
+    (D := D) (small := small) (fit := fit) width carry w hw off upper A B row guards rows
+    columns source projection rowCap stress many (by simpa only [expo] using primitive)
+  have position0 (x : M) : (∑ a, ‖(means a).field x‖) ≤ (((raw₀).mean 0).coefficient:ℝ)*(L).δ^(-1:ℝ) := by
+    simpa only [loss0, NNReal.coe_zero, neg_zero, zero_mul, Real.rpow_zero, mul_one, expo] using position x
+  refine ⟨means, placed, jets, position0, ?_⟩
+  intro costs
+  let value := fun (_ : ι) (_ : X) ↦
+    ((((gridGrade + 3 : ℕ) : ℝ≥0) * ((raw₀).mean 0).coefficient : ℝ≥0) : ℝ) * (L).δ^(-3/2:ℝ)
+  have movement := CriticalEmbedding.Endpoint.broad_movement_of_position_and_jets (q := q)
+    j β basis site phase wave r m rates raw₀ means jets width loss0
+    (fun a z _ ↦ position0 (((L).chart a).symm z))
+  refine ⟨{
+    count := count
+    summands := means
+    value := value
+    error := fun _ _ _ ↦ error
+    movement := movement.1
+    remaining := ?_
+    paidPosition := ?_
+    paidError := ?_
+    jets := jets }, rfl, HEq.rfl⟩
+  · intro i z hz k hk u t
+    obtain ⟨left, right, pay, leftJet, ⟨rightJet⟩⟩ := costs i z hz k hk u t
+    let target := fun y ↦ quarticPacketComponent ((L).chart i) u t (L).demand.val y
+    let strain := fun y ↦ quarticPacketComponent ((L).chart i) u t
+      (linearStrain (I := 𝓘(ℝ,E n)) (L).slope (L).G (finiteNormalMean Finset.univ means).field) y
+    let continuum := fun y ↦ target y - integrated i y u t
+    have formal (y : X) :
+        (mixedChartLift L U U U (0 : Fin 2).castSucc).formalMean i ((L).chart i) u t y =
+          target y - sampled i y u t :=
+      congrArg (fun x : ℝ ↦ target y - x)
+        (spatialPrimary_registered_zero rule space (fun c ↦ mul_nonneg (nonneg c) ENNReal.toReal_nonneg)
+          (fun c ↦ family (nodeX c)) carrierWave ((L).phase i) ((L).wavelength i) ((L).chart i) y u t)
+    have leftEq : (fun y ↦
+        (mixedChartLift L U U U (0 : Fin 2).castSucc).formalMean i ((L).chart i) u t y - continuum y) =
+        (fun y ↦ integrated i y u t - sampled i y u t) := by
+      funext y
+      rw [formal y]
+      dsimp only [continuum]
+      ring
+    have rightEq : (fun y ↦ continuum y - strain y) =
+        (fun y ↦ (target y - strain y) - integrated i y u t) := by
+      funext y
+      dsimp only [continuum]
+      ring
+    have jet : QuarticComponentJet (fun y ↦ continuum y - strain y) z k (L).δ right := by
+      rw [rightEq]
+      exact rightJet
+    obtain ⟨O, read, openO, memO, readings, observed⟩ :=
+      CriticalEmbedding.Endpoint.placed_right_jet_in_observer L own rank charts means
+        (fun a ↦ (placed a).1) (fun a ↦ (placed a).2.1) i hz u t continuum jet
+    exact ⟨O, read, continuum, left, right, openO, memO, (fun a _ ↦ readings a),
+      pay, leftEq.symm ▸ leftJet, observed⟩
+  · intro i z hz
+    convert movement.2 reserve i z hz using 1 <;> norm_num
+  · intro i z hz k hk
+    change (Real.sqrt site.amplitude)^2 * (((raw₀).meanError 0 : ℝ)*site.amplitude^(1+1/8:ℝ)) ≤ _
+    rw [Real.sq_sqrt site.positive.le]
+    have pay : site.amplitude ^ (2 + 1/8 : ℝ) =
+        site.amplitude * site.amplitude ^ (1 + 1/8 : ℝ) := by
+      rw [show (2 + 1/8 : ℝ) = 1 + (1 + 1/8 : ℝ) by ring,
+        Real.rpow_add site.positive, Real.rpow_one]
+    rw [pay]
+    exact le_of_eq (mul_left_comm _ _ _)
+
+end RegisteredPlacedGrid
 
 /-- The same positive-width primary gives its full cutoff tensor in every observer,
 including the zero germ outside its source chart and the original angular integral. -/

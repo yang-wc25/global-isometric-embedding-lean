@@ -2776,6 +2776,54 @@ theorem physicalHermite_cut_complement_projection_row
 
 #print axioms physicalHermite_cut_complement_projection_row
 
+section PurchasedProjection
+
+open CriticalEmbedding.Phase1 CriticalEmbedding.Convergence
+
+variable {n : ℕ} {S Q : Type*}
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup Q] [InnerProductSpace ℝ Q] [FiniteDimensional ℝ Q]
+local notation "X" => E n
+local notation "Width" => {t : ℝ // 0 < t}
+
+/-- The physical row and its sampled right inverses pay for the projection in
+the cut complementary column. The projection price is chosen before the row,
+the collar, the Hermite profile, and the test in the center kernel. -/
+theorem exists_physicalHermite_cut_complement_projection_price
+    (met : S ≃L[ℝ] StrongDual ℝ S) (positive : ∀ v : S, v ≠ 0 → 0 < met v v)
+    (R_B Mrow : ℝ) (N : ℕ) (first : 1 ≤ N) :
+    ∃ M : ℝ, 0 ≤ M ∧ ∀ (b : Width) (Ω K : Set X) (B : X → S →L[ℝ] Q),
+      IsOpen Ω → Convex ℝ K → K ⊆ Ω → (∀ x ∈ Ω, Function.Surjective (B x)) →
+      ContDiffOn ℝ ∞ B Ω →
+      (∀ i, 1 ≤ i → i ≤ N → ∀ z ∈ K, (b:ℝ)^i * ‖iteratedFDeriv ℝ i B z‖ ≤ Mrow) →
+      (∀ z ∈ K, ∃ R : Q →L[ℝ] S, (B z).comp R = ContinuousLinearMap.id ℝ Q ∧ ‖R‖ ≤ R_B) →
+      ∀ (c : X), c ∈ K → ∀ (d : ℝ), 0 < d → d ≤ (b:ℝ) →
+      ∀ (χ : X → ℝ) (bχ : Width) (Cχ : ℝ),
+        ForcingJet N bχ univ univ χ Cχ → tsupport χ ⊆ K →
+      ∀ (L : StrongDual ℝ S) (e : X) (a : SchwartzMap X (StrongDual ℝ X)) (w : ℕ),
+        let x := fun Y : X => c + d • Y
+        let P := fun z => metricKernelProjection met (B z)
+        let cost := (2:ℝ)^N * ((max 1 (d/(bχ:ℝ)))^N * Cχ) *
+          (‖L‖ * ((2:ℝ)^N * M * (d/(b:ℝ)) * ‖e‖ * ∑ i ∈ Finset.range (N+1),
+            (SchwartzMap.seminorm ℝ w i a + SchwartzMap.seminorm ℝ (w+1) i a)))
+        ∀ (q : (B c).ker) (Y : X) (k : ℕ), k ≤ N →
+          ‖Y‖^w * ‖iteratedFDeriv ℝ k
+            (fun Z => χ (x Z) * (L (P (x Z) q.val - q.val) * (a Z e))) Y‖ ≤ cost * ‖q.val‖ := by
+  obtain ⟨M,hM,buy⟩ := exists_metricKernelProjection_field_jet_price (n := n) (W := Q)
+    met positive R_B Mrow N
+  refine ⟨M,hM,?_⟩
+  intro b Ω K B op convex inside onto smooth rows inverses c hc d hd fit χ bχ Cχ cut support L e a w
+  have proj := buy b Ω K B op inside onto smooth rows inverses
+  exact physicalHermite_cut_complement_projection_row (fun _ => met) B c L e a
+    op convex inside hc first hd fit hM χ
+    ((contDiffOn_univ.mp cut.smooth).of_le (by simp)) support bχ.property
+    (fun i hi z _ => cut.budget.2.2 i hi z (Set.mem_univ z)) w
+    (proj.smooth.of_le (by simp)) (fun i _ hi z hz => proj.budget.2.2 i hi z hz)
+
+#print axioms exists_physicalHermite_cut_complement_projection_price
+
+end PurchasedProjection
+
 end CriticalEmbedding.Endpoint.PrimaryGaussianTransport
 
 
