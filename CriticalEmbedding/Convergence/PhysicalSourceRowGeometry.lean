@@ -66,6 +66,59 @@ theorem PhysicalSourceRowGeometry.strengthenedFrame_jets {S : Type*}
     JetBudget.bilinear (f := frame) (g := strength) openDomain samples (ContinuousLinearMap.compL ℝ Q Q Y)
       (ContinuousLinearMap.norm_compL_le ℝ Q Q Y) frameBudget strengthBudget⟩
 
+/-- At order zero use the observed row norm. At every positive order each
+row is bounded by the carrier's sum of nonnegative row costs. -/
+theorem PhysicalSourceRowGeometry.shapeRow_jets {S : Type*}
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {j : S ≃ₗ[ℝ] SymmetricSquare X} {μ : ℝ} {G : X → Y}
+    {frame : X → Q →L[ℝ] Y} {strength : X → Q →L[ℝ] Q} {Ω Z : Set X}
+    {ell : {s : ℝ // 0 < s}} {Δ cG G₀ R₀ R_B F₀ E₀ : ℝ} {N : ℕ}
+    (geom : PhysicalSourceRowGeometry j μ G frame strength Ω Z ell Δ N cG G₀ R₀ R_B F₀ E₀)
+    (rowZero : Fin q → ℝ) (nonneg : ∀ i, 0 ≤ rowZero i)
+    (value : ∀ i, ∀ x ∈ Z, ‖normalizedNormalShapeRow μ G (physicalShapeColumns frame strength i) x‖ ≤ rowZero i)
+    (i : Fin q) : WeightedJetBound N ell Z
+      (normalizedNormalShapeRow μ G (physicalShapeColumns frame strength i)) (max (rowZero i) (R₀*Δ)) := by
+  refine ⟨(nonneg i).trans (le_max_left ..),?_⟩
+  intro d hd x hx
+  cases d with
+  | zero =>
+    simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using (value i x hx).trans (le_max_left _ (R₀*Δ))
+  | succ k =>
+    let fee := fun l : Fin q ↦ (ell:ℝ)^(k+1)*‖iteratedFDeriv ℝ (k+1)
+      (normalizedNormalShapeRow μ G (physicalShapeColumns frame strength l)) x‖
+    have single : fee i ≤ ∑ l, fee l := Finset.single_le_sum
+      (fun l _ ↦ mul_nonneg (pow_nonneg ell.2.le _) (norm_nonneg _)) (Finset.mem_univ i)
+    exact (single.trans (geom.rows (k+1) (Nat.succ_le_succ (Nat.zero_le k)) hd x hx)).trans (le_max_right ..)
+
+/-- The observed norms of the physical rows pay the upper entry bound.
+The lower bound is the floor of the same full-tensor synthesis. -/
+theorem PhysicalShapeRowSource.entryClass_of_row_values {μ α : ℝ} {G : X → Y}
+    {frame : X → Q →L[ℝ] Y} {strength : X → Q →L[ℝ] Q} {Ω : Set X}
+    (source : PhysicalShapeRowSource μ α G frame strength Ω) {x : X} (hx : x ∈ Ω)
+    (rowZero : Fin q → ℝ)
+    (value : ∀ i, ‖normalizedNormalShapeRow μ G (physicalShapeColumns frame strength i) x‖ ≤ rowZero i) :
+    normalRowEntryMap μ G (physicalShapeColumns frame strength) x ∈
+      FirstJetClass.firstJets (‖bilinearEntries n‖ * ∑ i,rowZero i) α := by
+  let cols := physicalShapeColumns frame strength
+  let syn := normalRowSynthesis μ G cols x
+  have pos (i : Fin q) : 0 ≤ rowZero i := (norm_nonneg _).trans (value i)
+  have bound : ‖syn‖ ≤ ∑ i,rowZero i := by
+    apply ContinuousLinearMap.opNorm_le_bound _ (Finset.sum_nonneg fun i _ ↦ pos i)
+    intro e
+    change ‖normalRowSynthesis μ G cols x e‖ ≤ _
+    rw [normalRowSynthesis_apply]
+    calc
+      _ ≤ ∑ i, ‖e i • normalizedNormalShapeRow μ G (cols i) x‖ := norm_sum_le _ _
+      _ ≤ ∑ i, rowZero i*‖e‖ := by
+        apply Finset.sum_le_sum
+        intro i _
+        rw [norm_smul,mul_comm]
+        exact mul_le_mul (value i) (PiLp.norm_apply_le e i) (norm_nonneg _) (pos i)
+      _ = _ := by rw [Finset.sum_mul]
+  exact ⟨(ContinuousLinearMap.opNorm_comp_le (bilinearEntries n) syn).trans
+    (mul_le_mul_of_nonneg_left bound (norm_nonneg _)),
+    fun e ↦ (source.floor x hx e).trans (norm_le_bilinearEntries n (syn e))⟩
+
 /-- Discard high rows on this very same geometry when proceeding down a
 finite return word. -/
 theorem PhysicalSourceRowGeometry.lower {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
