@@ -8,6 +8,7 @@ import CriticalEmbedding.Reference.CriticalSeed
 import CriticalEmbedding.Reference.C1Realization
 import CriticalEmbedding.Reference.H2Approximation
 import CriticalEmbedding.Convergence.PhysicalInitialClass
+import CriticalEmbedding.Convergence.PhysicalPrimaryTransportBridge
 
 /-!
 # A single absolute threshold for the material, pencil and reference endpoints
@@ -1402,6 +1403,89 @@ theorem funded_terminal_material_row_geometry (j : S ≃ₗ[ℝ] SymmetricSquare
 end FundedMaterialGeometry
 
 #print axioms funded_terminal_material_row_geometry
+
+section FundedMarkedMaterial
+
+open PrimaryGaussianTransport GaussianPrimary SignedPencils.P04 NewBatch06 Matrix MvPolynomial
+open scoped Matrix ComplexOrder
+variable {n q : ℕ} {ι M S τ P : Type*} [Fintype ι] [Fintype τ]
+  [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+local notation "X" => CriticalEmbedding.E n
+local notation "Y" => CriticalEmbedding.E (criticalDim n)
+local notation "IM" => 𝓘(ℝ,X)
+local notation "IY" => 𝓘(ℝ,Y)
+local notation "Pos" => {v : ℝ // 0 < v}
+
+/-- Purchase all marked rows before the grouped installation is realized.
+The mean chart, normal source and second form are attached to the original
+terminal map, and the same segment is used for every quadrature. -/
+theorem funded_terminal_marked_material_taylor_jets
+    (basis : Module.Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare X) (Q D : ℕ)
+    (K Ω : Set P) (ck : IsCompact K) (opΩ : IsOpen Ω) (within : K ⊆ Ω)
+    (H : P → Matrix (Fin n) (Fin n) ℂ) (ξ : P → StrongDual ℝ X)
+    (fs : List (P → Fin n → MvPolynomial (Fin n) ℂ))
+    (sH : ∀ a l, ContDiffOn ℝ ∞ (fun p => H p a l) Ω) (sξ : ContDiffOn ℝ ∞ ξ Ω)
+    (sc : ∀ f∈fs,SmoothColumnOn Ω f) (symm : ∀ p ∈ Ω,(H p).transpose=H p)
+    (pos : ∀ p ∈ Ω,(phaseImaginaryWeight (H p)).PosDef)
+    (a L α C cut read P₀ : ℝ) (ha : 0 < a) (hα : 0 < α)
+    (large : 1 ≤ C) (hc : 0 ≤ cut) (hr : 0 ≤ read) (hP : 0 ≤ P₀) :
+    let cap := n*(D+1)
+    ∃ C₀ W K₀ : ℝ, 0 ≤ C₀ ∧ 0 ≤ W ∧ 0 ≤ K₀ ∧
+    ∀ (A : BufferedScalarAtlas ι n M) (c : ι → X) (s : Pos) (hs : (s:ℝ) ≤ 1)
+      (blocks : ℕ → TransferBlock) (g : Reference.Draft.Metric n M) (Fout : M → Y),
+      ContMDiff IM IY ∞ Fout → ∀ (μ ρ h : ℝ) (hh : 0 < h) (small : h < 1), 0 < μ → μ ≤ 1 →
+      let state := PhysicalIterationState.first (n:=n) (M:=M) h hh small
+      ∀ J : ℕ, Q+1 ≤ J → PhysicalCorrectionOrderAt A c s blocks g Fout μ L a ρ 0 J state →
+      ∀ N : ℕ, Q+1 ≤ N → FeedbackReferenceTables A c s Fout h (blocks 0).ε N →
+      ∀ {Reg Id Donor Copy : Type*} [Fintype Id] [Fintype Donor] [Fintype Copy] {d₀ : ℕ}
+      (w : Window Reg Id Donor Copy n d₀ (criticalDim n)) (fr : OldFrame n (criticalDim n) q),
+      w.C = C → w.μ = μ → IsOpen w.domain → w.observations ⊆ w.domain →
+      (∀ l y, y ∈ w.domain → fr.kind l = .ordinary → 0 ≤ fr.cutoff l y ∧ fr.cutoff l y ≤ 1) →
+      (∀ l, fr.kind l = .ordinary → JetBudget (Q+1) nativeScale w.domain w.observations (fr.cutoff l) cut) →
+      JetBudget (Q+1) nativeScale w.domain w.observations (terminalCarrierReader w fr) read →
+      ∀ (i : ι) (b d : Pos), (d:ℝ) ≤ b → (b:ℝ) ≤ 1 → (b:ℝ) ≤ state.width*state.amplitude^(blocks 0).ε →
+      ∀ (z V : X) (O : Set X), let x := z+(d:ℝ) • V
+      let G := nativeReferenceMap A c s Fout i
+      let frame := terminalCarrierFrame w fr
+      let strength := terminalHeldStrength fr w.C
+      let R := ((d:ℝ)/b)^(Q+1)*(max 1 ‖V‖)^(Q+1)
+      let D₀ := C₀*max (b:ℝ) ‖x-z‖
+      IsOpen O → segment ℝ z x ⊆ O → O ⊆ w.observations → O ⊆ A.observationSet c s i →
+      ∀ (old : NormalMeanChart S q Fout (A.nativeCharts c s i) ((s:ℝ)*μ)), O ⊆ old.domain →
+      old.frame=(fun y ↦ (frame y).comp (strength y)) →
+      ContDiffOn ℝ ∞ frame O → ContDiffOn ℝ ∞ strength O →
+      NativeFundedFullNormalRoomJet (Q+1) w.observations μ G P₀ →
+      PhysicalShapeRowSource μ α G frame strength O →
+      ∀ p∈K, ∀ u : Fin fs.length × Fin 3, ∀ t : Fin n → Fin (cap+1), ∀ ri : Bool,
+        let f := fun y => (WithLp.toLp 2 (fun l => primaryQuadrature ri
+          ((markedReceiverRow basis j μ G frame strength H ξ (fs.get u.1) D l u.2 (p,y)).coeff
+            (boundedMomentExponent cap t))) : Y)
+        let err := fun y ↦ f y-frechetTaylor f Q z (y-z)
+        ForcingJet Q d O {x} err (W*R) ∧ ForcingJet Q d O {x} (primaryLowered G err)
+          (μ*((2:ℝ)^Q*(max L 1)*((2:ℝ)^(Q+1)*D₀*(W+K₀)*R+(2:ℝ)^Q*D₀*((W+K₀)*R)+K₀*R))) := by
+  intro cap
+  obtain ⟨R₀,F₀,E₀,hR,hF,hE,elect⟩ := funded_terminal_material_row_geometry (ι:=ι) (M:=M) (q:=q)
+    j (Q+1) C cut read P₀ large hc hr hP
+  have hRB : 0 ≤ physicalShapeRieszPrice j/α := (div_pos (physicalShapeRieszPrice_pos j) hα).le
+  obtain ⟨C₀,W,K₀,hC,hW,hK,pay⟩ := exists_funded_marked_material_lowered_taylor_jets (ι:=ι) (M:=M) (k:=q)
+    basis j Q D K Ω ck opΩ within H ξ fs sH sξ sc symm pos a (max L 1) P₀ R₀
+    (physicalShapeRieszPrice j/α) F₀ E₀ ha (zero_le_one.trans (le_max_right _ _)) hP hR hRB hF hE
+  refine ⟨C₀,W,K₀,hC,hW,hK,?_⟩
+  intro A c s hs blocks g Fout smooth μ ρ h hh small hμ unit state J grade source N order table Reg Id
+    Donor Copy _ _ _ d₀ w fr fixed slope openW seen cutRange cutoff reader i b d db hb narrow z V O x
+    G frame strength R D₀ op inside inRoom observed old inOld oldFrame smoothFrame smoothStrength full shape
+  have geo := elect A c s hs blocks g Fout μ L a ρ h ha hh small J grade source w fr fixed slope hμ
+    openW seen cutRange cutoff reader i O (segment ℝ z x) b hb narrow op inside inRoom observed
+    old inOld oldFrame smoothFrame smoothStrength full α shape
+  exact pay A c s Fout smooth i h (blocks 0).ε h state.width N order table hh le_rfl state.width_pos
+    state.width_le_one μ hμ unit frame strength b d db hb narrow z V O w.observations (Q+1) op inside
+    (inside.trans inRoom) (inside.trans observed) (by omega) geo full
+
+end FundedMarkedMaterial
+
+#print axioms funded_terminal_marked_material_taylor_jets
 
 end CriticalEmbedding.Endpoint
 

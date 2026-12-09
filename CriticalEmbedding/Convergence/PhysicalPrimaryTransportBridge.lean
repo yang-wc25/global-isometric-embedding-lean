@@ -5514,6 +5514,103 @@ theorem exists_funded_markedReceiverRow_lowered_taylor_jets
   exact funded_split_lowered_taylor_jets G f r μ hμ Q b d db z V op geo.smooth geo.immersion normal
     C W K L small inside slope paid riesz dg
 
+open SignedPencils.P04 NewBatch06 Matrix MvPolynomial in
+/-- One early purchase covers both quadratures, every slot and all bounded
+moment exponents of the fixed compact column menu on the installed map. -/
+theorem exists_funded_marked_material_lowered_taylor_jets
+    {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    (basis : Module.Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare X) (Q D : ℕ)
+    (K Ω : Set P) (ck : IsCompact K) (opΩ : IsOpen Ω) (within : K ⊆ Ω)
+    (H : P → Matrix (Fin n) (Fin n) ℂ) (ξ : P → StrongDual ℝ X)
+    (fs : List (P → Fin n → MvPolynomial (Fin n) ℂ))
+    (sH : ∀ a l, ContDiffOn ℝ ∞ (fun p => H p a l) Ω) (sξ : ContDiffOn ℝ ∞ ξ Ω)
+    (sc : ∀ f∈fs,SmoothColumnOn Ω f) (symm : ∀ p ∈ Ω,(H p).transpose=H p)
+    (pos : ∀ p ∈ Ω,(phaseImaginaryWeight (H p)).PosDef)
+    (a L fullPrice R₀ R_B F₀ E₀ : ℝ) (ha : 0 < a) (hL : 0 ≤ L) (hP : 0 ≤ fullPrice)
+    (hR : 0 ≤ R₀) (hright : 0 ≤ R_B) (hF : 0 ≤ F₀) (hE : 0 ≤ E₀) :
+    let cap := n*(D+1)
+    ∃ C₀ W K₀ : ℝ, 0 ≤ C₀ ∧ 0 ≤ W ∧ 0 ≤ K₀ ∧
+    ∀ (A : BufferedScalarAtlas ι n M) (centers : ι → X) (s : Pos) (Fout : M → Y),
+    ContMDiff IM IY ∞ Fout → ∀ (i : ι) (h₀ ε h u₀ : ℝ) (N : ℕ), Q+1 ≤ N →
+    FeedbackReferenceTables A centers s Fout h₀ ε N → 0 < h → h ≤ h₀ → 0 < u₀ → u₀ ≤ 1 →
+    ∀ (μ : ℝ), 0 < μ → μ ≤ 1 → ∀ (frame : X → Nm →L[ℝ] Y) (strength : X → Nm →L[ℝ] Nm)
+    (b d : Pos), (d:ℝ) ≤ b → (b:ℝ) ≤ 1 → (b:ℝ) ≤ u₀*h^ε → ∀ (z V : X) (O room : Set X) (J : ℕ),
+    let G := nativeReferenceMap A centers s Fout i
+    let x := z+(d:ℝ) • V
+    let seg := segment ℝ z x
+    let D₀ := C₀*max (b:ℝ) ‖x-z‖
+    let R := ((d:ℝ)/b)^(Q+1)*(max 1 ‖V‖)^(Q+1)
+    IsOpen O → seg ⊆ O → seg ⊆ room → seg ⊆ A.observationSet centers s i → Q ≤ J →
+    PhysicalSourceRowGeometry j μ G frame strength O seg b b (Q+1) (a^2) L R₀ R_B F₀ E₀ →
+    JetBudget J nativeScale room room (fun y ↦ μ⁻¹ • nativeSecondFormArray G y) fullPrice →
+    ∀ p∈K, ∀ u : Fin fs.length × Fin 3, ∀ t : Fin n → Fin (cap+1), ∀ ri : Bool,
+      let f := fun y => (WithLp.toLp 2 (fun l => primaryQuadrature ri
+        ((markedReceiverRow basis j μ G frame strength H ξ (fs.get u.1) D l u.2 (p,y)).coeff
+           (boundedMomentExponent cap t))) : Y)
+      let err := fun y ↦ f y-frechetTaylor f Q z (y-z)
+      ForcingJet Q d O {x} err (W*R) ∧ ForcingJet Q d O {x} (primaryLowered G err)
+        (μ*((2:ℝ)^Q*L*((2:ℝ)^(Q+1)*D₀*(W+K₀)*R+(2:ℝ)^Q*D₀*((W+K₀)*R)+K₀*R))) := by
+  classical
+  intro cap
+  let U := Fin fs.length × Fin 3
+  let T := Fin n → Fin (cap+1)
+  let I := U × T × Bool
+  let rebase := fun p => marked_rebase_linear (D+1) (normalizedPhysicalMatrix (H p))
+  let extract (a : I) (p : P) := (primaryQuadrature a.2.2).toLinearMap.comp
+    (((MvPolynomial.lcoeff ℂ (boundedMomentExponent cap a.2.1)).comp (rebase p)).restrictScalars ℝ)
+  let val (a : I) (i : Fin n) (p : P) := extract a p (fs.get a.1.1 p i)
+  let fixed (a : I) (p : P) := ((extract a p).comp (marked_stress_read j (fun _ => (0:Y))
+    (H p) (ξ p) (fs.get a.1.1 p) 0 a.1.2)).toContinuousLinearMap
+  have reg (a : I) := marked_material_inputs_smooth Ω j H ξ (fs.get a.1.1) D a.1.2
+    (boundedMomentExponent cap a.2.1) (primaryQuadrature a.2.2) sH sξ (sc _ (fs.get_mem a.1.1)) symm pos
+  obtain ⟨V,hV,vals⟩ := exists_compact_coefficient_jet_price (fun _ : I × Fin n => K) (fun _ => ck)
+    (fun i p => val i.1 i.2 p) (fun i p hp => ((reg i.1).1 i.2).contDiffAt (opΩ.mem_nhds (within hp))) 0 0
+  obtain ⟨B,hB,fix⟩ := exists_compact_coefficient_jet_price (fun _ : I => K) (fun _ => ck) fixed
+    (fun i p hp => (reg i).2.contDiffAt (opΩ.mem_nhds (within hp))) 0 0
+  obtain ⟨C₀,E₁,R,C,hC₀,hE₁,hr,hc,buy⟩ := exists_funded_markedReceiverRow_lowered_taylor_jets
+    (ι:=ι) (M:=M) (Z:=P) (k:=k) basis j Q a L fullPrice R₀ R_B F₀ E₀ ha hL hP hR hright hF hE
+  let basis₀ := EuclideanSpace.basisFun (Fin n) ℝ
+  let amount := ∑ i : Fin n, V*‖basis₀ i‖
+  have ha : 0≤amount := Finset.sum_nonneg (fun i _ => mul_nonneg hV (norm_nonneg _))
+  let K₀ := amount*R
+  let W := (2:ℝ)^(Q+1)*E₁*max B (C*amount)+K₀
+  have hK₀ : 0 ≤ K₀ := mul_nonneg ha hr
+  have hW : 0 ≤ W := by dsimp [W]; positivity
+  refine ⟨C₀,W,K₀,hC₀,hW,hK₀,?_⟩
+  intro A centers s Fout smooth chart h₀ ε h u₀ N enough table hh entry hu unit μ hμ small frame strength
+    b d db hb narrow z V₀ O room J G x seg D₀ factor op inside seen observed order geo full p hp u t ri f err
+  let i : I := (u,t,ri)
+  have price (a : Fin n) : |val i a p| ≤ V := by
+    simpa only [Nat.add_zero,norm_iteratedFDeriv_zero,Real.norm_eq_abs] using vals (i,a) 0 le_rfl p hp
+  have constPrice : ‖fixed i p‖≤B := by
+    simpa only [Nat.add_zero,norm_iteratedFDeriv_zero] using fix i 0 le_rfl p hp
+  have sumCost : (∑ a : Fin n, |val i a p|*‖basis₀ a‖) ≤ amount :=
+    Finset.sum_le_sum fun a _ => mul_le_mul_of_nonneg_right (price a) (norm_nonneg _)
+  have tCost : ‖(if u.2.val=2 then ∑ a, val i a p • basis₀ a else 0 : X)‖ ≤ amount := by
+    split_ifs
+    · exact (norm_sum_le ..).trans (by simpa only [norm_smul,Real.norm_eq_abs] using sumCost)
+    · simpa only [norm_zero] using ha
+  have nCost : (if u.2.val=2 then ∑ a, |val i a p|*(C*‖basis₀ a‖) else ‖fixed i p‖) ≤ max B (C*amount) := by
+    split_ifs
+    · apply le_trans _ (le_max_right _ _)
+      calc
+        _ = C*∑ a, |val i a p|*‖basis₀ a‖ := by rw [Finset.mul_sum]; apply Finset.sum_congr rfl; intro a _; ring
+        _ ≤ _ := mul_le_mul_of_nonneg_left sumCost hc
+    · exact constPrice.trans (le_max_left _ _)
+  have got := buy A centers s Fout smooth chart h₀ ε h u₀ N enough table hh entry hu unit
+    μ hμ small frame strength H ξ (fs.get u.1) D p u.2 (boundedMomentExponent cap t) (primaryQuadrature ri)
+    b d db hb narrow z V₀ O room J op inside seen observed order geo full
+  let localK := ‖(if u.2.val=2 then ∑ a, val i a p • basis₀ a else 0 : X)‖*R
+  let localW := (2:ℝ)^(Q+1)*E₁*(if u.2.val=2 then ∑ a, |val i a p|*(C*‖basis₀ a‖) else ‖fixed i p‖)+localK
+  have kc : localK ≤ K₀ := mul_le_mul_of_nonneg_right tCost hr
+  have wc : localW ≤ W := add_le_add (mul_le_mul_of_nonneg_left nCost (by positivity)) kc
+  have pref : 0 ≤ D₀ := mul_nonneg hC₀ (b.property.le.trans (le_max_left _ _))
+  have wf : 0 ≤ factor := by dsimp [factor]; positivity
+  refine ⟨got.1.increase (mul_le_mul_of_nonneg_right wc wf),got.2.increase ?_⟩
+  change μ*((2:ℝ)^Q*L*((2:ℝ)^(Q+1)*D₀*(localW+localK)*factor+
+    (2:ℝ)^Q*D₀*((localW+localK)*factor)+localK*factor)) ≤ _
+  gcongr <;> first | exact wc | exact kc
+
 end FundedProjection
 
 end PhysicalSlope
@@ -5521,6 +5618,7 @@ end PhysicalSlope
 #print axioms metricRowRightInverse_scalar
 #print axioms FeedbackReferenceTables.rawHessian_jet
 #print axioms exists_funded_markedReceiverRow_lowered_taylor_jets
+#print axioms exists_funded_marked_material_lowered_taylor_jets
 #print axioms normalSynthesisMap_physical_slope
 #print axioms markedReceiverRow_physical_slope
 #print axioms norm_markedReceiverRow_coeff_jet_physical_slope
