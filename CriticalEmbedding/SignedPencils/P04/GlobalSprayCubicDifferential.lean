@@ -55,9 +55,14 @@ theorem global_cubic_submersion_of_double_readings (sample : P → I → Fin 2 �
   have ha : HasFDerivAt (fun v => F (anchor,v)) L vel := by
     have he : (fun v => F (anchor,v)) = fun v => F (anchor,0) + L v := funext haff
     rw [he]
-    simpa only [zero_add] using (hasFDerivAt_const (𝕜 := ℝ) (F (anchor,0)) vel).add L.hasFDerivAt
+    with_unfolding_all exact
+      (hasFDerivAt_const_add_iff (𝕜 := ℝ) (f := fun v : I → V => L v)
+        (f' := L) (x := vel) (F (anchor,0))).2 L.hasFDerivAt
   have hD := hpart.unique ha
-  rw [(hF.hasFDerivAt.comp 0 hpair).fderiv]
+  have hchain : fderiv ℝ (fun p => F (splitGlobalReadings (sample p))) 0 =
+      (fderiv ℝ F (splitGlobalReadings (sample 0))).comp (splitGlobalReadings.comp (fderiv ℝ sample 0)) := by
+    with_unfolding_all exact (hF.hasFDerivAt.comp 0 hpair).fderiv
+  rw [hchain]
   intro t
   obtain ⟨v,hv⟩ := hL t
   obtain ⟨w,hw⟩ := hsrc (0,v)
