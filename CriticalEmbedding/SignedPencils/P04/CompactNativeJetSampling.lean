@@ -238,20 +238,18 @@ private theorem nonneg_smul_opNorm_le {D G : Type*} [NormedAddCommGroup D] [Norm
   exact mul_le_mul_of_nonneg_left bound ha
 
 set_option maxHeartbeats 800000 in
-private theorem mixedStressRangeSection_radial_opNorm_le
-    (j : S ≃ₗ[ℝ] SymmetricSquare W) (C : Shape) (ξ : StrongDual ℝ W) {a price : ℝ}
-    (ha : 1 ≤ a)
-    (bound : ContinuousLinearMap.opNorm (E := StrongDual ℝ C.ker) (F := StrongDual ℝ W)
-      (σ₁₂ := RingHom.id ℝ) (mixedStressRangeSection j C ξ) ≤ price) :
-    ContinuousLinearMap.opNorm (E := StrongDual ℝ C.ker) (F := StrongDual ℝ W)
-      (σ₁₂ := RingHom.id ℝ) (mixedStressRangeSection j C (a • ξ)) ≤ a⁻¹ * price := by
-  have pos : 0 < a := zero_lt_one.trans_le ha
-  let op := fun T : StrongDual ℝ C.ker →L[ℝ] StrongDual ℝ W =>
-    ContinuousLinearMap.opNorm (E := StrongDual ℝ C.ker) (F := StrongDual ℝ W)
-      (σ₁₂ := RingHom.id ℝ) T
-  exact (congrArg op (mixedStressRangeSection_smul j C ξ pos.ne')).le.trans
-    (nonneg_smul_opNorm_le (D := StrongDual ℝ C.ker) (G := StrongDual ℝ W)
-      (mixedStressRangeSection j C ξ) (inv_nonneg.mpr pos.le) bound)
+private theorem dual_opNorm_le_of_smul_eq {K W : Type*}
+    [NormedAddCommGroup K] [NormedSpace ℝ K] [NormedAddCommGroup W] [NormedSpace ℝ W]
+    (T U : StrongDual ℝ K →L[ℝ] StrongDual ℝ W) {a price : ℝ}
+    (scaled : U = a • T) (ha : 0 ≤ a)
+    (bound : ContinuousLinearMap.opNorm (E := StrongDual ℝ K) (F := StrongDual ℝ W)
+      (σ₁₂ := RingHom.id ℝ) T ≤ price) :
+    ContinuousLinearMap.opNorm (E := StrongDual ℝ K) (F := StrongDual ℝ W)
+      (σ₁₂ := RingHom.id ℝ) U ≤ a * price := by
+  subst U
+  with_unfolding_all
+    exact nonneg_smul_opNorm_le (D := StrongDual ℝ K) (G := StrongDual ℝ W)
+      (p := price) (a := a) T ha bound
 
 /-- On the same closed tube, multiplying the physical frequency by a radial factor
 of at least one divides the bound for its fixed section by that factor. -/
@@ -273,13 +271,16 @@ theorem NativeMarkedCell.exists_uniform_radial_mixedStressRangeSection_bound_on_
     j metric e s hH hL works smooth onto hρ
   refine ⟨price, hp, ?_⟩
   intro v hv scale hscale t ht a ha
-  exact mixedStressRangeSection_radial_opNorm_le j v.2.1
-    (s.chart (1,c.angle (v,c.sectionPoint v + scale • t))) ha (bound v hv scale hscale t ht)
+  let ξ : StrongDual ℝ W := s.chart (1,c.angle (v,c.sectionPoint v + scale • t))
+  have pos : 0 < a := zero_lt_one.trans_le ha
+  exact dual_opNorm_le_of_smul_eq (K := (v.2.1).ker) (W := W) (a := a⁻¹) (price := price)
+    (mixedStressRangeSection j v.2.1 ξ) (mixedStressRangeSection j v.2.1 (a • ξ))
+    (mixedStressRangeSection_smul j v.2.1 ξ pos.ne') (inv_nonneg.mpr pos.le) (bound v hv scale hscale t ht)
 
-set_option maxHeartbeats 800000 in
-set_option synthInstance.maxHeartbeats 100000 in
 /-- Shrink the material ball of the given cell around its surjective center. A single
 price then controls its fixed sections at every original scale and radial frequency. -/
+set_option maxHeartbeats 800000 in
+set_option synthInstance.maxHeartbeats 100000 in
 theorem NativeMarkedCell.exists_closedBall_radial_mixedStressRangeSection_bound {r : ℕ}
     [FiniteDimensional ℝ A] (c : NativeMarkedCell r A P W S N ι) (j : S ≃ₗ[ℝ] SymmetricSquare W)
     (metric : S ≃L[ℝ] StrongDual ℝ S) (e : Basis ι ℝ W)
@@ -314,8 +315,16 @@ theorem NativeMarkedCell.exists_closedBall_radial_mixedStressRangeSection_bound 
     fun v hv => works v (Metric.mem_ball.mpr ((Metric.mem_closedBall.mp hv).trans_lt hδ'))
   have onto : ∀ v ∈ Metric.closedBall o δ', Function.Surjective v.2.1 :=
     fun _ hv => rows (Metric.mem_ball.mpr ((Metric.mem_closedBall.mp hv).trans_lt hε'))
+  have compact : IsCompact (Metric.closedBall o δ') := by
+    letI : NormedAddCommGroup Shape := ContinuousLinearMap.toNormedAddCommGroup
+    letI : NormedAddCommGroup (W →L[ℝ] Shape) := ContinuousLinearMap.toNormedAddCommGroup
+    letI : ProperSpace Shape := FiniteDimensional.proper ℝ Shape
+    letI : ProperSpace (W →L[ℝ] Shape) := FiniteDimensional.proper ℝ (W →L[ℝ] Shape)
+    letI : ProperSpace (Shape × (W →L[ℝ] Shape)) := prod_properSpace
+    letI : ProperSpace CellRaw := prod_properSpace
+    exact isCompact_closedBall o δ'
   obtain ⟨price, hp, bound⟩ := c.exists_uniform_radial_mixedStressRangeSection_bound_on_tube
-    j metric e s (isCompact_closedBall o δ') hL closedWorks smooth onto (ρ := c.scale) ⟨hscale.le, le_rfl⟩
+    j metric e s compact hL closedWorks smooth onto (ρ := c.scale) ⟨hscale.le, le_rfl⟩
   exact ⟨δ', price, pos, hδ', hp, fun v hv => ⟨closedWorks v hv, onto v hv, bound v hv⟩⟩
 
 /-- The fixed section at each translated point of the closed tube solves both compatible
