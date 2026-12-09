@@ -2057,6 +2057,170 @@ theorem OriginalTerminalTemplates.Anchors.registered_material_moment_word_cost
 
 #print axioms OriginalTerminalTemplates.Anchors.registered_material_moment_word_cost
 
+
+
+/-- Read a physical sheet from the full cubature node. The other coordinates
+of the same Gaussian product remain part of its native moment law. -/
+def OriginalRadialSheetReading.momentFrequency
+    {i : L} {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {xm : M} {radius : ℝ}
+    {R : OriginalSpatialSiteRoom (h:=qFrame) site i j₀ met (nativeRadialLaws (ordinaryLaw i))
+      (nativeRadialBodies (ordinaryBody i)) radius xm} {j : Fin R.packet.count}
+    (reading : OriginalRadialSheetReading (book:=cbk) R j) (z₀ : X)
+    (arity : Fin R.packet.count → ℕ) (shape : R.packet.arity = fun k ↦ arity k+1)
+    (node : radialMomentBody arity) : StrongDual ℝ X :=
+  let angle := radialMomentCommonRead R.packet.sheet R.packet.arity arity shape
+  let u := nativeRadialSourceSplit _ (reading.take (R.packet.key j (angle node))).val
+  let jet := frozen_mean_jet R.normal (reading.frozen.mark,reading.frozen.action) z₀
+  (1+radius*(u.2+1/2)) • reading.live.directionAt (book:=cbk) jet radius u.1
+
+theorem OriginalRadialSheetReading.measurable_momentFrequency
+    {i : L} {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {xm : M} {radius : ℝ}
+    {R : OriginalSpatialSiteRoom (h:=qFrame) site i j₀ met (nativeRadialLaws (ordinaryLaw i))
+      (nativeRadialBodies (ordinaryBody i)) radius xm} {j : Fin R.packet.count}
+    (reading : OriginalRadialSheetReading (book:=cbk) R j) (z₀ : X) (hz : z₀ ∈ R.packet.window)
+    (arity : Fin R.packet.count → ℕ) (shape : R.packet.arity = fun k ↦ arity k+1) :
+    Measurable (reading.momentFrequency z₀ arity shape) :=
+  (reading.reference z₀ hz).2.2.1.comp ((materialSheetKey_continuous _ _ j).measurable.comp
+    (radialMomentCommonRead R.packet.sheet R.packet.arity arity shape).measurable)
+
+private theorem four_registered_occurrences_mass {Letter : Type*} [DecidableEq Letter]
+    (sign : Fin 4 → Fin 3) (letters : Fin 4 → Letter) :
+    let word := quarticOccurrenceWord sign letters
+    (∑ a∈word.support, |(word a:ℝ)|) ≤ 4 := by
+  classical
+  intro word
+  let term := fun (a : Letter) (i : Fin 4) ↦
+    if letters i = a then (quarticOccurrenceSign (sign i):ℝ) else 0
+  have evaluate (a : Letter) : (word a:ℝ) = ∑ i : Fin 4,term a i := by
+    simp only [word,quarticOccurrenceWord,Finsupp.finsetSum_apply,Finsupp.single_apply,Int.cast_sum,term]
+    apply Finset.sum_congr rfl
+    intro i _
+    split <;> simp_all
+  have each (i : Fin 4) : ∑a∈word.support,|term a i| ≤ 1 := by
+    have one : |(quarticOccurrenceSign (sign i):ℝ)| ≤ 1 := by
+      generalize sign i = sg
+      fin_cases sg <;> norm_num [quarticOccurrenceSign]
+    have value (a : Letter) : |term a i| = if letters i=a then |(quarticOccurrenceSign (sign i):ℝ)| else 0 := by
+      by_cases same : letters i=a <;> simp [term,same]
+    simp_rw [value]
+    by_cases present : letters i ∈ word.support
+    · simpa [present] using one
+    · simp [present]
+  calc
+    _ ≤ ∑ a∈word.support,∑ i : Fin 4,|term a i| := by
+      apply Finset.sum_le_sum
+      intro a _
+      rw [evaluate]
+      exact Finset.abs_sum_le_sum_abs _ _
+    _ = ∑ i : Fin 4,∑ a∈word.support,|term a i| := Finset.sum_comm
+    _ ≤ ∑ _i : Fin 4,(1:ℝ) := Finset.sum_le_sum (fun i _ ↦ each i)
+    _ = 4 := by norm_num
+
+/-- The receivers use an isometric trivialization of the actual kernel at
+the donor's reference point, obtained from the dimension witnessed by the
+original Gaussian menu. -/
+noncomputable def MaterialHaarRoom.actualKernelCoordinates
+    {F₁ : M → Y} {e : OpenPartialHomeomorph M X} {σ₁ : ℝ}
+    {N₁ : NormalMeanChart S h F₁ e σ₁} {y : X}
+    {K : Type*} {ν : K → ∀ k,Measure (NativeMarkSource 96 k)} {sets : K → ∀ k,Set (NativeMarkSource 96 k)}
+    (P : MaterialHaarRoom ν sets N₁ y) (z₀ : X) (hz : z₀ ∈ P.window) :
+    (N₁.row z₀).ker ≃ₗᵢ[ℝ] X :=
+  let dim : Module.finrank ℝ (N₁.row z₀).ker = n :=
+    (P.menu z₀ hz).coordinates.toLinearEquiv.finrank_eq.trans finrank_euclideanSpace_fin
+  ((stdOrthonormalBasis ℝ (N₁.row z₀).ker).reindex (finCongr dim)).repr
+
+#print axioms OriginalRadialSheetReading.measurable_momentFrequency
+#print axioms MaterialHaarRoom.actualKernelCoordinates
+
+/-- A pair of actual leaves of each registered mixed test is purchased on
+the original node product. All other leaf frequencies use the same first
+reference point. The deterministic interferer can contain all those leaves. -/
+theorem OriginalTerminalTemplates.Anchors.charged_mixed_test_price
+    (dual : Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Basis (Fin n) ℝ X)
+    (windows : ∀ i side room,(cbk.template i side room).QuadraticWindows)
+    (smoothShape : ∀ i : L, ContinuousOn (packetAt i) (momentCore i)) (spatial : 2 ≤ n) :
+    ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ m dᵥ : ℕ, 0 < m ∧ 0 < dᵥ ∧
+    let exponent := min (1/(2*(m:ℝ))) (1/(4*(n:ℝ)))
+    0 < exponent ∧ ∀ inverseBound gain : ℝ, 1 ≤ inverseBound → 0 ≤ gain → ∃ fee > 0,
+    ∀ stage : ℕ, ∀ par : PhysicalFeedbackParameters n stage, ∀ h₀ : ℝ,
+      0 < h₀ → h₀ ≤ 1 → h₀^(par.η/2) < ε₀ →
+    ∀ {Letter : Type*} [Fintype Letter] [DecidableEq Letter]
+      {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} (own : Letter → L) (anchor : Letter → M)
+      (R : ∀ a,OriginalSpatialSiteRoom (h:=qFrame) site (own a) j₀ met (nativeRadialLaws (ordinaryLaw (own a)))
+        (nativeRadialBodies (ordinaryBody (own a))) ((r/2)*h₀^par.β) (anchor a))
+      (trace : ∀ a,OriginalRadialRoomTrace (δ₁:=δ₁) bank (R a) true)
+      (sheet : ∀ a,Fin (R a).packet.count) (arity : ∀ a,Fin (R a).packet.count → ℕ)
+      (shape : ∀ a,(R a).packet.arity=fun j ↦ arity a j+1) (fine : Letter → Bool)
+      (centers : Letter → X) (halo : ℝ)
+      (coord : Letter → Letter → StrongDual ℝ X ≃L[ℝ] StrongDual ℝ X),
+      let zone := chargedVisibleClusterZone site.chart own centers (fun a ↦ (R a).packet.window) halo
+      let ref := fun a k ↦ (site.chart (own k)) ((site.chart (own a)).symm (centers a))
+      let idv := ContinuousLinearEquiv.refl ℝ (StrongDual ℝ X)
+      let chartRead := fun a k ↦ if a=k then idv else
+        if ‖(coord a k).symm.toContinuousLinearMap‖ ≤ inverseBound then coord a k else idv
+      let freq := fun a k ↦ if ref a k ∈ (R k).packet.window then
+        fun t : radialMomentBody (arity k) ↦ chartRead a k
+          (((trace k).registered_sheet (anchors:=bank) (sheet k)).momentFrequency (ref a k) (arity k) (shape k) t)
+        else fun _ ↦ 0
+      ∀ (sg : Fin 4 → Fin 3) (letters : Fin 4 → Letter), (some sg,letters) ∈ registeredClusterTests zone →
+        let word := quarticOccurrenceWord sg letters
+        let fast := decide (∃ l∈word.support,fine l=true)
+        let wave := fun t : Bool ↦ if t then h₀^(blockExponent stage+2*par.β) else h₀^(blockExponent stage)
+        let coeff := fun l ↦ (word l:ℝ)*(wave fast/wave (fine l))
+        ∃ a∈word.support, ∃ b∈word.support, a≠b ∧
+          ∃ visible : ref a a ∈ (R a).packet.window,
+          let frame := (R a).packet.actualKernelCoordinates (ref a a) visible
+          (∀ k, Measurable (freq a k)) ∧
+          ∀ shift : StrongDual ℝ X,
+            ((radialMomentHaar (arity a)).prod (radialMomentHaar (arity b))).real
+              {t | |(materialGridCenterMatrix j₀ dual basis ((R a).normal.row (ref a a)) frame
+                (shift+coeff a • freq a a t.1+coeff b • freq a b t.2)).det| ≤ gain*h₀^par.detLoss} ≤
+              ((radialOtherSheetMass (arity a) (sheet a)).toReal*(radialOtherSheetMass (arity b) (sheet b)).toReal)*
+                (fee*h₀^(exponent*par.η-2*(dᵥ:ℝ)*par.β)) := by
+  classical
+  obtain ⟨ε₀,opened,order,dimension,orderPos,dimensionPos,positive,purchase⟩ :=
+    bank.registered_material_moment_word_cost rp dual basis windows smoothShape spatial
+  refine ⟨ε₀,opened,order,dimension,orderPos,dimensionPos,positive,?_⟩
+  intro inverseBound gain hbound hg
+  obtain ⟨fee,costPos,paid⟩ := purchase inverseBound gain (zero_le_one.trans hbound) hg
+  refine ⟨fee,costPos,?_⟩
+  intro stage par h₀ pos small thin Letter fin dec site own anchor R trace sheet arity shape fine centers halo
+    coord zone ref idv chartRead freq sg letters tested word fast wave coeff
+  have multiple : 1 < word.support.card := (Finset.mem_filter.mp tested).2.2
+  obtain ⟨a,ha,b,hb,distinct⟩ := Finset.one_lt_card.mp multiple
+  have visible (l k : Letter) (hl : l ∈ word.support) (hk : k ∈ word.support) :
+      ref l k ∈ (R k).packet.window := by
+    obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp (quarticOccurrenceWord_support sg letters hl)
+    obtain ⟨j,_,rfl⟩ := Finset.mem_image.mp (quarticOccurrenceWord_support sg letters hk)
+    exact (Finset.mem_filter.mp ((Finset.mem_filter.mp tested).2.1 i j)).2.2.1
+  have va := visible a a ha ha
+  have vb := visible a b ha hb
+  refine ⟨a,ha,b,hb,distinct,va,?_⟩
+  intro frame
+  refine ⟨?_,?_⟩
+  · intro k
+    by_cases whereRead : ref a k ∈ (R k).packet.window
+    · simpa only [freq,if_pos whereRead] using
+        (chartRead a k).continuous.measurable.comp
+          (((trace k).registered_sheet (anchors:=bank) (sheet k)).measurable_momentFrequency
+            (ref a k) whereRead (arity k) (shape k))
+    · simpa only [freq,if_neg whereRead] using
+        (measurable_const : Measurable (fun _ : radialMomentBody (arity k) ↦ (0 : StrongDual ℝ X)))
+  · intro shift
+    have capped : ‖(chartRead a b).symm.toContinuousLinearMap‖ ≤ inverseBound := by
+      dsimp only [chartRead]
+      rw [if_neg distinct]
+      split
+      · assumption
+      · exact (ContinuousLinearMap.norm_id_le (𝕜:=ℝ) (E:=StrongDual ℝ X)).trans hbound
+    have raw := paid stage par h₀ pos small thin (R a) (R b) (trace a) (trace b) (sheet a) (sheet b)
+      (ref a a) va (ref a b) vb (chartRead a b) capped (arity a) (arity b) (shape a) (shape b)
+      word fine (four_registered_occurrences_mass sg letters) a ha b hb distinct frame shift
+    simpa only [freq,if_pos va,if_pos vb,chartRead,if_pos rfl,idv,ContinuousLinearEquiv.refl_apply,
+      OriginalRadialSheetReading.momentFrequency,map_smul] using raw
+
+#print axioms OriginalTerminalTemplates.Anchors.charged_mixed_test_price
+
 end OriginalMixedMomentCost
 
 end RegisteredMixedCenterPlacement
