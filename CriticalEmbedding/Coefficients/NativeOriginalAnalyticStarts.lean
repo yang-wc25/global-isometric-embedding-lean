@@ -131,13 +131,12 @@ theorem original_metric_analytic_starts_preferred
   intro f gram contract
   exact install h₇ _ cb db (choose f gram contract (atlas:=atlas) B)
 
-/-- A smooth horizontal immersion supplies a single C¹ realization of the reserved
+/-- The compact manifold supplies a single C¹ realization of the reserved
 metric and its approximation contract. All block families and initial requests use
 this same realization and the same height chosen for the original metric. -/
 theorem original_metric_analytic_starts_of_horizontalStart
     (hn : max originalFourThreshold physicalSchurThreshold≤n)
-    (g : Draft.Metric n M) (U : M → Set M) (hU : ∀ x,U x∈𝓝 x) (Nmin : Fin 2 → ℕ)
-    (horizontal : Draft.horizontalStart n M) :
+    (g : Draft.Metric n M) (U : M → Set M) (hU : ∀ x,U x∈𝓝 x) (Nmin : Fin 2 → ℕ) :
     let h₇ : 7≤n := (show 7≤6400*(2048+1) by decide).trans
       ((le_max_right _ _).trans ((le_max_left _ _).trans hn))
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
@@ -169,12 +168,8 @@ theorem original_metric_analytic_starts_of_horizontalStart
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
   obtain ⟨b₀,hb,embed,s,hs,g₀,cb,db,reserve,half,margin,indices,atlas,cutoffs,charted,
     L,α,radius,hL,hα,hradius,hone,menus⟩ := original_metric_analytic_starts_preferred hn g U hU Nmin
-  obtain ⟨u₀,smooth,immersive⟩ := horizontal
   have hn₃ : 3 ≤ n := (show 3 ≤ 7 by decide).trans h₇
-  obtain ⟨f,gram⟩ :=
-    Reference.exists_c1_realization_of_smooth_immersion hn₃ g₀ u₀ smooth immersive
-  have approximation : Draft.approximationContract g₀ f :=
-    Reference.approximationContract_of_c1Realizes hn₃ g₀ gram
+  obtain ⟨f,gram,approximation⟩ := Reference.exists_c1_reference hn₃ g₀
   refine ⟨b₀,hb,embed,s,hs,g₀,cb,db,reserve,half,margin,f,gram,approximation,
     indices,atlas,cutoffs,charted,L,α,radius,hL,hα,hradius,hone,?_⟩
   intro room positive inside comparison velocity
@@ -297,13 +292,12 @@ theorem original_metric_preferred_buffered_starts
   exact ⟨refF,a,positive,small,smoothRef,immRef,«near»,der,indices,atlas,cutoffs,charted,
     responding,buffered⟩
 
-/-- The existing horizontal-start realization supplies the reserve
+/-- The unconditional compact-manifold realization supplies the reserve
 metric input to the strong buffered construction. The C¹ realization
 and the smooth reference are retained as distinct, fixed maps. -/
 theorem original_metric_preferred_buffered_starts_of_horizontalStart
     (hn : max originalFourThreshold physicalSchurThreshold≤n)
-    (g : Draft.Metric n M) (U : M → Set M) (hU : ∀ x,U x∈𝓝 x) (Nmin : Fin 2 → ℕ)
-    (horizontal : Draft.horizontalStart n M) :
+    (g : Draft.Metric n M) (U : M → Set M) (hU : ∀ x,U x∈𝓝 x) (Nmin : Fin 2 → ℕ) :
     let h₇ : 7≤n := (show 7≤6400*(2048+1) by decide).trans
       ((le_max_right _ _).trans ((le_max_left _ _).trans hn))
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
@@ -334,12 +328,8 @@ theorem original_metric_preferred_buffered_starts_of_horizontalStart
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
   obtain ⟨b₀,smooth,embed,injb,hh,inject,immersion,s,hs,g₀,cb,db,reserved,half,margins,
     readBound,readGraph,buy⟩ := original_metric_preferred_buffered_starts hn g U hU Nmin
-  obtain ⟨u₀,smooth₀,immersive₀⟩ := horizontal
   have hn₃ : 3≤n := (show 3≤7 by decide).trans h₇
-  obtain ⟨f,realizes⟩ :=
-    Reference.exists_c1_realization_of_smooth_immersion hn₃ g₀ u₀ smooth₀ immersive₀
-  have approximation : Draft.approximationContract g₀ f :=
-    Reference.approximationContract_of_c1Realizes hn₃ g₀ realizes
+  obtain ⟨f,realizes,approximation⟩ := Reference.exists_c1_reference hn₃ g₀
   exact ⟨b₀,smooth,embed,injb,hh,inject,immersion,s,hs,g₀,cb,db,reserved,half,margins,
     readBound,readGraph,f,realizes,approximation,buy f realizes approximation⟩
 
