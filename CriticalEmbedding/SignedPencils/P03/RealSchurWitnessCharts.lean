@@ -25,7 +25,7 @@ variable {X : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (P : Submodule ℝ X) {r : ℕ}
 
 local instance realSchurLinearWitnessHeldFormsAddCommGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
-local instance (H : Submodule ℝ W) : AddCommGroup H :=
+local instance realSchurLinearWitnessSubspaceAddCommGroup (H : Submodule ℝ W) : AddCommGroup H :=
   Module.addCommMonoidToAddCommGroup ℝ
 
 theorem schurMatrixWitness_finrank (r : ℕ) :
@@ -130,7 +130,7 @@ variable {X S : Type*}
     (R : Submodule ℝ X) (b : Basis (Fin r) ℝ R)
 
 local instance realSchurLocalChartsHeldFormsAddCommGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
-local instance : AddCommGroup H := Module.addCommMonoidToAddCommGroup ℝ
+local instance realSchurLocalChartsSubspaceAddCommGroup : AddCommGroup H := Module.addCommMonoidToAddCommGroup ℝ
 
 /-- The rank fee is paid on each nonzero actual witness; the remaining
 rows and the arbitrary linear base are retained, not selected away. -/
@@ -247,7 +247,7 @@ variable {X S Y : Type*}
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (P : Submodule ℝ X)
 
 local instance realSchurActualDirectionsHeldFormsAddCommGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
-local instance (H : Submodule ℝ W) : AddCommGroup H :=
+local instance realSchurActualDirectionsSubspaceAddCommGroup (H : Submodule ℝ W) : AddCommGroup H :=
   Module.addCommMonoidToAddCommGroup ℝ
 
 /-- All rank hypotheses on the chart construction are now discharged

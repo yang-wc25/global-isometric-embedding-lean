@@ -81,12 +81,13 @@ theorem installed_schur_onto_iff_framed {ι κ : Type*} [Fintype ι] [Fintype κ
         (fun t => (R t : Cov))) := by
   let Lh := L.map (installedGroupLeftEquiv a u).symm
   let Rh := R.map (installedGroupRightEquiv a u)
-  let e := normalFrameEntries Lh Rh
+  let e := normalFrameEntries (V := ↥((M u).ker)) (H := ↥((M u).rangeᗮ)) Lh Rh
   let N := (rankQNormalBlock (M u)).comp ((M).comp P.subtypeL)
   let F₀ := restrictedCubicSchur W₀ P (fun i => ((L i : (C₀).ker) : W₀)) (fun t => (R t : Cov))
   have h (p : P) : e (N p) = F₀ p := by
     ext i t
-    rw [show e (N p) i t = ⟪N p (Rh t), Lh i⟫_ℝ from normalFrameEntries_apply Lh Rh (N p) i t]
+    rw [show e (N p) i t = ⟪N p (Rh t), Lh i⟫_ℝ from
+      normalFrameEntries_apply (V := ↥((M u).ker)) (H := ↥((M u).rangeᗮ)) Lh Rh (N p) i t]
     change ⟪(M u).rangeᗮ.orthogonalProjectionOnto (M (p : Cov) (Rh t : Cov)),Lh i⟫_ℝ = _
     rw [Submodule.inner_orthogonalProjectionOnto_eq_of_mem_right]
     let q : C.ker := (Lh i : (M u).rangeᗮ)
@@ -183,7 +184,8 @@ theorem installed_schurFailure_branch_fibers {r G : ℕ} (P : Submodule ℝ Cov)
   have hK (q : (C₀).ker) (hq : q ≠ 0) : k ≤ finrank ℝ (kernelForm W₀ C₀ q).range := by
     obtain ⟨t,rfl⟩ := a.groupKernel.surjective q
     rw [a.groupForm]
-    exact hrank t (fun ht => hq (by rw [ht,map_zero]))
+    have hzero : a.groupKernel (0 : C.ker) = (0 : (C₀).ker) := a.groupKernel.map_zero
+    exact hrank t (fun ht => hq ((congrArg (fun q : C.ker => a.groupKernel q) ht).trans hzero))
   obtain ⟨O,hO,ho,hd,ht⟩ := exists_open_independent_projective_direction_tuples W₀ C₀ hW hsq
     installedHeld_symm J k hsingle hdouble hK (B₀ i).domain (B₀ i).isOpen_domain hne φ
     (fun v hv => (hφ v hv).contDiffAt.contDiffWithinAt) hi ell hnorm hlevel G hleft hright

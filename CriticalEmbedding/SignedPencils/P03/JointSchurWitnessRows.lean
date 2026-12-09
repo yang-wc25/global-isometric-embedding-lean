@@ -23,8 +23,8 @@ variable {X E : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
   (u : Fin G → X) (L : (i : Fin G) → Basis (Fin r) ℝ (leftAt W C (u i)))
   (R : (i : Fin G) → Basis (Fin r) ℝ (rightAt W C (u i)))
 
-local instance : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
-local instance (H : Submodule ℝ W) : AddCommGroup H := Module.addCommMonoidToAddCommGroup ℝ
+local instance jointSchurWitnessRowsHeldFormsAddCommGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+local instance jointSchurWitnessRowsSubspaceAddCommGroup (H : Submodule ℝ W) : AddCommGroup H := Module.addCommMonoidToAddCommGroup ℝ
 
 def jointSchurReadings : W →ₗ[ℝ] ((Fin G × Fin r) → ℝ) :=
   LinearMap.pi fun k => (W.subtype.flip (u k.1)).flip (R k.1 k.2 : X)

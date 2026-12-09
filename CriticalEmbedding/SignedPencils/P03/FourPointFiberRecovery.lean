@@ -30,6 +30,19 @@ section JointNull
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
 
+private theorem differentiable_image_null_of_finrank_lt {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [MeasurableSpace E] [BorelSpace E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    [MeasurableSpace F] [BorelSpace F]
+    (μ : Measure F) [SigmaFinite μ] [μ.IsAddLeftInvariant]
+    {O : Set E} {g : E → F} (h : finrank ℝ E < finrank ℝ F) (hg : DifferentiableOn ℝ g O) :
+    μ (g '' O) = 0 := by
+  have hzero : (μH[finrank ℝ F] : Measure E) = 0 :=
+    Real.hausdorffMeasure_of_finrank_lt (by exact_mod_cast h)
+  apply Measure.absolutelyContinuous_isAddHaarMeasure μ (μH[finrank ℝ F] : Measure F)
+  exact hg.hausdorffMeasure_image_eq_zero (Nat.cast_nonneg _) (by simp [hzero])
+
 /-- Haar-nullity of a differentiable chart in the product of parameter and
 readout coordinates. This product carries exactly the measure used for
 its iterated almost-everywhere statements below. -/
@@ -37,20 +50,10 @@ private theorem chart_product_volume_null {p q m : ℕ} (h : m < p+q)
     (O : Set (RealChartSpace m))
     (g : RealChartSpace m → RealChartSpace p × RealChartSpace q)
     (hg : DifferentiableOn ℝ g O) : volume (g '' O) = 0 := by
-  let A := RealChartSpace p × RealChartSpace q
-  have hdim : finrank ℝ (RealChartSpace m) < finrank ℝ A := by
-    simpa [A,RealChartSpace,Module.finrank_prod] using h
-  have hb : dimH (g '' O) ≤ (finrank ℝ (RealChartSpace m) : ℝ≥0∞) := by
-    calc
-      dimH (g '' O) ≤ dimH O := hg.dimH_image_le
-      _ ≤ dimH (univ : Set (RealChartSpace m)) := dimH_mono (subset_univ _)
-      _ = _ := Real.dimH_univ_eq_finrank _
-  have hlt : dimH (g '' O) < (finrank ℝ A : ℝ≥0) :=
-    hb.trans_lt (by exact_mod_cast hdim)
-  rw [Measure.volume_eq_prod (RealChartSpace p) (RealChartSpace q)]
-  exact (Measure.absolutelyContinuous_isAddHaarMeasure
-    ((volume : Measure (RealChartSpace p)).prod (volume : Measure (RealChartSpace q)))
-    (μH[finrank ℝ A] : Measure A)) (hausdorffMeasure_of_dimH_lt hlt)
+  change ((volume : Measure (RealChartSpace p)).prod (volume : Measure (RealChartSpace q))) (g '' O) = 0
+  refine differentiable_image_null_of_finrank_lt
+    ((volume : Measure (RealChartSpace p)).prod (volume : Measure (RealChartSpace q))) ?_ hg
+  simpa only [Module.finrank_prod, RealChartSpace, Module.finrank_fin_fun] using h
 
 /-- The family of available readings is fixed before the parameter is
 chosen. Its entries are dual coordinates of one actual ambient basis. -/
