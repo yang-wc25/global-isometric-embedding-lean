@@ -649,7 +649,7 @@ theorem exists_mixedWeight_of_sources {Cut : Type*} [DecidableEq Cut] [Fintype J
       |Real.sqrt h|^(i.succ.val+1)*(D.meanError b z k + ∑ a, D.packetError b z k a) ≤ last*h^(2+1/8:ℝ) := by
     rw [abs_of_nonneg (Real.sqrt_nonneg _),mul_add]
     exact (add_le_add (mLast b z hz k hk) (charges b z hz k hk).2).trans_eq (add_mul _ _ _).symm
-  have smoothG : ContMDiff IM IY ∞ G := contMDiff_const.smul hF
+  have smoothG : ContMDiff IM IY ∞ G := contMDiff_const_rescale Fbar hF (s : ℝ)⁻¹
   let geo (a : Fin N) : IntegerWordGeometry S n q := (W a).geometry j (chart (W a).source) G μ h
   let tr (a : Fin N) := integerReturnCovectors (W a).B (geo a).mixed ((geo a).rows (W a).forcing L)
   let positions (a : Fin N) := (geo a).positions (W a).forcing (W a).carrier
