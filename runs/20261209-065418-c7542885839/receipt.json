@@ -1,0 +1,88 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-1796799262666",
+  "timestamp_utc": "2026-12-09T06:56:20Z",
+  "commit_sha": "00d9d3bf4d50418b90434c1a43464be07acfc3b0",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 1,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.PhysicalForcingSourceJets"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.exists_mixedWord_feedback_forcing_envelopes",
+    "CriticalEmbedding.Convergence.integerReturnInput_tested_source_jets",
+    "CriticalEmbedding.Convergence.integerReturnInput_rescaledSchwartz",
+    "CriticalEmbedding.Convergence.integerReturnInput_fixed_test_jets",
+    "CriticalEmbedding.Convergence.integerReturnInput_fixed_rescaledSchwartz",
+    "CriticalEmbedding.Convergence.exists_mixedWord_forcingEnvelope_prices",
+    "CriticalEmbedding.Convergence.fullVelocityJetTable_earlier_stage",
+    "CriticalEmbedding.Convergence.forcingResonancePrice_le_count",
+    "CriticalEmbedding.Convergence.integerGramBinary_jet",
+    "CriticalEmbedding.Convergence.quarticFoldedSourceRows_input",
+    "CriticalEmbedding.Convergence.fullIntegerVelocityOperators_of_envelope",
+    "CriticalEmbedding.Convergence.PhysicalReturnWordPiece.full_velocity_jets",
+    "CriticalEmbedding.Convergence.fullVelocityJetTable_of_slots",
+    "CriticalEmbedding.Convergence.fullVelocityJetTable_of_zero_mean_modes",
+    "CriticalEmbedding.Convergence.exists_metricKernelProjection_value_price",
+    "CriticalEmbedding.Convergence.exists_metricRowRightInverse_transfer_price",
+    "CriticalEmbedding.Convergence.exists_metricKernelProjection_derivative_price",
+    "CriticalEmbedding.Convergence.exists_row_left_normalization",
+    "CriticalEmbedding.Convergence.exists_metricKernelProjection_derivative_price_of_rightInverse",
+    "CriticalEmbedding.Convergence.exists_metricKernelProjection_field_jet_price",
+    "CriticalEmbedding.Convergence.exists_varying_metricKernelProjection_jet_price",
+    "CriticalEmbedding.Convergence.exists_varying_metricKernelProjection_field_jet_price",
+    "CriticalEmbedding.Convergence.ForcingJet.exists_weighted_composition_price",
+    "CriticalEmbedding.Convergence.exists_compact_metric_menu_pullback_price",
+    "CriticalEmbedding.Convergence.exists_compact_metric_menu_projection_jet_price"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/PhysicalForcingSourceJets.lean": {
+      "bytes": 118634,
+      "git_blob_sha": "f442451164cd8ac07968181f65ce82b0810aba2d"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.PhysicalForcingSourceJets",
+      "exit_code": 0,
+      "duration_sec": 99.47,
+      "output_bytes": 676753
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 5.02,
+      "output_bytes": 41405
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 103312,
+      "git_blob_sha": "040cf75ba85374b17a21428de654357e70a825e4"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 152.81
+}
