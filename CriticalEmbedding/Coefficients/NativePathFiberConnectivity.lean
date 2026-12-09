@@ -57,8 +57,8 @@ theorem ray_norm {m : ℕ} (s : Sphere m) (t : unitInterval) : ‖(ray s t).val�
 theorem ray_zero_iff {m : ℕ} (s : Sphere m) (t : unitInterval) : ray s t=origin m ↔ t=1 := by
   constructor
   · intro eq
-    have h := congrArg (fun v : Disk m => ‖v.val‖) eq
-    rw [ray_norm,show ‖(origin m).val‖=0 from norm_zero] at h
+    have h : 1-(t:ℝ)=0 := (ray_norm s t).symm.trans
+      ((congrArg (fun v : Disk m => ‖v.val‖) eq).trans norm_zero)
     exact Subtype.ext (by change (t:ℝ)=1; linarith)
   · rintro rfl
     simp [ray]
