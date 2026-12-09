@@ -73,6 +73,85 @@ theorem physicalMixedSite_sourceComparison [DecidableEq κ] (A : BufferedScalarA
   change nativeReferenceMap A c s L.reference i = _
   exact congrArg (fun H : M → Y ↦ nativeReferenceMap A c s H i) same
 
+section TerminalMeanScale
+open Installation.FirstJetClass Installation.PolarGap Installation.TerminalMetricBudget Installation.TerminalShapeBudget
+open Installation.DonorGramJets (nativeScale)
+open GlobalEmbedding.NormalPolar
+variable {Reg Label Donor Copy : Type*} [Fintype Label] [Fintype Donor] [Fintype Copy] {d₀ q : ℕ}
+local notation "Win" => Window Reg Label Donor Copy n d₀ (criticalDim n)
+local notation "Model" => X →L[ℝ] X →L[ℝ] E q
+local notation "IY" => 𝓘(ℝ,Y)
+local notation "State" => PhysicalIterationState (n := n) (M := M)
+
+/-- One terminal purchase supplies both the flexible width and the width
+used by the normal mean, with the same transported frame and synthesis floor. -/
+theorem exists_terminal_sourceRowGeometry_at_mean_scale (A : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+    (m N : ℕ) (L a R Hf F₀ E₀ Smodel Emax : ℝ) (ha : 0 < a) (hF₀ : 0 ≤ F₀) (hE₀ : 0 ≤ E₀)
+    (models : Set Model) (compact : IsCompact models)
+    (span : ∀ T ∈ models, Submodule.span ℝ (Set.range (fun ab : X×X ↦ T ab.1 ab.2)) = ⊤) :
+    ∃ α radius R₀ framePrice Czero : ℝ, 0 < α ∧ 0 < radius ∧ radius ≤ 1 ∧ 0 ≤ R₀ ∧ 0 ≤ framePrice ∧ 0 ≤ Czero ∧
+    ∀ (w : Win) (f : OldFrame n (criticalDim n) q) (J : ℕ), 1 ≤ J → N ≤ J →
+      IsOpen w.domain → w.observations ⊆ w.domain → ∀ hs : (w.scale : ℝ) ≤ 1,
+      ∀ hμ : 0 < w.μ, w.μ ≤ 1 → ∀ (K₀ KC : ℝ),
+      let fee := K₀/w.C^2+KC*(w.eOld+w.t+w.μ)
+      fee ≤ α/2 → fee ≤ Emax →
+      JetBudget J nativeScale w.domain w.observations (shapeResidual w f) fee →
+      JetBudget J nativeScale w.domain w.observations (terminalShapeModel w f) Smodel →
+      JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w f) R →
+      (∀ y ∈ w.observations, terminalShapeModel w f y ∈ models) →
+      ∀ (i : ι) (c : ι → X), c i = w.center → ∀ (Ω Z : Set X), IsOpen Ω → Z ⊆ Ω →
+      Ω ⊆ w.observations → Ω ⊆ A.observationSet c w.scale i → ∀ oldChart : X → Y,
+      EqOn w.old (nativePosition oldChart w.center w.scale) Ω →
+      ∀ (F : M → Y), ContMDiff IM IY ∞ F →
+      (∀ y ∈ Ω, F ∘ ((A.chart i).symm : X → M) =ᶠ[𝓝 (w.point y)]
+        NativeShapePhysicalization.physicalUpdate oldChart (w.μ⁻¹ • w.Z) w.center w.scale w.μ) →
+      (∀ x v, |originalResidual g F x v v| ≤ (1/2 : ℝ)*g.inner x v v) →
+      NativeReferenceSecondThird A c w.scale R F →
+      ContDiffOn ℝ ∞ (terminalCarrierFrame w f) Ω → ContDiffOn ℝ ∞ (terminalHeldStrength f w.C) Ω →
+      JetBudget J nativeScale w.domain w.observations (terminalCarrierFrame w f) F₀ →
+      JetBudget J nativeScale w.domain w.observations (terminalHeldStrength f w.C) E₀ →
+      ∀ (blocks : ℕ → TransferBlock) (r : ℕ) (p : State) (ρ : ℝ), (blocks r).grade = m →
+      PhysicalCorrectionOrderAt A c w.scale blocks g F w.μ L a ρ r N p → ‖p.low A c w.scale‖ ≤ radius →
+      let b := p.width*p.amplitude^(blocks r).ε
+      2*b ≤ A.radius → (∀ k ≤ N, ∀ x ∈ Ω, b^(k-1)*‖iteratedFDeriv ℝ k (ShapeResponse.rawHessian
+        (nativePosition (F ∘ ((A.chart i).symm : X → M)) (c i) w.scale)) x‖ ≤ Hf) →
+      let Fbar := physicalSourceComparison A w.scale (blocks r) g F w.μ p
+      let G := nativeReferenceMap A c w.scale Fbar i
+      let frame := carrierTransportedFrame (nativeReferenceMap A c w.scale F i) G (terminalCarrierFrame w f)
+      ∀ {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+        (j : S ≃ₗ[ℝ] SymmetricSquare X),
+      let atScale := fun (ell Δ : ℝ) ↦
+        PhysicalSourceRowGeometry j w.μ G frame (terminalHeldStrength f w.C) Ω Z ell Δ N
+          (a^2) (max L 1) R₀ (physicalShapeRieszPrice j/(α/4)) framePrice E₀ ∧
+        (∀ t : Fin q, ∀ x ∈ Ω, ‖normalizedNormalShapeRow w.μ G
+          (physicalShapeColumns frame (terminalHeldStrength f w.C) t) x‖ ≤ Czero) ∧
+        (∀ x ∈ Ω, ∀ z : E q, (α/4)*‖z‖ ≤
+          ‖normalRowSynthesis w.μ G (physicalShapeColumns frame (terminalHeldStrength f w.C)) x z‖)
+      (∀ (ell : Pos) (Δ : ℝ), (ell:ℝ) ≤ b → (ell:ℝ) ≤ Δ → atScale ell Δ) ∧
+      (PhysicalIterationStandard A c w.scale hs blocks g F ((w.scale:ℝ)*w.μ) r p →
+        (blocks r).ε = blockExponent r/2048 → ∀ _P : PhysicalFeedbackParameters n r,
+        let v := Real.sqrt (p.amplitude^(blockExponent r))
+        v ≤ b ∧ v ≤ 1 ∧ atScale v v) := by
+  obtain ⟨α,radius,R₀,framePrice,Czero,hα,hr,hr1,hR,hFp,hC,buy⟩ :=
+    exists_terminal_sourceRowGeometry_with_values (Reg := Reg) (Label := Label) (Donor := Donor)
+      (Copy := Copy) (d₀ := d₀) A g m N L a R Hf F₀ E₀ Smodel Emax ha hF₀ hE₀ models compact span
+  refine ⟨α,radius,R₀,framePrice,Czero,hα,hr,hr1,hR,hFp,hC,?_⟩
+  intro w f J hJ order domain obs hs hμ hμ1 K₀ KC fee small budget residual model reader contains
+    i c center Ω Z hopen sampled inside observed oldChart old F hF installed relative lowRef frameReg strengthReg
+    frameTab strengthTab blocks r p ρ hm source low b hbuf hess Fbar G frame S _ _ _ j atScale
+  have available (ell : Pos) (Δ : ℝ) (eb : (ell:ℝ) ≤ b) (ed : (ell:ℝ) ≤ Δ) : atScale ell Δ :=
+    buy w f J hJ order domain obs hs hμ hμ1 K₀ KC small budget residual model reader
+      (fun y _ ↦ terminalCarrierReader_absorbs w f hμ y) contains i c center Ω Z hopen sampled inside observed
+      oldChart old F hF installed relative lowRef frameReg strengthReg frameTab strengthTab
+      blocks r p ρ hm source low hbuf ell Δ eb ed hess j
+  refine ⟨available,?_⟩
+  intro std exp P v
+  have windows := std.feedback_windows exp P (C := 1) (Δ := p.amplitude^P.detLoss) (x := blockExponent r)
+    zero_lt_one (by rw [one_mul]) (Or.inl rfl)
+  let scale : Pos := ⟨v,Real.sqrt_pos.2 (Real.rpow_pos_of_pos p.positive _)⟩
+  exact ⟨windows.2.2.1,windows.2.2.1.trans windows.2.2.2.1,available scale v windows.2.2.1 le_rfl⟩
+end TerminalMeanScale
+
 section Mask
 variable [DecidableEq κ] (L : MixedPhysicalSite κ ι n M) (o : ι → E n) (b : Pos) (i : ι) (m : Fin n → ℤ)
 local notation "e" => L.chart i
@@ -1774,6 +1853,7 @@ end TerminalMeanPrices
 
 end Consumer
 #print axioms physicalMixedSite_sourceComparison
+#print axioms exists_terminal_sourceRowGeometry_at_mean_scale
 #print axioms placedNormalMean_grid_support
 #print axioms NormalGridMeanMaterial.sourcePrices
 #print axioms NativeGridSeedCosts.withGridNormalMeans_movement0
