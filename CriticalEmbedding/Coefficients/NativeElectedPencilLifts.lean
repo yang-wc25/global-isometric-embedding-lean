@@ -27,11 +27,11 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Nrm" => normalSpace (I := IM) f
 
-variable (D : NativeInventory IM M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ)
-  (z : NativeInteger n pos Nmin) (seed : UnitReferenceSeed (E := Model) f)
+variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ)
+  (z : NativeInteger n pos Nmin) (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
 
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
@@ -60,10 +60,10 @@ private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) :=
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) :=
   inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-local notation "target₀" => upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n))
-local notation "layout₀" => CoupledQuint.measuring pos D.name target₀ (paidSiteColor (n := n))
-local notation "base₀" => fun (x : M) (i : Fin (D.beforePulse+1)) =>
-  restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw i x
+local notation "target₀" => upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))
+local notation "layout₀" => CoupledQuint.measuring pos «D».name target₀ (paidSiteColor (n := n))
+local notation "base₀" => fun (x : M) (i : Fin («D».beforePulse+1)) =>
+  restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x
 local notation "angles₀" s x => physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s x
 
 
@@ -78,8 +78,8 @@ local notation "Angles" => Torus (n/20)
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
 local notation "UnitMark" => ((M × Icc (0:ℝ) 1) × Angles)
 local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Hold" => nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code ε
-local notation "MC" => materialCompression D raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "Hold" => nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε
+local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 variable {lo hi : ℝ} (radius : OldLine n → M×ℝ → ℝ)
   (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
@@ -177,7 +177,7 @@ attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance torusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-local notation "Patch" => MaterialKernelPatch D raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 local notation "Marks" => PaidMark n M lo hi
 
 /-- At every original point covered by the elected frame pencil, the
@@ -186,7 +186,7 @@ in the actual complete output ordering. -/
 theorem ElectedPencilAt.normal_coefficients (b : Basis (Fin n) ℝ Model) (ord : lo≤hi)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,ReferenceAmbient n) f x)) (q : Parameter)
     (k : Marks) {h : ℕ} (F : Old k.1 →ₗ[ℝ] (Fin h → ℝ)) (onto : Surjective F)
-    (chart : ElectedPencilAt D raw z m ρ sf θ d ds ε δ C code radius B b ord imm q k F.ker) :
+    (chart : ElectedPencilAt «D» raw z m ρ sf θ d ds ε δ C code radius B b ord imm q k F.ker) :
     ∃ (μ : ChartSpace → UnitMark) (P : Patch ord radius B μ) (a : ChartSpace)
       (hq : (q,a)∈P.rawSource) (hit : sprayMark ord (μ a)=k),
       let s := (a,(P.rawRead (q,a)).2)
