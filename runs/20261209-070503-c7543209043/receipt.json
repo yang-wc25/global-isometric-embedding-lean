@@ -1,0 +1,321 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-accel-1-1796799907977",
+  "timestamp_utc": "2026-12-09T07:06:17Z",
+  "commit_sha": "fc156a77fafbce1cc8dda7b6933980065322857f",
+  "worker_session": "lean-accel-1",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 3,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.SignedPencils.P03.MeasuredSignedInertia",
+    "CriticalEmbedding.SignedPencils.P03.DefinitePlaneAvoidance",
+    "CriticalEmbedding.SignedPencils.P03.FourPointGrassmannImages",
+    "CriticalEmbedding.SignedPencils.P03.SignedGroupStepFromPoint",
+    "CriticalEmbedding.SignedPencils.P03.FourPointKernelReconstruction",
+    "CriticalEmbedding.SignedPencils.P03.FourPointFrameDimension",
+    "CriticalEmbedding.SignedPencils.P03.TransverseDefiniteElection",
+    "CriticalEmbedding.SignedPencils.P03.NestedDefiniteFrames",
+    "CriticalEmbedding.SignedPencils.P03.VariableCubicFrameAxes",
+    "CriticalEmbedding.SignedPencils.P03.VariableCubicWitnessJacobian",
+    "CriticalEmbedding.SignedPencils.P03.WeakRadicalStratification",
+    "CriticalEmbedding.SignedPencils.P03.DirectionReadingStrata",
+    "CriticalEmbedding.SignedPencils.P03.SchurFailureStratification",
+    "CriticalEmbedding.SignedPencils.P03.DirectionTupleElection",
+    "CriticalEmbedding.SignedPencils.P03.ProjectiveCubicChartTransport",
+    "CriticalEmbedding.SignedPencils.P03.VariableCubicGrassmannCompletion",
+    "CriticalEmbedding.SignedPencils.P03.MovingMaterialCubicJacobian",
+    "CriticalEmbedding.SignedPencils.P03.DirectionTupleNeighborhood",
+    "CriticalEmbedding.SignedPencils.P03.MovingMaterialCubicAxes",
+    "CriticalEmbedding.SignedPencils.P03.RealSchurWitnessCharts",
+    "CriticalEmbedding.SignedPencils.P03.JointSchurWitnessRows",
+    "CriticalEmbedding.SignedPencils.P03.FourPointFiberRecovery",
+    "CriticalEmbedding.SignedPencils.P03.InstalledSchurFailureWitness",
+    "CriticalEmbedding.SignedPencils.P03.VariableCubicGrassmannAtlas",
+    "CriticalEmbedding.SignedPencils.P03.NormalizedCubicFailureCone"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.SignedPencils.P03.single_stress_kernel_bound_of_double_all_dimensions",
+    "CriticalEmbedding.SignedPencils.P03.ae_supported_material_signed_patches_of_double",
+    "CriticalEmbedding.SignedPencils.P03.measured_frame_injective_of_range",
+    "CriticalEmbedding.SignedPencils.P03.ae_original_measured_signed_group_patches_of_range",
+    "CriticalEmbedding.SignedPencils.P03.measured_single_stress_kernel_bound_of_double_all_dimensions",
+    "CriticalEmbedding.SignedPencils.P03.measured_signed_patch_from_actual_register_of_double",
+    "CriticalEmbedding.SignedPencils.P03.measured_signed_patches_both_signs_of_double",
+    "CriticalEmbedding.SignedPencils.P03.testPlaneGraph_bad_image_null",
+    "CriticalEmbedding.SignedPencils.P03.exists_unit_signed_mixedStress_highNode_avoiding_images",
+    "CriticalEmbedding.SignedPencils.P03.four_full_bad_grassmann_images",
+    "CriticalEmbedding.SignedPencils.P03.actual_four_cubic_bad_grassmann_charts",
+    "CriticalEmbedding.SignedPencils.P03.actual_four_cubic_bad_grassmann_charts_of_left_dimensions",
+    "CriticalEmbedding.SignedPencils.P03.actual_four_cubic_bad_grassmann_charts_of_graph",
+    "CriticalEmbedding.SignedPencils.P03.fourGrassmann_rightAt_le",
+    "CriticalEmbedding.SignedPencils.P03.fourGrassmann_rightAt_eq_of_left_finrank",
+    "CriticalEmbedding.SignedPencils.P03.fourGrassmann_left_finrank_near",
+    "CriticalEmbedding.SignedPencils.P03.exists_signed_group_on_election_chart",
+    "CriticalEmbedding.SignedPencils.P03.signedGroupStep_of_sheet_charts",
+    "CriticalEmbedding.SignedPencils.P03.exists_normalized_signed_groups_on_sheet",
+    "CriticalEmbedding.SignedPencils.P03.fourPoint_recover_nearby_grassmann",
+    "CriticalEmbedding.SignedPencils.P03.fourPoint_recover_nearby_grassmann_of_graph",
+    "CriticalEmbedding.SignedPencils.P03.fourPoint_grassmann_chart_surjective",
+    "CriticalEmbedding.SignedPencils.P03.fourUnfreeze_dimensions",
+    "CriticalEmbedding.SignedPencils.P03.metricKernelProjection_smooth_inverse_on",
+    "CriticalEmbedding.SignedPencils.P03.metricKernelProjection_eq_of_ker_eq",
+    "CriticalEmbedding.SignedPencils.P03.metricKernelProjection_smul_row",
+    "CriticalEmbedding.SignedPencils.P03.metricKernelProjection_eq_inverse_riesz_block",
+    "CriticalEmbedding.SignedPencils.P03.exists_pos_coercivity_of_metric",
+    "CriticalEmbedding.SignedPencils.P03.exists_uniform_inverse_riesz_block_norm_bound",
+    "CriticalEmbedding.SignedPencils.P03.fourUnfrozenRows_exact_dimension",
+    "CriticalEmbedding.SignedPencils.P03.normalized_four_row_dimension",
+    "CriticalEmbedding.SignedPencils.P03.four_ordered_frames_and_right_planes_dimension",
+    "CriticalEmbedding.SignedPencils.P03.four_normalized_frames_and_right_planes_dimension",
+    "CriticalEmbedding.SignedPencils.P03.exists_definite_plane_transverse_conic_charts",
+    "CriticalEmbedding.SignedPencils.P03.exists_signed_transverse_highCorank_outside_bad",
+    "CriticalEmbedding.SignedPencils.P03.exists_unit_signed_transverse_mixedStress_highNode",
+    "CriticalEmbedding.SignedPencils.P03.euclidean_surjection_quasiMeasurePreserving",
+    "CriticalEmbedding.SignedPencils.P03.ae_nested_frame_restriction",
+    "CriticalEmbedding.SignedPencils.P03.exists_open_nested_definite_frames",
+    "CriticalEmbedding.SignedPencils.P03.exists_nested_definite_transverse_frames",
+    "CriticalEmbedding.SignedPencils.P03.smooth_constraint_kernel_basis",
+    "CriticalEmbedding.SignedPencils.P03.fourCubicAxes_dimension",
+    "CriticalEmbedding.SignedPencils.P03.fourCubicAxes_cover",
+    "CriticalEmbedding.SignedPencils.P03.movingCommonCoordinateOperator_apply",
+    "CriticalEmbedding.SignedPencils.P03.movingCommonCoordinateOperator_surjective",
+    "CriticalEmbedding.SignedPencils.P03.four_variable_cubic_kernel_frames",
+    "CriticalEmbedding.SignedPencils.P03.exists_variable_cubic_actual_spaces",
+    "CriticalEmbedding.SignedPencils.P03.fourMovingCubicEquations_smooth",
+    "CriticalEmbedding.SignedPencils.P03.fourMovingCubicEquations_derivative_rank",
+    "CriticalEmbedding.SignedPencils.P03.projectiveCubicWitnessCLM_smooth",
+    "CriticalEmbedding.SignedPencils.P03.projectiveCubicWitnessCLM_ne_zero",
+    "CriticalEmbedding.SignedPencils.P03.fourProjectiveCubicWitness_dimension",
+    "CriticalEmbedding.SignedPencils.P03.four_bad_tables_have_normalized_witnesses",
+    "CriticalEmbedding.SignedPencils.P03.moving_four_cubic_bad_row_charts",
+    "CriticalEmbedding.SignedPencils.P03.analytic_vector_zero_branches",
+    "CriticalEmbedding.SignedPencils.P03.normalized_pencil_kernel_stratum_branches",
+    "CriticalEmbedding.SignedPencils.P03.earlierRadicalBadCone_closed",
+    "CriticalEmbedding.SignedPencils.P03.earlierRight_smul_ne_zero",
+    "CriticalEmbedding.SignedPencils.P03.earlierRadicalBadCone_smul",
+    "CriticalEmbedding.SignedPencils.P03.earlierRadicalBadCone_projective_cover",
+    "CriticalEmbedding.SignedPencils.P03.exists_nested_frames_avoiding_earlier_radical",
+    "CriticalEmbedding.SignedPencils.P03.exists_pos_coercivity_of_metric_on_compact",
+    "CriticalEmbedding.SignedPencils.P03.exists_uniform_inverse_riesz_block_norm_bound_on_compact",
+    "CriticalEmbedding.SignedPencils.P03.inverse_riesz_block_norm_bound_of_coercivity",
+    "CriticalEmbedding.SignedPencils.P03.exists_uniform_inverse_riesz_block_jet_bound",
+    "CriticalEmbedding.SignedPencils.P03.parallel_quadratic_branch_dimension",
+    "CriticalEmbedding.SignedPencils.P03.positive_reading_radical_branch_dimension",
+    "CriticalEmbedding.SignedPencils.P03.materialDirectionReading_mem_iff",
+    "CriticalEmbedding.SignedPencils.P03.directionReading_projective_cover",
+    "CriticalEmbedding.SignedPencils.P03.fullStressEvaluation_failure_projective_cover",
+    "CriticalEmbedding.SignedPencils.P03.normalized_simultaneous_nullity_branches",
+    "CriticalEmbedding.SignedPencils.P03.schurFailureCone_closed",
+    "CriticalEmbedding.SignedPencils.P03.schurFailureCone_smul_iff",
+    "CriticalEmbedding.SignedPencils.P03.schurFailureCone_normalized_branches",
+    "CriticalEmbedding.SignedPencils.P03.dense_invertible_of_schurFailureCone_interior_empty",
+    "CriticalEmbedding.SignedPencils.P03.exists_uniform_inverse_riesz_block_jet_bound_on_compact",
+    "CriticalEmbedding.SignedPencils.P03.exists_projective_direction_independent_of_spans",
+    "CriticalEmbedding.SignedPencils.P03.exists_independent_projective_direction_tuple",
+    "CriticalEmbedding.SignedPencils.P03.affineRepresentativeChart_differentiable",
+    "CriticalEmbedding.SignedPencils.P03.affineRepresentativeChart_hits",
+    "CriticalEmbedding.SignedPencils.P03.mem_affineRepresentativeChart_iff",
+    "CriticalEmbedding.SignedPencils.P03.allPairsCubicFailure_smul_iff",
+    "CriticalEmbedding.SignedPencils.P03.intrinsicCubicBadCharts_of_projective_representatives",
+    "CriticalEmbedding.SignedPencils.P03.installed_groups96_of_projective_cubic_cover",
+    "CriticalEmbedding.SignedPencils.P03.commonReadingStack_surjective",
+    "CriticalEmbedding.SignedPencils.P03.exists_smooth_common_completion",
+    "CriticalEmbedding.SignedPencils.P03.commonColumnOperator_basis",
+    "CriticalEmbedding.SignedPencils.P03.sharedGrassmannFrameOpen_open",
+    "CriticalEmbedding.SignedPencils.P03.sharedGrassmannSection_smooth",
+    "CriticalEmbedding.SignedPencils.P03.sharedGrassmannSection_recovers",
+    "CriticalEmbedding.SignedPencils.P03.exists_standard_coordinate_completion",
+    "CriticalEmbedding.SignedPencils.P03.marked_graph_has_readout_pivot",
+    "CriticalEmbedding.SignedPencils.P03.moving_actual_graph_completion",
+    "CriticalEmbedding.SignedPencils.P03.materialCubicRow_apply",
+    "CriticalEmbedding.SignedPencils.P03.materialCubicEquations_smooth",
+    "CriticalEmbedding.SignedPencils.P03.materialCubicEquations_derivative_rank",
+    "CriticalEmbedding.SignedPencils.P03.moving_material_four_cubic_bad_row_charts",
+    "CriticalEmbedding.SignedPencils.P03.projective_tuple_independence_persists",
+    "CriticalEmbedding.SignedPencils.P03.exists_open_independent_projective_direction_tuples",
+    "CriticalEmbedding.SignedPencils.P03.materialCommonMatrix_smooth",
+    "CriticalEmbedding.SignedPencils.P03.materialUnfrozenMatrix_smooth",
+    "CriticalEmbedding.SignedPencils.P03.materialCubicRow_surjective",
+    "CriticalEmbedding.SignedPencils.P03.materialCommonMatrix_surjective",
+    "CriticalEmbedding.SignedPencils.P03.local_material_matrix_kernel_frame",
+    "CriticalEmbedding.SignedPencils.P03.moving_material_four_actual_frames",
+    "CriticalEmbedding.SignedPencils.P03.moving_material_original_graph_completion",
+    "CriticalEmbedding.SignedPencils.P03.schurMatrixWitness_finrank",
+    "CriticalEmbedding.SignedPencils.P03.schurWitnessWithFreeBase_zero_base",
+    "CriticalEmbedding.SignedPencils.P03.schurWitnessWithFreeBase_rank",
+    "CriticalEmbedding.SignedPencils.P03.schurWitnessWithFreeBase_equation",
+    "CriticalEmbedding.SignedPencils.P03.exists_real_schur_projective_chart",
+    "CriticalEmbedding.SignedPencils.P03.exists_real_schur_witness_neighborhood",
+    "CriticalEmbedding.SignedPencils.P03.schur_failure_real_countable_charts",
+    "CriticalEmbedding.SignedPencils.P03.actual_schur_failure_real_charts",
+    "CriticalEmbedding.SignedPencils.P03.jointSchurReadings_onto",
+    "CriticalEmbedding.SignedPencils.P03.normalRowDisplacement_onto",
+    "CriticalEmbedding.SignedPencils.P03.exists_schur_kernel_preserving_displacement",
+    "CriticalEmbedding.SignedPencils.P03.jointSchurJacobian_rank_lower",
+    "CriticalEmbedding.SignedPencils.P03.jointSchurJacobian_dimension_budget",
+    "CriticalEmbedding.SignedPencils.P03.ae_joint_minor_fibers_null",
+    "CriticalEmbedding.SignedPencils.P03.finiteMinorReading_exists_surjective",
+    "CriticalEmbedding.SignedPencils.P03.finiteMinorReading_has_open_image",
+    "CriticalEmbedding.SignedPencils.P03.ae_joint_fibers_avoid_immersed_patches",
+    "CriticalEmbedding.SignedPencils.P03.ae_directionTupleFiberRegular",
+    "CriticalEmbedding.SignedPencils.P03.ae_fourPointFiberRegular",
+    "CriticalEmbedding.SignedPencils.P03.exists_fourPointFiberRegular_in_open",
+    "CriticalEmbedding.SignedPencils.P03.ae_fourPointFiberRegular_of_ordered_cost",
+    "CriticalEmbedding.SignedPencils.P03.exists_good_cubic_direction_of_fourPointFiberRegular",
+    "CriticalEmbedding.SignedPencils.P03.normalFrameEntries_apply",
+    "CriticalEmbedding.SignedPencils.P03.installed_schur_onto_iff_framed",
+    "CriticalEmbedding.SignedPencils.P03.installed_schurFailure_witness",
+    "CriticalEmbedding.SignedPencils.P03.installed_schurFailure_branch_fibers",
+    "CriticalEmbedding.SignedPencils.P03.actual_varying_four_cubic_grassmann_charts",
+    "CriticalEmbedding.SignedPencils.P03.actual_varying_four_cubic_96_cost",
+    "CriticalEmbedding.SignedPencils.P03.originalGrassmannSection_projection",
+    "CriticalEmbedding.SignedPencils.P03.originalGrassmannSection_readout",
+    "CriticalEmbedding.SignedPencils.P03.originalGrassmannReadout_smooth",
+    "CriticalEmbedding.SignedPencils.P03.actual_four_cubic_graph_fibers",
+    "CriticalEmbedding.SignedPencils.P03.normalized_kernel_schur_onto",
+    "CriticalEmbedding.SignedPencils.P03.normalized_exact_corank_chart",
+    "CriticalEmbedding.SignedPencils.P03.normalized_cubic_failure_cone_atlas",
+    "CriticalEmbedding.SignedPencils.P03.cubic_failure_cone_finite_atlas",
+    "CriticalEmbedding.SignedPencils.P03.installed_normal_iff_intrinsic_schur",
+    "CriticalEmbedding.SignedPencils.P03.installed_cubic_failure_conic_atlas"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/SignedPencils/P03/MeasuredSignedInertia.lean": {
+      "bytes": 12509,
+      "git_blob_sha": "0ce13ed04fd24988eec774d842f76df3cb1fa016"
+    },
+    "CriticalEmbedding/SignedPencils/P03/DefinitePlaneAvoidance.lean": {
+      "bytes": 15086,
+      "git_blob_sha": "237084a5a08b20a1ebd4f73e94dab51fd1eaaa52"
+    },
+    "CriticalEmbedding/SignedPencils/P03/FourPointGrassmannImages.lean": {
+      "bytes": 48362,
+      "git_blob_sha": "28b02d1c95b3366dc96e6b91d18af58eb3186718"
+    },
+    "CriticalEmbedding/SignedPencils/P03/SignedGroupStepFromPoint.lean": {
+      "bytes": 9420,
+      "git_blob_sha": "218466c6425f20c7a7de0498de29bba2e826db8f"
+    },
+    "CriticalEmbedding/SignedPencils/P03/FourPointKernelReconstruction.lean": {
+      "bytes": 69986,
+      "git_blob_sha": "9fdc7aa6bdf50e99937ea6b95c69d00231ba3efa"
+    },
+    "CriticalEmbedding/SignedPencils/P03/FourPointFrameDimension.lean": {
+      "bytes": 16063,
+      "git_blob_sha": "f666fed4b422c064d0f4922b079ab741d77ef9fb"
+    },
+    "CriticalEmbedding/SignedPencils/P03/TransverseDefiniteElection.lean": {
+      "bytes": 9195,
+      "git_blob_sha": "e119ba6f249d2c3a68805784b18727ef82a3cf99"
+    },
+    "CriticalEmbedding/SignedPencils/P03/NestedDefiniteFrames.lean": {
+      "bytes": 12083,
+      "git_blob_sha": "7119d91c5535671ff0d3c8ee532d621c2aeaa136"
+    },
+    "CriticalEmbedding/SignedPencils/P03/VariableCubicFrameAxes.lean": {
+      "bytes": 25705,
+      "git_blob_sha": "49d06e455473004a8c5c47c7f783928762ea0474"
+    },
+    "CriticalEmbedding/SignedPencils/P03/VariableCubicWitnessJacobian.lean": {
+      "bytes": 26451,
+      "git_blob_sha": "56661194086657f90ef192718c8cf4bd24f0a692"
+    },
+    "CriticalEmbedding/SignedPencils/P03/WeakRadicalStratification.lean": {
+      "bytes": 13767,
+      "git_blob_sha": "a82e0ca974e1e2b1d04312087a77a3c3c0055f6b"
+    },
+    "CriticalEmbedding/SignedPencils/P03/DirectionReadingStrata.lean": {
+      "bytes": 13900,
+      "git_blob_sha": "46ee68dfa166eaca66ae254d45cefea0ccdcede9"
+    },
+    "CriticalEmbedding/SignedPencils/P03/SchurFailureStratification.lean": {
+      "bytes": 13992,
+      "git_blob_sha": "3c645dace45dfdba4c20f48a634a500f1dec205b"
+    },
+    "CriticalEmbedding/SignedPencils/P03/DirectionTupleElection.lean": {
+      "bytes": 10373,
+      "git_blob_sha": "ee43ee3630535f14b7128768ea7b70410acbc236"
+    },
+    "CriticalEmbedding/SignedPencils/P03/ProjectiveCubicChartTransport.lean": {
+      "bytes": 9182,
+      "git_blob_sha": "ee625b390f4502ad53f8581b254d07d7f42a0827"
+    },
+    "CriticalEmbedding/SignedPencils/P03/VariableCubicGrassmannCompletion.lean": {
+      "bytes": 16975,
+      "git_blob_sha": "83aa7ec00328b48ac5fa1eb32f18210b665bc268"
+    },
+    "CriticalEmbedding/SignedPencils/P03/MovingMaterialCubicJacobian.lean": {
+      "bytes": 21705,
+      "git_blob_sha": "228bc0ce32565e9d0dca51475be4cb303c6611e6"
+    },
+    "CriticalEmbedding/SignedPencils/P03/DirectionTupleNeighborhood.lean": {
+      "bytes": 9932,
+      "git_blob_sha": "afd5d61612c6b77550f609bb451caaac27a93318"
+    },
+    "CriticalEmbedding/SignedPencils/P03/MovingMaterialCubicAxes.lean": {
+      "bytes": 19767,
+      "git_blob_sha": "715676bc46edd9d19fb502556d185fe759e2c6cf"
+    },
+    "CriticalEmbedding/SignedPencils/P03/RealSchurWitnessCharts.lean": {
+      "bytes": 15617,
+      "git_blob_sha": "04a727703107ac165e3b4231b7e01a129b8eba0c"
+    },
+    "CriticalEmbedding/SignedPencils/P03/JointSchurWitnessRows.lean": {
+      "bytes": 12013,
+      "git_blob_sha": "5b758a7b3891015a2490d479672219a1eeb41074"
+    },
+    "CriticalEmbedding/SignedPencils/P03/FourPointFiberRecovery.lean": {
+      "bytes": 17975,
+      "git_blob_sha": "86534513bf8ba734f762fddd90405286a9703a7d"
+    },
+    "CriticalEmbedding/SignedPencils/P03/InstalledSchurFailureWitness.lean": {
+      "bytes": 11461,
+      "git_blob_sha": "8d43abecd13f805ade3fec98b649d4fc00e08546"
+    },
+    "CriticalEmbedding/SignedPencils/P03/VariableCubicGrassmannAtlas.lean": {
+      "bytes": 28176,
+      "git_blob_sha": "131e5812690597a3b2af181b4d059f9d63a804b0"
+    },
+    "CriticalEmbedding/SignedPencils/P03/NormalizedCubicFailureCone.lean": {
+      "bytes": 21079,
+      "git_blob_sha": "345ce83183115a42496cfa7a31a99e57d075dbe3"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.SignedPencils.P03.MeasuredSignedInertia CriticalEmbedding.SignedPencils.P03.DefinitePlaneAvoidance CriticalEmbedding.SignedPencils.P03.FourPointGrassmannImages CriticalEmbedding.SignedPencils.P03.SignedGroupStepFromPoint CriticalEmbedding.SignedPencils.P03.FourPointKernelReconstruction CriticalEmbedding.SignedPencils.P03.FourPointFrameDimension CriticalEmbedding.SignedPencils.P03.TransverseDefiniteElection CriticalEmbedding.SignedPencils.P03.NestedDefiniteFrames CriticalEmbedding.SignedPencils.P03.VariableCubicFrameAxes CriticalEmbedding.SignedPencils.P03.VariableCubicWitnessJacobian CriticalEmbedding.SignedPencils.P03.WeakRadicalStratification CriticalEmbedding.SignedPencils.P03.DirectionReadingStrata CriticalEmbedding.SignedPencils.P03.SchurFailureStratification CriticalEmbedding.SignedPencils.P03.DirectionTupleElection CriticalEmbedding.SignedPencils.P03.ProjectiveCubicChartTransport CriticalEmbedding.SignedPencils.P03.VariableCubicGrassmannCompletion CriticalEmbedding.SignedPencils.P03.MovingMaterialCubicJacobian CriticalEmbedding.SignedPencils.P03.DirectionTupleNeighborhood CriticalEmbedding.SignedPencils.P03.MovingMaterialCubicAxes CriticalEmbedding.SignedPencils.P03.RealSchurWitnessCharts CriticalEmbedding.SignedPencils.P03.JointSchurWitnessRows CriticalEmbedding.SignedPencils.P03.FourPointFiberRecovery CriticalEmbedding.SignedPencils.P03.InstalledSchurFailureWitness CriticalEmbedding.SignedPencils.P03.VariableCubicGrassmannAtlas CriticalEmbedding.SignedPencils.P03.NormalizedCubicFailureCone",
+      "exit_code": 1,
+      "duration_sec": 52.62,
+      "output_bytes": 657614
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 103312,
+      "git_blob_sha": "040cf75ba85374b17a21428de654357e70a825e4"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 915.54
+}
