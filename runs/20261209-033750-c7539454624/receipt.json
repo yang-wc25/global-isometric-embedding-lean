@@ -1,0 +1,85 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-3-1796787475146",
+  "timestamp_utc": "2026-12-09T03:38:21Z",
+  "commit_sha": "693f157a5fdf8d9b2e3ed5309f16392236723988",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 15,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Correction.IntegerCarriers",
+    "CriticalEmbedding.Endpoint.IntegerModeAssembly",
+    "CriticalEmbedding.Convergence.PhysicalIntegerPacket",
+    "CriticalEmbedding.Convergence.PhysicalInstalledJetBalance"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Correction.IntegerCarriers.mixed_integer_carrier_global_metric_identity_of_physical_rows",
+    "CriticalEmbedding.Endpoint.exists_priced_placed_integer_mode_of_physical_rows",
+    "CriticalEmbedding.Endpoint.PlacedIntegerMode.germAtOrder",
+    "CriticalEmbedding.Convergence.placedIntegerMode_source_error_at_order",
+    "CriticalEmbedding.Convergence.placedIntegerMode_observed_metric_at_order",
+    "CriticalEmbedding.Convergence.uniform_physicalBlockEntrance_of_installed_jets",
+    "CriticalEmbedding.Convergence.installed_chartHistoryTensor_le"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Correction/IntegerCarriers.lean": {
+      "bytes": 295846,
+      "git_blob_sha": "9f1f7ec727d8681c367dbec7b9f8facbfc7b5c03"
+    },
+    "CriticalEmbedding/Endpoint/IntegerModeAssembly.lean": {
+      "bytes": 45533,
+      "git_blob_sha": "28f4c5b4ce1dd35c90705dcf6c07cd02dff3885a"
+    },
+    "CriticalEmbedding/Convergence/PhysicalIntegerPacket.lean": {
+      "bytes": 30664,
+      "git_blob_sha": "255f0b6f8f8b61056834d423b0771cbaac9018eb"
+    },
+    "CriticalEmbedding/Convergence/PhysicalInstalledJetBalance.lean": {
+      "bytes": 21782,
+      "git_blob_sha": "3ef5e47472d0ee37fca0a0dde63f2bb0719774c6"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Correction.IntegerCarriers CriticalEmbedding.Endpoint.IntegerModeAssembly CriticalEmbedding.Convergence.PhysicalIntegerPacket CriticalEmbedding.Convergence.PhysicalInstalledJetBalance",
+      "exit_code": 0,
+      "duration_sec": 3.94,
+      "output_bytes": 397650
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 6.55,
+      "output_bytes": 19361
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 17159,
+      "git_blob_sha": "c00b08ae0a8b770ccc7d12922618875474c2c6b0"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 72.27
+}
