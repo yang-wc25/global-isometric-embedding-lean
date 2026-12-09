@@ -35,7 +35,11 @@ local notation "menu" => ordinaryInventory b₀ (fun j x => Recipe.weight d₀ j
 /-- These bounds use the unnormalized slope L and error cap of the
 original pulse. The first two fields identify both constitutive maps
 and all transported ambient vectors over the same open chart set. -/
-structure PrefixChartReadings : Prop where
+structure PrefixChartReadings
+    (data : Recipe M m k) (bank : InitialColumns M N m k) (F : M → Y)
+    (chart : OpenPartialHomeomorph M X) (O : Set X) (J : ℕ)
+    (width : Fin m → Installation.FiniteInstallationFamily.Scale) (pulse : Installation.FiniteInstallationFamily.Scale)
+    (slopes : Fin m → ℝ) (pSlope L B a C cap : ℝ) : Prop where
   before : (actual m).InChart old chart O
   after : (actual (m+1)).InChart post chart O
   old_smooth : ContDiffOn ℝ ∞ (old).F O
@@ -48,6 +52,9 @@ structure PrefixChartReadings : Prop where
   materials : ∀ j,ContDiffOn ℝ ∞ ((post).read (menu j)) O ∧
     WeightedJetBound (J+1) pulse O ((post).read (menu j)) C ∧
     ∀ y∈O, (post).read (menu j) y∈firstJetNormal (fderiv ℝ (post).F y)
+
+#check @_root_.CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.PrefixChartReadings
+#print prefix CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.PrefixChartReadings
 
 /-- Restrict an original before/after chart to its last open patch
 without having to compare unrelated choices of pulse representative. -/
@@ -74,7 +81,8 @@ theorem prefixChartReadings_of_realization {P e₀ : ℝ} {r₀ : Installation.F
       (ordinaryReserves B a (m+1)).1 (ordinaryReserves B a (m+1)).2)
     (hm : ∀ j,ContDiffOn ℝ ∞ ((post).read (menu j)) O ∧ WeightedJetBound (J+1) pulse O ((post).read (menu j)) C ∧
       ∀ y∈O, (post).read (menu j) y∈firstJetNormal (fderiv ℝ (post).F y)) :
-    PrefixChartReadings data bank F chart O J width pulse slopes pSlope L B a C cap := by
+    _root_.CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.PrefixChartReadings
+      data bank F chart O J width pulse slopes pSlope L B a C cap := by
   refine ⟨?_,?_,?_,hs,hshape,hdf,hgap,hf,hm⟩
   · simpa only [realize,if_pos (le_refl m)] using cut_prefix_chart before inDomain
   · simpa only [realize,if_neg (Nat.not_succ_le_self m)] using after
