@@ -275,28 +275,28 @@ variable {n q : ℕ} {Reg Ord Res Ax Mode Site κ G S : Type*}
   {Fib : Eu n → Type*} [∀ x, NormedAddCommGroup (Fib x)] [∀ x, InnerProductSpace ℝ (Fib x)]
   [∀ x, CompleteSpace (Fib x)]
 
-local notation "D" => Eu n
+local notation "Dom" => Eu n
 
 /-- The same four-part realization supplies the acceleration, the actual
 projected terminal shape, its normal reader and the complete stress error.
 The positive admissible size is chosen before late weights and ratios. -/
 theorem exists_fourPart_terminalPhysicalShape_budget
-    (J : ℕ) (hJ : 1 ≤ J) (j : S ≃ₗ[ℝ] SymmetricSquare D) (T : TerminalFourierData Reg Res Mode D Fib)
-    (base : SlowDebit.FourPartData Ord Res Ax Mode Site D)
-    (initial : MainPacket.Event (Label base) (criticalDim n) → ℝ) (K Ω : Set D)
+    (J : ℕ) (hJ : 1 ≤ J) (j : S ≃ₗ[ℝ] SymmetricSquare Dom) (T : TerminalFourierData Reg Res Mode Dom Fib)
+    (base : SlowDebit.FourPartData Ord Res Ax Mode Site Dom)
+    (initial : MainPacket.Event (Label base) (criticalDim n) → ℝ) (K Ω : Set Dom)
     (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω)
     (hφ : ∀ i, ContDiffOn ℝ ∞ (materialPhase T base i) Ω)
     (hψ : ∀ e, ContDiffOn ℝ ∞ (materialEventPhase T base e) Ω) (hi : ∀ e, 0 ≤ initial e) :
     ∃ K₀ > (0:ℝ), ∀ C ≥ (1:ℝ), ∀ history : ShapePrices, ∃ η > (0:ℝ), ∃ K_C > (0:ℝ),
-    ∀ (weight : Ord → D → ℝ) (pulseAmp pulseE : D → ℝ)
+    ∀ (weight : Ord → Dom → ℝ) (pulseAmp pulseE : Dom → ℝ)
       (rOrd : Ord → ℝ) (rPulse rTerm : ℝ),
     let data : SlowDebit.FourPartData Ord Res Ax Mode Site D :=
       {base with ordinaryWeight := weight, pulseAmplitude := pulseAmp, pulseEnergy := pulseE,
         ordinaryRatio := rOrd, pulseRatio := rPulse, terminalRatio := rTerm}
     ∀ (w : Window Reg (Label data) κ G n (criticalDim n) (criticalDim n))
       (frame : OldFrame n (criticalDim n) q) (A : ℝ)
-      (a b : Res → (x : D) → Fin 2 → Fib x) (Q : (x : D) → Fib x →ₗᵢ[ℝ] E (criticalDim n))
-      (axis : Ax → D → E (criticalDim n)) (ρ : Ax → D → ℝ) (phase : Ax → D → ℝ),
+      (a b : Res → (x : Dom) → Fin 2 → Fib x) (Q : (x : Dom) → Fib x →ₗᵢ[ℝ] E (criticalDim n))
+      (axis : Ax → Dom → E (criticalDim n)) (ρ : Ax → Dom → ℝ) (phase : Ax → Dom → ℝ),
     let Tact := {T with cosAccel := a, sinAccel := b}
     T.PreservesEnergy a b → w.main = packet Tact data Q axis →
     w.receiverSize = receivingScale data axis ρ →
@@ -311,7 +311,7 @@ theorem exists_fourPart_terminalPhysicalShape_budget
         DifferentiableAt ℝ (terminalModelShape j w frame) y ∧
         dist (physicalShapeJetAt (terminalPhysicalShape j w frame) y)
           (physicalShapeJetAt (terminalModelShape j w frame) y) ≤ bill) ∧
-      (∀ y ∈ w.domain, ∀ u v : D, terminalShapeModel w frame y u v =
+      (∀ y ∈ w.domain, ∀ u v : Dom, terminalShapeModel w frame y u v =
         frame.model C w.point y u v+frame.reader C y (installedAcceleration Tact data Q axis w.center w.scale y u v)) ∧
       ReadsTrueShape h.physicalOld w.old (w.μ⁻¹ • w.Z) w.center w.scale w.μ h.stageSlope (frame.reader C) w.domain := by
   obtain ⟨K₀,positive,shape⟩ := Installation.TerminalShapeBudget.InstalledPacket.exists_four_part_terminal_shape_budget_uniform_ratios
@@ -329,7 +329,7 @@ theorem exists_fourPart_terminalPhysicalShape_budget
   obtain ⟨_,reader,_⟩ := read w.μ h.valid.μ_pos (small.trans (min_le_right _ _))
     w.domain w.observations h.valid.openDomain h.valid.observed w.old (w.μ⁻¹ • w.Z) (frame.reader w.C)
     h.nativeOldSmooth h.displacementSmooth h.lower h.firstOld h.firstDisplacement h.oldReading h.normalReading
-  have absorb (y : D) (hy : y ∈ w.domain) : (terminalCarrierReader w frame y).comp
+  have absorb (y : Dom) (hy : y ∈ w.domain) : (terminalCarrierReader w frame y).comp
       (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w frame y := by
     simpa only [terminalCarrierReader,sameC] using projection y hy
   refine ⟨terminalPhysicalShape_errorJets j w frame h.valid.μ_pos h.valid.openDomain h.valid.observed _ residual absorb,
@@ -422,18 +422,18 @@ section Stable
 
 open CriticalEmbedding.NewBatch07.Sublevel
 
-variable {n q p d : ℕ} {Reg Lab Donor Copy S N P Z ι : Type*} [Fintype Lab] [Fintype Donor] [Fintype Copy]
+variable {n q p d : ℕ} {Reg Lab Donor Copy S N P Z «ι» : Type*} [Fintype Lab] [Fintype Donor] [Fintype Copy]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N]
   [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
-  [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z] [Fintype ι] [DecidableEq ι]
+  [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z] [Fintype «ι»] [DecidableEq «ι»]
 
 /-- The signed reference windows are chosen before any later terminal
 row price. Their radius applies to the complete physical stress operator
 in the fixed target coordinates, including its true first derivative.
 The remaining comparison is with the explicit four-part model. -/
 theorem terminalPhysicalShape_signed_floors (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
-    (metric : S ≃L[ℝ] StrongDual ℝ S) (e : Basis ι ℝ (Eu n)) (C₀ : S →L[ℝ] N)
+    (metric : S ≃L[ℝ] StrongDual ℝ S) (e : Basis «ι» ℝ (Eu n)) (C₀ : S →L[ℝ] N)
     (d₀ : Eu n →L[ℝ] S →L[ℝ] N) (u : StrongDual ℝ (Eu n)) (direction : P →L[ℝ] StrongDual ℝ (Eu n))
     (σ : C₀.ker) (sign : ℝ) (frame : Fin 2 → StrongDual ℝ (Eu n)) (δ : ℝ) (guard : Set (StrongDual ℝ (Eu n)))
     (win : FullShapeSpectralWindow j metric e C₀ d₀ u direction σ sign frame δ guard)
