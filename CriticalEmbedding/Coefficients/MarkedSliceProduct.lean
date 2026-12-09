@@ -1,6 +1,7 @@
 import CriticalEmbedding.Coefficients.NormalThomCoverCone
 import CriticalEmbedding.Coefficients.NormalGermChainCarriers
 import CriticalEmbedding.Coefficients.OrientationTotalPullback
+import CriticalEmbedding.Coefficients.MarkedRectangleRestrictions
 
 /-! The two local Thom operators on different base spaces, evaluated
 on their true marked covers. Along a slice the map of marked lifts
@@ -20,45 +21,6 @@ open scoped Classical Topology
 variable {B I : Type} [TopologicalSpace B] {L : B → Type} [∀ b,AddCommGroup (L b)]
   (S : Atlas (ι := I) L) (i : I)
   {X Y : TopCat.{0}} (μ : C(X,B)) (ν : C(Y,B)) (h : X ⟶ Y) (eq : ∀ x,μ x=ν (h x))
-
-abbrev Domain := TopCat.of {w : Atlas.PullbackTotal S μ // μ w.val.1∈S.domain i}
-
-def base : Domain S i μ ⟶ X := TopCat.ofHom
-  ⟨fun w => w.val.val.1,continuous_fst.comp (continuous_subtype_val.comp continuous_subtype_val)⟩
-
-def flipAt : Domain S i μ ⟶ Domain S i μ := TopCat.ofHom
-  ⟨fun w => ⟨Atlas.pullbackNeg S μ w.val,w.property⟩,
-    (((continuous_fst.comp (continuous_subtype_val.comp continuous_subtype_val)).prodMk
-      (S.continuous_deck.comp (continuous_snd.comp (continuous_subtype_val.comp continuous_subtype_val)))).subtype_mk _).subtype_mk _⟩
-
-theorem twice : flipAt S i μ ≫ flipAt S i μ=𝟙 _ :=
-  TopCat.ext fun w => Subtype.ext (Atlas.pullback_deck_square S μ w.val)
-
-theorem free (w : Domain S i μ) : flipAt S i μ w≠w :=
-  fun hw => S.deck_free w.val.val.2 (congrArg (fun z : Domain S i μ => z.val.val.2) hw)
-
-def sign : C(Domain S i μ,Sheet) := by
-  let t := S.core.localTriv i
-  let v : C(Domain S i μ,S.Total) := ⟨fun w => w.val.val.2,
-    continuous_snd.comp (continuous_subtype_val.comp continuous_subtype_val)⟩
-  have inside (w : Domain S i μ) : v w∈t.source := by
-    apply t.mem_source.mpr
-    change S.proj w.val.val.2∈S.domain i
-    rw [← w.val.property]
-    exact w.property
-  exact ⟨fun w => (t (v w)).2,continuous_snd.comp (t.continuousOn.comp_continuous v.continuous inside)⟩
-
-theorem anti (w : Domain S i μ) : sign S i μ (flipAt S i μ w)=flip (sign S i μ w) :=
-  S.chart_deck i w.val.val.2
-
-def lift : Domain S i μ ⟶ Domain S i ν := TopCat.ofHom
-  ⟨fun w => ⟨⟨(h w.val.val.1,w.val.val.2),(eq _).symm.trans w.val.property⟩,(eq _) ▸ w.property⟩,
-    ((((h.hom.continuous.comp (base S i μ).hom.continuous).prodMk
-      (continuous_snd.comp (continuous_subtype_val.comp continuous_subtype_val))).subtype_mk _)).subtype_mk _⟩
-
-theorem lifted_deck : flipAt S i μ ≫ lift S i μ ν h eq=lift S i μ ν h eq ≫ flipAt S i ν := rfl
-
-theorem lifted_sign (w : Domain S i μ) : sign S i ν (lift S i μ ν h eq w)=sign S i μ w := rfl
 
 section Rectangles
 
