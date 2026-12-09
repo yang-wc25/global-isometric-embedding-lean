@@ -73,21 +73,21 @@ structure MixedPhysicalWeight (κ : Type*) (n : ℕ) (M : Type*) [TopologicalSpa
 
 local notation "Weight" => MixedPhysicalWeight κ n M
 
-def MixedPhysicalWeight.carriers (U : Weight) (φ : κ → X → ℝ) (λ₀ : κ → ℝ) :=
-  LiftedWeightCarriers.integer U.weight U.label φ λ₀
+def MixedPhysicalWeight.carriers (U : Weight) (φ : κ → X → ℝ) («λ₀» : κ → ℝ) :=
+  LiftedWeightCarriers.integer U.weight U.label φ «λ₀»
 
 def mixedChartSelection (T : SymmetricTensorSection (I := IM) (M := M)) (U V Z : Weight)
-    (φ : ι → κ → X → ℝ) (λ₀ : ι → κ → ℝ) : Fin 3 → SelectedMeanForcing n M ι
-  | 0 => .second T U.weight (fun b ↦ WeightCarrierTable.integer U.weight U.label (φ b) (λ₀ b))
-  | 1 => .third U.weight V.weight (fun b ↦ WeightCarrierTable.integer U.weight U.label (φ b) (λ₀ b))
-      (fun b ↦ WeightCarrierTable.integer V.weight V.label (φ b) (λ₀ b))
-  | 2 => .fourth U.weight V.weight Z.weight (fun b ↦ WeightCarrierTable.integer U.weight U.label (φ b) (λ₀ b))
-      (fun b ↦ WeightCarrierTable.integer V.weight V.label (φ b) (λ₀ b))
-      (fun b ↦ WeightCarrierTable.integer Z.weight Z.label (φ b) (λ₀ b))
+    (φ : ι → κ → X → ℝ) («λ₀» : ι → κ → ℝ) : Fin 3 → SelectedMeanForcing n M ι
+  | 0 => .second T U.weight (fun b ↦ WeightCarrierTable.integer U.weight U.label (φ b) («λ₀» b))
+  | 1 => .third U.weight V.weight (fun b ↦ WeightCarrierTable.integer U.weight U.label (φ b) («λ₀» b))
+      (fun b ↦ WeightCarrierTable.integer V.weight V.label (φ b) («λ₀» b))
+  | 2 => .fourth U.weight V.weight Z.weight (fun b ↦ WeightCarrierTable.integer U.weight U.label (φ b) («λ₀» b))
+      (fun b ↦ WeightCarrierTable.integer V.weight V.label (φ b) («λ₀» b))
+      (fun b ↦ WeightCarrierTable.integer Z.weight Z.label (φ b) («λ₀» b))
 
 theorem mixedChartSelection_tensor (T : SymmetricTensorSection (I := IM) (M := M)) (U V Z : Weight)
-    (φ : ι → κ → X → ℝ) (λ₀ : ι → κ → ℝ) (i : Fin 3) :
-    (mixedChartSelection T U V Z φ λ₀ i).tensor = mixedLowerForcing T U.weight V.weight Z.weight i := by
+    (φ : ι → κ → X → ℝ) («λ₀» : ι → κ → ℝ) (i : Fin 3) :
+    (mixedChartSelection T U V Z φ «λ₀» i).tensor = mixedLowerForcing T U.weight V.weight Z.weight i := by
   fin_cases i <;> rfl
 
 /-- The two quadratures paid by the actual observer. No estimate of
@@ -119,11 +119,11 @@ def MixedIntegerWord.reads (D : Word) (e ob : OpenPartialHomeomorph M X) (mask :
     integerReturnPrincipal j D.forcing a b y = (mask y : ℂ)*(f a b+f b a)/2
 
 theorem MixedIntegerWord.reads_of_folded_rows (D : Word) {U V Z : Weight} (e ob : OpenPartialHomeomorph M X)
-    (φ : κ → X → ℝ) (λ₀ : κ → ℝ) (i : Fin 3) (mask : X → ℝ)
-    (source : D.forcing = quarticFoldedSourceRows j (U.carriers φ λ₀) (V.carriers φ λ₀) (Z.carriers φ λ₀)
+    (φ : κ → X → ℝ) («λ₀» : κ → ℝ) (i : Fin 3) (mask : X → ℝ)
+    (source : D.forcing = quarticFoldedSourceRows j (U.carriers φ «λ₀») (V.carriers φ «λ₀») (Z.carriers φ «λ₀»)
       e ob D.label i mask) :
-    D.reads j e ob mask (fun u v y ↦ integerQuarticForcingTable (U.carriers φ λ₀) (V.carriers φ λ₀)
-      (Z.carriers φ λ₀) ob u v y i) := by
+    D.reads j e ob mask (fun u v y ↦ integerQuarticForcingTable (U.carriers φ «λ₀») (V.carriers φ «λ₀»)
+      (Z.carriers φ «λ₀») ob u v y i) := by
   intro y hy inside u v
   rw [source]
   exact quarticFoldedSourceRows_principal j _ _ _ e ob D.label i mask y u v
@@ -132,7 +132,7 @@ theorem MixedIntegerWord.reads_of_folded_rows (D : Word) {U V Z : Weight} (e ob 
 in every sufficiently small observation neighborhood, also at a boundary
 where the value of that source vanishes. -/
 theorem mixedReturn_uses_forcing {N : ℕ} (W : Fin N → Word) (chart : ι → OpenPartialHomeomorph M X)
-    (b : ι) (φ : κ → X → ℝ) (λ₀ : κ → ℝ) (P : QuarticMeanField n M) (modes : Fin N → QuarticModeField n M)
+    (b : ι) (φ : κ → X → ℝ) («λ₀» : κ → ℝ) (P : QuarticMeanField n M) (modes : Fin N → QuarticModeField n M)
     (h : ℝ) (source : X → X → X → (Row →₀ ℝ) × (Row →₀ ℝ)) (mask : Fin N → X → ℝ)
     (domainIn : ∀ a, (W a).domain ⊆ (chart (W a).source).target)
     (bodyIn : ∀ a, (W a).body ⊆ (chart (W a).source).target)
@@ -141,7 +141,7 @@ theorem mixedReturn_uses_forcing {N : ℕ} (W : Fin N → Word) (chart : ι → 
     (reads : ∀ a, (W a).reads j (chart (W a).source) (chart b) (mask a) source)
     (O : Set X) (openO : IsOpen O) (inside : O ⊆ (chart b).target) :
     let U : Weight := ⟨QuarticWeight.fromComponents (fun a ↦ h^(W a).exponent) P modes,fun a ↦ (W a).label⟩
-    PhysicalReturnUsesSource (U.carriers φ λ₀) (chart b) O source := by
+    PhysicalReturnUsesSource (U.carriers φ «λ₀») (chart b) O source := by
   intro U z hz a active
   right
   have charged : (chart b).symm z ∈ (chart (W a).source).symm '' (W a).body :=
