@@ -44,6 +44,7 @@ variable {P Q : Type} [TopologicalSpace P] [TopologicalSpace Q] {W : Set X} {V :
   (sA : U⊆e.source) (sB : T⊆d.source) (inA : MapsTo e U W) (inB : MapsTo d T V)
   (gA : ∀ p∈U,p∈A ↔ e p∈G) (gB : ∀ q∈T,q∈B ↔ d q∈H)
 
+include sA inA gA in
 def chartPair : neighborhoodPair A U ≅ neighborhoodPair (Subtype.val ⁻¹' G) (realized e W U) :=
   subsetEquiv (realizeChart e W U sA inA) _ _ (fun p => gA p.val p.property)
 
@@ -51,29 +52,36 @@ variable {x : P} {y : Q} (h : Germ A B x y) (within : U⊆h.domain) (hit : MapsT
   (f : C(W,V)) (pres : MapsTo f (Subtype.val ⁻¹' G) (Subtype.val ⁻¹' H))
   (eq : ∀ p∈U,∀ keep : e p∈W,(f ⟨e p,keep⟩).val=d (h.f p))
 
+include sB inA hit eq in
 theorem realized_mapsTo : MapsTo f (realized e W U) (realized d V T) := by
   intro p hp
   let q := e.symm p.val
   have qU : q∈U := hp.2
   have pv : e q=p.val := e.right_inv hp.1
   have rep : (⟨e q,inA qU⟩ : W)=p := Subtype.ext pv
-  have val : (f p).val=d (h.f q) := rep ▸ eq q qU (inA qU)
-  have go := sB (hit qU)
+  have val : (f p).val=d (h.f q) :=
+    (congrArg (fun w : W => (f w).val) rep.symm).trans (eq q qU (inA qU))
+  have hq : h.f q∈T := hit qU
+  have go : h.f q∈d.source := sB hq
   change (f p).val∈d.target ∧ d.symm (f p).val∈T
   rw [val,d.left_inv go]
-  exact ⟨d.map_source go,hit qU⟩
+  exact ⟨d.map_source go,hq⟩
 
+include eq in
 theorem realized_map_square (hf : MapsTo f (realized e W U) (realized d V T)) :
     (chartPair e sA inA gA).hom ≫ onPatch f pres hf =
       h.pairMap within hit ≫ (chartPair d sB inB gB).hom := by
+  have commute (p : U) : (f ⟨e p.val,inA p.property⟩).val=d (h.f p.val) :=
+    eq p.val p.property (inA p.property)
   apply MorphismProperty.Arrow.Hom.ext
   · apply TopCat.ext
     intro p
-    exact Subtype.ext (Subtype.ext (Subtype.ext (eq p.val.val p.val.property (inA p.val.property))))
+    exact Subtype.ext (Subtype.ext (Subtype.ext (commute p.val)))
   · apply TopCat.ext
     intro p
-    exact Subtype.ext (Subtype.ext (eq p.val p.property (inA p.property)))
+    exact Subtype.ext (Subtype.ext (commute p))
 
+include sA sB inA inB gA gB eq in
 theorem realized_map_isIso (hf : MapsTo f (realized e W U) (realized d V T))
     (k : ℕ) (iso : IsIso ((integral k).map (h.pairMap within hit))) :
     IsIso ((integral k).map (onPatch f pres hf)) := by
@@ -85,10 +93,10 @@ theorem realized_map_isIso (hf : MapsTo f (realized e W U) (realized d V T))
   have sq := (integral k).congr_map (realized_map_square e d sA sB inA inB gA gB h within hit f pres eq hf)
   simp only [Functor.map_comp] at sq
   have law : I.hom ≫ F=m ≫ J.hom := sq
-  have value : F=I.inv ≫ m ≫ J.hom := by rw [←law,Iso.inv_hom_id_assoc]
-  change IsIso F
-  rw [value]
-  infer_instance
+  have value : F=I.inv ≫ m ≫ J.hom := calc
+    F = I.inv ≫ I.hom ≫ F := (Iso.inv_hom_id_assoc I F).symm
+    _ = I.inv ≫ m ≫ J.hom := congrArg (fun u => I.inv ≫ u) law
+  exact value.symm ▸ (inferInstance : IsIso (I.inv ≫ m ≫ J.hom))
 
 section Cofinal
 
@@ -139,4 +147,14 @@ theorem cofinal_realized_slice
 
 end Cofinal
 
+#print axioms ambientIn
+#print axioms ambientMap
+#print axioms onPatch
+#print axioms ambient_square
+#print axioms chartPair
+#print axioms realized_mapsTo
+#print axioms realized_map_square
+#print axioms realized_map_isIso
+#print axioms cofinal_realized_slice
 end CriticalEmbedding.Coefficients.NormalSlicePatches
+
