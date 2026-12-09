@@ -78,7 +78,7 @@ local notation "Sols" => solvedScalarFamily layout ds base ε
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 
-local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
+local notation "yAt" => (fun (v : Ang) => ((extChartAt I₀ x x,v,s.val) : Host))
 local notation "Mark" => (Ang × Nrm x)
 
 
