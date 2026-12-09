@@ -94,17 +94,25 @@ theorem continuous_inCover : Continuous (inCover S i U e μ m eq) := by
     continuous_subtype_val.comp (e.continuous.comp h.continuous)
   exact (left.prodMk (continuous_snd.comp (continuous_subtype_val.comp continuous_subtype_val))).subtype_mk _
 
+private def fromFull (w : Rng) : Dom := by
+  let t : U := ⟨w.val.val.1,w.property.1⟩
+  let q := e.symm t
+  have read : m q=μ w.val.val.1 := (eq q).trans
+    (congrArg (fun v : U => μ v.val) (e.apply_symm_apply t))
+  exact ⟨⟨(q,w.val.val.2),read.trans w.val.property⟩,(congrArg (fun a : B => a ∈ S.domain i) read).mpr w.property.2⟩
+
 def toFull : Dom ≃ₜ Rng where
   toFun z := ⟨inCover S i U e μ m eq z,(e z.val.val.1).property,(congrArg (fun a : B => a ∈ S.domain i) (eq z.val.val.1)).mp z.property⟩
-  invFun w := by
-    let t : U := ⟨w.val.val.1,w.property.1⟩
-    let q := e.symm t
-    have read : m q=μ w.val.val.1 := (eq q).trans
-      (congrArg (fun v : U => μ v.val) (e.apply_symm_apply t))
-    exact ⟨⟨(q,w.val.val.2),read.trans w.val.property⟩,(congrArg (fun a : B => a ∈ S.domain i) read).mpr w.property.2⟩
+  invFun := fromFull S i U e μ m eq
   left_inv z := Subtype.ext (Subtype.ext (Prod.ext (e.symm_apply_apply _) rfl))
-  right_inv w := Subtype.ext (Subtype.ext (Prod.ext
-    (congrArg Subtype.val (e.apply_symm_apply ⟨w.val.val.1,w.property.1⟩)) rfl))
+  right_inv w := by
+    let t : U := ⟨w.val.val.1, w.property.1⟩
+    apply Subtype.ext
+    apply Subtype.ext
+    apply Prod.ext
+    · change (e (e.symm t)).val = t.val
+      exact congrArg (fun u : U => u.val) (e.apply_symm_apply t)
+    · rfl
   continuous_toFun := (continuous_inCover S i U e μ m eq).subtype_mk _
   continuous_invFun := by
     let u : C(Rng,U) := ⟨fun w => ⟨w.val.val.1,w.property.1⟩,
