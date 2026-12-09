@@ -349,6 +349,26 @@ def NativeParameterWindow (f : M → ReferenceAmbient n) (seed : UnitReferenceSe
     (physicalOptionalReading (n := n) foot σ (fun l => G (.inl (.inl l))))
     (fun v j => oldOptionalMask (retainedPointStar pos) tag sf (oldDonorSelectors ren upperSiteLabel ds) j (foot v.2)) ε
 
+/-- The parameter tests use the given reference seed and the elected candidate's
+original return interval. -/
+theorem NativeFourierCandidate.normal_parameter_window (f : M → ReferenceAmbient n) (seed : UnitReferenceSeed (E := E) f)
+    {pos : 0<n} (D : NativeInventory 𝓘(ℝ,E) M n pos) (Cdrop : ℕ) {Nmin : Fin 2 → ℕ} (f₀ : D.Inputs → M → ℝ)
+    (t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ) (b : Module.Basis (Fin n) ℝ E)
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,E) ∞ E (TangentSpace 𝓘(ℝ,E) : M → Type _))
+    (ρ sf : OldLine n → M → ℝ) (θ sw : Fin 2 → M → ℝ) (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ)
+    (lo hi : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+    (z : NativeInteger n pos Nmin) (m : MasterChoices n)
+    (cand : NativeFourierCandidate D Cdrop f₀ t b g ρ sf θ sw d ds lo hi C code z m) (δ : ℝ) :
+    NativeParameterWindow f seed (fundedTorusAxis n) z m (affineGlobalField D.atlas f₀ (D.jetCoordinates t))
+      D.name ρ sf θ d ds b g (Fin.last D.beforePulse) lo hi δ C
+      (restoredMasterCode z D.name (fundedReceiver D.name) (rowCode code)) := by
+  let foot : PaidMark n M lo hi → M := Prod.fst
+  letI : RiemannianBundle (NativeStress.core (I := 𝓘(ℝ,E)) b foot continuous_fst).Fiber :=
+    ⟨(NativeStress.continuousMetric g b foot continuous_fst).toRiemannianMetric⟩
+  obtain ⟨a,ha,hret,hmark⟩ := NativeFourierCandidate.normal_seed_window f seed D Cdrop f₀ t b g
+    ρ sf θ sw d ds lo hi C code z m cand δ
+  exact ⟨a,ha,hret,fun ε hε => normalMarkedTests_parameter seed z.oldRows _ _ _ ε (hmark ε hε)⟩
+
 theorem NativeFourierCandidate.exists_normal_parameter_window [BoundarylessManifold 𝓘(ℝ,E) M]
     (f : M → ReferenceAmbient n) (hf : ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ReferenceAmbient n) ∞ f)
     (himm : ∀ x, Injective (mfderiv 𝓘(ℝ,E) 𝓘(ℝ,ReferenceAmbient n) f x))
@@ -367,20 +387,18 @@ theorem NativeFourierCandidate.exists_normal_parameter_window [BoundarylessManif
     NativeParameterWindow f seed (fundedTorusAxis n) z m (affineGlobalField D.atlas f₀ (D.jetCoordinates t))
       D.name ρ sf θ d ds b g (Fin.last D.beforePulse) lo hi δ C
       (restoredMasterCode z D.name (fundedReceiver D.name) (rowCode code)) := by
-  obtain ⟨seed,hw⟩ := NativeFourierCandidate.exists_normal_seed_window f hf himm D Cdrop f₀ t b g
+  obtain ⟨seed,_⟩ := NativeFourierCandidate.exists_normal_seed_window f hf himm D Cdrop f₀ t b g
     ρ sf θ sw d ds lo hi C code z m cand
   obtain ⟨r,hr,rank⟩ := seed.rank_neighborhood hf himm
   refine ⟨seed,r,hr,fun a ha i x => ⟨rank a ha i x,seed.deformed_energy a i x⟩,?_⟩
   intro δ
-  let foot : PaidMark n M lo hi → M := Prod.fst
-  letI : RiemannianBundle (NativeStress.core (I := 𝓘(ℝ,E)) b foot continuous_fst).Fiber :=
-    ⟨(NativeStress.continuousMetric g b foot continuous_fst).toRiemannianMetric⟩
-  obtain ⟨a,ha,hret,hmark⟩ := hw δ
-  exact ⟨a,ha,hret,fun ε hε => normalMarkedTests_parameter seed z.oldRows _ _ _ ε (hmark ε hε)⟩
+  exact NativeFourierCandidate.normal_parameter_window f seed D Cdrop f₀ t b g
+    ρ sf θ sw d ds lo hi C code z m cand δ
 
 end Selected
 
 #print axioms UnitReferenceSeed.scalarParameterVariation_hasDerivAt
+#print axioms NativeFourierCandidate.normal_parameter_window
 #print axioms NativeFourierCandidate.exists_normal_parameter_window
 
 end CriticalEmbedding.Coefficients.FlagStarRows
