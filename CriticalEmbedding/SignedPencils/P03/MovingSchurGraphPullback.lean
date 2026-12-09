@@ -23,7 +23,7 @@ variable {K H Z S : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDim
   [NormedAddCommGroup H] [NormedSpace ℝ H] [FiniteDimensional ℝ H]
   [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
   [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
-  {p : ℕ} (j : K × H ≃L[ℝ] Z)
+  {p : ℕ} (j : (K × H) ≃L[ℝ] Z)
 
 private abbrev GaugeSpace (K : Type*) [NormedAddCommGroup K] [NormedSpace ℝ K] :=
   RealChartSpace (finrank ℝ (K →L[ℝ] K))
@@ -127,7 +127,7 @@ variable {K H Z S X Y : Type*}
   [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
   [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
-  {p G r J d : ℕ} (j : K × H ≃L[ℝ] Z)
+  {p G r J d : ℕ} (j : (K × H) ≃L[ℝ] Z)
   (M : S → MaterialCubicOperator Z X) (τ : S → Y →L[ℝ] X)
   (O : Set S) (hO : IsOpen O) (hM : ContDiffOn ℝ ∞ M O) (hτ : ContDiffOn ℝ ∞ τ O)
   (hZ : finrank ℝ Z = 2*finrank ℝ X-1) (hn : 1 ≤ finrank ℝ X)
@@ -288,7 +288,7 @@ variable {K H Z V S X : Type*}
   [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
-  {p d G : ℕ} (j : K × H ≃L[ℝ] Z)
+  {p d G : ℕ} (j : (K × H) ≃L[ℝ] Z)
   (D : Set (RealChartSpace p × S)) (hD : IsOpen D)
   (F : RealChartSpace p × S → (K →L[ℝ] H) × V) (hF : ContDiffOn ℝ ∞ F D)
   (hr : ∀ x ∈ D, Function.Surjective (fderiv ℝ (fun q => F (q,x.2)) x.1))
