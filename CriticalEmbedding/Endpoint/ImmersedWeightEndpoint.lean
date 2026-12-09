@@ -421,6 +421,13 @@ private theorem immersed_weight_at_block
   exact ⟨allowance,ha,fun T ↦ immersed_weight_at_path T (path T) smooth metric guard
     (hreserve.trans (min_le_right _ _)) (fun r ↦ min_le_right (request r) cap)⟩
 
+private theorem enorm_eq_of_enorm_eq {α : Type*} {e₁ e₂ : ENorm α}
+    (h : ∀ v, e₁.enorm v = e₂.enorm v) : e₁ = e₂ := by
+  cases e₁
+  cases e₂
+  congr
+  exact funext h
+
 private theorem immersed_weight_from_paid_geometry (g auxiliary : MetricData) (A : BufferedScalarAtlas «ι» n M)
     (cap R L α radius price : ℝ) (hcap : 0 < cap) (hrad : 0 < radius) (hprice : 0 < price)
     (metric : WeightMetricAllowance g A cap) (guard : UniformPhysicalComparisonLowJets g A R L α radius)
@@ -435,8 +442,7 @@ private theorem immersed_weight_from_paid_geometry (g auxiliary : MetricData) (A
     apply congr_fun
     apply congr_fun
     refine congrArg _ (funext fun z => ?_)
-    refine (fun {e₁ e₂ : ENorm (TangentSpace IM z)} (h : e₁.enorm = e₂.enorm) => by
-      cases e₁; cases e₂; cases h; rfl) (funext fun v => ?_)
+    refine enorm_eq_of_enorm_eq fun v => ?_
     first | rfl | simp [ENorm.enorm])
   have cost : 0 ≤ ‖P‖*price := mul_nonneg (norm_nonneg _) hprice.le
   have shrink : (‖P‖*price)*min reserve radius ≤ (‖P‖*price)*reserve :=
