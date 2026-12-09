@@ -210,20 +210,32 @@ structure CollaredSpatialStageSources where
   meanThird : ∀ (s : stage 0 Uᴾ Uᴾ) (t : stage 1 (s.output j β u) Uᴾ), receipt s → receipt t →
     Nonempty (mean (s.output j β u) (t.output j β u) 2)
 
+/-- The third weight is constructed with the empty cubic mean. The
+fourth source reads that chosen return and its zero-mean equation. -/
+structure CollaredSpatialSelectedSources where
+  first : centers Uᴾ Uᴾ 0
+  meanFirst : mean Uᴾ Uᴾ 0
+  second : ∀ s : stage 0 Uᴾ Uᴾ, receipt s → centers (s.output j β u) Uᴾ 1
+  fourth : ∀ (s : stage 0 Uᴾ Uᴾ) (t : stage 1 (s.output j β u) Uᴾ), receipt s → receipt t →
+    (t.output j β u).weight.mean = 0 →
+    centers (s.output j β u) (t.output j β u) 2 ∧ Nonempty (mean (s.output j β u) (t.output j β u) 2)
+
 local notation "src" => CollaredSpatialStageSources (q := q) R A site ν δ source center radius param target window
   intensity other oldWave j β u r m inverse cost haloPrice overlapLoss atom freq primary tag owner owners gridOrigin mesh latticeIndex unique halo
   P kernels det H₀ Q₀ o b box
 
-/-- For the fourth weight the continuum is the zero Fourier coefficient of the
-two actual returns and the primary. Sampling this tensor supplies the full
-mean remainder on the same chart. -/
-def CollaredSpatialStageSources.of_fourth_tensor_sampling
-    (first : centers Uᴾ Uᴾ 0) (meanFirst : mean Uᴾ Uᴾ 0)
-    (second : ∀ s : stage 0 Uᴾ Uᴾ, receipt s → centers (s.output j β u) Uᴾ 1)
-    (third : ∀ (s : stage 0 Uᴾ Uᴾ) (t : stage 1 (s.output j β u) Uᴾ), receipt s → receipt t →
-      centers (s.output j β u) (t.output j β u) 2)
-    (sample : ∀ (s : stage 0 Uᴾ Uᴾ) (t : stage 1 (s.output j β u) Uᴾ), receipt s → receipt t →
-      let H := mixedFourthZeroTensor Lᴾ Uᴾ (s.output j β u) (t.output j β u)
+local notation "selectedSrc" => CollaredSpatialSelectedSources (q := q) R A site ν δ source center radius param target window
+  intensity other oldWave j β u r m inverse cost haloPrice overlapLoss atom freq primary tag owner owners gridOrigin mesh latticeIndex unique halo
+  P kernels det H₀ Q₀ o b box
+
+def CollaredSpatialStageSources.selectedInputs (D : src) : selectedSrc where
+  first := D.first
+  meanFirst := D.meanFirst
+  second := D.second
+  fourth := fun s t hs ht _ ↦ ⟨D.third s t hs ht,D.meanThird s t hs ht⟩
+
+local notation "fourthSample" => (fun (V Z : Fields) ↦
+      let H := mixedFourthZeroTensor Lᴾ Uᴾ V Z
       let grade := quarticFeedbackBase m d₁ 2
       ∃ (count : ℕ) (means : Fin count → QuarticMeanField n M) (value : ι → X → ℝ)
         (error : ι → X → ℕ → ℝ),
@@ -239,36 +251,74 @@ def CollaredSpatialStageSources.of_fourth_tensor_sampling
             (∀ l, NormalMeanReading (Lᴾ).G ((Lᴾ).chart a) (Lᴾ).slope (means l) O (read l)) ∧
             Nonempty (QuarticComponentJet (fun y ↦
               chartBilinCoefficient ((Lᴾ).chart a) H.val v w y - ∑ l,read l v w y)
-              z k (Lᴾ).δ (error a z k * (‖v‖*‖w‖)))) : src where
+              z k (Lᴾ).δ (error a z k * (‖v‖*‖w‖))))
+
+/-- A finite sampling of the actual fourth tensor supplies the mean
+book at that pair of returned fields. -/
+private theorem collaredFourthMean_of_tensor_sampling (V Z : Fields) (sample : fourthSample V Z) :
+    Nonempty (mean V Z 2) := by
+  obtain ⟨count,means,value,error,movement,position,comparison,sampled⟩ := sample
+  refine ⟨⟨count,means,value,error,movement,?_,position,comparison,?_⟩⟩
+  · intro a z hz k hk v w
+    obtain ⟨O,read,openO,here,normal,err⟩ := sampled a z hz k hk v w
+    let H := mixedFourthZeroTensor Lᴾ Uᴾ V Z
+    let continuum := chartBilinCoefficient ((Lᴾ).chart a) H.val v w
+    let rem := fun y ↦ (mixedChartLift Lᴾ Uᴾ V Z 2).formalMean
+      a ((Lᴾ).chart a) v w y - continuum y
+    have eq : EqOn rem (0 : X → ℝ) ((Lᴾ).chart a).target := fun y hy ↦
+      sub_eq_zero.mpr (mixed_fourth_zero_tensor_mean site phases₁ waves₁ Uᴾ
+        V Z a y v w hy).symm
+    have target : z ∈ ((Lᴾ).chart a).target :=
+      nativeOuterCutoff_support_in_chart ((Lᴾ).atlas.supportCutoff a) ((Lᴾ).center a) (Lᴾ).scale hz
+    refine ⟨O,read,continuum,0,error a z k * (‖v‖*‖w‖),openO,here,
+      fun l _ ↦ normal l,(zero_add _).le,?_,err⟩
+    refine ⟨⟨((Lᴾ).chart a).target,((Lᴾ).chart a).open_target,target,?_,?_⟩⟩
+    · exact (show ContDiffOn ℝ k (0 : X → ℝ) ((Lᴾ).chart a).target from contDiffOn_const).congr eq z target
+    · rw [eq.iteratedFDerivWithin (𝕜 := ℝ) k target,iteratedFDerivWithin_zero,norm_zero,mul_zero]
+  · intro l hl
+    have bad := congrArg Fin.val hl
+    change l.val = 2 at bad
+    have bound := l.isLt
+    omega
+
+/-- For the fourth weight the continuum is the zero Fourier coefficient of the
+two actual returns and the primary. Sampling this tensor supplies the full
+mean remainder on the same chart. -/
+def CollaredSpatialStageSources.of_fourth_tensor_sampling
+    (first : centers Uᴾ Uᴾ 0) (meanFirst : mean Uᴾ Uᴾ 0)
+    (second : ∀ s : stage 0 Uᴾ Uᴾ, receipt s → centers (s.output j β u) Uᴾ 1)
+    (third : ∀ (s : stage 0 Uᴾ Uᴾ) (t : stage 1 (s.output j β u) Uᴾ), receipt s → receipt t →
+      centers (s.output j β u) (t.output j β u) 2)
+    (sample : ∀ (s : stage 0 Uᴾ Uᴾ) (t : stage 1 (s.output j β u) Uᴾ), receipt s → receipt t →
+      fourthSample (s.output j β u) (t.output j β u)) : src where
   first := first
   meanFirst := meanFirst
   second := second
   third := third
   meanThird := by
     intro s t hs ht
-    obtain ⟨count,means,value,error,movement,position,comparison,sampled⟩ := sample s t hs ht
-    refine ⟨⟨count,means,value,error,movement,?_,position,comparison,?_⟩⟩
-    · intro a z hz k hk v w
-      obtain ⟨O,read,openO,here,normal,err⟩ := sampled a z hz k hk v w
-      let H := mixedFourthZeroTensor Lᴾ Uᴾ (s.output j β u) (t.output j β u)
-      let continuum := chartBilinCoefficient ((Lᴾ).chart a) H.val v w
-      let rem := fun y ↦ (mixedChartLift Lᴾ Uᴾ (s.output j β u) (t.output j β u) 2).formalMean
-        a ((Lᴾ).chart a) v w y - continuum y
-      have eq : EqOn rem (0 : X → ℝ) ((Lᴾ).chart a).target := fun y hy ↦
-        sub_eq_zero.mpr (mixed_fourth_zero_tensor_mean site phases₁ waves₁ Uᴾ
-          (s.output j β u) (t.output j β u) a y v w hy).symm
-      have target : z ∈ ((Lᴾ).chart a).target :=
-        nativeOuterCutoff_support_in_chart ((Lᴾ).atlas.supportCutoff a) ((Lᴾ).center a) (Lᴾ).scale hz
-      refine ⟨O,read,continuum,0,error a z k * (‖v‖*‖w‖),openO,here,
-        fun l _ ↦ normal l,(zero_add _).le,?_,err⟩
-      refine ⟨⟨((Lᴾ).chart a).target,((Lᴾ).chart a).open_target,target,?_,?_⟩⟩
-      · exact (show ContDiffOn ℝ k (0 : X → ℝ) ((Lᴾ).chart a).target from contDiffOn_const).congr eq z target
-      · rw [eq.iteratedFDerivWithin (𝕜 := ℝ) k target,iteratedFDerivWithin_zero,norm_zero,mul_zero]
-    · intro l hl
-      have bad := congrArg Fin.val hl
-      change l.val = 2 at bad
-      have bound := l.isLt
-      omega
+    apply collaredFourthMean_of_tensor_sampling
+    exact sample s t hs ht
+
+/-- Sample the actual fourth tensor after the cubic constructor has
+identified the selected third weight's mean. The center tests and
+the finite tensor samples are read with that same equation. -/
+def CollaredSpatialSelectedSources.of_fourth_tensor_sampling
+    (first : centers Uᴾ Uᴾ 0) (meanFirst : mean Uᴾ Uᴾ 0)
+    (second : ∀ s : stage 0 Uᴾ Uᴾ, receipt s → centers (s.output j β u) Uᴾ 1)
+    (fourth : ∀ (s : stage 0 Uᴾ Uᴾ) (t : stage 1 (s.output j β u) Uᴾ), receipt s → receipt t →
+      (t.output j β u).weight.mean = 0 →
+      centers (s.output j β u) (t.output j β u) 2 ∧ fourthSample (s.output j β u) (t.output j β u)) :
+    selectedSrc where
+  first := first
+  meanFirst := meanFirst
+  second := second
+  fourth := by
+    intro s t hs ht zero
+    obtain ⟨observations,sampled⟩ := fourth s t hs ht zero
+    refine ⟨observations,?_⟩
+    apply collaredFourthMean_of_tensor_sampling
+    exact sampled
 
 local notation "tr₀" => (fun s : Fin 3 ↦ P.phaseOrderPrice (ord s))
 
@@ -310,6 +360,9 @@ def collaredSpatialMaterialData (V Z : Fields) (s : Fin 3)
 local notation "sources" => (fun (o : ι → X) (b : Pos) (box : Finset (Fin n → ℤ)) ↦
   CollaredSpatialStageSources (q := q) R A site ν δ source center radius param target window intensity other oldWave j β u r m inverse
     cost haloPrice overlapLoss atom freq primary tag owner owners gridOrigin mesh latticeIndex unique halo P kernels det H₀ Q₀ o b box)
+local notation "selectedSources" => (fun (o : ι → X) (b : Pos) (box : Finset (Fin n → ℤ)) ↦
+  CollaredSpatialSelectedSources (q := q) R A site ν δ source center radius param target window intensity other oldWave j β u r m inverse
+    cost haloPrice overlapLoss atom freq primary tag owner owners gridOrigin mesh latticeIndex unique halo P kernels det H₀ Q₀ o b box)
 local notation "history" => (fun (box : Finset (Fin n → ℤ)) ↦ SpatialQuarticHistory (q := q) j β u site phases₁ waves₁
   r m inverse raw₁ box Uᴾ coverᴾ)
 local notation "family" => (fun (box : Finset (Fin n → ℤ)) (hist : history box) ↦
@@ -319,7 +372,7 @@ local notation "family" => (fun (box : Finset (Fin n → ℤ)) (hist : history b
 selected label; the common mesh provides every geometric collar, and
 the unnormalized Gaussian law supplies the observed weight one used
 at all three source orders. -/
-theorem PhysicalIterationStandard.exists_spatial_collared_quartic
+theorem PhysicalIterationStandard.exists_selected_spatial_collared_quartic
     (std : PhysicalIterationStandard site.atlas site.center site.scale site.smallScale blocks metric Fstar σ r p)
     (same : site.amplitude = p.amplitude) (exp : (blocks r).ε = blockExponent r/2048)
     (one : ∀ i, 1 ≤ det i) (charged : ∀ i, 2*(det i:ℝ) ≤ (raw₁.det i:ℝ)) (small : site.amplitude ≤ cap)
@@ -338,7 +391,8 @@ theorem PhysicalIterationStandard.exists_spatial_collared_quartic
       ∀ o : ι → X, ∃ box : Finset (Fin n → ℤ), ∃ stencil : ∀ a z, z ∈ tsupport (site.atlas.part a) →
         gridCardinalStencil (nativeChart (site.chart a) (o a) b z) ⊆ box,
       (∀ z, ((physicalGridPartition site.atlas site.center site.scale o b box stencil).fintsupport z).card ≤ Fintype.card ι*2^n) ∧
-      (sources o b box → ∃ H : history box,
+      (selectedSources o b box → ∃ H : history box,
+        (H.third.output j β u).weight.mean = 0 ∧
         (family box H).field 0 = ∑ c,Real.sqrt (space₁ c) • ((R c).weightField (G₁ c) (width₁ c)).field ∧
         ∀ a z, z ∈ site.obs a → Nonempty (QuarticPacketPrices (family box H) (Lᴾ).demand (Lᴾ).reference
           ((Lᴾ).chart a) z block m (Real.sqrt site.amplitude) (Lᴾ).σ site.amplitude (Lᴾ).δ)) := by
@@ -376,20 +430,67 @@ theorem PhysicalIterationStandard.exists_spatial_collared_quartic
       j β u r m inverse cost haloPrice overlapLoss atom freq primary tag owner owners gridOrigin mesh latticeIndex unique halo P
       hν hδ (ord t) (quarticFeedbackSourceOrder_le m d₁ t) x radii bands y hy members intensities directions _
       (returnedVelocityAtlasBudget_covers Lᴾ m d₁ t) a z hz
-  obtain ⟨s,hs,t,ht,v,hv⟩ := exists_selected_material_grid_history j β u site phases₁ waves₁ r m rates₁ raw₁ o b box stencil
-    Uᴾ coverᴾ oneB fit width (small.trans early) le_rfl le_rfl carry init
-    (convert _ _ _ D.first D.meanFirst)
-    (fun s hs ↦ (D.meanSecond s hs).map (convert _ _ _ (D.second s hs)))
-    (fun s t hs ht ↦ (D.meanThird s t hs ht).map (convert _ _ _ (D.third s t hs ht)))
+  obtain ⟨s,hs,t,ht,zero,v,hv⟩ := exists_selected_history_with_zero_cubic_mean j β u
+    site phases₁ waves₁ r m rates₁ raw₁ o b box stencil Uᴾ coverᴾ oneB fit width
+    (small.trans early) le_rfl le_rfl carry init (convert _ _ _ D.first D.meanFirst) rfl
+    (fun s hs ↦ (convert _ _ _ (D.second s hs)
+      (actualSecondReturn_cubicMeanData j β u site phases₁ waves₁ r m rates₁ raw₁
+        (buf 0) (stageRates 0) (quarticFeedbackBase m d₁ 0) d₁ Uᴾ Uᴾ coverᴾ rfl s)).word)
+    (fun s t hs ht zero ↦ by
+      obtain ⟨observations,⟨mu⟩⟩ := D.fourth s t hs ht zero
+      exact ⟨convert _ _ _ observations mu⟩)
   let hist : history box := ⟨s,hs,t,ht,v,hv⟩
   obtain ⟨W,chosen,firstPrice⟩ := QuarticComponentSolve.exists_weight
     (paid₁.components cells₁ law₁ id rawField₁ chosenWave₁).componentSolve
   have actual : W = Uᴾ.weight := chosen
   subst W
-  refine ⟨hist,spatialPrimaryWeight_field R space₁ (fun _ ↦ Real.rpow_nonneg site.positive.le _) G₁ width₁,?_⟩
+  refine ⟨hist,zero,spatialPrimaryWeight_field R space₁ (fun _ ↦ Real.rpow_nonneg site.positive.le _) G₁ width₁,?_⟩
   exact quarticPackets_of_prepaid_grid_history j β u site phases₁ waves₁ r m rates₁ raw₁ box Uᴾ coverᴾ s t v block
     K₀ E₀ firstPrice le_rfl budget
 
+
+/-- Existing stage suppliers also provide the selected history on the
+same mesh and with the same finite budget. -/
+theorem PhysicalIterationStandard.exists_spatial_collared_quartic
+    (std : PhysicalIterationStandard site.atlas site.center site.scale site.smallScale blocks metric Fstar σ r p)
+    (same : site.amplitude = p.amplitude) (exp : (blocks r).ε = blockExponent r/2048)
+    (one : ∀ i, 1 ≤ det i) (charged : ∀ i, 2*(det i:ℝ) ≤ (raw₁.det i:ℝ)) (small : site.amplitude ≤ cap)
+    (width : site.exponent = blockExponent r+2*(P₁).β) (carry : ∀ a, tsupport (site.atlas.part a) ⊆ site.window a)
+    (hν : 0 ≤ ν) (hδ : 0 ≤ δ) (x : C → ℝ) (radii : ∀ c, (radius c:ℝ) = Real.sqrt (site.amplitude^(x c)))
+    (bands : ∀ c, x c = blockExponent r ∨ x c = blockExponent r+2*(P₁).β)
+    (members : ∀ c l, param c ((R c).node l) ∈ A.parameters)
+    (intensities : ∀ c l, intensity c ((R c).node l) ≤ (atom:ℝ)^2)
+    (directions : ∀ c l, ‖(A.mark (param c ((R c).node l))).frequency‖ ≤ freq)
+    (phaseFees : ∀ t : Fin 3, (freq:ℝ)*tr₀ t ≤ (inverse t).phase ∧ (freq:ℝ)*(tr₀ t)^2 ≤ (kernels t).hessian ∧
+      (freq:ℝ)*(tr₀ t)^(ord t+1) ≤ (inverse t).phaseJet ∧ 4*((inverse t).phase:ℝ)+1 ≤ (kernels t).angles)
+    (block : TransferBlock) :
+    let total := earlyMixedTotals (κ := Key) (q := q) j β u site.atlas win₁ m d₁ buf stageRates count₁.coefficient K₀ E₀
+    (4*total.1 ≤ block.velocityPrice ∧ 4*total.2+2^m*(10*total.1^2) ≤ block.comparisonPrice) →
+    ∃ b : Pos, (b:ℝ) = physicalGridSpacing site.amplitude p.width (blocks r).ε (P₁).detLoss fraction ∧
+      ∀ o : ι → X, ∃ box : Finset (Fin n → ℤ), ∃ stencil : ∀ a z, z ∈ tsupport (site.atlas.part a) →
+        gridCardinalStencil (nativeChart (site.chart a) (o a) b z) ⊆ box,
+      (∀ z, ((physicalGridPartition site.atlas site.center site.scale o b box stencil).fintsupport z).card ≤ Fintype.card ι*2^n) ∧
+      (sources o b box → ∃ H : history box,
+        (family box H).field 0 = ∑ c,Real.sqrt (space₁ c) • ((R c).weightField (G₁ c) (width₁ c)).field ∧
+        ∀ a z, z ∈ site.obs a → Nonempty (QuarticPacketPrices (family box H) (Lᴾ).demand (Lᴾ).reference
+          ((Lᴾ).chart a) z block m (Real.sqrt site.amplitude) (Lᴾ).σ site.amplitude (Lᴾ).δ)) := by
+  intro total budget
+  obtain ⟨b,spacing,chooseBox⟩ := PhysicalIterationStandard.exists_selected_spatial_collared_quartic
+    (q := q) R A site ν δ source center radius param target window intensity other oldWave j β u r m inverse cost
+    haloPrice overlapLoss atom freq primary tag owner owners gridOrigin mesh latticeIndex unique halo P kernels det
+    H₀ Q₀ std same exp one charged small width carry hν hδ x radii bands members intensities directions phaseFees
+    block budget
+  refine ⟨b,spacing,?_⟩
+  intro o
+  obtain ⟨box,stencil,count,build⟩ := chooseBox o
+  refine ⟨box,stencil,count,?_⟩
+  intro D
+  have chosen : selectedSources o b box := CollaredSpatialStageSources.selectedInputs
+    (q := q) R A site ν δ source center radius param target window intensity other oldWave j β u r m inverse cost
+    haloPrice overlapLoss atom freq primary tag owner owners gridOrigin mesh latticeIndex unique halo P kernels det
+    H₀ Q₀ o b box D
+  obtain ⟨H,_,first,prices⟩ := build chosen
+  exact ⟨H,first,prices⟩
 
 local notation "slot" => Fin (Fintype.card (C × Fin N))
 local notation "Bnode" => (fun a : slot ↦ D₁ (index₁ a).1 (node₁ a))

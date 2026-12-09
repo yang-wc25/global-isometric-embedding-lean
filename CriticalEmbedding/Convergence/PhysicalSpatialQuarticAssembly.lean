@@ -120,7 +120,92 @@ def SpatialQuarticHistory.feedbackHistory (history : History) {K₀ E₀ : ℝ�
       (buf i) (c i) (quarticFeedbackBase m d i) d (i.val+2) many
   exact ⟨bound.1.trans (Real.le_coe_toNNReal _), bound.2.trans (Real.le_coe_toNNReal _)⟩
 
+/-- Read the actual mean and modal components of each selected weight.
+The returned quadruple agrees as global weights, including both
+quadratures, with the original spatial history. -/
+theorem SpatialQuarticHistory.componentWeights (history : History) {K₀ E₀ : ℝ≥0}
+    (primary : PrimaryFeedbackComponents L m K₀ E₀) (same : primary.selected = U)
+    (many : cover.countRate ≤ rawCost.primaryCount.coefficient) :
+    let book := spatialFeedbackPrices (q := q) j β u site.atlas win r m inverse rawCost
+    let K : Fin 4 → ℝ≥0 := Fin.cases K₀ (fun i ↦ (book i).1.toNNReal)
+    let fee : Fin 4 → ℝ≥0 := Fin.cases E₀ (fun i ↦ (book i).2.toNNReal)
+    ∃ parts : FeedbackComponentWeights L m K fee, parts.weights =
+      ![U.weight,(history.second.output j β u).weight,(history.third.output j β u).weight,
+        (history.fourth.output j β u).weight] := by
+  classical
+  intro book K fee
+  subst U
+  let U := primary.selected
+  let B := history.second.output j β u
+  let C := history.third.output j β u
+  let W : Fin 4 → QuarticWeight n M :=
+    ![U.weight,B.weight,C.weight,(history.fourth.output j β u).weight]
+  let paid := history.feedbackHistory j β u site phase wave r m inverse rawCost box U cover primary rfl many
+  have narrow (i : Fin 3) (V Z : Weight) (st : stage i V Z)
+      (priorB : 1 ≤ i.val → L.uses V (L.forcing U U U 0))
+      (priorC : 2 ≤ i.val → L.uses Z (L.forcing U V U 1)) :
+      QuarticComponentSolve L.chart L.obs i.succ (mixedLowerForcing L.demand U.weight V.weight Z.weight i)
+        L.reference m (Real.sqrt L.amplitude) L.σ L.amplitude L.δ (K i.succ) (fee i.succ)
+        {(st.output j β u).weight} :=
+    quarticComponentSolve_retain_field (componentSolve_of_mixed_stage j β u st priorB priorC)
+      (quarticFeedbackBase_ge m d i) L.positive.le (Real.rpow_nonneg L.positive.le _)
+      (paid.paid i).1 (paid.paid i).2 rfl
+  have solved (i : Fin 4) : QuarticComponentSolve L.chart L.obs i
+      ((QuarticPacketFamily.ofWeights W).forcing L.demand i) L.reference m (Real.sqrt L.amplitude)
+      L.σ L.amplitude L.δ (K i) (fee i) {W i} := by
+    fin_cases i
+    · exact primary.componentSolve
+    · exact narrow 0 U U history.second (fun no ↦ by omega) (fun no ↦ by omega)
+    · exact narrow 1 B U history.third (fun _ ↦ history.second.uses_source j β u) (fun no ↦ by omega)
+    · exact narrow 2 B C history.fourth (fun _ ↦ history.second.uses_source j β u)
+        (fun _ ↦ history.third.uses_source j β u)
+  choose count D means modes singleton movement comparison first modesReady using solved
+  choose meansChosen inMean meanReady using first
+  choose modesChosen inModes modeReady using fun i ↦ modesReady i (meansChosen i) (inMean i) (meanReady i)
+  have exactWeights : (fun i ↦ QuarticWeight.fromComponents (D i).wavelength (meansChosen i) (modesChosen i)) = W :=
+    funext fun i ↦ singleton i ⟨meansChosen i,inMean i,modesChosen i,inModes i,rfl⟩
+  refine ⟨{ count := count, data := D, mean := meansChosen, modes := modesChosen, meanReady := ?_, modeReady := modeReady,
+            movement := movement, comparison := comparison },exactWeights⟩
+  intro i
+  change (D i).MeanReady L.chart L.obs ((QuarticPacketFamily.ofWeights
+    (fun t ↦ QuarticWeight.fromComponents (D t).wavelength (meansChosen t) (modesChosen t))).forcing L.demand i)
+    L.reference L.σ L.δ m (meansChosen i)
+  rw [exactWeights]
+  exact meanReady i
+
 end Stages
+
+/-- Supply the continuation's actual windows and component weights
+from the selected spatial history. Only the material phase and wave
+readings change when the original reached window is registered. -/
+theorem reached_feedback_components_of_spatial_history
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J ℝ (StrongDual ℝ X)) (u : Module.Basis J ℝ F)
+    (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A) (center : ι → X) (s : Pos) (hs : (s:ℝ) ≤ 1)
+    (g : Reference.Draft.Metric n M) (Fstar : M → Y) (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ Fstar)
+    (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (r : ℕ) (sampling : PhysicalFeedbackParameters n r)
+    (windows : FeedbackMaterialWindows A Key) (inverse : Fin 3 → MixedInverseRates)
+    (cost : NativeGridSeedCosts) (K₀ E₀ : ℝ≥0) :
+    let m := (B.block (r+1)).grade
+    let book := spatialFeedbackPrices (q := q) j β u A windows.geometry r m inverse cost
+    let K : Fin 4 → ℝ≥0 := Fin.cases K₀ (fun i ↦ (book i).1.toNNReal)
+    let fee : Fin 4 → ℝ≥0 := Fin.cases E₀ (fun i ↦ (book i).2.toNNReal)
+    ∀ (p : PhysicalIterationState (n := n) (M := M)),
+    let site := reachedMixedPhysicalSite A B center s hs g Fstar smooth μ hμ hμ₁ r sampling p windows
+    ∀ (phase : Key → M → ℝ) (wave : Key → ℝ) (box : Finset (Fin n → ℤ))
+      (primary : PrimaryFeedbackComponents (site.withMaterialPhases phase wave) m K₀ E₀)
+      (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) primary.selected),
+      cover.countRate ≤ cost.primaryCount.coefficient →
+      ∀ hist : SpatialQuarticHistory (q := q) j β u site phase wave r m inverse cost box primary.selected cover,
+      ∃ actual : FeedbackMaterialWindows A Key, actual.geometry = windows.geometry ∧
+        ∃ parts : FeedbackComponentWeights
+          (reachedMixedPhysicalSite A B center s hs g Fstar smooth μ hμ hμ₁ r sampling p actual) m K fee,
+          parts.weights = ![primary.selected.weight,(hist.second.output j β u).weight,
+            (hist.third.output j β u).weight,(hist.fourth.output j β u).weight] := by
+  intro m book K fee p site phase wave box primary cover many hist
+  let material := site.withMaterialPhases phase wave
+  let actual : FeedbackMaterialWindows A Key := ⟨windows.geometry,material.phase,material.wavelength⟩
+  refine ⟨actual,rfl,?_⟩
+  exact hist.componentWeights j β u site phase wave r m inverse cost box primary.selected cover primary rfl many
 
 /-- Apply the selected history at the state and smoothed reference used
 by the physical component solver. Its global material phases determine
