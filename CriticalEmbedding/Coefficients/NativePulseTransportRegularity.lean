@@ -29,6 +29,7 @@ local notation "pSpeed" => incomingPulseMark data cols F st valid carry rp
 local notation "Kval" => (fun x : M => pulseK data cols st (x,(rp:ℝ)⁻¹*data.pulsePhase x))
 local notation "unit" => pulseUnit data cols st rp
 
+include valid carry in
 /-- Both the unit acceleration and the operator acting on the previous
 state are smooth. All estimates use the actual pulse, tested on the
 same carriers as its norm. -/
@@ -47,7 +48,7 @@ theorem incoming_rotation_smooth
   have nz (x : M) : (pSpeed x).val ≠ 0 :=
     ((materialPulseInterval k).1.trans_le (pSpeed x).property.1).ne'
   have scalar : ContMDiff IM IR ∞ (fun x : M => (pSpeed x).val⁻¹) :=
-    fun x => (contDiffAt_inv (nz x)).comp_contMDiffAt (norm x)
+    fun x => (contDiffAt_inv ℝ (nz x)).comp_contMDiffAt (norm x)
   have us : ContMDiff IM IV ∞ unit := scalar.smul hk
   refine ⟨us,?_⟩
   intro x
