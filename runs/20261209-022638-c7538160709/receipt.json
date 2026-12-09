@@ -1,0 +1,83 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-2-1796783225479",
+  "timestamp_utc": "2026-12-09T02:31:25Z",
+  "commit_sha": "8e06dbd6ee068858d5850a61ba69beb7a993c81c",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 0,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.SignedPencils.P03.DefinitePlaneAvoidance",
+    "CriticalEmbedding.SignedPencils.P03.FourPointGrassmannImages",
+    "CriticalEmbedding.SignedPencils.P03.SignedGroupStepFromPoint",
+    "CriticalEmbedding.SignedPencils.P03.FourPointKernelReconstruction"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.SignedPencils.P03.testPlaneGraph_bad_image_null",
+    "CriticalEmbedding.SignedPencils.P03.exists_unit_signed_mixedStress_highNode_avoiding_images",
+    "CriticalEmbedding.SignedPencils.P03.four_full_bad_grassmann_images",
+    "CriticalEmbedding.SignedPencils.P03.actual_four_cubic_bad_grassmann_charts",
+    "CriticalEmbedding.SignedPencils.P03.exists_signed_group_on_election_chart",
+    "CriticalEmbedding.SignedPencils.P03.signedGroupStep_of_sheet_charts",
+    "CriticalEmbedding.SignedPencils.P03.exists_normalized_signed_groups_on_sheet",
+    "CriticalEmbedding.SignedPencils.P03.fourPoint_recover_nearby_grassmann",
+    "CriticalEmbedding.SignedPencils.P03.fourPoint_grassmann_chart_surjective",
+    "CriticalEmbedding.SignedPencils.P03.fourUnfreeze_dimensions",
+    "CriticalEmbedding.SignedPencils.P03.metricKernelProjection_smooth_inverse_on"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/SignedPencils/P03/DefinitePlaneAvoidance.lean": {
+      "bytes": 15086,
+      "git_blob_sha": "237084a5a08b20a1ebd4f73e94dab51fd1eaaa52"
+    },
+    "CriticalEmbedding/SignedPencils/P03/FourPointGrassmannImages.lean": {
+      "bytes": 38919,
+      "git_blob_sha": "3331b75579e970a44900e71cb3f5735e5782f05f"
+    },
+    "CriticalEmbedding/SignedPencils/P03/SignedGroupStepFromPoint.lean": {
+      "bytes": 9420,
+      "git_blob_sha": "218466c6425f20c7a7de0498de29bba2e826db8f"
+    },
+    "CriticalEmbedding/SignedPencils/P03/FourPointKernelReconstruction.lean": {
+      "bytes": 41424,
+      "git_blob_sha": "37b8cce269d1f71c16c4f0cf3f9b9aa8851a78ab"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.SignedPencils.P03.DefinitePlaneAvoidance CriticalEmbedding.SignedPencils.P03.FourPointGrassmannImages CriticalEmbedding.SignedPencils.P03.SignedGroupStepFromPoint CriticalEmbedding.SignedPencils.P03.FourPointKernelReconstruction",
+      "exit_code": 1,
+      "duration_sec": 243.77,
+      "output_bytes": 336673
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 262,
+      "git_blob_sha": "fdaa13e1ace002eb9dba74d69e0e4c006d23ebc1"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 375.27
+}
