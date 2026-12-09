@@ -1,5 +1,4 @@
-import CriticalEmbedding.Coefficients.MarkedDeletionTracks
-import CriticalEmbedding.Coefficients.EquatorialSignedHomology
+import CriticalEmbedding.Coefficients.SignedSubspaceChains
 
 /-! Naturality of deletion on signed chains for the given inclusion of
 topological spaces. The undeleted homotopy is used only in the bottom
@@ -18,6 +17,7 @@ variable {X Y : TopCat.{0}} (σ : X ⟶ X) (τ : Y ⟶ Y) (f : X ⟶ Y) (hf : σ
 def retainedMap : TopCat.of A ⟶ TopCat.of B :=
   TopCat.ofHom ⟨fun x => ⟨f x.val,keep x.property⟩,(f.hom.continuous.comp continuous_subtype_val).subtype_mk _⟩
 
+include hf in
 theorem retainedMap_deck :
     deck σ A iA ≫ retainedMap f A B keep = retainedMap f A B keep ≫ deck τ B iB := by
   ext x
@@ -58,7 +58,9 @@ theorem retainedSigned_isIso (k : ℕ) (small : IsIso (signedEmbedding σ A iA k
   have eqn : homologyMap (retainedSignedMap σ τ f hf A B iA iB keep) k=
       signedEmbedding σ A iA k ≫ homologyMap (SignedChainComplex.mapComplex σ τ f hf) k ≫ e.inv := by
     apply (cancel_mono e.hom).mp
-    simpa only [Category.assoc,Iso.inv_hom_id,Category.comp_id] using retainedSigned_natural σ τ f hf A B iA iB keep k
+    simp only [Category.assoc, Iso.inv_hom_id, Category.comp_id]
+    rw [show e.hom = signedEmbedding τ B iB k from asIso_hom _]
+    exact retainedSigned_natural σ τ f hf A B iA iB keep k
   rw [eqn]
   infer_instance
 

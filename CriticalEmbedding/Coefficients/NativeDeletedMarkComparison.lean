@@ -1,4 +1,6 @@
 import CriticalEmbedding.Coefficients.DeletedSignedInclusion
+import CriticalEmbedding.Coefficients.MarkedDeletionTracks
+import CriticalEmbedding.Coefficients.EquatorialSignedHomology
 
 /-! The polynomial-zero inclusion on the retained nonpolar incidence,
 with the original integral orientation generator at each mark. Both
