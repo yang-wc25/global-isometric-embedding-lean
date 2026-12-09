@@ -41,7 +41,7 @@ theorem NativeMarkedCell.haar_samples_have_gaussian_correction {r : ℕ}
     let T := fun t => nativePhysicalPair j metric e v.2.1 v.2.2 (u t) (c.right (take t)) (c.left (take t))
     (∀ t ∈ L, finrank ℝ (mixedStressPencil j v.2.1 (u t)).ker = 2 ∧ c.inverse (c.angle (take t)) = (take t).2 ∧
       NativePhysicalSampleAt j metric e v.2.1 v.2.2 (u t) (c.right (take t)) (c.left (take t)) (c.hessian (take t))) ∧
-    ∀ B : Set (NativeMarkSource r c.d), MeasurableSet B → B ⊆ L → ∀ (w : NativeMarkSource r c.d → ℝ≥0∞) (D : ℝ≥0),
+    ∀ B : Set (NativeMarkSource r c.d), MeasurableSet B → B ⊆ L → ∀ (w : NativeMarkSource r c.d → ℝ≥0∞) (D : NNReal),
       (w ≤ᵐ[m.restrict B] fun _ => (D : ℝ≥0∞)) →
       let ν := (m.restrict B).withDensity w
       AEMeasurable rate ν ∧ ν.map rate ≤ ((D : ℝ≥0∞) * ENNReal.ofReal (c.constant/a)) • volume ∧
