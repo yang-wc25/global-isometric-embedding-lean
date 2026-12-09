@@ -145,7 +145,10 @@ theorem movingSchurFailure_local (s₀ : S) (hs₀ : s₀ ∈ O) (T₀ : K →�
     have hrr (i : Fin G) : finrank ℝ (framedSchurForm _ (materialFrameAtMark M s₀ hM₀ C s (row T)) (v i)).flip.ker =
         finrank ℝ (rightAt W C (u i)) :=
       (Module.finrank_eq_card_basis (R' i)).trans (Module.finrank_eq_card_basis (R i)).symm
-    have hbase := (ha s T v) ▸ hB'
+    have hbase : (s, cubicKernelCoordinatesEquiv (C.ker →ₗ[ℝ] W) (row T),
+        fun i => cubicKernelCoordinatesEquiv X (v i)) ∈ B := by
+      rw [← ha s T v]
+      exact hB'
     obtain ⟨i,hi⟩ := mem_iUnion.mp (hcover s (row T) v hbase hsy hll hrr hf)
     obtain ⟨t,ht,he⟩ := hi
     exact mem_iUnion.mpr ⟨i,t,ht,(congrArg E.symm (he.trans (ha s T v).symm)).trans (E.symm_apply_apply _)⟩
