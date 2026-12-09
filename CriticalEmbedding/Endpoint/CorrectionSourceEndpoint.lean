@@ -27,7 +27,7 @@ open Convergence Convergence.Smoothing Installation Correction.Phase1
 
 universe u v
 variable {n : ℕ} {M : Type u} [TopologicalSpace M] [ChartedSpace (E n) M]
-  [IsManifold 𝓘(ℝ, E n) ∞ M] {ι : Type v} [Fintype ι]
+  [IsManifold 𝓘(ℝ, E n) ∞ M] {«ι» : Type v} [Fintype «ι»]
 
 local notation "X" => E n
 local notation "V" => E (criticalDim n)
@@ -44,12 +44,12 @@ local instance (priority := 2100) sourceEndpointFormNorm {Z : Type*}
 /-- The native Hessian and higher position derivatives retain the terminal slope.
 The stage ratios and the common price of the divided waveforms determine the
 coefficient before the amplitude, the atlas centers and the installed maps. -/
-theorem installed_reference_jets_at_terminal_slope (A : BufferedScalarAtlas ι n M)
+theorem installed_reference_jets_at_terminal_slope (A : BufferedScalarAtlas «ι» n M)
     (m J : ℕ) (ratio : ℕ → ℝ) (rFinal h B : ℝ) (hr : 0 < rFinal)
     (hh : 0 ≤ h) (hB : 0 ≤ B) :
     let price := h/2 + (∑ i ∈ Finset.range m, |ratio i| * B)/rFinal
     0 ≤ price ∧ ∀ a : ℝ, 0 < a →
-      ∀ (c : ι → X) (s : {r : ℝ // 0 < r}) (F P : ℕ → M → V) (slope : ℕ → ℝ),
+      ∀ (c : «ι» → X) (s : {r : ℝ // 0 < r}) (F P : ℕ → M → V) (slope : ℕ → ℝ),
       (∀ i < m, slope i = a*ratio i) →
       (∀ i < m, F (i+1) = F i + ((s : ℝ)*slope i) • P i) →
       ContMDiff IM IV ∞ (F 0) → (∀ i < m, ContMDiff IM IV ∞ (P i)) →
@@ -90,7 +90,7 @@ theorem installed_reference_jets_at_terminal_slope (A : BufferedScalarAtlas ι n
 
 /-- Reuse the source block itself for the actual transfer. No second
 block election changes its partition prices, moments or first amplitude. -/
-def PhysicalTransferBlocks.of_correction_source (A : BufferedScalarAtlas ι n M)
+def PhysicalTransferBlocks.of_correction_source (A : BufferedScalarAtlas «ι» n M)
     (b : ℕ → TransferBlock) (grade : ∀ r, (b r).grade ≤ (b (r+1)).grade)
     (observations : ∀ r, CorrectionSourceObservation A (b r) ((b (r+1)).grade+3)) :
     PhysicalTransferBlocks A where
@@ -111,7 +111,7 @@ def PhysicalTransferBlocks.of_correction_source (A : BufferedScalarAtlas ι n M)
 
 /-- The source first block can be retained literally when all later
 correction fees become available. Its transfer proof reads its own prices. -/
-theorem exists_source_physical_blocks_with_first (A : BufferedScalarAtlas ι n M)
+theorem exists_source_physical_blocks_with_first (A : BufferedScalarAtlas «ι» n M)
     (first : TransferBlock) (comparison velocity : ℕ → ℝ≥0)
     (firstGrade : first.grade = Convergence.Checks.outputGrade (blockExponent 0))
     (firstExponent : first.ε = blockExponent 0/2048)
@@ -133,7 +133,7 @@ theorem exists_source_physical_blocks_with_first (A : BufferedScalarAtlas ι n M
 
 /-- Elect the whole family before chart centres, the material width or
 the physical input maps. Both the correction source and transfer share it. -/
-theorem exists_source_physical_blocks (A : BufferedScalarAtlas ι n M)
+theorem exists_source_physical_blocks (A : BufferedScalarAtlas «ι» n M)
     (comparison velocity : ℕ → ℝ≥0) :
     ∃ B : PhysicalTransferBlocks A,
       (∀ r, (B.block r).grade = Convergence.Checks.outputGrade (blockExponent r) ∧
@@ -148,7 +148,7 @@ theorem exists_source_physical_blocks (A : BufferedScalarAtlas ι n M)
 
 /-- The four actual weight fees can be put on the stronger source family
 without changing the original quartic block pricing convention. -/
-theorem exists_source_quartic_blocks (A : BufferedScalarAtlas ι n M)
+theorem exists_source_quartic_blocks (A : BufferedScalarAtlas «ι» n M)
     (K L : ℕ → Fin 4 → ℝ≥0) :
     ∃ B : PhysicalTransferBlocks A,
       QuarticBlockPrices B
@@ -161,8 +161,8 @@ theorem exists_source_quartic_blocks (A : BufferedScalarAtlas ι n M)
 
 /-- The source is needed at a real incoming state of the endpoint system.
 The seed amplitude is separately retained from the analytical allowance. -/
-def EndpointCorrectionSourceReader (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
-    (c : ι → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1) (g : MetricData)
+def EndpointCorrectionSourceReader (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A)
+    (c : «ι» → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1) (g : MetricData)
     (Fstar : M → V) (μ L α h : ℝ) (analytic : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ) : Prop :=
   ∀ r (p : State), PhysicalIterationStandard A c s hs B.block g Fstar ((s : ℝ)*μ) r p →
     p.amplitude ≤ h → p.amplitude ≤ finiteExitCap A B analytic ρ hρ r → ‖p.low A c s‖ ≤ ρ →
@@ -175,8 +175,8 @@ variable [CompactSpace M] [T2Space M]
 /-- Intersect two paid future schedules and retain the initial allowance.
 The index-zero source condition follows from the actual seed bound, not
 from an incorrect equality of the endpoint and coefficient allowances. -/
-theorem exists_joint_endpoint_source_tail (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
-    (c : ι → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1) (g : MetricData)
+theorem exists_joint_endpoint_source_tail (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A)
+    (c : «ι» → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1) (g : MetricData)
     (Fstar : M → V) (smooth : ContMDiff IM IV ∞ Fstar) (μ L α : ℝ)
     (initial sourceCap : ℕ → ℝ) (initialPos : ∀ r, 0 < initial r) (sourcePos : ∀ r, 0 < sourceCap r)
     (ρ : ℝ) (hρ : 0 < ρ)
@@ -218,7 +218,7 @@ theorem exists_joint_endpoint_source_tail (A : BufferedScalarAtlas ι n M) (B : 
 /-- The stronger source class is paid before the installation. Its raw
 rows and finite quarters concern the original graph and the complete
 increments of that same path. Neither the terminal map nor h₀ is reset. -/
-theorem exists_prepaid_endpoint_correction_source (g : MetricData) (A : BufferedScalarAtlas ι n M)
+theorem exists_prepaid_endpoint_correction_source (g : MetricData) (A : BufferedScalarAtlas «ι» n M)
     (hA : ∀ i z, |A.cutoff i z| ≤ 1) (R : ℝ) :
     ∃ L α radius : ℝ, 0 < L ∧ 0 < α ∧ 0 < radius ∧ radius ≤ 1 ∧
       ∀ (ρ : ℝ) (hρ : 0 < ρ), ρ ≤ radius → ∀ B : PhysicalTransferBlocks A,
@@ -273,8 +273,8 @@ section Reached
 
 /-- A finite recorded history already fixes the amplitude, before the
 next correction is selected. Staying in the same block also decays it. -/
-theorem reached_weight_amplitude_le_initial {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
-    {c : ι → X} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1}
+theorem reached_weight_amplitude_le_initial {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A}
+    {c : «ι» → X} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1}
     {g : MetricData} {Fstar : M → V} {μ ρ h : ℝ} {hp : 0 < h} {hsmall : h < 1}
     {hρ : 0 < ρ} {analytic β : ℕ → ℝ}
     {record : ℕ → State → State → Prop} {r : ℕ} {p : State}
@@ -282,7 +282,7 @@ theorem reached_weight_amplitude_le_initial {A : BufferedScalarAtlas ι n M} {B 
       (finiteExitCap A B analytic ρ hρ) ρ).Reached record (PhysicalIterationState.first h hp hsmall) r p) :
     p.amplitude ≤ h := by
   let D := finiteExitSystem A c s hs B.block g Fstar ((s : ℝ)*μ) β (finiteExitCap A B analytic ρ hρ) ρ
-  obtain ⟨j,_,power⟩ := LocalCorrectionSystem.Reached.amplitude_power (D := D)
+  obtain ⟨j,_,power⟩ := LocalCorrectionSystem.Reached.amplitude_power (D := «D»)
     (start := PhysicalIterationState.first h hp hsmall) hp.le
     (fun r p q op ↦ (show PhysicalFiniteStep A c s hs B.block g Fstar ((s : ℝ)*μ) β
       (finiteExitCap A B analytic ρ hρ) ρ r p q from op).amplitude) chain
@@ -291,8 +291,8 @@ theorem reached_weight_amplitude_le_initial {A : BufferedScalarAtlas ι n M} {B 
   simpa only [Real.rpow_one] using Real.rpow_le_rpow_of_exponent_ge hp hsmall.le
     (one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 65/32) : 1 ≤ (65/32 : ℝ)^j)
 
-theorem EndpointCorrectionSourceReader.on_reached {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
-    {c : ι → X} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1}
+theorem EndpointCorrectionSourceReader.on_reached {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A}
+    {c : «ι» → X} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1}
     {g : MetricData} {Fstar : M → V} {μ ρ h : ℝ} {hp : 0 < h} {hsmall : h < 1}
     {hρ : 0 < ρ} {analytic β : ℕ → ℝ} {L α : ℝ}
     (reader : EndpointCorrectionSourceReader A B c s hs g Fstar μ L α h analytic ρ hρ)
@@ -306,8 +306,8 @@ theorem EndpointCorrectionSourceReader.on_reached {A : BufferedScalarAtlas ι n 
 
 /-- Every executed edge uses the same source as its recorded physical
 position and amplitude. No hypothetical successor is used in this read. -/
-theorem EndpointCorrectionSourceReader.on_run {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
-    {c : ι → X} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1}
+theorem EndpointCorrectionSourceReader.on_run {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A}
+    {c : «ι» → X} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1}
     {g : MetricData} {Fstar : M → V} {μ ρ h : ℝ} {hp : 0 < h} {hsmall : h < 1}
     {hρ : 0 < ρ} {analytic β : ℕ → ℝ} {L α : ℝ}
     (reader : EndpointCorrectionSourceReader A B c s hs g Fstar μ L α h analytic ρ hρ)
@@ -330,8 +330,8 @@ theorem EndpointCorrectionSourceReader.on_run {A : BufferedScalarAtlas ι n M} {
 /-- The source tables refer to the very pair used for the finite weight
 solve: m+3 derivatives of the original demand and first array, m+4 of
 the comparison position, together with the actual immersion and low jets. -/
-theorem EndpointCorrectionSourceReader.native_on_reached {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
-    {c : ι → X} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1}
+theorem EndpointCorrectionSourceReader.native_on_reached {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A}
+    {c : «ι» → X} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1}
     {g : MetricData} {Fstar : M → V} {μ ρ h : ℝ} {hp : 0 < h} {hsmall : h < 1}
     {hρ : 0 < ρ} {analytic β : ℕ → ℝ} {L α : ℝ}
     (reader : EndpointCorrectionSourceReader A B c s hs g Fstar μ L α h analytic ρ hρ)
@@ -363,8 +363,8 @@ theorem EndpointCorrectionSourceReader.native_on_reached {A : BufferedScalarAtla
 /-- The actual positive jets of the global map s⁻¹Fbar, which the packet
 constructor sees, equal those of the centred native comparison. Thus
 recentering does not silently introduce a second reference map. -/
-theorem EndpointCorrectionSourceReader.global_on_reached {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
-    {c : ι → X} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1}
+theorem EndpointCorrectionSourceReader.global_on_reached {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A}
+    {c : «ι» → X} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1}
     {g : MetricData} {Fstar : M → V} {μ ρ h : ℝ} {hp : 0 < h} {hsmall : h < 1}
     {hρ : 0 < ρ} {analytic β : ℕ → ℝ} {L α : ℝ}
     (reader : EndpointCorrectionSourceReader A B c s hs g Fstar μ L α h analytic ρ hρ)
@@ -391,8 +391,8 @@ theorem EndpointCorrectionSourceReader.global_on_reached {A : BufferedScalarAtla
 
 /-- Give the stronger source to each real finite solve, then use the
 existing recorded continuation without changing its four chosen weights. -/
-theorem reachable_weight_supply_of_correction_source {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
-    {c : ι → X} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1}
+theorem reachable_weight_supply_of_correction_source {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A}
+    {c : «ι» → X} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1}
     {g : MetricData} {Fstar : M → V} {μ ρ h : ℝ} {hp : 0 < h} {hsmall : h < 1}
     {hρ : 0 < ρ} {analytic β : ℕ → ℝ} {L α : ℝ}
     (reader : EndpointCorrectionSourceReader A B c s hs g Fstar μ L α h analytic ρ hρ)
@@ -400,7 +400,7 @@ theorem reachable_weight_supply_of_correction_source {A : BufferedScalarAtlas ι
     (produce : let cap := finiteExitCap A B analytic ρ hρ
       let D := finiteExitSystem A c s hs B.block g Fstar ((s : ℝ)*μ) β cap ρ
       let record := ExecutedQuarticWeights A c s hs B.block g Fstar ((s : ℝ)*μ) K Vfee β
-      ∀ r p, D.Reached record (PhysicalIterationState.first h hp hsmall) r p → D.standard r p →
+      ∀ r p, «D».Reached record (PhysicalIterationState.first h hp hsmall) r p → «D».standard r p →
         p.amplitude ≤ cap r → ‖p.low A c s‖ < ρ →
         PhysicalCorrectionSourceAt A c s B.block g Fstar μ L α ρ r p →
         ∃ selected, PhysicalQuarticComponentSolves A c s hs B.block g Fstar ((s : ℝ)*μ)
@@ -415,7 +415,7 @@ end Reached
 /-- The fixed-scale series endpoint with its stronger source observations
 retained in the result of the block election. The installer and all four
 finite solvers therefore see the exact same chosen blocks. -/
-def SourceFixedScaleQuarticEndpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+def SourceFixedScaleQuarticEndpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas «ι» n M)
     (price : ℝ) : Prop :=
   ∀ {a : ℕ} (P : V →L[ℝ] E a) {cb db : ℝ}, 0 < cb → 0 < db →
     ∃ reserve : ℝ, 0 < reserve ∧ (‖P‖*price)*reserve < cb ∧ 2*((‖P‖*price)*reserve) < db ∧
@@ -426,7 +426,7 @@ def SourceFixedScaleQuarticEndpoint (g auxiliary : MetricData) (A : BufferedScal
         ∀ (analytic β : ℕ → ℝ), (∀ r, 0 < analytic r) → (∀ r, 0 ≤ β r) →
           (∀ r, 2*β r ≤ blockExponent r/4096) →
         ∀ (Fstar : M → V), ContMDiff IM IV ∞ Fstar →
-        ∀ (c : ι → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1) (μ : ℝ), 0 < μ → μ ≤ 1 →
+        ∀ (c : «ι» → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1) (μ : ℝ), 0 < μ → μ ≤ 1 →
         ∀ (h : ℝ) (hp : 0 < h) (hsmall : h < 1),
           let σ := (s : ℝ)*μ
           let cap := finiteExitCap A B analytic ρ hρ
@@ -441,7 +441,7 @@ def SourceFixedScaleQuarticEndpoint (g auxiliary : MetricData) (A : BufferedScal
 family. The final map is the original installed map plus its actual series
 of increments; all four clauses concern that one critical-dimensional map. -/
 theorem exists_source_fixed_scale_quartic_endpoint [CompactSpace M] [T2Space M]
-    (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M) (hA : ∀ i z, |A.cutoff i z| ≤ 1) :
+    (g auxiliary : MetricData) (A : BufferedScalarAtlas «ι» n M) (hA : ∀ i z, |A.cutoff i z| ≤ 1) :
     ∃ price : ℝ, 0 < price ∧ SourceFixedScaleQuarticEndpoint g auxiliary A price := by
   obtain ⟨price,hprice,uniform⟩ := exists_uniform_local_physical_pair_series.{u,v} g auxiliary A
   refine ⟨price,hprice,?_⟩
@@ -464,13 +464,13 @@ theorem exists_source_fixed_scale_quartic_endpoint [CompactSpace M] [T2Space M]
   have continuation := finiteExitContinuation_of_quartic A hA B grades (fun r ↦ (chosen r).2.1)
     c s hs (fun r i z hz ↦ (observed r c s hs i z hz).lower_grade (by omega))
     g Fstar hF σ (mul_pos s.property hμ).ne' analytic β positive hβ₀ hβ ρ hρ produce
-  have edges (r : ℕ) (p q : State) (op : D.raw r p q) :
+  have edges (r : ℕ) (p q : State) (op : «D».raw r p q) :
       Nonempty (LocalPhysicalPairEdge A (B.block r) g Fstar ((s : ℝ) • p.position)
         ((s : ℝ) • q.position) ((s : ℝ) • p.move q) r c s hs μ p.amplitude (B.block r).velocityPrice (β r)) := by
     have paid := physicalPairBounds_of_finite_step A g c s hs B.block Fstar hF μ hμ β cap ρ r p q
       (increasing r) op
     exact ⟨physicalPairEdge_of_finite_return op grades (chosen r).2.1 (hβ₀ r) (hβ r) paid.1 paid.2⟩
-  have reference : D.position start = D.reference := PhysicalIterationState.first_low A c s h hp hsmall
+  have reference : «D».position start = «D».reference := PhysicalIterationState.first_low A c s h hp hsmall
   have smoothStart : ContMDiff IM IV ∞ ((s : ℝ) • start.position) := by
     change ContMDiff IM IV ∞ ((s : ℝ) • (0 : M → V))
     rw [smul_zero]
@@ -484,7 +484,7 @@ theorem exists_source_fixed_scale_quartic_endpoint [CompactSpace M] [T2Space M]
       simp [start, PhysicalIterationState.first, installedPosition]
     rw [same]
     exact height
-  obtain ⟨H,witness⟩ := use B State (A.JetSpace c s 0 3 V) ρ hρ within D allowance β
+  obtain ⟨H,witness⟩ := use B State (A.JetSpace c s 0 3 V) ρ hρ within «D» allowance β
     (fun r ↦ (physicalUniformThreshold_spec A B.block analytic ρ hρ positive r).1) hβ₀ hβ c s hs μ hμ hμ1
     start standard hp hsmall entry reference continuation Fstar (fun p ↦ (s : ℝ) • p.position)
     (fun _ p q ↦ (s : ℝ) • p.move q) hF smoothStart edges initialHeight
