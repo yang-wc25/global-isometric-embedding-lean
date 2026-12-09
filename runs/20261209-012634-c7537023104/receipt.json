@@ -1,0 +1,73 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-t4-1-1796779604649",
+  "timestamp_utc": "2026-12-09T01:31:10Z",
+  "commit_sha": "751c8cfcaf8d5b89d0c0f2a3cff374f2f6ed2808",
+  "worker_session": "lean-t4-1",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 74,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.PhysicalPricedGridInputs",
+    "CriticalEmbedding.Convergence.PhysicalReturnedVelocityTables",
+    "CriticalEmbedding.Convergence.PhysicalSelectedGridStages"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.sampledPrimary_priced_grid_window_at_material_width",
+    "CriticalEmbedding.Convergence.sampledPrimary_material_book_loss",
+    "CriticalEmbedding.Convergence.pricedGridParameters_material_width_eq",
+    "CriticalEmbedding.Convergence.MixedStageInput.purchased_native_velocity_at_same_width",
+    "CriticalEmbedding.Convergence.MixedStageInput.returned_velocity_mode_window_same_width",
+    "CriticalEmbedding.Convergence.MixedStageInput.returned_velocity_window_same_width"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/PhysicalPricedGridInputs.lean": {
+      "bytes": 42751,
+      "git_blob_sha": "c0fa84809fcaa7efa8f16164b61227592b7da707"
+    },
+    "CriticalEmbedding/Convergence/PhysicalReturnedVelocityTables.lean": {
+      "bytes": 40603,
+      "git_blob_sha": "a34b6a2bf811a495cda6ff788c9db696ee3859ef"
+    },
+    "CriticalEmbedding/Convergence/PhysicalSelectedGridStages.lean": {
+      "bytes": 63957,
+      "git_blob_sha": "7b2bb1c0af01730605e06e4d4824fca93c74be89"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.PhysicalPricedGridInputs CriticalEmbedding.Convergence.PhysicalReturnedVelocityTables CriticalEmbedding.Convergence.PhysicalSelectedGridStages",
+      "exit_code": 1,
+      "duration_sec": 247.52,
+      "output_bytes": 677159
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 262,
+      "git_blob_sha": "fdaa13e1ace002eb9dba74d69e0e4c006d23ebc1"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 289.06
+}
