@@ -64,7 +64,10 @@ private theorem system_smoothAt (G : X → V →L[ℝ] DV) (H : X → V →L[ℝ
   let p := ContinuousLinearMap.fst ℝ V DF
   let l := ContinuousLinearMap.snd ℝ V DF
   let pre : (V →L[ℝ] F) →L[ℝ] (DF →L[ℝ] DV) := (ContinuousLinearMap.compL ℝ V F ℝ).flip
-  have dual : ContDiffAt ℝ ∞ (pre ∘ H) x := hh.continuousLinearMap_comp pre
+  have hpre : ContDiffAt ℝ ∞ (fun L : V →L[ℝ] F => pre L) (H x) :=
+    (ContinuousLinearMap.contDiff (𝕜 := ℝ) (E := V →L[ℝ] F)
+      (F := DF →L[ℝ] DV) (n := ∞) pre).contDiffAt
+  have dual := ContDiffAt.fun_comp (g := fun L : V →L[ℝ] F => pre L) (f := H) x hpre hh
   have one : ContDiffAt ℝ ∞ (fun t => (G t).comp p + (pre (H t)).comp l) x :=
     (hg.clm_comp (contDiffAt_const (c := p))).add (dual.clm_comp (contDiffAt_const (c := l)))
   have two : ContDiffAt ℝ ∞ (fun t => (H t).comp p) x :=
@@ -163,8 +166,12 @@ theorem lift_smoothAt (G : X → V →L[ℝ] DV) (H : X → V →L[ℝ] F) (x : 
   letI : CompleteSpace (V × DF) := FiniteDimensional.complete ℝ _
   have hsys : ContDiffAt ℝ ∞ (fun y => system (G y) (H y)) x :=
     system_smoothAt G H x hg hh
-  have inv : ContDiffAt ℝ ∞ (fun y => (system (G y) (H y)).inverse) x :=
-    (system_invertible (G x) (H x) pos onto).contDiffAt_map_inverse.comp x hsys
+  let invert : ((V × DF) →L[ℝ] (DV × F)) → ((DV × F) →L[ℝ] (V × DF)) :=
+    ContinuousLinearMap.inverse
+  have hinv : ContDiffAt ℝ ∞ invert (system (G x) (H x)) :=
+    ContinuousLinearMap.IsInvertible.contDiffAt_map_inverse (𝕜 := ℝ) (E := V × DF) (F := DV × F)
+      (n := ∞) (e := system (G x) (H x)) (system_invertible (G x) (H x) pos onto)
+  have inv := ContDiffAt.fun_comp (g := invert) (f := fun y : X => system (G y) (H y)) x hinv hsys
   exact contDiffAt_const.clm_comp (inv.clm_comp contDiffAt_const)
 
 /-- The named summand records the actual held readings. The kernel

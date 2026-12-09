@@ -43,7 +43,8 @@ def nativeBasicLabels : Fin (n/20) ↪ D.Inputs := (fundedTorusAxis n).symm.toEm
 
 theorem masterSlowMap_nativeLabel (raw : D.Inputs → M → ℝ) (i : Fin (n/20)) (x : M) :
     masterSlowMap (fundedTorusAxis n) raw x i = raw (nativeBasicLabels D i) x := by
-  rcases h : (fundedTorusAxis n).symm i with j | (j | j) <;> simp [masterSlowMap,nativeBasicLabels,slowLabel,h]
+  rcases h : (fundedTorusAxis n).symm i with j | (j | j) <;>
+    simp [masterSlowMap,nativeBasicLabels,slowLabel,Function.Embedding.coeFn_mk,h]
 
 private def ordinaryInput : Fin D.ordinaryCount ↪ D.Inputs := ordinaryRawInput.trans Function.Embedding.inl
 
@@ -52,7 +53,7 @@ private theorem disjoint_basic_ordinary :
   apply Set.disjoint_left.mpr
   rintro _ ⟨u,rfl⟩ ⟨i,h⟩
   rcases he : (fundedTorusAxis n).symm u with j | (j | j) <;>
-    simp [nativeBasicLabels,ordinaryInput,slowLabel,ordinaryRawInput,he] at h
+    simp [nativeBasicLabels,ordinaryInput,slowLabel,ordinaryRawInput,Function.Embedding.coeFn_mk,he] at h
 
 def nativeBasicFirstMatrix (raw : D.Inputs → M → ℝ) (x : M)
     (β : Module.Basis (Fin n) ℝ (TangentSpace I x)) (a : RetainedBasicRegister) :
@@ -130,7 +131,8 @@ theorem ae_nativeBasicSeed (hn : nativeBasicTail ≤ n) (f₀ : D.Inputs → M �
   intro j
   have hj : ord del j ∉ s := (Finset.mem_sdiff.mp (ordered_mem (keep del) j)).2
   have h := kill (ord del j) hj
-  simpa only [coord] using h
+  change complexCoordinateSquare Q (fun l => fderiv ℝ (raw (live del j) ∘ chart.symm) (chart x) (b l)) = 0
+  exact (congrArg (complexCoordinateSquare Q) (funext (coord (live del j)))).symm.trans h
 
 /-- The terminal bound uses the real full/basic matrices of the same
 slow map on which all integer harmonics are installed. The stress is
@@ -207,7 +209,8 @@ theorem nativeBasicRankAt_of_solve (seedRaw : D.Inputs → M → ℝ)
       rw [hfirst,hz,mul_zero,zero_mul,add_zero]
       simp only [sc,α,ordinaryRow,Matrix.smul_apply,Matrix.of_apply,Complex.ofReal_mul,smul_eq_mul] <;> rfl
     have eq := hh.2.2 j
-    rw [he,pairing_smul_left,pair_ordinary,ComplexPrefix.value_real] at eq
+    rw [he,pairing_smul_left,pair_ordinary] at eq
+    change sc * complexCoordinateSquare (fun r s => Q r s) α = 0 at eq
     exact (mul_eq_zero.mp eq).resolve_left hsc)
   have htotal := hq.1
   exact ⟨by omega,htotal,hq.2⟩

@@ -136,6 +136,30 @@ theorem NativeBasicRankWindow.mixed_angular_kernel_frame (seed : UnitReferenceSe
   exact ⟨opt,frame,kernel ε ⟨hε.1,hrest.trans (min_le_left _ _)⟩,
     ranks ε ⟨hε.1,hrest.trans (min_le_right _ _)⟩⟩
 
+/-- Choose a coupling below the prescribed bound where the mainline geometry
+and its marked ranks also carry the mixed frame and original kernel comparison. -/
+theorem NativeMainlineWindow.choose_mixed_kernel (seed : UnitReferenceSeed (E := E) f)
+    (hn : 100 ≤ n) (hf : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hsf : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (d i))
+    (full : NativeMainlineWindow D raw z m ρ sf θ d ds b metric lo hi δ C code) (upper : ℝ) (hu : 0 < upper) :
+    ∃ ε ∈ Ioo 0 upper, ∃ κ : ℝ, 0 < κ ∧
+      NativeMainlineGeometry D raw z m ρ sf θ d ds b metric lo hi δ C code ε κ ∧
+      (∀ mark : PaidMark n M lo hi,
+        NativeExactHeldAt D raw z m ρ θ d ds b metric δ C code ε mark ∧
+        NativeBasicRankAt D raw b mark.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark) ∧
+        RewrittenPrefix.PlateauDirections D.atlas b mark.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark)) ∧
+      InstalledMixedFrames D raw z sf ds b m ρ θ d lo hi δ C code seed ε ∧
+      KernelTransport.ActualKernelComparison b metric D raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε := by
+  have basic := NativeMainlineWindow.basic D raw z m ρ sf θ d ds b metric lo hi δ C code full
+  obtain ⟨am,_,ham,_,mixed⟩ := NativeBasicRankWindow.mixed_angular_kernel_frame D raw z sf ds b m ρ θ d
+    metric lo hi δ C code seed hn hf hsf hds hd basic
+  obtain ⟨ε,hε,κ,hκ,geometry,marks⟩ := NativeMainlineWindow.choose D raw z m ρ sf θ d ds b
+    metric lo hi δ C code full (min upper am) (lt_min hu ham)
+  have hm : ε ∈ Ioc 0 am := ⟨hε.1,hε.2.le.trans (min_le_right _ _)⟩
+  obtain ⟨_,frame,kernel,_⟩ := mixed ε hm
+  exact ⟨ε,⟨hε.1,hε.2.trans_le (min_le_left _ _)⟩,κ,hκ,geometry,marks,frame,kernel⟩
+
 def NativeMixedAngularFiber (seed : UnitReferenceSeed (E := E) f) (Cdrop : ℕ) (Nmin : Fin 2 → ℕ) (f₀ : D.Inputs → M → ℝ)
     (t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ) (b : Module.Basis (Fin n) ℝ E)
     (g : ContMDiffRiemannianMetric 𝓘(ℝ,E) ∞ E (TangentSpace 𝓘(ℝ,E) : M → Type _))
@@ -213,6 +237,7 @@ theorem NativeInventory.elect_mixed_angular (f : M → ReferenceAmbient n)
 
 #print axioms NativeExactHeldWindow.mixed_angular_frame
 #print axioms NativeBasicRankWindow.mixed_angular_kernel_frame
+#print axioms NativeMainlineWindow.choose_mixed_kernel
 #print axioms NativeInventory.elect_mixed_angular
 
 end CriticalEmbedding.Coefficients.FlagStarRows
