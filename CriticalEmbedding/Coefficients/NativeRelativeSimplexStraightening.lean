@@ -58,7 +58,7 @@ structure AdjacentTracks (A : Set X) (n : ℕ) where
 def delayed (U : Assignment X m) : Assignment X m :=
   fun f => (U f).comp ⟨fun z => (firstTime z.1,z.2),(firstTime_cont.comp continuous_fst).prodMk continuous_snd⟩
 
-private def constantTrack (f : C(Dom m,X)) : Track (X := X) m := f.comp (ContinuousMap.snd _ _)
+private def constantTrack (f : C(Dom m,X)) : Track (X := X) m := f.comp (ContinuousMap.snd : C(unitInterval×Dom m,Dom m))
 
 theorem adjacent_double_faces {A : Set X} (P : AdjacentTracks A m) (f : C(Dom (m+2),X)) :
     ∀ t (z : Dom (m+2)) i j (hi : z.weights i=0) (hj : z.weights j=0),

@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.SingularFaceHomotopies
+import CriticalEmbedding.Coefficients.OriginalIncidenceAvoidance
 
 /-! The four original deletion problems in the singular chain comparison.
 The same material, height, coefficient tuple and closed exceptional set
