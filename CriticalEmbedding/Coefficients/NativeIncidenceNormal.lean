@@ -51,7 +51,8 @@ theorem UnitReferenceSeed.movedReading_onto (a : Par)
     (seed.moved_normal_rank a x i (rank i)) (c i)
   obtain ⟨v,hv'⟩ := seed.normalVelocity_lifts a x H (fun i _ => ht i)
   refine ⟨v,?_⟩
-  ext w
+  apply LinearMap.ext
+  intro w
   change scalarIncidenceVariation row l r (seed.normalVelocity a x v) w=t w
   rw [hv',scalarIncidenceVariation_apply]
   exact (Finset.sum_congr rfl fun i _ => congrArg (fun q : ℝ => row i w*q) (hv i)).trans (hc w)
@@ -62,14 +63,19 @@ theorem fixedMarkProfile_parameter_derivative (a v : Par)
     (row : OldLine n → Frm →L[ℝ] ℝ) (l : Nrm x) (r : OldLine n → FourEnergy) :
     fderiv ℝ (fun p : Par => fixedMarkProfile seed x p (fun i => (row i).toLinearMap) l r) a v =
       dualEntries (2*n-1) (seed.movedReading a x (fun i => (row i).toLinearMap) l r v) := by
-  let S (p : Par) := fixedMarkProfile seed x p (fun i => (row i).toLinearMap) l r
+  let S (p : Par) : Frm := fixedMarkProfile seed x p (fun i => (row i).toLinearMap) l r
   have smooth : ContDiffOn ℝ ∞ S univ :=
-    fixedMarkProfile_smooth seed x contDiff_id.contDiffOn contDiffOn_const
+    fixedMarkProfile_smooth (n := n) (M := M) (f := f) seed x (p := fun p : Par => p)
+      (l := fun _ => l) (r := fun i _ => r i) (row := fun i _ => row i)
+      contDiff_id.contDiffOn contDiffOn_const
       (fun _ => contDiffOn_const) (fun _ => contDiffOn_const)
   have ds : DifferentiableAt ℝ S a :=
     (smooth.contDiffAt (isOpen_univ.mem_nhds (mem_univ a))).differentiableAt (by simp)
   have path : HasDerivAt (fun t : ℝ => a+t•v) v 0 := by
-    simpa only [one_smul] using ((hasDerivAt_id (0:ℝ)).smul_const v).const_add a
+    rw [hasDerivAt_iff_hasFDerivAt,hasFDerivAt_iff_isLittleOTVS]
+    refine (Asymptotics.IsLittleOTVS.zero _ _).congr_left fun t => ?_
+    change (0 : Par)=(a+t•v)-(a+(0:ℝ)•v)-(t-0)•v
+    simp
   have base : HasFDerivAt S (fderiv ℝ S a) (a+(0:ℝ)•v) := by
     simpa only [zero_smul,add_zero] using ds.hasFDerivAt
   exact (base.comp_hasDerivAt 0 path).unique
@@ -88,33 +94,39 @@ theorem fixedMarkProfile_parameter_onto (a : Par)
   rw [fixedMarkProfile_parameter_derivative seed x a v row l r,hv]
   exact (dualEntries (2*n-1)).apply_symm_apply t
 
-variable (D : NativeInventory Iₘ M n pos) {Nmin : Fin 2 → ℕ}
+variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ}
   (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ)
   (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
-  (g : ContMDiffRiemannianMetric Iₘ ∞ (CriticalEmbedding.E n) (TangentSpace Iₘ : M → Type _))
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
   (lo hi ε δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ)
   (code : Fin ((D.beforePulse+1)*colors n) → ℝ) (pulse : Icc lo hi)
 
 /-- Parameter derivative of the actual local held section. -/
-def originalParameterDerivative (a : Par)
-    (fr : Fin (2*n-1) → Host → StressCoordinateModel n) (u : Ang×Nrm x) : Par →ₗ[ℝ] Frm :=
-  (fderiv ℝ (fun p : Par => markedFrameSection seed D raw z sf ds b lo hi x pulse p fr u) a).toLinearMap
+def originalParameterDerivative (a : NormalCoefficientParameters n)
+    (fr : Fin (2*n-1) → HeldChartMark (CriticalEmbedding.E n) (n/20) → StressCoordinateModel n)
+    (u : (Fin (n/20) → ℝ) × normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x) : Par →ₗ[ℝ] Frm :=
+  (fderiv ℝ (fun p : Par => markedFrameSection (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      seed D raw z sf ds b lo hi x pulse p fr u) a).toLinearMap
 
 /-- Mark derivative before quotienting out the nonzero left representative. -/
-def originalMarkDerivative (a : Par)
-    (fr : Fin (2*n-1) → Host → StressCoordinateModel n) (u : Ang×Nrm x) : Ang×Nrm x →ₗ[ℝ] Frm :=
-  (fderiv ℝ (markedFrameSection seed D raw z sf ds b lo hi x pulse a fr) u).toLinearMap
+def originalMarkDerivative (a : NormalCoefficientParameters n)
+    (fr : Fin (2*n-1) → HeldChartMark (CriticalEmbedding.E n) (n/20) → StressCoordinateModel n)
+    (u : (Fin (n/20) → ℝ) × normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x) : Ang×Nrm x →ₗ[ℝ] Frm :=
+  (fderiv ℝ (markedFrameSection (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      seed D raw z sf ds b lo hi x pulse a fr) u).toLinearMap
 
 theorem originalParameterDerivative_onto (a : Par)
     (fr : Fin (2*n-1) → Host → StressCoordinateModel n) (u : Ang×Nrm x) (hu : u.2≠0)
     (rank : ∀ i,3≤Module.finrank ℝ (seed.deformed a i x).toLinearMap.range)
     (detect : ∀ w : Frm,
-      (∀ i,frameOptionalRow D raw z sf ds b x fr i (extChartAt Iₘ x x,u.1,pulse.val) w=0) → w=0) :
-    Surjective (originalParameterDerivative seed x D raw z sf ds b lo hi pulse a fr u) := by
+      (∀ i,frameOptionalRow (I := Iₘ) D raw z sf ds b x fr i (extChartAt Iₘ x x,u.1,pulse.val) w=0) → w=0) :
+    Surjective (originalParameterDerivative (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      seed x D raw z sf ds b lo hi pulse a fr u) := by
   exact fixedMarkProfile_parameter_onto seed x a
-    (fun i => frameOptionalRow D raw z sf ds b x fr i (extChartAt Iₘ x x,u.1,pulse.val))
+    (fun i => frameOptionalRow (I := Iₘ) D raw z sf ds b x fr i (extChartAt Iₘ x x,u.1,pulse.val))
     u.2 hu (integerEnergyValue z.oldRows (fun j => (u.1 j : Real.Angle)))
     (fun _ => (fourHarmonic_energy_coordinates accelerationEnergyCoordinates).1 _) rank detect
 
@@ -124,58 +136,76 @@ tangent equation, not a dimensionally similar surrogate. -/
 theorem original_joint_derivative (a : Par)
     (fr : Fin (2*n-1) → Host → StressCoordinateModel n) (u : Ang×Nrm x)
     (smooth : DifferentiableAt ℝ
-      (fun q : Par×(Ang×Nrm x) => markedFrameSection seed D raw z sf ds b lo hi x pulse q.1 fr q.2) (a,u)) :
+      (fun q : Par×(Ang×Nrm x) => markedFrameSection (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      seed D raw z sf ds b lo hi x pulse q.1 fr q.2) (a,u)) :
     (fderiv ℝ (fun q : Par×(Ang×Nrm x) =>
-      markedFrameSection seed D raw z sf ds b lo hi x pulse q.1 fr q.2) (a,u)).toLinearMap =
+      markedFrameSection (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      seed D raw z sf ds b lo hi x pulse q.1 fr q.2) (a,u)).toLinearMap =
       IncidenceNormal.joint
-        (originalParameterDerivative seed x D raw z sf ds b lo hi pulse a fr u)
-        (originalMarkDerivative seed x D raw z sf ds b lo hi pulse a fr u) := by
-  let S (q : Par×(Ang×Nrm x)) := markedFrameSection seed D raw z sf ds b lo hi x pulse q.1 fr q.2
-  let L := fderiv ℝ S (a,u)
+        (originalParameterDerivative (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      seed x D raw z sf ds b lo hi pulse a fr u)
+        (originalMarkDerivative (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      seed x D raw z sf ds b lo hi pulse a fr u) := by
+  let S (q : Par×(Ang×Nrm x)) : Frm := markedFrameSection (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      seed D raw z sf ds b lo hi x pulse q.1 fr q.2
+  let L : Par×(Ang×Nrm x) →L[ℝ] Frm := fderiv ℝ S (a,u)
   have left : fderiv ℝ (fun p : Par => S (p,u)) a=L.comp (ContinuousLinearMap.inl ℝ Par (Ang×Nrm x)) :=
     (smooth.hasFDerivAt.comp a (hasFDerivAt_prodMk_left (𝕜 := ℝ) a u)).fderiv
   have right : fderiv ℝ (fun v : Ang×Nrm x => S (a,v)) u=L.comp (ContinuousLinearMap.inr ℝ Par (Ang×Nrm x)) :=
     (smooth.hasFDerivAt.comp u (hasFDerivAt_prodMk_right (𝕜 := ℝ) a u)).fderiv
-  ext q
+  apply LinearMap.ext
+  intro q
   change L q=(fderiv ℝ (fun p : Par => S (p,u)) a) q.1+(fderiv ℝ (fun v : Ang×Nrm x => S (a,v)) u) q.2
   rw [left,right]
   change L q=L (q.1,0)+L (0,q.2)
-  rw [← map_add]
-  congr 1
-  exact Prod.ext (add_zero _) (zero_add _)
+  have pair : q=(q.1,0)+(0,q.2) := Prod.ext (add_zero _).symm (zero_add _).symm
+  exact (congrArg (fun p : Par×(Ang×Nrm x) => L p) pair).trans (L.map_add _ _)
 
 /-- At an actual simple root the entire mark kernel is its radial line.
 The criterion uses all curves in the original moving held kernel. -/
 theorem originalMarkDerivative_ker (a : Par) (u : Ang×Nrm x)
-    (root : fixedSlowRoot seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse a u)
+    (root : fixedSlowRoot (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+      seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse a u)
     (simple : ∀ v : Ang×Nrm x,
-      heldRootDirection seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse a u v →
+      heldRootDirection (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+      seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse a u v →
       v.1=0 ∧ v.2∈Submodule.span ℝ {u.2})
     (U : Set Host) (ho : IsOpen U) (fr : Fin (2*n-1) → Host → StressCoordinateModel n)
     (hs : ∀ i,ContDiffOn ℝ ∞ (fr i) U)
     (hy : (extChartAt Iₘ x x,u.1,pulse.val)∈U)
     (ker : ∀ y∈U,LinearIndependent ℝ (fun i => fr i y) ∧
       Submodule.span ℝ (range fun i => fr i y)=
-        (nativeIntegerHeldChart b x D raw z m ρ θ d ds δ C code ε y).ker)
-    (hr : ∀ i,ContDiffOn ℝ ∞ (frameOptionalRow D raw z sf ds b x fr i) U) :
-    (originalMarkDerivative seed x D raw z sf ds b lo hi pulse a fr u).ker=
+        (nativeIntegerHeldChart (I := Iₘ) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+          (code := code) b x D raw z m ρ θ d ds δ C ε y).ker)
+    (hr : ∀ i,ContDiffOn ℝ ∞ (frameOptionalRow (I := Iₘ) D raw z sf ds b x fr i) U) :
+    (originalMarkDerivative (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      seed x D raw z sf ds b lo hi pulse a fr u).ker=
       Submodule.span ℝ {(0,u.2)} := by
-  let S := markedFrameSection seed D raw z sf ds b lo hi x pulse a fr
+  let S : Ang×Nrm x → Frm := markedFrameSection (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      seed D raw z sf ds b lo hi x pulse a fr
   let mark (v : Ang×Nrm x) : Host := (extChartAt Iₘ x x,v.1,pulse.val)
   have hm : ContDiff ℝ ∞ mark := contDiff_const.prodMk (contDiff_fst.prodMk contDiff_const)
   have op : IsOpen (mark ⁻¹' U) := ho.preimage hm.continuous
   have hS : ContDiffOn ℝ ∞ S (mark ⁻¹' U) :=
-    fixedMarkProfile_smooth seed x contDiffOn_const contDiff_snd.contDiffOn
+    fixedMarkProfile_smooth (n := n) (M := M) (f := f) seed x
+      (p := fun _ : Ang×Nrm x => a) (l := fun v => v.2)
+      (r := fun i v => integerEnergyValue z.oldRows (fun j => (v.1 j : Real.Angle)) i)
+      (row := fun i v => frameOptionalRow (I := Iₘ) D raw z sf ds b x fr i (mark v))
+      contDiffOn_const contDiff_snd.contDiffOn
       (fun i => ((integerEnergyValue_lift_smooth z.oldRows i).comp contDiff_fst).contDiffOn)
       (fun i => (hr i).comp hm.contDiffOn (fun _ h => h))
-  have dz := (hS.contDiffAt (op.mem_nhds hy)).differentiableAt (by simp)
-  have zero : S u=0 := fixedSlowRoot.frame_zero seed D raw z m ρ sf θ d ds b
-    lo hi ε δ C code x pulse a u.1 u.2 fr (ker _ hy).2 root
-  apply IncidenceNormal.mark_ker_eq_radial
-  · exact markedFrameSection_radial seed D raw z sf ds b lo hi x pulse fr zero dz
+  have dz : DifferentiableAt ℝ S u := (hS.contDiffAt (op.mem_nhds hy)).differentiableAt (by simp)
+  have zero : S u=0 := fixedSlowRoot.frame_zero (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+      seed D raw z m ρ sf θ d ds b
+    lo hi ε δ C x pulse a u.1 u.2 fr (ker _ hy).2 root
+  apply IncidenceNormal.mark_ker_eq_radial (originalMarkDerivative (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+    seed x D raw z sf ds b lo hi pulse a fr u) u.2
+  · exact markedFrameSection_radial (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      seed D raw z sf ds b lo hi x pulse fr zero dz
   · intro v hv
-    exact simple v ((heldRootDirection_iff_markedFrameSection_fderiv seed D raw z m ρ sf θ d ds b
-      lo hi ε δ C code x pulse root U ho fr hs hy ker hr).mpr hv)
+    exact simple v ((heldRootDirection_iff_markedFrameSection_fderiv (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+      seed D raw z m ρ sf θ d ds b
+      lo hi ε δ C x pulse root U ho fr hs hy ker hr).mpr hv)
 
 /-- The original normal quotient, with the exact projective codimension.
 The only geometric assumptions are the actual immersion, native frame
@@ -184,25 +214,32 @@ theorem original_incidence_normal_dimension (hn : 1≤n)
     (hiRef : Injective (mfderiv Iₘ 𝓘(ℝ,ReferenceAmbient n) f x))
     (a : Par) (u : Ang×Nrm x) (hu : u.2≠0)
     (rank : ∀ i,3≤Module.finrank ℝ (seed.deformed a i x).toLinearMap.range)
-    (root : fixedSlowRoot seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse a u)
+    (root : fixedSlowRoot (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+      seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse a u)
     (simple : ∀ v : Ang×Nrm x,
-      heldRootDirection seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse a u v →
+      heldRootDirection (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+      seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse a u v →
       v.1=0 ∧ v.2∈Submodule.span ℝ {u.2})
     (U : Set Host) (ho : IsOpen U) (fr : Fin (2*n-1) → Host → StressCoordinateModel n)
     (hs : ∀ i,ContDiffOn ℝ ∞ (fr i) U)
     (hy : (extChartAt Iₘ x x,u.1,pulse.val)∈U)
     (ker : ∀ y∈U,LinearIndependent ℝ (fun i => fr i y) ∧
       Submodule.span ℝ (range fun i => fr i y)=
-        (nativeIntegerHeldChart b x D raw z m ρ θ d ds δ C code ε y).ker)
-    (hr : ∀ i,ContDiffOn ℝ ∞ (frameOptionalRow D raw z sf ds b x fr i) U)
+        (nativeIntegerHeldChart (I := Iₘ) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+          (code := code) b x D raw z m ρ θ d ds δ C ε y).ker)
+    (hr : ∀ i,ContDiffOn ℝ ∞ (frameOptionalRow (I := Iₘ) D raw z sf ds b x fr i) U)
     (detect : ∀ w : Frm,
-      (∀ i,frameOptionalRow D raw z sf ds b x fr i (extChartAt Iₘ x x,u.1,pulse.val) w=0) → w=0) :
-    let A := originalParameterDerivative seed x D raw z sf ds b lo hi pulse a fr u
-    let B := originalMarkDerivative seed x D raw z sf ds b lo hi pulse a fr u
+      (∀ i,frameOptionalRow (I := Iₘ) D raw z sf ds b x fr i (extChartAt Iₘ x x,u.1,pulse.val) w=0) → w=0) :
+    let A := originalParameterDerivative (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      seed x D raw z sf ds b lo hi pulse a fr u
+    let B := originalMarkDerivative (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      seed x D raw z sf ds b lo hi pulse a fr u
     Module.finrank ℝ (Par ⧸ IncidenceNormal.projectedTangent A B)=n+1-n/20 := by
   intro A B
-  have onto := originalParameterDerivative_onto seed x D raw z sf ds b lo hi pulse a fr u hu rank detect
-  have hker := originalMarkDerivative_ker seed x D raw z m ρ sf θ d ds b lo hi ε δ C code pulse
+  have onto : Surjective A := originalParameterDerivative_onto (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      seed x D raw z sf ds b lo hi pulse a fr u hu rank detect
+  have hker : B.ker=Submodule.span ℝ {(0,u.2)} := originalMarkDerivative_ker (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+      seed x D raw z m ρ sf θ d ds b lo hi ε δ C pulse
     a u root simple U ho fr hs hy ker hr
   have radial : B (0,u.2)=0 := by
     change (0,u.2)∈B.ker
@@ -212,26 +249,35 @@ theorem original_incidence_normal_dimension (hn : 1≤n)
     have mem : v∈B.ker := hv
     rw [hker] at mem
     obtain ⟨c,hc⟩ := Submodule.mem_span_singleton.mp mem
-    rw [← hc]
-    exact ⟨smul_zero _,Submodule.mem_span_singleton.mpr ⟨c,rfl⟩⟩
+    have first : c • (0 : Ang)=v.1 := congrArg Prod.fst hc
+    have second : c • u.2=v.2 := congrArg Prod.snd hc
+    exact ⟨first.symm.trans (smul_zero _),Submodule.mem_span_singleton.mpr ⟨c,second⟩⟩
+  have angleDim : Module.finrank ℝ Ang=n/20 := by simp only [Module.finrank_fin_fun]
+  have leftDim : Module.finrank ℝ (Nrm x)=n-1 :=
+    referenceHorizontalNormal_finrank (I := Iₘ) f (by simp [CriticalEmbedding.E]) x hiRef
+  have frameDim : Module.finrank ℝ Frm=2*n-1 := by simp only [Module.finrank_fin_fun]
   exact IncidenceNormal.original_normal_codimension A B onto u.2 hu radial simple' n hn
-    (Module.finrank_fin_fun ℝ) (referenceHorizontalNormal_finrank (I := Iₘ) f
-      (by simp [CriticalEmbedding.E]) x hiRef) (Module.finrank_fin_fun ℝ)
+    angleDim leftDim frameDim
 
 /-- Native C05 frame production supplies all local hypotheses and the
 full-row detector at once, while preserving the original root and point. -/
 theorem NativeOptionalFramesOn.simple_root_normal (hn : 100≤n)
     (hiRef : Injective (mfderiv Iₘ 𝓘(ℝ,ReferenceAmbient n) f x)) (κ : ℝ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε κ)
+    (frames : NativeOptionalFramesOn (I := Iₘ) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z sf ds b m ρ θ d g lo hi δ C ε κ)
     (a : Par) (u : Ang×Nrm x) (hu : u.2≠0)
     (rank : ∀ i,3≤Module.finrank ℝ (seed.deformed a i x).toLinearMap.range)
-    (root : fixedSlowRoot seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse a u)
+    (root : fixedSlowRoot (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+      seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse a u)
     (simple : ∀ v : Ang×Nrm x,
-      heldRootDirection seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse a u v →
+      heldRootDirection (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+      seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse a u v →
       v.1=0 ∧ v.2∈Submodule.span ℝ {u.2}) :
     ∃ fr : Fin (2*n-1) → Host → StressCoordinateModel n,
-      let A := originalParameterDerivative seed x D raw z sf ds b lo hi pulse a fr u
-      let B := originalMarkDerivative seed x D raw z sf ds b lo hi pulse a fr u
+      let A := originalParameterDerivative (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+        seed x D raw z sf ds b lo hi pulse a fr u
+      let B := originalMarkDerivative (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+        seed x D raw z sf ds b lo hi pulse a fr u
       Surjective A ∧ B.ker=Submodule.span ℝ {(0,u.2)} ∧
         Module.finrank ℝ (Par ⧸ IncidenceNormal.projectedTangent A B)=n+1-n/20 := by
   obtain ⟨U,ho,hy,_,fr,hs,ker,hr,_,span,_,_,_⟩ :=
@@ -239,15 +285,17 @@ theorem NativeOptionalFramesOn.simple_root_normal (hn : 100≤n)
   have count : (31*n+9)/10≤(Finset.univ : Finset (OldLine n)).card := by
     simp only [Finset.card_univ,OldLine,RetainedOldLineName,Fintype.card_sum,Fintype.card_fin]
     omega
-  have detect (w : Frm)
-      (hw : ∀ i,frameOptionalRow D raw z sf ds b x fr i (extChartAt Iₘ x x,u.1,pulse.val) w=0) : w=0 :=
-    detect_of_span (fun i => (frameOptionalRow D raw z sf ds b x fr i
-      (extChartAt Iₘ x x,u.1,pulse.val)).toLinearMap) Finset.univ
-      (span _ count) w (fun i => hw i.val)
-  refine ⟨fr,originalParameterDerivative_onto seed x D raw z sf ds b lo hi pulse a fr u hu rank detect,?_,?_⟩
-  · exact originalMarkDerivative_ker seed x D raw z m ρ sf θ d ds b lo hi ε δ C code pulse
+  let foot : Host := (extChartAt Iₘ x x,u.1,pulse.val)
+  let row (i : OldLine n) : Frm →L[ℝ] ℝ := frameOptionalRow (I := Iₘ) D raw z sf ds b x fr i foot
+  have detect (w : Frm) (hw : ∀ i,row i w=0) : w=0 :=
+    detect_of_span (fun i => (row i).toLinearMap) Finset.univ (span _ count) w (fun i => hw i.val)
+  refine ⟨fr,originalParameterDerivative_onto (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      seed x D raw z sf ds b lo hi pulse a fr u hu rank detect,?_,?_⟩
+  · exact originalMarkDerivative_ker (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+      seed x D raw z m ρ sf θ d ds b lo hi ε δ C pulse
       a u root simple U ho fr hs hy ker hr
-  · exact original_incidence_normal_dimension seed x D raw z m ρ sf θ d ds b lo hi ε δ C code pulse
+  · exact original_incidence_normal_dimension (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+      seed x D raw z m ρ sf θ d ds b lo hi ε δ C pulse
       (by omega) hiRef a u hu rank root simple U ho fr hs hy ker hr detect
 
 #print axioms UnitReferenceSeed.movedReading_onto
@@ -257,4 +305,5 @@ theorem NativeOptionalFramesOn.simple_root_normal (hn : 100≤n)
 #print axioms NativeOptionalFramesOn.simple_root_normal
 
 end CriticalEmbedding.Coefficients.FlagStarRows
+
 
