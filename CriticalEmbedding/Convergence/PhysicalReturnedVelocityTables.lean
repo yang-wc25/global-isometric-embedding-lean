@@ -222,6 +222,58 @@ local notation "out" => S₀.output j β basis
 local notation "tab" => (fun b ↦ WeightCarrierTable.integer out.weight out.label (Lₚ.phase b) (Lₚ.wavelength b))
 local notation "rawFee" => mixedUnitFees (κ := κ) (ι := ι) (q := q) (M := M) j β basis (R i.castSucc) g₀ d
 
+private theorem MixedStageInput.purchased_native_velocity_between_widths
+    (width : Lₚ.exponent = blockExponent r+2*P.β) (small : Lₚ.amplitude ≤ cap) (earlier : i.castSucc < k)
+    (a : Fin S₀.count) (y : ℝ)
+    (oldKind : (S₀.words a).exponent = blockExponent r ∨ (S₀.words a).exponent = blockExponent r+2*P.β)
+    (baseWidth spread reserve : ℝ) (hs : 0 ≤ spread) (hr : 0 ≤ reserve)
+    (oldWidth : (S₀.words a).exponent = baseWidth ∨ (S₀.words a).exponent = baseWidth+2*spread)
+    (newWidth : y = baseWidth ∨ y = baseWidth+2*spread)
+    (floor : Lₚ.amplitude^P.detLoss ≤ (K.det i.castSucc:ℝ)*(S₀.words a).determinant)
+    (symbol : (tab (S₀.words a).source).phase a =
+      materialIntegerPhase (S₀.words a).label (S₀.words a).phase (S₀.words a).wavelength) :
+    let D := S₀.words a
+    let v : Pos := ⟨Real.sqrt (Lₚ.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos Lₚ.positive _)⟩
+    ∃ fee : ℝ, (ForcingJet Nₖ v D.domain D.samples
+      (fun x ↦ (fullIntegerVelocityOperators (tab D.source) (Lₚ.chart D.source) x (some a)).1) fee ∧
+      ForcingJet Nₖ v D.domain D.samples
+        (fun x ↦ (fullIntegerVelocityOperators (tab D.source) (Lₚ.chart D.source) x (some a)).2) fee) ∧
+      fee ≤ D.seed*slotRate.value Lₚ.amplitude Lₚ.δ (spread+reserve) 1 := by
+  intro D v
+  let raw := S₀.geometry a
+  let e := Lₚ.chart D.source
+  have he := nativeChart_mem_maximalAtlas (Lₚ.atlas.smoothChart D.source) (Lₚ.center D.source) Lₚ.scale
+  have smooth := contMDiff_const_rescale Lₚ.reference Lₚ.smooth (Lₚ.scale:ℝ)⁻¹
+  have buy := (mixedUnitFees_spec (κ := κ) (ι := ι) (q := q) (M := M) j β basis (R i.castSucc) g₀ d).2.2
+  have paid := buy D e he Lₚ.G smooth Lₚ.slope Lₚ.amplitude Lₚ.slope_ne Lₚ.positive
+    (S₀.band a).2.2.1 (S₀.band a).2.1 raw
+  let offer := prepaidGridReturn (κ := κ) (ι := ι) (q := q) (M := M)
+    j β basis (R i.castSucc) g₀ d (K.det i.castSucc)
+  let slow := exists_purchasedWord_seed_rate (κ := κ) (ι := ι) (q := q) (M := M)
+    j β basis (R i.castSucc) g₀ d (K.det i.castSucc)
+  have band := prepaid_nativeGrid_band P Lₚ.positive Lₚ.small (K.determinant i.castSucc).property floor oldKind
+  have hδ : Lₚ.δ = Lₚ.amplitude^(blockExponent r+2*P.β) :=
+    congrArg (fun t : ℝ ↦ Lₚ.amplitude^t) width
+  have bound := (prepaidGridCap_spec (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m d R K).2.2
+    i.castSucc Lₚ.amplitude Lₚ.positive small
+  have gain : offer.1*((Lₚ.amplitude^D.exponent)/(Real.sqrt (Lₚ.amplitude^D.exponent)*D.determinant)) ≤ 1 :=
+    (mul_le_mul_of_nonneg_left band.2.2.2.2 (zero_le_one.trans slow.choose_spec.choose_spec.1)).trans bound.2
+  let fixed := ForcingSeedRate.fixed ⟨D.seed,raw.seed_pos.le⟩
+  have receipt : fixed.Pays Lₚ.amplitude Lₚ.δ (spread+reserve) 0 D.seed :=
+    ForcingSeedRate.fixed_pays raw.seed_pos.le le_rfl
+  obtain ⟨fee,fr,fi,rated⟩ := slow.choose_spec.choose_spec.2.2 D e he Lₚ.G smooth
+    Lₚ.slope Lₚ.amplitude Lₚ.δ baseWidth spread reserve y Lₚ.slope_le Lₚ.positive Lₚ.small
+    (Real.rpow_pos_of_pos Lₚ.positive _) hs hr oldWidth newWidth (hδ.trans_le band.1) band.2.1
+    band.2.2.1 (by rw [hδ]; exact band.2.2.2.1) gain raw rawFee.1 rawFee.2 paid
+    out.weight (tab D.source) a rfl rfl symbol fixed 0 receipt
+  have hn := quarticFeedback_earlier_order m d i.castSucc k earlier
+  have lower {f : X → Op} (b : ForcingJet (g₀+2) v D.domain D.samples f fee) :
+      ForcingJet Nₖ v D.domain D.samples f fee :=
+    ⟨b.smooth,b.smooth.of_le (by simp),b.budget.2.1,fun t ht ↦ b.budget.2.2 t (ht.trans hn)⟩
+  refine ⟨fee,⟨lower fr,lower fi⟩,rated.bound.trans_eq ?_⟩
+  rw [ForcingSeedRate.value_times fixed slotRate Lₚ.positive (Real.rpow_pos_of_pos Lₚ.positive _) (spread+reserve) 0 1]
+  simp [fixed,ForcingSeedRate.fixed,ForcingSeedRate.value]
+
 /-- Actual chosen fields of the stage at the next receiving width.
 The source-dependent unit multiplier charges each word proportionally
 to its own installed seed. Summing the resulting receipts will therefore
@@ -241,40 +293,51 @@ theorem MixedStageInput.purchased_native_velocity_at_later_grade
       ForcingJet Nₖ v D.domain D.samples
         (fun x ↦ (fullIntegerVelocityOperators (tab D.source) (Lₚ.chart D.source) x (some a)).2) fee) ∧
       fee ≤ D.seed*slotRate.value Lₚ.amplitude Lₚ.δ τₚ 1 := by
-  intro D v
-  let raw := S₀.geometry a
-  let e := Lₚ.chart D.source
-  have he := nativeChart_mem_maximalAtlas (Lₚ.atlas.smoothChart D.source) (Lₚ.center D.source) Lₚ.scale
-  have smooth := contMDiff_const_rescale Lₚ.reference Lₚ.smooth (Lₚ.scale:ℝ)⁻¹
-  have buy := (mixedUnitFees_spec (κ := κ) (ι := ι) (q := q) (M := M) j β basis (R i.castSucc) g₀ d).2.2
-  have paid := buy D e he Lₚ.G smooth Lₚ.slope Lₚ.amplitude Lₚ.slope_ne Lₚ.positive
-    (S₀.band a).2.2.1 (S₀.band a).2.1 raw
-  let fixed := ForcingSeedRate.fixed ⟨D.seed,raw.seed_pos.le⟩
-  have receipt : fixed.Pays Lₚ.amplitude Lₚ.δ τₚ 0 D.seed := ForcingSeedRate.fixed_pays raw.seed_pos.le le_rfl
-  obtain ⟨fee,fr,fi,rated⟩ := prepaidGridReturn_at_cell j β basis r m d R K i.castSucc P Lₚ width small D e he
-    y oldKind newKind floor raw rawFee.1 rawFee.2 paid out.weight (tab D.source) a rfl rfl symbol fixed 0 receipt
-  have hn := quarticFeedback_earlier_order m d i.castSucc k earlier
-  have lower {f : X → Op} (b : ForcingJet (g₀+2) v D.domain D.samples f fee) :
-      ForcingJet Nₖ v D.domain D.samples f fee :=
-    ⟨b.smooth,b.smooth.of_le (by simp),b.budget.2.1,fun t ht ↦ b.budget.2.2 t (ht.trans hn)⟩
-  refine ⟨fee,⟨lower fr,lower fi⟩,rated.bound.trans_eq ?_⟩
-  rw [ForcingSeedRate.value_times fixed slotRate Lₚ.positive (Real.rpow_pos_of_pos Lₚ.positive _) τₚ 0 1]
-  simp [fixed,ForcingSeedRate.fixed,ForcingSeedRate.value]
+  exact S₀.purchased_native_velocity_between_widths j β basis r m d R K count P site phase wave U V Z i k
+    width small earlier a y oldKind (blockExponent r) P.β P.η P.beta_pos.le P.eta_pos.le oldKind newKind floor symbol
+
+/-- The installed word and the receiver have the same physical width. The
+original amplitude, determinant, gain, seed and physical delta still pay
+the return. Only the comparison of the two widths uses zero spread. -/
+theorem MixedStageInput.purchased_native_velocity_at_same_width
+    (width : Lₚ.exponent = blockExponent r+2*P.β) (small : Lₚ.amplitude ≤ cap) (earlier : i.castSucc < k)
+    (a : Fin S₀.count) (y : ℝ)
+    (oldKind : (S₀.words a).exponent = blockExponent r ∨ (S₀.words a).exponent = blockExponent r+2*P.β)
+    (sameWidth : (S₀.words a).exponent = y)
+    (floor : Lₚ.amplitude^P.detLoss ≤ (K.det i.castSucc:ℝ)*(S₀.words a).determinant)
+    (symbol : (tab (S₀.words a).source).phase a =
+      materialIntegerPhase (S₀.words a).label (S₀.words a).phase (S₀.words a).wavelength) :
+    let D := S₀.words a
+    let v : Pos := ⟨Real.sqrt (Lₚ.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos Lₚ.positive _)⟩
+    ∃ fee : ℝ, (ForcingJet Nₖ v D.domain D.samples
+      (fun x ↦ (fullIntegerVelocityOperators (tab D.source) (Lₚ.chart D.source) x (some a)).1) fee ∧
+      ForcingJet Nₖ v D.domain D.samples
+        (fun x ↦ (fullIntegerVelocityOperators (tab D.source) (Lₚ.chart D.source) x (some a)).2) fee) ∧
+      fee ≤ D.seed*(ForcingSeedRate.fixed slotRate.coefficient).value Lₚ.amplitude Lₚ.δ τₚ 1 := by
+  have h := S₀.purchased_native_velocity_between_widths j β basis r m d R K count P site phase wave U V Z i k
+    width small earlier a y oldKind y 0 0 le_rfl le_rfl (Or.inl sameWidth) (Or.inl rfl) floor symbol
+  have price : slotRate.value Lₚ.amplitude Lₚ.δ (0+0) 1 =
+      (ForcingSeedRate.fixed slotRate.coefficient).value Lₚ.amplitude Lₚ.δ τₚ 1 := by
+    simp [ForcingSeedRate.value,ForcingSeedRate.fixed]
+  obtain ⟨fee,jets,bound⟩ := h
+  exact ⟨fee,jets,by rwa [price] at bound⟩
 
 theorem prepaidGridBook_returned :
     book.2 i.succ = (K.mean i).plus (mixedActiveSeedRate (i.val+2) K.primaryCount (ForcingSeedRate.fixed count)
       ((ForcingSeedRate.fixed (K.chart i)).times ((book.1 i.castSucc).positiveRate.times slotRate))) := by
   fin_cases i <;> rfl
 
-/-- The actual nonmean velocity slots share an observer window and a total
-price obtained from the occupied returned words. -/
-theorem MixedStageInput.returned_velocity_mode_window
-    (width : Lₚ.exponent = blockExponent r+2*P.β) (small : Lₚ.amplitude ≤ cap) (earlier : i.castSucc < k)
+private theorem MixedStageInput.returned_velocity_mode_window_of_native
     (y : ℝ) (newKind : y = blockExponent r ∨ y = blockExponent r+2*P.β)
-    (oldKind : ∀ a, (S₀.words a).exponent = blockExponent r ∨ (S₀.words a).exponent = blockExponent r+2*P.β)
-    (floor : ∀ a, Lₚ.amplitude^P.detLoss ≤ (K.det i.castSucc:ℝ)*(S₀.words a).determinant)
-    (symbols : ∀ a, (tab (S₀.words a).source).phase a =
-      materialIntegerPhase (S₀.words a).label (S₀.words a).phase (S₀.words a).wavelength)
+    (slot : ForcingSeedRate)
+    (nativeFee : ∀ a : Fin S₀.count,
+      let D := S₀.words a
+      let v : Pos := ⟨Real.sqrt (Lₚ.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos Lₚ.positive _)⟩
+      ∃ fee : ℝ, (ForcingJet Nₖ v D.domain D.samples
+        (fun x ↦ (fullIntegerVelocityOperators (tab D.source) (Lₚ.chart D.source) x (some a)).1) fee ∧
+        ForcingJet Nₖ v D.domain D.samples
+          (fun x ↦ (fullIntegerVelocityOperators (tab D.source) (Lₚ.chart D.source) x (some a)).2) fee) ∧
+        fee ≤ D.seed*slot.value Lₚ.amplitude Lₚ.δ τₚ 1)
     (earlierB : 1 ≤ i.castSucc.val → Lₚ.uses V (Lₚ.forcing U U U 0))
     (primary : cover.countRate ≤ K.primaryCount.coefficient) (loss : (cover.loss:ℝ) ≤ (K.primaryCount.loss:ℝ)*τₚ)
     (chartBudget : returnedVelocityChartPrice atlasT Nₖ ≤ K.chart i)
@@ -284,7 +347,7 @@ theorem MixedStageInput.returned_velocity_mode_window
       (∀ a, ForcingJet Nₖ v O {z} (fun x ↦ (fullIntegerVelocityOperators (tab b) (Lₚ.chart b) x (some a)).1) (fees a) ∧
         ForcingJet Nₖ v O {z} (fun x ↦ (fullIntegerVelocityOperators (tab b) (Lₚ.chart b) x (some a)).2) (fees a)) ∧
       (mixedActiveSeedRate (i.val+2) K.primaryCount (ForcingSeedRate.fixed count)
-        ((ForcingSeedRate.fixed (K.chart i)).times ((book.1 i.castSucc).positiveRate.times slotRate))).Pays
+        ((ForcingSeedRate.fixed (K.chart i)).times ((book.1 i.castSucc).positiveRate.times slot))).Pays
         Lₚ.amplitude Lₚ.δ τₚ (i.val+1) (∑ a,fees a) := by
   classical
   intro v
@@ -298,9 +361,7 @@ theorem MixedStageInput.returned_velocity_mode_window
       · rw [eq]; linarith only [blockExponent_pos r,P.beta_pos]
     exact (Real.sqrt_le_sqrt (Real.rpow_le_one Lₚ.positive.le Lₚ.small y0)).trans_eq Real.sqrt_one
   have target : z ∈ (Lₚ.chart b).target := nativeOuterCutoff_support_in_chart (Lₚ.atlas.supportCutoff b) _ _ hz
-  have cal (a : Fin S₀.count) := S₀.purchased_native_velocity_at_later_grade j β basis r m d R K count P site
-    phase wave U V Z i k width small earlier a y (oldKind a) newKind (floor a) (symbols a)
-  choose fee jets single using cal
+  choose fee jets single using nativeFee
   have fp (a : Fin S₀.count) : 0 ≤ fee a := (jets a).1.budget.2.1
   let price := fun a ↦ (K.chart i:ℝ)*fee a
   have pp (a) : 0 ≤ price a := mul_nonneg (K.chart i).2 (fp a)
@@ -352,11 +413,11 @@ theorem MixedStageInput.returned_velocity_mode_window
     seedMass_pays Lₚ.positive Lₚ.small dp (i.val+2) i.val count K.primaryCount incoming cover.countRate
       cover.loss primary loss _ (Finset.sum_nonneg fun a _ ↦ (S₀.geometry a).seed_pos.le)
       (S₀.seedSum j β basis b z hz earlierB (fun h ↦ by have hi := i.isLt; change 2 ≤ i.val at h; omega))
-  have rawSum : (∑ a ∈ active,fee a) ≤ (∑ a ∈ active,(S₀.words a).seed)*slotRate.value Lₚ.amplitude δ τₚ 1 := by
+  have rawSum : (∑ a ∈ active,fee a) ≤ (∑ a ∈ active,(S₀.words a).seed)*slot.value Lₚ.amplitude δ τₚ 1 := by
     rw [Finset.sum_mul]
     exact Finset.sum_le_sum fun a _ ↦ single a
-  have factor : slotRate.Pays Lₚ.amplitude δ τₚ 1 (slotRate.value Lₚ.amplitude δ τₚ 1) :=
-    ⟨slotRate.value_nonneg Lₚ.positive.le dp.le _ _,le_rfl⟩
+  have factor : slot.Pays Lₚ.amplitude δ τₚ 1 (slot.value Lₚ.amplitude δ τₚ 1) :=
+    ⟨slot.value_nonneg Lₚ.positive.le dp.le _ _,le_rfl⟩
   have native := (sumPaid.mul Lₚ.positive dp factor).down (Finset.sum_nonneg fun a _ ↦ fp a) rawSum
   have total : (∑ a ∈ active,list a) = (K.chart i:ℝ)*(∑ a ∈ active,fee a) := by
     rw [Finset.mul_sum]
@@ -366,11 +427,62 @@ theorem MixedStageInput.returned_velocity_mode_window
   have nonnegative : 0 ≤ ∑ a ∈ active,list a := by
     rw [total]; exact mul_nonneg (K.chart i).2 native.nonneg
   have allModes := ForcingSeedRate.Pays.chart Lₚ.positive dp native (K.chart i) nonnegative total.le
-  rw [seedMass_chart_slot K.primaryCount incoming slotRate (i.val+2) count (K.chart i)] at allModes
+  rw [seedMass_chart_slot K.primaryCount incoming slot (i.val+2) count (K.chart i)] at allModes
   have supported : (∑ a,list a) = ∑ a ∈ active,list a :=
     (Finset.sum_subset (Finset.subset_univ active) (fun a _ ha ↦ by simp [list,ha])).symm
   rw [supported]
   exact allModes
+
+/-- The actual nonmean velocity slots share an observer window and a total
+price obtained from the occupied returned words. -/
+theorem MixedStageInput.returned_velocity_mode_window
+    (width : Lₚ.exponent = blockExponent r+2*P.β) (small : Lₚ.amplitude ≤ cap) (earlier : i.castSucc < k)
+    (y : ℝ) (newKind : y = blockExponent r ∨ y = blockExponent r+2*P.β)
+    (oldKind : ∀ a, (S₀.words a).exponent = blockExponent r ∨ (S₀.words a).exponent = blockExponent r+2*P.β)
+    (floor : ∀ a, Lₚ.amplitude^P.detLoss ≤ (K.det i.castSucc:ℝ)*(S₀.words a).determinant)
+    (symbols : ∀ a, (tab (S₀.words a).source).phase a =
+      materialIntegerPhase (S₀.words a).label (S₀.words a).phase (S₀.words a).wavelength)
+    (earlierB : 1 ≤ i.castSucc.val → Lₚ.uses V (Lₚ.forcing U U U 0))
+    (primary : cover.countRate ≤ K.primaryCount.coefficient) (loss : (cover.loss:ℝ) ≤ (K.primaryCount.loss:ℝ)*τₚ)
+    (chartBudget : returnedVelocityChartPrice atlasT Nₖ ≤ K.chart i)
+    (b : ι) (z : X) (hz : z ∈ Lₚ.obs b) :
+    let v : Pos := ⟨Real.sqrt (Lₚ.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos Lₚ.positive _)⟩
+    ∃ O : Set X, ∃ fees : Fin out.weight.count → ℝ, IsOpen O ∧ z ∈ O ∧ O ⊆ (Lₚ.chart b).target ∧
+      (∀ a, ForcingJet Nₖ v O {z} (fun x ↦ (fullIntegerVelocityOperators (tab b) (Lₚ.chart b) x (some a)).1) (fees a) ∧
+        ForcingJet Nₖ v O {z} (fun x ↦ (fullIntegerVelocityOperators (tab b) (Lₚ.chart b) x (some a)).2) (fees a)) ∧
+      (mixedActiveSeedRate (i.val+2) K.primaryCount (ForcingSeedRate.fixed count)
+        ((ForcingSeedRate.fixed (K.chart i)).times ((book.1 i.castSucc).positiveRate.times slotRate))).Pays
+        Lₚ.amplitude Lₚ.δ τₚ (i.val+1) (∑ a,fees a) := by
+  apply S₀.returned_velocity_mode_window_of_native j β basis r m d R K count P site phase wave U V Z i k
+    y newKind slotRate _ earlierB primary loss chartBudget b z hz
+  intro a
+  exact S₀.purchased_native_velocity_at_later_grade j β basis r m d R K count P site phase wave U V Z i k
+    width small earlier a y (oldKind a) newKind (floor a) (symbols a)
+
+/-- The native word fees at the receiving width use the original selected seed sum. -/
+theorem MixedStageInput.returned_velocity_mode_window_same_width
+    (width : Lₚ.exponent = blockExponent r+2*P.β) (small : Lₚ.amplitude ≤ cap) (earlier : i.castSucc < k)
+    (y : ℝ) (newKind : y = blockExponent r ∨ y = blockExponent r+2*P.β)
+    (sameWidth : ∀ a, (S₀.words a).exponent = y)
+    (floor : ∀ a, Lₚ.amplitude^P.detLoss ≤ (K.det i.castSucc:ℝ)*(S₀.words a).determinant)
+    (symbols : ∀ a, (tab (S₀.words a).source).phase a =
+      materialIntegerPhase (S₀.words a).label (S₀.words a).phase (S₀.words a).wavelength)
+    (earlierB : 1 ≤ i.castSucc.val → Lₚ.uses V (Lₚ.forcing U U U 0))
+    (primary : cover.countRate ≤ K.primaryCount.coefficient) (loss : (cover.loss:ℝ) ≤ (K.primaryCount.loss:ℝ)*τₚ)
+    (chartBudget : returnedVelocityChartPrice atlasT Nₖ ≤ K.chart i)
+    (b : ι) (z : X) (hz : z ∈ Lₚ.obs b) :
+    let v : Pos := ⟨Real.sqrt (Lₚ.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos Lₚ.positive _)⟩
+    ∃ O : Set X, ∃ fees : Fin out.weight.count → ℝ, IsOpen O ∧ z ∈ O ∧ O ⊆ (Lₚ.chart b).target ∧
+      (∀ a, ForcingJet Nₖ v O {z} (fun x ↦ (fullIntegerVelocityOperators (tab b) (Lₚ.chart b) x (some a)).1) (fees a) ∧
+        ForcingJet Nₖ v O {z} (fun x ↦ (fullIntegerVelocityOperators (tab b) (Lₚ.chart b) x (some a)).2) (fees a)) ∧
+      (mixedActiveSeedRate (i.val+2) K.primaryCount (ForcingSeedRate.fixed count)
+        ((ForcingSeedRate.fixed (K.chart i)).times ((book.1 i.castSucc).positiveRate.times (ForcingSeedRate.fixed slotRate.coefficient)))).Pays
+        Lₚ.amplitude Lₚ.δ τₚ (i.val+1) (∑ a,fees a) := by
+  apply S₀.returned_velocity_mode_window_of_native j β basis r m d R K count P site phase wave U V Z i k
+    y newKind (ForcingSeedRate.fixed slotRate.coefficient) _ earlierB primary loss chartBudget b z hz
+  intro a
+  exact S₀.purchased_native_velocity_at_same_width j β basis r m d R K count P site phase wave U V Z i k
+    width small earlier a y (by rw [sameWidth a]; exact newKind) (sameWidth a) (floor a) (symbols a)
 
 /-- Local input for the next quartic solve, obtained from this stage's
 chosen physical positions and C's slow derivative price for their actual
@@ -409,6 +521,42 @@ theorem MixedStageInput.returned_velocity_window
     (add_nonneg P.beta_pos.le P.eta_pos.le) pay
   simpa only [Fintype.sum_option,Option.elim',add_comm] using total
 
+/-- The complete observer table for words installed at the receiving width.
+The mean fee and occupied seed sum use their original positive-loss rates. -/
+theorem MixedStageInput.returned_velocity_window_same_width
+    (width : Lₚ.exponent = blockExponent r+2*P.β) (small : Lₚ.amplitude ≤ cap) (earlier : i.castSucc < k)
+    (y : ℝ) (newKind : y = blockExponent r ∨ y = blockExponent r+2*P.β)
+    (sameWidth : ∀ a, (S₀.words a).exponent = y)
+    (floor : ∀ a, Lₚ.amplitude^P.detLoss ≤ (K.det i.castSucc:ℝ)*(S₀.words a).determinant)
+    (symbols : ∀ a, (tab (S₀.words a).source).phase a =
+      materialIntegerPhase (S₀.words a).label (S₀.words a).phase (S₀.words a).wavelength)
+    (earlierB : 1 ≤ i.castSucc.val → Lₚ.uses V (Lₚ.forcing U U U 0))
+    (primary : cover.countRate ≤ K.primaryCount.coefficient) (loss : (cover.loss:ℝ) ≤ (K.primaryCount.loss:ℝ)*τₚ)
+    (chartBudget : returnedVelocityChartPrice atlasT Nₖ ≤ K.chart i)
+    (b : ι) (z : X) (hz : z ∈ Lₚ.obs b) (meanFee : ℝ)
+    (meanPaid : (K.mean i).Pays Lₚ.amplitude Lₚ.δ τₚ (i.val+1) meanFee) :
+    let v : Pos := ⟨Real.sqrt (Lₚ.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos Lₚ.positive _)⟩
+    (∀ t ≤ Nₖ, (v:ℝ)^t*‖iteratedFDeriv ℝ (t+1) ((finiteNormalMean Finset.univ S₀.summands).field ∘
+      ((Lₚ.chart b).symm : X → M)) z‖ ≤ meanFee) →
+    ∃ O : Set X, ∃ fees : Option (Fin out.weight.count) → ℝ, IsOpen O ∧ z ∈ O ∧ O ⊆ (Lₚ.chart b).target ∧
+      FullVelocityJetTable (tab b) (Lₚ.chart b) Nₖ v O {z} fees ∧
+      ((K.mean i).plus (mixedActiveSeedRate (i.val+2) K.primaryCount (ForcingSeedRate.fixed count)
+        ((ForcingSeedRate.fixed (K.chart i)).times
+          ((book.1 i.castSucc).positiveRate.times (ForcingSeedRate.fixed slotRate.coefficient))))).Pays Lₚ.amplitude Lₚ.δ τₚ (i.val+1) (∑ a,fees a) := by
+  intro v meanJet
+  obtain ⟨O,f,opened,hit,target,rows,pay⟩ :=
+    S₀.returned_velocity_mode_window_same_width j β basis r m d R K count P site phase wave U V Z i k
+      width small earlier y newKind sameWidth floor symbols earlierB primary loss chartBudget b z hz
+  have mean := fullIntegerVelocityOperators_mean (tab b) (Lₚ.chart b)
+    (nativeChart_mem_maximalAtlas (Lₚ.atlas.smoothChart b) _ _) Nₖ v O {z}
+    opened (Set.singleton_subset_iff.2 hit) target meanFee meanPaid.nonneg
+    (fun t ht w hw ↦ by rcases Set.mem_singleton_iff.mp hw with rfl; exact meanJet t ht)
+  refine ⟨O,Option.elim' meanFee f,opened,hit,target,
+    fullVelocityJetTable_of_slots (tab b) (Lₚ.chart b) Nₖ v O {z} meanFee f mean rows,?_⟩
+  have total := meanPaid.add Lₚ.positive Lₚ.small (Real.rpow_pos_of_pos Lₚ.positive _)
+    (add_nonneg P.beta_pos.le P.eta_pos.le) pay
+  simpa only [Fintype.sum_option,Option.elim',add_comm] using total
+
 end Returned
 
 #print axioms ForcingJet.velocity_pullback
@@ -418,6 +566,8 @@ end Returned
 #print axioms MixedStageInput.purchased_native_velocity_at_later_grade
 #print axioms MixedStageInput.returned_velocity_mode_window
 #print axioms MixedStageInput.returned_velocity_window
+#print axioms MixedStageInput.purchased_native_velocity_at_same_width
+#print axioms MixedStageInput.returned_velocity_window_same_width
 #print axioms MixedIntegerWord.prepaid_input_on_mask
 #print axioms MixedIntegerWord.prepaid_geometry_on_mask
 
