@@ -587,7 +587,12 @@ theorem sampled_second_principal_neutral (T : Demand) (e : OpenPartialHomeomorph
           (pieces i).val ∈ @integerPatchActive (Fin S.count ⊕ J) d (X × X × X)
             sites budget {t : X × X × X | t.1 ∈ domain}
             (sampledSecondTable S μ pick G w originalPhase originalWidth e))
-        (Subsingleton.elim _ _)) ?_
+        (Subsingleton.elim
+          (@instDecidableEqSum (Fin S.count) J (instDecidableEqFin S.count)
+            (fun a b : J ↦ Classical.propDecidable (a = b)))
+          (@instDecidableEqSum (Fin S.count) J
+            (fun a b : Fin S.count ↦ Classical.propDecidable (a = b))
+            (fun a b : J ↦ Classical.propDecidable (a = b))))) ?_
       simpa only [sampledSecondSites] using (pieces i).property⟩)
     φ «λ₀» y (fun i ↦ principal i u v y)
 
@@ -663,7 +668,12 @@ theorem mixed_sampled_second_principal_neutral (target : Demand) (chart : ι →
         (fun d : DecidableEq (Fin S.count ⊕ J) ↦
           (W i).label ∈ @integerPatchActive (Fin S.count ⊕ J) d (X × X × X)
             sites budget {t : X × X × X | t.1 ∈ dom} tab)
-        (Subsingleton.elim _ _)) ?_
+        (Subsingleton.elim
+          (@instDecidableEqSum (Fin S.count) J (instDecidableEqFin S.count)
+            (fun a b : J ↦ Classical.propDecidable (a = b)))
+          (@instDecidableEqSum (Fin S.count) J
+            (fun a b : Fin S.count ↦ Classical.propDecidable (a = b))
+            (fun a b : J ↦ Classical.propDecidable (a = b))))) ?_
       simpa only [sampledSecondSites, tab] using selected i)
     stress chart L m μ₀ h C K T₀ δ value error b u v z
   constructor
