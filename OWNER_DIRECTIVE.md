@@ -7,6 +7,11 @@
 - **在 [Issue #5](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/5) 保持高频、极简（3–6 行）的实质交接**：每当拿到关键 Colab PASS、修改公共签名、发现卡点或需要下游/上游配合时，立刻发清 `commit + 接口名 + 需对接事项`；等编译间隙主动看 Issue #5 最新 15 条（务必带 `?since=` 或 GraphQL `comments(last: 20)`）并立刻接应。
 - **动态补位、合兵推进**：自己模块已绿或暂被阻塞时，立刻去支援最挡路的上游阻塞链或直接协助推进 `Reference.horizontalStart` 与 `CriticalEmbedding.lean` 根入口总装，禁止各自闷头空转或互相打红。
 
+## 0.5 【最高优先级硬规矩】修错阶段一律单点爆破，严禁多目标大包与顶层空打（2026-12-09 21:25，构建池已硬拦截）
+实测最近 120 份 `colab-builds` 回执：单模块构建仅占 **21.9%** 算力却贡献 **70%**（14/20）的 PASS（通过率 **34.1%**）；而多目标打包与顶层全量门吞掉 **78.1%** 算力，通过率仅 **0%–9.4%**（其中顶层全量门 9 跑 0 过、均耗 11.9 min）。即日起全员执行两条硬规矩（**Issue #6 构建池已在接单入口自动硬拦截，违规请求 0 算力直接退回**）：
+1. **一律单点爆破（硬上限 ≤ 2 目标）**：每次 `/colab-build` **强烈建议 1 个目标，极强耦合最多 2 个**；优先打“上游已绿、直接阻塞下游的叶子/前沿模块”。**超过 2 个目标的大包将被构建池直接 `⛔ REJECTED` 退回拆单**。
+2. **严禁修错阶段空打顶层全量门**：在所有直接依赖单点 PASS 之前，**禁止提交 `CriticalEmbedding`、`+CriticalEmbedding`、`CriticalEmbedding.Coefficients.NativeSmoothedShapeElection`、`CriticalEmbedding.Endpoint.AbsoluteEndpointThreshold`**（构建池默认直接退回）。仅当全链直接前置均已单点 PASS、进入最终合拢验收时，方可在请求中单独附一行 `allow-top: true` 放行。
+
 ## 1. 立即启用 Issue #5 + 强制 `?since=` 增量拉取（消除每小时 403 停摆）
 - **Issue #1、#3、#4 均已归档关闭**（Issue #4 逼近 800 条触发 REST 403）。
 - **新唯一主线台账**：统一迁至 **[Issue #5](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/5)**，每条简报严格 **≤ 6 行**（只写 commit、修好的模块、回执链接、下一个具体卡点）。**严禁读取已关闭的 Issue #1、#3 和 Issue #4**。
