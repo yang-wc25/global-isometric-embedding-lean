@@ -35,7 +35,7 @@ variable {n q : ℕ} {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace �
 
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I M)
 local notation "Cot" x => (TangentSpace I x →L[ℝ] ℝ)
-local notation "Coeff" n => (Fin ((n+1).choose 2) → ℝ)
+local notation "Coeff" n => (Fin (Nat.choose (n + 1) 2) → ℝ)
 
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) :=
   inferInstanceAs (NormedAddCommGroup (SymmetricSquare E))
@@ -69,11 +69,15 @@ theorem originalStressSynthesis_surjective (b : Basis (Fin n) ℝ E) {c x : M} (
   let A := LinearMap.BilinForm.toMatrix B F
   have hs : A.IsSymm := by
     ext i j
-    exact HeldPencil.bilinear_symm σ v _ _
+    change A j i = A i j
+    simpa only [A, LinearMap.BilinForm.toMatrix_apply] using
+      (HeldPencil.bilinear_symm σ v (B j) (B i))
   let w (i : Fin ((n+1).choose 2)) := symmetricEntries A hs ((stressCoordinateIndex n).symm i)
   have hw (i j : Fin n) : materialStressEntries n w i j = F (B i) (B j) := by
     change symmetricEntries A hs ((stressCoordinateIndex n).symm (stressCoordinateIndex n (Sym2.mk i j))) = _
-    rw [Equiv.symm_apply_apply] <;> rfl
+    rw [Equiv.symm_apply_apply]
+    change A i j = F (B i) (B j)
+    simp only [A, LinearMap.BilinForm.toMatrix_apply]
   refine ⟨w,?_⟩
   rw [originalStressSynthesis_apply]
   simp only [hw]
@@ -190,6 +194,8 @@ theorem terminalCovector_span (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i)
       span ℝ (range (originalBasicCovectors D raw x .full)) := by
   have h := materialCharacterSpan z.oldRows a (z.primeTests.fullMinor a)
     (masterSlowMap (fundedTorusAxis n) raw) x ((masterSlowMap_smooth _ raw hf).mdifferentiable (by simp) x)
+  rw [show originalBasicCovectors D raw x .full =
+    (fun j : Fin (n/20) => mvfderiv I (fun y => masterSlowMap (fundedTorusAxis n) raw y j) x) from rfl]
   simpa only [terminalCovector_formula] using h
 
 theorem terminalCovector_finset_span (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i))
@@ -348,6 +354,7 @@ theorem native_original_fourier_tangents {Y : Type*} [NormedAddCommGroup Y] [Inn
   choose H hrad hval using fun i => Stress.exists_fourColumn_double_reading (C i) (read i) (hread i) (rank i) ![values i,speed i]
   refine ⟨H,?_,?_,fun i => hval i 1⟩
   · intro i _
+    change Stress.coefficientRadial (EuclideanSpace.basisFun (Fin 4) ℝ) (C i) (H i) = 0
     simpa only [Stress.coefficientRadial,EuclideanSpace.basisFun_apply] using hrad i
   · apply LinearMap.ext
     intro w
@@ -411,3 +418,4 @@ end Native
 #print axioms native_original_fourier_energy_path
 
 end CriticalEmbedding.Coefficients.NativeStress
+
