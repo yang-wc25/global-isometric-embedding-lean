@@ -3,6 +3,7 @@ import CriticalEmbedding.Convergence.PhysicalGuardedEndpoint
 import CriticalEmbedding.Endpoint.FiniteInstallationAssembly
 import CriticalEmbedding.Endpoint.InstalledHeight
 import CriticalEmbedding.Reference.CriticalSeed
+import CriticalEmbedding.Reference.C1Realization
 import GlobalEmbedding.Offline.ChartSeriesLimit
 
 /-! All-order convergence and remaining height margins on a specified
@@ -1162,6 +1163,143 @@ theorem exists_short_critical_seed_with_height (hn : 7 ≤ n) (g : Reference.Dra
   exact ⟨seed,height,read,smoothSeed,smoothSeed.continuous.isClosedEmbedding (ambient.injective.comp inject),
     seedRank,reserve,smoothHeight,vertical.injective.comp inject,heightRank⟩
 
+/-- Keep the specified height of a short seed and approximate the remaining
+metric in the horizontal coordinates to any purchased positive tolerance. -/
+theorem exists_small_residual_graph_of_short_seed (hn : 7 ≤ n) (g : Reference.Draft.Metric n M)
+    (seed : M → Y) (H : M → E ((n-2)*(n-1)/2))
+    (read : Reference.criticalHeightReadout n hn ∘ seed = H)
+    (smooth : ContMDiff IM IY ∞ seed)
+    (short : ∀ x v, (1/2:ℝ)*g.inner x v v ≤ g.inner x v v - inducedMetric (I := IM) seed x v v)
+    (heightSmooth : ContMDiff IM 𝓘(ℝ,E ((n-2)*(n-1)/2)) ∞ H) :
+    ∀ η : ℝ, 0 < η → ∃ Fstar : M → Y, ContMDiff IM IY ∞ Fstar ∧
+      Reference.criticalHeightReadout n hn ∘ Fstar = H ∧
+      ∀ x v, |originalResidual g Fstar x v v| ≤ η*g.inner x v v := by
+  let project := Reference.criticalHeightReadout n hn
+  obtain ⟨B,hB,gram⟩ := Reference.exists_smooth_height_gram H heightSmooth
+  have upper (x : M) (v : TangentSpace IM x) : B x v v ≤ (1/2:ℝ)*g.inner x v v := by
+    have hgrad : mvfderiv IM H x v = project (mvfderiv IM seed x v) := by
+      rw [← read, Reference.mvfderiv_linear_postcomp project (smooth.mdifferentiableAt (by simp))] <;> rfl
+    have hnorm : ‖mvfderiv IM H x v‖ ≤ ‖mvfderiv IM seed x v‖ := by
+      rw [hgrad]
+      exact (project.le_opNorm _).trans
+        (mul_le_of_le_one_left (norm_nonneg _) (Reference.criticalHeightReadout_norm_le n hn))
+    have hgram : inducedMetric (I := IM) H x v v ≤ inducedMetric (I := IM) seed x v v := by
+      change inner ℝ (mvfderiv IM H x v) (mvfderiv IM H x v) ≤
+        inner ℝ (mvfderiv IM seed x v) (mvfderiv IM seed x v)
+      simpa only [real_inner_self_eq_norm_sq] using
+        (show ‖mvfderiv IM H x v‖^2 ≤ ‖mvfderiv IM seed x v‖^2 from
+          pow_le_pow_left₀ (norm_nonneg _) hnorm 2)
+    rw [gram x v v]
+    linarith only [hgram,short x v]
+  let reserved := Reference.subtractMetricDebit g B hB (by norm_num : (1/2:ℝ) < 1) upper
+  have below (x : M) (v : TangentSpace IM x) : reserved.inner x v v ≤ g.inner x v v := by
+    change g.inner x v v - B x v v ≤ g.inner x v v
+    apply sub_le_self
+    rw [gram x v v]
+    change 0 ≤ inner ℝ (mvfderiv IM H x v) (mvfderiv IM H x v)
+    rw [real_inner_self_eq_norm_sq]
+    positivity
+  obtain ⟨_,_,approx⟩ := Reference.exists_c1_reference (by omega : 3 ≤ n) reserved
+  obtain ⟨A₀,C,hA₀,_,buy⟩ := approx 0 le_rfl
+  intro η hη
+  obtain ⟨u,hu,_,gap,_,_⟩ := buy (A₀/2) (half_pos hA₀) (half_lt_self hA₀) reserved
+    (fun x v ↦ by simp) η hη
+  let graph := Reference.referenceGraph u H 1
+  let coordinates := (Reference.criticalGraphCoordinates n hn).toLinearIsometry
+  let Fstar := coordinates ∘ graph
+  have smoothGraph := Reference.contMDiff_referenceGraph hu heightSmooth (1:ℝ)
+  refine ⟨Fstar,coordinates.toContinuousLinearMap.contMDiff.comp smoothGraph,?_,?_⟩
+  · funext x
+    simpa only [one_smul] using Reference.criticalHeightReadout_graph hn u H 1 x
+  · intro x v
+    have added : inducedMetric (I := IM) Fstar x v v =
+        inducedMetric (I := IM) u x v v + B x v v := by
+      rw [gram x v v]
+      calc
+        _ = inducedMetric (I := IM) graph x v v :=
+          Reference.inducedMetric_linear_isometry coordinates (smoothGraph.mdifferentiableAt (by simp)) v v
+        _ = _ := by simpa only [one_pow,one_mul] using
+            Reference.inducedMetric_referenceGraph (hu.mdifferentiableAt (by simp))
+              (heightSmooth.mdifferentiableAt (by simp)) (1:ℝ) v v
+    have residual : originalResidual g Fstar x v v =
+        reserved.inner x v v - inducedMetric (I := IM) u x v v := by
+      change g.inner x v v - inducedMetric (I := IM) Fstar x v v =
+        (g.inner x v v - B x v v) - inducedMetric (I := IM) u x v v
+      rw [added]
+      ring
+    rw [residual]
+    by_cases hv : v = 0
+    · subst v
+      simp [inducedMetric]
+    · obtain ⟨positive,small⟩ := gap x v hv
+      rw [abs_of_pos positive]
+      exact small.le.trans (mul_le_mul_of_nonneg_left (below x v) hη.le)
+
+/-- Select the short seed and its height before pricing the blocks. The
+smooth initial graph is built for the resulting tolerance, and the same
+graph, blocks and scale are used throughout the guarded run. -/
+theorem exists_short_seed_small_residual_guarded_quartic_run_with_metric (hn : 7 ≤ n)
+    (A : BufferedScalarAtlas ι n M) (hA : ∀ i w, |A.cutoff i w| ≤ 1)
+    (g auxiliary : Reference.Draft.Metric n M) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+    let d := fun x y : M ↦ (riemannianEDist IM x y).toReal
+    let project := Reference.criticalHeightReadout n hn
+    ∃ (seed : M → Y) (H : M → E ((n-2)*(n-1)/2)), project ∘ seed = H ∧
+      ContMDiff IM IY ∞ seed ∧ Topology.IsClosedEmbedding seed ∧
+      (∀ x, Function.Injective (mfderiv IM IY seed x)) ∧
+      (∀ x v, (1/2:ℝ)*g.inner x v v ≤ g.inner x v v - inducedMetric (I := IM) seed x v v) ∧
+      ContMDiff IM 𝓘(ℝ,E ((n-2)*(n-1)/2)) ∞ H ∧ Function.Injective H ∧
+      (∀ x, Function.Injective (mfderiv IM 𝓘(ℝ,E ((n-2)*(n-1)/2)) H x)) ∧
+    ∃ cb db upper floor ρ : ℝ, Reference.Draft.heightMargins H d cb db ∧ 0 < upper ∧ 0 < floor ∧
+      ∃ hρ : 0 < ρ, ρ ≤ 1 ∧
+      ∀ comparison velocity : ℕ → ℝ≥0, ∃ B : ℕ → TransferBlock,
+        (∀ r, (B r).grade = Checks.outputGrade (blockExponent r) ∧ (B r).ε = blockExponent r/2048 ∧
+          (B r).comparisonPrice = comparison r ∧ (B r).velocityPrice = velocity r) ∧
+        ∀ (β analytic : ℕ → ℝ) (ha : ∀ r, 0 < analytic r) (hβ0 : ∀ r, 0 ≤ β r)
+        (hβ : ∀ r, 2*β r ≤ blockExponent r/4096),
+        let threshold := physicalUniformThreshold A B analytic ρ hρ
+        let h := physicalInitialAmplitude A B analytic ρ hρ
+        let hp : 0 < h := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).1
+        let hsmall : h < 1 := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).2.1.trans_lt (by norm_num)
+        ∃ η : ℝ, 0 < η ∧ ∃ Fstar : M → Y, ContMDiff IM IY ∞ Fstar ∧ project ∘ Fstar = H ∧
+          (∀ x v, |originalResidual g Fstar x v v| ≤ η*g.inner x v v) ∧
+          ∀ cap : ℝ, 0 < cap → ∃ s : {r : ℝ // 0 < r}, (s : ℝ) ≤ cap ∧ ∃ hs : (s : ℝ) ≤ 1,
+            ∀ c : ι → X,
+            GuardedPhysicalQuarticPackets A c s hs B g Fstar 1 β threshold ρ upper floor project d
+              ((cb/2)/2) ((db/2)/2) →
+            let σ := (s : ℝ)
+            ∃ (entry : ℕ → ℕ) (state : ℕ → State), entry 0 = 0 ∧ StrictMono entry ∧
+              state 0 = PhysicalIterationState.first h hp hsmall ∧
+              (∀ j, PhysicalFiniteStep A c s hs B g Fstar σ β threshold ρ
+                (stageIndex entry j) (state j) (state (j+1))) ∧
+              (∀ j, ‖(state j).low A c s‖ < ρ/4) ∧
+              let maps := fun j ↦ installedPosition Fstar (state j).position σ
+              let moves := fun j ↦ σ • PhysicalIterationState.move (state j) (state (j+1))
+              let P := fun x ↦ maps 0 x + ∑' j, moves j x
+              let t := fun j ↦ ((B (stageIndex entry j)).velocityPrice : ℝ)*(state j).amplitude^(1/3 : ℝ)
+              let tail := fun N ↦ (1/2 : ℝ)^(stageIndex entry N)*(ρ/4)
+              let price := physicalRunMetricPrice A auxiliary
+              Endpoint.PrescribedMetricWitness g P ∧ PhysicalRunChartConvergence maps moves t tail ∧
+                PhysicalRunHeightConvergence (fun j ↦ project ∘ maps j) (project ∘ P) d tail
+                  (‖project‖*price) (‖project‖*(price*σ)) (ρ/4) (cb/2) (db/2) := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+  let project := Reference.criticalHeightReadout n hn
+  obtain ⟨seed,H,read,smoothSeed,embed,rank,short,heightSmooth,injective,immersion⟩ :=
+    exists_short_critical_seed_with_height hn g
+  obtain ⟨cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,prices⟩ :=
+    exists_small_residual_guarded_quartic_run_with_metric A hA g auxiliary project H
+      (heightSmooth.of_le (by simp)) injective immersion
+  refine ⟨seed,H,read,smoothSeed,embed,rank,short,heightSmooth,injective,immersion,
+    cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,?_⟩
+  intro comparison velocity
+  obtain ⟨B,price,schedules⟩ := prices comparison velocity
+  refine ⟨B,price,?_⟩
+  intro β analytic ha hβ0 hβ threshold h hp hsmall
+  obtain ⟨η,hη,run⟩ := schedules β analytic ha hβ0 hβ
+  obtain ⟨Fstar,smooth,height,accurate⟩ :=
+    exists_small_residual_graph_of_short_seed hn g seed H read smoothSeed short heightSmooth η hη
+  exact ⟨η,hη,Fstar,smooth,height,accurate,run Fstar smooth height accurate⟩
+
 /-- Run the guarded iteration from the actual short critical seed. The
 finite path supplies only its later smooth maps, and the measured costs
 of their actual differences supply every native displacement germ. -/
@@ -1331,6 +1469,8 @@ theorem exists_short_seed_chart_priced_run_with_metric (hn : 7 ≤ n)
 #print axioms exists_criticalGraph_height_installation
 #print axioms exists_height_preserving_installation_guarded_quartic_run_with_metric
 #print axioms exists_small_residual_guarded_quartic_run_with_metric
+#print axioms exists_small_residual_graph_of_short_seed
+#print axioms exists_short_seed_small_residual_guarded_quartic_run_with_metric
 #print axioms physicalInstallationNativeCost_le_of_chart_bounds
 #print axioms physicalInstallationDerivativeCost_le_of_chart_bounds
 #print axioms exists_physicalInstallation_chart_amplitude
