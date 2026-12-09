@@ -41,22 +41,11 @@ private local instance simpleRootNeighborhoodCompactAngle : CompactSpace Real.An
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
-variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (D : NativeInventory Iₘ M n pos)
-  {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
-  (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
-  (g : ContMDiffRiemannianMetric Iₘ ∞ (CriticalEmbedding.E n) (TangentSpace Iₘ : M → Type _))
-  (lo hi ε δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-
-variable (x : M) (pulse : Icc lo hi) {k : ℕ} (coord : (Fin k → ℝ) ≃L[ℝ] Par)
-  {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
-
-local notation "Compression" => fixedSlowCompression seed x D raw z m ρ sf θ d ds b lo hi ε δ C code pulse
-
 section LocalImmersion
 
 variable {P Y : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
   [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
+  {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
 
 /-- Projection to a fixed linear left inverse reduces the local statement
 for an immersion to the ordinary inverse function theorem on its source. -/
@@ -64,12 +53,13 @@ theorem injective_smooth_chart (F : P → Y) {Ω : Set P} (ho : IsOpen Ω) (hf :
     {p : P} (hp : p∈Ω) (inj : Injective (fderiv ℝ F p)) :
     ∃ V : Set P, IsOpen V ∧ p∈V ∧ V⊆Ω ∧ InjOn F V ∧ ∀ q∈V,Injective (fderiv ℝ F q) := by
   letI : CompleteSpace P := FiniteDimensional.complete ℝ P
-  let D := fderiv ℝ F p
+  let D : P →L[ℝ] Y := fderiv ℝ F p
   obtain ⟨L,hL⟩ := D.toLinearMap.exists_leftInverse_of_injective (LinearMap.ker_eq_bot.mpr inj)
-  let T := L.toContinuousLinearMap
+  let T : Y →L[ℝ] P := L.toContinuousLinearMap
   let H := fun q => T (F q)
-  have left : T.comp D=ContinuousLinearMap.id ℝ P := by ext u; exact DFunLike.congr_fun hL u
-  have strict := T.hasStrictFDerivAt.comp p ((hf.contDiffAt (ho.mem_nhds hp)).hasStrictFDerivAt (by simp))
+  have left : T.comp D=ContinuousLinearMap.id ℝ P := ContinuousLinearMap.ext fun u => DFunLike.congr_fun hL u
+  have strict : HasStrictFDerivAt H (T.comp D) p :=
+    T.hasStrictFDerivAt.comp p ((hf.contDiffAt (ho.mem_nhds hp)).hasStrictFDerivAt (by simp))
   have norm : HasStrictFDerivAt H ((ContinuousLinearEquiv.refl ℝ P : P ≃L[ℝ] P) : P →L[ℝ] P) p := by
     change HasStrictFDerivAt H (ContinuousLinearMap.id ℝ P) p
     rw [← left]
@@ -86,7 +76,7 @@ is injective precisely when the mark derivative is injective. -/
 theorem marked_graph_injective (S : P×X → Y) (a : P) (m : X) (hS : DifferentiableAt ℝ S (a,m))
     (hmark : Injective (fderiv ℝ (fun v => S (a,v)) m)) :
     Injective (fderiv ℝ (fun t : P×X => (t.1,S t)) (a,m)) := by
-  let D := fderiv ℝ S (a,m)
+  let D : P×X →L[ℝ] Y := fderiv ℝ S (a,m)
   have ds : fderiv ℝ (fun v => S (a,v)) m=D.comp (ContinuousLinearMap.inr ℝ P X) :=
     (hS.hasFDerivAt.comp m (hasFDerivAt_prodMk_right (𝕜 := ℝ) a m)).fderiv
   have jac : fderiv ℝ (fun t : P×X => (t.1,S t)) (a,m)=(ContinuousLinearMap.fst ℝ P X).prod D :=
@@ -104,26 +94,42 @@ theorem marked_graph_injective (S : P×X → Y) (a : P) (m : X) (hS : Differenti
 
 end LocalImmersion
 
+section Material
+
+variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+  (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+  (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+  (lo hi ε δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (x : M) (pulse : Icc lo hi)
+
 /-- Add one fixed linear height on the left normal to remove the radial
 parameter. At a genuine simple projective root, the augmented section is
 an immersion and injective on a neighborhood, with the coefficient and
 angular lifts varying simultaneously. -/
 theorem simpleRoot_local_separation (a : Par) (u : Ang×Nrm x) (hu : u.2≠0)
-    (root : fixedSlowRoot seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse a u)
-    (simple : ∀ du : Ang×Nrm x,heldRootDirection seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse a u du →
+    (root : fixedSlowRoot (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+      seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse a u)
+    (simple : ∀ du : Ang×Nrm x,heldRootDirection (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+      seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse a u du →
       du.1=0 ∧ du.2∈Submodule.span ℝ {u.2})
     (U : Set Host) (ho : IsOpen U) (fr : Fin (2*n-1) → Host → StressCoordinateModel n)
     (hs : ∀ i,ContDiffOn ℝ ∞ (fr i) U) (hy : (extChartAt Iₘ x x,u.1,pulse.val)∈U)
     (ker : ∀ y∈U,LinearIndependent ℝ (fun i => fr i y) ∧
-      Submodule.span ℝ (range fun i => fr i y)=(nativeIntegerHeldChart b x D raw z m ρ θ d ds δ C code ε y).ker)
-    (hr : ∀ i,ContDiffOn ℝ ∞ (frameOptionalRow D raw z sf ds b x fr i) U) :
-    let sectionAt := markedFrameSection seed D raw z sf ds b lo hi x pulse
+      Submodule.span ℝ (range fun i => fr i y)=LinearMap.ker (ContinuousLinearMap.toLinearMap
+        (nativeIntegerHeldChart (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+          (code := code) b x D raw z m ρ θ d ds δ C ε y)))
+    (hr : ∀ i,ContDiffOn ℝ ∞ (frameOptionalRow (I := Iₘ) D raw z sf ds b x fr i) U) :
+    let sectionAt := markedFrameSection (n := n) (M := M) (pos := pos) (Nmin := Nmin) seed D raw z sf ds b lo hi x pulse
     let H (p : Par×(Ang×Nrm x)) := (p.1,inner ℝ u.2 p.2.2,sectionAt p.1 fr p.2)
     ∃ V : Set (Par×(Ang×Nrm x)), IsOpen V ∧ (a,u)∈V ∧ InjOn H V ∧
       (∀ q∈V,Injective (fderiv ℝ H q)) ∧
       ∀ q v w, (q,v)∈V → (q,w)∈V → inner ℝ u.2 v.2=inner ℝ u.2 w.2 →
-        fixedSlowRoot seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse q v →
-        fixedSlowRoot seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse q w → v=w := by
+        fixedSlowRoot (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+          seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse q v →
+        fixedSlowRoot (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+          seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse q w → v=w := by
   intro sectionAt H
   let S (q : Par×(Ang×Nrm x)) := sectionAt q.1 fr q.2
   let B (v : Ang×Nrm x) : Host := (extChartAt Iₘ x x,v.1,pulse.val)
@@ -146,8 +152,9 @@ theorem simpleRoot_local_separation (a : Par) (u : Ang×Nrm x) (hu : u.2≠0)
     intro v hv
     have hheight : inner ℝ u.2 v.2=0 := congrArg Prod.fst hv
     have hsec : fderiv ℝ (sectionAt a fr) u v=0 := congrArg Prod.snd hv
-    obtain ⟨hangle,hline⟩ := simple v ((heldRootDirection_iff_markedFrameSection_fderiv seed D raw z m ρ sf θ d ds b
-      lo hi ε δ C code x pulse root U ho fr hs hy ker hr).mpr hsec)
+    obtain ⟨hangle,hline⟩ := simple v ((heldRootDirection_iff_markedFrameSection_fderiv
+      (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code) seed D raw z m ρ sf θ d ds b
+      lo hi ε δ C x pulse root U ho fr hs hy ker hr).mpr hsec)
     obtain ⟨c,hc⟩ := Submodule.mem_span_singleton.mp hline
     rw [← hc,real_inner_smul_right] at hheight
     have hc₀ : c=0 := (mul_eq_zero.mp hheight).resolve_right (real_inner_self_pos.mpr hu).ne'
@@ -156,33 +163,43 @@ theorem simpleRoot_local_separation (a : Par) (u : Ang×Nrm x) (hu : u.2≠0)
   obtain ⟨V,openV,localV,inO,one,regular⟩ := injective_smooth_chart H hO (contDiff_fst.contDiffOn.prodMk smooth) hy inj
   refine ⟨V,openV,localV,one,regular,?_⟩
   intro q v w hv hw heights h₁ h₂
-  have z₁ := fixedSlowRoot.frame_zero seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse q v.1 v.2 fr
+  have z₁ := fixedSlowRoot.frame_zero (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+    seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse q v.1 v.2 fr
     (ker _ (inO hv)).2 h₁
-  have z₂ := fixedSlowRoot.frame_zero seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse q w.1 w.2 fr
+  have z₂ := fixedSlowRoot.frame_zero (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+    seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse q w.1 w.2 fr
     (ker _ (inO hw)).2 h₂
   exact congrArg Prod.snd (one hv hw (Prod.ext rfl (Prod.ext heights (z₁.trans z₂.symm))))
 
 /-- A radial change of left representative differentiates to zero on a root. -/
 theorem markedFrameSection_radial {a : Par} {u : Ang×Nrm x}
     (fr : Fin (2*n-1) → Host → StressCoordinateModel n)
-    (root : markedFrameSection seed D raw z sf ds b lo hi x pulse a fr u=0)
-    (smooth : DifferentiableAt ℝ (markedFrameSection seed D raw z sf ds b lo hi x pulse a fr) u) :
-    fderiv ℝ (markedFrameSection seed D raw z sf ds b lo hi x pulse a fr) u (0,u.2)=0 := by
-  let S := markedFrameSection seed D raw z sf ds b lo hi x pulse a fr
+    (root : markedFrameSection (n := n) (M := M) (pos := pos) (Nmin := Nmin) seed D raw z sf ds b lo hi x pulse a fr u=0)
+    (smooth : DifferentiableAt ℝ (markedFrameSection (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      seed D raw z sf ds b lo hi x pulse a fr) u) :
+    fderiv ℝ (markedFrameSection (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      seed D raw z sf ds b lo hi x pulse a fr) u (0,u.2)=0 := by
+  let S : Ang × Nrm x → Frm := markedFrameSection (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+    seed D raw z sf ds b lo hi x pulse a fr
   let v : Ang×Nrm x := (0,u.2)
   let line (t : ℝ) := u+t•v
   have dl : HasDerivAt line v 0 := by
-    simpa only [line,one_smul] using ((hasDerivAt_id (0:ℝ)).smul_const v).const_add u
+    rw [hasDerivAt_iff_hasFDerivAt,hasFDerivAt_iff_isLittleOTVS]
+    refine (Asymptotics.IsLittleOTVS.zero _ _).congr_left fun t => ?_
+    change (0 : Ang × Nrm x) = (u+t•v) - (u+(0:ℝ)•v) - (t-0)•v
+    simp
   have dj : HasFDerivAt S (fderiv ℝ S u) (line 0) := by
     simpa only [line,zero_smul,add_zero] using smooth.hasFDerivAt
   have eq (t : ℝ) : S (line t)=0 := by
     have lu : line t=(u.1,(1+t)•u.2) := by
-      apply Prod.ext (by change u.1+t•(0:Ang)=_; simp)
-      change u.2+t•u.2=(1+t)•u.2
-      rw [add_smul,one_smul]
+      refine Prod.ext ?_ ?_
+      · change u.1+t•(0:Ang)=u.1
+        rw [smul_zero,add_zero]
+      · change u.2+t•u.2=(1+t)•u.2
+        rw [add_smul,one_smul]
     rw [lu]
     funext j
-    change (∑ i, frameOptionalRow D raw z sf ds b x fr i (extChartAt Iₘ x x,u.1,pulse.val) (Pi.single j 1) *
+    change (∑ i, frameOptionalRow (I := Iₘ) D raw z sf ds b x fr i (extChartAt Iₘ x x,u.1,pulse.val) (Pi.single j 1) *
       inner ℝ ((1+t)•u.2) (seed.parameterNormal x (a i) (integerEnergyValue z.oldRows (fun j => (u.1 j : Real.Angle)) i)))=0
     simp only [real_inner_smul_left]
     calc
@@ -192,9 +209,11 @@ theorem markedFrameSection_radial {a : Par} {u : Ang×Nrm x}
         apply Finset.sum_congr rfl
         intro i _
         ring
-      _=0 := by change (1+t)*(markedFrameSection seed D raw z sf ds b lo hi x pulse a fr u j)=0
-                rw [root,Pi.zero_apply,mul_zero]
-  exact (dj.comp_hasDerivAt 0 dl).unique ((hasDerivAt_const (0:ℝ) (0:Frm)).congr_of_eventuallyEq (Filter.Eventually.of_forall eq))
+      _=0 := by rw [show S u=0 from root,Pi.zero_apply,mul_zero]
+  have ray : HasDerivAt (fun t : ℝ => S (line t)) (fderiv ℝ S u v) 0 := dj.comp_hasDerivAt 0 dl
+  exact ray.unique ((hasDerivAt_const (0:ℝ) (0:Frm)).congr_of_eventuallyEq (Filter.Eventually.of_forall eq))
+
+end Material
 
 /-- In an augmented chart a zero mark derivative is exactly the radial
 direction, since subtraction of the normalized radial component kills
@@ -221,3 +240,4 @@ theorem simple_of_fixed_height {A V F : Type*} [NormedAddCommGroup A] [NormedSpa
 #print axioms simpleRoot_local_separation
 #print axioms markedFrameSection_radial
 end CriticalEmbedding.Coefficients.FlagStarRows
+
