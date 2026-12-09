@@ -24,8 +24,8 @@ open Installation Installation.FirstJetClass Installation.PolarGap Correction.Ph
 set_option maxHeartbeats 1000000
 set_option synthInstance.maxHeartbeats 120000
 
-variable {n q : ℕ} {M ι : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
-  [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype ι]
+variable {n q : ℕ} {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype «ι»]
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,X)
@@ -57,10 +57,10 @@ private theorem scaled_row_gain {d : ℕ} (hd : 1 ≤ d) {ell b Δ v K : ℝ}
 /-- A fixed finite covector family prices all its integer labels. The
 actual affine phases are smooth on the active observation body and
 satisfy the carrier's derivative estimate with its own factor Δ. -/
-theorem CorrectionSourceObservation.carrier_phase_prices {A : BufferedScalarAtlas ι n M}
+theorem CorrectionSourceObservation.carrier_phase_prices {A : BufferedScalarAtlas «ι» n M}
     {B : TransferBlock} {N : ℕ} (paid : CorrectionSourceObservation A B N) {τ : Type*} [Fintype τ]
-    (label : τ →₀ ℤ) (chart : τ → ι) (ξ : τ → X →L[ℝ] ℝ) (offset : τ → ℝ)
-    (c : ι → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1) (i : ι)
+    (label : τ →₀ ℤ) (chart : τ → «ι») (ξ : τ → X →L[ℝ] ℝ) (offset : τ → ℝ)
+    (c : «ι» → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1) (i : «ι»)
     (Ω Z : Set X) (hZ : Z ⊆ Ω) (hΩ : Ω ⊆ A.observationSet c s i)
     (active : ∀ z ∈ Ω, ∀ l ∈ label.support, chart l ∈ A.part.fintsupport ((A.nativeCharts c s i).symm z))
     (ell Δ : ℝ) (hell : 0 ≤ ell) (hell1 : ell ≤ 1) (window : ell ≤ Δ) :
@@ -96,24 +96,24 @@ theorem CorrectionSourceObservation.carrier_phase_prices {A : BufferedScalarAtla
 /-- Read the global rescaled comparison in the very chart supplied to
 the carrier. Its squared Gram floor and all consecutive position rows
 are generated from the same physical smoothing pair. -/
-theorem PhysicalCorrectionOrderAt.carrier_map_prices {A : BufferedScalarAtlas ι n M} {c : ι → X}
+theorem PhysicalCorrectionOrderAt.carrier_map_prices {A : BufferedScalarAtlas «ι» n M} {c : «ι» → X}
     {s : {r : ℝ // 0 < r}} (hs : (s : ℝ) ≤ 1) {B : ℕ → TransferBlock} {g : Reference.Draft.Metric n M}
     {F : M → Y} {μ L α ρ : ℝ} {r N : ℕ} {p : State} (hα : 0 < α)
-    (source : PhysicalCorrectionOrderAt A c s B g F μ L α ρ r N p) (i : ι) (Ω Z : Set X)
+    (source : PhysicalCorrectionOrderAt A c s B g F μ L α ρ r N p) (i : «ι») (Ω Z : Set X)
     (hZ : Z ⊆ Ω) (hΩ : Ω ⊆ A.observationSet c s i) (ell : ℝ) (hell : 0 ≤ ell)
     (window : ell ≤ p.width*p.amplitude^(B r).ε) :
     let b := p.width*p.amplitude^(B r).ε
     let σ := (s : ℝ)*μ
-    let D := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
+    let «D» := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
     let G := TransferAtlas.ofBufferedScalarAtlas A c s hs
-    let Q := smoothedCorrectionPair (B r).grade b G.part G.chart G.cutoff p.position D
+    let Q := smoothedCorrectionPair (B r).grade b G.part G.chart G.cutoff p.position «D»
     let Fbar := installedPosition F Q.1 σ
     let globalG := (s : ℝ)⁻¹ • Fbar
     let localG := globalG ∘ ((G.chart i).symm : X → M)
     ContDiffOn ℝ ∞ localG Ω ∧ (∀ z ∈ Ω, Function.Injective (fderiv ℝ localG z)) ∧
       (∀ z ∈ Z, ∀ v : X, α^2*‖v‖^2 ≤ ‖fderiv ℝ localG z v‖^2) ∧
       ∀ j ≤ N, ∀ z ∈ Z, ell^j*‖iteratedFDeriv ℝ (j+1) localG z‖ ≤ max L 1 := by
-  intro b σ D G Q Fbar globalG localG
+  intro b σ «D» G Q Fbar globalG localG
   let centered := nativePosition (Fbar ∘ ((A.chart i).symm : X → M)) (c i) s
   have tables := source.native_source hs
   have smooth (z : X) (hz : z ∈ Ω) : ContDiffAt ℝ ∞ localG z :=
@@ -158,18 +158,18 @@ theorem PhysicalCorrectionOrderAt.carrier_map_prices {A : BufferedScalarAtlas ι
 
 /-- The first carrier of the previously booked source has the specialization
 N = nextGrade + 3 of the same global comparison estimate. -/
-theorem PhysicalCorrectionSourceAt.carrier_map_prices {A : BufferedScalarAtlas ι n M} {c : ι → X}
+theorem PhysicalCorrectionSourceAt.carrier_map_prices {A : BufferedScalarAtlas «ι» n M} {c : «ι» → X}
     {s : {r : ℝ // 0 < r}} (hs : (s : ℝ) ≤ 1) {B : ℕ → TransferBlock} {g : Reference.Draft.Metric n M}
     {F : M → Y} {μ L α ρ : ℝ} {r : ℕ} {p : State} (hα : 0 < α)
-    (source : PhysicalCorrectionSourceAt A c s B g F μ L α ρ r p) (i : ι) (Ω Z : Set X)
+    (source : PhysicalCorrectionSourceAt A c s B g F μ L α ρ r p) (i : «ι») (Ω Z : Set X)
     (hZ : Z ⊆ Ω) (hΩ : Ω ⊆ A.observationSet c s i) (ell : ℝ) (hell : 0 ≤ ell)
     (window : ell ≤ p.width*p.amplitude^(B r).ε) :
     let N := (B (r+1)).grade+3
     let b := p.width*p.amplitude^(B r).ε
     let σ := (s : ℝ)*μ
-    let D := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
+    let «D» := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
     let G := TransferAtlas.ofBufferedScalarAtlas A c s hs
-    let Q := smoothedCorrectionPair (B r).grade b G.part G.chart G.cutoff p.position D
+    let Q := smoothedCorrectionPair (B r).grade b G.part G.chart G.cutoff p.position «D»
     let Fbar := installedPosition F Q.1 σ
     let globalG := (s : ℝ)⁻¹ • Fbar
     let localG := globalG ∘ ((G.chart i).symm : X → M)
@@ -183,7 +183,7 @@ theorem PhysicalCorrectionSourceAt.carrier_map_prices {A : BufferedScalarAtlas �
 is elected with the initial graph. The displacement prices have exponent
 j−1 at order j+2. The separately supplied two low terminal derivatives
 are absolute, and the proof keeps the material scale of the installation. -/
-theorem installed_carrier_reference_hessian (A : BufferedScalarAtlas ι n M) (c : ι → X)
+theorem installed_carrier_reference_hessian (A : BufferedScalarAtlas «ι» n M) (c : «ι» → X)
     (s : {r : ℝ // 0 < r}) (F V : ℕ → M → Y) (slope : ℕ → ℝ) (t N : ℕ)
     (step : ∀ i < t, F (i+1) = F i + ((s : ℝ)*slope i) • V i)
     (raw : ContMDiff IM IY ∞ (F 0)) (smooth : ∀ i < t, ContMDiff IM IY ∞ (V i))
@@ -230,7 +230,7 @@ theorem installed_carrier_reference_hessian (A : BufferedScalarAtlas ι n M) (c 
 /-- After the first block, all the refined raw Hessian rows are priced on
 the already attained reference itself. The zero- and first-order Hessian
 rows continue to use its two absolute native bounds. -/
-theorem exists_later_carrier_reference_hessian (A : BufferedScalarAtlas ι n M) (c : ι → X)
+theorem exists_later_carrier_reference_hessian (A : BufferedScalarAtlas «ι» n M) (c : «ι» → X)
     (s : {r : ℝ // 0 < r}) (F : M → Y) (smooth : ContMDiff IM IY ∞ F) (R : ℝ)
     (low : NativeReferenceSecondThird A c s R F) (N : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∃ cap : ℝ, 0 < cap ∧ ∀ (h u : ℝ), 0 < h → h ≤ cap → 0 < u → u ≤ 1 →
@@ -258,13 +258,13 @@ theorem exists_later_carrier_reference_hessian (A : BufferedScalarAtlas ι n M) 
 /-- TB09 prices the Hessian of the actual divided change. The atlas buys
 N+2 chart jets independently of the transfer block. The kernel order
 and physical width of the two-component smoothing are unchanged. -/
-theorem exists_actual_carrier_displacement_hessian (A : BufferedScalarAtlas ι n M) (m N : ℕ) :
-    ∃ K : ℝ, 0 < K ∧ ∀ (ρ : ℝ), 0 ≤ ρ → ∀ (c : ι → X) (s : {r : ℝ // 0 < r}), (s : ℝ) ≤ 1 →
+theorem exists_actual_carrier_displacement_hessian (A : BufferedScalarAtlas «ι» n M) (m N : ℕ) :
+    ∃ K : ℝ, 0 < K ∧ ∀ (ρ : ℝ), 0 ≤ ρ → ∀ (c : «ι» → X) (s : {r : ℝ // 0 < r}), (s : ℝ) ≤ 1 →
       ∀ (μ b : ℝ), 0 < μ → 0 < b → b ≤ 1 → 2*b ≤ A.radius →
       ∀ (F W : M → Y) (hW : ContMDiff IM IY ∞ W), ‖A.lowPosition c s W hW‖ ≤ ρ →
-      ∀ (D : SymmetricTensorSection (I := IM) (M := M)) (i : ι) (Ω : Set X), IsOpen Ω →
+      ∀ («D» : SymmetricTensorSection (I := IM) (M := M)) (i : «ι») (Ω : Set X), IsOpen Ω →
         Ω ⊆ A.observationSet c s i →
-        let Q := smoothedCorrectionPair m ((s : ℝ)*b) A.part A.chart A.cutoff W D
+        let Q := smoothedCorrectionPair m ((s : ℝ)*b) A.part A.chart A.cutoff W «D»
         let Fbar := installedPosition F Q.1 ((s : ℝ)*μ)
         let f := nativePosition (F ∘ ((A.chart i).symm : X → M)) (c i) s
         let fbar := nativePosition (Fbar ∘ ((A.chart i).symm : X → M)) (c i) s
@@ -272,21 +272,21 @@ theorem exists_actual_carrier_displacement_hessian (A : BufferedScalarAtlas ι n
         ∀ j ≤ N, ∀ z ∈ Ω, b^(j-1) * ‖iteratedFDeriv ℝ j (ShapeResponse.rawHessian u) z‖ ≤ K*ρ := by
   obtain ⟨P,T,hP,hT,prices⟩ := A.exists_native_observation_prices (N+2)
   obtain ⟨K,hK,bound⟩ := ThirdBatch09.exists_smoothed_comparison_refined_hessian_jets (n := n) (M := M)
-    m N (Fintype.card ι) P T hP (zero_le_one.trans hT)
+    m N (Fintype.card «ι») P T hP (zero_le_one.trans hT)
   refine ⟨K,hK,?_⟩
-  intro ρ hρ c s hs μ b hμ hb hb1 hbuf F W hW low D i Ω hΩ body Q Fbar f fbar u
+  intro ρ hρ c s hs μ b hμ hb hb1 hbuf F W hW low «D» i Ω hΩ body Q Fbar f fbar u
   let G := TransferAtlas.ofBufferedScalarAtlas A c s hs
   have table := (A.lowPosition_norm_le_iff c s W hW hρ).mp low
-  have old (a : ι) (j : ℕ) (hj : j ≤ 3) (z : X) (hz : z ∈ atlasTaylorWindow G.part G.chart a G.radius) :=
+  have old (a : «ι») (j : ℕ) (hj : j ≤ 3) (z : X) (hz : z ∈ atlasTaylorWindow G.part G.chart a G.radius) :=
     table a j hj z (A.native_window_subset_cutoff c s hs a (subset_closure hz))
   have target : Ω ⊆ (G.chart i).target := body.trans (G.regular i).2.2
-  have jets := bound ρ hρ s μ b A.radius hμ hb hb1 A.radius_pos hbuf ι G.part G.chart G.maximal G.subordinate
+  have jets := bound ρ hρ s μ b A.radius hμ hb hb1 A.radius_pos hbuf «ι» G.part G.chart G.maximal G.subordinate
     G.cutoff (fun a ↦ (G.regular a).1) (fun a ↦ (G.regular a).2.1) (fun a ↦ (G.regular a).2.2)
-    G.plateau F W hW old D (A.chart i) (A.smoothChart i) (c i) Ω hΩ target (fun _ _ ↦ Finset.card_le_univ _)
+    G.plateau F W hW old «D» (A.chart i) (A.smoothChart i) (c i) Ω hΩ target (fun _ _ ↦ Finset.card_le_univ _)
     (fun z hz a ha ↦ (prices c s hs i z (body hz) a ha).1)
     (fun z hz a ha ↦ (prices c s hs i z (body hz) a ha).2)
-  let nativePair := smoothedCorrectionPair m b G.part G.chart G.cutoff W D
-  have same : nativePair = Q := smoothedCorrectionPair_eq_physical A c s m hb W D
+  let nativePair := smoothedCorrectionPair m b G.part G.chart G.cutoff W «D»
+  have same : nativePair = Q := smoothedCorrectionPair_eq_physical A c s m hb W «D»
   intro j hj z hz
   have result := jets j hj z hz
   change b^(j-1)*‖iteratedFDeriv ℝ j (ShapeResponse.rawHessian (μ⁻¹ •
@@ -304,8 +304,8 @@ def carrierTransportedFrame {d : ℕ} (f fbar : X → E d) (frame : X → E q �
 /-- Centering subtracts one constant vector. Even as total functions,
 the tangent field, normal projection, projected Hessian, polar frame and
 strengthened shape row are therefore those of the carrier's global map. -/
-theorem carrier_native_rows_eq_global (A : BufferedScalarAtlas ι n M) (c : ι → X)
-    (s : {r : ℝ // 0 < r}) (F Fbar : M → Y) (i : ι) (μ : ℝ)
+theorem carrier_native_rows_eq_global (A : BufferedScalarAtlas «ι» n M) (c : «ι» → X)
+    (s : {r : ℝ // 0 < r}) (F Fbar : M → Y) (i : «ι») (μ : ℝ)
     (frame : X → E q →L[ℝ] Y) (strength : X → E q →L[ℝ] E q) :
     let native := fun (H : M → Y) ↦ nativePosition (H ∘ ((A.chart i).symm : X → M)) (c i) s
     let chartMap := fun (H : M → Y) ↦ ((s : ℝ)⁻¹ • H) ∘ ((A.nativeCharts c s i).symm : X → M)
