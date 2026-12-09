@@ -216,14 +216,16 @@ theorem elect_graphs_with_elected_debit
           ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B' V ∧
           (∀ y∈V,∀ i,(∀ u,energyColumnOperator (B' y i) u∈Nrm y.1) ∧ ‖B' y i‖=R i y) ∧
           (∀ (y : Slo) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-            (nativeGoodPairArrow «D» actual z m ρ sf θ d ds δ C code ε' y.1 y.2 E.fourier
+            (nativeGoodPairArrow (f := f) «D» actual z m ρ sf θ d ds δ C code ε' y.1 y.2 E.fourier
               (fun i => R i (y.1,y.2.val))))) ∧
           ∃ spray' : NativePhysicalSprayAt «D» actual z m ρ sf θ d ds ε' δ C code (f := f) ord R B',
             (pay ε' R B' spray') ∧
             NativeMovingKernelAtlas «D» actual z m ρ sf θ d ds ε' δ C code (f := f) ord R B' ∧
             ∃ a : ℝ,0<a ∧ ∀ q∈Metric.ball (0:Raw) a,∀ v : UnitMark,
               NativeCurrentKernelGraph «D» actual z m ρ sf θ d ds ε' δ C code (f := f) ord R B' q v := by
-  obtain ⟨η,hη,choose⟩ := elect_original_kernel_graphs (b := b) (seed := seed) (g := g)
+  obtain ⟨η,hη,choose⟩ := elect_original_kernel_graphs (b := b) («D» := «D»)
+    (raw := actual) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds)
+    (δ := δ) (C := C) (code := code) (f := f) (seed := seed) (g := g)
     ord hn href imm hf hflag hsite hinner win
   obtain ⟨hn',sep⟩ := candidate.2.2.2.2.2
   refine ⟨η,hη,?_⟩
