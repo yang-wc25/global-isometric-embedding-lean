@@ -73,9 +73,13 @@ theorem allPairsCubicFailure_smul_iff {E I : Type*} [AddCommGroup E] [Module ℝ
       change kernelForm W C q (t • u) v = t • kernelForm W C q u v
       rw [map_smul] <;> rfl
     simp [he,ht]
-  let failure (L : Submodule ℝ C.ker) (R : Submodule ℝ X) :=
-    ∀ z : Fin 2 → ℂ ⊗[ℝ] R, Submodule.span ℂ (range (fun i => complexLabelCubicTensor R
-      ((kernelForm W C).comp L.subtype) (β i) (mask i) z)) ≠ ⊤
+  letI : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+  letI : AddCommGroup C.ker := Module.addCommMonoidToAddCommGroup ℝ
+  let failure (L : Submodule ℝ C.ker) (R : Submodule ℝ X) : Prop :=
+    letI : AddCommGroup L := Module.addCommMonoidToAddCommGroup ℝ
+    let F : L →ₗ[ℝ] LinearMap.BilinForm ℝ X := (kernelForm W C).comp L.subtype
+    ∀ z : Fin 2 → ℂ ⊗[ℝ] R, Submodule.span ℂ (range (fun i =>
+      complexLabelCubicTensor (L := ↥L) R F (β i) (mask i) z)) ≠ ⊤
   change failure (leftAt W C (t • u)) (rightAt W C (t • u)) ↔
     failure (leftAt W C u) (rightAt W C u)
   rw [hl,hr]

@@ -20,7 +20,8 @@ variable {X E : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensi
   [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
   (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E)
 
-local instance : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+local instance directionTupleNeighborhoodHeldFormsAddCommGroup : AddCommGroup W :=
+  Module.addCommMonoidToAddCommGroup ℝ
 
 private def tupleReadingCoordinates :
     X →L[ℝ] X →L[ℝ] CubicKernelCoordinates (Module.Dual ℝ W) :=
@@ -58,13 +59,15 @@ theorem projective_tuple_independence_persists {G r : ℕ} (u : Fin G → X)
   have hlc : ContinuousAt left u := by
     apply continuousAt_pi.mpr
     intro k
-    exact (hqs k.1 k.2).continuousAt.comp (continuous_apply k.1).continuousAt
+    exact (hqs k.1 k.2).continuousAt.comp u (continuous_apply k.1).continuousAt
   have hrc : ContinuousAt right u := by
     apply continuousAt_pi.mpr
     intro k
-    have hc := (hvs k.1 k.2).continuousAt.comp (continuous_apply k.1).continuousAt
-    exact ((tupleReadingCoordinates W).continuous.continuousAt.comp
-      (continuous_apply k.1).continuousAt).clm_apply (er.symm.toContinuousLinearEquiv.continuous.continuousAt.comp hc)
+    have hc : ContinuousAt (fun y : Fin G → X => v k.1 (y k.1) k.2) u :=
+      (hvs k.1 k.2).continuousAt.comp u (continuous_apply k.1).continuousAt
+    exact ((tupleReadingCoordinates W).continuous.continuousAt.comp u
+      (continuous_apply k.1).continuousAt).clm_apply
+        (er.symm.toContinuousLinearEquiv.continuous.continuousAt.comp u hc)
   have hl0 : LinearIndependent ℝ (left u) := by
     have he : left u = fun k : Fin G × Fin r => el (L k.1 k.2:C.ker) := funext fun k => hq k.1 k.2
     rw [he]
@@ -96,12 +99,17 @@ theorem projective_tuple_independence_persists {G r : ℕ} (u : Fin G → X)
   · have he : (fun k : Fin G × Fin r => el (L' k.1 k.2:C.ker)) = left y := by
       funext k
       rw [hL',el.apply_symm_apply]
-    exact he.symm ▸ hyl
+    change LinearIndependent ℝ (fun k : Fin G × Fin r => el (L' k.1 k.2 : C.ker))
+    rw [he]
+    exact hyl
   · have he : (fun k : Fin G × Fin r => ew (materialDirectionReading W (y k.1) (R' k.1 k.2))) = right y := by
       funext k
       rw [hR']
       rfl
-    exact he.symm ▸ hyr
+    change LinearIndependent ℝ (fun k : Fin G × Fin r =>
+      ew (materialDirectionReading W (y k.1) (R' k.1 k.2)))
+    rw [he]
+    exact hyr
 
 /-- A nonempty open subset of the full product of direction parameters
 consists of eligible tuples at the same original material kernel. -/
@@ -131,7 +139,7 @@ theorem exists_open_independent_projective_direction_tuples
   let F := fun z : Fin G → RealChartSpace d => fun i => φ (z i)
   have he : F z₀ = u := funext hφ₀
   have hc : ContinuousAt F z₀ := continuousAt_pi.mpr fun i =>
-    (hφ.continuousOn.continuousAt (hU.mem_nhds (hz₀ i))).comp (continuous_apply i).continuousAt
+    (hφ.continuousOn.continuousAt (hU.mem_nhds (hz₀ i))).comp z₀ (continuous_apply i).continuousAt
   have hreg := projective_tuple_independence_persists W C u (fun i => (p i).left) (fun i => (p i).right) hl hr
   have htend : Tendsto F (𝓝 z₀) (𝓝 u) := by rw [← he]; exact hc.tendsto
   have hnear := htend.eventually hreg
@@ -161,3 +169,4 @@ theorem exists_open_independent_projective_direction_tuples
     exact (hlevel (z i) (ha.1 i)).trans ((hφ₀ i) ▸ (hlevel (z₀ i) (hz₀ i))).symm
 
 end CriticalEmbedding.SignedPencils.P03
+

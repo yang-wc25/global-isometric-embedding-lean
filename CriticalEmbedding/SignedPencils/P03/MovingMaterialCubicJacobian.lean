@@ -25,6 +25,14 @@ section Forms
 variable {X Z : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Z] [NormedSpace ℝ Z]
 
+private abbrev materialCubicMapNorm (E F : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] : NormedAddCommGroup (E →L[ℝ] F) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := E) (F := F)
+
+private abbrev materialCubicMapSpace (E F : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] : NormedSpace ℝ (E →L[ℝ] F) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := E) (F := F)
+
 abbrev MaterialCubicOperator (Z X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] :=
   Z →L[ℝ] X →L[ℝ] X →L[ℝ] ℝ
@@ -52,6 +60,26 @@ theorem materialCubicRow_apply (T : MaterialCubicOperator Z X) (q : Z) (x y : X)
     (materialCubicRow T q : LinearMap.BilinForm ℝ X) x y = T q x y := rfl
 
 end Forms
+
+private abbrev materialCubicOperatorNorm (Z X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] : NormedAddCommGroup (MaterialCubicOperator Z X) := by
+  letI := materialCubicMapNorm X ℝ
+  letI := materialCubicMapSpace X ℝ
+  letI := materialCubicMapNorm X (X →L[ℝ] ℝ)
+  letI := materialCubicMapSpace X (X →L[ℝ] ℝ)
+  exact materialCubicMapNorm Z (X →L[ℝ] X →L[ℝ] ℝ)
+
+attribute [local instance 2300] materialCubicOperatorNorm
+
+private abbrev materialCubicOperatorSpace (Z X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] : NormedSpace ℝ (MaterialCubicOperator Z X) := by
+  letI := materialCubicMapNorm X ℝ
+  letI := materialCubicMapSpace X ℝ
+  letI := materialCubicMapNorm X (X →L[ℝ] ℝ)
+  letI := materialCubicMapSpace X (X →L[ℝ] ℝ)
+  exact materialCubicMapSpace Z (X →L[ℝ] X →L[ℝ] ℝ)
+
+attribute [local instance 2300] materialCubicOperatorSpace
 
 section Readings
 

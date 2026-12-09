@@ -129,14 +129,27 @@ contains the full section of the same kernel in the original chart. -/
 def sharedGrassmannSection (ρ : E →L[ℝ] (J → ℝ)) (v : J → E) : (J → ℝ) →L[ℝ] E :=
   (commonColumnOperator v).comp (ρ.comp (commonColumnOperator v)).inverse
 
+private theorem normalizedColumnField_smooth
+    {A K : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]
+    (ρ : E →L[ℝ] K) (col : A → K →L[ℝ] E) (hc : ContDiff ℝ ∞ col) :
+    ContDiffOn ℝ ∞ (fun x => (col x).comp (ρ.comp (col x)).inverse)
+      {x | (ρ.comp (col x)).IsInvertible} := by
+  let block (x : A) : K →L[ℝ] K := ρ.comp (col x)
+  have hb : ContDiff ℝ ∞ block := contDiff_const.clm_comp hc
+  intro x hx
+  have invertible : (block x).IsInvertible := hx
+  have outer : ContDiffAt ℝ ∞
+      (ContinuousLinearMap.inverse : (K →L[ℝ] K) → (K →L[ℝ] K)) (block x) :=
+    invertible.contDiffAt_map_inverse
+  have inner : ContDiffAt ℝ ∞ (fun y => (block y).inverse) x := outer.comp x hb.contDiffAt
+  exact (hc.contDiffAt.clm_comp inner).contDiffWithinAt
+
 theorem sharedGrassmannSection_smooth (ρ : E →L[ℝ] (J → ℝ)) :
     ContDiffOn ℝ ∞ (sharedGrassmannSection ρ) (sharedGrassmannFrameOpen ρ) := by
-  have h : ContDiff ℝ ∞ (fun v : J → E => ρ.comp (commonColumnOperator v)) :=
-    contDiff_const.clm_comp (commonColumnOperator (J := J) (E := E)).contDiff
-  intro v hv
-  exact ((commonColumnOperator (J := J) (E := E)).contDiff.contDiffAt.clm_comp
-    ((show (ρ.comp (commonColumnOperator v)).IsInvertible from hv).contDiffAt_map_inverse.comp v
-      h.contDiffAt)).contDiffWithinAt
+  unfold sharedGrassmannSection sharedGrassmannFrameOpen
+  exact normalizedColumnField_smooth ρ (commonColumnOperator (J := J) (E := E))
+    (commonColumnOperator (J := J) (E := E)).contDiff
 
 /-- The recovered section equals the original graph section as a map,
 even though both the direction axes and all four frames have moved. -/
