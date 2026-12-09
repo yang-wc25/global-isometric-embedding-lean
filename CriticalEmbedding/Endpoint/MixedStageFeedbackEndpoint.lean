@@ -631,4 +631,82 @@ theorem UniformFeedbackContinuation.execute_mixed_stages
   exact material analytic price positiveCap first priced table measured source hessian
 
 end Stages
+
+section PaidStages
+
+variable {κ : Type*} [DecidableEq κ] [T2Space M] [CompactSpace M]
+
+/-- At each reached state the source, pass rows and first-block Hessian
+are read before choosing its windows and the three paid returns. -/
+def ReachedPaidFeedbackStages (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
+    (depth : ℕ → ℕ) (g : MetricData) (Fstar : M → Y) (smooth : ContMDiff IM IY ∞ Fstar)
+    (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
+    (K fee : ℕ → Fin 4 → ℝ≥0) (analytic : ℕ → ℝ) (sampling : (r : ℕ) → PhysicalFeedbackParameters n r)
+    (ρ : ℝ) (hρ : 0 < ρ) (h : ℝ) (hp : 0 < h) (hsmall : h < 1) (L α rowPrice : ℝ) : Prop :=
+  let κβ := fun r ↦ (sampling r).β
+  let σ := (s : ℝ)*μ
+  let cap := finiteExitCap A B analytic ρ hρ
+  let D := finiteExitSystem A c s hs B.block g Fstar σ κβ cap ρ
+  let record := ExecutedQuarticWeights A c s hs B.block g Fstar σ K fee κβ
+  ∀ r p, D.Reached record (PhysicalIterationState.first h hp hsmall) r p →
+    D.standard r p → p.amplitude ≤ cap r → ‖p.low A c s‖ < ρ →
+    PhysicalCorrectionOrderAt A c s B.block g Fstar μ L α ρ r (allQuarticOrders B depth r) p →
+    QuarticFeedbackPassRows A B depth c s hs g Fstar μ ρ r p →
+    IncomingReferenceRows A B.block c s Fstar (fun _ _ ↦ rowPrice) (fun _ _ ↦ rowPrice) r p →
+    FirstBlockFeedbackHessianAt A B (allQuarticOrders B depth) c s Fstar r p →
+    ∃ windows : FeedbackMaterialWindows A κ,
+      Nonempty (PaidFeedbackStages
+        (reachedMixedPhysicalSite A B c s hs g Fstar smooth μ hμ hμ₁ r (sampling r) p windows)
+        (B.block (r+1)).grade (depth r) (K r) (fee r))
+
+/-- Use the four prices of the stages selected on this reached prefix. -/
+theorem finiteFeedbackPricedQuarticProvider_of_paid_stages
+    {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {depth : ℕ → ℕ}
+    {g : MetricData} {Fstar : M → Y} {smooth : ContMDiff IM IY ∞ Fstar}
+    {μ : ℝ} {hμ : 0 < μ} {hμ₁ : μ ≤ 1} {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
+    {K fee : ℕ → Fin 4 → ℝ≥0} {analytic : ℕ → ℝ} {sampling : (r : ℕ) → PhysicalFeedbackParameters n r}
+    {ρ : ℝ} {hρ : 0 < ρ} {h : ℝ} {hp : 0 < h} {hsmall : h < 1} {L α rowPrice : ℝ}
+    (supply : ReachedPaidFeedbackStages (κ:=κ) A B depth g Fstar smooth
+      μ hμ hμ₁ c s hs K fee analytic sampling ρ hρ h hp hsmall L α rowPrice) :
+    FiniteFeedbackPricedQuarticProvider A B (allQuarticOrders B depth) g Fstar μ c s hs K fee analytic
+      (fun r ↦ (sampling r).β) ρ hρ h hp hsmall L α rowPrice := by
+  intro r p reached std entry low source rows hessian
+  obtain ⟨windows,⟨stages⟩⟩ := supply r p reached std entry low source
+    (quarticFeedbackPassRows_of_source hs source) rows hessian
+  exact ⟨stages.weights, reached_priced_quartic_weights_of_paid_stages A B c s hs g Fstar smooth μ hμ hμ₁
+    r (depth r) (sampling r) p (K r) (fee r) windows stages⟩
+
+/-- Expose the cap and measured rows chosen by the installation before asking
+for a paid stage supply. The recorded series starts at its original amplitude. -/
+theorem UniformFeedbackPricedContinuation.with_paid_stages
+    {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {depth : ℕ → ℕ}
+    {g : MetricData} {Fstar : M → Y} (smooth : ContMDiff IM IY ∞ Fstar)
+    {μ : ℝ} (hμ : 0 < μ) (hμ₁ : μ ≤ 1) {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
+    {K fee : ℕ → Fin 4 → ℝ≥0} {initial : ℕ → ℝ} {positive : ∀ r, 0 < initial r}
+    {sampling : (r : ℕ) → PhysicalFeedbackParameters n r} {ρ : ℝ} {hρ : 0 < ρ} {L α : ℝ}
+    (installed : UniformFeedbackPricedContinuation A B (allQuarticOrders B depth) g Fstar μ c s hs K fee
+      initial (fun r ↦ (sampling r).β) positive ρ hρ L α) :
+    let h := installedQuarticAmplitude A B initial ρ hρ
+    let seed := installedQuarticAmplitude_spec A B initial positive ρ hρ
+    ∃ (analytic : ℕ → ℝ) (rowPrice : ℝ), (∀ r, 0 < analytic r ∧ analytic r ≤ initial r) ∧
+      analytic 0 = initial 0 ∧ installedQuarticAmplitude A B analytic ρ hρ = h ∧ 0 ≤ rowPrice ∧
+      EndpointReferenceTable A B c s Fstar analytic ρ hρ ∧
+      InstalledReferenceRows A B.block c s Fstar h (fun _ _ ↦ rowPrice) (fun _ _ ↦ rowPrice) ∧
+      EndpointCorrectionOrderReader A B (allQuarticOrders B depth) c s hs g Fstar μ L α h analytic ρ hρ ∧
+      FeedbackReferenceTables A c s Fstar h (B.block 0).ε (allQuarticOrders B depth 0) ∧
+      (ReachedPaidFeedbackStages (κ:=κ) A B depth g Fstar smooth μ hμ hμ₁ c s hs K fee
+        analytic sampling ρ hρ h seed.1 seed.2.1 L α rowPrice →
+        UniformFeedbackPhysicalSeries A B (allQuarticOrders B depth) g Fstar μ c s hs K fee
+          analytic (fun r ↦ (sampling r).β) ρ hρ h seed.1 seed.2.1 L α rowPrice) := by
+  intro h seed
+  obtain ⟨analytic,rowPrice,caps,atZero,same,priced,reference,rows,reader,hessian,run⟩ := installed
+  have held : FeedbackReferenceTables A c s Fstar h (B.block 0).ε (allQuarticOrders B depth 0) := by
+    rw [← same]
+    exact hessian
+  refine ⟨analytic,rowPrice,caps,atZero,same,priced,reference,rows,reader,held,?_⟩
+  intro stages
+  exact run (finiteFeedbackPricedQuarticProvider_of_paid_stages (κ:=κ) (sampling:=sampling) stages)
+
+end PaidStages
+
 end CriticalEmbedding.Endpoint

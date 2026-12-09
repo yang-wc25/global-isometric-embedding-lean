@@ -496,6 +496,102 @@ def spatialPrimaryReconstruction_of_local_variations (steps : ℕ) (buffer : Pos
   · intro a z hz k hk v w
     exact (paid a v w).budget.2.2 k hk z hz
 
+private def spatialReconstruction_of_priced_projections (steps : ℕ) (buffer : Pos) (E₀ : ℝ≥0) :
+    let scale : Pos := ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩
+    let gain := fun a : slot ↦ (dₛ a:ℝ)^2*((dₛ a:ℝ)/buffer)^steps
+    (∀ a : slot, ∀ z ∈ (Bnode a).body, ∀ v w : X, ∃ O : Set X, IsOpen O ∧ z ∈ O ∧
+      ForcingJet m scale O {z} ((Bnode a).spatialSite.sourceProjection site.reference site.σ v w)
+        (gain a*((E₀:ℝ)*‖v‖*‖w‖))) → rebuild steps buffer E₀ := by
+  intro scale gain leaf
+  let row := fun (a : slot) (v w : X) ↦
+    (gain a)⁻¹ • (Bnode a).spatialSite.sourceProjection site.reference site.σ v w
+  have gainPos (a : slot) : 0 < gain a :=
+    mul_pos (pow_pos (dₛ a).property _) (pow_pos (div_pos (dₛ a).property buffer.property) _)
+  have paid (a : slot) (z : X) (hz : z ∈ (Bnode a).body) (v w : X) :
+      ∃ O : Set X, IsOpen O ∧ z ∈ O ∧ ForcingJet m scale O {z} (row a v w) ((E₀:ℝ)*‖v‖*‖w‖) := by
+    obtain ⟨O,op,mem,native⟩ := leaf a z hz v w
+    have h := ForcingJet.scale op (singleton_subset_iff.mpr mem) (gain a)⁻¹ native
+    exact ⟨O,op,mem,by
+      simpa only [row,abs_of_pos (inv_pos.mpr (gainPos a)),← mul_assoc,inv_mul_cancel₀ (gainPos a).ne',one_mul] using h⟩
+  refine ⟨row,?_,?_,?_⟩
+  · intro a z hz v w
+    have eqn : (Bnode a).spatialSite.sourceProjection site.reference site.σ v w = gain a • row a v w := by
+      simp [row,smul_smul,(gainPos a).ne']
+    exact Filter.Eventually.of_forall (congrFun eqn)
+  · intro a z hz v w
+    obtain ⟨O,op,mem,jet⟩ := paid a z hz v w
+    exact (jet.smooth.contDiffAt (op.mem_nhds mem)).of_le (by simp)
+  · intro a z hz k hk v w
+    obtain ⟨_,_,_,jet⟩ := paid a z hz v w
+    exact jet.budget.2.2 k hk z (mem_singleton z)
+
+/-- The fixed reference has a common velocity price on every native chart
+window, before any material node, error width or tangent pair is chosen. -/
+theorem exists_spatial_reference_velocity_price :
+    ∃ A₀ : ℝ, 0 ≤ A₀ ∧ ∀ i, ∀ x ∈ (site.chart i) '' site.window i, ∀ O ⊆ (site.chart i).target,
+      ForcingJet m ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩ O {x}
+        (fderiv ℝ (site.reference ∘ ((site.chart i).symm : X → M))) A₀ := by
+  let G := fun i ↦ site.reference ∘ ((site.chart i).symm : X → M)
+  let K := fun i ↦ (site.chart i) '' site.window i
+  have compact (i : ι) : IsCompact (K i) :=
+    (site.closed i).isCompact.image_of_continuousOn ((site.chart i).continuousOn.mono (site.inside i))
+  have inside (i : ι) : K i ⊆ (site.chart i).target := by
+    rintro _ ⟨p,hp,rfl⟩
+    exact (site.chart i).map_source (site.inside i hp)
+  have reg (i : ι) : ContDiffOn ℝ ∞ (G i) (site.chart i).target :=
+    (site.smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas
+      (nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale))).contDiffOn
+  obtain ⟨A₀,hA,cap⟩ := exists_compact_coefficient_jet_price K compact G
+    (fun i x hx ↦ (reg i).contDiffAt ((site.chart i).open_target.mem_nhds (inside i hx))) 1 m
+  refine ⟨A₀,hA,?_⟩
+  intro i x hx O fit
+  have dg := ((reg i).fderiv_of_isOpen (site.chart i).open_target (m := ∞) (by simp)).mono fit
+  refine ⟨dg,dg.of_le (by simp),hA,?_⟩
+  intro k hk y hy
+  have small : site.δ ≤ 1 := Real.rpow_le_one site.positive.le site.small site.exponent_nonneg
+  rw [mem_singleton_iff.mp hy,norm_iteratedFDeriv_fderiv]
+  exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ (Real.rpow_nonneg site.positive.le _) small)).trans
+    (cap i k hk x hx)
+
+/-- Add the paid profile remainder to the forward projection at the same
+spatial node, with a reference price uniform on the original chart windows. -/
+theorem exists_spatialPrimaryReconstruction_of_position_remainders (steps : ℕ) (buffer : Pos) :
+    ∃ A₀ : ℝ, 0 ≤ A₀ ∧ ∀ (forward error : ℝ≥0) (T : slot → FixedGaussianSite n M),
+    (∀ a, (T a).chart = (Bnode a).spatialSite.chart) →
+    let scale : Pos := ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩
+    let gain := fun a : slot ↦ (dₛ a:ℝ)^2*((dₛ a:ℝ)/buffer)^steps
+    (∀ a : slot, ∀ z ∈ (Bnode a).body, ∃ O : Set X, ∃ ell : Pos, ∃ E : ℝ,
+      IsOpen O ∧ z ∈ O ∧ O ⊆ (Bnode a).spatialSite.chart.target ∧ site.δ ≤ ell ∧
+      ForcingJet (m+1) ell O {z} ((Bnode a).spatialSite.localReal-(T a).localReal) E ∧
+      |site.σ⁻¹|*((2:ℝ)^(m+1)*A₀*(E/(ell:ℝ))) ≤ gain a*(error:ℝ) ∧
+      ∀ v w : X, ForcingJet m scale O {z} ((T a).sourceProjection site.reference site.σ v w)
+        (gain a*((forward:ℝ)*‖v‖*‖w‖))) →
+    Nonempty (rebuild steps buffer (forward+error)) := by
+  obtain ⟨A₀,hA,refPrice⟩ := exists_spatial_reference_velocity_price site m
+  refine ⟨A₀,hA,?_⟩
+  intro forward error T chart scale gain leaf
+  refine ⟨spatialReconstruction_of_priced_projections R A site ν source center radius param target window m
+    steps buffer (forward+error) ?_⟩
+  intro a z hz v w
+  obtain ⟨O,ell,E,op,mem,fit,small,positions,fee,base⟩ := leaf a z hz
+  let D := Bnode a
+  have windowPoint : z ∈ (site.chart D.source) '' site.window D.source :=
+    ⟨D.chart.symm z,D.window ⟨z,hz,rfl⟩,D.chart.right_inv (D.target hz)⟩
+  have reference := refPrice D.source z windowPoint O fit
+  have h := primary_projection_of_position_remainder (Bnode a).spatialSite (T a) (chart a)
+    site.reference site.smooth site.σ v w m ell scale small O {z} op (singleton_subset_iff.mpr mem)
+    fit A₀ E (gain a*((forward:ℝ)*‖v‖*‖w‖)) reference positions (base v w)
+  refine ⟨O,op,mem,h.increase ?_⟩
+  have pair := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right fee (norm_nonneg v)) (norm_nonneg w)
+  change gain a*((forward:ℝ)*‖v‖*‖w‖)+_ ≤ gain a*((((forward+error:ℝ≥0):ℝ))*‖v‖*‖w‖)
+  rw [NNReal.coe_add]
+  calc
+    _ = gain a*((forward:ℝ)*‖v‖*‖w‖)+
+        (|site.σ⁻¹|*((2:ℝ)^(m+1)*A₀*(E/(ell:ℝ))))*‖v‖*‖w‖ := by ring
+    _ ≤ gain a*((forward:ℝ)*‖v‖*‖w‖)+(gain a*(error:ℝ))*‖v‖*‖w‖ :=
+      add_le_add_left pair _
+    _ = _ := by ring
+
 open Endpoint.PrimaryGaussianTransport CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 in
 open scoped Matrix ComplexOrder Classical in
 /-- Assemble the actual nodes' unit-slope singleton prices. The raw shape
@@ -526,44 +622,24 @@ theorem exists_spatialPrimaryReconstruction_of_cut_prices (steps L : ℕ) (buffe
           false v w number
         ForcingJet m scale O {z} ((Bnode a).spatialSite.sourceProjection site.reference site.σ v w)
           (if live then fee else 0)) →
-      rebuild steps buffer E₀ := by
+      Nonempty (rebuild steps buffer E₀) := by
   classical
   obtain ⟨E₀,price⟩ := exists_uniform_divided_cut_price m steps L j g C₁ B₁ c cut C₀ P Q amp V wCap
     hg hC hB hc hcut h₀ hP hQ hAmp hV number pair slots
   refine ⟨E₀,?_⟩
   intro H ξ symm pos innerCut C₂ P₂ Q₂ A₂ W H' ξ' scale ρ damp geometry raw hr widths leaf
-  let gain := fun a : slot ↦ (dₛ a:ℝ)^2*((dₛ a:ℝ)/buffer)^steps
-  let row := fun (a : slot) (v w : X) ↦
-    (gain a)⁻¹ • (Bnode a).spatialSite.sourceProjection site.reference site.σ v w
-  have gainPos (a : slot) : 0 < gain a :=
-    mul_pos (pow_pos (dₛ a).property _) (pow_pos (div_pos (dₛ a).property buffer.property) _)
-  have paid (a : slot) (z : X) (hz : z ∈ (Bnode a).body) (v w : X) :
-      ∃ O : Set X, IsOpen O ∧ z ∈ O ∧ ForcingJet m scale O {z} (row a v w) ((E₀:ℝ)*‖v‖*‖w‖) := by
-    obtain ⟨O,op,mem,jet⟩ := leaf a z hz v w
-    let limit := (E₀:ℝ)*‖v‖*‖w‖
-    have bound := price (H a) (symm a) (pos a) (ξ a) (damp a) (geometry a).1 (geometry a).2
-      (C₂ a) (raw a).1 (P₂ a) (raw a).2.1 (Q₂ a) (raw a).2.2.1 (A₂ a) (raw a).2.2.2
-      (Bnode a).center z scale (dₛ a) buffer (widths a).1 (widths a).2.1 ρ hr (widths a).2.2 v w
-    have normalized : ForcingJet m scale O {z}
-        ((Bnode a).spatialSite.sourceProjection site.reference site.σ v w) (gain a*limit) := by
-      apply jet.increase
-      split
-      · exact bound
-      · exact mul_nonneg (gainPos a).le (mul_nonneg (mul_nonneg E₀.property (norm_nonneg _)) (norm_nonneg _))
-    refine ⟨O,op,mem,?_⟩
-    have h := ForcingJet.scale op (singleton_subset_iff.mpr mem) (gain a)⁻¹ normalized
-    simpa only [row,abs_of_pos (inv_pos.mpr (gainPos a)),← mul_assoc,inv_mul_cancel₀ (gainPos a).ne',one_mul] using h
-  refine ⟨row,?_,?_,?_⟩
-  · intro a z hz v w
-    have eqn : (Bnode a).spatialSite.sourceProjection site.reference site.σ v w = gain a • row a v w := by
-      simp [row,smul_smul,(gainPos a).ne']
-    exact Filter.Eventually.of_forall (congrFun eqn)
-  · intro a z hz v w
-    obtain ⟨O,op,mem,jet⟩ := paid a z hz v w
-    exact (jet.smooth.contDiffAt (op.mem_nhds mem)).of_le (by simp)
-  · intro a z hz k hk v w
-    obtain ⟨_,_,_,jet⟩ := paid a z hz v w
-    exact jet.budget.2.2 k hk z (mem_singleton z)
+  refine ⟨spatialReconstruction_of_priced_projections R A site ν source center radius param target window m
+    steps buffer E₀ ?_⟩
+  intro a z hz v w
+  obtain ⟨O,op,mem,jet⟩ := leaf a z hz v w
+  have bound := price (H a) (symm a) (pos a) (ξ a) (damp a) (geometry a).1 (geometry a).2
+    (C₂ a) (raw a).1 (P₂ a) (raw a).2.1 (Q₂ a) (raw a).2.2.1 (A₂ a) (raw a).2.2.2
+    (Bnode a).center z scale (dₛ a) buffer (widths a).1 (widths a).2.1 ρ hr (widths a).2.2 v w
+  refine ⟨O,op,mem,jet.increase ?_⟩
+  split
+  · exact bound
+  · exact mul_nonneg (mul_nonneg (sq_nonneg _) (pow_nonneg (div_nonneg (dₛ a).property.le buffer.property.le) _))
+      (mul_nonneg (mul_nonneg E₀.property (norm_nonneg _)) (norm_nonneg _))
 
 /-- At both installed bands the elected positive cutoff exponent pays one
 order for every node and every subsequent buffer of size at most one. -/

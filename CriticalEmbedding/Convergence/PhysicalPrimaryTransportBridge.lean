@@ -398,7 +398,226 @@ theorem exists_uniform_divided_cut_price (J s L : ℕ) (j : H₀ ≃ₗ[ℝ] Sym
         (mul_nonneg (pow_nonneg d.property.le _) (add_nonneg hp radius)) (by positivity)
     _ = _ := by change _ = (d:ℝ)^2*p*((2*U*(pair:ℝ))*‖u‖*‖w‖); ring
 
+/-- The mixed strain of the outer-cut position minus the reconstruction
+of the cut covector. The differentiated cutoff is read on the complementary
+Riesz projection of the original tensor at every point of the domain. -/
+theorem reconstructed_cutoff_outer_strain {k : ℕ}
+    (j : H₀ ≃ₗ[ℝ] SymmetricSquare X) (σ α : ℝ) (nz : σ ≠ 0) (G : X → Y)
+    (frame : X → E k →L[ℝ] Y) (str : X → E k →L[ℝ] E k) (O : Set X) (op : IsOpen O)
+    (phys : PhysicalShapeRowSource σ α G frame str O) (imm : ∀ y ∈ O, Injective (fderiv ℝ G y))
+    (hf : ContDiffOn ℝ ∞ frame O) (hs : ContDiffOn ℝ ∞ str O)
+    (normal : ∀ y ∈ O, ∀ v : E k, frame y (str y v) ∈ (LinearMap.range (fderiv ℝ G y).toLinearMap)ᗮ)
+    (θ : X → ℝ) (C : X → X) (hθ : ContDiffOn ℝ ∞ θ O) (hC : ContDiffOn ℝ ∞ C O)
+    (x : X) (hx : x ∈ O) (u w : X) :
+    let V := reconstructedPosition j σ G C frame str
+    let T := reconstructedPosition j σ G (fun y ↦ θ y • C y) frame str
+    let B := physicalMaterialShapeRow j σ G frame str x
+    let R := metricRowRightInverse (InnerProductSpace.toDual ℝ H₀).toContinuousLinearEquiv B
+    let t := j.symm (symmetricSquareProduct X u w)
+    incrementsCoordinateMetricVariation G (fun y ↦ θ y • V y - T y) x u w =
+      (2*σ)*cutoffStress j θ C x (R (B t)) := by
+  intro V T B R t
+  let A := fderiv ℝ G x
+  let v := (InnerProductSpace.toDual ℝ (E k)).symm (reconstructedCoefficient j σ G C frame str x)
+  have ortho := normal x hx v
+  rw [ContinuousLinearMap.orthogonal_range] at ortho
+  change A.adjoint (frame x (str x v)) = 0 at ortho
+  have lower : A.adjoint (V x) = σ • C x := by
+    change A.adjoint (freeGramRightInverse A (σ • C x) + frame x (str x v)) = _
+    rw [map_add, ortho, add_zero]
+    exact (frame_gram_positive_invertible A (imm x hx)).2.2.self_apply_inverse _
+  have pair (a : X) : inner ℝ (fderiv ℝ G x a) (V x) = σ * inner ℝ (C x) a := by
+    calc
+      _ = inner ℝ (A.adjoint (V x)) a :=
+        (real_inner_comm _ _).trans (A.adjoint_inner_left a (V x)).symm
+      _ = _ := by rw [lower, real_inner_smul_left]
+  have rev : inner ℝ (V x) (fderiv ℝ G x w) = σ * inner ℝ (C x) w :=
+    (real_inner_comm _ _).trans (pair w)
+  have stress : 2*cutoffStress j θ C x t =
+      fderiv ℝ θ x u * inner ℝ (C x) w + inner ℝ (C x) u * fderiv ℝ θ x w := by
+    simp only [t, cutoffStress, integerFeedbackStressRead_product, cutoffSymmetricProduct_apply]
+    ring
+  have hd := (hθ.contDiffAt (op.mem_nhds hx)).differentiableAt (by simp)
+  have g := (phys.regular x hx).differentiableAt (by simp)
+  have vreg := (original_primary_metric_projection j σ α nz G C frame str op phys imm hC hf hs normal).1
+  have treg := (original_primary_metric_projection j σ α nz G (fun y ↦ θ y • C y) frame str
+    op phys imm (hθ.smul hC) hf hs normal).1
+  have dv : DifferentiableAt ℝ V x := (vreg.contDiffAt (op.mem_nhds hx)).differentiableAt (by simp)
+  have dt : DifferentiableAt ℝ T x := (treg.contDiffAt (op.mem_nhds hx)).differentiableAt (by simp)
+  have cut := cut_primary_metric_variation j σ α nz G frame str θ C O op phys imm hθ hC hf hs normal x hx u w
+  change incrementsCoordinateMetricVariation G T x u w = θ x * incrementsCoordinateMetricVariation G V x u w +
+    (2*σ)*cutoffStress j θ C x (t - R (B t)) at cut
+  have uncut := (increments_inducedMetric_hasDerivAt G V x u w g dv).deriv
+  have innerCut := (increments_inducedMetric_hasDerivAt G T x u w g dt).deriv
+  change incrementsCoordinateMetricVariation G V x u w = _ at uncut
+  change incrementsCoordinateMetricVariation G T x u w = _ at innerCut
+  rw [innerCut, uncut, map_sub] at cut
+  have delta := (increments_inducedMetric_hasDerivAt G (fun y ↦ θ y • V y - T y) x u w
+    g ((hd.smul dv).sub dt)).deriv
+  change incrementsCoordinateMetricVariation G (fun y ↦ θ y • V y - T y) x u w = _ at delta
+  rw [delta, ((hd.hasFDerivAt.smul dv.hasFDerivAt).sub dt.hasFDerivAt).fderiv]
+  simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.smulRight_apply, inner_add_left, inner_add_right, inner_sub_left, inner_sub_right,
+    real_inner_smul_left, real_inner_smul_right, pair u, rev]
+  linear_combination -cut - σ*stress
+
+/-- The annular stress and the kernel projector are bought at the
+requested order on the same material buffer. Their mixed-strain price
+uses the native width of the original jet. -/
+theorem reconstructed_cutoff_outer_strain_jet {k : ℕ} {P : Type*} [TopologicalSpace P]
+    (j : H₀ ≃ₗ[ℝ] SymmetricSquare X) (σ α : ℝ) (nz : σ ≠ 0) (G : X → Y)
+    (frame : X → E k →L[ℝ] Y) (str : X → E k →L[ℝ] E k) (O K : Set X)
+    (op : IsOpen O) (ck : IsCompact K) (inside : K ⊆ O) (phys : PhysicalShapeRowSource σ α G frame str O)
+    (imm : ∀ y ∈ O, Injective (fderiv ℝ G y)) (hf : ContDiffOn ℝ ∞ frame O) (hs : ContDiffOn ℝ ∞ str O)
+    (normal : ∀ y ∈ O, ∀ v : E k, frame y (str y v) ∈ (LinearMap.range (fderiv ℝ G y).toLinearMap)ᗮ)
+    (menu : Set P) (compact : IsCompact menu) (H : P → Matrix (Fin n) (Fin n) ℂ)
+    (ξ : P → StrongDual ℝ X) (regH : ∀ i l, ContinuousOn (fun p ↦ H p i l) menu)
+    (regξ : ContinuousOn ξ menu) (symm : ∀ p ∈ menu, (H p).transpose = H p)
+    (positive : ∀ p ∈ menu, (phaseImaginaryWeight (H p)).PosDef)
+    (χ : X → ℝ) (bounded : HasCompactSupport χ) (smooth : ContDiff ℝ ∞ χ)
+    (plateau : ∀ y : X, ‖y‖ < 1 → χ y = 1) (J N D : ℕ) :
+    ∃ c > (0:ℝ), ∃ B > (0:ℝ), ∃ cut ≥ (0:ℝ), ∃ projector ≥ (0:ℝ),
+    ∀ p (hp : p ∈ menu) (z x : X), x ∈ K → ∀ (v d b : Pos), (d:ℝ) ≤ 1 → (d:ℝ) ≤ b →
+    (v:ℝ) ≤ (d:ℝ)^2 → ∀ ρ ∈ Icc (0:ℝ) 1, ∀ vs : List (Fin n → MvPolynomial (Fin n) ℂ),
+    ∀ amp ≥ (0:ℝ), let W := physicalCoframe (H p) (symm p hp) (positive p hp)
+    let y₀ := primaryNormalized 1 (W z) d (W x)
+    (∀ f ∈ normalizeHistory ((b:ℝ):ℂ) vs, ∀ a, SpatialObserverJet J y₀
+      (fun y ↦ MvPolynomial.eval (fun i ↦ (y i:ℂ)) (f a)) (amp*(1+‖y₀‖)^D)) →
+    ∀ (im : Bool) (u w : X),
+    let θ := observationCut χ z d ρ
+    let C := covectorChannel im (pulledPrimary (H p) (symm p hp) (positive p hp) (ξ p) z d vs)
+    let base := reconstructedPosition j σ G C frame str
+    let forward := reconstructedPosition j σ G (fun y ↦ θ y • C y) frame str
+    let t := j.symm (symmetricSquareProduct X u w)
+    let tail := whitenedCutStressPrice j W J N D vs.length im d ρ B c amp cut (primaryOffset z d x)
+    ForcingJet J v O {x} (fun y ↦ incrementsCoordinateMetricVariation G
+      (fun a ↦ θ a • base a - forward a) y u w)
+      (|2*σ|*(‖t‖*tail + (2:ℝ)^J*tail*(‖t‖*projector))) := by
+  obtain ⟨c,hc,B,hB,cut,hcut,annulus⟩ :=
+    exists_whitened_cut_stress menu compact H ξ regH regξ symm positive j χ bounded smooth plateau J N D
+  obtain ⟨projector,hP,projected⟩ :=
+    compact_primary_projection_price j σ α G frame str O K op ck inside phys hf hs normal J
+  refine ⟨c,hc,B,hB,cut,hcut,projector,hP,?_⟩
+  intro p hp z x hx v d b d1 db fast ρ hr vs amp ha W y₀ columns im u w θ C base forward t tail
+  have raw₀ := (annulus p hp z x v d b d1 db fast ρ hr vs amp ha columns).2 im
+  have raw : ForcingJet J v O {x} (cutoffStress j θ C) tail :=
+    ⟨raw₀.smooth.mono (subset_univ _), raw₀.budget.1.mono (subset_univ _), raw₀.budget.2⟩
+  have small : (v:ℝ) ≤ 1 := fast.trans (pow_le_one₀ d.property.le d1)
+  have seen := singleton_subset_iff.mpr (inside hx)
+  let ev : StrongDual ℝ H₀ →L[ℝ] ℝ := ContinuousLinearMap.apply ℝ ℝ t
+  have evBound : ‖ev‖ ≤ ‖t‖ := ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
+    (fun L ↦ (L.le_opNorm t).trans_eq (mul_comm _ _))
+  have direct := (ForcingJet.linear op seen ev raw).increase
+    (mul_le_mul_of_nonneg_right evBound raw.budget.2.1)
+  have kernel := ForcingJet.bilinear op seen (ContinuousLinearMap.id ℝ (StrongDual ℝ H₀))
+    ContinuousLinearMap.norm_id_le raw (projected x hx v small t)
+  apply ForcingJet.congr op seen (ForcingJet.scale op seen (2*σ) (ForcingJet.sub op seen direct kernel))
+  intro y hy
+  have hθ : ContDiffOn ℝ ∞ θ O := (observationCut_smooth χ smooth z d ρ).contDiffOn
+  have hC : ContDiffOn ℝ ∞ C O := (covectorChannel_smooth im _ (pulledPrimary_smooth (H p) (symm p hp)
+    (positive p hp) (ξ p) z d vs)).contDiffOn
+  rw [reconstructed_cutoff_outer_strain j σ α nz G frame str O op phys imm hf hs normal θ C hθ hC y hy u w]
+  let row := physicalMaterialShapeRow j σ G frame str y
+  let inv := metricRowRightInverse (InnerProductSpace.toDual ℝ H₀).toContinuousLinearEquiv row
+  change (2*σ)*cutoffStress j θ C y (inv (row t)) =
+    (2*σ)*(cutoffStress j θ C y t - cutoffStress j θ C y (t - inv (row t)))
+  rw [map_sub]
+  ring
+
+/-- The cutoff on the frozen position is applied after reconstruction.
+Separate the remaining uncut profile error from the explicit normal
+correction throughout the observing set, including the outer annulus. -/
+theorem frozen_position_remainder_of_cutoff {k : ℕ} (S T : FixedGaussianSite n M)
+    (j : H₀ ≃ₗ[ℝ] SymmetricSquare X) (σ : ℝ) (G : X → Y) (χ : X → ℝ) (C : X → X)
+    (frame : X → E k →L[ℝ] Y) (str : X → E k →L[ℝ] E k) (r : ℕ) (ell : Pos)
+    (O Z : Set X) (op : IsOpen O) (seen : Z ⊆ O) (hχ : DifferentiableOn ℝ χ O)
+    (hC : DifferentiableOn ℝ C O)
+    (forward : EqOn T.localReal (reconstructedPosition j σ G (fun x ↦ χ x • C x) frame str) O)
+    (p t b : ℝ) :
+    ForcingJet r ell O Z (fun x ↦ S.localReal x - χ x • reconstructedPosition j σ G C frame str x) p →
+    ForcingJet r ell O Z (normalSynthesisMap j σ G frame str) t →
+    ForcingJet r ell O Z (cutoffStress j χ C) b →
+    ForcingJet r ell O Z (S.localReal-T.localReal) (p+(2:ℝ)^r*t*b) := by
+  intro frozen synthesis annulus
+  have correction := ForcingJet.bilinear op seen
+    (ContinuousLinearMap.id ℝ (StrongDual ℝ H₀ →L[ℝ] Y)) ContinuousLinearMap.norm_id_le synthesis annulus
+  apply ForcingJet.congr op seen (ForcingJet.sub op seen frozen correction)
+  intro x hx
+  change S.localReal x-T.localReal x = (S.localReal x-χ x • reconstructedPosition j σ G C frame str x)-
+    normalSynthesisMap j σ G frame str x (cutoffStress j χ C x)
+  rw [forward hx,reconstructedPosition_cutoff j σ G χ C frame str
+    ((hχ x hx).differentiableAt (op.mem_nhds hx)) ((hC x hx).differentiableAt (op.mem_nhds hx)),
+    normalSynthesisMap_cutoff]
+  abel
+
 end CutNode
+
+/-- Transfer a forward-node projection estimate to the actual frozen node
+on its source chart. One more derivative of the position difference is
+required because the metric differentiates the position. -/
+theorem primary_projection_of_position_remainder (S T : FixedGaussianSite n M)
+    (chart : T.chart = S.chart) (F : M → Y) (smoothF : ContMDiff IM IY ∞ F)
+    (σ : ℝ) (u v : X) (m : ℕ) (ell δ : Pos) (within : (δ:ℝ) ≤ ell) (Ω Z : Set X) (op : IsOpen Ω)
+    (seen : Z ⊆ Ω) (inside : Ω ⊆ S.chart.target) (A E₀ C : ℝ) :
+    let G := F ∘ (S.chart.symm : X → M)
+    ForcingJet m δ Ω Z (fderiv ℝ G) A →
+    ForcingJet (m+1) ell Ω Z (S.localReal-T.localReal) E₀ →
+    ForcingJet m δ Ω Z (T.sourceProjection F σ u v) C →
+    ForcingJet m δ Ω Z (S.sourceProjection F σ u v)
+      (C+|σ⁻¹|*((2:ℝ)^(m+1)*A*(E₀/(ell:ℝ))*‖u‖*‖v‖)) := by
+  intro G reference remainder forward
+  let Δ := S.localReal-T.localReal
+  have atWidth : ForcingJet m ell Ω Z (fderiv ℝ Δ) (E₀/(ell:ℝ)) := by
+    apply ForcingJet.derivative op remainder.smooth (div_nonneg remainder.budget.2.1 ell.property.le)
+    intro k hk x hx
+    apply (le_div_iff₀ ell.property).mpr
+    calc
+      _ = (ell:ℝ)^(k+1)*‖iteratedFDeriv ℝ (k+1) Δ x‖ := by rw [pow_succ]; ring
+      _ ≤ E₀ := remainder.budget.2.2 (k+1) (Nat.succ_le_succ hk) x hx
+  have velocity : ForcingJet m δ Ω Z (fderiv ℝ Δ) (E₀/(ell:ℝ)) := by
+    simpa only [max_eq_left ((div_le_one ell.property).2 within),one_pow,one_mul] using
+      atWidth.change_width (v := δ) (U' := Ω) (Z' := Z) (le_refl m) Subset.rfl Subset.rfl
+  have evaluate {f : X → X →L[ℝ] Y} {K : ℝ} (jet : ForcingJet m δ Ω Z f K) (w : X) :
+      ForcingJet m δ Ω Z (fun x ↦ f x w) (K*‖w‖) := by
+    let L : (X →L[ℝ] Y) →L[ℝ] Y := ContinuousLinearMap.apply ℝ Y w
+    have ev : ‖L‖ ≤ ‖w‖ := ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
+      (fun f ↦ (f.le_opNorm w).trans_eq (mul_comm _ _))
+    exact (ForcingJet.linear op seen L jet).increase
+      ((mul_le_mul_of_nonneg_right ev jet.budget.2.1).trans_eq (mul_comm _ _))
+  let I : Y →L[ℝ] Y →L[ℝ] ℝ := innerSL ℝ
+  have contract : ‖I‖ ≤ 1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro y
+    rw [one_mul]
+    apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
+    intro z
+    exact norm_inner_le_norm y z
+  have first := ForcingJet.bilinear op seen I contract (evaluate reference u) (evaluate velocity v)
+  have second := ForcingJet.bilinear op seen I contract (evaluate velocity u) (evaluate reference v)
+  have combined := ForcingJet.add op seen forward
+    (ForcingJet.scale op seen σ⁻¹ (ForcingJet.add op seen first second))
+  refine ForcingJet.congr op seen (combined.increase (le_of_eq ?_)) ?_
+  · rw [pow_succ (2:ℝ) m]
+    ring
+  · intro x hx
+    have hG : DifferentiableAt ℝ G x :=
+      (((smoothF.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas S.maximal)).contDiffOn x
+        (inside hx)).contDiffAt (S.chart.open_target.mem_nhds (inside hx))).differentiableAt (by simp)
+    have reading (B : FixedGaussianSite n M) (same : B.chart = S.chart) :
+        B.sourceProjection F σ u v x = σ⁻¹*(inner ℝ (fderiv ℝ G x u) (fderiv ℝ B.localReal x v)+
+          inner ℝ (fderiv ℝ B.localReal x u) (fderiv ℝ G x v)) := by
+      have source := primaryGaussianProjection_metric B F smoothF σ x u v (by simpa only [same] using inside hx)
+      rw [same] at source
+      have deriv := (increments_inducedMetric_hasDerivAt G B.localReal x u v hG
+        (B.local_smooth.1.differentiable (by simp) x)).deriv
+      change incrementsCoordinateMetricVariation G B.localReal x u v = _ at deriv
+      exact source.trans (congrArg (fun a : ℝ ↦ σ⁻¹*a) deriv)
+    change S.sourceProjection F σ u v x = T.sourceProjection F σ u v x +
+      σ⁻¹*(inner ℝ (fderiv ℝ G x u) (fderiv ℝ Δ x v)+inner ℝ (fderiv ℝ Δ x u) (fderiv ℝ G x v))
+    rw [reading S rfl,reading T chart,show fderiv ℝ Δ x = fderiv ℝ S.localReal x - fderiv ℝ T.localReal x
+      from fderiv_sub (S.local_smooth.1.differentiable (by simp) x) (T.local_smooth.1.differentiable (by simp) x)]
+    simp only [ContinuousLinearMap.sub_apply,inner_sub_left,inner_sub_right]
+    ring
 
 private theorem primary_undo_rotation (θ a b p q g h : ℝ)
     (frame : Complex.exp (-((θ:ℝ):ℂ)*Complex.I)*((a:ℂ)+Complex.I*(b:ℂ)) =
