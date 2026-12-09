@@ -181,12 +181,9 @@ private theorem tubeNormal_graph (η : C(Standard n,Y)) : tubeNormal (tubeGraph 
 private theorem tubePost_graph {B : TopCat.{0}} (s : TubeSimplex Y B n) :
     post (TopPair.Hom.fst (tubeArrow Y (tubeBase s))) (tubeGraph (tubeNormal s))=s := by
   apply (TopCat.toSSetObjEquiv _ _).injective
-  rw [post_map]
   apply ContinuousMap.ext
   intro t
-  simp only [tubeGraph,native_read,ContinuousMap.comp_apply]
-  change (((TopCat.toSSetObjEquiv _ _ s) t).1,((TopCat.toSSetObjEquiv _ _ s) t).2)=_
-  rfl
+  simp only [post_map,tubeGraph,native_read,ContinuousMap.comp_apply] <;> rfl
 
 private abbrev TubeLabel (Y : Type) [NormedAddCommGroup Y] (n : ℕ) :=
   {η : C(Standard n,Y) // ¬ ∀ t, η t ≠ 0}
@@ -313,8 +310,7 @@ private def ordinaryPresentation (n : ℕ) : ModelPresentation (atDegree complex
         refine on_integral_atoms ((ℓ E).comp (push f n)) ((G.map f).hom.comp (ℓ D)) ?_ z
         intro σ
         change ℓ E (push f n (atom σ))=G.map f (ℓ D (atom σ))
-        rw [push_atom,eval,eval,simplexArrow_post,G.map_comp]
-        rfl }
+        rw [push_atom,eval,eval,simplexArrow_post,G.map_comp] <;> rfl }
     refine ⟨H,?_⟩
     rintro ⟨⟩
     change ℓ (Standard n) (atom (modelSimplex n))=v ()
@@ -323,8 +319,7 @@ private def ordinaryPresentation (n : ℕ) : ModelPresentation (atDegree complex
       intro x
       change (TopCat.toSSetObjEquiv (Standard n) _ (modelSimplex n)) x=x
       simp [modelSimplex]
-    rw [eval,modelId,G.map_id]
-    rfl
+    rw [eval,modelId,G.map_id] <;> rfl
   detect := by
     intro G H K h
     ext D : 1
@@ -378,12 +373,16 @@ private def pairDegree (A B : Degree) : Degree where
   map f := ModuleCat.ofHom ((A.map f).hom.prodMap (B.map f).hom)
   map_id D := by
     apply ModuleCat.hom_ext
-    ext z
-    simp
+    apply LinearMap.ext
+    intro z
+    change (A.map (𝟙 D) z.1,B.map (𝟙 D) z.2)=z
+    rw [A.map_id,B.map_id] <;> rfl
   map_comp f g := by
     apply ModuleCat.hom_ext
-    ext z
-    simp
+    apply LinearMap.ext
+    intro z
+    change (A.map (f ≫ g) z.1,B.map (f ≫ g) z.2)=_
+    rw [A.map_comp,B.map_comp] <;> rfl
 
 private def inLeft (A B : Degree) : A ⟶ pairDegree A B where
   app _ := ModuleCat.ofHom (LinearMap.inl ℤ _ _)
@@ -399,11 +398,11 @@ private def inRight (A B : Degree) : B ⟶ pairDegree A B where
 
 private def outLeft (A B : Degree) : pairDegree A B ⟶ A where
   app _ := ModuleCat.ofHom (LinearMap.fst ℤ _ _)
-  naturality _ _ _ := rfl
+  naturality _ _ _ := by apply ModuleCat.hom_ext; exact LinearMap.ext (fun _ => rfl)
 
 private def outRight (A B : Degree) : pairDegree A B ⟶ B where
   app _ := ModuleCat.ofHom (LinearMap.snd ℤ _ _)
-  naturality _ _ _ := rfl
+  naturality _ _ _ := by apply ModuleCat.hom_ext; exact LinearMap.ext (fun _ => rfl)
 
 private def pairMap {A B C : Degree} (l : C ⟶ A) (r : C ⟶ B) : C ⟶ pairDegree A B where
   app D := ModuleCat.ofHom ((l.app D).hom.prod (r.app D).hom)
@@ -723,15 +722,16 @@ private theorem ordinary_global_representative (D : TopCat.{0}) (k : ℕ) (y : C
   | succ j =>
     obtain ⟨H,hH⟩ := upper_lifts Y c pos a j
     let z : (positiveDegree Y c j).obj D := (y.val,0)
+    have hy : (relative (NormalTube Y D)).d (c+j+1) (c+j) y.val=0 := y.property
     have hz : (positiveBoundary Y c pos a j).app D z=0 := by
       cases j with
       | zero =>
         change (relative (NormalTube Y D)).d (c+1) c y.val+ordinaryProduct Y c pos a D 0 0=0
-        simpa only [map_zero,add_zero,Nat.add_sub_cancel] using y.property
+        simpa only [map_zero,add_zero] using hy
       | succ l =>
         apply Prod.ext
         · change (relative (NormalTube Y D)).d (c+(l+1)+1) (c+(l+1)) y.val+ordinaryProduct Y c pos a D (l+1) 0=0
-          simpa only [map_zero,add_zero,Nat.add_sub_cancel] using y.property
+          simpa only [map_zero,add_zero] using hy
         · change -((complex D).d (l+1) l 0)=0
           rw [map_zero,neg_zero]
     let x := H.app D z
