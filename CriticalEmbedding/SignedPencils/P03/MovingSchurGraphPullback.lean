@@ -203,6 +203,19 @@ theorem originalGraphFrame_supported (C : Z →L[ℝ] V) :
 The first component is the graph of the original compression and the
 second is its actual additional readout. Surjectivity of their joint raw
 derivative supplies the kernel graph derivative internally. -/
+private theorem surjective_fderiv_fst {E F G : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup G] [NormedSpace ℝ G]
+    {f : E → F} {g : E → G} {x : E}
+    (hf : HasFDerivAt (fun q => (f q, g q)) (fderiv ℝ (fun q => (f q, g q)) x) x)
+    (hs : Function.Surjective (fderiv ℝ (fun q => (f q, g q)) x)) :
+    Function.Surjective (fderiv ℝ f x) := by
+  rw [(HasFDerivAt.fst hf).fderiv]
+  intro y
+  obtain ⟨v, hv⟩ := hs (y, 0)
+  exact ⟨v, congrArg Prod.fst hv⟩
+
 theorem ae_measured_movingSchur_kernel_frames
     (M : S → MaterialCubicOperator Z X) (τ : S → Y →L[ℝ] X)
     (O : Set S) (hO : IsOpen O) (hM : ContDiffOn ℝ ∞ M O) (hτ : ContDiffOn ℝ ∞ τ O)
@@ -222,14 +235,8 @@ theorem ae_measured_movingSchur_kernel_frames
   let T := fun x => supportedRankKernelGraph B hB (C x)
   have hT : ContDiffOn ℝ ∞ T D := hΨ.fst
   have ht (x : RealChartSpace p × S) (hx : x ∈ D) :
-      Function.Surjective (fderiv ℝ (fun q => T (q,x.2)) x.1) := by
-    let f := fun q : RealChartSpace p => (T (q,x.2),second (q,x.2))
-    have hf : HasFDerivAt f (fderiv ℝ f x.1) x.1 := (hraw x hx).1
-    have h := hf.fst
-    rw [h.fderiv]
-    intro y
-    obtain ⟨v,hv⟩ := (hraw x hx).2 (y,0)
-    exact ⟨v,congrArg Prod.fst hv⟩
+      Function.Surjective (fderiv ℝ (fun q => T (q,x.2)) x.1) :=
+    surjective_fderiv_fst (hraw x hx).1 (hraw x hx).2
   have h := ae_movingSchur_original_kernelGraph (supportedRankKernelCoordinates B) M τ O hO hM hτ hZ hn
     D hD T hT ht hcost
   simpa only [T,originalGraphFrame_supported] using h
@@ -266,17 +273,18 @@ theorem liftedKernelGraphFrame_joint_submersion (f : Q → (K →L[ℝ] H) × V)
   let b := (j.symm L).2
   obtain ⟨e,he⟩ := hg
   obtain ⟨x,hx⟩ := hs ((b-(f q).1.comp a).comp e.symm.toContinuousLinearMap,v)
-  refine ⟨(x,a),Prod.ext ?_ (congrArg Prod.snd hx)⟩
-  apply j.symm.injective
-  change j.symm (j (a,(f q).1.comp a+((df x).1).comp g))=j.symm L
-  rw [j.symm_apply_apply]
-  apply Prod.ext rfl
-  change (f q).1.comp a + ((df x).1).comp g = b
-  rw [show (df x).1=_ from congrArg Prod.fst hx,← he]
-  ext k
-  change (f q).1 (a k) + ((b-(f q).1.comp a) (e.symm (e k))) = b k
-  rw [e.symm_apply_apply,ContinuousLinearMap.sub_apply,ContinuousLinearMap.comp_apply]
-  abel
+  refine ⟨(x,a),Prod.ext ?_ ?_⟩
+  · apply j.symm.injective
+    change j.symm (j (a,(f q).1.comp a+((df x).1).comp g))=j.symm L
+    rw [j.symm_apply_apply]
+    refine Prod.ext rfl ?_
+    change (f q).1.comp a + ((df x).1).comp g = b
+    rw [show (df x).1=_ from congrArg Prod.fst hx,← he]
+    ext k
+    change (f q).1 (a k) + ((b-(f q).1.comp a) (e.symm (e k))) = b k
+    rw [e.symm_apply_apply,ContinuousLinearMap.sub_apply,ContinuousLinearMap.comp_apply]
+    abel
+  · exact congrArg Prod.snd hx
 
 end JointReadout
 
