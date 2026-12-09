@@ -285,7 +285,8 @@ include enough in
 surviving spectrum. A chart containing only a zero mode requires no
 word at all. The sum of the two normal-mean errors handles exactly the
 same special case. -/
-theorem exists_selected_material_grid_stage (supply : ∀ c l, ∃ W : Word, entry c l W)
+theorem exists_selected_material_grid_stage_with_exponent (ex : Cuts → Row → ℝ)
+    (supply : ∀ c l, ∃ W : Word, entry c l W ∧ W.exponent = ex c l)
     (priorV : 1 ≤ i.val → L.uses V (L.forcing U U U 0)) (priorZ : 2 ≤ i.val → L.uses Z (L.forcing U V U 1))
     (small : (b:ℝ) ≤ 1) (fits : ∀ y, y = coarse ∨ y = fine → Real.sqrt (site.amplitude^y) ≤ b)
     (width : site.exponent = fine) (amplitudeCap : site.amplitude ≤ cap)
@@ -293,9 +294,10 @@ theorem exists_selected_material_grid_stage (supply : ∀ c l, ∃ W : Word, ent
     (carry : ∀ a, tsupport (site.atlas.part a) ⊆ site.window a)
     (primary : velocity U 0) (second : 1 ≤ i.val → velocity V 1) (third : 2 ≤ i.val → velocity Z 2) :
     ∃ s : stage, (finiteNormalMean Finset.univ s.summands).field = (finiteNormalMean Finset.univ meanData.summands).field ∧
-      receipt s := by
+      receipt s ∧ ∀ a, (s.words a).label ∈ labels (s.cut a) ∧
+        (s.words a).exponent = ex (s.cut a) (s.words a).label := by
   classical
-  choose geometry owns using supply
+  choose geometry owns exponent using supply
   let word := selectedGridWord L labels base geometry
   let readMask := fun (a : Fin slotCount) (y : X) ↦ partition (cell a) ((L.chart (word a).source).symm y)
   let out := fun a : Fin slotCount ↦ (word a).prepaidMaterialCell j L U V Z i (readMask a) (order i)
@@ -386,7 +388,8 @@ theorem exists_selected_material_grid_stage (supply : ∀ c l, ∃ W : Word, ent
     meanBook := mean
     meanMovement := meanData.paidPosition
     meanLast := meanData.paidError }
-  refine ⟨s,rfl,fun a ↦ ⟨(actual a).band,(actual a).floor,rfl,rfl⟩,?_⟩
+  refine ⟨s,rfl,⟨fun a ↦ ⟨(actual a).band,(actual a).floor,rfl,rfl⟩,?_⟩,
+    fun a ↦ ⟨(mixedGridIndex labels a).2.property,exponent (cell a) (mixedGridIndex labels a).2⟩⟩
   intro l il k hk y shape a z hz
   obtain ⟨fee,paid,rows⟩ := meanData.jets l il a z hz
   refine ⟨∑ u,fee u,paid,?_⟩
@@ -399,6 +402,30 @@ theorem exists_selected_material_grid_stage (supply : ∀ c l, ∃ W : Word, ent
     · rw [h]; linarith only [P.beta_pos]
   exact finiteNormalMean_observed_jet L meanData.summands a z hz t _ _ (Real.sqrt_nonneg _) smaller fee
     (fun u ↦ rows u t (ht.trans (quarticFeedback_earlier_order m d i k hk)))
+
+include enough in
+/-- The stage and its original receipt, for callers that need only the two-band
+bound on the purchased exponent. -/
+theorem exists_selected_material_grid_stage (supply : ∀ c l, ∃ W : Word, entry c l W)
+    (priorV : 1 ≤ i.val → L.uses V (L.forcing U U U 0)) (priorZ : 2 ≤ i.val → L.uses Z (L.forcing U V U 1))
+    (small : (b:ℝ) ≤ 1) (fits : ∀ y, y = coarse ∨ y = fine → Real.sqrt (site.amplitude^y) ≤ b)
+    (width : site.exponent = fine) (amplitudeCap : site.amplitude ≤ cap)
+    (loss : (cover.loss:ℝ) ≤ (rawCost.primaryCount.loss:ℝ)*τ)
+    (carry : ∀ a, tsupport (site.atlas.part a) ⊆ site.window a)
+    (primary : velocity U 0) (second : 1 ≤ i.val → velocity V 1) (third : 2 ≤ i.val → velocity Z 2) :
+    ∃ s : stage, (finiteNormalMean Finset.univ s.summands).field = (finiteNormalMean Finset.univ meanData.summands).field ∧
+      receipt s := by
+  classical
+  let ex := fun c : Cuts ↦ fun l : Row ↦
+    if h : l ∈ labels c then ((supply c ⟨l,h⟩).choose).exponent else 0
+  have selected (c : Cuts) (l : ↥(labels c)) :
+      ∃ W : Word, entry c l W ∧ W.exponent = ex c l := by
+    exact ⟨(supply c l).choose,(supply c l).choose_spec,by simp [ex,l.property]⟩
+  obtain ⟨s,same,stored,_⟩ :=
+    exists_selected_material_grid_stage_with_exponent j β basis site phase wave r m rawRates rawCost
+      o b box enough U cover V Z i meanData ex selected priorV priorZ small fits width amplitudeCap
+      loss carry primary second third
+  exact ⟨s,same,stored⟩
 
 include enough in
 /-- Buy the previous selected-word inputs from the center matrix and
@@ -586,6 +613,75 @@ theorem MaterialGridReturn.normalized_fourth_tensor_regular
       box U cover s t hs ht width small many loss primary a z hz
   exact ⟨O,opened,hit,jet.smooth⟩
 
+/-- For a primary with zero mean, the fourth zero tensor depends on the
+installed modes of the third weight. Its normal mean needs no jet receipt.
+The second weight retains its mean and both ordered cross terms remain. -/
+theorem MaterialGridReturn.normalized_fourth_tensor_of_modes
+    (s : stageₓ 0 U U) (t : stageₓ 1 (s.output j β basis) U) (hs : retₓ s)
+    (geometry : ∀ l, let D := t.words l
+      (D.exponent = coarse ∨ D.exponent = fine) ∧ site.amplitude^P.detLoss ≤ (Q.det 1:ℝ)*D.determinant ∧
+      D.phase = L.phase D.source ∧ D.wavelength = L.wavelength D.source)
+    (width : site.exponent = fine) (small : site.amplitude ≤ cap)
+    (many : cover.countRate ≤ rawCost.primaryCount.coefficient)
+    (loss : (cover.loss:ℝ) ≤ (rawCost.primaryCount.loss:ℝ)*τ)
+    (primaryMean : U.weight.mean = 0) (primary : velₓ U 2 0) (a : ι) (z : X) (hz : z ∈ L.obs a) :
+    let B := s.output j β basis
+    let C := t.output j β basis
+    let w : Pos := ⟨coarseRadius,Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
+    let A₀ := (site.amplitude^coarse)^(-3:ℝ)*site.amplitude^(-(coarse/32))
+    let rate := quarticGramSeedRate (order 2) (book.2 0) (book.2 1) (book.2 2) 2
+    ∃ O : Set X, IsOpen O ∧ z ∈ O ∧ O ⊆ (L.chart a).target ∧
+      ForcingJet (order 2) w O {z}
+        (A₀⁻¹ • chartTensorField (L.chart a) (mixedFourthZeroTensor L U B C).val)
+        ((rate.coefficient:ℝ)*site.amplitude^(coarse/64)) := by
+  intro B C w A₀ rate
+  have readB : velₓ B 2 1 :=
+    MaterialGridReturn.observed j β basis site phase wave r m rawRates rawCost box U cover
+      (0 : Fin 2) 2 s hs width small (by decide) (fun bad ↦ by omega) many loss
+  obtain ⟨O₁,f₁,op₁,h₁,target,j₁,p₁⟩ := primary coarse (Or.inl rfl) a z hz
+  obtain ⟨O₂,f₂,op₂,h₂,_,j₂,p₂⟩ := readB coarse (Or.inl rfl) a z hz
+  have tariff := (rawCost.physicalAtlasPrices_spec L r m).2.2 (1 : Fin 2) (2 : Fin 3)
+  obtain ⟨O₃,f₃,op₃,h₃,_,j₃,modePaid⟩ :=
+    t.returned_velocity_mode_window j β basis r m d R Q (nativeGridCountRate ι n) P site phase wave
+      U B U (1 : Fin 2) (2 : Fin 3) width small (by decide) coarse (Or.inl rfl)
+      (fun l ↦ (geometry l).1) (fun l ↦ (geometry l).2.1) (fun l ↦ by
+        let D := t.words l
+        change materialIntegerPhase D.label (L.phase D.source) (L.wavelength D.source) =
+          materialIntegerPhase D.label D.phase D.wavelength
+        rw [(geometry l).2.2.1,(geometry l).2.2.2])
+      (fun _ ↦ s.uses_source j β basis) many loss tariff a z hz
+  have dp : 0 < L.δ := Real.rpow_pos_of_pos L.positive _
+  have zero : (Q.mean 1).Pays L.amplitude L.δ τ 2 0 :=
+    ⟨le_rfl,(Q.mean 1).value_nonneg L.positive.le dp.le _ _⟩
+  have p₃ : (book.2 2).Pays L.amplitude L.δ τ 2 (∑ l,f₃ l) := by
+    rw [prepaidGridBook_returned j β basis m d R Q (nativeGridCountRate ι n) (1 : Fin 2)]
+    simpa only [zero_add] using zero.add L.positive L.small dp (add_nonneg P.beta_pos.le P.eta_pos.le) modePaid
+  let O := (O₁ ∩ O₂) ∩ O₃
+  have opened : IsOpen O := (op₁.inter op₂).inter op₃
+  have hit : z ∈ O := ⟨⟨h₁,h₂⟩,h₃⟩
+  have hzO : ({z} : Set X) ⊆ O := Set.singleton_subset_iff.2 hit
+  have sub₁ : O ⊆ O₁ := fun _ h ↦ h.1.1
+  have sub₂ : O ⊆ O₂ := fun _ h ↦ h.1.2
+  have sub₃ : O ⊆ O₃ := fun _ h ↦ h.2
+  have physical : L.δ = site.amplitude^fine := congrArg (fun u : ℝ ↦ site.amplitude^u) width
+  rw [physical] at p₁ p₂ p₃
+  have jet := normalized_fourth_seed_fee_of_modes L U B C a cover (order 2) w O {z} opened hzO
+    (sub₁.trans target) primaryMean f₁ f₂ f₃ (book.2 0) (book.2 1) (book.2 2)
+    (e := coarse) (x := fine) site.positive site.small (add_nonneg P.beta_pos.le P.eta_pos.le)
+    (fullVelocityJetTable_restrict_domain j₁ sub₁) (fullVelocityJetTable_restrict_domain j₂ sub₂)
+    (fun l ↦ ⟨(j₃ l).1.restrict_domain sub₃,(j₃ l).2.restrict_domain sub₃⟩) p₁ p₂ p₃
+  have reserve := nativeGridFeedbackParameters_fourth_reserve (κ := κ) (ι := ι) (q := q) (M := M)
+    j β basis r m R Q (nativeGridCountRate ι n) (order 2)
+  change (rate.loss:ℝ)*τ+6*P.β < coarse/64 at reserve
+  have bound : (rate.coefficient:ℝ)*site.amplitude^(coarse/32-(rate.loss:ℝ)*τ-3*(fine-coarse)) ≤
+      (rate.coefficient:ℝ)*site.amplitude^(coarse/64) := mul_le_mul_of_nonneg_left
+    (Real.rpow_le_rpow_of_exponent_ge site.positive site.small (by linarith only [reserve])) rate.coefficient.property
+  refine ⟨O,opened,hit,sub₁.trans target,ForcingJet.congr opened hzO (jet.increase bound) ?_⟩
+  intro y hy
+  change A₀⁻¹ • chartTensorField (L.chart a) (mixedFourthZeroTensor L U B C).val y =
+    A₀⁻¹ • mixedFourthZeroForm L U B C a y
+  exact congrArg (A₀⁻¹ • ·) (mixed_fourth_zero_tensor_chart site phase wave U B C a y (target (sub₁ hy)))
+
 
 end SelectedAssembly
 
@@ -757,10 +853,12 @@ end FiniteMenu
 
 #print axioms selectedGrid_physical_principal_sum
 #print axioms selectedGridInputs_of_material
+#print axioms exists_selected_material_grid_stage_with_exponent
 #print axioms exists_selected_material_grid_stage
 #print axioms MaterialGridReturn.normalized_fourth_at_coarse_width
 #print axioms MaterialGridReturn.normalized_fourth_tensor_at_coarse_width
 #print axioms MaterialGridReturn.normalized_fourth_tensor_regular
+#print axioms MaterialGridReturn.normalized_fourth_tensor_of_modes
 #print axioms exists_fixedMoment_selected_quartic
 end CriticalEmbedding.Convergence
 end

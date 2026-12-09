@@ -266,11 +266,9 @@ theorem prepaidGridBook_returned :
       ((ForcingSeedRate.fixed (K.chart i)).times ((book.1 i.castSucc).positiveRate.times slotRate))) := by
   fin_cases i <;> rfl
 
-/-- Local input for the next quartic solve, obtained from this stage's
-chosen physical positions and C's slow derivative price for their actual
-mean. The only chart-rate comparison involves the precomputed atlas
-price. The rank of the search palette on an entire cell is never used. -/
-theorem MixedStageInput.returned_velocity_window
+/-- The actual nonmean velocity slots share an observer window and a total
+price obtained from the occupied returned words. -/
+theorem MixedStageInput.returned_velocity_mode_window
     (width : Lₚ.exponent = blockExponent r+2*P.β) (small : Lₚ.amplitude ≤ cap) (earlier : i.castSucc < k)
     (y : ℝ) (newKind : y = blockExponent r ∨ y = blockExponent r+2*P.β)
     (oldKind : ∀ a, (S₀.words a).exponent = blockExponent r ∨ (S₀.words a).exponent = blockExponent r+2*P.β)
@@ -280,16 +278,16 @@ theorem MixedStageInput.returned_velocity_window
     (earlierB : 1 ≤ i.castSucc.val → Lₚ.uses V (Lₚ.forcing U U U 0))
     (primary : cover.countRate ≤ K.primaryCount.coefficient) (loss : (cover.loss:ℝ) ≤ (K.primaryCount.loss:ℝ)*τₚ)
     (chartBudget : returnedVelocityChartPrice atlasT Nₖ ≤ K.chart i)
-    (b : ι) (z : X) (hz : z ∈ Lₚ.obs b) (meanFee : ℝ)
-    (meanPaid : (K.mean i).Pays Lₚ.amplitude Lₚ.δ τₚ (i.val+1) meanFee) :
+    (b : ι) (z : X) (hz : z ∈ Lₚ.obs b) :
     let v : Pos := ⟨Real.sqrt (Lₚ.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos Lₚ.positive _)⟩
-    (∀ t ≤ Nₖ, (v:ℝ)^t*‖iteratedFDeriv ℝ (t+1) ((finiteNormalMean Finset.univ S₀.summands).field ∘
-      ((Lₚ.chart b).symm : X → M)) z‖ ≤ meanFee) →
-    ∃ O : Set X, ∃ fees : Option (Fin out.weight.count) → ℝ, IsOpen O ∧ z ∈ O ∧ O ⊆ (Lₚ.chart b).target ∧
-      FullVelocityJetTable (tab b) (Lₚ.chart b) Nₖ v O {z} fees ∧
-      (book.2 i.succ).Pays Lₚ.amplitude Lₚ.δ τₚ (i.val+1) (∑ a,fees a) := by
+    ∃ O : Set X, ∃ fees : Fin out.weight.count → ℝ, IsOpen O ∧ z ∈ O ∧ O ⊆ (Lₚ.chart b).target ∧
+      (∀ a, ForcingJet Nₖ v O {z} (fun x ↦ (fullIntegerVelocityOperators (tab b) (Lₚ.chart b) x (some a)).1) (fees a) ∧
+        ForcingJet Nₖ v O {z} (fun x ↦ (fullIntegerVelocityOperators (tab b) (Lₚ.chart b) x (some a)).2) (fees a)) ∧
+      (mixedActiveSeedRate (i.val+2) K.primaryCount (ForcingSeedRate.fixed count)
+        ((ForcingSeedRate.fixed (K.chart i)).times ((book.1 i.castSucc).positiveRate.times slotRate))).Pays
+        Lₚ.amplitude Lₚ.δ τₚ (i.val+1) (∑ a,fees a) := by
   classical
-  intro v meanJet
+  intro v
   let active := activeIntegerPacketModes Lₚ.chart (fun a ↦ (S₀.words a).source) (fun a ↦ (S₀.words a).body) b z
   let δ := Lₚ.δ
   have dp : 0 < δ := Real.rpow_pos_of_pos Lₚ.positive _
@@ -306,7 +304,7 @@ theorem MixedStageInput.returned_velocity_window
   have fp (a : Fin S₀.count) : 0 ≤ fee a := (jets a).1.budget.2.1
   let price := fun a ↦ (K.chart i:ℝ)*fee a
   have pp (a) : 0 ≤ price a := mul_nonneg (K.chart i).2 (fp a)
-  let list : Option (Fin S₀.count) → ℝ := Option.elim' meanFee (fun a ↦ if a ∈ active then price a else 0)
+  let list := fun a : Fin S₀.count ↦ if a ∈ active then price a else 0
   have off (a : Fin S₀.count) (outside : a ∉ active) :
       (Lₚ.chart b).symm z ∉ tsupport (out.weight.realField a) ∪ tsupport (out.weight.imagField a) := by
     intro ha
@@ -336,13 +334,17 @@ theorem MixedStageInput.returned_velocity_window
     have increase : (returnedVelocityChartPrice atlasT Nₖ:ℝ)*fee a ≤ price a :=
       mul_le_mul_of_nonneg_right (by exact_mod_cast chartBudget) (fp a)
     exact ⟨O,openO,mem,fr.increase increase,fi.increase increase⟩
-  have mean := fullIntegerVelocityOperators_mean (tab b) (Lₚ.chart b)
+  let W : QuarticWeight n M := {out.weight with mean := 0, meanSmooth := contMDiff_const}
+  let T : WeightCarrierTable W := ⟨(tab b).phase,(tab b).unit⟩
+  have zeroSlot := fullIntegerVelocityOperators_mean T (Lₚ.chart b)
     (nativeChart_mem_maximalAtlas (Lₚ.atlas.smoothChart b) _ _) Nₖ v (Lₚ.chart b).target {z}
-    (Lₚ.chart b).open_target (Set.singleton_subset_iff.2 target) Subset.rfl meanFee meanPaid.nonneg
-    (fun t ht w hw ↦ by rcases Set.mem_singleton_iff.mp hw with rfl; exact meanJet t ht)
-  obtain ⟨O,openO,hit,inside,paid⟩ := exists_singleton_fullVelocityJetTable (tab b) (Lₚ.chart b) z target
-    Nₖ v (Lₚ.chart b).target (Lₚ.chart b).open_target target active price meanFee off mean observed
-  refine ⟨O,list,openO,hit,inside,paid,?_⟩
+    (Lₚ.chart b).open_target (Set.singleton_subset_iff.2 target) Subset.rfl 0 le_rfl (by
+      intro k _ y _
+      change (v:ℝ)^k*‖iteratedFDeriv ℝ (k+1) (fun _ : X ↦ (0:Y)) y‖ ≤ 0
+      rw [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero k) (0:Y),Pi.zero_apply,norm_zero,mul_zero])
+  obtain ⟨O,openO,hit,inside,paid⟩ := exists_singleton_fullVelocityJetTable T (Lₚ.chart b) z target
+    Nₖ v (Lₚ.chart b).target (Lₚ.chart b).open_target target active price 0 off zeroSlot observed
+  refine ⟨O,list,openO,hit,inside,fun a ↦ paid (some a),?_⟩
   let incoming := (book.1 i.castSucc).positiveRate
   let countRate := ForcingSeedRate.fixed count
   let mass := mixedActiveSeedRate (i.val+2) K.primaryCount countRate incoming
@@ -356,18 +358,56 @@ theorem MixedStageInput.returned_velocity_window
   have factor : slotRate.Pays Lₚ.amplitude δ τₚ 1 (slotRate.value Lₚ.amplitude δ τₚ 1) :=
     ⟨slotRate.value_nonneg Lₚ.positive.le dp.le _ _,le_rfl⟩
   have native := (sumPaid.mul Lₚ.positive dp factor).down (Finset.sum_nonneg fun a _ ↦ fp a) rawSum
-  have total : (∑ a ∈ active,list (some a)) = (K.chart i:ℝ)*(∑ a ∈ active,fee a) := by
+  have total : (∑ a ∈ active,list a) = (K.chart i:ℝ)*(∑ a ∈ active,fee a) := by
     rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro a ha
-    simp only [list,Option.elim',if_pos ha,price]
-  have nonnegative : 0 ≤ ∑ a ∈ active,list (some a) := by
+    simp only [list,if_pos ha,price]
+  have nonnegative : 0 ≤ ∑ a ∈ active,list a := by
     rw [total]; exact mul_nonneg (K.chart i).2 native.nonneg
   have allModes := ForcingSeedRate.Pays.chart Lₚ.positive dp native (K.chart i) nonnegative total.le
   rw [seedMass_chart_slot K.primaryCount incoming slotRate (i.val+2) count (K.chart i)] at allModes
+  have supported : (∑ a,list a) = ∑ a ∈ active,list a :=
+    (Finset.sum_subset (Finset.subset_univ active) (fun a _ ha ↦ by simp [list,ha])).symm
+  rw [supported]
+  exact allModes
+
+/-- Local input for the next quartic solve, obtained from this stage's
+chosen physical positions and C's slow derivative price for their actual
+mean. The only chart-rate comparison involves the precomputed atlas
+price. The rank of the search palette on an entire cell is never used. -/
+theorem MixedStageInput.returned_velocity_window
+    (width : Lₚ.exponent = blockExponent r+2*P.β) (small : Lₚ.amplitude ≤ cap) (earlier : i.castSucc < k)
+    (y : ℝ) (newKind : y = blockExponent r ∨ y = blockExponent r+2*P.β)
+    (oldKind : ∀ a, (S₀.words a).exponent = blockExponent r ∨ (S₀.words a).exponent = blockExponent r+2*P.β)
+    (floor : ∀ a, Lₚ.amplitude^P.detLoss ≤ (K.det i.castSucc:ℝ)*(S₀.words a).determinant)
+    (symbols : ∀ a, (tab (S₀.words a).source).phase a =
+      materialIntegerPhase (S₀.words a).label (S₀.words a).phase (S₀.words a).wavelength)
+    (earlierB : 1 ≤ i.castSucc.val → Lₚ.uses V (Lₚ.forcing U U U 0))
+    (primary : cover.countRate ≤ K.primaryCount.coefficient) (loss : (cover.loss:ℝ) ≤ (K.primaryCount.loss:ℝ)*τₚ)
+    (chartBudget : returnedVelocityChartPrice atlasT Nₖ ≤ K.chart i)
+    (b : ι) (z : X) (hz : z ∈ Lₚ.obs b) (meanFee : ℝ)
+    (meanPaid : (K.mean i).Pays Lₚ.amplitude Lₚ.δ τₚ (i.val+1) meanFee) :
+    let v : Pos := ⟨Real.sqrt (Lₚ.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos Lₚ.positive _)⟩
+    (∀ t ≤ Nₖ, (v:ℝ)^t*‖iteratedFDeriv ℝ (t+1) ((finiteNormalMean Finset.univ S₀.summands).field ∘
+      ((Lₚ.chart b).symm : X → M)) z‖ ≤ meanFee) →
+    ∃ O : Set X, ∃ fees : Option (Fin out.weight.count) → ℝ, IsOpen O ∧ z ∈ O ∧ O ⊆ (Lₚ.chart b).target ∧
+      FullVelocityJetTable (tab b) (Lₚ.chart b) Nₖ v O {z} fees ∧
+      (book.2 i.succ).Pays Lₚ.amplitude Lₚ.δ τₚ (i.val+1) (∑ a,fees a) := by
+  intro v meanJet
+  obtain ⟨O,f,opened,hit,target,rows,pay⟩ :=
+    S₀.returned_velocity_mode_window j β basis r m d R K count P site phase wave U V Z i k
+      width small earlier y newKind oldKind floor symbols earlierB primary loss chartBudget b z hz
+  have mean := fullIntegerVelocityOperators_mean (tab b) (Lₚ.chart b)
+    (nativeChart_mem_maximalAtlas (Lₚ.atlas.smoothChart b) _ _) Nₖ v O {z}
+    opened (Set.singleton_subset_iff.2 hit) target meanFee meanPaid.nonneg
+    (fun t ht w hw ↦ by rcases Set.mem_singleton_iff.mp hw with rfl; exact meanJet t ht)
+  refine ⟨O,Option.elim' meanFee f,opened,hit,target,
+    fullVelocityJetTable_of_slots (tab b) (Lₚ.chart b) Nₖ v O {z} meanFee f mean rows,?_⟩
   rw [prepaidGridBook_returned j β basis m d R K count i]
-  apply forcingSeed_weight_mass active list (fun a ha ↦ by simp [list,ha]) Lₚ.positive Lₚ.small dp
-    (add_nonneg P.beta_pos.le P.eta_pos.le) (i.val+1) _ _ meanPaid allModes
+  have total := meanPaid.add Lₚ.positive Lₚ.small (Real.rpow_pos_of_pos Lₚ.positive _)
+    (add_nonneg P.beta_pos.le P.eta_pos.le) pay
+  simpa only [Fintype.sum_option,Option.elim',add_comm] using total
 
 end Returned
 
@@ -376,6 +416,7 @@ end Returned
 #print axioms returnedVelocity_at_observer
 #print axioms returnedVelocityAtlasBudget_covers
 #print axioms MixedStageInput.purchased_native_velocity_at_later_grade
+#print axioms MixedStageInput.returned_velocity_mode_window
 #print axioms MixedStageInput.returned_velocity_window
 #print axioms MixedIntegerWord.prepaid_input_on_mask
 #print axioms MixedIntegerWord.prepaid_geometry_on_mask

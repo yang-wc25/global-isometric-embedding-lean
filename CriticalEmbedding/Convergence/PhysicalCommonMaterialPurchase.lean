@@ -148,20 +148,21 @@ structure CommonGridMaterialData where
       (exponent c l) (determinant c l)
   mean : MaterialGridMeanData (q := q) j β u site phase wave r m raw cost U V Z i
 
-/-- Apply an already purchased common partition to one source family.
-The raw word keeps its original selected chart, frequency and phase.
-The old full determinant debit pays the returned half determinant. -/
-def CommonGridMaterialData.install
+/-- Each purchased word retains its material exponent together with its
+selected chart, frequency, phase and determinant debit. -/
+theorem CommonGridMaterialData.words_with_exponent
     (D : CommonGridMaterialData (q := q) j β u inverse kernel cost site phase wave r m o b box U cover V Z i)
     (enough : ∀ a z, z ∈ tsupport (site.atlas.part a) → gridCardinalStencil (nativeChart (site.chart a) (o a) b z) ⊆ box)
     (purchase : PhysicalGridSelectedPurchase (q := q) siteₐ o b box j β u (inverse i) (kernel i) Nₐ
       (site.amplitude^(Pₐ).detLoss) (cost.det i) enough) :
-    SelectedMaterialGridForcing (q := q) j β u site phase wave r m raw cost o b box U cover V Z i := by
-  refine ⟨?_,D.mean⟩
+    ∀ c (l : ↥(labelsₐ c)), ∃ W : MixedIntegerWord κ ι S F n q,
+      SelectedGridWordInput j β u site phase wave r m raw cost o b box U cover V Z i c l W ∧
+        W.exponent = D.exponent c l := by
   obtain ⟨_,seen,W,installed⟩ := purchase U V Z i cover D.exponent D.determinant D.determinantBudget D.material
   intro c l
   have row := installed c l (seen c l)
-  refine ⟨W c l,row.origin,row.frequency,row.phase,row.wavelength,row.samples,row.outer.trans row.samples,?_,?_,?_,?_⟩
+  refine ⟨W c l,⟨row.origin,row.frequency,row.phase,row.wavelength,row.samples,row.outer.trans row.samples,?_,?_,?_,?_⟩,
+    row.exponent⟩
   · rw [← row.samples]
     exact row.solving
   · rw [row.exponent]
@@ -170,6 +171,64 @@ def CommonGridMaterialData.install
     exact cost.buffered_floor i (D.determinantBudget c l).2
   · rw [row.origin]
     exact row.raw
+
+/-- Install the acquired words and the mean on the common partition. -/
+def CommonGridMaterialData.install
+    (D : CommonGridMaterialData (q := q) j β u inverse kernel cost site phase wave r m o b box U cover V Z i)
+    (enough : ∀ a z, z ∈ tsupport (site.atlas.part a) → gridCardinalStencil (nativeChart (site.chart a) (o a) b z) ⊆ box)
+    (purchase : PhysicalGridSelectedPurchase (q := q) siteₐ o b box j β u (inverse i) (kernel i) Nₐ
+      (site.amplitude^(Pₐ).detLoss) (cost.det i) enough) :
+    SelectedMaterialGridForcing (q := q) j β u site phase wave r m raw cost o b box U cover V Z i := by
+  refine ⟨?_,D.mean⟩
+  intro c l
+  obtain ⟨W,entry,_⟩ := D.words_with_exponent j β u inverse kernel cost site phase wave r m o b box U cover V Z i
+    enough purchase c l
+  exact ⟨W,entry⟩
+
+local notation "Kₐ" => cost.physicalAtlasPrices site.atlas site.window site.closed site.inside r m
+local notation "countₐ" => nativeGridCountRate ι n
+local notation "ratesₐ" => prepaidGridRates (κ := κ) (ι := ι) (q := q) (M := M)
+  j β u r m depthₐ buffered Kₐ countₐ Pₐ
+local notation "bookₐ" => prepaidGridBook (κ := κ) (ι := ι) (q := q) (M := M)
+  j β u m depthₐ buffered Kₐ countₐ
+local notation "fineₐ" => (blockExponent r+2*(Pₐ).β)
+local notation "velₐ" => (fun (W : Weight) (old : Fin 3) ↦
+  ∀ y : ℝ, (y = blockExponent r ∨ y = fineₐ) → ∀ a z, z ∈ (siteₐ).obs a →
+    let w : Pos := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
+    (siteₐ).observedVelocityWindow W a Nₐ w ((bookₐ).2 old) ((Pₐ).β+(Pₐ).η) old.val z)
+
+/-- The installed stage keeps each purchased exponent at its original cell
+and frequency. If the surviving words all use the old width, every word of
+this same realized stage uses that width. -/
+theorem CommonGridMaterialData.exists_stage_preserving_exponent
+    (D : CommonGridMaterialData (q := q) j β u inverse kernel cost site phase wave r m o b box U cover V Z i)
+    (enough : ∀ a z, z ∈ tsupport (site.atlas.part a) → gridCardinalStencil (nativeChart (site.chart a) (o a) b z) ⊆ box)
+    (purchase : PhysicalGridSelectedPurchase (q := q) siteₐ o b box j β u (inverse i) (kernel i) Nₐ
+      (site.amplitude^(Pₐ).detLoss) (cost.det i) enough)
+    (priorV : 1 ≤ i.val → (siteₐ).uses V ((siteₐ).forcing U U U 0))
+    (priorZ : 2 ≤ i.val → (siteₐ).uses Z ((siteₐ).forcing U V U 1))
+    (small : (b:ℝ) ≤ 1)
+    (fits : ∀ y, y = blockExponent r ∨ y = fineₐ → Real.sqrt (site.amplitude^y) ≤ b)
+    (width : site.exponent = fineₐ)
+    (cap : site.amplitude ≤ prepaidGridCap (κ := κ) (ι := ι) (q := q) (M := M)
+      j β u r m depthₐ buffered Kₐ)
+    (loss : (cover.loss:ℝ) ≤ (cost.primaryCount.loss:ℝ)*((Pₐ).β+(Pₐ).η))
+    (carry : ∀ a, tsupport (site.atlas.part a) ⊆ site.window a)
+    (primary : velₐ U 0) (second : 1 ≤ i.val → velₐ V 1) (third : 2 ≤ i.val → velₐ Z 2) :
+    ∃ s : MixedStageInput (Cut := Iₐ) (q := q) j β u siteₐ (buffered i) (ratesₐ i)
+        (quarticFeedbackBase m depthₐ i) depthₐ U V Z i cover,
+      (finiteNormalMean Finset.univ s.summands).field = (finiteNormalMean Finset.univ D.mean.summands).field ∧
+      MaterialGridReturn j β u site phase wave r m raw cost box U cover s ∧
+      (∀ a, (s.words a).label ∈ labelsₐ (s.cut a) ∧
+        (s.words a).exponent = D.exponent (s.cut a) (s.words a).label) ∧
+      ((∀ c (l : ↥(labelsₐ c)), D.exponent c l = blockExponent r) →
+        ∀ a, (s.words a).exponent = blockExponent r) := by
+  obtain ⟨s,mean,returned,selected⟩ := exists_selected_material_grid_stage_with_exponent
+    j β u site phase wave r m raw cost o b box enough U cover V Z i D.mean D.exponent
+    (D.words_with_exponent j β u inverse kernel cost site phase wave r m o b box U cover V Z i enough purchase)
+    priorV priorZ small fits width cap loss carry primary second third
+  exact ⟨s,mean,returned,selected,fun old a ↦
+    (selected a).2.trans (old (s.cut a) ⟨(s.words a).label,(selected a).1⟩)⟩
 
 end ActualStage
 
@@ -283,6 +342,8 @@ end FixedMenu
 #print axioms commonMaterialGridCap_spec
 #print axioms PhysicalIterationStandard.exists_common_material_grid
 #print axioms CommonGridMaterialData.install
+#print axioms CommonGridMaterialData.exists_stage_preserving_exponent
 #print axioms PhysicalIterationStandard.exists_common_material_quartic
 end CriticalEmbedding.Convergence
 end
+
