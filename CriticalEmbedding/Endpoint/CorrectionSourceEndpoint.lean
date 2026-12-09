@@ -281,7 +281,7 @@ theorem reached_weight_amplitude_le_initial {A : BufferedScalarAtlas «ι» n M}
     (chain : (finiteExitSystem A c s hs B.block g Fstar ((s : ℝ)*μ) β
       (finiteExitCap A B analytic ρ hρ) ρ).Reached record (PhysicalIterationState.first h hp hsmall) r p) :
     p.amplitude ≤ h := by
-  let D := finiteExitSystem A c s hs B.block g Fstar ((s : ℝ)*μ) β (finiteExitCap A B analytic ρ hρ) ρ
+  let «D» := finiteExitSystem A c s hs B.block g Fstar ((s : ℝ)*μ) β (finiteExitCap A B analytic ρ hρ) ρ
   obtain ⟨j,_,power⟩ := LocalCorrectionSystem.Reached.amplitude_power (D := «D»)
     (start := PhysicalIterationState.first h hp hsmall) hp.le
     (fun r p q op ↦ (show PhysicalFiniteStep A c s hs B.block g Fstar ((s : ℝ)*μ) β
@@ -398,7 +398,7 @@ theorem reachable_weight_supply_of_correction_source {A : BufferedScalarAtlas «
     (reader : EndpointCorrectionSourceReader A B c s hs g Fstar μ L α h analytic ρ hρ)
     (K Vfee : ℕ → Fin 4 → ℝ≥0)
     (produce : let cap := finiteExitCap A B analytic ρ hρ
-      let D := finiteExitSystem A c s hs B.block g Fstar ((s : ℝ)*μ) β cap ρ
+      let «D» := finiteExitSystem A c s hs B.block g Fstar ((s : ℝ)*μ) β cap ρ
       let record := ExecutedQuarticWeights A c s hs B.block g Fstar ((s : ℝ)*μ) K Vfee β
       ∀ r p, «D».Reached record (PhysicalIterationState.first h hp hsmall) r p → «D».standard r p →
         p.amplitude ≤ cap r → ‖p.low A c s‖ < ρ →
@@ -459,7 +459,7 @@ theorem exists_source_fixed_scale_quartic_endpoint [CompactSpace M] [T2Space M]
     σ cap start standard entry produce
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
   intro height
-  let D := finiteExitSystem A c s hs B.block g Fstar σ β cap ρ
+  let «D» := finiteExitSystem A c s hs B.block g Fstar σ β cap ρ
   let allowance := physicalUniformThreshold A B.block analytic ρ hρ
   have continuation := finiteExitContinuation_of_quartic A hA B grades (fun r ↦ (chosen r).2.1)
     c s hs (fun r i z hz ↦ (observed r c s hs i z hz).lower_grade (by omega))
