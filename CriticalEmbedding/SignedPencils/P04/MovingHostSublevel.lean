@@ -11,7 +11,7 @@ The local box and finite-cover estimates apply to the same physical label.
 
 noncomputable section
 open Set Filter Module Topology MeasureTheory Measure GlobalEmbedding.Upgrade GlobalEmbedding.Paper
-open CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch07.Sublevel CriticalEmbedding.Phase1
+open CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06 CriticalEmbedding.NewBatch07.Sublevel CriticalEmbedding.Phase1
 open CriticalEmbedding.Coefficients.Continuation
 open scoped InnerProductSpace ContDiff
 
@@ -51,9 +51,10 @@ theorem uniform_sublevel_from_finite_angular_readings (μ : Measure Z) [IsAddHaa
     have hfx := hfin.comp (hcut.of_le (by simp)).contDiffOn (mapsTo_preimage cut O)
     let F := fun z : Y × Z => iteratedDeriv a (fun t : ℝ => f (z.1,z.2+t • e)) 0
     have hline : F (p,x) ≠ 0 := by
-      change iteratedDeriv a (fun t : ℝ => f (p,x+t • e)) 0 ≠ 0
-      rw [iteratedDeriv_affineLine_eq_diagonal_of_contDiffOn hOc hfx hOpx e]
-      exact hread
+      have diag : F (p,x) = iteratedFDeriv ℝ a (fun w => f (p,w)) x (fun _ => e) := by
+        simpa only [F,cut,Function.comp_def] using
+          iteratedDeriv_affineLine_eq_diagonal_of_contDiffOn hOc hfx hOpx e
+      exact diag.trans_ne hread
     have hFc : ContinuousOn F O := continuousOn_angular_iteratedDeriv_of_contDiffOn hO hfin e
     let c := |F (p,x)|/2
     have hc : 0 < c := half_pos (abs_pos.mpr hline)
@@ -64,10 +65,16 @@ theorem uniform_sublevel_from_finite_angular_readings (μ : Measure Z) [IsAddHaa
       have ht : Tendsto (fun t : ℝ => z.2+t • e) (𝓝 0) (𝓝 z.2) := by
         have h : ContinuousAt (fun t : ℝ => z.2+t • e) 0 := by fun_prop
         simpa using h.tendsto
-      rw [Filter.EventuallyEq.iteratedDeriv_eq a ((hnear z.1 z.2 hz.2).comp_tendsto ht)]
+      have same : iteratedDeriv a (fun t : ℝ => g (z.1,z.2+t • e)) 0 =
+          iteratedDeriv a (fun t : ℝ => f (z.1,z.2+t • e)) 0 := by
+        simpa only [Function.comp_def] using
+          Filter.EventuallyEq.iteratedDeriv_eq a ((hnear z.1 z.2 hz.2).comp_tendsto ht)
+      rw [same]
       exact hz.1.le
     by_cases haz : a = 0
-    · have hval : {w : Y × Z | c ≤ |g w|} ∈ 𝓝 (p,x) := by simpa [haz] using hfloorg
+    · have hval : {w : Y × Z | c ≤ |g w|} ∈ 𝓝 (p,x) := by
+        change ∀ᶠ w : Y × Z in 𝓝 (p,x), c ≤ |g w|
+        simpa [haz] using hfloorg
       obtain ⟨V,hV,S,hS,hrec⟩ := mem_nhds_prod_iff.mp hval
       exact ⟨V,S,0,c,0,hV,hS,hc,le_rfl,fun _ q hq w hw => hrec ⟨hq,hw⟩,
         fun h => (Nat.lt_irrefl _ h).elim⟩
@@ -130,7 +137,9 @@ theorem uniform_homogeneous_sublevel_from_angular_readings
       rw [show quadraticCoefficientLinearMap m q = quadraticCoefficientFunctional q from rfl] at hnorm
       exact hnorm
     obtain ⟨a,ha,e,hv⟩ := read p hp Q hQ x hx
-    exact ⟨a,ha,e,by simpa only [hval] using hv⟩)
+    have he (w : Z) : f ((quadraticCoefficientLinearMap m q,p),w) = Q (1,ψ (p,w)) :=
+      hval q p w
+    exact ⟨a,ha,e,by simpa only [he] using hv⟩)
   refine ⟨D,ε,A,hD,hε,hA,?_⟩
   intro p hp Q hQ t ht hsmall
   let q := Q.comp χ.symm.toLinearEquiv.toLinearMap
