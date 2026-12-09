@@ -824,6 +824,102 @@ theorem compact_cartesian_jet_fee {κ : Type*} [Fintype κ] (exps : κ → (ι �
 
 end SmoothPair
 
+/-- The measured Gram on a compact set pays the negative spectral branch, the two
+original columns, and the dual columns used by the Cartesian primitive. Only the
+Gram needs to vary continuously on the parameter set. -/
+theorem compact_physical_gram_prices {Z : Type*} [TopologicalSpace Z]
+    (K : Set Z) (compact : IsCompact K) (U : Z → Matrix ι (Fin 2) ℂ)
+    (G : Z → Matrix (Fin 2) (Fin 2) ℂ) (reg : ContinuousOn G K)
+    (same : ∀ z ∈ K, twoColumnGram (U z) = G z)
+    (pos : ∀ z ∈ K, (G z).PosDef) :
+    ∃ floor price : ℝ, 0 < floor ∧ 1 ≤ price ∧ ∀ z ∈ K,
+      floor ≤ |spectralMinus (gramCross (U z)) (gramDet (U z))| ∧
+      (∑ j : Fin 2, ∑ i : ι, ‖U z i j‖) ≤ price ∧
+      (∑ j : Fin 2, ∑ i : ι, ‖((twoColumnGram (U z))⁻¹ * (U z)ᴴ) j i‖) ≤ price := by
+  classical
+  by_cases ne : K.Nonempty
+  · have detPos (z : Z) (hz : z ∈ K) : 0 < (G z).det.re := by
+      have hG : (twoColumnGram (U z)).PosDef := (same z hz).symm ▸ pos z hz
+      simpa only [gramDet, same z hz] using gramDet_pos_of_posDef (U z) hG
+    have detNe (z : Z) (hz : z ∈ K) : (G z).det ≠ 0 := by
+      intro h
+      simpa only [h, Complex.zero_re, lt_self_iff_false] using detPos z hz
+    have regInv : ContinuousOn (fun z => (G z)⁻¹) K := by
+      intro z hz
+      apply (continuousAt_matrix_inv (G z) ?_).comp_continuousWithinAt (reg z hz)
+      simpa only [Ring.inverse_eq_inv'] using continuousAt_inv₀ (detNe z hz)
+    let neg := fun z => |spectralMinus ((G z) 0 1).im (G z).det.re|
+    have negReg : ContinuousOn neg K := by
+      have im := (Complex.continuous_im.comp (continuous_apply_apply (0 : Fin 2) (1 : Fin 2))).comp_continuousOn reg
+      have re := (Complex.continuous_re.comp continuous_id.matrix_det).comp_continuousOn reg
+      exact (continuousOn_const.mul (im.sub (((im.pow 2).add re).sqrt))).abs
+    obtain ⟨u, hu, low⟩ := compact.exists_isMinOn ne negReg
+    let fee := fun z => ∑ j : Fin 2, ∑ _i : ι,
+      (1 + |(G z j j).re| + |((G z)⁻¹ j j).re|)
+    have feeReg : ContinuousOn fee K := by
+      apply continuousOn_finsetSum
+      intro j _
+      apply continuousOn_finsetSum
+      intro _ _
+      have read := Complex.continuous_re.comp (continuous_apply_apply j j :
+        Continuous (fun A : Matrix (Fin 2) (Fin 2) ℂ => A j j))
+      exact (continuousOn_const.add (read.comp_continuousOn reg).abs).add
+        (read.comp_continuousOn regInv).abs
+    obtain ⟨cap, upper⟩ := compact.bddAbove_image feeReg
+    refine ⟨neg u, max 1 cap, abs_pos.mpr (spectralMinus_neg (detPos u hu)).ne,
+      le_max_left _ _, ?_⟩
+    intro z hz
+    refine ⟨by simpa only [neg, gramCross, gramDet, same z hz] using low hz, ?_⟩
+    have paid : fee z ≤ max 1 cap := (upper (mem_image_of_mem fee hz)).trans (le_max_right _ _)
+    have column (A : Matrix ι (Fin 2) ℂ) (i : ι) (j : Fin 2) :
+        ‖A i j‖ ≤ 1 + (twoColumnGram A j j).re := by
+      have sq : ‖A i j‖ ^ 2 ≤ (twoColumnGram A j j).re := calc
+        _ ≤ ∑ t : ι, ‖A t j‖ ^ 2 :=
+          Finset.single_le_sum (fun t _ => sq_nonneg ‖A t j‖) (Finset.mem_univ i)
+        _ = (twoColumnGram A j j).re := by
+          change _ = (∑ t : ι, conj (A t j) * A t j).re
+          rw [Complex.re_sum]
+          apply Finset.sum_congr rfl
+          intro t _
+          rw [mul_comm, Complex.mul_conj, Complex.ofReal_re, Complex.normSq_eq_norm_sq]
+      nlinarith only [sq, sq_nonneg (‖A i j‖ - 1 / 2)]
+    let L := (G z)⁻¹ * (U z)ᴴ
+    have left : L * U z = 1 := by
+      change (G z)⁻¹ * (U z)ᴴ * U z = 1
+      rw [Matrix.mul_assoc, show (U z)ᴴ * U z = G z from same z hz]
+      exact Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr (detNe z hz))
+    have dual : twoColumnGram Lᴴ = (G z)⁻¹ := by
+      change Lᴴᴴ * Lᴴ = _
+      rw [Matrix.conjTranspose_conjTranspose,
+        show Lᴴ = U z * (G z)⁻¹ by
+          rw [show L = (G z)⁻¹ * (U z)ᴴ from rfl, Matrix.conjTranspose_mul,
+            Matrix.conjTranspose_conjTranspose, Matrix.conjTranspose_nonsing_inv, (pos z hz).isHermitian.eq],
+        ← Matrix.mul_assoc, left, Matrix.one_mul]
+    constructor
+    · apply le_trans _ paid
+      apply Finset.sum_le_sum
+      intro j _
+      apply Finset.sum_le_sum
+      intro i _
+      have h := column (U z) i j
+      rw [same z hz] at h
+      linarith [le_abs_self (G z j j).re, abs_nonneg (((G z)⁻¹ j j).re)]
+    · rw [same z hz]
+      apply le_trans _ paid
+      apply Finset.sum_le_sum
+      intro j _
+      apply Finset.sum_le_sum
+      intro i _
+      have h := column Lᴴ i j
+      rw [dual] at h
+      change ‖conj (L j i)‖ ≤ _ at h
+      rw [RCLike.norm_conj] at h
+      change ‖L j i‖ ≤ _
+      linarith [abs_nonneg (G z j j).re, le_abs_self (((G z)⁻¹ j j).re)]
+  · exact ⟨1, 1, zero_lt_one, le_rfl, fun z hz => (ne ⟨z, hz⟩).elim⟩
+
+#print axioms compact_physical_gram_prices
+
 /-- One finite reserve on the elected centers supplies the Cartesian
 inverse at every site of the same angular neighborhood and at every
 lower recursion degree. The denominator list and the polynomial recipe
