@@ -53,6 +53,7 @@ theorem exists_native_target_reading_elected_stresses {r : ℕ} (j : S ≃ₗ[�
   rewrite [reciprocalStressBasis_row,hL]
   rfl
 
+set_option maxHeartbeats 1200000 in
 private theorem native_center_at_actual_rows
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S) (e : Basis ι ℝ V)
     (C : S →L[ℝ] N) (D : V →L[ℝ] S →L[ℝ] N) (hon : Function.Surjective C)
@@ -88,6 +89,7 @@ private theorem native_center_at_actual_rows
         simpa only [htab] using hg }
   exact ⟨s,rfl,rfl,rfl,rfl⟩
 
+set_option maxHeartbeats 1200000 in
 /-- The ambient Schur normal remains onto after the radial coordinate is
 removed. At the same elected covector the native input uses the selected
 two right vectors and the reciprocal coordinates of the complete elected
