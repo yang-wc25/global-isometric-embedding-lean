@@ -583,15 +583,15 @@ local notation "Site" => MixedPhysicalSite κ ι n M
 local notation "Weight" => MixedPhysicalWeight κ n M
 local notation "Word" => MixedIntegerWord κ ι V F n q
 
-variable (j : V ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
-variable (base : Base → OpenPartialHomeomorph M X) (window : Base → Set M) (o : Base → X)
+variable (j : V ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J ℝ (StrongDual ℝ (E n))) (basis : Module.Basis J ℝ F)
+variable (base : Base → OpenPartialHomeomorph M (E n)) (window : Base → Set M) (o : Base → E n)
   (s : {a : ℝ // 0 < a}) (I : Finset (Base × (Fin n → ℤ)))
-  (π : SmoothPartitionOfUnity I IM M univ)
+  (π : SmoothPartitionOfUnity I 𝓘(ℝ,E n) M univ)
   (subordinate : π.IsSubordinate (fun c ↦ nativeGridWindow (base c.val.1) (window c.val.1) (o c.val.1) s c.val.2))
-  (site : Site) (phase : κ → M → ℝ) (wavelength : κ → ℝ) (R : MixedInverseRates) (c : MixedStageRates)
-  (m d : ℕ) (U B C : Weight) (i : Fin 3)
+  (site : MixedPhysicalSite κ ι n M) (phase : κ → M → ℝ) (wavelength : κ → ℝ) (R : MixedInverseRates) (c : MixedStageRates)
+  (m d : ℕ) (U B C : MixedPhysicalWeight κ n M) (i : Fin 3)
   (cover : MixedPrimaryCover (site.withMaterialPhases phase wavelength) U)
-  (origin : I → ι) (P : I → Finset κ) (O : I → Set X) (geometry : I → Row → Word)
+  (origin : I → ι) (P : I → Finset κ) (O : I → Set (E n)) (geometry : I → (κ →₀ ℤ) → MixedIntegerWord κ ι V F n q)
 local notation "Lₘ" => site.withMaterialPhases phase wavelength
 local notation "labels" => (fun cut : I ↦ selectedReturnWordSet (P cut) (i.val+2) (O cut) (Lₘ.forcing U B C i (origin cut)))
 local notation "Nₘ" => Fintype.card (MixedGridEntries labels)
