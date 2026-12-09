@@ -1005,7 +1005,7 @@ theorem normalEulerNumberOn_neg (f s : M → E (2*n)) (hs : ContMDiff IM 𝓘(�
   let b := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis.map
     (tangentSpaceCastModel IM x).symm.toLinearEquiv
   change NewBatch10.relativeZeroIndex b (mvfderiv IM f x).toLinearMap
-    (mvfderiv IM (fun y ↦ -s y) x).toLinearMap = _
+    (mvfderiv IM (-s) x).toLinearMap = _
   rw [mvfderiv_neg]
   exact (NewBatch10.relativeZeroIndex_properties b _ _ (hreg x h₀.2)).2.2.2.2
 
@@ -1171,15 +1171,10 @@ theorem normalEulerNumberOn_eq_zero_of_odd [T2Space M] [CompactSpace M] (hn : Od
   have hneg : {x : M | -s x = 0}.Finite := by simpa using hfin
   have hreg (x : M) (hx : -s x = 0) :
       (mvfderiv IM (fun y ↦ -s y) x).toLinearMap.range = normalSpace (I := IM) f x := by
+    change (mvfderiv IM (-s) x).toLinearMap.range = _
     rw [← hr x (neg_eq_zero.mp hx), mvfderiv_neg]
-    ext y
-    constructor
-    · rintro ⟨v,rfl⟩
-      exact ⟨-v,map_neg _ v⟩
-    · rintro ⟨v,rfl⟩
-      refine ⟨-v,?_⟩
-      change -(mvfderiv IM s x (-v)) = _
-      rw [map_neg,neg_neg]
+    change (-(mvfderiv IM s x).toLinearMap).range = _
+    exact LinearMap.range_neg _
   have eqn := normalEulerNumberOn_eq_of_transverse_normal_sections f s (fun y ↦ -s y) hf hi
     hs hs.neg hν (fun x ↦ (normalSpace (I := IM) f x).neg_mem (hν x)) hr hreg hfin hneg C hC
   rw [normalEulerNumberOn_neg f s hs hr C hfin hneg,hn.neg_one_pow,neg_one_mul] at eqn
@@ -1282,7 +1277,7 @@ theorem exists_stable_normal_opposite_pair_of_even (hn : Even n)
   · exact ⟨y,N,S,hy,hsy,hxy,hN,hS,fun z ↦ ⟨hNP z,hSP z,hunit z,hperp z,rfl⟩,
       fun _ _ _ ↦ ⟨Filter.EventuallyEq.rfl,Filter.EventuallyEq.rfl⟩,Or.inl ⟨rfl,rfl⟩,hn₀⟩
   have hpos : 0 < stableNormalZeroDet b S N x * stableNormalZeroDet b S N y :=
-    lt_of_le_of_ne (le_of_not_gt hn₀) (mul_ne_zero (hd x hx) (hd y hsy)).symm
+    lt_of_le_of_ne (le_of_not_gt hn₀) (Ne.symm (mul_ne_zero (hd x hx) (hd y hsy)))
   obtain ⟨F,G,_,_,_,hF,hG,hFG,_,hgerm,hFy,hGy⟩ := exists_normal_single_zero_flip P N S
     hN hS hNP hSP hunit hperp hfin y hsy Set.univ Filter.univ_mem
   obtain ⟨hfax,hgsx⟩ := hgerm x hx hxy
@@ -1418,14 +1413,8 @@ theorem exists_nowhere_zero_residual_section_of_even_normal_counts (hn : 2<n) (h
                 simp only [residualNormalSpace,Submodule.mem_inf,
                   Submodule.mem_orthogonal_singleton_iff_inner_right,hfy,inner_neg_left,neg_eq_zero]
               rw [hR,← hreg y h0,hgy]
-              ext w
-              constructor
-              · rintro ⟨v,rfl⟩
-                exact ⟨-v,map_neg _ v⟩
-              · rintro ⟨v,rfl⟩
-                refine ⟨-v,?_⟩
-                change -(mvfderiv IM S y (-v)) = _
-                rw [map_neg,neg_neg]
+              change (-(mvfderiv IM S y).toLinearMap).range = _
+              exact LinearMap.range_neg _
           · obtain ⟨hFN,hGS⟩ := hgerm z h0 hzy
             simpa only [residualNormalSpace,der hGS,hFN.self_of_nhds] using hreg z h0
         have hgf : {z : M | G z=0}.Finite := by simpa only [hsame] using hfin
