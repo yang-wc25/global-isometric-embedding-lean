@@ -3290,6 +3290,73 @@ theorem fixedGaussian_sourceProjection_of_lowered_taylor (S T : FixedGaussianSit
   unfold l ShapeResponse.rawHessian
   linarith only [congrArg (fun a : ℝ => μ⁻¹*a) read]
 
+/-- Spend the reserved two powers of the actual Gaussian width at the
+projection. The forward receipt chooses its own neighborhood; the frozen
+and annular receipts are restricted to the intersection at the same observer. -/
+theorem fixedGaussian_sourceProjection_at_square_reserve (S T : FixedGaussianSite n M)
+    (chart : T.chart=S.chart) (F : M → Y) (smooth : ContMDiff IM IY ∞ F) (s : Pos) (μ : ℝ) (hm : 0<μ)
+    (outer : X → Y) (x u w : X) (m Q steps : ℕ) (b δ : Pos) (db : (S.width:ℝ)≤b)
+    (b1 : (b:ℝ)≤1) (fast : (δ:ℝ)≤(S.width:ℝ)^2) (O : Set X) (op : IsOpen O) (mem : x∈O)
+    (target : O⊆S.chart.target) (fee H ann forward : ℝ) (fee0 : 0≤fee) (hH : 0≤H) :
+    let d := (S.width:ℝ)
+    let θ := d/b
+    let ell : Pos := ⟨d^2,pow_pos S.width.property _⟩
+    let gain := d^2*θ^steps
+    let E := fee*(d^2*θ^(Q+1))
+    let G := (s:ℝ)⁻¹ • (F ∘ (S.chart.symm : X → M))
+    let Δ := S.localReal-outer
+    θ^(Q+1)≤θ^steps*d^2 →
+    ForcingJet (m+1) ell O {x} Δ E →
+    ForcingJet (m+1) ell O {x} (primaryLowered G Δ) (μ*((2^(Q+1)+2^Q)*H*E)) →
+    ForcingJet m δ O {x} (μ⁻¹ • ShapeResponse.rawHessian G) H →
+    ForcingJet m δ O {x} (fun y => μ⁻¹*incrementsCoordinateMetricVariation G (outer-T.localReal) y u w)
+      (gain*(ann*‖u‖*‖w‖)) →
+    (∃ U : Set X, IsOpen U ∧ x∈U ∧ ForcingJet m δ U {x} (T.sourceProjection F ((s:ℝ)*μ) u w)
+      (gain*(forward*‖u‖*‖w‖))) →
+    ∃ U : Set X, IsOpen U ∧ x∈U ∧ U⊆S.chart.target ∧
+      ForcingJet m δ U {x} (S.sourceProjection F ((s:ℝ)*μ) u w)
+        (gain*((forward+ann+(2*(2^(Q+1)+2^Q)+(2:ℝ)^(m+1))*H*fee)*‖u‖*‖w‖)) := by
+  intro d θ ell gain E G Δ reserve pos lower hess annular before
+  obtain ⟨U,opened,here,prev⟩ := before
+  have hit : x∈O∩U := ⟨mem,here⟩
+  have inside : ({x}:Set X)⊆O∩U := singleton_subset_iff.mpr hit
+  have part {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {r : ℕ} {v : Pos}
+      {O₁ O₂ : Set X} {f : X → V} {B : ℝ} (sub : O₁⊆O₂) (h : ForcingJet r v O₂ {x} f B) :
+      ForcingJet r v O₁ {x} f B := ⟨h.smooth.mono sub,h.budget.1.mono sub,h.budget.2⟩
+  have p : ForcingJet m δ O {x} Δ E := by
+    simpa only [max_eq_left ((div_le_one ell.property).mpr fast),one_pow,one_mul] using
+      pos.change_width (v:=δ) (U':=O) (Z':={x}) (Nat.le_succ _) Subset.rfl Subset.rfl
+  have projected := fixedGaussian_sourceProjection_of_lowered_taylor S T chart F smooth s μ hm outer u w
+    m ell δ fast (O∩U) {x} (op.inter opened) inside (inter_subset_left.trans target) _ E H _ _
+    (part inter_subset_left lower) (part inter_subset_left p) (part inter_subset_left hess)
+    (part inter_subset_left annular) (part inter_subset_right prev)
+  have dpos : 0<d := S.width.property
+  have small : d^2≤1 := pow_le_one₀ dpos.le (db.trans b1)
+  have sq : θ^(Q+1)≤gain := reserve.trans_eq (mul_comm _ _)
+  have low : E/(ell:ℝ) ≤ fee*gain := by
+    calc
+      _ = fee*θ^(Q+1) := by change fee*(d^2*θ^(Q+1))/d^2=_; field_simp [dpos.ne'] <;> ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left sq fee0
+  have position : E ≤ fee*gain := by
+    apply mul_le_mul_of_nonneg_left _ fee0
+    exact (mul_le_of_le_one_left (pow_nonneg (div_nonneg dpos.le b.property.le) _) small).trans sq
+  let B := ((2:ℝ)^(Q+1)+2^Q)*H
+  have paying : 2*((B*E)/(ell:ℝ))+(2:ℝ)^(m+1)*H*E ≤
+      (2*(2^(Q+1)+2^Q)+(2:ℝ)^(m+1))*H*fee*gain := by
+    calc
+      _ = (2*B)*(E/(ell:ℝ))+(2:ℝ)^(m+1)*H*E := by ring
+      _ ≤ (2*B)*(fee*gain)+(2:ℝ)^(m+1)*H*(fee*gain) := add_le_add
+        (mul_le_mul_of_nonneg_left low (by dsimp [B]; positivity))
+        (mul_le_mul_of_nonneg_left position (by positivity))
+      _ = _ := by dsimp only [B]; ring
+  refine ⟨O∩U,op.inter opened,hit,inter_subset_left.trans target,projected.increase ?_⟩
+  calc
+    _ ≤ gain*(forward*‖u‖*‖w‖)+
+        (((2*(2^(Q+1)+2^Q)+(2:ℝ)^(m+1))*H*fee*gain)*‖u‖*‖w‖+gain*(ann*‖u‖*‖w‖)) :=
+      add_le_add_left (add_le_add_right (mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right paying (norm_nonneg _)) (norm_nonneg _)) _) _
+    _ = _ := by ring
+
 private theorem primary_undo_rotation (θ a b p q g h : ℝ)
     (frame : Complex.exp (-((θ:ℝ):ℂ)*Complex.I)*((a:ℂ)+Complex.I*(b:ℂ)) =
       (p:ℂ)+Complex.I*(q:ℂ)+Complex.I*((g:ℂ)+Complex.I*(h:ℂ))) :

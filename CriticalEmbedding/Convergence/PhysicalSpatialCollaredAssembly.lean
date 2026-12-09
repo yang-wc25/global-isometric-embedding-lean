@@ -284,6 +284,209 @@ theorem PhysicalIterationStandard.spatialCollared_nativeTaylor_material_jets
 
 #print axioms PhysicalIterationStandard.spatialCollared_nativeTaylor_material_jets
 
+section InstalledCollaredTaylor
+
+open scoped Matrix ComplexOrder
+open CriticalEmbedding.Phase1 PrimaryGaussianTransport SignedPencils.P04 NewBatch06 Matrix MvPolynomial
+  Installation.NativeAccelerationJets Installation.FiniteStageMetricBudget Installation.TerminalMetricBudget
+  TerminalMetricBudget.InstalledPacket Installation.TerminalShapeBudget Installation.FirstJetClass
+  Installation.PolarGap GlobalEmbedding.NormalPolar
+
+variable {M Z S τ ι I Labels Ord Res Ax Mode Site Reg Donor Copy : Type*}
+  [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M] [T2Space M] [CompactSpace M]
+  [Fintype ι] [Fintype I] [Fintype Labels] [Fintype Reg] [Fintype Donor] [Fintype Copy]
+  [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [Fintype τ]
+  {Wf : X → Type*} [∀ x, NormedAddCommGroup (Wf x)] [∀ x, InnerProductSpace ℝ (Wf x)] [∀ x, CompleteSpace (Wf x)]
+
+/-- Project the actual Taylor node of an attained installation. The same last
+wave supplies the transported frame, the same installed reference supplies the
+slope table, and the native and physical smoothing pairs agree. -/
+theorem exists_installed_collared_nativeTaylor_projection {q m r d₀ : ℕ}
+    (atlas : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+    (sampling : PhysicalFeedbackParameters n r) (basis : Module.Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (K Ω : Set Z) (ck : IsCompact K) (ko : K⊆Ω) (opΩ : IsOpen Ω)
+    (H : Z → Matrix (Fin n) (Fin n) ℂ) (ξ : Z → StrongDual ℝ X) (fs : List (Z → Fin n → MvPolynomial (Fin n) ℂ))
+    (D : ℕ) (sH : ∀ i l, ContDiffOn ℝ ∞ (fun p => H p i l) Ω) (sξ : ContDiffOn ℝ ∞ ξ Ω)
+    (sc : ∀ f∈fs, SmoothColumnOn Ω f) (symm : ∀ p∈Ω,(H p).transpose=H p)
+    (pd : ∀ p∈Ω,(phaseImaginaryWeight (H p)).PosDef) (χ : X → ℝ) (compact : HasCompactSupport χ)
+    (smoothχ : ContDiff ℝ ∞ χ) (material : LastWaveMaterialMenu I n (criticalDim n) q)
+    (T₁ : Labels → TerminalFourierData Reg Res Mode X Wf) (base : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X)
+    (mat : ∀ l, FourPartEntryMaterial (W:=Wf) (T₁ l) (base l))
+    (history : Labels → HistoryPrices) (sh : Labels → ShapePrices) (bg : Labels → TerminalBackground Ord X)
+    (rFinal : ℝ) (l : Labels) (J grade m₀ : ℕ) (L γ P : ℝ) (hg : 0<γ)
+    (purchased : quarticFeedbackOrder m (nativeGridFeedbackDepth n r) ≤ J) :
+    let depth := nativeGridFeedbackDepth n r
+    let Q := spatialCollaredNativeTaylorOrder n r m
+    ∃ μCap radius added : ℝ, 0<μCap ∧ 0<radius ∧ 0≤added ∧
+    ∀ (blocks : PhysicalTransferBlocks atlas) (initial : ℕ → ℝ) (ρ : ℝ) (hρ : 0<ρ) (hi : ∀ k,0<initial k)
+      (ret : ℕ → ℕ) (aux : Reference.Draft.Metric n M) (R : Y →L[ℝ] E d₀)
+      (cb db C δ shapeTol gainPrice gainTol a err oldWidth : ℝ) (fee : Labels → ℝ≥0)
+      (c : ι → X) (s : Pos) (hs : (s:ℝ)≤1) (F V : ℕ → M → Y)
+      (debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M) (sl : ℕ → ℝ),
+      UniformInstalledWaveform (W:=Wf) (T:=T₁) (base:=base) (S:=mat) (Donor:=Donor) (Copy:=Copy)
+        atlas blocks.block initial ρ hρ hi g aux R cb db J q m₀ C δ shapeTol gainPrice gainTol history sh bg
+        rFinal a err oldWidth fee c s hs F V debit sl →
+      let μ := a*rFinal
+      ∀ entrance : QuarticSourceEntrance atlas blocks.block initial ρ hρ hi ret g (F (m₀+1)) μ L γ c s hs,
+      shapeTol ≤ material.conorm/2 → μ≤μCap →
+      TerminalReferenceSlopeJets atlas c s (F (m₀+1)) μ (Q+2) P →
+      ∃ cap : ℕ → ℝ, cap 0 = physicalInitialAmplitude atlas blocks.block initial ρ hρ ∧ (∀ r,0<cap r) ∧
+      ∀ (i : ι) (y₀ : X) (w : AppliedLastWaveform (W:=Wf) (Donor:=Donor) (Copy:=Copy) (T₁ l)
+        ((bg l).install (base l) rFinal) (terminalMaterialWithBackground (mat l) (bg l) rFinal)
+        (history l) (sh l) J q m₀ C a (fee l) err oldWidth F debit sl (atlas.chart i) (c i) y₀ s),
+      AppliedLastMaterialGerms material w → ∀ τ₀ : ℝ, (s:ℝ)=τ₀*oldWidth →
+      ∀ state : PhysicalIterationState (n:=n) (M:=M), (blocks.block r).grade=grade →
+      (blocks.block (r+1)).grade=m → ret r=depth → state.amplitude≤cap r →
+      ∀ std : PhysicalIterationStandard atlas c s hs blocks.block g (F (m₀+1)) ((s:ℝ)*μ) r state,
+      (blocks.block r).ε=blockExponent r/2048 → ‖state.low atlas c s‖≤min ρ radius →
+      let b : Pos := ⟨state.width*state.amplitude^(blocks.block r).ε,
+        mul_pos state.width_pos (Real.rpow_pos_of_pos state.positive _)⟩
+      2*(b:ℝ)≤atlas.radius → ∀ (windows : FeedbackMaterialWindows atlas Key)
+        (O : Set X), IsOpen O → O⊆atlas.observationSet c s i →
+      let shift := fun x => lastWaveOffset w.window.center (c i) s+x
+      MapsTo shift O w.window.observations →
+      let hm : 0<μ := w.geometry.amplitude ▸ w.shape.valid.μ_pos
+      let h1 : μ≤1 := w.geometry.amplitude ▸ w.shape.valid.μ_le
+      let sf := entrance.reference_regular.2
+      let site := reachedMixedPhysicalSite atlas blocks c s hs g (F (m₀+1)) sf μ hm h1 r sampling state windows
+      let G := site.G ∘ ((site.chart i).symm : X → M)
+      let frame := carrierTransportedFrame (nativeReferenceMap atlas c s (F (m₀+1)) i) G
+        (terminalCarrierFrame w.window w.frame ∘ shift)
+      let str := terminalHeldStrength w.frame w.window.C ∘ shift
+      ∀ (T : NativeMaterialBuffer K Ω) (z : Z → X) (buf weight : Z → ℝ) (p : Z) (hp : p∈K),
+      z p∈O → buf p=(b:ℝ) → ∀ exponent : ℝ, exponent=blockExponent r ∨ exponent=blockExponent r+2*sampling.β →
+      let d : Pos := ⟨Real.sqrt (state.amplitude^exponent),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos state.positive _)⟩
+      let h := (d:ℝ)/buf p
+      let obs : Pos := ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩
+      let gain := (d:ℝ)^2*h^(depth+1)
+      ∀ (cut : Pos), (cut:ℝ)≤1 → ∀ vs : List (Fin n → MvPolynomial (Fin n) ℂ),
+      fs.map (fun f => f p)=normalizeHistory (buf p:ℂ) vs → (∀ u : Fin vs.length,∀ a,(vs.get u a).totalDegree≤D) →
+      let U := Fin fs.length × Fin 3
+      let capD := n*(D+1)
+      let rows := fun (u : Fin fs.length × Fin 3) a => markedReceiverRow basis j μ G frame str H ξ (fs.get u.1) D a u.2
+      let grade₁ := fun u : Fin fs.length × Fin 3 => positiveGrade fs u.1
+      let shift₁ := fun u : Fin fs.length × Fin 3 => u.2.val
+      ∀ A : GrowingPrimaryMenu (Fin (Fintype.card (NativeFrozenSlot U n capD Q))) (ℝ×Z) n,
+      A.mark=globalNativeTaylorMark Q capD T rows z grade₁ buf weight ξ H → A.cutoff=χ → A.coordinate=frozenCoordinate →
+      A.grade=nativeSlotGrade (n:=n) capD Q shift₁ → A.powers=nativeSlotPowers (J:=U) capD Q →
+      ∀ target : primaryCutoffBody (fun y => A.cutoff ((cut:ℝ) • y)) (z p) d ⊆ (site.chart i).target,
+      ∀ window : (site.chart i).symm '' primaryCutoffBody (fun y => A.cutoff ((cut:ℝ) • y)) (z p) d ⊆ site.window i,
+      let B := (A.material site i (h,p) (z p) d cut target window).spatialSite
+      let outer := fun x => A.cutoff ((cut:ℝ) • primaryOffset (z p) d x) • reconstructedPosition j μ G
+        (covectorChannel false (pulledPrimary (H p) (symm p (ko hp)) (pd p (ko hp)) (ξ p) (z p) d vs)) frame str x
+      ∀ (Tnode : FixedGaussianSite n M), Tnode.chart=B.chart → ∀ x∈O,
+      ((cut:ℝ) • primaryOffset (z p) d x∈tsupport A.cutoff → segment ℝ (z p) x⊆O) →
+      ∀ (u v : X) (ann previous : ℝ),
+      ForcingJet m obs O {x} (fun y => μ⁻¹*incrementsCoordinateMetricVariation G (outer-Tnode.localReal) y u v)
+        (gain*(ann*‖u‖*‖v‖)) →
+      (∃ V : Set X, IsOpen V ∧ x∈V ∧ ForcingJet m obs V {x} (Tnode.sourceProjection site.reference site.σ u v)
+        (gain*(previous*‖u‖*‖v‖))) →
+      ∃ V : Set X, IsOpen V ∧ x∈V ∧ V⊆B.chart.target ∧ ForcingJet m obs V {x}
+        (B.sourceProjection site.reference site.σ u v) (gain*((previous+ann+added)*‖u‖*‖v‖)) := by
+  classical
+  intro depth Q
+  let N := quarticFeedbackOrder m depth
+  have orders := spatialCollaredNativeTaylorOrder_spec sampling m
+  have hN : 1≤N := by dsimp [N,quarticFeedbackOrder]; omega
+  obtain ⟨μCap,rG,R₀,F₀,E₀,hcap,rg,_,hR,hF,hE,installed⟩ := exists_uniformLastWave_sourceRowGeometry
+    (W:=Wf) (Donor:=Donor) (Copy:=Copy) T₁ base mat atlas g material J N grade m₀ hN purchased L γ hg history sh bg rFinal l
+  obtain ⟨rH,Hu,rh,_,payH⟩ := exists_smoothed_terminal_slope_hessian_jets atlas grade (Q+1) 1 zero_lt_one
+  let H₀ := max 0 (P+Hu)
+  have hB := div_nonneg (physicalShapeRieszPrice_pos j).le (div_nonneg material.conorm_pos.le (by norm_num))
+  obtain ⟨rS,S₀,rs,hS,payS⟩ := exists_smoothed_terminal_normalSynthesisMap_jet (k:=q) atlas j grade (Q+1)
+    1 zero_lt_one P R₀ (physicalShapeRieszPrice j/(material.conorm/4)) F₀ E₀ hR hB hF hE
+  obtain ⟨F₁,h₁,pay⟩ := exists_nativeTaylor_material_lowered_price (k:=q) (M:=M) (ι:=ι)
+    basis j D Q (m+1) orders.1 K Ω ck opΩ ko H ξ fs sH sξ sc symm pd χ compact smoothχ
+    (γ^2) (max L 1) H₀ S₀ (sq_pos_of_pos hg) (zero_le_one.trans (le_max_right _ _)) (le_max_left _ _) hS
+  let radius := min rG (min rH rS)
+  let added := (2*(2^(Q+1)+2^Q)+(2:ℝ)^(m+1))*H₀*F₁
+  refine ⟨μCap,radius,added,hcap,lt_min rg (lt_min rh rs),by dsimp [added,H₀]; positivity,?_⟩
+  intro blocks initial ρ hρ hi ret aux R cb db C δ shapeTol gainPrice gainTol a err oldWidth fee c s hs
+    F V debit sl run μ entrance room μsmall slope
+  obtain ⟨cap,zero,positive,charts⟩ := installed blocks.block initial ρ hρ hi ret aux R cb db C δ shapeTol
+    gainPrice gainTol a err oldWidth fee c s hs F V debit sl run entrance room μsmall
+  refine ⟨cap,zero,positive,?_⟩
+  intro i y₀ w raw τ₀ scale state gr next retEq bounded std exp low b buffer windows O op observed shift covered hm h1
+    sf site G frame str T z buf weight p hp center wb exponent band d h obs gain cut cut1 vs same degree
+    U capD rows grade₁ shift₁ A mark cutEq coord gradeEq powerEq target window B outer Tnode chart x hx travel u v ann previous annular before
+  have old := (charts i y₀ w raw τ₀ scale).2.2.2.2.2
+  have nEq : N=quarticFeedbackOrder (blocks.block (r+1)).grade (ret r) := by rw [next,retEq]
+  have within := low.trans (min_le_right ..)
+  have row := old r state gr nEq bounded std
+    (le_min (low.trans (min_le_left ..)) (within.trans (min_le_left ..))) buffer b b le_rfl le_rfl O O
+      op Subset.rfl observed covered j
+  let σ := (s:ℝ)*μ
+  let demand := originalTransferDemand g (installedPosition (F (m₀+1)) state.position σ) σ state.amplitude
+  let Fbar := physicalSourceComparison atlas s (blocks.block r) g (F (m₀+1)) μ state
+  have ref : site.reference=Fbar := by
+    let atl := TransferAtlas.ofBufferedScalarAtlas atlas c s hs
+    change installedPosition _ (smoothedCorrectionPair (blocks.block r).grade (b:ℝ)
+      atl.part atl.chart atl.cutoff state.position demand).1 σ = _
+    rw [smoothedCorrectionPair_eq_physical atlas c s (blocks.block r).grade b.property state.position demand] <;> rfl
+  have actual : G=nativeReferenceMap atlas c s Fbar i := congrArg (fun f => nativeReferenceMap atlas c s f i) ref
+  have geo : PhysicalSourceRowGeometry j μ G frame str O O b b (Q+1) (γ^2) (max L 1) R₀
+      (physicalShapeRieszPrice j/(material.conorm/4)) F₀ E₀ := by
+    dsimp only [frame,str]
+    rw [actual]
+    exact row.lower orders.2.2.2
+  have b1 : (b:ℝ)≤1 := (mul_le_of_le_one_left (Real.rpow_nonneg state.positive.le _) state.width_le_one).trans
+    (Real.rpow_le_one state.positive.le state.small.le (blocks.block r).ε_pos.le)
+  have smallH : ‖state.low atlas c s‖ ≤ rH := within.trans ((min_le_right ..).trans (min_le_left ..))
+  have smallS : ‖state.low atlas c s‖ ≤ rS := within.trans ((min_le_right ..).trans (min_le_right ..))
+  have rawH := payH c s hs μ b hm b.property b1 buffer (F (m₀+1)) state.position sf state.smooth smallH P slope demand i
+  have sr := payS c s hs μ b hm b1 buffer (F (m₀+1)) state.position sf state.smooth smallS slope demand i
+  have ident : physicalSourceComparison atlas s (blocks.block r) g (F (m₀+1)) μ state =
+      installedPosition (F (m₀+1)) (smoothedCorrectionPair grade ((s:ℝ)*(b:ℝ)) atlas.part atlas.chart atlas.cutoff
+        state.position demand).1 σ := by
+    unfold physicalSourceComparison
+    dsimp only
+    rw [gr]
+  have exactG : G=nativeReferenceMap atlas c s (installedPosition (F (m₀+1))
+      (smoothedCorrectionPair grade ((s:ℝ)*(b:ℝ)) atlas.part atlas.chart atlas.cutoff state.position demand).1 σ) i :=
+    actual.trans (congrArg (fun f => nativeReferenceMap atlas c s f i) ident)
+  have hessian : ForcingJet (Q+1) b O O (μ⁻¹ • ShapeResponse.rawHessian G) H₀ := by
+    have dg := geo.smooth.fderiv_of_isOpen op (m:=∞) (by simp)
+    have rr : ContDiffOn ℝ ∞ (μ⁻¹ • ShapeResponse.rawHessian G) O :=
+      (dg.fderiv_of_isOpen op (m:=∞) (by simp)).const_smul _
+    refine ⟨rr,rr.of_le (by simp),le_max_left _ _,?_⟩
+    intro k hk y hy
+    rw [exactG]
+    exact (rawH y (observed hy) k hk).trans (le_max_right _ _)
+  have synthesis : ForcingJet (Q+1) b O O (normalSynthesisMap j μ G frame str) S₀ := by
+    rw [exactG] at geo ⊢
+    exact sr _ _ frame str O O op Subset.rfl observed geo
+  have expo : blockExponent r≤exponent := by rcases band with e|e <;> rw [e] <;> linarith only [sampling.beta_pos]
+  have dbuf : (d:ℝ)≤b := (div_le_one b.property).mp ((std.spatialPrimary_ratio exp expo).1.trans
+    (Real.rpow_le_one state.positive.le state.small.le (physicalFeedbackMargin_pos r).le))
+  let ell : Pos := ⟨(d:ℝ)^2,pow_pos d.property _⟩
+  have position := pay b μ hm h1 G frame str O O op Subset.rfl R₀ _ F₀ E₀ geo hessian synthesis
+    T z buf weight p hp center d cut ell wb dbuf b1 le_rfl cut1 vs same degree site i {x}
+    (singleton_subset_iff.mpr hx) A mark cutEq coord gradeEq powerEq target window
+    (fun y hy active => by rcases mem_singleton_iff.mp hy with rfl; exact travel active) false
+  have fast : (obs:ℝ)≤ell := by
+    change state.amplitude^(blockExponent r+2*sampling.β) ≤ (Real.sqrt (state.amplitude^exponent))^2
+    rw [Real.sq_sqrt (Real.rpow_nonneg state.positive.le _)]
+    apply Real.rpow_le_rpow_of_exponent_ge state.positive state.small.le
+    rcases band with eq|eq <;> rw [eq] <;> linarith only [sampling.beta_pos]
+  have db₁ : (d:ℝ)≤1 := dbuf.trans b1
+  have δb : (obs:ℝ)≤b := fast.trans (le_trans (show (ell:ℝ)≤d from by
+    change (d:ℝ)^2≤d
+    nlinarith [mul_nonneg d.property.le (sub_nonneg.mpr db₁)]) dbuf)
+  have head : m≤Q+1 := by have h := orders.1; omega
+  have hlocal : ForcingJet m obs O {x} (μ⁻¹ • ShapeResponse.rawHessian G) H₀ := by
+    simpa only [max_eq_left ((div_le_one b.property).mpr δb),one_pow,one_mul] using
+      hessian.change_width (v:=obs) (U':=O) (Z':={x}) head Subset.rfl (singleton_subset_iff.mpr hx)
+  have fit : O⊆B.chart.target := fun t ht =>
+    nativeOuterCutoff_support_in_chart (atlas.supportCutoff i) (c i) s (observed ht)
+  have reserve := (std.spatialCollared_taylor_square exp sampling (depth+1) Q orders.2.2.1 band).1
+  simpa only [added,gain,h,wb] using fixedGaussian_sourceProjection_at_square_reserve B Tnode chart site.reference site.smooth
+    s μ hm outer x u v m Q (depth+1) b obs dbuf b1 fast O op hx fit F₁ H₀ ann previous h₁ (le_max_left _ _)
+    reserve (by simpa only [h,wb] using position.1) (by simpa only [h,wb] using position.2) hlocal
+    (by simpa only [gain,h,wb] using annular) (by simpa only [gain,h,wb] using before)
+
+end InstalledCollaredTaylor
+
 section GrowingLattice
 variable {ι S F M : Type*} {q : ℕ} [Fintype ι] [DecidableEq ι]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
