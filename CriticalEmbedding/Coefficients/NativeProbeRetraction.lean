@@ -103,12 +103,13 @@ theorem continuous_of_chart (F : Marks → X) (charts : M → Lifts → X)
   let c := k.1
   let co (q : K) : Lifts := (extChartAt I c q.1,(fun i => (q.2.1 i:ℝ)),q.2.2.val)
   have hsrc := mem_extChartAt_source (I := I) c
-  have hmat := ((continuousOn_extChartAt (I := I) c).continuousAt ((isOpen_extChartAt_source c).mem_nhds hsrc)).comp k continuousAt_fst
+  have hmat : ContinuousAt (fun q : K => extChartAt I c q.1) k :=
+    ((continuousOn_extChartAt (I := I) c).continuousAt ((isOpen_extChartAt_source c).mem_nhds hsrc)).comp continuousAt_fst
   have hv : Continuous (fun q : K => fun i => (q.2.1 i:ℝ)) := continuous_pi fun i =>
     continuous_subtype_val.comp ((continuous_apply i).comp (continuous_fst.comp continuous_snd))
   have hco : ContinuousAt co k := hmat.prodMk (hv.continuousAt.prodMk
     ((continuous_subtype_val.comp (continuous_snd.comp continuous_snd)).continuousAt))
-  apply ((smooth c _ k.2.2).comp k hco).congr_of_eventuallyEq
+  apply ((smooth c _ k.2.2).comp hco).congr_of_eventuallyEq
   have mem : ∀ᶠ q : K in 𝓝 k, q.1∈(extChartAt I c).source :=
     ((isOpen_extChartAt_source (I := I) c).preimage continuous_fst).mem_nhds hsrc
   filter_upwards [mem] with q hq
