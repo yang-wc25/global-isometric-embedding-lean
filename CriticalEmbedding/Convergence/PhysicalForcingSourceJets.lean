@@ -1,5 +1,4 @@
 import CriticalEmbedding.Convergence.PhysicalMixedWeightAssembly
-import CriticalEmbedding.Convergence.PhysicalCarrierGeometry
 import CriticalEmbedding.Installation.NativeAccelerationJets
 import CriticalEmbedding.Foundations.Phase1.KernelUniform
 import CriticalEmbedding.SignedPencils.P03.FourPointKernelReconstruction
