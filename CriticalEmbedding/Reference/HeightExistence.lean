@@ -51,7 +51,8 @@ theorem ae_linear_projection_avoids_value
       rw [← mfderiv_comp t (hD.mdifferentiableAt (by simp)) (hj.mdifferentiableAt (by simp))]
       change mfderiv 𝓘(ℝ, Fin p → ℝ) 𝓘(ℝ, Fin k → ℝ) ((fun s ↦ L s) - (fun _ ↦ b)) t = L
       rw [mfderiv_sub (L.differentiableAt.mdifferentiableAt) mdifferentiableAt_const,
-        L.mfderiv_eq, mfderiv_const, sub_zero]
+        L.mfderiv_eq, mfderiv_const]
+      exact sub_zero L
     have hsurj : Surjective (mfderiv I 𝓘(ℝ, Fin k → ℝ) D (t, y)) := by
       intro w
       change Fin k → ℝ at w
@@ -210,7 +211,8 @@ theorem exists_linear_immersion_projection {n N : ℕ} {M : Type*}
   refine ⟨A, fun x ↦ ?_⟩
   rw [mfderiv_comp x A.differentiableAt.mdifferentiableAt (hf.mdifferentiableAt (by simp)),
     A.mfderiv_eq]
-  let df := mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E N) f x
+  let df : TangentSpace 𝓘(ℝ, E n) x →L[ℝ] E N :=
+    mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E N) f x
   intro u v huv
   by_contra hne
   let z := df (u - v)
@@ -235,9 +237,10 @@ theorem exists_linear_immersion_projection {n N : ℕ} {M : Type*}
     exact smul_ne_zero (inv_ne_zero hc) hz
   apply htw ⟨x, c⁻¹ • (u - v)⟩ hscaled
   change e t (df (c⁻¹ • (u - v))) = w
-  rw [map_smul, map_smul]
-  change c⁻¹ • y = w
-  rw [hyw, smul_smul, inv_mul_cancel₀ hc, one_smul]
+  calc
+    _ = e t (c⁻¹ • z) := congrArg (e t) (map_smul df (c⁻¹) (u - v))
+    _ = c⁻¹ • y := map_smul (e t) (c⁻¹) z
+    _ = w := by rw [hyw, smul_smul, inv_mul_cancel₀ hc, one_smul]
 
 /-- The weak Whitney immersion bound in the literal Euclidean target. -/
 theorem exists_immersion_two_mul_of_compact {n : ℕ} {M : Type*}
