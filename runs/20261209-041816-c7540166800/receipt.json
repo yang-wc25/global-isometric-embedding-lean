@@ -1,0 +1,130 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-accel-1-1796789904374",
+  "timestamp_utc": "2026-12-09T04:20:54Z",
+  "commit_sha": "7738e842460cc13d9ca5da524807e0f5e5261970",
+  "worker_session": "lean-accel-1",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 4,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.SignedPencils.P02.RealPencilCorank",
+    "CriticalEmbedding.SignedPencils.P02.ProjectiveUnitSection",
+    "CriticalEmbedding.SignedPencils.P02.SingularAdjoint",
+    "CriticalEmbedding.SignedPencils.P02.BundleProjectorModel",
+    "CriticalEmbedding.SignedPencils.P02.BundleSplitHomeomorph",
+    "CriticalEmbedding.SignedPencils.P02.FredholmTensorIndex",
+    "CriticalEmbedding.SignedPencils.P02.FredholmUnitIndex",
+    "CriticalEmbedding.SignedPencils.P02.HardyNormalizedMoments",
+    "CriticalEmbedding.SignedPencils.P02.ProjectorImageHomeomorph",
+    "CriticalEmbedding.SignedPencils.P02.StableTrivialization"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.SignedPencils.P02.orthogonalRangeSection",
+    "CriticalEmbedding.SignedPencils.P02.apply_orthogonalRangeSection",
+    "CriticalEmbedding.SignedPencils.P02.orthogonalRangeSection_mem_ker_orthogonal",
+    "CriticalEmbedding.SignedPencils.P02.norm_orthogonalRangeSection_le_of_singularValue_floor",
+    "CriticalEmbedding.SignedPencils.P02.exists_uniform_orthogonalRangeSection_bound_of_constant_rank",
+    "CriticalEmbedding.SignedPencils.P02.exists_bounded_range_section_of_singularValue_floor",
+    "CriticalEmbedding.SignedPencils.P02.exists_uniform_range_section_of_constant_rank",
+    "CriticalEmbedding.SignedPencils.P02.realPencilHighCorank",
+    "CriticalEmbedding.SignedPencils.P02.heldStressPencil_corank96",
+    "CriticalEmbedding.SignedPencils.P02.exists_local_projectiveUnitSection",
+    "CriticalEmbedding.SignedPencils.P02.bundleEquivProjectorIso",
+    "CriticalEmbedding.SignedPencils.P02.splitBundleHomeomorph",
+    "CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_lTensor",
+    "CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_eq_one_of_harmonic_line",
+    "CriticalEmbedding.SignedPencils.P02.normalizedHardySurfaceMeasure_probability",
+    "CriticalEmbedding.SignedPencils.P02.normalizedHardySphere_monomial_integral",
+    "CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.image_local_chart",
+    "CriticalEmbedding.SignedPencils.P02.common_stabilizer_to_finite_trivial",
+    "CriticalEmbedding.SignedPencils.P02.exists_compact_surjective_set_of_bounded_rightInverses",
+    "CriticalEmbedding.SignedPencils.absolute_realPencil_corank96"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/SignedPencils/P02/RealPencilCorank.lean": {
+      "bytes": 6817,
+      "git_blob_sha": "9e511b2f5860eafa33575b43b1dca458fe79ef0e"
+    },
+    "CriticalEmbedding/SignedPencils/P02/ProjectiveUnitSection.lean": {
+      "bytes": 3285,
+      "git_blob_sha": "3204b3194d5265b387a59b9b38beb9f90792f05c"
+    },
+    "CriticalEmbedding/SignedPencils/P02/SingularAdjoint.lean": {
+      "bytes": 8709,
+      "git_blob_sha": "708ce07429e189b01d512244bffdda5d843bf60c"
+    },
+    "CriticalEmbedding/SignedPencils/P02/BundleProjectorModel.lean": {
+      "bytes": 4131,
+      "git_blob_sha": "a50be76962db805e38e8178e8246780b0fba45fc"
+    },
+    "CriticalEmbedding/SignedPencils/P02/BundleSplitHomeomorph.lean": {
+      "bytes": 2681,
+      "git_blob_sha": "57b33a3e227ffba8e3953c340c1de339976a3547"
+    },
+    "CriticalEmbedding/SignedPencils/P02/FredholmTensorIndex.lean": {
+      "bytes": 3650,
+      "git_blob_sha": "c93bd9abca29cbfea631a8c6d7afe1db72673948"
+    },
+    "CriticalEmbedding/SignedPencils/P02/FredholmUnitIndex.lean": {
+      "bytes": 1852,
+      "git_blob_sha": "caf52b83e4ccf5bca1b3970257af816f16b0e1ad"
+    },
+    "CriticalEmbedding/SignedPencils/P02/HardyNormalizedMoments.lean": {
+      "bytes": 6053,
+      "git_blob_sha": "045ad88b5b01dcd454db7b870aea995d046f65b9"
+    },
+    "CriticalEmbedding/SignedPencils/P02/ProjectorImageHomeomorph.lean": {
+      "bytes": 2645,
+      "git_blob_sha": "81c0a267c55d7e9244cda631ea205cd322074926"
+    },
+    "CriticalEmbedding/SignedPencils/P02/StableTrivialization.lean": {
+      "bytes": 2589,
+      "git_blob_sha": "d1051bbb5de767d96c84145f9ed28de4ad2d8ca2"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [
+    "CriticalEmbedding/SignedPencils/P02/SingularAdjoint.lean:104: /-- On a compact constant-rank family the orthogonal range sections admit a common price. -/"
+  ],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.SignedPencils.P02.RealPencilCorank CriticalEmbedding.SignedPencils.P02.ProjectiveUnitSection CriticalEmbedding.SignedPencils.P02.SingularAdjoint CriticalEmbedding.SignedPencils.P02.BundleProjectorModel CriticalEmbedding.SignedPencils.P02.BundleSplitHomeomorph CriticalEmbedding.SignedPencils.P02.FredholmTensorIndex CriticalEmbedding.SignedPencils.P02.FredholmUnitIndex CriticalEmbedding.SignedPencils.P02.HardyNormalizedMoments CriticalEmbedding.SignedPencils.P02.ProjectorImageHomeomorph CriticalEmbedding.SignedPencils.P02.StableTrivialization",
+      "exit_code": 0,
+      "duration_sec": 119.11,
+      "output_bytes": 147862
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 3.73,
+      "output_bytes": 17091
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 31627,
+      "git_blob_sha": "43ccd38684e8a7fcf3e23e39becfed5ab3a25ad4"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 314.22
+}
