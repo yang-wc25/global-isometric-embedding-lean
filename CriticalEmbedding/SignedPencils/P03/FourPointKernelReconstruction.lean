@@ -88,8 +88,11 @@ theorem eventuallyWithin_kernel_equiv_norm_le_two {T : Type*} [TopologicalSpace 
     (hmem : ∀ x ∈ U, ∀ k, P x k ∈ Q x) (hdim : ∀ x ∈ U, finrank ℝ K = finrank ℝ (Q x)) :
     ∀ᶠ x in 𝓝[U] c, ∃ e : K ≃L[ℝ] Q x, (∀ k : K, (e k : X) = P x k) ∧
       ‖e.toContinuousLinearMap‖ ≤ 2 ∧ ‖e.symm.toContinuousLinearMap‖ ≤ 2 := by
-  have hnorm : ContinuousWithinAt (fun x => ‖P x - (K.subtypeL : K →L[ℝ] X)‖) U c :=
-    (hP.sub continuousWithinAt_const).norm
+  have hnorm : ContinuousWithinAt (fun x => ‖P x - (K.subtypeL : K →L[ℝ] X)‖) U c := by
+    have hsub : ContinuousWithinAt (fun x => P x - (K.subtypeL : K →L[ℝ] X)) U c :=
+      hP.sub continuousWithinAt_const
+    have hn := ContinuousWithinAt.norm (E := K →L[ℝ] X) hsub
+    with_unfolding_all exact hn
   have hcenter : ‖P c - K.subtypeL‖ < (1/2 : ℝ) := by
     rw [hc, sub_self, norm_zero]
     norm_num
@@ -106,8 +109,11 @@ theorem eventually_kernel_codRestrict_bijective {T : Type*} [TopologicalSpace T]
     (hP : ContinuousAt P c) (hc : P c = K.subtypeL) (hmem : ∀ x k, P x k ∈ Q x)
     (hdim : ∀ᶠ x in 𝓝 c, finrank ℝ K = finrank ℝ (Q x)) :
     ∀ᶠ x in 𝓝 c, Function.Bijective ((P x).codRestrict (Q x) (hmem x)) := by
-  have hnorm : ContinuousAt (fun x => ‖P x - (K.subtypeL : K →L[ℝ] X)‖) c :=
-    (hP.sub continuousAt_const).norm
+  have hnorm : ContinuousAt (fun x => ‖P x - (K.subtypeL : K →L[ℝ] X)‖) c := by
+    have hsub : ContinuousAt (fun x => P x - (K.subtypeL : K →L[ℝ] X)) c :=
+      hP.sub continuousAt_const
+    have hn := ContinuousAt.norm (E := K →L[ℝ] X) hsub
+    with_unfolding_all exact hn
   have hcenter : ‖P c - K.subtypeL‖ < (1 : ℝ) := by
     rw [hc, sub_self, norm_zero]
     exact zero_lt_one
