@@ -1,0 +1,82 @@
+$ lake build CriticalEmbedding.Coefficients.IntegralOrientationCover
+[exit=0 duration=2.96s]
+⚠ [3146/3146] Replayed CriticalEmbedding.Coefficients.IntegralOrientationCover
+warning: CriticalEmbedding/Coefficients/IntegralOrientationCover.lean: imports `Mathlib.Topology.Covering.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/IntegralOrientationCover.lean: imports `Mathlib.Topology.Instances.Int` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/IntegralOrientationCover.lean: imports `Mathlib.Algebra.Group.Int.Units` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/IntegralOrientationCover.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/IntegralOrientationCover.lean:56:34: This simp argument is unused:
+  zsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/Coefficients/IntegralOrientationCover.lean:58:24: This simp argument is unused:
+  zsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/Coefficients/IntegralOrientationCover.lean:107:11: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: CriticalEmbedding/Coefficients/IntegralOrientationCover.lean:216:0: 'CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas.isCoveringMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/IntegralOrientationCover.lean:217:0: 'CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas.chart_reads' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/IntegralOrientationCover.lean:218:0: 'CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas.continuous_deck' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/IntegralOrientationCover.lean:219:0: 'CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas.deck_primitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/IntegralOrientationCover.lean:220:0: 'CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas.twoPointFiber' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (3146 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=3.84s]
+@CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas.isCoveringMap : ∀ {B : Type u_1} {ι : Type u_2}
+  [inst : TopologicalSpace B] {L : B → Type u_3} [inst_1 : (b : B) → AddCommGroup (L b)]
+  (T : CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas L), IsCoveringMap T.proj
+'CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas.isCoveringMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas.chart_reads : ∀ {B : Type u_1} {ι : Type u_2}
+  [inst : TopologicalSpace B] {L : B → Type u_3} [inst_1 : (b : B) → AddCommGroup (L b)]
+  (T : CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas L) (i : ι) (x : T.Total),
+  ↑(↑(T.core.localTriv i) x).2 = (T.read i x.proj) ↑(T.primitive x)
+'CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas.chart_reads' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas.continuous_deck : ∀ {B : Type u_1} {ι : Type u_2}
+  [inst : TopologicalSpace B] {L : B → Type u_3} [inst_1 : (b : B) → AddCommGroup (L b)]
+  (T : CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas L), Continuous T.deck
+'CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas.continuous_deck' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas.deck_primitive : ∀ {B : Type u_1} {ι : Type u_2}
+  [inst : TopologicalSpace B] {L : B → Type u_3} [inst_1 : (b : B) → AddCommGroup (L b)]
+  (T : CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas L) (x : T.Total),
+  ↑(T.primitive (T.deck x)) = -↑(T.primitive x)
+'CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas.deck_primitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas.twoPointFiber : {B : Type u_1} →
+  {ι : Type u_2} →
+    [inst : TopologicalSpace B] →
+      {L : B → Type u_3} →
+        [inst_1 : (b : B) → AddCommGroup (L b)] →
+          (T : CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas L) → (b : B) → { x // T.proj x = b } ≃ Bool
+'CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas.twoPointFiber' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
