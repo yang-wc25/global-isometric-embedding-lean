@@ -21,6 +21,8 @@ import CriticalEmbedding.Coefficients.NativeProbeRetraction
 import CriticalEmbedding.Coefficients.NativeEnlargedEndpoint
 import CriticalEmbedding.Coefficients.NativePolynomialEndpoint
 import CriticalEmbedding.Coefficients.NativeTerminalElection
+import CriticalEmbedding.Coefficients.FixedSlowCompression
+import CriticalEmbedding.Coefficients.MovedTwoMarkRank
 
 /-!
 # Incidence and coefficient mainline
@@ -53,3 +55,4 @@ Native validation of this entry and validation of every downstream
 module are separate build obligations. The final project gate remains
 the whole lake build and the unconditional prescribed-metric theorem.
 -/
+
