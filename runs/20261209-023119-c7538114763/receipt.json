@@ -1,0 +1,82 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-1796783483539",
+  "timestamp_utc": "2026-12-09T02:32:20Z",
+  "commit_sha": "17131ff2cc44f24a357e1aebdfa0b6b9c3a37174",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 4,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Reference.CriticalSeed",
+    "CriticalEmbedding.Installation.H1SimultaneousHeight",
+    "CriticalEmbedding.Installation.H1FixedCoverTransport",
+    "CriticalEmbedding.Installation.H1PrimitiveTransport",
+    "CriticalEmbedding.Installation.PulseWindowEmbedding"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Reference.exists_strictly_short_critical_embedding",
+    "CriticalEmbedding.Installation.exists_fixed_height_with_uniform_gram_lower",
+    "CriticalEmbedding.Installation.exists_fixed_height_normal_gap_radius",
+    "CriticalEmbedding.Installation.exists_fixed_height_primitive_update",
+    "CriticalEmbedding.Installation.PulseWindowEmbedding.exists_fixed_height_history_width_embedding"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Reference/CriticalSeed.lean": {
+      "bytes": 7855,
+      "git_blob_sha": "8c7a436f3778e8759bde1d4ccff5c8793b7b6080"
+    },
+    "CriticalEmbedding/Installation/H1SimultaneousHeight.lean": {
+      "bytes": 16066,
+      "git_blob_sha": "d44bfa98e00ee103f840cda8381b92ba71e1cbf1"
+    },
+    "CriticalEmbedding/Installation/H1FixedCoverTransport.lean": {
+      "bytes": 18252,
+      "git_blob_sha": "69207524acfedf1119f68a9cd9a773cd7ceffec7"
+    },
+    "CriticalEmbedding/Installation/H1PrimitiveTransport.lean": {
+      "bytes": 16805,
+      "git_blob_sha": "757157cb08eb03acda8999066e002bb977427120"
+    },
+    "CriticalEmbedding/Installation/PulseWindowEmbedding.lean": {
+      "bytes": 13418,
+      "git_blob_sha": "a4dc9308c226787e8899ce80763e377570afaed5"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Reference.CriticalSeed CriticalEmbedding.Installation.H1SimultaneousHeight CriticalEmbedding.Installation.H1FixedCoverTransport CriticalEmbedding.Installation.H1PrimitiveTransport CriticalEmbedding.Installation.PulseWindowEmbedding",
+      "exit_code": 1,
+      "duration_sec": 42.17,
+      "output_bytes": 107987
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 262,
+      "git_blob_sha": "fdaa13e1ace002eb9dba74d69e0e4c006d23ebc1"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 77.06
+}
