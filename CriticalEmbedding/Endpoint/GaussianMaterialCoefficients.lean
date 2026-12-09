@@ -298,9 +298,11 @@ theorem kernelCoefficient_center_smooth (j : ℕ) (y : X) (θ : Ω) :
     simp [f]
   have derivative : ContDiff ℝ ∞ (iteratedFDeriv ℝ j f) := (P.extension_joint y θ).iteratedFDeriv_right (by simp)
   have hline : ContDiff ℝ ∞ (fun x : X ↦ ((0 : ℝ), x)) := (contDiff_const (c := (0 : ℝ))).prodMk contDiff_id
-  have evaluate : ContDiff ℝ ∞ (fun x : X ↦ iteratedFDeriv ℝ j f (0,x) (fun _ ↦ t)) :=
-    (ContinuousMultilinearMap.apply ℝ (fun _ : Fin j ↦ ℝ × X) Cov (fun _ ↦ t)).contDiff.comp
-      (derivative.comp hline)
+  let ev : ((ℝ × X) [×j]→L[ℝ] Cov) →L[ℝ] Cov :=
+    ContinuousMultilinearMap.apply ℝ (fun _ : Fin j ↦ ℝ × X) Cov (fun _ ↦ t)
+  have evaluate : ContDiff ℝ ∞ (fun x : X ↦ iteratedFDeriv ℝ j f ((0 : ℝ), x) (fun _ ↦ t)) := by
+    change ContDiff ℝ ∞ (ev ∘ iteratedFDeriv ℝ j f ∘ (fun x : X ↦ ((0 : ℝ), x)))
+    exact ev.contDiff.comp (derivative.comp hline)
   change ContDiff ℝ ∞ (fun x : X ↦ ((j.factorial : ℝ)⁻¹) • iteratedDeriv j (fun d ↦ f (d,x)) 0)
   simpa only [line] using evaluate.const_smul ((j.factorial : ℝ)⁻¹)
 
@@ -476,8 +478,8 @@ theorem GrowingGaussianPlacement.zeroScale_of_plateau {L : MaterialPrimarySource
     GrowingGaussianPlacement L m χ coordinate grade multi d 0 x y θ := by
   let g := GaussianPrimary.offset x d
   have cg : Continuous g := by
-    unfold g GaussianPrimary.offset
-    exact continuous_const.smul (continuous_id.sub continuous_const)
+    show Continuous (fun w : X ↦ d⁻¹ • (w - x))
+    fun_prop
   have scaled : Continuous (fun w ↦ ‖ρ • g w‖) := (continuous_const.smul cg).norm
   have here : ‖ρ • g (x+d • y)‖ < 1 := by
     simpa only [g,GaussianPrimary.offset_centered hd.ne'] using small
