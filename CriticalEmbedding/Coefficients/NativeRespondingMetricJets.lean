@@ -25,9 +25,9 @@ local notation "Q" => ((n-2)*(n-1)/2)
 local notation "Nrm" f x => normalSpace (I := IM) f x
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 
-variable (g₀ g : Draft.Metric n M) (h₇ : 7≤n) (height : M → CriticalEmbedding.E Q)
-  (s : ℝ) (dist : M → M → ℝ) (cb db : ℝ) (lim P : M → Amb)
-  (H : Phase1.CovariantTwoTensorField n M) (A price η : ℝ) (u : M → Amb)
+variable (g₀ g : Draft.Metric n M) (h₇ : 7≤n) (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2))
+  (s : ℝ) (dist : M → M → ℝ) (cb db : ℝ) (lim P : M → ReferenceAmbient n)
+  (H : Phase1.CovariantTwoTensorField n M) (A price η : ℝ) (u : M → ReferenceAmbient n)
 
 local notation "physical" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
 
@@ -71,10 +71,11 @@ theorem RespondingGraph.placement {debit : ℝ → Phase1.CovariantTwoTensorFiel
 end ReadPlacement
 
 section Charts
-variable {«ι» : Type*} [Finite «ι»] (chart : «ι» → OpenPartialHomeomorph M X)
-  (maximal : ∀ i,chart i∈IsManifold.maximalAtlas IM ∞ M) (K : «ι» → Set X)
+variable {«ι» : Type*} [Finite «ι»] (chart : «ι» → OpenPartialHomeomorph M (CriticalEmbedding.E n))
+  (maximal : ∀ i,chart i∈IsManifold.maximalAtlas 𝓘(ℝ,CriticalEmbedding.E n) ∞ M)
+  (K : «ι» → Set (CriticalEmbedding.E n))
   (compact : ∀ i,IsCompact (K i)) (within : ∀ i,K i⊆(chart i).target)
-  (μ tol : ℝ) (F : M → Target)
+  (μ tol : ℝ) (F : M → CriticalEmbedding.E (criticalDim n))
 
 /-- Bounds on the native maps and the original normalized symmetric
 two-tensor over every block. The absolute radius may be further reduced
@@ -130,7 +131,8 @@ theorem OriginalGraphAt.metric_jets (placed : Placed u H η)
     dsimp only at h ⊢
     constructor <;> linarith only [h.1,h.2,t]
   obtain ⟨a,ha,left⟩ := exists_finite_initialSlowDefect_all_orders g₀ g₀
-    (fun _ _ => le_rfl) H smoothH u placed.smooth chart maximal K compact within hη hμ htol budget ceiling er J
+    (fun _ _ => le_rfl) H smoothH u placed.smooth chart maximal K compact within
+    (η := η) (B := B) (μ := μ) (ε := tol) hη hμ htol budget ceiling er J
   obtain ⟨b,hb,right⟩ := exists_finite_initialSlowDefect_radius g H smoothH physical placed.graph_smooth
     chart maximal K compact within μ tol hμ htol J
   refine ⟨min a b,lt_min ha hb,?_⟩
@@ -162,11 +164,13 @@ theorem responding_graph_at_jet_accuracy {debit : ℝ → Phase1.CovariantTwoTen
   obtain ⟨B,hB,ceil⟩ := exists_original_chart_ceiling g₀ chart maximal K compact within
   let η := tol*μ^2/B^2
   have hp : 0<η := div_pos (mul_pos htol (sq_pos_of_pos hμ)) (sq_pos_of_pos hB)
-  have payment : η*B^2/μ^2≤tol := by
+  have payment : η*B^2/μ^2=tol := by
     dsimp only [η]
     rw [div_mul_cancel₀ _ (pow_ne_zero _ hB.ne'),mul_div_cancel_right₀ _ (pow_ne_zero _ hμ.ne')]
   obtain ⟨u,placed⟩ := RespondingGraph.placement (buy η hp)
-  exact ⟨η,hp,u,placed,placed.metric_jets chart maximal K compact within μ tol smoothH hp.le hμ htol B ceil payment⟩
+  exact ⟨η,hp,u,placed,OriginalGraphAt.metric_jets (chart := chart) (maximal := maximal)
+    (K := K) (compact := compact) (within := within) (μ := μ) (tol := tol)
+    placed smoothH hp.le hμ htol B ceil payment.le⟩
 
 end Charts
 #print axioms OriginalGraphAt.coordinates_eq
