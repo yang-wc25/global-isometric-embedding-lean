@@ -1,0 +1,128 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-2-1796802555731",
+  "timestamp_utc": "2026-12-09T07:50:34Z",
+  "commit_sha": "cd215b8b58390d370531cb15daf12420517268aa",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 3,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.SignedPencils.P04.CompactNativeJetSampling",
+    "CriticalEmbedding.SignedPencils.P04.InstalledCubicVelocityElection",
+    "CriticalEmbedding.SignedPencils.P04.NativeSampledStressWindow",
+    "CriticalEmbedding.SignedPencils.P04.GlobalNativeMarkCover"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.SignedPencils.P04.eventually_same_homogeneous_angular_menu",
+    "CriticalEmbedding.SignedPencils.P04.exists_covering_moving_ordinary_quadratic_floor",
+    "CriticalEmbedding.SignedPencils.P04.exists_moving_ordinary_quadratic_floor",
+    "CriticalEmbedding.SignedPencils.P04.exists_ambient_spectral_direction_with_moving_quadratic_floor",
+    "CriticalEmbedding.SignedPencils.P04.uniform_sublevel_from_finite_angular_readings",
+    "CriticalEmbedding.SignedPencils.P04.uniform_homogeneous_sublevel_from_angular_readings",
+    "CriticalEmbedding.SignedPencils.P04.exists_ambient_spectral_direction_with_moving_sublevel",
+    "CriticalEmbedding.SignedPencils.P04.NativeMarkedCell.exists_uniform_mixedStressRangeSection_bound",
+    "CriticalEmbedding.SignedPencils.P04.NativeMarkedCell.exists_uniform_mixedStressRangeSection_bound_on_tube",
+    "CriticalEmbedding.SignedPencils.P04.NativeMarkedCell.exists_uniform_mixedStressPencil_section",
+    "CriticalEmbedding.SignedPencils.P04.NativeMarkedCell.exists_uniform_mixedStress_schwartz_section_on_tube",
+    "CriticalEmbedding.SignedPencils.P04.compact_smooth_native_full_jet_gaussian_sampling",
+    "CriticalEmbedding.SignedPencils.P04.NativeMarkedCell.exists_uniform_radial_mixedStressRangeSection_bound_on_tube",
+    "CriticalEmbedding.SignedPencils.P04.NativeMarkedCell.exists_uniform_radial_mixedStress_schwartz_section_on_tube",
+    "CriticalEmbedding.SignedPencils.P04.exists_moving_gaussian_mark_in_guard",
+    "CriticalEmbedding.SignedPencils.P04.exists_moving_gaussian_host_hit_of_rank_and_readings",
+    "CriticalEmbedding.SignedPencils.P04.moving_gaussian_host_hit_of_window",
+    "CriticalEmbedding.SignedPencils.P04.NativeMarkedCell.exists_closedBall_radial_mixedStressRangeSection_bound",
+    "CriticalEmbedding.SignedPencils.P04.compact_smooth_native_full_jet_gaussian_sampling_with_radial_section_bound",
+    "CriticalEmbedding.SignedPencils.P04.exists_moving_gaussian_mark_with_guard",
+    "CriticalEmbedding.SignedPencils.P04.native_coordinates_of_ordinary_path",
+    "CriticalEmbedding.SignedPencils.P04.exists_native_gaussian_host_of_rank_and_readings",
+    "CriticalEmbedding.SignedPencils.P04.installed_metric_weak_reading",
+    "CriticalEmbedding.SignedPencils.P04.installedCubicRows_stress",
+    "CriticalEmbedding.SignedPencils.P04.isOpen_installed_material_cubic_minors",
+    "CriticalEmbedding.SignedPencils.P04.installedCubicObservation_submersive",
+    "CriticalEmbedding.SignedPencils.P04.elect_installed_cubic_velocities",
+    "CriticalEmbedding.SignedPencils.P04.installedMaterialCubicMinors.rank_and_readings",
+    "CriticalEmbedding.SignedPencils.P04.exists_native_sampled_stress_window",
+    "CriticalEmbedding.SignedPencils.P04.compact_native_sampled_stress_cover",
+    "CriticalEmbedding.SignedPencils.P04.exists_smooth_native_sampled_stress_window",
+    "CriticalEmbedding.SignedPencils.P04.compact_smooth_native_sampled_stress_cover",
+    "CriticalEmbedding.SignedPencils.P04.PricedSmoothNativeSignedSamplingCover.toSmoothNativeSignedSamplingCover",
+    "CriticalEmbedding.SignedPencils.P04.compact_priced_smooth_native_sampled_stress_cover",
+    "CriticalEmbedding.SignedPencils.P04.elected_native_cover_of_cubic_marks",
+    "CriticalEmbedding.SignedPencils.P04.elect_compact_reference_native_sampling",
+    "CriticalEmbedding.SignedPencils.P04.elected_native_cover_with_radial_section_bound_of_cubic_marks",
+    "CriticalEmbedding.SignedPencils.P04.elect_compact_reference_native_sampling_with_radial_section_bound",
+    "CriticalEmbedding.SignedPencils.P04.global_cubic_submersion_of_double_readings",
+    "CriticalEmbedding.SignedPencils.P04.globalSprayMarkedPair_submersive",
+    "CriticalEmbedding.SignedPencils.P04.globalSpray_installed_material_cubic_submersive",
+    "CriticalEmbedding.SignedPencils.P04.exists_continued_installed_velocity_columns",
+    "CriticalEmbedding.SignedPencils.P04.ReferenceCubicMarkRows.exists_submersive_patch",
+    "CriticalEmbedding.SignedPencils.P04.elect_compact_reference_cubic_mark_rows",
+    "CriticalEmbedding.SignedPencils.P04.native_spectral_partial_positive",
+    "CriticalEmbedding.SignedPencils.P04.native_haar_sampling_of_physical_curve",
+    "CriticalEmbedding.SignedPencils.P04.ambient_spectral_direction_native_haar",
+    "CriticalEmbedding.SignedPencils.P04.joint_native_haar_of_physical_crossing",
+    "CriticalEmbedding.SignedPencils.P04.smooth_joint_native_haar_of_physical_crossing",
+    "CriticalEmbedding.SignedPencils.P04.NativePhysicalCrossingTrace.congr_angle",
+    "CriticalEmbedding.SignedPencils.P04.exists_smooth_native_full_jet_gaussian_sampling",
+    "CriticalEmbedding.SignedPencils.P04.exists_native_full_jet_gaussian_sampling",
+    "CriticalEmbedding.SignedPencils.P04.physical_crossing_traces_in_full_jet_reserve",
+    "CriticalEmbedding.SignedPencils.P04.exists_smooth_native_marked_stress_ball",
+    "CriticalEmbedding.SignedPencils.P04.exists_native_marked_stress_ball",
+    "CriticalEmbedding.SignedPencils.P04.elected_native_marked_stress_cover"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/SignedPencils/P04/CompactNativeJetSampling.lean": {
+      "bytes": 40630,
+      "git_blob_sha": "215483d4c267c90ccc884cae371c78549524840d"
+    },
+    "CriticalEmbedding/SignedPencils/P04/InstalledCubicVelocityElection.lean": {
+      "bytes": 19216,
+      "git_blob_sha": "324665f5f0f8090ca8a0d8a83a23cca292dd8340"
+    },
+    "CriticalEmbedding/SignedPencils/P04/NativeSampledStressWindow.lean": {
+      "bytes": 26503,
+      "git_blob_sha": "9f65e5dc18b97ee41baf77780f3366bdf1eb0849"
+    },
+    "CriticalEmbedding/SignedPencils/P04/GlobalNativeMarkCover.lean": {
+      "bytes": 16403,
+      "git_blob_sha": "29556470375d36e25090ab0dfcd624888674899a"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.SignedPencils.P04.CompactNativeJetSampling CriticalEmbedding.SignedPencils.P04.InstalledCubicVelocityElection CriticalEmbedding.SignedPencils.P04.NativeSampledStressWindow CriticalEmbedding.SignedPencils.P04.GlobalNativeMarkCover",
+      "exit_code": 1,
+      "duration_sec": 59.76,
+      "output_bytes": 642085
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 103312,
+      "git_blob_sha": "040cf75ba85374b17a21428de654357e70a825e4"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 100.47
+}
