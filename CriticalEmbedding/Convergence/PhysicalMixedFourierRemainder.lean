@@ -164,19 +164,6 @@ theorem mixed_fourth_zero_chart_transition (site : Site) (phase : κ → M → �
     (read b (R z) (fderiv ℝ R z u) (fderiv ℝ R z v)).symm)
 
 section FourthMeanJets
-private abbrev pmfrMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
-  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-private abbrev pmfrMapSeminorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : SeminormedAddCommGroup (A →L[ℝ] B) :=
-  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-private abbrev pmfrMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
-  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
-private abbrev pmfrMapOpNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : Norm (A →L[ℝ] B) :=
-  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-attribute [local instance 2300] pmfrMapNorm pmfrMapSeminorm pmfrMapSpace pmfrMapOpNorm
 
 /-- A paid jet of the normalized fourth source controls the actual selected
 mean at the same normalization and observation width. The two tangent
@@ -190,18 +177,40 @@ theorem mixed_fourth_normalized_mean_jet (L : Site) (A B C : Weight) (o : «ι»
     ForcingJet N ell O K (amp⁻¹ • (mixedChartLift L A B C 2).formalMean o (L.chart o) u v)
       (‖u‖ * ‖v‖ * fee) := by
   intro k paid
+  let f : X → ChartForm X :=
+    amp⁻¹ • fun z ↦ (quarticIntegerBinary (k A) (k B) (k C) (L.chart o) z 0 2).1
   let read : ChartForm X →L[ℝ] ℝ :=
     (ContinuousLinearMap.apply ℝ ℝ v).comp (ContinuousLinearMap.apply ℝ (X →L[ℝ] ℝ) u)
-  have norm_read : @Norm.norm _ (pmfrMapOpNorm (ChartForm X) ℝ) read ≤ ‖u‖ * ‖v‖ := by
-    apply ContinuousLinearMap.opNorm_le_bound read (mul_nonneg (norm_nonneg u) (norm_nonneg v))
-    intro H
-    change ‖H u v‖ ≤ (‖u‖ * ‖v‖) * ‖H‖
+  have hlin : ForcingJet N ell O K (read ∘ f) (‖u‖ * ‖v‖ * fee) := by
+    refine ⟨read.contDiff.comp_contDiffOn paid.smooth, read.contDiff.comp_contDiffOn paid.budget.1,
+      mul_nonneg (mul_nonneg (norm_nonneg u) (norm_nonneg v)) paid.budget.2.1, ?_⟩
+    intro m hm z hz
+    have reg : ContDiffAt ℝ m f z := (paid.smooth.contDiffAt (opened.mem_nhds (inside hz))).of_le (by simp)
+    rw [read.iteratedFDeriv_comp_left reg le_rfl]
+    have hmult : ‖read.compContinuousMultilinearMap (iteratedFDeriv ℝ m f z)‖ ≤
+        (‖u‖ * ‖v‖) * ‖iteratedFDeriv ℝ m f z‖ := by
+      apply ContinuousMultilinearMap.opNorm_le_bound _
+        (mul_nonneg (mul_nonneg (norm_nonneg u) (norm_nonneg v)) (norm_nonneg _))
+      intro x
+      change ‖(iteratedFDeriv ℝ m f z x) u v‖ ≤ ((‖u‖ * ‖v‖) * ‖iteratedFDeriv ℝ m f z‖) * ∏ i, ‖x i‖
+      calc
+        ‖(iteratedFDeriv ℝ m f z x) u v‖
+            ≤ ‖(iteratedFDeriv ℝ m f z x) u‖ * ‖v‖ := ((iteratedFDeriv ℝ m f z x) u).le_opNorm v
+        _ ≤ (‖iteratedFDeriv ℝ m f z x‖ * ‖u‖) * ‖v‖ :=
+            mul_le_mul_of_nonneg_right ((iteratedFDeriv ℝ m f z x).le_opNorm u) (norm_nonneg v)
+        _ ≤ ((‖iteratedFDeriv ℝ m f z‖ * ∏ i, ‖x i‖) * ‖u‖) * ‖v‖ :=
+            mul_le_mul_of_nonneg_right
+              (mul_le_mul_of_nonneg_right ((iteratedFDeriv ℝ m f z).le_opNorm x) (norm_nonneg u))
+              (norm_nonneg v)
+        _ = ((‖u‖ * ‖v‖) * ‖iteratedFDeriv ℝ m f z‖) * ∏ i, ‖x i‖ := by ring
     calc
-      _ ≤ ‖H u‖ * ‖v‖ := (H u).le_opNorm v
-      _ ≤ (‖H‖ * ‖u‖) * ‖v‖ := mul_le_mul_of_nonneg_right (H.le_opNorm u) (norm_nonneg v)
-      _ = _ := by ring
-  apply ForcingJet.congr opened inside ((ForcingJet.linear opened inside read paid).increase
-    (mul_le_mul_of_nonneg_right norm_read paid.budget.2.1))
+      (ell : ℝ)^m * ‖read.compContinuousMultilinearMap (iteratedFDeriv ℝ m f z)‖
+          ≤ (ell : ℝ)^m * ((‖u‖ * ‖v‖) * ‖iteratedFDeriv ℝ m f z‖) :=
+          mul_le_mul_of_nonneg_left hmult (pow_nonneg ell.property.le _)
+      _ = (‖u‖ * ‖v‖) * ((ell : ℝ)^m * ‖iteratedFDeriv ℝ m f z‖) := by ring
+      _ ≤ (‖u‖ * ‖v‖) * fee :=
+          mul_le_mul_of_nonneg_left (paid.budget.2.2 m hm z hz) (mul_nonneg (norm_nonneg u) (norm_nonneg v))
+  apply ForcingJet.congr opened inside hlin
   intro z _
   change amp⁻¹ * (mixedChartLift L A B C 2).formalMean o (L.chart o) u v z =
     amp⁻¹ * (quarticIntegerBinary (k A) (k B) (k C) (L.chart o) z 0 2).1 u v
