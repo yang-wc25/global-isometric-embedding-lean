@@ -496,6 +496,52 @@ def materialPathEquiv (y : Slo) : ContinuousMap.HomotopyEquiv
     {p : C(I₁,Arr × (e.samples → G →L[ℝ] Amb)) // (Ept R hR y).Genuine (Good e.fourier y) p} :=
   Endpoint.fiberEquiv (Ept R hR y) (Good e.fourier y)
 
+/-- Elect one endpoint and use its threshold on the entire slow base. Its
+unit-radius value is good at each mark, and every prescribed positive radius
+family uses the same polynomial coordinates in the path equivalences. -/
+theorem choose_material_path_equivalences
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+    (hn : 11≤n) (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hflag : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hsite : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hcut : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (hfRef : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (hinj : ∀ x, Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (full : NativeMainlineWindow (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z m ρ sf θ d ds b g lo hi δ C) (upper : ℝ) (hu : 0<upper) :
+    ∃ ε∈Ioo 0 upper, ∃ κ : ℝ, 0<κ ∧
+      NativeMainlineGeometry (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+        (code := code) D raw z m ρ sf θ d ds b g lo hi δ C ε κ ∧
+      InstalledMixedFrames D raw z sf ds b m ρ θ d lo hi δ C code seed ε ∧
+      KernelTransport.ActualKernelComparison b g D raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε ∧
+      ∃ endpoint : GlobalPolynomialEndpoint.UniformEndpoint (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi)
+        (code := code) (f := f) b D raw z sf ds seed m ρ θ d δ C ε,
+        let atPoint (radius : OldLine n → Slo → ℝ) (hr : ∀ i y, 0<radius i y) (y : Slo) :=
+          materialEndpoint (b := b) (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf)
+            (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code) (lo := lo) (hi := hi)
+            (f := f) (seed := seed) (e := endpoint) («λ₀» := endpoint.threshold) radius hr y
+        let good (y : Slo) := materialGood (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi)
+          (code := code) (f := f) D raw z m ρ sf θ d ds ε δ C endpoint.fourier y
+        (∀ y : Slo, let unit := atPoint (fun _ _ => 1) (fun _ _ => zero_lt_one) y
+          (unit.value,unit.poly) ∈ good y) ∧
+        Nonempty (∀ (radius : OldLine n → Slo → ℝ) (hr : ∀ i y, 0<radius i y) (y : Slo),
+          ContinuousMap.HomotopyEquiv
+            {h : Variables (OldLine n) EC (endpoint.samples → G →L[ℝ] Amb) // (atPoint radius hr y).Admissible (good y) h}
+            {p : C(I₁,Arr × (endpoint.samples → G →L[ℝ] Amb)) // (atPoint radius hr y).Genuine (good y) p}) := by
+  obtain ⟨ε,hε,κ,hκ,geometry,_,mixed,kernel,⟨endpoint⟩⟩ :=
+    GlobalPolynomialEndpoint.choose_mixed_uniform_endpoint b D raw z sf ds seed m ρ θ d δ C code g
+      hn hf hflag hsite hcut hfRef hinj full upper hu
+  refine ⟨ε,hε,κ,hκ,geometry,mixed,kernel,endpoint,?_⟩
+  intro atPoint good
+  constructor
+  · intro y
+    exact materialEndpoint_good (b := b) (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf)
+      (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code) (lo := lo) (hi := hi)
+      (f := f) (seed := seed) (e := endpoint) («λ₀» := endpoint.threshold) le_rfl y
+  · exact ⟨fun radius hr y => materialPathEquiv (b := b) (D := D) (raw := raw) (z := z) (m := m)
+      (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code)
+      (lo := lo) (hi := hi) (f := f) (seed := seed) (e := endpoint) («λ₀» := endpoint.threshold)
+      (R := radius) (hR := hr) y⟩
+
 /-- A continuous choice of admissible ambient paths now supplies the exact
 small data needed for smoothing. The polynomial is literally zero at time
 zero; there is one matrix per label, shared by all angles. -/
@@ -550,6 +596,7 @@ end Material
 #print axioms Endpoint.fiberEquiv
 #print axioms materialEndpoint_good
 #print axioms materialPathEquiv
+#print axioms choose_material_path_equivalences
 #print axioms bare_of_path_section
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
