@@ -557,13 +557,46 @@ structure ForcingEnvelopePrices (N : ℕ) (ell : Pos) (U Z : Set X) (w : ℝ)
   derivativeReal : ∀ k ≤ N, ∀ z ∈ Z, (ell:ℝ)^k*‖iteratedFDeriv ℝ (k+1) P z‖ ≤ derivative
   derivativeImag : ∀ k ≤ N, ∀ z ∈ Z, (ell:ℝ)^k*‖iteratedFDeriv ℝ (k+1) Q z‖ ≤ derivative
 
+private theorem forcingVelocity_of_chart_germ {W : QuarticWeight n M} (T : WeightCarrierTable W)
+    (ob : OpenPartialHomeomorph M X) (hob : ob ∈ maximalAtlas IM ∞ M) (i : Fin W.count)
+    (y u : X) (hy : y ∈ ob.target) (c : Fin (criticalDim n)) (C : X → ℂ)
+    (imagChart : DifferentiableAt ℝ (W.imagField i ∘ (ob.symm : X → M)) y)
+    (hc : DifferentiableAt ℝ C y) (ha : DifferentiableAt ℝ (T.phase i) y) (nonzero : T.phase i y ≠ 0)
+    (placed : (fun z ↦ (W.realField i (ob.symm z) c:ℂ)+Complex.I*(W.imagField i (ob.symm z) c:ℂ))
+      =ᶠ[𝓝 y] fun z ↦ T.phase i z*C z) :
+    weightFourierVelocity W T.phase ob (some i) y u c =
+      fderiv ℝ C y u+((T.phase i y)⁻¹*fderiv ℝ (T.phase i) y u)*C y := by
+  have mdImag : MDifferentiableAt IM 𝓘(ℝ,Y) (W.imagField i) (ob.symm y) := by
+    have repr : MDifferentiableAt IM 𝓘(ℝ,Y) (W.imagField i ∘ (ob.symm : X → M)) y :=
+      imagChart.mdifferentiableAt
+    have chart := (contMDiffAt_of_mem_maximalAtlas hob (ob.map_target hy)).mdifferentiableAt (by simp)
+    apply (repr.comp_of_eq (ob.symm y) chart (ob.right_inv hy)).congr_of_eventuallyEq
+    filter_upwards [ob.open_source.mem_nhds (ob.map_target hy)] with x hx
+    change W.imagField i x = W.imagField i (ob.symm (ob x))
+    rw [ob.left_inv hx]
+  have realChart : DifferentiableAt ℝ (W.realField i ∘ (ob.symm : X → M)) y :=
+    (((W.realSmooth i).comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas hob)).contDiffOn.contDiffAt
+      (ob.open_target.mem_nhds hy)).differentiableAt (by simp)
+  let eval : Y →L[ℝ] ℝ := EuclideanSpace.proj c
+  have re := eval.hasFDerivAt.comp y realChart.hasFDerivAt
+  have im := eval.hasFDerivAt.comp y imagChart.hasFDerivAt
+  have read := full_carrier_velocity_of_placement u ha hc re.differentiableAt im.differentiableAt nonzero placed
+  rw [re.fderiv,im.fderiv] at read
+  have native : weightFourierVelocity W T.phase ob (some i) y u =
+      demodulatedVelocity (T.phase i y) (fderiv ℝ (W.realField i ∘ (ob.symm : X → M)) y u)
+        (fderiv ℝ (W.imagField i ∘ (ob.symm : X → M)) y u) := by
+    rw [fderiv_chart_repr_apply (W.realField i) ob hob hy ((W.realSmooth i).contMDiffAt.mdifferentiableAt (by simp)),
+      fderiv_chart_repr_apply (W.imagField i) ob hob hy mdImag] <;> rfl
+  rw [native]
+  exact read
+
 /-- Derive both full velocity operators from the two physical position
 germs. The amplitude is multiplied by the normalized phase covector
 before it is charged. There is no derivative of the fast exponential
 in the resulting price. -/
-theorem fullIntegerVelocityOperators_of_envelope
+theorem fullIntegerVelocityOperators_of_envelope_germ
     {W : QuarticWeight n M} (T : WeightCarrierTable W) (ob : OpenPartialHomeomorph M X)
-    (hob : ob ∈ maximalAtlas IM ∞ M) (i : Fin W.count) (hI : ContMDiff IM 𝓘(ℝ,Y) ∞ (W.imagField i))
+    (hob : ob ∈ maximalAtlas IM ∞ M) (i : Fin W.count)
     (m : Label) (φ : κ → X → ℝ) («λ₀» : κ → ℝ) (w : ℝ) (hw : 0 < w)
     (same : T.phase i = materialIntegerPhase m φ «λ₀») (fast : ∀ l ∈ m.support, w ≤ «λ₀» l)
     (N : ℕ) (ell : Pos) (U Z : Set X) (openU : IsOpen U) (inside : Z ⊆ U) (target : U ⊆ ob.target)
@@ -598,14 +631,25 @@ theorem fullIntegerVelocityOperators_of_envelope
       have unit := materialIntegerPhase_unit m φ «λ₀» y
       rw [zero,norm_zero] at unit
       exact zero_ne_one unit
+    have phaseAt : DifferentiableAt ℝ (T.phase i) y := by rw [same]; exact logd.1
+    have imagChart : DifferentiableAt ℝ (W.imagField i ∘ (ob.symm : X → M)) y := by
+      have represented : DifferentiableAt ℝ
+          (fun z ↦ (T.phase i z).re • Q z + (T.phase i z).im • P z) y :=
+        ((Complex.reCLM.differentiableAt.comp y phaseAt).smul dq').add
+          ((Complex.imCLM.differentiableAt.comp y phaseAt).smul dp')
+      apply represented.congr_of_eventuallyEq
+      filter_upwards [openU.mem_nhds hy] with z hz
+      ext c
+      change W.imagField i (ob.symm z) c = (T.phase i z).re * Q z c + (T.phase i z).im * P z c
+      simpa [integerComplexEnvelope,Complex.mul_im,Complex.mul_re] using
+        congrArg Complex.im (placed z hz c).eq_of_nhds
     have read (u : X) (c : Fin (criticalDim n)) :
         weightFourierVelocity W T.phase ob (some i) y u c =
         ((fderiv ℝ P y u c:ℂ)+Complex.I*(fderiv ℝ Q y u c:ℂ))+
         (Complex.I*(ξ y u:ℂ)/(w:ℂ))*integerComplexEnvelope P Q c y := by
       have dc := forcingEnvelope_derivative P Q c y dp' dq'
-      have deriv := weightFourierVelocity_of_placed_envelope W T.phase ob hob i y u (target hy)
-        hI c (integerComplexEnvelope P Q c) dc.1 (by rw [same]; exact logd.1)
-        (by rw [same]; exact nonzero) (placed y hy c)
+      have deriv := forcingVelocity_of_chart_germ T ob hob i y u (target hy) c
+        (integerComplexEnvelope P Q c) imagChart dc.1 phaseAt (by rw [same]; exact nonzero) (placed y hy c)
       rw [deriv,dc.2 u,same,logd.2 u]
     apply Prod.ext <;> ext u c
     · have base := congrArg (fun t : Y × Y ↦ t.1 c) (fullIntegerVelocityOperators_apply T ob y u (some i))
@@ -622,6 +666,25 @@ theorem fullIntegerVelocityOperators_of_envelope
         field_simp [hw.ne'] <;> ring
   exact ⟨ForcingJet.congr openU inside re (fun y hy ↦ congrArg Prod.fst (eqs y hy)),
     ForcingJet.congr openU inside im (fun y hy ↦ congrArg Prod.snd (eqs y hy))⟩
+
+/-- The placed-envelope velocity estimate with the original smooth-field interface. -/
+theorem fullIntegerVelocityOperators_of_envelope
+    {W : QuarticWeight n M} (T : WeightCarrierTable W) (ob : OpenPartialHomeomorph M X)
+    (hob : ob ∈ maximalAtlas IM ∞ M) (i : Fin W.count) (hI : ContMDiff IM 𝓘(ℝ,Y) ∞ (W.imagField i))
+    (m : Label) (φ : κ → X → ℝ) («λ₀» : κ → ℝ) (w : ℝ) (hw : 0 < w)
+    (same : T.phase i = materialIntegerPhase m φ «λ₀») (fast : ∀ l ∈ m.support, w ≤ «λ₀» l)
+    (N : ℕ) (ell : Pos) (U Z : Set X) (openU : IsOpen U) (inside : Z ⊆ U) (target : U ⊆ ob.target)
+    (P Q : X → Y) (p : κ → ℝ) (A D : ℝ) (env : ForcingEnvelopePrices N ell U Z w P Q A D)
+    (phaseSmooth : ∀ l ∈ m.support, ContDiffOn ℝ ∞ (φ l) U)
+    (phasePaid : ∀ l ∈ m.support, ForcingJet N ell U Z (fderiv ℝ (φ l)) (p l))
+    (placed : ∀ y ∈ U, ∀ c : Fin (criticalDim n),
+      (fun z ↦ (W.realField i (ob.symm z) c:ℂ)+Complex.I*(W.imagField i (ob.symm z) c:ℂ))
+        =ᶠ[𝓝 y] fun z ↦ T.phase i z*integerComplexEnvelope P Q c z) :
+    let fee := D+(2:ℝ)^N*(∑ l ∈ m.support, |(m l : ℝ)*(w/«λ₀» l)| *p l)*A
+    ForcingJet N ell U Z (fun y ↦ (fullIntegerVelocityOperators T ob y (some i)).1) fee ∧
+    ForcingJet N ell U Z (fun y ↦ (fullIntegerVelocityOperators T ob y (some i)).2) fee :=
+  fullIntegerVelocityOperators_of_envelope_germ T ob hob i m φ «λ₀» w hw same fast N ell U Z
+    openU inside target P Q p A D env phaseSmooth phasePaid placed
 
 end LowerVelocity
 
@@ -708,7 +771,7 @@ theorem full_velocity_jets (p : PhysicalReturnWordPiece S q F e m φ «λ₀») 
   let P := fun d : Fin (p.depth+1) ↦ (p.geometry.envelopes p.firstSource d.val).1
   let Q := fun d : Fin (p.depth+1) ↦ (p.geometry.envelopes p.firstSource d.val).2
   have paid := ForcingEnvelopePrices.sum openU inside p.geometry.width Finset.univ P Q amp derivCost (fun d _ ↦ raw d)
-  apply fullIntegerVelocityOperators_of_envelope tab e he i (by rw [imagField]; exact p.paid.imagSmooth)
+  apply fullIntegerVelocityOperators_of_envelope_germ tab e he i
     m φ «λ₀» p.geometry.width positive same fast N ell U Z openU inside (native.trans p.inChart)
     (∑ d, P d) (∑ d,Q d) phaseCost _ _ paid phaseSmooth phaseJet
   intro y hy c
@@ -1308,6 +1371,7 @@ theorem quarticFourth_zero_mode_jet {A B C : QuarticWeight n M} {pa : WeightCarr
 #print axioms forcingResonancePrice_le_count
 #print axioms integerGramBinary_jet
 #print axioms quarticFoldedSourceRows_input
+#print axioms fullIntegerVelocityOperators_of_envelope_germ
 #print axioms fullIntegerVelocityOperators_of_envelope
 #print axioms PhysicalReturnWordPiece.full_velocity_jets
 #print axioms fullVelocityJetTable_of_slots

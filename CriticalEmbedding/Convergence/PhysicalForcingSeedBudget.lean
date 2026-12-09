@@ -467,7 +467,7 @@ local notation "IM" => 𝓘(ℝ,X)
 /-- Price the original feedback envelopes once from the word's raw input.
 Every installed mode with their position germ on the solving chart
 then uses the same fee for its two velocity quadratures. -/
-theorem exists_rawWord_native_velocity_price
+theorem exists_rawWord_native_velocity_price_of_germ
     (j : S ≃ₗ[ℝ] SymmetricSquare X) (basisX : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ V)
     (R : MixedInverseRates) (m L : ℕ) (det : ℝ≥0) :
     ∃ gain : ℝ, ∃ slot : ForcingSeedRate, 1 ≤ gain ∧ slot.loss = (m+2:ℕ) ∧
@@ -484,7 +484,6 @@ theorem exists_rawWord_native_velocity_price
       let B := fun d : Fin (L+1) ↦ (geo.envelopes D.forcing d.val).2
       ∃ fee : ℝ, 0 ≤ fee ∧ fee ≤ (slot.coefficient:ℝ)*δ^(-3/2:ℝ)*D.seed ∧
         ∀ (W : QuarticWeight n M) (tab : WeightCarrierTable W) (i : Fin W.count),
-        ContMDiff IM 𝓘(ℝ,Y) ∞ (W.imagField i) →
         tab.phase i = materialIntegerPhase D.label D.phase D.wavelength →
         (∀ y ∈ D.domain, ∀ c : Fin (criticalDim n),
           (fun z ↦ (W.realField i (e.symm z) c:ℂ)+Complex.I*(W.imagField i (e.symm z) c:ℂ))
@@ -533,10 +532,43 @@ theorem exists_rawWord_native_velocity_price
   have amp0 : 0 ≤ ∑ d, amp d := summed.amplitudeReal.budget.2.1
   refine ⟨fee,add_nonneg summed.derivative_nonneg (mul_nonneg (mul_nonneg (by positivity) zero) amp0),
     returned_native_fee_seed_bound N L P t c det hδ dw w1 hΔ floor hμ zero pBound gain0 small raw.seed_pos.le,?_⟩
-  intro W tab i hI same placed
-  exact fullIntegerVelocityOperators_of_envelope tab e he i hI D.label D.phase D.wavelength w hw same
+  intro W tab i same placed
+  exact fullIntegerVelocityOperators_of_envelope_germ tab e he i D.label D.phase D.wavelength w hw same
     raw.fastest N ell D.domain D.samples raw.openDomain raw.sample raw.inChart (∑ d,A d) (∑ d,B d)
     (fun _ ↦ (P:ℝ)) _ _ summed raw.phaseSmooth phase placed
+
+/-- The raw velocity quote also applies when the installed imaginary field
+comes with a global smoothness certificate. -/
+theorem exists_rawWord_native_velocity_price
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (basisX : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ V)
+    (R : MixedInverseRates) (m L : ℕ) (det : ℝ≥0) :
+    ∃ gain : ℝ, ∃ slot : ForcingSeedRate, 1 ≤ gain ∧ slot.loss = (m+2:ℕ) ∧
+      ∀ (D : Word) (e : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M)
+      (G : M → Y), ContMDiff IM 𝓘(ℝ,Y) ∞ G → ∀ (μ h δ : ℝ), |μ| ≤ 1 →
+      ∀ (hh : 0 < h), 0 < δ →
+      let w := h^D.exponent
+      δ ≤ w → w ≤ 1 → δ^(1/2:ℝ) ≤ (det:ℝ)*D.determinant →
+      gain*(w/(Real.sqrt w*D.determinant)) ≤ 1 →
+      ∀ raw : R.words j basisX basis D e G μ h (m+3+L),
+      let ell : {s : ℝ // 0 < s} := ⟨Real.sqrt w,Real.sqrt_pos.2 (Real.rpow_pos_of_pos hh _)⟩
+      let geo := D.geometry j e G μ h
+      let A := fun d : Fin (L+1) ↦ (geo.envelopes D.forcing d.val).1
+      let B := fun d : Fin (L+1) ↦ (geo.envelopes D.forcing d.val).2
+      ∃ fee : ℝ, 0 ≤ fee ∧ fee ≤ (slot.coefficient:ℝ)*δ^(-3/2:ℝ)*D.seed ∧
+        ∀ (W : QuarticWeight n M) (tab : WeightCarrierTable W) (i : Fin W.count),
+        ContMDiff IM 𝓘(ℝ,Y) ∞ (W.imagField i) →
+        tab.phase i = materialIntegerPhase D.label D.phase D.wavelength →
+        (∀ y ∈ D.domain, ∀ c : Fin (criticalDim n),
+          (fun z ↦ (W.realField i (e.symm z) c:ℂ)+Complex.I*(W.imagField i (e.symm z) c:ℂ))
+            =ᶠ[𝓝 y] fun z ↦ tab.phase i z*integerComplexEnvelope (∑ d,A d) (∑ d,B d) c z) →
+        ForcingJet (m+2) ell D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).1) fee ∧
+        ForcingJet (m+2) ell D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).2) fee := by
+  obtain ⟨gain,slot,hgain,loss,buy⟩ := exists_rawWord_native_velocity_price_of_germ
+    (κ := κ) (M := M) (ι := ι) (q := q) j basisX basis R m L det
+  refine ⟨gain,slot,hgain,loss,?_⟩
+  intro D e he G smooth μ h δ hμ hh hδ w dw w1 floor small raw ell geo A B
+  obtain ⟨fee,hfee,bound,read⟩ := buy D e he G smooth μ h δ hμ hh hδ dw w1 floor small raw
+  exact ⟨fee,hfee,bound,fun W tab i _ same placed ↦ read W tab i same placed⟩
 
 /-- At a purchased word's own slow width the two velocity quadratures
 are paid by its seed and determinant scale. The quote precedes the
@@ -561,12 +593,12 @@ theorem exists_purchasedWord_native_velocity_proportional
       ForcingJet (m+2) v D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).1) fee ∧
       ForcingJet (m+2) v D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).2) fee ∧
       fee ≤ (slot.coefficient:ℝ)*δ^(-3/2:ℝ)*D.seed := by
-  obtain ⟨gain,slot,hgain,loss,buy⟩ := exists_rawWord_native_velocity_price
+  obtain ⟨gain,slot,hgain,loss,buy⟩ := exists_rawWord_native_velocity_price_of_germ
     (κ := κ) (M := M) (ι := ι) (q := q) j basisX basis R m L det
   refine ⟨gain,slot,hgain,loss,?_⟩
   intro D e he G smooth μ h δ hμ hh hδ w dw w1 floor small raw C K paid piece W tab i hr hi same
   obtain ⟨fee,_,bound,read⟩ := buy D e he G smooth μ h δ hμ hh hδ dw w1 floor small raw
-  have jets := read W tab i (by rw [hi]; exact piece.paid.imagSmooth) same (by
+  have jets := read W tab i same (by
     intro y hy c
     rw [hr,hi,same]
     exact piece.position_germ y hy c)
@@ -1213,6 +1245,7 @@ theorem exists_seed_feedback_parameters (n r : ℕ) :
 #print axioms forcingSeed_observed_selected_grid_weight_mass
 #print axioms quarticFoldedSourceRows_prepaid_seed
 #print axioms exists_purchasedWord_seed_rate
+#print axioms exists_rawWord_native_velocity_price_of_germ
 #print axioms exists_rawWord_native_velocity_price
 #print axioms exists_purchasedWord_native_velocity_proportional
 #print axioms exists_purchasedWord_velocity_proportional
