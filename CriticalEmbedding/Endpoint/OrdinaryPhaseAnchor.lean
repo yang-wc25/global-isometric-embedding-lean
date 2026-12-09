@@ -365,12 +365,9 @@ private theorem jetDistance_of_common_background {X Y : Type*} [NormedAddCommGro
   refine ⟨ha,?_⟩
   simp only [Prod.dist_eq,dist_eq_norm,same.eq_of_nhds,derEq]
 
-/-- A joint small coupling over a compact chart buys the same spatial
-jet tolerance for the full terminal operator, without summing independently
-selected per-position tolerances. The ordinary amplitude is one in the
-normalized model and every other actual contribution cancels in this
-comparison. -/
-theorem fullOrdinaryRecipe_uniform {s : ℕ} {Site Color : Type*} [Fintype Site]
+/-- The common background cancels on the original open window, so the model difference
+has its paid first jet even where the separate model fields lack derivatives. -/
+theorem fullOrdinaryRecipe_uniform_with_difference {s : ℕ} {Site Color : Type*} [Fintype Site]
     (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) (w : Window Reg Lab Donor Copy n d p) (f : OldFrame n p q)
     (rows : OrdinaryFramePosition f → Fin m) (base : Recipe M m k) (slots : Fin m → Fin s)
     (layout : MeasuringLayout Site Color (Fin s)) (η : Site → M → ℝ) (F : M → Fin s → ℝ)
@@ -382,9 +379,11 @@ theorem fullOrdinaryRecipe_uniform {s : ℕ} {Site Color : Type*} [Fintype Site]
     let recipe := fun ε => namedCoupledOrdinaryRecipe base slots layout η F ε
     let installed := fun ε => terminalModelShape j w (frameFromOrdinaryRecipe f rows (recipe ε) e)
     ∃ r>0, ∀ ε : ℝ, |ε| ≤ r → ∀ y ∈ K,
-      (DifferentiableAt ℝ (installed ε) y ↔ DifferentiableAt ℝ (installed 0) y) ∧
+      ((DifferentiableAt ℝ (installed ε) y ↔ DifferentiableAt ℝ (installed 0) y) ∧
       (DifferentiableAt ℝ (installed ε) y →
-        dist (physicalShapeJetAt (installed ε) y) (physicalShapeJetAt (installed 0) y) < δ) := by
+        dist (physicalShapeJetAt (installed ε) y) (physicalShapeJetAt (installed 0) y) < δ)) ∧
+      let diff := fun x => installed ε x-installed 0 x
+      DifferentiableAt ℝ diff y ∧ max ‖diff y‖ ‖fderiv ℝ diff y‖ < δ := by
   intro recipe installed
   let loc := fun ε => localSolvedObservations (slots : Fin m → Fin s) layout (fun a => η a ∘ e.symm) (F ∘ e.symm) ε
   let ord := fun ε => ordinaryPhaseStress j f rows (loc ε) w.point
@@ -417,7 +416,43 @@ theorem fullOrdinaryRecipe_uniform {s : ℕ} {Site Color : Type*} [Fintype Site]
   have forward (baseline : DifferentiableAt ℝ (installed 0) y) :=
     jetDistance_of_common_background (installed ε) (installed 0) (ord ε) (ord 0) y
       difference checks.1 checks.2.1 baseline
-  exact ⟨⟨backward,fun h => (forward h).1⟩,fun real => (forward (backward real)).2.trans_lt checks.2.2⟩
+  refine ⟨⟨⟨backward,fun h => (forward h).1⟩,fun real => (forward (backward real)).2.trans_lt checks.2.2⟩,?_⟩
+  let diff := fun x => installed ε x-installed 0 x
+  have localDer := checks.1.hasFDerivAt.sub checks.2.1.hasFDerivAt
+  have der : HasFDerivAt diff (fderiv ℝ (ord ε) y - fderiv ℝ (ord 0) y) y :=
+    localDer.congr_of_eventuallyEq difference
+  have val : diff y = ord ε y-ord 0 y := difference.eq_of_nhds
+  change DifferentiableAt ℝ diff y ∧ max ‖diff y‖ ‖fderiv ℝ diff y‖ < δ
+  refine ⟨der.differentiableAt,?_⟩
+  rw [val,der.fderiv]
+  have smallJet : max (dist (ord ε y) (ord 0 y))
+      (dist (fderiv ℝ (ord ε) y) (fderiv ℝ (ord 0) y)) < δ := checks.2.2
+  simpa only [dist_eq_norm] using smallJet
+
+/-- A joint small coupling over a compact chart buys the same spatial
+jet tolerance for the full terminal operator, without summing independently
+selected per-position tolerances. The ordinary amplitude is one in the
+normalized model and every other actual contribution cancels in this
+comparison. -/
+theorem fullOrdinaryRecipe_uniform {s : ℕ} {Site Color : Type*} [Fintype Site]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) (w : Window Reg Lab Donor Copy n d p) (f : OldFrame n p q)
+    (rows : OrdinaryFramePosition f → Fin m) (base : Recipe M m k) (slots : Fin m → Fin s)
+    (layout : MeasuringLayout Site Color (Fin s)) (η : Site → M → ℝ) (F : M → Fin s → ℝ)
+    (e : OpenPartialHomeomorph M (Eu n)) (U K : Set (Eu n)) (openU : IsOpen U) (compact : IsCompact K)
+    (into : MapsTo w.point K U) (sel : ∀ a, ContDiffOn ℝ ∞ (η a ∘ e.symm) U) (fields : ContDiffOn ℝ ∞ (F ∘ e.symm) U)
+    (domain : IsOpen w.domain) (within : K ⊆ w.domain) (hC : 1 ≤ w.C)
+    (cutoff : ∀ i : OrdinaryFramePosition f, ∀ y ∈ w.domain, 0 ≤ f.cutoff i y ∧ f.cutoff i y ≤ 1)
+    (δ : ℝ) (positive : 0<δ) :
+    let recipe := fun ε => namedCoupledOrdinaryRecipe base slots layout η F ε
+    let installed := fun ε => terminalModelShape j w (frameFromOrdinaryRecipe f rows (recipe ε) e)
+    ∃ r>0, ∀ ε : ℝ, |ε| ≤ r → ∀ y ∈ K,
+      (DifferentiableAt ℝ (installed ε) y ↔ DifferentiableAt ℝ (installed 0) y) ∧
+      (DifferentiableAt ℝ (installed ε) y →
+        dist (physicalShapeJetAt (installed ε) y) (physicalShapeJetAt (installed 0) y) < δ) := by
+  intro recipe installed
+  obtain ⟨r,hr,paid⟩ := fullOrdinaryRecipe_uniform_with_difference j w f rows base slots
+    layout η F e U K openU compact into sel fields domain within hC cutoff δ positive
+  exact ⟨r,hr,fun ε small y hy => (paid ε small y hy).1⟩
 
 end Model
 
@@ -585,6 +620,92 @@ theorem registeredReferenceShape_anchor {pos : 0<n} (j : S ≃ₗ[ℝ] Symmetric
   change terminalTensorStressRead j (ordinaryPhaseTensor f rows phase w.point y) + _ = terminalTensorStressRead j (_+_)
   rw [eqn,map_add]
 
+/-- At the common coupling radius the registered reference gives the same local
+difference as the zero-coupling model, including its spatial derivative. -/
+theorem registeredOrdinaryModel_uniform_with_difference {pos : 0<n} (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
+    (w : Window Reg Lab Donor Copy n d p) (f : OldFrame n p q) (rows : OrdinaryFramePosition f → Fin m)
+    (base : Recipe M m k) (slots : Fin m → Fin s) (ord : Fin v ≃ PhysicalRegisterNames n W)
+    (numbers : PhysicalNumericWeights n U L R) (input : PhysicalRegister.RawNames n W L R U ↪ N)
+    (A : FiniteJetAtlas IM M) (params : (Fin h → ℝ) ≃L[ℝ] FiniteJetParameters A N) (f₀ : N → M → ℝ)
+    (hf₀ : ∀ a, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (f₀ a)) (t : Fin h → ℝ) (mark : PhysicalRegister.Mark n s pos W)
+    (banks : Fin 2 → Layout (Fin (count n)) (Quints n) (Triples n))
+    (b : Basis (Fin n) ℝ (Eu n)) (e : OpenPartialHomeomorph M (Eu n)) (chart : e ∈ IsManifold.maximalAtlas IM ∞ M)
+    (color : Site → Color) (target : Site → Fin s) (assign : Fin 2 → Quints n → Option Color)
+    (η : Site → M → ℝ) (smoothEta : ∀ a, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (η a))
+    (K : Set (Eu n)) (compact : IsCompact K) (domain : IsOpen w.domain) (within : K ⊆ w.domain)
+    (into : MapsTo w.point w.domain e.target) (hC : 1≤w.C)
+    (cutoff : ∀ i : OrdinaryFramePosition f, ∀ y ∈ w.domain, 0≤f.cutoff i y ∧ f.cutoff i y≤1)
+    (δ : ℝ) (positive : 0<δ) :
+    let G := affineGlobalField A f₀ (params t)
+    let F := fundedBaselineFields ord numbers input G mark banks
+    let first := completeFundedFirst banks mark.enabled mark.shift mark.name (physicalColumnOrder ord)
+    let P := fullRegisteredChartSample ord numbers input G b e.symm
+    let raw := registeredReferenceShape j w f rows slots b P first
+    let layout := fullPositionMeasuringLayout mark.name color target assign
+    let data := fun ε => namedCoupledOrdinaryRecipe base slots layout η F ε
+    let frame := fun ε => frameFromOrdinaryRecipe f rows (data ε) e
+    let total := fun ε => terminalModelShape j w (frame ε)
+    ∃ r>0, ∀ y ∈ K, physicalShapeJetAt (total 0) y = physicalShapeJetAt raw y ∧
+      ∀ ε : ℝ, |ε|≤r →
+        ((DifferentiableAt ℝ (total ε) y ↔ DifferentiableAt ℝ raw y) ∧
+        (DifferentiableAt ℝ (total ε) y → dist (physicalShapeJetAt (total ε) y) (physicalShapeJetAt raw y) < δ) ∧
+        (∀ (J : ℕ) (Ω₀ Ω₁ : Set (Eu n)) (initial : MainPacket.Event Lab d → ℝ) (history : ShapePrices),
+          ShapeInputs J Ω₀ Ω₁ initial history w (frame ε) → 1≤J → ∀ R price : ℝ,
+          JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w (frame ε)) R →
+          JetBudget J nativeScale w.domain w.observations (shapeResidual w (frame ε)) price →
+          y ∈ w.observations → ∀ (Hout : Type*) [NormedAddCommGroup Hout] [NormedSpace ℝ Hout]
+            (T : Eu q →L[ℝ] Hout),
+          let real := fun x => T.comp (terminalPhysicalShape j w (frame ε) x)
+          let anchor := fun x => T.comp (raw x)
+          dist (physicalShapeJetAt real y) (physicalShapeJetAt anchor y) ≤
+            ‖terminalTargetChange (S := S) T‖ * (‖terminalTensorStressRead (q := q) j‖*price+δ))) ∧
+        let diff := fun x => total ε x-raw x
+        DifferentiableAt ℝ diff y ∧ max ‖diff y‖ ‖fderiv ℝ diff y‖ < δ := by
+  intro G F first P raw layout data frame total
+  have rg (a : N) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (G a) := (hf₀ a).add (finiteJetField_contMDiff A (params t) a)
+  have gf (i : Fin s) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x => F x i) :=
+    linearMaterialPotential_smooth _ _ (fun a => rg (input a))
+  have smooth (i : Fin s) : ContDiffOn ℝ ∞ (fun x => F (e.symm x) i) e.target :=
+    ((gf i).comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas chart)).contDiffOn
+  have sel (a : Site) : ContDiffOn ℝ ∞ (η a ∘ e.symm) e.target :=
+    ((smoothEta a).comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas chart)).contDiffOn
+  have reg (a : PhysicalRegister.RawNames n W L R U) (x : Eu n) (hx : x ∈ e.target) :
+      DifferentiableAt ℝ (G (input a) ∘ e.symm) x :=
+    (((rg (input a)).comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas chart)).contDiffOn.contDiffAt
+      (e.open_target.mem_nhds hx)).differentiableAt (by simp)
+  obtain ⟨r,hr,all⟩ := fullOrdinaryRecipe_uniform_with_difference j w f rows base slots layout η F e e.target K e.open_target
+    compact (fun y hy => into (within hy)) sel (contDiffOn_pi.mpr smooth) domain within hC cutoff δ positive
+  refine ⟨r,hr,?_⟩
+  intro y hy
+  have near : total 0 =ᶠ[𝓝 y] raw := by
+    filter_upwards [domain.mem_nhds (within hy)] with x hx
+    exact registeredReferenceShape_anchor j w f rows base slots ord numbers input G mark banks b e layout η x hC
+      (fun i => cutoff i x hx) (fun a => reg a _ (into hx))
+  have eqJet : physicalShapeJetAt (total 0) y = physicalShapeJetAt raw y := Prod.ext near.eq_of_nhds near.fderiv_eq
+  refine ⟨eqJet,?_⟩
+  intro ε small
+  obtain ⟨⟨smoothEq,bound⟩,diffReg,diffPaid⟩ := all ε small y hy
+  have diffGerm : (fun x => total ε x-raw x) =ᶠ[𝓝 y] fun x => total ε x-total 0 x := by
+    filter_upwards [near] with x hx
+    rw [hx]
+  have diffBound : max ‖total ε y-raw y‖ ‖fderiv ℝ (fun x => total ε x-raw x) y‖ < δ := by
+    have val : total ε y-raw y = total ε y-total 0 y := diffGerm.eq_of_nhds
+    rw [val,diffGerm.fderiv_eq]
+    exact diffPaid
+  refine ⟨?_,(diffReg.hasFDerivAt.congr_of_eventuallyEq diffGerm).differentiableAt,diffBound⟩
+  have rawSmooth : DifferentiableAt ℝ (total 0) y ↔ DifferentiableAt ℝ raw y :=
+    ⟨fun h => (h.hasFDerivAt.congr_of_eventuallyEq near.symm).differentiableAt,
+     fun h => (h.hasFDerivAt.congr_of_eventuallyEq near).differentiableAt⟩
+  have modelDiff (der : DifferentiableAt ℝ (total ε) y) :
+      dist (physicalShapeJetAt (total ε) y) (physicalShapeJetAt raw y) < δ := eqJet ▸ bound der
+  refine ⟨smoothEq.trans rawSmooth,modelDiff,?_⟩
+  intro J Ω₀ Ω₁ initial history hist hJ R bill reader budget seen Hout instG instV T real anchor
+  have hmodel := (terminalPhysicalShape_jetDistance j w (frame ε) hist hJ reader budget
+    (fun z _ => terminalCarrierReader_comp_normalProjection w (frame ε) hist.valid.μ_pos z) y seen).2.1
+  have rawReg := rawSmooth.mp (smoothEq.mp hmodel)
+  exact (terminalPhysicalShape_reference_jet_of_model j w (frame ε) hist hJ budget raw y seen rawReg
+    ⟨smoothEq.trans rawSmooth,modelDiff⟩ T).2.2
+
 /-- Same numerical tuple and same affine raw parameter for all the
 ordinary phases. The reference operator is computed from the funded
 matrix and the other physically installed terms. The permitted radius
@@ -627,41 +748,13 @@ theorem registeredOrdinaryModel_uniform {pos : 0<n} (j : S ≃ₗ[ℝ] Symmetric
           dist (physicalShapeJetAt real y) (physicalShapeJetAt anchor y) ≤
             ‖terminalTargetChange (S := S) T‖ * (‖terminalTensorStressRead (q := q) j‖*price+δ)) := by
   intro G F first P raw layout data frame total
-  have rg (a : N) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (G a) := (hf₀ a).add (finiteJetField_contMDiff A (params t) a)
-  have gf (i : Fin s) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x => F x i) :=
-    linearMaterialPotential_smooth _ _ (fun a => rg (input a))
-  have smooth (i : Fin s) : ContDiffOn ℝ ∞ (fun x => F (e.symm x) i) e.target :=
-    ((gf i).comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas chart)).contDiffOn
-  have sel (a : Site) : ContDiffOn ℝ ∞ (η a ∘ e.symm) e.target :=
-    ((smoothEta a).comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas chart)).contDiffOn
-  have reg (a : PhysicalRegister.RawNames n W L R U) (x : Eu n) (hx : x ∈ e.target) :
-      DifferentiableAt ℝ (G (input a) ∘ e.symm) x :=
-    (((rg (input a)).comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas chart)).contDiffOn.contDiffAt
-      (e.open_target.mem_nhds hx)).differentiableAt (by simp)
-  obtain ⟨r,hr,all⟩ := fullOrdinaryRecipe_uniform j w f rows base slots layout η F e e.target K e.open_target
-    compact (fun y hy => into (within hy)) sel (contDiffOn_pi.mpr smooth) domain within hC cutoff δ positive
+  obtain ⟨r,hr,paid⟩ := registeredOrdinaryModel_uniform_with_difference j w f rows base slots ord
+    numbers input A params f₀ hf₀ t mark banks b e chart color target assign η smoothEta K compact
+    domain within into hC cutoff δ positive
   refine ⟨r,hr,?_⟩
   intro y hy
-  have near : total 0 =ᶠ[𝓝 y] raw := by
-    filter_upwards [domain.mem_nhds (within hy)] with x hx
-    exact registeredReferenceShape_anchor j w f rows base slots ord numbers input G mark banks b e layout η x hC
-      (fun i => cutoff i x hx) (fun a => reg a _ (into hx))
-  have eqJet : physicalShapeJetAt (total 0) y = physicalShapeJetAt raw y := Prod.ext near.eq_of_nhds near.fderiv_eq
-  refine ⟨eqJet,?_⟩
-  intro ε small
-  obtain ⟨smoothEq,bound⟩ := all ε small y hy
-  have rawSmooth : DifferentiableAt ℝ (total 0) y ↔ DifferentiableAt ℝ raw y :=
-    ⟨fun h => (h.hasFDerivAt.congr_of_eventuallyEq near.symm).differentiableAt,
-     fun h => (h.hasFDerivAt.congr_of_eventuallyEq near).differentiableAt⟩
-  have modelDiff (der : DifferentiableAt ℝ (total ε) y) :
-      dist (physicalShapeJetAt (total ε) y) (physicalShapeJetAt raw y) < δ := eqJet ▸ bound der
-  refine ⟨smoothEq.trans rawSmooth,modelDiff,?_⟩
-  intro J Ω₀ Ω₁ initial history hist hJ R bill reader budget seen Hout instG instV T real anchor
-  have hmodel := (terminalPhysicalShape_jetDistance j w (frame ε) hist hJ reader budget
-    (fun z _ => terminalCarrierReader_comp_normalProjection w (frame ε) hist.valid.μ_pos z) y seen).2.1
-  have rawReg := rawSmooth.mp (smoothEq.mp hmodel)
-  exact (terminalPhysicalShape_reference_jet_of_model j w (frame ε) hist hJ budget raw y seen rawReg
-    ⟨smoothEq.trans rawSmooth,modelDiff⟩ T).2.2
+  obtain ⟨anchor,small⟩ := paid y hy
+  exact ⟨anchor,fun ε inside => (small ε inside).1⟩
 
 end Affine
 
