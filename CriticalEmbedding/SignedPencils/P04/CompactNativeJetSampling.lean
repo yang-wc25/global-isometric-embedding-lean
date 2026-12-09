@@ -173,6 +173,55 @@ theorem NativeMarkedCell.exists_uniform_mixedStressPencil_section {r : ℕ}
   exact ⟨price, hp, fun t => mixedStressRangeSection j t.1.2.1 (s.chart (1,c.angle t)),
     fun t ht => ⟨apply_mixedStressRangeSection j t.1.2.1 (s.chart (1,c.angle t)), bound t ht⟩⟩
 
+/-- One price controls the fixed sections on the closed tube over compact material
+parameters and compact source support, including the continued center at scale zero. -/
+theorem NativeMarkedCell.exists_uniform_mixedStressRangeSection_bound_on_tube {r : ℕ}
+    (c : NativeMarkedCell r A P W S N ι) (j : S ≃ₗ[ℝ] SymmetricSquare W)
+    (metric : S ≃L[ℝ] StrongDual ℝ S) (e : Basis ι ℝ W)
+    {C₀ : Shape} {D₀ : W →L[ℝ] Shape} (s : NativeCubicCenter r j metric e C₀ D₀ P K κ)
+    {μ : Measure (NativeMarkSource r c.d)} {L : Set (NativeMarkSource r c.d)} {H : Set CellRaw}
+    (hH : IsCompact H) (hL : IsCompact L) (works : ∀ v ∈ H, c.works j metric e s μ L v)
+    (smooth : c.smoothOnGuard) (onto : ∀ v ∈ H, Function.Surjective v.2.1)
+    {ρ : ℝ} (hρ : ρ ∈ Icc 0 c.scale) :
+    ∃ price : ℝ, 0 < price ∧ ∀ v ∈ H, ∀ a ∈ Icc (0 : ℝ) ρ, ∀ t ∈ L,
+      ContinuousLinearMap.opNorm (E := StrongDual ℝ (v.2.1).ker) (F := StrongDual ℝ W)
+        (σ₁₂ := RingHom.id ℝ)
+        (mixedStressRangeSection j v.2.1 (s.chart (1,c.angle (v,c.sectionPoint v + a • t)))) ≤ price := by
+  by_cases nonempty : H.Nonempty
+  · obtain ⟨v₀, hv₀⟩ := nonempty
+    let D := H ×ˢ (Icc (0 : ℝ) ρ ×ˢ L)
+    let tube (p : CellRaw × (ℝ × NativeMarkSource r c.d)) :=
+      (p.1, c.sectionPoint p.1 + p.2.1 • p.2.2)
+    have compact : IsCompact D := hH.prod (isCompact_Icc.prod hL)
+    have center : ContinuousOn c.sectionPoint H :=
+      fun v hv => (works v hv).2.1.continuousAt.continuousWithinAt
+    have center' : ContinuousOn (fun p : CellRaw × (ℝ × NativeMarkSource r c.d) =>
+        c.sectionPoint p.1) D :=
+      center.comp continuous_fst.continuousOn (fun _ hp => hp.1)
+    have cont : ContinuousOn tube D := continuous_fst.continuousOn.prodMk
+      (center'.add (((continuous_fst.comp continuous_snd).smul
+        (continuous_snd.comp continuous_snd)).continuousOn))
+    have guard : MapsTo tube D c.guard := by
+      rintro ⟨v,a,t⟩ ⟨hv,ha,ht⟩
+      change (v,c.sectionPoint v + a • t) ∈ c.guard
+      rcases eq_or_lt_of_le ha.1 with hzero | hpos
+      · subst a
+        simpa only [zero_smul, add_zero] using (works v hv).1
+      · obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,fiber⟩ := works v hv
+        exact (fiber a hpos (ha.2.trans hρ.2)).1 ht
+    have inside : tube '' D ⊆ c.guard := by
+      rintro _ ⟨p,hp,rfl⟩
+      exact guard hp
+    have row : ∀ p ∈ tube '' D, Function.Surjective p.1.2.1 := by
+      rintro _ ⟨p,hp,rfl⟩
+      exact onto p.1 hp.1
+    obtain ⟨price,hp,bound⟩ := c.exists_uniform_mixedStressRangeSection_bound
+      j metric e s (works v₀ hv₀) smooth (compact.image_of_continuousOn cont) inside row
+    refine ⟨price,hp,?_⟩
+    intro v hv a ha t ht
+    exact bound (tube (v,a,t)) ⟨(v,a,t),⟨hv,ha,ht⟩,rfl⟩
+  · exact ⟨1,zero_lt_one,fun v hv => (nonempty ⟨v,hv⟩).elim⟩
+
 end CompactSections
 
 theorem exists_smooth_native_marked_cell {r : ℕ} (hr : 4 ≤ r)
