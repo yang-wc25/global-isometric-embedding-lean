@@ -830,6 +830,100 @@ theorem ae_absoluteMeasured_registered_patches {n p : ℕ}
     (funded_direction_fee_bound (absoluteMeasuredEndpoint_dimension hn).slice.positive)
     anchor onto frame read β mask hX hZ hN hmarks O hO hf hr hβ hmask Ω hΩ C second hpivot hΨ hraw le_rfl
 
+section RegisteredSigns
+
+open Matrix
+
+variable {E₁ H M Name Deletion Site Ordinary U : Type*}
+  [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [FiniteDimensional ℝ E₁]
+  [TopologicalSpace H] {IM : ModelWithCorners ℝ E₁ H} [IM.Boundaryless]
+  [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold IM ∞ M]
+  [Fintype Name] [Countable Deletion] [NormedAddCommGroup U] [NormedSpace ℝ U]
+variable {n : ℕ} {g : Name → M → ℝ} {joint : Fin (2*(n/2)) ↪ Name}
+  {basic : Fin (n/20) ↪ Name} {color : Fin (2*(n/2)) → Bool} {count : Deletion → ℕ}
+  {live : ∀ d, Fin (count d) ↪ Name} {active : Deletion → Finset Site}
+  {name : Site → Finset (Fin (2*(n/2)))}
+
+/-- At each qualifying mark of the common raw election, derive both signed
+patches of every nonzero residual stress. The complex direction bounds and
+ordinary square tests use the same master matrices as the elected frame. -/
+theorem ae_absoluteMeasured_registered_both_signs {p : ℕ}
+    (hn : absoluteMeasuredEndpointThreshold ≤ n)
+    (anchor : Z →L[ℝ] N) (onto : Function.Surjective anchor)
+    (frame : S × V → Z →L[ℝ] PencilStressCoordinates n)
+    (read : S × V → X →L[ℝ] (Fin n → ℝ))
+    (β : S × V → I → X) (mask : S × V → I → ℝ)
+    (hX : finrank ℝ X = n) (hZ : finrank ℝ Z = n+(n-1)) (hN : finrank ℝ N = n-1)
+    (hmarks : finrank ℝ S ≤ n+1+n/20)
+    (O : Set (S × V)) (hO : IsOpen O)
+    (hf : ContDiffOn ℝ ∞ frame O) (hr : ContDiffOn ℝ ∞ read O)
+    (hβ : ∀ i, ContDiffOn ℝ ∞ (fun s => β s i) O)
+    (hmask : ∀ i, ContDiffOn ℝ ∞ (fun s => mask s i) O)
+    (Ω : Set (RealChartSpace p × S)) (hΩ : IsOpen Ω)
+    (C : RealChartSpace p × S → Z →L[ℝ] N) (second : RealChartSpace p × S → V)
+    (hpivot : ∀ z ∈ Ω,
+      (supportedKernelRightBlock (supportedRankKernelChartOperator anchor onto (C z))).IsInvertible)
+    (hΨ : ContDiffOn ℝ ∞ (fun z => (supportedRankKernelGraph anchor onto (C z),second z)) Ω)
+    (hraw : ∀ z ∈ Ω, Function.Surjective (fderiv ℝ
+      (fun q => (supportedRankKernelGraph anchor onto (C (q,z.2)),second (q,z.2))) z.1))
+    (material : MaterialRankInertia IM g joint basic color count live active name)
+    (reg : Matrix I (Fin (n/20)) ℤ)
+    (hdet : ∀ e : Fin (n/20) ↪ I, ((reg.submatrix e id).map (Int.cast : ℤ → ℝ)).det ≠ 0)
+    (hcard : Fintype.card I = 4*n) (coords : U ≃ₗ[ℝ] PencilStressCoordinates n)
+    (loss cost : ℕ) (hsize : 6400*(cost+1) ≤ n) (hcost : loss^2 ≤ cost*n) :
+    ∀ᵐ q : RealChartSpace p, ∀ a : S, (q,a) ∈ Ω →
+      let s := (a,second (q,a))
+      s ∈ O → ∀ (basis : Basis (Fin n) ℝ X)
+        (A : Fin (verticalSlotCount n) → Matrix (Fin n) (Fin n) ℝ),
+      let B := recordedMaterialTable A
+      read s = basis.equivFun.toContinuousLinearEquiv.toContinuousLinearMap →
+      ∀ hframe : (frame s).range = B.ker, ∀ hi : Function.Injective (frame s),
+      let j := measuredStressCoefficientFrame B (frame s) hframe hi
+      let W := measuredHeldForms basis B
+      let D := measuredHeldResidual basis B ((C (q,a)).toLinearMap.comp j.symm.toLinearMap)
+      (∀ u : Fin n → ℂ, u ≠ 0 →
+        finrank ℂ (MaterialDirection.held (span ℂ ({u} : Set (Fin n → ℂ))) (fun i => (A i).map Complex.ofReal))
+          ≤ n-1+13603*(Nat.sqrt n+1)) →
+      (∀ u : Fin 2 → Fin n → ℂ, LinearIndependent ℂ u →
+        finrank ℂ (MaterialDirection.held (span ℂ (range u)) (fun i => (A i).map Complex.ofReal))
+          ≤ 13603*(Nat.sqrt n+1)) →
+      ∀ (first : Ordinary → Fin n → ℝ) (slot : Ordinary → Fin (verticalSlotCount n)) (weight : Ordinary → ℝ),
+      (∀ i, weight i ≠ 0) → (∀ a i j, A (slot a) i j = weight a*(first a i*first a j)) →
+      (∀ Q : Matrix (Fin n) (Fin n) ℂ, Q ≠ 0 → Q.IsSymm → ∀ t : Ordinary → ℂ,
+        (∀ i, t i ≠ 0) → (∀ i, t i*complexCoordinateSquare Q (first i) = 0) → 97*n/100 ≤ Q.rank) →
+      ∀ (x : M) (d : Deletion) (σ : StrongDual ℝ (TangentSpace IM x) ≃ₗ[ℝ] X),
+      (∀ i, MDifferentiableAt IM 𝓘(ℝ,ℝ) (g (basic i)) x) →
+      β s = (fun i => σ (mvfderiv IM
+        (fun y => dotProduct (fun k => (reg i k : ℝ)) (fun k => g (basic k) y)) x)) →
+      (Finset.univ.filter (fun i => mask s i = 0)).card ≤ loss → ∀ κ : ℝ, 0 < κ →
+      (let jet := fun i => (g (basic i) x,basis.equivFun (σ (mvfderiv IM (g (basic i)) x)))
+       ∀ L : Finset I, L.card = (31*n+9)/10 → ∀ v : U, B (coords v) = 0 →
+         κ*‖v‖^2 ≤ ∑ i ∈ L, (mask s i*dotProduct (optionalCharacterRows reg id jet i) (coords v))^2) →
+      (∀ i, IsMeasuredSquare basis B (σ (mvfderiv IM (g (live d i)) x))) →
+      (∀ i, ({i} : Finset _) ∉ (active d).image name →
+        IsMeasuredSquare basis B (σ (mvfderiv IM (g (joint i)) x))) →
+      (∀ i j, i ≠ j → color i = color j → ({i,j} : Finset _) ∉ (active d).image name →
+        IsMeasuredSquare basis B (σ (mvfderiv IM (g (joint i)) x)+σ (mvfderiv IM (g (joint j)) x))) →
+      ∃ hD : Function.Surjective D, ∀ τ : D.ker, τ ≠ 0 →
+        let P := span ℝ (range (β s))
+        let bad := materialAngularFailureCone W D ⊤ ∪ materialAngularFailureCone W D P
+        Nonempty (MaterialSignedGroupPatch W D hD τ 1 bad (β s) (mask s) 96 (n/(17*96)) (n/9)) ∧
+        Nonempty (MaterialSignedGroupPatch W D hD τ (-1) bad (β s) (mask s) 96 (n/(17*96)) (n/9)) := by
+  filter_upwards [ae_absoluteMeasured_registered_patches hn anchor onto frame read β mask
+    hX hZ hN hmarks O hO hf hr hβ hmask Ω hΩ C second hpivot hΨ hraw] with q elect
+  intro a ha s hs basis A B hread hframe hi j W D one two first slot weight hw hrow hrank
+  intro x d σ hg hlabel hzeros κ hκ hfloor hord hsingle hpair
+  have elected : measuredSignedPatchConclusion W D (β s) (mask s) n
+      (13603*(Nat.sqrt n+1)) (n/20) ((31*n+9)/10) (n/20) :=
+    elect a ha hs basis B hread hframe hi
+  obtain ⟨oneReal,twoReal,rankReal⟩ := original_measured_stress_three_bounds
+    basis A D one two first slot weight hw hrow hrank
+  rw [hlabel] at elected ⊢
+  exact measured_signed_patches_both_signs material x d hg σ reg hdet hcard coords basis B D (mask s)
+    loss cost hsize hcost hzeros κ hκ hfloor oneReal twoReal rankReal hord hsingle hpair elected
+
+end RegisteredSigns
+
 end MeasuredDimension
 
 end CriticalEmbedding.Endpoint

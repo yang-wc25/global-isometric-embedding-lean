@@ -4667,6 +4667,108 @@ theorem SpatialGaussianFamily.fixedWidth_chartMean_eqOn_cutSlots
     mean, fun j _ hy ↦ mean.iteratedFDerivWithin (𝕜 := ℝ) j hy⟩
 
 /-- The original native physical amplitude is the same center integral of one fixed
+positive-width global family when the density is nonnegative almost everywhere for the
+original center measure and its angular laws. -/
+theorem SpatialGaussianFamily.mother_centerIntegral_eq_native_physicalAmplitude_of_ae_nonneg
+    {n k : ℕ} {ι M I P : Type*} {S : Type}
+    [Fintype ι] [Fintype I] [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ, E n) ∞ M] [T2Space M]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    [MeasurableSpace P] [BorelSpace P]
+    {Kθ : Set P} {site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M} {i : ι}
+    {σ : ℝ} {F : M → E (criticalDim n)} {D : NormalMeanChart S k F (site.chart i) σ}
+    {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ}
+    (G : SpatialGaussianFamily A I)
+    (pol : ∀ a, GaussianSourcePlan.EnergyAgreement (G.plan a) (G.measureData a))
+    (a : I) (t : MeanIntensityField A) (d : {v : ℝ // 0 < v}) :
+    let L := G.mother pol a
+    let τ := fun x : E n ↦ L.siteIntensity t x * L.centerJacobian x
+    let intensity := fun (x : E n) (θ : ↥Kθ) ↦ τ x * L.scalar (d : ℝ) x 0 θ
+    let family := fun x : E n ↦ ((G.plan a).family (d : ℝ) x).reweight (intensity x)
+    let ν : Measure (E n) := ENNReal.ofReal (((d : ℝ)^n)⁻¹) • volume
+    let read : StrongDual ℝ S →L[ℝ] ChartForm (E n) :=
+      (normalMeanStressReader D.stress).comp L.transport.toContinuousLinearMap
+    (∀ᵐ x ∂ν, ∀ᵐ θ ∂(L.siteLaw x), 0 ≤ intensity x θ) →
+      (fun z : E n ↦ ∫ x : E n, ∫ θ : ↥Kθ, (family x).chartMean (site.chart i) θ z
+        ∂(L.siteLaw x) ∂ν) =
+      (fun z : E n ↦ read (∫ y : E n, (L.atNativeCenter z).physicalAmplitude t y (d : ℝ)
+        ∂L.nativeMeasure)) := by
+  classical
+  intro L τ intensity family ν read positive
+  have injective : Function.Injective read := by
+    intro p q same
+    apply L.transport.injective
+    apply D.nativeSlotMap_injective
+    funext j
+    exact congrArg (fun B : ChartForm (E n) ↦
+      B (nativeSlotBasis n j.1) (nativeSlotBasis n j.2)) same
+  obtain ⟨_, _, anti⟩ := read.toLinearMap.injective_iff_antilipschitz.mp injective
+  let H := fun p : E n × E n ↦ τ p.1 •
+    ∫ θ : ↥Kθ, L.physicalKernel p.1 p.2 θ (d : ℝ) ∂(L.siteLaw p.1)
+  have node (z x : E n) (θ : ↥Kθ) (hθ : 0 ≤ intensity x θ) :
+      (family x).chartMean (site.chart i) θ z =
+        read (τ x • L.physicalKernel x (siteOffset (d : ℝ) z x) θ (d : ℝ)) := by
+    let offset := siteOffset (d : ℝ) z x
+    let B := (G.plan a).family (d : ℝ) x
+    let T := physicalHermitianMeanTensor (B.realPosition θ) (B.imagPosition θ)
+    have observed : L.observation (d : ℝ) x offset = z := by
+      change x + (d : ℝ) • ((d : ℝ)⁻¹ • (z - x)) = z
+      rw [smul_smul, mul_inv_cancel₀ d.property.ne', one_smul]
+      abel
+    have actual : B.chartMean (site.chart i) θ z =
+        normalMeanStressReader D.stress (D.readGlobalMeanTensor T z) := by
+      ext u v
+      exact (D.readGlobalMeanTensor_slot T z u v).symm
+    have kernel : read (L.physicalKernel x offset θ (d : ℝ)) =
+        L.scalar (d : ℝ) x 0 θ •
+          normalMeanStressReader D.stress (D.readGlobalMeanTensor T z) := by
+      change normalMeanStressReader D.stress (L.transport (L.transport.symm
+        (L.scalar (d : ℝ) x offset θ •
+          D.readGlobalMeanTensor T (L.observation (d : ℝ) x offset)))) = _
+      rw [L.transport.apply_symm_apply, observed, map_smul]
+    calc
+      _ = (B.reweight (fun _ : ↥Kθ ↦ intensity x θ)).chartMean (site.chart i) θ z := rfl
+      _ = intensity x θ • B.chartMean (site.chart i) θ z :=
+        B.chartMean_reweight (fun _ : ↥Kθ ↦ intensity x θ) (fun _ ↦ hθ) (site.chart i) θ z
+      _ = intensity x θ • normalMeanStressReader D.stress (D.readGlobalMeanTensor T z) := by
+        rw [actual]
+      _ = read (τ x • L.physicalKernel x offset θ (d : ℝ)) := by
+        rw [read.map_smul, kernel, smul_smul]
+  have angular (z x : E n) (hx : ∀ᵐ θ ∂(L.siteLaw x), 0 ≤ intensity x θ) :
+      (∫ θ : ↥Kθ, (family x).chartMean (site.chart i) θ z ∂(L.siteLaw x)) =
+        read (H (x, siteOffset (d : ℝ) z x)) := by
+    calc
+      _ = ∫ θ : ↥Kθ, read (τ x • L.physicalKernel x (siteOffset (d : ℝ) z x) θ
+          (d : ℝ)) ∂(L.siteLaw x) := integral_congr_ae (hx.mono fun θ hθ ↦ node z x θ hθ)
+      _ = read (∫ θ : ↥Kθ, τ x • L.physicalKernel x (siteOffset (d : ℝ) z x) θ
+          (d : ℝ) ∂(L.siteLaw x)) := read.integral_comp_comm' anti _
+      _ = read (H (x, siteOffset (d : ℝ) z x)) :=
+        congrArg read (integral_smul (τ x) (fun θ : ↥Kθ ↦
+          L.physicalKernel x (siteOffset (d : ℝ) z x) θ (d : ℝ)))
+  funext z
+  have native : (∫ y : E n, (L.atNativeCenter z).physicalAmplitude t y (d : ℝ)
+      ∂L.nativeMeasure) = ∫ y : E n, shiftedBanachSource H (d : ℝ) z y := by
+    change (∫ y : E n, (L.atNativeCenter z).physicalAmplitude t y (d : ℝ) ∂volume) = _
+    apply integral_congr_ae
+    filter_upwards with y
+    have moved : (L.atNativeCenter z).shiftedCenter y (d : ℝ) = z - (d : ℝ) • y := by
+      change z + (d : ℝ) • (-y) = z - (d : ℝ) • y
+      rw [smul_neg, sub_eq_add_neg]
+    simp only [MaterialPrimarySource.physicalAmplitude, moved, shiftedBanachSource, H] <;> rfl
+  calc
+    _ = ∫ x : E n, read (H (x, siteOffset (d : ℝ) z x)) ∂ν :=
+      integral_congr_ae (positive.mono fun x hx ↦ angular z x hx)
+    _ = read (∫ x : E n, H (x, siteOffset (d : ℝ) z x) ∂ν) :=
+      read.integral_comp_comm' anti _
+    _ = _ := by
+      apply congrArg read
+      rw [native, shiftedBanachSource_original_volume H d.property z]
+      change (∫ x : E n, H (x, siteOffset (d : ℝ) z x)
+        ∂(ENNReal.ofReal (((d : ℝ)^n)⁻¹) • (volume : Measure (E n)))) = _
+      rw [integral_smul_measure, ENNReal.toReal_ofReal (inv_nonneg.mpr (pow_nonneg d.property.le n))]
+
+/-- The original native physical amplitude is the same center integral of one fixed
 positive-width global family, with the original angular laws and one volume factor. -/
 theorem SpatialGaussianFamily.mother_centerIntegral_eq_native_physicalAmplitude
     {n k : ℕ} {ι M I P : Type*} {S : Type}
@@ -4705,75 +4807,8 @@ theorem SpatialGaussianFamily.mother_centerIntegral_eq_native_physicalAmplitude
         simp only [MaterialPrimarySource.siteIntensity, off]
       change 0 ≤ (L.siteIntensity t x * L.centerJacobian x) * L.scalar (d : ℝ) x 0 θ
       simp only [inactive, zero_mul, le_refl]
-  have injective : Function.Injective read := by
-    intro p q same
-    apply L.transport.injective
-    apply D.nativeSlotMap_injective
-    funext j
-    exact congrArg (fun B : ChartForm (E n) ↦
-      B (nativeSlotBasis n j.1) (nativeSlotBasis n j.2)) same
-  obtain ⟨_, _, anti⟩ := read.toLinearMap.injective_iff_antilipschitz.mp injective
-  let H := fun p : E n × E n ↦ τ p.1 •
-    ∫ θ : ↥Kθ, L.physicalKernel p.1 p.2 θ (d : ℝ) ∂(L.siteLaw p.1)
-  have node (z x : E n) (θ : ↥Kθ) :
-      (family x).chartMean (site.chart i) θ z =
-        read (τ x • L.physicalKernel x (siteOffset (d : ℝ) z x) θ (d : ℝ)) := by
-    let offset := siteOffset (d : ℝ) z x
-    let B := (G.plan a).family (d : ℝ) x
-    let T := physicalHermitianMeanTensor (B.realPosition θ) (B.imagPosition θ)
-    have observed : L.observation (d : ℝ) x offset = z := by
-      change x + (d : ℝ) • ((d : ℝ)⁻¹ • (z - x)) = z
-      rw [smul_smul, mul_inv_cancel₀ d.property.ne', one_smul]
-      abel
-    have actual : B.chartMean (site.chart i) θ z =
-        normalMeanStressReader D.stress (D.readGlobalMeanTensor T z) := by
-      ext u v
-      exact (D.readGlobalMeanTensor_slot T z u v).symm
-    have kernel : read (L.physicalKernel x offset θ (d : ℝ)) =
-        L.scalar (d : ℝ) x 0 θ •
-          normalMeanStressReader D.stress (D.readGlobalMeanTensor T z) := by
-      change normalMeanStressReader D.stress (L.transport (L.transport.symm
-        (L.scalar (d : ℝ) x offset θ •
-          D.readGlobalMeanTensor T (L.observation (d : ℝ) x offset)))) = _
-      rw [L.transport.apply_symm_apply, observed, map_smul]
-    calc
-      _ = intensity x θ • B.chartMean (site.chart i) θ z :=
-        B.chartMean_reweight (intensity x) (nonneg x) (site.chart i) θ z
-      _ = intensity x θ • normalMeanStressReader D.stress (D.readGlobalMeanTensor T z) := by
-        rw [actual]
-      _ = read (τ x • L.physicalKernel x offset θ (d : ℝ)) := by
-        rw [read.map_smul, kernel, smul_smul]
-  have angular (z x : E n) :
-      (∫ θ : ↥Kθ, (family x).chartMean (site.chart i) θ z ∂(L.siteLaw x)) =
-        read (H (x, siteOffset (d : ℝ) z x)) := by
-    calc
-      _ = ∫ θ : ↥Kθ, read (τ x • L.physicalKernel x (siteOffset (d : ℝ) z x) θ
-          (d : ℝ)) ∂(L.siteLaw x) := integral_congr_ae (ae_of_all _ (node z x))
-      _ = read (∫ θ : ↥Kθ, τ x • L.physicalKernel x (siteOffset (d : ℝ) z x) θ
-          (d : ℝ) ∂(L.siteLaw x)) := read.integral_comp_comm' anti _
-      _ = read (H (x, siteOffset (d : ℝ) z x)) :=
-        congrArg read (integral_smul (τ x) (fun θ : ↥Kθ ↦
-          L.physicalKernel x (siteOffset (d : ℝ) z x) θ (d : ℝ)))
-  funext z
-  have native : (∫ y : E n, (L.atNativeCenter z).physicalAmplitude t y (d : ℝ)
-      ∂L.nativeMeasure) = ∫ y : E n, shiftedBanachSource H (d : ℝ) z y := by
-    change (∫ y : E n, (L.atNativeCenter z).physicalAmplitude t y (d : ℝ) ∂volume) = _
-    apply integral_congr_ae
-    filter_upwards with y
-    have moved : (L.atNativeCenter z).shiftedCenter y (d : ℝ) = z - (d : ℝ) • y := by
-      change z + (d : ℝ) • (-y) = z - (d : ℝ) • y
-      rw [smul_neg, sub_eq_add_neg]
-    simp only [MaterialPrimarySource.physicalAmplitude, moved, shiftedBanachSource, H] <;> rfl
-  calc
-    _ = ∫ x : E n, read (H (x, siteOffset (d : ℝ) z x)) ∂ν :=
-      integral_congr_ae (ae_of_all _ (angular z))
-    _ = read (∫ x : E n, H (x, siteOffset (d : ℝ) z x) ∂ν) :=
-      read.integral_comp_comm' anti _
-    _ = _ := by
-      apply congrArg read
-      rw [native, shiftedBanachSource_original_volume H d.property z]
-      change (∫ x : E n, H (x, siteOffset (d : ℝ) z x)
-        ∂(ENNReal.ofReal (((d : ℝ)^n)⁻¹) • (volume : Measure (E n)))) = _
-      rw [integral_smul_measure, ENNReal.toReal_ofReal (inv_nonneg.mpr (pow_nonneg d.property.le n))]
+  apply G.mother_centerIntegral_eq_native_physicalAmplitude_of_ae_nonneg pol a t d
+  exact ae_of_all ν fun x ↦ ae_of_all (L.siteLaw x) (nonneg x)
 
 end CriticalEmbedding.Endpoint
+
