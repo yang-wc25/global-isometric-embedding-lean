@@ -1,5 +1,9 @@
 import CriticalEmbedding.Reference.InterfaceDraft
 import CriticalEmbedding.Reference.Checks.Inventory
+import CriticalEmbedding.Reference.HeightExistence
+import CriticalEmbedding.NewBatch02.FullImmersionRelation
+import CriticalEmbedding.NewBatch10.EqualDimRegularZeros
+import CriticalEmbedding.NewBatch10.LocalImmersionCoercivity
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 import Mathlib.Analysis.Normed.Module.FiniteDimension
@@ -414,5 +418,192 @@ theorem exists_scaled_vertical_heightMargins {n : ℕ} (hn : 7 ≤ n)
   exact ⟨δ * cb, δ * db, heightMargins_scaled_isometry hm hδ _⟩
 
 end CompactComponents
+
+section TransverseDoublePoints
+
+open Function Manifold MeasureTheory
+open scoped ContDiff Manifold
+
+variable {n d p : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ, E n) ∞ M]
+
+local notation "I" => 𝓘(ℝ, E n)
+local notation "P" => Fin p → ℝ
+
+/-- Immersivity of all slices near a fixed immersive slice of a jointly
+smooth family. The compact source makes the parameter neighborhood uniform. -/
+private theorem eventually_immersion_slice [CompactSpace M]
+    (F : P × M → E d) (hF : ContMDiff ((𝓘(ℝ, P)).prod I) 𝓘(ℝ, E d) ∞ F)
+    (a : P) (ha : ∀ x, Injective (mfderiv I 𝓘(ℝ, E d) (fun y ↦ F (a,y)) x)) :
+    ∀ᶠ t in 𝓝 a, ∀ x, Injective (mfderiv I 𝓘(ℝ, E d) (fun y ↦ F (t,y)) x) := by
+  let J := (𝓘(ℝ, P)).prod I
+  let s : P × M → OneJetBundle I M 𝓘(ℝ, E d) (E d) :=
+    bundleSnd ∘ oneJetExt J 𝓘(ℝ, E d) F
+  have hs : Continuous s := (contMDiff_bundleSnd.comp hF.oneJetExt).continuous
+  let U := s ⁻¹' NewBatch02.fullInjectiveJetRelation I M (E d)
+  have hU : IsOpen U := (NewBatch02.fullInjectiveJetRelation_open I M (E d)).preimage hs
+  have hslice (t : P) (x : M) : (t,x) ∈ U ↔
+      Injective (mfderiv I 𝓘(ℝ, E d) (fun y ↦ F (t,y)) x) := by
+    let j : M → P × M := fun y ↦ (t,y)
+    have hj : ContMDiff I J ∞ j := contMDiff_const.prodMk contMDiff_id
+    change Injective ((mfderiv J 𝓘(ℝ, E d) F (t,x)).comp (mfderiv I J j x)) ↔
+      Injective (mfderiv I 𝓘(ℝ, E d) (F ∘ j) x)
+    rw [mfderiv_comp x (hF.mdifferentiableAt (by simp)) (hj.mdifferentiableAt (by simp))]
+  have hloc (x : M) : ∀ᶠ z : P × M in 𝓝 (a,x),
+      Injective (mfderiv I 𝓘(ℝ, E d) (fun y ↦ F (z.1,y)) z.2) :=
+    (hU.mem_nhds ((hslice a x).mpr (ha x))).mono fun z hz ↦ (hslice z.1 z.2).mp hz
+  simpa using (isCompact_univ (X := M)).eventually_forall_of_forall_eventually
+    (P := fun t x ↦ Injective (mfderiv I 𝓘(ℝ, E d) (fun y ↦ F (t,y)) x))
+    (fun x _ ↦ hloc x)
+
+/-- At every ordered double point away from the diagonal, the material
+derivative of the difference of the two sheets is bijective. The same smooth
+map is an immersion in the exact dimension `2*n`. -/
+theorem exists_selfTransverse_immersion_two_mul_of_compact [CompactSpace M] [T2Space M] :
+    ∃ i : M → E (2*n), ContMDiff I 𝓘(ℝ, E (2*n)) ∞ i ∧
+      (∀ x, Injective (mfderiv I 𝓘(ℝ, E (2*n)) i x)) ∧
+      ∀ x y, x ≠ y → i x = i y →
+        Bijective (mvfderiv (I.prod I) (fun z : M × M ↦ i z.1 - i z.2) (x,y)) := by
+  obtain ⟨u, hu, hui⟩ := exists_immersion_two_mul_of_compact (n := n) (M := M)
+  obtain ⟨N, b, hb, hbi, _⟩ := exists_embedding_euclidean_of_compact (I := I) (M := M)
+  let d := 2*n
+  let A := E N →L[ℝ] E d
+  let p := Module.finrank ℝ A
+  let T := Fin p → ℝ
+  let e : T ≃L[ℝ] A := ContinuousLinearEquiv.ofFinrankEq (by simp [p, T])
+  let J := (𝓘(ℝ, T)).prod (I.prod I)
+  let F (z : T × M) := u z.2 + e z.1 (b z.2)
+  have hF : ContMDiff ((𝓘(ℝ, T)).prod I) 𝓘(ℝ, E d) ∞ F :=
+    (hu.comp contMDiff_snd).add
+      ((e.toContinuousLinearMap.contMDiff.comp contMDiff_fst).clm_apply (hb.comp contMDiff_snd))
+  have hzero : (fun y : M ↦ F (0,y)) = u := by funext y; simp [F]
+  have hsmall := eventually_immersion_slice F hF 0 (by rwa [hzero])
+  let D (z : T × (M × M)) := u z.2.1 - u z.2.2 + e z.1 (b z.2.1 - b z.2.2)
+  have hD : ContMDiff J 𝓘(ℝ, E d) ∞ D :=
+    ((hu.comp contMDiff_snd.fst).sub (hu.comp contMDiff_snd.snd)).add
+      ((e.toContinuousLinearMap.contMDiff.comp contMDiff_fst).clm_apply
+        ((hb.comp contMDiff_snd.fst).sub (hb.comp contMDiff_snd.snd)))
+  let S : Set (T × (M × M)) := {z | z.2.1 ≠ z.2.2}
+  have hS : IsOpen S := (isClosed_eq continuous_snd.fst continuous_snd.snd).isOpen_compl
+  letI : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact (E n) M
+  have hdim : Module.finrank ℝ (E n × E n) = Module.finrank ℝ (E d) := by
+    simp [d, Module.finrank_prod, two_mul]
+  have hsur (z : T × (M × M)) (hz : z ∈ S) : Surjective (mvfderiv J D z) := by
+    let v := b z.2.1 - b z.2.2
+    have hv : v ≠ 0 := sub_ne_zero.mpr (hbi.injective.ne hz)
+    let j : T → T × (M × M) := fun t ↦ (t,z.2)
+    have hj : ContMDiff 𝓘(ℝ, T) J ∞ j := contMDiff_id.prodMk contMDiff_const
+    let L := (ContinuousLinearMap.apply ℝ (E d) v).comp e.toContinuousLinearMap
+    have hs : Surjective L := by
+      intro w
+      obtain ⟨φ, hφ⟩ := SeparatingDual.exists_eq_one (R := ℝ) hv
+      refine ⟨e.symm (φ.smulRight w), ?_⟩
+      change e (e.symm (φ.smulRight w)) v = w
+      rw [e.apply_symm_apply]
+      change φ v • w = w
+      rw [hφ, one_smul]
+    have hdL : fderiv ℝ (D ∘ j) z.1 = L := by
+      change fderiv ℝ (fun t : T ↦ (u z.2.1 - u z.2.2) + L t) z.1 = L
+      rw [fderiv_const_add]
+      exact L.hasFDerivAt.fderiv
+    have hsj : Surjective (mvfderiv 𝓘(ℝ, T) (D ∘ j) z.1) := by
+      rw [mvfderiv_eq_fderiv, hdL]
+      exact hs.comp (NormedSpace.fromTangentSpace z.1).surjective
+    rw [mvfderiv_comp z.1 (hD.mdifferentiableAt (by simp)) (hj.mdifferentiableAt (by simp))] at hsj
+    intro w
+    obtain ⟨ξ, hξ⟩ := hsj w
+    exact ⟨mfderiv 𝓘(ℝ, T) J j z.1 ξ, hξ⟩
+  have hreg := NewBatch10.ae_bijective_mvfderiv_at_zero_of_total_submersion_of_finrank_eq
+    (I := I.prod I) hdim S hS D hD.contMDiffOn (fun z hz _ _ ↦ hsur z hz)
+  obtain ⟨V, hV, hVo, h0V⟩ := mem_nhds_iff.mp hsmall
+  have hmeet : ∃ t ∈ V, ∀ z : M × M, (t,z) ∈ S → D (t,z) = 0 →
+      Bijective (mvfderiv (I.prod I) (fun y ↦ D (t,y)) z) := by
+    by_contra hnone
+    exact hVo.measure_ne_zero volume ⟨0,h0V⟩
+      (measure_mono_null (fun t ht hgood ↦ hnone ⟨t,ht,hgood⟩) (ae_iff.mp hreg))
+  obtain ⟨t, htV, ht⟩ := hmeet
+  refine ⟨fun x ↦ F (t,x), hF.comp (contMDiff_const.prodMk contMDiff_id), hV htV, ?_⟩
+  intro x y hxy hi
+  have hfun : (fun z : M × M ↦ D (t,z)) = (fun z ↦ F (t,z.1) - F (t,z.2)) := by
+    funext z
+    simp only [D, F, map_sub]
+    abel
+  rw [← hfun]
+  apply ht (x,y) hxy
+  exact (congrFun hfun (x,y)).trans (sub_eq_zero.mpr hi)
+
+/-- Near a regular zero use a single chart to separate that zero from all
+other zeros. Only the derivative at the specified point is used. -/
+private theorem eventually_eq_of_same_value_of_injective_mvfderiv
+    {X Y H B : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [TopologicalSpace H] [TopologicalSpace B]
+    [ChartedSpace H B] {IB : ModelWithCorners ℝ X H} [IB.Boundaryless] [IsManifold IB ∞ B]
+    (f : B → Y) (hf : ContMDiff IB 𝓘(ℝ, Y) 1 f) (x : B)
+    (hx : Injective (mvfderiv IB f x)) : ∀ᶠ y in 𝓝 x, f y = f x → y = x := by
+  let e := extChartAt IB x
+  let g := f ∘ e.symm
+  have hg : ContDiffAt ℝ 1 g (e x) := by
+    have h := contMDiffWithinAt_iff_contDiffWithinAt.mp (contMDiffAt_iff_source.mp (hf x))
+    simpa only [IB.range_eq_univ, contDiffWithinAt_univ] using h
+  have hder : mvfderiv IB f x = fderiv ℝ g (e x) := by
+    rw [(hf.mdifferentiableAt (x := x) (by simp)).mvfderiv]
+    change fderivWithin ℝ g (range IB) (e x) = _
+    rw [IB.range_eq_univ, fderivWithin_univ]
+  obtain ⟨V, hV, K, _, hK⟩ :=
+    exists_chart_antilipschitz_of_injective_fderiv hg (hder ▸ hx)
+  have hxsrc : x ∈ e.source := mem_extChartAt_source x
+  filter_upwards [extChartAt_source_mem_nhds (I := IB) x,
+    (continuousAt_extChartAt (I := IB) x).preimage_mem_nhds hV] with y hy hyV
+  intro heq
+  apply e.injOn hy hxsrc
+  have hsub : (⟨e y,hyV⟩ : V) = ⟨e x,mem_of_mem_nhds hV⟩ := by
+    apply hK.injective
+    change f (e.symm (e y)) = f (e.symm (e x))
+    simpa only [e.left_inv hy, e.left_inv hxsrc] using heq
+  exact congrArg Subtype.val hsub
+
+/-- The ordered, off-diagonal double points of the same self-transverse
+immersion are finite. A neighborhood of the entire diagonal is removed
+before compactness is applied, so no diagonal zero is tested for regularity. -/
+theorem finite_doublePoints_of_selfTransverse_immersion [CompactSpace M]
+    (i : M → E (2*n)) (hi : ContMDiff I 𝓘(ℝ, E (2*n)) ∞ i)
+    (hdi : ∀ x, Injective (mfderiv I 𝓘(ℝ, E (2*n)) i x))
+    (htrans : ∀ x y, x ≠ y → i x = i y →
+      Bijective (mvfderiv (I.prod I) (fun z : M × M ↦ i z.1 - i z.2) (x,y))) :
+    {z : M × M | z.1 ≠ z.2 ∧ i z.1 = i z.2}.Finite := by
+  classical
+  let Z : Set (M × M) := {z | z.1 ≠ z.2 ∧ i z.1 = i z.2}
+  let D (z : M × M) := i z.1 - i z.2
+  have hD : ContMDiff (I.prod I) 𝓘(ℝ, E (2*n)) ∞ D :=
+    (hi.comp contMDiff_fst).sub (hi.comp contMDiff_snd)
+  obtain ⟨U,hU,hdiag,_,hsep⟩ := NewBatch10.exists_open_diagonal_fiber_isolation
+    (I := I) (fun z : M × M ↦ i z.2) (hi.comp contMDiff_snd)
+    (fun x ↦ (NormedSpace.fromTangentSpace (i x)).injective.comp (hdi x))
+  have hZ : Z = Uᶜ ∩ D ⁻¹' {0} := by
+    ext z
+    constructor
+    · rintro ⟨hne,he⟩
+      exact ⟨fun h ↦ hne (hsep z.1 z.2 h he.symm).symm, sub_eq_zero.mpr he⟩
+    · rintro ⟨ho,h⟩
+      exact ⟨fun he ↦ ho (hdiag he), sub_eq_zero.mp h⟩
+  have hc : IsCompact Z := by
+    rw [hZ]
+    exact (hU.isClosed_compl.inter (isClosed_singleton.preimage hD.continuous)).isCompact
+  apply hc.finite
+  apply isDiscrete_iff_forall_mem_exists_isOpen.mpr
+  intro x hx
+  have he : D x = 0 := sub_eq_zero.mpr hx.2
+  have hloc := eventually_eq_of_same_value_of_injective_mvfderiv D (hD.of_le (by simp))
+    x (htrans x.1 x.2 hx.1 hx.2).1
+  obtain ⟨V,hV,hVo,hxV⟩ := mem_nhds_iff.mp hloc
+  refine ⟨V,hVo,?_⟩
+  ext y
+  constructor
+  · rintro ⟨hyV,hyZ⟩
+    exact mem_singleton_iff.mpr (hV hyV ((sub_eq_zero.mpr hyZ.2).trans he.symm))
+  · rintro (rfl : y = x)
+    exact ⟨hxV,hx⟩
+
+end TransverseDoublePoints
 
 end CriticalEmbedding.Reference
