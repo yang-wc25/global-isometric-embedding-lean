@@ -79,6 +79,7 @@ theorem normalize_actual_material_bad_tuple
     simpa only [Prod.fst,Prod.snd,he] using hfail i
   · exact funext fun i => congrArg (realRowCoordinates X) (he i)
 
+include pick in
 /-- Almost every original parameter has a cubic-good point on every
 full-dimensional immersed patch of every measured material pencil.
 The actual material, residual, direction chart, test plane and affine

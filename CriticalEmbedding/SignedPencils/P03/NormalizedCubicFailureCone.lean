@@ -336,7 +336,9 @@ theorem installed_normal_iff_intrinsic_schur (P : Submodule ℝ Cov) (u : Cov) :
   rw [installed_schur_onto_iff_framed a P u L R]
   constructor
   · intro h T
-    let e := (L.constr ℝ).symm.trans (LinearEquiv.piCongrRight fun _ => (R.constr ℝ).symm)
+    let e : (leftAt W₀ C₀ u →ₗ[ℝ] Module.Dual ℝ (rightAt W₀ C₀ u)) ≃ₗ[ℝ]
+        (Fin (finrank ℝ (leftAt W₀ C₀ u)) → Fin (finrank ℝ (rightAt W₀ C₀ u)) → ℝ) :=
+      (L.constr ℝ).symm.trans (LinearEquiv.piCongrRight fun _ => (R.constr ℝ).symm)
     obtain ⟨v,hv⟩ := h (e T)
     refine ⟨v,e.injective ?_⟩
     exact hv

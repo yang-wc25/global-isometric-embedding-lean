@@ -112,6 +112,7 @@ private theorem absolute_chart_budget {m n k b v l : ℕ} (hn : 100000 ≤ n) (h
       _ = _ := by rw [hslots,ha]
   omega
 
+include pick in
 private theorem measured_frame_neighborhood_charts
     (hn : finrank ℝ X=n) (hZ : finrank ℝ Z=n+(n-1)) (hslots : 4*96+k=n) (hlarge : 100000≤n)
     (hmark : finrank ℝ M ≤ n+1+n/20) (hgraph : finrank ℝ (K →L[ℝ] H)=n*(n-1))
@@ -196,6 +197,7 @@ private theorem measured_frame_neighborhood_charts
       by simp only [read,he,originalGrassmannSection_readout],
       by simp only [dirs,he,hu]⟩
 
+include pick in
 /-- A common original rotation avoids all qualifying four-point
 failures on every immersed direction patch, for every measured
 material mark. The countable choice of neighborhoods is independent
