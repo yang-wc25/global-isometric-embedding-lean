@@ -1175,4 +1175,234 @@ end GroupedInstallation
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
+namespace CriticalEmbedding.Endpoint
+
+open Set Function Filter Manifold IsManifold GlobalEmbedding.Offline GlobalEmbedding.Paper
+  Convergence Convergence.Smoothing Installation Installation.FirstJetClass Installation.PolarGap
+  Installation.NativeAccelerationJets Installation.TerminalMetricBudget
+  Installation.TerminalMetricBudget.InstalledPacket Installation.TerminalShapeBudget
+  Installation.TerminalSampledShape CriticalEmbedding.NewBatch09 Correction.Phase1
+open Installation.DonorGramJets (nativeScale)
+open scoped Classical ContDiff Topology BigOperators
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+section FundedOriginalOperators
+
+variable {n k q : ℕ}
+local notation "X" => CriticalEmbedding.E n
+local notation "Y" => CriticalEmbedding.E k
+local notation "Q" => CriticalEmbedding.E q
+
+private theorem native_paid_linear {U V : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] {J : ℕ} {O Z : Set X}
+    (op : IsOpen O) (sub : Z ⊆ O) (L : U →L[ℝ] V) {f : X → U} {C : ℝ}
+    (paid : JetBudget J nativeScale O Z f C) :
+    JetBudget J nativeScale O Z (L ∘ f) (‖L‖*C) := by
+  refine ⟨L.contDiff.comp_contDiffOn paid.1,mul_nonneg (norm_nonneg _) paid.2.1,?_⟩
+  intro i hi x hx
+  have take := L.norm_iteratedFDeriv_comp_left (paid.1.contDiffAt (op.mem_nhds (sub hx)))
+    (by exact_mod_cast hi : (i:ℕ∞ω) ≤ J)
+  simpa only [nativeScale,one_pow,one_mul] using take.trans (mul_le_mul_of_nonneg_left (by
+    simpa only [nativeScale,one_pow,one_mul] using paid.2.2 i hi x hx) (norm_nonneg L))
+
+/-- The measured terminal reader and the ordinary cutoff jets pay both
+factors of the original frame. Multiplication by the actual held gain
+undoes the reciprocal in the terminal synthesis operator. -/
+theorem funded_terminal_frame_strength_jets (n k q J : ℕ) (C cut read : ℝ)
+    (large : 1 ≤ C) (cutNN : 0 ≤ cut) (readNN : 0 ≤ read) :
+    ∃ F₀ E₀ : ℝ, 0 ≤ F₀ ∧ 0 ≤ E₀ ∧
+    ∀ {Reg Id Donor Copy : Type*} [Fintype Id] [Fintype Donor] [Fintype Copy] {d : ℕ}
+      (w : Window Reg Id Donor Copy n d k) (fr : OldFrame n k q), w.C = C →
+      IsOpen w.domain → w.observations ⊆ w.domain → 0 < w.μ →
+      (∀ i y, y ∈ w.domain → fr.kind i = .ordinary → 0 ≤ fr.cutoff i y ∧ fr.cutoff i y ≤ 1) →
+      (∀ i, fr.kind i = .ordinary → JetBudget J nativeScale w.domain w.observations (fr.cutoff i) cut) →
+      JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w fr) read →
+      JetBudget J nativeScale w.domain w.observations (terminalCarrierFrame w fr) F₀ ∧
+        JetBudget J nativeScale w.domain w.observations (terminalHeldStrength fr w.C) E₀ := by
+  classical
+  let e := EuclideanSpace.basisFun (Fin q) ℝ
+  let ins := fun i : Fin q ↦ (ContinuousLinearMap.id ℝ ℝ).smulRight (terminalColumnInsertion q i (e i))
+  let E₀ := ∑ i, ‖ins i‖*(1+cut)
+  let back := nativeTerminalSynthesisJetPrice n k q J C cut read large
+  have hE : 0 ≤ E₀ := Finset.sum_nonneg fun _ _ ↦ mul_nonneg (norm_nonneg _) (by positivity)
+  have hBack : 0 ≤ back := by
+    have hInv := (OldFrame.exists_gain_inverse_jet_price (n:=n) J C (1+cut) large).choose_spec.1
+    unfold back nativeTerminalSynthesisJetPrice OldFrame.synthesisJetPrice
+    exact Finset.sum_nonneg fun i _ ↦ by positivity
+  refine ⟨(2:ℝ)^J*back*E₀,E₀,by positivity,hE,?_⟩
+  intro Reg Id Donor Copy _ _ _ d w fr fixed op sub positive cutRange cutoff reader
+  have one : 1 ≤ w.C := fixed.symm ▸ large
+  have gains (i : Fin q) := oldFrame_gain_budget fr w.C one i op sub cutNN (cutoff i)
+  have parts (i : Fin q) := native_paid_linear op sub (ins i) (gains i)
+  have diag : terminalHeldStrength fr w.C =
+      fun y ↦ ∑ i, ins i (fr.gain w.C i y) := by
+    funext y
+    ext v : 1
+    have expand : (∑ i : Fin q, v i • e i) = v := e.sum_repr v
+    calc
+      _ = ∑ i : Fin q, v i • terminalHeldStrength fr w.C y (e i) := by
+        simpa only [map_sum,map_smul] using (congrArg (terminalHeldStrength fr w.C y) expand).symm
+      _ = _ := by
+        rw [ContinuousLinearMap.sum_apply]
+        apply Finset.sum_congr rfl
+        intro i _
+        rw [terminalHeldStrength_basis]
+        change v i • (fr.gain w.C i y • e i) = fr.gain w.C i y • (v i • e i)
+        exact smul_comm _ _ _
+  have held : JetBudget J nativeScale w.domain w.observations (terminalHeldStrength fr w.C) E₀ := by
+    rw [diag]
+    refine ⟨ContDiffOn.sum (fun i _ ↦ (parts i).1),hE,?_⟩
+    intro l hl y hy
+    rw [iteratedFDeriv_fun_sum_apply (fun i _ ↦ ((parts i).1.contDiffAt (op.mem_nhds (sub hy))).of_le
+      (by exact_mod_cast hl : (l:ℕ∞ω) ≤ J))]
+    simp only [nativeScale,one_pow,one_mul]
+    exact (norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ ↦ by
+      simpa only [nativeScale,one_pow,one_mul] using (parts i).2.2 l hl y hy)
+  have undo := native_terminal_synthesis_jet_budget (J:=J) C cut read large cutNN w fr fixed
+    op sub positive cutRange cutoff reader
+  let comp := ContinuousLinearMap.compL ℝ (CriticalEmbedding.E q) (CriticalEmbedding.E q) (CriticalEmbedding.E k)
+  have restored := JetBudget.bilinear op sub comp (ContinuousLinearMap.norm_compL_le ..) undo held
+  have same : EqOn (terminalCarrierFrame w fr) (fun y ↦ comp
+      ((terminalCarrierFrame w fr y).comp (nativeHeldReciprocal fr w.C y)) (terminalHeldStrength fr w.C y))
+      w.domain := by
+    intro y hy
+    ext v : 1
+    change terminalCarrierFrame w fr y v =
+      terminalCarrierFrame w fr y (nativeHeldReciprocal fr w.C y (terminalHeldStrength fr w.C y v))
+    rw [native_held_strength_reciprocal fr w.C one y (fun i ↦ cutRange i y hy)]
+  refine ⟨⟨restored.1.congr (fun _ hy ↦ same hy),restored.2.1,?_⟩,held⟩
+  intro l hl y hy
+  rw [((same.eventuallyEq_of_mem (op.mem_nhds (sub hy))).iteratedFDeriv ℝ l).eq_of_nhds]
+  exact restored.2.2 l hl y hy
+
+end FundedOriginalOperators
+
+#print axioms funded_terminal_frame_strength_jets
+
+section FundedMaterialGeometry
+
+variable {n q : ℕ} {ι M S : Type*} [Fintype ι]
+  [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [NormedAddCommGroup S] [InnerProductSpace ℝ S]
+  [FiniteDimensional ℝ S]
+local notation "X" => CriticalEmbedding.E n
+local notation "Y" => CriticalEmbedding.E (criticalDim n)
+local notation "Q" => CriticalEmbedding.E q
+local notation "Pos" => {v : ℝ // 0 < v}
+
+/-- The old mean chart, its measured terminal reader, ordinary cutoffs and
+the full second form determine the material geometry on every sampled
+subset. The first correction state has zero displacement, so all four
+position estimates belong to the very same installed reference. -/
+theorem funded_terminal_material_row_geometry (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (N : ℕ) (C cut read fullPrice : ℝ) (large : 1 ≤ C) (hc : 0 ≤ cut) (hr : 0 ≤ read)
+    (hp : 0 ≤ fullPrice) :
+    ∃ R₀ F₀ E₀ : ℝ, 0 ≤ R₀ ∧ 0 ≤ F₀ ∧ 0 ≤ E₀ ∧
+    ∀ (A : BufferedScalarAtlas ι n M) (c : ι → X) (s : Pos) (hs : (s:ℝ) ≤ 1)
+      (blocks : ℕ → TransferBlock) (g : Reference.Draft.Metric n M) (Fout : M → Y)
+      (μ L a ρ h : ℝ) (ha : 0 < a) (hh : 0 < h) (small : h < 1),
+      let p := PhysicalIterationState.first (n:=n) (M:=M) h hh small
+      ∀ J : ℕ, N ≤ J → PhysicalCorrectionOrderAt A c s blocks g Fout μ L a ρ 0 J p →
+      ∀ {Reg Id Donor Copy : Type*} [Fintype Id] [Fintype Donor] [Fintype Copy] {d : ℕ}
+      (w : Window Reg Id Donor Copy n d (criticalDim n)) (fr : OldFrame n (criticalDim n) q),
+      w.C = C → w.μ = μ → 0 < μ → IsOpen w.domain → w.observations ⊆ w.domain →
+      (∀ l y, y ∈ w.domain → fr.kind l = .ordinary → 0 ≤ fr.cutoff l y ∧ fr.cutoff l y ≤ 1) →
+      (∀ l, fr.kind l = .ordinary → JetBudget N nativeScale w.domain w.observations (fr.cutoff l) cut) →
+      JetBudget N nativeScale w.domain w.observations (terminalCarrierReader w fr) read →
+      ∀ (i : ι) (O Z : Set X) (b : Pos), (b:ℝ) ≤ 1 → (b:ℝ) ≤ p.width*p.amplitude^(blocks 0).ε →
+      IsOpen O → Z ⊆ O → O ⊆ w.observations → O ⊆ A.observationSet c s i →
+      let G := nativeReferenceMap A c s Fout i
+      let frame := terminalCarrierFrame w fr
+      let strength := terminalHeldStrength fr w.C
+      ∀ (old : NormalMeanChart S q Fout (A.nativeCharts c s i) ((s:ℝ)*μ)), O ⊆ old.domain →
+      old.frame=(fun y ↦ (frame y).comp (strength y)) →
+      ContDiffOn ℝ ∞ frame O → ContDiffOn ℝ ∞ strength O →
+      NativeFundedFullNormalRoomJet N w.observations μ G fullPrice →
+      ∀ α : ℝ, PhysicalShapeRowSource μ α G frame strength O →
+      PhysicalSourceRowGeometry j μ G frame strength O Z b b N
+        (a^2) (max L 1) R₀ (physicalShapeRieszPrice j/α) F₀ E₀ := by
+  obtain ⟨F₀,E₀,hF,hE,operators⟩ :=
+    funded_terminal_frame_strength_jets n (criticalDim n) q N C cut read large hc hr
+  let fee := (2:ℝ)^N*read*fullPrice
+  have hFee : 0 ≤ fee := by dsimp [fee]; positivity
+  refine ⟨∑ _ : Fin q, fee,F₀,E₀,Finset.sum_nonneg (fun _ _ ↦ hFee),hF,hE,?_⟩
+  intro A c s hs blocks g Fout μ L a ρ h ha hh small p J grade source Reg Id Donor Copy _ _ _ d
+    w fr fixed slope positive openW within cutRange cutoff reader i O Z b hb narrow op sub inRoom observed
+    G frame strength old inOld oldFrame smoothF smoothE full α shape
+  have hw : 0 < w.μ := slope.symm ▸ positive
+  obtain ⟨frameJets,strengthJets⟩ := operators w fr fixed openW within hw cutRange cutoff reader
+  let σ := (s:ℝ)*μ
+  let debit := originalTransferDemand g (installedPosition Fout p.position σ) σ p.amplitude
+  let T := TransferAtlas.ofBufferedScalarAtlas A c s hs
+  let width := p.width*p.amplitude^(blocks 0).ε
+  let pair := smoothedCorrectionPair (blocks 0).grade width T.part T.chart T.cutoff p.position debit
+  let kernel := scaledMomentKernel width (smoothingKernel n (blocks 0).grade)
+  have zero : chartSmoothing MeasureTheory.volume kernel T.part T.chart T.cutoff (0 : M → Y) = 0 := by
+    simpa only [zero_smul] using chartSmoothing_const_smul MeasureTheory.volume kernel T.part T.chart T.cutoff 0 (0 : M → Y)
+  have zp : pair.1 = 0 := zero
+  have same : installedPosition Fout pair.1 σ = Fout := by simp only [zp,installedPosition,smul_zero,add_zero]
+  let H := nativeReferenceMap A c s (installedPosition Fout pair.1 σ) i
+  have measured : ContDiffOn ℝ ∞ H O ∧ (∀ x ∈ O, Injective (fderiv ℝ H x)) ∧
+      (∀ x ∈ Z, ∀ v : X, a^2*‖v‖^2 ≤ ‖fderiv ℝ H x v‖^2) ∧
+      ∀ l ≤ J, ∀ x ∈ Z, (b:ℝ)^l*‖iteratedFDeriv ℝ (l+1) H x‖ ≤ max L 1 :=
+    source.carrier_map_prices hs ha i O Z sub observed b b.property.le narrow
+  have equal : H = G := congrArg (fun f ↦ nativeReferenceMap A c s f i) same
+  rw [equal] at measured
+  have normal (x : X) (hx : x ∈ O) (v : Q) : frame x (strength x v) ∈ firstJetNormal (fderiv ℝ G x) := by
+    let actual := Fout ∘ ((A.nativeCharts c s i).symm : X → M)
+    have oldN := old.normal x (inOld hx) v
+    rw [oldFrame] at oldN
+    change frame x (strength x v) ∈ (LinearMap.range (fderiv ℝ actual x).toLinearMap)ᗮ at oldN
+    change frame x (strength x v) ∈ (LinearMap.range (fderiv ℝ ((s:ℝ)⁻¹ • actual) x).toLinearMap)ᗮ
+    rw [fderiv_const_smul_field]
+    apply (Submodule.mem_orthogonal _ _).mpr
+    rintro _ ⟨z,rfl⟩
+    exact (Submodule.mem_orthogonal _ _).mp oldN _ ⟨(s:ℝ)⁻¹ • z,(fderiv ℝ actual x).map_smul _ _⟩
+  have columns := terminal_carrier_column_budget w fr N hw openW within reader
+  have compReg (i : Fin q) : ContDiffOn ℝ ∞ (normalizedNormalShapeRow μ G (physicalShapeColumns frame strength i)) O := by
+    apply contDiffOn_infty.mpr
+    intro l
+    exact contDiffOn_normalizedNormalShapeRow μ G _ op l (measured.1.of_le (by simp))
+      ((smoothF.clm_apply (smoothE.clm_apply contDiffOn_const)).of_le (by simp)) (fun x hx ↦ normal x hx _)
+  have fullOn : JetBudget N nativeScale O Z (fun y ↦ μ⁻¹ • nativeSecondFormArray G y) fullPrice :=
+    ⟨full.1.mono inRoom,full.2.1,fun l hl x hx ↦ full.2.2 l hl x (inRoom (sub hx))⟩
+  have component (i : Fin q) :
+      JetBudget N nativeScale O Z (normalizedNormalShapeRow μ G (physicalShapeColumns frame strength i)) fee := by
+    let pair := normalHessianPair (X:=X) (H:=Y)
+    have column : JetBudget N nativeScale O Z (physicalShapeColumns frame strength i) read :=
+      ⟨(columns i).1.mono (inRoom.trans within),(columns i).2.1,
+        fun l hl x hx ↦ (columns i).2.2 l hl x (inRoom (sub hx))⟩
+    have prod := JetBudget.bilinear op sub pair (norm_normalHessianPair_le_one (X:=X) (H:=Y)) column fullOn
+    have identity : normalizedNormalShapeRow μ G (physicalShapeColumns frame strength i) =
+        fun x ↦ pair (physicalShapeColumns frame strength i x) (μ⁻¹ • nativeSecondFormArray G x) := by
+      funext x
+      exact ((pair (physicalShapeColumns frame strength i x)).map_smul μ⁻¹ _).symm
+    rw [identity]
+    exact prod
+  refine ⟨measured.1,measured.2.1,measured.2.2.1,(fun l hl ↦ measured.2.2.2 l (hl.trans grade)),
+    physicalMaterialShapeRow_smooth j μ G frame strength compReg,shape.material_onto j,
+    (fun y hy ↦ physicalMaterialShapeRow_read j μ G frame strength (shape.regular y hy)),normal,compReg,?_,
+    smoothF,smoothE,(fun x hx ↦ (shape.riesz_inverse (sub hx)
+      (physicalMaterialShapeRow_read j μ G frame strength (shape.regular x (sub hx)))).2.2),?_⟩
+  · intro l pos hl x hx
+    rw [Finset.sum_mul]
+    apply Finset.sum_le_sum
+    intro i _
+    have measured := (component i).2.2 l hl x hx
+    simp only [nativeScale,one_pow,one_mul] at measured
+    have pow : (b:ℝ)^l ≤ b := (pow_le_pow_of_le_one b.property.le hb pos).trans_eq (pow_one _)
+    exact (mul_le_mul pow measured (norm_nonneg _) b.property.le).trans_eq (mul_comm _ _)
+  · intro l hl x hx
+    have a := frameJets.2.2 l hl x (inRoom (sub hx))
+    have e := strengthJets.2.2 l hl x (inRoom (sub hx))
+    simp only [nativeScale,one_pow,one_mul] at a e
+    exact ⟨(mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ b.property.le hb)).trans a,
+      (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ b.property.le hb)).trans e⟩
+
+end FundedMaterialGeometry
+
+#print axioms funded_terminal_material_row_geometry
+
+end CriticalEmbedding.Endpoint
+
 
