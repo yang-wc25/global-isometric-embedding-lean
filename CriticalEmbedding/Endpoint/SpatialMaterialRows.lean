@@ -682,6 +682,481 @@ theorem exists_buffered_angular_jet_price (centers : Set X) (compact : IsCompact
     (gaussianTensorRead_smooth T menu) (z,y) j (ae_of_all _ allAngles)
   simpa only [H,mul_right_comm] using estimate
 
+/-- Freeze the offset region before moving the observing center. On this
+region the full positive-width angular kernel can be compared with its
+zero-width value along the whole physical center segment. Outside it
+only the Gaussian tail of the zero-width kernel enters this comparison. -/
+theorem exists_shifted_angular_remainder (centers : Set X) (compact : IsCompact centers)
+    (inside : centers ⊆ D.domain) :
+    let F₀ := fun w : Phase × X ↦ GaussianSourcePlan.materialAngularIntegrand
+      (G.plan a) (G.measureData a) (pol a) G.order (G.shrink a) t w.2 w.1
+    let W := tsupport (G.menu a).cutoff ∪ closedBall (0:X) 1
+    ∃ r > 0, r ≤ (G.plan a).cap ∧ ∃ flight > 0, ∃ c > 0,
+      ∀ m N : ℕ, ∃ C ≥ 0, ∀ z ∈ centers, ∀ d ∈ Ioc (0:ℝ) r,
+      let ρ := G.radius a d
+      |d/ρ| ≤ flight → ∀ j ≤ m,
+        let err := fun y : X ↦ (if ρ • y ∈ W then iteratedFDeriv ℝ j F₀ ((d,z-d • y),y) else 0) -
+          iteratedFDeriv ℝ j F₀ ((0,z),y)
+        (∀ y, ‖err y‖ ≤ C*(d+|ρ|^N)*Real.exp (-c*‖y‖^2)) ∧
+          ‖∫ y, err y‖ ≤ C*(d+|ρ|^N)*(∫ y : X, Real.exp (-c*‖y‖^2)) := by
+  classical
+  intro F₀ W
+  obtain ⟨r,hr,cap,K,hK,cover,_,c,hc,reg,all⟩ :=
+    E.exists_buffered_angular_jet_price (pol := pol) centers compact inside
+  have compactW : IsCompact W := (G.menu a).compactCutoff.union (isCompact_closedBall _ _)
+  obtain ⟨tube⟩ := exists_gaussianSourceTube centers W (interior K) compact compactW isOpen_interior cover
+  let b := c/2
+  have hb : 0 < b := half_pos hc
+  refine ⟨r,hr,cap,tube.cap,tube.positive,b/2,half_pos hb,?_⟩
+  intro m N
+  obtain ⟨C,hC,paid⟩ := all (m+1)
+  let price := C*G.law₀.real univ
+  have price₀ : 0 ≤ price := mul_nonneg hC measureReal_nonneg
+  let moment := fun l : ℕ ↦ (l.factorial:ℝ)*Real.exp (1+1/(2*b))
+  have pos (l : ℕ) : 0 ≤ moment l := by dsimp [moment]; positivity
+  let fee := price * (moment 1 + moment N)
+  have fee₀ : 0 ≤ fee := mul_nonneg price₀ (add_nonneg (pos _) (pos _))
+  refine ⟨fee,fee₀,?_⟩
+  intro z hz d hd ρ flight j hj err
+  have hρ : ρ ≠ 0 := ((G.plan a).cutoffScale d ⟨hd.1,hd.2.trans cap⟩).1
+  have bound (y : X) : ‖err y‖ ≤ fee*(d+|ρ|^N)*Real.exp (-(b/2)*‖y‖^2) := by
+    let start : Phase × X := ((0,z),y)
+    let v : Phase × X := ((1,-y),0)
+    let row := iteratedFDeriv ℝ j F₀
+    have move (s : ℝ) : start+s • v = ((s,z-s • y),y) := by
+      simp [start,v,sub_eq_add_neg]
+    have absorb (k : ℕ) := absorb_gaussian_power k hb ‖y‖ (norm_nonneg y)
+    by_cases active : ρ • y ∈ W
+    · have path (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) :
+          (t*d,z-(t*d) • y) ∈ Icc (-r) r ×ˢ K := by
+        have magnitude : |-(t*(d/ρ))| ≤ tube.cap := by
+          rw [abs_neg,abs_mul,abs_of_nonneg ht.1]
+          exact (mul_le_of_le_one_left (abs_nonneg _) ht.2).trans flight
+        have shifted := interior_subset (tube.flight _ magnitude z (tube.centers hz) _ active)
+        have coeff : -(t*(d/ρ))*ρ = -(t*d) := by field_simp [hρ]
+        refine ⟨⟨le_trans (by linarith) (mul_nonneg ht.1 hd.1.le),
+          (mul_le_of_le_one_left hd.1.le ht.2).trans hd.2⟩,?_⟩
+        simpa only [smul_smul,coeff,neg_smul,sub_eq_add_neg] using shifted
+      have segmentHit (w : Phase × X) (hw : w ∈ segment ℝ start (start+d • v)) :
+          w.1 ∈ Icc (-r) r ×ˢ K ∧ w.2 = y := by
+        rw [segment_eq_image'] at hw
+        obtain ⟨s,hs,rfl⟩ := hw
+        rw [add_sub_cancel_left,smul_smul,move]
+        exact ⟨path s hs,rfl⟩
+      have gradient (w : Phase × X) (hw : w ∈ segment ℝ start (start+d • v)) :
+          ‖fderiv ℝ row w‖ ≤ price*Real.exp (-b*‖y‖^2) := by
+        change ‖fderiv ℝ (iteratedFDeriv ℝ j F₀) w‖ ≤ _
+        rw [← norm_iteratedFDeriv_one,material_jet_tower_norm]
+        exact (paid w.1 (segmentHit w hw).1 w.2 (1+j) (by omega)).trans_eq
+          (by rw [(segmentHit w hw).2])
+      have diff (w : Phase × X) (hw : w ∈ segment ℝ start (start+d • v)) : DifferentiableAt ℝ row w :=
+        ((reg w.1 (segmentHit w hw).1 w.2).iteratedFDeriv_right (i := j) (m := ∞)
+          (by simp)).differentiableAt (by simp)
+      have mv := (convex_segment start (start+d • v)).norm_image_sub_le_of_norm_fderiv_le
+        diff gradient (left_mem_segment ..) (right_mem_segment ..)
+      have nv : ‖v‖ ≤ 1+‖y‖ := by
+        simp only [v,Prod.norm_def,norm_one,norm_neg,norm_zero,max_le_iff]
+        constructor
+        · constructor <;> linarith [norm_nonneg y]
+        · linarith [norm_nonneg y]
+      have dist := mul_le_mul_of_nonneg_left nv hd.1.le
+      rw [add_sub_cancel_left,norm_smul,Real.norm_eq_abs,abs_of_pos hd.1,move] at mv
+      have cost : price*moment 1 ≤ fee :=
+        mul_le_mul_of_nonneg_left (le_add_of_nonneg_right (pos N)) price₀
+      simp only [err,if_pos active]
+      calc
+        _ ≤ (price*Real.exp (-b*‖y‖^2))*(d*(1+‖y‖)) :=
+          mv.trans (mul_le_mul_of_nonneg_left dist (mul_nonneg price₀ (Real.exp_pos _).le))
+        _ = (price*d)*((1+‖y‖)^1*Real.exp (-b*‖y‖^2)) := by ring
+        _ ≤ (price*d)*(moment 1*Real.exp (-(b/2)*‖y‖^2)) :=
+          mul_le_mul_of_nonneg_left (absorb 1) (mul_nonneg price₀ hd.1.le)
+        _ = (price*moment 1)*d*Real.exp (-(b/2)*‖y‖^2) := by ring
+        _ ≤ _ := mul_le_mul_of_nonneg_right
+          (mul_le_mul cost (le_add_of_nonneg_right (pow_nonneg (abs_nonneg _) _)) hd.1.le fee₀)
+          (Real.exp_pos _).le
+    · have outside : 1 ≤ |ρ|*‖y‖ := by
+        have h : ρ • y ∉ closedBall (0:X) 1 := fun hit ↦ active (Or.inr hit)
+        exact le_of_lt (by simpa [mem_closedBall,dist_zero_right,norm_smul,Real.norm_eq_abs] using h)
+      have one : 1 ≤ |ρ|^N * (1+‖y‖)^N := by
+        rw [← mul_pow]
+        exact one_le_pow₀ (outside.trans (mul_le_mul_of_nonneg_left (by linarith) (abs_nonneg _)))
+      have h0 : ((0:ℝ),z) ∈ Icc (-r) r ×ˢ K := ⟨⟨by linarith,hr.le⟩,interior_subset (cover hz)⟩
+      have cost : price*moment N ≤ fee :=
+        mul_le_mul_of_nonneg_left (le_add_of_nonneg_left (pos 1)) price₀
+      simp only [err,if_neg active,zero_sub,norm_neg]
+      calc
+        _ ≤ price*Real.exp (-b*‖y‖^2) := paid (0,z) h0 y j (by omega)
+        _ ≤ (|ρ|^N*(1+‖y‖)^N)*(price*Real.exp (-b*‖y‖^2)) :=
+          le_mul_of_one_le_left (mul_nonneg price₀ (Real.exp_pos _).le) one
+        _ = (price*|ρ|^N)*((1+‖y‖)^N*Real.exp (-b*‖y‖^2)) := by ring
+        _ ≤ (price*|ρ|^N)*(moment N*Real.exp (-(b/2)*‖y‖^2)) :=
+          mul_le_mul_of_nonneg_left (absorb N) (mul_nonneg price₀ (pow_nonneg (abs_nonneg _) _))
+        _ = (price*moment N)*|ρ|^N*Real.exp (-(b/2)*‖y‖^2) := by ring
+        _ ≤ _ := mul_le_mul_of_nonneg_right
+          (mul_le_mul cost (le_add_of_nonneg_left hd.1.le) (pow_nonneg (abs_nonneg _) _) fee₀)
+          (Real.exp_pos _).le
+  refine ⟨bound,?_⟩
+  have estimate := norm_integral_le_of_norm_le
+    ((integrable_floor_gaussian n (half_pos hb)).const_mul (fee*(d+|ρ|^N))) (ae_of_all _ bound)
+  simpa only [integral_const_mul] using estimate
+
+private def cutTensor (ρ : ℝ) (w : Par × X) : Cov :=
+  let M := G.menu a
+  let T := (G.transport a).symm.toContinuousLinearMap.comp D.ofNativeSlots
+  let mark := weightedGaussianMark (E.density w.1) (E.raw w.1)
+  T (fun j : Fin n × Fin n ↦ mark.cutSlot M.cutoff M.coordinate M.grade M.multi ρ w.2
+    (nativeSlotBasis n j.1) (nativeSlotBasis n j.2))
+
+/-- The signed angular average of the actual cut Hermitian slots,
+in the material's original stress coordinates. -/
+def cutAngularMean (ρ : ℝ) : Phase × X → Cov :=
+  angularIntegral G.law₀ ((↑) : Kθ → P) (E.cutTensor ρ)
+
+private theorem cutTensor_smooth (ρ : ℝ) : ContDiff ℝ ∞ (E.cutTensor ρ) := by
+  let M := G.menu a
+  let T := (G.transport a).symm.toContinuousLinearMap.comp D.ofNativeSlots
+  apply T.contDiff.comp
+  apply contDiff_pi.mpr
+  intro j
+  exact PolynomialMark.cutSlot_joint _ (weightedGaussianMark_smooth _ _ E.smoothDensity E.smooth)
+    M.cutoff M.regularCutoff M.coordinate M.grade M.multi (fun _ ↦ ρ) contDiff_const _ _
+
+/-- At positive width the mark in the buffer gives the actual two
+physical positions, with the spatial cutoff at the prescribed inverse
+radius. The original angle law and signed site intensity appear together
+as the certified density against the compact Haar measure. -/
+theorem physicalAmplitude_eq_cut_slots {d : ℝ} (hd : d ∈ Ioc 0 (G.plan a).cap)
+    (z y : X) (seen : z ∈ (site.chart i).target)
+    (buffered : (d,z-d • y) ∈ E.buffer) :
+    let L := G.mother pol a
+    let x := z-d • y
+    (L.atNativeCenter z).physicalAmplitude t y d = E.cutAngularMean (G.radius a d) ((d,x),y) := by
+  intro L x
+  let M := G.menu a
+  let T := (G.transport a).symm.toContinuousLinearMap.comp D.ofNativeSlots
+  have hx := E.placed (d,x) buffered
+  have inD := E.inside (d,x) buffered
+  have hit : x+d • y ∈ (site.chart i).target := by simpa only [x,sub_add_cancel] using seen
+  let slots := fun (θ : Kθ) (j : Fin n × Fin n) ↦
+    (E.raw (θ.val,(d,x))).cutSlot M.cutoff M.coordinate M.grade M.multi (G.radius a d) y
+      (nativeSlotBasis n j.1) (nativeSlotBasis n j.2)
+  have kernel (θ : Kθ) : L.physicalKernel x y θ d = T (slots θ) := by
+    let B := (G.plan a).family d x
+    let H := physicalHermitianMeanTensor (B.realPosition θ) (B.imagPosition θ)
+    let m := M.mark θ (d,x)
+    let tensor := m.weight • D.readGlobalMeanTensor H (x+d • y)
+    have eq : D.nativeSlotMap tensor = slots θ := by
+      funext j
+      dsimp only [slots]
+      rw [E.marks (d,x) buffered θ]
+      exact (G.plan a).actual_slot (D := D) hd hx y _ _ θ hit
+    change (G.transport a).symm ((if x ∈ (G.plan a).tube.centerWindow then m.weight else 0) •
+      D.readGlobalMeanTensor H (x+d • y)) = (G.transport a).symm (D.ofNativeSlots (slots θ))
+    rw [if_pos hx,← eq,D.ofNativeSlots_read]
+  change (L.siteIntensity t (z+d • (-y)) * G.jacobian a (z+d • (-y))) •
+    (∫ θ, L.physicalKernel (z+d • (-y)) y θ d ∂L.siteLaw (z+d • (-y))) =
+    ∫ θ : Kθ, E.cutTensor (G.radius a d) ((θ.val,(d,x)),y) ∂G.law₀
+  rw [show z+d • (-y) = x by simp [x,sub_eq_add_neg]]
+  rw [G.mother_law pol a ⟨x,inD⟩,integral_withDensity_eq_integral_smul
+    (G.weightsContinuous a x).measurable,← integral_smul]
+  apply integral_congr_ae
+  apply ae_of_all
+  intro θ
+  have factor : L.siteIntensity t x * G.jacobian a x * (G.weights a x θ : ℝ) =
+      E.density (θ.val,(d,x)) := by
+    rw [E.certified (d,x) buffered θ,G.mother_intensity pol a ⟨x,inD⟩ t]
+  change (L.siteIntensity t x * G.jacobian a x) • ((G.weights a x θ : ℝ) • L.physicalKernel x y θ d) =
+    E.cutTensor (G.radius a d) ((θ.val,(d,x)),y)
+  rw [kernel,smul_smul,factor,← T.map_smul]
+  apply congrArg T
+  funext j
+  exact (weightedGaussianMark_slot _ _ _ _ _ _ _ _ _ _).symm
+
+private theorem cutTensor_price (body : Set Par) (compact : IsCompact body) {c : ℝ} (hc : 0 < c)
+    (floor : ∀ p ∈ body, ∀ y : X, c*‖y‖^2 ≤ (E.raw p).damping y y) (m N : ℕ) :
+    ∃ C ≥ 0, ∀ ρ ∈ Ioc (0:ℝ) 1, ∀ p ∈ body, ∀ y : X, ∀ j ≤ m,
+      ‖iteratedFDeriv ℝ j (E.cutTensor ρ - E.cutTensor 0) (p,y)‖ ≤
+        (C*ρ^N)*Real.exp (-(c/2)*‖y‖^2) := by
+  classical
+  let M := G.menu a
+  let A₀ := GaussianSourcePlan.angularMenu M E.raw E.smooth E.density E.smoothDensity body compact c hc floor
+  let T := (G.transport a).symm.toContinuousLinearMap.comp D.ofNativeSlots
+  let slot := fun (ρ : ℝ) (i : Fin n × Fin n) (w : Par × X) ↦ (A₀.mark w.1).cutSlot
+    M.cutoff M.coordinate M.grade M.multi ρ w.2 (nativeSlotBasis n i.1) (nativeSlotBasis n i.2)
+  have smooth (ρ : ℝ) (i) : ContDiff ℝ ∞ (slot ρ i) :=
+    PolynomialMark.cutSlot_joint A₀.mark A₀.smoothMark M.cutoff M.regularCutoff M.coordinate M.grade M.multi
+      (fun _ ↦ ρ) contDiff_const _ _
+  let L : Par × X →L[ℝ] (ℝ × Par) × X :=
+    ((0 : Par × X →L[ℝ] ℝ).prod (ContinuousLinearMap.fst ℝ Par X)).prod (ContinuousLinearMap.snd ℝ Par X)
+  have normL : ‖L‖ ≤ 1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro w
+    change ‖(((0:ℝ),w.1),w.2)‖ ≤ 1*‖w‖
+    simp [Prod.norm_def]
+  have scalar (i : Fin n × Fin n) : ∃ C > 0, ∀ ρ ∈ Ioc (0:ℝ) 1, ∀ p ∈ body, ∀ y : X, ∀ j ≤ m,
+      ‖iteratedFDeriv ℝ j (slot ρ i - slot 0 i) (p,y)‖ ≤ ρ^N*(C*Real.exp (-(c/2)*‖y‖^2)) := by
+    obtain ⟨C,hC,_,⟨f,sf,germ⟩,_,paid⟩ := finite_polynomial_growing_tail A₀.mark A₀.smoothMark
+      M.cutoff M.compactCutoff M.regularCutoff M.plateau M.coordinate M.grade M.multi
+      (nativeSlotBasis n i.1) (nativeSlotBasis n i.2) body compact hc floor m N
+    refine ⟨C,hC,?_⟩
+    intro ρ hρ p hp y j hj
+    let b : (ℝ × Par) × X := ((ρ,0),0)
+    have key (w : Par × X) : b+L w = ((ρ,w.1),w.2) := by simp [b,L]
+    have near := (germ ρ p hp y).comp_tendsto (show Tendsto (fun w : Par × X ↦ b+L w)
+      (𝓝 (p,y)) (𝓝 ((ρ,p),y)) by rw [← key (p,y)]; exact (continuous_const.add L.continuous).continuousAt)
+    have eq : slot ρ i - slot 0 i =ᶠ[𝓝 (p,y)] fun w ↦ f (b+L w) := by
+      filter_upwards [near] with w hw
+      rw [← hw]
+      simp [key,slot,PolynomialMark.windowDifference,PolynomialMark.cutSlot,PolynomialMark.chartAmplitude,
+        M.plateau 0 (by simp),mul_sub,Function.comp_def]
+    have est := material_affine_slice_bound f sf b L normL (p,y) j
+    rw [((eq.iteratedFDeriv ℝ j).eq_of_nhds)]
+    apply est.trans
+    rw [key,← ((germ ρ p hp y).iteratedFDeriv ℝ j).eq_of_nhds]
+    simpa only [Real.rpow_one,mul_one,Real.rpow_natCast] using
+      paid (h := ρ) (ν := 1) hρ zero_le_one p hp y j hj
+  choose C pos paid using scalar
+  let read := fun i : Fin n × Fin n ↦ (ContinuousLinearMap.id ℝ ℝ).smulRight (T (Pi.single i 1))
+  refine ⟨∑ i, ‖read i‖*C i,Finset.sum_nonneg (fun i _ ↦ mul_nonneg (norm_nonneg _) (pos i).le),?_⟩
+  intro ρ hρ p hp y j hj
+  have eq : E.cutTensor ρ - E.cutTensor 0 = fun w ↦ ∑ i, read i ((slot ρ i - slot 0 i) w) := by
+    funext w
+    change T (fun i ↦ slot ρ i w) - T (fun i ↦ slot 0 i w) = _
+    rw [← map_sub]
+    simpa [read,map_sum,map_smul,ContinuousLinearMap.smulRight_apply] using
+      congrArg T (pi_eq_sum_univ' (fun i ↦ slot ρ i w - slot 0 i w))
+  rw [eq,iteratedFDeriv_fun_sum_apply (fun i _ ↦
+    ((read i).contDiff.comp ((smooth ρ i).sub (smooth 0 i))).contDiffAt.of_le (by simp))]
+  apply (norm_sum_le _ _).trans
+  rw [Finset.sum_mul,Finset.sum_mul]
+  apply Finset.sum_le_sum
+  intro i _
+  rw [(read i).iteratedFDeriv_comp_left ((smooth ρ i).sub (smooth 0 i)).contDiffAt (by simp)]
+  apply ((read i).norm_compContinuousMultilinearMap_le _).trans
+  exact (mul_le_mul_of_nonneg_left (paid i ρ hρ p hp y j hj) (norm_nonneg _)).trans_eq (by ring)
+
+private theorem cutAngularMean_sub (ρ : ℝ) :
+    E.cutAngularMean ρ - E.cutAngularMean 0 =
+      angularIntegral G.law₀ ((↑) : Kθ → P) (E.cutTensor ρ - E.cutTensor 0) := by
+  letI : CompactSpace Kθ := isCompact_iff_compactSpace.mp G.compactAngle
+  letI := G.law₀_finite
+  funext w
+  have int (s : ℝ) : Integrable (fun θ : Kθ ↦ E.cutTensor s ((θ.val,w.1),w.2)) G.law₀ :=
+    ((E.cutTensor_smooth s).continuous.comp
+      ((continuous_subtype_val.prodMk continuous_const).prodMk continuous_const)).integrable_of_hasCompactSupport
+      (isClosed_tsupport _).isCompact
+  exact (integral_sub (int ρ) (int 0)).symm
+
+private theorem cutAngularMean_zero_on_buffer (w : Phase × X) (hw : w.1 ∈ E.buffer) :
+    E.cutAngularMean 0 w = GaussianSourcePlan.materialAngularIntegrand
+      (G.plan a) (G.measureData a) (pol a) G.order (G.shrink a) t w.2 w.1 := by
+  letI : CompactSpace Kθ := isCompact_iff_compactSpace.mp G.compactAngle
+  letI := G.law₀_finite
+  obtain ⟨c,hc,floor⟩ := E.floor
+  exact (GaussianSourcePlan.materialAngularIntegrand_eq E.smooth E.smoothDensity
+    (Kθ ×ˢ ({(0:ℝ)} ×ˢ E.compactCenters)) (G.compactAngle.prod (isCompact_singleton.prod E.compact))
+    c hc floor (E.realization (pol := pol)) w.1 hw w.2).symm
+
+private theorem cutAngularMean_jet_price (body : Set Par) (compact : IsCompact body) {c : ℝ} (hc : 0 < c)
+    (floor : ∀ p ∈ body, ∀ y : X, c*‖y‖^2 ≤ (E.raw p).damping y y) (m N : ℕ) :
+    ∃ C ≥ 0, ∀ ρ ∈ Ioc (0:ℝ) 1, ∀ z : Phase, (∀ θ : Kθ, (θ.val,z) ∈ body) →
+      ∀ y : X, ∀ j ≤ m, ‖iteratedFDeriv ℝ j (E.cutAngularMean ρ - E.cutAngularMean 0) (z,y)‖ ≤
+        (C*ρ^N)*Real.exp (-(c/2)*‖y‖^2) := by
+  letI : CompactSpace Kθ := isCompact_iff_compactSpace.mp G.compactAngle
+  letI := G.law₀_finite
+  obtain ⟨C,hC,paid⟩ := E.cutTensor_price body compact hc floor m N
+  refine ⟨C*G.law₀.real univ,mul_nonneg hC measureReal_nonneg,?_⟩
+  intro ρ hρ z hz y j hj
+  rw [E.cutAngularMean_sub]
+  exact (angularIntegral_jet_price G.law₀ ((↑) : Kθ → P) continuous_subtype_val _
+    ((E.cutTensor_smooth ρ).sub (E.cutTensor_smooth 0)) (z,y) j
+    (ae_of_all _ fun θ ↦ paid ρ hρ (θ.val,z) (hz θ) y j hj)).trans_eq (by ring)
+
+private theorem physicalAmplitude_off {d : ℝ} (hd : d ∈ Ioc 0 (G.plan a).cap) (y : X)
+    (off : G.radius a d • y ∉ tsupport (G.menu a).cutoff) :
+    EqOn (fun z : X ↦ ((G.mother pol a).atNativeCenter z).physicalAmplitude t y d)
+      (fun _ ↦ (0 : Cov)) (site.chart i).target := by
+  let L := G.mother pol a
+  let M := G.menu a
+  let ρ := G.radius a d
+  have kill (m : PolynomialMark (Fin M.size) n (criticalDim n)) (u v : X) :
+      m.cutSlot M.cutoff M.coordinate M.grade M.multi ρ y u v = 0 := by
+    let amp := m.chartAmplitude M.cutoff M.coordinate M.grade M.multi true
+    have gone : ∀ᶠ x in 𝓝 y, ρ • x ∉ tsupport M.cutoff :=
+      ((continuous_const.smul continuous_id : Continuous (fun x : X ↦ ρ • x)).continuousAt.preimage_mem_nhds
+        ((isClosed_tsupport M.cutoff).isOpen_compl.mem_nhds off))
+    have zero (b : Bool) : amp b ρ =ᶠ[𝓝 y] (fun _ : X ↦ (0:V)) := by
+      filter_upwards [gone] with x hx
+      simp [amp,PolynomialMark.chartAmplitude,image_eq_zero_of_notMem_tsupport hx]
+    have re := (zero false).fderiv_eq (𝕜 := ℝ)
+    have im := (zero true).fderiv_eq (𝕜 := ℝ)
+    simp only [fderiv_fun_const,Pi.zero_apply] at re im
+    change m.weight * kernel m.frequency (amp false ρ) (amp true ρ) m.width y u v = 0
+    simp [kernel,realRow,imagRow,envelopeRow,re,im,(zero false).eq_of_nhds,(zero true).eq_of_nhds]
+  intro z hz
+  let x := z-d • y
+  have hit : x+d • y ∈ (site.chart i).target := by simpa only [x,sub_add_cancel] using hz
+  have zero (θ : Kθ) : L.physicalKernel x y θ d = 0 := by
+    let B := (G.plan a).family d x
+    let H := physicalHermitianMeanTensor (B.realPosition θ) (B.imagPosition θ)
+    let m := M.mark θ (d,x)
+    change (G.transport a).symm ((if x ∈ (G.plan a).tube.centerWindow then m.weight else 0) •
+      D.readGlobalMeanTensor H (x+d • y)) = 0
+    by_cases hx : x ∈ (G.plan a).tube.centerWindow
+    · have slots : D.nativeSlotMap (m.weight • D.readGlobalMeanTensor H (x+d • y)) = 0 := by
+        funext j
+        exact ((G.plan a).actual_slot (D := D) hd hx y (nativeSlotBasis n j.1) (nativeSlotBasis n j.2) θ hit).trans
+          (kill m _ _)
+      have eq := congrArg (fun f ↦ D.ofNativeSlots f) slots
+      rw [D.ofNativeSlots_read,map_zero] at eq
+      rw [if_pos hx,eq,map_zero]
+    · rw [if_neg hx,zero_smul,map_zero]
+  change (L.siteIntensity t (z+d • (-y)) * G.jacobian a (z+d • (-y))) •
+    (∫ θ, L.physicalKernel (z+d • (-y)) y θ d ∂L.siteLaw (z+d • (-y))) = 0
+  rw [show z+d • (-y) = x by simp [x,sub_eq_add_neg]]
+  simp only [zero,integral_zero,smul_zero]
+
+/-- The physical mother uses the same original angular and native laws
+throughout the center shift. Every derivative below is in the observing
+center at fixed width and offset. The cutoff radius is the one in the
+source plan, including its contribution to the error. -/
+theorem exists_physicalAmplitude_jet_remainder (centers : Set X) (compact : IsCompact centers)
+    (inside : centers ⊆ D.domain) :
+    let L := G.mother pol a
+    let F₀ := fun w : Phase × X ↦ GaussianSourcePlan.materialAngularIntegrand
+      (G.plan a) (G.measureData a) (pol a) G.order (G.shrink a) t w.2 w.1
+    ∃ r > 0, r ≤ (G.plan a).cap ∧ ∃ flight > 0, ∃ c > 0,
+      ∀ m N : ℕ, ∃ C ≥ 0, ∀ z ∈ centers, ∀ d ∈ Ioc (0:ℝ) r,
+      let ρ := G.radius a d
+      ρ ∈ Ioc (0:ℝ) 1 → |d/ρ| ≤ flight → ∀ j ≤ m,
+        let err := fun y : X ↦ iteratedFDeriv ℝ j
+          (fun x ↦ (L.atNativeCenter x).physicalAmplitude t y d - F₀ ((0,x),y)) z
+        (∀ y, ‖err y‖ ≤ C*(d+ρ^N)*Real.exp (-c*‖y‖^2)) ∧
+          ‖∫ y, err y‖ ≤ C*(d+ρ^N)*(∫ y : X, Real.exp (-c*‖y‖^2)) := by
+  classical
+  intro L F₀
+  let W := tsupport (G.menu a).cutoff ∪ closedBall (0:X) 1
+  obtain ⟨r₁,hr₁,cap₁,f₁,hf₁,c₁,hc₁,shift⟩ :=
+    E.exists_shifted_angular_remainder (pol := pol) centers compact inside
+  obtain ⟨r₂,hr₂,cap₂,K,hK,covered,buffer,c₂,hc₂,floor⟩ := E.exists_buffered_angular_menu centers compact inside
+  obtain ⟨tube⟩ := exists_gaussianSourceTube centers W (interior K) compact
+    ((G.menu a).compactCutoff.union (isCompact_closedBall _ _)) isOpen_interior covered
+  let c := min c₁ (c₂/2)
+  have hc : 0 < c := lt_min hc₁ (half_pos hc₂)
+  refine ⟨min r₁ r₂,lt_min hr₁ hr₂,(min_le_left _ _).trans cap₁,min f₁ tube.cap,
+    lt_min hf₁ tube.positive,c,hc,?_⟩
+  intro m N
+  let body := Kθ ×ˢ (Icc (-r₂) r₂ ×ˢ K)
+  obtain ⟨C,hC,uncut⟩ := shift m N
+  obtain ⟨B,hB,cut⟩ := E.cutAngularMean_jet_price body
+    (G.compactAngle.prod (isCompact_Icc.prod hK)) hc₂ floor m N
+  refine ⟨B+C,add_nonneg hB hC,?_⟩
+  intro z hz d hd ρ hρ flight j hj err
+  letI : CompactSpace Kθ := isCompact_iff_compactSpace.mp G.compactAngle
+  letI := G.law₀_finite
+  have smooth (s : ℝ) : ContDiff ℝ ∞ (E.cutAngularMean s) :=
+    angularIntegral_smooth G.law₀ ((↑) : Kθ → P) continuous_subtype_val _ (E.cutTensor_smooth s)
+  have d₁ := hd.2.trans (min_le_left r₁ r₂)
+  have d₂ := hd.2.trans (min_le_right r₁ r₂)
+  have hplan : d ∈ Ioc 0 (G.plan a).cap := ⟨hd.1,d₂.trans cap₂⟩
+  have hz₀ : ((0:ℝ),z) ∈ E.buffer := E.centers z (inside hz)
+  have observed := (site.chart i).open_target.mem_nhds (D.inside (inside hz))
+  have pow₀ := pow_nonneg hρ.1.le N
+  have small := add_nonneg hd.1.le pow₀
+  let gain := d+ρ^N
+  have bound (y : X) : ‖err y‖ ≤ (B+C)*gain*Real.exp (-c*‖y‖^2) := by
+    let J : X →L[ℝ] Phase × X :=
+      ((0 : X →L[ℝ] ℝ).prod (ContinuousLinearMap.id ℝ X)).prod (0 : X →L[ℝ] X)
+    let pull : ((Phase × X) [×j]→L[ℝ] Cov) →L[ℝ] (X [×j]→L[ℝ] Cov) :=
+      ContinuousMultilinearMap.compContinuousLinearMapL (fun _ ↦ J)
+    have hJ : ‖J‖ ≤ 1 := by
+      apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+      intro x
+      change ‖(((0:ℝ),x),(0:X))‖ ≤ 1*‖x‖
+      simp [Prod.norm_def]
+    have contraction (f : (Phase × X) [×j]→L[ℝ] Cov) : ‖pull f‖ ≤ ‖f‖ := by
+      apply (f.norm_compContinuousLinearMap_le (fun _ ↦ J)).trans
+      rw [Finset.prod_const,Finset.card_univ,Fintype.card_fin]
+      exact mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) hJ)
+    let zeroPoint : Phase × X := ((0,z),y)
+    let atWidth : Phase × X := ((d,z-d • y),y)
+    let S := E.cutAngularMean 0
+    let U := E.cutAngularMean ρ
+    have chartJet (s σ : ℝ) :
+        iteratedFDeriv ℝ j (fun x ↦ E.cutAngularMean σ ((s,x-s • y),y)) z =
+          pull (iteratedFDeriv ℝ j (E.cutAngularMean σ) ((s,z-s • y),y)) := by
+      let b : Phase × X := ((s,-(s • y)),y)
+      have coord (x : X) : b+J x = ((s,x-s • y),y) := by simp [b,J,sub_eq_add_neg,add_comm]
+      simpa only [coord] using material_affine_slice_jet (E.cutAngularMean σ) (smooth σ) b J z j
+    have baseJet : iteratedFDeriv ℝ j (fun x ↦ S ((0,x),y)) z = pull (iteratedFDeriv ℝ j S zeroPoint) := by
+      simpa only [zero_smul,sub_zero] using chartJet 0 0
+    have zeroGerm (p : Phase × X) (hp : p.1 ∈ E.buffer) : F₀ =ᶠ[𝓝 p] S :=
+      (continuous_fst.continuousAt.preimage_mem_nhds (E.openBuffer.mem_nhds hp)).mono
+        (fun w hw ↦ (E.cutAngularMean_zero_on_buffer (pol := pol) w hw).symm)
+    have frozen : (fun x ↦ F₀ ((0,x),y)) =ᶠ[𝓝 z] fun x ↦ S ((0,x),y) :=
+      (zeroGerm zeroPoint hz₀).comp_tendsto
+        (((continuous_const.prodMk continuous_id).prodMk continuous_const).continuousAt)
+    have estimated := (uncut z hz d ⟨hd.1,d₁⟩ (flight.trans (min_le_left ..)) j hj).1 y
+    rw [((zeroGerm zeroPoint hz₀).iteratedFDeriv ℝ j).eq_of_nhds] at estimated
+    have weak (s : ℝ) (hs : c ≤ s) : Real.exp (-s*‖y‖^2) ≤ Real.exp (-c*‖y‖^2) :=
+      Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right (neg_le_neg hs) (sq_nonneg _))
+    have centerSmooth : ContDiff ℝ ∞ (fun x : X ↦ S ((0,x),y)) :=
+      (smooth 0).comp ((contDiff_const.prodMk contDiff_id).prodMk contDiff_const)
+    by_cases active : ρ • y ∈ W
+    · have move := tube.flight (-(d/ρ)) (by rw [abs_neg]; exact flight.trans (min_le_right ..))
+        z (tube.centers hz) _ active
+      have inK : z-d • y ∈ K := by
+        have eq : -(d/ρ)*ρ = -d := by field_simp [hρ.1.ne']
+        exact interior_subset (by simpa only [smul_smul,eq,neg_smul,sub_eq_add_neg] using move)
+      have inSlab : (d,z-d • y) ∈ Icc (-r₂) r₂ ×ˢ K := ⟨⟨by linarith [hd.1],d₂⟩,inK⟩
+      have inBuf := buffer inSlab
+      have near : ∀ᶠ x : X in 𝓝 z, (d,x-d • y) ∈ E.buffer :=
+        ((continuous_const.prodMk (continuous_id.sub continuous_const)).continuousAt.preimage_mem_nhds
+          (E.openBuffer.mem_nhds inBuf))
+      have actual : (fun x ↦ (L.atNativeCenter x).physicalAmplitude t y d) =ᶠ[𝓝 z]
+          fun x ↦ U ((d,x-d • y),y) := by
+        filter_upwards [near,observed] with x hx ox
+        exact E.physicalAmplitude_eq_cut_slots (pol := pol) hplan x y ox hx
+      have actualSmooth : ContDiff ℝ ∞ (fun x : X ↦ U ((d,x-d • y),y)) :=
+        (smooth ρ).comp ((contDiff_const.prodMk (contDiff_id.sub contDiff_const)).prodMk contDiff_const)
+      have price := cut ρ hρ (d,z-d • y) (fun θ ↦ ⟨θ.property,inSlab⟩) y j hj
+      rw [iteratedFDeriv_sub_apply ((smooth ρ).contDiffAt.of_le (by simp)) ((smooth 0).contDiffAt.of_le (by simp))] at price
+      have eq : err y = pull ((iteratedFDeriv ℝ j U atWidth - iteratedFDeriv ℝ j S atWidth) +
+            (iteratedFDeriv ℝ j S atWidth - iteratedFDeriv ℝ j S zeroPoint)) := by
+        rw [sub_add_sub_cancel]
+        change iteratedFDeriv ℝ j _ z = _
+        rw [(((actual.sub frozen).iteratedFDeriv ℝ j).eq_of_nhds),iteratedFDeriv_sub_apply
+          (actualSmooth.contDiffAt.of_le (by simp)) (centerSmooth.contDiffAt.of_le (by simp)),baseJet,chartJet d ρ,map_sub]
+      have activeEstimate : ‖iteratedFDeriv ℝ j S atWidth - iteratedFDeriv ℝ j S zeroPoint‖ ≤
+            C*gain*Real.exp (-c₁*‖y‖^2) := by
+        simpa only [if_pos active,((zeroGerm atWidth inBuf).iteratedFDeriv ℝ j).eq_of_nhds,abs_of_pos hρ.1] using estimated
+      rw [eq]
+      apply (contraction _).trans (le_trans (norm_add_le _ _) _)
+      calc
+        _ ≤ (B*ρ^N)*Real.exp (-(c₂/2)*‖y‖^2) + C*gain*Real.exp (-c₁*‖y‖^2) :=
+          add_le_add price activeEstimate
+        _ ≤ (B*gain)*Real.exp (-c*‖y‖^2) + C*gain*Real.exp (-c*‖y‖^2) :=
+          add_le_add (mul_le_mul (mul_le_mul_of_nonneg_left (le_add_of_nonneg_left hd.1.le) hB)
+            (weak _ (min_le_right ..)) (Real.exp_pos _).le (mul_nonneg hB small))
+            (mul_le_mul_of_nonneg_left (weak _ (min_le_left ..)) (mul_nonneg hC small))
+        _ = _ := by ring
+    · have off : ρ • y ∉ tsupport (G.menu a).cutoff := fun h ↦ active (Or.inl h)
+      have actual := (physicalAmplitude_off (pol := pol) (t := t) hplan y off).eventuallyEq_of_mem observed
+      have eq : err y = pull (-(iteratedFDeriv ℝ j S zeroPoint)) := by
+        change iteratedFDeriv ℝ j _ z = _
+        rw [(((actual.sub frozen).iteratedFDeriv ℝ j).eq_of_nhds)]
+        simp only [Pi.zero_apply,zero_sub,iteratedFDeriv_neg_apply,baseJet,map_neg]
+      have tail : ‖-(iteratedFDeriv ℝ j S zeroPoint)‖ ≤ C*gain*Real.exp (-c₁*‖y‖^2) := by
+        simpa only [if_neg active,zero_sub,abs_of_pos hρ.1] using estimated
+      rw [eq]
+      exact (contraction _).trans (tail.trans (mul_le_mul
+        (mul_le_mul_of_nonneg_right (le_add_of_nonneg_left hB) small)
+        (weak _ (min_le_left ..)) (Real.exp_pos _).le (mul_nonneg (add_nonneg hB hC) small)))
+  refine ⟨bound,?_⟩
+  have integral := norm_integral_le_of_norm_le
+    ((integrable_floor_gaussian n hc).const_mul ((B+C)*gain)) (ae_of_all _ bound)
+  simpa only [integral_const_mul] using integral
+
 end Coefficients
 
 /-- The native term of the source whose evaluation center is z. This
