@@ -1,6 +1,6 @@
-import CriticalEmbedding.Coefficients.NativeTransportedTranspose
-import CriticalEmbedding.Coefficients.NativeElectedSliceRegularity
+import CriticalEmbedding.Coefficients.NativeIncomingPulseSpeed
 import Mathlib.Algebra.Field.Periodic
+import Mathlib.Geometry.Manifold.Instances.Icc
 
 /-! The full set of feasible incoming speeds is compact inside the
 physical pulse interval. A chart of the interval is smooth on this
@@ -27,8 +27,22 @@ theorem feasiblePulseRange_inside (k : ℕ) :
     feasiblePulseRange k ⊆ Ioo (materialPulseLower k) (materialPulseUpper k) := by
   rintro t ⟨⟨w,a⟩,hw,rfl⟩
   have hb : ‖w‖≤1 := by simpa [Metric.mem_closedBall,dist_zero_right] using hw.1
-  exact weight_speed_between w (fun j => by
-    simpa only [Real.norm_eq_abs] using (pi_norm_le_iff_of_nonneg zero_le_one).mp hb j) a
+  have bound (i : Fin k) : |w i| ≤ 1 := by
+    simpa only [Real.norm_eq_abs] using (pi_norm_le_iff_of_nonneg zero_le_one).mp hb i
+  let b := EuclideanSpace.basisFun (Fin 2) ℝ
+  let p := b 0
+  let v (_ : Fin k) := b 1
+  have gram := orthonormal_iff_ite.mp b.orthonormal
+  have hp : inner ℝ p p=1 := by simpa [p] using gram (0:Fin 2) 0
+  have hv (i : Fin k) (_ : w i≠0) : inner ℝ p (v i)=0 ∧ inner ℝ (v i) (v i)=1 := by
+    constructor
+    · simpa [p,v] using gram (0:Fin 2) 1
+    · simpa [v] using gram (1:Fin 2) 1
+  have price := (exists_waveform_prices k).choose_spec.2.2.2 2 p w v hp bound hv a
+  change materialPulseLower k < Real.sqrt (pulseWeightSquare (w,a)) ∧
+    Real.sqrt (pulseWeightSquare (w,a)) < materialPulseUpper k
+  rw [←square_for_profile p w v a hp hv,Real.sqrt_sq (norm_nonneg _)]
+  exact ⟨price.1,price.2.1⟩
 
 theorem weightSpeed_mem_feasible {k : ℕ} (w : Fin k → ℝ) (hw : ∀ i,|w i|≤1) (t : ℝ) :
     Real.sqrt (pulseWeightSquare (w,t))∈feasiblePulseRange k := by
@@ -54,8 +68,11 @@ theorem incomingPulseMark_mem_feasible {n N m k : ℕ} {M : Type*}
     (st : State M N) (valid : cols.Valid (n := n) data F) (carry : Carries (n := n) F st)
     (rp : Scale) (bound : ∀ i x,|data.weight i x|≤1) (x : M) :
     (incomingPulseMark data cols F st valid carry rp x).val ∈ feasiblePulseRange k := by
-  rw [incomingPulseMark_eq_weights data cols F st valid carry rp bound]
-  exact weightSpeed_mem_feasible _ (fun i => bound i x) _
+  let t := (rp : ℝ)⁻¹ * data.pulsePhase x
+  change ‖pulseK data cols st (x,t)‖ ∈ feasiblePulseRange k
+  have h := weightSpeed_mem_feasible (fun i => data.weight i x) (fun i => bound i x) t
+  rw [← incomingPulse_square data cols F st valid carry x t, Real.sqrt_sq (norm_nonneg _)] at h
+  exact h
 
 end CriticalEmbedding.Coefficients.NativeStress
 
@@ -63,6 +80,12 @@ namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Function Manifold Installation.FiniteInstallationFamily NativeStress
 open scoped ContDiff Topology
+
+/-- The normalized slab coordinate of the physical incoming acceleration.
+The formula uses the same two strict bounds for all histories. -/
+def physicalPulseCoordinate {u v : ℝ} (width : u<v) (p : Icc u v) : Icc (0 : ℝ) 1 :=
+  ⟨(p.val-u)/(v-u),div_nonneg (sub_nonneg.mpr p.property.1) (sub_nonneg.mpr width.le),
+    (div_le_one (sub_pos.mpr width)).mpr (sub_le_sub_right p.property.2 _)⟩
 
 /-- A representative on the real line for use in derivative estimates.
 The field only needs smoothness on the open slab containing every
