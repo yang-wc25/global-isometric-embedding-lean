@@ -1,0 +1,74 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-2-1796782915512",
+  "timestamp_utc": "2026-12-09T02:22:22Z",
+  "commit_sha": "467131be6f9d51502975c44deb7d8d58bf8c73a7",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 11,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.SignedPencils.P02.SingularValueContinuity",
+    "CriticalEmbedding.SignedPencils.P02.SingularAdjoint"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.SignedPencils.P02.exists_uniform_singularValue_floor_of_constant_rank",
+    "CriticalEmbedding.SignedPencils.P02.singularValue_mul_norm_le_of_mem_ker_orthogonal",
+    "CriticalEmbedding.SignedPencils.P02.exists_bounded_range_section_of_singularValue_floor",
+    "CriticalEmbedding.SignedPencils.P02.exists_uniform_range_section_of_constant_rank"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/SignedPencils/P02/SingularValueContinuity.lean": {
+      "bytes": 8195,
+      "git_blob_sha": "ae27ecca1cc757cf86b32d34754b15512ba3f257"
+    },
+    "CriticalEmbedding/SignedPencils/P02/SingularAdjoint.lean": {
+      "bytes": 5128,
+      "git_blob_sha": "0f700ca4039a88e9d3c1ca3036b6aa03c8a8bed3"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [
+    "CriticalEmbedding/SignedPencils/P02/SingularValueContinuity.lean:37: /-- Two orthonormal bases admit a common nonzero vector supported on the first"
+  ],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.SignedPencils.P02.SingularValueContinuity CriticalEmbedding.SignedPencils.P02.SingularAdjoint",
+      "exit_code": 0,
+      "duration_sec": 3.25,
+      "output_bytes": 3879
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.4,
+      "output_bytes": 2980
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 262,
+      "git_blob_sha": "fdaa13e1ace002eb9dba74d69e0e4c006d23ebc1"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 46.37
+}

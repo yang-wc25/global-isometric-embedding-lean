@@ -1,0 +1,87 @@
+$ lake build CriticalEmbedding.SignedPencils.P02.SingularValueContinuity CriticalEmbedding.SignedPencils.P02.SingularAdjoint
+[exit=0 duration=3.25s]
+⚠ [952/967] Replayed CriticalEmbedding.SignedPencils.P02.ClosedGapCover
+warning: CriticalEmbedding/SignedPencils/P02/ClosedGapCover.lean: imports `Mathlib.Topology.ShrinkingLemma` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P02/ClosedGapCover.lean:18:0: 'CriticalEmbedding.SignedPencils.P02.compactClosedCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2755/2757] Replayed CriticalEmbedding.SignedPencils.P02.SingularGap
+warning: CriticalEmbedding/SignedPencils/P02/SingularGap.lean: imports `Mathlib.Analysis.InnerProductSpace.SingularValues` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P02/SingularGap.lean:65:0: 'CriticalEmbedding.SignedPencils.P02.singularGap_at_corank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/SingularGap.lean:66:0: 'CriticalEmbedding.SignedPencils.P02.compactClosedSingularGapCover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2756/2757] Replayed CriticalEmbedding.SignedPencils.P02.SingularValueContinuity
+warning: CriticalEmbedding/SignedPencils/P02/SingularValueContinuity.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/SingularValueContinuity.lean: imports `Mathlib.Topology.Order.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P02/SingularValueContinuity.lean:163:0: 'CriticalEmbedding.SignedPencils.P02.singularValue_mul_norm_le_of_mem_ker_orthogonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/SingularValueContinuity.lean:164:0: 'CriticalEmbedding.SignedPencils.P02.exists_uniform_singularValue_floor_of_constant_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/SingularValueContinuity.lean:166:0: 'CriticalEmbedding.SignedPencils.P02.lipschitz_singularValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/SingularValueContinuity.lean:167:0: 'CriticalEmbedding.SignedPencils.P02.continuous_singularValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2757/2757] Replayed CriticalEmbedding.SignedPencils.P02.SingularAdjoint
+warning: CriticalEmbedding/SignedPencils/P02/SingularAdjoint.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P02/SingularAdjoint.lean:30:0: 'CriticalEmbedding.SignedPencils.P02.singularValues_adjoint_of_finrank_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/SingularAdjoint.lean:69:0: 'CriticalEmbedding.SignedPencils.P02.exists_bounded_range_section_of_singularValue_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+warning: CriticalEmbedding/SignedPencils/P02/SingularAdjoint.lean:88:17: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+info: CriticalEmbedding/SignedPencils/P02/SingularAdjoint.lean:90:0: 'CriticalEmbedding.SignedPencils.P02.exists_uniform_range_section_of_constant_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2757 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=4.4s]
+@CriticalEmbedding.SignedPencils.P02.exists_uniform_singularValue_floor_of_constant_rank : ∀ {E : Type u_1}
+  {F : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E]
+  [inst_3 : NormedAddCommGroup F] [inst_4 : InnerProductSpace ℝ F] [inst_5 : FiniteDimensional ℝ F] {X : Type u_3}
+  [inst_6 : TopologicalSpace X] {K : Set X},
+  IsCompact K →
+    ∀ (T : X → E →L[ℝ] F),
+      ContinuousOn T K →
+        ∀ {r : ℕ},
+          (∀ x ∈ K, Module.finrank ℝ ↥(↑(T x)).range = r) → ∃ γ, 0 < γ ∧ ∀ x ∈ K, ∀ i < r, γ ≤ (↑(T x)).singularValues i
+'CriticalEmbedding.SignedPencils.P02.exists_uniform_singularValue_floor_of_constant_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.SignedPencils.P02.singularValue_mul_norm_le_of_mem_ker_orthogonal : ∀ {E : Type u_1} {F : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E]
+  [inst_3 : NormedAddCommGroup F] [inst_4 : InnerProductSpace ℝ F] [inst_5 : FiniteDimensional ℝ F] (T : E →ₗ[ℝ] F),
+  0 < Module.finrank ℝ ↥T.range → ∀ v ∈ T.kerᗮ, T.singularValues (Module.finrank ℝ ↥T.range - 1) * ‖v‖ ≤ ‖T v‖
+'CriticalEmbedding.SignedPencils.P02.singularValue_mul_norm_le_of_mem_ker_orthogonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.SignedPencils.P02.exists_bounded_range_section_of_singularValue_floor : ∀ {E : Type u_1}
+  {F : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E]
+  [inst_3 : NormedAddCommGroup F] [inst_4 : InnerProductSpace ℝ F] [inst_5 : FiniteDimensional ℝ F] (A : E →ₗ[ℝ] F)
+  {γ : ℝ},
+  0 < γ →
+    (∀ i < Module.finrank ℝ ↥A.range, γ ≤ A.singularValues i) →
+      ∃ T, (∀ (f : F), A (T f) = A.range.starProjection f) ∧ ‖T‖ ≤ γ⁻¹
+'CriticalEmbedding.SignedPencils.P02.exists_bounded_range_section_of_singularValue_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.SignedPencils.P02.exists_uniform_range_section_of_constant_rank : ∀ {E : Type u_1} {F : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E]
+  [inst_3 : NormedAddCommGroup F] [inst_4 : InnerProductSpace ℝ F] [FiniteDimensional ℝ F] {X : Type u_3}
+  [inst_6 : TopologicalSpace X] {K : Set X},
+  IsCompact K →
+    ∀ (A : X → E →L[ℝ] F),
+      ContinuousOn A K →
+        ∀ {r : ℕ},
+          (∀ x ∈ K, Module.finrank ℝ ↥(↑(A x)).range = r) →
+            ∃ price,
+              0 < price ∧ ∃ T, ∀ x ∈ K, (∀ (f : F), (A x) ((T x) f) = (↑(A x)).range.starProjection f) ∧ ‖T x‖ ≤ price
+'CriticalEmbedding.SignedPencils.P02.exists_uniform_range_section_of_constant_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
