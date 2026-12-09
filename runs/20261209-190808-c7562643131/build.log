@@ -1,0 +1,26 @@
+$ lake build CriticalEmbedding.SignedPencils.P04.MaximalRankExtraction CriticalEmbedding.NewBatch07.Sublevel.CoefficientInterpolation
+[exit=0 duration=2.86s]
+⚠ [2391/2410] Replayed CriticalEmbedding.SignedPencils.P04.MaximalRankExtraction
+warning: CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.lean: imports `Mathlib.LinearAlgebra.Dimension.OrzechProperty` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.lean:172:0: 'CriticalEmbedding.SignedPencils.P04.exists_lowRank_alternating_combination' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.lean:173:0: 'CriticalEmbedding.SignedPencils.P04.exists_rank_le_two_combination' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.lean:174:0: 'CriticalEmbedding.SignedPencils.P04.image_of_kernel_at_maxRank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.lean:175:0: 'CriticalEmbedding.SignedPencils.P04.exists_lowRank_combination' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2392/2410] Replayed CriticalEmbedding.NewBatch07.Sublevel.DifferenceBound
+warning: CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean: imports `Mathlib.Algebra.Order.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2410/2410] Replayed CriticalEmbedding.NewBatch07.Sublevel.CoefficientInterpolation
+warning: CriticalEmbedding/NewBatch07/Sublevel/CoefficientInterpolation.lean: imports `Mathlib.LinearAlgebra.Lagrange` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/CoefficientInterpolation.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2410 jobs).
