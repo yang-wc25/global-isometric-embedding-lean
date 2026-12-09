@@ -100,8 +100,10 @@ theorem vertical_onto (B : V →L[ℝ] G) (hB : Injective B) (s : ℝ) (hs : s�
   have hk : k≠0 := (mul_pos hs.1 (sub_pos.mpr hs.2)).ne'
   obtain ⟨A,hA⟩ := comp_read_onto B hB (k⁻¹ • H)
   refine ⟨A,?_⟩
-  change k • A.comp B=H
-  rw [hA,smul_smul,mul_inv_cancel₀ hk,one_smul]
+  change A.comp B = k⁻¹ • H at hA
+  calc
+    k • (A.comp B) = k • (k⁻¹ • H) := congrArg (fun T : V →L[ℝ] F => k • T) hA
+    _ = H := by rw [smul_smul,mul_inv_cancel₀ hk,one_smul]
 
 theorem blend_smooth {U : Set X} (L₀ L₁ : X → V →L[ℝ] F) (B : X → V →L[ℝ] G)
     (A : X → G →L[ℝ] F) (s : X → ℝ)
@@ -139,7 +141,11 @@ section Probes
 variable (A : FiniteJetAtlas I M)
 
 local notation "J" => FiniteJetParameters A Unit
-private local instance probeFinite : FiniteDimensional ℝ J := finiteJetParameters_finite A
+private local instance probeAddGroup : AddCommGroup (FiniteJetParameters A Unit) :=
+  (AtlasParameterInstances.group (N := Unit) A).toAddCommGroup
+private local instance probeFinite : FiniteDimensional ℝ (FiniteJetParameters A Unit) := finiteJetParameters_finite A
+private local instance probeFree : Module.Free ℝ (FiniteJetParameters A Unit) :=
+  Module.Free.of_divisionRing ℝ (FiniteJetParameters A Unit)
 
 def jetBasis := Module.finBasis ℝ (FiniteJetParameters A Unit)
 
@@ -206,13 +212,14 @@ variable (b : Module.Basis (Fin n) ℝ E) (c : M)
 
 /-- The same scalar probes evaluated on the actual inverse material
 stress frame, extended in the entire open material chart. -/
-def chartProbes (y : E) : Y →L[ℝ] (Probe A → ℝ) :=
-  ContinuousLinearMap.pi (fun l => heldChartSquare b c (probeScalar A l) y)
+def chartProbes (A : FiniteJetAtlas I M) (b : Module.Basis (Fin n) ℝ E) (c : M) (y : E) :
+    Y →L[ℝ] (Probe A → ℝ) :=
+  ContinuousLinearMap.pi (fun l : Probe A => heldChartSquare (I := I) b c (probeScalar A l) y)
 
 theorem chartProbes_original (x : M) (hx : x∈(extChartAt I c).source) (v : Y) :
     chartProbes A b c (extChartAt I c x) v = originalProbes A x (originalStressFrame b c x hx v) := by
   funext l
-  exact heldChartSquare_original b c _ (probeScalar_smooth A l) x hx v
+  exact heldChartSquare_original (I := I) b c _ (probeScalar_smooth A l) x hx v
 
 theorem chartProbes_injective (y : E) (hy : y∈(extChartAt I c).target) :
     Injective (chartProbes A b c y) := by
@@ -231,7 +238,8 @@ theorem chartProbes_smooth :
       toFun := ContinuousLinearMap.pi
       map_add' := by intro f g; ext v l; rfl
       map_smul' := by intro t f; ext v l; rfl }
-  exact L.contDiff.comp_contDiffOn (contDiffOn_pi.mpr fun l => heldChartSquare_smooth b c _ (probeScalar_smooth A l))
+  exact L.contDiff.comp_contDiffOn (contDiffOn_pi.mpr fun l =>
+    heldChartSquare_smooth (I := I) b c _ (probeScalar_smooth A l))
 
 end Probes
 
@@ -258,7 +266,7 @@ def table (b : Module.Basis (Fin d) ℝ V₀) : (V₀ →L[ℝ] (Fin q → ℝ))
 theorem table_rank (b : Module.Basis (Fin d) ℝ V₀) (L : V₀ →L[ℝ] (Fin q → ℝ)) :
     (Matrix.of (table b L)).rank = Module.finrank ℝ L.toLinearMap.range := by
   change (LinearMap.toMatrix b (Pi.basisFun ℝ (Fin q)) L.toLinearMap).rank = _
-  rw [Matrix.rank_eq_finrank_range_toLin _ b (Pi.basisFun ℝ (Fin q)),Matrix.toLin_toMatrix]
+  rw [Matrix.rank_eq_finrank_range_toLin _ (Pi.basisFun ℝ (Fin q)) b,Matrix.toLin_toMatrix]
 
 theorem table_onto (b : Module.Basis (Fin d) ℝ V₀) (L : V₀ →L[ℝ] (Fin (q+1) → ℝ))
     (h : ¬ (Matrix.of (table b L)).rank≤q) : Surjective L := by
@@ -293,11 +301,11 @@ theorem chart_blend_ae (b : Module.Basis (Fin d) ℝ V₀)
       (coords.contDiff.comp contDiff_fst).contDiffOn (hs.comp contDiffOn_snd (fun _ hz => hz.2)))
   have sub (t : Fin p → ℝ) (x : X) (hx : x∈U) :
       Surjective (fderiv ℝ (fun v => read (v,x)) t) := by
-    let first := fun a => blend (source x) (frozen x) (B x) a (s x)
-    have h := ((table b).toContinuousLinearMap.hasFDerivAt.comp t
-      ((blend_param (source x) (frozen x) (B x) (s x) (coords t)).comp t coords.toContinuousLinearMap.hasFDerivAt)).fderiv
-    change Surjective (fderiv ℝ ((fun T => table b T) ∘ first ∘ fun v => coords v) t)
-    rw [h]
+    let J := (table b).toContinuousLinearMap.comp ((vertical (B x) (s x)).comp coords.toContinuousLinearMap)
+    have h : HasFDerivAt (fun v => read (v,x)) J t :=
+      (table b).toContinuousLinearMap.hasFDerivAt.comp t
+        ((blend_param (source x) (frozen x) (B x) (s x) (coords t)).comp t coords.toContinuousLinearMap.hasFDerivAt)
+    rw [h.fderiv]
     exact (table b).surjective.comp ((vertical_onto (B x) (inj x hx) (s x) (interior x hx)).comp coords.surjective)
   have bound : Module.finrank ℝ X < (q+1-q)*(d-q) := by simpa using fee
   have null := jointFirstRankProjectionNull U hU read smooth sub bound

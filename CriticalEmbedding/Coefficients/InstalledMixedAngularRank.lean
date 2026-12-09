@@ -161,6 +161,30 @@ theorem NativeMainlineWindow.choose_mixed_kernel (seed : UnitReferenceSeed (E :=
     seed ε κ geometry.2.1
   exact ⟨ε,⟨hε.1,hε.2.trans_le (min_le_left _ _)⟩,κ,hκ,geometry,marks,frame,kernels ε hk⟩
 
+/-- At the coupling chosen for the mixed frame and kernel comparison, every
+plateau bound also controls the complex radical of the original held pencil. -/
+theorem NativeMainlineWindow.choose_mixed_kernel_complex (seed : UnitReferenceSeed (E := E) f)
+    (hn : 4 ≤ n) (hf : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hd : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (d i))
+    (full : NativeMainlineWindow D raw z m ρ sf θ d ds b metric lo hi δ C code) (upper : ℝ) (hu : 0 < upper) :
+    ∃ ε ∈ Ioo 0 upper, ∃ κ : ℝ, 0 < κ ∧
+      NativeMainlineGeometry D raw z m ρ sf θ d ds b metric lo hi δ C code ε κ ∧
+      (∀ mark : PaidMark n M lo hi,
+        NativeExactHeldAt D raw z m ρ θ d ds b metric δ C code ε mark ∧
+        NativeBasicRankAt D raw b mark.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark) ∧
+        RewrittenPrefix.PlateauDirections D.atlas b mark.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark) ∧
+        NativeStress.OriginalComplexDirections D b mark.1
+          (NativeStress.nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code ε mark)) ∧
+      InstalledMixedFrames D raw z sf ds b m ρ θ d lo hi δ C code seed ε ∧
+      KernelTransport.ActualKernelComparison b metric D raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε := by
+  obtain ⟨ε,hε,κ,hκ,geometry,marks,frame,kernel⟩ := NativeMainlineWindow.choose_mixed_kernel
+    D raw z sf ds b m ρ θ d metric lo hi δ C code seed hn hf hd full upper hu
+  refine ⟨ε,hε,κ,hκ,geometry,?_,frame,kernel⟩
+  intro mark
+  obtain ⟨exactHeld,basic,directions⟩ := marks mark
+  exact ⟨exactHeld,basic,directions,NativeStress.original_complex_direction_bounds D b _ _
+    (NativeStress.native_original_products D raw hf z m ρ θ d ds δ C code ε mark) directions⟩
+
 /-- A smooth reference immersion supplies the normal seed for the mixed
 frame on the already elected mainline window. -/
 theorem NativeMainlineWindow.choose_reference_mixed_kernel (f : M → ReferenceAmbient n)
@@ -285,7 +309,9 @@ def NativeMainlineMixedFiber (seed : UnitReferenceSeed (E := E) f) (Nmin : Fin 2
             (∀ mark : PaidMark n M lo hi,
               NativeExactHeldAt D raw z m ρ θ d ds b g δ C code ε mark ∧
               NativeBasicRankAt D raw b mark.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark) ∧
-              RewrittenPrefix.PlateauDirections D.atlas b mark.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark)) ∧
+              RewrittenPrefix.PlateauDirections D.atlas b mark.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark) ∧
+              NativeStress.OriginalComplexDirections D b mark.1
+                (NativeStress.nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code ε mark)) ∧
             InstalledMixedFrames D raw z sf ds b m ρ θ d lo hi δ C code seed ε ∧
             KernelTransport.ActualKernelComparison b g D raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε) ∧
           let held := restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw
@@ -329,7 +355,7 @@ theorem NativeMainlineFiber.mixed_kernel (seed : UnitReferenceSeed (E := E) f) (
     fun i => (hf i).add (finiteJetField_contMDiff D.atlas (D.jetCoordinates t) i)
   refine ⟨z,m,hm,cand,paid,?_,initial,prefixPass⟩
   intro upper hu
-  exact NativeMainlineWindow.choose_mixed_kernel D raw z sf ds b m ρ θ d g lo hi δ C code
+  exact NativeMainlineWindow.choose_mixed_kernel_complex D raw z sf ds b m ρ θ d g lo hi δ C code
     seed (by omega : 4 ≤ n) hr sites.layout.donor_smooth paid upper hu
 
 /-- A single mainline election supplies the code, parameters and every region
@@ -369,6 +395,7 @@ theorem NativeInventory.elect_mainline_mixed_kernel (f : M → ReferenceAmbient 
 #print axioms NativeExactHeldWindow.mixed_angular_frame
 #print axioms NativeBasicRankWindow.mixed_angular_kernel_frame
 #print axioms NativeMainlineWindow.choose_mixed_kernel
+#print axioms NativeMainlineWindow.choose_mixed_kernel_complex
 #print axioms NativeMainlineWindow.choose_reference_mixed_kernel
 #print axioms NativeInventory.elect_mixed_angular
 #print axioms NativeMainlineMixedFiber.mainline
