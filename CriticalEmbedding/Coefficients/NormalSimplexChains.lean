@@ -98,7 +98,7 @@ theorem modelBoundary_faces (c k : ℕ) (t : ModelChain Y c k) :
     modelBoundary Y c k t=∑ i : Fin (k+2),((-1:ℤ)^i.val) •
       (relativeMap (tubeArrow Y (simplexArrow
         ((TopCat.toSSet.obj (Standard (k+1))).δ i (modelSimplex (k+1)))))).f (c+k) t := by
-  simp only [modelBoundary,differential_atom,map_sum,map_smul,lift_atom]
+  simp only [modelBoundary,differential_atom,map_sum,map_zsmul,lift_atom]
 
 /-- The boundary on the single standard model determines the boundary
 of its image on every singular simplex, and hence on every chain. -/
@@ -159,7 +159,7 @@ theorem first_filling (c : ℕ) (h : Group (LocalRelativeHomology.normalPair Y) 
   have proj : (relativeMap p).f c z.val=0 := by
     change (relativeMap p).f c (lift Y c 0 (firstCycle Y c h).val B (differential B 0 (atom (modelSimplex 1))))=0
     rw [differential_atom,Fin.sum_univ_two]
-    simp only [map_add,map_smul,p,project_first]
+    simp only [map_add,map_zsmul,p,project_first]
     norm_num
   have killed : send p c z=0 := Subtype.ext proj
   have inj : Injective ((LocalRelativeHomology.integral c).map p) :=
