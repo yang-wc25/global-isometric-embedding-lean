@@ -28,6 +28,7 @@ def sheetAction (δ : C(O,O)) (overBase : ∀ o,π (δ o)=π o) : C(MarkFiber m 
 
 variable (cov : IsCoveringMap π)
 
+include cov in
 private theorem unique_sheet_path (a b : C(unitInterval,O)) (same : ∀ t,π (a t)=π (b t))
     (initial : a 0=b 0) (t : unitInterval) : a t=b t :=
   congrFun (cov.eq_of_comp_eq a.continuous b.continuous (funext same) 0 initial) t
@@ -51,6 +52,7 @@ theorem liftMarkedTrack_zero (H : C(unitInterval×X,Y)) (F : C(X,MarkFiber m π)
   apply Subtype.ext
   exact Prod.ext (initial x) (cov.liftHomotopy_zero (m.comp H) ((sheetMap m π).comp F) _ x)
 
+include cov in
 theorem track_agrees (H H' : C(unitInterval×X,MarkFiber m π)) (x : X)
     (base : ∀ t,(H (t,x)).val.1=(H' (t,x)).val.1) (init : H (0,x)=H' (0,x)) (t) :
     H (t,x)=H' (t,x) := by
@@ -86,6 +88,7 @@ theorem liftMarkedTrack_deck (H : C(unitInterval×X,Y)) (F : C(X,MarkFiber m π)
     ((congrArg (sheetAction m π δ overBase) (liftMarkedTrack_zero m π cov H F initial q.2)).trans
       (liftMarkedTrack_zero m π cov H ((sheetAction m π δ overBase).comp F) initial q.2).symm) q.1
 
+include cov in
 /-- A relative removal in the base lifts relative to the whole same
 boundary, without requiring the boundary to be connected or nonempty. -/
 theorem simplexRemoval_markFiber {S : Set Y} {b : ℕ} (remove : SimplexRemoval S b) :
@@ -185,9 +188,10 @@ variable (D : NativeInventory I₀ M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inpu
   (ε : ℝ) {lo hi : ℝ} {f : M → Amb} (x : M) (s : Icc lo hi) {J : Type*} [Fintype J] (c : J → Freq →₀ ℂ)
 
 local notation "Nrm" => normalSpace (I := I₀) f
-local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "K" => (fun a : Angles => (Hold (x,a,s)).ker)
-local notation "Rows" => (fun _ : Angles => originalMaskedOptional D raw z sf ds x)
+local notation "Hold" => originalIntegerHeld (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
+local notation "K" => (fun α : Torus (n/20) => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,α,s))))
+local notation "Rows" => (fun _ : Torus (n/20) => originalMaskedOptional (I := I₀) D raw z sf ds x)
 
 local notation "Ang" => (Fin (n/20) → ℝ)
 local notation "Host" => HeldChartMark E₀ (n/20)
@@ -222,10 +226,11 @@ local notation "SphereFam" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x
 local notation "Marks" => ProjectiveMark (E := Nrm x) z.oldRows
 local notation "RootAt" => fullEnergyMarkedRoot D raw z m ρ sf θ d ds δ C code ε x s c
 local notation "EnergyInc" => NonpolarIncidence (E := Nrm x) z.oldRows K Rows c R
-local notation "SmallInc" => {y : EnergyInc // y.val.2.2=0}
+local notation "SmallInc" => {y : EnergyInc // Prod.snd (Prod.snd (Subtype.val y))=0}
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
 variable (pol : P →L[ℝ] Pol)
-local notation "Bad" => exceptionalOriginalSet D raw z m ρ sf θ d ds δ C code ε x s c R
+local notation "Bad" => exceptionalOriginalSet (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
 
 local notation "IdP" => (ContinuousLinearMap.id ℝ Pol)
 local notation "Pzero" => (Fin 0 → ℝ)
@@ -237,10 +242,12 @@ and transport on both the small and enlarged marked spaces. -/
 theorem original_orientation_pullback_removals
     (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
     (hn : 100≤n) (inj : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (κ : ℝ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols) :
-    let T := NativeOptionalFramesOn.mark_orientation_atlas x D raw z m ρ sf θ d ds b metric lo hi ε δ C code s
+    let T := NativeOptionalFramesOn.mark_orientation_atlas (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (f := f) (lo := lo) (hi := hi) (code := code) x D raw z m ρ sf θ d ds b metric ε δ C s
       hn inj κ frames hf hsol
     let π : C(T.Total,Marks) := ⟨T.proj,T.isCoveringMap.continuous⟩
     let large := MarkedPullback z.oldRows K Rows c R π
@@ -252,7 +259,8 @@ theorem original_orientation_pullback_removals
   let mark : C(EnergyInc,Marks) := ⟨fun u => u.val.1,continuous_fst.comp continuous_subtype_val⟩
   let smallMark : C(SmallInc,Marks) := ⟨fun u => u.val.val.1,mark.continuous.comp continuous_subtype_val⟩
   let U : Set EnergyInc := {u | u.val.2.2=0}
-  obtain ⟨_,_,smallBase,largeBase⟩ := original_four_simplex_removals D raw z m ρ sf θ d ds δ C code ε x s c b R
+  obtain ⟨_,_,smallBase,largeBase⟩ := original_four_simplex_removals (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
     metric hn inj κ frames hR hf hsol
   have smallLift := simplexRemoval_markFiber smallMark π T.isCoveringMap smallBase
   have largeLift := simplexRemoval_markFiber mark π T.isCoveringMap largeBase
