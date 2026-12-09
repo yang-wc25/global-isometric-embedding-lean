@@ -107,7 +107,7 @@ def nativeRegisteredNormalChartOfColumns
     (sites : InstalledRewrittenSites (I := I) pos D.name raw choices ρ sf θ sw K₀ O₀ d ds dw)
     (T : Atlas) (i : T.ids) (primal : Basis (Fin n) ℝ (Eu n))
     (term : ∀ a (ha : a∈T.K i), nativeFiniteTerminalInputsAt D raw z m ρ sf θ d ds b δ C code ε T i a ha primal)
-    (hf : ContMDiff I 𝓘(ℝ,Eu N) ∞ f) (hi : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ,Eu N) f x))
+    (hf : ContMDiff I 𝓘(ℝ,Eu N) ∞ f) (hinj : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ,Eu N) f x))
     (hR : ∀ i y, 0<R i y) (hRs : ∀ i, ContMDiff ISlow 𝓘(ℝ) ∞ (R i))
     (hχ : ∀ i, ContMDiff ISlow 𝓘(ℝ) ∞ (χ i)) (hA : ∀ i, ContMDiff ISlow 𝓘(ℝ,Col) ∞ (A i))
     (tensor : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
@@ -149,7 +149,7 @@ def nativeRegisteredNormalChartOfColumns
     ⟨hbase a ha,mem_univ _,mem_univ _,T.K_subset_U i ha⟩
   have hv : ContDiffOn ℝ ∞ vel Dom :=
     (nativeFrameFourierRead_smooth z f R χ A hΩ (T.center i:M) frame 1 U hchart W hfoot hframe
-      hf hi hR hRs hχ hA).mono inter_subset_right
+      hf hinj hR hRs hχ hA).mono inter_subset_right
   refine nativeRegisteredChartOfPhysicalColumns D raw z b m ρ θ d ds δ C code lo hi ε sf hr
     f Prod.fst R χ A hnA hΩ dimM sw choices K₀ O₀ dw sites T i primal term slow hs
     (fun a ha j => by rw [same a ha]; exact plateau a ha j)

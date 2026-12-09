@@ -176,6 +176,77 @@ theorem inducedMetric_padHeight {d q : ℕ} (hd : d ≤ q) (b : M → E d) (x : 
   rw [inner_zero_left,add_zero]
   rfl
 
+/-- The fixed scaled height gives every smooth horizontal update the same
+positive lower Gram bound in the critical target, including updates with
+singular horizontal differential. The constants are chosen before the update. -/
+theorem exists_fixed_height_with_uniform_gram_lower [T2Space M] [CompactSpace M]
+    (hn : 7 ≤ n) (g : Reference.Draft.Metric n M) :
+    letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let d := fun x y : M => (riemannianEDist 𝓘(ℝ,E n) x y).toReal
+    ∃ (b : M → E (2*n+1)) (δ : ℝ) (g' : Reference.Draft.Metric n M) (cb db c : ℝ),
+      0 < δ ∧ 0 < cb ∧ 0 < db ∧ 0 < c ∧
+      (∀ x v w, g'.inner x v w = g.inner x v w - δ^2 * inducedMetric (I := 𝓘(ℝ,E n)) b x v w) ∧
+      (∀ x v, (1/2:ℝ) * g.inner x v v ≤ g'.inner x v v) ∧
+      ∀ Q : M → E (2*n-1), ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) ∞ Q →
+        let F := initialCriticalGraph hn δ Q b
+        ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ F ∧ IsClosedEmbedding F ∧
+        Reference.Draft.heightMargins F d cb db ∧
+        (∀ x v w, originalResidual g F x v w =
+          g'.inner x v w - inducedMetric (I := 𝓘(ℝ,E n)) Q x v w) ∧
+        (∀ x v, c * g.inner x v v ≤ inducedMetric (I := 𝓘(ℝ,E n)) F x v v) ∧
+        ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) F x) := by
+  let : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+  intro d
+  obtain ⟨b,hb,hib,hdb⟩ := Reference.heightExists_of_compact (n := n) (M := M)
+  obtain ⟨δ,hδ,g',cb,db,hcb,hdb',hbase,hlo,_,hheight⟩ :=
+    exists_initial_height_reserve hn g b hb hib.injective hdb
+  obtain ⟨γ,hγ,hgram⟩ := Reference.exists_uniform_immersion_gram_lower g b hb hdb
+  have hc : 0 < δ^2 * γ := mul_pos (sq_pos_of_pos hδ) hγ
+  refine ⟨b,δ,g',cb,db,δ^2 * γ,hδ,hcb,hdb',hc,hbase,hlo,?_⟩
+  intro Q hQ F
+  let q := (n-2)*(n-1)/2
+  have hs : (2*n-1) + q = criticalDim n := (Reference.Phase1Check.reference_inventory n hn).1
+  have hd : 2*n+1 ≤ q := (Reference.Phase1Check.reference_inventory n hn).2.2.1
+  let b' := padHeight hd b
+  have hbp : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E q) ∞ b' := (ContinuousLinearMap.contMDiff _).comp hb
+  have hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ F := initialHeightGraph_contMDiff hs δ hQ hbp
+  have hinj : Function.Injective F := by
+    intro x y hxy
+    apply hib.injective
+    have h := initialCriticalGraph_height_lower hn hδ.le Q b x y
+    change δ * ‖b x - b y‖ ≤ ‖F x - F y‖ at h
+    rw [hxy,sub_self,norm_zero] at h
+    by_contra hnxy
+    exact (not_lt_of_ge h) (mul_pos hδ (norm_pos_iff.mpr (sub_ne_zero.mpr hnxy)))
+  have hres (x : M) (v w : TangentSpace 𝓘(ℝ,E n) x) :
+      originalResidual g F x v w =
+        g'.inner x v w - inducedMetric (I := 𝓘(ℝ,E n)) Q x v w := by
+    apply initialHeightGraph_originalResidual hs δ g g' (b := b')
+    · intro y z z'
+      exact (hbase y z z').trans (by rw [inducedMetric_padHeight hd b y (hb.mdifferentiableAt (by simp))])
+    · exact hQ.mdifferentiableAt (by simp)
+    · exact hbp.mdifferentiableAt (by simp)
+  have lower (x : M) (v : TangentSpace 𝓘(ℝ,E n) x) :
+      (δ^2 * γ) * g.inner x v v ≤ inducedMetric (I := 𝓘(ℝ,E n)) F x v v := by
+    have h := hres x v v
+    change g.inner x v v - inducedMetric (I := 𝓘(ℝ,E n)) F x v v = _ at h
+    rw [hbase x v v] at h
+    have hQnonneg : 0 ≤ inducedMetric (I := 𝓘(ℝ,E n)) Q x v v := by
+      change 0 ≤ inner ℝ (mvfderiv 𝓘(ℝ,E n) Q x v) (mvfderiv 𝓘(ℝ,E n) Q x v)
+      exact real_inner_self_nonneg
+    rw [mul_assoc]
+    exact (mul_le_mul_of_nonneg_left (hgram x v) (sq_nonneg δ)).trans (by linarith)
+  refine ⟨hF, hF.continuous.isClosedEmbedding hinj, hheight Q, hres, lower, ?_⟩
+  intro x
+  apply (injective_iff_map_eq_zero _).mpr
+  intro v hz
+  by_contra hv
+  have hzero : inducedMetric (I := 𝓘(ℝ,E n)) F x v v = 0 := by
+    simp [inducedMetric_apply, hz]
+  have hle := lower x v
+  rw [hzero] at hle
+  exact (not_le_of_gt (mul_pos hc (g.pos x v hv))) hle
+
 /-- Starting with just the prescribed metric, the actual height embedding,
 scale and separation constants precede every later smooth horizontal update.
 The remaining full critical Gram equals the true reduced horizontal residual.
@@ -199,38 +270,16 @@ theorem exists_fixed_height_for_horizontal_updates [T2Space M] [CompactSpace M]
           ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) F x)) := by
   let : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
   intro d
-  obtain ⟨b,hb,hib,hdb⟩ := Reference.heightExists_of_compact (n := n) (M := M)
-  obtain ⟨δ,hδ,g',cb,db,hcb,hdb',hbase,hlo,_,hheight⟩ :=
-    exists_initial_height_reserve hn g b hb hib.injective hdb
-  refine ⟨b,δ,g',cb,db,hδ,hcb,hdb',hbase,hlo,?_⟩
-  intro Q hQ F
-  let q := (n-2)*(n-1)/2
-  have hs : (2*n-1) + q = criticalDim n := (Reference.Phase1Check.reference_inventory n hn).1
-  have hd : 2*n+1 ≤ q := (Reference.Phase1Check.reference_inventory n hn).2.2.1
-  let b' := padHeight hd b
-  have hbp : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E q) ∞ b' := (ContinuousLinearMap.contMDiff _).comp hb
-  have hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ F := initialHeightGraph_contMDiff hs δ hQ hbp
-  have hinj : Function.Injective F := by
-    intro x y hxy
-    apply hib.injective
-    have h := initialCriticalGraph_height_lower hn hδ.le Q b x y
-    change δ * ‖b x - b y‖ ≤ ‖F x - F y‖ at h
-    rw [hxy,sub_self,norm_zero] at h
-    by_contra hnxy
-    exact (not_lt_of_ge h) (mul_pos hδ (norm_pos_iff.mpr (sub_ne_zero.mpr hnxy)))
-  refine ⟨hF,hF.continuous.isClosedEmbedding hinj,hheight Q,?_,?_⟩
-  · intro x v w
-    apply initialHeightGraph_originalResidual hs δ g g' (b := b')
-    · intro y z z'
-      exact (hbase y z z').trans (by rw [inducedMetric_padHeight hd b y (hb.mdifferentiableAt (by simp))])
-    · exact hQ.mdifferentiableAt (by simp)
-    · exact hbp.mdifferentiableAt (by simp)
-  · intro hQi x
-    exact initialHeightGraph_mfderiv_injective hs δ x (hQ.mdifferentiableAt (by simp))
-      (hbp.mdifferentiableAt (by simp)) (hQi x)
+  obtain ⟨b,δ,g',cb,db,_,hδ,hcb,hdb,_,hbase,hlo,hgraph⟩ :=
+    exists_fixed_height_with_uniform_gram_lower hn g
+  refine ⟨b,δ,g',cb,db,hδ,hcb,hdb,hbase,hlo,?_⟩
+  intro Q hQ
+  obtain ⟨hs,he,hm,hr,_,hi⟩ := hgraph Q hQ
+  exact ⟨hs,he,hm,hr,fun _ ↦ hi⟩
 
 #print axioms horizontalH1Batch_germ
 #print axioms exists_simultaneous_horizontal_h1
 #print axioms inducedMetric_padHeight
+#print axioms exists_fixed_height_with_uniform_gram_lower
 #print axioms exists_fixed_height_for_horizontal_updates
 end CriticalEmbedding.Installation
