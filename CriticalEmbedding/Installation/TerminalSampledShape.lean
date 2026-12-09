@@ -9353,6 +9353,18 @@ private theorem native_fixed_body_spatial_column {Z : Type*}
       (G.unitColumn_smooth.comp (pSmooth.mono inter_subset_left) (fun _ h=>h.2))
       ((↑):body→Z) continuous_subtype_val (fun x hx θ=>⟨hx,inside x hx θ.property⟩)
 
+/-- A site's named smooth columns and the performed intensity on its original kernel. -/
+structure NativeSiteForcing (T:Type*) [Fintype T] (y:Model) (mask:Model→ℝ) where
+  window : Set Model
+  opened : IsOpen window
+  center : y∈window
+  column : Model→T→StrongDual ℝ Fibre
+  intensity : ℝ→Model→T→ℝ
+  column_smooth : ∀ t,ContDiffOn ℝ ∞ (fun x=>column x t) window
+  intensity_smooth : ∀ C t,ContDiffOn ℝ ∞ (fun x=>intensity C x t) window
+  reading : ∀ x∈window,∀ C,∀ v∈(N.row x).ker,
+    (∑ t,intensity C x t • column x t) v=(mask x)^2*N.forcing x v
+
 private abbrev native_angular_menu_on_room {T : Type*} [Fintype T] [Nonempty T]
     {basis : Module.Basis (Fin n) ℝ Model} (O:Set Model) (op:IsOpen O) (onD:O⊆N.domain)
     (y:Model) (hy:y∈O) {dim:ℕ} (frame:(N.row y).ker≃L[ℝ]CriticalEmbedding.E dim)
@@ -9510,7 +9522,18 @@ private abbrev native_angular_menu_on_room {T : Type*} [Fintype T] [Nonempty T]
       intro v hv
       rw [←sumRead]
       exact applied.2 v hv
-  And.intro seed (And.intro spatial forcing)
+  let rows : NativeSiteForcing N T y mask :=
+    { window := patch
+      opened := spatial.choose_spec.1
+      center := spatial.choose_spec.2.1
+      column := H
+      intensity := intensity
+      column_smooth := fun t=>(covered.1 t).1
+      intensity_smooth := fun C t=>(forcing.1 t).2.2 C
+      reading := fun x hx C=>(forcing.2 x hx C).2 }
+  let original : ∃ R:NativeSiteForcing N T y mask,R.window=patch ∧ R.column=H ∧ R.intensity=intensity :=
+    ⟨rows,rfl,rfl,rfl⟩
+  And.intro seed (And.intro spatial (And.intro forcing original))
 
 end AngularEnergy
 
@@ -9571,110 +9594,180 @@ private abbrev native_prepaid_template_columns
       (a:ℝ) (ha:0<a) (har:a≤tubes.choose_spec.choose (addr false))
       {dim:ℕ} (frame:(upd.row y).ker≃L[ℝ]CriticalEmbedding.E dim) =>
   let selected := part.exists_pos_of_mem base
-  let site := selected.choose
-  let atSite : par y∈tsupport (part site) := subset_tsupport _ selected.choose_spec.ne'
-  let obs := par ⁻¹' pad ∩ V
-  let hyObs : y∈obs := ⟨interior_subset (ray.choose_spec.2.1 base),hy⟩
-  let family := native_physical_signed_parameter_window Tile jg gm gmPos coords K C D₁ E₀ μ L
-    i₀ l₀ compact cn cd ce epos resc bought upd V openV onD liftY test rawOn onto undo
-    obs inter_subset_right (fun _ h=>h.1) y hyObs site atSite
-  let T := ↥(tags site)
-  letI : Nonempty T := by
-    obtain ⟨t,ht⟩ := (info.2.2 site).2.2.1
-    exact ⟨⟨t,ht⟩⟩
-  let index := addr false
-  let lab := fun t:T => labelAt t.val.val false
-  let cell := fun t:T => cells index (lab t)
-  let center := fun t:T => centers index (lab t).val
-  let deg := fun t:T => (cell t).d
-  let Z := fun t:T => NativeMarkSource 96 (deg t)
-  let prototype := fun t:T => (z t.val.val false).val.2
-  let rawAt := fun (t:T) (p:Model) => ((liftY p,prototype t),(test p,fderiv ℝ test p))
-  let inc := fun (t:T) (p:Model×Z t) => (rawAt t p.1,p.2)
-  let O := V∩par ⁻¹' region site
-  let guard := fun t:T => (Prod.fst ⁻¹' O)∩(inc t ⁻¹' (cell t).guard)
-  let offset := fun t:T => (cell t).sectionPoint (rawAt t y)
-  let ξ := fun (t:T) (p:Model×Z t) => (center t).chart (1,(cell t).angle (inc t p))
-  let law := fun t:T => μ i₀ 1 (lab t).val.val (deg t)
-  let body := fun t:T => L i₀ 1 (lab t).val.val (deg t)
-  let G (t:T) : NativeAngularField upd coords (fderiv ℝ upd.row) (ξ t) (y,offset t) := by
-    let source := family.1 t false
-    have rawReg : ContDiffOn ℝ ∞ (rawAt t) V :=
-      (rawOn.fst.prodMk contDiffOn_const).prodMk rawOn.snd
-    have track : ContDiffOn ℝ ∞ (inc t) (guard t) :=
-      (rawReg.comp contDiffOn_fst (fun _ hp => hp.1.1)).prodMk contDiffOn_snd
-    have inside : MapsTo (inc t) (guard t) (cell t).guard := fun _ hp=>hp.2
-    have smooth := (facts.2.1 index (lab t)).2.1
-    exact
-      { guard := guard t
-        isOpen_guard := source.2.2.2.1
-        anchor := source.2.2.2.2.1
-        inDomain := fun _ hp=>onD hp.1.1
-        right := fun p=>(cell t).right (inc t p)
-        left := fun p=>(cell t).left (inc t p)
-        hessian := fun p=>(cell t).hessian (inc t p)
-        face := (center t).chart.contDiff.comp_contDiffOn
-          (contDiffOn_const.prodMk (smooth.2.2.2.comp track inside))
-        smoothRight := fun j=>(smooth.1 j).comp track inside
-        smoothLeft := fun j=>(smooth.2.1 j).comp track inside
-        smoothHessian := smooth.2.2.1.comp track inside
-        physical := fun p hp=>by rw [sameStress]; exact (source.2.2.2.2.2.1 p hp).2 }
-  let signed (v:(upd.row y).ker) (nv:(v:S)≠0) := show ∃ t:T,∀ θ∈body t,
-      let p := (y,offset t+a • θ)
-      0<mixedStressCovector upd.stress (ξ t p) (ξ t p) v from by
-    obtain ⟨t,hit⟩ := family.2 v.val nv v.property
-    refine ⟨t,?_⟩
-    intro θ hθ
-    let p := (y,offset t+a • θ)
-    have good := hit false a ha.le har θ hθ
-    change 0<(1:ℝ)*mixedStressCovector jg (ξ t p) (ξ t p) v at good
-    rw [sameStress]
-    simpa only [one_mul] using good
-  letI : ∀ t:T,(law t).IsAddHaarMeasure := fun _ => haar _ _ _ _
-  let active := O∩par ⁻¹' {p:Par | 0<part site p}
-  let openO : IsOpen O := rawOn.continuousOn.isOpen_inter_preimage openV (info.2.2 site).1
-  let openActive : IsOpen active := (rawOn.continuousOn.mono (show O⊆V from inter_subset_left)).isOpen_inter_preimage
-    openO (isOpen_lt continuous_const (part site).contMDiff.continuous)
-  let atActive : y∈active := ⟨⟨hy,info.1 site atSite⟩,selected.choose_spec⟩
+  let primary := selected.choose
+  let positive := V∩par ⁻¹' {p:Par | 0<part primary p}
+  let posOpen : IsOpen positive := rawOn.continuousOn.isOpen_inter_preimage openV
+    (isOpen_lt continuous_const (part primary).contMDiff.continuous)
+  let posCenter : y∈positive := ⟨hy,selected.choose_spec⟩
   let den := fun x:Model => ∑ s:↥sites,(part s (par x))^2
   let amps := fun (s:↥sites) (x:Model) => part s (par x)/Real.sqrt (den x)
-  let denominator (x:Model) (hx:x∈active) : 0<den x := (sq_pos_of_pos hx.2).trans_le
+  let denominator (x:Model) (hx:x∈positive) : 0<den x := (sq_pos_of_pos hx.2).trans_le
     (Finset.single_le_sum (s:=Finset.univ) (f:=fun s:↥sites=>(part s (par x))^2)
-      (fun s _=>sq_nonneg _) (Finset.mem_univ site))
-  let normalized (x:Model) (hx:x∈active) : (∑ s:↥sites,(amps s x)^2)=1 := by
+      (fun s _=>sq_nonneg _) (Finset.mem_univ primary))
+  let partition (x:Model) (hx:x∈positive) : (∑ s:↥sites,(amps s x)^2)=1 := by
     have hd := denominator x hx
     calc
       _ = (∑ s:↥sites,(part s (par x))^2)/den x := by
         simp only [amps,div_pow,Real.sq_sqrt hd.le,Finset.sum_div]
       _ = 1 := div_self hd.ne'
-  let maskReg : ContDiffOn ℝ ∞ (amps site) active := by
-    have inV : active⊆V := fun _ h=>h.1.1
-    have each (s:↥sites) : ContDiffOn ℝ ∞ (fun z=>part s (par z)) active :=
-      (part s).contMDiff.contDiff.comp_contDiffOn (rawOn.mono inV)
-    have regDen : ContDiffOn ℝ ∞ den active := by
-      apply ContDiffOn.sum
+  let perSite := fun (site:↥sites) (atSite:par y∈tsupport (part site)) =>
+    let obs := par ⁻¹' pad ∩ V
+    let hyObs : y∈obs := ⟨interior_subset (ray.choose_spec.2.1 base),hy⟩
+    let family := native_physical_signed_parameter_window Tile jg gm gmPos coords K C D₁ E₀ μ L
+      i₀ l₀ compact cn cd ce epos resc bought upd V openV onD liftY test rawOn onto undo
+      obs inter_subset_right (fun _ h=>h.1) y hyObs site atSite
+    let T := ↥(tags site)
+    letI : Nonempty T := by
+      obtain ⟨t,ht⟩ := (info.2.2 site).2.2.1
+      exact ⟨⟨t,ht⟩⟩
+    let index := addr false
+    let lab := fun t:T => labelAt t.val.val false
+    let cell := fun t:T => cells index (lab t)
+    let center := fun t:T => centers index (lab t).val
+    let deg := fun t:T => (cell t).d
+    let Z := fun t:T => NativeMarkSource 96 (deg t)
+    let prototype := fun t:T => (z t.val.val false).val.2
+    let rawAt := fun (t:T) (p:Model) => ((liftY p,prototype t),(test p,fderiv ℝ test p))
+    let inc := fun (t:T) (p:Model×Z t) => (rawAt t p.1,p.2)
+    let O := V∩par ⁻¹' region site
+    let guard := fun t:T => (Prod.fst ⁻¹' O)∩(inc t ⁻¹' (cell t).guard)
+    let offset := fun t:T => (cell t).sectionPoint (rawAt t y)
+    let ξ := fun (t:T) (p:Model×Z t) => (center t).chart (1,(cell t).angle (inc t p))
+    let law := fun t:T => μ i₀ 1 (lab t).val.val (deg t)
+    let body := fun t:T => L i₀ 1 (lab t).val.val (deg t)
+    let G (t:T) : NativeAngularField upd coords (fderiv ℝ upd.row) (ξ t) (y,offset t) := by
+      let source := family.1 t false
+      have rawReg : ContDiffOn ℝ ∞ (rawAt t) V :=
+        (rawOn.fst.prodMk contDiffOn_const).prodMk rawOn.snd
+      have track : ContDiffOn ℝ ∞ (inc t) (guard t) :=
+        (rawReg.comp contDiffOn_fst (fun _ hp => hp.1.1)).prodMk contDiffOn_snd
+      have inside : MapsTo (inc t) (guard t) (cell t).guard := fun _ hp=>hp.2
+      have smooth := (facts.2.1 index (lab t)).2.1
+      exact
+        { guard := guard t
+          isOpen_guard := source.2.2.2.1
+          anchor := source.2.2.2.2.1
+          inDomain := fun _ hp=>onD hp.1.1
+          right := fun p=>(cell t).right (inc t p)
+          left := fun p=>(cell t).left (inc t p)
+          hessian := fun p=>(cell t).hessian (inc t p)
+          face := (center t).chart.contDiff.comp_contDiffOn
+            (contDiffOn_const.prodMk (smooth.2.2.2.comp track inside))
+          smoothRight := fun j=>(smooth.1 j).comp track inside
+          smoothLeft := fun j=>(smooth.2.1 j).comp track inside
+          smoothHessian := smooth.2.2.1.comp track inside
+          physical := fun p hp=>by rw [sameStress]; exact (source.2.2.2.2.2.1 p hp).2 }
+    let signed (v:(upd.row y).ker) (nv:(v:S)≠0) := show ∃ t:T,∀ θ∈body t,
+        let p := (y,offset t+a • θ)
+        0<mixedStressCovector upd.stress (ξ t p) (ξ t p) v from by
+      obtain ⟨t,hit⟩ := family.2 v.val nv v.property
+      refine ⟨t,?_⟩
+      intro θ hθ
+      let p := (y,offset t+a • θ)
+      have good := hit false a ha.le har θ hθ
+      change 0<(1:ℝ)*mixedStressCovector jg (ξ t p) (ξ t p) v at good
+      rw [sameStress]
+      simpa only [one_mul] using good
+    letI : ∀ t:T,(law t).IsAddHaarMeasure := fun _ => haar _ _ _ _
+    let active := O∩par ⁻¹' {p:Par | 0<part primary p}
+    let openO : IsOpen O := rawOn.continuousOn.isOpen_inter_preimage openV (info.2.2 site).1
+    let openActive : IsOpen active := (rawOn.continuousOn.mono (show O⊆V from inter_subset_left)).isOpen_inter_preimage
+      openO (isOpen_lt continuous_const (part primary).contMDiff.continuous)
+    let atActive : y∈active := ⟨⟨hy,info.1 site atSite⟩,selected.choose_spec⟩
+    let normalized := fun x (hx:x∈active) => partition x ⟨hx.1.1,hx.2⟩
+    let maskReg : ContDiffOn ℝ ∞ (amps site) active := by
+      have inV : active⊆V := fun _ h=>h.1.1
+      have each (s:↥sites) : ContDiffOn ℝ ∞ (fun z=>part s (par z)) active :=
+        (part s).contMDiff.contDiff.comp_contDiffOn (rawOn.mono inV)
+      have regDen : ContDiffOn ℝ ∞ den active := by
+        apply ContDiffOn.sum
+        intro s _
+        exact (each s).pow 2
+      intro x hx
+      have hd := denominator x ⟨hx.1.1,hx.2⟩
+      exact (((each site).contDiffAt (openActive.mem_nhds hx)).div
+        ((Real.contDiffAt_sqrt hd.ne').comp x (regDen.contDiffAt (openActive.mem_nhds hx)))
+        (Real.sqrt_pos.mpr hd).ne').contDiffWithinAt
+    let shift := fun (t:T) (x:Model) => (cell t).sectionPoint (rawAt t x)
+    let smooth (t:T) : ContDiffOn ℝ ∞ (shift t) active := by
+      obtain ⟨_,_,_,_,_,_,_,regular,_,_⟩ := family.1 t false
+      exact regular.mono inter_subset_left
+    let maps (t:T) (x:Model) (hx:x∈active) :
+        MapsTo (fun θ => (x,shift t x+a • θ)) (body t) (G t).guard := by
+      obtain ⟨_,_,_,_,_,_,_,_,window,_⟩ := family.1 t false
+      exact window x hx.1 a ha har
+    let count : Fintype.card T ≤ ∑ q : ↥sites,(tags q).card := by
+      simpa only [Fintype.card_coe] using Finset.single_le_sum
+        (s:=Finset.univ) (f:=fun q:↥sites=>(tags q).card) (fun q _ => Nat.zero_le _) (Finset.mem_univ site)
+    let reached := native_angular_menu_on_room upd active openActive (fun _ hx=>onD hx.1.1) y atActive
+      frame deg body law (fun _ => compactBody _ _ _ _) (fun _ => mass _ _ _ _) G shift a smooth maps
+      (amps site) maskReg signed
+    And.intro count (And.intro reached.1 (And.intro reached.2.1 (And.intro normalized reached.2.2)))
+  let initial := perSite primary (subset_tsupport _ selected.choose_spec.ne')
+  let participants := Finset.univ.filter (fun s:↥sites => par y∈tsupport (part s))
+  let fund := fun s:↥participants => perSite s.val (Finset.mem_filter.mp s.property).2
+  let rows := fun s:↥participants => (fund s).2.2.2.2.2.choose
+  let off := Finset.univ \ participants
+  let outside := fun s:↥off => V∩par ⁻¹' (tsupport (part s.val))ᶜ
+  let neighborhood := positive∩((⋂ s:↥participants,(rows s).window)∩(⋂ s:↥off,outside s))
+  let subWindow (s:↥participants) : neighborhood⊆(rows s).window := fun _ hx => mem_iInter.mp hx.2.1 s
+  let opened : IsOpen neighborhood := posOpen.inter ((isOpen_iInter_of_finite (fun s=>(rows s).opened)).inter
+    (isOpen_iInter_of_finite (fun s=>rawOn.continuousOn.isOpen_inter_preimage openV (isClosed_tsupport _).isOpen_compl)))
+  let centerIn : y∈neighborhood := ⟨posCenter,mem_iInter.mpr (fun s=>(rows s).center),mem_iInter.mpr fun s=>
+    ⟨hy,fun active=>(Finset.mem_sdiff.mp s.property).2 (Finset.mem_filter.mpr ⟨Finset.mem_univ _,active⟩)⟩⟩
+  let activeSquares (x:Model) (hx:x∈neighborhood) : (∑ s:↥participants,(amps s.val x)^2)=1 := by
+    rw [Finset.sum_coe_sort participants (fun s=>(amps s x)^2)]
+    calc
+      _ = ∑ s:↥sites,(amps s x)^2 := by
+        apply Finset.sum_subset (Finset.subset_univ _)
+        intro s hs no
+        let j : ↥off := ⟨s,Finset.mem_sdiff.mpr ⟨hs,no⟩⟩
+        have outsideAt := (mem_iInter.mp hx.2.2 j).2
+        have zero : part s (par x)=0 := by
+          by_contra h
+          exact outsideAt (subset_tsupport _ h)
+        simp only [amps,zero,zero_div,zero_pow (by decide : (2:ℕ)≠0)]
+      _ = 1 := partition x hx.1
+  let total := fun (C:↥participants→ℝ) (x:Model) =>
+    ∑ s:↥participants,∑ t,(rows s).intensity (C s) x t • (rows s).column x t
+  let full : ∀ C:↥participants→ℝ,ContDiffOn ℝ ∞ (total C) neighborhood ∧
+      ∀ x∈neighborhood,∀ v∈(upd.row x).ker,total C x v=upd.forcing x v := by
+    intro C
+    refine ⟨?_,?_⟩
+    · apply ContDiffOn.sum
       intro s _
-      exact (each s).pow 2
-    intro x hx
-    have hd := denominator x hx
-    exact (((each site).contDiffAt (openActive.mem_nhds hx)).div
-      ((Real.contDiffAt_sqrt hd.ne').comp x (regDen.contDiffAt (openActive.mem_nhds hx)))
-      (Real.sqrt_pos.mpr hd).ne').contDiffWithinAt
-  let shift := fun (t:T) (x:Model) => (cell t).sectionPoint (rawAt t x)
-  let smooth (t:T) : ContDiffOn ℝ ∞ (shift t) active := by
-    obtain ⟨_,_,_,_,_,_,_,regular,_,_⟩ := family.1 t false
-    exact regular.mono inter_subset_left
-  let maps (t:T) (x:Model) (hx:x∈active) :
-      MapsTo (fun θ => (x,shift t x+a • θ)) (body t) (G t).guard := by
-    obtain ⟨_,_,_,_,_,_,_,_,window,_⟩ := family.1 t false
-    exact window x hx.1 a ha har
-  let count : Fintype.card T ≤ ∑ q : ↥sites,(tags q).card := by
-    simpa only [Fintype.card_coe] using Finset.single_le_sum
-      (s:=Finset.univ) (f:=fun q:↥sites=>(tags q).card) (fun q _ => Nat.zero_le _) (Finset.mem_univ site)
-  let reached := native_angular_menu_on_room upd active openActive (fun _ hx=>onD hx.1.1) y atActive
-    frame deg body law (fun _ => compactBody _ _ _ _) (fun _ => mass _ _ _ _) G shift a smooth maps
-    (amps site) maskReg signed
-  And.intro count (And.intro reached.1 (And.intro reached.2.1 (And.intro normalized reached.2.2)))
+      apply ContDiffOn.sum
+      intro t _
+      exact (((rows s).intensity_smooth (C s) t).mono (subWindow s)).smul
+        (((rows s).column_smooth t).mono (subWindow s))
+    · intro x hx v hv
+      calc
+        total C x v = ∑ s:↥participants,(∑ t,(rows s).intensity (C s) x t • (rows s).column x t) v := by
+          rw [total,ContinuousLinearMap.sum_apply]
+        _ = ∑ s:↥participants,(amps s.val x)^2*upd.forcing x v :=
+          Finset.sum_congr rfl (fun s _=>(rows s).reading x (subWindow s hx) (C s) v hv)
+        _ = upd.forcing x v := by rw [←Finset.sum_mul,activeSquares x hx,one_mul]
+  let correction (C:↥participants→ℝ) (x:Model) (hx:x∈neighborhood) (q:S) :
+      metricRowCoefficient (upd.metric x) (upd.row x) (upd.forcing x-total C x) (upd.row x q)+
+        total C x q=upd.forcing x q := by
+    let rem := upd.forcing x-total C x
+    have zero (v:S) (hv:v∈(upd.row x).ker) : rem v=0 := by
+      change upd.forcing x v-total C x v=0
+      rw [(full C).2 x hx v hv,sub_self]
+    have atX := onD hx.1.1
+    have read := metricRowCoefficient_comp (upd.metric x) (upd.positive x atX) (upd.row x)
+      (upd.onto x atX) rem zero
+    have atQ := congrArg (fun F:StrongDual ℝ S=>F q) read
+    change metricRowCoefficient (upd.metric x) (upd.row x) rem (upd.row x q)=upd.forcing x q-total C x q at atQ
+    exact (eq_sub_iff_add_eq.mp atQ)
+  let amount : (∑ s:↥participants,(tags s.val).card)≤∑ s:↥sites,(tags s).card := by
+    rw [Finset.sum_coe_sort participants (fun s=>(tags s).card)]
+    exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) (fun _ _ _=>Nat.zero_le _)
+  let original := And.intro initial.2.1 (And.intro initial.2.2.1
+    (And.intro initial.2.2.2.1 initial.2.2.2.2.1))
+  And.intro initial.1 (And.intro original (And.intro amount (And.intro fund
+    (And.intro opened (And.intro centerIn (And.intro subWindow (And.intro activeSquares
+      (And.intro full correction))))))))
 
 open scoped ENNReal in
 /-- The elected owner supplies the angular field on its original guard, with the
@@ -9916,9 +10009,9 @@ theorem native_funded_room_signed_primary_column
 
 #print axioms native_funded_room_signed_primary_column
 
-/-- The normalized mask of the elected site reads the actual forcing on the moving
-kernel through the smooth intensities of its original funded angular columns. -/
-abbrev native_funded_room_spatial_forcing
+/-- The sites whose support meets the central parameter give smooth full covectors
+on one neighborhood, with the complete forcing on the moving kernel. -/
+abbrev native_funded_room_supported_forcing
     (shared : ∀ i k:Tg.ids,i.val.1=k.val.1 → (Tg.center i:M)=(Tg.center k:M))
     (cW : ∀ i l,IsCompact (W i l))
     (regNom : ∀ i,ContDiffOn ℝ ∞ (nom i) (Tg.smoothDomain i))
@@ -10012,7 +10105,35 @@ abbrev native_funded_room_spatial_forcing
     sameStress haar compactBody mass x hx recorded.2.1
   fun a ha har {dim} (coordinates:(upd.row x).ker≃L[ℝ]CriticalEmbedding.E dim) =>
     let pickedColumns := paid a ha har coordinates
-    And.intro (pickedColumns.1.trans within) pickedColumns.2
+    And.intro (pickedColumns.1.trans within) (And.intro pickedColumns.2.1
+      (And.intro (pickedColumns.2.2.1.trans within) pickedColumns.2.2.2))
+
+#print axioms native_funded_room_supported_forcing
+
+/-- The normalized mask of the elected site reads the forcing on the moving kernel. -/
+abbrev native_funded_room_spatial_forcing
+    (shared : ∀ i k:Tg.ids,i.val.1=k.val.1 → (Tg.center i:M)=(Tg.center k:M))
+    (cW : ∀ i l,IsCompact (W i l))
+    (regNom : ∀ i,ContDiffOn ℝ ∞ (nom i) (Tg.smoothDomain i))
+    (regFast : ∀ i,ContinuousOn (HistFast i) (Tg.smoothDomain i))
+    (gmPos : ∀ v:Fibre,v≠0 → 0<gm v v) (one : 1≤j)
+    (haar : ∀ i s w d,(μ i s w d).IsAddHaarMeasure)
+    (compactBody : ∀ i s w d,IsCompact (L i s w d)) (mass : ∀ i s w d,0<μ i s w d (L i s w d))
+    (bought : RoomBook) (spent : SpentRoom bought) :=
+  let funded := native_funded_room_supported_forcing
+    (Tg:=Tg) (ag:=ag) (ug:=ug) (rg:=rg) (sg:=sg) (jg:=jg)
+    (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+    (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
+    (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (names:=names) (doors:=doors)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (fund:=fund) (cap:=cap) (τ:=τ)
+    (subK:=subK) (gm:=gm) (coords:=coords) (μ:=μ) (L:=L)
+    (ord:=ord) (frame:=frame) (nom:=nom) (starts:=starts) (j:=j)
+    (ηRow:=ηRow) (r:=r) (tol:=tol) (Kname:=Kname) (qRad:=qRad) (high:=high)
+    shared cW regNom regFast gmPos one haar compactBody mass bought spent
+  fun mOrd requestedN centers l rawForce hr x hx state low b₀ hb h1 hs D₀ a ha har {dim} coordinates =>
+    let data := funded mOrd requestedN centers l rawForce hr x hx state low b₀ hb h1 hs D₀ a ha har
+      (dim:=dim) coordinates
+    And.intro data.1 data.2.1
 
 #print axioms native_funded_room_spatial_forcing
 
