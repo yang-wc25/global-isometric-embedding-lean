@@ -274,7 +274,9 @@ theorem installed_chartHistoryTensor_le (A : BufferedScalarAtlas ι n M) (g : Me
     (by simpa only [norm_iteratedFDeriv_zero] using slow i y hy)
     (fun j hj ↦ by simpa only [norm_iteratedFDeriv_zero] using stages j hj i y hy)
   rw [norm_iteratedFDeriv_zero] at estimate
-  have charge := initialStageTolerance_charge slope m (half_nonneg hh) hμ hslope
+  have half : 0 ≤ h / 2 := div_nonneg hh (by norm_num)
+  have charge := initialStageTolerance_charge slope m half hμ hslope
+  change ‖chartHistoryTensor g ((s : ℝ) * μ) (F m) (nativeChart (A.chart i) (c i) s) y‖ ≤ h
   exact estimate.trans ((add_le_add_left charge (h / 2)).trans_eq (add_halves h))
 
 /-- The fixed installed chart may already have been selected to satisfy
