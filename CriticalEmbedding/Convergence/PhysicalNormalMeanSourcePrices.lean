@@ -232,7 +232,8 @@ theorem physicalGridNormalMean_forcing (J : ℕ) (v : Pos) (small : (b:ℝ) ≤ 
 
 private theorem normalGridMean_shape_smooth (a : Fin k) :
     ContDiffOn ℝ ∞ (normalizedNormalShapeRow L.slope Fc (cols a)) D.domain := by
-  have smoothG : ContMDiff IM 𝓘(ℝ,Y) ∞ L.G := contMDiff_const.smul L.smooth
+  have smoothG : ContMDiff IM 𝓘(ℝ,Y) ∞ L.G :=
+    contMDiff_const_rescale L.reference L.smooth (L.scale : ℝ)⁻¹
   have smoothFc : ContDiffOn ℝ ∞ Fc D.domain :=
     (smoothG.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas
       (nativeChart_mem_maximalAtlas (L.atlas.smoothChart i) (L.center i) L.scale))).contDiffOn.mono D.inside
