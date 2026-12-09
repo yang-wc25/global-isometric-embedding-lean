@@ -43,7 +43,7 @@ def baryStd (ι : Type*) [Fintype ι] : Bary ι ≃ₜ StdSimplex ℝ ι where
     apply (StdSimplex.isEmbedding_toFun_comp_weights ℝ ι).isInducing.continuous_iff.mpr
     apply continuous_pi
     intro i
-    simpa only [Function.comp_apply,simplexOf_apply] using weight_continuous i
+    simpa only [Function.comp_apply,simplexOf_apply,weight] using (weight_continuous i)
   continuous_invFun := (continuous_pi (fun i => (StdSimplex.continuous_weights_apply ℝ i).subtype_mk _)).subtype_mk _
 
 def faceMap (j : Fin (n+1)) : C(Dom n,Dom (n+1)) :=
@@ -102,7 +102,8 @@ theorem on_rim {d : ℕ} (input : DiskExtensions d X) (fee : n+1≤d) (f : C(Rim
   let plain (w : Dom (n+2)) : face s := ⟨e.symm w,fun i hi => (hi (Finset.mem_univ i)).elim⟩
   let fromEdge (w : boundary s) : Rim (n+2) := ⟨e w.val.val,by
     obtain ⟨i,_,hi⟩ := w.property
-    exact ⟨i,(simplexOf_apply _ _ _ _).trans hi⟩⟩
+    exact ⟨i,(simplexOf_apply (fun j => (w.val.val.val j).val)
+      (fun j => (w.val.val.val j).property.1) w.val.val.property i).trans hi⟩⟩
   have c : Continuous fromEdge :=
     (e.continuous.comp (continuous_subtype_val.comp continuous_subtype_val)).subtype_mk _
   have disks : DiskExtensions ((n+2)-1) X := fun m h => input m (by omega)
@@ -128,8 +129,11 @@ theorem fill_prescribed_faces {d : ℕ} (fill : DiskExtensions d X) (fee : n+1�
     apply (StdSimplex.isEmbedding_toFun_comp_weights ℝ (Fin (n+1))).isInducing.continuous_iff.mpr
     apply continuous_pi
     intro j
-    simpa only [Function.comp_apply,read,omitZero_apply] using
-      (StdSimplex.continuous_weights_apply ℝ (i.succAbove j)).comp (continuous_subtype_val.comp continuous_subtype_val)
+    have incl : Continuous (fun w : U i => w.val.val) :=
+      (continuous_subtype_val : Continuous (fun z : Rim (n+2) => z.val)).comp
+        (continuous_subtype_val : Continuous (fun w : U i => w.val))
+    simpa only [Function.comp_def,read,omitZero_apply] using
+      (StdSimplex.continuous_weights_apply ℝ (i.succAbove j)).comp incl
   obtain ⟨G,own⟩ := paste_closed U cl (fun w => w.property) (fun i => (f i).comp ⟨read i,cr i⟩) (by
     intro w i l hi hl
     by_cases eq : l=i
