@@ -25,8 +25,8 @@ variable {X S : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
     [NormedAddCommGroup S] [NormedSpace ℝ S]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) {r : ℕ} {a : Fin 4 → ℕ}
 
-local instance : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
-local instance (A : Submodule ℝ W) : AddCommGroup A := Module.addCommMonoidToAddCommGroup ℝ
+local instance variableCubicAtlasDecodeHeldFormsAddCommGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+local instance variableCubicAtlasDecodeFormSubspaceAddCommGroup (A : Submodule ℝ W) : AddCommGroup A := Module.addCommMonoidToAddCommGroup ℝ
 
 /-- The actual rectangular basis coefficients of the four left frames
 give all their prescribed ambient rows simultaneously. -/
@@ -69,8 +69,8 @@ variable {X J : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
     (D : Fin 4 → Submodule ℝ X) (R : (i : Fin 4) → Basis (Fin r) ℝ (D i))
     (pick : Fin 2 ↪ Fin r)
 
-local instance : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
-local instance (A : Submodule ℝ W) : AddCommGroup A := Module.addCommMonoidToAddCommGroup ℝ
+local instance variableCubicAtlasPivotChartsHeldFormsAddCommGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+local instance variableCubicAtlasPivotChartsFormSubspaceAddCommGroup (A : Submodule ℝ W) : AddCommGroup A := Module.addCommMonoidToAddCommGroup ℝ
 
 private abbrev Slot (r k : ℕ) := FourCompletionSlots r k
 private abbrev Ax := FourCubicAxes piv D
@@ -179,8 +179,8 @@ variable {X E J : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ 
     (D : Fin 4 → Submodule ℝ X) (R : (i : Fin 4) → Basis (Fin r) ℝ (D i))
     (pick : Fin 2 ↪ Fin r)
 
-local instance : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
-local instance (A : Submodule ℝ W) : AddCommGroup A := Module.addCommMonoidToAddCommGroup ℝ
+local instance variableCubicAtlasActualAxesHeldFormsAddCommGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+local instance variableCubicAtlasActualAxesFormSubspaceAddCommGroup (A : Submodule ℝ W) : AddCommGroup A := Module.addCommMonoidToAddCommGroup ℝ
 
 /-- The varying common, unfrozen, and frozen spaces have the required
 dimensions at every actual independent tuple, including away from the
@@ -417,7 +417,7 @@ variable {X E J K H : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional 
     (D : Fin 4 → Submodule ℝ X) (R : (i : Fin 4) → Basis (Fin 96) ℝ (D i))
     (pick : Fin 2 ↪ Fin 96)
 
-local instance : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+local instance variableCubicAtlasFiberHeldFormsAddCommGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
 /-- Read the original graph and the four directions on the same chart,
 then take the actual almost-everywhere four-direction fiber. The

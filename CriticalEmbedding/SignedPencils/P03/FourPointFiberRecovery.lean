@@ -262,7 +262,7 @@ variable {X E J : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimen
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E)
     {I : Type*} {p d : ℕ}
 
-local instance : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+local instance fourPointFiberHeldFormsAddCommGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
 /-- A qualifying bad tuple uses bases of the four actual left kernels
 and of the four actual right kernels for one and the same material

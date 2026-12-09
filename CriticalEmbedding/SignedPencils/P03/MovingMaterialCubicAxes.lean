@@ -28,7 +28,7 @@ variable {S X Z : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
     (B : (i : Fin 4) → Basis (Fin r) ℝ (D i))
     (T : S → MaterialCubicOperator Z X) (axes : S → FourCubicAxes piv D)
 
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+local instance movingMaterialCubicOperatorsHeldFormsAddCommGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
 /-- The represented common matrix reads the original stress variable
@@ -183,9 +183,9 @@ variable {S X Z E : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDim
     (R : (i : Fin 4) → Basis (Fin r) ℝ (D i))
     (T : S → MaterialCubicOperator Z X) (axes : S → FourCubicAxes piv D)
 
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+local instance movingMaterialCubicOriginalHeldFormsAddCommGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (A : Submodule ℝ W) : AddCommGroup A :=
+local instance movingMaterialCubicOriginalSubspaceAddCommGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (A : Submodule ℝ W) : AddCommGroup A :=
   Module.addCommMonoidToAddCommGroup ℝ
 
 private theorem original_unfrozen_dimension (s : S) (hT : Function.Injective (materialCubicForm (T s)))
