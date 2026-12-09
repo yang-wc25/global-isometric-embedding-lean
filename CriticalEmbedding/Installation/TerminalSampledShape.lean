@@ -8840,6 +8840,65 @@ private theorem native_spent_room_raw_parameters
 
 #print axioms native_spent_room_raw_parameters
 
+section AngularEnergy
+
+open CriticalEmbedding.NewBatch06
+open scoped ComplexOrder MatrixOrder
+
+variable {k : ℕ} {ep : OpenPartialHomeomorph M Model} {Fbar : M→CriticalEmbedding.E (criticalDim n)}
+  {scale : ℝ} (N : NormalMeanChart Fibre k Fbar ep scale)
+
+private theorem native_ground_coefficient_zero {y : Model} (hy : y∈N.domain)
+    (f : StrongDual ℝ (CriticalEmbedding.E k))
+    (off : N.frame y ((InnerProductSpace.toDual ℝ (CriticalEmbedding.E k)).symm f)=0) : f=0 := by
+  have orthogonal (a : CriticalEmbedding.E (criticalDim n)) : f ((N.frame y).adjoint a)=0 := calc
+    _ = inner ℝ ((N.frame y).adjoint a) ((InnerProductSpace.toDual ℝ (CriticalEmbedding.E k)).symm f) :=
+      ((real_inner_comm _ _).trans InnerProductSpace.toDual_symm_apply).symm
+    _ = inner ℝ a (N.frame y ((InnerProductSpace.toDual ℝ (CriticalEmbedding.E k)).symm f)) :=
+      (N.frame y).adjoint_inner_left _ a
+    _ = 0 := by rw [off,inner_zero_right]
+  let read := f.toLinearMap.comp ((N.row y).toLinearMap.comp N.stress.symm.toLinearMap)
+  have vanishes : read=0 := by
+    apply (symmetricSquareRelations Model).linearMap_qext
+    apply TensorProduct.ext'
+    intro v w
+    change f (N.row y (N.stress.symm (symmetricSquareProduct Model v w)))=0
+    rw [N.shape y hy v w,map_smul,orthogonal,smul_zero]
+  apply ContinuousLinearMap.ext
+  intro a
+  obtain ⟨q,rfl⟩ := N.onto y hy a
+  have h := DFunLike.congr_fun vanishes (N.stress q)
+  change f (N.row y (N.stress.symm (N.stress q)))=0 at h
+  simpa only [LinearEquiv.symm_apply_apply] using h
+
+/-- The positive phase Gram forces some real ground vector to survive in the
+actual normal frame. Its square therefore contributes strictly positive mass. -/
+private theorem native_angular_ground_energy_pos
+    {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
+    [MeasurableSpace Z] [BorelSpace Z] {basis : Module.Basis (Fin n) ℝ Model}
+    {ξ : Model×Z→StrongDual ℝ Model} {anchor : Model×Z}
+    (G : NativeAngularField N basis (fderiv ℝ N.row) ξ anchor)
+    (p : Model×Z) (hp : p∈G.guard) : 0<N.groundEnergy p.1 (ξ p) (G.right p 0) (G.right p 1) := by
+  by_contra! small
+  change ‖G.realGround 0 p‖^2+‖G.realGround 1 p‖^2≤0 at small
+  have off (b : Fin 2) : G.realGround b p=0 := by
+    by_contra h
+    have pos := sq_pos_of_pos (norm_pos_iff.mpr h)
+    fin_cases b <;> nlinarith only [small,pos,sq_nonneg ‖G.realGround 0 p‖,sq_nonneg ‖G.realGround 1 p‖]
+  have zeroCoeff (b : Fin 2) : metricRowCoefficient (N.metric p.1) (N.row p.1)
+      (mixedStressCovector N.stress (ξ p) (G.right p b))=0 :=
+    native_ground_coefficient_zero N (G.inDomain p hp) _ (off b)
+  let pair := nativePhysicalPair N.stress (N.metric p.1) basis (N.row p.1) (fderiv ℝ N.row p.1)
+    (ξ p) (G.right p) (G.left p)
+  have last : pair.2=0 := by
+    ext i a <;> simp [pair,nativePhysicalPair,fullShapeJetTable,fullShapeJetTableFor,zeroCoeff,
+      openedRightTable,physicalRightColumns,columnsOfRealImag,Fintype.linearCombination_apply_single]
+  have positive : (phaseRowGram pair.1 pair.2).PosDef := (G.physical p hp).2.2.2.2.2.2.1
+  have diag := positive.diag_pos (i:=(0:Fin 2))
+  simpa [last,phaseRowGram] using diag
+
+end AngularEnergy
+
 open scoped ENNReal in
 /-- The elected owner supplies the angular field on its original guard, with the
 two physical covectors and Gaussian Hessian used in its primary column. -/
@@ -8954,6 +9013,131 @@ theorem native_funded_room_angular_field
   exact ⟨P,z,rfl,HEq.rfl,column.1,column.2.1,column.2.2⟩
 
 #print axioms native_funded_room_angular_field
+
+open scoped ENNReal in
+/-- Integrate the sign purchased for this stress on the same Gaussian owner.
+The physical column and its kernel projection retain that sign under the original Haar law. -/
+theorem native_funded_room_signed_primary_column
+    (one : 1≤j) (bought : RoomBook) (spent : SpentRoom bought) :
+    let history := spent.choose_spec.choose
+    ∀ (mOrd NOrd : ℕ) (centers : Tg.ids→Model) (l : ↥rg.centers),
+    let i := rg.chart l.val
+    let w := (groupedWF l.val (centers i) (starts i (centers i))).1
+    let V := w.observations
+    let room := history.choose_spec.2.2 mOrd NOrd centers l
+    ∀ (rawForce : Model→StrongDual ℝ Fibre) (hr : ContDiffOn ℝ ∞ rawForce V),
+    let oldData := (room.choose_spec.2.2 rawForce hr).choose_spec.choose_spec
+    let picked := oldData.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+    let atUpdate := picked.choose_spec.choose_spec.choose_spec.2
+    ∀ (x : Model) (hx : x∈V),
+    let gi := picked.choose x hx
+    let liftY := picked.choose_spec.choose_spec.choose x hx
+    let ticket := spent.choose_spec.choose_spec mOrd NOrd centers l rawForce hr x hx
+    ∀ (state : PhysicalIterationState (n:=n) (M:=M)) (low : ‖state.low ag centers terminalWidth‖≤r)
+      (b₀ : ℝ) (hb : 0<b₀) (h1 : b₀≤1) (hs : 2*b₀≤ag.radius) (D₀ : SymmetricTensorSection (I:=IM) (M:=M)),
+    let upd := (atUpdate state low b₀ hb h1 hs D₀).choose
+    let named := fun y : Model => let foot := (ag.chart i).symm (w.point y)
+      CriticalEmbedding.Installation.TerminalSampledShape.native_named_packet_change
+        names (ord gi) (Nrm foot) (sg.basis l.val foot) (frame gi foot)
+    let test := fun y : Model => (named y).toContinuousLinearEquiv.toContinuousLinearMap.comp (upd.row y)
+    let cells := ticket.choose_spec.2 state low b₀ hb h1 hs D₀
+    ∀ (bit : Bool) (u : Fibre) (ker : u∈(upd.row x).ker) (unit : upd.metric x u u=1),
+    let sheet := cells.choose bit u ker unit
+    let idx : HistIndex := ⟨gi,ticket.choose,bit⟩
+    let label := sheet.choose_spec.choose
+    let c := bought.choose_spec.choose_spec.choose_spec.choose idx label
+    let center := bought.choose_spec.choose idx label.val
+    let Z := NativeMarkSource 96 c.d
+    let rawY := fun y : Model => ((liftY y,u),(test y,fderiv ℝ test y))
+    let inc := fun p : Model×Z => (rawY p.1,p.2)
+    let guard := (Prod.fst ⁻¹' V) ∩ (inc ⁻¹' c.guard)
+    let ξ := fun p => center.chart (1,c.angle (inc p))
+    let offset := fun y => c.sectionPoint (rawY y)
+    let window := sheet.choose_spec.choose_spec.2.2.2.2.2.2.2.2.2.2.2.2
+    let prices := bought.choose_spec.choose_spec.choose_spec.choose_spec
+    let rad := prices.choose_spec.2.choose_spec.2.2.2.1.choose_spec.choose idx
+    let body := HistSupport idx label.val.val c.d
+    let law := HistMu idx label.val.val c.d
+    ∀ y∈window.choose, ∀ a : ℝ, 0<a → a≤rad →
+    ∀ [law.IsAddHaarMeasure], IsCompact body → 0<law body →
+    ∀ {dim : ℕ} (coordinates : (upd.row y).ker ≃L[ℝ] CriticalEmbedding.E dim),
+    ∃ hyD : y∈upd.domain, ∃ P : PhysicalMeanMenu upd y hyD body, ∃ z : Fin P.count,
+      P.dim=dim ∧ HEq P.coordinates coordinates ∧ P.law z=compactMaterialHaar body law ∧
+      (∀ θ : body, let q := (y,offset y+a • θ.val)
+        P.mark z θ=upd.complexColumnMark y (ξ q) (c.right (inc q) 0) (c.right (inc q) 1)
+          (nativeGaussianMass (markHessianForm (c.hessian (inc q))
+            (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM))) ∧
+      ∀ (v : Fibre), v∈(upd.row y).ker → ‖v-sheet.choose.val.2‖<rad →
+        0<HistSign idx*P.column z v ∧ 0<HistSign idx*upd.metric y (upd.projectMean y hyD (P.column z)) v := by
+  classical
+  intro history mOrd NOrd centers l i w V room rawForce hr oldData picked atUpdate x hx
+    gi liftY ticket state low b₀ hb h1 hs D₀ upd named test cells bit u ker unit sheet idx label c center
+    Z rawY inc guard ξ offset window prices rad body law y hy a ha har haar compact positive dim coordinates
+  have chosen := native_funded_room_angular_field
+    (Tg:=Tg) (ag:=ag) (ug:=ug) (rg:=rg) (sg:=sg) (jg:=jg)
+    (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+    (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
+    (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (names:=names) (doors:=doors)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (fund:=fund) (cap:=cap) (τ:=τ)
+    (subK:=subK) (gm:=gm) (coords:=coords) (μ:=μ) (L:=L)
+    (ord:=ord) (frame:=frame) (nom:=nom) (starts:=starts) (j:=j)
+    (ηRow:=ηRow) (r:=r) (tol:=tol) (Kname:=Kname) (qRad:=qRad) (high:=high)
+    (one:=one) (bought:=bought) (spent:=spent)
+    (mOrd:=mOrd) (NOrd:=NOrd) (centers:=centers) (l:=l) (rawForce:=rawForce) (hr:=hr)
+    (x:=x) (hx:=hx) (state:=state) (low:=low) (b₀:=b₀) (hb:=hb) (h1:=h1) (hs:=hs)
+    (D₀:=D₀) (bit:=bit) (u:=u) (ker:=ker) (unit:=unit)
+  obtain ⟨G,gGuard,right,_,hessian,atOwner⟩ := chosen
+  obtain ⟨hyD,atWidth⟩ := atOwner y hy
+  obtain ⟨maps,menu⟩ := atWidth a ha har
+  obtain ⟨P,z,hdim,hcoords,lawEq,markEq,_⟩ := menu compact (fun _ => (1:ℝ≥0)) continuous_const
+    (fun _ => (1:ℝ)) continuous_const coordinates 1
+  have sameLaw : P.law z=compactMaterialHaar body law := by simpa using lawEq
+  simp only [one_mul,mul_one] at markEq
+  refine ⟨hyD,P,z,hdim,hcoords,sameLaw,markEq,?_⟩
+  intro v hv close
+  let H := P.column z
+  let sign := HistSign idx
+  let f := fun θ : body => sign*upd.primaryIntegrand y (P.mark z θ) v
+  have sameStress : upd.stress=jg :=
+    (atUpdate state low b₀ hb h1 hs D₀).choose_spec.2.2.2.1.trans oldData.2.2.2.2.2.1
+  have radiusPos : 0<rad := (prices.choose_spec.2.choose_spec.2.2.2.1.choose_spec.choose_spec.1 idx).1
+  have strict (θ : body) : 0<f θ := by
+    let q := (y,offset y+a • θ.val)
+    have onGuard : q∈G.guard := maps θ.property
+    have energy := native_angular_ground_energy_pos upd G q onGuard
+    rw [right] at energy
+    have gaussian := nativeGaussianMass_pos _ (G.damping_definite (EuclideanSpace.equiv (Fin n) ℝ) onGuard)
+    rw [hessian] at gaussian
+    have observed : 0<sign*mixedStressCovector upd.stress (ξ q) (ξ q) v := by
+      rw [sameStress]
+      exact radiusPos.trans (window.choose_spec.2.2.2.2.2.2 y hy v close a ha.le har θ.val θ.property)
+    dsimp only [f]
+    rw [markEq θ,upd.complexColumnMark_value,ContinuousLinearMap.smul_apply,smul_eq_mul]
+    exact (mul_pos (mul_pos (mul_pos gaussian (by norm_num : 0<(1/2:ℝ))) energy) observed).trans_eq (by ring)
+  have mass : 0<P.law z univ := by
+    rw [sameLaw]
+    have m := congrArg (fun ν : Measure Z => ν univ) (compactMaterialHaar_spec body law compact).2
+    have e : (compactMaterialHaar body law) univ=law body := by
+      simpa only [Measure.map_apply measurable_subtype_coe MeasurableSet.univ,preimage_univ,Measure.restrict_apply_univ] using m
+    rw [e]
+    exact positive
+  have full : Function.support f=univ := by
+    ext θ
+    simp [Function.mem_support,(strict θ).ne']
+  have fi : Integrable f (P.law z) :=
+    ((ContinuousLinearMap.apply ℝ ℝ v).integrable_comp (P.integrable z)).const_mul sign
+  have integrated := (integral_pos_iff_support_of_nonneg (fun θ => (strict θ).le) fi).mpr
+    (by rw [full]; exact mass)
+  have actual : 0<sign*H v := by
+    change 0<sign*((∫ θ, upd.primaryIntegrand y (P.mark z θ) ∂P.law z) v)
+    rw [ContinuousLinearMap.integral_apply (P.integrable z),←integral_const_mul]
+    exact integrated
+  have orthogonal := metricKernelProjection_orthogonal (upd.metric y) (upd.row y) ((upd.metric y).symm H) v hv
+  change upd.metric y ((upd.metric y).symm H-(upd.projectMean y hyD H : Fibre)) v=0 at orthogonal
+  rw [map_sub,ContinuousLinearMap.sub_apply,ContinuousLinearEquiv.apply_symm_apply] at orthogonal
+  exact ⟨actual,(sub_eq_zero.mp orthogonal) ▸ actual⟩
+
+#print axioms native_funded_room_signed_primary_column
 
 end SpentRoomHistory
 
