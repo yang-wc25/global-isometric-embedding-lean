@@ -118,13 +118,17 @@ theorem commute (r k : ℕ) (q : Group G room (r+1) (k+1)) :
 def diagonal (n : ℕ) : Submodule ℤ ((r k : ℕ) → Group G room r k) where
   carrier := {z | ∀ r k,r+k≠n → z r k=0}
   zero_mem' _ _ _ := rfl
-  add_mem' ha hb r k h := by change _+_=0; rw [ha _ _ h,hb _ _ h,add_zero]
-  smul_mem' a _ ha r k h := by change a • _=0; rw [ha _ _ h,smul_zero]
+  add_mem' ha hb r k h := by
+    simp only [Pi.add_apply, ha r k h, hb r k h, add_zero]
+  smul_mem' a _ ha r k h := by
+    simp only [Pi.smul_apply, ha r k h, smul_zero]
 
 def boundary (n : ℕ) : diagonal G room (n+1) →ₗ[ℤ] diagonal G room n where
   toFun z := ⟨fun r k => horizontal G room r k (z.val (r+1) k)+
       ((-1:ℤ)^r) • vertical G room r k (z.val r (k+1)),by
     intro r k ne
+    change horizontal G room r k (z.val (r+1) k) +
+      ((-1:ℤ)^r) • vertical G room r k (z.val r (k+1)) = 0
     rw [z.property (r+1) k (by omega),z.property r (k+1) (by omega),map_zero,map_zero,smul_zero,add_zero]⟩
   map_add' z w := by
     apply Subtype.ext
@@ -156,7 +160,10 @@ def total : ChainComplex IntMod ℕ :=
     (fun n => ModuleCat.hom_ext (LinearMap.ext (boundary_squared G room n)))
 
 theorem total_d (n : ℕ) : (total G room).d (n+1) n=ModuleCat.ofHom (boundary G room n) :=
-  ChainComplex.of_d _ _ n
+  by
+    unfold total
+    exact ChainComplex.of_d (fun j : ℕ => ModuleCat.of ℤ (diagonal G room j))
+      (fun j : ℕ => ModuleCat.ofHom (boundary G room j)) n
 
 theorem forget_preserves (k : ℕ) (z : Raw room 0 k) (hz : z∈dropped G room 0 k) :
     NestedCarrierResolution.forgetRaw (𝟙 M) Γ k z∈inside M G k := by
