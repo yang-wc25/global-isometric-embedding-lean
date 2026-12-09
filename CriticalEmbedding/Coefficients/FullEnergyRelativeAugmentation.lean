@@ -185,8 +185,8 @@ theorem fullEnergyRelative_open : IsOpen trueGood := by
   simpa only [compl_compl] using closed.isOpen_compl
 
 theorem fullEnergyRelative_lower : RelativeCarrierResolution.BadLower trueGood Ω := by
-  let π : TopCat.of Disc ⟶ TopCat.of remaining := TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩
-  apply AmbientBasis.finiteLower_of_inclusions π Ω (fun _ _ h => h)
+  let «π» : TopCat.of Disc ⟶ TopCat.of remaining := TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩
+  apply AmbientBasis.finiteLower_of_inclusions «π» Ω (fun _ _ h => h)
   · exact fun i t ht => RealizedAtlas.open_core remaining trueGood chartAtMark coordAt guardAt i ht t.property
   · intro t U near
     obtain ⟨i,_,here,within⟩ := RealizedAtlas.box_in_neighborhood remaining trueGood chartAtMark coordAt guardAt

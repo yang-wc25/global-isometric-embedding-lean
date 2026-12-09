@@ -320,14 +320,14 @@ theorem small_resolution_isIso (k : ℕ) : IsIso (HomologicalComplex.homologyMap
 theorem marked_inclusion_isIso (k : ℕ) (bound : k≤n/20+1) :
     IsIso (HomologicalComplex.homologyMap (SignedChainComplex.mapComplex τ υ φ comm₂) k) := by
   let T₀ := full
-  let π : C(T₀.Total,Mk) := ⟨T₀.proj,T₀.isCoveringMap.continuous⟩
+  let «π» : C(T₀.Total,Mk) := ⟨T₀.proj,T₀.isCoveringMap.continuous⟩
   let flip₀ : C(T₀.Total,T₀.Total) := ⟨T₀.deck,T₀.continuous_deck⟩
-  let overBase : ∀ o,π (flip₀ o)=π o := fun _ => rfl
-  let d₀ := smallPullbackDeck z.oldRows K Rows c R π flip₀ overBase
-  let e₀ := pullbackDeck z.oldRows K Rows c R π flip₀ overBase
-  let inclusion := TopCat.ofHom (pullbackSmallEquiv z.oldRows K Rows c R π).toFun
-  let dom := MarkedPullback z.oldRows K Rows c R π
-  let little₀ := {t : dom // PullbackSmall z.oldRows K Rows c R π t}
+  let overBase : ∀ o,«π» (flip₀ o)=«π» o := fun _ => rfl
+  let d₀ := smallPullbackDeck z.oldRows K Rows c R «π» flip₀ overBase
+  let e₀ := pullbackDeck z.oldRows K Rows c R «π» flip₀ overBase
+  let inclusion := TopCat.ofHom (pullbackSmallEquiv z.oldRows K Rows c R «π»).toFun
+  let dom := MarkedPullback z.oldRows K Rows c R «π»
+  let little₀ := {t : dom // PullbackSmall z.oldRows K Rows c R «π» t}
   let A : Set little₀ := {t | (t.val.val.1.val.2.1,t.val.val.1.val.2.2)∉except}
   let B : Set dom := {t | (t.val.1.val.2.1,t.val.1.val.2.2)∉except}
   let iA : SignedExcision.Invariant d₀ A := fun _ => Iff.rfl

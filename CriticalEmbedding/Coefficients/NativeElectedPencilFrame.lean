@@ -138,8 +138,8 @@ variable (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code
 local notation "rot₀" => materialRawDecode (n := n) parameter
 local notation "electedField" => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code
   ord₄ materialRad baseField spray rot₀ time₁
-local notation "chartFourier" π => electedChartFourier «D» raw z m ρ sf θ d ds ε δ C code seed
-  ord₄ materialRad baseField spray rot₀ time₁ π
+local notation "chartFourier" «π» => electedChartFourier «D» raw z m ρ sf θ d ds ε δ C code seed
+  ord₄ materialRad baseField spray rot₀ time₁ «π»
 local notation "debit" => electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C code σ weight weak fields
   Radii ord pulseRatio terminalRatio strength
 

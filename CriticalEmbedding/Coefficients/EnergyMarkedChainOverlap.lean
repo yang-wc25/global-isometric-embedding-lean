@@ -140,12 +140,12 @@ theorem energy_marked_chain_overlap (u₁ u₂ : Pol) (H : patch a₁ u₁) (J�
         MapsTo f₀.f (neighborhood S.coord i).val (neighborhood T.coord j).val ∧
         ∀ (X : TopCat.{0}) (τ : X ⟶ X) (sq : τ ≫ τ=𝟙 X) (free : ∀ y : X,τ y≠y)
           (χ : C(X,Sheet)) (anti : ∀ y,χ (τ y)=flip (χ y))
-          (π : X ⟶ TopCat.of (Base (F := H.germ.residual) (a := p) i.s))
+          («π» : X ⟶ TopCat.of (Base (F := H.germ.residual) (a := p) i.s))
           (π' : X ⟶ TopCat.of (Base (F := J₀.germ.residual) (a := φ p) j.s))
-          (fixed : ∀ y,π (τ y)=π y) (fixed' : ∀ y,π' (τ y)=π' y)
+          (fixed : ∀ y,«π» (τ y)=«π» y) (fixed' : ∀ y,π' (τ y)=π' y)
           (w : markOrientation A₀ K (Fin mDim) (Fin cDim) μ),
           Nonempty (Comparison (move (actualMap S.coord T.coord f₀ j N)
-            (fromClass S.coord S.good τ χ anti cDim (by omega) H.dim i π fixed
+            (fromClass S.coord S.good τ χ anti cDim (by omega) H.dim i «π» fixed
               (coef a₁ u₁ H p h₁ μ hit bad w)))
             (fromClass T.coord T.good τ χ anti cDim (by omega) J₀.dim j π' fixed'
               (coef a₂ u₂ J₀ (φ p) h₂ μ hit' bad' w))) := by
@@ -161,9 +161,9 @@ theorem energy_marked_chain_overlap (u₁ u₂ : Pol) (H : patch a₁ u₁) (J�
   have bound := carrier_bounds S.coord T.coord f₀ j N
   refine ⟨fun y hy => (bound hy).1,fun y hy => S.coord.source_le hy.1,
     fun y hy => T.coord.source_le hy.1,fun y hy => (bound hy).2.2,?_⟩
-  intro X τ sq free χ anti π π' fixed fixed' w
+  intro X τ sq free χ anti «π» π' fixed fixed' w
   have comp := compare_push S.coord T.coord S.good T.good f₀ τ sq free χ anti cDim
-    (show 0<cDim by omega) H.dim J₀.dim j N π π' fixed fixed' (coef a₁ u₁ H p h₁ μ hit bad w)
+    (show 0<cDim by omega) H.dim J₀.dim j N «π» π' fixed fixed' (coef a₁ u₁ H p h₁ μ hit bad w)
   have changeClass : f₀.push cDim (coef a₁ u₁ H p h₁ μ hit bad w)=
       coef a₂ u₂ J₀ (φ p) h₂ μ hit' bad' w := law w
   rw [changeClass] at comp

@@ -177,22 +177,22 @@ theorem original_retained_orientation_homology
     (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols) (k : ℕ) (fee : k+1<n+6-(n+1-n/20)) :
     let T := NativeOptionalFramesOn.mark_orientation_atlas (M := M) (n := n) (pos := pos) (Nmin := Nmin)
       (lo := lo) (hi := hi) (f := f) (code := code) x D raw z m ρ sf θ d ds b metric ε δ C s hn inj κ frames hf hsol
-    let π : C(T.Total,Marks) := ⟨T.proj,T.isCoveringMap.continuous⟩
+    let «π» : C(T.Total,Marks) := ⟨T.proj,T.isCoveringMap.continuous⟩
     let flip : C(T.Total,T.Total) := ⟨T.deck,T.continuous_deck⟩
-    let overBase : ∀ o,π (flip o)=π o := fun _ => rfl
-    let S := smallPullbackDeck z.oldRows K Rows c R π flip overBase
-    let L := pullbackDeck z.oldRows K Rows c R π flip overBase
-    let f₀ := TopCat.ofHom (pullbackSmallEquiv z.oldRows K Rows c R π).toFun
-    let hf₀ := pullbackDeck_forward z.oldRows K Rows c R π flip overBase
-    let U : Set {v : MarkedPullback z.oldRows K Rows c R π // PullbackSmall z.oldRows K Rows c R π v} :=
+    let overBase : ∀ o,«π» (flip o)=«π» o := fun _ => rfl
+    let S := smallPullbackDeck z.oldRows K Rows c R «π» flip overBase
+    let L := pullbackDeck z.oldRows K Rows c R «π» flip overBase
+    let f₀ := TopCat.ofHom (pullbackSmallEquiv z.oldRows K Rows c R «π»).toFun
+    let hf₀ := pullbackDeck_forward z.oldRows K Rows c R «π» flip overBase
+    let U : Set {v : MarkedPullback z.oldRows K Rows c R «π» // PullbackSmall z.oldRows K Rows c R «π» v} :=
       {v | (v.val.val.1.val.2.1,v.val.val.1.val.2.2)∉Bad IdP}
-    let W : Set (MarkedPullback z.oldRows K Rows c R π) := {v | (v.val.1.val.2.1,v.val.1.val.2.2)∉Bad IdP}
+    let W : Set (MarkedPullback z.oldRows K Rows c R «π») := {v | (v.val.1.val.2.1,v.val.1.val.2.2)∉Bad IdP}
     let iU : SignedExcision.Invariant S U := fun _ => Iff.rfl
     let iW : SignedExcision.Invariant L W := fun _ => Iff.rfl
     let keep : MapsTo f₀ U W := fun _ h => h
     IsIso (signedEmbedding S U iU k) ∧ IsIso (signedEmbedding L W iW k) ∧
       IsIso (homologyMap (retainedSignedMap S L f₀ hf₀ U W iU iW keep) k) := by
-  intro T π flip overBase S L f₀ hf₀ U W iU iW keep
+  intro T «π» flip overBase S L f₀ hf₀ U W iU iW keep
   let bad : Set EnergyInc := {p | (p.val.2.1,p.val.2.2)∈Bad IdP}
   have removals := original_four_simplex_removals (M := M) (n := n) (pos := pos) (Nmin := Nmin)
     (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
@@ -201,7 +201,7 @@ theorem original_retained_orientation_homology
     removals.2.2.1
   have large : SimplexRemoval bad (n+6-(n+1-n/20)) := removals.2.2.2
   exact signed_marked_inclusion_after_removal (E := Nrm x) (V := Old x) (J := J) (O := T.Total)
-    z.oldRows K Rows c R π flip overBase bad T.isCoveringMap small large k fee
+    z.oldRows K Rows c R «π» flip overBase bad T.isCoveringMap small large k fee
 
 #print axioms signed_marked_inclusion_after_removal
 #print axioms integralDeletionIsIso
