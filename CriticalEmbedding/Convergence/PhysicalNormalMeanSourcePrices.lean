@@ -321,6 +321,66 @@ theorem physicalGridNormalMean_rowPart_observed (J : ℕ) (v : Pos) (small : (b:
     dsimp only [K₀]
     ring)
 
+/-- The same compactly placed field has the undifferentiated cell price at
+every physical point. Outside the actual grid body its value vanishes. -/
+theorem physicalGridNormalMean_rowPart_value (J : ℕ) (v : Pos) (small : (b:ℝ) ≤ 1)
+    (fit : (v:ℝ) ≤ b) (w : X → StrongDual ℝ S) (hw : ContDiffOn ℝ ∞ w D.domain)
+    (off : ∀ y ∈ D.domain, y ∉ D.support → cut y = 0)
+    {upper lower frame A B : ℝ} (row : Fin k → ℝ) (positive : 0 < lower)
+    (guard : ∀ z ∈ D.support ∩ K, normalRowEntryMap L.slope Fc cols z ∈ FirstJetClass.firstJets upper lower)
+    (rows : ∀ a, WeightedJetBound (J+1) v (D.support ∩ K) (normalizedNormalShapeRow L.slope Fc (cols a)) (row a))
+    (columns : JetBudget (J+1) v D.domain (D.support ∩ K) D.frame frame)
+    (source : WeightedJetBound (J+1) v (D.support ∩ K) w A)
+    (projection : WeightedJetBound (J+1) v (D.support ∩ K)
+      (fun z ↦ metricKernelProjection (D.metric z) (D.row z)) B)
+    (P : QuarticMeanField n M) (support : tsupport P.field ⊆ e.symm '' D.support)
+    (germ : let mask := normalMean_physical_mask_jets L o b i m (J+1) v small fit D.domain D.openDomain D.inside
+      ∀ z ∈ D.domain, P.field ∘ (e.symm : X → M) =ᶠ[𝓝 z] (D.withPrimaryDifference w cut hw mask.smooth off).position)
+    (x : M) :
+    ‖P.field x‖ ≤ normalMeanOccupiedPrice (e.symm '' (D.support ∩ K)) x
+      ((normalMeanChartPrice L J:ℝ)*(normalMeanGeometryPrice n J lower (∑ a,row a) frame*
+        ((2:ℝ)^(J+1)*(carrierObservationCutoffPrice L.atlas (J+1):ℝ))*‖normalMeanStressReader D.stress‖)*
+        (A+2^(J+1)*A*B)) := by
+  classical
+  let Z := D.support ∩ K
+  have inside : Z ⊆ D.domain := Set.inter_subset_left.trans D.buffered
+  let mask := normalMean_physical_mask_jets L o b i m (J+1) v small fit D.domain D.openDomain D.inside
+  let C := physicalGridNormalMean L o b i m D w hw mask.smooth off
+  have placed := placedNormalMean_grid_support L o b i m D w hw mask.smooth off P support germ
+  by_cases hit : x ∈ e.symm '' (D.support ∩ K)
+  · simp only [normalMeanOccupiedPrice,if_pos hit]
+    obtain ⟨y,hy,rfl⟩ := hit
+    have maskJet : ForcingJet (J+1) v D.domain Z cut (carrierObservationCutoffPrice L.atlas (J+1)) :=
+      ⟨mask.smooth,mask.budget.1,mask.budget.2.1,fun j hj z hz ↦ mask.budget.2.2 j hj z (inside hz)⟩
+    have difference : ForcingJet (J+1) v D.domain Z w A := ⟨hw,hw.of_le (by simp),source⟩
+    have forcing := ForcingJet.neg D.openDomain inside (ForcingJet.product D.openDomain inside maskJet difference)
+    have jets := RealizedNormalMean.placed_rowPart_native_jets_on_samples C inside row positive
+      guard rows columns forcing.budget.2 projection P placed.2.2
+    let cutFee : ℝ := (2:ℝ)^(J+1)*(carrierObservationCutoffPrice L.atlas (J+1):ℝ)
+    let fee : ℝ := (normalMeanGeometryPrice n J lower (∑ a,row a) frame*cutFee*‖normalMeanStressReader D.stress‖)*
+      (A+2^(J+1)*A*B)
+    have value : ‖P.field (e.symm y)‖ ≤ fee := by
+      have bound := jets.1.budget.2.2 0 (Nat.zero_le _) y hy
+      simp only [pow_zero,one_mul,norm_iteratedFDeriv_zero,Function.comp_apply] at bound
+      refine bound.trans_eq ?_
+      let K₀ : ℝ := cutFee*A
+      change 2^(J+1)*(2^(J+1)*frame*1)*halfCoefficientJetBudget (J+1) lower
+        (‖bilinearEntries n‖*∑ a,row a)
+        (‖bilinearEntries n‖*(‖normalMeanStressReader D.stress‖*(K₀+2^(J+1)*K₀*B))) = fee
+      dsimp only [K₀,fee,cutFee]
+      unfold normalMeanGeometryPrice halfCoefficientJetBudget
+      ring
+    calc
+      _ ≤ fee := value
+      _ ≤ (normalMeanChartPrice L J:ℝ)*fee := by
+        simpa only [one_mul] using mul_le_mul_of_nonneg_right
+          (one_le_normalMeanChartPrice L J) ((norm_nonneg _).trans value)
+      _ = _ := by dsimp only [fee,cutFee]; ring
+  · have zero : P.field x = 0 := by
+      by_contra nonzero
+      exact hit (placed.1 (subset_tsupport P.field nonzero))
+    simp only [normalMeanOccupiedPrice,if_neg hit,zero,norm_zero,le_rfl]
+
 /-- The original quantities at a single cell and a single material
 mean. Geometry and the uncut stress covector are priced separately.
 The full derivative table of the cut product is produced below. -/
@@ -744,6 +804,88 @@ theorem materialGridMeanJets_of_physicalGrid_rowPart
     simp only [p,normalMeanOccupiedPrice,if_neg hit,zero_div,le_rfl]
 
 include enough in
+/-- The values of the same placed fields obey the purchased mean price at
+every physical point. The sum counts the occupied cells and the source
+multiplicity of each cell. -/
+theorem physicalGridNormalMean_rowPart_value_sum
+    (carry : ∀ i, tsupport (site.atlas.part i) ⊆ site.window i)
+    (w : Fin count → X → StrongDual ℝ S) (hw : ∀ a, ContDiffOn ℝ ∞ (w a) (D a).domain)
+    (off : ∀ a z, z ∈ (D a).domain → z ∉ (D a).support → ownerCut a z = 0)
+    (supports : ∀ a, tsupport (means a).field ⊆ ((L).chart (own a)).symm '' (D a).support)
+    (germs : ∀ a z, z ∈ (D a).domain → (means a).field ∘ (((L).chart (own a)).symm : X → M) =ᶠ[𝓝 z]
+      ((D a).withPrimaryDifference (w a) (ownerCut a) (hw a) (mask a).smooth (off a)).position)
+    (upper A B : Fin count → ℝ) (row : (a : Fin count) → Fin (rank a) → ℝ)
+    (guards : ∀ a z, z ∈ sampleSet a → normalRowEntryMap (L).slope (gridFc a) (gridCols a) z ∈
+      FirstJetClass.firstJets (upper a) (prices l).reserve)
+    (rows : ∀ a t, WeightedJetBound (J+1) v (sampleSet a)
+      (normalizedNormalShapeRow (L).slope (gridFc a) (gridCols a t)) (row a t))
+    (columns : ∀ a, JetBudget (J+1) v (D a).domain (sampleSet a) (D a).frame (prices l).frame)
+    (source : ∀ a, WeightedJetBound (J+1) v (sampleSet a) (w a) (A a))
+    (projection : ∀ a, WeightedJetBound (J+1) v (sampleSet a)
+      (fun z ↦ metricKernelProjection ((D a).metric z) ((D a).row z)) (B a))
+    (rowCap : ∀ a, ∑ t,row a t ≤ (prices l).rows)
+    (stress : ∀ a, ‖normalMeanStressReader (D a).stress‖ ≤ (prices l).stress)
+    (many : ∀ c, (Finset.univ.filter (fun a ↦ slot a = c)).card ≤ (prices l).components)
+    (primitive : ∀ a, A a+2^(J+1)*A a*B a ≤
+      (unit:ℝ)*site.amplitude^(-((prices l).loss:ℝ)*τ)*(L).δ^expo) :
+    ∀ x : M, (∑ a, ‖(means a).field x‖) ≤
+      (((raw₀).mean l).coefficient:ℝ)*site.amplitude^(-(((raw₀).mean l).loss:ℝ)*τ)*(L).δ^expo := by
+  classical
+  intro x
+  let body := fun a : Fin count ↦ ((L).chart (own a)).symm '' sampleSet a
+  let partition := physicalGridPartition site.atlas site.center site.scale o b box enough
+  let debit := fun a ↦ A a+2^(J+1)*A a*B a
+  let T : ℝ := normalMeanChartPrice L J
+  let geo := normalMeanGeometryPrice n J (prices l).reserve (prices l).rows (prices l).frame
+  let cutFee := (2:ℝ)^(J+1)*(carrierObservationCutoffPrice site.atlas (J+1):ℝ)
+  let tariff := T*(geo*cutFee*(prices l).stress)
+  let single := (unit:ℝ)*site.amplitude^(-((prices l).loss:ℝ)*τ)*(L).δ^expo
+  have geo0 : 0 ≤ geo := normalMeanGeometryPrice_nonneg (prices l).rows.2 (prices l).frame.2
+  have cut0 : 0 ≤ cutFee := mul_nonneg (by positivity) (carrierObservationCutoffPrice site.atlas (J+1)).2
+  have tariff0 : 0 ≤ tariff := mul_nonneg (normalMeanChartPrice L J).2
+    (mul_nonneg (mul_nonneg geo0 cut0) (prices l).stress.2)
+  have debit0 (a) : 0 ≤ debit a := add_nonneg (source a).1 (mul_nonneg
+    (mul_nonneg (by positivity) (source a).1) (projection a).1)
+  have single0 : 0 ≤ single := mul_nonneg (mul_nonneg unit.2 (Real.rpow_nonneg site.positive.le _))
+    (Real.rpow_nonneg (Real.rpow_nonneg site.positive.le _) _)
+  have carried (a) (hit : x ∈ body a) : slot a ∈ partition.fintsupport x := by
+    apply (partition.mem_fintsupport_iff x _).mpr
+    have subset : body a ⊆ tsupport (physicalGridMask site.atlas site.center site.scale o b (own a) (idx a)) := by
+      rw [← physicalGridSourceBody_inverse_image L o b (own a) (idx a)]
+      exact image_mono Set.inter_subset_right
+    exact subset hit
+  have fiber c : ∑ a ∈ Finset.univ.filter (fun a ↦ slot a = c),debit a ≤ ((prices l).components:ℝ)*single :=
+    normalMean_source_fiber_bound slot c debit single single0 _ (many c) (fun a _ ↦ primitive a)
+  let localFee := fun a ↦ T*(normalMeanGeometryPrice n J (prices l).reserve (∑ t,row a t)
+    (prices l).frame*cutFee*‖normalMeanStressReader (D a).stress‖)*debit a
+  have each (a : Fin count) : localFee a ≤ tariff*debit a := by
+    have geoCap : normalMeanGeometryPrice n J (prices l).reserve (∑ t,row a t) (prices l).frame ≤ geo :=
+      normalMeanGeometryPrice_mono (prices l).reserve.property le_rfl
+        (Finset.sum_nonneg (fun t _ ↦ (rows a t).1)) (rowCap a) (prices l).frame.2 le_rfl
+    have rateCap := mul_le_mul_of_nonneg_left
+      (mul_le_mul (mul_le_mul_of_nonneg_right geoCap cut0) (stress a) (norm_nonneg _) (mul_nonneg geo0 cut0))
+      (normalMeanChartPrice L J).2
+    exact mul_le_mul_of_nonneg_right rateCap (debit0 a)
+  have localValues (a : Fin count) : ‖(means a).field x‖ ≤ normalMeanOccupiedPrice (body a) x (localFee a) :=
+    physicalGridNormalMean_rowPart_value L o b (own a) (idx a) (D a) J v small fit
+      (w a) (hw a) (off a) (row a) (prices l).reserve.property (guards a) (rows a) (columns a)
+      (source a) (projection a) (means a) (supports a) (germs a) x
+  have sum := normalMean_sum_by_cells slot (partition.fintsupport x) body x carried
+    localFee debit tariff (((prices l).components:ℝ)*single) tariff0 debit0 each (fun c _ ↦ fiber c)
+  have card := (physicalGridPartition_spec site.atlas site.center site.scale o b box enough).2.2.1 x
+  calc
+    _ ≤ ∑ a,normalMeanOccupiedPrice (body a) x (localFee a) := Finset.sum_le_sum (fun a _ ↦ localValues a)
+    _ ≤ ((partition.fintsupport x).card:ℝ)*(tariff*(((prices l).components:ℝ)*single)) := sum
+    _ ≤ ((Fintype.card ι*2^n:ℕ):ℝ)*(tariff*(((prices l).components:ℝ)*single)) :=
+      mul_le_mul_of_nonneg_right (by exact_mod_cast card)
+        (mul_nonneg tariff0 (mul_nonneg (Nat.cast_nonneg _) single0))
+    _ = _ := by
+      dsimp only [tariff,T,geo,cutFee,single,NativeGridSeedCosts.withGridNormalMeans,PhysicalNormalMeanPrices.rate,
+        normalMeanChartPrice]
+      push_cast
+      ring
+
+include enough in
 /-- Place the grid means of the given covectors and pay their velocities.
 The same fields realize the original chart positions and the strain of
 the covectors after subtracting their values on the metric row kernels. -/
@@ -810,6 +952,58 @@ theorem exists_placed_physicalGrid_rowPart_meanJets
       upper A B row guards rows columns source projection rowCap stress many primitive
 
 include enough in
+/-- The same placed grid means realize their local row readings, their
+purchased velocity jets and the global sum of their position norms. -/
+theorem exists_placed_physicalGrid_rowPart_meanJets_with_position
+    (width : site.exponent = blockExponent r+2*(P₀).β)
+    (carry : ∀ i, tsupport (site.atlas.part i) ⊆ site.window i)
+    (w : Fin count → X → StrongDual ℝ S) (hw : ∀ a, ContDiffOn ℝ ∞ (w a) (D a).domain)
+    (off : ∀ a z, z ∈ (D a).domain → z ∉ (D a).support → ownerCut a z = 0)
+    (upper A B : Fin count → ℝ) (row : (a : Fin count) → Fin (rank a) → ℝ)
+    (guards : ∀ a z, z ∈ sampleSet a → normalRowEntryMap (L).slope (gridFc a) (gridCols a) z ∈
+      FirstJetClass.firstJets (upper a) (prices l).reserve)
+    (rows : ∀ a t, WeightedJetBound (J+1) v (sampleSet a)
+      (normalizedNormalShapeRow (L).slope (gridFc a) (gridCols a t)) (row a t))
+    (columns : ∀ a, JetBudget (J+1) v (D a).domain (sampleSet a) (D a).frame (prices l).frame)
+    (source : ∀ a, WeightedJetBound (J+1) v (sampleSet a) (w a) (A a))
+    (projection : ∀ a, WeightedJetBound (J+1) v (sampleSet a)
+      (fun z ↦ metricKernelProjection ((D a).metric z) ((D a).row z)) (B a))
+    (rowCap : ∀ a, ∑ t,row a t ≤ (prices l).rows)
+    (stress : ∀ a, ‖normalMeanStressReader (D a).stress‖ ≤ (prices l).stress)
+    (many : ∀ c, (Finset.univ.filter (fun a ↦ slot a = c)).card ≤ (prices l).components)
+    (primitive : ∀ a, A a+2^(J+1)*A a*B a ≤
+      (unit:ℝ)*site.amplitude^(-((prices l).loss:ℝ)*τ)*(L).δ^expo) :
+    let C := fun a : Fin count ↦ physicalGridNormalMean L o b (own a) (idx a) (D a)
+      (w a) (hw a) (mask a).smooth (off a)
+    let read := fun (a : Fin count) (u t y : X) ↦
+      let ξ := (D a).stress.symm (symmetricSquareProduct X u t)
+      -(ownerCut a y*(w a y ξ-w a y (metricKernelProjection ((D a).metric y) ((D a).row y) ξ)))
+    ∃ means : Fin count → QuarticMeanField n M,
+      (∀ a, tsupport (means a).field ⊆ ((L).chart (own a)).symm '' sampleSet a ∧
+        (∀ y ∈ (D a).domain, (means a).field ∘ (((L).chart (own a)).symm : X → M) =ᶠ[𝓝 y] (C a).position) ∧
+        NormalMeanReading (L).G ((L).chart (own a)) (L).slope (means a) (D a).domain (read a) ∧
+        ∀ y ∈ (D a).domain, ∀ u t : X, quarticPacketComponent ((L).chart (own a)) u t
+          (linearStrain (I := IM) (L).slope (L).G (means a).field) y = read a u t y) ∧
+      MaterialGridMeanJets (q := q) j β basis site phase wave r m rates raw₀ l.castSucc means ∧
+      ∀ x : M, (∑ a, ‖(means a).field x‖) ≤
+        (((raw₀).mean l).coefficient:ℝ)*site.amplitude^(-(((raw₀).mean l).loss:ℝ)*τ)*(L).δ^expo := by
+  classical
+  intro C read
+  obtain ⟨means,placed,velocity⟩ := exists_placed_physicalGrid_rowPart_meanJets (q := q)
+    (j := j) (β := β) (basis := basis) (site := site) (phase := phase) (wave := wave)
+    (r := r) (m := m) (rates := rates) (raw := raw) (prices := prices) (o := o) (b := b)
+    (box := box) (enough := enough) (l := l) (count := count) (slot := slot) (rank := rank)
+    (D := D) (small := small) (fit := fit) width carry w hw off upper A B row
+    guards rows columns source projection rowCap stress many primitive
+  refine ⟨means,placed,velocity,?_⟩
+  exact physicalGridNormalMean_rowPart_value_sum (q := q) (j := j) (β := β) (basis := basis)
+    (site := site) (phase := phase) (wave := wave) (r := r) (m := m) (rates := rates) (raw := raw)
+    (prices := prices) (o := o) (b := b) (box := box) (enough := enough) (l := l) (count := count)
+    (means := means) (slot := slot) (rank := rank) (D := D) (small := small) (fit := fit)
+    carry w hw off (fun a ↦ (placed a).1.trans (image_mono Set.inter_subset_left))
+    (fun a ↦ (placed a).2.1) upper A B row guards rows columns source projection rowCap stress many primitive
+
+include enough in
 /-- Build and place the means from the actual physical geometry at the
 coarse width. The frame price is the product of the two original operator
 prices; no preconstructed mean chart or placed position is required. -/
@@ -821,9 +1015,10 @@ theorem exists_placed_physicalSourceRow_meanJets
     (buffered : ∀ a, cellSet a ⊆ Ω a)
     (frame : (a : Fin count) → X → E (rank a) →L[ℝ] Y)
     (strength : (a : Fin count) → X → E (rank a) →L[ℝ] E (rank a))
-    (Δ cG G₀ R₀ R_B : Fin count → ℝ) (F₀ E₀ : Fin count → ℝ≥0)
+    (Δ cG G₀ R_B : Fin count → ℝ) (R₀ F₀ E₀ : Fin count → ℝ≥0)
     (geometry : ∀ a, PhysicalSourceRowGeometry j (L).slope (gridFc a) (frame a) (strength a)
       (Ω a) (cellSet a) v (Δ a) (J+1) (cG a) (G₀ a) (R₀ a) (R_B a) (F₀ a) (E₀ a))
+    (smallDelta : ∀ a, Δ a ≤ 1)
     (frameCap : ∀ a, (2:ℝ)^(J+1)*(F₀ a:ℝ)*(E₀ a:ℝ) ≤ (prices l).frame)
     (w : Fin count → X → StrongDual ℝ S) (hw : ∀ a, ContDiffOn ℝ ∞ (w a) (Ω a))
     (rowZero : Fin count → ℝ≥0)
@@ -831,15 +1026,13 @@ theorem exists_placed_physicalSourceRow_meanJets
       ‖normalizedNormalShapeRow (L).slope (gridFc a) (physicalShapeColumns (frame a) (strength a) t) z‖ ≤ rowZero a)
     (floor : ∀ a z, z ∈ Ω a → ∀ t : E (rank a), (prices l).reserve*‖t‖ ≤
       ‖normalRowSynthesis (L).slope (gridFc a) (physicalShapeColumns (frame a) (strength a)) z t‖)
-    (A B : Fin count → ℝ)
+    (A : Fin count → ℝ)
     (source : ∀ a, WeightedJetBound (J+1) v (cellSet a) (w a) (A a))
-    (projection : ∀ a, WeightedJetBound (J+1) v (cellSet a)
-      (fun z ↦ metricKernelProjection (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv
-        (physicalMaterialShapeRow j (L).slope (gridFc a) (frame a) (strength a) z)) (B a))
-    (rowCap : ∀ a, (rank a:ℝ)*max (rowZero a:ℝ) (R₀ a*Δ a) ≤ (prices l).rows)
+    (rowCap : ∀ a, (rank a:ℝ)*max (rowZero a:ℝ) ((R₀ a:ℝ)*Δ a) ≤ (prices l).rows)
     (stress : ‖normalMeanStressReader j‖ ≤ (prices l).stress)
     (many : ∀ c, (Finset.univ.filter (fun a ↦ slot a = c)).card ≤ (prices l).components)
-    (primitive : ∀ a, A a+2^(J+1)*A a*B a ≤
+    (primitive : ∀ a, A a+2^(J+1)*A a*
+      (physicalRieszProjectionPrice (k := rank a) j (J+1) (R₀ a) (R_B a):ℝ) ≤
       (unit:ℝ)*site.amplitude^(-((prices l).loss:ℝ)*τ)*(L).δ^expo) :
     let charts := fun a ↦ physicalSourceRowNormalMeanChart L o b (own a) (idx a) j (Ω a)
       (openDomain a) (inside a) (buffered a) (frame a) (strength a) (geometry a)
@@ -863,7 +1056,14 @@ theorem exists_placed_physicalSourceRow_meanJets
       MaterialGridMeanJets (q := q) j β basis site phase wave r m rates raw₀ l.castSucc means := by
   classical
   intro charts cuts outside C read
-  let row := fun (a : Fin count) (_ : Fin (rank a)) ↦ max (rowZero a:ℝ) (R₀ a*Δ a)
+  let B := fun a ↦ (physicalRieszProjectionPrice (k := rank a) j (J+1) (R₀ a) (R_B a):ℝ)
+  have projection (a) : WeightedJetBound (J+1) v (cellSet a)
+      (fun z ↦ metricKernelProjection (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv
+        (physicalMaterialShapeRow j (L).slope (gridFc a) (frame a) (strength a) z)) (B a) :=
+    physicalRieszProjectionPrice_spec (k := rank a) j (J+1) (R₀ a) (R_B a) v (Ω a) (cellSet a)
+      (L).slope (Δ a) (cG a) (G₀ a) (F₀ a) (E₀ a) (gridFc a) (frame a) (strength a)
+      (openDomain a) (buffered a) (smallDelta a) (geometry a)
+  let row := fun (a : Fin count) (_ : Fin (rank a)) ↦ max (rowZero a:ℝ) ((R₀ a:ℝ)*Δ a)
   let upper := fun a ↦ ‖bilinearEntries n‖*∑ _ : Fin (rank a),(rowZero a:ℝ)
   have shapes (a) : PhysicalShapeRowSource (L).slope (prices l).reserve (gridFc a)
       (frame a) (strength a) (Ω a) :=
@@ -907,6 +1107,9 @@ end Consumer
 #print axioms exists_placed_physicalGrid_rowPart_meanJets
 #print axioms physicalSourceRowNormalMeanChart
 #print axioms exists_placed_physicalSourceRow_meanJets
+#print axioms physicalGridNormalMean_rowPart_value
+#print axioms physicalGridNormalMean_rowPart_value_sum
+#print axioms exists_placed_physicalGrid_rowPart_meanJets_with_position
 end CriticalEmbedding.Convergence
 end
 
