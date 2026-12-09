@@ -115,30 +115,30 @@ theorem physical_chart_prefix_series {O : Set Z} (hO : IsOpen O)
   obtain ⟨smooth, identity, _⟩ := smooth_series_on_of_eventual_scaled_bound hO U t reg hs est
   refine ⟨first.add smooth, ?_⟩
   intro k
-  let D := fun j ↦ iteratedFDerivWithin ℝ k (U j) O
+  let derivativeTerm := fun j ↦ iteratedFDerivWithin ℝ k (U j) O
   obtain ⟨C,J,late⟩ := est k
   let K := max 0 C
-  have bound (j : ℕ) (hj : J ≤ j) (z : Z) (hz : z ∈ O) : ‖D j z‖ ≤ K*t j :=
+  have bound (j : ℕ) (hj : J ≤ j) (z : Z) (hz : z ∈ O) : ‖derivativeTerm j z‖ ≤ K*t j :=
     (late j hj z hz).trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (ht j))
-  have normBound : ∀ᶠ j in atTop, ∀ z ∈ O, ‖‖D j z‖‖ ≤ K*t j :=
+  have normBound : ∀ᶠ j in atTop, ∀ z ∈ O, ‖‖derivativeTerm j z‖‖ ≤ K*t j :=
     eventually_atTop.mpr ⟨J, fun j hj z hz ↦ by simpa only [norm_norm] using bound j hj z hz⟩
-  have absSum (z : Z) (hz : z ∈ O) : Summable (fun j ↦ ‖D j z‖) :=
+  have absSum (z : Z) (hz : z ∈ O) : Summable (fun j ↦ ‖derivativeTerm j z‖) :=
     Summable.of_norm_bounded_eventually_nat (hs.mul_left K) (normBound.mono fun j hj ↦ hj z hz)
   have final (z : Z) (hz : z ∈ O) : iteratedFDerivWithin ℝ k P O z =
-      iteratedFDerivWithin ℝ k (F 0) O z + ∑' j, D j z := by
+      iteratedFDerivWithin ℝ k (F 0) O z + ∑' j, derivativeTerm j z := by
     rw [show P = F 0 + (fun y ↦ ∑' j, U j y) from rfl,
       iteratedFDerivWithin_add_apply ((first z hz).of_le (by simp)) ((smooth z hz).of_le (by simp)) hO.uniqueDiffOn hz,
       identity k z hz]
   have partialJet (N : ℕ) (z : Z) (hz : z ∈ O) : iteratedFDerivWithin ℝ k (F N) O z =
-      iteratedFDerivWithin ℝ k (F 0) O z + ∑ j ∈ Finset.range N, D j z := by
+      iteratedFDerivWithin ℝ k (F 0) O z + ∑ j ∈ Finset.range N, derivativeTerm j z := by
     have hpartial : ContDiffWithinAt ℝ k (fun y ↦ ∑ j ∈ Finset.range N, U j y) O z :=
       ContDiffWithinAt.sum (s := Finset.range N) (f := U) (fun j _ ↦ (reg j z hz).of_le (by simp))
     have repr : F N = F 0 + (fun y ↦ ∑ j ∈ Finset.range N, U j y) :=
       Endpoint.actualIterate_eq_partialSum F U step N
     rw [repr, iteratedFDerivWithin_add_apply ((first z hz).of_le (by simp)) hpartial hO.uniqueDiffOn hz,
       iteratedFDerivWithin_fun_sum_apply hO.uniqueDiffOn hz (fun j _ ↦ (reg j z hz).of_le (by simp))]
-  have jetUniform : TendstoUniformlyOn (fun N z ↦ ∑ j ∈ Finset.range N, D j z)
-      (fun z ↦ ∑' j, D j z) atTop O :=
+  have jetUniform : TendstoUniformlyOn (fun N z ↦ ∑ j ∈ Finset.range N, derivativeTerm j z)
+      (fun z ↦ ∑' j, derivativeTerm j z) atTop O :=
     tendstoUniformlyOn_tsum_nat_eventually (hs.mul_left K) (eventually_atTop.mpr ⟨J, bound⟩)
   refine ⟨absSum, tendstoUniformlyOn_tsum_nat_eventually (hs.mul_left K) normBound, final, ?_, K,
     le_max_left _ _, J, ?_⟩
@@ -152,7 +152,7 @@ theorem physical_chart_prefix_series {O : Set Z} (hO : IsOpen O)
   · intro N hN z hz
     have split := (absSum z hz).of_norm.sum_add_tsum_nat_add N
     have diff : iteratedFDerivWithin ℝ k P O z - iteratedFDerivWithin ℝ k (F N) O z =
-        ∑' l, D (l+N) z := by rw [final z hz, partialJet N z hz, ← split]; abel
+        ∑' l, derivativeTerm (l+N) z := by rw [final z hz, partialJet N z hz, ← split]; abel
     rw [diff]
     have tails := (summable_nat_add_iff N).mpr (absSum z hz)
     have big := (summable_nat_add_iff N).mpr hs
@@ -235,8 +235,8 @@ private theorem physical_height_prefix_and_tail {M : Type*} [TopologicalSpace M]
     exact (cp N x y hy).trans
       (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (htail N) hc) (hd x y))
 
-variable {n : ℕ} {M ι : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
-  [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype ι] [CompactSpace M] [T2Space M]
+variable {n : ℕ} {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype «ι»] [CompactSpace M] [T2Space M]
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,X)
@@ -246,8 +246,8 @@ local notation "State" => PhysicalIterationState (n := n) (M := M)
 /-- Restrict each analytic budget by the installed amplitude. The cap at grade zero
 still pays this same amplitude, and every subsequent request meets both bounds
 used by the material producer on the installed map. -/
-theorem quarticReturnAvailable_at_installed_amplitude (A : BufferedScalarAtlas ι n M)
-    (B : Endpoint.PhysicalTransferBlocks A) (c : ι → X) (s : {v : ℝ // 0 < v})
+theorem quarticReturnAvailable_at_installed_amplitude (A : BufferedScalarAtlas «ι» n M)
+    (B : Endpoint.PhysicalTransferBlocks A) (c : «ι» → X) (s : {v : ℝ // 0 < v})
     (hs : (s : ℝ) ≤ 1) (g : Reference.Draft.Metric n M) (F : M → Y) (σ : ℝ)
     (β budget : ℕ → ℝ) (paid : ∀ r, 0 < budget r) (ρ : ℝ) (hρ : 0 < ρ)
     (h : ℝ) (positive : 0 < h) (entered : h ≤ Endpoint.finiteExitCap A B budget ρ hρ 0)
@@ -258,10 +258,14 @@ theorem quarticReturnAvailable_at_installed_amplitude (A : BufferedScalarAtlas �
     (∀ r, 0 < clipped r) ∧ h ≤ Endpoint.finiteExitCap A B clipped ρ hρ 0 ∧
       Endpoint.QuarticReturnAvailable A c s hs B.block g F σ β (Endpoint.finiteExitCap A B clipped ρ hρ) ρ := by
   intro clipped
+  have pull (a b c d : ℝ) :
+      min (min (min (min a h) b) c) d = min (min (min (min a b) c) d) h := by
+    simp only [min_assoc, min_left_comm, min_comm]
   have cap (r : ℕ) : Endpoint.finiteExitCap A B clipped ρ hρ r =
       min (Endpoint.finiteExitCap A B budget ρ hρ r) h := by
-    simp only [clipped, Endpoint.finiteExitCap, Endpoint.localConstructionCap,
-      Endpoint.PhysicalTransferBlocks.analyticCap, physicalUniformThreshold, min_assoc, min_left_comm, min_comm]
+    dsimp only [clipped, Endpoint.finiteExitCap, Endpoint.localConstructionCap,
+      Endpoint.PhysicalTransferBlocks.analyticCap, physicalUniformThreshold]
+    exact pull (budget r) _ _ _
   refine ⟨fun r ↦ lt_min (paid r) positive, ?_, ?_⟩
   · rw [cap]
     exact le_min entered le_rfl
@@ -322,12 +326,12 @@ private theorem run_charts_of_block_jets (F U : ℕ → M → Y) (step : ∀ j x
 All orders converge to its derivatives on each preferred chart. Its finite
 prefixes and the limit retain the height margins with the stated tail costs. -/
 theorem physicalRunConvergence_of_physical_run_with_metric
-    (A : BufferedScalarAtlas ι n M) (B : ℕ → TransferBlock) (g auxiliary : Reference.Draft.Metric n M)
+    (A : BufferedScalarAtlas «ι» n M) (B : ℕ → TransferBlock) (g auxiliary : Reference.Draft.Metric n M)
     (Fstar : M → Y) (hstar : ContMDiff IM IY ∞ Fstar)
     (grades : ∀ r, (B r).grade = Checks.outputGrade (blockExponent r)) (heps : ∀ r, (B r).ε = blockExponent r/2048)
     (β threshold : ℕ → ℝ) (hβ0 : ∀ r, 0 ≤ β r) (hβ : ∀ r, 2*β r ≤ blockExponent r/4096)
     (ρ : ℝ) (hρ : 0 < ρ) (under : ∀ r, threshold r ≤ movementThreshold (B r).velocityPrice ρ hρ r)
-    (c : ι → X) (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1) (μ : ℝ) (hμ : 0 < μ) (hμ1 : μ ≤ 1)
+    (c : «ι» → X) (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1) (μ : ℝ) (hμ : 0 < μ) (hμ1 : μ ≤ 1)
     (entry : ℕ → ℕ) (hzero : entry 0 = 0) (strict : StrictMono entry)
     (start : State) (state : ℕ → State) (hstart : state 0 = start)
     (legal : ∀ j, PhysicalFiniteStep A c s hs B g Fstar ((s : ℝ)*μ) β threshold ρ
@@ -444,12 +448,12 @@ theorem physicalRunConvergence_of_physical_run_with_metric
 
 /-- The chart and height conclusions of the same prescribed-metric run. -/
 theorem physicalRunConvergence_of_physical_run
-    (A : BufferedScalarAtlas ι n M) (B : ℕ → TransferBlock) (g auxiliary : Reference.Draft.Metric n M)
+    (A : BufferedScalarAtlas «ι» n M) (B : ℕ → TransferBlock) (g auxiliary : Reference.Draft.Metric n M)
     (Fstar : M → Y) (hstar : ContMDiff IM IY ∞ Fstar)
     (grades : ∀ r, (B r).grade = Checks.outputGrade (blockExponent r)) (heps : ∀ r, (B r).ε = blockExponent r/2048)
     (β threshold : ℕ → ℝ) (hβ0 : ∀ r, 0 ≤ β r) (hβ : ∀ r, 2*β r ≤ blockExponent r/4096)
     (ρ : ℝ) (hρ : 0 < ρ) (under : ∀ r, threshold r ≤ movementThreshold (B r).velocityPrice ρ hρ r)
-    (c : ι → X) (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1) (μ : ℝ) (hμ : 0 < μ) (hμ1 : μ ≤ 1)
+    (c : «ι» → X) (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1) (μ : ℝ) (hμ : 0 < μ) (hμ1 : μ ≤ 1)
     (entry : ℕ → ℕ) (hzero : entry 0 = 0) (strict : StrictMono entry)
     (start : State) (state : ℕ → State) (hstart : state 0 = start)
     (legal : ∀ j, PhysicalFiniteStep A c s hs B g Fstar ((s : ℝ)*μ) β threshold ρ
@@ -478,7 +482,7 @@ theorem physicalRunConvergence_of_physical_run
 /-- Choose the movement radius before the blocks and realize the guarded quartic solve.
 The metric, all chart derivatives and the height tails belong to the resulting history. -/
 theorem exists_guarded_quartic_run_with_metric {a : ℕ}
-    (A : BufferedScalarAtlas ι n M) (hA : ∀ i w, |A.cutoff i w| ≤ 1)
+    (A : BufferedScalarAtlas «ι» n M) (hA : ∀ i w, |A.cutoff i w| ≤ 1)
     (g auxiliary : Reference.Draft.Metric n M) (project : Y →L[ℝ] E a) (H : M → E a)
     (hH : ContMDiff IM 𝓘(ℝ,E a) 1 H) (injective : Function.Injective H)
     (immersion : ∀ x, Function.Injective (mfderiv IM 𝓘(ℝ,E a) H x)) :
@@ -490,7 +494,7 @@ theorem exists_guarded_quartic_run_with_metric {a : ℕ}
         (heps : ∀ r, (B r).ε = blockExponent r/2048)
         (β analytic : ℕ → ℝ) (ha : ∀ r, 0 < analytic r) (hβ0 : ∀ r, 0 ≤ β r)
         (hβ : ∀ r, 2*β r ≤ blockExponent r/4096)
-        (c : ι → X) (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1)
+        (c : «ι» → X) (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1)
         (observe : ∀ r i z, z ∈ A.observationSet c s i → ExitObservation
           (TransferAtlas.ofBufferedScalarAtlas A c s hs) (B r) (B (r+1)).grade (A.nativeCharts c s i) z)
         (μ : ℝ) (hμ : 0 < μ) (hμ1 : μ ≤ 1) (Fstar : M → Y) (smooth : ContMDiff IM IY ∞ Fstar)
@@ -536,7 +540,7 @@ theorem exists_guarded_quartic_run_with_metric {a : ℕ}
   let σ := (s : ℝ)*μ
   let threshold := physicalUniformThreshold A B analytic ρ hρ
   let start : State := PhysicalIterationState.first h hp hsmall
-  obtain ⟨entry,state,zero,strict,initial,legal,near,_⟩ :=
+  obtain ⟨entry,state,zero,strict,initial,legal,lowBound,_⟩ :=
     generate ρ hρ allowed B grades heps β analytic ha hβ0 hβ c s hs observe μ hμ hμ1 Fstar smooth
       installed relative h hp hsmall entrance solve
   have under (r : ℕ) : threshold r ≤ movementThreshold (B r).velocityPrice ρ hρ r :=
@@ -548,7 +552,7 @@ theorem exists_guarded_quartic_run_with_metric {a : ℕ}
     have held := installed.heightMargins raw (half_lt_self raw.1) (show 2*(db/4) < db by linarith [raw.2.1])
     simpa only [start,PhysicalIterationState.first,installedPosition,smul_zero,add_zero,Function.comp_def,
       show cb-cb/2 = cb/2 by ring,show db-2*(db/4) = db/2 by ring] using held
-  refine ⟨entry,state,zero,strict,initial,legal,near,?_⟩
+  refine ⟨entry,state,zero,strict,initial,legal,lowBound,?_⟩
   exact physicalRunConvergence_of_physical_run_with_metric A B g auxiliary Fstar smooth grades heps
     β threshold hβ0 hβ ρ hρ under c s hs μ hμ hμ1 entry zero strict start state initial legal project
     height ((paid μ hμ1).trans_lt chord)
@@ -560,7 +564,7 @@ metric debit and stage errors determine the first amplitude class and one
 material scale for every center. The guarded corrections then give a single
 history with the metric, chart convergence and remaining height margins. -/
 theorem exists_original_installation_guarded_quartic_run_with_metric {a : ℕ}
-    (A : BufferedScalarAtlas ι n M) (hA : ∀ i w, |A.cutoff i w| ≤ 1)
+    (A : BufferedScalarAtlas «ι» n M) (hA : ∀ i w, |A.cutoff i w| ≤ 1)
     (g auxiliary : Reference.Draft.Metric n M) (project : Y →L[ℝ] E a) (H : M → E a)
     (hH : ContMDiff IM 𝓘(ℝ,E a) 1 H) (injective : Function.Injective H)
     (immersion : ∀ x, Function.Injective (mfderiv IM 𝓘(ℝ,E a) H x)) :
@@ -586,7 +590,7 @@ theorem exists_original_installation_guarded_quartic_run_with_metric {a : ℕ}
             initialStageTolerance μ slope m η i*g.inner x p p) →
           Endpoint.FiniteInstallationTo auxiliary H project (F m) (cb/2) (db/4) →
           ∀ cap : ℝ, 0 < cap → ∃ s : {r : ℝ // 0 < r}, (s : ℝ) ≤ cap ∧ ∃ hs : (s : ℝ) ≤ 1,
-            ∀ c : ι → X,
+            ∀ c : «ι» → X,
             (∀ r i z, z ∈ A.observationSet c s i → ExitObservation
               (TransferAtlas.ofBufferedScalarAtlas A c s hs) (B r) (B (r+1)).grade (A.nativeCharts c s i) z) →
             GuardedPhysicalQuarticPackets A c s hs B g (F m) μ β threshold ρ upper floor project d
@@ -680,7 +684,7 @@ theorem exists_criticalGraph_height_installation (hn : 7 ≤ n) (auxiliary : Ref
 without a bound on its full displacement. The prescribed-metric
 entrance still uses the debit and stage errors of that path. -/
 theorem exists_height_preserving_installation_guarded_quartic_run_with_metric {a : ℕ}
-    (A : BufferedScalarAtlas ι n M) (hA : ∀ i w, |A.cutoff i w| ≤ 1)
+    (A : BufferedScalarAtlas «ι» n M) (hA : ∀ i w, |A.cutoff i w| ≤ 1)
     (g auxiliary : Reference.Draft.Metric n M) (project : Y →L[ℝ] E a) (H : M → E a)
     (hH : ContMDiff IM 𝓘(ℝ,E a) 1 H) (injective : Function.Injective H)
     (immersion : ∀ x, Function.Injective (mfderiv IM 𝓘(ℝ,E a) H x)) :
@@ -709,7 +713,7 @@ theorem exists_height_preserving_installation_guarded_quartic_run_with_metric {a
           ∃ I : Endpoint.FiniteInstallationTo auxiliary H project (F m) (cb/2) (db/4),
           I.K = m ∧ I.F = F ∧ I.U = (fun j ↦ F (j+1)-F j) ∧ I.lip = 0 ∧ I.value = 0 ∧
           ∀ cap : ℝ, 0 < cap → ∃ s : {r : ℝ // 0 < r}, (s : ℝ) ≤ cap ∧ ∃ hs : (s : ℝ) ≤ 1,
-            ∀ c : ι → X,
+            ∀ c : «ι» → X,
             GuardedPhysicalQuarticPackets A c s hs B g (F m) μ β threshold ρ upper floor project d
               ((cb/2)/2) ((db/2)/2) →
             let σ := (s : ℝ)*μ
@@ -750,7 +754,7 @@ theorem exists_height_preserving_installation_guarded_quartic_run_with_metric {a
 tolerance enters the iteration directly. The constant finite path has
 length zero, so it uses no debit, stage error or height allowance. -/
 theorem exists_small_residual_guarded_quartic_run_with_metric {a : ℕ}
-    (A : BufferedScalarAtlas ι n M) (hA : ∀ i w, |A.cutoff i w| ≤ 1)
+    (A : BufferedScalarAtlas «ι» n M) (hA : ∀ i w, |A.cutoff i w| ≤ 1)
     (g auxiliary : Reference.Draft.Metric n M) (project : Y →L[ℝ] E a) (H : M → E a)
     (hH : ContMDiff IM 𝓘(ℝ,E a) 1 H) (injective : Function.Injective H)
     (immersion : ∀ x, Function.Injective (mfderiv IM 𝓘(ℝ,E a) H x)) :
@@ -770,7 +774,7 @@ theorem exists_small_residual_guarded_quartic_run_with_metric {a : ℕ}
         ∃ η : ℝ, 0 < η ∧ ∀ Fstar : M → Y, ContMDiff IM IY ∞ Fstar → project ∘ Fstar = H →
           (∀ x v, |originalResidual g Fstar x v v| ≤ η*g.inner x v v) →
           ∀ cap : ℝ, 0 < cap → ∃ s : {r : ℝ // 0 < r}, (s : ℝ) ≤ cap ∧ ∃ hs : (s : ℝ) ≤ 1,
-            ∀ c : ι → X,
+            ∀ c : «ι» → X,
             GuardedPhysicalQuarticPackets A c s hs B g Fstar 1 β threshold ρ upper floor project d
               ((cb/2)/2) ((db/2)/2) →
             let σ := (s : ℝ)
@@ -815,7 +819,7 @@ prefix. The finite displacement germs and their total derivative cost pay
 for its projected height, and the original tensor errors pay for its metric
 entrance. The later packet solve uses the terminal map of that prefix. -/
 theorem exists_native_installation_guarded_quartic_run_with_metric {a : ℕ}
-    (A : BufferedScalarAtlas ι n M) (hA : ∀ i w, |A.cutoff i w| ≤ 1)
+    (A : BufferedScalarAtlas «ι» n M) (hA : ∀ i w, |A.cutoff i w| ≤ 1)
     (g auxiliary : Reference.Draft.Metric n M) (project : Y →L[ℝ] E a) (H : M → E a)
     (hH : ContMDiff IM 𝓘(ℝ,E a) 1 H) (injective : Function.Injective H)
     (immersion : ∀ x, Function.Injective (mfderiv IM 𝓘(ℝ,E a) H x)) :
@@ -845,7 +849,7 @@ theorem exists_native_installation_guarded_quartic_run_with_metric {a : ℕ}
           ∃ I : Endpoint.FiniteInstallationTo auxiliary (project ∘ F 0) project (F m) (cb/2) (db/4),
             I.K = m ∧ I.F = F ∧ I.U = (fun j ↦ F (j+1) - F j) ∧
             ∀ cap : ℝ, 0 < cap → ∃ s : {r : ℝ // 0 < r}, (s : ℝ) ≤ cap ∧ ∃ hs : (s : ℝ) ≤ 1,
-              ∀ c : ι → X,
+              ∀ c : «ι» → X,
               (∀ r i z, z ∈ A.observationSet c s i → ExitObservation
                 (TransferAtlas.ofBufferedScalarAtlas A c s hs) (B r) (B (r+1)).grade (A.nativeCharts c s i) z) →
               GuardedPhysicalQuarticPackets A c s hs B g (F m) μ β threshold ρ upper floor project d
@@ -896,7 +900,7 @@ theorem exists_native_installation_guarded_quartic_run_with_metric {a : ℕ}
 installation. Its observations at every later scale and center apply to
 the same blocks that govern the guarded physical run. -/
 theorem exists_priced_native_installation_guarded_quartic_run_with_metric {a : ℕ}
-    (A : BufferedScalarAtlas ι n M) (hA : ∀ i w, |A.cutoff i w| ≤ 1)
+    (A : BufferedScalarAtlas «ι» n M) (hA : ∀ i w, |A.cutoff i w| ≤ 1)
     (g auxiliary : Reference.Draft.Metric n M) (project : Y →L[ℝ] E a) (H : M → E a)
     (hH : ContMDiff IM 𝓘(ℝ,E a) 1 H) (injective : Function.Injective H)
     (immersion : ∀ x, Function.Injective (mfderiv IM 𝓘(ℝ,E a) H x)) :
@@ -927,7 +931,7 @@ theorem exists_priced_native_installation_guarded_quartic_run_with_metric {a : �
           ∃ I : Endpoint.FiniteInstallationTo auxiliary (project ∘ F 0) project (F m) (cb/2) (db/4),
             I.K = m ∧ I.F = F ∧ I.U = (fun j ↦ F (j+1) - F j) ∧
             ∀ cap : ℝ, 0 < cap → ∃ s : {r : ℝ // 0 < r}, (s : ℝ) ≤ cap ∧ ∃ hs : (s : ℝ) ≤ 1,
-              ∀ c : ι → X,
+              ∀ c : «ι» → X,
               GuardedPhysicalQuarticPackets A c s hs B g (F m) μ β threshold ρ upper floor project d
                 ((cb/2)/2) ((db/2)/2) →
               let σ := (s : ℝ)*μ
@@ -966,16 +970,16 @@ theorem exists_priced_native_installation_guarded_quartic_run_with_metric {a : �
 
 /-- The first-derivative cost of an actual finite installation increment,
 measured at its own width and slope over the fixed compact chart buffers. -/
-def physicalInstallationNativeCost (A : BufferedScalarAtlas ι n M) (f : M → Y)
+def physicalInstallationNativeCost (A : BufferedScalarAtlas «ι» n M) (f : M → Y)
     (s : {r : ℝ // 0 < r}) (slope : ℝ) : ℝ :=
   let u := fun i ↦ Endpoint.nativeInstallationDisplacement f (A.chart i) 0 s slope
   let charge := fun i z ↦ max ‖u i ((s : ℝ)⁻¹ • z)‖ ‖fderiv ℝ (u i) ((s : ℝ)⁻¹ • z)‖
-  sSup (insert 0 (⋃ i : ι, charge i '' tsupport (A.cutoff i)))
+  sSup (insert 0 (⋃ i : «ι», charge i '' tsupport (A.cutoff i)))
 
 /-- Original chart values pay the inverse width once. In the derivative
 the affine change of variables cancels that width before the supremum
 over the cutoff supports is taken. -/
-theorem physicalInstallationNativeCost_le_of_chart_bounds (A : BufferedScalarAtlas ι n M)
+theorem physicalInstallationNativeCost_le_of_chart_bounds (A : BufferedScalarAtlas «ι» n M)
     (f : M → Y) (smooth : ContMDiff IM IY ∞ f) (s : {r : ℝ // 0 < r})
     {slope : ℝ} (positive : 0 < slope) (value deriv : ℝ≥0)
     (measured : ∀ i z, z ∈ tsupport (A.cutoff i) →
@@ -1039,7 +1043,7 @@ theorem physicalInstallationNativeCost_le_of_chart_bounds (A : BufferedScalarAtl
 /-- An original value and first-derivative price schedule pays the
 canonical derivative account of the very same finite installation.
 The stage slopes cancel separately, including on an empty prefix. -/
-theorem physicalInstallationDerivativeCost_le_of_chart_bounds (A : BufferedScalarAtlas ι n M)
+theorem physicalInstallationDerivativeCost_le_of_chart_bounds (A : BufferedScalarAtlas «ι» n M)
     (F : ℕ → M → Y) (m : ℕ) (width : ℕ → {r : ℝ // 0 < r}) (slope : ℕ → ℝ)
     (value deriv : ℕ → ℝ≥0) (smooth : ∀ j ≤ m, ContMDiff IM IY ∞ (F j))
     (positive : ∀ j < m, 0 < slope j)
@@ -1060,7 +1064,7 @@ theorem physicalInstallationDerivativeCost_le_of_chart_bounds (A : BufferedScala
 
 /-- Buy an amplitude from the finite raw chart rates and the height
 allowance before seeing the physical path, its widths or its slopes. -/
-theorem exists_physicalInstallation_chart_amplitude (A : BufferedScalarAtlas ι n M)
+theorem exists_physicalInstallation_chart_amplitude (A : BufferedScalarAtlas «ι» n M)
     (m : ℕ) (rate : ℕ → ℝ≥0) {allowance : ℝ} (allow : 0 < allowance) :
     ∃ cap : ℝ, 0 < cap ∧ ∀ a : ℝ≥0, (a:ℝ) ≤ cap →
       ∀ (F : ℕ → M → Y) (width : ℕ → {r : ℝ // 0 < r}) (slope : ℕ → ℝ),
@@ -1093,7 +1097,7 @@ theorem exists_physicalInstallation_chart_amplitude (A : BufferedScalarAtlas ι 
 /-- Smoothness of the actual finite path supplies its native displacement
 germs at the measured costs. Every germ uses the chart of a positive
 partition summand and the very same increment as the finite history. -/
-theorem physicalInstallationNativeSteps_of_smooth_prefix (A : BufferedScalarAtlas ι n M)
+theorem physicalInstallationNativeSteps_of_smooth_prefix (A : BufferedScalarAtlas «ι» n M)
     (F : ℕ → M → Y) (m : ℕ) (width : ℕ → {r : ℝ // 0 < r}) (slope : ℕ → ℝ)
     (smooth : ∀ i ≤ m, ContMDiff IM IY ∞ (F i)) (nonzero : ∀ i < m, slope i ≠ 0) :
     Endpoint.FiniteInstallationNativeSteps A F m width slope
@@ -1106,7 +1110,7 @@ theorem physicalInstallationNativeSteps_of_smooth_prefix (A : BufferedScalarAtla
   let scale := fun z : X ↦ (s:ℝ) • z
   let rescale := fun z : X ↦ (s:ℝ)⁻¹ • z
   let charge := fun i z ↦ max ‖u i (rescale z)‖ ‖fderiv ℝ (u i) (rescale z)‖
-  let prices : Set ℝ := insert 0 (⋃ i : ι, charge i '' tsupport (A.cutoff i))
+  let prices : Set ℝ := insert 0 (⋃ i : «ι», charge i '' tsupport (A.cutoff i))
   have hf : ContMDiff IM IY ∞ f := (smooth (j+1) (by omega)).sub (smooth j hj.le)
   have ds : ContDiff ℝ ∞ scale := ContDiff.const_smul (s:ℝ) contDiff_id
   have dr : Continuous rescale := (ContDiff.const_smul (s:ℝ)⁻¹ (contDiff_id : ContDiff ℝ ∞ (id : X → X))).continuous
@@ -1306,12 +1310,12 @@ local instance (priority := 2100) runInitialFormSeminorm {V : Type*} [NormedAddC
 
 /-- The entrance tensor pays the normalized original demand of the same
 map on its native observation set, at every receiving width at most one. -/
-theorem PhysicalEntryAtScale.originalTransferDemand_jet {A : BufferedScalarAtlas ι n M}
-    {c : ι → X} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1} {B : ℕ → TransferBlock}
+theorem PhysicalEntryAtScale.originalTransferDemand_jet {A : BufferedScalarAtlas «ι» n M}
+    {c : «ι» → X} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1} {B : ℕ → TransferBlock}
     {g : Reference.Draft.Metric n M} {Fstar : M → Y} {μ h : ℝ} {hp : 0 < h} {hsmall : h < 1}
     {threshold : ℕ → ℝ} {ρ : ℝ} {J N : ℕ}
     (entry : PhysicalEntryAtScale A c s hs B g Fstar μ h hp hsmall threshold ρ J)
-    (smooth : ContMDiff IM IY ∞ Fstar) (i : ι) (v : {r : ℝ // 0 < r}) (hv : (v : ℝ) ≤ 1)
+    (smooth : ContMDiff IM IY ∞ Fstar) (i : «ι») (v : {r : ℝ // 0 < r}) (hv : (v : ℝ) ≤ 1)
     (order : N ≤ J) :
     let e := A.nativeCharts c s i
     ForcingJet N v e.target (A.observationSet c s i)
@@ -1340,7 +1344,7 @@ theorem PhysicalEntryAtScale.originalTransferDemand_jet {A : BufferedScalarAtlas
 completion with that same block uses the same graph, entrance and material
 radius. The completion and its later prices may depend on those choices. -/
 theorem exists_short_seed_guarded_run_with_late_blocks (hn : 7 ≤ n)
-    (A : BufferedScalarAtlas ι n M) (hA : ∀ i w, |A.cutoff i w| ≤ 1)
+    (A : BufferedScalarAtlas «ι» n M) (hA : ∀ i w, |A.cutoff i w| ≤ 1)
     (g auxiliary : Reference.Draft.Metric n M) :
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
     let d := fun x y : M ↦ (riemannianEDist IM x y).toReal
@@ -1365,7 +1369,7 @@ theorem exists_short_seed_guarded_run_with_late_blocks (hn : 7 ≤ n)
           (∀ x v, (1/2:ℝ)*g.inner x v v ≤ inducedMetric (I := IM) Fstar x v v ∧
             inducedMetric (I := IM) Fstar x v v ≤ g.inner x v v) ∧
           ∀ J : ℕ, ∀ cap : ℝ, 0 < cap → ∃ s : {r : ℝ // 0 < r}, (s : ℝ) ≤ cap ∧ ∃ hs : (s : ℝ) ≤ 1,
-            ∀ c : ι → X,
+            ∀ c : «ι» → X,
             (∀ i, ∀ y ∈ A.observationSet c s i,
               let native := nativePosition (Fstar ∘ ((A.chart i).symm : X → M)) (c i) s
               fderiv ℝ native y ∈ FirstJetClass.firstJets refUpper refFloor ∧
@@ -1481,7 +1485,7 @@ theorem exists_short_seed_guarded_run_with_late_blocks (hn : 7 ≤ n)
 graph and a finite order are known, one smaller radius pays its higher
 derivatives on every observed chart and is used in the guarded run. -/
 theorem exists_short_seed_guarded_run_with_initial_jet_bounds (hn : 7 ≤ n)
-    (A : BufferedScalarAtlas ι n M) (hA : ∀ i w, |A.cutoff i w| ≤ 1)
+    (A : BufferedScalarAtlas «ι» n M) (hA : ∀ i w, |A.cutoff i w| ≤ 1)
     (g auxiliary : Reference.Draft.Metric n M) :
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
     let d := fun x y : M ↦ (riemannianEDist IM x y).toReal
@@ -1509,7 +1513,7 @@ theorem exists_short_seed_guarded_run_with_initial_jet_bounds (hn : 7 ≤ n)
           (∀ x v, (1/2:ℝ)*g.inner x v v ≤ inducedMetric (I := IM) Fstar x v v ∧
             inducedMetric (I := IM) Fstar x v v ≤ g.inner x v v) ∧
           ∀ J : ℕ, ∀ cap : ℝ, 0 < cap → ∃ s : {r : ℝ // 0 < r}, (s : ℝ) ≤ cap ∧ ∃ hs : (s : ℝ) ≤ 1,
-            ∀ c : ι → X,
+            ∀ c : «ι» → X,
             (∀ i, ∀ y ∈ A.observationSet c s i,
               let native := nativePosition (Fstar ∘ ((A.chart i).symm : X → M)) (c i) s
               fderiv ℝ native y ∈ FirstJetClass.firstJets refUpper refFloor ∧
@@ -1558,7 +1562,7 @@ end InitialReferenceJets
 
 /-- The guarded run uses the radius of its initial block and the same smooth graph. -/
 theorem exists_short_seed_small_residual_guarded_quartic_run_with_metric (hn : 7 ≤ n)
-    (A : BufferedScalarAtlas ι n M) (hA : ∀ i w, |A.cutoff i w| ≤ 1)
+    (A : BufferedScalarAtlas «ι» n M) (hA : ∀ i w, |A.cutoff i w| ≤ 1)
     (g auxiliary : Reference.Draft.Metric n M) :
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
     let d := fun x y : M ↦ (riemannianEDist IM x y).toReal
@@ -1583,7 +1587,7 @@ theorem exists_short_seed_small_residual_guarded_quartic_run_with_metric (hn : 7
         ∃ η : ℝ, 0 < η ∧ ∃ Fstar : M → Y, ContMDiff IM IY ∞ Fstar ∧ project ∘ Fstar = H ∧
           (∀ x v, |originalResidual g Fstar x v v| ≤ η*g.inner x v v) ∧
           ∀ cap : ℝ, 0 < cap → ∃ s : {r : ℝ // 0 < r}, (s : ℝ) ≤ cap ∧ ∃ hs : (s : ℝ) ≤ 1,
-            ∀ c : ι → X,
+            ∀ c : «ι» → X,
             GuardedPhysicalQuarticPackets A c s hs B g Fstar 1 β threshold ρ upper floor project d
               ((cb/2)/2) ((db/2)/2) →
             let σ := (s : ℝ)
@@ -1621,7 +1625,7 @@ theorem exists_short_seed_small_residual_guarded_quartic_run_with_metric (hn : 7
 finite path supplies only its later smooth maps, and the measured costs
 of their actual differences supply every native displacement germ. -/
 theorem exists_short_seed_native_installation_run_with_metric (hn : 7 ≤ n)
-    (A : BufferedScalarAtlas ι n M) (hA : ∀ i w, |A.cutoff i w| ≤ 1)
+    (A : BufferedScalarAtlas «ι» n M) (hA : ∀ i w, |A.cutoff i w| ≤ 1)
     (g auxiliary : Reference.Draft.Metric n M) :
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
     let d := fun x y : M ↦ (riemannianEDist IM x y).toReal
@@ -1654,7 +1658,7 @@ theorem exists_short_seed_native_installation_run_with_metric (hn : 7 ≤ n)
           ∃ I : Endpoint.FiniteInstallationTo auxiliary (project ∘ F 0) project (F m) (cb/2) (db/4),
             I.K = m ∧ I.F = F ∧ I.U = (fun j ↦ F (j+1) - F j) ∧
             ∀ cap : ℝ, 0 < cap → ∃ s : {r : ℝ // 0 < r}, (s : ℝ) ≤ cap ∧ ∃ hs : (s : ℝ) ≤ 1,
-              ∀ c : ι → X,
+              ∀ c : «ι» → X,
               (∀ r i z, z ∈ A.observationSet c s i → ExitObservation
                 (TransferAtlas.ofBufferedScalarAtlas A c s hs) (B r) (B (r+1)).grade (A.nativeCharts c s i) z) →
               GuardedPhysicalQuarticPackets A c s hs B g (F m) μ β threshold ρ upper floor project d
@@ -1701,7 +1705,7 @@ from the finite chart rates. The physical increments then pay the short
 seed's height account before the guarded run is started at the endpoint
 of that same finite path. -/
 theorem exists_short_seed_chart_priced_run_with_metric (hn : 7 ≤ n)
-    (A : BufferedScalarAtlas ι n M) (hA : ∀ i w, |A.cutoff i w| ≤ 1)
+    (A : BufferedScalarAtlas «ι» n M) (hA : ∀ i w, |A.cutoff i w| ≤ 1)
     (g auxiliary : Reference.Draft.Metric n M) :
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
     let d := fun x y : M ↦ (riemannianEDist IM x y).toReal
@@ -1737,7 +1741,7 @@ theorem exists_short_seed_chart_priced_run_with_metric (hn : 7 ≤ n)
           ∃ I : Endpoint.FiniteInstallationTo auxiliary (project ∘ F 0) project (F m) (cb/2) (db/4),
             I.K = m ∧ I.F = F ∧ I.U = (fun j ↦ F (j+1) - F j) ∧
             ∀ cap : ℝ, 0 < cap → ∃ s : {r : ℝ // 0 < r}, (s : ℝ) ≤ cap ∧ ∃ hs : (s : ℝ) ≤ 1,
-              ∀ c : ι → X, GuardedPhysicalQuarticPackets A c s hs B g (F m) μ β threshold ρ upper floor project d
+              ∀ c : «ι» → X, GuardedPhysicalQuarticPackets A c s hs B g (F m) μ β threshold ρ upper floor project d
                 ((cb/2)/2) ((db/2)/2) →
               let σ := (s : ℝ)*μ
               ∃ (entry : ℕ → ℕ) (state : ℕ → State), entry 0 = 0 ∧ StrictMono entry ∧
