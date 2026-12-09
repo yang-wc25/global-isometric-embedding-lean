@@ -1,0 +1,59 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-2-1796789251273",
+  "timestamp_utc": "2026-12-09T04:09:35Z",
+  "commit_sha": "1bd4e2f7ca729a0ce16efc85350c5dcfee4b0cca",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 11,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.SignedPencils.P03.InstalledGroupFrames"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.SignedPencils.P03.installed_testPlane_normalized_groups96",
+    "CriticalEmbedding.SignedPencils.P03.installedPatch_normalized_group_frames"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/SignedPencils/P03/InstalledGroupFrames.lean": {
+      "bytes": 18197,
+      "git_blob_sha": "37971a83a0033890f2923d0ec6fc0ab90343a3ca"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.SignedPencils.P03.InstalledGroupFrames",
+      "exit_code": 1,
+      "duration_sec": 63.5,
+      "output_bytes": 524355
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 17159,
+      "git_blob_sha": "c00b08ae0a8b770ccc7d12922618875474c2c6b0"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 154.9
+}
