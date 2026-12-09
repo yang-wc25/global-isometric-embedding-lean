@@ -794,6 +794,43 @@ theorem ae_absoluteMeasured_signed_patches {n p b e l : ℕ}
     ((le_max_right _ _).trans hn) (registeredDirectionalLoss_real positive le_rfl)
     B hB T β mask hX hZ hN hmarks O hO hT hβ hmask Ω hΩ C second hpivot hΨ hraw hl
 
+/-- Elect one raw parameter for the original measured register at its funded
+directional loss. The three label counts agree with the physical register's
+signed-patch theorem, including in square dimensions. -/
+theorem ae_absoluteMeasured_registered_patches {n p : ℕ}
+    (hn : absoluteMeasuredEndpointThreshold ≤ n)
+    (anchor : Z →L[ℝ] N) (onto : Function.Surjective anchor)
+    (frame : S × V → Z →L[ℝ] PencilStressCoordinates n)
+    (read : S × V → X →L[ℝ] (Fin n → ℝ))
+    (β : S × V → I → X) (mask : S × V → I → ℝ)
+    (hX : finrank ℝ X = n) (hZ : finrank ℝ Z = n+(n-1)) (hN : finrank ℝ N = n-1)
+    (hmarks : finrank ℝ S ≤ n+1+n/20)
+    (O : Set (S × V)) (hO : IsOpen O)
+    (hf : ContDiffOn ℝ ∞ frame O) (hr : ContDiffOn ℝ ∞ read O)
+    (hβ : ∀ i, ContDiffOn ℝ ∞ (fun s => β s i) O)
+    (hmask : ∀ i, ContDiffOn ℝ ∞ (fun s => mask s i) O)
+    (Ω : Set (RealChartSpace p × S)) (hΩ : IsOpen Ω)
+    (C : RealChartSpace p × S → Z →L[ℝ] N) (second : RealChartSpace p × S → V)
+    (hpivot : ∀ z ∈ Ω,
+      (supportedKernelRightBlock (supportedRankKernelChartOperator anchor onto (C z))).IsInvertible)
+    (hΨ : ContDiffOn ℝ ∞ (fun z => (supportedRankKernelGraph anchor onto (C z),second z)) Ω)
+    (hraw : ∀ z ∈ Ω, Function.Surjective (fderiv ℝ
+      (fun q => (supportedRankKernelGraph anchor onto (C (q,z.2)),second (q,z.2))) z.1)) :
+    ∀ᵐ q : RealChartSpace p, ∀ a : S, (q,a) ∈ Ω →
+      let s := (a,second (q,a))
+      s ∈ O → ∀ (basis : Basis (Fin n) ℝ X)
+        (B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ)),
+      read s = basis.equivFun.toContinuousLinearEquiv.toContinuousLinearMap →
+      ∀ hframe : (frame s).range = B.ker, ∀ hi : Function.Injective (frame s),
+      let j := measuredStressCoefficientFrame B (frame s) hframe hi
+      let D := (C (q,a)).toLinearMap.comp j.symm.toLinearMap
+      measuredSignedPatchConclusion (measuredHeldForms basis B) (measuredHeldResidual basis B D)
+        (β s) (mask s) n (13603*(Nat.sqrt n+1)) (n/20) ((31*n+9)/10) (n/20) := by
+  exact ae_original_measured_signed_group_patches 27206 (by norm_num) ((le_max_right _ _).trans hn)
+    (funded_direction_fee_bound (absoluteMeasuredEndpoint_dimension hn).slice.positive)
+    anchor onto frame read β mask hX hZ hN hmarks O hO hf hr hβ hmask Ω hΩ C second hpivot hΨ hraw le_rfl
+
 end MeasuredDimension
 
 end CriticalEmbedding.Endpoint
+

@@ -1453,7 +1453,7 @@ theorem physicalSchwartzTransport_uniform_prices (R : ℝ) (hR : 1 ≤ R) (k n :
       mul_le_mul_of_nonneg_left (norm_iteratedFDeriv_mul_le ha.1 g.smooth' x (n := n) (by simp))
         (pow_nonneg (norm_nonneg x) k)
     _ = ∑ i ∈ Finset.range (n+1), ‖x‖^k*
-        ((n.choose i:ℝ)*‖iteratedFDeriv ℝ i a x‖*‖iteratedFDeriv ℝ (n-i) g x‖) := Finset.mul_sum
+        ((n.choose i:ℝ)*‖iteratedFDeriv ℝ i a x‖*‖iteratedFDeriv ℝ (n-i) g x‖) := Finset.mul_sum _ _ _
     _ ≤ ∑ _i ∈ Finset.range (n+1), H*Q := Finset.sum_le_sum term
     _ = ((n:ℝ)+1)*H*Q := by simp only [Finset.sum_const,Finset.card_range,nsmul_eq_mul,Nat.cast_add,Nat.cast_one]; ring
 
@@ -1681,7 +1681,7 @@ private theorem jointPhysicalSchwartzRestore_price_of_growth
         (by positivity)
     _ = ∑ i ∈ Finset.range (n+1), (1+‖x‖)^k*
         ((n.choose i:ℝ)*‖iteratedFDeriv ℝ i jointPhysicalPhase (p,x)‖*
-          ‖iteratedFDeriv ℝ (n-i) (f ∘ jointPhysicalAffine) (p,x)‖) := Finset.mul_sum
+          ‖iteratedFDeriv ℝ (n-i) (f ∘ jointPhysicalAffine) (p,x)‖) := Finset.mul_sum _ _ _
     _ ≤ ∑ _i ∈ Finset.range (n+1), H*Q := Finset.sum_le_sum term
     _ = ((n:ℝ)+1)*H*Q := by
       simp only [Finset.sum_const,Finset.card_range,nsmul_eq_mul,Nat.cast_add,Nat.cast_one]
@@ -2065,7 +2065,7 @@ theorem jointPhysicalSchwartzRestore_finite_family_prices
         mul_le_mul_of_nonneg_left (norm_iteratedFDeriv_mul_le (hc i) (hF i) t (by simp)) hw
       _ = ∑ j ∈ Finset.range (N+1),
           w*((N.choose j:ℝ)*‖iteratedFDeriv ℝ j (c i) t‖*
-            ‖iteratedFDeriv ℝ (N-j) (F i) t‖) := Finset.mul_sum
+            ‖iteratedFDeriv ℝ (N-j) (F i) t‖) := Finset.mul_sum _ _ _
       _ ≤ ∑ j ∈ Finset.range (N+1), (N.choose j:ℝ)*(A*C*R^p*J^N*Q i) :=
         Finset.sum_le_sum term
       _ = (2^N*C*A*R^p*J^N)*Q i := by
@@ -2081,7 +2081,7 @@ theorem jointPhysicalSchwartzRestore_finite_family_prices
   calc
     _ ≤ w*∑ i, ‖iteratedFDeriv ℝ N (fun s => c i s*F i s) t‖ :=
       mul_le_mul_of_nonneg_left (norm_sum_le _ _) hw
-    _ = ∑ i, w*‖iteratedFDeriv ℝ N (fun s => c i s*F i s) t‖ := Finset.mul_sum
+    _ = ∑ i, w*‖iteratedFDeriv ℝ N (fun s => c i s*F i s) t‖ := Finset.mul_sum _ _ _
     _ ≤ ∑ i, (2^N*C*A*R^p*J^N)*Q i := Finset.sum_le_sum fun i _ => piece i
     _ = _ := by rw [Finset.mul_sum]
 
@@ -2097,4 +2097,5 @@ end MovingPhysicalData
 end PhysicalSchwartzCoordinates
 
 end CriticalEmbedding.Endpoint.PrimaryGaussianTransport
+
 
