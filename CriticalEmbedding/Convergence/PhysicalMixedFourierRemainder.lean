@@ -58,9 +58,6 @@ theorem physicalGram_zero_transpose {A B : QuarticWeight n M} {pa : WeightCarrie
   intro i _
   apply Finset.sum_congr rfl
   intro l _
-  let x := realVelocityCoefficients pa e z u l
-  let y := realVelocityCoefficients pb e z v i
-  dsimp only [x, y]
   congr 1
   · split_ifs with h1 h2
     · rw [real_inner_comm, real_inner_comm (realVelocityCoefficients pa e z u l).2]
@@ -183,7 +180,11 @@ private abbrev pmfrMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace �
 private abbrev pmfrMapOpNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
     [NormedAddCommGroup B] [NormedSpace ℝ B] : Norm (A →L[ℝ] B) :=
   ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-attribute [local instance 2300] pmfrMapNorm pmfrMapSeminorm pmfrMapSpace pmfrMapOpNorm
+private abbrev pmfrMapTopology (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : TopologicalSpace (A →L[ℝ] B) := by
+  letI : NormedAddCommGroup (A →L[ℝ] B) := pmfrMapNorm A B
+  infer_instance
+attribute [local instance 2300] pmfrMapNorm pmfrMapSeminorm pmfrMapSpace pmfrMapOpNorm pmfrMapTopology
 
 /-- A paid jet of the normalized fourth source controls the actual selected
 mean at the same normalization and observation width. The two tangent
@@ -197,9 +198,9 @@ theorem mixed_fourth_normalized_mean_jet (L : Site) (A B C : Weight) (o : «ι»
     ForcingJet N ell O K (amp⁻¹ • (mixedChartLift L A B C 2).formalMean o (L.chart o) u v)
       (‖u‖ * ‖v‖ * fee) := by
   intro k paid
-  let read : (X →L[ℝ] X →L[ℝ] ℝ) →L[ℝ] ℝ :=
+  let read : ChartForm X →L[ℝ] ℝ :=
     (ContinuousLinearMap.apply ℝ ℝ v).comp (ContinuousLinearMap.apply ℝ (X →L[ℝ] ℝ) u)
-  have norm_read : ‖read‖ ≤ ‖u‖ * ‖v‖ := by
+  have norm_read : @Norm.norm _ (pmfrMapOpNorm (ChartForm X) ℝ) read ≤ ‖u‖ * ‖v‖ := by
     apply read.opNorm_le_bound (mul_nonneg (norm_nonneg u) (norm_nonneg v))
     intro H
     change ‖H u v‖ ≤ (‖u‖ * ‖v‖) * ‖H‖
