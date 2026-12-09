@@ -46,19 +46,21 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
-  {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+  («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
-  (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+  {lo hi : ℝ} {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
-local notation "G" => (Probe D.atlas → ℝ)
+local notation "G" => (Probe «D».atlas → ℝ)
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Endp" ε' => UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+local notation "Endp" ε' => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
 
 
 open CategoryTheory
@@ -73,40 +75,38 @@ attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
+local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
 
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 local notation "ℓ" => sprayLabel n
-local notation "Time" ord y => (((y : UnitSlow).1,(sprayPulse lo hi ord y.2).val) : M×ℝ)
-local notation "Coeffs" B ord => (fun (i : Label) (y : UnitSlow) => energyColumnOperator (B (Time ord y) (ℓ i)))
-local notation "Rads" radius ord => (fun (i : Label) (y : UnitSlow) => radius (ℓ i) (Time ord y))
-local notation "Ωat" B radius ord => referenceNormalSprayGlobalFamily (I := IM) f (Prod.fst : UnitSlow → M)
+local notation "Time" ord:arg y:arg => ((Prod.fst (y : UnitSlow),Subtype.val (sprayPulse lo hi ord (Prod.snd y))) : M×ℝ)
+local notation "Coeffs" B:arg ord:arg => (fun (i : Label) (y : UnitSlow) => energyColumnOperator (B (Time ord y) (ℓ i)))
+local notation "Rads" radius:arg ord:arg => (fun (i : Label) (y : UnitSlow) => radius (ℓ i) (Time ord y))
+local notation "Ωat" B:arg radius:arg ord:arg => referenceNormalSprayGlobalFamily (I := IM) f (Prod.fst : UnitSlow → M)
   (Rads radius ord) (fun _ _ => (1:ℝ)) (Coeffs B ord)
 
-variable (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
-local notation "Spray" => NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B
-variable (spray : Spray)
+variable (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
+variable (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
 
-local notation "IUnit" => IM.prod (𝓡∂ 1)
-local notation "Col" => electedSliceColumn D raw z m ρ sf θ d ds ε δ C code ord radius B spray
+local notation "IUnit" => ModelWithCorners.prod IM (𝓡∂ 1)
+local notation "Col" => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code ord radius B spray
 
 open Installation.FiniteInstallationFamily Installation.PulseWindowAcceleration Installation.NativeAccelerationJets
-local notation "T" => electedFourierTable D raw z m ρ sf θ d ds ε δ C code seed ord radius B spray
-local notation "Z" => Raw × (Model × ℝ)
+local notation "T" => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord radius B spray
 local notation "Entry" => OldLine n × (Bool × Fin 2)
 
-local notation "Harm" => markedChartHarmonic D raw z m ρ sf θ d ds ε δ C code seed ord radius B spray
+local notation "Harm" => markedChartHarmonic «D» raw z m ρ sf θ d ds ε δ C code seed ord radius B spray
 
-private theorem coordinate_paid {J d : ℕ} {r : Scale} {V S : Set Model} {Z : Model → CriticalEmbedding.E d}
+private theorem coordinate_paid {J d : ℕ} {r : Installation.FiniteInstallationFamily.Scale} {V S : Set Model} {Z : Model → CriticalEmbedding.E d}
     {Q : ℝ} (hV : IsOpen V) (hS : S⊆V) (full : JetBudget J r V S Z Q) (i : Fin d) :
     JetBudget J r V S (fun y => Z y i) Q := by
-  let π : CriticalEmbedding.E d →L[ℝ] ℝ := PiLp.proj 2 (fun _ : Fin d => ℝ) i
-  have unit : ‖π‖≤1 := π.opNorm_le_bound zero_le_one (fun u => by
+  let coordProj : CriticalEmbedding.E d →L[ℝ] ℝ := PiLp.proj 2 (fun _ : Fin d => ℝ) i
+  have unit : ‖coordProj‖≤1 := coordProj.opNorm_le_bound zero_le_one (fun u => by
     simpa only [one_mul] using PiLp.norm_apply_le u i)
-  change JetBudget J r V S (π ∘ Z) Q
-  refine ⟨π.contDiff.comp_contDiffOn full.1,full.2.1,?_⟩
+  change JetBudget J r V S (coordProj ∘ Z) Q
+  refine ⟨coordProj.contDiff.comp_contDiffOn full.1,full.2.1,?_⟩
   intro a ha x hx
-  have estimate := π.norm_iteratedFDeriv_comp_left (full.1.contDiffAt (hV.mem_nhds (hS hx)))
+  have estimate := coordProj.norm_iteratedFDeriv_comp_left (full.1.contDiffAt (hV.mem_nhds (hS hx)))
     (show (a:ℕ∞ω)≤J by exact_mod_cast ha)
   exact (mul_le_mul_of_nonneg_left (estimate.trans (mul_le_of_le_one_left (norm_nonneg _) unit))
     (pow_nonneg r.property.le _)).trans (full.2.2 a ha x hx)
@@ -122,7 +122,7 @@ theorem elected_incoming_harmonic_coordinates {ι : Type*} [Finite ι] (k J : �
     (chart : ∀ l,U l⊆(e l).target) (φ : M → ℝ) (hφ : ContMDiff IM 𝓘(ℝ,ℝ) ∞ φ) :
     ∃ Q > (0:ℝ), ∀ weight : Fin k → M → ℝ,
       (∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight i)) → (∀ i x, |weight i x|≤1) →
-      ∃ rmax > (0:ℝ), rmax≤1 ∧ ∀ (base rp : Scale),(base:ℝ)≤rmax → (rp:ℝ)≤base →
+      ∃ rmax > (0:ℝ), rmax≤1 ∧ ∀ (base rp : Installation.FiniteInstallationFamily.Scale),(base:ℝ)≤rmax → (rp:ℝ)≤base →
       ∀ {N m' : ℕ} (data : Recipe M m' k),data.weight=weight → data.pulsePhase=φ →
       ∀ (cols : InitialColumns M N m' k) (F : M → CriticalEmbedding.E N) (prior : State M N)
         (valid : cols.Valid (n := n) data F) (carry : Carries (n := n) F prior),
@@ -134,7 +134,7 @@ theorem elected_incoming_harmonic_coordinates {ι : Type*} [Finite ι] (k J : �
           else (table.cosAccel j ((e l).symm y) tag.2 : Amb)
         JetBudget J rp V S value Q ∧ (∀ y∈S,‖value y‖≤Q) ∧
           ∀ i : Fin (2*n-1),JetBudget J rp V S (fun y => value y i) Q := by
-  obtain ⟨Q,pos,buy⟩ := elected_marked_harmonic_prices D raw z m ρ sf θ d ds ε δ C code
+  obtain ⟨Q,pos,buy⟩ := elected_marked_harmonic_prices «D» raw z m ρ sf θ d ds ε δ C code
     seed ord radius B spray k J e he Kpar hpar K U compact opened seen chart φ hφ
   refine ⟨Q,pos,?_⟩
   intro weight reg bound
@@ -169,7 +169,7 @@ theorem elected_incoming_harmonic_coordinates {ι : Type*} [Finite ι] (k J : �
   have agree : (fun y => Harm k (e l) (j,tag) (q,(y,speed y)))=value := by
     funext y
     rw [same]
-    exact markedChartHarmonic_read D raw z m ρ sf θ d ds ε δ C code seed ord radius B spray (e l) q p (j,tag) y
+    exact markedChartHarmonic_read «D» raw z m ρ sf θ d ds ε δ C code seed ord radius B spray (e l) q p (j,tag) y
   change JetBudget J rp V S (fun y => Harm k (e l) (j,tag) (q,(y,speed y))) Q ∧
     (∀ y∈S,‖Harm k (e l) (j,tag) (q,(y,speed y))‖≤Q) at full
   have budget : JetBudget J rp V S value Q := agree ▸ full.1
