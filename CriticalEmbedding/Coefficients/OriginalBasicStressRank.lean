@@ -239,8 +239,10 @@ theorem original_held_pairing (b : Basis (Fin n) ℝ E) {c x : M} (hx : x∈(ext
   have hr := congrArg (fun z : Old x => L z j) (stress_eq_sum_material_products b hx v)
   change L (∑ i, ∑ l, F (B i) (B l) • stressProductProbe x (β i) (β l)) j = L v j at hr
   simp only [map_sum,map_smul,Finset.sum_apply,Pi.smul_apply,smul_eq_mul,hprod] at hr
-  simp only [pairing,complexHeldCoordinates,bilinearCoordinates,Matrix.map_apply,
-    LinearMap.BilinForm.toMatrix_apply]
+  change (∑ i, ∑ l, (complexHeldCoordinates β Γ j) i l *
+    ((LinearMap.BilinForm.toMatrix B F).map Complex.ofReal) i l) = (L v j : ℂ)
+  have hrow (i l : Fin n) : (complexHeldCoordinates β Γ j) i l = (Γ j (β i) (β l) : ℂ) := rfl
+  simp only [hrow,Matrix.map_apply,LinearMap.BilinForm.toMatrix_apply]
   simpa only [Complex.ofReal_sum,Complex.ofReal_mul,mul_comm] using congrArg Complex.ofReal hr
 
 theorem original_form_matrix_held (b : Basis (Fin n) ℝ E) {c x : M} (hx : x∈(extChartAt I c).source)
@@ -340,6 +342,7 @@ theorem original_basic_rank_of_rows (raw : «D».Inputs → M → ℝ) (b : Basi
     apply hw
     apply Subtype.ext
     apply (LinearMap.BilinForm.toMatrix B).injective
+    change Q = (LinearMap.BilinForm.toMatrix B) (0 : LinearMap.BilinForm ℝ (Cot x))
     rw [map_zero]
     ext i j
     exact congrArg Complex.re (congrArg (fun A : Ambient n => A i j) hz)
@@ -516,6 +519,8 @@ theorem original_direction_finrank_le (b : Basis (Fin n) ℝ E) {c x : M} (hx : 
   let mat := (LinearMap.BilinForm.toMatrix B).toLinearMap.comp (W.subtype.comp T.subtype)
   have hi : Injective mat := (LinearMap.BilinForm.toMatrix B).injective.comp
     (Subtype.val_injective.comp Subtype.val_injective)
+  letI : AddCommGroup ↥T := Module.addCommMonoidToAddCommGroup ℝ
+  letI : FiniteDimensional ℝ ↥T := FiniteDimensional.of_injective mat hi
   refine original_matrix_space_dimension (V := ↥T) (n := n) mat hi
     (held (span ℂ (originalComplexCovector B '' U)) (complexHeldCoordinates (materialChartBasis b hx) Γ)) ?_
   intro w

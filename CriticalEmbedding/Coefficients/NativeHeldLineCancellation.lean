@@ -505,6 +505,7 @@ theorem originalLastSplit_read (mark : PaidMark n M lo hi) (onto : Surjective (H
   rw [full.apply_symm_apply] at read
   exact congrFun read.symm (Fin.last D.beforePulse)
 
+set_option maxRecDepth 2048 in
 /-- At a moving mark the normal is defined by the actual final row.
 The second mark is the one common material reference chosen above. -/
 theorem originalLastSplit_close (mark : PaidMark n M lo hi)
