@@ -1694,6 +1694,371 @@ theorem _root_.CriticalEmbedding.Convergence.MaterialGridCarrierSource.exists_pr
 
 #print axioms CriticalEmbedding.Convergence.MaterialGridCarrierSource.exists_prepaid_placed_grid_word
 
+/-- A compact family of registered graph rows has one determinant conversion price.
+The two registered bases, the fixed receiver bases and the pivot window set the
+price before the receiver chooses an isometry of its actual kernel. -/
+open GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01 in
+theorem registered_graph_to_material_grid_det_price
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (dual registeredDual : Module.Basis Idx ℝ (StrongDual ℝ X)) (basis : Module.Basis Idx ℝ F)
+    (base : S →L[ℝ] CriticalEmbedding.E q) (onto : Function.Surjective base)
+    (registeredRows : Module.Basis Idx ℝ base.ker) (window : Set (S →L[ℝ] CriticalEmbedding.E q))
+    (compact : IsCompact window) (pivots : ∀ B ∈ window, (rankQBlockA base B).IsInvertible) :
+    ∃ fee : ℝ, 1 ≤ fee ∧ ∀ B ∈ window, ∀ frame : B.ker ≃ₗᵢ[ℝ] F, ∀ ξ : StrongDual ℝ X,
+      |(nativeRegisteredPencilMatrix j registeredDual
+          (fun l ↦ rankQKernelGraph base B (registeredRows l)) ξ).det| ≤
+        fee*|(materialGridCenterMatrix j dual basis B frame ξ).det| := by
+  classical
+  let rows := fun (B : S →L[ℝ] CriticalEmbedding.E q) (i : Idx) ↦
+    rankQKernelGraph base B (registeredRows i)
+  have reg : ContinuousOn (fun B ↦ ‖rows B‖) window := by
+    apply ContinuousOn.norm
+    apply continuousOn_pi.mpr
+    intro l B hB
+    have inv := (pivots B hB).contDiffAt_map_inverse.comp B (rankQBlockA_contDiff base).contDiffAt
+    have smooth : ContDiffAt ℝ ∞ (rankQKernelGraph base) B := by
+      unfold rankQKernelGraph
+      exact contDiffAt_const.sub (contDiffAt_const.clm_comp (inv.clm_comp (rankQBlockN_contDiff base).contDiffAt))
+    exact (smooth.continuousAt.clm_apply continuousAt_const).continuousWithinAt
+  obtain ⟨bound,hbound⟩ := compact.bddAbove_image reg
+  let bound₊ := max 0 bound
+  let A := fun (v : Idx → F) ↦ (fun i k ↦ (basis.coord k).toContinuousLinearMap (v i) : Matrix Idx Idx ℝ)
+  let T : Matrix Idx Idx ℝ := fun k l ↦ dual.repr (registeredDual l) k
+  have continuousPrice : Continuous (fun v : Idx → F ↦ |(A v).det*T.det|) := by
+    apply Continuous.abs
+    apply Continuous.mul _ continuous_const
+    simp only [A,Matrix.det_apply']
+    fun_prop
+  obtain ⟨price,cap⟩ := (isCompact_closedBall (0 : Idx → F) bound₊).bddAbove_image
+    continuousPrice.continuousOn
+  refine ⟨max 1 price,le_max_left _ _,?_⟩
+  intro B hB frame ξ
+  have orth : base.rangeᗮ = ⊥ := by simp [show base.range=⊤ from LinearMap.range_eq_top.mpr onto]
+  have inKernel (l : Idx) : rows B l ∈ B.ker := by
+    apply (rankQKernelGraph_mem_ker_iff base B (pivots B hB) (registeredRows l)).mpr
+    apply Subtype.ext
+    have vanishes := orth.le (rankQSchur base B (registeredRows l)).property
+    simpa using vanishes
+  let coords := fun l ↦ frame ⟨rows B l,inKernel l⟩
+  have actualNorm : ‖rows B‖ ≤ bound₊ := (hbound ⟨B,hB,rfl⟩).trans (le_max_right _ _)
+  have close : coords ∈ Metric.closedBall (0 : Idx → F) bound₊ := by
+    rw [Metric.mem_closedBall,dist_zero_right,pi_norm_le_iff_of_nonneg (le_max_left 0 bound)]
+    intro l
+    change ‖frame ⟨rows B l,inKernel l⟩‖ ≤ _
+    rw [frame.norm_map]
+    exact (norm_le_pi_norm (rows B) l).trans actualNorm
+  let cols := B.ker.subtypeL.comp frame.symm.toContinuousLinearEquiv.toContinuousLinearMap
+  have repr (l : Idx) : rows B l = ∑ k, A coords l k • (frame.symm (basis k) : S) := by
+    have exp := congrArg cols (basis.sum_repr (coords l)).symm
+    have ret : cols (coords l) = rows B l :=
+      congrArg (fun x : B.ker ↦ (x:S)) (frame.symm_apply_apply ⟨rows B l,inKernel l⟩)
+    rw [ret,map_sum] at exp
+    simpa only [A,map_smul] using exp
+  have dualRepr (l : Idx) : registeredDual l = ∑ k, T k l • dual k := (dual.sum_repr _).symm
+  have det := nativeRegisteredPencilMatrix_change j dual registeredDual (fun l ↦ (frame.symm (basis l):S))
+    (rows B) (A coords) T repr dualRepr ξ
+  rw [materialGridCenterMatrix_registered]
+  change |(nativeRegisteredPencilMatrix j registeredDual (rows B) ξ).det| ≤ _
+  rw [det,abs_mul]
+  exact mul_le_mul_of_nonneg_right ((cap ⟨coords,close,rfl⟩).trans (le_max_right _ _)) (abs_nonneg _)
+
+#print axioms registered_graph_to_material_grid_det_price
+
+/-- A finite cover of the bounded nominal shapes pays for every live row
+in the half-radius tube. The pivot is tested on the original full-radius
+tube, so the constant precedes the live sheet, the mesh and the draw. -/
+open GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01 in
+theorem registered_graph_tube_det_price
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (dual registeredDual : Module.Basis Idx ℝ (StrongDual ℝ X)) (basis : Module.Basis Idx ℝ F)
+    (base : S →L[ℝ] CriticalEmbedding.E q) (onto : Function.Surjective base)
+    (registeredRows : Module.Basis Idx ℝ base.ker)
+    (nominal shell : Set (S →L[ℝ] CriticalEmbedding.E q)) (small : nominal ⊆ shell)
+    (compact : IsCompact shell) (radius : ℝ) (positive : 0 < radius)
+    (pivots : ∀ a ∈ nominal, ∀ B ∈ Metric.closedBall a radius, (rankQBlockA base B).IsInvertible) :
+    ∃ fee : ℝ, 1 ≤ fee ∧ ∀ a ∈ nominal, ∀ B ∈ Metric.closedBall a (radius/2),
+      ∀ frame : B.ker ≃ₗᵢ[ℝ] F, ∀ ξ : StrongDual ℝ X,
+      |(nativeRegisteredPencilMatrix j registeredDual
+          (fun l ↦ rankQKernelGraph base B (registeredRows l)) ξ).det| ≤
+        fee*|(materialGridCenterMatrix j dual basis B frame ξ).det| := by
+  classical
+  have compactNominal : IsCompact (closure nominal) :=
+    compact.of_isClosed_subset isClosed_closure (closure_minimal small compact.isClosed)
+  let balls := fun a : nominal ↦ Metric.ball a.val (radius/2)
+  have covers : closure nominal ⊆ ⋃ a : nominal, balls a := by
+    intro y hy
+    obtain ⟨a,ha,nearby⟩ := Metric.mem_closure_iff.mp hy (radius/2) (half_pos positive)
+    exact mem_iUnion.mpr ⟨⟨a,ha⟩,by simpa only [balls,Metric.mem_ball,dist_comm] using nearby⟩
+  obtain ⟨centers,covered⟩ := compactNominal.elim_finite_subcover balls (fun _ ↦ Metric.isOpen_ball) covers
+  have pay (a : nominal) := registered_graph_to_material_grid_det_price j dual registeredDual basis
+    base onto registeredRows (Metric.closedBall a.val radius) (isCompact_closedBall _ _)
+    (pivots a.val a.property)
+  choose cost one convertRows using pay
+  let fee := 1+∑ a∈centers,cost a
+  have nonnegative : 0 ≤ ∑ a∈centers,cost a := Finset.sum_nonneg fun a _ ↦ zero_le_one.trans (one a)
+  refine ⟨fee,by dsimp only [fee]; linarith only [nonnegative],?_⟩
+  intro a ha B hB frame ξ
+  obtain ⟨c,hc,ac⟩ := mem_iUnion₂.mp (covered (subset_closure ha))
+  have full : B ∈ Metric.closedBall c.val radius := by
+    change dist B c.val ≤ radius
+    have d₁ : dist B a ≤ radius/2 := hB
+    have d₂ : dist a c.val < radius/2 := ac
+    linarith only [dist_triangle B a c.val,d₁,d₂]
+  have cap : cost c ≤ fee := by
+    have sub := Finset.single_le_sum (s:=centers) (f:=cost) (fun p _ ↦ zero_le_one.trans (one p)) hc
+    dsimp only [fee]
+    linarith only [sub]
+  exact (convertRows c B full frame ξ).trans (mul_le_mul_of_nonneg_right cap (abs_nonneg _))
+
+#print axioms registered_graph_tube_det_price
+
+/-- On a nominated Gaussian cell, its purchased quadratic windows guarantee the
+pivot on an entire closed tube. Every independently registered row basis has
+one price against the receiver's isometric kernel coordinates. -/
+open GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01 in
+theorem ReferenceOutputRoom.SamplingTemplate.registered_material_center_price
+    {A F : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] [CompleteSpace A]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    {k h p : ℕ} {f : M → CriticalEmbedding.E p} {body : Set A} {mat : A → M}
+    {names : Fin h ≃ Fin k ⊕ (Unit ⊕ Fin (p-n))}
+    {i : ReferenceOutputRoom f body mat names} {j : S ≃ₗ[ℝ] SymmetricSquare X}
+    {metric : S ≃L[ℝ] StrongDual ℝ S} {e : Module.Basis (Fin n) ℝ X}
+    {packet : A → S →L[ℝ] (CriticalEmbedding.E (k+1) × CriticalEmbedding.E p)}
+    {angular : A → X →L[ℝ] S →L[ℝ] (CriticalEmbedding.E (k+1) × CriticalEmbedding.E p)}
+    {σ : A → S} {sg : A → ℝ} {μ : body → ∀ d, Measure (NativeMarkSource 96 d)}
+    {marks : body → ∀ d, Set (NativeMarkSource 96 d)} {r : ℝ}
+    (T : ReferenceOutputRoom.SamplingTemplate i j metric e packet angular σ sg μ marks r)
+    (windows : T.QuadraticWindows) (cell : T.centers)
+    (onto : Function.Surjective (T.nominatedShape cell))
+    (boundedNominals : ContinuousOn (outputOrbitShape (i.shape packet))
+      (i.core ×ˢ orthogonalOutputActions (CriticalEmbedding.E h)))
+    (dual registeredDual : Module.Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Module.Basis (Fin n) ℝ F)
+    (registeredRows : Module.Basis (Fin n) ℝ (T.nominatedShape cell).ker) :
+    ∃ fee : ℝ, 1 ≤ fee ∧ ∀ z ∈ T.window cell, ∀ (B : S →L[ℝ] CriticalEmbedding.E h),
+      ‖B-outputOrbitShape (i.shape packet) z‖ ≤ r/2 →
+      ∀ frame : B.ker ≃ₗᵢ[ℝ] F, ∀ ξ : StrongDual ℝ X,
+      |(nativeRegisteredPencilMatrix j registeredDual
+          (fun l ↦ rankQKernelGraph (T.nominatedShape cell) B (registeredRows l)) ξ).det| ≤
+        fee*|(materialGridCenterMatrix j dual basis B frame ξ).det| := by
+  classical
+  let Z := i.core ×ˢ orthogonalOutputActions (CriticalEmbedding.E h)
+  let C := outputOrbitShape (i.shape packet)
+  let jet := outputOrbitJet (i.jet angular)
+  let image := (fun z : Z ↦ C z.val) '' T.window cell
+  let shell := C '' Z
+  have contains : image ⊆ shell := by
+    rintro _ ⟨z,_,rfl⟩
+    exact ⟨z.val,z.property,rfl⟩
+  have compact : IsCompact shell :=
+    (i.compact.prod (isCompact_orthogonalOutputActions (N:=CriticalEmbedding.E h))).image_of_continuousOn
+      boundedNominals
+  have guards (a : S →L[ℝ] CriticalEmbedding.E h) (ha : a ∈ image)
+      (B : S →L[ℝ] CriticalEmbedding.E h) (close : B ∈ Metric.closedBall a r) :
+      (rankQBlockA (T.nominatedShape cell) B).IsInvertible := by
+    obtain ⟨z,hz,rfl⟩ := ha
+    obtain ⟨_,_,_,_,_,_,pivot⟩ := windows cell
+    exact (pivot (z.val,(B,jet z.val)) ⟨z,hz,by simp [T.positive.le],
+      by simpa only [Metric.mem_closedBall,dist_eq_norm,C] using close,by simp [T.positive.le]⟩).1
+  obtain ⟨fee,one,bound⟩ := registered_graph_tube_det_price j dual registeredDual basis
+    (T.nominatedShape cell) onto registeredRows image shell contains compact r T.positive guards
+  exact ⟨fee,one,fun z hz B close ↦ bound (C z.val) ⟨z,hz,rfl⟩ B
+    (by simpa only [Metric.mem_closedBall,dist_eq_norm,C] using close)⟩
+
+#print axioms ReferenceOutputRoom.SamplingTemplate.registered_material_center_price
+
+section OriginalMixedMomentCost
+
+open Module MeasureTheory GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01
+open Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
+  Installation.PulseStageMetricBudget Installation.TerminalShapeBudget Incidence.ActualCopies
+open scoped AtlasParameterInstances
+
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
+
+variable {pos : 0<n} {inv : NativeInventory IM M n pos} {Nmin : Fin 2 → ℕ}
+  {raw : inv.Inputs → M → ℝ} {z : NativeInteger n pos Nmin} {m : MasterChoices n}
+  {ρ sf : OldLine n → M → ℝ} {θ : Fin 2 → M → ℝ}
+  {d ds : RetainedSite n (inv.beforePulse+1) → M → ℝ} {ε δ : ℝ}
+  {C : Matrix (Fin (count n)) (Fin (colors n)) ℝ} {code : Fin ((inv.beforePulse+1)*colors n) → ℝ}
+  {f : M → ReferenceAmbient n} {weight : Fin 4 → M → ℝ} {weak : Fin 4 → M → ReferenceAmbient n}
+  {fields : ReferencePulseFields (f:=f) weight weak}
+  {g : ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)}
+  {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
+  {spray : NativePhysicalSprayAt inv raw z m ρ sf θ d ds ε δ C code (f:=f)
+    (materialPulseInterval 4).2.1.le (fun (_:OldLine n) (_:M×ℝ) ↦ (1:ℝ)) B}
+  {parameter : Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ}
+  {qFrame : ℕ} {names : Fin qFrame ≃ Fin inv.beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n))}
+  {atlas : BufferedScalarAtlas L n M} {j₀ : S ≃ₗ[ℝ] SymmetricSquare X} {basis₀ : Basis (Fin n) ℝ X}
+  {met : S ≃L[ℝ] StrongDual ℝ S} {eb : Basis (Fin n) ℝ X} {chart : L → M} {r δ₁ : ℝ}
+  {δpos : 0 < δ₁} {δsmall : δ₁ ≤ r}
+
+local notation "momentCore" idx =>
+  nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight (fun _ _ ↦ 1)
+    B parameter (fun a x ↦ (fields.2.1 a x).2) (chart idx) j₀ g (originalCutoffBody atlas chart idx)
+local notation "ordinaryLaw" idx => (fun (_ : momentCore idx) k ↦ (volume : Measure (NativeMarkSource 96 k)))
+local notation "ordinaryBody" idx => (fun (_ : momentCore idx) k ↦ nativeSamplingUnitBall k)
+local notation "packetAt" idx => (fun p ↦ nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code
+  weight (fun _ _ ↦ 1) B parameter (fun a x ↦ (fields.2.1 a x).2) (chart idx) j₀ (Prod.fst p))
+
+variable {cbk : OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+  (fields:=fields) j₀ basis₀ chart met eb (fun i ↦ ordinaryLaw i) (fun i ↦ ordinaryBody i) r}
+/-- Restrict the perturbation radius of the elected sheets. Their centers,
+addresses, laws, angular coordinates and original room windows are shared. -/
+def OriginalTerminalTemplates.halfRadius
+    (book : OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+      (fields:=fields) j₀ basis₀ chart met eb (fun i ↦ ordinaryLaw i) (fun i ↦ ordinaryBody i) r)
+    (positive : 0 < r) :
+    OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+      (fields:=fields) j₀ basis₀ chart met eb (fun i ↦ ordinaryLaw i) (fun i ↦ ordinaryBody i) (r/2) where
+  rooms := book.rooms
+  cover := book.cover
+  margin := fun i side room ↦ (half_le_self positive.le).trans (book.margin i side room)
+  template := fun i side room ↦ (book.template i side room).smaller (r/2) (half_pos positive) (half_le_self positive.le)
+
+variable (rp : 0 < r) {δhalf : δ₁ ≤ r/2} (bank : (cbk.halfRadius rp).Anchors δ₁ δpos δhalf)
+
+
+/-- Isometric coordinates of a live kernel determine the nominal rank as
+soon as both kernels have the registered number of coordinates. -/
+private theorem registered_nominal_onto_of_live_kernel
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    {base B : S →L[ℝ] CriticalEmbedding.E h} {Idx : Type*} [Fintype Idx]
+    (nominal : Basis Idx ℝ base.ker) (fixed : Basis Idx ℝ F) (frame : B.ker ≃ₗᵢ[ℝ] F)
+    (onto : Function.Surjective B) : Function.Surjective base := by
+  have nullity : Module.finrank ℝ base.ker = Module.finrank ℝ B.ker :=
+    (Module.finrank_eq_card_basis nominal).trans
+      ((Module.finrank_eq_card_basis fixed).symm.trans frame.toLinearEquiv.finrank_eq.symm)
+  have nominalRank := base.toLinearMap.finrank_range_add_finrank_ker
+  have liveRank := B.toLinearMap.finrank_range_add_finrank_ker
+  have full : B.toLinearMap.range = ⊤ := LinearMap.range_eq_top.mpr onto
+  rw [full,finrank_top] at liveRank
+  apply LinearMap.range_eq_top.mp
+  apply Submodule.eq_top_of_finrank_eq
+  omega
+
+/-- The original two Haar sheets price the sublevel event of the receiver's
+physical matrix. Its arbitrary isometric kernel coordinates can be chosen
+after the cubature laws and both inverse prices have been fixed. -/
+theorem OriginalTerminalTemplates.Anchors.registered_material_moment_word_cost
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    (dual : Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Basis (Fin n) ℝ F)
+    (windows : ∀ i side room,(cbk.template i side room).QuadraticWindows)
+    (smoothShape : ∀ i : L, ContinuousOn (packetAt i) (momentCore i))
+    (spatial : 2 ≤ n) :
+    let Idx := Σ i:L,Σ side:Bool,Σ room:cbk.rooms i side,(cbk.template i side room).centers
+    let templ := fun u : Idx ↦ cbk.template u.1 u.2.1 u.2.2.1
+    ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ m dᵥ : ℕ, 0 < m ∧ 0 < dᵥ ∧
+    let exponent := min (1/(2*(m:ℝ))) (1/(4*(n:ℝ)))
+    0 < exponent ∧
+      ∀inverseBound gain:ℝ,0≤inverseBound→0≤gain→∃ fee>0,
+      ∀stage:ℕ,∀par:PhysicalFeedbackParameters n stage,∀h:ℝ,0<h→h≤1→h^(par.η/2)<ε₀→
+      let radius:=(r/2)*h^par.β
+      ∀{site:MixedPhysicalSite (ℕ⊕ℕ) L n M} {i₁ i₂:L} {xm₁ xm₂:M}
+        (R₁:OriginalSpatialSiteRoom (h:=qFrame) site i₁ j₀ met (nativeRadialLaws (ordinaryLaw i₁))
+          (nativeRadialBodies (ordinaryBody i₁)) radius xm₁)
+        (R₂:OriginalSpatialSiteRoom (h:=qFrame) site i₂ j₀ met (nativeRadialLaws (ordinaryLaw i₂))
+          (nativeRadialBodies (ordinaryBody i₂)) radius xm₂)
+        (tr₁:OriginalRadialRoomTrace (δ₁:=δ₁) bank R₁ true)
+        (tr₂:OriginalRadialRoomTrace (δ₁:=δ₁) bank R₂ true) (j:Fin R₁.packet.count) (k:Fin R₂.packet.count),
+      let A:=tr₁.registered_sheet (anchors:=bank) j
+      let B₂:=tr₂.registered_sheet (anchors:=bank) k
+      ∀z₁∈R₁.packet.window,∀z₂∈R₂.packet.window,
+      ∀(transport:StrongDual ℝ X≃L[ℝ]StrongDual ℝ X),‖transport.symm.toContinuousLinearMap‖≤inverseBound→
+      ∀(arity₁:Fin R₁.packet.count→ℕ) (arity₂:Fin R₂.packet.count→ℕ)
+        (shape₁:R₁.packet.arity=fun j=>arity₁ j+1) (shape₂:R₂.packet.arity=fun j=>arity₂ j+1),
+      ∀{Letter:Type*} [DecidableEq Letter] (word:Letter→₀ℤ) (fine:Letter→Bool),
+        (∑l∈word.support,|(word l:ℝ)|)≤4 → ∀a∈word.support,∀b∈word.support,a≠b →
+        let fast:=decide (∃l∈word.support,fine l=true)
+        let wave:=fun t:Bool=>if t then h^(blockExponent stage+2*par.β) else h^(blockExponent stage)
+        let coeff:=fun l=>(word l:ℝ)*(wave fast/wave (fine l))
+        let raw₁:=frozen_mean_jet R₁.normal (A.frozen.mark,A.frozen.action) z₁
+        let raw₂:=frozen_mean_jet R₂.normal (B₂.frozen.mark,B₂.frozen.action) z₂
+        let idx:Idx:=⟨i₁,true,A.live.room,A.live.center⟩
+        let angle₁:=radialMomentCommonRead R₁.packet.sheet R₁.packet.arity arity₁ shape₁
+        let angle₂:=radialMomentCommonRead R₂.packet.sheet R₂.packet.arity arity₂ shape₂
+        let f₁:=fun θ:radialMomentBody arity₁=>
+          let u:=nativeRadialSourceSplit _ (A.take (R₁.packet.key j (angle₁ θ))).val
+          (1+radius*(u.2+1/2)) • A.live.directionAt (book:=cbk.halfRadius rp) raw₁ radius u.1
+        let f₂:=fun θ:radialMomentBody arity₂=>
+          let u:=nativeRadialSourceSplit _ (B₂.take (R₂.packet.key k (angle₂ θ))).val
+          (1+radius*(u.2+1/2)) • transport (B₂.live.directionAt (book:=cbk.halfRadius rp) raw₂ radius u.1)
+        ∀ frame : (R₁.normal.row z₁).ker ≃ₗᵢ[ℝ] F, ∀ shift : StrongDual ℝ X,
+          ((radialMomentHaar arity₁).prod (radialMomentHaar arity₂)).real
+            {x | |(materialGridCenterMatrix j₀ dual basis (R₁.normal.row z₁) frame
+              (shift+coeff a • f₁ x.1+coeff b • f₂ x.2)).det|≤gain*h^par.detLoss} ≤
+            ((radialOtherSheetMass arity₁ j).toReal*(radialOtherSheetMass arity₂ k).toReal)*
+              (fee*h^(exponent*par.η-2*(dᵥ:ℝ)*par.β)) := by
+  classical
+  intro Idx templ
+  obtain ⟨ε₀,openThreshold,order,dimension,po,pd,positive,registeredDual,rows,charged⟩ :=
+    bank.registered_moment_word_cost
+      (fun i side room ↦ (cbk.template i side room).quadraticWindows_smaller (windows i side room)
+        (r/2) (half_pos rp) (half_le_self rp.le)) (half_pos rp) spatial
+  have convertCell (u : Idx) :
+      ∃ fee : ℝ, 1 ≤ fee ∧ ∀ w ∈ (templ u).window u.2.2.2,
+        ∀ (B₁ : S →L[ℝ] CriticalEmbedding.E qFrame),
+          ‖B₁-outputOrbitShape (u.2.2.1.val.shape (packetAt u.1)) w‖ ≤ r/2 →
+          Function.Surjective B₁ → ∀ frame : B₁.ker ≃ₗᵢ[ℝ] F, ∀ ξ : StrongDual ℝ X,
+          |(nativeRegisteredPencilMatrix j₀ (registeredDual u)
+            (fun l ↦ rankQKernelGraph ((templ u).nominatedShape u.2.2.2) B₁ (rows u l)) ξ).det| ≤
+            fee*|(materialGridCenterMatrix j₀ dual basis B₁ frame ξ).det| := by
+    by_cases full : Function.Surjective ((templ u).nominatedShape u.2.2.2)
+    · obtain ⟨fee,hfee,works⟩ := (templ u).registered_material_center_price (windows _ _ _) u.2.2.2
+        full (by
+          apply continuous_snd.continuousOn.clm_comp
+          apply (u.2.2.1.val.continuousCarrier.clm_comp ((smoothShape u.1).mono u.2.2.1.val.subset)).comp
+            continuous_fst.continuousOn
+          exact fun _ hz ↦ hz.1) dual (registeredDual u) basis (rows u)
+      exact ⟨fee,hfee,fun w hw B₁ close _ ↦ works w hw B₁ close⟩
+    · exact ⟨1,le_rfl,fun _ _ _ _ onto frame _ ↦
+        (full (registered_nominal_onto_of_live_kernel (rows u) basis frame onto)).elim⟩
+  choose cost one comparison using convertCell
+  let conversion := 1+∑ u : Idx,cost u
+  have each (u : Idx) : cost u ≤ conversion := by
+    have ub := Finset.single_le_sum (s:=Finset.univ) (f:=cost)
+      (fun v _ ↦ zero_le_one.trans (one v)) (Finset.mem_univ u)
+    dsimp only [conversion]
+    linarith only [ub]
+  have nn : 0 ≤ conversion := add_nonneg zero_le_one (Finset.sum_nonneg fun u _ ↦ zero_le_one.trans (one u))
+  refine ⟨ε₀,openThreshold,order,dimension,po,pd,positive,?_⟩
+  intro inverseBound gain hi hg
+  obtain ⟨fee,hfee,paid⟩ := charged inverseBound (conversion*gain) hi (mul_nonneg nn hg)
+  refine ⟨fee,hfee,?_⟩
+  intro stage par h hp hs thin radius site i₁ i₂ xm₁ xm₂ R₁ R₂ tr₁ tr₂ j k A B₂ z₁ hz₁ z₂ hz₂
+    transport hTransport arity₁ arity₂ shape₁ shape₂ Letter decideLetter word fine mass a ha b hb distinct
+    fast wave coeff raw₁ raw₂ idx angle₁ angle₂ f₁ f₂ frame shift
+  have original := paid stage par h hp hs thin R₁ R₂ tr₁ tr₂ j k z₁ hz₁ z₂ hz₂ transport hTransport
+    arity₁ arity₂ shape₁ shape₂ word fine mass a ha b hb distinct shift
+  let stem : A.live.room.val.core ×ˢ orthogonalOutputActions (CriticalEmbedding.E qFrame) :=
+    ⟨(A.live.mark,A.live.action),A.live.inCore,A.live.orthogonal⟩
+  have nearRow : ‖R₁.normal.row z₁-(A.live.nominalJetPair (cbk.halfRadius rp)).1‖ ≤ r/2 := by
+    have close := (A.reference z₁ hz₁).2.1
+    have bound := (max_lt_iff.mp (max_lt_iff.mp close).2).1.le
+    simpa only [dist_eq_norm] using bound
+  have changeFrame := comparison idx stem A.live.selected (R₁.normal.row z₁) nearRow (R₁.normal.onto z₁ (R₁.packet.inDomain hz₁)) frame
+  have finite {num : ℕ} (a₀ : Fin num → ℕ) : IsFiniteMeasure (radialMomentHaar a₀) :=
+    (compactMaterialHaar_spec _ _ (isCompact_univ_pi (fun i ↦
+      nativeRadialBody_compact (nativeSamplingUnitBall_compact (a₀ i))))).1
+  letI := finite arity₁
+  letI := finite arity₂
+  apply le_trans _ original
+  apply measureReal_mono
+  intro draw bad
+  let ξ := shift+coeff a • f₁ draw.1+coeff b • f₂ draw.2
+  change |(materialGridCenterMatrix j₀ dual basis (R₁.normal.row z₁) frame ξ).det| ≤ gain*h^par.detLoss at bad
+  calc
+    _ ≤ cost idx*|(materialGridCenterMatrix j₀ dual basis (R₁.normal.row z₁) frame ξ).det| := changeFrame ξ
+    _ ≤ conversion*(gain*h^par.detLoss) := mul_le_mul (each idx) bad (abs_nonneg _) nn
+    _ = _ := (mul_assoc _ _ _).symm
+
+#print axioms OriginalTerminalTemplates.Anchors.registered_material_moment_word_cost
+
+end OriginalMixedMomentCost
+
 end RegisteredMixedCenterPlacement
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
