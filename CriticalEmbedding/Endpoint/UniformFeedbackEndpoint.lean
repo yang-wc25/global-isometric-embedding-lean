@@ -447,6 +447,20 @@ private inductive FeedbackInstallationOutput where
   | components
   | priced
   | withSource
+  | withSlopeJets
+
+/-- Expose the reference price before choosing the physical amplitude. -/
+private def FeedbackInstallationOutput.withSlopePrice (output : FeedbackInstallationOutput) (run : ℝ → Prop) : Prop :=
+  match output with
+  | .withSlopeJets => ∃ price : ℝ, 0 ≤ price ∧ run price
+  | _ => run 0
+
+private theorem FeedbackInstallationOutput.withSlopePrice_intro (output : FeedbackInstallationOutput)
+    {run : ℝ → Prop} {price : ℝ} (nonnegative : 0 ≤ price)
+    (use : ∀ fee, (output = .withSlopeJets → fee = price) → run fee) : output.withSlopePrice run := by
+  cases output with
+  | withSlopeJets => exact ⟨price,nonnegative,use price (fun _ ↦ rfl)⟩
+  | components | priced | withSource => exact use 0 (by intro eq; cases eq)
 
 /-- The family of admissible late physical operations. All ratios are
 returned by the backward choice at the held price. The material maps
@@ -474,6 +488,7 @@ private def uniformFeedbackInstallationFor (output : FeedbackInstallationOutput)
     let rFinal := totalRatio τ t
     0 < rFinal ∧ ∀ (p : Labels → TerminalBackground Ord X) (anchorFee : Labels → ℝ≥0)
       (strong : Leaves → StrongPositionMaterial n Harm Channel),
+    output.withSlopePrice fun jetPrice ↦
     ∃ a₀ : ℝ, 0 < a₀ ∧ ∀ a : ℝ, 0 < a → a ≤ a₀ → ∀ r₀ : Scale, (r₀ : ℝ) ≤ 1 →
     ∃ (width : Fin m → Scale) (s : Scale) (hs : (s : ℝ) ≤ 1),
       (∀ i, (width i : ℝ) = (r₀ : ℝ)*prefixRatio t i) ∧ (s : ℝ) = (r₀ : ℝ)*rFinal ∧
@@ -510,7 +525,10 @@ private def uniformFeedbackInstallationFor (output : FeedbackInstallationOutput)
              K fee initial β positive ρ hρ L α
          | .priced => continuation
          | .withSource => (PerformedWaveformSource A F P (m+1) J s (a*rFinal) h ∧
-             ContMDiff IM IV ∞ (F (m+1))) ∧ continuation)
+             ContMDiff IM IV ∞ (F (m+1))) ∧ continuation
+         | .withSlopeJets => ((PerformedWaveformSource A F P (m+1) J s (a*rFinal) h ∧
+             ContMDiff IM IV ∞ (F (m+1))) ∧ continuation) ∧
+             TerminalReferenceSlopeJets A c s (F (m+1)) (a*rFinal) J jetPrice)
 
 /-- Late installations whose continuation accepts local component solves. -/
 def UniformFeedbackInstallation (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
@@ -546,6 +564,18 @@ def UniformFeedbackPricedInstallationWithSource (g auxiliary : MetricData) (A : 
     (Leaves:=Leaves) (Pulses:=Pulses) .withSource g auxiliary A B orders R cb db L α K fee initial β positive ρ hρ
     T base S q m shapeTol gainPrice gainTol
 
+/-- The performed source and the priced continuation share the terminal reference
+whose Hessian and higher native derivatives are charged at its actual slope. -/
+def UniformFeedbackPricedInstallationWithSlopeJets (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+    (B : PhysicalTransferBlocks A) (orders : ℕ → ℕ) (R : V →L[ℝ] E aDim) (cb db L α : ℝ)
+    (K fee : ℕ → Fin 4 → ℝ≥0) (initial β : ℕ → ℝ) (positive : ∀ r, 0 < initial r)
+    (ρ : ℝ) (hρ : 0 < ρ) (T : Labels → TerminalFourierData Reg Res Mode X W)
+    (base : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X)
+    (S : ∀ l, FourPartEntryMaterial (T l) (base l)) (q m : ℕ) (shapeTol gainPrice gainTol : ℝ) : Prop :=
+  uniformFeedbackInstallationFor (Donor:=Donor) (Copy:=Copy) (Harm:=Harm) (Channel:=Channel)
+    (Leaves:=Leaves) (Pulses:=Pulses) .withSlopeJets g auxiliary A B orders R cb db L α K fee initial β positive ρ hρ
+    T base S q m shapeTol gainPrice gainTol
+
 /-- Run the uniform terminal estimate at exactly feedback order plus one.
 The source bound, metric admissibility and projected movement price have
 all been chosen for the same first request. The performed source supplies
@@ -576,7 +606,7 @@ private theorem uniformFeedbackInstallation_for_early_prices (output : FeedbackI
   have next : (b 1).grade ≤ J := by dsimp only [J,b]; omega
   have first : (b 0).grade ≤ J := grow.trans next
   have grade : (b 0).grade ≤ (b 1).grade+1 := grow.trans (Nat.le_succ _)
-  obtain ⟨C,hC,gain,quote⟩ := exists_late_background_waveform_source (Donor:=Donor) (Copy:=Copy) (Harm:=Harm)
+  obtain ⟨C,hC,gain,quote⟩ := exists_late_background_waveform_source_with_slope_jets (Donor:=Donor) (Copy:=Copy) (Harm:=Harm)
     (Channel:=Channel) (Leaves:=Leaves) (Pulses:=Pulses) g auxiliary A b cap ρ hρ capPositive R cb db hcb hdb
     T base S J q m orderJ grade first next shapeTol gainPrice gainTol hshape hgain
   refine ⟨C,hC,gain,?_⟩
@@ -591,14 +621,16 @@ private theorem uniformFeedbackInstallation_for_early_prices (output : FeedbackI
   intro rFinal
   refine ⟨hr,?_⟩
   intro p anchorFee strong
-  obtain ⟨a₀,ha₀,chooseScale⟩ := book p anchorFee strong
+  obtain ⟨jetPrice,nonnegative,a₀,ha₀,chooseScale⟩ := book p anchorFee strong
+  apply output.withSlopePrice_intro nonnegative
+  intro feeForJets samePrice
   refine ⟨a₀,ha₀,?_⟩
   intro a ha size r₀ hr₀
   obtain ⟨width,s,hs,own,finalWidth,install⟩ := chooseScale a ha size r₀ hr₀
   refine ⟨width,s,hs,own,finalWidth,?_⟩
   intro hn g' b₀ δgraph f fRef u debit Cs sprayAmplitude ηs spray native c F P D slope e
     start strengths step smooth tensors split height e₀ recur earlier last
-  have performed := install hn g' b₀ δgraph f fRef u debit Cs sprayAmplitude ηs spray native
+  obtain ⟨performed,terminalJets⟩ := install hn g' b₀ δgraph f fRef u debit Cs sprayAmplitude ηs spray native
     c F P D slope e start strengths step smooth tensors split height e₀ recur earlier last
   refine ⟨performed.1,?_⟩
   have fromPrices (evaluator : WaveformPricedEvaluator A B g auxiliary R (cb/2) (db/2) reserve K fee) :=
@@ -613,6 +645,10 @@ private theorem uniformFeedbackInstallation_for_early_prices (output : FeedbackI
       metric guard within near capped useSeries quoteSource positive firstSmall hβ₀ hβ performed step
   | priced => exact (fromPrices useSeries).2
   | withSource => exact fromPrices useSeries
+  | withSlopeJets =>
+    refine ⟨fromPrices useSeries,?_⟩
+    rw [samePrice rfl]
+    exact terminalJets
 
 /-- The component evaluator uses the cap and scales selected before the terminal material. -/
 theorem uniformFeedbackInstallation_of_early_prices {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
@@ -753,7 +789,7 @@ private theorem exists_uniform_feedback_endpoint_for (output : FeedbackInstallat
   cases output with
   | components => exact WaveformPricedEvaluator.recorded evaluator
   | priced => exact evaluator
-  | withSource => exact evaluator
+  | withSource | withSlopeJets => exact evaluator
 
 /-- Prepay the physical series and all requested source orders for component solvers. -/
 theorem exists_uniform_feedback_endpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
@@ -830,6 +866,32 @@ theorem exists_uniform_priced_feedback_endpoint_with_source (g auxiliary : Metri
               T base S q m shapeTol gainPrice gainTol := by
   exact exists_uniform_feedback_endpoint_for (Donor:=Donor) (Copy:=Copy) (Harm:=Harm) (Channel:=Channel)
     (Leaves:=Leaves) (Pulses:=Pulses) .withSource g auxiliary A hA
+
+/-- Retain the positive-order reference jets of the performed terminal map at a
+price fixed before the physical amplitude and the receiving chart scale. -/
+theorem exists_uniform_priced_feedback_endpoint_with_slope_jets (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+    (hA : ∀ i z, |A.cutoff i z| ≤ 1) :
+    ∃ price L α : ℝ, 0 < price ∧ 0 < L ∧ 0 < α ∧
+      ∀ {aDim : ℕ} (R : V →L[ℝ] E aDim) {cb db : ℝ}, 0 < cb → 0 < db →
+      ∃ radius : ℝ, 0 < radius ∧ (‖R‖*price)*radius < cb/2 ∧ 2*((‖R‖*price)*radius) < db/2 ∧
+      ∀ (returns : ℕ → ℕ) (K fee : ℕ → Fin 4 → ℝ≥0), ∃ B : PhysicalTransferBlocks A,
+        QuarticBlockPrices B (fun r ↦ quarticBlockComparisonPrice
+          (Convergence.Checks.outputGrade (blockExponent (r+1))) (K r) (fee r)) (fun r ↦ quarticBlockVelocityPrice (K r)) ∧
+        let orders := fun r ↦ (B.block (r+1)).grade+3+returns r
+        (∀ r, CorrectionSourceObservation A (B.block r) (orders r)) ∧
+        ∀ (ρ : ℝ) (hρ : 0 < ρ), ρ ≤ radius → ∃ firstCap : ℝ, 0 < firstCap ∧
+        ∀ (request β : ℕ → ℝ) (requestPos : ∀ r, 0 < request r), (∀ r, 0 ≤ β r) →
+          (∀ r, 2*β r ≤ blockExponent r/4096) →
+        let initial := weightInitialAllowance request firstCap
+        ∃ positive : ∀ r, 0 < initial r,
+          ∀ (T : Labels → TerminalFourierData Reg Res Mode X W) (base : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X)
+            (S : ∀ l, FourPartEntryMaterial (T l) (base l)) (q m : ℕ) (shapeTol gainPrice gainTol : ℝ),
+            0 < shapeTol → 0 < gainTol →
+            UniformFeedbackPricedInstallationWithSlopeJets (Donor:=Donor) (Copy:=Copy) (Harm:=Harm) (Channel:=Channel)
+              (Leaves:=Leaves) (Pulses:=Pulses) g auxiliary A B orders R cb db L α K fee initial β positive ρ hρ
+              T base S q m shapeTol gainPrice gainTol := by
+  exact exists_uniform_feedback_endpoint_for (Donor:=Donor) (Copy:=Copy) (Harm:=Harm) (Channel:=Channel)
+    (Leaves:=Leaves) (Pulses:=Pulses) .withSlopeJets g auxiliary A hA
 
 end Waveform
 end CriticalEmbedding.Endpoint
