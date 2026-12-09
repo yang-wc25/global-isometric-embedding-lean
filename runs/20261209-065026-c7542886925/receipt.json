@@ -1,0 +1,89 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-accel-1-1796799036549",
+  "timestamp_utc": "2026-12-09T06:52:40Z",
+  "commit_sha": "d3cdb1c1c3f93900d03ce772e67ef2e20eb88571",
+  "worker_session": "lean-accel-1",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 7,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.SignedPencils.P03.OriginalExactColumnElection",
+    "CriticalEmbedding.SignedPencils.P03.RegisteredSignedMaterial",
+    "CriticalEmbedding.SignedPencils.P03.NativeMasterRowIdentification",
+    "CriticalEmbedding.SignedPencils.P03.NativeRegisteredSignedWindow"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.SignedPencils.P03.ae_original_spray_exact_columns_of_range",
+    "CriticalEmbedding.SignedPencils.P03.registered_signed_groups_from_local_residual",
+    "CriticalEmbedding.SignedPencils.P03.registered_signed_groups_of_original_material_of_double",
+    "CriticalEmbedding.SignedPencils.P03.ae_registered_signed_groups_from_local_residual",
+    "CriticalEmbedding.SignedPencils.P03.ae_registered_signed_groups_of_original_material",
+    "CriticalEmbedding.SignedPencils.P03.ae_registered_material_group_patches",
+    "CriticalEmbedding.SignedPencils.P03.measuredHeldForms_eq_nativeOriginal",
+    "CriticalEmbedding.SignedPencils.P03.nativeMeasuredTable_pairing",
+    "CriticalEmbedding.SignedPencils.P03.nativeMeasuredTable_complex_held",
+    "CriticalEmbedding.SignedPencils.P03.nativeMeasuredPencilBounds_of_paid_mark",
+    "CriticalEmbedding.SignedPencils.P03.nativeBasicRankWindow_measured_pencil",
+    "CriticalEmbedding.SignedPencils.P03.nativeMeasuredPencilBounds_residual",
+    "CriticalEmbedding.SignedPencils.P03.elect_native_measured_signed_ranks",
+    "CriticalEmbedding.SignedPencils.P03.native_registered_signed_groups_at",
+    "CriticalEmbedding.SignedPencils.P03.nativeBasicRankWindow_signed_every_plateau",
+    "CriticalEmbedding.SignedPencils.P03.nativeBasicRankWindow_registered_signed_groups",
+    "CriticalEmbedding.SignedPencils.P03.nativeBasicRankWindow_registered_atlas_ae"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/SignedPencils/P03/OriginalExactColumnElection.lean": {
+      "bytes": 11381,
+      "git_blob_sha": "c7c43b1bae3e8c6fc652c9f8d1684d1d854f76b6"
+    },
+    "CriticalEmbedding/SignedPencils/P03/RegisteredSignedMaterial.lean": {
+      "bytes": 29831,
+      "git_blob_sha": "5ea799509d9e8764a3f1f8970f0221482ca420e1"
+    },
+    "CriticalEmbedding/SignedPencils/P03/NativeMasterRowIdentification.lean": {
+      "bytes": 23785,
+      "git_blob_sha": "699cf0a2a3ac23595ec9850854f054a40c2c34d6"
+    },
+    "CriticalEmbedding/SignedPencils/P03/NativeRegisteredSignedWindow.lean": {
+      "bytes": 17028,
+      "git_blob_sha": "c74b223426d16605c89a2acb50b62714a085ff71"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.SignedPencils.P03.OriginalExactColumnElection CriticalEmbedding.SignedPencils.P03.RegisteredSignedMaterial CriticalEmbedding.SignedPencils.P03.NativeMasterRowIdentification CriticalEmbedding.SignedPencils.P03.NativeRegisteredSignedWindow",
+      "exit_code": 1,
+      "duration_sec": 95.3,
+      "output_bytes": 2077169
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 103312,
+      "git_blob_sha": "040cf75ba85374b17a21428de654357e70a825e4"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 171.51
+}
