@@ -66,8 +66,46 @@ theorem TerminalReferenceSlopeJets.divided_rawHessian {A : BufferedScalarAtlas �
     _ ≤ μ⁻¹*(μ*price) := mul_le_mul_of_nonneg_left bound (inv_nonneg.mpr hμ.le)
     _ = price := by rw [← mul_assoc,inv_mul_cancel₀ hμ.ne',one_mul]
 
-/-- The performed path and its terminal slope table give the whole Hessian
-jet on the original observation, with the same early waveform price. -/
+/-- The terminal reference is smooth throughout the target of its native chart. -/
+theorem nativeReferenceMap_contDiffOn_target (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (s : Scale) (F : M → V) (smooth : ContMDiff IM IV ∞ F) (j : ι) :
+    ContDiffOn ℝ ∞ (nativeReferenceMap A c s F j) (A.nativeCharts c s j).target := by
+  intro z hz
+  have coordinate := contMDiffAt_symm_of_mem_maximalAtlas
+    (nativeChart_mem_maximalAtlas (A.smoothChart j) (c j) s) hz
+  have regular : ContDiffAt ℝ ∞ (F ∘ ((A.nativeCharts c s j).symm : X → M)) z :=
+    (smooth.contMDiffAt.comp z coordinate).contDiffAt
+  exact (regular.const_smul ((s : ℝ)⁻¹)).contDiffWithinAt
+
+/-- Keep the open native target for differentiation and charge the divided
+Hessian to the installed slope table on precisely its observations. -/
+theorem PerformedWaveformSource.divided_rawHessian_target_jet {A : BufferedScalarAtlas ι n M}
+    {c : ι → X} {s : Scale} {F P : ℕ → M → V} {m J N : ℕ} {μ h price : ℝ}
+    (source : PerformedWaveformSource A F P m J s μ h)
+    (smooth : ContMDiff IM IV ∞ (F m))
+    (paid : TerminalReferenceSlopeJets A c s (F m) μ J price) (nonneg : 0 ≤ price)
+    (order : N+1 ≤ J) (j : ι) (ell : Scale) (unit : (ell : ℝ) ≤ 1) :
+    A.observationSet c s j ⊆ (A.nativeCharts c s j).target ∧
+      ForcingJet N ell (A.nativeCharts c s j).target (A.observationSet c s j)
+        (μ⁻¹ • ShapeResponse.rawHessian (nativeReferenceMap A c s (F m) j)) price := by
+  let G := nativeReferenceMap A c s (F m) j
+  have sg : ContDiffOn ℝ ∞ G (A.nativeCharts c s j).target :=
+    nativeReferenceMap_contDiffOn_target A c s (F m) smooth j
+  have sh : ContDiffOn ℝ ∞ (μ⁻¹ • ShapeResponse.rawHessian G) (A.nativeCharts c s j).target := by
+    intro z hz
+    have regular := sg.contDiffAt ((A.nativeCharts c s j).open_target.mem_nhds hz)
+    have raw : ContDiffAt ℝ ∞ (ShapeResponse.rawHessian G) z :=
+      (regular.fderiv_right (m:=∞) (by simp)).fderiv_right (by simp)
+    exact (raw.const_smul μ⁻¹).contDiffWithinAt
+  constructor
+  · intro z hz
+    exact nativeOuterCutoff_support_in_chart (A.supportCutoff j) (c j) s hz
+  refine ⟨sh,sh.of_le (by simp),nonneg,?_⟩
+  intro k hk z hz
+  exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ ell.property.le unit)).trans
+    (paid.divided_rawHessian source.amplitude_pos smooth j z hz k (by omega))
+
+/-- Restrict the smoothness domain of the installed jet to the observations. -/
 theorem PerformedWaveformSource.divided_rawHessian_jet {A : BufferedScalarAtlas ι n M}
     {c : ι → X} {s : Scale} {F P : ℕ → M → V} {m J N : ℕ} {μ h price : ℝ}
     (source : PerformedWaveformSource A F P m J s μ h)
@@ -76,18 +114,8 @@ theorem PerformedWaveformSource.divided_rawHessian_jet {A : BufferedScalarAtlas 
     (order : N+1 ≤ J) (j : ι) (ell : Scale) (unit : (ell : ℝ) ≤ 1) :
     let O := A.observationSet c s j
     ForcingJet N ell O O (μ⁻¹ • ShapeResponse.rawHessian (nativeReferenceMap A c s (F m) j)) price := by
-  intro O
-  let G := nativeReferenceMap A c s (F m) j
-  have sh : ContDiffOn ℝ ∞ (μ⁻¹ • ShapeResponse.rawHessian G) O := by
-    intro z hz
-    have sg : ContDiffAt ℝ ∞ G z := nativeReferenceMap_smooth A c s (F m) smooth j z hz
-    have raw : ContDiffAt ℝ ∞ (ShapeResponse.rawHessian G) z :=
-      (sg.fderiv_right (m:=∞) (by simp)).fderiv_right (by simp)
-    exact (raw.const_smul μ⁻¹).contDiffWithinAt
-  refine ⟨sh,sh.of_le (by simp),nonneg,?_⟩
-  intro k hk z hz
-  exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ ell.property.le unit)).trans
-    (paid.divided_rawHessian source.amplitude_pos smooth j z hz k (by omega))
+  obtain ⟨inside,jet⟩ := source.divided_rawHessian_target_jet smooth paid nonneg order j ell unit
+  exact ⟨jet.smooth.mono inside,jet.budget.1.mono inside,jet.budget.2⟩
 
 /-- The change of the full tangent map between two receivers costs their
 separation times the terminal price, after division by the actual slope. -/
@@ -111,6 +139,8 @@ theorem TerminalReferenceSlopeJets.divided_tangent_sub_le {A : BufferedScalarAtl
     (fun z hz ↦ (diff z hz).const_smul μ⁻¹) bound (left_mem_segment ℝ x y) (right_mem_segment ℝ x y)
 
 #print axioms TerminalReferenceSlopeJets.divided_rawHessian
+#print axioms nativeReferenceMap_contDiffOn_target
+#print axioms PerformedWaveformSource.divided_rawHessian_target_jet
 #print axioms PerformedWaveformSource.divided_rawHessian_jet
 #print axioms TerminalReferenceSlopeJets.divided_tangent_sub_le
 
