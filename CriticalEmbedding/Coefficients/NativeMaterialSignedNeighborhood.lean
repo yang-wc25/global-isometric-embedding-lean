@@ -1,4 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeSignedMarkNeighborhood
+import CriticalEmbedding.Coefficients.NativeElectedKernelPencil
+import CriticalEmbedding.Coefficients.NativeElectedSchurGroups
 
 /-! Continuity of the complete elected left bases and of both signs
 in the physical mark and the tested stress. All compressed operators
