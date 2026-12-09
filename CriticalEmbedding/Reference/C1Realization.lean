@@ -1,6 +1,7 @@
 import CriticalEmbedding.Reference.MetricReserve
 import CriticalEmbedding.Reference.H2Approximation
 import GlobalEmbedding.Offline.ChartSeriesLimit
+import GlobalEmbedding.Paper.FramedPartialImmersionFormal
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.Tactic.Abel
@@ -11,6 +12,80 @@ open Bundle Filter Manifold Set
 open scoped Bundle ContDiff Topology BigOperators
 
 namespace CriticalEmbedding.Reference
+
+section ImmersionRealization
+
+open Function ContinuousLinearMap
+open scoped Manifold
+
+variable {n d : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ, E n) ∞ M]
+
+private abbrev injectiveJetRelation (n d : ℕ) (M : Type*) [TopologicalSpace M]
+    [ChartedSpace (E n) M] : RelMfld 𝓘(ℝ, E n) M 𝓘(ℝ, E d) (E d) :=
+  {σ | Injective σ.2}
+
+local notation "JModel" => ModelProd (ModelProd (E n) (E d)) (E n →L[ℝ] E d)
+
+-- The chart argument is the one in SphereEversion/Global/Immersion.lean
+-- (33ab3d62), specialized to the Euclidean target of this construction.
+set_option backward.isDefEq.respectTransparency false in
+private theorem injectiveJetRelation_open : IsOpen (injectiveJetRelation n d M) := by
+  rw [ChartedSpace.isOpen_iff JModel]
+  intro σ
+  have hchart : chartAt JModel σ '' ((chartAt JModel σ).source ∩ injectiveJetRelation n d M) =
+      (chartAt JModel σ).target ∩ {q : JModel | Injective q.2} := by
+    apply PartialEquiv.IsImage.image_eq
+    intro τ hτ
+    symm
+    change Injective τ.2 ↔ Injective (chartAt JModel σ τ).2
+    rw [oneJetBundle_chartAt_apply, inCoordinates_eq]
+    · simp only [coe_comp, ContinuousLinearEquiv.coe_coe, EquivLike.comp_injective,
+        EquivLike.injective_comp]
+    exacts [hτ.1.1, hτ.1.2]
+  rw [hchart]
+  exact (chartAt JModel σ).open_target.inter
+    (ContinuousLinearMap.isOpen_injective.preimage continuous_snd)
+
+set_option backward.isDefEq.respectTransparency false in
+private theorem injectiveJetRelation_ample (hd : n < d) :
+    (injectiveJetRelation n d M).Ample := by
+  rw [RelMfld.ample_iff]
+  intro σ p hσ
+  have hcodim := GlobalEmbedding.Paper.framedPartial_kernelImage_codim
+    (E := E n) (F := E d) p (by simpa using hd) σ.2
+  have hslice : (injectiveJetRelation n d M).slice σ p =
+      (p.π.ker.map σ.2.toLinearMap : Set (E d))ᶜ :=
+    Set.ext fun _ ↦ p.injective_update_iff hσ
+  rw [hslice]
+  exact AmpleSet.of_one_lt_codim hcodim
+
+/-- A smooth fiberwise injection of the tangent bundle into the trivial
+Euclidean bundle of larger rank is realized by a smooth immersion.
+The source tangent bundle may be nontrivial. -/
+theorem exists_immersion_of_tangent_monomorphism [T2Space M] [SigmaCompactSpace M]
+    (hd : n < d)
+    (B : ContMDiffSection 𝓘(ℝ, E n) (E n →L[ℝ] E d) ∞
+      (fun x : M ↦ TangentSpace 𝓘(ℝ, E n) x →L[ℝ] E d))
+    (hB : ∀ x, Injective (B x)) :
+    ∃ f : M → E d, ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E d) ∞ f ∧
+      ∀ x, Injective (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E d) f x) := by
+  let S : FormalSol (injectiveJetRelation n d M) :=
+    { GlobalEmbedding.Paper.smoothHom_zeroJet B with
+      is_sol' := fun x ↦ (NormedSpace.fromTangentSpace (0 : E d)).symm.injective.comp (hB x) }
+  exact GlobalEmbedding.Paper.openAmpleMap_exists_smooth_solution _
+    injectiveJetRelation_open (injectiveJetRelation_ample hd) S
+
+/-- The formal tangent monomorphism in the Whitney immersion dimension
+supplies the horizontal starting map used by the metric iteration. -/
+theorem horizontalStart_of_tangent_monomorphism [T2Space M] [SigmaCompactSpace M]
+    (hn : 2 ≤ n)
+    (B : ContMDiffSection 𝓘(ℝ, E n) (E n →L[ℝ] E (2*n-1)) ∞
+      (fun x : M ↦ TangentSpace 𝓘(ℝ, E n) x →L[ℝ] E (2*n-1)))
+    (hB : ∀ x, Injective (B x)) : Draft.horizontalStart n M :=
+  exists_immersion_of_tangent_monomorphism (by omega) B hB
+
+end ImmersionRealization
 
 private theorem h1_coordinate_c1_limit {X V : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup V] [NormedSpace ℝ V]
