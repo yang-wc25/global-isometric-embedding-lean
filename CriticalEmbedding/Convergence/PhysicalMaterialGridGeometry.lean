@@ -341,6 +341,71 @@ def MaterialGridCarrierSource.of_material_center (L : Site) (j : S ≃ₗ[ℝ] S
   · rw [materialGridCenterMatrix_eq_intrinsic]
     exact gap
 
+/-- Build the selected material carrier on its original ball from the single
+coarse terminal geometry. The center spectrum is tested on the same rows
+and the same nominal covector as in the material purchase. -/
+def MaterialGridCarrierSource.of_terminal_mean_geometry
+    (L : MixedPhysicalSite κ ι n M) (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (β : Module.Basis J ℝ (StrongDual ℝ X)) (u : Module.Basis J ℝ F)
+    (R : MixedInverseRates) (C : MaterialGridKernelCosts) (N : ℕ) (order : 1 ≤ N)
+    (rowPrice : ℝ≥0) (rowCap : rowPrice ≤ R.shapeJet) (slopeCap : rowPrice ≤ C.rowSlope)
+    (r : ℕ) (i : ι) (label : κ →₀ ℤ) (o : X) (radius exponent Δ : ℝ) (hr : 0 ≤ radius)
+    (band : blockExponent r ≤ exponent) (domain : Set X) (op : IsOpen domain)
+    (inside : closedBall o radius ⊆ domain) (seen : closedBall o radius ⊆ L.obs i)
+    (frame : X → E q →L[ℝ] Y) (strength : X → E q →L[ℝ] E q)
+    (block : TransferBlock) (book : CorrectionSourceObservation L.atlas block N)
+    (src : κ → ι) (letter : κ → StrongDual ℝ X) (offset : κ → ℝ) (price : ℝ≥0)
+    (letterPaid : ∀ l ∈ label.support, ‖letter l‖ ≤ price)
+    (active : ∀ z ∈ closedBall o radius, ∀ l ∈ label.support,
+      src l ∈ L.atlas.part.fintsupport ((L.chart i).symm z))
+    (germs : ∀ z ∈ closedBall o radius, ∀ l ∈ label.support, L.phase i l =ᶠ[𝓝 z]
+      materialAffinePhase L.atlas L.center L.scale (src l) (letter l) (offset l) ∘ ((L.chart i).symm : X → M))
+    (smooth : ∀ l ∈ label.support, ContDiffOn ℝ ∞ (L.phase i l) domain) :
+    let tr := max 1 (block.transitionPrice:ℝ)
+    let w := L.amplitude^exponent
+    let ell := Real.sqrt w
+    let v := Real.sqrt (L.amplitude^blockExponent r)
+    let G := L.G ∘ ((L.chart i).symm : X → M)
+    let row := physicalMaterialShapeRow j L.slope G frame strength o
+    let ξ := ∑ l ∈ label.support, ((label l:ℝ)*(w/L.wavelength i l)) • fderiv ℝ (L.phase i l) o
+    (price:ℝ)*tr ≤ R.phase → (price:ℝ)*tr^(N+1) ≤ R.phaseJet →
+    (price:ℝ)*(block.transitionPrice:ℝ)^2 ≤ C.hessian → ell ≤ Δ →
+    (∀ l ∈ label.support, w ≤ L.wavelength i l) →
+    ∀ (e : row.ker ≃ₗᵢ[ℝ] F) (ξ₀ : StrongDual ℝ X), ‖Complex.ofRealCLM.comp ξ₀‖+1 ≤ C.angles →
+    dist ξ ξ₀ ≤ (C.spectralFraction j β u R:ℝ)*Δ →
+    2*Δ ≤ |(Matrix.det (fun k l ↦ normedMixedStressPencil j row ξ₀ (β l) (e.symm (u k))))| →
+    PhysicalSourceRowGeometry j L.slope G frame strength domain (closedBall o radius) v v N
+      R.immersion R.position rowPrice R.rightInverse R.frame R.strength →
+    MaterialGridCarrierSource L j β u R C N i label o radius exponent Δ := by
+  intro tr w ell v G row ξ phaseCap phaseJetCap hessianCap fits fast e ξ₀ angle center spectrum coarse
+  have pos : 0 < v := Real.sqrt_pos.2 (Real.rpow_pos_of_pos L.positive _)
+  have leWidth : ell ≤ v := Real.sqrt_le_sqrt (Real.rpow_le_rpow_of_exponent_ge L.positive L.small band)
+  have small : ell ≤ 1 := by
+    simpa only [Real.sqrt_one] using Real.sqrt_le_sqrt
+      (Real.rpow_le_one L.positive.le L.small ((blockExponent_pos r).le.trans band))
+  obtain ⟨slope, geometry⟩ := coarse.at_selected_width order pos (Real.sqrt_nonneg _) leWidth fits rowCap
+  exact MaterialGridCarrierSource.of_material_center L j β u R C N order i label o radius exponent Δ hr
+    domain op inside seen frame strength block book src letter offset price letterPaid active germs smooth
+    phaseCap phaseJetCap hessianCap small fits fast e ξ₀ angle center spectrum
+    (fun z hz ↦ (slope z hz).trans (show (rowPrice:ℝ) ≤ C.rowSlope from slopeCap)) geometry
+
+
+/-- Purchase the two uses of the coarse terminal row at the same early price. -/
+def terminalMaterialRowBooks (R : MixedInverseRates) (C : MaterialGridKernelCosts) (price : ℝ≥0) :
+    MixedInverseRates × MaterialGridKernelCosts :=
+  ({R with shapeJet := max R.shapeJet price}, {C with rowSlope := max C.rowSlope price})
+
+/-- Use the early books in the actual center solver. The remaining arguments are
+the original chart, terminal frame, signed phase data, center spectrum and coarse geometry. -/
+def MaterialGridCarrierSource.of_prepaid_terminal_mean_geometry
+    (L : MixedPhysicalSite κ ι n M) (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (β : Module.Basis J ℝ (StrongDual ℝ X)) (u : Module.Basis J ℝ F)
+    (R : MixedInverseRates) (C : MaterialGridKernelCosts) (rowPrice : ℝ≥0) (N : ℕ) (order : 1 ≤ N) :=
+  MaterialGridCarrierSource.of_terminal_mean_geometry (q := q) L j β u
+    (terminalMaterialRowBooks R C rowPrice).1 (terminalMaterialRowBooks R C rowPrice).2 N order rowPrice
+    (le_max_right R.shapeJet rowPrice) (le_max_right C.rowSlope rowPrice)
+
+
 /-- A selected material cell is solved on its true lattice-centered
 ball. The inclusion of K in the ball and the ball in the analytic jet
 buffer are conclusions. The factor two in the nominal spectrum pays

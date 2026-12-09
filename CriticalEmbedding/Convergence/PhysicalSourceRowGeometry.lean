@@ -90,16 +90,69 @@ theorem PhysicalSourceRowGeometry.shapeRow_jets {S : Type*}
       (fun l _ ↦ mul_nonneg (pow_nonneg ell.2.le _) (norm_nonneg _)) (Finset.mem_univ i)
     exact (single.trans (geom.rows (k+1) (Nat.succ_le_succ (Nat.zero_le k)) hd x hx)).trans (le_max_right ..)
 
-/-- The observed norms of the physical rows pay the upper entry bound.
-The lower bound is the floor of the same full-tensor synthesis. -/
-theorem PhysicalShapeRowSource.entryClass_of_row_values {μ α : ℝ} {G : X → Y}
-    {frame : X → Q →L[ℝ] Y} {strength : X → Q →L[ℝ] Q} {Ω : Set X}
-    (source : PhysicalShapeRowSource μ α G frame strength Ω) {x : X} (hx : x ∈ Ω)
-    (rowZero : Fin q → ℝ)
-    (value : ∀ i, ‖normalizedNormalShapeRow μ G (physicalShapeColumns frame strength i) x‖ ≤ rowZero i) :
-    normalRowEntryMap μ G (physicalShapeColumns frame strength) x ∈
-      FirstJetClass.firstJets (‖bilinearEntries n‖ * ∑ i,rowZero i) α := by
-  let cols := physicalShapeColumns frame strength
+section SelectedWidth
+open scoped NNReal
+variable {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+
+/-- The positive-order row budget at the mean width pays the unweighted
+first derivative and the buffered budget at any narrower selected width. -/
+theorem PhysicalSourceRowGeometry.at_selected_width
+    {j : S ≃ₗ[ℝ] SymmetricSquare X} {μ : ℝ} {G : X → Y}
+    {frame : X → E q →L[ℝ] Y} {strength : X → E q →L[ℝ] E q} {Ω Z : Set X}
+    {v ell Δ cG G₀ R_B F₀ E₀ : ℝ} {rowPrice budget : ℝ≥0} {N : ℕ}
+    (geo : PhysicalSourceRowGeometry j μ G frame strength Ω Z v v N
+      cG G₀ rowPrice R_B F₀ E₀)
+    (order : 1 ≤ N) (pos : 0 < v) (nonneg : 0 ≤ ell) (leWidth : ell ≤ v)
+    (fits : ell ≤ Δ) (rowCap : rowPrice ≤ budget) :
+    (∀ x ∈ Z, (∑ i : Fin q, ‖iteratedFDeriv ℝ 1
+      (normalizedNormalShapeRow μ G (physicalShapeColumns frame strength i)) x‖) ≤ rowPrice) ∧
+    PhysicalSourceRowGeometry j μ G frame strength Ω Z ell (Δ/2) N
+      cG G₀ (2*(budget:ℝ)) R_B F₀ E₀ := by
+  let total (d : ℕ) (x : X) := ∑ i : Fin q, ‖iteratedFDeriv ℝ d
+    (normalizedNormalShapeRow μ G (physicalShapeColumns frame strength i)) x‖
+  have paid (d : ℕ) (hd : d+1 ≤ N) (x : X) (hx : x ∈ Z) :
+      v^d*total (d+1) x ≤ rowPrice := by
+    have original : v^(d+1)*total (d+1) x ≤ (rowPrice:ℝ)*v := by
+      simpa only [total, Finset.mul_sum] using geo.rows (d+1) (by omega) hd x hx
+    have scaled : v*(v^d*total (d+1) x) ≤ v*(rowPrice:ℝ) := calc
+      _ = v^(d+1)*total (d+1) x := by rw [pow_succ]; ring
+      _ ≤ (rowPrice:ℝ)*v := original
+      _ = _ := mul_comm _ _
+    by_contra! bad
+    exact (not_lt_of_ge scaled) (mul_lt_mul_of_pos_left bad pos)
+  have shrink (d : ℕ) {x : ℝ} (hx : 0 ≤ x) : ell^d*x ≤ v^d*x :=
+    mul_le_mul_of_nonneg_right (pow_le_pow_left₀ nonneg leWidth d) hx
+  constructor
+  · intro x hx
+    simpa only [pow_zero, one_mul, total] using paid 0 order x hx
+  · refine { geo with
+      position := fun d hd x hx ↦ (shrink d (norm_nonneg _)).trans (geo.position d hd x hx)
+      rows := ?_
+      frameJets := fun d hd x hx ↦
+        ⟨(shrink d (norm_nonneg _)).trans (geo.frameJets d hd x hx).1,
+         (shrink d (norm_nonneg _)).trans (geo.frameJets d hd x hx).2⟩ }
+    intro d h₁ hd x hx
+    cases d with
+    | zero => omega
+    | succ d =>
+      have sum0 : 0 ≤ total (d+1) x := Finset.sum_nonneg (fun i _ ↦ norm_nonneg _)
+      have part := (shrink d sum0).trans (paid d hd x hx)
+      calc
+        _ = ell*(ell^d*total (d+1) x) := by rw [← Finset.mul_sum, pow_succ]; dsimp only [total]; ring
+        _ ≤ ell*(rowPrice:ℝ) := mul_le_mul_of_nonneg_left part nonneg
+        _ ≤ Δ*(budget:ℝ) := mul_le_mul fits (show (rowPrice:ℝ) ≤ budget from rowCap) rowPrice.2
+          (nonneg.trans fits)
+        _ = (2*(budget:ℝ))*(Δ/2) := by ring
+
+
+end SelectedWidth
+
+/-- The measured rows bound the class of their entry map at this point. -/
+theorem physicalSourceRow_entryClass {μ α : ℝ} {G : X → Y} (cols : Fin q → X → Y)
+    (x : X) (rowZero : Fin q → ℝ)
+    (value : ∀ i, ‖normalizedNormalShapeRow μ G (cols i) x‖ ≤ rowZero i)
+    (floor : ∀ e : Q, α*‖e‖ ≤ ‖normalRowSynthesis μ G cols x e‖) :
+    normalRowEntryMap μ G cols x ∈ FirstJetClass.firstJets (‖bilinearEntries n‖*∑ i,rowZero i) α := by
   let syn := normalRowSynthesis μ G cols x
   have pos (i : Fin q) : 0 ≤ rowZero i := (norm_nonneg _).trans (value i)
   have bound : ‖syn‖ ≤ ∑ i,rowZero i := by
@@ -117,7 +170,18 @@ theorem PhysicalShapeRowSource.entryClass_of_row_values {μ α : ℝ} {G : X →
       _ = _ := by rw [Finset.sum_mul]
   exact ⟨(ContinuousLinearMap.opNorm_comp_le (bilinearEntries n) syn).trans
     (mul_le_mul_of_nonneg_left bound (norm_nonneg _)),
-    fun e ↦ (source.floor x hx e).trans (norm_le_bilinearEntries n (syn e))⟩
+    fun e ↦ (floor e).trans (norm_le_bilinearEntries n (syn e))⟩
+
+/-- The observed norms of the physical rows pay the upper entry bound.
+The lower bound is the floor of the same full-tensor synthesis. -/
+theorem PhysicalShapeRowSource.entryClass_of_row_values {μ α : ℝ} {G : X → Y}
+    {frame : X → Q →L[ℝ] Y} {strength : X → Q →L[ℝ] Q} {Ω : Set X}
+    (source : PhysicalShapeRowSource μ α G frame strength Ω) {x : X} (hx : x ∈ Ω)
+    (rowZero : Fin q → ℝ)
+    (value : ∀ i, ‖normalizedNormalShapeRow μ G (physicalShapeColumns frame strength i) x‖ ≤ rowZero i) :
+    normalRowEntryMap μ G (physicalShapeColumns frame strength) x ∈
+      FirstJetClass.firstJets (‖bilinearEntries n‖ * ∑ i,rowZero i) α := by
+  exact physicalSourceRow_entryClass (physicalShapeColumns frame strength) x rowZero value (source.floor x hx)
 
 /-- Discard high rows on this very same geometry when proceeding down a
 finite return word. -/
