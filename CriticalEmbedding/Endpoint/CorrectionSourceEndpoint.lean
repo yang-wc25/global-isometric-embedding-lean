@@ -47,7 +47,7 @@ coefficient before the amplitude, the atlas centers and the installed maps. -/
 theorem installed_reference_jets_at_terminal_slope (A : BufferedScalarAtlas ι n M)
     (m J : ℕ) (ratio : ℕ → ℝ) (rFinal h B : ℝ) (hr : 0 < rFinal)
     (hh : 0 ≤ h) (hB : 0 ≤ B) :
-    let price := h/2 + (∑ i ∈ Finset.range m, |ratio i|*B)/rFinal
+    let price := h/2 + (∑ i ∈ Finset.range m, |ratio i| * B)/rFinal
     0 ≤ price ∧ ∀ a : ℝ, 0 < a →
       ∀ (c : ι → X) (s : {r : ℝ // 0 < r}) (F P : ℕ → M → V) (slope : ℕ → ℝ),
       (∀ i < m, slope i = a*ratio i) →
@@ -60,7 +60,7 @@ theorem installed_reference_jets_at_terminal_slope (A : BufferedScalarAtlas ι n
         ‖iteratedFDeriv ℝ (k+1) (nativeReferenceMap A c s (F m) j) z‖ ≤ (a*rFinal)*price := by
   classical
   intro price
-  have sum_nonneg : 0 ≤ ∑ i ∈ Finset.range m, |ratio i|*B :=
+  have sum_nonneg : 0 ≤ ∑ i ∈ Finset.range m, |ratio i| * B :=
     Finset.sum_nonneg fun i _ ↦ mul_nonneg (abs_nonneg _) hB
   refine ⟨add_nonneg (div_nonneg hh (by norm_num)) (div_nonneg sum_nonneg hr.le),?_⟩
   intro a ha c s F P slope strengths step raw smooth graph stages j z hz k hk order
@@ -70,14 +70,14 @@ theorem installed_reference_jets_at_terminal_slope (A : BufferedScalarAtlas ι n
     1 ((h/2)*(a*rFinal)) zero_le_one (fun _ ↦ B)
     (by simpa only [one_pow] using base)
     (fun i hi ↦ by simpa only [one_mul] using stages i hi j z hz k order)
-  have sum_eq : (∑ i ∈ Finset.range m, |slope i|*B) =
-      a*(∑ i ∈ Finset.range m, |ratio i|*B) := by
+  have sum_eq : (∑ i ∈ Finset.range m, |slope i| * B) =
+      a*(∑ i ∈ Finset.range m, |ratio i| * B) := by
     rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro i hi
     rw [strengths i (Finset.mem_range.mp hi),abs_mul,abs_of_pos ha,mul_assoc]
   calc
-    _ ≤ (h/2)*(a*rFinal) + ∑ i ∈ Finset.range m, |slope i|*B := by
+    _ ≤ (h/2)*(a*rFinal) + ∑ i ∈ Finset.range m, |slope i| * B := by
       simpa only [one_mul,norm_iteratedFDeriv_fderiv] using total
     _ = (a*rFinal)*price := by
       dsimp only [price]
