@@ -553,6 +553,21 @@ theorem finiteDiagonal_eq {r : ℝ} (P : MeanSamplingCells Θ r) (μ : Measure �
   funext y
   exact P.sampled_diagonal μ pick (A.primary p) (A.chart b) y
 
+/-- Evaluate a paid operator error on two directions of the registered
+global tensor, keeping the cells, their masses and their representatives. -/
+theorem sampled_component_jet_of_operator_bound {r : ℝ} (P : MeanSamplingCells Θ r)
+    (μ : Measure Θ) [IsFiniteMeasure μ] (pick : Fin P.count → Θ) (p : Γ) (b : «ι»)
+    {z : X₀} (hz : z ∈ A.window b) {k : ℕ} (hk : k ≤ m) {δ ε : ℝ} (hδ : 0 ≤ δ)
+    (bound : δ^k * ‖iteratedFDeriv ℝ k
+      (P.sampled μ pick (A.family.atInput p b) - (A.family.atInput p b).mean μ) z‖ ≤ ε)
+    (u v : X₀) : Nonempty (QuarticComponentJet (fun y ↦
+      A.finiteDiagonal P μ pick p b y u v - A.continuum μ p b y u v) z k δ (ε * (‖u‖*‖v‖))) := by
+  rw [A.finiteDiagonal_eq]
+  let obs := A.family.atInput p b
+  have reg := ((P.sampled_regular μ pick obs).of_le (show (k : ℕ∞ω) ≤ ∞ by simp)).sub
+    ((obs.mean_regular μ).of_le (by exact_mod_cast hk))
+  exact quadrature_bilinear_jet obs.openDomain (A.inside b hz) (reg z (A.inside b hz)) hδ bound u v
+
 /-- The same finite family of actual global positions prices every
 tested scalar mean jet by `ε ‖u‖ ‖v‖`. The caller can still choose the
 admitted input after the representative marks have been chosen. -/
@@ -564,12 +579,7 @@ theorem exists_global_primary_sample (μ : Measure Θ) [IsFiniteMeasure μ] (δ 
   obtain ⟨r,hr,P,all⟩ := exists_simultaneous_mean_sample A.family μ δ ε hδ hε
   refine ⟨r,hr,P,?_⟩
   intro pick hp p b z hz k hk u v
-  rw [A.finiteDiagonal_eq]
-  let obs := A.family.atInput p b
-  have reg := ((P.sampled_regular μ pick obs).of_le (show (k : ℕ∞ω) ≤ ∞ by simp)).sub
-    ((obs.mean_regular μ).of_le (by exact_mod_cast hk))
-  exact quadrature_bilinear_jet obs.openDomain (A.inside b hz) (reg z (A.inside b hz))
-    hδ (all pick hp p b z hz k hk) u v
+  exact A.sampled_component_jet_of_operator_bound P μ pick p b hz hk hδ (all pick hp p b z hz k hk) u v
 
 end GlobalPrimaryObservations
 
@@ -889,6 +899,30 @@ def SecondMeanPrincipalAndNormal {N : ℕ} («D» : QuarticComponentData n «ι�
       Nonempty (QuarticComponentJet (finitePrincipalRemainder A P μ pick p «λ₀» «D» b (carrier b) u v) z k δ fast) ∧
       Nonempty (QuarticComponentJet (fun y ↦ continuumForcing A μ p T b u v y - ∑ l ∈ I, read l u v y) z k δ slow)
 
+/-- Assemble the mean of the actual second weight from the supplied
+representatives and their paid quadrature on the original law. -/
+theorem secondMeanReady_of_sampled_quadrature {N : ℕ} («D» : QuarticComponentData n «ι» N)
+    (T : Demand) (F : M → Y) (hF : ContMDiff IM IY ∞ F) {σ δ ε : ℝ} (hσ : σ ≠ 0) (hδ : 0 ≤ δ)
+    (carrier : «ι» → WeightCarrierTable (P.weightField μ pick (A.primary p) «λ₀»))
+    {α : Type*} (I : Finset α) (fields : α → QuarticMeanField n M)
+    (value : ∀ b, ∀ z ∈ A.window b,
+      meanObservationPrice ((finiteNormalMean I fields).field ∘ ((A.chart b).symm : X₀ → M)) z m δ ≤
+        «D».meanValue b z)
+    (quad : ∀ b, ∀ z ∈ A.window b, ∀ k ≤ m, ∀ u v : X₀,
+      Nonempty (QuarticComponentJet (fun y ↦ A.finiteDiagonal P μ pick p b y u v -
+        A.continuum μ p b y u v) z k δ (ε * (‖u‖*‖v‖))))
+    (costs : SecondMeanPrincipalAndNormal A P μ pick p «λ₀» «D» T F σ δ ε carrier I fields) :
+    «D».MeanReady A.chart A.window (quarticSecondForcing T (P.weightField μ pick (A.primary p) «λ₀»))
+      F σ δ m (finiteNormalMean I fields) := by
+  let Q : SelectedMeanForcing n M «ι» := .second T (P.weightField μ pick (A.primary p) «λ₀») carrier
+  apply meanReady_of_actual_fourier_sampling Q «D» A.chart A.window F hF A.maximal A.inside hσ hδ m I fields value
+  intro b z hz k hk u v
+  obtain ⟨O,read,fast,slow,hO,mem,rows,total,⟨nonmean⟩,normal⟩ := costs b z hz k hk u v
+  obtain ⟨sample⟩ := quad b z hz k hk u v
+  refine ⟨O,read,continuumForcing A μ p T b u v,fast + ε*(‖u‖*‖v‖),slow,hO,mem,rows,total,?_,normal⟩
+  rw [secondMeanSampling_identity A P μ pick p «λ₀» «D» T carrier b u v]
+  exact subtract_component_jets hδ nonmean sample
+
 /-- After the global family and its finite normal output are fixed,
 choose a common native value budget and finite sampling cells. For every
 admissible tuple of nodes this gives the actual second-weight mean
@@ -909,15 +943,8 @@ theorem exists_sampled_secondMeanReady (μ : Measure Θ) [IsFiniteMeasure μ] (�
   obtain ⟨r,hr,P,quad⟩ := A.exists_global_primary_sample μ δ ε hδ hε
   refine ⟨C,hC,r,hr,P,?_⟩
   intro pick hp p «λ₀» N «D» T F hF σ hσ carrier hvalue costs
-  let Q : SelectedMeanForcing n M «ι» := .second T (P.weightField μ pick (A.primary p) «λ₀») carrier
-  apply meanReady_of_actual_fourier_sampling Q «D» A.chart A.window F hF A.maximal A.inside hσ hδ m I (fields p)
-    (fun b z hz ↦ (paid p b z hz).trans (hvalue b z hz))
-  intro b z hz k hk u v
-  obtain ⟨O,read,fast,slow,hO,mem,rows,total,⟨nonmean⟩,normal⟩ := costs b z hz k hk u v
-  obtain ⟨sample⟩ := quad pick hp p b z hz k hk u v
-  refine ⟨O,read,continuumForcing A μ p T b u v,fast + ε*(‖u‖*‖v‖),slow,hO,mem,rows,total,?_,normal⟩
-  rw [secondMeanSampling_identity A P μ pick p «λ₀» «D» T carrier b u v]
-  exact subtract_component_jets hδ nonmean sample
+  exact secondMeanReady_of_sampled_quadrature A P μ pick p «λ₀» «D» T F hF hσ hδ carrier I (fields p)
+    (fun b z hz ↦ (paid p b z hz).trans (hvalue b z hz)) (quad pick hp p) costs
 
 
 section MaterialRow
