@@ -14,6 +14,13 @@ open Endpoint Installation Correction.Phase1 Correction.IntegerCarriers Smoothin
 set_option synthInstance.maxHeartbeats 120000
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
+private local instance pmqcDualXNorm {n : ℕ} : NormedAddCommGroup (E n →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance pmqcDualXSpace {n : ℕ} : NormedSpace ℝ (E n →L[ℝ] ℝ) := inferInstance
+private local instance pmqcChartFormNorm {n : ℕ} : NormedAddCommGroup (ChartForm (E n)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance pmqcChartFormSpace {n : ℕ} : NormedSpace ℝ (ChartForm (E n)) := inferInstance
+
 variable {κ «ι» J S F Cut M : Type*} {n q : ℕ} [DecidableEq κ] [DecidableEq Cut]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [NormedAddCommGroup F] [NormedSpace ℝ F]
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
@@ -594,8 +601,9 @@ theorem exists_quarticPackets_of_mixedStages (L : Site) (m d : ℕ) (block : Tra
         (Real.sqrt L.amplitude) L.σ L.amplitude L.δ K₀ E₀))
     (K E₀' : ℝ) (pos : 0 ≤ K) (baseK : K₀ ≤ K) (baseE : E₀ ≤ E₀')
     (budget : 4*K ≤ block.velocityPrice ∧ 4*E₀'+2^m*(10*K^2) ≤ block.comparisonPrice)
-    (mixedCap : ∀ i : Fin 3, let price := mixedChainPrices (q := q) j β basis L (R i) (rates i)
-      (quarticFeedbackBase m d i) d (i.val+2) cover.countRate;
+    (mixedCap : ∀ i : Fin 3,
+      let price := mixedChainPrices (q := q) j β basis L (R i) (rates i)
+        (quarticFeedbackBase m d i) d (i.val+2) cover.countRate
       price.1 ≤ K ∧ price.2 ≤ E₀') :
     let stage := fun (i : Fin 3) (V Z : Weight) ↦ MixedStageInput (Cut := Cut) (q := q) j β basis L
       (R i) (rates i) (quarticFeedbackBase m d i) d U V Z i cover
