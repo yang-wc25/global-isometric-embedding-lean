@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeGoodRelativeRange
+import CriticalEmbedding.Coefficients.NativeRelativeHurewiczDisks
 import CriticalEmbedding.Coefficients.SingularFaceHomotopies
 
 /-! # Coherent deformations of original relative singular simplices
