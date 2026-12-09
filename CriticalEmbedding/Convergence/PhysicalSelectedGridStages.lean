@@ -537,6 +537,55 @@ theorem MaterialGridReturn.normalized_fourth_at_coarse_width
   apply mul_le_mul_of_nonneg_left _ rate.coefficient.property
   exact Real.rpow_le_rpow_of_exponent_ge site.positive site.small (by linarith only [reserve])
 
+/-- The global zero-mode tensor of the selected primary and its two actual
+returns has the same normalized jet bound on their shared observer window. -/
+theorem MaterialGridReturn.normalized_fourth_tensor_at_coarse_width
+    (s : stageₓ 0 U U) (t : stageₓ 1 (s.output j β basis) U)
+    (hs : retₓ s) (ht : retₓ t)
+    (width : site.exponent = fine) (small : site.amplitude ≤ cap)
+    (many : cover.countRate ≤ rawCost.primaryCount.coefficient)
+    (loss : (cover.loss:ℝ) ≤ (rawCost.primaryCount.loss:ℝ)*τ)
+    (primary : velₓ U 2 0) (a : ι) (z : X) (hz : z ∈ L.obs a) :
+    let B := s.output j β basis
+    let C := t.output j β basis
+    let w : Pos := ⟨coarseRadius,Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
+    let A₀ := (site.amplitude^coarse)^(-3:ℝ)*site.amplitude^(-(coarse/32))
+    let rate := quarticGramSeedRate (order 2) (book.2 0) (book.2 1) (book.2 2) 2
+    ∃ O : Set X, IsOpen O ∧ z ∈ O ∧ O ⊆ (L.chart a).target ∧
+      ForcingJet (order 2) w O {z}
+        (A₀⁻¹ • chartTensorField (L.chart a) (mixedFourthZeroTensor L U B C).val)
+        ((rate.coefficient:ℝ)*site.amplitude^(coarse/64)) := by
+  intro B C w A₀ rate
+  obtain ⟨O,opened,hit,target,paid⟩ :=
+    MaterialGridReturn.normalized_fourth_at_coarse_width j β basis site phase wave r m rawRates rawCost
+      box U cover s t hs ht width small many loss primary a z hz
+  refine ⟨O,opened,hit,target,ForcingJet.congr opened (Set.singleton_subset_iff.2 hit) paid ?_⟩
+  intro y hy
+  change A₀⁻¹ • chartTensorField (L.chart a) (mixedFourthZeroTensor L U B C).val y =
+    A₀⁻¹ • mixedFourthZeroForm L U B C a y
+  exact congrArg (A₀⁻¹ • ·) (mixed_fourth_zero_tensor_chart site phase wave U B C a y (target hy))
+
+/-- The normalized tensor of these same returns is smooth in every maximal
+chart. Its local germs come from the paid coarse-width windows. -/
+theorem MaterialGridReturn.normalized_fourth_tensor_regular
+    (s : stageₓ 0 U U) (t : stageₓ 1 (s.output j β basis) U)
+    (hs : retₓ s) (ht : retₓ t)
+    (width : site.exponent = fine) (small : site.amplitude ≤ cap)
+    (many : cover.countRate ≤ rawCost.primaryCount.coefficient)
+    (loss : (cover.loss:ℝ) ≤ (rawCost.primaryCount.loss:ℝ)*τ)
+    (primary : velₓ U 2 0)
+    (ob : OpenPartialHomeomorph M X) (ho : ob ∈ maximalAtlas IM ∞ M) :
+    let A₀ := (site.amplitude^coarse)^(-3:ℝ)*site.amplitude^(-(coarse/32))
+    ContDiffOn ℝ ∞ (A₀⁻¹ • chartTensorField ob
+      (mixedFourthZeroTensor L U (s.output j β basis) (t.output j β basis)).val) ob.target := by
+  intro A₀
+  refine mixed_fourth_zero_tensor_regular L U (s.output j β basis) (t.output j β basis) A₀⁻¹ ?_ ob ho
+  intro a z hz
+  obtain ⟨O,opened,hit,_,jet⟩ :=
+    MaterialGridReturn.normalized_fourth_tensor_at_coarse_width j β basis site phase wave r m rawRates rawCost
+      box U cover s t hs ht width small many loss primary a z hz
+  exact ⟨O,opened,hit,jet.smooth⟩
+
 
 end SelectedAssembly
 
@@ -710,6 +759,8 @@ end FiniteMenu
 #print axioms selectedGridInputs_of_material
 #print axioms exists_selected_material_grid_stage
 #print axioms MaterialGridReturn.normalized_fourth_at_coarse_width
+#print axioms MaterialGridReturn.normalized_fourth_tensor_at_coarse_width
+#print axioms MaterialGridReturn.normalized_fourth_tensor_regular
 #print axioms exists_fixedMoment_selected_quartic
 end CriticalEmbedding.Convergence
 end

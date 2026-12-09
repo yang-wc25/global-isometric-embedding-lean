@@ -183,6 +183,98 @@ theorem mixed_fourth_normalized_mean_jet (L : Site) (A B C : Weight) (o : ι)
 
 end FourthMeanJets
 
+/-- The fourth real zero coefficient as a bilinear form in its native chart. -/
+def mixedFourthZeroForm (L : Site) (A B C : Weight) (o : ι) (z : X) : ChartForm X :=
+  let k := fun T : Weight ↦ T.carriers (L.phase o) (L.wavelength o)
+  (quarticIntegerBinary (k A) (k B) (k C) (L.chart o) z 0 2).1
+
+private theorem mixedFourthZeroForm_symm (L : Site) (A B C : Weight) (o : ι) (z u v : X) :
+    mixedFourthZeroForm L A B C o z u v = mixedFourthZeroForm L A B C o z v u := by
+  have read (p q : X) : mixedFourthZeroForm L A B C o z p q = (L.forcing A B C 2 o p q z).1 0 :=
+    (quarticIntegerBinary_apply (A.carriers (L.phase o) (L.wavelength o))
+      (B.carriers (L.phase o) (L.wavelength o)) (C.carriers (L.phase o) (L.wavelength o))
+      (L.chart o) z p q 0 2).1
+  exact (read u v).trans ((mixedForcing_zero_and_realize_symmetric L A B C 2 o z u v).1.trans
+    (read v u).symm)
+
+private theorem mixedFourth_chart_cover (L : Site) (x : M) : ∃ o, x ∈ (L.chart o).source := by
+  obtain ⟨o,positive⟩ := L.atlas.part.exists_pos_of_mem (mem_univ x)
+  exact ⟨o,L.atlas.subordinate o (subset_tsupport (L.atlas.part o) positive.ne')⟩
+
+/-- Pull the original zero coefficient back to the actual tangent fiber.
+The atlas partition supplies a chart over each point. -/
+def mixedFourthZeroTensor (L : Site) (A B C : Weight) :
+    SymmetricTensorSection (I := IM) (M := M) := by
+  let owner (x : M) := (mixedFourth_chart_cover L x).choose
+  let T (x : M) := maximalTensorReconstruct (L.chart (owner x))
+    (mixedFourthZeroForm L A B C (owner x)) x
+  refine ⟨fun x ↦ (T x).toLinearMap₁₂,fun x ↦ ⟨?_⟩⟩
+  intro v w
+  exact mixedFourthZeroForm_symm L A B C (owner x) (L.chart (owner x) x)
+    (forwardChartFrame (L.chart (owner x)) x v) (forwardChartFrame (L.chart (owner x)) x w)
+
+/-- Every material observer reads its own full zero coefficient from the
+single section, even when the partition chose a different chart at that point. -/
+theorem mixed_fourth_zero_tensor_chart (site : Site) (phase : κ → M → ℝ)
+    (wave : κ → ℝ) (A B C : Weight) (o : ι) (z : X) (hz : z ∈ (site.chart o).target) :
+    let L := site.withMaterialPhases phase wave
+    chartTensorField (L.chart o) (mixedFourthZeroTensor L A B C).val z =
+      mixedFourthZeroForm L A B C o z := by
+  intro L
+  let x := (L.chart o).symm z
+  let b := (mixedFourth_chart_cover L x).choose
+  have hb : x ∈ (L.chart b).source := (mixedFourth_chart_cover L x).choose_spec
+  have rebuilt := maximalTensorCoordinates_reconstruct
+    (nativeChart_mem_maximalAtlas (L.atlas.smoothChart b) (L.center b) L.scale)
+    (nativeChart_mem_maximalAtlas (L.atlas.smoothChart o) (L.center o) L.scale)
+    hz hb (mixedFourthZeroForm L A B C b)
+  have agrees := mixed_fourth_zero_chart_transition site phase wave A B C o b z hz hb
+  have eq : maximalTensorCoordinates (L.chart o)
+      (maximalTensorReconstruct (L.chart b) (mixedFourthZeroForm L A B C b)) z =
+      mixedFourthZeroForm L A B C o z := rebuilt.trans agrees.symm
+  apply ContinuousLinearMap.ext
+  intro v
+  apply ContinuousLinearMap.ext
+  intro w
+  exact congrArg (fun H : ChartForm X ↦ H v w) eq
+
+/-- The tensor constructed on the manifold supplies the selected continuum
+mean in each pair of tangent slots on the whole observing chart. -/
+theorem mixed_fourth_zero_tensor_mean (site : Site) (phase : κ → M → ℝ)
+    (wave : κ → ℝ) (A B C : Weight) (o : ι) (z u v : X) (hz : z ∈ (site.chart o).target) :
+    let L := site.withMaterialPhases phase wave
+    chartBilinCoefficient (L.chart o) (mixedFourthZeroTensor L A B C).val u v z =
+      (mixedChartLift L A B C 2).formalMean o (L.chart o) u v z := by
+  exact (congrArg (fun H : ChartForm X ↦ H u v)
+    (mixed_fourth_zero_tensor_chart site phase wave A B C o z hz)).trans
+    (mixed_fourth_zero_read _ A B C o z u v)
+
+section FourthTensorJets
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+/-- On an observed velocity window the global tensor has the full smooth
+chart field and every paid jet of the original three slot tables. -/
+theorem mixed_fourth_zero_tensor_chart_jet (site : Site) (phase : κ → M → ℝ)
+    (wave : κ → ℝ) (A B C : Weight) (o : ι) (N : ℕ) (ell : {r : ℝ // 0 < r})
+    (O K : Set X) (openO : IsOpen O) (inside : K ⊆ O) (target : O ⊆ (site.chart o).target)
+    (a : Option (Fin A.weight.count) → ℝ) (b : Option (Fin B.weight.count) → ℝ)
+    (c : Option (Fin C.weight.count) → ℝ) :
+    let L := site.withMaterialPhases phase wave
+    let tab := fun W : Weight ↦ WeightCarrierTable.integer W.weight W.label (L.phase o) (L.wavelength o)
+    let k := fun W : Weight ↦ W.carriers (L.phase o) (L.wavelength o)
+    FullVelocityJetTable (tab A) (L.chart o) N ell O K a →
+    FullVelocityJetTable (tab B) (L.chart o) N ell O K b →
+    FullVelocityJetTable (tab C) (L.chart o) N ell O K c →
+    ForcingJet N ell O K (chartTensorField (L.chart o) (mixedFourthZeroTensor L A B C).val)
+      (quarticSourcePrice (k A) (k B) (k C) N a b c 0 2) := by
+  intro L tab k first second third
+  have paid := (quarticIntegerBinary_jet (k A) (k B) (k C) (L.chart o) N ell O K openO inside
+    a b c 0 2 first (fun _ ↦ second) (fun _ ↦ third)).1
+  exact ForcingJet.congr openO inside paid fun z hz ↦
+    mixed_fourth_zero_tensor_chart site phase wave A B C o z (target hz)
+
+end FourthTensorJets
+
 theorem mixedChartLift_oscillatory (L : Site) (U V Z : Weight) (i : Fin 3) (b : ι) (z u v : X) :
     let Q := mixedChartSelection L.demand U V Z L.phase L.wavelength i
     let K := mixedChartLift L U V Z i
@@ -421,6 +513,32 @@ def RemainingMeanErrors {α : Type*} (σ : ℝ) (I : Finset α) (means : α → 
         error₁+error₂ ≤ Dₚ.meanError b z k*(‖u‖*‖v‖) ∧
         Nonempty (QuarticComponentJet (fun y ↦ Kₚ.formalMean b (Lₚ.chart b) u v y-continuum y) z k δ error₁) ∧
         Nonempty (QuarticComponentJet (fun y ↦ continuum y-∑ a ∈ I,read a u v y) z k δ error₂)
+
+/-- For the fourth stage the continuum is the global zero tensor. Its
+difference from the formal mean has zero jet in every order, so only the
+normal sampler's error against this particular tensor must be supplied. -/
+theorem fourth_remaining_of_normal_sampling
+    (G₄ : MixedFourierCells (Cut := Cut) (S := S) (F := F) (q := q) Lₚ U V Z 2)
+    {α : Type*} (σ : ℝ) (I : Finset α) (means : α → QuarticMeanField n M)
+    (sampled : ∀ b, ∀ z ∈ Lₚ.obs b, ∀ k ≤ m, ∀ u v : X,
+      ∃ (O : Set X) (read : α → X → X → X → ℝ), IsOpen O ∧ z ∈ O ∧
+        (∀ a ∈ I, NormalMeanReading Lₚ.G (Lₚ.chart b) σ (means a) O (read a)) ∧
+        Nonempty (QuarticComponentJet (fun y ↦
+          chartBilinCoefficient (Lₚ.chart b) (mixedFourthZeroTensor Lₚ U V Z).val u v y -
+            ∑ a ∈ I, read a u v y) z k δ (meanError b z k * (‖u‖ * ‖v‖)))) :
+    G₄.RemainingMeanErrors site phase wave U V Z 2 j d m gain price T δ meanValue meanError σ I means := by
+  intro b z hz k hk u v
+  obtain ⟨O,read,openO,here,normal,err⟩ := sampled b z hz k hk u v
+  let continuum := chartBilinCoefficient (Lₚ.chart b) (mixedFourthZeroTensor Lₚ U V Z).val u v
+  let rem := fun y ↦ (mixedChartLift Lₚ U V Z 2).formalMean b (Lₚ.chart b) u v y - continuum y
+  have eq : EqOn rem (0 : X → ℝ) (Lₚ.chart b).target := fun y hy ↦
+    sub_eq_zero.mpr (mixed_fourth_zero_tensor_mean site phase wave U V Z b y u v hy).symm
+  have ht : z ∈ (Lₚ.chart b).target :=
+    nativeOuterCutoff_support_in_chart (Lₚ.atlas.supportCutoff b) _ _ hz
+  refine ⟨O,read,continuum,0,meanError b z k * (‖u‖ * ‖v‖),openO,here,normal,(zero_add _).le,?_,err⟩
+  refine ⟨⟨(Lₚ.chart b).target,(Lₚ.chart b).open_target,ht,?_,?_⟩⟩
+  · exact (show ContDiffOn ℝ k (0 : X → ℝ) (Lₚ.chart b).target from contDiffOn_const).congr eq z ht
+  · rw [eq.iteratedFDerivWithin (𝕜 := ℝ) k ht,iteratedFDerivWithin_zero,norm_zero,mul_zero]
 
 theorem fourierMeanErrorBounds {α : Type*} (σ : ℝ) (I : Finset α) (means : α → QuarticMeanField n M)
     (paid : G.RemainingMeanErrors site phase wave U V Z i j d m gain price T δ meanValue meanError σ I means) :
