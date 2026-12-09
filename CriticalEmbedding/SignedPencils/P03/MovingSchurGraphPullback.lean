@@ -204,14 +204,17 @@ The first component is the graph of the original compression and the
 second is its actual additional readout. Surjectivity of their joint raw
 derivative supplies the kernel graph derivative internally. -/
 private theorem surjective_fderiv_fst {E F G : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [NormedAddCommGroup G] [NormedSpace ℝ G]
+    [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [ContinuousSMul ℝ E]
+    [AddCommGroup F] [Module ℝ F] [TopologicalSpace F]
+    [AddCommGroup G] [Module ℝ G] [TopologicalSpace G]
     {f : E → F} {g : E → G} {x : E}
     (hf : HasFDerivAt (fun q => (f q, g q)) (fderiv ℝ (fun q => (f q, g q)) x) x)
     (hs : Function.Surjective (fderiv ℝ (fun q => (f q, g q)) x)) :
     Function.Surjective (fderiv ℝ f x) := by
-  rw [(HasFDerivAt.fst hf).fderiv]
+  have hfst : HasFDerivAt (fun q => f q)
+      ((ContinuousLinearMap.fst ℝ F G).comp (fderiv ℝ (fun q => (f q, g q)) x)) x :=
+    (ContinuousLinearMap.fst ℝ F G).hasFDerivAt.comp x hf
+  rw [hfst.fderiv]
   intro y
   obtain ⟨v, hv⟩ := hs (y, 0)
   exact ⟨v, congrArg Prod.fst hv⟩
