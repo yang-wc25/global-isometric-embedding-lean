@@ -167,14 +167,14 @@ def sourceBase (i : I) : BaseDisc ⟶ TopCat.of (Base (F := F i) (a := a) (choos
   have small := common_into Y H J U good other c pos dims dim ht hu targetBox h N atN i
   let incl : C(BaseDisc,patch (H i) b.s b.r) :=
     ⟨fun p => ⟨p.val,small p.property.1⟩,continuous_subtype_val.subtype_mk _⟩
-  exact TopCat.ofHom ((ContinuousMap.fst _ _).comp
+  exact TopCat.ofHom ((ContinuousMap.fst (Base (F := F i) (a := a) b.s) (Disk (Y i) b.r)).comp
     ((productCoordinates (H i) b.s b.r b.box).toContinuousMap.comp incl))
 
 def targetBase : BaseDisc ⟶ TargetBase := by
   have small := common_target Y H J U good other c pos dims dim ht hu targetBox h N atN
   let incl : C(BaseDisc,patch J t u) :=
     ⟨fun p => ⟨p.val,small p.property.1⟩,continuous_subtype_val.subtype_mk _⟩
-  exact TopCat.ofHom ((ContinuousMap.fst _ _).comp
+  exact TopCat.ofHom ((ContinuousMap.fst (Base (F := K) (a := a) t) (Disk Z u)).comp
     ((productCoordinates J t u targetBox).toContinuousMap.comp incl))
 
 local notation "p" i => sourceBase Y H J U good other c pos dims dim ht hu targetBox h N atN i
