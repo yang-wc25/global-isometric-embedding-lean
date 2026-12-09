@@ -1,0 +1,76 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-accel-1-1796817806465",
+  "timestamp_utc": "2026-12-09T12:04:57Z",
+  "commit_sha": "b50f022d189302803f229e8e40debf5cb6bdf4b7",
+  "worker_session": "lean-accel-1",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 3,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.PhysicalAssembly",
+    "CriticalEmbedding.Endpoint.MaterialTaylorTube",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.exists_critical_reference_with_physical_assembly",
+    "CriticalEmbedding.Endpoint.exists_material_track_tube",
+    "CriticalEmbedding.Endpoint.materialTaylor_remainder",
+    "CriticalEmbedding.Endpoint.exists_uniform_materialTaylor",
+    "CriticalEmbedding.Endpoint.MaterialPrimarySource.physicalRepresentative_moments",
+    "CriticalEmbedding.Endpoint.PrimaryTaylorSource.centerOperator_remainder",
+    "CriticalEmbedding.Endpoint.MaterialPrimarySource.continuumTaylor_remainder",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.material_forcing_covector_metric",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_placed_material_forcing_covector"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/PhysicalAssembly.lean": {
+      "bytes": 23991,
+      "git_blob_sha": "f11f47c11858b52182d3c05ab54eab408ffb7e57"
+    },
+    "CriticalEmbedding/Endpoint/MaterialTaylorTube.lean": {
+      "bytes": 42972,
+      "git_blob_sha": "650f4a387aef41112c28c22297ffab08cedd848e"
+    },
+    "CriticalEmbedding/Endpoint/PrimaryGaussianTransport.lean": {
+      "bytes": 56569,
+      "git_blob_sha": "6bb6522f2acdcbd78bf636245294fc5a76a13bf9"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.PhysicalAssembly CriticalEmbedding.Endpoint.MaterialTaylorTube CriticalEmbedding.Endpoint.PrimaryGaussianTransport",
+      "exit_code": 1,
+      "duration_sec": 75.76,
+      "output_bytes": 1148041
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 104290,
+      "git_blob_sha": "862c7dbe6f751ea6b6824ea5bd7607f9ae48c4dd"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 163.27
+}
