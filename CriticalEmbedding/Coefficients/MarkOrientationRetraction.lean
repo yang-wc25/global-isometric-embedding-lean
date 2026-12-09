@@ -24,32 +24,42 @@ variable {n : ℕ} {E V J ι κ : Type} [NormedAddCommGroup E] [InnerProductSpac
   (A : Matrix (OldLine n) (Fin (n/20)) ℤ) (K : Torus (n/20) → Submodule ℝ V)
   (row : Torus (n/20) → OldLine n → V →L[ℝ] ℝ) (c : J → Frequency (n/20) →₀ ℂ) (radius : OldLine n → ℝ)
 local notation "Marks" => ProjectiveMark (E := E) A
+
+set_option maxHeartbeats 800000
+set_option synthInstance.maxHeartbeats 100000
+
+local instance (k : Marks) : AddCommGroup ↥(markOrientation (E := E) A K ι κ k) :=
+  AddSubgroup.toAddCommGroup (markOrientation (E := E) A K ι κ k)
 variable (T : @Atlas Marks Marks _ (fun k : Marks => markOrientation (E := E) A K ι κ k)
   (fun k => AddSubgroup.toAddCommGroup (markOrientation (E := E) A K ι κ k)))
 
-def orientationProjection : C(T.Total,Marks) := ⟨T.proj,T.isCoveringMap.continuous⟩
-def orientationDeck : C(T.Total,T.Total) := ⟨T.deck,T.continuous_deck⟩
+include T
 
-local notation "πₒ" => orientationProjection A K T
-local notation "τₒ" => orientationDeck A K T
+def orientationProjection : C(Atlas.Total T,Marks) :=
+  ⟨Atlas.proj T,(Atlas.isCoveringMap T).continuous⟩
+def orientationDeck : C(Atlas.Total T,Atlas.Total T) :=
+  ⟨Atlas.deck T,Atlas.continuous_deck T⟩
+
+local notation "πₒ" => orientationProjection (E := E) (ι := ι) (κ := κ) A K T
+local notation "τₒ" => orientationDeck (E := E) (ι := ι) (κ := κ) A K T
 
 theorem orientationDeck_over (v : T.Total) : πₒ (τₒ v)=πₒ v := rfl
-theorem orientationDeck_class (v : T.Total) : (T.primitive (τₒ v)).val= -(T.primitive v).val := T.deck_primitive v
+theorem orientationDeck_class (v : T.Total) : (T.primitive (τₒ v)).val= -(T.primitive v).val := Atlas.deck_primitive T v
 
-def orientedSmallDeck := smallPullbackDeck A K row c radius πₒ τₒ (orientationDeck_over A K T)
-def orientedLargeDeck := pullbackDeck A K row c radius πₒ τₒ (orientationDeck_over A K T)
+def orientedSmallDeck := smallPullbackDeck (E := E) (O := T.Total) A K row c radius πₒ τₒ (orientationDeck_over (E := E) (ι := ι) (κ := κ) A K T)
+def orientedLargeDeck := pullbackDeck (E := E) (O := T.Total) A K row c radius πₒ τₒ (orientationDeck_over (E := E) (ι := ι) (κ := κ) A K T)
 
 def markedDeterminantHomologyIso (k : ℕ) :
-    (SignedChainComplex.complex (orientedSmallDeck A K row c radius T)).homology k ≅
-    (SignedChainComplex.complex (orientedLargeDeck A K row c radius T)).homology k :=
-  signedPullbackHomologyIso A K row c radius πₒ τₒ (orientationDeck_over A K T) k
+    (SignedChainComplex.complex (orientedSmallDeck (E := E) (ι := ι) (κ := κ) A K row c radius T)).homology k ≅
+    (SignedChainComplex.complex (orientedLargeDeck (E := E) (ι := ι) (κ := κ) A K row c radius T)).homology k :=
+  signedPullbackHomologyIso (E := E) (O := T.Total) A K row c radius πₒ τₒ (orientationDeck_over (E := E) (ι := ι) (κ := κ) A K T) k
 
 theorem markedDeterminantHomologyIso_hom (k : ℕ) :
-    (markedDeterminantHomologyIso A K row c radius T k).hom=
+    (markedDeterminantHomologyIso (E := E) (ι := ι) (κ := κ) A K row c radius T k).hom=
       homologyMap (SignedChainComplex.mapComplex
-        (orientedSmallDeck A K row c radius T) (orientedLargeDeck A K row c radius T)
-        (TopCat.ofHom (pullbackSmallEquiv A K row c radius πₒ).toFun)
-        (pullbackDeck_forward A K row c radius πₒ τₒ (orientationDeck_over A K T))) k := rfl
+        (orientedSmallDeck (E := E) (ι := ι) (κ := κ) A K row c radius T) (orientedLargeDeck (E := E) (ι := ι) (κ := κ) A K row c radius T)
+        (TopCat.ofHom (pullbackSmallEquiv (E := E) (O := T.Total) A K row c radius πₒ).toFun)
+        (pullbackDeck_forward (E := E) (O := T.Total) A K row c radius πₒ τₒ (orientationDeck_over (E := E) (ι := ι) (κ := κ) A K T))) k := rfl
 
 /-- The coefficient at the original mark is its determinant lattice.
 This forward evaluation is intrinsic even though a local read at the
@@ -59,7 +69,7 @@ def originalMarkedCoefficient (k : Marks) :
   SignedOrientationFiber.coefficientEquiv (T.read (T.atPoint k) k)
 
 theorem originalMarkedCoefficient_class (k : Marks) (v : Primitive (markOrientation A K ι κ k)) :
-    originalMarkedCoefficient A K T k (SignedOrientationFiber.classOf v)=v.val := SignedOrientationFiber.read_class v
+    originalMarkedCoefficient (E := E) (ι := ι) (κ := κ) A K T k (SignedOrientationFiber.classOf v)=v.val := SignedOrientationFiber.read_class v
 
 #print axioms markedDeterminantHomologyIso
 #print axioms markedDeterminantHomologyIso_hom
