@@ -1,0 +1,76 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-accel-1-1796819687255",
+  "timestamp_utc": "2026-12-09T12:41:17Z",
+  "commit_sha": "13d070d25e6aaadfc7f5e9ad8cd8cdf437b215d7",
+  "worker_session": "lean-accel-1",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 21,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NominatedRootVariation",
+    "CriticalEmbedding.Convergence.PhysicalTerminalEntry",
+    "CriticalEmbedding.Coefficients.NativeBufferedGraphEntry",
+    "CriticalEmbedding.Coefficients.NativeCappedHorizontalResponse",
+    "CriticalEmbedding.Coefficients.NativePhysicalSphereSpray"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NominatedRootVariation.lean": {
+      "bytes": 20552,
+      "git_blob_sha": "0bf66e5aa6d43e89dee51dbf9f511ee724bd40e0"
+    },
+    "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean": {
+      "bytes": 37266,
+      "git_blob_sha": "315dd4d235ce517d05d5bff28d3484e284ef4b54"
+    },
+    "CriticalEmbedding/Coefficients/NativeBufferedGraphEntry.lean": {
+      "bytes": 4925,
+      "git_blob_sha": "d6f29bd606cc090c141e18518a780f4ce7726def"
+    },
+    "CriticalEmbedding/Coefficients/NativeCappedHorizontalResponse.lean": {
+      "bytes": 4523,
+      "git_blob_sha": "8ee3977d0bd3143d62660999928e362f5363bf59"
+    },
+    "CriticalEmbedding/Coefficients/NativePhysicalSphereSpray.lean": {
+      "bytes": 21297,
+      "git_blob_sha": "94d0507037286349238990b1673e034352a63486"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NominatedRootVariation CriticalEmbedding.Convergence.PhysicalTerminalEntry CriticalEmbedding.Coefficients.NativeBufferedGraphEntry CriticalEmbedding.Coefficients.NativeCappedHorizontalResponse CriticalEmbedding.Coefficients.NativePhysicalSphereSpray",
+      "exit_code": 1,
+      "duration_sec": 165.34,
+      "output_bytes": 2592333
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 153083,
+      "git_blob_sha": "bccfb3af6eadae6c3226605f254c894239014dd5"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 417.43
+}
