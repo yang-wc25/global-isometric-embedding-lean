@@ -753,22 +753,22 @@ theorem exists_initial_material_width {n : ℕ} {ι W : Type*} [Finite ι]
     GlobalEmbedding.Initialization.exists_compact_smooth_derivative_bounds
       (hK i) (hΩ i) (hKΩ i) (f i) (hf i)
   choose c hc hbound using prices
-  let D := ∑ i : ι, ∑ j ∈ Finset.range (J + 1), c i j
+  let «D» := ∑ i : ι, ∑ j ∈ Finset.range (J + 1), c i j
   have hrow (i : ι) : 0 ≤ ∑ j ∈ Finset.range (J + 1), c i j :=
     Finset.sum_nonneg (fun j _ => hc i j)
-  have hD : 0 ≤ D := Finset.sum_nonneg (fun i _ => hrow i)
-  have ceiling (i : ι) (j : ℕ) (hj : j ≤ J) : c i j ≤ D := calc
+  have hD : 0 ≤ «D» := Finset.sum_nonneg (fun i _ => hrow i)
+  have ceiling (i : ι) (j : ℕ) (hj : j ≤ J) : c i j ≤ «D» := calc
     _ ≤ ∑ k ∈ Finset.range (J + 1), c i k :=
       Finset.single_le_sum (fun k _ => hc i k)
         (Finset.mem_range.mpr (by omega))
-    _ ≤ D := Finset.single_le_sum (fun i _ => hrow i) (Finset.mem_univ i)
-  have hd : 0 < D + 1 := by linarith
-  refine ⟨min 1 (ε / (D + 1)), lt_min zero_lt_one (div_pos hε hd),
+    _ ≤ «D» := Finset.single_le_sum (fun i _ => hrow i) (Finset.mem_univ i)
+  have hd : 0 < «D» + 1 := by linarith
+  refine ⟨min 1 (ε / («D» + 1)), lt_min zero_lt_one (div_pos hε hd),
     min_le_left _ _, ?_⟩
   intro r hr i
   have hr1 : (r : ℝ) ≤ 1 := hr.trans (min_le_left _ _)
-  have small : (r : ℝ) * D ≤ ε := calc
-    _ ≤ (r : ℝ) * (D + 1) :=
+  have small : (r : ℝ) * «D» ≤ ε := calc
+    _ ≤ (r : ℝ) * («D» + 1) :=
       mul_le_mul_of_nonneg_left (by linarith) r.property.le
     _ ≤ ε := (le_div_iff₀ hd).mp (hr.trans (min_le_right _ _))
   have positive (j : ℕ) (hj : 1 ≤ j) (hjJ : j ≤ J) (x : E n) (hx : x ∈ K i) :
@@ -778,7 +778,7 @@ theorem exists_initial_material_width {n : ℕ} {ι W : Type*} [Finite ι]
     calc
       _ ≤ (r : ℝ) * c i j :=
         mul_le_mul hp (hbound i j x hx) (norm_nonneg _) r.property.le
-      _ ≤ (r : ℝ) * D := mul_le_mul_of_nonneg_left (ceiling i j hjJ) r.property.le
+      _ ≤ (r : ℝ) * «D» := mul_le_mul_of_nonneg_left (ceiling i j hjJ) r.property.le
       _ ≤ ε := small
   refine ⟨⟨(hf i).of_le (by simp), by positivity, ?_⟩, positive⟩
   intro j hj x hx
@@ -810,18 +810,18 @@ each positive order. The outer function only needs to be regular at this input. 
 private theorem material_comp_at {X E V : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup V] [NormedSpace ℝ V] (j : ℕ) (r : Scale)
-    (g : E → V) (f : X → E) (x : X) (C D : ℝ)
+    (g : E → V) (f : X → E) (x : X) (C «D» : ℝ)
     (hg : ContDiffAt ℝ j g (f x)) (hf : ContDiffAt ℝ j f x)
     (hc : ∀ i ≤ j, ‖iteratedFDeriv ℝ i g (f x)‖ ≤ C)
-    (hb : ∀ i, 1 ≤ i → i ≤ j → (r:ℝ)^i * ‖iteratedFDeriv ℝ i f x‖ ≤ D^i) :
-    (r:ℝ)^j * ‖iteratedFDeriv ℝ j (g ∘ f) x‖ ≤ (j.factorial:ℝ)*C*D^j := by
+    (hb : ∀ i, 1 ≤ i → i ≤ j → (r:ℝ)^i * ‖iteratedFDeriv ℝ i f x‖ ≤ «D»^i) :
+    (r:ℝ)^j * ‖iteratedFDeriv ℝ j (g ∘ f) x‖ ≤ (j.factorial:ℝ)*C*«D»^j := by
   have inside (i : ℕ) (hi : 1 ≤ i) (hij : i ≤ j) :
-      ‖iteratedFDeriv ℝ i f x‖ ≤ (D/(r:ℝ))^i := by
+      ‖iteratedFDeriv ℝ i f x‖ ≤ («D»/(r:ℝ))^i := by
     rw [div_pow, le_div_iff₀ (pow_pos r.property _)]
     simpa only [mul_comm] using hb i hi hij
-  have h := NativeJointFrameJets.local_comp_bound j g f x C (D/r) hg hf hc inside
+  have h := NativeJointFrameJets.local_comp_bound j g f x C («D»/r) hg hf hc inside
   calc
-    _ ≤ (r:ℝ)^j * ((j.factorial:ℝ)*C*(D/r)^j) :=
+    _ ≤ (r:ℝ)^j * ((j.factorial:ℝ)*C*(«D»/r)^j) :=
       mul_le_mul_of_nonneg_left h (pow_nonneg r.property.le j)
     _ = _ := by rw [div_pow]; field_simp [r.property.ne'] <;> ring
 
@@ -847,10 +847,10 @@ theorem exists_adjacent_normal_material_prices (J : ℕ) (B a R : ℝ) (ha : 0<a
   obtain ⟨c,hc,price⟩ := UniformPolar.exists_uniform_transport_jet_bounds
     (E:=Xm) (F:=Ym) B a ha
   let K := ∑ i ∈ Finset.range (J+1), c i
-  let D := 1+2*R
-  let H := (J.factorial:ℝ)*K*D^J
+  let «D» := 1+2*R
+  let H := (J.factorial:ℝ)*K*«D»^J
   have hK : 0≤K := Finset.sum_nonneg (fun i _ => (hc i).le)
-  have hD : 1≤D := by dsimp [D]; linarith
+  have hD : 1≤«D» := by dsimp [«D»]; linarith
   have hH : 0≤H := mul_nonneg (mul_nonneg (by positivity) hK) (pow_nonneg (zero_le_one.trans hD) _)
   refine ⟨1+(R+2^J*H*R),by positivity,?_⟩
   intro r O S hO hSO A A' X hA hA' hX cls gap normal bA bA' bX moved
@@ -883,13 +883,13 @@ theorem exists_adjacent_normal_material_prices (J : ℕ) (B a R : ℝ) (ha : 0<a
     have nh := hO.mem_nhds (hSO hx)
     have inClass : F x ∈ UniformPolar.transportClass B a :=
       ⟨cls x (hSO hx),by simpa only [mem_closedBall,dist_zero_right] using gap x (hSO hx)⟩
-    have b := material_comp_at j r G F x K D
+    have b := material_comp_at j r G F x K «D»
       ((hG x (hSO hx)).of_le (by simp)) ((hF.contDiffAt nh).of_le (by simp))
       (fun i hi => (price i _ inClass).trans
         (Finset.single_le_sum (fun l _ => (hc l).le)
           (Finset.mem_range.mpr (by omega : i<J+1))))
       (fun i hi hij => (bF i (hij.trans hj) x hx).trans
-        ((show 2*R≤D by dsimp [D]; linarith).trans (le_self_pow₀ hD (by omega))))
+        ((show 2*R≤«D» by dsimp [«D»]; linarith).trans (le_self_pow₀ hD (by omega))))
     exact b.trans (mul_le_mul
       (mul_le_mul_of_nonneg_right (by exact_mod_cast Nat.factorial_le hj) hK)
       (pow_le_pow_right₀ hD hj) (pow_nonneg (zero_le_one.trans hD) _)
@@ -972,10 +972,10 @@ theorem exists_circle_working_material_prices (J : ℕ) (ψ : Xᵣ → ℝ) (K O
       ContDiffOn ℝ ∞ moved O ∧ WeightedJetBound J r S moved C := by
   obtain ⟨c,hc,bc⟩ := fixed_working_profile J ψ K O hK hO hKO hψ Real.cos Real.contDiff_cos Real.cos_periodic
   obtain ⟨d,hd,bd⟩ := fixed_working_profile J ψ K O hK hO hKO hψ Real.sin Real.contDiff_sin Real.sin_periodic
-  let D := (2:ℝ)^J
-  let A := D*c*R + D*d*R + R
-  let B := D*R*R
-  refine ⟨1+(R+D*B*A+D*B*A),by dsimp [D,A,B]; positivity,?_⟩
+  let «D» := (2:ℝ)^J
+  let A := «D»*c*R + «D»*d*R + R
+  let B := «D»*R*R
+  refine ⟨1+(R+«D»*B*A+«D»*B*A),by dsimp [«D»,A,B]; positivity,?_⟩
   intro r hr S hSK e p Z he hp hZ be bp bZ moved
   let θ := fun x => (r:ℝ)⁻¹ * ψ x
   have hθ : ContDiffOn ℝ ∞ θ O := contDiffOn_const.mul hψ
@@ -1003,7 +1003,7 @@ theorem exists_circle_working_material_prices (J : ℕ) (ψ : Xᵣ → ℝ) (K O
     exact (hZ.add ((he.inner ℝ hZ).smul (((cs.smul he).add (sn.smul hp)).sub he))).add
       ((hp.inner ℝ hZ).smul (((sn.neg.smul he).add (cs.smul hp)).sub hp))
   refine ⟨reg,?_⟩
-  have shifted := out.le (show _ ≤ 1+(R+D*B*A+D*B*A) by dsimp [A,B,D]; ring_nf <;> linarith)
+  have shifted := out.le (show _ ≤ 1+(R+«D»*B*A+«D»*B*A) by dsimp [A,B,«D»]; ring_nf <;> linarith)
   let turnE := fun y => innerSL ℝ (e y) (Z y) •
     (Real.cos (θ y) • e y + Real.sin (θ y) • p y + -e y)
   let turnP := fun y => innerSL ℝ (p y) (Z y) •
@@ -1047,9 +1047,9 @@ theorem exists_pulse_working_material_prices (J m : ℕ) (ψ : Xᵣ → ℝ) (K 
         WeightedJetBound J r S (fun x => rot x (Z x)) C := by
   classical
   obtain ⟨P,hP,bψ⟩ := exists_nativePhase_positive_jet_ceiling ψ hK hO hKO hψ J
-  let D := max P R
-  have hD : 1 ≤ D := hP.trans (le_max_left _ _)
-  obtain ⟨H,hH,price⟩ := PulseRotationBudget.exists_actual_rotation_budget Vᵣ m J D hD
+  let «D» := max P R
+  have hD : 1 ≤ «D» := hP.trans (le_max_left _ _)
+  obtain ⟨H,hH,price⟩ := PulseRotationBudget.exists_actual_rotation_budget Vᵣ m J «D» hD
   obtain ⟨_,_,_,_,window⟩ := PulseWindowRotation.exists_uniform_window_rotation m
   refine ⟨1+2^J*H*R,by positivity,?_⟩
   intro r hr S hSK p w v Z weights weak θ rot hp hw hv hZ hval bp bw bv bZ
@@ -1081,15 +1081,15 @@ theorem exists_pulse_working_material_prices (J m : ℕ) (ψ : Xᵣ → ℝ) (K 
     let raw' := fun y : Xᵣ => (p (pt y),weights (pt y),weak (pt y),θ (pt y))
     have hraw : ContDiffOn ℝ ∞ raw' Ω := h₁.prodMk (h₂.prodMk (h₃.prodMk h₄))
     have positive (i : ℕ) (hi : 1 ≤ i) (hiJ : i ≤ J) :
-        ‖iteratedFDeriv ℝ i raw' 0‖ ≤ D^i := by
-      have hRD : R ≤ D^i := (le_max_right _ _).trans (le_self_pow₀ hD (by omega))
-      have p₀ : ‖iteratedFDeriv ℝ i (fun y => p (pt y)) 0‖ ≤ D^i := by
+        ‖iteratedFDeriv ℝ i raw' 0‖ ≤ «D»^i := by
+      have hRD : R ≤ «D»^i := (le_max_right _ _).trans (le_self_pow₀ hD (by omega))
+      have p₀ : ‖iteratedFDeriv ℝ i (fun y => p (pt y)) 0‖ ≤ «D»^i := by
         exact (working_scale_norm p x r i).le.trans ((bp.2 i hiJ x hx).trans hRD)
-      have w₀ : ‖iteratedFDeriv ℝ i (fun y => weights (pt y)) 0‖ ≤ D^i := by
+      have w₀ : ‖iteratedFDeriv ℝ i (fun y => weights (pt y)) 0‖ ≤ «D»^i := by
         exact (working_scale_norm weights x r i).le.trans ((bw.2 i hiJ x hx).trans hRD)
-      have v₀ : ‖iteratedFDeriv ℝ i (fun y => weak (pt y)) 0‖ ≤ D^i := by
+      have v₀ : ‖iteratedFDeriv ℝ i (fun y => weak (pt y)) 0‖ ≤ «D»^i := by
         exact (working_scale_norm weak x r i).le.trans ((bv.2 i hiJ x hx).trans hRD)
-      have θ₀ : ‖iteratedFDeriv ℝ i (fun y => θ (pt y)) 0‖ ≤ D^i :=
+      have θ₀ : ‖iteratedFDeriv ℝ i (fun y => θ (pt y)) 0‖ ≤ «D»^i :=
         (bψ x r hr 0 hit i hi hiJ).trans (pow_le_pow_left₀ (zero_le_one.trans hP) (le_max_left _ _) _)
       have nh := hΩ.mem_nhds hz
       exact working_prod_deriv_le (h₁.contDiffAt nh) ((h₂.prodMk (h₃.prodMk h₄)).contDiffAt nh)
@@ -1880,20 +1880,20 @@ theorem historyError_native_apply (data : Recipe M m k) (cols : InitialColumns M
     let H := historyDebit (n:=n) data cols F r μ rp up
     let σ := historySlope μ up
     let z := c+(s:ℝ) • y
-    let D := fun i => fderiv ℝ (nativePosition (maps i ∘ (e.symm : X → M)) c s) y
+    let «D» := fun i => fderiv ℝ (nativePosition (maps i ∘ (e.symm : X → M)) c s) y
     chartTensorField e (ActualMetricHistory.stageError maps H σ j) z v w =
-      ((σ j)^2)⁻¹ * (inner ℝ (D (j+1) v) (D (j+1) w) - inner ℝ (D j v) (D j w) -
+      ((σ j)^2)⁻¹ * (inner ℝ («D» (j+1) v) («D» (j+1) w) - inner ℝ («D» j v) («D» j w) -
         chartTensorField e (fun x => (H j x).toLinearMap₁₂) z v w) := by
-  intro maps H σ z D
+  intro maps H σ z «D»
   change ((σ j)^2)⁻¹ *
     (inducedMetric (I:=𝓘(ℝ,E n)) (maps (j+1)) (e.symm z) (inverseChartTangent e z v) (inverseChartTangent e z w) -
      inducedMetric (I:=𝓘(ℝ,E n)) (maps j) (e.symm z) (inverseChartTangent e z v) (inverseChartTangent e z w) -
      H j (e.symm z) (inverseChartTangent e z v) (inverseChartTangent e z w)) = _
   have old := native_inducedMetric_apply (maps j) h0 e he c s y hy v w
   have next := native_inducedMetric_apply (maps (j+1)) h1 e he c s y hy v w
-  change inner ℝ (D j v) (D j w) = inducedMetric (I:=𝓘(ℝ,E n)) (maps j) (e.symm z)
+  change inner ℝ («D» j v) («D» j w) = inducedMetric (I:=𝓘(ℝ,E n)) (maps j) (e.symm z)
     (inverseChartTangent e z v) (inverseChartTangent e z w) at old
-  change inner ℝ (D (j+1) v) (D (j+1) w) = inducedMetric (I:=𝓘(ℝ,E n)) (maps (j+1)) (e.symm z)
+  change inner ℝ («D» (j+1) v) («D» (j+1) w) = inducedMetric (I:=𝓘(ℝ,E n)) (maps (j+1)) (e.symm z)
     (inverseChartTangent e z v) (inverseChartTangent e z w) at next
   rw [next,old] <;> rfl
 
@@ -2650,16 +2650,16 @@ theorem exists_ordinary_prefix_prices_uniform (J : ℕ) (φ : Fin m → Xᶠ →
     have ratio : 0 ≤ (r i:ℝ)/(previousWidth r₀ r j:ℝ) :=
       div_nonneg (r i).property.le (previousWidth r₀ r j).property.le
     have muPos : 0 ≤ μ i := mul_nonneg hL.le (r i).property.le
-    have out (D : ℝ) (hd : 0≤D) (hb : D≤1+C+Cm) :
-        D*(Eold+(r i:ℝ)/(previousWidth r₀ r j:ℝ)+μ i) ≤ P'*accumulated r₀ r L e₀ (j+1) := by
-      have h1 : D*P ≤ P' := by
+    have out («D» : ℝ) (hd : 0≤«D») (hb : «D»≤1+C+Cm) :
+        «D»*(Eold+(r i:ℝ)/(previousWidth r₀ r j:ℝ)+μ i) ≤ P'*accumulated r₀ r L e₀ (j+1) := by
+      have h1 : «D»*P ≤ P' := by
         dsimp only [P']
         nlinarith [mul_le_mul_of_nonneg_right hb hP.le]
-      have h2 : D ≤ P' := by
+      have h2 : «D» ≤ P' := by
         dsimp only [P']
         nlinarith [mul_nonneg hP.le (by positivity : 0≤1+C+Cm)]
       rw [accumulated,dite_eq_left (show j<m by omega)]
-      change D*(P*accumulated r₀ r L e₀ j+_+μ i) ≤ P'*(accumulated r₀ r L e₀ j+(_+μ i))
+      change «D»*(P*accumulated r₀ r L e₀ j+_+μ i) ≤ P'*(accumulated r₀ r L e₀ j+(_+μ i))
       nlinarith [mul_le_mul_of_nonneg_right h1 he,mul_le_mul_of_nonneg_right h2 ratio,
         mul_le_mul_of_nonneg_right h2 muPos]
     have hwidth : previousWidth r₀ r (j+1)=r i := previousWidth_succ r₀ r i
@@ -3307,16 +3307,16 @@ private theorem in_chart_injective (F : M → V𝚌) (f : X𝚌 → V𝚌)
   have de : e.MDifferentiable 𝓘(ℝ,X𝚌) 𝓘(ℝ,X𝚌) :=
     ⟨(contMDiffOn_of_mem_maximalAtlas he).mdifferentiableOn (by simp),
       (contMDiffOn_symm_of_mem_maximalAtlas he).mdifferentiableOn (by simp)⟩
-  let D := fun v : X𝚌 => mfderiv 𝓘(ℝ,X𝚌) 𝓘(ℝ,X𝚌) (e.symm : X𝚌 → M) x
+  let «D» := fun v : X𝚌 => mfderiv 𝓘(ℝ,X𝚌) 𝓘(ℝ,X𝚌) (e.symm : X𝚌 → M) x
     ((tangentSpaceCastModel 𝓘(ℝ,X𝚌) x).symm v)
-  have surj : Function.Surjective D := (de.symm.mfderiv_bijective (hUe hx)).surjective.comp
+  have surj : Function.Surjective «D» := (de.symm.mfderiv_bijective (hUe hx)).surjective.comp
     (tangentSpaceCastModel 𝓘(ℝ,X𝚌) x).symm.surjective
   have df : fderiv ℝ (F ∘ (e.symm : X𝚌 → M)) x = fderiv ℝ f x :=
     (idn.eventuallyEq_of_mem (hU.mem_nhds hx)).fderiv_eq
   intro u v eq
   obtain ⟨z,rfl⟩ := surj u
   obtain ⟨w,rfl⟩ := surj v
-  apply congrArg D
+  apply congrArg «D»
   apply inj
   rw [←df]
   rw [Convergence.Smoothing.fderiv_chart_repr_apply F e he (hUe hx) (cd.mdifferentiableAt (by simp)) z,
@@ -3918,14 +3918,14 @@ theorem exists_finite_actual_preterminal_chart_gram_budget
   choose p hp c hc cutoff hcut applyChart using purchase
   let P := 1+∑ l, p l
   let C := 1+∑ l, c l
-  let D := 1+∑ l, (cutoff l)⁻¹
+  let «D» := 1+∑ l, (cutoff l)⁻¹
   have upper (f : ι → ℝ) (hf : ∀l, 0<f l) (l : ι) : f l ≤ 1+∑ l, f l :=
     (Finset.single_le_sum (fun i _ => (hf i).le) (Finset.mem_univ l)).trans
       (le_add_of_nonneg_left zero_le_one)
   have common (f : ι → ℝ) (hf : ∀l, 0<f l) : 0<1+∑ l, f l :=
     add_pos_of_pos_of_nonneg zero_lt_one (Finset.sum_nonneg (fun l _ => (hf l).le))
-  have dpos : 0<D := common _ (fun l => inv_pos.mpr (hcut l))
-  refine ⟨P,common p hp,C,common c hc,D⁻¹,inv_pos.mpr dpos,?_⟩
+  have dpos : 0<«D» := common _ (fun l => inv_pos.mpr (hcut l))
+  refine ⟨P,common p hp,C,common c hc,«D»⁻¹,inv_pos.mpr dpos,?_⟩
   intro v vp steps last A e₀ hA small recipe ph ps bank initial r₀ hr₀ r s L μ
   have prior (j : ℕ) : (previousWidth r₀ r j:ℝ) =
       (r₀:ℝ)*(previousWidth ⟨1,zero_lt_one⟩ v j:ℝ) := by
@@ -3947,7 +3947,7 @@ theorem exists_finite_actual_preterminal_chart_gram_budget
   have boundC : c l ≤ C := upper c hc l
   have allow : A≤cutoff l := small.trans (by
     calc
-      D⁻¹ ≤ ((cutoff l)⁻¹)⁻¹ := (inv_le_inv₀ dpos (inv_pos.mpr (hcut l))).2
+      «D»⁻¹ ≤ ((cutoff l)⁻¹)⁻¹ := (inv_le_inv₀ dpos (inv_pos.mpr (hcut l))).2
         (upper (fun j => (cutoff j)⁻¹) (fun j => inv_pos.mpr (hcut j)) l)
       _ = cutoff l := inv_inv _)
   have out := applyChart l recipe (ph l) (ps l) r₀ r s A e₀ hr₀ hA allow down lastWidth
@@ -5209,7 +5209,7 @@ private theorem initial_starts_at_physical_class (J : ℕ)
           (F ∘ (e i).symm) O r (A/(r:ℝ)) B a (max B R+1) ε := by
   classical
   have hKe (i : ι) := (hKΩ i).trans (hΩe i)
-  let D := ordinaryGrade J m 0
+  let «D» := ordinaryGrade J m 0
   let U := max B R
   have hBU : B ≤ U := le_max_left _ _
   have hRU : R ≤ U := le_max_right _ _
@@ -5222,18 +5222,18 @@ private theorem initial_starts_at_physical_class (J : ℕ)
   obtain ⟨regF, invReg, invBound, invNormal⟩ :=
     initial_chart_inventory e he K Ω hΩe hKe U (hR.trans hRU) F data cols hF valid hm hs hw
   have regD (i : ι) := (regF i).fderiv_of_isOpen (hΩ i) (m:=∞) (by simp)
-  obtain ⟨fd,hfd,hd1,dPrice⟩ := initial_table_width D U hU K Ω hK hΩ hKΩ
+  obtain ⟨fd,hfd,hd1,dPrice⟩ := initial_table_width «D» U hU K Ω hK hΩ hKΩ
     (fun i (_ : Unit) => fderiv ℝ (FC i)) (fun i _ => regD i)
     (fun i _ x hx => (phys i x hx).1.trans hBU)
-  obtain ⟨fi,hfi,_,mPrice⟩ := initial_table_width D U hU K Ω hK hΩ hKΩ inv invReg
+  obtain ⟨fi,hfi,_,mPrice⟩ := initial_table_width «D» U hU K Ω hK hΩ hKΩ inv invReg
     (fun i j x _ => invBound i j x)
-  obtain ⟨fa,hfa,_,aPrice⟩ := initial_table_width D U hU K Ω hK hΩ hKΩ (fun i => (dat i).amplitude) ham
+  obtain ⟨fa,hfa,_,aPrice⟩ := initial_table_width «D» U hU K Ω hK hΩ hKΩ (fun i => (dat i).amplitude) ham
     (fun i j x hx => by simpa only [Real.norm_eq_abs] using (aV i j x hx).trans hRU)
-  obtain ⟨fp,hfp,_,pPrice⟩ := initial_table_width D U hU K Ω hK hΩ hKΩ
+  obtain ⟨fp,hfp,_,pPrice⟩ := initial_table_width «D» U hU K Ω hK hΩ hKΩ
     (fun i j => fderiv ℝ ((dat i).phase j))
     (fun i j => (hphase i j).fderiv_of_isOpen (hΩ i) (m:=∞) (by simp))
     (fun i j x hx => (pV i j x hx).trans hRU)
-  obtain ⟨fs,hfs,sPrice⟩ := initial_chart_shape_width D F hF hiF e he K hK hKe A ε hA hε
+  obtain ⟨fs,hfs,sPrice⟩ := initial_chart_shape_width «D» F hF hiF e he K hK hKe A ε hA hε
   refine ⟨min fd (min fi (min fa (min fp fs))),lt_min hfd (lt_min hfi (lt_min hfa (lt_min hfp hfs))),
     (min_le_left _ _).trans hd1,?_⟩
   intro r hr i O ho inc
@@ -5242,7 +5242,7 @@ private theorem initial_starts_at_physical_class (J : ℕ)
   have ha' := le_min_iff.mp hi'.2
   have hp' := le_min_iff.mp ha'.2
   have restrict {Y : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y] (f : E n → Y)
-      (bf : WeightedJetBound D r (K i) f (U+1)) : WeightedJetBound D r O f (U+1) :=
+      (bf : WeightedJetBound «D» r (K i) f (U+1)) : WeightedJetBound «D» r O f (U+1) :=
     ⟨bf.1,fun j hj x hx => bf.2 j hj x (inc hx)⟩
   refine ⟨(regF i).mono (inc.trans (hKΩ i)),fun x hx => phys i x (inc hx),
     restrict _ (dPrice r hd'.1 i ()),?_,?_,?_,?_,?_,?_,sPrice r hp'.2 i O ho inc⟩
@@ -5383,7 +5383,7 @@ theorem exists_same_h2_graph_initial_starts
       (∀ x, ‖P x-f x‖ ≤ (1/12:ℝ)) ∧
       (∀ x (z : TangentSpace 𝓘(ℝ,E n) x), ‖mvfderiv 𝓘(ℝ,E n) P x z -
         mvfderiv 𝓘(ℝ,E n) f x z‖^2 ≤ (1/12:ℝ)^2*g'.inner x z z) ∧
-      ∀ D : ℝ, 0 ≤ D → ∃ A₀ > (0:ℝ), ∃ C > (0:ℝ),
+      ∀ «D» : ℝ, 0 ≤ «D» → ∃ A₀ > (0:ℝ), ∃ C > (0:ℝ),
       ∀ (data : Recipe M m k) (v : Fin k → M → E (2*n-1))
         (hv : ∀ j x, data.weight j x ≠ 0 → v j x ∈ normalSpace (I:=𝓘(ℝ,E n)) P x),
         (∀ j x, |data.weight j x| ≤ 1) →
@@ -5398,9 +5398,9 @@ theorem exists_same_h2_graph_initial_starts
         (∀ i, ContDiffOn ℝ ∞ (data.inChart (e i)).pulseAmplitude (Ω i)) →
         (∀ i x, x ∈ K i → |(data.inChart (e i)).pulseAmplitude x| ≤ R) →
           ∀ (H : ℝ → Phase1.CovariantTwoTensorField n M) (A η ε : ℝ),
-          0 < A → A < A₀ → 0 < η → 0 < ε → D*A^2+η ≤ 1/2 →
+          0 < A → A < A₀ → 0 < η → 0 < ε → «D»*A^2+η ≤ 1/2 →
           Phase1.IsSmoothSymmetricTensor (H A) →
-          (∀ x z, |H A x z z| ≤ D*A^2*g'.inner x z z) →
+          (∀ x z, |H A x z z| ≤ «D»*A^2*g'.inner x z z) →
           ∃ u : M → E (2*n-1), ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) ∞ u ∧
             ∃ hi : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) u x),
               (∀ x, ‖u x-f x‖ ≤ C*A) ∧
@@ -5438,12 +5438,12 @@ theorem exists_same_h2_graph_initial_starts
   obtain ⟨P,hP,iP,pClose,pDer,h2⟩ :=
     Stress.exists_referenceHorizontal_and_initialCriticalGraph_with_normal_gap hn hδ b hb hbInj g g' hbase f hf hH2
   refine ⟨B,hB,a,ha,P,hP,iP,pClose,pDer,?_⟩
-  intro D hD
-  obtain ⟨A₀,C,hA₀,hC,late⟩ := h2 D hD
+  intro «D» hD
+  obtain ⟨A₀,C,hA₀,hC,late⟩ := h2 «D» hD
   refine ⟨A₀,hA₀,C,hC,?_⟩
   intro data v hv hw hv₁ wreg areg preg aval pval swreg sbreg sbval
   intro H A η ε hA hsmall hη hε half hsmooth hvalue
-  have lt1 : D*A^2 < 1 := by linarith only [half,hη]
+  have lt1 : «D»*A^2 < 1 := by linarith only [half,hη]
   obtain ⟨u,hu,hi,near,der,gap,hF,emb,inj,res,err⟩ :=
     late H A hA hsmall lt1 hsmooth hvalue η hη
   obtain ⟨valid,energy⟩ := criticalGraph_columns_from_gap hn room data P u b δ hu hb hi gap v hv hw hv₁
@@ -5471,7 +5471,7 @@ theorem exists_same_h2_graph_initial_starts
       door v hv S j (wreg i j)
     have ec := (contMDiffOn_symm_of_mem_maximalAtlas (he i)).mono (hΩe i)
     exact contMDiffOn_iff_contDiffOn.mp (reg.comp ec (fun x hx => ⟨x,hx,rfl⟩))
-  obtain ⟨t₀,ht₀,_,ordinary⟩ := first g' (H A) (D*A^2) η A ε hA hε half comp hvalue F data cols
+  obtain ⟨t₀,ht₀,_,ordinary⟩ := first g' (H A) («D»*A^2) η A ε hA hε half comp hvalue F data cols
     hF inj err valid vert.1 vert.2 weak areg preg aval pval
   obtain ⟨t,ht,ht₀',ht₁,pulse⟩ := initial_pulse_scalar_width J B R hR t₀ ht₀ data F cols
     valid e K Ω hK hΩ hKΩ swreg sbreg sbval
@@ -5881,7 +5881,7 @@ theorem exists_same_h2_prepaid_preterminal_installation
       (∀ x, ‖refF x-f x‖ ≤ (1/12:ℝ)) ∧
       (∀ x (z : TangentSpace 𝓘(ℝ,E n) x), ‖mvfderiv 𝓘(ℝ,E n) refF x z -
         mvfderiv 𝓘(ℝ,E n) f x z‖^2 ≤ (1/12:ℝ)^2*g'.inner x z z) ∧
-      ∀ D : ℝ, 0≤D →
+      ∀ «D» : ℝ, 0≤«D» →
       ∀ (φ : ι → Fin m → E n → ℝ) (ψ : ι → E n → ℝ)
         (domain : ι → ℕ → Set (E n)) (K : ι → Fin m → Set (E n)),
         (∀ l j, IsOpen (domain l j)) → (∀ l i, IsCompact (K l i)) →
@@ -5911,8 +5911,8 @@ theorem exists_same_h2_prepaid_preterminal_installation
         (∀ l, (recipe.inChart (chart l)).pulsePhase=ψ l) →
         (∀ l x, x∈patch l → ∑ j, recipe.weight j ((chart l).symm x) = 1) →
         ∀ (H : ℝ → Phase1.CovariantTwoTensorField n M) (A η₀ e₀ : ℝ),
-        0<A → A<min A₀ (min 1 Amax) → 0<η₀ → 0<e₀ → e₀≤ε → D*A^2+η₀≤1/2 →
-        Phase1.IsSmoothSymmetricTensor (H A) → (∀ x z, |H A x z z| ≤ D*A^2*g'.inner x z z) →
+        0<A → A<min A₀ (min 1 Amax) → 0<η₀ → 0<e₀ → e₀≤ε → «D»*A^2+η₀≤1/2 →
+        Phase1.IsSmoothSymmetricTensor (H A) → (∀ x z, |H A x z z| ≤ «D»*A^2*g'.inner x z z) →
           ∃ u : M → E (2*n-1), ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) ∞ u ∧
             ∃ hi : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) u x),
               (∀ x, ‖u x-f x‖ ≤ C₀*A) ∧
@@ -5995,9 +5995,9 @@ theorem exists_same_h2_prepaid_preterminal_installation
     exists_same_h2_graph_initial_starts (k:=k) hn room J hδ b hb hbInj g g' hbase f hf hH2
       chart he KInit ΩInit hKInit hΩInit hKΩInit hΩeInit R hR
   refine ⟨B,hB,a,ha,refF,smoothRef,injRef,nearRef,derRef,?_⟩
-  intro D hD φ ψ domain K hO hK hKO inside startInside hφ bφ Kp patch hKp hpK hψ
+  intro «D» hD φ ψ domain K hO hK hKO inside startInside hφ bφ Kp patch hKp hpK hψ
     hPatch hPatchK covers η τ hη hτ hτ₁
-  obtain ⟨A₀,hA₀,C₀,hC₀,chooseGraph⟩ := initialPrices D hD
+  obtain ⟨A₀,hA₀,C₀,hC₀,chooseGraph⟩ := initialPrices «D» hD
   have inInitial (l : ι) : domain l 0 ⊆ ΩInit l := (startInside l).trans (hKΩInit l)
   have hR₀ : 0 ≤ max B R+1 := add_nonneg (hB.le.trans (le_max_left _ _)) zero_le_one
   obtain ⟨P,hP,C,hC,Amax,hAm,t,ht,ε,hε,run⟩ :=
@@ -6699,7 +6699,7 @@ theorem exists_same_h2_prepaid_preterminal_embedding
       (∀ x, ‖refF x-f x‖ ≤ (1/12:ℝ)) ∧
       (∀ x (z : TangentSpace 𝓘(ℝ,E n) x), ‖mvfderiv 𝓘(ℝ,E n) refF x z -
         mvfderiv 𝓘(ℝ,E n) f x z‖^2 ≤ (1/12:ℝ)^2*g'.inner x z z) ∧
-      ∀ D : ℝ, 0≤D →
+      ∀ «D» : ℝ, 0≤«D» →
       ∀ (φ : ι → Fin m → E n → ℝ) (ψ : ι → E n → ℝ)
         (domain : ι → ℕ → Set (E n)) (K : ι → Fin m → Set (E n)),
         (∀ l j, IsOpen (domain l j)) → (∀ l i, IsCompact (K l i)) →
@@ -6729,8 +6729,8 @@ theorem exists_same_h2_prepaid_preterminal_embedding
         (∀ l, (recipe.inChart (chart l)).pulsePhase=ψ l) →
         (∀ l x, x∈patch l → ∑ j, recipe.weight j ((chart l).symm x) = 1) →
         ∀ (H : ℝ → Phase1.CovariantTwoTensorField n M) (A η₀ e₀ : ℝ),
-        0<A → A<min A₀ (min 1 Amax) → 0<η₀ → 0<e₀ → e₀≤ε → D*A^2+η₀≤1/2 →
-        Phase1.IsSmoothSymmetricTensor (H A) → (∀ x z, |H A x z z| ≤ D*A^2*g'.inner x z z) →
+        0<A → A<min A₀ (min 1 Amax) → 0<η₀ → 0<e₀ → e₀≤ε → «D»*A^2+η₀≤1/2 →
+        Phase1.IsSmoothSymmetricTensor (H A) → (∀ x z, |H A x z z| ≤ «D»*A^2*g'.inner x z z) →
           ∃ u : M → E (2*n-1), ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) ∞ u ∧
             ∃ hi : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) u x),
               (∀ x, ‖u x-f x‖ ≤ C₀*A) ∧
@@ -6816,9 +6816,9 @@ theorem exists_same_h2_prepaid_preterminal_embedding
   obtain ⟨cb,hcb,db,hdb',height⟩ :=
     exists_uniform_finite_history_embedding (m:=m) (k:=k) hn g b hb hbInj hdb δ hδ
   refine ⟨B,hB,a,ha,refF,smoothRef,injRef,nearRef,derRef,?_⟩
-  intro D hD φ ψ domain K hO hK hKO inside startInside hφ bφ Kp patch hKp hpK hψ
+  intro «D» hD φ ψ domain K hO hK hKO inside startInside hφ bφ Kp patch hKp hpK hψ
     hPatch hPatchK covers η τ hη hτ hτ₁
-  obtain ⟨A₀,hA₀,C₀,hC₀,chooseGraph⟩ := initialPrices D hD
+  obtain ⟨A₀,hA₀,C₀,hC₀,chooseGraph⟩ := initialPrices «D» hD
   have inInitial (l : ι) : domain l 0 ⊆ ΩInit l := (startInside l).trans (hKΩInit l)
   have hR₀ : 0 ≤ max B R+1 := add_nonneg (hB.le.trans (le_max_left _ _)) zero_le_one
   obtain ⟨P,hP,C,hC,Amax,hAm,t,ht,ε,hε,run⟩ :=
@@ -6905,7 +6905,7 @@ theorem exists_same_h2_prepaid_preterminal_embedding
     simp only [inducedMetric_apply,innerₗ_apply_apply]
     exact real_inner_self_nonneg
   have halfResidual := NativeEllipticity.original_residual_half_bound_of_debit
-    g g' initial (H A) (D*A^2) η₀ half comp boundH strict
+    g g' initial (H A) («D»*A^2) η₀ half comp boundH strict
   have upper := initial_derivative_sq_of_half_residual g initial halfResidual
   have lower (l : ι) (z : E n) (hz : z∈patch l) (w : E n) :
       a*‖w‖≤‖fderiv ℝ (initial∘((chart l).symm : E n→M)) z w‖ :=
@@ -7097,7 +7097,7 @@ theorem exists_reference_first_h2_graph_initial_starts.{uM, uMenu}
       ∀ (K Ω : ι → Set (E n)), (∀ i, IsCompact (K i)) → (∀ i, IsOpen (Ω i)) →
       (∀ i, K i ⊆ Ω i) → (∀ i, Ω i ⊆ (e i).target) →
       ∀ R : ℝ, 1 ≤ R → ∃ B > (0:ℝ), ∃ a > (0:ℝ),
-      ∀ D : ℝ, 0 ≤ D → ∃ A₀ > (0:ℝ), ∃ C > (0:ℝ),
+      ∀ «D» : ℝ, 0 ≤ «D» → ∃ A₀ > (0:ℝ), ∃ C > (0:ℝ),
       ∀ (data : Recipe M m k) (v : Fin k → M → E (2*n-1))
         (hv : ∀ j x, data.weight j x ≠ 0 → v j x ∈ normalSpace (I:=𝓘(ℝ,E n)) P x),
         (∀ j x, |data.weight j x| ≤ 1) →
@@ -7112,9 +7112,9 @@ theorem exists_reference_first_h2_graph_initial_starts.{uM, uMenu}
         (∀ i, ContDiffOn ℝ ∞ (data.inChart (e i)).pulseAmplitude (Ω i)) →
         (∀ i x, x ∈ K i → |(data.inChart (e i)).pulseAmplitude x| ≤ R) →
           ∀ (H : ℝ → Phase1.CovariantTwoTensorField n M) (A η ε : ℝ),
-          0 < A → A < A₀ → 0 < η → 0 < ε → D*A^2+η ≤ 1/2 →
+          0 < A → A < A₀ → 0 < η → 0 < ε → «D»*A^2+η ≤ 1/2 →
           Phase1.IsSmoothSymmetricTensor (H A) →
-          (∀ x z, |H A x z z| ≤ D*A^2*g'.inner x z z) →
+          (∀ x z, |H A x z z| ≤ «D»*A^2*g'.inner x z z) →
           ∃ u : M → E (2*n-1), ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) ∞ u ∧
             ∃ hi : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) u x),
               (∀ x, ‖u x-f x‖ ≤ C*A) ∧
@@ -7154,12 +7154,12 @@ theorem exists_reference_first_h2_graph_initial_starts.{uM, uMenu}
   obtain ⟨B,hB,a,ha,first⟩ :=
     exists_initial_ordinary_starts (m:=m) (k:=k) J g e he K Ω hK hΩ hKΩ hΩe R hR
   refine ⟨B,hB,a,ha,?_⟩
-  intro D hD
-  obtain ⟨A₀,C,hA₀,hC,late⟩ := h2 D hD
+  intro «D» hD
+  obtain ⟨A₀,C,hA₀,hC,late⟩ := h2 «D» hD
   refine ⟨A₀,hA₀,C,hC,?_⟩
   intro data v hv hw hv₁ wreg areg preg aval pval swreg sbreg sbval
   intro H A η ε hA hsmall hη hε half hsmooth hvalue
-  have lt1 : D*A^2 < 1 := by linarith only [half,hη]
+  have lt1 : «D»*A^2 < 1 := by linarith only [half,hη]
   obtain ⟨u,hu,hi,near,der,gap,hF,emb,inj,res,err⟩ :=
     late H A hA hsmall lt1 hsmooth hvalue η hη
   obtain ⟨valid,energy⟩ := criticalGraph_columns_from_gap hn room data P u b δ hu hb hi gap v hv hw hv₁
@@ -7187,7 +7187,7 @@ theorem exists_reference_first_h2_graph_initial_starts.{uM, uMenu}
       door v hv S j (wreg i j)
     have ec := (contMDiffOn_symm_of_mem_maximalAtlas (he i)).mono (hΩe i)
     exact contMDiffOn_iff_contDiffOn.mp (reg.comp ec (fun x hx => ⟨x,hx,rfl⟩))
-  obtain ⟨t₀,ht₀,_,ordinary⟩ := first g' (H A) (D*A^2) η A ε hA hε half comp hvalue F data cols
+  obtain ⟨t₀,ht₀,_,ordinary⟩ := first g' (H A) («D»*A^2) η A ε hA hε half comp hvalue F data cols
     hF inj err valid vert.1 vert.2 weak areg preg aval pval
   obtain ⟨t,ht,ht₀',ht₁,pulse⟩ := initial_pulse_scalar_width J B R hR t₀ ht₀ data F cols
     valid e K Ω hK hΩ hKΩ swreg sbreg sbval
@@ -7238,7 +7238,7 @@ private theorem reference_preterminal_early_prices.{uM, uMenu}
         (∀ l, Kp l ⊆ domain l m) → (∀ l, ContDiffOn ℝ ∞ (ψ l) (domain l m)) →
         (∀ l, IsOpen (patch l)) → (∀ l, patch l ⊆ Kp l) →
         (∀ x : M, ∃ l : ι, ∃ z ∈ patch l, (chart l).symm z = x) →
-      ∀ D : ℝ, 0≤D →
+      ∀ «D» : ℝ, 0≤«D» →
       ∃ A₀ > (0:ℝ), ∃ C₀ > (0:ℝ), ∃ P > (0:ℝ), ∃ C > (0:ℝ), ∃ Amax > (0:ℝ),
       ∀ η τ : ℝ, 0<η → 0<τ → τ≤1 →
       ∃ t : Fin (m+1) → ℝ, (∀ i, 0<t i ∧ t i≤1) ∧ ∃ ε > (0:ℝ),
@@ -7257,8 +7257,8 @@ private theorem reference_preterminal_early_prices.{uM, uMenu}
         (∀ l, (recipe.inChart (chart l)).pulsePhase=ψ l) →
         (∀ l x, x∈patch l → ∑ j, recipe.weight j ((chart l).symm x) = 1) →
         ∀ (H : ℝ → Phase1.CovariantTwoTensorField n M) (A η₀ e₀ : ℝ),
-        0<A → A<min A₀ (min 1 Amax) → 0<η₀ → 0<e₀ → e₀≤ε → D*A^2+η₀≤1/2 →
-        Phase1.IsSmoothSymmetricTensor (H A) → (∀ x z, |H A x z z| ≤ D*A^2*g'.inner x z z) →
+        0<A → A<min A₀ (min 1 Amax) → 0<η₀ → 0<e₀ → e₀≤ε → «D»*A^2+η₀≤1/2 →
+        Phase1.IsSmoothSymmetricTensor (H A) → (∀ x z, |H A x z z| ≤ «D»*A^2*g'.inner x z z) →
           ∃ u : M → E (2*n-1), ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) ∞ u ∧
             ∃ hi : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) u x),
               (∀ x, ‖u x-f x‖ ≤ C₀*A) ∧
@@ -7349,8 +7349,8 @@ private theorem reference_preterminal_early_prices.{uM, uMenu}
     menuPrices ι chart he KInit ΩInit hKInit hΩInit hKΩInit hΩeInit R hR
   refine ⟨B,hB,a,ha,?_⟩
   intro φ ψ domain K hO hK hKO inside startInside hφ bφ Kp patch hKp hpK hψ
-    hPatch hPatchK covers D hD
-  obtain ⟨A₀,hA₀,C₀,hC₀,chooseGraph⟩ := initialPrices D hD
+    hPatch hPatchK covers «D» hD
+  obtain ⟨A₀,hA₀,C₀,hC₀,chooseGraph⟩ := initialPrices «D» hD
   have inInitial (l : ι) : domain l 0 ⊆ ΩInit l := (startInside l).trans (hKΩInit l)
   have hR₀ : 0 ≤ max B R+1 := add_nonneg (hB.le.trans (le_max_left _ _)) zero_le_one
   obtain ⟨P,hP,C,hC,Amax,hAm,buy⟩ :=
@@ -7440,7 +7440,7 @@ private theorem reference_preterminal_early_prices.{uM, uMenu}
     simp only [inducedMetric_apply,innerₗ_apply_apply]
     exact real_inner_self_nonneg
   have halfResidual := NativeEllipticity.original_residual_half_bound_of_debit
-    g g' initial (H A) (D*A^2) η₀ half comp boundH strict
+    g g' initial (H A) («D»*A^2) η₀ half comp boundH strict
   have upper := initial_derivative_sq_of_half_residual g initial halfResidual
   have lower (l : ι) (z : E n) (hz : z∈patch l) (w : E n) :
       a*‖w‖≤‖fderiv ℝ (initial∘((chart l).symm : E n→M)) z w‖ :=
@@ -7489,7 +7489,7 @@ theorem exists_reference_first_h2_prepaid_preterminal_embedding.{uM, uMenu}
         (∀ l, Kp l ⊆ domain l m) → (∀ l, ContDiffOn ℝ ∞ (ψ l) (domain l m)) →
         (∀ l, IsOpen (patch l)) → (∀ l, patch l ⊆ Kp l) →
         (∀ x : M, ∃ l : ι, ∃ z ∈ patch l, (chart l).symm z = x) →
-      ∀ D : ℝ, 0≤D → ∀ η τ : ℝ, 0<η → 0<τ → τ≤1 →
+      ∀ «D» : ℝ, 0≤«D» → ∀ η τ : ℝ, 0<η → 0<τ → τ≤1 →
       ∃ A₀ > (0:ℝ), ∃ C₀ > (0:ℝ), ∃ P > (0:ℝ), ∃ C > (0:ℝ), ∃ Amax > (0:ℝ),
       ∃ t : Fin (m+1) → ℝ, (∀ i, 0<t i ∧ t i≤1) ∧ ∃ ε > (0:ℝ),
       ∀ (recipe : Recipe M m k) (v : Fin k → M → E (2*n-1))
@@ -7507,8 +7507,8 @@ theorem exists_reference_first_h2_prepaid_preterminal_embedding.{uM, uMenu}
         (∀ l, (recipe.inChart (chart l)).pulsePhase=ψ l) →
         (∀ l x, x∈patch l → ∑ j, recipe.weight j ((chart l).symm x) = 1) →
         ∀ (H : ℝ → Phase1.CovariantTwoTensorField n M) (A η₀ e₀ : ℝ),
-        0<A → A<min A₀ (min 1 Amax) → 0<η₀ → 0<e₀ → e₀≤ε → D*A^2+η₀≤1/2 →
-        Phase1.IsSmoothSymmetricTensor (H A) → (∀ x z, |H A x z z| ≤ D*A^2*g'.inner x z z) →
+        0<A → A<min A₀ (min 1 Amax) → 0<η₀ → 0<e₀ → e₀≤ε → «D»*A^2+η₀≤1/2 →
+        Phase1.IsSmoothSymmetricTensor (H A) → (∀ x z, |H A x z z| ≤ «D»*A^2*g'.inner x z z) →
           ∃ u : M → E (2*n-1), ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) ∞ u ∧
             ∃ hi : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) u x),
               (∀ x, ‖u x-f x‖ ≤ C₀*A) ∧
@@ -7594,9 +7594,9 @@ theorem exists_reference_first_h2_prepaid_preterminal_embedding.{uM, uMenu}
   intro ι finiteMenu chart he KInit ΩInit hKInit hΩInit hKΩInit htarget R hR
   obtain ⟨B,hB,a,ha,install⟩ := menu ι chart he KInit ΩInit hKInit hΩInit hKΩInit htarget R hR
   refine ⟨B,hB,a,ha,?_⟩
-  intro φ ψ domain K hO hK hKO inside startInside hφ bφ Kp patch hKp hpK hψ hPatch hPatchK covers D hD η τ hη hτ hτ₁
+  intro φ ψ domain K hO hK hKO inside startInside hφ bφ Kp patch hKp hpK hψ hPatch hPatchK covers «D» hD η τ hη hτ hτ₁
   obtain ⟨A₀,hA₀,C₀,hC₀,P,hP,C,hC,Amax,hAm,buy⟩ :=
-    install φ ψ domain K hO hK hKO inside startInside hφ bφ Kp patch hKp hpK hψ hPatch hPatchK covers D hD
+    install φ ψ domain K hO hK hKO inside startInside hφ bφ Kp patch hKp hpK hψ hPatch hPatchK covers «D» hD
   exact ⟨A₀,hA₀,C₀,hC₀,P,hP,C,hC,Amax,hAm,buy η τ hη hτ hτ₁⟩
 
 end CriticalEmbedding.Installation.FiniteInstallationFamily
@@ -7652,17 +7652,17 @@ variable {n : ℕ} {M Ord Res Ax Mode Site : Type*}
 the choices of the bounded ordinary and pulse fields and all three scale ratios.
 The conclusion concerns the four-part family with precisely those later fields. -/
 theorem exists_bounded_four_part_debit
-    (D : FourPartData Ord Res Ax Mode Site M) (g : Reference.Draft.Metric n M)
-    (hD : D.Smooth (n := n)) (R Ecap : ℝ) (hR : 0 ≤ R) (hEcap : 0 ≤ Ecap) :
+    («D» : FourPartData Ord Res Ax Mode Site M) (g : Reference.Draft.Metric n M)
+    (hD : «D».Smooth (n := n)) (R Ecap : ℝ) (hR : 0 ≤ R) (hEcap : 0 ≤ Ecap) :
     ∃ Dmax > (0 : ℝ), ∀ (weight : Ord → M → ℝ) (pulseAmp pulseE : M → ℝ)
       (rOrd : Ord → ℝ) (rPulse rTerm : ℝ),
-      (∀ i ∈ D.ordinary, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ (weight i)) →
+      (∀ i ∈ «D».ordinary, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ (weight i)) →
       ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ pulseAmp →
       ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ pulseE →
-      (∀ i ∈ D.ordinary, ∀ x, |weight i x| ≤ R) →
+      (∀ i ∈ «D».ordinary, ∀ x, |weight i x| ≤ R) →
       (∀ x, |pulseAmp x| ≤ R) → (∀ x, |pulseE x| ≤ Ecap) →
-      (∀ i ∈ D.ordinary, |rOrd i| ≤ 1) → |rPulse| ≤ 1 → |rTerm| ≤ 1 →
-      let data : FourPartData Ord Res Ax Mode Site M := { D with
+      (∀ i ∈ «D».ordinary, |rOrd i| ≤ 1) → |rPulse| ≤ 1 → |rTerm| ≤ 1 →
+      let data : FourPartData Ord Res Ax Mode Site M := { «D» with
         ordinaryWeight := weight
         pulseAmplitude := pulseAmp
         pulseEnergy := pulseE
@@ -7672,14 +7672,14 @@ theorem exists_bounded_four_part_debit
       ∀ A : ℝ, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor (data.family (n := n) A) ∧
         ∀ x v, |data.family A x v v| ≤ Dmax*A^2*g.inner x v v := by
   classical
-  let seed : FourPartData Ord Res Ax Mode Site M := { D with
+  let seed : FourPartData Ord Res Ax Mode Site M := { «D» with
     ordinaryWeight := fun _ _ => R
     pulseAmplitude := fun _ => R
     pulseEnergy := fun _ => Ecap
     ordinaryRatio := fun _ => 1
     pulseRatio := 1
     terminalRatio := 1
-    residualEnergy := fun j x => 1+(D.residualEnergy j x)^2 }
+    residualEnergy := fun j x => 1+(«D».residualEnergy j x)^2 }
   have hs : seed.Smooth (n := n) := by
     refine ⟨fun _ _ => contMDiff_const, hD.ordinaryPhase, contMDiff_const, contMDiff_const,
       hD.pulsePhase, hD.residualMask, ?_, hD.residualPhase, hD.cutoff, hD.primaryU, hD.primaryV⟩
@@ -7701,30 +7701,30 @@ theorem exists_bounded_four_part_debit
     apply debit_abs_add
     · apply debit_abs_add
       · apply debit_abs_add
-        · apply debit_abs_sum D.ordinary
+        · apply debit_abs_sum «D».ordinary
           intro i hi
-          have b := debit_atom_bound (rOrd i) (weight i x) 1 (slope (D.ordinaryPhase i))
+          have b := debit_atom_bound (rOrd i) (weight i x) 1 (slope («D».ordinaryPhase i))
             R 1 (hr i hi) (hw i hi x) (by norm_num) hR zero_le_one
           simpa only [data,seed,slope,mul_one,one_pow,one_mul] using b
-        · have b := debit_atom_bound rPulse (pulseAmp x) (pulseE x) (slope D.pulsePhase)
+        · have b := debit_atom_bound rPulse (pulseAmp x) (pulseE x) (slope «D».pulsePhase)
             R Ecap hp (ha x) (he x) hR hEcap
           simpa only [data,seed,slope,one_pow,one_mul] using b
-      · apply debit_abs_sum D.residual
+      · apply debit_abs_sum «D».residual
         intro j _
-        let e := D.residualEnergy j x
+        let e := «D».residualEnergy j x
         have hval : |e| ≤ 1+e^2 := by
           nlinarith only [sq_nonneg (|e| - 1), sq_abs e, abs_nonneg e]
-        have b := debit_atom_bound rTerm (D.residualMask j x) e (slope (D.residualPhase j))
-          (|D.residualMask j x|) (1+e^2) ht le_rfl hval (abs_nonneg _) (by positivity)
+        have b := debit_atom_bound rTerm («D».residualMask j x) e (slope («D».residualPhase j))
+          (|«D».residualMask j x|) (1+e^2) ht le_rfl hval (abs_nonneg _) (by positivity)
         simpa only [data,seed,slope,e,sq_abs,one_pow,one_mul] using b
-    · apply debit_abs_sum D.axes
+    · apply debit_abs_sum «D».axes
       intro i _
-      apply debit_abs_sum (D.modes ×ˢ (Finset.univ : Finset (Fin 3)))
+      apply debit_abs_sum («D».modes ×ˢ (Finset.univ : Finset (Fin 3)))
       intro lb _
-      have b := debit_master_bound rTerm D.masterAmplitude (D.siteSum i x) (D.code i lb.1)
-        (slope (D.masterPhase lb.1 lb.2)) ht
-      have dataPhase : data.masterPhase lb.1 lb.2 = D.masterPhase lb.1 lb.2 := rfl
-      have seedPhase : seed.masterPhase lb.1 lb.2 = D.masterPhase lb.1 lb.2 := rfl
+      have b := debit_master_bound rTerm «D».masterAmplitude («D».siteSum i x) («D».code i lb.1)
+        (slope («D».masterPhase lb.1 lb.2)) ht
+      have dataPhase : data.masterPhase lb.1 lb.2 = «D».masterPhase lb.1 lb.2 := rfl
+      have seedPhase : seed.masterPhase lb.1 lb.2 = «D».masterPhase lb.1 lb.2 := rfl
       simp only [dataPhase,seedPhase]
       simpa only [data,seed,slope,FourPartData.siteSum,one_pow,one_mul] using b
   exact compare.trans ((le_abs_self _).trans ((pay A).2 x v))
@@ -7868,14 +7868,14 @@ After H2, subtracting the actual ordinary prefix and its pulse leaves the two ze
 characters of the same terminal Fourier table on both original tangent slots. -/
 theorem exists_installed_four_part_debit
     (k : ℕ) (T : TerminalFourierData Reg Res Mode M W)
-    (D : FourPartData (Fin m) Res Ax Mode Site M) (g : Reference.Draft.Metric n M)
-    (full : D.ordinary=Finset.univ) (sep : T.RowSeparation D)
-    (hs : (T.install D).Smooth (n:=n)) (R : ℝ) (hR : 0 ≤ R) :
+    («D» : FourPartData (Fin m) Res Ax Mode Site M) (g : Reference.Draft.Metric n M)
+    (full : «D».ordinary=Finset.univ) (sep : T.RowSeparation «D»)
+    (hs : (T.install «D»).Smooth (n:=n)) (R : ℝ) (hR : 0 ≤ R) :
     ∃ Dmax > (0:ℝ), ∀ (t : Fin (m+1) → ℝ) (τ : ℝ),
     (∀ i, 0<t i ∧ t i≤1) → 0<τ → τ≤1 →
     ∀ {d : ℕ} (recipe : Recipe M m k) (P : M → E d) (v : Fin k → M → E d)
       (hv : ∀ i x, recipe.weight i x ≠ 0 → v i x ∈ normalSpace (I:=𝓘(ℝ,E n)) P x),
-    recipe.phase=D.ordinaryPhase → recipe.pulsePhase=D.pulsePhase →
+    recipe.phase=«D».ordinaryPhase → recipe.pulsePhase=«D».pulsePhase →
     ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E d) ∞ P →
     (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E d) P x)) →
     (∀ i, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ (recipe.weight i)) →
@@ -7885,7 +7885,7 @@ theorem exists_installed_four_part_debit
     ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ recipe.pulseAmplitude →
     (∀ i x, |recipe.amplitude i x| ≤ R) → (∀ x, |recipe.pulseAmplitude x| ≤ R) →
     let energy := fun x => referencePulseEnergy recipe P v hv x (2*Real.pi)
-    let data : FourPartData (Fin m) Res Ax Mode Site M := { D with
+    let data : FourPartData (Fin m) Res Ax Mode Site M := { «D» with
       ordinaryWeight := recipe.amplitude
       pulseAmplitude := recipe.pulseAmplitude
       pulseEnergy := energy
@@ -7915,7 +7915,7 @@ theorem exists_installed_four_part_debit
                   ∑ axis ∈ data.axes, formalTrigMean (T.masterGram data A axis x z w) := by
   classical
   obtain ⟨Ecap,hE,cap⟩ := exists_reference_pulse_energy_cap k
-  obtain ⟨Dmax,hprice,buy⟩ := exists_bounded_four_part_debit (T.install D) g hs R Ecap hR hE.le
+  obtain ⟨Dmax,hprice,buy⟩ := exists_bounded_four_part_debit (T.install «D») g hs R Ecap hR hE.le
   refine ⟨Dmax,hprice,?_⟩
   intro t τ ht hτ hτ₁ d recipe P v hv hφ hψ hP hiP hw hwv hweights hu hamp hpa ha hpa₀ energy data A
   have pref (i : Fin (m+1)) : |prefixRatio t i| ≤ 1 := by
@@ -7957,20 +7957,20 @@ end
 noncomputable section
 namespace CriticalEmbedding.Installation.FiniteInstallationFamily
 
-private theorem h2_terminal_relative_initial_error (D θ total A : ℝ) (m : ℕ)
-    (hD : 0 ≤ D) (hθ : 0 < θ) (ht : 0 < total) (hA : 0 < A) (hA₁ : A ≤ 1)
-    (hsmall : A ≤ (4*(D+1))⁻¹) :
+private theorem h2_terminal_relative_initial_error («D» θ total A : ℝ) (m : ℕ)
+    (hD : 0 ≤ «D») (hθ : 0 < θ) (ht : 0 < total) (hA : 0 < A) (hA₁ : A ≤ 1)
+    (hsmall : A ≤ (4*(«D»+1))⁻¹) :
     let μ := A*total
     let η₀ := min (1/4 : ℝ) (θ*μ^2/((m:ℝ)+2))
-    0 < η₀ ∧ η₀ ≤ 1/4 ∧ D*A^2+η₀ ≤ 1/2 ∧
+    0 < η₀ ∧ η₀ ≤ 1/4 ∧ «D»*A^2+η₀ ≤ 1/2 ∧
       η₀/μ^2 ≤ θ/((m:ℝ)+2) ∧ η₀ ≤ θ*μ^2/((m:ℝ)+2) := by
   intro μ η₀
-  have hden : 0 < 4*(D+1) := by linarith only [hD]
-  have small : A*(4*(D+1)) ≤ 1 :=
+  have hden : 0 < 4*(«D»+1) := by linarith only [hD]
+  have small : A*(4*(«D»+1)) ≤ 1 :=
     (le_div_iff₀ hden).mp (by simpa only [one_div] using hsmall)
   have square : A^2 ≤ A := by
     simpa only [pow_two, mul_one] using mul_le_mul_of_nonneg_left hA₁ hA.le
-  have debit : D*A^2 ≤ 1/4 :=
+  have debit : «D»*A^2 ≤ 1/4 :=
     (mul_le_mul_of_nonneg_left square hD).trans (by nlinarith only [small,hA.le])
   have hμ : 0 < μ := mul_pos hA ht
   have hμ₂ : 0 < μ^2 := sq_pos_of_pos hμ
@@ -8018,10 +8018,10 @@ private theorem actual_debit_preterminal_early_prices.{uM, uMenu, uFiber, uReg, 
       (∀ i, KInit i ⊆ ΩInit i) → (∀ i, ΩInit i ⊆ (chart i).target) →
       ∀ (Reg : Type uReg) (Res : Type uRes) (Ax : Type uAx) (Mode : Type uMode) (Site : Type uSite)
         [Fintype Reg] (W : M → Type uFiber) [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)]
-        (T : TerminalFourierData Reg Res Mode M W) (D : FourPartData (Fin m) Res Ax Mode Site M),
-        D.ordinary = Finset.univ → T.RowSeparation D → (T.install D).Smooth (n:=n) →
-      let φ := fun l i => D.ordinaryPhase i ∘ ((chart l).symm : E n → M)
-      let ψ := fun l => D.pulsePhase ∘ ((chart l).symm : E n → M)
+        (T : TerminalFourierData Reg Res Mode M W) («D» : FourPartData (Fin m) Res Ax Mode Site M),
+        «D».ordinary = Finset.univ → T.RowSeparation «D» → (T.install «D»).Smooth (n:=n) →
+      let φ := fun l i => «D».ordinaryPhase i ∘ ((chart l).symm : E n → M)
+      let ψ := fun l => «D».pulsePhase ∘ ((chart l).symm : E n → M)
       ∀ (domain : ι → ℕ → Set (E n)) (K : ι → Fin m → Set (E n)),
         (∀ l j, IsOpen (domain l j)) → (∀ l i, IsCompact (K l i)) →
         (∀ l i, K l i ⊆ domain l i.val) → (∀ l i, domain l (i.val+1) ⊆ K l i) →
@@ -8037,7 +8037,7 @@ private theorem actual_debit_preterminal_early_prices.{uM, uMenu, uFiber, uReg, 
       ∃ t : Fin (m+1) → ℝ, (∀ i, 0<t i ∧ t i≤1) ∧ ∃ ε > (0:ℝ),
       ∀ (recipe : Recipe M m k) (ell : Fin m → M → ℝ) (v : Fin k → M → E (2*n-1))
         (hv : ∀ j x, recipe.weight j x ≠ 0 → v j x ∈ normalSpace (I:=𝓘(ℝ,E n)) refF x),
-        recipe.phase = D.ordinaryPhase → recipe.pulsePhase = D.pulsePhase →
+        recipe.phase = «D».ordinaryPhase → recipe.pulsePhase = «D».pulsePhase →
         (∀ i x, ell i x ∈ Icc 0 1) →
         (∀ i x, recipe.amplitude i x = (1-ell i x+ell i x/strength)⁻¹) →
         (∀ x, recipe.pulseAmplitude x=1) →
@@ -8048,7 +8048,7 @@ private theorem actual_debit_preterminal_early_prices.{uM, uMenu, uFiber, uReg, 
         (∀ j x, |recipe.weight j x| ≤ 1) →
         (∀ j x, recipe.weight j x ≠ 0 → inner ℝ (v j x) (v j x)=1) →
         (∀ l x, x∈patch l → ∑ j, recipe.weight j ((chart l).symm x) = 1) →
-        let actualData : FourPartData (Fin m) Res Ax Mode Site M := { D with
+        let actualData : FourPartData (Fin m) Res Ax Mode Site M := { «D» with
           ordinaryWeight := recipe.amplitude
           pulseAmplitude := recipe.pulseAmplitude
           pulseEnergy := fun x => referencePulseEnergy recipe refF v hv x (2*Real.pi)
@@ -8167,13 +8167,13 @@ private theorem actual_debit_preterminal_early_prices.{uM, uMenu, uFiber, uReg, 
       hn room J hδ b hb hbInj hdb g g' hbase f hf hH2
   refine ⟨refF,href,hiRef,nearRef,derRef,?_⟩
   intro ι finiteMenu chart he KInit ΩInit hKInit hΩInit hKΩInit hΩeInit
-    Reg Res Ax Mode Site finiteReg W instGroup instInner T D full sep smoothD φ ψ domain K hO hK hKO inside startInside hφ
+    Reg Res Ax Mode Site finiteReg W instGroup instInner T «D» full sep smoothD φ ψ domain K hO hK hKO inside startInside hφ
     Kp patch hKp hpK hψ hpatch hpatchK cover strength hstrength
   obtain ⟨R,hR,hCR,phasePrice,fitPrice⟩ := exists_fitted_recipe_material_price (k:=k)
     chart KInit ΩInit hKInit hΩInit hKΩInit φ hφ strength hstrength
   obtain ⟨B,hB,a,ha,install⟩ := menu ι chart he KInit ΩInit hKInit hΩInit hKΩInit hΩeInit R hR
   obtain ⟨Dmax,hD,debit⟩ :=
-    exists_installed_four_part_debit k T D g' full sep smoothD R (zero_le_one.trans hR)
+    exists_installed_four_part_debit k T «D» g' full sep smoothD R (zero_le_one.trans hR)
   refine ⟨R,hR,hCR,B,hB,a,ha,Dmax,hD,?_⟩
   obtain ⟨A₀,hA₀,C₀,hC₀,P,hP,C,hC,Amax,hAmax,buy⟩ :=
     install φ ψ domain K hO hK hKO inside startInside hφ phasePrice Kp patch hKp hpK hψ
@@ -8300,10 +8300,10 @@ theorem exists_reference_first_h2_actual_four_part_preterminal.{uM, uMenu, uFibe
       (∀ i, KInit i ⊆ ΩInit i) → (∀ i, ΩInit i ⊆ (chart i).target) →
       ∀ (Reg : Type uReg) (Res : Type uRes) (Ax : Type uAx) (Mode : Type uMode) (Site : Type uSite)
         [Fintype Reg] (W : M → Type uFiber) [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)]
-        (T : TerminalFourierData Reg Res Mode M W) (D : FourPartData (Fin m) Res Ax Mode Site M),
-        D.ordinary = Finset.univ → T.RowSeparation D → (T.install D).Smooth (n:=n) →
-      let φ := fun l i => D.ordinaryPhase i ∘ ((chart l).symm : E n → M)
-      let ψ := fun l => D.pulsePhase ∘ ((chart l).symm : E n → M)
+        (T : TerminalFourierData Reg Res Mode M W) («D» : FourPartData (Fin m) Res Ax Mode Site M),
+        «D».ordinary = Finset.univ → T.RowSeparation «D» → (T.install «D»).Smooth (n:=n) →
+      let φ := fun l i => «D».ordinaryPhase i ∘ ((chart l).symm : E n → M)
+      let ψ := fun l => «D».pulsePhase ∘ ((chart l).symm : E n → M)
       ∀ (domain : ι → ℕ → Set (E n)) (K : ι → Fin m → Set (E n)),
         (∀ l j, IsOpen (domain l j)) → (∀ l i, IsCompact (K l i)) →
         (∀ l i, K l i ⊆ domain l i.val) → (∀ l i, domain l (i.val+1) ⊆ K l i) →
@@ -8319,7 +8319,7 @@ theorem exists_reference_first_h2_actual_four_part_preterminal.{uM, uMenu, uFibe
       ∃ t : Fin (m+1) → ℝ, (∀ i, 0<t i ∧ t i≤1) ∧ ∃ ε > (0:ℝ),
       ∀ (recipe : Recipe M m k) (ell : Fin m → M → ℝ) (v : Fin k → M → E (2*n-1))
         (hv : ∀ j x, recipe.weight j x ≠ 0 → v j x ∈ normalSpace (I:=𝓘(ℝ,E n)) refF x),
-        recipe.phase = D.ordinaryPhase → recipe.pulsePhase = D.pulsePhase →
+        recipe.phase = «D».ordinaryPhase → recipe.pulsePhase = «D».pulsePhase →
         (∀ i x, ell i x ∈ Icc 0 1) →
         (∀ i x, recipe.amplitude i x = (1-ell i x+ell i x/strength)⁻¹) →
         (∀ x, recipe.pulseAmplitude x=1) →
@@ -8330,7 +8330,7 @@ theorem exists_reference_first_h2_actual_four_part_preterminal.{uM, uMenu, uFibe
         (∀ j x, |recipe.weight j x| ≤ 1) →
         (∀ j x, recipe.weight j x ≠ 0 → inner ℝ (v j x) (v j x)=1) →
         (∀ l x, x∈patch l → ∑ j, recipe.weight j ((chart l).symm x) = 1) →
-        let actualData : FourPartData (Fin m) Res Ax Mode Site M := { D with
+        let actualData : FourPartData (Fin m) Res Ax Mode Site M := { «D» with
           ordinaryWeight := recipe.amplitude
           pulseAmplitude := recipe.pulseAmplitude
           pulseEnergy := fun x => referencePulseEnergy recipe refF v hv x (2*Real.pi)
@@ -8448,10 +8448,10 @@ theorem exists_reference_first_h2_actual_four_part_preterminal.{uM, uMenu, uFibe
       (k:=k) hn room J hδ b hb hbInj hdb g g' hbase f hf hH2
   refine ⟨refF,hF,hi,near,der,?_⟩
   intro ι finiteMenu chart he KInit ΩInit hKInit hΩInit hKΩInit htarget
-    Reg Res Ax Mode Site finiteReg W groupW innerW T D full sep smoothD φ ψ domain K hO hK hKO inside startInside hφ
+    Reg Res Ax Mode Site finiteReg W groupW innerW T «D» full sep smoothD φ ψ domain K hO hK hKO inside startInside hφ
     Kp patch hKp hpK hψ hPatch hPatchK covers strength hstr
   obtain ⟨R,hR,hCR,B,hB,a,ha,Dmax,hD,C₀,hC₀,P,hP,C,hC,α,hα,buy⟩ :=
-    menu ι chart he KInit ΩInit hKInit hΩInit hKΩInit htarget Reg Res Ax Mode Site W T D full sep smoothD
+    menu ι chart he KInit ΩInit hKInit hΩInit hKΩInit htarget Reg Res Ax Mode Site W T «D» full sep smoothD
       domain K hO hK hKO inside startInside hφ Kp patch hKp hpK hψ hPatch hPatchK covers strength hstr
   refine ⟨R,hR,hCR,B,hB,a,ha,Dmax,hD,?_⟩
   intro η τ hη hτ hτ₁
@@ -8487,57 +8487,57 @@ def terminalFourierChartData
 /-- Coordinate presentation of the complete installed debit, keeping the
 finite labels, ratios, code and all the actual material fields. -/
 def terminalDebitChartData
-    (D : SlowDebit.FourPartData Ord Res Ax Mode Site M) (inv : E n → M) :
+    («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M) (inv : E n → M) :
     SlowDebit.FourPartData Ord Res Ax Mode Site (E n) where
-  ordinary := D.ordinary
-  residual := D.residual
-  axes := D.axes
-  modes := D.modes
-  sites := D.sites
-  ordinaryRatio := D.ordinaryRatio
-  pulseRatio := D.pulseRatio
-  terminalRatio := D.terminalRatio
-  masterAmplitude := D.masterAmplitude
-  ordinaryWeight i := D.ordinaryWeight i ∘ inv
-  ordinaryPhase i := D.ordinaryPhase i ∘ inv
-  pulseAmplitude := D.pulseAmplitude ∘ inv
-  pulseEnergy := D.pulseEnergy ∘ inv
-  pulsePhase := D.pulsePhase ∘ inv
-  residualMask j := D.residualMask j ∘ inv
-  residualEnergy j := D.residualEnergy j ∘ inv
-  residualPhase j := D.residualPhase j ∘ inv
-  cutoff i := D.cutoff i ∘ inv
-  code := D.code
-  primaryU i := D.primaryU i ∘ inv
-  primaryV i := D.primaryV i ∘ inv
+  ordinary := «D».ordinary
+  residual := «D».residual
+  axes := «D».axes
+  modes := «D».modes
+  sites := «D».sites
+  ordinaryRatio := «D».ordinaryRatio
+  pulseRatio := «D».pulseRatio
+  terminalRatio := «D».terminalRatio
+  masterAmplitude := «D».masterAmplitude
+  ordinaryWeight i := «D».ordinaryWeight i ∘ inv
+  ordinaryPhase i := «D».ordinaryPhase i ∘ inv
+  pulseAmplitude := «D».pulseAmplitude ∘ inv
+  pulseEnergy := «D».pulseEnergy ∘ inv
+  pulsePhase := «D».pulsePhase ∘ inv
+  residualMask j := «D».residualMask j ∘ inv
+  residualEnergy j := «D».residualEnergy j ∘ inv
+  residualPhase j := «D».residualPhase j ∘ inv
+  cutoff i := «D».cutoff i ∘ inv
+  code := «D».code
+  primaryU i := «D».primaryU i ∘ inv
+  primaryV i := «D».primaryV i ∘ inv
 
 /-- Physical, uncentered main displacement. Masked residual slots live in
 the fixed ambient space. Each master site and each of its three characters
 contributes to the actual position with the same physical scale. -/
 def terminalMainPhysical (T : TerminalFourierData Reg Res Mode M W)
-    (D : SlowDebit.FourPartData Ord Res Ax Mode Site M)
+    («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M)
     (Q : ∀ x : M, W x →ₗᵢ[ℝ] E N) (axis : Ax → M → E N) (s : Scale) (μ : ℝ) (x : M) : E N :=
   ((s : ℝ)*μ) •
-    ((∑ j : ↥D.residual, harmonicPrimitive Finset.univ TerminalFourierData.harmonicOrder
-      (fun h => D.residualMask j x • Q x (T.cosAccel j x h))
-      (fun h => D.residualMask j x • Q x (T.sinAccel j x h))
+    ((∑ j : ↥«D».residual, harmonicPrimitive Finset.univ TerminalFourierData.harmonicOrder
+      (fun h => «D».residualMask j x • Q x (T.cosAccel j x h))
+      (fun h => «D».residualMask j x • Q x (T.sinAccel j x h))
       (T.read (T.residualRow j) x / (s : ℝ))) +
-    ∑ a : (Σ i : ↥D.axes, ↥(D.sites i.1) × ↥D.modes × Fin 3),
+    ∑ a : (Σ i : ↥«D».axes, ↥(«D».sites i.1) × ↥«D».modes × Fin 3),
       Real.cos (T.read (T.masterRow (a.2.2.1,a.2.2.2)) x / (s : ℝ)) •
-        ((D.masterAmplitude * D.code a.1 a.2.2.1) • (D.cutoff a.2.1 x • axis a.1 x)))
+        ((«D».masterAmplitude * «D».code a.1 a.2.2.1) • («D».cutoff a.2.1 x • axis a.1 x)))
 
 /-- Both charts of an overlap can use this identity with their own inverse
 and center. The value on the left depends only on their common material point. -/
 theorem terminalMainPhysical_native_read (T : TerminalFourierData Reg Res Mode M W)
-    (D : SlowDebit.FourPartData Ord Res Ax Mode Site M)
+    («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M)
     (Q : ∀ x : M, W x →ₗᵢ[ℝ] E N) (axis : Ax → M → E N)
     (inv : E n → M) (c : E n) (s : Scale) (μ : ℝ) (y : E n)
-    (haxis : ∀ i ∈ D.axes, ‖axis i (inv (c + (s:ℝ) • y))‖ = 1) :
-    terminalMainPhysical T D Q axis s μ (inv (c + (s:ℝ) • y)) =
-      ((s : ℝ)*μ) • (packet (terminalFourierChartData T inv) (terminalDebitChartData D inv)
+    (haxis : ∀ i ∈ «D».axes, ‖axis i (inv (c + (s:ℝ) • y))‖ = 1) :
+    terminalMainPhysical T «D» Q axis s μ (inv (c + (s:ℝ) • y)) =
+      ((s : ℝ)*μ) • (packet (terminalFourierChartData T inv) (terminalDebitChartData «D» inv)
         (fun z => Q (inv z)) (fun i z => axis i (inv z))).position c s y := by
   let x := inv (c + (s:ℝ) • y)
-  have installed := position_eq (terminalFourierChartData T inv) (terminalDebitChartData D inv)
+  have installed := position_eq (terminalFourierChartData T inv) (terminalDebitChartData «D» inv)
     (fun z => Q (inv z)) (fun i z => axis i (inv z)) c s y haxis
   rw [installed]
   unfold terminalMainPhysical
@@ -8545,7 +8545,7 @@ theorem terminalMainPhysical_native_read (T : TerminalFourierData Reg Res Mode M
   apply congrArg₂ (fun a b : E N => a+b)
   · apply Finset.sum_congr rfl
     intro j _
-    let L : W x →L[ℝ] E N := (D.residualMask j x) • (Q x).toContinuousLinearMap
+    let L : W x →L[ℝ] E N := («D».residualMask j x) • (Q x).toContinuousLinearMap
     change harmonicPrimitive Finset.univ TerminalFourierData.harmonicOrder
       (fun h => L (T.cosAccel j x h)) (fun h => L (T.sinAccel j x h))
       (T.read (T.residualRow j) x / (s:ℝ)) =
@@ -8555,8 +8555,8 @@ theorem terminalMainPhysical_native_read (T : TerminalFourierData Reg Res Mode M
   · apply Finset.sum_congr rfl
     intro a _
     let θ := T.read (T.masterRow (a.2.2.1,a.2.2.2)) x / (s:ℝ)
-    let h := D.masterAmplitude * D.code a.1 a.2.2.1
-    let χ := D.cutoff a.2.1 x
+    let h := «D».masterAmplitude * «D».code a.1 a.2.2.1
+    let χ := «D».cutoff a.2.1 x
     change Real.cos θ • (h • (χ • axis a.1 x)) = χ • (Real.cos θ • (h • axis a.1 x))
     simp only [smul_smul]
     exact congrArg (fun z : ℝ => z • axis a.1 x) (by ring)
@@ -8568,16 +8568,16 @@ the cutoff times the carried master axis. Inactive raw weak columns may be
 arbitrary. No chart agreement, displacement bound or smooth final map is
 a premise. -/
 theorem terminalMainPhysical_contMDiff (T : TerminalFourierData Reg Res Mode M W)
-    (D : SlowDebit.FourPartData Ord Res Ax Mode Site M)
+    («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M)
     (Q : ∀ x : M, W x →ₗᵢ[ℝ] E N) (axis : Ax → M → E N) (s : Scale) (μ : ℝ)
     (slow : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,Reg → ℝ) ∞ T.slow)
-    (cosine : ∀ j ∈ D.residual, ∀ h : Fin 2, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞
-      (fun x => D.residualMask j x • Q x (T.cosAccel j x h)))
-    (sine : ∀ j ∈ D.residual, ∀ h : Fin 2, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞
-      (fun x => D.residualMask j x • Q x (T.sinAccel j x h)))
-    (master : ∀ i ∈ D.axes, ∀ σ ∈ D.sites i, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞
-      (fun x => D.cutoff σ x • axis i x)) :
-    ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ (terminalMainPhysical T D Q axis s μ) := by
+    (cosine : ∀ j ∈ «D».residual, ∀ h : Fin 2, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞
+      (fun x => «D».residualMask j x • Q x (T.cosAccel j x h)))
+    (sine : ∀ j ∈ «D».residual, ∀ h : Fin 2, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞
+      (fun x => «D».residualMask j x • Q x (T.sinAccel j x h)))
+    (master : ∀ i ∈ «D».axes, ∀ σ ∈ «D».sites i, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞
+      (fun x => «D».cutoff σ x • axis i x)) :
+    ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ (terminalMainPhysical T «D» Q axis s μ) := by
   have mulR {a b : M → ℝ} (ha : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ a)
       (hb : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ b) :
       ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ (fun x => a x*b x) := by
@@ -8597,10 +8597,10 @@ theorem terminalMainPhysical_contMDiff (T : TerminalFourierData Reg Res Mode M W
     have read : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ (T.read row) :=
       ContMDiff.sum fun i _ => mulR (contMDiff_const (c := (row i:ℝ))) (component i)
     simpa only [div_eq_mul_inv] using mulR read (contMDiff_const (c := (s:ℝ)⁻¹))
-  let residual (j : ↥D.residual) (x : M) := harmonicPrimitive Finset.univ TerminalFourierData.harmonicOrder
-    (fun h => D.residualMask j x • Q x (T.cosAccel j x h))
-    (fun h => D.residualMask j x • Q x (T.sinAccel j x h)) (T.read (T.residualRow j) x / (s:ℝ))
-  have hr (j : ↥D.residual) : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ (residual j) := by
+  let residual (j : ↥«D».residual) (x : M) := harmonicPrimitive Finset.univ TerminalFourierData.harmonicOrder
+    (fun h => «D».residualMask j x • Q x (T.cosAccel j x h))
+    (fun h => «D».residualMask j x • Q x (T.sinAccel j x h)) (T.read (T.residualRow j) x / (s:ℝ))
+  have hr (j : ↥«D».residual) : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ (residual j) := by
     unfold residual harmonicPrimitive trigWave
     apply ContMDiff.sum
     intro h _
@@ -8610,12 +8610,12 @@ theorem terminalMainPhysical_contMDiff (T : TerminalFourierData Reg Res Mode M W
       (smulV (contMDiff_const (c := -(k⁻¹^2))) (cosine j j.property h)))
       (smulV (Real.contDiff_sin.comp_contMDiff arg)
         (smulV (contMDiff_const (c := -(k⁻¹^2))) (sine j j.property h)))
-  let site (a : Σ i : ↥D.axes, ↥(D.sites i.1) × ↥D.modes × Fin 3) (x : M) :=
+  let site (a : Σ i : ↥«D».axes, ↥(«D».sites i.1) × ↥«D».modes × Fin 3) (x : M) :=
     Real.cos (T.read (T.masterRow (a.2.2.1,a.2.2.2)) x / (s:ℝ)) •
-      ((D.masterAmplitude * D.code a.1 a.2.2.1) • (D.cutoff a.2.1 x • axis a.1 x))
+      ((«D».masterAmplitude * «D».code a.1 a.2.2.1) • («D».cutoff a.2.1 x • axis a.1 x))
   have hs (a) : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ (site a) :=
     smulV (Real.contDiff_cos.comp_contMDiff (angle (T.masterRow (a.2.2.1,a.2.2.2))))
-      (smulV (contMDiff_const (c := D.masterAmplitude * D.code a.1 a.2.2.1))
+      (smulV (contMDiff_const (c := «D».masterAmplitude * «D».code a.1 a.2.2.1))
         (master a.1 a.1.property a.2.1 a.2.1.property))
   have resSum : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ (fun x => ∑ j, residual j x) :=
     ContMDiff.sum fun j _ => hr j
@@ -9167,12 +9167,12 @@ variable {n N : ℕ} {Reg Res Ord Ax Mode Site Donor Copy M : Type*}
 /-- The terminal map on the manifold, using the three displacements at their
 actual physical scales and the same preterminal map for the dual lift. -/
 def terminalInstalledMap (T : TerminalFourierData Reg Res Mode M W)
-    (D : SlowDebit.FourPartData Ord Res Ax Mode Site M)
+    («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M)
     (Q : ∀ x : M, W x →ₗᵢ[ℝ] E N) (axis : Ax → M → E N)
-    (mat : TerminalReceiverMaterials (↥D.residual ⊕
-      (Σ i : ↥D.axes, ↥(D.sites i.1) × ↥D.modes × Fin 3)) Donor Copy M n N N)
+    (mat : TerminalReceiverMaterials (↥«D».residual ⊕
+      (Σ i : ↥«D».axes, ↥(«D».sites i.1) × ↥«D».modes × Fin 3)) Donor Copy M n N N)
     (Fpre : M → E N) (s : Scale) (μ C : ℝ) : M → E N :=
-  Fpre + (terminalMainPhysical T D Q axis s μ + terminalStrongPosition mat s μ C +
+  Fpre + (terminalMainPhysical T «D» Q axis s μ + terminalStrongPosition mat s μ C +
     terminalTangentPosition mat Fpre s μ)
 
 /-- The installed map is smooth from the masked acceleration slots, the
@@ -9180,20 +9180,20 @@ charged columns and the funded covectors. Every compatible native window
 reads this one map with its material center offset. -/
 theorem terminal_installation_of_physical_materials
     (T : TerminalFourierData Reg Res Mode M W)
-    (D : SlowDebit.FourPartData Ord Res Ax Mode Site M)
+    («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M)
     (Q : ∀ x : M, W x →ₗᵢ[ℝ] E N) (axis : Ax → M → E N)
-    (mat : TerminalReceiverMaterials (↥D.residual ⊕
-      (Σ i : ↥D.axes, ↥(D.sites i.1) × ↥D.modes × Fin 3)) Donor Copy M n N N)
+    (mat : TerminalReceiverMaterials (↥«D».residual ⊕
+      (Σ i : ↥«D».axes, ↥(«D».sites i.1) × ↥«D».modes × Fin 3)) Donor Copy M n N N)
     (Fpre : M → E N) (s : Scale) (μ C : ℝ)
     (hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ Fpre)
     (hi : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E N) Fpre x))
     (hslow : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,Reg → ℝ) ∞ T.slow)
-    (hcos : ∀ j ∈ D.residual, ∀ h : Fin 2, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞
-      (fun x => D.residualMask j x • Q x (T.cosAccel j x h)))
-    (hsin : ∀ j ∈ D.residual, ∀ h : Fin 2, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞
-      (fun x => D.residualMask j x • Q x (T.sinAccel j x h)))
-    (hmaster : ∀ i ∈ D.axes, ∀ σ ∈ D.sites i, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞
-      (fun x => D.cutoff σ x • axis i x))
+    (hcos : ∀ j ∈ «D».residual, ∀ h : Fin 2, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞
+      (fun x => «D».residualMask j x • Q x (T.cosAccel j x h)))
+    (hsin : ∀ j ∈ «D».residual, ∀ h : Fin 2, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞
+      (fun x => «D».residualMask j x • Q x (T.sinAccel j x h)))
+    (hmaster : ∀ i ∈ «D».axes, ∀ σ ∈ «D».sites i, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞
+      (fun x => «D».cutoff σ x • axis i x))
     (hphase : ∀ o, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ (mat.phase o))
     (hcolumn : ∀ o g (i : Fin (mat.scheme o g).count),
       ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ (fun x =>
@@ -9208,22 +9208,22 @@ theorem terminal_installation_of_physical_materials
           ((mat.leftFirst o x).comp Iₓ) ((mat.rightFirst o x).comp Iₓ)
           ((mvfderiv 𝓘(ℝ,E n) (mat.phase o) x).comp Iₓ)
           ((mat.shiftFirst o g x).comp Iₓ) ((mat.stepFirst o g x).comp Iₓ)) (e p)) :
-    let U := terminalMainPhysical T D Q axis s μ + terminalStrongPosition mat s μ C +
+    let U := terminalMainPhysical T «D» Q axis s μ + terminalStrongPosition mat s μ C +
       terminalTangentPosition mat Fpre s μ
-    let Fnew := terminalInstalledMap T D Q axis mat Fpre s μ C
+    let Fnew := terminalInstalledMap T «D» Q axis mat Fpre s μ C
     ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ U ∧ ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ Fnew ∧
     Fnew - Fpre = U ∧
-    ∀ (w : Window Reg (↥D.residual ⊕
-        (Σ i : ↥D.axes, ↥(D.sites i.1) × ↥D.modes × Fin 3)) Donor Copy n N N)
+    ∀ (w : Window Reg (↥«D».residual ⊕
+        (Σ i : ↥«D».axes, ↥(«D».sites i.1) × ↥«D».modes × Fin 3)) Donor Copy n N N)
       (e : OpenPartialHomeomorph M (E n)) (Ω : Set (E n)),
       e ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M → IsOpen Ω → Ω ⊆ e.target →
       IsOpen w.domain → MapsTo w.point w.domain Ω →
       w.scale = s → w.μ = μ → w.C = C →
       w.main = InstalledPacket.packet
         (terminalFourierChartData T (e.symm : E n → M))
-        (terminalDebitChartData D (e.symm : E n → M))
+        (terminalDebitChartData «D» (e.symm : E n → M))
         (fun z => Q (e.symm z)) (fun i z => axis i (e.symm z)) →
-      (∀ y ∈ w.domain, ∀ i ∈ D.axes, ‖axis i (e.symm (w.point y))‖ = 1) →
+      (∀ y ∈ w.domain, ∀ i ∈ «D».axes, ‖axis i (e.symm (w.point y))‖ = 1) →
       EqOn w.old (nativePosition (Fpre ∘ (e.symm : E n → M)) w.center w.scale) w.domain →
       (∀ y ∈ w.domain, ∀ ξ : StrongDual ℝ (E n),
         w.lift (w.point y) ((InnerProductSpace.toDual ℝ (E n)).symm ξ) =
@@ -9235,7 +9235,7 @@ theorem terminal_installation_of_physical_materials
       EqOn (fun y => ((w.scale : ℝ)*w.μ)⁻¹ • (Fnew-Fpre) (e.symm (w.point y)))
         (fun y => w.μ⁻¹ • w.Z y) w.domain := by
   intro U Fnew
-  have hm := terminalMainPhysical_contMDiff T D Q axis s μ hslow hcos hsin hmaster
+  have hm := terminalMainPhysical_contMDiff T «D» Q axis s μ hslow hcos hsin hmaster
   obtain ⟨hs, ht⟩ :=
     terminalReceiverPositions_contMDiff mat Fpre s μ C hF hi hphase hcolumn hcopy
   have hU : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ U := (hm.add hs).add ht
@@ -9248,14 +9248,14 @@ theorem terminal_installation_of_physical_materials
     terminalReceiverPositions_native_read mat Fpre w e he Ω hΩ hΩe ho hmap hF hi
       hphase hold hlift hr
   apply (terminal_update_of_three_physical_reads Fpre
-    (terminalMainPhysical T D Q axis s μ) (terminalStrongPosition mat s μ C)
+    (terminalMainPhysical T «D» Q axis s μ) (terminalStrongPosition mat s μ C)
     (terminalTangentPosition mat Fpre s μ) hF (fun _ : Unit => (univ : Set M))
     (fun _ => isOpen_univ) (fun x => ⟨(), mem_univ x⟩)
     (fun _ => hm.contMDiffOn) (fun _ => hs.contMDiffOn) (fun _ => ht.contMDiffOn)).2.2.2
     w e hold.symm
   · intro y hy
     rw [← hscale, ← hμ, hpacket]
-    exact terminalMainPhysical_native_read T D Q axis (e.symm : E n → M)
+    exact terminalMainPhysical_native_read T «D» Q axis (e.symm : E n → M)
       w.center w.scale w.μ y (haxis y hy)
   · intro y hy
     rw [← hscale, ← hμ, ← hC]
@@ -9750,12 +9750,12 @@ private theorem exists_extra_ordinary_price (J : ℕ) (φ : Fin m → Xₑ → �
     obtain ⟨Z,hZ,turn⟩ := exists_circle_working_material_prices (rv:=N)
       (J+1) (φ i) (K i) (Ω j) (hc i) (ho _) (ins i)
       ((phase i).mono (nested j i.isLt.le)) W (hP.trans pW)
-    let D := max P Z
-    have pD : P≤D := le_max_left _ _
-    have zD : Z≤D := le_max_right _ _
+    let «D» := max P Z
+    have pD : P≤«D» := le_max_left _ _
+    have zD : Z≤«D» := le_max_right _ _
     have ha' := floor_pos B a ha j
     obtain ⟨C,hC,polar⟩ := exists_adjacent_normal_material_prices (n:=n) (N:=N)
-      (J+1) (ordinaryReserves B a j).1 (ordinaryReserves B a j).2 D ha' (hP.trans pD)
+      (J+1) (ordinaryReserves B a j).1 (ordinaryReserves B a j).2 «D» ha' (hP.trans pD)
     refine ⟨C,hC,?_⟩
     intro data hφ cols F X r₀ r L e₀ one down weak post stages smooth raw normal
     have carried := prior data hφ cols F X r₀ r L e₀ one down stages smooth raw normal
@@ -9788,7 +9788,7 @@ private theorem exists_extra_ordinary_price (J : ℕ) (φ : Fin m → Xₑ → �
         (firstJetNormal (fderiv ℝ st.F x)).starProjection (rotated x) := by
       rw [eqpost]
       exact funext (fold_step_read data cols st i (r i) (slopes i) X)
-    have newRaw : WeightedJetBound (J+1) (r i) (Ω (j+1)) (fderiv ℝ post.F) D := by
+    have newRaw : WeightedJetBound (J+1) (r i) (Ω (j+1)) (fderiv ℝ post.F) «D» := by
       rw [← width]
       exact fold_weighted g₁ le_rfl Subset.rfl pD new.raw
     have gap (x : Xₑ) (hx : x∈Ω (j+1)) :
@@ -9846,13 +9846,13 @@ theorem exists_preterminal_extra_carried_columns (J : ℕ) (φ : Fin m → Xₑ 
   have hM : 0≤M := hR.trans rm
   obtain ⟨Z,hZ,turn⟩ := exists_pulse_working_material_prices (rv:=N)
     (J+1) k ψ Kp (Ω m) hKp (ho m) hpK hψ M hM
-  let D := max P (max C Z)
-  have pD : P≤D := le_max_left _ _
-  have cD : C≤D := (le_max_left _ _).trans (le_max_right _ _)
-  have zD : Z≤D := (le_max_right _ _).trans (le_max_right _ _)
+  let «D» := max P (max C Z)
+  have pD : P≤«D» := le_max_left _ _
+  have cD : C≤«D» := (le_max_left _ _).trans (le_max_right _ _)
+  have zD : Z≤«D» := (le_max_right _ _).trans (le_max_right _ _)
   have ha' := floor_pos B a ha m
   obtain ⟨bill,hbill,polar⟩ := exists_adjacent_normal_material_prices (n:=n) (N:=N) (J+1)
-    (ordinaryReserves B a m).1 (ordinaryReserves B a m).2 D ha' (hP.trans pD)
+    (ordinaryReserves B a m).1 (ordinaryReserves B a m).2 «D» ha' (hP.trans pD)
   refine ⟨bill,hbill,?_⟩
   intro data heq peq cols F r₀ r s L e₀ one down last U hU hUK weak st post stages postReg postRaw gap
     weights geom ι v hv idx
@@ -10190,7 +10190,7 @@ smooth on the whole manifold. Their initial graph representatives are paid on
 the original chart domains. Each final read uses the same sequence of maps
 and is recovered on an open patch from its actual accumulated operator. -/
 theorem terminal_masked_accelerations_contMDiff
-    (T : TerminalFourierData Reg Res Mode M W) (D : SlowDebit.FourPartData Ord Res Ax Mode Site M)
+    (T : TerminalFourierData Reg Res Mode M W) («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M)
     (J : ℕ) (recipe : Recipe M m k) (bank : InitialColumns M N m k) (initial : M → E N)
     (r₀ : Scale) (r : Fin m → Scale) (s : Scale) (L eps B a P C H R : ℝ)
     (ha : 0<a) (hP : 0≤P) (hC : 0≤C) (hH : 0≤H) (hR : 0≤R)
@@ -10226,22 +10226,22 @@ theorem terminal_masked_accelerations_contMDiff
         ∀ i, data.weight i x≠0 →
           inner ℝ (cols.spare x) (cols.weak i x)=0 ∧ inner ℝ (cols.weak i x) (cols.weak i x)=1) ∧
       post.InChart next e (U l)) →
-    let slot := fun (i : ↥D.residual × Fin 2 × Bool) (x : M) =>
+    let slot := fun (i : ↥«D».residual × Fin 2 × Bool) (x : M) =>
       if i.2.2 then T.cosAccel i.1 x i.2.1 else T.sinAccel i.1 x i.2.1
-    let field := fun (i : ↥D.residual × Fin 2 × Bool) (x : M) =>
-      D.residualMask i.1 x • seed x (slot i x)
+    let field := fun (i : ↥«D».residual × Fin 2 × Bool) (x : M) =>
+      «D».residualMask i.1 x • seed x (slot i x)
     (∀ l i, let e := chart l
       let f := initial ∘ (e.symm : E n → M)
       let v := field i ∘ (e.symm : E n → M)
       ContDiffOn ℝ ∞ v (Ω l 0) ∧ WeightedJetBound (J+1) r₀ (Ω l 0) v H ∧
         ∀ x∈Ω l 0, v x∈firstJetNormal (fderiv ℝ f x)) →
-    (∀ j ∈ D.residual, ∀ h : Fin 2, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞
-      (fun x => D.residualMask j x • Q x (T.cosAccel j x h))) ∧
-    (∀ j ∈ D.residual, ∀ h : Fin 2, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞
-      (fun x => D.residualMask j x • Q x (T.sinAccel j x h))) := by
+    (∀ j ∈ «D».residual, ∀ h : Fin 2, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞
+      (fun x => «D».residualMask j x • Q x (T.cosAccel j x h))) ∧
+    (∀ j ∈ «D».residual, ∀ h : Fin 2, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞
+      (fun x => «D».residualMask j x • Q x (T.sinAccel j x h))) := by
   intro μ post readQ history slot field original
-  have smooth (i : ↥D.residual × Fin 2 × Bool) :
-      ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ (fun x => D.residualMask i.1 x • Q x (slot i x)) := by
+  have smooth (i : ↥«D».residual × Fin 2 × Bool) :
+      ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ (fun x => «D».residualMask i.1 x • Q x (slot i x)) := by
     intro x
     obtain ⟨l,z,hz,rfl⟩ := cover x
     let e := chart l
@@ -10259,10 +10259,10 @@ theorem terminal_masked_accelerations_contMDiff
     apply in_chart_smooth _ (next.read v) e (he l) (U l) (hU l) (ue l) paid.1 ?_ z hz
     intro y hy
     let x := e.symm y
-    change D.residualMask i.1 x • Q x (slot i x) = next.G y (field i x)
+    change «D».residualMask i.1 x • Q x (slot i x) = next.G y (field i x)
     calc
-      _ = D.residualMask i.1 x • post.G x (seed x (slot i x)) :=
-        congrArg (fun t : E N => D.residualMask i.1 x • t) (readQ x (slot i x))
+      _ = «D».residualMask i.1 x • post.G x (seed x (slot i x)) :=
+        congrArg (fun t : E N => «D».residualMask i.1 x • t) (readQ x (slot i x))
       _ = post.G x (field i x) := (map_smul (post.G x) _ _).symm
       _ = next.G y (field i x) := congrArg (fun A : E N →L[ℝ] E N => A (field i x))
         (matchOp.operator_eq hy)
@@ -10512,27 +10512,27 @@ theorem exists_uniform_installed_terminal_map_embedding
     ∃ AEmb > (0:ℝ), ∀ (u : M → E (2*n-1)) (recipe : Recipe M m k)
       (bank : InitialColumns M (criticalDim n) m k) (r : Fin m → Scale) (slope : Fin m → ℝ)
       (rp : Scale) (up : ℝ) (T : TerminalFourierData Reg Res Mode M W)
-      (D : SlowDebit.FourPartData Ord Res Ax Mode Site M)
+      («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M)
       (Q : ∀ x, W x →ₗᵢ[ℝ] E (criticalDim n)) (axis : Ax → M → E (criticalDim n))
-      (mat : TerminalReceiverMaterials (↥D.residual ⊕
-        (Σ i : ↥D.axes, ↥(D.sites i.1) × ↥D.modes × Fin 3)) Donor Copy M n (criticalDim n) (criticalDim n))
+      (mat : TerminalReceiverMaterials (↥«D».residual ⊕
+        (Σ i : ↥«D».axes, ↥(«D».sites i.1) × ↥«D».modes × Fin 3)) Donor Copy M n (criticalDim n) (criticalDim n))
       (s r₀ : Scale) (μ C A : ℝ),
       0 < A → A < AEmb → (r₀:ℝ) ≤ 1 → (s:ℝ) ≤ r₀ → 0 ≤ μ → μ ≤ A → μ ≤ 1 → 1 ≤ C →
       let initial := initialCriticalGraph hn δ u b
       let pre := (realize (n:=n) recipe bank initial r slope rp up (m+1)).F
-      let Fnew := terminalInstalledMap T D Q axis mat pre s μ C
+      let Fnew := terminalInstalledMap T «D» Q axis mat pre s μ C
       ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ initial →
       ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ pre →
       (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) pre x)) →
       (∀ x v, |originalResidual g initial x v v| ≤ (1/2:ℝ)*g.inner x v v) →
       (∀ x, ‖pre x - initial x‖ ≤ Kpre*A*(r₀:ℝ)) →
       ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,Reg → ℝ) ∞ T.slow →
-      (∀ j ∈ D.residual, ∀ h : Fin 2, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞
-        (fun x => D.residualMask j x • Q x (T.cosAccel j x h))) →
-      (∀ j ∈ D.residual, ∀ h : Fin 2, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞
-        (fun x => D.residualMask j x • Q x (T.sinAccel j x h))) →
-      (∀ i ∈ D.axes, ∀ σ ∈ D.sites i, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞
-        (fun x => D.cutoff σ x • axis i x)) →
+      (∀ j ∈ «D».residual, ∀ h : Fin 2, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞
+        (fun x => «D».residualMask j x • Q x (T.cosAccel j x h))) →
+      (∀ j ∈ «D».residual, ∀ h : Fin 2, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞
+        (fun x => «D».residualMask j x • Q x (T.sinAccel j x h))) →
+      (∀ i ∈ «D».axes, ∀ σ ∈ «D».sites i, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞
+        (fun x => «D».cutoff σ x • axis i x)) →
       (∀ o, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ (mat.phase o)) →
       (∀ o g' (i : Fin (mat.scheme o g').count), ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞
         (fun x => ((mat.partition o g' x * mat.amplitude o x) * (mat.scheme o g').weight i) •
@@ -10546,8 +10546,8 @@ theorem exists_uniform_installed_terminal_map_embedding
             ((mat.leftFirst o x).comp Iₓ) ((mat.rightFirst o x).comp Iₓ)
             ((mvfderiv 𝓘(ℝ,E n) (mat.phase o) x).comp Iₓ)
             ((mat.shiftFirst o g' x).comp Iₓ) ((mat.stepFirst o g' x).comp Iₓ)) (e p)) →
-      ∀ (w : Patch → Window Reg (↥D.residual ⊕
-          (Σ i : ↥D.axes, ↥(D.sites i.1) × ↥D.modes × Fin 3)) Donor Copy n (criticalDim n) (criticalDim n))
+      ∀ (w : Patch → Window Reg (↥«D».residual ⊕
+          (Σ i : ↥«D».axes, ↥(«D».sites i.1) × ↥«D».modes × Fin 3)) Donor Copy n (criticalDim n) (criticalDim n))
         (chart : Patch → OpenPartialHomeomorph M (E n)) (Ω : Patch → Set (E n)),
       (∀ l, chart l ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M) →
       (∀ l, IsOpen (Ω l)) → (∀ l, Ω l ⊆ (chart l).target) → (∀ l, IsOpen (w l).domain) →
@@ -10556,9 +10556,9 @@ theorem exists_uniform_installed_terminal_map_embedding
       (∀ l, (w l).scale=s) → (∀ l, (w l).μ=μ) → (∀ l, (w l).C=C) →
       (∀ l, (w l).main = InstalledPacket.packet
         (terminalFourierChartData T ((chart l).symm : E n → M))
-        (terminalDebitChartData D ((chart l).symm : E n → M))
+        (terminalDebitChartData «D» ((chart l).symm : E n → M))
         (fun z => Q ((chart l).symm z)) (fun i z => axis i ((chart l).symm z))) →
-      (∀ l y, y ∈ (w l).domain → ∀ i ∈ D.axes, ‖axis i ((chart l).symm ((w l).point y))‖ = 1) →
+      (∀ l y, y ∈ (w l).domain → ∀ i ∈ «D».axes, ‖axis i ((chart l).symm ((w l).point y))‖ = 1) →
       (∀ l, EqOn (w l).old (nativePosition (pre ∘ ((chart l).symm : E n → M)) (w l).center
         (w l).scale) (w l).domain) →
       (∀ l y, y ∈ (w l).domain → ∀ ξ : StrongDual ℝ (E n),
@@ -10591,21 +10591,21 @@ theorem exists_uniform_installed_terminal_map_embedding
   have hK : 0 ≤ Kterm := add_nonneg (add_nonneg hm hd) ht
   obtain ⟨AEmb,hEmb,keep⟩ := buy a Kpre Kterm ha hpre hK
   refine ⟨AEmb,hEmb,?_⟩
-  intro u recipe bank r slope rp up T D Q axis mat s r₀ μ C A hA small hr₀ hs hμ μA μ1 hC
+  intro u recipe bank r slope rp up T «D» Q axis mat s r₀ μ C A hA small hr₀ hs hμ μA μ1 hC
     initial pre Fnew hInit hPre iPre half pval hslow hcos hsin hmaster hphase hcolumn hcopy
     w chart Ω he hΩ htarget buffer inside hmap cover width amp strength packet unit old lift
     material bmain bdonor btan lower pder K
-  let U := terminalMainPhysical T D Q axis s μ + terminalStrongPosition mat s μ C +
+  let U := terminalMainPhysical T «D» Q axis s μ + terminalStrongPosition mat s μ C +
     terminalTangentPosition mat pre s μ
-  obtain ⟨rU,rNew,_,reads⟩ := terminal_installation_of_physical_materials T D Q axis mat
+  obtain ⟨rU,rNew,_,reads⟩ := terminal_installation_of_physical_materials T «D» Q axis mat
     pre s μ C hPre iPre hslow hcos hsin hmaster hphase hcolumn hcopy
   have read (l : Patch) (y : E n) (hy : y ∈ (w l).domain) :
       U ((chart l).symm ((w l).point y)) = ((w l).scale:ℝ) • (w l).Z y :=
     (reads (w l) (chart l) (Ω l) (he l) (hΩ l) (htarget l) (buffer l) (hmap l)
       (width l) (amp l) (strength l) (packet l) (unit l) (old l) (lift l) (material l)).1 y hy
   obtain ⟨uval,uder⟩ := terminalDisplacement_low_order_on_cover (Patch:=Patch)
-    (Reg:=fun _ => Reg) (Label:=fun _ => ↥D.residual ⊕
-      (Σ i : ↥D.axes, ↥(D.sites i.1) × ↥D.modes × Fin 3))
+    (Reg:=fun _ => Reg) (Label:=fun _ => ↥«D».residual ⊕
+      (Σ i : ↥«D».axes, ↥(«D».sites i.1) × ↥«D».modes × Fin 3))
     (Donor:=fun _ => Donor) (Copy:=fun _ => Copy) (d:=fun _ => criticalDim n)
     Hmain Hdonor Htan U s μ hμ μ1 w chart width amp (fun l => (strength l).symm ▸ hC) buffer inside bmain bdonor btan read cover
   let patch := fun l : Patch => (w l).point '' (w l).observations
@@ -10801,7 +10801,7 @@ theorem exists_prepaid_installed_terminal_map_embedding
     ∃ AEmb > (0:ℝ), ∀ (cosSlots sinSlots : Res → (x : M) → Fin 2 → W x)
       (weight : Ord → M → ℝ) (pulseAmp pulseE : M → ℝ) (rOrd : Ord → ℝ) (rPulse rTerm : ℝ),
     let Tact : TerminalFourierData Reg Res Mode M W := {T with cosAccel := cosSlots, sinAccel := sinSlots}
-    let D : SlowDebit.FourPartData Ord Res Ax Mode Site M :=
+    let «D» : SlowDebit.FourPartData Ord Res Ax Mode Site M :=
       {base with
         ordinaryWeight := weight
         pulseAmplitude := pulseAmp
@@ -10813,25 +10813,25 @@ theorem exists_prepaid_installed_terminal_map_embedding
       (bank : InitialColumns M (criticalDim n) m k) (r : Fin m → Scale) (slope : Fin m → ℝ)
       (rp : Scale) (up : ℝ)
       (Q : ∀ x, W x →ₗᵢ[ℝ] E (criticalDim n)) (axis : Ax → M → E (criticalDim n))
-      (mat : TerminalReceiverMaterials (↥D.residual ⊕
-        (Σ i : ↥D.axes, ↥(D.sites i.1) × ↥D.modes × Fin 3)) Donor Copy M n (criticalDim n) (criticalDim n))
+      (mat : TerminalReceiverMaterials (↥«D».residual ⊕
+        (Σ i : ↥«D».axes, ↥(«D».sites i.1) × ↥«D».modes × Fin 3)) Donor Copy M n (criticalDim n) (criticalDim n))
       (s r₀ : Scale) (μ A : ℝ),
       0 < A → A < AEmb → (r₀:ℝ) ≤ 1 → (s:ℝ) ≤ r₀ → 0 ≤ μ → μ ≤ A → μ ≤ 1 →
       let initial := initialCriticalGraph hn δ u b
       let pre := (realize (n:=n) recipe bank initial r slope rp up (m+1)).F
-      let Fnew := terminalInstalledMap Tact D Q axis mat pre s μ C
+      let Fnew := terminalInstalledMap Tact «D» Q axis mat pre s μ C
       ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ initial →
       ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ pre →
       (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) pre x)) →
       (∀ x v, |originalResidual g initial x v v| ≤ (1/2:ℝ)*g.inner x v v) →
       (∀ x, ‖pre x - initial x‖ ≤ Kpre*A*(r₀:ℝ)) →
       ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,Reg → ℝ) ∞ T.slow →
-      (∀ j ∈ D.residual, ∀ h : Fin 2, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞
-        (fun x => D.residualMask j x • Q x (Tact.cosAccel j x h))) →
-      (∀ j ∈ D.residual, ∀ h : Fin 2, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞
-        (fun x => D.residualMask j x • Q x (Tact.sinAccel j x h))) →
-      (∀ i ∈ D.axes, ∀ σ ∈ D.sites i, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞
-        (fun x => D.cutoff σ x • axis i x)) →
+      (∀ j ∈ «D».residual, ∀ h : Fin 2, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞
+        (fun x => «D».residualMask j x • Q x (Tact.cosAccel j x h))) →
+      (∀ j ∈ «D».residual, ∀ h : Fin 2, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞
+        (fun x => «D».residualMask j x • Q x (Tact.sinAccel j x h))) →
+      (∀ i ∈ «D».axes, ∀ σ ∈ «D».sites i, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞
+        (fun x => «D».cutoff σ x • axis i x)) →
       (∀ o, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ (mat.phase o)) →
       (∀ o g' (i : Fin (mat.scheme o g').count), ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞
         (fun x => ((mat.partition o g' x * mat.amplitude o x) * (mat.scheme o g').weight i) •
@@ -10845,17 +10845,17 @@ theorem exists_prepaid_installed_terminal_map_embedding
             ((mat.leftFirst o x).comp Iₓ) ((mat.rightFirst o x).comp Iₓ)
             ((mvfderiv 𝓘(ℝ,E n) (mat.phase o) x).comp Iₓ)
             ((mat.shiftFirst o g' x).comp Iₓ) ((mat.stepFirst o g' x).comp Iₓ)) (e p)) →
-      ∀ (w : Patch → Window Reg (↥D.residual ⊕
-          (Σ i : ↥D.axes, ↥(D.sites i.1) × ↥D.modes × Fin 3)) Donor Copy n (criticalDim n) (criticalDim n))
+      ∀ (w : Patch → Window Reg (↥«D».residual ⊕
+          (Σ i : ↥«D».axes, ↥(«D».sites i.1) × ↥«D».modes × Fin 3)) Donor Copy n (criticalDim n) (criticalDim n))
         (frame : Patch → TerminalShapeBudget.OldFrame n (criticalDim n) q),
       (∀ l, TerminalShapeBudget.ShapeInputs J (K l) (Ω l) (eventBound l) (p l) (w l) (frame l)) →
       (∀ x : M, ∃ l y, y ∈ (w l).observations ∧ (chart l).symm ((w l).point y)=x) →
       (∀ l, (w l).scale=s) → (∀ l, (w l).μ=μ) → (∀ l, (w l).C=C) →
       (∀ l, (w l).main = InstalledPacket.packet
         (terminalFourierChartData Tact ((chart l).symm : E n → M))
-        (terminalDebitChartData D ((chart l).symm : E n → M))
+        (terminalDebitChartData «D» ((chart l).symm : E n → M))
         (fun z => Q ((chart l).symm z)) (fun i z => axis i ((chart l).symm z))) →
-      (∀ l y, y ∈ (w l).domain → ∀ i ∈ D.axes, ‖axis i ((chart l).symm ((w l).point y))‖ = 1) →
+      (∀ l y, y ∈ (w l).domain → ∀ i ∈ «D».axes, ‖axis i ((chart l).symm ((w l).point y))‖ = 1) →
       (∀ l, EqOn (w l).old (nativePosition (pre ∘ ((chart l).symm : E n → M)) (w l).center
         (w l).scale) (w l).domain) →
       (∀ l, mat.Reads (w l) (chart l) (Ω l)) →
@@ -10893,7 +10893,7 @@ theorem exists_prepaid_installed_terminal_map_embedding
   obtain ⟨AEmb,hEmb,applyEmbedding⟩ := embeddingPrices a Kpre Hmain Hdonor Htan
     ha hpre hm.le hd.le ht.le
   refine ⟨Hmain,hm,Htan,ht,AEmb,hEmb,?_⟩
-  intro cosSlots sinSlots weight pulseAmp pulseE rOrd rPulse rTerm Tact D u recipe bank r slope rp up
+  intro cosSlots sinSlots weight pulseAmp pulseE rOrd rPulse rTerm Tact «D» u recipe bank r slope rp up
     Q axis mat s r₀ μ A hA small hr₀ hs hμ μA μ1 initial pre Fnew hInit hPre iPre half pval
     hslow hcos hsin hmaster hphase hcolumn hcopy w frame inputs cover width amp strength packet
     unit old material lower pder
@@ -10904,7 +10904,7 @@ theorem exists_prepaid_installed_terminal_map_embedding
   have pe (l : Patch) : (w l).main.eventPhase = ψ l := by
     rw [packet l] <;> exact (phases l).2
   obtain ⟨bmain,bdonor,btan⟩ := windows w frame ph pe inputs
-  exact applyEmbedding u recipe bank r slope rp up Tact D Q axis mat s r₀ μ C A
+  exact applyEmbedding u recipe bank r slope rp up Tact «D» Q axis mat s r₀ μ C A
     hA small hr₀ hs hμ μA μ1 hC hInit hPre iPre half pval hslow hcos hsin hmaster hphase hcolumn hcopy
     w chart Ω he hΩ htarget (fun l => (inputs l).valid.openDomain) (fun l => (inputs l).valid.observed)
     (fun l => (inputs l).valid.material) cover width amp strength packet unit old
@@ -11237,11 +11237,11 @@ theorem exists_residual_fourier_coordinate_prices (J : ℕ) (active : Finset Res
       (Real.sqrt 2 * (TerminalFourierData.harmonicOrder c.2 : ℝ)))
   obtain ⟨C,hC,bound⟩ := compactChartFiniteOrders g field (fun _ => K₁) (fun _ => O)
     (fun _ => hk) (fun _ => ho) (fun _ => inside) (fun a => (smooth a).of_le (by simp))
-  let D := max 1 (max Qraw (max idCap L))
-  have hD : 1≤D := le_max_left _ _
-  have hDpos : 0<D := zero_lt_one.trans_le hD
-  have hD₀ : 0≤D := hDpos.le
-  refine ⟨(g.factorial:ℝ)*C*D^g,by positivity,?_⟩
+  let «D» := max 1 (max Qraw (max idCap L))
+  have hD : 1≤«D» := le_max_left _ _
+  have hDpos : 0<«D» := zero_lt_one.trans_le hD
+  have hD₀ : 0≤«D» := hDpos.le
+  refine ⟨(g.factorial:ℝ)*C*«D»^g,by positivity,?_⟩
   intro ρ hρ s r hsr hr U S hU hUΩ hSU hSK b w p v bb bw hp hw hv pulse spray j c i
   have hs := hsr.trans hr
   have wref := fold_weighted (s:=s) le_rfl hsr Subset.rfl le_rfl bw.2
@@ -11255,7 +11255,7 @@ theorem exists_residual_fourier_coordinate_prices (J : ℕ) (active : Finset Res
   have bpulse : JetBudget g s U S pulse L := by
     simpa only [pulse,L,zero_add,smul_eq_mul] using JetBudget.smul hU hSU bref length
   let innerMap := fun y : E sn => (ρ j,(y,pulse y))
-  have b₁ : JetBudget g s U S (fun _ : E sn => ρ j) D := by
+  have b₁ : JetBudget g s U S (fun _ : E sn => ρ j) «D» := by
     refine ⟨contDiffOn_const,hD₀,?_⟩
     intro k _ y _
     cases k with
@@ -11263,13 +11263,13 @@ theorem exists_residual_fourier_coordinate_prices (J : ℕ) (active : Finset Res
         (hρ j j.property).trans ((le_max_left _ _).trans (le_max_right 1 _))
     | succ k => simp only [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero k),Pi.zero_apply,
                             norm_zero,mul_zero]; exact hD₀
-  have b₂ : JetBudget g s U S (id : E sn → E sn) D := by
+  have b₂ : JetBudget g s U S (id : E sn → E sn) «D» := by
     refine ⟨contDiff_id.contDiffOn,hD₀,?_⟩
     intro k hkg y hy
     exact ((mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ s.property.le hs)).trans
       (idBound () k hkg y (hSK hy))).trans <|
         (le_max_left idCap L).trans ((le_max_right Qraw _).trans (le_max_right 1 _))
-  have innerPaid : JetBudget g s U S innerMap D := coordinate_budget_pair hU hSU b₁
+  have innerPaid : JetBudget g s U S innerMap «D» := coordinate_budget_pair hU hSU b₁
     (coordinate_budget_pair hU hSU b₂ (bpulse.le <|
         (le_max_right idCap L).trans ((le_max_right Qraw _).trans (le_max_right 1 _))))
   have mapU : MapsTo innerMap U O := fun y hy => ⟨mem_univ _,hUΩ hy,mem_univ _⟩
@@ -11292,7 +11292,7 @@ theorem exists_residual_fourier_coordinate_prices (J : ℕ) (active : Finset Res
   have localReg := atInner.comp 0
     (show ContDiffAt ℝ g pt 0 from hpt.contDiffAt.of_le (by simp))
   have here : innerMap (pt 0)∈K₁ := by rw [pt0]; exact mapS hy
-  have pay := NativeJointFrameJets.local_comp_bound k (field a) (innerMap ∘ pt) 0 C D
+  have pay := NativeJointFrameJets.local_comp_bound k (field a) (innerMap ∘ pt) 0 C «D»
     (((smooth a).contDiffAt (ho.mem_nhds (inside here))).of_le (by simp))
     (localReg.of_le (by exact_mod_cast hkg))
     (fun l hl => bound a l (hl.trans hkg) _ here)
@@ -11342,10 +11342,10 @@ theorem exists_same_h2_terminal_entry_early_prices_at_orders.{uM, uMenu, uFiber,
       ∀ (Reg : Type uReg) (Res : Type uRes) (Ax : Type uAx) (Mode : Type uMode) (Site : Type uSite)
         [Fintype Reg] (W : M → Type uFiber) [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)]
         [∀ x, CompleteSpace (W x)] (T : TerminalFourierData Reg Res Mode M W)
-        (D : FourPartData (Fin m) Res Ax Mode Site M),
-        D.ordinary = Finset.univ → T.RowSeparation D → (T.install D).Smooth (n:=n) →
-      let φ := fun l i => D.ordinaryPhase i ∘ ((chart l).symm : E n → M)
-      let ψ := fun l => D.pulsePhase ∘ ((chart l).symm : E n → M)
+        («D» : FourPartData (Fin m) Res Ax Mode Site M),
+        «D».ordinary = Finset.univ → T.RowSeparation «D» → (T.install «D»).Smooth (n:=n) →
+      let φ := fun l i => «D».ordinaryPhase i ∘ ((chart l).symm : E n → M)
+      let ψ := fun l => «D».pulsePhase ∘ ((chart l).symm : E n → M)
       ∀ (domain : ι → ℕ → Set (E n)) (K : ι → Fin m → Set (E n)),
         (∀ l j, IsOpen (domain l j)) → (∀ l i, IsCompact (K l i)) →
         (∀ l i, K l i ⊆ domain l i.val) → (∀ l i, domain l (i.val+1) ⊆ K l i) →
@@ -11355,14 +11355,14 @@ theorem exists_same_h2_terminal_entry_early_prices_at_orders.{uM, uMenu, uFiber,
         (∀ l, IsOpen (patch l)) → (∀ l, patch l ⊆ Kp l) →
         (∀ x : M, ∃ l : ι, ∃ z ∈ patch l, (chart l).symm z = x) →
       ∀ (Donor : Type uDonor) (Copy : Type uCopy) [Fintype Donor] [Fintype Copy] (q : ℕ)
-        (Kterm Ωterm : ι → Set (E n)) (eventBound : ι → MainPacket.Event (↥D.residual ⊕
-          (Σ i : ↥D.axes, ↥(D.sites i.1) × ↥D.modes × Fin 3)) (criticalDim n) → ℝ),
+        (Kterm Ωterm : ι → Set (E n)) (eventBound : ι → MainPacket.Event (↥«D».residual ⊕
+          (Σ i : ↥«D».axes, ↥(«D».sites i.1) × ↥«D».modes × Fin 3)) (criticalDim n) → ℝ),
       (∀ l, IsCompact (Kterm l)) → (∀ l, IsOpen (Ωterm l)) →
       (∀ l, Kterm l ⊆ Ωterm l) → (∀ l, Ωterm l ⊆ (chart l).target) →
       (∀ l i, ContDiffOn ℝ ∞ (InstalledPacket.materialPhase (terminalFourierChartData T ((chart l).symm : E n → M))
-        (terminalDebitChartData D ((chart l).symm : E n → M)) i) (Ωterm l)) →
+        (terminalDebitChartData «D» ((chart l).symm : E n → M)) i) (Ωterm l)) →
       (∀ l o, ContDiffOn ℝ ∞ (InstalledPacket.materialEventPhase (terminalFourierChartData T ((chart l).symm : E n → M))
-        (terminalDebitChartData D ((chart l).symm : E n → M)) o) (Ωterm l)) → (∀ l o, 0≤eventBound l o) →
+        (terminalDebitChartData «D» ((chart l).symm : E n → M)) o) (Ωterm l)) → (∀ l o, 0≤eventBound l o) →
       letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
       ∃ cb > (0:ℝ), ∃ db > (0:ℝ), ∀ strength : ℝ, 1 ≤ strength →
       ∃ R : ℝ, 1 ≤ R ∧ strength ≤ R ∧ ∃ B > (0:ℝ), ∃ a > (0:ℝ), ∃ Dmax > (0:ℝ),
@@ -11373,7 +11373,7 @@ theorem exists_same_h2_terminal_entry_early_prices_at_orders.{uM, uMenu, uFiber,
       ∃ t : Fin (m+1) → ℝ, (∀ i, 0<t i ∧ t i≤1) ∧ ∃ ε > (0:ℝ),
       ∀ (recipe : Recipe M m k) (ell : Fin m → M → ℝ) (v : Fin k → M → E (2*n-1))
         (hv : ∀ j x, recipe.weight j x ≠ 0 → v j x ∈ normalSpace (I:=𝓘(ℝ,E n)) refF x),
-        recipe.phase = D.ordinaryPhase → recipe.pulsePhase = D.pulsePhase →
+        recipe.phase = «D».ordinaryPhase → recipe.pulsePhase = «D».pulsePhase →
         (∀ i x, ell i x ∈ Icc 0 1) →
         (∀ i x, recipe.amplitude i x = (1-ell i x+ell i x/strength)⁻¹) →
         (∀ x, recipe.pulseAmplitude x=1) →
@@ -11384,7 +11384,7 @@ theorem exists_same_h2_terminal_entry_early_prices_at_orders.{uM, uMenu, uFiber,
         (∀ j x, |recipe.weight j x| ≤ 1) →
         (∀ j x, recipe.weight j x ≠ 0 → inner ℝ (v j x) (v j x)=1) →
         (∀ l x, x∈patch l → ∑ j, recipe.weight j ((chart l).symm x) = 1) →
-        let actualData : FourPartData (Fin m) Res Ax Mode Site M := { D with
+        let actualData : FourPartData (Fin m) Res Ax Mode Site M := { «D» with
           ordinaryWeight := recipe.amplitude
           pulseAmplitude := recipe.pulseAmplitude
           pulseEnergy := fun x => referencePulseEnergy recipe refF v hv x (2*Real.pi)
@@ -11439,7 +11439,7 @@ theorem exists_same_h2_terminal_entry_early_prices_at_orders.{uM, uMenu, uFiber,
                   realize (n:=n) (N:=criticalDim n) recipe bank initial r (fun i => L*(r i:ℝ)) s μ
                 (∀ (cosSlots sinSlots : Res → (x : M) → Fin 2 → W x)
                   (Q : (x : M) → W x →ₗᵢ[ℝ] E (criticalDim n)) (axis : Ax → M → E (criticalDim n))
-                  (mat : TerminalReceiverMaterials (↥D.residual ⊕ (Σ i : ↥D.axes, ↥(D.sites i.1) × ↥D.modes × Fin 3))
+                  (mat : TerminalReceiverMaterials (↥«D».residual ⊕ (Σ i : ↥«D».axes, ↥(«D».sites i.1) × ↥«D».modes × Fin 3))
                     Donor Copy M n (criticalDim n) (criticalDim n)),
                   let Tact : TerminalFourierData Reg Res Mode M W := {T with cosAccel := cosSlots, sinAccel := sinSlots}
                   let pre := (actual (m+1)).F
@@ -11550,17 +11550,17 @@ theorem exists_same_h2_terminal_entry_early_prices_at_orders.{uM, uMenu, uFiber,
       (k:=k) hn room Jhistory hδ b hb hbInj hdb g g' hbase f hf hH2
   refine ⟨refF,href,hiRef,nearRef,derRef,?_⟩
   intro ι finiteMenu chart he KInit ΩInit hKInit hΩInit hKΩInit htarget Reg Res Ax Mode Site
-    finiteReg W normW innerW completeW T D full sep smoothD φ ψ domain K hO hK hKO inside startInside
+    finiteReg W normW innerW completeW T «D» full sep smoothD φ ψ domain K hO hK hKO inside startInside
     hφ Kp patch hKp hpK hψ hPatch hPatchK covers Donor Copy finDonor finCopy q Kterm Ωterm eventBound hKT hΩT hKΩT hTargetT hTφ hTψ hEvent
   letI : Fintype ι := Fintype.ofFinite ι
   letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
   obtain ⟨cb,hcb,db,hdb',termCap,termCapNN,terminalPrices⟩ :=
     exists_prepaid_installed_terminal_map_embedding (m:=m) (k:=k) (q:=q) (Donor:=Donor) (Copy:=Copy)
-      hn g b hb hbInj hdb δ hδ Jshape T D chart Kterm Ωterm eventBound he hKT hΩT hKΩT hTargetT hTφ hTψ hEvent
+      hn g b hb hbInj hdb δ hδ Jshape T «D» chart Kterm Ωterm eventBound he hKT hΩT hKΩT hTargetT hTφ hTψ hEvent
   refine ⟨cb,hcb,db,hdb',?_⟩
   intro strength hstr
   obtain ⟨R,hR,strR,B,hB,a,ha,Dmax,hDmax,C₀,hC₀,P,hP,C,hC,α,hα,widthPrices⟩ :=
-    historyMenu ι chart he KInit ΩInit hKInit hΩInit hKΩInit htarget Reg Res Ax Mode Site W T D
+    historyMenu ι chart he KInit ΩInit hKInit hΩInit hKΩInit htarget Reg Res Ax Mode Site W T «D»
       full sep smoothD domain K hO hK hKO inside startInside hφ Kp patch hKp hpK hψ hPatch hPatchK covers
       strength hstr
   obtain ⟨_,_,_,_,fitted⟩ := exists_fitted_recipe_material_price (k:=k)
@@ -11718,10 +11718,10 @@ theorem exists_same_h2_terminal_entry_early_prices.{uM, uMenu, uFiber, uReg, uRe
       ∀ (Reg : Type uReg) (Res : Type uRes) (Ax : Type uAx) (Mode : Type uMode) (Site : Type uSite)
         [Fintype Reg] (W : M → Type uFiber) [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)]
         [∀ x, CompleteSpace (W x)] (T : TerminalFourierData Reg Res Mode M W)
-        (D : FourPartData (Fin m) Res Ax Mode Site M),
-        D.ordinary = Finset.univ → T.RowSeparation D → (T.install D).Smooth (n:=n) →
-      let φ := fun l i => D.ordinaryPhase i ∘ ((chart l).symm : E n → M)
-      let ψ := fun l => D.pulsePhase ∘ ((chart l).symm : E n → M)
+        («D» : FourPartData (Fin m) Res Ax Mode Site M),
+        «D».ordinary = Finset.univ → T.RowSeparation «D» → (T.install «D»).Smooth (n:=n) →
+      let φ := fun l i => «D».ordinaryPhase i ∘ ((chart l).symm : E n → M)
+      let ψ := fun l => «D».pulsePhase ∘ ((chart l).symm : E n → M)
       ∀ (domain : ι → ℕ → Set (E n)) (K : ι → Fin m → Set (E n)),
         (∀ l j, IsOpen (domain l j)) → (∀ l i, IsCompact (K l i)) →
         (∀ l i, K l i ⊆ domain l i.val) → (∀ l i, domain l (i.val+1) ⊆ K l i) →
@@ -11731,14 +11731,14 @@ theorem exists_same_h2_terminal_entry_early_prices.{uM, uMenu, uFiber, uReg, uRe
         (∀ l, IsOpen (patch l)) → (∀ l, patch l ⊆ Kp l) →
         (∀ x : M, ∃ l : ι, ∃ z ∈ patch l, (chart l).symm z = x) →
       ∀ (Donor : Type uDonor) (Copy : Type uCopy) [Fintype Donor] [Fintype Copy] (q : ℕ)
-        (Kterm Ωterm : ι → Set (E n)) (eventBound : ι → MainPacket.Event (↥D.residual ⊕
-          (Σ i : ↥D.axes, ↥(D.sites i.1) × ↥D.modes × Fin 3)) (criticalDim n) → ℝ),
+        (Kterm Ωterm : ι → Set (E n)) (eventBound : ι → MainPacket.Event (↥«D».residual ⊕
+          (Σ i : ↥«D».axes, ↥(«D».sites i.1) × ↥«D».modes × Fin 3)) (criticalDim n) → ℝ),
       (∀ l, IsCompact (Kterm l)) → (∀ l, IsOpen (Ωterm l)) →
       (∀ l, Kterm l ⊆ Ωterm l) → (∀ l, Ωterm l ⊆ (chart l).target) →
       (∀ l i, ContDiffOn ℝ ∞ (InstalledPacket.materialPhase (terminalFourierChartData T ((chart l).symm : E n → M))
-        (terminalDebitChartData D ((chart l).symm : E n → M)) i) (Ωterm l)) →
+        (terminalDebitChartData «D» ((chart l).symm : E n → M)) i) (Ωterm l)) →
       (∀ l o, ContDiffOn ℝ ∞ (InstalledPacket.materialEventPhase (terminalFourierChartData T ((chart l).symm : E n → M))
-        (terminalDebitChartData D ((chart l).symm : E n → M)) o) (Ωterm l)) → (∀ l o, 0≤eventBound l o) →
+        (terminalDebitChartData «D» ((chart l).symm : E n → M)) o) (Ωterm l)) → (∀ l o, 0≤eventBound l o) →
       letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
       ∃ cb > (0:ℝ), ∃ db > (0:ℝ), ∀ strength : ℝ, 1 ≤ strength →
       ∃ R : ℝ, 1 ≤ R ∧ strength ≤ R ∧ ∃ B > (0:ℝ), ∃ a > (0:ℝ), ∃ Dmax > (0:ℝ),
@@ -11749,7 +11749,7 @@ theorem exists_same_h2_terminal_entry_early_prices.{uM, uMenu, uFiber, uReg, uRe
       ∃ t : Fin (m+1) → ℝ, (∀ i, 0<t i ∧ t i≤1) ∧ ∃ ε > (0:ℝ),
       ∀ (recipe : Recipe M m k) (ell : Fin m → M → ℝ) (v : Fin k → M → E (2*n-1))
         (hv : ∀ j x, recipe.weight j x ≠ 0 → v j x ∈ normalSpace (I:=𝓘(ℝ,E n)) refF x),
-        recipe.phase = D.ordinaryPhase → recipe.pulsePhase = D.pulsePhase →
+        recipe.phase = «D».ordinaryPhase → recipe.pulsePhase = «D».pulsePhase →
         (∀ i x, ell i x ∈ Icc 0 1) →
         (∀ i x, recipe.amplitude i x = (1-ell i x+ell i x/strength)⁻¹) →
         (∀ x, recipe.pulseAmplitude x=1) →
@@ -11760,7 +11760,7 @@ theorem exists_same_h2_terminal_entry_early_prices.{uM, uMenu, uFiber, uReg, uRe
         (∀ j x, |recipe.weight j x| ≤ 1) →
         (∀ j x, recipe.weight j x ≠ 0 → inner ℝ (v j x) (v j x)=1) →
         (∀ l x, x∈patch l → ∑ j, recipe.weight j ((chart l).symm x) = 1) →
-        let actualData : FourPartData (Fin m) Res Ax Mode Site M := { D with
+        let actualData : FourPartData (Fin m) Res Ax Mode Site M := { «D» with
           ordinaryWeight := recipe.amplitude
           pulseAmplitude := recipe.pulseAmplitude
           pulseEnergy := fun x => referencePulseEnergy recipe refF v hv x (2*Real.pi)
@@ -11815,7 +11815,7 @@ theorem exists_same_h2_terminal_entry_early_prices.{uM, uMenu, uFiber, uReg, uRe
                   realize (n:=n) (N:=criticalDim n) recipe bank initial r (fun i => L*(r i:ℝ)) s μ
                 (∀ (cosSlots sinSlots : Res → (x : M) → Fin 2 → W x)
                   (Q : (x : M) → W x →ₗᵢ[ℝ] E (criticalDim n)) (axis : Ax → M → E (criticalDim n))
-                  (mat : TerminalReceiverMaterials (↥D.residual ⊕ (Σ i : ↥D.axes, ↥(D.sites i.1) × ↥D.modes × Fin 3))
+                  (mat : TerminalReceiverMaterials (↥«D».residual ⊕ (Σ i : ↥«D».axes, ↥(«D».sites i.1) × ↥«D».modes × Fin 3))
                     Donor Copy M n (criticalDim n) (criticalDim n)),
                   let Tact : TerminalFourierData Reg Res Mode M W := {T with cosAccel := cosSlots, sinAccel := sinSlots}
                   let pre := (actual (m+1)).F
@@ -11951,10 +11951,10 @@ theorem exists_same_h2_terminal_entry.{uM, uMenu, uFiber, uReg, uRes, uAx, uMode
       ∀ (Reg : Type uReg) (Res : Type uRes) (Ax : Type uAx) (Mode : Type uMode) (Site : Type uSite)
         [Fintype Reg] (W : M → Type uFiber) [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)]
         [∀ x, CompleteSpace (W x)] (T : TerminalFourierData Reg Res Mode M W)
-        (D : FourPartData (Fin m) Res Ax Mode Site M),
-        D.ordinary = Finset.univ → T.RowSeparation D → (T.install D).Smooth (n:=n) →
-      let φ := fun l i => D.ordinaryPhase i ∘ ((chart l).symm : E n → M)
-      let ψ := fun l => D.pulsePhase ∘ ((chart l).symm : E n → M)
+        («D» : FourPartData (Fin m) Res Ax Mode Site M),
+        «D».ordinary = Finset.univ → T.RowSeparation «D» → (T.install «D»).Smooth (n:=n) →
+      let φ := fun l i => «D».ordinaryPhase i ∘ ((chart l).symm : E n → M)
+      let ψ := fun l => «D».pulsePhase ∘ ((chart l).symm : E n → M)
       ∀ (domain : ι → ℕ → Set (E n)) (K : ι → Fin m → Set (E n)),
         (∀ l j, IsOpen (domain l j)) → (∀ l i, IsCompact (K l i)) →
         (∀ l i, K l i ⊆ domain l i.val) → (∀ l i, domain l (i.val+1) ⊆ K l i) →
@@ -11964,14 +11964,14 @@ theorem exists_same_h2_terminal_entry.{uM, uMenu, uFiber, uReg, uRes, uAx, uMode
         (∀ l, IsOpen (patch l)) → (∀ l, patch l ⊆ Kp l) →
         (∀ x : M, ∃ l : ι, ∃ z ∈ patch l, (chart l).symm z = x) →
       ∀ (Donor : Type uDonor) (Copy : Type uCopy) [Fintype Donor] [Fintype Copy] (q : ℕ)
-        (Kterm Ωterm : ι → Set (E n)) (eventBound : ι → MainPacket.Event (↥D.residual ⊕
-          (Σ i : ↥D.axes, ↥(D.sites i.1) × ↥D.modes × Fin 3)) (criticalDim n) → ℝ),
+        (Kterm Ωterm : ι → Set (E n)) (eventBound : ι → MainPacket.Event (↥«D».residual ⊕
+          (Σ i : ↥«D».axes, ↥(«D».sites i.1) × ↥«D».modes × Fin 3)) (criticalDim n) → ℝ),
       (∀ l, IsCompact (Kterm l)) → (∀ l, IsOpen (Ωterm l)) →
       (∀ l, Kterm l ⊆ Ωterm l) → (∀ l, Ωterm l ⊆ (chart l).target) →
       (∀ l i, ContDiffOn ℝ ∞ (InstalledPacket.materialPhase (terminalFourierChartData T ((chart l).symm : E n → M))
-        (terminalDebitChartData D ((chart l).symm : E n → M)) i) (Ωterm l)) →
+        (terminalDebitChartData «D» ((chart l).symm : E n → M)) i) (Ωterm l)) →
       (∀ l o, ContDiffOn ℝ ∞ (InstalledPacket.materialEventPhase (terminalFourierChartData T ((chart l).symm : E n → M))
-        (terminalDebitChartData D ((chart l).symm : E n → M)) o) (Ωterm l)) → (∀ l o, 0≤eventBound l o) →
+        (terminalDebitChartData «D» ((chart l).symm : E n → M)) o) (Ωterm l)) → (∀ l o, 0≤eventBound l o) →
       letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
       ∃ cb > (0:ℝ), ∃ db > (0:ℝ), ∀ strength : ℝ, 1 ≤ strength →
       ∃ R : ℝ, 1 ≤ R ∧ strength ≤ R ∧ ∃ B > (0:ℝ), ∃ a > (0:ℝ), ∃ Dmax > (0:ℝ),
@@ -11980,7 +11980,7 @@ theorem exists_same_h2_terminal_entry.{uM, uMenu, uFiber, uReg, uRes, uAx, uMode
       ∃ t : Fin (m+1) → ℝ, (∀ i, 0<t i ∧ t i≤1) ∧ ∃ ε > (0:ℝ),
       ∀ (recipe : Recipe M m k) (ell : Fin m → M → ℝ) (v : Fin k → M → E (2*n-1))
         (hv : ∀ j x, recipe.weight j x ≠ 0 → v j x ∈ normalSpace (I:=𝓘(ℝ,E n)) refF x),
-        recipe.phase = D.ordinaryPhase → recipe.pulsePhase = D.pulsePhase →
+        recipe.phase = «D».ordinaryPhase → recipe.pulsePhase = «D».pulsePhase →
         (∀ i x, ell i x ∈ Icc 0 1) →
         (∀ i x, recipe.amplitude i x = (1-ell i x+ell i x/strength)⁻¹) →
         (∀ x, recipe.pulseAmplitude x=1) →
@@ -11991,7 +11991,7 @@ theorem exists_same_h2_terminal_entry.{uM, uMenu, uFiber, uReg, uRes, uAx, uMode
         (∀ j x, |recipe.weight j x| ≤ 1) →
         (∀ j x, recipe.weight j x ≠ 0 → inner ℝ (v j x) (v j x)=1) →
         (∀ l x, x∈patch l → ∑ j, recipe.weight j ((chart l).symm x) = 1) →
-        let actualData : FourPartData (Fin m) Res Ax Mode Site M := { D with
+        let actualData : FourPartData (Fin m) Res Ax Mode Site M := { «D» with
           ordinaryWeight := recipe.amplitude
           pulseAmplitude := recipe.pulseAmplitude
           pulseEnergy := fun x => referencePulseEnergy recipe refF v hv x (2*Real.pi)
@@ -12046,7 +12046,7 @@ theorem exists_same_h2_terminal_entry.{uM, uMenu, uFiber, uReg, uRes, uAx, uMode
                   realize (n:=n) (N:=criticalDim n) recipe bank initial r (fun i => L*(r i:ℝ)) s μ
                 (∀ (cosSlots sinSlots : Res → (x : M) → Fin 2 → W x)
                   (Q : (x : M) → W x →ₗᵢ[ℝ] E (criticalDim n)) (axis : Ax → M → E (criticalDim n))
-                  (mat : TerminalReceiverMaterials (↥D.residual ⊕ (Σ i : ↥D.axes, ↥(D.sites i.1) × ↥D.modes × Fin 3))
+                  (mat : TerminalReceiverMaterials (↥«D».residual ⊕ (Σ i : ↥«D».axes, ↥(«D».sites i.1) × ↥«D».modes × Fin 3))
                     Donor Copy M n (criticalDim n) (criticalDim n)),
                   let Tact : TerminalFourierData Reg Res Mode M W := {T with cosAccel := cosSlots, sinAccel := sinSlots}
                   let pre := (actual (m+1)).F
@@ -12156,12 +12156,12 @@ theorem exists_same_h2_terminal_entry.{uM, uMenu, uFiber, uReg, uRes, uAx, uMode
       (k:=k) hn room J hδ b hb hbInj hdb g g' hbase f hf hH2
   refine ⟨refF,hF,hi,near,der,?_⟩
   intro ι finiteMenu chart he KInit ΩInit hKInit hΩInit hKΩInit htarget Reg Res Ax Mode Site finiteReg
-    W normW innerW completeW T D full sep smoothD φ ψ domain K hO hK hKO inside startInside hφ
+    W normW innerW completeW T «D» full sep smoothD φ ψ domain K hO hK hKO inside startInside hφ
     Kp patch hKp hpK hψ hPatch hPatchK covers Donor Copy finDonor finCopy q Kterm Ωterm eventBound
     hKT hΩT hKΩT hTargetT hTφ hTψ hEvent
   letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
   obtain ⟨cb,hcb,db,hdb',byStrength⟩ :=
-    menu ι chart he KInit ΩInit hKInit hΩInit hKΩInit htarget Reg Res Ax Mode Site W T D full sep smoothD
+    menu ι chart he KInit ΩInit hKInit hΩInit hKΩInit htarget Reg Res Ax Mode Site W T «D» full sep smoothD
       domain K hO hK hKO inside startInside hφ Kp patch hKp hpK hψ hPatch hPatchK covers
       Donor Copy q Kterm Ωterm eventBound hKT hΩT hKΩT hTargetT hTφ hTψ hEvent
   refine ⟨cb,hcb,db,hdb',?_⟩
@@ -12409,16 +12409,16 @@ theorem exists_terminal_masked_initial_budget
     (hKO : ∀ l, K l ⊆ O l) (hU : ∀ l, U l ⊆ K l) (ht : ∀ l, O l ⊆ (chart l).target)
     (r₀ : Scale) (one : (r₀:ℝ)≤1)
     (T : TerminalFourierData Reg Res Mode M (fun x : M => normalSpace (I:=𝓘(ℝ,E n)) P x))
-    (D : SlowDebit.FourPartData Ord Res Ax Mode Site M) :
-    let slot := fun (a : ↥D.residual × Fin 2 × Bool) (x : M) =>
+    («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M) :
+    let slot := fun (a : ↥«D».residual × Fin 2 × Bool) (x : M) =>
       if a.2.2 then T.cosAccel a.1 x a.2.1 else T.sinAccel a.1 x a.2.1
     let seed := actualHeightWeakReader hN P u door
-    let field := fun (a : ↥D.residual × Fin 2 × Bool) (x : M) =>
-      D.residualMask a.1 x • seed x (slot a x)
-    (∀ (l : Atlas) (a : ↥D.residual × Fin 2 × Bool) (i : Fin d), ContDiffOn ℝ ∞ (fun z =>
+    let field := fun (a : ↥«D».residual × Fin 2 × Bool) (x : M) =>
+      «D».residualMask a.1 x • seed x (slot a x)
+    (∀ (l : Atlas) (a : ↥«D».residual × Fin 2 × Bool) (i : Fin d), ContDiffOn ℝ ∞ (fun z =>
       let x := (chart l).symm z
-      D.residualMask a.1 x * (slot a x : E d) i) (O l)) →
-    ∃ H > (0:ℝ), ∀ (l : Atlas) (a : ↥D.residual × Fin 2 × Bool),
+      «D».residualMask a.1 x * (slot a x : E d) i) (O l)) →
+    ∃ H > (0:ℝ), ∀ (l : Atlas) (a : ↥«D».residual × Fin 2 × Bool),
       let f := field a ∘ ((chart l).symm : E n → M)
       ContDiffOn ℝ ∞ f (U l) ∧ WeightedJetBound (J+1) r₀ (U l) f H ∧
         ∀ z∈U l, f z∈firstJetNormal
@@ -12430,22 +12430,22 @@ theorem exists_terminal_masked_initial_budget
   have colReg : ∀ i, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ (col i) :=
     (exists_projected_reference_column_width J hN P u b δ hP iP hu iu hb door hgraph
       chart he K O hk ho hKO ht).1
-  have expand (a : ↥D.residual × Fin 2 × Bool) (x : M) :
-      field a x = ∑ i : Fin d, (D.residualMask a.1 x * (slot a x : E d) i) • col i x := by
-    have eq := congrArg (fun v => D.residualMask a.1 x • seed x v)
+  have expand (a : ↥«D».residual × Fin 2 × Bool) (x : M) :
+      field a x = ∑ i : Fin d, («D».residualMask a.1 x * (slot a x : E d) i) • col i x := by
+    have eq := congrArg (fun v => «D».residualMask a.1 x • seed x v)
       ((referenceProjectedColumn_spec (n:=n) P hP iP).2.2 x (slot a x))
     simpa only [field,col,map_sum,map_smul,Finset.smul_sum,smul_smul] using eq
-  have regular (l : Atlas) (a : ↥D.residual × Fin 2 × Bool) :
+  have regular (l : Atlas) (a : ↥«D».residual × Fin 2 × Bool) :
       ContDiffOn ℝ ∞ (field a ∘ ((chart l).symm : E n → M)) (O l) := by
     have colChart (i : Fin d) : ContDiffOn ℝ ∞ (fun z => col i ((chart l).symm z)) (O l) :=
       fun z hz => ((((colReg i) _).comp z
         (contMDiffAt_symm_of_mem_maximalAtlas (he l) (ht l hz))).contDiffAt).contDiffWithinAt
     have eq : field a ∘ ((chart l).symm : E n → M) = fun z =>
-        ∑ i : Fin d, (D.residualMask a.1 ((chart l).symm z) * (slot a ((chart l).symm z) : E d) i) •
+        ∑ i : Fin d, («D».residualMask a.1 ((chart l).symm z) * (slot a ((chart l).symm z) : E d) i) •
           col i ((chart l).symm z) := funext fun z => expand a ((chart l).symm z)
     rw [eq]
     exact ContDiffOn.sum fun i _ => (coordinates l a i).smul (colChart i)
-  let Idx := Atlas × (↥D.residual × Fin 2 × Bool)
+  let Idx := Atlas × (↥«D».residual × Fin 2 × Bool)
   obtain ⟨H,hH,bound⟩ := CriticalEmbedding.Coefficients.Continuation.compactChartFiniteOrders
     (I:=Idx) (J+1) (fun p => field p.2 ∘ ((chart p.1).symm : E n → M))
     (fun p => K p.1) (fun p => O p.1) (fun p => hk p.1) (fun p => ho p.1)
@@ -12786,21 +12786,21 @@ theorem exists_parametric_mark_field_prices {n : ℕ} {Entry Param Target : Type
   obtain ⟨idCap,hid,idBound⟩ := compactIteratedFDerivBound g (id : E n → E n) K hK contDiff_id
   refine ⟨value,hvalue,?_⟩
   intro M hM
-  let D := max 1 (max idCap M)
-  have hD : 1 ≤ D := le_max_left _ _
-  have hDpos : 0 < D := zero_lt_one.trans_le hD
-  have hidD : idCap ≤ D := (le_max_left _ _).trans (le_max_right _ _)
-  have hMD : M ≤ D := (le_max_right _ _).trans (le_max_right _ _)
-  refine ⟨(g.factorial : ℝ)*C*D^g,by positivity,?_⟩
+  let «D» := max 1 (max idCap M)
+  have hD : 1 ≤ «D» := le_max_left _ _
+  have hDpos : 0 < «D» := zero_lt_one.trans_le hD
+  have hidD : idCap ≤ «D» := (le_max_left _ _).trans (le_max_right _ _)
+  have hMD : M ≤ «D» := (le_max_right _ _).trans (le_max_right _ _)
+  refine ⟨(g.factorial : ℝ)*C*«D»^g,by positivity,?_⟩
   intro a ha s hs U S hU hSU hSK mark paid mapU markRange e
   let input := fun x : E n => (x,mark x)
   let outer := fun z : E n × ℝ => field e (a,z)
-  have idPaid : JetBudget g s U S (id : E n → E n) D := by
+  have idPaid : JetBudget g s U S (id : E n → E n) «D» := by
     refine ⟨contDiff_id.contDiffOn,hDpos.le,?_⟩
     intro j hj x hx
     exact ((mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ s.property.le hs)).trans
       (idBound j hj x (hSK hx))).trans hidD
-  have inputPaid : JetBudget g s U S input D :=
+  have inputPaid : JetBudget g s U S input «D» :=
     coordinate_budget_pair hU hSU idPaid (paid.le hMD)
   have regular (x : E n) (hx : x ∈ U) : ContDiffAt ℝ g outer (input x) := by
     have whole := ((hfield e).contDiffAt ((hV e).mem_nhds (mapU e hx))).of_le
@@ -12812,7 +12812,7 @@ theorem exists_parametric_mark_field_prices {n : ℕ} {Entry Param Target : Type
   · change JetBudget g s U S (outer ∘ input) _
     refine ⟨composed,by positivity,?_⟩
     intro j hj x hx
-    have estimate := material_comp_at j s outer input x C D
+    have estimate := material_comp_at j s outer input x C «D»
       ((regular x (hSU hx)).of_le (by exact_mod_cast hj))
       ((inputPaid.1.contDiffAt (hU.mem_nhds (hSU hx))).of_le (by exact_mod_cast hj))
       (fun i hi => atGrade e i (hi.trans hj) a ha (input x) ⟨hSK hx,markRange hx⟩)

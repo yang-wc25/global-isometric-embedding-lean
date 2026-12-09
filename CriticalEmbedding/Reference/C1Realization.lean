@@ -70,7 +70,7 @@ section HOneRiemannianNorm
 local instance (priority := 2000) h1RiemannianTangentNorm
     {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
     [h : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _)] (x : M) :
-    NormedAddCommGroup (TangentSpace 𝓘(ℝ,E n) x) := fast_instance%
+    NormedAddCommGroup (TangentSpace 𝓘(ℝ,E n) x) :=
   (h.g.toCore x).toNormedAddCommGroupOfTopology (h.g.continuousAt x) (h.g.isVonNBounded x)
 
 section HOneFirstDerivativeLimit
@@ -841,7 +841,15 @@ theorem normalHomotopyOrientation_sign_scale (f : M → E (2*n)) (G : ℝ × M �
   have hne : mfderiv IW IT j w v ≠ 0 := fun h ↦ hv ((hj w).1 (h.trans (map_zero _).symm))
   have h := NewBatch10.relativeKernelOrientation_properties b _ _ _ (hr w) hk hne
   refine ⟨h.1,fun a ↦ ?_⟩
-  simpa only [normalHomotopyOrientation, map_smul] using h.2.2.1 a
+  change NewBatch10.relativeKernelOrientation b (mvfderiv IM f (j w).2).toLinearMap
+      (mvfderiv IT G (j w)).toLinearMap (mfderiv IW IT j w (a • v)) =
+    (SignType.sign a : ℤ) * NewBatch10.relativeKernelOrientation b
+      (mvfderiv IM f (j w).2).toLinearMap (mvfderiv IT G (j w)).toLinearMap (mfderiv IW IT j w v)
+  have hmap : (mfderiv IW IT j w (a • v) : ℝ × TangentSpace IM (j w).2) =
+      a • (mfderiv IW IT j w v : ℝ × TangentSpace IM (j w).2) :=
+    (mfderiv IW IT j w).map_smul a v
+  rw [hmap]
+  exact h.2.2.1 a
 
 private theorem continuous_mvfderiv_apply_tangentBundle
     {«D» H Y : Type*} [NormedAddCommGroup «D»] [NormedSpace ℝ «D»]
@@ -909,8 +917,8 @@ theorem continuousOn_normalHomotopyOrientation (f : M → E (2*n)) (G : ℝ × M
   have hR (q : X) : (L q).range = (A q).rangeᗮ := by rw [rangeL,rangeA,hr]
   have hK (q : X) : L q (τ q) = 0 := by
     change mvfderiv IT G (j (w q)) ((P q).symm (P q (d q))) = 0
-    rw [LinearEquiv.symm_apply_apply]
-    exact (hk (w q)).2.le ⟨q.val.2,rfl⟩
+    exact (congrArg (mvfderiv IT G (j (w q))) ((P q).symm_apply_apply (d q))).trans
+      ((hk (w q)).2.le ⟨q.val.2,rfl⟩)
   have hne (q : X) : τ q ≠ 0 := by
     intro h
     have h' : d q = 0 := (P q).injective (h.trans (map_zero _).symm)
@@ -935,7 +943,7 @@ theorem continuousOn_normalHomotopyOrientation (f : M → E (2*n)) (G : ℝ × M
       (fun q ↦ e.mem_target.mpr q.property.2)
     convert h using 1
     funext q
-    exact (e.symm_apply_eq_mk_continuousLinearEquivAt_symm ℝ _ q.property.2 v).symm
+    exact (e.symm_apply_eq_mk_continuousLinearEquivAt_symm (R := ℝ) _ q.property.2 v).symm
   have htime (s : ℝ) : Continuous (fun q : X ↦
       (⟨t q,s⟩ : TangentBundle 𝓘(ℝ,ℝ) ℝ)) :=
     (tangentBundleModelSpaceHomeomorph 𝓘(ℝ,ℝ)).symm.continuous.comp
@@ -991,11 +999,16 @@ theorem normalHomotopyOrientation_at_collar (f s : M → E (2*n)) (G : ℝ × M 
   obtain ⟨u,hu⟩ := hk.ge hx
   have huv : u = v := hti ((ht u).trans ((congrArg Prod.fst hu).trans htv.symm))
   have hv : «D» v = (1,0) := huv ▸ hu
-  have hne : «D» v ≠ 0 := by rw [hv]; simp
+  have hne : «D» v ≠ 0 := by
+    intro hz
+    apply (one_ne_zero : (1:ℝ) ≠ 0)
+    exact (htv.symm.trans (ht v)).trans (congrArg (fun z : TangentSpace IT (j w) ↦ z.1) hz)
   let b := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis.map
     (tangentSpaceCastModel IM (j w).2).symm.toLinearEquiv
   have h := (NewBatch10.relativeKernelOrientation_properties b
     (mvfderiv IM f (j w).2).toLinearMap L («D» v) hr (hk.le ⟨v,rfl⟩) hne).2.2.2.2 B hL 1 hv
+  change NewBatch10.relativeKernelOrientation b (mvfderiv IM f (j w).2).toLinearMap L («D» v) =
+    NewBatch10.relativeZeroIndex b (mvfderiv IM f (j w).2).toLinearMap B
   simpa only [sign_one, SignType.coe_one, one_mul] using h
 
 /-- Negating a transverse normal section multiplies its signed count by the
@@ -1076,8 +1089,10 @@ theorem normalEulerNumberOn_eq_of_transverse_normal_sections [T2Space M] [Compac
   let Z : Set (ℝ × M) := {q | S q.1 q.2 = 0}
   let j : ↥Z → ℝ × M := Subtype.val
   let T : ↥Z → ℝ := Prod.fst ∘ j
-  have hZ (q : ℝ × M) : q ∈ Z ↔ G q = 0 :=
-    ⟨congrArg (fun u : ν q.2 ↦ (u : Y)),Subtype.ext⟩
+  have hZ (q : ℝ × M) : q ∈ Z ↔ G q = 0 := by
+    rcases q with ⟨t,x⟩
+    change S t x = 0 ↔ G (t,x) = 0
+    exact ⟨congrArg (fun u : ν x ↦ (u : Y)),fun h ↦ Subtype.ext h⟩
   have hZclosed : IsClosed Z := by
     have e : Z = G ⁻¹' ({0} : Set Y) := Set.ext hZ
     rw [e]
@@ -1603,8 +1618,10 @@ theorem exists_nowhere_zero_residual_of_signed_component_sums (hn : 2 < n)
       · exact newRead
       · intro z hz
         exact (germ z ((newRead z).mpr hz)).trans (germs z (sub z hz))
-  exact loop hfin.toFinset.card hfin.toFinset rfl (fun z hz => Set.Finite.mem_toFinset.mp hz) balance S
-    hS hm hr (fun _ => Set.Finite.mem_toFinset.symm) (fun _ _ => Filter.EventuallyEq.rfl)
+  have readZero (z : M) : z ∈ hfin.toFinset ↔ S z = 0 := by
+    simp only [Set.Finite.mem_toFinset, Set.mem_setOf_eq]
+  exact loop hfin.toFinset.card hfin.toFinset rfl (fun z hz => (readZero z).mp hz) balance S
+    hS hm hr (fun z => (readZero z).symm) (fun _ _ => Filter.EventuallyEq.rfl)
 
 end StableFiniteCancellation
 end CriticalEmbedding.Reference
