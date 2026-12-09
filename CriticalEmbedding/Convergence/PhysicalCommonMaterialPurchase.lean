@@ -274,15 +274,16 @@ local notation "velₐ" => (fun (W : Weight) (old : Fin 3) ↦
     (siteₐ).observedVelocityWindow W a Nₐ w ((bookₐ).2 old) ((Pₐ).β+(Pₐ).η) old.val z)
 
 /-- A selected cut and label retain the purchasing word, its observed ball,
-and the row and sampling set carried by the stage word. -/
+and the row, sampling set and stress metric carried by the stage word. -/
 def CommonGridMaterialData.PurchasedRow
     (D : CommonGridMaterialData (q := q) j β u inverse kernel cost site phase wave r m o b box U cover V Z i)
-    (c : Iₐ) (label : Row) (row : X → S →L[ℝ] E q) (samples : Set X) : Prop :=
+    (c : Iₐ) (label : Row) (row : X → S →L[ℝ] E q) (samples : Set X)
+    (met : X → S ≃L[ℝ] StrongDual ℝ S) : Prop :=
   ∃ member : label ∈ labelsₐ c, ∃ seen : closedBall (centerₐ c) (materialGridRadius n b) ⊆ (siteₐ).obs c.val.1,
     ∃ W : MixedIntegerWord κ ι S F n q,
       MaterialGridWordReceipt siteₐ j β u (inverse i) (kernel i) Nₐ o b c.val.1 c.val.2 label
         (D.exponent c label) (D.determinant c label) (D.material c ⟨label,member⟩ seen) W ∧
-        row = W.B ∧ samples = W.samples
+        row = W.B ∧ samples = W.samples ∧ met = W.H
 
 /-- The actual stage carries each material purchase through the update of the
 word's forcing and seed. The installed row is the row in that receipt. -/
@@ -311,7 +312,7 @@ theorem CommonGridMaterialData.exists_stage_with_material_rows
         (s.words a).outerBody = physicalGridSourceBody site.atlas site.center site.scale o b
           (s.cut a).val.1 (s.cut a).val.2) ∧
       (∀ a, D.PurchasedRow j β u inverse kernel cost site phase wave r m o b box U cover V Z i
-        (s.cut a) (s.words a).label (s.words a).B (s.words a).samples) ∧
+        (s.cut a) (s.words a).label (s.words a).B (s.words a).samples (s.words a).H) ∧
       ((∀ c (l : ↥(labelsₐ c)), D.exponent c l = blockExponent r) →
         ∀ a, (s.words a).exponent = blockExponent r) := by
   obtain ⟨s,mean,returned,selected,geometry,rows⟩ := exists_selected_material_grid_stage_with_rows
@@ -320,7 +321,7 @@ theorem CommonGridMaterialData.exists_stage_with_material_rows
     (fun c l ↦ by
       obtain ⟨seen,W,entry,exponent,received⟩ := D.words_with_receipt j β u inverse kernel cost site phase wave r m
         o b box U cover V Z i enough purchase c l
-      exact ⟨W,entry,exponent,l.property,seen,W,received,rfl,rfl⟩)
+      exact ⟨W,entry,exponent,l.property,seen,W,received,rfl,rfl,rfl⟩)
     priorV priorZ small fits width cap loss carry primary second third
   exact ⟨s,mean,returned,selected,geometry,rows,fun old a ↦
     (selected a).2.trans (old (s.cut a) ⟨(s.words a).label,(selected a).1⟩)⟩
@@ -473,7 +474,7 @@ theorem CommonGridPrimitiveStages.exists_history_with_purchased_rows
     let rows := fun (i : Fin 3) (V Z : Weight) (D : raw₃ V Z i) (s : stage₃ i V Z) ↦
       SelectedGridWordLocations site o b box s.cut s.words ∧
       ∀ a, D.PurchasedRow j β u inverse kernel cost site phase wave r m o b box U cover V Z i
-        (s.cut a) (s.words a).label (s.words a).B (s.words a).samples
+        (s.cut a) (s.words a).label (s.words a).B (s.words a).samples (s.words a).H
     ∃ (s : stage₃ 0 U U) (hs : receipt₃ s) (t : stage₃ 1 (s.output j β u) U) (ht : receipt₃ t),
       ∃ v : stage₃ 2 (s.output j β u) (t.output j β u), receipt₃ v ∧ (t.output j β u).weight.mean = 0 ∧
         rows 0 U U data.first s ∧ rows 1 (s.output j β u) U (data.second s hs).some t ∧

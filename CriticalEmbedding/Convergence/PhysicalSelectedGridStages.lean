@@ -442,8 +442,8 @@ surviving spectrum. A chart containing only a zero mode requires no
 word at all. The sum of the two normal-mean errors handles exactly the
 same special case. -/
 theorem exists_selected_material_grid_stage_with_rows (ex : Cuts → Row → ℝ)
-    (rowFact : Cuts → Row → (X → S →L[ℝ] E q) → Set X → Prop)
-    (supply : ∀ c l, ∃ W : Word, entry c l W ∧ W.exponent = ex c l ∧ rowFact c l W.B W.samples)
+    (rowFact : Cuts → Row → (X → S →L[ℝ] E q) → Set X → (X → S ≃L[ℝ] StrongDual ℝ S) → Prop)
+    (supply : ∀ c l, ∃ W : Word, entry c l W ∧ W.exponent = ex c l ∧ rowFact c l W.B W.samples W.H)
     (priorV : 1 ≤ i.val → L.uses V (L.forcing U U U 0)) (priorZ : 2 ≤ i.val → L.uses Z (L.forcing U V U 1))
     (small : (b:ℝ) ≤ 1) (fits : ∀ y, y = coarse ∨ y = fine → Real.sqrt (site.amplitude^y) ≤ b)
     (width : site.exponent = fine) (amplitudeCap : site.amplitude ≤ cap)
@@ -456,7 +456,7 @@ theorem exists_selected_material_grid_stage_with_rows (ex : Cuts → Row → ℝ
       (∀ a, (s.words a).source = (s.cut a).val.1 ∧
         (s.words a).outerBody = physicalGridSourceBody site.atlas site.center site.scale o b
           (s.cut a).val.1 (s.cut a).val.2) ∧
-      ∀ a, rowFact (s.cut a) (s.words a).label (s.words a).B (s.words a).samples := by
+      ∀ a, rowFact (s.cut a) (s.words a).label (s.words a).B (s.words a).samples (s.words a).H := by
   classical
   choose geometry owns exponent retained using supply
   let word := selectedGridWord L labels base geometry
@@ -585,7 +585,7 @@ theorem exists_selected_material_grid_stage_with_geometry (ex : Cuts → Row →
           (s.cut a).val.1 (s.cut a).val.2 := by
   obtain ⟨s,mean,stored,selected,located,_⟩ := exists_selected_material_grid_stage_with_rows
     j β basis site phase wave r m rawRates rawCost o b box enough U cover V Z i meanData ex
-    (fun _ _ _ _ ↦ True) (fun c l ↦ by
+    (fun _ _ _ _ _ ↦ True) (fun c l ↦ by
       obtain ⟨W,entry,installed⟩ := supply c l
       exact ⟨W,entry,installed,True.intro⟩) priorV priorZ small fits width amplitudeCap loss carry primary second third
   exact ⟨s,mean,stored,selected,located⟩
