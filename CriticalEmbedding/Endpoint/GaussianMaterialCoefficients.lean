@@ -466,7 +466,40 @@ theorem physical_integral_remainder (t : MeanIntensityField A) (q : ℕ) (hq : q
 
 end BufferedGaussianMaterial
 
-set_option backward.isDefEq.respectTransparency true in
+private theorem gaussian_realPosition_congr {n : ℕ} (ξ : E n →L[ℝ] ℝ)
+    (a₁ a₂ b₁ b₂ : E n → E (criticalDim n)) (z : E n) (d : ℝ) (w : E n)
+    (ha : a₁ (GaussianPrimary.offset z d w) = a₂ (GaussianPrimary.offset z d w))
+    (hb : b₁ (GaussianPrimary.offset z d w) = b₂ (GaussianPrimary.offset z d w)) :
+    GaussianPrimary.realPosition ξ a₁ b₁ z d w = GaussianPrimary.realPosition ξ a₂ b₂ z d w := by
+  have hpa : GaussianPrimary.positionAmplitude a₁ z d w = GaussianPrimary.positionAmplitude a₂ z d w := by
+    unfold GaussianPrimary.positionAmplitude; rw [ha]
+  have hpb : GaussianPrimary.positionAmplitude b₁ z d w = GaussianPrimary.positionAmplitude b₂ z d w := by
+    unfold GaussianPrimary.positionAmplitude; rw [hb]
+  unfold GaussianPrimary.realPosition
+  rw [hpa, hpb]
+
+private theorem gaussian_imagPosition_congr {n : ℕ} (ξ : E n →L[ℝ] ℝ)
+    (a₁ a₂ b₁ b₂ : E n → E (criticalDim n)) (z : E n) (d : ℝ) (w : E n)
+    (ha : a₁ (GaussianPrimary.offset z d w) = a₂ (GaussianPrimary.offset z d w))
+    (hb : b₁ (GaussianPrimary.offset z d w) = b₂ (GaussianPrimary.offset z d w)) :
+    GaussianPrimary.imagPosition ξ a₁ b₁ z d w = GaussianPrimary.imagPosition ξ a₂ b₂ z d w := by
+  have hpa : GaussianPrimary.positionAmplitude a₁ z d w = GaussianPrimary.positionAmplitude a₂ z d w := by
+    unfold GaussianPrimary.positionAmplitude; rw [ha]
+  have hpb : GaussianPrimary.positionAmplitude b₁ z d w = GaussianPrimary.positionAmplitude b₂ z d w := by
+    unfold GaussianPrimary.positionAmplitude; rw [hb]
+  unfold GaussianPrimary.imagPosition
+  rw [hpa, hpb]
+
+private theorem chartAmplitude_congr_scale {J : Type*} [Fintype J] {n : ℕ}
+    (m : PolynomialMark J n (criticalDim n)) (χ : E n → ℝ)
+    (coordinate : Fin n → E n →L[ℝ] ℝ) (grade : J → ℕ) (multi : J → Fin n → ℕ)
+    (imag : Bool) {ρ ρ' : ℝ} {u : E n} (hχ : χ (ρ • u) = χ (ρ' • u)) :
+    m.chartAmplitude χ coordinate grade multi true imag ρ u =
+      m.chartAmplitude χ coordinate grade multi true imag ρ' u := by
+  unfold GaussianPrimary.PolynomialMark.chartAmplitude
+  simp only [↓reduceIte]
+  rw [hχ]
+
 /-- Once the cutoff is on its plateau near a physical point, the full
 real and imaginary position germs equal those for scale zero. This
 applies also to growing windows whose radius is nonsmooth at width zero. -/
@@ -489,28 +522,15 @@ theorem GrowingGaussianPlacement.zeroScale_of_plateau {L : MaterialPrimarySource
   have zero : χ 0 = 1 := plateau 0 (by simp)
   have hχ (w : X) (hw : ‖ρ • g w‖ < 1) : χ (ρ • g w) = χ ((0 : ℝ) • g w) := by
     rw [zero_smul, zero, plateau _ hw]
-  have hamp (w : X) (hw : ‖ρ • g w‖ < 1) (imag : Bool) :
-      m.chartAmplitude χ coordinate grade multi true imag ρ (g w) =
-        m.chartAmplitude χ coordinate grade multi true imag 0 (g w) := by
-    change relativeFactor (fun t ↦ m.damping t t) (g w) •
-        (χ (ρ • g w) • m.chirped coordinate grade multi imag (g w)) =
-      relativeFactor (fun t ↦ m.damping t t) (g w) •
-        (χ ((0 : ℝ) • g w) • m.chirped coordinate grade multi imag (g w))
-    rw [hχ w hw]
-  have env (w : X) (hw : ‖ρ • g w‖ < 1) (imag : Bool) :
-      GaussianPrimary.positionAmplitude (m.chartAmplitude χ coordinate grade multi true imag ρ) x d w =
-        GaussianPrimary.positionAmplitude (m.chartAmplitude χ coordinate grade multi true imag 0) x d w := by
-    unfold GaussianPrimary.positionAmplitude
-    exact congrArg (fun v : V ↦ d^2 • (GaussianPrimary.envelope (g w) • v)) (hamp w hw imag)
   refine ⟨placed.width,placed.inside,placed.observation,placed.scalar,placed.real.trans ?_,placed.imag.trans ?_⟩
   · filter_upwards [hnear] with w hw
-    unfold GaussianPrimary.realPosition
-    congr 1; funext i
-    rw [env w hw false,env w hw true]
+    exact gaussian_realPosition_congr m.frequency _ _ _ _ x d w
+      (chartAmplitude_congr_scale m χ coordinate grade multi false (hχ w hw))
+      (chartAmplitude_congr_scale m χ coordinate grade multi true (hχ w hw))
   · filter_upwards [hnear] with w hw
-    unfold GaussianPrimary.imagPosition
-    congr 1; funext i
-    rw [env w hw false,env w hw true]
+    exact gaussian_imagPosition_congr m.frequency _ _ _ _ x d w
+      (chartAmplitude_congr_scale m χ coordinate grade multi false (hχ w hw))
+      (chartAmplitude_congr_scale m χ coordinate grade multi true (hχ w hw))
 
 /-- Use a vanishing inverse window radius with no differentiability
 assumption on it. For each native offset, all sufficiently small
