@@ -73,6 +73,11 @@ theorem map_isIso_of_square {P Q S T : TopPair.{0}} (i : P ⟶ Q) (j : S ⟶ T)
   simp only [Functor.map_comp]
   infer_instance
 
+#print axioms presentation
+#print axioms subspaceHomeomorph
+#print axioms retainedIso
+#print axioms map_isIso_of_square
+
 end CriticalEmbedding.Coefficients.RetainedPairPresentation
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
@@ -117,32 +122,34 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
 
-variable (D : NativeInventory I₀ M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  (ε : ℝ) {lo hi : ℝ} {f : M → Amb} (x : M) (s : Icc lo hi) {J : Type} [Fintype J] (c : J → Freq →₀ ℂ)
+  (ε : ℝ) {lo hi : ℝ} {f : M → ReferenceAmbient n} (x : M) (s : Icc lo hi) {J : Type} [Fintype J] (c : J → Frequency (n/20) →₀ ℂ)
 
 local notation "Nrm" => normalSpace (I := I₀) f
-local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "K" => (fun a : Angles => (Hold (x,a,s)).ker)
-local notation "Rows" => (fun _ : Angles => originalMaskedOptional D raw z sf ds x)
+local notation "Hold" => originalIntegerHeld (I := I₀) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
+local notation "K" => (fun a : Torus (n/20) => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,a,s))))
+local notation "Rows" => (fun _ : Torus (n/20) => originalMaskedOptional (I := I₀) D raw z sf ds x)
 
-local notation "Pol" => (J → Old x →L[ℝ] Nrm x)
+local notation "Pol" => (J → VectorBundleCore.Fiber (stressBundleCore I₀ M) x →L[ℝ] normalSpace (I := I₀) f x)
 local notation "axis" => fundedTorusAxis n
 local notation "layout" => CoupledQuint.measuring pos D.name
   (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
 local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
 local notation "Sols" => solvedScalarFamily layout ds base ε
 
-variable (b : Module.Basis (Fin n) ℝ E₀)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 variable (R : OldLine n → ℝ)
 local notation "SphereFam" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R
 local notation "Marks" => ProjectiveMark (E := Nrm x) z.oldRows
 local notation "EnergyInc" => NonpolarIncidence (E := Nrm x) z.oldRows K Rows c R
 local notation "SmallInc" => {y : EnergyInc // y.val.2.2=0}
-local notation "Bad" => exceptionalOriginalSet D raw z m ρ sf θ d ds δ C code ε x s c R
+local notation "Bad" => exceptionalOriginalSet (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
 
 local notation "IdP" => (ContinuousLinearMap.id ℝ Pol)
 
@@ -150,31 +157,43 @@ local notation "SmallBad" => ({a : SphereFam | (a.val,(0:Pol))∈Bad IdP})
 local notation "LargeBad" => ({p : SphereFam×Pol | (p.1.val,p.2)∈Bad IdP})
 
 
-local notation "SmallG" => prescribedSmallGood D raw z m ρ sf θ d ds δ C code ε x s c R
-local notation "LargeG" => prescribedEnergyGood D raw z m ρ sf θ d ds δ C code ε x s c R IdP
+local notation "SmallG" => prescribedSmallGood (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
+local notation "LargeG" => prescribedEnergyGood (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R IdP
 local notation "ZeroG" => ({v : LargeG | v.val.2=0})
 
 local notation "SmG" => ((Subtype.val : SmallBadᶜ → SphereFam) ⁻¹' SmallG)
 local notation "LgG" => ((Subtype.val : LargeBadᶜ → SphereFam×Pol) ⁻¹' LargeG)
-local notation "smallToBig" => deletedAmbientInclusion D raw z m ρ sf θ d ds δ C code ε x s c R
-local notation "AtMark" => fullEnergyMarkedRoot D raw z m ρ sf θ d ds δ C code ε x s c
-local notation "Compression" => fullEnergyCompression D raw z m ρ sf θ d ds δ C code ε x s c
+local notation "smallToBig" => deletedAmbientInclusion (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
+local notation "AtMark" => fullEnergyMarkedRoot (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c
+local notation "Compression" => fullEnergyCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c
 
-local notation "oldPair" => TopPair.of (smallGoodIntoRetained D raw z m ρ sf θ d ds δ C code ε x s c R)
-  (smallGoodIntoRetained_embedding D raw z m ρ sf θ d ds δ C code ε x s c R)
-local notation "largeKeeps" => large_good_retained D raw z m ρ sf θ d ds δ C code ε x s c R
+local notation "oldPair" => TopPair.of (smallGoodIntoRetained (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R)
+  (smallGoodIntoRetained_embedding (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R)
+local notation "largeKeeps" => large_good_retained (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
 local notation "newPair" => SupportedSingular.actualPair (X := TopCat.of (SphereFam×Pol)) largeKeeps
-local notation "Fpair" => nativeGoodPairArrow D raw z m ρ sf θ d ds δ C code ε x s c R
+local notation "Fpair" => nativeGoodPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
 
 /-- The source presentation keeps the original small energy point,
 while its good-subspace coordinate is the actual polynomial-zero slice. -/
 def sourceRetainedPairIso : oldPair ≅ TopPair.ofSubset SmG := by
   let e : ZeroG ≃ₜ SmG := (RelativeDisks.zeroSlice LargeG).symm.trans
     (RetainedPairPresentation.subspaceHomeomorph SmallG SmallBadᶜ
-      (small_good_retained D raw z m ρ sf θ d ds δ C code ε x s c R))
+      (small_good_retained (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+        (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R))
   exact RetainedPairPresentation.presentation
-    (smallGoodIntoRetained D raw z m ρ sf θ d ds δ C code ε x s c R)
-    (smallGoodIntoRetained_embedding D raw z m ρ sf θ d ds δ C code ε x s c R)
+    (smallGoodIntoRetained (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R)
+    (smallGoodIntoRetained_embedding (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R)
     SmG e (fun _ => rfl)
 
 /-- The target presentation uses exactly the same retained energy
@@ -188,9 +207,12 @@ def retainedSubsetPairArrow : TopPair.ofSubset SmG ⟶ TopPair.ofSubset LgG :=
     (TopCat.ofHom ⟨fun q => ⟨smallToBig q.val,q.property⟩,
       ((smallToBig).hom.continuous.comp continuous_subtype_val).subtype_mk _⟩) rfl
 
-local notation "sIso" => sourceRetainedPairIso D raw z m ρ sf θ d ds δ C code ε x s c R
-local notation "tIso" => targetRetainedPairIso D raw z m ρ sf θ d ds δ C code ε x s c R
-local notation "subsetArrow" => retainedSubsetPairArrow D raw z m ρ sf θ d ds δ C code ε x s c R
+local notation "sIso" => sourceRetainedPairIso (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
+local notation "tIso" => targetRetainedPairIso (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
+local notation "subsetArrow" => retainedSubsetPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
 
 /-- The square is an equality of the original topological pair maps,
 before taking chains, homology or local generators. -/
@@ -212,34 +234,41 @@ theorem retained_pair_homology_square (k : ℕ) :
     (integral k).map (sIso).hom ≫ (integral k).map subsetArrow
   rw [← Functor.map_comp,← Functor.map_comp]
   exact congrArg (fun q : oldPair ⟶ TopPair.ofSubset LgG => (integral k).map q)
-    (retained_pair_presentation_square D raw z m ρ sf θ d ds δ C code ε x s c R)
+    (retained_pair_presentation_square (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R)
 
 /-- A Thom comparison for the literal retained subsets transfers to
 exactly the native good-pair arrow consumed by the original sequence. -/
 theorem native_good_pair_of_retained_subset (k : ℕ)
     (compare : IsIso ((integral k).map subsetArrow)) : IsIso ((integral k).map Fpair) :=
   RetainedPairPresentation.map_isIso_of_square Fpair subsetArrow sIso tIso
-    (retained_pair_presentation_square D raw z m ρ sf θ d ds δ C code ε x s c R) k compare
+    (retained_pair_presentation_square (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R) k compare
 
 /-- After paying the already proved subcritical degrees, only signed
 degrees zero through p+1 are needed by the original path-space argument. -/
 theorem original_good_path_spheres_of_shifted_thom
-    (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
+    (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
     (hn : 100≤n) (inj : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (κ : ℝ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (frames : NativeOptionalFramesOn (I := I₀) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
     (compare : ∀ k,k≤n/20+1 →
       IsIso ((integral ((n+1-n/20)+k)).map subsetArrow)) :
     RelativeDiskContractions (n+1) ZeroG ∧
       ∀ endpoint : LargeG,SphereNullhomotopies (n+1) (PathFiber ZeroG endpoint) := by
-  apply original_good_path_spheres_of_comparison D raw z m ρ sf θ d ds δ C code ε x s c b R
+  apply original_good_path_spheres_of_comparison (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
     metric hn inj κ frames hR hf hsol
   intro j _ high
   by_cases low : j<n+1-n/20
-  · exact (native_subcritical_relative D raw z m ρ sf θ d ds δ C code ε x s c b R
+  · exact (native_subcritical_relative (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
       metric hn inj κ frames hR hf hsol j low).2.2
-  · apply native_good_pair_of_retained_subset D raw z m ρ sf θ d ds δ C code ε x s c R j
+  · apply native_good_pair_of_retained_subset (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R j
     have divBound : n/20≤n := Nat.div_le_self n 20
     have offset : j-(n+1-n/20)≤n/20+1 := by omega
     have restored : (n+1-n/20)+(j-(n+1-n/20))=j := by omega
@@ -248,6 +277,7 @@ theorem original_good_path_spheres_of_shifted_thom
 
 #print axioms sourceRetainedPairIso
 #print axioms targetRetainedPairIso
+#print axioms retainedSubsetPairArrow
 #print axioms retained_pair_presentation_square
 #print axioms retained_pair_homology_square
 #print axioms native_good_pair_of_retained_subset

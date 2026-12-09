@@ -1,6 +1,7 @@
 import CriticalEmbedding.Coefficients.NativeGoodPathHurewicz
 import CriticalEmbedding.Coefficients.NativeGenuinePathSection
 import CriticalEmbedding.Coefficients.NativeGlobalThom
+import CriticalEmbedding.Reference.C1Realization
 
 /-! # The original path fiber in ambient probe coordinates
 
@@ -666,6 +667,77 @@ theorem choose_prescribed_radii_smooth_from_mainline_fiber
     (C := C) reference r rank Nmin f₀ t old bank w region fiber
   exact ⟨reference,r,hr,prescribed_radii_smooth_of_terminal_fiber hn ord hf href imm terminal⟩
 
+/-- On the given immersion, choose the inventory inside its prescribed
+neighborhoods, the common reference seed and normal ball, and the original
+affine data. Every positive-volume code region then has the prescribed-radius
+smooth fiber on that same election. -/
+theorem exists_native_prescribed_radii_smooth (hn : nativeBasicRankThreshold≤n)
+    (f : M → ReferenceAmbient n) (hf : ContMDiff IM 𝓘(ℝ,ReferenceAmbient n) ∞ f)
+    (hiF : ∀ x, Injective (mfderiv IM 𝓘(ℝ,ReferenceAmbient n) f x))
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+    (U : M → Set M) (hU : ∀ x,U x∈𝓝 x) (Nmin : Fin 2 → ℕ) (lo hi : ℝ) (hl : 0<lo) (ord : lo≤hi) :
+    let hd : Module.finrank ℝ (CriticalEmbedding.E n)=n := by simp [CriticalEmbedding.E]
+    ∃ seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f, ∃ r : ℝ, 0<r ∧
+    ∃ hpos : 0<n, ∃ D : NativeInventory IM M n hpos,
+      (∀ c, tsupport (D.atlas.bump c : M → ℝ) ⊆ U c) ∧
+      let b := (Module.finBasis ℝ (CriticalEmbedding.E n)).reindex (finCongr hd)
+      let f₀ : D.Inputs → M → ℝ := fun _ _ => 0
+      ∃ C : Matrix (Fin (count n)) (Fin (colors n)) ℝ, CodeMinorsNonzero C ∧
+        (∀ v, v ≠ 0 → 13 ≤ supportCard (C.mulVec v)) ∧
+      ∃ old : Set (OldLine n → M → ℝ), old.Countable ∧
+      ∃ bank : Set (Fin 2 → M → ℝ), bank.Countable ∧ BankCutoffLibrary (I := IM) bank ∧
+      ∃ w : CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n),
+      ∃ t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ,
+        NativeRewrittenSeed D 35 Nmin f₀ t b old bank w ∧
+        NativeBasicSeed D (affineGlobalField D.atlas f₀ (D.jetCoordinates t)) b ∧
+        ∀ region : Set (Fin ((D.beforePulse+1)*colors n) → ℝ), 0<MeasureTheory.volume region →
+          PrescribedRadiiSmoothFiber D seed r Nmin f₀ t b g old bank w region lo hi C := by
+  intro hd
+  have h100 : 100≤n := by
+    have h : nativeCoefficientThreshold 35≤n := (le_max_left _ _).trans ((le_max_right _ _).trans hn)
+    dsimp only [nativeCoefficientThreshold] at h
+    omega
+  obtain ⟨seed,r,hr,hpos,D,cover,C,minors,distance,old,ho,bank,hb,lib,w,t,rewritten,basic,regions⟩ :=
+    exists_native_terminal (n := n) (M := M) hn f hf hiF g U hU Nmin lo hi hl
+  refine ⟨seed,r,hr,hpos,D,cover,C,minors,distance,old,ho,bank,hb,lib,w,t,rewritten,basic,?_⟩
+  intro region hreg
+  exact prescribed_radii_smooth_of_terminal_fiber (D := D) (f := f) (seed := seed) (r := r)
+    (f₀ := fun _ _ => 0) h100 ord (fun _ => contMDiff_const) hf hiF (regions region hreg)
+
+/-- Construct the horizontal immersion on the compact source and use its
+actual differential throughout the original coefficient election. The same
+seed and normal ball serve every positive-volume receiver region. -/
+theorem exists_native_prescribed_radii_smooth_of_compact_manifold
+    (hn : nativeBasicRankThreshold≤n)
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+    (U : M → Set M) (hU : ∀ x,U x∈𝓝 x) (Nmin : Fin 2 → ℕ) (lo hi : ℝ) (hl : 0<lo) (ord : lo≤hi) :
+    ∃ f : M → ReferenceAmbient n, ContMDiff IM 𝓘(ℝ,ReferenceAmbient n) ∞ f ∧
+      (∀ x, Injective (mfderiv IM 𝓘(ℝ,ReferenceAmbient n) f x)) ∧
+      let hd : Module.finrank ℝ (CriticalEmbedding.E n)=n := by simp [CriticalEmbedding.E]
+      ∃ seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f, ∃ r : ℝ, 0<r ∧
+      ∃ hpos : 0<n, ∃ D : NativeInventory IM M n hpos,
+        (∀ c, tsupport (D.atlas.bump c : M → ℝ) ⊆ U c) ∧
+        let b := (Module.finBasis ℝ (CriticalEmbedding.E n)).reindex (finCongr hd)
+        let f₀ : D.Inputs → M → ℝ := fun _ _ => 0
+        ∃ C : Matrix (Fin (count n)) (Fin (colors n)) ℝ, CodeMinorsNonzero C ∧
+          (∀ v, v ≠ 0 → 13 ≤ supportCard (C.mulVec v)) ∧
+        ∃ old : Set (OldLine n → M → ℝ), old.Countable ∧
+        ∃ bank : Set (Fin 2 → M → ℝ), bank.Countable ∧ BankCutoffLibrary (I := IM) bank ∧
+        ∃ w : CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n),
+        ∃ t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ,
+          NativeRewrittenSeed D 35 Nmin f₀ t b old bank w ∧
+          NativeBasicSeed D (affineGlobalField D.atlas f₀ (D.jetCoordinates t)) b ∧
+          ∀ region : Set (Fin ((D.beforePulse+1)*colors n) → ℝ), 0<MeasureTheory.volume region →
+            PrescribedRadiiSmoothFiber D seed r Nmin f₀ t b g old bank w region lo hi C := by
+  have dim : 2<n := by
+    have h : nativeCoefficientThreshold 35≤n := (le_max_left _ _).trans ((le_max_right _ _).trans hn)
+    dsimp only [nativeCoefficientThreshold] at h
+    omega
+  obtain ⟨f,hf,imm⟩ := CriticalEmbedding.Reference.horizontalStart_of_compact_manifold (M := M) dim
+  exact ⟨f,hf,imm,exists_native_prescribed_radii_smooth hn f hf imm g U hU Nmin lo hi hl ord⟩
+
 end FiberElection
 
 #print axioms materialGoodCoordinates
@@ -677,5 +749,7 @@ end FiberElection
 #print axioms choose_seed_and_prescribed_radii_smooth_endpoint
 #print axioms prescribed_radii_smooth_of_terminal_fiber
 #print axioms choose_prescribed_radii_smooth_from_mainline_fiber
+#print axioms exists_native_prescribed_radii_smooth
+#print axioms exists_native_prescribed_radii_smooth_of_compact_manifold
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
