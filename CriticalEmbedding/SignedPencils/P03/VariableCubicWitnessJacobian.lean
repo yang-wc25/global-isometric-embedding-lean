@@ -31,13 +31,13 @@ private theorem derivative_comp_of_affine_slice (f : Z → Y) (z : Z)
     (i : V →L[ℝ] Z) (A : V →L[ℝ] Y) (hf : DifferentiableAt ℝ f z)
     (h : ∀ v, f (z + i v) = f z + A v) :
     (fderiv ℝ f z).comp i = A := by
-  have h₁ : HasFDerivAt (fun v : V => z + i v) i 0 := by
-    simpa only [zero_add] using ((hasFDerivAt_const (𝕜 := ℝ) z (0 : V)).add i.hasFDerivAt)
+  have h₁ : HasFDerivAt (fun v : V => z + i v) i 0 :=
+    (hasFDerivAt_const_add_iff z).2 i.hasFDerivAt
   have h₂ : HasFDerivAt f (fderiv ℝ f z) (z+i 0) := by
     simpa only [map_zero,add_zero] using hf.hasFDerivAt
   have h₃ : HasFDerivAt (fun v : V => f (z+i v)) ((fderiv ℝ f z).comp i) 0 := h₂.comp 0 h₁
-  have h₄ : HasFDerivAt (fun v : V => f z+A v) A 0 := by
-    simpa only [zero_add] using ((hasFDerivAt_const (𝕜 := ℝ) (f z) (0 : V)).add A.hasFDerivAt)
+  have h₄ : HasFDerivAt (fun v : V => f z+A v) A 0 :=
+    (hasFDerivAt_const_add_iff (f z)).2 A.hasFDerivAt
   rw [funext h] at h₃
   exact h₃.unique h₄
 
@@ -106,10 +106,12 @@ theorem fourMovingCubicEquations_smooth {r : ℕ} {a : Fin 4 → ℕ}
   let Z := S × FourFullLeftRowCoordinates r a
   let V : Set Z := U ×ˢ univ
   have hfst : MapsTo (Prod.fst : Z → S) V U := fun _ hz => hz.1
+  have hsnd : ContDiff ℝ ∞
+      (Prod.snd : S × FourFullLeftRowCoordinates r a → FourFullLeftRowCoordinates r a) := contDiff_snd
   have hQ (i l) : ContDiffOn ℝ ∞ (fun z : Z => fourMovingLeftCoordinates W frame z.1 z.2 i l) V := by
     apply ContDiffOn.sum
     intro j _
-    have hcoord : ContDiff ℝ ∞ (fun z : Z => z.2 i l j) := by fun_prop
+    have hcoord := contDiff_pi.mp (contDiff_pi.mp (contDiff_pi.mp hsnd i) l) j
     exact hcoord.contDiffOn.smul ((hf i j).comp contDiff_fst.contDiffOn hfst)
   have hmixed (i : Fin 4) (j : J) : ContDiffOn ℝ ∞
       (fun z : Z => mixedCubicScores W P (fourMovingLeftRows W frame z.1 z.2 i) (right z.1 i) (β j)) V := by
@@ -129,6 +131,9 @@ theorem fourMovingCubicEquations_smooth {r : ℕ} {a : Fin 4 → ℕ}
   intro i
   apply contDiffOn_pi.mpr
   intro j
+  change ContDiffOn ℝ ∞ (fun z : S × FourFullLeftRowCoordinates r a =>
+    ∑ l : Fin r, witness z.1 i (mixedCubicScores W P (fourMovingLeftRows W frame z.1 z.2 i)
+      (right z.1 i) (β j)) l * heldCubicSquare W P β mask j (fourMovingLeftRows W frame z.1 z.2 i l)) V
   apply ContDiffOn.sum
   intro l _
   have hwt := ((hw i).comp contDiff_fst.contDiffOn hfst).clm_apply (hmixed i j)
@@ -162,8 +167,11 @@ lifts every simultaneous variation to the fixed row coordinate model. -/
 private def fourFrozenRowCoordinates (A V : Fin 4 → Submodule ℝ W)
     (hV : ∀ i, V i ≤ A i) (B : (i : Fin 4) → Basis (Fin (a i)) ℝ (A i)) :
     ((i : Fin 4) → Fin r → V i) →ₗ[ℝ] FourFullLeftRowCoordinates r a :=
-  LinearMap.pi fun i => LinearMap.pi fun l => (B i).equivFun.toLinearMap.comp
-    ((Submodule.inclusion (hV i)).comp ((LinearMap.proj l).comp (LinearMap.proj i)))
+  LinearMap.pi fun i =>
+    let atDirection : ((k : Fin 4) → Fin r → V k) →ₗ[ℝ] (Fin r → V i) := LinearMap.proj i
+    LinearMap.pi fun l =>
+      let atRow : (Fin r → V i) →ₗ[ℝ] V i := LinearMap.proj l
+      (B i).equivFun.toLinearMap.comp ((Submodule.inclusion (hV i)).comp (atRow.comp atDirection))
 
 private theorem fourFrozenRowCoordinates_recovers (s : S) (A V : Fin 4 → Submodule ℝ W)
     (hV : ∀ i, V i ≤ A i) (B : (i : Fin 4) → Basis (Fin (a i)) ℝ (A i))
@@ -238,7 +246,7 @@ theorem fourMovingCubicEquations_derivative_rank
   let E := (i : Fin 4) → Fin r → V i
   let eV := realRowCoordinates E
   have hv (i : Fin 4) : V i ≤ A i := inf_le_left
-  let encode := fourFrozenRowCoordinates W A V hv B
+  let encode := fourFrozenRowCoordinates (r := r) W A V hv B
   let inc : RealRowCoordinates E →L[ℝ] (S × FourFullLeftRowCoordinates r a) :=
     (ContinuousLinearMap.inr ℝ S (FourFullLeftRowCoordinates r a)).comp
       ((encode.comp eV.symm.toLinearMap).toContinuousLinearMap)
@@ -316,7 +324,7 @@ theorem fourProjectiveCubicWitness_dimension (piv : Fin 4 → CubicWitnessPivot 
   change finrank ℝ ((i : Fin 4) → ScalarRowCoordinates (piv i).read.ker ℝ) + 4 = _
   rw [Module.finrank_pi_fintype]
   simpa only [Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,
-    mul_one] using hs
+    Nat.cast_id,mul_one] using hs
 
 /-- At an actual defective tuple the witnesses in normalized coordinates
 are elected from the original columns, with all four equations still
@@ -460,7 +468,9 @@ theorem moving_four_cubic_bad_row_charts
     change finrank ℝ (H k) + 4 = 4*(2*r*r) at hw
     change m k i + d ≤ finrank ℝ ((S × H k) × N) at h
     rw [Module.finrank_prod,Module.finrank_prod,hN] at h
-    exact ⟨(hg k i).1,(hg k i).2.1,by omega⟩
+    refine ⟨(hg k i).1,(hg k i).2.1,?_⟩
+    change m k i + d + 4 ≤ finrank ℝ S + (∑ t, r*a t) + 4*(2*r*r)
+    omega
   · intro x hx hel hbad
     obtain ⟨k,t,ht⟩ := four_bad_tables_have_normalized_witnesses W P β mask
       (fun i => right x.1 i ∘ pick) (fourMovingLeftRows W frame x.1 x.2) hbad
