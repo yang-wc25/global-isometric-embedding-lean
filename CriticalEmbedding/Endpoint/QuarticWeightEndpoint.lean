@@ -87,7 +87,7 @@ def ExecutedQuarticWeights (K L : ℕ → Fin 4 → ℝ≥0) (β : ℕ → ℝ) 
 
 /-- Use the estimates of the returned weights without replacing their
 common `Q.displacement` by an existentially chosen unrelated increment. -/
-theorem exists_step_of_successive_weight_solves
+theorem exists_step_of_priced_quartic_weights
     (hstar : ContMDiff IM IV ∞ Fstar) (hσ : σ ≠ 0) (β cap : ℕ → ℝ) (ρ : ℝ)
     (K L : ℕ → Fin 4 → ℝ≥0) (r : ℕ) (p : State)
     (hβ₀ : 0 ≤ β r) (hβ : 2 * β r ≤ blockExponent r / 4096)
@@ -95,17 +95,15 @@ theorem exists_step_of_successive_weight_solves
     (velocity : quarticBlockVelocityPrice (K r) ≤ (b r).velocityPrice)
     (comparison : quarticBlockComparisonPrice (b (r + 1)).grade (K r) (L r) ≤ (b r).comparisonPrice)
     (std : PhysicalIterationStandard A c s hs b g Fstar σ r p) (small : p.amplitude ≤ cap r)
-    (low : ‖p.low A c s‖ < ρ) {selected : QuarticWeightSelections (QuarticWeight n M)}
-    (supply : PhysicalIndividualQuarticSolves A c s hs b g Fstar σ r (β r) p (K r) (L r) selected) :
+    (low : ‖p.low A c s‖ < ρ) {W : Fin 4 → QuarticWeight n M}
+    (fees : PricedQuarticWeights A c s hs b g Fstar σ r (β r) p (K r) (L r) W) :
     ∃ q, PhysicalFiniteStep A c s hs b g Fstar σ β cap ρ r p q ∧
-      ExecutedQuarticWeights A c s hs b g Fstar σ K L β r p q := by
+      p.move q = (QuarticPacketFamily.ofWeights W).displacement (Real.sqrt p.amplitude) := by
   let t := Real.sqrt p.amplitude
   let v := p.amplitude ^ (blockExponent r + 2 * β r)
   let d := originalTransferDemand g (installedPosition Fstar p.position σ) σ p.amplitude
   let pair := smoothedCorrectionPair (b r).grade (p.width * p.amplitude ^ (b r).ε)
     (G).part (G).chart (G).cutoff p.position d
-  obtain ⟨W, hW⟩ := SuccessiveQuarticWeightSolvers.exists_weights supply
-  have fees : PricedQuarticWeights A c s hs b g Fstar σ r (β r) p (K r) (L r) W := hW
   let Q := QuarticPacketFamily.ofWeights W
   have raw := PricedQuarticWeights.packet A c s hs b g Fstar σ fees velocity comparison
   have regular : ContMDiff IM IV ∞ (installedPosition Fstar p.position σ) :=
@@ -137,7 +135,7 @@ theorem exists_step_of_successive_weight_solves
   let q := p.next r (β r) hβ₀ (Q.displacement t) (Q.displacement_smooth t)
   have move : p.move q = Q.displacement t := p.next_move r (β r) hβ₀ _ _
   have out : q.width = v := p.next_width r (β r) hβ₀ _ _
-  refine ⟨q, ⟨std, small, low, rfl, rfl, ?_, ?_⟩, W, fees, move⟩
+  refine ⟨q, ⟨std, small, low, rfl, rfl, ?_, ?_⟩, move⟩
   · intro x
     obtain ⟨a, hx, hw⟩ := A.native_windows_cover c s x
     have h := (localStep a ((G).chart a x) (A.native_window_subset_cutoff c s hs a (subset_closure hw))).1
@@ -145,6 +143,23 @@ theorem exists_step_of_successive_weight_solves
   · intro a z hz
     rw [move, out]
     exact (localStep a z hz).2
+
+theorem exists_step_of_successive_weight_solves
+    (hstar : ContMDiff IM IV ∞ Fstar) (hσ : σ ≠ 0) (β cap : ℕ → ℝ) (ρ : ℝ)
+    (K L : ℕ → Fin 4 → ℝ≥0) (r : ℕ) (p : State)
+    (hβ₀ : 0 ≤ β r) (hβ : 2 * β r ≤ blockExponent r / 4096)
+    (hm : (b r).grade ≤ (b (r + 1)).grade)
+    (velocity : quarticBlockVelocityPrice (K r) ≤ (b r).velocityPrice)
+    (comparison : quarticBlockComparisonPrice (b (r + 1)).grade (K r) (L r) ≤ (b r).comparisonPrice)
+    (std : PhysicalIterationStandard A c s hs b g Fstar σ r p) (small : p.amplitude ≤ cap r)
+    (low : ‖p.low A c s‖ < ρ) {selected : QuarticWeightSelections (QuarticWeight n M)}
+    (supply : PhysicalIndividualQuarticSolves A c s hs b g Fstar σ r (β r) p (K r) (L r) selected) :
+    ∃ q, PhysicalFiniteStep A c s hs b g Fstar σ β cap ρ r p q ∧
+      ExecutedQuarticWeights A c s hs b g Fstar σ K L β r p q := by
+  obtain ⟨W, fees⟩ := SuccessiveQuarticWeightSolvers.exists_weights supply
+  obtain ⟨q, step, move⟩ := exists_step_of_priced_quartic_weights A c s hs b g Fstar σ hstar hσ
+    β cap ρ K L r p hβ₀ hβ hm velocity comparison std small low (W := W) fees
+  exact ⟨q, step, W, fees, move⟩
 
 section Prefix
 
@@ -200,6 +215,24 @@ def ReachableQuarticComponentSupply (K L : ℕ → Fin 4 → ℝ≥0) (β cap : 
     ∃ selected, PhysicalQuarticComponentSolves A c s hs b g Fstar σ r (β r) p (K r) (L r) selected
 
 
+/-- The four global weights and their native prices can be supplied directly
+on each attained prefix. The record of earlier physical moves remains available. -/
+def ReachablePricedQuarticWeights (K L : ℕ → Fin 4 → ℝ≥0) (β cap : ℕ → ℝ)
+    (ρ : ℝ) (start : State) : Prop :=
+  let D := finiteExitSystem A c s hs b g Fstar σ β cap ρ
+  let record := ExecutedQuarticWeights A c s hs b g Fstar σ K L β
+  ∀ r p, D.Reached record start r p → D.standard r p → p.amplitude ≤ cap r → ‖p.low A c s‖ < ρ →
+    ∃ W, PricedQuarticWeights A c s hs b g Fstar σ r (β r) p (K r) (L r) W
+
+theorem ReachableQuarticComponentSupply.priced {K L : ℕ → Fin 4 → ℝ≥0} {β cap : ℕ → ℝ}
+    {ρ : ℝ} {start : State}
+    (supply : ReachableQuarticComponentSupply A c s hs b g Fstar σ K L β cap ρ start) :
+    ReachablePricedQuarticWeights A c s hs b g Fstar σ K L β cap ρ start := by
+  refine fun r p reached standard entry low ↦ ?_
+  obtain ⟨selected, components⟩ := supply r p reached standard entry low
+  exact SuccessiveQuarticWeightSolvers.exists_weights
+    (physicalIndividualQuarticSolves_of_components A c s hs b g Fstar σ r (β r) p (K r) (L r) components)
+
 private theorem reachable_weight_priced_steps
     (hstar : ContMDiff IM IV ∞ Fstar) (hσ : σ ≠ 0)
     (K L : ℕ → Fin 4 → ℝ≥0) (β cap : ℕ → ℝ) (ρ : ℝ) (start : State)
@@ -211,7 +244,7 @@ private theorem reachable_weight_priced_steps
     (cls : ∀ r, cap r ≤ classPropagationThreshold G (b r))
     (observe : ∀ r i z, z ∈ A.observationSet c s i →
       ExitObservation G (b r) (b (r + 1)).grade ((G).chart i) z)
-    (supply : ReachableQuarticComponentSupply A c s hs b g Fstar σ K L β cap ρ start) :
+    (supply : ReachablePricedQuarticWeights A c s hs b g Fstar σ K L β cap ρ start) :
     let D := finiteExitSystem A c s hs b g Fstar σ β cap ρ
     let record := ExecutedQuarticWeights A c s hs b g Fstar σ K L β
     let W := D.withRecordedSteps record start
@@ -221,14 +254,13 @@ private theorem reachable_weight_priced_steps
   intro D record W r p standard _ _ entry near
   change dist 0 (p.low A c s) < ρ at near
   have low : ‖p.low A c s‖ < ρ := (dist_zero_left (p.low A c s)) ▸ near
-  obtain ⟨selected, components⟩ := supply r p standard.2 standard.1 entry low
-  have solvers := physicalIndividualQuarticSolves_of_components A c s hs b g Fstar σ r (β r) p
-    (K r) (L r) components
+  obtain ⟨weights, fees⟩ := supply r p standard.2 standard.1 entry low
   have hm : (b r).grade ≤ (b (r + 1)).grade := by
     rw [grades r, grades (r+1)]
     exact physicalOutputGrade_mono r
-  obtain ⟨q, raw, actual⟩ := exists_step_of_successive_weight_solves A c s hs b g Fstar σ hstar hσ
-    β cap ρ K L r p (hβ₀ r) (hβ r) hm (hv r) (hc r) standard.1 entry low solvers
+  obtain ⟨q, raw, move⟩ := exists_step_of_priced_quartic_weights A c s hs b g Fstar σ hstar hσ
+    β cap ρ K L r p (hβ₀ r) (hβ r) hm (hv r) (hc r) standard.1 entry low fees
+  have actual : record r p q := ⟨weights, fees, move⟩
   obtain ⟨_, _, next, amp, cost⟩ :=
     raw.priced hstar hσ grades (heps r) (hβ₀ r) (hβ r) (cls r) (observe r)
   exact ⟨q, ⟨raw, actual⟩, standard,
@@ -237,7 +269,7 @@ private theorem reachable_weight_priced_steps
 /-- Continue on finite reachable paths. The low displacement estimate is
 for the actual returned packet. Finite high estimates are uniform over
 prolongations of the protected start by these same recorded edges. -/
-theorem weightContinuation_of_reachable_solves
+theorem weightContinuation_of_reachable_prices
     (hA : ∀ i z, |A.cutoff i z| ≤ 1) (hstar : ContMDiff IM IV ∞ Fstar) (hσ : σ ≠ 0)
     (K L : ℕ → Fin 4 → ℝ≥0) (β cap : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ) (start : State)
     (grades : ∀ r, (b r).grade = Convergence.Checks.outputGrade (blockExponent r))
@@ -248,7 +280,7 @@ theorem weightContinuation_of_reachable_solves
     (cls : ∀ r, cap r ≤ classPropagationThreshold G (b r))
     (ex : ∀ r, cap r ≤ physicalExitThreshold G (b r))
     (observe : ∀ r i z, z ∈ A.observationSet c s i → ExitObservation G (b r) (b (r + 1)).grade ((G).chart i) z)
-    (supply : ReachableQuarticComponentSupply A c s hs b g Fstar σ K L β cap ρ start) :
+    (supply : ReachablePricedQuarticWeights A c s hs b g Fstar σ K L β cap ρ start) :
     let D := finiteExitSystem A c s hs b g Fstar σ β cap ρ
     let record := ExecutedQuarticWeights A c s hs b g Fstar σ K L β
     (D.withRecordedSteps record start).Continuation cap ρ := by
@@ -281,6 +313,25 @@ theorem weightContinuation_of_reachable_solves
       LocalCorrectionSystem.Reached.exit paid.2.1.2 op paid.1.2 residual placement⟩
     rw [op.exponent]
     exact previousExponentBound (Or.inr rfl) (hβ r)
+
+theorem weightContinuation_of_reachable_solves
+    (hA : ∀ i z, |A.cutoff i z| ≤ 1) (hstar : ContMDiff IM IV ∞ Fstar) (hσ : σ ≠ 0)
+    (K L : ℕ → Fin 4 → ℝ≥0) (β cap : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ) (start : State)
+    (grades : ∀ r, (b r).grade = Convergence.Checks.outputGrade (blockExponent r))
+    (heps : ∀ r, (b r).ε = blockExponent r / 2048)
+    (hv : ∀ r, quarticBlockVelocityPrice (K r) ≤ (b r).velocityPrice)
+    (hc : ∀ r, quarticBlockComparisonPrice (b (r + 1)).grade (K r) (L r) ≤ (b r).comparisonPrice)
+    (hβ₀ : ∀ r, 0 ≤ β r) (hβ : ∀ r, 2 * β r ≤ blockExponent r / 4096)
+    (cls : ∀ r, cap r ≤ classPropagationThreshold G (b r))
+    (ex : ∀ r, cap r ≤ physicalExitThreshold G (b r))
+    (observe : ∀ r i z, z ∈ A.observationSet c s i → ExitObservation G (b r) (b (r + 1)).grade ((G).chart i) z)
+    (supply : ReachableQuarticComponentSupply A c s hs b g Fstar σ K L β cap ρ start) :
+    let D := finiteExitSystem A c s hs b g Fstar σ β cap ρ
+    let record := ExecutedQuarticWeights A c s hs b g Fstar σ K L β
+    (D.withRecordedSteps record start).Continuation cap ρ := by
+  exact weightContinuation_of_reachable_prices A c s hs b g Fstar σ hA hstar hσ
+    K L β cap ρ hρ start grades heps hv hc hβ₀ hβ cls ex observe
+    (ReachableQuarticComponentSupply.priced A c s hs b g Fstar σ supply)
 
 /-- The witness keeps the same attained run, physical series and per-edge
 weights. In particular the increment in each summand is the displacement

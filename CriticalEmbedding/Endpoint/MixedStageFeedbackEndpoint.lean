@@ -285,6 +285,90 @@ def MixedFeedbackOperations.history {site : Site} {m d : ℕ} {K fee : Fin 4 →
     (zc.lower (quarticFeedback_earlier_order m d 1 2 (by decide))))
   exact ⟨ops.primary,ops.cover,ops.inverse,ops.rates,ops.paid,b,c,e⟩
 
+/-- The primary and the three realized returns at a site. Each later
+forcing depends on the actual preceding outputs. The book charges each
+slot separately. -/
+structure PaidFeedbackStages (site : Site) (m d : ℕ) (K fee : Fin 4 → ℝ≥0) where
+  primary : Weight
+  primaryPrice : ∀ b z, z ∈ site.obs b → Nonempty (QuarticWeightPrices 0 0 primary.weight
+    site.reference (site.chart b) z m (Real.sqrt site.amplitude) site.σ site.amplitude site.δ (K 0) (fee 0))
+  prices : Fin 3 → ℝ × ℝ
+  paid : ∀ i : Fin 3, (prices i).1 ≤ K i.succ ∧ (prices i).2 ≤ fee i.succ
+  second : PaidQuarticStage site (quarticFeedbackBase m d 0) primary primary primary 0 (prices 0)
+  third : PaidQuarticStage site (quarticFeedbackBase m d 1) primary second.output primary 1 (prices 1)
+  fourth : PaidQuarticStage site (quarticFeedbackBase m d 2) primary second.output third.output 2 (prices 2)
+
+def PaidFeedbackStages.weights {site : Site} {m d : ℕ} {K fee : Fin 4 → ℝ≥0}
+    (stages : PaidFeedbackStages site m d K fee) : Fin 4 → QuarticWeight n M :=
+  ![stages.primary.weight, stages.second.output.weight, stages.third.output.weight, stages.fourth.output.weight]
+
+def MixedFeedbackHistory.paidStages {site : Site} {m d : ℕ} {K fee : Fin 4 → ℝ≥0}
+    (history : MixedFeedbackHistory (Cut:=Cut) (q:=q) j dual basis site m d K fee) :
+    PaidFeedbackStages site m d K fee where
+  primary := history.primary.selected
+  primaryPrice := by
+    obtain ⟨W, chosen, price⟩ := QuarticComponentSolve.exists_weight history.primary.componentSolve
+    have same : W = history.primary.selected.weight := chosen
+    subst W
+    exact price
+  prices := fun i ↦ mixedChainPrices (q:=q) j dual basis site (history.inverse i) (history.rates i)
+    (quarticFeedbackBase m d i) d (i.val+2) history.cover.countRate
+  paid := history.paid
+  second := history.second.paidStage j dual basis
+  third := history.third.paidStage j dual basis
+  fourth := history.fourth.paidStage j dual basis
+
+/-- At the attained physical site, the fees apply to each actual weight
+with the forcing of this same four-weight family. -/
+theorem reached_priced_quartic_weights_of_paid_stages
+    (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A) (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
+    (g : MetricData) (Fstar : M → Y) (smooth : ContMDiff IM IY ∞ Fstar) (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
+    (r depth : ℕ) (sampling : PhysicalFeedbackParameters n r) (p : State)
+    (K fee : Fin 4 → ℝ≥0) (windows : FeedbackMaterialWindows A κ)
+    (stages : PaidFeedbackStages (reachedMixedPhysicalSite A B c s hs g Fstar smooth μ hμ hμ₁ r sampling p windows)
+      (B.block (r+1)).grade depth K fee) :
+    PricedQuarticWeights A c s hs B.block g Fstar ((s:ℝ)*μ) r sampling.β p K fee stages.weights := by
+  classical
+  let site := reachedMixedPhysicalSite A B c s hs g Fstar smooth μ hμ hμ₁ r sampling p windows
+  let m := (B.block (r+1)).grade
+  have hv : 0 ≤ site.δ := Real.rpow_nonneg site.positive.le _
+  refine fun i b z hz ↦ ?_
+  fin_cases i
+  · exact stages.primaryPrice b z hz
+  · have w := (stages.second.weightPrices (fun no ↦ by omega) (fun no ↦ by omega) b z hz).some
+    exact ⟨(w.lower_order (quarticFeedbackBase_ge m depth 0)).enlarge site.positive.le hv
+      (stages.paid 0).1 (stages.paid 0).2⟩
+  · have w := (stages.third.weightPrices (fun _ ↦ stages.second.usesSource) (fun no ↦ by omega) b z hz).some
+    exact ⟨(w.lower_order (quarticFeedbackBase_ge m depth 1)).enlarge site.positive.le hv
+      (stages.paid 1).1 (stages.paid 1).2⟩
+  · have w := (stages.fourth.weightPrices (fun _ ↦ stages.second.usesSource)
+      (fun _ ↦ stages.third.usesSource) b z hz).some
+    exact ⟨(w.lower_order (quarticFeedbackBase_ge m depth 2)).enlarge site.positive.le hv
+      (stages.paid 2).1 (stages.paid 2).2⟩
+
+/-- Supply the recorded continuation from realized stages on reachable
+prefixes. Its physical step uses the displacement of their four outputs. -/
+theorem reachablePricedQuarticWeights_of_paid_stages
+    (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A) (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
+    (g : MetricData) (Fstar : M → Y) (smooth : ContMDiff IM IY ∞ Fstar) (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
+    (depth : ℕ → ℕ) (sampling : (r : ℕ) → PhysicalFeedbackParameters n r)
+    (K fee : ℕ → Fin 4 → ℝ≥0) (cap : ℕ → ℝ) (ρ : ℝ) (start : State)
+    (supply :
+      let β := fun r ↦ (sampling r).β
+      let σ := (s:ℝ)*μ
+      let D := finiteExitSystem A c s hs B.block g Fstar σ β cap ρ
+      let record := ExecutedQuarticWeights A c s hs B.block g Fstar σ K fee β
+      ∀ r p, D.Reached record start r p → D.standard r p → p.amplitude ≤ cap r → ‖p.low A c s‖ < ρ →
+        ∃ windows : FeedbackMaterialWindows A κ, Nonempty (PaidFeedbackStages
+          (reachedMixedPhysicalSite A B c s hs g Fstar smooth μ hμ hμ₁ r (sampling r) p windows)
+          (B.block (r+1)).grade (depth r) (K r) (fee r))) :
+    ReachablePricedQuarticWeights A c s hs B.block g Fstar ((s:ℝ)*μ) K fee (fun r ↦ (sampling r).β)
+      cap ρ start := by
+  refine fun r p reached standard entry low ↦ ?_
+  obtain ⟨windows, ⟨stages⟩⟩ := supply r p reached standard entry low
+  exact ⟨stages.weights, reached_priced_quartic_weights_of_paid_stages A B c s hs g Fstar smooth μ hμ hμ₁
+    r (depth r) (sampling r) p (K r) (fee r) windows stages⟩
+
 /-- Keep the witnesses of a single mixed stage on its chosen output. The
 individual prices in the native ledger are evaluated on that very mean
 and those very modes. Only their finite sums are charged here. -/

@@ -401,6 +401,28 @@ theorem fixedGaussianMaterial_primary_window (order k : ℕ) (grade : k ≤ orde
 
 end Rule
 
+/-- Choose the cutoff order before the height, the material width and the
+buffer. Its tail pays the requested derivative order at either width. -/
+theorem exists_fixedGaussian_cutoff_order (e β ν : ℝ) (hν : 0 < ν) (s : ℕ) :
+    ∃ L : ℕ, ∀ {h x b : ℝ}, 0 < h → h ≤ 1 → x ≤ e + 2 * β → 0 < b → b ≤ 1 →
+      (h ^ ν) ^ (L + 1) ≤ (Real.sqrt (h ^ x) / b) ^ s := by
+  obtain ⟨L, large⟩ := exists_nat_gt (((e + 2 * β) / 2 * (s : ℝ)) / ν)
+  refine ⟨L, ?_⟩
+  intro h x b hh small hx hb hb₁
+  have band := mul_le_mul_of_nonneg_right hx (Nat.cast_nonneg s : (0 : ℝ) ≤ s)
+  have exponent : x * (1 / 2) * (s : ℝ) ≤ ν * ((L + 1 : ℕ) : ℝ) := by
+    push_cast
+    nlinarith only [band, (div_lt_iff₀ hν).mp large, hν]
+  have width : Real.sqrt (h ^ x) ≤ Real.sqrt (h ^ x) / b :=
+    (le_div_iff₀ hb).mpr (mul_le_of_le_one_right (Real.sqrt_nonneg _) hb₁)
+  calc
+    (h ^ ν) ^ (L + 1) = h ^ (ν * ((L + 1 : ℕ) : ℝ)) :=
+      (Real.rpow_mul_natCast hh.le ν (L + 1)).symm
+    _ ≤ h ^ (x * (1 / 2) * (s : ℝ)) := Real.rpow_le_rpow_of_exponent_ge hh small exponent
+    _ = (Real.sqrt (h ^ x)) ^ s := by
+      rw [Real.rpow_mul_natCast hh.le, Real.rpow_mul hh.le, ← Real.sqrt_eq_rpow]
+    _ ≤ (Real.sqrt (h ^ x) / b) ^ s := pow_le_pow_left₀ (Real.sqrt_nonneg _) width s
+
 /-- Buy the four component prices at the fixed moment count. The site,
 selected nodes and phases may be chosen after this purchase. Each later
 stage uses the output of its predecessor on that same Gaussian cover. -/
