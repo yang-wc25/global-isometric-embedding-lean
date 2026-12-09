@@ -164,7 +164,8 @@ structure MixedIntegerWord (κ ι S F : Type*) [NormedAddCommGroup S] [InnerProd
 
 local notation "Word" => MixedIntegerWord κ ι S F n q
 variable [Fintype J] [DecidableEq J]
-variable (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
+variable (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J ℝ (StrongDual ℝ (E n)))
+  (basis : Module.Basis J ℝ F)
 
 def MixedIntegerWord.xi (D : Word) (w : ℝ) (y : X) : StrongDual ℝ X :=
   ∑ l ∈ D.label.support, ((D.label l : ℝ)*(w/D.wavelength l)) • fderiv ℝ (D.phase l) y
@@ -186,9 +187,6 @@ private abbrev mixedWordFormSeminorm (n : ℕ) : SeminormedAddCommGroup (E n →
 
 attribute [local instance 2300] mixedWordFormSeminorm
 
-set_option pp.sorrySource true
-
-set_option trace.addDecl true in
 /-- All raw inputs in the window that are read by the mixed inverse. The
 source norm is the full dual norm on its actual sampling set. -/
 structure MixedIntegerWord.Raw (D : Word) (e : OpenPartialHomeomorph M X) (Fᵣ : M → Y)
@@ -234,8 +232,6 @@ structure MixedIntegerWord.Raw (D : Word) (e : OpenPartialHomeomorph M X) (Fᵣ 
   frameJet : ∀ i ≤ N, ∀ x ∈ D.samples, (Real.sqrt (h^D.exponent))^i*‖iteratedFDeriv ℝ i D.frame x‖ ≤ F₀ ∧
     (Real.sqrt (h^D.exponent))^i*‖iteratedFDeriv ℝ i D.strength x‖ ≤ E₀
   input : IntegerReturnInput D.domain D.samples D.outerBody (Real.sqrt (h^D.exponent)) N D.seed D.forcing
-
-#print MixedIntegerWord.Raw
 
 /-- Fees of the actual whole word given by the finite mixed inverse. The
 two native position fees coincide after its finitely many velocities are
