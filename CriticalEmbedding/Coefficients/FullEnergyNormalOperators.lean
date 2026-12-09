@@ -270,7 +270,7 @@ local notation "match₀" => models_match (f := f) (lo := lo) (hi := hi) (code :
 local notation "actualIso" => RealizedRoomReadings.rectangleIso H₀' U₀ E₀' remaining trueGood i.radii
   i.source i.keep match₀
 
-local notation "num₀" => ResidualOrientationCover.Chart.numeric (NChart j₀) (show 0<cDim by omega)
+local notation "num₀" => ResidualOrientationCover.Chart.numeric (NChart j₀) (by omega)
 
 def fullRoomNumeric : localGroup trueGood V₀ cDim ≃+ ℤ :=
   (NormalOrientationClass.underlyingGroup ((integral cDim).mapIso (actualIso).symm ≪≫
