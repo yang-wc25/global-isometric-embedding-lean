@@ -1,3 +1,4 @@
+import CriticalEmbedding.NewBatch02.NormalImmersionAdapter
 import CriticalEmbedding.Reference.MetricReserve
 import CriticalEmbedding.Reference.FiniteChartReserves
 import CriticalEmbedding.Reference.H2Approximation
@@ -1476,4 +1477,344 @@ theorem exists_nowhere_zero_residual_section_of_even_normal_counts (hn : 2<n) (h
 
 end StableIndexPairing
 
+end CriticalEmbedding.Reference
+
+namespace CriticalEmbedding.Reference
+section StableFiniteCancellation
+
+open Function GlobalEmbedding.Paper
+open scoped Classical BigOperators ContDiff Topology
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M]
+  [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+
+local notation "IM" => 𝓘(ℝ,E n)
+local notation "Y" => E (2*n+1)
+
+private theorem opposite_sign_in_component {Z : Finset M} {a : M → ℤ}
+    (sign : ∀ z ∈ Z, a z = 1 ∨ a z = -1)
+    (balance : ∀ p : M, (∑ z ∈ Z.filter (fun w => w ∈ connectedComponent p), a z) = 0)
+    {x : M} (hx : x ∈ Z) :
+    ∃ y ∈ Z, y ∈ connectedComponent x ∧ x ≠ y ∧ a y = -a x := by
+  classical
+  let C := Z.filter (fun w => w ∈ connectedComponent x)
+  have hxc : x ∈ C := Finset.mem_filter.mpr ⟨hx,mem_connectedComponent⟩
+  have positive : 0 < (C.card : ℤ) := by exact_mod_cast (Finset.card_pos.mpr ⟨x,hxc⟩)
+  by_contra! none
+  have same (z : M) (hz : z ∈ C) : a z = a x := by
+    obtain ⟨hZ,hc⟩ := Finset.mem_filter.mp hz
+    by_cases eq : x = z
+    · rw [eq]
+    have ne := none z hZ hc eq
+    rcases sign z hZ with h | h <;> rcases sign x hx with i | i <;> omega
+  have sums : (∑ z ∈ C, a z) = (C.card : ℤ) * a x := by
+    calc
+      _ = ∑ _z ∈ C, a x := Finset.sum_congr rfl same
+      _ = _ := by simp
+  have zero : (∑ z ∈ C,a z) = 0 := balance x
+  rw [sums] at zero
+  rcases sign x hx with h | h <;> rw [h] at zero <;> omega
+
+/-- Delete an opposite pair from the signed finite sum on every component.
+The two points belong to exactly the same connected components. -/
+private theorem component_sums_after_pair {Z : Finset M} {a : M → ℤ} {x y : M}
+    (hx : x ∈ Z) (hy : y ∈ Z) (hne : x ≠ y) (hc : y ∈ connectedComponent x) (minus : a y = -a x)
+    (balance : ∀ p : M, (∑ z ∈ Z.filter (fun w => w ∈ connectedComponent p), a z) = 0) :
+    ∀ p : M, (∑ z ∈ ((Z.erase x).erase y).filter (fun w => w ∈ connectedComponent p), a z) = 0 := by
+  classical
+  let W := (Z.erase x).erase y
+  have hW₁ : x ∉ W := by simp [W]
+  have hW₂ : y ∉ W := by simp [W]
+  have old : insert x (insert y W) = Z := by
+    rw [Finset.insert_erase (Finset.mem_erase.mpr ⟨hne.symm,hy⟩),Finset.insert_erase hx]
+  intro p
+  have oldsum := balance p
+  rw [← old,Finset.filter_insert,Finset.filter_insert] at oldsum
+  have hsame : x ∈ connectedComponent p ↔ y ∈ connectedComponent p := by
+    constructor
+    · intro hp
+      rwa [connectedComponent_eq hp]
+    · intro hp
+      rw [connectedComponent_eq hp,← connectedComponent_eq hc]
+      exact mem_connectedComponent
+  by_cases inC : x ∈ connectedComponent p
+  · have inY := hsame.mp inC
+    simp [inC,inY,Finset.sum_insert,hne,hW₁,hW₂,minus] at oldsum
+    exact oldsum
+  · have noY : y ∉ connectedComponent p := fun h => inC (hsame.mpr h)
+    simpa only [if_neg inC,if_neg noY] using oldsum
+
+/-- Successive local surgeries on the actual section. The signed labels of
+all remaining zeros stay valid because each operation preserves their germs. -/
+theorem exists_nowhere_zero_residual_of_signed_component_sums (hn : 2 < n)
+    (b S N : M → Y) (hb : ContMDiff IM 𝓘(ℝ,Y) ∞ b)
+    (hi : ∀ x, Injective (mfderiv IM 𝓘(ℝ,Y) b x))
+    (hN : ContMDiff IM 𝓘(ℝ,Y) ∞ N)
+    (hν : ∀ x, N x ∈ normalSpace (I:=IM) b x) (hu : ∀ x, ‖N x‖ = 1)
+    (hS : ContMDiff IM 𝓘(ℝ,Y) ∞ S) (hm : ∀ x, S x ∈ residualNormalSpace b N x)
+    (hr : ∀ x, S x = 0 → (mvfderiv IM S x).toLinearMap.range = residualNormalSpace b N x)
+    (hfin : {x : M | S x = 0}.Finite) (a : M → ℤ)
+    (sign : ∀ x, S x = 0 → a x = 1 ∨ a x = -1)
+    (balance : ∀ p : M, (∑ z ∈ hfin.toFinset.filter (fun w => w ∈ connectedComponent p), a z) = 0)
+    (opposite : ∀ x y, S x = 0 → S y = 0 → a y = -a x →
+      stableNormalZeroDet b S N x * stableNormalZeroDet b S N y < 0) :
+    ∃ G : M → Y, ContMDiff IM 𝓘(ℝ,Y) ∞ G ∧
+      ∀ x, G x ∈ residualNormalSpace b N x ∧ G x ≠ 0 := by
+  classical
+  let goal := ∃ G : M → Y, ContMDiff IM 𝓘(ℝ,Y) ∞ G ∧ ∀ x, G x ∈ residualNormalSpace b N x ∧ G x ≠ 0
+  have loop (k : ℕ) : ∀ (Z : Finset M), Z.card = k → (∀ z ∈ Z, S z = 0) →
+      (∀ p : M, (∑ z ∈ Z.filter (fun w => w ∈ connectedComponent p), a z) = 0) →
+      ∀ (s : M → Y), ContMDiff IM 𝓘(ℝ,Y) ∞ s → (∀ x, s x ∈ residualNormalSpace b N x) →
+      (∀ x, s x = 0 → (mvfderiv IM s x).toLinearMap.range = residualNormalSpace b N x) →
+      (∀ x, s x = 0 ↔ x ∈ Z) → (∀ x ∈ Z, s =ᶠ[𝓝 x] S) → goal := by
+    induction k using Nat.strong_induction_on with
+    | h k ih =>
+      intro Z card orig sums s smooth mem regular zeros germs
+      by_cases empty : Z = ∅
+      · exact ⟨s,smooth,fun x => ⟨mem x,fun z => by simpa [empty] using (zeros x).mp z⟩⟩
+      obtain ⟨x,hx⟩ := Finset.nonempty_iff_ne_empty.mpr empty
+      obtain ⟨y,hy,hc,hne,hyx⟩ := opposite_sign_in_component (fun z hz => sign z (orig z hz)) sums hx
+      let W := (Z.erase x).erase y
+      have sub (z : M) (hz : z ∈ W) : z ∈ Z := Finset.mem_of_mem_erase (Finset.mem_of_mem_erase hz)
+      have fin : {x : M | s x=0}.Finite := Z.finite_toSet.subset (fun x h => (zeros x).mp h)
+      have hops : stableNormalZeroDet b s N x * stableNormalZeroDet b s N y < 0 := by
+        rw [stableNormalZeroDet_of_eventuallyEq b N (germs x hx),
+          stableNormalZeroDet_of_eventuallyEq b N (germs y hy)]
+        exact opposite x y (orig x hx) (orig y hy) hyx
+      obtain ⟨g,hg,hm',zg,near⟩ := cancel_residual_normal_zero_pair hn b s N hb hi hN hν hu smooth mem regular
+        fin ((zeros x).mpr hx) ((zeros y).mpr hy) hne hc hops
+      have count : W.card < k := by
+        change ((Z.erase x).erase y).card < _
+        rw [Finset.card_erase_of_mem (Finset.mem_erase.mpr ⟨hne.symm,hy⟩),
+          Finset.card_erase_of_mem hx]
+        have hp := Finset.card_pos.mpr (show Z.Nonempty from ⟨x,hx⟩)
+        omega
+      have newRead (z : M) : g z = 0 ↔ z ∈ W := by
+        rw [zg,zeros]
+        simp only [W,Finset.mem_erase]
+        tauto
+      apply ih W.card count W rfl (fun z hz => orig z (sub z hz))
+        (component_sums_after_pair hx hy hne hc hyx sums) g hg hm'
+      · intro z hz
+        rw [normal_section_jet_of_eventuallyEq (near z hz)]
+        exact regular z ((zg z).mp hz).1
+      · exact newRead
+      · intro z hz
+        exact (near z ((newRead z).mpr hz)).trans (germs z (sub z hz))
+  exact loop hfin.toFinset.card hfin.toFinset rfl (fun z hz => hfin.mem_toFinset.mp hz) balance S
+    hS hm hr (fun z => hfin.mem_toFinset.symm) (fun _ _ => Filter.EventuallyEq.rfl)
+
+end StableFiniteCancellation
+end CriticalEmbedding.Reference
+
+namespace CriticalEmbedding.Reference
+section StableInitialFields
+
+open Function GlobalEmbedding.Paper
+open scoped Classical BigOperators ContDiff Topology
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M]
+  [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+
+local notation "IM" => 𝓘(ℝ,E n)
+local notation "Y" => E (2*n+1)
+local notation "Z₀" => E (2*n)
+
+private theorem sign_pair_product_negative {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0)
+    (h : (SignType.sign b : ℤ) = -(SignType.sign a : ℤ)) : a*b < 0 := by
+  rcases lt_or_gt_of_ne ha with al | ap <;> rcases lt_or_gt_of_ne hb with bl | bp
+  · simp only [sign_neg al,sign_neg bl,SignType.coe_neg_one] at h
+    omega
+  · exact mul_neg_of_neg_of_pos al bp
+  · exact mul_neg_of_pos_of_neg ap bl
+  · simp only [sign_pos ap,sign_pos bp,SignType.coe_one] at h
+    omega
+
+/-- Stabilization introduces the constant last unit normal. Its residual
+bundle is exactly the embedded original normal bundle, including the full
+derivative range of the transverse section at each zero. -/
+private theorem initial_stable_normal_fields (f s : M → Z₀)
+    (hf : ContMDiff IM 𝓘(ℝ,Z₀) ∞ f) (hi : ∀ x, Injective (mfderiv IM 𝓘(ℝ,Z₀) f x))
+    (hs : ContMDiff IM 𝓘(ℝ,Z₀) ∞ s) (hν : ∀ x, s x ∈ normalSpace (I:=IM) f x)
+    (hr : ∀ x, s x = 0 → (mvfderiv IM s x).toLinearMap.range = normalSpace (I:=IM) f x) :
+    ∃ b S N : M → Y, ContMDiff IM 𝓘(ℝ,Y) ∞ b ∧ (∀ x, Injective (mfderiv IM 𝓘(ℝ,Y) b x)) ∧
+      ContMDiff IM 𝓘(ℝ,Y) ∞ N ∧ (∀ x, N x ∈ normalSpace (I:=IM) b x) ∧ (∀ x, ‖N x‖=1) ∧
+      ContMDiff IM 𝓘(ℝ,Y) ∞ S ∧ (∀ x, S x ∈ residualNormalSpace b N x) ∧
+      (∀ x, S x=0 → (mvfderiv IM S x).toLinearMap.range = residualNormalSpace b N x) ∧
+      (∀ x, S x=0 ↔ s x=0) ∧
+      (∀ x y, s x=0 → s y=0 → normalZeroIndex f s y = -normalZeroIndex f s x →
+        stableNormalZeroDet b S N x * stableNormalZeroDet b S N y < 0) := by
+  classical
+  let L := (graphLeft (2*n) 1).toContinuousLinearMap
+  let e : E 1 := EuclideanSpace.single 0 (1:ℝ)
+  let v := graphRight (2*n) 1 e
+  let b := L ∘ f
+  let S := L ∘ s
+  let N := fun _ : M => v
+  have elen : ‖e‖ = 1 := by simp [e]
+  have nz : e ≠ 0 := fun h => by rw [h,norm_zero] at elen; norm_num at elen
+  have linj : Injective L := (graphLeft (2*n) 1).injective
+  have db (x : M) : mvfderiv IM b x = L.comp (mvfderiv IM f x) :=
+    mvfderiv_linear_postcomp L (hf.mdifferentiable (by simp) x)
+  have ds (x : M) : mvfderiv IM S x = L.comp (mvfderiv IM s x) :=
+    mvfderiv_linear_postcomp L (hs.mdifferentiable (by simp) x)
+  have tangent (x : M) : Injective (mfderiv IM 𝓘(ℝ,Y) b x) := by
+    have mon : Injective (mvfderiv IM b x) := by
+      rw [db]
+      exact linj.comp ((NormedSpace.fromTangentSpace (f x)).injective.comp (hi x))
+    exact fun a c he => mon (congrArg (NormedSpace.fromTangentSpace (b x)) he)
+  have vert (x : M) : v ∈ normalSpace (I:=IM) b x := by
+    rintro _ ⟨w,rfl⟩
+    rw [db]
+    change inner ℝ (graphConcat (2*n) 1 (mvfderiv IM f x w,0)) (graphConcat (2*n) 1 (0,e)) = 0
+    simp [graphConcat_inner]
+  have residual (x : M) (z : Y) : z ∈ residualNormalSpace b N x ↔
+      ∃ u ∈ normalSpace (I:=IM) f x, z = L u := by
+    obtain ⟨⟨u,t⟩,rfl⟩ := (graphConcat (2*n) 1).surjective z
+    constructor
+    · intro hz
+      have ht := Submodule.mem_orthogonal_singleton_iff_inner_right.mp hz.2
+      change inner ℝ (graphConcat (2*n) 1 (0,e)) (graphConcat (2*n) 1 (u,t)) = 0 at ht
+      have hh : inner ℝ e t = 0 := by simpa only [graphConcat_inner,inner_zero_left,zero_add] using ht
+      have tz : t = 0 := by
+        ext i
+        have heq : i = 0 := Subsingleton.elim _ _
+        simpa [e,heq,EuclideanSpace.inner_single_left] using hh
+      refine ⟨u,?_,by rw [tz]; rfl⟩
+      rintro _ ⟨w,rfl⟩
+      have read := hz.1 (mvfderiv IM b x w) ⟨w,rfl⟩
+      rw [db] at read
+      change inner ℝ (graphConcat (2*n) 1 (mvfderiv IM f x w,0)) (graphConcat (2*n) 1 (u,t)) = 0 at read
+      simpa only [graphConcat_inner,inner_zero_left,add_zero] using read
+    · rintro ⟨u',hu,hz⟩
+      rw [hz]
+      constructor
+      · rintro _ ⟨w,rfl⟩
+        rw [db]
+        change inner ℝ (graphConcat (2*n) 1 (mvfderiv IM f x w,0)) (graphConcat (2*n) 1 (u',0)) = 0
+        simpa only [graphConcat_inner,inner_zero_right,add_zero] using hu _ ⟨w,rfl⟩
+      · apply Submodule.mem_orthogonal_singleton_iff_inner_right.mpr
+        change inner ℝ (graphConcat (2*n) 1 (0,e)) (graphConcat (2*n) 1 (u',0)) = 0
+        simp [graphConcat_inner]
+  have same (x : M) : S x = 0 ↔ s x = 0 := by change L (s x) = 0 ↔ _; rw [← L.map_zero,linj.eq_iff]
+  have reg (x : M) (hx : S x = 0) : (mvfderiv IM S x).toLinearMap.range = residualNormalSpace b N x := by
+    ext w
+    rw [residual,ds]
+    constructor
+    · rintro ⟨a,rfl⟩
+      exact ⟨mvfderiv IM s x a,(hr x ((same x).mp hx)).le ⟨a,rfl⟩,rfl⟩
+    · rintro ⟨a,ha,rfl⟩
+      obtain ⟨u,hu⟩ := (hr x ((same x).mp hx)).ge ha
+      exact ⟨u,congrArg L hu⟩
+  refine ⟨b,S,N, L.contMDiff.comp hf,tangent,contMDiff_const,vert,fun _ => ((graphRight (2*n) 1).norm_map e).trans elen,
+    L.contMDiff.comp hs,fun x => (residual x _).mpr ⟨s x,hν x,rfl⟩,reg,same,?_⟩
+  obtain ⟨c,cnz,det⟩ := stableNormalBlockDet_stabilization (n:=n) e nz
+  let basis := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+  let U := fun x : M => (tangentSpaceCastModel IM x).symm.toLinearEquiv
+  let d := fun x : M => NewBatch10.relativeZeroDet (basis.map (U x))
+    (mvfderiv IM f x).toLinearMap (mvfderiv IM s x).toLinearMap
+  have actual (x : M) : stableNormalZeroDet b S N x = c*d x := by
+    unfold stableNormalZeroDet stableMaterialDerivative
+    rw [db,ds]
+    change stableNormalBlockDet (L.toLinearMap.comp ((mvfderiv IM f x).toLinearMap.comp (U x).toLinearMap))
+      (L.toLinearMap.comp ((mvfderiv IM s x).toLinearMap.comp (U x).toLinearMap)) (graphRight (2*n) 1 e) = _
+    rw [det]
+    exact congrArg (c*·) (relativeZeroDet_push_basis (U x) _ _).symm
+  have nonzero (x : M) (hx : s x=0) : d x ≠ 0 :=
+    (NewBatch10.relativeZeroIndex_properties (basis.map (U x)) _ _ (hr x hx)).1
+  intro x y hx hy neg
+  have prod := sign_pair_product_negative (nonzero x hx) (nonzero y hy) neg
+  rw [actual,actual]
+  have strictly := mul_neg_of_pos_of_neg (sq_pos_of_ne_zero cnz) prod
+  linarith only [show c*d x*(c*d y) = c^2*(d x*d y) by ring,strictly]
+
+end StableInitialFields
+end CriticalEmbedding.Reference
+
+namespace CriticalEmbedding.Reference
+section ActualHorizontalImmersion
+
+open Function GlobalEmbedding.Paper
+open scoped Classical BigOperators ContDiff Topology
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+  [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+
+local notation "IM" => 𝓘(ℝ,E n)
+local notation "Y" => E (2*n+1)
+
+/-- The same stabilized immersion admits two actual smooth orthonormal
+normal sections. In odd dimension use the vanishing signed count. In even
+dimension use component parity and a local sign correction before each
+opposite-pair surgery. -/
+theorem exists_immersion_with_two_actual_normal_fields (hn : 2 < n) :
+    ∃ b : M → Y, ContMDiff IM 𝓘(ℝ,Y) ∞ b ∧
+      (∀ x, Injective (mfderiv IM 𝓘(ℝ,Y) b x)) ∧ ∃ k₁ k₂ : M → Y,
+      ContMDiff IM 𝓘(ℝ,Y) ∞ k₁ ∧ ContMDiff IM 𝓘(ℝ,Y) ∞ k₂ ∧
+      (∀ x, ‖k₁ x‖=1) ∧ (∀ x, ‖k₂ x‖=1) ∧ (∀ x, inner ℝ (k₁ x) (k₂ x)=0) ∧
+      ∀ x, k₁ x ∈ normalSpace (I:=IM) b x ∧ k₂ x ∈ normalSpace (I:=IM) b x := by
+  classical
+  obtain ⟨f,hf,hi,_,s,hs,hν,hr,hfin,even⟩ :=
+    exists_selfTransverse_immersion_with_componentwise_even_normal_zeros (M:=M) (show 0<n by omega)
+  obtain ⟨b,S,N,hb,hbi,hN,hnN,hunit,hS,hm,hreg,same,opposite⟩ :=
+    initial_stable_normal_fields f s hf hi hs hν hr
+  have fin : {x : M | S x=0}.Finite := hfin.subset fun x hx => (same x).mp hx
+  have fields : ∃ F G : M → Y, ContMDiff IM 𝓘(ℝ,Y) ∞ F ∧ ContMDiff IM 𝓘(ℝ,Y) ∞ G ∧
+      ∀ x, F x ∈ normalSpace (I:=IM) b x ∧ ‖F x‖ = 1 ∧ G x ∈ residualNormalSpace b F x ∧ G x ≠ 0 := by
+    rcases Nat.even_or_odd n with evenN | oddN
+    · apply exists_nowhere_zero_residual_section_of_even_normal_counts hn evenN b S N hb hbi hN hnN hunit
+        hS hm hreg fin
+      intro p
+      have eq : {x : M | x ∈ connectedComponent p ∧ S x = 0} =
+          {x : M | x ∈ connectedComponent p ∧ s x = 0} := by ext x; simp only [Set.mem_setOf_eq,same]
+      rw [eq]
+      exact even p
+    · letI : LocallyConnectedSpace M := ChartedSpace.locallyConnectedSpace (E n) M
+      have balance (p : M) : (∑ z ∈ fin.toFinset.filter (fun w => w ∈ connectedComponent p),
+          normalZeroIndex f s z) = 0 := by
+        let C := connectedComponent p
+        let Z := {x : M | x ∈ C ∧ s x=0}
+        have hZ : Z.Finite := hfin.subset fun _ h => h.2
+        have eq : fin.toFinset.filter (fun w => w ∈ connectedComponent p) = hZ.toFinset := by
+          ext x
+          simp only [Finset.mem_filter,Set.Finite.mem_toFinset,Set.mem_setOf_eq,same,Z,C]
+          tauto
+        rw [eq]
+        exact normalEulerNumberOn_eq_zero_of_odd oddN f s hf hi hs hν hr hfin C isClopen_connectedComponent
+      obtain ⟨G,hG,hGn⟩ := exists_nowhere_zero_residual_of_signed_component_sums hn b S N hb hbi hN hnN
+        hunit hS hm hreg fin (normalZeroIndex f s)
+        (fun x hx => normalZeroIndex_sign f s x (hr x ((same x).mp hx))) balance
+        (fun x y hx hy h => opposite x y ((same x).mp hx) ((same y).mp hy) h)
+      exact ⟨N,G,hN,hG,fun x => ⟨hnN x,hunit x,(hGn x).1,(hGn x).2⟩⟩
+  obtain ⟨F,G,hF,hG,read⟩ := fields
+  let k := fun x => NormedSpace.normalize (G x)
+  have smooth (x : M) : ContMDiffAt IM 𝓘(ℝ,Y) ∞ k x := by
+    have normC : ContMDiffAt IM 𝓘(ℝ,ℝ) ∞ (fun y => ‖G y‖) x :=
+      (contDiffAt_norm (n:=∞) (read x).2.2.2).contMDiffAt.comp x (hG x)
+    have invC : ContMDiffAt IM 𝓘(ℝ,ℝ) ∞ (fun y => (‖G y‖)⁻¹) x :=
+      ((contDiffAt_id (𝕜:=ℝ) (n:=∞) (x:=‖G x‖)).inv
+        (norm_ne_zero_iff.mpr (read x).2.2.2)).contMDiffAt.comp x normC
+    exact invC.smul (hG x)
+  refine ⟨b,hb,hbi,F,k,hF,smooth,fun x => (read x).2.1,fun x => NormedSpace.norm_normalize (read x).2.2.2,?_,?_⟩
+  · intro x
+    change inner ℝ (F x) (‖G x‖⁻¹ • G x) = 0
+    rw [real_inner_smul_right,Submodule.mem_orthogonal_singleton_iff_inner_right.mp (read x).2.2.1.2,mul_zero]
+  · intro x
+    exact ⟨(read x).1,(normalSpace (I:=IM) b x).smul_mem _ (read x).2.2.1.1⟩
+
+/-- The horizontal starting immersion for the reference construction, with
+both required normal columns supplied by the finite surgeries above. -/
+theorem horizontalStart_of_compact_manifold (hn : 2 < n) : Draft.horizontalStart n M := by
+  obtain ⟨b,hb,hi,k₁,k₂,h₁,h₂,u₁,u₂,ortho,normal⟩ :=
+    exists_immersion_with_two_actual_normal_fields (M:=M) hn
+  exact NewBatch02.exists_horizontal_immersion_of_two_normal_fields (by omega) b hb hi k₁ k₂
+    h₁ h₂ u₁ u₂ ortho normal
+
+/-- A C¹ reference and its smooth approximation contract for the closed source. -/
+theorem exists_c1_reference (hn : 3 ≤ n) (g : Draft.Metric n M) :
+    ∃ f : M → E (2*n-1), Draft.c1Realizes g f ∧ Draft.approximationContract g f := by
+  exact exists_c1_reference_of_horizontalStart hn g
+    (horizontalStart_of_compact_manifold (by omega))
+
+end ActualHorizontalImmersion
 end CriticalEmbedding.Reference
