@@ -51,6 +51,7 @@ def weighted (k : ℕ) : SingularChain X k →ₗ[ℤ] SingularChain B k :=
 theorem weighted_atom {k : ℕ} (σ : Simplex X k) :
     weighted p χ k (atom σ)=weight χ σ • atom (post p σ) := by simp [weighted,atom]
 
+include overBase opposite in
 theorem weighted_odd {k : ℕ} (x : SingularChain X k) :
     weighted p χ k (push τ k x)= -weighted p χ k x := by
   refine on_atoms ((weighted p χ k).comp (push τ k)) (-(weighted p χ k)) ?_ x
