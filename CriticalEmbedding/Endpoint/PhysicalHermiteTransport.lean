@@ -2501,6 +2501,79 @@ theorem physical_centered_rescaling_jet_price
 
 #print axioms physical_centered_rescaling_jet_price
 
+/-- Applying the centered physical row to a Schwartz profile costs one more
+power of the spatial weight. The estimate holds at the points of the original
+collar in Hermite coordinates. -/
+theorem physical_centered_row_schwartz_jet_price
+    {X V F : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (B : X → V →L[ℝ] F) {Ω K : Set X} (op : IsOpen Ω) (convex : Convex ℝ K)
+    (inside : K ⊆ Ω) {c : X} (hc : c ∈ K)
+    {N : ℕ} (first : 1 ≤ N) (smooth : ContDiffOn ℝ N B Ω)
+    {d b M : ℝ} (hd : 0 < d) (fit : d ≤ b) (hM : 0 ≤ M)
+    (jets : ∀ k, 1 ≤ k → k ≤ N → ∀ x ∈ K, b^k * ‖iteratedFDeriv ℝ k B x‖ ≤ M)
+    (f : SchwartzMap X V) (q : ℕ) :
+    ∀ Y : X, c + d • Y ∈ K → ∀ j ≤ N,
+      ‖Y‖^q * ‖iteratedFDeriv ℝ j (fun Z : X => (B (c + d • Z) - B c) (f Z)) Y‖ ≤
+        (2:ℝ)^N * M * (d/b) * ∑ i ∈ Finset.range (N+1),
+          (SchwartzMap.seminorm ℝ q i f + SchwartzMap.seminorm ℝ (q+1) i f) := by
+  let arg := fun Z : X => c + d • Z
+  let O := arg ⁻¹' Ω
+  let row := fun Z : X => B (arg Z) - B c
+  have affine : ContDiff ℝ ∞ arg := contDiff_const.add (contDiff_id.const_smul d)
+  have opened : IsOpen O := op.preimage affine.continuous
+  have reg : ContDiffOn ℝ N row O := by
+    have base : ContDiffOn ℝ N (B ∘ arg) O :=
+      smooth.comp (affine.of_le (by simp)).contDiffOn (fun _ hz => hz)
+    exact base.sub contDiffOn_const
+  have sf : ContDiffOn ℝ N (f : X → V) O := (f.smooth'.of_le (by simp)).contDiffOn
+  let fee := fun i => SchwartzMap.seminorm ℝ q i f + SchwartzMap.seminorm ℝ (q+1) i f
+  let total := ∑ i ∈ Finset.range (N+1), fee i
+  have feeNN (i : ℕ) : 0 ≤ fee i := add_nonneg (apply_nonneg _ _) (apply_nonneg _ _)
+  have totalNN : 0 ≤ total := Finset.sum_nonneg fun i _ => feeNN i
+  have factorNN : 0 ≤ M * (d/b) := mul_nonneg hM (div_nonneg hd.le (hd.le.trans fit))
+  intro Y hY j hj
+  have hO : Y ∈ O := inside hY
+  have leib := norm_iteratedFDerivWithin_clm_apply reg sf opened.uniqueDiffOn hO
+    (n := j) (by exact_mod_cast hj)
+  rw [iteratedFDerivWithin_of_isOpen j opened hO] at leib
+  have profile (i : ℕ) (hi : i ≤ N) :
+      (‖Y‖^q + ‖Y‖^(q+1)) * ‖iteratedFDeriv ℝ i (f : X → V) Y‖ ≤ total := by
+    rw [add_mul]
+    exact (add_le_add (SchwartzMap.le_seminorm ℝ q i f Y) (SchwartzMap.le_seminorm ℝ (q+1) i f Y)).trans
+      (Finset.single_le_sum (fun k _ => feeNN k) (Finset.mem_range_succ_iff.mpr hi))
+  change ‖Y‖^q * ‖iteratedFDeriv ℝ j (fun Z => row Z (f Z)) Y‖ ≤
+    (2:ℝ)^N * M * (d/b) * total
+  apply (mul_le_mul_of_nonneg_left leib (pow_nonneg (norm_nonneg Y) q)).trans
+  rw [Finset.mul_sum]
+  calc
+    _ ≤ ∑ i ∈ Finset.range (j+1), (j.choose i : ℝ) * (M * (d/b) * total) := by
+      apply Finset.sum_le_sum
+      intro i hi
+      have ij := Finset.mem_range_succ_iff.mp hi
+      have rowPrice : ‖iteratedFDeriv ℝ i row Y‖ ≤ M * (d/b) * (1 + ‖Y‖) :=
+        physical_centered_rescaling_jet_price B op convex inside hc first smooth hd fit hM jets
+          Y hY i (ij.trans hj)
+      rw [iteratedFDerivWithin_of_isOpen i opened hO, iteratedFDerivWithin_of_isOpen (j-i) opened hO]
+      let A := ‖iteratedFDeriv ℝ (j-i) (f : X → V) Y‖
+      calc
+        _ = (j.choose i : ℝ) * (‖Y‖^q * A * ‖iteratedFDeriv ℝ i row Y‖) := by dsimp only [A]; ring
+        _ ≤ (j.choose i : ℝ) * (‖Y‖^q * A * (M * (d/b) * (1 + ‖Y‖))) :=
+          mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left rowPrice
+            (mul_nonneg (pow_nonneg (norm_nonneg Y) _) (norm_nonneg _))) (Nat.cast_nonneg _)
+        _ = (j.choose i : ℝ) * (M * (d/b) * ((‖Y‖^q + ‖Y‖^(q+1)) * A)) := by rw [pow_succ]; ring
+        _ ≤ _ := mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_left (profile (j-i) ((Nat.sub_le j i).trans hj)) factorNN) (Nat.cast_nonneg _)
+    _ = (2:ℝ)^j * (M * (d/b) * total) := by
+      have binomial : (∑ i ∈ Finset.range (j+1), (j.choose i : ℝ)) = 2^j := by
+        exact_mod_cast Nat.sum_range_choose j
+      rw [← Finset.sum_mul, binomial]
+    _ ≤ (2:ℝ)^N * (M * (d/b) * total) := mul_le_mul_of_nonneg_right
+      (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) hj) (mul_nonneg factorNN totalNN)
+    _ = _ := by ring
+
+#print axioms physical_centered_row_schwartz_jet_price
+
 end CriticalEmbedding.Endpoint.PrimaryGaussianTransport
 
 
