@@ -119,8 +119,13 @@ theorem UnitReferenceSeed.vertical_mixed_lifts (x : M) (row rowDot : OldLine n �
   let b (i : OldLine n) := if h : i∈s then d ⟨i,h⟩ else 0
   let v (i : OldLine n) := (b i/‖l‖^2) • l
   have hv (i : OldLine n) : inner ℝ l (v i) = b i := by
-    dsimp only [v]
-    rw [real_inner_smul_right,real_inner_self_eq_norm_sq,div_mul_cancel₀ _ (pow_ne_zero _ (norm_ne_zero_iff.mpr hl))]
+    have hnorm : ‖l.val‖ ≠ 0 := norm_ne_zero_iff.mpr (fun hz => hl (Subtype.ext hz))
+    change inner ℝ l.val ((b i / ‖l.val‖ ^ 2) • l.val) = b i
+    calc
+      _ = (b i / ‖l.val‖ ^ 2) * inner ℝ l.val l.val := real_inner_smul_right l.val l.val _
+      _ = (b i / ‖l.val‖ ^ 2) * ‖l.val‖ ^ 2 :=
+        congrArg (fun s : ℝ => (b i / ‖l.val‖ ^ 2) * s) (real_inner_self_eq_norm_sq l.val)
+      _ = b i := div_mul_cancel₀ _ (pow_ne_zero _ hnorm)
   obtain ⟨H,hrad,hfirst,hder⟩ := seed.angular_velocity A x θ direction v
   obtain ⟨a,ha⟩ := seed.variationAt_lifts x H hrad
   have first (i : OldLine n) : seed.variationAt x a i (integerEnergyValue A θ i) = 0 := by
