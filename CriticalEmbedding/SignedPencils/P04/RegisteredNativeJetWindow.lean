@@ -248,7 +248,13 @@ theorem registered_native_installed_sampling_of_reference_error {pos : 0<n}
     exact (add_le_add hphysical hgap).trans_eq (add_halves ρ)
   change max (dist (actual ε y) (nominal z)) (dist (fderiv ℝ (actual ε) y) (nominalJet z)) ≤ ρ at hdist
   have h₁ : ‖actual ε y - nominal z‖ ≤ ρ := by simpa only [dist_eq_norm] using (max_le_iff.mp hdist).1
-  have h₂ : ‖fderiv ℝ (actual ε) y - nominalJet z‖ ≤ ρ := by simpa only [dist_eq_norm] using (max_le_iff.mp hdist).2
+  have h₂ : ‖fderiv ℝ (actual ε) y - nominalJet z‖ ≤ ρ := by
+    with_unfolding_all
+      calc
+        _ = dist (fderiv ℝ (actual ε) y) (nominalJet z) :=
+          (@dist_eq_norm (Eu n →L[ℝ] S →L[ℝ] F) ContinuousLinearMap.toSeminormedAddCommGroup
+            (fderiv ℝ (actual ε) y) (nominalJet z)).symm
+        _ ≤ ρ := (max_le_iff.mp hdist).2
   exact huse z hz (z:Z) (by simpa only [dist_self] using hρ.le) (actual ε y) h₁ (fderiv ℝ (actual ε) y) h₂ (σ:S) hσ a ha
 
 /-- The positive-coupling installation of the actual old frame enters
@@ -376,7 +382,13 @@ theorem registered_smooth_native_installed_sampling_of_reference_error {pos : 0<
     exact (add_le_add hphysical hgap).trans_eq (add_halves ρ)
   change max (dist (actual ε y) (nominal z)) (dist (fderiv ℝ (actual ε) y) (nominalJet z)) ≤ ρ at hdist
   have h₁ : ‖actual ε y - nominal z‖ ≤ ρ := by simpa only [dist_eq_norm] using (max_le_iff.mp hdist).1
-  have h₂ : ‖fderiv ℝ (actual ε) y - nominalJet z‖ ≤ ρ := by simpa only [dist_eq_norm] using (max_le_iff.mp hdist).2
+  have h₂ : ‖fderiv ℝ (actual ε) y - nominalJet z‖ ≤ ρ := by
+    with_unfolding_all
+      calc
+        _ = dist (fderiv ℝ (actual ε) y) (nominalJet z) :=
+          (@dist_eq_norm (Eu n →L[ℝ] S →L[ℝ] F) ContinuousLinearMap.toSeminormedAddCommGroup
+            (fderiv ℝ (actual ε) y) (nominalJet z)).symm
+        _ ≤ ρ := (max_le_iff.mp hdist).2
   exact huse z hz (z:Z) (by simpa only [dist_self] using hρ.le) (actual ε y) h₁ (fderiv ℝ (actual ε) y) h₂ (σ:S) hσ a ha
 
 /-- At the original nominal reference, no additional reference error
@@ -536,7 +548,13 @@ theorem elect_registered_smooth_native_installed_sampling_with_radial_section_bo
       (physical.trans (terminal price small)).trans (half_le_self hρ.le)
     change max (dist (actual κ y) (C (u,z))) (dist (fderiv ℝ (actual κ) y) (D (u,z))) ≤ ρ at distJet
     have hvalue : ‖actual κ y-C (u,z)‖ ≤ ρ := by simpa only [dist_eq_norm] using (max_le_iff.mp distJet).1
-    have hjet : ‖fderiv ℝ (actual κ) y-D (u,z)‖ ≤ ρ := by simpa only [dist_eq_norm] using (max_le_iff.mp distJet).2
+    have hjet : ‖fderiv ℝ (actual κ) y-D (u,z)‖ ≤ ρ := by
+      with_unfolding_all
+        calc
+          _ = dist (fderiv ℝ (actual κ) y) (D (u,z)) :=
+            (@dist_eq_norm (Eu n →L[ℝ] S →L[ℝ] F) ContinuousLinearMap.toSeminormedAddCommGroup
+              (fderiv ℝ (actual κ) y) (D (u,z))).symm
+          _ ≤ ρ := (max_le_iff.mp distJet).2
     obtain ⟨_,_,_,_,_,_,use⟩ := hcell i
     have raw := use z hz (z:Z) (by simpa only [dist_self] using hρ.le)
       (actual κ y) hvalue (fderiv ℝ (actual κ) y) hjet
