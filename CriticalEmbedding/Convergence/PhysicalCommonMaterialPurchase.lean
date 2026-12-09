@@ -55,20 +55,48 @@ three material inverse costs. -/
 def commonMaterialMeshFraction (A : BufferedScalarAtlas ι n M) : Pos :=
   materialGridFraction n ⟨A.radius,A.radius_pos⟩ frac price
 
-/-- The cap also pays all six fast and slow unit returns. In particular
-it does not change after the first mixed output is selected. -/
-def commonMaterialGridCap (A : BufferedScalarAtlas ι n M) (windows : MixedPriceGeometry A) (r m : ℕ) : ℝ :=
-  pricedGridAmplitudeCap (κ := κ) (q := q) j β u A windows r m raw cost
-    (commonMaterialMeshFraction j β u inverse kernel cost A)
+section CommonCap
+variable (A : BufferedScalarAtlas ι n M) (windows : MixedPriceGeometry A) (r m : ℕ)
+local notation "d₄" => nativeGridFeedbackDepth n r
+local notation "book₄" => prepaidGridBook (κ := κ) (ι := ι) (q := q) (M := M) j β u m d₄ buffered
+  (cost.physicalAtlasPrices A windows.window windows.closed windows.inside r m) (nativeGridCountRate ι n)
+local notation "fee₄" => quarticGramSeedRate (quarticFeedbackSourceOrder m d₄ 2)
+  ((book₄).2 0) ((book₄).2 1) ((book₄).2 2) 2
+local notation "grid₄" => pricedGridAmplitudeCap (κ := κ) (q := q) j β u A windows r m raw cost
+  (commonMaterialMeshFraction j β u inverse kernel cost A)
 
-theorem commonMaterialGridCap_spec (A : BufferedScalarAtlas ι n M) (windows : MixedPriceGeometry A) (r m : ℕ) :
+/-- The common cap pays the mesh, all six fast and slow unit returns, and
+the normalized fourth source at its actual receiving order. -/
+def commonMaterialGridCap : ℝ :=
+  min grid₄ (fixedSourceThreshold ((fee₄).coefficient:ℝ) (blockExponent r/64) 1)
+
+theorem commonMaterialGridCap_spec :
     let f := commonMaterialMeshFraction j β u inverse kernel cost A
     let limit := commonMaterialGridCap (κ := κ) (q := q) j β u inverse kernel cost A windows r m
     let K := cost.physicalAtlasPrices A windows.window windows.closed windows.inside r m
     0 < limit ∧ limit < 1 ∧ limit ≤ physicalFeedbackEntryCap r (f:ℝ)⁻¹ 1 ∧
-      limit ≤ prepaidGridCap (κ := κ) (ι := ι) (q := q) (M := M) j β u r m (nativeGridFeedbackDepth n r) buffered K :=
-  pricedGridAmplitudeCap_spec (κ := κ) (q := q) j β u A windows r m raw cost
+      limit ≤ prepaidGridCap (κ := κ) (ι := ι) (q := q) (M := M) j β u r m (nativeGridFeedbackDepth n r) buffered K := by
+  intro f limit K
+  have grid := pricedGridAmplitudeCap_spec (κ := κ) (q := q) j β u A windows r m raw cost
     (commonMaterialMeshFraction j β u inverse kernel cost A)
+  have gain : 0 < blockExponent r/64 := div_pos (blockExponent_pos r) (by norm_num)
+  have fourth := fixedSourceThreshold_spec (fee₄).coefficient.property gain (zero_lt_one : (0:ℝ) < 1)
+  have below : limit ≤ grid₄ := min_le_left _ _
+  exact ⟨lt_min grid.1 fourth.1,below.trans_lt grid.2.1,below.trans grid.2.2.1,below.trans grid.2.2.2⟩
+
+/-- Every amplitude admitted by the common cap purchases the normalized
+fourth coefficient of this same physical book for at most one. -/
+theorem commonMaterialGridCap_fourth_price {h : ℝ} (positive : 0 < h)
+    (cap : h ≤ commonMaterialGridCap (κ := κ) (q := q) j β u inverse kernel cost A windows r m) :
+    ((fee₄).coefficient:ℝ)*h^(blockExponent r/64) ≤ 1 := by
+  have gain : 0 < blockExponent r/64 := div_pos (blockExponent_pos r) (by norm_num)
+  have fourth := fixedSourceThreshold_spec (fee₄).coefficient.property gain (zero_lt_one : (0:ℝ) < 1)
+  have below : h ≤ fixedSourceThreshold ((fee₄).coefficient:ℝ) (blockExponent r/64) 1 :=
+    cap.trans (min_le_right _ _)
+  simpa only [one_mul,pow_one,mul_comm] using
+    fourth.2.2 h 1 positive below zero_lt_one le_rfl 1 le_rfl ((fee₄).coefficient:ℝ) (fee₄).coefficient.property le_rfl
+
+end CommonCap
 
 variable (L : Site) {B : ℕ → TransferBlock} {metric : ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)}
   {Fstar : M → Y} {σ : ℝ} {r : ℕ} {p : PhysicalIterationState (n := n) (M := M)}
@@ -248,6 +276,38 @@ local notation "stage₃" => (fun (i : Fin 3) (V Z : Weight) ↦ MixedStageInput
   j β u L₃ (buffered i) (c₃ i) (quarticFeedbackBase m d₃ i) d₃ U V Z i cover)
 local notation "receipt₃" => MaterialGridReturn j β u site phase wave r m raw cost box U cover
 
+/-- At the common mesh cap, the normalized fourth tensor of the two
+realized returns has unit jet cost on each coarse observer window. -/
+theorem MaterialGridReturn.normalized_fourth_tensor_under_common_cap
+    (s : stage₃ 0 U U) (t : stage₃ 1 (s.output j β u) U) (hs : receipt₃ s)
+    (geometry : ∀ l, let W := t.words l
+      (W.exponent = blockExponent r ∨ W.exponent = blockExponent r+2*(P₃).β) ∧
+      site.amplitude^(P₃).detLoss ≤ ((K₃).det 1:ℝ)*W.determinant ∧
+      W.phase = (L₃).phase W.source ∧ W.wavelength = (L₃).wavelength W.source)
+    (width : site.exponent = blockExponent r+2*(P₃).β)
+    (cap : site.amplitude ≤ commonMaterialGridCap (κ := κ) (q := q) j β u inverse kernel cost site.atlas w₃ r m)
+    (many : cover.countRate ≤ cost.primaryCount.coefficient)
+    (loss : (cover.loss:ℝ) ≤ (cost.primaryCount.loss:ℝ)*((P₃).β+(P₃).η))
+    (primaryMean : U.weight.mean = 0)
+    (primary : ∀ y : ℝ, (y = blockExponent r ∨ y = blockExponent r+2*(P₃).β) →
+      ∀ a z, z ∈ (L₃).obs a →
+      let w : Pos := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
+      let book := prepaidGridBook (κ := κ) (ι := ι) (q := q) (M := M) j β u m d₃ buffered K₃ (nativeGridCountRate ι n)
+      (L₃).observedVelocityWindow U a (quarticFeedbackSourceOrder m d₃ 2) w (book.2 0) ((P₃).β+(P₃).η) 0 z)
+    (a : ι) (z : X) (hz : z ∈ (L₃).obs a) :
+    let w : Pos := ⟨Real.sqrt (site.amplitude^(blockExponent r)),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
+    let A₀ := (site.amplitude^(blockExponent r))^(-3:ℝ)*site.amplitude^(-(blockExponent r/32))
+    let T := mixedFourthZeroTensor L₃ U (s.output j β u) (t.output j β u)
+    ∃ O : Set X, IsOpen O ∧ z ∈ O ∧ O ⊆ ((L₃).chart a).target ∧
+      ForcingJet (quarticFeedbackSourceOrder m d₃ 2) w O {z} (A₀⁻¹ • chartTensorField ((L₃).chart a) T.val) 1 := by
+  intro w A₀ T
+  have grid := commonMaterialGridCap_spec (κ := κ) (q := q) j β u inverse kernel cost site.atlas w₃ r m
+  obtain ⟨O,opened,hit,inside,paid⟩ := MaterialGridReturn.normalized_fourth_tensor_of_modes
+    j β u site phase wave r m raw cost box U cover s t hs geometry width (cap.trans grid.2.2.2)
+    many loss primaryMean primary a z hz
+  exact ⟨O,opened,hit,inside,paid.increase (commonMaterialGridCap_fourth_price
+    (κ := κ) (q := q) j β u inverse kernel cost site.atlas w₃ r m site.positive cap)⟩
+
 /-- Each source solver receives the preceding realized positions and
 material receipts on the single common grid. Its deliverable is an
 original center/mean source, before any selected inverse word exists. -/
@@ -340,6 +400,8 @@ theorem PhysicalIterationStandard.exists_common_material_quartic
 end FixedMenu
 
 #print axioms commonMaterialGridCap_spec
+#print axioms commonMaterialGridCap_fourth_price
+#print axioms MaterialGridReturn.normalized_fourth_tensor_under_common_cap
 #print axioms PhysicalIterationStandard.exists_common_material_grid
 #print axioms CommonGridMaterialData.install
 #print axioms CommonGridMaterialData.exists_stage_preserving_exponent

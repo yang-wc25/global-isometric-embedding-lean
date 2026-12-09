@@ -727,6 +727,67 @@ theorem elected_fourth_word_from_zero_mean_modes
     a b (Option.elim' 0 c) T P cutoff off cut R₁ R₂ R₃ base hh small hδ hτ maskPaid
     reg maps transition first firstPaid (fun _ ↦ ⟨second,secondPaid⟩) (fun _ ↦ ⟨third,total⟩)
 
+/-- The two tested rows of the elected fourth word use its positive seed
+and the original physical powers. Both stress tests retain their actual
+jet prices at the native width before the source is read at radius d. -/
+theorem elected_fourth_word_tested_source_jets
+    (D : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X) {A B C : QuarticWeight n M} {pa : WeightCarrierTable A}
+    {pb : WeightCarrierTable B} {pc : WeightCarrierTable C} (ka : LiftedWeightCarriers pa Label)
+    (kb : LiftedWeightCarriers pb Label) (kc : LiftedWeightCarriers pc Label)
+    (e ob : OpenPartialHomeomorph M X) (he : ob ∈ maximalAtlas (𝓘(ℝ,X)) ∞ M) (mask : X → ℝ)
+    (N : ℕ) (ell : {s : ℝ // 0 < s}) (one : (ell:ℝ) ≤ 1) (U : Set X)
+    (openU : IsOpen U) (target : U ⊆ ob.target) (openΩ : IsOpen D.domain) (inside : D.samples ⊆ D.domain)
+    (a : Option (Fin A.count) → ℝ) (b : Option (Fin B.count) → ℝ) (c : Fin C.count → ℝ)
+    (T : ℝ≥0) (P : ℝ) (cutoff : ForcingJet N ell D.domain D.samples mask P)
+    (off : ∀ y ∈ D.domain, y ∉ D.outerBody → mask y = 0)
+    (cut R₁ R₂ R₃ : ForcingSeedRate) (base : MixedStageRates) {h δ τ : ℝ}
+    (hh : 0 < h) (small : h ≤ 1) (hδ : 0 < δ) (hτ : 0 ≤ τ) (maskPaid : cut.Pays h δ τ 0 P)
+    (mean : C.mean = 0) (compact : IsCompact D.outerBody) (body : D.outerBody ⊆ D.samples)
+    (d : {s : ℝ // 0 < s}) (vp vq : X → S) (Lre Lim : ℝ →L[ℝ] ℂ) (P₁ P₂ : ℝ)
+    (jp : ForcingJet N ell D.domain D.samples vp P₁) (jq : ForcingJet N ell D.domain D.samples vq P₂) :
+    let R := (ob : M → X) ∘ (e.symm : X → M)
+    let rows := quarticFoldedSourceRows j ka kb kc e ob D.label 2 mask
+    let rate := foldedPhysicalSeedRate j N T cut R₁ R₂ R₃ 2
+    let out := D.withFoldedSeed rows rate h δ τ 2
+    let prices := rate.stageRates base τ
+    let seedBudget := (prices.seed:ℝ)*h^(-prices.seedLoss)*δ^(-3*(2:ℝ)/2)
+    let testCost := (2:ℝ)^N*(‖Lre‖*P₁+‖Lim‖*P₂)
+    let source := integerReturnTestedSource D.domain out.forcing vp vq Lre Lim
+    ContDiffOn ℝ ∞ R D.domain → MapsTo R D.domain U →
+    (∀ z ∈ D.samples, ∀ k, 1 ≤ k → k ≤ N+1 → ‖iteratedFDeriv ℝ k R z‖ ≤ (T:ℝ)^k) →
+    FullVelocityJetTable pa ob N ell U (R '' D.samples) a → R₁.Pays h δ τ 0 (∑ l,a l) →
+    FullVelocityJetTable pb ob N ell U (R '' D.samples) b → R₂.Pays h δ τ 1 (∑ l,b l) →
+    (∀ l, ForcingJet N ell U (R '' D.samples) (fun z ↦ (fullIntegerVelocityOperators pc ob z (some l)).1) (c l) ∧
+      ForcingJet N ell U (R '' D.samples) (fun z ↦ (fullIntegerVelocityOperators pc ob z (some l)).2) (c l)) →
+    R₃.Pays h δ τ 2 (∑ l,c l) →
+    out.forcing = rows ∧ out.label = D.label ∧ 0 < out.seed ∧ out.seed ≤ seedBudget ∧
+      ContDiff ℝ ∞ source ∧ tsupport source ⊆ D.outerBody ∧ HasCompactSupport source ∧
+      (∀ j ≤ N, ∀ z ∈ tsupport source, (d:ℝ)^j*‖iteratedFDeriv ℝ j source z‖ ≤
+        ((d:ℝ)/ell)^j*(testCost*seedBudget)) ∧
+      (∀ j ≤ N, ∀ z ∈ tsupport source, (d:ℝ)^j*‖iteratedFDeriv ℝ j source z‖ ≤
+        (max 1 ((d:ℝ)/ell))^N*(testCost*seedBudget)) := by
+  intro R rows rate out prices seedBudget testCost source reg maps transition first firstPaid second secondPaid modes modePaid
+  obtain ⟨sameRows,sameLabel,positive,input,bound⟩ :=
+    elected_fourth_word_from_zero_mean_modes D j ka kb kc e ob he mask N ell one U openU target openΩ inside
+      a b c T P cutoff off cut R₁ R₂ R₃ base hh small hδ hτ maskPaid mean
+      reg maps transition first firstPaid second secondPaid modes modePaid
+  have tested := integerReturnInput_tested_source_jets D.domain D.samples D.outerBody openΩ inside compact.isClosed
+    body ell d N out.seed positive.le out.forcing input vp vq Lre Lim P₁ P₂ jp jq
+  have cost0 : 0 ≤ testCost := mul_nonneg (by positivity)
+    (add_nonneg (mul_nonneg (norm_nonneg _) jp.budget.2.1) (mul_nonneg (norm_nonneg _) jq.budget.2.1))
+  have testBound : ‖Lre‖*((2:ℝ)^N*out.seed*P₁)+‖Lim‖*((2:ℝ)^N*out.seed*P₂) ≤ testCost*seedBudget := by
+    calc
+      _ = testCost*out.seed := by dsimp only [testCost]; ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left bound cost0
+  obtain ⟨smooth,support,exactWidth,allWidths⟩ := tested
+  refine ⟨sameRows,sameLabel,positive,bound,smooth,support,compact.of_isClosed_subset isClosed_closure support,?_,?_⟩
+  · intro k hk z hz
+    exact (exactWidth k hk z hz).trans (mul_le_mul_of_nonneg_left testBound
+      (pow_nonneg (div_nonneg d.property.le ell.property.le) k))
+  · intro k hk z hz
+    exact (allWidths k hk z hz).trans (mul_le_mul_of_nonneg_left testBound
+      (pow_nonneg (zero_le_one.trans (le_max_left 1 ((d:ℝ)/ell))) N))
+
 end Elected
 
 /-- A cutoff selected on cells of size h to the power of its geometric
@@ -824,6 +885,7 @@ theorem exists_seed_feedback_parameters (n r : ℕ) :
 
 #print axioms elected_folded_word_from_velocity_tables
 #print axioms elected_fourth_word_from_zero_mean_modes
+#print axioms elected_fourth_word_tested_source_jets
 #print axioms normalized_fourth_seed_fee
 #print axioms forcingSeed_observed_mixed_weight_mass
 #print axioms quarticFoldedSourceRows_prepaid_seed

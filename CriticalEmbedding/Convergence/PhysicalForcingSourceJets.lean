@@ -941,6 +941,80 @@ theorem integerReturnInput_zero_or_positive {S : Type*} [NormedAddCommGroup S] [
       norm_le_zero_iff.mp (lower.2.trans (le_of_not_gt positive))⟩
   · exact paid.2.2.1 y hy hit
 
+/-- Apply the real and imaginary incoming stress rows to the actual test fields
+on the solving chart. The original rows already contain their spatial mask. -/
+def integerReturnTestedSource {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
+    (Ω : Set X) (T : (X → StrongDual ℝ S) × (X → StrongDual ℝ S))
+    (p q : X → S) (R I : ℝ →L[ℝ] ℂ) : X → ℂ := by
+  classical
+  exact Ω.indicator (fun x ↦ R (T.1 x (p x)) + I (T.2 x (q x)))
+
+/-- Pay the physical scalar source read at the oscillator radius. Its zero
+extension is smooth, and its support lies in the original closed source body.
+The first estimate retains the cost of each derivative order. The second
+supplies the common finite-order price for a Schwartz seminorm rectangle. -/
+theorem integerReturnInput_tested_source_jets {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
+    (Ω Z K : Set X) (opened : IsOpen Ω) (inside : Z ⊆ Ω) (closed : IsClosed K) (body : K ⊆ Z)
+    (ell d : Pos) (N : ℕ) (u : ℝ) (hu : 0 ≤ u)
+    (T : (X → StrongDual ℝ S) × (X → StrongDual ℝ S)) (paid : IntegerReturnInput Ω Z K ell N u T)
+    (p q : X → S) (R I : ℝ →L[ℝ] ℂ) (P Q : ℝ)
+    (jp : ForcingJet N ell Ω Z p P) (jq : ForcingJet N ell Ω Z q Q) :
+    let source := integerReturnTestedSource Ω T p q R I
+    let price := ‖R‖*((2:ℝ)^N*u*P) + ‖I‖*((2:ℝ)^N*u*Q)
+    ContDiff ℝ ∞ source ∧ tsupport source ⊆ K ∧
+      (∀ j ≤ N, ∀ x ∈ tsupport source, (d:ℝ)^j*‖iteratedFDeriv ℝ j source x‖ ≤
+        ((d:ℝ)/(ell:ℝ))^j*price) ∧
+      (∀ j ≤ N, ∀ x ∈ tsupport source, (d:ℝ)^j*‖iteratedFDeriv ℝ j source x‖ ≤
+        (max 1 ((d:ℝ)/(ell:ℝ)))^N*price) := by
+  classical
+  intro source price
+  have left : ForcingJet N ell Ω Z T.1 u :=
+    ⟨paid.1,paid.1.of_le (by simp),hu,fun j hj x hx ↦ (paid.2.2.2 j hj x hx).1⟩
+  have right : ForcingJet N ell Ω Z T.2 u :=
+    ⟨paid.2.1,paid.2.1.of_le (by simp),hu,fun j hj x hx ↦ (paid.2.2.2 j hj x hx).2⟩
+  let ev : StrongDual ℝ S →L[ℝ] S →L[ℝ] ℝ := ContinuousLinearMap.id ℝ (StrongDual ℝ S)
+  have one : ‖ev‖ ≤ 1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro t
+    change ‖t‖ ≤ 1*‖t‖
+    rw [one_mul]
+  have measured := ForcingJet.add opened inside
+    (ForcingJet.linear opened inside R (ForcingJet.bilinear opened inside ev one left jp))
+    (ForcingJet.linear opened inside I (ForcingJet.bilinear opened inside ev one right jq))
+  have charged : ForcingJet N ell Ω Z source price := by
+    apply ForcingJet.congr opened inside measured
+    intro x hx
+    change Ω.indicator (fun y ↦ R (T.1 y (p y)) + I (T.2 y (q y))) x = _
+    exact Set.indicator_of_mem hx _
+  have supported : tsupport source ⊆ K := by
+    apply closure_minimal _ closed
+    intro x nonzero
+    by_contra hx
+    apply nonzero
+    by_cases here : x ∈ Ω
+    · obtain ⟨re,im⟩ := paid.2.2.1 x here hx
+      simp [source,integerReturnTestedSource,here,re,im]
+    · simp [source,integerReturnTestedSource,here]
+  have smooth : ContDiff ℝ ∞ source := by
+    apply contDiff_iff_contDiffAt.2
+    intro x
+    by_cases here : x ∈ Ω
+    · exact charged.smooth.contDiffAt (opened.mem_nhds here)
+    · have exterior : x ∉ tsupport source := fun hx ↦ here (inside (body (supported hx)))
+      have zero : ContDiffAt ℝ ∞ (0 : X → ℂ) x := contDiffAt_const
+      exact zero.congr_of_eventuallyEq (notMem_tsupport_iff_eventuallyEq.mp exterior)
+  refine ⟨smooth,supported,?_,?_⟩
+  · intro j hj x hx
+    calc
+      _ = ((d:ℝ)/(ell:ℝ))^j*((ell:ℝ)^j*‖iteratedFDeriv ℝ j source x‖) := by
+        rw [div_pow]
+        field_simp [ell.property.ne'] <;> ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left (charged.budget.2.2 j hj x (body (supported hx)))
+        (pow_nonneg (div_nonneg d.property.le ell.property.le) _)
+  · have moved : ForcingJet N d Ω Z source ((max 1 ((d:ℝ)/(ell:ℝ)))^N*price) :=
+      charged.change_width le_rfl Subset.rfl Subset.rfl
+    exact fun j hj x hx ↦ moved.budget.2.2 j hj x (body (supported hx))
+
 /-- The zero coefficient of an ordered Gram on its original left and right slots. -/
 private theorem gramMean_slots {A B : QuarticWeight n M} {pa : WeightCarrierTable A}
     {pb : WeightCarrierTable B} (ka : LiftedWeightCarriers pa Label) (kb : LiftedWeightCarriers pb Label)
@@ -1026,6 +1100,7 @@ theorem quarticFourth_zero_mode_jet {A B C : QuarticWeight n M} {pa : WeightCarr
   exact quarticFourth_zero_mean_independent ka kb kc ob he z (inside h) primaryMean nonzero 0 contMDiff_const
 
 #print axioms exists_mixedWord_feedback_forcing_envelopes
+#print axioms integerReturnInput_tested_source_jets
 #print axioms exists_mixedWord_forcingEnvelope_prices
 #print axioms fullVelocityJetTable_earlier_stage
 #print axioms forcingResonancePrice_le_count

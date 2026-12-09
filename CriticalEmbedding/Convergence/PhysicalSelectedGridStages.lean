@@ -990,6 +990,48 @@ local notation "receiptₘ" => MaterialGridReturn j β basis base φₘ λₘ r 
 quartic. At a corrected node the only profile information requested
 is its membership in the original compact menu and its scale factor.
 The derivative constants were purchased at the common maximal order. -/
+theorem PrimaryChirpedMenu.exists_selected_quartic_with_zero_cubic_mean
+    (stencil : ∀ a x, x ∈ tsupport (base.atlas.part a) → gridCardinalStencil (nativeChart (base.chart a) (o a) b x) ⊆ box)
+    (mesh : (b:ℝ) ≤ 1)
+    (fit : ∀ y, y = blockExponent r ∨ y = blockExponent r+2*(Pₘ).β → Real.sqrt (base.amplitude^y) ≤ b)
+    (width : base.exponent = blockExponent r+2*(Pₘ).β) (small : base.amplitude ≤ capₘ)
+    (carried : ∀ a, tsupport (base.atlas.part a) ⊆ base.window a)
+    (x : Fin N → ℝ) (radius : ∀ t, ((materialₘ (rule.node t)).width:ℝ) = Real.sqrt (base.amplitude^(x t)))
+    (bands : ∀ t, x t = blockExponent r ∨ x t = blockExponent r+2*(Pₘ).β)
+    (membership : ∀ t, coordinate (rule.node t) ∈ menu.parameters)
+    (sizes : ∀ t, (spatial (rule.node t):ℝ) ∈ menu.kernelWidth)
+    (factors : ∀ t, |factor (rule.node t)| ≤ 1)
+    (frequency : ∀ t, ‖ξ (rule.node t)‖ ≤ freq₀)
+    (firstData : sourceₘ Uₘ Uₘ 0)
+    (secondWords : ∀ s : stageₘ 0 Uₘ Uₘ, receiptₘ s → SelectedMaterialGridWords j β basis base φₘ λₘ
+      r m rawRates rawₘ o b box Uₘ coverₘ (s.output j β basis) Uₘ 1)
+    (thirdData : ∀ (s : stageₘ 0 Uₘ Uₘ) (t : stageₘ 1 (s.output j β basis) Uₘ),
+      receiptₘ s → receiptₘ t → (t.output j β basis).weight.mean = 0 →
+      let T := mixedFourthZeroTensor Lₘ Uₘ (s.output j β basis) (t.output j β basis)
+      let A₀ := (base.amplitude^(blockExponent r))^(-3:ℝ)*base.amplitude^(-(blockExponent r/32))
+      let w : Pos := ⟨Real.sqrt (base.amplitude^(blockExponent r)),Real.sqrt_pos.2 (Real.rpow_pos_of_pos base.positive _)⟩
+      let rate := quarticGramSeedRate (order 2) ((bookₘ).2 0) ((bookₘ).2 1) ((bookₘ).2 2) 2
+      (∀ a z, z ∈ (Lₘ).obs a → ∃ O : Set X, IsOpen O ∧ z ∈ O ∧ O ⊆ ((Lₘ).chart a).target ∧
+        ForcingJet (order 2) w O {z} (A₀⁻¹ • chartTensorField ((Lₘ).chart a) T.val)
+          ((rate.coefficient:ℝ)*base.amplitude^(blockExponent r/64))) →
+      (∀ ob : OpenPartialHomeomorph M X, ob ∈ maximalAtlas IM ∞ M →
+        ContDiffOn ℝ ∞ (A₀⁻¹ • chartTensorField ob T.val) ob.target) →
+      Nonempty (sourceₘ (s.output j β basis) (t.output j β basis) 2))
+    (block : TransferBlock) :
+    let total := earlyMixedTotals (κ := Key) (q := q) j β basis base.atlas winₘ m d Rₘ cₘ N K₀ E₀
+    (4*total.1 ≤ block.velocityPrice ∧ 4*total.2+2^m*(10*total.1^2) ≤ block.comparisonPrice) →
+    ∃ pack : QuarticPacketFamily n M, pack.field 0 = (rule.weightField (FixedGaussianMaterial.family materialₘ) wₘ).field ∧
+      pack.mean 2 = 0 ∧ ∀ a z, z ∈ (Lₘ).obs a → Nonempty (QuarticPacketPrices pack (Lₘ).demand (Lₘ).reference ((Lₘ).chart a) z block m
+        (Real.sqrt base.amplitude) (Lₘ).σ base.amplitude (Lₘ).δ) := by
+  exact exists_fixedMoment_selected_quartic_with_zero_cubic_mean j β basis r m rawRates o b box base materialₘ rule other oldWave
+    cut₀ shape₀ freq₀ rawFee prim stencil mesh fit width small carried x radius bands
+    (fun t ↦ menu.material_profile base (origin (rule.node t)) (center (rule.node t)) (ξ (rule.node t))
+      (spatial (rule.node t)) (target (rule.node t)) (windows (rule.node t)) (orderₘ+1)
+      (coordinate (rule.node t)) (membership t) (sizes t) (factor (rule.node t)) (factors t))
+    frequency firstData secondWords thirdData block
+
+/-- The full-supplier menu interface uses the selected words of its second
+supplier. Its fourth supplier consumes the two preceding physical returns. -/
 theorem PrimaryChirpedMenu.exists_selected_quartic
     (stencil : ∀ a x, x ∈ tsupport (base.atlas.part a) → gridCardinalStencil (nativeChart (base.chart a) (o a) b x) ⊆ box)
     (mesh : (b:ℝ) ≤ 1)
@@ -1012,15 +1054,17 @@ theorem PrimaryChirpedMenu.exists_selected_quartic
     ∃ pack : QuarticPacketFamily n M, pack.field 0 = (rule.weightField (FixedGaussianMaterial.family materialₘ) wₘ).field ∧
       ∀ a z, z ∈ (Lₘ).obs a → Nonempty (QuarticPacketPrices pack (Lₘ).demand (Lₘ).reference ((Lₘ).chart a) z block m
         (Real.sqrt base.amplitude) (Lₘ).σ base.amplitude (Lₘ).δ) := by
-  exact exists_fixedMoment_selected_quartic j β basis r m rawRates o b box base materialₘ rule other oldWave
-    cut₀ shape₀ freq₀ rawFee prim stencil mesh fit width small carried x radius bands
-    (fun t ↦ menu.material_profile base (origin (rule.node t)) (center (rule.node t)) (ξ (rule.node t))
-      (spatial (rule.node t)) (target (rule.node t)) (windows (rule.node t)) (orderₘ+1)
-      (coordinate (rule.node t)) (membership t) (sizes t) (factor (rule.node t)) (factors t))
-    frequency firstData secondData thirdData block
+  intro total budget
+  obtain ⟨pack,first,_,prices⟩ :=
+    PrimaryChirpedMenu.exists_selected_quartic_with_zero_cubic_mean j β basis r m rawRates o b box
+      menu base origin center ξ spatial target windows coordinate factor rule other oldWave freq₀ rawFee prim
+      stencil mesh fit width small carried x radius bands membership sizes factors frequency firstData
+      (fun s hs ↦ (secondData s hs).some.word) (fun s t hs ht _ _ _ ↦ thirdData s t hs ht) block budget
+  exact ⟨pack,first,prices⟩
 
 end FiniteMenu
 
+#print axioms PrimaryChirpedMenu.exists_selected_quartic_with_zero_cubic_mean
 #print axioms PrimaryChirpedMenu.exists_selected_quartic
 
 #print axioms selectedGrid_physical_principal_sum
