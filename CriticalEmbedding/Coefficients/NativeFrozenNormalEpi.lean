@@ -49,8 +49,10 @@ theorem restricted_surjective (L : U →L[ℝ] G) (N : V →L[ℝ] S) (iL : Inje
   obtain ⟨A,hA⟩ := comp_read_onto L iL (r.toContinuousLinearMap.comp T)
   refine ⟨A,?_⟩
   change N.comp (A.comp L)=T
+  change A.comp L = r.toContinuousLinearMap.comp T at hA
   rw [hA]
-  ext v
+  apply ContinuousLinearMap.ext
+  intro v
   exact DFunLike.congr_fun hr (T v)
 
 theorem ae_full_restricted_table
@@ -185,7 +187,9 @@ private theorem sourceChart (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i))
   let U := target ∩ (fun y => (B y).comp R) ⁻¹' {A | IsUnit A}
   have hU : IsOpen U := (smooth.clm_comp contDiffOn_const).continuousOn.isOpen_inter_preimage
     (isOpen_extChartAt_target (I := I) c) Units.isOpen
-  have one : (B y₀).comp R=1 := by ext f; exact right f
+  have one : (B y₀).comp R=1 := by
+    apply ContinuousLinearMap.ext
+    exact right
   have memU : y₀∈U := ⟨mem,by change IsUnit ((B y₀).comp R); rw [one]; exact isUnit_one⟩
   let F := fun y => (stepMap (B y) R).comp (B y₀).ker.subtypeL
   refine ⟨U,hU,memU,(fun _ hy => hy.1),F,?_,?_⟩
@@ -217,6 +221,7 @@ def normalRead (P : Param) (x : M) : Old x →L[ℝ] Nrm x :=
 def Good (P : Param) (x : M) (s : Icc lo hi) : Prop :=
   ∀ y : Nrm x, ∃ Q : Old x, Hold (x,0,s) Q=0 ∧ normalRead D f P x Q=y
 
+include b in
 /-- Every material point has an open neighborhood on which the same
 ambient parameter gives a surjection onto every true normal fiber,
 outside a parameter null set. -/
@@ -309,6 +314,7 @@ theorem neighborhood_good [BoundarylessManifold I M] (large : 4≤n)
   rw [eqx,hp] at hv
   exact hv
 
+include b in
 /-- Compactness turns the local projected rank tests into one common
 election over the entire material manifold, including all components. -/
 theorem ae_good [BoundarylessManifold I M] (large : 4≤n)
@@ -320,9 +326,9 @@ theorem ae_good [BoundarylessManifold I M] (large : 4≤n)
       Good D raw z m ρ θ d ds δ C code ε f (parameters D t) x s := by
   classical
   choose U hU memU good using neighborhood_good b D raw z m ρ θ d ds δ C code ε f large hf hd hs onto hmap inj s
-  obtain ⟨S,cover⟩ := isCompact_univ.elim_finite_subcover U hU
+  obtain ⟨centers,cover⟩ := isCompact_univ.elim_finite_subcover U hU
     (fun x _ => mem_iUnion.mpr ⟨x,memU x⟩)
-  have allGood := ae_all_iff.mpr (fun c : S => good c.val)
+  have allGood := ae_all_iff.mpr (fun c : centers => good c.val)
   filter_upwards [allGood] with t ht
   intro x
   obtain ⟨c,hs'⟩ := mem_iUnion.mp (cover (mem_univ x))
@@ -352,8 +358,11 @@ theorem heldProjection_spec (k : Marks) (onto : Surjective (Hold k)) (Q : Old k.
   let R := originalHeldLift g D raw z m ρ θ d ds δ C code ε k
   have h := HeldSplitting.lift_spec (stressMetricCLM g k.1) (Hold k) (stressMetricForm_pos g k.1) onto (Hold k Q)
   change Hold k (Q-R (Hold k Q))=0 ∧ ∀ w, Hold k w=0 → stressMetricCLM g k.1 (Q-(Q-R (Hold k Q))) w=0
-  exact ⟨by rw [map_sub,show Hold k (R (Hold k Q))=Hold k Q from h.1,sub_self],
-    by simpa only [sub_sub_cancel] using h.2⟩
+  refine ⟨by rw [map_sub,show Hold k (R (Hold k Q))=Hold k Q from h.1,sub_self],?_⟩
+  intro w hw
+  rw [sub_sub_cancel]
+  change stressMetricCLM g k.1 (HeldSplitting.lift (stressMetricCLM g k.1) (Hold k) (Hold k Q)) w = 0
+  exact h.2 w hw
 
 /-- The enlarged moving map before angular polynomial approximation.
 Its target is the normal space of the original reference immersion. -/
@@ -497,3 +506,4 @@ theorem original_normal_epimorphism [BoundarylessManifold I M] (sf : OldLine n �
 #print axioms original_normal_epimorphism
 
 end CriticalEmbedding.Coefficients.FlagStarRows.FrozenNormal
+
