@@ -316,6 +316,32 @@ variable {Reg Label Donor Copy : Type*} [Fintype Label] [Fintype Donor] [Fintype
 local notation "Win" => Window Reg Label Donor Copy n d₀ (criticalDim n)
 local notation "Model" => X →L[ℝ] X →L[ℝ] Q
 
+/-- The transported reader absorbs the projection onto the normal space of
+the updated graph because the polar operator takes its values there. -/
+theorem terminalCarrierReader_absorbs (w : Win) (f : OldFrame n (criticalDim n) q)
+    (hμ : 0 < w.μ) (y : X) : (terminalCarrierReader w f y).comp
+      (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w f y := by
+  let N := firstJetNormal (fderiv ℝ (w.old+w.Z) y)
+  let T := actualPolarOperator N.starProjection (firstJetNormal (fderiv ℝ w.old y)).starProjection
+  have fixed : N.starProjection.comp T = T := by
+    apply ContinuousLinearMap.ext
+    intro z
+    apply Submodule.starProjection_eq_self_iff.mpr
+    dsimp only [T]
+    rw [actualPolarOperator_eq_compression_formula]
+    exact SetLike.coe_mem _
+  have self : N.starProjection.adjoint = N.starProjection :=
+    (isSelfAdjoint_starProjection N).adjoint_eq
+  have pull := congrArg (fun B : Y →L[ℝ] Y ↦ B.adjoint) fixed
+  rw [ContinuousLinearMap.adjoint_comp,self] at pull
+  have update : w.old+w.μ • (w.μ⁻¹ • w.Z) = w.old+w.Z := by
+    rw [smul_smul,mul_inv_cancel₀ hμ.ne',one_smul]
+  unfold terminalCarrierReader terminalReader
+  rw [update]
+  apply ContinuousLinearMap.ext
+  intro z
+  exact congrArg (f.reader w.C y) (congrArg (fun B : Y →L[ℝ] Y ↦ B z) pull)
+
 /-- Read the old shape table from the actual residual, model and terminal
 reader. The reference Hessian is the separate N+2 purchase, while the old
 column and normalized row are both at order N. -/
@@ -332,7 +358,8 @@ theorem terminalReferenceRowMaterials (w : Win) (f : OldFrame n (criticalDim n) 
     (model : JetBudget J nativeScale w.domain w.observations (terminalShapeModel w f) Smodel)
     (reader : JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w f) V)
     (absorbs : ∀ y ∈ w.domain, (terminalCarrierReader w f y).comp
-      (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w f y)
+      (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w f y :=
+      fun y _ ↦ terminalCarrierReader_absorbs w f hμ y)
     (frameReg : ContDiffOn ℝ ∞ (terminalCarrierFrame w f) Ω)
     (strengthReg : ContDiffOn ℝ ∞ (terminalHeldStrength f w.C) Ω)
     (frameTable : JetBudget J nativeScale w.domain w.observations (terminalCarrierFrame w f) F₀)
@@ -376,14 +403,15 @@ theorem exists_terminal_sourceRowGeometry (A : BufferedScalarAtlas ι n M) (g : 
     ∃ α radius R₀ framePrice : ℝ, 0 < α ∧ 0 < radius ∧ radius ≤ 1 ∧ 0 ≤ R₀ ∧ 0 ≤ framePrice ∧
     ∀ (w : Win) (f : OldFrame n (criticalDim n) q) (J : ℕ), 1 ≤ J → N ≤ J →
       IsOpen w.domain → w.observations ⊆ w.domain → ∀ hs : (w.scale : ℝ) ≤ 1,
-      0 < w.μ → w.μ ≤ 1 → ∀ (K₀ KC : ℝ),
+      ∀ hμ : 0 < w.μ, w.μ ≤ 1 → ∀ (K₀ KC : ℝ),
       let fee := K₀/w.C^2+KC*(w.eOld+w.t+w.μ)
       fee ≤ α/2 → fee ≤ Emax →
       JetBudget J nativeScale w.domain w.observations (shapeResidual w f) fee →
       JetBudget J nativeScale w.domain w.observations (terminalShapeModel w f) Smodel →
       JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w f) R →
-      (∀ y ∈ w.domain, (terminalCarrierReader w f y).comp
-        (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w f y) →
+      ∀ (absorbs : ∀ y ∈ w.domain, (terminalCarrierReader w f y).comp
+        (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w f y :=
+        fun y _ ↦ terminalCarrierReader_absorbs w f hμ y),
       (∀ y ∈ w.observations, terminalShapeModel w f y ∈ models) →
       ∀ (i : ι) (c : ι → X), c i = w.center → ∀ (Ω Z : Set X), IsOpen Ω → Z ⊆ Ω →
       Ω ⊆ w.observations → Ω ⊆ A.observationSet c w.scale i → ∀ oldChart : X → Y,
@@ -414,7 +442,7 @@ theorem exists_terminal_sourceRowGeometry (A : BufferedScalarAtlas ι n M) (g : 
   obtain ⟨ρmap,R₀,Fprice,hρm,hρm1,hR₀,hFp,build⟩ :=
     exists_physicalSourceRow_prices (q := q) A m N L a Hf F₀ E₀ R (Emax+Smodel) ha hF₀ hE₀
   refine ⟨α,min ρmap ρshape,R₀,Fprice,hα,lt_min hρm hρs,(min_le_left ..).trans hρm1,hR₀,hFp,?_⟩
-  intro w f J hJ order domain obs hs hμ hμ1 K₀ KC fee small budget residual model reader absorbs contains
+  intro w f J hJ order domain obs hs hμ hμ1 K₀ KC fee small budget residual model reader _ contains
     i c center Ω Z hopen sampled inside observed oldChart old F hF installed relative lowRef frameReg strengthReg
     frameTab strengthTab blocks r p ρ hm source low b hbuf ell Δ eb ed hess Fbar G frame S _ _ _ j
   have hb : 0 < b := mul_pos p.width_pos (Real.rpow_pos_of_pos p.positive _)
@@ -422,15 +450,17 @@ theorem exists_terminal_sourceRowGeometry (A : BufferedScalarAtlas ι n M) (g : 
     (Real.rpow_le_one p.positive.le p.small.le (blocks r).ε_pos.le)
   let σ := (w.scale : ℝ)*w.μ
   let D := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
-  have sh := install w f J hJ domain obs hs hμ hμ1 K₀ KC small residual reader absorbs contains i c center Ω
+  have sh := install w f J hJ domain obs hs hμ hμ1 K₀ KC small residual reader
+    (fun y _ ↦ terminalCarrierReader_absorbs w f hμ y) contains i c center Ω
     hopen inside observed oldChart old F p.position hF p.smooth installed relative (low.trans (min_le_right ..))
     (fun y hy ↦ lowRef i y (observed hy)) (blocks r).grade b hb hbuf D
   have hess' : ∀ k ≤ N, ∀ x ∈ Ω, b^(k-1)*‖iteratedFDeriv ℝ k (ShapeResponse.rawHessian
       (nativePosition (F ∘ ((A.chart i).symm : X → M)) w.center w.scale)) x‖ ≤ Hf := by
     simpa only [center] using hess
   have base := terminalReferenceRowMaterials w f J N order hopen inside domain obs hμ hb.le hb1 oldChart
-    (F ∘ ((A.chart i).symm : X → M)) old installed K₀ KC Smodel R F₀ E₀ Hf residual model reader absorbs
-    frameReg strengthReg frameTab strengthTab hess'
+    (F ∘ ((A.chart i).symm : X → M)) old installed K₀ KC Smodel R F₀ E₀ Hf residual model reader
+    (frameReg := frameReg) (strengthReg := strengthReg) (frameTable := frameTab)
+    (strengthTable := strengthTab) (hessian := hess')
   let oldG := nativePosition (F ∘ ((A.chart i).symm : X → M)) (c i) w.scale
   have inputs : PhysicalReferenceRowMaterials b w.μ oldG (terminalCarrierFrame w f) (terminalHeldStrength f w.C)
       Ω N Hf F₀ E₀ R (Emax+Smodel) := by
