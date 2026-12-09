@@ -108,7 +108,7 @@ private theorem angular_failure_branch_eligible_product_aux
     exact fun x y h => funext fun i => hi (z i) (hzi i) (c.injective (congrFun h i))
   · intro y hy
     obtain ⟨hyU,_,L,B,hL,hR⟩ := hpair y hy
-    refine orderedFailure_of_original_bases W C P row e he L B hL hR ?_ (fun i => hbad _ (hsub (hyU i)))
+    refine orderedFailure_of_original_bases W C P _ e row he L B hL hR ?_ (fun i => hbad _ (hsub (hyU i)))
     intro i h
     apply (hu' (hyU i)).2
     intro k
