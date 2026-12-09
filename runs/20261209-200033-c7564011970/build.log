@@ -1,0 +1,103 @@
+$ lake build CriticalEmbedding.Coefficients.OrientationChartRefinement
+[exit=0 duration=3.18s]
+⚠ [3146/3149] Replayed CriticalEmbedding.Coefficients.IntegralOrientationCover
+warning: CriticalEmbedding/Coefficients/IntegralOrientationCover.lean: imports `Mathlib.Topology.Covering.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/IntegralOrientationCover.lean: imports `Mathlib.Topology.Instances.Int` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/IntegralOrientationCover.lean: imports `Mathlib.Algebra.Group.Int.Units` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/IntegralOrientationCover.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/IntegralOrientationCover.lean:56:34: This simp argument is unused:
+  zsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/Coefficients/IntegralOrientationCover.lean:58:24: This simp argument is unused:
+  zsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/Coefficients/IntegralOrientationCover.lean:107:11: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: CriticalEmbedding/Coefficients/IntegralOrientationCover.lean:216:0: 'CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas.isCoveringMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/IntegralOrientationCover.lean:217:0: 'CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas.chart_reads' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/IntegralOrientationCover.lean:218:0: 'CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas.continuous_deck' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/IntegralOrientationCover.lean:219:0: 'CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas.deck_primitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/IntegralOrientationCover.lean:220:0: 'CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas.twoPointFiber' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3147/3149] Replayed CriticalEmbedding.Coefficients.OrientationCoverNaturality
+info: CriticalEmbedding/Coefficients/OrientationCoverNaturality.lean:115:0: 'CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas.continuous_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/OrientationCoverNaturality.lean:116:0: 'CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas.comparisonHomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/OrientationCoverNaturality.lean:117:0: 'CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas.comparison_deck' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/OrientationCoverNaturality.lean:118:0: 'CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas.pulled' depends on axioms: [Quot.sound]
+⚠ [3148/3149] Replayed CriticalEmbedding.Coefficients.OrientationTotalPullback
+warning: CriticalEmbedding/Coefficients/OrientationTotalPullback.lean:95:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas.pullback_deck_square`:
+  [TopologicalSpace B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: CriticalEmbedding/Coefficients/OrientationTotalPullback.lean:101:0: 'CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas.pullbackHomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/OrientationTotalPullback.lean:102:0: 'CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas.pullback_deck_commutes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3149/3149] Replayed CriticalEmbedding.Coefficients.OrientationChartRefinement
+warning: CriticalEmbedding/Coefficients/OrientationChartRefinement.lean:21:56: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CriticalEmbedding/Coefficients/OrientationChartRefinement.lean:26:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas.chart_overlap_from_mark`:
+  [TopologicalSpace B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Build completed successfully (3149 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=3.97s]
+@CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas.realized_refinement : ∀ {X : Type u_1} {B : Type u_2}
+  {I : Type u_3} {J : Type u_4} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace B] {L : X → Type u_5}
+  [inst_2 : (x : X) → AddCommGroup (L x)] {N : B → Type u_6} [inst_3 : (x : B) → AddCommGroup (N x)]
+  (S : CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas L) (μ : B → X) (cm : Continuous μ)
+  (h : (x : B) → L (μ x) ≃+ N x) (V : J → Set B) (op : ∀ (i : J), IsOpen (V i)) (anchor : B → J)
+  (covers : ∀ (x : B), x ∈ V (anchor x)) (r : J → (x : B) → N x ≃+ ℤ)
+  (signs :
+    ∀ (i : I) (j : J) (x : B),
+      μ x ∈ S.domain i → x ∈ V j → ∀ᶠ (y : B) in nhds x, S.readIn μ h r i j y = S.readIn μ h r i j x),
+  ∃ e,
+    (∀ (a : S.PullbackTotal μ), (S.refined μ h V op anchor covers r signs).proj (e a) = (↑a).1) ∧
+      (∀ (a : S.PullbackTotal μ), e (S.pullbackNeg μ a) = (S.refined μ h V op anchor covers r signs).deck (e a)) ∧
+        ∀ (a : S.PullbackTotal μ),
+          ⟨(S.refined μ h V op anchor covers r signs).proj (e a),
+              ↑((S.refined μ h V op anchor covers r signs).primitive (e a))⟩ =
+            ⟨(↑a).1, (h (↑a).1) ↑((S.pulled μ cm).primitive (S.baseChangeInverse μ cm a))⟩
+'CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas.realized_refinement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
