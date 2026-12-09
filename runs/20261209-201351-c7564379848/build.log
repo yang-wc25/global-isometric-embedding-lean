@@ -1,0 +1,28 @@
+$ lake build CriticalEmbedding.Coefficients.CarrierGridFilling
+[exit=0 duration=3.54s]
+⚠ [3155/3155] Replayed CriticalEmbedding.Coefficients.CarrierGridFilling
+warning: CriticalEmbedding/Coefficients/CarrierGridFilling.lean: imports `Mathlib.Algebra.Category.ModuleCat.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/CarrierGridFilling.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/CarrierGridFilling.lean:130:73: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Coefficients/CarrierGridFilling.lean:130:73: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Build completed successfully (3155 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=4.6s]
+CriticalEmbedding.Coefficients.CarrierGrid.differential_squared : ∀ (D : CriticalEmbedding.Coefficients.CarrierGrid)
+  (x : D.Grid), D.differential (D.differential x) = 0
+'CriticalEmbedding.Coefficients.CarrierGrid.differential_squared' depends on axioms: [propext, Quot.sound]
+CriticalEmbedding.Coefficients.CarrierGrid.prism_identity : ∀ (D : CriticalEmbedding.Coefficients.CarrierGrid) (m : ℕ)
+  (x : D.Grid), D.differential (D.prismGrid m x) + D.prismGrid m (D.differential x) = x - D.refineGrid m x
+'CriticalEmbedding.Coefficients.CarrierGrid.prism_identity' depends on axioms: [propext, Quot.sound]
+CriticalEmbedding.Coefficients.CarrierGrid.cycles_bound_of_rows : ∀ (D : CriticalEmbedding.Coefficients.CarrierGrid),
+  (∀ (s k : ℕ) (x : ↑(D.Cell s k)), D.RowCycle s k x → ∃ N, ∀ m ≥ N, ∃ y, (D.h s k) y = (D.refine m s k) x) →
+    ∀ (n : ℕ) (x : D.Grid), D.degree n x → D.differential x = 0 → ∃ y, D.degree (n + 1) y ∧ D.differential y = x
+'CriticalEmbedding.Coefficients.CarrierGrid.cycles_bound_of_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
