@@ -2604,6 +2604,59 @@ theorem exists_constructed_history_continuum_jet_remainder
     _ = cost (j,a)*(d^(degree+1)+d^j.val*(G.radius a d)^N) := by rw [←power]; ring
     _ ≤ _ := mul_le_mul_of_nonneg_left (add_le_add_left tail _) (pos _)
 
+/-- For a family with its actual power cutoff, the complete signed history
+has the physical Taylor order on a single interval of widths. The cutoff
+tail order is chosen before purchasing any observation derivatives. -/
+theorem exists_power_history_continuum_jet_remainder {ν : ℝ} (positive : 0 < ν) (small : ν < 1)
+    (radius : ∀ a (d : ℝ), 0 < d → G.radius a d = d^ν)
+    (E : ∀ (j : Fin (degree+1)) (a : I), G.Coefficients a (input j))
+    (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ D.domain) :
+    let packet := fun (d : ℝ) ↦ fun z b l ↦ ∑ j : Fin (degree+1), d^j.val * (history j.val).2 z b l
+    ∃ r > 0, (∀ a, r ≤ (G.plan a).cap) ∧ ∀ m : ℕ, ∃ fee ≥ 0, ∀ d ∈ Ioc (0:ℝ) r,
+      let err := fun x : X ↦
+        let source := fun a ↦ (G.mother pol a).atNativeCenter x
+        (∑ a, (source a).transport (∫ y, (source a).physicalAmplitude (packet d) y d ∂(source a).nativeMeasure)) -
+          (D.readGlobalMeanTensor T x + ∑ l ∈ Finset.range (degree+1), d^l • D.materialMeanDifference A table T C l x)
+      ∀ z : D.domain, z.1 ∈ centers →
+      let src := fun a ↦ (G.mother pol a).atNativeCenter z.1
+      (∀ a, Integrable (fun y ↦ (src a).physicalAmplitude (packet d) y d) (src a).nativeMeasure) ∧
+      ContDiffAt ℝ ∞ err z.1 ∧ ∀ k ≤ m, ‖iteratedFDeriv ℝ k err z.1‖ ≤ fee*d^(degree+1) := by
+  classical
+  intro packet
+  obtain ⟨r,hr,cap,s,hs,buy⟩ := G.exists_constructed_history_continuum_jet_remainder pol T C degree E centers compact inside
+  have nonzero : ∀ᶠ d in 𝓝[>] (0:ℝ), d^ν ≠ 0 := by
+    filter_upwards [self_mem_nhdsWithin : Ioi (0:ℝ) ∈ 𝓝[>] (0:ℝ)] with d hd
+    exact (Real.rpow_pos_of_pos hd ν).ne'
+  obtain ⟨η,hη,flight⟩ := exists_gaussian_radius_width (ρ := fun d : ℝ ↦ d^ν) s hs
+    (gaussian_power_effective_radius small) nonzero
+  obtain ⟨N,hN⟩ := exists_nat_gt (((degree+1:ℕ):ℝ)/ν)
+  have order : ((degree+1:ℕ):ℝ) ≤ ν*(N:ℝ) := by
+    simpa only [mul_comm ν] using ((div_lt_iff₀ positive).mp hN).le
+  refine ⟨min r (min η 1),lt_min hr (lt_min hη one_pos),fun a ↦ (min_le_left ..).trans (cap a),?_⟩
+  intro m
+  obtain ⟨fee,hfee,paid⟩ := buy m N
+  refine ⟨fee*(1+(Fintype.card I : ℝ)),by positivity,?_⟩
+  intro d hd err z hz src
+  have limit := hd.2.trans (min_le_right ..)
+  have unit : d ≤ 1 := limit.trans (min_le_right ..)
+  have reach (a : I) : G.radius a d ∈ Ioc (0:ℝ) 1 ∧ |d/G.radius a d| ≤ s := by
+    rw [radius a d hd.1]
+    exact ⟨⟨Real.rpow_pos_of_pos hd.1 ν,Real.rpow_le_one hd.1.le unit positive.le⟩,
+      (flight d ⟨hd.1,limit.trans (min_le_left ..)⟩).2⟩
+  have term (a : I) : (G.radius a d)^N ≤ d^(degree+1) := by
+    rw [radius a d hd.1]
+    simpa only [Real.rpow_mul hd.1.le,Real.rpow_natCast] using
+      (Real.rpow_le_rpow_of_exponent_ge hd.1 unit order)
+  have tail : (∑ a, (G.radius a d)^N) ≤ (Fintype.card I : ℝ)*d^(degree+1) := calc
+    _ ≤ ∑ _a : I, d^(degree+1) := Finset.sum_le_sum (fun a _ ↦ term a)
+    _ = _ := by simp only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
+  obtain ⟨integrable,smooth,estimate⟩ := paid d ⟨hd.1,hd.2.trans (min_le_left ..)⟩ reach z hz
+  refine ⟨integrable,smooth,fun k hk ↦ (estimate k hk).trans ?_⟩
+  calc
+    _ ≤ fee*(d^(degree+1)+(Fintype.card I : ℝ)*d^(degree+1)) :=
+      mul_le_mul_of_nonneg_left (add_le_add_left tail _) hfee
+    _ = _ := by ring
+
 /-- Value remainder for the same full, signed intensity history. -/
 theorem exists_constructed_history_continuum_remainder
     (E : ∀ (j : Fin (degree+1)) (a : I), G.Coefficients a (input j))
