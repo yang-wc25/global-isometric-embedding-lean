@@ -111,7 +111,7 @@ theorem gaussian_mixed_moment (A Q : P × X → ℝ)
     obtain ⟨k,B,hB,h⟩ := product_exp_jet A Q a q i.val
     let J := N+k
     let C := B*(1+|L|)^k*((J.factorial : ℝ)*Real.exp (1+1/(2*«λ₀»)))
-    refine ⟨C, by dsimp [C]; exact add_pos_of_pos_of_nonneg zero_lt_one (Finset.sum_nonneg fun i _ => positive i), ?_⟩
+    refine ⟨C, by dsimp [C]; positivity, ?_⟩
     intro p hp y
     have hp' : ‖p‖ ≤ |L| := (paid p hp).trans (le_abs_self _)
     have xy : 1 + ‖(p,y)‖ ≤ (1+|L|)*(1+‖y‖) := by
@@ -135,7 +135,7 @@ theorem gaussian_mixed_moment (A Q : P × X → ℝ)
       _ = _ := by dsimp [C]; ring
   choose unit positive bound using single
   let C := 1 + ∑ i, unit i
-  refine ⟨C,by dsimp [C]; positivity,?_⟩
+  refine ⟨C, by dsimp [C]; exact add_pos_of_pos_of_nonneg zero_lt_one (Finset.sum_nonneg fun i _ => positive i), ?_⟩
   intro p hp y j hj
   let i : Fin (m+1) := ⟨j,by omega⟩
   apply (bound i p hp y).trans
@@ -549,7 +549,7 @@ theorem finite_polynomial_growing_tail (G : P → PolynomialMark J n N) (sg : Po
     ((ContinuousLinearMap.snd ℝ ℝ P).comp (ContinuousLinearMap.fst ℝ (ℝ × P) X)).hasTemperateGrowth
   have ordinate : Function.HasTemperateGrowth (fun t : T ↦ t.2) :=
     (ContinuousLinearMap.snd ℝ (ℝ × P) X).hasTemperateGrowth
-  have lift {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] (f : P → W) (hf : ContDiff ℝ ∞ f) :
+  have lift {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W] (f : P → W) (hf : ContDiff ℝ ∞ f) :
       Function.HasTemperateGrowth (fun t : T ↦ η (atMark t) • f (atMark t)) :=
     (η.hasCompactSupport.smul_right.hasTemperateGrowth (η.contDiff.smul hf)).comp prm
   let width := fun t : T ↦ (F (atMark t)).width
@@ -684,7 +684,8 @@ theorem comoving_growing_tail (G : (ℝ × X) → PolynomialMark J n N) (sg : Po
   let vec : Z := ((0,(1,-y)),0)
   let path := fun t : ℝ ↦ base+t • vec
   have path_eq (t : ℝ) : path t = ((ρ,(t,x+t • (-y))),y) := by
-    simp only [path, base, vec, Prod.smul_mk, Prod.mk_add_mk, smul_zero, add_zero, zero_add, smul_eq_mul, mul_one]
+    refine Prod.ext (Prod.ext (by simp [path, base, vec]) (Prod.ext (by simp [path, base, vec]) (by simp [path, base, vec])))
+      (by simp [path, base, vec])
   have cp : ContDiff ℝ ∞ path := contDiff_const.add (contDiff_id.smul contDiff_const)
   have eqLine : line ρ x y = E ∘ path := funext fun t ↦ (congrArg E (path_eq t)).symm
   have loc : E =ᶠ[𝓝 (path s)] f := by rw [path_eq]; exact coincide ρ _ hit y
@@ -702,7 +703,7 @@ theorem comoving_growing_tail (G : (ℝ × X) → PolynomialMark J n N) (sg : Po
     exact congrArg (fun L ↦ L (fun _ ↦ vec)) ((loc.iteratedFDeriv ℝ j).self_of_nhds).symm
   have vecBound : ‖vec‖ ≤ 1+‖y‖ := by
     dsimp only [vec]
-    rw [Prod.norm_mk, Prod.norm_mk, Prod.norm_mk, norm_zero, norm_one, norm_neg]
+    simp only [Prod.norm_mk, norm_zero, norm_one, norm_neg]
     exact max_le (max_le (by linarith [norm_nonneg y]) (max_le (by linarith [norm_nonneg y]) (by linarith))) (by linarith [norm_nonneg y])
   have normBound := (iteratedFDeriv ℝ j E (path s)).le_opNorm (fun _ ↦ vec)
   have price : ‖iteratedFDeriv ℝ j E (path s)‖ ≤ h^((k:ℝ)*ν)*(C*Real.exp (-(«λ₀»/2)*‖y‖^2)) := by
@@ -831,6 +832,7 @@ theorem MaterialPrimarySource.growing_window_native_integral (G : P → Polynomi
   obtain ⟨hit,observed,scalar,real,imag⟩ := placed y hy
   have ar := chartAmplitude_smooth x χ coordinate grade multi true false ρ hs
   have bi := chartAmplitude_smooth x χ coordinate grade multi true true ρ hs
+  dsimp only
   rw [L.gaussian_position_reading x.frequency (c true false ρ) (c true true ρ) hd z y u v θ
     chart hit observed real imag (ar.differentiable (by simp) y) (bi.differentiable (by simp) y),scalar]
   congr 1
@@ -908,6 +910,7 @@ theorem MaterialPrimarySource.growing_window_continuum_tail (G : P → Polynomia
         rw [read]
         change ‖x.weight*_ - x.weight*_‖ = ‖x.windowDifference χ coordinate grade multi u v ρ y‖
         rw [← mul_sub,PolynomialMark.windowDifference,hθ.2.width]
+        rfl
       rw [gap]
       simpa only [norm_iteratedFDeriv_zero] using paid hh hν (mark y θ) hθ.1 y 0 le_rfl
     have integrate := integral_mono_of_nonneg (ae_of_all _ (fun θ ↦ (show 0 ≤ err y θ from norm_nonneg _)))
