@@ -4063,6 +4063,172 @@ theorem exists_marked_cell_transport_window {r : ℕ} {P K₁ : Type*}
 
 #print axioms exists_marked_cell_transport_window
 
+open GlobalEmbedding.Upgrade Metric in
+/-- The elected cell produces a Taylor menu on a compact neighborhood of the
+unchanged section. Its coefficients solve the physical transport equations on
+the elected graph, including at every point of the original affine angular body. -/
+theorem exists_marked_cell_native_taylor_menu {r : ℕ} {P K₁ τ : Type*} [Fintype τ]
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    [NormedAddCommGroup K₁] [NormedSpace ℝ K₁] [FiniteDimensional ℝ K₁]
+    (D : NormalMeanChart S k F e μ) (x₀ : E n) (hx : x₀∈D.domain)
+    (s : NativeCubicCenter r D.stress (D.metric x₀) e₀.toBasis (D.row x₀) (fderiv ℝ D.row x₀) P K₁ κ₀)
+    (c : NativeMarkedCell r (E n) P (E n) S (E k) (Fin n)) (opened : IsOpen c.guard)
+    (smooth : c.smoothOnGuard) {law : Measure (NativeMarkSource r c.d)} {support : Set (NativeMarkSource r c.d)}
+    (scale : 0<c.scale) (buffer : ℝ) (paid : 0<buffer)
+    (cellOn : ∀ raw∈ball (D.nativeChartJet x₀) buffer, c.works D.stress (D.metric x₀) e₀.toBasis s law support raw)
+    (basis : Module.Basis κ ℝ (D.row x₀).ker) (balance : Module.finrank ℝ S=Module.finrank ℝ (E k)+n)
+    (full : Module.Basis τ ℝ S) (order q : ℕ) (χ : E n → ℝ) (regχ : ContDiff ℝ ∞ χ) (compactχ : HasCompactSupport χ)
+    (α : ℝ) (shape : PhysicalShapeRowSource μ α (F ∘ (e.symm : E n → M)) D.frame
+      (fun _ => ContinuousLinearMap.id ℝ (E k)) D.domain)
+    (imm : ∀ y∈D.domain,Injective (fderiv ℝ (F ∘ (e.symm : E n → M)) y)) :
+    let Z₀ := E n × NativeMarkSource r c.d
+    let inc := D.nativeCellPoint c
+    let ξ := fun p => s.chart (1,c.angle (inc p))
+    let H := fun p => c.hessian (inc p)
+    let G := F ∘ (e.symm : E n → M)
+    let idStr := fun _ : E n => ContinuousLinearMap.id ℝ (E k)
+    ∃ graph : KernelAtlasChart D.row (D.row x₀).ker x₀, graph.domain⊆D.domain ∧ ∃ rank : ℕ, rank+2=n ∧
+    ∃ (probe : Matrix (Fin rank) κ ℂ) (cols : Matrix (Fin n) (Fin rank) ℂ) (Ω K : Set Z₀),
+      IsOpen Ω ∧ IsCompact K ∧ K⊆Ω ∧ (∀ i j,ContDiffOn ℝ ∞ (fun p => H p i j) Ω) ∧ ContDiffOn ℝ ∞ ξ Ω ∧
+      (∀ body : Set (NativeMarkSource r c.d), IsCompact body → ∃ ε>0, ∃ a₀>0, a₀≤c.scale ∧
+        ∀ x∈ball x₀ ε, c.works D.stress (D.metric x₀) e₀.toBasis s law support (D.nativeChartJet x) ∧
+          ∀ a∈Ioc (0:ℝ) a₀, MapsTo (fun θ => (x,c.sectionPoint (D.nativeChartJet x)+a • θ)) body K) ∧
+      ∀ (b weight : Z₀ → ℝ), ContDiffOn ℝ ∞ b Ω → ContDiffOn ℝ ∞ weight Ω →
+      ∃ fs : List (Z₀ → Fin n → MvPolynomial (Fin n) ℂ), (∀ f∈fs,SmoothColumnOn Ω f) ∧
+        (∀ p∈Ω, let pair := nativePhysicalPair D.stress (D.metric p.1) e₀.toBasis (D.row p.1) (fderiv ℝ D.row p.1)
+            (ξ p) (c.right (inc p)) (c.left (inc p))
+          ∃ hz : p.1∈graph.domain, ∃ sample : NativePhysicalSampleAt D.stress (D.metric p.1) e₀.toBasis (D.row p.1)
+            (fderiv ℝ D.row p.1) (ξ p) (c.right (inc p)) (c.left (inc p)) (H p),
+          let β := nativeGraphFrame D graph basis p.1 hz
+          let Z := sqrtWeightedColumns (phaseImaginaryWeight (H p)) pair.1
+          let arr := physicalStressArrays D.stress G (materialKernelRows D p.1 β) (ξ p)
+          let M₀ := Complex.I • arr.carrier p.1
+          let left : Matrix (Fin 2) κ ℂ := fun i a => (actualLeftCoordinates (D.row p.1) β (c.left (inc p))
+            (fun i => (sample.2.1 i).1) i a:ℂ)
+          let W := physicalCoframe (H p) sample.2.2.1 sample.2.2.2.2.1
+          let Op := (arr.inCoframe W (nativeRoot (H p))).operators 1 (whitenedHessian (H p)) (W p.1)
+          let vs := transportCoefficients Op M₀ left (nativeRightColumn (c.right (inc p))) 1
+            (realMatrixC (nativeRoot (H p))*pair.1) order (pivotComplement probe cols M₀)
+          Module.finrank ℝ (mixedStressPencil D.stress (D.row p.1) (ξ p)).ker=2 ∧ (probe*M₀*cols).det≠0 ∧
+          (∀ u≤3*order+n, ∀ v≤3*order+n, ((u:ℝ)+1)*spectralPlus (gramCross Z) (gramDet Z)+
+            ((v:ℝ)+1)*spectralMinus (gramCross Z) (gramDet Z)≠0) ∧
+          fs.map (fun f => f p)=normalizeHistory (b p:ℂ) vs ∧ vs.length=order+1 ∧
+            GradedCoefficients vs ∧ CoefficientsVanish Op vs) ∧
+        let J₀ := Fin fs.length × Fin 3
+        let cap := n*(3*order+1)
+        let row := fun (u : Fin fs.length × Fin 3) a => markedReceiverRow full D.stress μ G D.frame idStr H ξ (fs.get u.1) (3*order) a u.2
+        let grade := fun u : Fin fs.length × Fin 3 => positiveGrade fs u.1
+        ∃ T : NativeMaterialBuffer K Ω, ∃ A : GrowingPrimaryMenu (Fin (Fintype.card (NativeFrozenSlot J₀ n cap q))) (ℝ × Z₀) n,
+          A.mark=globalNativeTaylorMark q cap T row Prod.fst grade b weight ξ H ∧
+          A.parameters=Icc (0:ℝ) 1 ×ˢ K ∧ A.cutoff=χ ∧ A.coordinate=frozenCoordinate ∧
+          A.grade=nativeSlotGrade (n:=n) cap q (fun u : Fin fs.length × Fin 3 => u.2.val) ∧
+          A.powers=nativeSlotPowers (J:=J₀) cap q := by
+  classical
+  intro Z₀ inc ξ H G idStr
+  let o : Z₀ := (x₀,c.sectionPoint (D.nativeChartJet x₀))
+  have works := cellOn (D.nativeChartJet x₀) (mem_ball_self paid)
+  let field := markedCellAngularField D e₀.toBasis x₀ hx s c opened smooth works
+  obtain ⟨graph,inD,rank,rankEq,probe,cols,V,opV,oV,live,_⟩ :=
+    exists_marked_cell_transport_window D x₀ hx s c opened smooth works basis balance order
+  have visible {p : Z₀} (hp : p∈V) : p∈field.guard := ⟨inD (live p hp).1,(live p hp).2.1⟩
+  have sH (i j : Fin n) : ContDiffOn ℝ ∞ (fun p : Z₀ => H p i j) V :=
+    (contDiffOn_pi.mp (contDiffOn_pi.mp field.smoothHessian i) j).mono (fun _ => visible)
+  have symm (p : Z₀) (hp : p∈V) := (live p hp).2.2.1.2.2.1
+  have pos (p : Z₀) (hp : p∈V) := (live p hp).2.2.1.2.2.2.2.1
+  obtain ⟨Ω,W,op,opW,origin,inV,forward,back⟩ := exists_native_whitened_window V opV D.domain D.openDomain H
+    Prod.fst sH contDiffOn_fst symm pos o oV hx
+  obtain ⟨δ,δpos,band⟩ := Metric.mem_nhds_iff.mp (op.mem_nhds origin)
+  let K : Set Z₀ := closedBall o (δ/2)
+  have ck : IsCompact K := isCompact_closedBall _ _
+  have ko : K⊆Ω := fun p hp => band (mem_ball.mpr (lt_of_le_of_lt (mem_closedBall.mp hp) (by linarith)))
+  have see : Ω⊆field.guard := fun _ h => visible (inV h)
+  refine ⟨graph,inD,rank,rankEq,probe,cols,Ω,K,op,ck,ko,fun i j => (sH i j).mono inV,field.face.mono see,?_,?_⟩
+  · intro body compact
+    obtain ⟨a₀,ap,tube⟩ := exists_native_affine_body_scale body compact o (δ/2) (by positivity)
+    have chart := (D.nativeChartJet_smooth.contDiffAt (D.openDomain.mem_nhds hx)).continuousAt
+    have raw := works.2.1.continuousAt.comp chart
+    have near : ∀ᶠ x in 𝓝 x₀, D.nativeChartJet x∈ball (D.nativeChartJet x₀) buffer ∧
+        x∈ball x₀ ((δ/2)/4) ∧ c.sectionPoint (D.nativeChartJet x)∈ball o.2 ((δ/2)/4) :=
+      (chart.preimage_mem_nhds (ball_mem_nhds _ paid)).and ((ball_mem_nhds _ (by positivity)).and
+        (raw.preimage_mem_nhds (ball_mem_nhds _ (by positivity))))
+    obtain ⟨ε,ep,hit⟩ := Metric.mem_nhds_iff.mp near
+    refine ⟨ε,ep,min a₀ c.scale,lt_min ap scale,min_le_right _ _,?_⟩
+    intro x hx
+    have here := hit hx
+    exact ⟨cellOn _ here.1,fun a ha θ hθ => ball_subset_closedBall
+      (tube x here.2.1 _ here.2.2 a ha.1 (ha.2.trans (min_le_left _ _)) hθ)⟩
+  intro b weight sb sw
+  let rows := fun p : Z₀ => nativeGraphRows D graph basis p.1
+  let car := fun p : Z₀ => physicalKernelSymbol D.stress (rows p) (ξ p)
+  let con := fun p : Z₀ => physicalConnectionMatrix D.stress G (rows p)
+  let dir := fun (p : Z₀) i => physicalKernelSymbol D.stress (rows p) (InnerProductSpace.toDual ℝ (E n) (e₀ i))
+  let L := fun (p : Z₀) i a => (nativeGraphLeft D graph basis (c.left (inc p)) i a:ℂ)
+  let B := fun p : Z₀ => nativeRightColumn (c.right (inc p))
+  let U := fun p : Z₀ => nativeProjectedColumn (H p) p.1 (dir p) (L p) (B p)
+  let R := fun p : Z₀ => pivotComplement probe cols (Complex.I • car p p.1)
+  let Q := fun p : Z₀ => nativeWhitenedOperator (H p) p.1 (car p) (con p) (dir p) (b p:ℂ)
+  let fs := materialCoefficients Q R L B 1 U (fun p => (b p:ℂ)) order
+  have centered : MapsTo (Prod.fst : Z₀ → E n) Ω graph.domain := fun _ hp => (live _ (inV hp)).1
+  have symbol := nativeGraphSymbol_joint D graph basis Ω Prod.fst ξ contDiffOn_fst centered (field.face.mono see)
+  have connection := nativeGraphConnection_joint D graph basis Ω Prod.fst contDiffOn_fst centered G
+    (fun y hy => (shape.regular y hy).contDiffWithinAt) imm
+  have direction (i : Fin n) := nativeGraphSymbol_joint D graph basis Ω Prod.fst
+    (fun _ => InnerProductSpace.toDual ℝ (E n) (e₀ i)) contDiffOn_fst centered contDiffOn_const
+  have left (i a) : ContDiffOn ℝ ∞ (fun p => L p i a) Ω := Complex.ofRealCLM.contDiff.comp_contDiffOn
+    (nativeGraphLeft_smooth D graph basis Ω field.left (fun t => (field.smoothLeft t).mono see) i a)
+  have right := nativeRightColumn_smoothOn Ω field.right (fun t => (field.smoothRight t).mono see)
+  have gram (p) (hp : p∈Ω) := nativeGraph_projected_pair D graph basis inD p.1 (centered hp)
+    (ξ p) (c.right (inc p)) (c.left (inc p)) (H p) (live p (inV hp)).2.2.1
+  have unit (p) (hp : p∈Ω) := (live p (inV hp)).2.2.2.2.1
+  have gap (p : Z₀) (hp : p∈Ω) : ∀ u≤3*order+n, ∀ v≤3*order+n,
+      ((u:ℝ)+1)*spectralPlus (gramCross (U p)) (gramDet (U p))+
+        ((v:ℝ)+1)*spectralMinus (gramCross (U p)) (gramDet (U p))≠0 := by
+    rw [(gram p hp).2.2.1,(gram p hp).2.2.2]
+    exact (live p (inV hp)).2.2.2.2.2
+  have entries := fun i j => (sH i j).mono inV
+  have sym := fun p hp => symm p (inV hp)
+  have pd := fun p hp => pos p (inV hp)
+  have sf := native_whitened_material_smooth Ω op D.domain W opW order H Prod.fst car con dir probe cols L B
+    (fun p => (b p:ℂ)) entries contDiffOn_fst sym pd forward back symbol connection direction left right
+    (Complex.ofRealCLM.contDiff.comp_contDiffOn sb) unit (fun p hp => (gram p hp).2.1) gap
+  obtain ⟨T,A,mark,params,cut,co,gr,powers,same⟩ := exists_native_transport_material_family full D.stress μ α G D.frame idStr
+    K Ω D.domain W ck ko op D.openDomain opW shape imm D.frameSmooth contDiffOn_const D.normal
+    H ξ Prod.fst car con dir probe cols L B b weight order q χ regχ compactχ entries (field.face.mono see)
+    contDiffOn_fst sym pd forward back symbol connection direction left right sb sw unit (fun p hp => (gram p hp).2.1) gap
+  refine ⟨fs,sf order le_rfl,?_,T,A,mark,params,cut,co,gr,powers⟩
+  intro p hp pair
+  have hg := centered hp
+  have sample := (live p (inV hp)).2.2.1
+  refine ⟨hg,sample,?_⟩
+  intro β Z arr M₀ left₀ W₀ Op vs
+  have eqRows := nativeGraphRows_same D graph basis p.1 hg
+  have eqLeft : L p=left₀ := by
+    ext i a
+    exact congrArg Complex.ofReal (congrFun (congrFun
+      (nativeGraphLeft_same D graph basis p.1 hg _ (fun i => (sample.2.1 i).1)) i) a)
+  have raw := same p hp sample.2.2.1 sample.2.2.2.2.1
+  have eqU : U p=realMatrixC (nativeRoot (H p))*pair.1 := (gram p hp).1
+  change fs.map (fun f => f p)=normalizeHistory (b p:ℂ) (transportCoefficients
+    (stressOperators 1 (whitenedHessian (H p)) (W₀ p.1) (sourceCoordinates W₀ (car p))
+      (sourceCoordinates W₀ (con p)) (directionCoordinates W₀ (nativeRoot (H p)) (dir p)))
+    (Complex.I • car p p.1) (L p) (B p) 1 (U p) order (pivotComplement probe cols (Complex.I • car p p.1))) at raw
+  have rowCar : car p=arr.carrier := congrArg (fun t => physicalKernelSymbol D.stress t (ξ p)) eqRows
+  have rowCon : con p=arr.connection := congrArg (physicalConnectionMatrix D.stress G) eqRows
+  have rowDir : dir p=arr.direction := congrArg (fun t i => physicalKernelSymbol D.stress t
+    (InnerProductSpace.toDual ℝ (E n) (e₀ i))) eqRows
+  rw [eqLeft,eqU,rowCar,rowCon,rowDir] at raw
+  have rankB := normalChart_cokernel_dimension D p.1 (inD hg) balance
+  have minor : (probe*M₀*cols).det≠0 := by
+    change (probe*(Complex.I • arr.carrier p.1)*cols).det≠0
+    rw [←rowCar]
+    exact unit p hp
+  refine ⟨(live p (inV hp)).2.2.2.1,minor,(live p (inV hp)).2.2.2.2.2,raw,?_⟩
+  exact ordinary_pivot_transport_cancellations D order p.1 (inD hg) (ξ p) (c.right (inc p)) (c.left (inc p))
+    (H p) sample β rankB (live p (inV hp)).2.2.2.1 probe cols minor (by simpa using rankEq.ge)
+    (live p (inV hp)).2.2.2.2.2
+
+#print axioms exists_marked_cell_native_taylor_menu
+
 end OrdinaryPivot
 
 private theorem primary_undo_rotation (θ a b p q g h : ℝ)
