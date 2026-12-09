@@ -25,6 +25,43 @@ local notation "Pos" => {t : ℝ // 0 < t}
 local notation "Key" => (ℕ ⊕ ℕ)
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
+/-- An already paid finite jet on the observations extends to a genuine open
+neighborhood after any positive increase in its price. The function and scale
+are unchanged, and the new price holds at every point of that neighborhood. -/
+theorem ForcingJet.exists_open_neighborhood {V : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {N : ℕ} {ell : {t : ℝ // 0 < t}} {U Z : Set (E n)}
+    {f : E n → V} {C ε : ℝ} (openU : IsOpen U) (inside : Z ⊆ U)
+    (paid : ForcingJet N ell U Z f C) (slack : 0 < ε) :
+    ∃ O : Set (E n), IsOpen O ∧ Z ⊆ O ∧ O ⊆ U ∧
+      ForcingJet N ell O O f (C+ε) := by
+  let D : Set (E n) := {x | x ∈ U ∧ ∀ k : Fin (N+1),
+    (ell : ℝ)^k.val * ‖iteratedFDeriv ℝ k.val f x‖ < C+ε}
+  have seen : Z ⊆ interior D := by
+    intro x hx
+    apply mem_interior_iff_mem_nhds.mpr
+    have all : ∀ᶠ y in 𝓝 x, ∀ k : Fin (N+1),
+        (ell : ℝ)^k.val * ‖iteratedFDeriv ℝ k.val f y‖ < C+ε := by
+      apply Filter.eventually_all.mpr
+      intro k
+      have reg : ContDiffAt ℝ ∞ f x :=
+        paid.smooth.contDiffAt (openU.mem_nhds (inside hx))
+      have cont : ContinuousAt
+          (fun y ↦ (ell : ℝ)^k.val * ‖iteratedFDeriv ℝ k.val f y‖) x :=
+        continuousAt_const.mul (reg.continuousAt_iteratedFDeriv (by simp)).norm
+      have bound : (ell : ℝ)^k.val * ‖iteratedFDeriv ℝ k.val f x‖ < C+ε :=
+        (paid.budget.2.2 k.val (Nat.le_of_lt_succ k.isLt) x hx).trans_lt
+          (lt_add_of_pos_right C slack)
+      exact cont.eventually (Iio_mem_nhds bound)
+    filter_upwards [openU.mem_nhds (inside hx),all] with y hy price
+    exact ⟨hy,price⟩
+  have within : interior D ⊆ U := fun x hx ↦ (interior_subset hx).1
+  refine ⟨interior D,isOpen_interior,seen,within,
+    paid.smooth.mono within,paid.budget.1.mono within,
+    add_nonneg paid.budget.2.1 slack.le,?_⟩
+  intro k hk x hx
+  exact ((interior_subset hx).2 (⟨k,Nat.lt_succ_of_le hk⟩ : Fin (N+1))).le
+
 section GrowingLattice
 variable {ι S F M : Type*} {q : ℕ} [Fintype ι] [DecidableEq ι]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
@@ -1064,6 +1101,7 @@ def PhysicalIterationStandard.spatialCollaredQuarticFromReconstruction
 
 end GrowingLattice
 
+#print axioms ForcingJet.exists_open_neighborhood
 #print axioms PhysicalIterationStandard.exists_collared_spatial_mesh
 #print axioms collaredSpatialMaterialData
 #print axioms PhysicalIterationStandard.exists_spatial_collared_quartic
