@@ -281,37 +281,66 @@ private theorem section_comp_shapeKernelCovectorExtension_le {W : Type*}
   change ‖f.comp C.ker.orthogonalProjectionOnto‖ = ‖f‖
   exact norm_extend_shapeKernelCovector C f
 
-private theorem uniform_sections_on_dual_ranges {W : Type*} [NormedAddCommGroup W]
+private def dualRangeSection {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+    [FiniteDimensional ℝ W] (A : StrongDual ℝ W →L[ℝ] StrongDual ℝ S) :
+    StrongDual ℝ S →L[ℝ] StrongDual ℝ W := by
+  letI := rieszDualInnerProduct W
+  letI := rieszDualInnerProduct S
+  exact CriticalEmbedding.SignedPencils.P02.orthogonalRangeSection A.toLinearMap
+
+private theorem apply_dualRangeSection {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+    [FiniteDimensional ℝ W] (A : StrongDual ℝ W →L[ℝ] StrongDual ℝ S)
+    (f : StrongDual ℝ S) (hf : f ∈ A.range) : A (dualRangeSection A f) = f := by
+  letI := rieszDualInnerProduct W
+  letI := rieszDualInnerProduct S
+  exact (CriticalEmbedding.SignedPencils.P02.apply_orthogonalRangeSection A.toLinearMap f).trans
+    (A.toLinearMap.range.starProjection_eq_self_iff.mpr hf)
+
+private theorem uniform_dualRangeSection_bound {W : Type*} [NormedAddCommGroup W]
     [InnerProductSpace ℝ W] [FiniteDimensional ℝ W] {X : Type*} [TopologicalSpace X]
     {K : Set X} (hK : IsCompact K) (A : X → StrongDual ℝ W →L[ℝ] StrongDual ℝ S)
     (hA : ContinuousOn A K) {r : ℕ} (hr : ∀ x ∈ K, finrank ℝ (A x).toLinearMap.range = r) :
-    ∃ p : ℝ, 0 < p ∧ ∃ U : X → StrongDual ℝ S →L[ℝ] StrongDual ℝ W, ∀ x ∈ K,
-      (∀ f ∈ (A x).range, A x (U x f) = f) ∧
-        ContinuousLinearMap.opNorm (E := StrongDual ℝ S) (F := StrongDual ℝ W)
-          (σ₁₂ := RingHom.id ℝ) (U x) ≤ p := by
+    ∃ p : ℝ, 0 < p ∧ ∀ x ∈ K, ContinuousLinearMap.opNorm
+      (E := StrongDual ℝ S) (F := StrongDual ℝ W) (σ₁₂ := RingHom.id ℝ) (dualRangeSection (A x)) ≤ p := by
   letI := rieszDualInnerProduct W
   letI := rieszDualInnerProduct S
-  obtain ⟨p, hp, U, hU⟩ :=
-    CriticalEmbedding.SignedPencils.P02.exists_uniform_range_section_of_constant_rank hK A hA hr
-  refine ⟨p, hp, U, ?_⟩
+  obtain ⟨p, hp, bound⟩ :=
+    CriticalEmbedding.SignedPencils.P02.exists_uniform_orthogonalRangeSection_bound_of_constant_rank hK A hA hr
+  refine ⟨p, hp, ?_⟩
   intro x hx
-  obtain ⟨back, bound⟩ := hU x hx
-  exact ⟨fun f hf => (back f).trans ((A x).toLinearMap.range.starProjection_eq_self_iff.mpr hf),
-    bound⟩
+  exact bound x hx
 
-/-- One norm bound for sections of the actual moving-kernel pencil on a compact
+/-- Extend the residual from the stress kernel and take the orthogonal section of the
+actual projected pencil. The row and the angle determine this operator. -/
+def mixedStressRangeSection {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+    [FiniteDimensional ℝ W] (j : S ≃ₗ[ℝ] SymmetricSquare W) (C : S →L[ℝ] N)
+    (ξ : StrongDual ℝ W) : StrongDual ℝ C.ker →L[ℝ] StrongDual ℝ W :=
+  (dualRangeSection (projectedMixedStressPencil j C ξ)).comp (shapeKernelCovectorExtension C)
+
+theorem apply_mixedStressRangeSection {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+    [FiniteDimensional ℝ W] (j : S ≃ₗ[ℝ] SymmetricSquare W) (C : S →L[ℝ] N)
+    (ξ : StrongDual ℝ W) (f : StrongDual ℝ C.ker) (hf : f ∈ (mixedStressPencil j C ξ).range) :
+    mixedStressPencil j C ξ (mixedStressRangeSection j C ξ f) = f := by
+  have mem : shapeKernelCovectorExtension C f ∈ (projectedMixedStressPencil j C ξ).range :=
+    (extend_mem_projectedMixedStressPencil_range_iff j C ξ f).mpr hf
+  have hb := apply_dualRangeSection (W := W) (S := S) (projectedMixedStressPencil j C ξ) _ mem
+  change projectedMixedStressPencil j C ξ (mixedStressRangeSection j C ξ f) =
+    f.comp C.ker.orthogonalProjectionOnto at hb
+  ext q
+  simpa only [projectedMixedStressPencil_read, ContinuousLinearMap.comp_apply,
+    C.ker.orthogonalProjectionOnto_mem_subspace_eq_self] using DFunLike.congr_fun hb (q : S)
+
+/-- The fixed sections of the actual pencils have one norm bound on a compact
 family of surjective rows and angles of constant corank. -/
-theorem exists_uniform_mixedStressPencil_section {W : Type*} [NormedAddCommGroup W]
+theorem exists_uniform_mixedStressRangeSection_bound {W : Type*} [NormedAddCommGroup W]
     [InnerProductSpace ℝ W] [FiniteDimensional ℝ W] {X : Type*} [TopologicalSpace X]
     {K : Set X} (hK : IsCompact K) (j : S ≃ₗ[ℝ] SymmetricSquare W)
     (C : X → S →L[ℝ] N) (ξ : X → StrongDual ℝ W) (hC : ContinuousOn C K)
     (hξ : ContinuousOn ξ K) (onto : ∀ x ∈ K, Function.Surjective (C x)) {k : ℕ}
     (hker : ∀ x ∈ K, finrank ℝ (mixedStressPencil j (C x) (ξ x)).ker = k) :
-    ∃ price : ℝ, 0 < price ∧ ∃ T : (x : X) → StrongDual ℝ (C x).ker →L[ℝ] StrongDual ℝ W,
-      ∀ x ∈ K, (∀ f ∈ (mixedStressPencil j (C x) (ξ x)).range,
-        mixedStressPencil j (C x) (ξ x) (T x f) = f) ∧
-        ContinuousLinearMap.opNorm (E := StrongDual ℝ (C x).ker) (F := StrongDual ℝ W)
-          (σ₁₂ := RingHom.id ℝ) (T x) ≤ price := by
+    ∃ price : ℝ, 0 < price ∧ ∀ x ∈ K, ContinuousLinearMap.opNorm
+      (E := StrongDual ℝ (C x).ker) (F := StrongDual ℝ W) (σ₁₂ := RingHom.id ℝ)
+        (mixedStressRangeSection j (C x) (ξ x)) ≤ price := by
   let Ω : Set ((S →L[ℝ] N) × StrongDual ℝ W) := {z | Function.Surjective z.1}
   let θ : X → (S →L[ℝ] N) × StrongDual ℝ W := fun x => (C x, ξ x)
   let B : ((S →L[ℝ] N) × StrongDual ℝ W) → StrongDual ℝ W →L[ℝ] StrongDual ℝ S :=
@@ -328,23 +357,28 @@ theorem exists_uniform_mixedStressPencil_section {W : Type*} [NormedAddCommGroup
     have h := (mixedStressPencil j (C x) (ξ x)).finrank_range_add_finrank_ker
     rw [hker x hx] at h
     omega
-  obtain ⟨price, hp, U, hU⟩ := uniform_sections_on_dual_ranges (S := S) (W := W) hK A hA hrank
-  let T : (x : X) → StrongDual ℝ (C x).ker →L[ℝ] StrongDual ℝ W :=
-    fun x => (U x).comp (shapeKernelCovectorExtension (C x))
-  refine ⟨price, hp, T, ?_⟩
+  obtain ⟨price, hp, bound⟩ := uniform_dualRangeSection_bound (S := S) (W := W) hK A hA hrank
+  refine ⟨price, hp, ?_⟩
   intro x hx
-  obtain ⟨back, bound⟩ := hU x hx
-  constructor
-  · intro f hf
-    have mem : shapeKernelCovectorExtension (C x) f ∈ (A x).toLinearMap.range :=
-      (extend_mem_projectedMixedStressPencil_range_iff j (C x) (ξ x) f).mpr hf
-    have hb := back _ mem
-    change projectedMixedStressPencil j (C x) (ξ x) (T x f) = f.comp (C x).ker.orthogonalProjectionOnto at hb
-    ext q
-    simpa only [projectedMixedStressPencil_read, ContinuousLinearMap.comp_apply,
-      (C x).ker.orthogonalProjectionOnto_mem_subspace_eq_self] using DFunLike.congr_fun hb (q : S)
-  · dsimp only [T]
-    exact (section_comp_shapeKernelCovectorExtension_le (W := W) (C x) (U x)).trans bound
+  exact (section_comp_shapeKernelCovectorExtension_le (W := W) (C x) (dualRangeSection (A x))).trans
+    (bound x hx)
+
+/-- One norm bound for sections of the actual moving-kernel pencil on a compact
+family of surjective rows and angles of constant corank. -/
+theorem exists_uniform_mixedStressPencil_section {W : Type*} [NormedAddCommGroup W]
+    [InnerProductSpace ℝ W] [FiniteDimensional ℝ W] {X : Type*} [TopologicalSpace X]
+    {K : Set X} (hK : IsCompact K) (j : S ≃ₗ[ℝ] SymmetricSquare W)
+    (C : X → S →L[ℝ] N) (ξ : X → StrongDual ℝ W) (hC : ContinuousOn C K)
+    (hξ : ContinuousOn ξ K) (onto : ∀ x ∈ K, Function.Surjective (C x)) {k : ℕ}
+    (hker : ∀ x ∈ K, finrank ℝ (mixedStressPencil j (C x) (ξ x)).ker = k) :
+    ∃ price : ℝ, 0 < price ∧ ∃ T : (x : X) → StrongDual ℝ (C x).ker →L[ℝ] StrongDual ℝ W,
+      ∀ x ∈ K, (∀ f ∈ (mixedStressPencil j (C x) (ξ x)).range,
+        mixedStressPencil j (C x) (ξ x) (T x f) = f) ∧
+        ContinuousLinearMap.opNorm (E := StrongDual ℝ (C x).ker) (F := StrongDual ℝ W)
+          (σ₁₂ := RingHom.id ℝ) (T x) ≤ price := by
+  obtain ⟨price, hp, bound⟩ := exists_uniform_mixedStressRangeSection_bound hK j C ξ hC hξ onto hker
+  exact ⟨price, hp, fun x => mixedStressRangeSection j (C x) (ξ x),
+    fun x hx => ⟨apply_mixedStressRangeSection j (C x) (ξ x), bound x hx⟩⟩
 
 /-- Postcomposition by a fixed operator costs its norm at each Schwartz seminorm, with
 the same weight and the same derivative order on both sides. -/
@@ -619,5 +653,7 @@ end CriticalEmbedding.SignedPencils.P04
 #print axioms CriticalEmbedding.SignedPencils.P04.extend_mem_projectedMixedStressPencil_range_iff
 #print axioms CriticalEmbedding.SignedPencils.P04.norm_extend_shapeKernelCovector
 #print axioms CriticalEmbedding.SignedPencils.P04.exists_uniform_mixedStressPencil_section
+#print axioms CriticalEmbedding.SignedPencils.P04.apply_mixedStressRangeSection
+#print axioms CriticalEmbedding.SignedPencils.P04.exists_uniform_mixedStressRangeSection_bound
 #print axioms CriticalEmbedding.SignedPencils.P04.schwartz_seminorm_postcompCLM_le
 #print axioms CriticalEmbedding.SignedPencils.P04.mixedStressPencil_schwartz_section_estimates
