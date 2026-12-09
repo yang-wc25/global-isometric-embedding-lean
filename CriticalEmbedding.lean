@@ -2221,6 +2221,161 @@ theorem OriginalTerminalTemplates.Anchors.charged_mixed_test_price
 
 #print axioms OriginalTerminalTemplates.Anchors.charged_mixed_test_price
 
+/-- One choice of the original positive Gaussian moment packets works on both
+charged meshes. Its ordinary ratios and all mixed determinants are evaluated
+on the same cubature nodes and original registered sheet laws. -/
+theorem OriginalTerminalTemplates.Anchors.exists_charged_mixed_grid_packets [DecidableEq L]
+    (dual : Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Basis (Fin n) ℝ X)
+    (windows : ∀ i side room,(cbk.template i side room).QuadraticWindows)
+    (smoothShape : ∀ i : L, ContinuousOn (packetAt i) (momentCore i)) (spatial : 2 ≤ n)
+    (sheets arityCap : ℕ) (inverseBound gain : ℝ) (boundOne : 1 ≤ inverseBound) (gainNN : 0 ≤ gain) :
+    ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ m dᵥ : ℕ, 0 < m ∧ 0 < dᵥ ∧
+    let exponent := min (1/(2*(m:ℝ))) (1/(4*(n:ℝ)))
+    0 < exponent ∧ ∃ single pair : ℝ≥0, ∀ stage : ℕ, ∀ par : PhysicalFeedbackParameters n stage,
+      ∀ {site : MixedPhysicalSite (ℕ⊕ℕ) L n M}, site.amplitude^(par.η/2)<ε₀ →
+      ∀ (own : M→L) (R : ∀ p : M, OriginalSpatialSiteRoom (h:=qFrame) site (own p) j₀ met
+          (nativeRadialLaws (ordinaryLaw (own p))) (nativeRadialBodies (ordinaryBody (own p)))
+          ((r/2)*site.amplitude^par.β) p) (E₀ : ReachedGaussianPartition R)
+        (trace : ∀p,OriginalRadialRoomTrace (δ₁:=δ₁) bank (R p) true)
+        (w : ℝ) (bumps : E₀.PhysicalBumps R w) (widths : ∀x,E₀.width x≤16*w)
+        (step : Fin 2 → {s:ℝ // 0<s}) (degree slots : ℕ) (reserve : ℝ≥0),
+        0 < reserve → (∀i:↥E₀.labels,(R i.val).packet.count≤sheets) →
+        ∀ (arity : ∀i:↥E₀.labels,Fin (R i.val).packet.count → ℕ)
+          (shape : ∀i,(R i.val).packet.arity=fun j ↦ arity i j+1),
+          (∀i j,arity i j≤arityCap) → (∀i,RadialMomentStrata (arity i) degree slots reserve) →
+        ∀ halo : ℝ, 0 ≤ halo → halo ≤ w →
+        let Sites := fun t:Fin 2 ↦ Σi:↥E₀.labels,E₀.chargedGridIndex R i (step t)
+        let Node := Σt:Fin 2,Σi:↥E₀.labels,E₀.chargedGridIndex R i (step t) × Fin slots
+        let centers := fun a : Node ↦ physicalLatticeSite (step a.1:ℝ) a.2.2.1.2.val
+        let owner := fun a : Node ↦ own a.2.1.val
+        let zone := chargedVisibleClusterZone site.chart owner centers (fun a ↦ (R a.2.1.val).packet.window) halo
+        let ref := fun (a k : Node) ↦ (site.chart (owner k)) ((site.chart (owner a)).symm (centers a))
+        let ticket := fun a : Node ↦ a.2.2.1.1
+        let mass := fun a : Node ↦ radialMomentHaar (arity a.2.1)
+        let reading := fun a : Node ↦ (trace a.2.1.val).registered_sheet (anchors:=bank) (ticket a)
+        let ratio := fun a : Node ↦ (R a.2.1.val).packet.fieldRatio (ticket a) (centers a) ∘
+          (R a.2.1.val).packet.key (ticket a) ∘ radialMomentCommonRead (R a.2.1.val).packet.sheet
+            (R a.2.1.val).packet.arity (arity a.2.1) (shape a.2.1)
+        let cap := ⌈∑t:Fin 2,((materialClusterRoomPrice (n:=n) M L*sheets*slots:ℕ):ℝ)*
+          (2*(halo/(step t:ℝ))+5)^n⌉₊
+        let h₀ := site.amplitude
+        let cost₁ := (single:ℝ)*h₀^(par.η-par.β)
+        let cost₂ := (pair:ℝ)*h₀^(exponent*par.η-2*(dᵥ:ℝ)*par.β)
+        Real.exp 1*(cost₁/reserve+cost₂/(reserve:ℝ)^2)*
+          ((4*(Fintype.card (Option (Fin 4→Fin 3))*cap^4):ℕ)+1:ℝ) < 1 →
+        ∀ (coord : Node → Node → StrongDual ℝ X ≃L[ℝ] StrongDual ℝ X) (fine : Node → Bool),
+        let idv := ContinuousLinearEquiv.refl ℝ (StrongDual ℝ X)
+        let chartRead := fun a k ↦ if a=k then idv else
+          if ‖(coord a k).symm.toContinuousLinearMap‖ ≤ inverseBound then coord a k else idv
+        let rf := fun a k ↦ if ref a k ∈ (R k.2.1.val).packet.window then
+          fun t : radialMomentBody (arity k.2.1) ↦ chartRead a k ((reading k).momentFrequency
+            (ref a k) (arity k.2.1) (shape k.2.1) t) else fun _ ↦ 0
+        let wave := fun t : Bool ↦ if t then h₀^(blockExponent stage+2*par.β) else h₀^(blockExponent stage)
+        ∃ packets : ∀ t:Fin 2,∀ v:Sites t, RadialFixedMomentPacket (arity v.1) degree slots,
+          let draw := fun a : Node ↦ (packets a.1 ⟨a.2.1,a.2.2.1⟩).rule.node a.2.2.2
+          (∀ a, a∈zone a → draw a ∉ spectralFailure (ratio a) (h₀^par.η)) ∧
+          ∀ (sg : Fin 4 → Fin 3) (letters : Fin 4 → Node),
+            (some sg,letters) ∈ registeredClusterTests zone →
+            let word := quarticOccurrenceWord sg letters
+            let fast := decide (∃ l∈word.support,fine l=true)
+            ∃ a∈word.support, ∃ visible : ref a a ∈ (R a.2.1.val).packet.window,
+              let frame := (R a.2.1.val).packet.actualKernelCoordinates (ref a a) visible
+              gain*h₀^par.detLoss < |(materialGridCenterMatrix j₀ dual basis ((R a.2.1.val).normal.row (ref a a))
+                frame (∑ k∈word.support,((word k:ℝ)*(wave fast/wave (fine k))) • rf a k (draw k))).det| := by
+  classical
+  obtain ⟨ε₀,thinPos,order,dimension,orderPos,dimPos,positive,price⟩ :=
+    bank.charged_mixed_test_price rp dual basis windows smoothShape spatial
+  obtain ⟨fee,feePos,mixedPrice⟩ := price inverseBound gain boundOne gainNN
+  obtain ⟨sheetMass,massOne,upper⟩ := finite_radial_sheet_masses sheets arityCap
+  let single : ℝ≥0 := (sheetMass*(bank.ordinaryRatioBudget/(r/2))).toNNReal
+  let pair : ℝ≥0 := ((sheetMass*sheetMass)*fee).toNNReal
+  refine ⟨ε₀,thinPos,order,dimension,orderPos,dimPos,positive,single,pair,?_⟩
+  intro stage par site thin own R E₀ trace w bumps widths step degree slots reserve reservePos count arity shape
+    within strata halo nonnegative inside Sites Node centers owner zone ref ticket mass reading ratio cap h₀ cost₁ cost₂
+    dependency coord fine idv chartRead rf wave
+  let pow₁ := h₀^(par.η-par.β)
+  let pow₂ := h₀^(min (1/(2*(order:ℝ))) (1/(4*(n:ℝ)))*par.η-2*(dimension:ℝ)*par.β)
+  have p₁ : 0 ≤ pow₁ := Real.rpow_nonneg site.positive.le _
+  have p₂ : 0 ≤ pow₂ := Real.rpow_nonneg site.positive.le _
+  have c₁ : 0 ≤ cost₁ := mul_nonneg single.property p₁
+  have c₂ : 0 ≤ cost₂ := mul_nonneg pair.property p₂
+  let one : ℝ≥0 := ⟨cost₁,c₁⟩
+  let two : ℝ≥0 := ⟨cost₂,c₂⟩
+  have original (sg : Fin 4 → Fin 3) (letters : Fin 4 → Node)
+      (ok : (some sg,letters) ∈ registeredClusterTests zone) :=
+    mixedPrice stage par h₀ site.positive site.small thin owner (fun a : Node ↦ a.2.1.val)
+      (fun a ↦ R a.2.1.val) (fun a ↦ trace a.2.1.val) ticket (fun a ↦ arity a.2.1)
+      (fun a ↦ shape a.2.1) fine centers halo coord sg letters ok
+  let first := fun e : QuarticStratumTest Node ↦ match e.1 with
+    | none => e.2 0
+    | some s => if ok : (some s,e.2) ∈ registeredClusterTests zone then (original s e.2 ok).choose else e.2 0
+  let stress := fun (e : QuarticStratumTest Node) (j : Fin n) ↦
+    if ok : ref (first e) (first e) ∈ (R (first e).2.1.val).packet.window then
+      (((R (first e).2.1.val).packet.actualKernelCoordinates (ref (first e) (first e)) ok).symm (basis j) : S)
+    else 0
+  let fastest := fun e : QuarticStratumTest Node ↦ match e.1 with
+    | none => wave false
+    | some sg => wave (decide (∃ k∈(quarticOccurrenceWord sg e.2).support,fine k=true))
+  have measures (e : QuarticStratumTest Node) (k : Node) : Measurable (rf (first e) k) := by
+    by_cases vis : ref (first e) k ∈ (R k.2.1.val).packet.window
+    · simpa only [rf,if_pos vis] using (chartRead (first e) k).continuous.measurable.comp
+        ((reading k).measurable_momentFrequency (ref (first e) k) vis (arity k.2.1) (shape k.2.1))
+    · simp only [rf,if_neg vis]
+      exact measurable_const
+  have singles (a : Node) : (mass a).real (spectralFailure (ratio a) (h₀^par.η)) ≤ one := by
+    have centerIn : centers a ∈ (R a.2.1.val).packet.window := by
+      apply (R a.2.1.val).subset
+      apply ((E₀.buffer a.2.1.val).2 ?_).1
+      exact (mem_physicalLatticeSites _ (isCompact_closedBall _ _) (step a.1) _).mp a.2.2.1.2.property
+    have paid := (trace a.2.1.val).ordinary_moment_word_cost (bank:=bank) par site.positive site.small
+      (half_pos rp) (ticket a) (arity a.2.1) (shape a.2.1) (centers a) centerIn
+    have sheetBound := (upper (arity a.2.1) (count a.2.1) (within a.2.1) (ticket a)).1
+    have quota : 0 ≤ bank.ordinaryRatioBudget/(r/2) :=
+      div_nonneg (zero_le_one.trans bank.ordinaryRatioBudget_spec.1) (half_pos rp).le
+    exact paid.trans (mul_le_mul_of_nonneg_right ((mul_le_mul_of_nonneg_right sheetBound quota).trans
+      (Real.le_coe_toNNReal _)) p₁)
+  have pairs (sg : Fin 4 → Fin 3) (letters : Fin 4 → Node) (ok : (some sg,letters)∈registeredClusterTests zone) :
+      let e : QuarticStratumTest Node := (some sg,letters)
+      let word := quarticOccurrenceWord sg letters
+      let coeff := fun k ↦ (word k:ℝ)*(fastest e/wave (fine k))
+      ∃ a∈word.support,∃ b∈word.support,a≠b ∧ ∀ shift : StrongDual ℝ X,
+        ((mass a).prod (mass b)).real {z | |(nativeRegisteredPencilMatrix j₀ dual (stress e)
+          (shift+coeff a • rf (first e) a z.1+coeff b • rf (first e) b z.2)).det| ≤ gain*h₀^par.detLoss} ≤ two := by
+    intro e word coeff
+    let a := (original sg letters ok).choose
+    have ha := (original sg letters ok).choose_spec
+    obtain ⟨b,hb,diff,visible,_,costed⟩ := ha.2
+    have fixed : first e = a := by simp only [first,e,dif_pos ok,a]
+    refine ⟨a,ha.1,b,hb,diff,?_⟩
+    intro shift
+    have sold := costed shift
+    rw [materialGridCenterMatrix_registered] at sold
+    have aCap := (upper (arity a.2.1) (count a.2.1) (within a.2.1) (ticket a)).1
+    have bCap := (upper (arity b.2.1) (count b.2.1) (within b.2.1) (ticket b)).1
+    have less := mul_le_mul aCap bCap ENNReal.toReal_nonneg (zero_le_one.trans massOne)
+    trans ((radialOtherSheetMass (arity a.2.1) (ticket a)).toReal*
+      (radialOtherSheetMass (arity b.2.1) (ticket b)).toReal)*(fee*pow₂)
+    · simpa only [coeff,fastest,e,stress,fixed,dif_pos visible,Prod.fst,Prod.snd] using sold
+    · rw [←mul_assoc]
+      exact mul_le_mul_of_nonneg_right ((mul_le_mul_of_nonneg_right less feePos.le).trans
+        (Real.le_coe_toNNReal _)) p₂
+  obtain ⟨packets,ordinaryPassed,allPassed,_⟩ := E₀.registered_visible_radial_moment_grids R w bumps widths
+    step degree slots sheets reserve count arity shape reservePos strata halo nonnegative inside
+    (fun _ ↦ dual) stress ratio (fun e ↦ rf (first e)) (fun a ↦ wave (fine a)) fastest
+    (h₀^par.η) (gain*h₀^par.detLoss) one two measures singles pairs dependency
+  refine ⟨packets,ordinaryPassed,?_⟩
+  intro sg letters tested word fast
+  let a := (original sg letters tested).choose
+  have ha := (original sg letters tested).choose_spec
+  obtain ⟨b,_,_,visible,_,_⟩ := ha.2
+  refine ⟨a,ha.1,visible,?_⟩
+  intro frame
+  rw [materialGridCenterMatrix_registered]
+  have fixed : first (some sg,letters) = a := by simp only [first,dif_pos tested,a]
+  simpa only [first,fastest,stress,word,fast,dif_pos tested,dif_pos visible,a] using allPassed sg letters tested
+
+#print axioms OriginalTerminalTemplates.Anchors.exists_charged_mixed_grid_packets
+
 end OriginalMixedMomentCost
 
 end RegisteredMixedCenterPlacement
