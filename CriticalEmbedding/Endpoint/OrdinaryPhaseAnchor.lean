@@ -372,7 +372,7 @@ normalized model and every other actual contribution cancels in this
 comparison. -/
 theorem fullOrdinaryRecipe_uniform {s : ℕ} {Site Color : Type*} [Fintype Site]
     (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) (w : Window Reg Lab Donor Copy n d p) (f : OldFrame n p q)
-    (rows : OrdinaryFramePosition f ≃ Fin m) (base : Recipe M m k) (slots : Fin m ↪ Fin s)
+    (rows : OrdinaryFramePosition f → Fin m) (base : Recipe M m k) (slots : Fin m → Fin s)
     (layout : MeasuringLayout Site Color (Fin s)) (η : Site → M → ℝ) (F : M → Fin s → ℝ)
     (e : OpenPartialHomeomorph M (Eu n)) (U K : Set (Eu n)) (openU : IsOpen U) (compact : IsCompact K)
     (into : MapsTo w.point K U) (sel : ∀ a, ContDiffOn ℝ ∞ (η a ∘ e.symm) U) (fields : ContDiffOn ℝ ∞ (F ∘ e.symm) U)
@@ -533,8 +533,8 @@ ordinary phases. The reference operator is computed from the funded
 matrix and the other physically installed terms. The permitted radius
 is common to every actual ordinary position and observation. -/
 theorem registeredOrdinaryModel_uniform {pos : 0<n} (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
-    (w : Window Reg Lab Donor Copy n d p) (f : OldFrame n p q) (rows : OrdinaryFramePosition f ≃ Fin m)
-    (base : Recipe M m k) (slots : Fin m ↪ Fin s) (ord : Fin v ≃ PhysicalRegisterNames n W)
+    (w : Window Reg Lab Donor Copy n d p) (f : OldFrame n p q) (rows : OrdinaryFramePosition f → Fin m)
+    (base : Recipe M m k) (slots : Fin m → Fin s) (ord : Fin v ≃ PhysicalRegisterNames n W)
     (numbers : PhysicalNumericWeights n U L R) (input : PhysicalRegister.RawNames n W L R U ↪ N)
     (A : FiniteJetAtlas IM M) (params : (Fin h → ℝ) ≃L[ℝ] FiniteJetParameters A N) (f₀ : N → M → ℝ)
     (hf₀ : ∀ a, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (f₀ a)) (t : Fin h → ℝ) (mark : PhysicalRegister.Mark n s pos W)
