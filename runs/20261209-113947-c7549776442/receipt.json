@@ -1,0 +1,78 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-3-1796816392322",
+  "timestamp_utc": "2026-12-09T11:40:34Z",
+  "commit_sha": "9916fcb426c6cf3711ba52e0bdeae0ef2d55f9f7",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 14,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.ComplexOrdinaryDimension"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.ordinary_symmetric_split",
+    "CriticalEmbedding.Endpoint.basicComplexExtras_realDimension",
+    "CriticalEmbedding.Endpoint.ordinaryComplexMatrix_decomposition",
+    "CriticalEmbedding.Endpoint.ordinaryComplexMatrix_congruence",
+    "CriticalEmbedding.Endpoint.ordinaryComplexMatrix_rank_independent",
+    "CriticalEmbedding.Endpoint.ordinaryComplexSquare_zero",
+    "CriticalEmbedding.Endpoint.ordinaryComplexMatrix_realRank",
+    "CriticalEmbedding.Endpoint.ordinaryComplexMatrix_pull",
+    "CriticalEmbedding.Endpoint.ReleasedComplexOrdinary.at_forms",
+    "CriticalEmbedding.Endpoint.releasedBasic_rank_at_source",
+    "CriticalEmbedding.Endpoint.releasedOrdinary_basic_nonrealChart_null",
+    "CriticalEmbedding.Endpoint.InstalledPencilRows.wholeRank_of_released",
+    "CriticalEmbedding.Endpoint.InstalledPencilRows.groupBounds_of_released",
+    "CriticalEmbedding.Endpoint.InstalledPencilRows.groupBounds_of_measuredReleased",
+    "CriticalEmbedding.Endpoint.absoluteEndpoint_choose_isolates"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/ComplexOrdinaryDimension.lean": {
+      "bytes": 75157,
+      "git_blob_sha": "1344f26034bb5f5d4ce8a1f17a50f6ea4eaa728f"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.ComplexOrdinaryDimension",
+      "exit_code": 0,
+      "duration_sec": 22.25,
+      "output_bytes": 578807
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 6.08,
+      "output_bytes": 16843
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 104290,
+      "git_blob_sha": "862c7dbe6f751ea6b6824ea5bd7607f9ae48c4dd"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 52.96
+}
