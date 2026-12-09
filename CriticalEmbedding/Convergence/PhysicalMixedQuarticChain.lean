@@ -603,21 +603,10 @@ theorem mixedChain_uniform_prices (L : Site) (m d : ℕ) (rates : Fin 3 → Mixe
     (Finset.single_le_sum (fun a _ ↦ (pos a).2) (Finset.mem_univ i)).trans
     (le_add_of_nonneg_left (le_max_left _ _))⟩
 
-private theorem returnInput_down {D : Word} {ell u : ℝ} {g N : ℕ}
-    {T : (X → StrongDual ℝ S) × (X → StrongDual ℝ S)} (smaller : g ≤ N)
-    (incoming : IntegerReturnInput D.domain D.samples D.outerBody ell N u T) :
-    IntegerReturnInput D.domain D.samples D.outerBody ell g u T :=
-  ⟨incoming.1,incoming.2.1,incoming.2.2.1,fun k hk ↦ incoming.2.2.2 k (hk.trans smaller)⟩
-
 theorem MixedInverseRates.words_lower (R : MixedInverseRates) {D : Word} {e : OpenPartialHomeomorph M X}
     {G : M → Y} {μ h : ℝ} {g N : ℕ} (below : g ≤ N) (raw : R.words j β basis D e G μ h N) :
     R.words j β basis D e G μ h g :=
-  { raw with
-    phaseJet := fun k pos hk ↦ raw.phaseJet k pos (hk.trans below)
-    position := fun k hk ↦ raw.position k (hk.trans below)
-    rowJet := fun k pos hk ↦ raw.rowJet k pos (hk.trans below)
-    frameJet := fun k hk ↦ raw.frameJet k (hk.trans below)
-    input := returnInput_down (D := D) below raw.input }
+  MixedIntegerWord.Raw.forcingOrder raw below
 
 /-- Elect all feedback and slow-envelope coefficients before the physical
 word and its forcing. The genuine finite row recursion supplies every
@@ -636,31 +625,9 @@ theorem exists_mixed_feedback_envelope_table (R : MixedInverseRates) (m d : ℕ)
         let pq := geo.envelopes D.forcing a.val
         let E₀ := (gain^a.val*D.seed)*((|μ| *w*Ct+Cn)/D.determinant)
         ForcingEnvelopePrices (m+2) ell D.domain D.samples w pq.1 pq.2 (w⁻¹*E₀) ((ell:ℝ)⁻¹*E₀) := by
-  obtain ⟨C,hC,rows⟩ := exists_integerReturn_geometry_budget (ι := κ) (k := q) j β basis m d
+  exact exists_mixedWord_feedback_forcing_envelopes (κ := κ) (ι := ι) (q := q) (M := M) j β basis m d
     R.phase R.phaseJet R.shapeJet R.kernel R.rightInverse R.frame R.strength R.immersion R.position
     R.phase.2 R.phaseJet.2 R.shapeJet.2 R.kernel.2 R.rightInverse.2 R.frame.2 R.strength.2 R.immersion.2 R.position.2
-  obtain ⟨Ct,Cn,ht,hn,amplitude⟩ := exists_mixedWord_forcingEnvelope_prices (κ := κ) (ι := ι) (q := q) (M := M)
-    j β basis (m+2) R.phase R.phaseJet R.shapeJet R.kernel R.rightInverse R.frame R.strength R.immersion R.position
-    R.phase.2 R.phaseJet.2 R.shapeJet.2 R.kernel.2 R.rightInverse.2 R.frame.2 R.strength.2 R.immersion.2 R.position.2
-  refine ⟨C,Ct,Cn,hC,ht,hn,?_⟩
-  intro D e he G sm μ h hh hd hw₁ raw w ell geo gain a
-  have hw : 0 < w := Real.rpow_pos_of_pos hh _
-  have hew : w ≤ (ell:ℝ) := by
-    change w ≤ Real.sqrt w
-    have sq := Real.sq_sqrt hw.le
-    nlinarith [Real.sqrt_nonneg w,mul_nonneg hw.le (sub_nonneg.mpr hw₁)]
-  have cmap : ContDiffOn ℝ ∞ geo.reference D.domain :=
-    ((sm.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas he)).contDiffOn).mono raw.inChart
-  have history := rows (ell:ℝ) D.determinant ell.property hd raw.determinant_le_one D.domain D.samples
-    raw.openDomain raw.sample D.label D.phase D.wavelength w hw hew raw.fastest raw.mass raw.phaseSmooth raw.phaseValue
-    raw.phaseJet geo.reference μ D.H D.B D.frame D.strength cmap raw.immersion raw.reserve raw.position raw.positive
-    raw.surj raw.shape raw.rowSmooth raw.rowJet raw.frameSmooth raw.strengthSmooth D.center D.kernel raw.inKernel raw.det
-    raw.kernelValue raw.inverseValue raw.frameJet D.outerBody raw.compact.isClosed D.forcing D.seed raw.seed_pos raw.input
-  have hgain : 0 < gain := mul_pos (zero_lt_one.trans_le hC) (div_pos hw (mul_pos ell.property hd))
-  have seed := mul_pos (pow_pos hgain a.val) raw.seed_pos
-  have high := history a.val (Nat.le_of_lt_succ a.isLt)
-  exact amplitude D e he G sm μ h hh hd hw₁ (R.words_lower j β basis (by omega) raw)
-    (geo.rows D.forcing a.val) (gain^a.val*D.seed) seed (returnInput_down (D := D) (by omega) high)
 
 /-- Compare two slow widths explicitly at order N. An enlarged width
 can consume a factor per derivative; a smaller width uses the same
@@ -689,3 +656,4 @@ theorem ForcingJet.change_width_of_le_mul {V : Type*} [NormedAddCommGroup V] [No
 
 end CriticalEmbedding.Convergence
 end
+
