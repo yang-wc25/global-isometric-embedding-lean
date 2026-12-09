@@ -508,8 +508,9 @@ section NormalSources
 variable {κ : Type*} [DecidableEq κ]
 local notation "Siteₙ" => MixedPhysicalSite κ ι n M
 local notation "Weightₙ" => MixedPhysicalWeight κ n M
-variable (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
-  (site : Siteₙ) (phase : κ → M → ℝ) (wave : κ → ℝ) (r m : ℕ)
+variable (j : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+  (β : Module.Basis J ℝ (StrongDual ℝ (CriticalEmbedding.E n))) (basis : Module.Basis J ℝ F)
+  (site : MixedPhysicalSite κ ι n M) (phase : κ → M → ℝ) (wave : κ → ℝ) (r m : ℕ)
   (rates : Fin 3 → MixedInverseRates) (raw : NativeGridSeedCosts)
 local notation "Lₙ" => site.withMaterialPhases phase wave
 local notation "winₙ" => (⟨site.window,site.closed,site.inside⟩ : MixedPriceGeometry site.atlas)
@@ -517,7 +518,7 @@ local notation "Pₙ" => pricedGridParameters (κ := κ) (q := q) j β basis sit
 local notation "gₙ" => quarticFeedbackBase m (nativeGridFeedbackDepth n r)
 local notation "vₙ" => (⟨Real.sqrt (site.amplitude^(blockExponent r)), Real.sqrt_pos.2
   (Real.rpow_pos_of_pos site.positive _)⟩ : Pos)
-variable (U V Z : Weightₙ) (i : Fin 3)
+variable (U V Z : MixedPhysicalWeight κ n M) (i : Fin 3)
 variable (count : ℕ) (means : Fin count → QuarticMeanField n M)
 
 /-- Original rows, kernel compatibility and germ of each physical
