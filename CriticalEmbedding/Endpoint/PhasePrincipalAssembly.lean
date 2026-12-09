@@ -582,7 +582,9 @@ theorem sampled_second_principal_neutral (T : Demand) (e : OpenPartialHomeomorph
     (sampledSecondTable S μ pick G w originalPhase originalWidth e) (by decide)
     (fun t _ ↦ sampledSecondTable_phaseOn S μ pick G w originalPhase originalWidth e t)
     (fun i ↦ ⟨(pieces i).val, by
-      simpa only [sampledSecondSites] using (pieces i).property⟩)
+      have hdec : instDecidableEqFin S.count =
+          (fun a b : Fin S.count ↦ Classical.propDecidable (a = b)) := Subsingleton.elim _ _
+      simpa only [sampledSecondSites, hdec] using (pieces i).property⟩)
     φ «λ₀» y (fun i ↦ principal i u v y)
 
 variable {m : ℕ} (A : GlobalPrimaryObservations Γ ι Θ n M m)
@@ -652,7 +654,10 @@ theorem mixed_sampled_second_principal_neutral (target : Demand) (chart : ι →
     (ι := ι) (H := H) (F := F') (q := q) (N := N) (budget := budget) (order := 2)
     sites {t : X × X × X | t.1 ∈ dom} tab
     (fun t _ ↦ sampledSecondTable_phaseOn S μ pick G w old width (chart b) t)
-    (by decide) W (fun i ↦ by simpa only [sampledSecondSites, tab] using selected i)
+    (by decide) W (fun i ↦ by
+      have hdec : instDecidableEqFin S.count =
+          (fun a b : Fin S.count ↦ Classical.propDecidable (a = b)) := Subsingleton.elim _ _
+      simpa only [sampledSecondSites, tab, hdec] using selected i)
     stress chart L m μ₀ h C K T₀ δ value error b u v z
   constructor
   · dsimp only [test]
