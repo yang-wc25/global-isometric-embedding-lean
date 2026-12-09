@@ -1,0 +1,72 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-accel-1-1796793922365",
+  "timestamp_utc": "2026-12-09T05:26:33Z",
+  "commit_sha": "8412f1cad2bb7ce3661ba586f0bf1906b54c522a",
+  "worker_session": "lean-accel-1",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 9,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.MeanSamplingAssembly"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.registered_cell_quadrature_jet",
+    "CriticalEmbedding.Endpoint.registered_active_cell_quadrature_jet",
+    "CriticalEmbedding.Endpoint.exists_registered_native_angular_jet_price",
+    "CriticalEmbedding.Endpoint.GlobalPrimaryObservations.sampled_component_jet_of_operator_bound",
+    "CriticalEmbedding.Endpoint.secondMeanReady_of_sampled_quadrature",
+    "CriticalEmbedding.Endpoint.registered_exact_moment_weights_with_jet_price",
+    "CriticalEmbedding.Endpoint.registered_exact_moment_weight_change_coordinates",
+    "CriticalEmbedding.Endpoint.registered_exact_moment_weights_spatial_jet_price",
+    "CriticalEmbedding.Endpoint.norm_iteratedFDeriv_operator_le_of_fixed_vectors"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/MeanSamplingAssembly.lean": {
+      "bytes": 73150,
+      "git_blob_sha": "5c8b32ea9ac7d15c14e2625ece39bb41a8e515ff"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.MeanSamplingAssembly",
+      "exit_code": 0,
+      "duration_sec": 40.88,
+      "output_bytes": 506205
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.49,
+      "output_bytes": 14416
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 103312,
+      "git_blob_sha": "040cf75ba85374b17a21428de654357e70a825e4"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 1054.96
+}
