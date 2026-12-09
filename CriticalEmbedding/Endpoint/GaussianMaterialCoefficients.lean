@@ -503,8 +503,9 @@ private theorem chartAmplitude_congr_scale {J : Type*} [Fintype J] {n : ℕ}
 private theorem eventually_plateau_offset {n : ℕ} {d ρ : ℝ} {x y : E n}
     (hd : 0 < d) (small : ‖ρ • y‖ < 1) :
     ∀ᶠ w in 𝓝 (x + d • y), ‖ρ • GaussianPrimary.offset x d w‖ < 1 := by
-  have cg : Continuous (GaussianPrimary.offset x d) :=
-    continuous_const.smul (continuous_id.sub continuous_const)
+  have cg : Continuous (GaussianPrimary.offset x d) := by
+    show Continuous (fun w : E n ↦ d⁻¹ • (w - x))
+    exact continuous_const.smul (continuous_id.sub continuous_const)
   have scaled : Continuous (fun w : E n ↦ ‖ρ • GaussianPrimary.offset x d w‖) :=
     (continuous_const.smul cg).norm
   have here : ‖ρ • GaussianPrimary.offset x d (x + d • y)‖ < 1 := by
@@ -547,7 +548,6 @@ private theorem eventuallyEq_imagPosition_zeroScale {J : Type*} [Fintype J] {n :
     (chartAmplitude_congr_scale m χ coordinate grade multi false hχ)
     (chartAmplitude_congr_scale m χ coordinate grade multi true hχ)
 
-set_option profiler true in
 /-- Once the cutoff is on its plateau near a physical point, the full
 real and imaginary position germs equal those for scale zero. This
 applies also to growing windows whose radius is nonsmooth at width zero. -/
