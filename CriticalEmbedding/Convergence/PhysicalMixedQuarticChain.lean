@@ -298,6 +298,40 @@ structure PaidQuarticStage (L : Site) (m : ℕ) (U V Z : Weight) (i : Fin 3) (pr
       (mixedLowerForcing L.demand U.weight V.weight Z.weight i) output.weight L.reference (L.chart b) z m
       (Real.sqrt L.amplitude) L.σ L.amplitude L.δ price.1 price.2)
 
+/-- Assemble a fixed mean and labeled modes using their actual germs and the
+two finite price sums. The imaginary estimate is on the same mode as the real one. -/
+def PaidQuarticStage.ofComponents {L : Site} {m N : ℕ} {U V Z : Weight} {i : Fin 3} {price : ℝ × ℝ}
+    (D : QuarticComponentData n ι N) (P : QuarticMeanField n M) (modes : Fin N → QuarticModeField n M)
+    (label : Fin N → Row)
+    (mean : D.MeanReady L.chart L.obs (mixedLowerForcing L.demand U.weight V.weight Z.weight i)
+      L.reference L.σ L.δ m P)
+    (mode : ∀ a, D.ModeReady L.chart L.obs L.reference L.σ L.δ m a (modes a))
+    (imag : ∀ a b z, z ∈ L.obs b →
+      NativePacketBound (L.chart b) z (m+2) L.δ (modes a).imagField (D.packetValue b z a))
+    (uses : L.uses ⟨QuarticWeight.fromComponents D.wavelength P modes,label⟩ (L.forcing U V Z i))
+    (sums : (1 ≤ i.val → L.uses V (L.forcing U U U 0)) →
+      (2 ≤ i.val → L.uses Z (L.forcing U V U 1)) → ∀ b z, z ∈ L.obs b →
+      |Real.sqrt L.amplitude|^(i.succ.val+1)*(D.meanValue b z+∑ a, D.packetValue b z a) ≤
+        price.1*(L.amplitude^(((i.succ.val:ℝ)+1)/2-1/40)*L.δ^(-3*(i.succ.val:ℝ)/2)) ∧
+      ∀ k ≤ m, |Real.sqrt L.amplitude|^(i.succ.val+1)*(D.meanError b z k+∑ a, D.packetError b z k a) ≤
+        price.2*L.amplitude^(2+1/8:ℝ)) : PaidQuarticStage L m U V Z i price where
+  output := ⟨QuarticWeight.fromComponents D.wavelength P modes,label⟩
+  native := {
+    meanPrice := D.meanValue
+    wordPrice := D.packetValue
+    mean := fun b z hz ↦ (mean b z hz).1
+    both := fun b z hz a ↦ ⟨(mode a b z hz).1,imag a b z hz⟩ }
+  usesSource := uses
+  weightPrices := by
+    intro priorB priorC b z hz
+    obtain ⟨move,last⟩ := sums priorB priorC b z hz
+    refine ⟨⟨D.meanValue b z,D.packetValue b z,fun k ↦ D.meanError b z k+∑ a, D.packetError b z k a,
+      (mean b z hz).1,fun a ↦ (mode a b z hz).1,move,last,?_⟩⟩
+    intro k hk u v
+    exact ⟨quarticWeightSlot_of_componentGerms D b (mixedLowerForcing L.demand U.weight V.weight Z.weight i)
+      L.reference (L.chart b) L.σ L.δ u v z k P modes
+      ((mean b z hz).2 k hk u v).some (fun a ↦ ((mode a b z hz).2 k hk u v).some)⟩
+
 namespace MixedStageInput
 variable {L : Site} {R : MixedInverseRates} {c : MixedStageRates} {m depth : ℕ} {U V Z : Weight}
   {i : Fin 3} {cover : MixedPrimaryCover L U}
@@ -428,20 +462,21 @@ theorem seedSum (b : ι) (z : X) (hz : z ∈ L.obs b)
     (S₀.body_in_chart j β basis a) ka kb kc i P oo zo ht (Finset.mem_filter.mp ha).2 w₁ w₂ w₃ (S₀.mask a)
     (fun y hy hit _ ↦ S₀.reads b a y hy hit)
 
-/-- The complete prices for the mean and every mode of this particular
-weight, including the physical reference rescaling. Only previously
-realized source-use statements occur on the right of the recursion. -/
-theorem weightPrices (priorB : 1 ≤ i.val → L.uses V (L.forcing U U U 0))
-    (priorC : 2 ≤ i.val → L.uses Z (L.forcing U V U 1)) (b : ι) (z : X) (hz : z ∈ L.obs b) :
-    let prices := mixedChainPrices (q := q) j β basis L R c m depth (i.val+2) cover.countRate
-    Nonempty (QuarticWeightPrices i.succ (mixedLowerForcing L.demand U.weight V.weight Z.weight i)
-      (S₀.output j β basis).weight L.reference (L.chart b) z m (Real.sqrt L.amplitude) L.σ L.amplitude L.δ prices.1 prices.2) := by
+/-- Keep the chosen output and both estimates obtained from its placed modes. -/
+def paidStage : PaidQuarticStage L m U V Z i
+    (mixedChainPrices (q := q) j β basis L R c m depth (i.val+2) cover.countRate) := by
   classical
-  intro prices
   let D := S₀.data j β basis
   let H := mixedLowerForcing L.demand U.weight V.weight Z.weight i
   let P := finiteNormalMean Finset.univ S₀.summands
   let modes := fun a ↦ (S₀.piece j β basis a).paid.mode
+  have physicalMean := QuarticComponentData.MeanReady.of_normalized_reference D L.chart L.obs H L.scale L.reference
+    L.smooth L.slope L.δ m P (S₀.paidMean j β basis)
+  refine PaidQuarticStage.ofComponents (L := L) (U := U) (V := V) (Z := Z) (i := i)
+    D P modes (fun a ↦ (S₀.words a).label) physicalMean
+    (fun a ↦ (S₀.paidModes j β basis a).1) (fun a b z hz ↦ ((S₀.paidModes j β basis a).2 b z hz).2)
+    (S₀.uses_source j β basis) ?_
+  intro priorB priorC b z hz
   have E := mixedUnitFees_spec (κ := κ) (ι := ι) (q := q) (M := M) j β basis R m depth
   have C₀ : 0 ≤ fees.1 := zero_le_one.trans E.1
   have K₀ : 0 ≤ fees.2 := E.2.1
@@ -457,27 +492,22 @@ theorem weightPrices (priorB : 1 ≤ i.val → L.uses V (L.forcing U U U 0))
     L.exponent_nonneg L.exponent_small (by omega)
     (show 0 ≤ (c.cut:ℝ)*(1+2*(cover.countRate:ℝ))^(i.val+2)*c.seed by positivity)
     nonnegM nonnegE S₀.reserve S₀.depthGain (S₀.seedSum j β basis b z hz priorB priorC) bound.1 (bound.2 k hk)
-  have physicalMean := QuarticComponentData.MeanReady.of_normalized_reference D L.chart L.obs H L.scale L.reference
-    L.smooth L.slope L.δ m P (S₀.paidMean j β basis)
-  have mode (a : Fin S₀.count) := (S₀.paidModes j β basis a).1
-  refine ⟨⟨D.meanValue b z,D.packetValue b z,fun k ↦ D.meanError b z k+∑ a, D.packetError b z k a,
-    (physicalMean b z hz).1,fun a ↦ (mode a b z hz).1,?_,?_,?_⟩⟩
+  constructor
   · rw [abs_of_nonneg (Real.sqrt_nonneg _),mul_add]
     exact (add_le_add (S₀.meanMovement b z hz) (pay 0 (Nat.zero_le m)).1).trans_eq (add_mul _ _ _).symm
   · intro k hk
     rw [abs_of_nonneg (Real.sqrt_nonneg _),mul_add]
     exact (add_le_add (S₀.meanLast b z hz k hk) (pay k hk).2).trans_eq (add_mul _ _ _).symm
-  · intro k hk u v
-    exact ⟨quarticWeightSlot_of_componentGerms D b H L.reference (L.chart b) L.σ L.δ u v z k P modes
-      ((physicalMean b z hz).2 k hk u v).some (fun a ↦ ((mode a b z hz).2 k hk u v).some)⟩
 
-/-- Keep the chosen output and both estimates obtained from its placed modes. -/
-def paidStage : PaidQuarticStage L m U V Z i
-    (mixedChainPrices (q := q) j β basis L R c m depth (i.val+2) cover.countRate) where
-  output := S₀.output j β basis
-  native := S₀.native j β basis
-  usesSource := S₀.uses_source j β basis
-  weightPrices := S₀.weightPrices j β basis
+/-- The complete prices for the mean and every mode of this particular
+weight, including the physical reference rescaling. Only previously
+realized source-use statements occur on the right of the recursion. -/
+theorem weightPrices (priorB : 1 ≤ i.val → L.uses V (L.forcing U U U 0))
+    (priorC : 2 ≤ i.val → L.uses Z (L.forcing U V U 1)) (b : ι) (z : X) (hz : z ∈ L.obs b) :
+    let prices := mixedChainPrices (q := q) j β basis L R c m depth (i.val+2) cover.countRate
+    Nonempty (QuarticWeightPrices i.succ (mixedLowerForcing L.demand U.weight V.weight Z.weight i)
+      (S₀.output j β basis).weight L.reference (L.chart b) z m (Real.sqrt L.amplitude) L.σ L.amplitude L.δ prices.1 prices.2) :=
+  (S₀.paidStage j β basis).weightPrices priorB priorC b z hz
 
 end MixedStageInput
 
@@ -687,6 +717,7 @@ theorem ForcingJet.change_width_of_le_mul {V : Type*} [NormedAddCommGroup V] [No
 #print axioms MixedStageInput.uses_source
 #print axioms MixedStageInput.native
 #print axioms MixedStageInput.weightPrices
+#print axioms PaidQuarticStage.ofComponents
 #print axioms MixedStageInput.paidStage
 #print axioms quarticPacketPrices_of_paidStages
 #print axioms exists_quarticPackets_of_mixedStages
