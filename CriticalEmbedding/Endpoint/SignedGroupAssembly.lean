@@ -554,8 +554,9 @@ private theorem InstalledPencilRows.normalizedGroupWitness_of_steps [Fintype I] 
 
 section NormalizedFrameFields
 variable {a : InstalledPencilRows j C b B R} {hC : Function.Surjective C}
-  {q : C.ker} {s : ℝ} {sheet : Set Cov} {β : I → Cov} {mask : I → ℝ}
-  (data : a.normalizedGroupWitness hC q s sheet β mask)
+    {q : C.ker} {s : ℝ} {sheet : Set (StrongDual ℝ X)}
+    {β : I → StrongDual ℝ X} {mask : I → ℝ}
+    (data : a.normalizedGroupWitness hC q s sheet β mask)
 
 private def normalizedMarks :
     Fin (installedGroupCount n) → SignedGroupMark W₀ C₀ (a.groupKernel q) s sheet β mask 96 :=

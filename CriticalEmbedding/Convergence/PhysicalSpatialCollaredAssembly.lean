@@ -385,13 +385,22 @@ theorem exists_installed_collared_nativeTaylor_projections {q m r d₀ : ℕ}
           (gain*(ann*‖u‖*‖v‖)) → receipt Tnode previous → result (previous+ann+added)) ∧
       ((∀ y : X, ‖y‖<1 → χ y=1) → (cut:ℝ)=state.amplitude^sampling.β → ∀ η : X → ℝ,
         ∀ forward : PositiveForwardMaterial site i j μ G frame str (H p) (symm p (ko hp)) (pd p (ko hp))
-          (ξ p) vs χ η cut (z p) d, ∀ previous : ℝ, receipt forward.placed.spatialSite previous → result (previous+added)) := by
+          (ξ p) vs χ η cut (z p) d,
+        (∀ previous : ℝ, receipt forward.placed.spatialSite previous → result (previous+added)) ∧
+        (∀ previous : ℝ,
+          let cov := covectorChannel false (pulledPrimary (H p) (symm p (ko hp)) (pd p (ko hp)) (ξ p) (z p) d vs)
+          let θ := observationCut χ (z p) d cut
+          let V₀ := reconstructedPosition j μ G cov frame str
+          (∃ U : Set X, IsOpen U ∧ x∈U ∧ ForcingJet m obs U {x}
+            (fun y => θ y*(μ⁻¹*incrementsCoordinateMetricVariation G V₀ y u v)+
+              2*cutoffStress j θ cov y (j.symm (symmetricSquareProduct X u v))) (gain*(previous*‖u‖*‖v‖))) →
+          result (previous+added))) := by
   classical
   intro depth Q
   let N := quarticFeedbackOrder m depth
   have orders := spatialCollaredNativeTaylorOrder_spec sampling m
   have hN : 1≤N := by dsimp [N,quarticFeedbackOrder]; omega
-  obtain ⟨μCap,rG,R₀,F₀,E₀,hcap,rg,_,hR,hF,hE,installed⟩ := exists_uniformLastWave_sourceRowGeometry
+  obtain ⟨μCap,rG,R₀,F₀,E₀,hcap,rg,_,hR,hF,hE,installed⟩ := exists_uniformLastWave_sourceRowGeometry_with_shape
     (W:=Wf) (Donor:=Donor) (Copy:=Copy) T₁ base mat atlas g material J N grade m₀ hN purchased L γ hg history sh bg rFinal l
   obtain ⟨rH,Hu,rh,_,payH⟩ := exists_smoothed_terminal_slope_hessian_jets atlas grade (Q+1) 1 zero_lt_one
   let H₀ := max 0 (P+Hu)
@@ -426,7 +435,7 @@ theorem exists_installed_collared_nativeTaylor_projections {q m r d₀ : ℕ}
   have old := (charts i y₀ w raw τ₀ scale).2.2.2.2.2
   have nEq : N=quarticFeedbackOrder (blocks.block (r+1)).grade (ret r) := by rw [next,retEq]
   have within := low.trans (min_le_right ..)
-  have row := old r state gr nEq bounded std
+  obtain ⟨nativeShape,row⟩ := old r state gr nEq bounded std
     (le_min (low.trans (min_le_left ..)) (within.trans (min_le_left ..))) buffer b b le_rfl le_rfl O O
       op Subset.rfl observed covered j
   let σ := (s:ℝ)*μ
@@ -438,6 +447,10 @@ theorem exists_installed_collared_nativeTaylor_projections {q m r d₀ : ℕ}
       atl.part atl.chart atl.cutoff state.position demand).1 σ = _
     rw [smoothedCorrectionPair_eq_physical atlas c s (blocks.block r).grade b.property state.position demand] <;> rfl
   have actual : G=nativeReferenceMap atlas c s Fbar i := congrArg (fun f => nativeReferenceMap atlas c s f i) ref
+  have shape : PhysicalShapeRowSource μ (material.conorm/4) G frame str O := by
+    dsimp only [frame,str]
+    rw [actual]
+    exact nativeShape
   have geo : PhysicalSourceRowGeometry j μ G frame str O O b b (Q+1) (γ^2) (max L 1) R₀
       (physicalShapeRieszPrice j/(material.conorm/4)) F₀ E₀ := by
     dsimp only [frame,str]
@@ -508,7 +521,7 @@ theorem exists_installed_collared_nativeTaylor_projections {q m r d₀ : ℕ}
     have extra : previous+ann+frozenCost≤previous+ann+added := by dsimp only [added]; linarith only [annNN]
     exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right extra (norm_nonneg _))
       (norm_nonneg _)) nn
-  · intro one radial η forward previous before
+  · intro one radial η forward
     let node := forward.placed.spatialSite
     let C₁ := covectorChannel false (pulledPrimary (H p) (symm p (ko hp)) (pd p (ko hp)) (ξ p) (z p) d vs)
     let θ := observationCut χ (z p) d cut
@@ -535,8 +548,42 @@ theorem exists_installed_collared_nativeTaylor_projections {q m r d₀ : ℕ}
         (gain*(annularCost*‖u‖*‖v‖)) := by
       dsimp only [outer]; rw [cutEq]
       exact ann.increase (le_of_eq (by dsimp only [annularCost]; ring))
-    have total := project node chart annularCost previous priced before
-    simpa only [added,show previous+annularCost+frozenCost=previous+(frozenCost+annularCost) by ring] using total
+    constructor
+    · intro previous before
+      have total := project node chart annularCost previous priced before
+      simpa only [added,show previous+annularCost+frozenCost=previous+(frozenCost+annularCost) by ring] using total
+    · intro previous cov θ₀ V₀ purchased
+      obtain ⟨V',openV,atV,table⟩ := purchased
+      have inside : ({x}:Set X)⊆O∩V' := singleton_subset_iff.mpr ⟨hx,atV⟩
+      have part {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] {r : ℕ} {v : Pos} {U₁ U₂ : Set X}
+          {f : X → W} {C : ℝ} (sub : U₁⊆U₂) (jet : ForcingJet r v U₂ {x} f C) : ForcingJet r v U₁ {x} f C :=
+        ⟨jet.smooth.mono sub,jet.budget.1.mono sub,jet.budget.2⟩
+      have fitNode : O⊆node.chart.target := chart.symm ▸ fit
+      have normRef : (s:ℝ)⁻¹ • (site.reference ∘ (node.chart.symm : X → M))=G := by rw [chart]; rfl
+      have eqn := fixedGaussian_joint_cutoff_projection node site.reference site.smooth s μ hm j frame str (material.conorm/4)
+        O op fitNode θ₀ cov (observationCut_smooth χ smoothχ (z p) d cut).contDiffOn
+        (covectorChannel_smooth false _ (pulledPrimary_smooth (H p) (symm p (ko hp)) (pd p (ko hp)) (ξ p) (z p) d vs)).contDiffOn
+        geo.frameSmooth geo.strengthSmooth
+      dsimp only at eqn
+      rw [normRef] at eqn
+      have joint : ForcingJet m obs (O∩V') {x} (fun t => node.sourceProjection site.reference site.σ u v t+
+          μ⁻¹*incrementsCoordinateMetricVariation G (outer-node.localReal) t u v) (gain*(previous*‖u‖*‖v‖)) := by
+        apply ForcingJet.congr (op.inter openV) inside (part inter_subset_right table)
+        intro y hy
+        dsimp only [outer]
+        rw [cutEq]
+        exact eqn shape geo.immersion geo.normal forward.realField y hy.1 u v
+      have finite := fixedGaussian_sourceProjection_at_joint_square_reserve B node chart site.reference site.smooth s μ hm
+        outer x u v m Q (depth+1) b obs dbuf b1 fast (O∩V') (op.inter openV) ⟨hx,atV⟩ (inter_subset_left.trans fit)
+        F₁ H₀ previous h₁ (le_max_left _ _) reserve (part inter_subset_left (by simpa only [h,wb] using position.1))
+        (part inter_subset_left (by simpa only [h,wb] using position.2)) (part inter_subset_left hlocal)
+        (by simpa only [gain,h,wb] using joint)
+      refine ⟨O∩V',op.inter openV,⟨hx,atV⟩,inter_subset_left.trans fit,finite.increase ?_⟩
+      dsimp only [gain,h,added,frozenCost]
+      rw [wb]
+      have up : previous+frozenCost≤previous+(frozenCost+annularCost) := by linarith only [annNN]
+      exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right up (norm_nonneg _))
+        (norm_nonneg _)) (by positivity)
 
 /-- The single-projection interface keeps its original inputs and reads the
 already paid forward comparison at the selected node. -/
