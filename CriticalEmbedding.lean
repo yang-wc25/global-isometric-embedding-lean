@@ -1,2 +1,5 @@
 import CriticalEmbedding.Endpoint.AbsoluteEndpointThreshold
+import CriticalEmbedding.Convergence.PhysicalSpatialQuarticAssembly
+import CriticalEmbedding.Convergence.PhysicalSpatialCollaredAssembly
+import CriticalEmbedding.Convergence.PhysicalFixedMomentPrimary
 
