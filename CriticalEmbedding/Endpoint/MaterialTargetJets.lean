@@ -3851,33 +3851,16 @@ theorem broad_material_target_sub_placed_strain_eqOn
       -(mask a ((L.chart (own a)).symm z) * (H a).difference z q) at hs
   simpa only [same a] using hs
 
-private theorem full_grid_mask_sum {n cnt : ℕ} {ι κ M : Type*}
+private theorem occupied_grid_global_residual {n cnt : ℕ} {ι κ M : Type*}
     [Fintype ι] [DecidableEq ι] [DecidableEq κ] [TopologicalSpace M] [ChartedSpace (E n) M]
     [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
     (L : MixedPhysicalSite κ ι n M) (o : ι → E n) (b : {w : ℝ // 0 < w})
     (box : Finset (Fin n → ℤ)) (enough : ∀ i x, x ∈ tsupport (L.atlas.part i) →
       gridCardinalStencil (nativeChart (L.chart i) (o i) b x) ⊆ box)
-    (slot : Fin cnt ≃ ↥((Finset.univ : Finset ι) ×ˢ box)) (p : M) :
-    (∑ a, physicalGridMask L.atlas L.center L.scale o b (slot a).val.1 (slot a).val.2 p) = 1 := by
-  classical
-  let cuts := (Finset.univ : Finset ι) ×ˢ box
-  let gridPartition := physicalGridPartition L.atlas L.center L.scale o b box enough
-  have partEq (c : ↥cuts) :
-      ⇑(gridPartition c) = physicalGridMask L.atlas L.center L.scale o b c.val.1 c.val.2 :=
-    (physicalGridPartition_spec L.atlas L.center L.scale o b box enough).1 c
-  calc
-    _ = ∑ a : Fin cnt, gridPartition (slot a) p := Finset.sum_congr rfl
-      (fun a _ ↦ (congrFun (partEq (slot a)) p).symm)
-    _ = ∑ c : ↥cuts, gridPartition c p := slot.sum_comp (fun c : ↥cuts ↦ gridPartition c p)
-    _ = 1 := by simpa only [finsum_fintype] using gridPartition.sum_eq_one (Set.mem_univ p)
-
-private theorem full_grid_global_residual {n cnt : ℕ} {ι κ M : Type*}
-    [Fintype ι] [DecidableEq ι] [DecidableEq κ] [TopologicalSpace M] [ChartedSpace (E n) M]
-    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
-    (L : MixedPhysicalSite κ ι n M) (o : ι → E n) (b : {w : ℝ // 0 < w})
-    (box : Finset (Fin n → ℤ)) (enough : ∀ i x, x ∈ tsupport (L.atlas.part i) →
-      gridCardinalStencil (nativeChart (L.chart i) (o i) b x) ⊆ box)
-    (slot : Fin cnt ≃ ↥((Finset.univ : Finset ι) ×ˢ box))
+    (slot : Fin cnt ↪ ↥((Finset.univ : Finset ι) ×ˢ box))
+    (covered : ∀ c : ↥((Finset.univ : Finset ι) ×ˢ box),
+      (physicalGridSourceBody L.atlas L.center L.scale o b c.val.1 c.val.2).Nonempty →
+      ∃ a : Fin cnt, slot a = c)
     (Ω : Fin cnt → Set (E n)) (body : ∀ a, physicalGridSourceBody L.atlas L.center L.scale o b
       (slot a).val.1 (slot a).val.2 ⊆ Ω a)
     (T : TensorSection (I := 𝓘(ℝ,E n)) (M := M)) (i : ι) :
@@ -3894,38 +3877,20 @@ private theorem full_grid_global_residual {n cnt : ℕ} {ι κ M : Type*}
       chartTensorField (L.chart i) T y) (L.chart i).target := by
   classical
   intro own mask x R mass lead y hy
-  let result := chartTensorField (L.chart i) L.demand.val y - chartTensorField (L.chart i) T y
-  have hit (a : Fin cnt) (nonzero : mask a (x y) ≠ 0) :
-      x y ∈ (own a).source ∧ R a y ∈ Ω a := by
-    have hx := subset_tsupport (mask a) nonzero
-    exact ⟨(physicalGridMask_window L.atlas L.center L.scale o b (slot a).val.1 (slot a).val.2 hx).1,
-      body a ⟨x y, hx, rfl⟩⟩
-  have massEq (a : Fin cnt) : mass a y = mask a (x y) := by
-    by_cases zero : mask a (x y) = 0
-    · simp [mass, zero]
-    · exact if_pos (hit a zero)
-  have maximal (c : ι) : L.chart c ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M :=
-    nativeChart_mem_maximalAtlas (L.atlas.smoothChart c) (L.center c) L.scale
-  have term (a : Fin cnt) : mask a (x y) • lead a y = mask a (x y) • result := by
-    by_cases zero : mask a (x y) = 0
-    · simp only [zero, zero_smul]
-    · have source := (hit a zero).1
-      have aligned : lead a y = result := by
-        apply ContinuousLinearMap.ext
-        intro u
-        apply ContinuousLinearMap.ext
-        intro t
-        have shift (P : TensorSection (I := 𝓘(ℝ,E n)) (M := M)) :=
-          quarticPacketComponent_chart_transition (own a) (L.chart i)
-            (maximal (slot a).val.1) (maximal i) P y u t hy source
-        exact congrArg₂ (fun s t : ℝ ↦ s - t) (shift L.demand.val).symm (shift T).symm
-      rw [aligned]
-  have total : (∑ a, mask a (x y)) = 1 := full_grid_mask_sum L o b box enough slot (x y)
-  change (1 - ∑ a, mass a y) • chartTensorField (L.chart i) L.demand.val y +
-    ∑ a, mass a y • lead a y = result
-  simp_rw [massEq]
-  rw [total, sub_self, zero_smul, zero_add, Finset.sum_congr rfl (fun a _ ↦ term a),
-    ← Finset.sum_smul, total, one_smul]
+  have grid := physicalGrid_effective_mask_read L o b box enough slot covered Ω body
+  have total : (∑ a, mass a y) = 1 := grid.2.1 (x y)
+  rw [total, sub_self, zero_smul, zero_add]
+  apply ContinuousLinearMap.ext
+  intro u
+  apply ContinuousLinearMap.ext
+  intro t
+  simp only [ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply, smul_eq_mul]
+  change (∑ a, mass a y *
+    (quarticPacketComponent (own a) (fderiv ℝ (R a) y u) (fderiv ℝ (R a) y t) L.demand.val (R a y) -
+      quarticPacketComponent (own a) (fderiv ℝ (R a) y u) (fderiv ℝ (R a) y t) T (R a y))) =
+    quarticPacketComponent (L.chart i) u t L.demand.val y - quarticPacketComponent (L.chart i) u t T y
+  simp only [mul_sub, Finset.sum_sub_distrib]
+  exact congrArg₂ (fun s t : ℝ ↦ s - t) (grid.2.2 i L.demand.val u t hy) (grid.2.2 i T u t hy)
 
 /-- The original full grid puts one placed material mean at each physical cut.
 Its target minus the placed strain is the weighted sum of the transported leading forms. -/
@@ -3979,16 +3944,11 @@ theorem broad_material_target_sub_placed_strain_eqOn_grid
   let idx := fun a : Fin cnt ↦ (slot a).val.2
   let eff := fun (a : Fin cnt) (y : E n) ↦
     if x y ∈ (L.chart (own a)).source ∧ R a y ∈ (D a).domain then mask a (x y) else 0
-  have maskEq (a : Fin cnt) (y : E n) : eff a y = mask a (x y) := by
-    by_cases zero : mask a (x y) = 0
-    · simp [eff, zero]
-    · have hx : x y ∈ tsupport (mask a) := subset_tsupport (mask a) zero
-      have inOwner : x y ∈ (L.chart (own a)).source :=
-        (physicalGridMask_window L.atlas L.center L.scale o b (own a) (idx a) hx).1
-      have inBody : R a y ∈ physicalGridSourceBody L.atlas L.center L.scale o b (own a) (idx a) :=
-        ⟨x y, hx, rfl⟩
-      exact if_pos ⟨inOwner, body a inBody⟩
-  have maskSum (p : M) : ∑ a, mask a p = 1 := full_grid_mask_sum L o b box enough slot p
+  have grid := physicalGrid_effective_mask_read L o b box enough slot.toEmbedding (fun c _ ↦ slot.surjective c)
+    (fun a ↦ (D a).domain) body
+  have maskEq (a : Fin cnt) (y : E n) : eff a y = mask a (x y) := grid.1 a (x y)
+  have maskSum (p : M) : ∑ a, mask a p = 1 :=
+    (Finset.sum_congr rfl (fun a _ ↦ (grid.1 a p).symm)).trans (grid.2.1 p)
   have general : EqOn lhs (fun y ↦
       (1 - ∑ a, eff a y) • chartTensorField (L.chart i) L.demand.val y +
         ∑ a, eff a y • lead a y) O :=
@@ -4505,43 +4465,11 @@ theorem broad_material_target_sub_placed_strain_eqOn_active_grid
   intro i O hO inside x R lead lhs rhs
   let eff := fun (a : Fin cnt) (y : E n) ↦
     if x y ∈ (L.chart (own a)).source ∧ R a y ∈ (D a).domain then mask a (x y) else 0
-  have maskEq (a : Fin cnt) (y : E n) : eff a y = mask a (x y) := by
-    by_cases zero : mask a (x y) = 0
-    · simp [eff, zero]
-    · have hx : x y ∈ tsupport (mask a) := subset_tsupport (mask a) zero
-      have inOwner : x y ∈ (L.chart (own a)).source :=
-        (physicalGridMask_window L.atlas L.center L.scale o b (own a) (idx a) hx).1
-      have inBody : R a y ∈ physicalGridSourceBody L.atlas L.center L.scale o b (own a) (idx a) :=
-        ⟨x y, hx, rfl⟩
-      exact if_pos ⟨inOwner, body a inBody⟩
-  let cuts := (Finset.univ : Finset ι) ×ˢ box
-  let chosen : Finset ↥cuts := (Finset.univ : Finset (Fin cnt)).map slot
-  let gridPartition := physicalGridPartition L.atlas L.center L.scale o b box enough
-  have partEq (c : ↥cuts) :
-      ⇑(gridPartition c) = physicalGridMask L.atlas L.center L.scale o b c.val.1 c.val.2 :=
-    (physicalGridPartition_spec L.atlas L.center L.scale o b box enough).1 c
-  have maskSum (p : M) : ∑ a, mask a p = 1 := by
-    have omitted (c : ↥cuts) (hc : c ∉ chosen) : gridPartition c p = 0 := by
-      by_contra hn
-      have nonzero : physicalGridMask L.atlas L.center L.scale o b c.val.1 c.val.2 p ≠ 0 := by
-        rw [← partEq c]
-        exact hn
-      have rawSupport := subset_tsupport
-        (physicalGridMask L.atlas L.center L.scale o b c.val.1 c.val.2) nonzero
-      have nonempty : (physicalGridSourceBody L.atlas L.center L.scale o b c.val.1 c.val.2).Nonempty :=
-        ⟨L.chart c.val.1 p, p, rawSupport, rfl⟩
-      obtain ⟨a, ha⟩ := covered c nonempty
-      exact hc (Finset.mem_map.mpr ⟨a, Finset.mem_univ a, ha⟩)
-    calc
-      _ = ∑ a : Fin cnt, gridPartition (slot a) p := by
-        apply Finset.sum_congr rfl
-        intro a _
-        exact (congrFun (partEq (slot a)) p).symm
-      _ = ∑ c ∈ chosen, gridPartition c p :=
-        (Finset.sum_map (Finset.univ : Finset (Fin cnt)) slot (fun c : ↥cuts ↦ gridPartition c p)).symm
-      _ = ∑ c : ↥cuts, gridPartition c p :=
-        Finset.sum_subset (Finset.subset_univ chosen) (fun c _ hc ↦ omitted c hc)
-      _ = 1 := by simpa only [finsum_fintype] using gridPartition.sum_eq_one (Set.mem_univ p)
+  have grid := physicalGrid_effective_mask_read L o b box enough slot covered
+    (fun a ↦ (D a).domain) body
+  have maskEq (a : Fin cnt) (y : E n) : eff a y = mask a (x y) := grid.1 a (x y)
+  have maskSum (p : M) : ∑ a, mask a p = 1 :=
+    (Finset.sum_congr rfl (fun a _ ↦ (grid.1 a p).symm)).trans (grid.2.1 p)
   have general : EqOn lhs (fun y ↦
       (1 - ∑ a, eff a y) • chartTensorField (L.chart i) L.demand.val y +
         ∑ a, eff a y • lead a y) O :=
@@ -6707,10 +6635,10 @@ theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_prepaid
     roomUnit (Or.inr ⟨positiveTariff, entry⟩)
 
 include enough in
-/-- Place one mean on each cut of the physical partition. The signed source is the
-fixed stress reading of one global symmetric tensor. The total strain recovers that
-tensor on every observing chart, so the original observer jets pay the mean record. -/
-theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_prepaid_global_tensor_rowPart
+/-- Place the signed stress reading of a single tensor on the occupied physical cuts.
+Every omitted cut has zero mask. The total strain therefore agrees with the original
+tensor in every observer, using only the geometry of the enumerated cuts. -/
+theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_prepaid_global_tensor_rowPart_on_occupied
     (tensorUnit : ℝ) (positiveTariff : 0 < (sourceUnit 0 : ℝ))
     (entry : site.amplitude ≤ fixedSourceThreshold (max 0 (‖integerFeedbackStressRead j‖ * tensorUnit))
       (blockExponent r) (sourceUnit 0))
@@ -6727,7 +6655,11 @@ theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_prepaid
         ‖normalizedNormalShapeRow (L).slope (gridFc a) (physicalShapeColumns (frame a) (strength a) t) z‖ ≤ Czero 0) ∧
       ∀ z ∈ cellSet a, ∀ t : E (rank a), terminalFloor*‖t‖ ≤
         ‖normalRowSynthesis (L).slope (gridFc a) (physicalShapeColumns (frame a) (strength a)) z t‖)
-    (complete : Function.Bijective slot) (capacity : 1 ≤ components 0)
+    (oneToOne : Function.Injective slot)
+    (covered : ∀ c : ↥((Finset.univ : Finset ι) ×ˢ box),
+      (physicalGridSourceBody (L).atlas (L).center (L).scale o b c.val.1 c.val.2).Nonempty →
+      ∃ a : Fin count, slot a = c)
+    (capacity : 1 ≤ components 0)
     (T : SymmetricTensorSection (I := 𝓘(ℝ,E n)) (M := M))
     (tensor : ∀ a, ForcingJet (J+1) v (Ω a) (cellSet a)
       (chartTensorField ((L).chart (own a)) T.val) tensorUnit)
@@ -6809,7 +6741,7 @@ theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_prepaid
     refine le_trans ?_ capacity
     apply Finset.card_le_one.mpr
     intro a ha b hb
-    exact complete.1 ((Finset.mem_filter.mp ha).2.trans (Finset.mem_filter.mp hb).2.symm)
+    exact oneToOne ((Finset.mem_filter.mp ha).2.trans (Finset.mem_filter.mp hb).2.symm)
   let ownerLead := fun (a : Fin count) (y : X) ↦
     chartTensorField ((L).chart (own a)) (L).demand.val y - chartTensorField ((L).chart (own a)) T.val y
   have ownerEq (a : Fin count) (y : X) (hy : y ∈ Ω a) (u t : X) : read a u t y =
@@ -6856,7 +6788,7 @@ theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_prepaid
     (1 - ∑ a, mass a) • chartTensorField ((L).chart i) (L).demand.val y + ∑ a, mass a • lead a
   have collapse (i : ι) : EqOn (residual i) (fun y ↦ chartTensorField ((L).chart i) (L).demand.val y -
       chartTensorField ((L).chart i) T.val y) ((L).chart i).target :=
-    CriticalEmbedding.Endpoint.full_grid_global_residual L o b box enough (Equiv.ofBijective slot complete)
+    CriticalEmbedding.Endpoint.occupied_grid_global_residual L o b box enough ⟨slot, oneToOne⟩ covered
       Ω buffered T.val i
   have same (i : ι) : EqOn (chartTensorField ((L).chart i) (linearStrain (I := 𝓘(ℝ,E n)) (L).slope (L).G
       (finiteNormalMean Finset.univ means).field)) (chartTensorField ((L).chart i) T.val) ((L).chart i).target := by
@@ -6897,6 +6829,78 @@ theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_prepaid
       (fun _ hy ↦ concord hy) memW
   · rw [concord.iteratedFDerivWithin (𝕜 := ℝ) k memW]
     exact rightJet.restrict_bound openW memW
+
+include enough in
+/-- Place one mean on each cut of the physical partition. The signed source is the
+fixed stress reading of one global symmetric tensor. The total strain recovers that
+tensor on every observing chart, so the original observer jets pay the mean record. -/
+theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_prepaid_global_tensor_rowPart
+    (tensorUnit : ℝ) (positiveTariff : 0 < (sourceUnit 0 : ℝ))
+    (entry : site.amplitude ≤ fixedSourceThreshold (max 0 (‖integerFeedbackStressRead j‖ * tensorUnit))
+      (blockExponent r) (sourceUnit 0))
+    (width : site.exponent = blockExponent r+2*(purchasedParameters).β)
+    (carry : ∀ i, tsupport (site.atlas.part i) ⊆ site.window i)
+    (Ω : Fin count → Set X) (openDomain : ∀ a, IsOpen (Ω a))
+    (inside : ∀ a, Ω a ⊆ ((L).chart (own a)).target) (buffered : ∀ a, cellSet a ⊆ Ω a)
+    (frame : (a : Fin count) → X → E (rank a) →L[ℝ] E (criticalDim n))
+    (strength : (a : Fin count) → X → E (rank a) →L[ℝ] E (rank a))
+    (Δ cG G₀ : Fin count → ℝ) (smallDelta : ∀ a, Δ a ≤ 1)
+    (terminal : ∀ a, PhysicalSourceRowGeometry j (L).slope (gridFc a) (frame a) (strength a)
+        (Ω a) (cellSet a) v (Δ a) (J+1) (cG a) (G₀ a) (R₀ 0) terminalInverse (F₀ 0) (E₀ 0) ∧
+      (∀ t : Fin (rank a), ∀ z ∈ cellSet a,
+        ‖normalizedNormalShapeRow (L).slope (gridFc a) (physicalShapeColumns (frame a) (strength a) t) z‖ ≤ Czero 0) ∧
+      ∀ z ∈ cellSet a, ∀ t : E (rank a), terminalFloor*‖t‖ ≤
+        ‖normalRowSynthesis (L).slope (gridFc a) (physicalShapeColumns (frame a) (strength a)) z t‖)
+    (complete : Function.Bijective slot) (capacity : 1 ≤ components 0)
+    (T : SymmetricTensorSection (I := 𝓘(ℝ,E n)) (M := M))
+    (tensor : ∀ a, ForcingJet (J+1) v (Ω a) (cellSet a)
+      (chartTensorField ((L).chart (own a)) T.val) tensorUnit)
+    (kills : ∀ a z, z ∈ cellSet a → ∀ Q : S,
+      Q ∈ (physicalMaterialShapeRow j (L).slope (gridFc a) (frame a) (strength a) z).ker →
+        integerFeedbackStressRead j (chartTensorField ((L).chart (own a)) T.val z) Q = 0) :
+    let charts := fun a : Fin count ↦ (physicalSourceRowActualMeanChart L o b (own a) (idx a)
+      g (fun _ : ι ↦ j) (Ω a) (openDomain a) (inside a) (buffered a)
+      (frame a) (strength a) (terminal a).1).1
+    let w := fun a : Fin count ↦ (-(integerFeedbackStressRead j)) ∘ chartTensorField ((L).chart (own a)) T.val
+    let smooth := fun a : Fin count ↦ (-(integerFeedbackStressRead j)).contDiff.comp_contDiffOn (tensor a).smooth
+    let read := fun (a : Fin count) (u t y : X) ↦
+      let ξ := j.symm (symmetricSquareProduct X u t)
+      -(ownerCut a y * (w a y ξ - w a y (metricKernelProjection ((charts a).metric y) ((charts a).row y) ξ)))
+    let cuts := fun a ↦ normalMean_physical_mask_jets L o b (own a) (idx a) (J+1) v small fit
+      (Ω a) (openDomain a) (inside a)
+    let outside := fun a z (hz : z ∈ Ω a) (out : z ∉ cellSet a) ↦
+      (physicalGridMask_native_germ_off L o b (own a) (idx a) (inside a hz) out).eq_of_nhds
+    let C := fun a ↦ physicalGridNormalMean L o b (own a) (idx a) (charts a)
+      (w a) (smooth a) (cuts a).smooth (outside a)
+    let error := ((purchasedCosts).meanError 0 : ℝ) * site.amplitude^(1+1/8:ℝ)
+    ∃ means : Fin count → QuarticMeanField n M,
+      (∀ a, tsupport (means a).field ⊆ ((L).chart (own a)).symm '' cellSet a ∧
+        (∀ y ∈ Ω a, (means a).field ∘ (((L).chart (own a)).symm : X → M) =ᶠ[𝓝 y] (C a).position) ∧
+        NormalMeanReading (L).G ((L).chart (own a)) (L).slope (means a) (Ω a) (read a)) ∧
+      (∀ i, EqOn (chartTensorField ((L).chart i) (linearStrain (I := 𝓘(ℝ,E n)) (L).slope (L).G
+          (finiteNormalMean Finset.univ means).field)) (chartTensorField ((L).chart i) T.val) ((L).chart i).target) ∧
+      MaterialGridMeanJets (q := q) j β basis site phase wave r m rates purchasedCosts (0 : Fin 2).castSucc means ∧
+      (∀ x : M, (∑ a, ‖(means a).field x‖) ≤ (((purchasedCosts).mean 0).coefficient:ℝ) *
+        site.amplitude^(-(((purchasedCosts).mean 0).loss:ℝ)*purchasedLossScale) * (L).δ^(-1:ℝ)) ∧
+      ∀ U V Z : MixedPhysicalWeight (ℕ ⊕ ℕ) n M,
+        (∀ i z, z ∈ (L).obs i → ∀ k ≤ gridGrade, ∀ u t : X,
+          ∃ (continuum : X → ℝ) (left right : ℝ), left + right ≤ error * (‖u‖ * ‖t‖) ∧
+            Nonempty (QuarticComponentJet (fun y ↦
+              (mixedChartLift L U V Z (0 : Fin 2).castSucc).formalMean i ((L).chart i) u t y -
+                continuum y) z k (L).δ left) ∧
+            Nonempty (QuarticComponentJet (fun y ↦ continuum y -
+                quarticPacketComponent ((L).chart i) u t T.val y)
+              z k (L).δ right)) →
+        ∃ record : MaterialGridMeanData (q := q) j β basis site phase wave r m rates purchasedCosts U V Z
+          (0 : Fin 2).castSucc, record.count = count ∧ HEq record.summands means := by
+  exact MaterialGridMeanData.exists_prepaid_global_tensor_rowPart_on_occupied
+    (q := q) (j := j) (β := β) (basis := basis) (site := site) (phase := phase) (wave := wave)
+    (r := r) (m := m) (rates := rates) (raw := raw) (o := o) (b := b) (box := box)
+    (enough := enough) (count := count) (slot := slot) (rank := rank) (small := small) (fit := fit)
+    (g := g) (α := α) (Czero := Czero) (R₀ := R₀) (F₀ := F₀) (E₀ := E₀)
+    (sourceUnit := sourceUnit) (sourceLoss := sourceLoss) (components := components)
+    tensorUnit positiveTariff entry width carry Ω openDomain inside buffered frame strength Δ cG G₀
+    smallDelta terminal complete.1 (fun c _ ↦ complete.2 c) capacity T tensor kills
 
 end ActualPlacedGrid
 

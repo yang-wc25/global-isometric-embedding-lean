@@ -464,6 +464,77 @@ variable {n d p q J : ℕ} {Reg Lab Donor Copy S Hout : Type*}
   [NormedAddCommGroup Hout] [NormedSpace ℝ Hout]
   {K Ω : Set (Eu n)} {initial : MainPacket.Event Lab d → ℝ} {history : ShapePrices}
 
+private theorem postcomp_jet_dist_of_sub {X Y Z : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] (L : Y →L[ℝ] Z) (a b : X → Y) (y : X)
+    {cost : ℝ} (regular : DifferentiableAt ℝ (fun x => a x-b x) y)
+    (bound : max ‖a y-b y‖ ‖fderiv ℝ (fun x => a x-b x) y‖ ≤ cost) :
+    dist ((L (a y),fderiv ℝ (L ∘ a) y) : Z × (X →L[ℝ] Z))
+      (L (b y),fderiv ℝ (L ∘ b) y) ≤ ‖L‖*cost := by
+  let A := L ∘ a
+  let B := L ∘ b
+  let diff := fun x => a x-b x
+  have same : (fun x => A x-B x) = L ∘ diff := funext fun x => (L.map_sub (a x) (b x)).symm
+  have linearized : HasFDerivAt (fun x => A x-B x) (L.comp (fderiv ℝ diff y)) y := by
+    rw [same]
+    exact L.hasFDerivAt.comp y regular.hasFDerivAt
+  change max (dist (A y) (B y)) (dist (fderiv ℝ A y) (fderiv ℝ B y)) ≤ _
+  simp only [dist_eq_norm]
+  apply max_le
+  · change ‖L (a y)-L (b y)‖ ≤ _
+    rw [←map_sub]
+    exact (L.le_opNorm _).trans (mul_le_mul_of_nonneg_left ((le_max_left _ _).trans bound) (norm_nonneg _))
+  · by_cases hb : DifferentiableAt ℝ B y
+    · have ha : DifferentiableAt ℝ A y := by
+        have recover : A = fun x => (A x-B x)+B x := funext fun x => (sub_add_cancel _ _).symm
+        rw [recover]
+        exact linearized.differentiableAt.add hb
+      rw [(ha.hasFDerivAt.sub hb.hasFDerivAt).unique linearized]
+      exact (L.opNorm_comp_le _).trans (mul_le_mul_of_nonneg_left ((le_max_right _ _).trans bound) (norm_nonneg _))
+    · have ha : ¬ DifferentiableAt ℝ A y := by
+        intro h
+        apply hb
+        have recover : B = fun x => A x-(A x-B x) := funext fun x => by abel
+        rw [recover]
+        exact h.sub linearized.differentiableAt
+      rw [fderiv_zero_of_not_differentiableAt ha,fderiv_zero_of_not_differentiableAt hb,sub_zero,norm_zero]
+      exact mul_nonneg (norm_nonneg _) ((norm_nonneg (a y-b y)).trans ((le_max_left _ _).trans bound))
+
+/-- The residual budget and the registered model difference control the physical jet
+in the requested target coordinates at the same observation. -/
+theorem terminalPhysicalShape_jetDistance_of_model_difference
+    (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) (w : Window Reg Lab Donor Copy n d p)
+    (f : OldFrame n p q) (hist : ShapeInputs J K Ω initial history w f) (hJ : 1 ≤ J)
+    {price δ : ℝ} (budget : JetBudget J nativeScale w.domain w.observations (shapeResidual w f) price)
+    (raw : Eu n → S →L[ℝ] Eu q) (y : Eu n) (seen : y ∈ w.observations)
+    (coupling : let diff := fun x => terminalModelShape j w f x-raw x
+      DifferentiableAt ℝ diff y ∧ max ‖diff y‖ ‖fderiv ℝ diff y‖ < δ)
+    (T : Eu q →L[ℝ] Hout) :
+    dist (physicalShapeJetAt (fun x => T.comp (terminalPhysicalShape j w f x)) y)
+      (physicalShapeJetAt (fun x => T.comp (raw x)) y) ≤
+      ‖terminalTargetChange (S := S) T‖ * (‖terminalTensorStressRead (q := q) j‖*price+δ) := by
+  let real := terminalPhysicalShape j w f
+  let model := terminalModelShape j w f
+  let err := fun x => real x-model x
+  let fee := ‖terminalTensorStressRead (q := q) j‖*price
+  have paid : JetBudget J nativeScale w.domain w.observations err fee :=
+    terminalPhysicalShape_errorJets j w f hist.valid.μ_pos hist.valid.openDomain hist.valid.observed
+      price budget (fun z _ => terminalCarrierReader_comp_normalProjection w f hist.valid.μ_pos z)
+  have one : (1 : ℕ∞ω) ≤ J := by exact_mod_cast hJ
+  have reg : DifferentiableAt ℝ err y :=
+    ((paid.1.of_le one).contDiffAt (hist.valid.openDomain.mem_nhds (hist.valid.observed seen))).differentiableAt_one
+  have funded : max ‖err y‖ ‖fderiv ℝ err y‖ ≤ fee := by
+    apply max_le
+    · simpa only [nativeScale,pow_zero,one_mul,norm_iteratedFDeriv_zero] using paid.2.2 0 (Nat.zero_le _) y seen
+    · simpa only [nativeScale,one_pow,one_mul,norm_iteratedFDeriv_one] using paid.2.2 1 hJ y seen
+  let L := terminalTargetChange (S := S) T
+  let jet := fun a : Eu n → S →L[ℝ] Eu q => physicalShapeJetAt (fun x => T.comp (a x)) y
+  have actual : dist (jet real) (jet model) ≤ ‖L‖*fee := postcomp_jet_dist_of_sub L real model y reg funded
+  have reference : dist (jet model) (jet raw) ≤ ‖L‖*δ :=
+    postcomp_jet_dist_of_sub L model raw y coupling.1 coupling.2.le
+  exact (dist_triangle (jet real) (jet model) (jet raw)).trans
+    ((add_le_add actual reference).trans_eq (mul_add ‖L‖ fee δ).symm)
+
 /-- At a sampled reference point the complete column derivative makes the model
 differentiable through the registered comparison. The signed residual then gives
 the derivative of the physical shape at the same point and coupling radius. -/
@@ -692,7 +763,9 @@ theorem registeredOrdinaryModel_uniform_with_difference {pos : 0<n} (j : S ≃�
     have val : total ε y-raw y = total ε y-total 0 y := diffGerm.eq_of_nhds
     rw [val,diffGerm.fderiv_eq]
     exact diffPaid
-  refine ⟨?_,(diffReg.hasFDerivAt.congr_of_eventuallyEq diffGerm).differentiableAt,diffBound⟩
+  have relative : DifferentiableAt ℝ (fun x => total ε x-raw x) y :=
+    (diffReg.hasFDerivAt.congr_of_eventuallyEq diffGerm).differentiableAt
+  refine ⟨?_,relative,diffBound⟩
   have rawSmooth : DifferentiableAt ℝ (total 0) y ↔ DifferentiableAt ℝ raw y :=
     ⟨fun h => (h.hasFDerivAt.congr_of_eventuallyEq near.symm).differentiableAt,
      fun h => (h.hasFDerivAt.congr_of_eventuallyEq near).differentiableAt⟩
@@ -700,11 +773,8 @@ theorem registeredOrdinaryModel_uniform_with_difference {pos : 0<n} (j : S ≃�
       dist (physicalShapeJetAt (total ε) y) (physicalShapeJetAt raw y) < δ := eqJet ▸ bound der
   refine ⟨smoothEq.trans rawSmooth,modelDiff,?_⟩
   intro J Ω₀ Ω₁ initial history hist hJ R bill reader budget seen Hout instG instV T real anchor
-  have hmodel := (terminalPhysicalShape_jetDistance j w (frame ε) hist hJ reader budget
-    (fun z _ => terminalCarrierReader_comp_normalProjection w (frame ε) hist.valid.μ_pos z) y seen).2.1
-  have rawReg := rawSmooth.mp (smoothEq.mp hmodel)
-  exact (terminalPhysicalShape_reference_jet_of_model j w (frame ε) hist hJ budget raw y seen rawReg
-    ⟨smoothEq.trans rawSmooth,modelDiff⟩ T).2.2
+  exact terminalPhysicalShape_jetDistance_of_model_difference j w (frame ε) hist hJ budget raw y seen
+    ⟨relative,diffBound⟩ T
 
 /-- Same numerical tuple and same affine raw parameter for all the
 ordinary phases. The reference operator is computed from the funded
