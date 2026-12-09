@@ -1,4 +1,5 @@
 import CriticalEmbedding.Convergence.PhysicalRunMetricSeries
+import CriticalEmbedding.Convergence.PhysicalGuardedEndpoint
 import CriticalEmbedding.Endpoint.InstalledHeight
 import GlobalEmbedding.Offline.ChartSeriesLimit
 
@@ -427,10 +428,91 @@ theorem physicalRunConvergence_of_physical_run
     entry hzero strict start state hstart legal project height reserve separation
   exact ⟨witness.1,charts,margins⟩
 
+/-- Choose the movement radius before the blocks and realize the guarded quartic solve.
+The metric, all chart derivatives and the height tails belong to the resulting history. -/
+theorem exists_guarded_quartic_run_with_metric {a : ℕ}
+    (A : BufferedScalarAtlas ι n M) (hA : ∀ i w, |A.cutoff i w| ≤ 1)
+    (g auxiliary : Reference.Draft.Metric n M) (project : Y →L[ℝ] E a) (H : M → E a)
+    (hH : ContMDiff IM 𝓘(ℝ,E a) 1 H) (injective : Function.Injective H)
+    (immersion : ∀ x, Function.Injective (mfderiv IM 𝓘(ℝ,E a) H x)) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+    let d := fun x y : M ↦ (riemannianEDist IM x y).toReal
+    ∃ cb db upper floor ρ : ℝ, Reference.Draft.heightMargins H d cb db ∧ 0 < upper ∧ 0 < floor ∧
+      ∃ hρ : 0 < ρ, ρ ≤ 1 ∧
+      ∀ (B : ℕ → TransferBlock) (grades : ∀ r, (B r).grade = Checks.outputGrade (blockExponent r))
+        (heps : ∀ r, (B r).ε = blockExponent r/2048)
+        (β analytic : ℕ → ℝ) (ha : ∀ r, 0 < analytic r) (hβ0 : ∀ r, 0 ≤ β r)
+        (hβ : ∀ r, 2*β r ≤ blockExponent r/4096)
+        (c : ι → X) (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1)
+        (observe : ∀ r i z, z ∈ A.observationSet c s i → ExitObservation
+          (TransferAtlas.ofBufferedScalarAtlas A c s hs) (B r) (B (r+1)).grade (A.nativeCharts c s i) z)
+        (μ : ℝ) (hμ : 0 < μ) (hμ1 : μ ≤ 1) (Fstar : M → Y) (smooth : ContMDiff IM IY ∞ Fstar)
+        (installed : Endpoint.FiniteInstallationTo auxiliary H project Fstar (cb/2) (db/4))
+        (relative : ∀ x v, |originalResidual g Fstar x v v| ≤ (1/2 : ℝ)*g.inner x v v),
+        let σ := (s : ℝ)*μ
+        let threshold := physicalUniformThreshold A B analytic ρ hρ
+        ∀ (h : ℝ) (hp : 0 < h) (hsmall : h < 1),
+          let start : State := PhysicalIterationState.first h hp hsmall
+          BlockEntrance (PhysicalIterationStandard A c s hs B g Fstar σ)
+            PhysicalIterationState.amplitude (PhysicalIterationState.low A c s) 0 threshold ρ 0 start →
+          GuardedPhysicalQuarticPackets A c s hs B g Fstar μ β threshold ρ upper floor project d
+            ((cb/2)/2) ((db/2)/2) →
+          ∃ (entry : ℕ → ℕ) (state : ℕ → State), entry 0 = 0 ∧ StrictMono entry ∧ state 0 = start ∧
+            (∀ j, PhysicalFiniteStep A c s hs B g Fstar σ β threshold ρ
+              (stageIndex entry j) (state j) (state (j+1))) ∧
+            (∀ j, ‖(state j).low A c s‖ < ρ/4) ∧
+            let F := fun j ↦ installedPosition Fstar (state j).position σ
+            let U := fun j ↦ σ • PhysicalIterationState.move (state j) (state (j+1))
+            let P := fun x ↦ F 0 x + ∑' j, U j x
+            let t := fun j ↦ ((B (stageIndex entry j)).velocityPrice : ℝ)*(state j).amplitude^(1/3 : ℝ)
+            let tail := fun N ↦ (1/2 : ℝ)^(stageIndex entry N)*(ρ/4)
+            let price := physicalRunMetricPrice A auxiliary
+            Endpoint.PrescribedMetricWitness g P ∧ PhysicalRunChartConvergence F U t tail ∧
+              PhysicalRunHeightConvergence (fun j ↦ project ∘ F j) (project ∘ P) d tail
+                (‖project‖*(price*μ)) (‖project‖*(price*σ)) (ρ/4) (cb/2) (db/2) := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+  let d := fun x y : M ↦ (riemannianEDist IM x y).toReal
+  obtain ⟨cb,db,upper,floor,cap,raw,hu,hf,hcap,capSmall,generate⟩ :=
+    exists_guarded_quartic_physical_endpoint A hA g auxiliary project H hH injective immersion
+  let price := physicalRunMetricPrice A auxiliary
+  have hprice : 0 < price :=
+    (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
+      (Endpoint.exists_moving_velocity_chart_price auxiliary A (criticalDim n))))).1
+  obtain ⟨allowance,positive,chord,separation⟩ := Endpoint.exists_projected_height_allowance
+    (mul_nonneg (norm_nonneg project) hprice.le) (half_pos raw.1) (half_pos raw.2.1)
+  let ρ := min cap allowance
+  have hρ : 0 < ρ := lt_min hcap positive
+  have allowed : ρ ≤ cap := min_le_left _ _
+  refine ⟨cb,db,upper,floor,ρ,raw,hu,hf,hρ,allowed.trans capSmall,?_⟩
+  refine fun B grades heps β analytic ha hβ0 hβ c s hs observe μ hμ hμ1 Fstar smooth installed relative
+    h hp hsmall entrance solve ↦ ?_
+  let σ := (s : ℝ)*μ
+  let threshold := physicalUniformThreshold A B analytic ρ hρ
+  let start : State := PhysicalIterationState.first h hp hsmall
+  obtain ⟨entry,state,zero,strict,initial,legal,near,_⟩ :=
+    generate ρ hρ allowed B grades heps β analytic ha hβ0 hβ c s hs observe μ hμ hμ1 Fstar smooth
+      installed relative h hp hsmall entrance solve
+  have under (r : ℕ) : threshold r ≤ movementThreshold (B r).velocityPrice ρ hρ r :=
+    (physicalUniformThreshold_spec A B analytic ρ hρ ha r).2.2.2
+  have paid (u : ℝ) (small : u ≤ 1) : ‖project‖*(price*u)*(ρ/4) ≤ (‖project‖*price)*allowance := by
+    exact mul_le_mul (mul_le_mul_of_nonneg_left (mul_le_of_le_one_right hprice.le small) (norm_nonneg project))
+      ((show ρ/4 ≤ ρ by linarith).trans (min_le_right cap allowance)) (by positivity) (mul_nonneg (norm_nonneg project) hprice.le)
+  have height : Reference.Draft.heightMargins (project ∘ installedPosition Fstar start.position σ) d (cb/2) (db/2) := by
+    have held := installed.heightMargins raw (half_lt_self raw.1) (show 2*(db/4) < db by linarith [raw.2.1])
+    simpa only [start,PhysicalIterationState.first,installedPosition,smul_zero,add_zero,Function.comp_def,
+      show cb-cb/2 = cb/2 by ring,show db-2*(db/4) = db/2 by ring] using held
+  refine ⟨entry,state,zero,strict,initial,legal,near,?_⟩
+  exact physicalRunConvergence_of_physical_run_with_metric A B g auxiliary Fstar smooth grades heps
+    β threshold hβ0 hβ ρ hρ under c s hs μ hμ hμ1 entry zero strict start state initial legal project
+    height ((paid μ hμ1).trans_lt chord)
+    ((mul_le_mul_of_nonneg_left (paid σ ((mul_le_of_le_one_left hμ.le hs).trans hμ1))
+      (by norm_num : (0 : ℝ) ≤ 2)).trans_lt separation)
+
 #print axioms physicalRunTail_le_dyadic
 #print axioms physical_chart_prefix_series
 #print axioms physicalRunConvergence_of_physical_run
 #print axioms physicalRunConvergence_of_physical_run_with_metric
+#print axioms exists_guarded_quartic_run_with_metric
 
 end CriticalEmbedding.Convergence
 end

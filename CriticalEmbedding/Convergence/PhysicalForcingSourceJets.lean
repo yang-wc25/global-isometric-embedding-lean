@@ -1806,5 +1806,130 @@ end ProjectionFieldJets
 #print axioms exists_varying_metricKernelProjection_jet_price
 #print axioms exists_varying_metricKernelProjection_field_jet_price
 
+section CompactMetricMenu
+open CriticalEmbedding.Phase1
+variable {n : ℕ} {H S : Type*} [Fintype H]
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+local notation "X" => E n
+local notation "Pos" => {t : ℝ // 0 < t}
+local notation "MetricOp" => S →L[ℝ] StrongDual ℝ S
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+/-- A finite menu of physical metric fields pays for every later affine
+observation. Smoothness uses the entire selected open chart, while the common
+coercivity and all derivative bounds use only the original compact samples. -/
+theorem exists_compact_metric_menu_pullback_price (N : ℕ) (U K : H → Set X)
+    (openU : ∀ h, IsOpen (U h)) (compact : ∀ h, IsCompact (K h)) (body : ∀ h, K h ⊆ U h)
+    (met : H → X → S ≃L[ℝ] StrongDual ℝ S)
+    (smooth : ∀ h, ContDiffOn ℝ ∞ (fun x ↦ (met h x).toContinuousLinearMap) (U h))
+    (positive : ∀ h x, x ∈ U h → ∀ v : S, v ≠ 0 → 0 < met h x v v) :
+    ∃ Mmetric : ℝ, 0 ≤ Mmetric ∧ ∃ c : ℝ, 0 < c ∧
+      ∀ (h : H) (center : X) (s ell : Pos) (Ω Z : Set X)
+        (chosen : X → S ≃L[ℝ] StrongDual ℝ S),
+      (ell : ℝ)*(s : ℝ) ≤ 1 → IsOpen Ω → Z ⊆ Ω →
+      MapsTo (fun x ↦ center+(s : ℝ) • x) Ω (U h) →
+      MapsTo (fun x ↦ center+(s : ℝ) • x) Z (K h) →
+      EqOn (fun x ↦ (chosen x).toContinuousLinearMap)
+        (fun x ↦ (met h (center+(s : ℝ) • x)).toContinuousLinearMap) Ω →
+      ForcingJet N ell Ω Z (fun x ↦ (chosen x).toContinuousLinearMap) Mmetric ∧
+        (∀ x ∈ Ω, ∀ v : S, v ≠ 0 → 0 < chosen x v v) ∧
+        (∀ x ∈ Z, ∀ v : S, c*‖v‖^2 ≤ chosen x v v) := by
+  classical
+  let op := fun (h : H) (x : X) ↦ (met h x).toContinuousLinearMap
+  obtain ⟨Mmetric,hM,orderBound⟩ := exists_compact_coefficient_jet_price K compact op
+    (fun h x hx ↦ (smooth h).contDiffAt ((openU h).mem_nhds (body h hx))) 0 N
+  let models : Set MetricOp := ⋃ h, op h '' K h
+  have modelCompact : IsCompact models := isCompact_iUnion (fun h ↦
+    (compact h).image_of_continuousOn ((smooth h).continuousOn.mono (body h)))
+  let score := fun z : MetricOp × S ↦ z.1 z.2 z.2
+  have continuous : Continuous score := (continuous_fst.clm_apply continuous_snd).clm_apply continuous_snd
+  let tests := models ×ˢ Metric.sphere (0 : S) 1
+  have testCompact : IsCompact tests := modelCompact.prod (isCompact_sphere _ _)
+  have strict (z : MetricOp × S) (hz : z ∈ tests) : 0 < score z := by
+    obtain ⟨h,y,hy,equal⟩ := mem_iUnion.mp hz.1
+    have unit : ‖z.2‖ = 1 := by simpa only [Metric.mem_sphere,dist_zero_right] using hz.2
+    have nz : z.2 ≠ 0 := by
+      intro zero
+      exact zero_ne_one (by simpa only [zero,norm_zero] using unit)
+    change 0 < z.1 z.2 z.2
+    rw [← equal]
+    exact positive h y (body h hy) z.2 nz
+  obtain ⟨c,hc,unitBound⟩ := testCompact.exists_forall_le' continuous.continuousOn strict
+  have floor (T : MetricOp) (hT : T ∈ models) (v : S) : c*‖v‖^2 ≤ T v v := by
+    by_cases hv : v = 0
+    · simp [hv]
+    let u := ‖v‖⁻¹ • v
+    have unit : ‖u‖ = 1 := norm_smul_inv_norm hv
+    have recover : ‖v‖ • u = v := by
+      simp only [u,smul_smul,mul_inv_cancel₀ (norm_pos_iff.mpr hv).ne',one_smul]
+    have atUnit : c ≤ T u u := unitBound (T,u)
+      ⟨hT,by simpa only [Metric.mem_sphere,dist_zero_right] using unit⟩
+    calc
+      c*‖v‖^2 ≤ T u u * ‖v‖^2 := mul_le_mul_of_nonneg_right atUnit (sq_nonneg _)
+      _ = T (‖v‖ • u) (‖v‖ • u) := by
+        simp only [map_smul,ContinuousLinearMap.smul_apply,smul_eq_mul,pow_two]
+        ring
+      _ = T v v := by rw [recover]
+  refine ⟨Mmetric,hM,c,hc,?_⟩
+  intro h center s ell Ω Z chosen scale opened inside maps samples same
+  let aff := fun x : X ↦ center+(s : ℝ) • x
+  have affine : ContDiff ℝ ∞ aff := contDiff_const.add (contDiff_id.const_smul (s : ℝ))
+  have regular : ContDiffOn ℝ ∞ (op h ∘ aff) Ω := (smooth h).comp affine.contDiffOn maps
+  have paid : ForcingJet N ell Ω Z (op h ∘ aff) Mmetric := by
+    refine ⟨regular,regular.of_le (by simp),hM,?_⟩
+    intro k hk x hx
+    have bound : ‖iteratedFDeriv ℝ k (op h) (aff x)‖ ≤ Mmetric :=
+      by simpa only [Nat.add_zero] using orderBound h k hk (aff x) (samples hx)
+    have scaling := GlobalEmbedding.Initialization.iteratedFDeriv_centered_rescaling
+      (op h) center (inv_ne_zero s.property.ne') k x
+    simp only [inv_inv] at scaling
+    change (ell : ℝ)^k * ‖iteratedFDeriv ℝ k (fun y ↦ op h (center+(s : ℝ) • y)) x‖ ≤ Mmetric
+    rw [scaling,norm_smul,Real.norm_eq_abs,abs_of_nonneg (pow_nonneg s.property.le _),
+      ← mul_assoc,← mul_pow]
+    exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ (mul_nonneg ell.property.le s.property.le) scale)).trans bound
+  have read (x : X) (hx : x ∈ Ω) (v : S) : chosen x v v = met h (aff x) v v :=
+    congrArg (fun T : MetricOp ↦ T v v) (same hx)
+  refine ⟨ForcingJet.congr opened inside paid same,?_,?_⟩
+  · intro x hx v hv
+    rw [read x hx v]
+    exact positive h _ (maps hx) v hv
+  · intro x hx v
+    rw [read x (inside hx) v]
+    exact floor (op h (aff x)) (mem_iUnion.mpr ⟨h,aff x,samples hx,rfl⟩) v
+
+/-- On the selected physical chart the same purchased metric pays for the
+varying projection once the actual row jets and right inverses are provided. -/
+theorem exists_compact_metric_menu_projection_jet_price {W : Type*}
+    [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    (R_B Mrow : ℝ) (N : ℕ) (U K : H → Set X)
+    (openU : ∀ h, IsOpen (U h)) (compact : ∀ h, IsCompact (K h)) (body : ∀ h, K h ⊆ U h)
+    (met : H → X → S ≃L[ℝ] StrongDual ℝ S)
+    (smooth : ∀ h, ContDiffOn ℝ ∞ (fun x ↦ (met h x).toContinuousLinearMap) (U h))
+    (positive : ∀ h x, x ∈ U h → ∀ v : S, v ≠ 0 → 0 < met h x v v) :
+    ∃ fee : ℝ, 0 ≤ fee ∧ ∀ (h : H) (center : X) (s ell : Pos) (Ω Z : Set X)
+      (chosen : X → S ≃L[ℝ] StrongDual ℝ S) (row : X → S →L[ℝ] W),
+      (ell : ℝ)*(s : ℝ) ≤ 1 → IsOpen Ω → Z ⊆ Ω →
+      MapsTo (fun x ↦ center+(s : ℝ) • x) Ω (U h) →
+      MapsTo (fun x ↦ center+(s : ℝ) • x) Z (K h) →
+      EqOn (fun x ↦ (chosen x).toContinuousLinearMap)
+        (fun x ↦ (met h (center+(s : ℝ) • x)).toContinuousLinearMap) Ω →
+      (∀ x ∈ Ω, Surjective (row x)) → ContDiffOn ℝ ∞ row Ω →
+      (∀ k, 1 ≤ k → k ≤ N → ∀ x ∈ Z, (ell : ℝ)^k*‖iteratedFDeriv ℝ k row x‖ ≤ Mrow) →
+      (∀ x ∈ Z, ∃ R : W →L[ℝ] S, (row x).comp R = ContinuousLinearMap.id ℝ W ∧ ‖R‖ ≤ R_B) →
+      ForcingJet N ell Ω Z (fun x ↦ metricKernelProjection (chosen x) (row x)) fee := by
+  obtain ⟨Mmetric,_,c,hc,buy⟩ :=
+    exists_compact_metric_menu_pullback_price N U K openU compact body met smooth positive
+  obtain ⟨fee,hfee,project⟩ :=
+    exists_varying_metricKernelProjection_field_jet_price (n := n) (S := S) (W := W) R_B Mrow Mmetric c hc N
+  refine ⟨fee,hfee,?_⟩
+  intro h center s ell Ω Z chosen row scale opened inside maps samples same onto regular jets sections
+  obtain ⟨metric,pos,coercive⟩ := buy h center s ell Ω Z chosen scale opened inside maps samples same
+  exact project ell Ω Z chosen row opened inside pos onto regular jets sections coercive metric
+
+end CompactMetricMenu
+
+#print axioms exists_compact_metric_menu_pullback_price
+#print axioms exists_compact_metric_menu_projection_jet_price
+
 end CriticalEmbedding.Convergence
 end
