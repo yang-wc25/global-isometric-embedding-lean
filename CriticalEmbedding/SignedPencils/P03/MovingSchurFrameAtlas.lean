@@ -27,7 +27,7 @@ variable {S : Type s} {X : Type x} {Z : Type z} {K : Type k} {Y : Type t}
   [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
   (M : S → MaterialCubicOperator Z X) (τ : S → Y →L[ℝ] X)
 
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+private local instance movingSchurFrameAtlasWAddCommGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
 abbrev MovingSchurTupleSpace (S K Z X : Type*) [AddCommGroup K] [Module ℝ K]
