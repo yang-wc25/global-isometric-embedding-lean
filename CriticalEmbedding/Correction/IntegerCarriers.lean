@@ -2746,7 +2746,7 @@ end ActualConnectionPrice
 
 open GlobalEmbedding.Continuation in
 /-- Both real components of the transport error use the same integer carrier and the same
-two scalar amplitudes. Their sampled jet bounds also hold at every width up to the carrier width. -/
+two scalar amplitudes. Their sampled jet bounds are measured at the carrier width. -/
 private theorem mixed_carrier_transport_re_im_prices
     {ι : Type*} {n : ℕ} {Ω Z : Set (Eu n)} (hΩ : IsOpen Ω) (hZ : Z ⊆ Ω)
     (m : ι →₀ ℤ) (φ : ι → Eu n → ℝ) (wavelength : ι → ℝ) {w ell Δ P₀ P₁ : ℝ}
@@ -2769,8 +2769,8 @@ private theorem mixed_carrier_transport_re_im_prices
     let Cf := (2 * euclideanTargetCoordinateCost 1 *
       incrementsFastMultiplierConstant g (4 * max P₀ P₁)) * w * T / (ell*Δ) * ‖v‖ * ‖z‖
     ContDiffOn ℝ ∞ ER Ω ∧ ContDiffOn ℝ ∞ EI Ω ∧
-      ∀ ν : ℝ, 0 ≤ ν → ν ≤ w → ∀ i ≤ g, ∀ x ∈ Z,
-        ν^i * ‖iteratedFDeriv ℝ i ER x‖ ≤ Cf ∧ ν^i * ‖iteratedFDeriv ℝ i EI x‖ ≤ Cf := by
+      ∀ i ≤ g, ∀ x ∈ Z,
+        w^i * ‖iteratedFDeriv ℝ i ER x‖ ≤ Cf ∧ w^i * ‖iteratedFDeriv ℝ i EI x‖ ≤ Cf := by
   classical
   intro a ER EI Cf
   let e : ℝ ≃ₗᵢ[ℝ] Eu 1 := (OrthonormalBasis.singleton (Fin 1) ℝ).repr
@@ -2818,26 +2818,26 @@ private theorem mixed_carrier_transport_re_im_prices
     simp only [hlift]
   rw [hER, hEI]
   refine ⟨read.contDiff.comp_contDiffOn hFR, read.contDiff.comp_contDiffOn hFI, ?_⟩
-  intro ν hν hνw i hi x hx
+  intro i hi x hx
   have estimate (f : Eu n → Eu 1) (hf : ContDiffOn ℝ ∞ f Ω)
       (hb : w^i * ‖iteratedFDeriv ℝ i f x‖ ≤ 2*C*K) :
-      ν^i * ‖iteratedFDeriv ℝ i (read ∘ f) x‖ ≤ Cf := by
+      w^i * ‖iteratedFDeriv ℝ i (read ∘ f) x‖ ≤ Cf := by
     have hpos := (mul_nonneg (pow_nonneg hw.le i) (norm_nonneg _)).trans hb
     calc
-      _ ≤ w^i * ‖iteratedFDeriv ℝ i (read ∘ f) x‖ :=
-        mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hν hνw i) (norm_nonneg _)
       _ ≤ ‖read‖ * (2*C*K) := slow_linear_jet_bound read Ω hΩ f hf i w (2*C*K) hw.le x (hZ hx) hb
       _ ≤ w * (2*C*K) := mul_le_mul_of_nonneg_right hRn hpos
       _ = Cf := by dsimp only [C, K, Cf]; ring
   exact ⟨estimate FR hFR (hmod i hi x hx).1, estimate FI hFI (hmod i hi x hx).2⟩
 
-/-- Slow connection corrections and their two fast real components for the same physical packet. -/
-theorem mixed_integer_carrier_physical_packet_weighted_transport
+/-- The connection coefficients, modulation and transported real and imaginary errors
+of one physical packet, with a supplied form for the final sampling-width estimate. -/
+abbrev PhysicalPacketTransportEstimate
     {ι : Type*} {J : Type*} {S : Type*} {F : Type*} {n p k : ℕ}
     [Fintype J] [DecidableEq J]
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) :
+    (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
+    (estimate : ℕ → ℝ → ℝ → Set (Eu n) → (Eu n → ℝ) → (Eu n → ℝ) → Prop) : Prop :=
     ∃ Kshape : ℝ, 0 < Kshape ∧
     ∀ (β : Module.Basis J ℝ (StrongDual ℝ (Eu n))) (u : Module.Basis J ℝ F)
       (g : ℕ) (P₀ P₁ R₀ V R_B T₀ F₀ E₀ cG G₀ : ℝ),
@@ -2920,9 +2920,21 @@ theorem mixed_integer_carrier_physical_packet_weighted_transport
     ContDiffOn ℝ ∞ LR Ω ∧ ContDiffOn ℝ ∞ LI Ω ∧ ContDiffOn ℝ ∞ ER Ω ∧ ContDiffOn ℝ ∞ EI Ω ∧
       (∀ i ≤ g, ∀ x ∈ Z, ell^i * ‖iteratedFDeriv ℝ i LR x‖ ≤ slowPrice ∧
         ell^i * ‖iteratedFDeriv ℝ i LI x‖ ≤ slowPrice) ∧
-      ∀ ν : ℝ, 0 ≤ ν → ν ≤ w → ∀ i ≤ g, ∀ x ∈ Z,
-        ν^i * ‖iteratedFDeriv ℝ i ER x‖ ≤ fastPrice ∧ ν^i * ‖iteratedFDeriv ℝ i EI x‖ ≤ fastPrice := by
+      estimate g w fastPrice Z ER EI
+
+private theorem physicalPacketTransportEstimate_of_carrier_width
+    {ι : Type*} {J : Type*} {S : Type*} {F : Type*} {n p k : ℕ}
+    [Fintype J] [DecidableEq J]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
+    (estimate : ℕ → ℝ → ℝ → Set (Eu n) → (Eu n → ℝ) → (Eu n → ℝ) → Prop)
+    (pay : ∀ (g : ℕ) (w fee : ℝ) (Z : Set (Eu n)) (ER EI : Eu n → ℝ), 0 < w →
+      (∀ i ≤ g, ∀ x ∈ Z, w^i * ‖iteratedFDeriv ℝ i ER x‖ ≤ fee ∧
+        w^i * ‖iteratedFDeriv ℝ i EI x‖ ≤ fee) → estimate g w fee Z ER EI) :
+    PhysicalPacketTransportEstimate (ι := ι) (J := J) (F := F) (p := p) (k := k) j estimate := by
   classical
+  delta PhysicalPacketTransportEstimate
   obtain ⟨Kshape, hKs, hrows⟩ :=
     mixed_integer_carrier_coefficients_slow_weighted_jets_of_physical_rows
       (ι := ι) (J := J) (F := F) (p := p) (k := k) j
@@ -2999,7 +3011,52 @@ theorem mixed_integer_carrier_physical_packet_weighted_transport
     hw hwℓ hell hΔ hΔ₁ hfast hm hφ g hP₀ hP₁ hφ₀
     (fun i hi hig => hφ₁ i hi (hig.trans (Nat.le_succ g)))
     LR LI hLR hLI Ct hCt v z hslow
-  exact ⟨hLR, hLI, hER, hEI, hslow, herr⟩
+  exact ⟨hLR, hLI, hER, hEI, hslow, pay g w fastPrice Z ER EI hw herr⟩
+
+
+/-- At every nonnegative observation width, the transport errors of the actual
+carrier cost at most the original fee times the order-dependent width ratio. -/
+theorem mixed_integer_carrier_physical_packet_weighted_transport_at_width
+    {ι : Type*} {J : Type*} {S : Type*} {F : Type*} {n p k : ℕ}
+    [Fintype J] [DecidableEq J]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) :
+    PhysicalPacketTransportEstimate (ι := ι) (J := J) (F := F) (p := p) (k := k) j fun g w fee Z ER EI =>
+      ∀ δ : ℝ, 0 ≤ δ → ∀ i ≤ g, ∀ x ∈ Z,
+        δ^i * ‖iteratedFDeriv ℝ i ER x‖ ≤ max 1 ((δ/w)^g) * fee ∧
+        δ^i * ‖iteratedFDeriv ℝ i EI x‖ ≤ max 1 ((δ/w)^g) * fee := by
+  refine physicalPacketTransportEstimate_of_carrier_width (ι := ι) (J := J) (F := F) (p := p) (k := k) j _ ?_
+  intro g w fee Z ER EI hw carrier δ hδ i hi x hx
+  have hratio : 0 ≤ δ/w := div_nonneg hδ hw.le
+  have power : (δ/w)^i ≤ max 1 ((δ/w)^g) := by
+    rcases le_total (δ/w) 1 with small | large
+    · exact (pow_le_one₀ hratio small).trans (le_max_left _ _)
+    · exact (pow_le_pow_right₀ large hi).trans (le_max_right _ _)
+  have rescale (b : ℝ) (hb : 0 ≤ b) (paid : w^i * b ≤ fee) :
+      δ^i * b ≤ max 1 ((δ/w)^g) * fee := by
+    calc
+      _ = (δ/w)^i * (w^i*b) := by rw [← mul_assoc, ← mul_pow, div_mul_cancel₀ _ hw.ne']
+      _ ≤ (δ/w)^i * fee := mul_le_mul_of_nonneg_left paid (pow_nonneg hratio _)
+      _ ≤ _ := mul_le_mul_of_nonneg_right power ((mul_nonneg (pow_nonneg hw.le _) hb).trans paid)
+  exact ⟨rescale _ (norm_nonneg _) (carrier i hi x hx).1,
+    rescale _ (norm_nonneg _) (carrier i hi x hx).2⟩
+
+/-- The original transport fee applies at every width up to the carrier width. -/
+theorem mixed_integer_carrier_physical_packet_weighted_transport
+    {ι : Type*} {J : Type*} {S : Type*} {F : Type*} {n p k : ℕ}
+    [Fintype J] [DecidableEq J]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) :
+    PhysicalPacketTransportEstimate (ι := ι) (J := J) (F := F) (p := p) (k := k) j fun g w fee Z ER EI =>
+      ∀ ν : ℝ, 0 ≤ ν → ν ≤ w → ∀ i ≤ g, ∀ x ∈ Z,
+        ν^i * ‖iteratedFDeriv ℝ i ER x‖ ≤ fee ∧ ν^i * ‖iteratedFDeriv ℝ i EI x‖ ≤ fee := by
+  refine physicalPacketTransportEstimate_of_carrier_width (ι := ι) (J := J) (F := F) (p := p) (k := k) j _ ?_
+  intro g w fee Z ER EI _ carrier ν hν hνw i hi x hx
+  have power := pow_le_pow_left₀ hν hνw i
+  exact ⟨(mul_le_mul_of_nonneg_right power (norm_nonneg _)).trans (carrier i hi x hx).1,
+    (mul_le_mul_of_nonneg_right power (norm_nonneg _)).trans (carrier i hi x hx).2⟩
 
 /-- A chart germ transports the packet value and every sampled positive derivative to the
 actual global field, at the requested width even when it exceeds the carrier width. -/

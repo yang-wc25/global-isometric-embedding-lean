@@ -8,6 +8,7 @@ import CriticalEmbedding.Coefficients.NativeFourPartStressModel
 import CriticalEmbedding.Convergence.PhysicalTerminalSourceBuffers
 import CriticalEmbedding.Convergence.PhysicalInstalledJetBalance
 import CriticalEmbedding.Endpoint.MeanModeAssembly
+import CriticalEmbedding.Endpoint.NativeAngularGround
 import CriticalEmbedding.Endpoint.TerminalShapeCoordinates
 import Upgrade.RankQSchurRank
 
@@ -8838,6 +8839,121 @@ private theorem native_spent_room_raw_parameters
     simpa only[par,test,rowAt] using rawPrice state low b₀ hb h1 hs D₀ x hx k hk hJ y hy
 
 #print axioms native_spent_room_raw_parameters
+
+open scoped ENNReal in
+/-- The elected owner supplies the angular field on its original guard, with the
+two physical covectors and Gaussian Hessian used in its primary column. -/
+theorem native_funded_room_angular_field
+    (one : 1≤j) (bought : RoomBook) (spent : SpentRoom bought) :
+    let history := spent.choose_spec.choose
+    ∀ (mOrd NOrd : ℕ) (centers : Tg.ids→Model) (l : ↥rg.centers),
+    let i := rg.chart l.val
+    let w := (groupedWF l.val (centers i) (starts i (centers i))).1
+    let V := w.observations
+    let room := history.choose_spec.2.2 mOrd NOrd centers l
+    ∀ (rawForce : Model→StrongDual ℝ Fibre) (hr : ContDiffOn ℝ ∞ rawForce V),
+    let oldData := (room.choose_spec.2.2 rawForce hr).choose_spec.choose_spec
+    let picked := oldData.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+    let atUpdate := picked.choose_spec.choose_spec.choose_spec.2
+    ∀ (x : Model) (hx : x∈V),
+    let gi := picked.choose x hx
+    let liftY := picked.choose_spec.choose_spec.choose x hx
+    let ticket := spent.choose_spec.choose_spec mOrd NOrd centers l rawForce hr x hx
+    ∀ (state : PhysicalIterationState (n:=n) (M:=M)) (low : ‖state.low ag centers terminalWidth‖≤r)
+      (b₀ : ℝ) (hb : 0<b₀) (h1 : b₀≤1) (hs : 2*b₀≤ag.radius) (D₀ : SymmetricTensorSection (I:=IM) (M:=M)),
+    let upd := (atUpdate state low b₀ hb h1 hs D₀).choose
+    let named := fun y : Model => let foot := (ag.chart i).symm (w.point y)
+      CriticalEmbedding.Installation.TerminalSampledShape.native_named_packet_change
+        names (ord gi) (Nrm foot) (sg.basis l.val foot) (frame gi foot)
+    let test := fun y : Model => (named y).toContinuousLinearEquiv.toContinuousLinearMap.comp (upd.row y)
+    let cells := ticket.choose_spec.2 state low b₀ hb h1 hs D₀
+    ∀ (bit : Bool) (u : Fibre) (ker : u∈(upd.row x).ker) (unit : upd.metric x u u=1),
+    let sheet := cells.choose bit u ker unit
+    let idx : HistIndex := ⟨gi,ticket.choose,bit⟩
+    let label := sheet.choose_spec.choose
+    let c := bought.choose_spec.choose_spec.choose_spec.choose idx label
+    let center := bought.choose_spec.choose idx label.val
+    let Z := NativeMarkSource 96 c.d
+    let rawY := fun y : Model => ((liftY y,u),(test y,fderiv ℝ test y))
+    let inc := fun p : Model×Z => (rawY p.1,p.2)
+    let guard := (Prod.fst ⁻¹' V) ∩ (inc ⁻¹' c.guard)
+    let ξ := fun p => center.chart (1,c.angle (inc p))
+    let offset := fun y => c.sectionPoint (rawY y)
+    let window := sheet.choose_spec.choose_spec.2.2.2.2.2.2.2.2.2.2.2.2
+    let prices := bought.choose_spec.choose_spec.choose_spec.choose_spec
+    let rad := prices.choose_spec.2.choose_spec.2.2.2.1.choose_spec.choose idx
+    let body := HistSupport idx label.val.val c.d
+    let law := HistMu idx label.val.val c.d
+    ∃ G : NativeAngularField upd coords (fderiv ℝ upd.row) ξ (x,offset x),
+      G.guard=guard ∧ G.right=(fun p => c.right (inc p)) ∧
+      G.left=(fun p => c.left (inc p)) ∧ G.hessian=(fun p => c.hessian (inc p)) ∧
+      ∀ y∈window.choose, ∃ hyD : y∈upd.domain, ∀ a : ℝ, 0<a → a≤rad →
+        MapsTo (fun θ : Z => (y,offset y+a • θ)) body G.guard ∧
+        ∀ [law.IsAddHaarMeasure], IsCompact body →
+        ∀ (weight : body→ℝ≥0), Continuous weight → ∀ (scalar : body→ℝ), Continuous scalar →
+        ∀ {dim : ℕ} (frame : (upd.row y).ker ≃L[ℝ] CriticalEmbedding.E dim) (J : ℝ),
+        ∃ P : PhysicalMeanMenu upd y hyD body, ∃ z : Fin P.count,
+          P.dim=dim ∧ HEq P.coordinates frame ∧
+          P.law z=(compactMaterialHaar body law).withDensity (fun θ => (weight θ : ℝ≥0∞)) ∧
+          (∀ θ : body, let p := (y,offset y+a • θ.val)
+            P.mark z θ=upd.complexColumnMark y (ξ p) (c.right (inc p) 0) (c.right (inc p) 1)
+              (J*nativeGaussianMass (markHessianForm (c.hessian (inc p))
+                (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM)*scalar θ)) ∧
+          ∀ v w : Model, P.column z (upd.stress.symm (symmetricSquareProduct Model v w)) =
+            ∫ θ : body, let p := (y,offset y+a • θ.val)
+              (J*nativeGaussianMass (markHessianForm (c.hessian (inc p))
+                (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM)*scalar θ)*
+                (1/2:ℝ)*upd.groundEnergy y (ξ p) (c.right (inc p) 0) (c.right (inc p) 1)*(ξ p v*ξ p w)
+              ∂((compactMaterialHaar body law).withDensity (fun θ => (weight θ : ℝ≥0∞))) := by
+  classical
+  intro history mOrd NOrd centers l i w V room rawForce hr oldData picked atUpdate x hx
+    gi liftY ticket state low b₀ hb h1 hs D₀ upd named test cells bit u ker unit sheet idx label c center
+    Z rawY inc guard ξ offset window prices rad body law
+  obtain ⟨onD,_,_,stress,_,_,_,_,_,atX⟩ := (atUpdate state low b₀ hb h1 hs D₀).choose_spec
+  have sameStress : upd.stress=jg := stress.trans oldData.2.2.2.2.2.1
+  obtain ⟨si,ki,li,paid⟩ := ((atX x hx).2.2 one).2
+  obtain ⟨es,ek,el,_,_,_,_,_,_,_,_,_,_,rawOn,_⟩ := paid
+  subst si
+  subst ki
+  subst li
+  have smoothRaw : ContDiffOn ℝ ∞ rawY V := (rawOn.fst.prodMk contDiffOn_const).prodMk rawOn.snd
+  have track : ContDiffOn ℝ ∞ inc guard :=
+    (smoothRaw.comp contDiffOn_fst (fun _ hp => hp.1)).prodMk contDiffOn_snd
+  have inCell : MapsTo inc guard c.guard := fun _ hp => hp.2
+  have smooth := (prices.choose_spec.2.choose_spec.2.2.1 idx label).2.1
+  obtain ⟨_,_,_,_,_,_,_,_,opened,anchor,samples,_,_⟩ := sheet.choose_spec.choose_spec
+  let G : NativeAngularField upd coords (fderiv ℝ upd.row) ξ (x,offset x) :=
+    { guard := guard
+      isOpen_guard := opened
+      anchor := anchor
+      inDomain := fun _ hp => onD hp.1
+      right := fun p => c.right (inc p)
+      left := fun p => c.left (inc p)
+      hessian := fun p => c.hessian (inc p)
+      face := center.chart.contDiff.comp_contDiffOn
+        (contDiffOn_const.prodMk (smooth.2.2.2.comp track inCell))
+      smoothRight := fun k => (smooth.1 k).comp track inCell
+      smoothLeft := fun k => (smooth.2.1 k).comp track inCell
+      smoothHessian := smooth.2.2.1.comp track inCell
+      physical := fun p hp => by
+        rw [sameStress]
+        exact (samples p hp).2 }
+  refine ⟨G,rfl,rfl,rfl,rfl,?_⟩
+  intro y hy
+  have hyD := onD (window.choose_spec.2.2.1 hy)
+  refine ⟨hyD,?_⟩
+  intro a ha har
+  have maps : MapsTo (fun θ : Z => (y,offset y+a • θ)) body G.guard :=
+    window.choose_spec.2.2.2.2.2.1 y hy a ha har
+  refine ⟨maps,?_⟩
+  intro haar compact weight cw scalar cs dim frame J
+  let coord := EuclideanSpace.equiv (Fin n) ℝ
+  let P := G.fiberMenu (μ:=law) body compact y hyD (offset y) a maps weight cw scalar cs coord frame J
+  let z : Fin P.count := ⟨0,one_pos⟩
+  have column := G.fiberMenu_column (μ:=law) body compact y hyD (offset y) a maps weight cw scalar cs coord frame J
+  exact ⟨P,z,rfl,HEq.rfl,column.1,column.2.1,column.2.2⟩
+
+#print axioms native_funded_room_angular_field
 
 end SpentRoomHistory
 
