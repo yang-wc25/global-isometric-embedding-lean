@@ -498,37 +498,12 @@ theorem terminal_installed_hessian_of_history {J : ℕ} {hist : ShapePrices} {K 
     {b : ℝ} (hb : 0 ≤ b) (hb₁ : b ≤ 1) :
     ∀ k ≤ J, ∀ x ∈ Ω, b^(k-1)*‖iteratedFDeriv ℝ k (ShapeResponse.rawHessian
       (nativePosition F w.center w.scale)) x‖ ≤ 2*(hist.firsts : ℝ) := by
-  let u := w.μ⁻¹ • w.Z
-  have ho := history.valid.openDomain
-  have oldSmooth : ContDiffOn ℝ ∞ (fderiv ℝ w.old) w.domain :=
-    history.nativeOldSmooth.fderiv_of_isOpen ho (m := ∞) (by simp)
-  have dispSmooth : ContDiffOn ℝ ∞ (fderiv ℝ u) w.domain :=
-    history.displacementSmooth.fderiv_of_isOpen ho (m := ∞) (by simp)
-  have old : JetBudget (J+1) nativeScale w.domain w.domain (fderiv ℝ w.old) hist.firsts :=
-    ⟨oldSmooth.of_le (by simp),history.firstOld⟩
-  have disp : JetBudget (J+1) nativeScale w.domain w.domain (fderiv ℝ u) hist.firsts :=
-    ⟨dispSmooth.of_le (by simp),history.firstDisplacement⟩
-  have joined := JetBudget.add ho Set.Subset.rfl old (JetBudget.const_smul ho Set.Subset.rfl w.μ disp)
-  have update : w.old+w.μ • u = w.old+w.Z := by
-    dsimp only [u]
-    rw [smul_smul,mul_inv_cancel₀ history.valid.μ_pos.ne',one_smul]
-  have native := terminal_native_shape_identity w f history.physicalOld F hopen
-    history.valid.μ_pos (history.oldNative.mono inside) installed
-  have same : EqOn (fderiv ℝ (nativePosition F w.center w.scale))
-      (fderiv ℝ w.old + w.μ • fderiv ℝ u) Ω := by
-    intro x hx
-    rw [native.1 x hx,←update]
-    have df := (history.nativeOldSmooth.contDiffAt (ho.mem_nhds (inside hx))).differentiableAt (by simp)
-    have du := (history.displacementSmooth.contDiffAt (ho.mem_nhds (inside hx))).differentiableAt (by simp)
-    exact (df.hasFDerivAt.add (du.hasFDerivAt.const_smul w.μ)).fderiv
+  have paid := terminal_installed_first_jets_of_history history hopen inside F installed
   intro k hk x hx
-  have bound := joined.2.2 (k+1) (Nat.succ_le_succ hk) x (inside hx)
-  simp only [nativeScale,one_pow,one_mul,abs_of_pos history.valid.μ_pos] at bound
-  have cost := mul_le_of_le_one_left hist.firsts.property history.valid.μ_le
-  rw [ShapeResponse.rawHessian,norm_iteratedFDeriv_fderiv,
-    ((same.eventuallyEq_of_mem (hopen.mem_nhds hx)).iteratedFDeriv ℝ (k+1)).eq_of_nhds]
-  exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ hb hb₁)).trans
-    (bound.trans (by linarith only [cost]))
+  have bound := paid.2.2 (k+1) (Nat.succ_le_succ hk) x hx
+  simp only [nativeScale,one_pow,one_mul] at bound
+  rw [ShapeResponse.rawHessian,norm_iteratedFDeriv_fderiv]
+  exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ hb hb₁)).trans bound
 
 /-- The two first-derivative tables of the actual terminal history pay for the
 installed Hessian while retaining the value bounds and the common synthesis
@@ -586,7 +561,141 @@ theorem exists_terminal_material_sourceRowGeometry_of_history (A : BufferedScala
     Ω Z hopen sampled inside body F hF installed relative low blocks r p ρ grade source close buf ell Δ
     eb ed (fun k hk x hx ↦ by simpa only [center] using hess k (hk.trans order) x hx) j
 
+section FourPartSource
+
+open Reference CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+open Installation.NativeCircleJets Installation.DonorGramJets Installation.TerminalMetricBudget.InstalledPacket
+
+variable {Ord Res Ax Mode Site : Type*} [Fintype Reg]
+  {Fib : X → Type*} [∀ y, NormedAddCommGroup (Fib y)] [∀ y, InnerProductSpace ℝ (Fib y)]
+  [∀ y, CompleteSpace (Fib y)]
+
+/-- One four-part purchase supplies the residual, reader and smoothed synthesis
+floor used in the source geometry. The old material supplies its model derivatives.
+All row and operator prices precede the window and the correction state. -/
+theorem exists_four_part_terminal_sourceRowGeometry_of_history
+    (atlas : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+    (m N J : ℕ) (hJ : 1 ≤ J) (order : N ≤ J) (L a : ℝ) (ha : 0 < a)
+    (T : TerminalFourierData Reg Res Mode X Fib) (data : SlowDebit.FourPartData Ord Res Ax Mode Site X)
+    (initial : MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label data) (criticalDim n) → ℝ)
+    (K U : Set X) (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U)
+    (hφ : ∀ i, ContDiffOn ℝ ∞ (materialPhase T data i) U)
+    (hψ : ∀ e, ContDiffOn ℝ ∞ (materialEventPhase T data e) U) (hi : ∀ e, 0 ≤ initial e)
+    (models : Set Model) (compact : IsCompact models)
+    (span : ∀ H ∈ models, Submodule.span ℝ (Set.range (fun t : X×X ↦ H t.1 t.2)) = ⊤) :
+    ∃ α > (0 : ℝ), ∃ Cmin ≥ (1 : ℝ), ∀ C ≥ Cmin, ∀ (hist : ShapePrices)
+      (basisCost cutoffCost : Fin q → ℝ≥0) (Smodel : ℝ),
+    ∃ η δ radius R₀ framePrice strengthPrice Czero : ℝ, 0 < η ∧ 0 < δ ∧ 0 < radius ∧ radius ≤ 1 ∧
+      0 ≤ R₀ ∧ 0 ≤ framePrice ∧ 0 ≤ strengthPrice ∧ 0 ≤ Czero ∧
+      ∀ (w : Window Reg (Installation.TerminalMetricBudget.InstalledPacket.Label data) Donor Copy n (criticalDim n) (criticalDim n))
+      (f : OldFrame n (criticalDim n) q) (A : ℝ)
+      (ar ai : Res → (x : X) → Fin 2 → Fib x) (read : (x : X) → Fib x →ₗᵢ[ℝ] Target)
+      (axis : Ax → X → Target) (ratio phase : Ax → X → ℝ),
+      let Tact := {T with cosAccel := ar, sinAccel := ai}
+      T.PreservesEnergy ar ai → w.main = packet Tact data read axis → w.receiverSize = receivingScale data axis ratio →
+      w.receiverFirst = receivingFirst data (fun i ↦ fderiv ℝ (phase i)) → w.C = C →
+      w.μ = A*data.terminalRatio → w.μ ≤ η → (∀ y ∈ w.domain, ∀ i : ↥data.axes, ‖axis i (w.point y)‖ = 1) →
+      ∀ history : ShapeInputs J K U initial hist w f, w.eOld+w.t+w.μ ≤ δ →
+      (∀ y ∈ w.observations, f.model C w.point y + readTensor (f.reader C y)
+        (terminalInstalledAcceleration Tact data read axis w.center w.scale y) ∈ models) →
+      TerminalOldOperatorMaterials J w.domain w.observations f basisCost cutoffCost →
+      JetBudget J nativeScale w.domain w.observations (terminalShapeModel w f) Smodel →
+      ∀ (i : ι) (c : ι → X), c i = w.center → ∀ Ω Z : Set X, IsOpen Ω → Z ⊆ Ω →
+      Ω ⊆ w.observations → Ω ⊆ atlas.observationSet c w.scale i →
+      ∀ F : M → Target, ContMDiff IM IY ∞ F →
+      (∀ y ∈ Ω, F ∘ ((atlas.chart i).symm : X → M) =ᶠ[𝓝 (w.point y)]
+        NativeShapePhysicalization.physicalUpdate history.physicalOld (w.μ⁻¹ • w.Z) w.center w.scale w.μ) →
+      (∀ x v, |originalResidual g F x v v| ≤ (1/2 : ℝ)*g.inner x v v) →
+      ∀ (blocks : ℕ → TransferBlock) (r : ℕ) (p : State) (ρ : ℝ), (blocks r).grade = m →
+      PhysicalCorrectionOrderAt atlas c w.scale blocks g F w.μ L a ρ r N p → ‖p.low atlas c w.scale‖ ≤ radius →
+      let b := p.width*p.amplitude^(blocks r).ε
+      2*b ≤ atlas.radius → ∀ (ell : {t : ℝ // 0 < t}) (Δ : ℝ), (ell : ℝ) ≤ b → (ell : ℝ) ≤ Δ →
+      let Fbar := physicalSourceComparison atlas w.scale (blocks r) g F w.μ p
+      let G := nativeReferenceMap atlas c w.scale Fbar i
+      let frame := carrierTransportedFrame (nativeReferenceMap atlas c w.scale F i) G (terminalCarrierFrame w f)
+      ∀ {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+        (j : S ≃ₗ[ℝ] SymmetricSquare X),
+      PhysicalSourceRowGeometry j w.μ G frame (terminalHeldStrength f w.C) Ω Z ell Δ N (a^2) (max L 1)
+        R₀ (physicalShapeRieszPrice j/(α/4)) framePrice strengthPrice ∧
+      (∀ l : Fin q, ∀ x ∈ Ω, ‖normalizedNormalShapeRow w.μ G
+        (physicalShapeColumns frame (terminalHeldStrength f w.C) l) x‖ ≤ Czero) ∧
+      (∀ x ∈ Ω, ∀ z : Q, (α/4)*‖z‖ ≤ ‖normalRowSynthesis w.μ G
+        (physicalShapeColumns frame (terminalHeldStrength f w.C)) x z‖) := by
+  obtain ⟨α,hα,_,K₀,_,Cmin,hmin,buy⟩ := exists_four_part_terminal_smoothed_shape_floor_of_history
+    (q := q) (Donor := Donor) (Copy := Copy) atlas g J hJ T data initial K U hK hU hKU hφ hψ hi models compact span
+  refine ⟨α,hα,Cmin,hmin,?_⟩
+  intro C hC hist basisCost cutoffCost Smodel
+  obtain ⟨η,hη,KC,hKC,δ,hδ,V,_,rs,hrs,_,actual⟩ := buy C hC hist
+  obtain ⟨cap,F₀,E₀,_,hcap,hF₀,hE₀,_,ops⟩ := exists_terminal_frame_strength_budget
+    (Reg := Reg) (Id := Installation.TerminalMetricBudget.InstalledPacket.Label data) (Donor := Donor)
+    (Copy := Copy) (d := criticalDim n) (n := n) (k := criticalDim n) J hist basisCost cutoffCost
+  let Hf := 2*(hist.firsts : ℝ)
+  let Rold := K₀/C^2+KC*δ+Smodel
+  obtain ⟨rm,R₀,P,Czero,hrm,hr1,hR₀,hP,hzero,build⟩ := exists_physicalSourceRow_prices_with_values
+    (q := q) atlas m N L a Hf F₀ E₀ V Rold ha hF₀ hE₀
+  refine ⟨min η cap,δ,min rm rs,R₀,P,E₀,Czero,lt_min hη hcap,hδ,lt_min hrm hrs,
+    (min_le_left ..).trans hr1,hR₀,hP,hE₀,hzero,?_⟩
+  intro w f A ar ai read axis ratio phase Tact energy realized sizes first sameC amplitude small unit
+    history budget modeled material model i c center Ω Z hopen sampled inside body F hF installed relative
+    blocks r p ρ grade source close b buf ell Δ eb ed Fbar G frame S _ _ _ j
+  obtain ⟨reader,residual,guard⟩ := actual w f A ar ai read axis ratio phase energy realized sizes first sameC
+    amplitude (small.trans (min_le_left ..)) unit history budget modeled
+  have op := ops K U initial w f history (small.trans (min_le_right ..)) material
+  have sub := inside.trans history.valid.observed
+  have hb : 0 < b := mul_pos p.width_pos (Real.rpow_pos_of_pos p.positive _)
+  have hb₁ : b ≤ 1 := (mul_le_of_le_one_left (Real.rpow_nonneg p.positive.le _) p.width_le_one).trans
+    (Real.rpow_le_one p.positive.le p.small.le (blocks r).ε_pos.le)
+  let σ := (w.scale : ℝ)*w.μ
+  let D := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
+  have compared := guard i c center Ω hopen inside body F p.position hF p.smooth installed relative
+    (close.trans (min_le_right ..)) (blocks r).grade b hb buf D
+  let strength := terminalHeldStrength f w.C
+  let native := fun (H : M → Target) ↦ nativePosition (H ∘ ((atlas.chart i).symm : X → M)) (c i) w.scale
+  let columns := comparisonNormalColumns (atlas.chart i) (c i) w.scale w.μ F Fbar (terminalCarrierColumn w f)
+  have transported : columns = physicalShapeColumns
+      (carrierTransportedFrame (native F) (native Fbar) (terminalCarrierFrame w f)) strength :=
+    comparisonNormalColumns_eq_frame (atlas.chart i) (c i) w.scale history.valid.μ_pos.ne' F Fbar
+      (terminalCarrierFrame w f) strength
+  have rows := carrier_native_rows_eq_global atlas c w.scale F Fbar i w.μ (terminalCarrierFrame w f) strength
+  have smooth : ContMDiff IM IY ∞ Fbar :=
+    physicalComparison_contMDiff atlas w.scale w.μ (blocks r).grade b F p.position hF p.smooth D
+  have shape : PhysicalShapeRowSource w.μ (α/4) G frame strength Ω := by
+    refine ⟨by linarith only [hα],fun x hx ↦ nativeReferenceMap_smooth atlas c w.scale Fbar smooth i x (body hx),?_⟩
+    intro x hx v
+    have floor : (α/4)*‖v‖ ≤ ‖normalRowSynthesis w.μ (native Fbar) columns x v‖ := (compared.2 x hx).1 v
+    rw [transported] at floor
+    apply floor.trans_eq
+    apply congrArg norm
+    simp only [normalRowSynthesis_apply]
+    apply Finset.sum_congr rfl
+    intro l _
+    exact congrArg (fun H : X →L[ℝ] X →L[ℝ] ℝ ↦ v l • H) (congrFun (rows.2 l) x)
+  have hess := terminal_installed_hessian_of_history history hopen sub (F ∘ ((atlas.chart i).symm : X → M))
+    installed hb.le hb₁
+  have base := terminalReferenceRowMaterials w f J N order hopen inside history.valid.openDomain
+    history.valid.observed history.valid.μ_pos hb.le hb₁ history.physicalOld (F ∘ ((atlas.chart i).symm : X → M))
+    (history.oldNative.mono sub) installed K₀ KC Smodel V F₀ E₀ Hf
+    (by simpa only [sameC] using residual) model reader (frameReg := op.frameReg.mono sub)
+    (strengthReg := op.strengthReg.mono sub) (frameTable := op.frameTable) (strengthTable := op.strengthTable)
+    (hessian := fun k hk x hx ↦ hess k (hk.trans order) x hx)
+  have fits : (K₀/w.C^2+KC*(w.eOld+w.t+w.μ))+Smodel ≤ Rold := by
+    rw [sameC]
+    exact add_le_add_right (add_le_add_left (mul_le_mul_of_nonneg_left budget hKC.le) _) _
+  have inputs : PhysicalReferenceRowMaterials b w.μ (native F) (terminalCarrierFrame w f) strength Ω N
+      Hf F₀ E₀ V Rold := by
+    dsimp only [native]
+    rw [center]
+    exact {base with columns := fun l k hk x hx ↦
+      ⟨(base.columns l k hk x hx).1,((base.columns l k hk x hx).2).trans fits⟩}
+  exact build c w.scale history.valid.scale_le blocks g F hF w.μ ρ history.valid.μ_pos history.valid.μ_le
+    r p grade source (close.trans (min_le_left ..)) buf ell Δ eb ed i Ω Z hopen body sampled
+    (terminalCarrierFrame w f) strength inputs (α/4) shape j
+
+end FourPartSource
+
 end Source
+
+#print axioms exists_four_part_terminal_sourceRowGeometry_of_history
 
 #print axioms terminal_installed_hessian_of_history
 #print axioms exists_terminal_material_sourceRowGeometry_of_history

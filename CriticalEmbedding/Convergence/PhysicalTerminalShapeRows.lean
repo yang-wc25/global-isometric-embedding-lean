@@ -409,6 +409,47 @@ theorem terminal_native_shape_identity (w : Win) (f : OldFrame n p q)
   intro v
   simp only [normalRowSynthesis_apply,fun i ↦ eq i hy]
 
+/-- The installed reference inherits its first-derivative table from the old
+reference and its scaled displacement on the same physical chart germ. -/
+theorem terminal_installed_first_jets_of_history {J : ℕ} {hist : ShapePrices} {K U : Set X}
+    {initial : MainPacket.Event Label d → ℝ} {w : Win} {f : OldFrame n p q}
+    (history : ShapeInputs J K U initial hist w f) {O : Set X} (hopen : IsOpen O)
+    (inside : O ⊆ w.domain) (F : X → Y)
+    (installed : ∀ y ∈ O, F =ᶠ[𝓝 (w.point y)] NativeShapePhysicalization.physicalUpdate
+      history.physicalOld (w.μ⁻¹ • w.Z) w.center w.scale w.μ) :
+    JetBudget (J+1) nativeScale O O (fderiv ℝ (nativePosition F w.center w.scale))
+      (2*(hist.firsts : ℝ)) := by
+  let u := w.μ⁻¹ • w.Z
+  have ho := history.valid.openDomain
+  have oldSmooth : ContDiffOn ℝ ∞ (fderiv ℝ w.old) w.domain :=
+    history.nativeOldSmooth.fderiv_of_isOpen ho (m := ∞) (by simp)
+  have dispSmooth : ContDiffOn ℝ ∞ (fderiv ℝ u) w.domain :=
+    history.displacementSmooth.fderiv_of_isOpen ho (m := ∞) (by simp)
+  have old : JetBudget (J+1) nativeScale w.domain w.domain (fderiv ℝ w.old) hist.firsts :=
+    ⟨oldSmooth.of_le (by simp),history.firstOld⟩
+  have disp : JetBudget (J+1) nativeScale w.domain w.domain (fderiv ℝ u) hist.firsts :=
+    ⟨dispSmooth.of_le (by simp),history.firstDisplacement⟩
+  have joined := JetBudget.add ho Set.Subset.rfl old (JetBudget.const_smul ho Set.Subset.rfl w.μ disp)
+  have update : w.old+w.μ • u = w.old+w.Z := by
+    dsimp only [u]
+    rw [smul_smul,mul_inv_cancel₀ history.valid.μ_pos.ne',one_smul]
+  have native := terminal_native_shape_identity w f history.physicalOld F hopen
+    history.valid.μ_pos (history.oldNative.mono inside) installed
+  have same : EqOn (fderiv ℝ (nativePosition F w.center w.scale))
+      (fderiv ℝ w.old + w.μ • fderiv ℝ u) O := by
+    intro x hx
+    rw [native.1 x hx,←update]
+    have df := (history.nativeOldSmooth.contDiffAt (ho.mem_nhds (inside hx))).differentiableAt (by simp)
+    have du := (history.displacementSmooth.contDiffAt (ho.mem_nhds (inside hx))).differentiableAt (by simp)
+    exact (df.hasFDerivAt.add (du.hasFDerivAt.const_smul w.μ)).fderiv
+  refine ⟨(joined.1.mono inside).congr (fun _ hx ↦ same hx),by positivity,?_⟩
+  intro k hk x hx
+  rw [((same.eventuallyEq_of_mem (hopen.mem_nhds hx)).iteratedFDeriv ℝ k).eq_of_nhds]
+  have bound := joined.2.2 k hk x (inside hx)
+  rw [abs_of_pos history.valid.μ_pos] at bound
+  have cost := mul_le_of_le_one_left hist.firsts.property history.valid.μ_le
+  linarith only [cost,bound]
+
 /-- The realized terminal row tensor budget gives a genuine smooth
 upper table when the terminal model is priced on the same observations.
 The model term includes its instantaneous packet acceleration. -/
@@ -645,6 +686,19 @@ local notation "Amb" => E (criticalDim n)
 local notation "Iₐ" => 𝓘(ℝ,Amb)
 local notation "Wₜ" => Window Reg Label Donor Copy n d (criticalDim n)
 
+/-- The smoothed map and its transported normal rows on the actual observation window. -/
+abbrev TerminalSmoothedRowConclusion (A : BufferedScalarAtlas ι n M)
+    (w : Wₜ) (f : OldFrame n (criticalDim n) q) (α : ℝ) (i : ι) (c : ι → X)
+    (O : Set X) (Fstar W : M → Amb) : Prop :=
+  ∀ (m : ℕ) (b : ℝ), 0 < b → 2*b ≤ A.radius → ∀ D : SymmetricTensorSection (I := Iₘ) (M := M),
+  let pair := smoothedCorrectionPair m ((w.scale : ℝ)*b) A.part A.chart A.cutoff W D
+  let Fbar := installedPosition Fstar pair.1 ((w.scale : ℝ)*w.μ)
+  let B := nativePosition (Fbar ∘ ((A.chart i).symm : X → M)) (c i) w.scale
+  let N := comparisonNormalColumns (A.chart i) (c i) w.scale w.μ Fstar Fbar (terminalCarrierColumn w f)
+  (∀ x, Function.Injective (mfderiv Iₘ Iₐ Fbar x)) ∧ ∀ y ∈ O,
+    (∀ v : E q, (α/4)*‖v‖ ≤ ‖normalRowSynthesis w.μ B N y v‖) ∧
+      Function.Injective (normalRowEntryMap w.μ B N y)
+
 /-- The comparison estimate on one chart of the smoothed physical graph. -/
 abbrev TerminalSmoothedRowObservation (A : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
     (w : Wₜ) (f : OldFrame n (criticalDim n) q) (α ρ R : ℝ) (i : ι) (c : ι → X)
@@ -656,14 +710,19 @@ abbrev TerminalSmoothedRowObservation (A : BufferedScalarAtlas ι n M) (g : Refe
   ‖A.lowPosition c w.scale W hW‖ ≤ ρ →
   (∀ y ∈ O, let U := nativePosition (Fstar ∘ ((A.chart i).symm : X → M)) (c i) w.scale
     ‖iteratedFDeriv ℝ 2 U y‖ ≤ R ∧ ‖iteratedFDeriv ℝ 3 U y‖ ≤ R) →
-  ∀ (m : ℕ) (b : ℝ), 0 < b → 2*b ≤ A.radius → ∀ D : SymmetricTensorSection (I := Iₘ) (M := M),
-  let pair := smoothedCorrectionPair m ((w.scale : ℝ)*b) A.part A.chart A.cutoff W D
-  let Fbar := installedPosition Fstar pair.1 ((w.scale : ℝ)*w.μ)
-  let B := nativePosition (Fbar ∘ ((A.chart i).symm : X → M)) (c i) w.scale
-  let N := comparisonNormalColumns (A.chart i) (c i) w.scale w.μ Fstar Fbar (terminalCarrierColumn w f)
-  (∀ x, Function.Injective (mfderiv Iₘ Iₐ Fbar x)) ∧ ∀ y ∈ O,
-    (∀ v : E q, (α/4)*‖v‖ ≤ ‖normalRowSynthesis w.μ B N y v‖) ∧
-      Function.Injective (normalRowEntryMap w.μ B N y)
+  TerminalSmoothedRowConclusion A w f α i c O Fstar W
+
+/-- The comparison statement when the terminal history has already paid for the
+second and third derivatives of its own installed chart. -/
+abbrev TerminalHistorySmoothedRowObservation (A : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+    (w : Wₜ) (f : OldFrame n (criticalDim n) q) (α ρ : ℝ) (i : ι) (c : ι → X)
+    (O : Set X) (oldChart : X → Amb) : Prop :=
+  ∀ (Fstar W : M → Amb) (hF : ContMDiff Iₘ Iₐ ∞ Fstar) (hW : ContMDiff Iₘ Iₐ ∞ W),
+  (∀ y ∈ O, Fstar ∘ ((A.chart i).symm : X → M) =ᶠ[𝓝 (w.point y)]
+    NativeShapePhysicalization.physicalUpdate oldChart (w.μ⁻¹ • w.Z) w.center w.scale w.μ) →
+  (∀ x v, |originalResidual g Fstar x v v| ≤ (1/2 : ℝ)*g.inner x v v) →
+  ‖A.lowPosition c w.scale W hW‖ ≤ ρ →
+  TerminalSmoothedRowConclusion A w f α i c O Fstar W
 
 /-- Transport the measured row lower bound and its reader jets to the same smoothed comparison. -/
 theorem exists_terminal_smoothed_shape_floor_of_rows (A : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
@@ -762,6 +821,66 @@ variable {Ord Res Ax Mode Site : Type*} [Fintype Reg]
 
 /-- The same four-part installation pays its reader and supplies the normal-row margin
 for the chosen physical smoothing. The comparison radius precedes the window. -/
+theorem exists_four_part_terminal_smoothed_shape_floor_of_history
+    (atlas : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+    (J : ℕ) (hJ : 1 ≤ J) (T : TerminalFourierData Reg Res Mode X Fib)
+    (data : SlowDebit.FourPartData Ord Res Ax Mode Site X)
+    (initial : MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label data) (criticalDim n) → ℝ) (K Ω : Set X)
+    (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω)
+    (hφ : ∀ i, ContDiffOn ℝ ∞ (materialPhase T data i) Ω)
+    (hψ : ∀ e, ContDiffOn ℝ ∞ (materialEventPhase T data e) Ω) (hi : ∀ e, 0 ≤ initial e)
+    (models : Set Tensor) (compact : IsCompact models)
+    (span : ∀ H ∈ models, Submodule.span ℝ (Set.range (fun t : X×X ↦ H t.1 t.2)) = ⊤) :
+    ∃ α : ℝ, 0 < α ∧ (∀ H ∈ models, ∀ v : E q, α*‖v‖ ≤ ‖normalHessianPair v H‖) ∧
+      ∃ K₀ : ℝ, 0 < K₀ ∧ ∃ Cmin : ℝ, 1 ≤ Cmin ∧
+      ∀ C ≥ Cmin, ∀ history : ShapePrices, ∃ η : ℝ, 0 < η ∧ ∃ K_C : ℝ, 0 < K_C ∧ ∃ δ : ℝ, 0 < δ ∧ ∃ readerPrice : ℝ, 0 < readerPrice ∧
+      ∃ radius : ℝ, 0 < radius ∧ radius ≤ 1 ∧
+      ∀ (w : Window Reg (Installation.TerminalMetricBudget.InstalledPacket.Label data) Donor Copy n (criticalDim n) (criticalDim n))
+      (f : OldFrame n (criticalDim n) q) (A : ℝ)
+      (a b : Res → (x : X) → Fin 2 → Fib x) (Q₁ : (x : X) → Fib x →ₗᵢ[ℝ] E (criticalDim n))
+      (axis : Ax → X → E (criticalDim n)) (ρ : Ax → X → ℝ) (phase : Ax → X → ℝ),
+      let Tact := {T with cosAccel := a,sinAccel := b}
+      T.PreservesEnergy a b → w.main = packet Tact data Q₁ axis → w.receiverSize = receivingScale data axis ρ →
+      w.receiverFirst = receivingFirst data (fun i ↦ fderiv ℝ (phase i)) → w.C = C →
+      w.μ = A*data.terminalRatio → w.μ ≤ η → (∀ y ∈ w.domain, ∀ i : ↥data.axes, ‖axis i (w.point y)‖ = 1) →
+      ∀ inputs : ShapeInputs J K Ω initial history w f, w.eOld+w.t+w.μ ≤ δ →
+      (∀ y ∈ w.observations, f.model C w.point y+readTensor (f.reader C y)
+        (terminalInstalledAcceleration Tact data Q₁ axis w.center w.scale y) ∈ models) →
+      JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w f) readerPrice ∧
+      JetBudget J nativeScale w.domain w.observations (shapeResidual w f) (K₀/C ^ 2+K_C*(w.eOld+w.t+w.μ)) ∧
+      ∀ (i : ι) (c : ι → X), c i = w.center → ∀ O : Set X, IsOpen O →
+        O ⊆ w.observations → O ⊆ atlas.observationSet c w.scale i →
+        TerminalHistorySmoothedRowObservation atlas g w f α radius i c O inputs.physicalOld := by
+  obtain ⟨α,ha,modelFloor,K₀,hK₀,Cmin,hmin,purchase⟩ :=
+    exists_four_part_terminal_row_floor_with_reader (q := q) (Donor := Donor) (Copy := Copy)
+      J T data initial K Ω hK hΩ hKΩ hφ hψ hi models compact span
+  refine ⟨α,ha,modelFloor,K₀,hK₀,Cmin,hmin,?_⟩
+  intro C hC history
+  obtain ⟨η,hη,K_C,hKC,δ,hδ,readerPrice,hreader,actual⟩ := purchase C hC history
+  obtain ⟨radius,hr,hr1,guard⟩ := exists_terminal_smoothed_shape_floor_of_rows
+    (Reg := Reg) (Label := Installation.TerminalMetricBudget.InstalledPacket.Label data)
+    (Donor := Donor) (Copy := Copy) (q := q) (d := criticalDim n) atlas g (max (2*(history.firsts : ℝ)) readerPrice) α ha
+  refine ⟨η,hη,K_C,hKC,δ,hδ,readerPrice,hreader,radius,hr,hr1,?_⟩
+  intro w f A a b Q₁ axis ratio phase Tact energy realized sizes first sameC amplitude small unit inputs budget modeled
+  obtain ⟨reader,residual,_,lower⟩ := actual w f A a b Q₁ axis ratio phase energy realized sizes first sameC
+    amplitude small unit inputs budget modeled
+  refine ⟨reader,residual,?_⟩
+  intro i c center O hopen inside buffered
+  have compared := guard w f J hJ inputs.valid.openDomain inputs.valid.observed inputs.valid.scale_le
+    inputs.valid.μ_pos inputs.valid.μ_le (reader.le (le_max_right ..)) lower
+    i c center O hopen inside buffered inputs.physicalOld (inputs.oldNative.mono (inside.trans inputs.valid.observed))
+  intro Fstar W hF hW installed half low
+  have table := terminal_installed_first_jets_of_history inputs hopen (inside.trans inputs.valid.observed)
+    (Fstar ∘ ((atlas.chart i).symm : X → M)) installed
+  refine compared Fstar W hF hW installed half low ?_
+  intro y hy
+  have d2 := table.2.2 1 (by omega) y hy
+  have d3 := table.2.2 2 (by omega) y hy
+  simp only [nativeScale,one_pow,one_mul,norm_iteratedFDeriv_fderiv] at d2 d3
+  simpa only [center] using And.intro (d2.trans (le_max_left (2*(history.firsts : ℝ)) readerPrice))
+    (d3.trans (le_max_left (2*(history.firsts : ℝ)) readerPrice))
+
+/-- Preserve the chart-bound interface using the same purchase with its reference jets already paid. -/
 theorem exists_four_part_terminal_smoothed_shape_floor
     (atlas : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M) (Rref : ℝ)
     (J : ℕ) (hJ : 1 ≤ J) (T : TerminalFourierData Reg Res Mode X Fib)
@@ -793,26 +912,18 @@ theorem exists_four_part_terminal_smoothed_shape_floor
         O ⊆ w.observations → O ⊆ atlas.observationSet c w.scale i →
         TerminalSmoothedRowObservation atlas g w f α radius Rref i c O inputs.physicalOld := by
   obtain ⟨α,ha,modelFloor,K₀,hK₀,Cmin,hmin,purchase⟩ :=
-    exists_four_part_terminal_row_floor_with_reader (q := q) (Donor := Donor) (Copy := Copy)
-      J T data initial K Ω hK hΩ hKΩ hφ hψ hi models compact span
+    exists_four_part_terminal_smoothed_shape_floor_of_history (q := q) (Donor := Donor) (Copy := Copy)
+      atlas g J hJ T data initial K Ω hK hΩ hKΩ hφ hψ hi models compact span
   refine ⟨α,ha,modelFloor,K₀,hK₀,Cmin,hmin,?_⟩
   intro C hC history
-  obtain ⟨η,hη,K_C,hKC,δ,hδ,readerPrice,hreader,actual⟩ := purchase C hC history
-  obtain ⟨radius,hr,hr1,guard⟩ := exists_terminal_smoothed_shape_floor_of_rows
-    (Reg := Reg) (Label := Installation.TerminalMetricBudget.InstalledPacket.Label data)
-    (Donor := Donor) (Copy := Copy) (q := q) (d := criticalDim n) atlas g (max Rref readerPrice) α ha
-  refine ⟨min η 1,lt_min hη zero_lt_one,K_C,hKC,δ,hδ,readerPrice,hreader,radius,hr,hr1,?_⟩
+  obtain ⟨η,hη,K_C,hKC,δ,hδ,readerPrice,hreader,radius,hr,hr1,actual⟩ := purchase C hC history
+  refine ⟨η,hη,K_C,hKC,δ,hδ,readerPrice,hreader,radius,hr,hr1,?_⟩
   intro w f A a b Q₁ axis ratio phase Tact energy realized sizes first sameC amplitude small unit inputs budget modeled
-  obtain ⟨reader,residual,_,lower⟩ := actual w f A a b Q₁ axis ratio phase energy realized sizes first sameC
-    amplitude (small.trans (min_le_left ..)) unit inputs budget modeled
+  obtain ⟨reader,residual,compare⟩ := actual w f A a b Q₁ axis ratio phase energy realized sizes first sameC
+    amplitude small unit inputs budget modeled
   refine ⟨reader,residual,?_⟩
-  intro i c center O hopen inside buffered
-  have compared := guard w f J hJ inputs.valid.openDomain inputs.valid.observed inputs.valid.scale_le
-    inputs.valid.μ_pos (small.trans (min_le_right ..)) (reader.le (le_max_right ..)) lower
-    i c center O hopen inside buffered inputs.physicalOld (inputs.oldNative.mono (inside.trans inputs.valid.observed))
-  intro Fstar W hF hW installed half low high
-  exact compared Fstar W hF hW installed half low (fun y hy ↦
-    ⟨((high y hy).1).trans (le_max_left ..), ((high y hy).2).trans (le_max_left ..)⟩)
+  intro i c center O hopen inside buffered Fstar W hF hW installed half low _
+  exact compare i c center O hopen inside buffered Fstar W hF hW installed half low
 
 end InstalledSmoothing
 
@@ -822,6 +933,8 @@ end Smoothing
 #print axioms exists_four_part_terminal_row_floor_with_reader
 #print axioms exists_terminal_smoothed_shape_floor_of_rows
 #print axioms exists_four_part_terminal_smoothed_shape_floor
+#print axioms terminal_installed_first_jets_of_history
+#print axioms exists_four_part_terminal_smoothed_shape_floor_of_history
 
 end CriticalEmbedding.Convergence
 end

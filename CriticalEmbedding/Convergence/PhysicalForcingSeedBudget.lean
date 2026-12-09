@@ -456,13 +456,87 @@ private theorem returned_native_fee_seed_bound (N depth : ℕ) (phase Ct Cn det 
     (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right coeff (Real.rpow_nonneg hδ.le _)) seed0)
 
 section Returned
-open CriticalEmbedding.Phase1
+open CriticalEmbedding.Phase1 Filter
 variable {ι J S V : Type*} {q : ℕ} [Fintype J] [DecidableEq J] [Fintype ι] [T2Space M]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
 local notation "Word" => MixedIntegerWord κ ι S V n q
 local notation "Y" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,X)
+
+/-- Price the original feedback envelopes once from the word's raw input.
+Every installed mode with their position germ on the solving chart
+then uses the same fee for its two velocity quadratures. -/
+theorem exists_rawWord_native_velocity_price
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (basisX : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ V)
+    (R : MixedInverseRates) (m L : ℕ) (det : ℝ≥0) :
+    ∃ gain : ℝ, ∃ slot : ForcingSeedRate, 1 ≤ gain ∧ slot.loss = (m+2:ℕ) ∧
+      ∀ (D : Word) (e : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M)
+      (G : M → Y), ContMDiff IM 𝓘(ℝ,Y) ∞ G → ∀ (μ h δ : ℝ), |μ| ≤ 1 →
+      ∀ (hh : 0 < h), 0 < δ →
+      let w := h^D.exponent
+      δ ≤ w → w ≤ 1 → δ^(1/2:ℝ) ≤ (det:ℝ)*D.determinant →
+      gain*(w/(Real.sqrt w*D.determinant)) ≤ 1 →
+      ∀ raw : R.words j basisX basis D e G μ h (m+3+L),
+      let ell : {s : ℝ // 0 < s} := ⟨Real.sqrt w,Real.sqrt_pos.2 (Real.rpow_pos_of_pos hh _)⟩
+      let geo := D.geometry j e G μ h
+      let A := fun d : Fin (L+1) ↦ (geo.envelopes D.forcing d.val).1
+      let B := fun d : Fin (L+1) ↦ (geo.envelopes D.forcing d.val).2
+      ∃ fee : ℝ, 0 ≤ fee ∧ fee ≤ (slot.coefficient:ℝ)*δ^(-3/2:ℝ)*D.seed ∧
+        ∀ (W : QuarticWeight n M) (tab : WeightCarrierTable W) (i : Fin W.count),
+        ContMDiff IM 𝓘(ℝ,Y) ∞ (W.imagField i) →
+        tab.phase i = materialIntegerPhase D.label D.phase D.wavelength →
+        (∀ y ∈ D.domain, ∀ c : Fin (criticalDim n),
+          (fun z ↦ (W.realField i (e.symm z) c:ℂ)+Complex.I*(W.imagField i (e.symm z) c:ℂ))
+            =ᶠ[𝓝 y] fun z ↦ tab.phase i z*integerComplexEnvelope (∑ d,A d) (∑ d,B d) c z) →
+        ForcingJet (m+2) ell D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).1) fee ∧
+        ForcingJet (m+2) ell D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).2) fee := by
+  obtain ⟨gain,Ct,Cn,hgain,hCt,hCn,select⟩ := exists_mixedWord_feedback_forcing_envelopes
+    (κ := κ) (M := M) (ι := ι) (q := q) j basisX basis m L R.phase R.phaseJet R.shapeJet R.kernel
+    R.rightInverse R.frame R.strength R.immersion R.position R.phase.2 R.phaseJet.2 R.shapeJet.2
+    R.kernel.2 R.rightInverse.2 R.frame.2 R.strength.2 R.immersion.2 R.position.2
+  let P := max R.phase R.phaseJet
+  let t : ℝ≥0 := ⟨Ct,hCt⟩
+  let c : ℝ≥0 := ⟨Cn,hCn⟩
+  refine ⟨gain,mixedVelocitySeedRate (m+2) L P t c det,hgain,rfl,?_⟩
+  intro D e he G smooth μ h δ hμ hh hδ w dw w1 floor small raw ell geo A B
+  have hΔ : 0 < D.determinant := by
+    by_contra! bad
+    exact (not_lt_of_ge (mul_nonpos_of_nonneg_of_nonpos det.2 bad))
+      ((Real.rpow_pos_of_pos hδ (1/2:ℝ)).trans_le floor)
+  let ratio := gain*(w/((ell:ℝ)*D.determinant))
+  let ep := (|μ| *w*Ct+Cn)/D.determinant
+  let p (d : Fin (L+1)) := ratio^d.val*D.seed*ep
+  let amp (d : Fin (L+1)) := w⁻¹*p d
+  let der (d : Fin (L+1)) := (ell:ℝ)⁻¹*p d
+  let N := m+2
+  have hw := hδ.trans_le dw
+  have phase (l : κ) (hl : l ∈ D.label.support) : ForcingJet N ell D.domain D.samples (fderiv ℝ (D.phase l)) P := by
+    apply ForcingJet.derivative raw.openDomain (raw.phaseSmooth l hl) P.2
+    intro k hk z hz
+    cases k with
+    | zero =>
+      simp only [pow_zero,one_mul,zero_add,norm_iteratedFDeriv_one]
+      exact (raw.phaseValue z hz l hl).trans (le_max_left _ _)
+    | succ k =>
+      have result := raw.phaseJet (k+1) (by omega) (by dsimp [N] at hk; omega) z hz l hl
+      exact result.trans ((mul_le_of_le_one_right R.phaseJet.2 raw.determinant_le_one).trans (le_max_right _ _))
+  have env := select D e he G smooth μ h hh hΔ w1 raw
+  let phaseSum := ∑ l ∈ D.label.support, |(D.label l:ℝ)*(w/D.wavelength l)| *(P:ℝ)
+  let fee := (∑ d,der d)+(2:ℝ)^N*phaseSum*(∑ d,amp d)
+  have zero : 0 ≤ phaseSum := Finset.sum_nonneg fun l _ ↦ mul_nonneg (abs_nonneg _) P.2
+  have pBound := forcingSeed_phase_sum D.label D.wavelength hw P.2 raw.fastest raw.mass
+  have gain0 : 0 ≤ ratio := mul_nonneg (zero_le_one.trans hgain) (div_nonneg hw.le (mul_nonneg ell.property.le hΔ.le))
+  have summed : ForcingEnvelopePrices N ell D.domain D.samples w (∑ d,A d) (∑ d,B d)
+      (∑ d,amp d) (∑ d,der d) :=
+    ForcingEnvelopePrices.sum raw.openDomain raw.sample w Finset.univ A B amp der (fun d _ ↦ env d)
+  have amp0 : 0 ≤ ∑ d, amp d := summed.amplitudeReal.budget.2.1
+  refine ⟨fee,add_nonneg summed.derivative_nonneg (mul_nonneg (mul_nonneg (by positivity) zero) amp0),
+    returned_native_fee_seed_bound N L P t c det hδ dw w1 hΔ floor hμ zero pBound gain0 small raw.seed_pos.le,?_⟩
+  intro W tab i hI same placed
+  exact fullIntegerVelocityOperators_of_envelope tab e he i hI D.label D.phase D.wavelength w hw same
+    raw.fastest N ell D.domain D.samples raw.openDomain raw.sample raw.inChart (∑ d,A d) (∑ d,B d)
+    (fun _ ↦ (P:ℝ)) _ _ summed raw.phaseSmooth phase placed
 
 /-- At a purchased word's own slow width the two velocity quadratures
 are paid by its seed and determinant scale. The quote precedes the
@@ -487,49 +561,16 @@ theorem exists_purchasedWord_native_velocity_proportional
       ForcingJet (m+2) v D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).1) fee ∧
       ForcingJet (m+2) v D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).2) fee ∧
       fee ≤ (slot.coefficient:ℝ)*δ^(-3/2:ℝ)*D.seed := by
-  obtain ⟨gain,Ct,Cn,hgain,hCt,hCn,select⟩ := exists_mixedWord_feedback_forcing_envelopes
-    (κ := κ) (M := M) (ι := ι) (q := q) j basisX basis m L R.phase R.phaseJet R.shapeJet R.kernel
-    R.rightInverse R.frame R.strength R.immersion R.position R.phase.2 R.phaseJet.2 R.shapeJet.2
-    R.kernel.2 R.rightInverse.2 R.frame.2 R.strength.2 R.immersion.2 R.position.2
-  let P := max R.phase R.phaseJet
-  let t : ℝ≥0 := ⟨Ct,hCt⟩
-  let c : ℝ≥0 := ⟨Cn,hCn⟩
-  refine ⟨gain,mixedVelocitySeedRate (m+2) L P t c det,hgain,rfl,?_⟩
+  obtain ⟨gain,slot,hgain,loss,buy⟩ := exists_rawWord_native_velocity_price
+    (κ := κ) (M := M) (ι := ι) (q := q) j basisX basis R m L det
+  refine ⟨gain,slot,hgain,loss,?_⟩
   intro D e he G smooth μ h δ hμ hh hδ w dw w1 floor small raw C K paid piece W tab i hr hi same
-  have hΔ : 0 < D.determinant := by
-    by_contra! bad
-    exact (not_lt_of_ge (mul_nonpos_of_nonneg_of_nonpos det.2 bad))
-      ((Real.rpow_pos_of_pos hδ (1/2:ℝ)).trans_le floor)
-  let ell : {s : ℝ // 0 < s} := ⟨Real.sqrt w,Real.sqrt_pos.2 (Real.rpow_pos_of_pos hh _)⟩
-  let ratio := gain*(w/((ell:ℝ)*D.determinant))
-  let ep := (|μ| *w*Ct+Cn)/D.determinant
-  let p (d : Fin (L+1)) := ratio^d.val*D.seed*ep
-  let amp (d : Fin (L+1)) := w⁻¹*p d
-  let der (d : Fin (L+1)) := (ell:ℝ)⁻¹*p d
-  let N := m+2
-  have hw := hδ.trans_le dw
-  have phase (l : κ) (hl : l ∈ D.label.support) : ForcingJet N ell D.domain D.samples (fderiv ℝ (D.phase l)) P := by
-    apply ForcingJet.derivative raw.openDomain (raw.phaseSmooth l hl) P.2
-    intro k hk z hz
-    cases k with
-    | zero =>
-      simp only [pow_zero,one_mul,zero_add,norm_iteratedFDeriv_one]
-      exact (raw.phaseValue z hz l hl).trans (le_max_left _ _)
-    | succ k =>
-      have result := raw.phaseJet (k+1) (by omega) (by dsimp [N] at hk; omega) z hz l hl
-      exact result.trans ((mul_le_of_le_one_right R.phaseJet.2 raw.determinant_le_one).trans (le_max_right _ _))
-  have env := select D e he G smooth μ h hh hΔ w1 raw
-  have both := piece.full_velocity_jets he tab i hr hi same hw raw.fastest N ell
-    D.domain D.samples raw.openDomain raw.sample Subset.rfl (fun _ ↦ (P:ℝ)) raw.phaseSmooth phase amp der env
-  let phaseSum := ∑ l ∈ D.label.support, |(D.label l:ℝ)*(w/D.wavelength l)| *(P:ℝ)
-  let fee := (∑ d,der d)+(2:ℝ)^N*phaseSum*(∑ d,amp d)
-  have re : ForcingJet N ell D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).1) fee := both.1
-  have im : ForcingJet N ell D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).2) fee := both.2
-  have zero : 0 ≤ phaseSum := Finset.sum_nonneg fun l _ ↦ mul_nonneg (abs_nonneg _) P.2
-  have pBound := forcingSeed_phase_sum D.label D.wavelength hw P.2 raw.fastest raw.mass
-  have gain0 : 0 ≤ ratio := mul_nonneg (zero_le_one.trans hgain) (div_nonneg hw.le (mul_nonneg ell.property.le hΔ.le))
-  exact ⟨fee,re,im,returned_native_fee_seed_bound N L P t c det hδ dw w1 hΔ floor hμ
-    zero pBound gain0 small raw.seed_pos.le⟩
+  obtain ⟨fee,_,bound,read⟩ := buy D e he G smooth μ h δ hμ hh hδ dw w1 floor small raw
+  have jets := read W tab i (by rw [hi]; exact piece.paid.imagSmooth) same (by
+    intro y hy c
+    rw [hr,hi,same]
+    exact piece.position_germ y hy c)
+  exact ⟨fee,jets.1,jets.2,bound⟩
 
 /-- From a purchased physical word to a slow jet receipt for each of
 its actual velocity quadratures. All shape, Gram and feedback constants
@@ -1172,6 +1213,7 @@ theorem exists_seed_feedback_parameters (n r : ℕ) :
 #print axioms forcingSeed_observed_selected_grid_weight_mass
 #print axioms quarticFoldedSourceRows_prepaid_seed
 #print axioms exists_purchasedWord_seed_rate
+#print axioms exists_rawWord_native_velocity_price
 #print axioms exists_purchasedWord_native_velocity_proportional
 #print axioms exists_purchasedWord_velocity_proportional
 #print axioms forcingSeed_mixed_slot_mass
