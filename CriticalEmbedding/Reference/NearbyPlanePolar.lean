@@ -1,6 +1,8 @@
 import CriticalEmbedding.Reference.GraphSeed
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
+import Mathlib.Geometry.Manifold.BumpFunction
+import Mathlib.Analysis.InnerProductSpace.Calculus
 import CriticalEmbedding.NewBatch10.LocalImmersionCoercivity
 import GlobalEmbedding.Paper.SmoothImmersionNormalProjection
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
@@ -280,5 +282,355 @@ theorem exists_transverse_pushoff_scale {n : ℕ} {M : Type*}
   · have htV : t ∈ V := hball (by simpa [Real.dist_eq, abs_of_pos ht] using hte)
     have he := hVW (show (t, (x, y)) ∈ V ×ˢ W from ⟨htV, hKW hxy⟩)
     exact (hiff t (x, y)).mp (he.resolve_left (fun hh ↦ hh hz))
+
+open Filter Function Set Topology in
+/-- Inside any neighborhood of a nonzero normal section value, flatten the
+section to that fixed vector in the local coordinates given by orthogonal
+projection from the central normal fiber. The change has compact support in
+the prescribed neighborhood and preserves the germ at every original zero. -/
+theorem exists_flattened_normal_section {n N : ℕ} {M : Type*} [TopologicalSpace M]
+    [T2Space M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+    (f : M → E N) (hf : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E N) ∞ f)
+    (hi : ∀ x, Injective (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E N) f x))
+    (s : M → E N) (hs : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E N) ∞ s)
+    (hsν : ∀ x, s x ∈ GlobalEmbedding.Paper.normalSpace (I := 𝓘(ℝ, E n)) f x)
+    (p : M) (hp : s p ≠ 0) (U : Set M) (hU : U ∈ 𝓝 p) :
+    let ν := GlobalEmbedding.Paper.normalSpace (I := 𝓘(ℝ, E n)) f
+    ∃ (g : M → E N) (K : Set M), ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E N) ∞ g ∧
+      (∀ x, g x ∈ ν x) ∧ IsCompact K ∧ K ⊆ U ∧ Set.EqOn g s Kᶜ ∧
+      (∀ x, g x = 0 ↔ s x = 0) ∧ (∀ x, s x = 0 → g =ᶠ[𝓝 x] s) ∧
+      ∀ᶠ x in 𝓝 p, Function.Bijective (planeProjection (ν p) (ν x)) ∧
+        g x = (ν x).starProjection (s p) := by
+  intro ν
+  let I := 𝓘(ℝ, E n)
+  let P (x : M) := (ν x).starProjection
+  let a := s p
+  let q (x : M) := P x a
+  have hP : ContMDiff I 𝓘(ℝ, E N →L[ℝ] E N) ∞ P :=
+    GlobalEmbedding.Paper.smooth_immersion_normal_projection f hf hi
+  have hq : ContMDiff I 𝓘(ℝ, E N) ∞ q := hP.clm_apply contMDiff_const
+  have hqν (x : M) : q x ∈ ν x := ((ν x).orthogonalProjectionOnto a).property
+  have hap : q p = a := (ν p).starProjection_eq_self_iff.mpr (hsν p)
+  have hpos : 0 < inner ℝ a a := by
+    rw [real_inner_self_eq_norm_sq]
+    exact sq_pos_of_pos (norm_pos_iff.mpr hp)
+  have hsc : Continuous (fun x ↦ inner ℝ a (s x)) := continuous_const.inner hs.continuous
+  have hqc : Continuous (fun x ↦ inner ℝ a (q x)) := continuous_const.inner hq.continuous
+  have hsg : ∀ᶠ x in 𝓝 p, 0 < inner ℝ a (s x) := (isOpen_lt continuous_const hsc).mem_nhds hpos
+  have hqg : ∀ᶠ x in 𝓝 p, 0 < inner ℝ a (q x) :=
+    (isOpen_lt continuous_const hqc).mem_nhds (by change 0 < inner ℝ a (q p); rwa [hap])
+  have hpg : ∀ᶠ x in 𝓝 p, ‖P x - P p‖ < 1 :=
+    (hP.continuous.sub continuous_const).norm.continuousAt.eventually_lt_const (by simp)
+  let B := U ∩ {x | 0 < inner ℝ a (s x)} ∩ {x | 0 < inner ℝ a (q x)}
+  have hB : B ∈ 𝓝 p := Filter.inter_mem (Filter.inter_mem hU hsg) hqg
+  obtain ⟨χ, _, hχ⟩ := (SmoothBumpFunction.nhds_basis_tsupport (I := I) p).mem_iff.mp hB
+  let K := tsupport (χ : M → ℝ)
+  let g (x : M) := (1 - χ x) • s x + χ x • q x
+  have hg : ContMDiff I 𝓘(ℝ, E N) ∞ g :=
+    ((((show ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun _ : M ↦ (1 : ℝ)) from contMDiff_const).sub
+      χ.contMDiff).smul hs).add (χ.contMDiff.smul hq)
+  have hoff : Set.EqOn g s Kᶜ := by
+    intro x hx
+    have h0 : χ x = 0 := by
+      by_contra hn
+      exact hx (subset_closure (show x ∈ support (χ : M → ℝ) from hn))
+    simp [g, h0]
+  have hgs (x : M) (hx : x ∈ K) : 0 < inner ℝ a (g x) := by
+    have hxB := hχ hx
+    change 0 < inner ℝ a ((1 - χ x) • s x + χ x • q x)
+    rw [inner_add_right, real_inner_smul_right, real_inner_smul_right]
+    by_cases hz : χ x = 0
+    · simpa [hz] using hxB.1.2
+    · exact add_pos_of_nonneg_of_pos
+        (mul_nonneg (sub_nonneg.mpr χ.le_one) hxB.1.2.le)
+        (mul_pos (lt_of_le_of_ne χ.nonneg hz.symm) hxB.2)
+  have hskip (x : M) (hz : s x = 0) : x ∉ K := by
+    intro hx
+    have h := (hχ hx).1.2
+    simpa only [hz, inner_zero_right, lt_self_iff_false] using h
+  refine ⟨g, K, hg, fun x ↦ (ν x).add_mem ((ν x).smul_mem _ (hsν x))
+    ((ν x).smul_mem _ (hqν x)), χ.hasCompactSupport, fun x hx ↦ (hχ hx).1.1, hoff, ?_, ?_, ?_⟩
+  · intro x
+    by_cases hx : x ∈ K
+    · refine ⟨fun h ↦ False.elim ?_, fun h ↦ False.elim (hskip x h hx)⟩
+      have hpos' := hgs x hx
+      simpa only [h, inner_zero_right, lt_self_iff_false] using hpos'
+    · rw [hoff hx]
+  · intro x hx
+    have hKclosed : IsClosed K := isClosed_closure
+    exact (hKclosed.isOpen_compl.mem_nhds (hskip x hx)).mono fun y hy ↦ hoff hy
+  · filter_upwards [χ.eventuallyEq_one, hpg] with x hx hnorm
+    have hreverse : ‖P p - P x‖ < 1 := by rw [norm_sub_rev]; exact hnorm
+    refine ⟨nearby_planeProjection_bijective _ _ hreverse, ?_⟩
+    change χ x = 1 at hx
+    simp [g, hx, q, P, a]
+
+open Filter Function Set Topology Manifold in
+open scoped ContDiff in
+/-- Implant a radius-three disk correction into any prescribed neighborhood.
+On the entire material chart it is exactly the scaled coordinate formula;
+outside a compact subset it vanishes. All points of the model disk have
+actual inverse images in that subset. -/
+theorem exists_smooth_disk_insertion_chart {n : ℕ} {M Y : Type*} [TopologicalSpace M]
+    [T2Space M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] (p : M) (O : Set M) (hO : O ∈ 𝓝 p)
+    (B : E n → Y) (hB : ContDiff ℝ ∞ B) (hzero : ∀ u, 3 ≤ ‖u‖ → B u = 0) :
+    let φ := extChartAt 𝓘(ℝ,E n) p
+    ∃ (r : ℝ) (K : Set M) (g : M → Y), 0 < r ∧ IsCompact K ∧ K ⊆ O ∧ K ⊆ φ.source ∧
+      ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,Y) ∞ g ∧ Set.EqOn g 0 Kᶜ ∧
+      (∀ x ∈ φ.source, g x = B (r⁻¹ • (φ x - φ p))) ∧
+      ∀ u : E n, ‖u‖ ≤ 3 →
+        φ.symm (φ p + r • u) ∈ K ∧ φ (φ.symm (φ p + r • u)) = φ p + r • u := by
+  classical
+  intro φ
+  let I := 𝓘(ℝ,E n)
+  obtain ⟨χ,_,hχ⟩ := (SmoothBumpFunction.nhds_basis_tsupport (I := I) p).mem_iff.mp hO
+  let r : ℝ := χ.rIn / 4
+  have hr : 0 < r := div_pos χ.rIn_pos (by norm_num)
+  have hrad : r * 3 ≤ χ.rIn := by dsimp [r]; linarith [χ.rIn_pos]
+  let d (x : M) := r⁻¹ • (φ x - φ p)
+  let g (x : M) := χ x • B (d x)
+  let K := tsupport (χ : M → ℝ)
+  have hd : ContMDiffOn I 𝓘(ℝ,E n) ∞ d (chartAt (E n) p).source := by
+    intro x hx
+    apply ContMDiffAt.contMDiffWithinAt
+    exact (show ContMDiffAt I 𝓘(ℝ,ℝ) ∞ (fun _ : M ↦ r⁻¹) x from contMDiffAt_const).smul
+      ((contMDiffAt_extChartAt' (I := I) hx).sub contMDiffAt_const)
+  have hg : ContMDiff I 𝓘(ℝ,Y) ∞ g := χ.contMDiff_smul (hB.contMDiff.comp_contMDiffOn hd)
+  refine ⟨r,K,g,hr,χ.hasCompactSupport,hχ,χ.tsupport_subset_extChartAt_source,hg,?_,?_,?_⟩
+  · intro x hx
+    have h0 : χ x = 0 := by
+      by_contra hn
+      exact hx (subset_closure (show x ∈ support (χ : M → ℝ) from hn))
+    change χ x • B (d x) = 0
+    rw [h0,zero_smul]
+  · intro x hx
+    change χ x • B (d x) = B (d x)
+    by_cases h : ‖d x‖ ≤ 3
+    · have he : r • d x = φ x - φ p := by
+        change r • (r⁻¹ • (φ x - φ p)) = _
+        rw [smul_smul,mul_inv_cancel₀ hr.ne',one_smul]
+      have hdist : dist (φ x) (φ p) ≤ χ.rIn := by
+        rw [dist_eq_norm,← he,norm_smul,Real.norm_of_nonneg hr.le]
+        exact (mul_le_mul_of_nonneg_left h hr.le).trans hrad
+      rw [χ.one_of_dist_le hx hdist,one_smul]
+    · rw [hzero _ (le_of_not_ge h),smul_zero]
+  · intro u hu
+    let y := φ p + r • u
+    have hd' : dist y (φ p) ≤ χ.rIn := by
+      change dist (φ p + r • u) (φ p) ≤ χ.rIn
+      rw [dist_eq_norm,add_sub_cancel_left,norm_smul,Real.norm_of_nonneg hr.le]
+      exact (mul_le_mul_of_nonneg_left hu hr.le).trans hrad
+    have ht : y ∈ φ.target := χ.closedBall_subset
+      ⟨hd'.trans χ.rIn_lt_rOut.le,show y ∈ Set.range I from ⟨y,rfl⟩⟩
+    have hy := φ.right_inv ht
+    refine ⟨subset_closure (show φ.symm y ∈ support (χ : M → ℝ) from ?_),hy⟩
+    have hχ' : χ (φ.symm y) = 1 :=
+      χ.one_of_dist_le (φ.map_target ht) (by rw [hy]; exact hd')
+    exact hχ' ▸ one_ne_zero
+
+open Filter Function Set Topology Manifold in
+open scoped ContDiff in
+/-- Inside an arbitrarily small neighborhood of one actual zero, reverse both
+the unit normal and the first derivative of its perpendicular section. The
+section norm is preserved pointwise, including at all old zeros. The two
+modified columns stay in their original ambient plane at every base point. -/
+theorem exists_normal_single_zero_flip {n : ℕ} {M Y : Type*} [TopologicalSpace M]
+    [T2Space M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+    (P : M → Submodule ℝ Y) (N S : M → Y)
+    (hN : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,Y) ∞ N) (hS : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,Y) ∞ S)
+    (hNP : ∀ y, N y ∈ P y) (hSP : ∀ y, S y ∈ P y)
+    (hunit : ∀ y, ‖N y‖ = 1) (hperp : ∀ y, inner ℝ (N y) (S y) = 0)
+    (hfin : {y : M | S y = 0}.Finite) (p : M) (hp : S p = 0)
+    (O : Set M) (hO : O ∈ 𝓝 p) :
+    ∃ (N' S' : M → Y) (K : Set M), IsCompact K ∧ K ⊆ O ∧
+      ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,Y) ∞ N' ∧ ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,Y) ∞ S' ∧
+      (∀ y, N' y ∈ P y ∧ S' y ∈ P y ∧ ‖N' y‖ = 1 ∧
+        inner ℝ (N' y) (S' y) = 0 ∧ ‖S' y‖ = ‖S y‖) ∧
+      (∀ y ∉ K, N' y = N y ∧ S' y = S y) ∧
+      (∀ y, S y = 0 → y ≠ p → N' =ᶠ[𝓝 y] N ∧ S' =ᶠ[𝓝 y] S) ∧
+      N' p = -N p ∧ mvfderiv 𝓘(ℝ,E n) S' p = -mvfderiv 𝓘(ℝ,E n) S p := by
+  classical
+  let I := 𝓘(ℝ,E n)
+  let Z := {y : M | S y = 0} \ {p}
+  have hZ : Z.Finite := hfin.subset diff_subset
+  have hnot : p ∉ Z := fun h ↦ h.2 rfl
+  obtain ⟨χ,_,hχ⟩ := (SmoothBumpFunction.nhds_basis_tsupport (I := I) p).mem_iff.mp
+    (Filter.inter_mem hO (hZ.isClosed.isOpen_compl.mem_nhds hnot))
+  let K := tsupport (χ : M → ℝ)
+  let a (x : M) := ‖S x‖^2
+  let d (x : M) := a x + (χ x)^2
+  let c (x : M) := 1 - 2 * (χ x)^2 / d x
+  let b (x : M) := 2 * χ x / d x
+  let N' (x : M) := b x • S x + c x • N x
+  let S' (x : M) := c x • S x - (b x * a x) • N x
+  have ha : ContMDiff I 𝓘(ℝ,ℝ) ∞ a := (contDiff_norm_sq (𝕜 := ℝ)).comp_contMDiff hS
+  have hd : ContMDiff I 𝓘(ℝ,ℝ) ∞ d := ha.add (χ.contMDiff.pow 2)
+  have hKclosed : IsClosed K := isClosed_closure
+  have hχ0 (x : M) (hx : x ∉ K) : χ x = 0 := by
+    by_contra hn
+    exact hx (subset_closure (show x ∈ support (χ : M → ℝ) from hn))
+  have hcn (x : M) (hz : χ x = 0) : c x = 1 ∧ b x = 0 := by simp [c,b,hz]
+  have hcb (x : M) : ContMDiffAt I 𝓘(ℝ,ℝ) ∞ c x ∧ ContMDiffAt I 𝓘(ℝ,ℝ) ∞ b x := by
+    by_cases hx : x ∈ K
+    · have hdx : d x ≠ 0 := by
+        by_cases hz : S x = 0
+        · have hxp : x=p := by
+            by_contra hne
+            exact (hχ hx).2 ⟨hz,hne⟩
+          subst x
+          simp [d,a,hp,χ.eq_one]
+        · have hpos : 0 < ‖S x‖^2 := sq_pos_of_pos (norm_pos_iff.mpr hz)
+          exact (add_pos_of_pos_of_nonneg hpos (sq_nonneg _)).ne'
+      have hi : ContMDiffAt I 𝓘(ℝ,ℝ) ∞ (fun y ↦ (d y)⁻¹) x :=
+        ((contDiffAt_id (𝕜 := ℝ) (n := ∞) (x := d x)).inv hdx).comp_contMDiffAt (hd x)
+      have h2 : ContMDiffAt I 𝓘(ℝ,ℝ) ∞ (fun _ : M ↦ (2:ℝ)) x := contMDiffAt_const
+      constructor
+      · change ContMDiffAt I 𝓘(ℝ,ℝ) ∞ (fun y ↦ 1 - 2 * (χ y)^2 / d y) x
+        simp only [div_eq_mul_inv]
+        exact contMDiffAt_const.sub (((h2.mul (χ.contMDiffAt.pow 2))).mul hi)
+      · change ContMDiffAt I 𝓘(ℝ,ℝ) ∞ (fun y ↦ 2 * χ y / d y) x
+        simp only [div_eq_mul_inv]
+        exact (h2.mul χ.contMDiffAt).mul hi
+    · have hh : ∀ᶠ y in 𝓝 x, c y = 1 ∧ b y = 0 :=
+        (hKclosed.isOpen_compl.mem_nhds hx).mono (fun y hy ↦ hcn y (hχ0 y hy))
+      exact ⟨contMDiffAt_const.congr_of_eventuallyEq (hh.mono (fun _ h ↦ h.1)),
+        contMDiffAt_const.congr_of_eventuallyEq (hh.mono (fun _ h ↦ h.2))⟩
+  have hcs : ContMDiff I 𝓘(ℝ,ℝ) ∞ c := fun x ↦ (hcb x).1
+  have hbs : ContMDiff I 𝓘(ℝ,ℝ) ∞ b := fun x ↦ (hcb x).2
+  have hrot (x : M) : (c x)^2 + (b x)^2 * a x = 1 := by
+    by_cases hx : χ x = 0
+    · rw [(hcn x hx).1,(hcn x hx).2]; ring
+    · have hdx : d x ≠ 0 := (add_pos_of_nonneg_of_pos (sq_nonneg _) (sq_pos_of_ne_zero hx)).ne'
+      unfold c b
+      field_simp [hdx]
+      dsimp [d]
+      ring
+  have hnorm (x : M) :
+      ‖N' x‖=1 ∧ inner ℝ (N' x) (S' x)=0 ∧ ‖S' x‖=‖S x‖ := by
+    have hNN : inner ℝ (N x) (N x) = 1 := by rw [real_inner_self_eq_norm_sq,hunit]; norm_num
+    have hSS : inner ℝ (S x) (S x) = a x := real_inner_self_eq_norm_sq _
+    have hSN : inner ℝ (S x) (N x) = 0 := (real_inner_comm _ _).trans (hperp x)
+    have hN2 : ‖N' x‖^2 = 1 := by
+      rw [← real_inner_self_eq_norm_sq]
+      simp only [N',inner_add_left,inner_add_right,real_inner_smul_left,real_inner_smul_right,
+        hNN,hSS,hperp,hSN,mul_zero,mul_one,add_zero,zero_add]
+      nlinarith only [hrot x]
+    have hS2 : ‖S' x‖^2 = ‖S x‖^2 := by
+      rw [← real_inner_self_eq_norm_sq (S' x)]
+      change inner ℝ (S' x) (S' x) = a x
+      simp only [S',inner_sub_left,inner_sub_right,real_inner_smul_left,real_inner_smul_right,
+        hNN,hSS,hperp,hSN,mul_zero,mul_one,zero_sub,sub_zero,mul_neg,sub_neg_eq_add]
+      nlinarith only [congrArg (fun r : ℝ ↦ a x * r) (hrot x)]
+    refine ⟨by nlinarith only [hN2,norm_nonneg (N' x)],?_,
+      by nlinarith only [hS2,norm_nonneg (S' x),norm_nonneg (S x)]⟩
+    simp only [N',S',inner_add_left,inner_sub_right,real_inner_smul_left,real_inner_smul_right,
+      hNN,hSS,hperp,hSN,mul_zero,mul_one,zero_sub,sub_zero,mul_neg]
+    ring
+  have hoff (x : M) (hx : x ∉ K) : N' x=N x ∧ S' x=S x := by
+    obtain ⟨hc,hb⟩ := hcn x (hχ0 x hx)
+    simp [N',S',hc,hb]
+  have hcp : c p = -1 := by norm_num [c,d,a,hp,χ.eq_one]
+  have hap : a p = 0 := by simp [a,hp]
+  have hda : mvfderiv I a p = 0 := by
+    change mvfderiv I ((fun y : Y ↦ ‖y‖^2) ∘ S) p = 0
+    have hy : ContMDiff 𝓘(ℝ,Y) 𝓘(ℝ,ℝ) ∞ (fun y : Y ↦ ‖y‖^2) :=
+      (contDiff_norm_sq (𝕜 := ℝ)).contMDiff
+    have hzero : mvfderiv 𝓘(ℝ,Y) (fun y : Y ↦ ‖y‖^2) (S p) = 0 := by
+      rw [hp,mvfderiv_eq_fderiv,fderiv_norm_sq_apply]
+      simp
+    rw [mvfderiv_comp p (hy.mdifferentiableAt (by simp)) (hS.mdifferentiableAt (by simp)),hzero]
+    simp
+  have hba : mvfderiv I (b*a) p = 0 := by
+    rw [mvfderiv_mul (hbs.mdifferentiableAt (by simp)) (ha.mdifferentiableAt (by simp)),hap,hda]
+    simp
+  refine ⟨N',S',K,χ.hasCompactSupport,fun x hx ↦ (hχ hx).1,
+    (hbs.smul hS).add (hcs.smul hN), (hcs.smul hS).sub ((hbs.mul ha).smul hN),?_,hoff,?_,?_,?_⟩
+  · intro y
+    exact ⟨(P y).add_mem ((P y).smul_mem _ (hSP y)) ((P y).smul_mem _ (hNP y)),
+      (P y).sub_mem ((P y).smul_mem _ (hSP y)) ((P y).smul_mem _ (hNP y)),hnorm y⟩
+  · intro y hy hne
+    have hnotK : y ∉ K := fun h ↦ (hχ h).2 ⟨hy,hne⟩
+    have hg := (hKclosed.isOpen_compl.mem_nhds hnotK).mono (fun z hz ↦ hoff z hz)
+    exact ⟨hg.mono (fun _ h ↦ h.1),hg.mono (fun _ h ↦ h.2)⟩
+  · simp [N',hp,hcp]
+  · change mvfderiv I (c • S - (b*a) • N) p = _
+    rw [mvfderiv_sub ((hcs.smul hS).mdifferentiableAt (by simp))
+        (((hbs.mul ha).smul hN).mdifferentiableAt (by simp)),
+      mvfderiv_smul (hcs.mdifferentiableAt (by simp)) (hS.mdifferentiableAt (by simp)),
+      mvfderiv_smul ((hbs.mul ha).mdifferentiableAt (by simp)) (hN.mdifferentiableAt (by simp)),
+      hp,hcp,hba]
+    simp [hap]
+
+open Filter Function Set Topology Manifold in
+open scoped ContDiff in
+/-- Simultaneously prescribe which of a finite set of normal zeros should
+have both distinguished columns reversed. All other zero jets agree with
+the original ones. Every local change is confined to the given open set. -/
+theorem exists_normal_finite_zero_flips {n : ℕ} {M Y : Type*} [TopologicalSpace M]
+    [T2Space M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [DecidableEq M]
+    (P : M → Submodule ℝ Y) (N S : M → Y)
+    (hN : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,Y) ∞ N) (hS : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,Y) ∞ S)
+    (hNP : ∀ y, N y ∈ P y) (hSP : ∀ y, S y ∈ P y)
+    (hunit : ∀ y, ‖N y‖ = 1) (hperp : ∀ y, inner ℝ (N y) (S y) = 0)
+    (hfin : {y : M | S y = 0}.Finite) (O : Set M) (hO : IsOpen O)
+    (D : Finset M) (hD : ∀ x ∈ D, S x = 0 ∧ x ∈ O) :
+    ∃ (N' S' : M → Y) (K : Set M), IsCompact K ∧ K ⊆ O ∧
+      ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,Y) ∞ N' ∧ ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,Y) ∞ S' ∧
+      (∀ y, N' y ∈ P y ∧ S' y ∈ P y ∧ ‖N' y‖=1 ∧
+        inner ℝ (N' y) (S' y)=0 ∧ ‖S' y‖=‖S y‖) ∧
+      (∀ y ∉ K, N' y=N y ∧ S' y=S y) ∧
+      (∀ y, S y=0 → y ∉ D → N' =ᶠ[𝓝 y] N ∧ S' =ᶠ[𝓝 y] S) ∧
+      ∀ y ∈ D, N' y = -N y ∧ mvfderiv 𝓘(ℝ,E n) S' y = -mvfderiv 𝓘(ℝ,E n) S y := by
+  classical
+  let I := 𝓘(ℝ,E n)
+  have hder {F G : M → Y} {y : M} (h : F =ᶠ[𝓝 y] G) :
+      mvfderiv I F y = mvfderiv I G y := by
+    ext v
+    exact congrArg (fun A : TangentSpace I y →L[ℝ] TangentSpace 𝓘(ℝ,Y) (F y) ↦
+      NormedSpace.fromTangentSpace (𝕜 := ℝ) (F y) (A v)) (h.mfderiv_eq (I := I) (I' := 𝓘(ℝ,Y)))
+  induction D using Finset.induction_on with
+  | empty =>
+    exact ⟨N,S,∅,isCompact_empty,empty_subset O,hN,hS,fun y ↦
+      ⟨hNP y,hSP y,hunit y,hperp y,rfl⟩,fun _ _ ↦ ⟨rfl,rfl⟩,
+      fun _ _ _ ↦ ⟨Filter.EventuallyEq.rfl,Filter.EventuallyEq.rfl⟩,by simp⟩
+  | @insert p D hpD ih =>
+    obtain ⟨F,G,K,hK,hKO,hF,hG,hFG,hoff,hgerm,hjets⟩ :=
+      ih (fun y hy ↦ hD y (Finset.mem_insert_of_mem hy))
+    have hz (y : M) : G y=0 ↔ S y=0 := by
+      calc
+        G y=0 ↔ ‖G y‖=0 := norm_eq_zero.symm
+        _ ↔ ‖S y‖=0 := by rw [(hFG y).2.2.2.2]
+        _ ↔ S y=0 := norm_eq_zero
+    have hGfin : {y : M | G y=0}.Finite := by simpa only [hz] using hfin
+    obtain ⟨hp0,hpO⟩ := hD p (Finset.mem_insert_self _ _)
+    obtain ⟨J,H,L,hL,hLO,hJ,hH,hJH,hoff',hgerm',hpN,hpS⟩ :=
+      exists_normal_single_zero_flip P F G hF hG (fun y ↦ (hFG y).1)
+        (fun y ↦ (hFG y).2.1) (fun y ↦ (hFG y).2.2.1) (fun y ↦ (hFG y).2.2.2.1)
+        hGfin p ((hz p).mpr hp0) O (hO.mem_nhds hpO)
+    refine ⟨J,H,K∪L,hK.union hL,union_subset hKO hLO,hJ,hH,?_,?_,?_,?_⟩
+    · intro y
+      obtain ⟨hyJ,hyH,hn,ho,he⟩ := hJH y
+      exact ⟨hyJ,hyH,hn,ho,he.trans (hFG y).2.2.2.2⟩
+    · intro y hy
+      have h₁ := hoff y (fun h ↦ hy (Or.inl h))
+      have h₂ := hoff' y (fun h ↦ hy (Or.inr h))
+      exact ⟨h₂.1.trans h₁.1,h₂.2.trans h₁.2⟩
+    · intro y hy hd
+      have hne : y ≠ p := fun h ↦ hd (Finset.mem_insert.mpr (Or.inl h))
+      have hg := hgerm y hy (fun h ↦ hd (Finset.mem_insert_of_mem h))
+      have hj := hgerm' y ((hz y).mpr hy) hne
+      exact ⟨hj.1.trans hg.1,hj.2.trans hg.2⟩
+    · intro y hy
+      rcases Finset.mem_insert.mp hy with he | he
+      · subst y
+        have hg := hgerm p hp0 hpD
+        exact ⟨hpN.trans (congrArg Neg.neg hg.1.self_of_nhds),
+          hpS.trans (congrArg Neg.neg (hder hg.2))⟩
+      · have hne : y ≠ p := fun heq ↦ hpD (heq ▸ he)
+        have hg := hgerm' y ((hz y).mpr (hD y hy).1) hne
+        exact ⟨hg.1.self_of_nhds.trans (hjets y he).1,(hder hg.2).trans (hjets y he).2⟩
 
 end CriticalEmbedding.Reference

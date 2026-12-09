@@ -786,3 +786,440 @@ theorem even_normalEulerNumberOn_of_selfTransverse_immersion
 end NormalZeroParity
 
 end CriticalEmbedding.Reference
+
+namespace CriticalEmbedding.Reference
+
+section NormalHomotopyOrientation
+
+open Function
+
+variable {n : ℕ} {M W : Type*}
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+  [TopologicalSpace W] [ChartedSpace (E 1) W] [IsManifold 𝓘(ℝ, E 1) ∞ W]
+
+local notation "IM" => 𝓘(ℝ, E n)
+local notation "IW" => 𝓘(ℝ, E 1)
+local notation "IT" => (𝓘(ℝ, ℝ)).prod IM
+
+/-- Orient a tangent vector to the homotopy's regular zero curve using the actual
+immersion derivative and the actual derivative of the homotopy. -/
+noncomputable def normalHomotopyOrientation (f : M → E (2*n)) (G : ℝ × M → E (2*n))
+    (j : W → ℝ × M) (p : TangentBundle IW W) : ℤ :=
+  let x := (j p.1).2
+  NewBatch10.relativeKernelOrientation
+    ((EuclideanSpace.basisFun (Fin n) ℝ).toBasis.map
+      (tangentSpaceCastModel IM x).symm.toLinearEquiv)
+    (mvfderiv IM f x).toLinearMap (mvfderiv IT G (j p.1)).toLinearMap
+    (mfderiv IW IT j p.1 p.2)
+
+theorem normalHomotopyOrientation_sign_scale (f : M → E (2*n)) (G : ℝ × M → E (2*n))
+    (j : W → ℝ × M) (hr : ∀ w, (mvfderiv IT G (j w)).toLinearMap.range =
+      (mvfderiv IM f (j w).2).toLinearMap.rangeᗮ)
+    (hj : ∀ w, Injective (mfderiv IW IT j w) ∧ (mfderiv IW IT j w).toLinearMap.range =
+      (mvfderiv IT G (j w)).toLinearMap.ker) (w : W) (v : TangentSpace IW w) (hv : v ≠ 0) :
+    (normalHomotopyOrientation f G j ⟨w,v⟩ = 1 ∨ normalHomotopyOrientation f G j ⟨w,v⟩ = -1) ∧
+      ∀ a : ℝ, normalHomotopyOrientation f G j ⟨w,a • v⟩ =
+        (SignType.sign a : ℤ) * normalHomotopyOrientation f G j ⟨w,v⟩ := by
+  let b := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis.map
+    (tangentSpaceCastModel IM (j w).2).symm.toLinearEquiv
+  have hk : mfderiv IW IT j w v ∈ (mvfderiv IT G (j w)).toLinearMap.ker :=
+    (hj w).2.le ⟨v,rfl⟩
+  have hne : mfderiv IW IT j w v ≠ 0 := fun h ↦ hv ((hj w).1 (h.trans (map_zero _).symm))
+  have h := NewBatch10.relativeKernelOrientation_properties b _ _ _ (hr w) hk hne
+  refine ⟨h.1,fun a ↦ ?_⟩
+  simpa only [normalHomotopyOrientation, map_smul] using h.2.2.1 a
+
+private theorem continuous_mvfderiv_apply_tangentBundle
+    {D H Y : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ D H}
+    {P : Type*} [TopologicalSpace P] [ChartedSpace H P] [IsManifold I ∞ P]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] (g : P → Y)
+    (hg : ContMDiff I 𝓘(ℝ,Y) ∞ g) :
+    Continuous (fun p : TangentBundle I P ↦ mvfderiv I g p.1 p.2) :=
+  (continuous_snd.comp (tangentBundleModelSpaceHomeomorph 𝓘(ℝ,Y)).continuous).comp
+    (hg.continuous_tangentMap (by simp))
+
+/-- The two material bases follow the same local frame. Its changes have positive
+squared determinant, so the fiberwise orientation is continuous on the punctured
+tangent bundle even when the material manifold is nonorientable. -/
+theorem continuousOn_normalHomotopyOrientation (f : M → E (2*n)) (G : ℝ × M → E (2*n))
+    (j : W → ℝ × M) (hf : ContMDiff IM 𝓘(ℝ,E (2*n)) ∞ f)
+    (hG : ContMDiff IT 𝓘(ℝ,E (2*n)) ∞ G) (hj : ContMDiff IW IT ∞ j)
+    (hr : ∀ w, (mvfderiv IT G (j w)).toLinearMap.range =
+      (mvfderiv IM f (j w).2).toLinearMap.rangeᗮ)
+    (hk : ∀ w, Injective (mfderiv IW IT j w) ∧ (mfderiv IW IT j w).toLinearMap.range =
+      (mvfderiv IT G (j w)).toLinearMap.ker) :
+    ContinuousOn (normalHomotopyOrientation f G j) {p : TangentBundle IW W | p.2 ≠ 0} := by
+  classical
+  let S : Set (TangentBundle IW W) := {p | p.2 ≠ 0}
+  let m (p : TangentBundle IW W) : M := (j p.1).2
+  have hm : Continuous m := hj.continuous.snd.comp
+    (FiberBundle.continuous_proj (E 1) (TangentSpace IW))
+  intro p hp
+  let e := trivializationAt (E n) (TangentSpace IM) (m p)
+  let U := m ⁻¹' e.baseSet
+  have hpU : p ∈ U := FiberBundle.mem_baseSet_trivializationAt' _
+  have hU : IsOpen U := e.open_baseSet.preimage hm
+  apply (continuousWithinAt_inter (s := S) (t := U) (hU.mem_nhds hpU)).mp
+  suffices hloc : ContinuousOn (normalHomotopyOrientation f G j) (S ∩ U) from hloc p ⟨hp,hpU⟩
+  rw [continuousOn_iff_continuous_restrict]
+  let X := ↥(S ∩ U)
+  let w (q : X) : W := q.val.1
+  let x (q : X) : M := (j (w q)).2
+  let t (q : X) : ℝ := (j (w q)).1
+  have hW : Continuous w := (FiberBundle.continuous_proj (E 1) (TangentSpace IW)).comp
+    continuous_subtype_val
+  have hx : Continuous x := hm.comp continuous_subtype_val
+  have ht : Continuous t := hj.continuous.fst.comp hW
+  let C (q : X) := (e.continuousLinearEquivAt ℝ (x q) q.property.2).toLinearEquiv
+  let P (q : X) := (LinearEquiv.refl ℝ ℝ).prodCongr (C q)
+  let A (q : X) := (mvfderiv IM f (x q)).toLinearMap.comp (C q).symm.toLinearMap
+  let L (q : X) := (mvfderiv IT G (j (w q))).toLinearMap.comp (P q).symm.toLinearMap
+  let d (q : X) := mfderiv IW IT j (w q) q.val.2
+  let τ (q : X) := P q (d q)
+  let b := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+  have rangeA (q : X) : (A q).range = (mvfderiv IM f (x q)).toLinearMap.range := by
+    ext y
+    constructor
+    · rintro ⟨v,rfl⟩
+      exact ⟨(C q).symm v,rfl⟩
+    · rintro ⟨v,rfl⟩
+      exact ⟨C q v,congrArg (mvfderiv IM f (x q)) ((C q).symm_apply_apply v)⟩
+  have rangeL (q : X) : (L q).range = (mvfderiv IT G (j (w q))).toLinearMap.range := by
+    ext y
+    constructor
+    · rintro ⟨v,rfl⟩
+      exact ⟨(P q).symm v,rfl⟩
+    · rintro ⟨v,rfl⟩
+      exact ⟨P q v,congrArg (mvfderiv IT G (j (w q))) ((P q).symm_apply_apply v)⟩
+  have hR (q : X) : (L q).range = (A q).rangeᗮ := by rw [rangeL,rangeA,hr]
+  have hK (q : X) : L q (τ q) = 0 := by
+    change mvfderiv IT G (j (w q)) ((P q).symm (P q (d q))) = 0
+    rw [LinearEquiv.symm_apply_apply]
+    exact (hk (w q)).2.le ⟨q.val.2,rfl⟩
+  have hne (q : X) : τ q ≠ 0 := by
+    intro h
+    have h' : d q = 0 := (P q).injective (h.trans (map_zero _).symm)
+    exact q.property.1 ((hk (w q)).1 (h'.trans (map_zero _).symm))
+  have hd : Continuous (fun q : X ↦ tangentMap IW IT j q.val) :=
+    (hj.continuous_tangentMap (by simp)).comp continuous_subtype_val
+  let R := equivTangentBundleProd 𝓘(ℝ,ℝ) ℝ IM M
+  have hsplit : Continuous R :=
+    (contMDiff_equivTangentBundleProd (I := 𝓘(ℝ,ℝ)) (I' := IM) (n := 0)).continuous
+  have hjoin : Continuous R.symm :=
+    (contMDiff_equivTangentBundleProd_symm (I := 𝓘(ℝ,ℝ)) (I' := IM) (n := 0)).continuous
+  have hτt : Continuous (fun q : X ↦ (τ q).1) :=
+    (continuous_snd.comp (tangentBundleModelSpaceHomeomorph 𝓘(ℝ,ℝ)).continuous).comp
+      (hsplit.comp hd).fst
+  have hτu : Continuous (fun q : X ↦ (τ q).2) := by
+    change Continuous (fun q : X ↦ (e (R (tangentMap IW IT j q.val)).2).2)
+    exact continuous_snd.comp (e.continuousOn.comp_continuous (hsplit.comp hd).snd
+      (fun q ↦ e.mem_source.mpr q.property.2))
+  have hmaterial (v : E n) : Continuous (fun q : X ↦
+      (⟨x q,(C q).symm v⟩ : TangentBundle IM M)) := by
+    have h := e.continuousOn_symm.comp_continuous (hx.prodMk (continuous_const (y := v)))
+      (fun q ↦ e.mem_target.mpr q.property.2)
+    convert h using 1
+    funext q
+    exact (e.symm_apply_eq_mk_continuousLinearEquivAt_symm ℝ _ q.property.2 v).symm
+  have htime (s : ℝ) : Continuous (fun q : X ↦
+      (⟨t q,s⟩ : TangentBundle 𝓘(ℝ,ℝ) ℝ)) :=
+    (tangentBundleModelSpaceHomeomorph 𝓘(ℝ,ℝ)).symm.continuous.comp
+      (ht.prodMk continuous_const)
+  have hcol (s : ℝ) (v : E n) : Continuous (fun q : X ↦ L q (s,v)) :=
+    (continuous_mvfderiv_apply_tangentBundle G hG).comp
+      (hjoin.comp ((htime s).prodMk (hmaterial v)))
+  have h := (NewBatch10.relativeKernelOrientation_continuous b A L τ hτt
+    (fun k ↦ (b.coord k).continuous_of_finiteDimensional.comp hτu)
+    (hcol 1 0) (fun k ↦ (continuous_mvfderiv_apply_tangentBundle f hf).comp (hmaterial (b k)))
+    (fun k ↦ hcol 0 (b k)) hR hK hne).1
+  convert h using 1
+  funext q
+  let b₀ := b.map (tangentSpaceCastModel IM (x q)).symm.toLinearEquiv
+  have tr := NewBatch10.relativeKernelOrientation_reparametrize (C q) b₀
+    (mvfderiv IM f (x q)).toLinearMap (mvfderiv IT G (j (w q))).toLinearMap (d q)
+  exact tr.symm.trans ((NewBatch10.relativeKernelOrientation_properties b
+    (A q) (L q) (τ q) (hR q) (hK q) (hne q)).2.1 (b₀.map (C q)))
+
+/-- On a constant end collar the positive-time tangent direction carries precisely
+the signed index of the spatial normal section. -/
+theorem normalHomotopyOrientation_at_collar (f s : M → E (2*n)) (G : ℝ × M → E (2*n))
+    (j : W → ℝ × M) (hs : ContMDiff IM 𝓘(ℝ,E (2*n)) ∞ s) (hj : ContMDiff IW IT ∞ j)
+    (w : W) (v : TangentSpace IW w)
+    (hnear : G =ᶠ[𝓝 (j w)] s ∘ Prod.snd)
+    (hr : (mvfderiv IT G (j w)).toLinearMap.range =
+      (mvfderiv IM f (j w).2).toLinearMap.rangeᗮ)
+    (hk : (mfderiv IW IT j w).toLinearMap.range = (mvfderiv IT G (j w)).toLinearMap.ker)
+    (hti : Injective (mvfderiv IW (Prod.fst ∘ j) w))
+    (htv : mvfderiv IW (Prod.fst ∘ j) w v = 1) :
+    normalHomotopyOrientation f G j ⟨w,v⟩ = normalZeroIndex f s (j w).2 := by
+  let B := (mvfderiv IM s (j w).2).toLinearMap
+  let L := (mvfderiv IT G (j w)).toLinearMap
+  let D := mfderiv IW IT j w
+  have hL (z : ℝ × TangentSpace IM (j w).2) : L z = B z.2 := by
+    change mvfderiv IT G (j w) z = mvfderiv IM s (j w).2 z.2
+    have heq : mvfderiv IT G (j w) = mvfderiv IT (s ∘ Prod.snd) (j w) := by
+      ext u
+      exact congrArg
+        (fun H : TangentSpace IT (j w) →L[ℝ] TangentSpace 𝓘(ℝ,E (2*n)) (G (j w)) ↦
+          (NormedSpace.fromTangentSpace (𝕜 := ℝ) (G (j w))) (H u))
+        (hnear.mfderiv_eq (I := IT) (I' := 𝓘(ℝ,E (2*n))))
+    rw [heq]
+    rw [mvfderiv_comp_apply (f := Prod.snd) (g := s) (j w)
+      (hs.mdifferentiableAt (by simp)) mdifferentiableAt_snd z, mfderiv_snd] <;> rfl
+  have ht (u : TangentSpace IW w) : mvfderiv IW (Prod.fst ∘ j) w u = (D u).1 := by
+    rw [mvfderiv_comp_apply (f := j) (g := Prod.fst) w mdifferentiableAt_fst
+      (hj.mdifferentiableAt (by simp)) u]
+    change mfderiv IT 𝓘(ℝ,ℝ) Prod.fst (j w) (D u) = _
+    rw [mfderiv_fst] <;> rfl
+  have hx : (1,0) ∈ L.ker := (hL (1,0)).trans B.map_zero
+  obtain ⟨u,hu⟩ := hk.ge hx
+  have huv : u = v := hti ((ht u).trans ((congrArg Prod.fst hu).trans htv.symm))
+  have hv : D v = (1,0) := huv ▸ hu
+  have hne : D v ≠ 0 := by rw [hv]; simp
+  let b := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis.map
+    (tangentSpaceCastModel IM (j w).2).symm.toLinearEquiv
+  have h := (NewBatch10.relativeKernelOrientation_properties b
+    (mvfderiv IM f (j w).2).toLinearMap L (D v) hr (hk.le ⟨v,rfl⟩) hne).2.2.2.2 B hL 1 hv
+  simpa only [sign_one, SignType.coe_one, one_mul] using h
+
+/-- Negating a transverse normal section multiplies its signed count by the
+parity sign of the dimension on every chosen set. -/
+theorem normalEulerNumberOn_neg (f s : M → E (2*n)) (hs : ContMDiff IM 𝓘(ℝ,E (2*n)) ∞ s)
+    (hreg : ∀ x, s x = 0 → (mvfderiv IM s x).toLinearMap.range =
+      (mvfderiv IM f x).toLinearMap.rangeᗮ)
+    (C : Set M) (hfin : {x : M | s x = 0}.Finite)
+    (hneg : {x : M | -s x = 0}.Finite) :
+    normalEulerNumberOn f (fun x ↦ -s x) C hneg = (-1 : ℤ)^n * normalEulerNumberOn f s C hfin := by
+  classical
+  let Z := {x : M | x ∈ C ∧ s x = 0}
+  have hz : {x : M | x ∈ C ∧ -s x = 0} = Z := by ext x; simp [Z]
+  unfold normalEulerNumberOn
+  simp only [hz, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro x hx
+  have h₀ : x ∈ Z := by simpa only [Set.Finite.mem_toFinset] using hx
+  let b := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis.map
+    (tangentSpaceCastModel IM x).symm.toLinearEquiv
+  change NewBatch10.relativeZeroIndex b (mvfderiv IM f x).toLinearMap
+    (mvfderiv IM (fun y ↦ -s y) x).toLinearMap = _
+  rw [mvfderiv_neg]
+  exact (NewBatch10.relativeZeroIndex_properties b _ _ (hreg x h₀.2)).2.2.2.2
+
+open NewBatch10 GlobalEmbedding.Paper
+
+/-- The signed count of the transverse zeros of two normal sections agrees on
+every clopen part of the source. The homotopy, its zero curve, and the orientation
+are constructed from the given immersion and its two end sections. -/
+theorem normalEulerNumberOn_eq_of_transverse_normal_sections [T2Space M] [CompactSpace M]
+    (f s₀ s₁ : M → E (2*n)) (hf : ContMDiff IM 𝓘(ℝ,E (2*n)) ∞ f)
+    (hi : ∀ x, Injective (mfderiv IM 𝓘(ℝ,E (2*n)) f x))
+    (hs₀ : ContMDiff IM 𝓘(ℝ,E (2*n)) ∞ s₀) (hs₁ : ContMDiff IM 𝓘(ℝ,E (2*n)) ∞ s₁)
+    (hν₀ : ∀ x, s₀ x ∈ normalSpace (I := IM) f x)
+    (hν₁ : ∀ x, s₁ x ∈ normalSpace (I := IM) f x)
+    (hr₀ : ∀ x, s₀ x = 0 → (mvfderiv IM s₀ x).toLinearMap.range = normalSpace (I := IM) f x)
+    (hr₁ : ∀ x, s₁ x = 0 → (mvfderiv IM s₁ x).toLinearMap.range = normalSpace (I := IM) f x)
+    (h₀ : {x : M | s₀ x = 0}.Finite) (h₁ : {x : M | s₁ x = 0}.Finite)
+    (C : Set M) (hC : IsClopen C) :
+    normalEulerNumberOn f s₀ C h₀ = normalEulerNumberOn f s₁ C h₁ := by
+  classical
+  let Y := E (2*n)
+  let K := Phase1.KernelAtlasModel Y (StrongDual ℝ (E n))
+  let ν (x : M) := ↥(normalSpace (I := IM) f x)
+  let p := Phase1.immersionNormalPrebundle (I := IM) f hf hi
+  let _ := p.totalSpaceTopology
+  let _ := p.toFiberBundle
+  let _ := p.toVectorBundle
+  let _ : p.IsContMDiff IM ∞ := Phase1.immersionNormalPrebundle_isContMDiff (I := IM) f hf hi
+  let _ := p.contMDiffVectorBundle (n := ∞) IM
+  obtain ⟨G,hG,hν,hleft,hright,hreg⟩ := exists_transverse_normal_homotopy (I := IM) f hf hi
+    s₀ s₁ hs₀ hs₁ hν₀ hν₁ hr₀ hr₁
+  let S (t : ℝ) (x : M) : ν x := ⟨G (t,x),hν t x⟩
+  let σ (q : ℝ × M) : TotalSpace K ν := TotalSpace.mk' K q.2 (S q.1 q.2)
+  have hσ : ContMDiff IT (IM.prod 𝓘(ℝ,K)) ∞ σ :=
+    contMDiff_normalLift_of_contMDiff (n := n) (J := IT) f hf hi Prod.snd contMDiff_snd
+      G hG (fun q ↦ hν q.1 q.2)
+  have htInc := contMDiff_normalTotalInclusion (n := n) f hf hi
+  have hinc : ContMDiff (IM.prod 𝓘(ℝ,K)) 𝓘(ℝ,Y) ∞ (fun z : TotalSpace K ν ↦ (z.2 : Y)) :=
+    fun z ↦ (Bundle.contMDiffAt_totalSpace.mp (htInc z)).2
+  have hrS (t : ℝ) (x : M) (hz : S t x = 0)
+      (e : Trivialization K (TotalSpace.proj : TotalSpace K ν → M))
+      [MemTrivializationAtlas e] (he : x ∈ e.baseSet) :
+      Surjective ((e.symmL ℝ x).comp (mvfderiv IT (fun q ↦ (e (σ q)).2) (t,x))) := by
+    let D := (e.symmL ℝ x).comp (mvfderiv IT (fun q ↦ (e (σ q)).2) (t,x))
+    have hD : mvfderiv IT G (t,x) = (normalSpace (I := IM) f x).subtypeL.comp D :=
+      mvfderiv_bundleMap_apply_at_param_zero (I := IM) (IY := IT) (F := K) (E := ν)
+        (Z := Y) (y := (t,x)) e (fun y ↦ (normalSpace (I := IM) f y).subtypeL) σ he hz
+        (hσ.mdifferentiableAt (by simp)) ((hinc (TotalSpace.mk' K x (0 : ν x))).mdifferentiableAt
+          (by simp))
+    intro z
+    have hz' : G (t,x) = 0 := congrArg (fun u : ν x ↦ (u : Y)) hz
+    have hv : (z : Y) ∈ (mvfderiv IT G (t,x)).toLinearMap.range :=
+      (hreg t x hz').ge z.property
+    obtain ⟨v,hv⟩ := hv
+    exact ⟨v,Subtype.ext ((DFunLike.congr_fun hD v).symm.trans hv)⟩
+  let Z : Set (ℝ × M) := {q | S q.1 q.2 = 0}
+  let j : ↥Z → ℝ × M := Subtype.val
+  let T : ↥Z → ℝ := Prod.fst ∘ j
+  have hZ (q : ℝ × M) : q ∈ Z ↔ G q = 0 :=
+    ⟨congrArg (fun u : ν q.2 ↦ (u : Y)),Subtype.ext⟩
+  have hZclosed : IsClosed Z := by
+    have e : Z = G ⁻¹' ({0} : Set Y) := Set.ext hZ
+    rw [e]
+    exact isClosed_singleton.preimage hG.continuous
+  obtain ⟨cs,hm,hj,hk,hT,hregT⟩ :=
+    exists_normal_homotopy_zero_set_manifold_with_regular_time_ends f hf hi S hσ hrS
+      (fun x ↦ ⟨s₀ x,hν₀ x⟩) (fun x ↦ ⟨s₁ x,hν₁ x⟩)
+      (fun t ht ↦ funext fun x ↦ Subtype.ext (hleft t ht x))
+      (fun t ht ↦ funext fun x ↦ Subtype.ext (hright t ht x))
+  letI : ChartedSpace (E 1) ↥Z := cs
+  letI : IsManifold IW ∞ ↥Z := hm
+  let o := normalHomotopyOrientation f G j
+  have hR (w : ↥Z) : (mvfderiv IT G (j w)).toLinearMap.range =
+      (mvfderiv IM f (j w).2).toLinearMap.rangeᗮ := hreg _ _ ((hZ _).mp w.property)
+  have ho := continuousOn_normalHomotopyOrientation f G j hf hG hj hR hk
+  have hs := normalHomotopyOrientation_sign_scale f G j hR hk
+  have hcompact : IsCompact (T ⁻¹' Icc (0:ℝ) 1) := by
+    have he : T ⁻¹' Icc (0:ℝ) 1 = j ⁻¹' (Icc (0:ℝ) 1 ×ˢ (Set.univ : Set M)) := by
+      ext w
+      exact ⟨fun h ↦ ⟨h,mem_univ _⟩,And.left⟩
+    rw [he]
+    exact hZclosed.isClosedEmbedding_subtypeVal.isCompact_preimage (isCompact_Icc.prod isCompact_univ)
+  have hne (w : ↥Z) (ht : T w=0 ∨ T w=1) : mvfderiv IW T w ≠ 0 := by
+    obtain ⟨v,hv⟩ := (hregT w ht).2 1
+    intro h
+    rw [h] at hv
+    exact zero_ne_one hv
+  let label (w : ↥Z) : Bool := if (j w).2 ∈ C then true else false
+  have hlabel : Continuous label := by
+    apply continuous_iff_continuousAt.mpr
+    intro w
+    have hmat : Continuous (fun b : ↥Z ↦ (j b).2) := hj.continuous.snd
+    by_cases h : (j w).2 ∈ C
+    · apply continuousAt_const.congr_of_eventuallyEq (f := fun _ ↦ true)
+      filter_upwards [hmat.continuousAt.preimage_mem_nhds (hC.isOpen.mem_nhds h)] with u hu
+      simp [label,hu]
+    · apply continuousAt_const.congr_of_eventuallyEq (f := fun _ ↦ false)
+      filter_upwards [hmat.continuousAt.preimage_mem_nhds (hC.isClosed.isOpen_compl.mem_nhds h)]
+        with u hu
+      simp [label,show (j u).2 ∉ C from hu]
+  obtain ⟨hL,hRgt,hdir,hbalance⟩ := finite_signed_endpoint_levels_of_compact_regular_interval_by_label
+    T hT hne hcompact o ho (fun w v hv ↦ (hs w v hv).1)
+      (fun w a v _ hv ↦ (hs w v hv).2 a) label hlabel
+  letI := hL.fintype
+  letI := hRgt.fintype
+  obtain ⟨u₀,u₁,hu₀,hu₁⟩ := hdir
+  have endSum (t : ℝ) (s : M → Y) (hs' : ContMDiff IM 𝓘(ℝ,Y) ∞ s)
+      (hfinite : {x : M | s x=0}.Finite) [Fintype ↥(T ⁻¹' ({t} : Set ℝ))]
+      (u : ∀ z : ↥(T ⁻¹' ({t} : Set ℝ)), TangentSpace IW z.val)
+      (hu : ∀ z, mvfderiv IW T z.val (u z) = 1) (ht : t=0 ∨ t=1)
+      (hc : ∀ x, G (t,x)=s x)
+      (hnear : ∀ w : ↥Z, T w=t → G =ᶠ[𝓝 (j w)] s ∘ Prod.snd) :
+      (∑ z : ↥(T ⁻¹' ({t} : Set ℝ)), if label z.val = true then o ⟨z.val,u z⟩ else 0) =
+        normalEulerNumberOn f s C hfinite := by
+    rw [← Finset.sum_filter]
+    unfold normalEulerNumberOn
+    apply Finset.sum_bij (fun z _ ↦ (j z.val).2)
+    · intro z hz
+      have hlabel' := (Finset.mem_filter.mp hz).2
+      have hmem : (j z.val).2 ∈ C := by simpa [label] using hlabel'
+      have ht' : (j z.val).1 = t := z.property
+      have hz' : G ((j z.val).1,(j z.val).2) = 0 := (hZ _).mp z.val.property
+      rw [ht',hc] at hz'
+      exact Set.Finite.mem_toFinset.mpr ⟨hmem,hz'⟩
+    · intro a _ b _ hab
+      apply Subtype.ext
+      apply Subtype.ext
+      exact Prod.ext ((show T a.val = t from a.property).trans (show T b.val = t from b.property).symm) hab
+    · intro x hx
+      obtain ⟨hxC,hx0⟩ := Set.Finite.mem_toFinset.mp hx
+      let w : ↥Z := ⟨(t,x),(hZ _).mpr ((hc x).trans hx0)⟩
+      let z : ↥(T ⁻¹' ({t} : Set ℝ)) := ⟨w,rfl⟩
+      refine ⟨z,Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_⟩,rfl⟩
+      change (if x ∈ C then true else false) = true
+      simp [hxC]
+    · intro z _
+      have hzt : T z.val = t := z.property
+      have hend : T z.val = 0 ∨ T z.val = 1 :=
+        ht.elim (fun h ↦ Or.inl (hzt.trans h)) (fun h ↦ Or.inr (hzt.trans h))
+      exact normalHomotopyOrientation_at_collar f s G j hs' hj z.val (u z)
+        (hnear _ hzt) (hR _) (hk _).2 (hregT _ hend).1 (hu z)
+  have hl := endSum 0 s₀ hs₀ h₀ u₀ hu₀ (Or.inl rfl) (hleft 0 (by norm_num)) (by
+    intro w hw
+    have h : (j w).1 < 1/6 := by change T w < 1/6; rw [hw]; norm_num
+    filter_upwards [continuous_fst.continuousAt.preimage_mem_nhds (Iio_mem_nhds h)] with q hq
+    exact hleft q.1 hq.le q.2)
+  have hr := endSum 1 s₁ hs₁ h₁ u₁ hu₁ (Or.inr rfl) (hright 1 (by norm_num)) (by
+    intro w hw
+    have h : (5/6:ℝ) < (j w).1 := by change 5/6 < T w; rw [hw]; norm_num
+    filter_upwards [continuous_fst.continuousAt.preimage_mem_nhds (Ioi_mem_nhds h)] with q hq
+    exact hright q.1 hq.le q.2)
+  exact hl.symm.trans ((hbalance u₀ u₁ hu₀ hu₁ true).trans hr)
+
+/-- In odd dimension every transverse section of the normal bundle of a compact
+immersion has signed count zero on each clopen part, including each component. -/
+theorem normalEulerNumberOn_eq_zero_of_odd [T2Space M] [CompactSpace M] (hn : Odd n)
+    (f s : M → E (2*n)) (hf : ContMDiff IM 𝓘(ℝ,E (2*n)) ∞ f)
+    (hi : ∀ x, Injective (mfderiv IM 𝓘(ℝ,E (2*n)) f x))
+    (hs : ContMDiff IM 𝓘(ℝ,E (2*n)) ∞ s) (hν : ∀ x, s x ∈ normalSpace (I := IM) f x)
+    (hr : ∀ x, s x = 0 → (mvfderiv IM s x).toLinearMap.range = normalSpace (I := IM) f x)
+    (hfin : {x : M | s x=0}.Finite) (C : Set M) (hC : IsClopen C) :
+    normalEulerNumberOn f s C hfin = 0 := by
+  have hneg : {x : M | -s x = 0}.Finite := by simpa using hfin
+  have hreg (x : M) (hx : -s x = 0) :
+      (mvfderiv IM (fun y ↦ -s y) x).toLinearMap.range = normalSpace (I := IM) f x := by
+    rw [← hr x (neg_eq_zero.mp hx), mvfderiv_neg]
+    ext y
+    constructor
+    · rintro ⟨v,rfl⟩
+      exact ⟨-v,map_neg _ v⟩
+    · rintro ⟨v,rfl⟩
+      refine ⟨-v,?_⟩
+      change -(mvfderiv IM s x (-v)) = _
+      rw [map_neg,neg_neg]
+  have eqn := normalEulerNumberOn_eq_of_transverse_normal_sections f s (fun y ↦ -s y) hf hi
+    hs hs.neg hν (fun x ↦ (normalSpace (I := IM) f x).neg_mem (hν x)) hr hreg hfin hneg C hC
+  rw [normalEulerNumberOn_neg f s hs hr C hfin hneg,hn.neg_one_pow,neg_one_mul] at eqn
+  omega
+
+/-- A vanishing signed count gives a pairing of the actual positive and negative
+normal zeros in the chosen set. Restricting to one component keeps both
+members of every pair in that component. -/
+theorem normalZeroIndex_matching_of_zero_Euler (f s : M → E (2*n))
+    (hr : ∀ x, s x = 0 → (mvfderiv IM s x).toLinearMap.range = normalSpace (I := IM) f x)
+    (hfin : {x : M | s x=0}.Finite) (C : Set M) (h : normalEulerNumberOn f s C hfin = 0) :
+    Nonempty (↥{x : M | (x ∈ C ∧ s x = 0) ∧ normalZeroIndex f s x = 1} ≃
+      ↥{x : M | (x ∈ C ∧ s x = 0) ∧ normalZeroIndex f s x = -1}) := by
+  classical
+  let Z := {x : M | x ∈ C ∧ s x = 0}
+  have hZ : Z.Finite := hfin.subset (fun _ hx ↦ hx.2)
+  let I := normalZeroIndex f s
+  let P := hZ.toFinset.filter (fun x ↦ I x = 1)
+  let N := hZ.toFinset.filter (fun x ↦ ¬ I x = 1)
+  have hp (x : M) : x ∈ P ↔ x ∈ Z ∧ I x = 1 := by
+    simp only [P, Finset.mem_filter, Set.Finite.mem_toFinset]
+  have hn (x : M) : x ∈ N ↔ x ∈ Z ∧ I x = -1 := by
+    simp only [N, Finset.mem_filter, Set.Finite.mem_toFinset]
+    constructor
+    · rintro ⟨hx,hx'⟩
+      exact ⟨hx,(normalZeroIndex_sign f s x (hr x hx.2)).resolve_left hx'⟩
+    · rintro ⟨hx,hx'⟩
+      exact ⟨hx,by rw [hx']; decide⟩
+  have hsplit : (∑ x ∈ P, I x) + ∑ x ∈ N, I x = 0 :=
+    (Finset.sum_filter_add_sum_filter_not hZ.toFinset (fun x ↦ I x = 1) I).trans h
+  have hP : (∑ x ∈ P, I x) = (P.card : ℤ) := by
+    calc
+      _ = ∑ _x ∈ P, (1:ℤ) := Finset.sum_congr rfl fun x hx ↦ ((hp x).mp hx).2
+      _ = _ := by simp
+  have hN : (∑ x ∈ N, I x) = -(N.card : ℤ) := by
+    calc
+      _ = ∑ _x ∈ N, (-1:ℤ) := Finset.sum_congr rfl fun x hx ↦ ((hn x).mp hx).2
+      _ = _ := by simp
+  rw [hP,hN] at hsplit
+  have hcard : P.card = N.card := by omega
+  exact ⟨(Equiv.setCongr (Set.ext hp)).symm.trans
+    ((Finset.equivOfCardEq hcard).trans (Equiv.setCongr (Set.ext hn)))⟩
+
+end NormalHomotopyOrientation
+
+end CriticalEmbedding.Reference
