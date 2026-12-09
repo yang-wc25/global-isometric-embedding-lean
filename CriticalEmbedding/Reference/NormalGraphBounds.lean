@@ -2,6 +2,8 @@ import CriticalEmbedding.Reference.GraphSeed
 import CriticalEmbedding.Reference.Checks.Estimates
 import GlobalEmbedding.Paper.PositiveRootOrthonormalization
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
+import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+import Mathlib.Analysis.InnerProductSpace.Calculus
 
 /-!
 # Normal projection of all vertical coordinates of the actual graph
@@ -183,5 +185,193 @@ theorem normal_orthogonal_to_vertical_iff (T : V →L[ℝ] E q) (w : E (m+q)) :
     change inner ℝ (graphVerticalNormal T v) (graphLeft m q (z : E m)) = 0
     rw [inner_graphVerticalNormal_of_normal T hn]
     simp [graphRight_apply, graphLeft_apply, graphConcat_inner]
+
+end CriticalEmbedding.Reference
+
+namespace CriticalEmbedding.Reference
+open Filter Metric
+open scoped ContDiff Topology
+
+/-- The modification is constant on the exterior of the radius-three disk.
+Its radius-two core includes both distinguished equatorial preimages. -/
+def stableNormalCutoff (n : ℕ) : ContDiffBump (0 : E n) :=
+  ⟨2, 3, by norm_num, by norm_num⟩
+
+private theorem stableNormalCutoff_one {n : ℕ} {x : E n} (hx : ‖x‖ ≤ 2) :
+    stableNormalCutoff n x = 1 :=
+  (stableNormalCutoff n).one_of_mem_closedBall (by
+    simpa only [mem_closedBall, dist_zero_right, stableNormalCutoff] using hx)
+
+private theorem stableNormalDen_pos {n : ℕ} (x : E n) :
+    0 < ‖x‖ ^ 2 + (stableNormalCutoff n x) ^ 2 := by
+  by_cases h : x = 0
+  · subst x
+    rw [stableNormalCutoff_one (by simp)]
+    norm_num
+  · exact add_pos_of_pos_of_nonneg (sq_pos_of_pos (norm_pos_iff.mpr h)) (sq_nonneg _)
+
+/-- Stereographic modification in a trivialization of the stabilized normal
+bundle. The two coordinates are the old normal block and the added line. -/
+def stableNormalBubbleCoordinates {n : ℕ} (Q : E n ≃ₗᵢ[ℝ] E n) (x : E n) : E n × ℝ :=
+  let c := stableNormalCutoff n x
+  let d := ‖x‖ ^ 2 + c ^ 2
+  ((2*c/d) • Q x, (‖x‖ ^ 2 - c ^ 2)/d)
+
+theorem stableNormalBubbleCoordinates_smooth {n : ℕ} (Q : E n ≃ₗᵢ[ℝ] E n) :
+    ContDiff ℝ ∞ (stableNormalBubbleCoordinates Q) := by
+  have hc : ContDiff ℝ ∞ (fun x => stableNormalCutoff n x) := (stableNormalCutoff n).contDiff
+  have hd := contDiff_norm_sq (E := E n) (n := ∞) |>.add (hc.pow 2)
+  exact ((((contDiff_const.mul hc).div hd fun x => (stableNormalDen_pos x).ne').smul
+    Q.toContinuousLinearEquiv.toContinuousLinearMap.contDiff).prodMk
+    ((contDiff_norm_sq.sub (hc.pow 2)).div hd fun x => (stableNormalDen_pos x).ne')
+
+theorem stableNormalBubbleCoordinates_unit {n : ℕ} (Q : E n ≃ₗᵢ[ℝ] E n) (x : E n) :
+    ‖(stableNormalBubbleCoordinates Q x).1‖ ^ 2 +
+      (stableNormalBubbleCoordinates Q x).2 ^ 2 = 1 := by
+  unfold stableNormalBubbleCoordinates
+  simp only [norm_smul, Q.norm_map, Real.norm_eq_abs, mul_pow, sq_abs]
+  field_simp [(stableNormalDen_pos x).ne'] <;> ring
+
+theorem stableNormalBubbleCoordinates_exterior {n : ℕ} (Q : E n ≃ₗᵢ[ℝ] E n)
+    {x : E n} (hx : 3 ≤ ‖x‖) : stableNormalBubbleCoordinates Q x = (0, 1) := by
+  have hzero : stableNormalCutoff n x = 0 :=
+    (stableNormalCutoff n).zero_of_le_dist (by simpa [stableNormalCutoff] using hx)
+  have hpos : 0 < ‖x‖ := by linarith
+  simp [stableNormalBubbleCoordinates, hzero, (sq_pos_of_pos hpos).ne']
+
+/-- Every horizontal unit has exactly one preimage. Taking the two opposite
+units computes both zeros needed for the perpendicular-section modification. -/
+theorem stableNormalBubbleCoordinates_equator {n : ℕ} (Q : E n ≃ₗᵢ[ℝ] E n)
+    {a x : E n} (ha : ‖a‖ = 1) :
+    stableNormalBubbleCoordinates Q x = (a, 0) ↔ x = Q.symm a := by
+  constructor
+  · intro h
+    have hheight := congrArg Prod.snd h
+    change (‖x‖^2 - (stableNormalCutoff n x)^2) /
+      (‖x‖^2 + (stableNormalCutoff n x)^2) = 0 at hheight
+    have heq := (div_eq_iff (stableNormalDen_pos x).ne').mp hheight
+    have hsq : ‖x‖^2 = (stableNormalCutoff n x)^2 := by linarith
+    have hb : stableNormalCutoff n x ≤ 1 := (stableNormalCutoff n).le_one
+    have hnon := (stableNormalCutoff n).nonneg' x
+    have hbound := pow_le_pow_left₀ hnon hb 2
+    have hx : ‖x‖ ≤ 2 := by nlinarith [norm_nonneg x]
+    have hc := stableNormalCutoff_one hx
+    rw [hc] at hsq
+    have hcoord := congrArg Prod.fst h
+    change (2 * stableNormalCutoff n x /
+      (‖x‖ ^ 2 + (stableNormalCutoff n x)^2)) • Q x = a at hcoord
+    rw [hc, hsq] at hcoord
+    norm_num at hcoord
+    calc
+      x = Q.symm (Q x) := (Q.symm_apply_apply x).symm
+      _ = Q.symm a := congrArg Q.symm hcoord
+  · rintro rfl
+    have hx : ‖Q.symm a‖ = 1 := (Q.symm.norm_map a).trans ha
+    have hc := stableNormalCutoff_one (x := Q.symm a) (by linarith)
+    simp [stableNormalBubbleCoordinates, hc, hx, ha]
+    <;> norm_num
+
+/-- In the stereographic target chart the local disk map is literally the
+chosen orthogonal map. Its derivative controls each preimage with its sign. -/
+def stableNormalStereographicRead {n : ℕ} (p : E n × ℝ) : E n :=
+  (1 - p.2)⁻¹ • p.1
+
+theorem stableNormalBubble_read {n : ℕ} (Q : E n ≃ₗᵢ[ℝ] E n)
+    {x : E n} (hx : ‖x‖ ≤ 2) :
+    stableNormalStereographicRead (stableNormalBubbleCoordinates Q x) = Q x := by
+  have hc := stableNormalCutoff_one hx
+  have hd : (‖x‖ ^ 2 + 1) ≠ 0 := by positivity
+  have he : 1 - (‖x‖ ^ 2 - 1)/(‖x‖ ^ 2 + 1) = 2/(‖x‖ ^ 2 + 1) := by
+    field_simp <;> ring
+  simp only [stableNormalStereographicRead, stableNormalBubbleCoordinates, hc, one_pow,
+    mul_one, he, smul_smul]
+  rw [inv_mul_cancel₀ (div_ne_zero (by norm_num) hd), one_smul]
+
+theorem stableNormalBubble_chartDerivative {n : ℕ} (Q : E n ≃ₗᵢ[ℝ] E n)
+    {x : E n} (hx : ‖x‖ < 2) :
+    fderiv ℝ (stableNormalStereographicRead ∘ stableNormalBubbleCoordinates Q) x =
+      Q.toContinuousLinearEquiv.toContinuousLinearMap := by
+  have heq : (stableNormalStereographicRead ∘ stableNormalBubbleCoordinates Q) =ᶠ[𝓝 x] Q := by
+    filter_upwards [continuous_norm.continuousAt.eventually_lt_const hx] with y hy
+    exact stableNormalBubble_read Q hy.le
+  rw [heq.fderiv_eq]
+  exact Q.toContinuousLinearEquiv.toContinuousLinearMap.fderiv
+
+/-- The actual unit field in the Euclidean stabilization. -/
+def stableNormalBubble {n : ℕ} (Q : E n ≃ₗᵢ[ℝ] E n) (e : E 1) (x : E n) : E (n+1) :=
+  let p := stableNormalBubbleCoordinates Q x
+  graphConcat n 1 (p.1, p.2 • e)
+
+theorem stableNormalBubble_unit {n : ℕ} (Q : E n ≃ₗᵢ[ℝ] E n)
+    (e : E 1) (he : ‖e‖ = 1) (x : E n) : ‖stableNormalBubble Q e x‖ = 1 := by
+  have h : ‖stableNormalBubble Q e x‖^2 = 1 := by
+    unfold stableNormalBubble
+    rw [graphConcat_norm_sq, norm_smul, he, mul_one, Real.norm_eq_abs, sq_abs]
+    exact stableNormalBubbleCoordinates_unit Q x
+  nlinarith [norm_nonneg (stableNormalBubble Q e x)]
+
+end CriticalEmbedding.Reference
+
+namespace CriticalEmbedding.Reference
+
+open Filter Topology in
+/-- In a disk chart, projecting the old unit vector to the perpendicular of
+a moving unit normal gives zeros precisely over the two poles. At the positive
+pole its derivative is the negative of the normal derivative. At the negative
+pole it is that derivative itself. -/
+theorem normal_projection_pole_jets {X Y : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+    (a : Y) (ha : ‖a‖ = 1) {N : X → Y} {x : X} {L : X →L[ℝ] Y}
+    (hN : HasFDerivAt N L x) (hunit : ∀ᶠ y in 𝓝 x, ‖N y‖ = 1) :
+    let w (y : X) := a - inner ℝ a (N y) • N y
+    (w x = 0 ↔ N x = a ∨ N x = -a) ∧
+      (N x = a → HasFDerivAt w (-L) x) ∧
+      (N x = -a → HasFDerivAt w L x) := by
+  intro w
+  have hnx := hunit.self_of_nhds
+  have hzeros : w x = 0 ↔ N x = a ∨ N x = -a := by
+    constructor
+    · intro hz
+      have he : a = inner ℝ a (N x) • N x := sub_eq_zero.mp hz
+      have hm : |inner ℝ a (N x)| = 1 := by
+        simpa only [norm_smul, Real.norm_eq_abs, hnx, mul_one, ha] using (congrArg norm he).symm
+      by_cases hc : 0 ≤ inner ℝ a (N x)
+      · rw [abs_of_nonneg hc] at hm
+        left
+        simpa only [hm, one_smul] using he.symm
+      · rw [abs_of_neg (lt_of_not_ge hc)] at hm
+        have hm' : inner ℝ a (N x) = -1 := by linarith
+        have he' : a = -N x := by simpa only [hm', neg_one_smul] using he
+        exact Or.inr (by rw [he', neg_neg])
+    · rintro (hx | hx) <;> simp [w, hx, real_inner_self_eq_norm_sq, ha]
+  have hsq : (fun y ↦ ‖N y‖ ^ 2) =ᶠ[𝓝 x] (fun _ ↦ (1 : ℝ)) :=
+    hunit.mono fun y hy ↦ by simp [hy]
+  have hdouble : 2 • (innerSL ℝ (N x)).comp L = 0 :=
+    hN.norm_sq.fderiv.symm.trans (hsq.fderiv_eq.trans (fderiv_const_apply (𝕜 := ℝ) (x := x) 1))
+  have horth (u : X) : inner ℝ (N x) (L u) = 0 := by
+    rw [two_smul] at hdouble
+    have hh := DFunLike.congr_fun hdouble u
+    change inner ℝ (N x) (L u) + inner ℝ (N x) (L u) = (0 : ℝ) at hh
+    linarith
+  have hpole (t : ℝ) (ht : t ≠ 0) (hx : N x = t • a) :
+      HasFDerivAt w (-(t • L)) x := by
+    have hmap : (innerSL ℝ a).comp L = 0 := by
+      ext u
+      have h := horth u
+      rw [hx, real_inner_smul_left] at h
+      exact (mul_eq_zero.mp h).resolve_left ht
+    have hφ : HasFDerivAt (fun y ↦ inner ℝ a (N y)) 0 x := by
+      rw [← hmap]
+      exact (innerSL ℝ a).hasFDerivAt.comp x hN
+    have hvalue : inner ℝ a (N x) = t := by
+      rw [hx, real_inner_smul_right, real_inner_self_eq_norm_sq, ha]
+      ring
+    simpa only [w, Pi.smul_apply, hvalue, ContinuousLinearMap.zero_smulRight, add_zero]
+      using (hφ.smul hN).const_sub a
+  refine ⟨hzeros, ?_, ?_⟩
+  · intro hx
+    simpa only [one_smul] using hpole 1 one_ne_zero (by simpa using hx)
+  · intro hx
+    simpa only [neg_one_smul, neg_neg] using hpole (-1) (by norm_num) (by simpa using hx)
 
 end CriticalEmbedding.Reference
