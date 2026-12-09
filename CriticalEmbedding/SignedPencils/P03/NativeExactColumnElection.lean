@@ -163,14 +163,14 @@ theorem ae_native_exact_columns
   have hseed (a : Marks) (ha : a∈K) := native_original_compression_seed D raw z b m ρ θ d ds δ C code
     lo hi ε sf hr T i primal slow F a (hKT ha) (by simpa only [same a ha] using seed a ha)
   have hr₀ := native_finite_acceleration_chart D z T i
-  apply ae_original_spray_exact_columns (IY := ISlow) τ hτ hn hJ K hK f Prod.fst R χ A hf hinj
+  apply ae_original_spray_exact_columns_of_range (IY := ISlow) τ hτ hn hJ K hK f Prod.fst R χ A hf hinj
     contMDiff_fst hR hRs hχ hA hnA henergy slow (nativeFiniteAccelerationRows z) (nativeFiniteMarkedAngle z)
     (fun _ => fourHarmonicAccelerationColumn) (fun a ha => hr₀.1 a (hKT ha)) sm
     (fun j k => (hr₀.2.1 j k).mono hKT) (fun a ha => hr₀.2.2.1 a (hKT ha))
     (fun a ha j => by rw [same a ha]; exact plateau a ha j)
     (fun a ha j => by simpa only [same a ha] using rank a ha j)
     coord db (Rows T i) (H.frame i) (fun a ha => (H.full_kernel i a (hKT ha)).1)
-    (fun a ha => (H.full_kernel i a (hKT ha)).2.1) β mask hp fee er hZ hY
+    β mask hp fee er hZ hY
     (native_material_mark_dimension (n := n) hdim).le le_rfl (T.U i) (T.openU i) hKU
     (H.frame_smooth i) hβ hm hseed hΩ
   intro k
