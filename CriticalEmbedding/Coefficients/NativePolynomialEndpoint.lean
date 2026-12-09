@@ -51,10 +51,11 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
 
-variable (b : Module.Basis (Fin n) ℝ E₀) (D : NativeInventory I₀ M n pos)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+  (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (sf : OldLine n → M → ℝ) (ds : RetainedSite n (D.beforePulse+1) → M → ℝ)
-  {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := E₀) f)
+  {lo hi : ℝ} {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
 
 local notation "G" => (Probe D.atlas → ℝ)
 local notation "Marks" => PaidMark n M lo hi
@@ -63,17 +64,29 @@ local notation "Nrm" => normalSpace (I := I₀) f
 
 /-- The true normal compression, prior to restricting it to the current
 held kernel. Both frequencies of the actual integer angles are evaluated. -/
-def residual (k : Marks) : Old k.1 →L[ℝ] Nrm k.1 :=
+def residual (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+    (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+    (sf : OldLine n → M → ℝ) (ds : RetainedSite n (D.beforePulse+1) → M → ℝ)
+    (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (k : PaidMark n M lo hi) :
+    VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) k.1 →L[ℝ]
+      normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f k.1 :=
   (originalFourierResidual D raw z sf ds k.1 (fun _ => (seed.normalColumn k.1).toLinearMap) k.2.1).toContinuousLinearMap
 
-def chartResidual (c : M) (y : Lifts) : Y →L[ℝ] Amb :=
+def chartResidual (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+    (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+    (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+    (sf : OldLine n → M → ℝ) (ds : RetainedSite n (D.beforePulse+1) → M → ℝ)
+    (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (c : M)
+    (y : HeldChartMark (CriticalEmbedding.E n) (n/20)) : StressCoordinateModel n →L[ℝ] ReferenceAmbient n :=
   ∑ i : OldLine n, (chartOptionalRow D raw z sf ds b c i y).smulRight
     (seed.columns ((extChartAt I₀ c).symm y.1) (integerEnergyValue z.oldRows (fun j => (y.2.1 j:Real.Angle)) i))
 
 theorem chartResidual_smooth (hf : ∀ i, ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hflag : ∀ j, ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (sf j)) (hsite : ∀ j, ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (ds j))
     (c : M) (v : Fin (n/20) → ℝ) (s : Icc lo hi) :
-    ContDiffAt ℝ ∞ (chartResidual b D raw z sf ds seed c) (extChartAt I₀ c c,v,s.val) := by
+    ContDiffAt ℝ ∞ (chartResidual b D raw z sf ds seed c :
+      HeldChartMark (CriticalEmbedding.E n) (n/20) → StressCoordinateModel n →L[ℝ] ReferenceAmbient n)
+      (extChartAt I₀ c c,v,s.val) := by
   let y : Lifts := (extChartAt I₀ c c,v,s.val)
   let e := extChartAt I₀ c
   have hy := e.map_source (mem_extChartAt_source (I := I₀) c)
@@ -146,8 +159,11 @@ local notation "Res" => residual D raw z sf ds seed
 
 /-- The actual polynomial field is expressed by common fixed angular
 samples of one smooth operator on the original stress bundle. -/
-def polynomial (F : ∀ k : Marks, Old k.1 →L[ℝ] Nrm k.1)
-    (t : Finset Angles) (c : t → Freq →₀ ℂ) (k : Marks) : G →L[ℝ] Amb :=
+def polynomial (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+    {lo hi : ℝ} {f : M → ReferenceAmbient n}
+    (F : ∀ k : PaidMark n M lo hi, Old k.1 →L[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f k.1)
+    (t : Finset (Torus (n/20))) (c : t → Frequency (n/20) →₀ ℂ) (k : PaidMark n M lo hi) :
+    (Probe D.atlas → ℝ) →L[ℝ] ReferenceAmbient n :=
   ∑ i : t, realPolynomial (c i) k.2.1 • shadow D f F (k.1,i.val,k.2.2)
 
 theorem polynomial_normal (F : ∀ k : Marks, Old k.1 →L[ℝ] Nrm k.1)
@@ -158,8 +174,11 @@ theorem polynomial_normal (F : ∀ k : Marks, Old k.1 →L[ℝ] Nrm k.1)
 
 /-- Adjacent charts describe the same actual field. The chart formula
 uses real representatives only for the finitely many fixed sample angles. -/
-def chartPolynomial (A : M → Lifts → Y →L[ℝ] Amb) (c₀ : M) (t : Finset Angles) (c : t → Freq →₀ ℂ)
-    (y : Lifts) : G →L[ℝ] Amb :=
+def chartPolynomial (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+    (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+    (A : M → HeldChartMark (CriticalEmbedding.E n) (n/20) → StressCoordinateModel n →L[ℝ] ReferenceAmbient n)
+    (c₀ : M) (t : Finset (Torus (n/20))) (c : t → Frequency (n/20) →₀ ℂ)
+    (y : HeldChartMark (CriticalEmbedding.E n) (n/20)) : (Probe D.atlas → ℝ) →L[ℝ] ReferenceAmbient n :=
   ∑ i : t, realPolynomial (c i) (fun j => (y.2.1 j:Real.Angle)) •
     (A c₀ (y.1,(fun j => (i.val j).toReal),y.2.2)).comp (displayed b D c₀ y.1)
 
@@ -178,7 +197,8 @@ theorem chartPolynomial_smooth (A : M → Lifts → Y →L[ℝ] Amb)
 
 theorem chartPolynomial_original (F : ∀ k : Marks, Old k.1 →L[ℝ] Nrm k.1) (A : M → Lifts → Y →L[ℝ] Amb)
     (link : ∀ (c x : M) (hx : x∈(extChartAt I₀ c).source) (v : Fin (n/20) → ℝ) (s : Icc lo hi) (Q : Y),
-      A c (extChartAt I₀ c x,v,s.val) Q=(F (x,(fun i => (v i:Real.Angle)),s) (originalStressFrame b c x hx Q):Amb))
+      A c (extChartAt I₀ c x,v,s.val) Q=(F (x,(fun i => (v i:Real.Angle)),s)
+        (originalStressFrame (I := 𝓘(ℝ,CriticalEmbedding.E n)) b c x hx Q):Amb))
     (c₀ x : M) (hx : x∈(extChartAt I₀ c₀).source) (v : Fin (n/20) → ℝ) (s : Icc lo hi)
     (t : Finset Angles) (c : t → Freq →₀ ℂ) :
     chartPolynomial b D A c₀ t c (extChartAt I₀ c₀ x,v,s.val)=polynomial D F t c (x,(fun j => (v j:Real.Angle)),s) := by

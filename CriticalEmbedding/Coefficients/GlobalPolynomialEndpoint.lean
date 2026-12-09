@@ -316,6 +316,38 @@ theorem elect_uniform_endpoint (hn : 11≤n)
     (residual_shadow_continuous b D raw z sf ds seed hf hflag hsite)
   exact ⟨⟨F,A,t,c,μ,hμ,smooth,link,onto⟩⟩
 
+/-- One coupling realizes the mixed kernel geometry and a global polynomial
+endpoint with its coefficient charts on the same reference seed. -/
+theorem choose_mixed_uniform_endpoint (hn : 11≤n)
+    (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hflag : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hcut : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (d i))
+    (hfRef : ContMDiff I₀ 𝓘(ℝ,Amb) ∞ f)
+    (inj : ∀ x,Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x))
+    (full : NativeMainlineWindow D raw z m ρ sf θ d ds b g lo hi δ C code) (upper : ℝ) (hu : 0<upper) :
+    ∃ e ∈ Ioo 0 upper, ∃ κ : ℝ, 0<κ ∧
+      NativeMainlineGeometry D raw z m ρ sf θ d ds b g lo hi δ C code e κ ∧
+      (∀ mark : Marks,
+        NativeExactHeldAt D raw z m ρ θ d ds b g δ C code e mark ∧
+        NativeBasicRankAt D raw b mark.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code e mark) ∧
+        RewrittenPrefix.PlateauDirections D.atlas b mark.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code e mark) ∧
+        NativeStress.OriginalComplexDirections D b mark.1
+          (NativeStress.nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code e mark)) ∧
+      InstalledMixedFrames D raw z sf ds b m ρ θ d lo hi δ C code seed e ∧
+      KernelTransport.ActualKernelComparison b g D raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) e ∧
+      Nonempty (UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code e (lo := lo) (hi := hi)) := by
+  have basic := NativeMainlineWindow.basic D raw z m ρ sf θ d ds b g lo hi δ C code full
+  have held := NativeBasicRankWindow.exact_held D raw z m ρ sf θ d ds b g lo hi δ C code basic
+  obtain ⟨a,ha,endpoint⟩ := elect_uniform_endpoint b D raw z sf ds seed m ρ θ d δ C code g
+    hn hf hflag hsite hcut hfRef inj held
+  obtain ⟨e,he,κ,hκ,geometry,marks,mixed,kernel⟩ := NativeMainlineWindow.choose_mixed_kernel_complex
+    D raw z sf ds b m ρ θ d g lo hi δ C code seed (by omega : 4≤n) hf hcut full (min upper a) (lt_min hu ha)
+  exact ⟨e,⟨he.1,he.2.trans_le (min_le_left _ _)⟩,κ,hκ,geometry,marks,mixed,kernel,
+    endpoint e ⟨he.1,he.2.le.trans (min_le_right _ _)⟩⟩
+
+#print axioms choose_mixed_uniform_endpoint
+
 /-- Elect the original normal sphere seed and then a uniform enlarged
 endpoint for each sufficiently small positive coupling. The original
 reference map remains unchanged throughout. -/
