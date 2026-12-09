@@ -148,8 +148,7 @@ theorem registered_prepaid_smooth_installed_sampling {pos : 0<n}
       ∀ (color : Site → Color) (target : Site → Fin s) (assign : Fin 2 → Quints n → Option Color)
         (η : Site → M → ℝ), (∀ a, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (η a)) →
       ∀ atMark : Z → Eu n, ContinuousOn atMark K →
-        MapsTo atMark K w.domain → MapsTo atMark K w.observations →
-        MapsTo w.point w.domain e.target →
+        MapsTo (w.point ∘ atMark) K e.target → MapsTo atMark K w.observations →
       let field := affineGlobalField A f₀ (params t)
       let baseline := fundedBaselineFields ord numbers input field mark banks
       let layout := fullPositionMeasuringLayout mark.name color target assign
@@ -189,12 +188,14 @@ theorem registered_prepaid_smooth_installed_sampling {pos : 0<n}
   · intro B C₀ C₁ C₂ C₃ hB h₀ h₁ h₂ h₃
     exact registered_split_scale_reserve B C₀ C₁ C₂ C₃ ηcol hB h₀ h₁ h₂ h₃ hηcol
   · intro w f rows base slots ord numbers input A params f₀ hf₀ t mark banks e chart
-      color target assign η smoothEta atMark hpos within observed into
+      color target assign η smoothEta atMark hpos chartMarks observed
       field baseline layout frame P first columns actual
-    have hsub : atMark '' K⊆w.domain := image_subset_iff.mpr within
+    have inChart : MapsTo w.point (atMark '' K) e.target := by
+      rintro _ ⟨z,hz,rfl⟩
+      exact chartMarks hz
     obtain ⟨r,hr,hreal⟩ := registered_projected_reference_uniform j w f rows base slots ord numbers input A params f₀ hf₀ t
       mark banks b e chart color target assign η smoothEta (atMark '' K) (hK.image_of_continuousOn hpos)
-      hsub into δ hδ T
+      inChart δ hδ T
     refine ⟨r,hr,?_⟩
     intro i z hz D diff values derivatives ε hε J Ω₀ Ω₁ initial history hist hJ price
       hresidual small y point σ hσ sign' hsign
@@ -245,8 +246,7 @@ theorem registered_prepaid_smooth_installed_sampling_with_radial_section_bound {
       ∀ (color : Site → Color) (target : Site → Fin s) (assign : Fin 2 → Quints n → Option Color)
         (η : Site → M → ℝ), (∀ a, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (η a)) →
       ∀ atMark : Z → Eu n, ContinuousOn atMark K →
-        MapsTo atMark K w.domain → MapsTo atMark K w.observations →
-        MapsTo w.point w.domain e.target →
+        MapsTo (w.point ∘ atMark) K e.target → MapsTo atMark K w.observations →
       let field := affineGlobalField A f₀ (params t)
       let baseline := fundedBaselineFields ord numbers input field mark banks
       let layout := fullPositionMeasuringLayout mark.name color target assign
@@ -294,12 +294,14 @@ theorem registered_prepaid_smooth_installed_sampling_with_radial_section_bound {
   · intro B C₀ C₁ C₂ C₃ hB h₀ h₁ h₂ h₃
     exact registered_split_scale_reserve B C₀ C₁ C₂ C₃ ηcol hB h₀ h₁ h₂ h₃ hηcol
   · intro w f rows base slots ord numbers input A params f₀ hf₀ t mark banks e chart
-      color target assign η smoothEta atMark hpos within observed into
+      color target assign η smoothEta atMark hpos chartMarks observed
       field baseline layout frame P first columns actual
-    have hsub : atMark '' K⊆w.domain := image_subset_iff.mpr within
+    have inChart : MapsTo w.point (atMark '' K) e.target := by
+      rintro _ ⟨z,hz,rfl⟩
+      exact chartMarks hz
     obtain ⟨r,hr,hreal⟩ := registered_projected_reference_uniform j w f rows base slots ord numbers input A params f₀ hf₀ t
       mark banks b e chart color target assign η smoothEta (atMark '' K) (hK.image_of_continuousOn hpos)
-      hsub into δ hδ T
+      inChart δ hδ T
     refine ⟨r,hr,?_⟩
     intro i z hz D diff values derivatives ε hε J Ω₀ Ω₁ initial history hist hJ price
       hresidual small y point

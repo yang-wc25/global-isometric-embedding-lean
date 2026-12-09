@@ -165,8 +165,9 @@ theorem elect_registered_smooth_native_anchor_with_radial_section_bound {pos : 0
 
 end Elected
 
-/-- Choose one coupling radius for the registered reference. The later shape inputs
-supply the window strength and the ordinary cutoffs at every sampled material point. -/
+/-- Choose one coupling radius from the actual marked points in the chart. The later
+shape inputs supply the window domain, strength and ordinary cutoffs; continuity
+of the original point map supplies the local chart neighborhood. -/
 theorem registered_projected_reference_uniform {pos : 0<n} (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
     (w : Window Reg Lab Donor Copy n d p) (f : OldFrame n p q) (rows : OrdinaryFramePosition f → Fin m)
     (base : Recipe M m k) (slots : Fin m → Fin s) (ord : Fin v ≃ PhysicalRegisterNames n W)
@@ -177,8 +178,7 @@ theorem registered_projected_reference_uniform {pos : 0<n} (j : S ≃ₗ[ℝ] Sy
     (b : Basis (Fin n) ℝ (Eu n)) (e : OpenPartialHomeomorph M (Eu n)) (chart : e ∈ IsManifold.maximalAtlas IM ∞ M)
     (color : Site → Color) (target : Site → Fin s) (assign : Fin 2 → Quints n → Option Color)
     (η : Site → M → ℝ) (smoothEta : ∀ a, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (η a))
-    (K : Set (Eu n)) (compact : IsCompact K) (within : K ⊆ w.domain)
-    (into : MapsTo w.point w.domain e.target)
+    (K : Set (Eu n)) (compact : IsCompact K) (chartMarks : MapsTo w.point K e.target)
     (δ : ℝ) (positive : 0 < δ) (T : Eu q →L[ℝ] F) :
     let G := affineGlobalField A f₀ (params t)
     let baseline := fundedBaselineFields ord numbers input G mark banks
@@ -216,7 +216,7 @@ theorem registered_projected_reference_uniform {pos : 0<n} (j : S ≃ₗ[ℝ] Sy
       (e.open_target.mem_nhds hx)).differentiableAt (by simp)
   have point : ContDiff ℝ ∞ w.point := contDiff_const.add (contDiff_id.const_smul _)
   obtain ⟨r,hr,ordinaryJets⟩ := coupledOrdinaryStress_uniform j f rows slots layout (fun i => η i ∘ e.symm)
-    (baseline ∘ e.symm) w.point point e.target K e.open_target compact (fun y hy => into (within hy))
+    (baseline ∘ e.symm) w.point point e.target K e.open_target compact chartMarks
     sel (contDiffOn_pi.mpr smooth) δ positive
   refine ⟨r,hr,?_⟩
   intro y hy ε hε J Ω₀ Ω₁ initial history hist hJ price budget seen
@@ -233,10 +233,12 @@ theorem registered_projected_reference_uniform {pos : 0<n} (j : S ≃ₗ[ℝ] Sy
   change DifferentiableAt ℝ (ordinary ε) y ∧ DifferentiableAt ℝ (ordinaryPhaseStress j f rows
     (fun i x => baseline (e.symm x) (slots i)) w.point) y ∧ _ at ho
   rw [← flat] at ho
+  have chartNear : ∀ᶠ z in 𝓝 y, w.point z ∈ e.target :=
+    (e.open_target.preimage point.continuous).mem_nhds (chartMarks hy)
   have diff : (fun z => total ε z - raw z) =ᶠ[𝓝 y] fun z => ordinary ε z - ordinary 0 z := by
-    filter_upwards [domain.mem_nhds (within hy)] with z hz
+    filter_upwards [domain.mem_nhds (hist.valid.observed seen), chartNear] with z hz hez
     have anchor : total 0 z = raw z := registeredReferenceShape_anchor j w f rows base slots ord numbers input
-      G mark banks b e layout η z hC (fun i => cutoff i z hz) (fun a => reg a _ (into hz))
+      G mark banks b e layout η z hC (fun i => cutoff i z hz) (fun a => reg a _ hez)
     rw [← anchor,split ε z hz,split 0 z hz]
     abel
   have hdiff : HasFDerivAt (fun z => total ε z - raw z)
@@ -284,8 +286,7 @@ theorem registered_native_installed_sampling_of_reference_error {pos : 0<n}
     (color : Site → Color) (target : Site → Fin s) (assign : Fin 2 → Quints n → Option Color)
     (η : Site → M → ℝ) (smoothEta : ∀ a, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (η a))
     (K : Set Z) (hK : IsCompact K) (atMark : Z → Eu n) (hpos : ContinuousOn atMark K)
-    (within : MapsTo atMark K w.domain) (observed : MapsTo atMark K w.observations)
-    (into : MapsTo w.point w.domain e.target)
+    (chartMarks : MapsTo (w.point ∘ atMark) K e.target) (observed : MapsTo atMark K w.observations)
     (T : Eu q →L[ℝ] F) (μ : K → ∀ d, Measure (NativeMarkSource 96 d)) (support : K → ∀ d, Set (NativeMarkSource 96 d)) :
     let G := affineGlobalField A f₀ (params t)
     let baseline := fundedBaselineFields ord numbers input G mark banks
@@ -315,9 +316,11 @@ theorem registered_native_installed_sampling_of_reference_error {pos : 0<n}
   obtain ⟨l,seed,hmark,centers,c,U,ρ,hρ,hcov,hnom⟩ := cover
   obtain ⟨δ,hδ,hprice⟩ := paid_jet_price ‖terminalTargetChange (S:=S) T‖ ‖terminalTensorStressRead (q:=q) j‖
     (ρ/2) (norm_nonneg _) (norm_nonneg _) (half_pos hρ)
-  have hsub : atMark '' K ⊆ w.domain := image_subset_iff.mpr within
+  have inChart : MapsTo w.point (atMark '' K) e.target := by
+    rintro _ ⟨z,hz,rfl⟩
+    exact chartMarks hz
   obtain ⟨r,hr,hreal⟩ := registered_projected_reference_uniform j w f rows base slots ord numbers input A params f₀ hf₀ t
-    mark banks b e chart color target assign η smoothEta (atMark '' K) (hK.image_of_continuousOn hpos) hsub into δ hδ T
+    mark banks b e chart color target assign η smoothEta (atMark '' K) (hK.image_of_continuousOn hpos) inChart δ hδ T
   refine ⟨l,seed,hmark,centers,c,U,ρ,δ,r,hρ,hδ,hr,hcov,?_⟩
   intro i
   obtain ⟨ho,hi,hscale,hconstant,hguard,huse⟩ := hnom i
@@ -356,8 +359,7 @@ theorem registered_native_installed_sampling {pos : 0<n}
     (color : Site → Color) (target : Site → Fin s) (assign : Fin 2 → Quints n → Option Color)
     (η : Site → M → ℝ) (smoothEta : ∀ a, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (η a))
     (K : Set Z) (hK : IsCompact K) (atMark : Z → Eu n) (hpos : ContinuousOn atMark K)
-    (within : MapsTo atMark K w.domain) (observed : MapsTo atMark K w.observations)
-    (into : MapsTo w.point w.domain e.target)
+    (chartMarks : MapsTo (w.point ∘ atMark) K e.target) (observed : MapsTo atMark K w.observations)
     (T : Eu q →L[ℝ] F) (μ : K → ∀ d, Measure (NativeMarkSource 96 d)) (support : K → ∀ d, Set (NativeMarkSource 96 d)) :
     let G := affineGlobalField A f₀ (params t)
     let baseline := fundedBaselineFields ord numbers input G mark banks
@@ -387,7 +389,7 @@ theorem registered_native_installed_sampling {pos : 0<n}
   intro G baseline layout frame anchor nominal nominalJet actual τ sign cover
   obtain ⟨l,seed,hmark,centers,c,U,ρ,δ,r,hρ,hδ,hr,hcov,hwork⟩ :=
     registered_native_installed_sampling_of_reference_error j metric w f rows base slots ord numbers input A params f₀ hf₀ t
-      mark banks b e chart color target assign η smoothEta K hK atMark hpos within observed into T μ support
+      mark banks b e chart color target assign η smoothEta K hK atMark hpos chartMarks observed T μ support
       nominal nominalJet τ sign cover
   refine ⟨l,seed,hmark,centers,c,U,ρ,δ,r,hρ,hδ,hr,hcov,?_⟩
   intro i
@@ -413,8 +415,7 @@ theorem registered_smooth_native_installed_sampling_of_reference_error {pos : 0<
     (color : Site → Color) (target : Site → Fin s) (assign : Fin 2 → Quints n → Option Color)
     (η : Site → M → ℝ) (smoothEta : ∀ a, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (η a))
     (K : Set Z) (hK : IsCompact K) (atMark : Z → Eu n) (hpos : ContinuousOn atMark K)
-    (within : MapsTo atMark K w.domain) (observed : MapsTo atMark K w.observations)
-    (into : MapsTo w.point w.domain e.target)
+    (chartMarks : MapsTo (w.point ∘ atMark) K e.target) (observed : MapsTo atMark K w.observations)
     (T : Eu q →L[ℝ] F) (μ : K → ∀ d, Measure (NativeMarkSource 96 d)) (support : K → ∀ d, Set (NativeMarkSource 96 d)) :
     let G := affineGlobalField A f₀ (params t)
     let baseline := fundedBaselineFields ord numbers input G mark banks
@@ -444,9 +445,11 @@ theorem registered_smooth_native_installed_sampling_of_reference_error {pos : 0<
   obtain ⟨l,seed,hmark,centers,c,U,ρ,hρ,hcov,hnom⟩ := cover
   obtain ⟨δ,hδ,hprice⟩ := paid_jet_price ‖terminalTargetChange (S:=S) T‖ ‖terminalTensorStressRead (q:=q) j‖
     (ρ/2) (norm_nonneg _) (norm_nonneg _) (half_pos hρ)
-  have hsub : atMark '' K ⊆ w.domain := image_subset_iff.mpr within
+  have inChart : MapsTo w.point (atMark '' K) e.target := by
+    rintro _ ⟨z,hz,rfl⟩
+    exact chartMarks hz
   obtain ⟨r,hr,hreal⟩ := registered_projected_reference_uniform j w f rows base slots ord numbers input A params f₀ hf₀ t
-    mark banks b e chart color target assign η smoothEta (atMark '' K) (hK.image_of_continuousOn hpos) hsub into δ hδ T
+    mark banks b e chart color target assign η smoothEta (atMark '' K) (hK.image_of_continuousOn hpos) inChart δ hδ T
   refine ⟨l,seed,hmark,centers,c,U,ρ,δ,r,hρ,hδ,hr,hcov,?_⟩
   intro i
   obtain ⟨ho,hi,hscale,hconstant,hguard,hsmooth,huse⟩ := hnom i
@@ -483,8 +486,7 @@ theorem registered_smooth_native_installed_sampling {pos : 0<n}
     (color : Site → Color) (target : Site → Fin s) (assign : Fin 2 → Quints n → Option Color)
     (η : Site → M → ℝ) (smoothEta : ∀ a, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (η a))
     (K : Set Z) (hK : IsCompact K) (atMark : Z → Eu n) (hpos : ContinuousOn atMark K)
-    (within : MapsTo atMark K w.domain) (observed : MapsTo atMark K w.observations)
-    (into : MapsTo w.point w.domain e.target)
+    (chartMarks : MapsTo (w.point ∘ atMark) K e.target) (observed : MapsTo atMark K w.observations)
     (T : Eu q →L[ℝ] F) (μ : K → ∀ d, Measure (NativeMarkSource 96 d)) (support : K → ∀ d, Set (NativeMarkSource 96 d)) :
     let G := affineGlobalField A f₀ (params t)
     let baseline := fundedBaselineFields ord numbers input G mark banks
@@ -514,7 +516,7 @@ theorem registered_smooth_native_installed_sampling {pos : 0<n}
   intro G baseline layout frame anchor nominal nominalJet actual τ sign cover
   obtain ⟨l,seed,hmark,centers,c,U,ρ,δ,r,hρ,hδ,hr,hcov,hwork⟩ :=
     registered_smooth_native_installed_sampling_of_reference_error j metric w f rows base slots ord numbers input A params f₀ hf₀ t
-      mark banks b e chart color target assign η smoothEta K hK atMark hpos within observed into T μ support
+      mark banks b e chart color target assign η smoothEta K hK atMark hpos chartMarks observed T μ support
       nominal nominalJet τ sign cover
   refine ⟨l,seed,hmark,centers,c,U,ρ,δ,r,hρ,hδ,hr,hcov,?_⟩
   intro i
@@ -573,8 +575,8 @@ theorem elect_registered_smooth_native_installed_sampling_with_radial_section_bo
       e ∈ IsManifold.maximalAtlas IM ∞ M →
       ∀ (color : Site → Color) (target : Site → Fin s) (assign : Fin 2 → Quints n → Option Color)
         (η : Site → M → ℝ), (∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (η i)) →
-      ContinuousOn atMark K → MapsTo atMark K (w u).domain → MapsTo atMark K (w u).observations →
-      MapsTo (w u).point (w u).domain e.target →
+      ContinuousOn atMark K → MapsTo ((w u).point ∘ atMark) K e.target →
+      MapsTo atMark K (w u).observations →
       let G := affineGlobalField A f₀ (params t)
       let baseline := fundedBaselineFields ord numbers input G mark banks
       let layout := fullPositionMeasuringLayout mark.name color target assign
@@ -606,12 +608,14 @@ theorem elect_registered_smooth_native_installed_sampling_with_radial_section_bo
   · intro i
     obtain ⟨ho,hi,hscale,hconst,hguard,hsmooth,_⟩ := hcell i
     exact ⟨ho,hi,hscale,hconst,hguard,hsmooth⟩
-  · intro recipe hf₀ chart color target assign η smoothEta hpos within observed into
+  · intro recipe hf₀ chart color target assign η smoothEta hpos chartMarks observed
       G baseline layout frame actual
-    have hsub : atMark '' K ⊆ (w u).domain := image_subset_iff.mpr within
+    have inChart : MapsTo (w u).point (atMark '' K) e.target := by
+      rintro _ ⟨z,hz,rfl⟩
+      exact chartMarks hz
     obtain ⟨r,hr,hreal⟩ := registered_projected_reference_uniform j (w u) (f u) (rows u) recipe slots ord numbers input
       A params f₀ hf₀ t mark banks b e chart color target assign η smoothEta (atMark '' K)
-      (hK.image_of_continuousOn hpos) hsub into δ hδ T
+      (hK.image_of_continuousOn hpos) inChart δ hδ T
     refine ⟨r,hr,?_⟩
     intro i z hz κ hκ J Ω₀ Ω₁ initial history hist hJ price hresidual small y point
     have hy : y ∈ atMark '' K := ⟨(z:Z),z.property,rfl⟩
