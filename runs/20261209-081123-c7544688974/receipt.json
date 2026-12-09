@@ -1,0 +1,86 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-1796803887304",
+  "timestamp_utc": "2026-12-09T08:12:10Z",
+  "commit_sha": "d057fe5bdff6e1d6b2795d7e57904f484721c7ca",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 2,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Reference.HeightExistence",
+    "CriticalEmbedding.Reference.HeightCharts",
+    "CriticalEmbedding.Reference.NearbyPlanePolar",
+    "CriticalEmbedding.Reference.C1Realization"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Reference.exists_immersion_two_mul_of_compact",
+    "CriticalEmbedding.Reference.exists_selfTransverse_immersion_two_mul_of_compact",
+    "CriticalEmbedding.Reference.finite_doublePoints_of_selfTransverse_immersion",
+    "CriticalEmbedding.Reference.exists_even_offDiagonal_pushOff_on_clopen",
+    "CriticalEmbedding.Reference.exists_even_offDiagonal_pushOff",
+    "CriticalEmbedding.Reference.exists_open_diagonal_normal_intersection",
+    "CriticalEmbedding.Reference.normal_pushoff_mvfderiv_surjective_on_diagonal",
+    "CriticalEmbedding.Reference.exists_transverse_pushoff_scale",
+    "CriticalEmbedding.Reference.even_normal_zeros_on_clopen_of_selfTransverse_immersion",
+    "CriticalEmbedding.Reference.even_normal_zeros_of_selfTransverse_immersion",
+    "CriticalEmbedding.Reference.exists_selfTransverse_immersion_with_even_normal_zeros",
+    "CriticalEmbedding.Reference.exists_selfTransverse_immersion_with_componentwise_even_normal_zeros"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Reference/HeightExistence.lean": {
+      "bytes": 13838,
+      "git_blob_sha": "41dec428457c507a49722d6329643f653d17ab23"
+    },
+    "CriticalEmbedding/Reference/HeightCharts.lean": {
+      "bytes": 40302,
+      "git_blob_sha": "1a094603838f6e29dc3e001f9f2166653e4129f7"
+    },
+    "CriticalEmbedding/Reference/NearbyPlanePolar.lean": {
+      "bytes": 15248,
+      "git_blob_sha": "9cb3044b57e233e6677cac1b7b96148433b296d7"
+    },
+    "CriticalEmbedding/Reference/C1Realization.lean": {
+      "bytes": 36519,
+      "git_blob_sha": "33a9ef0996be9adc3e22afe8eb7c4f8fc6d588da"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [
+    "CriticalEmbedding/Reference/HeightCharts.lean:273: A compact Hausdorff manifold and one smooth injective immersion admit both"
+  ],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Reference.HeightExistence CriticalEmbedding.Reference.HeightCharts CriticalEmbedding.Reference.NearbyPlanePolar CriticalEmbedding.Reference.C1Realization",
+      "exit_code": 1,
+      "duration_sec": 29.44,
+      "output_bytes": 182844
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 103312,
+      "git_blob_sha": "040cf75ba85374b17a21428de654357e70a825e4"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 55.86
+}
