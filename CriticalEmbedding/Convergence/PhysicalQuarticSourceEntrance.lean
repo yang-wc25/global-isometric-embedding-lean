@@ -668,7 +668,7 @@ history. All row and inverse prices are chosen before its common amplitude and
 last chart. Numerical bounds on the material apply on the translated patch
 covered by that receipt. The inherited error, slope and terminal width ratio
 are retained in the output. -/
-theorem exists_uniformLastWave_sourceRowGeometry (A : BufferedScalarAtlas ι n M) (g : Mt)
+theorem exists_uniformLastWave_sourceRowGeometry_with_shape (A : BufferedScalarAtlas ι n M) (g : Mt)
     (U : LastWaveMaterialMenu I n (criticalDim n) q) (J N grade m : ℕ) (hN : 1 ≤ N) (hNJ : N ≤ J)
     (L γ : ℝ) (hγ : 0 < γ) (history : Labels → HistoryPrices) (sh : Labels → ShapePrices)
     (bg : Labels → TerminalBackground Ord X) (rFinal : ℝ) (l : Labels) :
@@ -704,7 +704,8 @@ theorem exists_uniformLastWave_sourceRowGeometry (A : BufferedScalarAtlas ι n M
       let G := nativeReferenceMap A c s Fbar i
       let frame := carrierTransportedFrame (nativeReferenceMap A c s (F (m+1)) i) G oldFrame
       ∀ {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-        (j : S ≃ₗ[ℝ] SymmetricSquare X), PhysicalSourceRowGeometry j (a*rFinal) G frame strength
+        (j : S ≃ₗ[ℝ] SymmetricSquare X), PhysicalShapeRowSource (a*rFinal) (U.conorm/4) G frame strength Ω ∧
+          PhysicalSourceRowGeometry j (a*rFinal) G frame strength
           Ω Z ell Δ N (γ^2) (max L 1) R₀ (physicalShapeRieszPrice j/(U.conorm/4)) F₀ E₀ := by
   classical
   obtain ⟨μCap,Fp,Ep,Vr,Sm,hcap,hF,hE,_,_,materials⟩ :=
@@ -783,8 +784,66 @@ theorem exists_uniformLastWave_sourceRowGeometry (A : BufferedScalarAtlas ι n M
     apply Finset.sum_congr rfl
     intro t _
     exact congrArg (fun H : X →L[ℝ] X →L[ℝ] ℝ ↦ v t • H) (congrFun (rows.2 t) x)
-  exact buy c s hs B g Fstar smoothF (a*rFinal) ρ hμ hμ1 r p hm source (low.trans (min_le_left ..))
-    buffer ell Δ eb ed i Ω Z hopen observed sample oldFrame strength inputs (U.conorm/4) shRow j
+  exact ⟨shRow,buy c s hs B g Fstar smoothF (a*rFinal) ρ hμ hμ1 r p hm source (low.trans (min_le_left ..))
+    buffer ell Δ eb ed i Ω Z hopen observed sample oldFrame strength inputs (U.conorm/4) shRow j⟩
+
+/-- The geometry projection of the same purchase retains the original
+statement for callers that only use the integer-source estimates. -/
+theorem exists_uniformLastWave_sourceRowGeometry (A : BufferedScalarAtlas ι n M) (g : Mt)
+    (U : LastWaveMaterialMenu I n (criticalDim n) q) (J N grade m : ℕ) (hN : 1 ≤ N) (hNJ : N ≤ J)
+    (L γ : ℝ) (hγ : 0 < γ) (history : Labels → HistoryPrices) (sh : Labels → ShapePrices)
+    (bg : Labels → TerminalBackground Ord X) (rFinal : ℝ) (l : Labels) :
+    ∃ μCap radius R₀ F₀ E₀ : ℝ, 0 < μCap ∧ 0 < radius ∧ radius ≤ 1 ∧ 0 ≤ R₀ ∧ 0 ≤ F₀ ∧ 0 ≤ E₀ ∧
+    ∀ (B : ℕ → TransferBlock) (initial : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ) (hi : ∀ r, 0 < initial r)
+      (returns : ℕ → ℕ) (aux : Mt) (R : Y →L[ℝ] E d) (cb db C δ shapeTol gainPrice gainTol a err oldWidth : ℝ)
+      (fee : Labels → ℝ≥0) (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
+      (F P : ℕ → M → Y) (D : ℕ → Debit) (sl : ℕ → ℝ),
+      UniformInstalledWaveform (W := «W») (T := T₁) (base := base) (S := mat) (Donor := Donor) (Copy := Copy)
+        A B initial ρ hρ hi g aux R cb db J q m C δ shapeTol gainPrice gainTol history sh bg rFinal a err oldWidth fee
+        c s hs F P D sl →
+      QuarticSourceEntrance A B initial ρ hρ hi returns g (F (m+1)) (a*rFinal) L γ c s hs →
+      shapeTol ≤ U.conorm/2 → a*rFinal ≤ μCap →
+      let orders := fun r ↦ quarticFeedbackOrder (B (r+1)).grade (returns r)
+      let h₀ := physicalInitialAmplitude A B initial ρ hρ
+      ∃ cap : ℕ → ℝ, cap 0 = h₀ ∧ (∀ r, 0 < cap r) ∧
+      ∀ (i : ι) (z : X) (w : AppliedLastWaveform (W := «W») (Donor := Donor) (Copy := Copy) (T₁ l)
+        ((bg l).install (base l) rFinal) (terminalMaterialWithBackground (mat l) (bg l) rFinal)
+        (history l) (sh l) J q m C a (fee l) err oldWidth F D sl (A.chart i) (c i) z s),
+      AppliedLastMaterialGerms U w → ∀ τ : ℝ, (s : ℝ) = τ*oldWidth →
+      w.window.eOld ≤ min err δ ∧ (w.shape.previousWidth : ℝ) = oldWidth ∧ w.window.t = τ ∧
+      sl m = a*rFinal ∧ w.window.scale = s ∧
+      ∀ (r : ℕ) (p : State), (B r).grade = grade → N = orders r → p.amplitude ≤ cap r →
+      PhysicalIterationStandard A c s hs B g (F (m+1)) ((s : ℝ)*(a*rFinal)) r p → ‖p.low A c s‖ ≤ min ρ radius →
+      let b := p.width*p.amplitude^(B r).ε
+      2*b ≤ A.radius → ∀ (ell : Scale) (Δ : ℝ), (ell : ℝ) ≤ b → (ell : ℝ) ≤ Δ →
+      ∀ Ω Z : Set X, IsOpen Ω → Z ⊆ Ω → Ω ⊆ A.observationSet c s i →
+      let shift := fun x ↦ lastWaveOffset w.window.center (c i) s+x
+      MapsTo shift Ω w.window.observations →
+      let oldFrame := terminalCarrierFrame w.window w.frame ∘ shift
+      let strength := terminalHeldStrength w.frame w.window.C ∘ shift
+      let Fbar := physicalSourceComparison A s (B r) g (F (m+1)) (a*rFinal) p
+      let G := nativeReferenceMap A c s Fbar i
+      let frame := carrierTransportedFrame (nativeReferenceMap A c s (F (m+1)) i) G oldFrame
+      ∀ {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+        (j : S ≃ₗ[ℝ] SymmetricSquare X), PhysicalSourceRowGeometry j (a*rFinal) G frame strength
+          Ω Z ell Δ N (γ^2) (max L 1) R₀ (physicalShapeRieszPrice j/(U.conorm/4)) F₀ E₀ := by
+  obtain ⟨μCap,radius,R₀,F₀,E₀,hm,hr,h1,hR,hF,hE,record⟩ :=
+    exists_uniformLastWave_sourceRowGeometry_with_shape (W:=«W») (Donor:=Donor) (Copy:=Copy) (d:=d)
+      T₁ base mat A g U J N grade m hN hNJ L γ hγ history sh bg rFinal l
+  refine ⟨μCap,radius,R₀,F₀,E₀,hm,hr,h1,hR,hF,hE,?_⟩
+  intro B initial ρ hρ hi returns aux R cb db C δ shapeTol gainPrice gainTol a err oldWidth fee c s hs F P D sl
+    run entrance half small orders h₀
+  obtain ⟨cap,zero,positive,applyRoom⟩ :=
+    record B initial ρ hρ hi returns aux R cb db C δ shapeTol gainPrice gainTol a err oldWidth fee c s hs F P D sl
+      run entrance half small
+  refine ⟨cap,zero,positive,?_⟩
+  intro i z w material τ elected
+  obtain ⟨error,width,ratio,slope,scale,next⟩ := applyRoom i z w material τ elected
+  refine ⟨error,width,ratio,slope,scale,?_⟩
+  intro r p hm hN capAt std low b buffer ell Δ eb ed Ω Z op sub observed shift inside oldFrame strength Fbar G frame S _ _ _ j
+  exact (next r p hm hN capAt std low buffer ell Δ eb ed Ω Z op sub observed inside j).2
+
+#print axioms exists_uniformLastWave_sourceRowGeometry_with_shape
 
 end Installed
 end LastGeometry
