@@ -125,7 +125,7 @@ theorem inventoryGraphCoordinates_index :
   rw [finiteIndexIsometry,finiteIndexIsometry_trans]
 
 variable {k : ℕ} (data : Recipe M «D».beforePulse k) (cols : InitialColumns M OldN «D».beforePulse k)
-  (u : M → Amb) (vertical : M → CriticalEmbedding.E Q) (s : ℝ)
+  (u : M → ReferenceAmbient n) (vertical : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (s : ℝ)
   (width : Fin «D».beforePulse → Installation.FiniteInstallationFamily.Scale) (slope : Fin «D».beforePulse → ℝ) (r : Installation.FiniteInstallationFamily.Scale) (p : ℝ)
 local notation "J" => inventoryGraphCoordinates «D» h₇
 local notation "hsize" => inventory_target_size «D» h₇
