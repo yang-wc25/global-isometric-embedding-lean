@@ -4538,10 +4538,56 @@ def _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_registere
     · rw [same.iteratedFDerivWithin (𝕜 := ℝ) k memW]
       exact rightJet.restrict_bound openW memW
 
+private theorem chartMean_zero_of_position_germs
+    {n : ℕ} {M Θ : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    (B : GlobalSamplingPrimary Θ n M) (ob : OpenPartialHomeomorph M (E n))
+    (hob : ob ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)
+    (θ : Θ) {y : E n} (hy : y ∈ ob.target)
+    (vanished : B.realPosition θ =ᶠ[𝓝 (ob.symm y)] (fun _ ↦ 0) ∧
+      B.imagPosition θ =ᶠ[𝓝 (ob.symm y)] (fun _ ↦ 0)) :
+    B.chartMean ob θ y = 0 := by
+  have killed (f : M → E (criticalDim n)) (sf : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ f)
+      (gone : f =ᶠ[𝓝 (ob.symm y)] (fun _ ↦ 0)) (u : E n) :
+      weightChartVelocity ob f y u = 0 := by
+    have localZero : (f ∘ (ob.symm : E n → M)) =ᶠ[𝓝 y] (fun _ : E n ↦ (0 : E (criticalDim n))) :=
+      gone.comp_tendsto (ob.symm.continuousOn.continuousAt (ob.open_target.mem_nhds hy)).tendsto
+    have df : fderiv ℝ (f ∘ (ob.symm : E n → M)) y = 0 :=
+      (localZero.fderiv_eq (𝕜 := ℝ)).trans
+        (hasFDerivAt_const (𝕜 := ℝ) (0 : E (criticalDim n)) y).fderiv
+    exact (fderiv_chart_repr_apply f ob hob hy (sf.contMDiffAt.mdifferentiableAt (by simp)) u).symm.trans
+      (congrArg (fun L : E n →L[ℝ] E (criticalDim n) ↦ L u) df)
+  ext u v
+  change (1 / 2 : ℝ) * (inner ℝ (weightChartVelocity ob (B.realPosition θ) y u)
+    (weightChartVelocity ob (B.realPosition θ) y v) +
+    inner ℝ (weightChartVelocity ob (B.imagPosition θ) y u)
+    (weightChartVelocity ob (B.imagPosition θ) y v)) = 0
+  rw [killed _ (B.realSmooth θ) vanished.1 u, killed _ (B.imagSmooth θ) vanished.2 u]
+  simp
+
+/-- A closed common support gives one observer neighborhood on which every angle's
+Hermitian reading vanishes, before choosing a moment representative or integrating. -/
+theorem GlobalSamplingPrimary.chartMean_eventually_zero_off
+    {n : ℕ} {M Θ : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    (B : GlobalSamplingPrimary Θ n M) (ob : OpenPartialHomeomorph M (E n))
+    (hob : ob ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)
+    (body : Set M) (closed : IsClosed body)
+    (supported : ∀ θ, tsupport (B.realPosition θ) ⊆ body ∧ tsupport (B.imagPosition θ) ⊆ body)
+    {z : E n} (hz : z ∈ ob.target) (off : ob.symm z ∉ body) :
+    ∀ᶠ y in 𝓝 z, ∀ θ, B.chartMean ob θ y = 0 := by
+  have chart := ob.open_target.mem_nhds hz
+  have exterior : ∀ᶠ y in 𝓝 z, ob.symm y ∉ body :=
+    (ob.symm.continuousOn.continuousAt chart).preimage_mem_nhds (closed.isOpen_compl.mem_nhds off)
+  filter_upwards [chart,exterior] with y hy outside
+  intro θ
+  apply chartMean_zero_of_position_germs B ob hob θ hy
+  have room := closed.isOpen_compl.mem_nhds outside
+  exact ⟨room.mono fun p hp ↦ image_eq_zero_of_notMem_tsupport (fun h ↦ hp ((supported θ).1 h)),
+    room.mono fun p hp ↦ image_eq_zero_of_notMem_tsupport (fun h ↦ hp ((supported θ).2 h))⟩
+
 /-- Affine approximation of the actual angular observation jets pays the angular
 part of the broad registered mean. The same positive rule supplies the original
 positions and their moment identity at each active center of positive spatial mass.
-The actual angular readings outside the active set agree on an observation germ. -/
+Their common closed physical support supplies one exterior observation germ for all angles. -/
 open scoped NNReal in
 def _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_registered_moment_approximations
     {n q cnt N J : ℕ} {ι M BIdx F C Γ Θ V₀ : Type*} {S : Type}
@@ -4565,6 +4611,12 @@ def _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_registere
     (space : C → ℝ) (nonneg : ∀ c, 0 ≤ space c)
     (active : ι → E n → Finset C)
     (obs : GlobalPrimaryObservations Γ ι Θ n M J) (param : C → Γ)
+    (body : C → Set M) (closed : ∀ c, IsClosed (body c))
+    (supported : ∀ c, 0 < space c → ∀ θ,
+      tsupport ((obs.primary (param c)).realPosition θ) ⊆ body c ∧
+      tsupport ((obs.primary (param c)).imagPosition θ) ⊆ body c)
+    (occupied : ∀ i z, z ∈ site.obs i → ∀ c, 0 < space c →
+      (site.chart i).symm z ∈ body c → c ∈ active i z)
     (chart : ∀ i, obs.chart i = site.chart i) (window : ∀ i, site.obs i ⊆ obs.window i)
     (carrierWave : C → Fin N → ℝ) (leading A : ι → E n → ChartForm (E n)) :
     let L := site.withMaterialPhases phase wave
@@ -4576,8 +4628,6 @@ def _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_registere
     let U : MixedPhysicalWeight (ℕ ⊕ ℕ) n M :=
       ⟨spatialPrimaryWeight rule space (fun c ↦ obs.primary (param c)) carrierWave, sampledPrimaryLabel⟩
     let cellMean := fun (i : ι) c ↦ obs.continuum (μ c) (param c) i
-    let sample := fun (i : ι) c (y : E n) ↦ ∑ h, (rule c).weight h •
-      (obs.primary (param c)).chartMean (L.chart i) ((rule c).node h) y
     site.exponent = blockExponent r + 2 * params.β → (raw.mean 0).loss = 0 →
     movement ≤ raw.meanMovement 0 → grade ≤ J →
     (∀ i, EqOn (fun y ↦ chartTensorField (L.chart i) L.demand.val y -
@@ -4589,8 +4639,6 @@ def _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_registere
           error * (‖u‖ * ‖v‖) ∧
         Nonempty (QuarticComponentJet (fun y ↦ A i y u v - (∑ c, space c • cellMean i c y) u v)
           z k L.δ spatialFee) ∧
-        (∀ c ∉ active i z, 0 < space c →
-          (fun y ↦ sample i c y u v) =ᶠ[𝓝 z] (fun y ↦ cellMean i c y u v)) ∧
         (∀ c ∈ active i z, 0 < space c → IsProbabilityMeasure (μ c) ∧
           Integrable (moments c) (μ c) ∧ 0 ≤ η c ∧
           ∃ T : V₀ →L[ℝ] ((E n) [×k]→L[ℝ] (ChartForm (E n))), ∃ b : (E n) [×k]→L[ℝ] (ChartForm (E n)),
@@ -4599,23 +4647,38 @@ def _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_registere
     MaterialGridMeanData (q := q) stress βbasis basis site phase wave r m rates raw U U U
       (0 : Fin 2).castSucc := by
   classical
-  intro L win params grade movement error U cellMean sample width loss reserve fits read costs
+  intro L win params grade movement error U cellMean width loss reserve fits read costs
   apply MaterialGridMeanData.of_broad_registered_cell_error_jets (q := q) stress βbasis basis
     site phase wave r m rates raw means source rule space nonneg (fun c ↦ obs.primary (param c))
     carrierWave leading A width loss reserve read
   intro i z hz k hk u v
-  obtain ⟨spatialFee,right,η,paid,spatial,off,approx,rightJet⟩ := costs i z hz k hk u v
+  obtain ⟨spatialFee,right,η,paid,spatial,approx,rightJet⟩ := costs i z hz k hk u v
   let fee := fun c ↦ (L.δ^k * (2 * η c)) * (‖u‖ * ‖v‖)
+  let sample := fun c (y : E n) ↦ ∑ h, (rule c).weight h •
+    (obs.primary (param c)).chartMean (L.chart i) ((rule c).node h) y
+  have sameChart : L.chart i = obs.chart i := (chart i).symm
+  have off (c : C) (miss : c ∉ active i z) (hc : 0 < space c) :
+      (fun y ↦ sample c y u v) =ᶠ[𝓝 z] (fun y ↦ cellMean i c y u v) := by
+    have outside : (obs.chart i).symm z ∉ body c := by
+      rw [chart i]
+      exact fun hx ↦ miss (occupied i z hz c hc hx)
+    have zero := (obs.primary (param c)).chartMean_eventually_zero_off
+      (obs.chart i) (obs.maximal i) (body c) (closed c) (supported c hc)
+      (obs.inside i (window i hz)) outside
+    filter_upwards [zero] with y hy
+    change (∑ h, (rule c).weight h • (obs.primary (param c)).chartMean (L.chart i) ((rule c).node h) y) u v =
+      (∫ θ, (obs.primary (param c)).chartMean (obs.chart i) θ y ∂μ c) u v
+    simp only [sameChart,hy,smul_zero,Finset.sum_const_zero,integral_zero]
   have hδ : 0 ≤ L.δ := Real.rpow_nonneg L.positive.le _
   refine ⟨spatialFee + ∑ c ∈ active i z, space c * fee c,right,paid,?_,rightJet⟩
-  apply registered_active_cell_quadrature_jet (active i z) space nonneg (A i) (cellMean i) (sample i)
+  apply registered_active_cell_quadrature_jet (active i z) space nonneg (A i) (cellMean i) sample
     u v z k hδ fee spatial off
   intro c hit hc
   obtain ⟨probability,momentsInt,hη,T,b,close⟩ := approx c hit hc
   letI := probability
   have bound := (rule c).diagonal_error_jet obs momentsInt (param c) i
     (window i hz) (hk.trans fits) hδ hη T b close u v
-  have diagonal : (rule c).diagonal obs (param c) i = sample i c := by
+  have diagonal : (rule c).diagonal obs (param c) i = sample c := by
     rw [(rule c).diagonal_eq]
     change (fun y ↦ ∑ h, (rule c).weight h • (obs.primary (param c)).chartMean
       (obs.chart i) ((rule c).node h) y) = _
@@ -4777,24 +4840,7 @@ theorem SpatialGaussianFamily.fixedWidth_chartMean_eqOn_cutSlots
           (P₀.family d z₀.1).imagPosition θ =ᶠ[𝓝 (ob.symm y)] (fun _ ↦ 0)
         rw [P₀.family_endpoint d hd z₀.1 active]
         exact S₀.source_off_germ outside
-      have killed (f : M → E (criticalDim n)) (sf : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ f)
-          (gone : f =ᶠ[𝓝 (ob.symm y)] (fun _ ↦ 0)) (u : E n) :
-          weightChartVelocity ob f y u = 0 := by
-        have localZero : (f ∘ (ob.symm : E n → M)) =ᶠ[𝓝 y] (fun _ : E n ↦ (0 : E (criticalDim n))) :=
-          gone.comp_tendsto (ob.symm.continuousOn.continuousAt (ob.open_target.mem_nhds hy)).tendsto
-        have df : fderiv ℝ (f ∘ (ob.symm : E n → M)) y = 0 :=
-          (localZero.fderiv_eq (𝕜 := ℝ)).trans
-            (hasFDerivAt_const (𝕜 := ℝ) (0 : E (criticalDim n)) y).fderiv
-        exact (fderiv_chart_repr_apply f ob hob hy (sf.contMDiffAt.mdifferentiableAt (by simp)) u).symm.trans
-          (congrArg (fun L : E n →L[ℝ] E (criticalDim n) ↦ L u) df)
-      have zero : B.chartMean ob θ y = 0 := by
-        ext u v
-        change (1 / 2 : ℝ) * (inner ℝ (weightChartVelocity ob (B.realPosition θ) y u)
-          (weightChartVelocity ob (B.realPosition θ) y v) +
-          inner ℝ (weightChartVelocity ob (B.imagPosition θ) y u)
-          (weightChartVelocity ob (B.imagPosition θ) y v)) = 0
-        rw [killed _ (B.realSmooth θ) vanished.1 u, killed _ (B.imagSmooth θ) vanished.2 u]
-        simp
+      have zero := chartMean_zero_of_position_germs B ob hob θ hy vanished
       rw [zero, smul_zero, show kernel θ y = 0 from if_neg hit]
   have mean : EqOn physicalMean cutMean ob.target := by
     intro y hy

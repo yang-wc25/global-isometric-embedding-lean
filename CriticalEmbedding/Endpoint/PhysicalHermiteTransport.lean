@@ -1457,6 +1457,57 @@ theorem physicalSchwartzTransport_uniform_prices (R : ℝ) (hR : 1 ≤ R) (k n :
     _ ≤ ∑ _i ∈ Finset.range (n+1), H*Q := Finset.sum_le_sum term
     _ = ((n:ℝ)+1)*H*Q := by simp only [Finset.sum_const,Finset.card_range,nsmul_eq_mul,Nat.cast_add,Nat.cast_one]; ring
 
+/-- Bound the actual forcing after undoing the centred physical chart used
+by the two Hermite rows. The chirp is removed in the physical variable
+before composition with the inverse whitening. -/
+theorem physicalSchwartzUntransport_centered_uniform_prices
+    (R : ℝ) (hR : 1 ≤ R) (k n : ℕ) :
+    ∃ l : ℕ, ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (m : ℝ) (ξ : X →L[ℝ] ℝ) (B : X →L[ℝ] X →L[ℝ] ℝ) (e : X ≃L[ℝ] X),
+        ‖(m,ξ,B,(0 : X))‖ ≤ R → ‖e.toContinuousLinearMap‖ ≤ R →
+        ‖e.symm.toContinuousLinearMap‖ ≤ R → ∀ f : SchwartzMap X ℂ,
+        SchwartzMap.seminorm ℝ k n (physicalSchwartzUntransport m ξ B e 0 f) ≤
+          C*((Finset.Iic (l+k,n)).sup (schwartzSeminormFamily ℝ X ℂ)) f := by
+  obtain ⟨l,A,hA,paid⟩ := physicalSchwartzTransport_uniform_prices (X := X) R hR k n
+  have hRp : 0 ≤ R := zero_le_one.trans hR
+  refine ⟨l,R^(k+n)*A,by positivity,?_⟩
+  intro m ξ B e hp he hei f
+  let idE := ContinuousLinearEquiv.refl ℝ X
+  have hid : ‖idE.toContinuousLinearMap‖ ≤ R := by
+    apply le_trans _ hR
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro x
+    simp [idE]
+  let g := physicalSchwartzTransport (-m) ξ B idE 0 f
+  have factor : physicalSchwartzUntransport m ξ B e 0 f = physicalSchwartzAffine e.symm 0 g := by
+    ext x
+    simp [g,idE,physicalSchwartzUntransport_apply,physicalSchwartzTransport_apply]
+  have chirpPrice := paid (-m) ξ B idE 0 (by simpa only [Prod.norm_def,norm_neg] using hp)
+    hid (show ‖idE.symm.toContinuousLinearMap‖ ≤ R from hid) f
+  let Q := ((Finset.Iic (l+k,n)).sup (schwartzSeminormFamily ℝ X ℂ)) f
+  have hQ : 0 ≤ Q := apply_nonneg _ _
+  rw [factor]
+  apply SchwartzMap.seminorm_le_bound ℝ k n _ (by change 0 ≤ R^(k+n)*A*Q; positivity)
+  intro x
+  have hx : ‖x‖ ≤ R*‖e.symm x‖ := by
+    calc
+      ‖x‖ = ‖e (e.symm x)‖ := by rw [e.apply_symm_apply]
+      _ ≤ ‖e.toContinuousLinearMap‖*‖e.symm x‖ := e.toContinuousLinearMap.le_opNorm _
+      _ ≤ R*‖e.symm x‖ := mul_le_mul_of_nonneg_right he (norm_nonneg _)
+  have hd := physicalSchwartzAffine_jet e.symm 0 g x n
+  rw [sub_zero] at hd
+  have grad := hd.trans (mul_le_mul_of_nonneg_right
+    (pow_le_pow_left₀ (norm_nonneg _) hei n) (norm_nonneg _))
+  calc
+    _ ≤ (R*‖e.symm x‖)^k * (R^n*‖iteratedFDeriv ℝ n g (e.symm x)‖) :=
+      mul_le_mul (pow_le_pow_left₀ (norm_nonneg _) hx k) grad (norm_nonneg _) (by positivity)
+    _ = R^(k+n)*(‖e.symm x‖^k*‖iteratedFDeriv ℝ n g (e.symm x)‖) := by
+      rw [mul_pow,pow_add]
+      ring
+    _ ≤ R^(k+n)*(A*Q) := mul_le_mul_of_nonneg_left
+      ((SchwartzMap.le_seminorm ℝ k n g (e.symm x)).trans chirpPrice) (pow_nonneg hRp _)
+    _ = _ := by change R^(k+n)*(A*Q) = R^(k+n)*A*Q; ring
+
 /-- The negative harmonic uses the very same budget and original positive
 amplitude. No second parameter purchase is made after conjugation. -/
 theorem physicalSchwartzTransport_uniform_signed_prices (R : ℝ) (hR : 1 ≤ R) (k n : ℕ) :
@@ -1509,6 +1560,7 @@ theorem physicalSchwartzTransport_uniform_scaled_prices (R : ℝ) (hR : 1 ≤ R)
 #print axioms jointPhysicalSchwartzChirp_temperate
 #print axioms physicalSchwartzChirp_uniform_growth
 #print axioms physicalSchwartzTransport_uniform_prices
+#print axioms physicalSchwartzUntransport_centered_uniform_prices
 #print axioms physicalSchwartzTransport_uniform_signed_prices
 #print axioms physicalSchwartzTransport_uniform_scaled_prices
 
