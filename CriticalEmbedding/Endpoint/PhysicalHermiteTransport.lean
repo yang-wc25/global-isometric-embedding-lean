@@ -2822,6 +2822,166 @@ theorem exists_physicalHermite_cut_complement_projection_price
 
 #print axioms exists_physicalHermite_cut_complement_projection_price
 
+private theorem physical_unit_jet_at {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {N : ℕ} {O : Set X} {f : X → F} {Y : X} {M : ℝ} (smooth : ContDiffOn ℝ ∞ f O)
+    (nn : 0 ≤ M) (bound : ∀ i ≤ N, ‖iteratedFDeriv ℝ i f Y‖ ≤ M) :
+    ForcingJet N ⟨1,one_pos⟩ O {Y} f M := by
+  refine ⟨smooth,smooth.of_le (by simp),nn,?_⟩
+  intro i hi Z hZ
+  have same : Z = Y := Set.mem_singleton_iff.mp hZ
+  subst Z
+  simpa using bound i hi
+
+private theorem physical_rescaled_jet_at {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {N : ℕ} (f : X → F) (c Y : X) {d : ℝ} (hd : 0 < d) (b : Width)
+    {M : ℝ} (bound : ∀ i ≤ N, (b:ℝ)^i * ‖iteratedFDeriv ℝ i f (c+d • Y)‖ ≤ M)
+    (i : ℕ) (hi : i ≤ N) :
+    ‖iteratedFDeriv ℝ i (fun Z : X => f (c+d • Z)) Y‖ ≤ (max 1 (d/(b:ℝ)))^N * M := by
+  let shifted := fun z : X => f (c+z)
+  change ‖iteratedFDeriv ℝ i (shifted ∘ GlobalEmbedding.Continuation.slowDilation d hd.ne') Y‖ ≤ _
+  rw [GlobalEmbedding.Continuation.norm_iteratedFDeriv_slowDilation shifted d hd i Y]
+  have shift : iteratedFDeriv ℝ i shifted (d • Y) = iteratedFDeriv ℝ i f (c+d • Y) :=
+    iteratedFDeriv_comp_add_left (𝕜 := ℝ) (f := f) i c (d • Y)
+  rw [shift]
+  have scale : (d/(b:ℝ))^i * (b:ℝ)^i = d^i := by rw [← mul_pow,div_mul_cancel₀ _ b.property.ne']
+  have powers : (d/(b:ℝ))^i ≤ (max 1 (d/(b:ℝ)))^N :=
+    (pow_le_pow_left₀ (div_nonneg hd.le b.property.le) (le_max_right 1 _) i).trans
+      (pow_le_pow_right₀ (le_max_left 1 _) hi)
+  calc
+    _ = (d/(b:ℝ))^i * ((b:ℝ)^i * ‖iteratedFDeriv ℝ i f (c+d • Y)‖) := by rw [← mul_assoc,scale]
+    _ ≤ _ := mul_le_mul powers (bound i hi)
+      (mul_nonneg (pow_nonneg b.property.le _) (norm_nonneg _))
+      (pow_nonneg (zero_le_one.trans (le_max_left 1 _)) _)
+
+/-- The projected ordinary column on the center normal section is read on
+the physical row variation. Both centered differences keep their factors of
+the Hermite width. The original scalar quadrature pays the two spatial
+weights left by those differences. -/
+theorem physicalHermite_cut_normal_row_variation_price
+    (met : S ≃L[ℝ] StrongDual ℝ S) (B : X → S →L[ℝ] Q) (c : X)
+    {Ω K : Set X} (op : IsOpen Ω) (convex : Convex ℝ K) (inside : K ⊆ Ω) (hc : c ∈ K)
+    (b bχ : Width) {N : ℕ} (first : 1 ≤ N) {d : ℝ} (hd : 0 < d) (fit : d ≤ (b:ℝ))
+    {MB MP Cχ : ℝ} (smooth : ContDiffOn ℝ ∞ B Ω)
+    (row : ∀ i, 1 ≤ i → i ≤ N → ∀ z ∈ K, (b:ℝ)^i * ‖iteratedFDeriv ℝ i B z‖ ≤ MB)
+    (proj : ForcingJet N b Ω K (fun z => metricKernelProjection met (B z)) MP)
+    (χ : X → ℝ) (cut : ForcingJet N bχ univ univ χ Cχ) (supp : tsupport χ ⊆ K)
+    (m : ℝ) (p : SchwartzMap X ℝ) (L : StrongDual ℝ S) (w : ℕ) :
+    let x := fun Y : X => c + d • Y
+    let P := fun z => metricKernelProjection met (B z)
+    let R₀ := metricRowRightInverse met (B c)
+    let price := ((2:ℝ)^N)^4 * ((max 1 (d/(bχ:ℝ)))^N * Cχ) *
+      |m| * ‖L‖ * ‖R₀‖ * MP^2 * MB * (d/(b:ℝ)^2)
+    let rectangle := ∑ i ∈ Finset.range (N+1),
+      (SchwartzMap.seminorm ℝ w i p + 2 * SchwartzMap.seminorm ℝ (w+1) i p +
+        SchwartzMap.seminorm ℝ (w+2) i p)
+    ∀ (t : S) (Y : X) (k : ℕ), k ≤ N →
+      ‖Y‖^w * ‖iteratedFDeriv ℝ k (fun Z =>
+        χ (x Z) * ((m/d) * (p Z * L ((P (x Z)-P c) (R₀ ((B (x Z)-B c) (P (x Z) t))))))) Y‖ ≤
+        price * ‖t‖ * rectangle := by
+  intro x P R₀ price rectangle t Y k hk
+  let O := x ⁻¹' Ω
+  let grow := 1 + ‖Y‖
+  let cutFee := (max 1 (d/(bχ:ℝ)))^N * Cχ
+  let quad := ∑ i ∈ Finset.range (N+1), ‖iteratedFDeriv ℝ i (p : X → ℝ) Y‖
+  have hB : 0 ≤ MB := (mul_nonneg (pow_nonneg b.property.le 1) (norm_nonneg _)).trans
+    (row 1 le_rfl first c hc)
+  have hP := proj.budget.2.1
+  have hχ := cut.budget.2.1
+  have cutNN : 0 ≤ cutFee := mul_nonneg (pow_nonneg (zero_le_one.trans (le_max_left 1 _)) _) hχ
+  have priceNN : 0 ≤ price := by
+    change 0 ≤ ((2:ℝ)^N)^4 * cutFee * |m| * ‖L‖ * ‖R₀‖ * MP^2 * MB * (d/(b:ℝ)^2)
+    have hb := b.property
+    positivity
+  have rectNN : 0 ≤ rectangle := Finset.sum_nonneg fun i _ =>
+    add_nonneg (add_nonneg (apply_nonneg _ _) (mul_nonneg (by norm_num) (apply_nonneg _ _))) (apply_nonneg _ _)
+  have affine : ContDiff ℝ ∞ x := contDiff_const.add (contDiff_id.const_smul d)
+  by_cases hit : x Y ∈ K
+  · have here : Y ∈ O := inside hit
+    have small : ({Y} : Set X) ⊆ O := Set.singleton_subset_iff.mpr here
+    have opened : IsOpen O := op.preimage affine.continuous
+    have regP : ContDiffOn ℝ ∞ (P ∘ x) O := proj.smooth.comp affine.contDiffOn (fun _ hz => hz)
+    have regB : ContDiffOn ℝ ∞ (B ∘ x) O := smooth.comp affine.contDiffOn (fun _ hz => hz)
+    have ratio := div_nonneg hd.le b.property.le
+    have growth : 0 ≤ grow := by dsimp only [grow]; positivity
+    let unit : Width := ⟨1,one_pos⟩
+    have deltaP : ForcingJet N unit O {Y} (fun Z => P (x Z)-P c) (MP*(d/(b:ℝ))*grow) :=
+      physical_unit_jet_at (regP.sub contDiffOn_const) (mul_nonneg (mul_nonneg hP ratio) growth)
+        (physical_centered_rescaling_jet_price P op convex inside hc first (proj.smooth.of_le (by simp))
+          hd fit hP (fun i _ hi z hz => proj.budget.2.2 i hi z hz) Y hit)
+    have deltaB : ForcingJet N unit O {Y} (fun Z => B (x Z)-B c) (MB*(d/(b:ℝ))*grow) :=
+      physical_unit_jet_at (regB.sub contDiffOn_const) (mul_nonneg (mul_nonneg hB ratio) growth)
+        (physical_centered_rescaling_jet_price B op convex inside hc first (smooth.of_le (by simp))
+          hd fit hB row Y hit)
+    have pAt : ForcingJet N unit O {Y} (P ∘ x) MP := by
+      apply physical_unit_jet_at regP hP
+      intro i hi
+      have paid := physical_rescaled_jet_at P c Y hd b (fun j hj => proj.budget.2.2 j hj _ hit) i hi
+      simpa only [max_eq_left ((div_le_one b.property).mpr fit),one_pow,one_mul] using paid
+    let ev : (S →L[ℝ] S) →L[ℝ] S := ContinuousLinearMap.apply ℝ S t
+    have eNorm : ‖ev‖ ≤ ‖t‖ := by
+      apply ev.opNorm_le_bound (norm_nonneg _)
+      intro A
+      change ‖A t‖ ≤ ‖t‖ * ‖A‖
+      simpa only [mul_comm ‖t‖ ‖A‖] using A.le_opNorm t
+    have pt := (ForcingJet.linear opened small ev pAt).increase (mul_le_mul_of_nonneg_right eNorm hP)
+    have difference := ForcingJet.bilinear opened small (ContinuousLinearMap.id ℝ (S →L[ℝ] Q))
+      ContinuousLinearMap.norm_id_le deltaB pt
+    have lifted := ForcingJet.linear opened small R₀ difference
+    have moving := ForcingJet.bilinear opened small (ContinuousLinearMap.id ℝ (S →L[ℝ] S))
+      ContinuousLinearMap.norm_id_le deltaP lifted
+    have reading := ForcingJet.linear opened small L moving
+    have profile : ForcingJet N unit O {Y} (p : X → ℝ) quad := by
+      apply physical_unit_jet_at p.smooth'.contDiffOn (Finset.sum_nonneg fun _ _ => norm_nonneg _)
+      intro i hi
+      exact Finset.single_le_sum (fun j _ => norm_nonneg _) (Finset.mem_range_succ_iff.mpr hi)
+    have cutAt : ForcingJet N unit O {Y} (χ ∘ x) cutFee :=
+      physical_unit_jet_at ((contDiffOn_univ.mp cut.smooth).comp affine).contDiffOn cutNN
+        (physical_rescaled_jet_at χ c Y hd bχ (fun i hi => cut.budget.2.2 i hi _ (Set.mem_univ _)))
+    have full := ForcingJet.product opened small cutAt
+      (ForcingJet.scale opened small (m/d) (ForcingJet.product opened small profile reading))
+    have paid := full.budget.2.2 k hk Y (Set.mem_singleton Y)
+    change (1:ℝ)^k * ‖iteratedFDeriv ℝ k (fun Z =>
+      χ (x Z) * ((m/d) * (p Z * L ((P (x Z)-P c) (R₀ ((B (x Z)-B c) (P (x Z) t))))))) Y‖ ≤
+      (2:ℝ)^N * cutFee * (|m/d| * ((2:ℝ)^N * quad *
+        (‖L‖ * ((2:ℝ)^N * (MP*(d/(b:ℝ))*grow) *
+          (‖R₀‖ * ((2:ℝ)^N * (MB*(d/(b:ℝ))*grow) * (‖t‖*MP))))))) at paid
+    rw [one_pow,one_mul] at paid
+    have weights : (‖Y‖^w * grow^2) * quad ≤ rectangle := by
+      dsimp only [quad,rectangle]
+      rw [Finset.mul_sum]
+      apply Finset.sum_le_sum
+      intro i _
+      calc
+        _ = ‖Y‖^w * ‖iteratedFDeriv ℝ i (p : X → ℝ) Y‖ +
+            2 * (‖Y‖^(w+1) * ‖iteratedFDeriv ℝ i (p : X → ℝ) Y‖) +
+            ‖Y‖^(w+2) * ‖iteratedFDeriv ℝ i (p : X → ℝ) Y‖ := by
+          dsimp only [grow]
+          rw [pow_succ ‖Y‖ (w+1),pow_succ ‖Y‖ w]
+          ring
+        _ ≤ _ := add_le_add (add_le_add (SchwartzMap.le_seminorm ℝ w i p Y)
+          (mul_le_mul_of_nonneg_left (SchwartzMap.le_seminorm ℝ (w+1) i p Y) (by norm_num)))
+          (SchwartzMap.le_seminorm ℝ (w+2) i p Y)
+    apply (mul_le_mul_of_nonneg_left paid (pow_nonneg (norm_nonneg _) _)).trans
+    calc
+      _ = (price * ‖t‖) * ((‖Y‖^w * grow^2) * quad) := by
+        change _ = (((2:ℝ)^N)^4 * cutFee * |m| * ‖L‖ * ‖R₀‖ * MP^2 *
+          MB * (d/(b:ℝ)^2) * ‖t‖) * ((‖Y‖^w * grow^2) * quad)
+        rw [abs_div,abs_of_pos hd]
+        field_simp [hd.ne',b.property.ne'] <;> ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left weights (mul_nonneg priceNN (norm_nonneg _))
+  · have off : x Y ∉ tsupport χ := fun h => hit (supp h)
+    have zeroCut : (χ ∘ x) =ᶠ[𝓝 Y] (0 : X → ℝ) :=
+      (notMem_tsupport_iff_eventuallyEq.mp off).comp_tendsto affine.continuous.continuousAt
+    have zeroGerm : (fun Z => χ (x Z) * ((m/d) *
+        (p Z * L ((P (x Z)-P c) (R₀ ((B (x Z)-B c) (P (x Z) t))))))) =ᶠ[𝓝 Y] (0 : X → ℝ) := by
+      filter_upwards [zeroCut] with Z hz
+      change χ (x Z) = 0 at hz
+      simp only [hz,zero_mul,Pi.zero_apply]
+    rw [(zeroGerm.iteratedFDeriv ℝ k).eq_of_nhds,iteratedFDeriv_zero,Pi.zero_apply,norm_zero,mul_zero]
+    exact mul_nonneg (mul_nonneg priceNN (norm_nonneg _)) rectNN
+
+#print axioms physicalHermite_cut_normal_row_variation_price
+
 end PurchasedProjection
 
 end CriticalEmbedding.Endpoint.PrimaryGaussianTransport
