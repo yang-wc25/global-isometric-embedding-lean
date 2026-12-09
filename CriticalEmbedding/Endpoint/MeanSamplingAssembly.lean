@@ -3,6 +3,7 @@ import CriticalEmbedding.Endpoint.MeanFourierAssembly
 import CriticalEmbedding.Endpoint.AngularTaylorCubature
 import CriticalEmbedding.Convergence.Smoothing.TensorJetEvaluation
 import GlobalEmbedding.Offline.CompactParametricIntegral
+import GlobalEmbedding.Paper.FinitePositiveSpanStability
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 
@@ -1021,6 +1022,69 @@ theorem NormalMeanChart.exists_sampling_continuousPrimary_row [T2Space M]
 end MaterialRow
 
 end GlobalPrimary
+
+/-- The positive weights of the original columns have exact moment `target` on
+their signed region. A compact set of joint parameters can contain the entire
+product of the allowed node bodies, so one bound covers all node choices. -/
+theorem registered_exact_moment_weights_with_jet_price
+    {ι V : Type*} [Fintype ι] [Nonempty ι]
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    (O : Set X) (hO : IsOpen O) (v : X → ι → V) (target : X → V)
+    (hv : ∀ i, ContDiffOn ℝ ∞ (fun x ↦ v x i) O) (ht : ContDiffOn ℝ ∞ target O) :
+    let G := {x ∈ O | ∀ u : V, u ≠ 0 → ∃ i, 0 < inner ℝ (v x i) u}
+    let aim := fun x ↦ target x - ∑ i, v x i
+    let w := fun x i ↦ 1 + Real.exp (inner ℝ (v x i) (matrixExponentialMomentInverse (v x) (aim x)))
+    IsOpen G ∧ (∀ x i, 1 < w x i) ∧ (∀ x ∈ G, ∑ i, w x i • v x i = target x) ∧
+      (∀ i, ContDiffOn ℝ ∞ (fun x ↦ w x i) G) ∧
+      ∀ (K : Set X), IsCompact K → K ⊆ G → ∀ J : ℕ, ∃ C : ℝ, 0 ≤ C ∧
+        ∀ i (k : ℕ), k ≤ J → ∀ x ∈ K, ‖iteratedFDeriv ℝ k (fun z ↦ w z i) x‖ ≤ C := by
+  classical
+  intro G aim w
+  have inside : G ⊆ O := fun _ hx ↦ hx.1
+  have signed (x : X) (hx : x ∈ G) : ∀ u : V, u ≠ 0 → ∃ i, 0 < inner ℝ (v x i) u := hx.2
+  have openG : IsOpen G := by
+    apply isOpen_iff_mem_nhds.mpr
+    intro o ho
+    have sign : ∀ u : V, u ≠ 0 → ∃ i, 0 < inner ℝ u (v o i) := by
+      intro u hu
+      simpa only [real_inner_comm] using signed o ho u hu
+    obtain ⟨ε, r, hε, hr, stable⟩ := finite_positive_span_stable (v o) sign
+    let W := O ∩ (fun z ↦ v z - v o) ⁻¹' ball (0 : ι → V) ε
+    have reg : ContDiffOn ℝ ∞ v O := contDiffOn_pi.mpr hv
+    have opened : IsOpen W :=
+      (reg.sub contDiffOn_const).continuousOn.isOpen_inter_preimage hO isOpen_ball
+    have here : o ∈ W := ⟨inside ho, by simpa [W] using hε⟩
+    apply Filter.mem_of_superset (opened.mem_nhds here)
+    intro z hz
+    refine ⟨hz.1, ?_⟩
+    have small : ‖v z - v o‖ < ε := by simpa only [mem_ball, dist_zero_right] using hz.2
+    have margin := (stable (v z) (fun i ↦ (norm_le_pi_norm (v z - v o) i).trans small.le)).1
+    intro u hu
+    have hn : 0 < ‖u‖ := norm_pos_iff.mpr hu
+    have unit : ‖‖u‖⁻¹ • u‖ = 1 := by
+      simp [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hn), hn.ne']
+    obtain ⟨i, hi⟩ := margin _ unit
+    have hit : 0 < ‖u‖⁻¹ * inner ℝ u (v z i) := by
+      simpa only [real_inner_smul_left] using hr.trans_le hi
+    exact ⟨i, by simpa only [real_inner_comm] using (mul_pos_iff_of_pos_left (inv_pos.mpr hn)).mp hit⟩
+  have cols (i : ι) := (hv i).mono inside
+  have sumReg : ContDiffOn ℝ ∞ (fun x ↦ ∑ i, v x i) G :=
+    ContDiffOn.sum (s := Finset.univ) (fun i _ ↦ cols i)
+  have root := matrixExponentialMomentInverse_contDiffOn G openG v aim cols
+    ((ht.mono inside).sub sumReg) signed
+  have smooth (i : ι) : ContDiffOn ℝ ∞ (fun x ↦ w x i) G :=
+    contDiffOn_const.add (((cols i).inner ℝ root).exp)
+  refine ⟨openG, fun x i ↦ lt_add_of_pos_right _ (Real.exp_pos _), ?_, smooth, ?_⟩
+  · intro x hx
+    have full : (∑ i, Real.exp (inner ℝ (v x i) (matrixExponentialMomentInverse (v x) (aim x))) •
+        v x i) = aim x := matrixExponentialMomentInverse_moment (v x) (signed x hx) (aim x)
+    simp only [w, add_smul, one_smul, Finset.sum_add_distrib, full, aim]
+    abel
+  · intro K compact subset J
+    obtain ⟨C, hC, bound⟩ := exists_compact_coefficient_jet_price (fun _ : ι ↦ K) (fun _ ↦ compact)
+      (fun i x ↦ w x i) (fun i x hx ↦ (smooth i).contDiffAt (openG.mem_nhds (subset hx))) 0 J
+    exact ⟨C, hC, fun i k hk x hx ↦ by simpa only [Nat.add_zero] using bound i k hk x hx⟩
+
 end CriticalEmbedding.Endpoint
 end
 
