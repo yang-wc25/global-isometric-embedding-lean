@@ -1,0 +1,3 @@
+$ lake env lean /content/axiom_query.lean
+[exit=1 duration=1.59s]
+/content/axiom_query.lean:1:0: error: object file '/content/repo/.lake/build/lib/lean/CriticalEmbedding.olean' of module CriticalEmbedding does not exist
