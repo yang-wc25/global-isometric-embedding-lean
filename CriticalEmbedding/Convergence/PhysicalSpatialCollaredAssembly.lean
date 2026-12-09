@@ -1,5 +1,6 @@
 import CriticalEmbedding.Convergence.PhysicalSpatialLetterGeometry
 import CriticalEmbedding.Convergence.PhysicalSpatialPrimaryBudgets
+import CriticalEmbedding.Convergence.PhysicalSpatialParameterElection
 import CriticalEmbedding.Convergence.PhysicalPrimaryTransportBridge
 import CriticalEmbedding.Convergence.PhysicalNormalMeanSourcePrices
 import CriticalEmbedding.Endpoint.CubicPrimaryMean
@@ -61,6 +62,80 @@ theorem ForcingJet.exists_open_neighborhood {V : Type*}
     add_nonneg paid.budget.2.1 slack.le,?_⟩
   intro k hk x hx
   exact ((interior_subset hx).2 (⟨k,Nat.lt_succ_of_le hk⟩ : Fin (N+1))).le
+
+/-- Extra Taylor powers bought before choosing an amplitude or a reached
+buffer. The finer of the two physical bands fixes the reserve. -/
+def spatialTaylorSquareReserve {n r : ℕ} (sampling : PhysicalFeedbackParameters n r) : ℕ :=
+  ⌈(blockExponent r + 2*sampling.β) / physicalFeedbackMargin r⌉₊
+
+theorem spatialTaylorSquareReserve_spec {n r : ℕ} (sampling : PhysicalFeedbackParameters n r) :
+    blockExponent r + 2*sampling.β ≤ physicalFeedbackMargin r * (spatialTaylorSquareReserve sampling : ℝ) := by
+  rw [mul_comm (physicalFeedbackMargin r) (spatialTaylorSquareReserve sampling : ℝ)]
+  exact (div_le_iff₀ (physicalFeedbackMargin_pos r)).mp (Nat.le_ceil _)
+
+/-- Increase the Taylor degree in the existing four-order purchase. The
+original old and fine estimates and all three other orders are retained. -/
+theorem exists_spatialCollared_taylor_orders {n r : ℕ} (sampling : PhysicalFeedbackParameters n r)
+    (steps minimum : ℕ) (g₀ : ℝ) (hg₀ : 0 < g₀) (oldGoal fineGoal tailGoal : ℝ) :
+    ∃ Q angle space tail : ℕ, minimum ≤ Q ∧ steps + spatialTaylorSquareReserve sampling ≤ Q+1 ∧
+      oldGoal < ((Q+1 : ℕ) : ℝ)*g₀ ∧ fineGoal < ((Q+1 : ℕ) : ℝ)*sampling.β ∧
+      max oldGoal fineGoal < ((angle+1 : ℕ) : ℝ)*sampling.β ∧
+      max oldGoal fineGoal < (space : ℝ)*sampling.β ∧ tailGoal < (tail : ℝ)*sampling.β := by
+  obtain ⟨q,angle,space,tail,old,fine,angular,spatial,decay⟩ :=
+    exists_late_sampling_orders sampling g₀ hg₀ oldGoal fineGoal tailGoal
+  let Q := max q (max minimum (steps + spatialTaylorSquareReserve sampling))
+  have oldDegree : q ≤ Q := le_max_left _ _
+  have requested : minimum ≤ Q := (le_max_left _ _).trans (le_max_right _ _)
+  have extra : steps + spatialTaylorSquareReserve sampling ≤ Q := (le_max_right _ _).trans (le_max_right _ _)
+  have raised : ((q+1 : ℕ) : ℝ) ≤ ((Q+1 : ℕ) : ℝ) := by exact_mod_cast Nat.succ_le_succ oldDegree
+  exact ⟨Q,angle,space,tail,requested,by omega,
+    old.trans_le (mul_le_mul_of_nonneg_right raised hg₀.le),
+    fine.trans_le (mul_le_mul_of_nonneg_right raised sampling.beta_pos.le),angular,spatial,decay⟩
+
+/-- On either actual band the standard state's radius-to-buffer ratio
+provides the missing square of the spatial radius in the Taylor remainder. -/
+theorem PhysicalIterationStandard.spatialCollared_taylor_square {M ι : Type*}
+    [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M] [Fintype ι]
+    {A : BufferedScalarAtlas ι n M} {c : ι → X} {s : Pos} {hs : (s : ℝ) ≤ 1} {B : ℕ → TransferBlock}
+    {g : ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)}
+    {F : M → Y} {σ : ℝ} {r : ℕ} {p : PhysicalIterationState (n:=n) (M:=M)}
+    (std : PhysicalIterationStandard A c s hs B g F σ r p) (exp : (B r).ε = blockExponent r/2048)
+    (sampling : PhysicalFeedbackParameters n r) (steps Q : ℕ)
+    (order : steps + spatialTaylorSquareReserve sampling ≤ Q+1)
+    {x : ℝ} (band : x = blockExponent r ∨ x = blockExponent r + 2*sampling.β) :
+    let h := p.amplitude
+    let d := Real.sqrt (h^x)
+    let b := p.width*h^(B r).ε
+    let θ := d/b
+    θ^(Q+1) ≤ θ^steps*d^2 ∧ d^2*θ^(Q+1) ≤ d^4*θ^steps := by
+  intro h d b θ
+  have lower : blockExponent r ≤ x := by
+    rcases band with e | e <;> rw [e] <;> linarith only [sampling.beta_pos]
+  have upper : x ≤ blockExponent r + 2*sampling.β := by
+    rcases band with e | e <;> rw [e] <;> linarith only [sampling.beta_pos]
+  have hb : 0 < b := mul_pos p.width_pos (Real.rpow_pos_of_pos p.positive _)
+  have nonnegative : 0 ≤ θ := div_nonneg (Real.sqrt_nonneg _) hb.le
+  have ratio : θ ≤ h^(physicalFeedbackMargin r) := (std.spatialPrimary_ratio exp lower).1
+  have small : θ ≤ 1 := ratio.trans (Real.rpow_le_one p.positive.le p.small.le (physicalFeedbackMargin_pos r).le)
+  let N := spatialTaylorSquareReserve sampling
+  have wave : d^2 = h^x := Real.sq_sqrt (Real.rpow_nonneg p.positive.le _)
+  have paid : θ^N ≤ d^2 := calc
+    _ ≤ (h^(physicalFeedbackMargin r))^N := pow_le_pow_left₀ nonnegative ratio N
+    _ = h^(physicalFeedbackMargin r*(N:ℝ)) := (Real.rpow_mul_natCast p.positive.le _ _).symm
+    _ ≤ h^x := Real.rpow_le_rpow_of_exponent_ge p.positive p.small.le (upper.trans (spatialTaylorSquareReserve_spec sampling))
+    _ = d^2 := wave.symm
+  have gain : θ^(Q+1) ≤ θ^steps*d^2 := calc
+    _ ≤ θ^(steps+N) := pow_le_pow_of_le_one nonnegative small order
+    _ = θ^steps*θ^N := pow_add θ steps N
+    _ ≤ θ^steps*d^2 := mul_le_mul_of_nonneg_left paid (pow_nonneg nonnegative _)
+  refine ⟨gain,?_⟩
+  calc
+    _ ≤ d^2*(θ^steps*d^2) := mul_le_mul_of_nonneg_left gain (sq_nonneg d)
+    _ = d^4*θ^steps := by ring
+
+#print axioms spatialTaylorSquareReserve_spec
+#print axioms exists_spatialCollared_taylor_orders
+#print axioms PhysicalIterationStandard.spatialCollared_taylor_square
 
 section GrowingLattice
 variable {ι S F M : Type*} {q : ℕ} [Fintype ι] [DecidableEq ι]
@@ -987,6 +1062,25 @@ local notation "buffer" => (⟨p.width*p.amplitude^(blocks r).ε,
 local notation "nativeFee" => packetTransitionPrice (site.transition maxOrder) maxOrder*
   spatialPrimaryNativePrice maxOrder freq (A.positionPrice (maxOrder+1))
 local notation "errorFee" => gaussianProjectionFactor site.atlas site.window site.closed site.inside m
+
+/-- Reprice the position jet at its elected collared node. The two copies
+of the radius square are available before passing to the strain estimate. -/
+theorem PhysicalIterationStandard.spatialCollared_taylor_position_jet
+    (std : PhysicalIterationStandard site.atlas site.center site.scale site.smallScale blocks metric Fstar σ r p)
+    (same : site.amplitude = p.amplitude) (exp : (blocks r).ε = blockExponent r/2048)
+    (steps Q : ℕ) (order : steps + spatialTaylorSquareReserve (P₁) ≤ Q+1)
+    (x : C → ℝ) (radii : ∀ c, (radius c:ℝ) = Real.sqrt (site.amplitude^(x c)))
+    (bands : ∀ c, x c = blockExponent r ∨ x c = blockExponent r+2*(P₁).β)
+    (a : slot) {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {k : ℕ} {ell : Pos} {O Z : Set X} {f : X → V} {E : ℝ≥0}
+    (jet : ForcingJet k ell O Z f ((E:ℝ)*((dₛ a:ℝ)^2*((dₛ a:ℝ)/buffer)^(Q+1)))) :
+    ForcingJet k ell O Z f ((E:ℝ)*((dₛ a:ℝ)^4*((dₛ a:ℝ)/buffer)^steps)) := by
+  apply jet.increase
+  apply mul_le_mul_of_nonneg_left _ E.property
+  rw [radii,same]
+  exact (std.spatialCollared_taylor_square exp (P₁) steps Q order (bands (index₁ a).1)).2
+
+#print axioms PhysicalIterationStandard.spatialCollared_taylor_position_jet
 
 include owners unique in
 /-- Construct the exact sampled costs used at the collared stage
