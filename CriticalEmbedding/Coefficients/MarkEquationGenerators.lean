@@ -111,7 +111,9 @@ def equationGenerators (J : Type*) [Fintype J] (card : Fintype.card J=w) :
 /-- The original `det D ⊗ (det TB)*` cover on all marks, including
 marks lying above the future exceptional set. -/
 def markOrientationAtlas (c : ℕ) (size : n/20+(h-1)+c=w) :
-    Atlas (ι := Mk) (fun p => markOrientation A K (Fin (n/20+(h-1))) (Fin c) p) :=
+    @Atlas Mk Mk _ (fun p : Mk => markOrientation (E := E) A K (Fin (n/20+(h-1))) (Fin c) p)
+      (fun p => AddSubgroup.toAddCommGroup
+        (markOrientation (E := E) A K (Fin (n/20+(h-1))) (Fin c) p)) :=
   determinantAtlas (tangentGenerators A b)
     (equationGenerators A K b frames (Fin (n/20+(h-1))⊕Fin c) (by simpa using size))
 
