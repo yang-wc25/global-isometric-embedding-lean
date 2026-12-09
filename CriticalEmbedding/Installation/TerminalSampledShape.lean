@@ -7582,7 +7582,32 @@ private theorem native_funded_grouped_paid_jet
 #print axioms native_funded_grouped_paid_jet
 
 
-private abbrev native_installed_stage_data (entry : ℝ) : Prop :=
+section InstalledCutoff
+
+variable {place width pulseWidth terminalWidth doors rawSmooth core copies}
+
+/-- The installed correction on the chosen last map pays the physical cutoff at its actual slope. -/
+theorem OriginalInstalledCorrectionAt.chartHistoryTensor_le
+    {blocks : PhysicalTransferBlocks atlas} {analytic : ℕ → ℝ} {hα : ∀ j, 0 < analytic j}
+    {guard : ℝ} {hg : 0 < guard}
+    (receipt : OriginalInstalledCorrectionAt (atlas:=atlas) (hh:=hh) (place:=place)
+      (seed:=seed) (q:=q) (spray:=spray) (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
+      (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=analytic)
+      (hα:=hα) (guard:=guard) (hg:=hg)) :
+    ∀ i, ∀ z ∈ tsupport (atlas.cutoff i), ‖chartHistoryTensor g αt Fout (atlas.chart i) z‖ ≤
+      installedQuarticAmplitude atlas blocks analytic guard hg := by
+  obtain ⟨_,jets,_⟩ := receipt (fun _ => 0)
+  apply chartHistoryTensor_le_of_native_cutoff atlas g Fout αt _ (fun _ => 0) terminalWidth
+  intro i y hy
+  simpa only [norm_iteratedFDeriv_zero] using jets i y hy 0 (Nat.zero_le _)
+
+#print axioms OriginalInstalledCorrectionAt.chartHistoryTensor_le
+
+end InstalledCutoff
+
+/-- The final width, slope, smooth map and physical metric estimate of the same installation. -/
+abbrev native_installed_stage_data (entry : ℝ) : Prop :=
   (terminalWidth:ℝ)≤1 ∧ 0<αt ∧ αt≤1 ∧ ContMDiff IM 𝓘(ℝ,Target) ∞ Fout ∧
     ∀ i, ∀ z ∈ tsupport (ag.cutoff i), ‖chartHistoryTensor g αt Fout (ag.chart i) z‖ ≤ entry
 
@@ -8326,14 +8351,12 @@ private theorem native_funded_rooms_from_tight_history
       exact (payment.ordinary_nesting i).trans (ih (by omega))
   have pulseBelow := payment.pulse_nesting.trans (past bCount le_rfl)
   have pulseOne := pulseBelow.trans baseOne
-  obtain ⟨eOne,terminalJets,_,elliptic,_,_⟩ := entrance (fun _ => 0)
+  obtain ⟨eOne,_,_,elliptic,_,_⟩ := entrance (fun _ => 0)
   refine ⟨base,requestedBase,baseOne,baseRad,widths,pulse,e,pulseBelow,eNamed,eLimit,?_⟩
   intro data₀ cols₀ bank₀ initial₀ entryD run₀
   refine ⟨payment,dsGap,oldCap,oldBound,starts,?_,?_,?_⟩
-  · refine ⟨eOne,μPos,μLate.trans late.choose_spec.2.1,heightOk.1,?_⟩
-    apply chartHistoryTensor_le_of_native_cutoff ag g _ _ entryD (fun _ => 0) e
-    intro i y hy
-    simpa only [norm_iteratedFDeriv_zero] using terminalJets i y hy 0 (Nat.zero_le _)
+  · exact ⟨eOne,μPos,μLate.trans late.choose_spec.2.1,heightOk.1,
+      OriginalInstalledCorrectionAt.chartHistoryTensor_le entrance⟩
   · have dq : 0<qRad+1 := by linarith only [radialTicket.choose_spec.1]
     have dk : 0<8*(Kname+1) := by linarith only [nomTicket.choose_spec.1]
     have radialUnder : τ*qRad≤limitE :=
@@ -8819,7 +8842,9 @@ private theorem native_spent_room_raw_parameters
 end SpentRoomHistory
 
 include b rawSmooth hh in
-private theorem native_grouped_cell_book_and_funded_history
+/-- Elect the grouped cells and realize their funded history with the physical cutoff
+estimate on its installed terminal map. -/
+theorem native_grouped_cell_book_and_funded_history
     (hlarge : exactNativeGroupThreshold≤n)
     (sw : Fin 2 → M → ℝ) (choices : AllCoordinates n pos (RemainingRegister n) (MasterRegister n))
     (K₀ O₀ : Site → Set M) (dw : ℝ)
