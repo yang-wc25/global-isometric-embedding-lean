@@ -1127,6 +1127,59 @@ theorem registered_exact_moment_weight_change_coordinates
     1 + Real.exp (inner ℝ (moved i) z)
   rw [roots, pair]
 
+/-- The joint compact price also bounds the spatial derivatives with any one
+allowed node tuple held fixed. The body only restricts node values. -/
+theorem registered_exact_moment_weights_spatial_jet_price
+    {P ι V : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    [Fintype ι] [Nonempty ι]
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    (O : Set (X × P)) (hO : IsOpen O) (v : X × P → ι → V) (target : X × P → V)
+    (hv : ∀ i, ContDiffOn ℝ ∞ (fun p ↦ v p i) O) (ht : ContDiffOn ℝ ∞ target O)
+    (K : Set X) (body : Set P) (hK : IsCompact K) (hbody : IsCompact body)
+    (inside : K ×ˢ body ⊆ O)
+    (signed : ∀ p ∈ K ×ˢ body, ∀ u : V, u ≠ 0 → ∃ i, 0 < inner ℝ (v p i) u) :
+    let aim := fun p ↦ target p - ∑ i, v p i
+    let w := fun p i ↦ 1 + Real.exp (inner ℝ (v p i) (matrixExponentialMomentInverse (v p) (aim p)))
+    ∀ J : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ θ ∈ body, ∀ i (k : ℕ), k ≤ J → ∀ x ∈ K,
+      ‖iteratedFDeriv ℝ k (fun y ↦ w (y, θ) i) x‖ ≤ C := by
+  intro aim w J
+  let G := {p ∈ O | ∀ u : V, u ≠ 0 → ∃ i, 0 < inner ℝ (v p i) u}
+  have spec := registered_exact_moment_weights_with_jet_price O hO v target hv ht
+  have openG : IsOpen G := spec.1
+  have included : K ×ˢ body ⊆ G := fun p hp ↦ ⟨inside hp, signed p hp⟩
+  obtain ⟨C, hC, joint⟩ := spec.2.2.2.2 (K ×ˢ body) (hK.prod hbody) included J
+  refine ⟨C, hC, ?_⟩
+  intro θ hθ i k hk x hx
+  let f := fun p : X × P ↦ w p i
+  let L := ContinuousLinearMap.inl ℝ X P
+  let b : X × P := (0, θ)
+  let shift := fun p : X × P ↦ b + p
+  let U := shift ⁻¹' G
+  have reg : ContDiffOn ℝ ∞ f G := spec.2.2.2.1 i
+  have tr : ContDiff ℝ ∞ shift := contDiff_const.add contDiff_id
+  have op : IsOpen U := openG.preimage tr.continuous
+  have dom : IsOpen (L ⁻¹' U) := op.preimage L.continuous
+  have shifted : ContDiffOn ℝ ∞ (f ∘ shift) U := reg.comp tr.contDiffOn (fun _ hp ↦ hp)
+  have path (y : X) : b + L y = (y, θ) := by simp [b, L]
+  have loc : L x ∈ U := by
+    change b + L x ∈ G
+    rw [path]
+    exact included ⟨hx, hθ⟩
+  have chain := L.iteratedFDerivWithin_comp_right shifted op.uniqueDiffOn dom.uniqueDiffOn loc
+    (i := k) (by simp)
+  rw [iteratedFDerivWithin_of_isOpen k dom loc, iteratedFDerivWithin_of_isOpen k op loc] at chain
+  have slice : (fun y : X ↦ w (y, θ) i) = (f ∘ shift) ∘ L :=
+    funext fun y ↦ congrArg f (path y).symm
+  have translate : iteratedFDeriv ℝ k (f ∘ shift) (L x) = iteratedFDeriv ℝ k f (x, θ) :=
+    (iteratedFDeriv_comp_add_left (𝕜 := ℝ) (f := f) k b (L x)).trans
+      (congrArg (iteratedFDeriv ℝ k f) (path x))
+  rw [slice, chain, translate]
+  apply ((iteratedFDeriv ℝ k f (x, θ)).norm_compContinuousLinearMap_le (fun _ : Fin k ↦ L)).trans
+  rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+  have normL : ‖L‖ ≤ 1 := ContinuousLinearMap.norm_inl_le_one
+  exact (mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ (norm_nonneg L) normL)).trans
+    (joint i k hk (x, θ) ⟨hx, hθ⟩)
+
 end CriticalEmbedding.Endpoint
 end
 

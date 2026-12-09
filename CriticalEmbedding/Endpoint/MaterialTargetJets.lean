@@ -3266,18 +3266,18 @@ theorem broad_material_target_sub_placed_strain_eqOn_grid
         ⟨x y, hx, rfl⟩
       exact if_pos ⟨inOwner, body a inBody⟩
   let cuts := (Finset.univ : Finset ι) ×ˢ box
-  let π := physicalGridPartition L.atlas L.center L.scale o b box enough
+  let gridPartition := physicalGridPartition L.atlas L.center L.scale o b box enough
   have partEq (c : ↥cuts) :
-      ⇑(π c) = physicalGridMask L.atlas L.center L.scale o b c.val.1 c.val.2 :=
+      ⇑(gridPartition c) = physicalGridMask L.atlas L.center L.scale o b c.val.1 c.val.2 :=
     (physicalGridPartition_spec L.atlas L.center L.scale o b box enough).1 c
   have maskSum (p : M) : ∑ a, mask a p = 1 := by
     calc
-      _ = ∑ a : Fin cnt, π (slot a) p := by
+      _ = ∑ a : Fin cnt, gridPartition (slot a) p := by
         apply Finset.sum_congr rfl
         intro a _
         exact (congrFun (partEq (slot a)) p).symm
-      _ = ∑ c : ↥cuts, π c p := slot.sum_comp (fun c : ↥cuts ↦ π c p)
-      _ = 1 := by simpa only [finsum_fintype] using π.sum_eq_one (Set.mem_univ p)
+      _ = ∑ c : ↥cuts, gridPartition c p := slot.sum_comp (fun c : ↥cuts ↦ gridPartition c p)
+      _ = 1 := by simpa only [finsum_fintype] using gridPartition.sum_eq_one (Set.mem_univ p)
   have general : EqOn lhs (fun y ↦
       (1 - ∑ a, eff a y) • chartTensorField (L.chart i) L.demand.val y +
         ∑ a, eff a y • lead a y) O :=
@@ -3782,12 +3782,12 @@ theorem broad_material_target_sub_placed_strain_eqOn_active_grid
       exact if_pos ⟨inOwner, body a inBody⟩
   let cuts := (Finset.univ : Finset ι) ×ˢ box
   let chosen : Finset ↥cuts := (Finset.univ : Finset (Fin cnt)).map slot
-  let π := physicalGridPartition L.atlas L.center L.scale o b box enough
+  let gridPartition := physicalGridPartition L.atlas L.center L.scale o b box enough
   have partEq (c : ↥cuts) :
-      ⇑(π c) = physicalGridMask L.atlas L.center L.scale o b c.val.1 c.val.2 :=
+      ⇑(gridPartition c) = physicalGridMask L.atlas L.center L.scale o b c.val.1 c.val.2 :=
     (physicalGridPartition_spec L.atlas L.center L.scale o b box enough).1 c
   have maskSum (p : M) : ∑ a, mask a p = 1 := by
-    have omitted (c : ↥cuts) (hc : c ∉ chosen) : π c p = 0 := by
+    have omitted (c : ↥cuts) (hc : c ∉ chosen) : gridPartition c p = 0 := by
       by_contra hn
       have nonzero : physicalGridMask L.atlas L.center L.scale o b c.val.1 c.val.2 p ≠ 0 := by
         rw [← partEq c]
@@ -3799,15 +3799,15 @@ theorem broad_material_target_sub_placed_strain_eqOn_active_grid
       obtain ⟨a, ha⟩ := covered c nonempty
       exact hc (Finset.mem_map.mpr ⟨a, Finset.mem_univ a, ha⟩)
     calc
-      _ = ∑ a : Fin cnt, π (slot a) p := by
+      _ = ∑ a : Fin cnt, gridPartition (slot a) p := by
         apply Finset.sum_congr rfl
         intro a _
         exact (congrFun (partEq (slot a)) p).symm
-      _ = ∑ c ∈ chosen, π c p :=
-        (Finset.sum_map (Finset.univ : Finset (Fin cnt)) slot (fun c : ↥cuts ↦ π c p)).symm
-      _ = ∑ c : ↥cuts, π c p :=
+      _ = ∑ c ∈ chosen, gridPartition c p :=
+        (Finset.sum_map (Finset.univ : Finset (Fin cnt)) slot (fun c : ↥cuts ↦ gridPartition c p)).symm
+      _ = ∑ c : ↥cuts, gridPartition c p :=
         Finset.sum_subset (Finset.subset_univ chosen) (fun c _ hc ↦ omitted c hc)
-      _ = 1 := by simpa only [finsum_fintype] using π.sum_eq_one (Set.mem_univ p)
+      _ = 1 := by simpa only [finsum_fintype] using gridPartition.sum_eq_one (Set.mem_univ p)
   have general : EqOn lhs (fun y ↦
       (1 - ∑ a, eff a y) • chartTensorField (L.chart i) L.demand.val y +
         ∑ a, eff a y • lead a y) O :=
