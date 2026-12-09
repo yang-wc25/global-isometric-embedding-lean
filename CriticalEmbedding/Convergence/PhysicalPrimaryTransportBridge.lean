@@ -3370,6 +3370,177 @@ theorem fixedGaussian_sourceProjection_at_square_reserve (S T : FixedGaussianSit
         (mul_le_mul_of_nonneg_right paying (norm_nonneg _)) (norm_nonneg _)) _) _
     _ = _ := by ring
 
+open PrimaryGaussianTransport SignedPencils.P04 in
+/-- The cutoff difference of a placed forward node is purely normal.
+The divided Hessian and the Riesz synthesis already bought for the Taylor
+term therefore also pay its full annular variation, at the same width. -/
+theorem fixedGaussian_annular_strain_from_synthesis
+    {S₀ : Type*} [NormedAddCommGroup S₀] [InnerProductSpace ℝ S₀] [FiniteDimensional ℝ S₀] {k : ℕ}
+    (j : S₀ ≃ₗ[ℝ] SymmetricSquare X) (μ : ℝ) (G : X → Y)
+    (frame : X → E k →L[ℝ] Y) (str : X → E k →L[ℝ] E k)
+    (θ : X → ℝ) (C : X → X) (Tnode : FixedGaussianSite n M) (O Z : Set X)
+    (op : IsOpen O) (inside : Z⊆O) (smooth : ContDiffOn ℝ ∞ G O)
+    (normal : ∀ x∈O, ∀ v, frame x (str x v) ∈ (LinearMap.range (fderiv ℝ G x).toLinearMap)ᗮ)
+    (sθ : ContDiffOn ℝ ∞ θ O) (sc : ContDiffOn ℝ ∞ C O)
+    (placed : EqOn Tnode.localReal (reconstructedPosition j μ G (fun y => θ y • C y) frame str) O)
+    (m : ℕ) (δ : Pos) (H R A : ℝ) (u w : X)
+    (hess : ForcingJet m δ O Z (μ⁻¹ • ShapeResponse.rawHessian G) H)
+    (synthesis : ForcingJet m δ O Z (normalSynthesisMap j μ G frame str) R)
+    (stress : ForcingJet m δ O Z (cutoffStress j θ C) A) :
+    let outer := fun y => θ y • reconstructedPosition j μ G C frame str y
+    ForcingJet m δ O Z (fun y => μ⁻¹*incrementsCoordinateMetricVariation G (outer-Tnode.localReal) y u w)
+      ((2:ℝ)^(2*m+1)*H*R*A*‖u‖*‖w‖) := by
+  intro outer
+  let N := normalSynthesisMap j μ G frame str
+  let coefficient := cutoffStress j θ C
+  let corr := outer-Tnode.localReal
+  have paid := ForcingJet.bilinear op inside (ContinuousLinearMap.id ℝ (StrongDual ℝ S₀ →L[ℝ] Y))
+    ContinuousLinearMap.norm_id_le synthesis stress
+  have identity : EqOn corr (fun y => -(N y (coefficient y))) O := by
+    intro y hy
+    change θ y • reconstructedPosition j μ G C frame str y-Tnode.localReal y=_
+    rw [placed hy,reconstructedPosition_cutoff j μ G θ C frame str
+      ((sθ.contDiffAt (op.mem_nhds hy)).differentiableAt (by simp))
+      ((sc.contDiffAt (op.mem_nhds hy)).differentiableAt (by simp)),
+      ←normalSynthesisMap_cutoff j μ G θ C frame str]
+    change _= -(N y (coefficient y))
+    abel
+  have evaluate {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {f : X → X →L[ℝ] V} {K : ℝ}
+      (jet : ForcingJet m δ O Z f K) (a : X) : ForcingJet m δ O Z (fun y => f y a) (K*‖a‖) := by
+    let ev : (X →L[ℝ] V) →L[ℝ] V := ContinuousLinearMap.apply ℝ V a
+    have he : ‖ev‖≤‖a‖ := ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
+      (fun t => (t.le_opNorm a).trans_eq (mul_comm _ _))
+    exact (ForcingJet.linear op inside ev jet).increase ((mul_le_mul_of_nonneg_right he jet.budget.2.1).trans_eq (mul_comm _ _))
+  let I : Y →L[ℝ] Y →L[ℝ] ℝ := innerSL ℝ
+  have hI : ‖I‖ ≤ 1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro a
+    rw [one_mul]
+    exact ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _) (fun b => norm_inner_le_norm a b)
+  have product := ForcingJet.bilinear op inside I hI (evaluate (evaluate hess u) w) paid
+  have fee : |(2:ℝ)|*((2:ℝ)^m*(H*‖u‖*‖w‖)*(2^m*R*A)) = (2:ℝ)^(2*m+1)*H*R*A*‖u‖*‖w‖ := by
+    rw [abs_of_pos (by norm_num : (0:ℝ)<2),pow_succ,show 2*m=m+m by omega,pow_add]
+    ring
+  apply ForcingJet.congr op inside ((ForcingJet.scale op inside 2 product).increase fee.le)
+  intro y hy
+  have dc : DifferentiableAt ℝ corr y := (((paid.smooth.contDiffAt (op.mem_nhds hy)).differentiableAt
+    (by simp)).neg).congr_of_eventuallyEq (identity.eventuallyEq_of_mem (op.mem_nhds hy))
+  have zero (v : X) : (fun x => inner ℝ (fderiv ℝ G x v) (corr x)) =ᶠ[𝓝 y] (0 : X → ℝ) := by
+    filter_upwards [op.mem_nhds hy] with x hx
+    have ortho : N x (coefficient x) ∈ (LinearMap.range (fderiv ℝ G x).toLinearMap)ᗮ := normal x hx _
+    rw [ContinuousLinearMap.orthogonal_range] at ortho
+    have eq : (fderiv ℝ G x).adjoint (N x (coefficient x))=0 := ortho
+    rw [identity hx,inner_neg_right]
+    have z := (fderiv ℝ G x).adjoint_inner_left v (N x (coefficient x))
+    rw [eq,inner_zero_left] at z
+    simpa only [Pi.zero_apply,neg_eq_zero] using (real_inner_comm _ _).trans z.symm
+  change μ⁻¹*incrementsCoordinateMetricVariation G corr y u w =
+    2*inner ℝ ((μ⁻¹ • ShapeResponse.rawHessian G) y u w) (N y (coefficient y))
+  rw [increments_metric_variation_lowered_pairings G corr y u w
+    ((smooth.contDiffAt (op.mem_nhds hy)).of_le (by simp)) dc,
+    (zero w).fderiv_eq,(zero u).fderiv_eq,identity hy]
+  simp only [fderiv_zero,Pi.zero_apply,ContinuousLinearMap.zero_apply,inner_neg_right,
+    Pi.smul_apply,ContinuousLinearMap.smul_apply,real_inner_smul_left]
+  change μ⁻¹*(0+0-2*(-inner ℝ (ShapeResponse.rawHessian G y u w) (N y (coefficient y)))) =
+    2*(μ⁻¹*inner ℝ (ShapeResponse.rawHessian G y u w) (N y (coefficient y)))
+  ring
+
+open PrimaryGaussianTransport SignedPencils.P04 NewBatch06 Matrix MvPolynomial in
+open scoped Matrix ComplexOrder in
+/-- The differentiated cutoff on the actual normalized polynomial list pays one
+Gaussian tail. The coefficient box, the forward coframe on the unit ball, and
+the cutoff constants are bought on the original compact material menu. -/
+theorem exists_compact_native_cut_stress_price {P S : Type*}
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [NormedAddCommGroup S] [InnerProductSpace ℝ S]
+    [FiniteDimensional ℝ S] (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (J N D : ℕ)
+    (K O : Set P) (ck : IsCompact K) (ko : K⊆O)
+    (H : P → Matrix (Fin n) (Fin n) ℂ) (ξ : P → StrongDual ℝ (E n))
+    (fs : List (P → Fin n → MvPolynomial (Fin n) ℂ))
+    (sH : ∀ i l,ContDiffOn ℝ ∞ (fun p => H p i l) O) (sξ : ContDiffOn ℝ ∞ ξ O)
+    (sc : ∀ f∈fs,SmoothColumnOn O f) (symm : ∀ p∈O,(H p).transpose=H p)
+    (pd : ∀ p∈O,(phaseImaginaryWeight (H p)).PosDef) (χ : E n → ℝ)
+    (compact : HasCompactSupport χ) (smooth : ContDiff ℝ ∞ χ) (one : ∀ y : E n,‖y‖<1 → χ y=1) :
+    ∃ A : ℝ, 0≤A ∧ ∀ p (hp : p∈K) (z x : E n) (v d b : Pos), (d:ℝ)≤1 → (d:ℝ)≤b →
+      (v:ℝ)≤(d:ℝ)^2 → ∀ ρ∈Icc (0:ℝ) 1, ∀ vs : List (Fin n → MvPolynomial (Fin n) ℂ),
+      fs.map (fun f => f p)=normalizeHistory ((b:ℝ):ℂ) vs → (∀ t : Fin vs.length,∀ a,(vs.get t a).totalDegree≤D) →
+      let C := covectorChannel false (pulledPrimary (H p) (symm p (ko hp)) (pd p (ko hp)) (ξ p) z d vs)
+      ForcingJet J v univ {x} (cutoffStress j (observationCut χ z d ρ) C) (A*((d:ℝ)^2*ρ^(N+1))) := by
+  classical
+  obtain ⟨amp,ha,columns⟩ := compact_column_spatial_jet K ck fs H 1 J D
+    (fun f hf a e => (sc f hf a e).mono ko) (fun i l => (sH i l).mono ko)
+  obtain ⟨c,hc,B,hB,cut,hcut,tail⟩ := exists_whitened_cut_stress K ck H ξ
+    (fun i l => (sH i l).continuousOn.mono ko) (sξ.continuousOn.mono ko)
+    (fun p hp => symm p (ko hp)) (fun p hp => pd p (ko hp)) j χ compact smooth one J N (D+1)
+  let ball := Metric.closedBall (0:E n) 1
+  have compactBall : IsCompact ball := isCompact_closedBall _ _
+  have cont := (nativeCoordinatePoint_joint O H sH symm pd).1.continuousOn.norm
+  obtain ⟨W₀,bound⟩ := (ck.prod compactBall).bddAbove_image
+    (cont.mono (show K ×ˢ ball ⊆ O ×ˢ (univ:Set (E n)) from fun _ h => ⟨ko h.1,mem_univ _⟩))
+  let w := max 1 W₀
+  let root := Real.sqrt (2:ℝ)
+  let grow := max 1 (root*w)
+  let channel := channelBasisPrice n false
+  have hch : 0≤channel := Finset.sum_nonneg (fun _ _ => norm_nonneg _)
+  let A := ‖integerFeedbackStressRead j‖*((2:ℝ)^J*cut*(channel*((2:ℝ)^J*B*
+    (w^J*((fs.length:ℝ)*((max 1 root)^J*(amp*grow^(D+1))))))))
+  have hw : 1≤w := le_max_left .. 
+  have hg : 1≤grow := le_max_left ..
+  have wpos : 0≤w := zero_le_one.trans hw
+  have gpos : 0≤grow := zero_le_one.trans hg
+  have hA : 0≤A := by dsimp only [A]; positivity
+  refine ⟨A,hA,?_⟩
+  intro p hp z x v d b small db fast ρ hρ vs same degree C
+  let W := physicalCoframe (H p) (symm p (ko hp)) (pd p (ko hp))
+  have wBound : ‖W.toContinuousLinearMap‖≤w := by
+    apply ContinuousLinearMap.opNorm_le_bound _ (zero_le_one.trans hw)
+    intro a
+    by_cases hz : a=0
+    · simp [hz]
+    have hpos : 0<‖a‖ := norm_pos_iff.mpr hz
+    let y := ‖a‖⁻¹ • a
+    have hy : ‖y‖=1 := by simp [y,norm_smul,Real.norm_eq_abs,abs_of_pos hpos,hpos.ne']
+    have hb : y∈ball := by simpa [ball,Metric.mem_closedBall,dist_zero_right,hy]
+    have at_unit : ‖W y‖≤w := (show ‖W y‖≤W₀ by
+      rw [←nativeForwardPoint_same (H p) (symm p (ko hp)) (pd p (ko hp))]
+      exact bound ⟨(p,y),⟨hp,hb⟩,rfl⟩).trans (le_max_right ..)
+    have equal : a=‖a‖ • y := by simp [y,smul_smul,hpos.ne']
+    calc
+      ‖W.toContinuousLinearMap a‖ = ‖‖a‖ • W y‖ := by change ‖W a‖=_; conv_lhs => rw [equal,map_smul]
+      _ ≤ w*‖a‖ := by rw [norm_smul,Real.norm_eq_abs,abs_of_pos hpos,mul_comm]; gcongr
+  let Y₀ := primaryNormalized 1 (W z) d (W x)
+  have col (f) (mem : f∈normalizeHistory ((b:ℝ):ℂ) vs) (a : Fin n) :
+      SpatialObserverJet J Y₀ (fun y => eval (fun i => (y i:ℂ)) (f a)) (amp*(1+‖Y₀‖)^(D+1)) := by
+    obtain ⟨g,hg,gEq⟩ := List.mem_map.mp (same.symm ▸ mem)
+    have deg : RowDegree D f := by
+      obtain ⟨t,ht,eq⟩ := List.mem_iff_getElem.mp mem
+      let u : Fin vs.length := ⟨t,by simpa only [normalizeHistory_length] using ht⟩
+      have row := normalizeHistory_get ((b:ℝ):ℂ) vs u
+      change (normalizeHistory ((b:ℝ):ℂ) vs)[t] = _ at row
+      rw [←eq,row]
+      exact fun i => (totalDegree_smul_le _ _).trans (degree u i)
+    subst f
+    exact (columns g hg p hp deg Y₀ a).1
+  have raw := (tail p hp z x v d b small db fast ρ hρ vs amp ha col).2 false
+  have len : vs.length=fs.length := by
+    simpa only [List.length_map,normalizeHistory_length] using (congrArg List.length same).symm
+  have wone : max 1 ‖W.toContinuousLinearMap‖≤w := max_le hw wBound
+  have gone : coframeGrowth W≤grow := max_le hg ((mul_le_mul_of_nonneg_left wBound (Real.sqrt_nonneg _)).trans (le_max_right ..))
+  have decay : Real.exp (-c*‖primaryOffset z d x‖^2)≤1 := Real.exp_le_one_iff.mpr (by positivity)
+  have cap : (d:ℝ)^3≤(d:ℝ)^2 := by rw [pow_succ]; exact mul_le_of_le_one_right (sq_nonneg _) small
+  apply raw.increase
+  unfold whitenedCutStressPrice physicalAnnulusPrice
+  rw [len]
+  calc
+    _ = (‖integerFeedbackStressRead j‖*((2:ℝ)^J*cut*(channel*((2:ℝ)^J*(B*Real.exp (-c*‖primaryOffset z d x‖^2))*
+      ((max 1 ‖W.toContinuousLinearMap‖)^J*((fs.length:ℝ)*((max 1 root)^J*(amp*(coframeGrowth W)^(D+1)))))))))*((d:ℝ)^3*ρ^(N+1)) := by
+      dsimp only [channel,root,W]; rw [pow_succ ρ]; field_simp [d.property.ne'] <;> ring
+    _ ≤ A*((d:ℝ)^2*ρ^(N+1)) := by
+      have absorb : B*Real.exp (-c*‖primaryOffset z d x‖^2)≤B := mul_le_of_le_one_right hB.le decay
+      dsimp only [A]
+      have hw' : 0≤coframeGrowth W := zero_le_one.trans (le_max_left ..)
+      have hrad := hρ.1
+      gcongr <;> first | exact cap | exact wone | exact gone | exact absorb | positivity
+
 private theorem primary_undo_rotation (θ a b p q g h : ℝ)
     (frame : Complex.exp (-((θ:ℝ):ℂ)*Complex.I)*((a:ℂ)+Complex.I*(b:ℂ)) =
       (p:ℂ)+Complex.I*(q:ℂ)+Complex.I*((g:ℂ)+Complex.I*(h:ℂ))) :

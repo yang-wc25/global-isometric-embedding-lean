@@ -109,7 +109,10 @@ theorem position_eq_inImage (z : X) (hz : z ∈ D.domain)
 /-- The same grade belongs to every row, to the full localized
 material forcing and to the strength-bearing frame. -/
 structure SourcePrices (J : ℕ) (v : Pos) where
-  upper lower forcing frame : ℝ
+  upper : ℝ
+  lower : ℝ
+  forcing : ℝ
+  frame : ℝ
   row : Fin k → ℝ
   positive : 0 < lower
   shape : ∀ i, ContDiffOn ℝ ∞ (normalizedNormalShapeRow σ Fc (cols i)) D.domain
