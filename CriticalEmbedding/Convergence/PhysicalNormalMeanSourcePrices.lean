@@ -588,12 +588,128 @@ def SpatialNormalMeanSources.of_physicalGrid
   push_cast
   ring
 
+local notation "cellSet" => (fun a : Fin count ↦ physicalGridSourceBody site.atlas site.center site.scale o b (own a) (idx a))
+local notation "sampleSet" => (fun a : Fin count ↦ (D a).support ∩ cellSet a)
+local notation "ownerCut" => (fun a : Fin count ↦ physicalGridMask site.atlas site.center site.scale o b (own a) (idx a) ∘
+  (((L).chart (own a)).symm : X → M))
+local notation "gridFc" => (fun a : Fin count ↦ (L).G ∘ (((L).chart (own a)).symm : X → M))
+local notation "gridCols" => (fun (a : Fin count) (t : Fin (rank a)) (z : X) ↦ (D a).frame z (EuclideanSpace.single t 1))
+
+include enough in
+/-- Assemble the observed velocities on the existing material means. The old
+book's unit allowance pays the original covector and its actual projected
+kernel term in each component. Only the occupied cells enter the sum. -/
+theorem materialGridMeanJets_of_physicalGrid_rowPart
+    (width : site.exponent = blockExponent r+2*(P₀).β)
+    (carry : ∀ i, tsupport (site.atlas.part i) ⊆ site.window i)
+    (w : Fin count → X → StrongDual ℝ S) (hw : ∀ a, ContDiffOn ℝ ∞ (w a) (D a).domain)
+    (off : ∀ a z, z ∈ (D a).domain → z ∉ (D a).support → ownerCut a z = 0)
+    (supports : ∀ a, tsupport (means a).field ⊆ ((L).chart (own a)).symm '' (D a).support)
+    (germs : ∀ a z, z ∈ (D a).domain → (means a).field ∘ (((L).chart (own a)).symm : X → M) =ᶠ[𝓝 z]
+      ((D a).withPrimaryDifference (w a) (ownerCut a) (hw a) (mask a).smooth (off a)).position)
+    (upper A B : Fin count → ℝ) (row : (a : Fin count) → Fin (rank a) → ℝ)
+    (guards : ∀ a z, z ∈ sampleSet a → normalRowEntryMap (L).slope (gridFc a) (gridCols a) z ∈
+      FirstJetClass.firstJets (upper a) (prices l).reserve)
+    (rows : ∀ a t, WeightedJetBound (J+1) v (sampleSet a)
+      (normalizedNormalShapeRow (L).slope (gridFc a) (gridCols a t)) (row a t))
+    (columns : ∀ a, JetBudget (J+1) v (D a).domain (sampleSet a) (D a).frame (prices l).frame)
+    (source : ∀ a, WeightedJetBound (J+1) v (sampleSet a) (w a) (A a))
+    (projection : ∀ a, WeightedJetBound (J+1) v (sampleSet a)
+      (fun z ↦ metricKernelProjection ((D a).metric z) ((D a).row z)) (B a))
+    (rowCap : ∀ a, ∑ t,row a t ≤ (prices l).rows)
+    (stress : ∀ a, ‖normalMeanStressReader (D a).stress‖ ≤ (prices l).stress)
+    (many : ∀ c, (Finset.univ.filter (fun a ↦ slot a = c)).card ≤ (prices l).components)
+    (primitive : ∀ a, A a+2^(J+1)*A a*B a ≤
+      (unit:ℝ)*site.amplitude^(-((prices l).loss:ℝ)*τ)*(L).δ^expo) :
+    MaterialGridMeanJets (q := q) j β basis site phase wave r m rates raw₀ l.castSucc means := by
+  classical
+  intro l' hslot
+  have same : l' = l := Fin.ext (congrArg Fin.val hslot)
+  subst l'
+  intro observer z hz
+  let x := ((L).chart observer).symm z
+  let body := fun a : Fin count ↦ ((L).chart (own a)).symm '' sampleSet a
+  let partition := physicalGridPartition site.atlas site.center site.scale o b box enough
+  let debit := fun a ↦ A a+2^(J+1)*A a*B a
+  let T : ℝ := normalMeanChartPrice L J
+  let geo := normalMeanGeometryPrice n J (prices l).reserve (prices l).rows (prices l).frame
+  let cutFee := (2:ℝ)^(J+1)*(carrierObservationCutoffPrice site.atlas (J+1):ℝ)
+  let tariff := T*(geo*cutFee*(prices l).stress)
+  let p := fun a ↦ normalMeanOccupiedPrice (body a) x (tariff*debit a)
+  let single := (unit:ℝ)*site.amplitude^(-((prices l).loss:ℝ)*τ)*(L).δ^expo
+  have geo0 : 0 ≤ geo := normalMeanGeometryPrice_nonneg (prices l).rows.2 (prices l).frame.2
+  have cut0 : 0 ≤ cutFee := mul_nonneg (by positivity) (carrierObservationCutoffPrice site.atlas (J+1)).2
+  have tariff0 : 0 ≤ tariff := mul_nonneg (normalMeanChartPrice L J).2
+    (mul_nonneg (mul_nonneg geo0 cut0) (prices l).stress.2)
+  have debit0 (a) : 0 ≤ debit a := add_nonneg (source a).1 (mul_nonneg
+    (mul_nonneg (by positivity) (source a).1) (projection a).1)
+  have single0 : 0 ≤ single := mul_nonneg (mul_nonneg unit.2 (Real.rpow_nonneg site.positive.le _))
+    (Real.rpow_nonneg (Real.rpow_nonneg site.positive.le _) _)
+  have carried (a) (hit : x ∈ body a) : slot a ∈ partition.fintsupport x := by
+    apply (partition.mem_fintsupport_iff x _).mpr
+    have subset : body a ⊆ tsupport (physicalGridMask site.atlas site.center site.scale o b (own a) (idx a)) := by
+      rw [← physicalGridSourceBody_inverse_image L o b (own a) (idx a)]
+      exact image_mono Set.inter_subset_right
+    exact subset hit
+  have fiber c : ∑ a ∈ Finset.univ.filter (fun a ↦ slot a = c),debit a ≤ ((prices l).components:ℝ)*single :=
+    normalMean_source_fiber_bound slot c debit single single0 _ (many c) (fun a _ ↦ primitive a)
+  have sum := normalMean_sum_by_cells slot (partition.fintsupport x) body x carried
+    (fun a ↦ tariff*debit a) debit tariff (((prices l).components:ℝ)*single) tariff0 debit0
+    (fun _ ↦ le_rfl) (fun c _ ↦ fiber c)
+  have card := (physicalGridPartition_spec site.atlas site.center site.scale o b box enough).2.2.1 x
+  have occupied : ∑ a,p a ≤ ((Fintype.card ι*2^n:ℕ):ℝ)*(tariff*(((prices l).components:ℝ)*single)) :=
+    sum.trans (mul_le_mul_of_nonneg_right (by exact_mod_cast card)
+      (mul_nonneg tariff0 (mul_nonneg (Nat.cast_nonneg _) single0)))
+  have prepaid : ∑ a,p a ≤ (((raw₀).mean l).coefficient:ℝ)*site.amplitude^(-(((raw₀).mean l).loss:ℝ)*τ)*(L).δ^expo := by
+    apply occupied.trans_eq
+    dsimp only [tariff,T,geo,cutFee,single,NativeGridSeedCosts.withGridNormalMeans,PhysicalNormalMeanPrices.rate,normalMeanChartPrice]
+    push_cast
+    ring
+  have p0 (a) : 0 ≤ p a := by
+    by_cases hit : x ∈ body a
+    · simpa only [p,normalMeanOccupiedPrice,if_pos hit] using mul_nonneg tariff0 (debit0 a)
+    · simp only [p,normalMeanOccupiedPrice,if_neg hit,le_rfl]
+  have hd : 0 < (L).δ := Real.rpow_pos_of_pos site.positive _
+  have wider : Real.sqrt (L).δ ≤ (v:ℝ) := by
+    apply Real.sqrt_le_sqrt
+    apply Real.rpow_le_rpow_of_exponent_ge site.positive site.small
+    change blockExponent r ≤ site.exponent
+    rw [width]
+    linarith only [(P₀).beta_pos]
+  refine ⟨fun a ↦ p a/(v:ℝ),normalMean_source_prices_pay _ (l.val+1) site.positive hd (v).property
+    wider p p0 prepaid,?_⟩
+  intro a t ht
+  by_cases hit : x ∈ body a
+  · have observed := physicalGridNormalMean_rowPart_observed L o b (own a) (idx a) (D a) J v small fit
+      (w a) (hw a) (off a) (row a) (prices l).reserve.property (guards a) (rows a) (columns a)
+      (source a) (projection a) (means a) (supports a) (germs a) (carry (own a)) observer z hz t ht
+    have geoCap : normalMeanGeometryPrice n J (prices l).reserve (∑ t,row a t) (prices l).frame ≤ geo :=
+      normalMeanGeometryPrice_mono (prices l).reserve.property le_rfl
+        (Finset.sum_nonneg (fun t _ ↦ (rows a t).1)) (rowCap a) (prices l).frame.2 le_rfl
+    have rateCap := mul_le_mul_of_nonneg_left
+      (mul_le_mul (mul_le_mul_of_nonneg_right geoCap cut0) (stress a) (norm_nonneg _) (mul_nonneg geo0 cut0))
+      (normalMeanChartPrice L J).2
+    refine observed.trans ?_
+    rw [show p a = tariff*debit a by simp only [p,normalMeanOccupiedPrice,if_pos hit]]
+    calc
+      _ = (T*(normalMeanGeometryPrice n J (prices l).reserve (∑ t,row a t) (prices l).frame*
+          cutFee*‖normalMeanStressReader (D a).stress‖))*debit a/(v:ℝ) := by
+        dsimp only [T,cutFee,debit]
+        ring
+      _ ≤ _ := div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right rateCap (debit0 a)) (v).property.le
+  · have placed := placedNormalMean_grid_support L o b (own a) (idx a) (D a) (w a) (hw a)
+      (mask a).smooth (off a) (means a) (supports a) (germs a)
+    have outside : x ∉ tsupport (means a).field := fun h ↦ hit (placed.1 h)
+    rw [placedNormalMean_zero_off L (means a) observer z hz outside t,norm_zero,mul_zero]
+    simp only [p,normalMeanOccupiedPrice,if_neg hit,zero_div,le_rfl]
+
 end Consumer
 #print axioms placedNormalMean_grid_support
 #print axioms NormalGridMeanMaterial.sourcePrices
 #print axioms physicalGridNormalMean_rowPart_observed
 #print axioms physicalGridNormalMean_local_prices
 #print axioms SpatialNormalMeanSources.of_physicalGrid
+#print axioms materialGridMeanJets_of_physicalGrid_rowPart
 end CriticalEmbedding.Convergence
 end
 
