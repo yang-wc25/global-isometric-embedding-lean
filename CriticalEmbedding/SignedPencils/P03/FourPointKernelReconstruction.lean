@@ -428,9 +428,11 @@ theorem exists_uniform_inverse_riesz_block_jet_bound (RP RL RU : ℝ) (r : ℕ) 
         ((inv.contDiffAt_map_inverse (n := ∞)).comp t.1 hH.contDiffAt).clm_comp
           (hP.clm_comp hL).contDiffAt
       exact (smooth.continuousAt_iteratedFDeriv (by simp)).continuousWithinAt
-    have hnorm := hc.norm
+    have hnorm : ContinuousOn (fun z => ‖iteratedFDeriv ℝ k F z‖) K := by
+      with_unfolding_all
+        exact ContinuousOn.norm (f := iteratedFDeriv ℝ k F) (s := K) hc
     obtain ⟨b, hb⟩ := hK.bddAbove_image (f := fun z => ‖iteratedFDeriv ℝ k F z‖)
-      (by with_unfolding_all exact hnorm)
+      hnorm
     exact ⟨b, fun z hz => hb ⟨z, hz, rfl⟩⟩
   choose b hb using each
   obtain ⟨c, hc⟩ := (Set.finite_range (fun i : Fin (r+1) => b i.val)).bddAbove
