@@ -39200,6 +39200,281 @@ theorem exists_physical_double_rows_rectangle (floor cap : ℝ) (lower : 0 < flo
     dsimp only [fee]; ring
 
 
+/-- Exact error in the two first-order columns and the complementary
+displacement, after pulling out the selected Fourier character. -/
+def MaterialHaarRoom.ordinaryDoubleKernelRemainder
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Target}
+    {chart : OpenPartialHomeomorph M Model} {σ₁ : ℝ} {N₁ : NormalMeanChart Vg qFrame F₁ chart σ₁}
+    {yc : Model} (P : MaterialHaarRoom law body N₁ yc) (j : Fin P.count) (c y : Model)
+    (t : body (P.sheet j) (P.arity j)) (q : (N₁.row c).ker) (d : ℝ)
+    (A B : SchwartzMap Model ℂ) (a b : SchwartzMap Model (StrongDual ℝ Model)) (χ : Model → ℝ) : ℂ :=
+  let x := c+d • y
+  let field := P.original j
+  let pt := (c,field.offset c+P.samplingRadius • t.val)
+  let ξ := field.frequency pt
+  let β := field.angular.right pt
+  let k := metricKernelProjection (N₁.metric x) (N₁.row x) q.val
+  let rem := fun (s : ℝ) (f : SchwartzMap Model ℂ) ↦
+    let sym := P.ordinaryOffsetSymbols j c t q s
+    ordinaryOffsetRemainder d 2 c sym.1 sym.2.1 sym.2.2 f y
+  let cut := fun (s : ℝ) ↦ (mixedStressCovector N₁.stress (fderiv ℝ χ x) (β 0) k : ℂ) +
+    Complex.I*(s : ℂ)*(mixedStressCovector N₁.stress (fderiv ℝ χ x) (β 1) k : ℂ)
+  let comp := fun (h : SchwartzMap Model (StrongDual ℝ Model)) ↦
+    let e := fun u ↦ (InnerProductSpace.toDual ℝ Model).symm (h (d⁻¹ • (u-c)))
+    (χ x : ℂ)*(Complex.I*2)*(mixedStressCovector N₁.stress ξ (h y) (k-q.val) : ℂ) +
+      (d : ℂ)^2*((χ x : ℂ)*(homogeneousStress N₁.stress (F₁ ∘ (chart.symm : Model → M)) e x k : ℂ) +
+        (mixedStressCovector N₁.stress (fderiv ℝ χ x) (h y) k : ℂ))
+  (χ x : ℂ)*(rem 1 A+rem (-1) B) + (d : ℂ)*(A y*cut 1+B y*cut (-1)) + comp a + Complex.I*comp b
+
+theorem MaterialHaarRoom.ordinary_double_kernel_strain_error
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Target}
+    {chart : OpenPartialHomeomorph M Model} {σ₁ : ℝ} {N₁ : NormalMeanChart Vg qFrame F₁ chart σ₁}
+    {yc : Model} (P : MaterialHaarRoom law body N₁ yc) (std : P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+    (j : Fin P.count) (c y : Model) (hc : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
+    (q : (N₁.row c).ker) (d : ℝ) (hd : 0 < d) (A B : SchwartzMap Model ℂ)
+    (a b : SchwartzMap Model (StrongDual ℝ Model)) (χ : Model → ℝ)
+    {κ : Type*} [DecidableEq κ] (l : κ) (φ : κ → Model → ℝ) (wave : κ → ℝ)
+    (center : Model) (wavelength : wave l = d^2) :
+    let x := c+d • y
+    let G := F₁ ∘ (chart.symm : Model → M)
+    let field := P.original j
+    let pt := (c,field.offset c+P.samplingRadius • t.val)
+    let ξ := field.frequency pt
+    let β := field.angular.right pt
+    let k := metricKernelProjection (N₁.metric x) (N₁.row x) q.val
+    let carrier := materialIntegerPhase (Finsupp.single l (2 : ℤ)) φ wave
+    let cov := ordinaryReturnCovectors c d β carrier A B a b
+    let H := (homogeneousStress N₁.stress G (fun z ↦ χ z • (cov z).1) x k : ℂ) +
+      Complex.I*(homogeneousStress N₁.stress G (fun z ↦ χ z • (cov z).2) x k : ℂ)
+    let sym := mixedStressPencil N₁.stress (N₁.row c) ξ
+    (φ l =ᶠ[𝓝 x] fun z ↦ ξ (z-center)) → DifferentiableAt ℝ χ x →
+    H - carrier x*(χ x : ℂ)*(P.ordinaryKernelAction j c t 2 A B y q +
+        Complex.I*2*((sym (a y) q : ℂ)+Complex.I*(sym (b y) q : ℂ))) =
+      carrier x * P.ordinaryDoubleKernelRemainder j c y t q d A B a b χ := by
+  intro x G field pt ξ β k carrier cov H sym affine reg
+  have phase := ordinary_double_character_speed l φ wave ξ center x d wavelength affine
+  let f := fun (P : SchwartzMap Model ℂ) z ↦ (χ z : ℂ)*((d : ℂ)*(carrier z*P (d⁻¹ • (z-c))))
+  let g := fun z ↦ (χ z : ℂ)*((d : ℂ)^2*carrier z)
+  let up := fun (h : SchwartzMap Model (StrongDual ℝ Model)) z ↦ (InnerProductSpace.toDual ℝ Model).symm (h (d⁻¹ • (z-c)))
+  let col := fun (h : SchwartzMap Model (StrongDual ℝ Model)) ↦
+    (homogeneousStress N₁.stress G (fun z ↦ (g z).re • up h z) x k : ℂ) +
+      Complex.I*(homogeneousStress N₁.stress G (fun z ↦ (g z).im • up h z) x k : ℂ)
+  let read := fun (s : ℝ) (h : SchwartzMap Model ℂ) ↦ ordinaryColumnStrain N₁.stress G (β 0) (f h) x k +
+    Complex.I*(s : ℂ)*ordinaryColumnStrain N₁.stress G (β 1) (f h) x k
+  have cols : H = (read 1 A+read (-1) B)+(col a+Complex.I*col b) := by
+    have h := ordinaryReturnCovectors_stress_columns N₁.stress G c d β carrier A B a b χ x k reg phase.1
+    dsimp only at h
+    rw [h]
+    dsimp only [read,col,up,g,f]
+    push_cast
+    ring
+  let rem := fun (s : ℝ) (h : SchwartzMap Model ℂ) ↦
+    let sy := P.ordinaryOffsetSymbols j c t q s
+    ordinaryOffsetRemainder d 2 c sy.1 sy.2.1 sy.2.2 h y
+  let cut := fun (s : ℝ) ↦ (mixedStressCovector N₁.stress (fderiv ℝ χ x) (β 0) k : ℂ) +
+    Complex.I*(s : ℂ)*(mixedStressCovector N₁.stress (fderiv ℝ χ x) (β 1) k : ℂ)
+  let comp := fun (h : SchwartzMap Model (StrongDual ℝ Model)) ↦
+    (χ x : ℂ)*(Complex.I*2)*(mixedStressCovector N₁.stress ξ (h y) (k-q.val) : ℂ) +
+      (d : ℂ)^2*((χ x : ℂ)*(homogeneousStress N₁.stress G (up h) x k : ℂ) +
+        (mixedStressCovector N₁.stress (fderiv ℝ χ x) (h y) k : ℂ))
+  have modes : read 1 A + read (-1) B - carrier x*(χ x : ℂ)*P.ordinaryKernelAction j c t 2 A B y q =
+      carrier x*((χ x : ℂ)*(rem 1 A+rem (-1) B)+(d : ℂ)*(A y*cut 1+B y*cut (-1))) :=
+    P.two_column_cut_residual std j c y hc t q d hd A B χ l φ wave center wavelength affine reg
+  have lawC (h : SchwartzMap Model (StrongDual ℝ Model)) :
+      col h - carrier x*(χ x : ℂ)*(Complex.I*2)*(sym (h y) q : ℂ) = carrier x*comp h :=
+    ordinary_double_complement_strain N₁.stress G ξ c y d hd.ne' q.val k h χ l φ wave center wavelength affine reg
+  rw [cols]
+  change _ = carrier x*((χ x : ℂ)*(rem 1 A+rem (-1) B)+(d : ℂ)*(A y*cut 1+B y*cut (-1))+comp a+Complex.I*comp b)
+  linear_combination modes + lawC a + Complex.I * lawC b
+
+/-- Reprojecting the frozen test formed from the live kernel vector has an
+error with two vanishing factors, the change of projection and of original row. -/
+theorem ordinary_reprojected_kernel_drift
+    {S Q : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
+    [NormedAddCommGroup Q] [NormedSpace ℝ Q] [FiniteDimensional ℝ Q]
+    (met : S ≃L[ℝ] StrongDual ℝ S) (positive : ∀ v : S, v ≠ 0 → 0 < met v v)
+    (B₁ B₀ : S →L[ℝ] Q) (onto₁ : Function.Surjective B₁) (onto₀ : Function.Surjective B₀) (v : S) :
+    let P₁ := metricKernelProjection met B₁
+    let P₀ := metricKernelProjection met B₀
+    let R₀ := metricRowRightInverse met B₀
+    P₁ (P₀ (P₁ v)) - P₁ v = (P₁-P₀) (R₀ ((B₁-B₀) (P₁ v))) := by
+  intro P₁ P₀ R₀
+  let k := P₁ v
+  have member : k ∈ B₁.ker := metricKernelProjection_mem met positive B₁ onto₁ v
+  have bk : B₁ k = 0 := member
+  have pk : P₁ k = k := metricKernelProjection_of_mem met B₁ k member
+  have right : Function.RightInverse R₀ B₀ := metricRowRightInverse_rightInverse met positive B₀ onto₀
+  have kill (z : Q) : P₀ (R₀ z) = 0 := by
+    change R₀ z - R₀ (B₀ (R₀ z)) = 0
+    rw [right,sub_self]
+  have projected : P₀ k = k-R₀ (B₀ k) := rfl
+  change P₁ (P₀ k) - k = (P₁-P₀) (R₀ ((B₁-B₀) k))
+  rw [projected,map_sub,pk,ContinuousLinearMap.sub_apply,ContinuousLinearMap.sub_apply,bk,zero_sub,map_neg,
+    map_neg,map_neg,kill,neg_zero,sub_zero]
+  abel
+
+/-- The leading Fourier derivative of the live test error uses the purchased
+material rows on the original patch. Its price retains the terminal gain Δ
+and one power of the Hermite width d after differentiation by the carrier. -/
+theorem exists_ordinary_reprojected_kernel_drift_price
+    (j : Vg ≃ₗ[ℝ] SymmetricSquare Model) (met : Vg ≃L[ℝ] StrongDual ℝ Vg)
+    (positive : ∀ v : Vg, v ≠ 0 → 0 < met v v) (Rrows R_B : ℝ) (N : ℕ) (first : 1 ≤ N) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (b : {s : ℝ // 0 < s}) (Ω K : Set Model) (Δ : ℝ), 0 ≤ Δ → Δ ≤ 1 →
+      IsOpen Ω → Convex ℝ K → K ⊆ Ω → ∀ (μ cG G₀ F₀ E₀ : ℝ) (G : Model → Target)
+        (frame : Model → CriticalEmbedding.E qFrame →L[ℝ] Target)
+        (strength : Model → CriticalEmbedding.E qFrame →L[ℝ] CriticalEmbedding.E qFrame),
+      PhysicalSourceRowGeometry j μ G frame strength Ω K b Δ N cG G₀ Rrows R_B F₀ E₀ →
+      ∀ c ∈ K, ∀ d : ℝ, 0 < d → d ≤ (b : ℝ) →
+      ∀ (χ : Model → ℝ) (bχ : {s : ℝ // 0 < s}) (Cχ : ℝ),
+        ForcingJet N bχ univ univ χ Cχ → tsupport χ ⊆ K →
+      ∀ (m : ℝ) (p : SchwartzMap Model ℝ) (L : StrongDual ℝ Vg) (w : ℕ),
+        let B := physicalMaterialShapeRow j μ G frame strength
+        let P := fun x ↦ metricKernelProjection met (B x)
+        let x := fun y : Model ↦ c+d • y
+        let rectangle := ∑ i ∈ Finset.range (N+1),
+          (SchwartzMap.seminorm ℝ w i p + 2*SchwartzMap.seminorm ℝ (w+1) i p +
+            SchwartzMap.seminorm ℝ (w+2) i p)
+        ∀ (v : Vg) (y : Model) (k : ℕ), k ≤ N →
+          ‖y‖^w * ‖iteratedFDeriv ℝ k (fun z ↦
+            χ (x z)*((m/d)*(p z*L (P (x z) (P c (P (x z) v))-P (x z) v)))) y‖ ≤
+              ((max 1 (d/(bχ : ℝ)))^N*Cχ)*|m|*‖L‖*C*(Δ*d/(b : ℝ)^2)*‖v‖*rectangle := by
+  obtain ⟨C,hC,buy⟩ := exists_physicalHermite_geometry_normal_row_variation_price_all_ranks
+    (n:=n) j met positive Rrows R_B N first
+  refine ⟨C,hC,?_⟩
+  intro b Ω K Δ hΔ small op convex inside μ cG G₀ F₀ E₀ G frame strength geo c hc d hd fit χ bχ Cχ cut supp
+  intro m p L w B P x rectangle v y k hk
+  have pay := buy qFrame b Ω K Δ hΔ small op convex inside μ cG G₀ F₀ E₀ G frame strength geo
+    c hc d hd fit χ bχ Cχ cut supp m p L w v y k hk
+  let R₀ := metricRowRightInverse met (B c)
+  have eqn : (fun z ↦ χ (x z)*((m/d)*(p z*L (P (x z) (P c (P (x z) v))-P (x z) v)))) =
+      fun z ↦ χ (x z)*((m/d)*(p z*L ((P (x z)-P c) (R₀ ((B (x z)-B c) (P (x z) v)))))) := by
+    funext z
+    by_cases hit : x z ∈ Ω
+    · rw [show P (x z) (P c (P (x z) v))-P (x z) v = _ from
+        ordinary_reprojected_kernel_drift met positive (B (x z)) (B c)
+          (geo.onto (x z) hit) (geo.onto c (inside hc)) v]
+    · have zero : χ (x z) = 0 := image_eq_zero_of_notMem_tsupport (fun h ↦ hit (inside (supp h)))
+      simp only [zero,zero_mul]
+  rw [eqn]
+  exact pay
+
+/-- The same two placed displacements realize the entire folded physical strain on every material test.
+The remaining projection term retains both original differences and its measured cutoff. -/
+theorem MaterialHaarRoom.exists_placed_quartic_double_residual
+    {Host : Type*} {law : Host → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : Host → ∀ k, Set (NativeMarkSource 96 k)} {F₁ : M → Target}
+    {chart : OpenPartialHomeomorph M Model} {σ₁ : ℝ} {N₁ : NormalMeanChart Vg qFrame F₁ chart σ₁}
+    {yc : Model} (P : MaterialHaarRoom law body N₁ yc) (j : Fin P.count)
+    (std : P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+    (c : Model) (hc : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
+    {ε : ℝ} (pos : 0 < ε) (sel : Endpoint.SpectralSeparated (P.fieldRatio j c t) ε)
+    {floor cap : ℝ} (lower : 0 < floor) (upper : 0 ≤ cap)
+    (paid : P.PolynomialGaussianBounds P.samplingRadius floor cap)
+    (he : chart ∈ IsManifold.maximalAtlas IM ∞ M)
+    (sF : ContMDiff IM 𝓘(ℝ,Target) ∞ F₁) (nonzero : σ₁ ≠ 0)
+    {κ : Type*} [DecidableEq κ] {A₀ B₀ C₀ : QuarticWeight n M}
+    {pa : WeightCarrierTable A₀} {pb : WeightCarrierTable B₀} {pc : WeightCarrierTable C₀}
+    (ka : LiftedWeightCarriers pa (κ →₀ ℤ)) (kb : LiftedWeightCarriers pb (κ →₀ ℤ))
+    (kc : LiftedWeightCarriers pc (κ →₀ ℤ))
+    (ia : ∀ i, ContMDiff IM 𝓘(ℝ,Target) ∞ (A₀.imagField i))
+    (ib : ∀ i, ContMDiff IM 𝓘(ℝ,Target) ∞ (B₀.imagField i))
+    (ic : ∀ i, ContMDiff IM 𝓘(ℝ,Target) ∞ (C₀.imagField i))
+    (sa : ∀ i, ContDiffOn ℝ ∞ (pa.phase i) (P.window ∩ chart.target))
+    (sb : ∀ i, ContDiffOn ℝ ∞ (pb.phase i) (P.window ∩ chart.target))
+    (sc : ∀ i, ContDiffOn ℝ ∞ (pc.phase i) (P.window ∩ chart.target))
+    (source : Model → ℝ) (ss : ContDiff ℝ ∞ source) (cs : HasCompactSupport source)
+    (sub : tsupport source ⊆ P.window ∩ chart.target)
+    (l : κ) (grade : Fin 3) (d : ℝ) (hd : 0 < d) (φ : κ → Model → ℝ) (wave : κ → ℝ)
+    (regφ : ContDiffOn ℝ ∞ (φ l) (P.window ∩ chart.target))
+    {Z : Set Model} {ℓ Δ cG G₀ R₀ R_B F₀ E₀ : ℝ} {ord : ℕ} :
+    let Ω := P.window ∩ chart.target
+    let field := P.original j
+    let addr := (c,field.offset c + P.samplingRadius • t.val)
+    let ξ := field.frequency addr
+    let β := field.angular.right addr
+    let sym := mixedStressPencil N₁.stress (N₁.row c) ξ
+    let label := Finsupp.single l (2 : ℤ)
+    let rows := quarticFoldedSourceRows N₁.stress ka kb kc chart chart label grade source
+    let carrier := materialIntegerPhase label φ wave
+    let G := F₁ ∘ (chart.symm : Model → M)
+    let str := fun _ : Model ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E qFrame)
+    Module.finrank ℝ sym.ker = 2 →
+    (∀ z ∈ Ω, N₁.metric z = N₁.metric c) →
+    PhysicalSourceRowGeometry N₁.stress σ₁ G N₁.frame str Ω Z ℓ Δ ord cG G₀ R₀ R_B F₀ E₀ →
+    ∃ (A B : SchwartzMap Model ℂ) (a b : SchwartzMap Model (StrongDual ℝ Model))
+      (χ : Model → ℝ) (U V : M → Target),
+      ContDiff ℝ ∞ χ ∧ HasCompactSupport χ ∧ tsupport χ ⊆ Ω ∧
+      (∀ z ∈ tsupport source, χ =ᶠ[𝓝 z] fun _ ↦ 1) ∧
+      ContMDiff IM 𝓘(ℝ,Target) ∞ U ∧ ContMDiff IM 𝓘(ℝ,Target) ∞ V ∧
+      tsupport U ⊆ chart.symm '' tsupport χ ∧ tsupport V ⊆ chart.symm '' tsupport χ ∧
+      ∀ (y u w center : Model), let x := c+d • y
+        x ∈ Ω → wave l = d^2 → (φ l =ᶠ[𝓝 x] fun z ↦ ξ (z-center)) →
+        let v := N₁.stress.symm (symmetricSquareProduct Model u w)
+        let proj := fun z ↦ metricKernelProjection (N₁.metric z) (N₁.row z)
+        let k := proj x v
+        let q : (N₁.row c).ker := ⟨proj c k,metricKernelProjection_mem (N₁.metric c)
+          (N₁.positive c (P.inDomain hc)) (N₁.row c) (N₁.onto c (P.inDomain hc)) k⟩
+        let R₀ := metricRowRightInverse (N₁.metric c) (N₁.row c)
+        let drift := (proj x-proj c) (R₀ ((N₁.row x-N₁.row c) k))
+        let row := fun v : Vg ↦ (rows.1 x v : ℂ)+Complex.I*(rows.2 x v : ℂ)
+        let cov := ordinaryReturnCovectors c d β carrier A B a b
+        let hom := fun v : Vg ↦ (homogeneousStress N₁.stress G (fun z ↦ χ z • (cov z).1) x v : ℂ) +
+          Complex.I*(homogeneousStress N₁.stress G (fun z ↦ χ z • (cov z).2) x v : ℂ)
+        let strain := fun f ↦ quarticPacketComponent chart u w (linearStrain (I:=IM) σ₁ F₁ f) x
+        (strain U : ℂ)+Complex.I*(strain V : ℂ)-carrier x*row v =
+          2*carrier x*P.ordinaryDoubleKernelRemainder j c y t q d A B a b χ +
+            carrier x*row drift - 2*hom drift := by
+  intro Ω field addr ξ β sym label rows carrier G str rank metric geo
+  obtain ⟨A,B,a,b,χ,U,V,hχ,cχ,kχ,buffer,sU,sV,kU,kV,solve,read⟩ :=
+    P.exists_placed_quartic_double_return j c hc t pos sel lower upper paid he sF nonzero
+      ka kb kc ia ib ic sa sb sc source ss cs sub l grade d hd φ wave regφ rank metric geo
+  refine ⟨A,B,a,b,χ,U,V,hχ,cχ,kχ,buffer,sU,sV,kU,kV,?_⟩
+  intro y u w center x hx wavelength affine v proj k q R₀ drift row cov hom strain
+  have px : N₁.metric x = N₁.metric c := metric x hx
+  have delta : proj x q.val-k = drift := by
+    change metricKernelProjection (N₁.metric x) (N₁.row x)
+      (metricKernelProjection (N₁.metric c) (N₁.row c)
+        (metricKernelProjection (N₁.metric x) (N₁.row x) v)) -
+      metricKernelProjection (N₁.metric x) (N₁.row x) v =
+      (metricKernelProjection (N₁.metric x) (N₁.row x)-metricKernelProjection (N₁.metric c) (N₁.row c))
+        (metricRowRightInverse (N₁.metric c) (N₁.row c)
+          ((N₁.row x-N₁.row c) (metricKernelProjection (N₁.metric x) (N₁.row x) v)))
+    rw [px]
+    exact ordinary_reprojected_kernel_drift (N₁.metric c) (N₁.positive c (P.inDomain hc))
+      (N₁.row x) (N₁.row c) (N₁.onto x (P.inDomain hx.1)) (N₁.onto c (P.inDomain hc)) v
+  have hr : row (proj x q.val) - row k = row drift := by
+    rw [←delta]; simp only [row,map_sub,Complex.ofReal_sub]; ring
+  have hh : hom (proj x q.val) - hom k = hom drift := by
+    rw [←delta]; simp only [hom,map_sub,Complex.ofReal_sub]; ring
+  have mask : (χ x : ℂ)*row (proj x q.val) = row (proj x q.val) := by
+    by_cases src : x ∈ tsupport source
+    · rw [(buffer x src).eq_of_nhds]; simp
+    · have zero : source x = 0 := image_eq_zero_of_notMem_tsupport src
+      simp [row,rows,quarticFoldedSourceRows,zero]
+  have kern := P.ordinary_double_kernel_strain_error std j c y hc t q d hd A B a b χ
+    l φ wave center wavelength affine (hχ.differentiable (by simp) x)
+  change hom (proj x q.val)-carrier x*(χ x : ℂ)*(P.ordinaryKernelAction j c t 2 A B y q+
+      Complex.I*2*((sym (a y) q : ℂ)+Complex.I*(sym (b y) q : ℂ))) =
+    carrier x * P.ordinaryDoubleKernelRemainder j c y t q d A B a b χ at kern
+  have solved : P.ordinaryKernelAction j c t 2 A B y q + Complex.I*2*((sym (a y) q : ℂ)+Complex.I*(sym (b y) q : ℂ)) =
+      row (proj x q.val)/2 := solve y q
+  rw [solved] at kern
+  have masked : carrier x*(χ x : ℂ)*(row (proj x q.val)/2) = carrier x*row (proj x q.val)/2 := by
+    calc
+      _ = carrier x*((χ x : ℂ)*row (proj x q.val))/2 := by ring
+      _ = _ := by rw [mask]
+  rw [masked] at kern
+  have actual : (strain U : ℂ) + Complex.I*(strain V : ℂ) = carrier x*(row v-row k)+2*hom k := by
+    have h := read x hx u w
+    change (strain U : ℂ) + Complex.I*(strain V : ℂ) =
+      carrier x*((((rows.1 x v-rows.1 x k : ℝ) : ℂ))+Complex.I*((rows.2 x v-rows.2 x k : ℝ) : ℂ))+2*hom k at h
+    rw [h]
+    dsimp only [row]; push_cast; ring
+  rw [actual]
+  linear_combination (norm := ring_nf) 2*kern + carrier x*hr - 2*hh
+
 end PhysicalPureSymbolExpansion
 
 #print axioms MaterialHaarRoom.projectedOrdinarySymbol_jet
