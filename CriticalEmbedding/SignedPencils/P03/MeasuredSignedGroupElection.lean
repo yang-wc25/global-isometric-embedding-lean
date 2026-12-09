@@ -210,7 +210,9 @@ theorem ae_supported_material_signed_patches_of_double {n p J b e l : ℕ}
   have hcubic := ae_supported_material_cubic_cones B hB T β mask hX hZ hN hlarge hmarks
     O hO hT hβ hmask Ω hΩ C second hpivot hΨ hraw b e l hl
   filter_upwards [ha,hh,hcubic] with q hqa hqh hqc
-  intro a haΩ hs hi hPlower hPupper hlabels hcard herase hsym hdouble hrank
+  intro a haΩ
+  dsimp only
+  intro hs hi hPlower hPupper hlabels hcard herase hsym hdouble hrank
   let s := (a,second (q,a))
   let W := materialCubicHeld (T s)
   let D := supportedMaterialResidual (T s) hi (C (q,a))
@@ -272,7 +274,9 @@ theorem ae_supported_material_signed_patches {n p J b e l : ℕ}
           96 (n/(17*96)) (n/9)) := by
   filter_upwards [ae_supported_material_signed_patches_of_double (b := b) (e := e) c hc hn hJ B hB T β mask
     hX hZ hN hmarks O hO hT hβ hmask Ω hΩ C second hpivot hΨ hraw hl] with q hq
-  intro a ha hs hi hlo hup hlabels hcard herase hsym _ hdouble hrank
+  intro a ha
+  dsimp only
+  intro hs hi hlo hup hlabels hcard herase hsym _ hdouble hrank
   exact hq a ha hs hi hlo hup hlabels hcard herase hsym hdouble hrank
 
 end CommonParameter

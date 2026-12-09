@@ -201,6 +201,49 @@ theorem registered_signed_groups_of_original_material
   have hsize : n/9≤n/8 := by omega
   exact ⟨hgroups τ 1 (hsize.trans hp),hgroups τ (-1) (hsize.trans hn)⟩
 
+/-- The actual register yields both signed sheets from its two-direction
+bound. The one-direction estimate follows from symmetry of its held table. -/
+theorem registered_signed_groups_of_original_material_of_double
+    (A : Data) (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
+    (hmaterial : MaterialRankInertia IM g joint basic color count live active name)
+    (x : M) (omit : Deletion) (hg : ∀ i, MDifferentiableAt IM 𝓘(ℝ,ℝ) (g (basic i)) x)
+    (σ : StrongDual ℝ (TangentSpace IM x) ≃ₗ[ℝ] Cov) (chars : Matrix Label (Fin (n/20)) ℤ)
+    (hdet : ∀ e : Fin (n/20) ↪ Label, ((chars.submatrix e id).map (Int.cast : ℤ → ℝ)).det≠0)
+    (hcard : Fintype.card Label=4*n)
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (E₀ : V ≃ₗ[ℝ] PencilStressCoordinates n) (mask : Label → ℝ)
+    (loss cost : ℕ) (hn : 6400*(cost+1)≤n)
+    (hcost : loss^2≤cost*n) (hmask : (Finset.univ.filter fun i => mask i=0).card≤loss)
+    (κ : ℝ) (hκ : 0<κ)
+    (hfloor : let basis := terminalCovectorBasis A.primal
+      let jet := fun i => (g (basic i) x,basis.equivFun (σ (mvfderiv IM (g (basic i)) x)))
+      ∀ L : Finset Label, L.card=(31*n+9)/10 → ∀ q : V, A.held (E₀ q)=0 →
+      κ*‖q‖^2≤∑ i∈L, (mask i*dotProduct (optionalCharacterRows chars id jet i) (E₀ q))^2)
+    (htwo : let W := measuredHeldForms (terminalCovectorBasis A.primal) A.held
+      ∀ u v : Cov, LinearIndependent ℝ ![u,v] → finrank ℝ (doubleStressKernel W u v)≤J)
+    (hrank : let basis := terminalCovectorBasis A.primal
+      let W := measuredHeldForms basis A.held
+      let C := measuredHeldResidual basis A.held (A.residual.domRestrict A.held.ker)
+      ∀ v : C.ker, v≠0 → 97*n/100≤finrank ℝ (kernelForm W C v).range)
+    (hord : ∀ i, IsMeasuredSquare (terminalCovectorBasis A.primal) A.held
+      (σ (mvfderiv IM (g (live omit i)) x)))
+    (hsingle : ∀ i, ({i} : Finset _)∉(active omit).image name →
+      IsMeasuredSquare (terminalCovectorBasis A.primal) A.held (σ (mvfderiv IM (g (joint i)) x)))
+    (hpair : ∀ i k, i≠k → color i=color k → ({i,k} : Finset _)∉(active omit).image name →
+      IsMeasuredSquare (terminalCovectorBasis A.primal) A.held
+        (σ (mvfderiv IM (g (joint i)) x)+σ (mvfderiv IM (g (joint k)) x))) :
+    let β := fun i => σ (mvfderiv IM
+      (fun y => dotProduct (fun k => (chars i k : ℝ)) (fun k => g (basic k) y)) x)
+    RegisteredMaterialGroupConclusion A j β mask J (n/20) ((31*n+9)/10) (n/20) →
+    ∃ a : InstalledPencilRows j (A.full j) (terminalCovectorBasis A.primal) A.held A.residual,
+      a.source=registeredStressCoordinates A.primal j ∧ a.target=A.split ∧ a.heldTensorEntries ∧
+      ∃ hC : Function.Surjective (A.full j), ∀ τ : (A.full j).ker, τ≠0 →
+        RegisteredSignedSheet A j a hC τ 1 β mask ∧ RegisteredSignedSheet A j a hC τ (-1) β mask := by
+  have hone := measured_single_stress_kernel_bound_of_double
+    (terminalCovectorBasis A.primal) A.held (by omega) htwo
+  exact registered_signed_groups_of_original_material A j hmaterial x omit hg σ chars hdet hcard
+    E₀ mask loss cost hn hcost hmask κ hκ hfloor hone htwo hrank hord hsingle hpair
+
 end OriginalMaterial
 
 end CriticalEmbedding.SignedPencils.P03

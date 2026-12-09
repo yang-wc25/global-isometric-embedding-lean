@@ -150,7 +150,9 @@ theorem ae_original_measured_signed_group_patches {n p J b e l : ℕ}
     hmarks O hO (measuredStressMaterialOperator_smooth O frame read hf hr) hβ hmask Ω hΩ C second
     hpivot hΨ hraw hl
   filter_upwards [hall] with q hq
-  intro a haΩ hs basis B hread hframe hi
+  intro a haΩ
+  dsimp only
+  intro hs basis B hread hframe hi
   let s := (a,second (q,a))
   let T₀ := measuredStressMaterialOperator (frame s) basis.equivFun.toContinuousLinearEquiv.toContinuousLinearMap
   have hTs : T s = T₀ := congrArg (measuredStressMaterialOperator (frame s)) hread
@@ -163,6 +165,7 @@ theorem ae_original_measured_signed_group_patches {n p J b e l : ℕ}
   let j := measuredStressCoefficientFrame B (frame s) hframe hi
   let D' := (C (q,a)).toLinearMap.comp j.symm.toLinearMap
   have hactual : measuredSignedPatchConclusion W D (β s) (mask s) n J b e l := by
+    dsimp only [measuredSignedPatchConclusion]
     intro hPlower hPupper hlabels hcard herase hsingle hdouble hrank
     exact hpoint hT hPlower hPupper hlabels hcard herase
       (measuredStressMaterialOperator_symm (frame s) _) hsingle hdouble hrank
@@ -216,7 +219,9 @@ theorem ae_original_measured_signed_group_patches_of_range {n p J b e l : ℕ}
   have hall := ae_original_measured_signed_group_patches (b := b) (e := e) c hc hn hJ anchor hanchor frame read
     β mask hX hZ hN hmarks O hO hf hr hβ hmask Ω hΩ C second hpivot hΨ hraw hl
   filter_upwards [hall] with q hq
-  intro a haΩ hs basis B hread hframe
+  intro a haΩ
+  dsimp only
+  intro hs basis B hread hframe
   let s := (a,second (q,a))
   have hi := measured_frame_injective_of_range (n := n) (by omega) hZ B (frame s) hframe
   exact ⟨measuredStressCoefficientFrame B (frame s) hframe hi,

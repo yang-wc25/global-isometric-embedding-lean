@@ -172,6 +172,25 @@ theorem measured_signed_patches_both_signs
   have hsize : n/9≤n/8 := by omega
   exact ⟨hgroups τ 1 (hsize.trans hp),hgroups τ (-1) (hsize.trans hn)⟩
 
+/-- Evaluation at a second direction in the actual symmetric held table
+bounds the radical at each nonzero first direction. -/
+theorem measured_single_stress_kernel_bound_of_double
+    (basis : Basis (Fin n) ℝ X)
+    (B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ))
+    (hn : 2 ≤ n)
+    (htwo : ∀ u v : X, LinearIndependent ℝ ![u,v] →
+      finrank ℝ (doubleStressKernel (measuredHeldForms basis B) u v) ≤ J) :
+    ∀ u : X, u ≠ 0 → finrank ℝ ((measuredHeldForms basis B).subtype.flip u).ker ≤ n-1+J := by
+  have hdim : finrank ℝ X = n := by simpa using Module.finrank_eq_card_basis basis
+  have hX : 1 < finrank ℝ X := by omega
+  have hsym (q : measuredHeldForms basis B) (u v : X) :
+      (q : LinearMap.BilinForm ℝ X) u v = (q : LinearMap.BilinForm ℝ X) v u := by
+    obtain ⟨w,rfl⟩ := (measuredHeldEquiv basis B).surjective q
+    exact materialStress_symm (w : PencilStressCoordinates n) _ _
+  intro u hu
+  simpa only [hdim] using
+    single_stress_kernel_bound_of_double (measuredHeldForms basis B) hX hsym htwo u hu
+
 /-- For the symmetric forms of the actual measured table, the two-direction
 kernel bound also bounds each one-direction kernel. Both signs therefore
 use the same registered group election with only the measured two-direction
@@ -213,16 +232,7 @@ theorem measured_signed_patches_both_signs_of_double
         96 (n/(17*96)) (n/9)) ∧
       Nonempty (MaterialSignedGroupPatch (measuredHeldForms basis B) C hC τ (-1) bad β mask
         96 (n/(17*96)) (n/9)) := by
-  have hdim : finrank ℝ X = n := by simpa using Module.finrank_eq_card_basis basis
-  have hX : 1 < finrank ℝ X := by omega
-  have hsym (q : measuredHeldForms basis B) (u v : X) :
-      (q : LinearMap.BilinForm ℝ X) u v = (q : LinearMap.BilinForm ℝ X) v u := by
-    obtain ⟨w,rfl⟩ := (measuredHeldEquiv basis B).surjective q
-    exact materialStress_symm (w : PencilStressCoordinates n) _ _
-  have hone (u : X) (hu : u ≠ 0) :
-      finrank ℝ ((measuredHeldForms basis B).subtype.flip u).ker ≤ n-1+J := by
-    simpa only [hdim] using
-      single_stress_kernel_bound_of_double (measuredHeldForms basis B) hX hsym htwo u hu
+  have hone := measured_single_stress_kernel_bound_of_double basis B (by omega) htwo
   exact measured_signed_patches_both_signs hmaterial x d hg σ A hdet hcard E₀ basis B C mask
     loss cost hn hcost hmask κ hκ hfloor hone htwo hrank hord hsingle hpair
 
