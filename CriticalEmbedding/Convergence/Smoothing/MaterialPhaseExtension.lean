@@ -81,73 +81,73 @@ structure LocalMaterialPhase (n : ℕ) (M : Type*) [TopologicalSpace M]
 
 /-- This records the scalar produced by the extension, together with
 the actual open set on which it is the original phase. -/
-structure MaterialPhaseExtension (D : LocalMaterialPhase n M) where
+structure MaterialPhaseExtension («D» : LocalMaterialPhase n M) where
   phase : M → ℝ
   smooth : ContMDiff IM IR ∞ phase
   compact : HasCompactSupport phase
   buffer : Set X
   openBuffer : IsOpen buffer
-  bodyIn : D.body ⊆ buffer
-  domainIn : buffer ⊆ D.domain
-  agrees : EqOn (phase ∘ (D.chart.symm : X → M)) D.phase buffer
+  bodyIn : «D».body ⊆ buffer
+  domainIn : buffer ⊆ «D».domain
+  agrees : EqOn (phase ∘ («D».chart.symm : X → M)) «D».phase buffer
 
-theorem nonempty_materialPhaseExtension (D : LocalMaterialPhase n M) :
-    Nonempty (MaterialPhaseExtension D) := by
+theorem nonempty_materialPhaseExtension («D» : LocalMaterialPhase n M) :
+    Nonempty (MaterialPhaseExtension «D») := by
   obtain ⟨Φ,V,smooth,compact,openV,body,inside,same⟩ :=
-    exists_material_scalar_extension D.chart D.smoothChart D.domain D.body
-      D.openDomain D.inChart D.compactBody D.bodyIn D.phase D.regular
+    exists_material_scalar_extension «D».chart «D».smoothChart «D».domain «D».body
+      «D».openDomain «D».inChart «D».compactBody «D».bodyIn «D».phase «D».regular
   exact ⟨⟨Φ,smooth,compact,V,openV,body,inside,same⟩⟩
 
-def extendMaterialPhase (D : LocalMaterialPhase n M) : MaterialPhaseExtension D :=
-  Classical.choice (nonempty_materialPhaseExtension D)
+def extendMaterialPhase («D» : LocalMaterialPhase n M) : MaterialPhaseExtension «D» :=
+  Classical.choice (nonempty_materialPhaseExtension «D»)
 
 namespace MaterialPhaseExtension
-variable {D : LocalMaterialPhase n M} (P : MaterialPhaseExtension D)
+variable {«D» : LocalMaterialPhase n M} (P : MaterialPhaseExtension «D»)
 
 theorem native_germ {z : X} (hz : z ∈ P.buffer) :
-    D.phase =ᶠ[𝓝 z] P.phase ∘ (D.chart.symm : X → M) :=
+    «D».phase =ᶠ[𝓝 z] P.phase ∘ («D».chart.symm : X → M) :=
   (P.agrees.eventuallyEq_of_mem (P.openBuffer.mem_nhds hz)).symm
 
-theorem body_germ {z : X} (hz : z ∈ D.body) :
-    D.phase =ᶠ[𝓝 z] P.phase ∘ (D.chart.symm : X → M) :=
+theorem body_germ {z : X} (hz : z ∈ «D».body) :
+    «D».phase =ᶠ[𝓝 z] P.phase ∘ («D».chart.symm : X → M) :=
   P.native_germ (P.bodyIn hz)
 
-theorem native_value {z : X} (hz : z ∈ D.body) :
-    P.phase (D.chart.symm z) = D.phase z := (P.body_germ hz).eq_of_nhds.symm
+theorem native_value {z : X} (hz : z ∈ «D».body) :
+    P.phase («D».chart.symm z) = «D».phase z := (P.body_germ hz).eq_of_nhds.symm
 
-theorem physical_value {x : M} (hx : x ∈ D.chart.source) (body : D.chart x ∈ D.body) :
-    P.phase x = D.phase (D.chart x) := by
-  simpa only [D.chart.left_inv hx] using P.native_value body
+theorem physical_value {x : M} (hx : x ∈ «D».chart.source) (body : «D».chart x ∈ «D».body) :
+    P.phase x = «D».phase («D».chart x) := by
+  simpa only [«D».chart.left_inv hx] using P.native_value body
 
 /-- Every derivative, including the value, is the derivative of the
 original local function. There is no change of width or derivative price. -/
-theorem native_jets {z : X} (hz : z ∈ D.body) (k : ℕ) :
-    iteratedFDeriv ℝ k (P.phase ∘ (D.chart.symm : X → M)) z =
-      iteratedFDeriv ℝ k D.phase z :=
+theorem native_jets {z : X} (hz : z ∈ «D».body) (k : ℕ) :
+    iteratedFDeriv ℝ k (P.phase ∘ («D».chart.symm : X → M)) z =
+      iteratedFDeriv ℝ k «D».phase z :=
   ((P.body_germ hz).iteratedFDeriv ℝ k).eq_of_nhds.symm
 
-theorem native_derivative {z : X} (hz : z ∈ D.body) :
-    fderiv ℝ (P.phase ∘ (D.chart.symm : X → M)) z = fderiv ℝ D.phase z :=
+theorem native_derivative {z : X} (hz : z ∈ «D».body) :
+    fderiv ℝ (P.phase ∘ («D».chart.symm : X → M)) z = fderiv ℝ «D».phase z :=
   (P.body_germ hz).fderiv_eq.symm
 
 /-- An observer reads the original phase through the true source-chart
 transition. Its pullback agrees as a germ with the global scalar. -/
 theorem observed_germ (e : OpenPartialHomeomorph M X) {z : X} (hz : z ∈ e.target)
-    (hit : e.symm z ∈ D.chart.source) (body : D.chart (e.symm z) ∈ D.body) :
-    (fun y ↦ D.phase (D.chart (e.symm y))) =ᶠ[𝓝 z]
+    (hit : e.symm z ∈ «D».chart.source) (body : «D».chart (e.symm z) ∈ «D».body) :
+    (fun y ↦ «D».phase («D».chart (e.symm y))) =ᶠ[𝓝 z]
       P.phase ∘ (e.symm : X → M) := by
   have obs : ContinuousAt (e.symm : X → M) z :=
     e.symm.continuousOn.continuousAt (e.open_target.mem_nhds hz)
-  have source : ContinuousAt (D.chart : M → X) (e.symm z) :=
-    D.chart.continuousOn.continuousAt (D.chart.open_source.mem_nhds hit)
+  have source : ContinuousAt («D».chart : M → X) (e.symm z) :=
+    «D».chart.continuousOn.continuousAt («D».chart.open_source.mem_nhds hit)
   have same := (P.body_germ body).comp_tendsto (source.comp obs).tendsto
-  filter_upwards [same,obs.eventually (D.chart.open_source.mem_nhds hit)] with y hy hySource
-  simpa only [Function.comp_apply,D.chart.left_inv hySource] using hy
+  filter_upwards [same,obs.eventually («D».chart.open_source.mem_nhds hit)] with y hy hySource
+  simpa only [Function.comp_apply,«D».chart.left_inv hySource] using hy
 
 theorem observed_jets (e : OpenPartialHomeomorph M X) {z : X} (hz : z ∈ e.target)
-    (hit : e.symm z ∈ D.chart.source) (body : D.chart (e.symm z) ∈ D.body) (k : ℕ) :
+    (hit : e.symm z ∈ «D».chart.source) (body : «D».chart (e.symm z) ∈ «D».body) (k : ℕ) :
     iteratedFDeriv ℝ k (P.phase ∘ (e.symm : X → M)) z =
-      iteratedFDeriv ℝ k (fun y ↦ D.phase (D.chart (e.symm y))) z :=
+      iteratedFDeriv ℝ k (fun y ↦ «D».phase («D».chart (e.symm y))) z :=
   ((P.observed_germ e hz hit body).iteratedFDeriv ℝ k).eq_of_nhds.symm
 
 
