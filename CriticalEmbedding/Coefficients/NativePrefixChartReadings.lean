@@ -32,10 +32,11 @@ local notation "old" => ordinaryPrefix (n := n) d₀ b₀ F₀ width slopes m
 local notation "post" => pulseStep (n := n) d₀ b₀ old pulse pSlope
 local notation "menu" => ordinaryInventory b₀ (fun j x => Recipe.weight d₀ j x • InitialColumns.weak b₀ j x)
 
+set_option autoImplicit false in
 /-- These bounds use the unnormalized slope L and error cap of the
 original pulse. The first two fields identify both constitutive maps
 and all transported ambient vectors over the same open chart set. -/
-structure PrefixChartReadings
+structure _root_.CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.PrefixChartReadings
     (data : Recipe M m k) (bank : InitialColumns M N m k) (F : M → Y)
     (chart : OpenPartialHomeomorph M X) (O : Set X) (J : ℕ)
     (width : Fin m → Installation.FiniteInstallationFamily.Scale) (pulse : Installation.FiniteInstallationFamily.Scale)
@@ -53,8 +54,12 @@ structure PrefixChartReadings
     WeightedJetBound (J+1) pulse O ((post).read (menu j)) C ∧
     ∀ y∈O, (post).read (menu j) y∈firstJetNormal (fderiv ℝ (post).F y)
 
+run_cmd do
+  let env ← Lean.getEnv
+  let fresh := env.constants.foldStage2 (fun (names : List Lean.Name) name _ => name :: names) []
+  Lean.logInfo m!"Local declarations: {fresh.take 100}"
+
 #check @_root_.CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.PrefixChartReadings
-#print prefix CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.PrefixChartReadings
 
 /-- Restrict an original before/after chart to its last open patch
 without having to compare unrelated choices of pulse representative. -/
