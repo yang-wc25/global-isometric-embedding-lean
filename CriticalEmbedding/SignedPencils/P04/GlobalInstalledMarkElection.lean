@@ -215,10 +215,14 @@ theorem elect_compact_reference_cubic_mark_rows
     rw [hD,hzero]
     exact (hsub x).comp lift.surjective
   let good := fun x : K => interior {z ∈ W x | Function.Surjective (fderiv ℝ (f x) z)}
-  have hgood (x : K) : (0,(x:Z)) ∈ good x :=
-    mem_interior_iff_mem_nhds.mpr (((hW x).mem_nhds (hc x)).and
-      (((hf x).contDiffAt ((hW x).mem_nhds (hc x))).continuousAt_fderiv (by simp) |>.eventually
-        (CriticalEmbedding.Stress.isOpen_surjective_finite_target.mem_nhds (hsub' x))))
+  have hgood (x : K) : (0,(x:Z)) ∈ good x := by
+    have near : ∀ᶠ z in 𝓝 ((0 : Fin m → ℝ),(x:Z)), z ∈ W x := (hW x).mem_nhds (hc x)
+    have onto : ∀ᶠ z in 𝓝 ((0 : Fin m → ℝ),(x:Z)), Function.Surjective (fderiv ℝ (f x) z) :=
+      (((hf x).contDiffAt ((hW x).mem_nhds (hc x))).continuousAt_fderiv (by simp)).eventually
+        (CriticalEmbedding.Stress.isOpen_surjective_finite_target.mem_nhds (hsub' x))
+    apply mem_interior_iff_mem_nhds.mpr
+    filter_upwards [near,onto] with z hz hsurj
+    exact ⟨hz,hsurj⟩
   let U := fun x : K => (fun y : Z => ((0 : Fin m → ℝ),y)) ⁻¹' good x
   have hU (x : K) : IsOpen (U x) := isOpen_interior.preimage (continuous_const.prodMk continuous_id)
   have hcov : K ⊆ ⋃ x : K, U x := fun y hy => mem_iUnion.mpr ⟨⟨y,hy⟩,hgood ⟨y,hy⟩⟩
@@ -227,7 +231,11 @@ theorem elect_compact_reference_cubic_mark_rows
       Function.Surjective (fderiv ℝ (f i.val) ((0 : Fin m → ℝ),z)) := by
     obtain ⟨x,hx'⟩ := mem_iUnion.mp (hs' hz)
     obtain ⟨hxs,hy⟩ := mem_iUnion.mp hx'
-    exact ⟨⟨x,hxs⟩,interior_subset (show ((0 : Fin m → ℝ),z) ∈ good x from hy)⟩
+    let point : (Fin m → ℝ) × Z := (0,z)
+    let admissible : Set ((Fin m → ℝ) × Z) := {w ∈ W x | Function.Surjective (fderiv ℝ (f x) w)}
+    have inside : point ∈ interior admissible := hy
+    have included : interior admissible ⊆ admissible := interior_subset
+    exact ⟨⟨x,hxs⟩,included inside⟩
   have hn : coord ⁻¹' Metric.ball (0:Raw) ε ∈ 𝓝 0 :=
     coord.continuous.continuousAt.preimage_mem_nhds (by rw [map_zero]; exact Metric.ball_mem_nhds 0 hε)
   obtain ⟨δ,hδ,hball⟩ := Metric.mem_nhds_iff.mp hn

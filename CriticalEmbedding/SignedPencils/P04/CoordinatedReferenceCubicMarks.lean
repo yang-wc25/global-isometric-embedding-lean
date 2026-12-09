@@ -138,8 +138,10 @@ structure CoordinatedReferenceCubicMarkRows (n : ℕ) (ref : M → Amb) (π : T 
       ∀ᶠ q in 𝓝 0, C (q,x) = valueShape (val q) ∧
         dC (q,x) = heldJet (val q) + residualShapeDerivative j β mask (installedResidualInclusion installed) (vel q)
 
-variable {ref : M → Amb} {π : T → M} {rad χ : I → T → ℝ} {cols : I → T → Cols}
-    {j : S ≃ₗ[ℝ] SymmetricSquare X} {C : Raw × Z → S →L[ℝ] F} {dC : Raw × Z → X →L[ℝ] S →L[ℝ] F} {x : Z}
+variable {ref : M → EuclideanSpace ℝ (Fin N)} {π : T → M} {rad χ : I → T → ℝ}
+    {cols : I → T → D₄ →L[ℝ] EuclideanSpace ℝ (Fin N)} {j : S ≃ₗ[ℝ] SymmetricSquare X}
+    {C : (I → D₄ →L[ℝ] EuclideanSpace ℝ (Fin N)) × Z → S →L[ℝ] F}
+    {dC : (I → D₄ →L[ℝ] EuclideanSpace ℝ (Fin N)) × Z → X →L[ℝ] S →L[ℝ] F} {x : Z}
 
 /-- The same full shape and its stated leading derivative are used in
 every matrix and every pencil equation, for all nearby raw parameters and
@@ -196,20 +198,27 @@ theorem CoordinatedReferenceCubicMarkRows.exists_submersive_patch
       (hsg.comp continuous_snd.continuousAt).mul
         ((((ambientMixedAngularPencil j).continuous.continuousAt.comp hξ).clm_apply hξ).clm_apply ht)
     apply hc.eventually (isOpen_Ioi.mem_nhds _)
-    simpa only [ht₀,hs₀,openedKernelGraph_self] using H.2.2.2.2.2.1
+    simpa only [Set.mem_Ioi,ht₀,hs₀,openedKernelGraph_self] using H.2.2.2.2.2.1
   obtain ⟨O,hO,hopen,hx⟩ := mem_nhds_iff.mp ((hs.and hgeom).and (eventually_all.2 hsgood))
   have hdiff (z) (hz : z ∈ O) : ContDiffAt ℝ ∞ read z := by
     apply contDiffAt_pi.mpr
     intro g
     obtain ⟨hC,hξ,hr,hQ,_⟩ := (hO hz).1.2 g
     exact markedShapeJetColumns_smooth j metric hm e ξ r Q C dC z g (hO hz).1.1.1 (hO hz).1.1.2 hC hξ hr hQ
-  have H := ((hdiff (0,x) hx).differentiableAt (by simp)).hasFDerivAt.comp (0 : Raw)
-    ((hasFDerivAt_id (0 : Raw)).prodMk (hasFDerivAt_const (𝕜 := ℝ) x (0 : Raw)))
+  have hchain : fderiv ℝ (fun q : Raw => read (q,x)) 0 =
+      (fderiv ℝ read (0,x)).comp (ContinuousLinearMap.inl ℝ Raw Z) := by
+    have hslice : HasFDerivAt (fun q : Raw => (q,x)) (ContinuousLinearMap.inl ℝ Raw Z) (0 : Raw) := by
+      with_unfolding_all exact hasFDerivAt_prodMk_left (𝕜 := ℝ) (0 : Raw) x
+    have hread : HasFDerivAt read (fderiv ℝ read (0,x)) ((0 : Raw),x) :=
+      ((hdiff (0,x) hx).differentiableAt (by simp)).hasFDerivAt
+    have H := HasFDerivAt.comp (𝕜 := ℝ) (f := fun q : Raw => (q,x)) (g := read)
+      (f' := ContinuousLinearMap.inl ℝ Raw Z) (g' := fderiv ℝ read (0,x)) (0 : Raw) hread hslice
+    with_unfolding_all exact H.fderiv
   have hsub : Function.Surjective (fderiv ℝ read (0,x)) := by
     intro t
     obtain ⟨q,hq⟩ := hon t
     change fderiv ℝ (fun q => moving (splitGlobalReadings (sample q))) 0 q = t at hq
-    rw [← hmatch.fderiv_eq,H.fderiv] at hq
+    rw [← hmatch.fderiv_eq,hchain] at hq
     exact ⟨(q,0),hq⟩
   refine ⟨ξ,r,Q,O,hopen,hx,fun z hz => (hdiff z hz).contDiffWithinAt,hsub,?_⟩
   intro z hz g
@@ -232,15 +241,14 @@ theorem elect_compact_coordinated_reference_cubic_marks
     ∃ q ∈ Metric.ball (0 : Raw) ε, coord.symm q ∉ prior ∧ ∀ z ∈ K,
       InstalledCubicSuccess j metric e (C (q,z)) (dC (q,z)) (stress (q,z)) (sign z) := by
   classical
-  let P := Fin m → ℝ
   choose ξ r Q O ho hx hsm hsub hgeom using fun x : K =>
     (center x).exists_submersive_patch metric hm e (hs x) stress sign
       (hmark x).1 (hmark x).2.1 (hmark x).2.2.1 (hmark x).2.2.2
   let matrices := fun (x : K) (z : Raw × Z) => markedShapeJetColumns j metric e (ξ x) (r x) (Q x) (C z,dC z)
   let read := fun (x : K) (z : Raw × Z) g => physicalCubicTarget (matrices x z g).1 (matrices x z g).2
-  let lift : P × Z ≃L[ℝ] Raw × Z := coord.prodCongr (ContinuousLinearEquiv.refl ℝ Z)
-  let W := fun x : K => lift ⁻¹' O x
-  let f := fun x : K => read x ∘ lift
+  let lift := coord.prodCongr (ContinuousLinearEquiv.refl ℝ Z)
+  let W (x : K) : Set ((Fin m → ℝ) × Z) := (fun z : (Fin m → ℝ) × Z => lift z) ⁻¹' O x
+  let f := fun x : K => read x ∘ (fun z : (Fin m → ℝ) × Z => lift z)
   have hW (x : K) : IsOpen (W x) := (ho x).preimage lift.continuous
   have hf (x : K) : ContDiffOn ℝ ∞ (f x) (W x) := (hsm x).comp lift.contDiff.contDiffOn (fun _ hz => hz)
   have hzero (x : Z) : lift (0,x) = (0,x) := Prod.ext (map_zero coord) rfl
@@ -253,19 +261,27 @@ theorem elect_compact_coordinated_reference_cubic_marks
     rw [hD,hzero]
     exact (hsub x).comp lift.surjective
   let good := fun x : K => interior {z ∈ W x | Function.Surjective (fderiv ℝ (f x) z)}
-  have hgood (x : K) : (0,(x:Z)) ∈ good x :=
-    mem_interior_iff_mem_nhds.mpr (((hW x).mem_nhds (hc x)).and
-      (((hf x).contDiffAt ((hW x).mem_nhds (hc x))).continuousAt_fderiv (by simp) |>.eventually
-        (CriticalEmbedding.Stress.isOpen_surjective_finite_target.mem_nhds (hsub' x))))
-  let U := fun x : K => (fun y : Z => ((0:P),y)) ⁻¹' good x
+  have hgood (x : K) : (0,(x:Z)) ∈ good x := by
+    have near : ∀ᶠ z in 𝓝 ((0 : Fin m → ℝ),(x:Z)), z ∈ W x := (hW x).mem_nhds (hc x)
+    have onto : ∀ᶠ z in 𝓝 ((0 : Fin m → ℝ),(x:Z)), Function.Surjective (fderiv ℝ (f x) z) :=
+      (((hf x).contDiffAt ((hW x).mem_nhds (hc x))).continuousAt_fderiv (by simp)).eventually
+        (CriticalEmbedding.Stress.isOpen_surjective_finite_target.mem_nhds (hsub' x))
+    apply mem_interior_iff_mem_nhds.mpr
+    filter_upwards [near,onto] with z hz hsurj
+    exact ⟨hz,hsurj⟩
+  let U := fun x : K => (fun y : Z => ((0 : Fin m → ℝ),y)) ⁻¹' good x
   have hU (x : K) : IsOpen (U x) := isOpen_interior.preimage (continuous_const.prodMk continuous_id)
   have hcov : K ⊆ ⋃ x : K, U x := fun y hy => mem_iUnion.mpr ⟨⟨y,hy⟩,hgood ⟨y,hy⟩⟩
   obtain ⟨s,hs'⟩ := hK.elim_finite_subcover U hU hcov
-  have hcent (z : Z) (hz : z ∈ K) : ∃ i : s, ((0:P),z) ∈ W i.val ∧
-      Function.Surjective (fderiv ℝ (f i.val) ((0:P),z)) := by
+  have hcent (z : Z) (hz : z ∈ K) : ∃ i : s, ((0 : Fin m → ℝ),z) ∈ W i.val ∧
+      Function.Surjective (fderiv ℝ (f i.val) ((0 : Fin m → ℝ),z)) := by
     obtain ⟨x,hx'⟩ := mem_iUnion.mp (hs' hz)
     obtain ⟨hxs,hy⟩ := mem_iUnion.mp hx'
-    exact ⟨⟨x,hxs⟩,interior_subset (show ((0:P),z) ∈ good x from hy)⟩
+    let point : (Fin m → ℝ) × Z := (0,z)
+    let admissible : Set ((Fin m → ℝ) × Z) := {w ∈ W x | Function.Surjective (fderiv ℝ (f x) w)}
+    have inside : point ∈ interior admissible := hy
+    have included : interior admissible ⊆ admissible := interior_subset
+    exact ⟨⟨x,hxs⟩,included inside⟩
   have hn : coord ⁻¹' Metric.ball (0:Raw) ε ∈ 𝓝 0 :=
     coord.continuous.continuousAt.preimage_mem_nhds (by rw [map_zero]; exact Metric.ball_mem_nhds 0 hε)
   obtain ⟨δ,hδ,hball⟩ := Metric.mem_nhds_iff.mp hn
@@ -286,14 +302,14 @@ open CriticalEmbedding.Incidence.FundedGraph
 variable {q m s v d p : ℕ} {Reg Lab Donor Copy : Type*}
     [Fintype Lab] [Fintype Donor] [Fintype Copy]
 
-local notation "OriginalRaw" => OldLine n → Cols
-local notation "Data" => RegisteredMaterialGroupData Reg Lab Donor Copy F Y n q m s v d p
 local notation "Eu" k:arg => EuclideanSpace ℝ (Fin k)
 
-variable (data : OriginalRaw × Z → Data) (square : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
-    (jet : OriginalRaw × Z → Eu n →L[ℝ] S →L[ℝ] F) (point : Z)
-    (reference : M → Amb) (foot : T → M) (energy cutoff : OldLine n → T → ℝ)
-    (columns : OldLine n → T → Cols) (mark : T)
+variable (data : (OldLine n → D₄ →L[ℝ] Eu N) × Z →
+      RegisteredMaterialGroupData Reg Lab Donor Copy F Y n q m s v d p)
+    (square : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
+    (jet : (OldLine n → D₄ →L[ℝ] Eu N) × Z → Eu n →L[ℝ] S →L[ℝ] F) (point : Z)
+    (reference : M → Eu N) (foot : T → M) (energy cutoff : OldLine n → T → ℝ)
+    (columns : OldLine n → T → D₄ →L[ℝ] Eu N) (mark : T)
     (hnormal : ∀ i u, columns i mark u ∈ normalSpace (I := IM) reference (foot mark))
     (reader : normalSpace (I := IM) reference (foot mark) ≃L[ℝ] Y)
     (henergy : ∀ i, 0 < energy i mark) (hplateau : ∀ i, cutoff i mark = 1)
