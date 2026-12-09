@@ -168,7 +168,8 @@ def UniformTerminalReceipt.{shapeU,debitU} (T : Labels → TerminalFourierData R
     (S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (base l)) (J q m : ℕ)
     (C δ η shapeTolerance gainPrice gainTolerance : ℝ)
     (hist : Labels → HistoryPrices) (shapeHist : Labels → ShapePrices)
-    (modelLevel : Type shapeU := PUnit.{shapeU+1}) : Prop :=
+    (modelLevel : Type shapeU := PUnit.{shapeU+1})
+    (debitLevel : Type debitU := PUnit.{debitU+1}) : Prop :=
   ∀ (p : Labels → TerminalBackground Ord X) (rFinal : ℝ) (a : ℝ), 0 < rFinal → 0 < a → a*rFinal ≤ δ →
     ∀ l, let data := (p l).install (base l) rFinal
     ∀ w : Window Reg (Label data) Donor Copy n (criticalDim n) (criticalDim n),
@@ -188,11 +189,12 @@ theorem exists_uniform_terminal_receipt.{shapeU,debitU} (T : Labels → Terminal
     (S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (base l)) (J q m : ℕ)
     (η shapeTolerance gainPrice gainTolerance : ℝ)
     (hη : 0 < η) (hshape : 0 < shapeTolerance) (hgain : 0 < gainTolerance)
-    (modelLevel : Type shapeU := PUnit.{shapeU+1}) :
+    (modelLevel : Type shapeU := PUnit.{shapeU+1})
+    (debitLevel : Type debitU := PUnit.{debitU+1}) :
     ∃ C : ℝ, 1 ≤ C ∧ gainPrice/C ≤ gainTolerance ∧
       ∀ (hist : Labels → HistoryPrices) (shapeHist : Labels → ShapePrices), ∃ δ : ℝ,
-        0 < δ ∧ δ ≤ 1 ∧ UniformTerminalReceipt.{shapeU,debitU} (Donor:=Donor) (Copy:=Copy) T base S J q m
-          C δ η shapeTolerance gainPrice gainTolerance hist shapeHist (modelLevel:=modelLevel) := by
+        0 < δ ∧ δ ≤ 1 ∧ UniformTerminalReceipt (Donor:=Donor) (Copy:=Copy) T base S J q m
+          C δ η shapeTolerance gainPrice gainTolerance hist shapeHist (modelLevel:=modelLevel) (debitLevel:=debitLevel) := by
   classical
   choose M hM metric using fun l ↦ exists_four_part_terminal_metric_budget_uniform_ratios
     (κ:=Donor) (G:=Copy) J (T l) (base l) (S l).separated (S l).initial (S l).compact (S l).openSet
@@ -258,8 +260,8 @@ dilation at positive derivative order can only improve this row. -/
 theorem UniformTerminalReceipt.last_stage.{shapeU} {J q m Jpos : ℕ} {C δ η shapeTol gainPrice gainTol : ℝ}
     {hist : Labels → HistoryPrices} {shapeHist : Labels → ShapePrices}
     {modelLevel : Type shapeU}
-    (read : UniformTerminalReceipt.{shapeU,u} (Donor:=Donor) (Copy:=Copy) T base S J q m C δ η
-      shapeTol gainPrice gainTol hist shapeHist (modelLevel:=modelLevel))
+    (read : UniformTerminalReceipt (Donor:=Donor) (Copy:=Copy) T base S J q m C δ η
+      shapeTol gainPrice gainTol hist shapeHist (modelLevel:=modelLevel) (debitLevel:=M))
     (p : Labels → TerminalBackground Ord X) {rFinal a : ℝ} (hr : 0 < rFinal) (ha : 0 < a)
     (small : a*rFinal ≤ δ) (hη : 0 ≤ η) {F : ℕ → M → V} {D : ℕ → Debit} {slope : ℕ → ℝ} {i : ℕ}
     {e : OpenPartialHomeomorph M X} {c z : X} {s : Scale}
@@ -556,7 +558,7 @@ theorem exists_late_background_waveform_source (g auxiliary : MetricData) (A : B
   let h := physicalInitialAmplitude A b analytic ρ hρ
   have bounds := physicalInitialAmplitude_spec A b analytic ρ hρ positive
   have hp : 0 < h := bounds.1
-  obtain ⟨C,hC,gain,quote⟩ := exists_uniform_terminal_receipt.{u,u} (modelLevel:=PUnit.{u+1}) (Donor:=Donor) (Copy:=Copy)
+  obtain ⟨C,hC,gain,quote⟩ := exists_uniform_terminal_receipt (modelLevel:=PUnit.{u+1}) (debitLevel:=M) (Donor:=Donor) (Copy:=Copy)
     T base S J q (m+1) (h/2) shapeTol gainPrice gainTol (half_pos hp) hshape hgain
   refine ⟨C,hC,gain,?_⟩
   intro hist shapeHist
