@@ -23,9 +23,8 @@ private theorem smooth_low_image {k : ℕ} (U : Set X) (op : IsOpen U) (f : X �
   have d : Module.finrank ℝ X<k+Module.finrank ℝ (fderiv ℝ F x).toLinearMap.range := by omega
   obtain ⟨V,hV,mem,_,null⟩ := GlobalEmbedding.Paper.avoidance_euclidean_local_projection_null
     op eq smooth hx (show F x=0 from rfl) d
-  exact ⟨V,hV,mem,measure_mono_null (by
-    rintro _ ⟨t,ht,rfl⟩
-    exact ⟨t,⟨ht.2,rfl⟩,rfl⟩) null⟩
+  have sub : U ∩ V ⊆ V ∩ F ⁻¹' {0} := fun _ ht => ⟨ht.2,rfl⟩
+  exact ⟨V,hV,mem,measure_mono_null (Set.image_mono sub) null⟩
 
 /-- A single translation avoids all covered images on the entire smooth
 test. The relevant map is the difference of the covering chart and test. -/
@@ -41,18 +40,24 @@ theorem smoothImagesIn.ae_translate_on {S T : Set Y} {b k : ℕ}
   have kdim : k=Module.finrank ℝ Y := by simpa only [Module.finrank_fin_fun] using coord.toLinearEquiv.finrank_eq
   have null (e : A) : volume (bad e)=0 := by
     obtain ⟨price,openU,sm,_⟩ := charts e.val e.property
-    apply smooth_low_image _ (openU.prod op)
-    · exact coord.symm.contDiff.contDiffOn.comp
-        ((sm.comp contDiff_fst.contDiffOn (fun _ h => h.1)).sub (smooth.comp contDiff_snd.contDiffOn (fun _ h => h.2)))
-        (mapsTo_univ _ _)
-    · rw [Module.finrank_prod,Module.finrank_fin_fun]
-      omega
-  filter_upwards [measure_eq_zero_iff_ae_notMem.mp (measure_iUnion_null null)] with v hv
+    let D : Set ((Fin e.val.1 → ℝ) × X) := e.val.2.1 ×ˢ U
+    have left : ContDiffOn ℝ ∞ (fun q : (Fin e.val.1 → ℝ) × X => e.val.2.2 q.1) D :=
+      sm.comp contDiff_fst.contDiffOn (fun _ h => h.1)
+    have right : ContDiffOn ℝ ∞ (fun q : (Fin e.val.1 → ℝ) × X => test q.2) D :=
+      smooth.comp contDiff_snd.contDiffOn (fun _ h => h.2)
+    refine smooth_low_image D (openU.prod op)
+      (fun q => coord.symm (e.val.2.2 q.1 - test q.2))
+      (coord.symm.contDiff.comp_contDiffOn (left.sub right)) ?_
+    rw [Module.finrank_prod,Module.finrank_fin_fun]
+    omega
+  have union_null : volume (⋃ e : A, bad e) = 0 := measure_iUnion_null null
+  filter_upwards [measure_eq_zero_iff_ae_notMem.mp union_null] with v hv
   intro x hx hit
   obtain ⟨e,he,t,ht,eq⟩ := mem_iUnion₂.mp (hits hit)
   apply hv
   apply mem_iUnion.mpr
   refine ⟨⟨e,he⟩,(t,x),⟨ht,hx⟩,?_⟩
+  change coord.symm (e.2.2 t - test x) = v
   rw [eq,add_sub_cancel_right,coord.symm_apply_apply]
 
 /-- Each source chart has its own dimension. Shared faces and points
@@ -67,7 +72,7 @@ theorem smoothImagesIn.ae_translate_covered {S T : Set Y} {K : Set X} {b k : ℕ
   have piece (e : A) : ∀ᵐ v : Fin k → ℝ,∀ t∈e.val.2.1,coord v+test (e.val.2.2 t)∉S := by
     obtain ⟨cost,op,sm,_⟩ := chart e.val e.property
     exact cover.ae_translate_on coord e.val.2.1 op (test ∘ e.val.2.2)
-      (smooth.contDiffOn.comp sm (mapsTo_univ _ _)) (by simpa only [Module.finrank_fin_fun] using cost)
+      (smooth.comp_contDiffOn sm) (by simpa only [Module.finrank_fin_fun] using cost)
   filter_upwards [ae_all_iff.mpr piece] with v hv
   intro x hx
   obtain ⟨e,he,t,ht,rfl⟩ := mem_iUnion₂.mp (hits hx)
@@ -91,8 +96,10 @@ simplex needs no ambient smooth or continuous extension. -/
 theorem approximate_compact_chart_test (K : Set X) (hK : IsCompact K) (f : K → Y) (cont : Continuous f)
     (r : ℝ) (hr : 0<r) : ∃ g : X → Y,ContDiff ℝ ∞ g ∧ ∀ x : K,‖g x.val-f x‖<r := by
   classical
-  have near (x : K) : ∃ s>0,Metric.ball x s⊆f ⁻¹' Metric.ball (f x) (r/2) :=
-    Metric.mem_nhds_iff.mp (cont.continuousAt (Metric.isOpen_ball.mem_nhds (Metric.mem_ball_self (half_pos hr))))
+  have near (x : K) : ∃ s>0,Metric.ball x s⊆f ⁻¹' Metric.ball (f x) (r/2) := by
+    have pre : f ⁻¹' Metric.ball (f x) (r / 2) ∈ 𝓝 x :=
+      cont.continuousAt (Metric.isOpen_ball.mem_nhds (Metric.mem_ball_self (half_pos hr)))
+    exact Metric.mem_nhds_iff.mp pre
   choose size positive bound using near
   let U (x : K) := Metric.ball x.val (size x)
   have covers : K⊆⋃ x : K,U x := fun x hx => mem_iUnion.mpr ⟨⟨x,hx⟩,Metric.mem_ball_self (positive _)⟩
@@ -104,7 +111,12 @@ theorem approximate_compact_chart_test (K : Set X) (hK : IsCompact K) (f : K →
   obtain ⟨χ,subord⟩ := SmoothPartitionOfUnity.exists_isSubordinate 𝓘(ℝ,X) hK.isClosed
     (fun i : s => U i.val) (fun _ => Metric.isOpen_ball) small
   let g (x : X) := ∑ i : s,χ i x • f i.val
-  have sm : ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,Y) ∞ g := ContMDiff.sum (fun i _ => (χ i).contMDiff.smul contMDiff_const)
+  have term_smooth (i : s) :
+      ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,Y) ∞ (fun x : X => χ i x • f i.val) :=
+    (χ i).contMDiff.smul
+      (contMDiff_const : ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,Y) ∞ (fun _ : X => f i.val))
+  have sm : ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,Y) ∞ g :=
+    ContMDiff.sum (t := (Finset.univ : Finset s)) (fun i _ => term_smooth i)
   refine ⟨g,contMDiff_iff_contDiff.mp sm,?_⟩
   intro x
   have total : ∑ i : s,χ i x.val=1 := by simpa only [finsum_eq_sum_of_fintype] using χ.sum_eq_one x.property
@@ -114,7 +126,8 @@ theorem approximate_compact_chart_test (K : Set X) (hK : IsCompact K) (f : K →
     by_cases zero : χ i x.val=0
     · simp [zero]
     have inU : x.val∈U i.val := subord i (subset_tsupport (χ i) zero)
-    have close : dist (f x) (f i.val)<r/2 := bound i.val (show x∈Metric.ball i.val (size i.val) from inU)
+    have ball_mem : x ∈ Metric.ball i.val (size i.val) := inU
+    have close : dist (f x) (f i.val)<r/2 := bound i.val ball_mem
     rw [dist_comm,dist_eq_norm] at close
     rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg (χ.nonneg i x.val)]
     exact mul_le_mul_of_nonneg_left close.le (χ.nonneg i x.val)
@@ -162,7 +175,7 @@ theorem smoothImagesIn.relative_compact_test {S T V : Set Y} {b : ℕ}
   let k := Module.finrank ℝ Y
   let coord : (Fin k → ℝ) ≃L[ℝ] Y := ContinuousLinearEquiv.ofFinrankEq (Module.finrank_fin_fun ℝ)
   have good := cover.ae_translate_covered source coord g smooth
-  let ball := coord ⁻¹' Metric.ball 0 (r/2)
+  let ball : Set (Fin k → ℝ) := coord ⁻¹' Metric.ball (0 : Y) (r / 2)
   have zero : (0:Fin k → ℝ)∈ball := by
     change coord 0∈_
     rw [map_zero]
@@ -171,18 +184,25 @@ theorem smoothImagesIn.relative_compact_test {S T V : Set Y} {b : ℕ}
   obtain ⟨v,small,avoid⟩ := ((frequently_ae_mem_iff.mpr posMeasure.ne').and_eventually good).exists
   have sv : ‖coord v‖<r/2 := by simpa only [ball,mem_preimage,Metric.mem_ball,dist_zero_right] using small
   let delta (x : K) := coord v+g x.val-f x
-  have sd : ∀ x,‖delta x‖<r := by
-    intro x
-    change ‖coord v+g x.val-f x‖<r
-    rw [add_sub_assoc]
-    have bound := norm_add_le (coord v) (g x.val-f x)
-    linarith [approx x]
+  have cdelta : Continuous delta :=
+    ((continuous_const : Continuous (fun _ : K => coord v)).add
+      (smooth.continuous.comp continuous_subtype_val)).sub cont
+  have sd (x : K) : ‖delta x‖ < r := by
+    change ‖coord v + g x.val - f x‖ < r
+    calc
+      ‖coord v + g x.val - f x‖ = ‖coord v + (g x.val - f x)‖ := by rw [add_sub_assoc]
+      _ ≤ ‖coord v‖ + ‖g x.val - f x‖ := norm_add_le _ _
+      _ < r / 2 + r / 2 := add_lt_add sv (approx x)
+      _ = r := by ring
   obtain ⟨area,openArea,same⟩ := isOpen_induced_iff.mp openNear
+  have in_area (x : K) : x.val ∈ area ↔ x ∈ near := by
+    change x ∈ Subtype.val ⁻¹' area ↔ x ∈ near
+    rw [same]
   let bdy := Subtype.val '' B
   have compactB : IsCompact bdy := hB.image continuous_subtype_val
   have bArea : bdy⊆area := by
     rintro _ ⟨p,hp,rfl⟩
-    exact (show p∈Subtype.val ⁻¹' area from same.symm ▸ atB hp)
+    exact (in_area p).mpr (atB hp)
   obtain ⟨menu,_,spec,elect⟩ := Continuation.existsCountableSmoothCutoffLibrary (M := X) 𝓘(ℝ,X)
   obtain ⟨β,inMenu,one,support⟩ := elect bdy area compactB openArea bArea
   let χ (x : K) := 1-β x.val
@@ -193,9 +213,10 @@ theorem smoothImagesIn.relative_compact_test {S T V : Set Y} {b : ℕ}
   let W : Set K := Subtype.val ⁻¹' interior {x | β x=1}
   let move (t : unitInterval) (x : K) := (t.val*χ x) • delta x
   let H (q : unitInterval×K) := f q.2+move q.1 q.2
+  have ctime : Continuous (fun q : unitInterval × K => q.1.val) :=
+    continuous_subtype_val.comp continuous_fst
   have cmove : Continuous (fun q : unitInterval×K => move q.1 q.2) :=
-    ((continuous_subtype_val.comp continuous_fst).mul (cχ.comp continuous_snd)).smul
-      (((continuous_const.add (smooth.continuous.comp continuous_subtype_val)).sub cont).comp continuous_snd)
+    (ctime.mul (cχ.comp continuous_snd)).smul (cdelta.comp continuous_snd)
   have sz (t : unitInterval) (x : K) : ‖move t x‖<r := by
     rw [move,norm_smul,Real.norm_eq_abs,abs_of_nonneg (mul_nonneg t.property.1 (hχ x).1)]
     have le : t.val*χ x≤1 := (mul_le_of_le_one_right t.property.1 (hχ x).2).trans t.property.2
@@ -205,7 +226,7 @@ theorem smoothImagesIn.relative_compact_test {S T V : Set Y} {b : ℕ}
   · intro x
     simp [H,move]
   · intro t x hx
-    have eq : β x.val=1 := interior_subset hx
+    have eq : β x.val=1 := interior_subset (s := {y : X | β y = 1}) hx
     simp [H,move,χ,eq]
   · intro t x
     refine ⟨keep x (all (mem_univ _)) _ ((sz t x).trans_le toV),?_⟩
@@ -219,7 +240,7 @@ theorem smoothImagesIn.relative_compact_test {S T V : Set Y} {b : ℕ}
       rw [eq]
       exact avoid x.val x.property
     · have hx : x.val∈area := support (subset_tsupport β live)
-      have mem : x∈near := same ▸ (show x∈Subtype.val ⁻¹' area from hx)
+      have mem : x∈near := (in_area x).mp hx
       exact (safe x mem _ ((sz 1 x).trans_le toG)).2
 
 #print axioms smoothImagesIn.ae_translate_covered

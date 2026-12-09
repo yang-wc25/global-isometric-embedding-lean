@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.LowNormalHomology
+import CriticalEmbedding.Coefficients.NormalMatrixCharacter
 
 /-!
 # All integral homology degrees of the punctured normal pair
@@ -21,25 +22,26 @@ open scoped Classical
 
 abbrev Signs := ({(-1:ℝ),1} : Set ℝ)
 
-private local instance signsFinite : Finite Signs := Set.Finite.toFinite ((Set.finite_singleton (1:ℝ)).insert (-1))
+private local instance signsFinite : Finite Signs := ((Set.finite_singleton (1 : ℝ)).insert (-1)).to_subtype
 
-def readSign : C(Deleted ℝ,Signs) where
-  toFun x := ⟨x.val/|x.val|,by
+def readSign : C(Deleted ℝ,Signs) := by
+  have hs (x : Deleted ℝ) : x.val / |x.val| ∈ Signs := by
     rcases lt_or_gt_of_ne x.property with neg|pos
     · left
       rw [abs_of_neg neg,div_neg,div_self x.property]
     · right
-      rw [abs_of_pos pos,div_self x.property] <;> rfl⟩
-  continuous_toFun := (continuous_subtype_val.div continuous_subtype_val.abs
-    (fun x : Deleted ℝ => abs_ne_zero.mpr x.property)).subtype_mk _
+      rw [abs_of_pos pos,div_self x.property] <;> rfl
+  exact ⟨fun x => ⟨x.val / |x.val|,hs x⟩,
+    (continuous_subtype_val.div continuous_subtype_val.abs
+      (fun x : Deleted ℝ => abs_ne_zero.mpr x.property)).subtype_mk hs⟩
 
-def includeSign : C(Signs,Deleted ℝ) where
-  toFun x := ⟨x.val,by
+def includeSign : C(Signs,Deleted ℝ) := by
+  have hn (x : Signs) : x.val ≠ 0 := by
     rcases x.property with neg|pos
     · rw [neg]; norm_num
     · change x.val=1 at pos
-      rw [pos]; norm_num⟩
-  continuous_toFun := continuous_subtype_val.subtype_mk _
+      rw [pos]; norm_num
+  exact ⟨fun x => ⟨x.val,hn x⟩, continuous_subtype_val.subtype_mk hn⟩
 
 def factor (s : unitInterval) (x : Deleted ℝ) : ℝ := (1-(s:ℝ))/|x.val|+(s:ℝ)
 
@@ -128,9 +130,14 @@ single surviving degree. No choice of an orientation is made. -/
 theorem disk_groups (c : ℕ) (pos : 0<c) (dim : Module.finrank ℝ E=c) (r : ℝ) (hr : 0<r) :
     Nonempty ((integral c).obj (diskPair E r) ≃+ IncidenceOrientation.OrientationLattice (Fin c) E) ∧
       ∀ k : ℕ,k≠c → IsZero ((integral k).obj (diskPair E r)) := by
-  let a := (Module.finBasis ℝ E).reindex (finCongr dim)
-  exact ⟨⟨(NormalOrientationClass.underlyingGroup (diskInclusionIso E r hr IntObject c)).trans
-    (NormalOrientationClass.positiveClassIso pos a)⟩,fun k hk => disk_off E c pos dim k hk r hr⟩
+  refine ⟨?_, fun k hk => disk_off E c pos dim k hk r hr⟩
+  cases c with
+  | zero => omega
+  | succ n =>
+    let a := (Module.finBasis ℝ E).reindex (finCongr dim)
+    let ev := IncidenceOrientation.evaluate IncidenceOrientation.basisSign a
+      IncidenceOrientation.basisSign_self IncidenceOrientation.basisSign_comp
+    exact ⟨(diskGenerator E n dim r hr).toLinearEquiv.toAddEquiv.trans ev.symm⟩
 
 #print axioms deleted_line
 #print axioms coordinate_off

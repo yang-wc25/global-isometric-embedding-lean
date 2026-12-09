@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.RelativeChartAvoidance
+import CriticalEmbedding.Coefficients.EnergyChartCovers
 import Mathlib.Topology.Homotopy.Basic
 
 /-! Compact tests in a target covered by different, possibly nonlinear

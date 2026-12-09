@@ -72,7 +72,7 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 
 local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
-local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
+local notation "yAt" => (fun (v : Ang) => ((extChartAt I₀ x x, v, s.val) : Host))
 local notation "Row" => frameOptionalRow D raw z sf ds b x
 local notation "Read" => originalNominatedRead D raw z sf ds x s b
 local notation "Offset" => originalNominatedOffset x s c b
@@ -139,7 +139,9 @@ theorem good_disk_extensions_of_ambient (metric : ContMDiffRiemannianMetric 𝓘
   let diskSet : Set (CriticalEmbedding.E j) := Metric.closedBall 0 1
   let B : Set (Disk j) := range diskPoint
   letI : CompactSpace (Sphere j) := isCompact_iff_compactSpace.mp (isCompact_sphere _ _)
-  have compB : IsCompact B := isCompact_range (continuous_subtype_val.subtype_mk _ : Continuous (diskPoint (m := j)))
+  have edgeCont : Continuous (diskPoint (m := j)) :=
+    (continuous_subtype_val : Continuous (Subtype.val : Sphere j → CriticalEmbedding.E j)).subtype_mk _
+  have compB : IsCompact B := isCompact_range edgeCont
   have source : smoothImagesIn diskSet univ (fun d => d<cod) := smoothImagesIn.of_domain_dimension diskSet (by
     change Module.finrank ℝ (CriticalEmbedding.E j)<n+1-n/20
     have dj : Module.finrank ℝ (CriticalEmbedding.E j)=j := by simp [CriticalEmbedding.E]
@@ -151,8 +153,9 @@ theorem good_disk_extensions_of_ambient (metric : ContMDiffRiemannianMetric 𝓘
     exact fun h => h (u v).property
   obtain ⟨H,W,_,onB,_,held,done⟩ := global_relative_energy_avoidance R hR bad closed cod charts
     diskSet (isCompact_closedBall _ _) source B compB F clean
-  let E : C(Disk j,Good pol) := ⟨fun t => ⟨H (1,t),not_not.mp (done t)⟩,
-    (H.continuous.comp (continuous_const.prodMk continuous_id)).subtype_mk _⟩
+  have endpointCont : Continuous (fun t : Disk j => H (1,t)) :=
+    H.continuous.comp (continuous_const.prodMk continuous_id)
+  let E : C(Disk j,Good pol) := ⟨fun t => ⟨H (1,t),not_not.mp (done t)⟩,endpointCont.subtype_mk _⟩
   refine ⟨E,fun v => Subtype.ext ?_⟩
   exact (held 1 (diskPoint v) (onB (mem_range_self v))).trans (fixed v)
 
@@ -187,9 +190,10 @@ theorem original_good_fiber_disk_extensions
     obtain ⟨F,fixed⟩ := ambientSmall j hj boundary
     let filled : C(Disk j,SphereFamily × (Fin 0 → ℝ)) :=
       ⟨fun t => (F t,0),F.continuous.prodMk continuous_const⟩
-    refine ⟨filled,fun v => Prod.ext (fixed v) ?_⟩
-    funext i
-    exact Fin.elim0 i
+    refine ⟨filled,?_⟩
+    intro v
+    change (F (diskPoint v), (0 : Fin 0 → ℝ)) = u v
+    exact Prod.ext (fixed v) (Subsingleton.elim _ _)
   have zeroGood : DiskExtensions (n-n/20) (Good zeros) :=
     good_disk_extensions_of_ambient (n := n) (M := M) (pos := pos) (Nmin := Nmin)
       (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R metric

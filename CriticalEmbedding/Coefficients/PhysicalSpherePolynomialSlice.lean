@@ -110,7 +110,7 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 
 local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
-local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
+local notation "yAt" => (fun (v : Ang) => ((extChartAt I₀ x x, v, s.val) : Host))
 local notation "Row" => frameOptionalRow (I := I₀) (M := M) (n := n) D raw z sf ds b x
 local notation "Read" => originalNominatedRead (n := n) (M := M) (f := f) (lo := lo) (hi := hi) D raw z sf ds x s b
 local notation "Offset" => originalNominatedOffset (n := n) (M := M) (f := f) (lo := lo) (hi := hi) x s c b
@@ -191,7 +191,15 @@ theorem physical_mark_injective (hR : ∀ i,0<R i)
     intro dv hd
     let ray (t : ℝ) : Mark := v+t•dv
     have path : HasDerivAt ray dv 0 := by
-      simpa only [one_smul] using ((hasDerivAt_id (0:ℝ)).smul_const dv).const_add v
+      change HasDerivAt (fun t : ℝ => (v.1 + t • dv.1, v.2 + t • dv.2)) (dv.1, dv.2) 0
+      apply HasDerivAt.prodMk
+      · apply hasDerivAt_pi.mpr
+        intro j
+        change HasDerivAt (fun t : ℝ => v.1 j + t • dv.1 j) (dv.1 j) 0
+        simpa only [id_eq, one_smul] using
+          ((hasDerivAt_id (0 : ℝ)).smul_const (dv.1 j)).const_add (v.1 j)
+      · simpa only [id_eq, one_smul] using
+          ((hasDerivAt_id (0 : ℝ)).smul_const dv.2).const_add v.2
     have at0 : HasFDerivAt F B (ray 0) := by simpa only [ray,zero_smul,add_zero] using dF
     have along : HasDerivAt (fun t : ℝ => F (ray t)) (B dv) 0 := at0.comp_hasDerivAt 0 path
     have direct := original_frame_mixed_ray (f := f) D raw z sf ds x s c b fr U hU hs sr

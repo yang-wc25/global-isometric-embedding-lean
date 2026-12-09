@@ -263,8 +263,9 @@ local notation "base" => fun (y : M) (i : Fin (D.beforePulse+1)) =>
 local notation "Hold" => originalIntegerHeld (I := Iₘ) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
 local notation "K" => (fun v : AngularPolynomial.Torus (n/20) =>
-  LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,v,pulse))))
+  (LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,v,pulse))) : Submodule ℝ (Old x)))
 
+set_option maxHeartbeats 3000000 in
 /-- For a unit projective mark at an original simple zero, the actual
 C05 frame produces a basis of the physical held kernel and an equivalence
 from the marked integral lattice to the parameter normal lattice of rank
@@ -287,12 +288,12 @@ theorem NativeOptionalFramesOn.simple_root_orientation (hn : 100≤n)
         seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse a (α,l) v →
       v.1=0 ∧ v.2∈Submodule.span ℝ {(l:Nrm x)}) :
     let «ω» : AngularPolynomial.Torus (n/20) := fun i => (α i : Real.Angle)
-    let mark := Equatorial.markOf z.oldRows «ω» l
-    let T := Equatorial.tangentFiber z.oldRows mark
+    let mark := Equatorial.markOf (n := n) (E := Nrm x) z.oldRows «ω» l
+    let T := Equatorial.tangentFiber (n := n) (E := Nrm x) z.oldRows mark
     let y : Host := (extChartAt Iₘ x x,α,pulse.val)
     ∃ fr : Fin (2*n-1) → Host → StressCoordinateModel n,
       ∃ bW : Basis (Fin (2*n-1)) ℝ (K «ω»),
-      (∀ i,(bW i : Old x)=originalStressFrame b x x (mem_extChartAt_source (I := Iₘ) x) (fr i y)) ∧
+      (∀ i,(bW i : Old x)=originalStressFrame (I := Iₘ) b x x (mem_extChartAt_source (I := Iₘ) x) (fr i y)) ∧
       let A := originalParameterDerivative (n := n) (M := M) (pos := pos) (Nmin := Nmin)
         seed x D raw z sf ds b lo hi pulse a fr (α,l)
       let B := originalMarkDerivative (n := n) (M := M) (pos := pos) (Nmin := Nmin)
@@ -303,15 +304,17 @@ theorem NativeOptionalFramesOn.simple_root_orientation (hn : 100≤n)
           ≃+ OrientationLattice (Fin (n+1-n/20)) (Par ⧸ IncidenceNormal.projectedTangent A B)) := by
   intro «ω» mark T y
   let hx := mem_extChartAt_source (I := Iₘ) x
-  let e := (originalStressFrame b x x hx).toLinearEquiv
-  let H := nativeIntegerHeldChart (I := Iₘ) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-    (code := code) b x D raw z m ρ θ d ds δ C ε y
+  let e : StressCoordinateModel n ≃ₗ[ℝ] Old x :=
+    (originalStressFrame (I := Iₘ) b x x hx).toLinearEquiv
+  let H : StressCoordinateModel n →L[ℝ] EuclideanSpace ℝ (Fin (D.beforePulse+1)) :=
+    nativeIntegerHeldChart (I := Iₘ) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      (code := code) b x D raw z m ρ θ d ds δ C ε y
   obtain ⟨U,ho,hy,_,fr,hs,ker,hr,_,span,_,_,_⟩ := frames x x hx α pulse
   have eqn (Q : StressCoordinateModel n) : Q∈H.ker ↔ e Q∈K «ω» := by
-    have coord (j) := nativeIntegerHeldChart_original
-      (I := Iₘ) (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
-      b x D raw z m ρ θ d ds δ C ε
-      hraw hsol x hx α pulse Q j
+    have coord (j : Fin (D.beforePulse+1)) : H Q j = Hold (x,«ω»,pulse) (e Q) j :=
+      nativeIntegerHeldChart_original
+        (I := Iₘ) (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+        b x D raw z m ρ θ d ds δ C ε hraw hsol x hx α pulse Q j
     constructor
     · intro h
       change Hold (x,«ω»,pulse) (e Q)=0
@@ -323,7 +326,8 @@ theorem NativeOptionalFramesOn.simple_root_orientation (hn : 100≤n)
       intro j
       exact (coord j).trans (congrFun (show Hold (x,«ω»,pulse) (e Q)=0 from h) j)
   let bW := materialBasis H.ker (K «ω») e eqn (fun i => fr i y) (ker y hy).1 (ker y hy).2
-  refine ⟨fr,bW,materialBasis_apply H.ker (K «ω») e eqn _ _ _,?_⟩
+  refine ⟨fr,bW,(fun i => materialBasis_apply H.ker (K «ω») e eqn
+    (fun k => fr k y) (ker y hy).1 (ker y hy).2 i),?_⟩
   intro A B
   have count : (31*n+9)/10≤(Finset.univ : Finset (OldLine n)).card := by
     simp only [Finset.card_univ,OldLine,RetainedOldLineName,Fintype.card_sum,Fintype.card_fin]

@@ -51,7 +51,11 @@ def liveRadialParameters : Set ((I → V)×P) := {q | ∀ i,q.1 i≠0}
 theorem isOpen_liveRadialParameters : IsOpen (liveRadialParameters (I := I) (V := V) (P := P)) := by
   change IsOpen {q : (I → V)×P | ∀ i,q.1 i≠0}
   simp only [setOf_forall]
-  exact isOpen_iInter_of_finite fun i => isOpen_ne_fun ((continuous_apply i).comp continuous_fst) continuous_const
+  apply isOpen_iInter_of_finite
+  intro i
+  have eval : Continuous (fun u : I → V => u i) := continuous_apply i
+  have coord : Continuous (fun q : (I → V) × P => q.1 i) := eval.comp continuous_fst
+  exact isOpen_ne_fun coord (continuous_const : Continuous (fun _ : (I → V) × P => (0 : V)))
 
 variable (R : I → ℝ) (hR : ∀ i,0<R i)
 local notation "Sphere" => EnergySphereProduct (V := V) R
