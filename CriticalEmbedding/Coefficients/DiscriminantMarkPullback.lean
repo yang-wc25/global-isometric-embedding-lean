@@ -235,10 +235,10 @@ theorem original_discriminant_mark_pullback (hn : 100≤n)
         (N : Atlas (ι := B) (fun u => costalk G (p₀ u) codim)) (e : Atlas.PullbackTotal S k ≃ₜ N.Total),
         IsCoveringMap N.proj ∧ (∀ u,N.proj (e u)=u.val.1) ∧
         (∀ u,e (Atlas.pullbackNeg S k u)=N.deck (e u)) ∧
-        ∀ (i : B) (v : N.Total) (hi : p₀ v.proj∈(patch i).coord.chart.source),
+        ∀ (i : B) (v : N.Total) (hsource : p₀ v.proj∈(patch i).coord.chart.source),
           (N.core.localTriv i v).2.val=
             (PhysicalOrientationPatch.normalChart seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse (patch i)).reading
-              (by omega) (p₀ v.proj) hi
+              (by omega) (p₀ v.proj) hsource
               (diskParameter_bad seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse r hf hs v.proj) (N.primitive v).val := by
   obtain ⟨r,hr,rank⟩ := seed.rank_neighborhood smoothRef hiRef
   refine ⟨r,hr,?_⟩
