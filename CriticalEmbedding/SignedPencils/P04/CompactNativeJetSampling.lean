@@ -237,6 +237,7 @@ private theorem nonneg_smul_opNorm_le {D G : Type*} [NormedAddCommGroup D] [Norm
   rw [norm_smul, Real.norm_of_nonneg ha]
   exact mul_le_mul_of_nonneg_left bound ha
 
+set_option maxHeartbeats 800000 in
 private theorem mixedStressRangeSection_radial_opNorm_le
     (j : S ≃ₗ[ℝ] SymmetricSquare W) (C : Shape) (ξ : StrongDual ℝ W) {a price : ℝ}
     (ha : 1 ≤ a)
@@ -275,6 +276,8 @@ theorem NativeMarkedCell.exists_uniform_radial_mixedStressRangeSection_bound_on_
   exact mixedStressRangeSection_radial_opNorm_le j v.2.1
     (s.chart (1,c.angle (v,c.sectionPoint v + scale • t))) ha (bound v hv scale hscale t ht)
 
+set_option maxHeartbeats 800000 in
+set_option synthInstance.maxHeartbeats 100000 in
 /-- Shrink the material ball of the given cell around its surjective center. A single
 price then controls its fixed sections at every original scale and radial frequency. -/
 theorem NativeMarkedCell.exists_closedBall_radial_mixedStressRangeSection_bound {r : ℕ}

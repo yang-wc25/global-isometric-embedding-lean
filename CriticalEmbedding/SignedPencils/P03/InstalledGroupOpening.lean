@@ -49,6 +49,7 @@ space, with no second choice of basis. -/
 def installedOpeningLeft : Basis (Fin 96) ℝ (mixedStressRieszPencil j C (f.mark g).u).rangeᗮ :=
   (f.mark g).leftBasis.map (a.groupLeft (f.mark g).u).symm
 
+set_option maxHeartbeats 800000 in
 /-- The full physical normal identity gives independence of the central
 right pair, even when the held target has smaller dimension. -/
 theorem installedOpeningRight_independent : LinearIndependent ℝ (installedOpeningRight f g) := by
@@ -62,6 +63,7 @@ theorem installedOpeningRight_independent : LinearIndependent ℝ (installedOpen
 variable {D : Submodule ℝ Cov} {l : StrongDual ℝ Cov} {ξ : Cov}
     (P : InstalledGroupChart j C τ s D l ξ) (hsheet : sheet ⊆ P.carrier)
 
+set_option maxHeartbeats 800000 in
 include P hsheet in
 /-- The elected group opens to an ordinary signed corank-two pencil. On
 its central line the two right columns are exactly the physical Riesz
