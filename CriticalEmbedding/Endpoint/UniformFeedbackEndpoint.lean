@@ -645,7 +645,7 @@ private theorem uniformFeedbackInstallation_for_early_prices (output : FeedbackI
   intro hn g' b₀ δgraph f fRef u debit Cs sprayAmplitude ηs spray native c F P «D» slope e
     start strengths step smooth tensors split height e₀ recur earlier last
   obtain ⟨performed,terminalJets⟩ := install hn g' b₀ δgraph f fRef u debit Cs sprayAmplitude ηs spray native
-    c F P «D» slope e start strengths step smooth tensors split height e₀ recur earlier last
+    c F P «D» slope e start strengths step smooth tensors split (by simpa only [dist] using height) e₀ recur earlier last
   refine ⟨performed.1,?_⟩
   have fromPrices (evaluator : WaveformPricedEvaluator A B g auxiliary R (cb/2) (db/2) reserve K fee) :=
     And.intro (And.intro performed.2 (installed_maps_smooth F P (m+1) s slope
