@@ -273,6 +273,50 @@ theorem mixed_fourth_zero_tensor_chart_jet (site : Site) (phase : κ → M → �
   exact ForcingJet.congr openO inside paid fun z hz ↦
     mixed_fourth_zero_tensor_chart site phase wave A B C o z (target hz)
 
+/-- Smooth observer windows of the actual fourth tensor give its regularity
+on every maximal chart at the same scalar normalization. The original
+partition selects a window over each point of the manifold. -/
+theorem mixed_fourth_zero_tensor_regular (L : Site) (A B C : Weight) (c : ℝ)
+    (seen : ∀ b z, z ∈ L.obs b → ∃ O : Set X, IsOpen O ∧ z ∈ O ∧
+      ContDiffOn ℝ ∞ (c • chartTensorField (L.chart b) (mixedFourthZeroTensor L A B C).val) O)
+    (ob : OpenPartialHomeomorph M X) (ho : ob ∈ maximalAtlas IM ∞ M) :
+    ContDiffOn ℝ ∞ (c • chartTensorField ob (mixedFourthZeroTensor L A B C).val) ob.target := by
+  let D := c • (mixedFourthZeroTensor L A B C).val
+  rw [← chartTensorField_smul]
+  intro z hz
+  let x := ob.symm z
+  obtain ⟨b,positive⟩ := L.atlas.part.exists_pos_of_mem (mem_univ x)
+  have active : x ∈ tsupport (L.atlas.part b) := subset_tsupport _ positive.ne'
+  let e := L.chart b
+  have inside : x ∈ e.source := L.atlas.subordinate b active
+  have visible : e x ∈ L.obs b := by
+    have plateau := nativeOuterCutoff_plateau (L.atlas.chart b) (L.atlas.cutoff b)
+      (L.center b) L.scale L.smallScale x (L.atlas.plateau b x active)
+    exact subset_tsupport _ (ne_of_eq_of_ne (plateau (Metric.mem_ball_self L.atlas.radius_pos)) one_ne_zero)
+  obtain ⟨O,opened,mem,smooth⟩ := seen b (e x) visible
+  have field : ContDiffOn ℝ ∞ (chartTensorField e D) O := by
+    simpa only [D,chartTensorField_smul] using smooth
+  let back := (e : M → X) ∘ (ob.symm : X → M)
+  let overlap := ob.target ∩ (ob.symm : X → M) ⁻¹' e.source
+  have he : e ∈ maximalAtlas IM ∞ M := nativeChart_mem_maximalAtlas (L.atlas.smoothChart b) _ _
+  have openOverlap : IsOpen overlap := ob.isOpen_inter_preimage_symm e.open_source
+  have coord : ContDiffOn ℝ ∞ back overlap := by
+    intro y hy
+    exact (((contMDiffAt_of_mem_maximalAtlas he hy.2).comp y
+      (contMDiffAt_symm_of_mem_maximalAtlas ho hy.1)).contDiffAt).contDiffWithinAt
+  let V := overlap ∩ back ⁻¹' O
+  have openV : IsOpen V := coord.continuousOn.isOpen_inter_preimage openOverlap opened
+  have here : z ∈ V := ⟨⟨hz,inside⟩,mem⟩
+  have coordV : ContDiffOn ℝ ∞ back V := coord.mono Set.inter_subset_left
+  have pulled := chartForm_pullback_contDiffOn
+    (field.comp coordV (fun _ hy ↦ hy.2)) (coordV.fderiv_of_isOpen openV (m := ∞) (by simp))
+  have observed : ContDiffOn ℝ ∞ (chartTensorField ob D) V := by
+    apply pulled.congr
+    intro y hy
+    simp only [chartTensorField_eq_maximalCoordinates]
+    exact maximalTensorCoordinates_transition he ho (continuousTensorSection D) hy.1.1 hy.1.2
+  exact (observed.contDiffAt (openV.mem_nhds here)).contDiffWithinAt
+
 end FourthTensorJets
 
 theorem mixedChartLift_oscillatory (L : Site) (U V Z : Weight) (i : Fin 3) (b : ι) (z u v : X) :
