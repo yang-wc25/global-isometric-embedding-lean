@@ -43,42 +43,65 @@ private local instance twoRootTranslationCompactAngle : CompactSpace Real.Angle 
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
-variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (D : NativeInventory Iₘ M n pos)
+variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+  (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
-  (g : ContMDiffRiemannianMetric Iₘ ∞ (CriticalEmbedding.E n) (TangentSpace Iₘ : M → Type _))
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
   (lo hi ε δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
 
-variable (x : M) (pulse : Icc lo hi) {k : ℕ} (coord : (Fin k → ℝ) ≃L[ℝ] Par)
+variable (x : M) (pulse : Icc lo hi) {k : ℕ} (coord : (Fin k → ℝ) ≃L[ℝ] NormalCoefficientParameters n)
   {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
 
-local notation "Compression" => fixedSlowCompression seed x D raw z m ρ sf θ d ds b lo hi ε δ C code pulse
+local notation "Compression" => fixedSlowCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (code := code) seed x D raw z m ρ sf θ d ds b lo hi ε δ C pulse
 
-def fixedSlowRoot (a : Par) (u : Ang × Nrm x) : Prop :=
-  ∀ Q,inner ℝ u.2 (Compression a u.1 Q)=0
+def fixedSlowRoot (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+    (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) (raw : D.Inputs → M → ℝ)
+    (z : NativeInteger n pos Nmin) (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ)
+    (θ : Fin 2 → M → ℝ) (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ)
+    (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) (lo hi ε δ : ℝ)
+    (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+    (x : M) (pulse : Icc lo hi) (a : NormalCoefficientParameters n)
+    (u : (Fin (n/20) → ℝ) × normalSpace (I := Iₘ) f x) : Prop :=
+  ∀ Q : (nativeIntegerHeldChart (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (code := code) b x D raw z m ρ θ d ds δ C ε (extChartAt Iₘ x x,u.1,pulse.val)).ker,
+    inner ℝ u.2 (fixedSlowCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+    (code := code) seed x D raw z m ρ sf θ d ds b lo hi ε δ C pulse a u.1 Q)=0
 
 /-- The equation used in the implicit function theorem vanishes on every
 actual root on a neighborhood of the nominated frame. -/
 theorem fixedSlowRoot.frame_zero (a : Par) (v : Ang) (l : Nrm x) (fr : Fin (2*n-1) → Host → StressCoordinateModel n)
     (ker : let y : Host := (extChartAt Iₘ x x,v,pulse.val)
-      Submodule.span ℝ (range fun i => fr i y)=(nativeIntegerHeldChart b x D raw z m ρ θ d ds δ C code ε y).ker)
-    (root : fixedSlowRoot seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse a (v,l)) :
+      Submodule.span ℝ (range fun i => fr i y)=(nativeIntegerHeldChart (I := Iₘ) (M := M) (n := n)
+        (pos := pos) (Nmin := Nmin) (code := code) b x D raw z m ρ θ d ds δ C ε y).ker)
+    (root : fixedSlowRoot (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+      seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse a (v,l)) :
     let y : Host := (extChartAt Iₘ x x,v,pulse.val)
-    fixedMarkProfile seed x a (fun i => (frameOptionalRow D raw z sf ds b x fr i y).toLinearMap) l
+    fixedMarkProfile seed x a (fun i => (frameOptionalRow (I := Iₘ) D raw z sf ds b x fr i y).toLinearMap) l
       (integerEnergyValue z.oldRows (fun j => (v j : Real.Angle)))=0 := by
   intro y
   funext j
-  let u := Pi.single j (1:ℝ)
-  let q := ∑ i,u i • fr i y
-  have mem : q ∈ (nativeIntegerHeldChart b x D raw z m ρ θ d ds δ C code ε y).ker := by
+  let u : Frm := Pi.single j (1:ℝ)
+  let q : StressCoordinateModel n := ∑ i,u i • fr i y
+  have mem : q ∈ (nativeIntegerHeldChart (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) b x D raw z m ρ θ d ds δ C ε y).ker := by
     rw [← ker]
     exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨i,rfl⟩)
   have hz := root ⟨q,mem⟩
   change inner ℝ l (Compression a v ⟨q,mem⟩)=0 at hz
   rw [fixedSlowCompression_apply,inner_sum] at hz
+  let coefficient (i : OldLine n) := chartOptionalRow (I := Iₘ) D raw z sf ds b x i y q
+  let column (i : OldLine n) : Nrm x :=
+    seed.parameterNormal x (a i) (integerEnergyValue z.oldRows (fun j => (v j : Real.Angle)) i)
+  have scalar : (∑ i, coefficient i * inner ℝ l (column i))=0 := calc
+    _ = ∑ i, inner ℝ l (coefficient i • column i) :=
+      Finset.sum_congr rfl fun i _ => (real_inner_smul_right l (column i) (coefficient i)).symm
+    _ = 0 := hz
   simpa only [fixedMarkProfile,dualEntries_apply,scalarIncidenceVariation_apply,frameOptionalRow,rowInFrame_apply,
-    real_inner_smul_right,u,q,y] using hz
+    coefficient,column,u,q,y] using scalar
 
 def distinctRootMarks (u v : Ang×Nrm x) : Prop :=
   u.2 ≠ 0 ∧ v.2∉Submodule.span ℝ {u.2}
@@ -86,13 +109,16 @@ def distinctRootMarks (u v : Ang×Nrm x) : Prop :=
 def sharedRootMarks (u v : Ang×Nrm x) : Prop :=
   u.2≠0 ∧ v.2=u.2 ∧ (fun j => (u.1 j : Real.Angle))≠(fun j => (v.1 j : Real.Angle))
 
+include g in
 theorem twoRoot_translation_projection_null (hn : 100≤n) (r κ : ℝ)
     (rank : ∀ a∈Metric.closedBall (0 : Par) r,∀ i,3≤Module.finrank ℝ (seed.deformed a i x).toLinearMap.range)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε κ)
+    (frames : NativeOptionalFramesOn (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z sf ds b m ρ θ d g lo hi δ C ε κ)
     (shared : Bool) (off : X → Par) (mark₀ mark₁ : X → Ang × Nrm x)
     (hoff : ContDiff ℝ ∞ off) (hm₀ : ContDiff ℝ ∞ mark₀) (hm₁ : ContDiff ℝ ∞ mark₁)
     (cost : Module.finrank ℝ X < if shared then 2*n-1+2*(n/20)+9 else 2*(2*n-1)) :
-    let root := fixedSlowRoot seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse
+    let root := fixedSlowRoot (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+      seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse
     let R : Set ((Fin k → ℝ) × X) := {s | let a := coord s.1+off s.2
       a∈Metric.closedBall (0 : Par) r ∧
       (if shared then sharedRootMarks x (mark₀ s.2) (mark₁ s.2) else distinctRootMarks x (mark₀ s.2) (mark₁ s.2)) ∧
@@ -102,19 +128,19 @@ theorem twoRoot_translation_projection_null (hn : 100≤n) (r κ : ℝ)
   apply GlobalEmbedding.Paper.avoidance_image_null_of_locally_null volume R Prod.fst
   intro s hs
   obtain ⟨ha,mode,h₀,h₁⟩ := hs
-  let a := coord s.1+off s.2
+  let a : NormalCoefficientParameters n := coord s.1+off s.2
   let y (v : Ang) : Host := (extChartAt Iₘ x x,v,pulse.val)
   let y₀ := mark₀ s.2
   let y₁ := mark₁ s.2
   let h := mem_extChartAt_source (I := Iₘ) x
   obtain ⟨U₀,ho₀,hy₀,_,fr₀,_,ker₀,hr₀,_,span₀,_⟩ := frames x x h y₀.1 pulse
   obtain ⟨U₁,ho₁,hy₁,_,fr₁,_,ker₁,hr₁,_,span₁,_,_,small⟩ := frames x x h y₁.1 pulse
-  let rj (fr : Fin (2*n-1) → Host → StressCoordinateModel n) (i : OldLine n) (v : Ang) :=
-    frameOptionalRow D raw z sf ds b x fr i (y v)
-  let eqn (s : (Fin k → ℝ)×X) (fr : Fin (2*n-1) → Host → StressCoordinateModel n) (m : X → Ang×Nrm x) :=
+  let rj (fr : Fin (2*n-1) → Host → StressCoordinateModel n) (i : OldLine n) (v : Ang) : Frm →L[ℝ] ℝ :=
+    frameOptionalRow (I := Iₘ) D raw z sf ds b x fr i (y v)
+  let eqn (s : (Fin k → ℝ)×X) (fr : Fin (2*n-1) → Host → StressCoordinateModel n) (m : X → Ang×Nrm x) : Frm :=
     fixedMarkProfile seed x (coord s.1+off s.2) (fun i => (rj fr i (m s.2).1).toLinearMap)
       (m s.2).2 (integerEnergyValue z.oldRows (fun j => ((m s.2).1 j : Real.Angle)))
-  let joint (s : (Fin k → ℝ)×X) := (eqn s fr₀ mark₀,eqn s fr₁ mark₁)
+  let joint (s : (Fin k → ℝ)×X) : Frm × Frm := (eqn s fr₀ mark₀,eqn s fr₁ mark₁)
   let O (U : Set Host) (m : X → Ang×Nrm x) : Set ((Fin k → ℝ)×X) := {s | y (m s.2).1∈U}
   have cy : ContDiff ℝ ∞ y := contDiff_const.prodMk (contDiff_id.prodMk contDiff_const)
   have op (U : Set Host) (ho : IsOpen U) (m : X → Ang×Nrm x) (hm : ContDiff ℝ ∞ m) :
@@ -123,7 +149,7 @@ theorem twoRoot_translation_projection_null (hn : 100≤n) (r κ : ℝ)
   have hW : IsOpen W := (op U₀ ho₀ mark₀ hm₀).inter (op U₁ ho₁ mark₁ hm₁)
   have hsW : s∈W := ⟨hy₀,hy₁⟩
   have smooth (U : Set Host) (fr : Fin (2*n-1) → Host → StressCoordinateModel n) (m : X → Ang×Nrm x)
-      (hm : ContDiff ℝ ∞ m) (hr : ∀ i,ContDiffOn ℝ ∞ (frameOptionalRow D raw z sf ds b x fr i) U) :
+      (hm : ContDiff ℝ ∞ m) (hr : ∀ i,ContDiffOn ℝ ∞ (frameOptionalRow (I := Iₘ) D raw z sf ds b x fr i) U) :
       ContDiffOn ℝ ∞ (fun s => eqn s fr m) (O U m) := by
     let base (s : (Fin k → ℝ)×X) := (s.1+coord.symm (off s.2),m s.2)
     have hb : ContDiff ℝ ∞ base := (contDiff_fst.add (coord.symm.contDiff.comp (hoff.comp contDiff_snd))).prodMk (hm.comp contDiff_snd)
@@ -137,16 +163,18 @@ theorem twoRoot_translation_projection_null (hn : 100≤n) (r κ : ℝ)
   have hj : ContDiffOn ℝ ∞ joint W :=
     ((smooth U₀ fr₀ mark₀ hm₀ hr₀).mono inter_subset_left).prodMk ((smooth U₁ fr₁ mark₁ hm₁ hr₁).mono inter_subset_right)
   have zeros (t) (hw : t∈W) (hr : t∈R) : joint t=0 :=
-    Prod.ext (fixedSlowRoot.frame_zero seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse _ _ _ fr₀
+    Prod.ext (fixedSlowRoot.frame_zero (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+      seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse _ _ _ fr₀
       (ker₀ _ hw.1).2 hr.2.2.1)
-      (fixedSlowRoot.frame_zero seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse _ _ _ fr₁ (ker₁ _ hw.2).2 hr.2.2.2)
-  let row₀ (i : OldLine n) := (rj fr₀ i y₀.1).toLinearMap
-  let row₁ (i : OldLine n) := (rj fr₁ i y₁.1).toLinearMap
+      (fixedSlowRoot.frame_zero (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+        seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse _ _ _ fr₁ (ker₁ _ hw.2).2 hr.2.2.2)
+  let row₀ (i : OldLine n) : Module.Dual ℝ Frm := (rj fr₀ i y₀.1).toLinearMap
+  let row₁ (i : OldLine n) : Module.Dual ℝ Frm := (rj fr₁ i y₁.1).toLinearMap
   let ζ₀ := fun j => (y₀.1 j : Real.Angle)
   let ζ₁ := fun j => (y₁.1 j : Real.Angle)
   let F (l : Nrm x) := seed.movedReading a x row₀ l (integerEnergyValue z.oldRows ζ₀)
   let G (l : Nrm x) := seed.movedReading a x row₁ l (integerEnergyValue z.oldRows ζ₁)
-  let L := (F y₀.2).prod (G y₁.2)
+  let L : Par →ₗ[ℝ] Module.Dual ℝ Frm × Module.Dual ℝ Frm := (F y₀.2).prod (G y₁.2)
   have pay (u : Par) := (affine_profile_ray seed x coord s.1 (off s.2) u row₀ y₀.2 (integerEnergyValue z.oldRows ζ₀)).prodMk
     (affine_profile_ray seed x coord s.1 (off s.2) u row₁ y₁.2 (integerEnergyValue z.oldRows ζ₁))
   have lead := affine_joint_profile_rank (n := n) coord s joint ((hj.contDiffAt (hW.mem_nhds hsW)).differentiableAt (by simp)) L pay
@@ -179,11 +207,14 @@ theorem twoRoot_translation_projection_null (hn : 100≤n) (r κ : ℝ)
   rintro _ ⟨t,⟨hr,ht⟩,rfl⟩
   exact ⟨t,⟨ht.1,zeros t ht.2 hr⟩,rfl⟩
 
+include g in
 theorem finiteTest_twoRoot_null (hn : 100≤n) (hiRef : Injective (mfderiv Iₘ 𝓘(ℝ,ReferenceAmbient n) f x))
     (r κ : ℝ) (rank : ∀ a∈Metric.closedBall (0 : Par) r,∀ i,3≤Module.finrank ℝ (seed.deformed a i x).toLinearMap.range)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε κ)
+    (frames : NativeOptionalFramesOn (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z sf ds b m ρ θ d g lo hi δ C ε κ)
     (test : X → Par) (smooth : ContDiff ℝ ∞ test) (dim : Module.finrank ℝ X ≤ n+5) :
-    let root := fixedSlowRoot seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse
+    let root := fixedSlowRoot (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+      seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse
     ∀ᵐ p : Fin k → ℝ,∀ t : X,let a := coord p+test t
       a∈Metric.closedBall (0 : Par) r → ∀ u v : Ang×Nrm x,
         root a u → root a v → ¬distinctRootMarks x u v ∧ ¬sharedRootMarks x u v := by
@@ -198,10 +229,12 @@ theorem finiteTest_twoRoot_null (hn : 100≤n) (hiRef : Injective (mfderiv Iₘ 
   have cost₂ : Module.finrank ℝ src₂ < 2*n-1+2*(n/20)+9 := by
     simp only [src₂,Module.finrank_prod,Module.finrank_fin_fun,hnrm]
     omega
-  have independent := twoRoot_translation_projection_null seed D raw z m ρ sf θ d ds b g lo hi ε δ C code x pulse coord
+  have independent := twoRoot_translation_projection_null (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+    seed D raw z m ρ sf θ d ds b g lo hi ε δ C x pulse coord
     hn r κ rank frames false (fun q : src₁ => test q.1) (fun q => q.2.1) (fun q => q.2.2)
     (smooth.comp contDiff_fst) (contDiff_fst.comp contDiff_snd) (contDiff_snd.comp contDiff_snd) cost₁
-  have shared := twoRoot_translation_projection_null seed D raw z m ρ sf θ d ds b g lo hi ε δ C code x pulse coord
+  have shared := twoRoot_translation_projection_null (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+    seed D raw z m ρ sf θ d ds b g lo hi ε δ C x pulse coord
     hn r κ rank frames true (fun q : src₂ => test q.1) (fun q => (q.2.1.1,q.2.2)) (fun q => (q.2.1.2,q.2.2))
     (smooth.comp contDiff_fst) ((contDiff_fst.comp (contDiff_fst.comp contDiff_snd)).prodMk (contDiff_snd.comp contDiff_snd))
     ((contDiff_snd.comp (contDiff_fst.comp contDiff_snd)).prodMk (contDiff_snd.comp contDiff_snd)) cost₂
@@ -219,8 +252,10 @@ theorem finiteTest_twoRoot_null (hn : 100≤n) (hiRef : Injective (mfderiv Iₘ 
 /-- The root belongs to the projective left normal line, so rescaling a
 representative leaves the full kernel equation unchanged. -/
 theorem fixedSlowRoot.rescale_left {a : Par} {v : Ang} {l : Nrm x} {c : ℝ} (hc : c≠0) :
-    fixedSlowRoot seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse a (v,c•l) ↔
-      fixedSlowRoot seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse a (v,l) := by
+    fixedSlowRoot (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+      seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse a (v,c•l) ↔
+      fixedSlowRoot (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+        seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse a (v,l) := by
   constructor
   · intro h Q
     have hz := h Q
@@ -231,18 +266,22 @@ theorem fixedSlowRoot.rescale_left {a : Par} {v : Ang} {l : Nrm x} {c : ℝ} (hc
     change inner ℝ (c•l) (Compression a v Q)=0
     rw [real_inner_smul_left,h Q,mul_zero]
 
+include g in
 theorem finiteTest_unique_projective_root (hn : 100≤n) (hiRef : Injective (mfderiv Iₘ 𝓘(ℝ,ReferenceAmbient n) f x))
     (r κ : ℝ) (rank : ∀ a∈Metric.closedBall (0 : Par) r,∀ i,3≤Module.finrank ℝ (seed.deformed a i x).toLinearMap.range)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε κ)
+    (frames : NativeOptionalFramesOn (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z sf ds b m ρ θ d g lo hi δ C ε κ)
     (test : X → Par) (smooth : ContDiff ℝ ∞ test) (dim : Module.finrank ℝ X ≤ n+5) :
-    let root := fixedSlowRoot seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse
+    let root := fixedSlowRoot (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+      seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse
     ∀ᵐ p : Fin k → ℝ,∀ t : X,let a := coord p+test t
       a∈Metric.closedBall (0 : Par) r → ∀ u v : Ang×Nrm x,
         u.2≠0 → v.2≠0 → root a u → root a v →
         (fun j => (u.1 j : Real.Angle))=(fun j => (v.1 j : Real.Angle)) ∧
           Submodule.span ℝ {u.2}=Submodule.span ℝ {v.2} := by
   intro root
-  filter_upwards [finiteTest_twoRoot_null seed D raw z m ρ sf θ d ds b g lo hi ε δ C code x pulse coord
+  filter_upwards [finiteTest_twoRoot_null (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+    seed D raw z m ρ sf θ d ds b g lo hi ε δ C x pulse coord
     hn hiRef r κ rank frames test smooth dim] with p hp
   intro t a ha u v hu hv h₀ h₁
   have vu : v.2∈Submodule.span ℝ {u.2} := by
@@ -253,7 +292,8 @@ theorem finiteTest_unique_projective_root (hn : 100≤n) (hiRef : Injective (mfd
     rintro rfl
     exact hv (by simpa using hc.symm)
   have h₁' : root a (v.1,u.2) :=
-    (fixedSlowRoot.rescale_left seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse cn).mp
+    (fixedSlowRoot.rescale_left (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+      seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse cn).mp
       (by simpa only [hc,Prod.mk.eta] using h₁)
   constructor
   · by_contra diff
@@ -269,3 +309,4 @@ theorem finiteTest_unique_projective_root (hn : 100≤n) (hiRef : Injective (mfd
 #print axioms finiteTest_unique_projective_root
 #print axioms finiteTest_twoRoot_null
 end CriticalEmbedding.Coefficients.FlagStarRows
+
