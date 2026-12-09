@@ -2784,7 +2784,9 @@ theorem stableNormalBlockDet_stabilization {n : ℕ} (e : E 1) (he : e ≠ 0) :
         (graphConcat (2*n) 1 (W (W.symm (T u + D v)), t • e))
     rw [W.apply_symm_apply,graphLeft_apply,graphLeft_apply,graphRight_apply,← map_smul,
       ← map_add,← map_add]
-    rfl
+    apply congrArg (stableNormalBlockCoordinates n).symm
+    apply congrArg (graphConcat (2*n) 1)
+    apply Prod.ext <;> simp
   change (stableNormalBlockMap _ _ _).det = _
   rw [factor,LinearMap.det_comp,changeDet,read]
 

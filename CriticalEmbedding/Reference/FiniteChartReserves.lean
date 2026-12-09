@@ -195,8 +195,7 @@ theorem stableNormalZeroDet_in_tube {n : ℕ} {V M : Type*}
       stableNormalZeroDet b S N (tube z) * a := by
   obtain ⟨C,hC⟩ := tube_material_change tube hsrc ht hti e z
   refine ⟨(LinearMap.det C.toLinearMap)^2,sq_pos_of_ne_zero (LinearEquiv.det_ne_zero C.toLinearEquiv),?_⟩
-  rw [hC b hb,hC S hS,stableNormalBlockDet_materialBasis]
-  rfl
+  simp only [hC b hb,hC S hS,stableNormalBlockDet_materialBasis,stableNormalZeroDet]
 
 private theorem norm_sq_le_normalTubeRadiusSq {r : ℕ} (z : ℝ × E r) :
     ‖z‖^2 ≤ normalTubeRadiusSq z := by
@@ -444,6 +443,21 @@ theorem cancel_residual_normal_zero_pair
   obtain ⟨S',hs',hm,hzeros,hgerms,_⟩ := cancel_normal_pair_in_given_tube hn K S hS hmem hx hy
     t hsrc ht hti hl hr only B hBs hB f hf hread JL JR dL dR hop'
   exact ⟨S',hs',hm,hzeros,hgerms⟩
+
+theorem normal_section_jet_of_eventuallyEq
+    {n m : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    {s t : M → E m} {x : M} (h : s =ᶠ[𝓝 x] t) :
+    mvfderiv 𝓘(ℝ,E n) s x = mvfderiv 𝓘(ℝ,E n) t x := by
+  ext v
+  exact congrArg (fun L : TangentSpace 𝓘(ℝ,E n) x →L[ℝ] TangentSpace 𝓘(ℝ,E m) (s x) ↦
+    NormedSpace.fromTangentSpace (𝕜 := ℝ) (s x) (L v))
+    (h.mfderiv_eq (I := 𝓘(ℝ,E n)) (I' := 𝓘(ℝ,E m)))
+
+theorem stableNormalZeroDet_of_eventuallyEq
+    {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    (b N : M → E (2*n+1)) {s t : M → E (2*n+1)} {x : M} (h : s =ᶠ[𝓝 x] t) :
+    stableNormalZeroDet b s N x = stableNormalZeroDet b t N x := by
+  simp only [stableNormalZeroDet,stableMaterialDerivative,normal_section_jet_of_eventuallyEq h]
 
 end NormalPairSurgery
 
