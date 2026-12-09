@@ -1,0 +1,156 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-accel-1-1796802541451",
+  "timestamp_utc": "2026-12-09T07:49:48Z",
+  "commit_sha": "edcc070f6b33e66c043760d8643e0976721b9122",
+  "worker_session": "lean-accel-1",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 4,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.SignedPencils.P03.MeasuredSignedInertia",
+    "CriticalEmbedding.SignedPencils.P03.JointSchurWitnessRows",
+    "CriticalEmbedding.SignedPencils.P03.NormalizedCubicFailureCone",
+    "CriticalEmbedding.SignedPencils.P03.GlobalCubicFrameCover",
+    "CriticalEmbedding.SignedPencils.P03.MovingMaterialCubicIncidence",
+    "CriticalEmbedding.SignedPencils.P03.RawCubicDirectionFibers",
+    "CriticalEmbedding.SignedPencils.P03.GlobalRawCubicIncidence",
+    "CriticalEmbedding.SignedPencils.P03.AllMaterialCubicPatches",
+    "CriticalEmbedding.SignedPencils.P03.CanonicalMaterialCubicCone",
+    "CriticalEmbedding.SignedPencils.P03.MeasuredMaterialCubicCone",
+    "CriticalEmbedding.SignedPencils.P03.FiniteCubicDirectionAtlas"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.SignedPencils.P03.single_stress_kernel_bound_of_double_all_dimensions",
+    "CriticalEmbedding.SignedPencils.P03.ae_supported_material_signed_patches_of_double",
+    "CriticalEmbedding.SignedPencils.P03.measured_frame_injective_of_range",
+    "CriticalEmbedding.SignedPencils.P03.ae_original_measured_signed_group_patches_of_range",
+    "CriticalEmbedding.SignedPencils.P03.measured_single_stress_kernel_bound_of_double_all_dimensions",
+    "CriticalEmbedding.SignedPencils.P03.measured_signed_patch_from_actual_register_of_double",
+    "CriticalEmbedding.SignedPencils.P03.measured_signed_patches_both_signs_of_double",
+    "CriticalEmbedding.SignedPencils.P03.jointSchurReadings_onto",
+    "CriticalEmbedding.SignedPencils.P03.normalRowDisplacement_onto",
+    "CriticalEmbedding.SignedPencils.P03.exists_schur_kernel_preserving_displacement",
+    "CriticalEmbedding.SignedPencils.P03.jointSchurJacobian_rank_lower",
+    "CriticalEmbedding.SignedPencils.P03.jointSchurJacobian_dimension_budget",
+    "CriticalEmbedding.SignedPencils.P03.normalized_kernel_schur_onto",
+    "CriticalEmbedding.SignedPencils.P03.normalized_exact_corank_chart",
+    "CriticalEmbedding.SignedPencils.P03.normalized_cubic_failure_cone_atlas",
+    "CriticalEmbedding.SignedPencils.P03.cubic_failure_cone_finite_atlas",
+    "CriticalEmbedding.SignedPencils.P03.installed_normal_iff_intrinsic_schur",
+    "CriticalEmbedding.SignedPencils.P03.installed_cubic_failure_conic_atlas",
+    "CriticalEmbedding.SignedPencils.P03.rightFramePivotDomain_open",
+    "CriticalEmbedding.SignedPencils.P03.rightFramePivotDomain_center",
+    "CriticalEmbedding.SignedPencils.P03.rightFramePivotSlope_smooth",
+    "CriticalEmbedding.SignedPencils.P03.rightFramePivotSlope_center",
+    "CriticalEmbedding.SignedPencils.P03.rightFramePivotSlope_span",
+    "CriticalEmbedding.SignedPencils.P03.lift_four_right_frame_neighborhood",
+    "CriticalEmbedding.SignedPencils.P03.independent_readings_of_equal_spans",
+    "CriticalEmbedding.SignedPencils.P03.global_four_frame_graph_fibers",
+    "CriticalEmbedding.SignedPencils.P03.actual_moving_material_cubic_incidence",
+    "CriticalEmbedding.SignedPencils.P03.same_mark_matching_direction_charts",
+    "CriticalEmbedding.SignedPencils.P03.ae_raw_cubic_fibers_same_mark",
+    "CriticalEmbedding.SignedPencils.P03.ae_original_raw_avoids_moving_cubic_tuples",
+    "CriticalEmbedding.SignedPencils.P03.material_four_right_frame_neighborhood",
+    "CriticalEmbedding.SignedPencils.P03.ae_all_marks_cubic_frame_incidence",
+    "CriticalEmbedding.SignedPencils.P03.normalize_actual_material_bad_tuple",
+    "CriticalEmbedding.SignedPencils.P03.ae_original_parameter_all_material_cubic_patches",
+    "CriticalEmbedding.SignedPencils.P03.materialKernelRieszPencil_inner",
+    "CriticalEmbedding.SignedPencils.P03.materialKernelRieszPencil_ker",
+    "CriticalEmbedding.SignedPencils.P03.materialKernelRieszPencil_normal",
+    "CriticalEmbedding.SignedPencils.P03.material_conic_charts_of_patch_witness",
+    "CriticalEmbedding.SignedPencils.P03.ae_original_parameter_all_material_cubic_cones",
+    "CriticalEmbedding.SignedPencils.P03.supportedMaterialResidual_row",
+    "CriticalEmbedding.SignedPencils.P03.supportedMaterialResidual_ker",
+    "CriticalEmbedding.SignedPencils.P03.supported_original_material_section",
+    "CriticalEmbedding.SignedPencils.P03.supported_original_kernel_dimension",
+    "CriticalEmbedding.SignedPencils.P03.ae_supported_material_cubic_cones",
+    "CriticalEmbedding.SignedPencils.P03.exists_finiteCubicDirectionPivot",
+    "CriticalEmbedding.SignedPencils.P03.normalizeCubicTuple_preserves_immersion",
+    "CriticalEmbedding.SignedPencils.P03.intrinsicTerminalSchur_smul_onto",
+    "CriticalEmbedding.SignedPencils.P03.qualifyingBadFourTuple_smul",
+    "CriticalEmbedding.SignedPencils.P03.ae_graph_every_immersed_patch_has_cubic_good"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/SignedPencils/P03/MeasuredSignedInertia.lean": {
+      "bytes": 12509,
+      "git_blob_sha": "0ce13ed04fd24988eec774d842f76df3cb1fa016"
+    },
+    "CriticalEmbedding/SignedPencils/P03/JointSchurWitnessRows.lean": {
+      "bytes": 13135,
+      "git_blob_sha": "ad09bc67a3250d0b379501e59451da369155bd9e"
+    },
+    "CriticalEmbedding/SignedPencils/P03/NormalizedCubicFailureCone.lean": {
+      "bytes": 21271,
+      "git_blob_sha": "fa49852984a3b606567b8d2f70d7766931f7a3df"
+    },
+    "CriticalEmbedding/SignedPencils/P03/GlobalCubicFrameCover.lean": {
+      "bytes": 21494,
+      "git_blob_sha": "5ee0659b8cbfa5c783a533d08e3b6c2d2f5b3107"
+    },
+    "CriticalEmbedding/SignedPencils/P03/MovingMaterialCubicIncidence.lean": {
+      "bytes": 14306,
+      "git_blob_sha": "88380392f476deef8e67eaf2211588c30054ad91"
+    },
+    "CriticalEmbedding/SignedPencils/P03/RawCubicDirectionFibers.lean": {
+      "bytes": 16271,
+      "git_blob_sha": "d6d5cb2c3bd920af08ae70bbf33d5c2689173dae"
+    },
+    "CriticalEmbedding/SignedPencils/P03/GlobalRawCubicIncidence.lean": {
+      "bytes": 15273,
+      "git_blob_sha": "6969ad9b1120ed15a839900324b43ace237f6c9e"
+    },
+    "CriticalEmbedding/SignedPencils/P03/AllMaterialCubicPatches.lean": {
+      "bytes": 9438,
+      "git_blob_sha": "05bab9e75477545690f6dd400373a7f3b80144bc"
+    },
+    "CriticalEmbedding/SignedPencils/P03/CanonicalMaterialCubicCone.lean": {
+      "bytes": 12311,
+      "git_blob_sha": "283cb85f047c1b12e3cf3d70604563951eadca28"
+    },
+    "CriticalEmbedding/SignedPencils/P03/MeasuredMaterialCubicCone.lean": {
+      "bytes": 9683,
+      "git_blob_sha": "e8a218a7b226ee2851c6b8f3f0b85a2a997ad57e"
+    },
+    "CriticalEmbedding/SignedPencils/P03/FiniteCubicDirectionAtlas.lean": {
+      "bytes": 16413,
+      "git_blob_sha": "070712d6c9ecb2459e0ddb205192025c3101d85b"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.SignedPencils.P03.MeasuredSignedInertia CriticalEmbedding.SignedPencils.P03.JointSchurWitnessRows CriticalEmbedding.SignedPencils.P03.NormalizedCubicFailureCone CriticalEmbedding.SignedPencils.P03.GlobalCubicFrameCover CriticalEmbedding.SignedPencils.P03.MovingMaterialCubicIncidence CriticalEmbedding.SignedPencils.P03.RawCubicDirectionFibers CriticalEmbedding.SignedPencils.P03.GlobalRawCubicIncidence CriticalEmbedding.SignedPencils.P03.AllMaterialCubicPatches CriticalEmbedding.SignedPencils.P03.CanonicalMaterialCubicCone CriticalEmbedding.SignedPencils.P03.MeasuredMaterialCubicCone CriticalEmbedding.SignedPencils.P03.FiniteCubicDirectionAtlas",
+      "exit_code": 1,
+      "duration_sec": 26.53,
+      "output_bytes": 668392
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 103312,
+      "git_blob_sha": "040cf75ba85374b17a21428de654357e70a825e4"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 67.94
+}
