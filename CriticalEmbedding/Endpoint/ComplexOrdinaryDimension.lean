@@ -30,6 +30,7 @@ section Dimensions
 private theorem symmetricCount_succ (n : ℕ) :
     (n+1+1).choose 2 = (n+1).choose 2 + n+1 := by
   rw [Nat.choose_succ_succ, Nat.choose_one_right]
+  change (n+1) + (n+1).choose 2 = (n+1).choose 2 + n+1
   omega
 
 /-- The independent off-diagonal entries of the two rectangular symmetric
@@ -145,7 +146,6 @@ theorem basicComplexExtras_realDimension (s k : ℕ) :
     rw [Module.finrank_pi_fintype]
     simp [Module.finrank_fin_fun]
   rw [dim]
-  omega
 
 theorem basicComplexWitness_realDimension {n s r : ℕ} (j : Sym2 (Fin r)) :
     finrank ℝ (BasicComplexWitness j n s) =
@@ -324,8 +324,8 @@ theorem ordinaryComplexMatrix_decomposition (e : Basis (Fin n) ℝ V) (f g : Lin
       (LinearMap.BilinForm.toMatrix e f).map (algebraMap ℝ ℂ) +
         Complex.I • (LinearMap.BilinForm.toMatrix e g).map (algebraMap ℝ ℂ) := by
   ext i j
-  change (⟨f (e i) (e j),g (e i) (e j)⟩ : ℂ) =
-    ((f (e i) (e j) : ℝ) : ℂ) + Complex.I * ((g (e i) (e j) : ℝ) : ℂ)
+  simp only [ordinaryComplexMatrix, Matrix.add_apply, Matrix.smul_apply, Matrix.map_apply,
+    LinearMap.BilinForm.toMatrix_apply, smul_eq_mul]
   apply Complex.ext <;> simp [Complex.mul_re,Complex.mul_im]
 
 /-- Changing an arbitrary real material frame acts by complex congruence.
@@ -340,7 +340,8 @@ theorem ordinaryComplexMatrix_congruence (e b : Basis (Fin n) ℝ V) (f g : Line
   have single (F : LinearMap.BilinForm ℝ V) :
       ((e.toMatrix b).map φ).transpose * ((LinearMap.BilinForm.toMatrix e F).map φ) * (e.toMatrix b).map φ =
       (LinearMap.BilinForm.toMatrix b F).map φ := by
-    simpa only [Matrix.map_mul] using move F
+    have ht : ((e.toMatrix b).map φ).transpose = (e.toMatrix b).transpose.map φ := rfl
+    simpa only [Matrix.map_mul, ht] using move F
   rw [ordinaryComplexMatrix_decomposition e, ordinaryComplexMatrix_decomposition b]
   simp only [Matrix.mul_add,Matrix.add_mul,Matrix.mul_smul,Matrix.smul_mul]
   rw [single f,single g]
@@ -368,10 +369,22 @@ private theorem scalar_reading_in_basis (e : Basis (Fin n) ℝ V) (f : LinearMap
 
 theorem ordinaryComplexSquare_zero (e : Basis (Fin n) ℝ V) (f g : LinearMap.BilinForm ℝ V) (x : V) :
     complexCoordinateSquare (ordinaryComplexMatrix e f g) (e.equivFun x) = 0 ↔ f x x = 0 ∧ g x x = 0 := by
-  rw [complexCoordinateSquare_zero_parts]
-  change (coordinateStress n (LinearMap.BilinForm.toMatrix e f) _ _ = 0 ∧
-    coordinateStress n (LinearMap.BilinForm.toMatrix e g) _ _ = 0) ↔ _
-  rw [scalar_reading_in_basis,scalar_reading_in_basis]
+  let P : ComplexRectBlock n n := fun i j ↦ ordinaryComplexMatrix e f g i j
+  have hr : complexRealPartMap n P = (fun i j ↦ LinearMap.BilinForm.toMatrix e f i j) := by
+    funext i j
+    rw [complexRealPartMap_apply, LinearMap.BilinForm.toMatrix_apply]
+    rfl
+  have hi : complexImagPartMap n P = (fun i j ↦ LinearMap.BilinForm.toMatrix e g i j) := by
+    funext i j
+    rw [complexImagPartMap_apply, LinearMap.BilinForm.toMatrix_apply]
+    rfl
+  have h := complexCoordinateSquare_zero_parts P (e.equivFun x)
+  rw [hr,hi] at h
+  change complexCoordinateSquare P (e.equivFun x) = 0 ↔
+    coordinateStress n (LinearMap.BilinForm.toMatrix e f) (e.equivFun x) (e.equivFun x) = 0 ∧
+    coordinateStress n (LinearMap.BilinForm.toMatrix e g) (e.equivFun x) (e.equivFun x) = 0 at h
+  rw [scalar_reading_in_basis,scalar_reading_in_basis] at h
+  exact h
 
 theorem ordinaryComplexified_rank {I J : Type*} [Fintype I] [Fintype J] (P : Matrix I J ℝ) :
     (P.map (algebraMap ℝ ℂ)).rank = P.rank := by
@@ -391,7 +404,7 @@ theorem ordinaryComplexMatrix_realRank (e : Basis (Fin n) ℝ V) (f : LinearMap.
     (ordinaryComplexMatrix e f 0).rank = finrank ℝ f.range := by
   have h : ordinaryComplexMatrix e f 0 = (LinearMap.BilinForm.toMatrix e f).map (algebraMap ℝ ℂ) := by
     ext i j
-    rfl
+    simp [ordinaryComplexMatrix, LinearMap.BilinForm.toMatrix_apply]
   rw [h,ordinaryComplexified_rank]
   have hm : LinearMap.BilinForm.toMatrix e f = LinearMap.toMatrix e e.dualBasis f := by
     ext i j
@@ -413,7 +426,9 @@ theorem ordinaryComplexMatrix_pull {W : Type*} [AddCommGroup W] [Module ℝ W] [
         (LinearMap.toMatrix b e L).map φ = (LinearMap.BilinForm.toMatrix b (F.comp L L)).map φ := by
     have he := congrArg (fun P : Matrix (Fin k) (Fin k) ℝ => P.map φ)
       (LinearMap.BilinForm.toMatrix_comp e b F L L)
-    simpa only [Matrix.map_mul] using he.symm
+    have ht : ((LinearMap.toMatrix b e L).map φ).transpose =
+        (LinearMap.toMatrix b e L).transpose.map φ := rfl
+    simpa only [Matrix.map_mul, ht] using he.symm
   rw [ordinaryComplexMatrix_decomposition e,ordinaryComplexMatrix_decomposition b]
   simp only [Matrix.mul_add,Matrix.add_mul,Matrix.mul_smul,Matrix.smul_mul]
   rw [single f,single g]
@@ -468,7 +483,7 @@ theorem ReleasedComplexOrdinary.at_forms (A : FiniteJetAtlas I M)
       F α α = 0 ∧ G α α = 0) :
     98*n/100 < (ordinaryComplexMatrix e F G).rank := by
   obtain ⟨c,hc,_⟩ := A.covers x
-  obtain ⟨v,frame⟩ := ordinary_frame_at_source (I := I) c x hc b
+  obtain ⟨v,frame⟩ := ordinary_frame_at_source (I := I) (c : M) x hc b
   rw [← ordinaryComplexMatrix_rank_independent v e]
   refine good c _ ((extChartAt I (c : M)).map_source hc) d (ordinaryComplexMatrix v F G) ?_
     (ordinaryComplexMatrix_symm v F G hsF hsG) ?_
@@ -521,7 +536,11 @@ theorem releasedBasic_rank_at_source (A : FiniteJetAtlas I M)
     have hs := (hf (basic i)).add (finiteJetField_contMDiff A (coords t) (basic i))
     exact (frame _ (hs.mdifferentiableAt (by simp)) a).symm
   have hdim : H₀.rank = finrank ℝ (Submodule.span ℝ (Set.range u)) := by
-    rw [Matrix.rank_eq_finrank_span_cols,hcol,Set.range_comp,← Submodule.map_span,LinearEquiv.finrank_map_eq]
+    rw [Matrix.rank_eq_finrank_span_cols,hcol,Set.range_comp]
+    change finrank ℝ (Submodule.span ℝ (e.equivFun.toLinearMap '' Set.range u)) =
+      finrank ℝ (Submodule.span ℝ (Set.range u))
+    rw [← Submodule.map_span e.equivFun.toLinearMap (Set.range u)]
+    exact e.equivFun.finrank_map_eq (Submodule.span ℝ (Set.range u))
   let eb := Pi.basisFun ℝ (Fin l)
   let L := eb.constr ℝ u
   have hL (i) : L (eb i) = u i := eb.constr_basis ℝ u i
@@ -650,7 +669,7 @@ theorem releasedOrdinary_basic_nonrealChart_null (hn : realSliceDimensionThresho
   obtain ⟨hu,hsym,⟨a,b,hab⟩,him,zero⟩ := marked z hz
   refine ⟨hu,hsym,complexWitness_realPencil_reserve (form z) hsym a b hab him (jet z) zero ?_,zero⟩
   intro P hP hne hzero
-  have bound := whole z hz P hP hne hzero
+  have bound : 98*n/100 < (Matrix.of P).rank := whole z hz P hP hne hzero
   omega
 
 end BasicRestriction
