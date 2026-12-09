@@ -1,5 +1,7 @@
 import CriticalEmbedding.SignedPencils.P03.FourPointRealCubicCharts
 import CriticalEmbedding.SignedPencils.P03.CubicGoodSheetOpen
+import CriticalEmbedding.Foundations.Phase1.KernelAtlas
+import CriticalEmbedding.Foundations.Phase1.MetricProjection
 
 /-!
 # Recovering the single Grassmann parameter from an actual held kernel
@@ -18,6 +20,93 @@ namespace CriticalEmbedding.SignedPencils.P03
 
 open Module Submodule Filter Set Topology SignedPencilScratch
 open scoped ContDiff
+
+section MovingKernel
+
+variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+
+/-- A map within operator norm one of the fixed kernel inclusion identifies
+that kernel with any target subspace of the same finite dimension containing its image. -/
+theorem kernel_codRestrict_bijective_of_norm_sub_lt_one (K Q : Submodule ℝ X)
+    [FiniteDimensional ℝ K] [FiniteDimensional ℝ Q] (P : K →L[ℝ] X)
+    (hmem : ∀ k, P k ∈ Q) (hdim : finrank ℝ K = finrank ℝ Q)
+    (hclose : ‖P - K.subtypeL‖ < 1) :
+    Function.Bijective (P.codRestrict Q hmem) := by
+  have hinj : Function.Injective (P.codRestrict Q hmem) := by
+    intro u v huv
+    by_contra hne
+    have hzero : P (u - v) = 0 := by
+      rw [map_sub]
+      exact sub_eq_zero.mpr (congrArg Subtype.val huv)
+    have hpos : 0 < ‖u - v‖ := norm_pos_iff.mpr (sub_ne_zero.mpr hne)
+    have hbound := (P - K.subtypeL).le_opNorm (u - v)
+    change ‖P (u - v) - ((u - v : K) : X)‖ ≤ ‖P - K.subtypeL‖ * ‖u - v‖ at hbound
+    rw [hzero, zero_sub, norm_neg] at hbound
+    change ‖u - v‖ ≤ ‖P - K.subtypeL‖ * ‖u - v‖ at hbound
+    have hlt : ‖P - K.subtypeL‖ * ‖u - v‖ < ‖u - v‖ := by
+      simpa only [one_mul] using mul_lt_mul_of_pos_right hclose hpos
+    exact (not_lt_of_ge hbound) hlt
+  exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
+    (f := (P.codRestrict Q hmem).toLinearMap) hdim).mp hinj⟩
+
+/-- If the map is the fixed kernel inclusion at the center, its restriction
+onto the moving kernel is a bijection throughout the nearby equal-rank locus. -/
+theorem eventually_kernel_codRestrict_bijective {T : Type*} [TopologicalSpace T] {c : T}
+    (K : Submodule ℝ X) [FiniteDimensional ℝ K] (Q : T → Submodule ℝ X)
+    [∀ x, FiniteDimensional ℝ (Q x)] (P : T → K →L[ℝ] X)
+    (hP : ContinuousAt P c) (hc : P c = K.subtypeL) (hmem : ∀ x k, P x k ∈ Q x)
+    (hdim : ∀ᶠ x in 𝓝 c, finrank ℝ K = finrank ℝ (Q x)) :
+    ∀ᶠ x in 𝓝 c, Function.Bijective ((P x).codRestrict (Q x) (hmem x)) := by
+  have hball : Metric.ball (K.subtypeL) 1 ∈ 𝓝 (P c) := by
+    rw [hc]
+    exact Metric.ball_mem_nhds _ zero_lt_one
+  filter_upwards [hP.tendsto.eventually hball, hdim] with x hx hdimx
+  apply kernel_codRestrict_bijective_of_norm_sub_lt_one K (Q x) (P x) (hmem x) hdimx
+  simpa only [Metric.mem_ball, dist_eq_norm] using hx
+
+/-- On a restricted parameter window, membership of the image in the
+moving kernel and the dimension identity are needed only on that window. -/
+theorem eventuallyWithin_kernel_codRestrict_bijective {T : Type*} [TopologicalSpace T]
+    {U : Set T} {c : T} (K : Submodule ℝ X) [FiniteDimensional ℝ K]
+    (Q : T → Submodule ℝ X) [∀ x, FiniteDimensional ℝ (Q x)]
+    (P : T → K →L[ℝ] X) (hP : ContinuousWithinAt P U c) (hc : P c = K.subtypeL)
+    (hmem : ∀ x ∈ U, ∀ k, P x k ∈ Q x) (hdim : ∀ x ∈ U, finrank ℝ K = finrank ℝ (Q x)) :
+    ∀ᶠ x in 𝓝[U] c, ∃ hx : x ∈ U, Function.Bijective ((P x).codRestrict (Q x) (hmem x hx)) := by
+  have hball : Metric.ball (K.subtypeL) 1 ∈ 𝓝 (P c) := by
+    rw [hc]
+    exact Metric.ball_mem_nhds _ zero_lt_one
+  filter_upwards [self_mem_nhdsWithin, hP.tendsto.eventually hball] with x hx hclose
+  refine ⟨hx, kernel_codRestrict_bijective_of_norm_sub_lt_one K (Q x) (P x) (hmem x hx) (hdim x hx) ?_⟩
+  simpa only [Metric.mem_ball, dist_eq_norm] using hclose
+
+end MovingKernel
+
+/-- The weighted kernel projection sends the center kernel bijectively onto
+the moving kernel near the center, within the given parameter domain. -/
+theorem eventuallyWithin_metricKernelProjection_bijective
+    {T V W : Type*} [NormedAddCommGroup T] [NormedSpace ℝ T]
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    {U : Set T} {c : T} (hc : c ∈ U)
+    (A : T → V ≃L[ℝ] StrongDual ℝ V) (B : T → V →L[ℝ] W)
+    (hA : ContDiffOn ℝ ∞ (fun x => (A x).toContinuousLinearMap) U)
+    (hB : ContDiffOn ℝ ∞ B U)
+    (hp : ∀ x ∈ U, ∀ v : V, v ≠ 0 → 0 < A x v v)
+    (hs : ∀ x ∈ U, Function.Surjective (B x)) :
+    let P := fun x => (Phase1.metricKernelProjection (A x) (B x)).comp (B c).ker.subtypeL
+    ∀ᶠ x in 𝓝[U] c, ∃ hx : x ∈ U, Function.Bijective ((P x).codRestrict (B x).ker
+      (fun k => Phase1.metricKernelProjection_mem (A x) (hp x hx) (B x) (hs x hx) (k : V))) := by
+  intro P
+  have hP : ContDiffOn ℝ ∞ P U :=
+    (Phase1.contDiffOn_metricKernelProjection A B hA hB hp hs).clm_comp contDiffOn_const
+  have hcenter : P c = (B c).ker.subtypeL := by
+    ext k
+    exact Phase1.metricKernelProjection_of_mem (A c) (B c) (k : V) k.property
+  exact eventuallyWithin_kernel_codRestrict_bijective (B c).ker (fun x => (B x).ker) P
+    (hP.continuousOn hc) hcenter
+    (fun x hx k => Phase1.metricKernelProjection_mem (A x) (hp x hx) (B x) (hs x hx) (k : V))
+    (fun x hx => (Phase1.kernelAtlasModel_finrank (B c) (hs c hc)).symm.trans
+      (Phase1.kernelAtlasModel_finrank (B x) (hs x hx)))
 
 section RecoverMarks
 
@@ -527,3 +616,4 @@ theorem fourUnfreeze_dimensions (i : Fin 4) :
 end FourActualGraphs
 
 end CriticalEmbedding.SignedPencils.P03
+
