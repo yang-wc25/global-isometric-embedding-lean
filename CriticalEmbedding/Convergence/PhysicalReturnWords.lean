@@ -256,6 +256,12 @@ Re(exp(iθ) (A-iB)). The opposite orientation is included in both slots. -/
 def foldedIntegerSource (f : (Label →₀ ℝ) × (Label →₀ ℝ)) (m : Label) : ℂ :=
   ((f.1 m+f.1 (-m) : ℝ):ℂ)-Complex.I*((f.2 m-f.2 (-m) : ℝ):ℂ)
 
+open scoped ComplexConjugate in
+/-- Reversing a Fourier character conjugates the coefficient read from the same table. -/
+theorem foldedIntegerSource_neg (f : (Label →₀ ℝ) × (Label →₀ ℝ)) (m : Label) :
+    foldedIntegerSource f (-m) = conj (foldedIntegerSource f m) := by
+  apply Complex.ext <;> simp [foldedIntegerSource, Complex.mul_re, Complex.mul_im] <;> ring
+
 theorem foldedIntegerSource_ne_zero_iff (f : (Label →₀ ℝ) × (Label →₀ ℝ)) (m : Label) :
     foldedIntegerSource f m ≠ 0 ↔ f.1 m+f.1 (-m) ≠ 0 ∨ f.2 m-f.2 (-m) ≠ 0 := by
   classical
@@ -660,6 +666,27 @@ def quarticFoldedSourceRows {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ 
   let neg := fun y ↦ quarticIntegerBinary ka kb kc ob (R y) (-m) i
   (fun y ↦ read y ((pos y).1+(neg y).1),fun y ↦ read y ((neg y).2-(pos y).2))
 
+/-- Reversing the label fixes the real stress dual and negates the imaginary one
+on the same pair of charts and with the same cutoff. -/
+theorem quarticFoldedSourceRows_neg {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) {A B C : QuarticWeight n M} {pa : WeightCarrierTable A} {pb : WeightCarrierTable B}
+    {pc : WeightCarrierTable C} (ka : LiftedWeightCarriers pa Label) (kb : LiftedWeightCarriers pb Label)
+    (kc : LiftedWeightCarriers pc Label) (e ob : OpenPartialHomeomorph M X) (m : Label) (i : Fin 3) (mask : X → ℝ) :
+    let T := quarticFoldedSourceRows j ka kb kc e ob m i mask
+    quarticFoldedSourceRows j ka kb kc e ob (-m) i mask = (T.1, -T.2) := by
+  intro T
+  apply Prod.ext
+  · funext y
+    simp only [T, quarticFoldedSourceRows, neg_neg, add_comm]
+  · funext y
+    have reverse (F G : Form) (L : X →L[ℝ] X) :
+        (F-G).bilinearComp L L = -((G-F).bilinearComp L L) := by
+      ext u v
+      simp only [ContinuousLinearMap.bilinearComp_apply, ContinuousLinearMap.sub_apply,
+        ContinuousLinearMap.neg_apply, neg_sub]
+    simp only [T, quarticFoldedSourceRows, neg_neg, Pi.neg_apply]
+    rw [reverse, map_neg, smul_neg]
+
 /-- Exact binary products of the actual dual input. The trace of the
 symmetric-square quotient is the average of the two ordered readings;
 a source vanishing in every pair of slots therefore kills both rows. -/
@@ -775,6 +802,8 @@ end QuarticReturn
 #print axioms selectedPhysicalWeight_uses_source
 #print axioms CriticalEmbedding.Convergence.PhysicalReturnWordPiece.full_velocity
 #print axioms actualWordWeight_uses_source
+#print axioms foldedIntegerSource_neg
+#print axioms quarticFoldedSourceRows_neg
 #print axioms quarticFoldedSourceRows_principal
 #print axioms quartic_actual_feedback_uses_source
 #print axioms quartic_return_preserves_prefix
