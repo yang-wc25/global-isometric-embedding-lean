@@ -1569,7 +1569,8 @@ theorem jointPhysicalSchwartzRestore_apply (m : ℝ) (ξ : X →L[ℝ] ℝ)
     (B : X →L[ℝ] X →L[ℝ] ℝ) (e : X ≃L[ℝ] X) (z x : X)
     (f : SchwartzMap X ℂ) :
     jointPhysicalSchwartzRestore f (((m,ξ,B,z),e.toContinuousLinearMap),x) =
-      physicalSchwartzTransport m ξ B e z f x := rfl
+      physicalSchwartzTransport m ξ B e z f x :=
+  (physicalSchwartzTransport_apply m ξ B e z f x).symm
 
 
 /-- The explicit numerical cost of the original joint transform, from
@@ -1917,14 +1918,17 @@ theorem movingPhysicalSchwartzValue_eq
     (m : V → ℝ) (ξ : V → X →L[ℝ] ℝ) (B : V → X →L[ℝ] X →L[ℝ] ℝ)
     (e : V → X ≃L[ℝ] X) (z x : V → X) (f : SchwartzMap X ℂ) :
     movingPhysicalSchwartzValue m ξ B e z x f =
-      jointPhysicalSchwartzRestore f ∘ physicalTransportFamilyCoordinates m ξ B e z x := rfl
+      jointPhysicalSchwartzRestore f ∘ physicalTransportFamilyCoordinates m ξ B e z x := by
+  funext t
+  exact (jointPhysicalSchwartzRestore_apply (m t) (ξ t) (B t) (e t) (z t) (x t) f).symm
 
 theorem movingPhysicalSchwartzValue_smooth
     (m : V → ℝ) (ξ : V → X →L[ℝ] ℝ) (B : V → X →L[ℝ] X →L[ℝ] ℝ)
     (e : V → X ≃L[ℝ] X) (z x : V → X) (f : SchwartzMap X ℂ)
     (smooth : ContDiff ℝ ∞ (physicalTransportFamilyCoordinates m ξ B e z x)) :
-    ContDiff ℝ ∞ (movingPhysicalSchwartzValue m ξ B e z x f) :=
-  (jointPhysicalSchwartzRestore_smooth f).comp smooth
+    ContDiff ℝ ∞ (movingPhysicalSchwartzValue m ξ B e z x f) := by
+  rw [movingPhysicalSchwartzValue_eq]
+  exact (jointPhysicalSchwartzRestore_smooth f).comp smooth
 
 /-- A finite spatial and parameter jet budget for the true moving data.
 The radius exponent and coefficient precede both the data family and
@@ -1947,6 +1951,7 @@ theorem movingPhysicalSchwartzValue_prices (k N : ℕ) :
     jointPhysicalSchwartzRestore_pullback_prices (X := X) (V := V) k N
   refine ⟨q,p,C,hC,?_⟩
   intro R J hR hJ m ξ B e z x smooth t hm he hei inner j hj f
+  rw [movingPhysicalSchwartzValue_eq]
   exact price R J hR hJ (physicalTransportFamilyCoordinates m ξ B e z x)
     smooth t (m t) (ξ t) (B t) (e t) (z t) (x t) rfl hm he hei inner j hj f
 
