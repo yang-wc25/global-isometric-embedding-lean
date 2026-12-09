@@ -45,14 +45,14 @@ private def openClampSlide {r t : ℝ} (inside : t<r) (pos : 0<t) :
       (𝟙 (openDiskPair E r)) where
   fst := {
     toFun p := ⟨clampHomotopy t p.1 p.2.val,clamp_stays inside pos p.1 p.2⟩
-    continuous_toFun := ((clampHomotopy_continuous (E := E) pos).comp
+    continuous_toFun := ((clampHomotopy_continuous (E := E) t pos).comp
       (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))).subtype_mk _
     map_zero_left v := Subtype.ext (clampHomotopy_zero t v.val)
     map_one_left v := Subtype.ext (clampHomotopy_one t v.val) }
   snd := {
     toFun p := ⟨⟨clampHomotopy t p.1 p.2.val.val,clamp_stays inside pos p.1 p.2.val⟩,
       clampHomotopy_nonzero pos p.1 p.2.property⟩
-    continuous_toFun := (((clampHomotopy_continuous (E := E) pos).comp
+    continuous_toFun := (((clampHomotopy_continuous (E := E) t pos).comp
       (continuous_fst.prodMk (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_snd)))).subtype_mk _).subtype_mk _
     map_zero_left v := Subtype.ext (Subtype.ext (clampHomotopy_zero t v.val.val))
     map_one_left v := Subtype.ext (Subtype.ext (clampHomotopy_one t v.val.val)) }
