@@ -55,8 +55,8 @@ theorem carrier_bounds (j : RadiusPair J) (N : Neighborhood a) :
   (fit H ⟨N.val∩(f.pre (neighborhood J j)).val,inter_mem N.property (f.pre (neighborhood J j)).property⟩).property
 
 local notation "src" => carrier H J f
-local notation "dom₀" i => TopCat.of (Base (F := F) (a := a) (i : RadiusPair H).s)
-local notation "tgt₀" j => TopCat.of (Base (F := F') (a := b) (j : RadiusPair J).s)
+local notation "dom₀" i => TopCat.of (Base (F := F) (a := a) (RadiusPair.s (i : RadiusPair H)))
+local notation "tgt₀" j => TopCat.of (Base (F := F') (a := b) (RadiusPair.s (j : RadiusPair J)))
 
 def actualMap (j : RadiusPair J) (N : Neighborhood a) :
     originalPair H U (src j N).s (src j N).r ⟶ originalPair J V j.s j.r :=
