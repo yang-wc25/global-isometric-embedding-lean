@@ -507,6 +507,29 @@ structure InstalledGroupFrames (a : InstalledPencilRows j C b B R) (hC : Functio
     (fun k => physicalStressBilinear j C (a.groupKernel.symm ((mark g).leftVector k)))
     (fun ν => (reframe (mark g).rightPair (frame g) ν).val) (β i))) = ⊤
 
+private theorem group_independent_after_equiv {A V K : Type*}
+    [AddCommGroup A] [Module ℝ A] [AddCommGroup V] [Module ℝ V]
+    (e : A ≃ₗ[ℝ] V) (f : K → A) (independent : LinearIndependent ℝ f) :
+    LinearIndependent ℝ (fun i ↦ e (f i)) :=
+  independent.map' e.toLinearMap (LinearMap.ker_eq_bot.mpr e.injective)
+
+private theorem installed_reframed_cubic (a : InstalledPencilRows j C b B R)
+    (q : C.ker) (s : ℝ) (sheet : Set Cov) (β : I → Cov) (mask : I → ℝ)
+    (v : SignedGroupMark W₀ C₀ (a.groupKernel q) s sheet β mask 96)
+    (frame : (Fin 2 → ℝ) ≃ₗ[ℝ] (Fin 2 → ℝ))
+    (cubic : span ℝ (Set.range (fun i ↦ mask i • markedCubicColumn
+      (fun k ↦ kernelForm W₀ C₀ (v.leftVector k))
+      (fun ν ↦ (reframe v.rightPair frame ν).val) (β i))) = ⊤) :
+    span ℝ (Set.range (fun i ↦ mask i • markedCubicColumn
+      (fun k ↦ physicalStressBilinear j C (a.groupKernel.symm (v.leftVector k)))
+      (fun ν ↦ (reframe v.rightPair frame ν).val) (β i))) = ⊤ := by
+  have forms : (fun k : Fin 96 ↦ physicalStressBilinear j C (a.groupKernel.symm (v.leftVector k))) =
+      (fun k ↦ kernelForm W₀ C₀ (v.leftVector k)) := by
+    funext k
+    exact (a.groupForm (a.groupKernel.symm (v.leftVector k))).symm.trans
+      (congrArg (kernelForm W₀ C₀) (a.groupKernel.apply_symm_apply (v.leftVector k)))
+  exact forms.symm ▸ cubic
+
 theorem InstalledPencilRows.frames_of_steps [Fintype I] (a : InstalledPencilRows j C b B R)
     (hC : Function.Surjective C) (hrows : a.heldTensorEntries)
     (q : C.ker) (s : ℝ) (sheet : Set Cov) (β : I → Cov) (mask : I → ℝ)
@@ -516,13 +539,13 @@ theorem InstalledPencilRows.frames_of_steps [Fintype I] (a : InstalledPencilRows
   obtain ⟨v,hl,A,hn,hw,hc⟩ := exists_normalized_independent_signed_groups W₀ C₀ (a.group_surjective hC)
     (a.groupKernel q) s sheet β mask 96 (installedGroupCount n) step
     (C.toLinearMap.comp a.groupHeldSource) (a.groupNormal hC) (fun u _ w t => a.groupNormal_on_held hC hrows u w t)
-  refine ⟨⟨v,hl.map' a.groupKernel.symm.toLinearMap (LinearMap.ker_eq_bot.mpr a.groupKernel.symm.injective),
-    A,hn,hw,?_⟩⟩
-  intro g
-  have hform (k : Fin 96) : physicalStressBilinear j C (a.groupKernel.symm ((v g).leftVector k)) =
-      kernelForm W₀ C₀ ((v g).leftVector k) := by
-    rw [← a.groupForm,LinearEquiv.apply_symm_apply]
-  simpa only [hform] using hc g
+  exact ⟨{
+    mark := v
+    left_independent := group_independent_after_equiv a.groupKernel.symm _ hl
+    frame := A
+    normal := hn
+    weak_independent := hw
+    cubic := fun g ↦ installed_reframed_cubic a q s sheet β mask (v g) (A g) (hc g) }⟩
 
 /-- Membership in the physical left cokernel of the same point. -/
 theorem InstalledGroupFrames.left_mem {a : InstalledPencilRows j C b B R} {hC : Function.Surjective C}
@@ -559,20 +582,20 @@ theorem InstalledGroupFrames.span_dimensions {a : InstalledPencilRows j C b B R}
 /-- Either a physical minor on this patch or a cover of its intrinsic
 all-pairs failures supplies the simultaneous election. The second conclusion
 also remembers which bad images were avoided by every original mark. -/
-structure InstalledPatchGroups (a : InstalledPencilRows j C b B R) (hC : Function.Surjective C)
+structure InstalledPatchGroups.{uBad} (a : InstalledPencilRows j C b B R) (hC : Function.Surjective C)
     (q : C.ker) (s : ℝ) {D : Submodule ℝ Cov} {l : StrongDual ℝ Cov} {ξ : Cov}
     (P : InstalledGroupChart j C q s D l ξ) (β : I → Cov) (mask : I → ℝ) : Prop where
   atCubic : (∃ x ∈ P.U, InstalledCubicAt j C β mask (P.φ x)) →
     Nonempty (InstalledGroupFrames a hC q s P.carrier β mask)
-  offImages : ∀ {ι : Type*} [Countable ι] (A : IntrinsicCubicBadCharts W₀ C₀ β mask P.φ P.U ι),
+  offImages : ∀ {ι : Type uBad} [Countable ι] (A : IntrinsicCubicBadCharts W₀ C₀ β mask P.φ P.U ι),
     Nonempty (InstalledGroupFrames a hC q s (A.goodPart P.carrier) β mask)
 
-theorem InstalledGroupChart.groups [Fintype I] (a : InstalledPencilRows j C b B R)
+theorem InstalledGroupChart.groups.{uBad} [Fintype I] (a : InstalledPencilRows j C b B R)
     {q : C.ker} {s : ℝ} {D : Submodule ℝ Cov} {l : StrongDual ℝ Cov} {ξ : Cov}
     (P : InstalledGroupChart j C q s D l ξ)
     (hn : realSliceDimensionThreshold ≤ n) (hC : Function.Surjective C) (hY : finrank ℝ Y = n-1)
     (hD : finrank ℝ D = n/9) (h : InstalledGroupRankBounds a) (hrows : a.heldTensorEntries)
-    (β : I → Cov) (mask : I → ℝ) : InstalledPatchGroups a hC q s P β mask := by
+    (β : I → Cov) (mask : I → ℝ) : InstalledPatchGroups.{uBad} a hC q s P β mask := by
   constructor
   · rintro ⟨x,hx,hc⟩
     exact a.frames_of_steps hC hrows q s P.carrier β mask (P.step_of_one_cubic a hn hC hY hD h β mask x hx hc)
@@ -598,7 +621,7 @@ theorem InstalledGroupChart.frame_points (a : InstalledPencilRows j C b B R)
 /-- The group construction is available on each genuine sufficiently small
 sheet on the high-node arc. The nominated test plane and the projective
 affine chart are fixed for the entire arc. -/
-def InstalledGroupArc (a : InstalledPencilRows j C b B R) (hC : Function.Surjective C)
+def InstalledGroupArc.{uBad} (a : InstalledPencilRows j C b B R) (hC : Function.Surjective C)
     (q : C.ker) (s : ℝ) (D T : Submodule ℝ Cov) (β : I → Cov) (mask : I → ℝ) : Prop :=
   ∃ (u : T) (l : StrongDual ℝ Cov), ‖u‖ = 1 ∧ ‖l‖ = 1 ∧ l u = 1 ∧
     0 < s*mixedStressPencil j C u u q ∧
@@ -606,13 +629,13 @@ def InstalledGroupArc (a : InstalledPencilRows j C b B R) (hC : Function.Surject
     96 ≤ finrank ℝ (mixedStressRieszPencil j C u).rangeᗮ ∧
     ∃ γ : ℝ → materialChartTangent D l, γ 0 = 0 ∧ AnalyticAt ℝ γ 0 ∧
       ∀ᶠ t in 𝓝[≠] (0 : ℝ), let ξ := (u : Cov) + (γ t : Cov)
-        ∃ P : InstalledGroupChart j C q s D l ξ, InstalledPatchGroups a hC q s P β mask
+        ∃ P : InstalledGroupChart j C q s D l ξ, InstalledPatchGroups.{uBad} a hC q s P β mask
 
-theorem InstalledPencilRows.groupArc [Fintype I] (a : InstalledPencilRows j C b B R)
+theorem InstalledPencilRows.groupArc.{uBad} [Fintype I] (a : InstalledPencilRows j C b B R)
     (hn : realSliceDimensionThreshold ≤ n) (hC : Function.Surjective C) (hY : finrank ℝ Y = n-1)
     {q : C.ker} {s : ℝ} {D T : Submodule ℝ Cov} (hD : finrank ℝ D = n/9)
     (h : InstalledGroupRankBounds a) (hrows : a.heldTensorEntries) (β : I → Cov) (mask : I → ℝ)
-    (harc : InstalledSheetArc a q s 96 D T) : InstalledGroupArc a hC q s D T β mask := by
+    (harc : InstalledSheetArc a q s 96 D T) : InstalledGroupArc.{uBad} a hC q s D T β mask := by
   obtain ⟨u,l,hu,hl,hlu,hsg,hr,hlft,γ,hγ,han,hnear⟩ := harc
   refine ⟨u,l,hu,hl,hlu,hsg,?_,?_,γ,hγ,han,?_⟩
   · rwa [a.right]
@@ -623,7 +646,7 @@ theorem InstalledPencilRows.groupArc [Fintype I] (a : InstalledPencilRows j C b 
 
 /-- The whole signed graph window and its smaller transverse test planes
 use the original residual map and the same nominated actual stress. -/
-def InstalledSignedGroupFamily (a : InstalledPencilRows j C b B R) (hC : Function.Surjective C)
+def InstalledSignedGroupFamily.{uBad} (a : InstalledPencilRows j C b B R) (hC : Function.Surjective C)
     (q : C.ker) (s : ℝ) (β : I → Cov) (mask : I → ℝ) : Prop :=
   ∃ D V : Submodule ℝ Cov, IsCompl D V ∧ finrank ℝ D = n/9 ∧
     ∃ U : Set (D →L[ℝ] V), groupGraphOpen D V U ∧ 0 ∈ U ∧ ∀ L ∈ U,
@@ -632,15 +655,15 @@ def InstalledSignedGroupFamily (a : InstalledPencilRows j C b B R) (hC : Functio
       (∃ u : P, ‖u‖ = 1 ∧ 0 < s*mixedStressPencil j C u u q ∧
         96 ≤ finrank ℝ (mixedStressPencil j C u).ker ∧
         96 ≤ finrank ℝ (mixedStressRieszPencil j C u).rangeᗮ) ∧
-      (GoodMaterialTest j C 96 P → InstalledGroupArc a hC q s P P β mask) ∧
+      (GoodMaterialTest j C 96 P → InstalledGroupArc.{uBad} a hC q s P P β mask) ∧
       ∀ T : Submodule ℝ Cov, T ≤ P → finrank ℝ T = SignedPencilScratch.pencilTestDim 96 n+1 →
-        GoodMaterialTest j C 96 T → InstalledGroupArc a hC q s P T β mask
+        GoodMaterialTest j C 96 T → InstalledGroupArc.{uBad} a hC q s P T β mask
 
-theorem InstalledPencilRows.groups_of_signed_family [Fintype I] (a : InstalledPencilRows j C b B R)
+theorem InstalledPencilRows.groups_of_signed_family.{uBad} [Fintype I] (a : InstalledPencilRows j C b B R)
     (hn : realSliceDimensionThreshold ≤ n) (hC : Function.Surjective C) (hY : finrank ℝ Y = n-1)
     (h : InstalledGroupRankBounds a) (hrows : a.heldTensorEntries) (β : I → Cov) (mask : I → ℝ)
     {q : C.ker} {s : ℝ} (hs : InstalledSignedSheetFamily a q s 96) :
-    InstalledSignedGroupFamily a hC q s β mask := by
+    InstalledSignedGroupFamily.{uBad} a hC q s β mask := by
   obtain ⟨D,V,hDV,hD,U,hU,h₀,hall⟩ := hs
   refine ⟨D,V,hDV,hD,U,hU,h₀,?_⟩
   intro L hL
@@ -668,7 +691,7 @@ variable {n : ℕ} {V H M N D Site S F J : Type*}
 each chosen signed plane its genuine Schur transversality produces the
 physical group chart; its intrinsic cubic failure cover or one physical
 cubic minor supplies all sequential groups there. -/
-theorem MaterialRankInertia.signedGroupFamilies
+theorem MaterialRankInertia.signedGroupFamilies.{uBadPos,uBadNeg}
     {g : N → M → ℝ} {joint : Fin (2*(n/2)) ↪ N} {basic : Fin (n/20) ↪ N}
     {color : Fin (2*(n/2)) → Bool} {count : D → ℕ} {live : ∀ d, Fin (count d) ↪ N}
     {active : D → Finset Site} {name : Site → Finset (Fin (2*(n/2)))}
@@ -687,7 +710,8 @@ theorem MaterialRankInertia.signedGroupFamilies
       IsMeasuredSquare b B (mvfderiv I (g (joint i)) x + mvfderiv I (g (joint k)) x))
     (h : InstalledGroupRankBounds a) (hrows : a.heldTensorEntries)
     (β : J → StrongDual ℝ V) (mask : J → ℝ) :
-    InstalledSignedGroupFamily a hC q 1 β mask ∧ InstalledSignedGroupFamily a hC q (-1) β mask := by
+    InstalledSignedGroupFamily.{uBadPos} a hC q 1 β mask ∧
+      InstalledSignedGroupFamily.{uBadNeg} a hC q (-1) β mask := by
   have fixed := realSlice_fixed hn
   have hY := pencil_referenceNormal_finrank fixed hdim ref x href
   obtain ⟨hp,hm⟩ := hreal.signedSheetFamilies fixed hdim x d ref href j C b B R a hC q hq
