@@ -29,10 +29,10 @@ private theorem gridGram_zero_slots {A B : QuarticWeight n M} {pa : WeightCarrie
     let x := realVelocityCoefficients pa e z u
     let y := realVelocityCoefficients pb e z v
     (physicalGramCoefficients ka kb e z u v).1 0 =
-      ∑ i, ∑ j, (if ka.slotLabel i = kb.slotLabel j then
+      ∑ i, ∑ j, ((if ka.slotLabel i = kb.slotLabel j then
         (inner ℝ (x i).1 (y j).1+inner ℝ (x i).2 (y j).2)/2 else 0)+
         (if ka.slotLabel i+kb.slotLabel j = 0 then
-          (inner ℝ (x i).1 (y j).1-inner ℝ (x i).2 (y j).2)/2 else 0) := by
+          (inner ℝ (x i).1 (y j).1-inner ℝ (x i).2 (y j).2)/2 else 0)) := by
   classical
   intro x y
   have eq := physicalGramCoefficients_mean ka kb e z u v

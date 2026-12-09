@@ -671,6 +671,65 @@ local notation "velₓ" => (fun (W : Weight) (i old : Fin 3) ↦ ∀ y : ℝ, (y
   ∀ a z, z ∈ L.obs a →
   let w : Pos := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
   L.observedVelocityWindow W a (order i) w (book.2 old) τ old.val z)
+/-- The installed cubic modes at either receiving width, charged to the same stage book. -/
+private theorem cubic_mode_window
+    (s : stageₓ 0 U U) (t : stageₓ 1 (s.output j β basis) U)
+    (geometry : ∀ l, let D := t.words l
+      (D.exponent = coarse ∨ D.exponent = fine) ∧ site.amplitude^P.detLoss ≤ (Q.det 1:ℝ)*D.determinant ∧
+      D.phase = L.phase D.source ∧ D.wavelength = L.wavelength D.source)
+    (width : site.exponent = fine) (small : site.amplitude ≤ cap)
+    (many : cover.countRate ≤ rawCost.primaryCount.coefficient)
+    (loss : (cover.loss:ℝ) ≤ (rawCost.primaryCount.loss:ℝ)*τ)
+    (y : ℝ) (kind : y = coarse ∨ y = fine) (a : ι) (z : X) (hz : z ∈ L.obs a) :
+    let C := t.output j β basis
+    let tab := WeightCarrierTable.integer C.weight C.label (L.phase a) (L.wavelength a)
+    let w : Pos := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
+    ∃ O : Set X, ∃ f : Fin C.weight.count → ℝ, IsOpen O ∧ z ∈ O ∧ O ⊆ (L.chart a).target ∧
+      (∀ l, ForcingJet (order 2) w O {z} (fun x ↦ (fullIntegerVelocityOperators tab (L.chart a) x (some l)).1) (f l) ∧
+        ForcingJet (order 2) w O {z} (fun x ↦ (fullIntegerVelocityOperators tab (L.chart a) x (some l)).2) (f l)) ∧
+      (book.2 2).Pays L.amplitude L.δ τ 2 (∑ l,f l) := by
+  intro C tab w
+  have tariff := (rawCost.physicalAtlasPrices_spec L r m).2.2 (1 : Fin 2) (2 : Fin 3)
+  obtain ⟨O₃,f₃,op₃,h₃,target,j₃,modePaid⟩ :=
+    t.returned_velocity_mode_window j β basis r m d R Q (nativeGridCountRate ι n) P site phase wave
+      U (s.output j β basis) U (1 : Fin 2) (2 : Fin 3) width small (by decide) y kind
+      (fun l ↦ (geometry l).1) (fun l ↦ (geometry l).2.1) (fun l ↦ by
+        let D := t.words l
+        change materialIntegerPhase D.label (L.phase D.source) (L.wavelength D.source) =
+          materialIntegerPhase D.label D.phase D.wavelength
+        rw [(geometry l).2.2.1,(geometry l).2.2.2])
+      (fun _ ↦ s.uses_source j β basis) many loss tariff a z hz
+  have dp : 0 < L.δ := Real.rpow_pos_of_pos L.positive _
+  have zero : (Q.mean 1).Pays L.amplitude L.δ τ 2 0 :=
+    ⟨le_rfl,(Q.mean 1).value_nonneg L.positive.le dp.le _ _⟩
+  have p₃ : (book.2 2).Pays L.amplitude L.δ τ 2 (∑ l,f₃ l) := by
+    rw [prepaidGridBook_returned j β basis m d R Q (nativeGridCountRate ι n) (1 : Fin 2)]
+    simpa only [zero_add] using zero.add L.positive L.small dp (add_nonneg P.beta_pos.le P.eta_pos.le) modePaid
+  exact ⟨O₃,f₃,op₃,h₃,target,j₃,p₃⟩
+
+/-- The cubic mean vanishes for this actual second return. Its full velocity
+table therefore uses the installed mode fees and zero for the mean slot. -/
+theorem MaterialGridReturn.observed_of_zero_cubic_mean
+    (s : stageₓ 0 U U) (t : stageₓ 1 (s.output j β basis) U)
+    (geometry : ∀ l, let D := t.words l
+      (D.exponent = coarse ∨ D.exponent = fine) ∧ site.amplitude^P.detLoss ≤ (Q.det 1:ℝ)*D.determinant ∧
+      D.phase = L.phase D.source ∧ D.wavelength = L.wavelength D.source)
+    (width : site.exponent = fine) (small : site.amplitude ≤ cap)
+    (many : cover.countRate ≤ rawCost.primaryCount.coefficient)
+    (loss : (cover.loss:ℝ) ≤ (rawCost.primaryCount.loss:ℝ)*τ)
+    (zero : (t.output j β basis).weight.mean = 0) : velₓ (t.output j β basis) 2 2 := by
+  intro y kind a z hz w
+  obtain ⟨O,f,opened,hit,target,modes,paid⟩ :=
+    cubic_mode_window j β basis site phase wave r m rawRates rawCost box U cover s t geometry
+      width small many loss y kind a z hz
+  let C := t.output j β basis
+  let tab := WeightCarrierTable.integer C.weight C.label (L.phase a) (L.wavelength a)
+  refine ⟨O,Option.elim' 0 f,opened,hit,target,?_,?_⟩
+  · exact fullVelocityJetTable_of_zero_mean_modes tab (L.chart a)
+      (nativeChart_mem_maximalAtlas (L.atlas.smoothChart a) _ _) (order 2) w O {z} opened
+      (Set.singleton_subset_iff.2 hit) target zero f modes
+  · simpa only [Fintype.sum_option,Option.elim',zero_add,add_zero] using paid
+
 include enough in
 /-- Construct the three successive outputs in order. The second and
 third geometry and mean solvers receive the preceding *chosen* stages.
@@ -685,6 +744,9 @@ private theorem selected_history_with_purchased_mean
     (primary : ∀ i : Fin 3, velₓ U i 0)
     (firstData : supplyₓ U U 0)
     (secondData : ∀ s : stageₓ 0 U U, retₓ s → supplyₓ (s.output j β basis) U 1)
+    (cubicVelocity : ∀ (s : stageₓ 0 U U) (hs : retₓ s) (t : stageₓ 1 (s.output j β basis) U),
+       retₓ t → (t.output j β basis).weight.mean = (finiteNormalMean Finset.univ (secondData s hs).mean.summands).field →
+       velₓ (t.output j β basis) 2 2)
     (thirdData : ∀ (s : stageₓ 0 U U) (hs : retₓ s) (t : stageₓ 1 (s.output j β basis) U),
        retₓ t → (t.output j β basis).weight.mean = (finiteNormalMean Finset.univ (secondData s hs).mean.summands).field →
        Nonempty (supplyₓ (s.output j β basis) (t.output j β basis) 2)) :
@@ -708,9 +770,7 @@ private theorem selected_history_with_purchased_mean
     loss carry (primary 1) (fun _ ↦ readB 1 (by decide)) (fun no ↦ by omega)
   let C := t.output j β basis
   have useC : L.uses C (L.forcing U B U 1) := t.uses_source j β basis
-  have readC : velₓ C 2 2 :=
-    MaterialGridReturn.observed j β basis site phase wave r m rawRates rawCost box U cover
-      (1:Fin 2) 2 t ht width amplitudeCap (by decide) (fun _ ↦ useB) many loss
+  have readC : velₓ C 2 2 := cubicVelocity s hs t ht sameMean
   obtain ⟨third⟩ := thirdData s hs t ht sameMean
   obtain ⟨v,_,hv,gv⟩ := build B C 2 third (fun _ ↦ useB) (fun _ ↦ useC) small fits width amplitudeCap
     loss carry (primary 2) (fun _ ↦ readB 2 (by decide)) (fun _ ↦ readC)
@@ -735,6 +795,8 @@ theorem exists_selected_material_grid_history
   obtain ⟨s,hs,t,ht,_,v,hv,_⟩ :=
     selected_history_with_purchased_mean j β basis site phase wave r m rawRates rawCost o b box enough U cover
       small fits width amplitudeCap many loss carry primary firstData (fun s hs ↦ (secondData s hs).some)
+      (fun s _ t ht _ ↦ MaterialGridReturn.observed j β basis site phase wave r m rawRates rawCost box U cover
+        (1:Fin 2) 2 t ht width amplitudeCap (by decide) (fun _ ↦ s.uses_source j β basis) many loss)
       (fun s hs t ht _ ↦ thirdData s t hs ht)
   exact ⟨s,hs,t,ht,v,hv⟩
 
@@ -771,6 +833,8 @@ theorem exists_selected_history_with_zero_cubic_mean_and_geometry
   obtain ⟨s,hs,t,ht,same,v,hv,gs,gt,gv⟩ :=
     selected_history_with_purchased_mean j β basis site phase wave r m rawRates rawCost o b box enough U cover
       small fits width amplitudeCap many loss carry primary firstData data
+      (fun s hs t ht same ↦ MaterialGridReturn.observed_of_zero_cubic_mean j β basis site phase wave r m
+        rawRates rawCost box U cover s t ht.1 width amplitudeCap many loss (same.trans (empty s hs)))
       (fun s hs t ht same ↦ thirdData s t hs ht (same.trans (empty s hs)))
   exact ⟨s,hs,t,ht,same.trans (empty s hs),v,hv,gs,gt,gv⟩
 
@@ -923,22 +987,9 @@ theorem MaterialGridReturn.normalized_fourth_tensor_of_modes
       (0 : Fin 2) 2 s hs width small (by decide) (fun bad ↦ by omega) many loss
   obtain ⟨O₁,f₁,op₁,h₁,target,j₁,p₁⟩ := primary coarse (Or.inl rfl) a z hz
   obtain ⟨O₂,f₂,op₂,h₂,_,j₂,p₂⟩ := readB coarse (Or.inl rfl) a z hz
-  have tariff := (rawCost.physicalAtlasPrices_spec L r m).2.2 (1 : Fin 2) (2 : Fin 3)
-  obtain ⟨O₃,f₃,op₃,h₃,_,j₃,modePaid⟩ :=
-    t.returned_velocity_mode_window j β basis r m d R Q (nativeGridCountRate ι n) P site phase wave
-      U B U (1 : Fin 2) (2 : Fin 3) width small (by decide) coarse (Or.inl rfl)
-      (fun l ↦ (geometry l).1) (fun l ↦ (geometry l).2.1) (fun l ↦ by
-        let D := t.words l
-        change materialIntegerPhase D.label (L.phase D.source) (L.wavelength D.source) =
-          materialIntegerPhase D.label D.phase D.wavelength
-        rw [(geometry l).2.2.1,(geometry l).2.2.2])
-      (fun _ ↦ s.uses_source j β basis) many loss tariff a z hz
-  have dp : 0 < L.δ := Real.rpow_pos_of_pos L.positive _
-  have zero : (Q.mean 1).Pays L.amplitude L.δ τ 2 0 :=
-    ⟨le_rfl,(Q.mean 1).value_nonneg L.positive.le dp.le _ _⟩
-  have p₃ : (book.2 2).Pays L.amplitude L.δ τ 2 (∑ l,f₃ l) := by
-    rw [prepaidGridBook_returned j β basis m d R Q (nativeGridCountRate ι n) (1 : Fin 2)]
-    simpa only [zero_add] using zero.add L.positive L.small dp (add_nonneg P.beta_pos.le P.eta_pos.le) modePaid
+  obtain ⟨O₃,f₃,op₃,h₃,_,j₃,p₃⟩ :=
+    cubic_mode_window j β basis site phase wave r m rawRates rawCost box U cover s t geometry
+      width small many loss coarse (Or.inl rfl) a z hz
   let O := (O₁ ∩ O₂) ∩ O₃
   have opened : IsOpen O := (op₁.inter op₂).inter op₃
   have hit : z ∈ O := ⟨⟨h₁,h₂⟩,h₃⟩
@@ -1496,6 +1547,7 @@ end FiniteMenu
 #print axioms exists_selected_material_grid_stage
 #print axioms exists_selected_history_with_zero_cubic_mean
 #print axioms exists_selected_history_with_zero_cubic_mean_and_geometry
+#print axioms MaterialGridReturn.observed_of_zero_cubic_mean
 #print axioms MaterialGridReturn.normalized_fourth_at_coarse_width
 #print axioms MaterialGridReturn.normalized_fourth_tensor_at_coarse_width
 #print axioms MaterialGridReturn.normalized_fourth_tensor_regular
