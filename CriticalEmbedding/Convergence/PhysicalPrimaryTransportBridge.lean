@@ -3841,6 +3841,128 @@ theorem exists_ordinary_pivot_outer_metric_jets {P₀ : Type*} [NormedAddCommGro
   have total := ForcingJet.add op inside principal (ForcingJet.scale op inside 2 applied)
   simpa only [abs_of_pos (by norm_num : (0:ℝ)<2)] using total
 
+/-- Transport the normal chart to the attained reference while retaining its
+stress coordinates, metric, forcing and support. Only the physical material
+row and its normal frame are replaced by the ones certified at that reference. -/
+def PhysicalSourceRowGeometry.transportMeanChart {oldF : M → E (criticalDim n)} {oldμ : ℝ}
+    (template : NormalMeanChart S k oldF e oldμ) (frame : E n → E k →L[ℝ] E (criticalDim n))
+    (str : E n → E k →L[ℝ] E k) (O Z : Set (E n)) (op : IsOpen O) (sub : O⊆template.domain)
+    (covered : template.support⊆O) {ell Δ cG G₀ R₀ R_B F₀ E₀ : ℝ} {N : ℕ}
+    (geo : PhysicalSourceRowGeometry template.stress μ (F ∘ (e.symm : E n → M)) frame str O Z ell Δ N cG G₀ R₀ R_B F₀ E₀) :
+    NormalMeanChart S k F e μ where
+  domain := O
+  openDomain := op
+  inside := sub.trans template.inside
+  support := template.support
+  compact := template.compact
+  buffered := covered
+  stress := template.stress
+  metric := template.metric
+  row := physicalMaterialShapeRow template.stress μ (F ∘ (e.symm : E n → M)) frame str
+  frame := fun y => (frame y).comp (str y)
+  forcing := template.forcing
+  metricSmooth := template.metricSmooth.mono sub
+  rowSmooth := geo.rowSmooth
+  frameSmooth := geo.frameSmooth.clm_comp geo.strengthSmooth
+  forcingSmooth := template.forcingSmooth.mono sub
+  positive := fun x hx => template.positive x (sub hx)
+  onto := geo.onto
+  vanishes := fun x hx => template.vanishes x (sub hx)
+  normal := geo.normal
+  shape := geo.reading
+
+/-- Both the ordinary material estimate and its placed comparison are read
+on the transported chart of the same site. The true forward material supplies
+its chart and its entire reconstructed position in these coordinates. -/
+theorem exists_transported_pivot_joint_projection {ι P₀ : Type*} [Fintype ι] [NormedAddCommGroup P₀]
+    [NormedSpace ℝ P₀] {oldF : M → E (criticalDim n)} {oldμ : ℝ}
+    (site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M) (i : ι) (template : NormalMeanChart S k oldF (site.chart i) oldμ)
+    (frame : E n → E k →L[ℝ] E (criticalDim n)) (str : E n → E k →L[ℝ] E k)
+    (O Z₀ : Set (E n)) (op : IsOpen O) (sub : O⊆template.domain) (covered : template.support⊆O)
+    {ell Δ cG G₀ R₀ R_B F₀ E₀ : ℝ} {Ngeo : ℕ}
+    (geo : PhysicalSourceRowGeometry template.stress site.slope (site.G ∘ ((site.chart i).symm : E n → M))
+      frame str O Z₀ ell Δ Ngeo cG G₀ R₀ R_B F₀ E₀)
+    (order J N : ℕ) (α : ℝ) (hm : 0<site.slope)
+    (K Ω : Set P₀) (ck : IsCompact K) (ko : K⊆Ω) (H : P₀ → Matrix (Fin n) (Fin n) ℂ)
+    (ξ : P₀ → StrongDual ℝ (E n)) (fs : List (P₀ → Fin n → MvPolynomial (Fin n) ℂ))
+    (sH : ∀ a l,ContDiffOn ℝ ∞ (fun p => H p a l) Ω) (sξ : ContDiffOn ℝ ∞ ξ Ω)
+    (sc : ∀ f∈fs,SmoothColumnOn Ω f) (symm : ∀ p∈Ω,(H p).transpose=H p)
+    (pd : ∀ p∈Ω,(phaseImaginaryWeight (H p)).PosDef) (χ : E n → ℝ) (compact : HasCompactSupport χ)
+    (smooth : ContDiff ℝ ∞ χ) (one : ∀ y : E n,‖y‖<1 → χ y=1) :
+    let G := site.G ∘ ((site.chart i).symm : E n → M)
+    let D := PhysicalSourceRowGeometry.transportMeanChart template frame str O Z₀ op sub covered geo
+    PhysicalShapeRowSource site.slope α G frame str O →
+    ∃ C amp cut tail : ℝ, 0<C ∧ 0≤amp ∧ 0≤cut ∧ 0≤tail ∧ ∀ p (hp : p∈K) (z : E n) (hz : z∈O)
+      (b₀ : Fin 2 → StrongDual ℝ (E n)) (l : Fin 2 → S)
+      (sample : NativePhysicalSampleAt template.stress (template.metric z) e₀.toBasis (D.row z) (fderiv ℝ D.row z) (ξ p) b₀ l (H p))
+      (basis : Module.Basis κ ℝ (D.row z).ker), Module.finrank ℝ (D.row z).ker=n →
+      Module.finrank ℝ (mixedStressPencil template.stress (D.row z) (ξ p)).ker=2 →
+      let pair := nativePhysicalPair template.stress (template.metric z) e₀.toBasis (D.row z) (fderiv ℝ D.row z) (ξ p) b₀ l
+      let Z := sqrtWeightedColumns (phaseImaginaryWeight (H p)) pair.1
+      let rows := materialKernelRows D z basis
+      let L : Matrix (Fin 2) κ ℂ := fun i a => (actualLeftCoordinates (D.row z) basis l (fun i => (sample.2.1 i).1) i a:ℂ)
+      let B := nativeRightColumn b₀
+      let T := physicalStressArrays template.stress G rows (ξ p)
+      let M₀ := Complex.I • T.carrier z
+      let W := physicalCoframe (H p) (symm p (ko hp)) (pd p (ko hp))
+      let H' := whitenedHessian (H p)
+      let ξ' := (ξ p).comp W.symm.toContinuousLinearMap
+      let P := (T.inCoframe W (nativeRoot (H p))).operators 1 H' (W z)
+      ∀ (probe : Matrix κ₀ κ ℂ) (cols : Matrix (Fin n) κ₀ ℂ), (probe*M₀*cols).det≠0 → n≤Fintype.card κ₀+2 →
+      (∀ u≤3*order+n,∀ v≤3*order+n,((u:ℝ)+1)*spectralPlus (gramCross Z) (gramDet Z)+
+        ((v:ℝ)+1)*spectralMinus (gramCross Z) (gramDet Z)≠0) →
+      let vs := transportCoefficients P M₀ L B 1 (realMatrixC (nativeRoot (H p))*pair.1) order (pivotComplement probe cols M₀)
+      ∃ U : Set (E n), IsOpen U ∧ z∈U ∧ U⊆O ∧ ∀ A⊆U, IsCompact A →
+      ∃ C₀ P₁ : ℝ, 0≤C₀ ∧ 0≤P₁ ∧ ∀ x : E n, ∀ (v d b : Pos), (b:ℝ)≤1 → (d:ℝ)≤b → (v:ℝ)≤(d:ℝ)^2 →
+        (∀ t∈Icc (0:ℝ) 1,z+t • (x-z)∈A) → fs.map (fun f => f p)=normalizeHistory ((b:ℝ):ℂ) vs →
+        ∀ ρ∈Icc (0:ℝ) 1, ∀ η : E n → ℝ, ∀ forward : PositiveForwardMaterial site i template.stress site.slope G frame str
+          (H p) (symm p (ko hp)) (pd p (ko hp)) (ξ p) vs χ η ρ z d,
+        let node := forward.placed.spatialSite
+        let cov := covectorChannel false (pulledPrimary (H p) (symm p (ko hp)) (pd p (ko hp)) (ξ p) z d vs)
+        let θ := observationCut χ z d ρ
+        let V := reconstructedPosition template.stress site.slope G cov frame str
+        let y₀ := primaryNormalized 1 (W z) d (W x)
+        let cost := (max 1 ‖W.toContinuousLinearMap‖)^J*
+          physicalPrimaryStressPrice J order 1 H' ξ' (W z) (W x) d v b C C₀ (amp*(1+‖y₀‖)^(3*order+1))
+        ∀ u w : E n, let t := template.stress.symm (symmetricSquareProduct (E n) u w)
+        let price := (2:ℝ)^J*cut*(2*∑ _a : κ,(2:ℝ)^J*(‖t‖*P₁)*cost)+2*(‖t‖*(tail*((d:ℝ)^2*ρ^(N+1))))
+        ForcingJet J v U {x} (fun y => θ y*(site.slope⁻¹*incrementsCoordinateMetricVariation G V y u w)+
+          2*cutoffStress template.stress θ cov y t) price ∧
+        ForcingJet J v U {x} (fun y => node.sourceProjection site.reference site.σ u w y+
+          site.slope⁻¹*incrementsCoordinateMetricVariation G ((fun a => θ a • V a)-node.localReal) y u w) price := by
+  classical
+  intro G D shape
+  let idStrength := fun _ : E n => ContinuousLinearMap.id ℝ (E k)
+  have trueShape : PhysicalShapeRowSource site.slope α G D.frame idStrength D.domain :=
+    ⟨shape.positive,shape.regular,shape.floor⟩
+  obtain ⟨C,amp,cut,tail,hC,ha,hcut,ht,source⟩ := exists_ordinary_pivot_outer_metric_jets
+    (κ:=κ) (κ₀:=κ₀) D order J N α hm K Ω ck ko H ξ fs sH sξ sc symm pd χ compact smooth one trueShape geo.immersion
+  refine ⟨C,amp,cut,tail,hC,ha,hcut,ht,?_⟩
+  intro p hp z hz b₀ l sample basis dim ordinary pair Z rows L B T M₀ W H' ξ' P probe cols unit card reserve vs
+  obtain ⟨U,opU,zu,uO,localPrice⟩ := source p hp z hz b₀ l sample basis dim ordinary probe cols unit card reserve
+  refine ⟨U,opU,zu,uO,?_⟩
+  intro A aU compactA
+  obtain ⟨C₀,P₁,h₀,h₁,table⟩ := localPrice A aU compactA
+  refine ⟨C₀,P₁,h₀,h₁,?_⟩
+  intro x v d b b1 db fast segment same ρ hr η forward node cov θ V y₀ cost u w t price
+  have original : ForcingJet J v U {x} (fun y => θ y*(site.slope⁻¹*incrementsCoordinateMetricVariation G V y u w)+
+      2*cutoffStress template.stress θ cov y t) price :=
+    table x v d b b1 db fast segment same ρ hr u w
+  refine ⟨original,?_⟩
+  have atOne := segment 1 (by simp)
+  have xU : x∈U := aU (by simpa only [one_smul,show z+(x-z)=x by abel] using atOne)
+  have chart : node.chart=site.chart i := congrArg site.chart forward.source
+  have target : O⊆node.chart.target := by rw [chart]; exact sub.trans template.inside
+  have normalized : (site.scale:ℝ)⁻¹ • (site.reference ∘ (node.chart.symm : E n → M))=G := by rw [chart]; rfl
+  have joint := fixedGaussian_joint_cutoff_projection node site.reference site.smooth site.scale site.slope hm template.stress
+    frame str α O op target θ cov (observationCut_smooth χ smooth z d ρ).contDiffOn
+    (covectorChannel_smooth false _ (pulledPrimary_smooth (H p) (symm p (ko hp)) (pd p (ko hp)) (ξ p) z d vs)).contDiffOn
+    geo.frameSmooth geo.strengthSmooth
+  dsimp only at joint
+  rw [normalized] at joint
+  exact ForcingJet.congr opU (singleton_subset_iff.mpr xU) original
+    (fun y hy => joint shape geo.immersion geo.normal forward.realField y (uO hy) u w)
+
 end OrdinaryPivot
 
 private theorem primary_undo_rotation (θ a b p q g h : ℝ)
@@ -5043,7 +5165,7 @@ theorem metricRowRightInverse_riesz_eq_freeGram (B : S →L[ℝ] Nm) (surj : Sur
   rw [value]
   exact congrArg A (unit.bijective.1 (gv.trans (unit.self_apply_inverse u).symm))
 
-private theorem primary_material_row_jet (j : S ≃ₗ[ℝ] SymmetricSquare X)
+theorem primary_material_row_jet (j : S ≃ₗ[ℝ] SymmetricSquare X)
     {μ cG G₀ R₀ R_B F₀ E₀ B₀ : ℝ} {N : ℕ} {b : Pos} {G : X → Y}
     {frame : X → Nm →L[ℝ] Y} {strength : X → Nm →L[ℝ] Nm} {Ω Z : Set X}
     (geo : PhysicalSourceRowGeometry j μ G frame strength Ω Z b b N cG G₀ R₀ R_B F₀ E₀)
@@ -5088,6 +5210,8 @@ private theorem primary_material_row_jet (j : S ≃ₗ[ℝ] SymmetricSquare X)
     _ ≤ ‖A‖ * (R₀ * (b : ℝ)) := mul_le_mul_of_nonneg_left (geo.rows d (by omega) hd x hx) (norm_nonneg A)
     _ ≤ ‖A‖ * R₀ := mul_le_mul_of_nonneg_left (mul_le_of_le_one_right hR b1) (norm_nonneg A)
     _ ≤ _ := le_add_of_nonneg_left hB
+
+#print axioms primary_material_row_jet
 
 /-- Buy a jet of the actual material normal synthesis before the width and
 comparison are selected. The extra price `B₀` is only for the undifferentiated
