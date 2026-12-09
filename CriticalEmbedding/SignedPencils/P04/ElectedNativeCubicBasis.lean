@@ -50,7 +50,7 @@ theorem exists_native_target_reading_elected_stresses {r : ℕ} (j : S ≃ₗ[�
     rw [Pi.basisFun_apply,Fintype.linearCombination_apply_single,one_smul]
   refine ⟨reciprocalStressBasis L,?_⟩
   intro k
-  rw [reciprocalStressBasis_row,hL]
+  rewrite [reciprocalStressBasis_row,hL]
   rfl
 
 private theorem native_center_at_actual_rows
