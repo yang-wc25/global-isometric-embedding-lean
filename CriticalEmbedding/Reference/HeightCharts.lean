@@ -270,7 +270,7 @@ open Bundle Manifold Metric
 open scoped Bundle ContDiff ENNReal Manifold
 
 /-- The prescribed smooth source metric defines the distance on each component.
-A compact Hausdorff manifold and one smooth injective immersion admit both
+A compact Hausdorff manifold and one smooth injective immersion have both
 height reserves, including for empty and disconnected sources (TeX 223–231).
 The constants apply to the supplied height map itself. -/
 theorem exists_heightMargins_of_injective_immersion

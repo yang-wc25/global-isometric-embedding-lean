@@ -1,3 +1,4 @@
+import Mathlib.LinearAlgebra.Determinant
 import CriticalEmbedding.Reference.GraphSeed
 import CriticalEmbedding.Reference.Checks.Estimates
 import GlobalEmbedding.Paper.PositiveRootOrthonormalization
@@ -337,7 +338,7 @@ theorem normal_projection_pole_jets {X Y : Type*}
   have hproj : ∀ᶠ y in 𝓝 x, ((ℝ ∙ N y)ᗮ).starProjection a = w y := by
     filter_upwards [hunit] with y hy
     rw [Submodule.starProjection_orthogonal_val, Submodule.starProjection_unit_singleton ℝ hy,
-      real_inner_comm (N y) a]
+      real_inner_comm a (N y)]
   have hnx := hunit.self_of_nhds
   have hzeros : w x = 0 ↔ N x = a ∨ N x = -a := by
     constructor
@@ -376,7 +377,10 @@ theorem normal_projection_pole_jets {X Y : Type*}
     have hvalue : inner ℝ a (N x) = t := by
       rw [hx, real_inner_smul_right, real_inner_self_eq_norm_sq, ha]
       ring
-    simpa only [w, Pi.smul_apply, hvalue, ContinuousLinearMap.zero_smulRight, add_zero]
+    have hprod : ((fun y ↦ inner ℝ a (N y)) • N) = (fun y ↦ inner ℝ a (N y) • N y) := by
+      funext y
+      rfl
+    simpa only [w, hprod, hvalue, ContinuousLinearMap.zero_smulRight, add_zero]
       using (hφ.smul hN).const_sub a
   refine ⟨hproj, hzeros, ?_, ?_⟩
   · intro hx
@@ -467,6 +471,86 @@ theorem stableNormalBubble_projection_two_regular_zeros {n : ℕ}
     rw [hder]
     exact hm.symm ▸ hin (-a) (by simpa only [norm_neg] using ha)
 
+open Filter Topology in
+/-- Use the same ordered disk and stabilized coordinates at both simple zeros.
+The augmented derivative of the projected section at the negative pole has
+determinant equal to that at the positive pole times the parity of the disk
+dimension. The last column in each determinant is the actual moving unit. -/
+theorem stableNormalBubble_pole_determinants {n : ℕ}
+    (Q : E n ≃ₗᵢ[ℝ] E n) (e : E 1) (he : ‖e‖ = 1) (a : E n) (ha : ‖a‖ = 1) :
+    let N := stableNormalBubble Q e
+    let C := (graphConcat n 1).symm
+    let W (x : E n) := C (((ℝ ∙ N x)ᗮ).starProjection (graphLeft n 1 a))
+    let D (x : E n) := (fderiv ℝ W x).toLinearMap.coprod
+      ((innerSL ℝ e).smulRight (C (N x))).toLinearMap
+    (D (Q.symm (-a))).det = (-1 : ℝ)^n * (D (Q.symm a)).det := by
+  intro N C W D
+  let b := stableNormalBubbleCoordinates Q
+  let u (x : E n) := ((b x).1, (b x).2 • e)
+  let β (x : E n) := inner ℝ a (b x).1
+  let p := Q.symm a
+  let R : E n →L[ℝ] E n := (-1 : ℝ) • ContinuousLinearMap.id ℝ (E n)
+  let J := R.prodMap (ContinuousLinearMap.id ℝ (E 1))
+  have hN (x : E n) : C (N x) = u x := (graphConcat n 1).symm_apply_apply _
+  have hA : C (graphLeft n 1 a) = (a, 0) := (graphConcat n 1).symm_apply_apply _
+  have hnorm (x : E n) : ‖N x‖ = 1 := stableNormalBubble_unit Q e he x
+  have hW (x : E n) : W x = (a, 0) - β x • u x := by
+    change C (((ℝ ∙ N x)ᗮ).starProjection (graphLeft n 1 a)) = _
+    have hβ : inner ℝ (N x) (graphLeft n 1 a) = β x := by
+      change inner ℝ (graphConcat n 1 (u x)) (graphConcat n 1 (a, 0)) = _
+      rw [graphConcat_inner, inner_zero_right, add_zero, real_inner_comm]
+    rw [Submodule.starProjection_orthogonal_val, Submodule.starProjection_unit_singleton ℝ (hnorm x),
+      hβ, map_sub, map_smul, hN, hA]
+  have hb : ContDiff ℝ ∞ b := stableNormalBubbleCoordinates_smooth Q
+  have hu : ContDiff ℝ ∞ u := hb.fst.prodMk (hb.snd.smul contDiff_const)
+  have hβs : ContDiff ℝ ∞ β := contDiff_const.inner ℝ hb.fst
+  have hWs : ContDiff ℝ ∞ W := by
+    rw [show W = (fun x ↦ (a, 0) - β x • u x) from funext hW]
+    exact contDiff_const.sub (hβs.smul hu)
+  have huNeg (x : E n) (hx : ‖x‖ ≤ 2) : u (-x) = J (u x) := by
+    have hneg : ‖-x‖ ≤ 2 := by simpa only [norm_neg] using hx
+    change ((b (-x)).1, (b (-x)).2 • e) = ((-1 : ℝ) • (b x).1, (b x).2 • e)
+    simp [b, stableNormalBubbleCoordinates, stableNormalCutoff_one hx, stableNormalCutoff_one hneg]
+  have hJA : J (a, 0) = -(a, 0) := by
+    change ((-1 : ℝ) • a, (0 : E 1)) = -(a, 0)
+    simp
+  have hWNeg (x : E n) (hx : ‖x‖ ≤ 2) : W (-x) = -J (W x) := by
+    have hh := congrArg Prod.fst (huNeg x hx)
+    change (b (-x)).1 = (-1 : ℝ) • (b x).1 at hh
+    have hβn : β (-x) = -β x := by
+      change inner ℝ a (b (-x)).1 = -inner ℝ a (b x).1
+      rw [hh, real_inner_smul_right, neg_one_mul]
+    rw [hW, hW, hβn, huNeg x hx, map_sub, map_smul, hJA, neg_smul, sub_neg_eq_add,
+      neg_sub, sub_neg_eq_add, add_comm]
+  have hp : ‖p‖ < 2 := by rw [show ‖p‖ = ‖a‖ from Q.symm.norm_map a, ha]; norm_num
+  have hgerm : W ∘ R =ᶠ[𝓝 p] (-J) ∘ W := by
+    filter_upwards [continuous_norm.continuousAt.eventually_lt_const hp] with y hy
+    change W ((-1 : ℝ) • y) = -J (W y)
+    rw [neg_one_smul]
+    exact hWNeg y hy.le
+  have hRs (x : E n) : R x = -x := neg_one_smul _ _
+  have hd := hgerm.fderiv_eq (𝕜 := ℝ)
+  rw [fderiv_comp p ((hWs.differentiable (by simp)).differentiableAt) R.differentiableAt,
+    fderiv_comp p (-J).differentiableAt ((hWs.differentiable (by simp)).differentiableAt),
+    R.fderiv, (-J).fderiv, hRs] at hd
+  have hDNeg (v : E n) : fderiv ℝ W (-p) v = J (fderiv ℝ W p v) := by
+    have hv := DFunLike.congr_fun hd v
+    change fderiv ℝ W (-p) (R v) = -J (fderiv ℝ W p v) at hv
+    rwa [hRs, map_neg, neg_inj] at hv
+  have hD : D (-p) = J.toLinearMap.comp (D p) := by
+    apply LinearMap.ext
+    rintro ⟨v, t⟩
+    change fderiv ℝ W (-p) v + inner ℝ e t • C (N (-p)) =
+      J (fderiv ℝ W p v + inner ℝ e t • C (N p))
+    rw [hN, hN, hDNeg, huNeg p hp.le, map_add, map_smul]
+  have hdet : J.toLinearMap.det = (-1 : ℝ)^n := by
+    change LinearMap.det (((-1 : ℝ) • (LinearMap.id : E n →ₗ[ℝ] E n)).prodMap
+      (LinearMap.id : E 1 →ₗ[ℝ] E 1)) = _
+    rw [LinearMap.det_prodMap, LinearMap.det_smul, LinearMap.det_id, LinearMap.det_id]
+    simp
+  change (D (Q.symm (-a))).det = (-1 : ℝ)^n * (D p).det
+  rw [map_neg, hD, LinearMap.det_comp, hdet]
+
 end CriticalEmbedding.Reference
 
 namespace CriticalEmbedding.Reference
@@ -541,7 +625,7 @@ theorem smoothNonzeroExtension_eqOn {n q : ℕ} {f : E n → E q}
     (hf : Continuous f) (away : ∀ x, f x ≠ 0) {S U : Set (E n)}
     (closed : IsClosed S) (collar : U ∈ 𝓝ˢ S) (smooth : ContDiffOn ℝ ∞ f U) :
     ∃ g : E n → E q, ContDiff ℝ ∞ g ∧ EqOn g f S ∧ ∀ x, g x ≠ 0 := by
-  obtain ⟨g, hg, close, agree, _⟩ := hf.exists_contDiff_approx_and_eqOn ∞ hf.norm
+  obtain ⟨g, hg, close, agree, _⟩ := hf.exists_contDiff_approx_and_eqOn (⊤ : ℕ∞) hf.norm
     (fun x => norm_pos_iff.mpr (away x)) closed collar smooth
   refine ⟨g, hg, agree, ?_⟩
   intro x hx
@@ -650,5 +734,67 @@ theorem smoothNonzeroDiskReplacement {n q : ℕ} {f : E n → E q}
   refine ⟨g,reg,?_,avoid⟩
   intro x hx
   exact (same hx).trans (agree ((by norm_num : (1:ℝ)<2).trans_le hx))
+
+end CriticalEmbedding.Reference
+
+namespace CriticalEmbedding.Reference
+open Filter Metric
+open scoped Topology
+
+/-- On a sufficiently small sphere around any simple zero, the actual
+nonzero section is homotopic in the punctured fiber to its Jacobian.
+The inverse Jacobian identifies the section with the identity plus an
+error of at most half the radius, uniformly over the interpolation. -/
+theorem simpleZero_sphereHomotopy {n : ℕ} {f : E n → E n} (cont : Continuous f)
+    (p : E n) (zero : f p = 0) (A : E n ≃L[ℝ] E n)
+    (deriv : HasFDerivAt f A.toContinuousLinearMap p) :
+    ∃ r : ℝ, 0 < r ∧ ∃ L F : C(sphere (0 : E n) r, {v : E n // v ≠ 0}),
+      (∀ z, (L z).1 = A z.1) ∧ (∀ z, (F z).1 = f (p+z.1)) ∧
+        Nonempty (L.Homotopy F) := by
+  have compD := A.symm.toContinuousLinearMap.hasFDerivAt.comp p deriv
+  have idD : A.symm.toContinuousLinearMap.comp A.toContinuousLinearMap =
+      ContinuousLinearMap.id ℝ (E n) := by ext z; simp
+  rw [idD] at compD
+  have half := (hasFDerivAt_iff_isLittleO_nhds_zero.mp compD).bound
+    (show (0:ℝ) < 1/2 by norm_num)
+  obtain ⟨R, Rpos, close⟩ := Metric.mem_nhds_iff.mp half
+  let r := R/2
+  have rpos : 0 < r := half_pos Rpos
+  have rlt : r < R := half_lt_self Rpos
+  have radius (z : sphere (0:E n) r) : ‖z.1‖ = r := by
+    simpa only [mem_sphere,dist_zero_right] using z.2
+  let path := fun v : ℝ × E n => A (v.2 + v.1 • (A.symm (f (p + v.2)) - v.2))
+  have path_cont : Continuous path := by
+    apply A.continuous.comp
+    exact continuous_snd.add (continuous_fst.smul
+      ((A.symm.continuous.comp (cont.comp (continuous_const.add continuous_snd))).sub continuous_snd))
+  have avoids (t : Set.Icc (0:ℝ) 1) (z : sphere (0:E n) r) : path (t.1,z.1) ≠ 0 := by
+    have hz : z.1 ∈ ball (0:E n) R := by simpa [mem_ball, dist_zero_right, radius z] using rlt
+    have bound : ‖A.symm (f (p+z.1)) - z.1‖ ≤ 1/2*‖z.1‖ := by
+      simpa only [Function.comp_apply,zero,map_zero,sub_zero,ContinuousLinearMap.id_apply] using close hz
+    intro van
+    have van' : z.1 + t.1 • (A.symm (f (p+z.1)) - z.1) = 0 := A.injective (van.trans A.map_zero.symm)
+    have neg : z.1 = -(t.1 • (A.symm (f (p+z.1)) - z.1)) := by
+      rw [← zero_sub (t.1 • (A.symm (f (p+z.1)) - z.1)), ← van', add_sub_cancel_right]
+    have hle : ‖z.1‖ ≤ ‖A.symm (f (p+z.1)) - z.1‖ := calc
+      ‖z.1‖ = ‖t.1 • (A.symm (f (p+z.1)) - z.1)‖ := (congrArg norm neg).trans (norm_neg _)
+      _ = t.1 * ‖A.symm (f (p+z.1)) - z.1‖ := by rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg t.2.1]
+      _ ≤ _ := mul_le_of_le_one_left (norm_nonneg _) t.2.2
+    rw [radius z] at hle bound
+    linarith
+  let H : C(Set.Icc (0:ℝ) 1 × sphere (0:E n) r, {v : E n // v ≠ 0}) :=
+    ⟨fun x => ⟨path (x.1.1,x.2.1), avoids x.1 x.2⟩,
+      (path_cont.comp ((continuous_subtype_val.comp continuous_fst).prodMk
+        (continuous_subtype_val.comp continuous_snd))).subtype_mk _⟩
+  let L := H.comp ((ContinuousMap.const (sphere (0:E n) r) (0 : Set.Icc (0:ℝ) 1)).prodMk (ContinuousMap.id _))
+  let F := H.comp ((ContinuousMap.const (sphere (0:E n) r) (1 : Set.Icc (0:ℝ) 1)).prodMk (ContinuousMap.id _))
+  refine ⟨r,rpos,L,F,?_,?_,⟨{ toContinuousMap := H, map_zero_left := fun _ => rfl,
+    map_one_left := fun _ => rfl }⟩⟩
+  · intro z
+    change A (z.1 + (0:ℝ) • (A.symm (f (p+z.1)) - z.1)) = A z.1
+    simp
+  · intro z
+    change A (z.1 + (1:ℝ) • (A.symm (f (p+z.1)) - z.1)) = f (p+z.1)
+    rw [one_smul,add_comm,sub_add_cancel,A.apply_symm_apply]
 
 end CriticalEmbedding.Reference

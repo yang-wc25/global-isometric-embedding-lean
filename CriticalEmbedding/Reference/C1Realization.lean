@@ -567,7 +567,7 @@ theorem even_normal_zeros_on_clopen_of_selfTransverse_immersion
   have ht₂ : t < ε₂ := (half_lt_self (lt_min hε₁ hε₂)).trans_le (min_le_right _ _)
   let G (z : M × M) := f z.2-(f z.1+t • s z.1)
   have hG : ContMDiff (I.prod I) 𝓘(ℝ, E (2*n)) ∞ G :=
-    (hf.comp contMDiff_snd).sub ((hf.add (contMDiff_const.smul hs)).comp contMDiff_fst)
+    (hf.comp contMDiff_snd).sub ((hf.add ((show ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun _ : M ↦ t) from contMDiff_const).smul hs)).comp contMDiff_fst)
   have hdim : Module.finrank ℝ (E n × E n) = Module.finrank ℝ (E (2*n)) := by
     simp [Module.finrank_prod, two_mul]
   have htarget : 0 < Module.finrank ℝ (E (2*n)) := by

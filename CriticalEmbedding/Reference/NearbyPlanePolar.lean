@@ -276,7 +276,7 @@ theorem exists_transverse_pushoff_scale {n : ℕ} {M : Type*}
         change t • (mvfderiv I s x (t⁻¹ • v)) = _
         rw [map_smul, smul_smul, mul_inv_cancel₀ ht.ne', one_smul] <;> rfl
     exact normal_pushoff_mvfderiv_surjective_on_diagonal f (t • s) hf
-      (contMDiff_const.smul hs) x hscaled
+      ((show ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun _ : M ↦ t) from contMDiff_const).smul hs) x hscaled
   · have htV : t ∈ V := hball (by simpa [Real.dist_eq, abs_of_pos ht] using hte)
     have he := hVW (show (t, (x, y)) ∈ V ×ˢ W from ⟨htV, hKW hxy⟩)
     exact (hiff t (x, y)).mp (he.resolve_left (fun hh ↦ hh hz))
