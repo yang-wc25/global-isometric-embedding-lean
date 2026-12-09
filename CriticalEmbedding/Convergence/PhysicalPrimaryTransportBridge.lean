@@ -2371,6 +2371,267 @@ theorem markedReceiverRow_moving_lowered_taylor_jets
 
 end WeightedMarkedTaylor
 
+section LoweredCarrier
+
+open PrimaryGaussianTransport SignedPencils.P04 Matrix MvPolynomial
+
+private theorem primaryTaylor_kernel_vector {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (H : Matrix (Fin n) (Fin n) ℂ) (ξ : StrongDual ℝ X) (χ : X → ℝ)
+    (compact : HasCompactSupport χ) (smooth : ContDiff ℝ ∞ χ) (e : Fin n → ℕ)
+    (z : X) (d v : Pos) (ρ mass : ℝ) (hm : 0 ≤ mass) (J N : ℕ) (O Z : Set X)
+    (op : IsOpen O) (seen : Z ⊆ O) (read : ℂ →L[ℝ] ℝ) (contract : ‖read‖ ≤ 1)
+    (g : X → V) (sg : ContDiffOn ℝ ∞ g O) (A B : ℝ) (hA : 0 ≤ A) (hB : 0 ≤ B) :
+    let offset := primaryOffset z d
+    let kernel := fun y => primaryCarrier H ξ z d y * primaryTaylor_cutMonomial χ e (ρ,offset y)
+    (∀ x ∈ Z, ForcingJet J v univ {x} kernel (A/(1+‖offset x‖)^N)) →
+    (∀ x ∈ Z, ρ • offset x ∈ tsupport χ → ForcingJet J v O {x} g (B*(1+‖offset x‖)^N)) →
+    ForcingJet J v O Z (fun y => mass • (read (kernel y) • g y)) (mass*((2:ℝ)^J*A*B)) := by
+  intro offset kernel carrier original
+  have sk : ContDiff ℝ ∞ kernel := (primaryCarrier_smooth ..).mul
+    ((primaryTaylor_cutMonomial_growth χ compact smooth e).1.comp
+      (contDiff_const.prodMk (by unfold primaryOffset; fun_prop)))
+  have sm := ((read.contDiff.comp sk).contDiffOn.smul sg).const_smul mass
+  refine ⟨sm,sm.of_le (by simp),by positivity,?_⟩
+  intro k hk x hx
+  by_cases live : ρ • offset x ∈ tsupport χ
+  · have on : ({x}:Set X) ⊆ O := singleton_subset_iff.mpr (seen hx)
+    have base := carrier x hx
+    have ker : ForcingJet J v O {x} kernel (A/(1+‖offset x‖)^N) :=
+      ⟨sk.contDiffOn,sk.contDiffOn.of_le (by simp),base.budget.2⟩
+    have realKer := (ForcingJet.linear op on read ker).increase
+      (mul_le_of_le_one_left ker.budget.2.1 contract)
+    have product := ForcingJet.bilinear op on (ContinuousLinearMap.lsmul ℝ ℝ)
+      ContinuousLinearMap.opNorm_lsmul_le realKer (original x hx live)
+    have total := ForcingJet.scale op on mass product
+    apply (total.budget.2.2 k hk x (mem_singleton x)).trans_eq
+    rw [abs_of_nonneg hm]
+    have nonzero : 1+‖offset x‖ ≠ 0 := by positivity
+    field_simp [nonzero] <;> ring
+  · have off : ∀ᶠ y in 𝓝 x, ρ • offset y ∉ tsupport χ := by
+      have dil : Continuous (fun y => ρ • offset y) := by unfold offset primaryOffset; fun_prop
+      exact dil.continuousAt.eventually ((isClosed_tsupport χ).isOpen_compl.mem_nhds live)
+    have zero : (fun y => mass • (read (kernel y) • g y)) =ᶠ[𝓝 x] (0 : X → V) := by
+      filter_upwards [off] with y hy
+      simp [kernel,primaryTaylor_cutMonomial,image_eq_zero_of_notMem_tsupport hy]
+    rw [(zero.iteratedFDeriv ℝ k).eq_of_nhds,iteratedFDeriv_fun_zero,Pi.zero_apply,norm_zero,mul_zero]
+    positivity
+
+/-- Multiply an actual marked term by its carrier, polynomial monomial, cutoff
+and original mass. The same moving lowering commutes with those scalar factors.
+The extra Gaussian moment absorbs the distance traversed on the physical segment. -/
+theorem markedReceiverRow_carrier_lowered_jets
+    {Z S τ : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [Fintype τ] {k : ℕ} (basis : Module.Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (μ : ℝ) (hm : 0 < μ) (G : X → Y) (frame : X → E k →L[ℝ] Y)
+    (strength : X → E k →L[ℝ] E k) (H : Z → Matrix (Fin n) (Fin n) ℂ) (ξ : Z → StrongDual ℝ X)
+    (col : Z → Fin n → MvPolynomial (Fin n) ℂ) (D : ℕ) (p : Z) (slot : Fin 3) (e : Fin n →₀ ℕ)
+    (rowRead kerRead : ℂ →L[ℝ] ℝ) (kr : ‖kerRead‖ ≤ 1) (b d v : Pos)
+    (db : (d:ℝ) ≤ b) (small : (b:ℝ) ≤ 1) (vd : (v:ℝ) ≤ d) (Q J : ℕ) (order : J ≤ Q)
+    (z : X) (O Z₀ : Set X) (op : IsOpen O) (seen : Z₀ ⊆ O) (sg : ContDiffOn ℝ ∞ G O)
+    (inj : ∀ y ∈ O, Injective (fderiv ℝ G y))
+    (normal : ∀ y ∈ O, ∀ a, frame y (strength y a) ∈ (LinearMap.range (fderiv ℝ G y).toLinearMap)ᗮ)
+    (χ : X → ℝ) (compact : HasCompactSupport χ) (sc : ContDiff ℝ ∞ χ) (ρ mass : ℝ) (hMass : 0 ≤ mass)
+    (A P W : ℝ) (hA : 0 ≤ A) (hP : 0 ≤ P) (hW : 0 ≤ W) :
+    let f := fun y => (WithLp.toLp 2 (fun a =>
+      rowRead ((markedReceiverRow basis j μ G frame strength H ξ col D a slot (p,y)).coeff e)) : Y)
+    let off := primaryOffset z d
+    let kernel := fun y => primaryCarrier (H p) (ξ p) z d y * primaryTaylor_cutMonomial χ (fun i => e i) (ρ,off y)
+    let term := fun y => mass • (kerRead (kernel y) • (f y-frechetTaylor f Q z (y-z)))
+    let h := (d:ℝ)/b
+    let B := W*h^(Q+1)
+    ContDiffOn ℝ ∞ f O →
+    (∀ x ∈ Z₀, ForcingJet J v univ {x} kernel (A/(1+‖off x‖)^(Q+2))) →
+    (∀ x ∈ Z₀, ρ • off x ∈ tsupport χ →
+      segment ℝ z x ⊆ O ∧ WeightedJetBound (Q+1) b (segment ℝ z x) f W ∧
+      ∀ y ∈ segment ℝ z x, ∀ k ≤ Q, (b:ℝ)^k*‖iteratedFDeriv ℝ k (μ⁻¹ • ShapeResponse.rawHessian G) y‖ ≤ P) →
+    ForcingJet J v O Z₀ term (mass*(2^J*A*B)) ∧
+    ForcingJet J v O Z₀ (primaryLowered G term) (mass*(2^J*A*((2^(Q+1)+2^Q)*(μ*P)*B))) := by
+  intro f off kernel term h B sf carrier table
+  let err := fun y => f y-frechetTaylor f Q z (y-z)
+  have poly : ContDiff ℝ ∞ (frechetTaylor f Q z) := by
+    unfold frechetTaylor
+    apply ContDiff.sum
+    intro k _
+    exact ((iteratedFDeriv ℝ k f z).contDiff.comp (contDiff_pi.mpr (fun _ => contDiff_id))).const_smul _
+  have se : ContDiffOn ℝ ∞ err O := sf.sub (poly.comp (contDiff_id.sub contDiff_const)).contDiffOn
+  have slower : ContDiffOn ℝ ∞ (primaryLowered G err) O :=
+    (primary_adjoint_eval.contDiff.comp_contDiffOn (sg.fderiv_of_isOpen op (by simp))).clm_apply se
+  have h0 : 0 ≤ h := div_nonneg d.property.le b.property.le
+  have b0 : 0 ≤ B := mul_nonneg hW (pow_nonneg h0 _)
+  have thin {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {x : X} {g : X → V} {T : ℝ}
+      (jet : ForcingJet Q d O {x} g T) : ForcingJet J v O {x} g T := by
+    refine ⟨jet.smooth,jet.smooth.of_le (by simp),jet.budget.2.1,?_⟩
+    intro k hk y hy
+    exact (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ v.property.le vd k) (norm_nonneg _)).trans
+      (jet.budget.2.2 k (hk.trans order) y hy)
+  have both (x : X) (hx : x ∈ Z₀) (live : ρ • off x ∈ tsupport χ) :
+      ForcingJet J v O {x} err (B*(1+‖off x‖)^(Q+2)) ∧
+      ForcingJet J v O {x} (primaryLowered G err) (((2^(Q+1)+2^Q)*(μ*P)*B)*(1+‖off x‖)^(Q+2)) := by
+    obtain ⟨track,rows,hess⟩ := table x hx live
+    have travel : (d:ℝ) • off x=x-z := by simp [off,primaryOffset,smul_smul,d.property.ne']
+    have atX : z+(d:ℝ) • off x=x := by rw [travel]; abel
+    have fields := markedReceiverRow_moving_lowered_taylor_jets basis j μ hm G frame strength H ξ col D p slot e
+      rowRead b d db Q z (off x) op sg inj normal P W hP
+    dsimp only at fields
+    rw [atX] at fields
+    obtain ⟨pos,lower⟩ := fields track sf rows hess
+    let U := 1+‖off x‖
+    have one : 1 ≤ U := by dsimp [U]; linarith [norm_nonneg (off x)]
+    have smallV : max 1 ‖off x‖ ≤ U := max_le one (by dsimp [U]; linarith)
+    have reach : max (b:ℝ) ‖x-z‖ ≤ U := by
+      apply max_le (small.trans one)
+      rw [← travel,norm_smul,Real.norm_of_nonneg d.property.le]
+      exact (mul_le_of_le_one_left (norm_nonneg _) (db.trans small)).trans
+        (by dsimp only [U]; linarith : ‖off x‖ ≤ U)
+    have high : (max 1 ‖off x‖)^(Q+1) ≤ U^(Q+1) :=
+      pow_le_pow_left₀ (zero_le_one.trans (le_max_left _ _)) smallV _
+    have top : U^(Q+1) ≤ U^(Q+2) := pow_le_pow_right₀ one (by omega)
+    constructor
+    · apply (thin pos).increase
+      change W*(h^(Q+1)*(max 1 ‖off x‖)^(Q+1)) ≤ B*U^(Q+2)
+      dsimp only [B]
+      rw [←mul_assoc]
+      exact mul_le_mul_of_nonneg_left (high.trans top) b0
+    · apply (thin lower).increase
+      calc
+        _ = ((2^(Q+1)+2^Q)*(μ*P)*B) * (max (b:ℝ) ‖x-z‖ * (max 1 ‖off x‖)^(Q+1)) := by dsimp only [h,B]; ring
+        _ ≤ ((2^(Q+1)+2^Q)*(μ*P)*B)*(U*U^(Q+1)) :=
+          mul_le_mul_of_nonneg_left (mul_le_mul reach high (by positivity) (zero_le_one.trans one)) (by positivity)
+        _ = _ := by rw [pow_succ U (Q+1)]; ring
+  constructor
+  · exact primaryTaylor_kernel_vector (H p) (ξ p) χ compact sc (fun i => e i) z d v ρ mass hMass J (Q+2)
+      O Z₀ op seen kerRead kr err se A B hA b0 carrier (fun x hx live => (both x hx live).1)
+  · have jet := primaryTaylor_kernel_vector (H p) (ξ p) χ compact sc (fun i => e i) z d v ρ mass hMass J
+      (Q+2) O Z₀ op seen kerRead kr (primaryLowered G err) slower A _ hA (by positivity) carrier
+      (fun x hx live => (both x hx live).2)
+    apply ForcingJet.congr op seen jet
+    intro y _
+    change (fderiv ℝ G y).adjoint (mass • (kerRead (kernel y) • err y)) = _
+    rw [map_smul,map_smul]
+
+end LoweredCarrier
+
+/-- The actual frozen node is projected in the native coordinates of its
+forward node. Only the lowered Taylor error loses a wavelength. The undifferentiated
+position pairs with the divided Hessian of the same reference. The annular
+variation and the forward projection keep their original signs and prices. -/
+theorem fixedGaussian_sourceProjection_of_lowered_taylor (S T : FixedGaussianSite n M)
+    (chart : T.chart = S.chart) (F : M → Y) (smooth : ContMDiff IM IY ∞ F)
+    (s : Pos) (μ : ℝ) (hμ : 0 < μ) (outer : X → Y) (u w : X) (m : ℕ) (ell δ : Pos)
+    (fast : (δ:ℝ) ≤ ell) (O Z : Set X) (op : IsOpen O) (seen : Z ⊆ O)
+    (target : O ⊆ S.chart.target) (L E₀ H annFee forwardFee : ℝ) :
+    let raw := F ∘ (S.chart.symm : X → M)
+    let G := (s:ℝ)⁻¹ • raw
+    let Δ := S.localReal-outer
+    let corr := outer-T.localReal
+    ForcingJet (m+1) ell O Z (primaryLowered G Δ) (μ*L) →
+    ForcingJet m δ O Z Δ E₀ →
+    ForcingJet m δ O Z (μ⁻¹ • ShapeResponse.rawHessian G) H →
+    ForcingJet m δ O Z (fun x => μ⁻¹*incrementsCoordinateMetricVariation G corr x u w) annFee →
+    ForcingJet m δ O Z (T.sourceProjection F ((s:ℝ)*μ) u w) forwardFee →
+    ForcingJet m δ O Z (S.sourceProjection F ((s:ℝ)*μ) u w)
+      (forwardFee+((2*(L/(ell:ℝ))+(2:ℝ)^(m+1)*H*E₀)*‖u‖*‖w‖+annFee)) := by
+  intro raw G Δ corr lower pos hess annular forward
+  let l := primaryLowered G Δ
+  have l₀ : 0 ≤ L := nonneg_of_mul_nonneg_right lower.budget.2.1 hμ
+  have scaled : ForcingJet (m+1) ell O Z (μ⁻¹ • l) L := by
+    apply (ForcingJet.scale op seen μ⁻¹ lower).increase
+    rw [abs_of_pos (inv_pos.mpr hμ),←mul_assoc,inv_mul_cancel₀ hμ.ne',one_mul]
+  have gradient : ForcingJet m ell O Z (fderiv ℝ (μ⁻¹ • l)) (L/(ell:ℝ)) := by
+    apply ForcingJet.derivative op scaled.smooth (div_nonneg l₀ ell.property.le)
+    intro k hk x hx
+    apply (le_div_iff₀ ell.property).mpr
+    calc
+      _ = (ell:ℝ)^(k+1)*‖iteratedFDeriv ℝ (k+1) (μ⁻¹ • l) x‖ := by rw [pow_succ]; ring
+      _ ≤ _ := scaled.budget.2.2 _ (Nat.succ_le_succ hk) x hx
+  have grad : ForcingJet m δ O Z (fderiv ℝ (μ⁻¹ • l)) (L/(ell:ℝ)) := by
+    simpa only [max_eq_left ((div_le_one ell.property).2 fast),one_pow,one_mul] using
+      gradient.change_width (v:=δ) (U':=O) (Z':=Z) (le_refl m) Subset.rfl Subset.rfl
+  have evaluate {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {f : X → X →L[ℝ] V} {B : ℝ}
+      (jet : ForcingJet m δ O Z f B) (v : X) : ForcingJet m δ O Z (fun x => f x v) (B*‖v‖) := by
+    let eval : (X →L[ℝ] V) →L[ℝ] V := ContinuousLinearMap.apply ℝ V v
+    have norm : ‖eval‖ ≤ ‖v‖ := ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
+      (fun a => (a.le_opNorm v).trans_eq (mul_comm _ _))
+    exact (ForcingJet.linear op seen eval jet).increase
+      ((mul_le_mul_of_nonneg_right norm jet.budget.2.1).trans_eq (mul_comm _ _))
+  have pair {g : X → X} {B : ℝ} (jet : ForcingJet m δ O Z g B) (v : X) :
+      ForcingJet m δ O Z (fun x => inner ℝ v (g x)) (‖v‖*B) := by
+    let read : X →L[ℝ] ℝ := innerSL ℝ v
+    have cost : ‖read‖ ≤ ‖v‖ := ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
+      (fun a => norm_inner_le_norm v a)
+    exact (ForcingJet.linear op seen read jet).increase (mul_le_mul_of_nonneg_right cost jet.budget.2.1)
+  let I : Y →L[ℝ] Y →L[ℝ] ℝ := innerSL ℝ
+  have contract : ‖I‖ ≤ 1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro v
+    rw [one_mul]
+    exact ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _) (fun a => norm_inner_le_norm v a)
+  have differential := ForcingJet.add op seen (pair (evaluate grad u) w) (pair (evaluate grad w) u)
+  have curvature := ForcingJet.bilinear op seen I contract (evaluate (evaluate hess u) w) pos
+  have amount := ForcingJet.add op seen forward
+    (ForcingJet.add op seen (ForcingJet.sub op seen differential (ForcingJet.scale op seen 2 curvature)) annular)
+  have fee : forwardFee+((‖w‖*(L/(ell:ℝ)*‖u‖)+‖u‖*(L/(ell:ℝ)*‖w‖)+
+      |(2:ℝ)|*((2:ℝ)^m*(H*‖u‖*‖w‖)*E₀))+annFee) =
+      forwardFee+((2*(L/(ell:ℝ))+(2:ℝ)^(m+1)*H*E₀)*‖u‖*‖w‖+annFee) := by
+    rw [abs_of_pos (by norm_num : (0:ℝ)<2),pow_succ (2:ℝ) m]
+    ring
+  apply ForcingJet.congr op seen (amount.increase fee.le)
+  intro x hx
+  have reg : ContDiffAt ℝ ∞ raw x :=
+    (((smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas S.maximal)).contDiffOn x
+      (target hx)).contDiffAt (S.chart.open_target.mem_nhds (target hx)))
+  have sG : ContDiffAt ℝ ∞ G x := reg.const_smul _
+  have dr := reg.differentiableAt (by simp)
+  have dg := sG.differentiableAt (by simp)
+  have dS := S.local_smooth.1.differentiable (by simp) x
+  have dT := T.local_smooth.1.differentiable (by simp) x
+  have dΔ := (pos.smooth.contDiffAt (op.mem_nhds hx)).differentiableAt (by simp)
+  have dl := (lower.smooth.contDiffAt (op.mem_nhds hx)).differentiableAt (by simp)
+  have corrEq : corr = S.localReal-T.localReal-Δ := by
+    funext y
+    change outer y-T.localReal y=S.localReal y-T.localReal y-(S.localReal y-outer y)
+    abel
+  have dc : DifferentiableAt ℝ corr x := by rw [corrEq]; exact (dS.sub dT).sub dΔ
+  have dCorr : fderiv ℝ corr x = fderiv ℝ S.localReal x-fderiv ℝ T.localReal x-fderiv ℝ Δ x := by
+    rw [corrEq,fderiv_sub (dS.sub dT) dΔ,fderiv_sub dS dT]
+  have scaleD : fderiv ℝ raw x = (s:ℝ) • fderiv ℝ G x := by
+    rw [show fderiv ℝ G x = (s:ℝ)⁻¹ • fderiv ℝ raw x from (dr.hasFDerivAt.const_smul _).fderiv,
+      smul_smul,mul_inv_cancel₀ s.property.ne',one_smul]
+  have projected (B : FixedGaussianSite n M) (same : B.chart=S.chart) :
+      B.sourceProjection F ((s:ℝ)*μ) u w x = μ⁻¹*incrementsCoordinateMetricVariation G B.localReal x u w := by
+    have read := primaryGaussianProjection_metric B F smooth ((s:ℝ)*μ) x u w (by simpa only [same] using target hx)
+    rw [same] at read
+    have dB := B.local_smooth.1.differentiable (by simp) x
+    change B.sourceProjection F ((s:ℝ)*μ) u w x = _ at read
+    rw [read,show incrementsCoordinateMetricVariation raw B.localReal x u w = _ from
+      (increments_inducedMetric_hasDerivAt raw B.localReal x u w dr dB).deriv,
+      show incrementsCoordinateMetricVariation G B.localReal x u w = _ from
+      (increments_inducedMetric_hasDerivAt G B.localReal x u w dg dB).deriv,scaleD]
+    simp only [ContinuousLinearMap.smul_apply,real_inner_smul_left,real_inner_smul_right]
+    field_simp [s.property.ne',hμ.ne'] <;> ring
+  have vary (f : X → Y) (df : DifferentiableAt ℝ f x) :
+      incrementsCoordinateMetricVariation G f x u w =
+        inner ℝ (fderiv ℝ G x u) (fderiv ℝ f x w)+inner ℝ (fderiv ℝ f x u) (fderiv ℝ G x w) :=
+    (increments_inducedMetric_hasDerivAt G f x u w dg df).deriv
+  have split : incrementsCoordinateMetricVariation G S.localReal x u w =
+      incrementsCoordinateMetricVariation G T.localReal x u w+
+        (incrementsCoordinateMetricVariation G Δ x u w+incrementsCoordinateMetricVariation G corr x u w) := by
+    rw [vary S.localReal dS,vary T.localReal dT,vary Δ dΔ,vary corr dc,dCorr]
+    simp only [ContinuousLinearMap.sub_apply,inner_sub_left,inner_sub_right]
+    ring
+  have derivative : fderiv ℝ (μ⁻¹ • l) x = μ⁻¹ • fderiv ℝ l x := (dl.hasFDerivAt.const_smul _).fderiv
+  change S.sourceProjection F ((s:ℝ)*μ) u w x = T.sourceProjection F ((s:ℝ)*μ) u w x+
+    ((inner ℝ w (fderiv ℝ (μ⁻¹ • l) x u)+inner ℝ u (fderiv ℝ (μ⁻¹ • l) x w)-
+      2*inner ℝ ((μ⁻¹ • ShapeResponse.rawHessian G) x u w) (Δ x))+μ⁻¹*incrementsCoordinateMetricVariation G corr x u w)
+  rw [projected S rfl,projected T chart,split,derivative]
+  have read := primaryLCPair_eq_covariant G Δ x u w dl
+  unfold primaryLCPair at read
+  rw [increments_metric_variation_lowered_pairings G Δ x u w (sG.of_le (by simp)) dΔ]
+  simp only [Pi.smul_apply,ContinuousLinearMap.smul_apply,real_inner_smul_left,real_inner_smul_right]
+  rw [real_inner_comm w (fderiv ℝ l x u),real_inner_comm u (fderiv ℝ l x w)]
+  unfold l ShapeResponse.rawHessian
+  linarith only [congrArg (fun a : ℝ => μ⁻¹*a) read]
+
 private theorem primary_undo_rotation (θ a b p q g h : ℝ)
     (frame : Complex.exp (-((θ:ℝ):ℂ)*Complex.I)*((a:ℂ)+Complex.I*(b:ℂ)) =
       (p:ℂ)+Complex.I*(q:ℂ)+Complex.I*((g:ℂ)+Complex.I*(h:ℂ))) :
@@ -3679,6 +3940,101 @@ theorem PhysicalSourceRowGeometry.normalSynthesisMap_jet (j : S ≃ₗ[ℝ] Symm
   exact ForcingJet.bilinear op inside (ContinuousLinearMap.compL ℝ (StrongDual ℝ S) Nm Y)
     (ContinuousLinearMap.norm_compL_le ℝ (StrongDual ℝ S) Nm Y) frames packed
 
+/-- At a true observation the undifferentiated material row is paid by the
+divided Hessian of the same comparison and the two held-frame prices. -/
+theorem PhysicalSourceRowGeometry.material_row_norm_le (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    {μ cG G₀ R₀ R_B F₀ E₀ H₀ ell Δ : ℝ} {N : ℕ} {G : X → Y}
+    {frame : X → Nm →L[ℝ] Y} {strength : X → Nm →L[ℝ] Nm} {Ω Z : Set X}
+    (geo : PhysicalSourceRowGeometry j μ G frame strength Ω Z ell Δ N cG G₀ R₀ R_B F₀ E₀)
+    (inside : Z ⊆ Ω) (hF : 0 ≤ F₀) (hE : 0 ≤ E₀) (hH : 0 ≤ H₀) (x : X) (hx : x ∈ Z)
+    (price : ‖μ⁻¹ • ShapeResponse.rawHessian G x‖ ≤ H₀) :
+    ‖physicalMaterialShapeRow j μ G frame strength x‖ ≤
+      ‖Coefficients.ReachedShape.assembleShapeRows k j‖ * (F₀*E₀*H₀) := by
+  classical
+  let A := Coefficients.ReachedShape.assembleShapeRows k j
+  let Q := normalHessianPair (X := X) (H := Y)
+  have norms : ‖frame x‖ ≤ F₀ ∧ ‖strength x‖ ≤ E₀ := by
+    simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using geo.frameJets 0 (Nat.zero_le N) x hx
+  rw [Coefficients.ReachedShape.assembled_material_shape]
+  apply (A.le_opNorm _).trans
+  apply mul_le_mul_of_nonneg_left _ (norm_nonneg A)
+  apply (pi_norm_le_iff_of_nonneg (mul_nonneg (mul_nonneg hF hE) hH)).mpr
+  intro i
+  let col := physicalShapeColumns frame strength i
+  let e : Nm := EuclideanSpace.single i 1
+  have held : ‖strength x e‖ ≤ E₀ := by
+    simpa only [e,EuclideanSpace.single,PiLp.norm_single,norm_one,mul_one] using
+      ((strength x).le_opNorm e).trans (mul_le_mul_of_nonneg_right norms.2 (norm_nonneg e))
+  have column : ‖col x‖ ≤ F₀*E₀ := ((frame x).le_opNorm (strength x e)).trans
+    (mul_le_mul norms.1 held (norm_nonneg _) hF)
+  have normal (y : X) (hy : y ∈ Ω) : col y ∈ PolarGap.firstJetNormal (fderiv ℝ G y) :=
+    geo.normal y hy e
+  have read : normalizedNormalShapeRow μ G col x = Q (col x) (μ⁻¹ • ShapeResponse.rawHessian G x) :=
+    (normalizedNormalShapeRow_eqOn_hessian μ G col normal (inside hx)).trans
+      ((Q (col x)).map_smul μ⁻¹ (ShapeResponse.rawHessian G x)).symm
+  change ‖normalizedNormalShapeRow μ G col x‖ ≤ _
+  rw [read]
+  calc
+    _ ≤ ‖Q‖*‖col x‖*‖μ⁻¹ • ShapeResponse.rawHessian G x‖ := Q.le_opNorm₂ _ _
+    _ ≤ (1*(F₀*E₀))*H₀ := mul_le_mul
+      (mul_le_mul (norm_normalHessianPair_le_one (X := X) (H := Y)) column (norm_nonneg _) zero_le_one)
+      price (norm_nonneg _) (by positivity)
+    _ = _ := by rw [one_mul]
+
+/-- A bound for the divided raw Hessian buys the synthesis jet without
+a separate zeroth material-row price. All the input fields are retained. -/
+theorem PhysicalSourceRowGeometry.normalSynthesisMap_jet_of_divided_hessian (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (N : ℕ) (H₀ R₀ R_B F₀ E₀ : ℝ) (hH : 0 ≤ H₀) (hR : 0 ≤ R₀) (hright : 0 ≤ R_B)
+    (hF : 0 ≤ F₀) (hE : 0 ≤ E₀) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (b : Pos), (b : ℝ) ≤ 1 → ∀ (μ cG G₀ : ℝ) (G : X → Y)
+      (frame : X → Nm →L[ℝ] Y) (strength : X → Nm →L[ℝ] Nm) (Ω Z : Set X),
+      IsOpen Ω → Z ⊆ Ω → PhysicalSourceRowGeometry j μ G frame strength Ω Z b b N cG G₀ R₀ R_B F₀ E₀ →
+      (∀ x ∈ Z, ‖μ⁻¹ • ShapeResponse.rawHessian G x‖ ≤ H₀) →
+      ForcingJet N b Ω Z (normalSynthesisMap j μ G frame strength) C := by
+  let B₀ := ‖Coefficients.ReachedShape.assembleShapeRows k j‖ * (F₀*E₀*H₀)
+  have hB : 0 ≤ B₀ := mul_nonneg (norm_nonneg _) (mul_nonneg (mul_nonneg hF hE) hH)
+  obtain ⟨C,hC,buy⟩ := PhysicalSourceRowGeometry.normalSynthesisMap_jet (k := k) j N B₀ R₀ R_B F₀ E₀ hB hR hright hF hE
+  refine ⟨C,hC,?_⟩
+  intro b hb μ cG G₀ G frame strength Ω Z op inside geo price
+  exact buy b hb μ cG G₀ G frame strength Ω Z op inside geo
+    (fun x hx ↦ PhysicalSourceRowGeometry.material_row_norm_le j geo inside hF hE hH x hx (price x hx))
+
+section SmoothedSynthesis
+
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M]
+  {ι : Type*} [Fintype ι]
+
+/-- Read the installed slope ticket on the smoothed comparison that supplied
+the material row. The low-position allowance and synthesis price are fixed
+before the atlas centers, smoothing width and reached frame. -/
+theorem exists_smoothed_terminal_normalSynthesisMap_jet (A : BufferedScalarAtlas ι n M)
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (m N : ℕ) (t : ℝ) (ht : 0 < t)
+    (P R₀ R_B F₀ E₀ : ℝ) (hR : 0 ≤ R₀) (hright : 0 ≤ R_B) (hF : 0 ≤ F₀) (hE : 0 ≤ E₀) :
+    ∃ ρ C : ℝ, 0 < ρ ∧ 0 ≤ C ∧ ∀ (c : ι → X) (s : Pos), (s : ℝ) ≤ 1 →
+      ∀ (μ : ℝ) (b : Pos), 0 < μ → (b : ℝ) ≤ 1 → 2*(b : ℝ) ≤ A.radius →
+      ∀ (F W : M → Y) (sf : ContMDiff IM IY ∞ F) (sw : ContMDiff IM IY ∞ W),
+      ‖A.lowPosition c s W sw‖ ≤ ρ → TerminalReferenceSlopeJets A c s F μ (N+1) P →
+      ∀ (D : SymmetricTensorSection (I := IM) (M := M)) (i : ι),
+      let pair := smoothedCorrectionPair m ((s : ℝ)*(b : ℝ)) A.part A.chart A.cutoff W D
+      let Fbar := installedPosition F pair.1 ((s : ℝ)*μ)
+      let G := nativeReferenceMap A c s Fbar i
+      ∀ (cG G₀ : ℝ) (frame : X → Nm →L[ℝ] Y) (strength : X → Nm →L[ℝ] Nm) (Ω Z : Set X),
+      IsOpen Ω → Z ⊆ Ω → Z ⊆ A.observationSet c s i →
+      PhysicalSourceRowGeometry j μ G frame strength Ω Z b b N cG G₀ R₀ R_B F₀ E₀ →
+      ForcingJet N b Ω Z (normalSynthesisMap j μ G frame strength) C := by
+  obtain ⟨ρ,Hu,hρ,_,hessian⟩ := exists_smoothed_terminal_slope_hessian_jets A m N t ht
+  obtain ⟨C,hC,buy⟩ := PhysicalSourceRowGeometry.normalSynthesisMap_jet_of_divided_hessian (k := k) j N
+    (max 0 (P+Hu)) R₀ R_B F₀ E₀ (le_max_left _ _) hR hright hF hE
+  refine ⟨ρ,C,hρ,hC,?_⟩
+  intro c s hs μ b hμ hb room F W sf sw low slope D i pair Fbar G cG G₀ frame strength Ω Z op inside observed geo
+  apply buy b hb μ cG G₀ G frame strength Ω Z op inside geo
+  intro x hx
+  apply le_trans _ (le_max_right 0 (P+Hu))
+  simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero,Pi.smul_apply] using
+    hessian c s hs μ b hμ b.property hb room F W sf sw low P slope D i x (observed hx) 0 (Nat.zero_le N)
+
+end SmoothedSynthesis
+
 end PhysicalSlope
 
 #print axioms metricRowRightInverse_scalar
@@ -3695,6 +4051,9 @@ end PhysicalSlope
 #print axioms divided_native_normal_projection_sub_le
 #print axioms metricRowRightInverse_riesz_eq_freeGram
 #print axioms PhysicalSourceRowGeometry.normalSynthesisMap_jet
+#print axioms PhysicalSourceRowGeometry.material_row_norm_le
+#print axioms PhysicalSourceRowGeometry.normalSynthesisMap_jet_of_divided_hessian
+#print axioms exists_smoothed_terminal_normalSynthesisMap_jet
 
 
 end CriticalEmbedding.Convergence

@@ -90,6 +90,7 @@ theorem physicalGram_phaseTable {a b : ℕ} (P : PhysicalPhaseLabels O J A a) (Q
     toFun := fun f ↦ (f.1 k,f.2 k)
     map_zero' := rfl
     map_add' := fun _ _ ↦ rfl }
+  have eval_pair (f g : Row →₀ ℝ) : eval (f,g) = (f k,g k) := rfl
   have first (i : Option (Fin A.count)) : phaseExponentEquiv (K.slotLabel i) = P.slot i := by
     cases i with
     | none => exact map_zero _
@@ -112,13 +113,13 @@ theorem physicalGram_phaseTable {a b : ℕ} (P : PhysicalPhaseLabels O J A a) (Q
     apply Finset.sum_eq_zero
     intro j _
     cases i with
-    | inr i => simp [eval,jointLeftVelocity]
+    | inr i => simp [eval_pair,jointLeftVelocity]
     | inl i =>
       cases j with
-      | inl j => simp [eval,jointRightVelocity]
+      | inl j => simp [eval_pair,jointRightVelocity]
       | inr j =>
         obtain ⟨dif,add⟩ := pair i j
-        simp [eval,jointVelocityLabels,Finsupp.single_apply,dif,add,Ne.symm dif,Ne.symm add]
+        simp [eval_pair,jointVelocityLabels,Finsupp.single_apply,dif,add,Ne.symm dif,Ne.symm add]
   exact ⟨congrArg Prod.fst vanish, congrArg Prod.snd vanish⟩
 
 /-- The successive original signed forcing tables have weighted
@@ -404,7 +405,7 @@ private theorem sampledNative_vel (W : QuarticWeight n M) (e : OpenPartialHomeom
     rw [coord]
   · ext c
     change -(weightFourierVelocity W (sampledNativeTable W).phase e i z u c).im = _
-    rw [coord] <;> exact (PiLp.neg_apply _ _).symm
+    rw [coord] <;> exact (PiLp.neg_apply _ _ c).symm
 
 private theorem sampledNative_zero (e : OpenPartialHomeomorph M X) (z u : X) :
     weightChartVelocity e (0 : M → Y) z u = 0 := by
@@ -433,6 +434,9 @@ theorem selected_primary_phase_diagonal (e : OpenPartialHomeomorph M X) (z u v :
     simp [sampledNative_zero]
   have noneL (j) : slot none j = 0 := by simp [slot,zero,neutralPhaseSlot]
   have noneR (i) : slot i none = 0 := by simp [slot,zero,neutralPhaseSlot]
+  have sumSlots (i : Option (Fin W.count)) :
+      (∑ j : Option (Fin W.count), slot i j) = ∑ j : Fin W.count, slot i (some j) := by
+    rw [Fintype.sum_option,noneR i,zero_add]
   have pair (i j : Fin S.count) : slot (some i) (some j) =
       if i=j then (S.positions μ pick G).chartMean e i z u v else 0 := by
     change neutralPhaseSlot (sampleOldLabel (J := J) i) (sampleOldLabel j)
@@ -455,9 +459,11 @@ theorem selected_primary_phase_diagonal (e : OpenPartialHomeomorph M X) (z u v :
       rephased_gram_formalMean P P K K rfl rfl (by decide) e z u v rfl
     _ = ∑ i, ∑ j, slot i j := physicalGramCoefficients_mean_slots K K e z u v
     _ = ∑ i : Fin S.count, ∑ j : Fin S.count, slot (some i) (some j) := by
-      change (∑ i : Option (Fin S.count), ∑ j : Option (Fin S.count), slot i j) =
-        ∑ i : Fin S.count, ∑ j : Fin S.count, slot (some i) (some j)
-      simp [Fintype.sum_option,noneL,noneR]
+      change (∑ i : Option (Fin W.count), ∑ j : Option (Fin W.count), slot i j) =
+        ∑ i : Fin W.count, ∑ j : Fin W.count, slot (some i) (some j)
+      rw [Fintype.sum_option,show (∑ j : Option (Fin W.count), slot none j) = 0
+        from Finset.sum_eq_zero (fun j _ ↦ noneL j),zero_add]
+      exact Finset.sum_congr rfl (fun i _ ↦ sumSlots (some i))
     _ = _ := by simp [pair]
 
 
@@ -474,7 +480,8 @@ theorem sampledIntegerLift_labels (φ : (Fin S.count ⊕ J) → X → ℝ) («λ
   funext j
   apply Prod.ext
   · funext i
-    change Finsupp.single (Sum.inl j : Fin S.count ⊕ J) (1:ℤ) (.inl i) = Pi.single j (1:ℤ) i
+    change Finsupp.single (Sum.inl j : Fin S.count ⊕ J) (1:ℤ) (.inl i) =
+      (Pi.single j (1:ℤ) : Fin S.count → ℤ) i
     simp [Finsupp.single_apply,Pi.single_apply,eq_comm]
   · funext i
     change Finsupp.single (Sum.inl j : Fin S.count ⊕ J) (1:ℤ) (.inr i) = 0
@@ -482,8 +489,8 @@ theorem sampledIntegerLift_labels (φ : (Fin S.count ⊕ J) → X → ℝ) («λ
 
 def sampledSecondTable (φ : (Fin S.count ⊕ J) → X → ℝ) («λ₀» : (Fin S.count ⊕ J) → ℝ)
     (e : OpenPartialHomeomorph M X) (t : X × X × X) :=
-  let K := sampledIntegerLift S μ pick G w φ «λ₀»
-  -physicalGramCoefficients K K e t.1 t.2.1 t.2.2
+  let K := sampledIntegerLift S μ pick G w φ «λ₀»;
+  -(physicalGramCoefficients K K e t.1 t.2.1 t.2.2)
 
 def sampledSecondSites (φ : (Fin S.count ⊕ J) → X → ℝ) («λ₀» : (Fin S.count ⊕ J) → ℝ)
     (e : OpenPartialHomeomorph M X) (domain : Set X) (sites : Finset (Fin S.count ⊕ J)) (budget : ℕ) :=
