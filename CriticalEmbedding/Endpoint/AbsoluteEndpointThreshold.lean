@@ -1027,13 +1027,17 @@ variable
       (fun r ↦ quarticBlockVelocityPrice (K r)) ∧
     ∀ r, CorrectionSourceObservation atlas (blocks.block r)
       (quarticFeedbackOrder (blocks.block (r+1)).grade (nativeGridFeedbackDepth n r)))
-  (data : let need := physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)
-          let j := max 1 (max requestedJ (need+1))
-          let G := max (j+1) (max 2 (max (blocks.block 0).grade (blocks.block 1).grade))
-          NativeInstalledEndpointData (atlas:=atlas) (hh:=hh) (place:=place) (seed:=seed)
-            (q:=q) (spray:=spray) (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
-            (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
-            (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) blocks analytic hα guard hg G L₀ α₀)
+
+local notation "NativeSelectedEndpointData" =>
+  let need := physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)
+  let j := max 1 (max requestedJ (need+1))
+  let G := max (j+1) (max 2 (max (blocks.block 0).grade (blocks.block 1).grade))
+  NativeInstalledEndpointData (atlas:=atlas) (hh:=hh) (place:=place) (seed:=seed)
+    (q:=q) (spray:=spray) (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
+    (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) blocks analytic hα guard hg G L₀ α₀
+
+variable (data : NativeSelectedEndpointData)
   (hμ : 0 < αt) (hμ₁ : αt ≤ 1) (sampling : (r : ℕ) → PhysicalFeedbackParameters n r)
   (within : guard ≤ ((exists_uniform_waveform_priced_evaluator g g atlas hA).choose_spec.2
     (criticalHeightReadout n h₇) (half_pos hcb) (half_pos hdb)).choose)
@@ -1107,7 +1111,7 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_native_priced_continu
         (β:=fun r ↦ (sampling r).β) (hp:=spec.1) (hsmall:=spec.2.1) measured H r,prices r⟩
   exact uniformFeedbackPricedContinuation_of_preparation prepared hessian
 
-local notation "NativePricedExit" outcome:arg =>
+local notation "NativePricedExitAt" saved:arg slopePos:arg slopeBound:arg outcome:arg =>
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
     dist = (fun x y : M ↦ (riemannianEDist IM x y).toReal) →
     let h := installedQuarticAmplitude atlas blocks analytic guard hg
@@ -1124,9 +1128,9 @@ local notation "NativePricedExit" outcome:arg =>
           g F αt L₀ α₀ h budget guard hg ∧
         FeedbackReferenceTables atlas c terminalWidth F h (blocks.block 0).ε (allQuarticOrders blocks depth 0) ∧
         outcome
-          (ReachedPaidFeedbackStages (κ:=κ) atlas blocks depth g F data.installedHeight.1 αt hμ hμ₁
+          (ReachedPaidFeedbackStages (κ:=κ) atlas blocks depth g F (saved).installedHeight.1 αt slopePos slopeBound
           c terminalWidth narrow K fee budget sampling guard hg h spec.1 spec.2.1 L₀ α₀ rowPrice)
-          (ReachedFeedbackComponents (κ:=κ) atlas blocks depth g F data.installedHeight.1 αt hμ hμ₁
+          (ReachedFeedbackComponents (κ:=κ) atlas blocks depth g F (saved).installedHeight.1 αt slopePos slopeBound
           c terminalWidth narrow K fee budget sampling guard hg h spec.1 spec.2.1 L₀ α₀ rowPrice)
           (UniformFeedbackPhysicalSeries atlas blocks (allQuarticOrders blocks depth) g F αt c terminalWidth narrow
             K fee budget (fun r ↦ (sampling r).β) guard hg h spec.1 spec.2.1 L₀ α₀ rowPrice)
@@ -1134,7 +1138,7 @@ local notation "NativePricedExit" outcome:arg =>
 /-- The component and paid-stage producers may be evaluated at the very same
 displayed budget, measured reference and original first amplitude. -/
 theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_native_components :
-    NativePricedExit (fun P C R : Prop ↦ (P → R) ∧ (C → R)) := by
+    NativePricedExitAt data hμ hμ₁ (fun P C R : Prop ↦ (P → R) ∧ (C → R)) := by
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
   intro hd h spec depth F
   obtain ⟨I,length,ready⟩ := Endpoint.absoluteEndpoint_native_priced_continuation
@@ -1154,7 +1158,7 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_native_components :
 
 /-- Execute the paid stages on the tail exposed by the native installation. -/
 theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_native_paid_stages :
-    NativePricedExit (fun P _ R : Prop ↦ P → R) := by
+    NativePricedExitAt data hμ hμ₁ (fun P _ R : Prop ↦ P → R) := by
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
   intro hd h spec depth F
   obtain ⟨I,length,ready⟩ := Endpoint.absoluteEndpoint_native_components (κ:=κ)
@@ -1168,6 +1172,56 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_native_paid_stages :
 #print axioms CriticalEmbedding.Endpoint.absoluteEndpoint_native_priced_continuation
 #print axioms CriticalEmbedding.Endpoint.absoluteEndpoint_native_components
 #print axioms CriticalEmbedding.Endpoint.absoluteEndpoint_native_paid_stages
+
+omit data hμ hμ₁
+
+/-- The final receipt of the grouped history is
+`(native_installed_stage_data … ∧ spent) ∧ NativeInstalledEndpointData …`.
+Read the slope bounds and the height of the same terminal map from that receipt.
+The chart index is allowed to be the grouped atlas's own `Tg.ids`. -/
+theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_native_selected_components
+    {spent : Prop}
+    (selected :
+      (((terminalWidth : ℝ) ≤ 1 ∧ 0 < αt ∧ αt ≤ 1 ∧
+          ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ Fout ∧
+          ∀ i, ∀ z ∈ tsupport (atlas.cutoff i), ‖chartHistoryTensor g αt Fout (atlas.chart i) z‖ ≤
+            installedQuarticAmplitude atlas blocks analytic guard hg) ∧ spent) ∧ NativeSelectedEndpointData) :
+    NativePricedExitAt (selected.2) (selected.1.1.2.1) (selected.1.1.2.2.1)
+      (fun P C R : Prop ↦ (P → R) ∧ (C → R)) :=
+  Endpoint.absoluteEndpoint_native_components (κ:=κ) (K:=K) (fee:=fee) (data:=selected.2)
+    (ticket:=ticket) (requestedJ:=requestedJ) (hA:=hA) (hcb:=hcb) (hdb:=hdb) (within:=within)
+    (hμ:=selected.1.1.2.1) (hμ₁:=selected.1.1.2.2.1) (sampling:=sampling)
+
+omit ticket within
+
+/-- Specialize the guard continuation of the grouped native history before
+it elects blocks or allowances. Its remaining installation program is
+returned for precisely these blocks, allowance and guard. -/
+theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_native_priced_guard
+    (radius : ℝ) (hradius : 0 < radius)
+    {remaining : (guard : ℝ) → 0 < guard → PhysicalTransferBlocks atlas → (mc : ℝ) → 0 < mc → Prop}
+    (atGuard : ∀ guard : ℝ, ∀ hg : 0 < guard, guard ≤ radius →
+      ∀ comparison velocity : ℕ → ℝ≥0, ∃ blocks : PhysicalTransferBlocks atlas,
+        (ObservedQuarticBlockPrices blocks comparison velocity ∧ ∀ r,
+          CorrectionSourceObservation atlas (blocks.block r)
+            (quarticFeedbackOrder (blocks.block (r+1)).grade (nativeGridFeedbackDepth n r))) ∧
+        ∃ mc : ℝ, ∃ mcPos : 0 < mc, WeightMetricAllowance g atlas mc ∧ remaining guard hg blocks mc mcPos) :
+    let reserve := (exists_uniform_waveform_priced_evaluator g g atlas hA).choose_spec.2
+      (criticalHeightReadout n h₇) (half_pos hcb) (half_pos hdb)
+    let guard := min radius reserve.choose
+    let hg := lt_min hradius reserve.choose_spec.1
+    guard ≤ reserve.choose ∧ ∃ blocks : PhysicalTransferBlocks atlas,
+      (ObservedQuarticBlockPrices blocks
+        (fun r ↦ quarticBlockComparisonPrice (Convergence.Checks.outputGrade (blockExponent (r+1))) (K r) (fee r))
+        (fun r ↦ quarticBlockVelocityPrice (K r)) ∧ ∀ r,
+          CorrectionSourceObservation atlas (blocks.block r)
+            (quarticFeedbackOrder (blocks.block (r+1)).grade (nativeGridFeedbackDepth n r))) ∧
+      ∃ mc : ℝ, ∃ mcPos : 0 < mc, WeightMetricAllowance g atlas mc ∧ remaining guard hg blocks mc mcPos := by
+  intro reserve guard hg
+  exact ⟨min_le_right _ _, atGuard guard hg (min_le_left _ _) _ _⟩
+
+#print axioms CriticalEmbedding.Endpoint.absoluteEndpoint_native_selected_components
+#print axioms CriticalEmbedding.Endpoint.absoluteEndpoint_native_priced_guard
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
