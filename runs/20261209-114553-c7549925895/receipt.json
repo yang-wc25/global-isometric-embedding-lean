@@ -1,0 +1,153 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-1796816756369",
+  "timestamp_utc": "2026-12-09T11:48:51Z",
+  "commit_sha": "0b46a7c3a29b7b56d597d88a98cc7e39c520ad1f",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 2,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Reference.C1Realization",
+    "CriticalEmbedding.Reference.CriticalSeed",
+    "CriticalEmbedding.Installation.TerminalShapeBudget",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Reference.exists_immersion_two_mul_of_compact",
+    "CriticalEmbedding.Reference.exists_selfTransverse_immersion_two_mul_of_compact",
+    "CriticalEmbedding.Reference.finite_doublePoints_of_selfTransverse_immersion",
+    "CriticalEmbedding.Reference.exists_even_offDiagonal_pushOff_on_clopen",
+    "CriticalEmbedding.Reference.exists_even_offDiagonal_pushOff",
+    "CriticalEmbedding.Reference.exists_open_diagonal_normal_intersection",
+    "CriticalEmbedding.Reference.normal_pushoff_mvfderiv_surjective_on_diagonal",
+    "CriticalEmbedding.Reference.exists_transverse_pushoff_scale",
+    "CriticalEmbedding.Reference.even_normal_zeros_on_clopen_of_selfTransverse_immersion",
+    "CriticalEmbedding.Reference.even_normal_zeros_of_selfTransverse_immersion",
+    "CriticalEmbedding.Reference.exists_selfTransverse_immersion_with_even_normal_zeros",
+    "CriticalEmbedding.Reference.exists_selfTransverse_immersion_with_componentwise_even_normal_zeros",
+    "CriticalEmbedding.Reference.stableNormalBubbleCoordinates_smooth",
+    "CriticalEmbedding.Reference.stableNormalBubbleCoordinates_unit",
+    "CriticalEmbedding.Reference.stableNormalBubbleCoordinates_exterior",
+    "CriticalEmbedding.Reference.stableNormalBubbleCoordinates_equator",
+    "CriticalEmbedding.Reference.stableNormalBubble_read",
+    "CriticalEmbedding.Reference.stableNormalBubble_chartDerivative",
+    "CriticalEmbedding.Reference.stableNormalBubble_unit",
+    "CriticalEmbedding.Reference.normal_projection_pole_jets",
+    "CriticalEmbedding.Reference.stableNormalBubble_projection_two_regular_zeros",
+    "CriticalEmbedding.Reference.stableNormalBubble_pole_determinants",
+    "CriticalEmbedding.Reference.normalPairDeformation_smooth",
+    "CriticalEmbedding.Reference.normalPairDeformation_exterior",
+    "CriticalEmbedding.Reference.normalPairDeformation_initial_zeros",
+    "CriticalEmbedding.Reference.normalPairDeformation_final_ne_zero",
+    "CriticalEmbedding.Reference.smoothNonzeroExtension_eqOn",
+    "CriticalEmbedding.Reference.normalDiskExtension_of_nullhomotopy",
+    "CriticalEmbedding.Reference.smoothNonzeroDiskReplacement",
+    "CriticalEmbedding.Reference.simpleZero_sphereHomotopy",
+    "CriticalEmbedding.Reference.exists_flattened_normal_section",
+    "CriticalEmbedding.Reference.exists_smooth_disk_insertion_chart",
+    "CriticalEmbedding.Reference.exists_normal_single_zero_flip",
+    "CriticalEmbedding.Reference.exists_normal_finite_zero_flips",
+    "CriticalEmbedding.Reference.exists_centered_smooth_tube_avoiding_finite",
+    "CriticalEmbedding.Reference.exists_normal_basis_on_smooth_tube_ball",
+    "CriticalEmbedding.Reference.exists_subbundle_section_after_tube_replacement",
+    "CriticalEmbedding.Reference.residualNormalSpace_projection",
+    "CriticalEmbedding.Reference.residualNormalSpace_smooth_rank",
+    "CriticalEmbedding.Reference.exists_residual_normal_basis_on_tube_ball",
+    "CriticalEmbedding.Reference.exists_smooth_subbundle_coordinates_on_tube",
+    "CriticalEmbedding.Reference.subbundle_coordinates_jet_at_zero",
+    "CriticalEmbedding.Reference.subbundle_coordinates_regular_at_zero",
+    "CriticalEmbedding.Reference.stableNormalBubble_projection_in_varying_frame",
+    "CriticalEmbedding.Reference.stableNormalBubble_varying_frame_pole_determinant",
+    "CriticalEmbedding.Reference.cancelOppositeJacobianPair_inTube",
+    "CriticalEmbedding.Reference.normalTubeCancellation_remainingGerms",
+    "CriticalEmbedding.Reference.stableNormalBlockDet_materialBasis",
+    "CriticalEmbedding.Reference.stableNormalBlockDet_neg",
+    "CriticalEmbedding.Reference.stableNormalBlockDet_frame_ne_zero",
+    "CriticalEmbedding.Reference.stableNormalFrame_same_sign",
+    "CriticalEmbedding.Reference.opposite_tubeJacobian_of_stable_indices",
+    "CriticalEmbedding.Reference.normalZeroIndex_sign",
+    "CriticalEmbedding.Reference.even_normalEulerNumberOn_of_selfTransverse_immersion",
+    "CriticalEmbedding.Reference.normalHomotopyOrientation_sign_scale",
+    "CriticalEmbedding.Reference.continuousOn_normalHomotopyOrientation",
+    "CriticalEmbedding.Reference.normalHomotopyOrientation_at_collar",
+    "CriticalEmbedding.Reference.normalEulerNumberOn_neg",
+    "CriticalEmbedding.Reference.normalEulerNumberOn_eq_of_transverse_normal_sections",
+    "CriticalEmbedding.Reference.normalEulerNumberOn_eq_zero_of_odd",
+    "CriticalEmbedding.Reference.normalZeroIndex_matching_of_zero_Euler",
+    "CriticalEmbedding.Reference.stableNormalBlockDet_stabilization",
+    "CriticalEmbedding.Reference.relativeZeroDet_push_basis",
+    "CriticalEmbedding.Reference.stableNormalZeroDet_in_tube",
+    "CriticalEmbedding.Reference.cancel_normal_pair_in_given_tube",
+    "CriticalEmbedding.Reference.cancel_residual_normal_zero_pair",
+    "CriticalEmbedding.Reference.exists_other_normal_zero_in_component",
+    "CriticalEmbedding.Reference.exists_stable_normal_opposite_pair_of_even",
+    "CriticalEmbedding.Reference.exists_nowhere_zero_residual_section_of_even_normal_counts",
+    "CriticalEmbedding.Reference.exists_nowhere_zero_residual_of_signed_component_sums",
+    "CriticalEmbedding.Reference.exists_immersion_with_two_actual_normal_fields",
+    "CriticalEmbedding.Reference.horizontalStart_of_compact_manifold",
+    "CriticalEmbedding.Reference.exists_c1_reference",
+    "CriticalEmbedding.Reference.normal_section_jet_of_eventuallyEq",
+    "CriticalEmbedding.Reference.stableNormalZeroDet_of_eventuallyEq",
+    "CriticalEmbedding.Installation.TerminalShapeBudget.OldFrame.exists_gain_inverse_jet_price",
+    "CriticalEmbedding.Installation.TerminalShapeBudget.InstalledPacket.exists_four_part_terminal_shape_budget_uniform_ratios_with_reader",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_finite_terminal_position_prices",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_same_h2_terminal_entry",
+    "CriticalEmbedding.Reference.exists_strictly_short_critical_embedding",
+    "CriticalEmbedding.Reference.exists_strictly_short_critical_embedding_of_horizontalStart"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Reference/C1Realization.lean": {
+      "bytes": 99492,
+      "git_blob_sha": "b231449ab73a78621359410bba2deed77a84ee82"
+    },
+    "CriticalEmbedding/Reference/CriticalSeed.lean": {
+      "bytes": 7834,
+      "git_blob_sha": "878fff71023d91681a6babd38ee00f4af5fad4f5"
+    },
+    "CriticalEmbedding/Installation/TerminalShapeBudget.lean": {
+      "bytes": 109861,
+      "git_blob_sha": "4d10fbd06b20ba468d1e620f477456626c3acf09"
+    },
+    "CriticalEmbedding/Installation/FiniteInstallationFamily.lean": {
+      "bytes": 787405,
+      "git_blob_sha": "2371eb47989847b1d32317b14760b1d0018107ad"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Reference.C1Realization CriticalEmbedding.Reference.CriticalSeed CriticalEmbedding.Installation.TerminalShapeBudget CriticalEmbedding.Installation.FiniteInstallationFamily",
+      "exit_code": 1,
+      "duration_sec": 163.46,
+      "output_bytes": 580125
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 104290,
+      "git_blob_sha": "862c7dbe6f751ea6b6824ea5bd7607f9ae48c4dd"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 195.61
+}
