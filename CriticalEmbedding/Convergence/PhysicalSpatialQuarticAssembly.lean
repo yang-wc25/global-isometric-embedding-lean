@@ -39,6 +39,21 @@ def NativeGridSeedCosts.withSpatialGaussian (K : NativeGridSeedCosts) (A : Buffe
   let chart := returnedVelocityAtlasBudget A windows.window windows.closed windows.inside m d
   {K with primaryCount := count, primary := sampledPrimarySeedRate count atom shape freq chart (quarticFeedbackOrder m d)}
 
+/-- The three mixed prices are fixed by the atlas windows and the seed
+costs before observing a state or selecting a spatial box. -/
+def spatialFeedbackPrices (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J ℝ (StrongDual ℝ X))
+    (u : Module.Basis J ℝ F) (A : BufferedScalarAtlas ι n M) (windows : MixedPriceGeometry A)
+    (r m : ℕ) (inverse : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts) : Fin 3 → ℝ × ℝ :=
+  let rates := fun i : Fin 3 ↦ MaterialGridKernelCosts.rates u (inverse i)
+  let buffered := fun i : Fin 3 ↦ (rates i).buffered
+  let prices := cost.physicalAtlasPrices A windows.window windows.closed windows.inside r m
+  let pars := pricedGridParameters (κ := Key) (q := q) j β u A windows r m rates cost
+  let depth := nativeGridFeedbackDepth n r
+  let stageRates := prepaidGridRates (κ := Key) (ι := ι) (q := q) (M := M) j β u
+    r m depth buffered prices (nativeGridCountRate ι n) pars
+  earlyMixedWeightPrices (κ := Key) (q := q) j β u A windows m depth buffered stageRates
+    cost.primaryCount.coefficient
+
 section Stages
 variable (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J ℝ (StrongDual ℝ X)) (u : Module.Basis J ℝ F)
   (site : Site) (phase : Key → M → ℝ) (wave : Key → ℝ) (r m : ℕ)
@@ -88,8 +103,7 @@ are independent of the late finite box and its representatives. -/
 def SpatialQuarticHistory.feedbackHistory (history : History) {K₀ E₀ : ℝ≥0}
     (primary : PrimaryFeedbackComponents L m K₀ E₀) (same : primary.selected = U)
     (many : cover.countRate ≤ rawCost.primaryCount.coefficient) :
-    let book := earlyMixedWeightPrices (κ := Key) (q := q) j β u site.atlas win m d buf c
-      rawCost.primaryCount.coefficient
+    let book := spatialFeedbackPrices (q := q) j β u site.atlas win r m inverse rawCost
     MixedFeedbackHistory (Cut := ι × (Fin n → ℤ)) (q := q) j β u L m d
       (Fin.cases K₀ (fun i ↦ (book i).1.toNNReal))
       (Fin.cases E₀ (fun i ↦ (book i).2.toNNReal)) := by
@@ -100,13 +114,43 @@ def SpatialQuarticHistory.feedbackHistory (history : History) {K₀ E₀ : ℝ�
     MixedStageInput.registerCuts history.third embed, MixedStageInput.registerCuts history.fourth embed⟩
   intro i amount
   have bound : amount.1 ≤ (book i).1 ∧ amount.2 ≤ (book i).2 := by
-    dsimp only [amount, book, earlyMixedWeightPrices]
+    dsimp only [amount, book, spatialFeedbackPrices, earlyMixedWeightPrices]
     rw [mixedChainPrices_eq_early j β u site.atlas win L rfl rfl]
     exact earlyMixedPrice_monotone (κ := Key) (q := q) j β u site.atlas win
       (buf i) (c i) (quarticFeedbackBase m d i) d (i.val+2) many
   exact ⟨bound.1.trans (Real.le_coe_toNNReal _), bound.2.trans (Real.le_coe_toNNReal _)⟩
 
 end Stages
+
+/-- Apply the selected history at the state and smoothed reference used
+by the physical component solver. Its global material phases determine
+the chart phase readings on the same geometric windows. -/
+theorem reached_quartic_components_of_spatial_history
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J ℝ (StrongDual ℝ X)) (u : Module.Basis J ℝ F)
+    (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A) (center : ι → X) (s : Pos) (hs : (s : ℝ) ≤ 1)
+    (g : Reference.Draft.Metric n M) (Fstar : M → Y) (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ Fstar)
+    (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (r : ℕ) (sampling : PhysicalFeedbackParameters n r)
+    (windows : FeedbackMaterialWindows A Key) (inverse : Fin 3 → MixedInverseRates)
+    (cost : NativeGridSeedCosts) (K₀ E₀ : ℝ≥0) :
+    let m := (B.block (r+1)).grade
+    let book := spatialFeedbackPrices (q := q) j β u A windows.geometry r m inverse cost
+    let K : Fin 4 → ℝ≥0 := Fin.cases K₀ (fun i ↦ (book i).1.toNNReal)
+    let fee : Fin 4 → ℝ≥0 := Fin.cases E₀ (fun i ↦ (book i).2.toNNReal)
+    ∀ (p : PhysicalIterationState (n := n) (M := M)),
+    let site := reachedMixedPhysicalSite A B center s hs g Fstar smooth μ hμ hμ₁ r sampling p windows
+    ∀ (phase : Key → M → ℝ) (wave : Key → ℝ) (box : Finset (Fin n → ℤ))
+      (primary : PrimaryFeedbackComponents (site.withMaterialPhases phase wave) m K₀ E₀)
+      (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) primary.selected),
+      cover.countRate ≤ cost.primaryCount.coefficient →
+      SpatialQuarticHistory (q := q) j β u site phase wave r m inverse cost box primary.selected cover →
+      ∃ selected, PhysicalQuarticComponentSolves A center s hs B.block g Fstar ((s : ℝ)*μ)
+        r sampling.β p K fee selected := by
+  intro m book K fee p site phase wave box primary cover many history
+  let material := site.withMaterialPhases phase wave
+  let actual : FeedbackMaterialWindows A Key := ⟨windows.geometry, material.phase, material.wavelength⟩
+  apply reached_quartic_components_of_history (Cut := ι × (Fin n → ℤ)) (q := q) j β u A B
+    center s hs g Fstar smooth μ hμ hμ₁ r (nativeGridFeedbackDepth n r) sampling p K fee actual
+  exact history.feedbackHistory j β u site phase wave r m inverse cost box primary.selected cover primary rfl many
 
 section FiniteLaw
 variable {Θ Param I₀ : Type*} [MetricSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [BorelSpace Θ]

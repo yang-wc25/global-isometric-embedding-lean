@@ -404,7 +404,7 @@ end Rule
 /-- Buy the four component prices at the fixed moment count. The site,
 selected nodes and phases may be chosen after this purchase. Each later
 stage uses the output of its predecessor on that same Gaussian cover. -/
-theorem exists_fixedGaussian_feedback_operations
+theorem exists_fixedGaussian_feedback_history
     {H F J Cut : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J] [DecidableEq Cut]
     [MeasurableSpace Θ] [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
@@ -427,26 +427,16 @@ theorem exists_fixedGaussian_feedback_operations
       let stage := fun (i : Fin 3) (W Z : MixedPhysicalWeight Key n M) ↦
         MixedStageInput (Cut:=Cut) (q:=q) j dual basis current (inverse i) (rates i)
           (quarticFeedbackBase m d i) d U W Z i cover
-      stage 0 U U →
-      (∀ b : stage 0 U U, let W := b.output j dual basis
-        U.Native current.chart current.obs (quarticFeedbackSourceOrder m d 1) current.δ →
-        W.Native current.chart current.obs (quarticFeedbackSourceOrder m d 1) current.δ →
-        Nonempty (stage 1 W U)) →
-      (∀ (b : stage 0 U U) (c : stage 1 (b.output j dual basis) U),
-        let W := b.output j dual basis
-        let Z := c.output j dual basis
-        U.Native current.chart current.obs (quarticFeedbackSourceOrder m d 2) current.δ →
-        W.Native current.chart current.obs (quarticFeedbackSourceOrder m d 2) current.δ →
-        Z.Native current.chart current.obs (quarticFeedbackSourceOrder m d 2) current.δ →
-        Nonempty (stage 2 W Z)) →
-      Nonempty (MixedFeedbackOperations (Cut:=Cut) (q:=q) j dual basis current m d K fee) := by
+      ∀ (second : stage 0 U U) (third : stage 1 (second.output j dual basis) U),
+      stage 2 (second.output j dual basis) (third.output j dual basis) →
+      Nonempty (MixedFeedbackHistory (Cut:=Cut) (q:=q) j dual basis current m d K fee) := by
   let prices := earlyMixedWeightPrices (κ:=Key) (q:=q) j dual basis A geometry m d inverse rates (N : ℝ≥0)
   let K : Fin 4 → ℝ≥0 := Fin.cases primaryK (fun i ↦ (prices i).1.toNNReal)
   let fee : Fin 4 → ℝ≥0 := Fin.cases primaryFee (fun i ↦ (prices i).2.toNNReal)
   refine ⟨K,fee,rfl,rfl,?_⟩
   intro site D R other wOther atlas window current G wave cost U cover stage second third fourth
-  refine ⟨sampled_feedback_operations (Cut:=Cut) (q:=q) j dual basis current (fixedLabelCells N)
-    R.indexMass id G wave K fee inverse rates cost cover ?_ second third fourth⟩
+  refine ⟨⟨cost.components (fixedLabelCells N) R.indexMass id G wave,cover,inverse,rates,?_,
+    second,third,fourth⟩⟩
   intro i amount
   have count : cover.countRate = (N : ℝ≥0) :=
     (fixedGaussianMaterial_cover_rates site D R other wOther cost).1
