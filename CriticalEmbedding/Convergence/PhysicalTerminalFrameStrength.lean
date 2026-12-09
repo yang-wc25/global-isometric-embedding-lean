@@ -406,16 +406,16 @@ theorem exists_terminal_frame_strength_budget (J : ℕ) (p : ShapePrices)
   obtain ⟨regL,priceL⟩ := mat.unweighted raw.valid.openDomain raw.valid.observed
   have absL (y : X) (hy : y ∈ w.domain) : (L y).adjoint.comp
       (firstJetNormal (fderiv ℝ w.old y)).starProjection = (L y).adjoint := by
-    let D := firstJetNormal (fderiv ℝ w.old y)
-    have fixed : D.starProjection.comp (L y) = L y := by
+    let «D» := firstJetNormal (fderiv ℝ w.old y)
+    have fixed : «D».starProjection.comp (L y) = L y := by
       apply ContinuousLinearMap.ext
       intro v
       apply Submodule.starProjection_eq_self_iff.mpr
       change L y v ∈ firstJetNormal (fderiv ℝ w.old y)
       rw [← raw.frameImage y hy]
       exact ⟨v,rfl⟩
-    have self : D.starProjection.adjoint = D.starProjection :=
-      ContinuousLinearMap.isSelfAdjoint_iff'.mp (isSelfAdjoint_starProjection D)
+    have self : «D».starProjection.adjoint = «D».starProjection :=
+      ContinuousLinearMap.isSelfAdjoint_iff'.mp (isSelfAdjoint_starProjection «D»)
     have eq := congrArg (fun B : Q →L[ℝ] Y ↦ B.adjoint) fixed
     simpa only [ContinuousLinearMap.adjoint_comp,self] using eq
   have hFrame := readFrame w.μ raw.valid.μ_pos (small.trans ((min_le_left ..).trans (min_le_left ..)))
@@ -472,7 +472,7 @@ theorem exists_terminal_frame_strength_budget_of_performed_fields (J : ℕ) (p :
 
 section Source
 
-variable {ι M : Type*} [Fintype ι] [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+variable {«ι» M : Type*} [Fintype «ι»] [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
 local notation "Target" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,X)
 local notation "IY" => 𝓘(ℝ,Target)
@@ -486,7 +486,7 @@ own shape history. The derivative prices of the separate old material
 columns and ordinary cutoffs are the two primitive inputs. The same
 transported rows retain their common value bound and synthesis lower bound
 on the entire solving domain. -/
-theorem exists_terminal_material_sourceRowGeometry_with_values (A : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+theorem exists_terminal_material_sourceRowGeometry_with_values (A : BufferedScalarAtlas «ι» n M) (g : Reference.Draft.Metric n M)
     (m N J : ℕ) (hJ : 1 ≤ J) (order : N ≤ J) (hist : ShapePrices)
     (basisCost cutoffCost : Fin q → ℝ≥0) (L a R Hf Smodel Emax : ℝ) (ha : 0 < a)
     (models : Set Model) (compact : IsCompact models)
@@ -496,11 +496,11 @@ theorem exists_terminal_material_sourceRowGeometry_with_values (A : BufferedScal
       ∀ (K U : Set X) (initial : MainPacket.Event Id d → ℝ) (w : Window₀) (f : OldFrame n (criticalDim n) q)
         (history : ShapeInputs J K U initial hist w f), w.μ ≤ η →
       TerminalOldOperatorMaterials J w.domain w.observations f basisCost cutoffCost →
-      ∀ K₀ KC : ℝ, let fee := K₀/w.C^2+KC*(w.eOld+w.t+w.μ)
+      ∀ K₀ KC : ℝ, let fee := K₀/w.C ^ 2+KC*(w.eOld+w.t+w.μ)
       fee ≤ α/2 → fee ≤ Emax → JetBudget J nativeScale w.domain w.observations (shapeResidual w f) fee →
       JetBudget J nativeScale w.domain w.observations (terminalShapeModel w f) Smodel →
       (∀ y ∈ w.observations, terminalShapeModel w f y ∈ models) →
-      ∀ (i : ι) (c : ι → X), c i = w.center → ∀ Ω Z : Set X, IsOpen Ω → Z ⊆ Ω →
+      ∀ (i : «ι») (c : «ι» → X), c i = w.center → ∀ Ω Z : Set X, IsOpen Ω → Z ⊆ Ω →
       Ω ⊆ w.observations → Ω ⊆ A.observationSet c w.scale i →
       ∀ F : M → Target, ContMDiff IM IY ∞ F →
       (∀ y ∈ Ω, F ∘ ((A.chart i).symm : X → M) =ᶠ[𝓝 (w.point y)]
@@ -524,9 +524,9 @@ theorem exists_terminal_material_sourceRowGeometry_with_values (A : BufferedScal
         (physicalShapeColumns frame (terminalHeldStrength f w.C) l) x‖ ≤ Czero) ∧
       (∀ x ∈ Ω, ∀ z : Q, (α/4)*‖z‖ ≤ ‖normalRowSynthesis w.μ G
         (physicalShapeColumns frame (terminalHeldStrength f w.C)) x z‖) := by
-  obtain ⟨η,F₀,E₀,D,hη,hF₀,hE₀,_,ops⟩ := exists_terminal_frame_strength_budget (n := n) (k := criticalDim n)
+  obtain ⟨η,F₀,E₀,«D»,hη,hF₀,hE₀,_,ops⟩ := exists_terminal_frame_strength_budget (n := n) (k := criticalDim n)
     (Reg := Reg) (Id := Id) (Donor := Donor) (Copy := Copy) (d := d) J hist basisCost cutoffCost
-  let B := max R D
+  let B := max R «D»
   obtain ⟨α,radius,R₀,P,Czero,hα,hr,h1,hR₀,hP,hzero,make⟩ := exists_terminal_sourceRowGeometry_with_values
     (Reg := Reg) (Label := Id) (Donor := Donor) (Copy := Copy) (d₀ := d)
     A g m N L a B Hf F₀ E₀ Smodel Emax ha hF₀ hE₀ models compact span
@@ -549,7 +549,7 @@ theorem exists_terminal_material_sourceRowGeometry_with_values (A : BufferedScal
     buf ell Δ eb ed hess j
 
 /-- Project the material geometry from the same terminal purchase. -/
-theorem exists_terminal_material_sourceRowGeometry (A : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+theorem exists_terminal_material_sourceRowGeometry (A : BufferedScalarAtlas «ι» n M) (g : Reference.Draft.Metric n M)
     (m N J : ℕ) (hJ : 1 ≤ J) (order : N ≤ J) (hist : ShapePrices)
     (basisCost cutoffCost : Fin q → ℝ≥0) (L a R Hf Smodel Emax : ℝ) (ha : 0 < a)
     (models : Set Model) (compact : IsCompact models)
@@ -559,11 +559,11 @@ theorem exists_terminal_material_sourceRowGeometry (A : BufferedScalarAtlas ι n
       ∀ (K U : Set X) (initial : MainPacket.Event Id d → ℝ) (w : Window₀) (f : OldFrame n (criticalDim n) q)
         (history : ShapeInputs J K U initial hist w f), w.μ ≤ η →
       TerminalOldOperatorMaterials J w.domain w.observations f basisCost cutoffCost →
-      ∀ K₀ KC : ℝ, let fee := K₀/w.C^2+KC*(w.eOld+w.t+w.μ)
+      ∀ K₀ KC : ℝ, let fee := K₀/w.C ^ 2+KC*(w.eOld+w.t+w.μ)
       fee ≤ α/2 → fee ≤ Emax → JetBudget J nativeScale w.domain w.observations (shapeResidual w f) fee →
       JetBudget J nativeScale w.domain w.observations (terminalShapeModel w f) Smodel →
       (∀ y ∈ w.observations, terminalShapeModel w f y ∈ models) →
-      ∀ (i : ι) (c : ι → X), c i = w.center → ∀ Ω Z : Set X, IsOpen Ω → Z ⊆ Ω →
+      ∀ (i : «ι») (c : «ι» → X), c i = w.center → ∀ Ω Z : Set X, IsOpen Ω → Z ⊆ Ω →
       Ω ⊆ w.observations → Ω ⊆ A.observationSet c w.scale i →
       ∀ F : M → Target, ContMDiff IM IY ∞ F →
       (∀ y ∈ Ω, F ∘ ((A.chart i).symm : X → M) =ᶠ[𝓝 (w.point y)]
@@ -616,7 +616,7 @@ theorem terminal_installed_hessian_of_history {J : ℕ} {hist : ShapePrices} {K 
 /-- The two first-derivative tables of the actual terminal history pay for the
 installed Hessian while retaining the value bounds and the common synthesis
 lower bound for the transported rows. -/
-theorem exists_terminal_material_sourceRowGeometry_of_history (A : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+theorem exists_terminal_material_sourceRowGeometry_of_history (A : BufferedScalarAtlas «ι» n M) (g : Reference.Draft.Metric n M)
     (m N J : ℕ) (hJ : 1 ≤ J) (order : N ≤ J) (hist : ShapePrices)
     (basisCost cutoffCost : Fin q → ℝ≥0) (L a R Smodel Emax : ℝ) (ha : 0 < a)
     (models : Set Model) (compact : IsCompact models)
@@ -626,11 +626,11 @@ theorem exists_terminal_material_sourceRowGeometry_of_history (A : BufferedScala
       ∀ (K U : Set X) (initial : MainPacket.Event Id d → ℝ) (w : Window₀) (f : OldFrame n (criticalDim n) q)
         (history : ShapeInputs J K U initial hist w f), w.μ ≤ η →
       TerminalOldOperatorMaterials J w.domain w.observations f basisCost cutoffCost →
-      ∀ K₀ KC : ℝ, let fee := K₀/w.C^2+KC*(w.eOld+w.t+w.μ)
+      ∀ K₀ KC : ℝ, let fee := K₀/w.C ^ 2+KC*(w.eOld+w.t+w.μ)
       fee ≤ α/2 → fee ≤ Emax → JetBudget J nativeScale w.domain w.observations (shapeResidual w f) fee →
       JetBudget J nativeScale w.domain w.observations (terminalShapeModel w f) Smodel →
       (∀ y ∈ w.observations, terminalShapeModel w f y ∈ models) →
-      ∀ (i : ι) (c : ι → X), c i = w.center → ∀ Ω Z : Set X, IsOpen Ω → Z ⊆ Ω →
+      ∀ (i : «ι») (c : «ι» → X), c i = w.center → ∀ Ω Z : Set X, IsOpen Ω → Z ⊆ Ω →
       Ω ⊆ w.observations → Ω ⊆ A.observationSet c w.scale i →
       ∀ F : M → Target, ContMDiff IM IY ∞ F →
       (∀ y ∈ Ω, F ∘ ((A.chart i).symm : X → M) =ᶠ[𝓝 (w.point y)]
@@ -672,10 +672,10 @@ theorem exists_terminal_material_sourceRowGeometry_of_history (A : BufferedScala
 /-- Geometry, pointwise row values and the common synthesis lower bound
 for one installed physical history and its succeeding physical comparison. -/
 abbrev TerminalSourceRowGeometryObservation
-    (atlas : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+    (atlas : BufferedScalarAtlas «ι» n M) (g : Reference.Draft.Metric n M)
     (m N : ℕ) (L a α radius R₀ framePrice strengthPrice Czero : ℝ)
     (w : Window₀) (f : OldFrame n (criticalDim n) q) (physicalOld : X → Target) : Prop :=
-  ∀ (i : ι) (c : ι → X), c i = w.center → ∀ Ω Z : Set X, IsOpen Ω → Z ⊆ Ω →
+  ∀ (i : «ι») (c : «ι» → X), c i = w.center → ∀ Ω Z : Set X, IsOpen Ω → Z ⊆ Ω →
   Ω ⊆ w.observations → Ω ⊆ atlas.observationSet c w.scale i →
   ∀ F : M → Target, ContMDiff IM IY ∞ F →
   (∀ y ∈ Ω, F ∘ ((atlas.chart i).symm : X → M) =ᶠ[𝓝 (w.point y)]
@@ -698,7 +698,7 @@ abbrev TerminalSourceRowGeometryObservation
     (physicalShapeColumns frame (terminalHeldStrength f w.C)) x z‖)
 
 private theorem exists_source_geometry_of_smoothed_rows
-    (atlas : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+    (atlas : BufferedScalarAtlas «ι» n M) (g : Reference.Draft.Metric n M)
     (m N J : ℕ) (order : N ≤ J) (L a : ℝ) (ha : 0 < a) (hist : ShapePrices)
     (basisCost cutoffCost : Fin q → ℝ≥0) (C K₀ KC δ Smodel V α rs : ℝ)
     (hKC : 0 < KC) (hα : 0 < α) (hrs : 0 < rs) :
@@ -710,7 +710,7 @@ private theorem exists_source_geometry_of_smoothed_rows
       JetBudget J nativeScale w.domain w.observations (terminalShapeModel w f) Smodel →
       JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w f) V →
       JetBudget J nativeScale w.domain w.observations (shapeResidual w f) (K₀/C ^ 2+KC*(w.eOld+w.t+w.μ)) →
-      (∀ (i : ι) (c : ι → X), c i = w.center → ∀ Ω : Set X, IsOpen Ω → Ω ⊆ w.observations →
+      (∀ (i : «ι») (c : «ι» → X), c i = w.center → ∀ Ω : Set X, IsOpen Ω → Ω ⊆ w.observations →
         Ω ⊆ atlas.observationSet c w.scale i →
         TerminalHistorySmoothedRowObservation atlas g w f α rs i c Ω history.physicalOld) →
       TerminalSourceRowGeometryObservation atlas g m N L a α radius R₀ P E₀ Czero w f history.physicalOld := by
@@ -731,9 +731,9 @@ private theorem exists_source_geometry_of_smoothed_rows
   have hb₁ : b ≤ 1 := (mul_le_of_le_one_left (Real.rpow_nonneg p.positive.le _) p.width_le_one).trans
     (Real.rpow_le_one p.positive.le p.small.le (blocks r).ε_pos.le)
   let σ := (w.scale : ℝ)*w.μ
-  let D := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
+  let «D» := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
   have compared := guard i c center Ω hopen inside body F p.position hF p.smooth installed relative
-    (close.trans (min_le_right ..)) (blocks r).grade b hb buf D
+    (close.trans (min_le_right ..)) (blocks r).grade b hb buf «D»
   let strength := terminalHeldStrength f w.C
   let native := fun (H : M → Target) ↦ nativePosition (H ∘ ((atlas.chart i).symm : X → M)) (c i) w.scale
   let columns := comparisonNormalColumns (atlas.chart i) (c i) w.scale w.μ F Fbar (terminalCarrierColumn w f)
@@ -743,7 +743,7 @@ private theorem exists_source_geometry_of_smoothed_rows
       (terminalCarrierFrame w f) strength
   have rows := carrier_native_rows_eq_global atlas c w.scale F Fbar i w.μ (terminalCarrierFrame w f) strength
   have smooth : ContMDiff IM IY ∞ Fbar :=
-    physicalComparison_contMDiff atlas w.scale w.μ (blocks r).grade b F p.position hF p.smooth D
+    physicalComparison_contMDiff atlas w.scale w.μ (blocks r).grade b F p.position hF p.smooth «D»
   have shape : PhysicalShapeRowSource w.μ (α/4) G frame strength Ω := by
     refine ⟨by linarith only [hα],fun x hx ↦ nativeReferenceMap_smooth atlas c w.scale Fbar smooth i x (body hx),?_⟩
     intro x hx v
@@ -763,7 +763,7 @@ private theorem exists_source_geometry_of_smoothed_rows
     (by simpa only [sameC] using residual) model reader (frameReg := op.frameReg.mono sub)
     (strengthReg := op.strengthReg.mono sub) (frameTable := op.frameTable) (strengthTable := op.strengthTable)
     (hessian := fun k hk x hx ↦ hess k (hk.trans order) x hx)
-  have fits : (K₀/w.C^2+KC*(w.eOld+w.t+w.μ))+Smodel ≤ Rold := by
+  have fits : (K₀/w.C ^ 2+KC*(w.eOld+w.t+w.μ))+Smodel ≤ Rold := by
     rw [sameC]
     exact add_le_add_right (add_le_add_left (mul_le_mul_of_nonneg_left budget hKC.le) _) _
   have inputs : PhysicalReferenceRowMaterials b w.μ (native F) (terminalCarrierFrame w f) strength Ω N
@@ -789,7 +789,7 @@ variable {Ord Res Ax Mode Site : Type*} [Fintype Reg]
 floor used in the source geometry. The old material supplies its model derivatives.
 All row and operator prices precede the window and the correction state. -/
 theorem exists_four_part_terminal_sourceRowGeometry_of_history
-    (atlas : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+    (atlas : BufferedScalarAtlas «ι» n M) (g : Reference.Draft.Metric n M)
     (m N J : ℕ) (hJ : 1 ≤ J) (order : N ≤ J) (L a : ℝ) (ha : 0 < a)
     (T : TerminalFourierData Reg Res Mode X Fib) (data : SlowDebit.FourPartData Ord Res Ax Mode Site X)
     (initial : MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label data) (criticalDim n) → ℝ)
@@ -837,7 +837,7 @@ theorem exists_four_part_terminal_sourceRowGeometry_of_history
 before the slow fields, ratios and terminal window. The physical material germs
 identify the selected sheets on the entire open domain. -/
 theorem exists_four_part_terminal_sourceRowGeometry_of_compact_materials
-    {H : Type*} [Fintype H] (atlas : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+    {H : Type*} [Fintype H] (atlas : BufferedScalarAtlas «ι» n M) (g : Reference.Draft.Metric n M)
     (m N J : ℕ) (hJ : 1 ≤ J) (order : N ≤ J) (L a : ℝ) (ha : 0 < a)
     (T : TerminalFourierData Reg Res Mode X Fib) (base : SlowDebit.FourPartData Ord Res Ax Mode Site X)
     (initial : MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label base) (criticalDim n) → ℝ)
@@ -923,8 +923,8 @@ theorem exists_four_part_terminal_sourceRowGeometry_of_compact_materials
 /-- The actual position recorded by the terminal installation determines its
 normal tensor on the open room. Both target constants disappear upon
 differentiating the position identity. -/
-theorem terminal_native_normal_eq_of_installed_position (atlas : BufferedScalarAtlas ι n M)
-    (c : ι → X) (s : {r : ℝ // 0 < r}) (F : M → Target) (i : ι) (u : X → Target)
+theorem terminal_native_normal_eq_of_installed_position (atlas : BufferedScalarAtlas «ι» n M)
+    (c : «ι» → X) (s : {r : ℝ // 0 < r}) (F : M → Target) (i : «ι») (u : X → Target)
     {O : Set X} (opened : IsOpen O) (offset : Target)
     (installed : EqOn (nativePosition (F ∘ ((atlas.chart i).symm : X → M)) (c i) s)
       (fun y ↦ u y-offset) O) :
@@ -947,7 +947,7 @@ theorem terminal_native_normal_eq_of_installed_position (atlas : BufferedScalarA
 /-- The same four-part purchase uses either the observed updated normal tensor
 or the preterminal row table. Its selected price precedes the applied window. -/
 theorem exists_four_part_terminal_sourceRowGeometry_of_model_floor_and_room_jets
-    (atlas : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+    (atlas : BufferedScalarAtlas «ι» n M) (g : Reference.Draft.Metric n M)
     (m N J : ℕ) (hJ : 1 ≤ J) (order : N ≤ J) (L a : ℝ) (ha : 0 < a)
     (T : TerminalFourierData Reg Res Mode X Fib) (base : SlowDebit.FourPartData Ord Res Ax Mode Site X)
     (initial : MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label base) (criticalDim n) → ℝ)
@@ -972,7 +972,7 @@ theorem exists_four_part_terminal_sourceRowGeometry_of_model_floor_and_room_jets
       ∀ history : ShapeInputs J K U initial hist w f, w.eOld+w.t+w.μ ≤ δ →
       TerminalOldOperatorMaterials J w.domain w.observations f basisCost cutoffCost →
       (if useFullNormal = true then
-        IsOpen w.observations ∧ ∃ (c : ι → X) (i : ι) (F : M → Target) (offset : Target),
+        IsOpen w.observations ∧ ∃ (c : «ι» → X) (i : «ι») (F : M → Target) (offset : Target),
           EqOn (nativePosition (F ∘ ((atlas.chart i).symm : X → M)) (c i) w.scale)
             (fun y ↦ (w.old+w.Z) y-offset) w.observations ∧
           JetBudget J nativeScale w.observations w.observations
@@ -1030,7 +1030,7 @@ theorem exists_four_part_terminal_sourceRowGeometry_of_model_floor_and_room_jets
 have a paid jet table and whose complete tensor has the specified normal
 lower bound. The four-part packet pays for the remaining derivatives. -/
 theorem exists_four_part_terminal_sourceRowGeometry_of_model_floor_and_old_jets
-    (atlas : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+    (atlas : BufferedScalarAtlas «ι» n M) (g : Reference.Draft.Metric n M)
     (m N J : ℕ) (hJ : 1 ≤ J) (order : N ≤ J) (L a : ℝ) (ha : 0 < a)
     (T : TerminalFourierData Reg Res Mode X Fib) (base : SlowDebit.FourPartData Ord Res Ax Mode Site X)
     (initial : MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label base) (criticalDim n) → ℝ)
@@ -1066,7 +1066,7 @@ theorem exists_four_part_terminal_sourceRowGeometry_of_model_floor_and_old_jets
 
 /-- Buy the old jet table from its physical sheets and the model floor from the compact spanning family. -/
 theorem exists_four_part_terminal_sourceRowGeometry_of_old_model_sheets
-    {H : Type*} [Fintype H] (atlas : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+    {H : Type*} [Fintype H] (atlas : BufferedScalarAtlas «ι» n M) (g : Reference.Draft.Metric n M)
     (m N J : ℕ) (hJ : 1 ≤ J) (order : N ≤ J) (L a : ℝ) (ha : 0 < a)
     (T : TerminalFourierData Reg Res Mode X Fib) (base : SlowDebit.FourPartData Ord Res Ax Mode Site X)
     (initial : MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label base) (criticalDim n) → ℝ)
