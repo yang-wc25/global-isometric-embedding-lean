@@ -1,0 +1,79 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-3-1796791912743",
+  "timestamp_utc": "2026-12-09T04:57:39Z",
+  "commit_sha": "7e56db3b07161c2b7c1fdf88898e0ca8a96c5e5a",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 6,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.SignedGroupAssembly",
+    "CriticalEmbedding.Endpoint.ComplexOrdinaryDimension",
+    "CriticalEmbedding.Endpoint.InstalledMaterialDirections"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.InstalledPencilRows.groupRank",
+    "CriticalEmbedding.Endpoint.InstalledPencilRows.frames_of_steps",
+    "CriticalEmbedding.Endpoint.InstalledGroupFrames.span_dimensions",
+    "CriticalEmbedding.Endpoint.InstalledGroupChart.groups",
+    "CriticalEmbedding.Endpoint.InstalledPencilRows.groupArc",
+    "CriticalEmbedding.Endpoint.InstalledPencilRows.groups_of_signed_family",
+    "CriticalEmbedding.Endpoint.MaterialRankInertia.signedGroupFamilies",
+    "CriticalEmbedding.Endpoint.absoluteEndpointThreshold_realSlice",
+    "CriticalEmbedding.Endpoint.absoluteEndpointDimensionData",
+    "CriticalEmbedding.Endpoint.elect_absoluteEndpoint_material",
+    "CriticalEmbedding.Endpoint.absoluteEndpoint_signedGroups",
+    "CriticalEmbedding.Endpoint.installedMaterial_signedGroups"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/SignedGroupAssembly.lean": {
+      "bytes": 46108,
+      "git_blob_sha": "321d4cea401882ca2a6696f00d50c351b51abe5d"
+    },
+    "CriticalEmbedding/Endpoint/ComplexOrdinaryDimension.lean": {
+      "bytes": 73931,
+      "git_blob_sha": "97de6520ae3f8e28c29d41894b24d6dd1bcac628"
+    },
+    "CriticalEmbedding/Endpoint/InstalledMaterialDirections.lean": {
+      "bytes": 54996,
+      "git_blob_sha": "24f8141ba1acb69495dae2cdf4bac1ac2c328ed1"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.SignedGroupAssembly CriticalEmbedding.Endpoint.ComplexOrdinaryDimension CriticalEmbedding.Endpoint.InstalledMaterialDirections",
+      "exit_code": 1,
+      "duration_sec": 332.86,
+      "output_bytes": 628761
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 67038,
+      "git_blob_sha": "370f43a584f8a173097666537e3ab4480175ae2f"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 421.9
+}
