@@ -260,6 +260,100 @@ section GuardedMode
 open CriticalEmbedding.Phase1
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 
+/-- The two supported global fields of one carrier, with their demodulated
+metric variation and real strain in the same tangent slots. -/
+abbrev QuarticCarrierStrain
+    {S : Type*} {N : Type*} {n k : ℕ}
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    [TopologicalSpace N] [T2Space N] [ChartedSpace (Eu n) N]
+    [IsManifold 𝓘(ℝ, Eu n) ∞ N]
+    (G : N → Eu (criticalDim n)) (d : OpenPartialHomeomorph N (Eu n))
+    (Ω K : Set (Eu n)) (w μ : ℝ) (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
+    (B : Eu n → S →L[ℝ] Eu k) (TR TI : Eu n → StrongDual ℝ S)
+    (a : Eu n → ℂ) (ξ : Eu n → StrongDual ℝ (Eu n)) : Prop :=
+    let F := G ∘ (d.symm : Eu n → N)
+    let pencil := fun y : Eu n => normedMixedStressPencil j (B y) (ξ y)
+    let solve := fun (T : Eu n → StrongDual ℝ S) (y : Eu n) =>
+      Function.invFun (pencil y) ((T y).comp (B y).ker.subtypeL)
+    let cR := fun y : Eu n => (1 / 2 : ℝ) • solve TI y
+    let cI := fun y : Eu n => (-1 / 2 : ℝ) • solve TR y
+    let CR := fun y : Eu n => (InnerProductSpace.toDual ℝ (Eu n)).symm (cR y)
+    let CI := fun y : Eu n => (InnerProductSpace.toDual ℝ (Eu n)).symm (cI y)
+    ∃ WR WI : N → Eu (criticalDim n),
+      ContMDiff 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu (criticalDim n)) ∞ WR ∧
+      ContMDiff 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu (criticalDim n)) ∞ WI ∧
+      tsupport WR ⊆ d.symm '' K ∧ tsupport WI ⊆ d.symm '' K ∧
+      HasCompactSupport WR ∧ HasCompactSupport WI ∧
+      ∀ x ∈ Ω, ∀ v z : Eu n,
+        let D := fderiv ℝ F x
+        let Γ := (D.adjoint.comp D).inverse (D.adjoint (fderiv ℝ (fderiv ℝ F) x v z))
+        let L := fun C : Eu n → Eu n =>
+          inner ℝ (fderiv ℝ C x v) z + inner ℝ (fderiv ℝ C x z) v - 2 * inner ℝ Γ (C x)
+        let q := j.symm (symmetricSquareProduct (Eu n) v z)
+        let principal := ((TR x q : ℝ) : ℂ) + Complex.I * ((TI x q : ℝ) : ℂ)
+        let transport := ((L CR : ℝ) : ℂ) + Complex.I * ((L CI : ℝ) : ℂ)
+        let γ := fun (W : N → Eu (criticalDim n)) (t : ℝ) =>
+          quarticPacketComponent d v z (inducedMetric (I := 𝓘(ℝ,Eu n)) (fun y ↦ G y + t • W y)) x
+        a x ≠ 0 ∧
+        (a x)⁻¹ * (Complex.ofReal (deriv (γ WR : ℝ → ℝ) (0 : ℝ)) + Complex.I * Complex.ofReal (deriv (γ WI : ℝ → ℝ) (0 : ℝ))) =
+          (μ : ℂ) * (principal + (w : ℂ) * transport) ∧
+        quarticPacketComponent d v z (linearStrain (I := 𝓘(ℝ,Eu n)) μ G WR) x =
+          (a x * principal).re + w * (a x * transport).re
+
+/-- Convert the metric identity of the actual supported carrier into the
+real linear strain used by a quartic packet slot. -/
+theorem quarticCarrierStrain_of_global_metric_identity
+    {S : Type*} {N : Type*} {n k : ℕ}
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    [TopologicalSpace N] [T2Space N] [ChartedSpace (Eu n) N]
+    [IsManifold 𝓘(ℝ, Eu n) ∞ N]
+    (G : N → Eu (criticalDim n)) (hG : ContMDiff 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu (criticalDim n)) ∞ G)
+    (d : OpenPartialHomeomorph N (Eu n)) (Ω K : Set (Eu n)) (w μ : ℝ) (hμ : μ ≠ 0)
+    (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) (H : Eu n → S ≃L[ℝ] StrongDual ℝ S)
+    (B : Eu n → S →L[ℝ] Eu k) (TR TI : Eu n → StrongDual ℝ S)
+    (frame : Eu n → Eu k →L[ℝ] Eu (criticalDim n)) (strength : Eu n → Eu k →L[ℝ] Eu k)
+    (a : Eu n → ℂ) (ξ : Eu n → StrongDual ℝ (Eu n)) (hunit : ∀ x ∈ Ω, a x ≠ 0)
+    (metric : Correction.IntegerCarriers.GlobalCarrierMetricIdentity
+      G d Ω K w μ j H B TR TI frame strength a ξ) :
+    QuarticCarrierStrain G d Ω K w μ j B TR TI a ξ := by
+  classical
+  delta QuarticCarrierStrain
+  intro F pencil solve cR cI CR CI
+  obtain ⟨hR, hI, hRS, hIS, hRC, hIC, observed⟩ := metric
+  let eR := fun y : Eu n => metricRowCoefficient (H y) (B y)
+    (-(mixedStressCovector j (ξ y) (cI y)) - (1 / 2 : ℝ) • TR y)
+  let eI := fun y : Eu n => metricRowCoefficient (H y) (B y)
+    (mixedStressCovector j (ξ y) (cR y) - (1 / 2 : ℝ) • TI y)
+  let νR := fun y : Eu n => frame y (strength y
+    ((InnerProductSpace.toDual ℝ (Eu k)).symm (eR y)))
+  let νI := fun y : Eu n => frame y (strength y
+    ((InnerProductSpace.toDual ℝ (Eu k)).symm (eI y)))
+  let P := fun y : Eu n => freeGramRightInverse (fderiv ℝ F y) ((μ * w) • CR y) + νR y
+  let Q := fun y : Eu n => freeGramRightInverse (fderiv ℝ F y) ((μ * w) • CI y) + νI y
+  let UR := fun y : Eu n => WithLp.toLp 2 (fun i : Fin (criticalDim n) =>
+    (a y * ((P y i : ℂ) + Complex.I * (Q y i : ℂ))).re)
+  let UI := fun y : Eu n => WithLp.toLp 2 (fun i : Fin (criticalDim n) =>
+    (a y * ((P y i : ℂ) + Complex.I * (Q y i : ℂ))).im)
+  let ZR := Ω.indicator UR
+  let ZI := Ω.indicator UI
+  let WR := d.source.indicator (ZR ∘ (d : N → Eu n))
+  let WI := d.source.indicator (ZI ∘ (d : N → Eu n))
+  refine ⟨WR, WI, hR, hI, hRS, hIS, hRC, hIC, ?_⟩
+  intro x hx v z D Γ L q principal transport γ
+  have unit := hunit x hx
+  obtain ⟨_, _, hdem⟩ := observed x hx v z
+  have dem : (a x)⁻¹ * (Complex.ofReal (deriv (γ WR : ℝ → ℝ) (0 : ℝ)) + Complex.I * Complex.ofReal (deriv (γ WI : ℝ → ℝ) (0 : ℝ))) =
+      (μ : ℂ) * (principal + (w : ℂ) * transport) := by
+    have collect (r i u t : ℝ) :
+        (μ : ℂ) * (((r + w * u : ℝ) : ℂ) + Complex.I * ((i + w * t : ℝ) : ℂ)) =
+          (μ : ℂ) * (((r : ℂ) + Complex.I * (i : ℂ)) +
+            (w : ℂ) * ((u : ℂ) + Complex.I * (t : ℂ))) := by
+      push_cast
+      ring
+    exact hdem.trans (collect (TR x q) (TI x q) (L CR) (L CI))
+  exact ⟨unit, dem, real_packet_strain_of_demodulation G WR WI hG hR (d.symm x)
+    (inverseChartTangent d x v) (inverseChartTangent d x z) hμ w unit principal transport dem⟩
+
 /-- Select the two actual global fields of a guarded nonzero mode from the
 integer-carrier mixed solve. Its covariant transport remainder is computed
 from the right-inverse envelope. These identities supply both the
@@ -346,44 +440,90 @@ theorem exists_guarded_quartic_packet
           (a x * principal).re + w * (a x * transport).re := by
   classical
   intro F hn hshape a κ q₀ mat hcenter hmove hangle hreserve ξ pencil solve cR cI CR CI
-  obtain ⟨hR, hI, hRS, hIS, hRC, hIC, observed⟩ :=
-    Correction.IntegerCarriers.mixed_integer_carrier_guarded_global_metric_identity
+  apply quarticCarrierStrain_of_global_metric_identity G hG d (Metric.ball o r) K w μ hμ
+    j H B TR TI frame strength a ξ
+  · intro x _
+    exact Finset.prod_ne_zero_iff.mpr fun l _ ↦ zpow_ne_zero _ (Complex.exp_ne_zero _)
+  · exact Correction.IntegerCarriers.mixed_integer_carrier_guarded_global_metric_identity
       G hG d hd o r hr hK hKΩ hΩd himm m φ wavelength hw hμ hfast H₂ hH₂ hm hφ₂ hjet hφ
       j H hH B hB c hchart β u ξ₀ Lip e₀ eF g hg hs TR TI hTR hTI hzero frame strength
       hframe hstrength hn hshape hcenter hmove hangle hreserve
-  let eR := fun y : Eu n => metricRowCoefficient (H y) (B y)
-    (-(mixedStressCovector j (ξ y) (cI y)) - (1 / 2 : ℝ) • TR y)
-  let eI := fun y : Eu n => metricRowCoefficient (H y) (B y)
-    (mixedStressCovector j (ξ y) (cR y) - (1 / 2 : ℝ) • TI y)
-  let νR := fun y : Eu n => frame y (strength y
-    ((InnerProductSpace.toDual ℝ (Eu k)).symm (eR y)))
-  let νI := fun y : Eu n => frame y (strength y
-    ((InnerProductSpace.toDual ℝ (Eu k)).symm (eI y)))
-  let P := fun y : Eu n => freeGramRightInverse (fderiv ℝ F y) ((μ * w) • CR y) + νR y
-  let Q := fun y : Eu n => freeGramRightInverse (fderiv ℝ F y) ((μ * w) • CI y) + νI y
-  let UR := fun y : Eu n => WithLp.toLp 2 (fun i : Fin (criticalDim n) =>
-    (a y * ((P y i : ℂ) + Complex.I * (Q y i : ℂ))).re)
-  let UI := fun y : Eu n => WithLp.toLp 2 (fun i : Fin (criticalDim n) =>
-    (a y * ((P y i : ℂ) + Complex.I * (Q y i : ℂ))).im)
-  let ZR := (Metric.ball o r).indicator UR
-  let ZI := (Metric.ball o r).indicator UI
-  let WR := d.source.indicator (ZR ∘ (d : N → Eu n))
-  let WI := d.source.indicator (ZI ∘ (d : N → Eu n))
-  refine ⟨WR, WI, hR, hI, hRS, hIS, hRC, hIC, ?_⟩
-  intro x hx v z D Γ L q principal transport γ
-  have unit : a x ≠ 0 := Finset.prod_ne_zero_iff.mpr fun l _ ↦ zpow_ne_zero _ (Complex.exp_ne_zero _)
-  obtain ⟨_, _, hdem⟩ := observed x hx v z
-  have dem : (a x)⁻¹ * (Complex.ofReal (deriv (γ WR : ℝ → ℝ) (0 : ℝ)) + Complex.I * Complex.ofReal (deriv (γ WI : ℝ → ℝ) (0 : ℝ))) =
-      (μ : ℂ) * (principal + (w : ℂ) * transport) := by
-    have collect (r i u t : ℝ) :
-        (μ : ℂ) * (((r + w * u : ℝ) : ℂ) + Complex.I * ((i + w * t : ℝ) : ℂ)) =
-          (μ : ℂ) * (((r : ℂ) + Complex.I * (i : ℂ)) +
-            (w : ℂ) * ((u : ℂ) + Complex.I * (t : ℂ))) := by
-      push_cast
-      ring
-    exact hdem.trans (collect (TR x q) (TI x q) (L CR) (L CI))
-  exact ⟨unit, dem, real_packet_strain_of_demodulation G WR WI hG hR (d.symm x)
-    (inverseChartTangent d x v) (inverseChartTangent d x z) hμ w unit principal transport dem⟩
+
+open CriticalEmbedding.NewBatch09 in
+/-- The physical floor at the center and the nominal determinant reserve
+give the real strain and demodulated identity of the same global mode. -/
+theorem exists_quartic_packet_of_physical_row_floor
+    {n : ℕ} {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) :
+    ∃ Krow : ℝ, 0 < Krow ∧
+    ∀ {ι : Type*} {J : Type*} {F : Type*} {N : Type*} {k : ℕ}
+      [Fintype J] [DecidableEq J] [NormedAddCommGroup F] [NormedSpace ℝ F]
+      [TopologicalSpace N] [T2Space N] [ChartedSpace (Eu n) N] [IsManifold 𝓘(ℝ, Eu n) ∞ N]
+      (G : N → Eu (criticalDim n)) (d : OpenPartialHomeomorph N (Eu n)) (o : Eu n) (r : ℝ) (K : Set (Eu n))
+      (m : ι →₀ ℤ) (φ : ι → Eu n → ℝ) (wavelength : ι → ℝ) (w μ : ℝ)
+      (H : Eu n → S ≃L[ℝ] StrongDual ℝ S) (B : Eu n → S →L[ℝ] Eu k)
+      (TR TI : Eu n → StrongDual ℝ S)
+      (frame : Eu n → Eu k →L[ℝ] Eu (criticalDim n)) (strength : Eu n → Eu k →L[ℝ] Eu k)
+      (β : Module.Basis J ℝ (StrongDual ℝ (Eu n))) (u : Module.Basis J ℝ F)
+      (e : (B o).ker ≃ₗᵢ[ℝ] F) (α ε : ℝ),
+    let Ω := Metric.ball o r
+    let f := G ∘ (d.symm : Eu n → N)
+    0 < r → 0 < w → μ ≠ 0 → 0 < α →
+    ContMDiff 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu (criticalDim n)) ∞ G → d ∈ IsManifold.maximalAtlas 𝓘(ℝ, Eu n) ∞ N →
+    IsCompact K → K ⊆ Ω → Ω ⊆ d.target → (∀ y ∈ Ω, Function.Injective (fderiv ℝ f y)) →
+    (∀ l ∈ m.support, w ≤ wavelength l) → (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4 →
+    (∀ l ∈ m.support, ContDiffOn ℝ ∞ (φ l) Ω) →
+    (∀ y ∈ Ω, ∀ t : S, t ≠ 0 → 0 < H y t t) →
+    ContDiffOn ℝ ∞ TR Ω → ContDiffOn ℝ ∞ TI Ω →
+    (∀ y ∈ Ω, y ∉ K → TR y = 0 ∧ TI y = 0) →
+    ContDiffOn ℝ ∞ frame Ω → ContDiffOn ℝ ∞ strength Ω →
+    (∀ y ∈ Ω, ∀ b : Eu k, frame y (strength y b) ∈ (LinearMap.range (fderiv ℝ f y).toLinearMap)ᗮ) →
+    (∀ y ∈ Ω, ∀ v z : Eu n, B y (j.symm (symmetricSquareProduct (Eu n) v z)) =
+      μ⁻¹ • ((frame y).comp (strength y)).adjoint
+        ((LinearMap.range (fderiv ℝ f y).toLinearMap)ᗮ.starProjection (fderiv ℝ (fderiv ℝ f) y v z))) →
+    (∀ z : Eu k, α * ‖z‖ ≤ ‖normalRowSynthesis μ f
+      (fun (i : Fin k) y => frame y (strength y (EuclideanSpace.single i 1))) o z‖) →
+    (∀ y ∈ Ω, ‖B y - B o‖ ≤ ε) →
+    let γ := 1 / max 1 (Krow / α)
+    let V := (∑ i, ‖u i‖) / (γ - ε)
+    let Dcol := Real.toNNReal (ε * V / γ)
+    let kcol := ‖contractionKernelCovectorOperator j.toLinearMap‖ * ∑ l, ‖β l‖
+    ε < γ → ∀ Qbar : ℝ≥0, ∃ Kdet : ℝ≥0,
+      LipschitzOnWith Kdet (fun N : J → J → ℝ => Matrix.det (N : Matrix J J ℝ))
+        (Metric.closedBall 0 (kcol * V * (Qbar : ℝ))) ∧
+      let Lip := Kdet * Real.toNNReal (kcol * V)
+      let eF := (Kdet : ℝ) * kcol * (Qbar : ℝ) * (Dcol : ℝ)
+      let a := fun y : Eu n => ∏ l ∈ m.support, Complex.exp (Complex.I *
+        ((φ l y / wavelength l : ℝ) : ℂ)) ^ (m l)
+      let ξ := fun y : Eu n => ∑ l ∈ m.support,
+        ((m l : ℝ) * (w / wavelength l)) • fderiv ℝ (φ l) y
+      ∀ (ξ₀ : StrongDual ℝ (Eu n)) (e₀ H₂ Δ : ℝ), 0 ≤ H₂ → 0 < Δ →
+        (∀ y ∈ Ω, ∀ l ∈ m.support, ‖iteratedFDeriv ℝ 2 (φ l) y‖ ≤ H₂) →
+        let q₀ := Complex.ofRealCLM.comp ξ₀
+        let width := e₀ + 4 * H₂ * r
+        let center := (B o).ker.subtypeL.comp e.symm.toContinuousLinearEquiv.toContinuousLinearMap
+        let nominal : Matrix J J ℝ := fun i l =>
+          coordinatePencilOperator j (Complex.reCLM.comp q₀) center (β l) (u i)
+        ‖q₀‖ + max 0 width ≤ (Qbar : ℝ) →
+        dist ((-Complex.I * (w : ℂ) * (a o)⁻¹) • fderiv ℝ a o) q₀ ≤ e₀ →
+        Δ + eF + (Lip : ℝ) * width ≤ |nominal.det| →
+        QuarticCarrierStrain G d Ω K w μ j B TR TI a ξ := by
+  classical
+  obtain ⟨Krow, hKrow, packets⟩ :=
+    Correction.IntegerCarriers.mixed_integer_carrier_global_metric_identity_of_physical_row_floor j
+  refine ⟨Krow, hKrow, ?_⟩
+  intro ι J F N k _ _ _ _ _ _ _ _ G d o r K m φ wavelength w μ H B TR TI frame strength
+    β u e α ε Ω f hr hw hμ hα hG hd hK hKΩ hΩd himm hfast hm hφ hH hTR hTI hzero
+    hframe hstrength hn hshape hfloor hdrift γ V Dcol kcol hεγ Qbar
+  obtain ⟨Kdet, hbox, metric⟩ := packets G d o r K m φ wavelength w μ H B TR TI frame strength
+    β u e α ε hr hw hμ hα hG hd hK hKΩ hΩd himm hfast hm hφ hH hTR hTI hzero
+    hframe hstrength hn hshape hfloor hdrift hεγ Qbar
+  refine ⟨Kdet, hbox, ?_⟩
+  intro Lip eF a ξ ξ₀ e₀ H₂ Δ hH₂ hΔ hjet q₀ width center nominal hcap hbase hmargin
+  apply quarticCarrierStrain_of_global_metric_identity G hG d Ω K w μ hμ j H B TR TI frame strength a ξ
+  · intro x _
+    exact Finset.prod_ne_zero_iff.mpr fun l _ ↦ zpow_ne_zero _ (Complex.exp_ne_zero _)
+  · exact metric ξ₀ e₀ H₂ Δ hH₂ hΔ hjet hcap hbase hmargin
 
 #print axioms exists_guarded_quartic_packet
 

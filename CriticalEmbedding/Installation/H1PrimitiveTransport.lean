@@ -1,4 +1,5 @@
 import CriticalEmbedding.Installation.H1FixedCoverTransport
+import CriticalEmbedding.Reference.HeightPathControl
 
 /-! # A small genuine primitive in the fixed normal-cover radius
 
@@ -9,7 +10,7 @@ common frequency cutoff for every amplitude in the chosen interval.
 
 noncomputable section
 open Bundle Manifold Set Filter Topology GlobalEmbedding.Paper
-open scoped ContDiff Topology InnerProductSpace
+open scoped ContDiff Topology InnerProductSpace NNReal
 
 namespace CriticalEmbedding.Installation
 variable {n N : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
@@ -168,8 +169,101 @@ theorem exists_h1_primitive_on_fixed_cover [CompactSpace M] (P : M → E N)
   obtain ⟨hiQ,hvQ,hcolQ,_⟩ := move Q hQ p hp.le ht hdiff
   exact ⟨hQ,hiQ,hvalue,hdiff,hvQ,hcolQ⟩
 
+/-- One height pays a common differential radius before the horizontal map is
+chosen. A supported primitive in the full critical space retains half of
+both chord margins and transports the original normal columns. -/
+theorem exists_fixed_height_primitive_update [T2Space M] [CompactSpace M]
+    (hn : 7 ≤ n) (g : Reference.Draft.Metric n M) :
+    letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let d := fun x y : M => (riemannianEDist 𝓘(ℝ,E n) x y).toReal
+    ∃ (b : M → E (2*n+1)) (δ cb db a₀ : ℝ),
+      0 < δ ∧ 0 < cb ∧ 0 < db ∧ 0 < a₀ ∧
+      ∀ u : M → E (2*n-1), ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) ∞ u →
+        let F := initialCriticalGraph hn δ u b
+        ∃ (s : Finset M) (U : s → Set M) (v : s → Fin 2 → M → E (criticalDim n)),
+          (∀ i, IsOpen (U i) ∧ i.val ∈ U i) ∧ (univ : Set M) ⊆ ⋃ i, U i ∧
+          (∀ i c, ContMDiffOn 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ (v i c) (U i)) ∧
+          (∀ i x, x ∈ U i → (∀ c, v i c x ∈ normalSpace (I := 𝓘(ℝ,E n)) F x) ∧
+            Orthonormal ℝ (fun c ↦ v i c x)) ∧
+          ∀ (i : s) (a φ : M → ℝ), tsupport a ⊆ U i →
+          (∀ x ∈ tsupport a, ContMDiffAt 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ a x) →
+          (∀ x ∈ tsupport a, ContMDiffAt 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ φ x) →
+          ∀ p : ℝ, 0 < p → p ≤ a₀/6 → ∃ scale₀ > (0 : ℝ), scale₀ ≤ 1 ∧
+          ∀ η > (0 : ℝ), ∃ L ≥ (1 : ℝ), ∀ f ≥ L, ∀ l : ℝ, |l| ≤ scale₀ →
+            let G := F + Reference.primitiveCorrection f (fun x ↦ l*a x) φ (v i 0) (v i 1)
+            ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ G ∧ IsClosedEmbedding G ∧
+            (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) G x)) ∧
+            Reference.Draft.heightMargins G d (cb/2) (db/2) ∧
+            (∀ x, ‖G x - F x‖ < η) ∧
+            (∀ x w, ‖mvfderiv 𝓘(ℝ,E n) G x w - mvfderiv 𝓘(ℝ,E n) F x w‖ ≤ p*‖w‖) ∧
+            (∀ j c, ContMDiffOn 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞
+              (moveNormalColumn (n := n) F G (v j c)) (U j)) ∧
+            ∀ j x, x ∈ U j →
+              (∀ c, moveNormalColumn (n := n) F G (v j c) x ∈ normalSpace (I := 𝓘(ℝ,E n)) G x) ∧
+              Orthonormal ℝ (fun c ↦ moveNormalColumn (n := n) F G (v j c) x) ∧
+              ∀ c, ‖moveNormalColumn (n := n) F G (v j c) x - v j c x‖ ≤ 7*p/a₀ := by
+  let : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+  intro d
+  obtain ⟨b,δ,_,cb,db,a₀,hδ,hcb,hdb,ha₀,_,_,graph⟩ := exists_fixed_height_normal_gap_radius hn g
+  refine ⟨b,δ,cb,db,a₀,hδ,hcb,hdb,ha₀,?_⟩
+  intro u hu F
+  obtain ⟨hF,_,height,_,_,control⟩ := graph u hu
+  have hiF := (control F 0 le_rfl (div_nonneg ha₀.le (by norm_num)) (fun x w ↦ by
+    change ‖mvfderiv 𝓘(ℝ,E n) F x w - mvfderiv 𝓘(ℝ,E n) F x w‖ ≤ 0 * ‖w‖
+    simp)).1
+  have room : 2 ≤ criticalDim n - n := by
+    have h := Nat.mul_le_mul_left n (show 4 ≤ n+1 by omega)
+    unfold criticalDim
+    omega
+  obtain ⟨s,U,v,ho,cover,hv,cols⟩ := exists_finite_normal_columns F hF hiF room
+  refine ⟨s,U,v,ho,cover,hv,cols,?_⟩
+  intro i a φ hs ha hφ p hp hsmall
+  let t := min p (cb/2)
+  have ht : 0 < t := lt_min hp (half_pos hcb)
+  obtain ⟨scale₀,hscale,hunit,chooseFreq⟩ := exists_scaled_primitive_c1_window g F hF
+    (U i) (ho i).1 (v i) (hv i) (cols i) a φ hs ha hφ t ht
+  refine ⟨scale₀,hscale,hunit,?_⟩
+  intro η hη
+  obtain ⟨L,hL,steps⟩ := chooseFreq (min η (db/4)) (lt_min hη (by positivity))
+  refine ⟨L,hL,?_⟩
+  intro f hf l hl G
+  obtain ⟨hG,hval,hdiff⟩ := steps f hf l hl
+  have diff (x : M) (w : TangentSpace 𝓘(ℝ,E n) x) :
+      ‖mvfderiv 𝓘(ℝ,E n) G x w - mvfderiv 𝓘(ℝ,E n) F x w‖ ≤ p*‖w‖ :=
+    (hdiff x w).trans (mul_le_mul_of_nonneg_right (min_le_left _ _) (norm_nonneg w))
+  obtain ⟨hiG,gap⟩ := control G p hp.le hsmall diff
+  have half : 3*p/a₀ ≤ 1/2 := (div_le_iff₀ ha₀).mpr (by linarith)
+  have moved (j : s) := moveNormalColumn_smooth_orthonormal F G (U j) hF hG hiF hiG
+    (v j) (hv j) (cols j) (fun x _ ↦ (gap x).trans half)
+  let C : ℝ≥0 := ⟨cb/2, (half_pos hcb).le⟩
+  have hD (x : M) : ‖mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) (G-F) x‖ ≤ (C : ℝ) := by
+    change ‖mvfderiv 𝓘(ℝ,E n) (G-F) x‖ ≤ _
+    rw [mvfderiv_sub (hG.mdifferentiableAt (by simp)) (hF.mdifferentiableAt (by simp))]
+    apply ContinuousLinearMap.opNorm_le_bound _ C.property
+    intro w
+    exact (hdiff x w).trans (mul_le_mul_of_nonneg_right (min_le_right _ _) (norm_nonneg w))
+  have hm := Reference.heightMargins_add_of_mfderiv_bound g (b := F) (e := G-F)
+    (cb := cb) (db := db) (η := db/4)
+    ((hG.sub hF).of_le (by simp)) C (by change cb/2 < cb; linarith) (by linarith : 2*(db/4) < db)
+    (fun x ↦ (hval x).le.trans (min_le_right _ _)) hD height
+  have hrestore : (fun x ↦ F x + (G-F) x) = G := by
+    funext x
+    change F x + (G x - F x) = G x
+    abel
+  rw [hrestore, show cb - (C : ℝ) = cb/2 by change cb - cb/2 = cb/2; ring,
+    show db - 2*(db/4) = db/2 by ring] at hm
+  refine ⟨hG,hG.continuous.isClosedEmbedding (Reference.injective_of_heightMargins hm),
+    hiG,hm,fun x ↦ (hval x).trans_le (min_le_left _ _),diff,fun j ↦ (moved j).1,?_⟩
+  intro j x hx
+  obtain ⟨mem,orth,bound⟩ := (moved j).2 x hx
+  refine ⟨mem,orth,fun c ↦ (bound c).trans ?_⟩
+  calc
+    _ ≤ (7/3:ℝ)*(3*p/a₀) := mul_le_mul_of_nonneg_left (gap x) (by norm_num)
+    _ = _ := by ring
+
 #print axioms primitiveCorrection_scaled_amplitude
 #print axioms scaled_primitive_position_exact
 #print axioms exists_scaled_primitive_c1_window
 #print axioms exists_h1_primitive_on_fixed_cover
+#print axioms exists_fixed_height_primitive_update
 end CriticalEmbedding.Installation
