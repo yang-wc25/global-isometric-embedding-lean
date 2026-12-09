@@ -1,0 +1,77 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-accel-1-1796792691032",
+  "timestamp_utc": "2026-12-09T05:07:10Z",
+  "commit_sha": "127311df1b08a55fd2db4902b1962cc782b80373",
+  "worker_session": "lean-accel-1",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 13,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.PhysicalMixedWeightAssembly"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.foldedIntegerSource_neg",
+    "CriticalEmbedding.Convergence.quarticFoldedSourceRows_neg",
+    "CriticalEmbedding.Convergence.quarticFoldedSourceRows_neg_input",
+    "CriticalEmbedding.Convergence.PhysicalReturnWordPiece.full_velocity",
+    "CriticalEmbedding.Convergence.quartic_actual_feedback_uses_source",
+    "CriticalEmbedding.Convergence.quartic_return_preserves_prefix",
+    "CriticalEmbedding.Convergence.exists_integerUnitPlacement_finite_prices",
+    "CriticalEmbedding.Convergence.exists_integerUnitPlacement_prices_of_shape_floor",
+    "CriticalEmbedding.Convergence.conjugatePlacedIntegerMode",
+    "CriticalEmbedding.Convergence.integerUnitPlacement_restore",
+    "CriticalEmbedding.Convergence.exists_combinedIntegerWord_of_geometry",
+    "CriticalEmbedding.Convergence.MixedIntegerWord.Raw",
+    "CriticalEmbedding.Convergence.MixedIntegerWord.Raw.mk",
+    "CriticalEmbedding.Convergence.nativePacketBounds_of_trig_envelopes"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/PhysicalMixedWeightAssembly.lean": {
+      "bytes": 51470,
+      "git_blob_sha": "7e01874421ae0bb3a65417a37a2430fcbea9288d"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.PhysicalMixedWeightAssembly",
+      "exit_code": 0,
+      "duration_sec": 89.53,
+      "output_bytes": 475266
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.59,
+      "output_bytes": 29434
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 103312,
+      "git_blob_sha": "040cf75ba85374b17a21428de654357e70a825e4"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 250.73
+}
