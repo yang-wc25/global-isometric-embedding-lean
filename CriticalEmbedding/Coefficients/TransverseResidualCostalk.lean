@@ -33,6 +33,7 @@ variable {P Q V W : Type}
   (hb : ∀ q∈B.chart.source,q∈H ↔ (B.chart q).2≠0)
   (f : Germ G H a b)
 
+include A in
 theorem residual_derivative_onto : Surjective (fderiv ℝ F a) := by
   intro v
   let t : ResidualChartTransition.Product F a := (0,v)
@@ -50,6 +51,8 @@ variable (D : V ≃L[ℝ] W)
   (reflects : ∀ᶠ p in 𝓝 a,f.f p∈H ↔ p∈G)
   {O : Set P} (op : IsOpen O) (here : a∈O)
   (smooth : ContDiffOn ℝ ∞ f.f O)
+
+include A B hb intertwines reflects op here smooth
 
 /-- The extra chart uses the pulled-back physical residual. Its construction
 requires neither the same number of ambient variables nor invertibility on
@@ -102,7 +105,7 @@ theorem push_orientation (c : ℕ) (pos : 0<c)
   calc
     _ = orientationIso C G hC c pos dW v := ResidualSliceCostalk.push_orientation C B hC hb f
       Filter.EventuallyEq.rfl c pos dW v
-    _ = _ := by rw [orientation_natural A G ga C hC,normal]
+    _ = _ := by rw [orientation_natural A G ga C hC c pos dV dW v,normal]
 
 #print axioms exists_pulled_chart
 #print axioms push_read
