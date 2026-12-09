@@ -845,8 +845,9 @@ variable {n : ℕ} {g : Name → M → ℝ} {joint : Fin (2*(n/2)) ↪ Name}
   {name : Site → Finset (Fin (2*(n/2)))}
 
 /-- At each qualifying mark of the common raw election, derive both signed
-patches of every nonzero residual stress. The complex direction bounds and
-ordinary square tests use the same master matrices as the elected frame. -/
+patches of every nonzero residual stress. The actual range determines the
+coefficient equivalence, and the complex two-direction bound supplies the
+one-direction bound for the same symmetric measured table. -/
 theorem ae_absoluteMeasured_registered_both_signs {p : ℕ}
     (hn : absoluteMeasuredEndpointThreshold ≤ n)
     (anchor : Z →L[ℝ] N) (onto : Function.Surjective anchor)
@@ -877,13 +878,10 @@ theorem ae_absoluteMeasured_registered_both_signs {p : ℕ}
         (A : Fin (verticalSlotCount n) → Matrix (Fin n) (Fin n) ℝ),
       let B := recordedMaterialTable A
       read s = basis.equivFun.toContinuousLinearEquiv.toContinuousLinearMap →
-      ∀ hframe : (frame s).range = B.ker, ∀ hi : Function.Injective (frame s),
-      let j := measuredStressCoefficientFrame B (frame s) hframe hi
+      (frame s).range = B.ker → ∃ j : Z ≃ₗ[ℝ] B.ker,
+      (∀ z, (j z : PencilStressCoordinates n) = frame s z) ∧
       let W := measuredHeldForms basis B
       let D := measuredHeldResidual basis B ((C (q,a)).toLinearMap.comp j.symm.toLinearMap)
-      (∀ u : Fin n → ℂ, u ≠ 0 →
-        finrank ℂ (MaterialDirection.held (span ℂ ({u} : Set (Fin n → ℂ))) (fun i => (A i).map Complex.ofReal))
-          ≤ n-1+13603*(Nat.sqrt n+1)) →
       (∀ u : Fin 2 → Fin n → ℂ, LinearIndependent ℂ u →
         finrank ℂ (MaterialDirection.held (span ℂ (range u)) (fun i => (A i).map Complex.ofReal))
           ≤ 13603*(Nat.sqrt n+1)) →
@@ -909,18 +907,44 @@ theorem ae_absoluteMeasured_registered_both_signs {p : ℕ}
         let bad := materialAngularFailureCone W D ⊤ ∪ materialAngularFailureCone W D P
         Nonempty (MaterialSignedGroupPatch W D hD τ 1 bad (β s) (mask s) 96 (n/(17*96)) (n/9)) ∧
         Nonempty (MaterialSignedGroupPatch W D hD τ (-1) bad (β s) (mask s) 96 (n/(17*96)) (n/9)) := by
-  filter_upwards [ae_absoluteMeasured_registered_patches hn anchor onto frame read β mask
-    hX hZ hN hmarks O hO hf hr hβ hmask Ω hΩ C second hpivot hΨ hraw] with q elect
-  intro a ha s hs basis A B hread hframe hi j W D one two first slot weight hw hrow hrank
+  filter_upwards [ae_original_measured_signed_group_patches_of_range
+    (J := 13603*(Nat.sqrt n+1)) (b := n/20) (e := (31*n+9)/10) (l := n/20)
+    27206 (by norm_num) ((le_max_right _ _).trans hn)
+    (funded_direction_fee_bound (absoluteMeasuredEndpoint_dimension hn).slice.positive)
+    anchor onto frame read β mask hX hZ hN hmarks O hO hf hr hβ hmask Ω hΩ C second
+    hpivot hΨ hraw le_rfl] with q elect
+  intro a ha
+  dsimp only
+  intro hs basis A hread hframe
+  let s := (a,second (q,a))
+  let B := recordedMaterialTable A
+  obtain ⟨j, hj, elected⟩ := elect a ha hs basis B hread hframe
+  refine ⟨j, hj, ?_⟩
+  let W := measuredHeldForms basis B
+  let D := measuredHeldResidual basis B ((C (q,a)).toLinearMap.comp j.symm.toLinearMap)
+  intro two first slot weight hw hrow hrank
   intro x d σ hg hlabel hzeros κ hκ hfloor hord hsingle hpair
-  have elected : measuredSignedPatchConclusion W D (β s) (mask s) n
-      (13603*(Nat.sqrt n+1)) (n/20) ((31*n+9)/10) (n/20) :=
-    elect a ha hs basis B hread hframe hi
-  obtain ⟨oneReal,twoReal,rankReal⟩ := original_measured_stress_three_bounds
-    basis A D one two first slot weight hw hrow hrank
+  have twoReal (u v : X) (huv : LinearIndependent ℝ ![u,v]) :
+      finrank ℝ (doubleStressKernel W u v) ≤ 13603*(Nat.sqrt n+1) := by
+    let dirs : Fin 2 → X := ![u,v]
+    have hi : LinearIndependent ℂ (fun i => measuredComplexDirection basis (dirs i)) :=
+      measuredComplexDirection_independent basis huv
+    have bound := measured_direction_finrank_le_complex_held basis B
+      (fun i => (A i).map Complex.ofReal) (measuredComplexMatrix_recorded_pairing basis A)
+      (doubleStressKernel W u v) (range dirs) (by
+        rintro w _ ⟨i,rfl⟩
+        have hz : ((W.subtype.flip u).prod (W.subtype.flip v)) w.val = 0 := w.property
+        fin_cases i
+        · exact congrArg Prod.fst hz
+        · exact congrArg Prod.snd hz)
+    rw [← Set.range_comp] at bound
+    exact bound.trans (two _ hi)
+  have rankReal := measured_residual_rank_of_weighted_ordinary basis B D
+    first slot weight hw
+    (fun i => recordedMaterialTable_square A (slot i) (weight i) (first i) (hrow i)) _ hrank
   rw [hlabel] at elected ⊢
-  exact measured_signed_patches_both_signs material x d hg σ reg hdet hcard coords basis B D (mask s)
-    loss cost hsize hcost hzeros κ hκ hfloor oneReal twoReal rankReal hord hsingle hpair elected
+  exact measured_signed_patches_both_signs_of_double material x d hg σ reg hdet hcard coords basis B D (mask s)
+    loss cost hsize hcost hzeros κ hκ hfloor twoReal rankReal hord hsingle hpair elected
 
 end RegisteredSigns
 

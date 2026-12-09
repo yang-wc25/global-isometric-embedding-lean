@@ -655,6 +655,59 @@ private theorem subtract_component_jets {f g : X₀ → ℝ} {z : X₀} {k : ℕ
     _ ≤ δ^k * (_ + _) := mul_le_mul_of_nonneg_left (norm_sub_le _ _) (pow_nonneg hδ _)
     _ ≤ a+b := by rw [mul_add]; exact add_le_add (p.restrict_bound hO hz) (q.restrict_bound hO hz)
 
+/-- Combine the spatial quadrature with the angular error at each of its
+actual representatives. The angular rows have the orientation returned
+by a positive moment rule. Each error is charged its own spatial mass. -/
+theorem registered_cell_quadrature_jet {Cell : Type*} [Fintype Cell]
+    (mass : Cell → ℝ) (hm : ∀ c, 0 ≤ mass c)
+    (A : X₀ → ChartForm X₀) (mean sample : Cell → X₀ → ChartForm X₀)
+    (u v z : X₀) (k : ℕ) {δ spatialFee : ℝ} (hδ : 0 ≤ δ) (fee : Cell → ℝ)
+    (spatial : Nonempty (QuarticComponentJet
+      (fun y ↦ A y u v - (∑ c, mass c • mean c y) u v) z k δ spatialFee))
+    (angular : ∀ c, 0 < mass c → Nonempty (QuarticComponentJet
+      (fun y ↦ sample c y u v - mean c y u v) z k δ (fee c))) :
+    Nonempty (QuarticComponentJet (fun y ↦ A y u v - (∑ c, mass c • sample c y) u v)
+      z k δ (spatialFee + ∑ c, mass c * fee c)) := by
+  classical
+  let err := fun c (y : X₀) ↦ sample c y u v - mean c y u v
+  let weighted := fun c (y : X₀) ↦ mass c • err c y
+  let total := fun y ↦ ∑ c, weighted c y
+  have each (c : Cell) : ContDiffAt ℝ k (weighted c) z ∧
+      δ^k * ‖iteratedFDeriv ℝ k (weighted c) z‖ ≤ mass c * fee c := by
+    by_cases hc : mass c = 0
+    · have zero : weighted c = (0 : X₀ → ℝ) := by funext y; simp [weighted, hc]
+      rw [zero, hc, zero_mul]
+      exact ⟨contDiffAt_const, by simp [iteratedFDeriv_zero]⟩
+    · obtain ⟨row⟩ := angular c (lt_of_le_of_ne (hm c) (Ne.symm hc))
+      have regular : ContDiffAt ℝ k (err c) z := row.reg.contDiffAt (row.isOpen.mem_nhds row.mem)
+      have bound : δ^k * ‖iteratedFDeriv ℝ k (err c) z‖ ≤ fee c := by
+        simpa only [iteratedFDerivWithin_of_isOpen k row.isOpen row.mem] using row.bound
+      refine ⟨regular.const_smul (mass c), ?_⟩
+      rw [show weighted c = mass c • err c from rfl, iteratedFDeriv_const_smul_apply regular,
+        norm_smul, Real.norm_eq_abs, abs_of_nonneg (hm c)]
+      calc
+        δ^k * (mass c * ‖iteratedFDeriv ℝ k (err c) z‖) =
+            mass c * (δ^k * ‖iteratedFDeriv ℝ k (err c) z‖) := by ring
+        _ ≤ _ := mul_le_mul_of_nonneg_left bound (hm c)
+  have combined : QuarticComponentJet total z k δ (∑ c, mass c * fee c) := by
+    have smooth : ContDiffAt ℝ k total z :=
+      ContDiffAt.sum (s := Finset.univ) (fun c _ ↦ (each c).1)
+    refine ⟨univ, isOpen_univ, mem_univ z, smooth.contDiffWithinAt, ?_⟩
+    rw [iteratedFDerivWithin_of_isOpen k isOpen_univ (mem_univ z)]
+    unfold total
+    rw [iteratedFDeriv_fun_sum_apply (fun c _ ↦ (each c).1)]
+    refine (mul_le_mul_of_nonneg_left (norm_sum_le _ _) (pow_nonneg hδ k)).trans ?_
+    rw [Finset.mul_sum]
+    exact Finset.sum_le_sum (fun c _ ↦ (each c).2)
+  have split : (fun y ↦ A y u v - (∑ c, mass c • sample c y) u v) =
+      (fun y ↦ A y u v - (∑ c, mass c • mean c y) u v) - total := by
+    funext y
+    simp only [Pi.sub_apply, total, weighted, err, ContinuousLinearMap.sum_apply,
+      ContinuousLinearMap.smul_apply, smul_eq_mul, mul_sub, Finset.sum_sub_distrib]
+    ring
+  rw [split]
+  exact subtract_component_jets hδ (Classical.choice spatial) combined
+
 /-- A common position/velocity price for an actual, already constructed
 global normal mean. The finite compact atlas is fixed before choosing
 the common price. It includes position degree zero and the native
@@ -835,3 +888,4 @@ end MaterialRow
 end GlobalPrimary
 end CriticalEmbedding.Endpoint
 end
+
