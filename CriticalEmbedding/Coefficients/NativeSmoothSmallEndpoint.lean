@@ -157,13 +157,15 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+  (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  {lo hi : ℝ} (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
-  (f : M → Amb)
+  {lo hi : ℝ} (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+  (f : M → ReferenceAmbient n)
 
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
@@ -178,6 +180,7 @@ local notation "sol" => terminalSolvedScalars D raw z m ρ θ ds ε
 def probeRow (i : OldLine n) (k : Marks) : G →L[ℝ] ℝ :=
   (originalMaskedOptional D raw z sf ds k.1 i).comp (ProbeRetraction.original D k.1)
 
+include b in
 theorem continuous_probeRow (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (i : OldLine n) :
     Continuous (probeRow D raw z sf ds (lo := lo) (hi := hi) i) := by
@@ -198,7 +201,8 @@ theorem continuous_probeRow (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) 
     change _=originalMaskedOptional D raw z sf ds x i (ProbeRetraction.original D x u)
     rw [← displayed_original b D c x hx u]
     simp only [chartOptionalRow,originalMaskedOptional,ContinuousLinearMap.smul_apply,y,(extChartAt IM c).left_inv hx]
-    rw [heldChartSquare_original b c _ (installedOptionalScalar_smooth D raw z hf i)]
+    rw [heldChartSquare_original (I := IM) b c _ (installedOptionalScalar_smooth D raw z hf i) x hx
+      (displayed b D c (extChartAt IM c x) u)]
 
 /-- The actual Fourier compression of a slow ambient coefficient array.
 The target projection is the original normal projection at this material point. -/
@@ -209,6 +213,7 @@ def weak (a : Array) (k : Marks) : (Hold k).ker →L[ℝ] Nrm k.1 :=
 def ambientRead (a : Array) (k : Marks) : G →L[ℝ] Amb :=
   ∑ i : OldLine n,(probeRow D raw z sf ds i k).smulRight ((energyColumnOperator (a i)) (integerEnergyValue z.oldRows k.2.1 i))
 
+include b in
 theorem ambientRead_continuous (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) :
     Continuous (fun t : Array × Marks => ambientRead D raw z sf ds t.1 t.2) := by
@@ -304,6 +309,7 @@ def normalized (R : OldLine n → M × ℝ → ℝ) (A : Slo → Array) (u : Arr
 variable (R : OldLine n → M × ℝ → ℝ) (A : Slo → Array)
 local notation "N" => normalized f R A
 
+include b in
 /-- One positive ambient radius simultaneously preserves all ranks, and bounds
 the cost of solving every weak equation in the current held kernel. A different
 ambient error can be used at each slow point. -/
@@ -393,6 +399,7 @@ theorem clampPulse_on {lo hi : ℝ} (ord : lo≤hi) (s : Icc lo hi) : clampPulse
   apply Subtype.ext
   exact (congrArg (max lo) (min_eq_left s.property.2)).trans (max_eq_right s.property.1)
 
+include b in
 /-- A smooth section in the same energy spheres on a neighborhood of the slab.
 Its rank-three matrices and bounded weak solves persist at every angle and both
 pulse ends. The relative approximation tolerance is freely chosen. -/
@@ -485,3 +492,4 @@ theorem smooth_small_endpoint (ord : lo≤hi) (hA : BareAt R A)
 #print axioms smooth_small_endpoint
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallEndpoint
+

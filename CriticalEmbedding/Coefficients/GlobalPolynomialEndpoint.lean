@@ -61,10 +61,11 @@ private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) :=
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) :=
   inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
 
-variable (b : Module.Basis (Fin n) ℝ E₀) (D : NativeInventory I₀ M n pos)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+  (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (sf : OldLine n → M → ℝ) (ds : RetainedSite n (D.beforePulse+1) → M → ℝ)
-  {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := E₀) f)
+  {lo hi : ℝ} {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
 
 local notation "Nrm" => normalSpace (I := I₀) f
 local notation "Marks" => PaidMark n M lo hi
@@ -118,9 +119,18 @@ local notation "Test" => trial D raw z m ρ θ d ds δ C code ε f
 /-- All data are uniform over the whole compact slow base. In particular,
 the smooth chart is retained for the sampled field itself, before taking
 any possibly linearly dependent finite Fourier combination. -/
-structure UniformEndpoint where
-  field : ∀ k : Marks, Old k.1 →L[ℝ] Nrm k.1
-  chart : M → Lifts → Y →L[ℝ] Amb
+structure UniformEndpoint (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+    (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ}
+    (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin) (sf : OldLine n → M → ℝ)
+    (ds : RetainedSite n (D.beforePulse+1) → M → ℝ) {lo hi : ℝ} {f : M → ReferenceAmbient n}
+    (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (m : MasterChoices n)
+    (ρ : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ) (d : RetainedSite n (D.beforePulse+1) → M → ℝ)
+    (δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ)
+    (code : Fin ((D.beforePulse+1)*colors n) → ℝ) (ε : ℝ) where
+  field : ∀ k : PaidMark n M lo hi,
+    VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) k.1 →L[ℝ]
+      normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f k.1
+  chart : M → HeldChartMark (CriticalEmbedding.E n) (n/20) → StressCoordinateModel n →L[ℝ] ReferenceAmbient n
   samples : Finset Angles
   fourier : samples → Freq →₀ ℂ
   threshold : ℝ
@@ -130,15 +140,16 @@ structure UniformEndpoint where
   original : ∀ (c x : M) (hx : x∈(extChartAt I₀ c).source)
     (v : Fin (n/20) → ℝ) (s : Icc lo hi) (Q : Y),
     chart c (extChartAt I₀ c x,v,s.val) Q =
-      (field (x,(fun j => (v j : Real.Angle)),s) (originalStressFrame b c x hx Q) : Amb)
-  onto : ∀ «λ»≥threshold, ∀ k : Marks, Surjective
-    ((Res k).comp (Hold k).ker.subtypeL + «λ» • Test (polynomial D field samples fourier) k)
-
-local notation "Endpoint" => UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε (lo := lo) (hi := hi)
+      (field (x,(fun j => (v j : Real.Angle)),s) (originalStressFrame (I := I₀) b c x hx Q) : Amb)
+  onto : ∀ «λ»≥threshold, ∀ k : PaidMark n M lo hi, Surjective
+    ((residual D raw z sf ds seed k).comp
+      (originalIntegerHeld (I := I₀) (code := code) D raw z m ρ θ d ds δ C ε k).ker.subtypeL +
+      «λ» • trial (I := I₀) (code := code) D raw z m ρ θ d ds δ C ε f (polynomial D field samples fourier) k)
 
 namespace UniformEndpoint
 
-variable (e : Endpoint)
+variable (e : UniformEndpoint (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (f := f)
+  b D raw z sf ds seed m ρ θ d δ C code ε)
 
 /-- Every coefficient of the common finite polynomial lives in the
 same original normal fiber and is independent of the current angle. -/
@@ -162,13 +173,13 @@ theorem coefficientChart_smooth («λ» : ℝ) (i : e.samples) (x : M)
 theorem coefficientChart_original («λ» : ℝ) (i : e.samples) (c x : M)
     (hx : x∈(extChartAt I₀ c).source) (v : Fin (n/20) → ℝ) (s : Icc lo hi) (Q : Y) :
     e.coefficientChart «λ» i c (extChartAt I₀ c x,v,s.val) Q =
-      (e.coefficientsAt «λ» x s i (originalStressFrame b c x hx Q) : Amb) := by
+      (e.coefficientsAt «λ» x s i (originalStressFrame (I := I₀) b c x hx Q) : Amb) := by
   have angle : (fun j => (((i.val j).toReal) : Real.Angle))=i.val :=
     funext fun _ => Real.Angle.coe_toReal _
   have eq := e.original c x hx (fun j => (i.val j).toReal) s Q
   rw [angle] at eq
   change «λ» • e.chart c (extChartAt I₀ c x,(fun j => (i.val j).toReal),s.val) Q =
-    («λ» • e.field (x,i.val,s) (originalStressFrame b c x hx Q) : Amb)
+    («λ» • e.field (x,i.val,s) (originalStressFrame (I := I₀) b c x hx Q) : Amb)
   exact congrArg (fun u : Amb => «λ» • u) eq
 
 /-- A chart for the full polynomial, formed from the same globally fixed
@@ -181,15 +192,17 @@ theorem polynomialChart_smooth («λ» : ℝ) (x : M) (v : Fin (n/20) → ℝ) (
     ContDiffAt ℝ ∞ (e.polynomialChart «λ» x) (extChartAt I₀ x x,v,s.val) := by
   apply ContDiffAt.sum
   intro i _
-  have phase := (realPolynomial_lift_smooth (e.fourier i)).contDiffAt.comp
-    (extChartAt I₀ x x,v,s.val) (contDiffAt_fst.comp _ contDiffAt_snd)
+  let y : HeldChartMark (CriticalEmbedding.E n) (n/20) := (extChartAt I₀ x x,v,s.val)
+  have phase : ContDiffAt ℝ ∞ (fun w : Lifts =>
+      realPolynomial (e.fourier i) (fun j => (w.2.1 j : Real.Angle))) y :=
+    (realPolynomial_lift_smooth (e.fourier i)).contDiffAt.comp y (contDiffAt_fst.comp y contDiffAt_snd)
   exact phase.smul (e.coefficientChart_smooth «λ» i x v s)
 
 theorem polynomialChart_original («λ» : ℝ) (c x : M) (hx : x∈(extChartAt I₀ c).source)
     (v : Fin (n/20) → ℝ) (s : Icc lo hi) (Q : Y) :
     e.polynomialChart «λ» c (extChartAt I₀ c x,v,s.val) Q =
       (angularPolynomialValue e.fourier (e.coefficientsAt «λ» x s)
-        (fun j => (v j : Real.Angle)) (originalStressFrame b c x hx Q) : Amb) := by
+        (fun j => (v j : Real.Angle)) (originalStressFrame (I := I₀) b c x hx Q) : Amb) := by
   simp only [polynomialChart,angularPolynomialValue,ContinuousLinearMap.sum_apply,
     ContinuousLinearMap.smul_apply,Submodule.coe_sum,Submodule.coe_smul]
   apply Finset.sum_congr rfl
@@ -265,6 +278,7 @@ theorem endpoint_energy_rank (x : M) (i : OldLine n) :
     (energyColumn_norm_sq (seed.normalColumn x).toLinearMap).trans (seed.energy x)
   nlinarith [norm_nonneg (fourEnergyColumns (seed.normalColumn x).toLinearMap)]
 
+include e in
 /-- The global data recover the older installed interface while
 retaining the stronger individual coefficient-chart information. -/
 theorem toInstalled : Installed b D raw z sf ds seed m ρ θ d δ C code ε (lo := lo) (hi := hi) := by
