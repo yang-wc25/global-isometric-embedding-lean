@@ -25,7 +25,7 @@ open Installation.TerminalMetricBudget TerminalMetricBudget.InstalledPacket
 universe u v
 
 variable {n a : ℕ} {M : Type u} [TopologicalSpace M] [ChartedSpace (E n) M]
-  [IsManifold 𝓘(ℝ, E n) ∞ M] {ι : Type v} [Fintype ι] [CompactSpace M] [T2Space M]
+  [IsManifold 𝓘(ℝ, E n) ∞ M] {«ι» : Type v} [Fintype «ι»] [CompactSpace M] [T2Space M]
 
 local notation "X" => E n
 local notation "V" => E (criticalDim n)
@@ -36,6 +36,13 @@ local notation "State" => PhysicalIterationState (n := n) (M := M)
 local notation "Debit" => CriticalEmbedding.Phase1.CovariantTwoTensorField n M
 local notation "MetricData" => Reference.Draft.Metric n M
 
+@[reducible] private local instance (priority := 2500) waveformSourceRiemannianENorm
+    [RiemannianBundle (TangentSpace IM : M → Type _)] (x : M) :
+    ENorm (TangentSpace IM x) :=
+  letI : NormedAddCommGroup (TangentSpace IM x) :=
+    Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal x
+  SeminormedAddGroup.toESeminormedAddMonoid.toENorm
+
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 local instance (priority := 2100) waveformSourceFormNorm {Z : Type*}
@@ -44,14 +51,14 @@ local instance (priority := 2100) waveformSourceFormNorm {Z : Type*}
 
 /-- The source observations and the prices of the actual four weight
 solvers are registered on the same blocks as the series construction. -/
-def WaveformRecordedEvaluator (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
+def WaveformRecordedEvaluator (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A)
     (g auxiliary : MetricData) (R : V →L[ℝ] E a) (cb db reserve : ℝ)
     (K fee : ℕ → Fin 4 → ℝ≥0) : Prop :=
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
   let distance := fun x y : M ↦ (riemannianEDist IM x y).toReal
   ∀ (ρ : ℝ) (hρ : 0 < ρ), ρ ≤ reserve → ∀ (analytic β : ℕ → ℝ), (∀ r, 0 < analytic r) →
     (∀ r, 0 ≤ β r) → (∀ r, 2*β r ≤ blockExponent r/4096) →
-    ∀ (Fstar : M → V), ContMDiff IM IV ∞ Fstar → ∀ (c : ι → X) (s : Scale)
+    ∀ (Fstar : M → V), ContMDiff IM IV ∞ Fstar → ∀ (c : «ι» → X) (s : Scale)
       (hs : (s : ℝ) ≤ 1) (μ : ℝ), 0 < μ → μ ≤ 1 → ∀ (h : ℝ) (hp : 0 < h) (hsmall : h < 1),
     let start := PhysicalIterationState.first (n := n) (M := M) h hp hsmall
     let cap := finiteExitCap A B analytic ρ hρ
@@ -63,14 +70,14 @@ def WaveformRecordedEvaluator (A : BufferedScalarAtlas ι n M) (B : PhysicalTran
 
 /-- The recorded continuation consumes the four priced physical weights
 at each reached state of the installed map. -/
-def WaveformPricedEvaluator (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
+def WaveformPricedEvaluator (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A)
     (g auxiliary : MetricData) (R : V →L[ℝ] E a) (cb db reserve : ℝ)
     (K fee : ℕ → Fin 4 → ℝ≥0) : Prop :=
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
   let distance := fun x y : M ↦ (riemannianEDist IM x y).toReal
   ∀ (ρ : ℝ) (hρ : 0 < ρ), ρ ≤ reserve → ∀ (analytic β : ℕ → ℝ), (∀ r, 0 < analytic r) →
     (∀ r, 0 ≤ β r) → (∀ r, 2*β r ≤ blockExponent r/4096) →
-    ∀ (Fstar : M → V), ContMDiff IM IV ∞ Fstar → ∀ (c : ι → X) (s : Scale)
+    ∀ (Fstar : M → V), ContMDiff IM IV ∞ Fstar → ∀ (c : «ι» → X) (s : Scale)
       (hs : (s : ℝ) ≤ 1) (μ : ℝ), 0 < μ → μ ≤ 1 → ∀ (h : ℝ) (hp : 0 < h) (hsmall : h < 1),
     let start := PhysicalIterationState.first (n := n) (M := M) h hp hsmall
     let cap := finiteExitCap A B analytic ρ hρ
@@ -81,7 +88,7 @@ def WaveformPricedEvaluator (A : BufferedScalarAtlas ι n M) (B : PhysicalTransf
     RecordedWeightResult A c s hs B.block g Fstar K fee β cap ρ μ h hp hsmall
 
 /-- The component construction supplies prices for its own four fields. -/
-theorem WaveformPricedEvaluator.recorded {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
+theorem WaveformPricedEvaluator.recorded {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A}
     {g auxiliary : MetricData} {R : V →L[ℝ] E a} {cb db reserve : ℝ} {K fee : ℕ → Fin 4 → ℝ≥0}
     (use : WaveformPricedEvaluator A B g auxiliary R cb db reserve K fee) :
     WaveformRecordedEvaluator A B g auxiliary R cb db reserve K fee := by
@@ -93,7 +100,7 @@ theorem WaveformPricedEvaluator.recorded {A : BufferedScalarAtlas ι n M} {B : P
 /-- The series evaluator accepts the already elected source blocks. Its
 price and height reserve do not depend on a later choice of finite
 feedback order or on the corresponding stronger atlas observations. -/
-theorem exists_uniform_waveform_priced_evaluator (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+theorem exists_uniform_waveform_priced_evaluator (g auxiliary : MetricData) (A : BufferedScalarAtlas «ι» n M)
     (hA : ∀ i z, |A.cutoff i z| ≤ 1) :
     ∃ price : ℝ, 0 < price ∧ ∀ {a : ℕ} (R : V →L[ℝ] E a) {cb db : ℝ}, 0 < cb → 0 < db →
       ∃ reserve : ℝ, 0 < reserve ∧ (‖R‖*price)*reserve < cb ∧ 2*((‖R‖*price)*reserve) < db ∧
@@ -113,9 +120,9 @@ theorem exists_uniform_waveform_priced_evaluator (g auxiliary : MetricData) (A :
   intro ρ hρ within analytic β positive hβ₀ hβ Fstar smooth c s hs μ hμ hμ1 h hp hsmall
     start cap entrance height supply
   let σ := (s : ℝ)*μ
-  let D := finiteExitSystem A c s hs B.block g Fstar σ β cap ρ
+  let «D» := finiteExitSystem A c s hs B.block g Fstar σ β cap ρ
   let record := ExecutedQuarticWeights A c s hs B.block g Fstar σ K fee β
-  let system := D.withRecordedSteps record start
+  let system := «D».withRecordedSteps record start
   have grades := fun r ↦ (shape r).1
   have exponent := fun r ↦ (shape r).2.1
   have comp (r : ℕ) : quarticBlockComparisonPrice (B.block (r+1)).grade (K r) (fee r) ≤ (B.block r).comparisonPrice := by
@@ -147,7 +154,7 @@ theorem exists_uniform_waveform_priced_evaluator (g auxiliary : MetricData) (A :
     rwa [physicalSeries_first_eq_installedQuarticSeries run Fstar s μ] at witness⟩
 
 /-- The component evaluator uses the same reserve and the same transfer blocks. -/
-theorem exists_uniform_waveform_recorded_evaluator (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+theorem exists_uniform_waveform_recorded_evaluator (g auxiliary : MetricData) (A : BufferedScalarAtlas «ι» n M)
     (hA : ∀ i z, |A.cutoff i z| ≤ 1) :
     ∃ price : ℝ, 0 < price ∧ ∀ {a : ℕ} (R : V →L[ℝ] E a) {cb db : ℝ}, 0 < cb → 0 < db →
       ∃ reserve : ℝ, 0 < reserve ∧ (‖R‖*price)*reserve < cb ∧ 2*((‖R‖*price)*reserve) < db ∧
@@ -166,7 +173,7 @@ theorem exists_uniform_waveform_recorded_evaluator (g auxiliary : MetricData) (A
 /-- Elect the strengthened source blocks once and continue using recorded
 physical moves on exactly these blocks. No later call elects a second
 family merely to extract the four executed weights. -/
-theorem exists_waveform_recorded_evaluator (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+theorem exists_waveform_recorded_evaluator (g auxiliary : MetricData) (A : BufferedScalarAtlas «ι» n M)
     (hA : ∀ i z, |A.cutoff i z| ≤ 1) :
     ∃ price : ℝ, 0 < price ∧ ∀ {a : ℕ} (R : V →L[ℝ] E a) {cb db : ℝ}, 0 < cb → 0 < db →
       ∃ reserve : ℝ, 0 < reserve ∧ (‖R‖*price)*reserve < cb ∧ 2*((‖R‖*price)*reserve) < db ∧
@@ -187,10 +194,10 @@ theorem exists_waveform_recorded_evaluator (g auxiliary : MetricData) (A : Buffe
 /-- A future tail for the original unrenormalized installation. Slopes
 are the very slopes charged by the waveform theorem, even when unequal
 from stage to stage. -/
-def WaveformFiniteSourceQuote (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
+def WaveformFiniteSourceQuote (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A)
     (g : MetricData) (L α firstCap ρ : ℝ) (hρ : 0 < ρ) : Prop :=
   ∀ (initial : ℕ → ℝ) (positive : ∀ r, 0 < initial r), initial 0 ≤ firstCap →
-  ∀ (F P : ℕ → M → V) (m : ℕ) (slope : ℕ → ℝ) (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1) (μ : ℝ),
+  ∀ (F P : ℕ → M → V) (m : ℕ) (slope : ℕ → ℝ) (c : «ι» → X) (s : Scale) (hs : (s : ℝ) ≤ 1) (μ : ℝ),
     0 < μ → μ ≤ 1 → ContMDiff IM IV ∞ (F 0) → (∀ i < m, ContMDiff IM IV ∞ (P i)) →
     (∀ i < m, F (i+1) = F i + ((s : ℝ)*slope i) • P i) →
     let h := installedQuarticAmplitude A B initial ρ hρ
@@ -223,7 +230,7 @@ theorem installed_maps_smooth (F P : ℕ → M → V) (m : ℕ) (s : Scale) (slo
 /-- The low source geometry is priced at one half, before any projected
 map or applied stage is fixed. Obtain the future source and reference
 schedule directly from the physical recurrence and its native quarters. -/
-theorem exists_waveform_finite_source_quote (A : BufferedScalarAtlas ι n M) (hA : ∀ i z, |A.cutoff i z| ≤ 1)
+theorem exists_waveform_finite_source_quote (A : BufferedScalarAtlas «ι» n M) (hA : ∀ i z, |A.cutoff i z| ≤ 1)
     (g : MetricData) :
     ∃ L α radius : ℝ, 0 < L ∧ 0 < α ∧ 0 < radius ∧ radius ≤ 1 ∧
       ∀ (ρ : ℝ) (hρ : 0 < ρ), ρ ≤ radius → ∀ B : PhysicalTransferBlocks A,
@@ -250,15 +257,15 @@ theorem exists_waveform_finite_source_quote (A : BufferedScalarAtlas ι n M) (hA
 for each of the four successive weights at an actually reached state.
 Both its correction source and its reference array are already measured
 at that very state. -/
-def WaveformSourceComponentSolves (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
-    (g : MetricData) (Fstar : M → V) (μ : ℝ) (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
+def WaveformSourceComponentSolves (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A)
+    (g : MetricData) (Fstar : M → V) (μ : ℝ) (c : «ι» → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
     (K fee : ℕ → Fin 4 → ℝ≥0) (analytic β : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ)
     (h : ℝ) (hp : 0 < h) (hsmall : h < 1) (L α rowPrice : ℝ) : Prop :=
   let σ := (s : ℝ)*μ
   let cap := finiteExitCap A B analytic ρ hρ
-  let D := finiteExitSystem A c s hs B.block g Fstar σ β cap ρ
+  let «D» := finiteExitSystem A c s hs B.block g Fstar σ β cap ρ
   let record := ExecutedQuarticWeights A c s hs B.block g Fstar σ K fee β
-  ∀ r p, D.Reached record (PhysicalIterationState.first h hp hsmall) r p → D.standard r p →
+  ∀ r p, «D».Reached record (PhysicalIterationState.first h hp hsmall) r p → «D».standard r p →
     p.amplitude ≤ cap r → ‖p.low A c s‖ < ρ →
     PhysicalCorrectionSourceAt A c s B.block g Fstar μ L α ρ r p →
     IncomingReferenceRows A B.block c s Fstar (fun _ _ ↦ rowPrice) (fun _ _ ↦ rowPrice) r p →
@@ -266,14 +273,14 @@ def WaveformSourceComponentSolves (A : BufferedScalarAtlas ι n M) (B : Physical
 
 /-- One recorded series carries both types of incoming source rows and
 the exact physical displacement of each packet on its actual run. -/
-def WaveformExecutedSourceSeries (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
-    (g : MetricData) (Fstar : M → V) (μ : ℝ) (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
+def WaveformExecutedSourceSeries (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A)
+    (g : MetricData) (Fstar : M → V) (μ : ℝ) (c : «ι» → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
     (K fee : ℕ → Fin 4 → ℝ≥0) (analytic β : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ)
     (h : ℝ) (hp : 0 < h) (hsmall : h < 1) (L α rowPrice : ℝ) : Prop :=
   let σ := (s : ℝ)*μ
   let cap := finiteExitCap A B analytic ρ hρ
-  let D := finiteExitSystem A c s hs B.block g Fstar σ β cap ρ
-  ∃ (H : AttainedLocalRun D cap ρ (PhysicalIterationState.first h hp hsmall))
+  let «D» := finiteExitSystem A c s hs B.block g Fstar σ β cap ρ
+  ∃ (H : AttainedLocalRun «D» cap ρ (PhysicalIterationState.first h hp hsmall))
     (W : ℕ → Fin 4 → QuarticWeight n M),
     (∀ j, let r := stageIndex H.entry j
       PhysicalCorrectionSourceAt A c s B.block g Fstar μ L α ρ r (H.state j) ∧
@@ -288,8 +295,8 @@ def WaveformExecutedSourceSeries (A : BufferedScalarAtlas ι n M) (B : PhysicalT
 available before the four finite solves are supplied. The compact row
 price here is for the installed reference and is separate from the
 one-half absolute budget that was paid before installation. -/
-def WaveformSourcePreparation (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
-    (g : MetricData) (Fstar : M → V) (μ : ℝ) (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
+def WaveformSourcePreparation (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A)
+    (g : MetricData) (Fstar : M → V) (μ : ℝ) (c : «ι» → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
     (K fee : ℕ → Fin 4 → ℝ≥0) (initial β : ℕ → ℝ) (positive : ∀ r, 0 < initial r)
     (ρ : ℝ) (hρ : 0 < ρ) (L α : ℝ) : Prop :=
   let h := installedQuarticAmplitude A B initial ρ hρ
@@ -305,14 +312,14 @@ def WaveformSourcePreparation (A : BufferedScalarAtlas ι n M) (B : PhysicalTran
 /-- Prepare and close the same installed map using the two measured
 outcomes of the waveform installation. The terminal surface is never
 substituted into a newly chosen installation record. -/
-theorem waveform_source_preparation_of_installation {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
+theorem waveform_source_preparation_of_installation {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A}
     {g auxiliary : MetricData} {R : V →L[ℝ] E a} {cb db reserve L α firstCap ρ : ℝ} {hρ : 0 < ρ}
     {K fee : ℕ → Fin 4 → ℝ≥0} {initial β : ℕ → ℝ} {LW αW : ℝ}
     (useSeries : WaveformRecordedEvaluator A B g auxiliary R (cb/2) (db/2) reserve K fee) (within : ρ ≤ reserve)
     (quoteSource : WaveformFiniteSourceQuote A B g L α firstCap ρ hρ)
     (positive : ∀ r, 0 < initial r) (firstSmall : initial 0 ≤ firstCap)
     (hβ₀ : ∀ r, 0 ≤ β r) (hβ : ∀ r, 2*β r ≤ blockExponent r/4096)
-    (F P : ℕ → M → V) (m : ℕ) (slope : ℕ → ℝ) (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
+    (F P : ℕ → M → V) (m : ℕ) (slope : ℕ → ℝ) (c : «ι» → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
     (μ : ℝ) (hμ : 0 < μ) (hμ1 : μ ≤ 1) (raw : ContMDiff IM IV ∞ (F 0))
     (smooth : ∀ i < m, ContMDiff IM IV ∞ (P i))
     (step : ∀ i < m, F (i+1) = F i + ((s : ℝ)*slope i) • P i)
@@ -338,11 +345,11 @@ theorem waveform_source_preparation_of_installation {A : BufferedScalarAtlas ι 
   intro component
   let cap := finiteExitCap A B analytic ρ hρ
   let σ := (s : ℝ)*μ
-  let D := finiteExitSystem A c s hs B.block g (F m) σ β cap ρ
+  let «D» := finiteExitSystem A c s hs B.block g (F m) σ β cap ρ
   let start := PhysicalIterationState.first (n := n) (M := M) h seed.1 seed.2.1
   have supply : ReachableQuarticComponentSupply A c s hs B.block g (F m) σ K fee β cap ρ start := by
     apply reachable_weight_supply_of_correction_source reader K fee
-    intro cap' D' record' r p reached standard entry «near» source
+    intro cap' «D»' record' r p reached standard entry «near» source
     exact component r p reached standard entry «near» source (reference.before_step rows reached entry)
   have entrance := (entered.2 analytic sameStart (fun r ↦ (priceTail r).2)).2.1
   obtain ⟨_,_,_,_,_,projected⟩ := height
@@ -368,7 +375,7 @@ first-amplitude policy. The input is the spray, individual physical
 directions, exact debit decomposition and compatible material windows.
 Both derivative tables and the installed height are generated here. -/
 def WaveformSourceInstallationPlan {Donor Copy Leaves Harm Channel : Type*}
-    [Fintype Donor] [Fintype Copy] [Fintype Leaves] (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+    [Fintype Donor] [Fintype Copy] [Fintype Leaves] (g auxiliary : MetricData) (A : BufferedScalarAtlas «ι» n M)
     (B : PhysicalTransferBlocks A) (R : V →L[ℝ] E a) (cb db L α : ℝ)
     (K fee : ℕ → Fin 4 → ℝ≥0) (initial β : ℕ → ℝ) (positive : ∀ r, 0 < initial r) (ρ : ℝ) (hρ : 0 < ρ)
     (T : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»)
@@ -384,23 +391,23 @@ def WaveformSourceInstallationPlan {Donor Copy Leaves Harm Channel : Type*}
     ∀ (hn : 7 ≤ n) (g' : MetricData) (b : M → E (2*n+1)) (δgraph : ℝ)
       (f fRef u : M → E (2*n-1)) (H : Debit) (Cgraph aGraph η : ℝ),
       PhysicalSpraySource hn g g' b δgraph f fRef u H Cgraph aGraph η →
-      ∀ (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1),
+      ∀ (c : «ι» → X) (s : Scale) (hs : (s : ℝ) ≤ 1),
       RealizedSprayNativeClass A g' H fRef u (initialCriticalGraph hn δgraph u b) (a'*rFinal) h (J+1) s →
-      ∀ (F P : ℕ → M → V) (D : ℕ → Debit) (slope : ℕ → ℝ),
+      ∀ (F P : ℕ → M → V) («D» : ℕ → Debit) (slope : ℕ → ℝ),
       F 0 = initialCriticalGraph hn δgraph u b → Reference.Draft.heightMargins (R ∘ F 0) distance cb db →
       (∀ i < m, slope i = a'*ratio i) → (∀ i < m, F (i+1) = F i + ((s : ℝ)*slope i) • P i) →
-      (∀ x v w, (∑ i ∈ Finset.range m, D i x v w) = H x v w) →
-      (∀ i < m, ContMDiff IM IV ∞ (P i)) → (∀ i < m, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor (D i)) →
+      (∀ x v w, (∑ i ∈ Finset.range m, «D» i x v w) = H x v w) →
+      (∀ i < m, ContMDiff IM IV ∞ (P i)) → (∀ i < m, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor («D» i)) →
       (∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j,
         AnchoredTerminalObservation (W := «W») (Donor := Donor) (Copy := Copy) T data S hist anchorFee (B.block 0).grade
-          J C δ a' F D slope i (A.chart j) (c j) s z ∨
+          J C δ a' F «D» slope i (A.chart j) (c j) s z ∨
         StrongPositionObservation strong J (F i) (F (i+1)) (slope i) (A.chart j) (c j) s z ∧
         let Z := ((s : ℝ)*slope i) • P i
         ∀ k ≤ (B.block 0).grade,
           ‖iteratedFDeriv ℝ k (nativeStagePairing (F i) Z (A.chart j) (c j) s) z‖ ≤
             (a'*rFinal)^2 * ((h/4)/((m:ℝ)+1)) ∧
           ‖iteratedFDeriv ℝ k ((1/2 : ℝ) • nativeStagePairing Z Z (A.chart j) (c j) s -
-            nativeInstallationDebit (D i) (A.chart j) (c j) s) z‖ ≤ (a'*rFinal)^2 * ((h/4)/((m:ℝ)+1))) →
+            nativeInstallationDebit («D» i) (A.chart j) (c j) s) z‖ ≤ (a'*rFinal)^2 * ((h/4)/((m:ℝ)+1))) →
       FiniteInstallationNativeSteps A F m (fun _ ↦ ⟨1,zero_lt_one⟩) slope (fun _ ↦ price) ∧
       WaveformInstalledHeight auxiliary R F P m s slope (a'*rFinal) cb db ∧
       WaveformSourcePreparation A B g (F m) (a'*rFinal) c s hs K fee initial β positive ρ hρ L α
@@ -409,7 +416,7 @@ def WaveformSourceInstallationPlan {Donor Copy Leaves Harm Channel : Type*}
 one half. Once the block family is chosen, its first block and next grade
 determine the admissible initial request. The remaining prices and the
 future schedule are issued to the actual installed waveforms. -/
-theorem exists_anchored_waveform_source_endpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+theorem exists_anchored_waveform_source_endpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas «ι» n M)
     (hA : ∀ i z, |A.cutoff i z| ≤ 1) :
     ∃ price L α : ℝ, 0 < price ∧ 0 < L ∧ 0 < α ∧
       ∀ {a : ℕ} (R : V →L[ℝ] E a) {cb db : ℝ}, 0 < cb → 0 < db →
@@ -474,13 +481,13 @@ theorem exists_anchored_waveform_source_endpoint (g auxiliary : MetricData) (A :
   intro strong anchorFee
   obtain ⟨stagePrice,a₀,hsPrice,ha₀,perform⟩ := materials strong anchorFee
   refine ⟨stagePrice,min a₀ (1/rFinal),hsPrice,lt_min ha₀ (one_div_pos.mpr hf),?_⟩
-  intro a' ha bound hn g' b δgraph f fRef u H Cgraph aGraph η src c s hs graph F P D slope
+  intro a' ha bound hn g' b δgraph f fRef u H Cgraph aGraph η src c s hs graph F P «D» slope
     start rawHeight prices step split regular debits operations
   have stageGrade : (B.block 0).grade ≤ (B.block 1).grade+1 := by
     have first : (B.block 0).grade ≤ (B.block 1).grade := by simpa only [Nat.zero_add] using grow 0
     exact first.trans (Nat.le_succ _)
   obtain ⟨steps,height,entered,low,quarters⟩ := perform a' ha (bound.trans (min_le_left _ _)) hn g' b δgraph
-    f fRef u H Cgraph aGraph η src stageGrade c s hs graph F P D slope start rawHeight prices step split regular debits operations
+    f fRef u H Cgraph aGraph η src stageGrade c s hs graph F P «D» slope start rawHeight prices step split regular debits operations
   have μsmall : a'*rFinal ≤ 1 := (le_div_iff₀ hf).mp (bound.trans (min_le_right _ _))
   have raw : ContMDiff IM IV ∞ (F 0) := by rw [start]; exact src.raw.graphSmooth
   have rawJets : NativeSourcePositiveJets A (F 0) (a'*rFinal) h ((B.block 1).grade+4) s := by
