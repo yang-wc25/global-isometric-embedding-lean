@@ -224,9 +224,9 @@ theorem ae_measured_movingSchur_kernel_frames
       Function.Surjective (fderiv ℝ (fun q => T (q,x.2)) x.1) := by
     let f := fun q : RealChartSpace p => (T (q,x.2),second (q,x.2))
     have hf : HasFDerivAt f (fderiv ℝ f x.1) x.1 := (hraw x hx).1
-    let π := ContinuousLinearMap.fst ℝ (B.ker →L[ℝ] B.kerᗮ) A
-    have h := π.hasFDerivAt.comp x.1 hf
-    change Function.Surjective (fderiv ℝ (π ∘ f) x.1)
+    let «π» := ContinuousLinearMap.fst ℝ (B.ker →L[ℝ] B.kerᗮ) A
+    have h := «π».hasFDerivAt.comp x.1 hf
+    change Function.Surjective (fderiv ℝ («π» ∘ f) x.1)
     rw [h.fderiv]
     intro y
     obtain ⟨v,hv⟩ := (hraw x hx).2 (y,0)
