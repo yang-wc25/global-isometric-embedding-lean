@@ -265,8 +265,15 @@ theorem elect_installed_cubic_velocities [Fintype I]
     apply (Metric.mem_nhds_iff (x := lead p) (s := good)).mp
     with_unfolding_all exact hn
   obtain ⟨η,hη,hr⟩ := ball
-  exact ⟨p,hp,hval,fun i => (hemispherePoint_mem (hR i) (henergy i) (p i).property).1,
-    η,hη,fun dC hclose => @hr dC (by with_unfolding_all simpa only [Metric.mem_ball,dist_eq_norm] using hclose)⟩
+  refine ⟨p,hp,hval,fun i => (hemispherePoint_mem (hR i) (henergy i) (p i).property).1,η,hη,?_⟩
+  intro dC hclose
+  apply @hr dC
+  with_unfolding_all
+    change dist dC (lead p) < η
+    calc
+      dist dC (lead p) = ‖dC - lead p‖ :=
+        @dist_eq_norm (X →L[ℝ] S →L[ℝ] F) ContinuousLinearMap.toSeminormedAddCommGroup dC (lead p)
+      _ < η := hclose
 
 /-- The two elected physical determinants give exactly the symmetric rank
 and three covectors required by the high-node material phase producer. -/
