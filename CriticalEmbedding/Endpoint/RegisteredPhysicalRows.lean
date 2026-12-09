@@ -52,11 +52,26 @@ theorem registeredColumnCoefficient_ordinary (w : JointNumberSpace O U A L B R)
 theorem realSparseMaterialColumns_entry (ord : Fin v ≃ RegisteredNames O A B J)
     (w : JointNumberSpace O U A L B R) (α : RegisteredInputs L R U J → Fin n → ℝ) (i : Fin n) (j : Fin v) :
     realSparseMaterialColumns ord w α i j = ∑ k, registeredColumnCoefficient w (ord j) k * α k i := by
-  change registeredSampleMap n _ _ _ _ _ α (ord j) i = _
+  let oL := Matrix.of fun (o : O) (l : L) => w (.inl (o,l))
+  let oR := Matrix.of fun (o : O) (r : R) => w (.inr (.inl (o,r)))
+  let oU := Matrix.of fun (o : O) (u : U) => w (.inr (.inr (.inl (o,u))))
+  let left := Matrix.of fun (a : A) (l : L) => w (.inr (.inr (.inr (.inl (a,l)))))
+  let right := Matrix.of fun (b : B) (r : R) => w (.inr (.inr (.inr (.inr (b,r)))))
+  change registeredSampleMap n oL oR oU left right α (ord j) i = _
   rw [registeredSampleMap_apply]
-  rcases h : ord j with o | (a | (b | e)) <;>
-    simp [registerSynthesis,registeredColumnCoefficient,Fintype.sum_sum_type,Matrix.add_apply,Matrix.mul_apply,
-      ite_mul,Finset.sum_ite_eq,Finset.sum_ite_eq',add_assoc]
+  let x : Matrix L (Fin n) ℝ := Matrix.of fun l => α (.inl l)
+  let y : Matrix R (Fin n) ℝ := Matrix.of fun r => α (.inr (.inl r))
+  let u : Matrix U (Fin n) ℝ := Matrix.of fun u => α (.inr (.inr (.inl u)))
+  rcases h : ord j with o | (a | (b | e))
+  · change (oL * x + oR * y + oU * u) o i = _
+    simp [oL,oR,oU,x,y,u,registeredColumnCoefficient,Fintype.sum_sum_type,
+      Matrix.of_apply,Matrix.add_apply,Matrix.mul_apply,add_assoc]
+  · change (left * x) a i = _
+    simp [left,x,registeredColumnCoefficient,Fintype.sum_sum_type,Matrix.of_apply,Matrix.mul_apply]
+  · change (right * y) b i = _
+    simp [right,y,registeredColumnCoefficient,Fintype.sum_sum_type,Matrix.of_apply,Matrix.mul_apply]
+  · change α (.inr (.inr (.inr e))) i = _
+    simp [registeredColumnCoefficient,Fintype.sum_sum_type,ite_mul,Finset.sum_ite_eq]
 
 /-- Expanding a complete named first through the original numerical
 arrays only sums over elementary indices. No rank assumption on those
@@ -85,8 +100,14 @@ theorem registeredFirstWeights_ordinary (ord : Fin v ≃ RegisteredNames O A B J
 theorem realSparseMaterialColumns_ordinary (ord : Fin v ≃ RegisteredNames O A B J)
     (w : JointNumberSpace O U A L B R) (α : RegisteredInputs L R U J → Fin n → ℝ) (i : J) (s : Fin n) :
     realSparseMaterialColumns ord w α s (ord.symm (ordinaryColumn i)) = α (ordinaryInput i) s := by
-  change registeredSampleMap n _ _ _ _ _ α (ord (ord.symm _)) s = _
-  rw [Equiv.apply_symm_apply,registeredSampleMap_apply] <;> rfl
+  let oL := Matrix.of fun (o : O) (l : L) => w (.inl (o,l))
+  let oR := Matrix.of fun (o : O) (r : R) => w (.inr (.inl (o,r)))
+  let oU := Matrix.of fun (o : O) (u : U) => w (.inr (.inr (.inl (o,u))))
+  let left := Matrix.of fun (a : A) (l : L) => w (.inr (.inr (.inr (.inl (a,l)))))
+  let right := Matrix.of fun (b : B) (r : R) => w (.inr (.inr (.inr (.inr (b,r)))))
+  change registeredSampleMap n oL oR oU left right α (ord (ord.symm (ordinaryColumn i))) s = _
+  rw [Equiv.apply_symm_apply,registeredSampleMap_apply]
+  rfl
 
 end Numerical
 
@@ -279,7 +300,7 @@ theorem isMeasuredSquare_congruence {X : Type*} [NormedAddCommGroup X] [NormedSp
   have equal : materialProductRow b (b.equivFun.symm (P.mulVec f)) (b.equivFun.symm (P.mulVec f)) =
       fundedOuter (P.mulVec f) (P.mulVec f) := by
     ext i j
-    simp [materialProductRow]
+    simp only [materialProductRow,Matrix.of_apply,LinearEquiv.apply_symm_apply,fundedOuter_apply]
   rw [← equal]
   exact sq.materialRow
 
@@ -295,7 +316,7 @@ theorem registeredOrdinary_chartFrame {Meas Color : Type*} [Fintype Meas]
     ∃ b : Basis (Fin n) ℝ (StrongDual ℝ (TangentSpace I x)), ∀ i, layout.slot i = none →
       b.equivFun (mvfderiv I (fun y => Φ y i) x) =
         (affineMaterialReadings atlas coords f₀ b₀ c (t,extChartAt I (c : M) x) i).2 := by
-  obtain ⟨b,read⟩ := ordinary_frame_at_source (I := I) c x hx b₀
+  obtain ⟨b,read⟩ := ordinary_frame_at_source (I := I) (c : M) x hx b₀
   refine ⟨b,fun i free => ?_⟩
   have same : (fun y => Φ y i) = affineGlobalField atlas f₀ (coords t) i := by
     funext y
@@ -475,13 +496,15 @@ theorem registeredPaidSupport (hn : absoluteEndpointThreshold ≤ n)
     change fundedOuter (f (initial slot keep d (finSumFinEquiv (.inr a))))
       (f (initial slot keep d (finSumFinEquiv (.inr a)))) i j = 0
     rw [initial_right,fundedOuter_apply]
+    have hown (k : Fin v) : f (slot s) k = if k = ownerIndex then 1 else 0 :=
+      completeFundedFirst_ordinary _ _ _ name vertex s k
     by_cases hi : i = ownerIndex
     · have hj : j ≠ ownerIndex := by
         intro he
         apply outside
         simp [star,hi,he,paid]
-      rw [completeFundedFirst_ordinary _ _ _ name vertex s j,if_neg hj,mul_zero]
-    · rw [completeFundedFirst_ordinary _ _ _ name vertex s i,if_neg hi,zero_mul]
+      rw [hown j,if_neg hj,mul_zero]
+    · rw [hown i,if_neg hi,zero_mul]
 
 /-- The old, fallback and two actual paid banks give real formal
 faithfulness on each retained sublist, in the same elementary order
@@ -513,6 +536,15 @@ variable {E H M N W O U A₁ L B₁ R J Y : Type*}
 local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
 local instance (n : ℕ) (h : 0 < n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n h)) :=
   Fintype.ofFinite _
+
+private local instance registeredPhysicalRowsTangentNormed (x : M) : NormedAddCommGroup (TangentSpace I x) :=
+  inferInstanceAs (NormedAddCommGroup E)
+
+private local instance registeredPhysicalRowsTangentSpace (x : M) : NormedSpace ℝ (TangentSpace I x) :=
+  inferInstanceAs (NormedSpace ℝ E)
+
+private local instance registeredPhysicalRowsTangentFinite (x : M) : FiniteDimensional ℝ (TangentSpace I x) :=
+  inferInstanceAs (FiniteDimensional ℝ E)
 
 /-- Specialize the row construction to the genuine retained plane and both
 funding banks. The physical reader's inputs are a common dictionary for
@@ -637,7 +669,10 @@ theorem terminalRank_square (w : Window Reg Lab Donor Copy n depth target) (basi
     Matrix.of (fun j k => w.rank i y (basis j) (basis k)) =
       fundedOuter (fun j => w.donorFirst i (w.point y) (basis j)) (fun j => w.donorFirst i (w.point y) (basis j)) := by
   ext j k
-  simp [Window.rank,Installation.TerminalMetricBudget.sym,fundedOuter_apply] <;> ring
+  change (2 : ℝ)⁻¹ * (w.donorFirst i (w.point y) (basis j) * w.donorFirst i (w.point y) (basis k) +
+    w.donorFirst i (w.point y) (basis j) * w.donorFirst i (w.point y) (basis k)) =
+    w.donorFirst i (w.point y) (basis j) * w.donorFirst i (w.point y) (basis k)
+  ring
 
 /-- The contraction may now use the terminal scheme's own signed
 interpolation weights. The scalar amplitude is exactly the common
