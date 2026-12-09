@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.LowNormalHomology
+import CriticalEmbedding.Coefficients.NormalMatrixCharacter
 
 /-!
 # All integral homology degrees of the punctured normal pair
@@ -21,7 +22,7 @@ open scoped Classical
 
 abbrev Signs := ({(-1:ℝ),1} : Set ℝ)
 
-private local instance signsFinite : Finite Signs := Set.Finite.toFinite ((Set.finite_singleton (1:ℝ)).insert (-1))
+private local instance signsFinite : Finite Signs := ((Set.finite_singleton (1 : ℝ)).insert (-1)).to_subtype
 
 def readSign : C(Deleted ℝ,Signs) where
   toFun x := ⟨x.val/|x.val|,by
@@ -128,9 +129,14 @@ single surviving degree. No choice of an orientation is made. -/
 theorem disk_groups (c : ℕ) (pos : 0<c) (dim : Module.finrank ℝ E=c) (r : ℝ) (hr : 0<r) :
     Nonempty ((integral c).obj (diskPair E r) ≃+ IncidenceOrientation.OrientationLattice (Fin c) E) ∧
       ∀ k : ℕ,k≠c → IsZero ((integral k).obj (diskPair E r)) := by
-  let a := (Module.finBasis ℝ E).reindex (finCongr dim)
-  exact ⟨⟨(NormalOrientationClass.underlyingGroup (diskInclusionIso E r hr IntObject c)).trans
-    (NormalOrientationClass.positiveClassIso pos a)⟩,fun k hk => disk_off E c pos dim k hk r hr⟩
+  refine ⟨?_, fun k hk => disk_off E c pos dim k hk r hr⟩
+  cases c with
+  | zero => omega
+  | succ n =>
+    let a := (Module.finBasis ℝ E).reindex (finCongr dim)
+    let ev := IncidenceOrientation.evaluate IncidenceOrientation.basisSign a
+      IncidenceOrientation.basisSign_self IncidenceOrientation.basisSign_comp
+    exact ⟨(diskGenerator E n dim r hr).toLinearEquiv.toAddEquiv.trans ev.symm⟩
 
 #print axioms deleted_line
 #print axioms coordinate_off
