@@ -4258,6 +4258,198 @@ theorem exists_short_seed_terminal_material_run_with_initial_jet_bounds (hn : 7 
       U second third fourth primary standard entry low).1
   simpa only [F,σ,mul_one] using atCenter c (observations c s hs) packets
 
+/-- The data priced at one physical block before its grid is elected. -/
+structure TerminalMaterialBlockPrices where
+  demand : ℕ
+  inverse : Fin 3 → MixedInverseRates
+  kernel : Fin 3 → MaterialGridKernelCosts
+  row : Fin 3 → ℝ≥0
+  bills : NativeGridSeedCosts
+  primaryMove primaryError : ℝ
+
+local notation "nextGradeₜ" => (fun r : ℕ ↦ Checks.outputGrade (blockExponent (r+1)))
+local notation "topOrderₜ" => (fun (r : ℕ) (T : TerminalMaterialBlockPrices) ↦ max (nextGradeₜ r) T.demand)
+local notation "terminalBooksₜ" => (fun (T : TerminalMaterialBlockPrices) (i : Fin 3) ↦
+  terminalMaterialRowBooks (T.inverse i) (T.kernel i) (T.row i))
+local notation "inputRatesₜ" => (fun (T : TerminalMaterialBlockPrices) (i : Fin 3) ↦
+  MaterialGridKernelCosts.rates u (terminalBooksₜ T i).1)
+local notation "parametersₜ" => (fun (A : BufferedScalarAtlas ι n M) (win : MixedPriceGeometry A)
+  (r : ℕ) (T : TerminalMaterialBlockPrices) ↦
+  pricedGridParameters (κ := κ) (q := q) j β u A win r (topOrderₜ r T) (inputRatesₜ T) T.bills)
+local notation "analyticCapₜ" => (fun (A : BufferedScalarAtlas ι n M) (win : MixedPriceGeometry A)
+  (r : ℕ) (T : TerminalMaterialBlockPrices) ↦
+  commonMaterialGridCap (κ := κ) (q := q) j β u (fun i ↦ (terminalBooksₜ T i).1)
+    (fun i ↦ (terminalBooksₜ T i).2) T.bills A win r (topOrderₜ r T))
+
+/-- The initial graph and its chart radius use only the actual first material
+purchase. The rest of the price sequence can be supplied at the attained
+graph, radius and centers. Every reached step uses its own material factory. -/
+theorem exists_short_seed_terminal_material_run_with_late_prices (hn : 7 ≤ n)
+    (A : BufferedScalarAtlas ι n M) (hA : ∀ i w, |A.cutoff i w| ≤ 1)
+    (g auxiliary : Reference.Draft.Metric n M) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+    let d := fun x y : M ↦ (riemannianEDist IM x y).toReal
+    let project := Reference.criticalHeightReadout n hn
+    ∃ refUpper refFloor : ℝ, 0 < refUpper ∧ 0 < refFloor ∧
+    ∃ seed : M → Y, ContMDiff IM 𝓘(ℝ,Y) ∞ seed ∧ Topology.IsClosedEmbedding seed ∧
+      (∀ x, Function.Injective (mfderiv IM 𝓘(ℝ,Y) seed x)) ∧
+      (∀ x v, (1/2:ℝ)*g.inner x v v ≤ g.inner x v v - inducedMetric (I := IM) seed x v v) ∧
+    ∃ cb db upper floor ρ : ℝ, Reference.Draft.heightMargins (project ∘ seed) d cb db ∧ 0 < upper ∧ 0 < floor ∧
+      ∃ hρ : 0 < ρ, ρ ≤ 1 ∧
+      ∀ (windows : MixedPriceGeometry A) (carry : ∀ a, tsupport (A.part a) ⊆ windows.window a)
+        (first : TerminalMaterialBlockPrices),
+        let firstCap := analyticCapₜ A windows 0 first
+        let positive : 0 < firstCap := (commonMaterialGridCap_spec (κ := κ) (q := q) j β u
+          (fun i ↦ (terminalBooksₜ first i).1) (fun i ↦ (terminalBooksₜ first i).2) first.bills
+          A windows 0 (topOrderₜ 0 first)).1
+        let firstRates := prepaidGridRates (κ := κ) (ι := ι) (q := q) (M := M) j β u 0
+          (topOrderₜ 0 first) (nativeGridFeedbackDepth n 0) (fun i ↦ (inputRatesₜ first i).buffered)
+          (first.bills.physicalAtlasPrices A windows.window windows.closed windows.inside 0 (topOrderₜ 0 first))
+          (nativeGridCountRate ι n) (parametersₜ A windows 0 first)
+        let firstTotal := earlyMixedTotals (κ := κ) (q := q) j β u A windows (topOrderₜ 0 first)
+          (nativeGridFeedbackDepth n 0) (fun i ↦ (inputRatesₜ first i).buffered) firstRates
+          first.bills.primaryCount.coefficient first.primaryMove first.primaryError
+        ∃ firstBlock : TransferBlock, firstBlock.grade = Checks.outputGrade (blockExponent 0) ∧
+          firstBlock.ε = blockExponent 0/2048 ∧
+          4*firstTotal.1 ≤ firstBlock.velocityPrice ∧
+          4*firstTotal.2+2^(nextGradeₜ 0)*(10*firstTotal.1^2) ≤ firstBlock.comparisonPrice ∧
+          CorrectionSourceObservation A firstBlock (quarticFeedbackOrder (topOrderₜ 0 first) (nativeGridFeedbackDepth n 0)) ∧
+          let h := physicalInitialAmplitude A (fun _ ↦ firstBlock) (fun _ ↦ firstCap) ρ hρ
+          let hp : 0 < h := (physicalInitialAmplitude_spec A (fun _ ↦ firstBlock) (fun _ ↦ firstCap)
+            ρ hρ (fun _ ↦ positive)).1
+          let hsmall : h < 1 := (physicalInitialAmplitude_spec A (fun _ ↦ firstBlock) (fun _ ↦ firstCap)
+            ρ hρ (fun _ ↦ positive)).2.1.trans_lt (by norm_num)
+          ∃ η : ℝ, 0 < η ∧ ∃ (Fstar : M → Y) (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ Fstar),
+            project ∘ Fstar = project ∘ seed ∧
+            (∀ x v, |originalResidual g Fstar x v v| ≤ η*g.inner x v v) ∧
+            (∀ x v, (1/2:ℝ)*g.inner x v v ≤ inducedMetric (I := IM) Fstar x v v ∧
+              inducedMetric (I := IM) Fstar x v v ≤ g.inner x v v) ∧
+            ∃ I : Endpoint.FiniteInstallationTo auxiliary (project ∘ seed) project Fstar (cb/2) (db/4),
+              I.K = 0 ∧ I.F = (fun _ ↦ Fstar) ∧ I.U = 0 ∧ I.lip = 0 ∧ I.value = 0 ∧
+                ∀ N : ℕ, ∀ cap : ℝ, 0 < cap → ∃ s : Pos, (s : ℝ) ≤ cap ∧ ∃ hs : (s : ℝ) ≤ 1,
+                ∀ c : ι → X,
+                let initial : Prop := ∀ i, ∀ y ∈ A.observationSet c s i,
+                  let native := nativePosition (Fstar ∘ ((A.chart i).symm : X → M)) (c i) s
+                  fderiv ℝ native y ∈ FirstJetClass.firstJets refUpper refFloor ∧
+                    (∀ k, 2 ≤ k → k ≤ max N firstBlock.grade → ‖iteratedFDeriv ℝ k native y‖ ≤ h) ∧
+                    ∀ k, 1 ≤ k → k ≤ max N firstBlock.grade →
+                      ‖iteratedFDeriv ℝ k (fun z ↦ chartTensorField (A.chart i) (originalResidual g Fstar)
+                        (c i + (s:ℝ) • z)) y‖ ≤ h
+                initial ∧ ∀ tail : ℕ → TerminalMaterialBlockPrices,
+                let plan : ℕ → TerminalMaterialBlockPrices := Nat.cons first tail
+                let params := fun r ↦ parametersₜ A windows r (plan r)
+                let analytic := fun r ↦ analyticCapₜ A windows r (plan r)
+                ∃ B : ℕ → TransferBlock, B 0 = firstBlock ∧
+                ∃ shape : ∀ r, (B r).grade = Checks.outputGrade (blockExponent r) ∧ (B r).ε = blockExponent r/2048 ∧
+                    CorrectionSourceObservation A (B r) (quarticFeedbackOrder (topOrderₜ r (plan r)) (nativeGridFeedbackDepth n r)),
+                let threshold := physicalUniformThreshold A B analytic ρ hρ
+                let initialEntry := PhysicalEntryAtScale A c s hs B g Fstar 1 h hp hsmall threshold ρ (max N firstBlock.grade)
+                let σ := (s : ℝ) * (1 : ℝ)
+                physicalInitialAmplitude A B analytic ρ hρ = h ∧ initialEntry ∧
+                ((initial → initialEntry → ∀ r (p : PhysicalIterationState (n := n) (M := M)),
+                  ∀ std : PhysicalIterationStandard A c s hs B g Fstar σ r p,
+                  p.amplitude ≤ threshold r → ∀ small : p.amplitude ≤ analytic r, ‖p.low A c s‖ < ρ →
+                  let D := originalTransferDemand g (installedPosition Fstar p.position σ) σ p.amplitude
+                  let G := TransferAtlas.ofBufferedScalarAtlas A c s hs
+                  let pair := smoothedCorrectionPair (B r).grade (p.width*p.amplitude^(B r).ε)
+                    G.part G.chart G.cutoff p.position D
+                  PhysicalImmersionGuard A c s 1 upper floor Fstar p.position →
+                  PhysicalImmersionGuard A c s 1 upper floor Fstar pair.1 →
+                  Reference.Draft.heightMargins (project ∘ installedPosition Fstar p.position σ) d ((cb/2)/2) ((db/2)/2) →
+                  Reference.Draft.heightMargins (project ∘ installedPosition Fstar pair.1 σ) d ((cb/2)/2) ((db/2)/2) →
+                  let base := physicalMixedSite A windows c s hs (B r) g Fstar smooth 1 zero_lt_one le_rfl
+                    r (params r).β (params r).beta_pos.le (params r).fine_width p
+                    (fun (_ : ι) (_ : κ) (_ : X) ↦ 0) (fun _ _ ↦ 1)
+                  PhysicalIterationStandard.TerminalFourthSourceSupply (κ := κ) (q := q) (j := j) (β := β) (u := u)
+                    (inverse := (plan r).inverse) (kernel := (plan r).kernel) (cost := (plan r).bills) (terminalRow := (plan r).row)
+                    (base := base) (m := topOrderₜ r (plan r)) std rfl (shape r).2.1 small rfl carry
+                    (nextGradeₜ r) ((plan r).primaryMove) ((plan r).primaryError) ∨
+                  PhysicalIterationStandard.MaterialFactorySupply (κ := κ) (q := q) (j := j) (β := β) (u := u)
+                    (inverse := (plan r).inverse) (kernel := (plan r).kernel) (cost := (plan r).bills) (terminalRow := (plan r).row)
+                    (base := base) (m := topOrderₜ r (plan r)) std (nextGradeₜ r) ((plan r).primaryMove) ((plan r).primaryError)) →
+                ∃ (entry : ℕ → ℕ) (state : ℕ → PhysicalIterationState (n := n) (M := M)),
+                  entry 0 = 0 ∧ StrictMono entry ∧ state 0 = PhysicalIterationState.first h hp hsmall ∧
+                  (∀ i, PhysicalFiniteStep A c s hs B g Fstar σ (fun r ↦ (params r).β) threshold ρ
+                    (stageIndex entry i) (state i) (state (i+1))) ∧
+                  (∀ i, ‖(state i).low A c s‖ < ρ/4) ∧
+                  let maps := fun i ↦ installedPosition Fstar (state i).position σ
+                  let moves := fun i ↦ σ • PhysicalIterationState.move (state i) (state (i+1))
+                  let P := fun x ↦ maps 0 x + ∑' i, moves i x
+                  let t := fun i ↦ ((B (stageIndex entry i)).velocityPrice : ℝ)*(state i).amplitude^(1/3 : ℝ)
+                  let tail := fun N ↦ (1/2 : ℝ)^(stageIndex entry N)*(ρ/4)
+                  let price := physicalRunMetricPrice A auxiliary
+                  Endpoint.PrescribedMetricWitness g P ∧ PhysicalRunChartConvergence maps moves t tail ∧
+                    PhysicalRunHeightConvergence (fun i ↦ project ∘ maps i) (project ∘ P) d tail
+                      (‖project‖*price) (‖project‖*(price*σ)) (ρ/4) (cb/2) (db/2)) := by
+  classical
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+  let project := Reference.criticalHeightReadout n hn
+  obtain ⟨refUpper,refFloor,hUpper,hFloor,seed,H,read,smoothSeed,embedded,rank,short,_,_,_,
+    cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,prepare⟩ :=
+    exists_short_seed_guarded_run_with_late_blocks hn A hA g auxiliary
+  subst H
+  refine ⟨refUpper,refFloor,hUpper,hFloor,seed,smoothSeed,embedded,rank,short,
+    cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,?_⟩
+  intro windows carry first firstCap positive firstRates firstTotal
+  obtain ⟨firstBlock,grade,exponent,move,comparison,observeFirst,_⟩ :=
+    exists_reserved_prepaid_grid_block (κ := κ) (q := q) j β u A windows 0 (nextGradeₜ 0) first.demand
+      (fun i ↦ (inputRatesₜ first i).buffered)
+      (first.bills.physicalAtlasPrices A windows.window windows.closed windows.inside 0 (topOrderₜ 0 first))
+      (nativeGridCountRate ι n) first.bills.primaryCount.coefficient first.primaryMove first.primaryError
+  refine ⟨firstBlock,grade,exponent,move,comparison,observeFirst,?_⟩
+  intro h hp hsmall
+  obtain ⟨η,hη,Fstar,smooth,height,accuracy,metricBounds,scales⟩ := prepare firstBlock firstCap positive
+  let F : ℕ → M → Y := fun _ ↦ Fstar
+  obtain ⟨I,length,path,moves,lip,value⟩ :=
+    exists_physicalInstallationTo_of_preserved_height auxiliary project (project ∘ seed) F 0
+      (half_pos margins.1).le (div_nonneg margins.2.1.le (by norm_num : (0:ℝ) ≤ 4)) (fun _ _ ↦ height)
+  have still : I.U = 0 := by
+    rw [moves]
+    funext k x
+    exact sub_self (Fstar x)
+  refine ⟨η,hη,Fstar,smooth,height,accuracy,metricBounds,I,length,path,still,lip,value,?_⟩
+  intro N cap hcap
+  obtain ⟨s,scap,hs,centers⟩ := scales N cap hcap
+  refine ⟨s,scap,hs,?_⟩
+  intro c initial
+  obtain ⟨nativeJets,tails⟩ := centers c
+  refine ⟨nativeJets,?_⟩
+  intro tail plan params analytic
+  obtain ⟨B,sameFirst,shape,observations,produce⟩ :=
+    exists_reserved_prepaid_grid_packets_and_steps_with_first (κ := κ) (q := q)
+      j β u A windows firstBlock (fun r ↦ (plan r).demand) (fun r i ↦ (inputRatesₜ (plan r) i).buffered)
+      (fun r ↦ (plan r).bills.physicalAtlasPrices A windows.window windows.closed windows.inside r (topOrderₜ r (plan r)))
+      (fun _ ↦ nativeGridCountRate ι n) (fun r ↦ (plan r).bills.primaryCount.coefficient)
+      (fun r ↦ (plan r).primaryMove) (fun r ↦ (plan r).primaryError) grade exponent move comparison observeFirst
+  refine ⟨B,sameFirst,shape,?_⟩
+  intro threshold initialEntry σ
+  obtain ⟨amplitude,atScale,finish⟩ := tails B analytic sameFirst rfl
+  refine ⟨amplitude,atScale,?_⟩
+  intro factory
+  have supply := factory nativeJets atScale
+  have ha (r : ℕ) : 0 < analytic r :=
+    (commonMaterialGridCap_spec (κ := κ) (q := q) j β u (fun i ↦ (terminalBooksₜ (plan r) i).1)
+      (fun i ↦ (terminalBooksₜ (plan r) i).2) (plan r).bills A windows r (topOrderₜ r (plan r))).1
+  have packets : GuardedPhysicalQuarticPackets A c s hs B g Fstar 1 (fun r ↦ (params r).β)
+      threshold ρ upper floor project (fun x y : M ↦ (riemannianEDist IM x y).toReal) ((cb/2)/2) ((db/2)/2) := by
+    intro r p standard entry low scale D G pair rawGuard smoothed rawHeight smoothedHeight
+    have small : p.amplitude ≤ analytic r :=
+      entry.trans (physicalUniformThreshold_spec A B analytic ρ hρ ha r).2.2.1
+    let base := physicalMixedSite A windows c s hs (B r) g Fstar smooth 1 zero_lt_one le_rfl
+      r (params r).β (params r).beta_pos.le (params r).fine_width p
+      (fun (_ : ι) (_ : κ) (_ : X) ↦ 0) (fun _ _ ↦ 1)
+    obtain ⟨phase,wave,U,second,third,fourth,_,primary⟩ :=
+      terminalPaidStages_of_fourth_source_or_material (κ := κ) (q := q) (j := j) (β := β) (u := u)
+        (inverse := (plan r).inverse) (kernel := (plan r).kernel) (cost := (plan r).bills)
+        (terminalRow := (plan r).row) (base := base) (m := topOrderₜ r (plan r)) (std := standard)
+        rfl (shape r).2.1 small rfl carry (supply r p standard entry small low rawGuard smoothed rawHeight smoothedHeight)
+    exact (produce c s hs g Fstar smooth 1 zero_lt_one le_rfl threshold ρ r p
+      (fun a k z ↦ phase k ((base.chart a).symm z)) (fun _ ↦ wave)
+      U second third fourth primary standard entry low).1
+  simpa only [σ,mul_one] using finish (fun r ↦ (params r).β) (fun r ↦ (shape r).1)
+    (fun r ↦ (shape r).2.1) ha (fun r ↦ (params r).beta_pos.le) (fun r ↦ (params r).fine_width)
+    (observations c s hs) packets
+
 end MaterialRunInitialJets
 
 /-- Either measured terminal geometry or a realized fourth-source material
@@ -4468,6 +4660,7 @@ end PrepaidPhysicalRun
 #print axioms PhysicalIterationStandard.MaterialFactorySupply.paid
 #print axioms exists_short_seed_small_residual_terminal_run_of_material_factory
 #print axioms exists_short_seed_terminal_material_run_with_initial_jet_bounds
+#print axioms exists_short_seed_terminal_material_run_with_late_prices
 
 #print axioms exists_raw_metricRowRightInverse_value_price
 #print axioms MixedIntegerWord.Raw.adjoint_floor
