@@ -736,18 +736,51 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_native_priced_guard
 section GroupedInstallation
 
 open SignedPencils SignedPencils.P03 SignedPencils.P04 Correction.IntegerCarriers
+open Installation.FirstJetClass Installation.PolarGap Installation.TerminalShapeBudget CriticalEmbedding.NewBatch09
 open GlobalEmbedding.Upgrade GlobalEmbedding.NormalPolar SignedPencilScratch
 local notation "lowerₚ" => materialPulseLower 4
 local notation "upperₚ" => materialPulseUpper 4
 local notation "Rnormal" => Fin ((2*n-1)-n)
 
-/-- The native blocks, concrete terminal installation and reached component
-consumer bought by the four prices on an already elected atlas and guard. -/
-def _root_.CriticalEmbedding.Endpoint.NativePricedComponentRun
+/-- The original room charts and all of their performed updates, priced on
+the domains covering the funded partition. The slope and terminal map are
+the ones used to construct each smoothed comparison. -/
+def _root_.CriticalEmbedding.Endpoint.FundedUpdatedRoomRows
+    {idx : Type*} [Fintype idx] (ag : BufferedScalarAtlas idx n M)
+    {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (jg : S ≃ₗ[ℝ] SymmetricSquare Model) (q : ℕ)
+    (F : M → CriticalEmbedding.E (criticalDim n)) (e : Scale) (μ guard B : ℝ) : Prop :=
+  ∃ (rooms : Finset M) (chart : ↥rooms → idx)
+    (part : SmoothPartitionOfUnity (↥rooms) IM M (univ : Set M)), (∀ x : M, ∑ l, part l x = 1) ∧
+    (∀ l, tsupport (part l) ⊆ (ag.chart (chart l)).source) ∧
+    ∀ (mOrd : ℕ) (c : idx → Model) (l : ↥rooms),
+      let i := chart l
+      let ep := ag.nativeCharts c e i
+      let f₀ := nativeReferenceMap ag c e F i
+      ∃ (old : Endpoint.NormalMeanChart S q F ep ((e:ℝ)*μ))
+        (ef : Model → CriticalEmbedding.E q →L[ℝ] CriticalEmbedding.E (criticalDim n))
+        (gainF : Model → CriticalEmbedding.E q →L[ℝ] CriticalEmbedding.E q),
+        old.support = ep '' tsupport (part l) ∧ old.stress = jg ∧
+        old.frame = (fun z ↦ (ef z).comp (gainF z)) ∧
+        old.row = physicalMaterialShapeRow jg μ f₀ ef gainF ∧
+        ∀ (state : PhysicalIterationState (n:=n) (M:=M)), ‖state.low ag c e‖ ≤ guard →
+        ∀ β : ℝ, 0 < β → β ≤ 1 → 2*β ≤ ag.radius → ∀ D₀ : SymmetricTensorSection (I:=IM) (M:=M),
+        let pair := smoothedCorrectionPair mOrd ((e:ℝ)*β) ag.part ag.chart ag.cutoff state.position D₀
+        let Fbar := installedPosition F pair.1 ((e:ℝ)*μ)
+        let fbar := nativeReferenceMap ag c e Fbar i
+        let moved := carrierTransportedFrame f₀ fbar ef
+        ∃ upd : Endpoint.NormalMeanChart S q Fbar ep ((e:ℝ)*μ),
+          upd.domain = old.domain ∧ upd.support = old.support ∧ upd.metric = old.metric ∧
+          upd.stress = old.stress ∧ upd.frame = (fun z ↦ (moved z).comp (gainF z)) ∧
+          upd.row = physicalMaterialShapeRow jg μ fbar moved gainF ∧ ∀ x ∈ upd.domain, ‖upd.row x‖ ≤ B
+
+/-- Evaluate a retained receipt on the same terminal map and the same run. -/
+def _root_.CriticalEmbedding.Endpoint.NativePricedComponentRunWith
     {idx : Type*} [Fintype idx] (ag : BufferedScalarAtlas idx n M) (g : Reference.Draft.Metric n M)
     (h7 : 7 ≤ n) (heightMap : M → CriticalEmbedding.E Q) (chord gap L₀ α₀ guard : ℝ) (hg : 0 < guard)
     (labels : Type*) [DecidableEq labels] (velocity errorFee : ℕ → Fin 4 → ℝ≥0)
-    (sampling : (r : ℕ) → PhysicalFeedbackParameters n r) : Prop :=
+    (sampling : (r : ℕ) → PhysicalFeedbackParameters n r)
+    (retain : (M → CriticalEmbedding.E (criticalDim n)) → Scale → ℝ → Prop → Prop) : Prop :=
   ∃ blocks : PhysicalTransferBlocks ag,
       (ObservedQuarticBlockPrices blocks (fun r ↦ quarticBlockComparisonPrice
         (Convergence.Checks.outputGrade (blockExponent (r+1))) (velocity r) (errorFee r)) (fun r ↦ quarticBlockVelocityPrice (velocity r)) ∧
@@ -761,7 +794,7 @@ def _root_.CriticalEmbedding.Endpoint.NativePricedComponentRun
       ∃ (F : M → CriticalEmbedding.E (criticalDim n)) (smooth : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ F)
         (e : Scale) (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
         (I : FiniteInstallationTo g heightMap (criticalHeightReadout n h7) F (chord/2) (gap/4)),
-        2 ≤ I.K ∧ ∀ c : idx → Model, ∃ narrow : (e:ℝ) ≤ 1, ∃ (budget : ℕ → ℝ) (rowPrice : ℝ),
+        2 ≤ I.K ∧ retain F e μ (∀ c : idx → Model, ∃ narrow : (e:ℝ) ≤ 1, ∃ (budget : ℕ → ℝ) (rowPrice : ℝ),
           (∀ r, 0 < budget r ∧ budget r ≤ analytic r) ∧ budget 0 = analytic 0 ∧
           installedQuarticAmplitude ag blocks budget guard hg = h ∧ 0 ≤ rowPrice ∧
           EndpointReferenceTable ag blocks c e F budget guard hg ∧
@@ -771,7 +804,17 @@ def _root_.CriticalEmbedding.Endpoint.NativePricedComponentRun
           (ReachedFeedbackComponents (κ:=labels) ag blocks depth g F smooth μ hμ hμ₁ c e narrow velocity errorFee budget
             sampling guard hg h spec.1 spec.2.1 L₀ α₀ rowPrice →
             UniformFeedbackPhysicalSeries ag blocks (allQuarticOrders blocks depth) g F μ c e narrow velocity errorFee budget
-              (fun r ↦ (sampling r).β) guard hg h spec.1 spec.2.1 L₀ α₀ rowPrice)
+              (fun r ↦ (sampling r).β) guard hg h spec.1 spec.2.1 L₀ α₀ rowPrice))
+
+/-- The native blocks, concrete terminal installation and reached component
+consumer bought by the four prices on an already elected atlas and guard. -/
+abbrev _root_.CriticalEmbedding.Endpoint.NativePricedComponentRun
+    {idx : Type*} [Fintype idx] (ag : BufferedScalarAtlas idx n M) (g : Reference.Draft.Metric n M)
+    (h7 : 7 ≤ n) (heightMap : M → CriticalEmbedding.E Q) (chord gap L₀ α₀ guard : ℝ) (hg : 0 < guard)
+    (labels : Type*) [DecidableEq labels] (velocity errorFee : ℕ → Fin 4 → ℝ≥0)
+    (sampling : (r : ℕ) → PhysicalFeedbackParameters n r) : Prop :=
+  Endpoint.NativePricedComponentRunWith ag g h7 heightMap chord gap L₀ α₀ guard hg labels velocity errorFee
+    sampling (fun _ _ _ run ↦ run)
 
 local notation "GroupedNativeComponentExitBy" inventory:arg dimBound:arg protectedHeight:arg chord:arg gap:arg bounds:arg buy:arg =>
     ∃ (Tg : NativeCompactMarkAtlas (inventory).atlas n lowerₚ upperₚ)
@@ -797,6 +840,17 @@ local notation "GroupedNativeAllSchedules" inventory:arg dimBound:arg protectedH
 local notation "GroupedNativeComponentExit" inventory:arg bounds:arg =>
   GroupedNativeComponentExitAt inventory h₇ (fun x ↦ s • height x) cb db bounds
 
+local notation "GroupedFundedRowSchedules" inventory:arg basis:arg bounds:arg =>
+    ∃ (Tg : NativeCompactMarkAtlas (inventory).atlas n lowerₚ upperₚ)
+      (ag : BufferedScalarAtlas Tg.ids n M) (unitCut : ∀ i y, |ag.cutoff i y| ≤ 1),
+    ∃ (L₀ α₀ guard : ℝ) (hg : 0 < guard), 0 < L₀ ∧ 0 < α₀ ∧
+      guard ≤ ((exists_uniform_waveform_priced_evaluator g g ag unitCut).choose_spec.2
+        (criticalHeightReadout n h₇) (half_pos (bounds).1) (half_pos (bounds).2.1)).choose ∧
+      ∃ B₀ : ℝ, 0 ≤ B₀ ∧ ∀ K fee schedule,
+        Endpoint.NativePricedComponentRunWith ag g h₇ (fun x ↦ s • height x) cb db L₀ α₀ guard hg κ K fee schedule
+          (fun F e μ run ↦ Endpoint.FundedUpdatedRoomRows ag (NativeStress.coordinateEquiv basis).toLinearEquiv.symm
+            (Fintype.card (Fin (inventory).beforePulse ⊕ (Unit ⊕ Rnormal))) F e μ guard B₀ ∧ run)
+
 private theorem specialize_grouped_native_schedule
     (margins : Reference.Draft.heightMargins (fun x ↦ s • height x) dist cb db)
     (late : GroupedNativeAllSchedules «D» h₇ (fun x ↦ s • height x) cb db margins) :
@@ -816,7 +870,7 @@ include rawSmooth hh requestedJ in
 At a common reserve the grouped installation elects the priced blocks, then
 realizes every requested allowance on a single terminal map. Its four
 component weights enter the series at the displayed measured budget. -/
-theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_grouped_native_atlas_schedules
+theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_grouped_native_atlas_schedules_with_row_price
     (b : Module.Basis (Fin n) ℝ Model)
     (hlarge : exactNativeGroupThreshold ≤ n)
     (sw : Fin 2 → M → ℝ) (choices : AllCoordinates n pos (RemainingRegister n) (MasterRegister n))
@@ -838,7 +892,7 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_grouped_native_atlas_
       SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε →
       GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields →
       BufferedGaussianProgram b «D» raw z m ρ sf θ d ds ε δ C code seed g χ weight weak fields refImm →
-    GroupedNativeAllSchedules «D» h₇ (fun x ↦ s • height x) cb db margins := by
+    GroupedFundedRowSchedules «D» b margins := by
   classical
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
   intro hdist
@@ -882,12 +936,22 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_grouped_native_atlas_
   obtain ⟨q₀,_,p,_,_,_,_,_,nom,regOpen,ontoNom,_,_,_,_,_,_,_,_,_,atOrder⟩ :=
     pick (fun _ ↦ True) (Filter.Eventually.of_forall (fun _ ↦ trivial)) Set.univ isOpen_univ (Set.mem_univ _)
   obtain ⟨r₁,κ₁,cap₁,_,_,_,_,ids,patch,baseAt,subsetAt,_,_,bought,atCell⟩ := atOrder preordered
-  obtain ⟨L₀,α₀,radius,hL₀,hα₀,hradius,_,_,atGuard⟩ := atCell
+  obtain ⟨L₀,α₀,radius,hL₀,hα₀,hradius,_,radiusLow,atGuard⟩ := atCell
+  choose per nominalBound using fun i ↦ (Tg.compactK i).exists_bound_of_continuousOn
+    ((regOpen i).continuousOn.mono (Tg.K_subset_smoothDomain i))
+  let nominalPrice : ℝ := ∑ i : Tg.ids, max 0 (per i)
+  have hNom : 0 ≤ nominalPrice := Finset.sum_nonneg (fun i _ ↦ le_max_left 0 (per i))
+  have normNom (i : Tg.ids) (key) (hk : key ∈ Tg.K i) : ‖nom i key‖ ≤ nominalPrice :=
+    (nominalBound i key hk).trans ((le_max_right 0 (per i)).trans
+      (Finset.single_le_sum (fun a _ ↦ le_max_left 0 (per a)) (Finset.mem_univ i)))
+  let radii := bought.choose_spec.choose_spec.choose_spec.choose_spec
+  let tol := min radii.choose radii.choose_spec.2.choose / 2
+  have hTol : 0 ≤ tol := (half_pos (lt_min radii.choose_spec.1 radii.choose_spec.2.choose_spec.1)).le
   let reserve := (exists_uniform_waveform_priced_evaluator g g ag unitCut).choose_spec.2
     (criticalHeightReadout n h₇) (half_pos margins.1) (half_pos margins.2.1)
   let guard := min radius reserve.choose
   have hg : 0 < guard := lt_min hradius reserve.choose_spec.1
-  refine ⟨Tg,ag,unitCut,L₀,α₀,guard,hg,hL₀,hα₀,min_le_right _ _,?_⟩
+  refine ⟨Tg,ag,unitCut,L₀,α₀,guard,hg,hL₀,hα₀,min_le_right _ _,nominalPrice+tol,add_nonneg hNom hTol,?_⟩
   intro K fee schedule
   obtain ⟨within,blocks,ticket,mc,mcPos,metric,atRequest⟩ :=
     Endpoint.absoluteEndpoint_native_priced_guard (K:=K) (fee:=fee) (g:=g) (h₇:=h₇)
@@ -909,10 +973,89 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_grouped_native_atlas_
     (guard:=guard) (hg:=hg) (L₀:=L₀) (α₀:=α₀)
     (K:=K) (fee:=fee) (requestedJ:=requestedJ) (hA:=unitCut) (hcb:=margins.1) (hdb:=margins.2.1)
     (sampling:=schedule) (ticket:=ticket) (within:=within) selected hdist
-  refine ⟨_,selected.2.installedHeight.1,e,_,selected.1.1.2.1,selected.1.1.2.2.1,I,length,?_⟩
+  refine ⟨_,selected.2.installedHeight.1,e,_,selected.1.1.2.1,selected.1.1.2.2.1,I,length,?_,?_⟩
+  · let spent := selected.1.2
+    let history := spent.choose_spec.choose
+    refine ⟨RG.centers,(fun l ↦ RG.chart l.val),history.choose,history.choose_spec.2.1,?_,?_⟩
+    · intro l x hx
+      exact (history.choose_spec.1.1 l hx).1
+    intro mOrd c l i ep f₀
+    let room := history.choose_spec.2.2 mOrd 0 c l
+    let base := room.choose_spec.2.2 (fun _ ↦ 0) contDiffOn_const
+    let old := base.choose
+    let oldData := base.choose_spec.choose_spec
+    obtain ⟨_,_,inOld,inV,hSupport,hStress,_,_,_,hFrame,hRow,_,_,_,picked⟩ := oldData
+    refine ⟨old,_,_,hSupport,hStress,hFrame,hRow,?_⟩
+    intro state low β hβ unitβ small D₀ pair Fbar fbar moved
+    let updates := picked.choose_spec.choose_spec.choose_spec.2
+    obtain ⟨upd,inUpd,toOld,sSupport,sStress,sMetric,_,_,sFrame,sRow,atX⟩ :=
+      updates state ((low.trans (min_le_left _ _)).trans radiusLow) β hβ unitβ small D₀
+    refine ⟨upd,toOld.antisymm (inV.trans inUpd),sSupport,sMetric,sStress,sFrame,sRow,?_⟩
+    intro x hx
+    obtain ⟨gi,key,lift,_,_,_,_,_,inK,_,_,_,_,_,_,fit,_,whole⟩ :=
+      ((atX x (inV (toOld hx))).2.2 (le_max_left 1 preordered)).2
+    have close := (fit tol tol (by simpa only [min_self] using spent.choose)).1.le
+    simp only [min_self] at close
+    have bound {U : Type*} [NormedAddCommGroup U] {a b : U}
+        (near : ‖a-b‖ ≤ tol) (model : ‖b‖ ≤ nominalPrice) : ‖a‖ ≤ nominalPrice+tol := by
+      calc
+        ‖a‖ = ‖(a-b)+b‖ := by rw [sub_add_cancel]
+        _ ≤ ‖a-b‖+‖b‖ := norm_add_le _ _
+        _ ≤ tol+nominalPrice := add_le_add near model
+        _ = _ := add_comm _ _
+    have namedBound := bound close (normNom gi key inK)
+    apply ContinuousLinearMap.opNorm_le_bound (add_nonneg hNom hTol)
+    intro v
+    rw [(whole x (inV (toOld hx))).2.1 v, LinearIsometryEquiv.norm_map]
+    exact (ContinuousLinearMap.le_opNorm _ _).trans
+      (mul_le_mul_of_nonneg_right namedBound (norm_nonneg _))
   intro c
   obtain ⟨narrow,budget,rowPrice,under,zero,same,nonneg,reference,measured,reader,hessian,_,run⟩ := ready c
   exact ⟨narrow,budget,rowPrice,under,zero,same,nonneg,reference,measured,reader,hessian,run⟩
+
+#print axioms CriticalEmbedding.Endpoint.absoluteEndpoint_grouped_native_atlas_schedules_with_row_price
+
+include rawSmooth hh requestedJ in
+/-- Project the component run from the same installation used to price the updated rows. -/
+theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_grouped_native_atlas_schedules
+    (b : Module.Basis (Fin n) ℝ Model)
+    (hlarge : exactNativeGroupThreshold ≤ n)
+    (sw : Fin 2 → M → ℝ) (choices : AllCoordinates n pos (RemainingRegister n) (MasterRegister n))
+    (K₀ O₀ : Site → Set M) (dw : ℝ)
+    (sites : InstalledRewrittenSites (I:=IM) pos «D».name raw choices ρ sf θ sw K₀ O₀ d ds dw)
+    (rankWindow : NativeBasicRankWindow «D» raw z m ρ sf θ d ds b g lowerₚ upperₚ δ C code)
+    (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (refImm : ∀ x, Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (regular : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i, range (χ i) ⊆ Icc 0 1)
+    (hsf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i, tsupport (d i) ⊆ interior {x | ds i x=1})
+    (layer : ∀ i, tsupport (d i) ⊆ interior {x | χ i x=1} ∧ tsupport (χ i) ⊆ interior {x | ds i x=1})
+    (hn : 100 ≤ n) (hz : z.normalized (fundedTorusAxis n) ∈ separatedPublicNumbers hn)
+    (margins : Reference.Draft.heightMargins (fun x ↦ s • height x) dist cb db) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+    dist = (fun x y : M ↦ (riemannianEDist IM x y).toReal) →
+    ∃ upper : ℝ, 0 < upper ∧ ∀ ε ∈ Ioc 0 upper,
+      WholePaymentFirsts «D» z m raw sf d ds C code ψ ε (solvedScalarFamily (nativeMeasuring «D») ds
+        (fun x i => restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x) ε) →
+      SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε →
+      GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields →
+      BufferedGaussianProgram b «D» raw z m ρ sf θ d ds ε δ C code seed g χ weight weak fields refImm →
+    GroupedNativeAllSchedules «D» h₇ (fun x ↦ s • height x) cb db margins := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+  intro hdist
+  obtain ⟨upper,positive,atMaterial⟩ := Endpoint.absoluteEndpoint_grouped_native_atlas_schedules_with_row_price (κ:=κ)
+    (requestedJ:=requestedJ) (seed:=seed) (hh:=hh) (rawSmooth:=rawSmooth)
+    (core:=core) (copies:=copies) (g₀:=g₀) (g:=g) (lim:=lim) (weak:=weak) (fields:=fields)
+    b hlarge sw choices K₀ O₀ dw sites rankWindow refSmooth refImm regular ranged hsf hds hd outer layer hn hz margins hdist
+  refine ⟨upper,positive,?_⟩
+  intro ε hε firsts solved debits program
+  obtain ⟨Tg,ag,unitCut,L₀,α₀,guard,hg,hL,hα,within,B₀,hB,buy⟩ := atMaterial ε hε firsts solved debits program
+  refine ⟨Tg,ag,unitCut,L₀,α₀,guard,hg,hL,hα,within,?_⟩
+  intro K fee sampling
+  obtain ⟨blocks,ticket,mc,mcPos,allowance,perform⟩ := buy K fee sampling
+  refine ⟨blocks,ticket,mc,mcPos,allowance,?_⟩
+  intro request req analytic h spec depth
+  obtain ⟨F,smooth,e,μ,hμ,unit,I,length,_,run⟩ := perform request req
+  exact ⟨F,smooth,e,μ,hμ,unit,I,length,run⟩
 
 #print axioms CriticalEmbedding.Endpoint.absoluteEndpoint_grouped_native_atlas_schedules
 
