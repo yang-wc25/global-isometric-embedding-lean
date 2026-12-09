@@ -446,6 +446,46 @@ theorem exists_uniform_inverse_riesz_block_jet_bound (RP RL RU : ℝ) (r : ℕ) 
   have bound : b k ≤ c := hc ⟨⟨k, Nat.lt_succ_of_le hk⟩, rfl⟩
   exact (hb k (P,L) mem).trans (bound.trans (le_max_right _ _))
 
+/-- A compact positive metric family pays for the joint reconstruction derivatives
+at the Riesz projections of all surjective rows. -/
+theorem exists_uniform_inverse_riesz_block_jet_bound_on_compact
+    {T S W : Type*} [TopologicalSpace T] [NormedAddCommGroup S] [InnerProductSpace ℝ S]
+    [FiniteDimensional ℝ S] [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
+    {K : Set T} (hK : IsCompact K) (A : T → S ≃L[ℝ] StrongDual ℝ S)
+    (hA : ContinuousOn (fun t => (A t).toContinuousLinearMap) K)
+    (hp : ∀ t ∈ K, ∀ v : S, v ≠ 0 → 0 < A t v v) (r : ℕ) :
+    let J : S ≃L[ℝ] StrongDual ℝ S := (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv
+    let H := fun z : (S →L[ℝ] S) × (S →L[ℝ] S) =>
+      z.1.comp (z.2.comp z.1) + (ContinuousLinearMap.id ℝ S - z.1)
+    let F := fun z : (S →L[ℝ] S) × (S →L[ℝ] S) => (H z).inverse.comp (z.1.comp z.2)
+    ∃ C : ℝ, 0 < C ∧ ∀ t ∈ K, ∀ B : S →L[ℝ] W, Function.Surjective B →
+      let P := Phase1.metricKernelProjection J B
+      let L := J.symm.toContinuousLinearMap.comp (A t).toContinuousLinearMap
+      ∀ k ≤ r, ‖iteratedFDeriv ℝ k F (P,L)‖ ≤ C := by
+  intro J H F
+  let metricOp (t : T) := J.symm.toContinuousLinearMap.comp (A t).toContinuousLinearMap
+  have continuousMetricOp : ContinuousOn metricOp K :=
+    (continuousOn_const : ContinuousOn (fun _ : T => J.symm.toContinuousLinearMap) K).clm_comp hA
+  have continuousNorm : ContinuousOn (fun t => ‖metricOp t‖) K := by
+    with_unfolding_all
+      exact ContinuousOn.norm (f := metricOp) (s := K) continuousMetricOp
+  obtain ⟨RL, hRL⟩ := hK.bddAbove_image (f := fun t => ‖metricOp t‖) continuousNorm
+  obtain ⟨RU, _, hRU⟩ :=
+    exists_uniform_inverse_riesz_block_norm_bound_on_compact (W := W) hK A hA hp
+  obtain ⟨C, hC, bound⟩ := exists_uniform_inverse_riesz_block_jet_bound (V := S) 1 RL RU r
+  refine ⟨C, hC, ?_⟩
+  intro t ht B hs P L k hk
+  have hP : P = B.ker.starProjection :=
+    Phase1.metricKernelProjection_eq_starProjection J (fun _ _ => rfl) B hs
+  have hPN : ‖P‖ ≤ 1 := by
+    rw [hP]
+    exact B.ker.starProjection_norm_le
+  have hLN : ‖L‖ ≤ RL := hRL ⟨t, ht, rfl⟩
+  have inv : (H (P,L)).IsInvertible :=
+    (metricKernelProjection_eq_inverse_riesz_block (A t) (hp t ht) B hs).1
+  exact bound k hk P L (H (P,L)).inverse hPN hLN (hRU t ht B hs)
+    inv.self_comp_inverse inv.inverse_comp_self
+
 end RieszBlockDerivatives
 
 /-- On one neighborhood within the parameter domain, the weighted kernel projection
