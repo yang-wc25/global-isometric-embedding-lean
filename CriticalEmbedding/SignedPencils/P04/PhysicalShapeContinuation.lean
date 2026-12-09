@@ -253,6 +253,17 @@ private abbrev rieszDualInnerProduct (D : Type*) [NormedAddCommGroup D] [InnerPr
           add_left x y z := by rw [map_add, inner_add_left]
           smul_left x y r := by rw [map_smul, inner_smul_left] }
 
+private theorem opNorm_comp_norm_preserving_le {D F G : Type*}
+    [NormedAddCommGroup D] [NormedSpace ℝ D] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup G] [NormedSpace ℝ G] (U : F →L[ℝ] G) (J : D →L[ℝ] F)
+    (hJ : ∀ f, ‖J f‖ = ‖f‖) :
+    ContinuousLinearMap.opNorm (E := D) (F := G) (σ₁₂ := RingHom.id ℝ) (U.comp J) ≤
+      ContinuousLinearMap.opNorm (E := F) (F := G) (σ₁₂ := RingHom.id ℝ) U := by
+  change ‖U.comp J‖ ≤ ‖U‖
+  exact (U.comp J).opNorm_le_bound (norm_nonneg U) fun f => by
+    change ‖U (J f)‖ ≤ ‖U‖ * ‖f‖
+    simpa only [hJ f] using U.le_opNorm (J f)
+
 /-- One norm bound for sections of the actual moving-kernel pencil on a compact
 family of surjective rows and angles of constant corank. -/
 theorem exists_uniform_mixedStressPencil_section {W : Type*} [NormedAddCommGroup W]
@@ -301,12 +312,9 @@ theorem exists_uniform_mixedStressPencil_section {W : Type*} [NormedAddCommGroup
     ext q
     simpa only [projectedMixedStressPencil_read, ContinuousLinearMap.comp_apply,
       (C x).ker.orthogonalProjectionOnto_mem_subspace_eq_self] using DFunLike.congr_fun hb (q : S)
-  · apply (T x).opNorm_le_bound hp.le
-    intro f
-    calc
-      ‖T x f‖ ≤ ‖U x‖ * ‖extend x f‖ := (U x).le_opNorm _
-      _ = ‖U x‖ * ‖f‖ := by rw [show ‖extend x f‖ = ‖f‖ from norm_extend_shapeKernelCovector _ _]
-      _ ≤ price * ‖f‖ := mul_le_mul_of_nonneg_right bound (norm_nonneg _)
+  · exact (opNorm_comp_norm_preserving_le (D := StrongDual ℝ (C x).ker)
+      (F := StrongDual ℝ S) (G := StrongDual ℝ W) (U x) (extend x)
+      (norm_extend_shapeKernelCovector (C x))).trans bound
 
 /-- Postcomposition by a fixed operator costs its norm at each Schwartz seminorm, with
 the same weight and the same derivative order on both sides. -/
