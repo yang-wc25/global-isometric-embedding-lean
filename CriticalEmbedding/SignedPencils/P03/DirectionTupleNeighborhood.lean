@@ -59,15 +59,18 @@ theorem projective_tuple_independence_persists {G r : ℕ} (u : Fin G → X)
   have hlc : ContinuousAt left u := by
     apply continuousAt_pi.mpr
     intro k
-    exact (hqs k.1 k.2).continuousAt.comp u (continuous_apply k.1).continuousAt
+    exact (hqs k.1 k.2).continuousAt.comp
+      (f := fun y : Fin G → X => y k.1) (x := u) (continuous_apply k.1).continuousAt
   have hrc : ContinuousAt right u := by
     apply continuousAt_pi.mpr
     intro k
     have hc : ContinuousAt (fun y : Fin G → X => v k.1 (y k.1) k.2) u :=
-      (hvs k.1 k.2).continuousAt.comp u (continuous_apply k.1).continuousAt
-    exact ((tupleReadingCoordinates W).continuous.continuousAt.comp u
+      (hvs k.1 k.2).continuousAt.comp
+        (f := fun y : Fin G → X => y k.1) (x := u) (continuous_apply k.1).continuousAt
+    exact ((tupleReadingCoordinates W).continuous.continuousAt.comp
+      (f := fun y : Fin G → X => y k.1) (x := u)
       (continuous_apply k.1).continuousAt).clm_apply
-        (er.symm.toContinuousLinearEquiv.continuous.continuousAt.comp u hc)
+        (er.symm.toContinuousLinearEquiv.continuous.continuousAt.comp (x := u) hc)
   have hl0 : LinearIndependent ℝ (left u) := by
     have he : left u = fun k : Fin G × Fin r => el (L k.1 k.2:C.ker) := funext fun k => hq k.1 k.2
     rw [he]
@@ -139,7 +142,8 @@ theorem exists_open_independent_projective_direction_tuples
   let F := fun z : Fin G → RealChartSpace d => fun i => φ (z i)
   have he : F z₀ = u := funext hφ₀
   have hc : ContinuousAt F z₀ := continuousAt_pi.mpr fun i =>
-    (hφ.continuousOn.continuousAt (hU.mem_nhds (hz₀ i))).comp z₀ (continuous_apply i).continuousAt
+    (hφ.continuousOn.continuousAt (hU.mem_nhds (hz₀ i))).comp
+      (f := fun z : Fin G → RealChartSpace d => z i) (x := z₀) (continuous_apply i).continuousAt
   have hreg := projective_tuple_independence_persists W C u (fun i => (p i).left) (fun i => (p i).right) hl hr
   have htend : Tendsto F (𝓝 z₀) (𝓝 u) := by rw [← he]; exact hc.tendsto
   have hnear := htend.eventually hreg
