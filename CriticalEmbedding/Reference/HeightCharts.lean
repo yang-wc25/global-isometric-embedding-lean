@@ -4,6 +4,8 @@ import CriticalEmbedding.Reference.HeightExistence
 import CriticalEmbedding.NewBatch02.FullImmersionRelation
 import CriticalEmbedding.NewBatch10.EqualDimRegularZeros
 import CriticalEmbedding.NewBatch10.LocalImmersionCoercivity
+import CriticalEmbedding.NewBatch10.Atlas.SubmersionOfSurjectiveMFDeriv
+import Mathlib.SetTheory.Cardinal.Order
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 import Mathlib.Analysis.Normed.Module.FiniteDimension
@@ -453,7 +455,7 @@ private theorem eventually_immersion_slice [CompactSpace M]
       Injective (mfderiv I 𝓘(ℝ, E d) (fun y ↦ F (z.1,y)) z.2) :=
     (hU.mem_nhds ((hslice a x).mpr (ha x))).mono fun z hz ↦ (hslice z.1 z.2).mp hz
   simpa using (isCompact_univ (X := M)).eventually_forall_of_forall_eventually
-    (P := fun t x ↦ Injective (mfderiv I 𝓘(ℝ, E d) (fun y ↦ F (t,y)) x))
+    («P» := fun t x ↦ Injective (mfderiv I 𝓘(ℝ, E d) (fun y ↦ F (t,y)) x))
     (fun x _ ↦ hloc x)
 
 /-- At every ordered double point away from the diagonal, the material
@@ -465,7 +467,7 @@ theorem exists_selfTransverse_immersion_two_mul_of_compact [CompactSpace M] [T2S
       ∀ x y, x ≠ y → i x = i y →
         Bijective (mvfderiv (I.prod I) (fun z : M × M ↦ i z.1 - i z.2) (x,y)) := by
   obtain ⟨u, hu, hui⟩ := exists_immersion_two_mul_of_compact (n := n) (M := M)
-  obtain ⟨N, b, hb, hbi, _⟩ := exists_embedding_euclidean_of_compact (I := I) (M := M)
+  obtain ⟨N, b, hb, hbi, _⟩ := exists_embedding_euclidean_of_compact («I» := I) (M := M)
   let d := 2*n
   let A := E N →L[ℝ] E d
   let p := Module.finrank ℝ A
@@ -514,7 +516,7 @@ theorem exists_selfTransverse_immersion_two_mul_of_compact [CompactSpace M] [T2S
     obtain ⟨ξ, hξ⟩ := hsj w
     exact ⟨mfderiv 𝓘(ℝ, T) J j z.1 ξ, hξ⟩
   have hreg := NewBatch10.ae_bijective_mvfderiv_at_zero_of_total_submersion_of_finrank_eq
-    (I := I.prod I) hdim S hS D hD.contMDiffOn (fun z hz _ _ ↦ hsur z hz)
+    («I» := I.prod I) hdim S hS D hD.contMDiffOn (fun z hz _ _ ↦ hsur z hz)
   obtain ⟨V, hV, hVo, h0V⟩ := mem_nhds_iff.mp hsmall
   have hmeet : ∃ t ∈ V, ∀ z : M × M, (t,z) ∈ S → D (t,z) = 0 →
       Bijective (mvfderiv (I.prod I) (fun y ↦ D (t,y)) z) := by
@@ -552,8 +554,8 @@ private theorem eventually_eq_of_same_value_of_injective_mvfderiv
   obtain ⟨V, hV, K, _, hK⟩ :=
     exists_chart_antilipschitz_of_injective_fderiv hg (hder ▸ hx)
   have hxsrc : x ∈ e.source := mem_extChartAt_source x
-  filter_upwards [extChartAt_source_mem_nhds (I := IB) x,
-    (continuousAt_extChartAt (I := IB) x).preimage_mem_nhds hV] with y hy hyV
+  filter_upwards [extChartAt_source_mem_nhds («I» := IB) x,
+    (continuousAt_extChartAt («I» := IB) x).preimage_mem_nhds hV] with y hy hyV
   intro heq
   apply e.injOn hy hxsrc
   have hsub : (⟨e y,hyV⟩ : V) = ⟨e x,mem_of_mem_nhds hV⟩ := by
@@ -577,7 +579,7 @@ theorem finite_doublePoints_of_selfTransverse_immersion [CompactSpace M]
   have hD : ContMDiff (I.prod I) 𝓘(ℝ, E (2*n)) ∞ D :=
     (hi.comp contMDiff_fst).sub (hi.comp contMDiff_snd)
   obtain ⟨U,hU,hdiag,_,hsep⟩ := NewBatch10.exists_open_diagonal_fiber_isolation
-    (I := I) (fun z : M × M ↦ i z.2) (hi.comp contMDiff_snd)
+    («I» := I) (fun z : M × M ↦ i z.2) (hi.comp contMDiff_snd)
     (fun x ↦ (NormedSpace.fromTangentSpace (i x)).injective.comp (hdi x))
   have hZ : Z = Uᶜ ∩ D ⁻¹' {0} := by
     ext z
@@ -603,6 +605,130 @@ theorem finite_doublePoints_of_selfTransverse_immersion [CompactSpace M]
     exact mem_singleton_iff.mpr (hV hyV ((sub_eq_zero.mpr hyZ.2).trans he.symm))
   · rintro (rfl : y = x)
     exact ⟨hxV,hx⟩
+
+/-- Swapping the two sheets pairs all ordered double points of a finite
+double-point locus. The ordering only selects one representative of each pair. -/
+private theorem even_doublePoint_ncard_on (C : Set M) {Y : Type*} (i : M → Y)
+    (hfin : {z : M × M | z.1 ∈ C ∧ z.2 ∈ C ∧ z.1 ≠ z.2 ∧ i z.1 = i z.2}.Finite) :
+    Even {z : M × M | z.1 ∈ C ∧ z.2 ∈ C ∧ z.1 ≠ z.2 ∧ i z.1 = i z.2}.ncard := by
+  classical
+  letI : LinearOrder M := linearOrderOfSTO WellOrderingRel
+  let L : Set (M × M) := {z | z.1 ∈ C ∧ z.2 ∈ C ∧ z.1 < z.2 ∧ i z.1 = i z.2}
+  have hL : L.Finite := hfin.subset fun z hz ↦ ⟨hz.1,hz.2.1,hz.2.2.1.ne,hz.2.2.2⟩
+  have hd : Disjoint L (Prod.swap '' L) := by
+    rw [Set.disjoint_left]
+    rintro _ hx ⟨z,hz,rfl⟩
+    exact hz.2.2.1.asymm hx.2.2.1
+  have hsplit : {z : M × M | z.1 ∈ C ∧ z.2 ∈ C ∧ z.1 ≠ z.2 ∧ i z.1 = i z.2} =
+      L ∪ Prod.swap '' L := by
+    ext z
+    constructor
+    · rintro ⟨hx,hy,hne,he⟩
+      rcases lt_or_gt_of_ne hne with h | h
+      · exact Or.inl ⟨hx,hy,h,he⟩
+      · exact Or.inr ⟨z.swap,⟨hy,hx,h,he.symm⟩,rfl⟩
+    · rintro (hz | ⟨w,hw,rfl⟩)
+      · exact ⟨hz.1,hz.2.1,hz.2.2.1.ne,hz.2.2.2⟩
+      · exact ⟨hw.2.1,hw.1,hw.2.2.1.ne',hw.2.2.2.symm⟩
+  refine ⟨L.ncard,?_⟩
+  rw [hsplit, Set.ncard_union_eq hd hL (hL.image _),
+    Set.ncard_image_of_injective _ (fun z w h ↦ congrArg Prod.swap h)]
+
+/-- The off-diagonal intersections of the actual push-off keep their number
+for all sufficiently small positive parameters. The separating open set
+may be chosen inside any prescribed neighborhood on which the original
+immersion has only diagonal coincidences. -/
+theorem exists_even_offDiagonal_pushOff_on_clopen [CompactSpace M] [T2Space M]
+    (i : M → E (2*n)) (hi : ContMDiff I 𝓘(ℝ, E (2*n)) ∞ i)
+    (hdi : ∀ x, Injective (mfderiv I 𝓘(ℝ, E (2*n)) i x))
+    (htrans : ∀ x y, x ≠ y → i x = i y →
+      Bijective (mvfderiv (I.prod I) (fun z : M × M ↦ i z.1 - i z.2) (x,y)))
+    (s : M → E (2*n)) (hs : ContMDiff I 𝓘(ℝ, E (2*n)) ∞ s)
+    (C : Set M) (hC : IsClopen C)
+    {U : Set (M × M)} (hU : IsOpen U) (hdiag : diagonal M ⊆ U)
+    (hsep : ∀ x y, (x,y) ∈ U → i x = i y → x = y) :
+    ∃ V : Set (M × M), IsOpen V ∧ diagonal M ⊆ V ∧ closure V ⊆ U ∧
+      ∃ ε : ℝ, 0 < ε ∧ ∀ t : ℝ, 0 < t → t < ε →
+        let Z := {z : M × M | z.1 ∈ C ∧ z.2 ∈ C ∧ z ∉ V ∧ i z.2 - i z.1 - t • s z.1 = 0}
+        Z.Finite ∧ Z.ncard = {z : M × M | z.1 ∈ C ∧ z.2 ∈ C ∧ z.1 ≠ z.2 ∧ i z.1 = i z.2}.ncard ∧
+          Even Z.ncard := by
+  classical
+  let B : Set (M × M) := {z | z.1 ∈ C ∧ z.2 ∈ C ∧ z.1 ≠ z.2 ∧ i z.1 = i z.2}
+  have hB : B.Finite := (finite_doublePoints_of_selfTransverse_immersion i hi hdi htrans).subset
+    (fun z hz ↦ hz.2.2)
+  have hpar : Even B.ncard := even_doublePoint_ncard_on C i hB
+  obtain ⟨V,hVo,hDV,hVU⟩ :=
+    (isClosed_diagonal (X := M)).isCompact.exists_isOpen_closure_subset
+      (hU.mem_nhdsSet.mpr hdiag)
+  let W := C ×ˢ C
+  let K := W ∩ Vᶜ
+  have hWo : IsOpen W := hC.isOpen.prod hC.isOpen
+  have hK : IsCompact K := ((hC.isClosed.prod hC.isClosed).inter hVo.isClosed_compl).isCompact
+  let D (z : M × M) := i z.1 - i z.2
+  let G (q : ℝ × (M × M)) := D q.2 + q.1 • s q.2.1
+  have hD : ContMDiff (I.prod I) 𝓘(ℝ, E (2*n)) ∞ D :=
+    (hi.comp contMDiff_fst).sub (hi.comp contMDiff_snd)
+  have hG : ContMDiff ((𝓘(ℝ,ℝ)).prod (I.prod I)) 𝓘(ℝ, E (2*n)) ∞ G :=
+    (hD.comp contMDiff_snd).add (contMDiff_fst.smul (hs.comp contMDiff_snd.fst))
+  have hz : (fun z : M × M ↦ G (0,z)) = D := by funext z; simp [G]
+  have hzero (z : M × M) : G (0,z) = 0 ↔ i z.1 = i z.2 := by
+    change (fun w : M × M ↦ G (0,w)) z = 0 ↔ _
+    rw [hz]
+    exact sub_eq_zero
+  have hne (z : M × M) (hk : z ∈ K) : z.1 ≠ z.2 := fun he ↦ hk.2 (hDV he)
+  have hreg (z : M × M) (hk : z ∈ K) (hg : G (0,z) = 0) :
+      z ∈ interior K ∧ Surjective (mvfderiv (I.prod I) (fun w ↦ G (0,w)) z) := by
+    have he := (hzero z).mp hg
+    constructor
+    · change z ∈ interior (W ∩ Vᶜ)
+      rw [interior_inter,hWo.interior_eq,interior_compl]
+      exact ⟨hk.1,fun h ↦ hne z hk (hsep _ _ (hVU h) he)⟩
+    · rw [hz]
+      exact (htrans _ _ (hne z hk) he).2
+  have hB0 : {z : M × M | z ∈ K ∧ G (0,z) = 0} = B := by
+    ext z
+    constructor
+    · rintro ⟨hk,hg⟩
+      exact ⟨hk.1.1,hk.1.2,hne z hk,(hzero z).mp hg⟩
+    · rintro ⟨hx,hy,hn,he⟩
+      exact ⟨⟨⟨hx,hy⟩,fun h ↦ hn (hsep _ _ (hVU (subset_closure h)) he)⟩,(hzero z).mpr he⟩
+  have hd : Module.finrank ℝ (E n × E n) = Module.finrank ℝ (E (2*n)) := by
+    simp [Module.finrank_prod, two_mul]
+  obtain ⟨hf,ε,hε,β,_,hwin⟩ := NewBatch10.exists_smooth_zero_continuation_on_compact_set
+    («I» := I.prod I) hd K hK G hG hreg
+  refine ⟨V,hVo,hDV,hVU,ε,hε,?_⟩
+  intro t ht htε
+  have hbij := hwin t ⟨(neg_lt_zero.mpr hε).trans ht, htε⟩
+  have heq : {z : M × M | z ∈ K ∧ G (t,z) = 0} =
+      {z : M × M | z.1 ∈ C ∧ z.2 ∈ C ∧ z ∉ V ∧ i z.2 - i z.1 - t • s z.1 = 0} := by
+    ext z
+    have hflip : G (t,z) = -(i z.2 - i z.1 - t • s z.1) := by dsimp [G,D]; abel
+    simp only [Set.mem_setOf_eq, K, W, Set.mem_inter_iff, Set.mem_prod, Set.mem_compl_iff,
+      hflip, neg_eq_zero, and_assoc]
+  have hc := (Set.ncard_coe _).symm.trans hbij.ncard_eq
+  rw [hB0,heq] at hc
+  letI := hf.to_subtype
+  have hfinite := hbij.finite_iff_finite.mp (Set.toFinite _)
+  rw [heq] at hfinite
+  exact ⟨hfinite,hc.symm,hc ▸ hpar⟩
+
+/-- Specialize the clopen count to every ordered pair of points. -/
+theorem exists_even_offDiagonal_pushOff [CompactSpace M] [T2Space M]
+    (i : M → E (2*n)) (hi : ContMDiff I 𝓘(ℝ, E (2*n)) ∞ i)
+    (hdi : ∀ x, Injective (mfderiv I 𝓘(ℝ, E (2*n)) i x))
+    (htrans : ∀ x y, x ≠ y → i x = i y →
+      Bijective (mvfderiv (I.prod I) (fun z : M × M ↦ i z.1 - i z.2) (x,y)))
+    (s : M → E (2*n)) (hs : ContMDiff I 𝓘(ℝ, E (2*n)) ∞ s)
+    {U : Set (M × M)} (hU : IsOpen U) (hdiag : diagonal M ⊆ U)
+    (hsep : ∀ x y, (x,y) ∈ U → i x = i y → x = y) :
+    ∃ V : Set (M × M), IsOpen V ∧ diagonal M ⊆ V ∧ closure V ⊆ U ∧
+      ∃ ε : ℝ, 0 < ε ∧ ∀ t : ℝ, 0 < t → t < ε →
+        let Z := {z : M × M | z ∉ V ∧ i z.2 - i z.1 - t • s z.1 = 0}
+        Z.Finite ∧ Z.ncard = {z : M × M | z.1 ≠ z.2 ∧ i z.1 = i z.2}.ncard ∧
+          Even Z.ncard := by
+  simpa only [Set.mem_univ, true_and] using
+    (exists_even_offDiagonal_pushOff_on_clopen i hi hdi htrans s hs
+      (Set.univ : Set M) isClopen_univ hU hdiag hsep)
 
 end TransverseDoublePoints
 

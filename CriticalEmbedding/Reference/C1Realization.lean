@@ -1,6 +1,7 @@
 import CriticalEmbedding.Reference.MetricReserve
 import CriticalEmbedding.Reference.H2Approximation
 import GlobalEmbedding.Offline.ChartSeriesLimit
+import CriticalEmbedding.NewBatch10.RelativeGlobalJetFamily
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.Tactic.Abel
@@ -462,5 +463,128 @@ theorem exists_c1_reference_of_horizontalStart [T2Space M] [CompactSpace M]
   exact ⟨f, hf, approximationContract_of_c1Realizes hn g hf⟩
 
 end HOneRepair
+
+
+section NormalZeroParity
+
+open Function
+open scoped Manifold
+
+/-- The actual normal zeros of a self-transverse immersion have even cardinality.
+The proof counts the zeros of one small normal push-off, whose off-diagonal
+intersections continue the paired ordered double points of the same immersion. -/
+theorem even_normal_zeros_of_selfTransverse_immersion
+    {n : ℕ} (hn : 0 < n) {M : Type*}
+    [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+    (f s : M → E (2*n))
+    (hf : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (2*n)) ∞ f)
+    (hi : ∀ x, Injective (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E (2*n)) f x))
+    (hself : ∀ x y, x ≠ y → f x = f y →
+      Bijective (mvfderiv ((𝓘(ℝ, E n)).prod 𝓘(ℝ, E n))
+        (fun z : M × M ↦ f z.1 - f z.2) (x,y)))
+    (hs : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (2*n)) ∞ s)
+    (hnormal : ∀ x, s x ∈ GlobalEmbedding.Paper.normalSpace (I := 𝓘(ℝ, E n)) f x)
+    (hzero : ∀ x, s x = 0 →
+      (mvfderiv 𝓘(ℝ, E n) s x).toLinearMap.range =
+        GlobalEmbedding.Paper.normalSpace (I := 𝓘(ℝ, E n)) f x)
+    (hfinite : {x : M | s x = 0}.Finite) :
+    Even {x : M | s x = 0}.ncard := by
+  classical
+  let I := 𝓘(ℝ, E n)
+  have hreverse (x y : M) (hxy : x ≠ y) (he : f y = f x) :
+      Surjective (mvfderiv (I.prod I) (fun z : M × M ↦ f z.2-f z.1) (x,y)) := by
+    have eqn : (fun z : M × M ↦ f z.2-f z.1) =
+        -(fun z : M × M ↦ f z.1-f z.2) := by funext z; simp only [Pi.neg_apply]; abel
+    rw [eqn, mvfderiv_neg]
+    intro w
+    obtain ⟨v,hv⟩ := (hself x y hxy he.symm).2 (-w)
+    refine ⟨v,?_⟩
+    change -(mvfderiv (I.prod I) (fun z : M × M ↦ f z.1-f z.2) (x,y) v) = w
+    rw [hv, neg_neg]
+  obtain ⟨ε₁,hε₁,htrans⟩ :=
+    exists_transverse_pushoff_scale f hf hi s hs hnormal hzero hreverse
+  obtain ⟨U,hU,hdiag,_,hisolate⟩ := exists_open_diagonal_normal_intersection f hf hi
+  have hsep (x y : M) (hxy : (x,y) ∈ U) (he : f x=f y) : x=y := by
+    have same := (hisolate x y hxy 0 (Submodule.zero_mem _)).mp
+      (by simpa only [add_zero] using he.symm)
+    exact same.1.symm
+  obtain ⟨V,hV,hdiagV,hVU,ε₂,hε₂,hoff⟩ :=
+    exists_even_offDiagonal_pushOff f hf hi hself s hs hU hdiag hsep
+  let t := min ε₁ ε₂ / 2
+  have ht : 0 < t := half_pos (lt_min hε₁ hε₂)
+  have ht₁ : t < ε₁ := (half_lt_self (lt_min hε₁ hε₂)).trans_le (min_le_left _ _)
+  have ht₂ : t < ε₂ := (half_lt_self (lt_min hε₁ hε₂)).trans_le (min_le_right _ _)
+  let G (z : M × M) := f z.2-(f z.1+t • s z.1)
+  have hG : ContMDiff (I.prod I) 𝓘(ℝ, E (2*n)) ∞ G :=
+    (hf.comp contMDiff_snd).sub ((hf.add (contMDiff_const.smul hs)).comp contMDiff_fst)
+  have hdim : Module.finrank ℝ (E n × E n) = Module.finrank ℝ (E (2*n)) := by
+    simp [Module.finrank_prod, two_mul]
+  have htarget : 0 < Module.finrank ℝ (E (2*n)) := by
+    simpa using Nat.mul_pos (by decide : 0 < 2) hn
+  obtain ⟨hAllFinite,hAllEven⟩ :=
+    NewBatch10.finite_even_zero_set_of_compact_transverse_map (I := I.prod I)
+      hdim htarget G hG (htrans t ht ht₁)
+  obtain ⟨hOutFinite,_,hOutEven⟩ := hoff t ht ht₂
+  let Z := {x : M | s x=0}
+  let diag : M → M × M := fun x ↦ (x,x)
+  let A := {z : M × M | z ∉ V ∧ f z.2-f z.1-t • s z.1=0}
+  have hparts : {z : M × M | G z=0} = diag '' Z ∪ A := by
+    ext z
+    constructor
+    · intro hz
+      by_cases hv : z ∈ V
+      · have hu : z ∈ U := hVU (subset_closure hv)
+        have he : f z.2=f z.1+t • s z.1 := sub_eq_zero.mp hz
+        obtain ⟨hyx,hsz⟩ := (hisolate z.1 z.2 hu (t • s z.1)
+          ((GlobalEmbedding.Paper.normalSpace (I := I) f z.1).smul_mem t (hnormal z.1))).mp he
+        have hs0 : s z.1=0 := (smul_eq_zero.mp hsz).resolve_left ht.ne'
+        exact Or.inl ⟨z.1,hs0,by ext <;> simp only [diag,hyx]⟩
+      · exact Or.inr ⟨hv,by simpa only [G,sub_add_eq_sub_sub] using hz⟩
+    · rintro (⟨x,hx,rfl⟩ | hz)
+      · change f x-(f x+t • s x)=0
+        rw [show s x=0 from hx,smul_zero,add_zero,sub_self]
+      · simpa only [G,sub_add_eq_sub_sub] using hz.2
+  have hdisjoint : Disjoint (diag '' Z) A := by
+    rw [Set.disjoint_left]
+    rintro _ ⟨x,hx,rfl⟩ ha
+    exact ha.1 (hdiagV rfl)
+  have hcard : {z : M × M | G z=0}.ncard = Z.ncard+A.ncard := by
+    rw [hparts,Set.ncard_union_eq hdisjoint (hfinite.image diag) hOutFinite,
+      Set.ncard_image_of_injective Z (show Injective diag from fun _ _ h ↦ congrArg Prod.fst h)]
+  change Even Z.ncard
+  change Even A.ncard at hOutEven
+  rcases hAllEven with ⟨a,ha⟩
+  rcases hOutEven with ⟨b,hb⟩
+  refine ⟨a-b,?_⟩
+  omega
+
+/-- A closed manifold admits one self-transverse immersion in twice its dimension
+and an actual transverse normal section with a finite even zero set. No immersion,
+normal section, transversality or parity is supplied by the caller. -/
+theorem exists_selfTransverse_immersion_with_even_normal_zeros
+    {n : ℕ} (hn : 0 < n) {M : Type*}
+    [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] :
+    ∃ f : M → E (2*n),
+      ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (2*n)) ∞ f ∧
+      (∀ x, Injective (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E (2*n)) f x)) ∧
+      (∀ x y, x ≠ y → f x=f y →
+        Bijective (mvfderiv ((𝓘(ℝ, E n)).prod 𝓘(ℝ, E n))
+          (fun z : M × M ↦ f z.1-f z.2) (x,y))) ∧
+      ∃ s : M → E (2*n),
+        ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (2*n)) ∞ s ∧
+        (∀ x, s x ∈ GlobalEmbedding.Paper.normalSpace (I := 𝓘(ℝ, E n)) f x) ∧
+        (∀ x, s x=0 → (mvfderiv 𝓘(ℝ, E n) s x).toLinearMap.range =
+          GlobalEmbedding.Paper.normalSpace (I := 𝓘(ℝ, E n)) f x) ∧
+        {x : M | s x=0}.Finite ∧ Even {x : M | s x=0}.ncard := by
+  obtain ⟨f,hf,hi,hself⟩ := exists_selfTransverse_immersion_two_mul_of_compact (n := n) (M := M)
+  obtain ⟨s,hs,hnormal,hzero,hfinite⟩ :=
+    NewBatch10.exists_transverse_normal_section_finite_zero_set
+      (I := 𝓘(ℝ, E n)) (by simp) f hf hi
+  exact ⟨f,hf,hi,hself,s,hs,hnormal,hzero,hfinite,
+    even_normal_zeros_of_selfTransverse_immersion hn f s hf hi hself hs hnormal hzero hfinite⟩
+
+end NormalZeroParity
 
 end CriticalEmbedding.Reference

@@ -1,4 +1,5 @@
-import CriticalEmbedding.Foundations.Target
+import CriticalEmbedding.Reference.GraphSeed
+import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import CriticalEmbedding.NewBatch10.LocalImmersionCoercivity
 import GlobalEmbedding.Paper.SmoothImmersionNormalProjection
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
@@ -161,5 +162,122 @@ theorem normal_pushoff_mvfderiv_surjective_on_diagonal {n N : ℕ} {M : Type*}
       exact congrArg₂ (· - ·) (DFunLike.congr_fun htan u) (DFunLike.congr_fun hnorm w)
     _ = a + b := by rw [sub_neg_eq_add, show df u = a from hu, show ds w = b from hw]
     _ = v := hab.symm
+
+open Filter Set Topology in
+set_option backward.isDefEq.respectTransparency false in
+private theorem isOpen_injective_slice_derivative {V H X F : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [TopologicalSpace H] [TopologicalSpace X] [ChartedSpace H X]
+    {I : ModelWithCorners ℝ V H} [IsManifold I ∞ X]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] (G : ℝ × X → F)
+    (hG : ContMDiff ((𝓘(ℝ, ℝ)).prod I) 𝓘(ℝ, F) ∞ G) :
+    IsOpen {q : ℝ × X | Function.Injective (mfderiv I 𝓘(ℝ, F) (fun y ↦ G (q.1, y)) q.2)} := by
+  rw [isOpen_iff_mem_nhds]
+  intro a ha
+  let J := 𝓘(ℝ, F)
+  let g (q : ℝ × X) (y : X) := G (q.1, y)
+  let B (q : ℝ × X) := mfderiv I J (g q) q.2
+  let C := inTangentCoordinates I J Prod.snd G B a
+  have hung : ContMDiff (((𝓘(ℝ, ℝ)).prod I).prod I) J ∞ (Function.uncurry g) :=
+    hG.comp ((contMDiff_fst.comp contMDiff_fst).prodMk contMDiff_snd)
+  have hC : ContinuousAt C a :=
+    ((hung (a, a.2)).mfderiv g Prod.snd (m := 0) contMDiffAt_snd (by simp)).continuousAt
+  let e := trivializationAt V (TangentSpace I) a.2
+  let e' := trivializationAt F (TangentSpace J) (G a)
+  have hx : a.2 ∈ e.baseSet := FiberBundle.mem_baseSet_trivializationAt' _
+  have hy : G a ∈ e'.baseSet := FiberBundle.mem_baseSet_trivializationAt' _
+  have hc (q : ℝ × X) (hq : q.2 ∈ e.baseSet) (hq' : G q ∈ e'.baseSet) :
+      Function.Injective (C q) ↔ Function.Injective (B q) := by
+    unfold C inTangentCoordinates
+    rw [ContinuousLinearMap.inCoordinates_eq hq hq']
+    simp only [ContinuousLinearMap.coe_comp, ContinuousLinearEquiv.coe_coe,
+      EquivLike.comp_injective, EquivLike.injective_comp]
+  have hin : Function.Injective (C a) := (hc a hx hy).mpr ha
+  filter_upwards [hC.preimage_mem_nhds ((ContinuousLinearMap.isOpen_injective
+    (𝕜 := ℝ) (E := V) (F := F)).mem_nhds hin),
+    continuous_snd.continuousAt.preimage_mem_nhds (e.open_baseSet.mem_nhds hx),
+    hG.continuous.continuousAt.preimage_mem_nhds (e'.open_baseSet.mem_nhds hy)] with q hi hq hq'
+  exact (hc q hq hq').mp hi
+
+open Set Topology in
+/-- For every sufficiently small positive displacement, every intersection of
+a compact self-transverse immersion with its normally displaced copy is
+transverse. The regularity at normal zeros handles the diagonal. Off the
+diagonal, openness in the first derivative and compactness give a common scale. -/
+theorem exists_transverse_pushoff_scale {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ, E n) ∞ M]
+    (f : M → E (2 * n)) (hf : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (2 * n)) ∞ f)
+    (hinj : ∀ x, Function.Injective (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E (2 * n)) f x))
+    (s : M → E (2 * n)) (hs : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (2 * n)) ∞ s)
+    (hnormal : ∀ x, s x ∈ GlobalEmbedding.Paper.normalSpace (I := 𝓘(ℝ, E n)) f x)
+    (hzero : ∀ x, s x = 0 → (mvfderiv 𝓘(ℝ, E n) s x).toLinearMap.range =
+      GlobalEmbedding.Paper.normalSpace (I := 𝓘(ℝ, E n)) f x)
+    (hself : ∀ x y : M, x ≠ y → f y = f x →
+      Function.Surjective (mvfderiv ((𝓘(ℝ, E n)).prod 𝓘(ℝ, E n))
+        (fun z : M × M ↦ f z.2 - f z.1) (x, y))) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ t : ℝ, 0 < t → t < ε → ∀ z : M × M,
+      f z.2 - (f z.1 + t • s z.1) = 0 → Function.Surjective
+        (mvfderiv ((𝓘(ℝ, E n)).prod 𝓘(ℝ, E n))
+          (fun q : M × M ↦ f q.2 - (f q.1 + t • s q.1)) z) := by
+  let I := 𝓘(ℝ, E n)
+  let J := I.prod I
+  let F := E (2 * n)
+  let G (q : ℝ × (M × M)) : F := f q.2.2 - (f q.2.1 + q.1 • s q.2.1)
+  have hG : ContMDiff ((𝓘(ℝ, ℝ)).prod J) 𝓘(ℝ, F) ∞ G :=
+    (hf.comp (contMDiff_snd.comp contMDiff_snd)).sub
+      ((hf.comp (contMDiff_fst.comp contMDiff_snd)).add
+        (contMDiff_fst.smul (hs.comp (contMDiff_fst.comp contMDiff_snd))))
+  let D (t : ℝ) (z : M × M) := mvfderiv J (fun y ↦ G (t, y)) z
+  have hd (z : M × M) : Module.finrank ℝ (TangentSpace J z) = Module.finrank ℝ F := by
+    apply (tangentSpaceCastModel J z).toLinearEquiv.finrank_eq.trans
+    change Module.finrank ℝ (E n × E n) = Module.finrank ℝ (E (2 * n))
+    simp [Module.finrank_prod, two_mul]
+  have hiff (t : ℝ) (z : M × M) : Function.Injective (D t z) ↔ Function.Surjective (D t z) :=
+    LinearMap.injective_iff_surjective_of_finrank_eq_finrank (f := (D t z).toLinearMap) (hd z)
+  let O : Set (ℝ × (M × M)) := {q | G q ≠ 0} ∪ {q | Function.Injective (D q.1 q.2)}
+  have hO : IsOpen O := (isOpen_ne_fun hG.continuous continuous_const).union
+    (isOpen_injective_slice_derivative G hG)
+  obtain ⟨U, hU, hdiag, _, hnormalU⟩ := exists_open_diagonal_normal_intersection f hf hinj
+  have hK : IsCompact Uᶜ := hU.isClosed_compl.isCompact
+  have hinit : ({0} : Set ℝ) ×ˢ Uᶜ ⊆ O := by
+    rintro ⟨t, x, y⟩ ⟨ht, hxy⟩
+    obtain rfl : t = 0 := ht
+    by_cases he : f y = f x
+    · right
+      apply (hiff 0 (x, y)).mpr
+      have hne : x ≠ y := by
+        rintro rfl
+        exact hxy (hdiag rfl)
+      simpa [D, G] using hself x y hne he
+    · left
+      simpa [G] using sub_ne_zero.mpr he
+  obtain ⟨V, W, hV, _, h0V, hKW, hVW⟩ :=
+    generalized_tube_lemma isCompact_singleton hK hO hinit
+  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hV 0 (h0V (mem_singleton 0))
+  refine ⟨ε, hε, ?_⟩
+  intro t ht hte z hz
+  obtain ⟨x, y⟩ := z
+  by_cases hxy : (x, y) ∈ U
+  · have hmem := (GlobalEmbedding.Paper.normalSpace (I := I) f x).smul_mem t (hnormal x)
+    obtain ⟨hyx, hsz⟩ := (hnormalU x y hxy (t • s x) hmem).mp (sub_eq_zero.mp hz)
+    subst y
+    have hs0 : s x = 0 := (smul_eq_zero.mp hsz).resolve_left ht.ne'
+    have hscaled : (mvfderiv I (t • s) x).toLinearMap.range =
+        GlobalEmbedding.Paper.normalSpace (I := I) f x := by
+      rw [mvfderiv_scale_at (hs.mdifferentiableAt (by simp)), ← hzero x hs0]
+      ext w
+      constructor
+      · rintro ⟨v, rfl⟩
+        exact ⟨t • v, map_smul _ t v⟩
+      · rintro ⟨v, rfl⟩
+        refine ⟨t⁻¹ • v, ?_⟩
+        change t • (mvfderiv I s x (t⁻¹ • v)) = _
+        rw [map_smul, smul_smul, mul_inv_cancel₀ ht.ne', one_smul]
+    exact normal_pushoff_mvfderiv_surjective_on_diagonal f (t • s) hf
+      (contMDiff_const.smul hs) x hscaled
+  · have htV : t ∈ V := hball (by simpa [Real.dist_eq, abs_of_pos ht] using hte)
+    have he := hVW (show (t, (x, y)) ∈ V ×ˢ W from ⟨htV, hKW hxy⟩)
+    exact (hiff t (x, y)).mp (he.resolve_left (fun hh ↦ hh hz))
 
 end CriticalEmbedding.Reference
