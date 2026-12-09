@@ -100,6 +100,104 @@ variable {n k : ℕ} {M : Type*} {S : Type} [TopologicalSpace M] [ChartedSpace (
   [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
 variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
 
+/-- Choose the amplitude entrance before the owner field, rooms and chart origins.
+Both slots of the original stress form are transported to the sampled chart.
+The degree-zero displacement allowance pays the coordinate change at the original unit. -/
+theorem exists_zeroMean_pullback_source_entry (room grid : S ≃ₗ[ℝ] SymmetricSquare (E n))
+    (stage N : ℕ) (A : ℝ) (hA : 0 ≤ A) :
+    ∃ entry : ℝ, 0 < entry ∧ entry ≤ 1 ∧
+      ∀ (height β unit : ℝ), 0 < height → height ≤ entry → 0 ≤ β →
+      ∀ (v : {s : ℝ // 0 < s}), (v : ℝ) ≤ 1 →
+      ∀ (U K O Z : Set (E n)), IsOpen U → IsOpen O → Z ⊆ O →
+      ∀ (back : E n → E n), ContDiffOn ℝ ∞ back O → MapsTo back O U → MapsTo back Z K →
+      (∀ z ∈ Z, ∀ j, 1 ≤ j → j ≤ N+1 → ‖iteratedFDeriv ℝ j back z‖ ≤ A^j) →
+      ∀ w : E n → StrongDual ℝ S, ForcingJet N v U K w unit →
+      let source := fun y ↦ integerFeedbackStressRead grid
+        ((normalMeanStressForm room (w (back y))).bilinearComp (fderiv ℝ back y) (fderiv ℝ back y))
+      ContDiffOn ℝ ∞ source O ∧
+        WeightedJetBound N v Z source (unit * (height^(blockExponent stage+2*β))⁻¹) := by
+  let fee := ‖integerFeedbackStressRead grid‖ * (forcingTransitionPrice A N * ‖normalMeanStressReader room‖)
+  let cap := fixedSourceThreshold (max 0 fee) (blockExponent stage) 1
+  have bound := fixedSourceThreshold_spec (le_max_left 0 fee) (blockExponent_pos stage) zero_lt_one
+  refine ⟨cap, bound.1, bound.2.1.le, ?_⟩
+  intro height β unit positive inEntry hβ v small U K O Z openU openO inside back smooth maps observed transition w paid source
+  have sample : back '' Z ⊆ U := by
+    rintro _ ⟨z, hz, rfl⟩
+    exact maps (inside hz)
+  have owner : ForcingJet N v U (back '' Z) w unit := by
+    refine ⟨paid.smooth, paid.budget.1, paid.budget.2.1, ?_⟩
+    rintro j hj _ ⟨z, hz, rfl⟩
+    exact paid.budget.2.2 j hj (back z) (observed hz)
+  have form := ForcingJet.linear openU sample (normalMeanStressReader room) owner
+  have pull := ForcingJet.pullback openU openO inside back smooth maps small A hA transition form
+  have read := ForcingJet.linear openO inside (integerFeedbackStressRead grid) pull
+  let δ := height^(blockExponent stage+2*β)
+  have δpos : 0 < δ := Real.rpow_pos_of_pos positive _
+  have δle : δ ≤ height^(blockExponent stage) :=
+    Real.rpow_le_rpow_of_exponent_ge positive (inEntry.trans bound.2.1.le) (by linarith)
+  have absorbed : height^(blockExponent stage)*max 0 fee ≤ 1 := by
+    simpa only [one_mul, pow_one] using
+      bound.2.2 height 1 positive inEntry one_pos le_rfl 1 le_rfl (max 0 fee) (le_max_left _ _) le_rfl
+  have inverse : fee ≤ δ⁻¹ := by
+    rw [← one_div]
+    apply (le_div_iff₀ δpos).2
+    calc
+      fee * δ ≤ max 0 fee * δ := mul_le_mul_of_nonneg_right (le_max_right _ _) δpos.le
+      _ ≤ max 0 fee * height^(blockExponent stage) := mul_le_mul_of_nonneg_left δle (le_max_left _ _)
+      _ ≤ 1 := (mul_comm _ _).le.trans absorbed
+  have enough : ‖integerFeedbackStressRead grid‖ *
+      (forcingTransitionPrice A N * (‖normalMeanStressReader room‖ * unit)) ≤ unit * δ⁻¹ := by
+    calc
+      _ = fee * unit := by dsimp only [fee]; ring
+      _ ≤ δ⁻¹ * unit := mul_le_mul_of_nonneg_right inverse paid.budget.2.1
+      _ = _ := mul_comm _ _
+  have charged : ForcingJet N v O Z source (unit * δ⁻¹) := read.increase enough
+  exact ⟨charged.smooth, charged.budget.2.1, charged.budget.2.2⟩
+
+/-- The pulled degree-zero material difference is the original full covector on
+the two transported slots. The actual sampled row then kills its metric-kernel
+correction, also when the two chart metrics are different. -/
+theorem NormalMeanChart.material_pullback_source_projection
+    {F' : M → E (criticalDim n)} {e' : OpenPartialHomeomorph M (E n)} {σ' : ℝ}
+    {Θ : Type*} [MeasurableSpace Θ] (D : NormalMeanChart S k F e σ)
+    (C : NormalMeanChart S k F' e' σ') (cover : ∀ z : D.domain, PhysicalMeanCover D z.1 z.2 Θ)
+    (table : MaterialPrimaryTable cover) (target : SymmetricTensorSection (I := 𝓘(ℝ,E n)) (M := M))
+    (scalar : ℝ) (back : E n → E n) (z : E n) (room : back z ∈ D.domain) (grid : z ∈ C.domain) :
+    let H := D.materialMeanDifference cover table target scalar 0 (back z)
+    let J := fderiv ℝ back z
+    let transfer := D.stress.symm.toContinuousLinearEquiv.toContinuousLinearMap.comp
+      ((symmetricSquareMapL J).comp C.stress.toContinuousLinearEquiv.toContinuousLinearMap)
+    let source := integerFeedbackStressRead C.stress ((normalMeanStressForm D.stress H).bilinearComp J J)
+    C.row z = (D.row (back z)).comp transfer →
+      source = H.comp transfer ∧ ∀ q : S, source (metricKernelProjection (C.metric z) (C.row z) q) = 0 := by
+  intro H J transfer source row
+  have product (u t : E n) : transfer (C.stress.symm (symmetricSquareProduct (E n) u t)) =
+      D.stress.symm (symmetricSquareProduct (E n) (J u) (J t)) := by
+    change D.stress.symm (symmetricSquareMapL J (C.stress (C.stress.symm _))) = _
+    rw [C.stress.apply_symm_apply, symmetricSquareMapL_product]
+  have eq : source = H.comp transfer := by
+    apply C.nativeSlotMap_injective
+    funext i
+    let u := nativeSlotBasis n i.1
+    let t := nativeSlotBasis n i.2
+    change integerFeedbackStressRead C.stress _ (C.stress.symm (symmetricSquareProduct (E n) u t)) =
+      H (transfer (C.stress.symm (symmetricSquareProduct (E n) u t)))
+    rw [integerFeedbackStressRead_product, product u t]
+    change (H (D.stress.symm (symmetricSquareProduct (E n) (J u) (J t))) +
+      H (D.stress.symm (symmetricSquareProduct (E n) (J t) (J u)))) / 2 = _
+    rw [symmetricSquareProduct_comm (E n) (J t) (J u)]
+    ring
+  refine ⟨eq, ?_⟩
+  intro q
+  let p := metricKernelProjection (C.metric z) (C.row z) q
+  have hp : p ∈ (C.row z).ker :=
+    metricKernelProjection_mem (C.metric z) (C.positive z grid) (C.row z) (C.onto z grid) q
+  have ht : transfer p ∈ (D.row (back z)).ker := by
+    rw [row] at hp
+    exact hp
+  rw [eq]
+  exact D.materialMeanDifference_kills_kernel cover table target scalar 0 (back z) room (transfer p) ht
+
 /-- The global tensor and the fixed stress reader evaluate the same two chart slots. -/
 theorem NormalMeanChart.readGlobalMeanTensor_eq_fixedStressRead
     (D : NormalMeanChart S k F e σ)
