@@ -175,7 +175,9 @@ theorem integerEnergyVelocity_lift_smooth (A : Matrix (OldLine n) (Fin (n/20)) �
     have phys : HasDerivAt (fun t => e (line t)) (integerEnergyVelocity A (fun j => (u.1 j : Real.Angle)) u.2 i) 0 := by
       simpa only [e,angle] using integerEnergyValue_hasDerivAt A (fun j => (u.1 j : Real.Angle)) u.2 i
     exact (h.comp_hasDerivAt 0 dl).unique phys
-  simpa only [eq] using (df.comp contDiff_fst).clm_apply (contDiff_snd : ContDiff ℝ ∞ (Prod.snd : Ang×Ang → Ang))
+  have smooth : ContDiff ℝ ∞ (fun u : Ang×Ang => fderiv ℝ e u.1 u.2) :=
+    (df.comp contDiff_fst).clm_apply (contDiff_snd : ContDiff ℝ ∞ (Prod.snd : Ang×Ang → Ang))
+  simpa only [eq] using smooth
 
 theorem fixedMarkProfile_smooth {U : Set X} {p : X → Par} {l : X → Nrm x} {r : OldLine n → X → FourEnergy}
     {row : OldLine n → X → Frm →L[ℝ] ℝ} (hp : ContDiffOn ℝ ∞ p U) (hl : ContDiffOn ℝ ∞ l U)
@@ -183,6 +185,7 @@ theorem fixedMarkProfile_smooth {U : Set X} {p : X → Par} {l : X → Nrm x} {r
     ContDiffOn ℝ ∞ (fun t => fixedMarkProfile seed x (p t) (fun i => (row i t).toLinearMap) (l t) (fun i => r i t)) U := by
   apply contDiffOn_pi.mpr
   intro j
+  simp only [fixedMarkProfile,dualEntries_apply,scalarIncidenceVariation_apply]
   apply ContDiffOn.sum
   intro i _
   letI : NormedAddCommGroup (FourEnergy →L[ℝ] Nrm x) :=

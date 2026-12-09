@@ -125,9 +125,13 @@ theorem intrinsicEquation_zero_iff (k : Mk) (a : Coeffs) (u : Polys) :
   constructor
   · intro hz Q hQ
     apply (root_lift_iff A row c θ l a u Q).2
-    have h := congrArg (fun F : equationFiber A kernel (markOf A θ l) =>
-      F ⟨l,hl⟩ ⟨Q,hQ⟩) hz
-    simpa only [intrinsicEquation_apply,LinearMap.zero_apply,markOf,record] using h
+    let left : markLine A (markOf A θ l) := ⟨l,hl⟩
+    let q : kernel (markOf A θ l).val.1 := ⟨Q,hQ⟩
+    have zero : intrinsicEquation A kernel row c (markOf A θ l) a u left q=0 := calc
+      _ = (0 : equationFiber A kernel (markOf A θ l)) left q :=
+        congrArg (fun F : equationFiber A kernel (markOf A θ l) => F left q) hz
+      _ = 0 := rfl
+    exact (intrinsicEquation_apply A kernel row c (markOf A θ l) a u left q).symm.trans zero
   · intro hz
     apply LinearMap.ext
     intro m

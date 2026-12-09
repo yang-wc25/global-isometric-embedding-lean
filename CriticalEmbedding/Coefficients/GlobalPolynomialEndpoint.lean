@@ -152,6 +152,10 @@ namespace UniformEndpoint
 variable (e : UniformEndpoint (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (f := f)
   b D raw z sf ds seed m ρ θ d δ C code ε)
 
+section CoefficientCharts
+
+variable {b D raw z sf ds seed m ρ θ d δ C code ε}
+
 /-- Every coefficient of the common finite polynomial lives in the
 same original normal fiber and is independent of the current angle. -/
 def coefficientsAt («λ» : ℝ) (x : M) (s : Icc lo hi) (i : e.samples) : Old x →L[ℝ] Nrm x :=
@@ -211,6 +215,8 @@ theorem polynomialChart_original («λ» : ℝ) (c x : M) (hx : x∈(extChartAt 
   exact congrArg (fun u : Amb => realPolynomial (e.fourier i)
     (fun j => (v j : Real.Angle)) • u) (e.coefficientChart_original «λ» i c x hx v s Q)
 
+end CoefficientCharts
+
 /-- The exact original compression, with independent coefficient matrices
 available for every label. The particular enlarged endpoint below is one
 point of this full coefficient space. -/
@@ -226,6 +232,10 @@ theorem indexedOperator_apply {J : Type*} [Fintype J] (c : J → Freq →₀ ℂ
     (u : J → Old x →L[ℝ] Nrm x) (a : Angles) (Q : (Hold (x,a,s)).ker) :
     indexedOperator D raw z sf ds m ρ θ d δ C code ε c x s B u a Q =
       originalFourierResidual D raw z sf ds x B a Q.val+angularPolynomialValue c u a Q.val := rfl
+
+section EndpointEquations
+
+variable {b D raw z sf ds seed m ρ θ d δ C code ε}
 
 theorem coefficient_polynomial_original («λ» : ℝ) (x : M) (s : Icc lo hi)
     (a : Angles) (Q : (Hold (x,a,s)).ker) :
@@ -268,6 +278,8 @@ theorem endpoint_root_free («λ» : ℝ) («hλ» : e.threshold≤«λ») (x : 
       (fun _ => (seed.normalColumn x).toLinearMap) (e.coefficientsAt «λ» x s) a Q)≠0
   rw [hQ]
   exact (real_inner_self_pos.mpr (left_ne_zero l)).ne'
+
+end EndpointEquations
 
 /-- The actual four-column coefficients of the enlarged endpoint have
 the required energy and rank for all labels and all slow points. -/
@@ -560,8 +572,10 @@ theorem choose_parameter_global_endpoint (D : NativeInventory 𝓘(ℝ,CriticalE
   have held := NativeBasicRankWindow.exact_held D raw z m ρ sf θ d ds b g lo hi δ C code basic
   obtain ⟨a,ha,endpoint⟩ := elect_uniform_endpoint b D raw z sf ds seed m ρ θ d δ C code g
     (by omega : 11 ≤ n) hraw hsf hds hd hfRef hinj held
-  obtain ⟨ε,hε,κ,hκ,geometry,marks,mixed,kernel,tests⟩ := NativeFourierCandidate.choose_parameter_mixed_kernel
-    f seed D Cdrop f₀ hf t b g ρ sf θ sw d ds hd lo hi δ C code z m cand full (min upper a) (lt_min hu ha)
+  obtain ⟨ε,hε,κ,hκ,geometry,marks,mixed,kernel,tests⟩ :=
+    @NativeFourierCandidate.choose_parameter_mixed_kernel n (CriticalEmbedding.E n) M
+      _ _ _ _ _ _ _ _ _ pos f seed pos D Cdrop Nmin f₀ hf t b g ρ sf θ sw d ds hd
+      lo hi δ C code z m cand full (min upper a) (lt_min hu ha)
   exact ⟨ε,⟨hε.1,hε.2.trans_le (min_le_left _ _)⟩,κ,hκ,geometry,marks,mixed,kernel,
     endpoint ε ⟨hε.1,hε.2.le.trans (min_le_right _ _)⟩,tests⟩
 

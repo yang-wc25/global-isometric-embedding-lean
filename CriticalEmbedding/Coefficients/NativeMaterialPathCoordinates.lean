@@ -486,11 +486,196 @@ theorem choose_prescribed_radii_smooth_endpoint
     (fun i => radius i (y.1,y.2.val)) g hn (imm y.1) κ geometry.2.1 (fun i => positive i y)
     hf hs k low high
 
+/-- The smooth endpoint at a fixed coupling and a fixed geometry floor.
+The selected finite Fourier family is shared by every prescribed radius. -/
+def PrescribedRadiiSmoothAt (coupling floor : ℝ) : Prop :=
+      NativeMainlineGeometry (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+        (code := code) D raw z m ρ sf θ d ds b g lo hi δ C coupling floor ∧
+      InstalledMixedFrames D raw z sf ds b m ρ θ d lo hi δ C code seed coupling ∧
+      KernelTransport.ActualKernelComparison b g D raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) coupling ∧
+      ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (terminalSolvedScalars D raw z m ρ θ ds coupling) ∧
+      ∃ endpoint : Endp coupling,
+        let good := materialGood (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi)
+          (code := code) (f := f) D raw z m ρ sf θ d ds coupling δ C endpoint.fourier
+        let held := originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+          (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C coupling
+        let project := heldProjection (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+          (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C coupling g
+        ∀ (radius : OldLine n → M × ℝ → ℝ) (rad : ∀ i, ContMDiff IS 𝓘(ℝ,ℝ) ∞ (radius i))
+          (positive : ∀ i (y : Slo), 0<radius i (y.1,y.2.val)),
+          ∃ μ ηR : ℝ, 0<μ ∧ 0<ηR ∧ (∀ i (y : Slo),ηR<radius i (y.1,y.2.val)) ∧
+            ∀ scale≥μ,
+              let atPoint := materialEndpoint (b := b) (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf)
+                (θ := θ) (d := d) (ds := ds) (ε := coupling) (δ := δ) (C := C) (code := code) (lo := lo) (hi := hi)
+                (f := f) (seed := seed) (e := endpoint) («λ₀» := scale)
+                (fun i (w : Slo) => radius i (w.1,w.2.val)) positive
+              (∀ y : Slo, ((atPoint y).value,(atPoint y).poly) ∈ good y) ∧
+              ∃ H : C(Slo,Variables (OldLine n) EC (endpoint.samples → G →L[ℝ] Amb)),
+                (∀ y, (atPoint y).Admissible (good y) (H y)) ∧
+                ∃ A : Slo → Arr, SmallEndpoint.Bare (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+                  (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds coupling δ C f radius A ∧
+                  ∀ η : ℝ, 0<η → ∃ (O : Set (M × ℝ)) (B : M × ℝ → Arr) (L : ℝ),
+                    IsOpen O ∧ (univ : Set M) ×ˢ Icc lo hi ⊆ O ∧ 0<L ∧ ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B O ∧
+                    (∀ y∈O, ∀ i, (∀ v, energyColumnOperator (B y i) v∈Nrm y.1) ∧ ‖B y i‖=radius i y) ∧
+                    (∀ y : Slo, ‖B (y.1,y.2.val)-A y‖<η ∧ allFourRankThree (B (y.1,y.2.val))) ∧
+                    (∀ (k : Marks) (v : Nrm k.1), ∃ t : G, ‖t‖≤L*‖v‖ ∧ ∃ Q : (held k).ker,
+                      (Q : Old k.1)=project k (ProbeRetraction.original D k.1 t) ∧
+                      SmallEndpoint.weak D raw z m ρ sf θ d ds coupling δ C code f (B (k.1,k.2.2.val)) k Q=v)
+
+/-- A single seed on the reference immersion works for every upper bound
+and all the radius families on the elected slow slab. -/
+theorem choose_seed_and_prescribed_radii_smooth_endpoint
+    (hn : 100≤n) (ord : lo≤hi)
+    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) (hcut : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (full : NativeMainlineWindow (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z m ρ sf θ d ds b g lo hi δ C) :
+    ∃ reference : UnitReferenceSeed (E := CriticalEmbedding.E n) f, ∀ upper : ℝ, 0<upper →
+      ∃ coupling∈Ioo 0 upper, ∃ floor : ℝ, 0<floor ∧
+        PrescribedRadiiSmoothAt (b := b) (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf)
+          (θ := θ) (d := d) (ds := ds) (lo := lo) (hi := hi) (δ := δ) (C := C) (code := code)
+          (seed := reference) (g := g) coupling floor := by
+  obtain ⟨reference⟩ := exists_unitReferenceSeed (by omega : 11≤n)
+    (show Module.finrank ℝ (CriticalEmbedding.E n)=n by simp [CriticalEmbedding.E]) f href imm
+  refine ⟨reference,?_⟩
+  intro upper hu
+  exact choose_prescribed_radii_smooth_endpoint (b := b) (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ)
+    (sf := sf) (θ := θ) (d := d) (ds := ds) (δ := δ) (C := C) (code := code) (lo := lo) (hi := hi)
+    (f := f) (seed := reference) (g := g) hn ord hf hflag hsite hcut href imm full upper hu
+
+section FiberElection
+
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+/-- The original terminal fiber with smooth endpoints on its own coupling,
+normal ball and frame window for every positive upper bound. -/
+def PrescribedRadiiSmoothFiber (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {f : M → ReferenceAmbient n}
+    (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (r : ℝ) (Nmin : Fin 2 → ℕ) (f₀ : D.Inputs → M → ℝ)
+    (t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ) (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+    (old : Set (OldLine n → M → ℝ)) (bank : Set (Fin 2 → M → ℝ))
+    (w : CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n))
+    (region : Set (Fin ((D.beforePulse+1)*colors n) → ℝ)) (lo hi : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) : Prop :=
+  let raw := affineGlobalField D.atlas f₀ (D.jetCoordinates t)
+  let base : AllCoordinates n pos (RemainingRegister n) (MasterRegister n) := ((w,fun _ => 1),initialMasterChoices n)
+  ∃ ρ ∈ old, ∃ sf ∈ old, ∃ θ ∈ bank, ∃ sw ∈ bank,
+    MaterialFlagProgram (I := IM) (pointShift base.1.2) (originalFields (characterPhysicalFields w (fun j => raw (.inl j)))) ρ sf ∧
+    NestedBankTubes (intrinsicBankLoss (I := IM) pos raw) (fun _ => univ) θ sw ∧
+    rewrittenRowsGood (I := IM) (rewrittenList pos D.name raw ρ θ base) D.name (fun a => tsupport (sw a)) ∧
+    ∃ K O d ds η, InstalledRewrittenSites (I := IM) pos D.name raw base ρ sf θ sw K O d ds η ∧
+    ClosedCopyPrograms D.name K d ds ∧ ∃ code ∈ region,
+      DetectsScalarRows IM (rewrittenList pos D.name raw ρ θ base) (fundedReceiver D.name) (Fin.last D.beforePulse)
+        (siteAmplitude upperSiteLabel d) (rowCode code) ∧
+      ∀ δ : ℝ, 0<δ → ∀ J : Set (AllCoordinates n pos (RemainingRegister n) (MasterRegister n)), IsOpen J → base ∈ J →
+        ∃ (z : NativeInteger n pos Nmin) (m : MasterChoices n),
+          ((z.normalized (fundedTorusAxis n),z.normalizedShift),m) ∈ J ∧
+          NativeFourierCandidate (I := 𝓘(ℝ,CriticalEmbedding.E n)) (M := M) (n := n)
+            (pos := pos) (Nmin := Nmin) (code := code) D 35 f₀ t b g ρ sf θ sw d ds lo hi C z m ∧
+          NativeMainlineWindow D raw z m ρ sf θ d ds b g lo hi δ C code ∧
+          TerminalMixedWindow D raw z m ρ sf θ d ds b g lo hi δ C code seed r ∧
+          let held := restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw
+          RewrittenPrefix.plateauInitialBound pos D.name D.reserve D.atlas b held ∧
+          RewrittenPrefix.RestoredPrefixPass 35 pos D.name D.reserve D.atlas b held ∧
+          ∃ κ : ℝ, 0<κ ∧ ∀ upper : ℝ, 0<upper → ∃ ε∈Ioo 0 upper,
+            PrescribedRadiiSmoothAt (b := b) (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf)
+              (θ := θ) (d := d) (ds := ds) (δ := δ) (C := C) (code := code) (lo := lo) (hi := hi)
+              (f := f) (seed := seed) (g := g) ε κ ∧
+            (∀ a∈Metric.closedBall (0 : NormalCoefficientParameters n) r,
+              TerminalFieldsAt D raw z m ρ sf θ d ds lo hi δ C code seed a ε) ∧
+            ∀ (c x : M) (hx : x∈(extChartAt IM c).source) (v : Fin (n/20) → ℝ) (p : Icc lo hi),
+              let y : HeldChartMark (CriticalEmbedding.E n) (n/20) := (extChartAt IM c x,v,p.val)
+              let H := nativeIntegerHeldChart b c D raw z m ρ θ d ds δ C code ε
+              ∃ U : Set (HeldChartMark (CriticalEmbedding.E n) (n/20)), IsOpen U ∧ y∈U ∧
+                U⊆(extChartAt IM c).target ×ˢ univ ∧
+                ∃ frame : Fin (2*n-1) → HeldChartMark (CriticalEmbedding.E n) (n/20) → StressCoordinateModel n,
+                  (∀ i,ContDiffOn ℝ ∞ (frame i) U) ∧
+                  (∀ t∈U, LinearIndependent ℝ (fun i => frame i t) ∧
+                    Submodule.span ℝ (range fun i => frame i t)=(H t).ker) ∧
+                  ∀ a∈Metric.closedBall (0 : NormalCoefficientParameters n) r,
+                    MixedFrameAtParameter seed a z.oldRows x y (frameOptionalRow D raw z sf ds b c frame)
+
+/-- Read the smooth switches and sites from the elected program. The terminal
+fields, moving frames and prescribed-radius endpoint then use one coupling
+and the same terminal geometry floor. -/
+theorem prescribed_radii_smooth_of_terminal_fiber
+    {D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos}
+    {f : M → ReferenceAmbient n} {Nmin : Fin 2 → ℕ}
+    {f₀ : D.Inputs → M → ℝ} {t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ}
+    {b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)}
+    {g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _)}
+    {old : Set (OldLine n → M → ℝ)} {bank : Set (Fin 2 → M → ℝ)}
+    {w : CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n)}
+    {region : Set (Fin ((D.beforePulse+1)*colors n) → ℝ)} {lo hi : ℝ}
+    {C : Matrix (Fin (count n)) (Fin (colors n)) ℝ}
+    {seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f} {r : ℝ}
+    (hn : 100≤n) (ord : lo≤hi) (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (f₀ i))
+    (href : ContMDiff IM 𝓘(ℝ,ReferenceAmbient n) ∞ f)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,ReferenceAmbient n) f x))
+    (fiber : NativeTerminalFiber D seed r Nmin f₀ t b g old bank w region lo hi C) :
+    PrescribedRadiiSmoothFiber D seed r Nmin f₀ t b g old bank w region lo hi C := by
+  unfold PrescribedRadiiSmoothFiber
+  intro raw base
+  obtain ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,tubes,rows,K,O,d,ds,η,sites,copies,code,hcode,detect,election⟩ := fiber
+  refine ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,tubes,rows,K,O,d,ds,η,sites,copies,code,hcode,detect,?_⟩
+  intro δ hδ J hJ hbase
+  obtain ⟨z,m,hm,cand,paid,terminal,initial,prefixPass⟩ := election δ hδ J hJ hbase
+  refine ⟨z,m,hm,cand,paid,terminal,initial,prefixPass,?_⟩
+  obtain ⟨a,κ,ha,hκ,works⟩ := terminal
+  refine ⟨κ,hκ,?_⟩
+  intro upper hu
+  have hraw : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i) :=
+    fun i => (hf i).add (finiteJetField_contMDiff D.atlas (D.jetCoordinates t) i)
+  obtain ⟨ε,hε,_,_,_,mixed,kernel,hs,endpoint,radii⟩ :=
+    choose_prescribed_radii_smooth_endpoint (D := D) (b := b) (raw := raw) (z := z) (m := m)
+      (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds) (δ := δ) (C := C) (code := code)
+      (lo := lo) (hi := hi) (f := f) (seed := seed) (g := g)
+      hn ord hraw prog.switch_smooth sites.layout.selector_smooth sites.layout.donor_smooth
+      href imm paid (min upper a) (lt_min hu ha)
+  obtain ⟨geometry,fields,frames⟩ := works ε ⟨hε.1,hε.2.le.trans (min_le_right _ _)⟩
+  exact ⟨ε,⟨hε.1,hε.2.trans_le (min_le_left _ _)⟩,⟨geometry,mixed,kernel,hs,endpoint,radii⟩,fields,frames⟩
+
+/-- Choose the reference seed and its normal ball once on the immersion,
+before the receiver code, integer candidate, upper bound and radius family
+are read from the original mainline fiber. -/
+theorem choose_prescribed_radii_smooth_from_mainline_fiber
+    {D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos}
+    {f : M → ReferenceAmbient n} {Nmin : Fin 2 → ℕ}
+    {f₀ : D.Inputs → M → ℝ} {t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ}
+    {b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)}
+    {g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _)}
+    {old : Set (OldLine n → M → ℝ)} {bank : Set (Fin 2 → M → ℝ)}
+    {w : CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n)}
+    {region : Set (Fin ((D.beforePulse+1)*colors n) → ℝ)} {lo hi : ℝ}
+    {C : Matrix (Fin (count n)) (Fin (colors n)) ℝ}
+    (hn : 100≤n) (ord : lo≤hi) (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (f₀ i))
+    (href : ContMDiff IM 𝓘(ℝ,ReferenceAmbient n) ∞ f)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,ReferenceAmbient n) f x))
+    (fiber : NativeMainlineFiber (I := IM) (M := M) (n := n) (pos := pos)
+      D Nmin f₀ t b g old bank w region lo hi C) :
+    ∃ reference : UnitReferenceSeed (E := CriticalEmbedding.E n) f, ∃ r : ℝ, 0<r ∧
+      PrescribedRadiiSmoothFiber D reference r Nmin f₀ t b g old bank w region lo hi C := by
+  obtain ⟨reference⟩ := exists_unitReferenceSeed (by omega : 11≤n)
+    (show Module.finrank ℝ (CriticalEmbedding.E n)=n by simp [CriticalEmbedding.E]) f href imm
+  obtain ⟨r,hr,rank⟩ := reference.rank_neighborhood href imm
+  have terminal := NativeMainlineFiber.terminal (D := D) (b := b) (g := g) (lo := lo) (hi := hi)
+    (C := C) reference r rank Nmin f₀ t old bank w region fiber
+  exact ⟨reference,r,hr,prescribed_radii_smooth_of_terminal_fiber hn ord hf href imm terminal⟩
+
+end FiberElection
+
 #print axioms materialGoodCoordinates
 #print axioms materialGoodCoordinates_zero
 #print axioms material_genuine_spheres_of_comparison
 #print axioms elect_smooth_from_original_comparison
 #print axioms choose_prescribed_radii_smooth_endpoint_of_original_comparison
 #print axioms choose_prescribed_radii_smooth_endpoint
+#print axioms choose_seed_and_prescribed_radii_smooth_endpoint
+#print axioms prescribed_radii_smooth_of_terminal_fiber
+#print axioms choose_prescribed_radii_smooth_from_mainline_fiber
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 

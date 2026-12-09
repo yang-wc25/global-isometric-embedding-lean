@@ -50,10 +50,9 @@ abbrev coneCarrier (m : ℕ) := Unit ⊕ (Sphere m × unitInterval)
 def parameterize {m : ℕ} : coneCarrier m → Disk m := Sum.elim (fun _ => origin m) (fun p => ray p.1 p.2)
 
 theorem ray_norm {m : ℕ} (s : Sphere m) (t : unitInterval) : ‖(ray s t).val‖=1-(t:ℝ) := by
-  rw [ray,scalarDisk,norm_smul,Real.norm_eq_abs,abs_of_nonneg (revI t).property.1]
-  change ((revI t):ℝ)*‖s.val‖=_
-  rw [mem_sphere_zero_iff_norm.mp s.property,mul_one]
-  rfl
+  have unit : ‖s.val‖=(1 : ℝ) := by simpa only [Metric.mem_sphere,dist_zero_right] using s.property
+  change ‖((revI t):ℝ) • s.val‖=1-(t:ℝ)
+  rw [norm_smul,Real.norm_of_nonneg (revI t).property.1,unit,mul_one] <;> rfl
 
 theorem ray_zero_iff {m : ℕ} (s : Sphere m) (t : unitInterval) : ray s t=origin m ↔ t=1 := by
   constructor
@@ -81,10 +80,11 @@ theorem parameterize_onto (m : ℕ) : Surjective (parameterize (m := m)) := by
 
 theorem parameterize_quotient (m : ℕ) : Topology.IsQuotientMap (parameterize (m := m)) := by
   letI : CompactSpace (Sphere m) := isCompact_iff_compactSpace.mp (isCompact_sphere _ _)
-  apply Topology.IsQuotientMap.of_surjective_continuous (parameterize_onto m)
   have d : Continuous (diskPoint (m := m)) := continuous_subtype_val.subtype_mk _
-  exact continuous_sum_dom.mpr ⟨continuous_const,scalarDisk_continuous.comp
-    ((revI_cont.comp continuous_snd).prodMk (d.comp continuous_fst))⟩
+  have radius : Continuous (fun u : Sphere m × unitInterval => ray u.1 u.2) :=
+    scalarDisk_continuous.comp ((revI_cont.comp continuous_snd).prodMk (d.comp continuous_fst))
+  have continuous : Continuous (parameterize (m := m)) := continuous_sum_dom.mpr ⟨continuous_const,radius⟩
+  exact Topology.IsQuotientMap.of_surjective_continuous (parameterize_onto m) continuous
 
 /-- The cone of a sphere of paths, with exact values on each radius,
 including the common center and the true small boundary. -/
@@ -116,7 +116,9 @@ theorem cone_of_paths {m : ℕ} {A : Set X} {b : X} (f : C(Sphere m,PathFiber A 
         have time : u.2=v.2 := Subtype.ext (by linarith)
         change (f u.1).val u.2=(f v.1).val v.2
         by_cases top : u.2=1
-        · rw [top,← time,top,(f u.1).property.2,(f v.1).property.2]
+        · have endTime : v.2=1 := time.symm.trans top
+          exact ((congrArg (fun t => (f u.1).val t) top).trans (f u.1).property.2).trans
+            (((congrArg (fun t => (f v.1).val t) endTime).trans (f v.1).property.2).symm)
         · have nz : (1-(u.2:ℝ))≠0 := fun z => top (Subtype.ext (by change (u.2:ℝ)=1; linarith))
           have h := congrArg Subtype.val eq
           change (1-(u.2:ℝ)) • u.1.val=(1-(v.2:ℝ)) • v.1.val at h
@@ -238,16 +240,19 @@ theorem pathFiber_of_relative_disks {A : Set X} (b : X) {d : ℕ} (rel : Relativ
     exact (f s).property.1
   obtain ⟨H,start,last,boundary⟩ := rel m dim F side
   let P := prefixTail H F start
+  have begins (r : unitInterval) (v : Disk m) : P ((r,v),0)=H (r,v) :=
+    prefixTail_start H F start r v
+  have ends (r : unitInterval) (v : Disk m) : P ((r,v),1)=b :=
+    (prefixTail_stop H F start r v).trans center
   have cd : Continuous (diskPoint (m := m)) := continuous_subtype_val.subtype_mk _
   let diskPath : C(Disk m,PathFiber A b) := pathFamily
     (P.comp ⟨fun u : Disk m × unitInterval => ((1,u.1),u.2),(continuous_const.prodMk continuous_fst).prodMk continuous_snd⟩)
-    (fun v => (prefixTail_start H F start 1 v).symm ▸ last v)
-    (fun v => (prefixTail_stop H F start 1 v).trans center)
+    (fun v => (begins 1 v).symm ▸ last v) (ends 1)
   let rim : C(unitInterval × Sphere m,PathFiber A b) := pathFamily
     (P.comp ⟨fun u : (unitInterval × Sphere m) × unitInterval => ((u.1.1,diskPoint u.1.2),u.2),
       ((continuous_fst.comp continuous_fst).prodMk (cd.comp (continuous_snd.comp continuous_fst))).prodMk continuous_snd⟩)
-    (fun u => (prefixTail_start H F start u.1 (diskPoint u.2)).symm ▸ boundary u.1 u.2)
-    (fun u => (prefixTail_stop H F start u.1 (diskPoint u.2)).trans center)
+    (fun u => (begins u.1 (diskPoint u.2)).symm ▸ boundary u.1 u.2)
+    (fun u => ends u.1 (diskPoint u.2))
   let rimStart : C(Sphere m,PathFiber A b) := rim.comp ⟨fun s => (0,s),continuous_const.prodMk continuous_id⟩
   let rimEnd : C(Sphere m,PathFiber A b) := diskPath.comp ⟨diskPoint,cd⟩
   have first (s : Sphere m) (t : unitInterval) : (rimStart s).val t=(f s).val (lastTime t) :=
@@ -260,7 +265,7 @@ theorem pathFiber_of_relative_disks {A : Set X} (b : X) {d : ℕ} (rel : Relativ
   let slow : C(unitInterval × Sphere m,PathFiber A b) := pathFamily reparam
     (fun u => by
       change (f u.2).val (blendTime u.1 0 (lastTime 0))∈A
-      rw [lastTime_before (by norm_num),blendTime_same]
+      rw [lastTime_before (t := (0 : unitInterval)) (by norm_num),blendTime_same]
       exact (f u.2).property.1)
     (fun u => by
       change (f u.2).val (blendTime u.1 1 (lastTime 1))=b
@@ -314,16 +319,29 @@ def genuine_path_homeomorph (good : Set State) (paid : (e.value,e.poly)∈good) 
   toFun p := ⟨⟨fun t => ⟨p.val t,p.property.2.2 t⟩,p.val.continuous.subtype_mk _⟩,p.property.2.1,Subtype.ext p.property.1⟩
   invFun p := ⟨⟨fun t => (p.val t).val,continuous_subtype_val.comp p.val.continuous⟩,
     congrArg Subtype.val p.property.2,p.property.1,fun t => (p.val t).property⟩
-  left_inv _ := rfl
-  right_inv _ := rfl
+  left_inv p := by
+    apply Subtype.ext
+    apply ContinuousMap.ext
+    intro t
+    rfl
+  right_inv p := by
+    apply Subtype.ext
+    apply ContinuousMap.ext
+    intro t
+    apply Subtype.ext
+    rfl
   continuous_toFun := by
     apply Continuous.subtype_mk
     apply ContinuousMap.continuous_of_continuous_uncurry
-    exact (continuous_eval.comp ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)).subtype_mk _
+    have eval : Continuous (fun q : {p : C(unitInterval,State) // e.Genuine good p} × unitInterval =>
+        q.1.val q.2) := continuous_eval.comp ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+    exact eval.subtype_mk (fun q => q.1.property.2.2 q.2)
   continuous_invFun := by
     apply Continuous.subtype_mk
     apply ContinuousMap.continuous_of_continuous_uncurry
-    exact continuous_subtype_val.comp (continuous_eval.comp ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd))
+    have eval : Continuous (fun q : PathFiber (e.smallSpace good) (e.goodEndpoint good paid) × unitInterval =>
+        q.1.val q.2) := continuous_eval.comp ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+    exact continuous_subtype_val.comp eval
 
 /-- Apply the relative-disk connectivity statement at precisely this
 enlarged endpoint. The small state has zero auxiliary polynomial. -/
@@ -340,3 +358,4 @@ theorem genuine_spheres_of_relative_disks (good : Set State) (paid : (e.value,e.
 #print axioms genuine_spheres_of_relative_disks
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.Endpoint
+
