@@ -86,11 +86,9 @@ def trueQuotient (invert : Bijective (T.comp B)) : (Y ⧸ B.toLinearMap.range) �
   left_inv := by
     intro q
     obtain ⟨y,rfl⟩ := B.toLinearMap.range.mkQ_surjective q
-    apply eq_of_sub_eq_zero
-    rw [← map_sub]
-    apply (Submodule.Quotient.mk_eq_zero _).mpr
-    exact (Submodule.neg_mem_iff _).mp (by
-      simpa only [neg_sub] using normalComponent_decompose T B invert y)
+    change B.toLinearMap.range.mkQ (normalComponent T B invert y).val = B.toLinearMap.range.mkQ y
+    symm
+    exact (Submodule.Quotient.eq B.toLinearMap.range).mpr (normalComponent_decompose T B invert y)
 
 theorem mark_injective (invert : Bijective (T.comp B)) : Injective B := fun _ _ h => invert.1 (congrArg T h)
 
@@ -106,8 +104,12 @@ def determinant (invert : Bijective (T.comp B)) (z : Basis ι ℝ Z) (q : Basis 
 
 theorem determinant_independent (invert : Bijective (T.comp B)) (z z' : Basis ι ℝ Z) (q q' : Basis κ ℝ T.ker) :
     determinant T B invert z q=determinant T B invert z' q' := by
-  unfold determinant
-  rw [quotientCoefficientEquiv_independent B.toLinearMap.range _ z z' (q.map _) (q'.map _)]
+  let e := trueQuotient T B invert
+  let f := LinearEquiv.ofInjective B.toLinearMap (mark_injective T B invert)
+  exact congrArg
+    (fun h : RelativeLattice ι κ Z Y ≃+ OrientationLattice κ (Y ⧸ B.toLinearMap.range) =>
+      h.trans (transport e))
+    (quotientCoefficientEquiv_independent B.toLinearMap.range f z z' (q.map e.symm) (q'.map e.symm))
 
 end Algebra
 
@@ -121,8 +123,10 @@ theorem equation_derivative (sm : DifferentiableAt ℝ S (a,m a)) (dm : Differen
     (df : DifferentiableAt ℝ F a) (eqn : (fun p => (F p).val) =ᶠ[𝓝 a] (fun p => S (p,m p))) (v : P) :
     (fderiv ℝ F a v).val=A₀ v+B₀ (fderiv ℝ m a v) := by
   let L := fderiv ℝ S (a,m a)
-  have partial₁ := (sm.hasFDerivAt.comp a (hasFDerivAt_prodMk_left (𝕜 := ℝ) a (m a))).fderiv
-  have partial₂ := (sm.hasFDerivAt.comp (m a) (hasFDerivAt_prodMk_right (𝕜 := ℝ) a (m a))).fderiv
+  have partial₁ : A₀ = L.comp (ContinuousLinearMap.inl ℝ P Z) :=
+    (sm.hasFDerivAt.comp a (hasFDerivAt_prodMk_left (𝕜 := ℝ) a (m a))).fderiv
+  have partial₂ : B₀ = L.comp (ContinuousLinearMap.inr ℝ P Z) :=
+    (sm.hasFDerivAt.comp (m a) (hasFDerivAt_prodMk_right (𝕜 := ℝ) a (m a))).fderiv
   have graph := sm.hasFDerivAt.comp a ((hasFDerivAt_id a).prodMk dm.hasFDerivAt)
   have read := T.ker.subtypeL.hasFDerivAt.comp a df.hasFDerivAt
   have same := read.unique (graph.congr_of_eventuallyEq eqn)
@@ -136,8 +140,9 @@ theorem equation_derivative (sm : DifferentiableAt ℝ S (a,m a)) (dm : Differen
 theorem residual_on_quotient (sm : DifferentiableAt ℝ S (a,m a)) (dm : DifferentiableAt ℝ m a)
     (df : DifferentiableAt ℝ F a) (eqn : (fun p => (F p).val) =ᶠ[𝓝 a] (fun p => S (p,m p)))
     (inv : Bijective (T.comp B₀)) (v : P) :
-    trueQuotient T B₀ inv (B₀.toLinearMap.range.mkQ (A₀ v))=fderiv ℝ F a v := by
-  have h := congrArg (normalComponent T B₀ inv) (equation_derivative S m T F a sm dm df eqn v)
+    trueQuotient T B₀ inv ((B₀).toLinearMap.range.mkQ (A₀ v))=fderiv ℝ F a v := by
+  have h := congrArg (normalComponent T B₀ inv) (equation_derivative
+    (S := S) (m := m) (T := T) (F := F) (a := a) sm dm df eqn v)
   rw [map_add,normalComponent_B,add_zero,normalComponent_kernel] at h
   exact h.symm
 
@@ -150,7 +155,8 @@ def costalkCoefficient {O goodSet : Set P} (H : ResidualCoordinates F a O)
     (inv : Bijective (T.comp B₀)) (z : Basis (Fin (Module.finrank ℝ Z)) ℝ Z) :
     RelativeLattice (Fin (Module.finrank ℝ Z)) (Fin c) Z Y ≃+ costalk goodSet a c :=
   (determinant T B₀ inv z ((Module.finBasis ℝ T.ker).reindex (finCongr dim))).trans
-    (orientationIso H goodSet good c pos dim).symm
+    (NormalHomologyCostalk.orientationIso (P := P) (Y := T.ker) (F := F) (a := a) (O := O)
+      H goodSet good c pos dim).symm
 
 #print axioms sum_bijective
 #print axioms determinant_independent
