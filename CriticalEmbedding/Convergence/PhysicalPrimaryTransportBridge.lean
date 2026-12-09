@@ -1234,7 +1234,6 @@ theorem nativeTaylor_material_position_jets
   cases im <;> exact vector
 
 end FrozenCarrier
-end FrozenCarrier
 
 /-- Transfer a forward-node projection estimate to the actual frozen node
 on its source chart. One more derivative of the position difference is
