@@ -24,7 +24,8 @@ variable {n : ℕ} {E V J ι κ : Type} [NormedAddCommGroup E] [InnerProductSpac
   (A : Matrix (OldLine n) (Fin (n/20)) ℤ) (K : Torus (n/20) → Submodule ℝ V)
   (row : Torus (n/20) → OldLine n → V →L[ℝ] ℝ) (c : J → Frequency (n/20) →₀ ℂ) (radius : OldLine n → ℝ)
 local notation "Marks" => ProjectiveMark (E := E) A
-variable (T : Atlas (ι := Marks) (fun k => markOrientation A K ι κ k))
+variable (T : @Atlas Marks Marks _ (fun k : Marks => markOrientation (E := E) A K ι κ k)
+  (fun k => AddSubgroup.toAddCommGroup (markOrientation (E := E) A K ι κ k)))
 
 def orientationProjection : C(T.Total,Marks) := ⟨T.proj,T.isCoveringMap.continuous⟩
 def orientationDeck : C(T.Total,T.Total) := ⟨T.deck,T.continuous_deck⟩
