@@ -1,0 +1,68 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-accel-1-1796812915699",
+  "timestamp_utc": "2026-12-09T10:48:23Z",
+  "commit_sha": "f5490f6d6ad57c4a83c2226635c34e4bbdb1339b",
+  "worker_session": "lean-accel-1",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "full",
+    "written": 14,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.ComplexOrdinaryDimension",
+    "CriticalEmbedding.Endpoint.PhasePrincipalAssembly"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.ordinaryComplexMatrix_rank_independent",
+    "CriticalEmbedding.Endpoint.ReleasedComplexOrdinary.held_rank",
+    "CriticalEmbedding.Endpoint.absoluteEndpointDimensionData",
+    "CriticalEmbedding.Endpoint.absoluteEndpoint_signedGroups",
+    "CriticalEmbedding.Endpoint.selected_principal_phase_average",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.exists_selected_principal_kernel_row"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/ComplexOrdinaryDimension.lean": {
+      "bytes": 73931,
+      "git_blob_sha": "97de6520ae3f8e28c29d41894b24d6dd1bcac628"
+    },
+    "CriticalEmbedding/Endpoint/PhasePrincipalAssembly.lean": {
+      "bytes": 46508,
+      "git_blob_sha": "7d8f23de6b1c3818b620448eab4205fb0fd72333"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.ComplexOrdinaryDimension CriticalEmbedding.Endpoint.PhasePrincipalAssembly",
+      "exit_code": 1,
+      "duration_sec": 357.53,
+      "output_bytes": 1151804
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 103312,
+      "git_blob_sha": "040cf75ba85374b17a21428de654357e70a825e4"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 533.43
+}
