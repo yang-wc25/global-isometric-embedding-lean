@@ -53,13 +53,21 @@ theorem TerminalReferenceSlopeJets.divided_rawHessian {A : BufferedScalarAtlas �
     (paid : TerminalReferenceSlopeJets A c s F μ J price) (hμ : 0 < μ) (smooth : ContMDiff IM IV ∞ F)
     (j : ι) (z : X) (hz : z ∈ A.observationSet c s j) (k : ℕ) (order : k+1 ≤ J) :
     ‖iteratedFDeriv ℝ k (μ⁻¹ • ShapeResponse.rawHessian (nativeReferenceMap A c s F j)) z‖ ≤ price := by
+  letI : NormedSpace ℝ (X →L[ℝ] V) :=
+    ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := X) (F := V)
+  letI : NormedSpace ℝ (X →L[ℝ] X →L[ℝ] V) :=
+    ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ)
+      (E := X) (F := X →L[ℝ] V)
   let G := nativeReferenceMap A c s F j
   have sg : ContDiffAt ℝ ∞ G z := nativeReferenceMap_smooth A c s F smooth j z hz
   have sh : ContDiffAt ℝ ∞ (ShapeResponse.rawHessian G) z :=
     (sg.fderiv_right (m:=∞) (by simp)).fderiv_right (by simp)
   have bound := paid j z hz (k+1) (by omega) order
   change ‖iteratedFDeriv ℝ k (μ⁻¹ • ShapeResponse.rawHessian G) z‖ ≤ price
-  rw [iteratedFDeriv_const_smul_apply (sh.of_le (by simp)),norm_smul,Real.norm_of_nonneg (inv_nonneg.mpr hμ.le)]
+  rw [iteratedFDeriv_const_smul_apply (sh.of_le (by simp))]
+  apply (ContinuousMultilinearMap.opNorm_smul_le (μ⁻¹)
+    (iteratedFDeriv ℝ k (ShapeResponse.rawHessian G) z)).trans
+  rw [Real.norm_of_nonneg (inv_nonneg.mpr hμ.le)]
   change μ⁻¹ * ‖iteratedFDeriv ℝ k (fderiv ℝ (fderiv ℝ G)) z‖ ≤ price
   rw [norm_iteratedFDeriv_fderiv,norm_iteratedFDeriv_fderiv]
   calc
@@ -334,8 +342,10 @@ section MixedWaveforms
 variable [CompactSpace M] [T2Space M]
 variable {Ord Res Ax Mode Site Reg Labels Harm Channel Leaves Pulses : Type*}
   [Fintype Reg] [Fintype Labels] [Fintype Leaves] [Fintype Pulses]
-variable {W : X → Type*} [∀ x, NormedAddCommGroup (W x)]
-  [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
+variable {W : CriticalEmbedding.E n → Type*}
+  [∀ x : CriticalEmbedding.E n, NormedAddCommGroup (W x)]
+  [∀ x : CriticalEmbedding.E n, InnerProductSpace ℝ (W x)]
+  [∀ x : CriticalEmbedding.E n, CompleteSpace (W x)]
 
 /-- Actual pulse, terminal and strong observations use one prepaid
 order N+1. The cap is then selected after the finite ratios, but before
@@ -346,9 +356,10 @@ theorem exists_mixed_feedback_reference_source {Donor Copy : Type*} [Fintype Don
     (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
     (initial : ℕ → ℝ) (positive : ∀ r, 0 < initial r) (ρ : ℝ) (hρ : 0 < ρ)
     (R : V →L[ℝ] E a) (cb db : ℝ) (hcb : 0 < cb) (hdb : 0 < db)
-    (T : Labels → TerminalFourierData Reg Res Mode X W)
-    (data : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X)
-    (S : ∀ l, FourPartEntryMaterial (T l) (data l)) (pulse : Pulses → FinitePulseMaterial n)
+    (T : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) W)
+    (data : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site (CriticalEmbedding.E n))
+    (S : ∀ l, FourPartEntryMaterial (W := W) (T l) (data l))
+    (pulse : Pulses → FinitePulseMaterial n)
     (N : ℕ) (hN : 1 ≤ N) :
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
     let distance := fun x y : M ↦ (riemannianEDist IM x y).toReal

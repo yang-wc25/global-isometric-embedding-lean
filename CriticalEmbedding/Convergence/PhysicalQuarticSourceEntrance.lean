@@ -500,7 +500,8 @@ structure LastWaveMaterialMenu (I : Type*) (n k q : ℕ) where
   spans : ∀ i, ∀ x ∈ compact i, Submodule.span ℝ (Set.range (fun uv : E n × E n ↦ model i x uv.1 uv.2)) = ⊤
 
 variable {I : Type*} [Fintype I] {T : TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»}
-  {data : SlowDebit.FourPartData Ord Res Ax Mode Site X} {S₀ : FourPartEntryMaterial (W := «W») T data}
+  {data : SlowDebit.FourPartData Ord Res Ax Mode Site (CriticalEmbedding.E n)}
+  {S₀ : FourPartEntryMaterial (W := «W») T data}
   {hist : HistoryPrices} {shapeHist : ShapePrices}
 
 /-- These pointwise identities at the physical point are the interface needed

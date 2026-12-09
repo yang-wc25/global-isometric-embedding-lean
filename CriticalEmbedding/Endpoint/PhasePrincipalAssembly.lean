@@ -478,11 +478,15 @@ theorem sampledIntegerLift_labels (φ : (Fin S.count ⊕ J) → X → ℝ) («λ
     (sampledIntegerLift S μ pick G w φ «λ₀»).oldFine.label = (S.oldPhaseLabels (J := J) μ pick G w).label := by
   classical
   funext j
+  change Fin S.count at j
   apply Prod.ext
   · funext i
     change Finsupp.single (Sum.inl j : Fin S.count ⊕ J) (1:ℤ) (.inl i) =
       (Pi.single j (1:ℤ) : Fin S.count → ℤ) i
-    simp [Finsupp.single_apply,Pi.single_apply,eq_comm]
+    by_cases same : i = j
+    · subst i
+      simp [Finsupp.single_apply,Pi.single_apply]
+    · simp [Finsupp.single_apply,Pi.single_apply,same,Ne.symm same]
   · funext i
     change Finsupp.single (Sum.inl j : Fin S.count ⊕ J) (1:ℤ) (.inr i) = 0
     simp
@@ -515,6 +519,18 @@ theorem selectedPhasePrincipalRow_identity (T : Demand) (e : OpenPartialHomeomor
         ∑ j, (materialIntegerPhase (label j) (φ j) («λ₀» j) y * principal j u v y).re := by
   simp [selectedPhasePrincipalRow,PhysicalPhaseLabels.rephase_zero,phasePrincipalCarrier_factor]
 
+private theorem phaseAverage_second_sub_principal {W : QuarticWeight n M} {a : ℕ}
+    (P : PhysicalPhaseLabels O J W a) (T : Demand) (e : OpenPartialHomeomorph M X)
+    (u v y : X) (principal : QuarticPhaseGrid O J → ℝ) (diagonal : ℝ)
+    (gram : quarticPhaseAverage O J (fun d ↦ quarticPacketComponent e u v
+      (inducedMetric (I := IM) (P.rephase d).field) y) = diagonal)
+    (principalMean : quarticPhaseAverage O J principal = 0) :
+    quarticPhaseAverage O J (fun d ↦ quarticPacketComponent e u v (quarticSecondForcing T (P.rephase d)) y -
+      principal d) = quarticPacketComponent e u v T.val y - diagonal := by
+  change quarticPhaseAverage O J (((fun _ ↦ quarticPacketComponent e u v T.val y) -
+    (fun d ↦ quarticPacketComponent e u v (inducedMetric (I := IM) (P.rephase d).field) y)) - principal) = _
+  rw [map_sub,map_sub,quarticPhaseAverage_const,gram,principalMean,sub_zero]
+
 /-- Every principal is selected from a nonzero folded coefficient of
 this very primary Gram. Exact finite averaging removes those principal
 terms and retains the Hermitian diagonal, with its original minus sign. -/
@@ -535,10 +551,10 @@ theorem sampled_second_principal_neutral (T : Demand) (e : OpenPartialHomeomorph
   have hprin := selected_principal_phase_average sites {t : X × X × X | t.1 ∈ domain}
     (sampledSecondTable S μ pick G w originalPhase originalWidth e) (show 2 ≤ 4 by decide)
     (fun t _ ↦ degree t) pieces φ «λ₀» y (fun j ↦ principal j u v y)
-  change quarticPhaseAverage (Fin S.count) J (((fun _ ↦ quarticPacketComponent e u v T.val y) -
-    (fun d ↦ quarticPacketComponent e u v (inducedMetric (I := IM) (P.rephase d).field) y)) -
-    (fun d ↦ ∑ j, (phasePrincipalCarrier d (pieces j).val (φ j) («λ₀» j) y * principal j u v y).re)) = _
-  rw [map_sub,map_sub,quarticPhaseAverage_const,selected_primary_phase_diagonal,hprin,sub_zero]
+  have diagonal := selected_primary_phase_diagonal (J := J) S μ pick G w e y u v
+  exact phaseAverage_second_sub_principal P T e u v y
+    (fun d ↦ ∑ j, (phasePrincipalCarrier d (pieces j).val (φ j) («λ₀» j) y * principal j u v y).re)
+    (∑ j, (S.positions μ pick G).chartMean e j y u v) diagonal hprin
 
 variable {m : ℕ} (A : GlobalPrimaryObservations Γ ι Θ n M m)
 
@@ -613,9 +629,11 @@ theorem mixed_sampled_second_principal_neutral (target : Demand) (chart : ι →
     rw [P.rephase_zero]
     exact congrArg (fun s ↦ quarticPacketComponent (chart b) u v (quarticSecondForcing target (S.weightField μ pick G w)) z - s)
       (Finset.sum_congr rfl (fun j _ ↦ atZero j))
-  · change quarticPhaseAverage (Fin S.count) J (((fun _ ↦ quarticPacketComponent (chart b) u v target.val z) -
-      (fun d ↦ quarticPacketComponent (chart b) u v (inducedMetric (I := IM) (P.rephase d).field) z)) - _) = _
-    rw [map_sub,map_sub,quarticPhaseAverage_const,selected_primary_phase_diagonal,neutral,sub_zero]
+  · have diagonal := selected_primary_phase_diagonal (J := J) S μ pick G w (chart b) z u v
+    exact phaseAverage_second_sub_principal P target (chart b) u v z
+      (fun d ↦ ∑ j, (observedIntegerCarrier (chart (W j).source) (chart b) (W j).domain
+        (phasePrincipalCarrier d (W j).label (W j).phase (W j).wavelength) z * D.principal b j u v z).re)
+      (∑ j, (S.positions μ pick G).chartMean (chart b) j z u v) diagonal neutral
 
 end MixedPrimary
 
