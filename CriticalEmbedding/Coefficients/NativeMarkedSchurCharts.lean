@@ -82,8 +82,8 @@ private theorem withWitness_epi {z : Z} (h : DifferentiableAt ℝ χ z)
     (epi : Surjective (fderiv ℝ χ z)) (Λ : H (G := G) (r := r)) :
     Surjective (fderiv ℝ (withWitness W C χ) (z,Λ)) := by
   let x := (z,Λ)
-  let hχ := h.hasFDerivAt.comp x (hasFDerivAt_fst x)
-  have d := hχ.fst.prodMk (hχ.snd.fst.prodMk (hχ.snd.snd.prodMk (hasFDerivAt_snd x)))
+  let hχ := h.hasFDerivAt.comp x (hasFDerivAt_fst (𝕜 := ℝ) (p := x))
+  have d := hχ.fst.prodMk (hχ.snd.fst.prodMk (hχ.snd.snd.prodMk (hasFDerivAt_snd (𝕜 := ℝ) (p := x))))
   change Surjective (fderiv ℝ (fun w : Z × H (G := G) (r := r) =>
     ((χ w.1).1,(χ w.1).2.1,(χ w.1).2.2,w.2)) x)
   rw [d.fderiv]
