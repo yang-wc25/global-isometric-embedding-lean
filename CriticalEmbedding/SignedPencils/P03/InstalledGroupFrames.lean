@@ -261,7 +261,10 @@ theorem installedPatch_normalized_group_frames [Countable ι] [Fintype I]
     exact a.groupNormal_spec hC (u g) (w g ν) t
   · simpa only [v',LinearEquiv.symm_apply_apply] using hΛ
   · intro g
-    simpa only [hL] using hcol g
+    have hv (ν : Fin 2) : (v' g ν).val = (reframe (v g).rightPair (A g) ν).val :=
+      LinearEquiv.coe_ofEq_apply
+        ((a.groupRight (u g)).symm.trans (mixedStressRieszPencil_ker j C (u g)).symm) (w g ν)
+    simpa only [hL, hv] using hcol g
 
 /-- One integer bound, determined before choosing a normal operator,
 material point or nominated stress. -/
