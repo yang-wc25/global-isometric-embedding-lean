@@ -163,9 +163,11 @@ theorem registered_signed_groups_from_local_coordinates
   have hsize : n/9 ≤ n/8 := by omega
   refine registered_signed_groups_from_local_residual A j basis B hB β mask J b e l hlow hupp hlabels
     hcount hsquares htwo ?_ ?_
-  · intro w hw
+  · dsimp only
+    intro w hw
     exact hwhole w.val (fun hz => hw (Subtype.ext hz))
-  · intro w hw
+  · dsimp only
+    intro w hw
     obtain ⟨hp,hn⟩ := hindices w.val (fun hz => hw (Subtype.ext hz))
     exact ⟨hsize.trans hp,hsize.trans hn⟩
 
