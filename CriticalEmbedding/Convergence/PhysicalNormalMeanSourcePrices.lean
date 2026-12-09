@@ -341,6 +341,44 @@ def physicalSourceRowNormalMeanChartWithMetric (j : S ≃ₗ[ℝ] SymmetricSquar
   normal := geom.normal
   shape := geom.reading
 
+/-- An atlas menu uses the original chart targets and compact cutoff supports. -/
+abbrev AtlasSourceMetricMenu (A : BufferedScalarAtlas ι n M) (T : Type*) [NormedAddCommGroup T] [NormedSpace ℝ T] :=
+  {menu : CompactSourceMetricMenu ι T n // menu.domain = (fun h ↦ (A.chart h).target) ∧
+    menu.samples = (fun h ↦ tsupport (A.cutoff h))}
+
+/-- Use the same atlas menu for the physical cutoff and its native chart. -/
+def physicalSourceRowMenuMeanChart (menu : AtlasSourceMetricMenu L.atlas S)
+    (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (Ω : Set X) (openDomain : IsOpen Ω) (inside : Ω ⊆ e.target) (buffered : K ⊆ Ω)
+    (frame : X → E k →L[ℝ] Y) (strength : X → E k →L[ℝ] E k)
+    {ell Δ cG G₀ R₀ R_B F₀ E₀ : ℝ} {N : ℕ}
+    (geom : PhysicalSourceRowGeometry j L.slope Fc frame strength
+      Ω K ell Δ N cG G₀ R₀ R_B F₀ E₀) :
+    let affinePoint := fun y : X ↦ L.center i + (L.scale:ℝ) • y
+    {chart : NormalMeanChart S k L.G e L.slope //
+      chart.metric = (fun y ↦ menu.1.metric i (affinePoint y)) ∧
+      MapsTo affinePoint chart.domain (menu.1.domain i) ∧
+      MapsTo affinePoint chart.support (menu.1.samples i)} := by
+  intro affinePoint
+  have inDomain : MapsTo affinePoint Ω (menu.1.domain i) := by
+    rw [menu.2.1]
+    exact fun _ hy ↦ inside hy
+  have inSamples : MapsTo affinePoint K (menu.1.samples i) := by
+    rw [menu.2.2]
+    intro y hy
+    have seen := (physicalGridSourceBody_spec L.atlas L.center L.scale o b i m L.smallScale).2.1 hy
+    change y ∈ tsupport (nativeOuterCutoff (L.atlas.cutoff i) (L.center i) L.scale) at seen
+    rw [nativeOuterCutoff_tsupport] at seen
+    exact seen
+  let chosen := fun y : X ↦ menu.1.metric i (affinePoint y)
+  have smoothAffine : ContDiff ℝ ∞ affinePoint := contDiff_const.add (contDiff_const.smul contDiff_id)
+  have smoothH : ContDiffOn ℝ ∞ (fun y ↦ (chosen y).toContinuousLinearMap) Ω :=
+    (menu.1.smooth i).comp smoothAffine.contDiffOn inDomain
+  have positiveH (y : X) (hy : y ∈ Ω) (a : S) (ha : a ≠ 0) : 0 < chosen y a a :=
+    menu.1.positive i (affinePoint y) (inDomain hy) a ha
+  exact ⟨physicalSourceRowNormalMeanChartWithMetric L o b i m j Ω openDomain inside
+    buffered frame strength geom chosen smoothH positiveH, rfl, inDomain, inSamples⟩
+
 /-- The prescribed stress metric is read in the original chart before
 rescaling. The physical cell maps into that chart's original compact cutoff. -/
 def physicalSourceRowPrescribedMeanChart
@@ -359,24 +397,8 @@ def physicalSourceRowPrescribedMeanChart
       MapsTo affinePoint chart.domain (menu.1.domain i) ∧
       MapsTo affinePoint chart.support (menu.1.samples i)} := by
   intro menu affinePoint
-  have inDomain : MapsTo affinePoint Ω (menu.1.domain i) := by
-    rw [menu.2.1]
-    exact fun _ hy ↦ inside hy
-  have inSamples : MapsTo affinePoint K (menu.1.samples i) := by
-    rw [menu.2.2.1]
-    intro y hy
-    have seen := (physicalGridSourceBody_spec L.atlas L.center L.scale o b i m L.smallScale).2.1 hy
-    change y ∈ tsupport (nativeOuterCutoff (L.atlas.cutoff i) (L.center i) L.scale) at seen
-    rw [nativeOuterCutoff_tsupport] at seen
-    exact seen
-  let chosen := fun y : X ↦ menu.1.metric i (affinePoint y)
-  have smoothAffine : ContDiff ℝ ∞ affinePoint := contDiff_const.add (contDiff_const.smul contDiff_id)
-  have smoothH : ContDiffOn ℝ ∞ (fun y ↦ (chosen y).toContinuousLinearMap) Ω :=
-    (menu.1.smooth i).comp smoothAffine.contDiffOn inDomain
-  have positiveH (y : X) (hy : y ∈ Ω) (a : S) (ha : a ≠ 0) : 0 < chosen y a a :=
-    menu.1.positive i (affinePoint y) (inDomain hy) a ha
-  exact ⟨physicalSourceRowNormalMeanChartWithMetric L o b i m (material i) Ω openDomain inside
-    buffered frame strength geom chosen smoothH positiveH, rfl, inDomain, inSamples⟩
+  exact physicalSourceRowMenuMeanChart L o b i m ⟨menu.1,menu.2.1,menu.2.2.1⟩
+    (material i) Ω openDomain inside buffered frame strength geom
 
 section PrescribedReading
 
@@ -541,22 +563,10 @@ def physicalSourceRowActualMeanChart
         metricKernelProjection (menu.1.metric i (affine y))
           (physicalMaterialShapeRow (material i) L.slope Fc frame strength y)} := by
   intro menu affine
-  have domain : MapsTo affine Ω (menu.1.domain i) := by
-    rw [menu.2.1]
-    exact fun _ hy ↦ inside hy
-  have samples : MapsTo affine K (menu.1.samples i) := by
-    rw [menu.2.2.1]
-    intro y hy
-    have seen := (physicalGridSourceBody_spec L.atlas L.center L.scale o b i m L.smallScale).2.1 hy
-    change y ∈ tsupport (nativeOuterCutoff (L.atlas.cutoff i) (L.center i) L.scale) at seen
-    rw [nativeOuterCutoff_tsupport] at seen
-    exact seen
-  let H := fun y : X ↦ menu.1.metric i (affine y)
-  have regular : ContDiff ℝ ∞ affine := contDiff_const.add (contDiff_const.smul contDiff_id)
-  let chart := physicalSourceRowNormalMeanChartWithMetric L o b i m (material i) Ω openDomain inside
-    buffered frame strength geom H ((menu.1.smooth i).comp regular.contDiffOn domain)
-    (fun y hy u hu ↦ menu.1.positive i (affine y) (domain hy) u hu)
-  exact ⟨chart,rfl,domain,samples,(fun y hy u v ↦ menu.2.2.2 i (affine y) hy u v),fun _ ↦ rfl⟩
+  let family := physicalSourceRowMenuMeanChart L o b i m ⟨menu.1,menu.2.1,menu.2.2.1⟩
+    (material i) Ω openDomain inside buffered frame strength geom
+  exact ⟨family.1,family.2.1,family.2.2.1,family.2.2.2,
+    (fun y hy u v ↦ menu.2.2.2 i (affine y) hy u v),fun _ ↦ rfl⟩
 
 /-- The native chart's metric reads the prescribed stress form in its
 original tangent frame. The kernel term in the strain uses this metric
@@ -1745,11 +1755,10 @@ theorem exists_placed_physicalSourceRow_meanJets
     (placed a).2.1,(placed a).2.2.1,(placed a).2.2.2⟩
 
 include enough in
-/-- Place and pay the grid means of the prescribed metric. Each projection
+/-- Place and pay the grid means for one atlas menu. Each projection
 uses the original chart metric at the affine image of the physical point. -/
-theorem exists_placed_prescribedSourceRow_meanJets_with_position
-    (g : ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _))
-    (anchor : ι → M) (parent : ∀ h, ((L).atlas.chart h).source ⊆ (chartAt X (anchor h)).source)
+theorem exists_placed_menuSourceRow_meanJets_with_position
+    (sourceMenu : AtlasSourceMetricMenu site.atlas S)
     (width : site.exponent = blockExponent r+2*(P₀).β)
     (carry : ∀ i, tsupport (site.atlas.part i) ⊆ site.window i)
     (Ω : Fin count → Set X) (openDomain : ∀ a, IsOpen (Ω a))
@@ -1773,13 +1782,13 @@ theorem exists_placed_prescribedSourceRow_meanJets_with_position
     (rowCap : ∀ a, (rank a:ℝ)*max (rowZero a:ℝ) ((R₀ a:ℝ)*Δ a) ≤ (prices l).rows)
     (stress : ‖normalMeanStressReader j‖ ≤ (prices l).stress)
     (many : ∀ c, (Finset.univ.filter (fun a ↦ slot a = c)).card ≤ (prices l).components) :
-    let menu := (BufferedScalarAtlas.prescribedStressMetricMenu (L).atlas g (fun _ : ι ↦ j) anchor parent).1
+    let menu := sourceMenu.1
     let B := fun a : Fin count ↦ (physicalMetricMenuProjectionPrice (k := rank a) j (J+1) (R₀ a) (R_B a)
       menu.domain menu.samples menu.openDomain menu.compact menu.inside menu.metric menu.smooth menu.positive : ℝ)
     (∀ a, A a+2^(J+1)*A a*B a ≤
       (unit:ℝ)*site.amplitude^(-((prices l).loss:ℝ)*τ)*(L).δ^expo) →
-    let family := fun a : Fin count ↦ physicalSourceRowPrescribedMeanChart L o b (own a) (idx a)
-      g (fun _ : ι ↦ j) anchor parent (Ω a) (openDomain a) (inside a) (buffered a)
+    let family := fun a : Fin count ↦ physicalSourceRowMenuMeanChart L o b (own a) (idx a)
+      sourceMenu j (Ω a) (openDomain a) (inside a) (buffered a)
       (frame a) (strength a) (geometry a)
     let charts := fun a : Fin count ↦ (family a).1
     let cuts := fun a ↦ normalMean_physical_mask_jets L o b (own a) (idx a) (J+1) v small fit
@@ -1853,6 +1862,163 @@ theorem exists_placed_prescribedSourceRow_meanJets_with_position
   simpa only [read,metric_eq a] using (placed a).2.2
 
 include enough in
+/-- Place and pay the grid means of the prescribed metric. Each projection
+uses the original chart metric at the affine image of the physical point. -/
+theorem exists_placed_prescribedSourceRow_meanJets_with_position
+    (g : ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _))
+    (anchor : ι → M) (parent : ∀ h, ((L).atlas.chart h).source ⊆ (chartAt X (anchor h)).source)
+    (width : site.exponent = blockExponent r+2*(P₀).β)
+    (carry : ∀ i, tsupport (site.atlas.part i) ⊆ site.window i)
+    (Ω : Fin count → Set X) (openDomain : ∀ a, IsOpen (Ω a))
+    (inside : ∀ a, Ω a ⊆ ((L).chart (own a)).target)
+    (buffered : ∀ a, cellSet a ⊆ Ω a)
+    (frame : (a : Fin count) → X → E (rank a) →L[ℝ] Y)
+    (strength : (a : Fin count) → X → E (rank a) →L[ℝ] E (rank a))
+    (Δ cG G₀ R_B : Fin count → ℝ) (R₀ F₀ E₀ : Fin count → ℝ≥0)
+    (geometry : ∀ a, PhysicalSourceRowGeometry j (L).slope (gridFc a) (frame a) (strength a)
+      (Ω a) (cellSet a) v (Δ a) (J+1) (cG a) (G₀ a) (R₀ a) (R_B a) (F₀ a) (E₀ a))
+    (smallDelta : ∀ a, Δ a ≤ 1)
+    (frameCap : ∀ a, (2:ℝ)^(J+1)*(F₀ a:ℝ)*(E₀ a:ℝ) ≤ (prices l).frame)
+    (w : Fin count → X → StrongDual ℝ S) (hw : ∀ a, ContDiffOn ℝ ∞ (w a) (Ω a))
+    (rowZero : Fin count → ℝ≥0)
+    (values : ∀ a t z, z ∈ cellSet a →
+      ‖normalizedNormalShapeRow (L).slope (gridFc a) (physicalShapeColumns (frame a) (strength a) t) z‖ ≤ rowZero a)
+    (floor : ∀ a z, z ∈ Ω a → ∀ t : E (rank a), (prices l).reserve*‖t‖ ≤
+      ‖normalRowSynthesis (L).slope (gridFc a) (physicalShapeColumns (frame a) (strength a)) z t‖)
+    (A : Fin count → ℝ)
+    (source : ∀ a, WeightedJetBound (J+1) v (cellSet a) (w a) (A a))
+    (rowCap : ∀ a, (rank a:ℝ)*max (rowZero a:ℝ) ((R₀ a:ℝ)*Δ a) ≤ (prices l).rows)
+    (stress : ‖normalMeanStressReader j‖ ≤ (prices l).stress)
+    (many : ∀ c, (Finset.univ.filter (fun a ↦ slot a = c)).card ≤ (prices l).components) :
+    let menu := (BufferedScalarAtlas.prescribedStressMetricMenu (L).atlas g (fun _ : ι ↦ j) anchor parent).1
+    let B := fun a : Fin count ↦ (physicalMetricMenuProjectionPrice (k := rank a) j (J+1) (R₀ a) (R_B a)
+      menu.domain menu.samples menu.openDomain menu.compact menu.inside menu.metric menu.smooth menu.positive : ℝ)
+    (∀ a, A a+2^(J+1)*A a*B a ≤
+      (unit:ℝ)*site.amplitude^(-((prices l).loss:ℝ)*τ)*(L).δ^expo) →
+    let family := fun a : Fin count ↦ physicalSourceRowPrescribedMeanChart L o b (own a) (idx a)
+      g (fun _ : ι ↦ j) anchor parent (Ω a) (openDomain a) (inside a) (buffered a)
+      (frame a) (strength a) (geometry a)
+    let charts := fun a : Fin count ↦ (family a).1
+    let cuts := fun a ↦ normalMean_physical_mask_jets L o b (own a) (idx a) (J+1) v small fit
+      (Ω a) (openDomain a) (inside a)
+    let outside := fun a z (hz : z ∈ Ω a) (out : z ∉ cellSet a) ↦
+      (physicalGridMask_native_germ_off L o b (own a) (idx a) (inside a hz) out).eq_of_nhds
+    let C := fun a ↦ physicalGridNormalMean L o b (own a) (idx a) (charts a)
+      (w a) (hw a) (cuts a).smooth (outside a)
+    let read := fun (a : Fin count) (u t y : X) ↦
+      let ξ := j.symm (symmetricSquareProduct X u t)
+      -(ownerCut a y*(w a y ξ-w a y (metricKernelProjection
+        (menu.metric (own a) ((L).center (own a)+((L).scale:ℝ) • y))
+        (physicalMaterialShapeRow j (L).slope (gridFc a) (frame a) (strength a) y) ξ)))
+    ∃ means : Fin count → QuarticMeanField n M,
+      (∀ a, tsupport (means a).field ⊆ ((L).chart (own a)).symm '' cellSet a ∧
+        (∀ y ∈ Ω a, (means a).field ∘ (((L).chart (own a)).symm : X → M) =ᶠ[𝓝 y] (C a).position) ∧
+        NormalMeanReading (L).G ((L).chart (own a)) (L).slope (means a) (Ω a) (read a) ∧
+        ∀ y ∈ Ω a, ∀ u t : X, quarticPacketComponent ((L).chart (own a)) u t
+          (linearStrain (I := IM) (L).slope (L).G (means a).field) y = read a u t y) ∧
+      MaterialGridMeanJets (q := q) j β basis site phase wave r m rates raw₀ l.castSucc means ∧
+      ∀ x : M, (∑ a, ‖(means a).field x‖) ≤
+        (((raw₀).mean l).coefficient:ℝ)*site.amplitude^(-(((raw₀).mean l).loss:ℝ)*τ)*(L).δ^expo := by
+  let solution := BufferedScalarAtlas.prescribedStressMetricMenu (L).atlas g (fun _ : ι ↦ j) anchor parent
+  exact exists_placed_menuSourceRow_meanJets_with_position
+    (q := q) (j := j) (β := β) (basis := basis) (site := site) (phase := phase) (wave := wave)
+    (r := r) (m := m) (rates := rates) (raw := raw) (prices := prices) (o := o) (b := b)
+    (box := box) (enough := enough) (l := l) (count := count) (slot := slot) (rank := rank)
+    (small := small) (fit := fit) ⟨solution.1,solution.2.1,solution.2.2.1⟩ width carry Ω openDomain inside buffered frame strength
+    Δ cG G₀ R_B R₀ F₀ E₀ geometry smallDelta frameCap w hw rowZero values floor A source rowCap stress many
+
+include enough in
+/-- With common terminal row and right-inverse bounds, one menu price
+covers the ranks of all occupied cells. Empty cells have zero sampled charge. -/
+theorem exists_placed_menuSourceRow_meanJets_with_uniform_price
+    (sourceMenu : AtlasSourceMetricMenu site.atlas S)
+    (R₀ : ℝ≥0) (R_B : ℝ)
+    (width : site.exponent = blockExponent r+2*(P₀).β)
+    (carry : ∀ i, tsupport (site.atlas.part i) ⊆ site.window i)
+    (Ω : Fin count → Set X) (openDomain : ∀ a, IsOpen (Ω a))
+    (inside : ∀ a, Ω a ⊆ ((L).chart (own a)).target)
+    (buffered : ∀ a, cellSet a ⊆ Ω a)
+    (frame : (a : Fin count) → X → E (rank a) →L[ℝ] Y)
+    (strength : (a : Fin count) → X → E (rank a) →L[ℝ] E (rank a))
+    (Δ cG G₀ : Fin count → ℝ) (F₀ E₀ : Fin count → ℝ≥0)
+    (geometry : ∀ a, PhysicalSourceRowGeometry j (L).slope (gridFc a) (frame a) (strength a)
+      (Ω a) (cellSet a) v (Δ a) (J+1) (cG a) (G₀ a) R₀ R_B (F₀ a) (E₀ a))
+    (smallDelta : ∀ a, Δ a ≤ 1)
+    (frameCap : ∀ a, (2:ℝ)^(J+1)*(F₀ a:ℝ)*(E₀ a:ℝ) ≤ (prices l).frame)
+    (w : Fin count → X → StrongDual ℝ S) (hw : ∀ a, ContDiffOn ℝ ∞ (w a) (Ω a))
+    (rowZero : Fin count → ℝ≥0)
+    (values : ∀ a t z, z ∈ cellSet a →
+      ‖normalizedNormalShapeRow (L).slope (gridFc a) (physicalShapeColumns (frame a) (strength a) t) z‖ ≤ rowZero a)
+    (floor : ∀ a z, z ∈ Ω a → ∀ t : E (rank a), (prices l).reserve*‖t‖ ≤
+      ‖normalRowSynthesis (L).slope (gridFc a) (physicalShapeColumns (frame a) (strength a)) z t‖)
+    (A : Fin count → ℝ)
+    (source : ∀ a, WeightedJetBound (J+1) v (cellSet a) (w a) (A a))
+    (rowCap : ∀ a, (rank a:ℝ)*max (rowZero a:ℝ) ((R₀:ℝ)*Δ a) ≤ (prices l).rows)
+    (stress : ‖normalMeanStressReader j‖ ≤ (prices l).stress)
+    (many : ∀ c, (Finset.univ.filter (fun a ↦ slot a = c)).card ≤ (prices l).components) :
+    let menu := sourceMenu.1
+    let B := (uniformPhysicalMetricMenuProjectionPrice j (J+1) R₀ R_B
+      menu.domain menu.samples menu.openDomain menu.compact menu.inside menu.metric menu.smooth menu.positive : ℝ)
+    (∀ a, (cellSet a).Nonempty → A a+2^(J+1)*A a*B ≤
+      (unit:ℝ)*site.amplitude^(-((prices l).loss:ℝ)*τ)*(L).δ^expo) →
+    let family := fun a : Fin count ↦ physicalSourceRowMenuMeanChart L o b (own a) (idx a)
+      sourceMenu j (Ω a) (openDomain a) (inside a) (buffered a)
+      (frame a) (strength a) (geometry a)
+    let charts := fun a : Fin count ↦ (family a).1
+    let cuts := fun a ↦ normalMean_physical_mask_jets L o b (own a) (idx a) (J+1) v small fit
+      (Ω a) (openDomain a) (inside a)
+    let outside := fun a z (hz : z ∈ Ω a) (out : z ∉ cellSet a) ↦
+      (physicalGridMask_native_germ_off L o b (own a) (idx a) (inside a hz) out).eq_of_nhds
+    let C := fun a ↦ physicalGridNormalMean L o b (own a) (idx a) (charts a)
+      (w a) (hw a) (cuts a).smooth (outside a)
+    let read := fun (a : Fin count) (u t y : X) ↦
+      let ξ := j.symm (symmetricSquareProduct X u t)
+      -(ownerCut a y*(w a y ξ-w a y (metricKernelProjection
+        (menu.metric (own a) ((L).center (own a)+((L).scale:ℝ) • y))
+        (physicalMaterialShapeRow j (L).slope (gridFc a) (frame a) (strength a) y) ξ)))
+    ∃ means : Fin count → QuarticMeanField n M,
+      (∀ a, tsupport (means a).field ⊆ ((L).chart (own a)).symm '' cellSet a ∧
+        (∀ y ∈ Ω a, (means a).field ∘ (((L).chart (own a)).symm : X → M) =ᶠ[𝓝 y] (C a).position) ∧
+        NormalMeanReading (L).G ((L).chart (own a)) (L).slope (means a) (Ω a) (read a) ∧
+        ∀ y ∈ Ω a, ∀ u t : X, quarticPacketComponent ((L).chart (own a)) u t
+          (linearStrain (I := IM) (L).slope (L).G (means a).field) y = read a u t y) ∧
+      MaterialGridMeanJets (q := q) j β basis site phase wave r m rates raw₀ l.castSucc means ∧
+      ∀ x : M, (∑ a, ‖(means a).field x‖) ≤
+        (((raw₀).mean l).coefficient:ℝ)*site.amplitude^(-(((raw₀).mean l).loss:ℝ)*τ)*(L).δ^expo := by
+  classical
+  intro menu B primitive
+  let charge := fun a : Fin count ↦ if (cellSet a).Nonempty then A a else 0
+  have source' (a : Fin count) : WeightedJetBound (J+1) v (cellSet a) (w a) (charge a) := by
+    by_cases hit : (cellSet a).Nonempty
+    · simpa only [charge,if_pos hit] using source a
+    · refine ⟨by simp [charge,hit],?_⟩
+      intro d hd z hz
+      exact (hit ⟨z,hz⟩).elim
+  let localPrice := fun a : Fin count ↦ (physicalMetricMenuProjectionPrice (k := rank a) j (J+1) R₀ R_B
+    menu.domain menu.samples menu.openDomain menu.compact menu.inside menu.metric menu.smooth menu.positive : ℝ)
+  have bill (a : Fin count) : charge a+2^(J+1)*charge a*localPrice a ≤
+      (unit:ℝ)*site.amplitude^(-((prices l).loss:ℝ)*τ)*(L).δ^expo := by
+    by_cases hit : (cellSet a).Nonempty
+    · obtain ⟨z,hz⟩ := hit
+      have dim := (geometry a).rank_le_finrank (buffered a hz)
+      have cap : localPrice a ≤ B := by
+        exact_mod_cast physicalMetricMenuProjectionPrice_le_uniform (k := rank a) j (J+1) R₀ R_B
+          menu.domain menu.samples menu.openDomain menu.compact menu.inside menu.metric menu.smooth menu.positive dim
+      simp only [charge,if_pos (show (cellSet a).Nonempty from ⟨z,hz⟩)]
+      exact (add_le_add_left (mul_le_mul_of_nonneg_left cap (mul_nonneg (by positivity) (source a).1)) _).trans
+        (primitive a ⟨z,hz⟩)
+    · simp only [charge,if_neg hit,mul_zero,zero_mul,add_zero]
+      exact mul_nonneg (mul_nonneg unit.2 (Real.rpow_nonneg site.positive.le _))
+        (Real.rpow_nonneg (Real.rpow_nonneg site.positive.le _) _)
+  exact exists_placed_menuSourceRow_meanJets_with_position
+    (q := q) (j := j) (β := β) (basis := basis) (site := site) (phase := phase) (wave := wave)
+    (r := r) (m := m) (rates := rates) (raw := raw) (prices := prices) (o := o) (b := b)
+    (box := box) (enough := enough) (l := l) (count := count) (slot := slot) (rank := rank)
+    (small := small) (fit := fit) sourceMenu width carry Ω openDomain inside buffered frame strength
+    Δ cG G₀ (fun _ ↦ R_B) (fun _ ↦ R₀) F₀ E₀ geometry smallDelta frameCap w hw rowZero values floor
+    charge source' rowCap stress many bill
+
+include enough in
 /-- With common terminal row and right-inverse bounds, one menu price
 covers the ranks of all occupied cells. Empty cells have zero sampled charge. -/
 theorem exists_placed_prescribedSourceRow_meanJets_with_uniform_price
@@ -1911,49 +2077,22 @@ theorem exists_placed_prescribedSourceRow_meanJets_with_uniform_price
       MaterialGridMeanJets (q := q) j β basis site phase wave r m rates raw₀ l.castSucc means ∧
       ∀ x : M, (∑ a, ‖(means a).field x‖) ≤
         (((raw₀).mean l).coefficient:ℝ)*site.amplitude^(-(((raw₀).mean l).loss:ℝ)*τ)*(L).δ^expo := by
-  classical
-  intro menu B primitive
-  let charge := fun a : Fin count ↦ if (cellSet a).Nonempty then A a else 0
-  have source' (a : Fin count) : WeightedJetBound (J+1) v (cellSet a) (w a) (charge a) := by
-    by_cases hit : (cellSet a).Nonempty
-    · simpa only [charge,if_pos hit] using source a
-    · refine ⟨by simp [charge,hit],?_⟩
-      intro d hd z hz
-      exact (hit ⟨z,hz⟩).elim
-  let localPrice := fun a : Fin count ↦ (physicalMetricMenuProjectionPrice (k := rank a) j (J+1) R₀ R_B
-    menu.domain menu.samples menu.openDomain menu.compact menu.inside menu.metric menu.smooth menu.positive : ℝ)
-  have bill (a : Fin count) : charge a+2^(J+1)*charge a*localPrice a ≤
-      (unit:ℝ)*site.amplitude^(-((prices l).loss:ℝ)*τ)*(L).δ^expo := by
-    by_cases hit : (cellSet a).Nonempty
-    · obtain ⟨z,hz⟩ := hit
-      have dim := (geometry a).rank_le_finrank (buffered a hz)
-      have cap : localPrice a ≤ B := by
-        exact_mod_cast physicalMetricMenuProjectionPrice_le_uniform (k := rank a) j (J+1) R₀ R_B
-          menu.domain menu.samples menu.openDomain menu.compact menu.inside menu.metric menu.smooth menu.positive dim
-      simp only [charge,if_pos (show (cellSet a).Nonempty from ⟨z,hz⟩)]
-      exact (add_le_add_left (mul_le_mul_of_nonneg_left cap (mul_nonneg (by positivity) (source a).1)) _).trans
-        (primitive a ⟨z,hz⟩)
-    · simp only [charge,if_neg hit,mul_zero,zero_mul,add_zero]
-      exact mul_nonneg (mul_nonneg unit.2 (Real.rpow_nonneg site.positive.le _))
-        (Real.rpow_nonneg (Real.rpow_nonneg site.positive.le _) _)
-  exact exists_placed_prescribedSourceRow_meanJets_with_position
+  let solution := BufferedScalarAtlas.prescribedStressMetricMenu (L).atlas g (fun _ : ι ↦ j) anchor parent
+  exact exists_placed_menuSourceRow_meanJets_with_uniform_price
     (q := q) (j := j) (β := β) (basis := basis) (site := site) (phase := phase) (wave := wave)
     (r := r) (m := m) (rates := rates) (raw := raw) (prices := prices) (o := o) (b := b)
     (box := box) (enough := enough) (l := l) (count := count) (slot := slot) (rank := rank)
-    (small := small) (fit := fit) g anchor parent width carry Ω openDomain inside buffered frame strength
-    Δ cG G₀ (fun _ ↦ R_B) (fun _ ↦ R₀) F₀ E₀ geometry smallDelta frameCap w hw rowZero values floor
-    charge source' rowCap stress many bill
+    (small := small) (fit := fit) ⟨solution.1,solution.2.1,solution.2.2.1⟩ R₀ R_B width carry Ω openDomain inside buffered frame strength
+    Δ cG G₀ F₀ E₀ geometry smallDelta frameCap w hw rowZero values floor A source rowCap stress many
 
 /-- Price the two normal mean grades before selecting a state or a grid.
 The uncut material source pays both its value and its metric-kernel projection. -/
-def PhysicalNormalMeanPrices.of_prescribedSourceRows
-    (tensor : S ≃ₗ[ℝ] SymmetricSquare X) (order blockGrade : ℕ) (atlas : BufferedScalarAtlas ι n M)
-    (metric : ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _))
-    (origin : ι → M) (parent : ∀ h, (atlas.chart h).source ⊆ (chartAt X (origin h)).source)
+def PhysicalNormalMeanPrices.of_menuSourceRows
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare X) (order blockGrade : ℕ)
+    (menu : CompactSourceMetricMenu ι S n)
     (α : Fin 2 → Pos) (zeroPrice rowsPrice framePrice strengthPrice sourceUnit sourceLoss : Fin 2 → ℝ≥0)
     (multiplicity : Fin 2 → ℕ) (band : Fin 2) : PhysicalNormalMeanPrices :=
   let N := quarticFeedbackBase blockGrade (nativeGridFeedbackDepth n order) band.castSucc+2+1
-  let menu := (BufferedScalarAtlas.prescribedStressMetricMenu atlas metric (fun _ : ι ↦ tensor) origin parent).1
   let lower : Pos := ⟨(α band:ℝ)/4,div_pos (α band).property (by norm_num)⟩
   let projection := uniformPhysicalMetricMenuProjectionPrice tensor N (rowsPrice band)
     (physicalShapeRieszPrice tensor/(lower:ℝ)) menu.domain menu.samples menu.openDomain menu.compact
@@ -1967,11 +2106,31 @@ def PhysicalNormalMeanPrices.of_prescribedSourceRows
     loss := sourceLoss band
     components := multiplicity band }
 
-section TerminalMeanPrices
-variable (g : ContMDiffRiemannianMetric 𝓘(ℝ,E n) ∞ (E n) (TangentSpace 𝓘(ℝ,E n) : M → Type _))
-  (anchor : ι → M) (parent : ∀ h, (site.atlas.chart h).source ⊆ (chartAt (E n) (anchor h)).source)
+/-- The preferred-frame instance of the two-grade menu purchase. -/
+def PhysicalNormalMeanPrices.of_prescribedSourceRows
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare X) (order blockGrade : ℕ) (atlas : BufferedScalarAtlas ι n M)
+    (metric : ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _))
+    (origin : ι → M) (parent : ∀ h, (atlas.chart h).source ⊆ (chartAt X (origin h)).source)
+    (α : Fin 2 → Pos) (zeroPrice rowsPrice framePrice strengthPrice sourceUnit sourceLoss : Fin 2 → ℝ≥0)
+    (multiplicity : Fin 2 → ℕ) (band : Fin 2) : PhysicalNormalMeanPrices :=
+  PhysicalNormalMeanPrices.of_menuSourceRows tensor order blockGrade
+    (BufferedScalarAtlas.prescribedStressMetricMenu atlas metric (fun _ : ι ↦ tensor) origin parent).1
+    α zeroPrice rowsPrice framePrice strengthPrice sourceUnit sourceLoss multiplicity band
+
+/-- The actual-chart instance of the two-grade menu purchase. -/
+def PhysicalNormalMeanPrices.of_actualSourceRows
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare X) (order blockGrade : ℕ) (atlas : BufferedScalarAtlas ι n M)
+    (metric : ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _))
+    (α : Fin 2 → Pos) (zeroPrice rowsPrice framePrice strengthPrice sourceUnit sourceLoss : Fin 2 → ℝ≥0)
+    (multiplicity : Fin 2 → ℕ) (band : Fin 2) : PhysicalNormalMeanPrices :=
+  PhysicalNormalMeanPrices.of_menuSourceRows tensor order blockGrade
+    (BufferedScalarAtlas.actualChartStressMetricMenu atlas metric (fun _ : ι ↦ tensor)).1
+    α zeroPrice rowsPrice framePrice strengthPrice sourceUnit sourceLoss multiplicity band
+
+section MenuTerminalMeanPrices
+variable (sourceMenu : AtlasSourceMetricMenu site.atlas S)
   (α : Fin 2 → Pos) (Czero R₀ F₀ E₀ sourceUnit sourceLoss : Fin 2 → ℝ≥0) (components : Fin 2 → ℕ)
-local notation "terminalPrices" => PhysicalNormalMeanPrices.of_prescribedSourceRows j r m site.atlas g anchor parent
+local notation "terminalPrices" => PhysicalNormalMeanPrices.of_menuSourceRows j r m sourceMenu.1
   α Czero R₀ F₀ E₀ sourceUnit sourceLoss components
 local notation "purchasedCosts" => raw.withGridNormalMeans site.atlas win r m terminalPrices
 local notation "purchasedParameters" => pricedGridParameters (κ := κ) (q := q) j β basis site.atlas win r m rates purchasedCosts
@@ -1983,7 +2142,7 @@ local notation "materialCharge" => ((sourceUnit l:ℝ)*site.amplitude^(-(sourceL
 include enough in
 /-- Apply the terminal bounds and the full material covector table to the
 purchased book. A single choice gives the stress readings and both field estimates. -/
-theorem exists_placed_prepaid_prescribedSourceRow_meanJets
+theorem exists_placed_prepaid_menuSourceRow_meanJets
     (width : site.exponent = blockExponent r+2*(purchasedParameters).β)
     (carry : ∀ i, tsupport (site.atlas.part i) ⊆ site.window i)
     (Ω : Fin count → Set X) (openDomain : ∀ a, IsOpen (Ω a))
@@ -2001,9 +2160,9 @@ theorem exists_placed_prepaid_prescribedSourceRow_meanJets
       ‖normalRowSynthesis (L).slope (gridFc a) (physicalShapeColumns (frame a) (strength a)) z t‖)
     (source : ∀ a, WeightedJetBound (J+1) v (cellSet a) (w a) materialCharge)
     (many : ∀ c, (Finset.univ.filter (fun a ↦ slot a = c)).card ≤ components l) :
-    let menu := (BufferedScalarAtlas.prescribedStressMetricMenu (L).atlas g (fun _ : ι ↦ j) anchor parent).1
-    let family := fun a : Fin count ↦ physicalSourceRowPrescribedMeanChart L o b (own a) (idx a)
-      g (fun _ : ι ↦ j) anchor parent (Ω a) (openDomain a) (inside a) (buffered a)
+    let menu := sourceMenu.1
+    let family := fun a : Fin count ↦ physicalSourceRowMenuMeanChart L o b (own a) (idx a)
+      sourceMenu j (Ω a) (openDomain a) (inside a) (buffered a)
       (frame a) (strength a) (geometry a)
     let charts := fun a : Fin count ↦ (family a).1
     let cuts := fun a ↦ normalMean_physical_mask_jets L o b (own a) (idx a) (J+1) v small fit
@@ -2065,16 +2224,156 @@ theorem exists_placed_prepaid_prescribedSourceRow_meanJets
     change materialCharge+2^(J+1)*materialCharge*B ≤
       ((sourceUnit l:ℝ)*(1+2^(J+1)*B))*site.amplitude^(-(sourceLoss l:ℝ)*purchasedLossScale)*(L).δ^expo
     exact le_of_eq (by ring)
-  exact exists_placed_prescribedSourceRow_meanJets_with_uniform_price
+  exact exists_placed_menuSourceRow_meanJets_with_uniform_price
     (q := q) (j := j) (β := β) (basis := basis) (site := site) (phase := phase) (wave := wave)
     (r := r) (m := m) (rates := rates) (raw := raw) (prices := terminalPrices)
     (o := o) (b := b) (box := box) (enough := enough) (l := l) (count := count) (slot := slot)
-    (rank := rank) (small := small) (fit := fit) g anchor parent (R₀ l) terminalInverse width carry
+    (rank := rank) (small := small) (fit := fit) sourceMenu (R₀ l) terminalInverse width carry
     Ω openDomain inside buffered frame strength cellΔ cG G₀ (fun _ ↦ F₀ l) (fun _ ↦ E₀ l)
     geom capΔ (fun _ ↦ le_rfl) w hw cellZero zeroValue floor (fun _ ↦ materialCharge) source
     capRows le_rfl many primitive
 
+end MenuTerminalMeanPrices
+
+section TerminalMeanPrices
+variable (g : ContMDiffRiemannianMetric 𝓘(ℝ,E n) ∞ (E n) (TangentSpace 𝓘(ℝ,E n) : M → Type _))
+  (anchor : ι → M) (parent : ∀ h, (site.atlas.chart h).source ⊆ (chartAt (E n) (anchor h)).source)
+  (α : Fin 2 → Pos) (Czero R₀ F₀ E₀ sourceUnit sourceLoss : Fin 2 → ℝ≥0) (components : Fin 2 → ℕ)
+local notation "terminalPrices" => PhysicalNormalMeanPrices.of_prescribedSourceRows j r m site.atlas g anchor parent
+  α Czero R₀ F₀ E₀ sourceUnit sourceLoss components
+local notation "purchasedCosts" => raw.withGridNormalMeans site.atlas win r m terminalPrices
+local notation "purchasedParameters" => pricedGridParameters (κ := κ) (q := q) j β basis site.atlas win r m rates purchasedCosts
+local notation "purchasedLossScale" => ((purchasedParameters).β+(purchasedParameters).η)
+local notation "terminalFloor" => ((α l:ℝ)/4)
+local notation "terminalInverse" => (physicalShapeRieszPrice j/terminalFloor)
+local notation "materialCharge" => ((sourceUnit l:ℝ)*site.amplitude^(-(sourceLoss l:ℝ)*purchasedLossScale)*(L).δ^expo)
+
+include enough in
+/-- Apply the terminal bounds and the full material covector table to the
+purchased book. A single choice gives the stress readings and both field estimates. -/
+theorem exists_placed_prepaid_prescribedSourceRow_meanJets
+    (width : site.exponent = blockExponent r+2*(purchasedParameters).β)
+    (carry : ∀ i, tsupport (site.atlas.part i) ⊆ site.window i)
+    (Ω : Fin count → Set X) (openDomain : ∀ a, IsOpen (Ω a))
+    (inside : ∀ a, Ω a ⊆ ((L).chart (own a)).target) (buffered : ∀ a, cellSet a ⊆ Ω a)
+    (frame : (a : Fin count) → X → E (rank a) →L[ℝ] Y)
+    (strength : (a : Fin count) → X → E (rank a) →L[ℝ] E (rank a))
+    (Δ cG G₀ : Fin count → ℝ)
+    (geometry : ∀ a, PhysicalSourceRowGeometry j (L).slope (gridFc a) (frame a) (strength a)
+      (Ω a) (cellSet a) v (Δ a) (J+1) (cG a) (G₀ a) (R₀ l) terminalInverse (F₀ l) (E₀ l))
+    (smallDelta : ∀ a, Δ a ≤ 1)
+    (w : Fin count → X → StrongDual ℝ S) (hw : ∀ a, ContDiffOn ℝ ∞ (w a) (Ω a))
+    (values : ∀ a t z, z ∈ cellSet a →
+      ‖normalizedNormalShapeRow (L).slope (gridFc a) (physicalShapeColumns (frame a) (strength a) t) z‖ ≤ Czero l)
+    (floor : ∀ a z, z ∈ Ω a → ∀ t : E (rank a), terminalFloor*‖t‖ ≤
+      ‖normalRowSynthesis (L).slope (gridFc a) (physicalShapeColumns (frame a) (strength a)) z t‖)
+    (source : ∀ a, WeightedJetBound (J+1) v (cellSet a) (w a) materialCharge)
+    (many : ∀ c, (Finset.univ.filter (fun a ↦ slot a = c)).card ≤ components l) :
+    let menu := (BufferedScalarAtlas.prescribedStressMetricMenu (L).atlas g (fun _ : ι ↦ j) anchor parent).1
+    let family := fun a : Fin count ↦ physicalSourceRowPrescribedMeanChart L o b (own a) (idx a)
+      g (fun _ : ι ↦ j) anchor parent (Ω a) (openDomain a) (inside a) (buffered a)
+      (frame a) (strength a) (geometry a)
+    let charts := fun a : Fin count ↦ (family a).1
+    let cuts := fun a ↦ normalMean_physical_mask_jets L o b (own a) (idx a) (J+1) v small fit
+      (Ω a) (openDomain a) (inside a)
+    let outside := fun a z (hz : z ∈ Ω a) (out : z ∉ cellSet a) ↦
+      (physicalGridMask_native_germ_off L o b (own a) (idx a) (inside a hz) out).eq_of_nhds
+    let C := fun a ↦ physicalGridNormalMean L o b (own a) (idx a) (charts a)
+      (w a) (hw a) (cuts a).smooth (outside a)
+    let read := fun (a : Fin count) (u t y : X) ↦
+      let ξ := j.symm (symmetricSquareProduct X u t)
+      -(ownerCut a y*(w a y ξ-w a y (metricKernelProjection
+        (menu.metric (own a) ((L).center (own a)+((L).scale:ℝ) • y))
+        (physicalMaterialShapeRow j (L).slope (gridFc a) (frame a) (strength a) y) ξ)))
+    ∃ means : Fin count → QuarticMeanField n M,
+      (∀ a, tsupport (means a).field ⊆ ((L).chart (own a)).symm '' cellSet a ∧
+        (∀ y ∈ Ω a, (means a).field ∘ (((L).chart (own a)).symm : X → M) =ᶠ[𝓝 y] (C a).position) ∧
+        NormalMeanReading (L).G ((L).chart (own a)) (L).slope (means a) (Ω a) (read a) ∧
+        ∀ y ∈ Ω a, ∀ u t : X, quarticPacketComponent ((L).chart (own a)) u t
+          (linearStrain (I := IM) (L).slope (L).G (means a).field) y = read a u t y) ∧
+      MaterialGridMeanJets (q := q) j β basis site phase wave r m rates purchasedCosts l.castSucc means ∧
+      ∀ x : M, (∑ a, ‖(means a).field x‖) ≤
+        (((purchasedCosts).mean l).coefficient:ℝ)*site.amplitude^(-(((purchasedCosts).mean l).loss:ℝ)*purchasedLossScale)*(L).δ^expo := by
+  let solution := BufferedScalarAtlas.prescribedStressMetricMenu site.atlas g (fun _ : ι ↦ j) anchor parent
+  exact exists_placed_prepaid_menuSourceRow_meanJets
+    (q := q) (j := j) (β := β) (basis := basis) (site := site) (phase := phase) (wave := wave)
+    (r := r) (m := m) (rates := rates) (raw := raw) (o := o) (b := b) (box := box)
+    (enough := enough) (l := l) (count := count) (slot := slot) (rank := rank) (small := small) (fit := fit)
+    (sourceMenu := ⟨solution.1,solution.2.1,solution.2.2.1⟩) (α := α) (Czero := Czero) (R₀ := R₀)
+    (F₀ := F₀) (E₀ := E₀) (sourceUnit := sourceUnit) (sourceLoss := sourceLoss) (components := components)
+    width carry Ω openDomain inside buffered frame strength Δ cG G₀ geometry smallDelta w hw values floor source many
+
 end TerminalMeanPrices
+
+section ActualTerminalMeanPrices
+variable (g : ContMDiffRiemannianMetric 𝓘(ℝ,E n) ∞ (E n) (TangentSpace 𝓘(ℝ,E n) : M → Type _))
+  (α : Fin 2 → Pos) (Czero R₀ F₀ E₀ sourceUnit sourceLoss : Fin 2 → ℝ≥0) (components : Fin 2 → ℕ)
+local notation "terminalPrices" => PhysicalNormalMeanPrices.of_actualSourceRows j r m site.atlas g
+  α Czero R₀ F₀ E₀ sourceUnit sourceLoss components
+local notation "purchasedCosts" => raw.withGridNormalMeans site.atlas win r m terminalPrices
+local notation "purchasedParameters" => pricedGridParameters (κ := κ) (q := q) j β basis site.atlas win r m rates purchasedCosts
+local notation "purchasedLossScale" => ((purchasedParameters).β+(purchasedParameters).η)
+local notation "terminalFloor" => ((α l:ℝ)/4)
+local notation "terminalInverse" => (physicalShapeRieszPrice j/terminalFloor)
+local notation "materialCharge" => ((sourceUnit l:ℝ)*site.amplitude^(-(sourceLoss l:ℝ)*purchasedLossScale)*(L).δ^expo)
+
+include enough in
+/-- Place the means on the original atlas with the actual inverse-chart stress metric.
+The same mean fields carry their strain readings and both prepaid estimates. -/
+theorem exists_placed_prepaid_actualSourceRow_meanJets
+    (width : site.exponent = blockExponent r+2*(purchasedParameters).β)
+    (carry : ∀ i, tsupport (site.atlas.part i) ⊆ site.window i)
+    (Ω : Fin count → Set X) (openDomain : ∀ a, IsOpen (Ω a))
+    (inside : ∀ a, Ω a ⊆ ((L).chart (own a)).target) (buffered : ∀ a, cellSet a ⊆ Ω a)
+    (frame : (a : Fin count) → X → E (rank a) →L[ℝ] Y)
+    (strength : (a : Fin count) → X → E (rank a) →L[ℝ] E (rank a))
+    (Δ cG G₀ : Fin count → ℝ)
+    (geometry : ∀ a, PhysicalSourceRowGeometry j (L).slope (gridFc a) (frame a) (strength a)
+      (Ω a) (cellSet a) v (Δ a) (J+1) (cG a) (G₀ a) (R₀ l) terminalInverse (F₀ l) (E₀ l))
+    (smallDelta : ∀ a, Δ a ≤ 1)
+    (w : Fin count → X → StrongDual ℝ S) (hw : ∀ a, ContDiffOn ℝ ∞ (w a) (Ω a))
+    (values : ∀ a t z, z ∈ cellSet a →
+      ‖normalizedNormalShapeRow (L).slope (gridFc a) (physicalShapeColumns (frame a) (strength a) t) z‖ ≤ Czero l)
+    (floor : ∀ a z, z ∈ Ω a → ∀ t : E (rank a), terminalFloor*‖t‖ ≤
+      ‖normalRowSynthesis (L).slope (gridFc a) (physicalShapeColumns (frame a) (strength a)) z t‖)
+    (source : ∀ a, WeightedJetBound (J+1) v (cellSet a) (w a) materialCharge)
+    (many : ∀ c, (Finset.univ.filter (fun a ↦ slot a = c)).card ≤ components l) :
+    let menu := (BufferedScalarAtlas.actualChartStressMetricMenu (L).atlas g (fun _ : ι ↦ j)).1
+    let family := fun a : Fin count ↦ physicalSourceRowActualMeanChart L o b (own a) (idx a)
+      g (fun _ : ι ↦ j) (Ω a) (openDomain a) (inside a) (buffered a)
+      (frame a) (strength a) (geometry a)
+    let charts := fun a : Fin count ↦ (family a).1
+    let cuts := fun a ↦ normalMean_physical_mask_jets L o b (own a) (idx a) (J+1) v small fit
+      (Ω a) (openDomain a) (inside a)
+    let outside := fun a z (hz : z ∈ Ω a) (out : z ∉ cellSet a) ↦
+      (physicalGridMask_native_germ_off L o b (own a) (idx a) (inside a hz) out).eq_of_nhds
+    let C := fun a ↦ physicalGridNormalMean L o b (own a) (idx a) (charts a)
+      (w a) (hw a) (cuts a).smooth (outside a)
+    let read := fun (a : Fin count) (u t y : X) ↦
+      let ξ := j.symm (symmetricSquareProduct X u t)
+      -(ownerCut a y*(w a y ξ-w a y (metricKernelProjection
+        (menu.metric (own a) ((L).center (own a)+((L).scale:ℝ) • y))
+        (physicalMaterialShapeRow j (L).slope (gridFc a) (frame a) (strength a) y) ξ)))
+    ∃ means : Fin count → QuarticMeanField n M,
+      (∀ a, tsupport (means a).field ⊆ ((L).chart (own a)).symm '' cellSet a ∧
+        (∀ y ∈ Ω a, (means a).field ∘ (((L).chart (own a)).symm : X → M) =ᶠ[𝓝 y] (C a).position) ∧
+        NormalMeanReading (L).G ((L).chart (own a)) (L).slope (means a) (Ω a) (read a) ∧
+        ∀ y ∈ Ω a, ∀ u t : X, quarticPacketComponent ((L).chart (own a)) u t
+          (linearStrain (I := IM) (L).slope (L).G (means a).field) y = read a u t y) ∧
+      MaterialGridMeanJets (q := q) j β basis site phase wave r m rates purchasedCosts l.castSucc means ∧
+      ∀ x : M, (∑ a, ‖(means a).field x‖) ≤
+        (((purchasedCosts).mean l).coefficient:ℝ)*site.amplitude^(-(((purchasedCosts).mean l).loss:ℝ)*purchasedLossScale)*(L).δ^expo := by
+  let solution := BufferedScalarAtlas.actualChartStressMetricMenu site.atlas g (fun _ : ι ↦ j)
+  exact exists_placed_prepaid_menuSourceRow_meanJets
+    (q := q) (j := j) (β := β) (basis := basis) (site := site) (phase := phase) (wave := wave)
+    (r := r) (m := m) (rates := rates) (raw := raw) (o := o) (b := b) (box := box)
+    (enough := enough) (l := l) (count := count) (slot := slot) (rank := rank) (small := small) (fit := fit)
+    (sourceMenu := ⟨solution.1,solution.2.1,solution.2.2.1⟩) (α := α) (Czero := Czero) (R₀ := R₀)
+    (F₀ := F₀) (E₀ := E₀) (sourceUnit := sourceUnit) (sourceLoss := sourceLoss) (components := components)
+    width carry Ω openDomain inside buffered frame strength Δ cG G₀ geometry smallDelta w hw values floor source many
+
+end ActualTerminalMeanPrices
+
 
 end Consumer
 #print axioms physicalMixedSite_sourceComparison
@@ -2109,6 +2408,13 @@ end Consumer
 #print axioms physicalGridNormalMean_rowPart_value
 #print axioms physicalGridNormalMean_rowPart_value_sum
 #print axioms exists_placed_physicalGrid_rowPart_meanJets_with_position
+#print axioms AtlasSourceMetricMenu
+#print axioms physicalSourceRowMenuMeanChart
+#print axioms exists_placed_menuSourceRow_meanJets_with_position
+#print axioms exists_placed_menuSourceRow_meanJets_with_uniform_price
+#print axioms PhysicalNormalMeanPrices.of_menuSourceRows
+#print axioms PhysicalNormalMeanPrices.of_actualSourceRows
+#print axioms exists_placed_prepaid_menuSourceRow_meanJets
+#print axioms exists_placed_prepaid_actualSourceRow_meanJets
 end CriticalEmbedding.Convergence
 end
-
