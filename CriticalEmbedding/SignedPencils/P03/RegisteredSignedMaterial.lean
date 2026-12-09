@@ -363,6 +363,91 @@ theorem registered_signed_groups_of_original_material_of_double
   exact registered_signed_groups_of_original_material A j hmaterial x omit hg σ chars hdet hcard
     E₀ mask loss cost hn hcost hmask κ hκ hfloor hone htwo hrank hord hsingle hpair
 
+open scoped MeasureTheory in
+/-- Use the physical character derivatives as the raw label family. At each selected
+mark the masked score floor supplies the label spans, and the rows surviving the
+same deletion give both signs on every nonzero original residual stress. -/
+theorem ae_registered_signed_groups_of_original_material {raw : ℕ} {Z V Slow V₀ : Type*}
+    [NormedAddCommGroup Z] [InnerProductSpace ℝ Z] [FiniteDimensional ℝ Z]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup Slow] [NormedSpace ℝ Slow] [FiniteDimensional ℝ Slow]
+    [NormedAddCommGroup V₀] [NormedSpace ℝ V₀]
+    (c : ℝ) (hc : 0 ≤ c) (hn : measuredSignedGroupThreshold c hc ≤ n)
+    (hJ : (J : ℝ) ≤ c * Real.sqrt (n : ℝ)) (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
+    (anchor : Z →L[ℝ] Y) (hanchor : Function.Surjective anchor)
+    (A : RealChartSpace raw × Slow → Data) (frame : Slow × V → Z →L[ℝ] PencilStressCoordinates n)
+    (read : Slow × V → Cov →L[ℝ] (Fin n → ℝ)) (mask : Slow × V → Label → ℝ)
+    (second : RealChartSpace raw × Slow → V)
+    (hZ : finrank ℝ Z = n+(n-1)) (hY : finrank ℝ Y = n-1) (hmarks : finrank ℝ Slow ≤ n+1+n/20)
+    (O : Set (Slow × V)) (hO : IsOpen O) (hf : ContDiffOn ℝ ∞ frame O) (hr : ContDiffOn ℝ ∞ read O)
+    (hmask : ∀ i, ContDiffOn ℝ ∞ (fun s => mask s i) O)
+    (Ω : Set (RealChartSpace raw × Slow)) (hΩ : IsOpen Ω)
+    (hmaterial : MaterialRankInertia IM g joint basic color count live active name)
+    (point : Slow × V → M) (σ : ∀ s, StrongDual ℝ (TangentSpace IM (point s)) ≃ₗ[ℝ] Cov)
+    (chars : Matrix Label (Fin (n/20)) ℤ)
+    (hdet : ∀ e : Fin (n/20) ↪ Label, ((chars.submatrix e id).map (Int.cast : ℤ → ℝ)).det ≠ 0)
+    (hcard : Fintype.card Label = 4*n)
+    (E₀ : V₀ ≃ₗ[ℝ] PencilStressCoordinates n) (loss cost : ℕ) (hsize : 6400*(cost+1) ≤ n)
+    (hcost : loss^2 ≤ cost*n) (κ : ℝ) (hκ : 0 < κ) :
+    let β := fun s i => σ s (mvfderiv IM
+      (fun y => dotProduct (fun k => (chars i k : ℝ)) (fun k => g (basic k) y)) (point s))
+    let C := fun z : RealChartSpace raw × Slow => registeredResidualCompression (A z) (frame (z.2,second z))
+    (∀ i, ContDiffOn ℝ ∞ (fun s => β s i) O) →
+    (∀ z ∈ Ω, (supportedKernelRightBlock (supportedRankKernelChartOperator anchor hanchor (C z))).IsInvertible) →
+    ContDiffOn ℝ ∞ (fun z => (supportedRankKernelGraph anchor hanchor (C z), second z)) Ω →
+    (∀ z ∈ Ω, Function.Surjective (fderiv ℝ
+      (fun q => (supportedRankKernelGraph anchor hanchor (C (q,z.2)), second (q,z.2))) z.1)) →
+    ∀ᵐ t : RealChartSpace raw, ∀ m₀ : Slow, (t,m₀) ∈ Ω →
+      let z := (t,m₀)
+      let s₀ := (m₀,second z)
+      let row := A z
+      let basis := terminalCovectorBasis row.primal
+      let x := point s₀
+      let W := measuredHeldForms basis row.held
+      let D := measuredHeldResidual basis row.held (row.residual.domRestrict row.held.ker)
+      s₀ ∈ O → read s₀ = basis.equivFun.toContinuousLinearEquiv.toContinuousLinearMap →
+      (frame s₀).range = row.held.ker → ∀ omit : Deletion,
+      (∀ i, MDifferentiableAt IM 𝓘(ℝ,ℝ) (g (basic i)) x) →
+      (Finset.univ.filter (fun i => mask s₀ i = 0)).card ≤ loss →
+      (let jet := fun i => (g (basic i) x, basis.equivFun (σ s₀ (mvfderiv IM (g (basic i)) x)))
+       ∀ L : Finset Label, L.card=(31*n+9)/10 → ∀ v : V₀, row.held (E₀ v)=0 →
+         κ*‖v‖^2 ≤ ∑ i∈L, (mask s₀ i*dotProduct (optionalCharacterRows chars id jet i) (E₀ v))^2) →
+      (∀ u v : Cov, LinearIndependent ℝ ![u,v] → finrank ℝ (doubleStressKernel W u v) ≤ J) →
+      (∀ w : D.ker, w ≠ 0 → 97*n/100 ≤ finrank ℝ (kernelForm W D w).range) →
+      (∀ i, IsMeasuredSquare basis row.held (σ s₀ (mvfderiv IM (g (live omit i)) x))) →
+      (∀ i, ({i} : Finset _) ∉ (active omit).image name →
+        IsMeasuredSquare basis row.held (σ s₀ (mvfderiv IM (g (joint i)) x))) →
+      (∀ i k, i ≠ k → color i=color k → ({i,k} : Finset _) ∉ (active omit).image name →
+        IsMeasuredSquare basis row.held
+          (σ s₀ (mvfderiv IM (g (joint i)) x) + σ s₀ (mvfderiv IM (g (joint k)) x))) →
+      ∃ a : InstalledPencilRows j (row.full j) basis row.held row.residual,
+        a.source=registeredStressCoordinates row.primal j ∧ a.target=row.split ∧ a.heldTensorEntries ∧
+        ∃ hC : Function.Surjective (row.full j), ∀ τ : (row.full j).ker, τ ≠ 0 →
+          RegisteredSignedSheet row j a hC τ 1 (β s₀) (mask s₀) ∧
+          RegisteredSignedSheet row j a hC τ (-1) (β s₀) (mask s₀) := by
+  classical
+  intro β C hβ hpivot hΨ hraw
+  have hall := ae_registered_signed_groups_from_local_residual (b := n/20) (e := (31*n+9)/10)
+    (l := n/20) c hc hn hJ j anchor hanchor A frame read β mask second hZ hY hmarks
+    O hO hf hr hβ hmask Ω hΩ le_rfl hpivot hΨ hraw
+  filter_upwards [hall] with t hchosen
+  intro m₀ hm
+  let z := (t,m₀)
+  let s₀ := (m₀,second z)
+  let row := A z
+  let basis := terminalCovectorBasis row.primal
+  let D := measuredHeldResidual basis row.held (row.residual.domRestrict row.held.ker)
+  change s₀ ∈ O → _
+  intro hs hread hframe omit hg hloss hfloor htwo hrank hord hsingle hpair
+  obtain ⟨hlo,hup,hgen,hcount,herase⟩ := physical_register_signed_inputs hmaterial (point s₀) hg
+    (σ s₀) chars hdet hcard E₀ basis row.held (mask s₀) loss cost hsize hcost hloss κ hκ hfloor
+  refine hchosen m₀ hm hs hread hframe hlo hup hgen hcount (fun L hL _ => herase L hL) htwo hrank ?_
+  intro w hw
+  obtain ⟨hp,hm⟩ := measured_material_stress_inertia hmaterial (point s₀) omit (σ s₀) basis
+    row.held D hord hsingle hpair w hw
+  have hk : n/9 ≤ n/8 := by omega
+  exact ⟨hk.trans hp,hk.trans hm⟩
+
 end OriginalMaterial
 
 end CriticalEmbedding.SignedPencils.P03
