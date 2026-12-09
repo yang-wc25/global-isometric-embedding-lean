@@ -53,14 +53,25 @@ theorem physical_crossing_traces_in_full_jet_reserve (j : S ≃ₗ[ℝ] Symmetri
   let ξ := fun z => chart (1,θ z)
   let b := fun z => realRowsOfChart (r (w z)) (g (w z))
   let T := fun z => nativePhysicalPair j metric e z.1.1 z.1.2 (ξ z) (b z) (Q (w z))
+  let windowAngle := fun z : (J × ℝ) × ℝ => chart (1,0) + affineAngularSlice chart slice (p z)
+  let table := fun (z : (J × ℝ) × ℝ) (i : Fin 2) =>
+    fullShapeJetTable j metric e z.1.1 (windowAngle z) (r z i) (Q z)
+  let leftCol := fun z => rightChartColumns (openedRightTable (fun i => (table z i).1)) (g z)
+  let rightCol := fun z => rightChartColumns (openedRightTable (fun i => (table z i).2)) (g z)
+  let weighted := fun z => sqrtWeightedColumns (phaseImaginaryWeight (H z)) (leftCol z)
+  let windowRate := fun z => spectralRatio (gramCross (weighted z)) (gramDet (weighted z))
   have hang (z : J × ℝ) : chart (1,0) + affineAngularSlice chart slice (p (w z)) = ξ z :=
     affineAngularSlice_add chart slice _
   have col (z : J × ℝ) :=
     opened_fullShapeJetTable_chart j metric z.1.1 z.1.2 e (ξ z) (r (w z)) (Q (w z)) (g (w z))
-  have hU (z : J × ℝ) : (T z).1 = rightChartColumns (openedRightTable
-      (fun i => (fullShapeJetTable j metric e z.1 (ξ z) (r (w z) i) (Q (w z))).1)) (g (w z)) := (col z).1
-  have hF (z : J × ℝ) : (T z).2 = rightChartColumns (openedRightTable
-      (fun i => (fullShapeJetTable j metric e z.1 (ξ z) (r (w z) i) (Q (w z))).2)) (g (w z)) := (col z).2
+  have hU (z : J × ℝ) : (T z).1 = leftCol (w z) := by
+    dsimp only [leftCol, table, windowAngle]
+    rw [hang z]
+    exact (col z).1
+  have hF (z : J × ℝ) : (T z).2 = rightCol (w z) := by
+    dsimp only [rightCol, table, windowAngle]
+    rw [hang z]
+    exact (col z).2
   refine ⟨ρ,k,q,fun jet => τ (jet,s),θ,b,Q ∘ w,H ∘ w,hρ,hk,?_⟩
   intro jet hj
   let y := fun t : ℝ => (jet,t)
@@ -73,7 +84,9 @@ theorem physical_crossing_traces_in_full_jet_reserve (j : S ≃ₗ[ℝ] Symmetri
     exact fixed.prodMk (contDiff_id : ContDiff ℝ ∞ (id : ℝ → ℝ))
   obtain ⟨hon,_,_,hτ,_,_,point,ht,hhit,_,_,hdiv,gauss⟩ :=
     window jet hj s (half_pos hρ) (half_le_self hρ.le)
-  have he : ∀ᶠ t in 𝓝 t₀, t ∈ Icc L R := (isOpen_Ioo.mem_nhds ht).mono (fun _ h => ⟨h.1.le,h.2.le⟩)
+  have he : ∀ᶠ t in 𝓝 t₀, t ∈ Icc L R := by
+    filter_upwards [isOpen_Ioo.mem_nhds ht] with t ht'
+    exact ⟨ht'.1.le,ht'.2.le⟩
   have h₀ := point t₀ ⟨ht.1.le,ht.2.le⟩
   obtain ⟨hangle,hrs,hQs,_,hsg,_,_,hgs,_,_,_,_,_,_,_,_,_,_,hslope,_,_,hguard⟩ := h₀
   have hangle' : ContDiffAt ℝ ∞ (ξ ∘ y) t₀ := by
@@ -85,16 +98,14 @@ theorem physical_crossing_traces_in_full_jet_reserve (j : S ≃ₗ[ℝ] Symmetri
     change (chart.symm (chart (1,0) + affineAngularSlice chart slice (p (w (y t₀))))).2 ∈ U at hguard
     simpa only [hang,ξ,ContinuousLinearEquiv.symm_apply_apply] using hguard
   let rate := fun t => nativePhysicalRatio j metric e jet.1 jet.2 (ξ (y t)) (b (y t)) (Q (wj t)) (H (wj t))
-  let cols := fun t => rightChartColumns (openedRightTable (fun i =>
-    (fullShapeJetTable j metric e jet (ξ (y t)) (r (wj t) i) (Q (wj t))).1)) (g (wj t))
-  have hrate : rate = fun t => let z := sqrtWeightedColumns (phaseImaginaryWeight (H (wj t))) (cols t)
-      spectralRatio (gramCross z) (gramDet z) := by
+  have hrate : rate = fun t => windowRate ((jet,s),t) := by
     funext t
-    change spectralRatio (gramCross (sqrtWeightedColumns _ (T (y t)).1)) (gramDet (sqrtWeightedColumns _ (T (y t)).1)) = _
-    rw [hU]
+    exact congrArg (fun M : Matrix ι (Fin 2) ℂ =>
+      let Z := sqrtWeightedColumns (phaseImaginaryWeight (H ((jet,s),t))) M
+      spectralRatio (gramCross Z) (gramDet Z)) (hU (y t))
   have hslope' : 0 < deriv rate t₀ := by
     rw [hrate]
-    exact hμ.trans (by simpa only [hangj] using hslope)
+    exact lt_trans hμ (show μ < deriv (fun t => windowRate ((jet,s),t)) t₀ from hslope)
   refine ⟨hon,hτ.comp jet (contDiffAt_id.prodMk contDiffAt_const),hθ,hmem,?_,?_,?_,?_,?_⟩
   · simpa only [hangj] using hsg
   · refine ⟨fun i => ⟨realRowsOfChart_continuousAt (r ∘ wj) (g ∘ wj) t₀
@@ -105,29 +116,48 @@ theorem physical_crossing_traces_in_full_jet_reserve (j : S ≃ₗ[ℝ] Symmetri
         (hQs i).continuousAt hws.continuous.continuousAt⟩,hslope',?_⟩
     filter_upwards [he] with t ht
     obtain ⟨_,_,_,hd,_,hr,hQ,_,_,hΩ,_,hdne,_,hH,hHU,hp,hG,_⟩ := point t ht
+    have hdim : finrank ℝ (mixedStressPencil j jet.1 (ξ (y t))).ker = 2 :=
+      (congrArg (fun u : StrongDual ℝ V => finrank ℝ (mixedStressPencil j jet.1 u).ker)
+        (hangj t)).symm.trans hd
     have hb (i) : b (y t) i ∈ (mixedStressPencil j jet.1 (ξ (y t))).ker :=
-      realRowsOfChart_mem _ _ _ (fun i => by simpa only [hangj] using hr i) i
+      realRowsOfChart_mem _ _ _ (fun i => by
+        change mixedStressPencil j jet.1 (ξ (y t)) (r ((jet,s),t) i) = 0
+        rw [← hangj t]
+        exact hr i) i
+    have hleft (i : Fin 2) : Q ((jet,s),t) i ∈ jet.1.ker ∧
+        ∀ v, mixedStressCovector j (ξ (y t)) v (Q ((jet,s),t) i) = 0 := by
+      rw [← hangj t]
+      exact hQ i
     change _ ∧ _ ∧ _ ∧ phaseCompatibilityMatrix (T (y t)).1 (T (y t)).2 = 0 ∧ _
-    refine ⟨by simpa only [hangj] using hd,hb,by simpa only [hangj] using hQ,?_,?_,?_,hH,?_,hp⟩
-    · simpa only [hU,hF,hangj] using hΩ
+    refine ⟨hdim,hb,hleft,?_,?_,?_,hH,?_,hp⟩
+    · rw [hU,hF]
+      exact hΩ
     · change (phaseRowGram (T (y t)).1 (T (y t)).2 0 1).im ≠ 0
       rw [hU,hF]
       intro hz
       apply hdne
-      simpa only [hangj,hz,mul_zero,Complex.ofReal_zero]
+      change (((-4 * (phaseRowGram (leftCol (w (y t))) (rightCol (w (y t))) 0 1).im : ℝ) : ℂ)) = 0
+      rw [hz,mul_zero,Complex.ofReal_zero]
     · change (phaseRowGram (T (y t)).1 (T (y t)).2).PosDef
-      simpa only [hU,hF,hangj] using hG
+      rw [hU,hF]
+      exact hG
     · change H (wj t) * (T (y t)).1 = (T (y t)).2
-      simpa only [hU,hF,hangj] using hHU
+      rw [hU,hF]
+      exact hHU
   · change rate t₀ = quadraticSurd q
     rw [hrate]
-    simpa only [hangj] using hhit
+    exact hhit
   · change OpenedScalarCorrection e (ξ (y t₀)) (H (wj t₀)) (T (y t₀)).1 (T (y t₀)).2
-    simpa only [hU,hF,hangj] using gauss
-  · change ∀ n m : ℕ, _ ≤ |((n:ℝ)+1)*spectralPlus (gramCross (sqrtWeightedColumns _ (T (y t₀)).1)) _ +
-        ((m:ℝ)+1)*spectralMinus (gramCross (sqrtWeightedColumns _ (T (y t₀)).1)) _|
-    rw [hU]
-    simpa only [hangj] using hdiv
+    rw [hU,hF,← hangj t₀]
+    exact gauss
+  · intro n m
+    let Z := sqrtWeightedColumns (phaseImaginaryWeight (H ((jet,s),t₀))) (T (y t₀)).1
+    change k / ((n : ℝ)+1)^2 ≤ |((n : ℝ)+1)*spectralPlus (gramCross Z) (gramDet Z) +
+      ((m : ℝ)+1)*spectralMinus (gramCross Z) (gramDet Z)|
+    have hz : Z = weighted ((jet,s),t₀) :=
+      congrArg (sqrtWeightedColumns (phaseImaginaryWeight (H ((jet,s),t₀)))) (hU (y t₀))
+    rw [hz]
+    exact hdiv n m
 
 end CriticalEmbedding.SignedPencils.P04
 
