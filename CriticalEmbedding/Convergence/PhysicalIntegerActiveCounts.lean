@@ -311,19 +311,19 @@ theorem integerVelocityWords_of_closed_carriers {W : QuarticWeight n M} {table :
 /-- The primary palette comes from the actual atlas placement bodies.
 Several bodies may use the same primary coordinate. Their finite image
 can only reduce the number of distinct coordinates. -/
-def integerObservedPrimaries {N : ℕ} {ι : Type*} (chart : ι → OpenPartialHomeomorph M X) (source : Fin N → ι)
-    (K : Fin N → Set X) (primary : Fin N → κ) (b : ι) (z : X) : Finset κ :=
+def integerObservedPrimaries {N : ℕ} {«ι» : Type*} (chart : «ι» → OpenPartialHomeomorph M X) (source : Fin N → «ι»)
+    (K : Fin N → Set X) (primary : Fin N → κ) (b : «ι») (z : X) : Finset κ :=
   (activeIntegerPacketModes chart source K b z).image primary
 
-theorem integerObservedPrimaries_card {N : ℕ} {ι : Type*} (chart : ι → OpenPartialHomeomorph M X)
-    (source : Fin N → ι) (K : Fin N → Set X) (primary : Fin N → κ) (b : ι) (z : X) :
+theorem integerObservedPrimaries_card {N : ℕ} {«ι» : Type*} (chart : «ι» → OpenPartialHomeomorph M X)
+    (source : Fin N → «ι») (K : Fin N → Set X) (primary : Fin N → κ) (b : «ι») (z : X) :
     (integerObservedPrimaries chart source K primary b z).card ≤ (activeIntegerPacketModes chart source K b z).card :=
   Finset.card_image_le
 
 theorem integerPrimaryVelocity_of_placements {W : QuarticWeight n M} {table : WeightCarrierTable W}
-    (K : LiftedWeightCarriers table Row) {ι : Type*} (chart : ι → OpenPartialHomeomorph M X)
-    (source : Fin W.count → ι) (compact : Fin W.count → Set X) (primary : Fin W.count → κ)
-    (b : ι) (z u : X) (realBody : ∀ j, tsupport (W.realField j) ⊆ (chart (source j)).symm '' compact j)
+    (K : LiftedWeightCarriers table Row) {«ι» : Type*} (chart : «ι» → OpenPartialHomeomorph M X)
+    (source : Fin W.count → «ι») (compact : Fin W.count → Set X) (primary : Fin W.count → κ)
+    (b : «ι») (z u : X) (realBody : ∀ j, tsupport (W.realField j) ⊆ (chart (source j)).symm '' compact j)
     (imagBody : ∀ j, tsupport (W.imagField j) ⊆ (chart (source j)).symm '' compact j)
     (label : ∀ j, K.label j = Finsupp.single (primary j) 1 ∨ K.label j = Finsupp.single (primary j) (-1)) :
     IntegerVelocityWordsAt K (integerObservedPrimaries chart source compact primary b z) 1 (chart b) z u := by
@@ -497,9 +497,9 @@ local notation "X" => E n
 /-- For a finite closed placement family, every slot active in a
 sufficiently small chart neighborhood was already counted at the center.
 This uses the actual carrying bodies, including their boundaries. -/
-theorem exists_primary_patch_at_observation {N : ℕ} {ι : Type*} (chart : ι → OpenPartialHomeomorph M X)
-    (source : Fin N → ι) (K : Fin N → Set X)
-    (closed : ∀ i, IsClosed ((chart (source i)).symm '' K i)) (b : ι) (z : X) (hz : z ∈ (chart b).target) :
+theorem exists_primary_patch_at_observation {N : ℕ} {«ι» : Type*} (chart : «ι» → OpenPartialHomeomorph M X)
+    (source : Fin N → «ι») (K : Fin N → Set X)
+    (closed : ∀ i, IsClosed ((chart (source i)).symm '' K i)) (b : «ι») (z : X) (hz : z ∈ (chart b).target) :
     ∃ O : Set X, IsOpen O ∧ z ∈ O ∧ ∀ w ∈ O,
       activeIntegerPacketModes chart source K b w ⊆ activeIntegerPacketModes chart source K b z := by
   classical
@@ -567,8 +567,8 @@ actual label choices of the two returns are needed. -/
 theorem quartic_velocity_words_of_physical_returns
     {A B C : QuarticWeight n M} {pa : WeightCarrierTable A} {pb : WeightCarrierTable B} {pc : WeightCarrierTable C}
     (ka : LiftedWeightCarriers pa Row) (kb : LiftedWeightCarriers pb Row) (kc : LiftedWeightCarriers pc Row)
-    {ι : Type*} (chart : ι → OpenPartialHomeomorph M X) (source : Fin A.count → ι) (body : Fin A.count → Set X)
-    (primary : Fin A.count → κ) (b : ι) (center : X) (O : Set X)
+    {«ι» : Type*} (chart : «ι» → OpenPartialHomeomorph M X) (source : Fin A.count → «ι») (body : Fin A.count → Set X)
+    (primary : Fin A.count → κ) (b : «ι») (center : X) (O : Set X)
     (near : ∀ w ∈ O, activeIntegerPacketModes chart source body b w ⊆ activeIntegerPacketModes chart source body b center)
     (realBody : ∀ j, tsupport (A.realField j) ⊆ (chart (source j)).symm '' body j)
     (imagBody : ∀ j, tsupport (A.imagField j) ⊆ (chart (source j)).symm '' body j)
@@ -635,14 +635,14 @@ center. The later lower-weight returns use their own true forcing
 characters. Every surviving character of the selected quartic source
 then has a unique paid representative, including its full spatial germ. -/
 theorem exists_quartic_active_patch_price {A : QuarticWeight n M} {pa : WeightCarrierTable A}
-    (ka : LiftedWeightCarriers pa Row) {ι : Type*} (chart : ι → OpenPartialHomeomorph M X)
-    (source : Fin A.count → ι) (body : Fin A.count → Set X) (primary : Fin A.count → κ)
-    (b : ι) (z : X) (hz : z ∈ (chart b).target) (closed : ∀ j, IsClosed ((chart (source j)).symm '' body j))
+    (ka : LiftedWeightCarriers pa Row) {«ι» : Type*} (chart : «ι» → OpenPartialHomeomorph M X)
+    (source : Fin A.count → «ι») (body : Fin A.count → Set X) (primary : Fin A.count → κ)
+    (b : «ι») (z : X) (hz : z ∈ (chart b).target) (closed : ∀ j, IsClosed ((chart (source j)).symm '' body j))
     (realBody : ∀ j, tsupport (A.realField j) ⊆ (chart (source j)).symm '' body j)
     (imagBody : ∀ j, tsupport (A.imagField j) ⊆ (chart (source j)).symm '' body j)
     (label : ∀ j, ka.label j = Finsupp.single (primary j) 1 ∨ ka.label j = Finsupp.single (primary j) (-1))
-    {h scale D overlap loss : ℝ} (hh : 0 < h) (h₁ : h ≤ 1) (hv : 0 < scale) (hD : 0 ≤ D) (ho : 0 ≤ overlap)
-    (many : ((activeIntegerPacketModes chart source body b z).card:ℝ) ≤ D*h^(-overlap)) :
+    {h scale «D» overlap loss : ℝ} (hh : 0 < h) (h₁ : h ≤ 1) (hv : 0 < scale) (hD : 0 ≤ «D») (ho : 0 ≤ overlap)
+    (many : ((activeIntegerPacketModes chart source body b z).card:ℝ) ≤ «D»*h^(-overlap)) :
     let P := integerObservedPrimaries chart source body primary b z
     ∃ O : Set X, IsOpen O ∧ z ∈ O ∧
       ∀ (B C : QuarticWeight n M) (pb : WeightCarrierTable B) (pc : WeightCarrierTable C)
@@ -659,14 +659,14 @@ theorem exists_quartic_active_patch_price {A : QuarticWeight n M} {pa : WeightCa
         ∃! y, y ∈ labels ∧ (x = y ∨ x = -y)) ∧
       (∀ x ∈ labels, x.support ⊆ P ∧ (∑ j ∈ x.support, |(x j : ℝ)|) ≤ 4) ∧
       ∀ fee : Row → ℝ, (∀ x ∈ labels, fee x ≤ B₀*h^(-loss)*scale^(-3*(r:ℝ)/2)) →
-        (∑ x ∈ labels, fee x) ≤ ((1+2*D)^degree*B₀)*h^(-((degree:ℝ)*overlap+loss))*scale^(-3*(r:ℝ)/2) := by
+        (∑ x ∈ labels, fee x) ≤ ((1+2*«D»)^degree*B₀)*h^(-((degree:ℝ)*overlap+loss))*scale^(-3*(r:ℝ)/2) := by
   intro P
   obtain ⟨O,openO,center,patch⟩ := exists_primary_patch_at_observation chart source body closed b z hz
   refine ⟨O,openO,center,?_⟩
   intro B C pb pc kb kc Bsrc Csrc i u v r B₀ hB degree table labels
   obtain ⟨w₁,w₂,w₃⟩ := quartic_velocity_words_of_physical_returns ka kb kc chart source body primary b z O
     patch realBody imagBody label Bsrc Csrc
-  have count : (P.card:ℝ) ≤ D*h^(-overlap) :=
+  have count : (P.card:ℝ) ≤ «D»*h^(-overlap) :=
     (show (P.card:ℝ) ≤ ((activeIntegerPacketModes chart source body b z).card:ℝ) by
       exact_mod_cast integerObservedPrimaries_card chart source body primary b z).trans many
   have book (fee : Row → ℝ) := quartic_integerReturn_active_forcing ka kb kc P O (chart b) u v i w₁ w₂ w₃
