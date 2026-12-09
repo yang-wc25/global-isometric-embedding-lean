@@ -24,17 +24,7 @@ variable (data : Recipe M m k) (bank : InitialColumns M N m k) (F : M → Y)
   (chart : OpenPartialHomeomorph M X) (O : Set X) (J : ℕ)
   (width : Fin m → Installation.FiniteInstallationFamily.Scale) (pulse : Installation.FiniteInstallationFamily.Scale) (slopes : Fin m → ℝ) (pSlope L B a C cap : ℝ)
 
-local notation "d₀" => data.inChart chart
-local notation "b₀" => bank.inChart chart
-local notation "F₀" => (F ∘ (chart.symm : X → M))
-local notation "actual" => realize (n := n) data bank F width slopes pulse pSlope
-local notation "old" => ordinaryPrefix (n := n) d₀ b₀ F₀ width slopes m
-local notation "post" => pulseStep (n := n) d₀ b₀ old pulse pSlope
-local notation "menu" => ordinaryInventory b₀ (fun (j : Fin k) (x : X) => Recipe.weight d₀ j x • InitialColumns.weak b₀ j x)
-
 set_option Elab.async false in
-set_option trace.Elab.inductive true in
-set_option trace.Elab.structure true in
 set_option autoImplicit false in
 /-- These bounds use the unnormalized slope L and error cap of the
 original pulse. The first two fields identify both constitutive maps
@@ -120,25 +110,68 @@ theorem cut_prefix_chart {source : State M N} {representative : State X N}
     source.InChart representative chart sub :=
   ⟨h.map_eq.mono smaller,h.operator_eq.mono smaller⟩
 
+set_option Elab.async false in
+set_option autoImplicit false in
 /-- The native local terminal realization agrees with the actual pulse
 step and the preceding state with its ordinary prefix. -/
-theorem prefixChartReadings_of_realization {P e₀ : ℝ} {r₀ : Installation.FiniteInstallationFamily.Scale} {Ω : ℕ → Set X}
+theorem prefixChartReadings_of_realization {P e₀ : ℝ} {r₀ : Installation.FiniteInstallationFamily.Scale}
+    {Ω : ℕ → Set (CriticalEmbedding.E n)}
     (inDomain : O⊆Ω m)
-    (before : (actual m).InChart (realize (n := n) d₀ b₀ F₀ width slopes pulse pSlope m) chart (Ω m))
-    (after : (actual (m+1)).InChart (realize (n := n) d₀ b₀ F₀ width slopes pulse pSlope (m+1)) chart O)
+    (before : (realize (n := n) data bank F width slopes pulse pSlope m).InChart
+      (realize (n := n) (data.inChart chart) (bank.inChart chart)
+        (F ∘ (chart.symm : CriticalEmbedding.E n → M)) width slopes pulse pSlope m) chart (Ω m))
+    (after : (realize (n := n) data bank F width slopes pulse pSlope (m+1)).InChart
+      (realize (n := n) (data.inChart chart) (bank.inChart chart)
+        (F ∘ (chart.symm : CriticalEmbedding.E n → M)) width slopes pulse pSlope (m+1)) chart O)
     (hslopes : (fun i => L*(width i:ℝ))=slopes)
-    (ordinary : OrdinaryPrefixBound J m d₀ b₀ (fun j x => (d₀).weight j x • (b₀).weak j x)
-      F₀ Ω r₀ width L B a e₀ P)
-    (hshape : JetBudget (J+1) pulse O O (oldError (post).F L (pulseFittedArray d₀ b₀ old pulse pSlope)) cap)
-    (hdf : WeightedJetBound (J+2) pulse O (fderiv ℝ (post).F) C)
-    (hs : ContDiffOn ℝ ∞ (post).F O)
-    (hgap : ∀ y∈O, ‖fderiv ℝ (post).F y-fderiv ℝ (old).F y‖ < (ordinaryReserves B a m).2/6)
-    (hf : ∀ y∈O,fderiv ℝ (post).F y∈FirstJetClass.firstJets
-      (ordinaryReserves B a (m+1)).1 (ordinaryReserves B a (m+1)).2)
-    (hm : ∀ j : Fin m ⊕ (Unit ⊕ Fin k),ContDiffOn ℝ ∞ ((post).read (menu j)) O ∧ WeightedJetBound (J+1) pulse O ((post).read (menu j)) C ∧
-      ∀ y∈O, (post).read (menu j) y∈firstJetNormal (fderiv ℝ (post).F y)) :
-    _root_.CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.PrefixChartReadings
-      data bank F chart O J width pulse slopes pSlope L B a C cap := by
+    (ordinary : let localData := data.inChart chart
+      let localBank := bank.inChart chart
+      OrdinaryPrefixBound J m localData localBank
+        (fun (j : Fin k) (x : CriticalEmbedding.E n) => localData.weight j x • localBank.weak j x)
+        (F ∘ (chart.symm : CriticalEmbedding.E n → M)) Ω r₀ width L B a e₀ P)
+    (hshape : let localData := data.inChart chart
+      let localBank := bank.inChart chart
+      let previous := ordinaryPrefix (n := n) localData localBank
+        (F ∘ (chart.symm : CriticalEmbedding.E n → M)) width slopes m
+      let following := pulseStep (n := n) localData localBank previous pulse pSlope
+      JetBudget (J+1) pulse O O (oldError following.F L
+        (pulseFittedArray localData localBank previous pulse pSlope)) cap)
+    (hdf : let localData := data.inChart chart
+      let localBank := bank.inChart chart
+      let previous := ordinaryPrefix (n := n) localData localBank
+        (F ∘ (chart.symm : CriticalEmbedding.E n → M)) width slopes m
+      let following := pulseStep (n := n) localData localBank previous pulse pSlope
+      WeightedJetBound (J+2) pulse O (fderiv ℝ following.F) C)
+    (hs : let localData := data.inChart chart
+      let localBank := bank.inChart chart
+      let previous := ordinaryPrefix (n := n) localData localBank
+        (F ∘ (chart.symm : CriticalEmbedding.E n → M)) width slopes m
+      let following := pulseStep (n := n) localData localBank previous pulse pSlope
+      ContDiffOn ℝ ∞ following.F O)
+    (hgap : let localData := data.inChart chart
+      let localBank := bank.inChart chart
+      let previous := ordinaryPrefix (n := n) localData localBank
+        (F ∘ (chart.symm : CriticalEmbedding.E n → M)) width slopes m
+      let following := pulseStep (n := n) localData localBank previous pulse pSlope
+      ∀ y∈O, ‖fderiv ℝ following.F y-fderiv ℝ previous.F y‖ < (ordinaryReserves B a m).2/6)
+    (hf : let localData := data.inChart chart
+      let localBank := bank.inChart chart
+      let previous := ordinaryPrefix (n := n) localData localBank
+        (F ∘ (chart.symm : CriticalEmbedding.E n → M)) width slopes m
+      let following := pulseStep (n := n) localData localBank previous pulse pSlope
+      ∀ y∈O, fderiv ℝ following.F y∈FirstJetClass.firstJets
+        (ordinaryReserves B a (m+1)).1 (ordinaryReserves B a (m+1)).2)
+    (hm : let localData := data.inChart chart
+      let localBank := bank.inChart chart
+      let previous := ordinaryPrefix (n := n) localData localBank
+        (F ∘ (chart.symm : CriticalEmbedding.E n → M)) width slopes m
+      let following := pulseStep (n := n) localData localBank previous pulse pSlope
+      let inventory := ordinaryInventory localBank
+        (fun (j : Fin k) (x : CriticalEmbedding.E n) => localData.weight j x • localBank.weak j x)
+      ∀ j : Fin m ⊕ (Unit ⊕ Fin k), ContDiffOn ℝ ∞ (following.read (inventory j)) O ∧
+        WeightedJetBound (J+1) pulse O (following.read (inventory j)) C ∧
+        ∀ y∈O, following.read (inventory j) y∈firstJetNormal (fderiv ℝ following.F y)) :
+    PrefixChartReadings data bank F chart O J width pulse slopes pSlope L B a C cap := by
   refine ⟨?_,?_,?_,hs,hshape,hdf,hgap,hf,hm⟩
   · simpa only [realize,if_pos (le_refl m)] using cut_prefix_chart before inDomain
   · simpa only [realize,if_neg (Nat.not_succ_le_self m)] using after
