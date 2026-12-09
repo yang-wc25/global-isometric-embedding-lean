@@ -50,25 +50,27 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
-  {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+  («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
-  (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+  {lo hi : ℝ} {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
-local notation "G" => (Probe D.atlas → ℝ)
+local notation "G" => (Probe «D».atlas → ℝ)
 local notation "EC" => EnergyColumnSpace Amb
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "KP" => kernelProbe D raw z m ρ θ d ds δ C code ε g
-local notation "Proj" => heldProjection D raw z m ρ θ d ds δ C code ε g
-local notation "sol" => terminalSolvedScalars D raw z m ρ θ ds ε
-local notation "Read" => ambientRead D raw z sf ds
-local notation "Endp" ε' => UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+local notation "Hold" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
+local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
+local notation "Proj" => heldProjection «D» raw z m ρ θ d ds δ C code ε g
+local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
+local notation "Read" => ambientRead «D» raw z sf ds
+local notation "Endp" ε' => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
 
 
 open CategoryTheory
@@ -77,35 +79,36 @@ open scoped Manifold
 local notation "Pulse" => Icc (0:ℝ) 1
 local notation "UnitSlow" => M × Pulse
 local notation "UnitMark" => UnitSlow × Angles
-local notation "UnitModel" => IM.prod (𝓡∂ 1)
+local notation "UnitModel" => ModelWithCorners.prod IM (𝓡∂ 1)
 local notation "HeldIndex" => Fin ((n-2)*(n-1)/2)
 local notation "Label" => Fin (4*n)
 local notation "axis" => fundedTorusAxis n
-local notation "recv" => fundedReceiver D.name
-local notation "Sol" => terminalSolvedScalars D raw z m ρ θ ds ε
-local notation "Detector" => restoredMasterCode z D.name recv (rowCode code)
+local notation "recv" => fundedReceiver «D».name
+local notation "Sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
+local notation "Detector" => restoredMasterCode z «D».name recv (rowCode code)
 
 attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-local notation "MarkModel" => UnitModel.prod 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
-local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
-local notation "Held" => sprayHeld D raw z m ρ θ d ds ε δ C code
-local notation "Row" => sprayRow D raw z sf ds
+local notation "MarkModel" => ModelWithCorners.prod UnitModel 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
+local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
+local notation "Held" => sprayHeld «D» raw z m ρ θ d ds ε δ C code
+local notation "Row" => sprayRow «D» raw z sf ds
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 local notation "ℓ" => sprayLabel n
-local notation "wk" => SmallEndpoint.weak D raw z m ρ sf θ d ds ε δ C code f
+local notation "wk" => SmallEndpoint.weak «D» raw z m ρ sf θ d ds ε δ C code f
 
 local notation "SF" => SymmetricSquare Model
 local notation "HomTo" T:arg => (fun x : M => Old x →L[ℝ] (Bundle.Trivial M T) x)
 
 open MeasureTheory
 
-local notation "Time" ord y => (((y : UnitSlow).1,(sprayPulse lo hi ord y.2).val) : M×ℝ)
-local notation "Coeffs" B ord => (fun (i : Label) (y : UnitSlow) => energyColumnOperator (B (Time ord y) (ℓ i)))
-local notation "Rads" radius ord => (fun (i : Label) (y : UnitSlow) => radius (ℓ i) (Time ord y))
-local notation "Ωat" B radius ord => referenceNormalSprayGlobalFamily (I := IM) f (Prod.fst : UnitSlow → M)
+local notation "Time" ord:arg y:arg =>
+  ((Prod.fst (y : UnitSlow),Subtype.val (sprayPulse lo hi ord (Prod.snd (y : UnitSlow)))) : M×ℝ)
+local notation "Coeffs" B:arg ord:arg => (fun (i : Label) (y : UnitSlow) => energyColumnOperator (B (Time ord y) (ℓ i)))
+local notation "Rads" radius:arg ord:arg => (fun (i : Label) (y : UnitSlow) => radius (ℓ i) (Time ord y))
+local notation "Ωat" B:arg radius:arg ord:arg => referenceNormalSprayGlobalFamily (I := IM) f (Prod.fst : UnitSlow → M)
   (Rads radius ord) (fun _ _ => (1:ℝ)) (Coeffs B ord)
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
 local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
@@ -125,17 +128,17 @@ theorem materialSpray_pullback (ord : lo≤hi) (radius : OldLine n → M×ℝ �
 
 def materialVelocity (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
     (q : Raw) (k : Marks) (l : OldLine n) : Amb :=
-  Ωold radius B q (k.1,k.2.2) (ℓ.symm l)
+  Ωold radius B q (k.1,k.2.2) ((sprayLabel n).symm l)
     (accelerationEnergyCoordinates (fourHarmonicVelocity (markedIntegerAngle (z.oldRows l) k.2.1)))
 
 def materialCompression (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr) (q : Raw) (k : Marks) :
     (Hold k).ker →L[ℝ] Nrm k.1 :=
-  wk (fun i => columnCoordinates (Ωold radius B q (k.1,k.2.2) (ℓ.symm i))) k
+  wk (fun i => columnCoordinates (Ωold radius B q (k.1,k.2.2) ((sprayLabel n).symm i))) k
 
 local notation "Vel" => materialVelocity z (f := f)
-local notation "MC" => materialCompression D raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
-local notation "Pressed" ord v => (Hold (sprayMark ord v)).ker
+local notation "Pressed" ord:arg v:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (sprayMark ord v)))
 
 def materialGraphRead (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
     (μ : ChartSpace → UnitMark) (center : Raw × ChartSpace) (W : Submodule ℝ StressModel)
@@ -184,7 +187,7 @@ structure MaterialKernelPatch (ord : lo≤hi) (radius : OldLine n → M×ℝ →
   submersive : ∀ p∈source,let F := fun q => Graph ord radius B μ center domain compression center_onto (q,p.2)
     HasFDerivAt F (fderiv ℝ F p.1) p.1 ∧ Surjective (fderiv ℝ F p.1)
 
-local notation "Patch" => MaterialKernelPatch D raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 private def angleRow (v : UnitMark) (i : Label) := markedIntegerAngle (z.oldRows (ℓ i)) v.2
 private def phaseZero (_ : Label) (a : Real.Angle) := accelerationEnergyCoordinates (fourHarmonicColumn a)
@@ -192,9 +195,9 @@ private def phaseOne (_ : Label) (a : Real.Angle) := accelerationEnergyCoordinat
 
 private def originalHeldEquiv (ord : lo≤hi) (v : UnitMark) :
     (Held ord v).ker ≃ₗ[ℝ] Pressed ord v :=
-  LinearEquiv.ofEq _ _ (sprayHeld_ker D raw z m ρ θ d ds ε δ C code ord v)
+  LinearEquiv.ofEq _ _ (sprayHeld_ker «D» raw z m ρ θ d ds ε δ C code ord v)
 
-local notation "castHeld" => originalHeldEquiv D raw z m ρ θ d ds ε δ C code
+local notation "castHeld" => originalHeldEquiv «D» raw z m ρ θ d ds ε δ C code
 
 /-- The signed kernel used by the physical atlas transports to the original
 material weak kernel at the very same raw coefficient table. -/
@@ -212,7 +215,7 @@ theorem material_signed_kernel (ord : lo≤hi) (radius : OldLine n → M×ℝ �
   have same (w : (Held ord v).ker) : T w = MC radius B q (sprayMark ord v) (castHeld ord v w) := by
     rw [show T w=∑ i : Label,row v i w.val • A v.1 i (phaseZero i (angleRow z v i)) from
       Stress.Phase1.compression_apply _ _ _ _ _ _ _ _]
-    have h := spray_compression_eq D raw z m ρ sf θ d ds ε δ C code ord v _ (norm q v.1) w
+    have h := spray_compression_eq «D» raw z m ρ sf θ d ds ε δ C code ord v _ (norm q v.1) w
     simpa only [ContinuousLinearMap.sum_apply,ContinuousLinearMap.smulRight_apply,
       ContinuousLinearMap.comp_apply,Submodule.subtypeL_apply] using h
   ext w
@@ -254,10 +257,10 @@ theorem moving_atlas_of_elected_field (ord : lo≤hi) (hn : 2≤n)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sol)
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol)
     (hheld : ∀ k : Marks,Surjective (Hold k)) {κ : ℝ} (hκ : 0<κ)
-    (floor : OriginalOptionalFloor D raw z sf ds m ρ θ d g lo hi δ C code ε κ) :
-    NativeMovingKernelAtlas D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B := by
+    (floor : OriginalOptionalFloor «D» raw z sf ds m ρ θ d g lo hi δ C code ε κ) :
+    NativeMovingKernelAtlas «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B := by
   let A := Coeffs B ord
   let r := Rads radius ord
   have inV (y : UnitSlow) : Time ord y∈V := slab ⟨mem_univ _,(sprayPulse lo hi ord y.2).property⟩
@@ -280,20 +283,20 @@ theorem moving_atlas_of_elected_field (ord : lo≤hi) (hn : 2≤n)
     rwa [eq,LinearMap.range_comp,Submodule.finrank_map_subtype_eq] at old
   have hC (v : UnitMark) : Surjective (∑ i : Label,((Row v i).comp (Held ord v).ker.subtypeL).smulRight
       ((A i v.1).codRestrict (Nrm v.1.1) (hN v.1 i) (sprayTwoReads z v i 0))) := by
-    apply (spray_compression_surjective_iff D raw z m ρ sf θ d ds ε δ C code ord v _ _).mpr
+    apply (spray_compression_surjective_iff «D» raw z m ρ sf θ d ds ε δ C code ord v _ _).mpr
     have old : (fun l => columnCoordinates (A ((sprayLabel n).symm l) v.1))=B (Time ord v.1) := by
       funext l
       simp only [A,Equiv.apply_symm_apply,coordinates_operator]
     rw [old]
     exact epi (sprayMark ord v)
-  obtain ⟨hs,hr⟩ := spray_physical_rows_smooth D raw z m ρ sf θ d ds ε δ C code ord hf hflag hsite hinner hsol
+  obtain ⟨hs,hr⟩ := spray_physical_rows_smooth «D» raw z m ρ sf θ d ds ε δ C code ord hf hflag hsite hinner hsol
   have result := referenceNormalSprayGlobalFamily_physical_bad_projection_null_and_election
     hn (n/20) f href imm r (fun _ _ => (1:ℝ)) A
     (fun i y => hR (ℓ i) (spraySlow ord y)) (fun i => (rad (ℓ i)).comp (spraySlow_smooth (M := M) ord))
     (fun _ => contMDiff_const) hA hN hE (angleRow z) (phaseZero (n := n)) (phaseOne (n := n))
     (fun i => sprayTwoReads_smooth z i 0) (fun i => sprayTwoReads_smooth z i 1) (sprayTwoReads_independent z)
-    (fun _ _ => rfl) hRank (Held ord) Row hs hr (sprayHeld_surjective D raw z m ρ θ d ds ε δ C code ord hheld)
-    (fun v => spray_held_kernel_detects D raw z m ρ sf θ d ds ε δ C code g ord hκ floor v) hC
+    (fun _ _ => rfl) hRank (Held ord) Row hs hr (sprayHeld_surjective «D» raw z m ρ θ d ds ε δ C code ord hheld)
+    (fun v => spray_held_kernel_detects «D» raw z m ρ sf θ d ds ε δ C code g ord hκ floor v) hC
   obtain ⟨allNormal,_,_,_,a,ha,all,atlas,cover,covered,geom,_⟩ := result
   let time (t : ℝ) : Pulse := ⟨(1+Real.sin t)/2,by constructor <;> linarith [Real.neg_one_le_sin t,Real.sin_le_one t]⟩
   let μ (b : ((M×Angles)×M)) (x : ChartSpace) : UnitMark :=
@@ -338,7 +341,7 @@ theorem moving_atlas_of_elected_field (ord : lo≤hi) (hn : 2≤n)
       have lower : 3≤Module.finrank ℝ L.range := rankAt i
       change 3≤Module.finrank ℝ ((Nrm v.1.1).subtype.comp L).range
       rwa [LinearMap.range_comp,Submodule.finrank_map_subtype_eq]
-    · apply (spray_compression_surjective_iff D raw z m ρ sf θ d ds ε δ C code ord v _ (allNormal q v.1)).mp
+    · apply (spray_compression_surjective_iff «D» raw z m ρ sf θ d ds ε δ C code ord v _ (allNormal q v.1)).mp
       intro y
       obtain ⟨w,hw⟩ := onto y
       refine ⟨w,?_⟩
@@ -355,8 +358,8 @@ theorem moving_atlas_of_elected_field (ord : lo≤hi) (hn : 2≤n)
     let undo (x : ChartSpace) := ((trivializationAt SF (fun x : M => Old x) b.val.2).symmL ℝ (foot x).1.1).comp
       I₀.symm.toContinuousLinearMap
     let centerHeld (x : ChartSpace) := H₀.toContinuousLinearMap.comp ((Held ord (foot x)).comp (undo x))
-    let D₀ (i : c) := (centerHeld i.val.val.2).ker
-    let op (i : c) (p : Raw×ChartSpace) : D₀ i →L[ℝ] Nrm (foot i.val.val.2).1.1 :=
+    let «D»₀ (i : c) := (centerHeld i.val.val.2).ker
+    let op (i : c) (p : Raw×ChartSpace) : «D»₀ i →L[ℝ] Nrm (foot i.val.val.2).1.1 :=
       ∑ l : Label,(((Row (foot p.2) l).comp (undo p.2)).comp (J i p.2)).smulRight
         ((Nrm (foot i.val.val.2).1.1).orthogonalProjectionOnto
           (Ωat B radius ord p.1 (foot p.2).1 l (phaseZero l (angleRow z (foot p.2) l))))
@@ -365,7 +368,7 @@ theorem moving_atlas_of_elected_field (ord : lo≤hi) (hn : 2≤n)
       (supportedRankKernelGraph (op i i.val.val) (onto i) (op i p),fun l : Label =>
         (Nrm (foot i.val.val.2).1.1).orthogonalProjectionOnto
           (Ωat B radius ord p.1 (foot p.2).1 l (phaseOne l (angleRow z (foot p.2) l))))
-    have readEq (i : c) : Graph ord radius B foot i.val.val (D₀ i) (op i) (onto i)=read i := by
+    have readEq (i : c) : Graph ord radius B foot i.val.val («D»₀ i) (op i) (onto i)=read i := by
       funext p
       apply Prod.ext
       · rfl
@@ -373,7 +376,7 @@ theorem moving_atlas_of_elected_field (ord : lo≤hi) (hn : 2≤n)
         simp only [materialGraphRead,materialVelocity,Equiv.symm_apply_apply,read,angleRow,phaseOne] <;> rfl
     have make (i : c) : ∃ P : Patch ord radius B foot,P.source=patch i ∧ P.support=U i := by
       obtain ⟨opSmooth,hopen,hcenter,hpivot,hsmooth,hder,hker⟩ := regular i
-      refine ⟨{ domain := D₀ i,center := i.val.val,source := patch i,support := U i,
+      refine ⟨{ domain := «D»₀ i,center := i.val.val,source := patch i,support := U i,
         mem_source := hcenter,open_source := hopen,open_support := (frames i).1,
         within_support := fun p hp => (hDU i hp).2,
         anchor := b.val.2,anchor_model := I₀,anchor_mem := fun _ hx => (hU i hx).2,
@@ -391,7 +394,7 @@ theorem moving_atlas_of_elected_field (ord : lo≤hi) (hn : 2≤n)
         rw [show ((eW i p.2 (hDU i hp).2).toLinearEquiv.trans (castHeld ord (foot p.2))).toLinearMap =
           (castHeld ord (foot p.2)).toLinearMap.comp (eW i p.2 (hDU i hp).2).toLinearMap from rfl,
           ←Submodule.map_map,hker p hp]
-        exact material_signed_kernel D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B allNormal p.1 (foot p.2)
+        exact material_signed_kernel «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B allNormal p.1 (foot p.2)
       · rw [readEq]
         exact hsmooth
       · intro p hp
@@ -414,9 +417,11 @@ theorem materialChartSpace_finrank : Module.finrank ℝ ChartSpace=n+1+n/20 := b
 
 section RawCoordinates
 
-variable {D raw z m ρ sf θ d ds ε δ C code}
-variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
-variable (P : Patch ord radius B μ)
+variable {«D» raw z m ρ sf θ d ds ε δ C code}
+variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
+  {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
+    (M × Icc (0:ℝ) 1) × Torus (n/20)}
+variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
 
 /-- Move a physical closed-slab mark through the coordinates that
 were actually elected, including a chosen lift of either pulse end. -/
@@ -456,20 +461,20 @@ theorem elect_moving_kernel_atlas_from_original_comparison (ord : lo≤hi) (hn :
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (win : NativeExactHeldWindow D raw z m ρ sf θ d ds b g lo hi δ C code) :
+    (win : NativeExactHeldWindow «D» raw z m ρ sf θ d ds b g lo hi δ C code) :
     ∃ η : ℝ,0<η ∧ ∀ ε'∈Ioc 0 η,∃ E : Endp ε',
       ∀ radius : OldLine n → M×ℝ → ℝ,(∀ i,ContMDiff IS 𝓘(ℝ,ℝ) ∞ (radius i)) →
         (∀ i (y : Slo),0<radius i (y.1,y.2.val)) →
         (∀ (y : Slo) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-          (nativeGoodPairArrow D raw z m ρ sf θ d ds δ C code ε' y.1 y.2 E.fourier (fun i => radius i (y.1,y.2.val))))) →
+          (nativeGoodPairArrow «D» raw z m ρ sf θ d ds δ C code ε' y.1 y.2 E.fourier (fun i => radius i (y.1,y.2.val))))) →
         ∃ (V : Set (M×ℝ)) (B : M×ℝ → Arr),IsOpen V ∧ (univ : Set M) ×ˢ Icc lo hi ⊆ V ∧
           ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V ∧
           (∀ y∈V,∀ i,(∀ t,energyColumnOperator (B y i) t∈Nrm y.1) ∧ ‖B y i‖=radius i y) ∧
-          NativePhysicalSprayAt D raw z m ρ sf θ d ds ε' δ C code (f := f) ord radius B ∧
-          NativeMovingKernelAtlas D raw z m ρ sf θ d ds ε' δ C code (f := f) ord radius B := by
+          NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε' δ C code (f := f) ord radius B ∧
+          NativeMovingKernelAtlas «D» raw z m ρ sf θ d ds ε' δ C code (f := f) ord radius B := by
   obtain ⟨η,hη,select⟩ := elect_physical_spray_from_original_comparison (seed := seed) (b := b) (g := g)
     ord hn href imm hf hflag hsite hinner win
-  obtain ⟨a,κ,ha,hκ,floor⟩ := NativeExactHeldWindow.original_optional_floor D raw z sf ds b m ρ θ d g lo hi δ C code win
+  obtain ⟨a,κ,ha,hκ,floor⟩ := NativeExactHeldWindow.original_optional_floor «D» raw z sf ds b m ρ θ d g lo hi δ C code win
   obtain ⟨_,_,a₀,_,ha₀,_,_,_,_,_,works,paid⟩ := win
   refine ⟨min η (min a a₀),lt_min hη (lt_min ha ha₀),?_⟩
   intro ε' he
@@ -482,7 +487,7 @@ theorem elect_moving_kernel_atlas_from_original_comparison (ord : lo≤hi) (hn :
   intro radius rad hr compare
   obtain ⟨V,B,_,op,slab,_,sm,norm,rank,solve,ball⟩ := atE radius rad hr compare
   refine ⟨V,B,op,slab,sm,norm,ball,?_⟩
-  refine moving_atlas_of_elected_field D raw z m ρ sf θ d ds ε' δ C code g ord (by omega) radius B V
+  refine moving_atlas_of_elected_field «D» raw z m ρ sf θ d ds ε' δ C code g ord (by omega) radius B V
     slab sm norm rank ?_ hr rad href imm hf hflag hsite hinner (works ε' hε).1
     (fun v => (hpaid.2.2.2 v).1.1) hκ hflo
   intro v w

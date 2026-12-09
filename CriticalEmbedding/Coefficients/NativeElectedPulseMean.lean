@@ -47,13 +47,15 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
-  {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+  («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
-  (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+  {lo hi : ℝ} {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
 open Installation.FiniteInstallationFamily
@@ -75,18 +77,18 @@ def physicalPulseCoordinate {u v : ℝ} (width : u<v) (p : Icc u v) : Pulse :=
   change u+(v-u)*((p.val-u)/(v-u))=p.val
   field_simp [(sub_pos.mpr width).ne'] <;> ring
 
-variable (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb)
+variable (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → ReferenceAmbient n)
   (fields : ReferencePulseFields (f := f) weight weak)
-local notation "recipe" coupling strength' => originalPulseRecipe D raw z m ρ θ ds coupling strength' weight
-local notation "member" => (fun (i : Fin 4) (x : M) _ => fields.2.2.2.1 i x)
+local notation "recipe" coupling:max strength':max => originalPulseRecipe «D» raw z m ρ θ ds coupling strength' weight
+local notation "member" => (fun (i : Fin 4) (x : M) _ => (And.left (And.right (And.right (And.right fields)))) i x)
 
 /-- Four weak columns on the given first reference immersion determine
 the physical energy even before a second horizontal immersion is chosen. -/
 def materialReferencePulseEnergy (strength : ℝ) (x : M) : ℝ :=
   referencePulseEnergy (recipe ε strength) f weak member x (2*Real.pi)
 
-local notation "energy" coupling strength' =>
-  materialReferencePulseEnergy D raw z m ρ θ ds coupling weight weak fields strength'
+local notation "energy" coupling:max strength':max =>
+  materialReferencePulseEnergy «D» raw z m ρ θ ds coupling weight weak fields strength'
 
 theorem materialReferencePulseEnergy_smooth (strength : ℝ)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) :
@@ -101,28 +103,28 @@ theorem reference_pulse_debit_prices (metric : Reference.Draft.Metric n M)
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf j))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (rangeSite : ∀ j,range (ds j)⊆Icc 0 1)
     (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (win : NativeExactHeldWindow D raw z m ρ sf θ d ds b g lo₄ hi₄ δ C code) :
+    (win : NativeExactHeldWindow «D» raw z m ρ sf θ d ds b g lo₄ hi₄ δ C code) :
     ∃ cap>0,∃ limit>0,∀ ε'∈Ioc 0 limit,
-      ∀ (r : OldLine n → M → ℝ) (ordRatio : Fin D.beforePulse → ℝ) (pRatio tRatio cost : ℝ),
+      ∀ (r : OldLine n → M → ℝ) (ordRatio : Fin «D».beforePulse → ℝ) (pRatio tRatio cost : ℝ),
       0<cost → (∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (r i)) →
-      let Eₚ := materialReferencePulseEnergy D raw z m ρ θ ds ε' weight weak fields cost
-      let H := materialEnergyDebit D raw z m ρ sf θ d ds ε' δ C code r ordRatio pRatio tRatio cost
+      let Eₚ := materialReferencePulseEnergy «D» raw z m ρ θ ds ε' weight weak fields cost
+      let H := materialEnergyDebit «D» raw z m ρ sf θ d ds ε' δ C code r ordRatio pRatio tRatio cost
         (fun _ => 1) Eₚ
       (∀ x,0≤Eₚ x ∧ Eₚ x≤cap) ∧ H.Smooth (n := n) ∧
         ∃ L>0,∀ A : ℝ,Phase1.IsSmoothSymmetricTensor (H.family (n := n) A) ∧
           ∀ x v,|H.family A x v v|≤L*A^2*metric.inner x v v := by
   obtain ⟨cap,hcap,bound⟩ := exists_reference_pulse_energy_cap 4
   obtain ⟨limit,positive,works⟩ := materialEnergyDebit_price_window
-    (b := b) (g := g) (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf)
+    (b := b) (g := g) («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf)
     (θ := θ) (d := d) (ds := ds) (δ := δ) (C := C) (code := code) metric
     hf hflag hsite rangeSite hinner win
   refine ⟨cap,hcap,limit,positive,?_⟩
   intro ε' hε r ordRatio pRatio tRatio cost hcost hr Eₚ H
   constructor
-  · exact bound (originalPulseRecipe D raw z m ρ θ ds ε' cost weight) f weak
+  · exact bound (originalPulseRecipe «D» raw z m ρ θ ds ε' cost weight) f weak
       (fun i x _ => fields.2.2.2.1 i x) (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
   · have smooth : ContMDiff IM 𝓘(ℝ,ℝ) ∞ Eₚ :=
-      materialReferencePulseEnergy_smooth D raw z m ρ θ ds ε' weight weak fields cost href imm
+      materialReferencePulseEnergy_smooth «D» raw z m ρ θ ds ε' weight weak fields cost href imm
     exact works ε' hε r ordRatio pRatio tRatio cost (fun _ => 1) Eₚ hcost hr contMDiff_const smooth
 
 include seed in
@@ -134,13 +136,13 @@ theorem exists_reference_pulse_debit_prices (metric : Reference.Draft.Metric n M
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf j))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (rangeSite : ∀ j,range (ds j)⊆Icc 0 1)
     (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (win : NativeExactHeldWindow D raw z m ρ sf θ d ds b g lo₄ hi₄ δ C code) :
+    (win : NativeExactHeldWindow «D» raw z m ρ sf θ d ds b g lo₄ hi₄ δ C code) :
     ∃ cap>0,∃ (μ : Fin 4 → M → ℝ) (v : Fin 4 → M → Amb)
       (hw : ReferencePulseFields (f := f) μ v),∃ limit>0,∀ ε'∈Ioc 0 limit,
-      ∀ (r : OldLine n → M → ℝ) (ordRatio : Fin D.beforePulse → ℝ) (pRatio tRatio cost : ℝ),
+      ∀ (r : OldLine n → M → ℝ) (ordRatio : Fin «D».beforePulse → ℝ) (pRatio tRatio cost : ℝ),
       0<cost → (∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (r i)) →
-      let Eₚ := materialReferencePulseEnergy D raw z m ρ θ ds ε' μ v hw cost
-      let H := materialEnergyDebit D raw z m ρ sf θ d ds ε' δ C code r ordRatio pRatio tRatio cost
+      let Eₚ := materialReferencePulseEnergy «D» raw z m ρ θ ds ε' μ v hw cost
+      let H := materialEnergyDebit «D» raw z m ρ sf θ d ds ε' δ C code r ordRatio pRatio tRatio cost
         (fun _ => 1) Eₚ
       (∀ x,0≤Eₚ x ∧ Eₚ x≤cap) ∧ H.Smooth (n := n) ∧
         ∃ L>0,∀ A : ℝ,Phase1.IsSmoothSymmetricTensor (H.family (n := n) A) ∧
@@ -148,36 +150,40 @@ theorem exists_reference_pulse_debit_prices (metric : Reference.Draft.Metric n M
   obtain ⟨μ,v,hw⟩ := referencePulse_materials seed
   let fields' : ReferencePulseFields (f := f) μ v := hw
   obtain ⟨cap,positive,rest⟩ := reference_pulse_debit_prices
-    (b := b) (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ) (d := d)
+    (b := b) («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ) (d := d)
     (ds := ds) (δ := δ) (C := C) (code := code) (g := g) μ v fields' metric href imm
     hf hflag hsite rangeSite hinner win
   exact ⟨cap,positive,μ,v,fields',rest⟩
 
 section ActualGraph
 
-variable (r : OldLine n → M → ℝ) (ordinaryRatio : Fin D.beforePulse → ℝ)
+variable (r : OldLine n → M → ℝ) (ordinaryRatio : Fin «D».beforePulse → ℝ)
   (pulseRatio terminalRatio strength : ℝ)
-  (u : M → Amb) (height : M → CriticalEmbedding.E (D.beforePulse+1)) (h₀ : ℝ)
-  (hu : ContMDiff IM 𝓘(ℝ,Amb) ∞ u) (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (D.beforePulse+1)) ∞ height)
-  (hiu : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) u x)) (door : ProjectionDoor (n := n) f u)
-  (widths : Fin D.beforePulse → Scale) (slopes : Fin D.beforePulse → ℝ) (rp : Scale) (up : ℝ)
+  (u : M → ReferenceAmbient n) (height : M → CriticalEmbedding.E («D».beforePulse+1)) (h₀ : ℝ)
+  (hu : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) ∞ u) (hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E («D».beforePulse+1)) ∞ height)
+  (hiu : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) u x)) (door : ProjectionDoor (n := n) f u)
+  (widths : Fin «D».beforePulse → FiniteInstallationFamily.Scale) (slopes : Fin «D».beforePulse → ℝ) (rp : FiniteInstallationFamily.Scale) (up : ℝ)
 
 local notation "data₀" => recipe ε strength
 local notation "graph₀" => Reference.referenceGraph u height h₀
 local notation "cols₀" => actualGraphColumns data₀ f u height h₀ hiu door weak member
 local notation "valid₀" => actualGraphColumns_valid data₀ f u height h₀ hu hh hiu door weak member
-  (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
+  (fun i x => And.right ((And.left (And.right fields)) i x)) (And.left (And.right (And.right (And.right (And.right fields)))))
 local notation "st" => realize (n := n) data₀ cols₀ graph₀ widths slopes rp up
 
-variable (gap : ∀ j≤D.beforePulse,ProjectionDoor (n := n) (st j).F (st (j+1)).F)
+variable (gap : ∀ j≤«D».beforePulse,
+  let data := originalPulseRecipe «D» raw z m ρ θ ds ε strength weight
+  let columns := actualGraphColumns data f u height h₀ hiu door weak (fun i x _ => fields.2.2.2.1 i x)
+  let history := realize (n := n) data columns (Reference.referenceGraph u height h₀) widths slopes rp up
+  ProjectionDoor (n := n) (history j).F (history (j+1)).F)
 
-local notation "prior" => st D.beforePulse
-local notation "carry" => realize_carries data₀ cols₀ graph₀ widths slopes rp up valid₀ gap D.beforePulse
+local notation "prior" => st «D».beforePulse
+local notation "carry" => realize_carries data₀ cols₀ graph₀ widths slopes rp up valid₀ gap «D».beforePulse
 local notation "speed" => incomingPulseMark data₀ cols₀ graph₀ prior valid₀ carry rp
-local notation "width₄" => (materialPulseInterval 4).2.1
+local notation "width₄" => And.left (And.right (materialPulseInterval 4))
 local notation "time₀" => (fun x : M => physicalPulseCoordinate width₄ (speed x))
-local notation "radii₀" => (fun (i : OldLine n) (y : M×ℝ) => r i y.1)
-local notation "debit₀" => materialEnergyDebit D raw z m ρ sf θ d ds ε δ C code r ordinaryRatio
+local notation "radii₀" => (fun (i : OldLine n) (y : M×ℝ) => r i (Prod.fst y))
+local notation "debit₀" => materialEnergyDebit «D» raw z m ρ sf θ d ds ε δ C code r ordinaryRatio
   pulseRatio terminalRatio strength (fun _ => 1) (energy ε strength)
 
 include hu hh gap in
@@ -194,16 +200,16 @@ slice and its slow energy. The estimate carries the very constant
 previously obtained on the reference, for every allowable terminal
 rotation, and is independent of the history's widths. -/
 theorem actualGraph_electedPulseMean (B : M×ℝ → Arr)
-    (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) width₄.le radii₀ B)
+    (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) (le_of_lt width₄) radii₀ B)
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
     (metric : Reference.Draft.Metric n M) (L : ℝ)
-    (price : ∀ A x v,|debit₀.family (n := n) A x v v|≤L*A^2*metric.inner x v v)
+    (price : ∀ A x v,|(debit₀).family (n := n) A x v v|≤L*A^2*metric.inner x v v)
     (q : Raw) :
-    let T := electedFourierTable D raw z m ρ sf θ d ds ε δ C code seed width₄.le radii₀ B spray q time₀
-    (∀ x,sprayPulse lo₄ hi₄ width₄.le (time₀ x)=speed x ∧
+    let T := electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed (le_of_lt width₄) radii₀ B spray q time₀
+    (∀ x,sprayPulse lo₄ hi₄ (le_of_lt width₄) (time₀ x)=speed x ∧
       (speed x).val∈Ioo lo₄ hi₄ ∧
-      debit₀.pulseEnergy x=PulseCompanion.energy (2*Real.pi) (fun t => pulseK data₀ cols₀ prior (x,t))) ∧
-      T.install debit₀=debit₀ ∧ (∀ A x (v w : TangentSpace IM x),T.meanValue debit₀ A x v w=debit₀.family A x v w) ∧
+      (debit₀).pulseEnergy x=PulseCompanion.energy (2*Real.pi) (fun t => pulseK data₀ cols₀ prior (x,t))) ∧
+      T.install debit₀=debit₀ ∧ (∀ A x (v w : TangentSpace IM x),T.meanValue debit₀ A x v w=(debit₀).family A x v w) ∧
         ∀ A x v,|T.meanValue debit₀ A x v v|≤L*A^2*metric.inner x v v := by
   intro T
   constructor
@@ -213,8 +219,8 @@ theorem actualGraph_electedPulseMean (B : M×ℝ → Arr)
     change referencePulseEnergy data₀ f weak member x (2*Real.pi)=_
     exact ((pulseEnergy_from_initial data₀ cols₀ graph₀ prior valid₀ carry x (2*Real.pi)).trans
       (actualGraph_pulse_energy data₀ f u height h₀ hiu door weak member x (2*Real.pi))).symm
-  · exact materialEnergyDebit_transfer_price D raw z m ρ sf θ d ds ε δ C code seed r ordinaryRatio
-      pulseRatio terminalRatio strength (fun _ => 1) (energy ε strength) width₄.le B spray hn hz metric L price q time₀
+  · exact materialEnergyDebit_transfer_price «D» raw z m ρ sf θ d ds ε δ C code seed r ordinaryRatio
+      pulseRatio terminalRatio strength (fun _ => 1) (energy ε strength) (le_of_lt width₄) B spray hn hz metric L price q time₀
 
 end ActualGraph
 
