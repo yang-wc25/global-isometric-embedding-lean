@@ -72,8 +72,10 @@ structure ReferenceCubicMarkRows (n : ℕ) (ref : M → Amb) (π : T → M)
       ∀ᶠ q in 𝓝 0, C (q,x) = valueShape (val q) ∧
         dC (q,x) = heldJet (val q) + residualShapeDerivative j β mask (installedResidualInclusion installed) (vel q)
 
-variable {ref : M → Amb} {π : T → M} {rad χ : I → T → ℝ} {cols : I → T → Cols}
-    {j : S ≃ₗ[ℝ] SymmetricSquare X} {C : Raw × Z → S →L[ℝ] F} {dC : Raw × Z → X →L[ℝ] S →L[ℝ] F} {x : Z}
+variable {ref : M → EuclideanSpace ℝ (Fin N)} {π : T → M} {rad χ : I → T → ℝ}
+    {cols : I → T → D₄ →L[ℝ] EuclideanSpace ℝ (Fin N)} {j : S ≃ₗ[ℝ] SymmetricSquare X}
+    {C : (I → D₄ →L[ℝ] EuclideanSpace ℝ (Fin N)) × Z → S →L[ℝ] F}
+    {dC : (I → D₄ →L[ℝ] EuclideanSpace ℝ (Fin N)) × Z → X →L[ℝ] S →L[ℝ] F} {x : Z}
 
 /-- The same full shape and its stated leading derivative are used in
 every matrix and every pencil equation, for all nearby raw parameters and
