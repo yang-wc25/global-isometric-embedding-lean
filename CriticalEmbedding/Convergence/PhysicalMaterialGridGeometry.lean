@@ -431,8 +431,8 @@ variable [DecidableEq κ] [Fintype J] [DecidableEq J] [NormedAddCommGroup S] [In
 
 /-- The raw word and the registered word of the grid coincide in all
 four material indices. Both finite sets are the actual mask body.
-The last two fields identify the ambient center operator used for A's
-nominal test and its selected kernel basis. -/
+The receipt identifies the ambient center operator used for A's nominal
+test, its selected kernel basis and the constant Riesz metric of the word. -/
 structure MaterialGridWordReceipt (L : Site) (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (β : Module.Basis J ℝ (StrongDual ℝ X)) (u : Module.Basis J ℝ F)
     (R : MixedInverseRates) (C : MaterialGridKernelCosts) (N : ℕ)
@@ -460,6 +460,7 @@ structure MaterialGridWordReceipt (L : Site) (j : S ≃ₗ[ℝ] SymmetricSquare 
   centerColumns : D.kernel.inclusion (nativeGridCenter (o i) b m) =
     (physicalMaterialShapeRow j L.slope (L.G ∘ ((L.chart i).symm : X → M)) source.frame source.strength
       (nativeGridCenter (o i) b m)).ker.subtypeL.comp source.referenceBasis.symm.toContinuousLinearEquiv.toContinuousLinearMap
+  metric : D.H = fun _ ↦ (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv
 
 theorem exists_materialGridWordReceipt (L : Site) (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J ℝ (StrongDual ℝ X))
     (u : Module.Basis J ℝ F) (R : MixedInverseRates) (C : MaterialGridKernelCosts) (N : ℕ)
@@ -478,7 +479,11 @@ theorem exists_materialGridWordReceipt (L : Site) (j : S ≃ₗ[ℝ] SymmetricSq
   have cutoff := physicalGrid_mask_samples L.atlas L.center L.scale o b i m L.smallScale
     (Ω := O) price.inChart
   exact ⟨D,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,cutoff.2.1,cutoff.1,
-    physicalGridSourceBody_inverse_image L o b i m,sample,⟨pad,positive,buffer⟩,price,rfl,cols⟩
+    physicalGridSourceBody_inverse_image L o b i m,sample,⟨pad,positive,buffer⟩,price,rfl,cols,rfl⟩
+
+#print axioms MaterialGridWordReceipt
+#print axioms MaterialGridWordReceipt.mk
+#print axioms exists_materialGridWordReceipt
 
 variable (L : Site) (o : ι → X) (b : Pos) (box : Finset (Fin n → ℤ))
   (enough : ∀ i x, x ∈ tsupport (L.atlas.part i) → gridCardinalStencil (nativeChart (L.chart i) (o i) b x) ⊆ box)
