@@ -1445,6 +1445,102 @@ theorem exists_nativeTaylor_projection_from_columns {ι P J S₀ : Type*} [Finty
     A E₀ _ P₀ (elected.mono inter_subset_left) (restrict inter_subset_left reference)
     (restrict inter_subset_left frozen) (restrict inter_subset_left stress) (restrict inter_subset_right forward)
 
+section ProjectedTaylor
+
+private theorem primaryTaylor_map {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] (L : E →L[ℝ] F) (f : X → E) (Q : ℕ) (z v : X)
+    (reg : ContDiffAt ℝ ∞ f z) :
+    L (frechetTaylor f Q z v) = frechetTaylor (L ∘ f) Q z v := by
+  unfold frechetTaylor
+  rw [map_sum]
+  apply Finset.sum_congr rfl
+  intro k _
+  rw [map_smul,L.iteratedFDeriv_comp_left reg (by simp)]
+  rfl
+
+private theorem primaryTaylor_germ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {f g : X → E} {z : X} (near : f =ᶠ[𝓝 z] g) (Q : ℕ) (v : X) :
+    frechetTaylor f Q z v = frechetTaylor g Q z v := by
+  unfold frechetTaylor
+  exact Finset.sum_congr rfl fun k _ ↦ by rw [(near.iteratedFDeriv ℝ k).eq_of_nhds]
+
+private theorem primaryTaylor_sub {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (f g : X → E) (Q : ℕ) (z v : X) (sf : ContDiffAt ℝ ∞ f z) (sg : ContDiffAt ℝ ∞ g z) :
+    frechetTaylor (f-g) Q z v = frechetTaylor f Q z v-frechetTaylor g Q z v := by
+  unfold frechetTaylor
+  rw [← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro k _
+  rw [iteratedFDeriv_sub_apply (sf.of_le (by simp : (k:ℕ∞ω) ≤ ∞)) (sg.of_le (by simp))]
+  simp only [ContinuousMultilinearMap.sub_apply,smul_sub]
+
+open PrimaryGaussianTransport SignedPencils.P04 NewBatch06 Matrix MvPolynomial in
+/-- The tangent projection of a frozen marked coefficient uses the final plane
+at the actual observation. Its normal component contributes the difference of
+two projections of the same reference at the running point and the observation. -/
+theorem markedReceiverRow_cross_point_projection
+    {Z S τ : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [Fintype τ] {k : ℕ}
+    (basis : Module.Basis τ ℝ S) (σ : S ≃ₗ[ℝ] SymmetricSquare X) (μ α : ℝ)
+    (G : X → Y) (frame : X → E k →L[ℝ] Y) (strength : X → E k →L[ℝ] E k)
+    (Ω : Set Z) (O : Set X) (op : IsOpen O) (phys : PhysicalShapeRowSource μ α G frame strength O)
+    (imm : ∀ x ∈ O, Injective (fderiv ℝ G x))
+    (hf : ContDiffOn ℝ ∞ frame O) (ht : ContDiffOn ℝ ∞ strength O)
+    (normal : ∀ x ∈ O, ∀ v : E k, frame x (strength x v) ∈ (LinearMap.range (fderiv ℝ G x).toLinearMap)ᗮ)
+    (H : Z → Matrix (Fin n) (Fin n) ℂ) (ξ : Z → StrongDual ℝ X)
+    (col : Z → Fin n → MvPolynomial (Fin n) ℂ) (D Q : ℕ)
+    (sH : ∀ a l, ContDiffOn ℝ ∞ (fun p ↦ H p a l) Ω) (sξ : ContDiffOn ℝ ∞ ξ Ω)
+    (symm : ∀ p ∈ Ω, (H p).transpose = H p) (pos : ∀ p ∈ Ω, (phaseImaginaryWeight (H p)).PosDef)
+    (sc : SmoothColumnOn Ω col) (p : Z) (hp : p ∈ Ω) (s : Fin 3) (b : Fin n →₀ ℕ)
+    (im : Bool) (z x : X) (hz : z ∈ O) (hx : x ∈ O) :
+    let read : ℂ →L[ℝ] ℝ := if im then Complex.imCLM else Complex.reCLM
+    let coeff := fun a y ↦ (markedReceiverRow basis σ μ G frame strength H ξ col D a s (p,y)).coeff b
+    let f := fun y ↦ (WithLp.toLp 2 (fun a ↦ read (coeff a y)) : Y)
+    let ν := primaryNormal G f
+    let tangent := f-ν
+    let P := fun y ↦ (LinearMap.range (fderiv ℝ G y).toLinearMap)ᗮ.starProjection
+    let obs := ContinuousLinearMap.id ℝ Y-P x
+    (∀ a : Fin (criticalDim n), frechetTaylor f Q z (x-z) a = read (frechetTaylor (coeff a) Q z (x-z))) ∧
+      obs (frechetTaylor f Q z (x-z)-f x) =
+        obs (frechetTaylor tangent Q z (x-z)-tangent x) +
+          frechetTaylor (fun y ↦ (P y-P x) (ν y)) Q z (x-z) := by
+  intro read coeff f ν tangent P obs
+  have cs (a : Fin (criticalDim n)) : ContDiffOn ℝ ∞ (coeff a) O := by
+    have row := markedReceiverRow_regular basis σ μ α G frame strength H ξ col D Ω O op phys imm hf ht normal
+      sH symm pos sξ sc a s b
+    exact row.comp (contDiffOn_const.prodMk contDiffOn_id) (fun _ hy ↦ ⟨hp,hy⟩)
+  have sf : ContDiffOn ℝ ∞ f O :=
+    (EuclideanSpace.equiv (Fin (criticalDim n)) ℝ).symm.contDiff.comp_contDiffOn
+      (contDiffOn_pi.mpr fun a ↦ read.contDiff.comp_contDiffOn (cs a))
+  have g : ContDiffOn ℝ ∞ G O := fun y hy ↦ (phys.regular y hy).contDiffWithinAt
+  have dg := g.fderiv_of_isOpen op (m:=∞) (by simp)
+  let adj : (X →L[ℝ] Y) ≃ₗᵢ[ℝ] (Y →L[ℝ] X) := ContinuousLinearMap.adjoint
+  have sr := (freeGramRightInverse_contMDiffOn (fderiv ℝ G) dg.contMDiffOn imm).contDiffOn
+  have sn : ContDiffOn ℝ ∞ ν O :=
+    sf.sub (sr.clm_apply ((adj.contDiff.comp_contDiffOn dg).clm_apply sf))
+  have fz := sf.contDiffAt (op.mem_nhds hz)
+  have nz := sn.contDiffAt (op.mem_nhds hz)
+  have fixed (y : X) (hy : y ∈ O) : P y (ν y) = ν y :=
+    Submodule.starProjection_eq_self_iff.mpr (primaryNormal_orthogonal G f y (imm y hy))
+  constructor
+  · intro a
+    let L : Y →L[ℝ] ℝ := EuclideanSpace.proj a
+    exact (primaryTaylor_map L f Q z (x-z) fz).trans
+      (primaryTaylor_map read (coeff a) Q z (x-z) ((cs a).contDiffAt (op.mem_nhds hz))).symm
+  · have same : obs ∘ ν =ᶠ[𝓝 z] (fun y ↦ (P y-P x) (ν y)) := by
+      filter_upwards [op.mem_nhds hz] with y hy
+      change ν y - P x (ν y) = P y (ν y)-P x (ν y)
+      rw [fixed y hy]
+    have cross := (primaryTaylor_map obs ν Q z (x-z) nz).trans (primaryTaylor_germ same Q (x-z))
+    have atObs : obs (ν x) = 0 := by change ν x-P x (ν x)=0; rw [fixed x hx,sub_self]
+    rw [←cross,show frechetTaylor tangent Q z (x-z) = _ from primaryTaylor_sub f ν Q z (x-z) fz nz]
+    change obs (frechetTaylor f Q z (x-z)-f x) =
+      obs ((frechetTaylor f Q z (x-z)-frechetTaylor ν Q z (x-z))-(f x-ν x)) + obs (frechetTaylor ν Q z (x-z))
+    simp only [map_sub,atObs]
+    abel
+
+end ProjectedTaylor
+
 private theorem primary_undo_rotation (θ a b p q g h : ℝ)
     (frame : Complex.exp (-((θ:ℝ):ℂ)*Complex.I)*((a:ℂ)+Complex.I*(b:ℂ)) =
       (p:ℂ)+Complex.I*(q:ℂ)+Complex.I*((g:ℂ)+Complex.I*(h:ℂ))) :
@@ -2338,6 +2434,123 @@ theorem exists_uniform_slope_markedReceiver_cut_position_jet
   simp only [Complex.real_smul]
   ring
 
+/-- For a covector synthesized in the actual normal space at each receiver,
+the divided mixed strain reads the canonical Riesz projection at that same
+point. The covector may include a nonconstant cutoff. -/
+theorem normalSynthesisMap_divided_strain (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (μ α : ℝ) (nonzero : μ ≠ 0) (G : X → Y)
+    (frame : X → Nm →L[ℝ] Y) (strength : X → Nm →L[ℝ] Nm) {Ω : Set X}
+    (op : IsOpen Ω) (source : PhysicalShapeRowSource μ α G frame strength Ω)
+    (imm : ∀ x ∈ Ω, Injective (fderiv ℝ G x))
+    (hf : ContDiffOn ℝ ∞ frame Ω) (hs : ContDiffOn ℝ ∞ strength Ω)
+    (normal : ∀ x ∈ Ω, ∀ v : Nm, frame x (strength x v) ∈ (LinearMap.range (fderiv ℝ G x).toLinearMap)ᗮ)
+    (T : X → StrongDual ℝ S) (hT : ContDiffOn ℝ ∞ T Ω) (x : X) (hx : x ∈ Ω) (u v : X) :
+    let B := physicalMaterialShapeRow j μ G frame strength
+    let R := fun z ↦ metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv (B z)
+    let ν := fun z ↦ normalSynthesisMap j μ G frame strength z (T z)
+    μ⁻¹ * incrementsCoordinateMetricVariation G ν x u v =
+      -2 * T x (R x (B x (j.symm (symmetricSquareProduct X u v)))) := by
+  intro B R ν
+  let e := fun z ↦ (T z).comp (R z)
+  let sharp := (InnerProductSpace.toDual ℝ Nm).symm.toContinuousLinearEquiv.toContinuousLinearMap
+  have g : ContDiffOn ℝ ∞ G Ω := fun z hz ↦ (source.regular z hz).contDiffWithinAt
+  have sb : ContDiffOn ℝ ∞ B Ω := by
+    apply physicalMaterialShapeRow_smooth j μ G frame strength
+    intro i
+    apply contDiffOn_infty.mpr
+    intro d
+    exact CriticalEmbedding.NewBatch09.contDiffOn_normalizedNormalShapeRow μ G _ op d
+      (g.of_le (by simp)) ((hf.clm_apply (hs.clm_apply contDiffOn_const)).of_le (by simp))
+      (fun z hz ↦ normal z hz _)
+  have sr : ContDiffOn ℝ ∞ R Ω :=
+    (contMDiffOn_metricRowRightInverse (fun _ ↦ (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv)
+      B contMDiffOn_const sb.contMDiffOn (fun _ _ w hw ↦ real_inner_self_pos.mpr hw) (source.material_onto j)).contDiffOn
+  have sn : ContDiffOn ℝ ∞ ν Ω :=
+    hf.clm_apply (hs.clm_apply (sharp.contDiff.comp_contDiffOn (hT.clm_comp sr)))
+  have lower (z : X) (hz : z ∈ Ω) : primaryLowered G ν z = 0 := by
+    have h := normal z hz (sharp (e z))
+    rw [ContinuousLinearMap.orthogonal_range] at h
+    exact h
+  have dz (a : X) : fderiv ℝ (fun z ↦ inner ℝ (fderiv ℝ G z a) (ν z)) x = 0 := by
+    have hz : (fun z ↦ inner ℝ (fderiv ℝ G z a) (ν z)) =ᶠ[𝓝 x] fun _ ↦ (0 : ℝ) := by
+      filter_upwards [op.mem_nhds hx] with z hz
+      calc
+        _ = inner ℝ (primaryLowered G ν z) a :=
+          (real_inner_comm _ _).trans ((fderiv ℝ G z).adjoint_inner_left a (ν z)).symm
+        _ = 0 := by rw [lower z hz,inner_zero_left]
+    rw [hz.fderiv_eq]
+    simp
+  have projection : primaryNormal G ν x = ν x := by
+    simp [primaryNormal,lower x hx]
+  let t := j.symm (symmetricSquareProduct X u v)
+  let K := (frame x).comp (strength x)
+  have read : B x t = μ⁻¹ • K.adjoint (primaryNormalHessian G x u v) :=
+    physicalMaterialShapeRow_read j μ G frame strength (source.regular x hx) u v
+  have pair : inner ℝ (primaryNormalHessian G x u v) (ν x) = μ * e x (B x t) := by
+    calc
+      _ = inner ℝ (K.adjoint (primaryNormalHessian G x u v)) (sharp (e x)) :=
+        (K.adjoint_inner_left _ _).symm
+      _ = e x (K.adjoint (primaryNormalHessian G x u v)) :=
+        (real_inner_comm _ _).trans InnerProductSpace.toDual_symm_apply
+      _ = _ := by rw [read,map_smul,smul_eq_mul,← mul_assoc,mul_inv_cancel₀ nonzero,one_mul]
+  rw [primary_metric_lc_normal G ν x u v ((source.regular x hx).of_le (by simp))
+    (imm x hx) ((sn.contDiffAt (op.mem_nhds hx)).differentiableAt (by simp))]
+  unfold primaryLCPair primaryIIPair
+  rw [dz v,dz u,lower x hx,projection,pair]
+  simp only [ContinuousLinearMap.zero_apply,inner_zero_right,mul_zero,add_zero,sub_zero,zero_add]
+  change μ⁻¹ * (-2 * (μ * T x (R x (B x t)))) = -2 * T x (R x (B x t))
+  field_simp [nonzero] <;> ring
+
+/-- The variation of the true normal projection on an actual tangent
+vector is the negative full second fundamental form. This identifies
+the geometric derivative needed when the Taylor center and receiver differ. -/
+theorem native_normal_projection_derivative_tangent (G : X → Y) {Ω : Set X} (op : IsOpen Ω)
+    (reg : ContDiffOn ℝ ∞ G Ω) (imm : ∀ z ∈ Ω, Injective (fderiv ℝ G z))
+    (x : X) (hx : x ∈ Ω) (u v : X) :
+    let P := fun z ↦ (LinearMap.range (fderiv ℝ G z).toLinearMap)ᗮ.starProjection
+    fderiv ℝ P x u (fderiv ℝ G x v) = -primaryNormalHessian G x u v := by
+  intro P
+  let A := fderiv ℝ G
+  let R := fun z ↦ freeGramRightInverse (A z)
+  let adj : (X →L[ℝ] Y) ≃ₗᵢ[ℝ] (Y →L[ℝ] X) := ContinuousLinearMap.adjoint
+  have sa : ContDiffOn ℝ ∞ A Ω := reg.fderiv_of_isOpen op (m:=∞) (by simp)
+  have sr : ContDiffOn ℝ ∞ R Ω := (freeGramRightInverse_contMDiffOn A sa.contMDiffOn imm).contDiffOn
+  have sadj : ContDiffOn ℝ ∞ (fun z ↦ (A z).adjoint) Ω := adj.contDiff.comp_contDiffOn sa
+  have gram : ContDiffOn ℝ ∞ (fun z ↦ ContinuousLinearMap.id ℝ Y - (R z).comp (A z).adjoint) Ω :=
+    contDiffOn_const.sub (sr.clm_comp sadj)
+  have sp : ContDiffOn ℝ ∞ P Ω := by
+    apply gram.congr
+    intro z hz
+    apply ContinuousLinearMap.ext
+    intro b
+    let t := R z ((A z).adjoint b)
+    have mem : t ∈ LinearMap.range (A z).toLinearMap := ⟨_,rfl⟩
+    have killed : P z t = 0 := by
+      change (LinearMap.range (A z).toLinearMap)ᗮ.starProjection t = 0
+      rw [Submodule.starProjection_orthogonal_val,Submodule.starProjection_eq_self_iff.mpr mem,sub_self]
+    have perp : b-t ∈ (LinearMap.range (A z).toLinearMap)ᗮ :=
+      primaryNormal_orthogonal G (fun _ ↦ b) z (imm z hz)
+    have fixed : P z (b-t) = b-t := Submodule.starProjection_eq_self_iff.mpr perp
+    rw [map_sub,killed,sub_zero] at fixed
+    exact fixed
+  have da := (sa.contDiffAt (op.mem_nhds hx)).differentiableAt (by simp)
+  have dp := (sp.contDiffAt (op.mem_nhds hx)).differentiableAt (by simp)
+  have b : DifferentiableAt ℝ (fun z ↦ A z v) x := da.clm_apply (differentiableAt_const v)
+  have tangent : (fun z ↦ P z (A z v)) = fun _ ↦ (0 : Y) := by
+    funext z
+    change (LinearMap.range (A z).toLinearMap)ᗮ.starProjection (A z v) = 0
+    have mem : A z v ∈ LinearMap.range (A z).toLinearMap := ⟨v,rfl⟩
+    rw [Submodule.starProjection_orthogonal_val,Submodule.starProjection_eq_self_iff.mpr mem,sub_self]
+  have derivative : fderiv ℝ (fun z ↦ P z (A z v)) x u =
+      P x (fderiv ℝ A x u v) + fderiv ℝ P x u (A x v) := by
+    rw [fderiv_clm_apply dp b, fderiv_clm_apply da (differentiableAt_const v)]
+    simp
+  rw [tangent] at derivative
+  change fderiv ℝ P x u (A x v) = -(P x (fderiv ℝ A x u v))
+  apply eq_neg_iff_add_eq_zero.mpr
+  rw [add_comm]
+  simpa using derivative.symm
+
 end PhysicalSlope
 
 #print axioms metricRowRightInverse_scalar
@@ -2347,6 +2560,8 @@ end PhysicalSlope
 #print axioms native_receiver_minus_frozen_scalar
 #print axioms PhysicalShapeRowSource.unit_slope
 #print axioms exists_uniform_slope_markedReceiver_cut_position_jet
+#print axioms normalSynthesisMap_divided_strain
+#print axioms native_normal_projection_derivative_tangent
 
 
 end CriticalEmbedding.Convergence

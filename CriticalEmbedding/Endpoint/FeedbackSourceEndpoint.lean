@@ -191,11 +191,11 @@ end Tail
 
 section Reached
 
-variable {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {orders : ℕ → ℕ}
-  {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1} {g : MetricData} {Fstar : M → V}
-  {μ L α ρ h : ℝ} {hp : 0 < h} {hsmall : h < 1} {hρ : 0 < ρ} {analytic β : ℕ → ℝ}
-
 theorem EndpointCorrectionOrderReader.on_reached
+    {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {orders : ℕ → ℕ}
+    {c : ι → E n} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1}
+    {g : Reference.Draft.Metric n M} {Fstar : M → E (criticalDim n)}
+    {μ L α ρ h : ℝ} {hp : 0 < h} {hsmall : h < 1} {hρ : 0 < ρ} {analytic β : ℕ → ℝ}
     (reader : EndpointCorrectionOrderReader A B orders c s hs g Fstar μ L α h analytic ρ hρ)
     {record : ℕ → State → State → Prop} {r : ℕ} {p : State}
     (chain : (finiteExitSystem A c s hs B.block g Fstar ((s : ℝ)*μ) β

@@ -8,6 +8,7 @@ import CriticalEmbedding.Coefficients.BasicRestrictionElection
 import CriticalEmbedding.Coefficients.ComplexPrefixFrame
 import CriticalEmbedding.Coefficients.NativeEmbeddedMetricStart
 import CriticalEmbedding.Reference.CriticalSeed
+import CriticalEmbedding.Reference.C1Realization
 import CriticalEmbedding.Reference.H2Approximation
 import CriticalEmbedding.Convergence.PhysicalInitialClass
 
@@ -1231,12 +1232,12 @@ local notation "lowerₚ" => materialPulseLower 4
 local notation "upperₚ" => materialPulseUpper 4
 local notation "Rnormal" => Fin ((2*n-1)-n)
 
-local notation "GroupedNativeComponentExit" inventory:arg bounds:arg =>
+local notation "GroupedNativeComponentExitAt" inventory:arg dimBound:arg protectedHeight:arg chord:arg gap:arg bounds:arg =>
     ∃ (Tg : NativeCompactMarkAtlas (inventory).atlas n lowerₚ upperₚ)
       (ag : BufferedScalarAtlas Tg.ids n M) (unitCut : ∀ i y, |ag.cutoff i y| ≤ 1),
     ∃ (L₀ α₀ guard : ℝ) (hg : 0 < guard), 0 < L₀ ∧ 0 < α₀ ∧
       guard ≤ ((exists_uniform_waveform_priced_evaluator g g ag unitCut).choose_spec.2
-        (criticalHeightReadout n h₇) (half_pos (bounds).1) (half_pos (bounds).2.1)).choose ∧
+        (criticalHeightReadout n dimBound) (half_pos (bounds).1) (half_pos (bounds).2.1)).choose ∧
     ∃ blocks : PhysicalTransferBlocks ag,
       (ObservedQuarticBlockPrices blocks (fun r ↦ quarticBlockComparisonPrice
         (Convergence.Checks.outputGrade (blockExponent (r+1))) (K r) (fee r)) (fun r ↦ quarticBlockVelocityPrice (K r)) ∧
@@ -1249,7 +1250,7 @@ local notation "GroupedNativeComponentExit" inventory:arg bounds:arg =>
       let depth := nativeGridFeedbackDepth n
       ∃ (F : M → CriticalEmbedding.E (criticalDim n)) (smooth : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ F)
         (e : Scale) (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
-        (I : FiniteInstallationTo g (fun x ↦ s • height x) (criticalHeightReadout n h₇) F (cb/2) (db/4)),
+        (I : FiniteInstallationTo g protectedHeight (criticalHeightReadout n dimBound) F (chord/2) (gap/4)),
         2 ≤ I.K ∧ ∀ c : Tg.ids → Model, ∃ narrow : (e:ℝ) ≤ 1, ∃ (budget : ℕ → ℝ) (rowPrice : ℝ),
           (∀ r, 0 < budget r ∧ budget r ≤ analytic r) ∧ budget 0 = analytic 0 ∧
           installedQuarticAmplitude ag blocks budget guard hg = h ∧ 0 ≤ rowPrice ∧
@@ -1261,6 +1262,9 @@ local notation "GroupedNativeComponentExit" inventory:arg bounds:arg =>
             sampling guard hg h spec.1 spec.2.1 L₀ α₀ rowPrice →
             UniformFeedbackPhysicalSeries ag blocks (allQuarticOrders blocks depth) g F μ c e narrow K fee budget
               (fun r ↦ (sampling r).β) guard hg h spec.1 spec.2.1 L₀ α₀ rowPrice)
+
+local notation "GroupedNativeComponentExit" inventory:arg bounds:arg =>
+  GroupedNativeComponentExitAt inventory h₇ (fun x ↦ s • height x) cb db bounds
 
 include rawSmooth hh requestedJ in
 /-- The grouped sectors supply their own unit cutoff and physical readers.
@@ -1411,6 +1415,47 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_buffered_fiber_compon
   exact install ε ⟨hε.1,hε.2.le⟩ firsts solved debits program
 
 #print axioms CriticalEmbedding.Endpoint.absoluteEndpoint_buffered_fiber_components
+
+include requestedJ in
+/-- On the original metric, the horizontal immersion gives the exact C¹
+realization of the reserved metric. The resulting smooth approximation
+supplies the material and its full-measure code region for the grouped run. -/
+theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_components
+    (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n)
+    (horizontal : Reference.Draft.horizontalStart n M) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let distance := fun x y : M ↦ (riemannianEDist IM x y).toReal
+    ∃ (h7 : 7 ≤ n) (heightMap : M → CriticalEmbedding.E Q) (scale : ℝ), 0 < scale ∧
+    ∃ (chord gap : ℝ) (bounds : Reference.Draft.heightMargins (fun x ↦ scale • heightMap x) distance chord gap),
+    ∃ (hpos : 0 < n) (inventory : NativeInventory IM M n hpos),
+      GroupedNativeComponentExitAt inventory h7 (fun x ↦ scale • heightMap x) chord gap bounds := by
+  classical
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+  let distance := fun x y : M ↦ (riemannianEDist IM x y).toReal
+  have hlarge : exactNativeGroupThreshold ≤ n := (le_max_left _ _).trans dimension
+  have hg : max originalFourThreshold physicalSchurThreshold ≤ n := (le_max_right _ _).trans dimension
+  have h7 : 7 ≤ n := (show 7 ≤ 6400*(2048+1) by decide).trans ((le_max_right _ _).trans ((le_max_left _ _).trans hg))
+  obtain ⟨b₀,smoothHeight,_,scale,posScale,reserved,chord,gap,_,_,bounds,elect⟩ :=
+    elected_buffered_gaussian_graphs_for_original_metric hg g (fun _ ↦ univ) (fun _ ↦ Filter.univ_mem) (fun _ ↦ 0)
+  let inclusion := verticalHeightInclusion (Phase1Check.reference_inventory n h7).2.2.1
+  let heightMap := inclusion ∘ b₀
+  have hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ heightMap :=
+    inclusion.toContinuousLinearMap.contMDiff.comp smoothHeight
+  obtain ⟨lim,exactMetric,contract⟩ := Reference.exists_c1_reference_of_horizontalStart (by omega) reserved horizontal
+  obtain ⟨P,a,_,_,smooth,imm,_,_,material⟩ := elect lim exactMetric contract
+  obtain ⟨seed,weight,weak,fields,r,_,hpos,inventory,_,C,_,_,old,_,bank,_,library,w,t,_,_,atRegion⟩ := material
+  have room : 0 < volume (univ : Set (Fin ((inventory.beforePulse+1)*colors n) → ℝ)) :=
+    isOpen_univ.measure_pos volume Set.univ_nonempty
+  refine ⟨h7,heightMap,scale,posScale,chord,gap,bounds,hpos,inventory,?_⟩
+  exact Endpoint.absoluteEndpoint_buffered_fiber_components (κ:=κ)
+    (K:=K) (fee:=fee) (sampling:=sampling) (requestedJ:=requestedJ) («D»:=inventory)
+    (seed:=seed) (C:=C) (weight:=weight) (weak:=weak) (fields:=fields) (g:=g) (g₀:=reserved)
+    (h₇:=h7) (height:=heightMap) (s:=scale) (dist:=distance) (cb:=chord) (db:=gap) (lim:=lim) (hh:=hh)
+    (hlarge:=hlarge) (b:=_) (refSmooth:=smooth) (refImm:=imm) (r:=r) (Nmin:=fun _ ↦ 0)
+    (f₀:=fun _ _ ↦ 0) (hf₀:=fun _ ↦ contMDiff_const) (t:=t) (old:=old) (bank:=bank)
+    (library:=library) (w:=w) (region:=univ) (fiber:=atRegion univ room) (margins:=bounds) rfl
+
+#print axioms CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_components
 
 end GroupedInstallation
 
