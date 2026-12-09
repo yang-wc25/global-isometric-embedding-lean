@@ -222,10 +222,10 @@ theorem extend_layer (c : J → ι) (P Q : Finset J → Prop) (inc : ∀ s,P s �
   · subst t
     rfl
   by_cases h : P t
-  · rw [prev t h,prev s (down s t st h)]
-    exact old.agree s t _ _ st w
+  · rw [prev t h ht,prev s (down s t st h) hs]
+    exact old.agree s t (down s t st h) h st w
   · have proper : s⊂t := lt_of_le_of_ne st eq
-    rw [show g t ht=(newCell t ht h).choose from dif_neg h,prev s (ready t ht h s proper)]
+    rw [show g t ht=(newCell t ht h).choose from dif_neg h,prev s (ready t ht h s proper) hs]
     exact (newCell t ht h).choose_spec s proper w
 
 /-- Fill an entire finite-dimensional colorful complex relative to a given
