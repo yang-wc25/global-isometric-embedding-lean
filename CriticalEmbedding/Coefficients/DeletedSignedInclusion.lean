@@ -1,5 +1,4 @@
-import CriticalEmbedding.Coefficients.MarkedDeletionTracks
-import CriticalEmbedding.Coefficients.EquatorialSignedHomology
+import CriticalEmbedding.Coefficients.SignedSubspaceChains
 
 /-! Naturality of deletion on signed chains for the given inclusion of
 topological spaces. The undeleted homotopy is used only in the bottom
