@@ -4346,6 +4346,92 @@ local notation "analyticCapₜ" => (fun (A : BufferedScalarAtlas ι n M) (win : 
   commonMaterialGridCap (κ := κ) (q := q) j β u (fun i ↦ (terminalBooksₜ T i).1)
     (fun i ↦ (terminalBooksₜ T i).2) T.bills A win r (topOrderₜ r T))
 
+/-- Pay the quartic return of the installed endpoint on its chosen blocks.
+The common-grid cap and the installed amplitude are enforced on every
+state requested by the finite exit system. -/
+theorem quarticReturnAvailable_of_terminal_material_on_blocks
+    (A : BufferedScalarAtlas ι n M) (windows : MixedPriceGeometry A)
+    (carry : ∀ a, tsupport (A.part a) ⊆ windows.window a)
+    (chosen : Endpoint.PhysicalTransferBlocks A) (plan : ℕ → TerminalMaterialBlockPrices)
+    (shape : ∀ r, (chosen.block r).grade = Checks.outputGrade (blockExponent r) ∧
+      (chosen.block r).ε = blockExponent r/2048)
+    (source : ∀ r, CorrectionSourceObservation A (chosen.block r)
+      (quarticFeedbackOrder (topOrderₜ r (plan r)) (nativeGridFeedbackDepth n r)))
+    (c : ι → X) (s : Pos) (hs : (s:ℝ) ≤ 1) (g : Reference.Draft.Metric n M)
+    (Fout : M → Y) (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ Fout)
+    (μ : ℝ) (hμ : 0 < μ) (unit : μ ≤ 1) (budget : ℕ → ℝ) (paid : ∀ r, 0 < budget r)
+    (ρ : ℝ) (hρ : 0 < ρ) (h : ℝ) (hp : 0 < h)
+    (entered : h ≤ Endpoint.finiteExitCap A chosen budget ρ hρ 0) :
+    let params := fun r ↦ parametersₜ A windows r (plan r)
+    let common := fun r ↦ analyticCapₜ A windows r (plan r)
+    let rates := fun r ↦ prepaidGridRates (κ := κ) (ι := ι) (q := q) (M := M) j β u r
+      (topOrderₜ r (plan r)) (nativeGridFeedbackDepth n r) (fun i ↦ (inputRatesₜ (plan r) i).buffered)
+      ((plan r).bills.physicalAtlasPrices A windows.window windows.closed windows.inside r (topOrderₜ r (plan r)))
+      (nativeGridCountRate ι n) (params r)
+    let total := fun r ↦ earlyMixedTotals (κ := κ) (q := q) j β u A windows (topOrderₜ r (plan r))
+      (nativeGridFeedbackDepth n r) (fun i ↦ (inputRatesₜ (plan r) i).buffered) (rates r)
+      (plan r).bills.primaryCount.coefficient (plan r).primaryMove (plan r).primaryError
+    let analytic := fun r ↦ min (min (budget r) (common r)) h
+    let cap := Endpoint.finiteExitCap A chosen analytic ρ hρ
+    let σ := (s:ℝ)*μ
+    (∀ r, 4*(total r).1 ≤ (chosen.block r).velocityPrice) →
+    (∀ r, 4*(total r).2+2^(nextGradeₜ r)*(10*(total r).1^2) ≤ (chosen.block r).comparisonPrice) →
+    h ≤ common 0 →
+    (∀ r (p : PhysicalIterationState (n := n) (M := M))
+      (std : PhysicalIterationStandard A c s hs chosen.block g Fout σ r p),
+      p.amplitude ≤ h → p.amplitude ≤ Endpoint.finiteExitCap A chosen budget ρ hρ r →
+      ∀ small : p.amplitude ≤ common r, ‖p.low A c s‖ < ρ →
+      let base := physicalMixedSite A windows c s hs (chosen.block r) g Fout smooth μ hμ unit
+        r (params r).β (params r).beta_pos.le (params r).fine_width p
+        (fun (_ : ι) (_ : κ) (_ : X) ↦ 0) (fun _ _ ↦ 1)
+      PhysicalIterationStandard.TerminalFourthSourceSupply (κ := κ) (q := q) (j := j) (β := β) (u := u)
+        (inverse := (plan r).inverse) (kernel := (plan r).kernel) (cost := (plan r).bills) (terminalRow := (plan r).row)
+        (base := base) (m := topOrderₜ r (plan r)) std rfl (shape r).2 small rfl carry
+        (nextGradeₜ r) (plan r).primaryMove (plan r).primaryError ∨
+      PhysicalIterationStandard.MaterialFactorySupply (κ := κ) (q := q) (j := j) (β := β) (u := u)
+        (inverse := (plan r).inverse) (kernel := (plan r).kernel) (cost := (plan r).bills) (terminalRow := (plan r).row)
+        (base := base) (m := topOrderₜ r (plan r)) std (nextGradeₜ r) (plan r).primaryMove (plan r).primaryError) →
+    (∀ r, 0 < analytic r) ∧ h ≤ cap 0 ∧
+    Endpoint.QuarticReturnAvailable A c s hs chosen.block g Fout σ (fun r ↦ (params r).β) cap ρ ∧
+      ((∀ i z, |A.cutoff i z| ≤ 1) →
+        (Endpoint.finiteExitSystem A c s hs chosen.block g Fout σ (fun r ↦ (params r).β) cap ρ).Continuation cap ρ) := by
+  intro params common rates total analytic cap σ move comparison first factory
+  obtain ⟨_,observations,produce⟩ := reserved_prepaid_grid_packets_and_steps_on_blocks (κ := κ) (q := q)
+    j β u A windows chosen.block (fun r ↦ (plan r).demand) (fun r i ↦ (inputRatesₜ (plan r) i).buffered)
+    (fun r ↦ (plan r).bills.physicalAtlasPrices A windows.window windows.closed windows.inside r (topOrderₜ r (plan r)))
+    (fun _ ↦ nativeGridCountRate ι n) (fun r ↦ (plan r).bills.primaryCount.coefficient)
+    (fun r ↦ (plan r).primaryMove) (fun r ↦ (plan r).primaryError) shape move comparison source
+  let joint := fun r ↦ min (budget r) (common r)
+  have jointPos (r : ℕ) : 0 < joint r := lt_min (paid r)
+    (commonMaterialGridCap_spec (κ := κ) (q := q) j β u (fun i ↦ (terminalBooksₜ (plan r) i).1)
+      (fun i ↦ (terminalBooksₜ (plan r) i).2) (plan r).bills A windows r (topOrderₜ r (plan r))).1
+  have split (r : ℕ) : Endpoint.finiteExitCap A chosen joint ρ hρ r =
+      min (Endpoint.finiteExitCap A chosen budget ρ hρ r) (common r) := by
+    simp only [joint, Endpoint.finiteExitCap, Endpoint.localConstructionCap,
+      Endpoint.PhysicalTransferBlocks.analyticCap, physicalUniformThreshold, min_assoc, min_left_comm, min_comm]
+  have start : h ≤ Endpoint.finiteExitCap A chosen joint ρ hρ 0 := (split 0).symm ▸ le_min entered first
+  obtain ⟨positive,initial,available⟩ := quarticReturnAvailable_at_installed_amplitude A chosen c s hs
+    g Fout σ (fun r ↦ (params r).β) joint jointPos ρ hρ h hp start (by
+      intro r p std bound fits low
+      obtain ⟨entry,small⟩ := le_min_iff.mp (fits.trans_eq (split r))
+      let base := physicalMixedSite A windows c s hs (chosen.block r) g Fout smooth μ hμ unit
+        r (params r).β (params r).beta_pos.le (params r).fine_width p
+        (fun (_ : ι) (_ : κ) (_ : X) ↦ 0) (fun _ _ ↦ 1)
+      obtain ⟨phase,wave,U,second,third,fourth,_,primary⟩ :=
+        terminalPaidStages_of_fourth_source_or_material (κ := κ) (q := q) (j := j) (β := β) (u := u)
+          (inverse := (plan r).inverse) (kernel := (plan r).kernel) (cost := (plan r).bills)
+          (terminalRow := (plan r).row) (base := base) (m := topOrderₜ r (plan r)) (std := std)
+          rfl (shape r).2 small rfl carry (factory r p std bound entry small low)
+      exact (produce c s hs g Fout smooth μ hμ unit (Endpoint.finiteExitCap A chosen joint ρ hρ) ρ r p
+        (fun a k z ↦ phase k ((base.chart a).symm z)) (fun _ ↦ wave)
+        U second third fourth primary std fits low).1)
+  refine ⟨positive,initial,available,fun hA ↦ ?_⟩
+  exact Endpoint.finiteExitContinuation_of_quartic A hA chosen (fun r ↦ (shape r).1) (fun r ↦ (shape r).2)
+    c s hs (observations c s hs) g Fout smooth σ (mul_pos s.property hμ).ne' analytic (fun r ↦ (params r).β)
+    positive (fun r ↦ (params r).beta_pos.le) (fun r ↦ (params r).fine_width) ρ hρ available
+
+#print axioms quarticReturnAvailable_of_terminal_material_on_blocks
+
 /-- The initial graph and its chart radius use only the actual first material
 purchase. The rest of the price sequence can be supplied at the attained
 graph, radius and centers. Every reached step uses its own material factory. -/
