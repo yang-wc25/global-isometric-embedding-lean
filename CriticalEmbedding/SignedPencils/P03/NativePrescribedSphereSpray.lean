@@ -458,9 +458,9 @@ theorem native_sphere_families_of_prescribed_radii_smooth_at
     (hiRef : ∀ x,Injective (mfderiv Iₘ 𝓘(ℝ,ReferenceAmbient n) f x)) (hn : 100≤n)
     (hraw : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i)) (ord : lo≤hi)
     (r κ : ℝ) (hr : 0<r)
-    (atPoint : SmallPaths.PrescribedRadiiSmoothAt (b := b) (D := D) (raw := raw) (z := z)
-      (m := m) (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds) (lo := lo) (hi := hi)
-      (δ := δ) (C := C) (code := code) (seed := seed) (g := g) ε κ)
+    (solve : ContMDiff Iₘ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞
+      (terminalSolvedScalars D raw z m ρ θ ds ε))
+    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε κ)
     (fields : ∀ a∈Metric.closedBall (0 : Par) r,
       TerminalFieldsAt D raw z m ρ sf θ d ds lo hi δ C code seed a ε)
     (O : Set Slow) (R : OldLine n → Slow → ℝ) (hO : IsOpen O) (sub : Set.univ ×ˢ Icc lo hi ⊆ O)
@@ -484,7 +484,7 @@ theorem native_sphere_families_of_prescribed_radii_smooth_at
     continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)
   have hc (j) : Continuous (fun y : Slab => SlabR R' y j) := (hRs j).continuous.comp liftC
   have core := native_prescribed_buffers_of_smooth_at seed D raw z m ρ sf θ d ds b g lo hi ε δ C code
-    (SlabR R') hf hiRef hn hraw ord r κ hr atPoint fields hc (fun y j => hRp j _) bound hb
+    (SlabR R') hf hiRef hn hraw ord r κ hr solve frames fields hc (fun y j => hRp j _) bound hb
   obtain ⟨t,U,a,cover,buffers,charts⟩ := native_sphere_families_from_prescribed_buffers
     seed D raw z m ρ sf θ d ds lo hi ε δ C code R' (fun _ _ => 1) hRp hRs (fun _ => contMDiff_const)
     hf hiRef (min r bound) core (fun _ _ _ _ => rfl)

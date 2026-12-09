@@ -1,5 +1,5 @@
 import CriticalEmbedding.SignedPencils.P03.NativePrescribedEnergyRows
-import CriticalEmbedding.Coefficients.NativeMaterialPathCoordinates
+import CriticalEmbedding.Coefficients.NativeTerminalWindow
 
 /-!
 # All-angle persistence for the prescribed normal-column radii
@@ -331,17 +331,16 @@ private theorem native_prescribed_buffers_on_rank_ball
   exact ⟨t,U,fun j => coord (a j),cov,fun j => ⟨(h j).1,(h j).2.1,
     (small (a j) (h j).2.2.1).trans_le (min_le_right _ _),(h j).2.2.2⟩⟩
 
-/-- The elected smooth endpoint and its terminal fields give all-angle buffers at that
-same coupling. Each buffer parameter lies in the original normal ball and satisfies
-the prescribed size bound. -/
+/-- The smooth measuring solution, its optional frames and the terminal fields give
+all-angle buffers at the same coupling. Each parameter lies in the original normal
+ball and satisfies the prescribed size bound. -/
 theorem native_prescribed_buffers_of_smooth_at
     (hf : ContMDiff Iₘ 𝓘(ℝ,ReferenceAmbient n) ∞ f)
     (hiRef : ∀ x, Injective (mfderiv Iₘ 𝓘(ℝ,ReferenceAmbient n) f x)) (hn : 100≤n)
     (hr : ∀ i, ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i)) (ord : lo≤hi)
     (r κ : ℝ) (hrpos : 0<r)
-    (atPoint : SmallPaths.PrescribedRadiiSmoothAt (b := b) (D := D) (raw := raw) (z := z) (m := m)
-      (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds) (lo := lo) (hi := hi) (δ := δ)
-      (C := C) (code := code) (f := f) (seed := seed) (g := g) ε κ)
+    (solve : ContMDiff Iₘ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
+    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε κ)
     (fields : ∀ a∈Metric.closedBall (0 : Par) r,
       TerminalFieldsAt D raw z m ρ sf θ d ds lo hi δ C code seed a ε)
     (hw : ∀ i, Continuous (fun y : Slab => w y i)) (hpos : ∀ y i, 0<w y i)
@@ -353,7 +352,7 @@ theorem native_prescribed_buffers_of_smooth_at
     have data := fields a ha 1 le_rfl pulse (fun _ => 0) 0 0 (fun _ => 0) (fun _ => 0)
     exact (data.2.2.2.2.1 i x).1
   exact native_prescribed_buffers_on_rank_ball seed D raw z m ρ sf θ d ds b g lo hi ε δ C code w
-    hw hpos hf hiRef hn hr atPoint.2.2.2.1 r κ hrpos rank atPoint.1.2.1 (min r bound) (lt_min hrpos hb)
+    hw hpos hf hiRef hn hr solve r κ hrpos rank frames (min r bound) (lt_min hrpos hb)
 
 /-- Apply the weighted result after the original positive coupling has
 been fixed. The radius function and the allowed raw size may be specified
