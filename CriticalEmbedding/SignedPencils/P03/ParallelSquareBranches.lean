@@ -88,7 +88,8 @@ theorem exists_open_independent_squares
     intro i
     apply continuousAt_pi.mpr
     intro k
-    have hu := (hφ.continuousOn.continuousAt (hU.mem_nhds (hz i))).comp (continuous_apply i).continuousAt
+    have hu : ContinuousAt (fun y : Fin 2 → RealChartSpace d => φ (y i)) z :=
+      (hφ.continuousOn.continuousAt (hU.mem_nhds (hz i))).comp ((continuous_apply i).continuousAt (x := z))
     change ContinuousAt (fun y : Fin 2 → RealChartSpace d => M (base k) (φ (y i)) (φ (y i))) z
     exact ((M (base k)).continuous.continuousAt.comp hu).clm_apply hu
   have hl : ∀ᶠ y : Fin 2 → RealChartSpace d in 𝓝 z, ∀ i, y i ∈ U :=
@@ -156,7 +157,8 @@ theorem squareZeroCone_projective_cover {t : ℕ} (hbound : SquareZeroBranchBoun
     intro v _
     cases a with
     | inl a => exact ((ContinuousLinearMap.proj i : RealChartSpace n →L[ℝ] ℝ).analyticAt v).sub analyticAt_const
-    | inr a => exact ((M (F (b a))).analyticAt_bilinear (e.symm v,e.symm v)).comp
+    | inr a =>
+      exact ((M (F (b a))).analyticAt_bilinear (e.symm v,e.symm v)).comp
         ((e.symm.analyticAt v).prod (e.symm.analyticAt v))
   have hz (i : Fin n) (v : RealChartSpace n) :
       (∀ a, eqn i a v = 0) ↔ v i=1 ∧ e.symm v ∈ materialSquareZeroCone M F := by
@@ -261,6 +263,19 @@ variable {Z V X S A : Type*}
 local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
+private theorem psb_surjective_fderiv_fst {p : ℕ} {U V A : Type*}
+    [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup A] [NormedSpace ℝ A]
+    {f : RealChartSpace p → (U →L[ℝ] V)} {g : RealChartSpace p → A} {x : RealChartSpace p}
+    (hf : HasFDerivAt (fun q => (f q, g q)) (fderiv ℝ (fun q => (f q, g q)) x) x)
+    (hs : Function.Surjective (fderiv ℝ (fun q => (f q, g q)) x)) :
+    Function.Surjective (fderiv ℝ f x) := by
+  rw [(HasFDerivAt.fst hf).fderiv]
+  intro y
+  obtain ⟨v, hv⟩ := hs (y, 0)
+  exact ⟨v, congrArg Prod.fst hv⟩
+
 /-- The measured graph of the original compression produces the countable
 low-dimensional projective cover at every qualifying mark after a single
 rotation. Every point of every returned chart satisfies the square equations. -/
@@ -286,15 +301,8 @@ theorem ae_measured_squareZero_projective_cover
           ∃ i z, z ∈ U i ∧ ∃ c : ℝ, c ≠ 0 ∧ c • x = γ i z := by
   let T := fun x => supportedRankKernelGraph B hB (C x)
   have ht (x : RealChartSpace p × S) (hx : x ∈ D) :
-      Function.Surjective (fderiv ℝ (fun q => T (q,x.2)) x.1) := by
-    let f := fun q : RealChartSpace p => (T (q,x.2),second (q,x.2))
-    let π := ContinuousLinearMap.fst ℝ (B.ker →L[ℝ] B.kerᗮ) A
-    have h := π.hasFDerivAt.comp x.1 (show HasFDerivAt f (fderiv ℝ f x.1) x.1 from (hraw x hx).1)
-    change Function.Surjective (fderiv ℝ (π ∘ f) x.1)
-    rw [h.fderiv]
-    intro z
-    obtain ⟨v,hv⟩ := (hraw x hx).2 (z,0)
-    exact ⟨v,congrArg Prod.fst hv⟩
+      Function.Surjective (fderiv ℝ (fun q => T (q,x.2)) x.1) :=
+    psb_surjective_fderiv_fst (hraw x hx).1 (hraw x hx).2
   filter_upwards [ae_parallelSquare_branch_bound (supportedRankKernelCoordinates B) M O hO hM D hD T hΨ.fst ht hcost] with q hq
   intro s hs hD' hW hsym J hcostJ hsingle
   have h := hq s hs hD' hW hsym J hcostJ hsingle

@@ -122,9 +122,9 @@ local notation "T" => measuredStressMaterialOperator J b.equivFun.toContinuousLi
 theorem measuredStressMaterialOperator_original (q : Z) :
     materialCubicForm T q=pencilStressReading b (J q) := by ext x y; rfl
 
+include hJ in
 /-- A complete actual coefficient frame recovers the whole held stress
 space, including when the frame changes between material marks. -/
-include hJ in
 theorem measuredStressMaterialOperator_held : materialCubicHeld T=measuredHeldForms b B := by
   ext q
   constructor
