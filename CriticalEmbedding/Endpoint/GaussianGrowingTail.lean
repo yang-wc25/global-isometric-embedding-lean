@@ -36,7 +36,7 @@ radius. -/
 theorem absorb_gaussian_power (N : ℕ) {«λ₀» : ℝ} («hλ» : 0 < «λ₀») (r : ℝ) (hr : 0 ≤ r) :
     (1+r)^N * Real.exp (-«λ₀»*r^2) ≤
       ((N.factorial : ℝ)*Real.exp (1+1/(2*«λ₀»))) * Real.exp (-(«λ₀»/2)*r^2) := by
-  have v := Real.pow_div_factorial_le_exp (show 0 ≤ 1+r by linarith) N
+  have v := Real.pow_div_factorial_le_exp (1 + r) (show 0 ≤ 1+r by linarith) N
   have p : (1+r)^N ≤ (N.factorial : ℝ)*Real.exp (1+r) := by
     have := (div_le_iff₀ (show 0 < (N.factorial : ℝ) by positivity)).mp v
     linarith
@@ -111,7 +111,7 @@ theorem gaussian_mixed_moment (A Q : P × X → ℝ)
     obtain ⟨k,B,hB,h⟩ := product_exp_jet A Q a q i.val
     let J := N+k
     let C := B*(1+|L|)^k*((J.factorial : ℝ)*Real.exp (1+1/(2*«λ₀»)))
-    refine ⟨C,by dsimp [C]; positivity,?_⟩
+    refine ⟨C, by dsimp [C]; exact add_pos_of_pos_of_nonneg zero_lt_one (Finset.sum_nonneg fun i _ => positive i), ?_⟩
     intro p hp y
     have hp' : ‖p‖ ≤ |L| := (paid p hp).trans (le_abs_self _)
     have xy : 1 + ‖(p,y)‖ ≤ (1+|L|)*(1+‖y‖) := by
@@ -423,7 +423,7 @@ theorem physical_growing_window_jets (χ : X → ℝ) (Q d weight : T → ℝ) (
     have van := (zero.iteratedFDeriv ℝ j).self_of_nhds
     change ‖iteratedFDeriv ℝ j E t‖ ≤ _
     rw [van,iteratedFDeriv_fun_zero,Pi.zero_apply,norm_zero]
-    positivity
+    exact mul_nonneg (pow_nonneg hρ.1 k) (mul_nonneg hC.le (Real.exp_pos _).le)
   · have thick : 1 ≤ ρ*‖y‖ := by simpa only [norm_smul,Real.norm_eq_abs,abs_of_nonneg hρ.1] using le_of_not_gt inside
     have gain := one_le_pow₀ thick (n := k)
     rw [mul_pow] at gain
@@ -541,7 +541,8 @@ theorem finite_polynomial_growing_tail (G : P → PolynomialMark J n N) (sg : Po
     η.eventuallyEq_one_of_mem_ball (by
       rw [Metric.mem_ball,dist_zero_right]
       change ‖p‖ < |r|+1
-      linarith [rad p hp,le_abs_self r])
+      have hp' : ‖p‖ ≤ r := rad p hp
+      linarith [hp', le_abs_self r])
   let F := fun p ↦ (G p).localize (η p)
   let atMark := fun t : T ↦ t.1.2
   have prm : Function.HasTemperateGrowth atMark :=
@@ -556,8 +557,10 @@ theorem finite_polynomial_growing_tail (G : P → PolynomialMark J n N) (sg : Po
   let ξ := fun t : T ↦ (F (atMark t)).frequency
   let Q := fun t : T ↦ (F (atMark t)).damping t.2 t.2
   let H := fun t : T ↦ (F (atMark t)).chirp t.2 t.2
-  have wd : Function.HasTemperateGrowth width := lift _ sg.width
-  have wt : Function.HasTemperateGrowth weight := lift _ sg.weight
+  have wd : Function.HasTemperateGrowth width := by
+    simpa only [width, F, PolynomialMark.localize, smul_eq_mul] using lift (fun p => (G p).width) sg.width
+  have wt : Function.HasTemperateGrowth weight := by
+    simpa only [weight, F, PolynomialMark.localize, smul_eq_mul] using lift (fun p => (G p).weight) sg.weight
   have xi : Function.HasTemperateGrowth ξ := lift _ sg.frequency
   have q : Function.HasTemperateGrowth Q := growth_apply (growth_apply (lift _ sg.damping) ordinate) ordinate
   have hh : Function.HasTemperateGrowth H := growth_apply (growth_apply (lift _ sg.chirp) ordinate) ordinate
@@ -681,7 +684,7 @@ theorem comoving_growing_tail (G : (ℝ × X) → PolynomialMark J n N) (sg : Po
   let vec : Z := ((0,(1,-y)),0)
   let path := fun t : ℝ ↦ base+t • vec
   have path_eq (t : ℝ) : path t = ((ρ,(t,x+t • (-y))),y) := by
-    simp [path,base,vec,Prod.smul_mk]
+    simp only [path, base, vec, Prod.smul_mk, Prod.mk_add_mk, smul_zero, add_zero, zero_add, smul_eq_mul, mul_one]
   have cp : ContDiff ℝ ∞ path := contDiff_const.add (contDiff_id.smul contDiff_const)
   have eqLine : line ρ x y = E ∘ path := funext fun t ↦ (congrArg E (path_eq t)).symm
   have loc : E =ᶠ[𝓝 (path s)] f := by rw [path_eq]; exact coincide ρ _ hit y
@@ -698,14 +701,16 @@ theorem comoving_growing_tail (G : (ℝ × X) → PolynomialMark J n N) (sg : Po
     rw [first,GlobalEmbedding.Offline.lineProfile_iteratedDeriv regular base vec j (by simp) s]
     exact congrArg (fun L ↦ L (fun _ ↦ vec)) ((loc.iteratedFDeriv ℝ j).self_of_nhds).symm
   have vecBound : ‖vec‖ ≤ 1+‖y‖ := by
-    dsimp only [vec,Prod.norm_mk,norm_neg,norm_one,norm_zero]
-    exact max_le (max_le (by positivity) (max_le (by simp) (by linarith))) (by positivity)
+    dsimp only [vec]
+    rw [Prod.norm_mk, Prod.norm_mk, Prod.norm_mk, norm_zero, norm_one, norm_neg]
+    exact max_le (max_le (by linarith [norm_nonneg y]) (max_le (by linarith [norm_nonneg y]) (by linarith))) (by linarith [norm_nonneg y])
   have normBound := (iteratedFDeriv ℝ j E (path s)).le_opNorm (fun _ ↦ vec)
   have price : ‖iteratedFDeriv ℝ j E (path s)‖ ≤ h^((k:ℝ)*ν)*(C*Real.exp (-(«λ₀»/2)*‖y‖^2)) := by
     rw [path_eq]; exact all hh hν _ hit y j hj
   have vpow := (pow_le_pow_left₀ (norm_nonneg vec) vecBound j).trans
     (pow_le_pow_right₀ (by simp : 1 ≤ 1+‖y‖) hj)
-  have raw := mul_le_mul price vpow (pow_nonneg (norm_nonneg _) _) (by positivity)
+  have raw := mul_le_mul price vpow (pow_nonneg (norm_nonneg _) _)
+    (mul_nonneg (Real.rpow_nonneg hh.1.le _) (mul_nonneg hC.le (Real.exp_pos _).le))
   rw [deriv]
   apply normBound.trans
   simp only [Finset.prod_const,Finset.card_univ,Fintype.card_fin]
@@ -753,8 +758,9 @@ variable {n k : ℕ} {M : Type*} {S : Type} [TopologicalSpace M] [ChartedSpace (
   {Ω : Type*} [MeasurableSpace Ω]
 local notation "X" => E n
 local notation "V" => E (criticalDim n)
-variable {F : M → V} {e : OpenPartialHomeomorph M X} {σ : ℝ} {D : NormalMeanChart S k F e σ}
-variable {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω}
+variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
+  {D : NormalMeanChart (n := n) S k F e σ}
+variable {A : (z : D.domain) → PhysicalMeanCover (n := n) D z.1 z.2 Ω}
 
 section Native
 variable {P J : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P] [Fintype J]
