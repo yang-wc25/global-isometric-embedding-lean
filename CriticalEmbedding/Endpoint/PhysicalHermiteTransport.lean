@@ -1,4 +1,5 @@
 import CriticalEmbedding.Endpoint.PrimaryGaussianTransport
+import CriticalEmbedding.Foundations.Phase1.MetricProjection
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
@@ -2370,6 +2371,70 @@ end MovingPhysicalData
 #print axioms jointPhysicalSchwartzRestore_finite_family_prices
 
 end PhysicalSchwartzCoordinates
+
+open CriticalEmbedding.Phase1 in
+/-- Transfer the Hermite strain equation from the center kernel to the moving
+metric kernel. The complementary component is evaluated on the row variation.
+The Hermite error is defined and priced on the center kernel itself. -/
+theorem physicalHermite_projected_strain_residual
+    {S Q F : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
+    [NormedAddCommGroup Q] [NormedSpace ℝ Q] [FiniteDimensional ℝ Q]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (metric : S ≃L[ℝ] StrongDual ℝ S) (positive : ∀ v : S, v ≠ 0 → 0 < metric v v)
+    (B B₀ : S →L[ℝ] Q) (onto : Function.Surjective B)
+    (R₀ : Q →L[ℝ] S) (right : Function.RightInverse R₀ B₀)
+    (T W : S →L[ℝ] F) (err : B₀.ker →L[ℝ] F) :
+    let P := metricKernelProjection metric B
+    let P₀ := (ContinuousLinearMap.id ℝ S - R₀.comp B₀).codRestrict B₀.ker (fun v => by
+      change B₀ (v - R₀ (B₀ v)) = 0
+      rw [map_sub, right (B₀ v), sub_self])
+    (∀ k : B₀.ker, T k.val = W (P k.val) + err k) → ∀ t : S,
+      W (P t) - T (P t) =
+        (W.comp P - T) (R₀ ((B₀ - B) (P t))) - err (P₀ (P t)) ∧
+      ‖W (P t) - T (P t)‖ ≤
+        (‖W.comp P - T‖ * ‖R₀‖ * ‖B - B₀‖ + ‖err‖ * ‖P₀‖) * ‖P‖ * ‖t‖ := by
+  intro P P₀ row t
+  let u := P t
+  let d := R₀ ((B₀ - B) u)
+  let N := W.comp P - T
+  have hu : u ∈ B.ker := metricKernelProjection_mem metric positive B onto t
+  have fixed : P u = u := metricKernelProjection_of_mem metric B u hu
+  have delta : (B₀ - B) u = B₀ u := by
+    change B₀ u - B u = B₀ u
+    rw [show B u = 0 from hu, sub_zero]
+  have split : (P₀ u).val + d = u := by
+    change u - R₀ (B₀ u) + R₀ ((B₀ - B) u) = u
+    rw [delta, sub_add_cancel]
+  have center : N (P₀ u).val = -err (P₀ u) := by
+    change W (P (P₀ u).val) - T (P₀ u).val = _
+    rw [row (P₀ u)]
+    abel
+  have residual : W u - T u = N d - err (P₀ u) := by
+    calc
+      W u - T u = N u := by change _ = W (P u) - T u; rw [fixed]
+      _ = N (P₀ u).val + N d := (congrArg N split.symm).trans (N.map_add _ _)
+      _ = N d - err (P₀ u) := by rw [center]; abel
+  refine ⟨residual, ?_⟩
+  have rowPrice : ‖(B₀ - B) u‖ ≤ ‖B - B₀‖ * ‖u‖ := by
+    calc
+      _ ≤ ‖B₀ - B‖ * ‖u‖ := (B₀ - B).le_opNorm u
+      _ = _ := by rw [norm_sub_rev B₀ B]
+  have liftPrice : ‖d‖ ≤ ‖R₀‖ * (‖B - B₀‖ * ‖u‖) :=
+    (R₀.le_opNorm _).trans (mul_le_mul_of_nonneg_left rowPrice (norm_nonneg R₀))
+  have errPrice : ‖err (P₀ u)‖ ≤ ‖err‖ * (‖P₀‖ * ‖u‖) :=
+    (err.le_opNorm _).trans (mul_le_mul_of_nonneg_left (P₀.le_opNorm u) (norm_nonneg err))
+  calc
+    ‖W u - T u‖ = ‖N d - err (P₀ u)‖ := congrArg norm residual
+    _ ≤ ‖N d‖ + ‖err (P₀ u)‖ := norm_sub_le _ _
+    _ ≤ ‖N‖ * (‖R₀‖ * (‖B - B₀‖ * ‖u‖)) + ‖err‖ * (‖P₀‖ * ‖u‖) :=
+      add_le_add ((N.le_opNorm d).trans
+        (mul_le_mul_of_nonneg_left liftPrice (norm_nonneg N))) errPrice
+    _ = (‖N‖ * ‖R₀‖ * ‖B - B₀‖ + ‖err‖ * ‖P₀‖) * ‖u‖ := by ring
+    _ ≤ (‖N‖ * ‖R₀‖ * ‖B - B₀‖ + ‖err‖ * ‖P₀‖) * (‖P‖ * ‖t‖) :=
+      mul_le_mul_of_nonneg_left (P.le_opNorm t) (by positivity)
+    _ = _ := (mul_assoc _ _ _).symm
+
+#print axioms physicalHermite_projected_strain_residual
 
 end CriticalEmbedding.Endpoint.PrimaryGaussianTransport
 

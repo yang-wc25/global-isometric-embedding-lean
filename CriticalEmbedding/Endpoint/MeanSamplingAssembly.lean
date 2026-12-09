@@ -1176,7 +1176,7 @@ theorem registered_exact_moment_weights_spatial_jet_price
   rw [slice, chain, translate]
   apply ((iteratedFDeriv ℝ k f (x, θ)).norm_compContinuousLinearMap_le (fun _ : Fin k ↦ L)).trans
   rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
-  have normL : ‖L‖ ≤ 1 := ContinuousLinearMap.norm_inl_le_one
+  have normL : ‖L‖ ≤ 1 := ContinuousLinearMap.norm_inl_le_one ℝ X P
   exact (mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ (norm_nonneg L) normL)).trans
     (joint i k hk (x, θ) ⟨hx, hθ⟩)
 
