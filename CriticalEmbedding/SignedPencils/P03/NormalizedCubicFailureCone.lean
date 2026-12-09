@@ -51,8 +51,13 @@ theorem normalized_kernel_schur_onto (A : X →L[ℝ] (X →L[ℝ] H)) (P : Subm
   let v : ell.ker := ⟨(w : X) - ell w • x,by change ell ((w : X)-ell w • x)=0; simp [hx]⟩
   refine ⟨v,?_⟩
   change L ((w : X)-ell w • x)=y
-  rw [map_sub,map_smul,hzero,smul_zero,sub_zero]
-  exact hw
+  rw [map_sub,map_smul]
+  apply ContinuousLinearMap.ext
+  intro k
+  have hk : L x k = 0 := DFunLike.congr_fun hzero k
+  change L (w : X) k - ell w • L x k = y k
+  rw [hk,smul_zero,sub_zero]
+  exact DFunLike.congr_fun hw k
 
 /-- The chart represents every nearby normalized exact-rank point
 at the fixed affine pivot. The original terminal plane remains Schur
@@ -71,7 +76,10 @@ theorem normalized_exact_corank_chart (A : X →L[ℝ] (X →L[ℝ] H)) (P : Sub
   let G := {v : ell.ker | Function.Surjective ((rankQNormalBlock (A (x+(v:X)))).comp (A.comp P.subtypeL))}
   have hG : IsOpen G := (isOpen_surjective_angular_normal (A.comp P.subtypeL)).preimage
     (A.continuous.comp (continuous_const.add ell.ker.subtypeL.continuous))
-  have h₀ : (0 : ell.ker) ∈ G := by simpa only [G,mem_setOf_eq,Submodule.coe_zero,add_zero] using hσ
+  have h₀ : (0 : ell.ker) ∈ G := by
+    have he : x + ((0 : ell.ker) : X) = x := add_zero x
+    exact (congrArg (fun w : X => Function.Surjective
+      ((rankQNormalBlock (A w)).comp (A.comp P.subtypeL))) he).mpr hσ
   obtain ⟨d,hd,φ,read,U,O,hu,hu₀,ho,ho₀,hsub,hφ,ha,hbij,hread,_⟩ :=
     exists_exact_corank_sheet_coordinates (A x) hsquare hr (A.comp ell.ker.subtypeL)
       (normalized_kernel_schur_onto A P ell x hx hσ) G (hG.mem_nhds h₀)
@@ -87,8 +95,9 @@ theorem normalized_exact_corank_chart (A : X →L[ℝ] (X →L[ℝ] H)) (P : Sub
   refine ⟨N,U,φ,hN,by simpa only [N,mem_preimage,sub_self,map_zero] using ho₀,
     hu,hu₀,hφ,ha,?_,?_,?_⟩
   · intro y hy
-    exact read_injective_fderiv φ read y (ha y hy).differentiableAt
-      ((hu.mem_nhds hy).mono fun z hz => hread z hz)
+    apply read_injective_fderiv φ read y (ha y hy).differentiableAt
+    filter_upwards [hu.mem_nhds hy] with z hz
+    exact hread z hz
   · intro y hy
     obtain ⟨hm,hker⟩ := hbij.mapsTo hy
     exact ⟨by rw [map_add]; exact hker,hsub hm⟩
@@ -119,8 +128,9 @@ private theorem translated_ker_chart_immersive {m : ℕ} (l : StrongDual ℝ X)
     (u : X) (φ : RealChartSpace m → l.ker) (z : RealChartSpace m)
     (ha : AnalyticAt ℝ φ z) (hi : Function.Injective (fderiv ℝ φ z)) :
     Function.Injective (fderiv ℝ (fun y => u+(φ y : X)) z) := by
-  have hd := ((l.ker.subtypeL.hasFDerivAt.comp z ha.differentiableAt.hasFDerivAt).const_add u).fderiv
-  rw [hd]
+  have hd : HasFDerivAt (fun y => u + (φ y : X)) (l.ker.subtypeL.comp (fderiv ℝ φ z)) z :=
+    (l.ker.subtypeL.hasFDerivAt.comp z ha.differentiableAt.hasFDerivAt).const_add u
+  rw [hd.fderiv]
   exact l.ker.subtype_injective.comp hi
 
 /-- Regular projective equations for the failures met by one actual
@@ -163,8 +173,10 @@ private theorem local_cubic_cone_equations {d : ℕ}
   refine ⟨T,inferInstance,fun t => c t.1 t.2,fun t => O t.1 t.2,fun t => ρ t.1 t.2,?_,?_⟩
   · intro t
     obtain ⟨hγ,ho,hsmo,hsub,hray,heq⟩ := hs t.1 t.2
-    have hdim' := (hd t.1).1
-    exact ⟨by omega,ho,hsmo,hsub,hray,heq⟩
+    have hbranch : (b t.1).dim + 1 = d := (hd t.1).1
+    have hamb : (b t.1).dim + c t.1 t.2 + 1 = finrank ℝ X := hγ
+    have hcodim : r*r < c t.1 t.2 := by omega
+    exact ⟨hcodim,ho,hsmo,hsub,hray,heq⟩
   · intro z hz hbad t ht
     obtain ⟨i,y,hy,he⟩ := hcov z hz hbad
     obtain ⟨j,hj,hz'⟩ := (hcover i (t • (x+(φ z : X)))).mp
@@ -217,7 +229,8 @@ theorem normalized_cubic_failure_cone_atlas
         (ha i.val z (hs hz)) (hi i.val z (hs hz))
     · intro z _
       change ell (i.val.val+(φ i.val z : X))=1
-      rw [map_add,i.val.property.1,(φ i.val z).property,add_zero]
+      have hz : ell (φ i.val z : X) = 0 := (φ i.val z).property
+      rw [map_add,i.val.property.1,hz,add_zero]
     · exact fun z hz => hr i z (hs hz)
     · exact fun z hz => (hschur _).mp (hγ i.val z (hs hz)).2
   choose I hI c O ρ hg hrep using fun i : S =>
@@ -235,9 +248,13 @@ theorem normalized_cubic_failure_cone_atlas
   obtain ⟨his,hin⟩ := mem_iUnion.mp hh
   let j : S := ⟨i,his⟩
   obtain ⟨z,hz,he⟩ := hcover i x hin hx hker
-  have hb : allPairsCubicFailure W C (ψ j z) β mask := he.symm ▸ hbad
+  have hpoint : ψ j z = x := he
+  have hb : allPairsCubicFailure W C (ψ j z) β mask :=
+    (congrArg (fun w : X => allPairsCubicFailure W C w β mask) hpoint).mpr hbad
   obtain ⟨m,hm,hz'⟩ := hrep j z hz hb t ht
-  rw [he] at hm hz'
+  change t • ψ j z ∈ O j m at hm
+  change ρ j m (t • ψ j z) = 0 at hz'
+  rw [hpoint] at hm hz'
   exact ⟨⟨j,m⟩,hm,hz'⟩
 
 end Cone
@@ -322,6 +339,35 @@ local notation "W₀" => measuredHeldForms b B
 local notation "C₀" => measuredHeldResidual b B (D.domRestrict B.ker)
 local notation "A₀" => mixedStressRieszPencil j C
 
+private theorem intrinsic_schur_iff_of_frame_readings {V Z : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [AddCommGroup Z] [Module ℝ Z] (W : Submodule ℝ (LinearMap.BilinForm ℝ V))
+    (C' : W →ₗ[ℝ] Z) (P : Submodule ℝ V) (u : V) (normal : Prop)
+    (framed : ∀ {l r : ℕ} (L : Basis (Fin l) ℝ (leftAt W C' u))
+      (R : Basis (Fin r) ℝ (rightAt W C' u)), normal ↔
+        Function.Surjective (restrictedCubicSchur W P (fun i => ((L i : C'.ker) : W))
+          (fun t => (R t : V)))) :
+    normal ↔ Function.Surjective (intrinsicTerminalSchur W P C' u) := by
+  classical
+  letI : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+  letI : AddCommGroup C'.ker := Module.addCommMonoidToAddCommGroup ℝ
+  let L := finBasis ℝ (leftAt W C' u)
+  let R := finBasis ℝ (rightAt W C' u)
+  let e : (leftAt W C' u →ₗ[ℝ] Module.Dual ℝ (rightAt W C' u)) ≃ₗ[ℝ]
+      (Fin (finrank ℝ (leftAt W C' u)) → Fin (finrank ℝ (rightAt W C' u)) → ℝ) :=
+    (L.constr ℝ).symm.trans (LinearEquiv.piCongrRight fun _ => (R.constr ℝ).symm)
+  let F := restrictedCubicSchur W P (fun i => ((L i : C'.ker) : W)) (fun t => (R t : V))
+  have entries (v : P) : e (intrinsicTerminalSchur W P C' u v) = F v := by
+    funext i t
+    rfl
+  refine (framed L R).trans ⟨?_,?_⟩
+  · intro h T
+    obtain ⟨v,hv⟩ := h (e T)
+    exact ⟨v,e.injective ((entries v).trans hv)⟩
+  · intro h T
+    obtain ⟨v,hv⟩ := h (e.symm T)
+    exact ⟨v,(entries v).symm.trans ((congrArg e hv).trans (e.apply_symm_apply T))⟩
+
 include a in
 /-- The actual kernel-to-cokernel normal is onto exactly when the
 intrinsic mixed Schur readings are onto. The row, column and both
@@ -329,20 +375,9 @@ physical kernel identifications are those of the installed pencil. -/
 theorem installed_normal_iff_intrinsic_schur (P : Submodule ℝ Cov) (u : Cov) :
     Function.Surjective ((rankQNormalBlock (A₀ u)).comp ((A₀).comp P.subtypeL)) ↔
       Function.Surjective (intrinsicTerminalSchur W₀ P C₀ u) := by
-  classical
-  letI : AddCommGroup W₀ := Module.addCommMonoidToAddCommGroup ℝ
-  let L := finBasis ℝ (leftAt W₀ C₀ u)
-  let R := finBasis ℝ (rightAt W₀ C₀ u)
-  rw [installed_schur_onto_iff_framed a P u L R]
-  constructor
-  · intro h T
-    let e : (leftAt W₀ C₀ u →ₗ[ℝ] Module.Dual ℝ (rightAt W₀ C₀ u)) ≃ₗ[ℝ]
-        (Fin (finrank ℝ (leftAt W₀ C₀ u)) → Fin (finrank ℝ (rightAt W₀ C₀ u)) → ℝ) :=
-      (L.constr ℝ).symm.trans (LinearEquiv.piCongrRight fun _ => (R.constr ℝ).symm)
-    obtain ⟨v,hv⟩ := h (e T)
-    refine ⟨v,e.injective ?_⟩
-    exact hv
-  · exact restrictedCubicSchur_onto_of_intrinsic W₀ P C₀ u L R
+  apply intrinsic_schur_iff_of_frame_readings W₀ C₀ P u
+  intro l r L R
+  exact installed_schur_onto_iff_framed a P u L R
 
 include a in
 /-- In the installed physical pencil the angular and corank readouts
