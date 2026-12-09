@@ -1057,7 +1057,8 @@ theorem registered_exact_moment_weights_with_jet_price
     apply Filter.mem_of_superset (opened.mem_nhds here)
     intro z hz
     refine ⟨hz.1, ?_⟩
-    have small : ‖v z - v o‖ < ε := by simpa only [mem_ball, dist_zero_right] using hz.2
+    have located : v z - v o ∈ ball (0 : ι → V) ε := hz.2
+    have small : ‖v z - v o‖ < ε := by simpa only [mem_ball, dist_zero_right] using located
     have margin := (stable (v z) (fun i ↦ (norm_le_pi_norm (v z - v o) i).trans small.le)).1
     intro u hu
     have hn : 0 < ‖u‖ := norm_pos_iff.mpr hu
