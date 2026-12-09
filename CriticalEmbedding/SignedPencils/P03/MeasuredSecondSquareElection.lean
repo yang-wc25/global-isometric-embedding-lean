@@ -83,6 +83,7 @@ theorem moving_square_frame_charts :
     have hval : (vals ∘ fun x : V => ((s, id x), u)) = L := by
       funext G a i
       simp [vals, L, E, lam', materialSquarePair]
+      rfl
     have hd : (fderiv ℝ vals ((s,F),u)).comp ins = L := by
       have h1 := hv.comp F hi
       rw [hval] at h1
@@ -106,8 +107,7 @@ theorem moving_square_frame_charts :
   intro s F u hw
   obtain ⟨i,hi⟩ := mem_iUnion.mp (hcov ⟨((s,F.toContinuousLinearMap),u),hw,rfl⟩)
   refine ⟨c i,?_⟩
-  rw [c.symm_apply_apply]
-  exact hi
+  simpa only [c.symm_apply_apply] using hi
 
 end Charts
 

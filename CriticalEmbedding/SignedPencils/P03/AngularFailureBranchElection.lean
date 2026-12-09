@@ -14,14 +14,16 @@ namespace CriticalEmbedding.SignedPencils.P03
 
 open Module Set Submodule Filter Topology MeasureTheory GlobalEmbedding.Paper SignedPencilScratch
 open scoped ContDiff MeasureTheory
+set_option maxHeartbeats 1200000
+set_option backward.isDefEq.respectTransparency false
 
 section Labels
 
-variable {X K E : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
+variable {X K E : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
   [AddCommGroup K] [Module ℝ K] [FiniteDimensional ℝ K] [AddCommGroup E] [Module ℝ E]
   (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E) (P : Submodule ℝ X)
-local instance : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
-local instance : AddCommGroup C.ker := Module.addCommMonoidToAddCommGroup ℝ
+private local instance afbeLabelsSubBilinAddCommGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+private local instance afbeLabelsKerAddCommGroup : AddCommGroup C.ker := Module.addCommMonoidToAddCommGroup ℝ
 
 theorem orderedFailure_of_original_bases {G r : ℕ} (u : Fin G → X)
     (e : K ≃ₗ[ℝ] C.ker) (F : K →ₗ[ℝ] W) (he : ∀ k, F k = (e k : W))
@@ -54,9 +56,9 @@ variable {X Z K E : Type*}
   [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
   (M : MaterialCubicOperator Z X)
 local notation "W₀" => materialCubicHeld M
-local instance : AddCommGroup W₀ := Module.addCommMonoidToAddCommGroup ℝ
+private local instance afbePatchHeldAddCommGroup : AddCommGroup W₀ := Module.addCommMonoidToAddCommGroup ℝ
 variable (C : W₀ →ₗ[ℝ] E) (P : Submodule ℝ X)
-local instance : AddCommGroup C.ker := Module.addCommMonoidToAddCommGroup ℝ
+private local instance afbePatchKerAddCommGroup : AddCommGroup C.ker := Module.addCommMonoidToAddCommGroup ℝ
 
 /-- A normalized branch of actual failed angular normals provides a
 nonempty open product of eligible tuples in the original frame, including
@@ -169,10 +171,9 @@ theorem ae_angular_failure_branch_bound {E : Type*} [AddCommGroup E] [Module ℝ
   have heach (a : {d : ℕ // t ≤ d}) := ae_movingSchur_original_kernelGraph (r := r) (J := J) (G := G) (d := a.val)
     j M τ O hO hM hτ hZ hn D hD T hT ht (hschur.trans_le (Nat.add_le_add_right (Nat.mul_le_mul_left G a.property) _))
   filter_upwards [ae_parallelSquare_branch_bound j M O hO hM D hD T hT ht hsquare,ae_all_iff.mpr heach] with q hsqraw hraw
-  intro s hs hD' C e he hM' hτ' hsq hsym hsingle hdouble R hR hleft d U φ ell hU hne hφ hi hnorm hlevel hbad
+  intro s hs hD' W F C e he hM' hτ' hsq hsym hsingle hdouble R hR hleft d U φ ell hU hne hφ hi hnorm hlevel hbad
   by_contra! hd
   have hW := (materialCubicRowEquiv (M s) hM').finrank_eq.symm.trans hZ
-  let F := originalGraphFrame j (T (q,s))
   obtain ⟨V,z,hV,hz,hsm,hinj,hprod⟩ := angular_failure_branch_eligible_product (M s) C (τ s).range
     F e he (hsqraw s hs hD' hW hsym J hJ hsingle) hd hW hsq hsym J R hsingle hdouble hR U hU hne φ hφ hi
     ell hnorm hlevel hbad (hleft.trans_le (Nat.add_le_add_right hd _)) (hright.trans_le hd)

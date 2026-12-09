@@ -23,9 +23,18 @@ set_option maxHeartbeats 1200000
 set_option backward.isDefEq.respectTransparency false
 open scoped ContDiff
 
-section Family
-
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance mmsfDualXNormTop {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] :
+    NormedAddCommGroup (X →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
+private local instance mmsfDualXSpaceTop {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] :
+    NormedSpace ℝ (X →L[ℝ] ℝ) := inferInstance
+private local instance mmsfBilinXNormTop {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] :
+    NormedAddCommGroup (X →L[ℝ] X →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
+private local instance mmsfBilinXSpaceTop {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] :
+    NormedSpace ℝ (X →L[ℝ] X →L[ℝ] ℝ) := inferInstance
+
+section Family
 
 variable {X Z S : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup S] [NormedSpace ℝ S] {n : ℕ}
@@ -122,6 +131,10 @@ private def basisCoordMap {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     {n : ℕ} (b : Basis (Fin n) ℝ X) : X →L[ℝ] (Fin n → ℝ) :=
   b.equivFun.toContinuousLinearEquiv.toContinuousLinearMap
 
+private theorem basisCoordMap_surjective {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    {n : ℕ} (b : Basis (Fin n) ℝ X) : Function.Surjective (basisCoordMap b) :=
+  b.equivFun.surjective
+
 local notation "T" => measuredStressMaterialOperator J (basisCoordMap b)
 
 theorem measuredStressMaterialOperator_original (q : Z) :
@@ -154,12 +167,12 @@ The equality of the two full rows is proved on every ambient input. -/
 theorem supportedMaterialResidual_to_measured (hi : Function.Injective J) (D : B.ker →ₗ[ℝ] E) :
     let j := measuredStressCoefficientFrame B J hJ hi
     let e := LinearEquiv.ofEq _ _ (measuredStressMaterialOperator_held b B J hJ)
-    let hT := measuredStressMaterialOperator_injective J (basisCoordMap b) hi b.equivFun.surjective
+    let hT := measuredStressMaterialOperator_injective J (basisCoordMap b) hi (basisCoordMap_surjective b)
     let C := (D.comp j.toLinearMap).toContinuousLinearMap
     (supportedMaterialResidual T hT C).comp e.symm.toLinearMap=measuredHeldResidual b B D := by
   let j := measuredStressCoefficientFrame B J hJ hi
   let e := LinearEquiv.ofEq _ _ (measuredStressMaterialOperator_held b B J hJ)
-  let hT := measuredStressMaterialOperator_injective J (basisCoordMap b) hi b.equivFun.surjective
+  let hT := measuredStressMaterialOperator_injective J (basisCoordMap b) hi (basisCoordMap_surjective b)
   let C := (D.comp j.toLinearMap).toContinuousLinearMap
   apply LinearMap.ext
   intro q
