@@ -189,7 +189,7 @@ local notation "prim₂" => fullEnergyPrimitive (f := f) (lo := lo) (hi := hi) (
 local notation "stable₂" => fullEnergyPrimitive_stable (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames P₀ S
 local notation "sliceAt" => energySliceGerm (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
-local notation "pres" => (show MapsTo inclP smallGood trueGood from fun _ h => h)
+local notation "pres" => ((fun _ h => h) : MapsTo inclP smallGood trueGood)
 
 def sliceOrientation (w : X₁) :
     costalk smallGood (π₁ w) cDim ≃+ costalk trueGood (π₂ (φ w)) cDim := by
