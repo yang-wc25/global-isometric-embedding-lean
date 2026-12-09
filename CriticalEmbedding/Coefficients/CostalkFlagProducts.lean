@@ -73,14 +73,17 @@ variable (pushes : ∀ x,(physicalGerm G π H ρ l F same good x).push c (ν x)=
 
 local notation "arrow" => NormalSlicePatches.onPatch F.hom good lands
 
+include same pushes in
 theorem image_value (x : X) (nU : U∈𝓝 (π x)) (nV : V∈𝓝 (ρ (l x))) :
     (integral c).map arrow (value G π c ν x U nU)=value H ρ c w (l x) V nV := by
-  let g := physicalGerm G π H ρ l F same good x
-  have read := g.inTarget_on c (ν x) (⟨V,nV⟩ : Neighborhood (ρ (l x))) (⟨U,nU⟩ : Neighborhood (π x))
-    (subset_univ U) lands
-  have push := congrArg (fun z : costalk H (ρ (l x)) c => z.val ⟨V,nV⟩) (pushes x)
-  exact read.symm.trans push
+  let g : Germ G H (π x) (ρ (l x)) := physicalGerm G π H ρ l F same good x
+  let source : Neighborhood (π x) := ⟨U,nU⟩
+  let target : Neighborhood (ρ (l x)) := ⟨V,nV⟩
+  have read : (integral c).map arrow ((ν x).val source)=(g.push c (ν x)).val target :=
+    (g.inTarget_on c (ν x) target source (subset_univ U) lands).symm
+  exact read.trans (congrArg (fun z : costalk H (ρ (l x)) c => z.val target) (pushes x))
 
+include same pushes in
 /-- On a full source chart the continuity of the actual target
 costalk read implies continuity of the source read, provided the actual
 map of these fixed pairs is injective on the relevant group. -/
@@ -89,7 +92,8 @@ theorem source_locally (stable : StableRead H ρ c w)
     {Z : Type} [TopologicalSpace Z] (u : C(Z,X)) (nu : ∀ z,U∈𝓝 (π (u z)))
     (nv : ∀ z,V∈𝓝 (ρ (l (u z)))) (z : Z) :
     ∀ᶠ y in 𝓝 z,value G π c ν (u y) U (nu y)=value G π c ν (u z) U (nu z) := by
-  have eq := locally_in_room H ρ c w stable (l.hom.comp u) V nv z
+  have eq : ∀ᶠ y in 𝓝 z,value H ρ c w (l (u y)) V (nv y)=value H ρ c w (l (u z)) V (nv z) :=
+    locally_in_room H ρ c w stable (l.hom.comp u) V nv z
   filter_upwards [eq] with y hy
   apply inject
   exact (image_value G π c ν H ρ w l F same good pushes U V lands (u y) (nu y) (nv y)).trans
@@ -137,3 +141,4 @@ end Edges
 #print axioms source_locally
 #print axioms edge
 end CriticalEmbedding.Coefficients.CostalkFlagProducts
+
