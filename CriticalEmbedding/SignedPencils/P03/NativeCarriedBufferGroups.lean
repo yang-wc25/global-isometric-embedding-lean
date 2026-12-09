@@ -123,6 +123,158 @@ theorem native_carried_material_buffer_neighborhood (A : FiniteJetAtlas (IM n) M
 
 /-! The physical material window and the finite buffer election use the same raw coefficients. -/
 
+section CarriedRows
+
+variable {Nmin : Fin 2 → ℕ} {Ord Donor Copy : Type*}
+    [Fintype Donor] [Fintype Copy] {k q : ℕ}
+    (D : NativeInventory (IM n) M n pos) (raw : D.Inputs → M → ℝ) (hr : ∀ i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (raw i))
+    (z : NativeInteger n pos Nmin) (mc : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+    (donor sw : RetainedSite n (D.beforePulse+1) → M → ℝ) (lo hi δ : ℝ)
+    (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+    (bM : Basis (Fin n) ℝ (Eu n))
+    (recipe : Recipe M D.beforePulse k) (P u : M → Eu d₀) (graph : M → Eu (D.beforePulse+1)) (δ₀ : ℝ)
+    (hu : ContMDiff (IM n) (IM d₀) ∞ u) (hb : ContMDiff (IM n) (IM (D.beforePulse+1)) ∞ graph)
+    (hiu : ∀ x, Function.Injective (mfderiv (IM n) (IM d₀) u x)) (door : ProjectionDoor (n:=n) P u)
+    (wk : Fin k → M → Eu d₀) (hw : ∀ h x, recipe.weight h x ≠ 0 → wk h x ∈ normalSpace (I:=IM n) P x)
+    (wt : ∀ h x, |recipe.weight h x| ≤ 1) (unit : ∀ h x, recipe.weight h x ≠ 0 → inner ℝ (wk h x) (wk h x) = 1)
+    (r : Fin D.beforePulse → Width) (μ : Fin D.beforePulse → ℝ) (rp : Width) (up : ℝ)
+    (base : FourPartData Ord (OldLabel n) (Fin (D.beforePulse+1)) (Modes n) (RetainedSite n (D.beforePulse+1)) (Eu n))
+    (names : Fin q ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin (d₀-n))) (χ : Fin D.beforePulse → M → ℝ)
+    (pay : Donor → Fin D.beforePulse)
+    (hP : ContMDiff (IM n) (IM d₀) ∞ P) (hiP : ∀ x, Function.Injective (mfderiv (IM n) (IM d₀) P x))
+
+/-- The rows and signed groups of the actual registered recipe, on a fixed held atlas.
+The predicate records which buffer parameters the election may use at each bound. -/
+def NativeCarriedBufferedGroupsAt
+    (a₀ : UnitReferenceSeed (E := Eu n) P) (ε : ℝ) (atlas : NativeCompactMarkAtlas D.atlas n lo hi)
+    (H : NativeHeldNormalAtlas (V := Eu (n-1)) D raw z bM mc ρ θ donor sw δ C code lo hi ε P atlas)
+    (accepts : ℝ → NormalCoefficientParameters n → Prop) : Prop :=
+    let axis := fundedTorusAxis n
+    let recv := fundedReceiver D.name
+    let det := restoredMasterCode z D.name recv (rowCode code)
+    let layout := CoupledQuint.measuring pos D.name (upperSiteLabel (p:=D.beforePulse+1) (d:=siteColorBound (oldDegree n))) (paidSiteColor (n:=n))
+    let old := fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z mc D.name ρ θ raw i x
+    let g := solvedScalarFamily layout sw old ε
+    let data := registeredSolvedRecipe recipe g
+    let F := referenceGraph u graph δ₀
+    let cols := actualGraphColumns data P u graph δ₀ hiu door wk hw
+    let st := realize (n:=n) data cols F r μ rp up
+    let acc := fun x => pulseK data cols (st D.beforePulse) (x,(rp:ℝ)⁻¹*data.pulsePhase x)
+    ∃ frame : atlas.ids → ∀ x, Eu (d₀-n) ≃ₗᵢ[ℝ] normalSpace (I:=IM n) P x,
+    ∃ seed : atlas.ids → ∀ x, Eu q →ₗᵢ[ℝ] normalSpace (I:=IM n) F x,
+    (∀ i, recipeInitialColumns names F (seed i) cols.weak=cols) ∧
+    (∀ i k, ContMDiffOn (IM n) (IM d₀) ∞ (fun x => (frame i x (EuclideanSpace.basisFun (Fin (d₀-n)) ℝ k)).val)
+      (nativePhysicalFrameWindow (I:=IM n) P (H.anchor i))) ∧
+    ∀ (O' : Set Slow) (R₀ : OldLine n → Slow → ℝ), IsOpen O' → univ ×ˢ Icc lo hi⊆O' →
+    (∀ j,ContMDiffOn ((IM n).prod 𝓘(ℝ)) 𝓘(ℝ,ℝ) ∞ (R₀ j) O') →
+    (∀ x s,s∈Icc lo hi → ∀ j,0<R₀ j (x,s)) →
+    ∀ bound>0, ∃ (R : OldLine n → Slow → ℝ) (J : Finset (M × Icc lo hi)) (U : J → Set (M × Icc lo hi))
+      (buffer : J → NormalCoefficientParameters n),
+      (∀ j,ContMDiff ((IM n).prod 𝓘(ℝ)) 𝓘(ℝ,ℝ) ∞ (R j)) ∧ (∀ j y,0<R j y) ∧
+      (∀ x s,s∈Icc lo hi → ∀ᶠ y in 𝓝 (x,s),∀ j,R j y=R₀ j y) ∧
+      (univ : Set (M × Icc lo hi))⊆⋃ j,U j ∧
+      (∀ j,IsOpen (U j) ∧ IsCompact (closure (U j)) ∧ accepts bound (buffer j)) ∧
+      (∀ i,(⋃ j,nativeBufferedMarkCore atlas i (U j))=atlas.K i) ∧
+      ∃ r₀>0,∀ᵐ ω : Raw,ω∈Metric.closedBall 0 r₀ →
+      nativeBufferedPhysicalAtRaw a₀ D raw z mc ρ sf θ donor sw lo hi ε δ C code R NoCut J U buffer atlas ω ∧
+      ∀ j₀ : J,let Φ := nativeBufferedCarriedColumn a₀ R (buffer j₀) ω
+    ∀ (i : atlas.ids) (doors : ∀ j≤D.beforePulse, ProjectionDoor (n:=n) (st j).F (st (j+1)).F),
+    let center := atlas.center i
+    let inv := registeredMaterialChartMap (I:=IM n) (center:M) (ContinuousLinearEquiv.refl ℝ (Eu n))
+    let pulse := fun x => data.pulseAmplitude (inv x)*‖acc (inv x)‖
+    let B := fun (j : OldLine n) (x : Eu n) => Φ (inv x,pulse x) j
+    ∀ source : TerminalFourierData (Register n) (OldLabel n) (PublicMode n) (Eu n) (fun x => normalSpace (I:=IM n) P (inv x)),
+    let src := registeredElectedFourier D raw z source inv
+    let fourM := registeredFundedMasterData base layout.target recv (fun s => donor s ∘ inv) δ C det
+    let four := registeredOptionalInventory D sf sw inv fourM
+    let valid := actualGraphColumns_valid data P u graph δ₀ hu hb hiu door wk hw wt unit
+    let carr := realize_carries data cols F r μ rp up valid doors (D.beforePulse+1)
+    let L := fun x => realizedTerminalSplit data P u graph δ₀ hu hb hiu door wk hw wt unit r μ rp up doors (inv x)
+    let fields := fun i y => g (inv y) i
+    let strength := fun (i : Fin (D.beforePulse+1)) x => Fin.lastCases (pulse x) (fun j => data.amplitude j (inv x)) i
+    ∀ initial : Window (Register n) (InstalledPacket.Label four) Donor Copy n (d₀+(D.beforePulse+1)) (d₀+(D.beforePulse+1)),
+    let w := carriedTerminalWindow (registeredFourSlotData src B) four L id pay fields strength ((st (D.beforePulse+1)).F ∘ inv) initial
+    let axes := fun y => recipeCarriedAxes F (seed i) (st (D.beforePulse+1)) carr (inv (w.point y))
+    let f := recipeTerminalFrame names data χ inv w.point axes acc
+    let order := nativeMeasuredSlotOrder D
+    ∀ (y : Eu n) (hx : w.point y∈(extChartAt (IM n) (center:M)).target),
+    let x := w.point y
+    ∀ hs : pulse x∈Icc lo hi,
+    let mark := registeredPhysicalPaidMark D raw (inv x) (w.scale:ℝ) ⟨pulse x,hs⟩
+    let lift := (nativeClosedAngleMark_onto mark).choose
+    lift∈atlas.core i → (inv x,(⟨pulse x,hs⟩ : Icc lo hi))∈closure (U j₀) →
+    let a := nativeLiftCoordinates (I:=IM n) (center:M) lift
+    let A := registeredNamedGroupData names order w f (ordinaryPositionOrder names f rfl) Fin.castSucc bM
+      (registeredSolvedSlotMatrix bM fields) (fun j => Pi.single j 1) y
+    let j := (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin ((n+1).choose 2) => ℝ)).toLinearEquiv.trans
+      (physicalCoefficientTensorEquiv bM)
+    let β := nativeChartTerminalLabel D raw z bM (center:M) (terminalCovectorBasis bM) a.1
+    let mask := nativeChartTerminalMask D (center:M) sf sw a.1
+    let slow := nativeOpenSlowPoint (I:=IM n) (center:M) a
+    let G := fun l => (frame i slow.1).symm (Φ slow l (nativeFiniteAccelerationRows z a l 0))
+    slow=(inv x,pulse x) ∧ A.primal=bM ∧ A.split=registeredNamedOutputSplit (registeredFundedOrder names order) ∧
+      A.held=nativeAtlasHeld D raw z bM mc ρ θ donor sw δ C code lo hi ε atlas i a ∧
+      (∀ h, registeredPrimitiveResidual A h=∑ l, originalMaskedSquareEntry (terminalCovectorBasis bM) β mask l h • G l) ∧
+      A.residual=(exactColumnResidual (terminalCovectorBasis bM) β mask G).toLinearMap ∧
+      RegisteredSignedGroupPair A j β mask
+
+include hr hP hiP in
+private theorem carried_groups_of_physical_window
+    (a₀ : UnitReferenceSeed (E := Eu n) P) (ε : ℝ) (atlas : NativeCompactMarkAtlas D.atlas n lo hi)
+    (H : NativeHeldNormalAtlas (V := Eu (n-1)) D raw z bM mc ρ θ donor sw δ C code lo hi ε P atlas)
+    (accepts : ℝ → NormalCoefficientParameters n → Prop)
+    (hcap : ∀ bound : ℝ, 0<bound → ∃ limit>0, ∀ a, ‖a‖<limit → accepts bound a) :
+    let axis := fundedTorusAxis n
+    let recv := fundedReceiver D.name
+    let det := restoredMasterCode z D.name recv (rowCode code)
+    let layout := CoupledQuint.measuring pos D.name (upperSiteLabel (p:=D.beforePulse+1) (d:=siteColorBound (oldDegree n))) (paidSiteColor (n:=n))
+    let old := fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z mc D.name ρ θ raw i x
+    let template := {registeredFundedMasterData base layout.target recv (fun _ _ => 0) δ C det with residual := Finset.univ}
+    nativeBufferedPhysicalWindow (Reg := Register n) (Lab := InstalledPacket.Label template)
+      (Donor := Donor) (Copy := Copy) (S := Tensor) (F := Eu q) (q₁ := q)
+      (m₁ := D.beforePulse) (s₁ := D.beforePulse+1) (v₁ := D.beforePulse+1)
+      (d₁ := d₀+(D.beforePulse+1)) (p₁ := d₀+(D.beforePulse+1))
+      a₀ D raw z mc ρ sf θ donor sw bM lo hi ε δ C code atlas H →
+    (∀ s x, x∈tsupport (donor s) → terminalSlotSwitch χ (layout.target s) x=0) →
+    (∀ j, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (fun x => solvedScalarFamily layout sw old ε x j)) →
+    NativeCarriedBufferedGroupsAt (Copy := Copy) (D := D) (raw := raw) (z := z) (mc := mc)
+      (ρ := ρ) (sf := sf) (θ := θ) (donor := donor) (sw := sw) (lo := lo) (hi := hi)
+      (δ := δ) (C := C) (code := code) (bM := bM) (recipe := recipe) (P := P) (u := u)
+      (graph := graph) (δ₀ := δ₀) (hu := hu) (hb := hb) (hiu := hiu) (door := door)
+      (wk := wk) (hw := hw) (wt := wt) (unit := unit) (r := r) (μ := μ) (rp := rp)
+      (up := up) (base := base) (names := names) (χ := χ) (pay := pay) a₀ ε atlas H accepts := by
+  classical
+  intro axis recv det layout old template physicalWindow off hreg
+  unfold NativeCarriedBufferedGroupsAt
+  intro axis' recv' det' layout' old' g data F cols st acc
+  obtain ⟨frame,seed,same,smooth,rows⟩ := native_carried_physical_field_rows (Donor:=Donor) (Copy:=Copy)
+    D raw hr z mc ρ sf θ donor sw lo hi δ C code bM recipe P u graph δ₀ hu hb hiu door wk hw wt unit
+    r μ rp up base names χ pay hP hiP ε atlas H.anchor off hreg
+  refine ⟨frame,seed,same,smooth,?_⟩
+  intro O' R₀ hO sub hRs hRp bound hbnd
+  obtain ⟨limit,hLimit,accept⟩ := hcap bound hbnd
+  have hsize : d₀-n=n-1 := by omega
+  obtain ⟨R,J,U,buffer,hsR,hposR,germ,covers,locals,cores,rad,hrad,selected⟩ :=
+    native_buffered_physical_window_aligned a₀ D raw z mc ρ sf θ donor sw bM lo hi ε δ C code hsize
+      atlas H physicalWindow (fun _ => bM) frame smooth O' R₀ hO sub hRs hRp limit hLimit
+  refine ⟨R,J,U,buffer,hsR,hposR,germ,covers,
+    fun j => ⟨(locals j).1,(locals j).2.1,accept (buffer j) (locals j).2.2⟩,cores,rad,hrad,?_⟩
+  filter_upwards [selected] with ω elected
+  intro hω
+  obtain ⟨phys,groups⟩ := elected hω
+  refine ⟨phys,?_⟩
+  intro j₀ Φ i doors center inv pulse B source src fourM four valid carr L fields strength initial
+    w axes f order y hx x hs mark lift hlift hbuf a A j β mask slow G
+  have hasCore : a∈nativeBufferedMarkCore atlas i (U j₀) :=
+    native_carried_buffer_core_of_lift D.atlas atlas i (U j₀) mark hbuf lift
+      (nativeClosedAngleMark_onto mark).choose_spec hlift
+  obtain ⟨hslow,hpr,hsp,hheld,hcolumns,hres⟩ := rows Φ i doors source initial y hx hs hlift
+  have selectedAt := groups i j₀ a hasCore
+  refine ⟨hslow,hpr,hsp,hheld,hcolumns,hres,?_⟩
+  exact selectedAt.2 A j hpr hheld hcolumns
+
+end CarriedRows
+
 theorem native_carried_buffered_group_election {Nmin : Fin 2 → ℕ} {Ord Donor Copy : Type*}
     [Fintype Donor] [Fintype Copy] {k q : ℕ}
     (D : NativeInventory (IM n) M n pos) (raw : D.Inputs → M → ℝ) (hr : ∀ i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (raw i))
@@ -233,30 +385,93 @@ theorem native_carried_buffered_group_election {Nmin : Fin 2 → ℕ} {Ord Donor
   obtain ⟨floor,atlas,H,physicalWindow⟩ := window ε ⟨hε.1,hε.2.trans (min_le_left _ _)⟩
   have hreg := solved ε (by simpa only [abs_of_pos hε.1] using hε.2.trans (min_le_right _ ηB))
   refine ⟨floor,atlas,H,?_⟩
-  intro g data F cols st acc
-  obtain ⟨frame,seed,same,smooth,rows⟩ := native_carried_physical_field_rows (Donor:=Donor) (Copy:=Copy)
-    D raw hr z mc ρ sf θ donor sw lo hi δ C code bM recipe P u graph δ₀ hu hb hiu door wk hw wt unit
-    r μ rp up base names χ pay hP hiP ε atlas H.anchor off hreg
-  refine ⟨frame,seed,same,smooth,?_⟩
-  intro O' R₀ hO sub hRs hRp bound hbnd
-  have hsize : d₀-n=n-1 := by omega
-  obtain ⟨R,J,U,buffer,hsR,hposR,germ,covers,locals,cores,rad,hrad,selected⟩ :=
-    native_buffered_physical_window_aligned a₀ D raw z mc ρ sf θ donor sw bM lo hi ε δ C code hsize
-      atlas H physicalWindow (fun _ => bM) frame smooth O' R₀ hO sub hRs hRp bound hbnd
-  refine ⟨R,J,U,buffer,hsR,hposR,germ,covers,locals,cores,rad,hrad,?_⟩
-  filter_upwards [selected] with ω elected
-  intro hω
-  obtain ⟨phys,groups⟩ := elected hω
-  refine ⟨phys,?_⟩
-  intro j₀ Φ i doors center inv pulse B source src fourM four valid carr L fields strength initial
-    w axes f order y hx x hs mark lift hlift hbuf a A j β mask slow G
-  have hasCore : a∈nativeBufferedMarkCore atlas i (U j₀) :=
-    native_carried_buffer_core_of_lift D.atlas atlas i (U j₀) mark hbuf lift
-      (nativeClosedAngleMark_onto mark).choose_spec hlift
-  obtain ⟨hslow,hpr,hsp,hheld,hcolumns,hres⟩ := rows Φ i doors source initial y hx hs hlift
-  have selectedAt := groups i j₀ a hasCore
-  refine ⟨hslow,hpr,hsp,hheld,hcolumns,hres,?_⟩
-  exact selectedAt.2 A j hpr hheld hcolumns
+  exact carried_groups_of_physical_window (hr := hr) (hP := hP) (hiP := hiP) (Copy := Copy) (D := D) (raw := raw) (z := z) (mc := mc)
+      (ρ := ρ) (sf := sf) (θ := θ) (donor := donor) (sw := sw) (lo := lo) (hi := hi)
+      (δ := δ) (C := C) (code := code) (bM := bM) (recipe := recipe) (P := P) (u := u)
+      (graph := graph) (δ₀ := δ₀) (hu := hu) (hb := hb) (hiu := hiu) (door := door)
+      (wk := wk) (hw := hw) (wt := wt) (unit := unit) (r := r) (μ := μ) (rp := rp)
+      (up := up) (base := base) (names := names) (χ := χ) (pay := pay) a₀ ε atlas H
+    (fun bound a => ‖a‖<bound) (fun bound hbnd => ⟨bound,hbnd,fun _ ha => ha⟩)
+    physicalWindow off hreg
+
+/-- Fix the reference seed before the score and solved-slot windows. At the chosen
+coupling each carried group uses a parameter from that seed's own terminal ball. -/
+theorem native_fixed_seed_carried_buffered_group_election {Nmin : Fin 2 → ℕ} {Ord Donor Copy : Type*}
+    [Fintype Donor] [Fintype Copy] {k q : ℕ}
+    (D : NativeInventory (IM n) M n pos) (raw : D.Inputs → M → ℝ) (hr : ∀ i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (raw i))
+    (z : NativeInteger n pos Nmin) (mc : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+    (donor sw : RetainedSite n (D.beforePulse+1) → M → ℝ) (lo hi δ : ℝ)
+    (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+    (bM : Basis (Fin n) ℝ (Eu n)) (metric : ContMDiffRiemannianMetric (IM n) ∞ (Eu n) (TangentSpace (IM n) : M → Type _))
+    (win : NativeBasicRankWindow D raw z mc ρ sf θ donor sw bM metric lo hi δ C code)
+    (hlarge : exactNativeGroupThreshold≤n) (θsw : Fin 2 → M → ℝ)
+    (coords : AllCoordinates n pos (RemainingRegister n) (MasterRegister n))
+    (K O : RetainedSite n (D.beforePulse+1) → Set M) (pwidth : ℝ)
+    (hsite : InstalledRewrittenSites (I := IM n) pos D.name raw coords ρ sf θ θsw K O donor sw pwidth)
+    (recipe : Recipe M D.beforePulse k) (P u : M → Eu d₀) (graph : M → Eu (D.beforePulse+1)) (δ₀ : ℝ)
+    (hu : ContMDiff (IM n) (IM d₀) ∞ u) (hb : ContMDiff (IM n) (IM (D.beforePulse+1)) ∞ graph)
+    (hiu : ∀ x, Function.Injective (mfderiv (IM n) (IM d₀) u x)) (door : ProjectionDoor (n:=n) P u)
+    (wk : Fin k → M → Eu d₀) (hw : ∀ h x, recipe.weight h x ≠ 0 → wk h x ∈ normalSpace (I:=IM n) P x)
+    (wt : ∀ h x, |recipe.weight h x| ≤ 1) (unit : ∀ h x, recipe.weight h x ≠ 0 → inner ℝ (wk h x) (wk h x) = 1)
+    (r : Fin D.beforePulse → Width) (μ : Fin D.beforePulse → ℝ) (rp : Width) (up : ℝ)
+    (base : FourPartData Ord (OldLabel n) (Fin (D.beforePulse+1)) (Modes n) (RetainedSite n (D.beforePulse+1)) (Eu n))
+    (names : Fin q ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin (d₀-n))) (χ : Fin D.beforePulse → M → ℝ)
+    (pay : Donor → Fin D.beforePulse)
+    (hP : ContMDiff (IM n) (IM d₀) ∞ P) (hiP : ∀ x, Function.Injective (mfderiv (IM n) (IM d₀) P x))
+    (a₀ : UnitReferenceSeed (E := Eu n) P) (ord : lo≤hi) :
+    let axis := fundedTorusAxis n
+    let recv := fundedReceiver D.name
+    let det := restoredMasterCode z D.name recv (rowCode code)
+    let layout := CoupledQuint.measuring pos D.name (upperSiteLabel (p:=D.beforePulse+1) (d:=siteColorBound (oldDegree n))) (paidSiteColor (n:=n))
+    let old := fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z mc D.name ρ θ raw i x
+    (∀ s x, x∈tsupport (donor s) → terminalSlotSwitch χ (layout.target s) x=0) →
+    ∃ η κ : ℝ, 0<η ∧ 0<κ ∧ ∀ ε∈Ioc 0 η,
+      nativeTerminalScoreFloor D raw z mc ρ sf θ donor sw bM metric δ C code ε κ ∧
+      ∃ (atlas : NativeCompactMarkAtlas D.atlas n lo hi)
+        (H : NativeHeldNormalAtlas (V := Eu (n-1)) D raw z bM mc ρ θ donor sw δ C code lo hi ε P atlas),
+      ∀ rad κframe : ℝ, 0<rad →
+      ContMDiff (IM n) 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (terminalSolvedScalars D raw z mc ρ θ sw ε) →
+      NativeOptionalFramesOn D raw z sf sw bM mc ρ θ donor metric lo hi δ C code ε κframe →
+      (∀ a∈Metric.closedBall (0 : NormalCoefficientParameters n) rad,
+        TerminalFieldsAt D raw z mc ρ sf θ donor sw lo hi δ C code a₀ a ε) →
+      NativeCarriedBufferedGroupsAt (Copy := Copy) (D := D) (raw := raw) (z := z) (mc := mc)
+      (ρ := ρ) (sf := sf) (θ := θ) (donor := donor) (sw := sw) (lo := lo) (hi := hi)
+      (δ := δ) (C := C) (code := code) (bM := bM) (recipe := recipe) (P := P) (u := u)
+      (graph := graph) (δ₀ := δ₀) (hu := hu) (hb := hb) (hiu := hiu) (door := door)
+      (wk := wk) (hw := hw) (wt := wt) (unit := unit) (r := r) (μ := μ) (rp := rp)
+      (up := up) (base := base) (names := names) (χ := χ) (pay := pay) a₀ ε atlas H
+        (fun bound a => ‖a‖<bound ∧ a∈Metric.closedBall (0 : NormalCoefficientParameters n) rad ∧
+          TerminalFieldsAt D raw z mc ρ sf θ donor sw lo hi δ C code a₀ a ε) := by
+  classical
+  intro axis recv det layout old off
+  let template := {registeredFundedMasterData base layout.target recv (fun _ _ => 0) δ C det with residual := Finset.univ}
+  obtain ⟨ηA,κ,hηA,hκ,window⟩ := native_fixed_seed_buffered_physical
+    (Reg := Register n) (Lab := InstalledPacket.Label template) (Donor := Donor) (Copy := Copy)
+    (S := Tensor) (F := Eu q) (q₁ := q) (m₁ := D.beforePulse) (s₁ := D.beforePulse+1)
+    (v₁ := D.beforePulse+1) (d₁ := d₀+(D.beforePulse+1)) (p₁ := d₀+(D.beforePulse+1))
+    a₀ D raw z mc ρ sf θ donor sw bM metric lo hi δ C code hP hiP hlarge hr θsw coords K O pwidth hsite win ord
+  obtain ⟨ηB,hηB,solved⟩ := native_solved_slot_window D raw z mc ρ sf θ donor sw bM metric lo hi δ C code
+    (nativeExact_of_basic_window D raw z mc ρ sf θ donor sw bM metric δ C code win)
+  refine ⟨min ηA ηB,κ,lt_min hηA hηB,hκ,?_⟩
+  intro ε hε
+  obtain ⟨floor,atlas,H,physicalWindow⟩ := window ε ⟨hε.1,hε.2.trans (min_le_left _ _)⟩
+  have hreg := solved ε (by simpa only [abs_of_pos hε.1] using hε.2.trans (min_le_right _ ηB))
+  refine ⟨floor,atlas,H,?_⟩
+  intro rad κframe hrad solve frames fields
+  apply carried_groups_of_physical_window (hr := hr) (hP := hP) (hiP := hiP) (Copy := Copy) (D := D) (raw := raw) (z := z) (mc := mc)
+      (ρ := ρ) (sf := sf) (θ := θ) (donor := donor) (sw := sw) (lo := lo) (hi := hi)
+      (δ := δ) (C := C) (code := code) (bM := bM) (recipe := recipe) (P := P) (u := u)
+      (graph := graph) (δ₀ := δ₀) (hu := hu) (hb := hb) (hiu := hiu) (door := door)
+      (wk := wk) (hw := hw) (wt := wt) (unit := unit) (r := r) (μ := μ) (rp := rp)
+      (up := up) (base := base) (names := names) (χ := χ) (pay := pay) a₀ ε atlas H _ ?_
+    (physicalWindow rad κframe hrad solve frames fields) off hreg
+  intro bound hbnd
+  refine ⟨min rad bound,lt_min hrad hbnd,?_⟩
+  intro a ha
+  have hball : a∈Metric.closedBall (0 : NormalCoefficientParameters n) rad := by
+    rw [Metric.mem_closedBall,dist_zero_right]
+    exact ha.le.trans (min_le_left _ _)
+  exact ⟨ha.trans_le (min_le_right _ _),hball,fields a hball⟩
 
 /-- For an actual initial terminal point choose the buffer from its
 material pulse before reading the four columns. All the derived packets

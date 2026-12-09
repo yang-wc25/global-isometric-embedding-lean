@@ -353,6 +353,95 @@ theorem native_exact_after_sphere_buffers
     he u hu (fun _ => True) (Filter.Eventually.of_forall (fun _ => trivial))
   exact ⟨q,hq,good⟩
 
+private theorem native_buffered_exact_atlas_window
+    (hf : ContMDiff Iₘ 𝓘(ℝ,ReferenceAmbient n) ∞ f)
+    (hiRef : ∀ x,Injective (mfderiv Iₘ 𝓘(ℝ,ReferenceAmbient n) f x))
+    (hn : exactNativeGroupThreshold≤n) (hr : ∀ j,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw j))
+    (sw : Fin 2 → M → ℝ) (choices : AllCoordinates n pos (RemainingRegister n) (MasterRegister n))
+    (K₀ O₀ : RetainedSite n (D.beforePulse+1) → Set M) (dw : ℝ)
+    (sites : InstalledRewrittenSites (I := Iₘ) pos D.name raw choices ρ sf θ sw K₀ O₀ d ds dw)
+    (paid : NativeBasicRankWindow D raw z m ρ sf θ d ds b g lo hi δ C code) :
+    ∃ e κ : ℝ, 0<e ∧ 0<κ ∧ ∀ ε∈Ioc 0 e,
+      nativeTerminalScoreFloor D raw z m ρ sf θ d ds b g δ C code ε κ ∧
+      ∃ (T : Atlas) (_ : NativeHeldNormalAtlas (V := Eu L) D raw z b m ρ θ d ds δ C code lo hi ε f T),
+        ∀ (i : T.ids) (y : Marks) (hy : y∈T.K i) (primal : Basis (Fin n) ℝ (Eu n)),
+          nativeFiniteTerminalInputsAt D raw z m ρ sf θ d ds b δ C code ε T i y hy primal := by
+  have large : 6400*(2048+1)≤n := (le_max_left _ _).trans hn
+  have dimension : finrank ℝ (CriticalEmbedding.E n)=n := by
+    simpa only [Fintype.card_fin] using Module.finrank_eq_card_basis b
+  have hV : finrank ℝ (Eu L)=(2*n-1)-finrank ℝ (CriticalEmbedding.E n) := by
+    rw [finrank_euclideanSpace_fin,dimension]
+    omega
+  obtain ⟨e₀,κ,he₀,hκ,terms⟩ := native_every_finite_terminal_atlas D raw z m ρ sf θ sw d ds
+    b g δ C code large hr choices K₀ O₀ dw sites paid
+  have exactHeld := nativeExact_of_basic_window D raw z m ρ sf θ d ds b g δ C code paid
+  obtain ⟨e₁,he₁,atlas⟩ := native_window_finite_held_normal_atlas D raw z b m ρ θ d ds δ C code lo hi f
+    sf g hr sites.layout.donor_smooth exactHeld hf hiRef hV
+  refine ⟨min e₀ e₁,κ,lt_min he₀ he₁,hκ,?_⟩
+  intro ε heps
+  obtain ⟨floor,term⟩ := terms ε ⟨heps.1,heps.2.trans (min_le_left _ _)⟩
+  obtain ⟨T,⟨H⟩⟩ := atlas ε ⟨heps.1,heps.2.trans (min_le_right _ _)⟩
+  exact ⟨floor,T,H,term T⟩
+
+/-- On the common terminal and held-atlas interval, apply the exact rotation election
+to the buffers for a fixed reference seed. Each chosen buffer array retains its
+terminal fields at the given coupling and inside the original normal ball. -/
+theorem native_fixed_seed_buffered_exact_election
+    (hf : ContMDiff Iₘ 𝓘(ℝ,ReferenceAmbient n) ∞ f)
+    (hiRef : ∀ x,Injective (mfderiv Iₘ 𝓘(ℝ,ReferenceAmbient n) f x))
+    (hn : exactNativeGroupThreshold≤n) (hr : ∀ j,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw j))
+    (sw : Fin 2 → M → ℝ) (choices : AllCoordinates n pos (RemainingRegister n) (MasterRegister n))
+    (K₀ O₀ : RetainedSite n (D.beforePulse+1) → Set M) (dw : ℝ)
+    (sites : InstalledRewrittenSites (I := Iₘ) pos D.name raw choices ρ sf θ sw K₀ O₀ d ds dw)
+    (paid : NativeBasicRankWindow D raw z m ρ sf θ d ds b g lo hi δ C code) (ord : lo≤hi) :
+    ∃ e κ : ℝ, 0<e ∧ 0<κ ∧ ∀ ε∈Ioc 0 e,
+      nativeTerminalScoreFloor D raw z m ρ sf θ d ds b g δ C code ε κ ∧
+      ∃ (T : Atlas) (H : NativeHeldNormalAtlas (V := Eu L) D raw z b m ρ θ d ds δ C code lo hi ε f T),
+      (∀ (i : T.ids) (y : Marks) (hy : y∈T.K i) (primal : Basis (Fin n) ℝ (Eu n)),
+        nativeFiniteTerminalInputsAt D raw z m ρ sf θ d ds b δ C code ε T i y hy primal) ∧
+      ∀ r κnative : ℝ, 0<r →
+        ContMDiff Iₘ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (terminalSolvedScalars D raw z m ρ θ ds ε) →
+        NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε κnative →
+        (∀ a∈Metric.closedBall (0 : Par) r, TerminalFieldsAt D raw z m ρ sf θ d ds lo hi δ C code seed a ε) →
+        ∀ (O : Set Slow) (R₀ : OldLine n → Slow → ℝ), IsOpen O → Set.univ ×ˢ Icc lo hi ⊆ O →
+          (∀ j,ContMDiffOn ISlow 𝓘(ℝ,ℝ) ∞ (R₀ j) O) → (∀ x s,s∈Icc lo hi → ∀ j,0<R₀ j (x,s)) →
+          ∃ R : OldLine n → Slow → ℝ, (∀ j,ContMDiff ISlow 𝓘(ℝ,ℝ) ∞ (R j)) ∧ (∀ j y,0<R j y) ∧
+            (∀ x s,s∈Icc lo hi → ∀ᶠ y in 𝓝 (x,s), ∀ j,R j y=R₀ j y) ∧
+            ∀ bound>0, ∃ (t : Finset Slab) (U : t → Set Slab) (a : t → Par),
+              (univ : Set Slab)⊆⋃ j,U j ∧
+              (∀ j, IsOpen (U j) ∧ IsCompact (closure (U j)) ∧ ‖a j‖<bound ∧
+                a j∈Metric.closedBall (0 : Par) r ∧ TerminalFieldsAt D raw z m ρ sf θ d ds lo hi δ C code seed (a j) ε) ∧
+              (∀ i,(⋃ j,nativeBufferedMarkCore T i (U j))=T.K i) ∧
+              (∀ i j,nativePrescribedSphereOnCore seed D raw z m ρ sf θ d ds lo hi ε δ C code R (fun _ _ => 1)
+                T i (nativeBufferedMarkCore T i (U j)) (a j)) ∧
+              ∀ (primal : T.ids → Basis (Fin n) ℝ (Eu n)) (frame : T.ids → FrameAt),
+                (∀ i k,ContMDiffOn Iₘ 𝓘(ℝ,ReferenceAmbient n) ∞
+                  (fun x => (frame i x (EuclideanSpace.basisFun _ ℝ k)).val)
+                  (nativePhysicalFrameWindow (I := Iₘ) f (H.anchor i))) →
+                ∃ s>0, (∀ᵐ q : Raw,q∈Metric.closedBall 0 s → RawGood ε R (fun _ _ => 1) t U a T primal frame q) ∧
+                  ∀ u>0, ∃ q∈Metric.ball (0 : Raw) (min u s), RawGood ε R (fun _ _ => 1) t U a T primal frame q := by
+  classical
+  obtain ⟨e,κ,he,hκ,atlases⟩ := native_buffered_exact_atlas_window D raw z m ρ sf θ d ds b g lo hi δ C code
+    hf hiRef hn hr sw choices K₀ O₀ dw sites paid
+  refine ⟨e,κ,he,hκ,?_⟩
+  intro ε hε
+  obtain ⟨floor,T,H,term⟩ := atlases ε hε
+  refine ⟨floor,T,H,term,?_⟩
+  intro r κnative hrad solve frames fields O R₀ hO sub smooth positive
+  have large : 6400*(2048+1)≤n := (le_max_left _ _).trans hn
+  obtain ⟨R,hRs,hRp,germ,elect⟩ := native_sphere_families_of_prescribed_radii_smooth_at
+    seed D raw z m ρ sf θ d ds b g lo hi ε δ C code hf hiRef (by omega) hr ord r κnative hrad
+    solve frames fields O R₀ hO sub smooth positive
+  refine ⟨R,hRs,hRp,germ,?_⟩
+  intro bound hb
+  obtain ⟨t,U,a,cov,buf,live⟩ := elect bound hb
+  refine ⟨t,U,a,cov,buf,fun i => (live T i).1,fun i j => ((live T i).2 j).2,?_⟩
+  exact (native_exact_after_sphere_buffers (Reg := Reg) (Lab := Lab) (Donor := Donor) (Copy := Copy)
+    (S := S) (F := F) (q₁ := q₁) (m₁ := m₁) (s₁ := s₁) (v₁ := v₁) (d₁ := d₁) (p₁ := p₁)
+    seed D raw z m ρ sf θ d ds b lo hi ε δ C code R (fun _ _ => 1) bound t U a cov
+    (fun T i j => ((live T i).2 j).2) (fun j => (buf j).2.2.1) T H term hf hiRef hr
+    hRp hRs (fun _ => contMDiff_const) (fun _ _ _ => rfl) hn sw choices K₀ O₀ dw sites).2
+
 /-- The original paid window fixes the coupling threshold, score floor and
 held-normal atlas. Locally supplied positive smooth radii then determine
 the buffered smooth seed fields. All exact registered signed conclusions on
@@ -394,27 +483,17 @@ theorem native_basic_window_buffered_exact_election
                     t U a T primal frame q := by
   classical
   have large : 6400*(2048+1)≤n := (le_max_left _ _).trans hn
-  have dimension : finrank ℝ (CriticalEmbedding.E n)=n := by
-    simpa only [Fintype.card_fin] using Module.finrank_eq_card_basis b
-  have hV : finrank ℝ (Eu L)=(2*n-1)-finrank ℝ (CriticalEmbedding.E n) := by
-    rw [finrank_euclideanSpace_fin,dimension]
-    omega
-  obtain ⟨e₀,κ,he₀,hκ,terms⟩ := native_every_finite_terminal_atlas D raw z m ρ sf θ sw d ds
-    b g δ C code large hr choices K₀ O₀ dw sites paid
-  have exactHeld := nativeExact_of_basic_window D raw z m ρ sf θ d ds b g δ C code paid
-  obtain ⟨e₁,he₁,atlas⟩ := native_window_finite_held_normal_atlas D raw z b m ρ θ d ds δ C code lo hi f
-    sf g hr sites.layout.donor_smooth exactHeld hf hiRef hV
+  obtain ⟨e₀,κ,he₀,hκ,atlases⟩ := native_buffered_exact_atlas_window D raw z m ρ sf θ d ds b g lo hi δ C code
+    hf hiRef hn hr sw choices K₀ O₀ dw sites paid
   obtain ⟨seed,e₂,he₂,fields⟩ := native_basic_window_sphere_families D raw z m ρ sf θ d ds b g lo hi δ C code
     hf hiRef (by omega) hr sites.layout.flag_selector_smooth sites.layout.selector_smooth sites.layout.donor_smooth paid
-  let e := min (min e₀ e₁) e₂
-  have he : 0<e := lt_min (lt_min he₀ he₁) he₂
+  let e := min e₀ e₂
+  have he : 0<e := lt_min he₀ he₂
   refine ⟨seed,e,κ,he,hκ,?_⟩
   intro ε heps
-  have h₀ : ε∈Ioc 0 e₀ := ⟨heps.1,heps.2.trans ((min_le_left _ _).trans (min_le_left _ _))⟩
-  have h₁ : ε∈Ioc 0 e₁ := ⟨heps.1,heps.2.trans ((min_le_left _ _).trans (min_le_right _ _))⟩
+  have h₀ : ε∈Ioc 0 e₀ := ⟨heps.1,heps.2.trans (min_le_left _ _)⟩
   have h₂ : ε∈Ioc 0 e₂ := ⟨heps.1,heps.2.trans (min_le_right _ _)⟩
-  obtain ⟨floor,hterm⟩ := terms ε h₀
-  obtain ⟨T,⟨H⟩⟩ := atlas ε h₁
+  obtain ⟨floor,T,H,hterm⟩ := atlases ε h₀
   refine ⟨floor,T,H,?_⟩
   intro O R₀ hO sub smooth positive
   obtain ⟨R',hRs,hRp,germ,elect⟩ := fields ε h₂ O R₀ hO sub smooth positive
@@ -425,7 +504,7 @@ theorem native_basic_window_buffered_exact_election
   exact (native_exact_after_sphere_buffers (Reg := Reg) (Lab := Lab) (Donor := Donor) (Copy := Copy)
     (S := S) (F := F) (q₁ := q₁) (m₁ := m₁) (s₁ := s₁) (v₁ := v₁) (d₁ := d₁) (p₁ := p₁)
     seed D raw z m ρ sf θ d ds b lo hi ε δ C code R' (fun _ _ => 1) bound t U a cov
-    (fun T i j => ((live T i).2 j).2) (fun j => (buf j).2.2) T H (hterm T) hf hiRef hr
+    (fun T i j => ((live T i).2 j).2) (fun j => (buf j).2.2) T H hterm hf hiRef hr
     hRp hRs (fun _ => contMDiff_const) (fun _ _ _ => rfl) hn sw choices K₀ O₀ dw sites).2
 
 end Buffered

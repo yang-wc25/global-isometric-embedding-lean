@@ -313,6 +313,48 @@ theorem native_basic_window_buffered_physical
   obtain ⟨q,hq,hpr,good⟩ := choose_registered_raw_from_full_measure Decode _ hr' hall u hu prior priorAE
   exact ⟨q,hq,hpr,good⟩
 
+/-- The terminal atlas and score floor can be fixed before the prescribed radii.
+For the reference seed of the material election, the solved scalars, optional
+frames and terminal fields at the chosen coupling supply its physical window. -/
+theorem native_fixed_seed_buffered_physical
+    (hf : ContMDiff Iₘ 𝓘(ℝ,ReferenceAmbient n) ∞ f)
+    (hiRef : ∀ x,Injective (mfderiv Iₘ 𝓘(ℝ,ReferenceAmbient n) f x))
+    (hn : exactNativeGroupThreshold≤n) (hr : ∀ j,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw j))
+    (sw : Fin 2 → M → ℝ) (choices : AllCoordinates n pos (RemainingRegister n) (MasterRegister n))
+    (K₀ O₀ : RetainedSite n (D.beforePulse+1) → Set M) (dw : ℝ)
+    (sites : InstalledRewrittenSites (I := Iₘ) pos D.name raw choices ρ sf θ sw K₀ O₀ d ds dw)
+    (paid : NativeBasicRankWindow D raw z m ρ sf θ d ds b g lo hi δ C code) (ord : lo≤hi) :
+    ∃ e κscore : ℝ, 0<e ∧ 0<κscore ∧ ∀ ε∈Ioc 0 e,
+      nativeTerminalScoreFloor D raw z m ρ sf θ d ds b g δ C code ε κscore ∧
+      ∃ (T : Atlas) (H : NativeHeldNormalAtlas (V := Eu L) D raw z b m ρ θ d ds δ C code lo hi ε f T),
+        ∀ r κframe : ℝ, 0<r →
+          ContMDiff Iₘ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (terminalSolvedScalars D raw z m ρ θ ds ε) →
+          NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε κframe →
+          (∀ a∈Metric.closedBall (0 : Par) r, TerminalFieldsAt D raw z m ρ sf θ d ds lo hi δ C code seed a ε) →
+          WindowAt seed ε T H := by
+  obtain ⟨e,κscore,he,hκ,window⟩ := native_fixed_seed_buffered_exact_election
+    (Reg := Reg) (Lab := Lab) (Donor := Donor) (Copy := Copy) (S := S) (F := F)
+    (q₁ := q₁) (m₁ := m₁) (s₁ := s₁) (v₁ := v₁) (d₁ := d₁) (p₁ := p₁)
+    seed D raw z m ρ sf θ d ds b g lo hi δ C code hf hiRef hn hr sw choices K₀ O₀ dw sites paid ord
+  refine ⟨e,κscore,he,hκ,?_⟩
+  intro ε hε
+  obtain ⟨floor,T,H,term,run⟩ := window ε hε
+  refine ⟨floor,T,H,?_⟩
+  intro r κframe hrpos solve frames fields O R₀ hO sub smooth positive
+  obtain ⟨R,hRs,hRp,germ,buffers⟩ := run r κframe hrpos solve frames fields O R₀ hO sub smooth positive
+  refine ⟨R,hRs,hRp,germ,?_⟩
+  intro bound hb
+  obtain ⟨t,U,a,cover,small,cores,pay,exactWindow⟩ := buffers bound hb
+  refine ⟨t,U,a,cover,fun j => ⟨(small j).1,(small j).2.1,(small j).2.2.1⟩,cores,pay,?_⟩
+  intro primal frame hframe
+  obtain ⟨s,hs,hselected,_⟩ := exactWindow primal frame hframe
+  obtain ⟨rad,hpos,_,hall⟩ := ae_native_buffered_physical_after_exact seed D raw z m ρ sf θ d ds b
+    lo hi ε δ C code R NoCut t U a T primal frame hr pay (fun i y hy => term i y hy (primal i)) s hs hselected
+  refine ⟨rad,hpos,hall,?_⟩
+  intro u hu prior priorAE
+  obtain ⟨q,hq,hprior,good⟩ := choose_registered_raw_from_full_measure Decode _ hpos hall u hu prior priorAE
+  exact ⟨q,hq,hprior,good⟩
+
 /-- Once a buffered physical window has been obtained, one may use its
 own polar frames on all the marked normal fibers. This version chooses
 the frames before the radii, so exactly the same frames serve every
