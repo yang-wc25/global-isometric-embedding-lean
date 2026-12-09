@@ -1,0 +1,92 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-accel-1-1796789230416",
+  "timestamp_utc": "2026-12-09T04:08:27Z",
+  "commit_sha": "7f35c658d85aafaee62c57acee1fb5fe1b06a2e0",
+  "worker_session": "lean-accel-1",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 4,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.SignedSheetAssembly",
+    "CriticalEmbedding.Endpoint.CorrectionSourceEndpoint",
+    "CriticalEmbedding.Endpoint.UniformSpectralSampling",
+    "CriticalEmbedding.Endpoint.WaveformHeightEndpoint",
+    "CriticalEmbedding.Endpoint.UniformWaveform"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.InstalledPencilRows.signedSheetFamily",
+    "CriticalEmbedding.Endpoint.exists_source_quartic_blocks",
+    "CriticalEmbedding.Endpoint.exists_source_fixed_scale_quartic_endpoint",
+    "CriticalEmbedding.Endpoint.exists_uniform_haar_spectral_mean_sample",
+    "CriticalEmbedding.Endpoint.exists_uniform_haar_spectral_mean_sample_ae",
+    "CriticalEmbedding.Endpoint.MeanSamplingCells.exists_spectral_nodes_ae",
+    "CriticalEmbedding.Endpoint.GlobalPrimaryObservations.exists_spectral_global_sample_ae",
+    "CriticalEmbedding.Endpoint.exists_anchored_waveform_height_endpoint_at_order",
+    "CriticalEmbedding.Endpoint.exists_anchored_waveform_height_endpoint",
+    "CriticalEmbedding.Endpoint.UniformTerminalReceipt.last_stage",
+    "CriticalEmbedding.Endpoint.exists_late_background_waveform_entrance",
+    "CriticalEmbedding.Endpoint.exists_late_background_waveform_source",
+    "CriticalEmbedding.Endpoint.AppliedLastWaveform.of_valid_physical_stage",
+    "CriticalEmbedding.Endpoint.installed_reference_jets_at_terminal_slope",
+    "CriticalEmbedding.Endpoint.exists_late_background_waveform_source_with_slope_jets"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/SignedSheetAssembly.lean": {
+      "bytes": 31379,
+      "git_blob_sha": "3bb1e037035c423baf78c6258614cea322df82eb"
+    },
+    "CriticalEmbedding/Endpoint/CorrectionSourceEndpoint.lean": {
+      "bytes": 31421,
+      "git_blob_sha": "beac98ce1879d70fc76dc12ce347d490f6e370eb"
+    },
+    "CriticalEmbedding/Endpoint/UniformSpectralSampling.lean": {
+      "bytes": 28440,
+      "git_blob_sha": "fae84c5812ad5f3ba0a726d461572fd5598c66c9"
+    },
+    "CriticalEmbedding/Endpoint/WaveformHeightEndpoint.lean": {
+      "bytes": 35175,
+      "git_blob_sha": "44d5ab976fd3491de14c5d4a7372a13d0af9c035"
+    },
+    "CriticalEmbedding/Endpoint/UniformWaveform.lean": {
+      "bytes": 67772,
+      "git_blob_sha": "af6bd298d83fb79fb2272cf49a267c2a9ad0e4ab"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.SignedSheetAssembly CriticalEmbedding.Endpoint.CorrectionSourceEndpoint CriticalEmbedding.Endpoint.UniformSpectralSampling CriticalEmbedding.Endpoint.WaveformHeightEndpoint CriticalEmbedding.Endpoint.UniformWaveform",
+      "exit_code": 1,
+      "duration_sec": 62.82,
+      "output_bytes": 1082933
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 18225,
+      "git_blob_sha": "c2600ac29b8f0d8cd096e7fdd0e394da81504abe"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 208.32
+}
