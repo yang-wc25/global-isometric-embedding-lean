@@ -404,7 +404,7 @@ theorem ordinaryComplexMatrix_realRank (e : Basis (Fin n) ℝ V) (f : LinearMap.
     (ordinaryComplexMatrix e f 0).rank = finrank ℝ f.range := by
   have h : ordinaryComplexMatrix e f 0 = (LinearMap.BilinForm.toMatrix e f).map (algebraMap ℝ ℂ) := by
     ext i j
-    simp [ordinaryComplexMatrix, LinearMap.BilinForm.toMatrix_apply]
+    apply Complex.ext <;> simp [ordinaryComplexMatrix, LinearMap.BilinForm.toMatrix_apply]
   rw [h,ordinaryComplexified_rank]
   have hm : LinearMap.BilinForm.toMatrix e f = LinearMap.toMatrix e e.dualBasis f := by
     ext i j
@@ -714,13 +714,13 @@ theorem InstalledPencilRows.wholeRank_of_released (A : FiniteJetAtlas I M)
     (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (f₀ i)) (b₀ : Basis (Fin n) ℝ E)
     (count : D → ℕ) (names : ∀ d, Fin (count d) ↪ N) (t : Fin p → ℝ)
     (good : ReleasedComplexOrdinary A coords f₀ b₀ count names t) (x : M) (d : D)
-    {b : Basis (Fin n) ℝ (StrongDual ℝ (TangentSpace I x))}
+    {b : Basis (Fin n) ℝ (StrongDual ℝ E)}
     {B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ)}
-    {j : S ≃ₗ[ℝ] SymmetricSquare (TangentSpace I x)} {C : S →L[ℝ] F}
-    {R : PencilStressCoordinates n →ₗ[ℝ] Y} (a : InstalledPencilRows j C b B R)
+    {j : S ≃ₗ[ℝ] SymmetricSquare E} {C : S →L[ℝ] F}
+    {R : PencilStressCoordinates n →ₗ[ℝ] Y} (a : InstalledPencilRows (X := E) j C b B R)
     (hrow : ∀ i, IsMeasuredSquare b B (mvfderiv I (affineGlobalField A f₀ (coords t) (names d i)) x))
     (q : C.ker) (hq : q ≠ 0) :
-    97*n/100 ≤ finrank ℝ (physicalStressBilinear j C q).range := by
+    97*n/100 ≤ finrank ℝ (physicalStressBilinear (X := E) j C q).range := by
   let u := (a.kernelEquiv q).val
   have hu : u ≠ 0 := by
     intro he
@@ -742,10 +742,10 @@ theorem InstalledPencilRows.groupBounds_of_released (A : FiniteJetAtlas I M)
     (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (f₀ i)) (b₀ : Basis (Fin n) ℝ E)
     (count : D → ℕ) (names : ∀ d, Fin (count d) ↪ N) (t : Fin p → ℝ)
     (good : ReleasedComplexOrdinary A coords f₀ b₀ count names t) (x : M) (d : D)
-    {b : Basis (Fin n) ℝ (StrongDual ℝ (TangentSpace I x))}
+    {b : Basis (Fin n) ℝ (StrongDual ℝ E)}
     {B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ)}
-    {j : S ≃ₗ[ℝ] SymmetricSquare (TangentSpace I x)} {C : S →L[ℝ] F}
-    {R : PencilStressCoordinates n →ₗ[ℝ] Y} (a : InstalledPencilRows j C b B R)
+    {j : S ≃ₗ[ℝ] SymmetricSquare E} {C : S →L[ℝ] F}
+    {R : PencilStressCoordinates n →ₗ[ℝ] Y} (a : InstalledPencilRows (X := E) j C b B R)
     (hrow : ∀ i, IsMeasuredSquare b B (mvfderiv I (affineGlobalField A f₀ (coords t) (names d i)) x))
     (htwo : ∀ u v, LinearIndependent ℝ ![u,v] →
       finrank ℝ (coefficientDoubleKernel b B u v) ≤ 13603*ceilSqrt n) : InstalledGroupRankBounds a :=
@@ -763,10 +763,10 @@ theorem InstalledPencilRows.groupBounds_of_measuredReleased {Site Color : Type*}
     (L : MeasuringLayout Site Color N) (η : Site → M → ℝ) (Φ : M → N → ℝ) (ε : ℝ)
     (solve : ∀ y, couplingOperator (L.operator η) (ε,y) (Φ y) = fun i => affineGlobalField A f₀ (coords t) i y)
     (live : ∀ i, L.slot (names d i) = none)
-    {b : Basis (Fin n) ℝ (StrongDual ℝ (TangentSpace I x))}
+    {b : Basis (Fin n) ℝ (StrongDual ℝ E)}
     {B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ)}
-    {j : S ≃ₗ[ℝ] SymmetricSquare (TangentSpace I x)} {C : S →L[ℝ] F}
-    {R : PencilStressCoordinates n →ₗ[ℝ] Y} (a : InstalledPencilRows j C b B R)
+    {j : S ≃ₗ[ℝ] SymmetricSquare E} {C : S →L[ℝ] F}
+    {R : PencilStressCoordinates n →ₗ[ℝ] Y} (a : InstalledPencilRows (X := E) j C b B R)
     (rows : ∀ i, IsMeasuredSquare b B (mvfderiv I (fun y => Φ y (names d i)) x))
     (two : ∀ u v, LinearIndependent ℝ ![u,v] →
       finrank ℝ (coefficientDoubleKernel b B u v) ≤ 13603*ceilSqrt n) : InstalledGroupRankBounds a := by
@@ -988,7 +988,7 @@ theorem absoluteEndpoint_choose_isolates {n q : ℕ} {Ordinary : Type*} [Fintype
   simp [releasedOrdinaryAtoms] at enough
   let e := Fintype.equivFin Ordinary
   let sub : Fin (2*n*(Nat.sqrt n+1)) ↪ Fin (Fintype.card Ordinary) :=
-    ⟨fun i => ⟨i.val,i.isLt.trans_le enough⟩,fun i j hij => Fin.ext (congrArg Fin.val hij)⟩
+    ⟨fun i => ⟨i.val,i.isLt.trans_le enough⟩,fun i j hij => Fin.ext (congrArg (fun z : Fin (Fintype.card Ordinary) ↦ z.val) hij)⟩
   exact ⟨sub.trans e.symm.toEmbedding⟩
 
 variable {E H M N Ordinary : Type*} [Fintype N] [Fintype Ordinary]
