@@ -1,0 +1,108 @@
+$ lake build CriticalEmbedding.Reference.NormalGraphBounds
+[exit=1 duration=9.32s]
+⚠ [2564/2677] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2605/2677] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2607/2677] Replayed CriticalEmbedding.Reference.GraphSeed
+warning: CriticalEmbedding/Reference/GraphSeed.lean: imports `Mathlib.Analysis.InnerProductSpace.ProdL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/GraphSeed.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/GraphSeed.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/GraphSeed.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/GraphSeed.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2608/2677] Replayed CriticalEmbedding.Reference.Checks.Estimates
+warning: CriticalEmbedding/Reference/Checks/Estimates.lean: imports `Mathlib.Analysis.Normed.Group.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/Checks/Estimates.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Reference/Checks/Estimates.lean:54:0: 'CriticalEmbedding.Reference.Phase1Check.stable_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/Estimates.lean:55:0: 'CriticalEmbedding.Reference.Phase1Check.endpoint_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/Estimates.lean:56:0: 'CriticalEmbedding.Reference.Phase1Check.graph_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2862/2894] Replayed GlobalEmbedding.Paper.PositiveRootOrthonormalization
+warning: src/Foundations/GlobalEmbedding/Paper/PositiveRootOrthonormalization.lean: imports `Mathlib.Analysis.InnerProductSpace.GramMatrix` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/PositiveRootOrthonormalization.lean: imports `Mathlib.Analysis.Matrix.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/PositiveRootOrthonormalization.lean:77:0: 'GlobalEmbedding.Paper.positive_root_orthonormalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+✖ [3105/3105] Building CriticalEmbedding.Reference.NormalGraphBounds (6.3s)
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean: imports `Mathlib.Analysis.Calculus.BumpFunction.InnerProduct` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean: imports `Mathlib.Geometry.Manifold.SmoothApprox` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean: imports `Mathlib.Analysis.InnerProductSpace.Calculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/content/repo/.lake/packages/Cli/.lake/build/lib/lean:/content/repo/.lake/packages/batteries/.lake/build/lib/lean:/content/repo/.lake/packages/Qq/.lake/build/lib/lean:/content/repo/.lake/packages/aesop/.lake/build/lib/lean:/content/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/content/repo/.lake/packages/importGraph/.lake/build/lib/lean:/content/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/content/repo/.lake/packages/plausible/.lake/build/lib/lean:/content/repo/.lake/packages/mathlib/.lake/build/lib/lean:/content/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/content/repo/.lake/build/lib/lean /root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /content/repo/CriticalEmbedding/Reference/NormalGraphBounds.lean -o /content/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/NormalGraphBounds.olean -i /content/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/NormalGraphBounds.ilean -c /content/repo/.lake/build/ir/CriticalEmbedding/Reference/NormalGraphBounds.c --setup /content/repo/.lake/build/ir/CriticalEmbedding/Reference/NormalGraphBounds.setup.json --json
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:236:43: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:236:43: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:274:49: This simp argument is unused:
+  ha
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [stableNormalBubbleCoordinates, hc, hx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:275:4: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:275:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:288:15: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:288:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:338:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  inner ℝ a (N y)
+in the target expression
+  a - inner ℝ (N y) a • N y = w y
+
+X : Type u_1
+Y : Type u_2
+inst✝³ : NormedAddCommGroup X
+inst✝² : NormedSpace ℝ X
+inst✝¹ : NormedAddCommGroup Y
+inst✝ : InnerProductSpace ℝ Y
+a : Y
+ha : ‖a‖ = 1
+N : X → Y
+x : X
+L : X →L[ℝ] Y
+hN : HasFDerivAt N L x
+hunit : ∀ᶠ (y : X) in 𝓝 x, ‖N y‖ = 1
+w : X → Y := fun y => a - inner ℝ a (N y) • N y
+y : X
+hy : ‖N y‖ = 1
+⊢ a - inner ℝ (N y) a • N y = w y
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:377:4: Type mismatch: After simplification, term
+  HasFDerivAt.const_sub (HasFDerivAt.smul hφ hN) a
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField X inst✝³.toAddCommGroup inst✝².toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace Y inst✝¹.toAddCommGroup inst✝.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun x => a - ((fun y => inner ℝ a (N y)) • N) x) (-(t • L)) x
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField X inst✝³.toAddCommGroup inst✝².toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace Y inst✝¹.toAddCommGroup inst✝.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun y => a - inner ℝ a (N y) • N y) (-(t • L)) x
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:354:40: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [w, hx, ha]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:459:72: Application type mismatch: The argument
+  ∞
+has type
+  ℕ∞ω
+but is expected to have type
+  ℕ∞
+in the application
+  Continuous.exists_contDiff_approx_and_eqOn ∞
+Some required targets logged failures:
+- CriticalEmbedding.Reference.NormalGraphBounds
+error: build failed
