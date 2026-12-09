@@ -1714,12 +1714,21 @@ private theorem normalDiag_six_shears {ι : Type*} [Fintype ι] [DecidableEq ι]
      Matrix.transvection i j c * Matrix.transvection i j (-1) *
      Matrix.transvection j i 1 * Matrix.transvection i j (-1) : Matrix ι ι ℝ) k l
   rw [Matrix.diagonal_apply]
-  by_cases hi : k = i <;> by_cases hj : k = j <;> by_cases li : l = i <;> by_cases lj : l = j
-  all_goals subst_vars
-  all_goals try simp_all only [Matrix.mul_transvection_apply_same, Matrix.mul_transvection_apply_of_ne]
-  all_goals simp_all [Matrix.mul_transvection_apply_same, Matrix.mul_transvection_apply_of_ne,
-    Matrix.transvection, Matrix.single_apply, Matrix.one_apply,
-    mul_inv_cancel₀ nc, inv_mul_cancel₀ nc] <;> field_simp <;> ring
+  have col (M : Matrix ι ι ℝ) (a b t : ι) (v : ℝ) :
+      (M * Matrix.transvection a b v) k t =
+        if t = b then M k b + v * M k a else M k t := by
+    by_cases eq : t = b
+    · subst t
+      rw [if_pos rfl]
+      exact Matrix.mul_transvection_apply_same a b k v M
+    · rw [if_neg eq]
+      exact Matrix.mul_transvection_apply_of_ne a b k t eq v M
+  by_cases li : l = i <;> by_cases lj : l = j
+  all_goals try subst l
+  all_goals try contradiction
+  all_goals simp only [col, *, ↓reduceIte]
+  all_goals simp only [Matrix.transvection, Matrix.add_apply, Matrix.single_apply, Matrix.one_apply]
+  all_goals (try split_ifs) <;> subst_vars <;> (try simp_all) <;> (try field_simp [nc]) <;> ring
 
 /-- An explicit real-parameter path of determinant-one matrices from the
 identity to any prescribed matrix. Each transvection coefficient varies
@@ -1993,10 +2002,11 @@ theorem normalSphereHomotopy_fix_basepoint {q : ℕ} (hq : 2 < q)
     continuous_subtype_val.comp continuous_fst
   have acted : Continuous (fun p : Icc (0:ℝ) 1 × X => T p.1.1 (raw p)) :=
     (tc.comp ct').clm_apply rc
-  let K : C(Icc (0:ℝ) 1 × X, sphere (0:E q) 1) := ⟨fun p => ⟨T p.1.1 (raw p),by
+  have hsphere (p : Icc (0:ℝ) 1 × X) : T p.1.1 (raw p) ∈ sphere (0:E q) 1 := by
     rw [mem_sphere,dist_zero_right,isoNorm]
-    simpa only [mem_sphere,dist_zero_right] using (H.extend (2*p.1.1-1/2) p.2).2⟩,
-    acted.subtype_mk _⟩
+    simpa only [mem_sphere,dist_zero_right] using (H.extend (2*p.1.1-1/2) p.2).2
+  let K : C(Icc (0:ℝ) 1 × X, sphere (0:E q) 1) :=
+    ⟨fun p => ⟨T p.1.1 (raw p),hsphere p⟩,acted.subtype_mk hsphere⟩
   refine ⟨{toContinuousMap := K,map_zero_left := ?_,map_one_left := ?_},?_⟩
   · intro x
     apply Subtype.ext
@@ -2045,10 +2055,12 @@ theorem normalPuncturedHomotopy_fix_basepoint {q : ℕ} (hq : 2 < q)
     · simpa [len,h] using norm_pos_iff.mpr (f p.2).2
     · exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr p.1.2.2) (norm_nonneg _))
         (mul_pos (lt_of_le_of_ne p.1.2.1 (Ne.symm h)) (norm_pos_iff.mpr (g p.2).2))
-  let K : C(Icc (0:ℝ) 1 × X,{v : E q // v ≠ 0}) := ⟨fun p => ⟨len p • (J p).1,by
+  have hnz (p : Icc (0:ℝ) 1 × X) : len p • (J p).1 ≠ 0 := by
     have ju : ‖(J p).1‖ = 1 := by simpa only [mem_sphere,dist_zero_right] using (J p).2
-    exact smul_ne_zero (positive p).ne' (fun e => by rw [e,norm_zero] at ju; norm_num at ju)⟩,
-    (lc.smul (continuous_subtype_val.comp J.continuous)).subtype_mk _⟩
+    exact smul_ne_zero (positive p).ne' (fun e => by rw [e,norm_zero] at ju; norm_num at ju)
+  let K : C(Icc (0:ℝ) 1 × X,{v : E q // v ≠ 0}) :=
+    ⟨fun p => ⟨len p • (J p).1,hnz p⟩,
+      (lc.smul (continuous_subtype_val.comp J.continuous)).subtype_mk hnz⟩
   refine ⟨{toContinuousMap := K,map_zero_left := ?_,map_one_left := ?_},?_⟩
   · intro x
     apply Subtype.ext
