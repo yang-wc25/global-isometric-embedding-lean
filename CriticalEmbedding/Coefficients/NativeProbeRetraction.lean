@@ -109,11 +109,15 @@ theorem continuous_of_chart (F : Marks → X) (charts : M → Lifts → X)
     continuous_subtype_val.comp ((continuous_apply i).comp (continuous_fst.comp continuous_snd))
   have hco : ContinuousAt co k := hmat.prodMk (hv.continuousAt.prodMk
     ((continuous_subtype_val.comp (continuous_snd.comp continuous_snd)).continuousAt))
-  apply ((smooth c _ k.2.2).comp hco).congr_of_eventuallyEq
+  have hchart : ContinuousAt (charts c) (co k) :=
+    smooth c (fun i => (k.2.1 i : ℝ)) k.2.2
+  have hcomp : ContinuousAt (charts c ∘ co) k :=
+    ContinuousAt.comp (f := co) (g := charts c) (x := k) hchart hco
+  apply hcomp.congr_of_eventuallyEq
   have mem : ∀ᶠ q : K in 𝓝 k, q.1∈(extChartAt I c).source :=
     ((isOpen_extChartAt_source (I := I) c).preimage continuous_fst).mem_nhds hsrc
   filter_upwards [mem] with q hq
-  exact (equal c q.1 hq _ q.2.2).symm
+  exact (equal c q.1 hq (fun i => (q.2.1 i : ℝ)) q.2.2).symm
 
 end Descent
 
@@ -161,15 +165,27 @@ include b in
 theorem kernelProbe_continuous (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i))
     (hd : ∀ j, ContMDiff I 𝓘(ℝ,ℝ) ∞ (d j)) (hs : ContMDiff I 𝓘(ℝ,Values) ∞ Sols)
     (onto : ∀ k : Marks, Surjective (Hold k)) : Continuous (fun k : PaidMark n M lo hi => KP k) := by
-  let chart (c : M) (y : Lifts) := (chartProbes D.atlas b c y.1).comp ((CP c y).comp (displayed b D c y.1))
+  let chart (c : M) (y : Lifts) : G →L[ℝ] G :=
+    (chartProbes D.atlas b c y.1).comp ((CP c y).comp (displayed b D c y.1))
   apply continuous_of_chart (I := I) _ chart
   · intro c v s
     let y : Lifts := (extChartAt I c c,v,s.val)
-    have mem := (extChartAt I c).map_source (mem_extChartAt_source (I := I) c)
-    have hp := ((chartProbes_smooth D.atlas b c).contDiffAt
-      ((isOpen_extChartAt_target (I := I) c).mem_nhds mem)).comp y contDiffAt_fst
-    exact (hp.clm_comp ((chartProjection_smooth b D raw z m ρ θ d ds δ C code ε g hf hd hs onto c v s).clm_comp
-      ((displayed_smoothAt b D c _ mem).comp y contDiffAt_fst))).continuousAt
+    have mem : y.1 ∈ (extChartAt I c).target :=
+      (extChartAt I c).map_source (mem_extChartAt_source (I := I) c)
+    have hfst : ContDiffAt ℝ ∞ (fun t : Lifts => t.1) y := contDiffAt_fst
+    have hprobe : ContDiffAt ℝ ∞ (chartProbes D.atlas b c) y.1 :=
+      (chartProbes_smooth D.atlas b c).contDiffAt ((isOpen_extChartAt_target (I := I) c).mem_nhds mem)
+    have hp : ContDiffAt ℝ ∞ (fun t : Lifts => chartProbes D.atlas b c t.1) y :=
+      ContDiffAt.fun_comp (g := chartProbes D.atlas b c) (f := fun t : Lifts => t.1) y hprobe hfst
+    have hretract : ContDiffAt ℝ ∞ (fun t : Lifts => displayed b D c t.1) y :=
+      ContDiffAt.fun_comp (g := displayed b D c) (f := fun t : Lifts => t.1) y
+        (displayed_smoothAt b D c y.1 mem) hfst
+    have hprojection : ContDiffAt ℝ ∞ (CP c) y :=
+      chartProjection_smooth b D raw z m ρ θ d ds δ C code ε g hf hd hs onto c v s
+    have hinner : ContDiffAt ℝ ∞ (fun t : Lifts => (CP c t).comp (displayed b D c t.1)) y :=
+      hprojection.clm_comp hretract
+    have hchart : ContDiffAt ℝ ∞ (chart c) y := hp.clm_comp hinner
+    exact hchart.continuousAt
   · intro c x hx v s
     apply ContinuousLinearMap.ext
     intro u
@@ -201,6 +217,7 @@ theorem shadow_charts (F : ∀ k : Marks, Old k.1 →L[ℝ] Nrm k.1) (A : M → 
   intro a
   change A c _ (displayed b D c (extChartAt I c x) a)=_
   rw [agree c x hx v s,displayed_original b D c x hx]
+  rfl
 
 theorem shadow_continuous (F : ∀ k : Marks, Old k.1 →L[ℝ] Nrm k.1) (A : M → Lifts → Y →L[ℝ] H₀)
     (smooth : ∀ (c : M) (v : Fin (n/20) → ℝ) (s : Icc lo hi),
