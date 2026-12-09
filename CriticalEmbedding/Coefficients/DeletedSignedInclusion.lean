@@ -58,7 +58,9 @@ theorem retainedSigned_isIso (k : ℕ) (small : IsIso (signedEmbedding σ A iA k
   have eqn : homologyMap (retainedSignedMap σ τ f hf A B iA iB keep) k=
       signedEmbedding σ A iA k ≫ homologyMap (SignedChainComplex.mapComplex σ τ f hf) k ≫ e.inv := by
     apply (cancel_mono e.hom).mp
-    simpa only [Category.assoc,Iso.inv_hom_id,Category.comp_id] using retainedSigned_natural σ τ f hf A B iA iB keep k
+    simp only [Category.assoc, Iso.inv_hom_id, Category.comp_id]
+    rw [show e.hom = signedEmbedding τ B iB k from asIso_hom _]
+    exact retainedSigned_natural σ τ f hf A B iA iB keep k
   rw [eqn]
   infer_instance
 
