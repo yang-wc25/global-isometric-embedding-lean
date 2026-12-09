@@ -24,6 +24,34 @@ local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "Q" => E q
 
+private local instance psrgDualXNorm : NormedAddCommGroup (X →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance psrgDualXSpace : NormedSpace ℝ (X →L[ℝ] ℝ) := inferInstance
+private local instance psrgChartFormNorm : NormedAddCommGroup (X →L[ℝ] X →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance psrgChartFormSpace : NormedSpace ℝ (X →L[ℝ] X →L[ℝ] ℝ) := inferInstance
+private local instance psrgBilinEntryNorm :
+    NormedAddCommGroup ((X →L[ℝ] X →L[ℝ] ℝ) →L[ℝ] EuclideanSpace ℝ (Fin n × Fin n)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance psrgBilinEntrySpace :
+    NormedSpace ℝ ((X →L[ℝ] X →L[ℝ] ℝ) →L[ℝ] EuclideanSpace ℝ (Fin n × Fin n)) := inferInstance
+private local instance psrgValMapNorm : NormedAddCommGroup (X →L[ℝ] Y) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance psrgValMapSpace : NormedSpace ℝ (X →L[ℝ] Y) := inferInstance
+private local instance psrgValHessNorm : NormedAddCommGroup (X →L[ℝ] X →L[ℝ] Y) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance psrgValHessSpace : NormedSpace ℝ (X →L[ℝ] X →L[ℝ] Y) := inferInstance
+private local instance psrgHessReadNorm :
+    NormedAddCommGroup ((X →L[ℝ] X →L[ℝ] Y) →L[ℝ] (X →L[ℝ] X →L[ℝ] ℝ)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance psrgHessReadSpace :
+    NormedSpace ℝ ((X →L[ℝ] X →L[ℝ] Y) →L[ℝ] (X →L[ℝ] X →L[ℝ] ℝ)) := inferInstance
+private local instance psrgHessPairNorm :
+    NormedAddCommGroup (Y →L[ℝ] (X →L[ℝ] X →L[ℝ] Y) →L[ℝ] (X →L[ℝ] X →L[ℝ] ℝ)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance psrgHessPairSpace :
+    NormedSpace ℝ (Y →L[ℝ] (X →L[ℝ] X →L[ℝ] Y) →L[ℝ] (X →L[ℝ] X →L[ℝ] ℝ)) := inferInstance
+
 /-- Geometry of one physical carrier. The phases, kernel chart and sampled
 determinant are chosen on the same stress field after the geometry is priced. -/
 structure PhysicalSourceRowGeometry {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
@@ -87,7 +115,7 @@ theorem PhysicalSourceRowGeometry.shapeRow_jets {S : Type*}
   | succ k =>
     let fee := fun l : Fin q ↦ (ell:ℝ)^(k+1)*‖iteratedFDeriv ℝ (k+1)
       (normalizedNormalShapeRow μ G (physicalShapeColumns frame strength l)) x‖
-    have single : fee i ≤ ∑ l, fee l := Finset.single_le_sum
+    have single : fee i ≤ ∑ l, fee l := Finset.single_le_sum (f := fee)
       (fun l _ ↦ mul_nonneg (pow_nonneg ell.2.le _) (norm_nonneg _)) (Finset.mem_univ i)
     exact (single.trans (geom.rows (k+1) (Nat.succ_le_succ (Nat.zero_le k)) hd x hx)).trans (le_max_right ..)
 
@@ -471,7 +499,7 @@ theorem exists_physicalSourceRow_prices_with_values (A : BufferedScalarAtlas «�
     have du' : DifferentiableAt ℝ u x := (hu.contDiffAt (hopen.mem_nhds hx)).differentiableAt (by simp)
     have small₆ : ‖fderiv ℝ u x‖ ≤ α/6 := (du x hx).trans (by linarith only [ha])
     have estimate := (columnResponse old u Ω hopen (hf.of_le (by simp)) (hu.of_le (by simp)) x hx
-      (first x hx) μ hμ μ1 small₆ ν colReg ((hopen.mem_nhds hx).mono (fun y hy ↦ normalOld y hy))).2.1
+      (first x hx) μ hμ μ1 small₆ ν colReg (Filter.mem_of_superset (hopen.mem_nhds hx) (fun y hy ↦ normalOld y hy))).2.1
     have price : ‖response x‖ ≤ C₁*(α/12)*V := estimate.trans
       (mul_le_mul (mul_le_mul_of_nonneg_left (du x hx) hC₁.le) v₀.1 (norm_nonneg _) (by positivity))
     obtain ⟨iso,hiso⟩ := ShapeResponse.transportedColumn_eq_normal_isometry old u μ α L ν x
