@@ -930,7 +930,7 @@ theorem exists_shifted_angular_remainder (centers : Set X) (compact : IsCompact 
         _ ≤ _ := mul_le_mul_of_nonneg_right
           (mul_le_mul cost (le_add_of_nonneg_right (pow_nonneg (abs_nonneg _) _)) hd.1.le fee₀)
           (Real.exp_pos _).le
-    · have outside : 1 ≤ |ρ|*‖y‖ := by
+    · have outside : 1 ≤ |ρ| * ‖y‖ := by
         have h : ρ • y ∉ closedBall (0:X) 1 := fun hit ↦ active (Or.inr hit)
         exact le_of_lt (by simpa [mem_closedBall,dist_zero_right,norm_smul,Real.norm_eq_abs] using h)
       have one : 1 ≤ |ρ|^N * (1+‖y‖)^N := by
@@ -1923,8 +1923,8 @@ private theorem centerAmplitude_taylor_jet_bounds (a : I) (t : MeanIntensityFiel
     calc
       _ ≤ ((‖T‖*|(k.factorial:ℝ)⁻¹|)*‖y‖^k)*(B*Real.exp (-b*‖y‖^2)) :=
         mul_le_mul_of_nonneg_left (paid z hz y (i+k) (by omega)) (by positivity)
-      _ = (‖T‖*|(k.factorial:ℝ)⁻¹|*B)*(‖y‖^k*Real.exp (-b*‖y‖^2)) := by ring
-      _ ≤ _ := (mul_le_mul_of_nonneg_left (absorb k) (by positivity : 0 ≤ ‖T‖*|(k.factorial:ℝ)⁻¹|*B)).trans
+      _ = (‖T‖*|(k.factorial:ℝ)⁻¹| * B)*(‖y‖^k*Real.exp (-b*‖y‖^2)) := by ring
+      _ ≤ _ := (mul_le_mul_of_nonneg_left (absorb k) (by positivity : 0 ≤ ‖T‖*|(k.factorial:ℝ)⁻¹| * B)).trans
         (by change _ ≤ (fee k + fee (k+1))*g; rw [← mul_assoc];
             exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_right (positive _)) (Real.exp_pos _).le)
   · intro d hd path err
