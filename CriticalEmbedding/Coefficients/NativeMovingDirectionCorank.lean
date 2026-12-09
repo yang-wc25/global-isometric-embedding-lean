@@ -153,7 +153,7 @@ private theorem anchored_graph_rank_null (oU : IsOpen U)
     change HasFDerivAt (fun u => materialGraphEvaluation (π.comp (F z.2)) (sl u)) _ _
     simp_rw [materialGraphEvaluation_affine]
     simpa only [zero_add] using
-      (hasFDerivAt_const z.1 (materialGraphEvaluation (π.comp (F z.2)) 0)).add (V.hasFDerivAt.comp z.1 slD)
+      (hasFDerivAt_const (materialGraphEvaluation (π.comp (F z.2)) 0) z.1).add (V.hasFDerivAt.comp z.1 slD)
   have dN := ((sm.contDiffAt (op.mem_nhds hn)).differentiableAt (by simp)).hasFDerivAt
   have identity : (fderiv ℝ normal z).comp L=(rankQNormalBlock B).comp (V.comp (fderiv ℝ sl z.1)) :=
     (dN.comp z.1 di).unique ((rankQSchur_hasFDerivAt_self B).comp z.1 dc)

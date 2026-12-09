@@ -93,10 +93,10 @@ theorem original_high_node_on_common_frame {n k t a : ℕ}
   have smallAE : ∀ᵐ θ : RealChartSpace (finrank ℝ (V₀ →L[ℝ] X)),small (linearFrameCoordinates V₀ X θ) :=
     ae_all_iff.mpr (fun i => ae_frame_avoids_high_images (bad i) (charts i) cost)
   have nested := ae_nested_frame_restriction inc hf small smallAE
-  obtain ⟨D,dimD,signedD⟩ := exists_definite_testPlane_of_index Q sign definite
-  have sameD : finrank ℝ D=finrank ℝ V := by simpa [V] using dimD
+  obtain ⟨«D»,dimD,signedD⟩ := exists_definite_testPlane_of_index Q sign definite
+  have sameD : finrank ℝ «D»=finrank ℝ V := by simpa [V] using dimD
   obtain ⟨O,openO,nonempty,guard⟩ := exists_open_frames_from_definite_plane (Y := V) Q sign
-    ∅ isClosed_empty (fun _ _ _ h => h.elim) D sameD signedD (fun _ _ _ => notMem_empty _)
+    ∅ isClosed_empty (fun _ _ _ h => h.elim) «D» sameD signedD (fun _ _ _ => notMem_empty _)
   let read := linearFrameCoordinates V X
   have pos := (openO.preimage read.continuous).measure_pos volume (nonempty.preimage read.surjective)
   obtain ⟨θ,inO,hT,hS⟩ := Measure.exists_mem_of_measure_ne_zero_of_ae pos.ne'
@@ -159,10 +159,10 @@ theorem original_signed_sheet_of_two_incidence_covers {n a : ℕ}
     (cost : a+(pencilTestDim 96 n+1)≤n)
     (cubic : ∀ i : Fin (finrank ℝ X),differentiableImageCover
       (regularCubicFailures W C P (originalMaterialPivot i) 96 β mask) (n-1-96*96)) :
-    ∃ (D : Submodule ℝ X) (i : Fin (finrank ℝ X)),finrank ℝ D=n/9 ∧
-    ∃ Q : ExactSignedProjectiveSheet W C τ sign (univ∩(D:Set X)∩{x | (originalMaterialPivot i).read x=1}) 96,
+    ∃ («D» : Submodule ℝ X) (i : Fin (finrank ℝ X)),finrank ℝ «D»=n/9 ∧
+    ∃ Q : ExactSignedProjectiveSheet W C τ sign (univ∩(«D»:Set X)∩{x | (originalMaterialPivot i).read x=1}) 96,
       Q.d=n/9-1-96*96 ∧ AnalyticOnNhd ℝ Q.φ Q.U ∧
-      (∀ y∈Q.U,Surjective (intrinsicTerminalSchur W (D⊓(originalMaterialPivot i).read.ker) C (Q.φ y))) ∧
+      (∀ y∈Q.U,Surjective (intrinsicTerminalSchur W («D»⊓(originalMaterialPivot i).read.ker) C (Q.φ y))) ∧
       (∀ y∈Q.U,Surjective (intrinsicTerminalSchur W P C (Q.φ y))) ∧
       ∃ (I : Type u) (_ : Countable I),Nonempty (IntrinsicCubicBadCharts W C β mask Q.φ Q.U I) := by
   let k := n/9
@@ -210,17 +210,17 @@ theorem original_groups_of_two_incidence_covers {n a : ℕ} (tail : 100000000000
     (cost : a+(pencilTestDim 96 n+1)≤n)
     (cubic : ∀ i : Fin (finrank ℝ X),differentiableImageCover
       (regularCubicFailures W C P (originalMaterialPivot i) 96 β mask) (n-1-96*96)) :
-    ∃ (D : Submodule ℝ X) (i : Fin (finrank ℝ X)),finrank ℝ D=n/9 ∧
-      signedCubicGroups W C hC τ sign (univ∩(D:Set X)∩{x | (originalMaterialPivot i).read x=1}) β mask n := by
-  obtain ⟨D,j,dk,Q,qd,_,_,_,I,c,⟨A⟩⟩ := original_signed_sheet_of_two_incidence_covers W C
+    ∃ («D» : Submodule ℝ X) (i : Fin (finrank ℝ X)),finrank ℝ «D»=n/9 ∧
+      signedCubicGroups W C hC τ sign (univ∩(«D»:Set X)∩{x | (originalMaterialPivot i).read x=1}) β mask n := by
+  obtain ⟨«D»,j,dk,Q,qd,_,_,_,I,c,⟨A⟩⟩ := original_signed_sheet_of_two_incidence_covers W C
     topology hn dimW dimE square hC P β mask τ sign definite high cost cubic
   letI : Countable I := c
   obtain ⟨left,weak⟩ := signed_material_group_fees tail
-  let sheet := univ∩(D:Set X)∩{x | (originalMaterialPivot j).read x=1}
+  let sheet := univ∩(«D»:Set X)∩{x | (originalMaterialPivot j).read x=1}
   have step := signedGroupStep_outside_cubic_bad_charts W C hC τ sign sheet β mask 96 (97*n/100)
     (n/(17*96)) (13603*(Nat.sqrt n+1)) Q A (hn.symm ▸ dimW) (square.trans hn.symm) symm
     (by decide) minrank double (by simpa only [qd,hn] using left) (by simpa only [qd] using weak)
-  refine ⟨D,j,dk,Q,I,c,A,qd,?_⟩
+  refine ⟨«D»,j,dk,Q,I,c,A,qd,?_⟩
   exact exists_independent_signed_groups W C hC τ sign (A.goodPart sheet) β mask 96 (n/(17*96)) step
 
 end GroupAssembly

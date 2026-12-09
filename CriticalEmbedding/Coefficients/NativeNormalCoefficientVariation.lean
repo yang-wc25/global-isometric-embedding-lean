@@ -125,7 +125,7 @@ theorem continued_kernel_derivative (A : X → V →L[ℝ] Y) (Q : X → V) (x :
     (hQ : HasFDerivAt Q dQ x) (equation : ∀ᶠ t in 𝓝 x,A t (Q t)=0) (v : X) :
     (A x) (dQ v)+(dA v) (Q x)=0 := by
   have zero : HasFDerivAt (fun t => A t (Q t)) (0 : X →L[ℝ] Y) x :=
-    (hasFDerivAt_const x (0:Y)).congr_of_eventuallyEq equation
+    (hasFDerivAt_const (0:Y) x).congr_of_eventuallyEq equation
   exact DFunLike.congr_fun ((hA.clm_apply hQ).unique zero) v
 
 /-- At the original kernel section, a moving normal change of basis
@@ -135,7 +135,7 @@ theorem continued_kernel_change_of_frame (A : X → V →L[ℝ] Y) (x : X) (Q : 
     (change : X → Y →L[ℝ] Z) (cont : ContinuousAt change x) :
     HasFDerivAt (fun t => change t (A t Q)) ((change x).comp (dA.flip Q)) x := by
   have col : HasFDerivAt (fun t => A t Q) (dA.flip Q) x := by
-    simpa only [ContinuousLinearMap.comp_zero,zero_add] using hA.clm_apply (hasFDerivAt_const x Q)
+    simpa only [ContinuousLinearMap.comp_zero,zero_add] using hA.clm_apply (hasFDerivAt_const Q x)
   exact MarkedDerivativeNaturality.frame_at_zero (fun t => A t Q) (dA.flip Q) x col zero change cont
 
 end Variation
