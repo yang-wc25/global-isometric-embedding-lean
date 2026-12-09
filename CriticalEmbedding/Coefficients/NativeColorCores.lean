@@ -73,9 +73,9 @@ theorem build_anchor_cone {O : Set (Y×X)} (op : IsOpen O) {j : ℕ} (A : CoreSt
   let V := coneCell A.names A.core c a
   let F := {x : X // (a,x)∈O}
   let base : Family coreColor P F := {
-    map := fun s h => ⟨fun w => ⟨A.cells.map s (live_of_anchor h) w,A.good s _ a h.2.2 w⟩,
-      (A.cells.map s _).continuous.subtype_mk _⟩
-    agree := fun s t hs ht st w => Subtype.ext (A.cells.agree s t _ _ st w) }
+    map := fun s h => ⟨fun w => ⟨A.cells.map s (live_of_anchor h) w,A.good s (live_of_anchor h) a h.2.2 w⟩,
+      (A.cells.map s (live_of_anchor h)).continuous.subtype_mk _⟩
+    agree := fun s t hs ht st w => Subtype.ext (A.cells.agree s t (live_of_anchor hs) (live_of_anchor ht) st w) }
   have pd s t (st : s⊆t) (h : P t) : P s := ⟨st.trans h.1,colorful_mono h.2.1 st,fun l hl => h.2.2 l (st hl)⟩
   have vd s t (st : s⊆t) (h : V t) : V s := ⟨st.trans h.1,colorful_mono h.2.1 st,fun l hl => h.2.2 l (st hl)⟩
   obtain ⟨E,prev⟩ := extend_complex coreColor P V (fun _ => anchor_to_cone c) pd vd (fun _ h => h.2.1) fills base
@@ -187,7 +187,7 @@ theorem extend_cores {O : Set (Y×X)} (op : IsOpen O) (fill : ∀ y : Y,FillsFac
       (w : face (colors coreColor s)) : chosen t ht (inclusion (colors_mono coreColor st) w)=chosen s hs w := by
     by_cases oldt : t⊆A.names
     · rw [kept t ht oldt,kept s hs (st.trans oldt)]
-      exact A.cells.agree s t _ _ st w
+      exact A.cells.agree s t (oldFace s hs (st.trans oldt)) (oldFace t ht oldt) st w
     obtain ⟨a,na⟩ := hasNew t ht oldt
     have kt := cone t ht a na
     rw [new t ht a na]
@@ -195,13 +195,13 @@ theorem extend_cores {O : Set (Y×X)} (op : IsOpen O) (fill : ∀ y : Y,FillsFac
     · have atA : atAnchor A.names A.core a s :=
         ⟨olds,hs.2.1,fun l hl => kt.2.2 l (st hl) (fun eq => early l (olds hl) (congrArg Prod.fst eq))⟩
       rw [kept s hs olds,← (E a).old s atA]
-      exact (E a).maps.agree s t _ _ st w
+      exact (E a).maps.agree s t (anchor_to_cone c atA) kt st w
     · obtain ⟨b,nb⟩ := hasNew s hs olds
       have eq : (c,b)=(c,a) := ht.2.1 (st nb) na rfl
       have ba : b=a := congrArg Prod.snd eq
       subst b
       rw [new s hs a nb]
-      exact (E a).maps.agree s t _ _ st w
+      exact (E a).maps.agree s t (cone s hs a nb) kt st w
   refine ⟨{names := L,core := K,closed := ?_,earlier := ?_,cover := ?_,
     cells := ⟨chosen,compatible⟩,good := ?_}⟩
   · intro l
@@ -230,11 +230,11 @@ theorem extend_cores {O : Set (Y×X)} (op : IsOpen O) (fill : ∀ y : Y,FillsFac
     by_cases old : s⊆A.names
     · change (y,chosen s hs w)∈O
       rw [kept s hs old]
-      exact A.good s _ y (fun l hl => oldK l (old hl) ▸ hy l hl) w
+      exact A.good s (oldFace s hs old) y (fun l hl => oldK l (old hl) ▸ hy l hl) w
     · obtain ⟨a,na⟩ := hasNew s hs old
       change (y,chosen s hs w)∈O
       rw [new s hs a na]
-      exact (E a).good y (inside s a y na hy) s _ w
+      exact (E a).good y (inside s a y na hy) s (cone s hs a na) w
 
 /-- All colors have finite compact core covers and compatible maps on every
 actual colorful intersection, constructed from the fiber fillings. -/
