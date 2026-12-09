@@ -13,6 +13,8 @@ import CriticalEmbedding.Convergence.Smoothing.TensorSectionCoordinates
 import CriticalEmbedding.Convergence.UnsmoothedPhysicalMetricLimit
 import CriticalEmbedding.Convergence.PhysicalNormalMeanSourcePrices
 import Mathlib.MeasureTheory.Constructions.Pi
+import Mathlib.MeasureTheory.Group.Integral
+import Mathlib.Analysis.Calculus.Deriv.Shift
 
 /-!
 # The original tensor price in the degree-zero material mean
@@ -33,6 +35,57 @@ noncomputable section
 
 open Set Filter Function MeasureTheory Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
 open scoped ContDiff Topology BigOperators Classical
+namespace CriticalEmbedding.Endpoint.GaussianPrimary
+
+variable {n N : ℕ}
+
+private theorem envelopeRow_neg_offset_of_even (a : E n → E N)
+    (even : ∀ z, a (-z) = a z) (smooth : Differentiable ℝ a) (y u : E n) :
+    envelopeRow a (-y) u = -envelopeRow a y u := by
+  have reflected := (smooth (-y)).hasFDerivAt.comp y ((hasFDerivAt_id y).neg)
+  change HasFDerivAt (fun z ↦ a (-z))
+    ((fderiv ℝ a (-y)).comp (-(ContinuousLinearMap.id ℝ (E n)))) y at reflected
+  rw [show (fun z ↦ a (-z)) = a from funext even] at reflected
+  have point := DFunLike.congr_fun reflected.fderiv u
+  change fderiv ℝ a y u = fderiv ℝ a (-y) (-u) at point
+  rw [map_neg] at point
+  have odd : fderiv ℝ a (-y) u = -fderiv ℝ a y u := by rw [point, neg_neg]
+  simp only [envelopeRow, odd, inner_neg_left, even y, neg_smul]
+  abel
+
+/-- Reflecting both the width and the native offset preserves the Hermitian
+kernel of two even envelopes, including both of its original velocity rows. -/
+theorem kernel_neg_width_neg_offset_of_even (ξ : E n →L[ℝ] ℝ) (a b : E n → E N)
+    (ha : ∀ z, a (-z) = a z) (hb : ∀ z, b (-z) = b z)
+    (da : Differentiable ℝ a) (db : Differentiable ℝ b) (d : ℝ) (y u v : E n) :
+    kernel ξ a b (-d) (-y) u v = kernel ξ a b d y u v := by
+  simp only [kernel, realRow, imagRow, norm_neg, envelopeRow_neg_offset_of_even a ha da,
+    envelopeRow_neg_offset_of_even b hb db, ha y, hb y, neg_smul, smul_neg, neg_neg]
+
+/-- The first width coefficient of the same uncut kernel is odd in its
+native offset. In particular this keeps the two original real envelopes. -/
+theorem deriv_kernel_zero_neg_offset_of_even (ξ : E n →L[ℝ] ℝ) (a b : E n → E N)
+    (ha : ∀ z, a (-z) = a z) (hb : ∀ z, b (-z) = b z)
+    (da : Differentiable ℝ a) (db : Differentiable ℝ b) (y u v : E n) :
+    deriv (fun d : ℝ ↦ kernel ξ a b d (-y) u v) 0 =
+      -deriv (fun d : ℝ ↦ kernel ξ a b d y u v) 0 := by
+  let g := fun d : ℝ ↦ kernel ξ a b d y u v
+  have same : (fun d : ℝ ↦ kernel ξ a b d (-y) u v) = (fun d ↦ g (-d)) := by
+    funext d
+    simpa only [g, neg_neg] using kernel_neg_width_neg_offset_of_even ξ a b ha hb da db (-d) y u v
+  have reg : DifferentiableAt ℝ g (-(0:ℝ)) := by
+    dsimp only [g, kernel, realRow, imagRow]
+    fun_prop
+  have reflected : HasDerivAt (fun d : ℝ ↦ g (-d)) (deriv g (-(0:ℝ)) * (-1)) 0 :=
+    reg.hasDerivAt.comp (0:ℝ) (hasDerivAt_id (0:ℝ)).neg
+  rw [same]
+  simpa only [neg_zero, mul_neg, mul_one] using reflected.deriv
+
+#print axioms kernel_neg_width_neg_offset_of_even
+#print axioms deriv_kernel_zero_neg_offset_of_even
+
+end CriticalEmbedding.Endpoint.GaussianPrimary
+
 namespace CriticalEmbedding.Endpoint
 
 open CriticalEmbedding.Phase1 Convergence Convergence.Smoothing Correction.Phase1 Installation
@@ -332,6 +385,30 @@ theorem NormalMeanChart.materialMeanDifference_zero_eq_affine (D : NormalMeanCha
   · simp [NormalMeanChart.materialMeanDifference, NormalMeanChart.zeroMeanOffset,
       NormalMeanChart.zeroMeanResponse, hz]
 
+/-- The first forcing uses the linear leading response at the negative
+first Taylor coefficient of the already selected zeroth intensity. -/
+theorem NormalMeanChart.materialMeanDifference_one_eq_response (D : NormalMeanChart S k F e σ)
+    (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω) (table : MaterialPrimaryTable A)
+    (T : SymmetricTensorSection (I := 𝓘(ℝ, E n)) (M := M)) (C : ℝ) (z : D.domain) :
+    let stages := constructedMeanGrade A (fun x ↦ D.readGlobalMeanTensor T x.1) C table.operator
+    D.materialMeanDifference A table T C 1 z.1 =
+      -(D.zeroMeanResponse A z.1 (table.operator 1 (stages 0).2 z)) := by
+  intro stages
+  let target := fun x : D.domain ↦ D.readGlobalMeanTensor T x.1
+  have first : (stages 1).1 z = -(table.operator 1 (stages 0).2 z) := by
+    simpa only [Fin.sum_univ_one, Fin.val_zero, Nat.zero_add, Nat.sub_self] using
+      constructedMeanGrade_higher A target C table.operator 0 z
+  have intensity : (stages 1).2 z = (A z).selected 1 0 ((stages 1).1 z) := by
+    change (constructedMeanGrade A target C table.operator 1).2 z = _
+    rw [constructedMeanGrade_intensity] <;>
+      simp only [fitMeanField, PhysicalMeanCover.selected, if_neg Nat.one_ne_zero]
+  rw [NormalMeanChart.materialMeanDifference, dif_pos z.property]
+  change table.operator 0 (stages 1).2 z - (stages 1).1 z = _
+  rw [table.operator_zero]
+  change (A z).leading ((stages 1).2 z) - (stages 1).1 z = _
+  rw [intensity, first, ← (D.zeroMeanResponse A z.1).map_neg]
+  rw [NormalMeanChart.zeroMeanResponse, dif_pos z.property] <;> rfl
+
 end AffineMaterialTarget
 
 
@@ -398,6 +475,123 @@ variable {Kθ : Set P} {site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M} {i : ι} 
   {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ}
 
 namespace SpatialGaussianFamily
+
+open GaussianPrimary in
+private theorem flatGround_slot_reflect (menu : CenteredGaussianMenu Kθ n)
+    (flat : ∀ (θ : Kθ) (d : ℝ) (x : X), menu.mark θ (d,x) =
+      { menu.mark θ (0,x) with width := d })
+    (grade : ∀ j, menu.grade j = 0) (multi : ∀ j i, menu.multi j i = 0)
+    (θ : Kθ) (x y u v : X) (d : ℝ) :
+    (menu.mark θ (d,x)).cutSlot menu.cutoff menu.coordinate menu.grade menu.multi 0 (-y) u v =
+      (menu.mark θ (-d,x)).cutSlot menu.cutoff menu.coordinate menu.grade menu.multi 0 y u v := by
+  let amp := menu.amplitude θ (0,x)
+  have ev (im : Bool) (s : X) : amp im (-s) = amp im s := by
+    simp [amp, CenteredGaussianMenu.amplitude, PolynomialMark.chartAmplitude, relativeFactor,
+      PolynomialMark.chirped, PolynomialMark.polynomial, grade, multi]
+  have reg (im : Bool) : Differentiable ℝ (amp im) :=
+    (menu.amplitude_regular θ (0,x) im).differentiable (by simp)
+  have same (w : ℝ) (im : Bool) : menu.amplitude θ (w,x) im = amp im := by
+    funext s
+    unfold CenteredGaussianMenu.amplitude
+    rw [flat θ w x]
+    simp [amp, CenteredGaussianMenu.amplitude, PolynomialMark.chartAmplitude,
+      PolynomialMark.chirped, PolynomialMark.polynomial, grade]
+  have slot (w : ℝ) (s : X) :
+      (menu.mark θ (w,x)).cutSlot menu.cutoff menu.coordinate menu.grade menu.multi 0 s u v =
+        (menu.mark θ (0,x)).weight * kernel (menu.mark θ (0,x)).frequency
+          (amp false) (amp true) w s u v := by
+    rw [PolynomialMark.cutSlot, menu.zero_cut_amplitude, menu.zero_cut_amplitude,
+      same, same, flat θ w x]
+  rw [slot, slot]
+  exact congrArg ((menu.mark θ (0,x)).weight * ·) (by
+    simpa only [neg_neg] using kernel_neg_width_neg_offset_of_even
+      (menu.mark θ (0,x)).frequency (amp false) (amp true)
+      (ev false) (ev true) (reg false) (reg true) (-d) y u v)
+
+private theorem reflected_first_coefficient (L : MaterialPrimarySource A)
+    (measure : L.nativeMeasure = (volume : Measure X))
+    (reflect : ∀ x y θ d, L.resolved x (-y) θ d = L.resolved x y θ (-d))
+    (t : MeanIntensityField A) : L.toTaylor.coefficient t 1 = 0 := by
+  have even (y : X) : L.toTaylor.centerAmplitude t 0 (-y) = L.toTaylor.centerAmplitude t 0 y := by
+    funext x
+    apply congrArg (fun v : StrongDual ℝ S ↦ (L.siteIntensity t x * L.centerJacobian x) • v)
+    apply integral_congr_ae
+    filter_upwards [] with θ
+    change L.kernelCoefficient 0 x (-y) θ = L.kernelCoefficient 0 x y θ
+    simpa only [MaterialPrimarySource.kernelCoefficient, Nat.factorial_zero, Nat.cast_one,
+      inv_one, one_smul, iteratedDeriv_zero, neg_zero] using reflect x y θ 0
+  have odd (x y : X) : L.toTaylor.centerAmplitude t 1 (-y) x = -L.toTaylor.centerAmplitude t 1 y x := by
+    have ker (θ) : L.kernelCoefficient 1 x (-y) θ = -L.kernelCoefficient 1 x y θ := by
+      have turn : L.resolved x (-y) θ = fun d ↦ L.resolved x y θ (-d) :=
+        funext (reflect x y θ)
+      simp only [MaterialPrimarySource.kernelCoefficient, Nat.factorial_one, Nat.cast_one,
+        inv_one, one_smul, iteratedDeriv_one, turn, deriv_comp_neg, neg_zero]
+    change (L.siteIntensity t x * L.centerJacobian x) • (∫ θ, L.kernelCoefficient 1 x (-y) θ ∂L.siteLaw x) =
+      -((L.siteIntensity t x * L.centerJacobian x) • ∫ θ, L.kernelCoefficient 1 x y θ ∂L.siteLaw x)
+    simp_rw [ker]
+    rw [integral_neg, smul_neg]
+  have cancel (f : X → StrongDual ℝ S) (flip : ∀ y, f (-y) = -f y) : (∫ y, f y) = 0 := by
+    have eq := MeasureTheory.integral_neg_eq_self f (volume : Measure X)
+    simp_rw [flip] at eq
+    rw [integral_neg] at eq
+    ext q
+    have h := congrArg (fun w : StrongDual ℝ S ↦ w q) eq
+    change -((∫ y, f y) q) = (∫ y, f y) q at h
+    change (∫ y, f y) q = 0
+    linarith
+  have spatial : L.toTaylor.moment t 0 1 = 0 := by
+    rw [L.moment_eq_integral, measure]
+    apply cancel
+    intro y
+    simp only [MaterialPrimarySource.nativeTerm, even, Nat.factorial_one, Nat.cast_one,
+      inv_one, one_smul, iteratedFDeriv_one_apply, map_neg, neg_neg]
+  have width : L.toTaylor.moment t 1 0 = 0 := by
+    rw [L.moment_eq_integral, measure]
+    apply cancel
+    intro y
+    simp only [MaterialPrimarySource.nativeTerm, Nat.factorial_zero, Nat.cast_one, inv_one,
+      one_smul, iteratedFDeriv_zero_apply, odd, map_neg]
+  rw [PrimaryTaylorSource.coefficient, Fin.sum_univ_two]
+  change L.toTaylor.moment t 0 1 + L.toTaylor.moment t 1 0 = 0
+  rw [spatial, width, add_zero]
+
+/-- For the fixed ground Gaussian list, the first material difference vanishes on
+the whole chart model for the original law, physical table, and zeroth intensity. -/
+theorem materialMeanDifference_one_eq_zero_of_flat_ground
+    (G : SpatialGaussianFamily A I)
+    (pol : ∀ a, GaussianSourcePlan.EnergyAgreement (G.plan a) (G.measureData a))
+    (flat : ∀ a (θ : Kθ) (d : ℝ) (x : X), (G.menu a).mark θ (d,x) =
+      { (G.menu a).mark θ (0,x) with width := d })
+    (grade : ∀ a j, (G.menu a).grade j = 0)
+    (multi : ∀ a j i, (G.menu a).multi j i = 0)
+    (T : SymmetricTensorSection (I := IM) (M := M)) (C : ℝ) :
+    D.materialMeanDifference A (G.table pol) T C 1 = 0 := by
+  have reflect (a : I) (x y : X) (θ : Kθ) (d : ℝ) :
+      (G.mother pol a).resolved x (-y) θ d = (G.mother pol a).resolved x y θ (-d) := by
+    change (if x ∈ (G.plan a).tube.centerWindow then (G.transport a).symm
+      (GaussianSourcePlan.extended (D := D) (G := G.menu a) (-y) θ (d,x)) else 0) =
+      (if x ∈ (G.plan a).tube.centerWindow then (G.transport a).symm
+        (GaussianSourcePlan.extended (D := D) (G := G.menu a) y θ (-d,x)) else 0)
+    by_cases hx : x ∈ (G.plan a).tube.centerWindow
+    · simp only [if_pos hx]
+      apply congrArg (G.transport a).symm
+      apply congrArg D.ofNativeSlots
+      funext j
+      exact flatGround_slot_reflect (G.menu a) (flat a) (grade a) (multi a) θ x y _ _ d
+    · simp only [if_neg hx]
+  have op (t : MeanIntensityField A) (z : D.domain) : (G.table pol).operator 1 t z = 0 := by
+    unfold MaterialPrimaryTable.operator
+    apply Finset.sum_eq_zero
+    intro b _
+    apply Finset.sum_eq_zero
+    intro l _
+    let a := (G.labels z).symm ⟨b,l⟩
+    exact reflected_first_coefficient ((G.mother pol a).atNativeCenter z.1) rfl (reflect a) t
+  funext x
+  by_cases hx : x ∈ D.domain
+  · simpa only [op, map_zero, neg_zero, Pi.zero_apply] using
+      D.materialMeanDifference_one_eq_response A (G.table pol) T C ⟨x,hx⟩
+  · simp only [NormalMeanChart.materialMeanDifference, dif_neg hx, Pi.zero_apply]
 
 private theorem nativeReading_zero_integral
     (G : SpatialGaussianFamily A I)
