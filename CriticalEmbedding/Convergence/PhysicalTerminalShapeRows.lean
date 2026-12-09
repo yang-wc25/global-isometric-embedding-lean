@@ -476,6 +476,33 @@ private theorem normalHessianPair_stress_coordinates
     simp only [map_smul,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,
     e,coordinate,smul_eq_mul]
 
+/-- Transfer the dual lower bound purchased for the nominal operator to
+the actual tensor with that same constant and the observed output isometry. -/
+theorem terminal_shape_floor_of_isometric_stress_fit (α : ℝ) (ha : 0 < α)
+    (R : Form →L[ℝ] StrongDual ℝ S) :
+    0 < α/(1+‖R‖) ∧ ∀ (T : Tensor) (A nominal : S →L[ℝ] Q) (U : Q ≃ₗᵢ[ℝ] Q),
+      (∀ s i, (A s) i = R (normalHessianPair ((EuclideanSpace.basisFun (Fin q) ℝ) i) T) s) →
+      U.toContinuousLinearEquiv.toContinuousLinearMap.comp A = nominal →
+      (∀ z : Q, α*‖z‖ ≤ ‖(innerSL ℝ z).comp nominal‖) →
+      ∀ v : Q, (α/(1+‖R‖))*‖v‖ ≤ ‖normalHessianPair v T‖ := by
+  have pos : 0 < 1+‖R‖ := by positivity
+  refine ⟨div_pos ha pos,?_⟩
+  intro T A nominal U coord fit floor v
+  subst nominal
+  let L := U.toContinuousLinearEquiv.toContinuousLinearMap
+  have read : (innerSL ℝ (U v)).comp (L.comp A) = R (normalHessianPair (U v) (readTensor L T)) := by
+    rw [normalHessianPair_output_isometry U v T,← normalHessianPair_stress_coordinates R A T coord v]
+    apply ContinuousLinearMap.ext
+    intro s
+    exact U.inner_map_map v (A s)
+  have bound := floor (U v)
+  change α*‖U v‖ ≤ ‖(innerSL ℝ (U v)).comp (L.comp A)‖ at bound
+  rw [U.norm_map,read,normalHessianPair_output_isometry U v T] at bound
+  have paid := bound.trans (R.le_opNorm _)
+  calc
+    (α/(1+‖R‖))*‖v‖ = (α*‖v‖)/(1+‖R‖) := by ring
+    _ ≤ ‖normalHessianPair v T‖ := (div_le_iff₀ pos).mpr (by nlinarith only [paid,norm_nonneg (normalHessianPair v T)])
+
 /-- Price a full terminal tensor from its actual stress read, using the
 exact output isometry at the observed mark. All constants precede the
 tensor, the mark and the choice of isometry. -/
@@ -487,21 +514,8 @@ theorem exists_terminal_shape_floor_of_isometric_stress_fit
       U.toContinuousLinearEquiv.toContinuousLinearMap.comp A ∈ rows →
       ∀ v : Q, (α/(1+‖R‖))*‖v‖ ≤ ‖normalHessianPair v T‖ := by
   obtain ⟨α,ha,floor⟩ := exists_nominal_stress_dual_floor rows compact onto
-  have pos : 0 < 1+‖R‖ := by positivity
-  refine ⟨α,ha,div_pos ha pos,?_⟩
-  intro T A U coord fit v
-  let L := U.toContinuousLinearEquiv.toContinuousLinearMap
-  have read : (innerSL ℝ (U v)).comp (L.comp A) = R (normalHessianPair (U v) (readTensor L T)) := by
-    rw [normalHessianPair_output_isometry U v T,← normalHessianPair_stress_coordinates R A T coord v]
-    apply ContinuousLinearMap.ext
-    intro s
-    exact U.inner_map_map v (A s)
-  have bound := floor (L.comp A) fit (U v)
-  rw [U.norm_map,read,normalHessianPair_output_isometry U v T] at bound
-  have paid := bound.trans (R.le_opNorm _)
-  calc
-    (α/(1+‖R‖))*‖v‖ = (α*‖v‖)/(1+‖R‖) := by ring
-    _ ≤ ‖normalHessianPair v T‖ := (div_le_iff₀ pos).mpr (by nlinarith only [paid,norm_nonneg (normalHessianPair v T)])
+  obtain ⟨positive,transfer⟩ := terminal_shape_floor_of_isometric_stress_fit (q := q) α ha R
+  exact ⟨α,ha,positive,fun T A U coord fit ↦ transfer T A _ U coord rfl (floor _ fit)⟩
 
 end StressFits
 
@@ -1335,6 +1349,7 @@ end Smoothing
 #print axioms exists_four_part_terminal_row_floor_of_model_floor
 #print axioms normalHessianPair_output_isometry
 #print axioms exists_terminal_shape_floor_of_isometric_stress_fit
+#print axioms terminal_shape_floor_of_isometric_stress_fit
 #print axioms exists_four_part_terminal_smoothed_shape_floor_of_isometric_stress_fit
 #print axioms exists_terminal_packet_model_jet_price
 
