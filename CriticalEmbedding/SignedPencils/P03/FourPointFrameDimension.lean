@@ -71,6 +71,7 @@ theorem fourUnfrozenRows_exact_dimension (i : Fin 4) {n h : ℕ}
   have hright : finrank ℝ (rightAt W C (u i)) = r := by simpa using Module.finrank_eq_card_basis (R i)
   have hdim := M.finrank_range_add_finrank_ker
   have he := (commonEvaluationKernelEquiv W C u R i).finrank_eq
+  change finrank ℝ (fourUnfrozenRows W C u R i) = finrank ℝ M.ker at he
   omega
 
 end Evaluation
@@ -138,7 +139,7 @@ theorem exists_four_left_reading_pivot (i : Fin 4)
   intro j
   funext k
   have h := congrFun (ht k) (0,j)
-  change M (t k) (0,j) = Pi.single j 1 k
+  change M (t k) (0,j) = (Pi.single j 1 : Fin r → ℝ) k
   rw [h]
   by_cases hj : k = j
   · subst k
@@ -166,7 +167,7 @@ theorem normalized_four_row_dimension (i : Fin 4) (t : Fin r → P)
     exact ⟨markedUnfrozenLeft W C u R L i j,(ht j).trans (Pi.basisFun_apply _ _ _).symm⟩
   have hdim := T.finrank_range_add_finrank_ker
   rw [LinearMap.range_eq_top.mpr hsur,finrank_top,Module.finrank_pi,Fintype.card_fin] at hdim
-  refine ⟨by omega,?_⟩
+  refine ⟨(Nat.add_comm _ _).trans hdim,?_⟩
   intro v
   funext j
   exact frozenCubicRows_mixed W P (fourRightAnnihilator W C u R) (u i)
@@ -220,6 +221,10 @@ end RightPlaneCharts
 
 section TotalDimension
 
+private local instance (priority := low) frameSubspaceGroup {A : Type*}
+    [AddCommMonoid A] [Module ℝ A] (S : Submodule ℝ A) : AddCommGroup S :=
+  Module.addCommMonoidToAddCommGroup ℝ
+
 variable {X E : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
     [AddCommGroup E] [Module ℝ E] {r : ℕ}
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E)
@@ -240,6 +245,7 @@ private theorem fourFrameCounting {V : Fin 4 → Type*} [∀ i, AddCommGroup (V 
   rw [← (realRowCoordinates G).finrank_eq]
   simp [Nat.mul_assoc]
 
+include a in
 private theorem four_kernel_size {n h : ℕ} (hK : finrank ℝ C.ker = n) (hW : finrank ℝ W = n+h)
     (hdual : LinearIndependent ℝ (fun k : FourCubicIndex r =>
       (W.subtype.flip (u k.1)).flip (R k.1 k.2 : X))) :
@@ -263,6 +269,7 @@ theorem four_ordered_frames_and_right_planes_dimension {n h : ℕ}
   let G := a.read.ker →ₗ[ℝ] fourFreeDirections W C u R
   have hrow (i) : finrank ℝ (U i) = h-3*r := by
     have hi := fourUnfrozenRows_exact_dimension W C u R i hn hW hdual
+    change finrank ℝ (U i) + 3*r = h at hi
     omega
   have hdimG : finrank ℝ G = (n-4*r)*(h-4*r) :=
     four_completion_dimension W C u R L a hdual hK hW
@@ -298,10 +305,13 @@ theorem four_normalized_frames_and_right_planes_dimension (P : Submodule ℝ X) 
   let U := fourUnfrozenRows W C u R
   have ho (i) : finrank ℝ (U i) = h-3*r := by
     have hi := fourUnfrozenRows_exact_dimension W C u R i hn hW hdual
+    change finrank ℝ (U i) + 3*r = h at hi
     omega
   have hv (i) : finrank ℝ (V i) = h-4*r := by
     have hg := (normalized_four_row_dimension W C u R L P pick i (t i) (ht i)).1
     have hi := fourUnfrozenRows_exact_dimension W C u R i hn hW hdual
+    change finrank ℝ (V i) + r = finrank ℝ (U i) at hg
+    change finrank ℝ (U i) + 3*r = h at hi
     omega
   have hs := four_kernel_size W C u R L a hK hW hdual
   have hOrdered := four_ordered_frames_and_right_planes_dimension W C u R L a hn hK hW hdual
@@ -323,3 +333,4 @@ theorem four_ordered_cost_after_direction_dimension {n m y : ℕ} (hn : 100000 �
 end TotalDimension
 
 end CriticalEmbedding.SignedPencils.P03
+

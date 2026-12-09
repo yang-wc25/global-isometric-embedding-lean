@@ -92,19 +92,21 @@ theorem held_left_disjoint_and_image_avoidance [Countable ι]
     ∃ y ∈ V, Disjoint H (leftAt W C (φ y)) ∧ ∀ i, φ y ∉ bad i '' Z i := by
   classical
   letI : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+  letI : AddCommGroup C.ker := Module.addCommMonoidToAddCommGroup ℝ
   let A := Fin (finrank ℝ C.ker) → ℝ
   let e : C.ker ≃ₗ[ℝ] A := (finBasis ℝ C.ker).equivFun
   letI : NormedAddCommGroup C.ker := NormedAddCommGroup.induced C.ker A e e.injective
   letI : NormedSpace ℝ C.ker := NormedSpace.induced ℝ C.ker A e
-  let c : Module.Dual ℝ X ≃ₗ[ℝ] StrongDual ℝ X := LinearMap.toContinuousLinearMap
-  let F : C.ker →ₗ[ℝ] (X →L[ℝ] StrongDual ℝ X) :=
-    { toFun := fun q => (c.toLinearMap.comp (kernelForm W C q)).toContinuousLinearMap
-      map_add' := by intro q z; ext u b; rfl
-      map_smul' := by intro a q; ext u b; rfl }
-  let Q := F.toContinuousLinearMap
+  let F : C.ker →ₗ[ℝ] (X →L[ℝ] StrongDual ℝ X) := continuousFormRows.comp (kernelForm W C)
+  let Q : C.ker →L[ℝ] X →L[ℝ] StrongDual ℝ X :=
+    { toLinearMap := F
+      cont := by
+        with_unfolding_all
+          exact LinearMap.continuous_of_finiteDimensional
+            (𝕜 := ℝ) (E := C.ker) (F' := X →L[ℝ] StrongDual ℝ X) F }
   have hR (q : H) (hq : q ≠ 0) : R ≤ finrank ℝ (Q (q : C.ker)).range := by
-    change R ≤ finrank ℝ (c.toLinearMap.comp (kernelForm W C (q : C.ker))).range
-    rw [LinearMap.range_comp,c.finrank_map_eq]
+    change R ≤ finrank ℝ (continuousFormRows (kernelForm W C (q : C.ker))).range
+    rw [continuousFormRows_rank]
     exact hrank q (fun hz => hq (Subtype.ext hz))
   obtain ⟨y,hy,hleft,havoid⟩ :=
     sheet_elects_new_left_and_avoids_images Q H hR hcost φ read offset V hV hne hread m Z bad hd hsmall
@@ -152,6 +154,8 @@ theorem exists_signed_group_avoiding_cubic_charts [Countable ι]
   have hquot : 2 ≤ finrank ℝ (S.mkQ.comp (weakReading W C hC u)).range := by
     have h := quotientWeakReading_finrank W C hC S u
     omega
+  letI : AddCommGroup C.ker := Module.addCommMonoidToAddCommGroup ℝ
+  letI : AddCommGroup (leftAt W C u) := Module.addCommMonoidToAddCommGroup ℝ
   let L := finBasisOfFinrankEq ℝ (leftAt W C u)
     ((leftAt_finrank_eq_rightAt_of_square W C hsquare u).trans hright)
   obtain ⟨b,hb,hfull⟩ :=
@@ -242,7 +246,7 @@ theorem eventually_signedGroupStep_outside_cubic_bad_charts (c : ℝ) (hc : 0 �
         (τ : C.ker) (s : ℝ) (sheet : Set X) (β : I → X) (mask : I → ℝ)
         (D : ExactSignedProjectiveSheet W C τ s sheet 96) (B : IntrinsicCubicBadCharts W C β mask D.φ D.U ι),
         finrank ℝ X = n → D.d = n/9-1-96^2 → finrank ℝ W = 2*n-1 → finrank ℝ E = n-1 →
-        (∀ q : W, ∀ a b : X, (q : LinearMap.BilinForm ℝ X) a b = q b a) →
+        (∀ q : W, ∀ a b : X, (q : LinearMap.BilinForm ℝ X) a b = (q : LinearMap.BilinForm ℝ X) b a) →
         (∀ q : C.ker, q ≠ 0 → (97*n)/100 ≤ finrank ℝ (kernelForm W C q).range) →
         (∀ a b : X, LinearIndependent ℝ ![a,b] → finrank ℝ (doubleStressKernel W a b) ≤ J) →
         SignedGroupStep W C hC τ s (B.goodPart sheet) β mask 96 (n/(17*96)) := by
@@ -262,3 +266,4 @@ theorem eventually_signedGroupStep_outside_cubic_bad_charts (c : ℝ) (hc : 0 �
     exact hw
 
 end CriticalEmbedding.SignedPencils.P03
+
