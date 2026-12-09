@@ -1280,6 +1280,92 @@ variable (primary : SampledPrimaryCosts cellsₘ rule.indexMass id marksₘ wₘ
 local notation "chosenₘ" => (primary.components cellsₘ rule.indexMass id marksₘ wₘ).selected
 local notation "coverₘ" => fixedGaussianMaterial_primaryCover site materialₘ rule other oldWave primary
 
+section FixedMomentFactory
+local notation "rowsₜ" => (fun i : Fin 3 ↦ (terminalMaterialRowBooks (inverse i) (kernel i) (terminalRow i)).1)
+local notation "kernelsₜ" => (fun i : Fin 3 ↦ (terminalMaterialRowBooks (inverse i) (kernel i) (terminalRow i)).2)
+local notation "ratesₜ" => (fun i : Fin 3 ↦ MaterialGridKernelCosts.rates u (rowsₜ i))
+local notation "paramsₜ" => pricedGridParameters (κ := Key) (q := q) j β u site.atlas winₘ r m ratesₜ rawₘ
+local notation "fractionₜ" => commonMaterialMeshFraction j β u rowsₜ kernelsₜ rawₘ site.atlas
+local notation "factoryₜ" => CommonGridFourthSourceStages (q := q) j β u rowsₜ kernelsₜ rawₘ site φₘ λₘ r m
+local notation "supplyₜ" => PhysicalIterationStandard.MaterialFactorySupply (κ := Key) (q := q)
+  (j := j) (β := β) (u := u) (inverse := inverse) (kernel := kernel) (cost := rawₘ)
+  (terminalRow := terminalRow) (base := site) (m := m)
+
+/-- The sampled primary and its actual finite material menu pay all primary
+readings of the run supplier on the factory's own terminal grid. -/
+theorem PhysicalIterationStandard.MaterialFactorySupply.of_fixedMomentMenu
+    (std : PhysicalIterationStandard site.atlas site.center site.scale site.smallScale B metric Fstar σ r p)
+    {out : ℕ} (order : out ≤ m) (o : ι → X) (b : Pos) (box : Finset (Fin n → ℤ))
+    (spacing : (b:ℝ) = physicalGridSpacing site.amplitude p.width (B r).ε (paramsₜ).detLoss fractionₜ)
+    (stencil : ∀ a z, z ∈ tsupport (site.atlas.part a) →
+      gridCardinalStencil (nativeChart (site.chart a) (o a) b z) ⊆ box)
+    (purchase : ∀ i : Fin 3, PhysicalGridSelectedPurchase (q := q) Lₘ o b box j β u (rowsₜ i) (kernelsₜ i)
+      (quarticFeedbackSourceOrder m dₘ i) (site.amplitude^(paramsₜ).detLoss) ((rawₘ).det i) stencil)
+    (x : Fin N → ℝ) (radius : ∀ t, (spatial (rule.node t):ℝ) = Real.sqrt (site.amplitude^(x t)))
+    (bands : ∀ t, x t = blockExponent r ∨ x t = blockExponent r+2*(paramsₜ).β)
+    (membership : ∀ t, coordinate (rule.node t) ∈ menu.parameters)
+    (sizes : ∀ t, (spatial (rule.node t):ℝ) ∈ menu.kernelWidth)
+    (factors : ∀ t, |factor (rule.node t)| ≤ 1) (frequency : ∀ t, ‖ξ (rule.node t)‖ ≤ freq)
+    (D : factoryₜ o b box chosenₘ coverₘ) : supplyₜ std out K₀ E₀ := by
+  refine ⟨φₘ,λₘ,o,b,box,spacing,stencil,purchase,chosenₘ,coverₘ,le_rfl,?_,?_,rfl,⟨D⟩,?_⟩
+  · change (0:ℝ) ≤ 0*_
+    simp
+  · intro i y hy a z hz
+    let chart := returnedVelocityAtlasBudget site.atlas site.window site.closed site.inside m dₘ
+    exact (fixedGaussianMaterial_primary_window site materialₘ rule other oldWave primary ordₘ
+      (quarticFeedbackSourceOrder m dₘ i) (quarticFeedbackSourceOrder_le m dₘ i)
+      (blockExponent r) (paramsₜ).β (paramsₜ).η (blockExponent_pos r).le
+      (paramsₜ).beta_pos.le (paramsₜ).eta_pos.le x radius bands y hy
+      (menu.cutoffPrice (ordₘ+1)) (menu.gaussianSumPrice (ordₘ+1)) freq chart
+      (fun t ↦ menu.material_profile site (origin (rule.node t)) (center (rule.node t)) (ξ (rule.node t))
+        (spatial (rule.node t)) (target (rule.node t)) (windows (rule.node t)) (ordₘ+1)
+        (coordinate (rule.node t)) (membership t) (sizes t) (factor (rule.node t)) (factors t))
+      frequency (returnedVelocityAtlasBudget_covers Lₘ m dₘ i) a z hz).2.2
+  · obtain ⟨W,chosen,price⟩ := QuarticComponentSolve.exists_weight
+      (primary.components cellsₘ rule.indexMass id marksₘ wₘ).componentSolve
+    have same : W = (chosenₘ).weight := chosen
+    subst W
+    exact fun a z hz ↦ ⟨(price a z hz).some.lower_order order⟩
+
+/-- Buy the mesh and its three grades for the preselected moment tariff.
+The terminal factory is read only on this purchased stencil. -/
+theorem PhysicalIterationStandard.exists_fixedMoment_material_factory
+    (std : PhysicalIterationStandard site.atlas site.center site.scale site.smallScale B metric Fstar σ r p)
+    (same : site.amplitude = p.amplitude) (exp : (B r).ε = blockExponent r/2048)
+    (cap : site.amplitude ≤ commonMaterialGridCap (κ := Key) (q := q) j β u rowsₜ kernelsₜ rawₘ site.atlas winₘ r m)
+    {out : ℕ} (order : out ≤ m)
+    (x : Fin N → ℝ) (radius : ∀ t, (spatial (rule.node t):ℝ) = Real.sqrt (site.amplitude^(x t)))
+    (bands : ∀ t, x t = blockExponent r ∨ x t = blockExponent r+2*(paramsₜ).β)
+    (membership : ∀ t, coordinate (rule.node t) ∈ menu.parameters)
+    (sizes : ∀ t, (spatial (rule.node t):ℝ) ∈ menu.kernelWidth)
+    (factors : ∀ t, |factor (rule.node t)| ≤ 1) (frequency : ∀ t, ‖ξ (rule.node t)‖ ≤ freq) :
+    ∃ b : Pos, (b:ℝ) = physicalGridSpacing site.amplitude p.width (B r).ε (paramsₜ).detLoss fractionₜ ∧
+      (b:ℝ) ≤ 1 ∧ (∀ y, y = blockExponent r ∨ y = blockExponent r+2*(paramsₜ).β →
+        Real.sqrt (site.amplitude^y) ≤ b) ∧ ∀ o : ι → X, ∃ box : Finset (Fin n → ℤ),
+      ∃ stencil : ∀ a z, z ∈ tsupport (site.atlas.part a) →
+        gridCardinalStencil (nativeChart (site.chart a) (o a) b z) ⊆ box,
+      (∀ i : Fin 3, PhysicalGridSelectedPurchase (q := q) Lₘ o b box j β u (rowsₜ i) (kernelsₜ i)
+        (quarticFeedbackSourceOrder m dₘ i) (site.amplitude^(paramsₜ).detLoss) ((rawₘ).det i) stencil) ∧
+      (factoryₜ o b box chosenₘ coverₘ → supplyₜ std out K₀ E₀) := by
+  obtain ⟨b,spacing,small,fit,chooseBox⟩ :=
+    std.exists_common_material_grid j β u rowsₜ kernelsₜ rawₘ Lₘ m same exp cap
+  refine ⟨b,spacing,small,fit,?_⟩
+  intro o
+  obtain ⟨box,stencil,purchase⟩ := chooseBox o
+  refine ⟨box,stencil,purchase,fun D ↦ ?_⟩
+  exact PhysicalIterationStandard.MaterialFactorySupply.of_fixedMomentMenu
+    (q := q) (j := j) (β := β) (u := u) (inverse := inverse) (kernel := kernel) (cost := cost)
+    (terminalRow := terminalRow) (r := r) (m := m) (menu := menu) (site := site) (origin := origin)
+    (center := center) (ξ := ξ) (spatial := spatial) (target := target) (windows := windows)
+    (coordinate := coordinate) (factor := factor) (rule := rule) (other := other) (oldWave := oldWave)
+    (freq := freq) (primary := primary) std order o b box spacing stencil purchase x radius bands
+    membership sizes factors frequency D
+
+#print axioms PhysicalIterationStandard.MaterialFactorySupply.of_fixedMomentMenu
+#print axioms PhysicalIterationStandard.exists_fixedMoment_material_factory
+
+end FixedMomentFactory
+
 /-- On the reached mesh the cubic stage needs only its selected words.
 The fourth material solver receives the normalized tensor at unit price,
 and the quartic packet retains the cubic stage's zero mean. -/
