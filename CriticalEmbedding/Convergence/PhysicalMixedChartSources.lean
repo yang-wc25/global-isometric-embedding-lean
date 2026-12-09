@@ -10,7 +10,7 @@ open scoped BigOperators ContDiff Topology
 namespace CriticalEmbedding.Convergence
 open Endpoint Installation Correction.Phase1 Smoothing
 
-variable {n : ℕ} {κ ι M : Type*} [DecidableEq κ] [TopologicalSpace M] [ChartedSpace (E n) M]
+variable {n : ℕ} {κ «ι» M : Type*} [DecidableEq κ] [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M]
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
@@ -18,7 +18,7 @@ local notation "IM" => 𝓘(ℝ,E n)
 local notation "IY" => 𝓘(ℝ,E (criticalDim n))
 local notation "Row" => κ →₀ ℤ
 local notation "Weight" => MixedPhysicalWeight κ n M
-local notation "Site" => MixedPhysicalSite κ ι n M
+local notation "Site" => MixedPhysicalSite κ «ι» n M
 
 /-- The old velocity is a single linear map on the physical tangent
 fiber, with the native chart Jacobian applied to its varying argument. -/
@@ -51,14 +51,14 @@ private theorem weightChartVelocity_off_support (d : OpenPartialHomeomorph M X) 
 /-- Each active mode only needs agreement of the material letters in
 its own label. On a neighborhood outside both quadratures its velocity
 is zero, regardless of how either angle was extended on that chart. -/
-def MixedPhysicalWeight.materialAgreement (U : Weight) (L : Site) (a b : ι) (z : X) : Prop :=
+def MixedPhysicalWeight.materialAgreement (U : Weight) (L : Site) (a b : «ι») (z : X) : Prop :=
   let x := (L.chart a).symm z
   ∀ k : Fin U.weight.count, x ∈ tsupport (U.weight.realField k) ∪ tsupport (U.weight.imagField k) →
     ∀ l ∈ (U.label k).support,
       Complex.exp (Complex.I*((L.phase a l z/L.wavelength a l : ℝ):ℂ)) =
         Complex.exp (Complex.I*((L.phase b l (L.chart b x)/L.wavelength b l : ℝ):ℂ))
 
-theorem MixedPhysicalWeight.realVelocity_chart_transition (U : Weight) (L : Site) (a b : ι)
+theorem MixedPhysicalWeight.realVelocity_chart_transition (U : Weight) (L : Site) (a b : «ι»)
     (z u : X) (hz : z ∈ (L.chart a).target) (hit : (L.chart a).symm z ∈ (L.chart b).source)
     (material : U.materialAgreement L a b z) :
     let d := L.chart a
@@ -102,7 +102,7 @@ theorem MixedPhysicalWeight.realVelocity_chart_transition (U : Weight) (L : Site
 /-- This is equality of the complete signed coefficient tables, including
 both real Fourier quadratures and all coincidences of integer labels.
 The observer contributes one Jacobian in each slot. -/
-theorem materialGram_chart_transition (U V : Weight) (L : Site) (a b : ι) (z u v : X)
+theorem materialGram_chart_transition (U V : Weight) (L : Site) (a b : «ι») (z u v : X)
     (hz : z ∈ (L.chart a).target) (hit : (L.chart a).symm z ∈ (L.chart b).source)
     (phaseU : U.materialAgreement L a b z) (phaseV : V.materialAgreement L a b z) :
     let R := (L.chart b : M → X) ∘ ((L.chart a).symm : X → M)
@@ -119,7 +119,7 @@ theorem materialGram_chart_transition (U V : Weight) (L : Site) (a b : ι) (z u 
 /-- At weight two only the primary fields are read. Each following
 weight adds precisely the material agreement needed by its Gram terms. -/
 theorem MixedPhysicalSite.forcing_chart_transition (L : Site) (U V Z : Weight) (i : Fin 3)
-    (a b : ι) (z u v : X) (hz : z ∈ (L.chart a).target) (hit : (L.chart a).symm z ∈ (L.chart b).source)
+    (a b : «ι») (z u v : X) (hz : z ∈ (L.chart a).target) (hit : (L.chart a).symm z ∈ (L.chart b).source)
     (pU : U.materialAgreement L a b z) (pV : 1 ≤ i.val → V.materialAgreement L a b z)
     (pZ : 2 ≤ i.val → Z.materialAgreement L a b z) :
     let R := (L.chart b : M → X) ∘ ((L.chart a).symm : X → M)
@@ -136,21 +136,21 @@ theorem MixedPhysicalSite.forcing_chart_transition (L : Site) (U V Z : Weight) (
 
 variable {S F : Type*} {q : ℕ} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
-local notation "Word" => MixedIntegerWord κ ι S F n q
+local notation "Word" => MixedIntegerWord κ «ι» S F n q
 
 /-- A single construction of the two true incoming rows, in their own
 solving chart, suffices for every observation used by the mixed assembly. -/
-theorem MixedIntegerWord.reads_all_charts (D : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X) (L : Site)
-    (U V Z : Weight) (i : Fin 3) (mask : X → ℝ) (inside : D.domain ⊆ (L.chart D.source).target)
-    (build : D.forcing = quarticFoldedSourceRows j (U.carriers (L.phase D.source) (L.wavelength D.source))
-      (V.carriers (L.phase D.source) (L.wavelength D.source)) (Z.carriers (L.phase D.source) (L.wavelength D.source))
-      (L.chart D.source) (L.chart D.source) D.label i mask)
-    (phU : ∀ b y, y ∈ D.domain → (L.chart D.source).symm y ∈ (L.chart b).source → U.materialAgreement L D.source b y)
-    (phV : 1 ≤ i.val → ∀ b y, y ∈ D.domain → (L.chart D.source).symm y ∈ (L.chart b).source → V.materialAgreement L D.source b y)
-    (phZ : 2 ≤ i.val → ∀ b y, y ∈ D.domain → (L.chart D.source).symm y ∈ (L.chart b).source → Z.materialAgreement L D.source b y) :
-    ∀ b, D.reads j (L.chart D.source) (L.chart b) mask (L.forcing U V Z i b) := by
+theorem MixedIntegerWord.reads_all_charts («D» : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X) (L : Site)
+    (U V Z : Weight) (i : Fin 3) (mask : X → ℝ) (inside : «D».domain ⊆ (L.chart «D».source).target)
+    (build : «D».forcing = quarticFoldedSourceRows j (U.carriers (L.phase «D».source) (L.wavelength «D».source))
+      (V.carriers (L.phase «D».source) (L.wavelength «D».source)) (Z.carriers (L.phase «D».source) (L.wavelength «D».source))
+      (L.chart «D».source) (L.chart «D».source) «D».label i mask)
+    (phU : ∀ b y, y ∈ «D».domain → (L.chart «D».source).symm y ∈ (L.chart b).source → U.materialAgreement L «D».source b y)
+    (phV : 1 ≤ i.val → ∀ b y, y ∈ «D».domain → (L.chart «D».source).symm y ∈ (L.chart b).source → V.materialAgreement L «D».source b y)
+    (phZ : 2 ≤ i.val → ∀ b y, y ∈ «D».domain → (L.chart «D».source).symm y ∈ (L.chart b).source → Z.materialAgreement L «D».source b y) :
+    ∀ b, «D».reads j (L.chart «D».source) (L.chart b) mask (L.forcing U V Z i b) := by
   intro b y hy hit u v
-  let e := L.chart D.source
+  let e := L.chart «D».source
   let ob := L.chart b
   let R := (ob : M → X) ∘ (e.symm : X → M)
   have target : y ∈ e.target := inside hy
@@ -159,17 +159,17 @@ theorem MixedIntegerWord.reads_all_charts (D : Word) (j : S ≃ₗ[ℝ] Symmetri
       (e.open_target.mem_nhds target)
   have jac (x : X) : fderiv ℝ ((e : M → X) ∘ (e.symm : X → M)) y x = x := by
     rw [identity.fderiv_eq,fderiv_id] <;> rfl
-  have compare (u v : X) := L.forcing_chart_transition U V Z i D.source b y u v target hit (phU b y hy hit)
+  have compare (u v : X) := L.forcing_chart_transition U V Z i «D».source b y u v target hit (phU b y hy hit)
     (fun need ↦ phV need b y hy hit) (fun need ↦ phZ need b y hy hit)
-  have first := D.reads_of_folded_rows j (U := U) (V := V) (Z := Z) e e (L.phase D.source) (L.wavelength D.source)
+  have first := «D».reads_of_folded_rows j (U := U) (V := V) (Z := Z) e e (L.phase «D».source) (L.wavelength «D».source)
     i mask build y hy (e.map_target target) u v
-  change integerReturnPrincipal j D.forcing u v y =
-    (mask y : ℂ)*(foldedIntegerSource (L.forcing U V Z i D.source
+  change integerReturnPrincipal j «D».forcing u v y =
+    (mask y : ℂ)*(foldedIntegerSource (L.forcing U V Z i «D».source
       (fderiv ℝ ((e : M → X) ∘ (e.symm : X → M)) y u) (fderiv ℝ ((e : M → X) ∘ (e.symm : X → M)) y v)
-      (e (e.symm y))) D.label +
-      foldedIntegerSource (L.forcing U V Z i D.source
+      (e (e.symm y))) «D».label +
+      foldedIntegerSource (L.forcing U V Z i «D».source
       (fderiv ℝ ((e : M → X) ∘ (e.symm : X → M)) y v) (fderiv ℝ ((e : M → X) ∘ (e.symm : X → M)) y u)
-      (e (e.symm y))) D.label)/2 at first
+      (e (e.symm y))) «D».label)/2 at first
   simp only [jac,e.right_inv target] at first
   rw [compare u v,compare v u] at first
   exact first
@@ -181,7 +181,7 @@ theorem MixedPhysicalWeight.materialAgreement_of_character (U : Weight) (L : Sit
     (realizes : ∀ b k l, l ∈ (U.label k).support → ∀ z ∈ (L.chart b).target,
       (L.chart b).symm z ∈ tsupport (U.weight.realField k) ∪ tsupport (U.weight.imagField k) →
       Complex.exp (Complex.I*((L.phase b l z/L.wavelength b l : ℝ):ℂ)) = char l ((L.chart b).symm z))
-    {a b : ι} {z : X} (hz : z ∈ (L.chart a).target) (hit : (L.chart a).symm z ∈ (L.chart b).source) :
+    {a b : «ι»} {z : X} (hz : z ∈ (L.chart a).target) (hit : (L.chart a).symm z ∈ (L.chart b).source) :
     U.materialAgreement L a b z := by
   intro k active l hl
   let x := (L.chart a).symm z
@@ -197,7 +197,7 @@ def MixedPhysicalSite.withMaterialPhases (L : Site) (phase : κ → M → ℝ) (
   { L with phase := fun b l z ↦ phase l ((L.chart b).symm z), wavelength := fun _ ↦ wavelength }
 
 theorem MixedPhysicalWeight.materialAgreement_of_pullback (U : Weight) (L : Site) (phase : κ → M → ℝ)
-    (wavelength : κ → ℝ) {a b : ι} {z : X} (hz : z ∈ (L.chart a).target)
+    (wavelength : κ → ℝ) {a b : «ι»} {z : X} (hz : z ∈ (L.chart a).target)
     (hit : (L.chart a).symm z ∈ (L.chart b).source) :
     U.materialAgreement (L.withMaterialPhases phase wavelength) a b z := by
   apply U.materialAgreement_of_character _ (fun l x ↦ Complex.exp (Complex.I*((phase l x/wavelength l : ℝ):ℂ)))
@@ -208,20 +208,20 @@ theorem MixedPhysicalWeight.materialAgreement_of_pullback (U : Weight) (L : Site
 /-- Install a pair of stress duals from the actual lower fields in the
 source chart. Only those two functions change, so all other word geometry
 and its preselected sampling sets remain available. -/
-def MixedIntegerWord.withFoldedSource (D : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X) (L : Site)
+def MixedIntegerWord.withFoldedSource («D» : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X) (L : Site)
     (U V Z : Weight) (stage : Fin 3) (mask : X → ℝ) : Word :=
-  let a := D.source
-  {D with forcing := quarticFoldedSourceRows j (U.carriers (L.phase a) (L.wavelength a))
+  let a := «D».source
+  {«D» with forcing := quarticFoldedSourceRows j (U.carriers (L.phase a) (L.wavelength a))
     (V.carriers (L.phase a) (L.wavelength a)) (Z.carriers (L.phase a) (L.wavelength a))
-    (L.chart a) (L.chart a) D.label stage mask}
+    (L.chart a) (L.chart a) «D».label stage mask}
 
 /-- All cross-chart readings used by the mixed solver are now conclusions
 of the single source construction on the global material phases. -/
-theorem MixedIntegerWord.withFoldedSource_reads (D : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X) (site : Site)
+theorem MixedIntegerWord.withFoldedSource_reads («D» : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X) (site : Site)
     (phase : κ → M → ℝ) («λ₀» : κ → ℝ) (U V Z : Weight) (stage : Fin 3) (mask : X → ℝ)
-    (inside : D.domain ⊆ (site.chart D.source).target) :
+    (inside : «D».domain ⊆ (site.chart «D».source).target) :
     let L := site.withMaterialPhases phase «λ₀»
-    let W := D.withFoldedSource j L U V Z stage mask
+    let W := «D».withFoldedSource j L U V Z stage mask
     ∀ b, W.reads j (L.chart W.source) (L.chart b) mask (L.forcing U V Z stage b) := by
   intro L W
   exact W.reads_all_charts j L U V Z stage mask inside rfl
@@ -230,38 +230,38 @@ theorem MixedIntegerWord.withFoldedSource_reads (D : Word) (j : S ≃ₗ[ℝ] Sy
     (fun _ b y hy hit ↦ Z.materialAgreement_of_pullback site phase «λ₀» (inside hy) hit)
 
 section NativeSource
-variable {J : Type*} [Fintype J] [DecidableEq J] [Fintype ι] [T2Space M]
+variable {J : Type*} [Fintype J] [DecidableEq J] [Fintype «ι»] [T2Space M]
 
 /-- The source chart uses its own Jacobian twice in the abstract folded
 construction. On its open target that transition is exactly the identity.
 No input transition table is needed to price the newly installed rows. -/
-theorem MixedIntegerWord.withFoldedSource_geometry (D : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X)
+theorem MixedIntegerWord.withFoldedSource_geometry («D» : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (β : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
     (L : Site) (U V Z : Weight) (stage : Fin 3) (R : MixedInverseRates) (N : ℕ)
-    (mask : X → ℝ) (P : ℝ) (hw : L.amplitude^D.exponent ≤ 1)
-    (geometry : R.words j β basis D.blank (L.chart D.source) L.G L.slope L.amplitude N)
+    (mask : X → ℝ) (P : ℝ) (hw : L.amplitude^«D».exponent ≤ 1)
+    (geometry : R.words j β basis «D».blank (L.chart «D».source) L.G L.slope L.amplitude N)
     (a : Option (Fin U.weight.count) → ℝ) (b : Option (Fin V.weight.count) → ℝ) (c : Option (Fin Z.weight.count) → ℝ) :
-    let W := D.withFoldedSource j L U V Z stage mask
-    let e := L.chart D.source
-    let ell : {t : ℝ // 0 < t} := ⟨Real.sqrt (L.amplitude^D.exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos L.positive _)⟩
-    let ku := U.carriers (L.phase D.source) (L.wavelength D.source)
-    let kv := V.carriers (L.phase D.source) (L.wavelength D.source)
-    let kz := Z.carriers (L.phase D.source) (L.wavelength D.source)
+    let W := «D».withFoldedSource j L U V Z stage mask
+    let e := L.chart «D».source
+    let ell : {t : ℝ // 0 < t} := ⟨Real.sqrt (L.amplitude^«D».exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos L.positive _)⟩
+    let ku := U.carriers (L.phase «D».source) (L.wavelength «D».source)
+    let kv := V.carriers (L.phase «D».source) (L.wavelength «D».source)
+    let kz := Z.carriers (L.phase «D».source) (L.wavelength «D».source)
     let Q := quarticSourcePrice ku kv kz N a b c
-    ForcingJet N ell D.domain D.samples mask P → (∀ y ∈ D.domain, y ∉ D.outerBody → mask y = 0) →
-    FullVelocityJetTable (WeightCarrierTable.integer U.weight U.label (L.phase D.source) (L.wavelength D.source))
-      e N ell D.domain D.samples a →
-    (1 ≤ stage.val → FullVelocityJetTable (WeightCarrierTable.integer V.weight V.label (L.phase D.source) (L.wavelength D.source))
-      e N ell D.domain D.samples b) →
-    (2 ≤ stage.val → FullVelocityJetTable (WeightCarrierTable.integer Z.weight Z.label (L.phase D.source) (L.wavelength D.source))
-      e N ell D.domain D.samples c) →
-    2^N*P*(‖integerFeedbackStressRead j‖*(forcingTransitionPrice 1 N*(Q D.label stage+Q (-D.label) stage))) ≤ D.seed →
+    ForcingJet N ell «D».domain «D».samples mask P → (∀ y ∈ «D».domain, y ∉ «D».outerBody → mask y = 0) →
+    FullVelocityJetTable (WeightCarrierTable.integer U.weight U.label (L.phase «D».source) (L.wavelength «D».source))
+      e N ell «D».domain «D».samples a →
+    (1 ≤ stage.val → FullVelocityJetTable (WeightCarrierTable.integer V.weight V.label (L.phase «D».source) (L.wavelength «D».source))
+      e N ell «D».domain «D».samples b) →
+    (2 ≤ stage.val → FullVelocityJetTable (WeightCarrierTable.integer Z.weight Z.label (L.phase «D».source) (L.wavelength «D».source))
+      e N ell «D».domain «D».samples c) →
+    2^N*P*(‖integerFeedbackStressRead j‖*(forcingTransitionPrice 1 N*(Q «D».label stage+Q (-«D».label) stage))) ≤ «D».seed →
     R.words j β basis W e L.G L.slope L.amplitude N := by
   intro W e ell ku kv kz Q cutoff off first second third seed
   let T := (e : M → X) ∘ (e.symm : X → M)
-  have eq : EqOn T id D.domain := fun y hy ↦ e.right_inv (geometry.inChart hy)
-  have cmap : MapsTo T D.domain D.domain := fun y hy ↦ by rw [eq hy]; exact hy
-  have image : T '' D.samples = D.samples := by
+  have eq : EqOn T id «D».domain := fun y hy ↦ e.right_inv (geometry.inChart hy)
+  have cmap : MapsTo T «D».domain «D».domain := fun y hy ↦ by rw [eq hy]; exact hy
+  have image : T '' «D».samples = «D».samples := by
     ext z
     constructor
     · rintro ⟨y,hy,rfl⟩
@@ -269,7 +269,7 @@ theorem MixedIntegerWord.withFoldedSource_geometry (D : Word) (j : S ≃ₗ[ℝ]
       exact hy
     · intro hz
       exact ⟨z,hz,eq (geometry.sample hz)⟩
-  have tr (z : X) (hz : z ∈ D.samples) (k : ℕ) (hk : 1 ≤ k) (_hi : k ≤ N+1) :
+  have tr (z : X) (hz : z ∈ «D».samples) (k : ℕ) (hk : 1 ≤ k) (_hi : k ≤ N+1) :
       ‖iteratedFDeriv ℝ k T z‖ ≤ (1:ℝ)^k := by
     have germ := eq.eventuallyEq_of_mem (geometry.openDomain.mem_nhds (geometry.sample hz))
     rw [(germ.iteratedFDeriv ℝ k).eq_of_nhds,one_pow]
@@ -284,22 +284,22 @@ theorem MixedIntegerWord.withFoldedSource_geometry (D : Word) (j : S ≃ₗ[ℝ]
           rw [norm_iteratedFDeriv_fderiv,show k-1+1 = k by omega]
         _ = 0 := by rw [constant,iteratedFDeriv_const_of_ne (by omega : k-1 ≠ 0) _,Pi.zero_apply,norm_zero]
         _ ≤ 1 := zero_le_one
-  apply R.words_of_folded_tables j β basis W L D.source U V Z stage N mask D.domain geometry.openDomain hw
+  apply R.words_of_folded_tables j β basis W L «D».source U V Z stage N mask «D».domain geometry.openDomain hw
     geometry rfl a b c 1 P zero_le_one cutoff off (contDiffOn_id.congr eq) cmap tr
-  · change FullVelocityJetTable _ e N ell D.domain (T '' D.samples) a
+  · change FullVelocityJetTable _ e N ell «D».domain (T '' «D».samples) a
     rw [image]; exact first
   · intro h
-    change FullVelocityJetTable _ e N ell D.domain (T '' D.samples) b
+    change FullVelocityJetTable _ e N ell «D».domain (T '' «D».samples) b
     rw [image]; exact second h
   · intro h
-    change FullVelocityJetTable _ e N ell D.domain (T '' D.samples) c
+    change FullVelocityJetTable _ e N ell «D».domain (T '' «D».samples) c
     rw [image]; exact third h
   · exact seed
 
 
 /-- The unmodulated forcing inputs at a word's own positive slow width.
 They concern the lower fields selected before the present weight. -/
-structure MixedWordNativeSource (j : S ≃ₗ[ℝ] SymmetricSquare X) (D : Word) (L : Site)
+structure MixedWordNativeSource (j : S ≃ₗ[ℝ] SymmetricSquare X) («D» : Word) (L : Site)
     (U V Z : Weight) (i : Fin 3) (N : ℕ) (mask : X → ℝ) where
   first : Option (Fin U.weight.count) → ℝ
   second : Option (Fin V.weight.count) → ℝ
@@ -307,17 +307,17 @@ structure MixedWordNativeSource (j : S ≃ₗ[ℝ] SymmetricSquare X) (D : Word)
   cutoffPrice : ℝ
   bounds :
     let ell : {t : ℝ // 0 < t} :=
-      ⟨Real.sqrt (L.amplitude^D.exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos L.positive _)⟩
-    let e := L.chart D.source
-    let φ := L.phase D.source
-    let «λ₀» := L.wavelength D.source
+      ⟨Real.sqrt (L.amplitude^«D».exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos L.positive _)⟩
+    let e := L.chart «D».source
+    let φ := L.phase «D».source
+    let «λ₀» := L.wavelength «D».source
     let Q := quarticSourcePrice (U.carriers φ «λ₀») (V.carriers φ «λ₀») (Z.carriers φ «λ₀») N first second third
-    ForcingJet N ell D.domain D.samples mask cutoffPrice ∧
-    (∀ y ∈ D.domain, y ∉ D.outerBody → mask y = 0) ∧
-    FullVelocityJetTable (WeightCarrierTable.integer U.weight U.label φ «λ₀») e N ell D.domain D.samples first ∧
-    (1 ≤ i.val → FullVelocityJetTable (WeightCarrierTable.integer V.weight V.label φ «λ₀») e N ell D.domain D.samples second) ∧
-    (2 ≤ i.val → FullVelocityJetTable (WeightCarrierTable.integer Z.weight Z.label φ «λ₀») e N ell D.domain D.samples third) ∧
-    2^N*cutoffPrice*(‖integerFeedbackStressRead j‖*(forcingTransitionPrice 1 N*(Q D.label i+Q (-D.label) i))) ≤ D.seed
+    ForcingJet N ell «D».domain «D».samples mask cutoffPrice ∧
+    (∀ y ∈ «D».domain, y ∉ «D».outerBody → mask y = 0) ∧
+    FullVelocityJetTable (WeightCarrierTable.integer U.weight U.label φ «λ₀») e N ell «D».domain «D».samples first ∧
+    (1 ≤ i.val → FullVelocityJetTable (WeightCarrierTable.integer V.weight V.label φ «λ₀») e N ell «D».domain «D».samples second) ∧
+    (2 ≤ i.val → FullVelocityJetTable (WeightCarrierTable.integer Z.weight Z.label φ «λ₀») e N ell «D».domain «D».samples third) ∧
+    2^N*cutoffPrice*(‖integerFeedbackStressRead j‖*(forcingTransitionPrice 1 N*(Q «D».label i+Q (-«D».label) i))) ≤ «D».seed
 
 /-- Construct all source and observation fields of one mixed stage from
 a finite family of raw geometric cells and the physical material phases.
@@ -337,25 +337,25 @@ def mixedStageInput_of_material_cells {Cut : Type*} [DecidableEq Cut]
     (∀ a, let w := L.amplitude^(cells a).exponent
       L.δ ≤ w ∧ w ≤ 1 ∧ 0 < (cells a).determinant ∧ L.δ^(1/2:ℝ) ≤ c.determinant*(cells a).determinant ∧
       w/(Real.sqrt w*(cells a).determinant) ≤ c.determinant*L.amplitude^c.gap) →
-    let fees := mixedUnitFees (κ := κ) (ι := ι) (q := q) (M := M) j β basis R m depth
+    let fees := mixedUnitFees (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis R m depth
     3 ≤ c.gap*((depth+1:ℕ):ℝ) → fees.1*((c.determinant:ℝ)*L.amplitude^c.gap) ≤ 1 →
     c.cutLoss+((i.val+2:ℕ):ℝ)*cover.loss+c.seedLoss ≤ 1/40 →
     (∀ a, (cells a).seed ≤ (c.seed:ℝ)*L.amplitude^(-c.seedLoss)*L.δ^(-3*(i.val:ℝ)/2)) →
     (∀ b z, z ∈ L.obs b →
       (((activeIntegerPacketModes L.chart (fun a ↦ (W a).source) (fun a ↦ (W a).body) b z).image cut).card:ℝ) ≤
         (c.cut:ℝ)*L.amplitude^(-c.cutLoss)) →
-    ∀ (nMean : ℕ) (P : Fin nMean → QuarticMeanField n M) (meanValue : ι → X → ℝ) (meanError : ι → X → ℕ → ℝ),
-    let D := mixedComponentData W j L.chart depth m L.slope L.amplitude fees.1 fees.2 (L.transition m) L.δ meanValue meanError
+    ∀ (nMean : ℕ) (P : Fin nMean → QuarticMeanField n M) (meanValue : «ι» → X → ℝ) (meanError : «ι» → X → ℕ → ℝ),
+    let «D» := mixedComponentData W j L.chart depth m L.slope L.amplitude fees.1 fees.2 (L.transition m) L.δ meanValue meanError
     (∀ b z, z ∈ L.obs b →
       meanObservationPrice ((finiteNormalMean Finset.univ P).field ∘ ((L.chart b).symm : X → M)) z m L.δ ≤ meanValue b z) →
-    FourierMeanErrorBounds (mixedChartSelection L.demand U V Z L.phase L.wavelength i) D
+    FourierMeanErrorBounds (mixedChartSelection L.demand U V Z L.phase L.wavelength i) «D»
       L.chart L.obs L.G L.slope L.δ m Finset.univ P →
     (∀ b z, z ∈ L.obs b → (Real.sqrt L.amplitude)^(i.succ.val+1)*meanValue b z ≤
       c.meanMovement*(L.amplitude^(((i.succ.val:ℝ)+1)/2-1/40)*L.δ^(-3*(i.succ.val:ℝ)/2))) →
     (∀ b z, z ∈ L.obs b → ∀ k ≤ m,
       (Real.sqrt L.amplitude)^(i.succ.val+1)*meanError b z k ≤ c.meanError*L.amplitude^(2+1/8:ℝ)) →
     MixedStageInput (Cut := Cut) (q := q) j β basis L R c m depth U V Z i cover := by
-  intro L W geometry slow inWindow band fees depthGain small reserve seed overlap nMean P meanValue meanError D hP hMean hMove hLast
+  intro L W geometry slow inWindow band fees depthGain small reserve seed overlap nMean P meanValue meanError «D» hP hMean hMove hLast
   refine ⟨N,W,cut,unique,mask,?_,?_,inWindow,band,depthGain,small,reserve,seed,overlap,nMean,P,meanValue,meanError,
     hP,hMean,hMove,hLast⟩
   · intro b a
