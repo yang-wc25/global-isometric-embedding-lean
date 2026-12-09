@@ -212,9 +212,7 @@ theorem original_isIso (i : ι) (hs : 0<s) (hr : 0<r) (box : Box H s r)
     rfl
   change IsIso (induced _ k)
   rw [op,induced_move,induced_move]
-  let z := centerPoint (F := F) (a := a) hs
-  let h := slide (F := F) (a := a) hs
-  letI : IsIso (induced S k) := product_isIso A i Y c pos b (e.symm z) (conjugateContraction e z h) k
+  letI : IsIso (induced S k) := product_isIso A i Y c pos b k
   letI : IsIso ((LocalRelativeHomology.integral (c+k)).map (tubeArrow Y g)) :=
     (show IsIso ((LocalRelativeHomology.integral (c+k)).mapIso (productBaseIso Y e)).hom from inferInstance)
   letI : IsIso ((LocalRelativeHomology.integral (c+k)).map R) := intoRectangle_isIso H U good hs hr box (c+k)
