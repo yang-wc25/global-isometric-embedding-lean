@@ -49,6 +49,49 @@ theorem kernel_codRestrict_bijective_of_norm_sub_lt_one (K Q : Submodule ℝ X)
   exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
     (f := (P.codRestrict Q hmem).toLinearMap) hdim).mp hinj⟩
 
+/-- A perturbation of the inclusion of norm less than one half identifies
+the two kernels with operator norm at most two in each direction. -/
+theorem kernel_equiv_of_norm_sub_lt_half (K Q : Submodule ℝ X)
+    [FiniteDimensional ℝ K] [FiniteDimensional ℝ Q] (P : K →L[ℝ] X)
+    (hmem : ∀ k, P k ∈ Q) (hdim : finrank ℝ K = finrank ℝ Q)
+    (hclose : ‖P - K.subtypeL‖ < 1/2) :
+    ∃ e : K ≃L[ℝ] Q, (∀ k : K, (e k : X) = P k) ∧
+      ‖e.toContinuousLinearMap‖ ≤ 2 ∧ ‖e.symm.toContinuousLinearMap‖ ≤ 2 := by
+  let f := P.codRestrict Q hmem
+  have hf : Function.Bijective f :=
+    kernel_codRestrict_bijective_of_norm_sub_lt_one K Q P hmem hdim (hclose.trans (by norm_num))
+  let e := (LinearEquiv.ofBijective f.toLinearMap hf).toContinuousLinearEquiv
+  have bounds (k : K) : ‖e k‖ ≤ 2 * ‖k‖ ∧ ‖k‖ ≤ 2 * ‖e k‖ := by
+    have hd : ‖P k - (k : X)‖ ≤ (1/2 : ℝ) * ‖k‖ :=
+      ((P - K.subtypeL).le_opNorm k).trans (mul_le_mul_of_nonneg_right hclose.le (norm_nonneg k))
+    have hnorm : |‖P k‖ - ‖k‖| ≤ (1/2 : ℝ) * ‖k‖ :=
+      (abs_norm_sub_norm_le (P k) (k : X)).trans hd
+    obtain ⟨hl,hu⟩ := abs_le.mp hnorm
+    change ‖P k‖ ≤ 2 * ‖k‖ ∧ ‖k‖ ≤ 2 * ‖P k‖
+    constructor
+    · linarith only [hu, norm_nonneg k]
+    · linarith only [hl]
+  refine ⟨e, fun _ => rfl, ContinuousLinearMap.opNorm_le_bound _ (by norm_num) (fun k => (bounds k).1), ?_⟩
+  apply ContinuousLinearMap.opNorm_le_bound _ (by norm_num)
+  intro q
+  simpa only [e.apply_symm_apply] using (bounds (e.symm q)).2
+
+/-- Both norm bounds hold on the same parameter neighborhood as the
+identification by the original family of maps. -/
+theorem eventuallyWithin_kernel_equiv_norm_le_two {T : Type*} [TopologicalSpace T]
+    {U : Set T} {c : T} (K : Submodule ℝ X) [FiniteDimensional ℝ K]
+    (Q : T → Submodule ℝ X) [∀ x, FiniteDimensional ℝ (Q x)]
+    (P : T → K →L[ℝ] X) (hP : ContinuousWithinAt P U c) (hc : P c = K.subtypeL)
+    (hmem : ∀ x ∈ U, ∀ k, P x k ∈ Q x) (hdim : ∀ x ∈ U, finrank ℝ K = finrank ℝ (Q x)) :
+    ∀ᶠ x in 𝓝[U] c, ∃ e : K ≃L[ℝ] Q x, (∀ k : K, (e k : X) = P x k) ∧
+      ‖e.toContinuousLinearMap‖ ≤ 2 ∧ ‖e.symm.toContinuousLinearMap‖ ≤ 2 := by
+  have hball : Metric.ball K.subtypeL (1/2) ∈ 𝓝 (P c) := by
+    rw [hc]
+    exact Metric.ball_mem_nhds _ (by norm_num)
+  filter_upwards [self_mem_nhdsWithin, hP.tendsto.eventually hball] with x hx hclose
+  apply kernel_equiv_of_norm_sub_lt_half K (Q x) (P x) (hmem x hx) (hdim x hx)
+  simpa only [Metric.mem_ball, dist_eq_norm] using hclose
+
 /-- If the map is the fixed kernel inclusion at the center, its restriction
 onto the moving kernel is a bijection throughout the nearby equal-rank locus. -/
 theorem eventually_kernel_codRestrict_bijective {T : Type*} [TopologicalSpace T] {c : T}
@@ -72,14 +115,46 @@ theorem eventuallyWithin_kernel_codRestrict_bijective {T : Type*} [TopologicalSp
     (P : T → K →L[ℝ] X) (hP : ContinuousWithinAt P U c) (hc : P c = K.subtypeL)
     (hmem : ∀ x ∈ U, ∀ k, P x k ∈ Q x) (hdim : ∀ x ∈ U, finrank ℝ K = finrank ℝ (Q x)) :
     ∀ᶠ x in 𝓝[U] c, ∃ hx : x ∈ U, Function.Bijective ((P x).codRestrict (Q x) (hmem x hx)) := by
-  have hball : Metric.ball (K.subtypeL) 1 ∈ 𝓝 (P c) := by
-    rw [hc]
-    exact Metric.ball_mem_nhds _ zero_lt_one
-  filter_upwards [self_mem_nhdsWithin, hP.tendsto.eventually hball] with x hx hclose
-  refine ⟨hx, kernel_codRestrict_bijective_of_norm_sub_lt_one K (Q x) (P x) (hmem x hx) (hdim x hx) ?_⟩
-  simpa only [Metric.mem_ball, dist_eq_norm] using hclose
+  filter_upwards [self_mem_nhdsWithin,
+    eventuallyWithin_kernel_equiv_norm_le_two K Q P hP hc hmem hdim] with x hx he
+  obtain ⟨e,hmap,_,_⟩ := he
+  have hsame : (P x).codRestrict (Q x) (hmem x hx) = e.toContinuousLinearMap := by
+    apply ContinuousLinearMap.ext
+    intro k
+    exact Subtype.ext (hmap k).symm
+  refine ⟨hx, ?_⟩
+  rw [hsame]
+  exact e.bijective
 
 end MovingKernel
+
+/-- On one neighborhood within the parameter domain, the weighted kernel projection
+and its inverse on the moving kernel have operator norm at most two. -/
+theorem eventuallyWithin_metricKernelProjection_equiv_norm_le_two
+    {T V W : Type*} [NormedAddCommGroup T] [NormedSpace ℝ T]
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    {U : Set T} {c : T} (hc : c ∈ U)
+    (A : T → V ≃L[ℝ] StrongDual ℝ V) (B : T → V →L[ℝ] W)
+    (hA : ContDiffOn ℝ ∞ (fun x => (A x).toContinuousLinearMap) U)
+    (hB : ContDiffOn ℝ ∞ B U)
+    (hp : ∀ x ∈ U, ∀ v : V, v ≠ 0 → 0 < A x v v)
+    (hs : ∀ x ∈ U, Function.Surjective (B x)) :
+    let P := fun x => (Phase1.metricKernelProjection (A x) (B x)).comp (B c).ker.subtypeL
+    ∀ᶠ x in 𝓝[U] c, ∃ e : (B c).ker ≃L[ℝ] (B x).ker,
+      (∀ k : (B c).ker, (e k : V) = P x k) ∧
+      ‖e.toContinuousLinearMap‖ ≤ 2 ∧ ‖e.symm.toContinuousLinearMap‖ ≤ 2 := by
+  intro P
+  have hP : ContDiffOn ℝ ∞ P U :=
+    (Phase1.contDiffOn_metricKernelProjection A B hA hB hp hs).clm_comp contDiffOn_const
+  have hcenter : P c = (B c).ker.subtypeL := by
+    ext k
+    exact Phase1.metricKernelProjection_of_mem (A c) (B c) (k : V) k.property
+  exact eventuallyWithin_kernel_equiv_norm_le_two (B c).ker (fun x => (B x).ker) P
+    (hP.continuousOn hc) hcenter
+    (fun x hx k => Phase1.metricKernelProjection_mem (A x) (hp x hx) (B x) (hs x hx) (k : V))
+    (fun x hx => (Phase1.kernelAtlasModel_finrank (B c) (hs c hc)).symm.trans
+      (Phase1.kernelAtlasModel_finrank (B x) (hs x hx)))
 
 /-- The weighted kernel projection sends the center kernel bijectively onto
 the moving kernel near the center, within the given parameter domain. -/
@@ -97,16 +172,18 @@ theorem eventuallyWithin_metricKernelProjection_bijective
     ∀ᶠ x in 𝓝[U] c, ∃ hx : x ∈ U, Function.Bijective ((P x).codRestrict (B x).ker
       (fun k => Phase1.metricKernelProjection_mem (A x) (hp x hx) (B x) (hs x hx) (k : V))) := by
   intro P
-  have hP : ContDiffOn ℝ ∞ P U :=
-    (Phase1.contDiffOn_metricKernelProjection A B hA hB hp hs).clm_comp contDiffOn_const
-  have hcenter : P c = (B c).ker.subtypeL := by
-    ext k
-    exact Phase1.metricKernelProjection_of_mem (A c) (B c) (k : V) k.property
-  exact eventuallyWithin_kernel_codRestrict_bijective (B c).ker (fun x => (B x).ker) P
-    (hP.continuousOn hc) hcenter
-    (fun x hx k => Phase1.metricKernelProjection_mem (A x) (hp x hx) (B x) (hs x hx) (k : V))
-    (fun x hx => (Phase1.kernelAtlasModel_finrank (B c) (hs c hc)).symm.trans
-      (Phase1.kernelAtlasModel_finrank (B x) (hs x hx)))
+  filter_upwards [self_mem_nhdsWithin, eventuallyWithin_metricKernelProjection_equiv_norm_le_two
+    hc A B hA hB hp hs] with x hx he
+  obtain ⟨e,he,_,_⟩ := he
+  refine ⟨hx,?_⟩
+  have hmap : (P x).codRestrict (B x).ker
+      (fun k => Phase1.metricKernelProjection_mem (A x) (hp x hx) (B x) (hs x hx) (k : V)) =
+      e.toContinuousLinearMap := by
+    apply ContinuousLinearMap.ext
+    intro k
+    exact Subtype.ext (he k).symm
+  rw [hmap]
+  exact e.bijective
 
 section RecoverMarks
 
