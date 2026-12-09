@@ -25,7 +25,7 @@ open Convergence Convergence.Smoothing Installation Correction.Phase1
 universe u v
 
 variable {n : ℕ} {M : Type u} [TopologicalSpace M] [ChartedSpace (E n) M]
-  [IsManifold 𝓘(ℝ, E n) ∞ M] {ι : Type v} [Fintype ι]
+  [IsManifold 𝓘(ℝ, E n) ∞ M] {«ι» : Type v} [Fintype «ι»]
 
 local notation "X" => E n
 local notation "V" => E (criticalDim n)
@@ -102,16 +102,16 @@ theorem terminalStageDisplacement_jet (f : M → V) (e : OpenPartialHomeomorph M
 end ChangeOfWidth
 
 variable [CompactSpace M] [T2Space M]
-variable {A : BufferedScalarAtlas ι n M} {g : Reference.Draft.Metric n M}
+variable {A : BufferedScalarAtlas «ι» n M} {g : Reference.Draft.Metric n M}
   {raw : M → CriticalEmbedding.E (criticalDim n)}
   {grade : ℕ} {h allowance : ℝ}
 
 /-- Every terminal sample belongs to the physical chart target. This is
 enough to differentiate the full displacement at its own native sample,
 even when the centre depends on the observation point. -/
-private theorem stage_sample_regular (A : BufferedScalarAtlas ι n M) (f : M → V)
-    (smooth : ContMDiff IM IV ∞ f) (c : ι → X) (s r : {x : ℝ // 0 < x})
-    (a : ι) (z d : X) (hz : z ∈ A.observationSet c s a) («λ₀» : ℝ) :
+private theorem stage_sample_regular (A : BufferedScalarAtlas «ι» n M) (f : M → V)
+    (smooth : ContMDiff IM IV ∞ f) (c : «ι» → X) (s r : {x : ℝ // 0 < x})
+    (a : «ι») (z d : X) (hz : z ∈ A.observationSet c s a) («λ₀» : ℝ) :
     ContDiffAt ℝ ∞ (nativeInstallationDisplacement f (A.chart a) d r «λ₀»)
       (terminalObservation d r (c a) s z) := by
   let w := terminalObservation d r (c a) s z
@@ -155,7 +155,7 @@ theorem QuarticInstallationPath.terminalIncrement_smooth
 width. Centres can depend on the terminal observation; differentiation
 takes place with that centre held fixed. -/
 def QuarticInstallationPath.stageJet (T : QuarticInstallationPath A g raw grade h allowance)
-    (i : ℕ) (a : ι) (d z : X) (j : ℕ) :=
+    (i : ℕ) (a : «ι») (d z : X) (j : ℕ) :=
   iteratedFDeriv ℝ j (nativeInstallationDisplacement (T.F (i+1) - T.F i) (A.chart a)
     d (T.width i) (T.slope i)) (terminalObservation d (T.width i) (T.c a) T.s z)
 
@@ -163,7 +163,7 @@ def QuarticInstallationPath.stageJet (T : QuarticInstallationPath A g raw grade 
 including the exact signed conversion in the common terminal chart. -/
 theorem QuarticInstallationPath.terminalIncrement_jet
     (T : QuarticInstallationPath A g raw grade h allowance) (hraw : ContMDiff IM IV ∞ raw)
-    (i : ℕ) (hi : i < T.m) (a : ι) (z : X) (hz : z ∈ A.observationSet T.c T.s a) (d : X) (k : ℕ) :
+    (i : ℕ) (hi : i < T.m) (a : «ι») (z : X) (hz : z ∈ A.observationSet T.c T.s a) (d : X) (k : ℕ) :
     iteratedFDeriv ℝ (k+1) (T.terminalIncrement i ∘ ((A.nativeCharts T.c T.s a).symm : X → M)) z =
       (T.slope i * ((T.s : ℝ)/(T.width i : ℝ))^k) • T.stageJet i a d z (k+1) := by
   have regular := stage_sample_regular A _ (T.stage_smooth hraw i hi) T.c T.s (T.width i) a z d hz (T.slope i)
@@ -175,7 +175,7 @@ position convention on both end maps. It holds independently of any norm
 estimates, and includes the empty installation. -/
 theorem QuarticInstallationPath.centered_terminal_jet
     (T : QuarticInstallationPath A g raw grade h allowance) (hraw : ContMDiff IM IV ∞ raw)
-    (d : ℕ → X) (a : ι) (z : X) (hz : z ∈ A.observationSet T.c T.s a) (k : ℕ) :
+    (d : ℕ → X) (a : «ι») (z : X) (hz : z ∈ A.observationSet T.c T.s a) (k : ℕ) :
     iteratedFDeriv ℝ (k+1) (nativePosition (T.F T.m ∘ ((A.chart a).symm : X → M)) (T.c a) T.s) z =
       iteratedFDeriv ℝ (k+1) (nativePosition (raw ∘ ((A.chart a).symm : X → M)) (T.c a) T.s) z +
         ∑ i ∈ Finset.range T.m, (T.slope i * ((T.s : ℝ)/(T.width i : ℝ))^k) • T.stageJet i a (d i) z (k+1) := by
@@ -196,7 +196,7 @@ local to this one terminal observation. No width comparison or bound on
 the number of stages enters the estimate. -/
 theorem QuarticInstallationPath.terminal_position_jet_budget
     (T : QuarticInstallationPath A g raw grade h allowance) (hraw : ContMDiff IM IV ∞ raw)
-    (a : ι) (z : X) (hz : z ∈ A.observationSet T.c T.s a) (k : ℕ) (rawPrice : ℝ) (cost : ℕ → ℝ)
+    (a : «ι») (z : X) (hz : z ∈ A.observationSet T.c T.s a) (k : ℕ) (rawPrice : ℝ) (cost : ℕ → ℝ)
     (initial : ‖iteratedFDeriv ℝ (k+1)
       (nativePosition (raw ∘ ((A.chart a).symm : X → M)) (T.c a) T.s) z‖ ≤ rawPrice)
     (stages : ∀ i < T.m, ∃ d : X, ‖T.stageJet i a d z (k+1)‖ ≤ cost i) :
@@ -319,15 +319,15 @@ theorem QuarticInstallationPath.terminal_reference_of_prepaid_tables
 
 /-- A raw derivative budget on fixed physical cutoff supports. It can be
 recorded before the installer selects a terminal centre or width. -/
-def RawPhysicalSecondThird (A : BufferedScalarAtlas ι n M) (raw : M → V) (rawPrice : ℝ) : Prop :=
+def RawPhysicalSecondThird (A : BufferedScalarAtlas «ι» n M) (raw : M → V) (rawPrice : ℝ) : Prop :=
   ∀ a, ∀ x ∈ tsupport (A.cutoff a),
     ‖iteratedFDeriv ℝ 2 (raw ∘ ((A.chart a).symm : X → M)) x‖ ≤ rawPrice ∧
     ‖iteratedFDeriv ℝ 3 (raw ∘ ((A.chart a).symm : X → M)) x‖ ≤ rawPrice
 
 /-- Every positive native derivative of the raw reference comes from the
 physical derivative at the same point. The raw graph has no stage slope. -/
-theorem native_raw_position_jet (A : BufferedScalarAtlas ι n M) (raw : M → V)
-    (hraw : ContMDiff IM IV ∞ raw) (c : ι → X) (s : {r : ℝ // 0 < r}) (a : ι)
+theorem native_raw_position_jet (A : BufferedScalarAtlas «ι» n M) (raw : M → V)
+    (hraw : ContMDiff IM IV ∞ raw) (c : «ι» → X) (s : {r : ℝ // 0 < r}) (a : «ι»)
     (z : X) (hz : z ∈ A.observationSet c s a) (k : ℕ) :
     iteratedFDeriv ℝ (k+1) (nativePosition (raw ∘ ((A.chart a).symm : X → M)) (c a) s) z =
       (s : ℝ)^k • iteratedFDeriv ℝ (k+1) (raw ∘ ((A.chart a).symm : X → M)) (c a + (s : ℝ) • z) := by
@@ -347,7 +347,7 @@ theorem native_raw_position_jet (A : BufferedScalarAtlas ι n M) (raw : M → V)
 /-- The same raw physical budget works on every allowed terminal chart,
 including ones selected after the finite history is known. -/
 theorem RawPhysicalSecondThird.native {rawPrice : ℝ} (rows : RawPhysicalSecondThird A raw rawPrice)
-    (hraw : ContMDiff IM IV ∞ raw) (c : ι → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1) :
+    (hraw : ContMDiff IM IV ∞ raw) (c : «ι» → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1) :
     NativeReferenceSecondThird A c s rawPrice raw := by
   intro a z hz
   have support : c a + (s : ℝ) • z ∈ tsupport (A.cutoff a) := by
@@ -389,7 +389,7 @@ theorem QuarticInstallationPath.weight_jet_reader_of_prepaid_tables
 allowance. The two prepaid absolute amounts then determine all comparison
 constants. The later finite installer is free to choose its length, chart
 centres, terminal width and slopes, subject to its measured finite tables. -/
-theorem exists_prepaid_stage_weight_reader (g : MetricData) (A : BufferedScalarAtlas ι n M) :
+theorem exists_prepaid_stage_weight_reader (g : MetricData) (A : BufferedScalarAtlas «ι» n M) :
     ∃ metricCap : ℝ, 0 < metricCap ∧ metricCap ≤ 1/2 ∧
       ∀ rawPrice budget : ℝ, 0 ≤ budget →
         ∃ L α radius : ℝ, 0 < L ∧ 0 < α ∧ 0 < radius ∧ radius ≤ 1 ∧
@@ -417,8 +417,8 @@ theorem exists_prepaid_stage_weight_reader (g : MetricData) (A : BufferedScalarA
 /-- The first physical map and subsequent reference readers obtained from
 a waveform entrance. A later analytical tail may shrink the future caps
 while keeping the actual first amplitude and standard state. -/
-def WaveformWeightEntrance (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
-    (g : MetricData) (Fstar : M → V) (μ : ℝ) (c : ι → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1)
+def WaveformWeightEntrance (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A)
+    (g : MetricData) (Fstar : M → V) (μ : ℝ) (c : «ι» → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1)
     (initial : ℕ → ℝ) (positive : ∀ r, 0 < initial r) (ρ : ℝ) (hρ : 0 < ρ) (L α : ℝ) : Prop :=
   let h := installedQuarticAmplitude A B initial ρ hρ
   let seed := installedQuarticAmplitude_spec A B initial positive ρ hρ
@@ -437,7 +437,7 @@ theorem waveform_weight_entrance_of_terminal {metricCap L α radius : ℝ}
     (metric : WeightMetricAllowance g A metricCap) (guard : UniformPhysicalComparisonLowJets g A (1/2) L α radius)
     (within : ρ ≤ radius) (positive : ∀ r, 0 < initial r) (capped : ∀ r, initial r ≤ metricCap)
     (Fstar : M → V) (smooth : ContMDiff IM IV ∞ Fstar) (μ : ℝ) (hμ : 0 < μ) (hμ1 : μ ≤ 1)
-    (c : ι → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1)
+    (c : «ι» → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1)
     (capPos : ∀ r, 0 < finiteExitCap A B initial ρ hρ r)
     (terminal : TerminalInstallationEntrance A B.block (finiteExitCap A B initial ρ hρ) ρ hρ capPos g Fstar μ c s hs)
     (low : NativeReferenceSecondThird A c s (1/2) Fstar) :
@@ -499,15 +499,15 @@ theorem exists_waveform_installed_weight_entrance_at_order {Donor Copy : Type*} 
         (b : M → E (2*n+1)) (δgraph : ℝ) (f fRef u : M → E (2*n-1)) (H : Debit) (Cgraph aGraph η : ℝ),
         PhysicalSpraySource hn g g' b δgraph f fRef u H Cgraph aGraph η →
         (B.block 0).grade ≤ (B.block 1).grade+1 →
-        ∀ (c : ι → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1),
+        ∀ (c : «ι» → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1),
         RealizedSprayNativeClass A g' H fRef u (initialCriticalGraph hn δgraph u b) (a*rFinal) h (J+1) s →
-        ∀ (F P : ℕ → M → V) (D : ℕ → Debit) (slope : ℕ → ℝ),
+        ∀ (F P : ℕ → M → V) («D» : ℕ → Debit) (slope : ℕ → ℝ),
         F 0 = initialCriticalGraph hn δgraph u b →
         (∀ i < m, slope i = a*ratio i) → (∀ i < m, F (i+1) = F i + ((s : ℝ)*slope i) • P i) →
-        (∀ x v w, (∑ i ∈ Finset.range m, D i x v w) = H x v w) →
-        (∀ i < m, ContMDiff IM IV ∞ (P i)) → (∀ i < m, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor (D i)) →
+        (∀ x v w, (∑ i ∈ Finset.range m, «D» i x v w) = H x v w) →
+        (∀ i < m, ContMDiff IM IV ∞ (P i)) → (∀ i < m, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor («D» i)) →
         (∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j,
-          JointTerminalObservation (W := «W») (Donor := Donor) (Copy := Copy) T data S hist (B.block 0).grade J C δ a F D slope
+          JointTerminalObservation (W := «W») (Donor := Donor) (Copy := Copy) T data S hist (B.block 0).grade J C δ a F «D» slope
             i (A.chart j) (c j) s z ∨
           StrongPositionObservation strong J (F i) (F (i+1)) (slope i) (A.chart j) (c j) s z ∧
           let Z := ((s : ℝ)*slope i) • P i
@@ -515,7 +515,7 @@ theorem exists_waveform_installed_weight_entrance_at_order {Donor Copy : Type*} 
             ‖iteratedFDeriv ℝ k (nativeStagePairing (F i) Z (A.chart j) (c j) s) z‖ ≤
               (a*rFinal)^2 * ((h/4)/((m:ℝ)+1)) ∧
             ‖iteratedFDeriv ℝ k ((1/2 : ℝ) • nativeStagePairing Z Z (A.chart j) (c j) s -
-              nativeInstallationDebit (D i) (A.chart j) (c j) s) z‖ ≤ (a*rFinal)^2 * ((h/4)/((m:ℝ)+1))) →
+              nativeInstallationDebit («D» i) (A.chart j) (c j) s) z‖ ≤ (a*rFinal)^2 * ((h/4)/((m:ℝ)+1))) →
         WaveformWeightEntrance A B g (F m) (a*rFinal) c s hs initial positive ρ hρ L α ∧
         NativeReferenceSecondThird A c s (1/2) (F m) ∧
         ∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j, ∀ k, 2 ≤ k → k ≤ J →
@@ -534,10 +534,10 @@ theorem exists_waveform_installed_weight_entrance_at_order {Donor Copy : Type*} 
   intro strong
   obtain ⟨a₀,apos,serve⟩ := materials strong
   refine ⟨min a₀ (1/rFinal),lt_min apos (one_div_pos.mpr hf),?_⟩
-  intro a ha small hn g' b δgraph f fRef u H Cgraph aGraph η source grade c s hs graph F P D slope
+  intro a ha small hn g' b δgraph f fRef u H Cgraph aGraph η source grade c s hs graph F P «D» slope
     first slopes step split stages debit measured
   obtain ⟨entry,low,quarters⟩ := serve a ha (small.trans (min_le_left _ _)) hn g g' b δgraph
-    f fRef u H Cgraph aGraph η source grade c s hs graph F P D slope first slopes step split stages debit measured
+    f fRef u H Cgraph aGraph η source grade c s hs graph F P «D» slope first slopes step split stages debit measured
   have hμ1 : a*rFinal ≤ 1 := (le_div_iff₀ hf).mp (small.trans (min_le_right _ _))
   have initialMaps (j : ℕ) (hj : j ≤ m) : ContMDiff IM IV ∞ (F j) := by
     induction j with
@@ -567,15 +567,15 @@ theorem exists_waveform_installed_weight_entrance {Donor Copy : Type*} [Fintype 
         (b : M → E (2*n+1)) (δgraph : ℝ) (f fRef u : M → E (2*n-1)) (H : Debit) (Cgraph aGraph η : ℝ),
         PhysicalSpraySource hn g g' b δgraph f fRef u H Cgraph aGraph η →
         (B.block 0).grade ≤ (B.block 1).grade+1 →
-        ∀ (c : ι → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1),
+        ∀ (c : «ι» → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1),
         RealizedSprayNativeClass A g' H fRef u (initialCriticalGraph hn δgraph u b) (a*rFinal) h (J+1) s →
-        ∀ (F P : ℕ → M → V) (D : ℕ → Debit) (slope : ℕ → ℝ),
+        ∀ (F P : ℕ → M → V) («D» : ℕ → Debit) (slope : ℕ → ℝ),
         F 0 = initialCriticalGraph hn δgraph u b →
         (∀ i < m, slope i = a*ratio i) → (∀ i < m, F (i+1) = F i + ((s : ℝ)*slope i) • P i) →
-        (∀ x v w, (∑ i ∈ Finset.range m, D i x v w) = H x v w) →
-        (∀ i < m, ContMDiff IM IV ∞ (P i)) → (∀ i < m, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor (D i)) →
+        (∀ x v w, (∑ i ∈ Finset.range m, «D» i x v w) = H x v w) →
+        (∀ i < m, ContMDiff IM IV ∞ (P i)) → (∀ i < m, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor («D» i)) →
         (∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j,
-          JointTerminalObservation (W := «W») (Donor := Donor) (Copy := Copy) T data S hist (B.block 0).grade J C δ a F D slope
+          JointTerminalObservation (W := «W») (Donor := Donor) (Copy := Copy) T data S hist (B.block 0).grade J C δ a F «D» slope
             i (A.chart j) (c j) s z ∨
           StrongPositionObservation strong J (F i) (F (i+1)) (slope i) (A.chart j) (c j) s z ∧
           let Z := ((s : ℝ)*slope i) • P i
@@ -583,7 +583,7 @@ theorem exists_waveform_installed_weight_entrance {Donor Copy : Type*} [Fintype 
             ‖iteratedFDeriv ℝ k (nativeStagePairing (F i) Z (A.chart j) (c j) s) z‖ ≤
               (a*rFinal)^2 * ((h/4)/((m:ℝ)+1)) ∧
             ‖iteratedFDeriv ℝ k ((1/2 : ℝ) • nativeStagePairing Z Z (A.chart j) (c j) s -
-              nativeInstallationDebit (D i) (A.chart j) (c j) s) z‖ ≤ (a*rFinal)^2 * ((h/4)/((m:ℝ)+1))) →
+              nativeInstallationDebit («D» i) (A.chart j) (c j) s) z‖ ≤ (a*rFinal)^2 * ((h/4)/((m:ℝ)+1))) →
         WaveformWeightEntrance A B g (F m) (a*rFinal) c s hs initial positive ρ hρ L α ∧
         NativeReferenceSecondThird A c s (1/2) (F m) ∧
         ∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j, ∀ k, 2 ≤ k → k ≤ J →
