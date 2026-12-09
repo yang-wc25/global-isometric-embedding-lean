@@ -68,6 +68,7 @@ def materialJointSchurEquations (Q : Fin G → MaterialSchurReading K X)
   (fun i a t => continuedSchurFrameReading (Q i) (F i) (F i) (L i a) (R i t),
     fun i h => ∑ a,∑ t,Λ i a t * continuedSchurFrameReading (Q i) (F i) (A h) (L i a) (R i t))
 
+open scoped Matrix.Norms.Elementwise in
 theorem materialJointSchurEquations_smoothAt {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     (Q : Fin G → MaterialSchurReading K X)
     (L : (i : Fin G) → Basis (Fin r) ℝ (Q i).ker)
@@ -83,8 +84,12 @@ theorem materialJointSchurEquations_smoothAt {Z : Type*} [NormedAddCommGroup Z] 
       (sm : ContDiffAt ℝ ∞ (fun x => cubicKernelCoordinatesEquiv _ (H x)) z) :=
     continuedSchurFrameReading_contDiffAt_pivot z (Q i) (fun x => F x i) H (sF i) sm (pivot i) (L i a) (R i t)
   apply ContDiffAt.prodMk
-  · exact contDiffAt_pi.mpr fun i => contDiffAt_pi.mpr fun a => contDiffAt_pi.mpr fun t =>
-      one i a t _ (sF i)
+  · letI : ∀ _ : Fin G, NormedSpace ℝ (Matrix (Fin r) (Fin r) ℝ) :=
+      fun _ => Matrix.normedSpace
+    exact (contDiffAt_pi (F' := fun _ : Fin G => Matrix (Fin r) (Fin r) ℝ)).mpr fun i =>
+      (contDiffAt_pi (F' := fun _ : Fin r => Fin r → ℝ)).mpr fun a =>
+        (contDiffAt_pi (F' := fun _ : Fin r => ℝ)).mpr fun t =>
+          one i a t _ (sF i)
   · exact contDiffAt_pi.mpr fun i => contDiffAt_pi.mpr fun h => ContDiffAt.sum fun a _ =>
       ContDiffAt.sum fun t _ => (sΛ i a t).mul (one i a t _ (sA h))
 
