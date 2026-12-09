@@ -1,5 +1,6 @@
 import CriticalEmbedding.SignedPencils.P02.SingularGap
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.Topology.Order.Compact
 
 namespace CriticalEmbedding.SignedPencils.P02
 
@@ -118,6 +119,49 @@ theorem lipschitz_singularValue (i : ℕ) :
 theorem continuous_singularValue (i : ℕ) :
     Continuous (fun T : E →L[ℝ] F => T.toLinearMap.singularValues i) :=
   (lipschitz_singularValue i).continuous
+
+/-- On a compact set of constant rank, one positive lower bound works for
+every nonzero singular value of every operator in the family. -/
+theorem exists_uniform_singularValue_floor_of_constant_rank
+    {X : Type*} [TopologicalSpace X] {K : Set X} (hK : IsCompact K)
+    (T : X → E →L[ℝ] F) (hT : ContinuousOn T K) {r : ℕ}
+    (hrank : ∀ x ∈ K, finrank ℝ (T x).toLinearMap.range = r) :
+    ∃ γ : ℝ, 0 < γ ∧ ∀ x ∈ K, ∀ i : ℕ, i < r → γ ≤ (T x).toLinearMap.singularValues i := by
+  cases r with
+  | zero =>
+    exact ⟨1, zero_lt_one, fun _ _ i hi => (Nat.not_lt_zero i hi).elim⟩
+  | succ k =>
+    have hpos (x) (hx : x ∈ K) : 0 < (T x).toLinearMap.singularValues k := by
+      simpa only [LinearMap.singularValues_pos_iff_lt_finrank_range, hrank x hx] using
+        Nat.lt_succ_self k
+    obtain ⟨γ, hγ, hfloor⟩ := hK.exists_forall_le'
+      ((continuous_singularValue k).comp_continuousOn hT) hpos
+    refine ⟨γ, hγ, fun x hx i hi => ?_⟩
+    exact (hfloor x hx).trans ((T x).toLinearMap.singularValues_antitone (Nat.le_of_lt_succ hi))
+
+/-- The least nonzero singular value bounds the given operator below on
+the orthogonal complement of its kernel. -/
+theorem singularValue_mul_norm_le_of_mem_ker_orthogonal (T : E →ₗ[ℝ] F)
+    (hr : 0 < finrank ℝ T.range) (v : E) (hv : v ∈ T.kerᗮ) :
+    T.singularValues (finrank ℝ T.range - 1) * ‖v‖ ≤ ‖T v‖ := by
+  let k : Fin (finrank ℝ E) := ⟨finrank ℝ T.range - 1, by
+    have hle := T.finrank_range_le
+    omega⟩
+  let b := singularBasis T (n := finrank ℝ E) rfl
+  apply norm_lower_on_head T rfl k v
+  intro i hi
+  have hki : finrank ℝ T.range - 1 < i.val := hi
+  have hz : T.singularValues i.val = 0 :=
+    T.singularValues_eq_zero_iff_le_finrank_range.mpr (by omega)
+  have hbound := norm_upper_on_tail T rfl i (b i)
+    (fun _ hj => b.orthonormal.2 (ne_of_lt hj))
+  simp only [hz, zero_mul] at hbound
+  have hker : b i ∈ T.ker :=
+    LinearMap.mem_ker.mpr (norm_eq_zero.mp (le_antisymm hbound (norm_nonneg _)))
+  exact (T.ker.mem_orthogonal v).mp hv (b i) hker
+
+#print axioms singularValue_mul_norm_le_of_mem_ker_orthogonal
+#print axioms exists_uniform_singularValue_floor_of_constant_rank
 
 #print axioms lipschitz_singularValue
 #print axioms continuous_singularValue
