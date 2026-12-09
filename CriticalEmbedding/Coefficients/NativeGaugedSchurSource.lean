@@ -49,8 +49,8 @@ private theorem gaugeInputs_epi (F : Q×B → Slope K H × V) (x : Source (Q := 
     intro v
     obtain ⟨q,h⟩ := epi v
     exact ⟨q,by simpa only [hPartial] using h⟩
-  let df := (hasFDerivAt_fst (𝕜 := ℝ) x)
-  let ds := (hasFDerivAt_snd (𝕜 := ℝ) x)
+  let df := hasFDerivAt_fst (𝕜 := ℝ) (p := x)
+  let ds := hasFDerivAt_snd (𝕜 := ℝ) (p := x)
   have g := d.hasFDerivAt.comp x (df.fst.prodMk ds.fst)
   have all := (ds.fst.prodMk g.snd).prodMk ((g.fst.prodMk df.snd).prodMk ds.snd)
   change Surjective (fderiv ℝ (fun x : Source (Q := Q) (B := B) («D» := «D») (K := K) =>
@@ -86,8 +86,9 @@ private theorem gaugeLift_epi (x : SplitSource (B := B) (V := V) (K := K) (H := 
     liftedKernelGraphFrame_parameter_submersion (fun t : Slope K H => t) x.2.1.1 differentiableAt_id
       (by rw [fderiv_id]; exact surjective_id) x.2.1.2 hg
   have d := (kernelGaugeLift_smooth (K := K) (H := H)).differentiable (by simp) x.2.1
-  have all := (hasFDerivAt_fst (𝕜 := ℝ) x).prodMk
-    ((d.hasFDerivAt.comp x (hasFDerivAt_snd (𝕜 := ℝ) x).fst).prodMk (hasFDerivAt_snd (𝕜 := ℝ) x).snd)
+  have all := (hasFDerivAt_fst (𝕜 := ℝ) (p := x)).prodMk
+    ((d.hasFDerivAt.comp x (hasFDerivAt_snd (𝕜 := ℝ) (p := x)).fst).prodMk
+      (hasFDerivAt_snd (𝕜 := ℝ) (p := x)).snd)
   change Surjective (fderiv ℝ (fun t => (t.1,f t.2.1,t.2.2)) x)
   rw [all.fderiv]
   rintro ⟨m,t,dir⟩
