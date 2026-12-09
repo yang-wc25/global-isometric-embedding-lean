@@ -703,6 +703,72 @@ theorem materialGridMeanJets_of_physicalGrid_rowPart
     rw [placedNormalMean_zero_off L (means a) observer z hz outside t,norm_zero,mul_zero]
     simp only [p,normalMeanOccupiedPrice,if_neg hit,zero_div,le_rfl]
 
+include enough in
+/-- Place the grid means of the given covectors and pay their velocities.
+The same fields realize the original chart positions and the strain of
+the covectors after subtracting their values on the metric row kernels. -/
+theorem exists_placed_physicalGrid_rowPart_meanJets
+    (width : site.exponent = blockExponent r+2*(P₀).β)
+    (carry : ∀ i, tsupport (site.atlas.part i) ⊆ site.window i)
+    (w : Fin count → X → StrongDual ℝ S) (hw : ∀ a, ContDiffOn ℝ ∞ (w a) (D a).domain)
+    (off : ∀ a z, z ∈ (D a).domain → z ∉ (D a).support → ownerCut a z = 0)
+    (upper A B : Fin count → ℝ) (row : (a : Fin count) → Fin (rank a) → ℝ)
+    (guards : ∀ a z, z ∈ sampleSet a → normalRowEntryMap (L).slope (gridFc a) (gridCols a) z ∈
+      FirstJetClass.firstJets (upper a) (prices l).reserve)
+    (rows : ∀ a t, WeightedJetBound (J+1) v (sampleSet a)
+      (normalizedNormalShapeRow (L).slope (gridFc a) (gridCols a t)) (row a t))
+    (columns : ∀ a, JetBudget (J+1) v (D a).domain (sampleSet a) (D a).frame (prices l).frame)
+    (source : ∀ a, WeightedJetBound (J+1) v (sampleSet a) (w a) (A a))
+    (projection : ∀ a, WeightedJetBound (J+1) v (sampleSet a)
+      (fun z ↦ metricKernelProjection ((D a).metric z) ((D a).row z)) (B a))
+    (rowCap : ∀ a, ∑ t,row a t ≤ (prices l).rows)
+    (stress : ∀ a, ‖normalMeanStressReader (D a).stress‖ ≤ (prices l).stress)
+    (many : ∀ c, (Finset.univ.filter (fun a ↦ slot a = c)).card ≤ (prices l).components)
+    (primitive : ∀ a, A a+2^(J+1)*A a*B a ≤
+      (unit:ℝ)*site.amplitude^(-((prices l).loss:ℝ)*τ)*(L).δ^expo) :
+    let C := fun a : Fin count ↦ physicalGridNormalMean L o b (own a) (idx a) (D a)
+      (w a) (hw a) (mask a).smooth (off a)
+    let read := fun (a : Fin count) (u t y : X) ↦
+      let ξ := (D a).stress.symm (symmetricSquareProduct X u t)
+      -(ownerCut a y*(w a y ξ-w a y (metricKernelProjection ((D a).metric y) ((D a).row y) ξ)))
+    ∃ means : Fin count → QuarticMeanField n M,
+      (∀ a, tsupport (means a).field ⊆ ((L).chart (own a)).symm '' sampleSet a ∧
+        (∀ y ∈ (D a).domain, (means a).field ∘ (((L).chart (own a)).symm : X → M) =ᶠ[𝓝 y] (C a).position) ∧
+        NormalMeanReading (L).G ((L).chart (own a)) (L).slope (means a) (D a).domain (read a) ∧
+        ∀ y ∈ (D a).domain, ∀ u t : X, quarticPacketComponent ((L).chart (own a)) u t
+          (linearStrain (I := IM) (L).slope (L).G (means a).field) y = read a u t y) ∧
+      MaterialGridMeanJets (q := q) j β basis site phase wave r m rates raw₀ l.castSucc means := by
+  classical
+  intro C read
+  have atlas (a : Fin count) : (L).chart (own a) ∈ IsManifold.maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas ((L).atlas.smoothChart (own a)) ((L).center (own a)) (L).scale
+  choose means supports germs using fun a : Fin count ↦ (C a).exists_placed (atlas a)
+  have smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ (L).G :=
+    contMDiff_const_rescale (L).reference (L).smooth ((L).scale:ℝ)⁻¹
+  refine ⟨means,?_,?_⟩
+  · intro a
+    let R := RealizedNormalMean.rowPartChart (C a)
+    have reading : NormalMeanReading (L).G ((L).chart (own a)) (L).slope (means a) (D a).domain
+        (fun u t y ↦ R.forcing y (R.stress.symm (symmetricSquareProduct X u t))) :=
+      NormalMeanReading.active R Subset.rfl (fun y hy ↦ ((germs a y hy).eq_of_nhds).trans
+        (RealizedNormalMean.rowPartChart_position (C a) y hy).symm)
+        (fun y _ q hq ↦ RealizedNormalMean.rowPartChart_annihilates (C a) (z := y) q hq)
+    have rowEq : (fun u t y ↦ R.forcing y (R.stress.symm (symmetricSquareProduct X u t))) = read a := by
+      funext u t y
+      let ξ := (D a).stress.symm (symmetricSquareProduct X u t)
+      let proj := metricKernelProjection ((D a).metric y) ((D a).row y)
+      change -(ownerCut a y*w a y ξ) - -(ownerCut a y*w a y (proj ξ)) =
+        -(ownerCut a y*(w a y ξ-w a y (proj ξ)))
+      ring
+    rw [rowEq] at reading
+    exact ⟨supports a,germs a,reading,reading.eq_strain smooth (atlas a) (L).slope_ne (D a).openDomain⟩
+  · exact materialGridMeanJets_of_physicalGrid_rowPart (q := q) (j := j) (β := β) (basis := basis)
+      (site := site) (phase := phase) (wave := wave) (r := r) (m := m) (rates := rates) (raw := raw)
+      (prices := prices) (o := o) (b := b) (box := box) (enough := enough) (l := l) (count := count)
+      (means := means) (slot := slot) (rank := rank) (D := D) (small := small) (fit := fit) width carry w hw off
+      (fun a ↦ (supports a).trans (image_mono Set.inter_subset_left)) germs
+      upper A B row guards rows columns source projection rowCap stress many primitive
+
 end Consumer
 #print axioms placedNormalMean_grid_support
 #print axioms NormalGridMeanMaterial.sourcePrices
@@ -710,6 +776,7 @@ end Consumer
 #print axioms physicalGridNormalMean_local_prices
 #print axioms SpatialNormalMeanSources.of_physicalGrid
 #print axioms materialGridMeanJets_of_physicalGrid_rowPart
+#print axioms exists_placed_physicalGrid_rowPart_meanJets
 end CriticalEmbedding.Convergence
 end
 
