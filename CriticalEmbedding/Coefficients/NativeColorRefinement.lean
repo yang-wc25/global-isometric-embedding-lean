@@ -111,7 +111,7 @@ theorem boundedMultiplicity (K : Set X) (compact : IsCompact K) (U : Fin p → S
     have b : ‖a‖<r := by simpa only [B,Metric.mem_ball,dist_zero_right] using ha
     simpa only [Real.norm_eq_abs] using (pi_norm_lt_iff hr).mp b i
   let f (x : X) (i : Fin p) := a i+χ i x
-  have cf : Continuous f := continuous_pi fun i => continuous_const.add (χ i).continuous
+  have cf : Continuous f := continuous_pi fun i => continuous_const.add (χ i).property.continuous
   letI : CompactSpace K := isCompact_iff_compactSpace.mp compact
   obtain ⟨δ,hδ,gap⟩ := tieGap (fun y : K => f y.val) (cf.comp continuous_subtype_val)
     (fun y e => tie y.val y.property e)
@@ -152,7 +152,8 @@ theorem boundedMultiplicity (K : Set X) (compact : IsCompact K) (U : Fin p → S
   · intro x hx
     by_contra! big
     let activeSet := Finset.univ.filter (fun i => 0<w i x)
-    obtain ⟨S,hS,size⟩ := Finset.exists_subset_card_eq (s := activeSet) (show d+2≤activeSet.card by omega)
+    change d + 1 < activeSet.card at big
+    obtain ⟨S,hS,size⟩ := Finset.exists_subset_card_eq (s := activeSet) (Nat.succ_le_of_lt big)
     let enum : Fin (d+2) ≃ S := (Fintype.equivFinOfCardEq (by simpa using size)).symm
     let e : Fin (d+2) ↪ Fin p := enum.toEmbedding.trans ⟨Subtype.val,Subtype.val_injective⟩
     have low (j : Fin (d+2)) : top x-τ<f x (e j) :=
