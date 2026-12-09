@@ -83,7 +83,7 @@ private theorem normal_gap_of_H2_derivative_bound
   exact ((sq_le_sq₀ (norm_nonneg _) (mul_nonneg ht (norm_nonneg _))).mp hdv).trans
     (mul_le_mul_of_nonneg_right ht' (norm_nonneg _))
 
-private theorem half_gap_of_quarter_gaps {D : Type*} [NormedAddCommGroup D] {a b c : D}
+private theorem half_gap_of_quarter_gaps {«D» : Type*} [NormedAddCommGroup «D»] {a b c : «D»}
     (ha : ‖a - b‖ ≤ (1/4 : ℝ)) (hc : ‖c - b‖ ≤ (1/4 : ℝ)) : ‖a - c‖ ≤ (1/2 : ℝ) := by
   calc
     ‖a - c‖ ≤ ‖a - b‖ + ‖b - c‖ := by
