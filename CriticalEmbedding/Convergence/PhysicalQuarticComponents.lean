@@ -11,7 +11,7 @@ open scoped ContDiff Topology BigOperators NNReal
 namespace CriticalEmbedding.Convergence
 open Correction.Phase1 Installation Smoothing
 
-variable {n : ℕ} {M ι : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+variable {n : ℕ} {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M]
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
@@ -38,14 +38,14 @@ def QuarticWeight.fromComponents {N : ℕ} (wavelength : Fin N → ℝ)
 
 /-- Fixed principal symbols and per-component fees. Transport belongs to
 the output of each mode solve and may depend on its actual envelope. -/
-structure QuarticComponentData (n : ℕ) (ι : Type*) (N : ℕ) where
+structure QuarticComponentData (n : ℕ) («ι» : Type*) (N : ℕ) where
   wavelength : Fin N → ℝ
-  carrier : ι → Fin N → E n → ℂ
-  principal : ι → Fin N → E n → E n → E n → ℂ
-  meanValue : ι → E n → ℝ
-  packetValue : ι → E n → Fin N → ℝ
-  meanError : ι → E n → ℕ → ℝ
-  packetError : ι → E n → ℕ → Fin N → ℝ
+  carrier : «ι» → Fin N → E n → ℂ
+  principal : «ι» → Fin N → E n → E n → E n → ℂ
+  meanValue : «ι» → E n → ℝ
+  packetValue : «ι» → E n → Fin N → ℝ
+  meanError : «ι» → E n → ℕ → ℝ
+  packetError : «ι» → E n → ℕ → Fin N → ℝ
 
 /-- The jet estimate of one scalar on its own local window. -/
 structure QuarticComponentJet (f : X → ℝ) (z : X) (k : ℕ) (δ fee : ℝ) where
@@ -77,48 +77,48 @@ structure QuarticModeGerm (V : QuarticModeField n M) (F : M → Y)
 
 /-- The error of the continuous mean and principal-symbol sum uses the
 actual forcing fixed by the lower quartic weights. -/
-def QuarticComponentData.MeanReady (D : QuarticComponentData n ι N)
-    (chart : ι → OpenPartialHomeomorph M X) (observe : ι → Set X)
+def QuarticComponentData.MeanReady («D» : QuarticComponentData n «ι» N)
+    (chart : «ι» → OpenPartialHomeomorph M X) (observe : «ι» → Set X)
     (H : Tensor) (F : M → Y) (σ δ : ℝ) (m : ℕ) (P : QuarticMeanField n M) : Prop :=
-  ∀ b, ∀ z ∈ observe b, NativePacketBound (chart b) z (m+2) δ P.field (D.meanValue b z) ∧
+  ∀ b, ∀ z ∈ observe b, NativePacketBound (chart b) z (m+2) δ P.field («D».meanValue b z) ∧
     ∀ k ≤ m, ∀ a d, Nonempty (QuarticComponentJet (fun y ↦ quarticPacketComponent (chart b) a d H y -
       quarticPacketComponent (chart b) a d (linearStrain (I := IM) σ F P.field) y -
-      ∑ j, (D.carrier b j y * D.principal b j a d y).re) z k δ (D.meanError b z k * (‖a‖*‖d‖)))
+      ∑ j, («D».carrier b j y * «D».principal b j a d y).re) z k δ («D».meanError b z k * (‖a‖*‖d‖)))
 
-def QuarticComponentData.ModeReady (D : QuarticComponentData n ι N)
-    (chart : ι → OpenPartialHomeomorph M X) (observe : ι → Set X)
+def QuarticComponentData.ModeReady («D» : QuarticComponentData n «ι» N)
+    (chart : «ι» → OpenPartialHomeomorph M X) (observe : «ι» → Set X)
     (F : M → Y) (σ δ : ℝ) (m : ℕ) (j : Fin N) (V : QuarticModeField n M) : Prop :=
-  ∀ b, ∀ z ∈ observe b, NativePacketBound (chart b) z (m+2) δ V.realField (D.packetValue b z j) ∧
-    ∀ k ≤ m, ∀ a d, Nonempty (QuarticModeGerm V F (chart b) a d z k σ δ (D.wavelength j)
-      (D.packetError b z k j * (‖a‖*‖d‖)) (D.carrier b j) (D.principal b j a d))
+  ∀ b, ∀ z ∈ observe b, NativePacketBound (chart b) z (m+2) δ V.realField («D».packetValue b z j) ∧
+    ∀ k ≤ m, ∀ a d, Nonempty (QuarticModeGerm V F (chart b) a d z k σ δ («D».wavelength j)
+      («D».packetError b z k j * (‖a‖*‖d‖)) («D».carrier b j) («D».principal b j a d))
 
 /-- The finite intersection aligns the slots of separately constructed
 global fields. In a weight with no nonzero modes the mean's window alone
 contributes. -/
-def quarticWeightSlot_of_componentGerms (D : QuarticComponentData n ι N) (b : ι)
+def quarticWeightSlot_of_componentGerms («D» : QuarticComponentData n «ι» N) (b : «ι»)
     (H : Tensor) (F : M → Y) (e : OpenPartialHomeomorph M X) (σ δ : ℝ) (a d z : X) (k : ℕ)
     (P : QuarticMeanField n M) (V : Fin N → QuarticModeField n M)
     (mean : QuarticComponentJet (fun y ↦ quarticPacketComponent e a d H y -
       quarticPacketComponent e a d (linearStrain (I := IM) σ F P.field) y -
-      ∑ j, (D.carrier b j y * D.principal b j a d y).re) z k δ (D.meanError b z k * (‖a‖*‖d‖)))
-    (modes : ∀ j, QuarticModeGerm (V j) F e a d z k σ δ (D.wavelength j)
-      (D.packetError b z k j * (‖a‖*‖d‖)) (D.carrier b j) (D.principal b j a d)) :
-    QuarticWeightSlot (QuarticWeight.fromComponents D.wavelength P V) H F σ δ e a d z k
-      (D.meanError b z k + ∑ j, D.packetError b z k j) := by
+      ∑ j, («D».carrier b j y * «D».principal b j a d y).re) z k δ («D».meanError b z k * (‖a‖*‖d‖)))
+    (modes : ∀ j, QuarticModeGerm (V j) F e a d z k σ δ («D».wavelength j)
+      («D».packetError b z k j * (‖a‖*‖d‖)) («D».carrier b j) («D».principal b j a d)) :
+    QuarticWeightSlot (QuarticWeight.fromComponents «D».wavelength P V) H F σ δ e a d z k
+      («D».meanError b z k + ∑ j, «D».packetError b z k j) := by
   let O := mean.window ∩ ⋂ j, (modes j).jet.window
   have ho : IsOpen O := mean.isOpen.inter (isOpen_iInter_of_finite fun j ↦ (modes j).jet.isOpen)
   have hz : z ∈ O := ⟨mean.mem, mem_iInter.mpr fun j ↦ (modes j).jet.mem⟩
   have left : O ⊆ mean.window := fun _ hy ↦ hy.1
   have right (j : Fin N) : O ⊆ (modes j).jet.window := fun _ hy ↦ mem_iInter.mp hy.2 j
-  refine ⟨O, ho, hz, D.carrier b, fun j ↦ D.principal b j a d, fun j ↦ (modes j).transport,
+  refine ⟨O, ho, hz, «D».carrier b, fun j ↦ «D».principal b j a d, fun j ↦ (modes j).transport,
     fun j y hy ↦ (modes j).nonzero y (right j hy),
     fun y hy j ↦ (modes j).demodulated y (right j hy),
-    D.meanError b z k * (‖a‖*‖d‖), fun j ↦ D.packetError b z k j * (‖a‖*‖d‖),
+    «D».meanError b z k * (‖a‖*‖d‖), fun j ↦ «D».packetError b z k j * (‖a‖*‖d‖),
     mean.reg.mono left, fun j ↦ (modes j).jet.reg.mono (right j), mean.restrict_bound ho hz,
     fun j ↦ (modes j).jet.restrict_bound ho hz, ?_⟩
-  change D.meanError b z k * (‖a‖ * ‖d‖) +
-      (∑ j : Fin N, D.packetError b z k j * (‖a‖ * ‖d‖)) ≤
-    (D.meanError b z k + ∑ j : Fin N, D.packetError b z k j) * (‖a‖ * ‖d‖)
+  change «D».meanError b z k * (‖a‖ * ‖d‖) +
+      (∑ j : Fin N, «D».packetError b z k j * (‖a‖ * ‖d‖)) ≤
+    («D».meanError b z k + ∑ j : Fin N, «D».packetError b z k j) * (‖a‖ * ‖d‖)
   exact le_of_eq (by rw [add_mul, Finset.sum_mul])
 
 /-- The output set retains the chosen mean and modes by their original
@@ -132,43 +132,43 @@ def quarticComponentOutputs (wavelength : Fin N → ℝ) (means : Set (QuarticMe
 /-- One weight source with a mean producer and one existence statement per
 prescribed nonzero mode. The two numerical books are finite sums of their
 individual fees. No input here asks for the assembled field. -/
-def QuarticComponentSolve (chart : ι → OpenPartialHomeomorph M X) (observe : ι → Set X)
+def QuarticComponentSolve (chart : «ι» → OpenPartialHomeomorph M X) (observe : «ι» → Set X)
     (i : Fin 4) (H : Tensor) (F : M → Y) (m : ℕ) (t σ h v K L : ℝ)
     (out : Set (QuarticWeight n M)) : Prop :=
-  ∃ (N : ℕ) (D : QuarticComponentData n ι N) (means : Set (QuarticMeanField n M))
+  ∃ (N : ℕ) («D» : QuarticComponentData n «ι» N) (means : Set (QuarticMeanField n M))
       (modes : QuarticMeanField n M → (j : Fin N) → Set (QuarticModeField n M)),
-    quarticComponentOutputs D.wavelength means modes ⊆ out ∧
-    (∀ b, ∀ z ∈ observe b, |t|^(i.val+1) * (D.meanValue b z + ∑ j, D.packetValue b z j) ≤
+    quarticComponentOutputs «D».wavelength means modes ⊆ out ∧
+    (∀ b, ∀ z ∈ observe b, |t|^(i.val+1) * («D».meanValue b z + ∑ j, «D».packetValue b z j) ≤
       K * (h ^ (((i.val : ℝ)+1)/2-1/40) * v ^ (-3*(i.val : ℝ)/2))) ∧
-    (∀ b, ∀ z ∈ observe b, ∀ k ≤ m, |t|^(i.val+1) * (D.meanError b z k + ∑ j, D.packetError b z k j) ≤
+    (∀ b, ∀ z ∈ observe b, ∀ k ≤ m, |t|^(i.val+1) * («D».meanError b z k + ∑ j, «D».packetError b z k j) ≤
       L * h ^ (2 + 1 / 8 : ℝ)) ∧
-    (∃ P ∈ means, D.MeanReady chart observe H F σ v m P) ∧
-    (∀ P ∈ means, D.MeanReady chart observe H F σ v m P →
-      ∀ j, ∃ V ∈ modes P j, D.ModeReady chart observe F σ v m j V)
+    (∃ P ∈ means, «D».MeanReady chart observe H F σ v m P) ∧
+    (∀ P ∈ means, «D».MeanReady chart observe H F σ v m P →
+      ∀ j, ∃ V ∈ modes P j, «D».ModeReady chart observe F σ v m j V)
 
-theorem QuarticComponentSolve.exists_weight {chart : ι → OpenPartialHomeomorph M X} {observe : ι → Set X}
+theorem QuarticComponentSolve.exists_weight {chart : «ι» → OpenPartialHomeomorph M X} {observe : «ι» → Set X}
     {i : Fin 4} {H : Tensor} {F : M → Y} {m : ℕ} {t σ h v K L : ℝ} {out : Set (QuarticWeight n M)}
     (raw : QuarticComponentSolve chart observe i H F m t σ h v K L out) :
     ∃ W ∈ out, ∀ b, ∀ z ∈ observe b, Nonempty (QuarticWeightPrices i H W F (chart b) z m t σ h v K L) := by
   classical
-  obtain ⟨N, D, means, modes, output, degree, error, ⟨P, hP, mean⟩, solve⟩ := raw
+  obtain ⟨N, «D», means, modes, output, degree, error, ⟨P, hP, mean⟩, solve⟩ := raw
   choose V selected modal using solve P hP mean
-  refine ⟨QuarticWeight.fromComponents D.wavelength P V, output ⟨P, hP, V, selected, rfl⟩, ?_⟩
+  refine ⟨QuarticWeight.fromComponents «D».wavelength P V, output ⟨P, hP, V, selected, rfl⟩, ?_⟩
   intro b z hz
-  refine ⟨⟨D.meanValue b z, D.packetValue b z, fun k ↦ D.meanError b z k + ∑ j, D.packetError b z k j,
+  refine ⟨⟨«D».meanValue b z, «D».packetValue b z, fun k ↦ «D».meanError b z k + ∑ j, «D».packetError b z k j,
     (mean b z hz).1, fun j ↦ (modal j b z hz).1, degree b z hz, error b z hz, ?_⟩⟩
   intro k hk a d
-  exact ⟨quarticWeightSlot_of_componentGerms D b H F (chart b) σ v a d z k P V
+  exact ⟨quarticWeightSlot_of_componentGerms «D» b H F (chart b) σ v a d z k P V
     ((mean b z hz).2 k hk a d).some (fun j ↦ ((modal j b z hz).2 k hk a d).some)⟩
 
-variable [Fintype ι]
+variable [Fintype «ι»]
 local notation "State" => PhysicalIterationState (n := n) (M := M)
 
 /-- At each weight the analytic source produces the mean and each
 nonzero mode separately. The lower weights' installed fields and bounds
 are available before choosing the next count, forcing symbols and fees. -/
 def PhysicalQuarticComponentSolves
-    (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (A : BufferedScalarAtlas «ι» n M) (c : «ι» → X)
     (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1) (b : ℕ → TransferBlock)
     (g : MetricData) (Fstar : M → Y) (σ : ℝ) (r : ℕ) (β : ℝ) (p : State)
     (K L : Fin 4 → ℝ≥0) (selected : QuarticWeightSelections (QuarticWeight n M)) : Prop :=
@@ -196,7 +196,7 @@ def PhysicalQuarticComponentSolves
         solve 3 (quarticFourthForcing P Q R) univ)
 
 theorem physicalIndividualQuarticSolves_of_components
-    (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (A : BufferedScalarAtlas «ι» n M) (c : «ι» → X)
     (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1) (b : ℕ → TransferBlock)
     (g : MetricData) (Fstar : M → Y) (σ : ℝ) (r : ℕ) (β : ℝ) (p : State)
     (K L : Fin 4 → ℝ≥0) {selected : QuarticWeightSelections (QuarticWeight n M)}
@@ -211,7 +211,7 @@ theorem physicalIndividualQuarticSolves_of_components
   exact ⟨W, hW⟩
 
 theorem physicalQuarticPacketSolve_of_components
-    (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (A : BufferedScalarAtlas «ι» n M) (c : «ι» → X)
     (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1) (b : ℕ → TransferBlock)
     (g : MetricData) (Fstar : M → Y) (σ : ℝ) (r : ℕ) (β : ℝ) (p : State)
     (K L : Fin 4 → ℝ≥0) (hv : quarticBlockVelocityPrice K ≤ (b r).velocityPrice)
@@ -298,19 +298,19 @@ def QuarticModeGerm.off_body (V : QuarticModeField n M) (F : M → Y)
 own closed carrier body. Both ambient fields are the global compactly
 supported extensions, and all observations off that body are filled by
 the exact zero estimates. -/
-theorem QuarticComponentData.modeReady_of_closed_body (D : QuarticComponentData n ι N)
-    (chart : ι → OpenPartialHomeomorph M X) (observe : ι → Set X)
+theorem QuarticComponentData.modeReady_of_closed_body («D» : QuarticComponentData n «ι» N)
+    (chart : «ι» → OpenPartialHomeomorph M X) (observe : «ι» → Set X)
     (hobs : ∀ a, observe a ⊆ (chart a).target) (F : M → Y) (σ δ : ℝ) (m : ℕ)
     (j : Fin N) (V : QuarticModeField n M) (body : Set M) (closed : IsClosed body)
     (hR : tsupport V.realField ⊆ body) (hI : tsupport V.imagField ⊆ body)
-    (symbol : ∀ b y, y ∈ (chart b).target → (chart b).symm y ∉ body → D.carrier b j y ≠ 0 ∧
-      ∀ u w, D.principal b j u w y = 0)
-    (nonnegative : ∀ b, ∀ z ∈ observe b, 0 ≤ D.packetValue b z j ∧ ∀ k ≤ m, 0 ≤ D.packetError b z k j)
+    (symbol : ∀ b y, y ∈ (chart b).target → (chart b).symm y ∉ body → «D».carrier b j y ≠ 0 ∧
+      ∀ u w, «D».principal b j u w y = 0)
+    (nonnegative : ∀ b, ∀ z ∈ observe b, 0 ≤ «D».packetValue b z j ∧ ∀ k ≤ m, 0 ≤ «D».packetError b z k j)
     (active : ∀ b, ∀ z ∈ observe b, (chart b).symm z ∈ body →
-      NativePacketBound (chart b) z (m+2) δ V.realField (D.packetValue b z j) ∧
-      ∀ k ≤ m, ∀ a d, Nonempty (QuarticModeGerm V F (chart b) a d z k σ δ (D.wavelength j)
-        (D.packetError b z k j * (‖a‖*‖d‖)) (D.carrier b j) (D.principal b j a d))) :
-    D.ModeReady chart observe F σ δ m j V := by
+      NativePacketBound (chart b) z (m+2) δ V.realField («D».packetValue b z j) ∧
+      ∀ k ≤ m, ∀ a d, Nonempty (QuarticModeGerm V F (chart b) a d z k σ δ («D».wavelength j)
+        («D».packetError b z k j * (‖a‖*‖d‖)) («D».carrier b j) («D».principal b j a d))) :
+    «D».ModeReady chart observe F σ δ m j V := by
   intro b z hz
   by_cases member : (chart b).symm z ∈ body
   · exact active b z hz member
@@ -319,9 +319,9 @@ theorem QuarticComponentData.modeReady_of_closed_body (D : QuarticComponentData 
   have nonneg := nonnegative b z hz
   refine ⟨⟨zero.1.trans nonneg.1, fun k hk ↦ (zero.2 k hk).trans nonneg.1⟩, ?_⟩
   intro k hk a d
-  exact ⟨QuarticModeGerm.off_body V F (chart b) a d z k σ δ (D.wavelength j) _
+  exact ⟨QuarticModeGerm.off_body V F (chart b) a d z k σ δ («D».wavelength j) _
     (mul_nonneg (nonneg.2 k hk) (mul_nonneg (norm_nonneg a) (norm_nonneg d)))
-    (D.carrier b j) (D.principal b j a d) body closed hR hI (hobs b hz) member
+    («D».carrier b j) («D».principal b j a d) body closed hR hI (hobs b hz) member
     (fun y hy hbody ↦ ⟨(symbol b y hy hbody).1, (symbol b y hy hbody).2 a d⟩)⟩
 
 #print axioms quarticMetricPath_off_support
