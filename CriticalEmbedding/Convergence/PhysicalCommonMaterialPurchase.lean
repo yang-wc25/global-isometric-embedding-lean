@@ -1946,6 +1946,92 @@ theorem exists_compact_menu_stage_source_prices {ι₀ : Type uMetricCut} [Finty
     raw.openDomain raw.sample maps samples same
   exact pay i Cut L book base τ grade depth U V Z i cover stage reserve a chosen pos floor jet
 
+/-- Apply the prepaid compact menu on the selected word's own atlas chart.
+The raw chart domain, the stage band and the physical mask support supply the
+three pullback bounds. The metric is evaluated on the original chart point. -/
+theorem MixedStageInput.purchased_grid_metric_source_price
+    {ι₀ : Type uMetricCut} [Fintype ι₀] [DecidableEq ι₀] (L : MixedPhysicalSite κ ι₀ n M)
+    (menu : {models : CompactSourceMetricMenu ι₀ S n //
+      models.domain = (fun h ↦ (L.atlas.chart h).target) ∧
+      models.samples = (fun h ↦ tsupport (L.atlas.cutoff h))})
+    (rates : Fin 3 → MixedInverseRates) (N : ℕ) {Cut : Type uMetricCut} [DecidableEq Cut]
+    (book : ForcingSeedRate) (base : MixedStageRates) (τ : ℝ) (grade depth : ℕ)
+    (U V Z : Weight) (i : Fin 3) (cover : MixedPrimaryCover L U)
+    (stage : MixedStageInput (Cut := Cut) (q := q) j β u L (rates i) (book.stageRates base τ)
+      grade depth U V Z i cover) (reserve : N ≤ grade+3+depth) (a : Fin stage.count)
+    (o : ι₀ → X) (b : Pos) (m : Fin n → ℤ)
+    (inCell : (stage.words a).samples ⊆ physicalGridSourceBody L.atlas L.center L.scale o b
+      (stage.words a).source m) :
+    let D := stage.words a
+    let fees := (exists_compact_menu_stage_source_prices (κ := κ) (ι₀ := ι₀) (q := q) (M := M)
+      j β u menu.1 rates N).choose
+    D.VaryingProjectedSourcePrice
+      (fun x ↦ menu.1.metric D.source (L.center D.source+(L.scale : ℝ) • x)) L book τ i N (fees i) := by
+  intro D fees
+  have prepaidWord := (exists_compact_menu_stage_source_prices (κ := κ) (ι₀ := ι₀) (q := q) (M := M)
+    j β u menu.1 rates N).choose_spec i Cut L book base τ grade depth U V Z cover stage reserve a
+  apply prepaidWord D.source (L.center D.source) L.scale
+    (fun x ↦ menu.1.metric D.source (L.center D.source+(L.scale : ℝ) • x))
+  · have width : Real.sqrt (L.amplitude^D.exponent) ≤ 1 := by
+      simpa only [Real.sqrt_one] using Real.sqrt_le_sqrt (stage.band a).2.1
+    exact (mul_le_of_le_one_right (Real.sqrt_nonneg _) L.smallScale).trans width
+  · rw [menu.2.1]
+    exact fun x hx ↦ (stage.geometry a).inChart hx
+  · rw [menu.2.2]
+    intro x hx
+    have seen := (physicalGridSourceBody_spec L.atlas L.center L.scale o b D.source m L.smallScale).2.1
+      (inCell hx)
+    change x ∈ tsupport (nativeOuterCutoff (L.atlas.cutoff D.source) (L.center D.source) L.scale) at seen
+    rw [nativeOuterCutoff_tsupport] at seen
+    exact seen
+  · intro x hx
+    rfl
+
+section PurchasedGridMetric
+
+variable (site : MixedPhysicalSite κ ι n M) (phase : κ → M → ℝ) (wave : κ → ℝ)
+  (r m : ℕ) (o : ι → X) (b : Pos) (box : Finset (Fin n → ℤ))
+local notation "Lᵣ" => site.withMaterialPhases phase wave
+local notation "winᵣ" => (⟨site.window,site.closed,site.inside⟩ : MixedPriceGeometry site.atlas)
+local notation "paramᵣ" => pricedGridParameters (κ := κ) (q := q) j β u site.atlas winᵣ r m raw cost
+local notation "depthᵣ" => nativeGridFeedbackDepth n r
+local notation "atlasᵣ" => cost.physicalAtlasPrices site.atlas site.window site.closed site.inside r m
+local notation "countᵣ" => nativeGridCountRate ι n
+local notation "bookᵣ" => prepaidGridBook (κ := κ) (ι := ι) (q := q) (M := M) j β u m depthᵣ buffered atlasᵣ countᵣ
+local notation "ratesᵣ" => prepaidGridRates (κ := κ) (ι := ι) (q := q) (M := M)
+  j β u r m depthᵣ buffered atlasᵣ countᵣ paramᵣ
+local notation "cutsᵣ" => (Finset.univ ×ˢ box : Finset (ι × (Fin n → ℤ)))
+
+/-- Each of the three primitive suppliers has already paid for its word on
+the physical grid cell. The receipt identifies precisely the samples on which
+the menu tariff for its chart applies. -/
+theorem CommonGridMaterialData.purchased_row_grid_metric_source_price
+    (menu : {models : CompactSourceMetricMenu ι S n //
+      models.domain = (fun h ↦ (site.atlas.chart h).target) ∧
+      models.samples = (fun h ↦ tsupport (site.atlas.cutoff h))})
+    (U V Z : Weight) (i : Fin 3) (cover : MixedPrimaryCover Lᵣ U)
+    (data : CommonGridMaterialData (q := q) j β u inverse kernel cost site phase wave r m o b box U cover V Z i)
+    (stage : MixedStageInput (Cut := cutsᵣ) (q := q) j β u Lᵣ (buffered i) (ratesᵣ i)
+      (quarticFeedbackBase m depthᵣ i) depthᵣ U V Z i cover)
+    (a : Fin stage.count) (located : (stage.words a).source = (stage.cut a).val.1)
+    (purchased : data.PurchasedRow j β u inverse kernel cost site phase wave r m o b box U cover V Z i
+      (stage.cut a) (stage.words a).label (stage.words a).B (stage.words a).samples (stage.words a).H)
+    (N : ℕ) (reserve : N ≤ quarticFeedbackSourceOrder m depthᵣ i) :
+    let D := stage.words a
+    let fees := (exists_compact_menu_stage_source_prices (κ := κ) (ι₀ := ι) (q := q) (M := M)
+      j β u menu.1 buffered N).choose
+    D.VaryingProjectedSourcePrice
+      (fun x ↦ menu.1.metric D.source (site.center D.source+(site.scale:ℝ) • x)) Lᵣ
+      ((bookᵣ).1 i) ((paramᵣ).β+(paramᵣ).η) i N (fees i) := by
+  obtain ⟨_,_,original,receipt,_,samples,_⟩ := purchased
+  apply MixedStageInput.purchased_grid_metric_source_price j β u Lᵣ menu buffered N ((bookᵣ).1 i)
+    (prepaidGridBase r atlasᵣ countᵣ i) ((paramᵣ).β+(paramᵣ).η) (quarticFeedbackBase m depthᵣ i)
+    depthᵣ U V Z i cover stage reserve a o b (stage.cut a).val.2
+  rw [located]
+  exact (samples.trans receipt.samples).le
+
+end PurchasedGridMetric
+
 end ProjectedTests
 end HermiteSource
 
@@ -2637,6 +2723,8 @@ end PrepaidPhysicalRun
 #print axioms exists_prepaid_projected_source_price_before_cuts
 #print axioms exists_prepaid_varying_projected_source_price
 #print axioms exists_compact_menu_stage_source_prices
+#print axioms MixedStageInput.purchased_grid_metric_source_price
+#print axioms CommonGridMaterialData.purchased_row_grid_metric_source_price
 #print axioms BufferedScalarAtlas.prescribedStressMetricMenu
 #print axioms MixedIntegerWord.purchased_prescribed_stress_source_price
 #print axioms PhysicalIterationStandard.exists_common_material_quartic_with_projected_source_prices
