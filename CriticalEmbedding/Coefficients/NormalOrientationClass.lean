@@ -37,7 +37,7 @@ theorem change_det (a b : Frame E n) : (b.toMatrix a).det≠0 := by
 theorem change_coordinates (a b : Frame E n) :
     (coordinates a).trans (matrixAction (b.toMatrix a) (change_det a b))=coordinates b := by
   apply ContinuousLinearEquiv.ext
-  intro x
+  funext x
   change (b.toMatrix a).mulVec (a.repr x)=b.repr x
   exact Basis.toMatrix_mulVec_repr a b x
 
@@ -103,7 +103,7 @@ theorem classIso_independent (a b : Frame E n) : classIso a=classIso b := by
 theorem coordinate_pull (A : E ≃L[ℝ] F) (b : Frame F n) :
     A.trans (coordinates b)=coordinates (b.map A.toLinearEquiv.symm) := by
   apply ContinuousLinearEquiv.ext
-  intro x
+  funext x
   funext j
   change b.repr (A x) j=(b.map A.toLinearEquiv.symm).repr x j
   rfl

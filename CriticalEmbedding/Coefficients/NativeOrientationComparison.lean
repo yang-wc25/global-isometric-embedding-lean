@@ -253,7 +253,8 @@ local notation "layout" => CoupledQuint.measuring pos D.name
 local notation "base" => fun (y : M) (i : Fin (D.beforePulse+1)) =>
   restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw i y
 local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "K" => (fun v : AngularPolynomial.Torus (n/20) => (Hold (x,v,pulse)).ker)
+local notation "K" => (fun v : AngularPolynomial.Torus (n/20) =>
+  LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,v,pulse))))
 
 /-- For a unit projective mark at an original simple zero, the actual
 C05 frame produces a basis of the physical held kernel and an equivalence
@@ -271,38 +272,38 @@ theorem NativeOptionalFramesOn.simple_root_orientation (hn : 100≤n)
     (simple : ∀ v : Ang×Nrm x,
       heldRootDirection seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse a (α,l) v →
       v.1=0 ∧ v.2∈Submodule.span ℝ {(l:Nrm x)}) :
-    let ω := fun i => (α i : Real.Angle)
-    let mark := Equatorial.markOf z.oldRows ω l
+    let «ω» : AngularPolynomial.Torus (n/20) := fun i => (α i : Real.Angle)
+    let mark := Equatorial.markOf z.oldRows «ω» l
     let T := Equatorial.tangentFiber z.oldRows mark
     let y : Host := (extChartAt Iₘ x x,α,pulse.val)
     ∃ fr : Fin (2*n-1) → Host → StressCoordinateModel n,
-      ∃ bW : Basis (Fin (2*n-1)) ℝ (K ω),
+      ∃ bW : Basis (Fin (2*n-1)) ℝ (K «ω»),
       (∀ i,(bW i : Old x)=originalStressFrame b x x (mem_extChartAt_source (I := Iₘ) x) (fr i y)) ∧
       let A := originalParameterDerivative seed x D raw z sf ds b lo hi pulse a fr (α,l)
       let B := originalMarkDerivative seed x D raw z sf ds b lo hi pulse a fr (α,l)
       Surjective A ∧ B.ker=Submodule.span ℝ {((0:Ang),(l:Nrm x))} ∧
         Nonempty (Equatorial.markOrientation z.oldRows K (Fin (Module.finrank ℝ T)) (Fin (n+1-n/20)) mark
           ≃+ OrientationLattice (Fin (n+1-n/20)) (Par ⧸ IncidenceNormal.projectedTangent A B)) := by
-  intro ω mark T y
+  intro «ω» mark T y
   let hx := mem_extChartAt_source (I := Iₘ) x
   let e := (originalStressFrame b x x hx).toLinearEquiv
   let H := nativeIntegerHeldChart b x D raw z m ρ θ d ds δ C code ε y
   obtain ⟨U,ho,hy,_,fr,hs,ker,hr,_,span,_,_,_⟩ := frames x x hx α pulse
-  have eqn (Q : StressCoordinateModel n) : Q∈H.ker ↔ e Q∈K ω := by
+  have eqn (Q : StressCoordinateModel n) : Q∈H.ker ↔ e Q∈K «ω» := by
     have coord (j) := nativeIntegerHeldChart_original b x D raw z m ρ θ d ds δ C code ε
       hraw hsol x hx α pulse Q j
     constructor
     · intro h
-      change Hold (x,ω,pulse) (e Q)=0
+      change Hold (x,«ω»,pulse) (e Q)=0
       funext j
       exact (coord j).symm.trans (congrArg (fun u : EuclideanSpace ℝ (Fin (D.beforePulse+1)) => u j) (show H Q=0 from h))
     · intro h
       change H Q=0
       apply PiLp.ext
       intro j
-      exact (coord j).trans (congrFun (show Hold (x,ω,pulse) (e Q)=0 from h) j)
-  let bW := materialBasis H.ker (K ω) e eqn (fun i => fr i y) (ker y hy).1 (ker y hy).2
-  refine ⟨fr,bW,materialBasis_apply H.ker (K ω) e eqn _ _ _,?_⟩
+      exact (coord j).trans (congrFun (show Hold (x,«ω»,pulse) (e Q)=0 from h) j)
+  let bW := materialBasis H.ker (K «ω») e eqn (fun i => fr i y) (ker y hy).1 (ker y hy).2
+  refine ⟨fr,bW,materialBasis_apply H.ker (K «ω») e eqn _ _ _,?_⟩
   intro A B
   have count : (31*n+9)/10≤(Finset.univ : Finset (OldLine n)).card := by
     simp only [Finset.card_univ,OldLine,RetainedOldLineName,Fintype.card_sum,Fintype.card_fin]
@@ -320,7 +321,7 @@ theorem NativeOptionalFramesOn.simple_root_orientation (hn : 100≤n)
     (IncidenceNormal.normalEquiv A B onto).finrank_eq.symm.trans hdim
   let q := (Module.finBasis ℝ (Frm ⧸ B.range)).reindex (finCongr dimQ)
   exact ⟨onto,kerB,⟨simpleRootCoefficient (Equatorial.markLine z.oldRows mark) (l:Nrm x) nz
-    (Equatorial.markLine_record z.oldRows ω l) bW A B onto kerB (Module.finBasis ℝ T) q⟩⟩
+    (Equatorial.markLine_record z.oldRows «ω» l) bW A B onto kerB (Module.finBasis ℝ T) q⟩⟩
 
 #print axioms NativeOptionalFramesOn.simple_root_orientation
 #print axioms IncidenceOrientation.small_large_simpleRootCoefficient
