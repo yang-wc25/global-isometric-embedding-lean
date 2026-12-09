@@ -32,8 +32,8 @@ local instance (priority := 2100) initialFormSeminorm {X : Type*} [NormedAddComm
     [NormedSpace ℝ X] : SeminormedAddCommGroup (ChartForm X) :=
   inferInstanceAs (SeminormedAddCommGroup (X →L[ℝ] (X →L[ℝ] ℝ)))
 
-variable {n : ℕ} {M ι : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
-  [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype ι]
+variable {n : ℕ} {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype «ι»]
 
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
@@ -105,7 +105,7 @@ theorem initialHistory_chart_jet_le (g : MetricData) (F : M → Y) (hF : ContMDi
 /-- Fix the actual installed map, the physical slope and the original
 zeroth-order tolerance first. Compactness produces one positive radius for
 all positive derivatives, all centers and all charts in the menu. -/
-theorem exists_initial_native_original_tables (A : BufferedScalarAtlas ι n M) (g : MetricData)
+theorem exists_initial_native_original_tables (A : BufferedScalarAtlas «ι» n M) (g : MetricData)
     (F : M → Y) (hF : ContMDiff IM IY ∞ F) {μ h₀ : ℝ} (hμ : 0 < μ) (hh : 0 < h₀)
     (zeroOrder : ∀ i, ∀ z ∈ tsupport (A.cutoff i), ‖chartHistoryTensor g μ F (A.chart i) z‖ ≤ h₀)
     (m : ℕ) :
@@ -133,11 +133,11 @@ theorem exists_initial_native_original_tables (A : BufferedScalarAtlas ι n M) (
 /-- The same physical-units initial bounds give the standardized class at
 zero accumulated displacement and incoming width one. The chart origin may
 vary independently on each patch; every smaller positive radius works. -/
-theorem exists_initial_physical_class (A : BufferedScalarAtlas ι n M) (g : MetricData)
+theorem exists_initial_physical_class (A : BufferedScalarAtlas «ι» n M) (g : MetricData)
     (F : M → Y) (hF : ContMDiff IM IY ∞ F) {μ h₀ : ℝ} (hμ : 0 < μ) (hh : 0 < h₀)
     (zeroOrder : ∀ i, ∀ z ∈ tsupport (A.cutoff i), ‖chartHistoryTensor g μ F (A.chart i) z‖ ≤ h₀)
     (m : ℕ) :
-    ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 ∧ ∀ (c : ι → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ δ),
+    ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 ∧ ∀ (c : «ι» → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ δ),
       ∀ b : TransferBlock, b.grade ≤ m →
       ∀ hs1 : (s : ℝ) ≤ 1, StandardPhysicalClass (TransferAtlas.ofBufferedScalarAtlas A c s hs1)
         b g F (fun _ ↦ 0) μ h₀ 1 := by
@@ -157,10 +157,10 @@ theorem exists_initial_physical_class (A : BufferedScalarAtlas ι n M) (g : Metr
 prices at exactly that scale. This form allows the installed map or μ to
 depend on the chosen scale. The zeroth order has its own physical budget;
 only the positive orders are bought with powers of s. -/
-theorem initial_physical_class_at_fixed_scale (A : BufferedScalarAtlas ι n M)
-    (c : ι → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1) (b : TransferBlock)
+theorem initial_physical_class_at_fixed_scale (A : BufferedScalarAtlas «ι» n M)
+    (c : «ι» → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1) (b : TransferBlock)
     (g : MetricData) (F : M → Y) (hF : ContMDiff IM IY ∞ F) (μ : ℝ) {h₀ : ℝ} (hh : 0 < h₀)
-    (C : ι → ℕ → ℝ)
+    (C : «ι» → ℕ → ℝ)
     (zeroOrder : ∀ a, ∀ z ∈ tsupport (A.cutoff a), ‖chartHistoryTensor g μ F (A.chart a) z‖ ≤ h₀)
     (physicalJets : ∀ a, ∀ z ∈ tsupport (A.cutoff a), ∀ k, 1 ≤ k → k ≤ b.grade →
       ‖iteratedFDeriv ℝ k (chartHistoryTensor g μ F (A.chart a)) z‖ ≤ C a k)
@@ -228,7 +228,7 @@ theorem installed_terminal_diagonal (g : MetricData) (F : ℕ → M → Y)
 price B before any installation is observed. A terminal diagonal tolerance
 relative to g then controls the full symmetric bilinear form on every physical
 cutoff support. The price is independent of every later native radius. -/
-theorem exists_initial_physical_metric_price (A : BufferedScalarAtlas ι n M) (g : MetricData) :
+theorem exists_initial_physical_metric_price (A : BufferedScalarAtlas «ι» n M) (g : MetricData) :
     ∃ B : ℝ, 0 < B ∧ ∀ (F : M → Y) (μ η h₀ : ℝ), 0 ≤ η → 0 ≤ h₀ → η * B ^ 2 ≤ h₀ →
       (∀ x p, |originalResidual g F x p p / μ ^ 2| ≤ η * g.inner x p p) →
       ∀ i, ∀ z ∈ tsupport (A.cutoff i), ‖chartHistoryTensor g μ F (A.chart i) z‖ ≤ h₀ := by
@@ -255,7 +255,7 @@ theorem exists_initial_physical_metric_price (A : BufferedScalarAtlas ι n M) (g
 new class, once its actual debit and stage budgets fit the original physical
 tolerance. No estimate on a replacement metric, an intermediate graph or
 a freely chosen smoothed residual occurs in the conclusion. -/
-theorem exists_initial_physical_class_of_installation (A : BufferedScalarAtlas ι n M) (g : MetricData) :
+theorem exists_initial_physical_class_of_installation (A : BufferedScalarAtlas «ι» n M) (g : MetricData) :
     ∃ B : ℝ, 0 < B ∧ ∀ (F : ℕ → M → Y) (debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M)
       (slope error : ℕ → ℝ) (m J : ℕ) (μ h₀ d : ℝ),
       ContMDiff IM IY ∞ (F m) → 0 < μ → 0 < h₀ → (∀ i < m, 0 < slope i) →
@@ -264,7 +264,7 @@ theorem exists_initial_physical_class_of_installation (A : BufferedScalarAtlas �
       (∀ x p, |(originalResidual g (F 0) x p p - ∑ i ∈ Finset.range m, debit i x p p) / μ ^ 2| ≤
         d * g.inner x p p) →
       (∀ i < m, ∀ x p, |ActualMetricHistory.stageError F debit slope i x p p| ≤ error i * g.inner x p p) →
-      ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 ∧ ∀ (c : ι → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ δ),
+      ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 ∧ ∀ (c : «ι» → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ δ),
         ∀ b : TransferBlock, b.grade ≤ J →
         ∀ hs1 : (s : ℝ) ≤ 1, StandardPhysicalClass (TransferAtlas.ofBufferedScalarAtlas A c s hs1)
           b g (F m) (fun _ ↦ 0) μ h₀ 1 := by
