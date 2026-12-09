@@ -42,7 +42,7 @@ theorem simplexBody_compact : IsCompact (simplexBody κ) := by
 theorem simplexBody_convex : Convex ℝ (simplexBody κ) := by
   intro u hu v hv a b ha hb eq
   refine ⟨fun i => add_nonneg (mul_nonneg ha (hu.1 i)) (mul_nonneg hb (hv.1 i)),?_⟩
-  change (∑ i,a*u i+b*v i)≤1
+  change (∑ i, (a * u i + b * v i)) ≤ 1
   rw [Finset.sum_add_distrib,← Finset.mul_sum,← Finset.mul_sum]
   nlinarith [mul_nonneg ha (sub_nonneg.mpr hu.2),mul_nonneg hb (sub_nonneg.mpr hv.2)]
 
@@ -79,7 +79,7 @@ theorem simplexBody_interior : interior (simplexBody κ)=simplexInside κ := by
     | inr nonempty =>
       letI := nonempty
       have hc : 0<(Fintype.card κ:ℝ) := by exact_mod_cast Fintype.card_pos
-      change (∑ i,v i+h)≤1 at plus
+      change (∑ i, (v i + h)) ≤ 1 at plus
       rw [Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,nsmul_eq_mul] at plus
       linarith [mul_pos hc pos]
   · exact interior_maximal (fun _ h => ⟨fun i => (h.1 i).le,h.2.le⟩) simplexInside_open
