@@ -6,18 +6,19 @@ for every nonzero sign class on each partition cell. Spatial sampling of
 the remaining mean is kept as the separate normal-mean input. -/
 
 noncomputable section
+set_option quotPrecheck false
 open Set Filter Function Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
 open scoped BigOperators ContDiff Topology
 namespace CriticalEmbedding.Convergence
 open Endpoint Installation Correction.Phase1 Smoothing
 
-variable {κ ι M : Type*} {n : ℕ} [DecidableEq κ] [TopologicalSpace M] [ChartedSpace (E n) M]
+variable {κ «ι» M : Type*} {n : ℕ} [DecidableEq κ] [TopologicalSpace M] [ChartedSpace (E n) M]
     [IsManifold 𝓘(ℝ,E n) ∞ M]
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,E n)
 local notation "Row" => κ →₀ ℤ
-local notation "Site" => MixedPhysicalSite κ ι n M
+local notation "Site" => MixedPhysicalSite κ «ι» n M
 local notation "Weight" => MixedPhysicalWeight κ n M
 
 /-- Zero character of an ordered Gram, written as the actual two
@@ -52,7 +53,7 @@ theorem physicalGram_zero_transpose {A B : QuarticWeight n M} {pa : WeightCarrie
   simp only [(show ka.slotLabel l = kb.slotLabel i ↔ kb.slotLabel i = ka.slotLabel l from eq_comm),add_comm (ka.slotLabel l) (kb.slotLabel i),
     real_inner_comm (x.1) (y.1),real_inner_comm (x.2) (y.2)]
 
-private theorem gridGram_realize_transpose (L : Site) (U V : Weight) (b : ι) (z u v : X) :
+private theorem gridGram_realize_transpose (L : Site) (U V : Weight) (b : «ι») (z u v : X) :
     let φ := L.phase b
     let «λ₀» := L.wavelength b
     let θ := materialIntegerAngle φ «λ₀» z
@@ -67,7 +68,7 @@ private theorem gridGram_realize_transpose (L : Site) (U V : Weight) (b : ι) (z
 /-- The ordered source table can carry opposite oriented sine rows.
 Its zero coefficient and its full physical realization both have the
 symmetry of the prescribed two tangent slots. -/
-theorem mixedForcing_zero_and_realize_symmetric (L : Site) (U V Z : Weight) (i : Fin 3) (b : ι) (z u v : X) :
+theorem mixedForcing_zero_and_realize_symmetric (L : Site) (U V Z : Weight) (i : Fin 3) (b : «ι») (z u v : X) :
     let uv := L.forcing U V Z i b u v z
     let vu := L.forcing U V Z i b v u z
     let θ := materialIntegerAngle (L.phase b) (L.wavelength b) z
@@ -106,7 +107,7 @@ def mixedChartLift (L : Site) (U V Z : Weight) :
 
 /-- The zero label of the fourth source reads the selected formal mean in
 both tangent slots, with the same carriers on the observation chart. -/
-theorem mixed_fourth_zero_read (L : Site) (A B C : Weight) (o : ι) (z u v : X) :
+theorem mixed_fourth_zero_read (L : Site) (A B C : Weight) (o : «ι») (z u v : X) :
     let k := fun T : Weight ↦ T.carriers (L.phase o) (L.wavelength o)
     (quarticIntegerBinary (k A) (k B) (k C) (L.chart o) z 0 2).1 u v =
       (mixedChartLift L A B C 2).formalMean o (L.chart o) u v z := by
@@ -124,16 +125,16 @@ theorem mixed_fourth_zero_read (L : Site) (A B C : Weight) (o : ι) (z u v : X) 
 are related by pullback in both tangent slots. All three weights use the
 same global material phases and wavelengths. -/
 theorem mixed_fourth_zero_chart_transition (site : Site) (phase : κ → M → ℝ)
-    (wave : κ → ℝ) (A B C : Weight) (a b : ι) (z : X) (hz : z ∈ (site.chart a).target)
+    (wave : κ → ℝ) (A B C : Weight) (a b : «ι») (z : X) (hz : z ∈ (site.chart a).target)
     (hit : (site.chart a).symm z ∈ (site.chart b).source) :
     let L := site.withMaterialPhases phase wave
-    let form (o : ι) (y : X) :=
+    let form (o : «ι») (y : X) :=
       let k := fun T : Weight ↦ T.carriers (L.phase o) (L.wavelength o)
       (quarticIntegerBinary (k A) (k B) (k C) (L.chart o) y 0 2).1
     let R := (L.chart b : M → X) ∘ ((L.chart a).symm : X → M)
     form a z = (form b (R z)).bilinearComp (fderiv ℝ R z) (fderiv ℝ R z) := by
   intro L form R
-  have read (o : ι) (y u v : X) : form o y u v = (L.forcing A B C 2 o u v y).1 0 :=
+  have read (o : «ι») (y u v : X) : form o y u v = (L.forcing A B C 2 o u v y).1 0 :=
     (quarticIntegerBinary_apply (A.carriers (L.phase o) (L.wavelength o))
       (B.carriers (L.phase o) (L.wavelength o)) (C.carriers (L.phase o) (L.wavelength o))
       (L.chart o) y u v 0 2).1
@@ -155,7 +156,7 @@ attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 /-- A paid jet of the normalized fourth source controls the actual selected
 mean at the same normalization and observation width. The two tangent
 directions enter only through their norms. -/
-theorem mixed_fourth_normalized_mean_jet (L : Site) (A B C : Weight) (o : ι)
+theorem mixed_fourth_normalized_mean_jet (L : Site) (A B C : Weight) (o : «ι»)
     (N : ℕ) (ell : {r : ℝ // 0 < r}) (O K : Set X) (opened : IsOpen O) (inside : K ⊆ O)
     (amp fee : ℝ) (u v : X) :
     let k := fun T : Weight ↦ T.carriers (L.phase o) (L.wavelength o)
@@ -184,11 +185,11 @@ theorem mixed_fourth_normalized_mean_jet (L : Site) (A B C : Weight) (o : ι)
 end FourthMeanJets
 
 /-- The fourth real zero coefficient as a bilinear form in its native chart. -/
-def mixedFourthZeroForm (L : Site) (A B C : Weight) (o : ι) (z : X) : ChartForm X :=
+def mixedFourthZeroForm (L : Site) (A B C : Weight) (o : «ι») (z : X) : ChartForm X :=
   let k := fun T : Weight ↦ T.carriers (L.phase o) (L.wavelength o)
   (quarticIntegerBinary (k A) (k B) (k C) (L.chart o) z 0 2).1
 
-private theorem mixedFourthZeroForm_symm (L : Site) (A B C : Weight) (o : ι) (z u v : X) :
+private theorem mixedFourthZeroForm_symm (L : Site) (A B C : Weight) (o : «ι») (z u v : X) :
     mixedFourthZeroForm L A B C o z u v = mixedFourthZeroForm L A B C o z v u := by
   have read (p q : X) : mixedFourthZeroForm L A B C o z p q = (L.forcing A B C 2 o p q z).1 0 :=
     (quarticIntegerBinary_apply (A.carriers (L.phase o) (L.wavelength o))
@@ -243,7 +244,7 @@ theorem mixed_fourth_zero_tensor_independent_of_third_mean (L : Site) (A B C : W
 /-- Every material observer reads its own full zero coefficient from the
 single section, even when the partition chose a different chart at that point. -/
 theorem mixed_fourth_zero_tensor_chart (site : Site) (phase : κ → M → ℝ)
-    (wave : κ → ℝ) (A B C : Weight) (o : ι) (z : X) (hz : z ∈ (site.chart o).target) :
+    (wave : κ → ℝ) (A B C : Weight) (o : «ι») (z : X) (hz : z ∈ (site.chart o).target) :
     let L := site.withMaterialPhases phase wave
     chartTensorField (L.chart o) (mixedFourthZeroTensor L A B C).val z =
       mixedFourthZeroForm L A B C o z := by
@@ -268,7 +269,7 @@ theorem mixed_fourth_zero_tensor_chart (site : Site) (phase : κ → M → ℝ)
 /-- The tensor constructed on the manifold supplies the selected continuum
 mean in each pair of tangent slots on the whole observing chart. -/
 theorem mixed_fourth_zero_tensor_mean (site : Site) (phase : κ → M → ℝ)
-    (wave : κ → ℝ) (A B C : Weight) (o : ι) (z u v : X) (hz : z ∈ (site.chart o).target) :
+    (wave : κ → ℝ) (A B C : Weight) (o : «ι») (z u v : X) (hz : z ∈ (site.chart o).target) :
     let L := site.withMaterialPhases phase wave
     chartBilinCoefficient (L.chart o) (mixedFourthZeroTensor L A B C).val u v z =
       (mixedChartLift L A B C 2).formalMean o (L.chart o) u v z := by
@@ -282,7 +283,7 @@ attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 /-- On an observed velocity window the global tensor has the full smooth
 chart field and every paid jet of the original three slot tables. -/
 theorem mixed_fourth_zero_tensor_chart_jet (site : Site) (phase : κ → M → ℝ)
-    (wave : κ → ℝ) (A B C : Weight) (o : ι) (N : ℕ) (ell : {r : ℝ // 0 < r})
+    (wave : κ → ℝ) (A B C : Weight) (o : «ι») (N : ℕ) (ell : {r : ℝ // 0 < r})
     (O K : Set X) (openO : IsOpen O) (inside : K ⊆ O) (target : O ⊆ (site.chart o).target)
     (a : Option (Fin A.weight.count) → ℝ) (b : Option (Fin B.weight.count) → ℝ)
     (c : Option (Fin C.weight.count) → ℝ) :
@@ -346,7 +347,7 @@ theorem mixed_fourth_zero_tensor_regular (L : Site) (A B C : Weight) (c : ℝ)
 
 end FourthTensorJets
 
-theorem mixedChartLift_oscillatory (L : Site) (U V Z : Weight) (i : Fin 3) (b : ι) (z u v : X) :
+theorem mixedChartLift_oscillatory (L : Site) (U V Z : Weight) (i : Fin 3) (b : «ι») (z u v : X) :
     let Q := mixedChartSelection L.demand U V Z L.phase L.wavelength i
     let K := mixedChartLift L U V Z i
     let f := L.forcing U V Z i b u v z
@@ -377,13 +378,13 @@ theorem mixedChartLift_oscillatory (L : Site) (U V Z : Weight) (i : Fin 3) (b : 
 
 variable {Cut S F : Type*} {q : ℕ} [Fintype Cut] [NormedAddCommGroup S] [InnerProductSpace ℝ S]
   [FiniteDimensional ℝ S] [NormedAddCommGroup F] [NormedSpace ℝ F]
-local notation "Word" => MixedIntegerWord κ ι S F n q
+local notation "Word" => MixedIntegerWord κ «ι» S F n q
 
 /-- Original physical cells and the three already installed weights.
 The signed search sets are generated from the full old velocity labels.
 All nonzero directions on a cell are queried before folding its rows. -/
 structure MixedFourierCells (L : Site) (U V Z : Weight) (i : Fin 3) where
-  origin : Cut → ι
+  origin : Cut → «ι»
   palette : Cut → Finset κ
   window : Cut → Set X
   partition : SmoothPartitionOfUnity Cut IM M univ
@@ -401,12 +402,12 @@ structure MixedFourierCells (L : Site) (U V Z : Weight) (i : Fin 3) where
 /-- Primary coordinates of the actual finite list of bodies meeting the
 open solving cell. The full table ranges over these coordinates; its
 cardinality does not enter any movement or transport bill. -/
-def fourierCellPrimaryPalette (L : Site) (U : Weight) (P : MixedPrimaryCover L U) (b : ι) (O : Set X) : Finset κ := by
+def fourierCellPrimaryPalette (L : Site) (U : Weight) (P : MixedPrimaryCover L U) (b : «ι») (O : Set X) : Finset κ := by
   classical
   exact ((Finset.univ : Finset (Fin U.weight.count)).filter (fun a ↦
     ∃ z ∈ O, (L.chart b).symm z ∈ (L.chart (P.source a)).symm '' P.body a)).image P.primary
 
-theorem grid_velocities (L : Site) (W : Weight) (p : Finset κ) (degree : ℕ) (b : ι) (z : X)
+theorem grid_velocities (L : Site) (W : Weight) (p : Finset κ) (degree : ℕ) (b : «ι») (z : X)
     (ancestry : ∀ a, (L.chart b).symm z ∈ tsupport (W.weight.realField a) ∪ tsupport (W.weight.imagField a) →
       W.label a ∈ integerPrimaryWords p degree) (u : X) :
     IntegerVelocityWordsAt (W.carriers (L.phase b) (L.wavelength b)) p degree (L.chart b) z u :=
@@ -418,7 +419,7 @@ theorem grid_velocities (L : Site) (W : Weight) (p : Finset κ) (degree : ℕ) (
 comes from one of the two signed rows tested somewhere on this very
 cell. Its ancestry follows from the physical lower velocities. -/
 theorem grid_returned_label (L : Site) (W A B C : Weight) (i : Fin 3) (p : Finset κ)
-    (b : ι) (O : Set X) (uses : PhysicalReturnUsesSource (W.carriers (L.phase b) (L.wavelength b))
+    (b : «ι») (O : Set X) (uses : PhysicalReturnUsesSource (W.carriers (L.phase b) (L.wavelength b))
       (L.chart b) O (L.forcing A B C i b))
     (one : ∀ y ∈ O, ∀ u, IntegerVelocityWordsAt (A.carriers (L.phase b) (L.wavelength b)) p 1 (L.chart b) y u)
     (two : 1 ≤ i.val → ∀ y ∈ O, ∀ u, IntegerVelocityWordsAt (B.carriers (L.phase b) (L.wavelength b)) p 2 (L.chart b) y u)
@@ -437,12 +438,12 @@ later weights the selected prior fields provide only their already proved
 return-to-source property. Evaluating their true quadratures on the cell
 then proves that its signed search set contains every possible old row. -/
 def MixedFourierCells.of_previous (L : Site) (U V Z : Weight) (i : Fin 3) (P : MixedPrimaryCover L U)
-    (origin : Cut → ι) (window : Cut → Set X) (openWindow : ∀ c, IsOpen (window c))
-    (inTarget : ∀ c, window c ⊆ (L.chart (origin c)).target) (π : SmoothPartitionOfUnity Cut IM M univ)
+    (origin : Cut → «ι») (window : Cut → Set X) (openWindow : ∀ c, IsOpen (window c))
+    (inTarget : ∀ c, window c ⊆ (L.chart (origin c)).target) («π» : SmoothPartitionOfUnity Cut IM M univ)
     (geometry : Cut → Row → Word)
     (priorB : 1 ≤ i.val → L.uses V (L.forcing U U U 0))
     (priorC : 2 ≤ i.val → L.uses Z (L.forcing U V U 1))
-    (cover : ∀ c x, π c x ≠ 0 → x ∈ (L.chart (origin c)).source ∧ L.chart (origin c) x ∈ window c)
+    (cover : ∀ c x, «π» c x ≠ 0 → x ∈ (L.chart (origin c)).source ∧ L.chart (origin c) x ∈ window c)
     (guard : ∀ c m, m ∈ selectedReturnWordSet (fourierCellPrimaryPalette L U P (origin c) (window c))
       (i.val+2) (window c) (L.forcing U V Z i (origin c)) → window c ⊆ (geometry c m).domain) :
     MixedFourierCells (Cut := Cut) (S := S) (F := F) (q := q) L U V Z i := by
@@ -464,7 +465,7 @@ def MixedFourierCells.of_previous (L : Site) (U V Z : Weight) (i : Fin 3) (P : M
       (priorB h (origin c) (window c) (openWindow c) (inTarget c))
       (fun z hz ↦ grid_velocities L U (palette c) 1 (origin c) z (primary c z hz))
       (fun bad ↦ by omega) (fun bad ↦ by omega) y hy a active
-  refine ⟨origin,palette,window,π,geometry,primary,second,?_,cover,guard⟩
+  refine ⟨origin,palette,window,«π»,geometry,primary,second,?_,cover,guard⟩
   intro h c y hy a active
   exact grid_returned_label L Z U V U 1 (palette c) (origin c) (window c)
     (priorC h (origin c) (window c) (openWindow c) (inTarget c))
@@ -473,7 +474,7 @@ def MixedFourierCells.of_previous (L : Site) (U V Z : Weight) (i : Fin 3) (P : M
     (fun bad ↦ by omega) y hy a active
 
 namespace MixedFourierCells
-variable (site : (MixedPhysicalSite κ ι n M)) (phase : κ → M → ℝ) (wave : κ → ℝ) (U V Z : (MixedPhysicalWeight κ n M)) (i : Fin 3)
+variable (site : (MixedPhysicalSite κ «ι» n M)) (phase : κ → M → ℝ) (wave : κ → ℝ) (U V Z : (MixedPhysicalWeight κ n M)) (i : Fin 3)
 local notation "Lₚ" => site.withMaterialPhases phase wave
 variable (G : MixedFourierCells (Cut := Cut) (S := S) (F := F) (q := q) (site.withMaterialPhases phase wave) U V Z i)
 local notation "labels" => (fun c ↦ selectedReturnWordSet (G.palette c) (i.val+2) (G.window c) (Lₚ.forcing U V Z i (G.origin c)))
@@ -485,19 +486,19 @@ def words (j : S ≃ₗ[ℝ] SymmetricSquare X) (a : Fin slots) : Word :=
   raw.withFoldedSource j Lₚ U V Z i (fun y ↦ G.partition c ((Lₚ.chart (G.origin c)).symm y))
 
 variable (j : S ≃ₗ[ℝ] SymmetricSquare (E n))
-  (d m : ℕ) (gain price T δ : ℝ) (meanValue : ι → (E n) → ℝ) (meanError : ι → (E n) → ℕ → ℝ)
-local notation "Dₚ" => mixedComponentData (G.words site phase wave U V Z i j) j Lₚ.chart d m Lₚ.slope
-  Lₚ.amplitude gain price T δ meanValue meanError
-local notation "Qₚ" => mixedChartSelection Lₚ.demand U V Z Lₚ.phase Lₚ.wavelength i
+  (d m : ℕ) (gain price T δ : ℝ) (meanValue : «ι» → (E n) → ℝ) (meanError : «ι» → (E n) → ℕ → ℝ)
+local notation "Dₚ" => mixedComponentData (G.words site phase wave U V Z i j) j (Lₚ).chart d m (Lₚ).slope
+  (Lₚ).amplitude gain price T δ meanValue meanError
+local notation "Qₚ" => mixedChartSelection (Lₚ).demand U V Z (Lₚ).phase (Lₚ).wavelength i
 local notation "Kₚ" => mixedChartLift Lₚ U V Z i
 
 /-- With all signed resonances and all principal pieces of each cell paid,
 the first of the three selected Fourier errors vanishes everywhere in the
 target of the observing chart. The inverse and the sampler use exactly
 the same principal symbols and fields. -/
-theorem principal_remainder (b : ι) (u v : X) :
-    EqOn (fun z ↦ Qₚ.observed b (Lₚ.chart b) z u v-Kₚ.formalMean b (Lₚ.chart b) u v z-
-      ∑ a, (Dₚ.carrier b a z*Dₚ.principal b a u v z).re) 0 (Lₚ.chart b).target := by
+theorem principal_remainder (b : «ι») (u v : X) :
+    EqOn (fun z ↦ (Qₚ).observed b (Lₚ.chart b) z u v-(Kₚ).formalMean b (Lₚ.chart b) u v z-
+      ∑ a, (Dₚ.carrier b a z*(Dₚ).principal b a u v z).re) 0 (Lₚ.chart b).target := by
   intro z hz
   have support (c : Cut) (y : X) (hy : y ∈ G.window c) (u v : X) :
       IntegerTableOn (G.palette c) (i.val+2) (Lₚ.forcing U V Z i (G.origin c) u v y) := by
@@ -515,9 +516,9 @@ theorem principal_remainder (b : ι) (u v : X) :
         (physicalGram_integerTableOn kb ka p 2 1 _ y u v (two (by decide) u) (one v))).neg
     · exact (quartic_physical_integer_word_tables ka kb kc p _ y u v one (two (by decide)) (three (by decide))).2.2
   let θ := materialIntegerAngle (Lₚ.phase b) (Lₚ.wavelength b) z
-  let uv := Lₚ.forcing U V Z i b u v z
-  let vu := Lₚ.forcing U V Z i b v u z
-  let priceSum := ∑ a, (Dₚ.carrier b a z*Dₚ.principal b a u v z).re
+  let uv := (Lₚ).forcing U V Z i b u v z
+  let vu := (Lₚ).forcing U V Z i b v u z
+  let priceSum := ∑ a, (Dₚ.carrier b a z*(Dₚ).principal b a u v z).re
   have original := mixedGrid_physical_principal_sum site phase wave U V Z i G.origin G.palette G.window G.partition
     j G.geometry support G.cover G.guards b z u v hz
   change (trigRealize θ uv+trigRealize θ vu)/2-priceSum = (uv.1 0+vu.1 0)/2 at original
@@ -526,16 +527,16 @@ theorem principal_remainder (b : ι) (u v : X) :
   change trigRealize θ uv = trigRealize θ vu at sameValue
   rw [← sameZero,← sameValue] at original
   have osc := mixedChartLift_oscillatory Lₚ U V Z i b z u v
-  change Qₚ.observed b (Lₚ.chart b) z u v-Kₚ.formalMean b (Lₚ.chart b) u v z =
+  change (Qₚ).observed b (Lₚ.chart b) z u v-(Kₚ).formalMean b (Lₚ.chart b) u v z =
     trigRealize θ uv-uv.1 0 at osc
-  change Qₚ.observed b (Lₚ.chart b) z u v-Kₚ.formalMean b (Lₚ.chart b) u v z-priceSum = 0
+  change (Qₚ).observed b (Lₚ.chart b) z u v-(Kₚ).formalMean b (Lₚ.chart b) u v z-priceSum = 0
   linarith only [original,osc]
 
 /-- Both the ambient chart derivatives and the derivatives within the
 chart target vanish, at every order including order zero. -/
-theorem principal_remainder_derivatives (b : ι) (z u v : X) (hz : z ∈ (Lₚ.chart b).target) (k : ℕ) :
-    let rem := fun y ↦ Qₚ.observed b (Lₚ.chart b) y u v-Kₚ.formalMean b (Lₚ.chart b) u v y-
-      ∑ a, (Dₚ.carrier b a y*Dₚ.principal b a u v y).re
+theorem principal_remainder_derivatives (b : «ι») (z u v : X) (hz : z ∈ (Lₚ.chart b).target) (k : ℕ) :
+    let rem := fun y ↦ (Qₚ).observed b (Lₚ.chart b) y u v-(Kₚ).formalMean b (Lₚ.chart b) u v y-
+      ∑ a, (Dₚ.carrier b a y*(Dₚ).principal b a u v y).re
     iteratedFDeriv ℝ k rem z = 0 ∧ iteratedFDerivWithin ℝ k rem (Lₚ.chart b).target z = 0 := by
   intro rem
   have eq := G.principal_remainder site phase wave U V Z i j d m gain price T δ meanValue meanError b u v
@@ -550,26 +551,26 @@ theorem principal_remainder_derivatives (b : ι) (z u v : X) (hz : z ∈ (Lₚ.c
 /-- All orders of the zero remainder are free on the original chart,
 including order zero; the tensor calculation already holds on the full
 open chart target, not only on the points sampled by the smoother. -/
-def principal_remainder_jet (b : ι) (z u v : X) (hz : z ∈ (Lₚ.chart b).target) (k : ℕ) :
-    QuarticComponentJet (fun y ↦ Qₚ.observed b (Lₚ.chart b) y u v-Kₚ.formalMean b (Lₚ.chart b) u v y-
-      ∑ a, (Dₚ.carrier b a y*Dₚ.principal b a u v y).re) z k δ 0 := by
+def principal_remainder_jet (b : «ι») (z u v : X) (hz : z ∈ (Lₚ.chart b).target) (k : ℕ) :
+    QuarticComponentJet (fun y ↦ (Qₚ).observed b (Lₚ.chart b) y u v-(Kₚ).formalMean b (Lₚ.chart b) u v y-
+      ∑ a, (Dₚ.carrier b a y*(Dₚ).principal b a u v y).re) z k δ 0 := by
   have eq := G.principal_remainder site phase wave U V Z i j d m gain price T δ meanValue meanError b u v
   refine ⟨(Lₚ.chart b).target,(Lₚ.chart b).open_target,hz,?_,?_⟩
   · exact (show ContDiffOn ℝ k (fun _ : X ↦ (0:ℝ)) (Lₚ.chart b).target from contDiffOn_const).congr eq z hz
   · rw [(G.principal_remainder_derivatives site phase wave U V Z i j d m gain price T δ meanValue meanError b z u v hz k).2,
       norm_zero,mul_zero]
 
-theorem two_remaining_errors {α : Type*} (b : ι) (I : Finset α) (read : α → X → X → X → ℝ)
+theorem two_remaining_errors {α : Type*} (b : «ι») (I : Finset α) (read : α → X → X → X → ℝ)
     (u v : X) (continuum : X → ℝ) :
-    EqOn (slowMeanDiscrepancy Dₚ b (Lₚ.chart b) Qₚ.tensor I read u v)
+    EqOn (slowMeanDiscrepancy Dₚ b (Lₚ.chart b) (Qₚ).tensor I read u v)
       (fun z ↦ (Kₚ.formalMean b (Lₚ.chart b) u v z-continuum z)+(continuum z-∑ a ∈ I,read a u v z))
       (Lₚ.chart b).target := by
   intro z hz
   have h := congrFun (Kₚ.three_errors Dₚ b (Lₚ.chart b) I read u v continuum) z
   have vanished := G.principal_remainder site phase wave U V Z i j d m gain price T δ meanValue meanError b u v hz
   dsimp only [Pi.add_apply] at h
-  change Qₚ.observed b (Lₚ.chart b) z u v-Kₚ.formalMean b (Lₚ.chart b) u v z-
-    ∑ a, (Dₚ.carrier b a z*Dₚ.principal b a u v z).re = 0 at vanished
+  change (Qₚ).observed b (Lₚ.chart b) z u v-(Kₚ).formalMean b (Lₚ.chart b) u v z-
+    ∑ a, (Dₚ.carrier b a z*(Dₚ).principal b a u v z).re = 0 at vanished
   rw [vanished,zero_add] at h
   exact h
 
@@ -578,11 +579,11 @@ normal readings to C's Fourier mean bound. The equality on the chart
 transports the former jet without any new fee or differentiability
 assumption for the complete finite principal discrepancy. -/
 def RemainingMeanErrors {α : Type*} (σ : ℝ) (I : Finset α) (means : α → QuarticMeanField n M) : Prop :=
-  ∀ b, ∀ z ∈ Lₚ.obs b, ∀ k ≤ m, ∀ u v : X,
+  ∀ b, ∀ z ∈ (Lₚ).obs b, ∀ k ≤ m, ∀ u v : X,
       ∃ (O : Set X) (read : α → X → X → X → ℝ) (continuum : X → ℝ) (error₁ error₂ : ℝ),
-        IsOpen O ∧ z ∈ O ∧ (∀ a ∈ I, NormalMeanReading Lₚ.G (Lₚ.chart b) σ (means a) O (read a)) ∧
-        error₁+error₂ ≤ Dₚ.meanError b z k*(‖u‖*‖v‖) ∧
-        Nonempty (QuarticComponentJet (fun y ↦ Kₚ.formalMean b (Lₚ.chart b) u v y-continuum y) z k δ error₁) ∧
+        IsOpen O ∧ z ∈ O ∧ (∀ a ∈ I, NormalMeanReading (Lₚ).G (Lₚ.chart b) σ (means a) O (read a)) ∧
+        error₁+error₂ ≤ (Dₚ).meanError b z k*(‖u‖*‖v‖) ∧
+        Nonempty (QuarticComponentJet (fun y ↦ (Kₚ).formalMean b (Lₚ.chart b) u v y-continuum y) z k δ error₁) ∧
         Nonempty (QuarticComponentJet (fun y ↦ continuum y-∑ a ∈ I,read a u v y) z k δ error₂)
 
 /-- For the fourth stage the continuum is the global zero tensor. Its
@@ -591,9 +592,9 @@ normal sampler's error against this particular tensor must be supplied. -/
 theorem fourth_remaining_of_normal_sampling
     (G₄ : MixedFourierCells (Cut := Cut) (S := S) (F := F) (q := q) Lₚ U V Z 2)
     {α : Type*} (σ : ℝ) (I : Finset α) (means : α → QuarticMeanField n M)
-    (sampled : ∀ b, ∀ z ∈ Lₚ.obs b, ∀ k ≤ m, ∀ u v : X,
+    (sampled : ∀ b, ∀ z ∈ (Lₚ).obs b, ∀ k ≤ m, ∀ u v : X,
       ∃ (O : Set X) (read : α → X → X → X → ℝ), IsOpen O ∧ z ∈ O ∧
-        (∀ a ∈ I, NormalMeanReading Lₚ.G (Lₚ.chart b) σ (means a) O (read a)) ∧
+        (∀ a ∈ I, NormalMeanReading (Lₚ).G (Lₚ.chart b) σ (means a) O (read a)) ∧
         Nonempty (QuarticComponentJet (fun y ↦
           chartBilinCoefficient (Lₚ.chart b) (mixedFourthZeroTensor Lₚ U V Z).val u v y -
             ∑ a ∈ I, read a u v y) z k δ (meanError b z k * (‖u‖ * ‖v‖)))) :
@@ -613,7 +614,7 @@ theorem fourth_remaining_of_normal_sampling
 
 theorem fourierMeanErrorBounds {α : Type*} (σ : ℝ) (I : Finset α) (means : α → QuarticMeanField n M)
     (paid : G.RemainingMeanErrors site phase wave U V Z i j d m gain price T δ meanValue meanError σ I means) :
-    FourierMeanErrorBounds Qₚ Dₚ Lₚ.chart Lₚ.obs Lₚ.G σ δ m I means := by
+    FourierMeanErrorBounds Qₚ Dₚ (Lₚ).chart (Lₚ).obs (Lₚ).G σ δ m I means := by
   intro b z hz k hk u v
   obtain ⟨O,read,continuum,E₁,E₂,op,owns,normal,bound,⟨left⟩,right⟩ := paid b z hz k hk u v
   refine ⟨O,read,continuum,E₁,E₂,op,owns,normal,bound,?_,right⟩
@@ -621,13 +622,13 @@ theorem fourierMeanErrorBounds {α : Type*} (σ : ℝ) (I : Finset α) (means : 
   let proofWindow := left.window ∩ (Lₚ.chart b).target
   have openWindow : IsOpen proofWindow := left.isOpen.inter (Lₚ.chart b).open_target
   have here : z ∈ proofWindow := ⟨left.mem,ht⟩
-  have eq : EqOn (fun y ↦ Qₚ.observed b (Lₚ.chart b) y u v-
-        (∑ a, (Dₚ.carrier b a y*Dₚ.principal b a u v y).re)-continuum y)
-      (fun y ↦ Kₚ.formalMean b (Lₚ.chart b) u v y-continuum y) proofWindow := by
+  have eq : EqOn (fun y ↦ (Qₚ).observed b (Lₚ.chart b) y u v-
+        (∑ a, (Dₚ.carrier b a y*(Dₚ).principal b a u v y).re)-continuum y)
+      (fun y ↦ (Kₚ).formalMean b (Lₚ.chart b) u v y-continuum y) proofWindow := by
     intro y hy
     have raw := G.principal_remainder site phase wave U V Z i j d m gain price T δ meanValue meanError b u v hy.2
-    change Qₚ.observed b (Lₚ.chart b) y u v-Kₚ.formalMean b (Lₚ.chart b) u v y-
-      ∑ a, (Dₚ.carrier b a y*Dₚ.principal b a u v y).re = 0 at raw
+    change (Qₚ).observed b (Lₚ.chart b) y u v-(Kₚ).formalMean b (Lₚ.chart b) u v y-
+      ∑ a, (Dₚ.carrier b a y*(Dₚ).principal b a u v y).re = 0 at raw
     dsimp only
     linarith only [raw]
   refine ⟨⟨proofWindow,openWindow,here,?_,?_⟩⟩
@@ -640,16 +641,16 @@ theorem fourierMeanErrorBounds {α : Type*} (σ : ℝ) (I : Finset α) (means : 
 normal sample now share C's mean-ready consumer. Only the continuum
 and normal-row errors and the mean's actual position price enter. -/
 theorem meanReady_of_remaining_errors {α : Type*} (hδ : 0 ≤ δ) (I : Finset α) (means : α → QuarticMeanField n M)
-    (value : ∀ b, ∀ z ∈ Lₚ.obs b,
-      meanObservationPrice ((finiteNormalMean I means).field ∘ ((Lₚ.chart b).symm : X → M)) z m δ ≤ Dₚ.meanValue b z)
-    (paid : G.RemainingMeanErrors site phase wave U V Z i j d m gain price T δ meanValue meanError Lₚ.slope I means) :
-    Dₚ.MeanReady Lₚ.chart Lₚ.obs Qₚ.tensor Lₚ.G Lₚ.slope δ m (finiteNormalMean I means) :=
-  meanReady_of_actual_fourier_sampling Qₚ Dₚ Lₚ.chart Lₚ.obs Lₚ.G
-    (contMDiff_const_rescale Lₚ.reference Lₚ.smooth (Lₚ.scale:ℝ)⁻¹)
+    (value : ∀ b, ∀ z ∈ (Lₚ).obs b,
+      meanObservationPrice ((finiteNormalMean I means).field ∘ ((Lₚ.chart b).symm : X → M)) z m δ ≤ (Dₚ).meanValue b z)
+    (paid : G.RemainingMeanErrors site phase wave U V Z i j d m gain price T δ meanValue meanError (Lₚ).slope I means) :
+    (Dₚ).MeanReady (Lₚ).chart (Lₚ).obs (Qₚ).tensor (Lₚ).G (Lₚ).slope δ m (finiteNormalMean I means) :=
+  meanReady_of_actual_fourier_sampling Qₚ Dₚ (Lₚ).chart (Lₚ).obs (Lₚ).G
+    (contMDiff_const_rescale (Lₚ).reference (Lₚ).smooth (Lₚ.scale:ℝ)⁻¹)
     (fun b ↦ nativeChart_mem_maximalAtlas (Lₚ.atlas.smoothChart b) _ _)
     (fun b ↦ nativeOuterCutoff_support_in_chart (Lₚ.atlas.supportCutoff b) _ _)
-    Lₚ.slope_ne hδ m I means value
-    (G.fourierMeanErrorBounds site phase wave U V Z i j d m gain price T δ meanValue meanError Lₚ.slope I means paid)
+    (Lₚ).slope_ne hδ m I means value
+    (G.fourierMeanErrorBounds site phase wave U V Z i j d m gain price T δ meanValue meanError (Lₚ).slope I means paid)
 
 /-- A normal sampler purchased from the third weight's modes supplies
 mean readiness for the full fourth Fourier data, with the original
@@ -659,23 +660,23 @@ theorem meanReady_of_fourth_mode_sampling
     (cover : MixedPrimaryCover Lₚ U) (primaryMean : U.weight.mean = 0)
     {α : Type*} (hδ : 0 ≤ δ) (I : Finset α) (means : α → QuarticMeanField n M) :
     let Z₀ : Weight := ⟨{Z.weight with mean := 0, meanSmooth := contMDiff_const}, Z.label⟩
-    let Q := mixedChartSelection Lₚ.demand U V Z Lₚ.phase Lₚ.wavelength 2
-    let D := mixedComponentData (G₄.words site phase wave U V Z 2 j) j Lₚ.chart d m Lₚ.slope
-      Lₚ.amplitude gain price T δ meanValue meanError
-    (∀ b, ∀ z ∈ Lₚ.obs b,
+    let Q := mixedChartSelection (Lₚ).demand U V Z (Lₚ).phase (Lₚ).wavelength 2
+    let D := mixedComponentData (G₄.words site phase wave U V Z 2 j) j (Lₚ).chart d m (Lₚ).slope
+      (Lₚ).amplitude gain price T δ meanValue meanError
+    (∀ b, ∀ z ∈ (Lₚ).obs b,
       meanObservationPrice ((finiteNormalMean I means).field ∘ ((Lₚ.chart b).symm : X → M)) z m δ ≤ D.meanValue b z) →
-    (∀ b, ∀ z ∈ Lₚ.obs b, ∀ k ≤ m, ∀ u v : X,
+    (∀ b, ∀ z ∈ (Lₚ).obs b, ∀ k ≤ m, ∀ u v : X,
       ∃ (O : Set X) (read : α → X → X → X → ℝ), IsOpen O ∧ z ∈ O ∧
-        (∀ a ∈ I, NormalMeanReading Lₚ.G (Lₚ.chart b) Lₚ.slope (means a) O (read a)) ∧
+        (∀ a ∈ I, NormalMeanReading (Lₚ).G (Lₚ.chart b) (Lₚ).slope (means a) O (read a)) ∧
         Nonempty (QuarticComponentJet (fun y ↦
           chartBilinCoefficient (Lₚ.chart b) (mixedFourthZeroTensor Lₚ U V Z₀).val u v y -
             ∑ a ∈ I, read a u v y) z k δ (meanError b z k * (‖u‖ * ‖v‖)))) →
-    D.MeanReady Lₚ.chart Lₚ.obs Q.tensor Lₚ.G Lₚ.slope δ m (finiteNormalMean I means) := by
+    D.MeanReady (Lₚ).chart (Lₚ).obs Q.tensor (Lₚ).G (Lₚ).slope δ m (finiteNormalMean I means) := by
   intro Z₀ Q D value sampled
   apply G₄.meanReady_of_remaining_errors site phase wave U V Z 2 j d m gain price T δ meanValue meanError
     hδ I means value
   apply fourth_remaining_of_normal_sampling site phase wave U V Z j d m gain price T δ meanValue meanError
-    G₄ Lₚ.slope I means
+    G₄ (Lₚ).slope I means
   have same : (mixedFourthZeroTensor Lₚ U V Z).val = (mixedFourthZeroTensor Lₚ U V Z₀).val :=
     mixed_fourth_zero_tensor_independent_of_third_mean Lₚ U V Z cover primaryMean 0 contMDiff_const
   rw [same]
