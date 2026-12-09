@@ -5020,9 +5020,9 @@ theorem exists_reference_and_initial_graph_materials {n m k : ℕ} {M : Type*}
   obtain ⟨A₀,C,hA₀,hC,choose⟩ := elect K hK
   refine ⟨A₀,C,hA₀,hC,?_⟩
   intro H A hA hs hρ hSmooth hBound η hη
-  obtain ⟨u,hu,hi,near,der,gap,hF,emb,iF,res,err⟩ :=
+  obtain ⟨u,hu,hi,«near»,der,gap,hF,emb,iF,res,err⟩ :=
     choose H A hA hs hρ hSmooth hBound η hη
-  exact ⟨u,hu,hi,near,der,gap,hF,emb,iF,res,err,
+  exact ⟨u,hu,hi,«near»,der,gap,hF,emb,iF,res,err,
     criticalGraph_columns_from_gap hn room data P u b δ hu hb hi gap v hv hw huv⟩
 
 end CriticalEmbedding.Installation.FiniteInstallationFamily
@@ -5444,10 +5444,10 @@ theorem exists_same_h2_graph_initial_starts
   intro data v hv hw hv₁ wreg areg preg aval pval swreg sbreg sbval
   intro H A η ε hA hsmall hη hε half hsmooth hvalue
   have lt1 : «D»*A^2 < 1 := by linarith only [half,hη]
-  obtain ⟨u,hu,hi,near,der,gap,hF,emb,inj,res,err⟩ :=
+  obtain ⟨u,hu,hi,«near»,der,gap,hF,emb,inj,res,err⟩ :=
     late H A hA hsmall lt1 hsmooth hvalue η hη
   obtain ⟨valid,energy⟩ := criticalGraph_columns_from_gap hn room data P u b δ hu hb hi gap v hv hw hv₁
-  refine ⟨u,hu,hi,near,der,gap,?_⟩
+  refine ⟨u,hu,hi,«near»,der,gap,?_⟩
   intro F hs hr hN door cols
   have comp (x : M) (z : TangentSpace 𝓘(ℝ,E n) x) : g'.inner x z z ≤ g.inner x z z := by
     rw [hbase]
@@ -6016,11 +6016,11 @@ theorem exists_same_h2_prepaid_preterminal_installation
       ‖fderiv ℝ ((recipe.inChart (chart l)).phase j) x‖ ≤ R := by
     rw [phaseEq l]
     exact bφ l j x hx
-  obtain ⟨u,hu,hi,near,der,gap,installed⟩ :=
+  obtain ⟨u,hu,hi,«near»,der,gap,installed⟩ :=
     chooseGraph recipe v hv weightAbs unit weakReg ampReg recipePhase ampBound phaseBound
       weightReg pulseReg pulseBound H A η₀ e₀ hA (small.trans_le (min_le_left _ _))
       hη₀ he₀ half smoothH boundH
-  refine ⟨u,hu,hi,near,der,gap,?_⟩
+  refine ⟨u,hu,hi,«near»,der,gap,?_⟩
   intro initial hs hr hN door bank
   obtain ⟨smooth,embed,inj,residual,strict,valid,energy,radius,posRadius,unitRadius,start⟩ := installed
   refine ⟨smooth,embed,inj,residual,strict,valid,energy,radius,posRadius,unitRadius,?_⟩
@@ -6842,11 +6842,11 @@ theorem exists_same_h2_prepaid_preterminal_embedding
       ‖fderiv ℝ ((recipe.inChart (chart l)).phase j) x‖ ≤ R := by
     rw [phaseEq l]
     exact bφ l j x hx
-  obtain ⟨u,hu,hi,near,der,gap,installed⟩ :=
+  obtain ⟨u,hu,hi,«near»,der,gap,installed⟩ :=
     chooseGraph recipe v hv weightAbs unit weakReg ampReg recipePhase ampBound phaseBound
       weightReg pulseReg pulseBound H A η₀ e₀ hA (small.trans_le (min_le_left _ _))
       hη₀ he₀ half smoothH boundH
-  refine ⟨u,hu,hi,near,der,gap,?_⟩
+  refine ⟨u,hu,hi,«near»,der,gap,?_⟩
   intro initial hs hr hN door bank
   obtain ⟨smooth,embed,inj,residual,strict,valid,energy,radius,posRadius,unitRadius,start⟩ := installed
   refine ⟨smooth,embed,inj,residual,strict,valid,energy,radius,posRadius,unitRadius,?_⟩
@@ -7160,10 +7160,10 @@ theorem exists_reference_first_h2_graph_initial_starts.{uM, uMenu}
   intro data v hv hw hv₁ wreg areg preg aval pval swreg sbreg sbval
   intro H A η ε hA hsmall hη hε half hsmooth hvalue
   have lt1 : «D»*A^2 < 1 := by linarith only [half,hη]
-  obtain ⟨u,hu,hi,near,der,gap,hF,emb,inj,res,err⟩ :=
+  obtain ⟨u,hu,hi,«near»,der,gap,hF,emb,inj,res,err⟩ :=
     late H A hA hsmall lt1 hsmooth hvalue η hη
   obtain ⟨valid,energy⟩ := criticalGraph_columns_from_gap hn room data P u b δ hu hb hi gap v hv hw hv₁
-  refine ⟨u,hu,hi,near,der,gap,?_⟩
+  refine ⟨u,hu,hi,«near»,der,gap,?_⟩
   intro F hs hr hN door cols
   have comp (x : M) (z : TangentSpace 𝓘(ℝ,E n) x) : g'.inner x z z ≤ g.inner x z z := by
     rw [hbase]
@@ -7377,11 +7377,11 @@ private theorem reference_preterminal_early_prices.{uM, uMenu}
       ‖fderiv ℝ ((recipe.inChart (chart l)).phase j) x‖ ≤ R := by
     rw [phaseEq l]
     exact bφ l j x hx
-  obtain ⟨u,hu,hi,near,der,gap,installed⟩ :=
+  obtain ⟨u,hu,hi,«near»,der,gap,installed⟩ :=
     chooseGraph recipe v hv weightAbs unit weakReg ampReg recipePhase ampBound phaseBound
       weightReg pulseReg pulseBound H A η₀ e₀ hA (small.trans_le (min_le_left _ _))
       hη₀ he₀ half smoothH boundH
-  refine ⟨u,hu,hi,near,der,gap,?_⟩
+  refine ⟨u,hu,hi,«near»,der,gap,?_⟩
   intro initial hs hr hN door bank
   obtain ⟨smooth,embed,inj,residual,strict,valid,energy,radius,posRadius,unitRadius,start⟩ := installed
   refine ⟨smooth,embed,inj,residual,strict,valid,energy,radius,posRadius,unitRadius,?_⟩
@@ -7588,9 +7588,9 @@ theorem exists_reference_first_h2_prepaid_preterminal_embedding.{uM, uMenu}
                       (ordinaryPrefix (n:=n) recipe bank initial r (fun i => L*(r i:ℝ)) m)
                       (e.symm q.1,q.2)) data.pulseAmplitude data.pulsePhase x)
                   (η*μTerm^2) := by
-  obtain ⟨refF,hF,hi,near,der,menu⟩ := reference_preterminal_early_prices.{uM,uMenu}
+  obtain ⟨refF,hF,hi,«near»,der,menu⟩ := reference_preterminal_early_prices.{uM,uMenu}
     (k:=k) hn room J hδ b hb hbInj hdb g g' hbase f hf hH2
-  refine ⟨refF,hF,hi,near,der,?_⟩
+  refine ⟨refF,hF,hi,«near»,der,?_⟩
   intro ι finiteMenu chart he KInit ΩInit hKInit hΩInit hKΩInit htarget R hR
   obtain ⟨B,hB,a,ha,install⟩ := menu ι chart he KInit ΩInit hKInit hΩInit hKΩInit htarget R hR
   refine ⟨B,hB,a,ha,?_⟩
@@ -8234,11 +8234,11 @@ private theorem actual_debit_preterminal_early_prices.{uM, uMenu, uFiber, uReg, 
     funext fun i => funext fun x => congrFun (congrFun samePhase i) ((chart l).symm x)
   have sEq (l : ι) : (recipe.inChart (chart l)).pulsePhase=ψ l :=
     funext fun x => congrFun samePulse ((chart l).symm x)
-  obtain ⟨u,hu,hi,near,der,gap,out⟩ :=
+  obtain ⟨u,hu,hi,«near»,der,gap,out⟩ :=
     run recipe v hv weightAbs unit weakCharts ampCharts hfit.2.1 weightCharts
       pulseCharts hfit.2.2 pEq sEq partition H A η₀ ε hA oldSmall
       hη₀ hε le_rfl half priced.1 priced.2.1
-  refine ⟨hη₀,quarter,amount,half,priced.1,priced.2.1,u,hu,hi,near,der,gap,?_⟩
+  refine ⟨hη₀,quarter,amount,half,priced.1,priced.2.1,u,hu,hi,«near»,der,gap,?_⟩
   intro initial hs hr hN door bank
   obtain ⟨smooth,emb,inj,res,signed,valid,energy,radius,hradius,hone,windows⟩ := out
   refine ⟨?_,smooth,emb,inj,res,signed,valid,energy,radius,hradius,hone,?_⟩
@@ -8443,10 +8443,10 @@ theorem exists_reference_first_h2_actual_four_part_preterminal.{uM, uMenu, uFibe
                       (ordinaryPrefix (n:=n) recipe bank initial r (fun i => L*(r i:ℝ)) m)
                       (e.symm q.1,q.2)) data.pulseAmplitude data.pulsePhase x)
                   (η*μTerm^2) := by
-  obtain ⟨refF,hF,hi,near,der,menu⟩ :=
+  obtain ⟨refF,hF,hi,«near»,der,menu⟩ :=
     actual_debit_preterminal_early_prices.{uM,uMenu,uFiber,uReg,uRes,uAx,uMode,uSite}
       (k:=k) hn room J hδ b hb hbInj hdb g g' hbase f hf hH2
-  refine ⟨refF,hF,hi,near,der,?_⟩
+  refine ⟨refF,hF,hi,«near»,der,?_⟩
   intro ι finiteMenu chart he KInit ΩInit hKInit hΩInit hKΩInit htarget
     Reg Res Ax Mode Site finiteReg W groupW innerW T «D» full sep smoothD φ ψ domain K hO hK hKO inside startInside hφ
     Kp patch hKp hpK hψ hPatch hPatchK covers strength hstr
@@ -11594,10 +11594,10 @@ theorem exists_same_h2_terminal_entry_early_prices_at_orders.{uM, uMenu, uFiber,
   have oldSmall : A<α := hAmax.trans_le (min_le_left _ _)
   have heightSmall : A<AEmb := hAmax.trans_le ((min_le_right _ _).trans (min_le_right _ _))
   have unitA : A≤1 := (hAmax.trans_le ((min_le_right _ _).trans (min_le_left _ _))).le
-  obtain ⟨hη₀,quarter,amount,smallH,regularH,boundH,u,hu,hi,near,der,gap,installed⟩ :=
+  obtain ⟨hη₀,quarter,amount,smallH,regularH,boundH,u,hu,hi,«near»,der,gap,installed⟩ :=
     run recipe ell v hv samePhase samePulse hell fit pulse ampCharts weightCharts weakCharts weightAbs unit
       partition A hA oldSmall
-  refine ⟨hη₀,quarter,amount,smallH,regularH,boundH,u,hu,hi,near,der,gap,?_⟩
+  refine ⟨hη₀,quarter,amount,smallH,regularH,boundH,u,hu,hi,«near»,der,gap,?_⟩
   intro initial hs hr hN door bank
   obtain ⟨normalized,smooth,embed,inj,residual,strict,valid,energy,radius,posRadius,oneRadius,makeHistory⟩ := installed
   have inRange := (fitted recipe ell hell fit pulse).1
@@ -12151,10 +12151,10 @@ theorem exists_same_h2_terminal_entry.{uM, uMenu, uFiber, uReg, uRes, uAx, uMode
                       (ordinaryPrefix (n:=n) recipe bank initial r (fun i => L*(r i:ℝ)) m)
                       (e.symm q.1,q.2)) data.pulseAmplitude data.pulsePhase x)
                   (η*μTerm^2) := by
-  obtain ⟨refF,hF,hi,near,der,menu⟩ :=
+  obtain ⟨refF,hF,hi,«near»,der,menu⟩ :=
     exists_same_h2_terminal_entry_early_prices.{uM,uMenu,uFiber,uReg,uRes,uAx,uMode,uSite,uDonor,uCopy}
       (k:=k) hn room J hδ b hb hbInj hdb g g' hbase f hf hH2
-  refine ⟨refF,hF,hi,near,der,?_⟩
+  refine ⟨refF,hF,hi,«near»,der,?_⟩
   intro ι finiteMenu chart he KInit ΩInit hKInit hΩInit hKΩInit htarget Reg Res Ax Mode Site finiteReg
     W normW innerW completeW T «D» full sep smoothD φ ψ domain K hO hK hKO inside startInside hφ
     Kp patch hKp hpK hψ hPatch hPatchK covers Donor Copy finDonor finCopy q Kterm Ωterm eventBound

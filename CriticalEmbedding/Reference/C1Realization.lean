@@ -1187,10 +1187,18 @@ theorem normalEulerNumberOn_eq_of_transverse_normal_sections [T2Space M] [Compac
     have h : (5/6:ℝ) < (j w).1 := by change 5/6 < T w; rw [hw]; norm_num
     filter_upwards [continuous_fst.continuousAt.preimage_mem_nhds (Ioi_mem_nhds h)] with q hq
     exact hright q.1 hq.le q.2)
+  have decideSum {A : Type*} [Fintype A] (q : A → Bool) (v : A → ℤ) :
+      (∑ z, @ite ℤ (q z = true) (instDecidableEqBool (q z) true) (v z) 0) =
+      (∑ z, @ite ℤ (q z = true) (Classical.propDecidable _) (v z) 0) := by
+    apply Finset.sum_congr rfl
+    intro z _
+    exact congrArg (fun d : Decidable (q z = true) ↦ @ite ℤ (q z = true) d (v z) 0)
+      (Subsingleton.elim _ _)
   rw [← hl,← hr]
-  have hdec : instDecidableEqBool = (fun x y : Bool ↦ Classical.propDecidable (x = y)) :=
-    Subsingleton.elim _ _
-  simpa only [hdec] using hbalance u₀ u₁ hu₀ hu₁ true
+  exact (decideSum (fun z : ↥(T ⁻¹' ({0} : Set ℝ)) ↦ label z.val)
+    (fun z ↦ o ⟨z.val,u₀ z⟩)).trans ((hbalance u₀ u₁ hu₀ hu₁ true).trans
+      (decideSum (fun z : ↥(T ⁻¹' ({1} : Set ℝ)) ↦ label z.val)
+        (fun z ↦ o ⟨z.val,u₁ z⟩)).symm)
 
 /-- In odd dimension every transverse section of the normal bundle of a compact
 immersion has signed count zero on each clopen part, including each component. -/
