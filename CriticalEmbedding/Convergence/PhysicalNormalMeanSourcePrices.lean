@@ -48,6 +48,31 @@ attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 set_option maxHeartbeats 1400000
 set_option synthInstance.maxHeartbeats 120000
 
+/-- On the attained mixed site the reference used by the terminal row
+solver and the reference in each mean chart use the same smoothed position. -/
+theorem physicalMixedSite_sourceComparison [DecidableEq κ] (A : BufferedScalarAtlas ι n M)
+    (windows : MixedPriceGeometry A) (c : ι → X) (s : Pos) (hs : (s:ℝ) ≤ 1)
+    (block : TransferBlock) (g : Reference.Draft.Metric n M) (F : M → Y)
+    (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ F) (μ : ℝ) (positive : 0 < μ) (unit : μ ≤ 1)
+    (r : ℕ) (fine : ℝ) (hFine : 0 ≤ fine) (smallFine : 2*fine ≤ blockExponent r/4096)
+    (p : PhysicalIterationState (n := n) (M := M))
+    (phase : ι → κ → X → ℝ) (wave : ι → κ → ℝ) :
+    let L := physicalMixedSite A windows c s hs block g F smooth μ positive unit r fine hFine smallFine p phase wave
+    L.reference = physicalSourceComparison A s block g F μ p ∧
+      ∀ i, L.G ∘ ((L.chart i).symm : X → M) =
+        nativeReferenceMap A c s (physicalSourceComparison A s block g F μ p) i := by
+  intro L
+  let b := p.width*p.amplitude^block.ε
+  let σ := (s:ℝ)*μ
+  let D := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
+  have hb : 0 < b := mul_pos p.width_pos (Real.rpow_pos_of_pos p.positive _)
+  have pair := smoothedCorrectionPair_eq_physical A c s block.grade hb p.position D
+  have same : L.reference = physicalSourceComparison A s block g F μ p :=
+    congrArg (fun W : M → Y ↦ installedPosition F W σ) (congrArg Prod.fst pair)
+  refine ⟨same, fun i ↦ ?_⟩
+  change nativeReferenceMap A c s L.reference i = _
+  exact congrArg (fun H : M → Y ↦ nativeReferenceMap A c s H i) same
+
 section Mask
 variable [DecidableEq κ] (L : MixedPhysicalSite κ ι n M) (o : ι → E n) (b : Pos) (i : ι) (m : Fin n → ℤ)
 local notation "e" => L.chart i
@@ -1748,6 +1773,7 @@ theorem exists_placed_prepaid_prescribedSourceRow_meanJets
 end TerminalMeanPrices
 
 end Consumer
+#print axioms physicalMixedSite_sourceComparison
 #print axioms placedNormalMean_grid_support
 #print axioms NormalGridMeanMaterial.sourcePrices
 #print axioms NativeGridSeedCosts.withGridNormalMeans_movement0
