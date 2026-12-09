@@ -741,6 +741,26 @@ theorem actual_four_cubic_bad_grassmann_charts (p e : ℕ)
     (four_full_bad_grassmann_images W C u R L P pick a β mask p e hgeneral hbudget herase)
     (image_bad_window W C u R L P pick a β mask)
 
+private def chartCoverOnWindow {I A G Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (encode : G → Y) (cost : ℕ → Prop) (compatible : A → G → Prop)
+    (conditions : A → Prop → Prop) : Prop :=
+  ∃ (U : Set Y) (m : I → ℕ) (O : (k : I) → Set (Fin (m k) → ℝ))
+    (f : (k : I) → (Fin (m k) → ℝ) → Y), IsOpen U ∧ 0 ∈ U ∧
+    (∀ k, IsOpen (O k) ∧ ContDiffOn ℝ ∞ (f k) (O k) ∧ cost (m k)) ∧
+    ∀ c g, compatible c g → encode g ∈ U → conditions c (∃ k, encode g ∈ f k '' O k)
+
+/-- Change the hypotheses of a chart cover on an open neighborhood of the center. -/
+private theorem chartCoverOnWindow_of_near {I A G Y : Type*} [NormedAddCommGroup Y]
+    [NormedSpace ℝ Y] (encode : G → Y) (cost : ℕ → Prop) (compatible : A → G → Prop)
+    (before after : A → Prop → Prop) (V : Set Y) (hV : IsOpen V) (hz : 0 ∈ V)
+    (transfer : ∀ c g, compatible c g → encode g ∈ V → ∀ p, before c p → after c p)
+    (cover : chartCoverOnWindow (I := I) encode cost compatible before) :
+    chartCoverOnWindow (I := I) encode cost compatible after := by
+  obtain ⟨U,m,O,f,hU,hzero,hcost,hcover⟩ := cover
+  refine ⟨U ∩ V,m,O,f,hU.inter hV,⟨hzero,hz⟩,hcost,?_⟩
+  intro c g hc hg
+  exact transfer c g hc hg.2 _ (hcover c g hc hg.1)
+
 /-- The left dimensions of an actual graph kernel determine its four right
 spaces, so the same charts cover the bad kernels with these left dimensions. -/
 theorem actual_four_cubic_bad_grassmann_charts_of_left_dimensions (p e : ℕ)
@@ -763,13 +783,20 @@ theorem actual_four_cubic_bad_grassmann_charts_of_left_dimensions (p e : ℕ)
         (∀ i, allPairsCubicFailure W C' (u i) (fun j => (β j : X)) mask) →
         ∃ k, realRowCoordinates G g ∈ f k '' O k := by
   classical
-  obtain ⟨U,m,O,f,hU,hzero,hcost,hcover⟩ :=
-    actual_four_cubic_bad_grassmann_charts W C u R L P pick a β mask p e hgeneral hbudget herase
-  refine ⟨U,m,O,f,hU,hzero,hcost,?_⟩
-  intro C' g he hg hdim hschur hbad
-  exact hcover C' g he hg
-    (fourGrassmann_rightAt_eq_of_left_finrank W C u R L C' g he hdim)
-    hdim hschur hbad
+  let G := FourGrassmannMap W C u R
+  let cost (d : ℕ) := d + (∑ i, finrank ℝ (fourFrozenRows W C u R P pick i)) + 4 =
+    4*(2*r*r) + finrank ℝ (FullFourKernelParameter W C u R L a)
+  let compatible := fun (C' : W →ₗ[ℝ] E) (g : G) => (fourGrassmannLift W C u R g).range = C'.ker
+  let right := fun (C' : W →ₗ[ℝ] E) => ∀ i, rightAt W C' (u i) = rightAt W C (u i)
+  let dims := fun (C' : W →ₗ[ℝ] E) => ∀ i, finrank ℝ (leftAt W C' (u i)) = r
+  let mixed := fun (C' : W →ₗ[ℝ] E) => ∀ i, Function.Surjective (intrinsicTerminalSchur W P C' (u i))
+  let bad := fun (C' : W →ₗ[ℝ] E) => ∀ i, allPairsCubicFailure W C' (u i) (fun j => (β j : X)) mask
+  refine chartCoverOnWindow_of_near (I := FourRealCubicPivots W C u R P pick β mask)
+    (realRowCoordinates G) cost compatible (fun c t => right c → dims c → mixed c → bad c → t)
+    (fun c t => dims c → mixed c → bad c → t) univ isOpen_univ (mem_univ _) ?_
+    (actual_four_cubic_bad_grassmann_charts W C u R L P pick a β mask p e hgeneral hbudget herase)
+  intro C' g he _ _ hcover hdim
+  exact hcover (fourGrassmann_rightAt_eq_of_left_finrank W C u R L C' g he hdim) hdim
 
 /-- Near the original kernel, the graph determines the four left dimensions
 and right spaces used by the bad-kernel charts. -/
@@ -792,18 +819,26 @@ theorem actual_four_cubic_bad_grassmann_charts_of_graph (p e : ℕ)
         (∀ i, allPairsCubicFailure W C' (u i) (fun j => (β j : X)) mask) →
         ∃ k, realRowCoordinates G g ∈ f k '' O k := by
   classical
-  obtain ⟨U,m,O,f,hU,hzeroU,hcost,hcover⟩ :=
-    actual_four_cubic_bad_grassmann_charts_of_left_dimensions W C u R L P pick a β mask
-      p e hgeneral hbudget herase
+  let G := FourGrassmannMap W C u R
+  let cost (d : ℕ) := d + (∑ i, finrank ℝ (fourFrozenRows W C u R P pick i)) + 4 =
+    4*(2*r*r) + finrank ℝ (FullFourKernelParameter W C u R L a)
+  let compatible := fun (C' : W →ₗ[ℝ] E) (g : G) => (fourGrassmannLift W C u R g).range = C'.ker
+  let dims := fun (C' : W →ₗ[ℝ] E) => ∀ i, finrank ℝ (leftAt W C' (u i)) = r
+  let mixed := fun (C' : W →ₗ[ℝ] E) => ∀ i, Function.Surjective (intrinsicTerminalSchur W P C' (u i))
+  let bad := fun (C' : W →ₗ[ℝ] E) => ∀ i, allPairsCubicFailure W C' (u i) (fun j => (β j : X)) mask
   obtain ⟨V,hV,hzeroV,hdim⟩ := fourGrassmann_left_finrank_near W C u R
-  refine ⟨U ∩ V,m,O,f,hU.inter hV,⟨hzeroU,hzeroV⟩,hcost,?_⟩
-  intro C' g he hg hschur hbad
-  refine hcover C' g he hg.1 ?_ hschur hbad
+  refine chartCoverOnWindow_of_near (I := FourRealCubicPivots W C u R P pick β mask)
+    (realRowCoordinates G) cost compatible (fun c t => dims c → mixed c → bad c → t)
+    (fun c t => mixed c → bad c → t) V hV hzeroV ?_
+    (actual_four_cubic_bad_grassmann_charts_of_left_dimensions W C u R L P pick a β mask
+      p e hgeneral hbudget herase)
+  intro C' g he hg _ hcover
+  refine hcover ?_
   intro i
   calc
     finrank ℝ (leftAt W C' (u i)) = finrank ℝ (fourGrassmannLeft W C u R g i) :=
       (fourGraphLeftEquiv W C u R C' g he i).finrank_eq.symm
-    _ = finrank ℝ (leftAt W C (u i)) := hdim g hg.2 i
+    _ = finrank ℝ (leftAt W C (u i)) := hdim g hg i
     _ = r := by simpa using Module.finrank_eq_card_basis (L i)
 
 end ActualGrassmannFailure
