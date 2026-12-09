@@ -466,10 +466,10 @@ theorem physical_integral_remainder (t : MeanIntensityField A) (q : ℕ) (hq : q
 
 end BufferedGaussianMaterial
 
+set_option backward.isDefEq.respectTransparency true in
 /-- Once the cutoff is on its plateau near a physical point, the full
 real and imaginary position germs equal those for scale zero. This
 applies also to growing windows whose radius is nonsmooth at width zero. -/
-set_option backward.isDefEq.respectTransparency true in
 theorem GrowingGaussianPlacement.zeroScale_of_plateau {L : MaterialPrimarySource A} {J : Type*} [Fintype J]
     {m : PolynomialMark J n (criticalDim n)} {χ : X → ℝ}
     {coordinate : Fin n → X →L[ℝ] ℝ} {grade : J → ℕ} {multi : J → Fin n → ℕ}
