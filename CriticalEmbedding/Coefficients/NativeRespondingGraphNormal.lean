@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeCriticalGraphColumns
 import CriticalEmbedding.Coefficients.NativeReferenceNormalWindow
 
 /-! Transfer the entire elected horizontal normal to the responding H2
