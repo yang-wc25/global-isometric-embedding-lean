@@ -323,6 +323,107 @@ theorem NormalMeanChart.readGlobalMeanTensor_eq_fixedStressRead
   rw [← (T.property (e.symm z)).eq p q]
   ring
 
+private def packedFieldStrain (σ : ℝ) (F : M → E (criticalDim n)) (W : QuarticMeanField n M) :
+    SymmetricTensorSection (I := 𝓘(ℝ,E n)) (M := M) := by
+  refine ⟨linearStrain (I := 𝓘(ℝ,E n)) σ F W.field, ?_⟩
+  intro x
+  constructor
+  intro u v
+  let a := actualVelocity (I := 𝓘(ℝ,E n)) F x
+  let b := actualVelocity (I := 𝓘(ℝ,E n)) W.field x
+  change σ⁻¹ * (inner ℝ (a u) (b v) + inner ℝ (b u) (a v)) =
+    σ⁻¹ * (inner ℝ (a v) (b u) + inner ℝ (b v) (a u))
+  rw [real_inner_comm (a v) (b u), real_inner_comm (b v) (a u), add_comm (inner ℝ (b u) (a v))]
+
+private theorem meanFrame_range_of_codimension (D : NormalMeanChart S k F e σ) {z : E n}
+    (hz : z ∈ D.domain) (imm : Function.Injective (fderiv ℝ (F ∘ (e.symm : E n → M)) z))
+    (dim : Module.finrank ℝ (E (criticalDim n)) = Module.finrank ℝ (E n) + Module.finrank ℝ (E k)) :
+    (D.frame z).range = firstJetNormal (fderiv ℝ (F ∘ (e.symm : E n → M)) z) := by
+  let A := fderiv ℝ (F ∘ (e.symm : E n → M)) z
+  let N := firstJetNormal A
+  have injectiveFrame : Function.Injective (D.frame z) := by
+    apply (injective_iff_map_eq_zero _).mpr
+    intro b hb
+    have vanish : (InnerProductSpace.toDual ℝ (E k) b).comp (D.row z) = 0 := by
+      apply D.nativeSlotMap_injective
+      funext i
+      let u := nativeSlotBasis n i.1
+      let t := nativeSlotBasis n i.2
+      change inner ℝ b (D.row z (D.stress.symm (symmetricSquareProduct (E n) u t))) = 0
+      rw [D.shape z hz u t, real_inner_smul_right, (D.frame z).adjoint_inner_right, hb, inner_zero_left, mul_zero]
+    obtain ⟨Q, hQ⟩ := D.onto z hz b
+    have value := DFunLike.congr_fun vanish Q
+    change inner ℝ b (D.row z Q) = 0 at value
+    rw [hQ] at value
+    exact (inner_self_eq_zero (𝕜 := ℝ)).mp value
+  have nd : Module.finrank ℝ N = Module.finrank ℝ (E k) := by
+    have sum := A.range.finrank_add_finrank_orthogonal
+    change Module.finrank ℝ A.range + Module.finrank ℝ N = Module.finrank ℝ (E (criticalDim n)) at sum
+    rw [LinearMap.finrank_range_of_inj (f := A.toLinearMap) imm, dim] at sum
+    exact Nat.add_left_cancel sum
+  apply Submodule.eq_of_le_of_finrank_le
+  · rintro _ ⟨b, rfl⟩
+    exact D.normal z hz b
+  · exact (nd.trans (LinearMap.finrank_range_of_inj (f := (D.frame z).toLinearMap) injectiveFrame).symm).le
+
+/-- The strain covector of a field normal near the sampled point factors through the
+actual strengthened shape row when that frame has the full normal dimension. -/
+theorem NormalMeanChart.normal_strain_kills_row_kernel (D : NormalMeanChart S k F e σ)
+    (W : QuarticMeanField n M) (chart : e ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)
+    (smooth : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ F) {z : E n} (hz : z ∈ D.domain)
+    (imm : Function.Injective (fderiv ℝ (F ∘ (e.symm : E n → M)) z))
+    (dim : Module.finrank ℝ (E (criticalDim n)) = Module.finrank ℝ (E n) + Module.finrank ℝ (E k))
+    (normal : ∀ᶠ y in 𝓝 z, W.field (e.symm y) ∈ firstJetNormal (fderiv ℝ (F ∘ (e.symm : E n → M)) y))
+    (Q : S) (inKernel : Q ∈ (D.row z).ker) :
+    integerFeedbackStressRead D.stress
+      (chartTensorField e (linearStrain (I := 𝓘(ℝ,E n)) σ F W.field) z) Q = 0 := by
+  let Fc := F ∘ (e.symm : E n → M)
+  let Wc := W.field ∘ (e.symm : E n → M)
+  let N := firstJetNormal (fderiv ℝ Fc z)
+  have inFrame : Wc z ∈ (D.frame z).range := by
+    rw [meanFrame_range_of_codimension D hz imm dim]
+    exact normal.self_of_nhds
+  obtain ⟨b, repr⟩ := inFrame
+  have smoothF : ContDiffOn ℝ ∞ Fc e.target :=
+    (smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas chart)).contDiffOn
+  have smoothW : ContDiffOn ℝ ∞ Wc e.target :=
+    (W.smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas chart)).contDiffOn
+  let T := packedFieldStrain σ F W
+  have factor : integerFeedbackStressRead D.stress (chartTensorField e T.val z) =
+      (-2 : ℝ) • (InnerProductSpace.toDual ℝ (E k) b).comp (D.row z) := by
+    apply D.nativeSlotMap_injective
+    funext i
+    let u := nativeSlotBasis n i.1
+    let t := nativeSlotBasis n i.2
+    let ξ := D.stress.symm (symmetricSquareProduct (E n) u t)
+    let hessian := fderiv ℝ (fderiv ℝ Fc) z u t
+    let second := N.starProjection hessian
+    have original := congrArg (fun f : E n → StrongDual ℝ S ↦ f z ξ)
+      (D.readGlobalMeanTensor_eq_fixedStressRead T)
+    have slot : integerFeedbackStressRead D.stress (chartTensorField e T.val z) ξ =
+        quarticPacketComponent e u t T.val z := original.symm.trans (D.readGlobalMeanTensor_slot T z u t)
+    have cross := metricCrossTerm_chart_eqOn e chart F W.field smooth W.smooth u t (D.inside hz)
+    change chartBilinCoefficient e (metricCrossTerm (I := 𝓘(ℝ,E n)) F W.field) u t z =
+      inner ℝ (fderiv ℝ Fc z u) (fderiv ℝ Wc z t) + inner ℝ (fderiv ℝ Wc z u) (fderiv ℝ Fc z t) at cross
+    have mixed := Installation.NormalStrain.mixed_terms_hessian Fc Wc z u t
+      ((smoothF.contDiffAt (e.open_target.mem_nhds (D.inside hz))).of_le (by simp))
+      ((smoothW.contDiffAt (e.open_target.mem_nhds (D.inside hz))).differentiableAt (by simp)) normal
+    have swap : inner ℝ hessian (Wc z) = inner ℝ second (Wc z) := by
+      have h := Submodule.starProjection_inner_eq_zero hessian (Wc z) normal.self_of_nhds
+      rwa [inner_sub_left, sub_eq_zero] at h
+    have row : inner ℝ b (D.row z ξ) = σ⁻¹ * inner ℝ second (Wc z) := by
+      have shape : D.row z ξ = σ⁻¹ • (D.frame z).adjoint second := D.shape z hz u t
+      rw [shape, real_inner_smul_right, (D.frame z).adjoint_inner_right, repr, real_inner_comm (Wc z) second]
+    change integerFeedbackStressRead D.stress (chartTensorField e T.val z) ξ = -2 * inner ℝ b (D.row z ξ)
+    rw [slot]
+    change σ⁻¹ * chartBilinCoefficient e (metricCrossTerm (I := 𝓘(ℝ,E n)) F W.field) u t z =
+      -2 * inner ℝ b (D.row z ξ)
+    rw [cross, mixed, show inner ℝ (fderiv ℝ (fderiv ℝ Fc) z u t) (Wc z) = _ from swap, row]
+    ring
+  have point := DFunLike.congr_fun factor Q
+  change integerFeedbackStressRead D.stress (chartTensorField e T.val z) Q = -2 * inner ℝ b (D.row z Q) at point
+  simpa only [show D.row z Q = 0 from inKernel, inner_zero_right, mul_zero] using point
+
 /-- At Taylor degree zero the actual tensor price controls every observation order through N. -/
 theorem NormalMeanChart.zeroGrade_forcingJet_of_chartTensor
     (D : NormalMeanChart S k F e σ)
@@ -6901,6 +7002,101 @@ theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_prepaid
     (sourceUnit := sourceUnit) (sourceLoss := sourceLoss) (components := components)
     tensorUnit positiveTariff entry width carry Ω openDomain inside buffered frame strength Δ cG G₀
     smallDelta terminal complete.1 (fun c _ ↦ complete.2 c) capacity T tensor kills
+
+include enough in
+/-- Place the actual strain of a normal field on the occupied grid. Full normal dimension
+and the terminal immersion identify the sampled strengthened frame with the true normal space. -/
+theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_prepaid_normal_field_rowPart_on_occupied
+    (tensorUnit : ℝ) (positiveTariff : 0 < (sourceUnit 0 : ℝ))
+    (entry : site.amplitude ≤ fixedSourceThreshold (max 0 (‖integerFeedbackStressRead j‖ * tensorUnit))
+      (blockExponent r) (sourceUnit 0))
+    (width : site.exponent = blockExponent r+2*(purchasedParameters).β)
+    (carry : ∀ i, tsupport (site.atlas.part i) ⊆ site.window i)
+    (Ω : Fin count → Set X) (openDomain : ∀ a, IsOpen (Ω a))
+    (inside : ∀ a, Ω a ⊆ ((L).chart (own a)).target) (buffered : ∀ a, cellSet a ⊆ Ω a)
+    (frame : (a : Fin count) → X → E (rank a) →L[ℝ] E (criticalDim n))
+    (strength : (a : Fin count) → X → E (rank a) →L[ℝ] E (rank a))
+    (Δ cG G₀ : Fin count → ℝ) (smallDelta : ∀ a, Δ a ≤ 1)
+    (terminal : ∀ a, PhysicalSourceRowGeometry j (L).slope (gridFc a) (frame a) (strength a)
+        (Ω a) (cellSet a) v (Δ a) (J+1) (cG a) (G₀ a) (R₀ 0) terminalInverse (F₀ 0) (E₀ 0) ∧
+      (∀ t : Fin (rank a), ∀ z ∈ cellSet a,
+        ‖normalizedNormalShapeRow (L).slope (gridFc a) (physicalShapeColumns (frame a) (strength a) t) z‖ ≤ Czero 0) ∧
+      ∀ z ∈ cellSet a, ∀ t : E (rank a), terminalFloor*‖t‖ ≤
+        ‖normalRowSynthesis (L).slope (gridFc a) (physicalShapeColumns (frame a) (strength a)) z t‖)
+    (oneToOne : Function.Injective slot)
+    (covered : ∀ c : ↥((Finset.univ : Finset ι) ×ˢ box),
+      (physicalGridSourceBody (L).atlas (L).center (L).scale o b c.val.1 c.val.2).Nonempty →
+      ∃ a : Fin count, slot a = c)
+    (capacity : 1 ≤ components 0)
+    (W : QuarticMeanField n M)
+    (dim : ∀ a : Fin count, (cellSet a).Nonempty →
+      Module.finrank ℝ (E (criticalDim n)) = Module.finrank ℝ X + Module.finrank ℝ (E (rank a)))
+    (normal : ∀ a z, z ∈ cellSet a → ∀ᶠ y in 𝓝 z,
+      W.field (((L).chart (own a)).symm y) ∈ normalSpace (I := 𝓘(ℝ,E n)) (L).G (((L).chart (own a)).symm y))
+    (tensor : ∀ a, ForcingJet (J+1) v (Ω a) (cellSet a)
+      (chartTensorField ((L).chart (own a)) (linearStrain (I := 𝓘(ℝ,E n)) (L).slope (L).G W.field)) tensorUnit) :
+    let strain := linearStrain (I := 𝓘(ℝ,E n)) (L).slope (L).G W.field
+    let charts := fun a : Fin count ↦ (physicalSourceRowActualMeanChart L o b (own a) (idx a)
+      g (fun _ : ι ↦ j) (Ω a) (openDomain a) (inside a) (buffered a)
+      (frame a) (strength a) (terminal a).1).1
+    let w := fun a : Fin count ↦ (-(integerFeedbackStressRead j)) ∘ chartTensorField ((L).chart (own a)) strain
+    let smooth := fun a : Fin count ↦ (-(integerFeedbackStressRead j)).contDiff.comp_contDiffOn (tensor a).smooth
+    let read := fun (a : Fin count) (u t y : X) ↦
+      let ξ := j.symm (symmetricSquareProduct X u t)
+      -(ownerCut a y * (w a y ξ - w a y (metricKernelProjection ((charts a).metric y) ((charts a).row y) ξ)))
+    let cuts := fun a ↦ normalMean_physical_mask_jets L o b (own a) (idx a) (J+1) v small fit
+      (Ω a) (openDomain a) (inside a)
+    let outside := fun a z (hz : z ∈ Ω a) (out : z ∉ cellSet a) ↦
+      (physicalGridMask_native_germ_off L o b (own a) (idx a) (inside a hz) out).eq_of_nhds
+    let C := fun a ↦ physicalGridNormalMean L o b (own a) (idx a) (charts a)
+      (w a) (smooth a) (cuts a).smooth (outside a)
+    let error := ((purchasedCosts).meanError 0 : ℝ) * site.amplitude^(1+1/8:ℝ)
+    ∃ means : Fin count → QuarticMeanField n M,
+      (∀ a, tsupport (means a).field ⊆ ((L).chart (own a)).symm '' cellSet a ∧
+        (∀ y ∈ Ω a, (means a).field ∘ (((L).chart (own a)).symm : X → M) =ᶠ[𝓝 y] (C a).position) ∧
+        NormalMeanReading (L).G ((L).chart (own a)) (L).slope (means a) (Ω a) (read a)) ∧
+      (∀ i, EqOn (chartTensorField ((L).chart i) (linearStrain (I := 𝓘(ℝ,E n)) (L).slope (L).G
+          (finiteNormalMean Finset.univ means).field)) (chartTensorField ((L).chart i) strain) ((L).chart i).target) ∧
+      MaterialGridMeanJets (q := q) j β basis site phase wave r m rates purchasedCosts (0 : Fin 2).castSucc means ∧
+      (∀ x : M, (∑ a, ‖(means a).field x‖) ≤ (((purchasedCosts).mean 0).coefficient:ℝ) *
+        site.amplitude^(-(((purchasedCosts).mean 0).loss:ℝ)*purchasedLossScale) * (L).δ^(-1:ℝ)) ∧
+      ∀ U V Z : MixedPhysicalWeight (ℕ ⊕ ℕ) n M,
+        (∀ i z, z ∈ (L).obs i → ∀ k ≤ gridGrade, ∀ u t : X,
+          ∃ (continuum : X → ℝ) (left right : ℝ), left + right ≤ error * (‖u‖ * ‖t‖) ∧
+            Nonempty (QuarticComponentJet (fun y ↦
+              (mixedChartLift L U V Z (0 : Fin 2).castSucc).formalMean i ((L).chart i) u t y -
+                continuum y) z k (L).δ left) ∧
+            Nonempty (QuarticComponentJet (fun y ↦ continuum y -
+                quarticPacketComponent ((L).chart i) u t strain y)
+              z k (L).δ right)) →
+        ∃ record : MaterialGridMeanData (q := q) j β basis site phase wave r m rates purchasedCosts U V Z
+          (0 : Fin 2).castSucc, record.count = count ∧ HEq record.summands means := by
+  let T := CriticalEmbedding.Endpoint.packedFieldStrain (L).slope (L).G W
+  have smoothG : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ (L).G :=
+    (show ContDiff ℝ ∞ (fun p : E (criticalDim n) ↦ ((L).scale : ℝ)⁻¹ • p) from
+      contDiff_id.const_smul (((L).scale : ℝ)⁻¹)).contMDiff.comp (L).smooth
+  apply MaterialGridMeanData.exists_prepaid_global_tensor_rowPart_on_occupied
+    (q := q) (j := j) (β := β) (basis := basis) (site := site) (phase := phase) (wave := wave)
+    (r := r) (m := m) (rates := rates) (raw := raw) (o := o) (b := b) (box := box)
+    (enough := enough) (count := count) (slot := slot) (rank := rank) (small := small) (fit := fit)
+    (g := g) (α := α) (Czero := Czero) (R₀ := R₀) (F₀ := F₀) (E₀ := E₀)
+    (sourceUnit := sourceUnit) (sourceLoss := sourceLoss) (components := components)
+    tensorUnit positiveTariff entry width carry Ω openDomain inside buffered frame strength Δ cG G₀
+    smallDelta terminal oneToOne covered capacity T tensor
+  intro a z hz Q inKernel
+  let e := (L).chart (own a)
+  let D := (physicalSourceRowActualMeanChart L o b (own a) (idx a) g (fun _ : ι ↦ j)
+    (Ω a) (openDomain a) (inside a) (buffered a) (frame a) (strength a) (terminal a).1).1
+  have chart : e ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart (own a)) (site.center (own a)) site.scale
+  have active := buffered a hz
+  have germ : ∀ᶠ y in 𝓝 z, W.field (e.symm y) ∈ firstJetNormal (fderiv ℝ (gridFc a) y) := by
+    filter_upwards [e.open_target.mem_nhds (inside a active), normal a z hz] with y hy orthogonal
+    rw [Installation.chart_firstJetNormal_eq (L).G e chart y hy
+      ((smoothG (e.symm y)).mdifferentiableAt (by simp))]
+    exact orthogonal
+  exact D.normal_strain_kills_row_kernel W chart smoothG active ((terminal a).1.immersion z active)
+    (dim a ⟨z,hz⟩) germ Q inKernel
 
 end ActualPlacedGrid
 
