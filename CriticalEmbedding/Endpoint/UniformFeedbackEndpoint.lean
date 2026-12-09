@@ -202,6 +202,38 @@ variable {T : Labels → TerminalFourierData Reg Res Mode X W}
 argument used for installation is the joint physical threshold from
 the original request. Its attained amplitude is therefore the start
 of the recorded correction sequence. -/
+theorem uniformFeedbackContinuation_of_performed_waveform
+    {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {orders : ℕ → ℕ}
+    {g auxiliary : MetricData} {R : V →L[ℝ] E aDim} {cb db reserve L α firstCap ρ : ℝ} {hρ : 0 < ρ}
+    {K fee : ℕ → Fin 4 → ℝ≥0} {initial β : ℕ → ℝ} {LW αW metricCap weightRad : ℝ}
+    (metric : WeightMetricAllowance g A metricCap) (guard : UniformPhysicalComparisonLowJets g A (1/2) LW αW weightRad)
+    (within : ρ ≤ reserve) (near : ρ ≤ weightRad) (capped : ∀ r, initial r ≤ metricCap)
+    (useSeries : WaveformRecordedEvaluator A B g auxiliary R (cb/2) (db/2) reserve K fee)
+    (quoteSource : FeedbackFiniteSourceQuote A B orders g L α firstCap ρ hρ)
+    (positive : ∀ r, 0 < initial r) (firstSmall : initial 0 ≤ firstCap)
+    (hβ₀ : ∀ r, 0 ≤ β r) (hβ : ∀ r, 2*β r ≤ blockExponent r/4096)
+    {q m : ℕ} {C δ shapeTol gainPrice gainTol : ℝ}
+    {hist : Labels → HistoryPrices} {shapeHist : Labels → ShapePrices}
+    {p : Labels → TerminalBackground Ord X} {rFinal a err oldWidth : ℝ} {anchorFee : Labels → ℝ≥0}
+    {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1} {F P : ℕ → M → V}
+    {D : ℕ → Debit} {slope : ℕ → ℝ}
+    {capPos : ∀ r, 0 < finiteExitCap A B initial ρ hρ r}
+    (performed : UniformInstalledWaveform (Donor:=Donor) (Copy:=Copy) (T:=T) (base:=base) (S:=S)
+      A B.block (finiteExitCap A B initial ρ hρ) ρ hρ capPos g auxiliary R cb db (orders 0+1) q m C δ
+      shapeTol gainPrice gainTol hist shapeHist p rFinal a err oldWidth anchorFee c s hs F P D slope ∧
+      PerformedWaveformSource A F P (m+1) (orders 0+1) s (a*rFinal) (installedQuarticAmplitude A B initial ρ hρ))
+    (step : ∀ i < m+1, F (i+1) = F i + ((s : ℝ)*slope i) • P i) :
+    UniformFeedbackContinuation A B orders g (F (m+1)) (a*rFinal) c s hs K fee initial β positive ρ hρ L α := by
+  have prepared := feedback_source_of_uniform_waveform (Donor:=Donor) (Copy:=Copy) (T:=T) (base:=base) (S:=S)
+    useSeries within quoteSource metric guard near positive capped firstSmall hβ₀ hβ
+    (Nat.le_succ (orders 0)) performed
+  obtain ⟨installed,source⟩ := performed
+  have table := installed_feedback_reference_of_position_rows A B initial positive ρ hρ c s F P slope (m+1)
+    (orders 0) step source.initial_smooth source.increment_smooth (a*rFinal) source.amplitude_pos
+    source.amplitude_le_one source.initial_jets installed.2.2.1 installed.2.2.2.1
+  exact uniformFeedbackContinuation_of_preparation prepared table
+
+/-- Recover the continuation from separately supplied installation readings. -/
 theorem uniformFeedbackContinuation_of_installed_waveform
     {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {orders : ℕ → ℕ}
     {g auxiliary : MetricData} {R : V →L[ℝ] E aDim} {cb db reserve L α firstCap ρ : ℝ} {hρ : 0 < ρ}
@@ -227,13 +259,9 @@ theorem uniformFeedbackContinuation_of_installed_waveform
     (rawSource : NativeSourcePositiveJets A (F 0) (a*rFinal) (installedQuarticAmplitude A B initial ρ hρ)
       (orders 0+2) s) :
     UniformFeedbackContinuation A B orders g (F (m+1)) (a*rFinal) c s hs K fee initial β positive ρ hρ L α := by
-  obtain ⟨terminal,height,low,rows,_⟩ := installed
-  have endSmooth := installed_maps_smooth F P (m+1) s slope raw smooth actualStep (m+1) le_rfl
-  have weight := waveform_weight_entrance_of_terminal metric guard near positive capped (F (m+1)) endSmooth
-    (a*rFinal) hμ hμ₁ c s hs capPos terminal low
-  obtain ⟨prepared,table⟩ := feedback_source_preparation_with_hessian useSeries within quoteSource positive firstSmall
-    hβ₀ hβ F P (m+1) slope c s hs (a*rFinal) hμ hμ₁ raw smooth actualStep height weight low rawSource rows
-  exact uniformFeedbackContinuation_of_preparation prepared table
+  exact uniformFeedbackContinuation_of_performed_waveform (Donor:=Donor) (Copy:=Copy) (T:=T) (base:=base) (S:=S)
+    metric guard within near capped useSeries quoteSource positive firstSmall hβ₀ hβ
+    (capPos:=capPos) ⟨installed,hμ,hμ₁,raw,smooth,rawSource⟩ actualStep
 
 /-- The family of admissible late physical operations. All ratios are
 returned by the backward choice at the held price. The material maps
@@ -295,8 +323,8 @@ def UniformFeedbackInstallation (g auxiliary : MetricData) (A : BufferedScalarAt
 
 /-- Run the uniform terminal estimate at exactly feedback order plus one.
 The source bound, metric admissibility and projected movement price have
-all been chosen for the same first request. Restrict only the final
-physical amplitude so that the true terminal velocity is at most one. -/
+all been chosen for the same first request. The performed source supplies
+the terminal amplitude bounds and the extra order for the reference Hessian. -/
 theorem uniformFeedbackInstallation_of_early_prices {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
     {orders : ℕ → ℕ} {g auxiliary : MetricData} {R : V →L[ℝ] E aDim}
     {cb db reserve L α sourceCap ρ : ℝ} {hρ : 0 < ρ} (hcb : 0 < cb) (hdb : 0 < db)
@@ -321,7 +349,7 @@ theorem uniformFeedbackInstallation_of_early_prices {A : BufferedScalarAtlas ι 
   have next : (b 1).grade ≤ J := by dsimp only [J,b]; omega
   have first : (b 0).grade ≤ J := grow.trans next
   have grade : (b 0).grade ≤ (b 1).grade+1 := grow.trans (Nat.le_succ _)
-  obtain ⟨C,hC,gain,quote⟩ := exists_late_background_waveform_entrance (Donor:=Donor) (Copy:=Copy) (Harm:=Harm)
+  obtain ⟨C,hC,gain,quote⟩ := exists_late_background_waveform_source (Donor:=Donor) (Copy:=Copy) (Harm:=Harm)
     (Channel:=Channel) (Leaves:=Leaves) (Pulses:=Pulses) g auxiliary A b cap ρ hρ capPositive R cb db hcb hdb
     T base S J q m orderJ grade first next shapeTol gainPrice gainTol hshape hgain
   refine ⟨C,hC,gain,?_⟩
@@ -337,22 +365,17 @@ theorem uniformFeedbackInstallation_of_early_prices {A : BufferedScalarAtlas ι 
   refine ⟨hr,?_⟩
   intro p anchorFee strong
   obtain ⟨a₀,ha₀,chooseScale⟩ := book p anchorFee strong
-  refine ⟨min a₀ (1/rFinal),lt_min ha₀ (one_div_pos.mpr hr),?_⟩
+  refine ⟨a₀,ha₀,?_⟩
   intro a ha size r₀ hr₀
-  have hμ : 0 < a*rFinal := mul_pos ha hr
-  have hμ₁ : a*rFinal ≤ 1 := (le_div_iff₀ hr).mp (size.trans (min_le_right _ _))
-  obtain ⟨width,s,hs,own,finalWidth,install⟩ := chooseScale a ha (size.trans (min_le_left _ _)) r₀ hr₀
+  obtain ⟨width,s,hs,own,finalWidth,install⟩ := chooseScale a ha size r₀ hr₀
   refine ⟨width,s,hs,own,finalWidth,?_⟩
   intro hn g' b₀ δgraph f fRef u debit Cs sprayAmplitude ηs spray native c F P D slope e
     start strengths step smooth tensors split height e₀ recur earlier last
-  have attained := install hn g' b₀ δgraph f fRef u debit Cs sprayAmplitude ηs spray native
+  have performed := install hn g' b₀ δgraph f fRef u debit Cs sprayAmplitude ηs spray native
     c F P D slope e start strengths step smooth tensors split height e₀ recur earlier last
-  have raw : ContMDiff IM IV ∞ (F 0) := by rw [start]; exact spray.raw.graphSmooth
-  have source : NativeSourcePositiveJets A (F 0) (a*rFinal) h (orders 0+2) s := by
-    rw [start]
-    exact native.graphJets
-  exact ⟨attained,uniformFeedbackContinuation_of_installed_waveform metric guard within near capped useSeries
-    quoteSource positive firstSmall hβ₀ hβ capPositive attained hμ hμ₁ raw smooth step source⟩
+  exact ⟨performed.1,uniformFeedbackContinuation_of_performed_waveform
+    (Donor:=Donor) (Copy:=Copy) (T:=T) (base:=base) (S:=S)
+    metric guard within near capped useSeries quoteSource positive firstSmall hβ₀ hβ performed step⟩
 
 /-- Prepay the physical series, the low geometry, and all feedback orders.
 The first cap uses the actual first elected block and the requested
