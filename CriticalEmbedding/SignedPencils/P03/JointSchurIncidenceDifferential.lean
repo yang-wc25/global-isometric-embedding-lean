@@ -80,8 +80,11 @@ theorem rawSchurEquations_smoothAt :
     continuedSchurFrameReading_contDiffAt c _ _ _ (shapeReading_smooth W C (u i)).contDiffAt
       (shapeReading_smooth W C v).contDiffAt (h₀ (u i)) _ _
   apply ContDiffAt.prodMk
-  · with_unfolding_all
-      exact contDiffAt_pi.mpr fun i => contDiffAt_pi.mpr fun a => contDiffAt_pi.mpr fun t => h i a t (u i)
+  · letI : ∀ _ : Fin G, NormedSpace ℝ (Matrix (Fin r) (Fin r) ℝ) :=
+      fun _ => Matrix.normedSpace
+    exact (contDiffAt_pi (F' := fun _ : Fin G => Matrix (Fin r) (Fin r) ℝ)).mpr fun i =>
+      (contDiffAt_pi (F' := fun _ : Fin r => Fin r → ℝ)).mpr fun a =>
+        (contDiffAt_pi (F' := fun _ : Fin r => ℝ)).mpr fun t => h i a t (u i)
   · exact contDiffAt_pi.mpr fun i => contDiffAt_pi.mpr fun j =>
       ContDiffAt.sum fun a _ => ContDiffAt.sum fun t _ => contDiffAt_const.mul (h i a t (finBasis ℝ P j : X))
 
@@ -288,9 +291,12 @@ theorem movingJointEquations_smooth :
       (fun s => movingPencilAt W C s i) T (movingPencilAt_smooth W C i).contDiffAt hT (hp i) (L i a) (R i t)
   apply ContDiffAt.contDiffWithinAt
   apply ContDiffAt.prodMk
-  · with_unfolding_all
-      exact contDiffAt_pi.mpr fun i => contDiffAt_pi.mpr fun a => contDiffAt_pi.mpr fun t =>
-        h i a t _ (movingPencilAt_smooth W C i).contDiffAt
+  · letI : ∀ _ : Fin G, NormedSpace ℝ (Matrix (Fin r) (Fin r) ℝ) :=
+      fun _ => Matrix.normedSpace
+    exact (contDiffAt_pi (F' := fun _ : Fin G => Matrix (Fin r) (Fin r) ℝ)).mpr fun i =>
+      (contDiffAt_pi (F' := fun _ : Fin r => Fin r → ℝ)).mpr fun a =>
+        (contDiffAt_pi (F' := fun _ : Fin r => ℝ)).mpr fun t =>
+          h i a t _ (movingPencilAt_smooth W C i).contDiffAt
   · apply contDiffAt_pi.mpr
     intro i
     apply contDiffAt_pi.mpr
@@ -333,7 +339,7 @@ theorem movingJointSchur_rank
     (fderiv ℝ (rawSchurEquations W C P u L R Λ) (frameCenter W C)).toLinearMap).range) at hr
   rw [LinearMap.range_comp,LinearEquiv.finrank_map_eq,← he] at hr
   have hfc : DifferentiableAt ℝ f (g (frameCenter W C)) := hc.differentiableAt (by simp)
-  rw [fderiv_comp (frameCenter W C) hfc hg] at hr
+  erw [fderiv_comp (frameCenter W C) hfc hg] at hr
   exact hr.trans (Submodule.finrank_mono (LinearMap.range_comp_le_range _ _))
 
 /-- Read each witness equation in the chosen basis of the tested plane
@@ -408,10 +414,10 @@ theorem movingJointSchur_incidence_chart
   change G*r*r + G*(finrank ℝ P-(J+G*r+1)) ≤ finrank ℝ (fderiv ℝ f c).range at hd
   have hdim : finrank ℝ (JointSource (G := G) (r := r) W C) =
       finrank ℝ (Shape W C) + (G*finrank ℝ X + G*r*r) := by
-    have hcoords : ∀ (V : Type*) [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V],
-        finrank ℝ (CubicKernelCoordinates V) = finrank ℝ V := by
-      intro V _ _ _
-      exact (cubicKernelCoordinatesEquiv V).symm.finrank_eq
+    have hshape : finrank ℝ (CubicKernelCoordinates (Shape W C)) = finrank ℝ (Shape W C) :=
+      (cubicKernelCoordinatesEquiv (Shape W C)).symm.finrank_eq
+    have hcoords : finrank ℝ (CubicKernelCoordinates X) = finrank ℝ X :=
+      (cubicKernelCoordinatesEquiv X).symm.finrank_eq
     have hm : finrank ℝ (Matrix (Fin r) (Fin r) ℝ) = r*r := by
       simpa only [Fintype.card_fin,Module.finrank_self,Nat.mul_one] using
         (Module.finrank_matrix (R := ℝ) (M := ℝ) (Fin r) (Fin r))
@@ -428,9 +434,14 @@ theorem movingJointSchur_incidence_chart
     change finrank ℝ (CubicKernelCoordinates (Shape W C) ×
       ((Fin G → CubicKernelCoordinates X) × SchurNormalArray G r)) = _
     with_unfolding_all
-      rw [Module.finrank_prod,Module.finrank_prod,hcoords,hdirs,hnrm]
+      rw [Module.finrank_prod,Module.finrank_prod,hshape,hdirs,hnrm]
   rw [hdim] at hm
-  exact ⟨O,m,U,γ,hO,hc,hU,hγ,by omega,hcover⟩
+  have cost : m+G*(finrank ℝ P-(J+G*r+1)) ≤ finrank ℝ (Shape W C) + G*finrank ℝ X := by
+    let rank := finrank ℝ (fderiv ℝ f c).range
+    have lower : G*r*r + G*(finrank ℝ P-(J+G*r+1)) ≤ rank := hd
+    have total : m+rank = finrank ℝ (Shape W C) + (G*finrank ℝ X+G*r*r) := hm
+    omega
+  exact ⟨O,m,U,γ,hO,hc,hU,hγ,cost,hcover⟩
 
 end CriticalEmbedding.SignedPencils.P03
 
