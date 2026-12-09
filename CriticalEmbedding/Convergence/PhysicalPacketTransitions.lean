@@ -18,7 +18,7 @@ private local instance (priority := 2100) packetTransitionFormSeminorm
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] : SeminormedAddCommGroup (ChartForm V) :=
   inferInstanceAs (SeminormedAddCommGroup (V →L[ℝ] (V →L[ℝ] ℝ)))
 
-variable {n : ℕ} {M ι : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+variable {n : ℕ} {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M]
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
@@ -117,18 +117,18 @@ theorem nativePacketBound_chart_transition (e d : OpenPartialHomeomorph M X)
 /-- A preselected closed carrier window in each solving chart suffices for a
 single transition price, including packets that extend beyond the support of
 the partition weight. The outer observation support makes every overlap compact. -/
-theorem Smoothing.BufferedScalarAtlas.exists_packet_transition_price [Fintype ι]
-    (A : BufferedScalarAtlas ι n M) (body : ι → Set M) (closed : ∀ i, IsClosed (body i))
+theorem Smoothing.BufferedScalarAtlas.exists_packet_transition_price [Fintype «ι»]
+    (A : BufferedScalarAtlas «ι» n M) (body : «ι» → Set M) (closed : ∀ i, IsClosed (body i))
     (inside : ∀ i, body i ⊆ (A.chart i).source) (g : ℕ) :
     ∃ T : ℝ, 1 ≤ T ∧ ∀ c (s : {a : ℝ // 0 < a}), (s : ℝ) ≤ 1 → ∀ i l z,
       z ∈ A.observationSet c s l → (A.nativeCharts c s l).symm z ∈ body i →
       ∀ p, 1 ≤ p → p ≤ g+1 →
         ‖iteratedFDeriv ℝ p ((A.nativeCharts c s i) ∘ (A.nativeCharts c s l).symm) z‖ ≤ T^p := by
-  let K (i l : ι) := (A.chart l) '' (A.observationBody l ∩ body i)
-  have compact (i l : ι) : IsCompact (K i l) :=
+  let K (i l : «ι») := (A.chart l) '' (A.observationBody l ∩ body i)
+  have compact (i l : «ι») : IsCompact (K i l) :=
     ((A.compact_observationBody l).inter_right (closed i)).image_of_continuousOn
       ((A.chart l).continuousOn.mono (fun _ hx ↦ A.observationBody_subset_source l hx.1))
-  have sub (i l : ι) : K i l ⊆ (A.chart l).target ∩ (A.chart l).symm ⁻¹' (A.chart i).source := by
+  have sub (i l : «ι») : K i l ⊆ (A.chart l).target ∩ (A.chart l).symm ⁻¹' (A.chart i).source := by
     rintro _ ⟨x,⟨hx,hi⟩,rfl⟩
     have hs := A.observationBody_subset_source l hx
     exact ⟨(A.chart l).map_source hs, by simpa only [mem_preimage,(A.chart l).left_inv hs] using inside i hi⟩
@@ -144,8 +144,8 @@ theorem Smoothing.BufferedScalarAtlas.exists_packet_transition_price [Fintype ι
 /-- One finite atlas price transports both fields of the same global
 packet. It is chosen from the physical windows before the centers, native
 radius, solving width, observation width, and global packet. -/
-theorem Smoothing.BufferedScalarAtlas.exists_packet_pair_observation_bounds [Fintype ι]
-    (A : BufferedScalarAtlas ι n M) (body : ι → Set M) (closed : ∀ i, IsClosed (body i))
+theorem Smoothing.BufferedScalarAtlas.exists_packet_pair_observation_bounds [Fintype «ι»]
+    (A : BufferedScalarAtlas «ι» n M) (body : «ι» → Set M) (closed : ∀ i, IsClosed (body i))
     (inside : ∀ i, body i ⊆ (A.chart i).source) (g : ℕ) :
     ∃ T : ℝ, 1 ≤ T ∧ ∀ c (s : {a : ℝ // 0 < a}), (s : ℝ) ≤ 1 → ∀ i b z,
       z ∈ A.observationSet c s b → (A.nativeCharts c s b).symm z ∈ body i →
@@ -323,7 +323,7 @@ def packetLeviCivitaForm (G : X → Y) (C : X → X) (y : X) : ChartForm X := by
   let D := fderiv ℝ G y
   let H := fderiv ℝ (fderiv ℝ G) y
   let L (a b : X) := inner ℝ (fderiv ℝ C y a) b + inner ℝ (fderiv ℝ C y b) a -
-    2 * inner ℝ ((D.adjoint.comp D).inverse (D.adjoint (H a b))) (C y)
+    2 * inner ℝ ((«D».adjoint.comp «D»).inverse («D».adjoint (H a b))) (C y)
   exact (LinearMap.mk₂ ℝ L (by
     intro a b d
     simp only [L,map_add,ContinuousLinearMap.add_apply,inner_add_left,inner_add_right]
@@ -446,40 +446,40 @@ velocity table and the demodulated metric germ from the solving chart alone.
 The fee for the value and velocity is the full wavelength conversion; the
 fee for the covariant transport uses its two Jacobian factors. -/
 theorem QuarticComponentData.modeReady_of_source_packet
-    [Fintype ι] {N : ℕ} (D : QuarticComponentData n ι N) (A : BufferedScalarAtlas ι n M)
-    (c : ι → X) (s : {a : ℝ // 0 < a}) (i : ι) (j : Fin N)
+    [Fintype «ι»] {N : ℕ} («D» : QuarticComponentData n «ι» N) (A : BufferedScalarAtlas «ι» n M)
+    (c : «ι» → X) (s : {a : ℝ // 0 < a}) (i : «ι») (j : Fin N)
     (F : M → Y) (V : QuarticModeField n M) (σ v : ℝ) (hv : 0 < v) (hv1 : v ≤ 1)
     (m : ℕ) (Ω : Set X) (hΩ : IsOpen Ω) (body : Set M) (closed : IsClosed body)
     (hR : tsupport V.realField ⊆ body) (hI : tsupport V.imagField ⊆ body)
     (inside : ∀ x ∈ body, x ∈ (A.nativeCharts c s i).source ∧ A.nativeCharts c s i x ∈ Ω)
-    (Q : QuarticSourceMode (A.nativeCharts c s i) Ω F V σ (D.wavelength j))
+    (Q : QuarticSourceMode (A.nativeCharts c s i) Ω F V σ («D».wavelength j))
     (T : ℝ) (hT : 1 ≤ T)
     (transition : ∀ b, ∀ z ∈ A.observationSet c s b, (A.nativeCharts c s b).symm z ∈ body →
       ∀ p, 1 ≤ p → p ≤ m+3 →
         ‖iteratedFDeriv ℝ p ((A.nativeCharts c s i) ∘ (A.nativeCharts c s b).symm) z‖ ≤ T^p)
-    (hw : 0 < D.wavelength j) (sourceA : ℝ) (sourceC : ℕ → ℝ) (hC : ∀ k ≤ m, 0 ≤ sourceC k)
+    (hw : 0 < «D».wavelength j) (sourceA : ℝ) (sourceC : ℕ → ℝ) (hC : ∀ k ≤ m, 0 ≤ sourceC k)
     (sourceValue : ∀ x ∈ body, NativePacketBound (A.nativeCharts c s i) (A.nativeCharts c s i x)
-      (m+2) v V.realField (packetWidthPrice sourceA (D.wavelength j) v (m+2)))
+      (m+2) v V.realField (packetWidthPrice sourceA («D».wavelength j) v (m+2)))
     (sourceJet : ∀ x ∈ body, ∀ k ≤ m, ∀ q ≤ k, ∀ u t : X,
-      (D.wavelength j)^q * ‖iteratedFDeriv ℝ q (fun y ↦ (D.wavelength j) * (Q.carrier y * Q.transport y u t).re)
+      («D».wavelength j)^q * ‖iteratedFDeriv ℝ q (fun y ↦ («D».wavelength j) * (Q.carrier y * Q.transport y u t).re)
         (A.nativeCharts c s i x)‖ ≤
         sourceC k * ‖u‖ * ‖t‖)
     (fees : ∀ b, ∀ z ∈ A.observationSet c s b, (A.nativeCharts c s b).symm z ∈ body →
-      packetTransitionPrice T (m+2) * packetWidthPrice sourceA (D.wavelength j) v (m+2) ≤ D.packetValue b z j ∧
-      ∀ k ≤ m, packetTransportPrice T k * (max 1 ((v / D.wavelength j)^k) * sourceC k) ≤ D.packetError b z k j)
+      packetTransitionPrice T (m+2) * packetWidthPrice sourceA («D».wavelength j) v (m+2) ≤ «D».packetValue b z j ∧
+      ∀ k ≤ m, packetTransportPrice T k * (max 1 ((v / «D».wavelength j)^k) * sourceC k) ≤ «D».packetError b z k j)
     (symbols : ∀ b, ∀ z ∈ A.observationSet c s b, (A.nativeCharts c s b).symm z ∈ body →
       ∀ a d, ∀ᶠ y in 𝓝 z, let R := (A.nativeCharts c s i) ∘ (A.nativeCharts c s b).symm
-        D.carrier b j y = Q.carrier (R y) ∧ D.principal b j a d y =
+        «D».carrier b j y = Q.carrier (R y) ∧ «D».principal b j a d y =
           Q.principal (R y) (fderiv ℝ R y a) (fderiv ℝ R y d))
     (outside : ∀ b y, y ∈ (A.nativeCharts c s b).target → (A.nativeCharts c s b).symm y ∉ body →
-      D.carrier b j y ≠ 0 ∧ ∀ u t, D.principal b j u t y = 0)
-    (nonnegative : ∀ b, ∀ z ∈ A.observationSet c s b, 0 ≤ D.packetValue b z j ∧
-      ∀ k ≤ m, 0 ≤ D.packetError b z k j) :
-    D.ModeReady (A.nativeCharts c s) (A.observationSet c s) F σ v m j V := by
-  have atlas (a : ι) := nativeChart_mem_maximalAtlas (A.smoothChart a) (c a) s
-  have subset (a : ι) : A.observationSet c s a ⊆ (A.nativeCharts c s a).target :=
+      «D».carrier b j y ≠ 0 ∧ ∀ u t, «D».principal b j u t y = 0)
+    (nonnegative : ∀ b, ∀ z ∈ A.observationSet c s b, 0 ≤ «D».packetValue b z j ∧
+      ∀ k ≤ m, 0 ≤ «D».packetError b z k j) :
+    «D».ModeReady (A.nativeCharts c s) (A.observationSet c s) F σ v m j V := by
+  have atlas (a : «ι») := nativeChart_mem_maximalAtlas (A.smoothChart a) (c a) s
+  have subset (a : «ι») : A.observationSet c s a ⊆ (A.nativeCharts c s a).target :=
     nativeOuterCutoff_support_in_chart (A.supportCutoff a) _ _
-  apply D.modeReady_of_closed_body (A.nativeCharts c s) (A.observationSet c s) subset
+  apply «D».modeReady_of_closed_body (A.nativeCharts c s) (A.observationSet c s) subset
     F σ v m j V body closed hR hI outside nonnegative
   intro b z hz hb
   have xy := inside _ hb
@@ -488,15 +488,15 @@ theorem QuarticComponentData.modeReady_of_source_packet
     z (subset b hz) xy.1 (m+2) v hv.le hv1 T _ hT (transition b z hz hb) (sourceValue _ hb)
   refine ⟨⟨bound.1.trans cost.1,fun k hk ↦ (bound.2 k hk).trans cost.1⟩, ?_⟩
   intro k hk a d
-  let L := max 1 ((v / D.wavelength j)^k)
+  let L := max 1 ((v / «D».wavelength j)^k)
   have hL : 0 ≤ L := zero_le_one.trans (le_max_left _ _)
   apply Q.observed_germ (atlas i) (atlas b) hΩ hv hv1 (zero_le_one.trans hT) (mul_nonneg hL (hC k hk))
-    z a d k (subset b hz) xy.1 xy.2 (D.carrier b j) (D.principal b j a d)
+    z a d k (subset b hz) xy.1 xy.2 («D».carrier b j) («D».principal b j a d)
     (fun p h1 hp ↦ transition b z hz hb p h1 (by omega)) _ (cost.2 k hk) (symbols b z hz hb a d)
   intro q hq u t
   let y₀ := A.nativeCharts c s i ((A.nativeCharts c s b).symm z)
   have same : (fun y ↦ Q.error y u t) =ᶠ[𝓝 y₀]
-      fun y ↦ (D.wavelength j) * (Q.carrier y * Q.transport y u t).re :=
+      fun y ↦ («D».wavelength j) * (Q.carrier y * Q.transport y u t).re :=
     Filter.eventuallyEq_of_mem (hΩ.mem_nhds xy.2) (fun y hy ↦ Q.error_apply y hy u t)
   rw [(same.iteratedFDeriv ℝ q).eq_of_nhds]
   exact (packetTransport_width_conversion hw hv.le
