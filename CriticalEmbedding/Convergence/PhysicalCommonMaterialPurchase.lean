@@ -448,6 +448,67 @@ structure CommonGridPrimitiveStages where
   third : ∀ (s : stage₃ 0 U U) (t : stage₃ 1 (s.output j β u) U), receipt₃ s → receipt₃ t →
     Nonempty (raw₃ (s.output j β u) (t.output j β u) 2)
 
+local notation "band₃" => (fun y : ℝ ↦ y = blockExponent r ∨ y = blockExponent r+2*(P₃).β)
+local notation "order₃" => quarticFeedbackSourceOrder m d₃
+local notation "vel₃" => (fun (V : Weight) (i old : Fin 3) ↦ ∀ y : ℝ, band₃ y → ∀ a z, z ∈ (L₃).obs a →
+  let w : Pos := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
+  let book := prepaidGridBook (κ := κ) (ι := ι) (q := q) (M := M) j β u m d₃ buffered K₃ (nativeGridCountRate ι n)
+  (L₃).observedVelocityWindow V a (order₃ i) w (book.2 old) ((P₃).β+(P₃).η) old.val z)
+
+/-- All three primitive material suppliers retain their purchased rows and
+sampling sets on the same history. The second source uses the zero cubic mean
+of the actual first return while keeping its original nonzero words. -/
+theorem CommonGridPrimitiveStages.exists_history_with_purchased_rows
+    (data : CommonGridPrimitiveStages (q := q) j β u inverse kernel cost site phase wave r m o b box U cover)
+    (stencil : ∀ a z, z ∈ tsupport (site.atlas.part a) → gridCardinalStencil (nativeChart (site.chart a) (o a) b z) ⊆ box)
+    (purchase : ∀ i : Fin 3, PhysicalGridSelectedPurchase (q := q) L₃ o b box j β u (inverse i) (kernel i)
+      (order₃ i) (site.amplitude^(P₃).detLoss) (cost.det i) stencil)
+    (small : (b:ℝ) ≤ 1) (fits : ∀ y, band₃ y → Real.sqrt (site.amplitude^y) ≤ b)
+    (width : site.exponent = blockExponent r+2*(P₃).β)
+    (cap : site.amplitude ≤ prepaidGridCap (κ := κ) (ι := ι) (q := q) (M := M) j β u r m d₃ buffered K₃)
+    (many : cover.countRate ≤ cost.primaryCount.coefficient)
+    (loss : (cover.loss:ℝ) ≤ (cost.primaryCount.loss:ℝ)*((P₃).β+(P₃).η))
+    (carry : ∀ a, tsupport (site.atlas.part a) ⊆ site.window a)
+    (primary : ∀ i : Fin 3, vel₃ U i 0) (primaryZero : U.weight.mean = 0) :
+    let rows := fun (i : Fin 3) (V Z : Weight) (D : raw₃ V Z i) (s : stage₃ i V Z) ↦
+      SelectedGridWordLocations site o b box s.cut s.words ∧
+      ∀ a, D.PurchasedRow j β u inverse kernel cost site phase wave r m o b box U cover V Z i
+        (s.cut a) (s.words a).label (s.words a).B (s.words a).samples
+    ∃ (s : stage₃ 0 U U) (hs : receipt₃ s) (t : stage₃ 1 (s.output j β u) U) (ht : receipt₃ t),
+      ∃ v : stage₃ 2 (s.output j β u) (t.output j β u), receipt₃ v ∧ (t.output j β u).weight.mean = 0 ∧
+        rows 0 U U data.first s ∧ rows 1 (s.output j β u) U (data.second s hs).some t ∧
+        rows 2 (s.output j β u) (t.output j β u) (data.third s t hs ht).some v := by
+  classical
+  intro rows
+  have build (i : Fin 3) (V Z : Weight) (material : raw₃ V Z i) :=
+    material.exists_stage_with_material_rows j β u inverse kernel cost site phase wave r m o b box U cover V Z i
+      stencil (purchase i)
+  obtain ⟨s,_,hs,_,gs,rs,_⟩ := build 0 U U data.first (fun h ↦ by omega) (fun h ↦ by omega)
+    small fits width cap loss carry (primary 0) (fun h ↦ by omega) (fun h ↦ by omega)
+  let B := s.output j β u
+  have useB := s.uses_source j β u
+  have readB (i : Fin 3) (before : (0 : Fin 3) < i) : vel₃ B i 1 :=
+    MaterialGridReturn.observed j β u site phase wave r m raw cost box U cover (0 : Fin 2) i s hs
+      width cap before (fun h ↦ by omega) many loss
+  let second : raw₃ B U 1 := {(data.second s hs).some with mean :=
+    actualSecondReturn_cubicMeanData j β u site phase wave r m raw cost (buffered 0) (c₃ 0)
+      (quarticFeedbackBase m d₃ 0) d₃ U U cover primaryZero s}
+  obtain ⟨t,sameMean,ht,_,gt,rt,_⟩ := build 1 B U second (fun _ ↦ useB) (fun h ↦ by omega)
+    small fits width cap loss carry (primary 1) (fun _ ↦ readB 1 (by decide)) (fun h ↦ by omega)
+  let C := t.output j β u
+  have zero : C.weight.mean = 0 := by
+    change (finiteNormalMean Finset.univ t.summands).field = 0
+    rw [sameMean]
+    let means : Fin 0 → QuarticMeanField n M := fun i ↦ Fin.elim0 i
+    change (finiteNormalMean Finset.univ means).field = 0
+    simp [finiteNormalMean]
+  have readC : vel₃ C 2 2 := MaterialGridReturn.observed_of_zero_cubic_mean j β u site phase wave
+    r m raw cost box U cover s t ht.1 width cap many loss zero
+  obtain ⟨v,_,hv,_,gv,rv,_⟩ := build 2 B C (data.third s t hs ht).some (fun _ ↦ useB)
+    (fun _ ↦ t.uses_source j β u) small fits width cap loss carry (primary 2)
+    (fun _ ↦ readB 2 (by decide)) (fun _ ↦ readC)
+  exact ⟨s,hs,t,ht,v,hv,zero,⟨gs,rs⟩,⟨gt,rt⟩,⟨gv,rv⟩⟩
+
 /-- The middle solve supplies its selected words. The final material
 solver sees the realized cubic mean and the unit jets of the same global
 fourth source that it reads in its normal sampling charts. -/
@@ -1606,16 +1667,16 @@ theorem MixedIntegerWord.RestoredGridHermiteJets.metricProjectedTests_of_rows
   exact restore.metricProjectedTests opened inside met row
     (ForcingJet.metricKernelProjection_of_rows met row opened inside rowPaid inversePaid)
 
-private theorem exists_projection_composition_price
+private theorem exists_projection_composition_price {H : Type*}
+    [NormedAddCommGroup H] [NormedSpace ℝ H] [FiniteDimensional ℝ H]
     (met : S ≃L[ℝ] StrongDual ℝ S) (positive : ∀ v : S, v ≠ 0 → 0 < met v v)
     (N : ℕ) (A Mrow : ℝ) (hA : 0 ≤ A) :
-    ∃ fee : ℝ, 0 ≤ fee ∧ ∀ (D : MixedIntegerWord κ ι S F n q) (ell : Pos),
-    IsOpen D.domain → D.samples ⊆ D.domain → (∀ x ∈ D.domain, Surjective (D.B x)) →
-    ContDiffOn ℝ ∞ D.B D.domain →
-    (∀ i, 1 ≤ i → i ≤ N → ∀ x ∈ D.samples, (ell : ℝ)^i * ‖iteratedFDeriv ℝ i D.B x‖ ≤ Mrow) →
-    (∀ x ∈ D.samples, ContDiffAt ℝ ∞ (metricKernelProjection met : (S →L[ℝ] E q) → (S →L[ℝ] S)) (D.B x) ∧
-      ∀ i ≤ N, ‖iteratedFDeriv ℝ i (metricKernelProjection met : (S →L[ℝ] E q) → (S →L[ℝ] S)) (D.B x)‖ ≤ A) →
-    ForcingJet N ell D.domain D.samples (fun x ↦ metricKernelProjection met (D.B x)) fee := by
+    ∃ fee : ℝ, 0 ≤ fee ∧ ∀ (ell : Pos) (Ω Z : Set X) (row : X → S →L[ℝ] H),
+    IsOpen Ω → Z ⊆ Ω → (∀ x ∈ Ω, Surjective (row x)) → ContDiffOn ℝ ∞ row Ω →
+    (∀ i, 1 ≤ i → i ≤ N → ∀ x ∈ Z, (ell : ℝ)^i * ‖iteratedFDeriv ℝ i row x‖ ≤ Mrow) →
+    (∀ x ∈ Z, ContDiffAt ℝ ∞ (metricKernelProjection met : (S →L[ℝ] H) → (S →L[ℝ] S)) (row x) ∧
+      ∀ i ≤ N, ‖iteratedFDeriv ℝ i (metricKernelProjection met : (S →L[ℝ] H) → (S →L[ℝ] S)) (row x)‖ ≤ A) →
+    ForcingJet N ell Ω Z (fun x ↦ metricKernelProjection met (row x)) fee := by
   classical
   let m₀ := max 1 Mrow
   have one : (1 : ℝ) ≤ m₀ := le_max_left _ _
@@ -1624,8 +1685,8 @@ private theorem exists_projection_composition_price
   have debit (k : ℕ) : 0 ≤ (k.factorial : ℝ)*A*m₀^k :=
     mul_nonneg (mul_nonneg (Nat.cast_nonneg _) hA) (pow_nonneg nonneg _)
   refine ⟨price,Finset.sum_nonneg (fun k _ ↦ debit k),?_⟩
-  intro D ell opened inside onto smoothRow inner operator
-  have smooth := contDiffOn_metricKernelProjection (fun _ ↦ met) D.B contDiffOn_const smoothRow
+  intro ell Ω Z row opened inside onto smoothRow inner operator
+  have smooth := contDiffOn_metricKernelProjection (fun _ ↦ met) row contDiffOn_const smoothRow
     (fun _ _ ↦ positive) onto
   refine ⟨smooth,smooth.of_le (by simp),Finset.sum_nonneg (fun k _ ↦ debit k),?_⟩
   intro k hk x hx
@@ -1633,13 +1694,13 @@ private theorem exists_projection_composition_price
   obtain ⟨regular,outer⟩ := operator x hx
   obtain ⟨nbhd,near,reg⟩ := regular.contDiffOn (m := (k : ℕ∞ω)) (by simp) (by simp)
   obtain ⟨O,hO,openO,pointO⟩ := mem_nhds_iff.mp near
-  have nearU : D.domain ∩ D.B ⁻¹' O ∈ 𝓝 x := inter_mem (opened.mem_nhds inDomain)
+  have nearU : Ω ∩ row ⁻¹' O ∈ 𝓝 x := inter_mem (opened.mem_nhds inDomain)
     ((smoothRow.continuousOn.continuousAt (opened.mem_nhds inDomain)).preimage_mem_nhds
       (openO.mem_nhds pointO))
   obtain ⟨U,hU,openU,pointU⟩ := mem_nhds_iff.mp nearU
-  have smoothU : ContDiffOn ℝ (k : ℕ∞ω) D.B U :=
+  have smoothU : ContDiffOn ℝ (k : ℕ∞ω) row U :=
     (smoothRow.mono (fun z hz ↦ (hU hz).1)).of_le (by simp)
-  have maps : MapsTo D.B U O := fun z hz ↦ (hU hz).2
+  have maps : MapsTo row U O := fun z hz ↦ (hU hz).2
   have chain := norm_iteratedFDerivWithin_comp_le (reg.mono hO)
     smoothU (n := k) le_rfl openO.uniqueDiffOn openU.uniqueDiffOn maps pointU
     (C := A) (D := m₀/(ell:ℝ))
@@ -1682,11 +1743,12 @@ theorem exists_raw_metricProjectedTests
   obtain ⟨A,hA,operator⟩ := exists_metricKernelProjection_derivative_price
     (W := E q) met positive Mrow ρ floor N
   obtain ⟨fee,hfee,pay⟩ := exists_projection_composition_price
-    (κ := κ) (ι := ι) (F := F) (n := n) (q := q) met positive N A Mrow hA
+    (H := E q) (n := n) met positive N A Mrow hA
   refine ⟨fee,hfee,?_⟩
   intro D T R outOrder K C L o b cell e G μ P₀ P₁ R₀ V₀ F₀ E₀ cG G₀ ell raw restore row
   apply restore.metricProjectedTests raw.openDomain raw.sample met D.B
-  apply pay D ell raw.openDomain raw.sample raw.surj row.smooth (fun i _ hi ↦ row.budget.2.2 i hi)
+  apply pay ell D.domain D.samples D.B raw.openDomain raw.sample raw.surj row.smooth
+    (fun i _ hi ↦ row.budget.2.2 i hi)
   intro x hx
   have cap : ‖D.B x‖ ≤ Mrow := by
     simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using row.budget.2.2 0 (Nat.zero_le _) x hx
@@ -1719,6 +1781,29 @@ theorem exists_raw_metricProjectedTests_of_row_value
     rates.kernel rates.frame rates.strength rates.immersion rates.position raw receipt
     (MixedIntegerWord.Raw.forcingRowJet_of_value raw L.positive rates.shapeJet.2 value)
 
+/-- A smooth, surjective row on the solving domain has a smooth metric
+kernel projection there. Positive derivatives of the row and bounded
+right inverses at the sampling points pay for the projection's finite jet. -/
+theorem exists_metricKernelProjection_field_jet_price {W : Type*}
+    [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    (met : S ≃L[ℝ] StrongDual ℝ S) (positive : ∀ v : S, v ≠ 0 → 0 < met v v)
+    (R_B Mrow : ℝ) (N : ℕ) :
+    ∃ fee : ℝ, 0 ≤ fee ∧ ∀ (ell : Pos) (Ω Z : Set X) (row : X → S →L[ℝ] W),
+    IsOpen Ω → Z ⊆ Ω → (∀ x ∈ Ω, Surjective (row x)) → ContDiffOn ℝ ∞ row Ω →
+    (∀ k, 1 ≤ k → k ≤ N → ∀ x ∈ Z, (ell : ℝ)^k * ‖iteratedFDeriv ℝ k row x‖ ≤ Mrow) →
+    (∀ x ∈ Z, ∃ R : W →L[ℝ] S, (row x).comp R = ContinuousLinearMap.id ℝ W ∧ ‖R‖ ≤ R_B) →
+    ForcingJet N ell Ω Z (fun x ↦ metricKernelProjection met (row x)) fee := by
+  obtain ⟨A,hA,outer⟩ := exists_metricKernelProjection_derivative_price_of_rightInverse
+    (W := W) met positive R_B N
+  obtain ⟨fee,hfee,pay⟩ := exists_projection_composition_price
+    (H := W) (n := n) met positive N A Mrow hA
+  refine ⟨fee,hfee,?_⟩
+  intro ell Ω Z row opened inside onto smooth inner sections
+  apply pay ell Ω Z row opened inside onto smooth inner
+  intro x hx
+  obtain ⟨R,right,paid⟩ := sections x hx
+  exact outer (row x) R right paid
+
 /-- Purchase the chosen metric's kernel projection before selecting a word.
 The original inverse rates pay for the operator field at its physical width. -/
 theorem exists_raw_metricKernelProjection_jet_price
@@ -1729,19 +1814,17 @@ theorem exists_raw_metricKernelProjection_jet_price
       (μ h : ℝ) (hpos : 0 < h), rates.words j β u D e G μ h N →
     ForcingJet N ⟨Real.sqrt (h^D.exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos hpos _)⟩
       D.domain D.samples (fun x ↦ metricKernelProjection met (D.B x)) projectionFee := by
-  obtain ⟨A,hA,outer⟩ := exists_metricKernelProjection_derivative_price_of_rightInverse
-    (W := E q) met positive rates.rightInverse N
   let Mrow := ‖Coefficients.ReachedShape.assembleShapeRows q j‖*(rates.shapeJet : ℝ)
-  obtain ⟨fee,hfee,pay⟩ := exists_projection_composition_price
-    (κ := κ) (ι := ι) (F := F) (n := n) (q := q) met positive N A Mrow hA
+  obtain ⟨fee,hfee,pay⟩ := exists_metricKernelProjection_field_jet_price
+    (W := E q) (n := n) met positive rates.rightInverse Mrow N
   refine ⟨fee,hfee,?_⟩
   intro D e G μ h hpos raw
   let ell : Pos := ⟨Real.sqrt (h^D.exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos hpos _)⟩
   obtain ⟨smooth,inner⟩ := MixedIntegerWord.Raw.positive_row_jets raw rates.shapeJet.2
-  apply pay D ell raw.openDomain raw.sample raw.surj smooth inner
+  apply pay ell D.domain D.samples D.B raw.openDomain raw.sample raw.surj smooth inner
   intro x hx
   let sectionAt := metricRowRightInverse (D.H x) (D.B x)
-  refine outer (D.B x) sectionAt ?_ (raw.inverseValue x hx)
+  refine ⟨sectionAt,?_,raw.inverseValue x hx⟩
   apply ContinuousLinearMap.ext
   intro v
   exact metricRowRightInverse_rightInverse (D.H x) (raw.positive x (raw.sample hx))
@@ -1807,16 +1890,12 @@ theorem exists_stage_metricProjectedTests {Cut : Type*} [DecidableEq Cut]
     (κ := κ) (ι := ι) (q := q) (M := M) (Cut := Cut) j β u rates met positive N
   exact ⟨fee,hfee,pay L⟩
 
-/-- The selected stage pays the two masked incoming rows tested on the same
-projected stress. Unit tests preserve the seed book's delta degree. -/
-theorem exists_prepaid_stage_projected_source_price {Cut : Type*} [DecidableEq Cut]
-    (met : S ≃L[ℝ] StrongDual ℝ S) (positive : ∀ v : S, v ≠ 0 → 0 < met v v)
-    (rates : MixedInverseRates) (N : ℕ) :
-    ∃ fee : ℝ≥0, ∀ (L : Site) (book : ForcingSeedRate) (base : MixedStageRates) (τ : ℝ)
-      (grade depth : ℕ) (U V Z : Weight) (i : Fin 3) (cover : MixedPrimaryCover L U)
-      (stage : MixedStageInput (Cut := Cut) (q := q) j β u L rates (book.stageRates base τ)
-        grade depth U V Z i cover), N ≤ grade+3+depth → ∀ (a : Fin stage.count) (v : S),
-    let D := stage.words a
+/-- The two physical rows of this word tested on a projected stress, with
+the original observation width and degree in the seed book. -/
+def MixedIntegerWord.ProjectedSourcePrice (D : MixedIntegerWord κ ι S F n q)
+    (met : S ≃L[ℝ] StrongDual ℝ S) (L : Site) (book : ForcingSeedRate) (τ : ℝ)
+    (i : Fin 3) (N : ℕ) (fee : ℝ≥0) : Prop :=
+    ∀ v : S,
     let ell : Pos := ⟨Real.sqrt (L.amplitude^D.exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos L.positive _)⟩
     let test := fun x ↦ metricKernelProjection met (D.B x) v
     let source := D.domain.indicator (fun x ↦
@@ -1826,7 +1905,17 @@ theorem exists_prepaid_stage_projected_source_price {Cut : Type*} [DecidableEq C
       ∀ k ≤ N, ∀ z ∈ tsupport source,
         (∀ d : Pos, (d:ℝ)^k*‖iteratedFDeriv ℝ k source z‖ ≤
           ((d:ℝ)/(ell:ℝ))^k*(‖v‖*((fee:ℝ)*D.seed))) ∧
-        (‖v‖ ≤ 1 → rate.Pays L.amplitude L.δ τ i.val ((ell:ℝ)^k*‖iteratedFDeriv ℝ k source z‖)) := by
+        (‖v‖ ≤ 1 → rate.Pays L.amplitude L.δ τ i.val ((ell:ℝ)^k*‖iteratedFDeriv ℝ k source z‖))
+
+/-- The price precedes the finite truncation that determines the cut type. -/
+theorem exists_prepaid_projected_source_price_before_cuts {Index : Type*} (cuts : Index → Type*)
+    [∀ s, DecidableEq (cuts s)] (met : S ≃L[ℝ] StrongDual ℝ S)
+    (positive : ∀ v : S, v ≠ 0 → 0 < met v v) (rates : MixedInverseRates) (N : ℕ) :
+    ∃ fee : ℝ≥0, ∀ (s : Index) (L : Site) (book : ForcingSeedRate) (base : MixedStageRates) (τ : ℝ)
+      (grade depth : ℕ) (U V Z : Weight) (i : Fin 3) (cover : MixedPrimaryCover L U)
+      (stage : MixedStageInput (Cut := cuts s) (q := q) j β u L rates (book.stageRates base τ)
+        grade depth U V Z i cover), N ≤ grade+3+depth → ∀ a : Fin stage.count,
+        (stage.words a).ProjectedSourcePrice met L book τ i N fee := by
   obtain ⟨projectionFee,hfee,projection⟩ := exists_raw_metricKernelProjection_jet_price
     (κ := κ) (ι := ι) (q := q) (M := M) j β u met positive rates N
   let re : ℝ →L[ℝ] ℂ := (1/2 : ℂ) • Complex.ofRealCLM
@@ -1835,7 +1924,10 @@ theorem exists_prepaid_stage_projected_source_price {Cut : Type*} [DecidableEq C
   have feeEq : (fee:ℝ) = (‖re‖+‖im‖)*(2:ℝ)^N*projectionFee := by
     simp [fee,Real.coe_toNNReal _ hfee]
   refine ⟨fee,?_⟩
-  intro L book base τ grade depth U V Z i cover stage reserve a v D ell test source rate
+  intro s L book base τ grade depth U V Z i cover stage reserve a
+  let D := stage.words a
+  change D.ProjectedSourcePrice met L book τ i N fee
+  intro v ell test source rate
   let raw := MixedIntegerWord.Raw.forcingOrder (stage.geometry a) reserve
   let ev : (S →L[ℝ] S) →L[ℝ] S := ContinuousLinearMap.apply ℝ S v
   have evBound : ‖ev‖ ≤ ‖v‖ := by
@@ -1884,6 +1976,19 @@ theorem exists_prepaid_stage_projected_source_price {Cut : Type*} [DecidableEq C
       (mul_nonneg (pow_nonneg ell.property.le _) (norm_nonneg _))
       (bound.trans (mul_le_of_le_one_left (mul_nonneg fee.2 raw.seed_pos.le) unit))
 
+/-- Specialize the purchased tariff to one selected stage. -/
+theorem exists_prepaid_stage_projected_source_price {Cut : Type*} [DecidableEq Cut]
+    (met : S ≃L[ℝ] StrongDual ℝ S) (positive : ∀ v : S, v ≠ 0 → 0 < met v v)
+    (rates : MixedInverseRates) (N : ℕ) :
+    ∃ fee : ℝ≥0, ∀ (L : Site) (book : ForcingSeedRate) (base : MixedStageRates) (τ : ℝ)
+      (grade depth : ℕ) (U V Z : Weight) (i : Fin 3) (cover : MixedPrimaryCover L U)
+      (stage : MixedStageInput (Cut := Cut) (q := q) j β u L rates (book.stageRates base τ)
+        grade depth U V Z i cover), N ≤ grade+3+depth → ∀ a : Fin stage.count,
+        (stage.words a).ProjectedSourcePrice met L book τ i N fee := by
+  obtain ⟨fee,pay⟩ := exists_prepaid_projected_source_price_before_cuts
+    (κ := κ) (ι := ι) (q := q) (M := M) j β u (fun _ : Unit ↦ Cut) met positive rates N
+  exact ⟨fee,pay ()⟩
+
 end ProjectedTests
 end HermiteSource
 
@@ -1917,6 +2022,138 @@ local notation "dₘ" => nativeGridFeedbackDepth n r
 marked primary purchase and the three selected solves. The four weights
 pay the requested block order, and all three realized word lists retain
 their source and restoration prices on that very mesh. -/
+theorem PhysicalIterationStandard.exists_common_material_quartic_with_projected_source_prices
+    (std : PhysicalIterationStandard site.atlas site.center site.scale site.smallScale B metric Fstar σ r p)
+    (met : S ≃L[ℝ] StrongDual ℝ S) (positive : ∀ v : S, v ≠ 0 → 0 < met v v)
+    (T : SchwartzMap X ℂ →L[ℝ] SchwartzMap X ℂ) (R : ℝ) (hR : 1 ≤ R) (outOrder : ℕ)
+    (same : site.amplitude = p.amplitude) (exp : (B r).ε = blockExponent r/2048)
+    (carried : ∀ a, tsupport (site.atlas.part a) ⊆ site.window a)
+    (x : Fin N → ℝ) (radius : ∀ t, (spatial (rule.node t):ℝ) = Real.sqrt (site.amplitude^(x t)))
+    (membership : ∀ t, coordinate (rule.node t) ∈ menu.parameters)
+    (sizes : ∀ t, (spatial (rule.node t):ℝ) ∈ menu.kernelWidth)
+    (factors : ∀ t, |factor (rule.node t)| ≤ 1) (frequency : ∀ t, ‖ξ (rule.node t)‖ ≤ freq) :
+    ∃ K demand : ℕ, ∃ C : ℝ, ∃ fees : Fin 3 → ℝ≥0, 0 ≤ C ∧
+      let top := max m demand
+      let order := quarticFeedbackOrder top dₘ
+      let cutFee := menu.cutoffPrice (order+1)
+      let shapeFee := menu.gaussianSumPrice (order+1)
+      let bills := cost.withFixedMomentGaussian site.atlas winₘ r top N cutFee shapeFee freq
+      let atlasFees := bills.physicalAtlasPrices site.atlas site.window site.closed site.inside r top
+      let params := pricedGridParameters (κ := Key) (q := q) j β u site.atlas winₘ r top raw bills
+      let rates := prepaidGridRates (κ := Key) (ι := ι) (q := q) (M := M)
+        j β u r top dₘ buffered atlasFees (nativeGridCountRate ι n) params
+      ∀ (K₀ E₀ : ℝ) (primary : SampledPrimaryCosts cellsₘ rule.indexMass id marksₘ wₘ Lₘ top dₘ K₀ E₀),
+      let U := (primary.components cellsₘ rule.indexMass id marksₘ wₘ).selected
+      let cover := fixedGaussianMaterial_primaryCover site materialₘ rule other oldWave primary
+      site.amplitude ≤ commonMaterialGridCap (κ := Key) (q := q) j β u inverse kernel bills site.atlas winₘ r top →
+      site.exponent = blockExponent r+2*params.β →
+      (∀ t, x t = blockExponent r ∨ x t = blockExponent r+2*params.β) →
+      ∀ block : TransferBlock,
+      let total := earlyMixedTotals (κ := Key) (q := q) j β u site.atlas winₘ top dₘ buffered rates N K₀ E₀
+      (4*total.1 ≤ block.velocityPrice ∧ 4*total.2+2^m*(10*total.1^2) ≤ block.comparisonPrice) →
+      ∃ b : Pos, (b:ℝ) = physicalGridSpacing site.amplitude p.width (B r).ε params.detLoss
+        (commonMaterialMeshFraction j β u inverse kernel bills site.atlas) ∧
+      ∀ o : ι → X, ∃ box : Finset (Fin n → ℤ), ∃ stencil : ∀ a z, z ∈ tsupport (site.atlas.part a) →
+        gridCardinalStencil (nativeChart (site.chart a) (o a) b z) ⊆ box,
+      (∀ z, ((physicalGridPartition site.atlas site.center site.scale o b box stencil).fintsupport z).card ≤ Fintype.card ι*2^n) ∧
+      (∀ i : Fin 3, PhysicalGridSelectedPurchase (q := q) Lₘ o b box j β u (inverse i) (kernel i)
+        (quarticFeedbackSourceOrder top dₘ i) (site.amplitude^params.detLoss) (bills.det i) stencil) ∧
+      let Cuts := (Finset.univ ×ˢ box : Finset (ι × (Fin n → ℤ)))
+      let stage := fun (i : Fin 3) (V Z : MixedPhysicalWeight Key n M) ↦
+        MixedStageInput (Cut := Cuts) (q := q) j β u Lₘ (buffered i) (rates i) (quarticFeedbackBase top dₘ i) dₘ U V Z i cover
+      let paid := fun (i : Fin 3) (V Z : MixedPhysicalWeight Key n M) (s : stage i V Z) ↦
+        ∀ a, let W := s.words a; let cut := (s.cut a).val
+          W.source = cut.1 ∧ W.outerBody = physicalGridSourceBody site.atlas site.center site.scale o b cut.1 cut.2 ∧
+          0 < W.seed ∧ IntegerReturnInput W.domain W.samples W.outerBody (Real.sqrt (site.amplitude^W.exponent))
+            demand W.seed W.forcing ∧
+          W.seed ≤ ((rates i).seed:ℝ)*site.amplitude^(-(rates i).seedLoss)*(Lₘ).δ^(-3*(i.val:ℝ)/2) ∧
+          W.RestoredGridHermiteJets T R outOrder K demand C Lₘ o b cut.2 ∧
+          W.RestoredFixedGridHermiteJets T R outOrder K demand C Lₘ o b cut.2 ∧
+          W.ProjectedSourcePrice met Lₘ
+            ((prepaidGridBook (κ := Key) (ι := ι) (q := q) (M := M) j β u top dₘ buffered
+              atlasFees (nativeGridCountRate ι n)).1 i) (params.β+params.η) i demand (fees i)
+      let result : Prop := ∃ s : stage 0 U U, MaterialGridReturn j β u site φₘ λₘ r top raw bills box U cover s ∧
+        ∃ t : stage 1 (s.output j β u) U, MaterialGridReturn j β u site φₘ λₘ r top raw bills box U cover t ∧
+        ∃ v : stage 2 (s.output j β u) (t.output j β u), MaterialGridReturn j β u site φₘ λₘ r top raw bills box U cover v ∧
+          paid 0 U U s ∧ paid 1 (s.output j β u) U t ∧ paid 2 (s.output j β u) (t.output j β u) v ∧
+          let pack := QuarticPacketFamily.ofWeights ![U.weight,(s.output j β u).weight,(t.output j β u).weight,(v.output j β u).weight]
+          pack.field 0 = (rule.weightField (FixedGaussianMaterial.family materialₘ) wₘ).field ∧ pack.mean 2 = 0 ∧
+          ∀ a z, z ∈ (Lₘ).obs a → Nonempty (QuarticPacketPrices pack (Lₘ).demand (Lₘ).reference
+            ((Lₘ).chart a) z block m (Real.sqrt site.amplitude) (Lₘ).σ site.amplitude (Lₘ).δ)
+      (CommonGridFourthSourceStages (q := q) j β u inverse kernel bills site φₘ λₘ r top o b box U cover → result) ∧
+      (CommonGridPrimitiveStages (q := q) j β u inverse kernel bills site φₘ λₘ r top o b box U cover → result) := by
+  obtain ⟨K,demand,C,hC,restore⟩ := exists_material_grid_return_restored_jets
+    (κ := Key) (ι := ι) (q := q) (M := M) j β u T R hR outOrder
+  let cuts := fun box : Finset (Fin n → ℤ) ↦ ↥(Finset.univ ×ˢ box : Finset (ι × (Fin n → ℤ)))
+  letI cutEq : ∀ box, DecidableEq (cuts box) := fun box ↦
+    inferInstanceAs (DecidableEq ↥(Finset.univ ×ˢ box : Finset (ι × (Fin n → ℤ))))
+  choose fees pay using fun i : Fin 3 ↦ exists_prepaid_projected_source_price_before_cuts
+    (κ := Key) (ι := ι) (q := q) (M := M) j β u cuts met positive (buffered i) demand
+  refine ⟨K,demand,C,fees,hC,?_⟩
+  intro top order cutFee shapeFee bills atlasFees params rates K₀ E₀ primary U cover cap width bands block total budget
+  have bound := commonMaterialGridCap_spec (κ := Key) (q := q) j β u inverse kernel bills site.atlas winₘ r top
+  have fourth := commonMaterialGridCap_fourth_price (κ := Key) (q := q)
+    j β u inverse kernel bills site.atlas winₘ r top site.positive cap
+  obtain ⟨b,equal,small,fit,chooseBox⟩ := std.exists_common_material_grid j β u inverse kernel bills Lₘ top same exp cap
+  refine ⟨b,equal,?_⟩
+  intro o
+  obtain ⟨box,stencil,purchase⟩ := chooseBox o
+  refine ⟨box,stencil,(physicalGridPartition_spec site.atlas site.center site.scale o b box stencil).2.2.1,purchase,?_⟩
+  intro Cuts stage paid result
+  have build (V Z : MixedPhysicalWeight Key n M) (i : Fin 3)
+      (data : CommonGridMaterialData (q := q) j β u inverse kernel bills site φₘ λₘ r top o b box U cover V Z i) :=
+    data.install j β u inverse kernel bills site φₘ λₘ r top o b box U cover V Z i stencil (purchase i)
+  have words (i : Fin 3) (V Z : MixedPhysicalWeight Key n M) (s : stage i V Z)
+      (geometry : ∀ a, (s.words a).source = (s.cut a).val.1 ∧ (s.words a).outerBody =
+        physicalGridSourceBody site.atlas site.center site.scale o b (s.cut a).val.1 (s.cut a).val.2)
+      (seeds : ∀ a, let W := s.words a; 0 < W.seed ∧
+        IntegerReturnInput W.domain W.samples W.outerBody (Real.sqrt (site.amplitude^W.exponent)) demand W.seed W.forcing ∧
+        W.seed ≤ ((rates i).seed:ℝ)*site.amplitude^(-(rates i).seedLoss)*(Lₘ).δ^(-3*(i.val:ℝ)/2)) : paid i V Z s := by
+    intro a W cut
+    refine ⟨(geometry a).1,(geometry a).2,(seeds a).1,(seeds a).2.1,(seeds a).2.2,?_⟩
+    have reserved : demand ≤ quarticFeedbackSourceOrder top dₘ i := by
+      have low : demand ≤ top := Nat.le_max_right m demand
+      have grade := quarticFeedbackBase_ge top dₘ i
+      unfold quarticFeedbackSourceOrder
+      omega
+    let rawWord := MixedIntegerWord.Raw.forcingOrder (s.geometry a) reserved
+    refine ⟨?_,?_,?_⟩
+    · intro ell shift ξ' B' e hm he hei c d p' q' Lre Lim P Q jp jq radius' price'
+      let f := integerReturnInput_rescaledSchwartz rawWord.openDomain rawWord.sample rawWord.compact rawWord.sampledBody
+        rawWord.seed_pos.le rawWord.input Lre Lim jp jq c d
+      exact ⟨f.1,f.2,restore shift ξ' B' e hm he hei Lₘ U V Z cover i top dₘ (buffered i) (rates i)
+        box s o b geometry a reserved c d p' q' Lre Lim P Q jp jq⟩
+    · intro ell shift ξ' B' e hm he hei c d u₀ v₀ Lre Lim radius' price'
+      let f := integerReturnInput_fixed_rescaledSchwartz rawWord.openDomain rawWord.sample rawWord.compact
+        rawWord.sampledBody rawWord.seed_pos.le rawWord.input u₀ v₀ Lre Lim c d
+      exact ⟨f.1,f.2,restore shift ξ' B' e hm he hei Lₘ U V Z cover i top dₘ (buffered i) (rates i)
+        box s o b geometry a reserved c d (fun _ ↦ u₀) (fun _ ↦ v₀) Lre Lim ‖u₀‖ ‖v₀‖
+        (ForcingJet.const u₀) (ForcingJet.const v₀)⟩
+    · let book := prepaidGridBook (κ := Key) (ι := ι) (q := q) (M := M)
+        j β u top dₘ buffered atlasFees (nativeGridCountRate ι n)
+      exact pay i box Lₘ (book.1 i) (prepaidGridBase r atlasFees (nativeGridCountRate ι n) i)
+        (params.β+params.η) (quarticFeedbackBase top dₘ i) dₘ U V Z i cover s reserved a
+  have assemble (data : CommonGridFourthSourceStages (q := q) j β u inverse kernel bills site φₘ λₘ r top o b box U cover) :
+      result := by
+    obtain ⟨s,hs,t,ht,v,hv,gs,gt,gv,first,zero,ss,st,sv,prices⟩ :=
+      exists_fixedMoment_selected_quartic_at_reserved_order_with_geometry (q := q)
+        (j := j) (β := β) (basis := u) (r := r) (m := m) (demand := demand)
+        (rawRates := raw) (o := o) (b := b) (box := box) (base := site) (D := materialₘ) (rule := rule)
+        (other := other) (oldWave := oldWave) (cut₀ := cutFee) (shape₀ := shapeFee) (freq₀ := freq)
+        (rawFee := cost) (reserved := primary) stencil small fit width (cap.trans bound.2.2.2)
+        carried x radius bands
+        (fun t ↦ menu.material_profile site (origin (rule.node t)) (center (rule.node t)) (ξ (rule.node t))
+          (spatial (rule.node t)) (target (rule.node t)) (windows (rule.node t)) (order+1)
+          (coordinate (rule.node t)) (membership t) (sizes t) (factor (rule.node t)) (factors t))
+        frequency (build _ _ _ data.first) data.secondWords (fun s t hs ht zero priced regular ↦
+          (data.third s t hs ht zero (fun a z hz ↦ by
+            obtain ⟨O,op,hit,inChart,jet⟩ := priced a z hz
+            exact ⟨O,op,hit,inChart,jet.increase fourth⟩) regular).map (build _ _ _)) block budget
+    exact ⟨s,hs,t,ht,v,hv,words _ _ _ s gs ss,words _ _ _ t gt st,words _ _ _ v gv sv,first,zero,prices⟩
+  refine ⟨assemble,fun data ↦ assemble ⟨data.first,?_,fun s t hs ht _ _ _ ↦ data.third s t hs ht⟩⟩
+  exact fun s hs ↦ (build _ _ _ (data.second s hs).some).word
+
+/-- Keep the original restoration outputs of the purchased three-stage history. -/
 theorem PhysicalIterationStandard.exists_common_material_quartic_with_fixed_restored_jets
     (std : PhysicalIterationStandard site.atlas site.center site.scale site.smallScale B metric Fstar σ r p)
     (T : SchwartzMap X ℂ →L[ℝ] SchwartzMap X ℂ) (R : ℝ) (hR : 1 ≤ R) (outOrder : ℕ)
@@ -1973,67 +2210,35 @@ theorem PhysicalIterationStandard.exists_common_material_quartic_with_fixed_rest
             ((Lₘ).chart a) z block m (Real.sqrt site.amplitude) (Lₘ).σ site.amplitude (Lₘ).δ)
       (CommonGridFourthSourceStages (q := q) j β u inverse kernel bills site φₘ λₘ r top o b box U cover → result) ∧
       (CommonGridPrimitiveStages (q := q) j β u inverse kernel bills site φₘ λₘ r top o b box U cover → result) := by
-  obtain ⟨K,demand,C,hC,restore⟩ := exists_material_grid_return_restored_jets
-    (κ := Key) (ι := ι) (q := q) (M := M) j β u T R hR outOrder
+  let sto := (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv
+  have hsto : ∀ v : S, v ≠ 0 → 0 < sto v v := fun _ hv ↦ real_inner_self_pos.mpr hv
+  obtain ⟨K,demand,C,_fees,hC,stages⟩ :=
+    PhysicalIterationStandard.exists_common_material_quartic_with_projected_source_prices (q := q)
+      (j := j) (β := β) (u := u) (inverse := inverse) (kernel := kernel) (cost := cost)
+      (m := m) (menu := menu) (site := site) (origin := origin) (center := center) (ξ := ξ)
+      (spatial := spatial) (target := target) (windows := windows) (coordinate := coordinate)
+      (factor := factor) (rule := rule) (other := other) (oldWave := oldWave) (freq := freq)
+      std sto hsto T R hR outOrder same exp carried x radius membership sizes factors frequency
   refine ⟨K,demand,C,hC,?_⟩
   intro top order cutFee shapeFee bills atlasFees params rates K₀ E₀ primary U cover cap width bands block total budget
-  have bound := commonMaterialGridCap_spec (κ := Key) (q := q) j β u inverse kernel bills site.atlas winₘ r top
-  have fourth := commonMaterialGridCap_fourth_price (κ := Key) (q := q)
-    j β u inverse kernel bills site.atlas winₘ r top site.positive cap
-  obtain ⟨b,equal,small,fit,chooseBox⟩ := std.exists_common_material_grid j β u inverse kernel bills Lₘ top same exp cap
+  obtain ⟨b,equal,boxes⟩ := stages K₀ E₀ primary cap width bands block budget
   refine ⟨b,equal,?_⟩
   intro o
-  obtain ⟨box,stencil,purchase⟩ := chooseBox o
-  refine ⟨box,stencil,(physicalGridPartition_spec site.atlas site.center site.scale o b box stencil).2.2.1,purchase,?_⟩
+  obtain ⟨box,stencil,count,purchase,fourth,full⟩ := boxes o
+  refine ⟨box,stencil,count,purchase,?_⟩
   intro Cuts stage paid result
-  have build (V Z : MixedPhysicalWeight Key n M) (i : Fin 3)
-      (data : CommonGridMaterialData (q := q) j β u inverse kernel bills site φₘ λₘ r top o b box U cover V Z i) :=
-    data.install j β u inverse kernel bills site φₘ λₘ r top o b box U cover V Z i stencil (purchase i)
-  have words (i : Fin 3) (V Z : MixedPhysicalWeight Key n M) (s : stage i V Z)
-      (geometry : ∀ a, (s.words a).source = (s.cut a).val.1 ∧ (s.words a).outerBody =
-        physicalGridSourceBody site.atlas site.center site.scale o b (s.cut a).val.1 (s.cut a).val.2)
-      (seeds : ∀ a, let W := s.words a; 0 < W.seed ∧
-        IntegerReturnInput W.domain W.samples W.outerBody (Real.sqrt (site.amplitude^W.exponent)) demand W.seed W.forcing ∧
-        W.seed ≤ ((rates i).seed:ℝ)*site.amplitude^(-(rates i).seedLoss)*(Lₘ).δ^(-3*(i.val:ℝ)/2)) : paid i V Z s := by
-    intro a W cut
-    refine ⟨(geometry a).1,(geometry a).2,(seeds a).1,(seeds a).2.1,(seeds a).2.2,?_⟩
-    have reserved : demand ≤ quarticFeedbackSourceOrder top dₘ i := by
-      have low : demand ≤ top := Nat.le_max_right m demand
-      have grade := quarticFeedbackBase_ge top dₘ i
-      unfold quarticFeedbackSourceOrder
-      omega
-    let rawWord := MixedIntegerWord.Raw.forcingOrder (s.geometry a) reserved
-    constructor
-    · intro ell shift ξ' B' e hm he hei c d p' q' Lre Lim P Q jp jq radius' price'
-      let f := integerReturnInput_rescaledSchwartz rawWord.openDomain rawWord.sample rawWord.compact rawWord.sampledBody
-        rawWord.seed_pos.le rawWord.input Lre Lim jp jq c d
-      exact ⟨f.1,f.2,restore shift ξ' B' e hm he hei Lₘ U V Z cover i top dₘ (buffered i) (rates i)
-        box s o b geometry a reserved c d p' q' Lre Lim P Q jp jq⟩
-    · intro ell shift ξ' B' e hm he hei c d u₀ v₀ Lre Lim radius' price'
-      let f := integerReturnInput_fixed_rescaledSchwartz rawWord.openDomain rawWord.sample rawWord.compact
-        rawWord.sampledBody rawWord.seed_pos.le rawWord.input u₀ v₀ Lre Lim c d
-      exact ⟨f.1,f.2,restore shift ξ' B' e hm he hei Lₘ U V Z cover i top dₘ (buffered i) (rates i)
-        box s o b geometry a reserved c d (fun _ ↦ u₀) (fun _ ↦ v₀) Lre Lim ‖u₀‖ ‖v₀‖
-        (ForcingJet.const u₀) (ForcingJet.const v₀)⟩
-  have assemble (data : CommonGridFourthSourceStages (q := q) j β u inverse kernel bills site φₘ λₘ r top o b box U cover) :
-      result := by
-    obtain ⟨s,hs,t,ht,v,hv,gs,gt,gv,first,zero,ss,st,sv,prices⟩ :=
-      exists_fixedMoment_selected_quartic_at_reserved_order_with_geometry (q := q)
-        (j := j) (β := β) (basis := u) (r := r) (m := m) (demand := demand)
-        (rawRates := raw) (o := o) (b := b) (box := box) (base := site) (D := materialₘ) (rule := rule)
-        (other := other) (oldWave := oldWave) (cut₀ := cutFee) (shape₀ := shapeFee) (freq₀ := freq)
-        (rawFee := cost) (reserved := primary) stencil small fit width (cap.trans bound.2.2.2)
-        carried x radius bands
-        (fun t ↦ menu.material_profile site (origin (rule.node t)) (center (rule.node t)) (ξ (rule.node t))
-          (spatial (rule.node t)) (target (rule.node t)) (windows (rule.node t)) (order+1)
-          (coordinate (rule.node t)) (membership t) (sizes t) (factor (rule.node t)) (factors t))
-        frequency (build _ _ _ data.first) data.secondWords (fun s t hs ht zero priced regular ↦
-          (data.third s t hs ht zero (fun a z hz ↦ by
-            obtain ⟨O,op,hit,inChart,jet⟩ := priced a z hz
-            exact ⟨O,op,hit,inChart,jet.increase fourth⟩) regular).map (build _ _ _)) block budget
-    exact ⟨s,hs,t,ht,v,hv,words _ _ _ s gs ss,words _ _ _ t gt st,words _ _ _ v gv sv,first,zero,prices⟩
-  refine ⟨assemble,fun data ↦ assemble ⟨data.first,?_,fun s t hs ht _ _ _ ↦ data.third s t hs ht⟩⟩
-  exact fun s hs ↦ (build _ _ _ (data.second s hs).some).word
+  have withoutProjection {A B C D E P Q H : Prop} :
+      A ∧ B ∧ C ∧ D ∧ E ∧ P ∧ Q ∧ H → A ∧ B ∧ C ∧ D ∧ E ∧ P ∧ Q :=
+    fun ⟨a,b,c,d,e,p,q',_⟩ ↦ ⟨a,b,c,d,e,p,q'⟩
+  constructor
+  · intro data
+    obtain ⟨s,hs,t,ht,v,hv,ws,wt,wv,prices⟩ := fourth data
+    exact ⟨s,hs,t,ht,v,hv,fun a ↦ withoutProjection (ws a),fun a ↦ withoutProjection (wt a),
+      fun a ↦ withoutProjection (wv a),prices⟩
+  · intro data
+    obtain ⟨s,hs,t,ht,v,hv,ws,wt,wv,prices⟩ := full data
+    exact ⟨s,hs,t,ht,v,hv,fun a ↦ withoutProjection (ws a),fun a ↦ withoutProjection (wt a),
+      fun a ↦ withoutProjection (wv a),prices⟩
 
 /-- Project the variable-test estimates of the complete purchase while
 retaining the same grid and selected three-stage history. -/
@@ -2141,7 +2346,11 @@ end ReservedMaterialQuartic
 #print axioms exists_raw_metricProjectedTests_of_row_value
 #print axioms exists_raw_metricProjectedTests_of_rates
 #print axioms exists_raw_metricKernelProjection_jet_price
+#print axioms exists_metricKernelProjection_field_jet_price
 #print axioms exists_prepaid_stage_projected_source_price
+#print axioms exists_prepaid_projected_source_price_before_cuts
+#print axioms PhysicalIterationStandard.exists_common_material_quartic_with_projected_source_prices
+#print axioms CommonGridPrimitiveStages.exists_history_with_purchased_rows
 #print axioms exists_stage_metricProjectedTests
 #print axioms exists_uniform_stage_metricProjectedTests
 #print axioms exists_grid_word_untransport_L2_price
