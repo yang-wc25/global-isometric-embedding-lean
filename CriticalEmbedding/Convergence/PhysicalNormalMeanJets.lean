@@ -149,6 +149,40 @@ theorem exists_physical_metric_menu_projection_price {T H : Type*} [NormedAddCom
   exact (buy h center s v Ω Z chosen (physicalMaterialShapeRow j μ G frame strength)
     scale opened inside maps samples same geo.onto geo.rowSmooth rows sections).budget.2
 
+/-- One nonnegative projection price is fixed for the whole physical metric menu. -/
+def physicalMetricMenuProjectionPrice {k : ℕ} {T H : Type*} [NormedAddCommGroup T]
+    [InnerProductSpace ℝ T] [FiniteDimensional ℝ T] [Fintype H]
+    (j : T ≃ₗ[ℝ] SymmetricSquare X) (N : ℕ) (R₀ : ℝ≥0) (R_B : ℝ)
+    (U K : H → Set X) (openU : ∀ h, IsOpen (U h)) (compact : ∀ h, IsCompact (K h))
+    (body : ∀ h, K h ⊆ U h) (met : H → X → T ≃L[ℝ] StrongDual ℝ T)
+    (smooth : ∀ h, ContDiffOn ℝ ∞ (fun x ↦ (met h x).toContinuousLinearMap) (U h))
+    (positive : ∀ h x, x ∈ U h → ∀ t : T, t ≠ 0 → 0 < met h x t t) : ℝ≥0 :=
+  let purchase := exists_physical_metric_menu_projection_price (k := k) j N R₀ R_B R₀.2
+    U K openU compact body met smooth positive
+  ⟨purchase.choose,purchase.choose_spec.1⟩
+
+theorem physicalMetricMenuProjectionPrice_spec {T H : Type*} [NormedAddCommGroup T]
+    [InnerProductSpace ℝ T] [FiniteDimensional ℝ T] [Fintype H]
+    (j : T ≃ₗ[ℝ] SymmetricSquare X) (N : ℕ) (R₀ : ℝ≥0) (R_B : ℝ)
+    (U K : H → Set X) (openU : ∀ h, IsOpen (U h)) (compact : ∀ h, IsCompact (K h))
+    (body : ∀ h, K h ⊆ U h) (met : H → X → T ≃L[ℝ] StrongDual ℝ T)
+    (smooth : ∀ h, ContDiffOn ℝ ∞ (fun x ↦ (met h x).toContinuousLinearMap) (U h))
+    (positive : ∀ h x, x ∈ U h → ∀ t : T, t ≠ 0 → 0 < met h x t t)
+    (h : H) (center : X) (s v : Pos) (Ω Z : Set X) (chosen : X → T ≃L[ℝ] StrongDual ℝ T)
+    (μ Δ cG G₀ F₀ E₀ : ℝ) (G : X → Y) (frame : X → V →L[ℝ] Y) (strength : X → V →L[ℝ] V)
+    (scale : (v:ℝ)*(s:ℝ) ≤ 1) (opened : IsOpen Ω) (inside : Z ⊆ Ω)
+    (maps : MapsTo (fun x ↦ center+(s:ℝ) • x) Ω (U h))
+    (samples : MapsTo (fun x ↦ center+(s:ℝ) • x) Z (K h))
+    (same : EqOn (fun x ↦ (chosen x).toContinuousLinearMap)
+      (fun x ↦ (met h (center+(s:ℝ) • x)).toContinuousLinearMap) Ω)
+    (cap : Δ ≤ 1) (geo : PhysicalSourceRowGeometry j μ G frame strength Ω Z v Δ N cG G₀ R₀ R_B F₀ E₀) :
+    WeightedJetBound N v Z (fun x ↦ metricKernelProjection (chosen x)
+      (physicalMaterialShapeRow j μ G frame strength x))
+      (physicalMetricMenuProjectionPrice (k := k) j N R₀ R_B U K openU compact body met smooth positive : ℝ) :=
+  (exists_physical_metric_menu_projection_price (k := k) j N R₀ R_B R₀.2
+    U K openU compact body met smooth positive).choose_spec.2
+    h center s v Ω Z chosen μ Δ cG G₀ F₀ E₀ G frame strength scale opened inside maps samples same cap geo
+
 /-- The price for a fixed number of normal rows is chosen before the width,
 sampling set and chart of the physical mean are specified. -/
 def physicalRieszProjectionPrice {k : ℕ} {T : Type*} [NormedAddCommGroup T]
@@ -929,6 +963,8 @@ theorem materialGridMeanJets_of_normalSources (i : Fin 3) {count : ℕ} (means :
 
 end Grid
 
+#print axioms physicalMetricMenuProjectionPrice
+#print axioms physicalMetricMenuProjectionPrice_spec
 #print axioms RealizedNormalMean.rowPartChart_annihilates
 #print axioms RealizedNormalMean.rowPartChart_position
 #print axioms RealizedNormalMean.rowPart_signedForm_jets
