@@ -74,7 +74,8 @@ theorem energySphereReading_onto (row : OldLine n → Module.Dual ℝ W) (l : V)
   refine ⟨⟨K,tangent⟩,?_⟩
   apply LinearMap.ext
   intro w
-  change (∑ i,row i w * inner ℝ l (K i (r i)))=h w
+  change scalarIncidenceVariation row l r K w = h w
+  rw [scalarIncidenceVariation_apply]
   exact (Finset.sum_congr rfl fun i _ => congrArg (fun u : ℝ => row i w*u) (he i)).trans (hd w)
 
 /-- After retaining the entire first system, distinct left lines still pay
@@ -149,7 +150,8 @@ theorem energySphere_retained_mixed (row dr : OldLine n → Module.Dual ℝ W) (
   have hold : F tangent=0 := by
     apply LinearMap.ext
     intro w
-    change (∑ i,row i w * inner ℝ l (J i (integerEnergyValue A θ i)))=0
+    change scalarIncidenceVariation row l (integerEnergyValue A θ) J w = 0
+    rw [scalarIncidenceVariation_apply]
     simp only [first,inner_zero_right,mul_zero,Finset.sum_const_zero]
   refine ⟨⟨tangent,hold⟩,?_⟩
   apply LinearMap.ext
@@ -180,6 +182,8 @@ theorem retained_nonpolar_coefficient_onto (row : OldLine n → Module.Dual ℝ 
   have held : F tangent=0 := by
     apply LinearMap.ext
     intro w
+    change scalarIncidenceVariation row l r K w = 0
+    rw [scalarIncidenceVariation_apply]
     exact zero w
   exact ⟨⟨tangent,held⟩,atJ⟩
 
@@ -194,7 +198,7 @@ theorem retained_energySphere_paths (R : OldLine n → ℝ) (hR : ∀ i,0<R i)
   let path (t : ℝ) (i : OldLine n) : FourEnergy →ₗ[ℝ] V := coefficientSpherePath (R i) (B i) (H.val i) t
   refine ⟨path,funext (fun i => coefficientSpherePath_zero (hR i) (B i) (H.val i)),?_,?_,?_⟩
   · intro t i
-    exact coefficientSpherePath_energy (hR i) (B i) (H.val i) (energy i) (H.property i (Finset.mem_univ i)) t
+    exact coefficientSpherePath_energy (hR i) (B i) (H.val i) (energy i) (H.property i (Set.mem_univ i)) t
   · intro i r
     exact coefficientSpherePath_contDiff_apply (hR i) (B i) (H.val i) r ∞
   · intro i r
@@ -232,6 +236,83 @@ variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : F
     (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
   (lo hi ε δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
 
+private abbrev retainedReadingBounds {n : ℕ} (V : Type*) [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    (A : Matrix (OldLine n) (Fin (n/20)) ℤ)
+    (R₀ R₁ : OldLine n → Module.Dual ℝ (Fin (2*n-1) → ℝ))
+    (θ₀ θ₁ : Fin (n/20) → Real.Angle)
+    (directionRow : (Fin (n/20) → ℝ) → OldLine n → Module.Dual ℝ (Fin (2*n-1) → ℝ)) : Prop :=
+  ∀ B : OldLine n → FourEnergy →ₗ[ℝ] V, (∀ i, 3 ≤ Module.finrank ℝ (B i).range) →
+    let F (l : V) : sphereCoefficientTangents B →ₗ[ℝ] Module.Dual ℝ (Fin (2*n-1) → ℝ) :=
+      energySphereReading B R₀ l (integerEnergyValue A θ₀)
+    let G (l : V) : sphereCoefficientTangents B →ₗ[ℝ] Module.Dual ℝ (Fin (2*n-1) → ℝ) :=
+      energySphereReading B R₁ l (integerEnergyValue A θ₁)
+    (∀ l l' : V, l ≠ 0 → l' ∉ Submodule.span ℝ {l} → Surjective ((G l').domRestrict (F l).ker)) ∧
+    (θ₀ ≠ θ₁ → ∀ l : V, l ≠ 0 → 2*(n/20)+8 < Module.finrank ℝ ((G l).domRestrict (F l).ker).range) ∧
+    ∀ «ω» : Fin (n/20) → ℝ, «ω» ≠ 0 → ∀ l dl : V, l ≠ 0 →
+      let dr (i : OldLine n) := directionRow «ω» i
+      Surjective ((energySphereMixed B A R₀ dr l dl θ₀ «ω»).domRestrict (F l).ker)
+
+private theorem retained_root_variations_core {n : ℕ} {V : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    (A : Matrix (OldLine n) (Fin (n/20)) ℤ) (tests : ElectedOldRowTests n A)
+    (R₀ R₁ : OldLine n → Module.Dual ℝ (Fin (2*n-1) → ℝ))
+    (θ₀ θ₁ : Fin (n/20) → Real.Angle)
+    (sp₀ : ∀ S : Finset (OldLine n), (31*n+9)/10 ≤ S.card →
+      Submodule.span ℝ (range fun i : S => R₀ i.val) = ⊤)
+    (sp₁ : ∀ S : Finset (OldLine n), (31*n+9)/10 ≤ S.card →
+      Submodule.span ℝ (range fun i : S => R₁ i.val) = ⊤)
+    (ang₀ : ∀ «ω» : Fin (n/20) → ℝ, «ω» ≠ 0 →
+      Submodule.span ℝ (range fun i : varyingTorusRows A «ω» => R₀ i.val) = ⊤)
+    (small : ∀ S : Finset (OldLine n), S.card = 7*n/5 →
+      2*(n/20)+8 < Module.finrank ℝ (Stress.markedRowSpan R₁ S))
+    (directionRow : (Fin (n/20) → ℝ) → OldLine n → Module.Dual ℝ (Fin (2*n-1) → ℝ)) :
+    retainedReadingBounds V A R₀ R₁ θ₀ θ₁ directionRow := by
+  intro B rank F G
+  have count : (31*n+9)/10 ≤ (Finset.univ : Finset (OldLine n)).card := by
+    simp only [Finset.card_univ, OldLine, Fintype.card_sum, Fintype.card_fin]
+    omega
+  have detect₀ (u : Fin (2*n-1) → ℝ) (h : ∀ i, R₀ i u = 0) : u = 0 :=
+    detect_of_span R₀ Finset.univ (sp₀ Finset.univ count) u (fun i => h i.val)
+  have detect₁ (u : Fin (2*n-1) → ℝ) (h : ∀ i, R₁ i u = 0) : u = 0 :=
+    detect_of_span R₁ Finset.univ (sp₁ Finset.univ count) u (fun i => h i.val)
+  obtain ⟨h1, h2⟩ := energySphere_retained_two B A tests θ₀ θ₁ R₀ R₁ detect₀ detect₁ rank
+  refine ⟨h1, ?_, ?_⟩
+  · intro ne l hl
+    obtain ⟨S, hc, hpay⟩ := h2 ne
+    exact (small S hc).trans_le (Submodule.finrank_mono (hpay l hl))
+  · intro «ω» hdirection l dl hl dr
+    exact energySphere_retained_mixed B A R₀ dr l dl hl θ₀ «ω» (ang₀ «ω» hdirection) rank
+
+include g in
+private theorem retained_frame_at (κ : ℝ)
+    (frames : NativeOptionalFramesOn (I := Iₘ) (M := M) (n := n)
+      (pos := pos) (Nmin := Nmin) (code := code) D raw z sf ds b m ρ θ d g lo hi δ C ε κ)
+    (x : M) (pulse : Icc lo hi) (v : Fin (n/20) → ℝ) :
+    let y : Host := (extChartAt Iₘ x x,v,pulse.val)
+    let H := nativeIntegerHeldChart (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) b x D raw z m ρ θ d ds δ C ε
+    ∃ fr : Fin (2*n-1) → Host → StressCoordinateModel n,
+      (∃ U : Set Host, IsOpen U ∧ y∈U ∧ (∀ j, ContDiffOn ℝ ∞ (fr j) U) ∧
+        (∀ s∈U, LinearIndependent ℝ (fun j => fr j s) ∧
+          Submodule.span ℝ (range fun j => fr j s) = (H s).toLinearMap.ker) ∧
+        ∀ i, ContDiffOn ℝ ∞ (frameOptionalRow (I := Iₘ) (M := M) (n := n)
+          (pos := pos) (Nmin := Nmin) D raw z sf ds b x fr i) U) ∧
+      let R (i : OldLine n) : Module.Dual ℝ FC := (frameOptionalRow (I := Iₘ) (M := M) (n := n)
+        (pos := pos) (Nmin := Nmin) D raw z sf ds b x fr i y).toLinearMap
+      (∀ S : Finset (OldLine n), (31*n+9)/10 ≤ S.card →
+        Submodule.span ℝ (range fun i : S => R i.val) = ⊤) ∧
+      (∀ «ω» : Fin (n/20) → ℝ, «ω» ≠ 0 →
+        Submodule.span ℝ (range fun i : varyingTorusRows z.oldRows «ω» => R i.val) = ⊤) ∧
+      (∀ S : Finset (OldLine n), S.card = 7*n/5 →
+        2*(n/20)+8 < Module.finrank ℝ (Stress.markedRowSpan R S)) := by
+  intro y H
+  obtain ⟨U,hU,hy,_,fr,sm,ker,rows,_,span,angles,_,small⟩ :=
+    frames x x (mem_extChartAt_source (I := Iₘ) x) v pulse
+  refine ⟨fr,⟨U,hU,hy,sm,ker,rows⟩,?_⟩
+  intro R
+  exact ⟨span,angles,small⟩
+
 include g in
 /-- These bounds are on the tangent to the first incidence itself. The
 same two material frames are used for all independent sphere centers, and
@@ -254,36 +335,20 @@ theorem NativeOptionalFramesOn.retained_root_variations (hn : 100≤n) (κ : ℝ
       let R₁ := row f₁ w
       let θ₀ : Fin (n/20) → Real.Angle := fun j => (v j : Real.Angle)
       let θ₁ : Fin (n/20) → Real.Angle := fun j => (w j : Real.Angle)
-      ∀ B : OldLine n → FourEnergy →ₗ[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x,(∀ i,3≤Module.finrank ℝ (B i).range) →
-        let F (l : Nrm x) : sphereCoefficientTangents B →ₗ[ℝ] Module.Dual ℝ FC :=
-          energySphereReading B R₀ l (integerEnergyValue z.oldRows θ₀)
-        let G (l : Nrm x) : sphereCoefficientTangents B →ₗ[ℝ] Module.Dual ℝ FC :=
-          energySphereReading B R₁ l (integerEnergyValue z.oldRows θ₁)
-        (∀ l l' : Nrm x,l≠0 → l'∉Submodule.span ℝ {l} → Surjective ((G l').domRestrict (F l).ker)) ∧
-        (θ₀≠θ₁ → ∀ l : Nrm x,l≠0 → 2*(n/20)+8 < Module.finrank ℝ ((G l).domRestrict (F l).ker).range) ∧
-        ∀ «ω» : Fin (n/20) → ℝ,«ω»≠0 → ∀ l dl : Nrm x,l≠0 →
-          let dr (i : OldLine n) : Module.Dual ℝ FC := (fderiv ℝ (frameOptionalRow (I := Iₘ) (M := M) (n := n) D raw z sf ds b x f₀ i) (y v) (0,«ω»,0)).toLinearMap
-          Surjective ((energySphereMixed B z.oldRows R₀ dr l dl θ₀ «ω»).domRestrict (F l).ker) := by
+      retainedReadingBounds (normalSpace (I := Iₘ) f x) z.oldRows R₀ R₁ θ₀ θ₁ (fun «ω» i =>
+        (fderiv ℝ (frameOptionalRow (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+          D raw z sf ds b x f₀ i) (y v) (0,«ω»,0)).toLinearMap) := by
   intro y H frameAt
-  have hx : x∈(extChartAt Iₘ x).source := mem_extChartAt_source (I := Iₘ) x
-  obtain ⟨U₀,o₀,h₀,_,f₀,s₀,k₀,r₀,_,sp₀,ang₀,_,_⟩ := frames x x hx v pulse
-  obtain ⟨U₁,o₁,h₁,_,f₁,s₁,k₁,r₁,_,sp₁,_,_,small⟩ := frames x x hx w pulse
-  refine ⟨f₀,f₁,⟨U₀,o₀,h₀,s₀,k₀,r₀⟩,⟨U₁,o₁,h₁,s₁,k₁,r₁⟩,?_⟩
-  intro row R₀ R₁ θ₀ θ₁ B rank F G
-  have count : (31*n+9)/10≤(Finset.univ : Finset (OldLine n)).card := by
-    simp only [Finset.card_univ,OldLine,RetainedOldLineName,Fintype.card_sum,Fintype.card_fin]
-    omega
-  have detect₀ (u : FC) (h : ∀ i,R₀ i u=0) : u=0 :=
-    detect_of_span R₀ Finset.univ (sp₀ Finset.univ count) u (fun i => h i.val)
-  have detect₁ (u : FC) (h : ∀ i,R₁ i u=0) : u=0 :=
-    detect_of_span R₁ Finset.univ (sp₁ Finset.univ count) u (fun i => h i.val)
-  have two := energySphere_retained_two B z.oldRows z.primeTests θ₀ θ₁ R₀ R₁ detect₀ detect₁ rank
-  refine ⟨two.1,?_,?_⟩
-  · intro ne l hl
-    obtain ⟨S,hc,hpay⟩ := two.2 ne
-    exact (small S hc).trans_le (Submodule.finrank_mono (hpay l hl))
-  · intro «ω» hdirection l dl hl dr
-    exact energySphere_retained_mixed B z.oldRows R₀ dr l dl hl θ₀ «ω» (ang₀ _ hdirection) rank
+  have one := retained_frame_at (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+    D raw z m ρ sf θ d ds b g lo hi ε δ C κ frames x pulse
+  obtain ⟨f₀,hf₀,sp₀,ang₀,_⟩ := one v
+  obtain ⟨f₁,hf₁,sp₁,_,small⟩ := one w
+  refine ⟨f₀,f₁,hf₀,hf₁,?_⟩
+  intro row R₀ R₁ θ₀ θ₁
+  exact retained_root_variations_core (n := n) (V := normalSpace (I := Iₘ) f x)
+    z.oldRows z.primeTests R₀ R₁ θ₀ θ₁ sp₀ sp₁ ang₀ small (fun «ω» i =>
+      (fderiv ℝ (frameOptionalRow (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+        D raw z sf ds b x f₀ i) (y v) (0,«ω»,0)).toLinearMap)
 
 /-- The unpaid marking variables after the first incidence have been
 retained are m, p and m-1 in the three branches. Even allowing the

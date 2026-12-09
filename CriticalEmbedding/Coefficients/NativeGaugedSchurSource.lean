@@ -17,31 +17,31 @@ open scoped Classical ContDiff BigOperators InnerProductSpace MeasureTheory Topo
 
 section Gauges
 
-variable {Q B V K H D : Type*} [NormedAddCommGroup Q] [NormedSpace ℝ Q]
+variable {Q B V K H «D» : Type*} [NormedAddCommGroup Q] [NormedSpace ℝ Q]
   [NormedAddCommGroup B] [NormedSpace ℝ B] [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup K] [NormedSpace ℝ K] [NormedAddCommGroup H] [NormedSpace ℝ H]
   [FiniteDimensional ℝ K] [FiniteDimensional ℝ H]
-  [NormedAddCommGroup D] [NormedSpace ℝ D]
+  [NormedAddCommGroup «D»] [NormedSpace ℝ «D»]
 
 private abbrev Slope (K H : Type*) [NormedAddCommGroup K] [NormedSpace ℝ K]
     [NormedAddCommGroup H] [NormedSpace ℝ H] := K →L[ℝ] H
 private abbrev Gauge (K : Type*) [NormedAddCommGroup K] [NormedSpace ℝ K] := K →L[ℝ] K
-private abbrev Source := (Q × Gauge K) × (B × D)
-private abbrev SplitSource := (B × V) × ((Slope K H × Gauge K) × D)
-private abbrev Lifted := (B × V) × ((K →L[ℝ] K×H) × D)
+private abbrev Source := (Q × Gauge K) × (B × «D»)
+private abbrev SplitSource := (B × V) × ((Slope K H × Gauge K) × «D»)
+private abbrev Lifted := (B × V) × ((K →L[ℝ] K×H) × «D»)
 
-private def gaugeInputs (F : Q×B → Slope K H × V) (x : Source (Q := Q) (B := B) (D := D) (K := K)) :
-    SplitSource (B := B) (V := V) (K := K) (H := H) (D := D) :=
+private def gaugeInputs (F : Q×B → Slope K H × V) (x : Source (Q := Q) (B := B) («D» := «D») (K := K)) :
+    SplitSource (B := B) (V := V) (K := K) (H := H) («D» := «D») :=
   ((x.2.1,(F (x.1.1,x.2.1)).2),((F (x.1.1,x.2.1)).1,x.1.2),x.2.2)
 
-private theorem gaugeInputs_smoothAt (F : Q×B → Slope K H × V) (x : Source (Q := Q) (B := B) (D := D) (K := K))
-    (d : ContDiffAt ℝ ∞ F (x.1.1,x.2.1)) : ContDiffAt ℝ ∞ (gaugeInputs (D := D) F) x := by
+private theorem gaugeInputs_smoothAt (F : Q×B → Slope K H × V) (x : Source (Q := Q) (B := B) («D» := «D») (K := K))
+    (d : ContDiffAt ℝ ∞ F (x.1.1,x.2.1)) : ContDiffAt ℝ ∞ (gaugeInputs («D» := «D») F) x := by
   have e := d.comp x ((contDiffAt_fst.fst).prodMk (contDiffAt_snd.fst))
   exact (contDiffAt_snd.fst.prodMk e.snd).prodMk ((e.fst.prodMk contDiffAt_fst.snd).prodMk contDiffAt_snd.snd)
 
-private theorem gaugeInputs_epi (F : Q×B → Slope K H × V) (x : Source (Q := Q) (B := B) (D := D) (K := K))
+private theorem gaugeInputs_epi (F : Q×B → Slope K H × V) (x : Source (Q := Q) (B := B) («D» := «D») (K := K))
     (d : DifferentiableAt ℝ F (x.1.1,x.2.1)) (epi : Surjective (fderiv ℝ (fun q => F (q,x.2.1)) x.1.1)) :
-    Surjective (fderiv ℝ (gaugeInputs (D := D) F) x) := by
+    Surjective (fderiv ℝ (gaugeInputs («D» := «D») F) x) := by
   let y := (x.1.1,x.2.1)
   let T := fderiv ℝ F y
   have partial := (d.hasFDerivAt.comp x.1.1 (hasFDerivAt_prodMk_left (𝕜 := ℝ) x.1.1 x.2.1)).fderiv
@@ -53,7 +53,7 @@ private theorem gaugeInputs_epi (F : Q×B → Slope K H × V) (x : Source (Q := 
   let ds := (hasFDerivAt_snd (𝕜 := ℝ) x)
   have g := d.hasFDerivAt.comp x (df.fst.prodMk ds.fst)
   have all := (ds.fst.prodMk g.snd).prodMk ((g.fst.prodMk df.snd).prodMk ds.snd)
-  change Surjective (fderiv ℝ (fun x : Source (Q := Q) (B := B) (D := D) (K := K) =>
+  change Surjective (fderiv ℝ (fun x : Source (Q := Q) (B := B) («D» := «D») (K := K) =>
     ((x.2.1,(F (x.1.1,x.2.1)).2),((F (x.1.1,x.2.1)).1,x.1.2),x.2.2)) x)
   rw [all.fderiv]
   rintro ⟨⟨m,v⟩,⟨t,g⟩,dir⟩
@@ -65,8 +65,8 @@ private theorem gaugeInputs_epi (F : Q×B → Slope K H × V) (x : Source (Q := 
   change ((m,(T (q,m)).2),((T (q,m)).1,g),dir)=_
   rw [hit]
 
-private def gaugeLift (x : SplitSource (B := B) (V := V) (K := K) (H := H) (D := D)) :
-    Lifted (B := B) (V := V) (K := K) (H := H) (D := D) :=
+private def gaugeLift (x : SplitSource (B := B) (V := V) (K := K) (H := H) («D» := «D»)) :
+    Lifted (B := B) (V := V) (K := K) (H := H) («D» := «D») :=
   (x.1,liftedKernelGraphFrame x.2.1.1 x.2.1.2,x.2.2)
 
 private theorem kernelGaugeLift_smooth :
@@ -75,11 +75,11 @@ private theorem kernelGaugeLift_smooth :
   exact j.contDiff.comp (contDiff_snd.prodMk (contDiff_fst.clm_comp contDiff_snd))
 
 private theorem gaugeLift_smooth :
-    ContDiff ℝ ∞ (gaugeLift (B := B) (V := V) (K := K) (H := H) (D := D)) :=
+    ContDiff ℝ ∞ (gaugeLift (B := B) (V := V) (K := K) (H := H) («D» := «D»)) :=
   contDiff_fst.prodMk ((kernelGaugeLift_smooth.comp (contDiff_fst.comp contDiff_snd)).prodMk
     (contDiff_snd.comp contDiff_snd))
 
-private theorem gaugeLift_epi (x : SplitSource (B := B) (V := V) (K := K) (H := H) (D := D))
+private theorem gaugeLift_epi (x : SplitSource (B := B) (V := V) (K := K) (H := H) («D» := «D»))
     (hg : x.2.1.2.IsInvertible) : Surjective (fderiv ℝ gaugeLift x) := by
   let f := fun t : Slope K H×Gauge K => liftedKernelGraphFrame t.1 t.2
   have epi : Surjective (fderiv ℝ f x.2.1) :=
@@ -97,21 +97,21 @@ private theorem gaugeLift_epi (x : SplitSource (B := B) (V := V) (K := K) (H := 
 /-- The structural map before choosing any bases of the initial
 compression kernel or of the held space. -/
 def jointMaterialSchurInput (F : Q×B → Slope K H × V)
-    (x : Source (Q := Q) (B := B) (D := D) (K := K)) :=
+    (x : Source (Q := Q) (B := B) («D» := «D») (K := K)) :=
   gaugeLift (gaugeInputs F x)
 
-theorem jointMaterialSchurInput_smooth (F : Q×B → Slope K H × V) (x : Source (Q := Q) (B := B) (D := D) (K := K))
-    (d : ContDiffAt ℝ ∞ F (x.1.1,x.2.1)) : ContDiffAt ℝ ∞ (jointMaterialSchurInput (D := D) F) x :=
+theorem jointMaterialSchurInput_smooth (F : Q×B → Slope K H × V) (x : Source (Q := Q) (B := B) («D» := «D») (K := K))
+    (d : ContDiffAt ℝ ∞ F (x.1.1,x.2.1)) : ContDiffAt ℝ ∞ (jointMaterialSchurInput («D» := «D») F) x :=
   gaugeLift_smooth.contDiffAt.comp x (gaugeInputs_smoothAt F x d)
 
 theorem jointMaterialSchurInput_submersion (F : Q×B → Slope K H × V)
-    (x : Source (Q := Q) (B := B) (D := D) (K := K))
+    (x : Source (Q := Q) (B := B) («D» := «D») (K := K))
     (d : ContDiffAt ℝ ∞ F (x.1.1,x.2.1)) (epi : Surjective (fderiv ℝ (fun q => F (q,x.2.1)) x.1.1))
-    (hg : x.1.2.IsInvertible) : Surjective (fderiv ℝ (jointMaterialSchurInput (D := D) F) x) := by
+    (hg : x.1.2.IsInvertible) : Surjective (fderiv ℝ (jointMaterialSchurInput («D» := «D») F) x) := by
   have d₀ := (gaugeInputs_smoothAt F x d).differentiableAt (by simp)
-  have d₁ := (gaugeLift_smooth (B := B) (V := V) (K := K) (H := H) (D := D)).differentiable (by simp) (gaugeInputs F x)
+  have d₁ := (gaugeLift_smooth (B := B) (V := V) (K := K) (H := H) («D» := «D»)).differentiable (by simp) (gaugeInputs F x)
   unfold jointMaterialSchurInput
-  rw [show fderiv ℝ (fun x => gaugeLift (gaugeInputs (D := D) F x)) x=_
+  rw [show fderiv ℝ (fun x => gaugeLift (gaugeInputs («D» := «D») F x)) x=_
     from fderiv_comp x d₁ d₀]
   exact (gaugeLift_epi (gaugeInputs F x) hg).comp (gaugeInputs_epi F x (d.differentiableAt (by simp)) epi)
 
@@ -155,25 +155,26 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
-  {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+  («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
-  (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+  {lo hi : ℝ} {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
-local notation "G" => (Probe D.atlas → ℝ)
 local notation "EC" => EnergyColumnSpace Amb
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "KP" => kernelProbe D raw z m ρ θ d ds δ C code ε g
-local notation "Proj" => heldProjection D raw z m ρ θ d ds δ C code ε g
-local notation "sol" => terminalSolvedScalars D raw z m ρ θ ds ε
-local notation "Read" => ambientRead D raw z sf ds
-local notation "Endp" ε' => UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+local notation "Hold" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
+local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
+local notation "Proj" => heldProjection «D» raw z m ρ θ d ds δ C code ε g
+local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
+local notation "Read" => ambientRead «D» raw z sf ds
+local notation "Endp" ε' => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
 
 
 open CategoryTheory
@@ -182,41 +183,41 @@ open scoped Manifold
 local notation "Pulse" => Icc (0:ℝ) 1
 local notation "UnitSlow" => M × Pulse
 local notation "UnitMark" => UnitSlow × Angles
-local notation "UnitModel" => IM.prod (𝓡∂ 1)
+local notation "UnitModel" => ModelWithCorners.prod IM (𝓡∂ 1)
 local notation "HeldIndex" => Fin ((n-2)*(n-1)/2)
 local notation "Label" => Fin (4*n)
 local notation "axis" => fundedTorusAxis n
-local notation "recv" => fundedReceiver D.name
-local notation "Sol" => terminalSolvedScalars D raw z m ρ θ ds ε
-local notation "Detector" => restoredMasterCode z D.name recv (rowCode code)
+local notation "recv" => fundedReceiver «D».name
+local notation "Sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
+local notation "Detector" => restoredMasterCode z «D».name recv (rowCode code)
 
 attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-local notation "MarkModel" => UnitModel.prod 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
-local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
-local notation "Held" => sprayHeld D raw z m ρ θ d ds ε δ C code
-local notation "Row" => sprayRow D raw z sf ds
+local notation "MarkModel" => ModelWithCorners.prod UnitModel 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
+local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
+local notation "Held" => sprayHeld «D» raw z m ρ θ d ds ε δ C code
+local notation "Row" => sprayRow «D» raw z sf ds
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 local notation "ℓ" => sprayLabel n
-local notation "wk" => SmallEndpoint.weak D raw z m ρ sf θ d ds ε δ C code f
+local notation "wk" => SmallEndpoint.weak «D» raw z m ρ sf θ d ds ε δ C code f
 
 local notation "SF" => SymmetricSquare Model
 local notation "HomTo" T:arg => (fun x : M => Old x →L[ℝ] (Bundle.Trivial M T) x)
 
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
 local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
-local notation "Primitives" => (Fin ((n+1).choose 2) → ℝ)
+local notation "Primitives" => (Fin (Nat.choose (n+1) 2) → ℝ)
 local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Pressed" ord v => (Hold (sprayMark ord v)).ker
-local notation "Patch" => MaterialKernelPatch D raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "Pressed" ord:arg v:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (sprayMark ord v)))
+local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 
 local notation "Numerical" => AllCoordinates n pos (RemainingRegister n) (MasterRegister n)
-local notation "Site" => RetainedSite n (D.beforePulse+1)
-local notation "Runtime" => NativeMainlineGeometry D raw z m ρ sf θ d ds b g lo hi δ C code ε
-local notation "C05" => OriginalOptionalFloor D raw z sf ds m ρ θ d g lo hi δ C code ε
+local notation "Site" => RetainedSite n («D».beforePulse+1)
+local notation "Runtime" => NativeMainlineGeometry «D» raw z m ρ sf θ d ds b g lo hi δ C code ε
+local notation "C05" => OriginalOptionalFloor «D» raw z sf ds m ρ θ d g lo hi δ C code ε
 
 
 open CriticalEmbedding.SignedPencils
@@ -227,24 +228,26 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
 section Patch
-variable {D raw z m ρ sf θ d ds ε δ C code}
-variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
-variable (P : Patch ord radius B μ)
-local notation "Velocities" P => (Label → Nrm (μ P.center.2).1.1)
-local notation "Point" P => (ChartSpace×Velocities P)
-local notation "BaseOp" P => (P.compression P.center)
-local notation "ModelKer" P:arg => (BaseOp P).ker
-local notation "Split" P => supportedRankKernelCoordinates (BaseOp P)
+variable {«D» raw z m ρ sf θ d ds ε δ C code}
+variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
+  {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
+    (M × Icc (0:ℝ) 1) × Torus (n/20)}
+variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
+local notation "Velocities" P:arg => (Label → Nrm (Prod.fst (Prod.fst (μ (Prod.snd (MaterialKernelPatch.center P))))))
+local notation "Point" P:arg => (ChartSpace×Velocities P)
+local notation "BaseOp" P:arg => (MaterialKernelPatch.compression P (MaterialKernelPatch.center P))
+local notation "ModelKer" P:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (BaseOp P))
+local notation "Split" P:arg => supportedRankKernelCoordinates (BaseOp P)
 local notation "Slots" => FourCompletionSlots 96 (n-4*96)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (P.cubicOperator b s)
+local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (MaterialKernelPatch.cubicOperator (b := b) (P := P) s)
 
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
 
 
-local notation "Kmark" s:arg => sprayMark ord (μ s.1)
-local notation "MC" => materialCompression D raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "Kmark" s:arg => sprayMark ord (μ (Prod.fst s))
+local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 local notation "Reg" s:arg => Submodule.span ℝ (Set.range (P.cubicBeta s))
 local notation "Dim" => (n-(pencilTestDim 96 n+1))

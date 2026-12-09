@@ -258,7 +258,7 @@ theorem realizedPulse_installedAcceleration (hf : ∀ i, ContMDiff IM 𝓘(ℝ,�
     (fun x => PulseCompanion.energy (2*Real.pi) (fun t => pulseK data₀ cols (start F) (x,t)))
     hf c center s y v w hy (pulse x) place axis
   have hp : p = (pulse x).val := one_mul _
-  simpa only [diag,hp] using h
+  simpa only [diag,hp,solved,T,H,originalHistoryDebit,R,B,G,mark,Q,tangent,hx,x,r,inv] using h
 
 /-- Use the common positive coupling and the original stress geometry
 at the physical coordinate read by this history. The statement keeps
@@ -277,9 +277,9 @@ theorem realizedPulse_originalRanks (b : Basis (Fin n) ℝ Model)
 section HeightGraph
 
 variable (u : M → ReferenceAmbient n) (height : M → CriticalEmbedding.E («D».beforePulse+1)) (h₀ : ℝ)
-  (hu : ContMDiff IM 𝓘(ℝ,ReferenceAmbient n) ∞ u)
-  (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E («D».beforePulse+1)) ∞ height)
-  (hi : ∀ x, Injective (mfderiv IM 𝓘(ℝ,ReferenceAmbient n) u x))
+  (hu : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) ∞ u)
+  (hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E («D».beforePulse+1)) ∞ height)
+  (hi : ∀ x, Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) u x))
   (door : ProjectionDoor (n := n) f u) (weak : Fin k → M → ReferenceAmbient n)
   (hw : ∀ i x, weight i x ≠ 0 → weak i x ∈ normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x) (hw₁ : ∀ i x, |weight i x| ≤ 1)
   (hunit : ∀ i x, weight i x ≠ 0 → inner ℝ (weak i x) (weak i x) = 1)
@@ -314,9 +314,10 @@ def originalGraphWeakColumn (x : M) : Nrm x →ₗᵢ[ℝ] normalSpace (I := IM)
     intro v
     have hv := graphSplitReader_mem T P (WithLp.toLp 2 ((0 : CriticalEmbedding.E («D».beforePulse+1)),v))
     rw [graphSplitReader_parts,map_zero,zero_add] at hv
-    change H v ∈ normalSpace (I := IM) (Reference.referenceGraph u height h₀) x
-    rw [actualGraphNormal_eq u height h₀ hu hh hi x]
-    exact hv
+    have space : S = (Reference.graphTangentPlane T)ᗮ :=
+      actualGraphNormal_eq (n := n) (d := 2*n-1) (m := «D».beforePulse) u height h₀ hu hh hi x
+    exact (congrArg (fun U : Submodule ℝ (CriticalEmbedding.E ((2*n-1)+(«D».beforePulse+1))) =>
+      H v ∈ U) space).mpr hv
   (H.toLinearMap.codRestrict S h).isometryOfInner (fun v w => H.inner_map_map v w)
 
 /-- The exact original product identity on the realized finite graph.
@@ -339,8 +340,10 @@ theorem graphPulse_installedAcceleration (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ)
     let R := originalFourierResidual «D» raw z sf ds x B mark.2.1
     let T := selectedPacketTable «D» raw z seed inv (pulse ∘ inv) a
     let H := materialChartDebit graphDebit inv
-    let place (b : Model) := ((endCarry).normalIsometry (inv b)).comp
-      (originalGraphWeakColumn «D» u height h₀ hu hh hi door (inv b))
+    let place (b : Model) : Nrm (inv b) →ₗᵢ[ℝ] CriticalEmbedding.E ((2*n-1)+(«D».beforePulse+1)) :=
+      LinearIsometry.comp (σ₁₂ := RingHom.id ℝ) (σ₂₃ := RingHom.id ℝ) (σ₁₃ := RingHom.id ℝ)
+        ((endCarry).normalIsometry (inv b))
+        (originalGraphWeakColumn (f := f) «D» u height h₀ hu hh hi door (inv b))
     let axis (i : Fin («D».beforePulse+1)) (b : Model) :=
       (endState).read (Fin.lastCases (graphCols).spare (graphCols).measured i) (inv b)
     let p := (data₀).pulseAmplitude x *
@@ -401,12 +404,9 @@ theorem referencePulse_materials :
   · intro j x
     by_cases hx : x ∈ tsupport (χ j : M → ℝ)
     · have hn : 0 < ‖v j x‖ := hχ j hx
-      have hsq : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun y => inner ℝ (v j y) (v j y)) :=
-        (contDiff_fst.inner ℝ contDiff_snd).comp_contMDiff ((hs j).prodMk_space (hs j))
-      have hi : inner ℝ (v j x) (v j x) ≠ 0 := by rw [real_inner_self_eq_norm_sq]; positivity
-      have hroot := (Real.contDiffAt_sqrt hi).comp_contMDiffAt (hsq x)
-      have hnorm : ContMDiffAt IM 𝓘(ℝ,ℝ) ∞ (fun y => ‖v j y‖) x := by
-        simpa only [Function.comp_def,real_inner_self_eq_norm_sq,Real.sqrt_sq (norm_nonneg _)] using hroot
+      have hnorm : ContMDiffAt IM 𝓘(ℝ,ℝ) ∞ (fun y => ‖v j y‖) x :=
+        ContDiffAt.comp_contMDiffAt (f := v j) (g := (norm : ReferenceAmbient n → ℝ)) (x := x)
+          (contDiffAt_norm ℝ (norm_pos_iff.mp hn)) (hs j x)
       have hinv : ContMDiffAt IM 𝓘(ℝ,ℝ) ∞ (fun y => ‖v j y‖⁻¹) x := by
         simpa only [one_div] using (contMDiffAt_const (c := (1:ℝ))).div₀ hnorm hn.ne'
       exact ((χ j).contMDiff x).smul (hinv.smul (hs j x))

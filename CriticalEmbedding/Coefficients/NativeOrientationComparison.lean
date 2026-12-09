@@ -123,16 +123,18 @@ theorem modLine_ker (L : Submodule ℝ E) (l : E) (spans : L=Submodule.span ℝ 
 tangent coordinates supplied by exactly the chosen left representative. -/
 def projectiveCoordinates (L : Submodule ℝ E) (l : E) (nz : l≠0) (spans : L=Submodule.span ℝ {l}) :
     (U × (L →ₗ[ℝ] (E ⧸ L))) ≃ₗ[ℝ] ((U×E) ⧸ Submodule.span ℝ {((0:U),l)}) :=
-  ((LinearEquiv.refl ℝ U).prodCongr (lineEval (lineCoordinate L l nz spans))).trans
-    (((Submodule.quotEquivOfEq _ _ (modLine_ker (U := U) L l spans).symm).trans
-      ((modLine (U := U) L).quotKerEquivOfSurjective (modLine_onto L))).symm
+  let quotient : ((U×E) ⧸ Submodule.span ℝ {((0:U),l)}) ≃ₗ[ℝ] U×(E ⧸ L) :=
+    (Submodule.quotEquivOfEq _ _ (modLine_ker (U := U) L l spans).symm).trans
+      ((modLine (U := U) L).quotKerEquivOfSurjective (modLine_onto (U := U) L))
+  ((LinearEquiv.refl ℝ U).prodCongr (lineEval (X := E ⧸ L) (lineCoordinate L l nz spans))).trans
+    quotient.symm
 
 /-- Equation coordinates evaluate a functional on the chosen left lift
 and then on every member of the actual held basis. -/
 def equationCoordinates {w : ℕ} (L : Submodule ℝ E) (l : E) (nz : l≠0)
     (spans : L=Submodule.span ℝ {l}) (b : Basis (Fin w) ℝ V) :
     (L →ₗ[ℝ] Module.Dual ℝ V) ≃ₗ[ℝ] (Fin w → ℝ) :=
-  (lineEval (lineCoordinate L l nz spans)).trans (b.constr ℝ).symm
+  (lineEval (X := Module.Dual ℝ V) (lineCoordinate L l nz spans)).trans (b.constr ℝ).symm
 
 @[simp] theorem equationCoordinates_apply {w : ℕ} (L : Submodule ℝ E) (l : E) (nz : l≠0)
     (spans : L=Submodule.span ℝ {l}) (b : Basis (Fin w) ℝ V)
@@ -157,8 +159,9 @@ def simpleRootCoefficient {w : ℕ} (L : Submodule ℝ E) (l : E) (nz : l≠0)
     RelativeLattice ι κ (U × (L →ₗ[ℝ] (E ⧸ L))) (L →ₗ[ℝ] Module.Dual ℝ V) ≃+
       OrientationLattice κ (P ⧸ IncidenceNormal.projectedTangent A B) :=
   let T := projectiveCoordinates (U := U) L l nz spans
-  let D := equationCoordinates L l nz spans b
-  (relativeTransport T D).trans (parameterCoefficient A B onto _ simple (z.map T) q)
+  let d : (L →ₗ[ℝ] Module.Dual ℝ V) ≃ₗ[ℝ] (Fin w → ℝ) := equationCoordinates L l nz spans b
+  (relativeTransport (ι := ι) (κ := κ) (V := L →ₗ[ℝ] Module.Dual ℝ V) T d).trans
+    (parameterCoefficient A B onto _ simple (z.map T) q)
 
 /-- The signed relative normal comparison in the original marked
 bundles is natural for the actual derivative of transverse inclusion. -/
@@ -172,7 +175,11 @@ theorem small_large_simpleRootCoefficient {w : ℕ} (L : Submodule ℝ E) (l : E
     transport (sliceEquiv A B i onto small)
       (simpleRootCoefficient L l nz spans b (A.comp i) B small simple z q f)=
       simpleRootCoefficient L l nz spans b A B onto simple z q f :=
-  slice_parameterCoefficient A B i onto small _ simple (z.map (projectiveCoordinates L l nz spans)) q _
+  let T := projectiveCoordinates (U := U) L l nz spans
+  let d : (L →ₗ[ℝ] Module.Dual ℝ V) ≃ₗ[ℝ] (Fin w → ℝ) := equationCoordinates L l nz spans b
+  let coeff : RelativeLattice ι κ ((U×E) ⧸ Submodule.span ℝ {((0:U),l)}) (Fin w → ℝ) :=
+    relativeTransport (ι := ι) (κ := κ) (V := L →ₗ[ℝ] Module.Dual ℝ V) T d f
+  slice_parameterCoefficient A B i onto small _ simple (z.map T) q coeff
 
 end CriticalEmbedding.Coefficients.IncidenceOrientation
 
@@ -284,7 +291,8 @@ theorem NativeOptionalFramesOn.simple_root_orientation (hn : 100≤n)
       let A := originalParameterDerivative seed x D raw z sf ds b lo hi pulse a fr (α,l)
       let B := originalMarkDerivative seed x D raw z sf ds b lo hi pulse a fr (α,l)
       Surjective A ∧ B.ker=Submodule.span ℝ {((0:Ang),(l:Nrm x))} ∧
-        Nonempty (Equatorial.markOrientation z.oldRows K (Fin (Module.finrank ℝ T)) (Fin (n+1-n/20)) mark
+        Nonempty (Equatorial.markOrientation (n := n) (E := Nrm x) (V := Old x)
+          z.oldRows K (Fin (Module.finrank ℝ T)) (Fin (n+1-n/20)) mark
           ≃+ OrientationLattice (Fin (n+1-n/20)) (Par ⧸ IncidenceNormal.projectedTangent A B)) := by
   intro «ω» mark T y
   let hx := mem_extChartAt_source (I := Iₘ) x
