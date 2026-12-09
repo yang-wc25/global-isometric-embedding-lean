@@ -95,7 +95,10 @@ theorem stepMap_smoothAt (B : Z → V →L[ℝ] F) (R : Z → F →L[ℝ] V) (z 
   have inv : ContDiffAt ℝ ∞ Ring.inverse ((B z).comp (R z)) := by
     rw [← hu]
     exact contDiffAt_ringInverse ℝ u
-  exact contDiffAt_const.sub (hR.clm_comp ((inv.comp z (hB.clm_comp hR)).clm_comp hB))
+  have hinv : ContDiffAt ℝ ∞ (fun y : Z => Ring.inverse ((B y).comp (R y))) z := by
+    change ContDiffAt ℝ ∞ ((Ring.inverse : (F →L[ℝ] F) → (F →L[ℝ] F)) ∘ fun y : Z => (B y).comp (R y)) z
+    exact inv.comp z (hB.clm_comp hR)
+  exact contDiffAt_const.sub (hR.clm_comp (hinv.clm_comp hB))
 
 /-- Explicit product, both as an operator on the ambient stress and
 as a bijection between kernels. -/
@@ -295,7 +298,8 @@ private def liftCoords (c : M) (k : K) : Lifts :=
 
 private theorem liftCoords_continuousAt (c : M) (k : K) (hx : k.1∈(extChartAt I c).source) :
     ContinuousAt (liftCoords (I := I) c) k := by
-  have hm := ((continuousOn_extChartAt (I := I) c).continuousAt ((isOpen_extChartAt_source c).mem_nhds hx)).comp k continuousAt_fst
+  have hm : ContinuousAt (fun u : K => extChartAt I c u.1) k :=
+    ((continuousOn_extChartAt (I := I) c).continuousAt ((isOpen_extChartAt_source c).mem_nhds hx)).comp continuousAt_fst
   have hv : Continuous (fun k : K => fun j => (k.2.1 j:ℝ)) := continuous_pi fun j =>
     continuous_subtype_val.comp ((continuous_apply j).comp (continuous_fst.comp continuous_snd))
   exact hm.prodMk (hv.continuousAt.prodMk
@@ -319,20 +323,23 @@ include b in
 theorem cross_continuous (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i))
     (hd : ∀ s, ContMDiff I 𝓘(ℝ,ℝ) ∞ (d s)) (hs : ContMDiff I 𝓘(ℝ,Values) ∞ Sols)
     (onto : ∀ (τ : ℝ) (k : Marks), Surjective (L P τ k)) :
-    Continuous (Cross (lo := lo) (hi := hi)) := by
+    Continuous (fun u : Pair => Cross u) := by
   apply continuous_iff_continuousAt.mpr
   intro w
   let c := w.2.1
   let v := fun j => (w.2.2.1 j:ℝ)
-  have hco := (liftCoords_continuousAt (I := I) c w.2 (mem_extChartAt_source (I := I) c)).comp w continuousAt_snd
+  have hco : ContinuousAt (fun u : Pair => liftCoords (I := I) c u.2) w :=
+    (liftCoords_continuousAt (I := I) c w.2 (mem_extChartAt_source (I := I) c)).comp continuousAt_snd
   have hs₁ : Continuous (fun u : Pair => u.1.1.val) :=
     continuous_subtype_val.comp (continuous_fst.comp continuous_fst)
   have hs₂ : Continuous (fun u : Pair => u.1.2.val) :=
     continuous_subtype_val.comp (continuous_snd.comp continuous_fst)
-  have h₀ := (display_smoothAt b g D raw z m ρ θ d ds δ C code ε P hf hd hs c v w.2.2.2 w.1.2
-    (onto _ _)).1.continuousAt.comp w (hco.prodMk hs₂.continuousAt)
-  have h₁ := (display_smoothAt b g D raw z m ρ θ d ds δ C code ε P hf hd hs c v w.2.2.2 w.1.1
-    (onto _ _)).2.continuousAt.comp w (hco.prodMk hs₁.continuousAt)
+  have h₀ : ContinuousAt (fun u : Pair => Display c lo (liftCoords (I := I) c u.2,u.1.2.val)) w :=
+    (display_smoothAt b g D raw z m ρ θ d ds δ C code ε P hf hd hs c v w.2.2.2 w.1.2
+      (onto _ _)).1.continuousAt.comp (hco.prodMk hs₂.continuousAt)
+  have h₁ : ContinuousAt (fun u : Pair => Solve c lo (liftCoords (I := I) c u.2,u.1.1.val)) w :=
+    (display_smoothAt b g D raw z m ρ θ d ds δ C code ε P hf hd hs c v w.2.2.2 w.1.1
+      (onto _ _)).2.continuousAt.comp (hco.prodMk hs₁.continuousAt)
   apply (h₀.clm_comp h₁).congr_of_eventuallyEq
   have hx : ∀ᶠ u : Pair in 𝓝 w, u.2.1∈(extChartAt I c).source :=
     ((isOpen_extChartAt_source (I := I) c).preimage (continuous_fst.comp continuous_snd)).mem_nhds
@@ -370,22 +377,22 @@ variable {U V F : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U] [FiniteDimen
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
 theorem stepMap_natural (e : U ≃L[ℝ] V) (B : V →L[ℝ] F) (B' : U →L[ℝ] F)
-    (R : F →L[ℝ] V) (R' : F →L[ℝ] U) (read : ∀ v, B' v=B (e v))
-    (lift : ∀ f, e (R' f)=R f) (v : U) : e (stepMap B' R' v)=stepMap B R (e v) := by
-  have crossEq : B'.comp R'=B.comp R := by
+    («R» : F →L[ℝ] V) (R' : F →L[ℝ] U) (read : ∀ v, B' v=B (e v))
+    (lift : ∀ f, e (R' f)=«R» f) (v : U) : e (stepMap B' R' v)=stepMap B «R» (e v) := by
+  have crossEq : B'.comp R'=B.comp «R» := by
     ext f
     exact (read (R' f)).trans (congrArg B (lift f))
   rw [stepMap_apply,stepMap_apply,map_sub,crossEq,lift,read]
 
 theorem pathOperator_natural (e : U ≃L[ℝ] V) (A : ℕ → V →L[ℝ] F) (A' : ℕ → U →L[ℝ] F)
-    (R : ℕ → F →L[ℝ] V) (R' : ℕ → F →L[ℝ] U) (read : ∀ j v, A' j v=A j (e v))
-    (lift : ∀ j f, e (R' j f)=R j f) (v : U) (N : ℕ) :
-    e (pathOperator A' R' N v)=pathOperator A R N (e v) := by
+    («R» : ℕ → F →L[ℝ] V) (R' : ℕ → F →L[ℝ] U) (read : ∀ j v, A' j v=A j (e v))
+    (lift : ∀ j f, e (R' j f)=«R» j f) (v : U) (N : ℕ) :
+    e (pathOperator A' R' N v)=pathOperator A «R» N (e v) := by
   induction N with
   | zero => rfl
   | succ j ih =>
-    change e (stepMap _ _ (pathOperator A' R' j v))=stepMap _ _ (pathOperator A R j (e v))
-    rw [stepMap_natural e (A (j+1)) (A' (j+1)) (R j) (R' j) (read (j+1)) (lift j),ih]
+    change e (stepMap _ _ (pathOperator A' R' j v))=stepMap _ _ (pathOperator A «R» j (e v))
+    rw [stepMap_natural e (A (j+1)) (A' (j+1)) («R» j) (R' j) (read (j+1)) (lift j),ih]
 
 end Natural
 
@@ -429,6 +436,7 @@ theorem chartComparison_smoothAt (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw
     have lift := displayedSolve_original b g D raw z m ρ θ d ds δ C code ε P hf hs c c
       (mem_extChartAt_source (I := I) c) v s (t j) (onto _ k) f
     exact read.trans (congrArg (L P (t (j+1)) k) lift)
+  change IsUnit ((Display c lo (y,t (j+1))).comp (Solve c lo (y,t j)))
   rw [eq]
   exact unit j k
 
@@ -437,7 +445,7 @@ theorem originalComparison_iso (onto : ∀ τ (k : Marks), Surjective (L P τ k)
     (unit : ∀ j (k : Marks), IsUnit ((L P (t (j+1)) k).comp (R (t j) k)))
     (k : Marks) :
     let ref := heldReferenceMark n (k.2.2.property.1.trans k.2.2.property.2) k.1
-    ∃ E : (Hold k).ker ≃L[ℝ] (Hold ref).ker, ∀ w, (E w : Old k.1)=OC t N k w := by
+    ∃ E : (Hold k).ker ≃L[ℝ] (Hold ref).ker, ∀ w, (E w).val=OC t N k w := by
   let A := fun j => L P (t j) k
   let solve := fun j => R (t j) k
   let ref := heldReferenceMark n (k.2.2.property.1.trans k.2.2.property.2) k.1
@@ -466,7 +474,7 @@ def ActualKernelComparison : Prop :=
   ∃ (P : Param) (t : ℕ → unitInterval) (N : ℕ), t 0=0 ∧ t N=1 ∧ Monotone t ∧
     (∀ k : Marks, let ref := heldReferenceMark n (k.2.2.property.1.trans k.2.2.property.2) k.1
        ∃ E : (Hold k).ker ≃L[ℝ] (Hold ref).ker,
-         ∀ w, (E w : Old k.1)=originalComparison g D raw z m ρ θ d ds δ C code ε P t N k w) ∧
+         ∀ w, (E w).val=originalComparison g D raw z m ρ θ d ds δ C code ε P t N k w) ∧
     (∀ (c : M) (v : Fin (n/20) → ℝ) (s : Icc lo hi), ContDiffAt ℝ ∞
       (chartComparison b g D raw z m ρ θ d ds δ C code ε P c lo t N) (extChartAt I c c,v,s.val)) ∧
     ∀ (c x : M) (hx : x∈(extChartAt I c).source) (v : Fin (n/20) → ℝ) (s : Icc lo hi) (Q : Y),
