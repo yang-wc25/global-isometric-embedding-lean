@@ -37,22 +37,22 @@ namespace Germ
 variable (f : Germ G H x y)
 
 theorem tendsto : Tendsto f.f (𝓝 x) (𝓝 y) := by
-  rw [← f.center]
-  exact (f.continuousOn.continuousAt f.near).tendsto
+  simpa only [f.center] using (f.continuousOn.continuousAt f.near).tendsto
 
 def pre (N : Neighborhood y) : Neighborhood x :=
   ⟨f.domain ∩ f.f ⁻¹' N.val,inter_mem f.near (f.tendsto N.property)⟩
 
 def subsetMap {A : Set X} {B : Set Y} (inside : A⊆f.domain) (hit : MapsTo f.f A B) : C(A,B) :=
   ⟨fun p => ⟨f.f p.val,hit p.property⟩,(f.continuousOn.comp_continuous continuous_subtype_val
-    (fun p : A => inside p.property)).subtype_mk _⟩
+    (fun p : A => inside p.property)).subtype_mk (fun p : A => hit p.property)⟩
 
 def pairMap {A : Set X} {B : Set Y} (inside : A⊆f.domain) (hit : MapsTo f.f A B) :
     neighborhoodPair G A ⟶ neighborhoodPair H B := by
   let F := f.subsetMap inside hit
   exact TopPair.ofHom (TopCat.ofHom F) (TopCat.ofHom
     ⟨fun p => ⟨F p.val,f.preserves _ (inside p.val.property) p.property⟩,
-      (F.continuous.comp continuous_subtype_val).subtype_mk _⟩) rfl
+      (F.continuous.comp continuous_subtype_val).subtype_mk
+        (fun p : {q : A // q.val ∈ G} => f.preserves _ (inside p.val.property) p.property)⟩) rfl
 
 theorem natural {A V : Set X} {B W : Set Y} (a : A⊆V) (b : B⊆W)
     (v : V⊆f.domain) (hitV : MapsTo f.f V W) (hitA : MapsTo f.f A B) :
