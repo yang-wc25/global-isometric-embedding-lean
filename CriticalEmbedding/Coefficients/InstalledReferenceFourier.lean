@@ -54,7 +54,7 @@ private theorem dot_extend {P Q : Type*} [Fintype P] [Fintype Q] (e : P ↪ Q) (
       simp [g,extendRegister,Function.partialInv,h])).symm
     _ = _ := by simp [g,extendRegister_apply]
 
-variable (D : NativeInventory Iₘ M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ)
+variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ)
   (z : NativeInteger n pos Nmin) (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
 
 def nativeFourierTable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
@@ -120,7 +120,10 @@ theorem nativeSlowDebit_closed (m : MasterChoices n) (ρ sf : OldLine n → M �
     (code : Fin ((D.beforePulse+1)*colors n) → ℝ) (ordinaryRatio : Fin D.beforePulse → ℝ)
     (pulseRatio terminalRatio : ℝ) (weight : Fin D.beforePulse → M → ℝ) (pulseAmp pulseEnergy : M → ℝ) :
     let T := nativeFourierTable D raw z seed (id : M → M)
-    let H := nativeSlowDebit D raw z m ρ sf θ d ds ε δ C code ordinaryRatio pulseRatio terminalRatio weight pulseAmp pulseEnergy
+    let H : SlowDebit.FourPartData (Fin D.beforePulse) (OldLabel n) (Fin (D.beforePulse+1))
+        (PublicMode n) (RetainedSite n (D.beforePulse+1)) M :=
+      nativeSlowDebit (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+        D raw z m ρ sf θ d ds ε δ C ordinaryRatio pulseRatio terminalRatio weight pulseAmp pulseEnergy
     T.install H = H := by
   intro T H
   have hU : (fun l => T.read (T.primaryU l))=H.primaryU := by
@@ -176,12 +179,16 @@ theorem NativeFourierCandidate.reference_fourier_mean (Cdrop : ℕ) (f₀ : D.In
     (g : ContMDiffRiemannianMetric Iₘ ∞ (CriticalEmbedding.E n) (TangentSpace Iₘ : M → Type _))
     (ρ sf : OldLine n → M → ℝ) (θ sw : Fin 2 → M → ℝ) (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ)
     (lo hi : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-    (m : MasterChoices n) (cand : NativeFourierCandidate D Cdrop f₀ t b g ρ sf θ sw d ds lo hi C code z m)
+    (m : MasterChoices n) (cand : NativeFourierCandidate (n := n) (M := M) (I := 𝓘(ℝ,CriticalEmbedding.E n))
+      (pos := pos) (Nmin := Nmin) (code := code) D Cdrop f₀ t b g ρ sf θ sw d ds lo hi C z m)
     (ε δ : ℝ) (ordinaryRatio : Fin D.beforePulse → ℝ) (pulseRatio terminalRatio : ℝ)
     (weight : Fin D.beforePulse → M → ℝ) (pulseAmp pulseEnergy : M → ℝ) :
     let raw := affineGlobalField D.atlas f₀ (D.jetCoordinates t)
     let T := nativeFourierTable D raw z seed (id : M → M)
-    let H := nativeSlowDebit D raw z m ρ sf θ d ds ε δ C code ordinaryRatio pulseRatio terminalRatio weight pulseAmp pulseEnergy
+    let H : SlowDebit.FourPartData (Fin D.beforePulse) (OldLabel n) (Fin (D.beforePulse+1))
+        (PublicMode n) (RetainedSite n (D.beforePulse+1)) M :=
+      nativeSlowDebit (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+        D raw z m ρ sf θ d ds ε δ C ordinaryRatio pulseRatio terminalRatio weight pulseAmp pulseEnergy
     T.RowSeparation H ∧ T.install H = H ∧
     ∀ (a : NormalCoefficientParameters n) (pulse : M → Icc lo hi),
       let P := terminalSpray seed id pulse a
