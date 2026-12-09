@@ -287,6 +287,38 @@ theorem NativeMarkedCell.exists_uniform_mixedStress_schwartz_section_on_tube {r 
   exact mixedStressPencil_schwartz_section_estimates j v.2.1 ξ T
     (apply_mixedStressRangeSection j v.2.1 ξ) (bound v hv scale hscale t ht) hm er ei her hei
 
+/-- The same closed-tube price controls both Schwartz solutions at every radial
+frequency, with reciprocal decay in the radius and the harmonic. -/
+theorem NativeMarkedCell.exists_uniform_radial_mixedStress_schwartz_section_on_tube {r : ℕ}
+    (c : NativeMarkedCell r A P W S N ι) (j : S ≃ₗ[ℝ] SymmetricSquare W)
+    (metric : S ≃L[ℝ] StrongDual ℝ S) (e : Basis ι ℝ W)
+    {C₀ : Shape} {D₀ : W →L[ℝ] Shape} (s : NativeCubicCenter r j metric e C₀ D₀ P K κ)
+    {μ : Measure (NativeMarkSource r c.d)} {L : Set (NativeMarkSource r c.d)} {H : Set CellRaw}
+    (hH : IsCompact H) (hL : IsCompact L) (works : ∀ v ∈ H, c.works j metric e s μ L v)
+    (smooth : c.smoothOnGuard) (onto : ∀ v ∈ H, Function.Surjective v.2.1)
+    {ρ : ℝ} (hρ : ρ ∈ Icc 0 c.scale) :
+    ∃ price : ℝ, 0 < price ∧ ∀ v ∈ H, ∀ scale ∈ Icc (0 : ℝ) ρ, ∀ t ∈ L,
+      ∀ radius : ℝ, 1 ≤ radius →
+      let ξ := radius • s.chart (1,c.angle (v,c.sectionPoint v + scale • t))
+      let T := mixedStressRangeSection j v.2.1 ξ
+      ∀ (m : ℝ), m ≠ 0 → ∀ er ei : SchwartzMap W (StrongDual ℝ (v.2.1).ker),
+        (∀ y, er y ∈ (mixedStressPencil j v.2.1 ξ).range) →
+        (∀ y, ei y ∈ (mixedStressPencil j v.2.1 ξ).range) →
+        let post := SchwartzMap.postcompCLM (𝕜 := ℝ) (E := W) (F := StrongDual ℝ (v.2.1).ker)
+          (G := StrongDual ℝ W) (by with_unfolding_all exact T)
+        let a := m⁻¹ • post ei
+        let b := (-m⁻¹) • post er
+        (∀ y, (-m) • mixedStressPencil j v.2.1 ξ (b y) = er y ∧
+          m • mixedStressPencil j v.2.1 ξ (a y) = ei y) ∧ ∀ k n : ℕ,
+          SchwartzMap.seminorm ℝ k n a ≤ |m|⁻¹ * (radius⁻¹ * price) * SchwartzMap.seminorm ℝ k n ei ∧
+          SchwartzMap.seminorm ℝ k n b ≤ |m|⁻¹ * (radius⁻¹ * price) * SchwartzMap.seminorm ℝ k n er := by
+  obtain ⟨price, hp, bound⟩ := c.exists_uniform_radial_mixedStressRangeSection_bound_on_tube
+    j metric e s hH hL works smooth onto hρ
+  refine ⟨price, hp, ?_⟩
+  intro v hv scale hscale t ht radius hradius ξ T m hm er ei her hei
+  exact mixedStressPencil_schwartz_section_estimates j v.2.1 ξ T
+    (apply_mixedStressRangeSection j v.2.1 ξ) (bound v hv scale hscale t ht radius hradius) hm er ei her hei
+
 end CompactSections
 
 theorem exists_smooth_native_marked_cell {r : ℕ} (hr : 4 ≤ r)
@@ -443,3 +475,4 @@ end CriticalEmbedding.SignedPencils.P04
 #print axioms CriticalEmbedding.SignedPencils.P04.NativeMarkedCell.exists_uniform_mixedStressPencil_section
 #print axioms CriticalEmbedding.SignedPencils.P04.NativeMarkedCell.exists_uniform_mixedStress_schwartz_section_on_tube
 #print axioms CriticalEmbedding.SignedPencils.P04.NativeMarkedCell.exists_uniform_radial_mixedStressRangeSection_bound_on_tube
+#print axioms CriticalEmbedding.SignedPencils.P04.NativeMarkedCell.exists_uniform_radial_mixedStress_schwartz_section_on_tube
