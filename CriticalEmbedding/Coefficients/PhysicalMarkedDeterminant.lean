@@ -50,7 +50,7 @@ private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) :=
   inferInstanceAs (NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E n)))
 
 variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (x : M)
-  (D : NativeInventory Iₘ M n pos) {Nmin : Fin 2 → ℕ}
+  (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ}
   (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ)
@@ -63,8 +63,10 @@ local notation "layout" => CoupledQuint.measuring pos D.name
   (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
 local notation "base" => fun (y : M) (i : Fin (D.beforePulse+1)) =>
   restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw i y
-local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "K" => (fun v : AngularPolynomial.Torus (n/20) => (Hold (x,v,pulse)).ker)
+local notation "Hold" => originalIntegerHeld (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
+local notation "K" => (fun v : AngularPolynomial.Torus (n/20) =>
+  LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,v,pulse))))
 
 local notation "Marks" => Equatorial.ProjectiveMark (E := Nrm x) z.oldRows
 
@@ -81,26 +83,31 @@ open Equatorial MarkedDerivativeNaturality
 local notation "Mod" => ProjectorModel n (n-1)
 local notation "Frame" => (Fin (2*n-1) → Host → StressCoordinateModel n)
 local notation "physical" => physicalMarkSection seed x D raw z m ρ sf θ d ds lo hi ε δ C code pulse
-local notation "rows" r fr lift => markedFrameSection seed D raw z sf ds b lo hi x pulse r fr lift
+local notation "rows" r:max fr:max lift:max => markedFrameSection seed D raw z sf ds b lo hi x pulse r fr lift
 
-variable (hf : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i))
-  (hs : ContMDiff Iₘ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (solvedScalarFamily layout ds base ε))
+variable (hf : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw i))
+  (hs : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞
+    (solvedScalarFamily (CoupledQuint.measuring pos D.name
+      (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n)))
+      (paidSiteColor (n := n))) ds (fun (point : M) (i : Fin (D.beforePulse+1)) =>
+        restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw i point) ε))
 
 local notation "win" => heldWindow x D raw z m ρ θ d ds b lo hi ε δ C code pulse
 local notation "atRow" => originalReadAt x b lo hi pulse
 local notation "wb" => physicalHeldBasis x D raw z m ρ θ d ds b lo hi ε δ C code pulse hf hs
 
-variable (b₁ b₂ : Basis (Fin (n-1)) ℝ (Nrm x)) (j : Fin (n-1))
-  (d₂ : ProjectorChartIndex n (n-1) (Nrm x)) (fr₁ fr₂ : Frame)
+variable (b₁ b₂ : Basis (Fin (n-1)) ℝ (normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)) (j : Fin (n-1))
+  (d₂ : ProjectorChartIndex n (n-1) (normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x))
+  (fr₁ fr₂ : Fin (2*n-1) → HeldChartMark (CriticalEmbedding.E n) (n/20) → StressCoordinateModel n)
 
 local notation "A₀" => z.oldRows
 local notation "sw" => switchChart A₀ b₁ j b₂ d₂
-local notation "mark₁" k => chartMark A₀ b₁ j k
-local notation "mark₂" k => chartMark A₀ b₂ d₂.pivot k
+local notation "mark₁" k:max => chartMark A₀ b₁ j k
+local notation "mark₂" k:max => chartMark A₀ b₂ d₂.pivot k
 local notation "left₁" k => normalizedMarkLift b₁ j k
 local notation "left₂" k => normalizedMarkLift b₂ d₂.pivot k
-local notation "S₁" => (fun v : Par×Mod => rows v.1 fr₁ (left₁ v.2))
-local notation "S₂" => (fun v : Par×Mod => rows v.1 fr₂ (left₂ v.2))
+local notation "S₁" => (fun v : Par×Mod => rows (Prod.fst v) fr₁ (left₁ (Prod.snd v)))
+local notation "S₂" => (fun v : Par×Mod => rows (Prod.fst v) fr₂ (left₂ (Prod.snd v)))
 local notation "readEq" => physical_equation_at_record seed x D raw z m ρ sf θ d ds b lo hi ε δ C code pulse hf hs
 local notation "actualBasis" => physical_basis_at_record x D raw z m ρ θ d ds b lo hi ε δ C code pulse hf hs
 local notation "windowRead" => heldWindow_reads x D raw z m ρ θ d ds b lo hi ε δ C code pulse
@@ -119,6 +126,7 @@ private theorem relative_transport_composition
   apply congrArg f.val
   apply Prod.ext <;> apply DFunLike.ext <;> intro i <;> rfl
 
+include hf hs in
 /-- Both original charts read the same actual mark. The comparison
 retains the commutation on each parameter and mark differential and
 on every integral marked coefficient. -/
