@@ -182,10 +182,11 @@ theorem exists_native_gaussian_host_of_rank_and_readings {r : ℕ} (hr : 4 ≤ r
   let guard := (fun v : StrongDual ℝ V => (chart.symm v).2) ⁻¹' U₀
   have hguard : IsOpen guard := hU₀.preimage (continuous_snd.comp chart.symm.continuous)
   have mem : u ∈ guard := by simpa only [guard,u,mem_preimage,ContinuousLinearEquiv.symm_apply_apply] using h₀
-  obtain ⟨b₀,_,hw⟩ := exists_full_shape_spectral_time_of_rank_and_readings_in j metric hm e
+  obtain ⟨b₂',_,hw⟩ := exists_full_shape_spectral_time_of_rank_and_readings_in j metric hm e
     (C p₀) (dC p₀) hon hdim u D σ sign hsign hn b₁ b₂ target hgood zero_lt_one guard (hguard.mem_nhds mem)
   obtain ⟨τ,θ,q,k,b,Q,root,Hess,hk,hu,h₂,active⟩ := nativeGaussianPathOfWindow
-    j metric e C dC p₀ hO hpO hC hdC chart slice σ sign U₀ b₀ hw
+    j metric e C dC p₀ hO hpO hC hdC chart slice σ sign U₀
+      ![(b₁ : StrongDual ℝ V),(b₂' : StrongDual ℝ V)] hw
   obtain ⟨H,Ψ,z₀,hz₀,hcenter,hΨ,host⟩ := hosts (θ p₀) hu h₂
   refine ⟨H,Ψ,z₀,?_⟩
   obtain ⟨U,W,X,ψ,δ,hU,hpU,_,hW,hzW,hWH,hX,hθX,hδ,hK,hKW,hψ,href,hpoints,_,hunit,hmeasure⟩ :=

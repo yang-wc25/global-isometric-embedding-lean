@@ -119,7 +119,7 @@ theorem exists_continued_installed_velocity_columns (f : InstalledGroupFrames a 
         let columns := continuedVelocityColumns j metric e C held β mask (installedResidualInclusion a) ξ right left
         let out := fun z g => physicalCubicTarget (columns z g).1 (columns z g).2
         ContDiffAt ℝ ∞ out (val,vel) ∧ (∀ w, out (val,w) = installedVelocityTarget a metric e f (held val) w) ∧
-          ∀ᶠ C' in 𝓝 C₀, ∀ g, Function.Surjective C' ∧
+          ∀ᶠ (C' : S →L[ℝ] F) in 𝓝 C₀, ∀ g : G₀, Function.Surjective C' ∧
             ContDiffAt ℝ ∞ (fun c => ξ c g) C' ∧ (∀ ν, ContDiffAt ℝ ∞ (fun c => right c g ν) C') ∧
             (∀ k, ContDiffAt ℝ ∞ (fun c => left c g k) C') ∧
             finrank ℝ (mixedStressPencil j C' (ξ C' g)).ker = 96 ∧
