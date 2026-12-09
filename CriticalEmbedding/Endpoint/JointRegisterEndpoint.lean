@@ -130,9 +130,9 @@ theorem threeRanks_of_numericalPivotWindow {K : ℕ} {w : Cells → ℝ}
   let cO : O × U ↪ Cells := Function.Embedding.inl
   let cL : A₁ × Lf ↪ Cells := Function.Embedding.inl.trans Function.Embedding.inr
   let cR : B₁ × Rt ↪ Cells := Function.Embedding.inr.trans Function.Embedding.inr
-  exact ⟨rowRank_of_numericalPivotWindow hw cO (Function.Embedding.subtype _) (by simpa only [← Nat.card_eq_fintype_card] using (selectedRegister_card S old).trans hS) h₀,
-    rowRank_of_numericalPivotWindow hw cL (Function.Embedding.subtype _) (by simpa only [← Nat.card_eq_fintype_card] using (selectedRegister_card S lef).trans hS) h₁,
-    rowRank_of_numericalPivotWindow hw cR (Function.Embedding.subtype _) (by simpa only [← Nat.card_eq_fintype_card] using (selectedRegister_card S rig).trans hS) h₂⟩
+  exact ⟨rowRank_of_numericalPivotWindow hw cO (Function.Embedding.subtype _) (by simpa only [← Nat.card_eq_fintype_card, old, Function.Embedding.inl_apply] using (selectedRegister_card S old).trans hS) h₀,
+    rowRank_of_numericalPivotWindow hw cL (Function.Embedding.subtype _) (by simpa only [← Nat.card_eq_fintype_card, lef, Function.Embedding.trans_apply, Function.Embedding.inl_apply, Function.Embedding.inr_apply] using (selectedRegister_card S lef).trans hS) h₁,
+    rowRank_of_numericalPivotWindow hw cR (Function.Embedding.subtype _) (by simpa only [← Nat.card_eq_fintype_card, rig, Function.Embedding.trans_apply, Function.Embedding.inl_apply, Function.Embedding.inr_apply] using (selectedRegister_card S rig).trans hS) h₂⟩
 
 theorem smallRegisterRanks_of_materialPivots {n : ℕ} (hn : realSliceDimensionThreshold ≤ n)
     (h₀ : n/20-2*((n/20)/5) ≤ Fintype.card U)
