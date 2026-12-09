@@ -3,6 +3,7 @@ import CriticalEmbedding.SignedPencils.P03.MeasuredAngularFailureDimension
 import CriticalEmbedding.SignedPencils.P03.MeasuredMaterialCubicCone
 import CriticalEmbedding.SignedPencils.P03.MeasuredSecondHighCorank
 import CriticalEmbedding.SignedPencils.P03.TerminalLabelFrames
+import Mathlib.LinearAlgebra.Dimension.RankNullity
 
 /-!
 # All signed groups from one measured material parameter
@@ -117,17 +118,119 @@ The definition is valid even where the dimension of that span changes. -/
 def measuredTerminalLabel (β : I → X) (i : I) : span ℝ (range β) :=
   ⟨β i,subset_span ⟨i,rfl⟩⟩
 
+/-- For symmetric forms vanishing at a nonzero direction, evaluation
+at a second, independent direction takes values in the annihilator of
+the first one. The double-kernel bound then bounds the single kernel. -/
+theorem single_stress_kernel_bound_of_double
+    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (hX : 1 < finrank ℝ X)
+    (hsym : ∀ w : W, ∀ x y : X, (w : LinearMap.BilinForm ℝ X) x y = (w : LinearMap.BilinForm ℝ X) y x)
+    {J : ℕ} (hdouble : ∀ x y : X, LinearIndependent ℝ ![x,y] →
+      finrank ℝ (doubleStressKernel W x y) ≤ J) (x : X) (hx : x ≠ 0) :
+    finrank ℝ (W.subtype.flip x).ker ≤ finrank ℝ X - 1 + J := by
+  obtain ⟨y,hxy⟩ := exists_linearIndependent_pair_of_one_lt_finrank hX hx
+  let K := (W.subtype.flip x).ker
+  let T := (W.subtype.flip y).comp K.subtype
+  have hxann : x ∈ T.range.dualCoannihilator := by
+    rw [Submodule.mem_dualCoannihilator]
+    rintro _ ⟨w,rfl⟩
+    exact (hsym w.val y x).trans (DFunLike.congr_fun w.property y)
+  have hpos : 0 < finrank ℝ T.range.dualCoannihilator :=
+    Module.finrank_pos_iff_exists_ne_zero.mpr
+      ⟨⟨x,hxann⟩,fun h => hx (congrArg Subtype.val h)⟩
+  let inc : T.ker →ₗ[ℝ] doubleStressKernel W x y :=
+    (K.subtype.comp T.ker.subtype).codRestrict _ fun w => by
+      change ((W.subtype.flip x) w.val.val,(W.subtype.flip y) w.val.val) = (0,0)
+      exact Prod.ext w.val.property w.property
+  have hi : Function.Injective inc := fun _ _ h =>
+    Subtype.ext (Subtype.ext (congrArg Subtype.val h))
+  have hk : finrank ℝ T.ker ≤ J :=
+    ((LinearEquiv.ofInjective inc hi).finrank_eq.le.trans inc.range.finrank_le).trans (hdouble x y hxy)
+  have ha := Subspace.finrank_add_finrank_dualCoannihilator_eq T.range
+  have ht := T.finrank_range_add_finrank_ker
+  change finrank ℝ K ≤ finrank ℝ X - 1 + J
+  omega
+
 /-- Elect one original raw parameter for the complete signed-group step.
 The material form image and terminal labels may depend on both the slow
 mark and the measured second reading. The same graph/second derivative
 is used for all three exclusions, so their full-measure sets can be
 intersected before any stress, sign or material point is selected.
 
-Only the actual pointwise stress rank, weak-kernel and label erasure
+Only the actual pointwise stress rank, double-kernel and label erasure
 properties remain as inputs. Angular branch bounds, the high-corank
 cutoff, the cubic conic charts, the definite plane and its projective
 chart are conclusions of the election. The terminal span is allowed
 to have dimension p-1. No smoothly chosen basis for it is assumed. -/
+theorem ae_supported_material_signed_patches_of_double {n p J b e l : ℕ}
+    (c : ℝ) (hc : 0≤c) (hn : measuredSignedGroupThreshold c hc≤n)
+    (hJ : (J : ℝ)≤c*Real.sqrt (n : ℝ))
+    (B : Z →L[ℝ] N) (hB : Function.Surjective B)
+    (T : S × V → MaterialCubicOperator Z X)
+    (β : S × V → I → X) (mask : S × V → I → ℝ)
+    (hX : finrank ℝ X=n) (hZ : finrank ℝ Z=n+(n-1)) (hN : finrank ℝ N=n-1)
+    (hmarks : finrank ℝ S≤n+1+n/20)
+    (O : Set (S × V)) (hO : IsOpen O) (hT : ContDiffOn ℝ ∞ T O)
+    (hβ : ∀ i, ContDiffOn ℝ ∞ (fun s => β s i) O)
+    (hmask : ∀ i, ContDiffOn ℝ ∞ (fun s => mask s i) O)
+    (Ω : Set (RealChartSpace p × S)) (hΩ : IsOpen Ω)
+    (C : RealChartSpace p × S → Z →L[ℝ] N) (second : RealChartSpace p × S → V)
+    (hpivot : ∀ z∈Ω,
+      (supportedKernelRightBlock (supportedRankKernelChartOperator B hB (C z))).IsInvertible)
+    (hΨ : ContDiffOn ℝ ∞ (fun z => (supportedRankKernelGraph B hB (C z),second z)) Ω)
+    (hraw : ∀ z∈Ω, Function.Surjective (fderiv ℝ
+      (fun q => (supportedRankKernelGraph B hB (C (q,z.2)),second (q,z.2))) z.1))
+    (hl : l≤n/20) :
+    ∀ᵐ q : RealChartSpace p, ∀ a : S, (q,a)∈Ω →
+      let s := (a,second (q,a))
+      s∈O → ∀ hi : Function.Injective (materialCubicForm (T s)),
+      let W := materialCubicHeld (T s)
+      let D := supportedMaterialResidual (T s) hi (C (q,a))
+      let P := span ℝ (range (β s))
+      n/20-1≤finrank ℝ P → finrank ℝ P≤l →
+      (∀ L : Finset I, L.card=b → span ℝ (measuredTerminalLabel (β s) '' (L : Set I))=⊤) →
+      e+b≤(Finset.univ.filter (fun i => mask s i≠0)).card+1 →
+      (∀ L : Finset I, L.card=e → (∀ i∈L, mask s i≠0) →
+        span ℝ (heldCubicSquare W P (measuredTerminalLabel (β s)) (mask s) '' (L : Set I))=⊤) →
+      (∀ v : W, ∀ x y : X, (v : LinearMap.BilinForm ℝ X) x y=(v : LinearMap.BilinForm ℝ X) y x) →
+      (∀ x y : X, LinearIndependent ℝ ![x,y] → finrank ℝ (doubleStressKernel W x y)≤J) →
+      (∀ v : D.ker, v≠0 → 97*n/100≤finrank ℝ (kernelForm W D v).range) →
+      ∃ hD : Function.Surjective D, ∀ (τ : D.ker) (sign : ℝ),
+        n/9≤signedInertiaIndex (materialStressQuadratic W D τ) sign →
+        let bad := materialAngularFailureCone W D ⊤ ∪ materialAngularFailureCone W D P
+        Nonempty (MaterialSignedGroupPatch W D hD τ sign bad (β s) (mask s)
+          96 (n/(17*96)) (n/9)) := by
+  classical
+  obtain ⟨hlarge,hrn,htest,hschur,hleft,hweak,hJt,ht,hcleft,hcweak⟩ :=
+    Classical.choose_spec (absolute_measured_group_costs c hc) n hn J hJ
+  have hn₁ : 1≤n := by omega
+  have ha := ae_supported_label_span_angular_bounds B hB T β O hO hT hβ Ω hΩ C second
+    hpivot hΨ hraw hX hZ hN hn₁ hmarks hschur
+  have hh := ae_supported_high_corank_bound B hB T O hO hT Ω hΩ C second
+    hpivot hΨ hraw hX hZ hN hn₁ hmarks
+  have hcubic := ae_supported_material_cubic_cones B hB T β mask hX hZ hN hlarge hmarks
+    O hO hT hβ hmask Ω hΩ C second hpivot hΨ hraw b e l hl
+  filter_upwards [ha,hh,hcubic] with q hqa hqh hqc
+  intro a haΩ hs hi hPlower hPupper hlabels hcard herase hsym hdouble hrank
+  let s := (a,second (q,a))
+  let W := materialCubicHeld (T s)
+  let D := supportedMaterialResidual (T s) hi (C (q,a))
+  let P := span ℝ (range (β s))
+  have hdim : 1 < finrank ℝ X := by rw [hX]; omega
+  have hsingle' := single_stress_kernel_bound_of_double W hdim hsym hdouble
+  obtain ⟨hfull,hterminal⟩ := hqa a haΩ hs hi hPlower hsym hsingle' hdouble hrank
+  have hhigh := hqh a haΩ hs hi
+  have hcone : MaterialCubicConicCharts W D P (β s) (mask s) 96 :=
+    hqc a haΩ hs hi P (measuredTerminalLabel (β s)) (fun _ => rfl) hPupper hlabels hcard herase
+      hsym J (97*n/100) hsingle' hdouble hrank (by rw [hX]; exact hcleft) hcweak
+  obtain ⟨hD,hW,_⟩ := supported_material_residual_dimensions hn₁ B hB hZ hN (C (q,a))
+    (hpivot _ haΩ) (T s) hi
+  refine ⟨hD,?_⟩
+  intro τ sign hinertia
+  exact exists_material_patch_of_angular_branch_bounds W D hD hX hW hN τ sign (by norm_num) hrn
+    htest hinertia P (β s) (mask s) hcone hsym hJt ht hsingle' hdouble hhigh hfull hterminal
+    hrank hleft hweak
+
+/-- The signed-patch election with both pointwise kernel bounds supplied. -/
 theorem ae_supported_material_signed_patches {n p J b e l : ℕ}
     (c : ℝ) (hc : 0≤c) (hn : measuredSignedGroupThreshold c hc≤n)
     (hJ : (J : ℝ)≤c*Real.sqrt (n : ℝ))
@@ -158,7 +261,7 @@ theorem ae_supported_material_signed_patches {n p J b e l : ℕ}
       e+b≤(Finset.univ.filter (fun i => mask s i≠0)).card+1 →
       (∀ L : Finset I, L.card=e → (∀ i∈L, mask s i≠0) →
         span ℝ (heldCubicSquare W P (measuredTerminalLabel (β s)) (mask s) '' (L : Set I))=⊤) →
-      (∀ v : W, ∀ x y : X, (v : LinearMap.BilinForm ℝ X) x y=v y x) →
+      (∀ v : W, ∀ x y : X, (v : LinearMap.BilinForm ℝ X) x y=(v : LinearMap.BilinForm ℝ X) y x) →
       (∀ x : X, x≠0 → finrank ℝ (W.subtype.flip x).ker≤n-1+J) →
       (∀ x y : X, LinearIndependent ℝ ![x,y] → finrank ℝ (doubleStressKernel W x y)≤J) →
       (∀ v : D.ker, v≠0 → 97*n/100≤finrank ℝ (kernelForm W D v).range) →
@@ -167,38 +270,10 @@ theorem ae_supported_material_signed_patches {n p J b e l : ℕ}
         let bad := materialAngularFailureCone W D ⊤ ∪ materialAngularFailureCone W D P
         Nonempty (MaterialSignedGroupPatch W D hD τ sign bad (β s) (mask s)
           96 (n/(17*96)) (n/9)) := by
-  classical
-  obtain ⟨hlarge,hrn,htest,hschur,hleft,hweak,hJt,ht,hcleft,hcweak⟩ :=
-    Classical.choose_spec (absolute_measured_group_costs c hc) n hn J hJ
-  have hn₁ : 1≤n := by omega
-  have ha := ae_supported_label_span_angular_bounds B hB T β O hO hT hβ Ω hΩ C second
-    hpivot hΨ hraw hX hZ hN hn₁ hmarks hschur
-  have hh := ae_supported_high_corank_bound B hB T O hO hT Ω hΩ C second
-    hpivot hΨ hraw hX hZ hN hn₁ hmarks
-  have hcubic := ae_supported_material_cubic_cones B hB T β mask hX hZ hN hlarge hmarks
-    O hO hT hβ hmask Ω hΩ C second hpivot hΨ hraw b e l hl
-  filter_upwards [ha,hh,hcubic] with q hqa hqh hqc
-  intro a haΩ hs hi hPlower hPupper hlabels hcard herase hsym hsingle hdouble hrank
-  let s := (a,second (q,a))
-  let W := materialCubicHeld (T s)
-  let D := supportedMaterialResidual (T s) hi (C (q,a))
-  let P := span ℝ (range (β s))
-  have hsingle' (x : X) (hx : x≠0) :
-      finrank ℝ (W.subtype.flip x).ker≤finrank ℝ X-1+J := by
-    rw [hX]
-    exact hsingle x hx
-  obtain ⟨hfull,hterminal⟩ := hqa a haΩ hs hi hPlower hsym hsingle' hdouble hrank
-  have hhigh := hqh a haΩ hs hi
-  have hcone : MaterialCubicConicCharts W D P (β s) (mask s) 96 :=
-    hqc a haΩ hs hi P (measuredTerminalLabel (β s)) (fun _ => rfl) hPupper hlabels hcard herase
-      hsym J (97*n/100) hsingle' hdouble hrank (by rw [hX]; exact hcleft) hcweak
-  obtain ⟨hD,hW,_⟩ := supported_material_residual_dimensions hn₁ B hB hZ hN (C (q,a))
-    (hpivot _ haΩ) (T s) hi
-  refine ⟨hD,?_⟩
-  intro τ sign hinertia
-  exact exists_material_patch_of_angular_branch_bounds W D hD hX hW hN τ sign (by norm_num) hrn
-    htest hinertia P (β s) (mask s) hcone hsym hJt ht hsingle' hdouble hhigh hfull hterminal
-    hrank hleft hweak
+  filter_upwards [ae_supported_material_signed_patches_of_double (b := b) (e := e) c hc hn hJ B hB T β mask
+    hX hZ hN hmarks O hO hT hβ hmask Ω hΩ C second hpivot hΨ hraw hl] with q hq
+  intro a ha hs hi hlo hup hlabels hcard herase hsym _ hdouble hrank
+  exact hq a ha hs hi hlo hup hlabels hcard herase hsym hdouble hrank
 
 end CommonParameter
 
@@ -207,3 +282,4 @@ end CriticalEmbedding.SignedPencils.P03
 #print axioms CriticalEmbedding.SignedPencils.P03.absolute_measured_group_costs
 #print axioms CriticalEmbedding.SignedPencils.P03.supported_material_residual_dimensions
 #print axioms CriticalEmbedding.SignedPencils.P03.ae_supported_material_signed_patches
+

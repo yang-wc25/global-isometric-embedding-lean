@@ -172,9 +172,64 @@ theorem measured_signed_patches_both_signs
   have hsize : n/9≤n/8 := by omega
   exact ⟨hgroups τ 1 (hsize.trans hp),hgroups τ (-1) (hsize.trans hn)⟩
 
+/-- For the symmetric forms of the actual measured table, the two-direction
+kernel bound also bounds each one-direction kernel. Both signs therefore
+use the same registered group election with only the measured two-direction
+and residual rank estimates as rank inputs. -/
+theorem measured_signed_patches_both_signs_of_double
+    (hmaterial : MaterialRankInertia IM g joint basic color count live active name)
+    (x : M) (d : Deletion) (hg : ∀ i, MDifferentiableAt IM 𝓘(ℝ,ℝ) (g (basic i)) x)
+    (σ : StrongDual ℝ (TangentSpace IM x) ≃ₗ[ℝ] X) (A : Matrix I (Fin (n/20)) ℤ)
+    (hdet : ∀ e : Fin (n/20) ↪ I, ((A.submatrix e id).map (Int.cast : ℤ → ℝ)).det≠0)
+    (hcard : Fintype.card I=4*n)
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (E₀ : V ≃ₗ[ℝ] PencilStressCoordinates n) (basis : Basis (Fin n) ℝ X)
+    (B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ))
+    (C : measuredHeldForms basis B →ₗ[ℝ] R) (mask : I → ℝ)
+    (loss cost : ℕ) (hn : 6400*(cost+1)≤n)
+    (hcost : loss^2≤cost*n) (hmask : (Finset.univ.filter fun i => mask i=0).card≤loss)
+    (κ : ℝ) (hκ : 0<κ)
+    (hfloor : let jet := fun i => (g (basic i) x,basis.equivFun (σ (mvfderiv IM (g (basic i)) x)))
+      ∀ L : Finset I, L.card=(31*n+9)/10 → ∀ q : V, B (E₀ q)=0 →
+      κ*‖q‖^2≤∑ i∈L, (mask i*dotProduct (optionalCharacterRows A id jet i) (E₀ q))^2)
+    (htwo : ∀ u v : X, LinearIndependent ℝ ![u,v] →
+      finrank ℝ (doubleStressKernel (measuredHeldForms basis B) u v)≤J)
+    (hrank : ∀ v : C.ker, v≠0 →
+      97*n/100≤finrank ℝ (kernelForm (measuredHeldForms basis B) C v).range)
+    (hord : ∀ i, IsMeasuredSquare basis B (σ (mvfderiv IM (g (live d i)) x)))
+    (hsingle : ∀ i, ({i} : Finset _)∉(active d).image name →
+      IsMeasuredSquare basis B (σ (mvfderiv IM (g (joint i)) x)))
+    (hpair : ∀ i j, i≠j → color i=color j → ({i,j} : Finset _)∉(active d).image name →
+      IsMeasuredSquare basis B (σ (mvfderiv IM (g (joint i)) x)+σ (mvfderiv IM (g (joint j)) x))) :
+    let β := fun i => σ (mvfderiv IM
+      (fun y => dotProduct (fun k => (A i k : ℝ)) (fun k => g (basic k) y)) x)
+    measuredSignedPatchConclusion (measuredHeldForms basis B) C β mask n J
+      (n/20) ((31*n+9)/10) (n/20) →
+    ∃ hC : Function.Surjective C, ∀ τ : C.ker, τ≠0 →
+      let P := span ℝ (range β)
+      let bad := materialAngularFailureCone (measuredHeldForms basis B) C ⊤ ∪
+        materialAngularFailureCone (measuredHeldForms basis B) C P
+      Nonempty (MaterialSignedGroupPatch (measuredHeldForms basis B) C hC τ 1 bad β mask
+        96 (n/(17*96)) (n/9)) ∧
+      Nonempty (MaterialSignedGroupPatch (measuredHeldForms basis B) C hC τ (-1) bad β mask
+        96 (n/(17*96)) (n/9)) := by
+  have hdim : finrank ℝ X = n := by simpa using Module.finrank_eq_card_basis basis
+  have hX : 1 < finrank ℝ X := by omega
+  have hsym (q : measuredHeldForms basis B) (u v : X) :
+      (q : LinearMap.BilinForm ℝ X) u v = (q : LinearMap.BilinForm ℝ X) v u := by
+    obtain ⟨w,rfl⟩ := (measuredHeldEquiv basis B).surjective q
+    exact materialStress_symm (w : PencilStressCoordinates n) _ _
+  have hone (u : X) (hu : u ≠ 0) :
+      finrank ℝ ((measuredHeldForms basis B).subtype.flip u).ker ≤ n-1+J := by
+    simpa only [hdim] using
+      single_stress_kernel_bound_of_double (measuredHeldForms basis B) hX hsym htwo u hu
+  exact measured_signed_patches_both_signs hmaterial x d hg σ A hdet hcard E₀ basis B C mask
+    loss cost hn hcost hmask κ hκ hfloor hone htwo hrank hord hsingle hpair
+
 end Material
 
 end CriticalEmbedding.SignedPencils.P03
 
 #print axioms CriticalEmbedding.SignedPencils.P03.measured_material_stress_inertia
 #print axioms CriticalEmbedding.SignedPencils.P03.measured_signed_patches_both_signs
+

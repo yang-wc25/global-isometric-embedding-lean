@@ -80,6 +80,31 @@ variable {S V X Z N I : Type*} [Fintype I]
 local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
+open GlobalEmbedding.Paper CriticalEmbedding.SignedPencils.P02 in
+/-- A frame covering the whole measured kernel is injective at the held
+dimension. Rank-nullity for the table and the frame forces its kernel to vanish. -/
+theorem measured_frame_injective_of_range {n : ℕ} (hn : 7 ≤ n)
+    (hZ : finrank ℝ Z = n + (n-1))
+    (B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ))
+    (J : Z →L[ℝ] PencilStressCoordinates n) (hframe : J.range = B.ker) :
+    Function.Injective J := by
+  have hdim : finrank ℝ (PencilStressCoordinates n) = criticalDim n :=
+    (Module.finrank_fin_fun ℝ).trans (stressCoordinateCount n)
+  have htable := B.finrank_range_add_finrank_ker
+  rw [hdim] at htable
+  have hrange : finrank ℝ B.range ≤ verticalSlotCount n := calc
+    finrank ℝ B.range ≤ finrank ℝ (Fin (verticalSlotCount n) → ℝ) := B.range.finrank_le
+    _ = verticalSlotCount n := Module.finrank_fin_fun ℝ
+  have hsplit := (criticalDimensionSplits hn).2.1
+  have hrow : finrank ℝ J.range + finrank ℝ J.ker = finrank ℝ Z :=
+    J.toLinearMap.finrank_range_add_finrank_ker
+  rw [hframe,hZ] at hrow
+  change Function.Injective J.toLinearMap
+  apply LinearMap.ker_eq_bot.mp
+  apply Submodule.finrank_eq_zero.mp
+  change finrank ℝ J.ker = 0
+  omega
+
 /-- The common raw election on the physical coefficient chart. Every
 qualifying material point may use its actual tangent basis and measured
 table. The frame covers that table's whole kernel; the conclusion's
@@ -121,48 +146,82 @@ theorem ae_original_measured_signed_group_patches {n p J b e l : ℕ}
         (β s) (mask s) n J b e l := by
   classical
   let T := fun s => measuredStressMaterialOperator (frame s) (read s)
-  have hall := ae_supported_material_signed_patches c hc hn hJ anchor hanchor T β mask hX hZ hN
+  have hall := ae_supported_material_signed_patches (b := b) (e := e) c hc hn hJ anchor hanchor T β mask hX hZ hN
     hmarks O hO (measuredStressMaterialOperator_smooth O frame read hf hr) hβ hmask Ω hΩ C second
     hpivot hΨ hraw hl
   filter_upwards [hall] with q hq
   intro a haΩ hs basis B hread hframe hi
   let s := (a,second (q,a))
-  let W := materialCubicHeld (T s)
-  have hreadOnto : Function.Surjective (read s) := by
-    rw [hread]
-    exact basis.equivFun.surjective
-  have hT := measuredStressMaterialOperator_injective (frame s) (read s) hi hreadOnto
-  let D := supportedMaterialResidual (T s) hT (C (q,a))
+  let T₀ := measuredStressMaterialOperator (frame s) basis.equivFun.toContinuousLinearEquiv.toContinuousLinearMap
+  have hTs : T s = T₀ := congrArg (measuredStressMaterialOperator (frame s)) hread
+  have hpoint := hq a haΩ hs
+  rw [hTs] at hpoint
+  let W := materialCubicHeld T₀
+  have hT := measuredStressMaterialOperator_injective (frame s)
+    basis.equivFun.toContinuousLinearEquiv.toContinuousLinearMap hi basis.equivFun.surjective
+  let D := supportedMaterialResidual T₀ hT (C (q,a))
   let j := measuredStressCoefficientFrame B (frame s) hframe hi
   let D' := (C (q,a)).toLinearMap.comp j.symm.toLinearMap
   have hactual : measuredSignedPatchConclusion W D (β s) (mask s) n J b e l := by
     intro hPlower hPupper hlabels hcard herase hsingle hdouble hrank
-    exact hq a haΩ hs hT hPlower hPupper hlabels hcard herase
-      (measuredStressMaterialOperator_symm (frame s) (read s)) hsingle hdouble hrank
-  have hW : W=measuredHeldForms basis B := by
-    change materialCubicHeld (measuredStressMaterialOperator (frame s) (read s))=_
-    rw [hread]
-    exact measuredStressMaterialOperator_held basis B (frame s) hframe
-  have hD : D.comp (LinearEquiv.ofEq _ _ hW).symm.toLinearMap=measuredHeldResidual basis B D' := by
-    apply LinearMap.ext
-    intro y
-    obtain ⟨v,rfl⟩ := (measuredHeldEquiv basis B).surjective y
-    obtain ⟨z,rfl⟩ := j.surjective v
-    let e' := LinearEquiv.ofEq _ _ hW
-    have he : e' (materialCubicRow (T s) z)=measuredHeldEquiv basis B (j z) := by
-      apply Subtype.ext
-      change materialCubicForm (measuredStressMaterialOperator (frame s) (read s)) z=
-        pencilStressReading basis (frame s z)
-      rw [hread]
-      exact measuredStressMaterialOperator_original basis (frame s) z
-    have hback : e'.symm (measuredHeldEquiv basis B (j z))=materialCubicRow (T s) z := by
-      rw [← he,e'.symm_apply_apply]
-    change supportedMaterialResidual (T s) hT (C (q,a)) (e'.symm (measuredHeldEquiv basis B (j z)))=_
-    rw [hback,supportedMaterialResidual_row,measuredHeldResidual_apply]
-    change C (q,a) z=C (q,a) (j.symm (j z))
+    exact hpoint hT hPlower hPupper hlabels hcard herase
+      (measuredStressMaterialOperator_symm (frame s) _) hsingle hdouble hrank
+  have hW : W = measuredHeldForms basis B := measuredStressMaterialOperator_held basis B (frame s) hframe
+  have hCj : (D'.comp j.toLinearMap).toContinuousLinearMap = C (q,a) := by
+    apply ContinuousLinearMap.ext
+    intro z
+    change C (q,a) (j.symm (j z)) = C (q,a) z
     rw [j.symm_apply_apply]
+  have hD := supportedMaterialResidual_to_measured basis B (frame s) hframe hi D'
+  change (supportedMaterialResidual T₀ hT (D'.comp j.toLinearMap).toContinuousLinearMap).comp
+    (LinearEquiv.ofEq _ _ hW).symm.toLinearMap = measuredHeldResidual basis B D' at hD
+  rw [hCj] at hD
   exact (measured_signed_patch_transport hW D (measuredHeldResidual basis B D') hD
     (β s) (mask s) n J b e l).mp hactual
+
+/-- Covering the measured kernel determines the coefficient equivalence at each mark.
+The residual acts on the original coefficients through this very frame. -/
+theorem ae_original_measured_signed_group_patches_of_range {n p J b e l : ℕ}
+    (c : ℝ) (hc : 0≤c) (hn : measuredSignedGroupThreshold c hc≤n)
+    (hJ : (J : ℝ)≤c*Real.sqrt (n : ℝ))
+    (anchor : Z →L[ℝ] N) (hanchor : Function.Surjective anchor)
+    (frame : S × V → Z →L[ℝ] PencilStressCoordinates n)
+    (read : S × V → X →L[ℝ] (Fin n → ℝ))
+    (β : S × V → I → X) (mask : S × V → I → ℝ)
+    (hX : finrank ℝ X=n) (hZ : finrank ℝ Z=n+(n-1)) (hN : finrank ℝ N=n-1)
+    (hmarks : finrank ℝ S≤n+1+n/20)
+    (O : Set (S × V)) (hO : IsOpen O)
+    (hf : ContDiffOn ℝ ∞ frame O) (hr : ContDiffOn ℝ ∞ read O)
+    (hβ : ∀ i, ContDiffOn ℝ ∞ (fun s => β s i) O)
+    (hmask : ∀ i, ContDiffOn ℝ ∞ (fun s => mask s i) O)
+    (Ω : Set (RealChartSpace p × S)) (hΩ : IsOpen Ω)
+    (C : RealChartSpace p × S → Z →L[ℝ] N) (second : RealChartSpace p × S → V)
+    (hpivot : ∀ z∈Ω,
+      (supportedKernelRightBlock (supportedRankKernelChartOperator anchor hanchor (C z))).IsInvertible)
+    (hΨ : ContDiffOn ℝ ∞ (fun z => (supportedRankKernelGraph anchor hanchor (C z),second z)) Ω)
+    (hraw : ∀ z∈Ω, Function.Surjective (fderiv ℝ
+      (fun q => (supportedRankKernelGraph anchor hanchor (C (q,z.2)),second (q,z.2))) z.1))
+    (hl : l≤n/20) :
+    ∀ᵐ q : RealChartSpace p, ∀ a : S, (q,a)∈Ω →
+      let s := (a,second (q,a))
+      s∈O → ∀ (basis : Basis (Fin n) ℝ X)
+        (B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ)),
+      read s=basis.equivFun.toContinuousLinearEquiv.toContinuousLinearMap →
+      (frame s).range = B.ker → ∃ j : Z ≃ₗ[ℝ] B.ker,
+        (∀ z, (j z : PencilStressCoordinates n) = frame s z) ∧
+        measuredSignedPatchConclusion (measuredHeldForms basis B)
+          (measuredHeldResidual basis B ((C (q,a)).toLinearMap.comp j.symm.toLinearMap))
+          (β s) (mask s) n J b e l := by
+  have hlarge := (Classical.choose_spec (absolute_measured_group_costs c hc) n hn J hJ).1
+  have hall := ae_original_measured_signed_group_patches (b := b) (e := e) c hc hn hJ anchor hanchor frame read
+    β mask hX hZ hN hmarks O hO hf hr hβ hmask Ω hΩ C second hpivot hΨ hraw hl
+  filter_upwards [hall] with q hq
+  intro a haΩ hs basis B hread hframe
+  let s := (a,second (q,a))
+  have hi := measured_frame_injective_of_range (n := n) (by omega) hZ B (frame s) hframe
+  exact ⟨measuredStressCoefficientFrame B (frame s) hframe hi,
+    measuredStressCoefficientFrame_val B (frame s) hframe hi,
+    hq a haΩ hs basis B hread hframe hi⟩
 
 end ActualTable
 
@@ -229,3 +288,4 @@ end CriticalEmbedding.SignedPencils.P03
 
 #print axioms CriticalEmbedding.SignedPencils.P03.ae_original_measured_signed_group_patches
 #print axioms CriticalEmbedding.SignedPencils.P03.measured_signed_patch_from_actual_register
+
