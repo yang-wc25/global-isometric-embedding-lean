@@ -5310,6 +5310,208 @@ theorem SpatialGaussianFamily.exists_registered_center_mean_right_jet
     (regular.of_le (by simp)).contDiffWithinAt hδ ?_ u v
   exact mul_le_mul_of_nonneg_left (bound j hj) (pow_nonneg hδ j)
 
+variable (G)
+
+/-- Realize the entire finite material history as one placed normal field at the
+evaluation width. The vanishing on the row kernel holds for every signed grade. -/
+theorem SpatialGaussianFamily.exists_placed_history_normal_reading
+    (T : SymmetricTensorSection (I := 𝓘(ℝ,X)) (M := M)) (scalar : ℝ) (degree : ℕ)
+    (reg : ContDiffOn ℝ ∞ (chartTensorField (site.chart i) T.val) D.domain)
+    (chart : site.chart i ∈ IsManifold.maximalAtlas 𝓘(ℝ,X) ∞ M)
+    (cut : X → ℝ) (hc : ContDiffOn ℝ ∞ cut D.domain)
+    (outside : ∀ x ∈ D.domain, x ∉ D.support → cut x = 0) :
+    let tab := G.table pol
+    let stages := constructedMeanGrade A (fun z ↦ D.readGlobalMeanTensor T z.1) scalar tab.operator
+    (∀ (j : Fin (degree+1)) (a : I), G.Coefficients a (stages (degree-j.val)).2) →
+    ∀ d : ℝ, let w := fun x : X ↦ ∑ l ∈ Finset.range (degree+1),
+      d^l • D.materialMeanDifference A tab T scalar l x
+    ContDiffOn ℝ ∞ w D.domain ∧ ∃ V : QuarticMeanField n M, tsupport V.field ⊆ (site.chart i).symm '' D.support ∧
+      NormalMeanReading F (site.chart i) σ V D.domain
+        (fun u v x ↦ -(cut x * w x (D.stress.symm (symmetricSquareProduct X u v)))) := by
+  classical
+  intro tab stages coeff d w
+  have data (l : ℕ) (hl : l ≤ degree) (a : I) : G.Coefficients a (stages l).2 := by
+    let j : Fin (degree+1) := ⟨degree-l,by omega⟩
+    have index : degree-j.val = l := by dsimp [j]; omega
+    simpa only [index] using coeff j a
+  have smooth (l : ℕ) (hl : l ≤ degree) :
+      ContDiffOn ℝ ∞ (D.materialMeanDifference A tab T scalar l) D.domain := by
+    cases l with
+    | zero => exact (G.exists_zero_difference_price_of_chartTensor pol T scalar (data 0 hl) 0 reg).1
+    | succ l =>
+      exact (G.exists_positive_difference_price pol T scalar l
+        (fun j a ↦ data (l+1-j.val) ((Nat.sub_le _ _).trans hl) a) 0).1
+  have hw : ContDiffOn ℝ ∞ w D.domain := ContDiffOn.sum fun l hl ↦
+    (smooth l (Nat.lt_succ_iff.mp (Finset.mem_range.mp hl))).const_smul (d^l)
+  let placed := D.withPrimaryDifference w cut hw hc outside
+  obtain ⟨V,support,germ⟩ := placed.exists_placed chart
+  refine ⟨hw,V,support,?_⟩
+  apply NormalMeanReading.active placed Subset.rfl (fun x hx ↦ (germ x hx).self_of_nhds)
+  intro x hx s hs
+  have vanish : w x s = 0 := by
+    simp only [w,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,smul_eq_mul,
+      D.materialMeanDifference_kills_kernel A tab T scalar _ x hx s hs,mul_zero,Finset.sum_const_zero]
+  change -(cut x * w x s) = 0
+  rw [vanish,mul_zero,neg_zero]
+
+private theorem smooth_history_center_integral (degree : ℕ) (t : Fin (degree+1) → MeanIntensityField A)
+    (coeff : ∀ j a, G.Coefficients a (t j)) (centers : Set X)
+    (compact : IsCompact centers) (inside : centers ⊆ D.domain) :
+    let packet := fun (d : ℝ) z b l ↦ ∑ j : Fin (degree+1), d^j.val * t j z b l
+    let L := G.mother pol
+    let full := fun (d : ℝ) (x : X) ↦ ∑ a : I, (G.transport a)
+      (∫ y, ((L a).atNativeCenter x).physicalAmplitude (packet d) y d ∂(L a).nativeMeasure)
+    ∃ r > 0, ∃ flight > 0, ∀ d ∈ Ioc (0:ℝ) r,
+      (∀ a, G.radius a d ∈ Ioc (0:ℝ) 1 ∧ |d/G.radius a d| ≤ flight) →
+      ∀ z ∈ centers, ContDiffAt ℝ ∞ (full d) z := by
+  classical
+  intro packet L full
+  obtain ⟨K,hK,cover,sub⟩ := exists_compact_between compact D.openDomain inside
+  let J := Fin (degree+1)
+  choose rad hr cap travel ht buy using fun p : J × I ↦
+    (coeff p.1 p.2).exists_smooth_physicalAmplitude_integral_remainder (pol := pol) K hK sub
+  have small : ∀ᶠ s in 𝓝[>] (0:ℝ), ∀ p : J × I, s < min (rad p) (travel p) :=
+    eventually_all.2 fun p ↦ (eventually_lt_nhds (lt_min (hr p) (ht p))).filter_mono nhdsWithin_le_nhds
+  obtain ⟨r,hr₀,fit⟩ := ((self_mem_nhdsWithin : Ioi (0:ℝ) ∈ 𝓝[>] (0:ℝ)).and small).exists
+  refine ⟨r,hr₀,r,hr₀,?_⟩
+  intro d hd radii z hz
+  let f := fun (j : J) (a : I) (x y : X) ↦ ((L a).atNativeCenter x).physicalAmplitude (t j) y d
+  let value := fun (j : J) (a : I) (x : X) ↦ (G.transport a) (∫ y, f j a x y ∂(L a).nativeMeasure)
+  have layer (j : J) (a : I) (x : X) (hx : x ∈ K) :
+      Integrable (f j a x) (L a).nativeMeasure ∧ ContDiffAt ℝ ∞ (value j a) x := by
+    obtain ⟨_,_,purchase⟩ := buy (j,a) 0 0
+    obtain ⟨integrable,_,regular,_⟩ := purchase d
+      ⟨hd.1,hd.2.trans ((fit (j,a)).le.trans (min_le_left ..))⟩ (radii a).1
+      ((radii a).2.trans ((fit (j,a)).le.trans (min_le_right ..))) x hx
+    refine ⟨integrable,?_⟩
+    let frozen := fun x : X ↦ ∫ y, G.nativeReading pol a (t j) 0 0 y x ∂(L a).nativeMeasure
+    have base : ContDiffOn ℝ ∞ frozen D.domain := by
+      apply materialIntegral_smooth D.openDomain
+      intro m
+      obtain ⟨_,_,row⟩ := G.exists_nativeReading_rows pol a (t j) (coeff j a) 0 0 m
+      obtain ⟨R,_⟩ := row ⟨1,one_pos⟩ le_rfl
+      exact ⟨R⟩
+    apply (((G.transport a).toContinuousLinearMap.contDiff.comp_contDiffAt regular).add
+      (base.contDiffAt (D.openDomain.mem_nhds (sub hx)))).congr_of_eventuallyEq
+    apply Filter.Eventually.of_forall
+    intro x
+    dsimp only [Function.comp_apply,Pi.add_apply,frozen]
+    rw [← G.transport_frozen_integral pol a (t j) x,map_sub,sub_add_cancel]
+  have amplitude (a : I) (x y : X) :
+      ((L a).atNativeCenter x).physicalAmplitude (packet d) y d = ∑ j : J, d^j.val • f j a x y := by
+    have selected (src : MaterialPrimarySource A) (w : X) :
+        src.siteIntensity (packet d) w = ∑ j : J, d^j.val * src.siteIntensity (t j) w := by
+      cases h : src.site w with
+      | none => simp [MaterialPrimarySource.siteIntensity,h]
+      | some label =>
+        rcases label with ⟨w,b,l⟩
+        simp [MaterialPrimarySource.siteIntensity,h,packet,J]
+    simp only [f,MaterialPrimarySource.physicalAmplitude,selected,Finset.sum_mul,Finset.sum_smul,smul_smul,mul_assoc]
+  have germ : full d =ᶠ[𝓝 z] fun x ↦ ∑ a : I, ∑ j : J, d^j.val • value j a x := by
+    filter_upwards [isOpen_interior.mem_nhds (cover hz)] with x hx
+    apply Finset.sum_congr rfl
+    intro a _
+    simp_rw [amplitude,integral_finsetSum _ (fun j _ ↦ (layer j a x (interior_subset hx)).1.smul (d^j.val)),
+      integral_smul,map_sum,map_smul] <;> rfl
+  have smoothSum : ContDiffAt ℝ ∞ (fun x ↦ ∑ a : I, ∑ j : J, d^j.val • value j a x) z :=
+    ContDiffAt.sum (fun a _ ↦ ContDiffAt.sum (fun j _ ↦
+      (layer j a z (interior_subset (cover hz))).2.const_smul (d^j.val)))
+  exact smoothSum.congr_of_eventuallyEq germ
+
+/-- On a plateau of the placed normal, the observed target minus its actual strain
+and the positive-width primary has the full finite-history remainder at observation
+order zero. The square root is taken only after summing the signed intensity grades. -/
+theorem SpatialGaussianFamily.exists_placed_history_center_mean_value_jet
+    (T : SymmetricTensorSection (I := 𝓘(ℝ,X)) (M := M)) (scalar : ℝ) (degree : ℕ)
+    (reg : ContDiffOn ℝ ∞ (chartTensorField (site.chart i) T.val) D.domain)
+    (chart : site.chart i ∈ IsManifold.maximalAtlas 𝓘(ℝ,X) ∞ M)
+    (smooth : ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,E (criticalDim n)) ∞ F) (slope : σ ≠ 0)
+    (cut : X → ℝ) (hc : ContDiffOn ℝ ∞ cut D.domain)
+    (outside : ∀ x ∈ D.domain, x ∉ D.support → cut x = 0)
+    (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ D.domain) :
+    let tab := G.table pol
+    let stages := constructedMeanGrade A (fun z ↦ D.readGlobalMeanTensor T z.1) scalar tab.operator
+    (∀ (j : Fin (degree+1)) (a : I), G.Coefficients a (stages (degree-j.val)).2) →
+    let packet := fun (d : ℝ) z b l ↦ ∑ j : Fin (degree+1), d^j.val * (stages j.val).2 z b l
+    let L := G.mother pol
+    let weight := fun (a : I) (d : ℝ) (x : X) (θ : ↥Kθ) ↦
+      ((L a).siteIntensity (packet d) x * (L a).centerJacobian x) * (L a).scalar d x 0 θ
+    let family := fun (a : I) (d : ℝ) (x : X) ↦ ((G.plan a).family d x).reweight (weight a d x)
+    let ν := fun d : ℝ ↦ ENNReal.ofReal ((d^n)⁻¹) • (volume : Measure X)
+    let mean := fun (d : ℝ) (x : X) ↦ ∑ a : I, ∫ y : X, ∫ θ : ↥Kθ,
+      (family a d y).chartMean (site.chart i) θ x ∂((L a).siteLaw y) ∂(ν d)
+    ∃ r > 0, (∀ a, r ≤ (G.plan a).cap) ∧ ∃ flight > 0,
+      ∀ N : ℕ, ∃ C ≥ 0, ∀ d ∈ Ioc (0:ℝ) r,
+        (∀ a, G.radius a d ∈ Ioc (0:ℝ) 1 ∧ |d/G.radius a d| ≤ flight) →
+        (∀ a, ∀ᵐ x ∂(ν d), ∀ᵐ θ ∂((L a).siteLaw x), 0 ≤ weight a d x θ) →
+        ∃ V : QuarticMeanField n M, tsupport V.field ⊆ (site.chart i).symm '' D.support ∧
+          ∀ z ∈ centers, cut =ᶠ[𝓝 z] (fun _ ↦ 1) → ∀ δ ≥ 0, ∀ u v : X,
+            Nonempty (QuarticComponentJet (fun y ↦ quarticPacketComponent (site.chart i) u v T.val y -
+              quarticPacketComponent (site.chart i) u v (linearStrain (I := 𝓘(ℝ,X)) σ F V.field) y -
+              mean d y u v) z 0 δ ((C*(d^(degree+1)+∑ a, (G.radius a d)^N))*(‖u‖*‖v‖))) := by
+  classical
+  intro tab stages coeff packet L weight family ν mean
+  obtain ⟨r,hr,cap,s,hs,buy⟩ :=
+    G.exists_constructed_history_continuum_remainder pol T scalar degree coeff centers compact inside
+  let t := fun j : Fin (degree+1) ↦ (stages j.val).2
+  have data (j : Fin (degree+1)) (a : I) : G.Coefficients a (t j) := by
+    let l : Fin (degree+1) := ⟨degree-j.val,by omega⟩
+    have index : degree-l.val = j.val := by dsimp [l]; omega
+    simpa only [t,index] using coeff l a
+  obtain ⟨r₀,hr₀,s₀,hs₀,realized⟩ :=
+    smooth_history_center_integral G pol degree t data centers compact inside
+  let read := normalMeanStressReader D.stress
+  refine ⟨min r r₀,lt_min hr hr₀,fun a ↦ (min_le_left ..).trans (cap a),min s s₀,lt_min hs hs₀,?_⟩
+  intro N
+  obtain ⟨C,hC,paid⟩ := buy N
+  refine ⟨‖read‖*C,mul_nonneg (norm_nonneg _) hC,?_⟩
+  intro d hd radii positive
+  let phys := fun x : X ↦ ∑ a : I, (G.transport a)
+    (∫ y, ((L a).atNativeCenter x).physicalAmplitude (packet d) y d ∂(L a).nativeMeasure)
+  let w := fun x : X ↦ ∑ l ∈ Finset.range (degree+1), d^l • D.materialMeanDifference A tab T scalar l x
+  obtain ⟨hw,V,support,reading⟩ := G.exists_placed_history_normal_reading pol T scalar degree reg chart cut
+    hc outside coeff d
+  refine ⟨V,support,?_⟩
+  have center (x : X) : mean d x = read (phys x) := by
+    dsimp only [mean,phys]
+    rw [map_sum]
+    apply Finset.sum_congr rfl
+    intro a _
+    exact congrFun (G.mother_centerIntegral_eq_native_physicalAmplitude_of_ae_nonneg pol a
+      (packet d) ⟨d,hd.1⟩ (positive a)) x
+  intro z hz plateau δ hδ u v
+  have regular : ContDiffAt ℝ ∞ phys z := realized d ⟨hd.1,hd.2.trans (min_le_right ..)⟩
+    (fun a ↦ ⟨(radii a).1, (radii a).2.trans (min_le_right ..)⟩) z hz
+  have target : ContDiffOn ℝ ∞ (D.readGlobalMeanTensor T) D.domain := by
+    rw [D.readGlobalMeanTensor_eq_fixedStressRead T]
+    exact (integerFeedbackStressRead D.stress).contDiff.comp_contDiffOn reg
+  let raw := fun x : X ↦ D.readGlobalMeanTensor T x + w x - phys x
+  let error := fun x : X ↦ chartTensorField (site.chart i) T.val x -
+    chartTensorField (site.chart i) (linearStrain (I := 𝓘(ℝ,X)) σ F V.field) x - mean d x
+  have hit := D.openDomain.mem_nhds (inside hz)
+  have germ : error =ᶠ[𝓝 z] fun x ↦ read (raw x) := by
+    filter_upwards [hit,plateau] with x hx hcut
+    ext p q
+    change quarticPacketComponent (site.chart i) p q T.val x -
+      quarticPacketComponent (site.chart i) p q (linearStrain (I := 𝓘(ℝ,X)) σ F V.field) x -
+      mean d x p q = _
+    rw [center,reading.eq_strain smooth chart slope D.openDomain x hx p q,hcut,one_mul,
+      ← D.readGlobalMeanTensor_slot T x p q]
+    change _ - -_ - _ = (_ + _) - _
+    ring
+  have smoothError : ContDiffAt ℝ ∞ error z := (read.contDiff.comp_contDiffAt
+    (((target.contDiffAt hit).add (hw.contDiffAt hit)).sub regular)).congr_of_eventuallyEq germ
+  have bound := (paid d ⟨hd.1,hd.2.trans (min_le_left ..)⟩
+    (fun a ↦ ⟨(radii a).1,(radii a).2.trans (min_le_left ..)⟩) ⟨z,inside hz⟩ hz).2
+  have rawBound : ‖raw z‖ ≤ C*(d^(degree+1)+∑ a, (G.radius a d)^N) := by
+    change ‖(D.readGlobalMeanTensor T z + w z) - phys z‖ ≤ _
+    rw [norm_sub_rev]
+    exact bound
+  refine quadrature_bilinear_jet (O := Set.univ) (f := error) isOpen_univ (mem_univ z)
+    (smoothError.of_le (by simp)).contDiffWithinAt hδ ?_ u v
+  rw [pow_zero,one_mul,norm_iteratedFDeriv_zero,germ.eq_of_nhds,mul_assoc]
+  exact (read.le_opNorm _).trans (mul_le_mul_of_nonneg_left rawBound (norm_nonneg _))
+
 end MovingCutHermitian
 
 end CriticalEmbedding.Endpoint
