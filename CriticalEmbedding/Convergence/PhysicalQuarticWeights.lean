@@ -11,7 +11,7 @@ open scoped ContDiff Topology BigOperators NNReal
 namespace CriticalEmbedding.Convergence
 open Correction.Phase1 Installation Smoothing
 
-variable {n : ℕ} {M ι : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+variable {n : ℕ} {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M]
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
@@ -179,7 +179,7 @@ structure SuccessiveQuarticWeightSolvers (T : SymTensor)
     ∃ C ∈ selected.third A B, Good 2 (quarticThirdForcing A B) C
   fourth : ∀ A ∈ selected.primary, ∀ B ∈ selected.second A, ∀ C ∈ selected.third A B,
     Good 0 0 A → Good 1 (quarticSecondForcing T A) B →
-    Good 2 (quarticThirdForcing A B) C → ∃ D, Good 3 (quarticFourthForcing A B C) D
+    Good 2 (quarticThirdForcing A B) C → ∃ «D», Good 3 (quarticFourthForcing A B C) «D»
 
 /-- The successive choices satisfy the equations for their single
 assembled family at all four weights, including both quadratic terms of
@@ -191,8 +191,8 @@ theorem SuccessiveQuarticWeightSolvers.exists_weights {T : SymTensor}
   obtain ⟨A, a, hA⟩ := solvers.first
   obtain ⟨B, b, hB⟩ := solvers.second A a hA
   obtain ⟨C, c, hC⟩ := solvers.third A a B b hA hB
-  obtain ⟨D, hD⟩ := solvers.fourth A a B b C c hA hB hC
-  refine ⟨![A,B,C,D], ?_⟩
+  obtain ⟨«D», hD⟩ := solvers.fourth A a B b C c hA hB hC
+  refine ⟨![A,B,C,«D»], ?_⟩
   intro i
   fin_cases i
   · exact hA
@@ -200,14 +200,14 @@ theorem SuccessiveQuarticWeightSolvers.exists_weights {T : SymTensor}
   · exact hC
   · exact hD
 
-variable [Fintype ι]
+variable [Fintype «ι»]
 local notation "State" => PhysicalIterationState (n := n) (M := M)
 
 /-- The finite correction source at an actual physical state, in the
 order a primary and three correction solvers can supply it. The common
 price allocations may vary on a native chart but precede all four solves. -/
 def PhysicalSuccessiveQuarticSolves
-    (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (A : BufferedScalarAtlas «ι» n M) (c : «ι» → X)
     (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1) (b : ℕ → TransferBlock)
     (g : MetricData) (Fstar : M → Y) (σ : ℝ) (r : ℕ) (β : ℝ) (p : State)
     (selected : QuarticWeightSelections (QuarticWeight n M)) : Prop :=
@@ -218,7 +218,7 @@ def PhysicalSuccessiveQuarticSolves
   let pair := smoothedCorrectionPair (b r).grade (p.width * p.amplitude ^ (b r).ε)
     atlas.part atlas.chart atlas.cutoff p.position d
   let m := (b (r+1)).grade
-  ∃ K L : ι → X → ℝ,
+  ∃ K L : «ι» → X → ℝ,
     (∀ a, ∀ z ∈ A.observationSet c s a, 0 ≤ K a z ∧ 4*K a z ≤ (b r).velocityPrice ∧
       4*L a z + 2^m*(10*(K a z)^2) ≤ (b r).comparisonPrice) ∧
     SuccessiveQuarticWeightSolvers pair.2 selected (fun i H W ↦
@@ -227,7 +227,7 @@ def PhysicalSuccessiveQuarticSolves
         σ p.amplitude v (K a z) (L a z)))
 
 theorem physicalQuarticPacketSolve_of_successiveWeights
-    (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (A : BufferedScalarAtlas «ι» n M) (c : «ι» → X)
     (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1) (b : ℕ → TransferBlock)
     (g : MetricData) (Fstar : M → Y) (σ : ℝ) (r : ℕ) (β : ℝ) (p : State)
     {selected : QuarticWeightSelections (QuarticWeight n M)}
@@ -279,7 +279,7 @@ def quarticBlockComparisonPrice (m : ℕ) (K L : Fin 4 → ℝ≥0) : ℝ≥0 :=
 They can be supplied before the centers, common physical scale, initial
 map or the actual amplitudes are chosen. -/
 def PhysicalIndividualQuarticSolves
-    (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (A : BufferedScalarAtlas «ι» n M) (c : «ι» → X)
     (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1) (b : ℕ → TransferBlock)
     (g : MetricData) (Fstar : M → Y) (σ : ℝ) (r : ℕ) (β : ℝ) (p : State)
     (K L : Fin 4 → ℝ≥0) (selected : QuarticWeightSelections (QuarticWeight n M)) : Prop :=
@@ -295,7 +295,7 @@ def PhysicalIndividualQuarticSolves
       σ p.amplitude v (K i) (L i)))
 
 theorem physicalQuarticPacketSolve_of_individualWeights
-    (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (A : BufferedScalarAtlas «ι» n M) (c : «ι» → X)
     (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1) (b : ℕ → TransferBlock)
     (g : MetricData) (Fstar : M → Y) (σ : ℝ) (r : ℕ) (β : ℝ) (p : State)
     (K L : Fin 4 → ℝ≥0) (hv : quarticBlockVelocityPrice K ≤ (b r).velocityPrice)
@@ -331,13 +331,13 @@ theorem physicalQuarticPacketSolve_of_individualWeights
 /-- Elect the physical block family from the four separate per-block fees.
 The geometry, including the next-grade observation tables, and the
 single-weight solver use the resulting same block prices. -/
-theorem exists_physicalBlockFamily_of_weightPrices (A : BufferedScalarAtlas ι n M) (K L : ℕ → Fin 4 → ℝ≥0) :
+theorem exists_physicalBlockFamily_of_weightPrices (A : BufferedScalarAtlas «ι» n M) (K L : ℕ → Fin 4 → ℝ≥0) :
     ∃ b' : ℕ → TransferBlock,
       (∀ r, (b' r).grade = Checks.outputGrade (blockExponent r) ∧
         (b' r).ε = blockExponent r / 2048 ∧
         (b' r).comparisonPrice = quarticBlockComparisonPrice (Checks.outputGrade (blockExponent (r+1)))
           (K r) (L r) ∧ (b' r).velocityPrice = quarticBlockVelocityPrice (K r)) ∧
-      ∀ (c' : ι → X) (s' : {v : ℝ // 0 < v}) (hs' : (s' : ℝ) ≤ 1),
+      ∀ (c' : «ι» → X) (s' : {v : ℝ // 0 < v}) (hs' : (s' : ℝ) ≤ 1),
         (∀ r a z, z ∈ A.observationSet c' s' a →
           ExitObservation (TransferAtlas.ofBufferedScalarAtlas A c' s' hs') (b' r)
             (b' (r + 1)).grade (A.nativeCharts c' s' a) z) ∧
