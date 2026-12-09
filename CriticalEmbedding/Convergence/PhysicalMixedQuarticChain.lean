@@ -11,6 +11,8 @@ open Set Filter Function Manifold IsManifold Bundle GlobalEmbedding.Paper Global
 open scoped BigOperators ContDiff Topology NNReal
 namespace CriticalEmbedding.Convergence
 open Endpoint Installation Correction.Phase1 Correction.IntegerCarriers Smoothing
+set_option synthInstance.maxHeartbeats 120000
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 variable {κ «ι» J S F Cut M : Type*} {n q : ℕ} [DecidableEq κ] [DecidableEq Cut]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -148,9 +150,9 @@ theorem mixedReturn_uses_forcing {N : ℕ} (W : Fin N → Word) (chart : «ι» 
     (chart b).symm z ∈ tsupport (modes a).imagField at active
   have charged : (chart b).symm z ∈ (chart (W a).source).symm '' (W a).body :=
     active.elim (fun hr ↦ realBody a hr) (fun hi ↦ imagBody a hi)
-  obtain ⟨y,hy,hit,near,nonzero⟩ := mixedWordBody_overlap (chart (W a).source) (chart b) openO (inside hz) hz
+  obtain ⟨y,hy,hit,hnear,nonzero⟩ := mixedWordBody_overlap (chart (W a).source) (chart b) openO (inside hz) hz
     (domainIn a) (W a).forcing (bodyIn a) charged
-  refine ⟨chart b ((chart (W a).source).symm y),near,?_⟩
+  refine ⟨chart b ((chart (W a).source).symm y),hnear,?_⟩
   by_contra none
   have vanish (u v : X) : foldedIntegerSource (source u v (chart b ((chart (W a).source).symm y))) (W a).label = 0 := by
     by_contra seen
@@ -461,7 +463,7 @@ theorem seedSum (b : «ι») (z : X) (hz : z ∈ L.obs b)
   classical
   intro active
   have ht : z ∈ (L.chart b).target := nativeOuterCutoff_support_in_chart (L.atlas.supportCutoff b) _ _ hz
-  obtain ⟨U₀,openU,center,near⟩ := exists_primary_patch_at_observation L.chart cover.source cover.body cover.closed b z ht
+  obtain ⟨U₀,openU,center,hnear⟩ := exists_primary_patch_at_observation L.chart cover.source cover.body cover.closed b z ht
   let O := U₀ ∩ (L.chart b).target
   have oo : IsOpen O := openU.inter (L.chart b).open_target
   have zo : z ∈ O := ⟨center,ht⟩
@@ -474,7 +476,7 @@ theorem seedSum (b : «ι») (z : X) (hz : z ∈ L.obs b)
     intro a hit
     have mem : a ∈ activeIntegerPacketModes L.chart cover.source cover.body b y := Finset.mem_filter.mpr ⟨Finset.mem_univ _,hit⟩
     exact integerPrimaryWords_of_letter ((mem_integerPrimaryLetters P _).2 (Or.inr
-      ⟨cover.primary a,Finset.mem_image.mpr ⟨a,near y hy.1 mem,rfl⟩,cover.label a⟩))
+      ⟨cover.primary a,Finset.mem_image.mpr ⟨a,hnear y hy.1 mem,rfl⟩,cover.label a⟩))
   have w₂ (need : 1 ≤ i.val) : ∀ y ∈ O, ∀ u, IntegerVelocityWordsAt kb P 2 (L.chart b) y u := by
     apply mixed_source_word_jets (U := V) kb P 2 (L.chart b) O (L.forcing U U U 0 b)
       (priorB need b O oo Set.inter_subset_right)
@@ -569,7 +571,7 @@ theorem quarticPacketPrices_of_paidStages (L : Site) (m d : ℕ) (block : Transf
     (Real.sqrt L.amplitude) L.σ L.amplitude L.δ K E₁ pos budget.1 budget.2 ?_⟩
   intro r
   have hv : 0 ≤ L.δ := Real.rpow_nonneg L.positive.le _
-  fin_cases r
+  rcases r with ⟨_ | _ | _ | _ | k, hk⟩
   · exact (primaryPrice b z hz).some.enlarge L.positive.le hv baseK baseE
   · have w := (second.weightPrices (fun no ↦ by omega) (fun no ↦ by omega) b z hz).some
     exact (w.lower_order (quarticFeedbackBase_ge m d 0)).enlarge L.positive.le hv (caps 0).1 (caps 0).2
@@ -577,6 +579,7 @@ theorem quarticPacketPrices_of_paidStages (L : Site) (m d : ℕ) (block : Transf
     exact (w.lower_order (quarticFeedbackBase_ge m d 1)).enlarge L.positive.le hv (caps 1).1 (caps 1).2
   · have w := (fourth.weightPrices (fun _ ↦ second.usesSource) (fun _ ↦ third.usesSource) b z hz).some
     exact (w.lower_order (quarticFeedbackBase_ge m d 2)).enlarge L.positive.le hv (caps 2).1 (caps 2).2
+  · omega
 
 /-- Assemble the physical primary and the three sequential graded
 integer returns. Each new raw producer sees the already installed word
@@ -592,7 +595,7 @@ theorem exists_quarticPackets_of_mixedStages (L : Site) (m d : ℕ) (block : Tra
     (K E₀' : ℝ) (pos : 0 ≤ K) (baseK : K₀ ≤ K) (baseE : E₀ ≤ E₀')
     (budget : 4*K ≤ block.velocityPrice ∧ 4*E₀'+2^m*(10*K^2) ≤ block.comparisonPrice)
     (mixedCap : ∀ i : Fin 3, let price := mixedChainPrices (q := q) j β basis L (R i) (rates i)
-      (quarticFeedbackBase m d i) d (i.val+2) cover.countRate
+      (quarticFeedbackBase m d i) d (i.val+2) cover.countRate;
       price.1 ≤ K ∧ price.2 ≤ E₀') :
     let stage := fun (i : Fin 3) (V Z : Weight) ↦ MixedStageInput (Cut := Cut) (q := q) j β basis L
       (R i) (rates i) (quarticFeedbackBase m d i) d U V Z i cover
