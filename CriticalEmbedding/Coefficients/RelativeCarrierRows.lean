@@ -10,6 +10,7 @@ set_option autoImplicit false
 namespace CriticalEmbedding.Coefficients.RelativeCarrierResolution.Augmented
 open CategoryTheory Function Set
 open SingularSubdivision.Realization SingularSubdivision.SmallChains SignedSingular SupportedSingular
+open TwoOpenExcision (inside)
 open scoped Classical BigOperators
 
 variable {M : TopCat.{0}} (G : Set M) {I : Type} [Preorder I] (room : I →o Set M)
