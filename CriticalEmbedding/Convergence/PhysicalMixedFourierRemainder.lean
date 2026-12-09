@@ -59,16 +59,12 @@ theorem physicalGram_zero_transpose {A B : QuarticWeight n M} {pa : WeightCarrie
   apply Finset.sum_congr rfl
   intro l _
   congr 1
-  · split_ifs with h1 h2
-    · rw [real_inner_comm, real_inner_comm (realVelocityCoefficients pa e z u l).2]
-    · exact absurd h1.symm h2
-    · exact absurd h2.symm h1
-    · rfl
-  · split_ifs with h1 h2
-    · rw [real_inner_comm, real_inner_comm (realVelocityCoefficients pa e z u l).2]
-    · exact absurd (by rwa [add_comm] at h1) h2
-    · exact absurd (by rwa [add_comm] at h2) h1
-    · rfl
+  · by_cases h : ka.slotLabel l = kb.slotLabel i
+    · rw [if_pos h, if_pos h.symm, real_inner_comm, real_inner_comm (realVelocityCoefficients pa e z u l).2]
+    · rw [if_neg h, if_neg (Ne.symm h)]
+  · by_cases h : ka.slotLabel l + kb.slotLabel i = 0
+    · rw [if_pos h, if_pos (by rwa [add_comm]), real_inner_comm, real_inner_comm (realVelocityCoefficients pa e z u l).2]
+    · rw [if_neg h, if_neg (by rwa [add_comm])]
 
 private theorem gridGram_realize_transpose (L : Site) (U V : Weight) (b : «ι») (z u v : X) :
     let φ := L.phase b
@@ -180,11 +176,7 @@ private abbrev pmfrMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace �
 private abbrev pmfrMapOpNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
     [NormedAddCommGroup B] [NormedSpace ℝ B] : Norm (A →L[ℝ] B) :=
   ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-private abbrev pmfrMapTopology (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : TopologicalSpace (A →L[ℝ] B) := by
-  letI : NormedAddCommGroup (A →L[ℝ] B) := pmfrMapNorm A B
-  infer_instance
-attribute [local instance 2300] pmfrMapNorm pmfrMapSeminorm pmfrMapSpace pmfrMapOpNorm pmfrMapTopology
+attribute [local instance 2300] pmfrMapNorm pmfrMapSeminorm pmfrMapSpace pmfrMapOpNorm
 
 /-- A paid jet of the normalized fourth source controls the actual selected
 mean at the same normalization and observation width. The two tangent
@@ -201,7 +193,7 @@ theorem mixed_fourth_normalized_mean_jet (L : Site) (A B C : Weight) (o : «ι»
   let read : ChartForm X →L[ℝ] ℝ :=
     (ContinuousLinearMap.apply ℝ ℝ v).comp (ContinuousLinearMap.apply ℝ (X →L[ℝ] ℝ) u)
   have norm_read : @Norm.norm _ (pmfrMapOpNorm (ChartForm X) ℝ) read ≤ ‖u‖ * ‖v‖ := by
-    apply read.opNorm_le_bound (mul_nonneg (norm_nonneg u) (norm_nonneg v))
+    apply ContinuousLinearMap.opNorm_le_bound read (mul_nonneg (norm_nonneg u) (norm_nonneg v))
     intro H
     change ‖H u v‖ ≤ (‖u‖ * ‖v‖) * ‖H‖
     calc
