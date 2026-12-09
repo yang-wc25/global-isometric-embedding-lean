@@ -148,14 +148,18 @@ theorem measuredStressCoefficientFrame_val (hi : Function.Injective J) (z : Z) :
 The result equals the actual residual on the complete measured table.
 The equality of the two full rows is proved on every ambient input. -/
 theorem supportedMaterialResidual_to_measured (hi : Function.Injective J) (D : B.ker →ₗ[ℝ] E) :
+    let L := b.equivFun.toContinuousLinearEquiv.toContinuousLinearMap
+    let M₀ := measuredStressMaterialOperator J L
     let j := measuredStressCoefficientFrame B J hJ hi
     let e := LinearEquiv.ofEq _ _ (measuredStressMaterialOperator_held b B J hJ)
-    let hT := measuredStressMaterialOperator_injective J b.equivFun.toContinuousLinearEquiv.toContinuousLinearMap hi b.equivFun.surjective
+    let hT := measuredStressMaterialOperator_injective J L hi b.equivFun.surjective
     let C := (D.comp j.toLinearMap).toContinuousLinearMap
-    (supportedMaterialResidual T hT C).comp e.symm.toLinearMap=measuredHeldResidual b B D := by
+    (supportedMaterialResidual M₀ hT C).comp e.symm.toLinearMap=measuredHeldResidual b B D := by
+  let L := b.equivFun.toContinuousLinearEquiv.toContinuousLinearMap
+  let M₀ := measuredStressMaterialOperator J L
   let j := measuredStressCoefficientFrame B J hJ hi
   let e := LinearEquiv.ofEq _ _ (measuredStressMaterialOperator_held b B J hJ)
-  let hT := measuredStressMaterialOperator_injective J b.equivFun.toContinuousLinearEquiv.toContinuousLinearMap hi b.equivFun.surjective
+  let hT := measuredStressMaterialOperator_injective J L hi b.equivFun.surjective
   let C := (D.comp j.toLinearMap).toContinuousLinearMap
   apply LinearMap.ext
   intro q
@@ -200,7 +204,7 @@ variable {M V X Z N J : Type*}
     [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N]
     [Fintype J] {n p : ℕ}
 
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+private local instance mmsfSubBilinAddCommGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
 /-- The held free-direction bounds and active label assumptions, followed
@@ -251,8 +255,7 @@ theorem ae_original_measured_stress_table_cubic_cones
   have hall := ae_supported_material_cubic_cones anchor hanchor T β mask hn hZ hN hlarge hmark U hU
     (measuredStressMaterialOperator_smooth U frame read hf hr) hβ hm Ω hΩ C second hpivot hΨ hraw b e l hl
   filter_upwards [hall] with q hq
-  intro a hΩ' hs basis B hread hJ hi
-  let s := (a,second (q,a))
+  intro a hΩ' s hs basis B hread hJ hi
   let W := materialCubicHeld (T s)
   have hr : Function.Surjective (read s) := by rw [hread]; exact basis.equivFun.surjective
   have hM := measuredStressMaterialOperator_injective (frame s) (read s) hi hr
