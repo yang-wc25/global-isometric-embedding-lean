@@ -401,11 +401,10 @@ theorem InstalledQuarticResult.realizes {g auxiliary : MetricData} {A : Buffered
     T.μ T.μ_pos.le analytic β hα ρ hρ h seed.1 seed.2.1 run x).2
 
 /-- The reference's exact critical readout supplies the raw height margins.
-The sole geometric premise at the reference stage is its horizontal start.
+The compact manifold supplies the reference without an external horizontal start.
 Once the two finite producers supply their outputs under the elected
 budgets, the physical series realizes the original metric. -/
-theorem exists_critical_reference_installed_quartic_endpoint (hn : 7 ≤ n) (g : MetricData)
-    (horizontal : Reference.Draft.horizontalStart n M) :
+theorem exists_critical_reference_installed_quartic_endpoint (hn : 7 ≤ n) (g : MetricData) :
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
     let P := Reference.criticalHeightReadout n hn
     let d := fun x y : M ↦ (riemannianEDist IM x y).toReal
@@ -433,7 +432,7 @@ theorem exists_critical_reference_installed_quartic_endpoint (hn : 7 ≤ n) (g :
   intro P d
   obtain ⟨I, A, hA⟩ := exists_unit_bufferedScalarAtlas (n := n) (M := M)
   obtain ⟨raw, smooth, embedded, injective, short, cb, db, height, _⟩ :=
-    Reference.exists_strictly_short_critical_embedding_of_horizontalStart hn g horizontal
+    Reference.exists_strictly_short_critical_embedding hn g
   obtain ⟨price, hp, endpoint⟩ := exists_installed_quartic_endpoint g g A hA
   obtain ⟨reserve, hr, chord, value, serve⟩ := endpoint P raw smooth cb db height
   exact ⟨I, A, raw, smooth, embedded, injective, short, cb, db, price, reserve,
