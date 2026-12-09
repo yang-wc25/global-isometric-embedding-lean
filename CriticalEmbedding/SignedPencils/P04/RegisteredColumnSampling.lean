@@ -58,9 +58,8 @@ theorem registered_installed_sampling_from_columns {pos : 0<n}
     (color : Site → Color) (target : Site → Fin s) (assign : Fin 2 → Quints n → Option Color)
     (η : Site → M → ℝ) (smoothEta : ∀ a, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (η a))
     (K : Set Z) (hK : IsCompact K) (atMark : Z → Eu n) (hpos : ContinuousOn atMark K)
-    (domain : IsOpen w.domain) (within : MapsTo atMark K w.domain) (observed : MapsTo atMark K w.observations)
-    (into : MapsTo w.point w.domain e.target) (hC : 1≤w.C)
-    (cutoff : ∀ i : OrdinaryFramePosition f, ∀ y ∈ w.domain, 0≤f.cutoff i y ∧ f.cutoff i y≤1)
+    (within : MapsTo atMark K w.domain) (observed : MapsTo atMark K w.observations)
+    (into : MapsTo w.point w.domain e.target)
     (T : Eu q →L[ℝ] F) (μ : K → ∀ d, Measure (NativeMarkSource 96 d)) (support : K → ∀ d, Set (NativeMarkSource 96 d)) :
     let G := affineGlobalField A f₀ (params t)
     let baseline := fundedBaselineFields ord numbers input G mark banks
@@ -98,7 +97,7 @@ theorem registered_installed_sampling_from_columns {pos : 0<n}
   intro G baseline layout frame P first columns L₀ actual a A₁ nominal nominalJet τ sign cover
   obtain ⟨l,seed,hseed,centers,c,U,ρ,δ,r,hρ,hδ,hr,hcov,huse⟩ :=
     registered_native_installed_sampling_of_reference_error j metric w f rows base slots ord numbers input A params f₀
-      hf₀ t mark banks b e chart color target assign η smoothEta K hK atMark hpos domain within observed into hC cutoff
+      hf₀ t mark banks b e chart color target assign η smoothEta K hK atMark hpos within observed into
       T μ support nominal nominalJet τ sign cover
   let ηcol := (ρ/2)/(‖L₀‖+1)
   have hd : 0 < ‖L₀‖+1 := by positivity
@@ -132,9 +131,8 @@ theorem registered_smooth_installed_sampling_from_columns {pos : 0<n}
     (color : Site → Color) (target : Site → Fin s) (assign : Fin 2 → Quints n → Option Color)
     (η : Site → M → ℝ) (smoothEta : ∀ a, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (η a))
     (K : Set Z) (hK : IsCompact K) (atMark : Z → Eu n) (hpos : ContinuousOn atMark K)
-    (domain : IsOpen w.domain) (within : MapsTo atMark K w.domain) (observed : MapsTo atMark K w.observations)
-    (into : MapsTo w.point w.domain e.target) (hC : 1≤w.C)
-    (cutoff : ∀ i : OrdinaryFramePosition f, ∀ y ∈ w.domain, 0≤f.cutoff i y ∧ f.cutoff i y≤1)
+    (within : MapsTo atMark K w.domain) (observed : MapsTo atMark K w.observations)
+    (into : MapsTo w.point w.domain e.target)
     (T : Eu q →L[ℝ] F) (μ : K → ∀ d, Measure (NativeMarkSource 96 d)) (support : K → ∀ d, Set (NativeMarkSource 96 d)) :
     let G := affineGlobalField A f₀ (params t)
     let baseline := fundedBaselineFields ord numbers input G mark banks
@@ -172,7 +170,7 @@ theorem registered_smooth_installed_sampling_from_columns {pos : 0<n}
   intro G baseline layout frame P first columns L₀ actual a A₁ nominal nominalJet τ sign cover
   obtain ⟨l,seed,hseed,centers,c,U,ρ,δ,r,hρ,hδ,hr,hcov,huse⟩ :=
     registered_smooth_native_installed_sampling_of_reference_error j metric w f rows base slots ord numbers input A params f₀
-      hf₀ t mark banks b e chart color target assign η smoothEta K hK atMark hpos domain within observed into hC cutoff
+      hf₀ t mark banks b e chart color target assign η smoothEta K hK atMark hpos within observed into
       T μ support nominal nominalJet τ sign cover
   let ηcol := (ρ/2)/(‖L₀‖+1)
   have hd : 0 < ‖L₀‖+1 := by positivity

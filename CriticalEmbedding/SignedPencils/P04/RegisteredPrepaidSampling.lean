@@ -147,10 +147,9 @@ theorem registered_prepaid_smooth_installed_sampling {pos : 0<n}
         (e : OpenPartialHomeomorph M (Eu n)), e∈IsManifold.maximalAtlas IM ∞ M →
       ∀ (color : Site → Color) (target : Site → Fin s) (assign : Fin 2 → Quints n → Option Color)
         (η : Site → M → ℝ), (∀ a, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (η a)) →
-      ∀ atMark : Z → Eu n, ContinuousOn atMark K → IsOpen w.domain →
+      ∀ atMark : Z → Eu n, ContinuousOn atMark K →
         MapsTo atMark K w.domain → MapsTo atMark K w.observations →
-        MapsTo w.point w.domain e.target → 1≤w.C →
-        (∀ i : OrdinaryFramePosition f, ∀ y∈w.domain, 0≤f.cutoff i y ∧ f.cutoff i y≤1) →
+        MapsTo w.point w.domain e.target →
       let field := affineGlobalField A f₀ (params t)
       let baseline := fundedBaselineFields ord numbers input field mark banks
       let layout := fullPositionMeasuringLayout mark.name color target assign
@@ -190,12 +189,12 @@ theorem registered_prepaid_smooth_installed_sampling {pos : 0<n}
   · intro B C₀ C₁ C₂ C₃ hB h₀ h₁ h₂ h₃
     exact registered_split_scale_reserve B C₀ C₁ C₂ C₃ ηcol hB h₀ h₁ h₂ h₃ hηcol
   · intro w f rows base slots ord numbers input A params f₀ hf₀ t mark banks e chart
-      color target assign η smoothEta atMark hpos domain within observed into hC cutoff
+      color target assign η smoothEta atMark hpos within observed into
       field baseline layout frame P first columns actual
     have hsub : atMark '' K⊆w.domain := image_subset_iff.mpr within
-    obtain ⟨r,hr,hreal⟩ := registeredOrdinaryModel_uniform j w f rows base slots ord numbers input A params f₀ hf₀ t
+    obtain ⟨r,hr,hreal⟩ := registered_projected_reference_uniform j w f rows base slots ord numbers input A params f₀ hf₀ t
       mark banks b e chart color target assign η smoothEta (atMark '' K) (hK.image_of_continuousOn hpos)
-      domain hsub into hC cutoff δ hδ
+      hsub into δ hδ T
     refine ⟨r,hr,?_⟩
     intro i z hz D diff values derivatives ε hε J Ω₀ Ω₁ initial history hist hJ price
       hresidual small y point σ hσ sign' hsign
@@ -204,14 +203,7 @@ theorem registered_prepaid_smooth_installed_sampling {pos : 0<n}
       (registeredReferenceShape_column_jet_error j w f rows slots b P first y T D diff
         (a z) (A₁ z) ηcol hηcol.le values derivatives).trans hcolumn
     have hy : y∈atMark '' K := ⟨(z:Z),z.property,rfl⟩
-    let reference := registeredReferenceShape j w f rows slots b P first
-    have hreference : DifferentiableAt ℝ reference y := by
-      simpa only [reference, ContinuousLinearMap.id_comp] using
-        (registeredReferenceShape_hasFDerivAt_columns j w f rows slots b P first y
-          (ContinuousLinearMap.id ℝ (Eu q)) D diff).differentiableAt
-    have coupling := (hreal y hy).2 ε hε
-    have physical := (terminalPhysicalShape_reference_jet_of_model j w (frame ε) hist hJ
-      hresidual reference y (observed z.property) hreference ⟨coupling.1,coupling.2.1⟩ T).2.2
+    have physical := hreal y hy ε hε J Ω₀ Ω₁ initial history hist hJ price hresidual (observed z.property)
     have hphysical : dist (physicalShapeJetAt (actual ε) y) (physicalShapeJetAt anchor y)≤ρ/2 :=
       physical.trans (hprice price small)
     obtain ⟨hvalue,hjet⟩ := prepaid_jet_component_bounds hphysical hgap
@@ -252,10 +244,9 @@ theorem registered_prepaid_smooth_installed_sampling_with_radial_section_bound {
         (e : OpenPartialHomeomorph M (Eu n)), e∈IsManifold.maximalAtlas IM ∞ M →
       ∀ (color : Site → Color) (target : Site → Fin s) (assign : Fin 2 → Quints n → Option Color)
         (η : Site → M → ℝ), (∀ a, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (η a)) →
-      ∀ atMark : Z → Eu n, ContinuousOn atMark K → IsOpen w.domain →
+      ∀ atMark : Z → Eu n, ContinuousOn atMark K →
         MapsTo atMark K w.domain → MapsTo atMark K w.observations →
-        MapsTo w.point w.domain e.target → 1≤w.C →
-        (∀ i : OrdinaryFramePosition f, ∀ y∈w.domain, 0≤f.cutoff i y ∧ f.cutoff i y≤1) →
+        MapsTo w.point w.domain e.target →
       let field := affineGlobalField A f₀ (params t)
       let baseline := fundedBaselineFields ord numbers input field mark banks
       let layout := fullPositionMeasuringLayout mark.name color target assign
@@ -303,12 +294,12 @@ theorem registered_prepaid_smooth_installed_sampling_with_radial_section_bound {
   · intro B C₀ C₁ C₂ C₃ hB h₀ h₁ h₂ h₃
     exact registered_split_scale_reserve B C₀ C₁ C₂ C₃ ηcol hB h₀ h₁ h₂ h₃ hηcol
   · intro w f rows base slots ord numbers input A params f₀ hf₀ t mark banks e chart
-      color target assign η smoothEta atMark hpos domain within observed into hC cutoff
+      color target assign η smoothEta atMark hpos within observed into
       field baseline layout frame P first columns actual
     have hsub : atMark '' K⊆w.domain := image_subset_iff.mpr within
-    obtain ⟨r,hr,hreal⟩ := registeredOrdinaryModel_uniform j w f rows base slots ord numbers input A params f₀ hf₀ t
+    obtain ⟨r,hr,hreal⟩ := registered_projected_reference_uniform j w f rows base slots ord numbers input A params f₀ hf₀ t
       mark banks b e chart color target assign η smoothEta (atMark '' K) (hK.image_of_continuousOn hpos)
-      domain hsub into hC cutoff δ hδ
+      hsub into δ hδ T
     refine ⟨r,hr,?_⟩
     intro i z hz D diff values derivatives ε hε J Ω₀ Ω₁ initial history hist hJ price
       hresidual small y point
@@ -317,14 +308,7 @@ theorem registered_prepaid_smooth_installed_sampling_with_radial_section_bound {
       (registeredReferenceShape_column_jet_error j w f rows slots b P first y T D diff
         (a z) (A₁ z) ηcol hηcol.le values derivatives).trans hcolumn
     have hy : y∈atMark '' K := ⟨(z:Z),z.property,rfl⟩
-    let reference := registeredReferenceShape j w f rows slots b P first
-    have hreference : DifferentiableAt ℝ reference y := by
-      simpa only [reference, ContinuousLinearMap.id_comp] using
-        (registeredReferenceShape_hasFDerivAt_columns j w f rows slots b P first y
-          (ContinuousLinearMap.id ℝ (Eu q)) D diff).differentiableAt
-    have coupling := (hreal y hy).2 ε hε
-    have physical := (terminalPhysicalShape_reference_jet_of_model j w (frame ε) hist hJ
-      hresidual reference y (observed z.property) hreference ⟨coupling.1,coupling.2.1⟩ T).2.2
+    have physical := hreal y hy ε hε J Ω₀ Ω₁ initial history hist hJ price hresidual (observed z.property)
     have hphysical : dist (physicalShapeJetAt (actual ε) y) (physicalShapeJetAt anchor y)≤ρ/2 :=
       physical.trans (hprice price small)
     obtain ⟨hvalue,hjet⟩ := prepaid_jet_component_bounds hphysical hgap
