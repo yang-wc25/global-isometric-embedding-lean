@@ -341,60 +341,103 @@ private def ordinaryPresentation (n : ℕ) : ModelPresentation (atDegree complex
       rwa [push_atom,post_model] at eq
     rw [move H,move K,h ()]
 
-private def boundaryNat (F : TopCat.{0} ⥤ ChainComplex IntMod ℕ) (n : ℕ) :
-    atDegree F (n+1) ⟶ atDegree F n where
-  app D := (F.obj D).d (n+1) n
-  naturality _ _ f := (F.map f).comm (n+1) n
+private abbrev Degree := TopCat.{0} ⥤ IntMod
 
-private theorem fill_natural_residual (F : TopCat.{0} ⥤ ChainComplex IntMod ℕ) (n : ℕ)
-    (P : ModelPresentation (atDegree F n)) (r : atDegree F n ⟶ atDegree F n)
-    (closed : ∀ i, (F.obj (Standard (P.dim i))).d n (n-1)
-      (r.app (Standard (P.dim i)) (P.generator i))=0)
-    (fill : ∀ (m : ℕ) (z : (F.obj (Standard m)).X n),
-      (F.obj (Standard m)).d n (n-1) z=0 → ∃ w, (F.obj (Standard m)).d (n+1) n w=z) :
-    ∃ H : atDegree F n ⟶ atDegree F (n+1), H ≫ boundaryNat F n=r := by
-  have existsValue (i : P.Label) := fill (P.dim i) _ (closed i)
-  obtain ⟨H,hH⟩ := P.descend (atDegree F (n+1)) (fun i => (existsValue i).choose)
-  refine ⟨H,P.detect _ _ ?_⟩
-  intro i
-  change (F.obj (Standard (P.dim i))).d (n+1) n (H.app _ (P.generator i))=_
-  rw [hH]
-  exact (existsValue i).choose_spec
+private def dNat (F : TopCat.{0} ⥤ ChainComplex IntMod ℕ) (i j : ℕ) :
+    atDegree F i ⟶ atDegree F j where
+  app D := (F.obj D).d i j
+  naturality _ _ f := (F.map f).comm i j
 
-private theorem transfer_model_fillings (F : TopCat.{0} ⥤ ChainComplex IntMod ℕ)
-    (presentation : ∀ n, ModelPresentation (atDegree F n))
-    (fill : ∀ (n m : ℕ) (z : (F.obj (Standard m)).X n),
-      (F.obj (Standard m)).d n (n-1) z=0 → ∃ w, (F.obj (Standard m)).d (n+1) n w=z)
-    (n : ℕ) :
-    ∃ H : atDegree F n ⟶ atDegree F (n+1), ∀ (D : TopCat.{0}) (z : (F.obj D).X n),
-      (F.obj D).d n (n-1) z=0 → (F.obj D).d (n+1) n (H.app D z)=z := by
-  induction n with
-  | zero =>
-    have closed (D : TopCat.{0}) (z : (F.obj D).X 0) : (F.obj D).d 0 (0-1) z=0 := by
-      rw [(F.obj D).shape 0 0 (by decide)]
-      rfl
-    obtain ⟨H,eq⟩ := fill_natural_residual F 0 (presentation 0) (𝟙 _)
-      (fun i => closed _ _) (fill 0)
-    refine ⟨H,fun D z _ => ?_⟩
-    exact congrArg (fun f : atDegree F 0 ⟶ atDegree F 0 => f.app D z) eq
-  | succ k ih =>
-    obtain ⟨prev,hprev⟩ := ih
-    let r : atDegree F (k+1) ⟶ atDegree F (k+1) := 𝟙 _ - boundaryNat F k ≫ prev
-    have closed (D : TopCat.{0}) (z : (F.obj D).X (k+1)) :
-        (F.obj D).d (k+1) k (r.app D z)=0 := by
-      have square : (F.obj D).d k (k-1) ((F.obj D).d (k+1) k z)=0 :=
-        congrArg (fun f : (F.obj D).X (k+1) ⟶ (F.obj D).X (k-1) => f z)
-          ((F.obj D).d_comp_d (k+1) k (k-1))
-      change (F.obj D).d (k+1) k (z-prev.app D ((F.obj D).d (k+1) k z))=0
-      rw [map_sub,hprev D _ square,sub_self]
-    obtain ⟨H,eq⟩ := fill_natural_residual F (k+1) (presentation _) r
-      (fun i => by simpa only [Nat.add_sub_cancel] using closed _ ((presentation (k+1)).generator i))
-      (fill (k+1))
-    refine ⟨H,fun D z hz => ?_⟩
-    have h := congrArg (fun f : atDegree F (k+1) ⟶ atDegree F (k+1) => f.app D z) eq
-    change (F.obj D).d (k+2) (k+1) (H.app D z)=z-prev.app D ((F.obj D).d (k+1) k z) at h
-    have dz : (F.obj D).d (k+1) k z=0 := by simpa only [Nat.add_sub_cancel] using hz
-    simpa only [dz,map_zero,sub_zero] using h
+private abbrev LiftsCycles {A B C : Degree} (d : B ⟶ A) (e : C ⟶ B) : Prop :=
+  ∃ H : B ⟶ C, ∀ (D : TopCat.{0}) (z : B.obj D), d.app D z=0 → e.app D (H.app D z)=z
+
+private theorem lift_model_step {A B C : Degree} (P : ModelPresentation B)
+    (d : B ⟶ A) (e : C ⟶ B) (prev : A ⟶ B)
+    (correct : ∀ (D : TopCat.{0}) (z : B.obj D), d.app D (prev.app D (d.app D z))=d.app D z)
+    (fill : ∀ (m : ℕ) (z : B.obj (Standard m)), d.app (Standard m) z=0 →
+      ∃ w, e.app (Standard m) w=z) : LiftsCycles d e := by
+  let r : B ⟶ B := 𝟙 _ - d ≫ prev
+  have closed (D : TopCat.{0}) (z : B.obj D) : d.app D (r.app D z)=0 := by
+    change d.app D (z-prev.app D (d.app D z))=0
+    rw [map_sub,correct,sub_self]
+  have value (i : P.Label) := fill (P.dim i) _ (closed _ (P.generator i))
+  obtain ⟨H,hH⟩ := P.descend C (fun i => (value i).choose)
+  have eq : H ≫ e=r := by
+    apply P.detect
+    intro i
+    change e.app _ (H.app _ (P.generator i))=_
+    rw [hH]
+    exact (value i).choose_spec
+  refine ⟨H,fun D z hz => ?_⟩
+  have h := congrArg (fun f : B ⟶ B => f.app D z) eq
+  change e.app D (H.app D z)=z-prev.app D (d.app D z) at h
+  simpa only [hz,map_zero,sub_zero] using h
+
+private def pairDegree (A B : Degree) : Degree where
+  obj D := ModuleCat.of ℤ (A.obj D × B.obj D)
+  map f := ModuleCat.ofHom ((A.map f).hom.prodMap (B.map f).hom)
+  map_id D := by
+    apply ModuleCat.hom_ext
+    ext z
+    simp
+  map_comp f g := by
+    apply ModuleCat.hom_ext
+    ext z
+    simp
+
+private def inLeft (A B : Degree) : A ⟶ pairDegree A B where
+  app _ := ModuleCat.ofHom (LinearMap.inl ℤ _ _)
+  naturality _ _ f := by
+    apply ModuleCat.hom_ext
+    exact LinearMap.ext (fun z => Prod.ext rfl (map_zero _).symm)
+
+private def inRight (A B : Degree) : B ⟶ pairDegree A B where
+  app _ := ModuleCat.ofHom (LinearMap.inr ℤ _ _)
+  naturality _ _ f := by
+    apply ModuleCat.hom_ext
+    exact LinearMap.ext (fun z => Prod.ext (map_zero _).symm rfl)
+
+private def pairPresentation {A B : Degree} (P : ModelPresentation A) (Q : ModelPresentation B) :
+    ModelPresentation (pairDegree A B) where
+  Label := P.Label ⊕ Q.Label
+  dim := Sum.elim P.dim Q.dim
+  generator
+    | .inl i => (P.generator i,0)
+    | .inr i => (0,Q.generator i)
+  descend G v := by
+    obtain ⟨L,hL⟩ := P.descend G (fun i => v (.inl i))
+    obtain ⟨R,hR⟩ := Q.descend G (fun i => v (.inr i))
+    let H : pairDegree A B ⟶ G := {
+      app D := ModuleCat.ofHom ((L.app D).hom.coprod (R.app D).hom)
+      naturality := by
+        intro D E f
+        apply ModuleCat.hom_ext
+        apply LinearMap.ext
+        intro z
+        change L.app E (A.map f z.1)+R.app E (B.map f z.2)=G.map f (L.app D z.1+R.app D z.2)
+        rw [map_add]
+        exact congrArg₂ (·+·) (congrArg (fun g : A.obj D ⟶ G.obj E => g z.1) (L.naturality f))
+          (congrArg (fun g : B.obj D ⟶ G.obj E => g z.2) (R.naturality f)) }
+    refine ⟨H,?_⟩
+    rintro (i|i)
+    · change L.app _ (P.generator i)+R.app _ 0=v (.inl i)
+      rw [hL,map_zero,add_zero]
+    · change L.app _ 0+R.app _ (Q.generator i)=v (.inr i)
+      rw [hR,map_zero,zero_add]
+  detect := by
+    intro G H K h
+    have left : inLeft A B ≫ H=inLeft A B ≫ K := P.detect _ _ (fun i => h (.inl i))
+    have right : inRight A B ≫ H=inRight A B ≫ K := Q.detect _ _ (fun i => h (.inr i))
+    ext D : 1
+    apply ModuleCat.hom_ext
+    apply LinearMap.ext
+    intro z
+    have hl := congrArg (fun f : A ⟶ G => f.app D z.1) left
+    have hr := congrArg (fun f : B ⟶ G => f.app D z.2) right
+    change H.app D (z.1,0)=K.app D (z.1,0) at hl
+    change H.app D (0,z.2)=K.app D (0,z.2) at hr
+    have split : z=(z.1,0)+(0,z.2) := by ext <;> simp
+    rw [split,map_add,map_add,hl,hr]
 
 section Chart
 
