@@ -1,4 +1,5 @@
 import CriticalEmbedding.Reference.MetricReserve
+import CriticalEmbedding.Reference.FiniteChartReserves
 import CriticalEmbedding.Reference.H2Approximation
 import GlobalEmbedding.Offline.ChartSeriesLimit
 import CriticalEmbedding.NewBatch10.RelativeGlobalJetFamily
@@ -739,11 +740,11 @@ private theorem even_finset_sum_of_signs {X : Type*} (S : Finset X) (a : X → �
       obtain ⟨k,hk⟩ := ih (fun y hy ↦ ht y (Finset.mem_insert_of_mem hy))
       rcases ht x (Finset.mem_insert_self x T) with h | h
       · refine ⟨k,?_⟩
-        rw [Finset.sum_insert hx,Finset.card_insert_of_not_mem hx,h,hk]
+        rw [Finset.sum_insert hx,Finset.card_insert_of_notMem hx,h,hk]
         push_cast
         ring
       · refine ⟨k-1,?_⟩
-        rw [Finset.sum_insert hx,Finset.card_insert_of_not_mem hx,h,hk]
+        rw [Finset.sum_insert hx,Finset.card_insert_of_notMem hx,h,hk]
         push_cast
         ring
   obtain ⟨k,hk⟩ := correction S hsign
@@ -1222,5 +1223,87 @@ theorem normalZeroIndex_matching_of_zero_Euler (f s : M → E (2*n))
     ((Finset.equivOfCardEq hcard).trans (Equiv.setCongr (Set.ext hn)))⟩
 
 end NormalHomotopyOrientation
+
+end CriticalEmbedding.Reference
+namespace CriticalEmbedding.Reference
+
+section StableIndexPairing
+
+open Function
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M]
+  [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+
+local notation "IM" => 𝓘(ℝ,E n)
+local notation "Y" => E (2*n+1)
+
+/-- Each zero in a component having even zero count has another actual zero
+in the same component. -/
+theorem exists_other_normal_zero_in_component {F : Type*} [Zero F]
+    (s : M → F) (x : M) (hx : s x=0)
+    (he : Even {y : M | y ∈ connectedComponent x ∧ s y=0}.ncard) :
+    ∃ y ∈ connectedComponent x, s y=0 ∧ x≠y := by
+  classical
+  by_contra! h
+  have H : {y : M | y ∈ connectedComponent x ∧ s y=0} = {x} := by
+    ext y
+    constructor
+    · intro hy
+      exact (h y hy.1 hy.2).symm
+    · intro hy
+      change y=x at hy
+      subst y
+      exact ⟨mem_connectedComponent,hx⟩
+  rw [H,Set.ncard_singleton] at he
+  obtain ⟨k,hk⟩ := he
+  omega
+
+/-- For two genuine zeros in even dimension, change the fields only if needed
+so their actual augmented determinants have opposite signs. The germ at every
+zero except the second remains fixed. -/
+theorem exists_stable_normal_opposite_pair_of_even (hn : Even n)
+    (b S N : M → Y) (P : M → Submodule ℝ Y)
+    (hN : ContMDiff IM 𝓘(ℝ,Y) ∞ N) (hS : ContMDiff IM 𝓘(ℝ,Y) ∞ S)
+    (hNP : ∀ z, N z ∈ P z) (hSP : ∀ z, S z ∈ P z)
+    (hunit : ∀ z, ‖N z‖=1) (hperp : ∀ z, inner ℝ (N z) (S z)=0)
+    (hfin : {z : M | S z=0}.Finite)
+    (hd : ∀ z, S z=0 → stableNormalZeroDet b S N z ≠ 0)
+    (x : M) (hx : S x=0) (he : Even {y : M | y ∈ connectedComponent x ∧ S y=0}.ncard) :
+    ∃ (y : M) (F G : M → Y), y ∈ connectedComponent x ∧ S y=0 ∧ x≠y ∧
+      ContMDiff IM 𝓘(ℝ,Y) ∞ F ∧ ContMDiff IM 𝓘(ℝ,Y) ∞ G ∧
+      (∀ z, F z ∈ P z ∧ G z ∈ P z ∧ ‖F z‖=1 ∧ inner ℝ (F z) (G z)=0 ∧ ‖G z‖=‖S z‖) ∧
+      (∀ z, S z=0 → z≠y → F =ᶠ[𝓝 z] N ∧ G =ᶠ[𝓝 z] S) ∧
+      ((F y=N y ∧ mvfderiv IM G y=mvfderiv IM S y) ∨
+       (F y= -N y ∧ mvfderiv IM G y= -mvfderiv IM S y)) ∧
+      stableNormalZeroDet b G F x * stableNormalZeroDet b G F y < 0 := by
+  obtain ⟨y,hy,hsy,hxy⟩ := exists_other_normal_zero_in_component S x hx he
+  by_cases hn₀ : stableNormalZeroDet b S N x * stableNormalZeroDet b S N y < 0
+  · exact ⟨y,N,S,hy,hsy,hxy,hN,hS,fun z ↦ ⟨hNP z,hSP z,hunit z,hperp z,rfl⟩,
+      fun _ _ _ ↦ ⟨Filter.EventuallyEq.rfl,Filter.EventuallyEq.rfl⟩,Or.inl ⟨rfl,rfl⟩,hn₀⟩
+  have hpos : 0 < stableNormalZeroDet b S N x * stableNormalZeroDet b S N y :=
+    lt_of_le_of_ne (le_of_not_gt hn₀) (mul_ne_zero (hd x hx) (hd y hsy)).symm
+  obtain ⟨F,G,_,_,_,hF,hG,hFG,_,hgerm,hFy,hGy⟩ := exists_normal_single_zero_flip P N S
+    hN hS hNP hSP hunit hperp hfin y hsy Set.univ Filter.univ_mem
+  obtain ⟨hfax,hgsx⟩ := hgerm x hx hxy
+  have hdx : mvfderiv IM G x=mvfderiv IM S x := by
+    ext v
+    exact congrArg (fun D : TangentSpace IM x →L[ℝ] TangentSpace 𝓘(ℝ,Y) (G x) ↦
+      NormedSpace.fromTangentSpace (𝕜 := ℝ) (G x) (D v)) (hgsx.mfderiv_eq (I := IM) (I' := 𝓘(ℝ,Y)))
+  have hix : stableNormalZeroDet b G F x=stableNormalZeroDet b S N x := by
+    simp only [stableNormalZeroDet,stableMaterialDerivative,hdx,hfax.self_of_nhds]
+  have hiy : stableNormalZeroDet b G F y= -stableNormalZeroDet b S N y := by
+    unfold stableNormalZeroDet stableMaterialDerivative
+    rw [hGy,hFy]
+    let T := (mvfderiv IM b y).toLinearMap.comp
+      (tangentSpaceCastModel IM y).symm.toLinearMap
+    let D := (mvfderiv IM S y).toLinearMap.comp
+      (tangentSpaceCastModel IM y).symm.toLinearMap
+    change stableNormalBlockDet T (-D) (-N y) = -stableNormalBlockDet T D (N y)
+    rw [stableNormalBlockDet_neg,pow_succ,hn.neg_one_pow,one_mul,neg_one_mul]
+  exact ⟨y,F,G,hy,hsy,hxy,hF,hG,hFG,hgerm,Or.inr ⟨hFy,hGy⟩,by
+    rw [hix,hiy,mul_neg]
+    exact neg_neg_of_pos hpos⟩
+
+end StableIndexPairing
 
 end CriticalEmbedding.Reference
