@@ -1,5 +1,6 @@
 import CriticalEmbedding.Convergence.PhysicalRunMetricSeries
 import CriticalEmbedding.Convergence.PhysicalGuardedEndpoint
+import CriticalEmbedding.Convergence.PhysicalForcingSourceJets
 import CriticalEmbedding.Endpoint.FiniteInstallationAssembly
 import CriticalEmbedding.Endpoint.InstalledHeight
 import CriticalEmbedding.Reference.CriticalSeed
@@ -1276,6 +1277,38 @@ local instance (priority := 2100) runInitialFormSeminorm {V : Type*} [NormedAddC
     [NormedSpace ℝ V] : SeminormedAddCommGroup (ChartForm V) :=
   inferInstanceAs (SeminormedAddCommGroup (V →L[ℝ] (V →L[ℝ] ℝ)))
 
+/-- The entrance tensor pays the normalized original demand of the same
+map on its native observation set, at every receiving width at most one. -/
+theorem PhysicalEntryAtScale.originalTransferDemand_jet {A : BufferedScalarAtlas ι n M}
+    {c : ι → X} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1} {B : ℕ → TransferBlock}
+    {g : Reference.Draft.Metric n M} {Fstar : M → Y} {μ h : ℝ} {hp : 0 < h} {hsmall : h < 1}
+    {threshold : ℕ → ℝ} {ρ : ℝ} {J N : ℕ}
+    (entry : PhysicalEntryAtScale A c s hs B g Fstar μ h hp hsmall threshold ρ J)
+    (smooth : ContMDiff IM IY ∞ Fstar) (i : ι) (v : {r : ℝ // 0 < r}) (hv : (v : ℝ) ≤ 1)
+    (order : N ≤ J) :
+    let e := A.nativeCharts c s i
+    ForcingJet N v e.target (A.observationSet c s i)
+      (chartTensorField e (originalTransferDemand g Fstar ((s : ℝ)*μ) h).val) 1 := by
+  intro e
+  have maximal : e ∈ IsManifold.maximalAtlas IM ∞ M :=
+    (TransferAtlas.ofBufferedScalarAtlas A c s hs).maximal i
+  have regular : ContDiffOn ℝ ∞
+      (chartTensorField e (originalTransferDemand g Fstar ((s : ℝ)*μ) h).val) e.target := by
+    change ContDiffOn ℝ ∞ (chartTensorField e (h⁻¹ • ((((s : ℝ)*μ)^2)⁻¹ • originalResidual g Fstar))) e.target
+    rw [chartTensorField_smul,chartTensorField_smul]
+    exact ((chartTensorField_originalResidual_contDiffOn e maximal g Fstar smooth).const_smul _).const_smul _
+  refine ⟨regular,regular.of_le (by simp),zero_le_one,?_⟩
+  intro k hk y hy
+  have physical : c i + (s:ℝ) • y ∈ tsupport (A.cutoff i) := by
+    change y ∈ tsupport (nativeOuterCutoff (A.cutoff i) (c i) s) at hy
+    rwa [nativeOuterCutoff_tsupport] at hy
+  have target : y ∈ e.target := A.supportCutoff i physical
+  rw [normalizedTransferDemand_jet_eq g Fstar ((s : ℝ)*μ) smooth e maximal y target k (v : ℝ) hp]
+  apply (div_le_iff₀ hp).2
+  rw [one_mul]
+  exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ v.property.le hv)).trans
+    (entry.tensor i y hy k (hk.trans order))
+
 /-- The actual first block and its analytic cap buy the initial graph. Every
 completion with that same block uses the same graph, entrance and material
 radius. The completion and its later prices may depend on those choices. -/
@@ -1373,7 +1406,7 @@ theorem exists_short_seed_guarded_run_with_late_blocks (hn : 7 ≤ n)
     _ = h := div_mul_cancel₀ h denom.ne'
   have zeroOrder := chartPrice Fstar 1 η h hη.le hp.le paid
     (fun x v ↦ by simpa only [one_pow,div_one] using accurate x v)
-  obtain ⟨installed,_,_,_,_,_⟩ := exists_physicalInstallationTo_of_preserved_height auxiliary H project
+  obtain ⟨installed,_,_,_,_,_⟩ := exists_physicalInstallationTo_of_preserved_height auxiliary project H
     (fun _ ↦ Fstar) 0 (half_pos margins.1).le (show 0 ≤ db/4 by linarith [margins.2.1]) (fun _ _ ↦ height)
   refine ⟨η,hη,Fstar,smooth,height,accurate,fun x v ↦ (metric x v).2,?_⟩
   intro J cap hcap
@@ -1728,6 +1761,7 @@ theorem exists_short_seed_chart_priced_run_with_metric (hn : 7 ≤ n)
 #print axioms exists_small_residual_guarded_quartic_run_with_metric
 #print axioms exists_small_residual_graph_with_metric_bounds
 #print axioms exists_small_residual_graph_of_short_seed
+#print axioms PhysicalEntryAtScale.originalTransferDemand_jet
 #print axioms exists_short_seed_guarded_run_with_late_blocks
 #print axioms exists_short_seed_guarded_run_with_initial_jet_bounds
 #print axioms exists_short_seed_small_residual_guarded_quartic_run_with_metric
