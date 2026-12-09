@@ -77,6 +77,7 @@ local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 variable (data : Recipe M m k) (cols : InitialColumns M N m k) (F : M → CriticalEmbedding.E N)
   (st : State M N) (valid : cols.Valid (n := n) data F) (carry : Carries (n := n) F st)
 
+include valid carry in
 /-- Holds at every free angle, including both endpoints of an occupied
 window, and for every incoming state that carries the original normals. -/
 theorem incomingPulse_square (x : M) (t : ℝ) :
