@@ -251,7 +251,10 @@ structure NormalGridMeanMaterial (J : ℕ) (v : Pos) where
   smooth : ContDiffOn ℝ ∞ difference D.domain
   supported : ∀ z ∈ D.domain, z ∉ D.support → cut z = 0
   compatible : ∀ z ∈ D.domain, ∀ s ∈ (D.row z).ker, difference z s = 0
-  upper lower framePrice differencePrice : ℝ
+  upper : ℝ
+  lower : ℝ
+  framePrice : ℝ
+  differencePrice : ℝ
   rowPrice : Fin k → ℝ
   lower_pos : 0 < lower
   frame : JetBudget (J+1) v D.domain D.domain D.frame framePrice
@@ -448,7 +451,11 @@ is for one original uncut material covector at its coarse radius.
 The count is the fixed multiplicity inside one physical cell. -/
 structure PhysicalNormalMeanPrices where
   reserve : Pos
-  rows frame stress unit loss : ℝ≥0
+  rows : ℝ≥0
+  frame : ℝ≥0
+  stress : ℝ≥0
+  unit : ℝ≥0
+  loss : ℝ≥0
   components : ℕ
 
 def PhysicalNormalMeanPrices.rate (P : PhysicalNormalMeanPrices) (A : BufferedScalarAtlas ι n M) (windows : MixedPriceGeometry A) (J : ℕ) : ForcingSeedRate :=
