@@ -51,11 +51,11 @@ structure OriginalGraphAt : Prop where
   error : ∀ x (v : TangentSpace IM x), v≠0 →
     let r := g.inner x v v-inducedMetric (I := IM) physical x v v-H x v v
     0<r ∧ r<η*g₀.inner x v v
-  split : ∀ {pos : 0<n} (D : NativeInventory IM M n pos) (x : M),
-    ∃ e : WithLp 2 (CriticalEmbedding.E (D.beforePulse+1) × Nrm P x) ≃ₗᵢ[ℝ] Nrm physical x,
-    ∀ z w,(e (WithLp.toLp 2 (z,w))).val=inventoryGraphCoordinates D h₇
-      (graphVerticalReader (actualGraphSlope u (inventoryHeight D height) s immersive x) z +
-        graphHorizontalReader (D.beforePulse+1) (horizontalPolarReader P u door x) w)
+  split : ∀ {pos : 0<n} («D» : NativeInventory IM M n pos) (x : M),
+    ∃ e : WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm P x) ≃ₗᵢ[ℝ] Nrm physical x,
+    ∀ z w,(e (WithLp.toLp 2 (z,w))).val=inventoryGraphCoordinates «D» h₇
+      (graphVerticalReader (actualGraphSlope u (inventoryHeight «D» height) s immersive x) z +
+        graphHorizontalReader («D».beforePulse+1) (horizontalPolarReader P u door x) w)
 
 local notation "Placed" U H' η' => OriginalGraphAt g₀ g h₇ height s dist cb db lim P H' A price η' U
 
