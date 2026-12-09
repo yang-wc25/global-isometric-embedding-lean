@@ -230,7 +230,7 @@ theorem fullEnergy_failure_iff (B : HostCoeffs) (u : Pol) :
     obtain ⟨y,hy⟩ : ∃ y : Nrm x,y∉L := by by_contra! all; exact miss (fun k => all k)
     let l : Nrm x := y-L.starProjection y
     have live : l≠0 := fun h => hy (L.starProjection_eq_self_iff.mp (sub_eq_zero.mp h).symm)
-    have orth : l∈Lᗮ := Submodule.sub_starProjection_mem_orthogonal (K := L) y
+    have orth : l∈Lᗮ := Submodule.sub_starProjection_mem_orthogonal («K» := L) y
     let v : Ang := fun i => (angle i).toReal
     have ang : AngleLift v=angle := funext fun i => Real.Angle.coe_toReal _
     refine ⟨leftRecord z.oldRows (AngleLift v) l live,

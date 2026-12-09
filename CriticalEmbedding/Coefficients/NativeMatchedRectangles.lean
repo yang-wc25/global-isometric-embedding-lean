@@ -223,7 +223,7 @@ theorem maps_rooms : MapsTo inclP U V := by
     fun _ hp => (carrier_bounds H.small H.big f₀ j₀ N₀ hp).2.2
   have zeroSlice (v : Tg) (_ : v∈BoxS j₀ N₀) (kept : (eS) v∈smallBadᶜ) :
       (inclP (⟨(eS) v,kept⟩ : smallBadᶜ)).val=(eL) ((f₀).f v) := rfl
-  exact realized_mapsTo (W := smallBadᶜ) (V := remaining) (U := BoxS j₀ N₀) (T := BoxL j₀)
+  exact realized_mapsTo (W := smallBadᶜ) («V» := remaining) («U» := BoxS j₀ N₀) (T := BoxL j₀)
     eS eL targetSource C₀.keepSmall f₀ inside (inclP).hom zeroSlice
 
 local notation "fD" => retainedDiscriminantInclusion (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
