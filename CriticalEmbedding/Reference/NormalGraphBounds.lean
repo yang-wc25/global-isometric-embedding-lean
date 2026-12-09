@@ -837,6 +837,7 @@ theorem stableNormalBubble_projection_in_varying_frame {n k : ℕ}
   have hVU : fderiv ℝ V x = (T x).comp (fderiv ℝ U x) := by
     rw [funext hV,fderiv_clm_apply dT dU,hu,map_zero,add_zero]
   have hUW : fderiv ℝ U x = fderiv ℝ W x - (fderiv ℝ c x).smulRight (N x) := by
+    rw [show U = W - c • N from funext (fun _ ↦ rfl)]
     have hh := (dW.hasFDerivAt.sub (dc.hasFDerivAt.smul dN.hasFDerivAt)).fderiv
     simpa only [hcx,zero_smul,zero_add] using hh
   have htan (v : E n) : inner ℝ (N x) (fderiv ℝ W x v) = 0 := by
@@ -924,6 +925,8 @@ theorem stableNormalBubble_poleDet_column_correction {n : ℕ}
   have dW := (hw.differentiable (by simp)).differentiableAt (x := x)
   have hU : fderiv ℝ U x = C.toContinuousLinearMap.comp
       (fderiv ℝ W x - d.smulRight (N x)) := by
+    rw [show U = C.toContinuousLinearMap ∘ (W - c • N) from funext (fun _ ↦ rfl)]
+    dsimp only [d]
     have hh := (C.toContinuousLinearMap.hasFDerivAt.comp x
       (dW.hasFDerivAt.sub (hc.hasFDerivAt.smul dN.hasFDerivAt))).fderiv
     simpa only [hcx,zero_smul,zero_add] using hh
@@ -1066,8 +1069,9 @@ theorem exists_stableNormalBubble_disk_columns {n : ℕ} {M : Type*} [Topologica
       simp
     have hB' : B y = A₀ := by
       change ((ℝ ∙ N y)ᗮ).starProjection A₀ = A₀
+      have hNy : ‖N y‖ = 1 := stableNormalBubble_unit Q e he y
       rw [Submodule.starProjection_orthogonal_val,Submodule.starProjection_unit_singleton ℝ
-        (stableNormalBubble_unit Q e he y),hn',hperp,zero_smul,sub_zero]
+        hNy,hn',hperp,zero_smul,sub_zero]
     simp [H,hn',hB']
   let φ := extChartAt I p
   obtain ⟨r,K,h,hR,hK,hKU,hKsrc,hhs,hOff,hchart,hpole⟩ :=
@@ -1092,7 +1096,7 @@ theorem exists_stableNormalBubble_disk_columns {n : ℕ} {M : Type*} [Topologica
     · apply J.injective
       apply (hKU hx).1.1.1.1
       exact Subtype.ext (congrArg Prod.fst heq)
-    · exact congrArg Prod.snd heq
+    · exact congrArg (fun w : E m × E 1 ↦ w.2) heq
   have hTν (x : M) (w : E (n+1)) : (C (T x w)).1 ∈ ν x := by
     change ((graphConcat m 1).symm (graphConcat m 1 _)).1 ∈ ν x
     rw [ContinuousLinearEquiv.symm_apply_apply]
@@ -1128,9 +1132,9 @@ theorem exists_stableNormalBubble_disk_columns {n : ℕ} {M : Type*} [Topologica
       change T x E₀ + T x (N (d x) - E₀) = _
       rw [map_sub,add_sub_cancel]
     · change t₀ x + T x (h x).2 = _
-      rw [hh,← hTa x hx,← map_smul]
+      rw [hh,← hTa x hx]
       change T x (c • A₀) + T x (c • (B (d x) - A₀)) = _
-      rw [← map_add,← smul_add,add_sub_cancel]
+      rw [← map_add,← smul_add,add_sub_cancel,map_smul]
   have hout (x : M) (hx : x ∉ K) : F x = b₀ ∧ S x = t₀ x := by
     have hh : h x = 0 := hOff hx
     simp [F,S,hh]
@@ -1151,7 +1155,11 @@ theorem exists_stableNormalBubble_disk_columns {n : ℕ} {M : Type*} [Topologica
   have huv : l u ≠ l v := by
     intro heq
     have hUV : u=v := (hdin u hu).symm.trans ((congrArg d heq).trans (hdin v hv))
-    exact ha0 (eq_neg_self_iff.mp (Q.symm.injective hUV))
+    have hne : a = -a := Q.symm.injective hUV
+    have hdouble : (2:ℝ) • a = 0 := by
+      rw [two_smul]
+      exact (congrArg (fun t ↦ a + t) hne).trans (add_neg_cancel a)
+    exact ha0 ((smul_eq_zero.mp hdouble).resolve_left (by norm_num))
   have he0 : e ≠ 0 := by intro hz; simpa [hz] using he
   have hb0 : b₀ ≠ 0 := fun h ↦ he0 ((graphRight m 1).injective (h.trans (map_zero _).symm))
   refine ⟨F,S,K₀ ∪ K,l u,l v,hK₀.union hK,union_subset hK₀O (fun x hx ↦ (hKU hx).2),
@@ -1182,7 +1190,10 @@ theorem exists_stableNormalBubble_disk_columns {n : ℕ} {M : Type*} [Topologica
       have hdv (y : E n) (hy : ‖y‖ ≤ 3) : d x = y ↔ x = l y :=
         ⟨fun heq ↦ (hdl x (hKsrc hx)).symm.trans (congrArg l heq),
          fun heq ↦ (congrArg d heq).trans (hdin y hy)⟩
-      simpa only [hc.ne',false_or,(hKU hx).1.2,hz,hdv u hu,hdv v hv]
+      have hsx : s x ≠ 0 := (hKU hx).1.2
+      change ((ℝ ∙ T x (N (d x)))ᗮ).starProjection (T x (B (d x))) = 0 ↔
+        d x = u ∨ d x = v at hz
+      simp only [hc.ne',false_or,hsx,hz,hdv u hu,hdv v hv]
     · rw [(hout x hx).1,(hout x hx).2]
       have heq : inner ℝ b₀ (t₀ x) = 0 := by
         change inner ℝ (graphConcat m 1 (0,e)) (graphConcat m 1 (g x,0)) = 0
@@ -1702,10 +1713,12 @@ private theorem normalDiag_six_shears {ι : Type*} [Fintype ι] [DecidableEq ι]
     (Matrix.transvection i j c * Matrix.transvection j i (-c⁻¹) *
      Matrix.transvection i j c * Matrix.transvection i j (-1) *
      Matrix.transvection j i 1 * Matrix.transvection i j (-1) : Matrix ι ι ℝ) k l
+  rw [Matrix.diagonal_apply]
   by_cases hi : k = i <;> by_cases hj : k = j <;> by_cases li : l = i <;> by_cases lj : l = j
   all_goals subst_vars
-  all_goals simp_all only [Matrix.mul_transvection_apply_same, Matrix.mul_transvection_apply_of_ne]
-  all_goals simp_all [Matrix.diagonal_apply, Matrix.transvection, Matrix.single_apply, Matrix.one_apply,
+  all_goals try simp_all only [Matrix.mul_transvection_apply_same, Matrix.mul_transvection_apply_of_ne]
+  all_goals simp_all [Matrix.mul_transvection_apply_same, Matrix.mul_transvection_apply_of_ne,
+    Matrix.transvection, Matrix.single_apply, Matrix.one_apply,
     mul_inv_cancel₀ nc, inv_mul_cancel₀ nc] <;> field_simp <;> ring
 
 /-- An explicit real-parameter path of determinant-one matrices from the
@@ -1860,7 +1873,7 @@ private theorem normalCurve_omits_antipodes {q : ℕ} (hq : 2 < q)
   intro t anti
   apply outside t (-‖a‖ * ‖g t‖⁻¹)
   calc
-    _ = ‖a‖ • (-normalize (g t)) := by simp [normalize,smul_smul]
+    _ = ‖a‖ • (-normalize (g t)) := by simp [NormedSpace.normalize,smul_smul]
     _ = ‖a‖ • normalize a := congrArg (fun v : E q => ‖a‖ • v) anti.symm
     _ = _ := norm_smul_normalize _
 
@@ -1888,6 +1901,7 @@ private theorem antipode_excluded_by_half_error {q : ℕ} (u v : E q) (unit : �
     abs_of_nonneg (by positivity : 0 ≤ ‖v‖+1),unit,mul_one] at near
   linarith [norm_nonneg v]
 
+set_option maxHeartbeats 1600000 in
 set_option maxRecDepth 4096 in
 /-- Correct the basepoint of a free sphere homotopy by actual orthogonal
 maps. A smooth near approximation of the basepoint curve supplies one
@@ -1995,7 +2009,9 @@ theorem normalSphereHomotopy_fix_basepoint {q : ℕ} (hq : 2 < q)
     rw [atEnds 1 (by simp [S])]
     exact congrArg Subtype.val (H.extend_apply_of_one_le (by norm_num) x)
   · intro t
-    exact Subtype.ext (fixed t.1)
+    apply Subtype.ext
+    change T t.1 (a t.1) = b
+    exact fixed t.1
 
 end CriticalEmbedding.Reference
 
@@ -2038,14 +2054,18 @@ theorem normalPuncturedHomotopy_fix_basepoint {q : ℕ} (hq : 2 < q)
     apply Subtype.ext
     change len (0,x) • (J (0,x)).1 = _
     have hj : J (0,x) = d (f x) := J.map_zero_left x
-    rw [hj]
-    simpa [len,d,normalFiberDirection,normalDiskDirection] using norm_smul_normalize (f x).1
+    have hlen : len (0,x) = ‖(f x).1‖ := by simp [len]
+    rw [hj,hlen]
+    change ‖(f x).1‖ • NormedSpace.normalize (f x).1 = (f x).1
+    exact norm_smul_normalize _
   · intro x
     apply Subtype.ext
     change len (1,x) • (J (1,x)).1 = _
     have hj : J (1,x) = d (g x) := J.map_one_left x
-    rw [hj]
-    simpa [len,d,normalFiberDirection,normalDiskDirection] using norm_smul_normalize (g x).1
+    have hlen : len (1,x) = ‖(g x).1‖ := by simp [len]
+    rw [hj,hlen]
+    change ‖(g x).1‖ • NormedSpace.normalize (g x).1 = (g x).1
+    exact norm_smul_normalize _
   · intro t
     apply Subtype.ext
     change len (t,x₀) • (J (t,x₀)).1 = _
@@ -2067,7 +2087,7 @@ private theorem normalCapDirection_continuous {r : ℕ} :
     normalTubePinch_continuous.comp (continuous_const.prodMk continuous_subtype_val)
   apply Continuous.subtype_mk
   exact ((continuous_const.mul (continuous_abs.comp (continuous_fst.comp continuous_subtype_val))).sub
-    continuous_const).prodMk ((continuous_const (c := (2:ℝ))).smul p.snd)
+    continuous_const).prodMk ((continuous_const (y := (2:ℝ))).smul p.snd)
 
 private def normalCapSouth (r : ℕ) : normalTubeSphere r := ⟨(-1,0),by norm_num⟩
 
@@ -2207,7 +2227,7 @@ theorem normalRegularCapTrace {r q : ℕ} (f : ℝ × E r → E q) (fc : Continu
     linarith [bound p.2,norm_pos_iff.mpr (yn p.2)]
   have yc : Continuous y := by
     change Continuous (fun z : normalTubeSphere r => δ • z.1)
-    exact (continuous_const (c:=δ)).smul continuous_subtype_val
+    exact (continuous_const (y:=δ)).smul continuous_subtype_val
   have ec : Continuous err := (A.symm.continuous.comp (fc.comp yc)).sub yc
   have kc : Continuous k := ((continuous_const.sub continuous_subtype_val).div_const _).add continuous_subtype_val
   have hc : Continuous h := (kc.comp continuous_fst).smul (A.continuous.comp
@@ -2238,7 +2258,7 @@ theorem normalRegularCapTrace {r q : ℕ} (f : ℝ × E r → E q) (fc : Continu
     linarith [mul_le_of_le_one_left (sub_nonneg.mpr db) t.2.2]
   let F : C(normalTubeSphere r,{v : E q // v ≠ 0}) :=
     ⟨fun p => ⟨f ((1/2:ℝ) • p.1),nz _ (by norm_num) le_rfl p⟩,
-      (fc.comp (continuous_const.smul continuous_subtype_val)).subtype_mk _⟩
+      (fc.comp ((continuous_const (y:=(1/2:ℝ))).smul continuous_subtype_val)).subtype_mk _⟩
   let G : D.Homotopy F := {
     toContinuousMap :=
       ⟨fun p => ⟨f (s p.1 • p.2.1), nz _ (sL p.1) (sU p.1) p.2⟩,
@@ -2523,7 +2543,8 @@ theorem normalTubeReflection_changes_index {r q : ℕ} (Jleft Jright : (ℝ × E
     (LinearMap.det_conj refl.toLinearMap Jleft.toLinearEquiv).trans (normalTubeReflection_det r)
   have eq : ((refl.trans Jleft).symm.trans Jright).toLinearMap =
       (Jleft.symm.trans Jright).toLinearMap.comp C := by
-    ext z
+    apply LinearMap.ext
+    intro z
     change Jright (refl.symm (Jleft.symm z)) = Jright (Jleft.symm (Jleft (refl (Jleft.symm z))))
     rw [Jleft.symm_apply_apply]
     rfl
@@ -2709,7 +2730,8 @@ theorem stableNormalBlockDet_continuousOn {n : ℕ} {X : Type*} [TopologicalSpac
     intro i
     apply continuousOn_pi.mpr
     intro j
-    simpa only [M, LinearMap.toMatrix_apply, Module.Basis.coord_apply] using
+    simpa only [M, LinearMap.toMatrix_apply, Function.comp_def,
+      LinearMap.coe_toContinuousLinearMap', Module.Basis.coord_apply] using
       (e.coord i).toContinuousLinearMap.continuous.comp_continuousOn (hc (e j))
   have dm : ∀ z, (M z).det = stableNormalBlockDet (T z) (B z) (N z) := fun z =>
     LinearMap.det_toMatrix e _
@@ -2796,7 +2818,9 @@ theorem stableNormalBlockDet_stabilization {n : ℕ} (e : E 1) (he : e ≠ 0) :
         rw [sub_smul,sub_eq_zero]
         exact congrArg Prod.snd pair
       exact sub_eq_zero.mp ((smul_eq_zero.mp ee).resolve_right he)
-    exact Prod.ext (congrArg Prod.fst uv) (Prod.ext (congrArg Prod.snd uv) ts)
+    have hu : u = u' := congrArg (fun p : E n × E n => p.1) uv
+    have hv : v = v' := congrArg (fun p : E n × E n => p.2) uv
+    exact Prod.ext hu (Prod.ext hv ts)
   refine ⟨pack.det,fun h => (LinearMap.det_eq_zero_iff_ker_ne_bot.mp h) (LinearMap.ker_eq_bot.mpr packInj),?_⟩
   intro T D
   let A := T.coprod D
