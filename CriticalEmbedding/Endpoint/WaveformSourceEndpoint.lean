@@ -61,10 +61,39 @@ def WaveformRecordedEvaluator (A : BufferedScalarAtlas ι n M) (B : PhysicalTran
     ReachableQuarticComponentSupply A c s hs B.block g Fstar ((s : ℝ)*μ) K fee β cap ρ start →
     RecordedWeightResult A c s hs B.block g Fstar K fee β cap ρ μ h hp hsmall
 
+/-- The recorded continuation consumes the four priced physical weights
+at each reached state of the installed map. -/
+def WaveformPricedEvaluator (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
+    (g auxiliary : MetricData) (R : V →L[ℝ] E a) (cb db reserve : ℝ)
+    (K fee : ℕ → Fin 4 → ℝ≥0) : Prop :=
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+  let distance := fun x y : M ↦ (riemannianEDist IM x y).toReal
+  ∀ (ρ : ℝ) (hρ : 0 < ρ), ρ ≤ reserve → ∀ (analytic β : ℕ → ℝ), (∀ r, 0 < analytic r) →
+    (∀ r, 0 ≤ β r) → (∀ r, 2*β r ≤ blockExponent r/4096) →
+    ∀ (Fstar : M → V), ContMDiff IM IV ∞ Fstar → ∀ (c : ι → X) (s : Scale)
+      (hs : (s : ℝ) ≤ 1) (μ : ℝ), 0 < μ → μ ≤ 1 → ∀ (h : ℝ) (hp : 0 < h) (hsmall : h < 1),
+    let start := PhysicalIterationState.first (n := n) (M := M) h hp hsmall
+    let cap := finiteExitCap A B analytic ρ hρ
+    BlockEntrance (PhysicalIterationStandard A c s hs B.block g Fstar ((s : ℝ)*μ))
+      PhysicalIterationState.amplitude (PhysicalIterationState.low A c s) 0 cap ρ 0 start →
+    Reference.Draft.heightMargins (R ∘ Fstar) distance cb db →
+    ReachablePricedQuarticWeights A c s hs B.block g Fstar ((s : ℝ)*μ) K fee β cap ρ start →
+    RecordedWeightResult A c s hs B.block g Fstar K fee β cap ρ μ h hp hsmall
+
+/-- The component construction supplies prices for its own four fields. -/
+theorem WaveformPricedEvaluator.recorded {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
+    {g auxiliary : MetricData} {R : V →L[ℝ] E a} {cb db reserve : ℝ} {K fee : ℕ → Fin 4 → ℝ≥0}
+    (use : WaveformPricedEvaluator A B g auxiliary R cb db reserve K fee) :
+    WaveformRecordedEvaluator A B g auxiliary R cb db reserve K fee := by
+  refine fun ρ hρ within analytic β positive hβ₀ hβ Fstar smooth c s hs μ hμ hμ₁ h hp hsmall
+    entrance height supply ↦ ?_
+  exact use ρ hρ within analytic β positive hβ₀ hβ Fstar smooth c s hs μ hμ hμ₁ h hp hsmall
+    entrance height (ReachableQuarticComponentSupply.priced A c s hs B.block g Fstar ((s : ℝ)*μ) supply)
+
 /-- The series evaluator accepts the already elected source blocks. Its
 price and height reserve do not depend on a later choice of finite
 feedback order or on the corresponding stronger atlas observations. -/
-theorem exists_uniform_waveform_recorded_evaluator (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+theorem exists_uniform_waveform_priced_evaluator (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
     (hA : ∀ i z, |A.cutoff i z| ≤ 1) :
     ∃ price : ℝ, 0 < price ∧ ∀ {a : ℕ} (R : V →L[ℝ] E a) {cb db : ℝ}, 0 < cb → 0 < db →
       ∃ reserve : ℝ, 0 < reserve ∧ (‖R‖*price)*reserve < cb ∧ 2*((‖R‖*price)*reserve) < db ∧
@@ -72,7 +101,7 @@ theorem exists_uniform_waveform_recorded_evaluator (g auxiliary : MetricData) (A
           QuarticBlockPrices B (fun r ↦ quarticBlockComparisonPrice
             (Convergence.Checks.outputGrade (blockExponent (r+1))) (K r) (fee r)) (fun r ↦ quarticBlockVelocityPrice (K r)) →
           (∀ r, CorrectionSourceObservation A (B.block r) ((B.block (r+1)).grade+3)) →
-          WaveformRecordedEvaluator A B g auxiliary R cb db reserve K fee := by
+          WaveformPricedEvaluator A B g auxiliary R cb db reserve K fee := by
   obtain ⟨price,hprice,universal⟩ := exists_uniform_local_physical_pair_series.{u,v} g auxiliary A
   refine ⟨price,hprice,?_⟩
   intro a R cb db hcb hdb
@@ -92,7 +121,7 @@ theorem exists_uniform_waveform_recorded_evaluator (g auxiliary : MetricData) (A
   have comp (r : ℕ) : quarticBlockComparisonPrice (B.block (r+1)).grade (K r) (fee r) ≤ (B.block r).comparisonPrice := by
     exact le_of_eq (by rw [grades (r+1),(shape r).2.2.1])
   have bounds := finiteExitCap_spec A B c s hs analytic positive ρ hρ
-  have continuity : system.Continuation cap ρ := weightContinuation_of_reachable_solves A c s hs
+  have continuity : system.Continuation cap ρ := weightContinuation_of_reachable_prices A c s hs
     B.block g Fstar σ hA smooth (mul_pos s.property hμ).ne' K fee β cap ρ hρ start grades exponent
     (fun r ↦ (shape r).2.2.2.symm.le) comp hβ₀ hβ (fun r ↦ (bounds r).2.2.1)
     (fun r ↦ (bounds r).2.2.2) (fun r i z hz ↦ (observations r c s hs i z hz).lower_grade (by omega)) supply
@@ -116,6 +145,23 @@ theorem exists_uniform_waveform_recorded_evaluator (g auxiliary : MetricData) (A
     (fun _ p q ↦ (s : ℝ) • p.move q) smooth zeroReg edges zeroHeight
   exact ⟨run.forgetStepRecords,fun j ↦ (run.edge j).2,by
     rwa [physicalSeries_first_eq_installedQuarticSeries run Fstar s μ] at witness⟩
+
+/-- The component evaluator uses the same reserve and the same transfer blocks. -/
+theorem exists_uniform_waveform_recorded_evaluator (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+    (hA : ∀ i z, |A.cutoff i z| ≤ 1) :
+    ∃ price : ℝ, 0 < price ∧ ∀ {a : ℕ} (R : V →L[ℝ] E a) {cb db : ℝ}, 0 < cb → 0 < db →
+      ∃ reserve : ℝ, 0 < reserve ∧ (‖R‖*price)*reserve < cb ∧ 2*((‖R‖*price)*reserve) < db ∧
+        ∀ (K fee : ℕ → Fin 4 → ℝ≥0) (B : PhysicalTransferBlocks A),
+          QuarticBlockPrices B (fun r ↦ quarticBlockComparisonPrice
+            (Convergence.Checks.outputGrade (blockExponent (r+1))) (K r) (fee r)) (fun r ↦ quarticBlockVelocityPrice (K r)) →
+          (∀ r, CorrectionSourceObservation A (B.block r) ((B.block (r+1)).grade+3)) →
+          WaveformRecordedEvaluator A B g auxiliary R cb db reserve K fee := by
+  obtain ⟨price, positive, choose⟩ := exists_uniform_waveform_priced_evaluator g auxiliary A hA
+  refine ⟨price, positive, ?_⟩
+  intro a R cb db hcb hdb
+  obtain ⟨reserve, hr, chord, value, use⟩ := choose R hcb hdb
+  exact ⟨reserve, hr, chord, value, fun K fee B shape observations ↦
+    WaveformPricedEvaluator.recorded (use K fee B shape observations)⟩
 
 /-- Elect the strengthened source blocks once and continue using recorded
 physical moves on exactly these blocks. No later call elects a second

@@ -436,6 +436,27 @@ def InstalledWeightEndpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas 
             K L β cap ρ (PhysicalIterationState.first h seed.1 seed.2.1) →
           InstalledWeightResult g auxiliary A B P raw cb db K L analytic β hα ρ hρ allowance T
 
+/-- A concrete installation supplies its terminal map and its material scale.
+The four weights at every subsequent state carry individual prices. -/
+def InstalledPricedWeightEndpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M) (price : ℝ) : Prop :=
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+  ∀ {a : ℕ} (P : V →L[ℝ] E a) (raw : M → V), ContMDiff IM IV ∞ raw →
+    ∀ cb db : ℝ, Reference.Draft.heightMargins (P ∘ raw) (fun x y ↦ (riemannianEDist IM x y).toReal) cb db →
+    ∃ reserve : ℝ, 0 < reserve ∧ (‖P‖ * price) * reserve < cb / 2 ∧
+      2 * ((‖P‖ * price) * reserve) < db / 2 ∧
+      ∀ K L : ℕ → Fin 4 → ℝ≥0, ∃ B : PhysicalTransferBlocks A,
+        QuarticBlockPrices B (fun r ↦ quarticBlockComparisonPrice (Convergence.Checks.outputGrade
+          (blockExponent (r + 1))) (K r) (L r)) (fun r ↦ quarticBlockVelocityPrice (K r)) ∧
+      ∀ (ρ : ℝ) (hρ : 0 < ρ), ρ ≤ reserve → ∀ (analytic β : ℕ → ℝ) (hα : ∀ r, 0 < analytic r),
+        (∀ r, 0 ≤ β r) → (∀ r, 2 * β r ≤ blockExponent r / 4096) →
+        let h := installedQuarticAmplitude A B analytic ρ hρ
+        let seed := installedQuarticAmplitude_spec A B analytic hα ρ hρ
+        let cap := finiteExitCap A B analytic ρ hρ
+        ∃ allowance : ℝ, 0 < allowance ∧ ∀ T : QuarticInstallationPath A g raw (B.block 0).grade h allowance,
+          ReachablePricedQuarticWeights A T.c T.s T.scale_le_one B.block g (T.F T.m) ((T.s : ℝ) * T.μ)
+            K L β cap ρ (PhysicalIterationState.first h seed.1 seed.2.1) →
+          InstalledWeightResult g auxiliary A B P raw cb db K L analytic β hα ρ hρ allowance T
+
 /-- A fixed installation can be evaluated with any subsequently chosen analytic
 caps that still contain its first state. The atlas price, reserve and the blocks
 are fixed before the starting map, its scale, or its individual weight solves. -/
@@ -558,11 +579,11 @@ theorem exists_fixed_weight_endpoint (g auxiliary : MetricData) (A : BufferedSca
 /-- The high observations, normalized map, prices, native tensor, height
 and chosen packet displacement all refer to the actual selected installation.
 The protected physical sequence is constructed from locally attainable steps. -/
-theorem exists_installed_weight_endpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+theorem exists_installed_priced_weight_endpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
     (hA : ∀ i z, |A.cutoff i z| ≤ 1) :
-    ∃ price : ℝ, 0 < price ∧ InstalledWeightEndpoint g auxiliary A price := by
+    ∃ price : ℝ, 0 < price ∧ InstalledPricedWeightEndpoint g auxiliary A price := by
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
-  obtain ⟨price, hprice, fixed⟩ := exists_fixed_weight_endpoint g auxiliary A hA
+  obtain ⟨price, hprice, fixed⟩ := exists_fixed_priced_weight_endpoint g auxiliary A hA
   refine ⟨price, hprice, ?_⟩
   intro a P raw hraw cb db height
   obtain ⟨reserve, hr, hc, hv, family⟩ := fixed P (half_pos height.1) (half_pos height.2.1)
@@ -576,7 +597,7 @@ theorem exists_installed_weight_endpoint (g auxiliary : MetricData) (A : Buffere
   obtain ⟨_, _, installer⟩ := exists_finite_installation_height_and_entry_at_scale g auxiliary A B.block cap ρ hρ hcap a
   obtain ⟨allowance, ha, _, _, install⟩ := installer P cb db height.1 height.2.1
   refine ⟨allowance, ha, ?_⟩
-  intro T solvers
+  intro T weights
   have rawReg : ContMDiff IM IV ∞ (T.F 0) := by rw [T.first]; exact hraw
   have rawHeight : Reference.Draft.heightMargins (P ∘ T.F 0)
       (fun x y ↦ (riemannianEDist IM x y).toReal) cb db := by rw [T.first]; exact height
@@ -596,6 +617,25 @@ theorem exists_installed_weight_endpoint (g auxiliary : MetricData) (A : Buffere
     rw [← projected]
     exact installedHeight
   exact ⟨I, hK, hF, hU, use ρ hρ hreserve analytic β hα hβ₀ hβ (T.F T.m) smooth T.c T.s
-    T.scale_le_one T.μ T.μ_pos T.μ_le_one h seed.1 seed.2.1 initial.1 seed.2.2 solvers terminal⟩
+    T.scale_le_one T.μ T.μ_pos T.μ_le_one h seed.1 seed.2.1 initial.1 seed.2.2 weights terminal⟩
+
+theorem exists_installed_weight_endpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+    (hA : ∀ i z, |A.cutoff i z| ≤ 1) :
+    ∃ price : ℝ, 0 < price ∧ InstalledWeightEndpoint g auxiliary A price := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+  obtain ⟨price, hprice, installed⟩ := exists_installed_priced_weight_endpoint g auxiliary A hA
+  refine ⟨price, hprice, ?_⟩
+  intro a P raw hraw cb db height
+  obtain ⟨reserve, hr, chord, value, family⟩ := installed P raw hraw cb db height
+  refine ⟨reserve, hr, chord, value, ?_⟩
+  intro K L
+  obtain ⟨B, shape, use⟩ := family K L
+  refine ⟨B, shape, ?_⟩
+  intro ρ hρ hreserve analytic β hα hβ₀ hβ h seed cap
+  obtain ⟨allowance, positive, run⟩ := use ρ hρ hreserve analytic β hα hβ₀ hβ
+  refine ⟨allowance, positive, ?_⟩
+  intro T components
+  exact run T (ReachableQuarticComponentSupply.priced A T.c T.s T.scale_le_one B.block g
+    (T.F T.m) ((T.s : ℝ) * T.μ) components)
 
 end CriticalEmbedding.Endpoint

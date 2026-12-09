@@ -203,7 +203,10 @@ theorem EndpointCorrectionOrderReader.on_reached
     (standard : PhysicalIterationStandard A c s hs B.block g Fstar ((s : ℝ)*μ) r p)
     (entry : p.amplitude ≤ finiteExitCap A B analytic ρ hρ r) (low : ‖p.low A c s‖ ≤ ρ) :
     PhysicalCorrectionOrderAt A c s B.block g Fstar μ L α ρ r (orders r) p :=
-  reader r p standard (reached_weight_amplitude_le_initial chain) entry low
+  reader r p standard (reached_weight_amplitude_le_initial (A:=A) (B:=B)
+    (c:=c) (s:=s) (hs:=hs) (g:=g) (Fstar:=Fstar) (μ:=μ) (ρ:=ρ) (hρ:=hρ)
+    (h:=h) (hp:=hp) (hsmall:=hsmall) (analytic:=analytic) (β:=β)
+    (record:=record) (r:=r) (p:=p) chain) entry low
 
 /-- The retained source uses exactly the block and state of each recorded
 physical edge, rather than a separately elected comparison map. -/
@@ -288,6 +291,22 @@ def FeedbackSourcePreparation (A : BufferedScalarAtlas ι n M) (B : PhysicalTran
     (FeedbackSourceComponentSolves A B orders g Fstar μ c s hs K fee analytic β ρ hρ h seed.1 seed.2.1 L α rowPrice →
       FeedbackExecutedSourceSeries A B orders g Fstar μ c s hs K fee analytic β ρ hρ h seed.1 seed.2.1 L α rowPrice)
 
+/-- The installed source and its continuation from four priced weights on each reached prefix. -/
+def FeedbackPricedSourcePreparation (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
+    (orders : ℕ → ℕ) (g : MetricData) (Fstar : M → V) (μ : ℝ) (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
+    (K fee : ℕ → Fin 4 → ℝ≥0) (initial β : ℕ → ℝ) (positive : ∀ r, 0 < initial r)
+    (ρ : ℝ) (hρ : 0 < ρ) (L α : ℝ) : Prop :=
+  let h := installedQuarticAmplitude A B initial ρ hρ
+  let seed := installedQuarticAmplitude_spec A B initial positive ρ hρ
+  ∃ (analytic : ℕ → ℝ) (rowPrice : ℝ), (∀ r, 0 < analytic r ∧ analytic r ≤ initial r) ∧
+    analytic 0 = initial 0 ∧ installedQuarticAmplitude A B analytic ρ hρ = h ∧ 0 ≤ rowPrice ∧
+    EndpointReferenceTable A B c s Fstar analytic ρ hρ ∧
+    InstalledReferenceRows A B.block c s Fstar h (fun _ _ ↦ rowPrice) (fun _ _ ↦ rowPrice) ∧
+    EndpointCorrectionOrderReader A B orders c s hs g Fstar μ L α h analytic ρ hρ ∧
+    (ReachablePricedQuarticWeights A c s hs B.block g Fstar ((s : ℝ)*μ) K fee β
+      (finiteExitCap A B analytic ρ hρ) ρ (PhysicalIterationState.first h seed.1 seed.2.1) →
+      FeedbackExecutedSourceSeries A B orders g Fstar μ c s hs K fee analytic β ρ hρ h seed.1 seed.2.1 L α rowPrice)
+
 private theorem feedback_component_supply_of_readers
     {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {orders : ℕ → ℕ}
     {c : ι → X} {s : {r : ℝ // 0 < r}} {hs : (s:ℝ)≤1} {g : MetricData} {Fstar : M → V}
@@ -329,6 +348,38 @@ private theorem feedback_series_of_recorded_result
   exact ⟨reader.on_run (β:=β) (hp:=hp) (hsmall:=hsmall) H j,
     reference.full_on_weight_run (hs:=hs) (g:=g) (σ:=(s:ℝ)*μ) (β:=β)
       (hp:=hp) (hsmall:=hsmall) rows H j,weights j⟩
+
+/-- Use the paid weights at the cap chosen by the installation. The measured rows
+and order reader in the resulting series belong to this same preparation. -/
+theorem FeedbackSourcePreparation.with_reachable_prices {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
+    {orders : ℕ → ℕ} {g auxiliary : MetricData} {R : V →L[ℝ] E a} {cb db reserve L α ρ : ℝ}
+    {hρ : 0 < ρ} {K fee : ℕ → Fin 4 → ℝ≥0} {initial β : ℕ → ℝ} {positive : ∀ r, 0 < initial r}
+    {F P : ℕ → M → V} {m : ℕ} {slope : ℕ → ℝ} {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
+    {μ LW αW : ℝ}
+    (prepared : FeedbackSourcePreparation A B orders g (F m) μ c s hs K fee initial β positive ρ hρ L α)
+    (useSeries : WaveformPricedEvaluator A B g auxiliary R (cb/2) (db/2) reserve K fee) (within : ρ ≤ reserve)
+    (hβ₀ : ∀ r, 0 ≤ β r) (hβ : ∀ r, 2*β r ≤ blockExponent r/4096)
+    (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (smooth : ContMDiff IM IV ∞ (F m))
+    (height : WaveformInstalledHeight auxiliary R F P m s slope μ cb db)
+    (entered : WaveformWeightEntrance A B g (F m) μ c s hs initial positive ρ hρ LW αW) :
+    FeedbackPricedSourcePreparation A B orders g (F m) μ c s hs K fee initial β positive ρ hρ L α := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+  let h := installedQuarticAmplitude A B initial ρ hρ
+  have seed := installedQuarticAmplitude_spec A B initial positive ρ hρ
+  obtain ⟨analytic,rowPrice,caps,atZero,same,priced,reference,rows,reader,_⟩ := prepared
+  refine ⟨analytic,rowPrice,caps,atZero,same,priced,reference,rows,reader,?_⟩
+  intro supply
+  have entrance := (entered.2 analytic atZero (fun r ↦ (caps r).2)).2.1
+  obtain ⟨_,_,_,_,_,projected⟩ := height
+  have paidHeight : Reference.Draft.heightMargins (R ∘ F m) (fun x y ↦ (riemannianEDist IM x y).toReal)
+      (cb/2) (db/2) := by
+    simpa only [installedPosition,Pi.zero_apply,Pi.smul_apply,smul_zero,Pi.add_apply,add_zero,Function.comp_def] using projected
+  have recorded := useSeries ρ hρ within analytic β (fun r ↦ (caps r).1) hβ₀ hβ (F m) smooth
+    c s hs μ hμ hμ₁ h seed.1 seed.2.1 entrance paidHeight supply
+  exact feedback_series_of_recorded_result (A:=A) (B:=B) (orders:=orders) (c:=c) (s:=s)
+    (hs:=hs) (g:=g) (Fstar:=F m) (μ:=μ) (ρ:=ρ) (hρ:=hρ) (h:=h) (hp:=seed.1)
+    (hsmall:=seed.2.1) (K:=K) (fee:=fee) (analytic:=analytic) (β:=β) (L:=L) (α:=α)
+    (rowPrice:=rowPrice) reader reference rows recorded
 
 /-- The same finite waveform path supplies all early rows. The recorded
 continuation consumes the stronger order reader without electing new
