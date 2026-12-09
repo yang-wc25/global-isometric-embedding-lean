@@ -9177,6 +9177,86 @@ private theorem native_tagged_menu_of_signed_columns {T : Type*} [Fintype T] [No
   exact ⟨Q,rfl,rfl,HEq.rfl,index,fun _=>rfl,measureRead,fun _ _=>rfl,same,sign,
     Q.positiveWeight_moment sign,Q.gramCoefficient_moment sign⟩
 
+/-- A common physical cover for the named sites preserves each component measure,
+mark, complete integrated column, coordinates and exponential/Gram intensities. -/
+abbrev NativeSupportedMeanCover {Site:Type*} [Fintype Site] {B:Site→Type*}
+    [∀ s,MeasurableSpace (B s)] {x:Model} (hx:x∈N.domain)
+    (Q:∀ s,PhysicalMeanMenu N x hx (B s)) (mask gate:Site→ℝ) : Prop :=
+  ∃ A:PhysicalMeanCover N x hx (Σ s,B s),A.count=Fintype.card Site ∧
+    ∃ index:Fin A.count≃Site,
+      (∀ i,A.mask i=mask (index i) ∧ A.guard i=gate (index i) ∧
+        (A.menu i).dim=(Q (index i)).dim ∧ HEq (A.menu i).coordinates (Q (index i)).coordinates ∧
+        ∃ eq:(A.menu i).count=(Q (index i)).count,∀ j,
+          (A.menu i).law j=Measure.map (Sigma.mk (index i)) ((Q (index i)).law (Fin.cast eq j)) ∧
+          (∀ U:Set (B (index i)),(A.menu i).law j (Sigma.mk (index i) '' U)=(Q (index i)).law (Fin.cast eq j) U) ∧
+          (∀ θ:B (index i),(A.menu i).mark j ⟨index i,θ⟩=(Q (index i)).mark (Fin.cast eq j) θ) ∧
+          (A.menu i).column j=(Q (index i)).column (Fin.cast eq j) ∧
+          ∀ b m target,(A.menu i).intensity b m target j=(Q (index i)).intensity b m target (Fin.cast eq j)) ∧
+      ∀ order C target,
+        A.leading (A.selected order C target)=
+          ∑ s,(Q s).fullMean ((Q s).intensity (if order=0 then C*(gate s)^2 else 0) (mask s) target) ∧
+        ∀ v∈(N.row x).ker,A.leading (A.selected order C target) v=target v
+
+private theorem native_supported_mean_cover {Site:Type*} [Fintype Site] {B:Site→Type*}
+    [∀ s,MeasurableSpace (B s)] {x:Model} (hx:x∈N.domain)
+    (Q:∀ s,PhysicalMeanMenu N x hx (B s)) (signed:∀ s,(Q s).Signed)
+    (mask gate:Site→ℝ) (partition:(∑ s,(mask s)^2)=1) :
+    NativeSupportedMeanCover N hx Q mask gate := by
+  classical
+  let index := (Fintype.equivFin Site).symm
+  let mark (s:Site) (j:Fin (Q s).count) (p:Σ t,B t) :=
+    if h:p.1=s then (Q p.1).mark (Fin.cast (congrArg (fun t=>(Q t).count) h.symm) j) p.2
+    else (Q p.1).mark ⟨0,(Q p.1).count_pos⟩ p.2
+  have own (s:Site) (j:Fin (Q s).count) (θ:B s) : mark s j ⟨s,θ⟩=(Q s).mark j θ := by simp [mark]
+  let lifted (s:Site) : PhysicalMeanMenu N x hx (Σ t,B t) :=
+    { count := (Q s).count
+      count_pos := (Q s).count_pos
+      dim := (Q s).dim
+      coordinates := (Q s).coordinates
+      law := fun j=>Measure.map (Sigma.mk s) ((Q s).law j)
+      mark := mark s
+      integrable := fun j=>(native_tagged_source_embedding s).integrable_map_iff.mpr (by
+        simpa only [Function.comp_def,own] using (Q s).integrable j) }
+  have column (s:Site) (j:Fin (Q s).count) : (lifted s).column j=(Q s).column j := by
+    change (∫ p,N.primaryIntegrand x (mark s j p) ∂(Measure.map (Sigma.mk s) ((Q s).law j)))=
+      ∫ θ,N.primaryIntegrand x ((Q s).mark j θ) ∂((Q s).law j)
+    rw [(native_tagged_source_embedding s).integral_map]
+    simp only [Function.comp_apply,own]
+  have vector (s:Site) : (lifted s).vector=(Q s).vector := by
+    funext j
+    exact congrArg (fun H=>(Q s).coordinates (N.projectMean x hx H)) (column s j)
+  have intensity (s:Site) (b m:ℝ) (target:StrongDual ℝ Fibre) (j:Fin (Q s).count) :
+      (lifted s).intensity b m target j=(Q s).intensity b m target j := by
+    simp only [PhysicalMeanMenu.intensity,PhysicalMeanMenu.positiveWeight,PhysicalMeanMenu.gramCoefficient,vector] <;> rfl
+  let A : PhysicalMeanCover N x hx (Σ s,B s) :=
+    { count := Fintype.card Site
+      menu := fun i=>lifted (index i)
+      signed := fun i=>by simpa only [PhysicalMeanMenu.Signed,vector] using signed (index i)
+      mask := fun i=>mask (index i)
+      «guard» := fun i=>gate (index i)
+      partition := (index.sum_comp (fun s=>(mask s)^2)).trans partition }
+  refine ⟨A,rfl,index,?_,?_⟩
+  · intro i
+    let s := index i
+    refine ⟨rfl,rfl,rfl,HEq.rfl,rfl,?_⟩
+    intro j
+    refine ⟨rfl,?_,own s j,column s j,fun b m target=>intensity s b m target j⟩
+    intro U
+    change (Measure.map (Sigma.mk s) _) (Sigma.mk s '' U)=_
+    rw [(native_tagged_source_embedding s).map_apply,sigma_mk_injective.preimage_image]
+  · intro order C target
+    let b := fun s=>if order=0 then C*(gate s)^2 else 0
+    refine ⟨?_,A.selected_reading order C target⟩
+    calc
+      A.leading (A.selected order C target) =
+        ∑ i,(Q (index i)).fullMean ((Q (index i)).intensity (b (index i)) (mask (index i)) target) := by
+          change (∑ i,(lifted (index i)).fullMean ((lifted (index i)).intensity (b (index i)) (mask (index i)) target))=_
+          apply Finset.sum_congr rfl
+          intro i _
+          change (∑ j,(lifted (index i)).intensity _ _ target j • (lifted (index i)).column j)=_
+          simp only [intensity,column,PhysicalMeanMenu.fullMean]
+      _ = _ := index.sum_comp (fun s=>(Q s).fullMean ((Q s).intensity (b s) (mask s) target))
+
 private theorem native_named_intensity {T : Type*} [Fintype T] [Nonempty T] {Θ : Type*}
     [MeasurableSpace Θ] {x:Model} (hx:x∈N.domain) (Q:PhysicalMeanMenu N x hx Θ)
     {dim:ℕ} (frame:(N.row x).ker≃L[ℝ]CriticalEmbedding.E dim) (index:Fin Q.count≃T)
@@ -9943,7 +10023,76 @@ private abbrev native_prepaid_template_columns
       (fun _ hx => onD hx.1.1) (total C) (full C).1 (correction C)
     And.intro pos.1 (And.intro pos.2.1 (And.intro pos.2.2.1 (And.intro pos.2.2.2.1
       (fun x (hx : x ∈ neighborhood) => pos.2.2.2.2 x hx (regular x hx.1.1)))))
-  And.intro aggregate positions
+  let srcBody (s:↥participants) (t:↥(tags s.val)) :=
+    let lab := labelAt t.val.val false
+    L i₀ 1 lab.val.val (cells (addr false) lab).d
+  let Source := fun s:↥participants => Σ t:↥(tags s.val),↥(srcBody s t)
+  let covers := fun (x:Model) (hx:x∈neighborhood) =>
+    let atSite (s:↥participants) :=
+      let spatial := (fund s).2.2.1
+      let same := (fund s).2.2.2.2.2.choose_spec.1
+      let here : x∈spatial.choose := same ▸ subWindow s hx
+      spatial.choose_spec.2.2.2.choose_spec.2.2.2.2.2 x here
+    let tagged := fun s:↥participants => (atSite s).choose_spec.2.2
+    let Q (s:↥participants) : PhysicalMeanMenu upd x (onD hx.1.1) (Source s) := (tagged s).choose
+    let label := fun s:↥participants => (tagged s).choose_spec.2.2.2.choose
+    let signed (s:↥participants) : (Q s).Signed := (tagged s).choose_spec.2.2.2.choose_spec.2.2.2.2.1
+    let col (s:↥participants) (j:Fin (Q s).count) : (Q s).column j=(rows s).column x (label s j) := by
+      rw [(fund s).2.2.2.2.2.choose_spec.2.1]
+      exact ((tagged s).choose_spec.2.2.2.choose_spec.2.2.2.1 j).trans ((atSite s).choose_spec.1 _).symm
+    let weight (s:↥participants) (b:ℝ) (j:Fin (Q s).count) :
+        (Q s).intensity b (amps s.val x) (upd.forcing x) j=(rows s).intensity b x (label s j) := by
+      rw [(fund s).2.2.2.2.2.choose_spec.2.2]
+      let here : x∈(fund s).2.2.1.choose := (fund s).2.2.2.2.2.choose_spec.1 ▸ subWindow s hx
+      exact ((fund s).2.2.2.2.1.2 x here b).1 j
+    let count : (∑ s:↥participants,(Q s).count)=∑ s:↥participants,(tags s.val).card := by
+      apply Finset.sum_congr rfl
+      intro s _
+      exact (tagged s).choose_spec.1.trans (Fintype.card_coe _)
+    let labels : ∀ s:↥participants,∃ e:Fin (Q s).count ≃ ↥(tags s.val),
+        (∀ j,(Q s).column j=(rows s).column x (e j)) ∧
+        ∀ b j,(Q s).intensity b (amps s.val x) (upd.forcing x) j=(rows s).intensity b x (e j) :=
+      fun s=>⟨label s,col s,weight s⟩
+    let cover := fun gate:↥participants→ℝ => native_supported_mean_cover upd (onD hx.1.1) Q signed
+      (fun s=>amps s.val x) gate (activeSquares x hx)
+    let same := fun (gate:↥participants→ℝ) (order:ℕ) (C:ℝ) =>
+      show (cover gate).choose.leading ((cover gate).choose.selected order C (upd.forcing x))=
+        total (fun s=>if order=0 then C*(gate s)^2 else 0) x from by
+        rw [((cover gate).choose_spec.2.choose_spec.2 order C (upd.forcing x)).1]
+        apply Finset.sum_congr rfl
+        intro s _
+        let b := if order=0 then C*(gate s)^2 else 0
+        calc
+          (Q s).fullMean ((Q s).intensity b (amps s.val x) (upd.forcing x)) =
+              ∑ j,(rows s).intensity b x (label s j) • (rows s).column x (label s j) := by
+                change (∑ j:Fin (Q s).count,(Q s).intensity b (amps s.val x) (upd.forcing x) j • (Q s).column j)=_
+                apply Finset.sum_congr rfl
+                intro j _
+                rw [weight s b j,col s j]
+          _ = _ := (label s).sum_comp (fun t=>(rows s).intensity b x t • (rows s).column x t)
+    let size (gate:↥participants→ℝ) :
+        (∑ i,((cover gate).choose.menu i).count)=∑ s:↥participants,(tags s.val).card := by
+      let index := (cover gate).choose_spec.2.choose
+      calc
+        _ = ∑ i,(Q (index i)).count := Finset.sum_congr rfl
+          (fun i _=>((cover gate).choose_spec.2.choose_spec.1 i).2.2.2.2.choose)
+        _ = _ := (index.sum_comp (fun s=>(Q s).count)).trans count
+    let positive (inside:x∈commonPositive.choose_spec.2.choose) (C:ℝ) (paid:commonPositive.choose≤C) :
+        ∀ i j,1<(cover (fun _=>1)).choose.selected 0 C (upd.forcing x) i j := by
+      let A := (cover (fun _=>1)).choose
+      let index := (cover (fun _=>1)).choose_spec.2.choose
+      intro i j
+      let site := (cover (fun _=>1)).choose_spec.2.choose_spec.1 i
+      let slots := site.2.2.2.2
+      let k := Fin.cast slots.choose j
+      have hit := ((slots.choose_spec j).2.2.2.2 C (amps (index i).val x) (upd.forcing x)).trans
+        (weight (index i) C k)
+      change 1<(A.menu i).intensity (if (0:ℕ)=0 then C*(A.guard i)^2 else 0) (A.mask i) (upd.forcing x) j
+      rw [if_pos rfl,site.2.1,one_pow,mul_one,site.1,hit]
+      exact (commonPositive.choose_spec.2.choose_spec.2.2.2 C paid).1 (index i) (label (index i) k) x inside
+    And.intro count (And.intro labels (And.intro (fun gate=>And.intro (cover gate)
+      (And.intro (size gate) (same gate))) positive))
+  And.intro (And.intro aggregate positions) covers
 
 open scoped ENNReal in
 /-- The elected owner supplies the angular field on its original guard, with the
@@ -10185,9 +10334,9 @@ theorem native_funded_room_signed_primary_column
 
 #print axioms native_funded_room_signed_primary_column
 
-/-- The supported angular forcing and its normal-frame position share the original
-update, the same neighborhood and the same complete covector decomposition. -/
-abbrev native_funded_room_supported_normal_position
+/-- Over the supported sites on the common spatial neighborhood, use the actual
+pushed-forward laws and original columns in a physical mean cover. -/
+abbrev native_funded_room_physical_mean_cover
     (shared : ∀ i k:Tg.ids,i.val.1=k.val.1 → (Tg.center i:M)=(Tg.center k:M))
     (cW : ∀ i l,IsCompact (W i l))
     (regNom : ∀ i,ContDiffOn ℝ ∞ (nom i) (Tg.smoothDomain i))
@@ -10280,7 +10429,8 @@ abbrev native_funded_room_supported_normal_position
     (fun y hy=>⟨(named y).symm.toContinuousLinearEquiv,(jet y hy).2.1,(jet y hy).2.2⟩)
     sameStress haar compactBody mass x hx recorded.2.1
   fun a ha har {dim} (coordinates:(upd.row x).ker≃L[ℝ]CriticalEmbedding.E dim) =>
-    let augmented := paid a ha har coordinates
+    let data := paid a ha har coordinates
+    let augmented := data.1
     let pickedColumns := augmented.1
     let supported := And.intro (pickedColumns.1.trans within) (And.intro pickedColumns.2.1
       (And.intro (pickedColumns.2.2.1.trans within) pickedColumns.2.2.2))
@@ -10295,7 +10445,35 @@ abbrev native_funded_room_supported_normal_position
       let chart := nativeChart_mem_maximalAtlas (ag.smoothChart i) (centers i) terminalWidth
       augmented.2 (fun z hz => ((smoothNow.contMDiffAt.comp z (contMDiffAt_symm_of_mem_maximalAtlas chart
         (upd.inside (atState.choose_spec.1 hz)))).contDiffAt).of_le (by simp))
-    And.intro supported normal
+    And.intro (And.intro supported normal) data.2
+
+#print axioms native_funded_room_physical_mean_cover
+
+/-- The supported angular forcing and its normal-frame position share the original
+update, the same neighborhood and the same complete covector decomposition. -/
+abbrev native_funded_room_supported_normal_position
+    (shared : ∀ i k:Tg.ids,i.val.1=k.val.1 → (Tg.center i:M)=(Tg.center k:M))
+    (cW : ∀ i l,IsCompact (W i l))
+    (regNom : ∀ i,ContDiffOn ℝ ∞ (nom i) (Tg.smoothDomain i))
+    (regFast : ∀ i,ContinuousOn (HistFast i) (Tg.smoothDomain i))
+    (gmPos : ∀ v:Fibre,v≠0 → 0<gm v v) (one : 1≤j)
+    (haar : ∀ i s w d,(μ i s w d).IsAddHaarMeasure)
+    (compactBody : ∀ i s w d,IsCompact (L i s w d)) (mass : ∀ i s w d,0<μ i s w d (L i s w d))
+    (bought : RoomBook) (spent : SpentRoom bought) :=
+  let funded := native_funded_room_physical_mean_cover
+    (Tg:=Tg) (ag:=ag) (ug:=ug) (rg:=rg) (sg:=sg) (jg:=jg)
+    (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+    (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
+    (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (names:=names) (doors:=doors)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (fund:=fund) (cap:=cap) (τ:=τ)
+    (subK:=subK) (gm:=gm) (coords:=coords) (μ:=μ) (L:=L)
+    (ord:=ord) (frame:=frame) (nom:=nom) (starts:=starts) (j:=j)
+    (ηRow:=ηRow) (r:=r) (tol:=tol) (Kname:=Kname) (qRad:=qRad) (high:=high)
+    shared cW regNom regFast gmPos one haar compactBody mass bought spent
+  fun mOrd requestedN centers l rawForce hr x hx state low b₀ hb h1 hs D₀ a ha har {dim} coordinates =>
+    let data := funded mOrd requestedN centers l rawForce hr x hx state low b₀ hb h1 hs D₀ a ha har
+      (dim:=dim) coordinates
+    data.1
 
 #print axioms native_funded_room_supported_normal_position
 
