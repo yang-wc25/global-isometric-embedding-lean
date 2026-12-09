@@ -281,6 +281,39 @@ theorem exists_uniform_metricKernelProjection_jets_of_bounded_rightInverses
   obtain ⟨P, hP, bound⟩ := exists_uniform_metricKernelProjection_row_jet_bound met hmet hK onto r
   exact ⟨P, hP, fun C U hC hU hCU k hk => bound k hk C (mem C U hC hU hCU)⟩
 
+/-- A smooth family of positive metrics and a compact set of surjective rows admit
+one bound for the joint derivatives of the weighted projection through order `r`. -/
+theorem exists_uniform_metricKernelProjection_joint_jet_bound
+    {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (met : Y → S ≃L[ℝ] StrongDual ℝ S) {U H : Set Y} (hU : IsOpen U)
+    (regular : ContDiffOn ℝ ∞ (fun y => (met y).toContinuousLinearMap) U)
+    (positive : ∀ y ∈ U, ∀ v : S, v ≠ 0 → 0 < met y v v)
+    (hH : IsCompact H) (inside : H ⊆ U)
+    {K : Set (S →L[ℝ] N)} (hK : IsCompact K) (onto : ∀ C ∈ K, Function.Surjective C)
+    (r : ℕ) :
+    ∃ P : ℝ, 0 < P ∧ ∀ k ≤ r, ∀ y ∈ H, ∀ C ∈ K,
+      ‖iteratedFDeriv ℝ k
+        (fun z : Y × (S →L[ℝ] N) => metricKernelProjection (met z.1) z.2) (y,C)‖ ≤ P := by
+  let rows : Set (S →L[ℝ] N) := {C | Function.Surjective C}
+  let proj := fun z : Y × (S →L[ℝ] N) => metricKernelProjection (met z.1) z.2
+  have openRows : IsOpen rows := CriticalEmbedding.Stress.isOpen_surjective_finite_target
+  have smooth : ContDiffOn ℝ ∞ proj (U ×ˢ rows) :=
+    contDiffOn_metricKernelProjection (fun z : Y × (S →L[ℝ] N) => met z.1) Prod.snd
+      (regular.comp contDiffOn_fst (fun _ hz => hz.1)) contDiffOn_snd
+      (fun z hz => positive z.1 hz.1) (fun _ hz => hz.2)
+  have each (k : ℕ) : ∃ b : ℝ, ∀ z ∈ H ×ˢ K, ‖iteratedFDeriv ℝ k proj z‖ ≤ b := by
+    apply (hH.prod hK).exists_bound_of_continuousOn
+    intro z hz
+    have hz' : z ∈ U ×ˢ rows := ⟨inside hz.1, onto z.2 hz.2⟩
+    exact ((smooth.contDiffAt ((hU.prod openRows).mem_nhds hz')).continuousAt_iteratedFDeriv
+      (by simp)).continuousWithinAt
+  choose b hb using each
+  obtain ⟨p, hp⟩ := (Set.finite_range (fun i : Fin (r+1) => b i.val)).bddAbove
+  refine ⟨max 1 p, zero_lt_one.trans_le (le_max_left _ _), ?_⟩
+  intro k hk y hy C hC
+  have hkp : b k ≤ p := hp ⟨⟨k, Nat.lt_succ_of_le hk⟩, rfl⟩
+  exact (hb k (y,C) ⟨hy,hC⟩).trans (hkp.trans (le_max_right _ _))
+
 private abbrev rieszDualInnerProduct (D : Type*) [NormedAddCommGroup D] [InnerProductSpace ℝ D]
     [FiniteDimensional ℝ D] : InnerProductSpace ℝ (StrongDual ℝ D) := by
   let e : StrongDual ℝ D ≃ₗᵢ[ℝ] D := (InnerProductSpace.toDual ℝ D).symm
@@ -757,6 +790,7 @@ end CriticalEmbedding.SignedPencils.P04
 #print axioms CriticalEmbedding.SignedPencils.P04.projectedMixedStressPencil_continuousOn
 #print axioms CriticalEmbedding.SignedPencils.P04.exists_uniform_metricKernelProjection_row_jet_bound
 #print axioms CriticalEmbedding.SignedPencils.P04.exists_uniform_metricKernelProjection_jets_of_bounded_rightInverses
+#print axioms CriticalEmbedding.SignedPencils.P04.exists_uniform_metricKernelProjection_joint_jet_bound
 #print axioms CriticalEmbedding.SignedPencils.P04.projectedMixedStressPencil_finrank_range
 #print axioms CriticalEmbedding.SignedPencils.P04.extend_mem_projectedMixedStressPencil_range_iff
 #print axioms CriticalEmbedding.SignedPencils.P04.norm_extend_shapeKernelCovector
