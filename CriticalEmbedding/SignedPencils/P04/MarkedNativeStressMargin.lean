@@ -82,10 +82,15 @@ theorem exists_smooth_native_marked_stress_ball {r : ℕ} (hr : 4 ≤ r)
         (continuous_fst.comp continuous_snd).continuousAt)
   have hpos : 0 < f y₀ := by
     change 0 < s.sign * mixedStressCovector j (u o) (u o) (s.stress:S)
-    simpa only [openedKernelGraph_self] using hs
+    have hkg : rankQKernelGraph C o.2.1 s.stress = (s.stress : S) := by
+      change rankQKernelGraph C C s.stress = (s.stress : S)
+      simp only [rankQKernelGraph,rankQBlockN_self,ContinuousLinearMap.comp_zero,sub_zero]
+      rfl
+    rwa [hkg] at hs
   let m := f y₀ / 2
   have hnear : ∀ᶠ y : Raw × (S × ℝ) in 𝓝 y₀, y.1 ∈ Metric.ball o ρ ∧ m < f y :=
-    ((continuous_fst.continuousAt (x:=y₀)).preimage_mem_nhds (Metric.ball_mem_nhds o hρ)).and
+    Filter.Eventually.and
+      ((continuous_fst.continuousAt (x:=y₀)).eventually (Metric.ball_mem_nhds o hρ))
       (hf.eventually (isOpen_Ioi.mem_nhds (half_lt_self hpos)))
   let good : Set (Raw × (S × ℝ)) := {y | y.1 ∈ Metric.ball o ρ ∧ m < f y}
   have ball : ∃ δ > 0, Metric.ball y₀ δ ⊆ good := by
@@ -111,6 +116,7 @@ theorem exists_native_marked_stress_ball {r : ℕ} (hr : 4 ≤ r)
     exists_smooth_native_marked_stress_ball hr j metric hm e hdim C D s g x base hbase μ haar L hL
   exact ⟨c,hscale,hconstant,hguard,δ,m,hδ,hm',hworks⟩
 
+set_option synthInstance.maxHeartbeats 80000 in
 /-- Shrink the original native source at each marked stress *before*
 taking a finite subcover. The centers may live in different native
 coordinate spaces. Both the admissible full-jet tolerance and the signed
@@ -172,7 +178,13 @@ theorem elected_native_marked_stress_cover
     let y : T := ((p,(C,D)),(σ,a))
     have hdist : dist y (nom z) ≤ ρ := by
       change max (max (dist p (z:A)) (max (dist C (C₀ z)) (dist D (D₀ z)))) (max (dist σ (τ z:S)) (dist a (sg z))) ≤ ρ
-      exact max_le (max_le hp (max_le (by simpa only [dist_eq_norm] using hC) (by simpa only [dist_eq_norm] using hD)))
+      have hD' : dist D (D₀ z) ≤ ρ := by
+        with_unfolding_all
+          calc
+            dist D (D₀ z) = ‖D - D₀ z‖ :=
+              @dist_eq_norm (V →L[ℝ] S →L[ℝ] N) ContinuousLinearMap.toSeminormedAddCommGroup D (D₀ z)
+            _ ≤ ρ := hD
+      exact max_le (max_le hp (max_le (by simpa only [dist_eq_norm] using hC) hD'))
         (max_le (by simpa only [dist_eq_norm] using hσ) (by simpa only [Real.dist_eq] using ha))
     have hz' : dist (nom z) (nom x) < δ x/2 := Metric.mem_ball.mp hz
     have hy : y ∈ Metric.ball (nom x) (δ x) := Metric.mem_ball.mpr
