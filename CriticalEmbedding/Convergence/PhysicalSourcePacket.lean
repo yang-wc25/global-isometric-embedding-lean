@@ -171,7 +171,7 @@ theorem exists_sourceRow_integerPacket
         (integerPacketLC Fstar e (C last).1 (C last).2)
         (∑ a, (position a).1) (∑ a, (position a).2)) := by
   obtain ⟨κ,price,hκ,hprice,buy⟩ := exists_combinedIntegerWord_of_geometry
-    (ι := Word) (Nₘ := M) (k := q) j β u grade depth P₀ P₁ R₀ V R_B F₀ E₀ cG G₀
+    («ι» := Word) (Nₘ := M) (k := q) j β u grade depth P₀ P₁ R₀ V R_B F₀ E₀ cG G₀
       hP₀ hP₁ hR₀ hV hR hF hE hcG hG₀
   refine ⟨κ,price,hκ,hprice,?_⟩
   intro N ell Δ he hd h1 Ω Z hopen sample m φ wavelength w hw hw1 hwe fast weight phase first high
@@ -186,31 +186,31 @@ theorem exists_sourceRow_integerPacket
 end Geometry
 
 section PhysicalComparison
-variable {ι : Type*} [Fintype ι]
+variable {«ι» : Type*} [Fintype «ι»]
 local notation "State" => PhysicalIterationState (n := n) (M := M)
 
 /-- The comparison position is globally smooth on the manifold. This
 uses the position member of the very same coupled smoothing pair. -/
-theorem physicalSourceComparison_smooth (A : BufferedScalarAtlas ι n M)
-    (c : ι → X) (s : {r : ℝ // 0 < r}) (block : TransferBlock)
+theorem physicalSourceComparison_smooth (A : BufferedScalarAtlas «ι» n M)
+    (c : «ι» → X) (s : {r : ℝ // 0 < r}) (block : TransferBlock)
     (g : Reference.Draft.Metric n M) (F : M → Y) (smooth : ContMDiff IM IY ∞ F)
     (μ : ℝ) (p : State) :
     ContMDiff IM IY ∞ (physicalSourceComparison A s block g F μ p) := by
   let b := p.width*p.amplitude^block.ε
   let σ := (s : ℝ)*μ
-  let D := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
+  let «D» := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
   have hb : 0 < b := mul_pos p.width_pos (Real.rpow_pos_of_pos p.positive _)
-  have position : (smoothedCorrectionPair block.grade ((s : ℝ)*b) A.part A.chart A.cutoff p.position D).1 =
+  have position : (smoothedCorrectionPair block.grade ((s : ℝ)*b) A.part A.chart A.cutoff p.position «D»).1 =
       A.smoothMap c s block.grade b p.position := (A.smoothMap_eq_physical c s block.grade hb p.position).symm
   change ContMDiff IM IY ∞
-    (installedPosition F (smoothedCorrectionPair block.grade ((s : ℝ)*b) A.part A.chart A.cutoff p.position D).1 σ)
+    (installedPosition F (smoothedCorrectionPair block.grade ((s : ℝ)*b) A.part A.chart A.cutoff p.position «D»).1 σ)
   rw [position]
   exact smooth.add (contMDiff_const_rescale _ (A.smoothMap_contMDiff c s block.grade b p.smooth) σ)
 
 /-- The local native reference is exactly the inverse-chart expression
 of the globally normalized physical map, including the target origin. -/
-theorem nativeReferenceMap_eq_normalized_global (A : BufferedScalarAtlas ι n M)
-    (c : ι → X) (s : {r : ℝ // 0 < r}) (F : M → Y) (i : ι) :
+theorem nativeReferenceMap_eq_normalized_global (A : BufferedScalarAtlas «ι» n M)
+    (c : «ι» → X) (s : {r : ℝ // 0 < r}) (F : M → Y) (i : «ι») :
     nativeReferenceMap A c s F i = ((s : ℝ)⁻¹ • F) ∘ ((A.nativeCharts c s i).symm : X → M) := rfl
 
 variable [T2Space M] {q : ℕ} {Word J S F : Type*}
@@ -223,7 +223,7 @@ reference in its output is Fbar and its slope is s μ. No separate native
 map, independently chosen displacement, or list of solved return packets
 is an input. The terminal geometry producer supplies the single source
 record at order grade+3+depth. -/
-theorem exists_physicalSource_integerPacket (A : BufferedScalarAtlas ι n M)
+theorem exists_physicalSource_integerPacket (A : BufferedScalarAtlas «ι» n M)
     (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J ℝ (StrongDual ℝ X))
     (u : Module.Basis J ℝ F) (grade depth : ℕ)
     (P₀ P₁ R₀ V R_B F₀ E₀ cG G₀ : ℝ)
@@ -231,12 +231,12 @@ theorem exists_physicalSource_integerPacket (A : BufferedScalarAtlas ι n M)
     (hF : 0 ≤ F₀) (hE : 0 ≤ E₀) (hcG : 0 < cG) (hG₀ : 0 ≤ G₀) :
     ∃ κ price : ℝ, 1 ≤ κ ∧ 0 ≤ price ∧
       let N := grade+3+depth
-      ∀ (c : ι → X) (s : {r : ℝ // 0 < r}) (block : TransferBlock)
+      ∀ (c : «ι» → X) (s : {r : ℝ // 0 < r}) (block : TransferBlock)
         (g : Reference.Draft.Metric n M) (Fstar : M → Y), ContMDiff IM IY ∞ Fstar →
       ∀ (μ : ℝ) (p : State), μ ≠ 0 →
       let Fbar := physicalSourceComparison A s block g Fstar μ p
       let normalized := (s : ℝ)⁻¹ • Fbar
-      ∀ (i : ι) (ell Δ : ℝ), 0 < ell → 0 < Δ → Δ ≤ 1 →
+      ∀ (i : «ι») (ell Δ : ℝ), 0 < ell → 0 < Δ → Δ ≤ 1 →
       let e := A.nativeCharts c s i
       let G := nativeReferenceMap A c s Fbar i
       ∀ (Ω Z : Set X), IsOpen Ω → Ω ⊆ A.observationSet c s i → Z ⊆ Ω →
