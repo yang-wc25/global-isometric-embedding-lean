@@ -166,8 +166,6 @@ theorem registered_prepaid_smooth_installed_sampling {pos : 0<n}
         ShapeInputs J Ω₀ Ω₁ initial history w (frame ε) → 1≤J → ∀ Rbudget price : ℝ,
         JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w (frame ε)) Rbudget →
         JetBudget J nativeScale w.domain w.observations (shapeResidual w (frame ε)) price → price≤δ →
-        (∀ y∈w.domain, (terminalCarrierReader w (frame ε) y).comp
-          (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection=terminalCarrierReader w (frame ε) y) →
         let y := atMark z
         let point := ((z:Z),(actual ε y,fderiv ℝ (actual ε) y))
         ∀ σ : (actual ε y).ker, ‖(σ:S)-(τ z:S)‖≤ρ → ∀ sign' : ℝ, |sign'-sign z|≤ρ →
@@ -201,7 +199,7 @@ theorem registered_prepaid_smooth_installed_sampling {pos : 0<n}
       domain hsub into hC cutoff δ hδ
     refine ⟨r,hr,?_⟩
     intro i z hz D diff values derivatives ε hε J Ω₀ Ω₁ initial history hist hJ Rbudget price
-      hreader hresidual small absorb y point σ hσ sign' hsign
+      hreader hresidual small y point σ hσ sign' hsign
     let anchor := fun x => T.comp (registeredReferenceShape j w f rows slots b P first x)
     have hgap : dist (physicalShapeJetAt anchor y) (nominal z,nominalJet z)≤ρ/2 :=
       (registeredReferenceShape_column_jet_error j w f rows slots b P first y T D diff
@@ -268,8 +266,6 @@ theorem registered_prepaid_smooth_installed_sampling_with_radial_section_bound {
         ShapeInputs J Ω₀ Ω₁ initial history w (frame ε) → 1≤J → ∀ Rbudget price : ℝ,
         JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w (frame ε)) Rbudget →
         JetBudget J nativeScale w.domain w.observations (shapeResidual w (frame ε)) price → price≤δ →
-        (∀ y∈w.domain, (terminalCarrierReader w (frame ε) y).comp
-          (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection=terminalCarrierReader w (frame ε) y) →
         let y := atMark z
         let point := ((z:Z),(actual ε y,fderiv ℝ (actual ε) y))
         (c i).works j metric b (seed i.val) (μ i.val (c i).d) (support i.val (c i).d) point ∧
@@ -311,7 +307,7 @@ theorem registered_prepaid_smooth_installed_sampling_with_radial_section_bound {
       domain hsub into hC cutoff δ hδ
     refine ⟨r,hr,?_⟩
     intro i z hz D diff values derivatives ε hε J Ω₀ Ω₁ initial history hist hJ Rbudget price
-      hreader hresidual small absorb y point
+      hreader hresidual small y point
     let anchor := fun x => T.comp (registeredReferenceShape j w f rows slots b P first x)
     have hgap : dist (physicalShapeJetAt anchor y) (nominal z,nominalJet z)≤ρ/2 :=
       (registeredReferenceShape_column_jet_error j w f rows slots b P first y T D diff

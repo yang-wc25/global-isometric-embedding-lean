@@ -90,8 +90,6 @@ theorem registered_installed_sampling_from_columns {pos : 0<n}
       ShapeInputs J Ω₀ Ω₁ initial history w (frame ε) → 1 ≤ J → ∀ Rbudget price : ℝ,
       JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w (frame ε)) Rbudget →
       JetBudget J nativeScale w.domain w.observations (shapeResidual w (frame ε)) price → price ≤ δ →
-      (∀ y ∈ w.domain, (terminalCarrierReader w (frame ε) y).comp
-        (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w (frame ε) y) →
       let y := atMark z
       let v := ((z:Z),(actual ε y,fderiv ℝ (actual ε) y))
       ∀ σ : (actual ε y).ker, ‖(σ:S)-(τ z:S)‖ ≤ ρ → ∀ a : ℝ, |a-sign z| ≤ ρ →
@@ -167,8 +165,6 @@ theorem registered_smooth_installed_sampling_from_columns {pos : 0<n}
       ShapeInputs J Ω₀ Ω₁ initial history w (frame ε) → 1 ≤ J → ∀ Rbudget price : ℝ,
       JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w (frame ε)) Rbudget →
       JetBudget J nativeScale w.domain w.observations (shapeResidual w (frame ε)) price → price ≤ δ →
-      (∀ y ∈ w.domain, (terminalCarrierReader w (frame ε) y).comp
-        (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w (frame ε) y) →
       let y := atMark z
       let v := ((z:Z),(actual ε y,fderiv ℝ (actual ε) y))
       ∀ σ : (actual ε y).ker, ‖(σ:S)-(τ z:S)‖ ≤ ρ → ∀ a : ℝ, |a-sign z| ≤ ρ →

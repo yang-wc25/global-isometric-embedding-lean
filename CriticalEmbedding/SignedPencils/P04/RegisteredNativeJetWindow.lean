@@ -221,8 +221,6 @@ theorem registered_native_installed_sampling_of_reference_error {pos : 0<n}
       ShapeInputs J Ω₀ Ω₁ initial history w (frame ε) → 1 ≤ J → ∀ Rbudget price : ℝ,
       JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w (frame ε)) Rbudget →
       JetBudget J nativeScale w.domain w.observations (shapeResidual w (frame ε)) price → price ≤ δ →
-      (∀ y ∈ w.domain, (terminalCarrierReader w (frame ε) y).comp
-        (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w (frame ε) y) →
       let y := atMark z
       let v := ((z:Z),(actual ε y,fderiv ℝ (actual ε) y))
       ∀ σ : (actual ε y).ker, ‖(σ:S)-(τ z:S)‖ ≤ ρ → ∀ a : ℝ, |a-sign z| ≤ ρ →
@@ -240,7 +238,7 @@ theorem registered_native_installed_sampling_of_reference_error {pos : 0<n}
   intro i
   obtain ⟨ho,hi,hscale,hconstant,hguard,huse⟩ := hnom i
   refine ⟨ho,hi,hscale,hconstant,hguard,?_⟩
-  intro z hz hgap ε hε J Ω₀ Ω₁ initial history hist hJ Rbudget price hreader hresidual small absorb y v σ hσ a ha
+  intro z hz hgap ε hε J Ω₀ Ω₁ initial history hist hJ Rbudget price hreader hresidual small y v σ hσ a ha
   have hy : y ∈ atMark '' K := ⟨(z:Z),z.property,rfl⟩
   have h := (((hreal y hy).2 ε hε).2.2 J Ω₀ Ω₁ initial history hist hJ Rbudget price hreader hresidual
     (observed z.property) F T)
@@ -293,8 +291,6 @@ theorem registered_native_installed_sampling {pos : 0<n}
       ShapeInputs J Ω₀ Ω₁ initial history w (frame ε) → 1 ≤ J → ∀ Rbudget price : ℝ,
       JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w (frame ε)) Rbudget →
       JetBudget J nativeScale w.domain w.observations (shapeResidual w (frame ε)) price → price ≤ δ →
-      (∀ y ∈ w.domain, (terminalCarrierReader w (frame ε) y).comp
-        (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w (frame ε) y) →
       let y := atMark z
       let v := ((z:Z),(actual ε y,fderiv ℝ (actual ε) y))
       ∀ σ : (actual ε y).ker, ‖(σ:S)-(τ z:S)‖ ≤ ρ → ∀ a : ℝ, |a-sign z| ≤ ρ →
@@ -353,8 +349,6 @@ theorem registered_smooth_native_installed_sampling_of_reference_error {pos : 0<
       ShapeInputs J Ω₀ Ω₁ initial history w (frame ε) → 1 ≤ J → ∀ Rbudget price : ℝ,
       JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w (frame ε)) Rbudget →
       JetBudget J nativeScale w.domain w.observations (shapeResidual w (frame ε)) price → price ≤ δ →
-      (∀ y ∈ w.domain, (terminalCarrierReader w (frame ε) y).comp
-        (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w (frame ε) y) →
       let y := atMark z
       let v := ((z:Z),(actual ε y,fderiv ℝ (actual ε) y))
       ∀ σ : (actual ε y).ker, ‖(σ:S)-(τ z:S)‖ ≤ ρ → ∀ a : ℝ, |a-sign z| ≤ ρ →
@@ -372,7 +366,7 @@ theorem registered_smooth_native_installed_sampling_of_reference_error {pos : 0<
   intro i
   obtain ⟨ho,hi,hscale,hconstant,hguard,hsmooth,huse⟩ := hnom i
   refine ⟨ho,hi,hscale,hconstant,hguard,hsmooth,?_⟩
-  intro z hz hgap ε hε J Ω₀ Ω₁ initial history hist hJ Rbudget price hreader hresidual small absorb y v σ hσ a ha
+  intro z hz hgap ε hε J Ω₀ Ω₁ initial history hist hJ Rbudget price hreader hresidual small y v σ hσ a ha
   have hy : y ∈ atMark '' K := ⟨(z:Z),z.property,rfl⟩
   have h := (((hreal y hy).2 ε hε).2.2 J Ω₀ Ω₁ initial history hist hJ Rbudget price hreader hresidual
     (observed z.property) F T)
@@ -423,8 +417,6 @@ theorem registered_smooth_native_installed_sampling {pos : 0<n}
       ShapeInputs J Ω₀ Ω₁ initial history w (frame ε) → 1 ≤ J → ∀ Rbudget price : ℝ,
       JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w (frame ε)) Rbudget →
       JetBudget J nativeScale w.domain w.observations (shapeResidual w (frame ε)) price → price ≤ δ →
-      (∀ y ∈ w.domain, (terminalCarrierReader w (frame ε) y).comp
-        (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w (frame ε) y) →
       let y := atMark z
       let v := ((z:Z),(actual ε y,fderiv ℝ (actual ε) y))
       ∀ σ : (actual ε y).ker, ‖(σ:S)-(τ z:S)‖ ≤ ρ → ∀ a : ℝ, |a-sign z| ≤ ρ →
@@ -507,8 +499,6 @@ theorem elect_registered_smooth_native_installed_sampling_with_radial_section_bo
         ShapeInputs J Ω₀ Ω₁ initial history (w u) (frame κ) → 1 ≤ J → ∀ Rbudget price : ℝ,
         JetBudget J nativeScale (w u).domain (w u).observations (terminalCarrierReader (w u) (frame κ)) Rbudget →
         JetBudget J nativeScale (w u).domain (w u).observations (shapeResidual (w u) (frame κ)) price → price ≤ δ →
-        (∀ y ∈ (w u).domain, (terminalCarrierReader (w u) (frame κ) y).comp
-          (firstJetNormal (fderiv ℝ ((w u).old+(w u).Z) y)).starProjection = terminalCarrierReader (w u) (frame κ) y) →
         let y := atMark z
         let point := ((z:Z),(actual κ y,fderiv ℝ (actual κ) y))
         (c i).works j metric b (seed i.val) (μ i.val (c i).d) (support i.val (c i).d) point ∧
@@ -538,7 +528,7 @@ theorem elect_registered_smooth_native_installed_sampling_with_radial_section_bo
       A params f₀ hf₀ t mark banks b e chart color target assign η smoothEta (atMark '' K)
       (hK.image_of_continuousOn hpos) domain hsub into hC cutoff δ hδ
     refine ⟨r,hr,?_⟩
-    intro i z hz κ hκ J Ω₀ Ω₁ initial history hist hJ Rbudget price hreader hresidual small absorb y point
+    intro i z hz κ hκ J Ω₀ Ω₁ initial history hist hJ Rbudget price hreader hresidual small y point
     have hy : y ∈ atMark '' K := ⟨(z:Z),z.property,rfl⟩
     have physical := (((hreal y hy).2 κ hκ).2.2 J Ω₀ Ω₁ initial history hist hJ Rbudget price
       hreader hresidual (observed z.property) F T)
