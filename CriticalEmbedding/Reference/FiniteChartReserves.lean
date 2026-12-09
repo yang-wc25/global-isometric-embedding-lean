@@ -194,7 +194,7 @@ theorem stableNormalZeroDet_in_tube {n : ℕ} {V M : Type*}
       ((fderiv ℝ (S ∘ tube) z).toLinearMap.comp e.toLinearMap) (N (tube z)) =
       stableNormalZeroDet b S N (tube z) * a := by
   obtain ⟨C,hC⟩ := tube_material_change tube hsrc ht hti e z
-  refine ⟨(LinearMap.det C.toLinearMap)^2,sq_pos_of_ne_zero (LinearEquiv.det_ne_zero C.toLinearEquiv),?_⟩
+  refine ⟨(LinearMap.det C.toLinearMap)^2,sq_pos_of_ne_zero C.toLinearEquiv.isUnit_det'.ne_zero,?_⟩
   simp only [hC b hb,hC S hS,stableNormalBlockDet_materialBasis,stableNormalZeroDet]
 
 private theorem norm_sq_le_normalTubeRadiusSq {r : ℕ} (z : ℝ × E r) :
