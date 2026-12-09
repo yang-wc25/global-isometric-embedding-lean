@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeColorCores
+import CriticalEmbedding.Coefficients.NativeColorRefinement
 
 /-! # Evaluation of the material section on the closed pulse slab
 
@@ -31,7 +32,7 @@ theorem section_of_weights {J : Type*} [Fintype J] (l : J → CoreName k Y) (nam
     intro j _
     by_cases eq : (l j).1=c
     · simpa [eq] using cont j
-    · simp [eq]
+    · simpa only [if_neg eq] using (continuous_const : Continuous (fun _ : Y => (0 : ℝ)))
   have nonneg (c : Fin k) (y : Y) : 0≤score c y := Finset.sum_nonneg
     (fun j _ => by split_ifs <;> first | exact positive j y | exact le_rfl)
   have one (y : Y) : ∑ c,score c y=1 := by
@@ -103,8 +104,8 @@ theorem section_of_weights {J : Type*} [Fintype J] (l : J → CoreName k Y) (nam
       · exact ht.2 j (fun h => out (Finset.mem_inter.mpr ⟨has,h⟩))
       · exact hs.2 j has
     let v : face (colors coreColor r) := ⟨b y,onFace ri y here⟩
-    exact (A.cells.agree r s.val paid _ sub v).trans
-      (A.cells.agree r t.val paid _ Finset.inter_subset_right v).symm)
+    exact (A.cells.agree r s.val paid (live s) sub v).trans
+      (A.cells.agree r t.val paid (live t) Finset.inter_subset_right v).symm)
   refine ⟨F,fun y => ?_⟩
   obtain ⟨s,hs⟩ := cover y
   rw [glued y s hs]
@@ -139,7 +140,8 @@ theorem material_section_of_face_fillings (ord : lo≤hi) (O : Set (Slab×X)) (o
     obtain ⟨a,ha,hy⟩ := mem_iUnion₂.mp (covers (mem_univ y))
     let key : H := ⟨a,ha⟩
     exact ⟨enum.symm key,by simpa only [U,Equiv.apply_symm_apply] using hy⟩
-  obtain ⟨W,cW,nW,one,sub,unique⟩ := ColorRefinement.material_slab_colored_weights ord U (fun i => vo _) all
+  obtain ⟨W,cW,nW,one,sub,unique⟩ :=
+    ColorRefinement.material_slab_colored_weights (n := n) ord U (fun i => vo _) all
   let anchor (s : UpperSite H.card (n+2)) := (enum (upperSiteLabel s)).val
   let l (s : UpperSite H.card (n+2)) := pick (upperSiteColor s) (anchor s)
   apply section_of_weights A l (fun s => (info _ _).1) W cW nW one
@@ -150,7 +152,7 @@ theorem material_section_of_face_fillings (ord : lo≤hi) (O : Set (Slab×X)) (o
     have col : upperSiteColor s=upperSiteColor t := ((info _ _).2.1).symm.trans (eq.trans (info _ _).2.1)
     exact congrArg l (unique y s t hs ht col)
 
-end Slab
+end «Slab»
 
 #print axioms section_of_weights
 #print axioms material_section_of_face_fillings
