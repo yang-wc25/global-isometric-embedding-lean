@@ -46,19 +46,21 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
-  {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+  («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
-  (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+  {lo hi : ℝ} {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
-local notation "G" => (Probe D.atlas → ℝ)
+local notation "G" => (Probe «D».atlas → ℝ)
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Endp" ε' => UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+local notation "Endp" ε' => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
 
 
 open CategoryTheory
@@ -73,22 +75,21 @@ attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
+local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
 
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 local notation "ℓ" => sprayLabel n
-local notation "Time" ord y => (((y : UnitSlow).1,(sprayPulse lo hi ord y.2).val) : M×ℝ)
-local notation "Coeffs" B ord => (fun (i : Label) (y : UnitSlow) => energyColumnOperator (B (Time ord y) (ℓ i)))
-local notation "Rads" radius ord => (fun (i : Label) (y : UnitSlow) => radius (ℓ i) (Time ord y))
-local notation "Ωat" B radius ord => referenceNormalSprayGlobalFamily (I := IM) f (Prod.fst : UnitSlow → M)
+local notation "Time" ord:arg y:arg => ((Prod.fst (y : UnitSlow),Subtype.val (sprayPulse lo hi ord (Prod.snd y))) : M×ℝ)
+local notation "Coeffs" B:arg ord:arg => (fun (i : Label) (y : UnitSlow) => energyColumnOperator (B (Time ord y) (ℓ i)))
+local notation "Rads" radius:arg ord:arg => (fun (i : Label) (y : UnitSlow) => radius (ℓ i) (Time ord y))
+local notation "Ωat" B:arg radius:arg ord:arg => referenceNormalSprayGlobalFamily (I := IM) f (Prod.fst : UnitSlow → M)
   (Rads radius ord) (fun _ _ => (1:ℝ)) (Coeffs B ord)
 
-variable (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
-local notation "Spray" => NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B
-variable (spray : Spray)
+variable (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
+variable (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
 
-local notation "IUnit" => IM.prod (𝓡∂ 1)
-local notation "Col" => electedSliceColumn D raw z m ρ sf θ d ds ε δ C code ord radius B spray
+local notation "IUnit" => ModelWithCorners.prod IM (𝓡∂ 1)
+local notation "Col" => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code ord radius B spray
 
 /-- Evaluate the smooth global sphere spray at one fixed parameter and
 an arbitrary smooth marked time. The vectors are the actual elected
@@ -101,10 +102,10 @@ theorem elected_slice_evaluation_smooth (q : Raw) (τ : M → Pulse)
       (fun t : Raw × UnitSlow => Ω t.1 t.2) := spray.choose_spec.1
   have arg : ContMDiff IM (𝓘(ℝ,Raw).prod IUnit) ∞ (fun x : M => (q,(x,τ x))) :=
     contMDiff_const.prodMk (contMDiff_id.prodMk hτ)
-  have field := contMDiff_pi_module_iff.mp (joint.comp arg) (ℓ.symm i)
+  have field := contMDiff_pi_module_iff.mp (joint.comp arg) ((sprayLabel n).symm i)
   exact field.clm_apply (show ContMDiff IM 𝓘(ℝ,FourEnergy) ∞ (fun _ : M => v) from contMDiff_const)
 
-local notation "Table" => electedFourierTable D raw z m ρ sf θ d ds ε δ C code seed ord radius B spray
+local notation "Table" => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord radius B spray
 open Installation.FiniteInstallationFamily
 
 /-- Smoothness of all four true unmasked Fourier vectors as ambient
@@ -113,7 +114,7 @@ theorem elected_slice_harmonics_smooth (q : Raw) (τ : M → Pulse)
     (hτ : ContMDiff IM (𝓡∂ 1) ∞ τ) (i : OldLine n) (a : Fin 2) :
     ContMDiff IM 𝓘(ℝ,Amb) ∞ (fun x => (((Table q τ).cosAccel i x a : Nrm x) : Amb)) ∧
     ContMDiff IM 𝓘(ℝ,Amb) ∞ (fun x => (((Table q τ).sinAccel i x a : Nrm x) : Amb)) := by
-  have atVec := elected_slice_evaluation_smooth D raw z m ρ sf θ d ds ε δ C code ord radius B spray q τ hτ i
+  have atVec := elected_slice_evaluation_smooth «D» raw z m ρ sf θ d ds ε δ C code ord radius B spray q τ hτ i
   exact ⟨contMDiff_const.smul (atVec (EuclideanSpace.single (![0,2] a) 1)),
     contMDiff_const.smul (atVec (EuclideanSpace.single (![1,3] a) 1))⟩
 

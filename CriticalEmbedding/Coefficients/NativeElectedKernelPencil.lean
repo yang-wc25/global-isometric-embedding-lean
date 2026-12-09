@@ -28,11 +28,11 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Nrm" => normalSpace (I := IM) f
 
-variable (D : NativeInventory IM M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ)
-  (z : NativeInteger n pos Nmin) (seed : UnitReferenceSeed (E := Model) f)
+variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ)
+  (z : NativeInteger n pos Nmin) (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
 
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
@@ -61,11 +61,11 @@ private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) :=
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) :=
   inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-local notation "target₀" => upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n))
-local notation "layout₀" => CoupledQuint.measuring pos D.name target₀ (paidSiteColor (n := n))
-local notation "base₀" => fun (x : M) (i : Fin (D.beforePulse+1)) =>
-  restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw i x
-local notation "angles₀" s x => physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s x
+local notation "target₀" => upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))
+local notation "layout₀" => CoupledQuint.measuring pos «D».name target₀ (paidSiteColor (n := n))
+local notation "base₀" => fun (x : M) (i : Fin («D».beforePulse+1)) =>
+  restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x
+local notation "angles₀" s:max x:max => physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s x
 
 
 open Endpoint SignedPencils.P04
@@ -79,8 +79,8 @@ local notation "Angles" => Torus (n/20)
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
 local notation "UnitMark" => ((M × Icc (0:ℝ) 1) × Angles)
 local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Hold" => nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code ε
-local notation "MC" => materialCompression D raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "Hold" => nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε
+local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 variable {lo hi : ℝ} (radius : OldLine n → M×ℝ → ℝ)
   (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
@@ -103,15 +103,15 @@ private theorem restrict_kernel_map {X Y Z : Type*}
 /-- The complete frame kernel in material coordinates, before naming
 the axes of the physical output. -/
 theorem electedSlice_ambient_kernel (width : lo<hi)
-    (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) width.le radius B)
+    (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) width.le radius B)
     (q : Raw) (pulse : M → Icc lo hi) (x : M) (angle : Angles) :
     let k : PaidMark n M lo hi := (x,angle,pulse x)
     let t := fun y => physicalPulseCoordinate width (pulse y)
-    let col := electedSliceColumn D raw z m ρ sf θ d ds ε δ C code width.le radius B spray q t
-    let R := originalFourierResidual D raw z sf ds x (fun l => (col l x).toLinearMap) angle
-    (Hold k).ker⊓R.ker=materialAmbientKernel D raw z m ρ sf θ d ds ε δ C code radius B q k := by
+    let col := electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code width.le radius B spray q t
+    let R := originalFourierResidual «D» raw z sf ds x (fun l => (col l x).toLinearMap) angle
+    (Hold k).ker⊓R.ker=materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code radius B q k := by
   intro k t col R
-  have eq := electedSlice_compression D raw z m ρ sf θ d ds ε δ C code width radius B spray q pulse x angle
+  have eq := electedSlice_compression «D» raw z m ρ sf θ d ds ε δ C code width radius B spray q pulse x angle
   change _=(MC radius B q k).toLinearMap.ker.map (Hold k).ker.subtype
   change R.domRestrict (Hold k).ker=(MC radius B q k).toLinearMap at eq
   rw [←eq,restrict_kernel_map]
@@ -124,15 +124,17 @@ attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance torusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-variable {D raw z m ρ sf θ d ds ε δ C code radius B}
-variable {ord : lo≤hi} {μ : ChartSpace → UnitMark}
-variable (P : MaterialKernelPatch D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
-variable (b : Basis (Fin n) ℝ Model)
+variable {«D» raw z m ρ sf θ d ds ε δ C code radius B}
+variable {ord : lo≤hi} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
+    (M × Icc (0:ℝ) 1) × Torus (n/20)}
+variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
+variable (b : Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
-local notation "Vel" => (Fin (4*n) → Nrm (μ P.center.2).1.1)
-local notation "ModelKer" => (P.compression P.center).ker
-local notation "Forms" s:arg => materialCubicHeld (P.cubicOperator b s)
-local notation "AmbientKer" => materialAmbientKernel D raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "Vel" => (Fin (4*n) → Nrm (Prod.fst (Prod.fst (μ (Prod.snd (MaterialKernelPatch.center P))))))
+local notation "ModelKer" => LinearMap.ker (ContinuousLinearMap.toLinearMap
+  (MaterialKernelPatch.compression P (MaterialKernelPatch.center P)))
+local notation "Forms" s:arg => materialCubicHeld (MaterialKernelPatch.cubicOperator (b := b) (P := P) s)
+local notation "AmbientKer" => materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 /-- Every tensor in the actual material kernel has a unique coordinate
 in the elected ordered frame. Polarized and diagonal readings use
@@ -234,7 +236,7 @@ attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance torusChartCover (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-local notation "Patch" => MaterialKernelPatch D raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 local notation "Marks" => PaidMark n M lo hi
 
 /-- The chart is selected from the elected rotation at the specified
@@ -261,9 +263,9 @@ def ElectedPencilAt (b : Basis (Fin n) ℝ Model) (ord : lo≤hi)
 
 theorem OriginalFourRotation.pencil_at (b : Basis (Fin n) ℝ Model) (ord : lo≤hi)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,ReferenceAmbient n) f x)) (q : Parameter)
-    (rot : OriginalFourRotation b D raw z m ρ sf θ d ds δ C code ε ord radius B imm q) (k : Marks) :
-    ElectedPencilAt D raw z m ρ sf θ d ds ε δ C code radius B b ord imm q k
-      (materialAmbientKernel D raw z m ρ sf θ d ds ε δ C code radius B (materialRawDecode q) k) := by
+    (rot : OriginalFourRotation b «D» raw z m ρ sf θ d ds δ C code ε ord radius B imm q) (k : Marks) :
+    ElectedPencilAt «D» raw z m ρ sf θ d ds ε δ C code radius B b ord imm q k
+      (materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code radius B (materialRawDecode q) k) := by
   obtain ⟨centers,U,μ,L,charts,_,cover,_⟩ := rot.2.2
   obtain ⟨j,a,_,l,hit,hq⟩ := cover k
   subst k

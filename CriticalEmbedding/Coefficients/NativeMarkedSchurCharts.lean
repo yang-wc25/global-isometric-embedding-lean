@@ -202,11 +202,11 @@ theorem original_projected_moving_schur_charts (U : Set Z) (openU : IsOpen U) (z
   refine ⟨N,I,c,m,V,γ,op,live,fun _ h => (sub h).1,good,?_⟩
   intro z hz W' P' T' v hv frame incl sy left right fail
   let Q := fun i => (kernelForm W C).flip (u i)
-  have match (y : X) : framedSchurForm W' T' y=materialChartSchurForm W C embed χ z y := by
+  have sameReading (y : X) : framedSchurForm W' T' y=materialChartSchurForm W C embed χ z y := by
     ext k x
     exact DFunLike.congr_fun (DFunLike.congr_fun (LinearMap.congr_fun frame k) y) x
   have piv (i) : schurFramePivot (Q i) (framedSchurForm W' T' (v i)) := by
-    rw [match,hv]
+    rw [sameReading,hv]
     exact mem_iInter.mp (sub hz).2 i
   have l (i) : finrank ℝ (framedSchurForm W' T' (v i)).ker=finrank ℝ (Q i).ker :=
     (left i).trans (by simpa using (Module.finrank_eq_card_basis (L i)).symm)
@@ -219,7 +219,7 @@ theorem original_projected_moving_schur_charts (U : Set Z) (openU : IsOpen U) (z
   change materialJointSchurEquations Q L R
     (fun i => materialChartSchurForm W C embed χ z ((cubicKernelCoordinatesEquiv X).symm ((χ z).2.2 i)))
     (fun h => materialChartSchurForm W C embed χ z (axis (χ z).1 h)) Λ=0
-  simpa only [hv,match] using zero
+  simpa only [hv,sameReading] using zero
 
 end Joint
 
