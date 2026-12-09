@@ -1,6 +1,5 @@
 import CriticalEmbedding.Convergence.PhysicalMixedWeightAssembly
 import CriticalEmbedding.Convergence.PhysicalCarrierGeometry
-import CriticalEmbedding.Convergence.PhysicalQuarticFeedbackOrders
 import CriticalEmbedding.Installation.NativeAccelerationJets
 import CriticalEmbedding.Foundations.Phase1.KernelUniform
 import CriticalEmbedding.SignedPencils.P03.FourPointKernelReconstruction
@@ -994,13 +993,18 @@ slot in the new ledger. -/
 theorem fullVelocityJetTable_earlier_stage {W : QuarticWeight n M} (T : WeightCarrierTable W)
     (e : OpenPartialHomeomorph M X) (m L : ℕ) (i k : Fin 3) (earlier : i < k)
     {ell v : Pos} {U Z O Z' : Set X} {c : Option (Fin W.count) → ℝ}
-    (h : FullVelocityJetTable T e (quarticFeedbackBase m L i+2) ell U Z c)
+    (h : FullVelocityJetTable T e (m+(2-i.val)*(L+1)+2) ell U Z c)
     (domain : O ⊆ U) (sample : Z' ⊆ Z) :
-    FullVelocityJetTable T e (quarticFeedbackSourceOrder m L k) v O Z'
-      (fun l ↦ (max 1 ((v:ℝ)/(ell:ℝ)))^(quarticFeedbackSourceOrder m L k)*c l) := by
+    FullVelocityJetTable T e (m+(2-k.val)*(L+1)+3+L) v O Z'
+      (fun l ↦ (max 1 ((v:ℝ)/(ell:ℝ)))^(m+(2-k.val)*(L+1)+3+L)*c l) := by
+  have order : m+(2-k.val)*(L+1)+3+L ≤ m+(2-i.val)*(L+1)+2 := by
+    rcases i with ⟨i,hi⟩
+    rcases k with ⟨k,hk⟩
+    change i < k at earlier
+    have pairs : (i=0 ∧ k=1) ∨ (i=0 ∧ k=2) ∨ (i=1 ∧ k=2) := by omega
+    rcases pairs with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ <;> simp <;> omega
   intro l
-  exact ⟨(h l).1.change_width (quarticFeedback_earlier_order m L i k earlier) domain sample,
-    (h l).2.change_width (quarticFeedback_earlier_order m L i k earlier) domain sample⟩
+  exact ⟨(h l).1.change_width order domain sample,(h l).2.change_width order domain sample⟩
 
 /-- Count resonant physical pairs, retaining a repeated carrier each time
 it has a distinct nonzero physical slot. A simultaneous sum and difference
