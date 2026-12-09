@@ -26,6 +26,10 @@ local notation "Jet" => V →L[ℝ] S →L[ℝ] N
 local notation "Raw" => A × ((S →L[ℝ] N) × (V →L[ℝ] S →L[ℝ] N))
 local notation "Cov" => StrongDual ℝ V
 
+private abbrev sampledShapeJetMetric : PseudoMetricSpace (Shape × Jet) :=
+  @Prod.pseudoMetricSpaceMax Shape Jet ContinuousLinearMap.toPseudoMetricSpace
+    ContinuousLinearMap.toPseudoMetricSpace
+
 def NativeMarkedCell.sampledStress {r : ℕ} (c : NativeMarkedCell r A P V S N ι)
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (chart : (ℝ × P) ≃L[ℝ] Cov)
     (v : Raw) (σ : S) (sg a : ℝ) (t : NativeMarkSource r c.d) : ℝ :=
@@ -53,6 +57,10 @@ theorem exists_smooth_native_sampled_stress_window {r : ℕ} (hr : 4 ≤ r)
   let o : Raw := (x,(C,D))
   let y₀ := (o,((s.stress:S),s.sign))
   let Y := Raw × (S × ℝ)
+  letI : PseudoMetricSpace (Shape × Jet) := sampledShapeJetMetric (V := V) (S := S) (N := N)
+  letI : PseudoMetricSpace Raw := Prod.pseudoMetricSpaceMax
+  letI : PseudoMetricSpace Y := Prod.pseudoMetricSpaceMax
+  letI : PseudoMetricSpace (Y × ℝ) := Prod.pseudoMetricSpaceMax
   let Z := NativeMarkSource r c.d
   let Dom := (Y × ℝ) × Z
   let v := fun z : Dom => z.1.1.1
@@ -87,7 +95,11 @@ theorem exists_smooth_native_sampled_stress_window {r : ℕ} (hr : 4 ≤ r)
     (hreg t).eventually (isOpen_Ioi.mem_nhds (by simpa only [F,NativeMarkedCell.sampledStress,NativeMarkedCell.stressValue,
       v,σ,sg,a,y₀,zero_smul,add_zero] using h₀))
   have hnb := uniform_state_on_compact_marks (y₀,(0:ℝ)) (L c.d) (hL c.d) good good₀
-  obtain ⟨ε,hε,hball⟩ := Metric.mem_nhds_iff.mp hnb
+  let states : Set (Y × ℝ) := {p | ∀ t : L c.d, (p,(t:Z)) ∈ good}
+  have ball : ∃ ε > 0, Metric.ball (y₀,(0:ℝ)) ε ⊆ states := by
+    apply (Metric.mem_nhds_iff (x := (y₀,(0:ℝ))) (s := states)).mp
+    with_unfolding_all exact hnb
+  obtain ⟨ε,hε,hball⟩ := ball
   let η := min δ (min (ε/2) (min m c.scale))
   have hη : 0 < η := lt_min hδ (lt_min (half_pos hε) (lt_min hm' hscale))
   have hδ' : η ≤ δ := min_le_left _ _
@@ -186,6 +198,9 @@ theorem compact_smooth_native_sampled_stress_cover
     (L : B → ∀ d, Set (NativeMarkSource 96 d)) (hL : ∀ x d, IsCompact (L x d)) :
     SmoothNativeSignedSamplingCover j metric e B C₀ D₀ τ sg μ L := by
   classical
+  letI : PseudoMetricSpace (Shape × Jet) := sampledShapeJetMetric (V := V) (S := S) (N := N)
+  letI : PseudoMetricSpace Raw := Prod.pseudoMetricSpaceMax
+  letI : PseudoMetricSpace (Raw × (S × ℝ)) := Prod.pseudoMetricSpaceMax
   letI : CompactSpace B := isCompact_iff_compactSpace.mp hB
   choose l s hτ hsg _ _ using fun x : B =>
     InstalledCubicSuccess.exists_native_cubic_center j metric e (C₀ x) (D₀ x) hdim (τ x) (sg x) (elect x x.property)
@@ -311,6 +326,9 @@ theorem compact_priced_smooth_native_sampled_stress_cover [FiniteDimensional ℝ
     (L : B → ∀ d, Set (NativeMarkSource 96 d)) (hL : ∀ x d, IsCompact (L x d)) :
     PricedSmoothNativeSignedSamplingCover j metric e B C₀ D₀ τ sg μ L := by
   classical
+  letI : PseudoMetricSpace (Shape × JetW) := sampledShapeJetMetric (V := W) (S := S) (N := N)
+  letI : PseudoMetricSpace RawW := Prod.pseudoMetricSpaceMax
+  letI : PseudoMetricSpace (RawW × (S × ℝ)) := Prod.pseudoMetricSpaceMax
   letI : CompactSpace B := isCompact_iff_compactSpace.mp hB
   choose l s hτ hsg _ _ using fun x : B =>
     InstalledCubicSuccess.exists_native_cubic_center j metric e (C₀ x) (D₀ x) hdim (τ x) (sg x) (elect x x.property)

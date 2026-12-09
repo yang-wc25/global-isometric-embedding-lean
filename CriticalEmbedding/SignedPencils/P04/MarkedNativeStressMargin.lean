@@ -30,6 +30,11 @@ local notation "Jet" => V →L[ℝ] S →L[ℝ] N
 local notation "Raw" => A × ((S →L[ℝ] N) × (V →L[ℝ] S →L[ℝ] N))
 local notation "Cov" => StrongDual ℝ V
 
+private abbrev markedRawPseudoMetric : PseudoMetricSpace Raw :=
+  @Prod.pseudoMetricSpaceMax A (Shape × Jet) inferInstance
+    (@Prod.pseudoMetricSpaceMax Shape Jet ContinuousLinearMap.toPseudoMetricSpace
+      ContinuousLinearMap.toPseudoMetricSpace)
+
 def NativeMarkedCell.stressValue {r : ℕ} (c : NativeMarkedCell r A P V S N ι)
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (chart : (ℝ × P) ≃L[ℝ] Cov) (v : Raw) (σ : S) (sg : ℝ) : ℝ :=
   let u := chart (1,c.angle (v,c.sectionPoint v))
@@ -49,6 +54,9 @@ theorem exists_smooth_native_marked_stress_ball {r : ℕ} (hr : 4 ≤ r)
       ∃ δ m : ℝ, 0 < δ ∧ 0 < m ∧
         ∀ y ∈ Metric.ball (((x,(C,D)):Raw),((s.stress:S),s.sign)) δ,
           c.works j metric e s (μ c.d) (L c.d) y.1 ∧ m < c.stressValue j s.chart y.1 y.2.1 y.2.2 := by
+  letI : PseudoMetricSpace Raw := markedRawPseudoMetric (A := A) (V := V) (S := S) (N := N)
+  letI : PseudoMetricSpace (Raw × (S × ℝ)) :=
+    @Prod.pseudoMetricSpaceMax Raw (S × ℝ) inferInstance inferInstance
   obtain ⟨c,hscale,hc,hG,hsmooth,ρ,hρ,hworks⟩ :=
     exists_smooth_native_marked_cell hr j metric hm e hdim C D s g x base hbase μ haar L hL
   let o : Raw := (x,(C,D))
@@ -79,7 +87,11 @@ theorem exists_smooth_native_marked_stress_ball {r : ℕ} (hr : 4 ≤ r)
   have hnear : ∀ᶠ y : Raw × (S × ℝ) in 𝓝 y₀, y.1 ∈ Metric.ball o ρ ∧ m < f y :=
     ((continuous_fst.continuousAt (x:=y₀)).preimage_mem_nhds (Metric.ball_mem_nhds o hρ)).and
       (hf.eventually (isOpen_Ioi.mem_nhds (half_lt_self hpos)))
-  obtain ⟨δ,hδ,hball⟩ := Metric.mem_nhds_iff.mp hnear
+  let good : Set (Raw × (S × ℝ)) := {y | y.1 ∈ Metric.ball o ρ ∧ m < f y}
+  have ball : ∃ δ > 0, Metric.ball y₀ δ ⊆ good := by
+    apply (Metric.mem_nhds_iff (x := y₀) (s := good)).mp
+    with_unfolding_all exact hnear
+  obtain ⟨δ,hδ,hball⟩ := ball
   exact ⟨c,hscale,hc,hG,hsmooth,δ,m,hδ,half_pos hpos,fun y hy => ⟨hworks _ (hball hy).1,(hball hy).2⟩⟩
 
 /-- The original stress margin is retained on this same smooth cell. -/
@@ -124,6 +136,9 @@ theorem elected_native_marked_stress_cover
           (c i).works j metric e (s i.val) (μ i.val (c i).d) (L i.val (c i).d) (p,(C,D)) ∧
             ρ < (c i).stressValue j (s i.val).chart (p,(C,D)) σ a := by
   classical
+  letI : PseudoMetricSpace Raw := markedRawPseudoMetric (A := A) (V := V) (S := S) (N := N)
+  letI : PseudoMetricSpace (Raw × (S × ℝ)) :=
+    @Prod.pseudoMetricSpaceMax Raw (S × ℝ) inferInstance inferInstance
   letI : CompactSpace B := isCompact_iff_compactSpace.mp hB
   choose l s hτ hsg _ _ using fun x : B =>
     InstalledCubicSuccess.exists_native_cubic_center j metric e (C₀ x) (D₀ x) hdim (τ x) (sg x) (elect x x.property)
