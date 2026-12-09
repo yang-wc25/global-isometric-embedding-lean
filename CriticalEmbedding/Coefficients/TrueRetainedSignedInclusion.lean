@@ -189,7 +189,7 @@ theorem true_retained_signed_inclusion :
   · intro a
     exact congrArg (fun v : costalk trueGood (fDisc (U.proj a)).val cDim => Sigma.mk (fDisc (U.proj a)) v)
       (Atlas.restriction_primitive T fDisc (incl).continuous g a)
-  · intro i t E₀ p tar hp
+  · intro i t actualChart actualPoint tar hp
     exact ⟨(chart i t tar hp).1,(chart i t tar hp).2.2⟩
   · let σ₀ := smallPullbackDeck z.oldRows K Rows c R sheetProjection flips fb
     let τ₀ := pullbackDeck z.oldRows K Rows c R sheetProjection flips fb
