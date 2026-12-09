@@ -346,10 +346,10 @@ theorem exists_flattened_normal_section {n N : ℕ} {M : Type*} [TopologicalSpac
     · simpa [hz] using hxB.1.2
     · exact add_pos_of_nonneg_of_pos
         (mul_nonneg (sub_nonneg.mpr χ.le_one) hxB.1.2.le)
-        (mul_pos (lt_of_le_of_ne χ.nonneg hz.symm) hxB.2)
+        (mul_pos (lt_of_le_of_ne χ.nonneg (Ne.symm hz)) hxB.2)
   have hskip (x : M) (hz : s x = 0) : x ∉ K := by
     intro hx
-    have h := (hχ hx).1.2
+    have h : 0 < inner ℝ a (s x) := (hχ hx).1.2
     simpa only [hz, inner_zero_right, lt_self_iff_false] using h
   refine ⟨g, K, hg, fun x ↦ (ν x).add_mem ((ν x).smul_mem _ (hsν x))
     ((ν x).smul_mem _ (hqν x)), χ.hasCompactSupport, fun x hx ↦ (hχ hx).1.1, hoff, ?_, ?_, ?_⟩
