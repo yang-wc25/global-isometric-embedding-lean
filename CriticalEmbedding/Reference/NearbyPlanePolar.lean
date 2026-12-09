@@ -497,8 +497,10 @@ theorem exists_normal_single_zero_flip {n : ℕ} {M Y : Type*} [TopologicalSpace
         exact (h2.mul χ.contMDiffAt).mul hi
     · have hh : ∀ᶠ y in 𝓝 x, c y = 1 ∧ b y = 0 :=
         (hKclosed.isOpen_compl.mem_nhds hx).mono (fun y hy ↦ hcn y (hχ0 y hy))
-      exact ⟨contMDiffAt_const.congr_of_eventuallyEq (hh.mono (fun _ h ↦ h.1)),
-        contMDiffAt_const.congr_of_eventuallyEq (hh.mono (fun _ h ↦ h.2))⟩
+      have h1 : ContMDiffAt I 𝓘(ℝ,ℝ) ∞ (fun _ : M ↦ (1:ℝ)) x := contMDiffAt_const
+      have h0 : ContMDiffAt I 𝓘(ℝ,ℝ) ∞ (fun _ : M ↦ (0:ℝ)) x := contMDiffAt_const
+      exact ⟨h1.congr_of_eventuallyEq (hh.mono (fun _ h ↦ h.1)),
+        h0.congr_of_eventuallyEq (hh.mono (fun _ h ↦ h.2))⟩
   have hcs : ContMDiff I 𝓘(ℝ,ℝ) ∞ c := fun x ↦ (hcb x).1
   have hbs : ContMDiff I 𝓘(ℝ,ℝ) ∞ b := fun x ↦ (hcb x).2
   have hrot (x : M) : (c x)^2 + (b x)^2 * a x = 1 := by
