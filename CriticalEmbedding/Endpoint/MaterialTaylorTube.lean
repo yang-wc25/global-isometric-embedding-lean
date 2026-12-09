@@ -372,11 +372,12 @@ theorem MaterialPrimarySource.exists_angular_kernelTaylor (L : MaterialPrimarySo
     rw [L.physicalRepresentative_kernel]
   have cInt (j : ℕ) (hj : j ∈ Finset.range (q+1)) :
       Integrable (fun θ ↦ d^j • L.kernelCoefficient j x y θ) (L.siteLaw x) := by
-    have c := (slice (j := j) (by have := Finset.mem_range.mp hj; omega) 0 (by simp [hr.le])).const_smul
-      ((j.factorial : ℝ)⁻¹)
-    have cs := c.const_smul (d^j)
-    simpa only [kg,Pi.smul_apply] using
-      cs.integrable_of_hasCompactSupport (isClosed_tsupport _).isCompact
+    have c : Continuous (fun θ ↦ ((j.factorial : ℝ)⁻¹) • iteratedDeriv j (L.physicalExtension x y θ) 0) :=
+      (slice (j := j) (by have := Finset.mem_range.mp hj; omega) 0 (by simp [hr.le])).const_smul
+        ((j.factorial : ℝ)⁻¹)
+    have cs : Continuous (fun θ ↦ d^j • L.kernelCoefficient j x y θ) :=
+      (c.const_smul (d^j)).congr fun θ ↦ congrArg (d^j • ·) (kg j θ).symm
+    exact cs.integrable_of_hasCompactSupport (isClosed_tsupport _).isCompact
   have physical (θ : Ω) : L.physicalExtension x y θ d = L.physicalKernel x y θ d := if_pos hd
   have cont : Continuous (fun θ ↦ L.physicalKernel x y θ d) := by
     simpa only [iteratedDeriv_zero,physical] using slice (j := 0) (by omega) d (by rwa [abs_of_pos hd])
@@ -458,8 +459,15 @@ theorem PrimaryTaylorSource.centerLine_integralTaylor (t : Θ) (j q : ℕ) {r d 
   let tail : (E n) → (StrongDual ℝ S) := fun y ↦ line y d - ∑ a ∈ orders, c a • cov a y
   have identify : L.observe (∫ y, tail y ∂L.measure) =
       L.observe (∫ y, line y d ∂L.measure) - ∑ a ∈ orders, d^a • L.moment t j a := by
-    simp only [tail,integral_sub actualInt (integrable_finsetSum _ ci),integral_finsetSum _ ci,
-      integral_smul,map_sub,map_sum,moment]
+    have hsub : ∫ y, tail y ∂L.measure =
+        (∫ y, line y d ∂L.measure) - ∑ a ∈ orders, c a • ∫ y, cov a y ∂L.measure := by
+      change ∫ y, line y d - ∑ a ∈ orders, c a • cov a y ∂L.measure = _
+      rw [integral_sub actualInt (integrable_finsetSum _ ci),integral_finsetSum _ ci]
+      congr 1
+      exact Finset.sum_congr rfl fun a _ ↦ integral_smul (c a) (cov a)
+    rw [hsub,map_sub,map_sum]
+    congr 1
+    exact Finset.sum_congr rfl fun a _ ↦ (moment a).symm
   have hp : ∀ᵐ y ∂L.measure, ‖tail y‖ ≤ (d^(q+1)/(q.factorial : ℝ)) * majorant y := by
     filter_upwards [derivBound] with y h
     have h := materialTaylor_remainder (line y) hr (fun _ _ ↦ (along y).contDiffAt) h hd
@@ -593,9 +601,8 @@ theorem MaterialAngularDerivativeTable.remainder {L : MaterialPrimarySource (n :
       ∑ j ∈ Finset.range (q+1), d^j • (∫ θ, L.kernelCoefficient j x y θ ∂L.siteLaw x)‖ ≤
       (d^(q+1)/(q.factorial : ℝ)) * (∫ θ, T.majorant θ ∂L.siteLaw x) := by
   let s := Finset.range (q+1)
-  have ci (j : ℕ) (hj : j ∈ s) : Integrable (fun θ ↦ d^j • L.kernelCoefficient j x y θ) (L.siteLaw x) := by
-    simpa only [Pi.smul_apply] using
-      (T.coefficients j (by have := Finset.mem_range.mp hj; omega)).smul (d^j)
+  have ci (j : ℕ) (hj : j ∈ s) : Integrable (fun θ ↦ d^j • L.kernelCoefficient j x y θ) (L.siteLaw x) :=
+    (T.coefficients j (by have := Finset.mem_range.mp hj; omega)).smul (d^j)
   let tail := fun θ ↦ L.physicalKernel x y θ d - ∑ j ∈ s, d^j • L.kernelCoefficient j x y θ
   have eq : (∫ θ, tail θ ∂L.siteLaw x) =
       (∫ θ, L.physicalKernel x y θ d ∂L.siteLaw x) - ∑ j ∈ s, d^j • (∫ θ, L.kernelCoefficient j x y θ ∂L.siteLaw x) := by
@@ -652,9 +659,8 @@ theorem MaterialPrimarySource.continuumTaylor_remainder (t : MeanIntensityField 
   let Taylor := ∑ a ∈ s, d^a • L.toTaylor.coefficient t a
   let full := L.transport (∫ y, L.physicalAmplitude t y d ∂L.nativeMeasure)
   let tail := fun y ↦ L.physicalAmplitude t y d - ∑ j ∈ s, d^j • term j y
-  have ci (j : ℕ) (hj : j ∈ s) : Integrable (fun y ↦ d^j • term j y) L.nativeMeasure := by
-    simpa only [Pi.smul_apply,term] using
-      (centerInt j (by have := Finset.mem_range.mp hj; omega) d ⟨hd.le,small⟩).smul (d^j)
+  have ci (j : ℕ) (hj : j ∈ s) : Integrable (fun y ↦ d^j • term j y) L.nativeMeasure :=
+    (centerInt j (by have := Finset.mem_range.mp hj; omega) d ⟨hd.le,small⟩).smul (d^j)
   have eq : L.toTaylor.observe (∫ y, tail y ∂L.nativeMeasure) = full - approx := by
     simp only [full,approx,tail,integral_sub (sourceInt d hd small) (integrable_finsetSum _ ci),
       integral_finsetSum _ ci,integral_smul,map_sub,map_sum,map_smul] <;> rfl
