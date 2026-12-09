@@ -29,6 +29,34 @@ variable {X Z S : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
 private abbrev D (n : ℕ) := Fin n → ℝ
 
+private local instance mmsfDualDNorm : NormedAddCommGroup (D n →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance mmsfDualDSpace : NormedSpace ℝ (D n →L[ℝ] ℝ) := inferInstance
+private local instance mmsfDualXNorm : NormedAddCommGroup (X →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance mmsfDualXSpace : NormedSpace ℝ (X →L[ℝ] ℝ) := inferInstance
+private local instance mmsfBilinDNorm : NormedAddCommGroup (D n →L[ℝ] D n →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance mmsfBilinDSpace : NormedSpace ℝ (D n →L[ℝ] D n →L[ℝ] ℝ) := inferInstance
+private local instance mmsfBilinXDNorm : NormedAddCommGroup (X →L[ℝ] D n →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance mmsfBilinXDSpace : NormedSpace ℝ (X →L[ℝ] D n →L[ℝ] ℝ) := inferInstance
+private local instance mmsfBilinXNorm : NormedAddCommGroup (X →L[ℝ] X →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance mmsfBilinXSpace : NormedSpace ℝ (X →L[ℝ] X →L[ℝ] ℝ) := inferInstance
+private local instance mmsfPullDualNorm : NormedAddCommGroup ((D n →L[ℝ] ℝ) →L[ℝ] (X →L[ℝ] ℝ)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance mmsfPullDualSpace : NormedSpace ℝ ((D n →L[ℝ] ℝ) →L[ℝ] (X →L[ℝ] ℝ)) := inferInstance
+private local instance mmsfPostBilinNorm : NormedAddCommGroup ((X →L[ℝ] D n →L[ℝ] ℝ) →L[ℝ] (X →L[ℝ] X →L[ℝ] ℝ)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance mmsfPostBilinSpace : NormedSpace ℝ ((X →L[ℝ] D n →L[ℝ] ℝ) →L[ℝ] (X →L[ℝ] X →L[ℝ] ℝ)) := inferInstance
+private local instance mmsfPreBilinNorm : NormedAddCommGroup ((D n →L[ℝ] D n →L[ℝ] ℝ) →L[ℝ] (X →L[ℝ] D n →L[ℝ] ℝ)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance mmsfPreBilinSpace : NormedSpace ℝ ((D n →L[ℝ] D n →L[ℝ] ℝ) →L[ℝ] (X →L[ℝ] D n →L[ℝ] ℝ)) := inferInstance
+private local instance mmsfPullNorm : NormedAddCommGroup ((D n →L[ℝ] D n →L[ℝ] ℝ) →L[ℝ] X →L[ℝ] X →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance mmsfPullSpace : NormedSpace ℝ ((D n →L[ℝ] D n →L[ℝ] ℝ) →L[ℝ] X →L[ℝ] X →L[ℝ] ℝ) := inferInstance
+
 /-- Pull a coordinate bilinear form back by one changing map on both
 inputs. The operation stays linear in the original form. -/
 private def pullStressInputs (L : X →L[ℝ] D n) :
