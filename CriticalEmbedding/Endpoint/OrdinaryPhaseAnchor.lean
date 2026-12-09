@@ -946,6 +946,136 @@ theorem ae_absoluteMeasured_registered_both_signs {p : ℕ}
   exact measured_signed_patches_both_signs_of_double material x d hg σ reg hdet hcard coords basis B D (mask s)
     loss cost hsize hcost hzeros κ hκ hfloor twoReal rankReal hord hsingle hpair elected
 
+open scoped AtlasParameterInstances
+
+/-- Intersect the original raw group election with the released ordinary
+rank election on the same affine parameter. The rank of every residual
+stress is obtained from the actual retained rows of the recorded table;
+it is not a new hypothesis on the later signed-patch consumer. -/
+theorem ae_absoluteMeasured_registered_released_both_signs {p : ℕ}
+    (hn : absoluteMeasuredEndpointThreshold ≤ n)
+    (anchor : Z →L[ℝ] N) (onto : Function.Surjective anchor)
+    (frame : S × V → Z →L[ℝ] PencilStressCoordinates n)
+    (read : S × V → X →L[ℝ] (Fin n → ℝ))
+    (β : S × V → I → X) (mask : S × V → I → ℝ)
+    (hX : finrank ℝ X = n) (hZ : finrank ℝ Z = n+(n-1)) (hN : finrank ℝ N = n-1)
+    (hmarks : finrank ℝ S ≤ n+1+n/20)
+    (O : Set (S × V)) (hO : IsOpen O)
+    (hf : ContDiffOn ℝ ∞ frame O) (hr : ContDiffOn ℝ ∞ read O)
+    (hβ : ∀ i, ContDiffOn ℝ ∞ (fun s => β s i) O)
+    (hmask : ∀ i, ContDiffOn ℝ ∞ (fun s => mask s i) O)
+    (Ω : Set (RealChartSpace p × S)) (hΩ : IsOpen Ω)
+    (C : RealChartSpace p × S → Z →L[ℝ] N) (second : RealChartSpace p × S → V)
+    (hpivot : ∀ z ∈ Ω,
+      (supportedKernelRightBlock (supportedRankKernelChartOperator anchor onto (C z))).IsInvertible)
+    (hΨ : ContDiffOn ℝ ∞ (fun z => (supportedRankKernelGraph anchor onto (C z),second z)) Ω)
+    (hraw : ∀ z ∈ Ω, Function.Surjective (fderiv ℝ
+      (fun q => (supportedRankKernelGraph anchor onto (C (q,z.2)),second (q,z.2))) z.1))
+    (atlas : FiniteJetAtlas IM M)
+    (parameters : (Fin p → ℝ) ≃L[ℝ] FiniteJetParameters atlas Name)
+    (f₀ : Name → M → ℝ) (hf₀ : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (f₀ i))
+    (b₀ : Basis (Fin n) ℝ E₁)
+    (releasedCount : Deletion → ℕ) (releasedNames : ∀ d, Fin (releasedCount d) ↪ Name)
+    (released : ∀ d, releasedOrdinaryInventory n (releasedCount d))
+    (reg : Matrix I (Fin (n/20)) ℤ)
+    (hdet : ∀ e : Fin (n/20) ↪ I, ((reg.submatrix e id).map (Int.cast : ℤ → ℝ)).det ≠ 0)
+    (hcard : Fintype.card I = 4*n) (coords : U ≃ₗ[ℝ] PencilStressCoordinates n)
+    (loss cost : ℕ) (hsize : 6400*(cost+1) ≤ n) (hcost : loss^2 ≤ cost*n) :
+    ∀ᵐ q : RealChartSpace p, ∀ a : S, (q,a) ∈ Ω →
+      let s := (a,second (q,a))
+      s ∈ O → ∀ (basis : Basis (Fin n) ℝ X)
+        (A : Fin (verticalSlotCount n) → Matrix (Fin n) (Fin n) ℝ),
+      let B := recordedMaterialTable A
+      read s = basis.equivFun.toContinuousLinearEquiv.toContinuousLinearMap →
+      (frame s).range = B.ker → ∃ j : Z ≃ₗ[ℝ] B.ker,
+      (∀ z, (j z : PencilStressCoordinates n) = frame s z) ∧
+      let W := measuredHeldForms basis B
+      let D := measuredHeldResidual basis B ((C (q,a)).toLinearMap.comp j.symm.toLinearMap)
+      (∀ u : Fin 2 → Fin n → ℂ, LinearIndependent ℂ u →
+        finrank ℂ (MaterialDirection.held (span ℂ (range u)) (fun i => (A i).map Complex.ofReal))
+          ≤ 13603*(Nat.sqrt n+1)) →
+      ∀ (center : atlas.centers) (y : E₁), y ∈ (extChartAt IM (center : M)).target →
+      ∀ omitted : Deletion,
+      let first := releasedMaterialFirsts atlas parameters f₀ b₀ (releasedNames omitted) center (q,y)
+      ∀ (slot : Fin (releasedCount omitted) → Fin (verticalSlotCount n))
+        (weight : Fin (releasedCount omitted) → ℝ),
+      (∀ i, weight i ≠ 0) → (∀ a i j, A (slot a) i j = weight a*(first a i*first a j)) →
+      ∀ field : Name → M → ℝ,
+      MaterialRankInertia IM field joint basic color count live active name →
+      ∀ (x : M) (d : Deletion) (σ : StrongDual ℝ (TangentSpace IM x) ≃ₗ[ℝ] X),
+      (∀ i, MDifferentiableAt IM 𝓘(ℝ,ℝ) (field (basic i)) x) →
+      β s = (fun i => σ (mvfderiv IM
+        (fun y => dotProduct (fun k => (reg i k : ℝ)) (fun k => field (basic k) y)) x)) →
+      (Finset.univ.filter (fun i => mask s i = 0)).card ≤ loss → ∀ κ : ℝ, 0 < κ →
+      (let jet := fun i => (field (basic i) x,basis.equivFun (σ (mvfderiv IM (field (basic i)) x)))
+       ∀ L : Finset I, L.card = (31*n+9)/10 → ∀ v : U, B (coords v) = 0 →
+         κ*‖v‖^2 ≤ ∑ i ∈ L, (mask s i*dotProduct (optionalCharacterRows reg id jet i) (coords v))^2) →
+      (∀ i, IsMeasuredSquare basis B (σ (mvfderiv IM (field (live d i)) x))) →
+      (∀ i, ({i} : Finset _) ∉ (active d).image name →
+        IsMeasuredSquare basis B (σ (mvfderiv IM (field (joint i)) x))) →
+      (∀ i j, i ≠ j → color i = color j → ({i,j} : Finset _) ∉ (active d).image name →
+        IsMeasuredSquare basis B (σ (mvfderiv IM (field (joint i)) x)+σ (mvfderiv IM (field (joint j)) x))) →
+      ∃ hD : Function.Surjective D, ∀ τ : D.ker, τ ≠ 0 →
+        let P := span ℝ (range (β s))
+        let bad := materialAngularFailureCone W D ⊤ ∪ materialAngularFailureCone W D P
+        Nonempty (MaterialSignedGroupPatch W D hD τ 1 bad (β s) (mask s) 96 (n/(17*96)) (n/9)) ∧
+        Nonempty (MaterialSignedGroupPatch W D hD τ (-1) bad (β s) (mask s) 96 (n/(17*96)) (n/9)) := by
+  filter_upwards [ae_original_measured_signed_group_patches_of_range
+    (J := 13603*(Nat.sqrt n+1)) (b := n/20) (e := (31*n+9)/10) (l := n/20)
+    27206 (by norm_num) ((le_max_right _ _).trans hn)
+    (funded_direction_fee_bound (absoluteMeasuredEndpoint_dimension hn).slice.positive)
+    anchor onto frame read β mask hX hZ hN hmarks O hO hf hr hβ hmask Ω hΩ C second
+    hpivot hΨ hraw le_rfl,
+    ae_releasedComplexOrdinary
+      (absoluteEndpointThreshold_released (absoluteMeasuredEndpoint_base hn))
+      atlas parameters f₀ hf₀ b₀ releasedCount releasedNames released] with q elect whole
+  intro a ha
+  dsimp only
+  intro hs basis A hread hframe
+  let s := (a,second (q,a))
+  let B := recordedMaterialTable A
+  obtain ⟨j, hj, elected⟩ := elect a ha hs basis B hread hframe
+  refine ⟨j, hj, ?_⟩
+  let W := measuredHeldForms basis B
+  let D := measuredHeldResidual basis B ((C (q,a)).toLinearMap.comp j.symm.toLinearMap)
+  intro two center y hy omitted
+  dsimp only
+  let first := releasedMaterialFirsts atlas parameters f₀ b₀ (releasedNames omitted) center (q,y)
+  intro slot weight hw hrow field material
+  intro x d σ hg hlabel hzeros κ hκ hfloor hord hsingle hpair
+  have twoReal (u v : X) (huv : LinearIndependent ℝ ![u,v]) :
+      finrank ℝ (doubleStressKernel W u v) ≤ 13603*(Nat.sqrt n+1) := by
+    let dirs : Fin 2 → X := ![u,v]
+    have hi : LinearIndependent ℂ (fun i => measuredComplexDirection basis (dirs i)) :=
+      measuredComplexDirection_independent basis huv
+    have bound := measured_direction_finrank_le_complex_held basis B
+      (fun i => (A i).map Complex.ofReal) (measuredComplexMatrix_recorded_pairing basis A)
+      (doubleStressKernel W u v) (range dirs) (by
+        rintro w _ ⟨i,rfl⟩
+        have hz : ((W.subtype.flip u).prod (W.subtype.flip v)) w.val = 0 := w.property
+        fin_cases i
+        · exact congrArg Prod.fst hz
+        · exact congrArg Prod.snd hz)
+    rw [← Set.range_comp] at bound
+    exact bound.trans (two _ hi)
+  have releasedRank :
+      ∀ Q : Matrix (Fin n) (Fin n) ℂ, Q ≠ 0 → Q.IsSymm →
+        ∀ t : Fin (releasedCount omitted) → ℂ, (∀ i, t i ≠ 0) →
+          (∀ i, t i*complexCoordinateSquare Q (first i) = 0) → 97*n/100 ≤ Q.rank := by
+    intro Q hQ hsym t ht hz
+    have bound := whole center y hy omitted Q hQ hsym
+      (fun i => (mul_eq_zero.mp (hz i)).resolve_left (ht i))
+    have cut : 97*n/100 ≤ 98*n/100 := Nat.div_le_div_right (by omega)
+    exact cut.trans bound.le
+  have rankReal := measured_residual_rank_of_weighted_ordinary basis B D
+    first slot weight hw
+    (fun i => recordedMaterialTable_square A (slot i) (weight i) (first i) (hrow i)) _ releasedRank
+  rw [hlabel] at elected ⊢
+  exact measured_signed_patches_both_signs_of_double material x d hg σ reg hdet hcard coords basis B D (mask s)
+    loss cost hsize hcost hzeros κ hκ hfloor twoReal rankReal hord hsingle hpair elected
+
+#print axioms ae_absoluteMeasured_registered_released_both_signs
+
 end RegisteredSigns
 
 end MeasuredDimension
