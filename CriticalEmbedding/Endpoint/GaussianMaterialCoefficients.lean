@@ -500,6 +500,54 @@ private theorem chartAmplitude_congr_scale {J : Type*} [Fintype J] {n : ℕ}
   simp only [↓reduceIte]
   rw [hχ]
 
+private theorem eventually_plateau_offset {n : ℕ} {d ρ : ℝ} {x y : E n}
+    (hd : 0 < d) (small : ‖ρ • y‖ < 1) :
+    ∀ᶠ w in 𝓝 (x + d • y), ‖ρ • GaussianPrimary.offset x d w‖ < 1 := by
+  have cg : Continuous (GaussianPrimary.offset x d) :=
+    continuous_const.smul (continuous_id.sub continuous_const)
+  have scaled : Continuous (fun w : E n ↦ ‖ρ • GaussianPrimary.offset x d w‖) :=
+    (continuous_const.smul cg).norm
+  have here : ‖ρ • GaussianPrimary.offset x d (x + d • y)‖ < 1 := by
+    simpa only [GaussianPrimary.offset_centered hd.ne'] using small
+  exact (isOpen_lt scaled continuous_const).mem_nhds here
+
+private theorem eventuallyEq_realPosition_zeroScale {J : Type*} [Fintype J] {n : ℕ}
+    (m : PolynomialMark J n (criticalDim n)) (χ : E n → ℝ)
+    (coordinate : Fin n → E n →L[ℝ] ℝ) (grade : J → ℕ) (multi : J → Fin n → ℕ)
+    {d ρ : ℝ} {x y : E n} (hd : 0 < d) (plateau : ∀ z : E n, ‖z‖ < 1 → χ z = 1) (small : ‖ρ • y‖ < 1) :
+    GaussianPrimary.realPosition m.frequency
+      (m.chartAmplitude χ coordinate grade multi true false ρ)
+      (m.chartAmplitude χ coordinate grade multi true true ρ) x d =ᶠ[𝓝 (x + d • y)]
+    GaussianPrimary.realPosition m.frequency
+      (m.chartAmplitude χ coordinate grade multi true false 0)
+      (m.chartAmplitude χ coordinate grade multi true true 0) x d := by
+  have zero : χ 0 = 1 := plateau 0 (by simp)
+  filter_upwards [eventually_plateau_offset hd small] with w hw
+  have hχ : χ (ρ • GaussianPrimary.offset x d w) = χ ((0 : ℝ) • GaussianPrimary.offset x d w) := by
+    rw [zero_smul, zero, plateau _ hw]
+  exact gaussian_realPosition_congr m.frequency _ _ _ _ x d w
+    (chartAmplitude_congr_scale m χ coordinate grade multi false hχ)
+    (chartAmplitude_congr_scale m χ coordinate grade multi true hχ)
+
+private theorem eventuallyEq_imagPosition_zeroScale {J : Type*} [Fintype J] {n : ℕ}
+    (m : PolynomialMark J n (criticalDim n)) (χ : E n → ℝ)
+    (coordinate : Fin n → E n →L[ℝ] ℝ) (grade : J → ℕ) (multi : J → Fin n → ℕ)
+    {d ρ : ℝ} {x y : E n} (hd : 0 < d) (plateau : ∀ z : E n, ‖z‖ < 1 → χ z = 1) (small : ‖ρ • y‖ < 1) :
+    GaussianPrimary.imagPosition m.frequency
+      (m.chartAmplitude χ coordinate grade multi true false ρ)
+      (m.chartAmplitude χ coordinate grade multi true true ρ) x d =ᶠ[𝓝 (x + d • y)]
+    GaussianPrimary.imagPosition m.frequency
+      (m.chartAmplitude χ coordinate grade multi true false 0)
+      (m.chartAmplitude χ coordinate grade multi true true 0) x d := by
+  have zero : χ 0 = 1 := plateau 0 (by simp)
+  filter_upwards [eventually_plateau_offset hd small] with w hw
+  have hχ : χ (ρ • GaussianPrimary.offset x d w) = χ ((0 : ℝ) • GaussianPrimary.offset x d w) := by
+    rw [zero_smul, zero, plateau _ hw]
+  exact gaussian_imagPosition_congr m.frequency _ _ _ _ x d w
+    (chartAmplitude_congr_scale m χ coordinate grade multi false hχ)
+    (chartAmplitude_congr_scale m χ coordinate grade multi true hχ)
+
+set_option profiler true in
 /-- Once the cutoff is on its plateau near a physical point, the full
 real and imaginary position germs equal those for scale zero. This
 applies also to growing windows whose radius is nonsmooth at width zero. -/
@@ -509,28 +557,10 @@ theorem GrowingGaussianPlacement.zeroScale_of_plateau {L : MaterialPrimarySource
     {d ρ : ℝ} {x y : X} {θ : Ω}
     (placed : GrowingGaussianPlacement L m χ coordinate grade multi d ρ x y θ) (hd : 0 < d)
     (plateau : ∀ z : X, ‖z‖ < 1 → χ z = 1) (small : ‖ρ • y‖ < 1) :
-    GrowingGaussianPlacement L m χ coordinate grade multi d 0 x y θ := by
-  let g := GaussianPrimary.offset x d
-  have cg : Continuous g := by
-    show Continuous (fun w : X ↦ d⁻¹ • (w - x))
-    fun_prop
-  have scaled : Continuous (fun w ↦ ‖ρ • g w‖) := (continuous_const.smul cg).norm
-  have here : ‖ρ • g (x+d • y)‖ < 1 := by
-    simpa only [g,GaussianPrimary.offset_centered hd.ne'] using small
-  have hnear : ∀ᶠ w in 𝓝 (x+d • y), ‖ρ • g w‖ < 1 :=
-    (isOpen_lt scaled continuous_const).mem_nhds here
-  have zero : χ 0 = 1 := plateau 0 (by simp)
-  have hχ (w : X) (hw : ‖ρ • g w‖ < 1) : χ (ρ • g w) = χ ((0 : ℝ) • g w) := by
-    rw [zero_smul, zero, plateau _ hw]
-  refine ⟨placed.width,placed.inside,placed.observation,placed.scalar,placed.real.trans ?_,placed.imag.trans ?_⟩
-  · filter_upwards [hnear] with w hw
-    exact gaussian_realPosition_congr m.frequency _ _ _ _ x d w
-      (chartAmplitude_congr_scale m χ coordinate grade multi false (hχ w hw))
-      (chartAmplitude_congr_scale m χ coordinate grade multi true (hχ w hw))
-  · filter_upwards [hnear] with w hw
-    exact gaussian_imagPosition_congr m.frequency _ _ _ _ x d w
-      (chartAmplitude_congr_scale m χ coordinate grade multi false (hχ w hw))
-      (chartAmplitude_congr_scale m χ coordinate grade multi true (hχ w hw))
+    GrowingGaussianPlacement L m χ coordinate grade multi d 0 x y θ :=
+  ⟨placed.width, placed.inside, placed.observation, placed.scalar,
+    placed.real.trans (eventuallyEq_realPosition_zeroScale m χ coordinate grade multi hd plateau small),
+    placed.imag.trans (eventuallyEq_imagPosition_zeroScale m χ coordinate grade multi hd plateau small)⟩
 
 /-- Use a vanishing inverse window radius with no differentiability
 assumption on it. For each native offset, all sufficiently small
