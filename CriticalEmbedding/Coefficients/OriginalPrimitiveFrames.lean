@@ -33,7 +33,7 @@ variable {n k : ℕ} {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace �
   [ChartedSpace H M] [T2Space M] [CompactSpace M] [IsManifold I ∞ M]
 
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I M)
-local notation "Coeff" n => (Fin ((n+1).choose 2) → ℝ)
+local notation "Coeff" n:max => (Fin (Nat.choose (n + 1) 2) → ℝ)
 local notation "MarkChart" => HeldChartMark E (n/20)
 
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) :=
@@ -54,8 +54,10 @@ theorem materialCoframe_eq_chart (b : Basis (Fin n) ℝ E) {c x : M} (hx : x ∈
   have h : (materialCoframe b hx).repr (chartCotangent (I := I) b c x i) j = b.repr (b j) i := by
     rw [materialCoframe_repr]
     change b.coord i (mvfderiv I (extChartAt I c) x ((chart_tangent_equiv hx).choose.symm (b j))) = _
-    rw [← (chart_tangent_equiv hx).choose_spec]
-    simp [Basis.coord_apply]
+    let T := (chart_tangent_equiv hx).choose
+    have he : mvfderiv I (extChartAt I c) x (T.symm (b j)) = T (T.symm (b j)) :=
+      DFunLike.congr_fun (chart_tangent_equiv hx).choose_spec.symm (T.symm (b j))
+    exact congrArg (b.coord i) (he.trans (T.apply_symm_apply (b j)))
   rw [h]
   simp [Basis.repr_self,Finsupp.single_apply,eq_comm]
 
@@ -74,7 +76,9 @@ theorem originalStressCoordinates_entry (b : Basis (Fin n) ℝ E) {c x : M} (hx 
   let w (h : Fin ((n+1).choose 2)) := symmetricEntries A hs ((stressCoordinateIndex n).symm h)
   have hw (a d : Fin n) : materialStressEntries n w a d = F (B a) (B d) := by
     change symmetricEntries A hs ((stressCoordinateIndex n).symm (stressCoordinateIndex n (Sym2.mk a d))) = _
-    rw [Equiv.symm_apply_apply] <;> rfl
+    rw [Equiv.symm_apply_apply]
+    change A a d = F (B a) (B d)
+    simp only [A, LinearMap.BilinForm.toMatrix_apply]
   have hvs : (originalStressCoordinates b hx).symm w = v := by
     rw [originalStressCoordinates_synthesis,originalStressSynthesis_apply]
     simp only [hw]
@@ -263,7 +267,7 @@ theorem primitive_residual_expansion {Y : Type*} [AddCommGroup Y] [Module ℝ Y]
       ∑ l, chartPrimitiveCoefficient D raw z sf ds b c l h (extChartAt I c x,w,p) •
         terminalFourierVector z C a l := by
   rw [originalPrimitive_residual]
-  simp only [residualPrimitiveColumn,chartPrimitiveCoefficient_original D raw z sf ds b c hf]
+  simp only [residualPrimitiveColumn,chartPrimitiveCoefficient_original D raw z sf ds b c hf hx w p]
 
 /-- The full residual compressed to the actual frame at the material
 point. This identity applies to any family of coefficient columns,
@@ -425,7 +429,7 @@ theorem original_primitive_frame_chart (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) �
         (∀ a l u, R l a u = ∑ h, F a u h * chartPrimitiveCoefficient D raw z sf ds b c l h a) ∧
         (∀ S : Finset (OldLine n), (31*n+9)/10 ≤ S.card →
           span ℝ (range fun j : S => (R j.val y).toLinearMap) = ⊤) ∧
-        (∀ ω : Fin (n/20) → ℝ, ω≠0 → let S := varyingTorusRows z.oldRows ω
+        (∀ «ω» : Fin (n/20) → ℝ, «ω»≠0 → let S := varyingTorusRows z.oldRows «ω»
           span ℝ (range fun j : S => (R j.val y).toLinearMap) = ⊤) ∧
         (∀ S : Finset (OldLine n), S.card = 7*n/5 →
           2*(n/20)+8 < finrank ℝ (Stress.markedRowSpan (fun i => (R i y).toLinearMap) S)) := by
@@ -444,3 +448,4 @@ theorem original_primitive_frame_chart (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) �
 #print axioms original_primitive_frame_chart
 
 end CriticalEmbedding.Coefficients.NativeStress
+

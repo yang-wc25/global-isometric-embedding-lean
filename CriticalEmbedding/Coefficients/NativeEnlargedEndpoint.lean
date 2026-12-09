@@ -83,23 +83,23 @@ theorem uniform_margin (N : K → Submodule ℝ F) (C : K → G →L[ℝ] F) (J 
 uniformly over the entire family of marks. -/
 theorem large_scale {C P : K → G →L[ℝ] F} (R : K → G →L[ℝ] F)
     (δ : ℝ) (hd : 0<δ) (near : ∀ k, ‖P k-C k‖<δ/2) (bounded : Continuous R) :
-    ∃ λ₀ : ℝ, 0<λ₀ ∧ ∀ λ≥λ₀, 0<λ ∧ ∀ k, ‖(P k+λ⁻¹ • R k)-C k‖<δ := by
+    ∃ «λ₀» : ℝ, 0<«λ₀» ∧ ∀ «λ»≥«λ₀», 0<«λ» ∧ ∀ k, ‖(P k+«λ»⁻¹ • R k)-C k‖<δ := by
   obtain ⟨B,cap⟩ := isCompact_univ.exists_bound_of_continuousOn bounded.continuousOn
   let b := max B 0+1
   have hb : 0<b := by dsimp [b]; linarith [le_max_right B (0:ℝ)]
   refine ⟨2*b/δ,div_pos (by positivity) hd,?_⟩
-  intro λ hλ
-  have hp : 0<λ := (div_pos (by positivity : 0<2*b) hd).trans_le hλ
+  intro «λ» hλ
+  have hp : 0<«λ» := (div_pos (by positivity : 0<2*b) hd).trans_le hλ
   refine ⟨hp,?_⟩
   intro k
   have bound : ‖R k‖≤b := (cap k (mem_univ k)).trans (by dsimp [b]; linarith [le_max_left B (0:ℝ)])
-  have fee : λ⁻¹*‖R k‖≤δ/2 := by
+  have fee : «λ»⁻¹*‖R k‖≤δ/2 := by
     rw [← div_eq_inv_mul,div_le_iff₀ hp]
     have paid := (div_le_iff₀ hd).mp hλ
     linarith
   calc
-    ‖(P k+λ⁻¹ • R k)-C k‖ = ‖(P k-C k)+λ⁻¹ • R k‖ := by congr 1; abel
-    _ ≤ ‖P k-C k‖+‖λ⁻¹ • R k‖ := norm_add_le _ _
+    ‖(P k+«λ»⁻¹ • R k)-C k‖ = ‖(P k-C k)+«λ»⁻¹ • R k‖ := by congr 1; abel
+    _ ≤ ‖P k-C k‖+‖«λ»⁻¹ • R k‖ := norm_add_le _ _
     _ < δ := by rw [norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr hp)]; linarith [near k]
 
 end Uniform
@@ -217,23 +217,23 @@ unnormalized stresses and retains its original coefficient. -/
 theorem large_multiple (A P : Marks → G →L[ℝ] Amb) (r L : ℝ) (margin : Radius A r L)
     (near : ∀ k, ‖P k-A k‖<r/2) (R : ∀ k : Marks, Old k.1 →L[ℝ] Nrm k.1)
     (bounded : Continuous (shadow D f R)) :
-    ∃ a : ℝ, 0<a ∧ ∀ λ≥a, ∀ k : Marks,
-      Surjective ((R k).comp (Hold k).ker.subtypeL + λ • Test P k) := by
+    ∃ a : ℝ, 0<a ∧ ∀ «λ»≥a, ∀ k : Marks,
+      Surjective ((R k).comp (Hold k).ker.subtypeL + «λ» • Test P k) := by
   obtain ⟨a,ha,paid⟩ := large_scale (shadow D f R) r margin.1 near bounded
   refine ⟨a,ha,?_⟩
-  intro λ hλ k goal
-  obtain ⟨pos,close⟩ := paid λ hλ
-  let T := fun j => P j+λ⁻¹ • shadow D f R j
-  obtain ⟨_,_,Q,_,hit⟩ := margin.2.2 T close k (λ⁻¹ • goal)
-  have eq : Test T k Q=Test P k Q+λ⁻¹ • R k Q := by
+  intro «λ» hλ k goal
+  obtain ⟨pos,close⟩ := paid «λ» hλ
+  let T := fun j => P j+«λ»⁻¹ • shadow D f R j
+  obtain ⟨_,_,Q,_,hit⟩ := margin.2.2 T close k («λ»⁻¹ • goal)
+  have eq : Test T k Q=Test P k Q+«λ»⁻¹ • R k Q := by
     change (Nrm k.1).orthogonalProjectionOnto
-      (P k (originalProbes D.atlas k.1 Q)+λ⁻¹ • shadow D f R k (originalProbes D.atlas k.1 Q))=_
+      (P k (originalProbes D.atlas k.1 Q)+«λ»⁻¹ • shadow D f R k (originalProbes D.atlas k.1 Q))=_
     rw [map_add,map_smul,shadow_probes,Submodule.orthogonalProjectionOnto_mem_subspace_eq_self]
     rfl
   rw [eq] at hit
   refine ⟨Q,?_⟩
-  have scaled := congrArg (fun u : Nrm k.1 => λ • u) hit
-  change R k Q+λ • Test P k Q=goal
+  have scaled := congrArg (fun u : Nrm k.1 => «λ» • u) hit
+  change R k Q+«λ» • Test P k Q=goal
   rwa [smul_add,smul_smul,smul_smul,mul_inv_cancel₀ pos.ne',one_smul,one_smul,add_comm] at scaled
 
 /-- Take the actual enlarged moving section from the common paid
@@ -266,3 +266,4 @@ theorem paid_margin [BoundarylessManifold I M] (sf : OldLine n → M → ℝ) (l
 #print axioms paid_margin
 
 end CriticalEmbedding.Coefficients.FlagStarRows.EnlargedEndpoint
+
