@@ -575,7 +575,12 @@ theorem finite_polynomial_growing_tail (G : P → PolynomialMark J n N) (sg : Po
   have re : Function.HasTemperateGrowth R := pol _ (fun j ↦ lift _ (sg.realCoeff j))
   have im : Function.HasTemperateGrowth I := pol _ (fun j ↦ lift _ (sg.imagCoeff j))
   have angle : Function.HasTemperateGrowth (fun t : T ↦ H t / 2) := by
-    simpa only [div_eq_mul_inv] using hh.mul (Function.HasTemperateGrowth.const ((2:ℝ)⁻¹))
+    have h2 : Function.HasTemperateGrowth (fun t : T ↦ H t * (2 : ℝ)⁻¹) :=
+      hh.mul (Function.HasTemperateGrowth.const ((2 : ℝ)⁻¹))
+    have heq : (fun t : T ↦ H t / 2) = fun t : T ↦ H t * (2 : ℝ)⁻¹ :=
+      funext fun t => div_eq_mul_inv (H t) 2
+    rw [heq]
+    exact h2
   have co := Real.hasTemperateGrowth_cos.comp angle
   have si := Real.hasTemperateGrowth_sin.comp angle
   let a := fun t : T ↦ (F (atMark t)).chirped coordinate grade multi false t.2
@@ -592,7 +597,7 @@ theorem finite_polynomial_growing_tail (G : P → PolynomialMark J n N) (sg : Po
   have same (ρ : ℝ) (p : P) (hp : p ∈ K) (y : X) :
       E =ᶠ[𝓝 ((ρ,p),y)] physicalWindowDifference χ Q width weight ξ a b u v := by
     have near : ∀ᶠ t : T in 𝓝 ((ρ,p),y), η (atMark t) = 1 :=
-      ((localEq p hp).comp_tendsto (prm.1.continuous.continuousAt)).mono fun _ h ↦ h
+      ((localEq p hp).comp_tendsto (prm.1.continuous.continuousAt (x := ((ρ, p), y))).tendsto).mono fun _ h ↦ h
     filter_upwards [near] with t ht
     change (G (atMark t)).windowDifference χ coordinate grade multi u v t.1.1 t.2 =
       (F (atMark t)).windowDifference χ coordinate grade multi u v t.1.1 t.2
@@ -684,8 +689,8 @@ theorem comoving_growing_tail (G : (ℝ × X) → PolynomialMark J n N) (sg : Po
   let vec : Z := ((0,(1,-y)),0)
   let path := fun t : ℝ ↦ base+t • vec
   have path_eq (t : ℝ) : path t = ((ρ,(t,x+t • (-y))),y) := by
-    refine Prod.ext (Prod.ext (by simp [path, base, vec]) (Prod.ext (by simp [path, base, vec]) (by simp [path, base, vec])))
-      (by simp [path, base, vec])
+    change ((ρ, (0, x)), y) + t • ((0, (1, -y)), (0 : X)) = ((ρ, (t, x + t • (-y))), y)
+    simp only [Prod.smul_mk, Prod.mk_add_mk, smul_zero, add_zero, zero_add, smul_eq_mul, mul_one]
   have cp : ContDiff ℝ ∞ path := contDiff_const.add (contDiff_id.smul contDiff_const)
   have eqLine : line ρ x y = E ∘ path := funext fun t ↦ (congrArg E (path_eq t)).symm
   have loc : E =ᶠ[𝓝 (path s)] f := by rw [path_eq]; exact coincide ρ _ hit y
@@ -702,7 +707,7 @@ theorem comoving_growing_tail (G : (ℝ × X) → PolynomialMark J n N) (sg : Po
     rw [first,GlobalEmbedding.Offline.lineProfile_iteratedDeriv regular base vec j (by simp) s]
     exact congrArg (fun L ↦ L (fun _ ↦ vec)) ((loc.iteratedFDeriv ℝ j).self_of_nhds).symm
   have vecBound : ‖vec‖ ≤ 1+‖y‖ := by
-    dsimp only [vec]
+    change ‖(((0 : ℝ), ((1 : ℝ), -y)), (0 : X))‖ ≤ 1 + ‖y‖
     simp only [Prod.norm_mk, norm_zero, norm_one, norm_neg]
     exact max_le (max_le (by linarith [norm_nonneg y]) (max_le (by linarith [norm_nonneg y]) (by linarith))) (by linarith [norm_nonneg y])
   have normBound := (iteratedFDeriv ℝ j E (path s)).le_opNorm (fun _ ↦ vec)
