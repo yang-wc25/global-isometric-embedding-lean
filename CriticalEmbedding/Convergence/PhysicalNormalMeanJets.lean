@@ -38,27 +38,24 @@ def normalMeanStressReader (j : S ≃ₗ[ℝ] SymmetricSquare X) : StrongDual �
     map_add' := fun f g ↦ by ext x y; rfl
     map_smul' := fun r f ↦ by ext x y; rfl }
 
-/-- At the given physical width, positive derivatives of the actual shape rows
-and the sampled right inverse pay the projection for the constant Riesz metric. -/
-theorem exists_physical_riesz_projection_price {T : Type*} [NormedAddCommGroup T]
+/-- The positive derivatives of the actual material row and a right inverse
+at each sample are priced together for every metric projection of that row. -/
+theorem exists_physical_material_row_jet_price {T : Type*} [NormedAddCommGroup T]
     [InnerProductSpace ℝ T] [FiniteDimensional ℝ T] (j : T ≃ₗ[ℝ] SymmetricSquare X)
-    (N : ℕ) (R₀ R_B : ℝ) (hR₀ : 0 ≤ R₀) :
-    ∃ fee : ℝ, 0 ≤ fee ∧ ∀ (v : Pos) (Ω Z : Set X) (μ Δ cG G₀ F₀ E₀ : ℝ)
+    (N : ℕ) (R₀ : ℝ) (hR₀ : 0 ≤ R₀) :
+    ∃ Mrow : ℝ, 0 ≤ Mrow ∧ ∀ (v : Pos) (Ω Z : Set X) (μ Δ cG G₀ R_B F₀ E₀ : ℝ)
       (G : X → Y) (frame : X → V →L[ℝ] Y) (strength : X → V →L[ℝ] V),
       IsOpen Ω → Z ⊆ Ω → Δ ≤ 1 →
       PhysicalSourceRowGeometry j μ G frame strength Ω Z v Δ N cG G₀ R₀ R_B F₀ E₀ →
-      WeightedJetBound N v Z (fun z ↦ metricKernelProjection
-        (InnerProductSpace.toDual ℝ T).toContinuousLinearEquiv
-        (physicalMaterialShapeRow j μ G frame strength z)) fee := by
+      let B := physicalMaterialShapeRow j μ G frame strength
+      (∀ d, 1 ≤ d → d ≤ N → ∀ x ∈ Z, (v:ℝ)^d*‖iteratedFDeriv ℝ d B x‖ ≤ Mrow) ∧
+        (∀ x ∈ Z, ∃ R : V →L[ℝ] T, (B x).comp R = ContinuousLinearMap.id ℝ V ∧ ‖R‖ ≤ R_B) := by
   classical
   let met := (InnerProductSpace.toDual ℝ T).toContinuousLinearEquiv
   have positive (t : T) (ht : t ≠ 0) : 0 < met t t := real_inner_self_pos.mpr ht
   obtain ⟨K,hK,assemble⟩ := ThirdBatch09.exists_actual_shape_map_jet_bound_of_normalized_row_bounds j
-  obtain ⟨fee,hfee,buy⟩ := exists_metricKernelProjection_field_jet_price
-    (W := V) (n := n) met positive R_B (K*R₀) N
-  refine ⟨fee,hfee,?_⟩
-  intro v Ω Z μ Δ cG G₀ F₀ E₀ G frame strength opened inside cap geo
-  let B := physicalMaterialShapeRow j μ G frame strength
+  refine ⟨K*R₀,mul_nonneg hK.le hR₀,?_⟩
+  intro v Ω Z μ Δ cG G₀ R_B F₀ E₀ G frame strength opened inside cap geo B
   let row (i : Fin k) := normalizedNormalShapeRow μ G (physicalShapeColumns frame strength i)
   have rowPaid (d : ℕ) (hd : 1 ≤ d) (hN : d ≤ N) (x : X) (hx : x ∈ Z) :
       (v:ℝ)^d * ‖iteratedFDeriv ℝ d B x‖ ≤ K*R₀ := by
@@ -99,7 +96,58 @@ theorem exists_physical_riesz_projection_price {T : Type*} [NormedAddCommGroup T
     apply ContinuousLinearMap.ext
     intro t
     exact metricRowRightInverse_rightInverse met positive (B x) (geo.onto x (inside hx)) t
-  exact (buy v Ω Z B opened inside geo.onto geo.rowSmooth rowPaid sectionPaid).budget.2
+  exact ⟨rowPaid,sectionPaid⟩
+
+/-- At the given physical width, positive derivatives of the actual shape rows
+and the sampled right inverse pay the projection for the constant Riesz metric. -/
+theorem exists_physical_riesz_projection_price {T : Type*} [NormedAddCommGroup T]
+    [InnerProductSpace ℝ T] [FiniteDimensional ℝ T] (j : T ≃ₗ[ℝ] SymmetricSquare X)
+    (N : ℕ) (R₀ R_B : ℝ) (hR₀ : 0 ≤ R₀) :
+    ∃ fee : ℝ, 0 ≤ fee ∧ ∀ (v : Pos) (Ω Z : Set X) (μ Δ cG G₀ F₀ E₀ : ℝ)
+      (G : X → Y) (frame : X → V →L[ℝ] Y) (strength : X → V →L[ℝ] V),
+      IsOpen Ω → Z ⊆ Ω → Δ ≤ 1 →
+      PhysicalSourceRowGeometry j μ G frame strength Ω Z v Δ N cG G₀ R₀ R_B F₀ E₀ →
+      WeightedJetBound N v Z (fun z ↦ metricKernelProjection
+        (InnerProductSpace.toDual ℝ T).toContinuousLinearEquiv
+        (physicalMaterialShapeRow j μ G frame strength z)) fee := by
+  let met := (InnerProductSpace.toDual ℝ T).toContinuousLinearEquiv
+  have positive (t : T) (ht : t ≠ 0) : 0 < met t t := real_inner_self_pos.mpr ht
+  obtain ⟨Mrow,_,material⟩ := exists_physical_material_row_jet_price (k := k) j N R₀ hR₀
+  obtain ⟨fee,hfee,buy⟩ := exists_metricKernelProjection_field_jet_price (W := V) (n := n) met positive R_B Mrow N
+  refine ⟨fee,hfee,?_⟩
+  intro v Ω Z μ Δ cG G₀ F₀ E₀ G frame strength opened inside cap geo
+  obtain ⟨rows,sections⟩ := material v Ω Z μ Δ cG G₀ R_B F₀ E₀ G frame strength opened inside cap geo
+  exact (buy v Ω Z (physicalMaterialShapeRow j μ G frame strength) opened inside
+    geo.onto geo.rowSmooth rows sections).budget.2
+
+/-- Buy one projection price for affine observations of a finite menu of
+physical metrics. The selected metric acts on the original material row. -/
+theorem exists_physical_metric_menu_projection_price {T H : Type*} [NormedAddCommGroup T]
+    [InnerProductSpace ℝ T] [FiniteDimensional ℝ T] [Fintype H]
+    (j : T ≃ₗ[ℝ] SymmetricSquare X) (N : ℕ) (R₀ R_B : ℝ) (hR₀ : 0 ≤ R₀)
+    (U K : H → Set X) (openU : ∀ h, IsOpen (U h)) (compact : ∀ h, IsCompact (K h))
+    (body : ∀ h, K h ⊆ U h) (met : H → X → T ≃L[ℝ] StrongDual ℝ T)
+    (smooth : ∀ h, ContDiffOn ℝ ∞ (fun x ↦ (met h x).toContinuousLinearMap) (U h))
+    (positive : ∀ h x, x ∈ U h → ∀ t : T, t ≠ 0 → 0 < met h x t t) :
+    ∃ fee : ℝ, 0 ≤ fee ∧ ∀ (h : H) (center : X) (s v : Pos) (Ω Z : Set X)
+      (chosen : X → T ≃L[ℝ] StrongDual ℝ T) (μ Δ cG G₀ F₀ E₀ : ℝ)
+      (G : X → Y) (frame : X → V →L[ℝ] Y) (strength : X → V →L[ℝ] V),
+      (v:ℝ)*(s:ℝ) ≤ 1 → IsOpen Ω → Z ⊆ Ω →
+      MapsTo (fun x ↦ center+(s:ℝ) • x) Ω (U h) →
+      MapsTo (fun x ↦ center+(s:ℝ) • x) Z (K h) →
+      EqOn (fun x ↦ (chosen x).toContinuousLinearMap)
+        (fun x ↦ (met h (center+(s:ℝ) • x)).toContinuousLinearMap) Ω →
+      Δ ≤ 1 → PhysicalSourceRowGeometry j μ G frame strength Ω Z v Δ N cG G₀ R₀ R_B F₀ E₀ →
+      WeightedJetBound N v Z (fun x ↦ metricKernelProjection (chosen x)
+        (physicalMaterialShapeRow j μ G frame strength x)) fee := by
+  obtain ⟨Mrow,_,material⟩ := exists_physical_material_row_jet_price (k := k) j N R₀ hR₀
+  obtain ⟨fee,hfee,buy⟩ := exists_compact_metric_menu_projection_jet_price
+    (W := V) R_B Mrow N U K openU compact body met smooth positive
+  refine ⟨fee,hfee,?_⟩
+  intro h center s v Ω Z chosen μ Δ cG G₀ F₀ E₀ G frame strength scale opened inside maps samples same cap geo
+  obtain ⟨rows,sections⟩ := material v Ω Z μ Δ cG G₀ R_B F₀ E₀ G frame strength opened inside cap geo
+  exact (buy h center s v Ω Z chosen (physicalMaterialShapeRow j μ G frame strength)
+    scale opened inside maps samples same geo.onto geo.rowSmooth rows sections).budget.2
 
 /-- The price for a fixed number of normal rows is chosen before the width,
 sampling set and chart of the physical mean are specified. -/
