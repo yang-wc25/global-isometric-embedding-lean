@@ -147,15 +147,18 @@ theorem PolynomialMark.cutSlot_joint (G : P → Data) (sg : PolynomialMarkSmooth
     (χ : X → ℝ) (hs : ContDiff ℝ ∞ χ) (coordinate : Fin n → X →L[ℝ] ℝ)
     (grade : J → ℕ) (multi : J → Fin n → ℕ) (ρ : P → ℝ) (hρ : ContDiff ℝ ∞ ρ) (u v : X) :
     ContDiff ℝ ∞ fun t : P × X ↦ (G t.1).cutSlot χ coordinate grade multi (ρ t.1) t.2 u v := by
+  unfold PolynomialMark.cutSlot
   let amp := fun imag (t : (ℝ × P) × X) ↦
     (G t.1.2).chartAmplitude χ coordinate grade multi true imag (ρ t.1.2) t.2
   have smooth (imag : Bool) : ContDiff ℝ ∞ (amp imag) :=
     (chartAmplitude_joint G sg χ hs coordinate grade multi ρ hρ imag).comp
+      (f := fun t : (ℝ × P) × X ↦ (t.1.2, t.2))
       ((contDiff_snd.comp contDiff_fst).prodMk contDiff_snd)
   have kernelSmooth := familyKernel_smooth (fun p ↦ (G p).frequency) (amp false) (amp true)
     u v sg.frequency (smooth false) (smooth true)
-  exact (sg.weight.comp contDiff_fst).mul (kernelSmooth.comp
-    (((sg.width.comp contDiff_fst).prodMk contDiff_fst).prodMk contDiff_snd))
+  have harg : ContDiff ℝ ∞ (fun t : P × X ↦ (((G t.1).width, t.1), t.2)) :=
+    (((sg.width.comp (contDiff_fst (𝕜 := ℝ))).prodMk (contDiff_fst (𝕜 := ℝ))).prodMk (contDiff_snd (𝕜 := ℝ)))
+  exact (sg.weight.comp (contDiff_fst (𝕜 := ℝ))).mul (kernelSmooth.comp harg)
 
 end SmoothSlots
 end GaussianPrimary
@@ -224,9 +227,10 @@ theorem extension_positive {d : ℝ} (hd : 0 < d) (x y : X) (θ : Ω)
   let r := P.radius y θ (d,x)
   let c := m.chartAmplitude P.cutoff P.coordinate P.grade P.multi
   have reg (imag : Bool) : ContDiff ℝ ∞ (c true imag r) := by
-    let G := P.mark y θ
-    exact (GaussianPrimary.chartAmplitude_joint G (P.coefficients y θ) P.cutoff P.cutoffSmooth
-      P.coordinate P.grade P.multi (P.radius y θ) (P.radiusSmooth y θ) imag).comp (contDiff_const.prodMk contDiff_id)
+    have h1 := GaussianPrimary.chartAmplitude_joint (P.mark y θ) (P.coefficients y θ) P.cutoff P.cutoffSmooth
+      P.coordinate P.grade P.multi (P.radius y θ) (P.radiusSmooth y θ) imag
+    have h2 : ContDiff ℝ ∞ (fun z : X ↦ ((d, x), z)) := (contDiff_const (c := (d, x))).prodMk contDiff_id
+    exact h1.comp h2
   have reads : (fun i : Fin n × Fin n ↦ m.cutSlot P.cutoff P.coordinate P.grade P.multi r y
         (nativeSlotBasis n i.1) (nativeSlotBasis n i.2)) =
       «D».nativeSlotMap (L.transport (L.physicalKernel x y θ d)) := by
@@ -279,9 +283,10 @@ theorem kernelCoefficient_center_smooth (j : ℕ) (y : X) (θ : Ω) :
     rw [equal,GlobalEmbedding.Offline.lineProfile_iteratedDeriv (P.extension_joint y θ) (0,x) t j (by simp) 0]
     all_goals simp
   have derivative : ContDiff ℝ ∞ (iteratedFDeriv ℝ j f) := (P.extension_joint y θ).iteratedFDeriv_right (by simp)
+  have hline : ContDiff ℝ ∞ (fun x : X ↦ (0, x)) := (contDiff_const (c := (0 : ℝ))).prodMk contDiff_id
   have evaluate : ContDiff ℝ ∞ (fun x : X ↦ iteratedFDeriv ℝ j f (0,x) (fun _ ↦ t)) :=
     (ContinuousMultilinearMap.apply ℝ (fun _ : Fin j ↦ ℝ × X) Cov (fun _ ↦ t)).contDiff.comp
-      (derivative.comp (contDiff_const.prodMk contDiff_id))
+      (derivative.comp hline)
   change ContDiff ℝ ∞ (fun x : X ↦ ((j.factorial : ℝ)⁻¹) • iteratedDeriv j (fun d ↦ f (d,x)) 0)
   simpa only [line] using evaluate.const_smul ((j.factorial : ℝ)⁻¹)
 
@@ -333,7 +338,7 @@ theorem kernelCoefficient_slots (j : ℕ) (x y : X) (θ : Ω) :
       P.coordinate P.grade P.multi (P.radius y θ) (P.radiusSmooth y θ)
       (nativeSlotBasis n i.1) (nativeSlotBasis n i.2)).comp
         ((contDiff_id.prodMk contDiff_const).prodMk contDiff_const)
-  have linear {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] (B : Slots →L[ℝ] Z) :
+  have linear {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z] (B : Slots →L[ℝ] Z) :
       iteratedDeriv j (fun d ↦ B (g d)) 0 = B (iteratedDeriv j g 0) := by
     change iteratedFDeriv ℝ j (B ∘ g) 0 (fun _ ↦ (1:ℝ)) = _
     rw [B.iteratedFDeriv_comp_left sg.contDiffAt (by simp)] <;> rfl
