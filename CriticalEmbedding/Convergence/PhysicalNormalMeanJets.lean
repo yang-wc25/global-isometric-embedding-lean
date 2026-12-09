@@ -179,6 +179,91 @@ theorem placed_native_velocity {J : ℕ} {v : Pos} (cost : SourcePrices D J v) (
   rw [(((same z hz).fderiv (𝕜 := ℝ)).iteratedFDeriv ℝ t).eq_of_nhds]
   exact old.2.2 t ht z hz
 
+/-- Keep the part of the stress covector read by the row, on the same chart
+and compact support as the original forcing. -/
+def rowPartChart : NormalMeanChart S k F e σ :=
+  { D with
+    forcing := fun z ↦ D.forcing z - (D.forcing z).comp (metricKernelProjection (D.metric z) (D.row z))
+    forcingSmooth := D.forcingSmooth.sub (D.forcingSmooth.clm_comp
+      (contDiffOn_metricKernelProjection D.metric D.row D.metricSmooth D.rowSmooth D.positive D.onto))
+    vanishes := fun z hz off ↦ by simp [D.vanishes z hz off] }
+
+theorem rowPartChart_annihilates {z : X} (s : S) (hs : s ∈ (D.row z).ker) :
+    (rowPartChart D).forcing z s = 0 := by
+  change D.forcing z s - D.forcing z (metricKernelProjection (D.metric z) (D.row z) s) = 0
+  rw [metricKernelProjection_of_mem _ _ _ hs,sub_self]
+
+theorem rowPartChart_position (z : X) (hz : z ∈ D.domain) :
+    (rowPartChart D).position z = D.position z := by
+  let R := metricRowRightInverse (D.metric z) (D.row z)
+  have fixed (v : V) : metricKernelProjection (D.metric z) (D.row z) (R v) = 0 := by
+    change R v - R (D.row z (R v)) = 0
+    rw [metricRowRightInverse_rightInverse (D.metric z) (D.positive z hz) (D.row z) (D.onto z hz) v,sub_self]
+  have coeff : metricRowCoefficient (D.metric z) (D.row z) ((rowPartChart D).forcing z) =
+      metricRowCoefficient (D.metric z) (D.row z) (D.forcing z) := by
+    ext v
+    change D.forcing z (R v) - D.forcing z (metricKernelProjection (D.metric z) (D.row z) (R v)) = D.forcing z (R v)
+    rw [fixed,map_zero,sub_zero]
+  exact congrArg (fun c : StrongDual ℝ V ↦ D.frame z ((InnerProductSpace.toDual ℝ V).symm ((-1/2:ℝ) • c))) coeff
+
+/-- The original covector and the metric kernel projection need derivative
+prices only on the original compact support. Their composition gives the
+signed row-space forcing on the whole solving domain. -/
+theorem rowPart_signedForm_jets {N : ℕ} {v : Pos} {A B : ℝ}
+    (source : WeightedJetBound N v D.support D.forcing A)
+    (projection : WeightedJetBound N v D.support (fun z ↦ metricKernelProjection (D.metric z) (D.row z)) B) :
+    WeightedJetBound N v D.domain (signedForm (rowPartChart D))
+      (‖normalMeanStressReader D.stress‖*(A+2^N*A*B)) := by
+  let kernelProjection := fun z ↦ metricKernelProjection (D.metric z) (D.row z)
+  have projectionSmooth : ContDiffOn ℝ ∞ kernelProjection D.domain :=
+    contDiffOn_metricKernelProjection D.metric D.row D.metricSmooth D.rowSmooth D.positive D.onto
+  have fJet : ForcingJet N v D.domain D.support D.forcing A :=
+    ⟨D.forcingSmooth,D.forcingSmooth.of_le (by simp),source⟩
+  have pJet : ForcingJet N v D.domain D.support kernelProjection B :=
+    ⟨projectionSmooth,projectionSmooth.of_le (by simp),projection⟩
+  have composite := ForcingJet.bilinear D.openDomain D.buffered (ContinuousLinearMap.compL ℝ S S ℝ)
+    (ContinuousLinearMap.norm_compL_le ℝ S S ℝ) fJet pJet
+  have signed : ForcingJet N v D.domain D.support (signedForm (rowPartChart D))
+      (‖normalMeanStressReader D.stress‖*(A+2^N*A*B)) :=
+    ForcingJet.neg D.openDomain D.buffered (ForcingJet.linear D.openDomain D.buffered
+      (normalMeanStressReader D.stress) (ForcingJet.sub D.openDomain D.buffered fJet composite))
+  refine ⟨signed.budget.2.1,?_⟩
+  intro t ht z hz
+  by_cases hit : z ∈ D.support
+  · exact signed.budget.2.2 t ht z hit
+  · have zero : signedForm (rowPartChart D) =ᶠ[𝓝 z] (0 : X → Form) := by
+      filter_upwards [D.openDomain.mem_nhds hz,D.compact.isClosed.isOpen_compl.mem_nhds hit] with y hy off
+      change -(normalMeanStressReader D.stress ((rowPartChart D).forcing y)) = 0
+      rw [(rowPartChart D).vanishes y hy off,map_zero,neg_zero]
+    rw [(zero.iteratedFDeriv ℝ t).eq_of_nhds]
+    exact ((ForcingJet.zero (n := n) (V := Form) (N := N) (ell := v) (U := D.domain)
+      (Z := D.domain)).budget.2.2 t ht z hz).trans signed.budget.2.1
+
+/-- Pay the velocity of the already placed field even when its original
+forcing has a nonzero component on the true kernel. -/
+theorem placed_rowPart_native_velocity {J : ℕ} {v : Pos} {upper lower frame A B : ℝ}
+    (row : Fin k → ℝ) (positive : 0 < lower)
+    (guard : ∀ z ∈ D.domain, entry z ∈ FirstJetClass.firstJets upper lower)
+    (rows : ∀ i, WeightedJetBound (J+1) v D.domain (normalizedNormalShapeRow σ Fc (cols i)) (row i))
+    (columns : JetBudget (J+1) v D.domain D.domain D.frame frame)
+    (source : WeightedJetBound (J+1) v D.support D.forcing A)
+    (projection : WeightedJetBound (J+1) v D.support (fun z ↦ metricKernelProjection (D.metric z) (D.row z)) B)
+    (P : QuarticMeanField n M)
+    (germ : ∀ z ∈ D.domain, P.field ∘ (e.symm : X → M) =ᶠ[𝓝 z] D.position) :
+    let fee := ‖normalMeanStressReader D.stress‖*(A+2^(J+1)*A*B)
+    ForcingJet J v D.domain D.domain (fderiv ℝ (P.field ∘ (e.symm : X → M)))
+      ((2^(J+1)*(2^(J+1)*frame*1)*halfCoefficientJetBudget (J+1) lower
+        (‖bilinearEntries n‖*∑ i,row i) (‖bilinearEntries n‖*fee))/(v:ℝ)) := by
+  intro fee
+  let C := rowPartChart D
+  let cost : SourcePrices C J v :=
+    { upper := upper, lower := lower, forcing := fee, frame := frame, row := row, positive := positive,
+      classBound := guard, rowJets := rows, frameJets := columns,
+      forcingJets := rowPart_signedForm_jets D source projection }
+  apply placed_native_velocity C cost P (fun z _ s hs ↦ rowPartChart_annihilates D (z := z) s hs)
+  intro z hz
+  exact (germ z hz).trans ((D.openDomain.mem_nhds hz).mono fun y hy ↦ (rowPartChart_position D y hy).symm)
+
 end RealizedNormalMean
 
 section Material
@@ -468,6 +553,11 @@ theorem materialGridMeanJets_of_normalSources (i : Fin 3) {count : ℕ} (means :
     simp only [p,normalMeanOccupiedPrice,if_neg hit,zero_div,le_rfl]
 
 end Grid
+
+#print axioms RealizedNormalMean.rowPartChart_annihilates
+#print axioms RealizedNormalMean.rowPartChart_position
+#print axioms RealizedNormalMean.rowPart_signedForm_jets
+#print axioms RealizedNormalMean.placed_rowPart_native_velocity
 
 end CriticalEmbedding.Convergence
 end
