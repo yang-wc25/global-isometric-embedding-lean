@@ -1,0 +1,68 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-1796779680711",
+  "timestamp_utc": "2026-12-09T01:30:40Z",
+  "commit_sha": "a51b5a3ff2e9f1d2eb5971f95ef1c7c98f68e541",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 30,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeBasicStressRank",
+    "CriticalEmbedding.Coefficients.InstalledMixedAngularRank"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.nativeBasicRankAt_of_solve",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeDirectionalHeldWindow.withBasicRanks",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeInventory.elect_basic_rank_directions",
+    "CriticalEmbedding.Coefficients.FlagStarRows.mixedOnFrame_of_span",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeExactHeldWindow.mixed_angular_frame",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeInventory.elect_mixed_angular"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeBasicStressRank.lean": {
+      "bytes": 25334,
+      "git_blob_sha": "dfc1df78280a92ea2eb6bf665d37a70052d49c74"
+    },
+    "CriticalEmbedding/Coefficients/InstalledMixedAngularRank.lean": {
+      "bytes": 13150,
+      "git_blob_sha": "e8ef793548eb85a344e931ee132af4725034c570"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeBasicStressRank CriticalEmbedding.Coefficients.InstalledMixedAngularRank",
+      "exit_code": 1,
+      "duration_sec": 147.48,
+      "output_bytes": 842615
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 61,
+      "git_blob_sha": "be4175093db687aba9133592a342e98e807ad2e1"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 174.58
+}
