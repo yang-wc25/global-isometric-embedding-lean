@@ -1,6 +1,7 @@
 import CriticalEmbedding.Coefficients.NativeLinkedThomComparison
 import CriticalEmbedding.Coefficients.FullEnergyRelativeAugmentation
 import CriticalEmbedding.Coefficients.ElectedThomTotalComparison
+import CriticalEmbedding.Coefficients.NativeGoodPathHurewicz
 
 /-! The same geometric normal classes give the two total Thom
 isomorphisms. The full-room orientation and the linked small rooms are
@@ -40,27 +41,28 @@ local notation "I₀" => 𝓘(ℝ,E₀)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I₀ M)
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
-local notation "Freq" => Frequency (n/20)
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare E₀))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
 
-variable (D : NativeInventory I₀ M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  (ε : ℝ) {lo hi : ℝ} {f : M → Amb} (x : M) (s : Icc lo hi) {J : Type} [Fintype J] (c : J → Freq →₀ ℂ)
+  (ε : ℝ) {lo hi : ℝ} {f : M → ReferenceAmbient n} (x : M) (s : Icc lo hi) {J : Type} [Fintype J]
+  (c : J → Frequency (n/20) →₀ ℂ)
 
 local notation "Nrm" => normalSpace (I := I₀) f
-local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "K" => (fun a : Angles => (Hold (x,a,s)).ker)
-local notation "Rows" => (fun _ : Angles => originalMaskedOptional D raw z sf ds x)
+local notation "Hold" => originalIntegerHeld (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
+local notation "K" => (fun a : Torus (n/20) => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,a,s))))
+local notation "Rows" => (fun _ : Torus (n/20) => originalMaskedOptional (I := I₀) D raw z sf ds x)
 
 local notation "Ang" => (Fin (n/20) → ℝ)
 local notation "Host" => HeldChartMark E₀ (n/20)
 local notation "Y₀" => StressCoordinateModel n
 local notation "Fr" => (Fin (2*n-1) → Host → Y₀)
-local notation "Pol" => (J → Old x →L[ℝ] Nrm x)
+local notation "Pol" => (J → VectorBundleCore.Fiber (stressBundleCore I₀ M) x →L[ℝ] normalSpace (I := I₀) f x)
 local notation "FC" => (Fin (2*n-1) → ℝ)
 local notation "axis" => fundedTorusAxis n
 local notation "layout" => CoupledQuint.measuring pos D.name
@@ -68,7 +70,7 @@ local notation "layout" => CoupledQuint.measuring pos D.name
 local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
 local notation "Sols" => solvedScalarFamily layout ds base ε
 
-variable (b : Module.Basis (Fin n) ℝ E₀)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 
 local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
@@ -86,7 +88,8 @@ local notation "good" a => {p : EnergyTangentProduct (a : Sphere).val × Pol |
   ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (a : Sphere).val p.1) p.2 α)}
 local notation "except" => exceptionalOriginalSet D raw z m ρ sf θ d ds δ C code ε x s c R (ContinuousLinearMap.id ℝ Pol)
 local notation "remaining" => ({q : Sphere×Pol | (q.1.val,q.2)∉except} : Set (Sphere×Pol))
-local notation "ambientGood" => prescribedEnergyGood D raw z m ρ sf θ d ds δ C code ε x s c R (ContinuousLinearMap.id ℝ Pol)
+local notation "ambientGood" => prescribedEnergyGood (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
 local notation "trueGood" => ((Subtype.val : remaining → Sphere×Pol) ⁻¹' ambientGood)
 local notation "hemi" a => (energyProductHemisphere R hR a).prod (OpenPartialHomeomorph.refl Pol)
 local notation "atMark" => fullEnergyMarkedRoot D raw z m ρ sf θ d ds δ C code ε x s c
@@ -99,18 +102,22 @@ local notation "Orientation" => markOrientation z.oldRows K (Fin mDim) (Fin cDim
 
 variable (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
   (hs : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
-  (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
+  (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
   (hn : 100≤n) (inj : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (η : ℝ)
-  (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε η)
+  (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε η)
 
-local notation "full" => NativeOptionalFramesOn.mark_orientation_atlas x D raw z m ρ sf θ d ds b metric
-  lo hi ε δ C code s hn inj η frames hf hs
+local notation "full" => NativeOptionalFramesOn.mark_orientation_atlas (M := M) (n := n) (pos := pos)
+  (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) (code := code)
+  x D raw z m ρ sf θ d ds b metric ε δ C s hn inj η frames hf hs
 
 open FlagStarRows.ClosedIncidence DiscriminantCostalkTransport NormalGermChainCarriers
   ResidualHomologyPatch SignedNormalChainComparison OriginalNormalProductComparison
 open CategoryTheory MarkedSliceProduct
 local notation "smallBad" => ({v : Sphere | (v.val,(0 : Pol))∈except} : Set Sphere)
-local notation "smallG" => prescribedSmallGood D raw z m ρ sf θ d ds δ C code ε x s c R
+local notation "smallG" => prescribedSmallGood (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
 local notation "smallGood" => ((Subtype.val : smallBadᶜ → Sphere) ⁻¹' smallG)
 local notation "smallDisc" => ((smallGood)ᶜ : Set smallBadᶜ)
 open MarkedRectangleRestrictions MatchedNormalCarriers NormalSlicePatches
@@ -230,7 +237,7 @@ theorem small_total_isIso (k : ℕ) : IsIso (HomologicalComplex.homologyMap smMa
     RelativeCarrierResolution.fillsBelow_of_localGroups smallGood roomS cDim
       (linked_small_room_off_below D raw z m ρ sf θ d ds δ C code ε x s c b R hR hf hs metric hn inj η frames P₀)
   exact NestedThomTargetLifts.elected_evaluation_isIso τ smallGood ls roundS freeS entryS edges offS
-    (fun l j => linked_small_room_chain_isIso D raw z m ρ sf θ d ds δ C code ε x s c b R
+    (fun l j => linked_small_room_chain_isIso (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
       hR hf hs metric hn inj η frames P₀ S l j) openG
     (linked_target_lower D raw z m ρ sf θ d ds δ C code ε x s c b R hR hf hs metric hn inj η frames P₀) below k
 
@@ -239,7 +246,7 @@ local normal product is the very operator used by the linked square. -/
 theorem large_total_isIso (k : ℕ) : IsIso (HomologicalComplex.homologyMap lgMap k) := by
   exact NestedThomTargetLifts.elected_evaluation_isIso υ trueGood fullN
     (fullFlip_squared full μ) (fullFlip_free full μ) ent₂ rs₂ off₂
-    (fun i j => fullRoomOperator_chain_isIso D raw z m ρ sf θ d ds δ C code ε x s c b R
+    (fun i j => fullRoomOperator_chain_isIso (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
       hR hf hs metric hn inj η frames P₀ S i j)
     (fullEnergyRelative_open D raw z m ρ sf θ d ds δ C code ε x s c b R hR hf hs metric inj η frames)
     (fullEnergyRelative_lower D raw z m ρ sf θ d ds δ C code ε x s c b R hR hf hs metric hn inj η frames P₀)
@@ -253,42 +260,49 @@ open HomologicalComplex ColorCarrier.RelativeDisks
 range consumed by the native good-pair sequence. No local product,
 comparison map or orientation choice is an additional input. -/
 theorem original_retained_shifted_thom
-    (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
+    (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
     (hn : 100≤n) (inj : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (κ : ℝ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
     (k : ℕ) (bound : k≤n/20+1) :
-    IsIso ((integral (cDim+k)).map
-      (retainedSubsetPairArrow D raw z m ρ sf θ d ds δ C code ε x s c R)) := by
-  obtain ⟨P₀,⟨S⟩⟩ := exists_fullRoomOrientation D raw z m ρ sf θ d ds δ C code ε x s c b R
+    IsIso ((integral (cDim+k)).map (retainedSubsetPairArrow (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R)) := by
+  obtain ⟨P₀,⟨S⟩⟩ := exists_fullRoomOrientation (f := f) (lo := lo) (hi := hi) (code := code)
+    D raw z m ρ sf θ d ds δ C ε x s c b R
     hR hf hsol metric hn inj κ frames
-  exact MatchedEnergyRoom.retained_from_total_evaluations D raw z m ρ sf θ d ds δ C code ε x s c b R
+  exact MatchedEnergyRoom.retained_from_total_evaluations (f := f) (lo := lo) (hi := hi) (code := code)
+    D raw z m ρ sf θ d ds δ C ε x s c b R
     hR hf hsol metric hn inj κ frames P₀ S k bound
-    (GlobalThom.small_total_isIso D raw z m ρ sf θ d ds δ C code ε x s c b R
+    (GlobalThom.small_total_isIso (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
       hR hf hsol metric hn inj κ frames P₀ S k)
-    (GlobalThom.large_total_isIso D raw z m ρ sf θ d ds δ C code ε x s c b R
+    (GlobalThom.large_total_isIso (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
       hR hf hsol metric hn inj κ frames P₀ S k)
 
 /-- In every required native degree the same zero-polynomial pair map
 is an integral homology isomorphism. The lower degrees use the original
 subcritical vanishing and the others use the proved Thom comparison. -/
 theorem original_native_good_pair_isIso
-    (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
+    (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
     (hn : 100≤n) (inj : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (κ : ℝ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
     (k : ℕ) (low : 2≤k) (high : k≤n+2) :
-    IsIso ((integral k).map (nativeGoodPairArrow D raw z m ρ sf θ d ds δ C code ε x s c R)) := by
+    IsIso ((integral k).map (nativeGoodPairArrow (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R)) := by
   by_cases small : k<cDim
-  · exact (native_subcritical_relative D raw z m ρ sf θ d ds δ C code ε x s c b R
+  · exact (native_subcritical_relative (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
       metric hn inj κ frames hR hf hsol k small).2.2
-  · apply native_good_pair_of_retained_subset D raw z m ρ sf θ d ds δ C code ε x s c R k
+  · apply native_good_pair_of_retained_subset (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R k
     have divBound : n/20≤n := Nat.div_le_self n 20
     have offset : k-cDim≤n/20+1 := by omega
     have restored : cDim+(k-cDim)=k := by omega
-    have h := original_retained_shifted_thom D raw z m ρ sf θ d ds δ C code ε x s c b R
+    have h := original_retained_shifted_thom (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
       metric hn inj κ frames hR hf hsol (k-cDim) offset
     simpa only [restored] using h
 
@@ -297,17 +311,21 @@ local notation "ZeroGood" => ({v : ambientGood | v.val.2=0})
 /-- The original good zero slice has the required relative disk
 contractions, and every endpoint has the same path-fiber sphere range. -/
 theorem original_good_path_spheres
-    (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
+    (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
     (hn : 100≤n) (inj : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (κ : ℝ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols) :
     RelativeDiskContractions (n+1) ZeroGood ∧
       ∀ endpoint : ambientGood,SphereNullhomotopies (n+1) (PathFiber ZeroGood endpoint) := by
-  exact original_good_path_spheres_of_shifted_thom D raw z m ρ sf θ d ds δ C code ε x s c b R
-    metric hn inj κ frames hR hf hsol
-    (original_retained_shifted_thom D raw z m ρ sf θ d ds δ C code ε x s c b R
-      metric hn inj κ frames hR hf hsol)
+  exact original_good_path_spheres_of_comparison (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (f := f) (code := code)
+    D raw z m ρ sf θ d ds δ C ε x s c b R metric hn inj κ frames hR hf hsol
+    (original_native_good_pair_isIso (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code)
+      D raw z m ρ sf θ d ds δ C ε x s c b R metric hn inj κ frames hR hf hsol)
 
 #print axioms GlobalThom.small_total_isIso
 #print axioms GlobalThom.large_total_isIso
@@ -315,3 +333,4 @@ theorem original_good_path_spheres
 #print axioms original_native_good_pair_isIso
 #print axioms original_good_path_spheres
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
+

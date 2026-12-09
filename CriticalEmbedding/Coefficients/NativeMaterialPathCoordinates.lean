@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeGoodPathHurewicz
 import CriticalEmbedding.Coefficients.NativeGenuinePathSection
+import CriticalEmbedding.Coefficients.NativeGlobalThom
 
 /-! # The original path fiber in ambient probe coordinates
 
@@ -117,48 +118,56 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+  (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
-  (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+  {lo hi : ℝ} {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
 local notation "G" => (Probe D.atlas → ℝ)
 local notation "EC" => EnergyColumnSpace Amb
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
+local notation "Hold" => originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
 local notation "KP" => kernelProbe D raw z m ρ θ d ds δ C code ε g
-local notation "Proj" => heldProjection D raw z m ρ θ d ds δ C code ε g
+local notation "Proj" => heldProjection (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε g
 local notation "sol" => terminalSolvedScalars D raw z m ρ θ ds ε
 local notation "Read" => ambientRead D raw z sf ds
-local notation "Endp" ε' => UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+local notation "Endp" ε':max => UniformEndpoint (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) (f := f) b D raw z sf ds seed m ρ θ d δ C ε'
 
-variable (e : Endp ε) (λ₀ : ℝ) (R : OldLine n → Slo → ℝ) (hR : ∀ i y,0<R i y)
+variable (e : GlobalPolynomialEndpoint.UniformEndpoint (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (code := code) (f := f) b D raw z sf ds seed m ρ θ d δ C ε)
+  («λ₀» : ℝ) (R : OldLine n → M × Icc lo hi → ℝ) (hR : ∀ i y,0<R i y)
 
 local notation "Ept" => materialEndpoint (b := b) (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ)
   (sf := sf) (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code)
-  (seed := seed) (e := e) (λ₀ := λ₀) R hR
+  (lo := lo) (hi := hi) (f := f) (seed := seed) (e := e) («λ₀» := «λ₀») R hR
 local notation "Pol" => (e.samples → G →L[ℝ] Amb)
 local notation "Vary" => Variables (OldLine n) EC Pol
 local notation "Point" => (Slo × Vary) × unitInterval
-local notation "Good" => materialGood D raw z m ρ sf θ d ds ε δ C code (f := f) e.fourier
+local notation "Good" => materialGood (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) (f := f) D raw z m ρ sf θ d ds ε δ C e.fourier
 
-local notation "TruePath" y => {p : C(unitInterval,Arr × Pol) // (Ept y).Genuine (Good y) p}
-local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
+local notation "TruePath" y:max => {p : C(unitInterval,Arr × Pol) // (Ept y).Genuine (Good y) p}
+local notation "IS" => (𝓘(ℝ,CriticalEmbedding.E n)).prod 𝓘(ℝ,ℝ)
 
-local notation "NF" y => EnergyColumnSpace (Nrm (y : Slo).1)
-local notation "NP" y => (e.samples → Old (y : Slo).1 →L[ℝ] Nrm y.1)
-local notation "Intr" y => ((OldLine n → NF y) × NP y)
-local notation "Sect" y => ((Ept y).goodSpace (Good y))
-local notation "IntGood" y => prescribedEnergyGood D raw z m ρ sf θ d ds δ C code ε (y : Slo).1 y.2
+local notation "NF" y:max => EnergyColumnSpace (Nrm (y : Slo).1)
+local notation "NP" y:max => (e.samples → Old (y : Slo).1 →L[ℝ] Nrm y.1)
+local notation "Intr" y:max => ((OldLine n → NF y) × NP y)
+local notation "Sect" y:max => ((Ept y).goodSpace (Good y))
+local notation "IntGood" y:max => prescribedEnergyGood (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) D raw z m ρ sf θ d ds δ C code ε (y : Slo).1 y.2
   e.fourier (fun i => R i y) (ContinuousLinearMap.id ℝ (NP y))
-local notation "Pair" y => nativeGoodPairArrow D raw z m ρ sf θ d ds δ C code ε (y : Slo).1 y.2 e.fourier (fun i => R i y)
+local notation "Pair" y:max => nativeGoodPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) D raw z m ρ sf θ d ds δ C code ε (y : Slo).1 y.2 e.fourier (fun i => R i y)
 
-variable {b D raw z m ρ sf θ d ds ε δ C code seed g e λ₀ R hR}
+variable {b D raw z m ρ sf θ d ds ε δ C code seed g e «λ₀» R hR}
 
 private def liftState (y : Slo) : C(Intr y, Arr × Pol) where
   toFun p := (fun i => changeColumns (Nrm y.1).subtypeL (p.1 i),fun j => liftPoly D y.1 (p.2 j))
@@ -175,8 +184,8 @@ private def readState (y : Slo) : C(Arr × Pol, Intr y) where
         ((p.2 j).comp (originalProbes D.atlas y.1)))
       exact continuous_const.clm_comp (((continuous_apply j).comp continuous_snd).clm_comp continuous_const)))
 
-local notation "liftY" y => liftState (D := D) (f := f) (e := e) y
-local notation "readY" y => readState (D := D) (f := f) (e := e) y
+local notation "liftY" y:max => liftState (D := D) (f := f) (e := e) y
+local notation "readY" y:max => readState (D := D) (f := f) (e := e) y
 
 private theorem read_lift (y : Slo) (p : Intr y) : readY y (liftY y p)=p := by
   apply Prod.ext
@@ -194,7 +203,7 @@ private theorem lift_read (y : Slo) (p : Sect y) : liftY y (readY y p.val)=p.val
 private theorem liftedGood_iff (y : Slo) (p : Intr y) :
     liftY y p ∈ Good y ↔
       (∀ i,3≤Module.finrank ℝ ((energyColumnEquiv (V := Nrm y.1)).symm (p.1 i)).range) ∧
-      ∀ k,Surjective (fullEnergyCompression D raw z m ρ sf θ d ds δ C code ε y.1 y.2 e.fourier p.1 p.2 k) := by
+      ∀ k,Surjective (fullEnergyCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) D raw z m ρ sf θ d ds δ C code ε y.1 y.2 e.fourier p.1 p.2 k) := by
   have B (i) : ((Nrm y.1).orthogonalProjectionOnto.comp (energyColumnOperator ((liftY y p).1 i))).toLinearMap =
       energyColumnEquiv.symm (p.1 i) := by
     have eq := congrArg (fun a : EnergyColumnSpace (Nrm y.1) => (energyColumnOperator a).toLinearMap)
@@ -203,7 +212,8 @@ private theorem liftedGood_iff (y : Slo) (p : Intr y) :
     exact eq
   have U : (fun j => compressPoly D y.1 ((liftY y p).2 j))=p.2 := funext fun j => compress_liftPoly D y.1 (p.2 j)
   change ((∀ i,3≤Module.finrank ℝ ((energyColumnEquiv (V := Amb)).symm (changeColumns (Nrm y.1).subtypeL (p.1 i))).range) ∧
-    ∀ k,Surjective (indexedOperator D raw z sf ds m ρ θ d δ C code ε e.fourier y.1 y.2
+    ∀ k,Surjective (indexedOperator (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (f := f)
+      (code := code) D raw z sf ds m ρ θ d δ C ε e.fourier y.1 y.2
       (fun i => ((Nrm y.1).orthogonalProjectionOnto.comp (energyColumnOperator ((liftY y p).1 i))).toLinearMap)
       (fun j => compressPoly D y.1 ((liftY y p).2 j)) k)) ↔ _
   simp_rw [normal_column_rank,B,U]
@@ -214,13 +224,13 @@ The first coordinates preserve the Hilbert norms of all four-column arrays. -/
 def materialGoodCoordinates (y : Slo) : Sect y ≃ₜ IntGood y := by
   let r (p : Sect y) := readY y p.val
   have radius (p : Sect y) (i) : ‖(r p).1 i‖=R i y := by
-    have restore := congrArg (fun z : Arr × Pol => z.1 i) (lift_read (e := e) (R := R) (hR := hR) (λ₀ := λ₀) y p)
+    have restore := congrArg (fun z : Arr × Pol => z.1 i) (lift_read (e := e) (R := R) (hR := hR) («λ₀» := «λ₀») y p)
     exact (normal_column_norm (Nrm y.1) ((r p).1 i)).symm.trans ((congrArg norm restore).trans (p.property.1 i).2)
   let forget (q : IntGood y) : Intr y := (q.val.1.val,q.val.2)
   refine {toFun := fun p => ⟨(⟨(r p).1,radius p⟩,(r p).2),?_⟩,
     invFun := fun q => ⟨liftY y (forget q),?_⟩,
     left_inv := ?_,right_inv := ?_,continuous_toFun := ?_,continuous_invFun := ?_}
-  · exact (liftedGood_iff (e := e) y (r p)).mp ((lift_read (e := e) (λ₀ := λ₀) (R := R) (hR := hR) y p).symm ▸ p.property.2.2)
+  · exact (liftedGood_iff (e := e) y (r p)).mp ((lift_read (e := e) («λ₀» := «λ₀») (R := R) (hR := hR) y p).symm ▸ p.property.2.2)
   · let u := forget q
     refine ⟨fun i => ⟨?_,(normal_column_norm (Nrm y.1) (u.1 i)).trans (q.val.1.property i)⟩,?_,?_⟩
     · change projectColumns (Nrm y.1).starProjection (changeColumns (Nrm y.1).subtypeL (u.1 i))=_
@@ -230,7 +240,7 @@ def materialGoodCoordinates (y : Slo) : Sect y ≃ₜ IntGood y := by
       rw [compress_liftPoly]
     · exact (liftedGood_iff (e := e) y u).mpr q.property
   · intro p
-    exact Subtype.ext (lift_read (e := e) (λ₀ := λ₀) (R := R) (hR := hR) y p)
+    exact Subtype.ext (lift_read (e := e) («λ₀» := «λ₀») (R := R) (hR := hR) y p)
   · intro q
     have inv := read_lift (e := e) y (forget q)
     exact Subtype.ext (Prod.ext (Subtype.ext (congrArg Prod.fst inv)) (congrArg Prod.snd inv))
@@ -241,7 +251,7 @@ def materialGoodCoordinates (y : Slo) : Sect y ≃ₜ IntGood y := by
     exact (liftY y).continuous.comp (((continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val))).prodMk
       (continuous_snd.comp continuous_subtype_val))
 
-local notation "Ecoord" y => materialGoodCoordinates (e := e) (R := R) (hR := hR) (λ₀ := λ₀) y
+local notation "Ecoord" y:max => materialGoodCoordinates (e := e) (R := R) (hR := hR) («λ₀» := «λ₀») y
 
 /-- On the literal zero-polynomial locus both presentations use the same
 zero. No angular or polynomial evaluation has been discarded. -/
@@ -249,7 +259,7 @@ theorem materialGoodCoordinates_zero (y : Slo) (p : Sect y) :
     (Ecoord y p).val.2=0 ↔ p.val.2=0 := by
   constructor
   · intro small
-    have restore := congrArg Prod.snd (lift_read (e := e) (λ₀ := λ₀) (R := R) (hR := hR) y p)
+    have restore := congrArg Prod.snd (lift_read (e := e) («λ₀» := «λ₀») (R := R) (hR := hR) y p)
     change (fun j => liftPoly D y.1 ((Ecoord y p).val.2 j))=p.val.2 at restore
     rw [small] at restore
     exact restore.symm.trans (by funext j; ext v; simp [liftPoly])
@@ -269,14 +279,15 @@ theorem material_genuine_spheres_of_comparison (y : Slo) (paid : ((Ept y).value,
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hsol : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ sol)
     (compare : ∀ k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map (Pair y))) :
     SphereNullhomotopies (n+1) (TruePath y) := by
-  have rel := (original_good_path_spheres_of_comparison D raw z m ρ sf θ d ds δ C code ε y.1 y.2 e.fourier b
+  have rel := (original_good_path_spheres_of_comparison (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (f := f) D raw z m ρ sf θ d ds δ C code ε y.1 y.2 e.fourier b
     (fun i => R i y) g hn inj κ frames (fun i => hR i y) hf hsol compare).1
   let iso := Ecoord y
   apply Endpoint.genuine_spheres_of_relative_disks (Ept y) (Good y) paid
   exact relative_via_coordinates iso.toContinuousMap iso.symm.toContinuousMap iso.symm_apply_apply
     ((Ept y).smallSpace (Good y)) {w : IntGood y | w.val.2=0}
-    (fun p hp => (materialGoodCoordinates_zero (e := e) (λ₀ := λ₀) (R := R) (hR := hR) y p).mpr hp)
-    (fun w hw => (materialGoodCoordinates_zero (e := e) (λ₀ := λ₀) (R := R) (hR := hR) y (iso.symm w)).mp (by
+    (fun p hp => (materialGoodCoordinates_zero (e := e) («λ₀» := «λ₀») (R := R) (hR := hR) y p).mpr hp)
+    (fun w hw => (materialGoodCoordinates_zero (e := e) («λ₀» := «λ₀») (R := R) (hR := hR) y (iso.symm w)).mp (by
       change (iso (iso.symm w)).val.2=0
       rw [iso.apply_symm_apply]; exact hw))
     (n+1) rel
@@ -294,14 +305,16 @@ theorem elect_smooth_from_original_comparison (ord : lo≤hi) (hn : 100≤n)
       ∀ radius : OldLine n → M×ℝ → ℝ,(∀ i,ContMDiff IS 𝓘(ℝ,ℝ) ∞ (radius i)) →
         (∀ i (y : Slo),0<radius i (y.1,y.2.val)) →
         (∀ (y : Slo) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-          (nativeGoodPairArrow D raw z m ρ sf θ d ds δ C code ε' y.1 y.2 E.fourier (fun i => radius i (y.1,y.2.val))))) →
+          (nativeGoodPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) D raw z m ρ sf θ d ds δ C code ε' y.1 y.2 E.fourier (fun i => radius i (y.1,y.2.val))))) →
         ∃ (V : Set (M×ℝ)) (B : M×ℝ → Arr) (L : ℝ),IsOpen V ∧ (univ : Set M) ×ˢ Icc lo hi ⊆ V ∧
           0<L ∧ ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V ∧
           (∀ y∈V,∀ i,(∀ v,energyColumnOperator (B y i) v∈Nrm y.1) ∧ ‖B y i‖=radius i y) ∧
           (∀ y : Slo,allFourRankThree (B (y.1,y.2.val))) ∧
           (∀ (k : Marks) (v : Nrm k.1),∃ t : G,‖t‖≤L*‖v‖ ∧
-            ∃ Q : (originalIntegerHeld D raw z m ρ θ d ds δ C code ε' k).ker,
-            (Q : Old k.1)=heldProjection D raw z m ρ θ d ds δ C code ε' g k (ProbeRetraction.original D k.1 t) ∧
+            ∃ Q : (originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+              (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε' k).ker,
+            (Q : Old k.1)=heldProjection (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+              (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε' g k (ProbeRetraction.original D k.1 t) ∧
             SmallEndpoint.weak D raw z m ρ sf θ d ds ε' δ C code f (B (k.1,k.2.2.val)) k Q=v) := by
   obtain ⟨a,ha,elect⟩ := elect_prescribed_radii_endpoint (b := b) (D := D) (raw := raw) (z := z)
     (m := m) (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds) (δ := δ) (C := C) (code := code)
@@ -326,11 +339,158 @@ theorem elect_smooth_from_original_comparison (ord : lo≤hi) (hn : 100≤n)
   apply smooth_small_of_genuine_path_spheres b D raw z m ρ sf θ d ds ε' δ C code seed g E μ r hr ord
     radius rc (fun _ _ => rfl) href imm rad hf hflag hsite hinner smooth onto
   intro y
-  exact material_genuine_spheres_of_comparison (e := E) (λ₀ := μ) (R := r) (hR := hr) (g := g)
+  exact material_genuine_spheres_of_comparison (e := E) («λ₀» := μ) (R := r) (hR := hr) (g := g)
     y (endpoint μ le_rfl y) hn (imm y.1) κ (frames ε' eb) hf smooth (compare y)
+
+/-- Fix one coupling and polynomial before prescribing the radii. Comparison
+of the original good pair at each slow point gives a continuous path section
+and smooth coefficients at every scale beyond the radius-dependent bound. -/
+theorem choose_prescribed_radii_smooth_endpoint_of_original_comparison
+    (hn : 100≤n) (ord : lo≤hi)
+    (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) (hcut : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x, Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (full : NativeMainlineWindow (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z m ρ sf θ d ds b g lo hi δ C) (upper : ℝ) (hu : 0<upper) :
+    ∃ ε∈Ioo 0 upper, ∃ κ : ℝ, 0<κ ∧
+      NativeMainlineGeometry (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+        (code := code) D raw z m ρ sf θ d ds b g lo hi δ C ε κ ∧
+      InstalledMixedFrames D raw z sf ds b m ρ θ d lo hi δ C code seed ε ∧
+      KernelTransport.ActualKernelComparison b g D raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε ∧
+      ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (terminalSolvedScalars D raw z m ρ θ ds ε) ∧
+      ∃ endpoint : Endp ε,
+        let good := materialGood (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi)
+          (code := code) (f := f) D raw z m ρ sf θ d ds ε δ C endpoint.fourier
+        let held := originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+          (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
+        let project := heldProjection (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+          (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε g
+        ∀ (radius : OldLine n → M × ℝ → ℝ) (rad : ∀ i, ContMDiff IS 𝓘(ℝ,ℝ) ∞ (radius i))
+          (positive : ∀ i (y : Slo), 0<radius i (y.1,y.2.val)),
+          ∃ μ ηR : ℝ, 0<μ ∧ 0<ηR ∧ (∀ i (y : Slo),ηR<radius i (y.1,y.2.val)) ∧
+            ∀ scale≥μ,
+              let atPoint := materialEndpoint (b := b) (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf)
+                (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code) (lo := lo) (hi := hi)
+                (f := f) (seed := seed) (e := endpoint) («λ₀» := scale)
+                (fun i (w : Slo) => radius i (w.1,w.2.val)) positive
+              (∀ y : Slo, ((atPoint y).value,(atPoint y).poly) ∈ good y) ∧
+              ((∀ (y : Slo) (k : ℕ), 2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
+                  (nativeGoodPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi)
+                    (f := f) D raw z m ρ sf θ d ds δ C code ε y.1 y.2 endpoint.fourier
+                    (fun i => radius i (y.1,y.2.val))))) →
+              ∃ H : C(Slo,Variables (OldLine n) EC (endpoint.samples → G →L[ℝ] Amb)),
+                (∀ y, (atPoint y).Admissible (good y) (H y)) ∧
+                ∃ A : Slo → Arr, SmallEndpoint.Bare (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+                  (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds ε δ C f radius A ∧
+                  ∀ η : ℝ, 0<η → ∃ (O : Set (M × ℝ)) (B : M × ℝ → Arr) (L : ℝ),
+                    IsOpen O ∧ (univ : Set M) ×ˢ Icc lo hi ⊆ O ∧ 0<L ∧ ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B O ∧
+                    (∀ y∈O, ∀ i, (∀ v, energyColumnOperator (B y i) v∈Nrm y.1) ∧ ‖B y i‖=radius i y) ∧
+                    (∀ y : Slo, ‖B (y.1,y.2.val)-A y‖<η ∧ allFourRankThree (B (y.1,y.2.val))) ∧
+                    (∀ (k : Marks) (v : Nrm k.1), ∃ t : G, ‖t‖≤L*‖v‖ ∧ ∃ Q : (held k).ker,
+                      (Q : Old k.1)=project k (ProbeRetraction.original D k.1 t) ∧
+                      SmallEndpoint.weak D raw z m ρ sf θ d ds ε δ C code f (B (k.1,k.2.2.val)) k Q=v)) := by
+  obtain ⟨ε,hε,κ,hκ,geometry,mixed,kernel,hs,paid,endpoint,thresholds⟩ :=
+    choose_prescribed_radii_endpoint_with_solution (b := b) (D := D) (raw := raw) (z := z) (m := m)
+      (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds) (δ := δ) (C := C) (code := code)
+      (lo := lo) (hi := hi) (f := f) (seed := seed) (g := g) (by omega : 11≤n) hf hflag hsite hcut href imm full upper hu
+  refine ⟨ε,hε,κ,hκ,geometry,mixed,kernel,hs,endpoint,?_⟩
+  intro good held project radius rad positive
+  let restricted (i : OldLine n) (y : Slo) := radius i (y.1,y.2.val)
+  have rc (i : OldLine n) : Continuous (restricted i) :=
+    (rad i).continuous.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+  obtain ⟨μ,ηR,hμ,hηR,floorRad,endpointGood⟩ := thresholds restricted rc positive
+  refine ⟨μ,ηR,hμ,hηR,floorRad,?_⟩
+  intro scale hscale atPoint
+  refine ⟨endpointGood scale hscale,?_⟩
+  intro compare
+  have spheres (y : Slo) : SphereNullhomotopies (n+1)
+      {p : C(unitInterval,Arr × (endpoint.samples → G →L[ℝ] Amb)) // (atPoint y).Genuine (good y) p} :=
+    material_genuine_spheres_of_comparison (b := b) (D := D) (raw := raw) (z := z) (m := m)
+      (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code)
+      (lo := lo) (hi := hi) (f := f) (seed := seed) (e := endpoint) (g := g) («λ₀» := scale)
+      (R := restricted) (hR := positive) y (endpointGood scale hscale y) hn (imm y.1) κ geometry.2.1
+      hf hs (compare y)
+  obtain ⟨H,admissible⟩ := material_section_of_genuine_paths (b := b) (D := D) (raw := raw) (z := z)
+    (m := m) (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code)
+    (lo := lo) (hi := hi) (f := f) (seed := seed) (g := g) (e := endpoint) («λ₀» := scale)
+    (R := restricted) (hR := positive) ord rc href imm hf hflag hsite hcut hs paid spheres
+  obtain ⟨A,hA⟩ := bare_of_path_section (b := b) (D := D) (raw := raw) (z := z) (m := m)
+    (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code)
+    (lo := lo) (hi := hi) (f := f) (seed := seed) (e := endpoint) («λ₀» := scale) (R := restricted)
+    (hR := positive) radius rc (fun _ _ => rfl) href imm H H.continuous admissible
+  refine ⟨H,admissible,A,hA,?_⟩
+  intro η hη
+  exact SmallEndpoint.smooth_small_endpoint (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (code := code) b D raw z m ρ sf θ d ds ε δ C g f radius A ord hA
+    href imm rad (fun y i => positive i y) hf hflag hsite hcut hs paid hη
+
+/-- Elect one coupling and finite endpoint for all positive prescribed radii.
+The integral comparison for the original good pair supplies a global
+continuous path section, then smooth coefficients with bounded solves on
+the original held kernels, at every sufficiently large multiplier. -/
+theorem choose_prescribed_radii_smooth_endpoint
+    (hn : 100≤n) (ord : lo≤hi)
+    (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) (hcut : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x, Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (full : NativeMainlineWindow (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z m ρ sf θ d ds b g lo hi δ C) (upper : ℝ) (hu : 0<upper) :
+    ∃ ε∈Ioo 0 upper, ∃ κ : ℝ, 0<κ ∧
+      NativeMainlineGeometry (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+        (code := code) D raw z m ρ sf θ d ds b g lo hi δ C ε κ ∧
+      InstalledMixedFrames D raw z sf ds b m ρ θ d lo hi δ C code seed ε ∧
+      KernelTransport.ActualKernelComparison b g D raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε ∧
+      ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (terminalSolvedScalars D raw z m ρ θ ds ε) ∧
+      ∃ endpoint : Endp ε,
+        let good := materialGood (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi)
+          (code := code) (f := f) D raw z m ρ sf θ d ds ε δ C endpoint.fourier
+        let held := originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+          (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
+        let project := heldProjection (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+          (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε g
+        ∀ (radius : OldLine n → M × ℝ → ℝ) (rad : ∀ i, ContMDiff IS 𝓘(ℝ,ℝ) ∞ (radius i))
+          (positive : ∀ i (y : Slo), 0<radius i (y.1,y.2.val)),
+          ∃ μ ηR : ℝ, 0<μ ∧ 0<ηR ∧ (∀ i (y : Slo),ηR<radius i (y.1,y.2.val)) ∧
+            ∀ scale≥μ,
+              let atPoint := materialEndpoint (b := b) (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf)
+                (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code) (lo := lo) (hi := hi)
+                (f := f) (seed := seed) (e := endpoint) («λ₀» := scale)
+                (fun i (w : Slo) => radius i (w.1,w.2.val)) positive
+              (∀ y : Slo, ((atPoint y).value,(atPoint y).poly) ∈ good y) ∧
+              ∃ H : C(Slo,Variables (OldLine n) EC (endpoint.samples → G →L[ℝ] Amb)),
+                (∀ y, (atPoint y).Admissible (good y) (H y)) ∧
+                ∃ A : Slo → Arr, SmallEndpoint.Bare (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+                  (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds ε δ C f radius A ∧
+                  ∀ η : ℝ, 0<η → ∃ (O : Set (M × ℝ)) (B : M × ℝ → Arr) (L : ℝ),
+                    IsOpen O ∧ (univ : Set M) ×ˢ Icc lo hi ⊆ O ∧ 0<L ∧ ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B O ∧
+                    (∀ y∈O, ∀ i, (∀ v, energyColumnOperator (B y i) v∈Nrm y.1) ∧ ‖B y i‖=radius i y) ∧
+                    (∀ y : Slo, ‖B (y.1,y.2.val)-A y‖<η ∧ allFourRankThree (B (y.1,y.2.val))) ∧
+                    (∀ (k : Marks) (v : Nrm k.1), ∃ t : G, ‖t‖≤L*‖v‖ ∧ ∃ Q : (held k).ker,
+                      (Q : Old k.1)=project k (ProbeRetraction.original D k.1 t) ∧
+                      SmallEndpoint.weak D raw z m ρ sf θ d ds ε δ C code f (B (k.1,k.2.2.val)) k Q=v) := by
+  obtain ⟨ε,hε,κ,hκ,geometry,mixed,kernel,hs,endpoint,radii⟩ :=
+    choose_prescribed_radii_smooth_endpoint_of_original_comparison
+      (b := b) (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds)
+      (δ := δ) (C := C) (code := code) (lo := lo) (hi := hi) (f := f) (seed := seed) (g := g)
+      hn ord hf hflag hsite hcut href imm full upper hu
+  refine ⟨ε,hε,κ,hκ,geometry,mixed,kernel,hs,endpoint,?_⟩
+  intro good held project radius rad positive
+  obtain ⟨μ,ηR,hμ,hηR,lower,atScale⟩ := radii radius rad positive
+  refine ⟨μ,ηR,hμ,hηR,lower,?_⟩
+  intro scale hscale atPoint
+  obtain ⟨endpointGood,afterComparison⟩ := atScale scale hscale
+  refine ⟨endpointGood,afterComparison ?_⟩
+  intro y k low high
+  exact Equatorial.original_native_good_pair_isIso (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (f := f) D raw z m ρ sf θ d ds δ C code ε y.1 y.2 endpoint.fourier b
+    (fun i => radius i (y.1,y.2.val)) g hn (imm y.1) κ geometry.2.1 (fun i => positive i y)
+    hf hs k low high
 
 #print axioms materialGoodCoordinates
 #print axioms materialGoodCoordinates_zero
 #print axioms material_genuine_spheres_of_comparison
 #print axioms elect_smooth_from_original_comparison
+#print axioms choose_prescribed_radii_smooth_endpoint_of_original_comparison
+#print axioms choose_prescribed_radii_smooth_endpoint
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
