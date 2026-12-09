@@ -148,7 +148,8 @@ theorem exists_analytic_minor_on_cubic_ball {n : ℕ} (O : Set (RealChartSpace n
   obtain ⟨q,hq⟩ := analytic_cubic_kernel_frame L (φ x) L₀
   obtain ⟨v,hv⟩ := analytic_cubic_kernel_frame R (φ x) R₀
   have hn := (hφ x hx).continuousAt.tendsto.eventually (hq.and hv)
-  obtain ⟨ε,hε,he⟩ := Metric.mem_nhds_iff.mp ((hO.mem_nhds hx).and hn)
+  have hnear : O ∩ _ ∈ 𝓝 x := inter_mem (hO.mem_nhds hx) hn
+  obtain ⟨ε,hε,he⟩ := Metric.mem_nhds_iff.mp hnear
   let U := Metric.ball x ε
   have hsub : U ⊆ O := fun y hy => (he hy).1
   obtain ⟨g,hg,hgood⟩ := hdense U Metric.isOpen_ball ⟨x,Metric.mem_ball_self hε⟩ hsub
@@ -280,6 +281,7 @@ variable {M V X Z K H E J : Type*}
 local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
+include pick in
 /-- For one almost-everywhere choice of the original rotation every
 analytic full-dimensional projective patch of every eligible actual
 material has the required strictly lower-dimensional cubic bad charts. -/
@@ -318,7 +320,9 @@ theorem ae_original_parameter_all_material_cubic_bad_charts
   have hall := ae_original_parameter_all_material_cubic_patches (E := E) pick split coord T β mask
     hn hZ hslots hlarge hmark hgraph U hU hT hβ hm Ω hΩ G hG hraw b e l hl
   filter_upwards [hall] with q hq
-  intro a hΩ' hs hM C hg P v hv hp hgen hbudget herase hsquare hsym J₀ R hsingle hdouble hrank hleft hright
+  intro a hΩ'
+  dsimp only
+  intro hs hM C hg P v hv hp hgen hbudget herase hsquare hsym J₀ R hsingle hdouble hrank hleft hright
     O φ ell ho hφ hi hel hlevel hσ
   let s := (a,(G (q,a)).2)
   let W := materialCubicHeld (T s)
