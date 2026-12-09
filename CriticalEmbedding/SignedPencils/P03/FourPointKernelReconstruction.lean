@@ -181,6 +181,59 @@ theorem metricKernelProjection_smul_row
   change μ • B v = 0 ↔ B v = 0
   simp [hμ]
 
+/-- Recover the projection for the chosen stress metric from the Riesz
+projection for the same row. The change of metric on the kernel extends
+by the identity on its orthogonal complement to an invertible operator. -/
+theorem metricKernelProjection_eq_inverse_riesz_block
+    {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
+    (A : V ≃L[ℝ] StrongDual ℝ V) (hp : ∀ v : V, v ≠ 0 → 0 < A v v)
+    (B : V →L[ℝ] W) (hs : Function.Surjective B) :
+    let J : V ≃L[ℝ] StrongDual ℝ V := (InnerProductSpace.toDual ℝ V).toContinuousLinearEquiv
+    let P := Phase1.metricKernelProjection J B
+    let L := J.symm.toContinuousLinearMap.comp A.toContinuousLinearMap
+    let H := P.comp (L.comp P) + (ContinuousLinearMap.id ℝ V - P)
+    H.IsInvertible ∧ Phase1.metricKernelProjection A B = H.inverse.comp (P.comp L) := by
+  intro J P L H
+  have hj (v : V) (hv : v ≠ 0) : 0 < J v v := real_inner_self_pos.mpr hv
+  have metric (v q : V) : J (L v) q = A v q :=
+    DFunLike.congr_fun (J.apply_symm_apply (A v)) q
+  have row (v : V) : B (P v) = 0 := Phase1.metricKernelProjection_mem J hj B hs v
+  have fixes (v : V) (hv : v ∈ B.ker) : P v = v :=
+    Phase1.metricKernelProjection_of_mem J B v hv
+  have onKernel (v : V) (hv : v ∈ B.ker) : H v = P (L v) := by
+    change P (L (P v)) + (v - P v) = P (L v)
+    rw [fixes v hv, sub_self, add_zero]
+  have hinj : Function.Injective H := by
+    apply (injective_iff_map_eq_zero H).mpr
+    intro v hv
+    have hrow := congrArg B hv
+    change B (P (L (P v)) + (v - P v)) = B 0 at hrow
+    simp only [map_add, map_sub, row, map_zero, zero_add, sub_zero] at hrow
+    have hz : P (L v) = 0 := (onKernel v hrow).symm.trans hv
+    have ho := Phase1.metricKernelProjection_orthogonal J B (L v) v hrow
+    change J (L v - P (L v)) v = 0 at ho
+    rw [hz, sub_zero, metric] at ho
+    by_contra hn
+    exact (ne_of_gt (hp v hn)) ho
+  let e := H.toLinearMap.linearEquivOfInjective hinj rfl
+  have hH : H.IsInvertible := ⟨e.toContinuousLinearEquiv, rfl⟩
+  refine ⟨hH, ?_⟩
+  apply ContinuousLinearMap.ext
+  intro v
+  let p := Phase1.metricKernelProjection A B v
+  have hmem : p ∈ B.ker := Phase1.metricKernelProjection_mem A hp B hs v
+  have hres : 0 = P (L (v - p)) := by
+    apply Phase1.metricKernelProjection_unique J hj B hs _ 0 B.ker.zero_mem
+    intro q hq
+    rw [sub_zero, metric]
+    exact Phase1.metricKernelProjection_orthogonal A B v q hq
+  have heq : P (L v) = P (L p) := by
+    rw [map_sub, map_sub] at hres
+    exact sub_eq_zero.mp hres.symm
+  change p = H.inverse (P (L v))
+  rw [heq, ← onKernel p hmem, hH.inverse_apply_self]
+
 /-- On one neighborhood within the parameter domain, the weighted kernel projection
 and its inverse on the moving kernel have operator norm at most two. -/
 theorem eventuallyWithin_metricKernelProjection_equiv_norm_le_two

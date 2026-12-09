@@ -317,6 +317,8 @@ theorem four_normalized_frames_and_right_planes_dimension (P : Submodule ℝ X) 
   have hOrdered := four_ordered_frames_and_right_planes_dimension W C u R L a hn hK hW hdual
   change finrank ℝ ((((k : FourCubicIndex r) → U k.1) × G)) + _ = _ at hOrdered
   rw [fourFrameCounting G r (h-3*r) ho] at hOrdered
+  change finrank ℝ (((k : Fin 4 × Fin r) → V k.1) × G) +
+    finrank ℝ (FourRightPlaneGraphs (fun i => rightAt W C (u i))) + 4*r*r = n*h
   rw [fourFrameCounting G r (h-4*r) hv]
   have hsum : h-3*r = (h-4*r)+r := by omega
   rw [hsum,Nat.mul_add] at hOrdered
