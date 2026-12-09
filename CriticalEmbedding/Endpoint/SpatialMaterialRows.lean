@@ -397,6 +397,126 @@ theorem materialIntegral_smooth (op : IsOpen O)
 
 end Regularity
 
+/-- A directional Taylor remainder can be differentiated in a second
+parameter with the interval of integration held fixed. -/
+private theorem interval_center_jet {m : ℕ} {Z B : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    [FiniteDimensional ℝ Z] [NormedAddCommGroup B] [NormedSpace ℝ B]
+    [CompleteSpace B] (H : ℝ × Z → B) (smooth : ContDiff ℝ ∞ H) {d : ℝ} (hd : 0 < d)
+    (z : Z) (C : ℝ)
+    (paid : ∀ s ∈ Icc (0:ℝ) d, ‖iteratedFDeriv ℝ m (fun x ↦ H (s,x)) z‖ ≤ C) :
+    ‖iteratedFDeriv ℝ m (fun x ↦ ∫ s in (0:ℝ)..d, H (s,x)) z‖ ≤ C*d := by
+  let μ := (volume : Measure ℝ).restrict (Ioc 0 d)
+  letI : IsFiniteMeasure μ := ⟨by simp [μ,Real.volume_Ioc]⟩
+  let I := ContinuousLinearMap.inr ℝ ℝ (Z)
+  let pull := fun k : ℕ ↦ (ContinuousMultilinearMap.compContinuousLinearMapL (fun _ : Fin k ↦ I) :
+    ((ℝ × Z) [×k]→L[ℝ] B) →L[ℝ] (Z [×k]→L[ℝ] B))
+  have sectionJet (k : ℕ) (s : ℝ) (x : Z) :
+      iteratedFDeriv ℝ k (fun y ↦ H (s,y)) x = pull k (iteratedFDeriv ℝ k H (s,x)) := by
+    have point (y : Z) : (s,0)+I y = (s,y) := by simp [I]
+    simpa only [point] using material_affine_slice_jet H smooth (s,0) I x k
+  have joint (k : ℕ) : Continuous (fun w : ℝ × Z ↦ iteratedFDeriv ℝ k (fun y ↦ H (w.1,y)) w.2) := by
+    simp only [sectionJet]
+    exact (pull k).continuous.comp ((smooth.iteratedFDeriv_right (i := k) (m := ∞) (by simp)).continuous)
+  have compact : IsCompact (Icc (0:ℝ) d ×ˢ closedBall z 1) := isCompact_Icc.prod (isCompact_closedBall _ _)
+  choose fee price using fun k : ℕ ↦ compact.exists_bound_of_continuousOn (joint k).continuousOn
+  have inμ : ∀ᵐ s ∂μ, s ∈ Ioc (0:ℝ) d := ae_restrict_mem measurableSet_Ioc
+  let rows : MaterialIntegralRows m ⟨1,one_pos⟩ (ball z 1) μ (fun s x ↦ H (s,x)) := {
+    openDomain := isOpen_ball
+    regular := ae_of_all _ (fun _ ↦ (smooth.comp (contDiff_const.prodMk contDiff_id)).contDiffOn)
+    measurable := fun k _ x _ ↦ ((joint k).comp (continuous_id.prodMk continuous_const)).aestronglyMeasurable
+    envelope := fun k _ ↦ |fee k|
+    integrable := fun _ _ ↦ integrable_const _
+    nonnegative := fun _ _ ↦ ae_of_all _ (fun _ ↦ abs_nonneg _)
+    bound := fun k _ ↦ inμ.mono (fun s hs x hx ↦ by
+      simpa only [one_pow,one_mul] using (price k (s,x) ⟨⟨hs.1.le,hs.2⟩,ball_subset_closedBall hx⟩).trans
+        (le_abs_self _)) }
+  have same : (fun x ↦ ∫ s in (0:ℝ)..d, H (s,x)) = fun x ↦ ∫ s, H (s,x) ∂μ :=
+    funext (fun _ ↦ intervalIntegral.integral_of_le hd.le)
+  rw [same,rows.integral_jet (j := m) le_rfl (mem_ball_self one_pos)]
+  have bound := norm_integral_le_of_norm_le_const (μ := μ) (inμ.mono (fun s hs ↦ paid s ⟨hs.1.le,hs.2⟩))
+  have mass : μ.real univ = d := by
+    change (volume.restrict (Ioc (0:ℝ) d) univ).toReal = d
+    rw [Measure.restrict_apply_univ,Real.volume_Ioc,sub_zero,ENNReal.toReal_ofReal hd.le]
+  simpa only [mass] using bound
+
+private theorem affine_taylor_center_jet {m q : ℕ} {Z U B : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    [FiniteDimensional ℝ Z]
+    [NormedAddCommGroup U] [NormedSpace ℝ U] [NormedAddCommGroup B] [NormedSpace ℝ B] [CompleteSpace B]
+    (H : U → B) (smooth : ContDiff ℝ ∞ H) (p v : U) (J : Z →L[ℝ] U) (z : Z)
+    {d C : ℝ} (hd : 0 < d) (hC : 0 ≤ C)
+    (paid : ∀ s ∈ Icc (0:ℝ) d, ‖iteratedFDeriv ℝ (m+(q+1)) H (p+J z+s • v)‖ ≤ C) :
+    ‖iteratedFDeriv ℝ m (fun x ↦ H (p+J x+d • v) -
+      ∑ l ∈ Finset.range (q+1), (d^l*(l.factorial:ℝ)⁻¹) •
+        iteratedFDeriv ℝ l H (p+J x) (fun _ ↦ v)) z‖ ≤
+      (‖v‖^(q+1)*‖J‖^m*C)*d^(q+1)/(q.factorial:ℝ) := by
+  let ev := ContinuousMultilinearMap.apply ℝ (fun _ : Fin (q+1) ↦ U) B (fun _ ↦ v)
+  let row := fun w ↦ ev (iteratedFDeriv ℝ (q+1) H w)
+  have deriv := smooth.iteratedFDeriv_right (i := q+1) (m := ∞) (by simp)
+  have sr : ContDiff ℝ ∞ row := ev.contDiff.comp deriv
+  let ker := fun w : ℝ × Z ↦ ((d-w.1)^q/(q.factorial:ℝ)) • row (p+J w.2+w.1 • v)
+  have sk : ContDiff ℝ ∞ ker :=
+    (((contDiff_const.sub contDiff_fst).pow q).div_const _).smul
+      (sr.comp ((contDiff_const.add (J.contDiff.comp contDiff_snd)).add (contDiff_fst.smul contDiff_const)))
+  have same (x : Z) : H (p+J x+d • v) -
+      ∑ l ∈ Finset.range (q+1), (d^l*(l.factorial:ℝ)⁻¹) • iteratedFDeriv ℝ l H (p+J x) (fun _ ↦ v) =
+      ∫ s in (0:ℝ)..d, ker (s,x) := by
+    let f := fun s : ℝ ↦ H (p+J x+s • v)
+    have sf : ContDiff ℝ ∞ f := smooth.comp (contDiff_const.add (contDiff_id.smul contDiff_const))
+    let line := (ContinuousLinearMap.id ℝ ℝ).smulRight v
+    have point (s : ℝ) : (p+J x)+line s = p+J x+s • v := by simp [line]
+    have jets (l : ℕ) (s : ℝ) (hs : s ∈ Icc 0 d) :
+        iteratedDerivWithin l f (Icc 0 d) s = iteratedFDeriv ℝ l H (p+J x+s • v) (fun _ ↦ v) := by
+      rw [iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_Icc hd) (sf.contDiffAt.of_le (by simp)) hs,
+        iteratedDeriv_eq_iteratedFDeriv]
+      have slice := material_affine_slice_jet H smooth (p+J x) line s l
+      simp only [point] at slice
+      rw [slice]
+      simp [line]
+    have rem := taylor_integral_remainder (x₀ := (0:ℝ)) (x := d) (n := q) (f := f)
+      (sf.of_le (by simp)).contDiffOn
+    rw [uIcc_of_le hd.le] at rem
+    have polynomial : taylorWithinEval f q (Icc 0 d) 0 d =
+        ∑ l ∈ Finset.range (q+1), (d^l * (l.factorial:ℝ)⁻¹) • iteratedFDeriv ℝ l H (p+J x) (fun _ ↦ v) := by
+      rw [taylor_within_apply]
+      apply Finset.sum_congr rfl
+      intro l _
+      rw [jets l 0 ⟨le_rfl,hd.le⟩]
+      simp only [zero_smul,add_zero,sub_zero,mul_comm]
+    rw [←polynomial]
+    apply rem.trans
+    apply intervalIntegral.integral_congr
+    intro s hs
+    rw [uIcc_of_le hd.le] at hs
+    rw [jets _ s hs]
+    rfl
+  have normEv : ‖ev‖ ≤ ‖v‖^(q+1) := by
+    apply ContinuousLinearMap.opNorm_le_bound _ (pow_nonneg (norm_nonneg _) _)
+    intro h
+    change ‖h (fun _ ↦ v)‖ ≤ ‖v‖^(q+1)*‖h‖
+    simpa only [Finset.prod_const,Finset.card_univ,Fintype.card_fin,mul_comm] using h.le_opNorm (fun _ : Fin (q+1) ↦ v)
+  have bound (s : ℝ) (hs : s ∈ Icc 0 d) : ‖iteratedFDeriv ℝ m (fun x ↦ ker (s,x)) z‖ ≤
+      (d^q/(q.factorial:ℝ))*(‖v‖^(q+1)*‖J‖^m*C) := by
+    let base := p+s • v
+    have point (x : Z) : base+J x = p+J x+s • v := by dsimp [base]; abel
+    have field : (fun x ↦ ker (s,x)) = ((d-s)^q/(q.factorial:ℝ)) • (fun x ↦ row (base+J x)) := by
+      funext x
+      simp only [ker,Pi.smul_apply,point]
+    rw [field,iteratedFDeriv_const_smul_apply ((sr.comp (contDiff_const.add J.contDiff)).contDiffAt.of_le (by simp)),
+      norm_smul,Real.norm_eq_abs,abs_of_nonneg (div_nonneg (pow_nonneg (sub_nonneg.mpr hs.2) _) (by positivity)),
+      material_affine_slice_jet row sr base J z m]
+    apply mul_le_mul (div_le_div_of_nonneg_right (pow_le_pow_left₀ (sub_nonneg.mpr hs.2) (sub_le_self _ hs.1) _)
+      (by positivity)) _ (norm_nonneg _) (by positivity)
+    apply ((iteratedFDeriv ℝ m row (base+J z)).norm_compContinuousLinearMap_le _).trans
+    rw [Finset.prod_const,Finset.card_univ,Fintype.card_fin]
+    change ‖iteratedFDeriv ℝ m (ev ∘ iteratedFDeriv ℝ (q+1) H) (base+J z)‖ * ‖J‖^m ≤ _
+    rw [ev.iteratedFDeriv_comp_left deriv.contDiffAt (by simp),point]
+    apply (mul_le_mul_of_nonneg_right (ev.norm_compContinuousMultilinearMap_le _) (by positivity)).trans
+    rw [material_jet_tower_norm]
+    exact (mul_le_mul_of_nonneg_right (mul_le_mul normEv (paid s hs) (norm_nonneg _) (by positivity))
+      (by positivity : 0 ≤ ‖J‖^m)).trans_eq (by ring)
+  rw [funext same]
+  exact (interval_center_jet ker sk hd z _ bound).trans_eq (by rw [pow_succ]; ring)
+
 section Mothers
 variable {n k : ℕ} {ι M I P : Type*} {S : Type} [Fintype ι] [Fintype I]
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
@@ -1195,7 +1315,7 @@ theorem exists_physicalAmplitude_jet_remainder (centers : Set X) (compact : IsCo
 The same cutoff regions work on a neighborhood of every observing
 center, so differentiation under the volume integral uses one common
 Gaussian majorant through the requested order. -/
-theorem exists_smooth_physicalAmplitude_integral_remainder (centers : Set X) (compact : IsCompact centers)
+private theorem exists_physicalAmplitude_integral_rows (centers : Set X) (compact : IsCompact centers)
     (inside : centers ⊆ D.domain) :
     let L := G.mother pol a
     let F₀ := fun w : Phase × X ↦ GaussianSourcePlan.materialAngularIntegrand
@@ -1206,6 +1326,9 @@ theorem exists_smooth_physicalAmplitude_integral_remainder (centers : Set X) (co
         ρ ∈ Ioc (0:ℝ) 1 → |d/ρ| ≤ flight → ∀ z ∈ centers,
           Integrable (fun y ↦ (L.atNativeCenter z).physicalAmplitude t y d) L.nativeMeasure ∧
           Integrable (fun y : X ↦ F₀ ((0,z),y)) L.nativeMeasure ∧
+          (∃ O : Set X, z ∈ O ∧ O ⊆ D.domain ∧ ∀ l : ℕ,
+            Nonempty (MaterialIntegralRows l ⟨1,one_pos⟩ O volume (fun y x ↦
+              (L.atNativeCenter x).physicalAmplitude t y d - F₀ ((0,x),y)))) ∧
           ContDiffAt ℝ ∞ (fun x ↦ (∫ y, (L.atNativeCenter x).physicalAmplitude t y d ∂L.nativeMeasure) -
             ∫ y, F₀ ((0,x),y) ∂L.nativeMeasure) z ∧ ∀ j ≤ m,
           ‖iteratedFDeriv ℝ j (fun x ↦
@@ -1322,11 +1445,38 @@ theorem exists_smooth_physicalAmplitude_integral_remainder (centers : Set X) (co
   have germ : (fun x ↦ (∫ y, (L.atNativeCenter x).physicalAmplitude t y d ∂L.nativeMeasure) -
       ∫ y, F₀ ((0,x),y) ∂L.nativeMeasure) =ᶠ[𝓝 z] fun x ↦ ∫ y, f y x :=
     (op.mem_nhds hzO).mono (fun x hx ↦ (integral_sub (intPhys x hx) (intBase x hx)).symm)
-  refine ⟨intPhys z hzO,intBase z hzO,
+  refine ⟨intPhys z hzO,intBase z hzO,⟨O,hzO,inD,rows⟩,
     ((materialIntegral_smooth op rows).contDiffAt (op.mem_nhds hzO)).congr_of_eventuallyEq germ,?_⟩
   intro j hj
   rw [((germ.iteratedFDeriv ℝ j).eq_of_nhds),R.integral_jet hj hzO]
   exact (paid z hzO j hj).2.trans_eq (by dsimp [gain,mass]; ring)
+
+/-- Smoothness and the true integral jet estimate on the compact observing set. -/
+theorem exists_smooth_physicalAmplitude_integral_remainder (centers : Set X) (compact : IsCompact centers)
+    (inside : centers ⊆ D.domain) :
+    let L := G.mother pol a
+    let F₀ := fun w : Phase × X ↦ GaussianSourcePlan.materialAngularIntegrand
+      (G.plan a) (G.measureData a) (pol a) G.order (G.shrink a) t w.2 w.1
+    ∃ r > 0, r ≤ (G.plan a).cap ∧ ∃ flight > 0,
+      ∀ m N : ℕ, ∃ C ≥ 0, ∀ d ∈ Ioc (0:ℝ) r,
+        let ρ := G.radius a d
+        ρ ∈ Ioc (0:ℝ) 1 → |d/ρ| ≤ flight → ∀ z ∈ centers,
+          Integrable (fun y ↦ (L.atNativeCenter z).physicalAmplitude t y d) L.nativeMeasure ∧
+          Integrable (fun y : X ↦ F₀ ((0,z),y)) L.nativeMeasure ∧
+          ContDiffAt ℝ ∞ (fun x ↦ (∫ y, (L.atNativeCenter x).physicalAmplitude t y d ∂L.nativeMeasure) -
+            ∫ y, F₀ ((0,x),y) ∂L.nativeMeasure) z ∧ ∀ j ≤ m,
+          ‖iteratedFDeriv ℝ j (fun x ↦
+            (∫ y, (L.atNativeCenter x).physicalAmplitude t y d ∂L.nativeMeasure) -
+            ∫ y, F₀ ((0,x),y) ∂L.nativeMeasure) z‖ ≤ C*(d+ρ^N) := by
+  intro L F₀
+  obtain ⟨r,hr,cap,s,hs,buy⟩ := E.exists_physicalAmplitude_integral_rows (pol := pol) centers compact inside
+  refine ⟨r,hr,cap,s,hs,?_⟩
+  intro m N
+  obtain ⟨C,hC,paid⟩ := buy m N
+  refine ⟨C,hC,?_⟩
+  intro d hd ρ hρ flight z hz
+  obtain ⟨p,f,_,smooth,bound⟩ := paid d hd hρ flight z hz
+  exact ⟨p,f,smooth,bound⟩
 
 /-- The physical and frozen amplitude integrals are individually integrable,
 with a common bound for the observing-center jets of their difference. -/
@@ -1355,6 +1505,154 @@ theorem exists_physicalAmplitude_integral_jet_remainder (centers : Set X) (compa
   obtain ⟨p,f,_,estimate⟩ := paid d hd hρ fit z hz
   exact ⟨p,f,estimate⟩
 
+/-- Full observing-center jets of the physical width Taylor remainder,
+with the transported source center as parameter. The angle, original
+law, offset and cutoff scale are fixed during this differentiation. -/
+theorem exists_buffered_physical_width_taylor_jets (centers : Set X) (compact : IsCompact centers)
+    (inside : centers ⊆ D.domain) :
+    let L := G.mother pol a
+    ∃ r > 0, r ≤ (G.plan a).cap ∧ ∃ K : Set X, IsCompact K ∧ centers ⊆ interior K ∧
+      ∃ c > 0, ∀ m q N : ℕ, ∃ C ≥ 0, ∀ d ∈ Ioc (0:ℝ) r, G.radius a d ∈ Ioc (0:ℝ) 1 →
+        ∀ x ∈ K, ∀ y : X, x+d • y ∈ (site.chart i).target →
+        let err := fun z ↦ (L.atNativeCenter (z+d • y)).physicalAmplitude t y d -
+          ∑ l ∈ Finset.range (q+1), d^l • L.toTaylor.centerAmplitude t l y z
+        ContDiffAt ℝ ∞ err x ∧ ∀ j ≤ m, ‖iteratedFDeriv ℝ j err x‖ ≤
+          C*(d^(q+1)+(G.radius a d)^N)*Real.exp (-c*‖y‖^2) := by
+  classical
+  intro L
+  letI : CompactSpace Kθ := isCompact_iff_compactSpace.mp G.compactAngle
+  letI := G.law₀_finite
+  obtain ⟨r,hr,cap,K,hK,cover,buffer,c,hc,floor⟩ := E.exists_buffered_angular_menu centers compact inside
+  let body := Kθ ×ˢ (Icc (-r) r ×ˢ K)
+  have cb : IsCompact body := G.compactAngle.prod (isCompact_Icc.prod hK)
+  let M := GaussianSourcePlan.angularMenu (G.menu a) E.raw E.smooth E.density E.smoothDensity body cb c hc floor
+  let T := (G.transport a).symm.toContinuousLinearMap.comp D.ofNativeSlots
+  let F := gaussianTensorRead T M
+  have sf := gaussianTensorRead_smooth T M
+  let J := fun l ↦ materialWidthCoefficient l F
+  have sj (l : ℕ) := materialWidthCoefficient_smooth l F sf
+  let v : Par × X := ((0,(1,0)),0)
+  let B := (ContinuousLinearMap.fst ℝ (P × X) X)
+  let incl : (P × X) × X →L[ℝ] Par × X :=
+    (((ContinuousLinearMap.fst ℝ P X).comp B).prod
+      ((0 : (P × X) × X →L[ℝ] ℝ).prod ((ContinuousLinearMap.snd ℝ P X).comp B))).prod
+        (ContinuousLinearMap.snd ℝ (P × X) X)
+  have hI : ‖incl‖ ≤ 1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro w
+    change ‖((w.1.1,((0:ℝ),w.1.2)),w.2)‖ ≤ 1*‖w‖
+    simp [Prod.norm_def]
+  have hv : ‖v‖ ≤ 1 := by simp [v,Prod.norm_def]
+  have key (w : (P × X) × X) (s : ℝ) : (0:Par × X)+incl w+s • v = ((w.1.1,(s,w.1.2)),w.2) := by
+    simp [incl,B,v]
+  refine ⟨r,hr,cap,K,hK,cover,c/2,half_pos hc,?_⟩
+  intro m q N
+  obtain ⟨A₀,hA,full⟩ := gaussianTensorRead_price T M (G.menu a).plateau (m+(q+1))
+  obtain ⟨A₁,hB,cut⟩ := E.cutAngularMean_jet_price body cb hc floor m N
+  let A₂ := (A₀/(q.factorial:ℝ))*G.law₀.real univ
+  have h₂ : 0 ≤ A₂ := mul_nonneg (div_nonneg hA (by positivity)) measureReal_nonneg
+  refine ⟨A₁+A₂,add_nonneg hB h₂,?_⟩
+  intro d hd hρ x hx y seen err
+  let scaled := fun w : (P × X) × X ↦ F ((w.1.1,(d,w.1.2)),w.2) - ∑ l ∈ Finset.range (q+1), d^l • J l w
+  have ss : ContDiff ℝ ∞ scaled :=
+    (sf.comp (((contDiff_fst.comp contDiff_fst).prodMk
+      (contDiff_const.prodMk (contDiff_snd.comp contDiff_fst))).prodMk contDiff_snd)).sub
+      (ContDiff.sum (fun l _ ↦ (sj l).const_smul _))
+  let avg := angularIntegral G.law₀ ((↑) : Kθ → P) scaled
+  have sa := angularIntegral_smooth G.law₀ ((↑) : Kθ → P) continuous_subtype_val scaled ss
+  let ρ := G.radius a d
+  let delta := E.cutAngularMean ρ - E.cutAngularMean 0
+  have sm (s : ℝ) := angularIntegral_smooth G.law₀ ((↑) : Kθ → P) continuous_subtype_val _ (E.cutTensor_smooth s)
+  have sd : ContDiff ℝ ∞ delta := (sm ρ).sub (sm 0)
+  have slab {s : ℝ} (hs : s ∈ Icc 0 d) : (s,x) ∈ Icc (-r) r ×ˢ K := ⟨⟨by linarith [hs.1],hs.2.trans hd.2⟩,hx⟩
+  have width := slab ⟨hd.1.le,le_rfl⟩
+  have hxD := E.inside (d,x) (buffer width)
+  have row (z : X) (hz : z ∈ D.domain) : E.cutAngularMean 0 ((d,z),y) -
+      ∑ l ∈ Finset.range (q+1), d^l • L.toTaylor.centerAmplitude t l y z = avg (z,y) := by
+    have center (l : ℕ) : L.toTaylor.centerAmplitude t l y z = ∫ θ : Kθ, J l ((θ.val,z),y) ∂G.law₀ :=
+      GaussianSourcePlan.material_centerAmplitude_eq E.smooth E.smoothDensity body cb c hc floor E.openBuffer
+        (E.realization (pol := pol)) l z y (E.centers z hz) (Or.inl MeasurableEmbedding.id)
+    have intF : Integrable (fun θ : Kθ ↦ F ((θ.val,(d,z)),y)) G.law₀ :=
+      (sf.continuous.comp ((continuous_subtype_val.prodMk continuous_const).prodMk continuous_const)).integrable_of_hasCompactSupport
+        (isClosed_tsupport _).isCompact
+    have intJ (l : ℕ) : Integrable (fun θ : Kθ ↦ d^l • J l ((θ.val,z),y)) G.law₀ :=
+      (((sj l).continuous.comp ((continuous_subtype_val.prodMk continuous_const).prodMk continuous_const)).const_smul _).integrable_of_hasCompactSupport
+        (isClosed_tsupport _).isCompact
+    change _ = ∫ θ : Kθ, F ((θ.val,(d,z)),y) - ∑ l ∈ Finset.range (q+1), d^l • J l ((θ.val,z),y) ∂G.law₀
+    rw [integral_sub intF (integrable_finsetSum _ (fun l _ ↦ intJ l)),integral_finsetSum _ (fun l _ ↦ intJ l)]
+    simp only [center,integral_smul] <;> rfl
+  have germ : err =ᶠ[𝓝 x] fun z ↦ delta ((d,z),y) + avg (z,y) := by
+    have buf := ((continuous_const.prodMk continuous_id : Continuous (fun z : X ↦ (d,z))).continuousAt.preimage_mem_nhds
+      (E.openBuffer.mem_nhds (buffer width)))
+    have hit := (continuous_id.add continuous_const : Continuous (fun z : X ↦ z+d • y)).continuousAt.preimage_mem_nhds
+      ((site.chart i).open_target.mem_nhds seen)
+    filter_upwards [buf,hit] with z hz observed
+    have eq := E.physicalAmplitude_eq_cut_slots (pol := pol) ⟨hd.1,hd.2.trans cap⟩ (z+d • y) y observed
+      (by simpa only [add_sub_cancel_right] using hz)
+    simp only [add_sub_cancel_right] at eq
+    rw [←row z (E.inside _ hz)]
+    change (L.atNativeCenter (z+d • y)).physicalAmplitude t y d - _ =
+      (E.cutAngularMean ρ ((d,z),y) - E.cutAngularMean 0 ((d,z),y)) + (_ - _)
+    rw [eq,sub_add_sub_cancel]
+  have rg₁ : ContDiff ℝ ∞ (fun z : X ↦ delta ((d,z),y)) :=
+    sd.comp ((contDiff_const.prodMk contDiff_id).prodMk contDiff_const)
+  have rg₂ : ContDiff ℝ ∞ (fun z : X ↦ avg (z,y)) := sa.comp (contDiff_id.prodMk contDiff_const)
+  refine ⟨(rg₁.add rg₂).contDiffAt.congr_of_eventuallyEq germ,?_⟩
+  intro j hj
+  let g := Real.exp (-(c/2)*‖y‖^2)
+  have atAngle (θ : Kθ) : ‖iteratedFDeriv ℝ j scaled ((θ.val,x),y)‖ ≤ (A₀/(q.factorial:ℝ))*d^(q+1)*g := by
+    let w : (P × X) × X := ((θ.val,x),y)
+    have major (s : ℝ) (hs : s ∈ Icc 0 d) :
+        ‖iteratedFDeriv ℝ (j+(q+1)) F ((0:Par × X)+incl w+s • v)‖ ≤ A₀*g := by
+      rw [key]
+      exact full (θ.val,(s,x)) ⟨θ.property,slab hs⟩ y (j+(q+1)) (by omega)
+    have rem := affine_taylor_center_jet F sf 0 v incl w hd.1 (mul_nonneg hA (Real.exp_pos _).le) major
+    have eq : (fun u : (P × X) × X ↦ F ((0:Par × X)+incl u+d • v) -
+        ∑ l ∈ Finset.range (q+1), (d^l*(l.factorial:ℝ)⁻¹) • iteratedFDeriv ℝ l F (0+incl u) (fun _ ↦ v)) = scaled := by
+      funext u
+      rw [key]
+      change _ - _ = _ - ∑ l ∈ Finset.range (q+1), d^l • J l u
+      congr 1
+      apply Finset.sum_congr rfl
+      intro l _
+      change (d^l*(l.factorial:ℝ)⁻¹) • _ = d^l • (((l.factorial:ℝ)⁻¹) • _)
+      rw [smul_smul,zero_add] <;> rfl
+    rw [eq] at rem
+    apply rem.trans
+    have contract := mul_le_one₀ (pow_le_one₀ (norm_nonneg v) hv) (pow_nonneg (norm_nonneg incl) j)
+      (pow_le_one₀ (norm_nonneg incl) hI)
+    calc
+      _ ≤ (A₀*g)*d^(q+1)/(q.factorial:ℝ) := by
+        apply div_le_div_of_nonneg_right _ (by positivity)
+        apply mul_le_mul_of_nonneg_right _ (pow_nonneg hd.1.le _)
+        exact mul_le_of_le_one_left (mul_nonneg hA (Real.exp_pos _).le) contract
+      _ = _ := by ring
+  have avgJet := angularIntegral_jet_price G.law₀ ((↑) : Kθ → P) continuous_subtype_val scaled ss (x,y) j
+    (ae_of_all _ atAngle)
+  have cutJet := cut ρ hρ (d,x) (fun θ ↦ ⟨θ.property,width⟩) y j hj
+  let Jc : X →L[ℝ] Phase × X := ((0 : X →L[ℝ] ℝ).prod (ContinuousLinearMap.id ℝ X)).prod (0 : X →L[ℝ] X)
+  have nc : ‖Jc‖ ≤ 1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro u
+    change ‖(((0:ℝ),u),(0:X))‖ ≤ 1*‖u‖
+    simp [Prod.norm_def]
+  have idC (u : X) : ((d,(0:X)),y)+Jc u = ((d,u),y) := by simp [Jc]
+  have boundC := material_affine_slice_bound delta sd ((d,0),y) Jc nc x j
+  simp only [idC] at boundC
+  have idA (u : X) : ((0:X),y)+ContinuousLinearMap.inl ℝ X X u = (u,y) := by simp
+  have boundA := material_affine_slice_bound avg sa (0,y) (ContinuousLinearMap.inl ℝ X X)
+    ContinuousLinearMap.norm_inl_le_one x j
+  simp only [idA] at boundA
+  rw [((germ.iteratedFDeriv ℝ j).eq_of_nhds),iteratedFDeriv_add_apply
+    (rg₁.contDiffAt.of_le (by simp)) (rg₂.contDiffAt.of_le (by simp))]
+  apply (norm_add_le _ _).trans ((add_le_add (boundC.trans cutJet) (boundA.trans avgJet)).trans _)
+  change (A₁*ρ^N)*g + ((A₀/(q.factorial:ℝ))*d^(q+1)*g)*G.law₀.real univ ≤ _
+  calc
+    _ = (A₁*ρ^N + A₂*d^(q+1))*g := by dsimp [A₂]; ring
+    _ ≤ _ := by
+      apply mul_le_mul_of_nonneg_right _ (Real.exp_pos _).le
+      nlinarith [mul_nonneg hB (pow_nonneg hd.1.le (q+1)),mul_nonneg h₂ (pow_nonneg hρ.1.le N)]
+
 /-- Expand the true cut physical kernel in width at its transported
 source center. The inverse cutoff radius is held fixed in the tail
 estimate. Only the uncut Gaussian is differentiated in width. -/
@@ -1367,94 +1665,14 @@ theorem exists_buffered_physical_width_taylor (centers : Set X) (compact : IsCom
           ‖(L.atNativeCenter (x+d • y)).physicalAmplitude t y d -
             ∑ j ∈ Finset.range (q+1), d^j • L.toTaylor.centerAmplitude t j y x‖ ≤
             C*(d^(q+1)+(G.radius a d)^N)*Real.exp (-c*‖y‖^2) := by
-  classical
   intro L
-  letI : CompactSpace Kθ := isCompact_iff_compactSpace.mp G.compactAngle
-  letI := G.law₀_finite
-  obtain ⟨r,hr,cap,K,hK,cover,buffer,c,hc,floor⟩ := E.exists_buffered_angular_menu centers compact inside
-  let body := Kθ ×ˢ (Icc (-r) r ×ˢ K)
-  have cb : IsCompact body := G.compactAngle.prod (isCompact_Icc.prod hK)
-  let M := GaussianSourcePlan.angularMenu (G.menu a) E.raw E.smooth E.density E.smoothDensity body cb c hc floor
-  let T := (G.transport a).symm.toContinuousLinearMap.comp D.ofNativeSlots
-  let F := gaussianTensorRead T M
-  have sf := gaussianTensorRead_smooth T M
-  let J := fun j ↦ materialWidthCoefficient j F
-  have sj (j : ℕ) := materialWidthCoefficient_smooth j F sf
-  refine ⟨r,hr,cap,K,hK,cover,c/2,half_pos hc,?_⟩
+  obtain ⟨r,hr,cap,K,hK,cover,c,hc,buy⟩ := E.exists_buffered_physical_width_taylor_jets (pol := pol) centers compact inside
+  refine ⟨r,hr,cap,K,hK,cover,c,hc,?_⟩
   intro q N
-  obtain ⟨A₀,hA,all⟩ := gaussianTensorRead_price T M (G.menu a).plateau (q+1)
-  obtain ⟨B,hB,cut⟩ := E.cutAngularMean_jet_price body cb hc floor 0 N
-  let A₁ := (A₀/(q.factorial:ℝ))*G.law₀.real univ
-  have nonneg : 0 ≤ A₁ := mul_nonneg (div_nonneg hA (by positivity)) measureReal_nonneg
-  refine ⟨B+A₁,add_nonneg hB nonneg,?_⟩
+  obtain ⟨C,hC,paid⟩ := buy 0 q N
+  refine ⟨C,hC,?_⟩
   intro d hd hρ x hx y seen
-  have dSlab {s : ℝ} (hs : s ∈ Icc 0 d) : (s,x) ∈ Icc (-r) r ×ˢ K :=
-    ⟨⟨by linarith [hs.1],hs.2.trans hd.2⟩,hx⟩
-  have zero : ((0:ℝ),x) ∈ E.buffer := buffer (dSlab ⟨le_rfl,hd.1.le⟩)
-  have width : (d,x) ∈ Icc (-r) r ×ˢ K := dSlab ⟨hd.1.le,le_rfl⟩
-  have actual : (L.atNativeCenter (x+d • y)).physicalAmplitude t y d = E.cutAngularMean (G.radius a d) ((d,x),y) := by
-    simpa only [add_sub_cancel_right] using E.physicalAmplitude_eq_cut_slots (pol := pol) ⟨hd.1,hd.2.trans cap⟩
-      (x+d • y) y seen (by simpa only [add_sub_cancel_right] using buffer width)
-  let f := fun (θ : Kθ) (s : ℝ) ↦ F ((θ.val,(s,x)),y)
-  let coefficient := fun (j : ℕ) (θ : Kθ) ↦ J j ((θ.val,x),y)
-  let g := Real.exp (-(c/2)*‖y‖^2)
-  have center (j : ℕ) : L.toTaylor.centerAmplitude t j y x = ∫ θ, coefficient j θ ∂G.law₀ :=
-    GaussianSourcePlan.material_centerAmplitude_eq E.smooth E.smoothDensity body cb c hc floor E.openBuffer
-      (E.realization (pol := pol)) j x y zero (Or.inl MeasurableEmbedding.id)
-  have regular (θ : Kθ) : ContDiff ℝ ∞ (f θ) :=
-    sf.comp ((contDiff_const.prodMk (contDiff_id.prodMk contDiff_const)).prodMk contDiff_const)
-  have angle (θ : Kθ) : ‖f θ d - ∑ j ∈ Finset.range (q+1), d^j • coefficient j θ‖ ≤
-       (A₀/(q.factorial:ℝ))*d^(q+1)*g := by
-    let v : Par × X := ((0,(1,0)),0)
-    let p : Par × X := ((θ.val,(0,x)),y)
-    let line := (ContinuousLinearMap.id ℝ ℝ).smulRight v
-    have affine (s : ℝ) : p+line s = ((θ.val,(s,x)),y) := by simp [p,line,v]
-    have highest (s : ℝ) (hs : s ∈ Icc 0 d) : ‖iteratedDeriv (q+1) (f θ) s‖ ≤ A₀*g := by
-      have jets := material_affine_slice_jet F sf p line s (q+1)
-      simp only [affine] at jets
-      rw [iteratedDeriv_eq_iteratedFDeriv,jets]
-      simp only [ContinuousMultilinearMap.compContinuousLinearMap_apply,line,
-        ContinuousLinearMap.smulRight_apply,ContinuousLinearMap.id_apply,one_smul]
-      have nv : ‖v‖ ≤ 1 := by simp [v,Prod.norm_def]
-      apply ((iteratedFDeriv ℝ (q+1) F ((θ.val,(s,x)),y)).le_opNorm (fun _ ↦ v)).trans
-      apply (mul_le_of_le_one_right (norm_nonneg _) _).trans (all (θ.val,(s,x)) ⟨θ.property,dSlab hs⟩ y (q+1) le_rfl)
-      simp only [Finset.prod_const,Finset.card_univ,Fintype.card_fin]
-      exact pow_le_one₀ (norm_nonneg v) nv
-    have rem := materialTaylor_remainder (q := q) (f θ) hd.1
-      (fun _ _ ↦ (regular θ).contDiffAt.of_le (by simp)) highest ⟨hd.1.le,le_rfl⟩
-    have poly : materialTaylorPolynomial q (f θ) d = ∑ j ∈ Finset.range (q+1), d^j • coefficient j θ := by
-      unfold materialTaylorPolynomial
-      apply Finset.sum_congr rfl
-      intro j _
-      rw [show coefficient j θ = ((j.factorial:ℝ)⁻¹) • iteratedDeriv j (f θ) 0 from
-        materialWidthCoefficient_apply j F sf θ.val x y,smul_smul]
-    rw [← poly]
-    exact rem.trans_eq (by ring)
-  have intTerm (j : ℕ) : Integrable (fun θ : Kθ ↦ d^j • coefficient j θ) G.law₀ :=
-    (((sj j).continuous.comp ((continuous_subtype_val.prodMk continuous_const).prodMk continuous_const)).const_smul
-      (d^j)).integrable_of_hasCompactSupport (isClosed_tsupport _).isCompact
-  have intFull : Integrable (fun θ : Kθ ↦ f θ d) G.law₀ :=
-    (sf.continuous.comp ((continuous_subtype_val.prodMk continuous_const).prodMk continuous_const)).integrable_of_hasCompactSupport
-      (isClosed_tsupport _).isCompact
-  have raw : E.cutAngularMean 0 ((d,x),y) - ∑ j ∈ Finset.range (q+1), d^j • L.toTaylor.centerAmplitude t j y x =
-      ∫ θ : Kθ, f θ d - ∑ j ∈ Finset.range (q+1), d^j • coefficient j θ ∂G.law₀ := by
-    rw [integral_sub intFull (integrable_finsetSum _ (fun j _ ↦ intTerm j)),
-      integral_finsetSum _ (fun j _ ↦ intTerm j)]
-    simp only [center,integral_smul] <;> rfl
-  have uncut := norm_integral_le_of_norm_le_const (μ := G.law₀) (ae_of_all _ angle)
-  have penalty := cut (G.radius a d) hρ (d,x) (fun θ ↦ ⟨θ.property,width⟩) y 0 le_rfl
-  simp only [norm_iteratedFDeriv_zero,Pi.sub_apply] at penalty
-  rw [actual,← sub_add_sub_cancel (E.cutAngularMean (G.radius a d) ((d,x),y)) (E.cutAngularMean 0 ((d,x),y))
-    (∑ j ∈ Finset.range (q+1), d^j • L.toTaylor.centerAmplitude t j y x),raw]
-  apply (norm_add_le _ _).trans ((add_le_add penalty uncut).trans _)
-  change B*(G.radius a d)^N*g + (((A₀/(q.factorial:ℝ))*d^(q+1)*g)*G.law₀.real univ) ≤ _
-  have dw := pow_nonneg hd.1.le (q+1)
-  have pw := pow_nonneg hρ.1.le N
-  calc
-    _ = (B*(G.radius a d)^N + A₁*d^(q+1))*g := by dsimp [A₁]; ring
-    _ ≤ ((B+A₁)*(d^(q+1)+(G.radius a d)^N))*g := by
-      apply mul_le_mul_of_nonneg_right _ (Real.exp_pos _).le
-      nlinarith [mul_nonneg hB dw,mul_nonneg nonneg pw]
+  simpa only [norm_iteratedFDeriv_zero] using (paid d hd hρ x hx y seen).2 0 le_rfl
 
 end Coefficients
 
@@ -1466,6 +1684,19 @@ def nativeReading (a : I) (t : MeanIntensityField A) (j r : ℕ) (y z : X) : Cov
 
 /-- The frozen integral in the physical remainder is exactly the zeroth
 native reading after applying the original tensor transport. -/
+theorem transport_frozen_nativeReading (a : I) (t : MeanIntensityField A) (z y : X) :
+    let L := G.mother pol a
+    (G.transport a) (GaussianSourcePlan.materialAngularIntegrand
+      (G.plan a) (G.measureData a) (pol a) G.order (G.shrink a) t y (0,z)) = G.nativeReading pol a t 0 0 y z := by
+  intro L
+  change (G.transport a) ((L.siteIntensity t z * L.centerJacobian z) •
+      ∫ θ, L.resolved z y θ 0 ∂L.siteLaw z) =
+    (G.transport a) (((Nat.factorial 0 : ℝ)⁻¹) •
+      iteratedFDeriv ℝ 0 (L.toTaylor.centerAmplitude t 0 y) z (fun _ : Fin 0 ↦ -y))
+  simp [iteratedFDeriv_zero_apply,PrimaryTaylorSource.centerAmplitude,MaterialPrimarySource.toTaylor,
+    MaterialPrimarySource.kernelCoefficient,iteratedDeriv_zero]
+
+/-- Transport the frozen integral through the original native reading. -/
 theorem transport_frozen_integral (a : I) (t : MeanIntensityField A) (z : X) :
     let L := G.mother pol a
     (G.transport a) (∫ y, GaussianSourcePlan.materialAngularIntegrand
@@ -1473,15 +1704,7 @@ theorem transport_frozen_integral (a : I) (t : MeanIntensityField A) (z : X) :
       ∫ y, G.nativeReading pol a t 0 0 y z ∂L.nativeMeasure := by
   intro L
   rw [← (G.transport a).integral_comp_comm]
-  apply integral_congr_ae
-  apply ae_of_all
-  intro y
-  change (G.transport a) ((L.siteIntensity t z * L.centerJacobian z) •
-      ∫ θ, L.resolved z y θ 0 ∂L.siteLaw z) =
-    (G.transport a) (((Nat.factorial 0 : ℝ)⁻¹) •
-      iteratedFDeriv ℝ 0 (L.toTaylor.centerAmplitude t 0 y) z (fun _ : Fin 0 ↦ -y))
-  simp [iteratedFDeriv_zero_apply,PrimaryTaylorSource.centerAmplitude,MaterialPrimarySource.toTaylor,
-    MaterialPrimarySource.kernelCoefficient,iteratedDeriv_zero]
+  exact integral_congr_ae (ae_of_all _ (G.transport_frozen_nativeReading pol a t z))
 
 /-- Read the genuine positive-width mother through the original stress
 map. Its frozen term is precisely the signed intensity times the
@@ -1661,19 +1884,21 @@ private theorem exists_centerAmplitude_model (a : I) (t : MeanIntensityField A) 
     rfl
   exact ⟨H,smoothH,center,reading,fee₁,h₁,paid⟩
 
-private theorem centerAmplitude_taylor_bounds (a : I) (t : MeanIntensityField A) (E : G.Coefficients a t) :
+private theorem centerAmplitude_taylor_jet_bounds (a : I) (t : MeanIntensityField A) (E : G.Coefficients a t) :
     let L := G.mother pol a
-    ∃ c > 0, ∀ j k : ℕ, ∃ C ≥ 0, ∀ z ∈ D.domain, ∀ y : X,
-      ‖G.nativeReading pol a t j k y z‖ ≤ C*Real.exp (-c*‖y‖^2) ∧
+    ∃ c > 0, ∀ j k m : ℕ, ∃ C ≥ 0, ∀ z ∈ D.domain, ∀ y : X,
+      (ContDiffAt ℝ ∞ (G.nativeReading pol a t j k y) z ∧ ∀ i ≤ m,
+        ‖iteratedFDeriv ℝ i (G.nativeReading pol a t j k y) z‖ ≤ C*Real.exp (-c*‖y‖^2)) ∧
       ∀ d > 0, (∀ s ∈ Icc (0:ℝ) d, z-s • y ∈ D.domain) →
-        ‖(G.transport a) (L.toTaylor.centerAmplitude t j y (z-d • y)) -
-            ∑ l ∈ Finset.range (k+1), d^l • G.nativeReading pol a t j l y z‖ ≤
+        let err := fun x ↦ (G.transport a) (L.toTaylor.centerAmplitude t j y (x-d • y)) -
+            ∑ l ∈ Finset.range (k+1), d^l • G.nativeReading pol a t j l y x
+        ContDiffAt ℝ ∞ err z ∧ ∀ i ≤ m, ‖iteratedFDeriv ℝ i err z‖ ≤
           C*d^(k+1)*Real.exp (-c*‖y‖^2) := by
   intro L
   obtain ⟨b,hb,model⟩ := G.exists_centerAmplitude_model pol a t E
   refine ⟨b/2,half_pos hb,?_⟩
-  intro j k
-  obtain ⟨H,smooth,center,reading,B,hB,paid⟩ := model j (k+1)
+  intro j k m
+  obtain ⟨H,smooth,center,reading,B,hB,paid⟩ := model j (m+(k+1))
   let T := (G.transport a).toContinuousLinearMap
   let moment := fun l : ℕ ↦ (l.factorial:ℝ)*Real.exp (1+1/(2*b))
   let fee := fun l : ℕ ↦ (‖T‖ * |(k.factorial:ℝ)⁻¹| * B)*moment l
@@ -1684,79 +1909,93 @@ private theorem centerAmplitude_taylor_bounds (a : I) (t : MeanIntensityField A)
   have absorb (l : ℕ) : ‖y‖^l * Real.exp (-b*‖y‖^2) ≤ moment l*g :=
     (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (norm_nonneg _) (by linarith : ‖y‖ ≤ 1+‖y‖) l)
       (Real.exp_pos _).le).trans (absorb_gaussian_power l hb ‖y‖ (norm_nonneg _))
+  let M := signedSpatialMoment T k H
+  have regM := signedSpatialMoment_smooth T k H smooth
+  have native : G.nativeReading pol a t j k y =ᶠ[𝓝 z] fun x ↦ M (x,y) :=
+    (D.openDomain.mem_nhds hz).mono (fun x hx ↦ reading k x hx y)
   constructor
-  · rw [reading k z hz y]
-    have charge := signedSpatialMoment_price T k 0 H smooth z y
-    simp only [norm_iteratedFDeriv_zero,Nat.zero_add] at charge
-    apply charge.trans
+  · refine ⟨(regM.comp (contDiff_id.prodMk contDiff_const)).contDiffAt.congr_of_eventuallyEq native,?_⟩
+    intro i hi
+    rw [((native.iteratedFDeriv ℝ i).eq_of_nhds)]
+    apply (signedSpatialMoment_price T k i H smooth z y).trans
     calc
       _ ≤ ((‖T‖*|(k.factorial:ℝ)⁻¹|)*‖y‖^k)*(B*Real.exp (-b*‖y‖^2)) :=
-        mul_le_mul_of_nonneg_left (paid z hz y k (by omega)) (by positivity)
+        mul_le_mul_of_nonneg_left (paid z hz y (i+k) (by omega)) (by positivity)
       _ = (‖T‖*|(k.factorial:ℝ)⁻¹|*B)*(‖y‖^k*Real.exp (-b*‖y‖^2)) := by ring
       _ ≤ _ := (mul_le_mul_of_nonneg_left (absorb k) (by positivity : 0 ≤ ‖T‖*|(k.factorial:ℝ)⁻¹|*B)).trans
         (by change _ ≤ (fee k + fee (k+1))*g; rw [← mul_assoc];
             exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_right (positive _)) (Real.exp_pos _).le)
-  · intro d hd path
-    let f := fun s : ℝ ↦ H (z-s • y,y)
-    let p : X × X := (z,y)
+  · intro d hd path err
     let v : X × X := (-y,0)
-    let line := (ContinuousLinearMap.id ℝ ℝ).smulRight v
-    have affine (s : ℝ) : p+line s = (z-s • y,y) := by simp [p,v,line,sub_eq_add_neg]
-    have along : ContDiff ℝ ∞ f := smooth.comp ((contDiff_const.sub (contDiff_id.smul contDiff_const)).prodMk contDiff_const)
-    have jet (l : ℕ) (s : ℝ) : iteratedDeriv l f s = iteratedFDeriv ℝ l H (z-s • y,y) (fun _ ↦ v) := by
-      have slice := material_affine_slice_jet H smooth p line s l
-      simp only [affine] at slice
-      rw [iteratedDeriv_eq_iteratedFDeriv,slice]
-      simp [line]
-    have deriv (s : ℝ) (hs : s ∈ Icc 0 d) : ‖iteratedDeriv (k+1) f s‖ ≤ B*moment (k+1)*g := by
-      rw [jet]
-      have value := (iteratedFDeriv ℝ (k+1) H (z-s • y,y)).le_opNorm (fun _ ↦ v)
-      simp only [v,Prod.norm_def,norm_neg,norm_zero,max_eq_left (norm_nonneg _),Finset.prod_const,
-        Finset.card_univ,Fintype.card_fin] at value
-      calc
-        _ ≤ (B*Real.exp (-b*‖y‖^2))*‖y‖^(k+1) :=
-          value.trans (mul_le_mul_of_nonneg_right (paid _ (path s hs) y _ le_rfl) (by positivity))
-        _ = B*(‖y‖^(k+1)*Real.exp (-b*‖y‖^2)) := by ring
-        _ ≤ _ := (mul_le_mul_of_nonneg_left (absorb (k+1)) hB).trans_eq (mul_assoc _ _ _).symm
-    have rem := materialTaylor_remainder (q := k) f hd (fun _ _ ↦ along.contDiffAt.of_le (by simp)) deriv ⟨hd.le,le_rfl⟩
-    have poly : T (materialTaylorPolynomial k f d) =
-        ∑ l ∈ Finset.range (k+1), d^l • G.nativeReading pol a t j l y z := by
-      unfold materialTaylorPolynomial
+    let p : X × X := (0,y)
+    let J := ContinuousLinearMap.inl ℝ X X
+    have point (x : X) (s : ℝ) : p+J x+s • v = (x-s • y,y) := by simp [p,J,v,sub_eq_add_neg]
+    let poly := fun x : X ↦ ∑ l ∈ Finset.range (k+1), (d^l*(l.factorial:ℝ)⁻¹) •
+      iteratedFDeriv ℝ l H (p+J x) (fun _ ↦ v)
+    let remain := fun x ↦ H (p+J x+d • v) - poly x
+    have termReg (l : ℕ) : ContDiff ℝ ∞ (fun x : X ↦ iteratedFDeriv ℝ l H (p+J x) (fun _ ↦ v)) :=
+      (ContinuousMultilinearMap.apply ℝ (fun _ : Fin l ↦ X × X) Cov (fun _ ↦ v)).contDiff.comp
+        ((smooth.iteratedFDeriv_right (i := l) (m := ∞) (by simp)).comp (contDiff_const.add J.contDiff))
+    have regular : ContDiff ℝ ∞ remain :=
+      (smooth.comp ((contDiff_const.add J.contDiff).add contDiff_const)).sub
+        (ContDiff.sum (fun l _ ↦ (termReg l).const_smul _))
+    have endNear := (continuous_id.sub continuous_const : Continuous (fun x : X ↦ x-d • y)).continuousAt.preimage_mem_nhds
+      (D.openDomain.mem_nhds (path d ⟨hd.le,le_rfl⟩))
+    have germ : err =ᶠ[𝓝 z] T ∘ remain := by
+      filter_upwards [D.openDomain.mem_nhds hz,endNear] with x hx moved
+      change T _ - _ = T (_ - poly x)
+      rw [map_sub,center _ moved y,point]
+      congr 1
+      dsimp only [poly]
       rw [map_sum]
       apply Finset.sum_congr rfl
       intro l _
-      rw [reading l z hz y,jet,zero_smul,sub_zero]
-      change T ((d^l * (l.factorial:ℝ)⁻¹) • _) = d^l • T (((l.factorial:ℝ)⁻¹) • _)
-      rw [← T.map_smul,smul_smul]
-    rw [center _ (path d ⟨hd.le,le_rfl⟩) y,←poly]
-    change ‖T (f d) - T (materialTaylorPolynomial k f d)‖ ≤ _
-    rw [← T.map_sub]
-    apply (T.le_opNorm _).trans ((mul_le_mul_of_nonneg_left rem (norm_nonneg _)).trans _)
+      rw [reading l x hx y]
+      change d^l • T (((l.factorial:ℝ)⁻¹) • _) = T ((d^l*(l.factorial:ℝ)⁻¹) • _)
+      rw [←T.map_smul,smul_smul]
+      simp [p,J,v]
+    refine ⟨(T.contDiff.comp regular).contDiffAt.congr_of_eventuallyEq germ,?_⟩
+    intro i hi
+    have bound (s : ℝ) (hs : s ∈ Icc 0 d) : ‖iteratedFDeriv ℝ (i+(k+1)) H (p+J z+s • v)‖ ≤ B*Real.exp (-b*‖y‖^2) := by
+      rw [point]
+      exact paid _ (path s hs) y _ (by omega)
+    have rem := affine_taylor_center_jet H smooth p v J z hd (mul_nonneg hB (Real.exp_pos _).le) bound
+    have nv : ‖v‖ = ‖y‖ := by simp [v,Prod.norm_def]
+    have contraction : ‖J‖^i ≤ 1 := pow_le_one₀ (norm_nonneg _) ContinuousLinearMap.norm_inl_le_one
+    rw [((germ.iteratedFDeriv ℝ i).eq_of_nhds),T.iteratedFDeriv_comp_left regular.contDiffAt (by simp)]
+    apply (T.norm_compContinuousMultilinearMap_le _).trans ((mul_le_mul_of_nonneg_left rem (norm_nonneg _)).trans _)
+    rw [nv]
+    have core : (‖y‖^(k+1)*‖J‖^i)*(B*Real.exp (-b*‖y‖^2)) ≤ B*(moment (k+1)*g) := calc
+      _ ≤ ‖y‖^(k+1)*(B*Real.exp (-b*‖y‖^2)) :=
+        mul_le_mul_of_nonneg_right (mul_le_of_le_one_right (by positivity) contraction) (mul_nonneg hB (Real.exp_pos _).le)
+      _ = B*(‖y‖^(k+1)*Real.exp (-b*‖y‖^2)) := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left (absorb (k+1)) hB
     calc
-      _ = fee (k+1)*d^(k+1)*g := by
-        dsimp [fee]
-        rw [abs_of_nonneg (by positivity : 0 ≤ (k.factorial:ℝ)⁻¹)]
-        ring
+      _ ≤ ‖T‖*((B*(moment (k+1)*g))*d^(k+1)/(k.factorial:ℝ)) :=
+        mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right core (pow_nonneg hd.le _))
+          (by positivity)) (norm_nonneg _)
+      _ = fee (k+1)*d^(k+1)*g := by dsimp [fee]; rw [abs_of_nonneg (by positivity : 0 ≤ (k.factorial:ℝ)⁻¹)]; ring
       _ ≤ _ := mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_right (le_add_of_nonneg_left (positive k)) (pow_nonneg hd.le _)) (Real.exp_pos _).le
 
 /-- The signed native rows of total degree at most q approximate the
 actual transported physical amplitude. The source width and the cutoff
 radius have separate powers. -/
-theorem exists_physicalAmplitude_diagonal_remainder (a : I) (t : MeanIntensityField A)
+theorem exists_physicalAmplitude_diagonal_jet_remainder (a : I) (t : MeanIntensityField A)
     (E : G.Coefficients a t) (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ D.domain) :
     let L := G.mother pol a
     ∃ r > 0, r ≤ (G.plan a).cap ∧ ∃ flight > 0, ∃ b > 0,
-      ∀ q N : ℕ, ∃ C ≥ 0, ∀ z ∈ centers, ∀ d ∈ Ioc (0:ℝ) r,
+      ∀ m q N : ℕ, ∃ C ≥ 0, ∀ z ∈ centers, ∀ d ∈ Ioc (0:ℝ) r,
         let ρ := G.radius a d
         ρ ∈ Ioc (0:ℝ) 1 → |d/ρ| ≤ flight → ∀ y : X,
-          ‖(G.transport a) ((L.atNativeCenter z).physicalAmplitude t y d) -
-            ∑ j ∈ Finset.range (q+1), d^j • ∑ l ∈ Finset.range (q-j+1), d^l • G.nativeReading pol a t j l y z‖ ≤
+          let err := fun x ↦ (G.transport a) ((L.atNativeCenter x).physicalAmplitude t y d) -
+            ∑ j ∈ Finset.range (q+1), d^j • ∑ l ∈ Finset.range (q-j+1), d^l • G.nativeReading pol a t j l y x
+          ContDiffAt ℝ ∞ err z ∧ ∀ k ≤ m, ‖iteratedFDeriv ℝ k err z‖ ≤
             C*(d^(q+1)+ρ^N)*Real.exp (-b*‖y‖^2) := by
   classical
   intro L
-  obtain ⟨r,hr,cap,K,_,cover,b,hb,width⟩ := E.exists_buffered_physical_width_taylor (pol := pol) centers compact inside
-  obtain ⟨c,hc,buy⟩ := G.centerAmplitude_taylor_bounds pol a t E
+  obtain ⟨r,hr,cap,K,_,cover,b,hb,width⟩ := E.exists_buffered_physical_width_taylor_jets (pol := pol) centers compact inside
+  obtain ⟨c,hc,buy⟩ := G.centerAmplitude_taylor_jet_bounds pol a t E
   let W := tsupport (G.menu a).cutoff ∪ closedBall (0:X) 1
   obtain ⟨tube⟩ := exists_gaussianSourceTube centers W (interior K ∩ D.domain) compact
     ((G.menu a).compactCutoff.union (isCompact_closedBall _ _)) (isOpen_interior.inter D.openDomain)
@@ -1764,10 +2003,10 @@ theorem exists_physicalAmplitude_diagonal_remainder (a : I) (t : MeanIntensityFi
   let γ := min b (c/2)
   refine ⟨min r 1,lt_min hr one_pos,(min_le_left ..).trans cap,tube.cap,tube.positive,
     γ,lt_min hb (half_pos hc),?_⟩
-  intro q N
+  intro m q N
   let T := (G.transport a).toContinuousLinearMap
-  obtain ⟨A₀,hA,wide⟩ := width q N
-  choose R pos rows using buy
+  obtain ⟨A₀,hA,wide⟩ := width m q N
+  choose R pos rows using fun j l ↦ buy j l m
   let Iq := Finset.range (q+1)
   let Lq := fun j : ℕ ↦ Finset.range (q-j+1)
   let H := ∑ j ∈ Iq, R j (q-j)
@@ -1779,7 +2018,7 @@ theorem exists_physicalAmplitude_diagonal_remainder (a : I) (t : MeanIntensityFi
   have hT := mul_nonneg (norm_nonneg T) hA
   let C := (‖T‖*A₀ + H) + P*M
   refine ⟨C,add_nonneg (add_nonneg hT hH) (mul_nonneg hP hM),?_⟩
-  intro z hz d hd ρ hρ flight y
+  intro z hz d hd ρ hρ flight y err
   have dr := hd.2.trans (min_le_left r 1)
   have d1 := hd.2.trans (min_le_right r 1)
   have target := D.inside (inside hz)
@@ -1791,46 +2030,70 @@ theorem exists_physicalAmplitude_diagonal_remainder (a : I) (t : MeanIntensityFi
   have eg : 0 ≤ g := (Real.exp_pos _).le
   have weak (s : ℝ) (hs : γ ≤ s) : Real.exp (-s*‖y‖^2) ≤ g :=
     Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right (neg_le_neg hs) (sq_nonneg _))
-  let value := fun j ↦ (G.transport a) (L.toTaylor.centerAmplitude t j y (z-d • y))
-  let poly := fun j ↦ ∑ l ∈ Lq j, d^l • G.nativeReading pol a t j l y z
+  let coeff := fun j l ↦ G.nativeReading pol a t j l y
+  let poly := fun j (x : X) ↦ ∑ l ∈ Lq j, d^l • coeff j l x
+  let allPoly := fun x : X ↦ ∑ j ∈ Iq, d^j • poly j x
+  have coeffReg (j l : ℕ) : ContDiffAt ℝ ∞ (coeff j l) z := (rows j l z (inside hz) y).1.1
+  have polyReg (j : ℕ) : ContDiffAt ℝ ∞ (poly j) z := ContDiffAt.sum (fun l _ ↦ (coeffReg j l).const_smul _)
+  have allReg : ContDiffAt ℝ ∞ allPoly z := ContDiffAt.sum (fun j _ ↦ (polyReg j).const_smul _)
   by_cases active : ρ • y ∈ W
   · have path (s : ℝ) (hs : s ∈ Icc 0 d) : z-s • y ∈ interior K ∩ D.domain := by
       have ratio : |-(s/ρ)| ≤ tube.cap := by
         rw [abs_neg,abs_of_nonneg (div_nonneg hs.1 hρ.1.le)]
         exact (div_le_div_of_nonneg_right hs.2 hρ.1.le).trans ((le_abs_self _).trans flight)
       have moved := tube.flight (-(s/ρ)) ratio z (tube.centers hz) _ active
-      have coeff : -(s/ρ)*ρ = -s := by field_simp [hρ.1.ne']
-      simpa only [smul_smul,coeff,neg_smul,sub_eq_add_neg] using moved
-    have hcEnd := path d ⟨hd.1.le,le_rfl⟩
-    have priceW := wide d ⟨hd.1,dr⟩ hρ (z-d • y) (interior_subset hcEnd.1) y (by simpa only [sub_add_cancel] using target)
-    rw [sub_add_cancel] at priceW
-    let inner := ∑ j ∈ Iq, d^j • L.toTaylor.centerAmplitude t j y (z-d • y)
-    have expand : T inner = ∑ j ∈ Iq, d^j • value j := by simp only [inner,map_sum,map_smul,value,T] <;> rfl
-    have front : ‖T ((L.atNativeCenter z).physicalAmplitude t y d) - ∑ j ∈ Iq, d^j • value j‖ ≤
-        (‖T‖*A₀)*gain*g := by
-      rw [←expand,←T.map_sub]
-      apply (T.le_opNorm _).trans ((mul_le_mul_of_nonneg_left priceW (norm_nonneg _)).trans _)
+      have mul : -(s/ρ)*ρ = -s := by field_simp [hρ.1.ne']
+      simpa only [smul_smul,mul,neg_smul,sub_eq_add_neg] using moved
+    let x₀ := z-d • y
+    let thin := fun x : X ↦ (L.atNativeCenter (x+d • y)).physicalAmplitude t y d -
+      ∑ j ∈ Iq, d^j • L.toTaylor.centerAmplitude t j y x
+    have priceW := wide d ⟨hd.1,dr⟩ hρ x₀ (interior_subset (path d ⟨hd.1.le,le_rfl⟩).1) y
+      (by simpa only [x₀,sub_add_cancel] using target)
+    let head := fun x : X ↦ T (thin (-(d • y)+x))
+    let tail := fun j (x : X) ↦ T (L.toTaylor.centerAmplitude t j y (x-d • y)) - poly j x
+    have shift : -(d • y)+z = x₀ := by dsimp [x₀]; abel
+    have st : ContDiffAt ℝ ∞ thin (-(d • y)+z) := by rw [shift]; exact priceW.1
+    have rs : ContDiffAt ℝ ∞ (fun x ↦ thin (-(d • y)+x)) z :=
+      st.comp z (contDiffAt_const.add contDiffAt_id)
+    have rh : ContDiffAt ℝ ∞ head z := T.contDiff.contDiffAt.comp z rs
+    have rt (j : ℕ) : ContDiffAt ℝ ∞ (tail j) z :=
+      ((rows j (q-j) z (inside hz) y).2 d hd.1 (fun s hs ↦ (path s hs).2)).1
+    have eq : err = fun x ↦ head x + ∑ j ∈ Iq, d^j • tail j x := by
+      funext x
+      have moved : -(d • y)+x = x-d • y := by abel
+      simp only [err,head,tail,thin,moved,sub_add_cancel,map_sub,map_sum,map_smul,smul_sub,
+        Finset.sum_sub_distrib,poly,coeff,Iq,Lq,T]
+      abel
+    rw [eq]
+    refine ⟨rh.add (ContDiffAt.sum (fun j _ ↦ (rt j).const_smul _)),?_⟩
+    intro k hk
+    have front : ‖iteratedFDeriv ℝ k head z‖ ≤ (‖T‖*A₀)*gain*g := by
+      change ‖iteratedFDeriv ℝ k (T ∘ (fun x ↦ thin (-(d • y)+x))) z‖ ≤ _
+      rw [T.iteratedFDeriv_comp_left rs (by simp),iteratedFDeriv_comp_add_left,shift]
+      apply (T.norm_compContinuousMultilinearMap_le _).trans ((mul_le_mul_of_nonneg_left (priceW.2 k hk) (norm_nonneg _)).trans _)
       calc
         _ ≤ ‖T‖*(A₀*gain*g) := mul_le_mul_of_nonneg_left
           (mul_le_mul_of_nonneg_left (weak _ (min_le_left ..)) (mul_nonneg hA gp)) (norm_nonneg _)
         _ = _ := by ring
-    have rear : ‖(∑ j ∈ Iq, d^j • value j) - ∑ j ∈ Iq, d^j • poly j‖ ≤ H*d^(q+1)*g := by
-      rw [← Finset.sum_sub_distrib]
+    have rear : ‖iteratedFDeriv ℝ k (fun x ↦ ∑ j ∈ Iq, d^j • tail j x) z‖ ≤ H*d^(q+1)*g := by
+      rw [iteratedFDeriv_fun_sum_apply (fun j _ ↦ ((rt j).const_smul _).of_le (by simp))]
       apply (norm_sum_le _ _).trans
       simp only [H,Finset.sum_mul]
       apply Finset.sum_le_sum
       intro j hj
       have le : j ≤ q := by have := Finset.mem_range.mp hj; omega
-      have price := (rows j (q-j) z (inside hz) y).2 d hd.1 (fun s hs ↦ (path s hs).2)
-      rw [← smul_sub,norm_smul,Real.norm_eq_abs,abs_of_nonneg (pow_nonneg hd.1.le _)]
-      have total : d^j * d^(q-j+1) = d^(q+1) := by rw [←pow_add]; congr 1; omega
+      have price := ((rows j (q-j) z (inside hz) y).2 d hd.1 (fun s hs ↦ (path s hs).2)).2 k hk
+      rw [iteratedFDeriv_const_smul_apply ((rt j).of_le (by simp)),norm_smul,Real.norm_eq_abs,
+        abs_of_nonneg (pow_nonneg hd.1.le _)]
+      have tot : d^j * d^(q-j+1) = d^(q+1) := by rw [←pow_add]; congr 1; omega
       calc
         _ ≤ d^j*(R j (q-j)*d^(q-j+1)*Real.exp (-c*‖y‖^2)) := mul_le_mul_of_nonneg_left price (pow_nonneg hd.1.le j)
-        _ = (R j (q-j)*d^(q+1))*Real.exp (-c*‖y‖^2) := by rw [←total]; ring
+        _ = (R j (q-j)*d^(q+1))*Real.exp (-c*‖y‖^2) := by rw [←tot]; ring
         _ ≤ _ := mul_le_mul_of_nonneg_left (weak c ((min_le_right ..).trans (half_le_self hc.le)))
           (mul_nonneg (pos _ _) dp)
-    change ‖T _ - ∑ j ∈ Iq, d^j • poly j‖ ≤ _
-    apply (norm_sub_le_norm_sub_add_norm_sub _ (∑ j ∈ Iq, d^j • value j) _).trans ((add_le_add front rear).trans _)
+    rw [iteratedFDeriv_add_apply (rh.of_le (by simp))
+      ((ContDiffAt.sum (fun j _ ↦ (rt j).const_smul (d^j))).of_le (by simp))]
+    apply (norm_add_le _ _).trans ((add_le_add front rear).trans _)
     calc
       _ ≤ (‖T‖*A₀)*gain*g + H*gain*g := add_le_add_left
         (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right rp) hH) eg) _
@@ -1838,20 +2101,33 @@ theorem exists_physicalAmplitude_diagonal_remainder (a : I) (t : MeanIntensityFi
       _ ≤ _ := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
         (le_add_of_nonneg_right (mul_nonneg hP hM)) gp) eg
   · have off : ρ • y ∉ tsupport (G.menu a).cutoff := fun h ↦ active (Or.inl h)
-    have lost := Coefficients.physicalAmplitude_off (pol := pol) (t := t) ⟨hd.1,dr.trans cap⟩ y off target
-    rw [lost,map_zero,zero_sub,norm_neg]
-    have raw : ‖∑ j ∈ Iq, d^j • poly j‖ ≤ P*Real.exp (-c*‖y‖^2) := by
+    have zero := (Coefficients.physicalAmplitude_off (pol := pol) (t := t) ⟨hd.1,dr.trans cap⟩ y off).eventuallyEq_of_mem
+      ((site.chart i).open_target.mem_nhds target)
+    have lost : err =ᶠ[𝓝 z] -allPoly := by
+      filter_upwards [zero] with x hx
+      change (G.transport a) _ - allPoly x = -allPoly x
+      rw [hx,map_zero,zero_sub]
+    refine ⟨allReg.neg.congr_of_eventuallyEq lost,?_⟩
+    intro k hk
+    rw [((lost.iteratedFDeriv ℝ k).eq_of_nhds),iteratedFDeriv_neg_apply,norm_neg]
+    have raw : ‖iteratedFDeriv ℝ k allPoly z‖ ≤ P*Real.exp (-c*‖y‖^2) := by
+      change ‖iteratedFDeriv ℝ k (fun x ↦ ∑ j ∈ Iq, d^j • poly j x) z‖ ≤ _
+      rw [iteratedFDeriv_fun_sum_apply (fun j _ ↦ ((polyReg j).const_smul _).of_le (by simp))]
       apply (norm_sum_le _ _).trans
       rw [show P = ∑ j ∈ Iq, ∑ l ∈ Lq j, R j l by rfl,Finset.sum_mul]
       apply Finset.sum_le_sum
       intro j _
-      rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg (pow_nonneg hd.1.le _),Finset.sum_mul]
+      rw [iteratedFDeriv_const_smul_apply ((polyReg j).of_le (by simp)),norm_smul,Real.norm_eq_abs,
+        abs_of_nonneg (pow_nonneg hd.1.le _),Finset.sum_mul]
       apply (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ hd.1.le d1)).trans
+      change ‖iteratedFDeriv ℝ k (fun x ↦ ∑ l ∈ Lq j, d^l • coeff j l x) z‖ ≤ _
+      rw [iteratedFDeriv_fun_sum_apply (fun l _ ↦ ((coeffReg j l).const_smul _).of_le (by simp))]
       apply (norm_sum_le _ _).trans
       apply Finset.sum_le_sum
       intro l _
-      rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg (pow_nonneg hd.1.le _)]
-      exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ hd.1.le d1)).trans (rows j l z (inside hz) y).1
+      rw [iteratedFDeriv_const_smul_apply ((coeffReg j l).of_le (by simp)),norm_smul,Real.norm_eq_abs,
+        abs_of_nonneg (pow_nonneg hd.1.le _)]
+      exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ hd.1.le d1)).trans ((rows j l z (inside hz) y).1.2 k hk)
     apply raw.trans
     have out : 1 ≤ ρ*‖y‖ := by
       have h : ρ • y ∉ closedBall (0:X) 1 := fun hit ↦ active (Or.inr hit)
@@ -1870,6 +2146,26 @@ theorem exists_physicalAmplitude_diagonal_remainder (a : I) (t : MeanIntensityFi
         (add_nonneg (add_nonneg hT hH) (mul_nonneg hP hM))) (weak _ (min_le_right ..))
         (Real.exp_pos _).le (mul_nonneg (add_nonneg (add_nonneg hT hH) (mul_nonneg hP hM)) gp)
 
+/-- Value remainder for the original diagonal native terms. -/
+theorem exists_physicalAmplitude_diagonal_remainder (a : I) (t : MeanIntensityField A)
+    (E : G.Coefficients a t) (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ D.domain) :
+    let L := G.mother pol a
+    ∃ r > 0, r ≤ (G.plan a).cap ∧ ∃ flight > 0, ∃ b > 0,
+      ∀ q N : ℕ, ∃ C ≥ 0, ∀ z ∈ centers, ∀ d ∈ Ioc (0:ℝ) r,
+        let ρ := G.radius a d
+        ρ ∈ Ioc (0:ℝ) 1 → |d/ρ| ≤ flight → ∀ y : X,
+          ‖(G.transport a) ((L.atNativeCenter z).physicalAmplitude t y d) -
+            ∑ j ∈ Finset.range (q+1), d^j • ∑ l ∈ Finset.range (q-j+1), d^l • G.nativeReading pol a t j l y z‖ ≤
+            C*(d^(q+1)+ρ^N)*Real.exp (-b*‖y‖^2) := by
+  intro L
+  obtain ⟨r,hr,cap,s,hs,b,hb,buy⟩ := G.exists_physicalAmplitude_diagonal_jet_remainder pol a t E centers compact inside
+  refine ⟨r,hr,cap,s,hs,b,hb,?_⟩
+  intro q N
+  obtain ⟨C,hC,paid⟩ := buy 0 q N
+  refine ⟨C,hC,?_⟩
+  intro z hz d hd ρ hρ flight y
+  simpa only [norm_iteratedFDeriv_zero] using (paid z hz d hd hρ flight y).2 0 le_rfl
+
 theorem exists_nativeReading_rows (a : I) (t : MeanIntensityField A) (E : G.Coefficients a t) (j r N : ℕ) :
     ∃ fee ≥ 0, ∀ v : Pos, (v:ℝ) ≤ 1 →
       ∃ rows : MaterialIntegralRows N v D.domain volume (G.nativeReading pol a t j r), rows.price = fee := by
@@ -1879,69 +2175,6 @@ theorem exists_nativeReading_rows (a : I) (t : MeanIntensityField A) (E : G.Coef
     N r H smoothH D.openDomain hb h₁ paid v hv (G.nativeReading pol a t j r) (reading r)
   let first := rows ⟨1,one_pos⟩ le_rfl
   exact ⟨first.price,first.price_nonnegative,fun v hv ↦ ⟨rows v hv,rfl⟩⟩
-
-/-- The integrated positive-width mother against its original triangular
-Taylor operator, in its original native measure. All signed center
-moments of total degree at most q are retained. -/
-theorem exists_mother_continuum_taylor_remainder (a : I) (t : MeanIntensityField A)
-    (E : G.Coefficients a t) (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ D.domain) :
-    let L := G.mother pol a
-    ∃ r > 0, r ≤ (G.plan a).cap ∧ ∃ flight > 0,
-      ∀ q N : ℕ, ∃ C ≥ 0, ∀ z ∈ centers, ∀ d ∈ Ioc (0:ℝ) r,
-        let ρ := G.radius a d
-        ρ ∈ Ioc (0:ℝ) 1 → |d/ρ| ≤ flight →
-        let src := L.atNativeCenter z
-        Integrable (fun y ↦ src.physicalAmplitude t y d) src.nativeMeasure ∧
-        ‖src.transport (∫ y, src.physicalAmplitude t y d ∂src.nativeMeasure) -
-          ∑ l ∈ Finset.range (q+1), d^l • src.toTaylor.coefficient t l‖ ≤ C*(d^(q+1)+ρ^N) := by
-  classical
-  intro L
-  obtain ⟨r,hr,cap,s,hs,b,hb,estimate⟩ := G.exists_physicalAmplitude_diagonal_remainder pol a t E centers compact inside
-  obtain ⟨r₀,hr₀,_,s₀,hs₀,first⟩ := E.exists_physicalAmplitude_integral_jet_remainder (pol := pol) centers compact inside
-  obtain ⟨_,_,ints⟩ := first 0 0
-  refine ⟨min r r₀,lt_min hr hr₀,(min_le_left ..).trans cap,min s s₀,lt_min hs hs₀,?_⟩
-  intro q N
-  obtain ⟨C,hC,paid⟩ := estimate q N
-  let mass := ∫ y : X, Real.exp (-b*‖y‖^2)
-  have positive : 0 ≤ mass := integral_nonneg (fun _ ↦ (Real.exp_pos _).le)
-  refine ⟨C*mass,mul_nonneg hC positive,?_⟩
-  intro z hz d hd ρ hρ flight src
-  have intPhys := (ints d ⟨hd.1,hd.2.trans (min_le_right ..)⟩ hρ (flight.trans (min_le_right ..)) z hz).1
-  refine ⟨intPhys,?_⟩
-  let row := fun (j l : ℕ) y ↦ G.nativeReading pol a t j l y z
-  let poly := fun j (y : X) ↦ ∑ l ∈ Finset.range (q-j+1), d^l • row j l y
-  let total := fun y : X ↦ ∑ j ∈ Finset.range (q+1), d^j • poly j y
-  have rowI (j l : ℕ) : Integrable (row j l) src.nativeMeasure := by
-    obtain ⟨_,_,purchase⟩ := G.exists_nativeReading_rows pol a t E j l 0
-    obtain ⟨R,_⟩ := purchase ⟨1,one_pos⟩ le_rfl
-    let ev := (continuousMultilinearCurryFin0 ℝ X Cov).toContinuousLinearEquiv.toContinuousLinearMap
-    exact ev.integrable_comp (R.jet_integrable (j := 0) le_rfl (inside hz))
-  have polyI (j : ℕ) : Integrable (poly j) src.nativeMeasure :=
-    integrable_finsetSum _ (fun l _ ↦ (rowI j l).smul (d^l))
-  have allI : Integrable total src.nativeMeasure :=
-    integrable_finsetSum _ (fun j _ ↦ (polyI j).smul (d^j))
-  have diagonal : (∫ y, total y ∂src.nativeMeasure) =
-      ∑ l ∈ Finset.range (q+1), d^l • src.toTaylor.coefficient t l := by
-    rw [←src.toTaylor.triangular_center_polynomial t q d]
-    change (∫ y, ∑ j ∈ Finset.range (q+1), d^j • poly j y ∂src.nativeMeasure) = _
-    rw [integral_finsetSum _ (fun j _ ↦ (polyI j).smul (d^j))]
-    apply Finset.sum_congr rfl
-    intro j _
-    rw [integral_smul]
-    apply congrArg (fun v : Cov ↦ d^j • v)
-    change (∫ y, ∑ l ∈ Finset.range (q-j+1), d^l • row j l y ∂src.nativeMeasure) = _
-    rw [integral_finsetSum _ (fun l _ ↦ (rowI j l).smul (d^l))]
-    apply Finset.sum_congr rfl
-    intro l _
-    rw [integral_smul]
-    exact congrArg (fun v : Cov ↦ d^l • v) (src.moment_eq_integral t j l).symm
-  have readI : Integrable (fun y ↦ src.transport (src.physicalAmplitude t y d)) src.nativeMeasure :=
-    src.transport.toContinuousLinearMap.integrable_comp intPhys
-  rw [←diagonal,← src.transport.integral_comp_comm,←integral_sub readI allI]
-  have raw := norm_integral_le_of_norm_le
-    ((integrable_floor_gaussian n hb).const_mul (C*(d^(q+1)+ρ^N)))
-    (ae_of_all _ (paid z hz d ⟨hd.1,hd.2.trans (min_le_left ..)⟩ hρ (flight.trans (min_le_left ..))))
-  simpa only [integral_const_mul,mul_right_comm] using raw
 
 /-- Reindex the actual dependent menu at the observation. No ordering
 or distinctness of the numerical values of angular marks is used. -/
@@ -2015,6 +2248,30 @@ theorem MaterialIntegralRows.finiteSum_price {f : I → Θ → Z → Y} (rows : 
         (rows i).integrable k (by have := Finset.mem_range.mp hk; omega))
     _ = _ := Finset.sum_comm
 
+private def MaterialIntegralRows.linearOn {f : Θ → Z → Y} {U : Set Z}
+    (R : MaterialIntegralRows N v U μ f) (op : IsOpen O) (inside : O ⊆ U) (T : Y →L[ℝ] Y) :
+    MaterialIntegralRows N v O μ (fun θ x ↦ T (f θ x)) where
+  openDomain := op
+  regular := R.regular.mono (fun θ hθ ↦ T.contDiff.comp_contDiffOn (hθ.mono inside))
+  measurable j hj x hx := by
+    let ev := ContinuousLinearMap.compContinuousMultilinearMapL ℝ (fun _ : Fin j ↦ Z) Y Y T
+    exact (ev.continuous.comp_aestronglyMeasurable (R.measurable j hj x (inside hx))).congr
+      (R.regular.mono (fun θ hθ ↦ (T.iteratedFDeriv_comp_left
+        (hθ.contDiffAt (R.openDomain.mem_nhds (inside hx))) (by simp)).symm))
+  envelope j θ := ‖T‖ * R.envelope j θ
+  integrable j hj := (R.integrable j hj).const_mul _
+  nonnegative j hj := (R.nonnegative j hj).mono (fun _ h ↦ mul_nonneg (norm_nonneg _) h)
+  bound j hj := by
+    filter_upwards [R.regular,R.bound j hj] with θ reg price
+    intro x hx
+    change (v:ℝ)^j*‖iteratedFDeriv ℝ j (T ∘ f θ) x‖ ≤ _
+    rw [T.iteratedFDeriv_comp_left (reg.contDiffAt (R.openDomain.mem_nhds (inside hx))) (by simp)]
+    calc
+      _ ≤ (v:ℝ)^j*(‖T‖*‖iteratedFDeriv ℝ j (f θ) x‖) :=
+        mul_le_mul_of_nonneg_left (T.norm_compContinuousMultilinearMap_le _) (pow_nonneg v.property.le _)
+      _ = ‖T‖*((v:ℝ)^j*‖iteratedFDeriv ℝ j (f θ) x‖) := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left (price x (inside hx)) (norm_nonneg _)
+
 theorem MaterialIntegralRows.value_integrable {f : Θ → Z → Y} (row : MaterialIntegralRows N v O μ f)
     {z : Z} (hz : z ∈ O) : Integrable (fun y ↦ f y z) μ := by
   let C := (continuousMultilinearCurryFin0 ℝ Z Y).toContinuousLinearEquiv.toContinuousLinearMap
@@ -2043,6 +2300,142 @@ local notation "table" => (G.table pol)
 local notation "history" => constructedMeanGrade A (fun z ↦ D.readGlobalMeanTensor T z.1) C table.operator
 local notation "Term" => (q : Fin (degree+1)) × (I × Fin (q.val+1))
 local notation "input" => (fun q : Fin (degree+1) ↦ (history (degree-q.val)).2)
+
+/-- All center jets of the integrated, diagonal Taylor remainder of one
+original mother. Differentiation is in the native volume integral. -/
+theorem exists_mother_continuum_taylor_jet_remainder (a : I) (t : MeanIntensityField A)
+    (E : G.Coefficients a t) (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ D.domain) :
+    let L := G.mother pol a
+    ∃ r > 0, r ≤ (G.plan a).cap ∧ ∃ flight > 0,
+      ∀ m q N : ℕ, ∃ C ≥ 0, ∀ z ∈ centers, ∀ d ∈ Ioc (0:ℝ) r,
+        let ρ := G.radius a d
+        ρ ∈ Ioc (0:ℝ) 1 → |d/ρ| ≤ flight →
+        let src := L.atNativeCenter z
+        Integrable (fun y ↦ src.physicalAmplitude t y d) src.nativeMeasure ∧
+        let err := fun x : X ↦
+          let source := L.atNativeCenter x
+          source.transport (∫ y, source.physicalAmplitude t y d ∂source.nativeMeasure) -
+            ∑ l ∈ Finset.range (q+1), d^l • source.toTaylor.coefficient t l
+        ContDiffAt ℝ ∞ err z ∧ ∀ k ≤ m, ‖iteratedFDeriv ℝ k err z‖ ≤ C*(d^(q+1)+ρ^N) := by
+  classical
+  intro L
+  obtain ⟨r,hr,cap,s,hs,b,hb,purchase⟩ := G.exists_physicalAmplitude_diagonal_jet_remainder pol a t E centers compact inside
+  obtain ⟨r₀,hr₀,_,s₀,hs₀,localRows⟩ := E.exists_physicalAmplitude_integral_rows (pol := pol) centers compact inside
+  obtain ⟨_,_,getRows⟩ := localRows 0 0
+  refine ⟨min r r₀,lt_min hr hr₀,(min_le_left ..).trans cap,min s s₀,lt_min hs hs₀,?_⟩
+  intro m q N
+  obtain ⟨C,hC,paid⟩ := purchase m q N
+  let mass := ∫ y : X, Real.exp (-b*‖y‖^2)
+  have hm : 0 ≤ mass := integral_nonneg (fun _ ↦ (Real.exp_pos _).le)
+  refine ⟨C*mass,mul_nonneg hC hm,?_⟩
+  intro z hz d hd ρ hρ flight src
+  obtain ⟨intPhys,_,⟨O,hzO,insideO,patch⟩,_,_⟩ :=
+    getRows d ⟨hd.1,hd.2.trans (min_le_right ..)⟩ hρ (flight.trans (min_le_right ..)) z hz
+  refine ⟨intPhys,?_⟩
+  intro err
+  let T := (G.transport a).toContinuousLinearMap
+  let phys := fun (y x : X) ↦ (L.atNativeCenter x).physicalAmplitude t y d
+  let frozen := fun (y x : X) ↦ GaussianSourcePlan.materialAngularIntegrand (G.plan a) (G.measureData a)
+    (pol a) G.order (G.shrink a) t y (0,x)
+  let row := fun j l ↦ G.nativeReading pol a t j l
+  let poly := fun j (y x : X) ↦ ∑ l ∈ Finset.range (q-j+1), d^l • row j l y x
+  let total := fun (y x : X) ↦ ∑ j ∈ Finset.range (q+1), d^j • poly j y x
+  let gap := fun (y x : X) ↦ T (phys y x) - total y x
+  let Key := Unit ⊕ (Unit ⊕ ((j : Fin (q+1)) × Fin (q-j.val+1)))
+  let part : Key → X → X → StrongDual ℝ S
+    | .inl _ => fun y x ↦ T (phys y x - frozen y x)
+    | .inr (.inl _) => row 0 0
+    | .inr (.inr ⟨j,l⟩) => fun y x ↦ (-(d^j.val*d^l.val)) • row j.val l.val y x
+  have same (y x : X) : gap y x = ∑ u : Key, part u y x := by
+    have base : T (frozen y x) = row 0 0 y x := G.transport_frozen_nativeReading pol a t x y
+    simp only [Key,Fintype.sum_sum_type,Fintype.sum_sigma,Finset.sum_const,Finset.card_univ,
+      Fintype.card_unit,one_nsmul,part,map_sub,base,sub_add_cancel,neg_smul,Finset.sum_neg_distrib]
+    simp only [gap,total,poly,Finset.smul_sum,smul_smul,Fin.sum_univ_eq_sum_range]
+    abel
+  have op : IsOpen O := (patch 0).some.openDomain
+  have allRows (l : ℕ) : Nonempty (MaterialIntegralRows l ⟨1,one_pos⟩ O volume gap) := by
+    obtain ⟨R⟩ := patch l
+    have native (i h : ℕ) : Nonempty (MaterialIntegralRows l ⟨1,one_pos⟩ D.domain volume (row i h)) := by
+      obtain ⟨_,_,buy⟩ := G.exists_nativeReading_rows pol a t E i h l
+      obtain ⟨S,_⟩ := buy ⟨1,one_pos⟩ le_rfl
+      exact ⟨S⟩
+    let piece (u : Key) : MaterialIntegralRows l ⟨1,one_pos⟩ O volume (part u) := by
+      rcases u with _ | _ | ⟨j,h⟩
+      · exact R.linearOn op Subset.rfl T
+      · exact (native 0 0).some.linearOn op insideO (ContinuousLinearMap.id ℝ _)
+      · exact (native j.val h.val).some.linearOn op insideO
+          ((-(d^j.val*d^h.val)) • ContinuousLinearMap.id ℝ _)
+    exact ⟨MaterialIntegralRows.finiteSum piece op gap (fun x _ y ↦ same y x)⟩
+  have rowI (j l : ℕ) (x : X) (hx : x ∈ O) : Integrable (fun y ↦ row j l y x) volume := by
+    obtain ⟨_,_,buy⟩ := G.exists_nativeReading_rows pol a t E j l 0
+    obtain ⟨R,_⟩ := buy ⟨1,one_pos⟩ le_rfl
+    exact R.value_integrable (insideO hx)
+  have intP (x : X) (hx : x ∈ O) : Integrable (fun y ↦ phys y x) volume := by
+    have base : (fun y ↦ frozen y x) = fun y ↦ (G.transport a).symm (row 0 0 y x) := by
+      funext y
+      apply (G.transport a).injective
+      rw [(G.transport a).apply_symm_apply]
+      exact G.transport_frozen_nativeReading pol a t x y
+    have fi : Integrable (fun y ↦ frozen y x) volume := by
+      rw [base]
+      exact (G.transport a).symm.toContinuousLinearMap.integrable_comp (rowI 0 0 x hx)
+    have ei := (patch 0).some.value_integrable hx
+    exact (ei.add fi).congr (ae_of_all _ (fun y ↦ sub_add_cancel _ _))
+  have germ : err =ᶠ[𝓝 z] fun x ↦ ∫ y, gap y x := by
+    filter_upwards [op.mem_nhds hzO] with x hx
+    let srcX := L.atNativeCenter x
+    have inn (j : ℕ) : Integrable (fun y ↦ poly j y x) volume :=
+      integrable_finsetSum _ (fun l _ ↦ (rowI j l x hx).smul (d^l))
+    have out : Integrable (fun y ↦ total y x) volume :=
+      integrable_finsetSum _ (fun j _ ↦ (inn j).smul (d^j))
+    have integralPoly : (∫ y, total y x) = ∑ l ∈ Finset.range (q+1), d^l • srcX.toTaylor.coefficient t l := by
+      rw [←srcX.toTaylor.triangular_center_polynomial t q d]
+      change (∫ y, ∑ j ∈ Finset.range (q+1), d^j • poly j y x) = _
+      rw [integral_finsetSum _ (fun j _ ↦ (inn j).smul (d^j))]
+      apply Finset.sum_congr rfl
+      intro j _
+      rw [integral_smul]
+      apply congrArg (fun v : StrongDual ℝ S ↦ d^j • v)
+      change (∫ y, ∑ l ∈ Finset.range (q-j+1), d^l • row j l y x) = _
+      rw [integral_finsetSum _ (fun l _ ↦ (rowI j l x hx).smul (d^l))]
+      apply Finset.sum_congr rfl
+      intro l _
+      rw [integral_smul]
+      exact congrArg (fun v : StrongDual ℝ S ↦ d^l • v) (srcX.moment_eq_integral t j l).symm
+    change (G.transport a) (∫ y, phys y x) - _ = ∫ y, T (phys y x) - total y x
+    rw [←integralPoly,integral_sub (T.integrable_comp (intP x hx)) out,(G.transport a).integral_comp_comm]
+  refine ⟨((materialIntegral_smooth op allRows).contDiffAt (op.mem_nhds hzO)).congr_of_eventuallyEq germ,?_⟩
+  intro k hk
+  obtain ⟨R⟩ := allRows m
+  rw [((germ.iteratedFDeriv ℝ k).eq_of_nhds),R.integral_jet hk hzO]
+  have quote := paid z hz d ⟨hd.1,hd.2.trans (min_le_left ..)⟩ hρ (flight.trans (min_le_left ..))
+  have bound := norm_integral_le_of_norm_le ((integrable_floor_gaussian n hb).const_mul (C*(d^(q+1)+ρ^N)))
+    (ae_of_all _ (fun y ↦ (quote y).2 k hk))
+  simpa only [integral_const_mul,mul_right_comm] using bound
+
+/-- The integrated positive-width mother against its original triangular
+Taylor operator, in its original native measure. All signed center
+moments of total degree at most q are retained. -/
+theorem exists_mother_continuum_taylor_remainder (a : I) (t : MeanIntensityField A)
+    (E : G.Coefficients a t) (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ D.domain) :
+    let L := G.mother pol a
+    ∃ r > 0, r ≤ (G.plan a).cap ∧ ∃ flight > 0,
+      ∀ q N : ℕ, ∃ C ≥ 0, ∀ z ∈ centers, ∀ d ∈ Ioc (0:ℝ) r,
+        let ρ := G.radius a d
+        ρ ∈ Ioc (0:ℝ) 1 → |d/ρ| ≤ flight →
+        let src := L.atNativeCenter z
+        Integrable (fun y ↦ src.physicalAmplitude t y d) src.nativeMeasure ∧
+        ‖src.transport (∫ y, src.physicalAmplitude t y d ∂src.nativeMeasure) -
+          ∑ l ∈ Finset.range (q+1), d^l • src.toTaylor.coefficient t l‖ ≤ C*(d^(q+1)+ρ^N) := by
+  intro L
+  obtain ⟨r,hr,cap,s,hs,buy⟩ := G.exists_mother_continuum_taylor_jet_remainder pol a t E centers compact inside
+  refine ⟨r,hr,cap,s,hs,?_⟩
+  intro q N
+  obtain ⟨C,hC,paid⟩ := buy 0 q N
+  refine ⟨C,hC,?_⟩
+  intro z hz d hd ρ hρ flight src
+  obtain ⟨integrable,_,bound⟩ := paid z hz d hd hρ flight
+  exact ⟨integrable,by simpa only [norm_iteratedFDeriv_zero] using bound 0 le_rfl⟩
 
 private theorem finite_history_polynomial (d : ℝ) (z : D.domain) :
     (∑ h ∈ Finset.range (degree+1), d^h • ∑ l ∈ Finset.range (degree-h+1),
@@ -2089,6 +2482,129 @@ private theorem finite_history_polynomial (d : ℝ) (z : D.domain) :
 the constructed intensity history. The positive-width evaluation uses
 one intensity on each original mother. Its Taylor polynomial is the
 original target plus the normal material differences of that history. -/
+theorem exists_constructed_history_continuum_jet_remainder
+    (E : ∀ (j : Fin (degree+1)) (a : I), G.Coefficients a (input j))
+    (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ D.domain) :
+    let packet := fun (d : ℝ) ↦ fun z b l ↦ ∑ j : Fin (degree+1), d^j.val * (history j.val).2 z b l
+    ∃ r > 0, (∀ a, r ≤ (G.plan a).cap) ∧ ∃ flight > 0,
+      ∀ m N : ℕ, ∃ fee ≥ 0, ∀ d ∈ Ioc (0:ℝ) r,
+        (∀ a, G.radius a d ∈ Ioc (0:ℝ) 1 ∧ |d/G.radius a d| ≤ flight) →
+        let err := fun x : X ↦
+          let source := fun a ↦ (G.mother pol a).atNativeCenter x
+          (∑ a, (source a).transport (∫ y, (source a).physicalAmplitude (packet d) y d ∂(source a).nativeMeasure)) -
+            (D.readGlobalMeanTensor T x + ∑ l ∈ Finset.range (degree+1), d^l • D.materialMeanDifference A table T C l x)
+        ∀ z : D.domain, z.1 ∈ centers →
+        let src := fun a ↦ (G.mother pol a).atNativeCenter z.1
+        (∀ a, Integrable (fun y ↦ (src a).physicalAmplitude (packet d) y d) (src a).nativeMeasure) ∧
+        ContDiffAt ℝ ∞ err z.1 ∧ ∀ k ≤ m, ‖iteratedFDeriv ℝ k err z.1‖ ≤ fee*(d^(degree+1)+∑ a, (G.radius a d)^N) := by
+  classical
+  intro packet
+  let J := Fin (degree+1)
+  let hist := fun (j : J) ↦ (history j.val).2
+  have data (j : J) (a : I) : G.Coefficients a (hist j) := by
+    let v : Fin (degree+1) := ⟨degree-j.val,by omega⟩
+    have eq : degree-v.val = j.val := by dsimp [v]; omega
+    simpa only [hist,eq] using E v a
+  obtain ⟨K,hK,covered,domain⟩ := exists_compact_between compact D.openDomain inside
+  choose rad hr cap trav ht buy using fun p : J × I ↦
+    G.exists_mother_continuum_taylor_jet_remainder pol p.2 (hist p.1) (data p.1 p.2) K hK domain
+  have small : ∀ᶠ s in 𝓝[>] (0:ℝ), ∀ p : J × I, s < min (rad p) (trav p) :=
+    eventually_all.2 (fun p ↦ (eventually_lt_nhds (lt_min (hr p) (ht p))).filter_mono nhdsWithin_le_nhds)
+  obtain ⟨s,hs,h⟩ := ((self_mem_nhdsWithin : Ioi (0:ℝ) ∈ 𝓝[>] (0:ℝ)).and small).exists
+  have fit (p : J × I) := (h p).le.trans (min_le_left ..)
+  have go (p : J × I) := (h p).le.trans (min_le_right ..)
+  refine ⟨min s 1,lt_min hs one_pos,fun a ↦ (min_le_left ..).trans ((fit ((0:J),a)).trans (cap _)),s,hs,?_⟩
+  intro m N
+  choose cost pos price using fun p : J × I ↦ buy p m (degree-p.1.val) N
+  refine ⟨∑ a : I, ∑ j : J, cost (j,a),Finset.sum_nonneg (fun _ _ ↦ Finset.sum_nonneg (fun _ _ ↦ pos _)),?_⟩
+  intro d hd bounds err
+  let src := fun (a : I) (x : X) ↦ (G.mother pol a).atNativeCenter x
+  let f := fun (j : J) (a : I) (x y : X) ↦ (src a x).physicalAmplitude (hist j) y d
+  let P := fun (j : J) (a : I) (x : X) ↦ ∑ l ∈ Finset.range (degree-j.val+1),
+    d^l • (src a x).toTaylor.coefficient (hist j) l
+  let V := fun (j : J) (a : I) (x : X) ↦ (src a x).transport (∫ y, f j a x y ∂(src a x).nativeMeasure)
+  let diff := fun (j : J) (a : I) x ↦ V j a x - P j a x
+  have paid (x : X) (hx : x ∈ K) (j : J) (a : I) :
+      Integrable (f j a x) (src a x).nativeMeasure ∧ ContDiffAt ℝ ∞ (diff j a) x ∧ ∀ k ≤ m,
+        ‖iteratedFDeriv ℝ k (diff j a) x‖ ≤ cost (j,a)*(d^(degree-j.val+1)+(G.radius a d)^N) :=
+    price (j,a) x hx d ⟨hd.1,hd.2.trans ((min_le_left ..).trans (fit _))⟩
+      (bounds a).1 ((bounds a).2.trans (go _))
+  have intensity (L : MaterialPrimarySource A) (x : X) :
+      L.siteIntensity (packet d) x = ∑ j : J, d^j.val * L.siteIntensity (hist j) x := by
+    cases hsite : L.site x with
+    | none => simp [MaterialPrimarySource.siteIntensity,hsite]
+    | some label =>
+      rcases label with ⟨w,b,l⟩
+      simp [MaterialPrimarySource.siteIntensity,hsite,packet,hist,J]
+  have amplitude (a : I) (x y : X) :
+      (src a x).physicalAmplitude (packet d) y d = ∑ j : J, d^j.val • f j a x y := by
+    simp only [f,MaterialPrimarySource.physicalAmplitude,intensity,Finset.sum_mul,Finset.sum_smul,smul_smul,mul_assoc]
+  have int (a : I) (x : X) (hx : x ∈ K) : Integrable (fun y ↦ (src a x).physicalAmplitude (packet d) y d)
+      (src a x).nativeMeasure := by
+    rw [funext (amplitude a x)]
+    exact integrable_finsetSum _ (fun j _ ↦ (paid x hx j a).1.smul (d^j.val))
+  have continuum (a : I) (x : X) (hx : x ∈ K) : (src a x).transport
+      (∫ y, (src a x).physicalAmplitude (packet d) y d ∂(src a x).nativeMeasure) =
+      ∑ j : J, d^j.val • V j a x := by
+    simp_rw [amplitude,integral_finsetSum _ (fun j _ ↦ (paid x hx j a).1.smul (d^j.val)),
+      integral_smul,map_sum,map_smul] <;> rfl
+  have tableSum (z : D.domain) (t : MeanIntensityField A) (l : ℕ) :
+      table.operator l t z = ∑ a, (src a z.1).toTaylor.coefficient t l := by
+    let term := fun u : (b : Fin (A z).count) × Fin ((A z).menu b).count ↦ (table.source z u.1 u.2).toTaylor.coefficient t l
+    calc
+      _ = ∑ u, term u := (Fintype.sum_sigma term).symm
+      _ = ∑ a, term (G.labels z a) := ((G.labels z).sum_comp term).symm
+      _ = _ := by
+        apply Finset.sum_congr rfl
+        intro a _
+        change ((G.mother pol ((G.labels z).symm (G.labels z a))).atNativeCenter z.1).toTaylor.coefficient t l = _
+        rw [Equiv.symm_apply_apply]
+  have regroup (z : D.domain) : (∑ a : I, ∑ j : J, d^j.val • P j a z.1) =
+      D.readGlobalMeanTensor T z.1 + ∑ l ∈ Finset.range (degree+1), d^l • D.materialMeanDifference A table T C l z.1 := by
+    rw [←G.finite_history_polynomial pol T C degree d z,Finset.sum_comm]
+    dsimp only [P,hist,J]
+    rw [Fin.sum_univ_eq_sum_range]
+    apply Finset.sum_congr rfl
+    intro j _
+    simp only [tableSum,Finset.smul_sum,smul_smul]
+    rw [Finset.sum_comm]
+  intro z hz source
+  have hzK := interior_subset (covered hz)
+  have germ : err =ᶠ[𝓝 z.1] fun x ↦ ∑ a, ∑ j : J, d^j.val • diff j a x := by
+    filter_upwards [isOpen_interior.mem_nhds (covered hz)] with x hx
+    have hKx := interior_subset hx
+    change (∑ a : I, (src a x).transport (∫ y, (src a x).physicalAmplitude (packet d) y d ∂(src a x).nativeMeasure)) -
+      _ = ∑ a : I, ∑ j : J, d^j.val • diff j a x
+    rw [←regroup ⟨x,domain hKx⟩]
+    simp only [fun a ↦ continuum a x hKx,diff,smul_sub,Finset.sum_sub_distrib]
+  have stage (a : I) : ContDiffAt ℝ ∞ (fun x ↦ ∑ j : J, d^j.val • diff j a x) z.1 :=
+    ContDiffAt.sum (fun j _ ↦ (paid z.1 hzK j a).2.1.const_smul _)
+  refine ⟨fun a ↦ int a z.1 hzK,(ContDiffAt.sum (fun a _ ↦ stage a)).congr_of_eventuallyEq germ,?_⟩
+  intro k hk
+  rw [((germ.iteratedFDeriv ℝ k).eq_of_nhds),iteratedFDeriv_fun_sum_apply (fun a _ ↦ (stage a).of_le (by simp))]
+  apply (norm_sum_le _ _).trans
+  rw [Finset.sum_mul]
+  apply Finset.sum_le_sum
+  intro a _
+  rw [iteratedFDeriv_fun_sum_apply (fun j _ ↦ ((paid z.1 hzK j a).2.1.const_smul _).of_le (by simp))]
+  apply (norm_sum_le _ _).trans
+  rw [Finset.sum_mul]
+  apply Finset.sum_le_sum
+  intro j _
+  rw [iteratedFDeriv_const_smul_apply ((paid z.1 hzK j a).2.1.of_le (by simp)),
+    norm_smul,Real.norm_eq_abs,abs_of_nonneg (pow_nonneg hd.1.le _)]
+  have power : d^j.val*d^(degree-j.val+1) = d^(degree+1) := by rw [←pow_add]; congr 1; omega
+  have unit : d^j.val ≤ 1 := pow_le_one₀ hd.1.le (hd.2.trans (min_le_right ..))
+  have tail : d^j.val*(G.radius a d)^N ≤ ∑ b, (G.radius b d)^N :=
+    (mul_le_of_le_one_left (pow_nonneg (bounds a).1.1.le _) unit).trans
+      (Finset.single_le_sum (fun b _ ↦ pow_nonneg (bounds b).1.1.le _) (Finset.mem_univ a))
+  calc
+    _ ≤ d^j.val*(cost (j,a)*(d^(degree-j.val+1)+(G.radius a d)^N)) :=
+      mul_le_mul_of_nonneg_left ((paid z.1 hzK j a).2.2 k hk) (pow_nonneg hd.1.le _)
+    _ = cost (j,a)*(d^(degree+1)+d^j.val*(G.radius a d)^N) := by rw [←power]; ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left (add_le_add_left tail _) (pos _)
+
+/-- Value remainder for the same full, signed intensity history. -/
 theorem exists_constructed_history_continuum_remainder
     (E : ∀ (j : Fin (degree+1)) (a : I), G.Coefficients a (input j))
     (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ D.domain) :
@@ -2102,90 +2618,15 @@ theorem exists_constructed_history_continuum_remainder
         ‖(∑ a, (src a).transport (∫ y, (src a).physicalAmplitude (packet d) y d ∂(src a).nativeMeasure)) -
           (D.readGlobalMeanTensor T z.1 + ∑ l ∈ Finset.range (degree+1), d^l • D.materialMeanDifference A table T C l z.1)‖ ≤
           fee*(d^(degree+1)+∑ a, (G.radius a d)^N) := by
-  classical
   intro packet
-  let J := Fin (degree+1)
-  let hist := fun (j : J) ↦ (history j.val).2
-  have data (j : J) (a : I) : G.Coefficients a (hist j) := by
-    let v : Fin (degree+1) := ⟨degree-j.val,by omega⟩
-    have eq : degree-v.val = j.val := by dsimp [v]; omega
-    simpa only [hist,eq] using E v a
-  choose rad hr cap trav ht buy using fun p : J × I ↦
-    G.exists_mother_continuum_taylor_remainder pol p.2 (hist p.1) (data p.1 p.2) centers compact inside
-  have small : ∀ᶠ s in 𝓝[>] (0:ℝ), ∀ p : J × I, s < min (rad p) (trav p) :=
-    eventually_all.2 (fun p ↦ (eventually_lt_nhds (lt_min (hr p) (ht p))).filter_mono nhdsWithin_le_nhds)
-  obtain ⟨s,hs,h⟩ := ((self_mem_nhdsWithin : Ioi (0:ℝ) ∈ 𝓝[>] (0:ℝ)).and small).exists
-  have fit (p : J × I) := (h p).le.trans (min_le_left ..)
-  have go (p : J × I) := (h p).le.trans (min_le_right ..)
-  refine ⟨min s 1,lt_min hs one_pos,fun a ↦ (min_le_left ..).trans ((fit ((0:J),a)).trans (cap _)),s,hs,?_⟩
+  obtain ⟨r,hr,cap,s,hs,buy⟩ := G.exists_constructed_history_continuum_jet_remainder pol T C degree E centers compact inside
+  refine ⟨r,hr,cap,s,hs,?_⟩
   intro N
-  choose cost pos price using fun p : J × I ↦ buy p (degree-p.1.val) N
-  refine ⟨∑ a : I, ∑ j : J, cost (j,a),Finset.sum_nonneg (fun _ _ ↦ Finset.sum_nonneg (fun _ _ ↦ pos _)),?_⟩
-  intro d hd bounds z hz src
-  let f := fun (j : J) (a : I) y ↦ (src a).physicalAmplitude (hist j) y d
-  let P := fun (j : J) (a : I) ↦ ∑ l ∈ Finset.range (degree-j.val+1),
-    d^l • (src a).toTaylor.coefficient (hist j) l
-  let V := fun (j : J) (a : I) ↦ (src a).transport (∫ y, f j a y ∂(src a).nativeMeasure)
-  have paid (j : J) (a : I) : Integrable (f j a) (src a).nativeMeasure ∧
-      ‖V j a - P j a‖ ≤ cost (j,a)*(d^(degree-j.val+1)+(G.radius a d)^N) :=
-    price (j,a) z.1 hz d ⟨hd.1,hd.2.trans ((min_le_left ..).trans (fit _))⟩
-      (bounds a).1 ((bounds a).2.trans (go _))
-  have intensity (L : MaterialPrimarySource A) (x : X) :
-      L.siteIntensity (packet d) x = ∑ j : J, d^j.val * L.siteIntensity (hist j) x := by
-    cases hsite : L.site x with
-    | none => simp [MaterialPrimarySource.siteIntensity,hsite]
-    | some label =>
-      rcases label with ⟨w,b,l⟩
-      simp [MaterialPrimarySource.siteIntensity,hsite,packet,hist,J]
-  have amplitude (a : I) (y : X) :
-      (src a).physicalAmplitude (packet d) y d = ∑ j : J, d^j.val • f j a y := by
-    simp only [f,MaterialPrimarySource.physicalAmplitude,intensity,Finset.sum_mul,Finset.sum_smul,smul_smul,mul_assoc]
-  have int (a : I) : Integrable (fun y ↦ (src a).physicalAmplitude (packet d) y d) (src a).nativeMeasure := by
-    rw [funext (amplitude a)]
-    exact integrable_finsetSum _ (fun j _ ↦ (paid j a).1.smul (d^j.val))
-  have continuum (a : I) : (src a).transport (∫ y, (src a).physicalAmplitude (packet d) y d ∂(src a).nativeMeasure) =
-      ∑ j : J, d^j.val • V j a := by
-    simp_rw [amplitude,integral_finsetSum _ (fun j _ ↦ (paid j a).1.smul (d^j.val)),integral_smul,map_sum,map_smul] <;> rfl
-  have tableSum (t : MeanIntensityField A) (l : ℕ) : table.operator l t z = ∑ a, (src a).toTaylor.coefficient t l := by
-    let term := fun u : (b : Fin (A z).count) × Fin ((A z).menu b).count ↦ (table.source z u.1 u.2).toTaylor.coefficient t l
-    calc
-      _ = ∑ u, term u := (Fintype.sum_sigma term).symm
-      _ = ∑ a, term (G.labels z a) := ((G.labels z).sum_comp term).symm
-      _ = _ := by
-        apply Finset.sum_congr rfl
-        intro a _
-        change ((G.mother pol ((G.labels z).symm (G.labels z a))).atNativeCenter z.1).toTaylor.coefficient t l = _
-        rw [Equiv.symm_apply_apply]
-  have regroup : (∑ a : I, ∑ j : J, d^j.val • P j a) =
-      D.readGlobalMeanTensor T z.1 + ∑ l ∈ Finset.range (degree+1), d^l • D.materialMeanDifference A table T C l z.1 := by
-    rw [←G.finite_history_polynomial pol T C degree d z,Finset.sum_comm]
-    dsimp only [P,hist,J]
-    rw [Fin.sum_univ_eq_sum_range]
-    apply Finset.sum_congr rfl
-    intro j _
-    simp only [P,hist,tableSum,Finset.smul_sum,smul_smul]
-    rw [Finset.sum_comm]
-  refine ⟨int,?_⟩
-  simp only [continuum,←regroup,←Finset.sum_sub_distrib]
-  apply (norm_sum_le _ _).trans
-  rw [Finset.sum_mul]
-  apply Finset.sum_le_sum
-  intro a _
-  apply (norm_sum_le _ _).trans
-  rw [Finset.sum_mul]
-  apply Finset.sum_le_sum
-  intro j _
-  rw [←smul_sub,norm_smul,Real.norm_eq_abs,abs_of_nonneg (pow_nonneg hd.1.le _)]
-  have power : d^j.val*d^(degree-j.val+1) = d^(degree+1) := by rw [←pow_add]; congr 1; omega
-  have unit : d^j.val ≤ 1 := pow_le_one₀ hd.1.le (hd.2.trans (min_le_right ..))
-  have tail : d^j.val*(G.radius a d)^N ≤ ∑ b, (G.radius b d)^N :=
-    (mul_le_of_le_one_left (pow_nonneg (bounds a).1.1.le _) unit).trans
-      (Finset.single_le_sum (fun b _ ↦ pow_nonneg (bounds b).1.1.le _) (Finset.mem_univ a))
-  calc
-    _ ≤ d^j.val*(cost (j,a)*(d^(degree-j.val+1)+(G.radius a d)^N)) :=
-      mul_le_mul_of_nonneg_left (paid j a).2 (pow_nonneg hd.1.le _)
-    _ = cost (j,a)*(d^(degree+1)+d^j.val*(G.radius a d)^N) := by rw [←power]; ring
-    _ ≤ _ := mul_le_mul_of_nonneg_left (add_le_add_left tail _) (pos _)
+  obtain ⟨fee,nonneg,paid⟩ := buy 0 N
+  refine ⟨fee,nonneg,?_⟩
+  intro d hd active z hz src
+  obtain ⟨int,_,estimate⟩ := paid d hd active z hz
+  exact ⟨int,by simpa only [norm_iteratedFDeriv_zero] using estimate 0 le_rfl⟩
 
 /-- Purchase all native terms of the actual lower-triangular intensity
 history. The finite set of physical labels is held fixed when z varies.
