@@ -432,6 +432,70 @@ structure SpatialPrimaryReconstruction (S₀ : ℕ) (buffer : Pos) (E₀ : ℝ�
 
 local notation "rebuild" => SpatialPrimaryReconstruction R A site ν source center radius param target window m
 
+/-- A price for the mixed variation of the actual placed position directly
+supplies the reconstruction rows. The wavelength and Taylor gain are removed
+only after that same variation has paid the common error price. -/
+def spatialPrimaryReconstruction_of_variation
+    (steps : ℕ) (buffer : Pos) (E₀ : ℝ≥0)
+    (Ω : slot → Set X) (op : ∀ a, IsOpen (Ω a)) (V : slot → X → Y)
+    (price : slot → X → X → ℝ)
+    (seen : ∀ a, (Bnode a).body ⊆ Ω a)
+    (inside : ∀ a, Ω a ⊆ (Bnode a).spatialSite.chart.target)
+    (placed : ∀ a, EqOn (Bnode a).spatialSite.localReal (V a) (Ω a)) :
+    let scale : Pos := ⟨site.δ, Real.rpow_pos_of_pos site.positive _⟩
+    (∀ a v w, ForcingJet m scale (Ω a) (Bnode a).body
+      (fun z ↦ GlobalEmbedding.Paper.incrementsCoordinateMetricVariation
+        (site.reference ∘ ((Bnode a).spatialSite.chart.symm : X → M)) (V a) z v w)
+      (price a v w)) →
+    (∀ a v w, price a v w ≤ |site.σ| *
+      ((dₛ a : ℝ)^2 * ((dₛ a : ℝ)/buffer)^steps) * ((E₀ : ℝ)*‖v‖*‖w‖)) →
+    rebuild steps buffer E₀ := by
+  intro scale variation paid
+  let D := fun a : slot ↦ (Bnode a).spatialSite
+  let gain := fun a : slot ↦ (dₛ a : ℝ)^2 * ((dₛ a : ℝ)/buffer)^steps
+  let row := fun (a : slot) (v w : X) ↦ (gain a)⁻¹ • (D a).sourceProjection site.reference site.σ v w
+  have nz : site.σ ≠ 0 := mul_ne_zero site.scale.property.ne' site.slope_ne
+  have rows (a : slot) (v w : X) := normalized_primary_projection_of_variation
+    (D a) site.reference site.smooth site.σ nz (V a) v w steps buffer
+    (op a) (seen a) (inside a) (placed a) (variation a v w) (paid a v w)
+  refine ⟨row,?_,?_,?_⟩
+  · intro a z hz v w
+    exact Filter.Eventually.of_forall (fun y ↦ congrFun (rows a v w).1 y)
+  · intro a z hz v w
+    exact ((rows a v w).2.smooth.contDiffAt ((op a).mem_nhds (seen a hz))).of_le (by simp)
+  · intro a z hz k hk v w
+    exact (rows a v w).2.budget.2.2 k hk z hz
+
+/-- Use the section and the actual cut position available at each observer.
+The common price is chosen before the nodes. The union may be empty,
+and no sign choice for the installed slope enters the price. -/
+def spatialPrimaryReconstruction_of_local_variations (steps : ℕ) (buffer : Pos) (E₀ : ℝ≥0) :
+    let scale : Pos := ⟨site.δ, Real.rpow_pos_of_pos site.positive _⟩
+    (∀ a : slot, ∀ z ∈ (Bnode a).body, ∀ v w : X,
+      ∃ O : Set X, ∃ V : X → Y, ∃ c : ℝ, IsOpen O ∧ z ∈ O ∧
+        O ⊆ (Bnode a).spatialSite.chart.target ∧ EqOn (Bnode a).spatialSite.localReal V O ∧
+        ForcingJet m scale O {z} (fun y ↦ GlobalEmbedding.Paper.incrementsCoordinateMetricVariation
+          (site.reference ∘ ((Bnode a).spatialSite.chart.symm : X → M)) V y v w) c ∧
+        c ≤ |site.σ| * ((dₛ a : ℝ)^2 * ((dₛ a : ℝ)/buffer)^steps) * ((E₀:ℝ)*‖v‖*‖w‖)) →
+    rebuild steps buffer E₀ := by
+  intro scale native
+  let D := fun a : slot ↦ (Bnode a).spatialSite
+  let gain := fun a : slot ↦ (dₛ a : ℝ)^2 * ((dₛ a : ℝ)/buffer)^steps
+  let row := fun (a : slot) (v w : X) ↦ (gain a)⁻¹ • (D a).sourceProjection site.reference site.σ v w
+  have nz : site.σ ≠ 0 := mul_ne_zero site.scale.property.ne' site.slope_ne
+  have rows (a : slot) (v w : X) := normalized_primary_projection_of_local_variations
+    (D a) site.reference site.smooth site.σ nz v w steps buffer scale m (Bnode a).body
+    ((E₀:ℝ)*‖v‖*‖w‖) (mul_nonneg (mul_nonneg E₀.property (norm_nonneg _)) (norm_nonneg _))
+    (fun z hz ↦ native a z hz v w)
+  choose Ω opened seen _chart identity paid using rows
+  refine ⟨row, ?_, ?_, ?_⟩
+  · intro a z hz v w
+    exact Filter.Eventually.of_forall (fun y ↦ congrFun (identity a v w) y)
+  · intro a z hz v w
+    exact ((paid a v w).smooth.contDiffAt ((opened a v w).mem_nhds (seen a v w hz))).of_le (by simp)
+  · intro a z hz k hk v w
+    exact (paid a v w).budget.2.2 k hk z hz
+
 open Endpoint.PrimaryGaussianTransport CriticalEmbedding.Phase1 in
 /-- Reconstruct the primary row on each selected spatial and angular node
 from its finite covector expansion. The common price only charges the

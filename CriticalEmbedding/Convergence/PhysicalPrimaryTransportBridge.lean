@@ -161,19 +161,18 @@ theorem primaryGaussianProjection_jet_of_variation (S : FixedGaussianSite n M) (
     σ⁻¹ * incrementsCoordinateMetricVariation G V x u v
   rw [h, h', same.fderiv_eq]
 
-/-- Normalize the combined source after its native variation has paid
-the squared wavelength scale and the Taylor gain. The price applies to
-the chosen angular node at every point of its footprint. -/
+/-- Normalize the combined source on the observed set. A singleton
+observation uses the section and price belonging to that point. -/
 theorem normalized_primary_projection_of_variation (S : FixedGaussianSite n M) (F : M → Y)
     (smooth : ContMDiff IM IY ∞ F) (σ : ℝ) (nz : σ ≠ 0) (V : X → Y) (u v : X)
-    (steps : ℕ) (buffer : Pos) {m : ℕ} {δ : Pos} {Ω : Set X} (op : IsOpen Ω)
-    (seen : S.footprint ⊆ Ω) (target : Ω ⊆ S.chart.target) (placed : EqOn S.localReal V Ω)
-    {C E₀ : ℝ} (jet : ForcingJet m δ Ω S.footprint (fun x ↦ incrementsCoordinateMetricVariation
+    (steps : ℕ) (buffer : Pos) {m : ℕ} {δ : Pos} {Ω Z : Set X} (op : IsOpen Ω)
+    (seen : Z ⊆ Ω) (target : Ω ⊆ S.chart.target) (placed : EqOn S.localReal V Ω)
+    {C E₀ : ℝ} (jet : ForcingJet m δ Ω Z (fun x ↦ incrementsCoordinateMetricVariation
       (F ∘ (S.chart.symm : X → M)) V x u v) C) :
     let gain := (S.width : ℝ)^2 * ((S.width : ℝ)/buffer)^steps
     C ≤ |σ|*gain*E₀ →
     let row := gain⁻¹ • S.sourceProjection F σ u v
-    S.sourceProjection F σ u v = gain • row ∧ ForcingJet m δ Ω S.footprint row E₀ := by
+    S.sourceProjection F σ u v = gain • row ∧ ForcingJet m δ Ω Z row E₀ := by
   intro gain paid row
   have pos : 0 < gain := mul_pos (pow_pos S.width.property _) (pow_pos (div_pos S.width.property buffer.property) _)
   have sourced := primaryGaussianProjection_jet_of_variation S F smooth σ V u v op seen target placed jet
@@ -184,6 +183,37 @@ theorem normalized_primary_projection_of_variation (S : FixedGaussianSite n M) (
       gain⁻¹ * (|σ|⁻¹ * C) ≤ gain⁻¹ * (|σ|⁻¹ * (|σ|*gain*E₀)) :=
         mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left paid (by positivity)) (inv_nonneg.mpr pos.le)
       _ = E₀ := by field_simp [pos.ne', (abs_pos.mpr nz).ne'] <;> ring
+
+/-- Glue native singleton prices when the kernel section, the position
+representative and its open domain were chosen at the observer. All
+sections normalize to the same row of the original placed position. -/
+theorem normalized_primary_projection_of_local_variations (S : FixedGaussianSite n M)
+    (F : M → Y) (smooth : ContMDiff IM IY ∞ F) (σ : ℝ) (nz : σ ≠ 0)
+    (u v : X) (steps : ℕ) (buffer δ : Pos) (m : ℕ) (Z : Set X) (E₀ : ℝ)
+    (nonneg : 0 ≤ E₀) :
+    let gain := (S.width : ℝ)^2 * ((S.width : ℝ)/buffer)^steps
+    (∀ x ∈ Z, ∃ O : Set X, ∃ V : X → Y, ∃ C : ℝ,
+      IsOpen O ∧ x ∈ O ∧ O ⊆ S.chart.target ∧ EqOn S.localReal V O ∧
+      ForcingJet m δ O {x} (fun y ↦ incrementsCoordinateMetricVariation
+        (F ∘ (S.chart.symm : X → M)) V y u v) C ∧ C ≤ |σ|*gain*E₀) →
+    let row := gain⁻¹ • S.sourceProjection F σ u v
+    ∃ Ω : Set X, IsOpen Ω ∧ Z ⊆ Ω ∧ Ω ⊆ S.chart.target ∧
+      S.sourceProjection F σ u v = gain • row ∧ ForcingJet m δ Ω Z row E₀ := by
+  classical
+  intro gain native row
+  choose O V C opened here target placed jets paid using fun x : Z ↦ native x x.property
+  have localPrice (x : Z) := normalized_primary_projection_of_variation S F smooth σ nz (V x) u v
+    steps buffer (opened x) (singleton_subset_iff.mpr (here x)) (target x) (placed x) (jets x) (paid x)
+  let Ω := ⋃ x : Z, O x
+  have regular : ContDiffOn ℝ ∞ row Ω := by
+    intro y hy
+    obtain ⟨x,hx⟩ := mem_iUnion.mp hy
+    exact ((localPrice x).2.smooth.contDiffAt ((opened x).mem_nhds hx)).contDiffWithinAt
+  have pos : 0 < gain := mul_pos (pow_pos S.width.property _) (pow_pos (div_pos S.width.property buffer.property) _)
+  refine ⟨Ω, isOpen_iUnion opened, fun x hx ↦ mem_iUnion.mpr ⟨⟨x,hx⟩,here ⟨x,hx⟩⟩,
+    iUnion_subset target, by simp [row, smul_smul, pos.ne'], regular, regular.of_le (by simp), nonneg, ?_⟩
+  intro i hi x hx
+  exact (localPrice ⟨x,hx⟩).2.budget.2.2 i hi x (mem_singleton x)
 
 private theorem primary_undo_rotation (θ a b p q g h : ℝ)
     (frame : Complex.exp (-((θ:ℝ):ℂ)*Complex.I)*((a:ℂ)+Complex.I*(b:ℂ)) =
