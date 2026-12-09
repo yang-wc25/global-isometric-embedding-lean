@@ -1,4 +1,5 @@
 import CriticalEmbedding.SignedPencils.P03.NativePrescribedEnergyRows
+import CriticalEmbedding.Coefficients.NativeMaterialPathCoordinates
 
 /-!
 # All-angle persistence for the prescribed normal-column radii
@@ -303,6 +304,57 @@ def nativePrescribedBufferAt (bound : ℝ) : Prop :=
         ∀ i, ‖fourEnergyColumns (nativeRadiusColumn seed (w y) y.1 (a j) i)‖=w y i ∧
           3≤finrank ℝ (nativeRadiusColumn seed (w y) y.1 (a j) i).range
 
+private theorem native_prescribed_buffers_on_rank_ball
+    (hw : ∀ i, Continuous (fun y : Slab => w y i)) (hpos : ∀ y i, 0<w y i)
+    (hf : ContMDiff Iₘ 𝓘(ℝ,ReferenceAmbient n) ∞ f)
+    (hiRef : ∀ x, Injective (mfderiv Iₘ 𝓘(ℝ,ReferenceAmbient n) f x)) (hn : 100≤n)
+    (hr : ∀ i, ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hs : ContMDiff Iₘ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
+    (r κ : ℝ) (hrpos : 0<r)
+    (rank : ∀ a∈Metric.closedBall (0 : Par) r, ∀ i x, 3≤finrank ℝ (seed.deformed a i x).toLinearMap.range)
+    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε κ)
+    (bound : ℝ) (hb : 0<bound) :
+    nativePrescribedBufferAt seed D raw z m ρ sf θ d ds lo hi ε δ C code w bound := by
+  let coord := originalSprayRawDecode (OldLine n) (2*n-1)
+  let normBound := min r bound
+  let P := coord ⁻¹' Metric.ball (0 : Par) normBound
+  have hnb : 0<normBound := lt_min hrpos hb
+  have hP : 0<volume P := (Metric.isOpen_ball.preimage coord.continuous).measure_pos volume
+    ⟨0,by change coord 0∈Metric.ball (0 : Par) normBound; rw [map_zero]; exact Metric.mem_ball_self hnb⟩
+  have small (p) (hp : p∈P) : ‖coord p‖<normBound := by
+    simpa only [Metric.mem_ball,dist_zero_right] using hp
+  have ball (p) (hp : p∈P) : coord p∈Metric.closedBall (0 : Par) r := by
+    rw [Metric.mem_closedBall,dist_zero_right]
+    exact (small p hp).le.trans (min_le_left _ _)
+  obtain ⟨t,U,a,cov,h⟩ := native_prescribed_energy_finite_buffers seed D raw z m ρ sf θ d ds b g
+    lo hi ε δ C code w hw hpos hf hiRef hn hr hs r κ rank frames coord P hP ball
+  exact ⟨t,U,fun j => coord (a j),cov,fun j => ⟨(h j).1,(h j).2.1,
+    (small (a j) (h j).2.2.1).trans_le (min_le_right _ _),(h j).2.2.2⟩⟩
+
+/-- The elected smooth endpoint and its terminal fields give all-angle buffers at that
+same coupling. Each buffer parameter lies in the original normal ball and satisfies
+the prescribed size bound. -/
+theorem native_prescribed_buffers_of_smooth_at
+    (hf : ContMDiff Iₘ 𝓘(ℝ,ReferenceAmbient n) ∞ f)
+    (hiRef : ∀ x, Injective (mfderiv Iₘ 𝓘(ℝ,ReferenceAmbient n) f x)) (hn : 100≤n)
+    (hr : ∀ i, ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i)) (ord : lo≤hi)
+    (r κ : ℝ) (hrpos : 0<r)
+    (atPoint : SmallPaths.PrescribedRadiiSmoothAt (b := b) (D := D) (raw := raw) (z := z) (m := m)
+      (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds) (lo := lo) (hi := hi) (δ := δ)
+      (C := C) (code := code) (f := f) (seed := seed) (g := g) ε κ)
+    (fields : ∀ a∈Metric.closedBall (0 : Par) r,
+      TerminalFieldsAt D raw z m ρ sf θ d ds lo hi δ C code seed a ε)
+    (hw : ∀ i, Continuous (fun y : Slab => w y i)) (hpos : ∀ y i, 0<w y i)
+    (bound : ℝ) (hb : 0<bound) :
+    nativePrescribedBufferAt seed D raw z m ρ sf θ d ds lo hi ε δ C code w (min r bound) := by
+  let pulse : M → Icc lo hi := fun _ => ⟨lo,le_rfl,ord⟩
+  have rank (a : Par) (ha : a∈Metric.closedBall (0 : Par) r) (i : OldLine n) (x : M) :
+      3≤finrank ℝ (seed.deformed a i x).toLinearMap.range := by
+    have data := fields a ha 1 le_rfl pulse (fun _ => 0) 0 0 (fun _ => 0) (fun _ => 0)
+    exact (data.2.2.2.2.1 i x).1
+  exact native_prescribed_buffers_on_rank_ball seed D raw z m ρ sf θ d ds b g lo hi ε δ C code w
+    hw hpos hf hiRef hn hr atPoint.2.2.2.1 r κ hrpos rank atPoint.1.2.1 (min r bound) (lt_min hrpos hb)
+
 /-- Apply the weighted result after the original positive coupling has
 been fixed. The radius function and the allowed raw size may be specified
 after that choice; neither affects the original measuring window. -/
@@ -326,21 +378,8 @@ theorem native_basic_window_prescribed_buffers
   refine ⟨seed,e,he,?_⟩
   intro ε hε w hcw hpw bound hb
   have heps : |ε|≤e := by simpa only [abs_of_pos hε.1] using hε.2
-  let coord := originalSprayRawDecode (OldLine n) (2*n-1)
-  let normBound := min r bound
-  let P := coord ⁻¹' Metric.ball (0 : Par) normBound
-  have hnb : 0<normBound := lt_min hpos hb
-  have hP : 0<volume P := (Metric.isOpen_ball.preimage coord.continuous).measure_pos volume
-    ⟨0,by change coord 0∈Metric.ball (0 : Par) normBound; rw [map_zero]; exact Metric.mem_ball_self hnb⟩
-  have small (p) (hp : p∈P) : ‖coord p‖<normBound := by
-    simpa only [Metric.mem_ball,dist_zero_right] using hp
-  have ball (p) (hp : p∈P) : coord p∈Metric.closedBall (0 : Par) r := by
-    rw [Metric.mem_closedBall,dist_zero_right]
-    exact (small p hp).le.trans (min_le_left _ _)
-  obtain ⟨t,U,a,cov,h⟩ := native_prescribed_energy_finite_buffers seed D raw z m ρ sf θ d ds b g
-    lo hi ε δ C code w hcw hpw hf hiRef hn hr (solve ε heps).1 r κ rank (works ε hε).2.2.1 coord P hP ball
-  exact ⟨t,U,fun j => coord (a j),cov,fun j => ⟨(h j).1,(h j).2.1,
-    (small (a j) (h j).2.2.1).trans_le (min_le_right _ _),(h j).2.2.2⟩⟩
+  exact native_prescribed_buffers_on_rank_ball seed D raw z m ρ sf θ d ds b g lo hi ε δ C code w
+    hcw hpw hf hiRef hn hr (solve ε heps).1 r κ hpos rank (works ε hε).2.2.1 bound hb
 
 /-- In every chart of the same finite terminal atlas the original bounded
 pulse is retained in the slow argument of the coefficient. Hence the
