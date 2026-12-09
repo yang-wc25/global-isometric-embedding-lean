@@ -56,6 +56,8 @@ end AlgebraicCoordinates
 
 section Material
 
+set_option maxHeartbeats 1200000
+
 variable {X S Z E : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
   [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
   [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
@@ -63,10 +65,15 @@ variable {X S Z E : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDim
   (M : S → MaterialCubicOperator Z X) (s₀ : S) (hM : Function.Injective (materialCubicForm (M s₀)))
   (P : Submodule ℝ X) (test : S → P →L[ℝ] X)
 local notation "W₀" => materialCubicHeld (M s₀)
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+private local instance movingMaterialSchurWAddCommGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
-variable (C : W₀ →ₗ[ℝ] E) {G r : ℕ} (u : Fin G → X)
-  (L : (i : Fin G) → Basis (Fin r) ℝ (leftAt W₀ C (u i))) (R : (i : Fin G) → Basis (Fin r) ℝ (rightAt W₀ C (u i)))
+private local instance movingMaterialSchurBilinAddCommGroup : AddCommGroup (LinearMap.BilinForm ℝ X) :=
+  inferInstanceAs (AddCommGroup (X →ₗ[ℝ] X →ₗ[ℝ] ℝ))
+private local instance movingMaterialSchurBilinFinite : FiniteDimensional ℝ (LinearMap.BilinForm ℝ X) :=
+  inferInstanceAs (FiniteDimensional ℝ (X →ₗ[ℝ] X →ₗ[ℝ] ℝ))
+variable (C : materialCubicHeld (M s₀) →ₗ[ℝ] E) {G r : ℕ} (u : Fin G → X)
+  (L : (i : Fin G) → Basis (Fin r) ℝ (leftAt (materialCubicHeld (M s₀)) C (u i)))
+  (R : (i : Fin G) → Basis (Fin r) ℝ (rightAt (materialCubicHeld (M s₀)) C (u i)))
 
 private abbrev Shape := C.ker →ₗ[ℝ] W₀
 private abbrev Joint := JointSource (G := G) (r := r) W₀ C
@@ -77,12 +84,22 @@ private def materialForget : MaterialCubicOperator Z X →ₗ[ℝ] (Z →ₗ[ℝ
   map_add' _ _ := by ext; rfl
   map_smul' _ _ := by ext; rfl
 
+private theorem materialCubicOperator_finiteDimensional :
+    FiniteDimensional ℝ (MaterialCubicOperator Z X) := by
+  have : FiniteDimensional ℝ (Z →ₗ[ℝ] LinearMap.BilinForm ℝ X) :=
+    inferInstanceAs (FiniteDimensional ℝ (Z →ₗ[ℝ] (X →ₗ[ℝ] X →ₗ[ℝ] ℝ)))
+  have : IsNoetherian ℝ (Z →ₗ[ℝ] LinearMap.BilinForm ℝ X) :=
+    isNoetherian_of_isNoetherianRing_of_finite ℝ (Z →ₗ[ℝ] LinearMap.BilinForm ℝ X)
+  exact Module.Finite.of_injective (materialForget (X := X) (Z := Z)) fun f g hfg => by
+    ext z x y
+    exact congrArg (fun φ : Z →ₗ[ℝ] LinearMap.BilinForm ℝ X => φ z x y) hfg
+
 /-- At a displaced mark this is the material form of the same row label
 in the fixed finite-dimensional material chart. -/
 def movingHeldRows (s : S) : W₀ →ₗ[ℝ] LinearMap.BilinForm ℝ X :=
   (materialCubicForm (M s)).comp (materialCubicRowEquiv (M s₀) hM).symm.toLinearMap
 
-theorem movingHeldRows_self : movingHeldRows M s₀ hM s₀ = W₀.subtype := by
+theorem movingHeldRows_self : movingHeldRows M s₀ hM s₀ = (materialCubicHeld (M s₀)).subtype := by
   ext1 w
   exact congrArg Subtype.val ((materialCubicRowEquiv (M s₀) hM).apply_symm_apply w)
 
@@ -96,7 +113,8 @@ private def materialAt (z : Source (G := G) (r := r) M s₀ C) (x : X) :
     C.ker →ₗ[ℝ] X →ₗ[ℝ] ℝ :=
   ((movingHeldRows M s₀ hM z.1).comp (markedShape M s₀ C z)).flip x
 
-def movingMaterialSchurResidual (z : Source (G := G) (r := r) M s₀ C) :=
+def movingMaterialSchurResidual (z : Source (G := G) (r := r) M s₀ C) :
+    SchurNormalArray G r × (Fin G → Fin (finrank ℝ P) → ℝ) :=
   let F := fun i => materialAt M s₀ hM C z (markedAxis M s₀ C z i)
   let Q := fun i => (kernelForm W₀ C).flip (u i)
   (fun i a t => continuedSchurFrameReading (Q i) (F i) (F i) (L i a) (R i t),
@@ -124,7 +142,8 @@ private theorem markedShape_smooth : ContDiff ℝ ∞ (fun z : Source (G := G) (
 private theorem markedAxis_smooth (i : Fin G) : ContDiff ℝ ∞ (fun z : Source (G := G) (r := r) M s₀ C =>
     cubicKernelCoordinatesEquiv X (markedAxis M s₀ C z i)) := by
   simp only [markedAxis,LinearEquiv.apply_symm_apply]
-  exact (ContinuousLinearMap.proj i).contDiff.comp (contDiff_fst.comp (contDiff_snd.comp contDiff_snd))
+  exact (contDiff_apply ℝ (fun _ : Fin G => CubicKernelCoordinates X) i).comp
+    (contDiff_fst.comp (contDiff_snd.comp contDiff_snd))
 
 private theorem materialAt_smooth (O : Set S) (h : ContDiffOn ℝ ∞ M O)
     (x : Source (G := G) (r := r) M s₀ C → X)
@@ -133,15 +152,24 @@ private theorem materialAt_smooth (O : Set S) (h : ContDiffOn ℝ ∞ M O)
       (markDomain M s₀ C O) := by
   let e := materialCubicRowEquiv (M s₀) hM
   let f := materialForget (X := X) (Z := Z)
+  haveI : FiniteDimensional ℝ (MaterialCubicOperator Z X) :=
+    materialCubicOperator_finiteDimensional (X := X) (Z := Z)
   let L : MaterialCubicOperator Z X →ₗ[ℝ] W₀ →ₗ[ℝ] LinearMap.BilinForm ℝ X :=
     ((LinearMap.llcomp ℝ W₀ Z (LinearMap.BilinForm ℝ X)).flip e.symm.toLinearMap).comp f
-  let a := ((cubicKernelCoordinatesEquiv _).toLinearMap.comp L).toContinuousLinearMap
+  let a := ((cubicKernelCoordinatesEquiv (W₀ →ₗ[ℝ] LinearMap.BilinForm ℝ X)).toLinearMap.comp L).toContinuousLinearMap
   have hm := h.comp contDiff_fst.contDiffOn (fun z (hz : z ∈ markDomain (G := G) (r := r) M s₀ C O) => hz)
-  have hrows : ContDiffOn ℝ ∞ (fun z => cubicKernelCoordinatesEquiv _ (movingHeldRows M s₀ hM z.1))
-      (markDomain (G := G) (r := r) M s₀ C O) := a.contDiff.comp_contDiffOn hm
-  have hcomp := smooth_algebraic_bilinear (LinearMap.llcomp ℝ C.ker W₀ (LinearMap.BilinForm ℝ X))
+  have hrows : ContDiffOn ℝ ∞ (fun z => cubicKernelCoordinatesEquiv (W₀ →ₗ[ℝ] LinearMap.BilinForm ℝ X) (movingHeldRows M s₀ hM z.1))
+      (markDomain (G := G) (r := r) M s₀ C O) :=
+    (a.contDiff.comp_contDiffOn hm).congr fun z _ => by
+      change cubicKernelCoordinatesEquiv (W₀ →ₗ[ℝ] LinearMap.BilinForm ℝ X) (movingHeldRows M s₀ hM z.1) =
+        cubicKernelCoordinatesEquiv (W₀ →ₗ[ℝ] LinearMap.BilinForm ℝ X) (L (M z.1))
+      exact congrArg _ (by ext w x y; rfl)
+  let compMap : (W₀ →ₗ[ℝ] LinearMap.BilinForm ℝ X) →ₗ[ℝ] Shape M s₀ C →ₗ[ℝ] (C.ker →ₗ[ℝ] LinearMap.BilinForm ℝ X) :=
+    LinearMap.llcomp ℝ (↥C.ker) (↥W₀) (LinearMap.BilinForm ℝ X)
+  have hcomp := smooth_algebraic_bilinear compMap
     _ _ hrows (markedShape_smooth (G := G) (r := r) M s₀ C).contDiffOn
-  exact smooth_algebraic_bilinear applySecondSlot _ _ hcomp hx
+  exact (smooth_algebraic_bilinear applySecondSlot _ _ hcomp hx).congr fun z _ =>
+    congrArg _ (by ext v y; rfl)
 
 def movingMaterialSchurDomain (O : Set S) : Set (Source (G := G) (r := r) M s₀ C) :=
   markDomain M s₀ C O ∩ ⋂ i, {z | schurFramePivot ((kernelForm W₀ C).flip (u i))
@@ -156,11 +184,14 @@ theorem movingMaterialSchurDomain_open (O : Set S) (ho : IsOpen O) (hm : ContDif
   have hopen (i : Fin G) : IsOpen (U ∩ {z | schurFramePivot ((kernelForm W₀ C).flip (u i))
       (materialAt M s₀ hM C z (markedAxis M s₀ C z i))}) := by
     have hh := (h i).continuousOn.isOpen_inter_preimage hU (schurFramePivot_isOpen ((kernelForm W₀ C).flip (u i)))
-    simpa only [Set.preimage_setOf_eq,LinearEquiv.symm_apply_apply] using hh
+    change IsOpen (U ∩ {a | schurFramePivot ((kernelForm W₀ C).flip (u i))
+      ((cubicKernelCoordinatesEquiv (C.ker →ₗ[ℝ] X →ₗ[ℝ] ℝ)).symm
+        (cubicKernelCoordinatesEquiv (C.ker →ₗ[ℝ] X →ₗ[ℝ] ℝ) (materialAt M s₀ hM C a (markedAxis M s₀ C a i))))}) at hh
+    simpa only [LinearEquiv.symm_apply_apply] using hh
   convert hU.inter (isOpen_iInter_of_finite hopen) using 1
   ext z
   simp only [movingMaterialSchurDomain,U,Set.mem_inter_iff,Set.mem_iInter,Set.mem_setOf_eq]
-  tauto
+  exact ⟨fun ⟨h1,h2⟩ => ⟨h1,fun i => ⟨h1,h2 i⟩⟩, fun ⟨h1,h2⟩ => ⟨h1,fun i => (h2 i).2⟩⟩
 
 theorem movingMaterialSchurResidual_smooth (O : Set S) (ho : IsOpen O)
     (hm : ContDiffOn ℝ ∞ M O) (htest : ContDiffOn ℝ ∞ test O) :
@@ -183,8 +214,11 @@ theorem movingMaterialSchurResidual_smooth (O : Set S) (ho : IsOpen O)
       T (hF i) h (mem_iInter.mp hz.2 i) (L i a) (R i t)
   apply ContDiffAt.contDiffWithinAt
   apply ContDiffAt.prodMk
-  · exact contDiffAt_pi.mpr fun i => contDiffAt_pi.mpr fun a => contDiffAt_pi.mpr fun t =>
-      hentry i a t _ (hF i)
+  · letI : ∀ _ : Fin G, NormedSpace ℝ (Matrix (Fin r) (Fin r) ℝ) :=
+      fun _ => Matrix.normedSpace
+    exact (contDiffAt_pi (F' := fun _ : Fin G => Matrix (Fin r) (Fin r) ℝ)).mpr fun i =>
+      (contDiffAt_pi (F' := fun _ : Fin r => Fin r → ℝ)).mpr fun a =>
+        (contDiffAt_pi (F' := fun _ : Fin r => ℝ)).mpr fun t => hentry i a t _ (hF i)
   · apply contDiffAt_pi.mpr
     intro i
     apply contDiffAt_pi.mpr
@@ -215,7 +249,7 @@ theorem movingMaterialSchur_zero_chart
     (hs : ContDiffOn ℝ ∞ test O) (htest : test s₀ = P.subtypeL)
     (hsym : ∀ q : W₀, ∀ x y : X, (q : LinearMap.BilinForm ℝ X) x y = (q : LinearMap.BilinForm ℝ X) y x)
     (hL : LinearIndependent ℝ (schurMarkedLeft W₀ C u L))
-    (hR : LinearIndependent ℝ (fun k : Fin G × Fin r => (W₀.subtype.flip (u k.1)).flip (R k.1 k.2 : X)))
+    (hR : LinearIndependent ℝ (fun k : Fin G × Fin r => ((materialCubicHeld (M s₀)).subtype.flip (u k.1)).flip (R k.1 k.2 : X)))
     (hW : finrank ℝ W₀ = 2*finrank ℝ X-1) (hn : 1 ≤ finrank ℝ X)
     (hur : ∀ i, u i ∉ rightAt W₀ C (u i)) (J : ℕ)
     (hdouble : ∀ v w : X, LinearIndependent ℝ ![v,w] → finrank ℝ (schurDoubleStressKernel W₀ v w) ≤ J)
@@ -229,7 +263,7 @@ theorem movingMaterialSchur_zero_chart
   let f := movingMaterialSchurResidual M s₀ hM P test C u L R
   let c := jointOrigin W₀ C u Λ
   let inc : Joint (G := G) (r := r) M s₀ C → Source (G := G) (r := r) M s₀ C := fun z => (s₀,z)
-  have hinc : DifferentiableAt ℝ inc c := differentiableAt_const.prodMk differentiableAt_id
+  have hinc : DifferentiableAt ℝ inc c := (differentiableAt_const s₀).prodMk differentiableAt_id
   have hD := movingMaterialSchurDomain_open (r := r) M s₀ hM C u O ho hm
   have hc := movingMaterialSchurDomain_center M s₀ hM C u O h₀ Λ
   have hf := movingMaterialSchurResidual_smooth M s₀ hM P test C u L R O ho hm hs
@@ -237,16 +271,26 @@ theorem movingMaterialSchur_zero_chart
   have he : f ∘ inc = movingJointSchurEquations W₀ C P u L R :=
     funext (movingMaterialSchurResidual_fixed M s₀ hM P test C u L R htest)
   have hr := movingJointSchur_rank W₀ C P u L R Λ hsym hL hR hW hn hur hne J hdouble
-  rw [← he,fderiv_comp c hdiff hinc] at hr
+  have hc' : fderiv ℝ (f ∘ inc) c = (fderiv ℝ f (s₀,c)).comp (fderiv ℝ inc c) :=
+    fderiv_comp c hdiff hinc
+  rw [← he] at hr
+  change G*r*r+G*(finrank ℝ P-(J+G*r+1)) ≤ finrank ℝ (fderiv ℝ (f ∘ inc) c).range at hr
+  rw [hc'] at hr
   have hd : G*r*r+G*(finrank ℝ P-(J+G*r+1)) ≤ finrank ℝ (fderiv ℝ f (s₀,c)).range :=
     hr.trans (Submodule.finrank_mono (LinearMap.range_comp_le_range _ _))
   obtain ⟨N,m,U,γ,hN,hcN,_,hU,hγ,hcost,hcover,_⟩ :=
     exists_actual_rank_zero_chart _ hD f hf (s₀,c) hc hz
   have hdim : finrank ℝ (Source (G := G) (r := r) M s₀ C) =
       finrank ℝ S + (finrank ℝ (Shape M s₀ C) + (G*finrank ℝ X+G*r*r)) := by
-    simp [Source,Joint,JointSource,SchurNormalArray,Matrix,Module.finrank_prod,
-      Module.finrank_pi_fintype,CubicKernelCoordinates,Nat.mul_assoc]
+    change finrank ℝ (S × (CubicKernelCoordinates (Shape M s₀ C) ×
+      ((Fin G → CubicKernelCoordinates X) × (Fin G → Matrix (Fin r) (Fin r) ℝ)))) = _
+    simp only [CubicKernelCoordinates,Module.finrank_prod,Module.finrank_pi_fintype,
+      finrank_euclideanSpace_fin,Module.finrank_matrix,Module.finrank_self,mul_one,
+      Fintype.card_fin,Finset.sum_const,Finset.card_univ,smul_eq_mul,Nat.mul_assoc]
   rw [hdim] at hcost
+  have hbound : m + (G*r*r + G*(finrank ℝ P - (J + G*r + 1))) ≤
+      finrank ℝ S + (finrank ℝ (Shape M s₀ C) + (G*finrank ℝ X + G*r*r)) :=
+    (Nat.add_le_add_left hd m).trans_eq hcost
   exact ⟨N,m,U,γ,hN,hcN,hU,hγ,by omega,hcover⟩
 
 def materialFrameAtMark (s : S) (T : Shape M s₀ C) : C.ker →ₗ[ℝ] materialCubicHeld (M s) :=
@@ -303,7 +347,7 @@ theorem movingMaterial_failure_solves (s : S) (T : Shape M s₀ C) (v : Fin G �
       (materialAt M s₀ hM C z (markedAxis M s₀ C z i))
       (materialAt M s₀ hM C z (markedAxis M s₀ C z i)) (L i a) (R i t) = 0
     simp only [z,markedAxis_input,materialAt_input]
-    exact (hval i a t (F i)).trans (DFunLike.congr_fun (A i a).property (B i t))
+    exact (hval i a t (F i)).trans (DFunLike.congr_fun (A i a).property (B i t : X))
   · ext i k₀
     let z := markFrameData M s₀ C s T v Z
     let x := test s (finBasis ℝ P k₀)
@@ -325,7 +369,7 @@ abbrev MovingMaterialFrameBase :=
   S × (CubicKernelCoordinates (Shape M s₀ C) × (Fin G → CubicKernelCoordinates X))
 
 private def baseMaterialData (s : S) (T : Shape M s₀ C) (v : Fin G → X) :
-    MovingMaterialFrameBase M s₀ C := (s,cubicKernelCoordinatesEquiv _ T,fun i => cubicKernelCoordinatesEquiv X (v i))
+    MovingMaterialFrameBase (G := G) M s₀ C := (s,cubicKernelCoordinatesEquiv _ T,fun i => cubicKernelCoordinatesEquiv X (v i))
 
 /-- A single mark/frame/directions neighborhood covers every equal-rank
 true failure of the moving material, after projecting the compact
@@ -336,7 +380,7 @@ theorem movingMaterialSchur_projected_charts
     (hs : ContDiffOn ℝ ∞ test O) (htest : test s₀ = P.subtypeL)
     (hsym : ∀ q : W₀, ∀ x y : X, (q : LinearMap.BilinForm ℝ X) x y = (q : LinearMap.BilinForm ℝ X) y x)
     (hL : LinearIndependent ℝ (schurMarkedLeft W₀ C u L))
-    (hR : LinearIndependent ℝ (fun k : Fin G × Fin r => (W₀.subtype.flip (u k.1)).flip (R k.1 k.2 : X)))
+    (hR : LinearIndependent ℝ (fun k : Fin G × Fin r => ((materialCubicHeld (M s₀)).subtype.flip (u k.1)).flip (R k.1 k.2 : X)))
     (hW : finrank ℝ W₀ = 2*finrank ℝ X-1) (hn : 1 ≤ finrank ℝ X)
     (hur : ∀ i, u i ∉ rightAt W₀ C (u i)) (J : ℕ)
     (hdouble : ∀ v w : X, LinearIndependent ℝ ![v,w] → finrank ℝ (schurDoubleStressKernel W₀ v w) ≤ J) :

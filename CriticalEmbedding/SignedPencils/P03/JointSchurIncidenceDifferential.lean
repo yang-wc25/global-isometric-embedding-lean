@@ -23,7 +23,7 @@ variable {X E : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
   (R : (i : Fin G) → Basis (Fin r) ℝ (rightAt W C (u i)))
   (Λ : Fin G → Matrix (Fin r) (Fin r) ℝ)
 
-local instance : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+private local instance jointSchurIncidenceWAddCommGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
 private abbrev Shape := C.ker →ₗ[ℝ] W
 private abbrev Bil := C.ker →ₗ[ℝ] X →ₗ[ℝ] ℝ

@@ -97,7 +97,7 @@ section Material
 variable {X K E : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
   [AddCommGroup K] [Module ℝ K] [FiniteDimensional ℝ K] [AddCommGroup E] [Module ℝ E]
   (W : Submodule ℝ (LinearMap.BilinForm ℝ X))
-local instance : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+private local instance compactSchurCoverWAddCommGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
 /-- Evaluation of the material pencil at a frame of held forms. -/
 def framedSchurForm (T : K →ₗ[ℝ] W) (u : X) : K →ₗ[ℝ] X →ₗ[ℝ] ℝ :=
