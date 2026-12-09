@@ -244,7 +244,7 @@ def withRegisteredNativeInvoice (H : Debit) (z : NativeInteger n pos Nmin)
     (pieces : Group → Fin 2 → M → ℝ) (pull : Eu n → M)
     (start : Window (Register n) (physicalTerminalLabels H) (Fin «D».beforePulse) (Fin 2) n N N)
     (payScale : (nativeInvoicePlan (N:=N) «D» z choices raw pull ε pieces (terminalDebitChartData H pull)).Entry → ℝ)
-    (payWidth : (nativeInvoicePlan (N:=N) «D» z choices raw pull ε pieces (terminalDebitChartData H pull)).Entry → Scale) :
+    (payWidth : (nativeInvoicePlan (N:=N) «D» z choices raw pull ε pieces (terminalDebitChartData H pull)).Entry → Installation.TerminalMetricBudget.Scale) :
     Window (Register n) (physicalTerminalLabels H) (Fin «D».beforePulse) (Fin 2) n N N :=
   { start with
     plan := nativeInvoicePlan (N:=N) «D» z choices raw pull ε pieces (terminalDebitChartData H pull)
@@ -269,7 +269,7 @@ theorem native_funded_materials_read (H : Debit) (z : NativeInteger n pos Nmin)
     (payScale : (nativeInvoicePlan (N:=N) «D» z choices raw (e.symm : Eu n → M) ε pieces
       (terminalDebitChartData H (e.symm : Eu n → M))).Entry → ℝ)
     (payWidth : (nativeInvoicePlan (N:=N) «D» z choices raw (e.symm : Eu n → M) ε pieces
-      (terminalDebitChartData H (e.symm : Eu n → M))).Entry → Scale) :
+      (terminalDebitChartData H (e.symm : Eu n → M))).Entry → Installation.TerminalMetricBudget.Scale) :
     let pull := (e.symm : Eu n → M)
     let registered := withRegisteredNativeInvoice (N:=N) «D» H z choices raw ε pieces pull start payScale payWidth
     let w := withNativeTangentLift (carriedTerminalWindow (terminalFourierChartData T pull)
