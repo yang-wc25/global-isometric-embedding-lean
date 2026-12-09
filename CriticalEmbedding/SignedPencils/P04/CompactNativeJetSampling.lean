@@ -256,6 +256,42 @@ theorem NativeMarkedCell.exists_uniform_radial_mixedStressRangeSection_bound_on_
   exact nonneg_smul_opNorm_le (D := StrongDual ℝ (v.2.1).ker) (G := StrongDual ℝ W)
     (mixedStressRangeSection j v.2.1 ξ) (inv_nonneg.mpr hpos.le) (bound v hv scale hscale t ht)
 
+/-- Shrink the material ball of the given cell around its surjective center. A single
+price then controls its fixed sections at every original scale and radial frequency. -/
+theorem NativeMarkedCell.exists_closedBall_radial_mixedStressRangeSection_bound {r : ℕ}
+    [FiniteDimensional ℝ A] (c : NativeMarkedCell r A P W S N ι) (j : S ≃ₗ[ℝ] SymmetricSquare W)
+    (metric : S ≃L[ℝ] StrongDual ℝ S) (e : Basis ι ℝ W)
+    {C₀ : Shape} {D₀ : W →L[ℝ] Shape} (s : NativeCubicCenter r j metric e C₀ D₀ P K κ)
+    (x : A) {μ : Measure (NativeMarkSource r c.d)} {L : Set (NativeMarkSource r c.d)}
+    (hL : IsCompact L) {δ : ℝ} (hδ : 0 < δ)
+    (works : ∀ v ∈ Metric.ball (x,(C₀,D₀)) δ, c.works j metric e s μ L v)
+    (smooth : c.smoothOnGuard) (hscale : 0 < c.scale) :
+    ∃ δ' price : ℝ, 0 < δ' ∧ δ' < δ ∧ 0 < price ∧
+      ∀ v ∈ Metric.closedBall (x,(C₀,D₀)) δ', c.works j metric e s μ L v ∧
+        Function.Surjective v.2.1 ∧ ∀ scale ∈ Icc (0 : ℝ) c.scale, ∀ t ∈ L, ∀ a : ℝ, 1 ≤ a →
+          ContinuousLinearMap.opNorm (E := StrongDual ℝ (v.2.1).ker) (F := StrongDual ℝ W)
+            (σ₁₂ := RingHom.id ℝ)
+            (mixedStressRangeSection j v.2.1 (a • s.chart (1,c.angle (v,c.sectionPoint v + scale • t)))) ≤
+              a⁻¹ * price := by
+  let o : CellRaw := (x,(C₀,D₀))
+  have row : Continuous (fun v : CellRaw => v.2.1) := continuous_fst.comp continuous_snd
+  have near : {v : CellRaw | Function.Surjective v.2.1} ∈ 𝓝 o :=
+    (row.continuousAt (x := o)).eventually
+      (CriticalEmbedding.Stress.isOpen_surjective_finite_target.mem_nhds s.onto)
+  obtain ⟨ε, hε, rows⟩ := Metric.mem_nhds_iff.mp near
+  let δ' := min δ ε / 2
+  have pos : 0 < δ' := half_pos (lt_min hδ hε)
+  have small : δ' < min δ ε := half_lt_self (lt_min hδ hε)
+  have hδ' : δ' < δ := small.trans_le (min_le_left _ _)
+  have hε' : δ' < ε := small.trans_le (min_le_right _ _)
+  have closedWorks : ∀ v ∈ Metric.closedBall o δ', c.works j metric e s μ L v :=
+    fun v hv => works v (Metric.mem_ball.mpr ((Metric.mem_closedBall.mp hv).trans_lt hδ'))
+  have onto : ∀ v ∈ Metric.closedBall o δ', Function.Surjective v.2.1 :=
+    fun _ hv => rows (Metric.mem_ball.mpr ((Metric.mem_closedBall.mp hv).trans_lt hε'))
+  obtain ⟨price, hp, bound⟩ := c.exists_uniform_radial_mixedStressRangeSection_bound_on_tube
+    j metric e s (isCompact_closedBall o δ') hL closedWorks smooth onto (ρ := c.scale) ⟨hscale.le, le_rfl⟩
+  exact ⟨δ', price, pos, hδ', hp, fun v hv => ⟨closedWorks v hv, onto v hv, bound v hv⟩⟩
+
 /-- The fixed section at each translated point of the closed tube solves both compatible
 Schwartz residuals. One price bounds all seminorms before the point and harmonic are chosen. -/
 theorem NativeMarkedCell.exists_uniform_mixedStress_schwartz_section_on_tube {r : ℕ}
@@ -476,3 +512,4 @@ end CriticalEmbedding.SignedPencils.P04
 #print axioms CriticalEmbedding.SignedPencils.P04.NativeMarkedCell.exists_uniform_mixedStress_schwartz_section_on_tube
 #print axioms CriticalEmbedding.SignedPencils.P04.NativeMarkedCell.exists_uniform_radial_mixedStressRangeSection_bound_on_tube
 #print axioms CriticalEmbedding.SignedPencils.P04.NativeMarkedCell.exists_uniform_radial_mixedStress_schwartz_section_on_tube
+#print axioms CriticalEmbedding.SignedPencils.P04.NativeMarkedCell.exists_closedBall_radial_mixedStressRangeSection_bound
