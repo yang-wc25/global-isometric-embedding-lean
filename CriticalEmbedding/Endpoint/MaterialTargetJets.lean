@@ -5257,6 +5257,59 @@ theorem SpatialGaussianFamily.Coefficients.exists_physicalAmplitude_cutSlot
   rw [smul_smul,neg_mul,div_mul_cancel₀ _ radius,neg_smul,← sub_eq_add_neg] at moved
   exact buffer ⟨⟨by linarith [hd.1,hr],hd.2⟩,interior_subset moved⟩
 
+/-- On the owner chart, the zeroth material grade used by the placed normal mean and
+the positive-width center and angle integral give the right component jet of the
+registered quadrature. All sources keep their actual cutoffs and original laws. -/
+theorem SpatialGaussianFamily.exists_registered_center_mean_right_jet
+    (T : SymmetricTensorSection (I := 𝓘(ℝ,X)) (M := M)) (scalar : ℝ)
+    (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ D.domain) :
+    let intensity := (constructedMeanGrade A (fun z ↦ D.readGlobalMeanTensor T z.1)
+      scalar (G.table pol).operator 0).2
+    (∀ a : I, G.Coefficients a intensity) →
+    let mother := G.mother pol
+    let weight := fun (a : I) (d : ℝ) (x : X) (θ : ↥Kθ) ↦
+      ((mother a).siteIntensity intensity x * (mother a).centerJacobian x) * (mother a).scalar d x 0 θ
+    let family := fun (a : I) (d : ℝ) (x : X) ↦ ((G.plan a).family d x).reweight (weight a d x)
+    let ν := fun d : ℝ ↦ ENNReal.ofReal ((d^n)⁻¹) • (volume : Measure X)
+    let mean := fun (d : ℝ) (y : X) ↦ ∑ a : I, ∫ x : X, ∫ θ : ↥Kθ,
+      (family a d x).chartMean (site.chart i) θ y ∂((mother a).siteLaw x) ∂(ν d)
+    let lead := fun y : X ↦ normalMeanStressReader D.stress
+      (D.primaryMeanLeadingOnChart A (G.table pol) T scalar y)
+    ∃ r > 0, (∀ a, r ≤ (G.plan a).cap) ∧ ∃ flight > 0,
+      ∀ m N : ℕ, ∃ C ≥ 0, ∀ d ∈ Ioc (0:ℝ) r,
+        (∀ a, G.radius a d ∈ Ioc (0:ℝ) 1 ∧ |d / G.radius a d| ≤ flight) →
+        (∀ a, ∀ᵐ x ∂(ν d), ∀ᵐ θ ∂((mother a).siteLaw x), 0 ≤ weight a d x θ) →
+        ∀ z ∈ centers, ∀ j ≤ m, ∀ δ ≥ 0, ∀ u v : X,
+          Nonempty (QuarticComponentJet (fun y ↦ lead y u v - mean d y u v) z j δ
+            ((δ^j * (C * (d + ∑ a, (G.radius a d)^N))) * (‖u‖ * ‖v‖))) := by
+  classical
+  intro intensity coeff mother weight family ν mean lead
+  obtain ⟨r,hr,cap,flight,hflight,buy⟩ :=
+    G.exists_table_mean_jet_remainder pol intensity coeff centers compact inside
+  refine ⟨r,hr,cap,flight,hflight,?_⟩
+  intro m N
+  obtain ⟨C,hC,price⟩ := buy m N
+  refine ⟨C,hC,?_⟩
+  intro d hd radii positive
+  let physical := fun (a : I) (y : X) ↦
+    ((normalMeanStressReader D.stress).comp (G.transport a).toContinuousLinearMap)
+      (∫ off : X, ((mother a).atNativeCenter y).physicalAmplitude intensity off d ∂(mother a).nativeMeasure)
+  have same (a : I) (y : X) :
+      (∫ x : X, ∫ θ : ↥Kθ, (family a d x).chartMean (site.chart i) θ y
+        ∂((mother a).siteLaw x) ∂(ν d)) = physical a y :=
+    congrFun (G.mother_centerIntegral_eq_native_physicalAmplitude_of_ae_nonneg pol a intensity
+      ⟨d,hd.1⟩ (positive a)) y
+  have center : mean d = fun y ↦ ∑ a, physical a y := by
+    funext y
+    exact Finset.sum_congr rfl fun a _ ↦ same a y
+  intro z hz j hj δ hδ u v
+  obtain ⟨regular,bound⟩ := price d hd radii z hz
+  rw [center]
+  refine quadrature_bilinear_jet (O := Set.univ)
+    (f := fun y ↦ lead y - ∑ a, physical a y) isOpen_univ (mem_univ z)
+    (regular.of_le (by simp)).contDiffWithinAt hδ ?_ u v
+  exact mul_le_mul_of_nonneg_left (bound j hj) (pow_nonneg hδ j)
+
 end MovingCutHermitian
 
 end CriticalEmbedding.Endpoint
