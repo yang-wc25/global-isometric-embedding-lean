@@ -1,0 +1,71 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-accel-1-1796802622496",
+  "timestamp_utc": "2026-12-09T07:51:19Z",
+  "commit_sha": "5131fa87879d198d7e2a62da61f39e8af419ddde",
+  "worker_session": "lean-accel-1",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 1,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.PhysicalHermiteTransport"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.compact_physical_gram_prices",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.physicalSchwartzUntransport_rescaledSource_L2_price",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.physicalSchwartzRescaledSource_rectangle",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.physicalSchwartzUntransport_centered_uniform_prices",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.jointPhysicalSchwartzRestore_apply",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.movingPhysicalSchwartzValue_prices",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.physicalHermite_projected_strain_residual",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.physical_centered_rescaling_jet_price",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.physical_centered_row_schwartz_jet_price",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.physicalHermite_complement_projection_row",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.physicalHermite_cut_complement_projection_row",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_physicalHermite_cut_complement_projection_price",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.physicalHermite_cut_normal_row_variation_price",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_physicalHermite_cut_normal_row_variation_price"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/PhysicalHermiteTransport.lean": {
+      "bytes": 168680,
+      "git_blob_sha": "7bf85f36632e8130e90c573a0d87f6df7bacc364"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.PhysicalHermiteTransport",
+      "exit_code": 1,
+      "duration_sec": 39.64,
+      "output_bytes": 897424
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 103312,
+      "git_blob_sha": "040cf75ba85374b17a21428de654357e70a825e4"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 76.89
+}
