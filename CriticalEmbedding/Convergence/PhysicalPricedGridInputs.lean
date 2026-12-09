@@ -142,7 +142,47 @@ theorem exists_priced_normalized_fourth_source_cap
     3*((blockExponent r+2*P.β)-blockExponent r)) ≤ target
   rw [show blockExponent r/32-(fee.loss:ℝ)*(P.β+P.η)-
     3*((blockExponent r+2*P.β)-blockExponent r) = gain by dsimp only [gain]; ring]
-  exact numeric.2.2 h hh entryBound
+  simpa only [one_mul,pow_one,mul_comm] using
+    numeric.2.2 h 1 hh entryBound zero_lt_one le_rfl 1 le_rfl
+      (fee.coefficient:ℝ) fee.coefficient.property le_rfl
+
+/-- The actual power radius pays any fixed positive tube allowance in both
+physical width bands. This cap keeps the original grid purchase and changes
+neither the early sampling parameters nor a subsequently selected field. -/
+theorem exists_priced_grid_radius_cap
+    (A : BufferedScalarAtlas ι n M) (windows : MixedPriceGeometry A)
+    (r m : ℕ) (rates : Fin 3 → MixedInverseRates) (raw : NativeGridSeedCosts)
+    (fraction : Pos) (flight : ℝ) (positive : 0 < flight) :
+    let P := pricedGridParameters (κ := κ) (q := q) j β basis A windows r m rates raw
+    ∃ cap : ℝ, 0 < cap ∧ cap < 1 ∧
+      cap ≤ pricedGridAmplitudeCap (κ := κ) (q := q) j β basis A windows r m rates raw fraction ∧
+      ∀ h : ℝ, 0 < h → h ≤ cap → ∀ x : ℝ,
+        (x = blockExponent r ∨ x = blockExponent r+2*P.β) →
+        Real.sqrt (h^x) / h^P.β ≤ flight := by
+  intro P
+  let gain := blockExponent r/2-P.β
+  have gain_pos : 0 < gain := P.growing_radius_exponent (Or.inl rfl)
+  let entry := fixedSourceThreshold 1 gain flight
+  have numeric := fixedSourceThreshold_spec (K := (1:ℝ)) zero_le_one gain_pos positive
+  have grid := pricedGridAmplitudeCap_spec (κ := κ) (q := q) j β basis
+    A windows r m rates raw fraction
+  refine ⟨min entry (pricedGridAmplitudeCap (κ := κ) (q := q) j β basis
+    A windows r m rates raw fraction),lt_min numeric.1 grid.1,
+    (min_le_left _ _).trans_lt numeric.2.1,min_le_right _ _,?_⟩
+  intro h hh hc x band
+  have below : h ≤ entry := hc.trans (min_le_left _ _)
+  have small : h ≤ 1 := below.trans numeric.2.1.le
+  have paid : h^gain ≤ flight := by
+    simpa only [one_mul,pow_one,mul_one] using
+      numeric.2.2 h 1 hh below zero_lt_one le_rfl 1 le_rfl 1 zero_le_one le_rfl
+  have exponent : blockExponent r ≤ x := by
+    rcases band with equal | equal
+    · exact equal.ge
+    · rw [equal]
+      linarith only [P.beta_pos]
+  rw [P.growing_radius_identity hh]
+  exact (Real.rpow_le_rpow_of_exponent_ge hh small
+    (show gain ≤ x/2-P.β by dsimp only [gain]; linarith only [exponent])).trans paid
 
 /-- Use the same early P in the grid spacing of an attained standard
 state. The finite cardinal truncation is chosen only after that spacing,
@@ -478,6 +518,7 @@ end Sampled
 #print axioms sampledPrimary_priced_grid_window
 #print axioms NativeGridSeedCosts.physicalAtlasPrices_spec
 #print axioms exists_priced_normalized_fourth_source_cap
+#print axioms exists_priced_grid_radius_cap
 #print axioms pricedGridAmplitudeCap_spec
 #print axioms exists_priced_grid_spacing
 #print axioms exists_priced_material_grid_stage
