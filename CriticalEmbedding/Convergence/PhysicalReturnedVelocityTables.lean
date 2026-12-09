@@ -174,24 +174,6 @@ def NativeGridSeedCosts.withReturnedAtlas (K : NativeGridSeedCosts) (A : Buffere
 
 end Margins
 
-private theorem seedMass_pays {h δ τ : ℝ} (hh : 0 < h) (small : h ≤ 1) (hd : 0 < δ)
-    (degree r : ℕ) (count : ℝ≥0) (letters seed : ForcingSeedRate) (actual loss : ℝ≥0)
-    (hA : actual ≤ letters.coefficient) (hℓ : (loss:ℝ) ≤ (letters.loss:ℝ)*τ) (x : ℝ) (hx : 0 ≤ x)
-    (ledger : x ≤ ((count:ℝ)*(1+2*(actual:ℝ))^degree*seed.coefficient)*
-      h^(-(0+(degree:ℝ)*loss+(seed.loss:ℝ)*τ))*δ^(-3*(r:ℝ)/2)) :
-    (mixedActiveSeedRate degree letters (ForcingSeedRate.fixed count) seed).Pays h δ τ r x := by
-  refine ⟨hx,ledger.trans ?_⟩
-  unfold mixedActiveSeedRate ForcingSeedRate.fixed ForcingSeedRate.value
-  push_cast
-  have c : (count:ℝ)*(1+2*(actual:ℝ))^degree*(seed.coefficient:ℝ) ≤
-      (count:ℝ)*(1+2*(letters.coefficient:ℝ))^degree*(seed.coefficient:ℝ) := by
-    gcongr <;> exact_mod_cast hA
-  have ex : -(0+(degree:ℝ)*(letters.loss:ℝ)+(seed.loss:ℝ))*τ ≤
-      -(0+(degree:ℝ)*(loss:ℝ)+(seed.loss:ℝ)*τ) := by
-    nlinarith only [mul_le_mul_of_nonneg_left hℓ (Nat.cast_nonneg degree : 0 ≤ (degree:ℝ))]
-  exact mul_le_mul_of_nonneg_right (mul_le_mul c (Real.rpow_le_rpow_of_exponent_ge hh small ex)
-    (Real.rpow_nonneg hh.le _) (by positivity)) (Real.rpow_nonneg hd.le _)
-
 private theorem seedFees_pays {I : Type*} (active : Finset I) (seed fee : I → ℝ)
     {h δ τ : ℝ} {r : ℕ} (hh : 0 < h) (hd : 0 < δ) (incoming slot : ForcingSeedRate)
     (paid : incoming.Pays h δ τ r (∑ a ∈ active,seed a))
@@ -671,8 +653,6 @@ private theorem MixedStageInput.returned_velocity_mode_window_of_native
   classical
   intro v
   let active := activeIntegerPacketModes Lₚ.chart (fun a ↦ (S₀.words a).source) (fun a ↦ (S₀.words a).body) b z
-  let δ := Lₚ.δ
-  have dp : 0 < δ := Real.rpow_pos_of_pos Lₚ.positive _
   have hw : (v:ℝ) ≤ 1 := by
     have y0 : 0 ≤ y := by
       rcases newKind with eq | eq
@@ -680,30 +660,58 @@ private theorem MixedStageInput.returned_velocity_mode_window_of_native
       · rw [eq]; linarith only [blockExponent_pos r,P.beta_pos]
     exact (Real.sqrt_le_sqrt (Real.rpow_le_one Lₚ.positive.le Lₚ.small y0)).trans_eq Real.sqrt_one
   choose fee jets single using nativeFee
-  have fp (a : Fin S₀.count) : 0 ≤ fee a := (jets a).1.budget.2.1
   let incoming := (book.1 i.castSucc).positiveRate
-  let countRate := ForcingSeedRate.fixed count
-  let mass := mixedActiveSeedRate (i.val+2) K.primaryCount countRate incoming
-  have sumPaid : mass.Pays Lₚ.amplitude δ τₚ i.val (∑ a ∈ active,(S₀.words a).seed) :=
-    seedMass_pays Lₚ.positive Lₚ.small dp (i.val+2) i.val count K.primaryCount incoming cover.countRate
-      cover.loss primary loss _ (Finset.sum_nonneg fun a _ ↦ (S₀.geometry a).seed_pos.le)
-      (S₀.seedSum j β basis b z hz earlierB (fun h ↦ by have hi := i.isLt; change 2 ≤ i.val at h; omega))
-  have native := seedFees_pays active (fun a ↦ (S₀.words a).seed) fee Lₚ.positive dp mass slot
-    sumPaid (fun a _ ↦ fp a) (fun a _ ↦ single a)
   have bodyOut (a : Fin S₀.count) : (S₀.words a).body ⊆ (S₀.words a).outerBody :=
     mixedWordBody_subset (S₀.words a).forcing (S₀.geometry a).compact.isClosed (S₀.geometry a).input.2.2.1
-  obtain ⟨O,f,opened,hit,inChart,rows,spend⟩ :=
-    MixedPhysicalWeight.returned_velocity_mode_window (S₀.output j β basis) site phase wave
-      Nₖ v hw (fun a ↦ (S₀.words a).source)
-      (fun a ↦ (S₀.words a).domain) (fun a ↦ (S₀.words a).samples) (fun a ↦ (S₀.words a).body)
-      (fun a ↦ ⟨(S₀.geometry a).openDomain,(bodyOut a).trans (S₀.geometry a).sampledBody,
-        (S₀.geometry a).sample,(S₀.geometry a).inChart,by
-          rintro _ ⟨p,hp,eqp⟩
-          exact S₀.inWindow a ⟨p,bodyOut a hp,eqp⟩⟩)
-      (fun a _ h ↦ h.elim ((S₀.piece j β basis a).paid.realSupport) ((S₀.piece j β basis a).paid.imagSupport))
-      fee jets (K.chart i) chartBudget (mass.times slot) τₚ (i.val+1) b z hz native
-  rw [seedMass_chart_slot K.primaryCount incoming slot (i.val+2) (ForcingSeedRate.fixed count) (K.chart i)] at spend
-  exact ⟨O,f,opened,hit,inChart,rows,spend⟩
+  have target : z ∈ (Lₚ.chart b).target := nativeOuterCutoff_support_in_chart (Lₚ.atlas.supportCutoff b) _ _ hz
+  obtain ⟨patch,opened,hit,nearby⟩ :=
+    exists_primary_patch_at_observation Lₚ.chart cover.source cover.body cover.closed b z target
+  let O := patch ∩ (Lₚ.chart b).target
+  have openO : IsOpen O := opened.inter (Lₚ.chart b).open_target
+  let pool := integerObservedPrimaries Lₚ.chart cover.source cover.body cover.primary b z
+  have one (y : X) (hy : y ∈ O) := grid_velocities Lₚ U pool 1 b y (by
+    intro a hySupport
+    have inBody := hySupport.elim (cover.realBody a) (cover.imagBody a)
+    have localSlot := nearby y hy.1 (Finset.mem_filter.mpr ⟨Finset.mem_univ a,inBody⟩)
+    exact integerPrimaryWords_of_letter ((mem_integerPrimaryLetters pool _).2
+      (Or.inr ⟨cover.primary a,Finset.mem_image.mpr ⟨a,localSlot,rfl⟩,cover.label a⟩)))
+  have two (need : 1 ≤ i.castSucc.val) (y : X) (hy : y ∈ O) := grid_velocities Lₚ V pool 2 b y
+    (grid_returned_label Lₚ V U U U 0 pool b O (earlierB need b O openO Set.inter_subset_right)
+      one (fun bad ↦ by omega) (fun bad ↦ by omega) y hy)
+  have letters (a : Fin S₀.count) (ha : a ∈ active) : out.label a ∈ integerPrimaryWords pool (i.val+2) :=
+    (S₀.words a).body_character j (Lₚ.chart (S₀.words a).source) (Lₚ.chart b) (S₀.geometry a).inChart
+      ((bodyOut a).trans ((S₀.geometry a).sampledBody.trans ((S₀.geometry a).sample.trans (S₀.geometry a).inChart)))
+      (U.carriers (Lₚ.phase b) (Lₚ.wavelength b)) (V.carriers (Lₚ.phase b) (Lₚ.wavelength b))
+      (Z.carriers (Lₚ.phase b) (Lₚ.wavelength b)) i.castSucc pool openO ⟨hit,target⟩ target
+      (Finset.mem_filter.mp ha).2 one two (fun bad ↦ by have hi := i.isLt; change 2 ≤ i.val at bad; omega)
+      (S₀.mask a) (fun y hy inChart _ ↦ S₀.reads b a y hy inChart)
+  have primaryPaid : K.primaryCount.Pays Lₚ.amplitude Lₚ.δ τₚ 0 (pool.card:ℝ) := by
+    refine ⟨Nat.cast_nonneg _,le_trans ?_ ((cover.count b z hz).trans ?_)⟩
+    · dsimp only [pool]
+      exact_mod_cast integerObservedPrimaries_card Lₚ.chart cover.source cover.body cover.primary b z
+    · simpa [ForcingSeedRate.value] using mul_le_mul (by exact_mod_cast primary :
+          (cover.countRate:ℝ) ≤ K.primaryCount.coefficient)
+        (Real.rpow_le_rpow_of_exponent_ge Lₚ.positive Lₚ.small
+          (by linarith only [loss] : -(K.primaryCount.loss:ℝ)*τₚ ≤ -(cover.loss:ℝ)))
+        (Real.rpow_nonneg Lₚ.positive.le _) K.primaryCount.coefficient.2
+  apply MixedPhysicalWeight.returned_velocity_mode_window_of_occupied_seeds (S₀.output j β basis) site phase wave
+    Nₖ v hw (fun a ↦ (S₀.words a).source)
+    (fun a ↦ (S₀.words a).domain) (fun a ↦ (S₀.words a).samples) (fun a ↦ (S₀.words a).body)
+    (fun a ↦ ⟨(S₀.geometry a).openDomain,(bodyOut a).trans (S₀.geometry a).sampledBody,
+      (S₀.geometry a).sample,(S₀.geometry a).inChart,(Set.image_mono (bodyOut a)).trans (S₀.inWindow a)⟩)
+    (fun a _ h ↦ h.elim ((S₀.piece j β basis a).paid.realSupport) ((S₀.piece j β basis a).paid.imagSupport))
+    fee jets (K.chart i) chartBudget (fun a ↦ (S₀.words a).seed) S₀.cut pool (i.val+2) i.val
+    K.primaryCount (ForcingSeedRate.fixed count) incoming slot τₚ (add_nonneg P.beta_pos.le P.eta_pos.le) b z hz primaryPaid
+  · apply ForcingSeedRate.fixed_pays (Nat.cast_nonneg _)
+    simpa only [prepaidGridRates,ForcingSeedRate.stageRates,prepaidGridBase,neg_zero,Real.rpow_zero,mul_one]
+      using S₀.cutCount b z hz
+  · exact letters
+  · exact S₀.unique.injOn
+  · intro a _
+    refine ⟨(S₀.geometry a).seed_pos.le,?_⟩
+    simpa only [incoming,ForcingSeedRate.value,prepaidGridRates,ForcingSeedRate.stageRates,
+      ForcingSeedRate.positiveRate,neg_mul] using S₀.seedBound a
+  · exact fun a _ ↦ single a
 
 /-- The actual nonmean velocity slots share an observer window and a total
 price obtained from the occupied returned words. -/
