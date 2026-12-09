@@ -208,9 +208,9 @@ theorem actual_moving_material_cubic_incidence
       (congrArg eZ (hx i a)).trans (eZ.apply_symm_apply _)
     have hWₛ : finrank ℝ Wₛ=n+h := eZ.finrank_eq.symm.trans hZ
     have hfee : fee ≤ ∑ i, finrank ℝ (frozenCubicRows Wₛ P X₀ (u i) (b i ∘ pick)) := by
+      have hX₀ : X₀ = fourRightAnnihilator Wₛ C u BR := hcommon
       have hr (i : Fin 4) : h-(3*r+2*l) ≤ finrank ℝ (frozenCubicRows Wₛ P X₀ (u i) (b i ∘ pick)) := by
-        change _ ≤ finrank ℝ (frozenCubicRows Wₛ P (movingCommonReadings Wₛ piv D R (axes s)).ker (u i) (b i ∘ pick))
-        rw [hcommon]
+        rw [hX₀]
         have h₁ := fourPoint_frozen_dimension Wₛ C u BR P i (b i ∘ pick)
         omega
       simpa only [fee,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,Nat.cast_id] using

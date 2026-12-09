@@ -25,6 +25,7 @@ variable {M A Y : Type*} [NormedAddCommGroup M] [NormedSpace ℝ M]
     (F : RealChartSpace p × M → A) (hF : ContDiffOn ℝ ∞ F D)
     (hraw : ∀ z ∈ D, Function.Surjective (fderiv ℝ (fun q => F (q,z.2)) z.1))
 
+include hD hF hraw in
 /-- The full rank of the original raw reading pays the graph and
 second-reading coordinates of this actual chart. Its own mark is
 used in the equation for every chart parameter. -/
@@ -90,6 +91,7 @@ variable {M A X : Type*} [NormedAddCommGroup M] [NormedSpace ℝ M]
     (F : RealChartSpace k × M → A) (hF : ContDiffOn ℝ ∞ F D)
     (hraw : ∀ z ∈ D, Function.Surjective (fderiv ℝ (fun q => F (q,z.2)) z.1))
 
+include hD hF hraw in
 /-- A single raw rotation avoids all represented marked failures on
 every actual immersed direction patch. At each index the retained mark,
 readout, and directions are evaluated on the same source parameter. -/

@@ -185,7 +185,20 @@ theorem jointSchurJacobian_rank_lower {Z : Type*} [AddCommGroup Z] [Module ℝ Z
   have h := rank_pair_of_vertical_values (Z := Z) (A := SchurNormalArray G r)
     (H := Fin G → Module.Dual ℝ P) (K := (i : Fin G) → ↥(V i))
     (F := F) (v := v) hv hfirst hsecond
-  simpa [SchurNormalArray,Matrix,Module.finrank_pi_fintype,V,Nat.mul_assoc] using h
+  have hmatrix : finrank ℝ (Matrix (Fin r) (Fin r) ℝ) = r*r := by
+    simpa only [Fintype.card_fin,Module.finrank_self,Nat.mul_one] using
+      (Module.finrank_matrix (R := ℝ) (M := ℝ) (Fin r) (Fin r))
+  have hnormal : finrank ℝ (SchurNormalArray G r) = G*r*r := by
+    calc
+      _ = ∑ _ : Fin G, finrank ℝ (Matrix (Fin r) (Fin r) ℝ) :=
+        Module.finrank_pi_fintype ℝ (M := fun _ : Fin G => Matrix (Fin r) (Fin r) ℝ)
+      _ = _ := by simp [hmatrix,Nat.mul_assoc]
+  have hvertical : finrank ℝ ((i : Fin G) → ↥(V i)) = ∑ i, finrank ℝ (V i) :=
+    Module.finrank_pi_fintype ℝ (M := fun i : Fin G => ↥(V i))
+  calc
+    _ = finrank ℝ (SchurNormalArray G r) + finrank ℝ ((i : Fin G) → ↥(V i)) :=
+      congrArg₂ Nat.add hnormal.symm hvertical.symm
+    _ ≤ _ := h
 
 /-- The full angular cost for G simultaneous witnesses at one original
 held kernel. Its (G r^2) normal entries come from the actual normal

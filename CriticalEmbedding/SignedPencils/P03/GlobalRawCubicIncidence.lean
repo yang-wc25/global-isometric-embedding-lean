@@ -128,7 +128,8 @@ private theorem measured_frame_neighborhood_charts
       IsOpen N ∧ z ∈ N ∧ (∀ i, IsOpen (O i) ∧ ContDiffOn ℝ ∞ (mark i) (O i) ∧
           ContDiffOn ℝ ∞ (read i) (O i) ∧ ContDiffOn ℝ ∞ (dir i) (O i) ∧
           m i < finrank ℝ ((K →L[ℝ] H) × V)+4*(n-1-96*96)) ∧
-      ∀ y ∈ N, ∀ C g, actualMaterialFrameCenter piv split coord T y C g →
+      ∀ y ∈ N, ∀ (C : materialCubicHeld (T y.1) →ₗ[ℝ] E) (g : K →L[ℝ] H),
+        actualMaterialFrameCenter piv split coord T y C g →
         actualMaterialFrameFailure piv T β mask y C p₀ e l →
         ∃ i t, t ∈ O i ∧ mark i t=y.1.1 ∧ read i t=(g,y.1.2) ∧
           dir i t=fun j => realRowCoordinates X (originalRightFrameDirections piv y.2 j) := by
@@ -165,7 +166,12 @@ private theorem measured_frame_neighborhood_charts
     change finrank ℝ ((M × V) × FourCubicAxes piv D)=_
     rw [Module.finrank_prod,Module.finrank_prod,fourCubicAxes_dimension piv D B hn]
   refine ⟨V',I,hI,m,O,mark,read,dirs,hV',?_,?_,?_⟩
-  · have he : (z.1,z.2.1,fun i j => (B i j : X))=z := Prod.ext rfl (Prod.ext rfl (funext fun i => (funext (hB i)).symm))
+  · have he : (z.1,z.2.1,fun i j => (B i j : X))=z := by
+      apply Prod.ext
+      · rfl
+      · apply Prod.ext
+        · rfl
+        · exact funext fun i => (funext (hB i)).symm
     exact he ▸ hz₀
   · intro i
     have h := (hd i).2.2
@@ -251,7 +257,7 @@ theorem ae_all_marks_cubic_frame_incidence
     exact mem_iUnion.mpr ⟨a,h₀ a⟩
   obtain ⟨a',ha'⟩ := mem_iUnion.mp hyN
   obtain ⟨ha,hy'⟩ := mem_iUnion.mp ha'
-  obtain ⟨i,t,ht,hmark',hread,hdir⟩ := hcov a' y hy' C' _ hcenter hfail
+  obtain ⟨i,t,ht,hmark',hread,hdir⟩ := hcov a' y hy' C' (F (q,y.1.1)).1 hcenter hfail
   let j : I' := ⟨⟨a',ha⟩,i⟩
   intro heq
   apply hmiss j t ht

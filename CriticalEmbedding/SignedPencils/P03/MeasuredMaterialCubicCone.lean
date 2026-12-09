@@ -159,7 +159,9 @@ theorem ae_supported_material_cubic_cones
     (supportedRankKernelCoordinates B) coord T β mask hn hZ hslots hlarge hmark hdim
     U hU hT hβ hm Ω hΩ G hΨ hraw b e l hl
   filter_upwards [hall] with q hq
-  intro a hΩ' hs hM P v hv hp hgen hbudget herase hsym J₀ R hsingle hdouble hrank hleft hright
+  intro a hΩ'
+  dsimp only
+  intro hs hM P v hv hp hgen hbudget herase hsym J₀ R hsingle hdouble hrank hleft hright
   let s := (a,second (q,a))
   let D := supportedMaterialResidual (T s) hM (C (q,a))
   have him := supported_original_material_section B hB coord (C (q,a)) (hpivot _ hΩ') (T s) hM

@@ -76,6 +76,29 @@ private def materialRiesz_leftEquiv (u : X) :
   map_add' q v := Subtype.ext (map_add _ _ _)
   map_smul' t q := Subtype.ext (map_smul _ _ _)
 
+private theorem surjective_iff_material_frame_readings {T V H Q Z ι κ : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+    [AddCommMonoid Q] [Module ℝ Q] [AddCommMonoid Z] [Module ℝ Z] [Fintype ι] [Fintype κ]
+    (L : Basis ι ℝ Q) (R : Basis κ ℝ Z) (Lh : Basis ι ℝ H) (Rh : Basis κ ℝ V)
+    (N : T → V →L[ℝ] H) (S : T → Q →ₗ[ℝ] Module.Dual ℝ Z)
+    (h : ∀ p i t, ⟪N p (Rh t), Lh i⟫_ℝ = S p (L i) (R t)) :
+    Function.Surjective N ↔ Function.Surjective S := by
+  classical
+  let e := normalFrameEntries Lh Rh
+  let f : (Q →ₗ[ℝ] Module.Dual ℝ Z) ≃ₗ[ℝ] (ι → κ → ℝ) :=
+    (L.constr ℝ).symm.trans (LinearEquiv.piCongrRight fun _ => (R.constr ℝ).symm)
+  have he (p : T) : e (N p) = f (S p) := by
+    funext i t
+    exact (normalFrameEntries_apply Lh Rh (N p) i t).trans (h p i t)
+  constructor
+  · intro hs y
+    obtain ⟨p,hp⟩ := hs (e.symm (f y))
+    exact ⟨p,f.injective ((he p).symm.trans ((congrArg e hp).trans (e.apply_symm_apply _)))⟩
+  · intro hs y
+    obtain ⟨p,hp⟩ := hs (f.symm (e y))
+    exact ⟨p,e.injective ((he p).trans ((congrArg f hp).trans (f.apply_symm_apply _)))⟩
+
 /-- The normal in the Hilbert codomain restricts to precisely the
 intrinsic bilinear Schur readings on the original test plane. -/
 theorem materialKernelRieszPencil_normal (P : Submodule ℝ X) (u : X) :
@@ -87,23 +110,14 @@ theorem materialKernelRieszPencil_normal (P : Submodule ℝ X) (u : X) :
   let R := finBasis ℝ (rightAt W C u)
   let el := materialRiesz_leftEquiv W C u
   let er : rightAt W C u ≃ₗ[ℝ] (A u).ker := LinearEquiv.ofEq _ _ (materialKernelRieszPencil_ker W C u).symm
-  let e := normalFrameEntries (L.map el) (R.map er)
-  let f := (L.constr ℝ).symm.trans (LinearEquiv.piCongrRight fun _ => (R.constr ℝ).symm)
-  let N := (rankQNormalBlock (A u)).comp (A.comp P.subtypeL)
-  let S := intrinsicTerminalSchur W P C u
-  have he (p : P) : e (N p)=f (S p) := by
-    funext i t
-    rw [show e (N p) i t=_ from normalFrameEntries_apply (L.map el) (R.map er) (N p) i t]
-    change ⟪(A u).rangeᗮ.orthogonalProjectionOnto (A (p:X) (R t : X)),el (L i)⟫_ℝ=_
-    rw [Submodule.inner_orthogonalProjectionOnto_eq_of_mem_right]
-    exact materialKernelRieszPencil_inner W C (p:X) (R t : X) (L i : C.ker)
-  constructor
-  · intro h y
-    obtain ⟨p,hp⟩ := h (e.symm (f y))
-    exact ⟨p,f.injective ((he p).symm.trans ((congrArg e hp).trans (e.apply_symm_apply _)))⟩
-  · intro h y
-    obtain ⟨p,hp⟩ := h (f.symm (e y))
-    exact ⟨p,e.injective ((he p).trans ((congrArg f hp).trans (f.apply_symm_apply _)))⟩
+  let N : P → (A u).ker →L[ℝ] (A u).rangeᗮ := (rankQNormalBlock (A u)).comp (A.comp P.subtypeL)
+  let S : P → leftAt W C u →ₗ[ℝ] Module.Dual ℝ (rightAt W C u) := intrinsicTerminalSchur W P C u
+  refine surjective_iff_material_frame_readings (T := ↥P) (V := ↥((A u).ker)) (H := ↥((A u).rangeᗮ))
+    (Q := ↥(leftAt W C u)) (Z := ↥(rightAt W C u)) L R (L.map el) (R.map er) N S ?_
+  intro p i t
+  change ⟪(A u).rangeᗮ.orthogonalProjectionOnto (A (p:X) (R t : X)),el (L i)⟫_ℝ=_
+  rw [Submodule.inner_orthogonalProjectionOnto_eq_of_mem_right]
+  exact materialKernelRieszPencil_inner W C (p:X) (R t : X) (L i : C.ker)
 
 /-- Regular equations of the cubic failure cone in the original
 material space. Their codimensions strictly exceed the Schur cost. -/
@@ -190,7 +204,9 @@ theorem ae_original_parameter_all_material_cubic_cones
   have hall := ae_original_parameter_all_material_cubic_patches (E := E) pick split coord T β mask
     hn hZ hslots hlarge hmark hgraph U hU hT hβ hm Ω hΩ G hG hraw b e l hl
   filter_upwards [hall] with q hq
-  intro a hΩ' hs hM C hg P v hv hp hgen hbudget herase hsquare hsym J₀ R hsingle hdouble hrank hleft hright
+  intro a hΩ'
+  dsimp only
+  intro hs hM C hg P v hv hp hgen hbudget herase hsquare hsym J₀ R hsingle hdouble hrank hleft hright
   let s := (a,(G (q,a)).2)
   let W := materialCubicHeld (T s)
   apply material_conic_charts_of_patch_witness W C P (β s) (mask s) hsquare

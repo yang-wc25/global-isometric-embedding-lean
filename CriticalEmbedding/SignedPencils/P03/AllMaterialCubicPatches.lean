@@ -124,7 +124,9 @@ theorem ae_original_parameter_all_material_cubic_patches
     ae_all_marks_cubic_frame_incidence (E := E) (pivot t) pick split coord T β mask hn hZ hslots
       hlarge hmark hgraph U hU hT hβ hm Ω hΩ G hG hraw b e l hl
   filter_upwards [hall] with q hq
-  intro a hΩ' hs hM C hg P v hv hp hgen hbudget herase hsquare hsym J₀ R hsingle hdouble hrank hleft hright
+  intro a hΩ'
+  dsimp only
+  intro hs hM C hg P v hv hp hgen hbudget herase hsquare hsym J₀ R hsingle hdouble hrank hleft hright
     O φ ell ho hne hφ hi hel hlevel hσ
   let s := (a,(G (q,a)).2)
   let W := materialCubicHeld (T s)

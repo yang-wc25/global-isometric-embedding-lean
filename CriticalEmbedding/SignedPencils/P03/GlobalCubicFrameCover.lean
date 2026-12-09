@@ -341,12 +341,16 @@ private theorem local_original_frame_charts
     have hh := independent_readings_of_equal_spans
       (fun i => (W.subtype.flip (originalRightFrameDirections piv z i)).flip)
       z.2 (movingCubicRight piv D B s) (fun i => (hr i).symm) hLI
-    have hleft : ∃ L : (i : Fin 4) → Basis (Fin 96) ℝ (leftAt W C (movingCubicDirection piv D s i)),
-        LinearIndependent ℝ (fun j : FourCubicIndex 96 => (L j.1 j.2 : C.ker)) := by
-      simpa only [hu] using hL
+    have hdirs : movingCubicDirection piv D s = originalRightFrameDirections piv z := funext hu
+    let hasLeftBasis (f : Fin 4 → X) : Prop :=
+      ∃ L : (i : Fin 4) → Basis (Fin 96) ℝ (leftAt W C (f i)),
+        LinearIndependent ℝ (fun j : FourCubicIndex 96 => (L j.1 j.2 : C.ker))
+    have hleft : hasLeftBasis (movingCubicDirection piv D s) := (congrArg hasLeftBasis hdirs).mpr hL
+    have hschur (i : Fin 4) : Function.Surjective (intrinsicTerminalSchur W P C (movingCubicDirection piv D s i)) :=
+      (congrArg (fun x : X => Function.Surjective (intrinsicTerminalSchur W P C x)) (hu i)).mpr (hσ i)
     obtain ⟨L,hL⟩ := hleft
     obtain ⟨i,t,ht,hp,hd⟩ := hcov s hs C g hG hright (by simpa only [hu] using hh) L hL
-      (by simpa only [hu] using hσ) (by simpa only [hu] using hbad)
+      hschur (by simpa only [hu] using hbad)
     exact ⟨i,t,ht,hp,by simpa only [hu] using hd⟩
 
 include pick in
