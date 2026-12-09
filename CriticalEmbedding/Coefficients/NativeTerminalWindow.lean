@@ -43,7 +43,10 @@ def TerminalFieldsAt (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
       (pulseRatio terminalRatio : ℝ) (pulseAmp pulseEnergy : M → ℝ),
     let weight := fun i : Fin D.beforePulse => physicalDonorWeight ds upperSiteLabel strength i.castSucc
     let T := nativeFourierTable D raw z seed (id : M → M)
-    let H := nativeSlowDebit D raw z m ρ sf θ d ds ε δ C code ordinaryRatio pulseRatio terminalRatio weight pulseAmp pulseEnergy
+    let H : SlowDebit.FourPartData (Fin D.beforePulse) (OldLabel n) (Fin (D.beforePulse+1))
+        (PublicMode n) (RetainedSite n (D.beforePulse+1)) M :=
+      nativeSlowDebit (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+        D raw z m ρ sf θ d ds ε δ C ordinaryRatio pulseRatio terminalRatio weight pulseAmp pulseEnergy
     let P := terminalSpray seed id pulse a
     let T' := {T with cosAccel := fun j x => pairCos (P j x), sinAccel := fun j x => pairSin (P j x)}
     (∀ i, ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (weight i)) ∧
@@ -60,7 +63,8 @@ theorem terminalFieldsAt_of_same_candidate (seed : UnitReferenceSeed (E := Criti
     (sw : Fin 2 → M → ℝ) (v : AllCoordinates n pos (RemainingRegister n) (MasterRegister n))
     (K O : RetainedSite n (D.beforePulse+1) → Set M) (η : ℝ)
     (sites : InstalledRewrittenSites (I := Iₘ) pos D.name (affineGlobalField D.atlas f₀ (D.jetCoordinates t)) v ρ sf θ sw K O d ds η)
-    (cand : NativeFourierCandidate D Cdrop f₀ t b g ρ sf θ sw d ds lo hi C code z m)
+    (cand : NativeFourierCandidate (n := n) (M := M) (I := 𝓘(ℝ,CriticalEmbedding.E n))
+      (pos := pos) (Nmin := Nmin) (code := code) D Cdrop f₀ t b g ρ sf θ sw d ds lo hi C z m)
     (a : NormalCoefficientParameters n) (rank : ∀ i x, 3≤Module.finrank ℝ (seed.deformed a i x).toLinearMap.range)
     (ε : ℝ) : TerminalFieldsAt D (affineGlobalField D.atlas f₀ (D.jetCoordinates t)) z m ρ sf θ d ds lo hi δ C code seed a ε := by
   intro strength hs pulse ordinaryRatio pulseRatio terminalRatio pulseAmp pulseEnergy weight T H P T'
@@ -88,7 +92,8 @@ theorem NativeExactHeldWindow.terminal_fields (seed : UnitReferenceSeed (E := Cr
     (K O : RetainedSite n (D.beforePulse+1) → Set M) (η : ℝ)
     (hsf : ∀ i, ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (sf i))
     (sites : InstalledRewrittenSites (I := Iₘ) pos D.name (affineGlobalField D.atlas f₀ (D.jetCoordinates t)) v ρ sf θ sw K O d ds η)
-    (cand : NativeFourierCandidate D Cdrop f₀ t b g ρ sf θ sw d ds lo hi C code z m)
+    (cand : NativeFourierCandidate (n := n) (M := M) (I := 𝓘(ℝ,CriticalEmbedding.E n))
+      (pos := pos) (Nmin := Nmin) (code := code) D Cdrop f₀ t b g ρ sf θ sw d ds lo hi C z m)
     (win : NativeExactHeldWindow D (affineGlobalField D.atlas f₀ (D.jetCoordinates t)) z m ρ sf θ d ds b g lo hi δ C code) :
     let G := affineGlobalField D.atlas f₀ (D.jetCoordinates t)
     ∃ r e κ : ℝ, 0<r ∧ 0<e ∧ 0<κ ∧ ∀ ε∈Ioc 0 e,
@@ -106,6 +111,8 @@ theorem NativeExactHeldWindow.terminal_fields (seed : UnitReferenceSeed (E := Cr
   exact terminalFieldsAt_of_same_candidate D z m ρ sf θ d ds b g lo hi δ C code seed Cdrop f₀ t sw v K O η
     sites cand a (rank a ha) ε
 
+#print axioms TerminalFieldsAt
+#print axioms terminalFieldsAt_of_same_candidate
 #print axioms NativeExactHeldWindow.terminal_fields
 
 end CriticalEmbedding.Coefficients.FlagStarRows
