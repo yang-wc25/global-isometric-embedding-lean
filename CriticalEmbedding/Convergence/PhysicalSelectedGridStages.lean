@@ -1429,9 +1429,9 @@ theorem exists_fixedMoment_selected_quartic_at_reserved_order
       stencil mesh fit width small carried x radius bands profile frequency firstData secondWords thirdData block budget
   exact ⟨s,hs,t,ht,v,hv,paid⟩
 
-/-- The three stages selected on a fixed moment rule, with their native word
-receipts at the reserved order and the same four weights priced on `block`. -/
-abbrev FixedMomentReservedGridSelection (block : TransferBlock) : Prop :=
+/-- The selected grid uses a profile certificate for the sampled nodes. All
+word locations, source budgets and packet prices refer to the same three stages. -/
+abbrev FixedMomentReservedGridSelectionFrom (profileData : Prop) (block : TransferBlock) : Prop :=
   ∀ (stencil : ∀ a x, x ∈ tsupport (base.atlas.part a) → gridCardinalStencil (nativeChart (base.chart a) (o a) b x) ⊆ box)
     (mesh : (b:ℝ) ≤ 1)
     (fit : ∀ y, y = blockExponent r ∨ y = blockExponent r+2*(Pₕ).β → Real.sqrt (base.amplitude^y) ≤ b)
@@ -1439,11 +1439,7 @@ abbrev FixedMomentReservedGridSelection (block : TransferBlock) : Prop :=
     (carried : ∀ a, tsupport (base.atlas.part a) ⊆ base.window a)
     (x : Fin N → ℝ) (radius : ∀ t, ((D (rule.node t)).width:ℝ) = Real.sqrt (base.amplitude^(x t)))
     (bands : ∀ t, x t = blockExponent r ∨ x t = blockExponent r+2*(Pₕ).β)
-    (profile : ∀ t : Fin N, let B := D (rule.node t)
-      let Z := GaussianPrimary.offset B.center B.width '' B.body
-      ForcingJet (maxOrderₕ+1) unitWidth univ Z B.cutoff cut₀ ∧
-      ForcingJet (maxOrderₕ+1) unitWidth univ Z (fun y ↦ GaussianPrimary.envelope y • B.cosine y) shape₀ ∧
-      ForcingJet (maxOrderₕ+1) unitWidth univ Z (fun y ↦ GaussianPrimary.envelope y • B.sine y) shape₀)
+    (profile : profileData)
     (frequency : ∀ t, ‖(D (rule.node t)).frequency‖ ≤ freq₀)
     (firstData : sourceₕ Uₕ Uₕ 0)
     (secondWords : ∀ s : stageₕ 0 Uₕ Uₕ, receiptₕ s → SelectedMaterialGridWords j β basis base φₘ λₘ
@@ -1471,6 +1467,17 @@ abbrev FixedMomentReservedGridSelection (block : TransferBlock) : Prop :=
       (∀ a, rowₕ 0 (s.words a)) ∧ (∀ a, rowₕ 1 (t.words a)) ∧ (∀ a, rowₕ 2 (v.words a)) ∧
       ∀ a z, z ∈ (Lₘ).obs a → Nonempty (QuarticPacketPrices pack (Lₘ).demand (Lₘ).reference
         ((Lₘ).chart a) z block m (Real.sqrt base.amplitude) (Lₘ).σ base.amplitude (Lₘ).δ)
+
+/-- The three stages selected on a fixed moment rule, with their native word
+receipts at the reserved order and the same four weights priced on `block`. -/
+abbrev FixedMomentReservedGridSelection (block : TransferBlock) : Prop :=
+  FixedMomentReservedGridSelectionFrom (q := q) (demand := demand) j β basis r m rawRates
+    o b box base D rule other oldWave cut₀ shape₀ freq₀ rawFee reserved
+    (∀ t : Fin N, let B := D (rule.node t)
+      let Z := GaussianPrimary.offset B.center B.width '' B.body
+      ForcingJet (maxOrderₕ+1) unitWidth univ Z B.cutoff cut₀ ∧
+      ForcingJet (maxOrderₕ+1) unitWidth univ Z (fun y ↦ GaussianPrimary.envelope y • B.cosine y) shape₀ ∧
+      ForcingJet (maxOrderₕ+1) unitWidth univ Z (fun y ↦ GaussianPrimary.envelope y • B.sine y) shape₀) block
 
 /-- The atlas and window buy one correction block before the grid, Gaussian
 material and moment rule. The selected words on each later grid pay that block
@@ -1514,6 +1521,60 @@ theorem exists_prepaid_fixedMoment_selected_quartic :
   refine ⟨s,hs,t,ht,v,hv,gs,gt,gv,rfl,zero,?_⟩
   exact pay (↥(Finset.univ ×ˢ grid : Finset (ι × (Fin n → ℤ)))) momentSite components.selected cover
     rfl rfl rfl s t v (fun a z hz ↦ ⟨(price a z hz).some.lower_order (Nat.le_max_left m demand)⟩)
+
+/-- The finite chirped menu pays the three Gaussian profile jets at the
+reserved order. Its prices and the correction block precede the actual chart
+centers, parameter values, grid and positive moment rule. -/
+theorem PrimaryChirpedMenu.exists_prepaid_selected_quartic
+    {Index Param : Type*} [Fintype Index] [NormedAddCommGroup Param] [NormedSpace ℝ Param]
+    (menu : PrimaryChirpedMenu Index Param n) :
+    let profileDegree := quarticFeedbackOrder (max m demand) d+1
+    let cut := menu.cutoffPrice profileDegree
+    let shape := menu.gaussianSumPrice profileDegree
+    let materialCosts := rawFee.withFixedMomentGaussian base.atlas winₘ r topₕ N cut shape freq₀
+    let atlasCosts := materialCosts.physicalAtlasPrices base.atlas base.window base.closed base.inside r topₕ
+    let params := nativeGridFeedbackParameters (κ := Key) (ι := ι) (q := q) (M := M)
+      j β basis r topₕ Rₘ atlasCosts (nativeGridCountRate ι n)
+    let stageRates := prepaidGridRates (κ := Key) (ι := ι) (q := q) (M := M)
+      j β basis r topₕ d Rₘ atlasCosts (nativeGridCountRate ι n) params
+    let total := earlyMixedTotals (κ := Key) (q := q) j β basis base.atlas winₘ topₕ d Rₘ stageRates N K₀ E₀
+    ∃ block : TransferBlock,
+      block.grade = Checks.outputGrade (blockExponent r) ∧ block.ε = blockExponent r/2048 ∧
+      4*total.1 ≤ block.velocityPrice ∧ 4*total.2+2^m*(10*total.1^2) ≤ block.comparisonPrice ∧
+      CorrectionSourceObservation base.atlas block (quarticFeedbackOrder topₕ d) ∧
+      ∀ (o : ι → E n) (b : {t : ℝ // 0 < t}) (box : Finset (Fin n → ℤ))
+        (origin : Θ → ι) (center : Θ → E n) (ξ : Θ → StrongDual ℝ (E n))
+        (spatial : Θ → {t : ℝ // 0 < t})
+        (target : ∀ θ, primaryCutoffBody menu.cutoff (center θ) (spatial θ) ⊆ (base.chart (origin θ)).target)
+        (windows : ∀ θ, (base.chart (origin θ)).symm '' primaryCutoffBody menu.cutoff (center θ) (spatial θ) ⊆ base.window (origin θ))
+        (coordinate : Θ → Param) (factor : Θ → ℝ) (moments : PositiveMomentRule μ φ N)
+        (restPhase : Key → M → ℝ) (restWave : Key → ℝ),
+        let material := fun θ ↦ menu.material base (origin θ) (center θ) (ξ θ) (spatial θ)
+          (target θ) (windows θ) (coordinate θ) (factor θ)
+        ∀ primary : SampledPrimaryCosts (fixedLabelCells N) moments.indexMass id
+          ((FixedGaussianMaterial.family material).select moments.node)
+          (fun t : Fin N ↦ ((material (moments.node t)).width:ℝ)^2)
+          (base.withMaterialPhases (fixedGaussianMaterial_phases base material moments restPhase)
+            (fixedGaussianMaterial_waves base material moments restWave)) topₕ d K₀ E₀,
+        FixedMomentReservedGridSelectionFrom (q := q) (demand := demand) j β basis r m rawRates
+          o b box base material moments restPhase restWave cut shape freq₀ rawFee primary
+          ((∀ t, coordinate (moments.node t) ∈ menu.parameters) ∧
+            (∀ t, (spatial (moments.node t):ℝ) ∈ menu.kernelWidth) ∧
+            (∀ t, |factor (moments.node t)| ≤ 1)) block := by
+  intro profileDegree cut shape materialCosts atlasCosts params stageRates total
+  obtain ⟨block,gradeBlock,epsilon,velocity,comparison,observe,buy⟩ :=
+    exists_prepaid_fixedMoment_selected_quartic (q := q) (μ := μ) (φ := φ) (N := N)
+      (K₀ := K₀) (E₀ := E₀) (demand := demand) (j := j) (β := β) (basis := basis)
+      (r := r) (m := m) (rawRates := rawRates) (base := base) (cut₀ := cut) (shape₀ := shape)
+      (freq₀ := freq₀) (rawFee := rawFee)
+  refine ⟨block,gradeBlock,epsilon,velocity,comparison,observe,?_⟩
+  intro o b box origin center ξ spatial target windows coordinate factor moments restPhase restWave material primary
+  intro stencil mesh fit width small carried x radius bands data
+  obtain ⟨membership,sizes,factors⟩ := data
+  exact buy o b box material moments restPhase restWave primary stencil mesh fit width small carried x radius bands
+    (fun t ↦ menu.material_profile base (origin (moments.node t)) (center (moments.node t))
+      (ξ (moments.node t)) (spatial (moments.node t)) (target (moments.node t)) (windows (moments.node t))
+      profileDegree (coordinate (moments.node t)) (membership t) (sizes t) (factor (moments.node t)) (factors t))
 
 end ReservedMoment
 
@@ -1647,6 +1708,7 @@ end FiniteMenu
 
 #print axioms PrimaryChirpedMenu.exists_selected_quartic_with_zero_cubic_mean
 #print axioms PrimaryChirpedMenu.exists_selected_quartic
+#print axioms PrimaryChirpedMenu.exists_prepaid_selected_quartic
 
 #print axioms selected_quadratic_label_no_single_character
 #print axioms cubic_formalMean_zero_of_quadratic_labels
