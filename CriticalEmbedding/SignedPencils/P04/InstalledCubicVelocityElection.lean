@@ -260,10 +260,13 @@ theorem elect_installed_cubic_velocities [Fintype I]
     exact hw
   have hn : ∀ᶠ dC in 𝓝 (lead p), ∀ g : G, installedMaterialCubicMinors a metric e f dC g :=
     eventually_all.2 (fun g => (isOpen_installed_material_cubic_minors a metric e f g).mem_nhds (hlead g))
-  change {dC : X →L[ℝ] S →L[ℝ] F | ∀ g : G, installedMaterialCubicMinors a metric e f dC g} ∈ 𝓝 (lead p) at hn
-  obtain ⟨η,hη,hr⟩ := Metric.mem_nhds_iff.mp hn
+  let good : Set (X →L[ℝ] S →L[ℝ] F) := {dC | ∀ g : G, installedMaterialCubicMinors a metric e f dC g}
+  have ball : ∃ η > 0, Metric.ball (lead p) η ⊆ good := by
+    apply (Metric.mem_nhds_iff (x := lead p) (s := good)).mp
+    with_unfolding_all exact hn
+  obtain ⟨η,hη,hr⟩ := ball
   exact ⟨p,hp,hval,fun i => (hemispherePoint_mem (hR i) (henergy i) (p i).property).1,
-    η,hη,fun dC hclose => @hr dC (by simpa only [Metric.mem_ball,dist_eq_norm] using hclose)⟩
+    η,hη,fun dC hclose => @hr dC (by with_unfolding_all simpa only [Metric.mem_ball,dist_eq_norm] using hclose)⟩
 
 /-- The two elected physical determinants give exactly the symmetric rank
 and three covectors required by the high-node material phase producer. -/
