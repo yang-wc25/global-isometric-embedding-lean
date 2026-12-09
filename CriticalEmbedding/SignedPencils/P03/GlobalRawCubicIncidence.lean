@@ -46,9 +46,9 @@ end Product
 
 section Assemble
 
-universe u v w
+universe u v w uZ
 
-variable {M : Type u} {V : Type v} {X : Type w} {Z K H E J : Type*}
+variable {M : Type u} {V : Type v} {X : Type w} {Z : Type uZ} {K H E J : Type*}
     [NormedAddCommGroup M] [NormedSpace ℝ M] [FiniteDimensional ℝ M]
     [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
@@ -121,7 +121,7 @@ private theorem measured_frame_neighborhood_charts
     (p₀ e l : ℕ) (hl : l ≤ n/20) (z : AmbientMaterialCubicFrames piv M V) (hz : z.1 ∈ U)
     (C₀ : materialCubicHeld (T z.1) →ₗ[ℝ] E) (g₀ : K →L[ℝ] H)
     (hcenter : actualMaterialFrameCenter piv split coord T z C₀ g₀) :
-    ∃ (N : Set (AmbientMaterialCubicFrames piv M V)) (I : Type _) (_ : Countable I) (m : I → ℕ)
+    ∃ (N : Set (AmbientMaterialCubicFrames piv M V)) (I : Type (max u v uZ)) (_ : Countable I) (m : I → ℕ)
       (O : ∀ i, Set (RealChartSpace (m i))) (mark : ∀ i, RealChartSpace (m i) → M)
       (read : ∀ i, RealChartSpace (m i) → (K →L[ℝ] H) × V)
       (dir : ∀ i, RealChartSpace (m i) → Fin 4 → RealRowCoordinates X),
@@ -150,7 +150,8 @@ private theorem measured_frame_neighborhood_charts
   have hread : LinearIndependent ℝ (fun j : FourCubicIndex 96 =>
       ((materialCubicHeld (T z.1)).subtype.flip (movingCubicDirection piv D s₀.2 j.1)).flip
       (movingCubicRight piv D B s₀.2 j.1 j.2)) := by
-    simpa only [hx] using hi
+    have hu₀ (i : Fin 4) : movingCubicDirection piv D s₀.2 i = originalRightFrameDirections piv z.2 i := rfl
+    simpa only [hu₀,hx] using hi
   have hf : MapsTo (Prod.fst : S → M × V) (U ×ˢ univ) U := fun _ h => h.1
   obtain ⟨N,I,hI,m,O,f,hN,hs,_,hd,hcov⟩ := actual_moving_material_cubic_incidence piv D B pick T' Prod.snd
     β' msk hn hZ hslots (U ×ˢ univ) (hU.prod isOpen_univ) (hT.comp contDiff_fst.contDiffOn hf)
@@ -192,13 +193,19 @@ private theorem measured_frame_neighborhood_charts
     have hi' := independent_readings_of_equal_spans
       (fun i => ((materialCubicHeld (T y.1)).subtype.flip (originalRightFrameDirections piv y.2 i)).flip)
       y.2.2 (movingCubicRight piv D B s) (fun i => (hb i).symm) hi
-    have hleft : ∃ L : (i : Fin 4) → Basis (Fin 96) ℝ
-        (leftAt (materialCubicHeld (T y.1)) C (movingCubicDirection piv D s i)),
-        LinearIndependent ℝ (fun j : FourCubicIndex 96 => (L j.1 j.2 : C.ker)) := by simpa only [hu] using hL
+    have hdirs : movingCubicDirection piv D s = originalRightFrameDirections piv y.2 := funext hu
+    let hasLeftBasis (u : Fin 4 → X) : Prop :=
+      ∃ L : (i : Fin 4) → Basis (Fin 96) ℝ (leftAt (materialCubicHeld (T y.1)) C (u i)),
+        LinearIndependent ℝ (fun j : FourCubicIndex 96 => (L j.1 j.2 : C.ker))
+    have hleft : hasLeftBasis (movingCubicDirection piv D s) := (congrArg hasLeftBasis hdirs).mpr hL
+    have hschur (i : Fin 4) : Function.Surjective
+        (intrinsicTerminalSchur (materialCubicHeld (T y.1)) P C (movingCubicDirection piv D s i)) :=
+      (congrArg (fun x : X => Function.Surjective (intrinsicTerminalSchur (materialCubicHeld (T y.1)) P C x))
+        (hu i)).mpr (hσ i)
     obtain ⟨L,hL'⟩ := hleft
     obtain ⟨i,t,ht,he⟩ := hcov (y.1,s) hs C (originalGrassmannSection split coord g)
       hM (originalGrassmannSection_projection split coord g) hG hr (by simpa only [hu] using hi') L hL'
-      P v hv hpdim (by simpa only [hu] using hσ) hgen hbudget herase (by simpa only [hu] using hbad)
+      P v hv hpdim hschur hgen hbudget herase (by simpa only [hu] using hbad)
     exact ⟨i,t,ht,congrArg (fun t => t.1.1.1) he,
       by simp only [read,he,originalGrassmannSection_readout],
       by simp only [dirs,he,hu]⟩
@@ -235,8 +242,8 @@ theorem ae_all_marks_cubic_frame_incidence
       hT hβ hm p₀ e l hl a.val a.property.1 (C a) (g a) (hs a)
   obtain ⟨S,hS,hunion⟩ := TopologicalSpace.isOpen_iUnion_countable N hN
   letI : Countable S := hS.to_subtype
-  letI : ∀ a, Countable (I a) := hI
-  let I' := (a : S) × I a.val
+  letI : ∀ a : A, Countable (I a) := hI
+  let I' : Type (max u v w uZ) := (a : S) × I a.val
   let m' := fun q : I' => m q.1.val q.2
   let O' := fun q : I' => O q.1.val q.2
   let mark' := fun q : I' => mark q.1.val q.2

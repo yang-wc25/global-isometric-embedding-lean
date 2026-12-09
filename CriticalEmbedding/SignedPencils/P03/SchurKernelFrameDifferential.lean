@@ -66,7 +66,8 @@ private theorem affineOperatorAlong {Z H : Type*} [AddCommGroup Z] [Module ℝ Z
     [NormedAddCommGroup H] [NormedSpace ℝ H] (T : Z →ₗ[ℝ] H) (A D : Z) :
     HasDerivAt (fun t : ℝ => T (A+t • D)) (T D) 0 := by
   have hd := (hasDerivAt_const (0 : ℝ) (T A)).add ((hasDerivAt_id (0 : ℝ)).smul_const (T D))
-  simpa [map_add,map_smul] using hd
+  change HasDerivAt (fun t : ℝ => T A + t • T D) (0 + (1 : ℝ) • T D) 0 at hd
+  simpa only [map_add,map_smul,one_smul,zero_add] using hd
 
 private theorem algebraicSchurKernelGraph_along_differentiable (Q D : A →ₗ[ℝ] B →ₗ[ℝ] ℝ)
     (a : Q.ker) : DifferentiableAt ℝ (fun t : ℝ => algebraicSchurKernelGraph Q (Q+t • D) a) 0 := by
@@ -76,6 +77,8 @@ private theorem algebraicSchurKernelGraph_along_differentiable (Q D : A →ₗ[�
   have hd := affineOperatorAlong T.toLinearMap Q D
   have hg₀ : DifferentiableAt ℝ (fun F => rankQKernelGraph (T Q) F k) (T (Q+(0 : ℝ) • D)) := by
     simpa using hg
+  change DifferentiableAt ℝ ((fun F : HC A →L[ℝ] HC B => rankQKernelGraph (T Q) F k) ∘
+    (fun t : ℝ => T (Q+t • D))) 0
   exact hg₀.comp 0 hd.differentiableAt
 
 /-- Evaluate any held bilinear reading on the two continued Schur frames.
@@ -100,7 +103,9 @@ theorem continuedSchurNormal_hasDerivAt (Q D : A →ₗ[ℝ] B →ₗ[ℝ] ℝ) 
   let H := fun t : ℝ => scalarBilinearOperator (Q+t • D)
   have hl : DifferentiableAt ℝ K 0 := algebraicSchurKernelGraph_along_differentiable Q D a
   have hr : DifferentiableAt ℝ V 0 := algebraicSchurKernelGraph_along_differentiable Q.flip D.flip b
-  have hd := affineOperatorAlong (scalarBilinearOperator (A := A) (B := B)).toLinearMap Q D
+  have hd : HasDerivAt H (scalarBilinearOperator D) 0 :=
+    affineOperatorAlong (Z := A →ₗ[ℝ] B →ₗ[ℝ] ℝ) (H := HC A →L[ℝ] HC B →L[ℝ] ℝ)
+      (scalarBilinearOperator (A := A) (B := B)).toLinearMap Q D
   have he := (hd.clm_apply hl.hasDerivAt).clm_apply hr.hasDerivAt
   have hflip (t : ℝ) : (Q+t • D).flip = Q.flip+t • D.flip := by ext x y; rfl
   have hfun : (fun t : ℝ => continuedSchurFrameReading Q (Q+t • D) (Q+t • D) a b) =
@@ -117,8 +122,11 @@ theorem continuedSchurNormal_hasDerivAt (Q D : A →ₗ[ℝ] B →ₗ[ℝ] ℝ) 
     dsimp only [V]
     rw [zero_smul,add_zero]
     exact algebraicSchurKernelGraph_fixed Q.flip Q.flip b b.property
+  have hH : H 0 = scalarBilinearOperator Q := by
+    dsimp only [H]
+    rw [zero_smul,add_zero]
   apply he.congr_deriv
-  rw [hk,hv,zero_smul,add_zero,ContinuousLinearMap.add_apply]
+  rw [hk,hv,hH,ContinuousLinearMap.add_apply]
   simp only [scalarBilinearOperator_apply,LinearEquiv.symm_apply_apply]
   have hl₀ (y : B) : Q a y = 0 := DFunLike.congr_fun a.property y
   have hr₀ (x : A) : Q x b = 0 := DFunLike.congr_fun b.property x
@@ -139,7 +147,9 @@ theorem continuedSchurWitness_hasDerivAt (Q D T N : A →ₗ[ℝ] B →ₗ[ℝ] 
       rw [show Q x b = 0 from DFunLike.congr_fun b.property x,show D x b = 0 from DFunLike.congr_fun hb x]
       simp
   simp_rw [hfun]
-  simpa using (hasDerivAt_const (0 : ℝ) (T a b)).add ((hasDerivAt_id (0 : ℝ)).mul_const (N a b))
+  have hd := (hasDerivAt_const (0 : ℝ) (T a b)).add ((hasDerivAt_id (0 : ℝ)).mul_const (N a b))
+  change HasDerivAt (fun t : ℝ => T a b + t * (N a b)) (0 + 1 * (N a b)) 0 at hd
+  simpa only [one_mul,zero_add] using hd
 
 def schurFramePivot (Q F : A →ₗ[ℝ] B →ₗ[ℝ] ℝ) : Prop :=
   (rankQBlockA (bilinearKernelOperator Q) (bilinearKernelOperator F)).IsInvertible ∧
@@ -192,8 +202,11 @@ theorem continuedSchurFrameReading_at_equal_rank (Q F T : A →ₗ[ℝ] B →ₗ
     (hr : finrank ℝ F.flip.ker = finrank ℝ Q.flip.ker) (a : Q.ker) (b : Q.flip.ker) :
     continuedSchurFrameReading Q F T a b =
       T (algebraicSchurKernelEquiv Q F hp hl a) (algebraicSchurKernelEquiv Q.flip F.flip ⟨hp.2,hp.1⟩ hr b) := by
-  rw [algebraicSchurKernelEquiv_apply,algebraicSchurKernelEquiv_apply]
-  rfl
+  exact (scalarBilinearOperator_apply T (algebraicSchurKernelGraph Q F a)
+    (algebraicSchurKernelGraph Q.flip F.flip b)).trans
+    (congrArg₂ (fun x : A => fun y : B => T x y)
+      (algebraicSchurKernelEquiv_apply Q F hp hl a).symm
+      (algebraicSchurKernelEquiv_apply Q.flip F.flip ⟨hp.2,hp.1⟩ hr b).symm)
 
 theorem schurFramePivot_self (Q : A →ₗ[ℝ] B →ₗ[ℝ] ℝ) : schurFramePivot Q Q := by
   constructor <;> rw [rankQBlockA_self] <;> exact ⟨ContinuousLinearEquiv.refl ℝ _,rfl⟩
@@ -231,7 +244,10 @@ theorem continuedSchurFrameReading_contDiffAt_pivot {Z : Type*} [NormedAddCommGr
   let left := (bilinearKernelOperator.toLinearMap.comp E.symm.toLinearMap).toContinuousLinearMap
   let right := ((bilinearKernelOperator (A := B) (B := A)).toLinearMap.comp
     (LinearMap.lflip.toLinearMap.comp E.symm.toLinearMap)).toContinuousLinearMap
-  let tests := (scalarBilinearOperator.toLinearMap.comp E.symm.toLinearMap).toContinuousLinearMap
+  let tests := (LinearMap.toContinuousLinearMap :
+      (HC (A →ₗ[ℝ] B →ₗ[ℝ] ℝ) →ₗ[ℝ] (HC A →L[ℝ] HC B →L[ℝ] ℝ)) ≃ₗ[ℝ]
+      (HC (A →ₗ[ℝ] B →ₗ[ℝ] ℝ) →L[ℝ] (HC A →L[ℝ] HC B →L[ℝ] ℝ)))
+    ((scalarBilinearOperator (A := A) (B := B)).toLinearMap.comp E.symm.toLinearMap)
   have hl : ContDiffAt ℝ ∞ (fun s => bilinearKernelOperator (F s)) z := by
     have he : (fun s => bilinearKernelOperator (F s)) = left ∘ (fun s => E (F s)) := by
       funext s
@@ -257,9 +273,10 @@ theorem continuedSchurFrameReading_contDiffAt_pivot {Z : Type*} [NormedAddCommGr
   let j : (bilinearKernelOperator Q.flip).ker := ⟨schurCoordinates B b,bilinearKernelOperator_kills Q.flip _ b.property⟩
   have hi' := graph_contDiffAt_pivot _ _ i hp.1
   have hj' := graph_contDiffAt_pivot _ _ j hp.2
-  have hl' : ContDiffAt ℝ ∞ (fun s => algebraicSchurKernelGraph Q (F s) a) z := hi'.comp z hl
-  have hr' : ContDiffAt ℝ ∞ (fun s => algebraicSchurKernelGraph Q.flip (F s).flip b) z := hj'.comp z hr
-  exact (ht.clm_apply hl').clm_apply hr'
+  have hl' := hi'.comp z hl
+  have hr' := hj'.comp z hr
+  have hreading := (ht.clm_apply hl').clm_apply hr'
+  exact hreading
 
 theorem continuedSchurFrameReading_contDiffAt {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     (z : Z) (Q : A →ₗ[ℝ] B →ₗ[ℝ] ℝ) (F T : Z → A →ₗ[ℝ] B →ₗ[ℝ] ℝ)
