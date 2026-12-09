@@ -49,7 +49,7 @@ theorem small_time_gap (u : unitInterval → (x : K) → V x)
     intro he
     have eq : s=t := Subtype.ext (sub_eq_zero.mp he)
     change 1 ≤ ‖u s x-u t x‖ at h
-    simp [eq] at h
+    norm_num [eq] at h
   obtain ⟨δ,hδ,sep⟩ := hB.isCompact.exists_forall_le' ht.continuousOn hp
   refine ⟨δ,hδ,?_⟩
   intro s t hst x
@@ -211,7 +211,7 @@ def normalUnit (l : V →L[ℝ] ℝ) : V := ‖normalVector l‖⁻¹ • normal
 theorem normalVector_spec (l : V →L[ℝ] ℝ) (onto : Surjective l) :
     l (normalVector l)=1 ∧ ∀ v, l v=0 → inner ℝ (normalVector l) v=0 :=
   HeldSplitting.lift_spec _ _ (fun v hv => by
-    change 0<inner ℝ v v
+    change 0 < inner ℝ v v
     rw [real_inner_self_eq_norm_sq]
     exact sq_pos_of_pos (norm_pos_iff.mpr hv)) onto 1
 
@@ -256,6 +256,7 @@ def appendLine (W : Type*) [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDim
       simp only [Fin.init_snoc,Fin.snoc_last]
     right_inv := by
       rintro ⟨v,b⟩
+      change (v, Fin.snoc (α := fun _ => ℝ) (Fin.init b) (b (Fin.last j))) = (v, b)
       rw [Fin.snoc_init_self]
     map_add' := by
       intro a b
@@ -452,7 +453,7 @@ local notation "Native" => VectorBundleCore.Fiber (NativeStress.core (I := I) b 
 local notation "actual" => NativeStress.fiberEquiv (I := I) b (id : M → M) continuous_id
 local notation "Small" => (Fin D.beforePulse → ℝ)
 
-private local instance nativeMetric : RiemannianBundle Native :=
+private def nativeMetric : RiemannianBundle Native :=
   ⟨(NativeStress.continuousMetric g b (id : M → M) continuous_id).toRiemannianMetric⟩
 
 private local instance finiteNative (x : ℝ × M) : FiniteDimensional ℝ (Native x) :=
@@ -473,8 +474,10 @@ def originalLastSplit (mark : PaidMark n M lo hi) (onto : Surjective (Hold mark)
 uncut original held matrix, including its solved measuring coupling. -/
 theorem originalLastSplit_read (mark : PaidMark n M lo hi) (onto : Surjective (Hold mark))
     (v : Native (0,mark.1)) :
+    letI : RiemannianBundle Native := nativeMetric b g
     HeldLine.splitRow (originalLastSplit b g D raw z m ρ θ d ds δ C code ε mark onto) v =
       Hold mark (actual (0,mark.1) v) (Fin.last D.beforePulse) := by
+  letI : RiemannianBundle Native := nativeMetric b g
   let full := originalHeldSplit g D raw z m ρ θ d ds δ C code ε mark onto
   have read := HeldSplitting.split_readings (stressMetricCLM g mark.1) (Hold mark)
     (stressMetricForm_pos g mark.1) onto (full.symm (actual (0,mark.1) v))
@@ -486,22 +489,22 @@ theorem originalLastSplit_read (mark : PaidMark n M lo hi) (onto : Surjective (H
 The second mark is the one common material reference chosen above. -/
 theorem originalLastSplit_close (mark : PaidMark n M lo hi)
     (onto : ∀ y : PaidMark n M lo hi, Surjective (Hold y)) :
-    letI : RiemannianBundle Native :=
-      ⟨(NativeStress.continuousMetric g b (id : M → M) continuous_id).toRiemannianMetric⟩
+    letI : RiemannianBundle Native := nativeMetric b g
     let ref := heldReferenceMark n (mark.2.2.property.1.trans mark.2.2.property.2) mark.1
     let a := originalLastSplit b g D raw z m ρ θ d ds δ C code ε mark (onto mark)
-    let f := originalLastSplit b g D raw z m ρ θ d ds δ C code ε ref (onto ref)
+    let f : (((Hold ref).ker × Small) × ℝ) ≃L[ℝ] Native (0,mark.1) :=
+      originalLastSplit b g D raw z m ρ θ d ds δ C code ε ref (onto ref)
     let u := HeldLine.normalUnit (HeldLine.splitRow a)
     let v := HeldLine.normalUnit (HeldLine.splitRow f)
     ‖u‖=1 ∧ ‖v‖=1 ∧
       (‖u-v‖<1 → ∃ c : ((Hold mark).ker × Small) ≃L[ℝ] ((Hold ref).ker × Small),
         ∀ w, f (c w,0) = Installation.PulseRotation.rotation u v (a (w,0))) := by
-  letI : RiemannianBundle Native :=
-    ⟨(NativeStress.continuousMetric g b (id : M → M) continuous_id).toRiemannianMetric⟩
+  letI : RiemannianBundle Native := nativeMetric b g
   dsimp only
   let ref := heldReferenceMark n (mark.2.2.property.1.trans mark.2.2.property.2) mark.1
   let a := originalLastSplit b g D raw z m ρ θ d ds δ C code ε mark (onto mark)
-  let f := originalLastSplit b g D raw z m ρ θ d ds δ C code ε ref (onto ref)
+  let f : (((Hold ref).ker × Small) × ℝ) ≃L[ℝ] Native (0,mark.1) :=
+    originalLastSplit b g D raw z m ρ θ d ds δ C code ε ref (onto ref)
   let u := HeldLine.normalUnit (HeldLine.splitRow a)
   let v := HeldLine.normalUnit (HeldLine.splitRow f)
   have hu : ‖u‖=1 := HeldLine.normalUnit_norm _ (HeldLine.splitRow_surjective a)

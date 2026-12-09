@@ -43,8 +43,10 @@ def nativeBasicLabels : Fin (n/20) ↪ D.Inputs := (fundedTorusAxis n).symm.toEm
 
 theorem masterSlowMap_nativeLabel (raw : D.Inputs → M → ℝ) (i : Fin (n/20)) (x : M) :
     masterSlowMap (fundedTorusAxis n) raw x i = raw (nativeBasicLabels D i) x := by
+  change masterSlowMap (fundedTorusAxis n) raw x i =
+    raw ((slowLabel D).toFun ((fundedTorusAxis n).symm i)) x
   rcases h : (fundedTorusAxis n).symm i with j | (j | j) <;>
-    simp [masterSlowMap,nativeBasicLabels,slowLabel,Function.Embedding.coeFn_mk,h]
+    simp only [masterSlowMap,h] <;> rfl
 
 private def ordinaryInput : Fin D.ordinaryCount ↪ D.Inputs := ordinaryRawInput.trans Function.Embedding.inl
 
@@ -52,8 +54,10 @@ private theorem disjoint_basic_ordinary :
     Disjoint (range (nativeBasicLabels D)) (range (ordinaryInput D)) := by
   apply Set.disjoint_left.mpr
   rintro _ ⟨u,rfl⟩ ⟨i,h⟩
+  change (Sum.inl (.inr (.inr (.inr (.inr (.inl i))))) : D.Inputs) =
+    (slowLabel D).toFun ((fundedTorusAxis n).symm u) at h
   rcases he : (fundedTorusAxis n).symm u with j | (j | j) <;>
-    simp [nativeBasicLabels,ordinaryInput,slowLabel,ordinaryRawInput,Function.Embedding.coeFn_mk,he] at h
+    simp [he,slowLabel] at h
 
 def nativeBasicFirstMatrix (raw : D.Inputs → M → ℝ) (x : M)
     (β : Module.Basis (Fin n) ℝ (TangentSpace I x)) (a : RetainedBasicRegister) :
