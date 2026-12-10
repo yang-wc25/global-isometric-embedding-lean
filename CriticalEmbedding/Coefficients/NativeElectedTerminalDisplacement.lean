@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeHistoryTerminalDisplacement
 import CriticalEmbedding.Coefficients.NativeElectedTerminalReceipt
+import CriticalEmbedding.Coefficients.NativeElectedPositionJets
 
 /-! The fixed seed phases give displacement bounds uniform in the pulse and splitting. -/
 
@@ -115,19 +116,11 @@ theorem elected_packet_fixed_phases (a : «ι») (t : M → Pulse)
     p.phase=materialPhase (atTable a zeroTime) (base a) ∧
       p.eventPhase=materialEventPhase (atTable a zeroTime) (base a) := by
   intro T H p
-  -- Neither slow readings nor registered rows depend on the acceleration
-  -- slots. Reducing a label at a time avoids comparing the full debit records.
-  constructor
-  · funext i x
-    cases i <;> rfl
-  · funext e x
-    cases e with
-    | inl pair =>
-      rcases pair with ⟨⟨⟨i,h⟩,⟨j,k⟩⟩,tag⟩
-      cases i <;> cases j <;> rfl
-    | inr receiver =>
-      rcases receiver with ⟨⟨i,h⟩,tag⟩
-      cases i <;> rfl
+  let A := Debit o up rt held
+  have phases := terminal_packet_chart_phases_eq_seed anchor reference (invAt a)
+    (Table t).cosAccel (Table t).sinAccel A.ordinaryWeight A.pulseAmplitude A.pulseEnergy
+    o up rt (fun x => fundedTerminalWeakReader (L x)) (fun i x => fundedTerminalNamedAxis (L x) i)
+  exact ⟨phases.1,phases.2⟩
 
 /-- The same local charge applies to an arbitrary late material chart
 window. Its right hand sides use the original physical width and
@@ -156,10 +149,10 @@ theorem elected_chart_displacement_price (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) 
     (target : U⊆(atlas.chart a).target) (initial : EventAt a → ℝ) (hist : HistoryPrices) :
     ∃ price≥(0:ℝ), PositionPrice a U initial hist price := by
   have phase (j) : ContDiffOn ℝ ∞ (materialPhase (atTable a zeroTime) (base a) j) U :=
-    chart_reading_smooth hf a (baseRow (atTable a zeroTime) (base a) j) U target
+    chart_reading_smooth («D» := «D») (seed := seed) (spray := spray) (q := q) (atlas := atlas) hf a (baseRow (atTable a zeroTime) (base a) j) U target
   have event (j) : ContDiffOn ℝ ∞ (materialEventPhase (atTable a zeroTime) (base a) j) U := by
     unfold materialEventPhase
-    exact chart_reading_smooth hf a _ U target
+    exact chart_reading_smooth («D» := «D») (seed := seed) (spray := spray) (q := q) (atlas := atlas) hf a _ U target
   obtain ⟨price,nn,buy⟩ := history_terminal_displacement (d := criticalDim n) (Reg:=Register n)
     (Donor:=Fin «D».beforePulse) (Copy:=Fin 2) (N:=criticalDim n)
     (materialPhase (atTable a zeroTime) (base a)) (materialEventPhase (atTable a zeroTime) (base a))
