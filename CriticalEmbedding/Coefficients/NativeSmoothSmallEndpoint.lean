@@ -358,7 +358,8 @@ theorem bare_uniform_window (hA : BareAt R A)
     exact (normalizeColumns_smoothAt _ _ _ (nz y i)).continuousAt.comp (hr.prodMk (cp i)).continuousAt
   have rank : ∀ᶠ u in 𝓝 (0:Array),∀ y : Slo,
       (∀ i,projectColumns (P y) (A y i+u i)≠0) ∧ allFourRankThree (N u y) := by
-    apply compact_mark_eventually (0:Array)
+    apply compact_mark_eventually (0 : Array) (fun t : Array × Slo =>
+      (∀ i,projectColumns (P t.2) (A t.2 i+t.1 i) ≠ 0) ∧ allFourRankThree (N t.1 t.2))
     intro y
     have current : allFourRankThree (N 0 y) := (fixed y).symm ▸ hA.rank y
     exact (Filter.eventually_all.mpr (live y)).and ((ca y) ((isOpen_allFourRankThree n).mem_nhds current))
@@ -434,7 +435,7 @@ theorem smooth_small_endpoint (ord : lo≤hi) (hA : BareAt R A)
   let P (y : M×ℝ) := (Nrm y.1).starProjection
   have hP : ContMDiff IS 𝓘(ℝ,Amb →L[ℝ] Amb) ∞ P := (smooth_immersion_normal_projection (I := IM) f href imm).comp contMDiff_fst
   have near : ∀ᶠ u in 𝓝 (0:Array),∀ y : Slo,‖N u y-A y‖<η := by
-    apply compact_mark_eventually (0:Array)
+    apply compact_mark_eventually (0 : Array) (fun t : Array × Slo => ‖N t.1 t.2 - A t.2‖ < η)
     intro y
     have hnorm : ContinuousAt (fun t : Array × Slo => N t.1 t.2) (0,y) := by
       apply continuousAt_pi.mpr
