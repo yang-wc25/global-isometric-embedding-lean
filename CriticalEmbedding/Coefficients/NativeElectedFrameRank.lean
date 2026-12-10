@@ -1,5 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeElectedFrame
-import CriticalEmbedding.Coefficients.OriginalPacketRankWindows
+import CriticalEmbedding.Coefficients.NativeElectedPulseMean
 
 /-! The weak component of the elected material packet is the physical
 four-direction compression on the actual held kernel. Its surjectivity
@@ -7,10 +7,14 @@ and the held-row election give a right inverse and the dimension of the
 kernel of the complete, transported old-frame operator. -/
 
 noncomputable section
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 4096
+set_option synthInstance.maxHeartbeats 120000
+set_option backward.isDefEq.respectTransparency false
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
-open NativeStress
+open NativeStress NativeStress.ElectedRows
 
 open Bundle Manifold Set Function Matrix Module Filter MeasureTheory GlobalEmbedding.Paper
 open FlagStarRows Continuation Incidence Incidence.OldRows Incidence.FundedInventory Incidence.FundedGraph
@@ -69,48 +73,134 @@ local notation "base₀" => fun (x : M) (i : Fin («D».beforePulse+1)) =>
 local notation "angles₀" s:max x:max => physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s x
 
 
-open Endpoint SignedPencils.P04
-open SmallEndpoint Equatorial GlobalPolynomialEndpoint AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction
+open Endpoint SignedPencils.P04 CriticalEmbedding.Coefficients.NativeStress.ElectedRows.PacketColumns
+private local instance normalComplete (x : M) : CompleteSpace (Nrm x) := FiniteDimensional.complete ℝ _
+
+section Rows
+
+variable {q m r : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+  [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+
+/-- Solve all paid coordinates first and solve the remaining equations
+using the original held kernel. No new perturbation of the paid rows
+is introduced at this second step. -/
+private theorem frameOperator_onto
+    (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Fin r)) (b : CriticalEmbedding.E r ≃ₗᵢ[ℝ] W)
+    (G : V →ₗ[ℝ] (Fin (m+1) → ℝ)) (R : V →ₗ[ℝ] W)
+    (hG : Surjective G) (hR : Surjective (R.domRestrict G.ker)) :
+    Surjective (completePacketOperator names b G R) := by
+  exact packetStratumRows_onto names b G R hG hR
+
+/-- A genuine right inverse and a finite operator-norm bound, for the
+whole physical reading including its pulse and weak columns. -/
+private theorem frameOperator_rightInverse
+    (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Fin r)) (b : CriticalEmbedding.E r ≃ₗᵢ[ℝ] W)
+    (G : V →ₗ[ℝ] (Fin (m+1) → ℝ)) (R : V →ₗ[ℝ] W)
+    (hG : Surjective G) (hR : Surjective (R.domRestrict G.ker)) :
+    let full := completePacketOperator names b G R
+    ∃ lift : (Fin q → ℝ) →L[ℝ] V, ∃ price : ℝ, 0<price ∧
+      (∀ y, full (lift y)=y) ∧ ∀ y, ‖lift y‖ ≤ price*‖y‖ := by
+  intro full
+  have onto := frameOperator_onto names b G R hG hR
+  obtain ⟨L,hL⟩ := full.exists_rightInverse_of_surjective (LinearMap.range_eq_top.mpr onto)
+  let lift := L.toContinuousLinearMap
+  refine ⟨lift,‖lift‖+1,by positivity,?_,?_⟩
+  · intro y
+    exact LinearMap.congr_fun hL y
+  · intro y
+    exact (lift.le_opNorm y).trans (mul_le_mul_of_nonneg_right (by linarith : ‖lift‖≤‖lift‖+1) (norm_nonneg y))
+
+private theorem frameOperator_rank
+    (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Fin r)) (b : CriticalEmbedding.E r ≃ₗᵢ[ℝ] W)
+    (G : V →ₗ[ℝ] (Fin (m+1) → ℝ)) (R : V →ₗ[ℝ] W)
+    (hG : Surjective G) (hR : Surjective (R.domRestrict G.ker)) :
+    let full := completePacketOperator names b G R
+    Module.finrank ℝ full.range=q ∧ Module.finrank ℝ full.ker+r=Module.finrank ℝ G.ker := by
+  intro full
+  have whole : full.range=⊤ := LinearMap.range_eq_top.mpr (frameOperator_onto names b G R hG hR)
+  have paid : G.range=⊤ := LinearMap.range_eq_top.mpr hG
+  have size := Fintype.card_congr names
+  simp only [Fintype.card_fin,Fintype.card_sum,Fintype.card_unit] at size
+  have total := full.finrank_range_add_finrank_ker
+  have paidRankNullity := G.finrank_range_add_finrank_ker
+  rw [whole,finrank_top,Module.finrank_fin_fun] at total
+  rw [paid,finrank_top,Module.finrank_fin_fun] at paidRankNullity
+  exact ⟨by rw [whole,finrank_top,Module.finrank_fin_fun],by omega⟩
+
+end Rows
 
 section Compression
 
-variable {lo hi : ℝ} (width : lo<hi) (r : OldLine n → M×ℝ → ℝ)
+variable {lo hi : ℝ}
+local notation "UnitTime" => Icc (0 : ℝ) 1
+local notation "Slow" => M × Icc lo hi
+local notation "FrameRaw" => (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)
+local notation "ℓ" => SliceCoordinates.sprayLabel n
+
+private theorem frameOperatorCoordinates {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] (T : FourEnergy →L[ℝ] V) :
+    energyColumnOperator (SliceCoordinates.columnCoordinates T) = T := by
+  apply ContinuousLinearMap.ext
+  intro t
+  exact LinearMap.congr_fun (energyColumnEquiv.symm_apply_apply T.toLinearMap) t
+
+/-- Evaluate the normal spray at an actual pulse time, before restriction
+to the normal space. This uses exactly the four harmonic energy columns. -/
+abbrev frameSpray (radius : OldLine n → M×ℝ → ℝ)
+    (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
+    (q : FrameRaw) (y : Slow) (i : Fin (4*n)) :=
+  referenceNormalSprayGlobalFamily (I := IM) f (Prod.fst : Slow → M)
+    (fun l (s : Slow) => radius (ℓ l) (s.1,s.2.val)) (fun _ _ => (1:ℝ))
+    (fun l (s : Slow) => energyColumnOperator (B (s.1,s.2.val) (ℓ l))) q y i
+
+/-- The held-kernel compression, evaluated on the original material mark. -/
+abbrev frameCompression (radius : OldLine n → M×ℝ → ℝ)
+    (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
+    (q : FrameRaw) (k : PaidMark n M lo hi) :=
+  SliceCoordinates.heldCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+    (fun i => SliceCoordinates.columnCoordinates
+      (frameSpray (f := f) radius B q (k.1,k.2.2) ((SliceCoordinates.sprayLabel n).symm i))) k
+
+abbrev frameRawDecode : (Fin (Module.finrank ℝ FrameRaw) → ℝ) ≃L[ℝ] FrameRaw :=
+  (Module.finBasis ℝ FrameRaw).equivFun.toContinuousLinearEquiv.symm
+
+variable (width : lo<hi) (r : OldLine n → M×ℝ → ℝ)
   (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
-  (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) width.le r B)
+  (spray : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) width.le r B)
   (q : Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n) (pulse : M → Icc lo hi)
 
 local notation "unitTime" => (fun x : M => physicalPulseCoordinate width (pulse x))
-local notation "column" => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code width.le r B spray q unitTime
+local notation "column" => SliceCoordinates.electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code width.le r B spray q unitTime
 
 /-- At an actual, potentially varying pulse slice, projection in the
 original material compression fixes every elected reference-normal
 column. Consequently the two maps are equal on the original held kernel. -/
-theorem electedSlice_compression (x : M) (angle : Torus (n/20)) :
+theorem electedSlice_compression (x : M) (angle : Fin (n/20) → Real.Angle) :
     let mark : PaidMark n M lo hi := (x,angle,pulse x)
     let G := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε mark
-    let R := originalFourierResidual «D» raw z sf ds x (fun l => (column l x).toLinearMap) angle
+    let R := originalFourierResidual (I:=IM) «D» raw z sf ds x (fun l => (column l x).toLinearMap) angle
     R.domRestrict G.ker =
-      (materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f) r B q mark).toLinearMap := by
+      (frameCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f) r B q mark).toLinearMap := by
   intro mark G R
-  let y : M×Icc (0:ℝ) 1 := (x,unitTime x)
-  have time : spraySlow width.le y=(x,pulse x) := Prod.ext rfl (sprayPulse_physicalPulseCoordinate width _)
-  let A (l : OldLine n) := materialSpray (f := f) r B q (x,pulse x) ((sprayLabel n).symm l)
+  have time : SliceCoordinates.sprayPulse lo hi width.le (unitTime x) = pulse x :=
+    sprayPulse_physicalPulseCoordinate width (pulse x)
+  let A (l : OldLine n) := frameSpray (f := f) r B q (x,pulse x) ((SliceCoordinates.sprayLabel n).symm l)
   have agrees (l : OldLine n) (t : FourEnergy) : A l t=(column l x t : ReferenceAmbient n) := by
     dsimp only [A]
-    rw [←time,materialSpray_pullback]
+    rw [← time]
     rfl
   have fixed (l : OldLine n) : (Nrm x).orthogonalProjectionOnto.comp
-      (energyColumnOperator (columnCoordinates (A l)))=column l x := by
+      (energyColumnOperator (SliceCoordinates.columnCoordinates (A l)))=column l x := by
     apply ContinuousLinearMap.ext
     intro t
-    change (Nrm x).orthogonalProjectionOnto (energyColumnOperator (columnCoordinates (A l)) t)=_
-    rw [operator_coordinates,agrees]
+    change (Nrm x).orthogonalProjectionOnto (energyColumnOperator (SliceCoordinates.columnCoordinates (A l)) t)=_
+    rw [frameOperatorCoordinates,agrees]
     exact (Nrm x).orthogonalProjectionOnto_mem_subspace_eq_self (column l x t)
   apply LinearMap.ext
   intro t
-  change originalFourierResidual «D» raw z sf ds x (fun l => (column l x).toLinearMap) angle t.val =
-    originalFourierResidual «D» raw z sf ds x (fun l => ((Nrm x).orthogonalProjectionOnto.comp
-      (energyColumnOperator (columnCoordinates (A l)))).toLinearMap) angle t.val
+  change originalFourierResidual (I:=IM) «D» raw z sf ds x (fun l => (column l x).toLinearMap) angle t.val =
+    originalFourierResidual (I:=IM) «D» raw z sf ds x (fun l => ((Nrm x).orthogonalProjectionOnto.comp
+      (energyColumnOperator (SliceCoordinates.columnCoordinates (A l)))).toLinearMap) angle t.val
   simp only [fixed]
 
 end Compression
@@ -133,16 +223,15 @@ local notation "mem₄" => (fun (i : Fin 4) (x : M) _ => (And.left (And.right (A
 local notation "bound₄" => (fun i x => And.right ((And.left (And.right fields)) i x))
 local notation "unit₄" => And.left (And.right (And.right (And.right (And.right fields))))
 
-local notation "data₁" => innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
+local notation "data₁" => strengthRecipe (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) (fun i => donorFraction σ (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (Fin.castSucc i)) strength
 local notation "graph₀" => Reference.referenceGraph u height h₀
 local notation "graphCols" => actualGraphColumns data₁ f u height h₀ hi door weak mem₄
 local notation "graphValid" => actualGraphColumns_valid data₁ f u height h₀ hu hh hi door weak mem₄ bound₄ unit₄
-local notation "refMap" => graphRegisteredResidual data₁ f u height h₀ hu hh hi door weak mem₄
 
 variable (radii : Fin «D».beforePulse → FiniteInstallationFamily.Scale) (slopes : Fin «D».beforePulse → ℝ) (rp : FiniteInstallationFamily.Scale) (up : ℝ)
 local notation "states" => realize (n := n) data₁ graphCols graph₀ radii slopes rp up
 variable (gap : ∀ j ≤ «D».beforePulse,
-  let recipe := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
+  let recipe := strengthRecipe (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) (fun i => donorFraction σ (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (Fin.castSucc i)) strength
   let columns := actualGraphColumns recipe f u height h₀ hi door weak (fun i x _ => fields.2.2.2.1 i x)
   let history := realize (n := n) recipe columns (Reference.referenceGraph u height h₀) radii slopes rp up
   ProjectionDoor (n := n) (history j).F (history (j+1)).F)
@@ -157,13 +246,14 @@ local notation "fraction" => fun i : Fin «D».beforePulse => donorFraction σ t
 variable {q : ℕ} (names : Fin q ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)))
   (S : ∀ x, CriticalEmbedding.E q →ₗᵢ[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) (Reference.referenceGraph u height h₀) x)
   (basis : ∀ x, CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)
-  (same : let recipe := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
+  (same : let recipe := strengthRecipe (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) (fun i => donorFraction σ (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (Fin.castSucc i)) strength
     let columns := actualGraphColumns recipe f u height h₀ hi door weak (fun i x _ => fields.2.2.2.1 i x)
     recipeInitialColumns names (Reference.referenceGraph u height h₀) S columns.weak = columns)
   (horizontal : ∀ x (j : Fin ((2*n-1)-n)), (S x ((EuclideanSpace.basisFun (Fin q) ℝ) (names.symm (.inr (.inr j))))).val =
-    let recipe := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
-    (graphRegisteredResidual recipe f u height h₀ hu hh hi door weak (fun i x _ => fields.2.2.2.1 i x) x
-      (basis x ((EuclideanSpace.basisFun (Fin ((2*n-1)-n)) ℝ) j))).val)
+    let recipe := strengthRecipe (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) (fun i => donorFraction σ (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (Fin.castSucc i)) strength
+    graphSplitReader (actualGraphSlope u height h₀ hi x) (horizontalPolarReader f u door x)
+        (WithLp.toLp 2 ((0 : CriticalEmbedding.E («D».beforePulse+1)),
+          basis x (EuclideanSpace.basisFun (Fin ((2*n-1)-n)) ℝ j))))
 
 local notation "carried" => recipeCarriedAxes graph₀ S endState endCarry
 local notation "pulseVector" => fun x => pulseK data₁ graphCols prior (x,(rp:ℝ)⁻¹*FiniteInstallationFamily.Recipe.pulsePhase data₁ x)
@@ -177,21 +267,23 @@ local notation "Arr" => FourColumnFamily n Amb
 
 variable (Radii : OldLine n → M → ℝ) (baseField : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
 local notation "materialRad" => (fun (i : OldLine n) (v : M×ℝ) => Radii i (Prod.fst v))
-variable (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun i (v : M×ℝ) => Radii i (Prod.fst v)) baseField)
+variable (spray : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun i (v : M×ℝ) => Radii i (Prod.fst v)) baseField)
   (parameter : Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)
   (ord : Fin «D».beforePulse → ℝ) (pulseRatio terminalRatio : ℝ)
-local notation "rot₀" => materialRawDecode (n := n) parameter
-local notation "electedField" => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code
+local notation "rot₀" => frameRawDecode (n := n) parameter
+local notation "electedField" => SliceCoordinates.electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code
   ord₄ materialRad baseField spray rot₀ time₁
-local notation "chartFourier" «π» => electedChartFourier «D» raw z m ρ sf θ d ds ε δ C code seed
-  ord₄ materialRad baseField spray rot₀ time₁ «π»
-local notation "debit" => electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C code σ weight weak fields
+local notation "chartFourier" chartPoint:max => electedChartFourier «D» raw z m ρ sf θ d ds ε δ C code seed
+  ord₄ materialRad baseField spray rot₀ time₁ chartPoint
+local notation "debit" => receiptInnerDebit «D» raw z m ρ sf θ d ds ε δ C code σ weight weak fields
   Radii ord pulseRatio terminalRatio strength
 
 include same horizontal in
 /-- The whole transported physical contraction has full row rank and
 an n-dimensional kernel at every original positive-scale chart point.
-The inverse solves the complete measured and horizontal output. -/
+The inverse solves the complete measured and horizontal output.
+Only the pointwise surjectivity component of a four-direction rotation
+is needed here. The remaining pivot and chart conclusions are unused. -/
 theorem electedFrame_rank (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
     (hsolved : ContMDiff IM 𝓘(ℝ,Rows → ℝ) ∞ (solvedScalarFamily layout₀ ds base₀ ε))
     (hs : 1≤strength) (rangeσ : ∀ j, Set.range (σ j) ⊆ Icc 0 1)
@@ -200,18 +292,20 @@ theorem electedFrame_rank (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
     (metric : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (rad : ℝ)
     (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code b metric weight rad)
-    (rot : OriginalFourRotation b «D» raw z m ρ sf θ d ds δ C code ε ord₄ materialRad baseField imm parameter)
+    (rot : ∀ k : PaidMark n M (materialPulseLower 4) (materialPulseUpper 4),
+      Surjective (frameCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+        materialRad baseField rot₀ k))
     (c : M) (center : Model)
     (s : FiniteInstallationFamily.Scale) (y : Model) (hy : center+(s:ℝ) • y ∈ (extChartAt IM c).target) :
     let inv := (extChartAt IM c).symm
     let point := fun v : Model => center+(s:ℝ) • v
     let r := point y
     let x := inv r
-    let hx := (extChartAt IM c).map_target hy
+    let hx : x ∈ (extChartAt IM c).source := (extChartAt IM c).map_target hy
     let mark : PaidMark n M (materialPulseLower 4) (materialPulseUpper 4) := (x,angles₀ s x,pulse₁ x)
     let G := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε mark
-    let P := fun l => (electedField l x).toLinearMap
-    let R := originalFourierResidual «D» raw z sf ds x P mark.2.1
+    let P : OldLine n → FourEnergy →ₗ[ℝ] Nrm x := fun l => (electedField l x).toLinearMap
+    let R := originalFourierResidual (I:=IM) «D» raw z sf ds x P mark.2.1
     let T := chartFourier inv
     let H := materialChartDebit debit inv
     let L := fun v : Model => splitAt (inv v)
@@ -235,18 +329,18 @@ theorem electedFrame_rank (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
   have whole : full=completePacketOperator names (basis x) G R := shape
   have held : ExactHeldMap n G := ((geom.choose_spec.2.2.1 mark).1).1
   have agree : R.domRestrict G.ker =
-      (materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f) materialRad baseField rot₀ mark).toLinearMap :=
+      (frameCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f) materialRad baseField rot₀ mark).toLinearMap :=
     electedSlice_compression «D» raw z m ρ sf θ d ds ε δ C code (materialPulseInterval 4).2.1
       materialRad baseField spray rot₀ pulse₁ x (angles₀ s x)
   have onto : Surjective (R.domRestrict G.ker) := by
     rw [agree]
-    exact (rot.2.1 mark).2
+    exact rot mark
   refine ⟨kernel,?_⟩
   rw [whole]
-  have dim := (completePacketOperator_rank names (basis x) G R held.1 onto).2
+  have dim := (frameOperator_rank names (basis x) G R held.1 onto).2
   rw [held.2.1] at dim
-  exact ⟨completePacketOperator_onto names (basis x) G R held.1 onto,by omega,
-    completePacketOperator_rightInverse names (basis x) G R held.1 onto⟩
+  exact ⟨frameOperator_onto names (basis x) G R held.1 onto,by omega,
+    frameOperator_rightInverse names (basis x) G R held.1 onto⟩
 
 end Complete
 
