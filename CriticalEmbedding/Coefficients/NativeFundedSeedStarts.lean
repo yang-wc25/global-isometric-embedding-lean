@@ -31,11 +31,11 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Nrm" => normalSpace (I := IM) f
 
-variable (D : NativeInventory IM M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ)
+variable («D» : NativeInventory IM M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ)
   (z : NativeInteger n pos Nmin) (seed : UnitReferenceSeed (E := Model) f)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
 
 
 open GlobalEmbedding.NormalPolar Reference SignedPencils.P04 Endpoint
@@ -45,27 +45,27 @@ open Convergence Convergence.Smoothing
 attribute [local instance] FlagStarRows.rewrittenPlaneFintype FlagStarRows.rewrittenFlagFintype
 section Complete
 
-local notation "Rows" => Fin (D.beforePulse+1)
+local notation "Rows" => Fin («D».beforePulse+1)
 local notation "Rest" => Fin ((2*n-1)-n)
-local notation "Target" => CriticalEmbedding.E ((2*n-1)+(D.beforePulse+1))
+local notation "Target" => CriticalEmbedding.E ((2*n-1)+(«D».beforePulse+1))
 
-variable (σ : RetainedSite n (D.beforePulse+1) → M → ℝ)
+variable (σ : RetainedSite n («D».beforePulse+1) → M → ℝ)
   (strength : ℝ) (weight : Fin 4 → M → ℝ)
-  (u : M → ReferenceAmbient n) (height : M → CriticalEmbedding.E (D.beforePulse+1)) (h₀ : ℝ)
+  (u : M → ReferenceAmbient n) (height : M → CriticalEmbedding.E («D».beforePulse+1)) (h₀ : ℝ)
   (hu : ContMDiff IM 𝓘(ℝ,ReferenceAmbient n) ∞ u)
-  (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (D.beforePulse+1)) ∞ height)
+  (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E («D».beforePulse+1)) ∞ height)
   (hi : ∀ x, Injective (mfderiv IM 𝓘(ℝ,ReferenceAmbient n) u x))
   (door : ProjectionDoor (n := n) f u) (weak : Fin 4 → M → ReferenceAmbient n)
   (hw : ∀ i x, weight i x ≠ 0 → weak i x ∈ Nrm x) (hw₁ : ∀ i x, |weight i x| ≤ 1)
   (hunit : ∀ i x, weight i x ≠ 0 → inner ℝ (weak i x) (weak i x) = 1)
 
-local notation "data₁" => innerPulseRecipe D raw z m ρ θ ds σ ε strength weight
+local notation "data₁" => innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
 local notation "graph₀" => Reference.referenceGraph u height h₀
 local notation "graphCols" => actualGraphColumns data₁ f u height h₀ hi door weak hw
 local notation "graphValid" => actualGraphColumns_valid data₁ f u height h₀ hu hh hi door weak hw hw₁ hunit
 local notation "refMap" => graphRegisteredResidual data₁ f u height h₀ hu hh hi door weak hw
 
-variable {q : ℕ} (names : Fin q ≃ Fin D.beforePulse ⊕ (Unit ⊕ Rest))
+variable {q : ℕ} (names : Fin q ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Rest))
 
 include hw₁ hunit in
 /-- The complete seed and the original horizontal basis can be retained
@@ -82,7 +82,7 @@ theorem elected_smooth_graph_seed (hf : ContMDiff IM 𝓘(ℝ,ReferenceAmbient n
           (fun x => (S x (EuclideanSpace.basisFun (Fin q) ℝ i)).val) U := by
   intro U
   obtain ⟨op,hx,B,basis,bsm,beq,S,first,last⟩ := exists_inner_complete_frame
-    (D:=D) (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ) (ds:=ds) (σ:=σ) (ε:=ε)
+    («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ) (ds:=ds) (σ:=σ) (ε:=ε)
     (strength:=strength) (weight:=weight) (u:=u) (height:=height) (h₀:=h₀)
     (hu:=hu) (hh:=hh) (hi:=hi) (door:=door) (weak:=weak) (hw:=hw) (hw₁:=hw₁) (hunit:=hunit)
     names hf hiRef x₀
@@ -97,7 +97,7 @@ theorem elected_smooth_graph_seed (hf : ContMDiff IM 𝓘(ℝ,ReferenceAmbient n
   have weakSmooth (j : Rest) : ContMDiffOn IM 𝓘(ℝ,Target) ∞
       (fun x => (S x ((EuclideanSpace.basisFun (Fin q) ℝ) (names.symm (.inr (.inr j))))).val) U := by
     let ej := EuclideanSpace.basisFun Rest ℝ j
-    let left := (graphLeft (2*n-1) (D.beforePulse+1)).toContinuousLinearMap
+    let left := (graphLeft (2*n-1) («D».beforePulse+1)).toContinuousLinearMap
     have smooth : ContMDiffOn IM 𝓘(ℝ,Target) ∞
         (fun x => left (actualPolarOperator (newN x).starProjection (old x).starProjection (basis x ej))) U :=
       left.contMDiff.comp_contMDiffOn (pol.clm_apply (bsm.clm_apply contMDiffOn_const))
@@ -107,7 +107,7 @@ theorem elected_smooth_graph_seed (hf : ContMDiff IM 𝓘(ℝ,ReferenceAmbient n
     change left ((actualNormalPolarEquiv (newN x) (old x) (door x) (B x ej)).val) =
       left (actualPolarOperator (newN x).starProjection (old x).starProjection (B x ej).val)
     rw [← actualNormalPolarEquiv_operator (newN x) (old x) (door x)]
-  have vert := actualHeightColumns_vertical_contMDiff (N:=(2*n-1)+(D.beforePulse+1)) rfl
+  have vert := actualHeightColumns_vertical_contMDiff (N:=(2*n-1)+(«D».beforePulse+1)) rfl
     data₁ f u height h₀ hu hh hi door weak hw
   intro i
   obtain ⟨k,rfl⟩ := names.symm.surjective i
@@ -156,7 +156,7 @@ theorem finite_elected_graph_seed_cover (hf : ContMDiff IM 𝓘(ℝ,ReferenceAmb
     exact ⟨a,mem,hit⟩
   · intro a _
     exact ⟨(isClosed_le (cont a) continuous_const).isCompact,fun _ h => lt_of_le_of_lt h (by norm_num : (1/2:ℝ)<1),
-      (elected_smooth_graph_seed (D:=D) (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ)
+      (elected_smooth_graph_seed («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ)
         (ds:=ds) (σ:=σ) (ε:=ε) (strength:=strength) (weight:=weight) (u:=u) (height:=height)
         (h₀:=h₀) (hu:=hu) (hh:=hh) (hi:=hi) (door:=door) (weak:=weak) (hw:=hw) (hw₁:=hw₁)
         (hunit:=hunit) names hf hiRef a).2.2⟩
@@ -187,7 +187,7 @@ theorem complete_seed_start_window {J : ℕ} (K Ω : Set V) (compact : IsCompact
     (allSmooth : ∀ i : Fin q,ContMDiffOn IX 𝓘(ℝ,W) ∞
       (fun x => (S x ((EuclideanSpace.basisFun (Fin q) ℝ) i)).val) U)
     (originalSmooth : ContMDiff IX 𝓘(ℝ,W) ∞ F) {Z : Type*} :
-    ∃ limit>0,limit≤1 ∧ ∀ r : Scale,(r:ℝ)≤limit → ∀ O : Set V, IsOpen O → O⊆K →
+    ∃ limit>0,limit≤1 ∧ ∀ r : FiniteInstallationFamily.Scale,(r:ℝ)≤limit → ∀ O : Set V, IsOpen O → O⊆K →
       ∀ (extra : Z → V → W) (cost B' a' slope ε : ℝ),2≤cost →
       OrdinaryStart J ch bc extra (F ∘ inv) O r slope B' a' cost ε →
       OrdinaryStart J ch bc (Sum.elim extra axis) (F ∘ inv) O r slope B' a' cost ε ∧
