@@ -85,7 +85,7 @@ local notation "Debit" o:arg p:arg t:arg s:arg => electedInnerDebit «D» raw z 
 local notation "anchor" => Table zeroTime
 local notation "reference" => Debit (fun _ => 1) 1 1 1
 
-variable {ι : Type*} [Fintype ι] (atlas : BufferedScalarAtlas ι n M)
+variable {«ι» : Type*} [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M)
 local notation "invAt" a:arg => ((atlas.chart a).symm : Model → M)
 local notation "atTable" a:arg t:arg => terminalFourierChartData (Table t) (invAt a)
 local notation "atDebit" a:arg o:arg p:arg t:arg s:arg => terminalDebitChartData (Debit o p t s) (invAt a)
@@ -101,7 +101,7 @@ variable {«D» raw z m ρ sf θ d ds ε δ C code seed σ weight weak fields B 
 /-- The actual two Fourier coefficients in each harmonic have the same
 weighted energy at any two times. Both sides use the identical material
 point and the same original parameter. -/
-theorem elected_chart_preserves_energy (a : ι) (t t' : M → Pulse) :
+theorem elected_chart_preserves_energy (a : «ι») (t t' : M → Pulse) :
     (atTable a t).PreservesEnergy (atTable a t').cosAccel (atTable a t').sinAccel := by
   intro i y
   let x : M := (atlas.chart a).symm y
@@ -113,7 +113,7 @@ theorem elected_chart_preserves_energy (a : ι) (t t' : M → Pulse) :
   change energy t'=energy t
   linarith only [unit t',unit t]
 
-private theorem chart_rows (a : ι) (t : M → Pulse) (o : Fin «D».beforePulse → ℝ) (p r s : ℝ)
+private theorem chart_rows (a : «ι») (t : M → Pulse) (o : Fin «D».beforePulse → ℝ) (p r s : ℝ)
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn) :
     (atTable a t).RowSeparation (atDebit a o p r s) := by
   have sep := (electedInnerDebit_mean «D» raw z m ρ sf θ d ds ε δ C code seed σ weight weak fields
@@ -122,7 +122,7 @@ private theorem chart_rows (a : ι) (t : M → Pulse) (o : Fin «D».beforePulse
 
 /-- The weighted four-slot identity gives equality of the actual
 two-slot chart debits, including at points outside the residual mask. -/
-theorem elected_chart_terminal_debit (a : ι) (t t' : M → Pulse) (o : Fin «D».beforePulse → ℝ) (p r s : ℝ)
+theorem elected_chart_terminal_debit (a : «ι») (t t' : M → Pulse) (o : Fin «D».beforePulse → ℝ) (p r s : ℝ)
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
     (A : ℝ) (y v w : Model) :
     terminalDebit (atTable a t') (atDebit a o p r s) A y v w=
@@ -137,7 +137,7 @@ theorem elected_chart_terminal_debit (a : ι) (t t' : M → Pulse) (o : Fin «D�
   unfold terminalDebit
   rw [eqn]
 
-theorem chart_reading_smooth (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (a : ι)
+theorem chart_reading_smooth (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (a : «ι»)
     (k : Register n → ℤ) (U : Set Model) (chart : U⊆(atlas.chart a).target) :
     ContDiffOn ℝ ∞ (fun y => (atTable a zeroTime).physicalReading 1 y k) U := by
   have slow : ContMDiff IM 𝓘(ℝ,Register n → ℝ) ∞ (anchor).slow :=
@@ -154,7 +154,7 @@ theorem chart_reading_smooth (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
 /-- The conclusion can be used after filling the other fields of the
 working window, including its inverse tangent lift. The scope of all
 quantified history inputs is after both stages of pricing. -/
-def ElectedTerminalReceiptAt (a : ι) (J : ℕ) (U : Set Model)
+def ElectedTerminalReceiptAt (a : «ι») (J : ℕ) (U : Set Model)
     (initial : EventAt a → ℝ) (history : HistoryPrices) (lead tail held : ℝ) : Prop :=
   ∀ (o : Fin «D».beforePulse → ℝ) (up rt strength : ℝ) (t : M → Pulse) (A : ℝ)
     (L : Split) (phase size : Ax → M → ℝ) (w : WindowAt a),
@@ -179,7 +179,7 @@ local notation "Receipt" a:arg J:arg U:arg initial:arg history:arg lead:arg tail
 uniform over all amplitude ratios, held pulse fields and later graphs. -/
 theorem elected_terminal_chart_receipt (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
-    (a : ι) (J : ℕ) (U : Set Model) (opened : IsOpen U)
+    (a : «ι») (J : ℕ) (U : Set Model) (opened : IsOpen U)
     (inside : tsupport (atlas.cutoff a)⊆U) (chart : U⊆(atlas.chart a).target)
     (initial : EventAt a → ℝ) (nn : ∀ e,0≤initial e) :
     ∃ K₀>0,∀ held≥(1:ℝ),∀ history : HistoryPrices,∃ KC>0,Receipt a J U initial history K₀ KC held := by
@@ -210,7 +210,7 @@ theorem elected_terminal_chart_receipt (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) �
   exact (result.2 y hy v v').trans
     (elected_chart_terminal_debit a zeroTime t o up rt strength hn hz A (w.point y) v v').symm
 
-private theorem receipt_mono {a : ι} {J : ℕ} {U : Set Model} {initial : EventAt a → ℝ}
+private theorem receipt_mono {a : «ι»} {J : ℕ} {U : Set Model} {initial : EventAt a → ℝ}
     {hist : HistoryPrices} {k₁ k₂ c₁ c₂ held : ℝ}
     (old : Receipt a J U initial hist k₁ c₁ held) (hk : k₁≤k₂) (hc : c₁≤c₂) :
     Receipt a J U initial hist k₂ c₂ held := by
@@ -233,20 +233,20 @@ use its own covered history and keeps both its own cutoff and its own
 actual inverse chart in the metric identity. -/
 theorem elected_terminal_atlas_receipt (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
-    (J : ℕ) (U : ι → Set Model) (opened : ∀ a,IsOpen (U a))
+    (J : ℕ) (U : «ι» → Set Model) (opened : ∀ a,IsOpen (U a))
     (inside : ∀ a,tsupport (atlas.cutoff a)⊆U a) (chart : ∀ a,U a⊆(atlas.chart a).target)
     (initial : ∀ a,EventAt a → ℝ) (nn : ∀ a e,0≤initial a e) :
-    ∃ K₀>0,∀ held≥(1:ℝ),∀ history : ι → HistoryPrices,∃ KC>0,
+    ∃ K₀>0,∀ held≥(1:ℝ),∀ history : «ι» → HistoryPrices,∃ KC>0,
       ∀ a,Receipt a J (U a) (initial a) (history a) K₀ KC held := by
   classical
-  have localPrice (a : ι) :
+  have localPrice (a : «ι») :
       ∃ k>0,∀ h≥(1:ℝ),∀ hist : HistoryPrices,∃ l>0,Receipt a J (U a) (initial a) hist k l h :=
     elected_terminal_chart_receipt hf hn hz a J (U a) (opened a) (inside a) (chart a) (initial a) (nn a)
   choose k kpos before using localPrice
   obtain ⟨K₀,hK,dom⟩ := positive_finite_price k kpos
   refine ⟨K₀,hK,?_⟩
   intro held ge hist
-  have late (a : ι) := before a held ge (hist a)
+  have late (a : «ι») := before a held ge (hist a)
   choose cost posCost paid using late
   obtain ⟨KC,hKC,all⟩ := positive_finite_price cost posCost
   exact ⟨KC,hKC,fun a => receipt_mono (paid a) (dom a) (all a)⟩
@@ -254,7 +254,7 @@ theorem elected_terminal_atlas_receipt (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) �
 /-- Insert exactly the same material split, phase, strengths and old map
 as the funded terminal window. The ticket includes the old position
 identity on the entire native chart domain. -/
-theorem elected_carried_terminal_receipt {a : ι} {J : ℕ} {U : Set Model}
+theorem elected_carried_terminal_receipt {a : «ι»} {J : ℕ} {U : Set Model}
     {initial : EventAt a → ℝ} {history : HistoryPrices} {lead tail held : ℝ}
     (paid : Receipt a J U initial history lead tail held)
     (o : Fin «D».beforePulse → ℝ) (up rt strength : ℝ) (t : M → Pulse) (A : ℝ)
