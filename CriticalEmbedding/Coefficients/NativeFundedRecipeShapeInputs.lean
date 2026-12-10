@@ -45,16 +45,18 @@ def fundedShapePrices (fees : FundedShapeCaps) (hist : HistoryPrices) (J m q : �
   fees.prices J q (ordinaryReserves B a (m+1)).2 (shape_floor_positive B a ha _)
     (max hist.oldFirst divided) column ((q:ℝ≥0)*((2:ℝ≥0)^J*(1+cut)*axes))
 
+universe invoiceLab
+
 /-- Validity also restricts on the material side of a shape chart.
 Only the packet smoothness domains change. All numerical charges remain
 those of the original observation set. -/
-theorem funded_shape_material_valid {d : ℕ} {Reg Lab Donor Copy : Type*}
+theorem funded_shape_material_valid {d : ℕ} {Reg : Type*} {Lab : Type invoiceLab} {Donor Copy : Type*}
     [Fintype Lab] [Fintype Donor] [Fintype Copy]
     {w : Window Reg Lab Donor Copy n d N} {K₀ Ω₀ K Ω : Set X}
     {init : MainPacket.Event Lab d → ℝ} (v : w.Valid J K₀ Ω₀ init)
     (sub : Ω⊆Ω₀) (mat : MapsTo w.point w.domain Ω) (obs : MapsTo w.point w.observations K) :
     w.Valid J K Ω init := by
-  have packets {L : Type*} [Fintype L] {Tag : Type*} {h : ℕ} {P : MainPacket Tag L n h N}
+  have packets {L : Type invoiceLab} [Fintype L] {h : ℕ} {P : MainPacket Reg L n h N}
       {pr : PacketPrices L} {t : ℝ}
       (a : pr.Valid P J Ω₀ w.observations w.center w.scale t) :
       pr.Valid P J Ω w.observations w.center w.scale t :=
@@ -83,7 +85,7 @@ variable (data : Recipe M m k) (bank : InitialColumns M N m k) (initial : M → 
   (e : OpenPartialHomeomorph M X) (Ω : Set X) (width : Fin m → FiniteInstallationFamily.Scale) (p : FiniteInstallationFamily.Scale)
   (height : Fin m → ℝ) (u L B a column cap : ℝ)
 local notation "state" => realize (n:=n) data bank initial width height p u
-local notation "physical" => ((state (m+1)).F ∘ (e.symm : X → M))
+local notation "physical" => (Installation.FiniteInstallationFamily.State.F (state (m+1)) ∘ (e.symm : X → M))
 local notation "pre" => ordinaryPrefix (n:=n) (data.inChart e) (bank.inChart e)
   (initial ∘ (e.symm : X → M)) width height m
 local notation "post" => pulseStep (n:=n) (data.inChart e) (bank.inChart e) pre p u
@@ -113,13 +115,13 @@ private theorem funded_post_mdifferentiable (he : e ∈ IsManifold.maximalAtlas 
     {x : X} (hx : x∈Ω) : MDifferentiableAt IM 𝓘(ℝ,Y) (state (m+1)).F (e.symm x) := by
   have hs := e.map_target (sub hx)
   have hit := e.right_inv (sub hx)
-  have atPost : ContMDiffAt IM 𝓘(ℝ,Y) post.F (e (e.symm x)) :=
+  have atPost : ContMDiffAt IM 𝓘(ℝ,Y) ∞ post.F (e (e.symm x)) :=
     hit.symm ▸ (paid.post_smooth.contDiffAt (op.mem_nhds hx)).contMDiffAt
-  have atState : ContMDiffAt IM 𝓘(ℝ,Y) (state (m+1)).F (e.symm x) := by
+  have atState : ContMDiffAt IM 𝓘(ℝ,Y) ∞ (state (m+1)).F (e.symm x) := by
     apply (atPost.comp _ (contMDiffAt_of_mem_maximalAtlas he hs)).congr_of_eventuallyEq
-    have near : e ⁻¹' Ω ∈ 𝓝 (e.symm x) :=
+    have hnear : e ⁻¹' Ω ∈ 𝓝 (e.symm x) :=
       (e.continuousAt hs).preimage_mem_nhds (op.mem_nhds (hit.symm ▸ hx))
-    filter_upwards [e.open_source.mem_nhds hs,near] with z hz hzΩ
+    filter_upwards [e.open_source.mem_nhds hs,hnear] with z hz hzΩ
     have val := paid.after.map_eq (show e z∈Ω from hzΩ)
     simpa only [Function.comp_apply,e.left_inv hz] using val
   exact atState.mdifferentiableAt (by simp)
