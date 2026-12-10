@@ -84,20 +84,14 @@ section Prefix
 variable (data : Recipe M m k) (bank : InitialColumns M N m k) (initial : M → Y)
   (e : OpenPartialHomeomorph M X) (Ω : Set X) (width : Fin m → FiniteInstallationFamily.Scale) (p : FiniteInstallationFamily.Scale)
   (height : Fin m → ℝ) (u L B a column cap : ℝ)
-local notation "state" => realize (n:=n) data bank initial width height p u
-local notation "physical" => (Installation.FiniteInstallationFamily.State.F (state (m+1)) ∘ (e.symm : X → M))
-local notation "pre" => ordinaryPrefix (n:=n) (data.inChart e) (bank.inChart e)
-  (initial ∘ (e.symm : X → M)) width height m
-local notation "post" => pulseStep (n:=n) (data.inChart e) (bank.inChart e) pre p u
-
 /-- Both the derivative floor and the raw positive derivatives belong
 to the same true preterminal map pulled into the material chart. -/
 theorem funded_post_physical_firsts (op : IsOpen Ω)
     (paid : PrefixChartReadings data bank initial e Ω J width p height u L B a column cap) :
-    ContDiffOn ℝ ∞ physical Ω ∧
-    (∀ x∈Ω, ∀ j≤J+1, (p:ℝ)^j*‖iteratedFDeriv ℝ (j+1) physical x‖≤column) ∧
-    ∀ x∈Ω, ∀ v:X, (ordinaryReserves B a (m+1)).2*‖v‖≤‖fderiv ℝ physical x v‖ := by
-  have eqn : EqOn physical post.F Ω := paid.after.map_eq
+    ContDiffOn ℝ ∞ ((realize (n:=n) data bank initial width height p u (m+1)).F ∘ (e.symm : X → M)) Ω ∧
+    (∀ x∈Ω, ∀ j≤J+1, (p:ℝ)^j*‖iteratedFDeriv ℝ (j+1) ((realize (n:=n) data bank initial width height p u (m+1)).F ∘ (e.symm : X → M)) x‖≤column) ∧
+    ∀ x∈Ω, ∀ v:X, (ordinaryReserves B a (m+1)).2*‖v‖≤‖fderiv ℝ ((realize (n:=n) data bank initial width height p u (m+1)).F ∘ (e.symm : X → M)) x v‖ := by
+  have eqn := paid.after.map_eq
   refine ⟨paid.post_smooth.congr eqn,?_,?_⟩
   · intro x hx j hj
     rw [((eqn.eventuallyEq_of_mem (op.mem_nhds hx)).iteratedFDeriv ℝ (j+1)).eq_of_nhds]
@@ -107,24 +101,30 @@ theorem funded_post_physical_firsts (op : IsOpen Ω)
     rw [(eqn.eventuallyEq_of_mem (op.mem_nhds hx)).fderiv_eq]
     exact (paid.floor x hx).2 v
 
+private theorem funded_in_chart_smooth {ChartRange : Type*} [NormedAddCommGroup ChartRange] [NormedSpace ℝ ChartRange]
+    (F : M → ChartRange) (f : X → ChartRange)
+    (e : OpenPartialHomeomorph M X) (he : e∈IsManifold.maximalAtlas 𝓘(ℝ,X) ∞ M)
+    (U : Set X) (hU : IsOpen U) (hUe : U ⊆ e.target)
+    (hf : ContDiffOn ℝ ∞ f U) (idn : EqOn (F ∘ (e.symm : X → M)) f U)
+    (x : X) (hx : x∈U) : ContMDiffAt 𝓘(ℝ,X) 𝓘(ℝ,ChartRange) ∞ F (e.symm x) := by
+  have hs := e.map_target (hUe hx)
+  have hit := e.right_inv (hUe hx)
+  have atf := hf.contDiffAt (hU.mem_nhds hx)
+  have at' : ContMDiffAt 𝓘(ℝ,X) 𝓘(ℝ,ChartRange) ∞ f (e (e.symm x)) := hit.symm ▸ atf.contMDiffAt
+  apply (at'.comp _ (contMDiffAt_of_mem_maximalAtlas he hs)).congr_of_eventuallyEq
+  have nU : e ⁻¹' U ∈ 𝓝 (e.symm x) :=
+    (e.continuousAt hs).preimage_mem_nhds (hU.mem_nhds (hit.symm ▸ hx))
+  filter_upwards [e.open_source.mem_nhds hs,nU] with z hz hzU
+  have agreed := idn (show e z∈U from hzU)
+  simpa only [Function.comp_apply,e.left_inv hz] using agreed
+
 /-- A paid coordinate representative supplies manifold differentiability
 at every material point of its open chart. -/
 private theorem funded_post_mdifferentiable (he : e ∈ IsManifold.maximalAtlas IM ∞ M)
     (op : IsOpen Ω) (sub : Ω ⊆ e.target)
     (paid : PrefixChartReadings data bank initial e Ω J width p height u L B a column cap)
-    {x : X} (hx : x∈Ω) : MDifferentiableAt IM 𝓘(ℝ,Y) (state (m+1)).F (e.symm x) := by
-  have hs := e.map_target (sub hx)
-  have hit := e.right_inv (sub hx)
-  have atPost : ContMDiffAt IM 𝓘(ℝ,Y) ∞ post.F (e (e.symm x)) :=
-    hit.symm ▸ (paid.post_smooth.contDiffAt (op.mem_nhds hx)).contMDiffAt
-  have atState : ContMDiffAt IM 𝓘(ℝ,Y) ∞ (state (m+1)).F (e.symm x) := by
-    apply (atPost.comp _ (contMDiffAt_of_mem_maximalAtlas he hs)).congr_of_eventuallyEq
-    have hnear : e ⁻¹' Ω ∈ 𝓝 (e.symm x) :=
-      (e.continuousAt hs).preimage_mem_nhds (op.mem_nhds (hit.symm ▸ hx))
-    filter_upwards [e.open_source.mem_nhds hs,hnear] with z hz hzΩ
-    have val := paid.after.map_eq (show e z∈Ω from hzΩ)
-    simpa only [Function.comp_apply,e.left_inv hz] using val
-  exact atState.mdifferentiableAt (by simp)
+    {x : X} (hx : x∈Ω) : MDifferentiableAt IM 𝓘(ℝ,Y) (realize (n:=n) data bank initial width height p u (m+1)).F (e.symm x) := by
+  exact (funded_in_chart_smooth _ _ e he Ω op sub paid.post_smooth paid.after.map_eq x hx).mdifferentiableAt (by simp)
 
 end Prefix
 
