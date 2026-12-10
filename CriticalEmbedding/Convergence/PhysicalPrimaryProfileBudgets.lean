@@ -293,7 +293,11 @@ theorem material_profile
 /-- Directly fill the original of_finite producer, including its two
 position germs. This form uses C's unscaled terms. Its common price
 is fixed by the menu before d and b are known. -/
-def sampled_original_material (N : ℕ) (p : P) (hp : p ∈ A.parameters) (hd : (d:ℝ) ∈ A.kernelWidth)
+def sampled_original_material
+    (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (s : «ι») (center : E n) (ξ : StrongDual ℝ (E n)) (d : {r : ℝ // 0 < r})
+    (fits : primaryCutoffBody A.cutoff center d ⊆ (site.chart s).target)
+    (inside : (site.chart s).symm '' primaryCutoffBody A.cutoff center d ⊆ site.window s)
+    (N : ℕ) (p : P) (hp : p ∈ A.parameters) (hd : (d:ℝ) ∈ A.kernelWidth)
     (b : Pos) (band : (d:ℝ) ≤ b) (small : (b:ℝ) ≤ 1) :
     let B : FixedGaussianMaterial site := A.material site s center ξ d fits inside p (d:ℝ)
     SampledGaussianMaterial B.chart B.body (B.onManifold B.nativeReal) (B.onManifold B.nativeImag)
@@ -317,7 +321,11 @@ def sampled_original_material (N : ℕ) (p : P) (hp : p ∈ A.parameters) (hd : 
 coefficients. The defining formula d/b is protected by the original
 band d≤b. No bound on an arbitrary family depending singularly on b
 is inferred from smoothness at each positive b. -/
-def sampled_buffer_material (N : ℕ) (p : P) (hp : p ∈ A.parameters) (hd : (d:ℝ) ∈ A.kernelWidth)
+def sampled_buffer_material
+    (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (s : «ι») (center : E n) (ξ : StrongDual ℝ (E n)) (d : {r : ℝ // 0 < r})
+    (fits : primaryCutoffBody A.cutoff center d ⊆ (site.chart s).target)
+    (inside : (site.chart s).symm '' primaryCutoffBody A.cutoff center d ⊆ site.window s)
+    (N : ℕ) (p : P) (hp : p ∈ A.parameters) (hd : (d:ℝ) ∈ A.kernelWidth)
     (b : Pos) (band : (d:ℝ) ≤ b) :
     let B : FixedGaussianMaterial site := A.material site s center ξ d fits inside p ((d:ℝ)/b)
     SampledGaussianMaterial B.chart B.body (B.onManifold B.nativeReal) (B.onManifold B.nativeImag)
