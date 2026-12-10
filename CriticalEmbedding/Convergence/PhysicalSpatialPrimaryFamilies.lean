@@ -123,14 +123,14 @@ def spatialPrimaryWaves {C : Type*} [Fintype C]
     (i : Fin (Fintype.card (C × Fin N))) :
     spatialPrimaryPhases selected other (.inl i.val) =
       selected (spatialPrimaryIndex C N i).1 (spatialPrimaryIndex C N i).2 := by
-  simp [spatialPrimaryPhases, i.isLt]
+  rw [spatialPrimaryPhases, dif_pos i.isLt]
 
 @[simp] theorem spatialPrimary_wave_node {C : Type*} [Fintype C]
     (selected : C → Fin N → ℝ) (other : (ℕ ⊕ ℕ) → ℝ)
     (i : Fin (Fintype.card (C × Fin N))) :
     spatialPrimaryWaves selected other (.inl i.val) =
       selected (spatialPrimaryIndex C N i).1 (spatialPrimaryIndex C N i).2 := by
-  simp [spatialPrimaryWaves, i.isLt]
+  rw [spatialPrimaryWaves, dif_pos i.isLt]
 
 theorem spatialPrimary_phases_smooth {C : Type*} [Fintype C]
     (selected : C → Fin N → M → ℝ) (other : (ℕ ⊕ ℕ) → M → ℝ)
@@ -165,7 +165,7 @@ theorem spatialPrimaryMass_total (space : C → ℝ) :
     (∑ i, spatialPrimaryMass R space i) = ∑ c, space c := by
   change (∑ i, (fun p : C × Fin N ↦ space p.1 * (R p.1).weight p.2)
     (spatialPrimaryIndex C N i)) = _
-  rw [spatialPrimary_sum]
+  refine (spatialPrimary_sum (fun p : C × Fin N ↦ space p.1 * (R p.1).weight p.2)).trans ?_
   apply Finset.sum_congr rfl
   intro c _
   rw [← Finset.mul_sum, (R c).total, mul_one]
@@ -249,7 +249,8 @@ theorem spatialPrimaryWeight_field (space : C → ℝ) (nonneg : ∀ c, 0 ≤ sp
       id (spatialPrimaryRaw R G)).realPosition i = _
   rw [zero_add, spatialPrimary_indexed_positions R space nonneg]
   simp_rw [spatialPrimary_real_position R space nonneg]
-  rw [spatialPrimary_sum]
+  refine (spatialPrimary_sum (fun p : C × Fin N ↦
+    Real.sqrt (space p.1) • ((R p.1).positions (G p.1)).realPosition p.2)).trans ?_
   apply Finset.sum_congr rfl
   intro c _
   change (∑ j, Real.sqrt (space c) • ((R c).positions (G c)).realPosition j) =
@@ -274,26 +275,27 @@ theorem spatialPrimary_hermitian_diagonal (space : C → ℝ) (nonneg : ∀ c, 0
     change (space _ * (R _).weight _) • (G _).chartMean e _ z = _
     exact mul_smul _ _ _
   simp_rw [each]
-  rw [spatialPrimary_sum]
+  refine (spatialPrimary_sum (fun p : C × Fin N ↦
+    space p.1 • ((R p.1).weight p.2 • (G p.1).chartMean e ((R p.1).node p.2) z))).trans ?_
   exact Finset.sum_congr rfl (fun c _ ↦ (Finset.smul_sum ..).symm)
 
 /-- Integer phase averaging sees this exact diagonal. Its label is the
 flattened original center and angular slot, not the selected mark value. -/
 theorem spatialPrimary_registered_zero (space : C → ℝ) (nonneg : ∀ c, 0 ≤ space c)
     (G : C → GlobalSamplingPrimary Θ n M) (wave : C → Fin N → ℝ)
-    (phase : (ℕ ⊕ ℕ) → X → ℝ) (λ : (ℕ ⊕ ℕ) → ℝ)
+    (phase : (ℕ ⊕ ℕ) → X → ℝ) («λ» : (ℕ ⊕ ℕ) → ℝ)
     (e : OpenPartialHomeomorph M X) (z u v : X) :
     let lift := LiftedWeightCarriers.integer (spatialPrimaryWeight R space G wave)
-      sampledPrimaryLabel phase λ
+      sampledPrimaryLabel phase «λ»
     formalTrigMean (physicalGramCoefficients lift lift e z u v) =
       (∑ c, space c • (∑ j, (R c).weight j • (G c).chartMean e ((R c).node j) z)) u v := by
   intro lift
   rw [← spatialPrimary_hermitian_diagonal R space nonneg G,
     ← spatialPrimary_indexed_positions R space nonneg G]
-  simpa only [ContinuousLinearMap.sum_apply] using
+  simpa only [ContinuousLinearMap.sum_apply] using!
     sampled_registered_zero_coefficient (fixedLabelCells (Fintype.card (C × Fin N)))
       (spatialPrimaryLaw R space) id (spatialPrimaryRaw R G)
-      (fun i ↦ wave (spatialPrimaryIndex C N i).1 (spatialPrimaryIndex C N i).2) phase λ e z u v
+      (fun i ↦ wave (spatialPrimaryIndex C N i).1 (spatialPrimaryIndex C N i).2) phase «λ» e z u v
 
 /-- The lattice scaling appears literally in the reconstructed position.
 Its mass is not turned into a probability on the spatial truncation. -/
