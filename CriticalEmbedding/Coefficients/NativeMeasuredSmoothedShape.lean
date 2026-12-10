@@ -319,10 +319,10 @@ theorem funded_smoothed_shape_on_state (a : M) (centers : «ι»→Model) (start
   let σ := (terminalWidth:ℝ)*αt
   let demand := originalTransferDemand g (installedPosition Fout state.position σ) σ state.amplitude
   let nativeAtlas := TransferAtlas.ofBufferedScalarAtlas atlas centers terminalWidth small
-  have paid := physicalUniformThreshold_buffer atlas blocks.block budget guard pos stage state.positive
+  have thresholdPaid := physicalUniformThreshold_buffer atlas blocks.block budget guard pos stage state.positive
     (entered.trans (finiteExitCap_le_uniform atlas blocks budget guard pos stage)) state.width_pos state.width_le_one
   have nativeEq := smoothedCorrectionPair_eq_physical atlas centers terminalWidth (blocks.block stage).grade
-    (show 0<β from paid.1) state.position demand
+    (show 0<β from thresholdPaid.1) state.position demand
   have obs : V⊆atlas.observationSet centers terminalWidth i :=
     polar_native_room_observed (U:=U) rooms a centers terminalWidth
   have op : IsOpen V := Metric.isOpen_ball.preimage
@@ -333,7 +333,7 @@ theorem funded_smoothed_shape_on_state (a : M) (centers : «ι»→Model) (start
     obtain ⟨two,three⟩ := reference i y (obs hy)
     exact ⟨two.trans (by norm_num),three.trans (by norm_num)⟩
   have useRoom := early centers terminalWidth small αt μpos μone Fout state.position smooth state.smooth
-    metric.relative (low.trans guarded) (blocks.block stage).grade β paid.1 paid.2.2 demand i V op obs
+    metric.relative (low.trans guarded) (blocks.block stage).grade β thresholdPaid.1 thresholdPaid.2.2 demand i V op obs
     baseJets (terminalCarrierFrame w frame) (terminalHeldStrength frame w.C) columnsAt
   intro _ w₁ V₁ working localFrame width' nativeSlope demand' G' pair Fbar f₀ fbar moved shape model y hy target inside
   have reached := jetAt y hy
@@ -402,9 +402,9 @@ theorem original_refined_shape_states
       (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth)
       material blocks requestCaps guard positive starts L α₀ radius := by
   intro centers
-  obtain ⟨small,budget,paid,atZero,same,refTables,buy⟩ := analyticAt centers
+  obtain ⟨small,budget,entryPaid,atZero,same,refTables,buy⟩ := analyticAt centers
   obtain ⟨_,_,_,elliptic,_,_⟩ := entrance centers
-  refine ⟨small,budget,paid,atZero,same,refTables,?_⟩
+  refine ⟨small,budget,entryPaid,atZero,same,refTables,?_⟩
   intro j state standard requestCaps₀ entered low
   refine ⟨buy j state standard requestCaps₀ entered low,?_⟩
   intro a ha
