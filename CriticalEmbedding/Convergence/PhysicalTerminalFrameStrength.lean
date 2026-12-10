@@ -790,8 +790,9 @@ section FourPartSource
 open Reference CriticalEmbedding.ThirdBatch07.TerminalMixedGram
 open Installation.NativeCircleJets Installation.DonorGramJets Installation.TerminalMetricBudget.InstalledPacket
 
+set_option maxHeartbeats 2600000
 variable {Ord Res Ax Mode Site : Type*} [Fintype Reg]
-  {Fib : X → Type*} [∀ y, NormedAddCommGroup (Fib y)] [∀ y, InnerProductSpace ℝ (Fib y)]
+  {Fib : E n → Type*} [∀ y, NormedAddCommGroup (Fib y)] [∀ y, InnerProductSpace ℝ (Fib y)]
   [∀ y, CompleteSpace (Fib y)]
 
 /-- One four-part purchase supplies the residual, reader and smoothed synthesis
@@ -826,8 +827,9 @@ theorem exists_four_part_terminal_sourceRowGeometry_of_history
       JetBudget J nativeScale w.domain w.observations (terminalShapeModel w f) Smodel →
       TerminalSourceRowGeometryObservation atlas g m N L a α radius R₀ framePrice strengthPrice Czero
         w f history.physicalOld := by
-  obtain ⟨α,hα,_,K₀,_,Cmin,hmin,buy⟩ := exists_four_part_terminal_smoothed_shape_floor_of_history
-    (q := q) (Donor := Donor) (Copy := Copy) atlas g J hJ T data initial K U hK hU hKU hφ hψ hi models compact span
+  refine Exists.elim (exists_four_part_terminal_smoothed_shape_floor_of_history
+    (q := q) (Donor := Donor) (Copy := Copy) atlas g J hJ T data initial K U hK hU hKU hφ hψ hi models compact span) ?_
+  rintro α ⟨hα,_,K₀,_,Cmin,hmin,buy⟩
   refine ⟨α,hα,Cmin,hmin,?_⟩
   intro C hC hist basisCost cutoffCost Smodel
   obtain ⟨η,hη,KC,hKC,δ,hδ,V,_,rs,hrs,_,actual⟩ := buy C hC hist
@@ -895,9 +897,10 @@ theorem exists_four_part_terminal_sourceRowGeometry_of_compact_materials
     basis cutoff basisSmooth cutoffSmooth
   obtain ⟨Smodel,hSm,modelPrice⟩ := exists_compact_coefficient_jet_price core compact tensor
     (fun h y hy ↦ (modelSmooth h).contDiffAt ((opened h).mem_nhds (buffered h hy))) 0 J
-  obtain ⟨α,hα,_,K₀,_,Cmin,hmin,purchase⟩ := exists_four_part_terminal_smoothed_shape_floor_uniform_ratios
+  refine Exists.elim (exists_four_part_terminal_smoothed_shape_floor_uniform_ratios
     (q := q) (Donor := Donor) (Copy := Copy) atlas g J hJ T base initial K U
-    hK hU hKU hφ hψ hi models compactModels rank
+    hK hU hKU hφ hψ hi models compactModels rank) ?_
+  rintro α ⟨hα,_,K₀,_,Cmin,hmin,purchase⟩
   refine ⟨α,hα,Cmin,hmin,?_⟩
   intro C hC hist
   obtain ⟨KC,hKC,δ,hδ,V,_,rs,hrs,_,actual⟩ := purchase C hC hist
@@ -994,9 +997,10 @@ theorem exists_four_part_terminal_sourceRowGeometry_of_model_floor_and_room_jets
       TerminalSourceRowGeometryObservation atlas g m N L a α radius R₀ framePrice strengthPrice Czero
         w f history.physicalOld := by
   let admissible := fun H : Model ↦ ∀ v : Q, α*‖v‖ ≤ ‖normalHessianPair v H‖
-  obtain ⟨K₀,_,Cmin,hmin,purchase⟩ := exists_four_part_terminal_smoothed_shape_floor_of_model_floor
+  refine Exists.elim (exists_four_part_terminal_smoothed_shape_floor_of_model_floor
     (q := q) (Donor := Donor) (Copy := Copy) atlas g J hJ T base initial K U
-    hK hU hKU hφ hψ hi α hα admissible (fun _ h ↦ h)
+    hK hU hKU hφ hψ hi α hα admissible (fun _ h ↦ h)) ?_
+  rintro K₀ ⟨_,Cmin,hmin,purchase⟩
   refine ⟨Cmin,hmin,?_⟩
   intro C hC hist basisCost cutoffCost useFullNormal roomPrice
   obtain ⟨packetFee,_,modelOfHistory⟩ := exists_terminal_packet_model_jet_price
@@ -1031,8 +1035,9 @@ theorem exists_four_part_terminal_sourceRowGeometry_of_model_floor_and_room_jets
       have table := terminal_model_jet_of_full_normal history openV _ same reader full residual
       have reserve : w.eOld+w.t+w.μ ≤ δ := budget.trans (min_le_left ..)
       have fee : K₀/C ^ 2+KC*(w.eOld+w.t+w.μ) ≤ K₀/C ^ 2+KC*δ :=
-        add_le_add_left (mul_le_mul_of_nonneg_left reserve hKC.le) _
-      simpa only [modelPrice,if_pos use] using table.le (add_le_add_left fee ((2:ℝ)^J*V*roomPrice))
+        add_le_add le_rfl (mul_le_mul_of_nonneg_left reserve hKC.le)
+      simpa only [modelPrice,if_pos use] using
+        table.le (add_le_add (le_refl ((2:ℝ)^J*V*roomPrice)) fee)
     · rw [if_neg use] at roomJets
       simpa only [modelPrice,if_neg use] using modelOfHistory initial w f history packetPhase roomPrice roomJets
   exact geometry K U initial w f history small sameC (budget.trans (min_le_left ..)) material
@@ -1070,9 +1075,10 @@ theorem exists_four_part_terminal_sourceRowGeometry_of_model_floor_and_old_jets
       (∀ y ∈ w.observations, ∀ v : Q, α*‖v‖ ≤ ‖normalHessianPair v (terminalShapeModel w f y)‖) →
       TerminalSourceRowGeometryObservation atlas g m N L a α radius R₀ framePrice strengthPrice Czero
         w f history.physicalOld := by
-  obtain ⟨Cmin,hmin,buy⟩ := exists_four_part_terminal_sourceRowGeometry_of_model_floor_and_room_jets
+  refine Exists.elim (exists_four_part_terminal_sourceRowGeometry_of_model_floor_and_room_jets
     (q := q) (Donor := Donor) (Copy := Copy) atlas g m N J hJ order L a ha T base initial K U
-    hK hU hKU hφ hψ hi α hα
+    hK hU hKU hφ hψ hi α hα) ?_
+  rintro Cmin ⟨hmin,buy⟩
   exact ⟨Cmin,hmin,fun C hC hist basisCost cutoffCost Sold ↦
     buy C hC hist basisCost cutoffCost false Sold⟩
 
@@ -1121,9 +1127,10 @@ theorem exists_four_part_terminal_sourceRowGeometry_of_old_model_sheets
   obtain ⟨B,Cut,operators⟩ := exists_compact_oldOperatorMaterials J patch core opened compact buffered
     basis cutoff basisSmooth cutoffSmooth
   obtain ⟨α,hα,lower⟩ := exists_shape_model_family_floor models compactModels rank
-  obtain ⟨Cmin,hmin,purchase⟩ := exists_four_part_terminal_sourceRowGeometry_of_model_floor_and_old_jets
+  refine Exists.elim (exists_four_part_terminal_sourceRowGeometry_of_model_floor_and_old_jets
     (q := q) (Donor := Donor) (Copy := Copy) atlas g m N J hJ order L a ha T base initial K U
-    hK hU hKU hφ hψ hi α hα
+    hK hU hKU hφ hψ hi α hα) ?_
+  rintro Cmin ⟨hmin,purchase⟩
   refine ⟨α,hα,Cmin,hmin,?_⟩
   intro C hC hist oldSheet modelSmooth
   obtain ⟨Sold,hOld,modelPrice⟩ := exists_compact_coefficient_jet_price core compact oldSheet
