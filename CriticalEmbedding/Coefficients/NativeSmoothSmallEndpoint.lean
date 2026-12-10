@@ -213,7 +213,7 @@ theorem continuous_probeRow (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) 
 /-- The actual Fourier compression of a slow ambient coefficient array.
 The target projection is the original normal projection at this material point. -/
 def weak (a : Array) (k : Marks) : (Hold k).ker →L[ℝ] Nrm k.1 :=
-  ((originalFourierResidual D raw z sf ds k.1 (fun i => ((Nrm k.1).orthogonalProjectionOnto.comp
+  (originalFourierResidual D raw z sf ds k.1 (fun i => ((Nrm k.1).orthogonalProjectionOnto.comp
     (energyColumnOperator (a i))).toLinearMap) k.2.1).toContinuousLinearMap.comp (Hold k).ker.subtypeL
 
 def ambientRead (a : Array) (k : Marks) : G →L[ℝ] Amb :=
