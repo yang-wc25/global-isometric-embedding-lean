@@ -276,7 +276,7 @@ theorem nativeGridFeedbackParameters_separated (r m : ℕ) (R : Fin 3 → MixedI
     (K : NativeGridSeedCosts) (count : ℝ≥0) :
     let P := nativeGridFeedbackParameters (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis r m R K count
     P.β < P.η :=
-  physicalSamplingParameters_separated _ _ _ _
+  physicalSamplingParameters_separated _ _ _ (feedbackLossTotal_nonneg _ _)
 
 theorem nativeGridParameterLoss_primary (r m : ℕ) (R : Fin 3 → MixedInverseRates)
     (K : NativeGridSeedCosts) (count : ℝ≥0) :
@@ -301,8 +301,8 @@ theorem nativeGridFeedbackParameters_spectral_gap (r m : ℕ) (R : Fin 3 → Mix
     let P := nativeGridFeedbackParameters (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis r m R K count
     12*(n:ℝ)*(P.β+P.β+P.β) < min (P.η-P.β) ((c:ℝ)*P.η-2*(dv:ℝ)*P.β) := by
   intro P
-  apply physicalSamplingParameters_spectral_gap n r _ _ c c.property dv
-  exact (show (spectralCalibration n dv c:ℝ) ≤ K.primaryCount.loss from calibration).trans
+  apply physicalSamplingParameters_spectral_gap n r _ (feedbackLossTotal_nonneg _ _) c c.property dv
+  exact (NNReal.coe_le_coe.mpr calibration).trans
     (nativeGridParameterLoss_primary (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis r m R K count)
 
 /-- The preselected slow return used in the recursive rates is the
@@ -520,7 +520,8 @@ def mixedStageInput_of_prepaid_native_grid_on_mask
     have h := count b z
     change _ ≤ (nativeGridCountRate Base n:ℝ)*(Lᵍ).amplitude^(-(0:ℝ))
     rw [neg_zero,Real.rpow_zero,mul_one]
-    simpa [nativeGridCountRate] using h
+    simpa only [nativeGridCountRate, NNReal.coe_mul, NNReal.coe_natCast, NNReal.coe_pow, NNReal.coe_ofNat,
+      MixedIntegerWord.prepaidMaterialCell, MixedIntegerWord.withFoldedSeed] using h
 
 /-- A caller with earlier fields available on the full sample set
 can use the same stage and the same output without restricting its
@@ -576,8 +577,8 @@ theorem mixedChainPrices_mono_primaryCount (L : Site) (R : MixedInverseRates) (c
   have err : 0 ≤ mixedLastPrice (L.transition m) fees.1 c.determinant fees.2 m depth := by
     dsimp [mixedLastPrice,packetTransportPrice]
     positivity
-  have letters : 1+2*(actual:ℝ) ≤ 1+2*(prepaid:ℝ) :=
-    add_le_add_left (mul_le_mul_of_nonneg_left (show (actual:ℝ) ≤ prepaid from NNReal.coe_le_coe.mpr many) (by norm_num)) _
+  have letters : 1+2*(actual:ℝ) ≤ 1+2*(prepaid:ℝ) := by
+    linarith [NNReal.coe_le_coe.mpr many]
   have mass : (c.cut:ℝ)*(1+2*(actual:ℝ))^degree*c.seed ≤ (c.cut:ℝ)*(1+2*(prepaid:ℝ))^degree*c.seed :=
     mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
       (pow_le_pow_left₀ (by positivity) letters degree) c.cut.property) c.seed.property
@@ -1028,15 +1029,15 @@ theorem exists_reserved_prepaid_grid_packets_and_steps_with_first
     rw [(numerical r).2.2.2]
     by_cases hz : r = 0
     · subst r
-      dsimp only [speed]; rw [if_pos rfl]; exact firstMove
-    · dsimp only [speed]; rw [if_neg hz]; exact le_rfl
+      rw [show speed 0 = first.velocityPrice from if_pos rfl]; exact firstMove
+    · rw [show speed r = ⟨4*(total r).1, by have h : 0 ≤ (total r).1 := (bounds r).1; positivity⟩ from if_neg hz]; exact le_rfl
   have errorBudget (r : ℕ) : 4*(total r).2+2^(output r)*(10*(total r).1^2) ≤
       (blocks r).comparisonPrice := by
     rw [(numerical r).2.2.1]
     by_cases hz : r = 0
     · subst r
-      dsimp only [error]; rw [if_pos rfl]; exact firstError
-    · dsimp only [error]; rw [if_neg hz]; exact le_rfl
+      rw [show error 0 = first.comparisonPrice from if_pos rfl]; exact firstError
+    · rw [show error r = ⟨4*(total r).2+2^(output r)*(10*(total r).1^2), by have h : 0 ≤ (total r).2 := (bounds r).2.1; positivity⟩ from if_neg hz]; exact le_rfl
   refine ⟨blocks,sameFirst,?_⟩
   exact reserved_prepaid_grid_packets_and_steps_on_blocks (κ := κ) (q := q) j β basis A windows
     blocks demand inverse cost count primaryCount primaryMove primaryError
@@ -1090,7 +1091,7 @@ theorem exists_reserved_prepaid_grid_packets_and_steps
   obtain ⟨first,grade,exponent,move,error,observation,hcuts⟩ := exists_reserved_prepaid_grid_block
     (κ := κ) (q := q) j β basis A windows 0 (output 0) (demand 0) (inverse 0) (cost 0)
     (count 0) (primaryCount 0) (primaryMove 0) (primaryError 0)
-  have _ := hcuts PUnit
+  have _ := hcuts Unit
   obtain ⟨blocks,_,paid⟩ := exists_reserved_prepaid_grid_packets_and_steps_with_first (κ := κ) (q := q)
     j β basis A windows first demand inverse cost count primaryCount primaryMove primaryError
     grade exponent move error observation
