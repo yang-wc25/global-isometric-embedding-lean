@@ -12,6 +12,7 @@ open scoped BigOperators ContDiff Topology NNReal SchwartzMap
 namespace CriticalEmbedding.Convergence
 open Endpoint Endpoint.GaussianPrimary Smoothing
 variable {n k : ℕ} {P J : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P] [Fintype J]
+set_option quotPrecheck false
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "Form" => X →L[ℝ] X →L[ℝ] ℝ
@@ -21,7 +22,6 @@ attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 240000
 set_option backward.isDefEq.respectTransparency false
-set_option quotPrecheck false
 @[reducible] private local instance growChartFormNorm (n : ℕ) : NormedAddCommGroup (ChartForm (E n)) :=
   inferInstanceAs (NormedAddCommGroup (E n →L[ℝ] StrongDual ℝ (E n)))
 @[reducible] private local instance growChartFormSpace (n : ℕ) : NormedSpace ℝ (ChartForm (E n)) :=
@@ -51,7 +51,7 @@ theorem primary_section_norm_le {A B : Type*} [NormedAddCommGroup A] [NormedSpac
   rw [iden,L.iteratedFDeriv_comp_right hG y (by simp : (j:ℕ∞ω) ≤ ∞)]
   apply ((iteratedFDeriv ℝ j G (L y)).norm_compContinuousLinearMap_le (fun _ ↦ L)).trans
   rw [Finset.prod_const,Finset.card_univ,Fintype.card_fin]
-  have bd := mul_le_of_le_one_right (norm_nonneg (iteratedFDeriv ℝ j G (L y))) (pow_le_one₀ (norm_nonneg L) single)
+  have bd := mul_le_of_le_one_right (norm_nonneg (iteratedFDeriv ℝ j G (L y))) (pow_le_one₀ (n := j) (norm_nonneg L) single)
   apply bd.trans_eq
   rw [show iteratedFDeriv ℝ j G (L y) = iteratedFDeriv ℝ j F (a+L y) from iteratedFDeriv_comp_add_left j a (L y),
     changePoint]
@@ -65,7 +65,7 @@ private theorem primary_monomial_growth {A : Type*} [NormedAddCommGroup A] [Norm
   have finite (s : Finset (Fin n)) : Function.HasTemperateGrowth (fun t ↦ ∏ i ∈ s,(f i t)^(multi i)) := by
     induction s using Finset.induction_on with
     | empty => simpa only [Finset.prod_empty] using (Function.HasTemperateGrowth.const (E := A) (1:ℝ))
-    | insert j s out ih => simpa only [Finset.prod_insert out] using ((g j).pow (multi j)).mul ih
+    | insert j s out ih => simpa only [Finset.prod_insert out] using! ((g j).pow (multi j)).mul ih
   exact finite Finset.univ
 
 /-- Remove the growing cutoff only in the explicit scalar factor when
@@ -93,7 +93,7 @@ map makes it temperate without restricting any spatial offset. -/
 theorem growingPrimary_coordinate_moment (G : P → PolynomialMark J n (criticalDim n)) (regular : PolynomialMarkSmooth G)
     (χ : X → ℝ) (compactχ : HasCompactSupport χ) (smoothχ : ContDiff ℝ ∞ χ)
     (coordinate : Fin n → X →L[ℝ] ℝ) (grade : J → ℕ) (multi : J → Fin n → ℕ)
-    (K : Set P) (compactK : IsCompact K) («λ» : ℝ) (hλ : 0 < «λ»)
+    (K : Set P) (compactK : IsCompact K) («λ» : ℝ) («hλ» : 0 < «λ»)
     (floor : ∀ p ∈ K, ∀ y, «λ»*‖y‖^2 ≤ (G p).damping y y) (N moment : ℕ)
     (cut im : Bool) (c : Fin (criticalDim n)) :
     ∃ C > 0, ∀ ρ ∈ Icc (0:ℝ) 1, ∀ p ∈ K, ∀ y, ∀ j ≤ N,
@@ -161,7 +161,7 @@ theorem growingPrimary_coordinate_moment (G : P → PolynomialMark J n (critical
     rw [unchanged _ hv.2]
     linarith only [floor _ hv.2 u]
   obtain ⟨C,hC,paid⟩ := gaussian_mixed_moment A Q aG qG (Icc (0:ℝ) 1 ×ˢ K) (isCompact_Icc.prod compactK)
-    (half_pos hλ) floor' N moment
+    (half_pos «hλ») floor' N moment
   refine ⟨C,hC,?_⟩
   intro u hu p hp z j hj
   let f := fun t : T ↦ A t*Real.exp (-(Q t))
@@ -235,14 +235,14 @@ parameter. The offset ranges over the whole Euclidean space. -/
 theorem growingPrimary_position_moments (G : P → PolynomialMark J n (criticalDim n)) (sm : PolynomialMarkSmooth G)
     (χ : X → ℝ) (hc : HasCompactSupport χ) (hs : ContDiff ℝ ∞ χ)
     (coordinate : Fin n → X →L[ℝ] ℝ) (grade : J → ℕ) (multi : J → Fin n → ℕ)
-    (K : Set P) (hk : IsCompact K) («λ» : ℝ) (hλ : 0 < «λ»)
+    (K : Set P) (hk : IsCompact K) («λ» : ℝ) («hλ» : 0 < «λ»)
     (floor : ∀ p ∈ K, ∀ y, «λ»*‖y‖^2 ≤ (G p).damping y y) (N moment : ℕ) :
     ∃ C > 0, ∀ cut im ρ, ρ ∈ Icc (0:ℝ) 1 → ∀ p ∈ K, ∀ y, ∀ j ≤ N,
       ‖y‖^moment*‖iteratedFDeriv ℝ j (growingPrimaryProfile (G p) χ coordinate grade multi cut im ρ) y‖ ≤
         C*Real.exp (-(«λ»/4)*‖y‖^2) := by
   classical
   choose C hC bound using (fun cut im c ↦ growingPrimary_coordinate_moment G sm χ hc hs coordinate grade multi K hk
-    «λ» hλ floor N moment cut im c)
+    «λ» «hλ» floor N moment cut im c)
   let axis := fun c : Fin (criticalDim n) ↦ (ContinuousLinearMap.id ℝ ℝ).smulRight
     ((EuclideanSpace.basisFun (Fin (criticalDim n)) ℝ) c)
   let price := fun a : Bool × Bool ↦ ∑ c, ‖axis c‖*C a.1 a.2 c
@@ -263,12 +263,12 @@ powers of ρ: all its derivatives vanish on the plateau. -/
 theorem growingPrimary_position_tail (G : P → PolynomialMark J n (criticalDim n)) (sm : PolynomialMarkSmooth G)
     (χ : X → ℝ) (hc : HasCompactSupport χ) (hs : ContDiff ℝ ∞ χ) (plateau : ∀ y, ‖y‖ < 1 → χ y = 1)
     (coordinate : Fin n → X →L[ℝ] ℝ) (grade : J → ℕ) (multi : J → Fin n → ℕ)
-    (K : Set P) (hk : IsCompact K) («λ» : ℝ) (hλ : 0 < «λ»)
+    (K : Set P) (hk : IsCompact K) («λ» : ℝ) («hλ» : 0 < «λ»)
     (floor : ∀ p ∈ K, ∀ y, «λ»*‖y‖^2 ≤ (G p).damping y y) (N tail : ℕ) :
     ∃ C > 0, ∀ im ρ, ρ ∈ Icc (0:ℝ) 1 → ∀ p ∈ K, ∀ y, ∀ j ≤ N,
       let A := fun cut ↦ growingPrimaryProfile (G p) χ coordinate grade multi cut im ρ
       ‖iteratedFDeriv ℝ j (A true-A false) y‖ ≤ ρ^tail*(C*Real.exp (-(«λ»/4)*‖y‖^2)) := by
-  obtain ⟨C,hC,paid⟩ := growingPrimary_position_moments G sm χ hc hs coordinate grade multi K hk «λ» hλ floor N tail
+  obtain ⟨C,hC,paid⟩ := growingPrimary_position_moments G sm χ hc hs coordinate grade multi K hk «λ» «hλ» floor N tail
   refine ⟨2*C,by positivity,?_⟩
   intro im ρ hρ p hp y j hj A
   have reg (cut : Bool) : ContDiffAt ℝ j (A cut) y :=
@@ -305,7 +305,7 @@ the physical grid count. -/
 theorem growingPrimary_cutoff_compact {χ : X → ℝ} (hc : HasCompactSupport χ) {ρ : ℝ} (hρ : 0 < ρ) :
     HasCompactSupport (fun y : X ↦ χ (ρ • y)) := by
   let K := (fun y : X ↦ ρ⁻¹ • y) '' tsupport χ
-  have compact : IsCompact K := hc.image (continuous_const.smul continuous_id)
+  have compact : IsCompact K := hc.image (show Continuous (fun y : X ↦ ρ⁻¹ • y) by fun_prop)
   apply compact.of_isClosed_subset (isClosed_tsupport _)
   apply closure_minimal _ compact.isClosed
   intro y hy
@@ -321,8 +321,9 @@ theorem growingPrimary_cutoff_price (χ : X → ℝ) (hc : HasCompactSupport χ)
   have atAll (i : ℕ) (hi : i ≤ N) (y : X) : ‖iteratedFDeriv ℝ i χ y‖ ≤ C := by
     by_cases hin : y ∈ tsupport χ
     · simpa only [one_pow,one_mul] using src.budget.2.2 i hi y hin
-    · have zero : χ =ᶠ[𝓝 y] (0 : X → ℝ) :=
-        ((isClosed_tsupport χ).isOpen_compl.mem_nhds hin).mono (fun _ hy ↦ image_eq_zero_of_notMem_tsupport hy)
+    · have zero : χ =ᶠ[𝓝 y] (fun _ : X ↦ (0:ℝ)) := by
+        filter_upwards [(isClosed_tsupport χ).isOpen_compl.mem_nhds hin] with z hz
+        exact image_eq_zero_of_notMem_tsupport hz
       rw [(zero.iteratedFDeriv ℝ i).eq_of_nhds,iteratedFDeriv_fun_zero,Pi.zero_apply,norm_zero]
       exact C.2
   refine ⟨C,?_⟩
@@ -341,13 +342,13 @@ well as the uncut normalized positions. -/
 theorem growingPrimary_profile_prices (G : P → PolynomialMark J n (criticalDim n)) (sm : PolynomialMarkSmooth G)
     (χ : X → ℝ) (hc : HasCompactSupport χ) (hs : ContDiff ℝ ∞ χ)
     (coordinate : Fin n → X →L[ℝ] ℝ) (grade : J → ℕ) (multi : J → Fin n → ℕ)
-    (K : Set P) (hk : IsCompact K) («λ» : ℝ) (hλ : 0 < «λ»)
+    (K : Set P) (hk : IsCompact K) («λ» : ℝ) («hλ» : 0 < «λ»)
     (floor : ∀ p ∈ K, ∀ y, «λ»*‖y‖^2 ≤ (G p).damping y y) (N : ℕ) :
     ∃ cutPrice profilePrice : ℝ≥0, ∀ ρ ∈ Icc (0:ℝ) 1, ∀ p ∈ K, ∀ Z : Set X,
       ForcingJet N oneWidth univ Z (fun y ↦ χ (ρ • y)) cutPrice ∧
       ∀ cut im, ForcingJet N oneWidth univ Z (growingPrimaryProfile (G p) χ coordinate grade multi cut im ρ) profilePrice := by
   obtain ⟨c,cutoff⟩ := growingPrimary_cutoff_price χ hc hs N
-  obtain ⟨C,hC,all⟩ := growingPrimary_position_moments G sm χ hc hs coordinate grade multi K hk «λ» hλ floor N 0
+  obtain ⟨C,hC,all⟩ := growingPrimary_position_moments G sm χ hc hs coordinate grade multi K hk «λ» «hλ» floor N 0
   refine ⟨c,⟨C,hC.le⟩,?_⟩
   intro ρ hρ p hp Z
   refine ⟨cutoff ρ hρ Z,?_⟩
@@ -365,8 +366,9 @@ physical position wavelength still use the original material mark. -/
 theorem polynomialMark_buffer_reading («D» : PolynomialMark J n (criticalDim n)) (b : Pos)
     (coordinate : Fin n → X →L[ℝ] ℝ) (grade : J → ℕ) (multi : J → Fin n → ℕ) (im : Bool) (y : X) :
     let normalized := {«D» with width := «D».width/(b:ℝ)}
-    let physical := {«D» with realCoeff := fun j ↦ (b:ℝ)⁻¹^(grade j) • «D».realCoeff j,
-      imagCoeff := fun j ↦ (b:ℝ)⁻¹^(grade j) • «D».imagCoeff j}
+    let physical := { «D» with
+      realCoeff := fun j ↦ (b:ℝ)⁻¹^(grade j) • «D».realCoeff j
+      imagCoeff := fun j ↦ (b:ℝ)⁻¹^(grade j) • «D».imagCoeff j }
     normalized.chirped coordinate grade multi im y = physical.chirped coordinate grade multi im y := by
   intro normalized physical
   have poly (f : J → Y) : normalized.polynomial coordinate grade multi f y =
@@ -399,7 +401,8 @@ private theorem growingPrimary_uncut_smooth («D» : PolynomialMark J n (critica
     cases im
     · exact (angle.cos.smul (poly _)).sub (angle.sin.smul (poly _))
     · exact (angle.sin.smul (poly _)).add (angle.cos.smul (poly _))
-  have damping : ContDiff ℝ ∞ (relativeFactor (fun t : X ↦ «D».damping t t)) := by unfold relativeFactor; fun_prop
+  have damping : ContDiff ℝ ∞ (relativeFactor (fun t : X ↦ «D».damping t t)) :=
+    relativeFactor_smooth («D».damping.contDiff.clm_apply contDiff_id)
   exact damping.smul rot
 
 /-- Install the actual chart amplitude of C's polynomial mark, after
