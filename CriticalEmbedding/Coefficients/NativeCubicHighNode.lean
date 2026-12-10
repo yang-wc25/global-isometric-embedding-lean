@@ -185,11 +185,11 @@ theorem original_signed_sheet_of_two_incidence_covers {n a : ℕ}
     T.range P (piv j) u (inD us) normed τ sign positive rank rfl full onP univ isOpen_univ (mem_univ _)
   have qd : Q.d=h := by dsimp only [h,k] at *; omega
   let good := regularCubicDirections W C P (piv j) 96∩(T.range:Set X)
-  have on (y) (hy : y∈Q.U) : Q.φ y∈good :=
+  have sheetMem (y) (hy : y∈Q.U) : Q.φ y∈good :=
     ⟨⟨(Q.onSheet y hy).2,Q.rightDimension y hy,registered y hy⟩,(Q.onSheet y hy).1.2⟩
-  obtain ⟨I,c,⟨A⟩⟩ := charts_at_sheet_dimension W C Q qd an good on β mask
-    (fun U φ openU analytic immersed on => both.2 j U φ openU analytic immersed
-      (fun y hy => (on y hy).1) (fun y hy => (on y hy).2))
+  obtain ⟨I,c,⟨A⟩⟩ := charts_at_sheet_dimension W C Q qd an good sheetMem β mask
+    (fun U φ openU analytic immersed localMem => both.2 j U φ openU analytic immersed
+      (fun y hy => (localMem y hy).1) (fun y hy => (localMem y hy).2))
   exact ⟨T.range,j,dk,Q,qd,an,projective,registered,I,c,⟨A⟩⟩
 
 /-- The two actual exceptional sets have distinct roles. Cubic failures
