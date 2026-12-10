@@ -20,6 +20,14 @@ local notation "X" => E n
 local notation "Label" => κ →₀ ℤ
 set_option maxHeartbeats 1000000
 set_option synthInstance.maxHeartbeats 100000
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance pfsbDualXNorm {n : ℕ} : NormedAddCommGroup (E n →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance pfsbDualXSpace {n : ℕ} : NormedSpace ℝ (E n →L[ℝ] ℝ) := inferInstance
+private local instance pfsbChartFormNorm {n : ℕ} : NormedAddCommGroup (ChartForm (E n)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance pfsbChartFormSpace {n : ℕ} : NormedSpace ℝ (ChartForm (E n)) := inferInstance
 
 /-- Both numbers are selected before the block amplitude. The actual
 height loss is this coefficient multiplied by the sum of beta and eta. The separate
@@ -114,8 +122,9 @@ theorem integerGramSourcePrice_le_slot_mass {A B : QuarticWeight n M}
     have clip (b : Prop) [Decidable b] : 0 ≤ (if b then t else 0) ∧ (if b then t else 0) ≤ t := by
       by_cases hb : b <;> simp [hb,pos]
     exact ⟨add_nonneg (clip _).1 (clip _).1, (add_le_add (clip _).2 (clip _).2).trans_eq (by dsimp [t]; ring)⟩
-  have lsum : ∑ i, P i = ∑ i, p i := by simp [P,Fintype.sum_sum_type]
-  have rsum : ∑ i, Q i = ∑ i, q i := by simp [Q,Fintype.sum_sum_type]
+  have lsum : ∑ i, P i = ∑ i, p i := by rw [Fintype.sum_sum_type]; simp [P]
+  have rsum : ∑ i, Q i = ∑ i, q i := by rw [Fintype.sum_sum_type]; simp [Q]
+  unfold integerGramSourcePrice
   constructor
   · exact Finset.sum_nonneg fun i _ ↦ Finset.sum_nonneg fun j _ ↦ (one i j).1
   · calc
@@ -168,9 +177,13 @@ theorem quarticSourcePrice_pays {A B C : QuarticWeight n M} {pa : WeightCarrierT
       (integerGramSourcePrice_pays kb ka N m b a b'.1 ua.1 hh hδ b'.2 ua.2)
   · have b' := vb (by decide)
     have c' := wc (by decide)
-    exact ((integerGramSourcePrice_pays ka kc N m a c ua.1 c'.1 hh hδ ua.2 c'.2).add hh small hδ hτ
-      (integerGramSourcePrice_pays kc ka N m c a c'.1 ua.1 hh hδ c'.2 ua.2)).add hh small hδ hτ
-      (integerGramSourcePrice_pays kb kb N m b b b'.1 b'.1 hh hδ b'.2 b'.2)
+    have hac : (seedGramRate N U W).Pays h δ τ 2 (integerGramSourcePrice ka kc N a c m) :=
+      integerGramSourcePrice_pays ka kc N m a c ua.1 c'.1 hh hδ ua.2 c'.2
+    have hca : (seedGramRate N W U).Pays h δ τ 2 (integerGramSourcePrice kc ka N c a m) :=
+      integerGramSourcePrice_pays kc ka N m c a c'.1 ua.1 hh hδ c'.2 ua.2
+    have hbb : (seedGramRate N V V).Pays h δ τ 2 (integerGramSourcePrice kb kb N b b m) :=
+      integerGramSourcePrice_pays kb kb N m b b b'.1 b'.1 hh hδ b'.2 b'.2
+    exact (hac.add hh small hδ hτ hca).add hh small hδ hτ hbb
 
 private theorem normalize_fourth_jet {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {N : ℕ} {ell : {s : ℝ // 0 < s}} {U Z : Set X}
@@ -395,10 +408,10 @@ theorem forcingSeed_return_velocity_sum
   have each (d : Fin (L+1)) : w⁻¹*p d ≤ (Ct+Cn)*C*δ^(-3/2:ℝ)*seed := by
     let u := gain^d.val*seed
     have hu : 0 ≤ u := mul_nonneg (pow_nonneg hg _) hs
-    have size : u ≤ seed := by simpa using mul_le_mul_of_nonneg_right (pow_le_one₀ hg small _) hs
+    have size : u ≤ seed := by simpa using mul_le_mul_of_nonneg_right (pow_le_one₀ hg small) hs
     have b := integerReturn_raw_velocity_bound (μ := μ) (fast := 1) hδ dw w1 hΔ hC floor zero_le_one hCt hCn hu
     have bound : (|μ| *Ct+Cn)*C ≤ (Ct+Cn)*C := mul_le_mul_of_nonneg_right
-      (add_le_add_right (mul_le_of_le_one_left hCt hμ) _) hC
+      (add_le_add (mul_le_of_le_one_left hCt hμ) le_rfl) hC
     calc
       _ = integerReturnRawVelocity μ w Δ 1 Ct Cn u := by
           dsimp [integerReturnRawVelocity,p,u]; field_simp [hw.ne',hΔ.ne'] <;> ring
@@ -516,7 +529,7 @@ theorem exists_rawWord_native_velocity_price_of_germ
     intro k hk z hz
     cases k with
     | zero =>
-      simp only [pow_zero,one_mul,zero_add,norm_iteratedFDeriv_one]
+      rw [pow_zero, one_mul, zero_add, norm_iteratedFDeriv_one]
       exact (raw.phaseValue z hz l hl).trans (le_max_left _ _)
     | succ k =>
       have result := raw.phaseJet (k+1) (by omega) (by dsimp [N] at hk; omega) z hz l hl
@@ -744,15 +757,23 @@ theorem forcingSeed_mixed_slot_mass {I Cut : Type*} [DecidableEq I] [DecidableEq
   have capCount (A : ForcingSeedRate) {x : ℝ} (p : A.Pays h δ τ 0 x) :
       x ≤ (A.coefficient:ℝ)*h^(-((A.loss:ℝ)*τ)) := by
     simpa only [ForcingSeedRate.value,Nat.cast_zero,mul_zero,zero_div,Real.rpow_zero,mul_one,neg_mul] using p.bound
+  have hsingle : ∀ i ∈ active,
+      f i ≤ (source.coefficient : ℝ) * h ^ (-((source.loss : ℝ) * τ)) * δ ^ (-3 * (r : ℝ) / 2) := by
+    intro i hi
+    refine (single i hi).bound.trans_eq ?_
+    unfold ForcingSeedRate.value
+    rw [neg_mul]
   have sum := mixedWord_active_source_price active cells cut labels P degree r f hh small hδ
     primary.coefficient.2 source.coefficient.2 pieces.coefficient.2 (mul_nonneg primary.loss.2 hτ)
-    (capCount primary many) (capCount pieces held) inCut supported unique
-    (fun i hi ↦ by simpa only [ForcingSeedRate.value,neg_mul] using (single i hi).bound)
-  refine ⟨Finset.sum_nonneg (fun i hi ↦ (single i hi).nonneg),?_⟩
-  convert sum using 1
+    (capCount primary many) (capCount pieces held) inCut supported unique hsingle
+  refine ⟨Finset.sum_nonneg (fun i hi ↦ (single i hi).nonneg), ?_⟩
+  refine sum.trans_eq ?_
   unfold ForcingSeedRate.value mixedActiveSeedRate
   push_cast
-  ring_nf
+  have hexp : -(↑pieces.loss * τ + ↑degree * (↑primary.loss * τ) + ↑source.loss * τ) =
+      -(↑pieces.loss + ↑degree * ↑primary.loss + ↑source.loss) * τ := by ring
+  rw [hexp]
+  ring
 
 /-- Adding the actual mean and dropping the zero-germ exterior yields
 the mass of the same list of velocity slots used in the Gram. -/
@@ -819,7 +840,7 @@ theorem MixedIntegerWord.withFoldedSeed_input («D» : Word) (rows : Rows) (N : 
     0 < out.seed ∧ IntegerReturnInput out.domain out.samples out.outerBody ell N out.seed out.forcing ∧
       out.seed ≤ (chosen.seed:ℝ)*h^(-chosen.seedLoss)*δ^(-3*(i.val:ℝ)/2) := by
   intro out chosen
-  have hp := rate.positiveRate_spec hh hδ i.val
+  have hp := rate.positiveRate_spec (τ := τ) hh hδ i.val
   have lift : actual ≤ out.seed := price.bound.trans hp.2
   refine ⟨hp.1,⟨computed.1,computed.2.1,computed.2.2.1,?_⟩,?_⟩
   · intro k hk z hz
