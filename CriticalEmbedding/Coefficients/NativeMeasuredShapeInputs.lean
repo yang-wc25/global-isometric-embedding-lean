@@ -115,12 +115,12 @@ variable (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height)
   (q : Parameter) (u : M → Amb)
 
 local notation "H₁" => Hdebit ε ratios rp rt strength
-local notation "Placed" => OriginalGraphAt g₀ g h₇ height s dist cb db lim f (H₁.family (n := n) A) A price η u
+local notation "Placed" => OriginalGraphAt g₀ g h₇ height s dist cb db lim f (_root_.CriticalEmbedding.Installation.SlowDebit.FourPartData.family (n := n) H₁ A) A price η u
 local notation "physical" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
 local notation "Th" t => Tread B spray q t
 local notation "priceRead" => (∀ τ : M → Time,
-  (Th τ).RowSeparation H₁ ∧ (Th τ).install H₁=H₁ ∧
-    ∀ a x (v w : TangentSpace IM x),(Th τ).meanValue H₁ a x v w=H₁.family a x v w)
+  _root_.CriticalEmbedding.Installation.TerminalFourierData.RowSeparation (Th τ) H₁ ∧ _root_.CriticalEmbedding.Installation.TerminalFourierData.install (Th τ) H₁=H₁ ∧
+    ∀ a x (v w : TangentSpace IM x),_root_.CriticalEmbedding.Installation.TerminalFourierData.meanValue (n := n) (Th τ) H₁ a x v w=_root_.CriticalEmbedding.Installation.SlowDebit.FourPartData.family (n := n) H₁ a x v w)
 
 variable {b «D» raw z m ρ sf θ d ds ε δ C code seed g g₀ h₇ height s dist cb db lim χ weight weak fields}
 variable {hh ratios rp rt strength A price η μ B spray q u}
@@ -140,7 +140,7 @@ local notation "α" => (fun i : Fin «D».beforePulse => A*ratios i)
 local notation "αp" => (A*rp)
 local notation "αt" => (A*rt)
 local notation "bCount" => «D».beforePulse
-variable (width : Fin «D».beforePulse → Scale) (pulseWidth : Scale)
+variable (width : Fin «D».beforePulse → Installation.FiniteInstallationFamily.Scale) (pulseWidth : Installation.FiniteInstallationFamily.Scale)
 local notation "st" => realize (n := n) innerData columns initial width α pulseWidth αp
 variable (doors : ∀ j≤bCount,ProjectionDoor (n := n) (st j).F (st (j+1)).F)
 local notation "rows" => historyDebit (n := n) innerData columns initial width α pulseWidth αp
@@ -161,10 +161,10 @@ local notation "lastLift" => (fun x : M => (inventoryGraphCoordinates «D» h₇
     width α pulseWidth αp doors x))
 local notation "Group" => DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))
 variable (rawSmooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
-  (core : Site → Set M) (copies : ClosedCopyPrograms «D».name core d ds) (terminalWidth : Scale)
+  (core : Site → Set M) (copies : ClosedCopyPrograms «D».name core d ds) (terminalWidth : Installation.FiniteInstallationFamily.Scale)
 
 local notation "ψ" => originalPaidCopyWeight core copies
-local notation "paidPhase" => (fun i : Fin (bCount+1) => Fin.lastCases (innerData).pulsePhase (innerData).phase i)
+local notation "paidPhase" => (fun i : Fin (bCount+1) => Fin.lastCases (Installation.FiniteInstallationFamily.Recipe.pulsePhase innerData) (Installation.FiniteInstallationFamily.Recipe.phase innerData) i)
 local notation "paidStrength" => paidHistoryStrength «D» χ strength (fun x => (speed x).val)
 local notation "invoice" => nativeFundedMaterials (N := criticalDim n) «D» H₁ z m raw rawSmooth ε ψ
   table lastLift paidPhase paidStrength
@@ -222,9 +222,9 @@ local notation "coreAt" a => Metric.closedBall (atlas.chart (rooms.chart a) a) (
 local notation "roomBase" a => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a/8)
 local notation "fraction" => fun j : Fin bCount => donorFraction χ upperSiteLabel j.castSucc
 local notation "actualFrame" a i w => measuredPolarFrame «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
-  place.smooth hh place.immersive place.door rooms names seeds width α pulseWidth αp doors a (pull i) (w).point
-local notation "critValid" => (critical_history_valid «D» h₇ innerData columns u height s).mpr valid
-local notation "critDoors" => (critical_history_doors «D» h₇ innerData columns u height s width α pulseWidth αp).mpr doors
+  place.smooth hh place.immersive place.door rooms names seeds width α pulseWidth αp doors a (pull i) (Window.point w)
+local notation "critValid" => Iff.mpr (critical_history_valid «D» h₇ innerData columns u height s) valid
+local notation "critDoors" => Iff.mpr (critical_history_doors «D» h₇ innerData columns u height s width α pulseWidth αp) doors
 
 include hh in
 /-- The copy chosen by the installed integer layout pays the full
@@ -274,14 +274,14 @@ theorem funded_reference_recipe_eq (i : «ι») (a : M) (center : Model) (start 
   exact h
 
 private theorem localized_centered_smooth {i : «ι»} {F : M→Target} (smooth : ContMDiff IM 𝓘(ℝ,Target) ∞ F)
-    (center : Model) (e : Scale) {V : Set Model}
+    (center : Model) (e : Installation.FiniteInstallationFamily.Scale) {V : Set Model}
     (maps : MapsTo (fun y : Model => center+(e:ℝ) • y) V (atlas.chart i).target) :
     ContDiffOn ℝ ∞ (nativePosition (F ∘ (pull i)) center e) V := by
   let g := fun y : Model => center+(e:ℝ) • y
-  have aff : ContDiff ℝ ∞ g := contDiff_const.add (contDiff_id.const_smul _)
+  have aff : ContDiff ℝ ∞ g := contDiff_const.add (contDiff_id.const_smul (e : ℝ))
   have material : ContDiffOn ℝ ∞ (F ∘ (pull i)) (atlas.chart i).target :=
     (smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas (atlas.smoothChart i))).contDiffOn
-  exact (((material.comp aff.contDiffOn maps).sub contDiffOn_const).const_smul _)
+  exact (((material.comp aff.contDiffOn maps).sub contDiffOn_const).const_smul ((e : ℝ)⁻¹))
 
 
 include hh in
@@ -342,13 +342,16 @@ theorem funded_measured_shape_in_room (a : M) (center : Model) (start : Local) (
   have phasePaid := contMDiff_pi_module_iff.mp solve.2.1
   have φ (r : Fin bCount) : ContDiffOn ℝ ∞ (cd.phase r) Ω :=
     ((phasePaid r.castSucc).comp_contMDiffOn smoothC).contDiffOn
-  have ψ : ContDiffOn ℝ ∞ cd.pulsePhase Ω :=
+  have pulsePhaseSmooth : ContDiffOn ℝ ∞ cd.pulsePhase Ω :=
     ((phasePaid (Fin.last bCount)).comp_contMDiffOn smoothC).contDiffOn
   have cost := rec.2.2.2.1
   have cost₀ : JetBudget (j+2) nativeScale w₀.domain w₀.observations (w₀.μ⁻¹ • w₀.Z) divided :=
     ⟨cost.1.of_le (by exact_mod_cast (show j+2≤J+1 by omega)),cost.2.1,
       fun l hl y hy => cost.2.2 l (by omega) y hy⟩
-  have dim := (funded_frame_dimension pos names).trans (inventory_target_size «D» h₇)
+  have dim : qFrame + n = criticalDim n :=
+    (funded_frame_dimension pos names).trans
+      ((congrArg (fun t : ℕ => (2*n-1)+t) (inventory_height_count «D»)).trans
+        (Phase1Check.reference_inventory n h₇).1)
   have lowerReads := prefix_readings_in_room (reads.lower_order (show j≤J by omega)) sub
   have obsRoom : w.point '' w.observations⊆Ω := by
     rintro _ ⟨y,hy,rfl⟩
@@ -393,7 +396,7 @@ theorem funded_measured_shape_in_room (a : M) (center : Model) (start : Local) (
     exact critDoors
   have after := use ok doorAt
   unfold measuredPolarFrame at fixed ⊢
-  refine ⟨after ?_ ?_ ?_ ?_ cut φ ψ (nativePosition (Fout ∘ (pull i)) center terminalWidth)
+  refine ⟨after ?_ ?_ ?_ ?_ cut φ pulsePhaseSmooth (nativePosition (Fout ∘ (pull i)) center terminalWidth)
     ((w₀.scale:ℝ)⁻¹ • (Fout-pre) ((pull i) center)) rec.2.2.2.2.2.2.1 nativeSm⟩
   · simpa only [same] using lowerReads
   · simpa only [same] using fixed

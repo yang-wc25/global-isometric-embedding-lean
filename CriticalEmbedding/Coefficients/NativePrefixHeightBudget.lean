@@ -16,14 +16,14 @@ open Convergence Convergence.Smoothing Installation.FirstJetClass Correction.Pha
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 local notation "IM" n:arg => 𝓘(ℝ,EuclideanSpace ℝ (Fin n))
 
-variable {n m k h : ℕ} {M ι : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M]
+variable {n m k h : ℕ} {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M]
   [IsManifold (IM n) ∞ M] [CompactSpace M] [T2Space M]
 
 /-- The chart supports that control the terminal differential cover the
 original manifold. In particular it suffices to buy that differential
 on the compact cutoff supports, even for overlaps of several charts. -/
-theorem buffered_cutoff_cover [Fintype ι] (atlas : BufferedScalarAtlas ι n M) (x : M) :
-    ∃ i : ι,∃ y∈tsupport (atlas.cutoff i),(atlas.chart i).symm y=x := by
+theorem buffered_cutoff_cover [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M) (x : M) :
+    ∃ i : «ι»,∃ y∈tsupport (atlas.cutoff i),(atlas.chart i).symm y=x := by
   obtain ⟨i,pos⟩ := atlas.part.exists_pos_of_mem (mem_univ x)
   have active : x∈tsupport (atlas.part i) := subset_tsupport _ pos.ne'
   have one := atlas.plateau i x active (Metric.mem_ball_self atlas.radius_pos)
@@ -36,11 +36,11 @@ each of its steps are the ones in the physical schedule. -/
 theorem install_projected_history (g : Reference.Draft.Metric n M)
     (P : Eu (criticalDim n) →L[ℝ] Eu h) (normP : ‖P‖≤1)
     (data : Recipe M m k) (bank : InitialColumns M (criticalDim n) m k)
-    (raw last : M → Eu (criticalDim n)) (r : Fin m → Scale) (σ : Fin m → ℝ)
-    (pulse : Scale) (μp : ℝ) (r₀ term : Scale) (μ A Kpre Kterm a cb db : ℝ)
+    (raw last : M → Eu (criticalDim n)) (r : Fin m → Installation.FiniteInstallationFamily.Scale) (σ : Fin m → ℝ)
+    (pulse : Installation.FiniteInstallationFamily.Scale) (μp : ℝ) (r₀ term : Installation.FiniteInstallationFamily.Scale) (μ A Kpre Kterm a cb db : ℝ)
     (hA : 0<A) (ha : 0<a) (np : 0≤Kpre) (nt : 0≤Kterm)
     (unit : (r₀:ℝ)≤1) (width : (term:ℝ)≤r₀) (μnn : 0≤μ) (slope : μ≤A)
-    (e : ι → OpenPartialHomeomorph M (Eu n)) (U : ι → Set (Eu n))
+    (e : «ι» → OpenPartialHomeomorph M (Eu n)) (U : «ι» → Set (Eu n))
     (he : ∀ i,e i∈IsManifold.maximalAtlas (IM n) ∞ M) (target : ∀ i,U i⊆(e i).target)
     (covers : ∀ x,∃ i,∃ y∈U i,(e i).symm y=x)
     (half : ∀ x v,|originalResidual g raw x v v|≤(1/2:ℝ)*g.inner x v v)
