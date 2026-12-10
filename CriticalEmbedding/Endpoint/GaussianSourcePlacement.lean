@@ -474,23 +474,28 @@ private theorem kernel_germ (ξ : X →L[ℝ] ℝ) {a b f g : X → V} (d : ℝ)
   simp only [kernel,realRow,imagRow,envelopeRow,ha.eq_of_nhds,hb.eq_of_nhds,
     ha.fderiv_eq (𝕜 := ℝ),hb.fderiv_eq (𝕜 := ℝ)]
 
-private theorem slot_mul_congr (a : ℝ) {s t : ℝ} (h : s = t) : a * s = a * t := by
-  rw [h]
+private theorem plateau_amplitude (θ : Ω) (p : ℝ × X) {r : ℝ} {y : X}
+    (inside : ‖r • y‖ < 1) (im : Bool) :
+    (G.mark θ p).chartAmplitude G.cutoff G.coordinate G.grade G.multi true im r =ᶠ[𝓝 y]
+      (G.mark θ p).chartAmplitude G.cutoff G.coordinate G.grade G.multi true im 0 := by
+  rw [← G.cut_amplitude, G.zero_cut_amplitude]
+  have small : ∀ᶠ z in 𝓝 y, ‖r • z‖ < 1 :=
+    (isOpen_lt ((continuous_const.smul continuous_id).norm) continuous_const).mem_nhds inside
+  filter_upwards [small] with z good
+  simp only [G.plateau _ good, one_smul]
+
+private theorem mark_slot (θ : Ω) (p : ℝ × X) (r : ℝ) (y u v : X) :
+    (G.mark θ p).cutSlot G.cutoff G.coordinate G.grade G.multi r y u v =
+      (G.mark θ p).weight * kernel (G.mark θ p).frequency
+        ((G.mark θ p).chartAmplitude G.cutoff G.coordinate G.grade G.multi true false r)
+        ((G.mark θ p).chartAmplitude G.cutoff G.coordinate G.grade G.multi true true r)
+        p.1 y u v := rfl
 
 theorem plateau_slot {θ : Ω} {p : ℝ × X} {r : ℝ} {y : X} (inside : ‖r • y‖ < 1) (u v : X) :
     (G.mark θ p).cutSlot G.cutoff G.coordinate G.grade G.multi r y u v =
       (G.mark θ p).cutSlot G.cutoff G.coordinate G.grade G.multi 0 y u v := by
-  let c := (G.mark θ p).chartAmplitude G.cutoff G.coordinate G.grade G.multi true
-  have small : ∀ᶠ z in 𝓝 y, ‖r • z‖ < 1 :=
-    (isOpen_lt ((continuous_const.smul continuous_id).norm) continuous_const).mem_nhds inside
-  have eq (im : Bool) : c im r =ᶠ[𝓝 y] c im 0 := by
-    filter_upwards [small] with z good
-    have e (t : ℝ) : c im t z = G.cutoff (t • z) • G.amplitude θ p im z :=
-      congrFun (G.cut_amplitude θ p im t).symm z
-    rw [e r, e 0, zero_smul, G.plateau _ good, G.plateau 0 (by simp)]
-  unfold PolynomialMark.cutSlot
-  exact slot_mul_congr (G.mark θ p).weight
-    (kernel_germ (G.mark θ p).frequency (G.mark θ p).width y u v (eq false) (eq true))
+  rw [G.mark_slot, G.mark_slot, kernel_germ (G.mark θ p).frequency p.1 y u v
+    (G.plateau_amplitude θ p inside false) (G.plateau_amplitude θ p inside true)]
 
 /-- At zero width the envelope-derivative terms vanish in both physical
 rows. The scalar is the sum of the squared norms of the two complex
@@ -564,6 +569,24 @@ theorem extended_smooth (y : X) (θ : Ω) :
     G.coordinate G.grade G.multi (fun _ ↦ 0) contDiff_const (nativeSlotBasis n j.1) (nativeSlotBasis n j.2)).comp
       (contDiff_id.prodMk contDiff_const)
 
+private theorem chart_reading (R I : M → V) (hr : ContMDiff IM IV ∞ R) (hi : ContMDiff IM IV ∞ I)
+    (z u v : X) (hit : z ∈ (site.chart i).target) :
+    «D».readGlobalMeanTensor (physicalHermitianMeanTensor R I) z
+      («D».stress.symm (symmetricSquareProduct X u v)) =
+      (1/2:ℝ)*(inner ℝ (fderiv ℝ (R ∘ ((site.chart i).symm : X → M)) z u)
+        (fderiv ℝ (R ∘ ((site.chart i).symm : X → M)) z v) +
+          inner ℝ (fderiv ℝ (I ∘ ((site.chart i).symm : X → M)) z u)
+            (fderiv ℝ (I ∘ ((site.chart i).symm : X → M)) z v)) := by
+  have hc := nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
+  rw [«D».readGlobalMeanTensor_slot]
+  simp only [fderiv_chart_repr_apply R _ hc hit (hr.contMDiffAt.mdifferentiableAt (by simp)),
+    fderiv_chart_repr_apply I _ hc hit (hi.contMDiffAt.mdifferentiableAt (by simp))] <;> rfl
+
+private theorem placed_profile_smooth (θ : Ω) (p : ℝ × X) (r : ℝ) (b : Bool) :
+    ContDiff ℝ ∞ ((G.mark θ p).chartAmplitude G.cutoff G.coordinate G.grade G.multi true b r) := by
+  rw [← G.cut_amplitude]
+  exact (G.regularCutoff.comp (contDiff_const.smul contDiff_id)).smul (G.amplitude_regular θ p b)
+
 theorem actual_slot {d : ℝ} (hd : d ∈ Ioc 0 P.cap) {x : X} (hx : x ∈ P.tube.centerWindow)
     (y u v : X) (θ : Ω) (hit : x+d • y ∈ (site.chart i).target) :
     let H := P.family d x
@@ -572,31 +595,13 @@ theorem actual_slot {d : ℝ} (hd : d ∈ Ioc 0 P.cap) {x : X} (hx : x ∈ P.tub
         («D».stress.symm (symmetricSquareProduct X u v)) =
       (G.mark θ (d,x)).cutSlot G.cutoff G.coordinate G.grade G.multi (ρ d) y u v := by
   intro H
-  let z := x+d • y
-  let m := G.mark θ (d,x)
-  let c := m.chartAmplitude G.cutoff G.coordinate G.grade G.multi true
-  have cs (b : Bool) : ContDiff ℝ ∞ (c b (ρ d)) :=
-    (GaussianPrimary.chartAmplitude_joint (G.mark θ) (G.mark_smooth θ) G.cutoff G.regularCutoff
-      G.coordinate G.grade G.multi (fun _ ↦ ρ d) contDiff_const b).comp (contDiff_const.prodMk contDiff_id)
-  have hc := nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
-  have slots : «D».readGlobalMeanTensor (physicalHermitianMeanTensor (H.realPosition θ) (H.imagPosition θ)) z
-      («D».stress.symm (symmetricSquareProduct X u v)) =
-        (1/2:ℝ)*(inner ℝ (fderiv ℝ (H.realPosition θ ∘ ((site.chart i).symm : X → M)) z u)
-          (fderiv ℝ (H.realPosition θ ∘ ((site.chart i).symm : X → M)) z v) +
-            inner ℝ (fderiv ℝ (H.imagPosition θ ∘ ((site.chart i).symm : X → M)) z u)
-              (fderiv ℝ (H.imagPosition θ ∘ ((site.chart i).symm : X → M)) z v)) := by
-    rw [«D».readGlobalMeanTensor_slot]
-    simp only [fderiv_chart_repr_apply _ _ hc hit ((H.realSmooth θ).contMDiffAt.mdifferentiableAt (by simp)),
-      fderiv_chart_repr_apply _ _ hc hit ((H.imagSmooth θ).contMDiffAt.mdifferentiableAt (by simp))] <;> rfl
+  rw [G.mark_slot, chart_reading (H.realPosition θ) (H.imagPosition θ)
+    (H.realSmooth θ) (H.imagSmooth θ) (x+d • y) u v hit]
   obtain ⟨r,b⟩ := P.family_chart_germs hd hx θ hit
-  rw [r.fderiv_eq (𝕜 := ℝ),b.fderiv_eq (𝕜 := ℝ)] at slots
-  have pair := GaussianPrimary.actual_hermitian m.frequency (c false (ρ d)) (c true (ρ d)) hd.1.ne' x y u v
-    ((cs false).differentiable (by simp) y) ((cs true).differentiable (by simp) y)
-  have read : «D».readGlobalMeanTensor (physicalHermitianMeanTensor (H.realPosition θ) (H.imagPosition θ)) z
-      («D».stress.symm (symmetricSquareProduct X u v)) =
-      kernel m.frequency (c false (ρ d)) (c true (ρ d)) d y u v := slots.trans pair
-  unfold PolynomialMark.cutSlot
-  exact CenteredGaussianMenu.slot_mul_congr m.weight read
+  rw [r.fderiv_eq (𝕜 := ℝ), b.fderiv_eq (𝕜 := ℝ)]
+  rw [GaussianPrimary.actual_hermitian (G.mark θ (d,x)).frequency _ _ hd.1.ne' x y u v
+    ((placed_profile_smooth (G := G) θ (d,x) (ρ d) false).differentiable (by simp) y)
+    ((placed_profile_smooth (G := G) θ (d,x) (ρ d) true).differentiable (by simp) y)]
 
 /-- For each fixed offset the entire physical tensor has the same
 positive-width germ as the jointly smooth Gaussian extension. No
