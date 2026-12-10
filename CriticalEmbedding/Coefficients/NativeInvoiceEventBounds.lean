@@ -38,6 +38,52 @@ variable {W : (EuclideanSpace ℝ (Fin n)) → Type*} [∀ x,NormedAddCommGroup 
   {Y : Type*} [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
 variable {r : {r : ℝ // 0<r}} {U K : Set (EuclideanSpace ℝ (Fin n))}
 
+local notation "X" => EuclideanSpace ℝ (Fin n)
+
+private theorem half_sum_price (opened : IsOpen U) (seen : K⊆U) {a b : X → ℝ} {R : ℝ}
+    (ha : JetBudget J r U K a R) (hb : JetBudget J r U K b R) :
+    JetBudget J r U K (fun x => (a x+b x)/2) R ∧
+      JetBudget J r U K (fun x => (a x-b x)/2) R := by
+  have neg := JetBudget.const_smul opened seen (-1:ℝ) hb
+  have nb : JetBudget J r U K (-b) R := by simpa using neg
+  have half {v : X → ℝ} (hv : JetBudget J r U K v (R+R)) :
+      JetBudget J r U K (fun x => v x/2) R := by
+    have w := JetBudget.const_smul opened seen (1/2 : ℝ) hv
+    have bill : |(1/2:ℝ)| * (R+R)=R := by rw [abs_of_pos (by norm_num : (0:ℝ)<1/2)]; ring
+    rw [bill] at w
+    have name : (1/2 : ℝ) • v = fun x => v x/2 := by funext x; change (1/2:ℝ)*v x=v x/2; ring
+    rwa [name] at w
+  refine ⟨half (JetBudget.add opened seen ha hb),?_⟩
+  simpa only [Pi.add_apply,Pi.neg_apply,sub_eq_add_neg] using half (JetBudget.add opened seen ha nb)
+
+/-- Each signed Fourier channel preserves the common jet price, including
+the reversed order in the third slot. -/
+theorem funded_pair_channels (opened : IsOpen U) (seen : K⊆U) {a b c d : X → ℝ} {R : ℝ}
+    (ha : JetBudget J r U K a R) (hb : JetBudget J r U K b R)
+    (hc : JetBudget J r U K c R) (hd : JetBudget J r U K d R) (tag : Fin 4) :
+    JetBudget J r U K (fun x => ![(a x+b x)/2,(a x-b x)/2,(d x-c x)/2,(d x+c x)/2] tag) R := by
+  fin_cases tag
+  · exact (half_sum_price opened seen ha hb).1
+  · exact (half_sum_price opened seen ha hb).2
+  · exact (half_sum_price opened seen hd hc).2
+  · exact (half_sum_price opened seen hd hc).1
+
+/-- The four quadratures of the two reference modes share a single
+Leibniz factor, independently of the ambient isometric placement. -/
+theorem funded_reference_pair_channels (opened : IsOpen U) (seen : K⊆U)
+    {a b c d : X → Y} {P : ℝ}
+    (ha : JetBudget J r U K a P) (hb : JetBudget J r U K b P)
+    (hc : JetBudget J r U K c P) (hd : JetBudget J r U K d P) (tag : Fin 4) :
+    JetBudget J r U K (fun x =>
+      ![(inner ℝ (a x) (c x)+inner ℝ (b x) (d x))/2,
+        (inner ℝ (a x) (c x)-inner ℝ (b x) (d x))/2,
+        (inner ℝ (b x) (c x)-inner ℝ (a x) (d x))/2,
+        (inner ℝ (b x) (c x)+inner ℝ (a x) (d x))/2] tag) ((2:ℝ)^J*P*P) := by
+  have cross {f g : X → Y} (hf : JetBudget J r U K f P) (hg : JetBudget J r U K g P) :
+      JetBudget J r U K (fun x => inner ℝ (f x) (g x)) ((2:ℝ)^J*P*P) :=
+    JetBudget.bilinear opened seen (innerSL ℝ) (norm_innerSL_le ℝ) hf hg
+  exact funded_pair_channels opened seen (cross ha hc) (cross hb hd) (cross ha hd) (cross hb hc) tag
+
 /-- One copy factor, one signed amplitude and the prescribed constant
 weight are the entire individual occurrence. The same bound controls
 its value and every normalized derivative. -/
