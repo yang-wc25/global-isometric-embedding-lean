@@ -52,9 +52,10 @@ theorem square_for_profile {V : Type*} [NormedAddCommGroup V] [InnerProductSpace
       · simp
     rw [red,acceleration_of_active_window p w v hi]
     by_cases hwi : w i=0
-    · simpa [hwi,← real_inner_self_eq_norm_sq] using hp
+    · simpa only [hwi, zero_smul, add_zero, zero_mul, one_pow, zero_pow (by decide : 2 ≠ 0)] using
+        ((real_inner_self_eq_norm_sq p).symm.trans hp)
     · obtain ⟨orth,unit⟩ := hv i hwi
-      have back := (real_inner_comm (v i) p).trans orth
+      have back : inner ℝ (v i) p = 0 := (real_inner_comm p (v i)).trans orth
       rw [← real_inner_self_eq_norm_sq]
       simp only [inner_add_left,inner_add_right,real_inner_smul_left,real_inner_smul_right,
         orth,back,hp,unit,longitudinalMode]
@@ -77,6 +78,7 @@ local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 variable (data : Recipe M m k) (cols : InitialColumns M N m k) (F : M → CriticalEmbedding.E N)
   (st : State M N) (valid : cols.Valid (n := n) data F) (carry : Carries (n := n) F st)
 
+include valid carry in
 /-- Holds at every free angle, including both endpoints of an occupied
 window, and for every incoming state that carries the original normals. -/
 theorem incomingPulse_square (x : M) (t : ℝ) :
@@ -118,7 +120,8 @@ theorem incomingPulseMark_smooth (hw : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (da
   rw [same]
   intro x
   have pn : pulseWeightSquare (mark x) ≠ 0 := by rw [identity]; exact pow_ne_zero _ (ppos x).ne'
-  exact (Real.contDiffAt_sqrt pn).comp_contMDiffAt (sq x)
+  exact (Real.contDiffAt_sqrt pn).comp_contMDiffAt
+    (f := fun y : M => pulseWeightSquare (mark y)) (x := x) (sq x)
 
 end Original
 
