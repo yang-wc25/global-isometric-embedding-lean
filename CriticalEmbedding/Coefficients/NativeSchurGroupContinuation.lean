@@ -117,10 +117,10 @@ theorem continue_original_operator (A : Z×H → X →L[ℝ] Y) (z : Z)
   have diff : fderiv ℝ (fun h : H => F (z,h)) 0=
       (rankQNormalBlock B).comp (fderiv ℝ (fun h : H => A (z,h)) 0) :=
     ((rankQSchur_hasFDerivAt_self B).comp 0 fixed.hasFDerivAt).fderiv
-  obtain ⟨V,lift,oV,hz,center,sm,on⟩ := continue_at_fixed_mark F O opO z base sF zero (diff.symm ▸ onto)
+  obtain ⟨V,lift,oV,hz,center,sm,validOn⟩ := continue_at_fixed_mark F O opO z base sF zero (diff.symm ▸ onto)
   refine ⟨V,lift,oV,hz,center,sm,?_⟩
   intro w hw
-  obtain ⟨⟨inside,piv⟩,atZero⟩ := on w hw
+  obtain ⟨⟨inside,piv⟩,atZero⟩ := validOn w hw
   have dim := (rankQSchurKernelEquiv B (A (w,lift w)) piv).finrank_eq
   change rankQSchur B (A (w,lift w))=0 at atZero
   rw [atZero] at dim
@@ -180,18 +180,18 @@ theorem RegularSignedGroupFamily.continue_mark
       (fderiv ℝ (fun h : H => operator (z,h)) 0)) := by
     rw [jac,center,atCenter]
     exact (original_schur_normal_onto_iff W C square H x).mpr (RegularSignedGroupFamily.at_mark (W := W) (C := C) F j).2.1
-  obtain ⟨V,lift,ov,zV,lz,sm,on⟩ := continue_original_operator operator z O op here sop normal
+  obtain ⟨V,lift,ov,zV,lz,sm,validOn⟩ := continue_original_operator operator z O op here sop normal
   let u (w : Z) := shifted (lift w)
   let family (w : Z) := A w (u w)
   let B := Op x
   have su : ContDiffOn ℝ ∞ u V := contDiffOn_const.add (H.subtypeL.contDiff.comp_contDiffOn sm)
-  have sub : V⊆U := fun w hw => (on w hw).1.1.1
+  have sub : V⊆U := fun w hw => (validOn w hw).1.1.1
   have familySmooth : ContDiffOn ℝ ∞ family V := (smooth.mono sub).clm_apply su
   have uz : u z=x := by simp [u,shifted,lz]
   have fz : family z=B := by simp [family,uz,atCenter,B]
-  have piv (w) (hw : w∈V) : (rankQBlockA B (family w)).IsInvertible := center ▸ (on w hw).2.1
-  have zero (w) (hw : w∈V) : rankQSchur B (family w)=0 := center ▸ (on w hw).2.2.1
-  have same (w) (hw : w∈V) : finrank ℝ (family w).ker=finrank ℝ B.ker := center ▸ (on w hw).2.2.2
+  have piv (w) (hw : w∈V) : (rankQBlockA B (family w)).IsInvertible := center ▸ (validOn w hw).2.1
+  have zero (w) (hw : w∈V) : rankQSchur B (family w)=0 := center ▸ (validOn w hw).2.2.1
+  have same (w) (hw : w∈V) : finrank ℝ (family w).ker=finrank ℝ B.ker := center ▸ (validOn w hw).2.2.2
   have rk : B.ker=rightAt W C x := originalDirectionOperator_ker W C x
   let vector (i : Fin 2) : B.ker := ⟨((F.mark j).rightPair i).val,rk.symm ▸ ((F.mark j).rightPair i).property⟩
   let v (w : Z) (i : Fin 2) := rankQKernelGraph B (family w) (vector i)
@@ -207,7 +207,7 @@ theorem RegularSignedGroupFamily.continue_mark
   have px : pivot.read x=1 := (F.mark j).onSheet.1.2
   refine ⟨V,u,v,ov,zV,sub,uz,vz,su,sv,?_⟩
   intro w hw
-  refine ⟨(on w hw).1.2,D.add_mem dx (lift w).property.1,?_,?_,?_⟩
+  refine ⟨(validOn w hw).1.2,D.add_mem dx (lift w).property.1,?_,?_,?_⟩
   · change pivot.read (x+(lift w:X))=1
     rw [map_add,px,show pivot.read (lift w:X)=0 from (lift w).property.2,add_zero]
   · have baseRank : finrank ℝ B.ker=96 := by
@@ -232,12 +232,12 @@ theorem RegularSignedGroupFamily.continue_all
       (∀ i,ContDiffOn ℝ ∞ (fun w => v j w i) V) ∧
       ∀ w∈V,(w,u j w)∈guard j ∧ u j w∈D ∧ pivot.read (u j w)=1 ∧ finrank ℝ (A w (u j w)).ker=96 ∧
         ∀ i,v j w i∈(A w (u j w)).ker := by
-  choose V u v op base inside init pair sm sp on using
+  choose V u v op base inside init pair sm sp validOn using
     fun j => RegularSignedGroupFamily.continue_mark (W := W) (C := C) F square j A z U openU hz smooth atCenter (guard j) (openGuard j) (admitted j)
   let O := U∩⋂ j,V j
   have sub (j : G n) : O⊆V j := fun _ hx => mem_iInter.mp hx.2 j
   refine ⟨O,u,v,openU.inter (isOpen_iInter_of_finite op),⟨hz,mem_iInter.mpr base⟩,inter_subset_left,?_⟩
-  exact fun j => ⟨init j,pair j,(sm j).mono (sub j),fun i => (sp j i).mono (sub j),fun w hw => on j w (sub j hw)⟩
+  exact fun j => ⟨init j,pair j,(sm j).mono (sub j),fun i => (sp j i).mono (sub j),fun w hw => validOn j w (sub j hw)⟩
 
 end SignedDirections
 
