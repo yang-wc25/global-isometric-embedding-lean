@@ -386,9 +386,14 @@ theorem bare_uniform_window (hA : BareAt R A)
   have cprobes := kernelProbe_continuous b D raw z m ρ θ d ds δ C code ε g hf hinner hs paid
   have cr := ambientRead_continuous b D raw z sf ds (lo := lo) (hi := hi) hf hflag hsite
   have cS (k : Marks) : ContinuousAt S (0,k) := by
+    let slowInput (q : Array × Marks) := (q.1,slow q.2)
+    have slowCont : Continuous slowInput := continuous_fst.prodMk (cslow.comp continuous_snd)
     have cn : ContinuousAt (fun q : Array × Marks => N q.1 (slow q.2)) (0,k) :=
-      (ca (slow k)).comp (continuous_fst.prodMk (cslow.comp continuous_snd)).continuousAt
-    have cre := cr.continuousAt.comp (cn.prodMk continuousAt_snd)
+      (ca (slow k)).comp (f := slowInput) slowCont.continuousAt
+    let readInput (q : Array × Marks) := (N q.1 (slow q.2),q.2)
+    have readCont : ContinuousAt readInput (0,k) := cn.prodMk continuousAt_snd
+    have cre : ContinuousAt (fun q : Array × Marks => Read (N q.1 (slow q.2)) q.2) (0,k) :=
+      cr.continuousAt.comp (f := readInput) readCont
     have cproj : Continuous (fun q : Array × Marks => (Nrm q.2.1).starProjection) := proj.comp (continuous_fst.comp continuous_snd)
     have maps := cre.clm_comp (cprobes.comp continuous_snd).continuousAt
     exact (cproj.continuousAt.clm_comp (maps.clm_comp continuousAt_const)).add
