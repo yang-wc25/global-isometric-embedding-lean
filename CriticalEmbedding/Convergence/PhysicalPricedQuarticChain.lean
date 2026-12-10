@@ -223,7 +223,7 @@ theorem exists_priced_material_grid_history
   have useB : (Lᵖ).uses B ((Lᵖ).forcing U U U 0) := s.uses_source j β basis
   have readB (k : Fin 3) (before : (0 : Fin 3) < k) : velocityᵖ B k 1 :=
     MaterialGridReturn.observed j β basis site phase wave r m rawRates rawCost box U cover
-      (0:Fin 2) k s hs width amplitudeCap before (fun no ↦ by omega) many loss
+      (0:Fin 2) k s hs width amplitudeCap before (fun no ↦ by change 1 ≤ (0 : ℕ) at no; omega) many loss
   obtain ⟨second⟩ := secondData s hs
   obtain ⟨t,ht⟩ := build B U 1 second (fun _ ↦ useB) (fun no ↦ by omega) small fits width amplitudeCap
     loss carry (primary 1) (fun _ ↦ readB 1 (by decide)) (fun no ↦ by omega)
