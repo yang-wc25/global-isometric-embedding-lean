@@ -18,14 +18,47 @@ namespace CriticalEmbedding.SignedPencils.P03
 open Module Set Submodule Filter Topology CriticalEmbedding.Endpoint
 open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.Continuation CriticalEmbedding.Incidence
 open SignedPencilScratch
+open GlobalEmbedding.Paper (supportedKernelRightBlock supportedRankKernelGraph supportedRankKernelChartOperator)
+set_option maxHeartbeats 1200000
+set_option synthInstance.maxHeartbeats 120000
 open scoped ContDiff
 
 section Family
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 variable {X Z S : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup S] [NormedSpace ℝ S] {n : ℕ}
 
 private abbrev D (n : ℕ) := Fin n → ℝ
+
+@[reducible] private local instance mmsfDualDNorm : NormedAddCommGroup (D n →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+@[reducible] private local instance mmsfDualDSpace : NormedSpace ℝ (D n →L[ℝ] ℝ) := inferInstance
+@[reducible] private local instance mmsfDualXNorm : NormedAddCommGroup (X →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+@[reducible] private local instance mmsfDualXSpace : NormedSpace ℝ (X →L[ℝ] ℝ) := inferInstance
+@[reducible] private local instance mmsfBilinDNorm : NormedAddCommGroup (D n →L[ℝ] D n →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+@[reducible] private local instance mmsfBilinDSpace : NormedSpace ℝ (D n →L[ℝ] D n →L[ℝ] ℝ) := inferInstance
+@[reducible] private local instance mmsfBilinXDNorm : NormedAddCommGroup (X →L[ℝ] D n →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+@[reducible] private local instance mmsfBilinXDSpace : NormedSpace ℝ (X →L[ℝ] D n →L[ℝ] ℝ) := inferInstance
+@[reducible] private local instance mmsfBilinXNorm : NormedAddCommGroup (X →L[ℝ] X →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+@[reducible] private local instance mmsfBilinXSpace : NormedSpace ℝ (X →L[ℝ] X →L[ℝ] ℝ) := inferInstance
+@[reducible] private local instance mmsfPullDualNorm : NormedAddCommGroup ((D n →L[ℝ] ℝ) →L[ℝ] (X →L[ℝ] ℝ)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+@[reducible] private local instance mmsfPullDualSpace : NormedSpace ℝ ((D n →L[ℝ] ℝ) →L[ℝ] (X →L[ℝ] ℝ)) := inferInstance
+@[reducible] private local instance mmsfPostBilinNorm : NormedAddCommGroup ((X →L[ℝ] D n →L[ℝ] ℝ) →L[ℝ] (X →L[ℝ] X →L[ℝ] ℝ)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+@[reducible] private local instance mmsfPostBilinSpace : NormedSpace ℝ ((X →L[ℝ] D n →L[ℝ] ℝ) →L[ℝ] (X →L[ℝ] X →L[ℝ] ℝ)) := inferInstance
+@[reducible] private local instance mmsfPreBilinNorm : NormedAddCommGroup ((D n →L[ℝ] D n →L[ℝ] ℝ) →L[ℝ] (X →L[ℝ] D n →L[ℝ] ℝ)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+@[reducible] private local instance mmsfPreBilinSpace : NormedSpace ℝ ((D n →L[ℝ] D n →L[ℝ] ℝ) →L[ℝ] (X →L[ℝ] D n →L[ℝ] ℝ)) := inferInstance
+@[reducible] private local instance mmsfPullNorm : NormedAddCommGroup ((D n →L[ℝ] D n →L[ℝ] ℝ) →L[ℝ] X →L[ℝ] X →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+@[reducible] private local instance mmsfPullSpace : NormedSpace ℝ ((D n →L[ℝ] D n →L[ℝ] ℝ) →L[ℝ] X →L[ℝ] X →L[ℝ] ℝ) := inferInstance
 
 /-- Pull a coordinate bilinear form back by one changing map on both
 inputs. The operation stays linear in the original form. -/
@@ -34,11 +67,6 @@ private def pullStressInputs (L : X →L[ℝ] D n) :
   let pull := (ContinuousLinearMap.compL ℝ X (D n) ℝ).flip L
   ((ContinuousLinearMap.compL ℝ X (D n →L[ℝ] ℝ) (X →L[ℝ] ℝ)) pull).comp
     ((ContinuousLinearMap.compL ℝ X (D n) (D n →L[ℝ] ℝ)).flip L)
-
-private theorem pullStressInputs_smooth : ContDiff ℝ ∞ (pullStressInputs (X := X) (n := n)) := by
-  let pull := (ContinuousLinearMap.compL ℝ X (D n) ℝ).flip
-  exact ((ContinuousLinearMap.compL ℝ X (D n →L[ℝ] ℝ) (X →L[ℝ] ℝ)).contDiff.comp pull.contDiff).clm_comp
-    (ContinuousLinearMap.compL ℝ X (D n) (D n →L[ℝ] ℝ)).flip.contDiff
 
 /-- The stress table from the coefficient frame and a covector frame.
 The two inputs may vary with the same material mark and second reading. -/
@@ -50,11 +78,21 @@ def measuredStressMaterialOperator (J : Z →L[ℝ] PencilStressCoordinates n)
     (L : X →L[ℝ] (Fin n → ℝ)) (v : Z) (x y : X) :
     measuredStressMaterialOperator J L v x y = materialStress n (J v) (L x) (L y) := rfl
 
+section Smooth
+set_option backward.isDefEq.respectTransparency false
+
+private theorem pullStressInputs_smooth : ContDiff ℝ ∞ (pullStressInputs (X := X) (n := n)) := by
+  let pull := (ContinuousLinearMap.compL ℝ X (D n) ℝ).flip
+  exact ((ContinuousLinearMap.compL ℝ X (D n →L[ℝ] ℝ) (X →L[ℝ] ℝ)).contDiff.comp pull.contDiff).clm_comp
+    (ContinuousLinearMap.compL ℝ X (D n) (D n →L[ℝ] ℝ)).flip.contDiff
+
 theorem measuredStressMaterialOperator_smooth (O : Set S)
     (J : S → Z →L[ℝ] PencilStressCoordinates n) (L : S → X →L[ℝ] (Fin n → ℝ))
     (hJ : ContDiffOn ℝ ∞ J O) (hL : ContDiffOn ℝ ∞ L O) :
     ContDiffOn ℝ ∞ (fun s => measuredStressMaterialOperator (J s) (L s)) O :=
   (pullStressInputs_smooth.comp_contDiffOn hL).clm_comp (contDiffOn_const.clm_comp hJ)
+
+end Smooth
 
 theorem measuredStressMaterialOperator_injective (J : Z →L[ℝ] PencilStressCoordinates n)
     (L : X →L[ℝ] (Fin n → ℝ)) (hJ : Function.Injective J) (hL : Function.Surjective L) :
@@ -85,11 +123,20 @@ variable {X Z E : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimen
     (b : Basis (Fin n) ℝ X) (B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ))
     (J : Z →L[ℝ] PencilStressCoordinates n) (hJ : J.range=B.ker)
 
-local notation "T" => measuredStressMaterialOperator J b.equivFun.toContinuousLinearEquiv.toContinuousLinearMap
+private def basisCoordMap {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    {n : ℕ} (b : Basis (Fin n) ℝ X) : X →L[ℝ] (Fin n → ℝ) :=
+  b.equivFun.toContinuousLinearEquiv.toContinuousLinearMap
+
+private theorem basisCoordMap_surjective {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    {n : ℕ} (b : Basis (Fin n) ℝ X) : Function.Surjective (basisCoordMap b) :=
+  b.equivFun.surjective
+
+local notation "T" => measuredStressMaterialOperator J (basisCoordMap b)
 
 theorem measuredStressMaterialOperator_original (q : Z) :
     materialCubicForm T q=pencilStressReading b (J q) := by ext x y; rfl
 
+include hJ in
 /-- A complete actual coefficient frame recovers the whole held stress
 space, including when the frame changes between material marks. -/
 theorem measuredStressMaterialOperator_held : materialCubicHeld T=measuredHeldForms b B := by
@@ -114,25 +161,24 @@ theorem measuredStressCoefficientFrame_val (hi : Function.Injective J) (z : Z) :
 The result equals the actual residual on the complete measured table.
 The equality of the two full rows is proved on every ambient input. -/
 theorem supportedMaterialResidual_to_measured (hi : Function.Injective J) (D : B.ker →ₗ[ℝ] E) :
+    let T₀ := measuredStressMaterialOperator J (basisCoordMap b)
     let j := measuredStressCoefficientFrame B J hJ hi
     let e := LinearEquiv.ofEq _ _ (measuredStressMaterialOperator_held b B J hJ)
-    let hT := measuredStressMaterialOperator_injective J b.equivFun.toContinuousLinearEquiv.toContinuousLinearMap hi b.equivFun.surjective
+    let hT := measuredStressMaterialOperator_injective J (basisCoordMap b) hi (basisCoordMap_surjective b)
     let C := (D.comp j.toLinearMap).toContinuousLinearMap
-    (supportedMaterialResidual T hT C).comp e.symm.toLinearMap=measuredHeldResidual b B D := by
-  let j := measuredStressCoefficientFrame B J hJ hi
-  let e := LinearEquiv.ofEq _ _ (measuredStressMaterialOperator_held b B J hJ)
-  let hT := measuredStressMaterialOperator_injective J b.equivFun.toContinuousLinearEquiv.toContinuousLinearMap hi b.equivFun.surjective
-  let C := (D.comp j.toLinearMap).toContinuousLinearMap
+    (supportedMaterialResidual T₀ hT C).comp e.symm.toLinearMap = measuredHeldResidual b B D := by
+  intro T₀ j e hT C
   apply LinearMap.ext
   intro q
   obtain ⟨v,rfl⟩ := (measuredHeldEquiv b B).surjective q
   obtain ⟨z,rfl⟩ := j.surjective v
-  have he : e (materialCubicRow T z)=measuredHeldEquiv b B (j z) := by
+  have he : e (materialCubicRow T₀ z) = measuredHeldEquiv b B (j z) := by
     apply Subtype.ext
     exact measuredStressMaterialOperator_original b J z
-  have hback : e.symm (measuredHeldEquiv b B (j z))=materialCubicRow T z := by rw [← he,e.symm_apply_apply]
-  change supportedMaterialResidual T hT C (e.symm (measuredHeldEquiv b B (j z)))=_
-  rw [hback,supportedMaterialResidual_row,measuredHeldResidual_apply] <;> rfl
+  have hback : e.symm (measuredHeldEquiv b B (j z)) = materialCubicRow T₀ z := by
+    rw [← he, e.symm_apply_apply]
+  change supportedMaterialResidual T₀ hT C (e.symm (measuredHeldEquiv b B (j z))) = _
+  rw [hback, supportedMaterialResidual_row, measuredHeldResidual_apply] <;> rfl
 
 end Table
 
@@ -166,8 +212,6 @@ variable {M V X Z N J : Type*}
     [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N]
     [Fintype J] {n p : ℕ}
 
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
-  Module.addCommMonoidToAddCommGroup ℝ
 
 /-- The held free-direction bounds and active label assumptions, followed
 by the equation atlas on exactly the same residual pencil. -/
@@ -217,8 +261,7 @@ theorem ae_original_measured_stress_table_cubic_cones
   have hall := ae_supported_material_cubic_cones anchor hanchor T β mask hn hZ hN hlarge hmark U hU
     (measuredStressMaterialOperator_smooth U frame read hf hr) hβ hm Ω hΩ C second hpivot hΨ hraw b e l hl
   filter_upwards [hall] with q hq
-  intro a hΩ' hs basis B hread hJ hi
-  let s := (a,second (q,a))
+  intro a hΩ' s hs basis B hread hJ hi
   let W := materialCubicHeld (T s)
   have hr : Function.Surjective (read s) := by rw [hread]; exact basis.equivFun.surjective
   have hM := measuredStressMaterialOperator_injective (frame s) (read s) hi hr

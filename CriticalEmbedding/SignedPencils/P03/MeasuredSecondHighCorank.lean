@@ -48,12 +48,17 @@ theorem projected_exact_nullity_charts
       hO ContinuousLinearMap.isOpen_setOfPred_isInvertible
     have hwV : w.val ∈ V := by
       refine ⟨hw,?_⟩
+      change (rankQBlockA T (F w.val)).IsInvertible
       rw [show rankQBlockA T (F w.val)=ContinuousLinearMap.id ℝ T.range from rankQBlockA_self T]
       exact ⟨ContinuousLinearEquiv.refl ℝ _,rfl⟩
     have hf : ContDiffOn ℝ ∞ f V := fun x hx =>
       ((rankQSchur_contDiffAt T (F x) hx.2).comp x (hF.contDiffAt (hO.mem_nhds hx.1))).contDiffWithinAt
-    have hd := (rankQSchur_hasFDerivAt_self T).comp w.val
+    have hschur : HasFDerivAt (rankQSchur T) (rankQNormalBlock T) (F w.val) :=
+      rankQSchur_hasFDerivAt_self T
+    have hFd : HasFDerivAt F (fderiv ℝ F w.val) w.val :=
       ((hF.contDiffAt (hO.mem_nhds hw)).differentiableAt (by simp)).hasFDerivAt
+    have hd : HasFDerivAt f ((rankQNormalBlock T).comp (fderiv ℝ F w.val)) w.val :=
+      HasFDerivAt.comp (g := rankQSchur T) (f := F) w.val hschur hFd
     have hsur : Function.Surjective (fderiv ℝ f w.val) := by
       rw [show fderiv ℝ f w.val=(rankQNormalBlock T).comp (fderiv ℝ F w.val) from hd.fderiv]
       exact (rankQNormalBlock_surjective T).comp hs
@@ -116,7 +121,15 @@ def sameMarkRestrictedEvaluation (w : (A × EFrame K Z) × X) :=
 include hM in
 private theorem restrictedEvaluation_smooth :
     ContDiffOn ℝ ∞ (sameMarkRestrictedEvaluation (K := K) M) {w | w.1.1 ∈ O} := by
-  let f := (ContinuousLinearMap.flipₗᵢ ℝ Z X (StrongDual ℝ X)).toContinuousLinearEquiv
+  letI : NormedAddCommGroup (StrongDual ℝ X) := ContinuousLinearMap.toNormedAddCommGroup
+  letI : NormedSpace ℝ (StrongDual ℝ X) := inferInstance
+  letI : NormedAddCommGroup (Z →L[ℝ] StrongDual ℝ X) := ContinuousLinearMap.toNormedAddCommGroup
+  letI : NormedSpace ℝ (Z →L[ℝ] StrongDual ℝ X) := inferInstance
+  letI : NormedAddCommGroup (X →L[ℝ] (Z →L[ℝ] StrongDual ℝ X)) := ContinuousLinearMap.toNormedAddCommGroup
+  letI : NormedSpace ℝ (X →L[ℝ] (Z →L[ℝ] StrongDual ℝ X)) := inferInstance
+  let f : MaterialCubicOperator Z X →L[ℝ] (X →L[ℝ] (Z →L[ℝ] StrongDual ℝ X)) :=
+    ((ContinuousLinearMap.flipₗᵢ ℝ Z X (StrongDual ℝ X)).toLinearMap :
+      MaterialCubicOperator Z X →ₗ[ℝ] (X →L[ℝ] (Z →L[ℝ] StrongDual ℝ X))).toContinuousLinearMap
   have h := hM.comp (contDiff_fst.comp contDiff_fst).contDiffOn
     (show MapsTo (fun w : (A × EFrame K Z) × X => w.1.1) {w | w.1.1∈O} O from fun _ h => h)
   have hf := (f.contDiff.comp_contDiffOn h).clm_apply contDiff_snd.contDiffOn
@@ -135,10 +148,12 @@ private theorem restrictedEvaluation_fderiv_onto (w : (A × EFrame K Z) × X)
   let R := sameMarkEvaluation (M w.1.1) w.2
   let L := ContinuousLinearMap.compL ℝ K Z Y R
   let ins := (ContinuousLinearMap.inl ℝ (A × E) X).comp (ContinuousLinearMap.inr ℝ A E)
+  have hins : ((0 : E →L[ℝ] A).prod (ContinuousLinearMap.id ℝ E)).prod (0 : E →L[ℝ] X) = ins :=
+    ContinuousLinearMap.ext fun _ => rfl
   have hi : HasFDerivAt (fun f : E => ((w.1.1,f),w.2)) ins w.1.2 :=
-    ((hasFDerivAt_const w.1.1 w.1.2).prodMk (hasFDerivAt_id w.1.2)).prodMk (hasFDerivAt_const w.2 w.1.2)
+    hins ▸ (((hasFDerivAt_const w.1.1 w.1.2).prodMk (hasFDerivAt_id w.1.2)).prodMk (hasFDerivAt_const w.2 w.1.2))
   have h : (fderiv ℝ (sameMarkRestrictedEvaluation (K := K) M) w).comp ins=L :=
-    (ht.hasFDerivAt.comp w.1.2 hi).unique L.hasFDerivAt
+    (ht.hasFDerivAt.comp w.1.2 hi).unique (show HasFDerivAt ((sameMarkRestrictedEvaluation (K := K) M) ∘ fun f : E => ((w.1.1, f), w.2)) L w.1.2 from L.hasFDerivAt)
   obtain ⟨T,hT⟩ := R.exists_rightInverse_of_surjective (LinearMap.range_eq_top.mpr hs)
   intro F
   refine ⟨ins (T.comp F),(DFunLike.congr_fun h _).trans ?_⟩
@@ -185,7 +200,7 @@ variable {K H Z V S X : Type*}
   [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
-  {p cut : ℕ} (j : K × H ≃L[ℝ] Z)
+  {p cut : ℕ} (j : (K × H) ≃L[ℝ] Z)
   (M : S × V → MaterialCubicOperator Z X) (O : Set (S × V)) (hO : IsOpen O) (hM : ContDiffOn ℝ ∞ M O)
   (D : Set (RealChartSpace p × S)) (hD : IsOpen D)
   (F : RealChartSpace p × S → (K →L[ℝ] H) × V) (hF : ContDiffOn ℝ ∞ F D)
@@ -265,7 +280,7 @@ variable {Z N V S X : Type*}
   (hF : ContDiffOn ℝ ∞ (fun z => (supportedRankKernelGraph B hB (C z),sec z)) D)
   (hr : ∀ z ∈ D, Function.Surjective (fderiv ℝ (fun q => (supportedRankKernelGraph B hB (C (q,z.2)),sec (q,z.2))) z.1))
 
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+private local instance mshcSubBilinAddCommGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
 private theorem restrictedEvaluation_nullity {K : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
@@ -324,6 +339,7 @@ theorem ae_supported_high_corank_bound
     apply highCorank_mark_budget hn hsize
     rw [hX]; omega
   filter_upwards [ae_moving_second_evaluation_nullity j M O hO hM D hD F hF hr hk hc] with q hq
+  dsimp only
   intro a ha hs hi u _ honto
   let s := (a,sec (q,a))
   let W := materialCubicHeld (M s)

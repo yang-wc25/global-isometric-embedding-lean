@@ -18,7 +18,7 @@ namespace CriticalEmbedding.SignedPencils.P03
 open Module Set Submodule CriticalEmbedding.Endpoint CriticalEmbedding.Coefficients
 open CriticalEmbedding.Coefficients.Continuation CriticalEmbedding.Coefficients.MaterialDirection
 open CriticalEmbedding.Incidence
-open scoped BigOperators
+open scoped BigOperators Matrix
 
 section MatrixCoordinates
 
@@ -56,7 +56,7 @@ section Radicals
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X] {n : ℕ}
 
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+private local instance mdkSubBilinAddCommGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
 /-- A coordinate covector of the same real stress basis viewed over ℂ. -/
@@ -96,7 +96,7 @@ theorem measuredComplexDirection_radical (b : Basis (Fin n) ℝ X)
   have hc := congrArg Complex.ofReal (h i)
   simpa only [measuredComplexMatrix,measuredComplexDirection,realColumnComplexification,A,Q,
     Matrix.mulVec,dotProduct,Complex.ofReal_sum,Complex.ofReal_mul,Complex.ofReal_zero,
-    Matrix.map_apply] using hc
+    Matrix.map_apply,LinearMap.coe_mk,AddHom.coe_mk,Pi.zero_apply] using hc
 
 /-- For any real subspace of the original held table, supply its radical
 directions on the original form. The only row formula is the equation of
@@ -213,8 +213,8 @@ theorem recordedMaterialTable_square (A : Fin (verticalSlotCount n) → Matrix (
     recordedMaterialTable A q k=c*dotProduct (materialSquareRow v) q := by
   rw [recordedMaterialTable_apply,materialSquareRow_apply]
   change (∑ i, ∑ j, A k i j * materialStressEntries n q i j)=
-    c*coordinateStress n (materialStressEntries n q) v v
-  simp only [coordinateStress_apply,Finset.mul_sum]
+    c*(∑ i, ∑ j, materialStressEntries n q i j * (v i * v j))
+  simp only [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i _
   apply Finset.sum_congr rfl
@@ -264,15 +264,15 @@ theorem recorded_held_one_two_of_funded_pass
     (A : Fin (verticalSlotCount n) → Matrix (Fin n) (Fin n) ℝ)
     (place : Fin q → Fin (verticalSlotCount n)) (scale : Fin q → ℂ) (hscale : ∀ j∉erased,scale j≠0)
     (hwin : let P := actualSparseColumns (e.trans PhysicalRegister.channel) numbers
-        (affineRestrictedElementaryReadings atlas f₀ basis raw (Equiv.refl (Fin n)).toEmbedding center (coords t,x))
-      ∀ g : SparseStarMenu n v (6000000000+2) (extendedDegree (oldDegree n)+1),
-        ∀ a≥n-2, ∀ T : Matrix (Fin a) (Fin n) ℂ, T.rank=a →
-        sampledGraphNullity g.val (T*P)≤16*((extendedDegree (oldDegree n)+1)+1))
+              (affineRestrictedElementaryReadings atlas f₀ basis raw (Equiv.refl (Fin n)).toEmbedding center (coords t,x))
+            ∀ g : SparseStarMenu n v (6000000000+2) (extendedDegree (oldDegree n)+1),
+              ∀ a≥n-2, ∀ T : Matrix (Fin a) (Fin n) ℂ, T.rank=a →
+              sampledGraphNullity g.val (T*P)≤16*((extendedDegree (oldDegree n)+1)+1))
     (hkept : let P := actualSparseColumns (e.trans PhysicalRegister.channel) numbers
-        (affineRestrictedElementaryReadings atlas f₀ basis raw (Equiv.refl (Fin n)).toEmbedding center (coords t,x))
-      let layout := fun i => namedLayout (count n) (colors n) (l i) (r i) (hl i) (hr i)
-      ∀ j∉erased, (A (place j)).map Complex.ofReal=scale j •
-        namedAmbient e P (fundedSquares layout (fun i => enabled i=true) shift names) j) :
+               (affineRestrictedElementaryReadings atlas f₀ basis raw (Equiv.refl (Fin n)).toEmbedding center (coords t,x))
+             let layout := fun i => namedLayout (count n) (colors n) (l i) (r i) (hl i) (hr i)
+             ∀ j∉erased, (A (place j)).map Complex.ofReal=scale j •
+               namedAmbient e P (fundedSquares layout (fun i => enabled i=true) shift names) j) :
     let H₀ := measuredHeldForms bX (recordedMaterialTable A)
     (∀ u : X, u≠0 → finrank ℝ (H₀.subtype.flip u).ker≤(n-1)+13603*(Nat.sqrt n+1)) ∧
       ∀ u v : X, LinearIndependent ℝ ![u,v] →

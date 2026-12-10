@@ -87,7 +87,7 @@ section MeasuredSquares
 variable {J X : Type*} [Fintype J] [AddCommGroup X] [Module ℝ X]
     [FiniteDimensional ℝ X] {n : ℕ}
 
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+private local instance mceSubBilinAddCommGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
 /-- A vanishing family of the actual held evaluations has trivial
@@ -152,7 +152,7 @@ theorem measuredSquare_span_of_masked_floor {V : Type*} [NormedAddCommGroup V] [
     rw [hz] at hk
     exact (not_lt_of_ge hk) (mul_pos hκ (pow_pos (norm_pos_iff.mpr hne) 2))
   have hc : q=0 := Subtype.ext (ht.symm.trans (by simp [hq]))
-  rw [hc,map_zero]
+  rw [hc]; exact Subtype.ext (LinearMap.map_zero (pencilStressReading b))
 
 end MeasuredSquares
 
@@ -199,7 +199,7 @@ theorem measuredSquare_span_of_master_deletion
     rw [← hv j]
     exact (mul_eq_zero.mp (hw j (hTL hj))).resolve_left (hmask j (hTL hj))
   have he : q=0 := Subtype.ext hq
-  rw [he,map_zero]
+  rw [he]; exact Subtype.ext (LinearMap.map_zero (pencilStressReading b))
 
 /-- Finiteness of the label set and compactness of the material mark
 give the same loss bound throughout one coupling interval. Apply the
@@ -314,11 +314,7 @@ theorem affineChart_deletions_span_measured_squares
     ∀ (mask : J → ℝ) (L : Finset J), (123*n+39)/40 ≤ L.card →
     (∀ j∈L, mask j ≠ 0) → span ℝ (heldCubicSquare (measuredHeldForms b B) F.range v mask '' (L : Set J))=⊤ := by
   classical
-  let jet := affineMaterialReadings A coords f₀ b c (t,x.val)
-  let spec := specialJetReadout names jet
-  let F := characterMaterialMap b reg spec
-  let v := characterMaterialVector F chars
-  intro B erased hcard diag hd hb mask L hL hm
+  intro jet spec F v B erased hcard diag hd hb mask L hL hm
   obtain ⟨T,hTL,hT⟩ := Finset.exists_subset_card_eq hL
   apply heldCubicSquare_span_of_separating
   intro w hw
@@ -330,10 +326,11 @@ theorem affineChart_deletions_span_measured_squares
       rw [hb i hi] at hzero
       exact (mul_eq_zero.mp hzero).resolve_left (hd i hi)
     · intro i hi
+      dsimp only
       rw [← measuredSquareRow_integer_character b chars reg spec i q.val]
       exact (mul_eq_zero.mp (hw i (hTL hi))).resolve_left (hm i (hTL hi))
   have he : q=0 := Subtype.ext hz
-  rw [he,map_zero]
+  rw [he]; exact Subtype.ext (LinearMap.map_zero (pencilStressReading b))
 
 /-- At the actual material chart the row on held coefficients is the
 square of the derivative of the single nominated affine scalar lift. -/
@@ -383,7 +380,7 @@ variable {J K V X Y : Type*} [Fintype J] [Fintype K]
     [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
     [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [FiniteDimensional ℝ Y] {n : ℕ}
 
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+private local instance mceSubBilinAddCommGroup2 (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
 /-- In the physically elected frame the inputs for the common label
@@ -412,12 +409,11 @@ theorem measuredCubicCone_of_character_scores
       MaterialCubicConicCharts W C F.range β mask 96 := by
   classical
   letI : FiniteDimensional ℝ V := FiniteDimensional.of_injective E.toLinearMap E.injective
-  let F := characterMaterialMap basis reg jets
+  intro F W C β hcone j₀ R hsingle hdouble hrank hr hj
   let P := F.range
   let v := characterMaterialVector F A
   let row (i : J) : V →L[ℝ] ℝ :=
     (measuredSquareRow basis (v i : X)).comp E.toContinuousLinearEquiv.toContinuousLinearMap
-  intro hcone j₀ R hsingle hdouble hrank hr hj
   refine hcone P v (fun _ => rfl) (characterMaterialPlane_finrank F)
     (characterMaterialVector_full_span F A hminor)
     (measured_active_character_budget mask hJ hn hcost hmask).2 ?_

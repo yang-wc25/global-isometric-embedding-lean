@@ -235,7 +235,9 @@ theorem measured_held_bounds_change_basis (J R : ℕ)
         _=0 := by rw [hz,map_zero]
     have hd : finrank ℝ ((measuredHeldForms c B).subtype.flip u).ker=
         finrank ℝ ((measuredHeldForms b B).subtype.flip (e.symm u)).ker := by
-      simpa only [e.apply_symm_apply] using measuredSingleKernelBasis_finrank b c B (e.symm u)
+      have h := measuredSingleKernelBasis_finrank b c B (e.symm u)
+      rw [show pencilBasisCoordinates b c (e.symm u) = u from e.apply_symm_apply u] at h
+      exact h
     exact hd.trans_le (hone (e.symm u) hu')
   · intro u v h
     have hi : LinearIndependent ℝ ![e.symm u,e.symm v] := by
@@ -244,7 +246,10 @@ theorem measured_held_bounds_change_basis (J R : ℕ)
       fin_cases i <;> rfl
     have hd : finrank ℝ (doubleStressKernel (measuredHeldForms c B) u v)=
         finrank ℝ (doubleStressKernel (measuredHeldForms b B) (e.symm u) (e.symm v)) := by
-      simpa only [e.apply_symm_apply] using measuredDoubleKernelBasis_finrank b c B (e.symm u) (e.symm v)
+      have h := measuredDoubleKernelBasis_finrank b c B (e.symm u) (e.symm v)
+      rw [show pencilBasisCoordinates b c (e.symm u) = u from e.apply_symm_apply u,
+          show pencilBasisCoordinates b c (e.symm v) = v from e.apply_symm_apply v] at h
+      exact h
     exact hd.trans_le (htwo (e.symm u) (e.symm v) hi)
   · intro Q hQ
     have ht : T.symm Q≠0 := by
@@ -252,7 +257,7 @@ theorem measured_held_bounds_change_basis (J R : ℕ)
       apply hQ
       calc
         Q=T (T.symm Q) := (T.apply_symm_apply Q).symm
-        _=0 := by rw [hz,map_zero]
+        _=0 := by rw [hz]; exact LinearMap.map_zero T.toLinearMap
     have hd := measuredHeldBasisEquiv_rank b c B (T.symm Q)
     change finrank ℝ (T (T.symm Q) : LinearMap.BilinForm ℝ Y).range=
       finrank ℝ (T.symm Q : LinearMap.BilinForm ℝ X).range at hd

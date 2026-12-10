@@ -16,7 +16,7 @@ noncomputable section
 
 namespace CriticalEmbedding.SignedPencils.P03
 
-open Module Set Submodule Filter Topology CriticalEmbedding.Endpoint
+open Module Set Submodule Filter Topology GlobalEmbedding.Paper CriticalEmbedding.Endpoint
 open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.Continuation CriticalEmbedding.Incidence
 open SignedPencilScratch
 open scoped ContDiff MeasureTheory BigOperators
@@ -77,7 +77,7 @@ variable {S V X Z N I : Type*} [Fintype I]
     [NormedAddCommGroup Z] [InnerProductSpace ℝ Z] [FiniteDimensional ℝ Z]
     [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N]
 
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+private local instance omsgSubBilinAddCommGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
 open GlobalEmbedding.Paper CriticalEmbedding.SignedPencils.P02 in
@@ -157,11 +157,11 @@ theorem ae_original_measured_signed_group_patches {n p J b e l : ℕ}
   let T₀ := measuredStressMaterialOperator (frame s) basis.equivFun.toContinuousLinearEquiv.toContinuousLinearMap
   have hTs : T s = T₀ := congrArg (measuredStressMaterialOperator (frame s)) hread
   have hpoint := hq a haΩ hs
-  rw [hTs] at hpoint
-  let W := materialCubicHeld T₀
-  have hT := measuredStressMaterialOperator_injective (frame s)
+  have hT₀ := measuredStressMaterialOperator_injective (frame s)
     basis.equivFun.toContinuousLinearEquiv.toContinuousLinearMap hi basis.equivFun.surjective
-  let D := supportedMaterialResidual T₀ hT (C (q,a))
+  have hT : Function.Injective (materialCubicForm (T s)) := hTs.symm ▸ hT₀
+  let W := materialCubicHeld (T s)
+  let D := supportedMaterialResidual (T s) hT (C (q,a))
   let j := measuredStressCoefficientFrame B (frame s) hframe hi
   let D' := (C (q,a)).toLinearMap.comp j.symm.toLinearMap
   have hactual : measuredSignedPatchConclusion W D (β s) (mask s) n J b e l := by
@@ -169,16 +169,28 @@ theorem ae_original_measured_signed_group_patches {n p J b e l : ℕ}
     intro hPlower hPupper hlabels hcard herase _ hdouble hrank
     exact hpoint hT hPlower hPupper hlabels hcard herase
       (measuredStressMaterialOperator_symm (frame s) _) hdouble hrank
-  have hW : W = measuredHeldForms basis B := measuredStressMaterialOperator_held basis B (frame s) hframe
+  have hW₀ : materialCubicHeld T₀ = measuredHeldForms basis B :=
+    measuredStressMaterialOperator_held basis B (frame s) hframe
+  have hW : W = measuredHeldForms basis B := (congrArg materialCubicHeld hTs).trans hW₀
   have hCj : (D'.comp j.toLinearMap).toContinuousLinearMap = C (q,a) := by
     apply ContinuousLinearMap.ext
     intro z
     change C (q,a) (j.symm (j z)) = C (q,a) z
     rw [j.symm_apply_apply]
-  have hD := supportedMaterialResidual_to_measured basis B (frame s) hframe hi D'
-  change (supportedMaterialResidual T₀ hT (D'.comp j.toLinearMap).toContinuousLinearMap).comp
-    (LinearEquiv.ofEq _ _ hW).symm.toLinearMap = measuredHeldResidual basis B D' at hD
-  rw [hCj] at hD
+  have hD₀ := supportedMaterialResidual_to_measured basis B (frame s) hframe hi D'
+  change (supportedMaterialResidual T₀ hT₀ (D'.comp j.toLinearMap).toContinuousLinearMap).comp
+    (LinearEquiv.ofEq _ _ hW₀).symm.toLinearMap = measuredHeldResidual basis B D' at hD₀
+  rw [hCj] at hD₀
+  have hD : D.comp (LinearEquiv.ofEq _ _ hW).symm.toLinearMap = measuredHeldResidual basis B D' := by
+    have eq_op : ∀ {M₁ M₂ : MaterialCubicOperator Z X} (_hM : M₁ = M₂)
+        (hi₁ : Function.Injective (materialCubicForm M₁))
+        (hi₂ : Function.Injective (materialCubicForm M₂))
+        (hW₁ : materialCubicHeld M₁ = measuredHeldForms basis B)
+        (hW₂ : materialCubicHeld M₂ = measuredHeldForms basis B),
+        (supportedMaterialResidual M₁ hi₁ (C (q,a))).comp (LinearEquiv.ofEq _ _ hW₁).symm.toLinearMap =
+          (supportedMaterialResidual M₂ hi₂ (C (q,a))).comp (LinearEquiv.ofEq _ _ hW₂).symm.toLinearMap := by
+      rintro M₁ _ rfl _ _ _ _; rfl
+    exact (eq_op hTs hT hT₀ hW hW₀).trans hD₀
   exact (measured_signed_patch_transport hW D (measuredHeldResidual basis B D') hD
     (β s) (mask s) n J b e l).mp hactual
 

@@ -62,7 +62,7 @@ private theorem postcompose_onto {A : Type*} [NormedAddCommGroup A] [NormedSpace
 in the kernel graph coordinates has the full dimension twice dim K. -/
 theorem parallelSquare_graph_derivative_onto
     {Q : Type*} [NormedAddCommGroup Q] [NormedSpace ℝ Q]
-    (j : K × H ≃L[ℝ] Z) (M : MaterialCubicOperator Z X) (u : Fin 2 → X)
+    (j : (K × H) ≃L[ℝ] Z) (M : MaterialCubicOperator Z X) (u : Fin 2 → X)
     (T : Q → K →L[ℝ] H) (q : Q) (hT : DifferentiableAt ℝ T q)
     (ht : Function.Surjective (fderiv ℝ T q))
     (hi : LinearIndependent ℝ (fun i => (materialSquareSlot M (u i)).toLinearMap))
@@ -81,10 +81,10 @@ theorem parallelSquare_graph_derivative_onto
     change R (k,T v k) = R (k,0) + R (0,T v k)
     rw [← map_add]
     simp
-  have hder := (hasFDerivAt_const (𝕜 := ℝ) RK q).add (post.hasFDerivAt.comp q hT.hasFDerivAt)
+  have hder := (hasFDerivAt_const (𝕜 := ℝ) RK q).fun_add (post.hasFDerivAt.comp q hT.hasFDerivAt)
   simp only [zero_add] at hder
   simp_rw [he]
-  rw [hder.fderiv]
+  rw [show (fun v => RK + post (T v)) = (fun i => RK + (post ∘ T) i) from rfl, hder.fderiv]
   exact (postcompose_onto RH hrH).comp ht
 
 end Readings
@@ -97,7 +97,7 @@ variable {K H Z X S : Type*}
   [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
   [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
   [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
-  {p d : ℕ} (j : K × H ≃L[ℝ] Z)
+  {p d : ℕ} (j : (K × H) ≃L[ℝ] Z)
   (M : S → MaterialCubicOperator Z X) (O : Set S) (hO : IsOpen O) (hM : ContDiffOn ℝ ∞ M O)
   (D : Set (RealChartSpace p × S)) (hD : IsOpen D)
   (T : RealChartSpace p × S → K →L[ℝ] H) (hT : ContDiffOn ℝ ∞ T D)
@@ -165,13 +165,16 @@ theorem ae_parallelSquare_original_kernelGraph
     rcases w with ⟨⟨q,s⟩,u⟩
     let ins := (ContinuousLinearMap.inl ℝ (RealChartSpace p × S) (Fin 2 → X)).comp
       (ContinuousLinearMap.inl ℝ (RealChartSpace p) S)
-    have hslice : HasFDerivAt (fun v : RealChartSpace p => ((v,s),u)) ins q :=
-      ((hasFDerivAt_id q).prodMk (hasFDerivAt_const s q)).prodMk (hasFDerivAt_const u q)
+    have hins : ((ContinuousLinearMap.id ℝ (RealChartSpace p)).prod (0 : RealChartSpace p →L[ℝ] S)).prod
+        (0 : RealChartSpace p →L[ℝ] (Fin 2 → X)) = ins :=
+      ContinuousLinearMap.ext fun v => by simp [ins]
+    have hslice := ((hasFDerivAt_id (𝕜 := ℝ) q).prodMk (hasFDerivAt_const (𝕜 := ℝ) s q)).prodMk (hasFDerivAt_const (𝕜 := ℝ) u q)
+    rw [hins] at hslice
     have hdiff := ((hf.contDiffAt (ho.mem_nhds hw.1)).differentiableAt (by simp)).hasFDerivAt
     have hd := (hdiff.comp q hslice).fderiv
     have hTq : DifferentiableAt ℝ (fun v => T (v,s)) q :=
       ((hT.contDiffAt (hD.mem_nhds hw.1.1)).differentiableAt (by simp)).comp q
-        (differentiableAt_id.prodMk differentiableAt_const)
+        (differentiableAt_id.prodMk (differentiableAt_const s))
     have hfull := parallelSquare_graph_derivative_onto j (M s) u (fun v => T (v,s)) q hTq
       (ht (q,s) hw.1.1) hw.2.2 (fun k i => congrFun (DFunLike.congr_fun hw.2.1 k) i)
     have hres : Function.Surjective ((fderiv ℝ F ((q,s),u)).comp ins) := by

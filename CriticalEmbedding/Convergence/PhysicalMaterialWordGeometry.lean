@@ -39,7 +39,7 @@ theorem NativeGridSeedCosts.buffered_floor (K : NativeGridSeedCosts) (i : Fin 3)
   rw [K.buffered_det]
   exact raw.trans_eq (by ring)
 
-variable {κ ι J S F M : Type*} {n q : ℕ} [Fintype J] [DecidableEq J]
+variable {κ «ι» J S F M : Type*} {n q : ℕ} [Fintype J] [DecidableEq J]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
@@ -48,14 +48,24 @@ local notation "Y" => E (criticalDim n)
 local notation "Q" => E q
 local notation "IM" => 𝓘(ℝ,X)
 local notation "Row" => κ →₀ ℤ
-local notation "Site" => MixedPhysicalSite κ ι n M
-local notation "Word" => MixedIntegerWord κ ι S F n q
+local notation "Site" => MixedPhysicalSite κ «ι» n M
+local notation "Word" => MixedIntegerWord κ «ι» S F n q
+set_option quotPrecheck false
+set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 100000
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+private local instance pmwgDualXNorm {n : ℕ} : NormedAddCommGroup (E n →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance pmwgDualXSpace {n : ℕ} : NormedSpace ℝ (E n →L[ℝ] ℝ) := inferInstance
+private local instance pmwgChartFormNorm {n : ℕ} : NormedAddCommGroup (ChartForm (E n)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance pmwgChartFormSpace {n : ℕ} : NormedSpace ℝ (ChartForm (E n)) := inferInstance
 
 /-- The kernel chart belongs to the actual operator built from this reference
 and this transported frame. No independent B, fiber metric or forcing field
 is chosen when creating the cell. -/
 def MixedPhysicalSite.materialWord (L : Site) (j : S ≃ₗ[ℝ] SymmetricSquare X)
-    (i : ι) (label : Row) (exponent Δ : ℝ) (Ω Z K : Set X)
+    (i : «ι») (label : Row) (exponent Δ : ℝ) (Ω Z K : Set X)
     (frame : X → Q →L[ℝ] Y) (strength : X → Q →L[ℝ] Q) (o : X)
     (chart : KernelAtlasChart (physicalMaterialShapeRow j L.slope (L.G ∘ ((L.chart i).symm : X → M)) frame strength) F o) :
     Word where
@@ -96,7 +106,7 @@ The material row producer already supplies the shape price at that same
 floor. Only the original phase price needs its final algebraic rewrite. -/
 theorem MixedPhysicalSite.materialWord_unitGeometry (L : Site) (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (β : Module.Basis J ℝ (StrongDual ℝ X)) (u : Module.Basis J ℝ F)
-    (R : MixedInverseRates) (N : ℕ) (i : ι) (label : Row) (exponent Δ : ℝ)
+    (R : MixedInverseRates) (N : ℕ) (i : «ι») (label : Row) (exponent Δ : ℝ)
     (O Z K : Set X) (openO : IsOpen O) (sample : Z ⊆ O) (compact : IsCompact K) (body : K ⊆ Z)
     (target : O ⊆ (L.chart i).target)
     (frame : X → Q →L[ℝ] Y) (strength : X → Q →L[ℝ] Q) (o : X)
@@ -107,15 +117,15 @@ theorem MixedPhysicalSite.materialWord_unitGeometry (L : Site) (j : S ≃ₗ[ℝ
     (first : ∀ x ∈ Z, ∀ l ∈ label.support, ‖fderiv ℝ (L.phase i l) x‖ ≤ R.phase) :
     let w := L.amplitude^exponent
     let ell := Real.sqrt w
-    let D := L.materialWord j i label exponent Δ O Z K frame strength o chart
+    let «D» := L.materialWord j i label exponent Δ O Z K frame strength o chart
     (∀ l ∈ label.support, w ≤ L.wavelength i l) →
     (∀ k, 1 ≤ k → k ≤ N → ∀ x ∈ Z, ∀ l ∈ label.support,
       ell^k*‖iteratedFDeriv ℝ (k+1) (L.phase i l) x‖ ≤ (R.phaseJet:ℝ)*Δ) →
     PhysicalSourceRowGeometry j L.slope (L.G ∘ ((L.chart i).symm : X → M)) frame strength O Z ell (Δ/2) N
       R.immersion R.position (2*(R.shapeJet:ℝ)) R.rightInverse R.frame R.strength →
-    (∀ x ∈ O, Δ/2 ≤ D.kernelDet j β u w x) → (∀ x ∈ Z, ∀ k, ‖chart.inclusion x (u k)‖ ≤ R.kernel) →
-    R.buffered.words j β u ({D.blank with seed := 1} : Word) (L.chart i) L.G L.slope L.amplitude N := by
-  intro w ell D fast phaseJet geo minor kernel
+    (∀ x ∈ O, Δ/2 ≤ «D».kernelDet j β u w x) → (∀ x ∈ Z, ∀ k, ‖chart.inclusion x (u k)‖ ≤ R.kernel) →
+    R.buffered.words j β u ({«D».blank with seed := 1} : Word) (L.chart i) L.G L.slope L.amplitude N := by
+  intro w ell «D» fast phaseJet geo minor kernel
   refine ⟨(half_le_self hd.le).trans hΔ,openO,sample,target,compact,body,zero_lt_one,fast,mass,phase,first,?_,
     geo.immersion,geo.gram,geo.position,fun _ _ v hv ↦ real_inner_self_pos.mpr hv,geo.onto,geo.reading,
     geo.normal,geo.components,geo.rows,geo.frameSmooth,geo.strengthSmooth,inside,minor,kernel,geo.inverse,
@@ -130,7 +140,7 @@ continuity. Sampled margins select O, with the whole sampled set and a
 positive thickening of K inside it; no all-domain minor reading is needed. -/
 theorem MixedPhysicalSite.exists_materialWord_unitGeometry (L : Site) (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (β : Module.Basis J ℝ (StrongDual ℝ X)) (u : Module.Basis J ℝ F) (R : MixedInverseRates) (N : ℕ)
-    (i : ι) (label : Row) (exponent Δ : ℝ) (U Z K : Set X) (openU : IsOpen U) (sample : Z ⊆ U)
+    (i : «ι») (label : Row) (exponent Δ : ℝ) (U Z K : Set X) (openU : IsOpen U) (sample : Z ⊆ U)
     (compact : IsCompact K) (body : K ⊆ Z) (hd : 0 < Δ) (hΔ : Δ ≤ 1)
     (frame : X → Q →L[ℝ] Y) (strength : X → Q →L[ℝ] Q) (o : X)
     (chart : KernelAtlasChart (physicalMaterialShapeRow j L.slope (L.G ∘ ((L.chart i).symm : X → M)) frame strength) F o)
@@ -148,8 +158,8 @@ theorem MixedPhysicalSite.exists_materialWord_unitGeometry (L : Site) (j : S ≃
       R.immersion R.position (2*(R.shapeJet:ℝ)) R.rightInverse R.frame R.strength →
     (∀ x ∈ Z, Δ ≤ init.kernelDet j β u w x) → (∀ x ∈ Z, ∀ l, ‖chart.inclusion x (u l)‖ ≤ R.kernel) →
     ∃ (O : Set X) (δ : ℝ), IsOpen O ∧ Z ⊆ O ∧ O ⊆ U ∧ 0 < δ ∧ thickening δ K ⊆ O ∧
-      let D := L.materialWord j i label exponent Δ O Z K frame strength o chart
-      R.buffered.words j β u ({D.blank with seed := 1} : Word) (L.chart i) L.G L.slope L.amplitude N := by
+      let «D» := L.materialWord j i label exponent Δ O Z K frame strength o chart
+      R.buffered.words j β u ({«D».blank with seed := 1} : Word) (L.chart i) L.G L.slope L.amplitude N := by
   intro w ell init fast phaseJet geo measured kernel
   let O₁ := (U ∩ (L.chart i).target) ∩ chart.domain
   have open₁ : IsOpen O₁ := (openU.inter (L.chart i).open_target).inter chart.isOpen_domain
@@ -164,23 +174,29 @@ theorem MixedPhysicalSite.exists_materialWord_unitGeometry (L : Site) (j : S ≃
     filter_upwards [nb,(cont.continuousAt nb).tendsto.eventually_const_lt
       ((half_lt_self hd).trans_le (measured x hx))] with y hy hm
     exact ⟨hy,hm.le⟩
-  have included (x : X) (hx : x ∈ O) : x ∈ O₁ ∧ Δ/2 ≤ init.kernelDet j β u w x := interior_subset hx
+  have included (x : X) (hx : x ∈ O) : x ∈ O₁ ∧ Δ/2 ≤ init.kernelDet j β u w x :=
+    @interior_subset _ _ {y | y ∈ O₁ ∧ Δ/2 ≤ init.kernelDet j β u w y} _ hx
   have sub : O ⊆ U := fun x hx ↦ (included x hx).1.1.1
   obtain ⟨δ,hδ,pad⟩ := compact.exists_thickening_subset_open isOpen_interior (body.trans keep)
   refine ⟨O,δ,isOpen_interior,keep,sub,hδ,pad,?_⟩
   have geom : PhysicalSourceRowGeometry j L.slope (L.G ∘ ((L.chart i).symm : X → M))
       frame strength O Z ell (Δ/2) N R.immersion R.position (2*(R.shapeJet:ℝ)) R.rightInverse R.frame R.strength :=
-    {geo with smooth := geo.smooth.mono sub,immersion := fun x hx ↦ geo.immersion x (sub hx),
-      rowSmooth := geo.rowSmooth.mono sub,onto := fun x hx ↦ geo.onto x (sub hx),
-      reading := fun x hx ↦ geo.reading x (sub hx),normal := fun x hx ↦ geo.normal x (sub hx),
-      components := fun l ↦ (geo.components l).mono sub,frameSmooth := geo.frameSmooth.mono sub,
-      strengthSmooth := geo.strengthSmooth.mono sub}
+    { geo with
+      smooth := geo.smooth.mono sub
+      immersion := fun x hx ↦ geo.immersion x (sub hx)
+      rowSmooth := geo.rowSmooth.mono sub
+      onto := fun x hx ↦ geo.onto x (sub hx)
+      reading := fun x hx ↦ geo.reading x (sub hx)
+      normal := fun x hx ↦ geo.normal x (sub hx)
+      components := fun l ↦ (geo.components l).mono sub
+      frameSmooth := geo.frameSmooth.mono sub
+      strengthSmooth := geo.strengthSmooth.mono sub }
   exact L.materialWord_unitGeometry j β u R N i label exponent Δ O Z K isOpen_interior keep compact body
     (fun x hx ↦ (included x hx).1.1.2) frame strength o chart (fun x hx ↦ (included x hx).1.2)
     hd hΔ mass (fun l hl ↦ (phase l hl).mono sub) first fast phaseJet geom (fun x hx ↦ (included x hx).2) kernel
 
 section Fees
-variable [Fintype ι] [T2Space M] [DecidableEq κ]
+variable [Fintype «ι»] [T2Space M] [DecidableEq κ]
 
 /-- Both native grid return suppliers use the rates of the buffered word. The
 chosen common cap pays simultaneously for their two doubled determinant
@@ -189,14 +205,14 @@ theorem prepaid_materialWord_unitFees (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (β : Module.Basis J ℝ (StrongDual ℝ X)) (u : Module.Basis J ℝ F)
     (r m d : ℕ) (R : Fin 3 → MixedInverseRates) (K : NativeGridSeedCosts) :
     let prices := fun i ↦ (R i).buffered
-    let cap := prepaidGridCap (κ := κ) (ι := ι) (q := q) (M := M) j β u r m d prices K.buffered
+    let cap := prepaidGridCap (κ := κ) («ι» := «ι») (q := q) (M := M) j β u r m d prices K.buffered
     0 < cap ∧ cap < 1 ∧ ∀ i : Fin 3, ∀ h : ℝ, 0 < h → h ≤ cap →
       let grade := quarticFeedbackBase m d i
-      let fast := mixedUnitFees (κ := κ) (ι := ι) (q := q) (M := M) j β u (prices i) grade d
-      let slow := prepaidGridReturn (κ := κ) (ι := ι) (q := q) (M := M) j β u (prices i) grade d (K.buffered.det i)
+      let fast := mixedUnitFees (κ := κ) («ι» := «ι») (q := q) (M := M) j β u (prices i) grade d
+      let slow := prepaidGridReturn (κ := κ) («ι» := «ι») (q := q) (M := M) j β u (prices i) grade d (K.buffered.det i)
       fast.1*((2*(K.det i:ℝ))*h^(physicalFeedbackGain r)) ≤ 1 ∧
         slow.1*((2*(K.det i:ℝ))*h^(physicalFeedbackGain r)) ≤ 1 := by
-  exact prepaidGridCap_spec (κ := κ) (ι := ι) (q := q) (M := M) j β u r m d (fun i ↦ (R i).buffered) K.buffered
+  exact prepaidGridCap_spec (κ := κ) («ι» := «ι») (q := q) (M := M) j β u r m d (fun i ↦ (R i).buffered) K.buffered
 
 /-- The angular reserve and the oscillatory loss of the actual reduced
 minor use the same doubled coefficient. All three exponential conditions
@@ -214,15 +230,15 @@ theorem materialWord_buffered_band {r : ℕ} (P : PhysicalFeedbackParameters n r
 end Fees
 
 section Phases
-variable [Fintype ι] [T2Space M]
+variable [Fintype «ι»] [T2Space M] [DecidableEq κ]
 
 /-- For a word whose actual material phases are locally affine in a source
 chart, obtain the first and higher phase prices directly from the transition
 table of the physical block. The membership is only imposed for the letters
 actually present at the given samples. The offset is retained in the field. -/
 theorem materialWord_affine_phase_prices (L : Site) (B : TransferBlock) (N : ℕ)
-    (paid : CorrectionSourceObservation L.atlas B N) (i : ι) (label : Row) (Z : Set X) (seen : Z ⊆ L.obs i)
-    (src : κ → ι) (ξ : κ → StrongDual ℝ X) (offset : κ → ℝ) (C : ℝ) (hC : 0 ≤ C)
+    (paid : CorrectionSourceObservation L.atlas B N) (i : «ι») (label : Row) (Z : Set X) (seen : Z ⊆ L.obs i)
+    (src : κ → «ι») (ξ : κ → StrongDual ℝ X) (offset : κ → ℝ) (C : ℝ) (hC : 0 ≤ C)
     (cov : ∀ l ∈ label.support, ‖ξ l‖ ≤ C)
     (active : ∀ x ∈ Z, ∀ l ∈ label.support, src l ∈ L.atlas.part.fintsupport ((L.chart i).symm x))
     (material : ∀ x ∈ Z, ∀ l ∈ label.support, L.phase i l =ᶠ[𝓝 x]
@@ -251,35 +267,39 @@ theorem materialWord_affine_phase_prices (L : Site) (B : TransferBlock) (N : ℕ
 /-- A specified old chart field may be locally affine on its own smooth
 material domain. The canonical global extension has the same germ, so the
 blocks use the actual extended material phase on all original samples. -/
-theorem materialWord_extended_affine_germs (L : Site) (D : κ → LocalMaterialPhase n M) (wavelength : κ → ℝ)
-    (i : ι) (label : Row) (Z : Set X) (seen : Z ⊆ (L.chart i).target) (src : κ → ι)
+theorem materialWord_extended_affine_germs (L : Site) («D» : κ → LocalMaterialPhase n M) (wavelength : κ → ℝ)
+    (i : «ι») (label : Row) (Z : Set X) (seen : Z ⊆ (L.chart i).target) (src : κ → «ι»)
     (ξ : κ → StrongDual ℝ X) (offset : κ → ℝ)
-    (chart : ∀ l ∈ label.support, (D l).chart = L.chart (src l))
-    (affine : ∀ l ∈ label.support, EqOn (D l).phase (fun z ↦ ξ l z+offset l) (D l).domain)
-    (measured : ∀ x ∈ Z, ∀ l ∈ label.support, (L.chart i).symm x ∈ (D l).chart.source ∧
-      (D l).chart ((L.chart i).symm x) ∈ (D l).body) :
-    let L' := mixedSiteWithLocalMaterialPhases L D wavelength
+    (chart : ∀ l ∈ label.support, («D» l).chart = L.chart (src l))
+    (affine : ∀ l ∈ label.support, EqOn («D» l).phase (fun z ↦ ξ l z+offset l) («D» l).domain)
+    (measured : ∀ x ∈ Z, ∀ l ∈ label.support, (L.chart i).symm x ∈ («D» l).chart.source ∧
+      («D» l).chart ((L.chart i).symm x) ∈ («D» l).body) :
+    let L' := mixedSiteWithLocalMaterialPhases L «D» wavelength
     ∀ x ∈ Z, ∀ l ∈ label.support, L'.phase i l =ᶠ[𝓝 x]
       materialAffinePhase L'.atlas L'.center L'.scale (src l) (ξ l) (offset l) ∘ ((L'.chart i).symm : X → M) := by
   intro L' x hx l hl
   have hit := measured x hx l hl
-  have value := mixedSiteWithLocalMaterialPhases_native_germ L D wavelength i l (seen hx) hit.1 hit.2
-  have path : ContinuousAt ((D l).chart ∘ ((L.chart i).symm : X → M)) x :=
-    ((D l).chart.continuousOn.continuousAt ((D l).chart.open_source.mem_nhds hit.1)).comp x
+  have value := mixedSiteWithLocalMaterialPhases_native_germ L «D» wavelength i l (seen hx) hit.1 hit.2
+  have path : ContinuousAt ((«D» l).chart ∘ ((L.chart i).symm : X → M)) x :=
+    ((«D» l).chart.continuousOn.continuousAt ((«D» l).chart.open_source.mem_nhds hit.1)).comp
       ((L.chart i).symm.continuousOn.continuousAt ((L.chart i).open_target.mem_nhds (seen hx)))
   have id := ((affine l hl).eventuallyEq_of_mem
-    ((D l).openDomain.mem_nhds ((D l).bodyIn hit.2))).comp_tendsto path.tendsto
+    ((«D» l).openDomain.mem_nhds ((«D» l).bodyIn hit.2))).comp_tendsto path.tendsto
   apply value.symm.trans
-  simpa only [materialAffinePhase,chart l hl,comp_apply] using id
+  have hch := chart l hl
+  change (fun y ↦ («D» l).phase ((«D» l).chart ((L.chart i).symm y))) =ᶠ[𝓝 x]
+    (fun y ↦ ξ l (L.chart (src l) ((L.chart i).symm y)) + offset l)
+  rw [← hch]
+  exact id
 
 /-- Pulling the global extension into the actual chart provides smoothness
 on its whole target. The sampled transition prices can therefore be used
 without differentiating a zero extension across an unbuffered boundary. -/
-theorem materialWord_extended_phase_smooth (L : Site) (D : κ → LocalMaterialPhase n M)
-    (wavelength : κ → ℝ) (i : ι) (l : κ) :
-    ContDiffOn ℝ ∞ ((mixedSiteWithLocalMaterialPhases L D wavelength).phase i l) (L.chart i).target := by
+theorem materialWord_extended_phase_smooth (L : Site) («D» : κ → LocalMaterialPhase n M)
+    (wavelength : κ → ℝ) (i : «ι») (l : κ) :
+    ContDiffOn ℝ ∞ ((mixedSiteWithLocalMaterialPhases L «D» wavelength).phase i l) (L.chart i).target := by
   intro x hx
-  exact (((extendMaterialPhase (D l)).smooth _).comp x
+  exact (((extendMaterialPhase («D» l)).smooth _).comp x
     (contMDiffAt_symm_of_mem_maximalAtlas (nativeChart_mem_maximalAtlas (L.atlas.smoothChart i) (L.center i) L.scale)
       hx)).contDiffAt.contDiffWithinAt
 
@@ -307,7 +327,7 @@ theorem exists_prepaid_material_inverseRates {A : Type*} [Fintype A] (menu : A �
   classical
   let total := fun (v : MixedInverseRates → ℝ≥0) ↦ ∑ i, v (menu i)
   have pays (v : MixedInverseRates → ℝ≥0) (i : A) : v (menu i) ≤ total v :=
-    Finset.single_le_sum (fun k _ ↦ zero_le (v (menu k))) (Finset.mem_univ i)
+    Finset.single_le_sum (f := fun k ↦ v (menu k)) (fun k _ ↦ bot_le) (Finset.mem_univ i)
   let den := 1+∑ i, ((menu i).immersion:ℝ)⁻¹
   have hd : 0 < den := add_pos_of_pos_of_nonneg zero_lt_one
     (Finset.sum_nonneg fun i _ ↦ (inv_pos.mpr (menu i).immersion.property).le)
@@ -325,14 +345,14 @@ theorem exists_prepaid_material_inverseRates {A : Type*} [Fintype A] (menu : A �
     mul_le_mul_of_nonneg_left lower (menu i).immersion.property.le
 
 section Grid
-variable [Fintype ι] [T2Space M] [DecidableEq κ]
+variable [Fintype «ι»] [T2Space M] [DecidableEq κ]
 variable {Cut : Type*} [Fintype Cut]
 
 /-- A material patch specifies a physical window and its actual kernel chart.
 The frame, strength, coordinate center and carrier band can depend on the
 cell and the integer word. No row operator or phase array is a separate
 patch field. -/
-structure MaterialWordPatch (L : Site) (j : S ≃ₗ[ℝ] SymmetricSquare X) (i : ι)
+structure MaterialWordPatch (L : Site) (j : S ≃ₗ[ℝ] SymmetricSquare X) (i : «ι»)
     (F : Type*) [NormedAddCommGroup F] [NormedSpace ℝ F] (q : ℕ) where
   exponent : ℝ
   determinant : ℝ
@@ -344,7 +364,7 @@ structure MaterialWordPatch (L : Site) (j : S ≃ₗ[ℝ] SymmetricSquare X) (i 
   center : X
   kernel : KernelAtlasChart (physicalMaterialShapeRow j L.slope (L.G ∘ ((L.chart i).symm : X → M)) frame strength) F center
 
-def MaterialWordPatch.cell {L : Site} {j : S ≃ₗ[ℝ] SymmetricSquare X} {i : ι}
+def MaterialWordPatch.cell {L : Site} {j : S ≃ₗ[ℝ] SymmetricSquare X} {i : «ι»}
     (P : MaterialWordPatch L j i F q) (label : Row) (O : Set X) : Word :=
   L.materialWord j i label P.exponent P.determinant O P.samples P.body P.frame P.strength P.center P.kernel
 
@@ -352,12 +372,12 @@ def MaterialWordPatch.cell {L : Site} {j : S ≃ₗ[ℝ] SymmetricSquare X} {i :
 original samples. The geometry is supplied by the physical comparison on
 the domain of the fixed patch. The measured determinant is the actual
 minor of the site phases for the present integer label. -/
-def MaterialWordPatch.Measured {L : Site} {j : S ≃ₗ[ℝ] SymmetricSquare X} {i : ι}
+def MaterialWordPatch.Measured {L : Site} {j : S ≃ₗ[ℝ] SymmetricSquare X} {i : «ι»}
     (P : MaterialWordPatch L j i F q) (β : Module.Basis J ℝ (StrongDual ℝ X)) (u : Module.Basis J ℝ F)
     (R : MixedInverseRates) (N : ℕ) (label : Row) : Prop :=
   let w := L.amplitude^P.exponent
   let ell := Real.sqrt w
-  let D := P.cell label P.domain
+  let «D» := P.cell label P.domain
   IsOpen P.domain ∧ P.samples ⊆ P.domain ∧ IsCompact P.body ∧ P.body ⊆ P.samples ∧
   0 < P.determinant ∧ P.determinant ≤ 1 ∧ P.samples ⊆ (L.chart i).target ∧ P.samples ⊆ P.kernel.domain ∧
   (∀ l ∈ label.support, ContDiffOn ℝ ∞ (L.phase i l) P.domain) ∧
@@ -367,10 +387,10 @@ def MaterialWordPatch.Measured {L : Site} {j : S ≃ₗ[ℝ] SymmetricSquare X} 
     ell^k*‖iteratedFDeriv ℝ (k+1) (L.phase i l) x‖ ≤ (R.phaseJet:ℝ)*P.determinant) ∧
   PhysicalSourceRowGeometry j L.slope (L.G ∘ ((L.chart i).symm : X → M)) P.frame P.strength P.domain P.samples ell
     (P.determinant/2) N R.immersion R.position (2*(R.shapeJet:ℝ)) R.rightInverse R.frame R.strength ∧
-  (∀ x ∈ P.samples, P.determinant ≤ D.kernelDet j β u w x) ∧
+  (∀ x ∈ P.samples, P.determinant ≤ «D».kernelDet j β u w x) ∧
   ∀ x ∈ P.samples, ∀ l, ‖P.kernel.inclusion x (u l)‖ ≤ R.kernel
 
-theorem MaterialWordPatch.Measured.enlarge {L : Site} {j : S ≃ₗ[ℝ] SymmetricSquare X} {i : ι}
+theorem MaterialWordPatch.Measured.enlarge {L : Site} {j : S ≃ₗ[ℝ] SymmetricSquare X} {i : «ι»}
     {P : MaterialWordPatch L j i F q} {β : Module.Basis J ℝ (StrongDual ℝ X)} {u : Module.Basis J ℝ F}
     {R T : MixedInverseRates} {N : ℕ} {label : Row} (measured : P.Measured β u R N label) (paid : R.PaidBy T) :
     P.Measured β u T N label := by
@@ -388,7 +408,7 @@ theorem MaterialWordPatch.Measured.enlarge {L : Site} {j : S ≃ₗ[ℝ] Symmetr
     frameJets := fun k hk x hx ↦ ⟨((geo.frameJets k hk x hx).1.trans paid.frame),
       ((geo.frameJets k hk x hx).2.trans paid.strength)⟩}
 
-theorem MaterialWordPatch.Measured.unitBlank {L : Site} {j : S ≃ₗ[ℝ] SymmetricSquare X} {i : ι}
+theorem MaterialWordPatch.Measured.unitBlank {L : Site} {j : S ≃ₗ[ℝ] SymmetricSquare X} {i : «ι»}
     {P : MaterialWordPatch L j i F q} {β : Module.Basis J ℝ (StrongDual ℝ X)} {u : Module.Basis J ℝ F}
     {R : MixedInverseRates} {N : ℕ} {label : Row} (h : P.Measured β u R N label)
     (mass : (∑ l ∈ label.support, |(label l : ℝ)|) ≤ 4) :
@@ -404,7 +424,7 @@ original folded support. For labels outside the selected finite set no
 numerical assumption is imposed and the original patch domain suffices. -/
 theorem exists_materialGrid_unitBlanks (L : Site) (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (β : Module.Basis J ℝ (StrongDual ℝ X)) (u : Module.Basis J ℝ F) (R : MixedInverseRates) (N : ℕ)
-    (origin : Cut → ι) (P : Cut → Finset κ) (active : Cut → Set X)
+    (origin : Cut → «ι») (P : Cut → Finset κ) (active : Cut → Set X)
     (U V W : MixedPhysicalWeight κ n M) (stage : Fin 3)
     (patch : ∀ c : Cut, Row → MaterialWordPatch L j (origin c) F q) :
     let f := fun c ↦ L.forcing U V W stage (origin c)
@@ -439,28 +459,29 @@ theorem exists_materialGrid_unitBlanks (L : Site) (j : S ≃ₗ[ℝ] SymmetricSq
     have b := (get c m hit).choose_spec.choose_spec
     change R.buffered.words j β u ({((patch c m).cell m (domain c m)).blank with seed := 1} : Word)
       (L.chart (origin c)) L.G L.slope L.amplitude N
-    simpa only [domain,dif_pos hit] using b.2.2.2.2.2
+    rw [show domain c m = (get c m hit).choose from dif_pos hit]
+    exact b.2.2.2.2.2
 
 /-- Replace the unit slots and their unit price by the covectors built from
 the actual three lower weights. The new word retains the geometric chart,
 the halved determinant, the original stress row and the two material
 coordinates of each carrier. -/
-theorem MaterialWordPatch.Measured.prepaid_folded {L : Site} {j : S ≃ₗ[ℝ] SymmetricSquare X} {i : ι}
+theorem MaterialWordPatch.Measured.prepaid_folded {L : Site} {j : S ≃ₗ[ℝ] SymmetricSquare X} {i : «ι»}
     {P : MaterialWordPatch L j i F q} {β : Module.Basis J ℝ (StrongDual ℝ X)} {u : Module.Basis J ℝ F}
     {R : MixedInverseRates} {N : ℕ} {label : Row} (measured : P.Measured β u R N label)
     (mass : (∑ l ∈ label.support, |(label l : ℝ)|) ≤ 4) :
     ∃ (O : Set X) (δ : ℝ), IsOpen O ∧ P.samples ⊆ O ∧ 0 < δ ∧ thickening δ P.body ⊆ O ∧
-      let D := P.cell label O
+      let «D» := P.cell label O
       ∀ (U V W : MixedPhysicalWeight κ n M) (stage : Fin 3) (mask : X → ℝ)
         (cut primary second third : ForcingSeedRate) (τ : ℝ), 0 ≤ τ →
         (∀ y ∈ O, y ∉ P.body → mask y = 0) → L.amplitude^P.exponent ≤ 1 →
-        (∀ z ∈ P.samples, MixedCellPointTables D L U V W stage N mask cut primary second third τ z) →
-        R.buffered.words j β u (D.prepaidMaterialCell j L U V W stage mask N cut primary second third τ)
+        (∀ z ∈ P.samples, MixedCellPointTables «D» L U V W stage N mask cut primary second third τ z) →
+        R.buffered.words j β u («D».prepaidMaterialCell j L U V W stage mask N cut primary second third τ)
           (L.chart i) L.G L.slope L.amplitude N := by
   obtain ⟨O,δ,op,sample,_,hd,pad,raw⟩ := measured.unitBlank mass
   refine ⟨O,δ,op,sample,hd,pad,?_⟩
-  intro D U V W stage mask cut primary second third τ hτ off width table
-  exact D.prepaidMaterialCell_geometry j β u L R.buffered U V W stage N mask cut primary second third τ hτ raw off width table
+  intro «D» U V W stage mask cut primary second third τ hτ off width table
+  exact «D».prepaidMaterialCell_geometry j β u L R.buffered U V W stage N mask cut primary second third τ hτ raw off width table
 
 end Grid
 end CriticalEmbedding.Convergence

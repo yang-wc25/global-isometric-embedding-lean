@@ -66,7 +66,7 @@ variable {E H M N Deletion Site I X R : Type*}
     {live : ∀ d, Fin (count d) ↪ N} {active : Deletion → Finset Site}
     {name : Site → Finset (Fin (2*(n/2)))}
 
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+private local instance msiSubBilinAddCommGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
 /-- The original ordinary, singleton and same-color pair rows supply
@@ -93,7 +93,7 @@ theorem measured_material_stress_inertia
   have hq : (q : PencilStressCoordinates n)≠0 := by
     intro hz
     have hq0 : q=0 := Subtype.ext hz
-    have ht0 : (τ : W)=0 := by rw [← he,hq0,map_zero]
+    have ht0 : (τ : W)=0 := by rw [← he,hq0]; exact Subtype.ext (LinearMap.map_zero (pencilStressReading basis))
     exact hτ (Subtype.ext ht0)
   let Q := (pencilStressReading basis (q : PencilStressCoordinates n)).toQuadraticMap
   have hQne : Q≠0 := pencilStressQuadratic_ne_zero basis hq
@@ -116,11 +116,15 @@ theorem measured_material_stress_inertia
       rw [map_add]
       exact (hpair i j hij hc he).vanishes q)
   rw [hQ]
+  letI : NormedAddCommGroup (E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
+  letI : NormedAddCommGroup (StrongDual ℝ (TangentSpace IM x)) := inferInstanceAs (NormedAddCommGroup (E →L[ℝ] ℝ))
+  letI : NormedSpace ℝ (StrongDual ℝ (TangentSpace IM x)) := inferInstanceAs (NormedSpace ℝ (E →L[ℝ] ℝ))
+  letI : FiniteDimensional ℝ (StrongDual ℝ (TangentSpace IM x)) := inferInstanceAs (FiniteDimensional ℝ (E →L[ℝ] ℝ))
   constructor
-  · rw [← signedInertiaIndex_comp_linearEquiv Q σ 1,signedInertiaIndex_one_eq_sigPos]
-    exact hs.1
-  · rw [← signedInertiaIndex_comp_linearEquiv Q σ (-1),signedInertiaIndex_neg_one_eq_sigNeg]
-    exact hs.2
+  · rw [← signedInertiaIndex_comp_linearEquiv Q σ 1]
+    exact (signedInertiaIndex_one_eq_sigPos Q').symm ▸ hs.1
+  · rw [← signedInertiaIndex_comp_linearEquiv Q σ (-1)]
+    exact (signedInertiaIndex_neg_one_eq_sigNeg Q').symm ▸ hs.2
 
 /-- A single elected measured patch supplies both signs for every true
 nonzero stress. The terminal inputs and the two signatures come from
