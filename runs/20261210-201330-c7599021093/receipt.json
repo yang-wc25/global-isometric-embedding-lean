@@ -1,0 +1,71 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-2-1796933610412",
+  "timestamp_utc": "2026-12-10T20:15:00Z",
+  "commit_sha": "fc4ea9dcda1ba4210034053df19821b06e0995a8",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 6,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.PhysicalMaterialPhaseCollars"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.exists_materialPhaseCollar",
+    "CriticalEmbedding.Convergence.MaterialPhaseCollar.exists_transition_prices",
+    "CriticalEmbedding.Convergence.MaterialPhaseCollar.nonempty_sharedCoordinates",
+    "CriticalEmbedding.Convergence.MaterialPhaseCollar.affine_germ",
+    "CriticalEmbedding.Convergence.MaterialPhaseCollar.affine_germs_on_ball",
+    "CriticalEmbedding.Convergence.MaterialPhaseCollar.affine_phase_tables",
+    "CriticalEmbedding.Convergence.MaterialPhaseCollar.exists_word_phase_tables",
+    "CriticalEmbedding.Convergence.FixedGaussianMaterial.collared_phase_germ",
+    "CriticalEmbedding.Convergence.FixedGaussianMaterial.collared_phase_jets",
+    "CriticalEmbedding.Convergence.FixedGaussianMaterial.collared_carrier_on_support",
+    "CriticalEmbedding.Convergence.gaussianSourcePlan_collared_observation",
+    "CriticalEmbedding.Convergence.gaussianSourcePlan_original_carrier",
+    "CriticalEmbedding.Convergence.MaterialPhaseCollar.exists_measured_grid_source",
+    "CriticalEmbedding.Convergence.PhysicalIterationStandard.collared_grid_spacing"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/PhysicalMaterialPhaseCollars.lean": {
+      "bytes": 31553,
+      "git_blob_sha": "7c1ecd21f6f3ff4919d70a84cf32f8e281676828"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.PhysicalMaterialPhaseCollars",
+      "exit_code": 1,
+      "duration_sec": 73.2,
+      "output_bytes": 1654829
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 103.47
+}
