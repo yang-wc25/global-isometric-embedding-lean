@@ -365,9 +365,93 @@ theorem MaterialKernelPatch.RawSignedProgram.installed_rows_at_core_of_jet_dista
     exact basis.linearIndependent.map' _ (LinearMap.ker_eq_bot.mpr (leftAt W₁ C₁ u).subtype_injective)
   have left_in (i) : left i∈leftAt W₁ C₁ u := (basis_at i) ▸ (basis i).property
   let T := plane⊓(originalMaterialPivot pivot).read.ker
-  obtain ⟨dim,sgn,right_null,left_null,ind_r,ind_l,norm⟩ :=
-    original_mixed_group_geometry W₁ C₁ j shape change move (fun a' c' Q => pair Q a' c')
-      square T u normal rank τ₁ sign signed right right_in (L.rightPair_independent w hreg group) left left_in li_left
+  have rightIff (v : Cov) :
+      change v ∈ (CriticalEmbedding.Phase1.mixedStressPencil j shape (change u)).ker ↔
+        v ∈ SignedPencilScratch.rightAt W₁ C₁ u := by
+    constructor
+    · intro member
+      change SignedPencilScratch.pencilAt W₁ C₁ u v = 0
+      apply LinearMap.ext
+      intro Q
+      have vanishes := DFunLike.congr_fun
+        (show CriticalEmbedding.Phase1.mixedStressPencil j shape (change u) (change v) = 0 from member) (move Q)
+      change CriticalEmbedding.Phase1.mixedStressCovector j (change u) (change v) (move Q).val = 0 at vanishes
+      exact (pair Q u v).trans vanishes
+    · intro member
+      change CriticalEmbedding.Phase1.mixedStressPencil j shape (change u) (change v) = 0
+      apply ContinuousLinearMap.ext
+      intro Q
+      obtain ⟨Q, rfl⟩ := move.surjective Q
+      change CriticalEmbedding.Phase1.mixedStressCovector j (change u) (change v) (move Q).val = 0
+      rw [← pair Q u v]
+      exact DFunLike.congr_fun (show SignedPencilScratch.pencilAt W₁ C₁ u v = 0 from member) Q
+  let rightEquiv : SignedPencilScratch.rightAt W₁ C₁ u ≃ₗ[ℝ]
+      (CriticalEmbedding.Phase1.mixedStressPencil j shape (change u)).ker :=
+    { toFun := fun v => ⟨change v, (rightIff v).mpr v.property⟩
+      invFun := fun v => ⟨change.symm v, (rightIff (change.symm v)).mp
+        (by simpa only [change.apply_symm_apply] using v.property)⟩
+      left_inv := fun v => Subtype.ext (change.symm_apply_apply v)
+      right_inv := fun v => Subtype.ext (change.apply_symm_apply v)
+      map_add' := fun v w => Subtype.ext (change.map_add v w)
+      map_smul' := fun t v => Subtype.ext (change.map_smul t v) }
+  have dim := rightEquiv.symm.finrank_eq.trans rank
+  have sgn : 0 < sign * CriticalEmbedding.Phase1.mixedStressCovector j (change u) (change u) (move τ₁).val := by
+    rw [← pair τ₁ u u]
+    exact signed
+  have right_null (i : Fin 2) :
+      CriticalEmbedding.Phase1.mixedStressPencil j shape (change u) (change (right i)) = 0 :=
+    (rightIff (right i)).mpr (right_in i)
+  have left_null (i : Fin 96) : (move (left i)).val ∈ shape.ker ∧
+      ∀ v, CriticalEmbedding.Phase1.mixedStressCovector j (change u) v (move (left i)).val = 0 := by
+    refine ⟨(move (left i)).property, ?_⟩
+    intro v
+    obtain ⟨v, rfl⟩ := change.surjective v
+    rw [← pair (left i) u v]
+    exact DFunLike.congr_fun
+      (show (SignedPencilScratch.kernelForm W₁ C₁).flip u (left i) = 0 from left_in i) v
+  have ind_r : LinearIndependent ℝ (fun i => change (right i)) :=
+    (L.rightPair_independent w hreg group).map' change.toLinearMap (LinearMap.ker_eq_bot.mpr change.injective)
+  let ambientLeft := shape.ker.subtype.comp move.toLinearMap
+  have ind_l : LinearIndependent ℝ (fun i => (move (left i)).val) :=
+    li_left.map' ambientLeft (LinearMap.ker_eq_bot.mpr (shape.ker.subtype_injective.comp move.injective))
+  let oldOp := originalDirectionOperator W₁ C₁
+  let mixedOp := CriticalEmbedding.NewBatch01.mixedStressRieszPencil j shape
+  let changeC := change.toContinuousLinearEquiv
+  let outEquiv := originalMixedOutputEquiv W₁ C₁ shape move
+  have conjugate (a d' : Cov) :
+      mixedOp (change a) (change d') = outEquiv (oldOp a d') := by
+    apply (InnerProductSpace.toDual ℝ shape.ker).injective
+    apply ContinuousLinearMap.ext
+    intro Q
+    calc
+      (InnerProductSpace.toDual ℝ shape.ker) (mixedOp (change a) (change d')) Q =
+          CriticalEmbedding.Phase1.mixedStressCovector j (change a) (change d') Q.val := by
+        change (InnerProductSpace.toDual ℝ shape.ker)
+          ((InnerProductSpace.toDual ℝ shape.ker).symm
+            (CriticalEmbedding.Phase1.mixedStressPencil j shape (change a) (change d'))) Q = _
+        rw [(InnerProductSpace.toDual ℝ shape.ker).apply_symm_apply] <;> rfl
+      _ = SignedPencilScratch.pencilAt W₁ C₁ a d' (move.symm Q) := by
+        simpa only [move.apply_symm_apply] using (pair (move.symm Q) a d').symm
+      _ = (InnerProductSpace.toDual ℝ shape.ker) (outEquiv (oldOp a d')) Q := by
+        dsimp only [outEquiv, oldOp]
+        rw [originalMixedOutputEquiv_dual, originalDirectionOperator_apply]
+        let encode := cubicKernelCoordinatesEquiv (Module.Dual ℝ C₁.ker)
+        change SignedPencilScratch.pencilAt W₁ C₁ a d' (move.symm Q) =
+          encode.symm (encode (SignedPencilScratch.pencilAt W₁ C₁ a d')) (move.symm Q)
+        rw [encode.symm_apply_apply]
+  have onT : Function.Surjective ((rankQNormalBlock (mixedOp (change u))).comp
+      (mixedOp.comp (changeC.toContinuousLinearMap.comp T.subtypeL))) := by
+    apply angular_normal_of_conjugacy (oldOp u) (mixedOp (change u)) (oldOp.comp T.subtypeL)
+      (mixedOp.comp (changeC.toContinuousLinearMap.comp T.subtypeL)) changeC outEquiv
+    · intro v
+      exact conjugate u v
+    · intro p v
+      exact conjugate (p : Cov) v
+    · exact (original_schur_normal_onto_iff W₁ C₁ square T u).mpr normal
+  have norm : Function.Surjective ((rankQNormalBlock (mixedOp (change u))).comp mixedOp) := by
+    intro Q
+    obtain ⟨p, hp⟩ := onT Q
+    exact ⟨change (p : Cov), hp⟩
   rw [same] at sgn
   let left₁ (i : Fin 96) := (move (left i)).val
   have tensor_eq (i : Fin 96) : left₁ i=originalChartTensorEquiv j chart
