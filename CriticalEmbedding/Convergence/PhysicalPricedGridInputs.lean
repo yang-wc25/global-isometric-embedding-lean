@@ -34,8 +34,9 @@ set_option synthInstance.maxHeartbeats 100000
 partition at the actual receiving source orders. Their h-loss is zero. -/
 def NativeGridSeedCosts.withPhysicalMasks (K : NativeGridSeedCosts) (A : BufferedScalarAtlas «ι» n M)
     (r m : ℕ) : NativeGridSeedCosts :=
-  {K with mask := fun i ↦ ForcingSeedRate.fixed
-    (carrierObservationCutoffPrice A (quarticFeedbackSourceOrder m (nativeGridFeedbackDepth n r) i))}
+  { K with
+    mask := fun i ↦ ForcingSeedRate.fixed
+      (carrierObservationCutoffPrice A (quarticFeedbackSourceOrder m (nativeGridFeedbackDepth n r) i)) }
 
 /-- Fixed determinant buffering, observed-coordinate tariffs and physical
 cardinal masks are installed before the parameter selection reads K. -/
@@ -262,6 +263,7 @@ local notation "feesᵖ" => mixedUnitFees (κ := κ) («ι» := «ι») (q := q)
 local notation "paletteᵖ" => (fun a : Iᵖ ↦ fourierCellPrimaryPalette Lᵖ U cover a.val.1 (searchᵖ a))
 local notation "selectedᵖ" => (fun a : Iᵖ ↦ selectedReturnWordSet (paletteᵖ a) (i.val+2) (bodyᵖ a) ((Lᵖ).forcing U V Z i a.val.1))
 
+set_option maxHeartbeats 2800000 in
 /-- Select the material grid before asking for its two genuine mean
 errors. Then construct the full stage with the previously constructed
 primary and returned-weight windows. The selected cut/label pairs keep
@@ -318,7 +320,9 @@ theorem exists_priced_material_grid_stage_with_mean
   let cell := mixedGridCell labels
   let «D» := mixedGridWord Lᵖ labels G.origin G.geometry
   let mask := fun (a : Fin count) ↦ G.partition (cell a) ∘ (((Lᵖ).chart («D» a).source).symm : X → M)
-  have selectedEq : labels = selectedᵖ := by simp only [labels,paletteEq,windowEq,originEq]
+  have selectedEq : labels = selectedᵖ := by
+    dsimp only [labels]
+    rw [paletteEq, windowEq, originEq]
   have facts : ∀ a : Fin count,
       let t := cell a
       let l := mixedGridLabel labels a
@@ -330,7 +334,9 @@ theorem exists_priced_material_grid_stage_with_mean
       (∃ δ : ℝ, 0 < δ ∧ Metric.thickening δ («D» a).outerBody ⊆ («D» a).domain) ∧
       (Rᵖ i).words j β basis ({(«D» a).blank with seed := 1} : Word)
         ((Lᵖ).chart («D» a).source) (Lᵖ).G (Lᵖ).slope (Lᵖ).amplitude Nᵖ := by
-    simpa only [cell,«D»,mask,count,selectedEq] using! raw
+    dsimp only [cell, «D», mask, count]
+    rw [selectedEq]
+    exact raw
   have blank (a : Fin count) := (facts a).2.2.2.2.2.2.2.2.2
   have isKind (a : Fin count) :
       («D» a).exponent = blockExponent r ∨ («D» a).exponent = blockExponent r+2*(Pᵖ).β := by
@@ -624,7 +630,10 @@ theorem sampledPrimary_priced_grid_window_at_material_width (cover : MixedPrimar
   let chart := sampledPrimaryMaterialChartBudget site.atlas site.window site.closed site.inside order
   have chartBound : returnedVelocityChartPrice
       (site.atlas.returnedVelocityTransition site.window site.closed site.inside N) N ≤ chart :=
-    Finset.single_le_sum (fun _ _ ↦ zero_le _) (Finset.mem_range.2 (Nat.lt_succ_of_le grade))
+    Finset.single_le_sum
+      (f := fun k ↦ returnedVelocityChartPrice
+        (site.atlas.returnedVelocityTransition site.window site.closed site.inside k) k)
+      (fun _ _ ↦ zero_le) (Finset.mem_range.2 (Nat.lt_succ_of_le grade))
   have y0 : 0 ≤ y := by
     rcases band with h | h
     · simpa only [h] using (blockExponent_pos r).le
@@ -670,7 +679,10 @@ theorem sampledPrimary_priced_grid_window_at_fine_band
   let chart := sampledPrimaryMaterialChartBudget site.atlas site.window site.closed site.inside order
   have chartBound : returnedVelocityChartPrice
       (site.atlas.returnedVelocityTransition site.window site.closed site.inside N) N ≤ chart :=
-    Finset.single_le_sum (fun _ _ ↦ zero_le _) (Finset.mem_range.2 (Nat.lt_succ_of_le grade))
+    Finset.single_le_sum
+      (f := fun k ↦ returnedVelocityChartPrice
+        (site.atlas.returnedVelocityTransition site.window site.closed site.inside k) k)
+      (fun _ _ ↦ zero_le) (Finset.mem_range.2 (Nat.lt_succ_of_le grade))
   have massCap (k : Fin cells.count) : Real.sqrt (cells.weight law k)*Real.sqrt (intensity (pick k)) ≤ (mass*mark:ℝ≥0) :=
     sampledPrimary_mass_bound cells law pick intensity k mass mark lawCap (markCap k)
   exact sampledPrimary_observed_velocity_at_fine_band cells law pick G intensity waves site phase wave cost cover
@@ -712,9 +724,9 @@ theorem sampledPrimary_fine_grid_point_tables (stage : Fin 3)
     (N := N) (grade := grade) (a := «D».source) (z := z) (hz := seen)
   apply «D».observedGridPointTable Lₛ o b cell N small fit opened inside z here body
     Uₛ V W stage ((nativeBook).2 0) ((nativeBook).2 1) ((nativeBook).2 2) τ
-  · simpa only [fine] using primary
-  · simpa only [fine] using second
-  · simpa only [fine] using third
+  · simpa only [fine] using! primary
+  · simpa only [fine] using! second
+  · simpa only [fine] using! third
 
 end FineBand
 end Sampled
