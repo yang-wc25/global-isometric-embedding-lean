@@ -13,7 +13,7 @@ open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Paper Global
 open scoped BigOperators ContDiff Topology NNReal
 namespace CriticalEmbedding.Convergence
 open Endpoint Installation Correction.Phase1 Smoothing
-variable {ι M : Type*} {n : ℕ}
+variable {«ι» M : Type*} {n : ℕ}
 local notation "X" => E n
 local notation "IM" => 𝓘(ℝ,E n)
 set_option maxHeartbeats 1000000
@@ -131,18 +131,18 @@ theorem exists_gridCardinalCube_prices (n N : ℕ) :
 
 section Physical
 variable [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M]
-  [Fintype ι] [DecidableEq ι]
-variable (A : BufferedScalarAtlas ι n M) (baseOrigin : ι → X) (s : {t : ℝ // 0 < t})
-  (o : ι → X) (b : {t : ℝ // 0 < t})
+  [Fintype «ι»] [DecidableEq «ι»]
+variable (A : BufferedScalarAtlas «ι» n M) (baseOrigin : «ι» → X) (s : {t : ℝ // 0 < t})
+  (o : «ι» → X) (b : {t : ℝ // 0 < t})
 local notation "eᵢ" => A.nativeCharts baseOrigin s
 local notation "a₀" => (fun i ↦ nativeChart (eᵢ i) (o i) b)
 
 /-- One real mask, with the original fixed atlas part as its first
 factor. Here b is the grid spacing in the native coordinates at s. -/
-def physicalGridMask (p : ι) (m : Fin n → ℤ) (x : M) : ℝ :=
+def physicalGridMask (p : «ι») (m : Fin n → ℤ) (x : M) : ℝ :=
   A.part p x * gridCardinalCube (nativeChart (eᵢ p) (nativeGridCenter (o p) b m) b x)
 
-theorem physicalGridMask_eq (p : ι) (m : Fin n → ℤ) (x : M) :
+theorem physicalGridMask_eq (p : «ι») (m : Fin n → ℤ) (x : M) :
     physicalGridMask A baseOrigin s o b p m x =
       A.part p x*gridCardinalCube (a₀ p x-gridIndexVector m) := by
   unfold physicalGridMask
@@ -150,7 +150,7 @@ theorem physicalGridMask_eq (p : ι) (m : Fin n → ℤ) (x : M) :
   ext j
   exact nativeGridChart_coord _ _ _ _ _ _
 
-theorem physicalGridMask_smooth (p : ι) (m : Fin n → ℤ) :
+theorem physicalGridMask_smooth (p : «ι») (m : Fin n → ℤ) :
     ContMDiff IM 𝓘(ℝ,ℝ) ∞ (physicalGridMask A baseOrigin s o b p m) := by
   apply A.part.contMDiff_smul
   intro x hx
@@ -158,13 +158,13 @@ theorem physicalGridMask_smooth (p : ι) (m : Fin n → ℤ) :
   exact contMDiffAt_of_mem_maximalAtlas (nativeChart_mem_maximalAtlas
     (nativeChart_mem_maximalAtlas (A.smoothChart p) _ _) _ _) (A.subordinate p hx)
 
-theorem physicalGridMask_tsupport (p : ι) (m : Fin n → ℤ) :
+theorem physicalGridMask_tsupport (p : «ι») (m : Fin n → ℤ) :
     tsupport (physicalGridMask A baseOrigin s o b p m) ⊆ tsupport (A.part p) := by
   apply closure_mono
   intro x hx hz
   exact hx (by simp [physicalGridMask,hz])
 
-theorem physicalGridMask_window (p : ι) (m : Fin n → ℤ) :
+theorem physicalGridMask_window (p : «ι») (m : Fin n → ℤ) :
     tsupport (physicalGridMask A baseOrigin s o b p m) ⊆
       nativeGridWindow (eᵢ p) (eᵢ p).source (o p) b m := by
   intro x hx
@@ -176,9 +176,9 @@ theorem physicalGridMask_window (p : ι) (m : Fin n → ℤ) :
   have h : (3/4:ℝ) < |e x j| := by change 1 ≤ |e x j| at bad; linarith
   have cont : ContinuousAt (fun y ↦ |e y j|) x :=
     ((PiLp.continuous_apply 2 (fun _ : Fin n ↦ ℝ) j).continuousAt.comp (e.continuousAt inside)).abs
-  have near : ∀ᶠ y in 𝓝 x, (3/4:ℝ) < |e y j| := cont (Ioi_mem_nhds h)
+  have «near» : ∀ᶠ y in 𝓝 x, (3/4:ℝ) < |e y j| := cont (Ioi_mem_nhds h)
   apply (notMem_tsupport_iff_eventuallyEq.mpr ?_) hx
-  filter_upwards [near] with y hy
+  filter_upwards [«near»] with y hy
   have zero : gridCardinalCube (e y) = 0 := Finset.prod_eq_zero (Finset.mem_univ j) (gridCardinalLine_off hy.le)
   exact mul_eq_zero.mpr (Or.inr zero)
 
@@ -188,7 +188,7 @@ constants are independent of its size. -/
 theorem exists_gridStencil_truncation [CompactSpace M] :
     ∃ box : Finset (Fin n → ℤ), ∀ p x, x ∈ tsupport (A.part p) → gridCardinalStencil (a₀ p x) ⊆ box := by
   classical
-  have bounded (p : ι) : ∃ R : ℝ, ∀ x ∈ tsupport (A.part p), ‖a₀ p x‖ ≤ R :=
+  have bounded (p : «ι») : ∃ R : ℝ, ∀ x ∈ tsupport (A.part p), ‖a₀ p x‖ ≤ R :=
     (isClosed_tsupport (A.part p)).isCompact.exists_bound_of_continuousOn
       ((a₀ p).continuousOn.mono (A.subordinate p))
   choose R bounds using bounded
@@ -225,20 +225,20 @@ points. Its members are exactly the fixed cardinal profile times the
 original atlas part. -/
 def physicalGridPartition (box : Finset (Fin n → ℤ))
     (enough : ∀ p x, x ∈ tsupport (A.part p) → gridCardinalStencil (a₀ p x) ⊆ box) :
-    SmoothPartitionOfUnity (Finset.univ ×ˢ box : Finset (ι × (Fin n → ℤ))) IM M univ := by
+    SmoothPartitionOfUnity (Finset.univ ×ˢ box : Finset («ι» × (Fin n → ℤ))) IM M univ := by
   classical
-  let I := (Finset.univ ×ˢ box : Finset (ι × (Fin n → ℤ)))
+  let I := (Finset.univ ×ˢ box : Finset («ι» × (Fin n → ℤ)))
   let f (a : I) : C^∞⟮IM,M;𝓘(ℝ,ℝ),ℝ⟯ :=
     ⟨physicalGridMask A baseOrigin s o b a.val.1 a.val.2,physicalGridMask_smooth A baseOrigin s o b _ _⟩
   have sum (x : M) : (∑ a : I, f a x) = 1 := by
-    have one (p : ι) : ∑ m ∈ box,physicalGridMask A baseOrigin s o b p m x = A.part p x := by
+    have one (p : «ι») : ∑ m ∈ box,physicalGridMask A baseOrigin s o b p m x = A.part p x := by
       simp_rw [physicalGridMask_eq,← Finset.mul_sum]
       by_cases active : A.part p x = 0
       · rw [active,zero_mul]
       · have stencil := enough p x (subset_tsupport _ active)
         have subset := Finset.sum_subset stencil (fun m _ h ↦ gridCardinalCube_off_stencil (a₀ p x) h)
         rw [← subset,gridCardinalCube_partition,mul_one]
-    change (∑ a : I, (fun y : ι × (Fin n → ℤ) ↦ physicalGridMask A baseOrigin s o b y.1 y.2 x) a.val) = 1
+    change (∑ a : I, (fun y : «ι» × (Fin n → ℤ) ↦ physicalGridMask A baseOrigin s o b y.1 y.2 x) a.val) = 1
     rw [Finset.sum_coe_sort]
     change (∑ a ∈ Finset.univ ×ˢ box, physicalGridMask A baseOrigin s o b a.1 a.2 x) = 1
     rw [Finset.sum_product]
@@ -252,26 +252,36 @@ def physicalGridPartition (box : Finset (Fin n → ℤ))
 
 theorem physicalGridPartition_spec (box : Finset (Fin n → ℤ))
     (enough : ∀ p x, x ∈ tsupport (A.part p) → gridCardinalStencil (a₀ p x) ⊆ box) :
-    let I := (Finset.univ ×ˢ box : Finset (ι × (Fin n → ℤ)))
-    let π := physicalGridPartition A baseOrigin s o b box enough
-    (∀ a : I, ⇑(π a) = physicalGridMask A baseOrigin s o b a.val.1 a.val.2) ∧
-      π.IsSubordinate (fun a ↦ nativeGridWindow (eᵢ a.val.1) (eᵢ a.val.1).source (o a.val.1) b a.val.2) ∧
-      (∀ x, (π.fintsupport x).card ≤ Fintype.card ι*2^n) ∧ ∀ a, tsupport (π a) ⊆ tsupport (A.part a.val.1) := by
-  intro I π
-  have sub : π.IsSubordinate (fun a ↦ nativeGridWindow (eᵢ a.val.1) (eᵢ a.val.1).source (o a.val.1) b a.val.2) :=
+    let I := (Finset.univ ×ˢ box : Finset («ι» × (Fin n → ℤ)))
+    let «π» := physicalGridPartition A baseOrigin s o b box enough
+    (∀ a : I, ⇑(«π» a) = physicalGridMask A baseOrigin s o b a.val.1 a.val.2) ∧
+      «π».IsSubordinate (fun a ↦ nativeGridWindow (eᵢ a.val.1) (eᵢ a.val.1).source (o a.val.1) b a.val.2) ∧
+      (∀ x, («π».fintsupport x).card ≤ Fintype.card «ι»*2^n) ∧ ∀ a, tsupport («π» a) ⊆ tsupport (A.part a.val.1) := by
+  intro I «π»
+  have sub : «π».IsSubordinate (fun a ↦ nativeGridWindow (eᵢ a.val.1) (eᵢ a.val.1).source (o a.val.1) b a.val.2) :=
     fun a ↦ physicalGridMask_window A baseOrigin s o b _ _
-  exact ⟨fun _ ↦ rfl,sub,nativeGrid_partition_overlap eᵢ (fun i ↦ (eᵢ i).source) o b I π sub,
+  exact ⟨fun _ ↦ rfl,sub,nativeGrid_partition_overlap eᵢ (fun i ↦ (eᵢ i).source) o b I «π» sub,
     fun _ ↦ physicalGridMask_tsupport A baseOrigin s o b _ _⟩
 
 end Physical
 
 section Body
 variable [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M]
-  [Fintype ι] [DecidableEq ι] [CompactSpace M] [T2Space M]
-variable (A : BufferedScalarAtlas ι n M) (c : ι → X) (s : {t : ℝ // 0 < t})
-  (o : ι → X) (b : {t : ℝ // 0 < t}) (i : ι) (m : Fin n → ℤ)
+  [Fintype «ι»] [DecidableEq «ι»] [CompactSpace M] [T2Space M]
+variable (A : BufferedScalarAtlas «ι» n M) (c : «ι» → X) (s : {t : ℝ // 0 < t})
+  (o : «ι» → X) (b : {t : ℝ // 0 < t}) (i : «ι») (m : Fin n → ℤ)
 local notation "e₀" => A.nativeCharts c s i
 local notation "ρ₀" => physicalGridMask A c s o b i m
+set_option quotPrecheck false
+set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 100000
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+private local instance pgcjDualXNorm {n : ℕ} : NormedAddCommGroup (E n →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance pgcjDualXSpace {n : ℕ} : NormedSpace ℝ (E n →L[ℝ] ℝ) := inferInstance
+private local instance pgcjChartFormNorm {n : ℕ} : NormedAddCommGroup (ChartForm (E n)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance pgcjChartFormSpace {n : ℕ} : NormedSpace ℝ (ChartForm (E n)) := inferInstance
 
 /-- The actual compact body in native source coordinates. -/
 def physicalGridSourceBody : Set X := e₀ '' tsupport ρ₀
@@ -343,7 +353,7 @@ theorem physicalGrid_mask_samples (hs : (s:ℝ) ≤ 1) {Ω : Set X} (chart : Ω 
 end Body
 
 section Prices
-variable [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M] [Fintype ι] [DecidableEq ι]
+variable [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M] [Fintype «ι»] [DecidableEq «ι»]
 
 /-- Derivatives of the affine grid read cancel their spacing to the
 original fixed-cube derivatives, including the zeroth derivative. -/
@@ -365,10 +375,10 @@ theorem gridCardinalCube_scaled_jet (N : ℕ) (C : ℝ≥0)
 /-- One coefficient for every physical origin, native scale, grid spacing
 and lattice translate. A wavelength larger than the grid spacing pays
 the explicit Nth power of their ratio. -/
-theorem exists_physicalGridMask_prices (A : BufferedScalarAtlas ι n M) (N : ℕ) :
-    ∃ C : ℝ≥0, ∀ (c : ι → X) (s : {t : ℝ // 0 < t}), (s:ℝ) ≤ 1 →
-      ∀ (o : ι → X) (b : {t : ℝ // 0 < t}), (b:ℝ) ≤ 1 → ∀ (ell : {t : ℝ // 0 < t})
-        (i : ι) (m : Fin n → ℤ) (Ω Z : Set X), IsOpen Ω → Ω ⊆ (A.nativeCharts c s i).target →
+theorem exists_physicalGridMask_prices (A : BufferedScalarAtlas «ι» n M) (N : ℕ) :
+    ∃ C : ℝ≥0, ∀ (c : «ι» → X) (s : {t : ℝ // 0 < t}), (s:ℝ) ≤ 1 →
+      ∀ (o : «ι» → X) (b : {t : ℝ // 0 < t}), (b:ℝ) ≤ 1 → ∀ (ell : {t : ℝ // 0 < t})
+        (i : «ι») (m : Fin n → ℤ) (Ω Z : Set X), IsOpen Ω → Ω ⊆ (A.nativeCharts c s i).target →
         Z ⊆ Ω → Z ⊆ A.observationSet c s i →
       ForcingJet N ell Ω Z ((physicalGridMask A c s o b i m) ∘ ((A.nativeCharts c s i).symm : X → M))
         ((max 1 ((ell:ℝ)/(b:ℝ)))^N*(C:ℝ)) := by
@@ -421,8 +431,8 @@ theorem exists_physicalGridMask_prices (A : BufferedScalarAtlas ι n M) (N : ℕ
 end Prices
 
 section PhysicalSpacing
-variable [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M] [Fintype ι] [DecidableEq ι]
-variable {A : BufferedScalarAtlas ι n M} {c : ι → X} {s : {t : ℝ // 0 < t}} {hs : (s:ℝ) ≤ 1}
+variable [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M] [Fintype «ι»] [DecidableEq «ι»]
+variable {A : BufferedScalarAtlas «ι» n M} {c : «ι» → X} {s : {t : ℝ // 0 < t}} {hs : (s:ℝ) ≤ 1}
   {B : ℕ → TransferBlock} {metric : ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)}
   {Fstar : M → E (criticalDim n)} {σ : ℝ} {r : ℕ} {p : PhysicalIterationState (n := n) (M := M)}
 
@@ -474,11 +484,11 @@ theorem PhysicalIterationStandard.grid_spacing (std : PhysicalIterationStandard 
 /-- Preselect the true partition's coefficient and a positive amplitude cap
 before any origins, mesh or mask are supplied. The physical grid spacing
 costs zero loss coefficient, including at the highest mixed source order. -/
-theorem exists_prepaid_physicalGridCutoffs (A : BufferedScalarAtlas ι n M) (N r : ℕ) (κ : {t : ℝ // 0 < t}) :
+theorem exists_prepaid_physicalGridCutoffs (A : BufferedScalarAtlas «ι» n M) (N r : ℕ) (κ : {t : ℝ // 0 < t}) :
     ∃ C : ℝ≥0, 0 < physicalFeedbackEntryCap r (κ:ℝ)⁻¹ 1 ∧ physicalFeedbackEntryCap r (κ:ℝ)⁻¹ 1 < 1 ∧
-      ∀ (c : ι → X) (s : {t : ℝ // 0 < t}), (s:ℝ) ≤ 1 →
-      ∀ (o : ι → X) (b : {t : ℝ // 0 < t}), (b:ℝ) ≤ 1 → ∀ (ell : {t : ℝ // 0 < t}), (ell:ℝ) ≤ b →
-      ∀ (i : ι) (m : Fin n → ℤ) (Ω Z : Set X), IsOpen Ω → Ω ⊆ (A.nativeCharts c s i).target → Z ⊆ Ω →
+      ∀ (c : «ι» → X) (s : {t : ℝ // 0 < t}), (s:ℝ) ≤ 1 →
+      ∀ (o : «ι» → X) (b : {t : ℝ // 0 < t}), (b:ℝ) ≤ 1 → ∀ (ell : {t : ℝ // 0 < t}), (ell:ℝ) ≤ b →
+      ∀ (i : «ι») (m : Fin n → ℤ) (Ω Z : Set X), IsOpen Ω → Ω ⊆ (A.nativeCharts c s i).target → Z ⊆ Ω →
         Z ⊆ A.observationSet c s i → ∀ h δ τ : ℝ,
       ForcingJet N ell Ω Z ((physicalGridMask A c s o b i m) ∘ ((A.nativeCharts c s i).symm : X → M)) C ∧
         (ForcingSeedRate.fixed C).Pays h δ τ 0 (C:ℝ) := by
@@ -493,23 +503,23 @@ theorem exists_prepaid_physicalGridCutoffs (A : BufferedScalarAtlas ι n M) (N r
 end PhysicalSpacing
 
 section Elected
-variable [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M] [Fintype ι] [DecidableEq ι]
+variable [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M] [Fintype «ι»] [DecidableEq «ι»]
   [CompactSpace M] [T2Space M]
 
 /-- Elect the fixed derivative coefficient first, then the finite native
 partition for the selected spatial scale. The overlap, the compact
 source sampling set and all cutoff jets read this same partition. -/
-theorem exists_actual_prepaid_native_grid (A : BufferedScalarAtlas ι n M) (N : ℕ) :
-    ∃ C : ℝ≥0, ∀ (c : ι → X) (s : {t : ℝ // 0 < t}), (s:ℝ) ≤ 1 →
-    ∀ (o : ι → X) (b : {t : ℝ // 0 < t}), (b:ℝ) ≤ 1 →
-    ∃ I : Finset (ι × (Fin n → ℤ)), ∃ π : SmoothPartitionOfUnity I IM M univ,
+theorem exists_actual_prepaid_native_grid (A : BufferedScalarAtlas «ι» n M) (N : ℕ) :
+    ∃ C : ℝ≥0, ∀ (c : «ι» → X) (s : {t : ℝ // 0 < t}), (s:ℝ) ≤ 1 →
+    ∀ (o : «ι» → X) (b : {t : ℝ // 0 < t}), (b:ℝ) ≤ 1 →
+    ∃ I : Finset («ι» × (Fin n → ℤ)), ∃ «π» : SmoothPartitionOfUnity I IM M univ,
     let e := A.nativeCharts c s
-    π.IsSubordinate (fun a ↦ nativeGridWindow (e a.val.1) (e a.val.1).source (o a.val.1) b a.val.2) ∧
-    (∀ x, (π.fintsupport x).card ≤ Fintype.card ι*2^n) ∧ ∀ a : I,
+    «π».IsSubordinate (fun a ↦ nativeGridWindow (e a.val.1) (e a.val.1).source (o a.val.1) b a.val.2) ∧
+    (∀ x, («π».fintsupport x).card ≤ Fintype.card «ι»*2^n) ∧ ∀ a : I,
     let i := a.val.1
-    let body := e i '' tsupport (π a)
-    let mask := (π a) ∘ ((e i).symm : X → M)
-    tsupport (π a) ⊆ tsupport (A.part i) ∧ IsCompact body ∧
+    let body := e i '' tsupport («π» a)
+    let mask := («π» a) ∘ ((e i).symm : X → M)
+    tsupport («π» a) ⊆ tsupport (A.part i) ∧ IsCompact body ∧
     body ⊆ A.observationSet c s i ∧ (e i).target ∩ tsupport mask ⊆ body ∧
     ∀ (ell : {t : ℝ // 0 < t}), (ell:ℝ) ≤ b → ∀ (Ω Z : Set X), IsOpen Ω → Ω ⊆ (e i).target →
       Z ⊆ Ω → Z ⊆ A.observationSet c s i → ForcingJet N ell Ω Z mask C := by
@@ -517,10 +527,10 @@ theorem exists_actual_prepaid_native_grid (A : BufferedScalarAtlas ι n M) (N : 
   refine ⟨C,?_⟩
   intro c s hs o b hb
   obtain ⟨box,enough⟩ := exists_gridStencil_truncation A c s o b
-  let I := (Finset.univ ×ˢ box : Finset (ι × (Fin n → ℤ)))
-  let π := physicalGridPartition A c s o b box enough
+  let I := (Finset.univ ×ˢ box : Finset («ι» × (Fin n → ℤ)))
+  let «π» := physicalGridPartition A c s o b box enough
   have partition := physicalGridPartition_spec A c s o b box enough
-  refine ⟨I,π,partition.2.1,partition.2.2.1,?_⟩
+  refine ⟨I,«π»,partition.2.1,partition.2.2.1,?_⟩
   intro a i body mask
   have chosen := physicalGridSourceBody_spec A c s o b i a.val.2 hs
   have carrying := physicalGrid_mask_samples A c s o b i a.val.2 hs (Ω := (A.nativeCharts c s i).target) Subset.rfl
