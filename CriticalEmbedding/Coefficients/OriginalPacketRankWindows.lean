@@ -30,8 +30,8 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Nrm" => normalSpace (I := IM) f
 
-variable («D» : NativeInventory IM M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ)
-  (z : NativeInteger n pos Nmin) (seed : UnitReferenceSeed (E := Model) f)
+variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ)
+  (z : NativeInteger n pos Nmin) (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
@@ -235,7 +235,7 @@ private def paidProjection (i : Fin («D».beforePulse+1)) : CriticalEmbedding.E
   innerSL ℝ ((EuclideanSpace.basisFun (Fin («D».beforePulse+1)) ℝ) i)
 
 local notation "atLift" v => (extChartAt IM c x,v,pulse.val)
-local notation "chartG" => nativeIntegerHeldChart b c «D» raw z m ρ θ d ds δ C code ε
+local notation "chartG" => nativeIntegerHeldChart (I := IM) b c «D» raw z m ρ θ d ds δ C code ε
 local notation "eOld" => originalStressFrame (I := IM) b c x hx
 
 /-- All paid rows and every residual coordinate, in the actual source
@@ -248,7 +248,7 @@ def fixedAnglePacketChart (v : Angles) : StressCoord →L[ℝ] CriticalEmbedding
     | .inr (.inr i) => ∑ l,
         inner ℝ (frame ((EuclideanSpace.basisFun Rest ℝ) i))
           (seed.parameterNormal x (a l) (integerEnergyValue z.oldRows (liftAngles v) l)) •
-          (originalMaskedOptional «D» raw z sf ds x l).comp (eOld).toContinuousLinearMap
+          (originalMaskedOptional (I := IM) «D» raw z sf ds x l).comp (eOld).toContinuousLinearMap
 
 local notation "Hangle" => fixedAnglePacketChart «D» raw z seed m ρ sf θ d ds ε δ C code b
   lo hi a c x hx pulse names frame
@@ -261,7 +261,7 @@ theorem fixedAnglePacketChart_read
     let full := completePacketOperator names frame (Gop mark) (Rop a x (liftAngles v))
     ∀ j, Hangle v Q j = full (eOld Q) j := by
   intro mark full j
-  have paid (i : Fin («D».beforePulse+1)) := nativeIntegerHeldChart_original b c «D» raw z m ρ θ d ds δ C code ε
+  have paid (i : Fin («D».beforePulse+1)) := nativeIntegerHeldChart_original (I := IM) b c «D» raw z m ρ θ d ds δ C code ε
     hf hs x hx v pulse Q i
   obtain ⟨i,rfl⟩ := names.symm.surjective j
   rcases i with i | (⟨⟩ | i)
@@ -286,7 +286,7 @@ theorem fixedAnglePacketChart_smooth
   let atMark := fun v : Angles => atLift v
   have here : ContDiff ℝ ∞ atMark := contDiff_const.prodMk (contDiff_id.prodMk contDiff_const)
   have held : ContDiffOn ℝ ∞ (chartG ∘ atMark) univ :=
-    (nativeIntegerHeldChart_smooth b c «D» raw z m ρ θ d ds δ C code ε hf hd hs).comp here.contDiffOn
+    (nativeIntegerHeldChart_smooth (I := IM) b c «D» raw z m ρ θ d ds δ C code ε hf hd hs).comp here.contDiffOn
       (fun _ _ => ⟨(extChartAt IM c).map_source hx,mem_univ _⟩)
   apply contDiffOn_univ.mp
   apply stackEuclidean_smooth
@@ -423,7 +423,7 @@ local notation "graphCols" => actualGraphColumns data₁ f u height h₀ hi door
 local notation "graphValid" => actualGraphColumns_valid data₁ f u height h₀ hu hh hi door weak hw hw₁ hunit
 local notation "refMap" => graphRegisteredResidual data₁ f u height h₀ hu hh hi door weak hw
 
-variable (radii : Fin «D».beforePulse → Scale) (slopes : Fin «D».beforePulse → ℝ) (rp : Scale) (up : ℝ)
+variable (radii : Fin «D».beforePulse → FiniteInstallationFamily.Scale) (slopes : Fin «D».beforePulse → ℝ) (rp : FiniteInstallationFamily.Scale) (up : ℝ)
 local notation "states" => realize (n := n) data₁ graphCols graph₀ radii slopes rp up
 variable (gap : ∀ j ≤ «D».beforePulse, ProjectionDoor (n := n) (states j).F (states (j+1)).F)
 local notation "endState" => states («D».beforePulse+1)
@@ -459,7 +459,7 @@ theorem actualPacket_rank_on_window (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ 
     (marked : ∀ j, tsupport (d j) ⊆ interior {x | σ j x=1})
     (a : NormalCoefficientParameters n)
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _)) (b : Basis (Fin n) ℝ Model) (c : M) (center : Model)
-    (s : Scale) (y : Model) (hy : center+(s:ℝ) • y ∈ (extChartAt IM c).target) :
+    (s : FiniteInstallationFamily.Scale) (y : Model) (hy : center+(s:ℝ) • y ∈ (extChartAt IM c).target) :
     let inv : Model → M := (extChartAt IM c).symm
     let point := fun v : Model => center+(s:ℝ) • v
     let r := point y
