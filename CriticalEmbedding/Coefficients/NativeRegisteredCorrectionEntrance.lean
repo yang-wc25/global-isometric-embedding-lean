@@ -586,11 +586,11 @@ theorem registered_original_correction_entry
       PhysicalIterationState.amplitude (PhysicalIterationState.low atlas centers terminalWidth) 0
       (finiteExitCap atlas blocks analytic guard hg) guard 0 start₀ ∧
     CurrentPhysicalEllipticity g Fout ∧ (start₀).low atlas centers terminalWidth=0 ∧ ‖(start₀).low atlas centers terminalWidth‖<guard := by
-  have smooth := original_funded_terminal_map_smooth (hh := hh) (place := place) (seed := seed) (q := q) (spray := spray)
+  have finalReg : ContMDiff IM 𝓘(ℝ,Target) ∞ Fout := (original_funded_terminal_map_smooth.{_, _, 0} (hh := hh) (place := place) (seed := seed) (q := q) (spray := spray)
     (rawSmooth := rawSmooth) (core := core) (copies := copies) (width := width) (pulseWidth := pulseWidth)
     (doors := doors) (terminalWidth := terminalWidth) (atlas := atlas)
     refSmooth refImm regular ranged hsf hds hd hs solved slopePos.le unit U opened seen target (fun _ _ => charge)
-    (fun a => (base a).mainPrices) (fun a => (base a).tangentPrices) (fun a => (hist a).columnPositive)
+    (fun a => (base a).mainPrices) (fun a => (base a).tangentPrices) (fun a => (hist a).columnPositive)).2.2.2.1
   have prefixReg := original_prefix_smooth_immersions (hh := hh) (place := place) width pulseWidth doors
     refSmooth refImm regular ranged hs solved (bCount+1) le_rfl
   have sep : (table).RowSeparation H₁ :=
@@ -600,7 +600,6 @@ theorem registered_original_correction_entry
   have phases := contMDiff_pi_module_iff.mp solved.2.1
   have book := registeredMeanBook (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
     width pulseWidth doors hn hz
-  have finalReg : ContMDiff IM 𝓘(ℝ,Target) ∞ Fout := smooth.2.2.2.1
   have samples (a : «ι») (y : Model) (hy : y∈atlas.observationSet centers terminalWidth a)
       (j : ℕ) (hj : j≤grade) :
       ‖iteratedFDeriv ℝ j (chartHistoryTensor g ((terminalWidth:ℝ)*αt) Fout
