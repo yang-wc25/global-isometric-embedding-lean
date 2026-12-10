@@ -133,30 +133,58 @@ private theorem fundedRemainder_smooth {n N : ℕ} {R A Donor Copy : Type*} [Fin
     (funded_remainder_smooth (plan.scheme evt c) _ _ _ _ _ U first.1 first.2 angular (shift evt c) (step evt c))
 
 /-- Masks and accelerations enter the amplitude only. The remaining
-one-form is determined by the integer rows, the slow readings, the
+one-form is determined by the actual material phases, the
 receiving firsts and the four indicated fields of the actual plan. -/
 private theorem fundedRemainder_congr {n N : ℕ} {R A Donor Copy : Type*}
     [Fintype R] [Fintype A] [Fintype Donor] [Fintype Copy]
     (p q : MainPacket R A n N N)
     (P Q : CopyPlan (MainPacket.Event A N) Donor Copy n)
     (v w : A → CriticalEmbedding.E n → StrongDual ℝ (CriticalEmbedding.E n))
-    (slow : p.slow = q.slow) (row : p.row = q.row) (read : v = w)
+    (phase : p.phase = q.phase) (read : v = w)
     (copies : ∀ j c, P.scheme j c = Q.scheme j c ∧ P.partition j c = Q.partition j c ∧
       P.shiftFirst j c = Q.shiftFirst j c ∧ P.stepFirst j c = Q.stepFirst j c)
     (j : MainPacket.Event A N) : paidRemainder p P v j = paidRemainder q Q w j := by
-  cases p
-  cases q
-  dsimp only at slow row
-  cases slow
-  cases row
   subst w
+  have atom (i : MainPacket.Atom A) (y : CriticalEmbedding.E n) :
+      p.slow y (p.atomRow i) = q.slow y (q.atomRow i) := by
+    unfold MainPacket.atomRow
+    rw [map_zsmul,map_zsmul]
+    exact congrArg (fun a : ℝ => TerminalFourierData.harmonicOrder i.2 • a)
+      (congrFun (congrFun phase i.1) y)
+  have ep : p.eventPhase j = q.eventPhase j := by
+    funext y
+    rcases j with ⟨⟨i,k⟩,ch⟩ | ⟨i,tag⟩
+    · have sub : p.slow y (p.atomRow i - p.atomRow k) = q.slow y (q.atomRow i - q.atomRow k) := by
+        rw [map_sub,map_sub,atom i y,atom k y]
+      have add : p.slow y (p.atomRow i + p.atomRow k) = q.slow y (q.atomRow i + q.atomRow k) := by
+        rw [map_add,map_add,atom i y,atom k y]
+      fin_cases ch
+      · exact sub
+      · exact add
+      · exact sub
+      · exact add
+    · exact atom i y
+  have left : p.firstLeft v j = q.firstLeft v j := by
+    cases j with
+    | inl pair =>
+      change fderiv ℝ (p.phase pair.1.1.1) = fderiv ℝ (q.phase pair.1.1.1)
+      rw [phase]
+    | inr receiver => rfl
+  have right : p.firstRight v j = q.firstRight v j := by
+    cases j with
+    | inl pair =>
+      change fderiv ℝ (p.phase pair.1.2.1) = fderiv ℝ (q.phase pair.1.2.1)
+      rw [phase]
+    | inr receiver => rfl
+  have angle : p.angularFirst j = q.angularFirst j := by
+    change fderiv ℝ (p.eventPhase j) = fderiv ℝ (q.eventPhase j)
+    rw [ep]
   funext x
   unfold paidRemainder
   refine Finset.sum_congr rfl ?_
   intro c _
   obtain ⟨scheme,part,shift,step⟩ := copies j c
-  rw [scheme,part,shift,step]
-  cases j <;> rfl
+  rw [scheme,part,shift,step,left,right,angle]
 
 /-- All costs precede the later graph and the normalized pulse width.
 Changing the rotation mark changes the true amplitude and preserves the
@@ -230,9 +258,13 @@ theorem elected_covector_jet_prices (rawSmooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ
       pulse inv T H axes size pkt plan recv evt
     have amp := events base rp narrow below data hw ph cols F st valid carry o up rt strength L l evt
     have fixed : paidRemainder pkt plan recv evt=rem l evt := by
-      refine fundedRemainder_congr pkt (p₀ l) plan (plan₀ l) recv (v₀ l) ?_ ?_ ?_ ?_ evt
-      · rfl
-      · funext j
+      refine fundedRemainder_congr pkt (p₀ l) plan (plan₀ l) recv (v₀ l) ?_ ?_ ?_ evt
+      · have actual : pkt.phase = fundedMaterialPhase «D» z raw inv H :=
+          carried_phase_fundedMaterialPhase «D» z raw inv T H (fun y => L (inv y))
+        have original : (p₀ l).phase = fundedMaterialPhase «D» z raw (foot l) (W l) :=
+          carried_phase_fundedMaterialPhase «D» z raw (foot l) (Tf l) (W l) (fun y => L₀ (foot l y))
+        refine actual.trans (Eq.trans ?_ original.symm)
+        funext j
         cases j <;> rfl
       · funext j
         cases j <;> rfl
