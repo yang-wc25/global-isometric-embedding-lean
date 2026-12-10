@@ -1,5 +1,3 @@
-import CriticalEmbedding.Coefficients.NativeFundedPostFrame
-import CriticalEmbedding.Coefficients.NativePrefixChartMaterials
 import CriticalEmbedding.Convergence.PhysicalTerminalReferenceJets
 
 /-! The positive chart cutoff gives a whole open domain on which the
@@ -124,52 +122,54 @@ theorem workingShapeWindow_displacement_smooth (w : Window Reg Label Donor Copy 
     change reached y = w.old y + w.Z y - offset at e
     rw [e]
     abel)
-  exact hz.const_smul _
+  exact hz.const_smul (w.μ⁻¹ : ℝ)
 
 section Atlas
 
-variable {M ι : Type*} [TopologicalSpace M] [ChartedSpace X M] [T2Space M]
-  [CompactSpace M] [IsManifold 𝓘(ℝ,X) ∞ M] [BoundarylessManifold 𝓘(ℝ,X) M]
-  [Fintype ι] (atlas : BufferedScalarAtlas ι n M)
+variable {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M] [T2Space M]
+  [CompactSpace M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [Fintype «ι»]
 
 /-- A positive original partition term supplies an entire native open
 ball in the funded observations. Its closed half-radius core is a
 neighborhood of the same material point for any given centers and
 positive terminal scale. -/
-theorem funded_shape_domains_cover (center : ι → X) (s : Scale) (x : M) :
-    ∃ i : ι, ∃ y : X, ∃ V S : Set X,
+theorem funded_shape_domains_cover (atlas : BufferedScalarAtlas «ι» n M)
+    (center : «ι» → X) (s : Scale) (x : M) :
+    ∃ i : «ι», ∃ y : X, ∃ V S : Set X,
       let pt := fun z : X => center i+(s:ℝ) • z
-      (atlas.chart i).symm (pt y) = x ∧ IsOpen V ∧ IsClosed S ∧ S ∈ 𝓝 y ∧
-      S ⊆ V ∧ V ⊆ pt ⁻¹' tsupport (atlas.cutoff i) ∧
-      ∀ z ∈ V, atlas.cutoff i (pt z)=1 := by
-  obtain ⟨i,positive⟩ := atlas.part.exists_pos_of_mem (mem_univ x)
-  have active : x∈tsupport (atlas.part i) := subset_tsupport _ positive.ne'
-  let c := atlas.chart i x
+      (BufferedScalarAtlas.chart atlas i).symm (pt y) = x ∧ IsOpen V ∧ IsClosed S ∧ S ∈ 𝓝 y ∧
+      S ⊆ V ∧ V ⊆ pt ⁻¹' tsupport (BufferedScalarAtlas.cutoff atlas i : X → ℝ) ∧
+      ∀ z ∈ V, BufferedScalarAtlas.cutoff atlas i (pt z)=1 := by
+  obtain ⟨i,positive⟩ := SmoothPartitionOfUnity.exists_pos_of_mem (BufferedScalarAtlas.part atlas) (mem_univ x)
+  have active : x∈tsupport ((BufferedScalarAtlas.part atlas) i) := subset_tsupport _ positive.ne'
+  let c := BufferedScalarAtlas.chart atlas i x
   let pt := fun z : X => center i+(s:ℝ) • z
   let y := (s:ℝ)⁻¹ • (c-center i)
   have pt_y : pt y = c := by
     dsimp [pt,y]
     rw [smul_smul, mul_inv_cancel₀ s.property.ne', one_smul]
     abel
-  have cont : Continuous pt := continuous_const.add (continuous_const.smul continuous_id)
-  let V := pt ⁻¹' Metric.ball c atlas.radius
-  let S := pt ⁻¹' Metric.closedBall c (atlas.radius/2)
-  have mem : pt y ∈ Metric.ball c (atlas.radius/2) := by
+  have cont : Continuous pt := continuous_const.add (continuous_const_smul (T := X) (s : ℝ))
+  let V := pt ⁻¹' Metric.ball c (BufferedScalarAtlas.radius atlas)
+  let S := pt ⁻¹' Metric.closedBall c ((BufferedScalarAtlas.radius atlas)/2)
+  have mem : pt y ∈ Metric.ball c ((BufferedScalarAtlas.radius atlas)/2) := by
     rw [pt_y]
-    exact Metric.mem_ball_self (half_pos atlas.radius_pos)
-  have half_mem : pt ⁻¹' Metric.ball c (atlas.radius/2) ∈ 𝓝 y :=
+    exact Metric.mem_ball_self (half_pos (BufferedScalarAtlas.radius_pos atlas))
+  have half_mem : pt ⁻¹' Metric.ball c ((BufferedScalarAtlas.radius atlas)/2) ∈ 𝓝 y :=
     (Metric.isOpen_ball.preimage cont).mem_nhds mem
   have core : S ∈ 𝓝 y := Filter.mem_of_superset half_mem
-    (fun _ hz => Metric.ball_subset_closedBall hz)
-  have small : S ⊆ V := fun _ hz =>
-    Metric.closedBall_subset_ball (half_lt_self atlas.radius_pos) hz
-  have plateau (z : X) (hz : z ∈ V) : atlas.cutoff i (pt z)=1 :=
-    atlas.plateau i x active hz
+    (Set.preimage_mono (f := pt)
+      (Metric.ball_subset_closedBall (x := c) (ε := (BufferedScalarAtlas.radius atlas)/2)))
+  have small : S ⊆ V := Set.preimage_mono (f := pt)
+    (Metric.closedBall_subset_ball (x := c) (half_lt_self (BufferedScalarAtlas.radius_pos atlas)))
+  have plateau (z : X) (hz : z ∈ V) : BufferedScalarAtlas.cutoff atlas i (pt z)=1 :=
+    BufferedScalarAtlas.plateau atlas i x active hz
   refine ⟨i,y,V,S,?_,Metric.isOpen_ball.preimage cont,Metric.isClosed_closedBall.preimage cont,
     core,small,?_,plateau⟩
-  · change (atlas.chart i).symm (pt y)=x
+  · change (BufferedScalarAtlas.chart atlas i).symm (pt y)=x
     rw [pt_y]
-    exact (atlas.chart i).left_inv (atlas.subordinate i active)
+    exact (BufferedScalarAtlas.chart atlas i).left_inv (BufferedScalarAtlas.subordinate atlas i active)
   · intro z hz
     exact subset_tsupport _ (ne_of_eq_of_ne (plateau z hz) one_ne_zero)
 

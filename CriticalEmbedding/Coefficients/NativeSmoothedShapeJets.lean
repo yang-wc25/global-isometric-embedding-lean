@@ -1,4 +1,3 @@
-import CriticalEmbedding.Coefficients.NativeReachedShapeJets
 import CriticalEmbedding.Convergence.PhysicalStressComparison
 
 /-! # Complete normalized shape rows on the actual smoothed comparison
@@ -24,6 +23,28 @@ local notation "Y" => E (criticalDim n)
 local notation "Form" => X →L[ℝ] X →L[ℝ] ℝ
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private abbrev shapeJetDualSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (StrongDual ℝ V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := ℝ)
+
+attribute [local instance 2300] shapeJetDualSeminorm
+
+private abbrev shapeJetFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedAddCommGroup (V →L[ℝ] V →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+private abbrev shapeJetFormSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (V →L[ℝ] V →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2300] shapeJetFormNorm shapeJetFormSeminorm
+
+private abbrev shapeJetFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedSpace ℝ (V →L[ℝ] V →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2300] shapeJetFormSpace
 
 /-- The complete normalized row difference at a fixed normal input. -/
 def rowDifference (μ : ℝ) (f fbar : X → Y) (ν N : Fin q → X → Y)
@@ -107,7 +128,8 @@ theorem normalized_rows_first_price (q : ℕ) (B a R : ℝ) (ha : 0<a) :
   · rw [eq.eq_of_nhds]; exact p.2.1
   · rw [eq.fderiv_eq]; exact p.2.2.1
 
-variable {ι M : Type*} [Fintype ι] [TopologicalSpace M] [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M]
+variable {ι M : Type*} [Fintype ι] [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ, E n) ∞ M]
 local notation "IM" => 𝓘(ℝ,X)
 local notation "IY" => 𝓘(ℝ,Y)
 

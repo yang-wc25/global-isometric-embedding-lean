@@ -139,7 +139,7 @@ theorem continuousOn_spatialIteratedFDeriv (r j : ℕ) (hj : j ≤ r) (f : P × 
   intro z hz
   exact spatialIteratedFDerivOnChart r j hj f U hU hf z.1 z.2 hz
 
-/-- Genuine jointly `C^r` fields on open marked charts admit one spatial-jet bound for
+/-- Genuine jointly `C^r` fields on open marked charts have one spatial-jet bound for
 a compact parameter set, a compact material buffer, all labels and all orders up to `r`. -/
 theorem compactSmoothParameterFiniteOrdersOn {I : Type*} [Finite I]
     (r : ℕ) (f : I → P × E → F) (U : I → Set (P × E)) (hU : ∀ i, IsOpen (U i))
