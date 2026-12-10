@@ -369,7 +369,10 @@ theorem bare_uniform_window (hA : BareAt R A)
     intro i
     have hr : Continuous (fun t : Array × Slo => R i (t.2.1,t.2.2.val)) :=
       (rad i).comp ((continuous_fst.comp continuous_snd).prodMk (continuous_subtype_val.comp (continuous_snd.comp continuous_snd)))
-    exact (normalizeColumns_smoothAt _ _ _ (nz y i)).continuousAt.comp (hr.prodMk (cp i)).continuousAt
+    let inp (t : Array × Slo) := (R i (t.2.1,t.2.2.val),pre i t)
+    have hin : ContinuousAt inp (0,y) := (hr.prodMk (cp i)).continuousAt
+    exact (normalizeColumns_smoothAt (V := Amb) (R i (y.1,y.2.val)) (P y)
+      (A y i+(0:Array) i) (nz y i)).continuousAt.comp (f := inp) hin
   have rank : ∀ᶠ u in 𝓝 (0:Array),∀ y : Slo,
       (∀ i,projectColumns (P y) (A y i+u i)≠0) ∧ allFourRankThree (N u y) := by
     apply compact_mark_eventually (0 : Array) (fun t : Array × Slo =>
@@ -461,8 +464,11 @@ theorem smooth_small_endpoint (ord : lo≤hi) (hA : BareAt R A)
       have cr : Continuous (fun t : Array × Slo => R i (t.2.1,t.2.2.val)) := ((rad i).continuous).comp
         ((continuous_fst.comp continuous_snd).prodMk (continuous_subtype_val.comp (continuous_snd.comp continuous_snd)))
       have nz := ((window 0 (by simpa using hr)).1 y).1 i
-      exact (normalizeColumns_smoothAt _ _ _ nz).continuousAt.comp
-        (cr.prodMk (proj.prodMk arg)).continuousAt
+      let inp (t : Array × Slo) :=
+        (R i (t.2.1,t.2.2.val),(Nrm t.2.1).starProjection,A t.2 i+t.1 i)
+      have hin : ContinuousAt inp (0,y) := (cr.prodMk (proj.prodMk arg)).continuousAt
+      exact (normalizeColumns_smoothAt (V := Amb) (R i (y.1,y.2.val)) (Nrm y.1).starProjection
+        (A y i+(0:Array) i) nz).continuousAt.comp (f := inp) hin
     have fixed : N 0 y=A y := by
       funext i
       change normalizeColumns _ _ (A y i+0)=_
