@@ -27,7 +27,8 @@ theorem four_invoice_column_bounds {W : Type*} [NormedAddCommGroup W] (a b : Fin
     norm_num [Fin.sum_univ_two,TerminalFourierData.harmonicOrder] at unit
     linarith only [unit]
   intro h
-  fin_cases h <;> constructor <;> apply nonneg_le_nonneg_of_sq_le_sq (by norm_num : 0≤(4:ℝ)) <;>
+  have two : h = 0 ∨ h = 1 := by omega
+  rcases two with rfl | rfl <;> constructor <;> apply nonneg_le_nonneg_of_sq_le_sq (by norm_num : 0≤(4:ℝ)) <;>
     nlinarith only [eqn,sq_nonneg ‖a 0‖,sq_nonneg ‖b 0‖,sq_nonneg ‖a 1‖,sq_nonneg ‖b 1‖]
 
 private theorem signed_gram_bound {R cc ss cs sc : ℝ}
@@ -56,7 +57,7 @@ theorem weak_invoice_atom_bound (T : TerminalFourierData Reg Res Mode X W)
   have coeff := four_invoice_column_bounds (T.cosAccel i x) (T.sinAccel i x) energy k
   have freq : |((TerminalFourierData.harmonicOrder k : ℝ)⁻¹)|≤1 := by
     fin_cases k <;> norm_num [TerminalFourierData.harmonicOrder]
-  have scaled (v : W x) (hv : ‖v‖≤4) : |((TerminalFourierData.harmonicOrder k : ℝ)⁻¹)|*‖v‖≤4 :=
+  have scaled (v : W x) (hv : ‖v‖≤4) : |((TerminalFourierData.harmonicOrder k : ℝ)⁻¹)| * ‖v‖≤4 :=
     (mul_le_mul freq hv (norm_nonneg v) zero_le_one).trans_eq (one_mul _)
   cases tag
   · simp only [weakInvoiceAtom,Bool.false_eq_true,if_false,norm_smul,Real.norm_eq_abs,abs_neg,

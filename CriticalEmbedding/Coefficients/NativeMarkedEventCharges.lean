@@ -40,7 +40,7 @@ private theorem half_sum_price (opened : IsOpen U) (seen : K⊆U) {a b : X → �
   have half {v : X → ℝ} (hv : JetBudget J r U K v (R+R)) :
       JetBudget J r U K (fun x => v x/2) R := by
     have w := JetBudget.const_smul opened seen (1/2 : ℝ) hv
-    have bill : |(1/2:ℝ)|*(R+R)=R := by rw [abs_of_pos (by norm_num)]; ring
+    have bill : |(1/2:ℝ)| * (R+R)=R := by rw [abs_of_pos (by norm_num)]; ring
     rw [bill] at w
     have name : (1/2 : ℝ) • v = fun x => v x/2 := by funext x; change (1/2:ℝ)*v x=v x/2; ring
     rwa [name] at w
@@ -142,7 +142,7 @@ theorem funded_occurrence_jet_price {Ev : Type*} [Fintype Ev] (plan : CopyPlan E
     (a : Ev → X → ℝ) (part event : ℝ) (opened : IsOpen U) (seen : K⊆U)
     (partition : ∀ e j,JetBudget J r U K (plan.partition e j) part)
     (amplitude : ∀ e,JetBudget J r U K (a e) event) (i : plan.Entry) :
-    let fee := |(plan.scheme i.1 i.2.1).weight i.2.2|*((2:ℝ)^J*part*event)
+    let fee := |(plan.scheme i.1 i.2.1).weight i.2.2| * ((2:ℝ)^J*part*event)
     JetBudget J r U K (plan.slowCharge a i) fee ∧ ∀ x∈K, |plan.slowCharge a i x|≤fee := by
   intro fee
   let c := (plan.scheme i.1 i.2.1).weight i.2.2
