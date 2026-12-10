@@ -76,32 +76,32 @@ private local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPl
 
 variable {n d k : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M] [T2Space M]
   [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M] [CompactSpace M] {pos : 0<n}
-  (D : NativeInventory (IM n) M n pos) {Ord : Type*} {Nmin : Fin 2 → ℕ}
-local notation "Ax" => Fin (D.beforePulse+1)
+  («D» : NativeInventory (IM n) M n pos) {Ord : Type*} {Nmin : Fin 2 → ℕ}
+local notation "Ax" => Fin («D».beforePulse+1)
 open Coefficients.DirectedMasterFunding
 
 variable {Q Ax' Site' : Type*}
 
 /-- The original slow scalar on a funded label. Every occurrence of the
 same old row or bank character has the same material phase. -/
-def fundedMaterialPhase (z : NativeInteger n pos Nmin) (raw : D.Inputs → M → ℝ)
+def fundedMaterialPhase (z : NativeInteger n pos Nmin) (raw : «D».Inputs → M → ℝ)
     (inv : Eu n → M) (H : SlowDebit.FourPartData Q (OldLabel n) Ax' (PublicMode n) Site' (Eu n)) :
     Label H → Eu n → ℝ :=
-  let G := characterPhysicalFields (Iso:=Fin D.ordinaryCount) (z.integerRead (fundedTorusAxis n))
+  let G := characterPhysicalFields (Iso:=Fin «D».ordinaryCount) (z.integerRead (fundedTorusAxis n))
     (fun j => raw (.inl j))
   Sum.elim (fun j => G (.inl (.inl j.val)) ∘ inv)
     (fun j => CoupledQuint.bankPotential G j.2.2.1.val.1
       (CoupledQuint.publicCoefficient (j.2.2.1.val.2,j.2.2.2)) ∘ inv)
 
-theorem fundedMaterialPhase_smooth (z : NativeInteger n pos Nmin) (raw : D.Inputs → M → ℝ)
+theorem fundedMaterialPhase_smooth (z : NativeInteger n pos Nmin) (raw : «D».Inputs → M → ℝ)
     (smooth : ∀ i,ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (raw i))
     (H : SlowDebit.FourPartData Q (OldLabel n) Ax' (PublicMode n) Site' (Eu n))
     (e : OpenPartialHomeomorph M (Eu n)) (he : e∈IsManifold.maximalAtlas (IM n) ∞ M)
     (U : Set (Eu n)) (inside : U⊆e.target) :
-    ∀ i,ContDiffOn ℝ ∞ (fundedMaterialPhase D z raw e.symm H i) U := by
-  let G := characterPhysicalFields (Iso:=Fin D.ordinaryCount) (z.integerRead (fundedTorusAxis n))
+    ∀ i,ContDiffOn ℝ ∞ (fundedMaterialPhase «D» z raw e.symm H i) U := by
+  let G := characterPhysicalFields (Iso:=Fin «D».ordinaryCount) (z.integerRead (fundedTorusAxis n))
     (fun j => raw (.inl j))
-  have hg (i : PhysicalVertices n (Fin D.ordinaryCount)) : ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (G i) :=
+  have hg (i : PhysicalVertices n (Fin «D».ordinaryCount)) : ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (G i) :=
     linearMaterialPotential_smooth _ _ (fun j => smooth (.inl j))
   have pull (g : M → ℝ) (reg : ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ g) :
       ContDiffOn ℝ ∞ (g ∘ (e.symm : Eu n → M)) U :=
@@ -115,23 +115,23 @@ theorem fundedMaterialPhase_smooth (z : NativeInteger n pos Nmin) (raw : D.Input
 these phases, for every placement and every material pulse reading. -/
 theorem carried_phase_fundedMaterialPhase {N : ℕ} {W : Eu n → Type*}
     [∀ x,NormedAddCommGroup (W x)] [∀ x,InnerProductSpace ℝ (W x)] [∀ x,CompleteSpace (W x)]
-    (z : NativeInteger n pos Nmin) (raw : D.Inputs → M → ℝ) (inv : Eu n → M)
+    (z : NativeInteger n pos Nmin) (raw : «D».Inputs → M → ℝ) (inv : Eu n → M)
     (source : TerminalFourierData (Register n) (OldLabel n) (PublicMode n) (Eu n) W)
-    (H : SlowDebit.FourPartData Q (OldLabel n) (Fin (D.beforePulse+1)) (PublicMode n) Site' (Eu n))
-    (L : ∀ x,WithLp 2 (Eu (D.beforePulse+1) × W x) →ₗᵢ[ℝ] Eu N) :
-    (carriedMainPacket (registeredTerminalFourier D source z raw inv) H L id).phase=
-      fundedMaterialPhase D z raw inv H := by
-  let T := registeredTerminalFourier D source z raw inv
+    (H : SlowDebit.FourPartData Q (OldLabel n) (Fin («D».beforePulse+1)) (PublicMode n) Site' (Eu n))
+    (L : ∀ x,WithLp 2 (Eu («D».beforePulse+1) × W x) →ₗᵢ[ℝ] Eu N) :
+    (carriedMainPacket (registeredTerminalFourier «D» source z raw inv) H L id).phase=
+      fundedMaterialPhase «D» z raw inv H := by
+  let T := registeredTerminalFourier «D» source z raw inv
   funext i
   rw [carriedMainPacket_phase]
   have read : materialPhase T H i=T.read (baseRow T H i) := by
     funext x
     change T.read (baseRow T H i) x / 1=_
     rw [div_one]
-  rw [show materialPhase (registeredTerminalFourier D source z raw inv) H i=T.read (baseRow T H i) from read]
+  rw [show materialPhase (registeredTerminalFourier «D» source z raw inv) H i=T.read (baseRow T H i) from read]
   cases i with
-  | inl j => exact registeredTerminalFourier_old D source z raw inv j.val
-  | inr j => exact registeredTerminalFourier_public D source z raw inv j.2.2.1.val.1 (j.2.2.1.val.2,j.2.2.2)
+  | inl j => exact registeredTerminalFourier_old «D» source z raw inv j.val
+  | inr j => exact registeredTerminalFourier_public «D» source z raw inv j.2.2.1.val.1 (j.2.2.1.val.2,j.2.2.2)
 
 #print axioms explicitWindowPrices_covers
 #print axioms carried_phase_fundedMaterialPhase
