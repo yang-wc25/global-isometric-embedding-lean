@@ -113,7 +113,7 @@ local notation "Regular" B:arg q:arg imm:arg => OriginalRegularSignedGroupRotati
   ρ sf θ d ds ε δ C code orderₚ radius₁ B imm q
 local notation "Rotation" B:arg q:arg imm:arg => OriginalFourRotation b «D» raw z m
   ρ sf θ d ds δ C code ε orderₚ radius₁ B imm q
-local notation "Units" B => movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code
+local notation "Units" B:arg => movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code
   (f := f) (lo := lowerₚ) (hi := upperₚ) g radius₁ B
 local notation "Gaussian" B:arg imm:arg q:arg sign:arg y:arg => OriginalGaussianUnitAt b «D» raw z m ρ sf θ d ds ε δ C code
   orderₚ radius₁ B imm q sign y
@@ -182,9 +182,9 @@ theorem RotatedRegularOriginalMean.buffered_gaussian_program
   obtain ⟨hp,test,groups,rotation,unit,reads⟩ := saved
   refine ⟨q,hq.1,p,hp.1,test,groups,rotation,unit,reads,every p hp.2,gauss,?_,?_⟩
   · intro y hy nz
-    apply gaussian_directions_of_unit_election b g p _ y hy nz
-    intro y' hy' atP sign hs
-    exact OriginalGaussianNeighborhoodAt.to_point b (gauss y' hy' atP sign hs)
+    exact gaussian_directions_of_unit_election b g p
+      (fun y' hy' atP sign hs => OriginalGaussianNeighborhoodAt.to_point b
+        (gauss y' hy' atP sign hs)) y hy nz
   · intro order
     exact finite_gaussian_rooms_both_signs b «D» raw z m ρ sf θ d ds ε δ C code g (materialPulseInterval 4).2.1
       radius₁ B spray imm q p hf hflag sites.layout.selector_smooth sites.layout.donor_smooth solved.2.1 gonto
@@ -304,6 +304,7 @@ theorem RespondingMaterialData.buffered_gaussian_material (large : physicalSchur
       (physicalSchurThreshold_spec large).1) regular
 
 open CriticalEmbedding.Reference Topology
+attribute [local instance 2000] _root_.finiteInstallationRiemannianTangentNorm
 theorem elected_buffered_gaussian_graphs_for_original_metric (hn : max originalFourThreshold physicalSchurThreshold≤n) (g : Draft.Metric n M)
     (U : M → Set M) (hU : ∀ x,U x∈𝓝 x) (Nmin : Fin 2 → ℕ) :
     let h₇ : 7≤n := (show 7≤6400*(2048+1) by decide).trans ((le_max_right _ _).trans ((le_max_left _ _).trans hn))

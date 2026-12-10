@@ -304,6 +304,7 @@ theorem FourDirectionPulseData.responding_material {P : M → Amb} {imm : ∀ x,
     imm smooth respond r Nmin (fun _ _ => 0) (fun _ => contMDiff_const) t old bank w region (every region hreg)
 
 open CriticalEmbedding.Reference Topology
+attribute [local instance 2000] _root_.finiteInstallationRiemannianTangentNorm
 theorem elected_graphs_for_original_metric (hn : originalFourThreshold≤n) (g : Draft.Metric n M)
     (U : M → Set M) (hU : ∀ x,U x∈𝓝 x) (Nmin : Fin 2 → ℕ) :
     let h₇ : 7≤n := (show 7≤6400*(2048+1) by decide).trans ((le_max_right _ _).trans hn)

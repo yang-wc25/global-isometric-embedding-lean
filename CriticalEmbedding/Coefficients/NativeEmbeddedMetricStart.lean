@@ -143,6 +143,7 @@ local notation "Φ" => solvedScalarFamily (nativeMeasuring «D») ds (fun x i =>
 
 
 open Correction.Phase1 GlobalEmbedding.Offline
+attribute [local instance 2000] _root_.finiteInstallationRiemannianTangentNorm
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 local notation "criticalF" u:arg => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
 variable (analytic : ℕ → ℝ) (hα : ∀ j,0<analytic j) (guard : ℝ) (hg : 0<guard)
@@ -194,7 +195,9 @@ theorem OriginalCorrectionHeightHistory.embedded_start {held τ : ℝ} {t : Fin 
     funext (criticalHeightReadout_graph h₇ u height s)
   refine ⟨_,e,paid.terminal_below_base.trans within,smooth,closed,margin,?_,metric⟩
   rw [← exactHeight]
-  exact ⟨installed,len.symm ▸ (by omega : 2≤bCount+2)⟩
+  refine ⟨installed,?_⟩
+  rw [len]
+  omega
 
 /-- All requested absolute bounds are imposed after the initial
 amplitude and graph have been selected. -/
@@ -260,12 +263,12 @@ theorem elect_installed_rotation_histories
   refine ⟨mc,hm,geom,?_⟩
   intro request req room positive allow
   have hp := weightInitialAllowance_pos req hm
-  obtain ⟨collar,C,one,stages⟩ := elect_original_installed_correction_with_height
+  obtain ⟨collar,minimum,one,stages⟩ := elect_original_installed_correction_with_height
     (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core)
     (copies:=copies) (blocks:=blocks) (analytic:=allow) (hα:=hp) (guard:=room) (hg:=positive)
     href imm (fun i => (inner i).1) (fun i => (inner i).2) hsf hds hd outer layer firsts
     hn hz solved prices mc geom (min_le_right _ _)
-  obtain ⟨τ,hτ,t,ht,amax,hmax,fee,hfee,buy⟩ := stages C le_rfl
+  obtain ⟨τ,hτ,t,ht,amax,hmax,fee,hfee,buy⟩ := stages minimum le_rfl
   let A := (min amax 1)/2
   have posmin : 0<min amax (1:ℝ) := lt_min hmax zero_lt_one
   have hA : A∈Ioo (0:ℝ) amax := ⟨half_pos posmin,(half_lt_self posmin).trans_le (min_le_left _ _)⟩
@@ -275,7 +278,7 @@ theorem elect_installed_rotation_histories
     ((mul_le_of_le_one_right hτ.1.le
       (Finset.prod_le_one₀ (fun i _ => (ht i).1.le) (fun i _ => (ht i).2))).trans hτ.2)).trans shortA
   obtain ⟨η,hη,u,pl,history⟩ := buy A hA
-  refine ⟨hp,collar,C,τ,t,A,fee,η,u,pl,one,hτ,ht,hA.1,hfee,hη,μpos,μunit,history,?_⟩
+  refine ⟨hp,collar,minimum,τ,t,A,fee,η,u,pl,one,hτ,ht,hA.1,hfee,hη,μpos,μunit,history,?_⟩
   intro bound hb
   exact OriginalCorrectionHeightHistory.embedded_start (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
     (blocks:=blocks) (analytic:=allow) (hα:=hp) (guard:=room) (hg:=positive) (U:=collar) history bound hb hdist

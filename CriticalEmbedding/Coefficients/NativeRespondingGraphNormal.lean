@@ -190,6 +190,9 @@ theorem original_metric_graph_response (g₀ g : Draft.Metric n M) (h₇ : 7≤n
       mul_le_mul_of_nonneg_left (by linarith only [lower]) (mul_nonneg hK (sq_nonneg A))
     _ = _ := by ring
 
+section ReservedHeight
+attribute [local instance 2000] _root_.finiteInstallationRiemannianTangentNorm
+
 /-- Choose the separating height before the horizontal bundle. Every purchase
 on that bundle gives a response for the same original metric and margins. -/
 theorem reserved_height_graph_response (h₇ : 7≤n) (g : Draft.Metric n M) :
@@ -215,7 +218,8 @@ theorem reserved_height_graph_response (h₇ : 7≤n) (g : Draft.Metric n M) :
   obtain ⟨cb,db,hm⟩ := exists_scaled_vertical_heightMargins h₇ g b₀
     (smooth.of_le (by simp)) embed.injective injd hs
   have margin : Draft.heightMargins (fun x => s • height x) dist cb db := by
-    simpa only [map_smul, height, Function.comp_apply, J, dist] using hm
+    simp only [map_smul, height, Function.comp_apply, J, dist] at hm ⊢
+    exact hm
   refine ⟨b₀,smooth,embed,s,hs,g₀,cb,db,reserve,half,margin,?_⟩
   intro f P buy
   exact original_metric_graph_response g₀ g h₇ height s sm hs hinj
@@ -251,6 +255,8 @@ theorem height_and_responding_four_directions (hn : originalFourThreshold≤n) (
   obtain ⟨P,a,pa,upper,sP,inj,pos,der,fields,buy⟩ :=
     four_directions_on_smooth_horizontal_reference hn g₀ g f hf contract U hU Nmin
   exact ⟨P,a,pa,upper,sP,inj,pos,der,fields,respond f P buy⟩
+
+end ReservedHeight
 
 #print axioms height_and_responding_four_directions
 #print axioms respondingGraphSplit_read

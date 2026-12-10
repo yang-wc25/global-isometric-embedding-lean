@@ -329,7 +329,7 @@ theorem finite_gaussian_rooms_both_signs
       Stable width.le radius B imm q sign y) :
     ∃ r κ price : ℝ,0<r ∧ 0<κ ∧ 0<price ∧ ∀ sign : ℝ,sign=1 ∨ sign= -1 →
       Atlas width.le radius B imm q p sign order r κ price := by
-  let chooseRoom := fun sign (h : sign=1 ∨ sign= -1) =>
+  let chooseRoom := fun (sign : ℝ) (h : sign=1 ∨ sign= -1) =>
     finite_gaussian_rooms_at_rotation b «D» raw z m ρ sf θ d ds ε δ C code g width radius B spray imm q p sign
       hf hflag hsite hinner hsol gonto elected order (fun y hy atP => success y hy atP sign h)
   obtain ⟨r₁,κ₁,c₁,hr₁,hκ₁,hc₁,pos⟩ := chooseRoom 1 (Or.inl rfl)
