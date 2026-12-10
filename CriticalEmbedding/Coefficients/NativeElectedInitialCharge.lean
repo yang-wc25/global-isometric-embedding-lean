@@ -176,7 +176,7 @@ all heights, splits, ratios and chart maps are still free. -/
 theorem elected_initial_event_bound
     (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (marked : ∀ j,tsupport (d j)⊆interior {x | σ j x=1}) :
-    ∃ cap>0,∀ (o : Fin «D».beforePulse → ℝ) (up rt strength : ℝ) (t : M → Pulse) (pulse : M → Point)
+    ∃ cap>(0:ℝ),∀ (o : Fin «D».beforePulse → ℝ) (up rt strength : ℝ) (t : M → Pulse) (pulse : M → Point)
       (pull : Model → M) (L : ∀ x : M, WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target),
       let T := terminalFourierChartData (Table t) pull
       let H := terminalDebitChartData (Debit o up rt strength) pull
@@ -238,7 +238,7 @@ theorem elected_initial_event_bound
 local notation "Scheme" => nativeFundedScheme (N := criticalDim n) «D» reference z m ε
 variable (core : Site → Set M) (copies : ClosedCopyPrograms «D».name core d ds)
 local notation "pieces" => (fun (g : Group) (c : Fin 2) (x : M) =>
-  ((ClosedCopyPrograms.partitions (I := IM) «D».name core d ds copies).choose g c) x)
+  (Exists.choose (ClosedCopyPrograms.partitions (I := IM) «D».name core d ds copies) g c) x)
 local notation "Share" => nativeFundedPartition (N := criticalDim n) «D» reference pieces
 
 /-- Bound every actual individual copy and payer. Its funding coefficient
@@ -248,7 +248,7 @@ later split, height, amplitude or radius. -/
 theorem elected_initial_copy_charge
     (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (marked : ∀ j,tsupport (d j)⊆interior {x | σ j x=1}) :
-    ∃ cap>0,
+    ∃ cap>(0:ℝ),
     (∀ (o : Fin «D».beforePulse → ℝ) (up rt strength : ℝ) (t : M → Pulse) (pulse : M → Point)
     (pull : Model → M) (L : ∀ x : M, WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target),
     let T := terminalFourierChartData (Table t) pull
@@ -307,7 +307,7 @@ theorem elected_funded_atlas_receipt
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
     (J : ℕ) (U : «ι» → Set Model) (opened : ∀ a,IsOpen (U a)) (inside : ∀ a,tsupport (atlas.cutoff a)⊆U a)
     (chart : ∀ a,U a⊆(atlas.chart a).target) :
-    ∃ bound>0,(∀ (o : Fin «D».beforePulse → ℝ) (up rt strength : ℝ) (t : M → Pulse) (pulse : M → Point)
+    ∃ bound>(0:ℝ),(∀ (o : Fin «D».beforePulse → ℝ) (up rt strength : ℝ) (t : M → Pulse) (pulse : M → Point)
     (pull : Model → M) (L : ∀ x : M, WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target),
     let T := terminalFourierChartData (Table t) pull
     let H := terminalDebitChartData (Debit o up rt strength) pull
