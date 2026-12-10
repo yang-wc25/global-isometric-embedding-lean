@@ -1,12 +1,14 @@
 import CriticalEmbedding.Coefficients.NativeFundedPolarChartCover
 import CriticalEmbedding.Coefficients.NativeFundedPostFrame
-import CriticalEmbedding.Coefficients.NativeFundedPayerRows
 
 /-! Budgets on the physical collars of a complete normal frame.
 The cutoff bill is independent of the horizontal placement. A single
 pulse price and amplitude ceiling work for every selected polar room. -/
 
 noncomputable section
+set_option maxHeartbeats 1100000
+set_option synthInstance.maxHeartbeats 100000
+set_option backward.isDefEq.respectTransparency false
 open Set Filter Manifold Function GlobalEmbedding.Paper
 open scoped Classical ContDiff Topology BigOperators InnerProductSpace
 
