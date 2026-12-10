@@ -1,5 +1,6 @@
-import CriticalEmbedding.Coefficients.NativeFundedPayerRows
-import CriticalEmbedding.Coefficients.NativeElectedWholeWindow
+import CriticalEmbedding.Coefficients.NativeFundedPostFrame
+import CriticalEmbedding.Coefficients.NativeFundedShapeDomains
+import CriticalEmbedding.Coefficients.NativeFundedShapePrices
 
 /-! The geometry and numerical fields of the terminal shape input
 are evaluated on the same realized post-pulse map. The shape price
@@ -7,6 +8,9 @@ uses the original seven component bounds and the prices that precede
 the late choice of widths. -/
 
 noncomputable section
+set_option maxHeartbeats 1400000
+set_option synthInstance.maxHeartbeats 180000
+set_option backward.isDefEq.respectTransparency false
 
 open Set Filter Function Manifold GlobalEmbedding.Paper
 open scoped Classical ContDiff Topology BigOperators NNReal InnerProductSpace
@@ -41,16 +45,18 @@ def fundedShapePrices (fees : FundedShapeCaps) (hist : HistoryPrices) (J m q : �
   fees.prices J q (ordinaryReserves B a (m+1)).2 (shape_floor_positive B a ha _)
     (max hist.oldFirst divided) column ((q:ℝ≥0)*((2:ℝ≥0)^J*(1+cut)*axes))
 
+universe invoiceLab
+
 /-- Validity also restricts on the material side of a shape chart.
 Only the packet smoothness domains change. All numerical charges remain
 those of the original observation set. -/
-theorem funded_shape_material_valid {d : ℕ} {Reg Lab Donor Copy : Type*}
+theorem funded_shape_material_valid {d : ℕ} {Reg : Type*} {Lab : Type invoiceLab} {Donor Copy : Type*}
     [Fintype Lab] [Fintype Donor] [Fintype Copy]
     {w : Window Reg Lab Donor Copy n d N} {K₀ Ω₀ K Ω : Set X}
     {init : MainPacket.Event Lab d → ℝ} (v : w.Valid J K₀ Ω₀ init)
     (sub : Ω⊆Ω₀) (mat : MapsTo w.point w.domain Ω) (obs : MapsTo w.point w.observations K) :
     w.Valid J K Ω init := by
-  have packets {L : Type*} [Fintype L] {Tag : Type*} {h : ℕ} {P : MainPacket Tag L n h N}
+  have packets {L : Type invoiceLab} [Fintype L] {h : ℕ} {P : MainPacket Reg L n h N}
       {pr : PacketPrices L} {t : ℝ}
       (a : pr.Valid P J Ω₀ w.observations w.center w.scale t) :
       pr.Valid P J Ω w.observations w.center w.scale t :=
@@ -75,23 +81,20 @@ theorem funded_shape_material_valid {d : ℕ} {Reg Lab Donor Copy : Type*}
 
 section Prefix
 
-variable (data : Recipe M m k) (bank : InitialColumns M N m k) (initial : M → Y)
-  (e : OpenPartialHomeomorph M X) (Ω : Set X) (width : Fin m → Scale) (p : Scale)
-  (height : Fin m → ℝ) (u L B a column cap : ℝ)
-local notation "state" => realize (n:=n) data bank initial width height p u
-local notation "physical" => ((state (m+1)).F ∘ (e.symm : X → M))
-local notation "pre" => ordinaryPrefix (n:=n) (data.inChart e) (bank.inChart e)
-  (initial ∘ (e.symm : X → M)) width height m
-local notation "post" => pulseStep (n:=n) (data.inChart e) (bank.inChart e) pre p u
-
 /-- Both the derivative floor and the raw positive derivatives belong
 to the same true preterminal map pulled into the material chart. -/
-theorem funded_post_physical_firsts (op : IsOpen Ω)
+theorem funded_post_physical_firsts (data : Recipe M m k) (bank : InitialColumns M N m k) (initial : M → (CriticalEmbedding.E N))
+  (e : OpenPartialHomeomorph M (CriticalEmbedding.E n)) (Ω : Set (CriticalEmbedding.E n)) (width : Fin m → FiniteInstallationFamily.Scale) (p : FiniteInstallationFamily.Scale)
+  (height : Fin m → ℝ) (u L B a column cap : ℝ)
+    (op : IsOpen Ω)
     (paid : PrefixChartReadings data bank initial e Ω J width p height u L B a column cap) :
-    ContDiffOn ℝ ∞ physical Ω ∧
-    (∀ x∈Ω, ∀ j≤J+1, (p:ℝ)^j*‖iteratedFDeriv ℝ (j+1) physical x‖≤column) ∧
-    ∀ x∈Ω, ∀ v:X, (ordinaryReserves B a (m+1)).2*‖v‖≤‖fderiv ℝ physical x v‖ := by
-  have eqn : EqOn physical post.F Ω := paid.after.map_eq
+    ContDiffOn ℝ ∞ ((realize (n:=n) data bank initial width height p u (m+1)).F ∘ (e.symm : X → M)) Ω ∧
+    (∀ x∈Ω, ∀ j≤J+1, (p:ℝ)^j*‖iteratedFDeriv ℝ (j+1) ((realize (n:=n) data bank initial width height p u (m+1)).F ∘ (e.symm : X → M)) x‖≤column) ∧
+    ∀ x∈Ω, ∀ v:X, (ordinaryReserves B a (m+1)).2*‖v‖≤‖fderiv ℝ ((realize (n:=n) data bank initial width height p u (m+1)).F ∘ (e.symm : X → M)) x v‖ := by
+  have eqn : EqOn ((realize (n:=n) data bank initial width height p u (m+1)).F ∘ (e.symm : X → M))
+      (pulseStep (n:=n) (data.inChart e) (bank.inChart e)
+        (ordinaryPrefix (n:=n) (data.inChart e) (bank.inChart e) (initial ∘ (e.symm : X → M)) width height m) p u).F Ω :=
+    paid.after.map_eq
   refine ⟨paid.post_smooth.congr eqn,?_,?_⟩
   · intro x hx j hj
     rw [((eqn.eventuallyEq_of_mem (op.mem_nhds hx)).iteratedFDeriv ℝ (j+1)).eq_of_nhds]
@@ -101,24 +104,33 @@ theorem funded_post_physical_firsts (op : IsOpen Ω)
     rw [(eqn.eventuallyEq_of_mem (op.mem_nhds hx)).fderiv_eq]
     exact (paid.floor x hx).2 v
 
+private theorem funded_in_chart_smooth {ChartRange : Type*} [NormedAddCommGroup ChartRange] [NormedSpace ℝ ChartRange]
+    (F : M → ChartRange) (f : X → ChartRange)
+    (e : OpenPartialHomeomorph M X) (he : e∈IsManifold.maximalAtlas 𝓘(ℝ,X) ∞ M)
+    (U : Set X) (hU : IsOpen U) (hUe : U ⊆ e.target)
+    (hf : ContDiffOn ℝ ∞ f U) (idn : EqOn (F ∘ (e.symm : X → M)) f U)
+    (x : X) (hx : x∈U) : ContMDiffAt 𝓘(ℝ,X) 𝓘(ℝ,ChartRange) ∞ F (e.symm x) := by
+  have hs := e.map_target (hUe hx)
+  have hit := e.right_inv (hUe hx)
+  have atf := hf.contDiffAt (hU.mem_nhds hx)
+  have at' : ContMDiffAt 𝓘(ℝ,X) 𝓘(ℝ,ChartRange) ∞ f (e (e.symm x)) := hit.symm ▸ atf.contMDiffAt
+  apply (at'.comp _ (contMDiffAt_of_mem_maximalAtlas he hs)).congr_of_eventuallyEq
+  have nU : e ⁻¹' U ∈ 𝓝 (e.symm x) :=
+    (e.continuousAt hs).preimage_mem_nhds (hU.mem_nhds (hit.symm ▸ hx))
+  filter_upwards [e.open_source.mem_nhds hs,nU] with z hz hzU
+  have agreed := idn (show e z∈U from hzU)
+  simpa only [Function.comp_apply,e.left_inv hz] using agreed
+
 /-- A paid coordinate representative supplies manifold differentiability
 at every material point of its open chart. -/
-private theorem funded_post_mdifferentiable (he : e ∈ IsManifold.maximalAtlas IM ∞ M)
+private theorem funded_post_mdifferentiable (data : Recipe M m k) (bank : InitialColumns M N m k) (initial : M → (CriticalEmbedding.E N))
+  (e : OpenPartialHomeomorph M (CriticalEmbedding.E n)) (Ω : Set (CriticalEmbedding.E n)) (width : Fin m → FiniteInstallationFamily.Scale) (p : FiniteInstallationFamily.Scale)
+  (height : Fin m → ℝ) (u L B a column cap : ℝ)
+    (he : e ∈ IsManifold.maximalAtlas IM ∞ M)
     (op : IsOpen Ω) (sub : Ω ⊆ e.target)
     (paid : PrefixChartReadings data bank initial e Ω J width p height u L B a column cap)
-    {x : X} (hx : x∈Ω) : MDifferentiableAt IM 𝓘(ℝ,Y) (state (m+1)).F (e.symm x) := by
-  have hs := e.map_target (sub hx)
-  have hit := e.right_inv (sub hx)
-  have atPost : ContMDiffAt IM 𝓘(ℝ,Y) post.F (e (e.symm x)) :=
-    hit.symm ▸ (paid.post_smooth.contDiffAt (op.mem_nhds hx)).contMDiffAt
-  have atState : ContMDiffAt IM 𝓘(ℝ,Y) (state (m+1)).F (e.symm x) := by
-    apply (atPost.comp _ (contMDiffAt_of_mem_maximalAtlas he hs)).congr_of_eventuallyEq
-    have near : e ⁻¹' Ω ∈ 𝓝 (e.symm x) :=
-      (e.continuousAt hs).preimage_mem_nhds (op.mem_nhds (hit.symm ▸ hx))
-    filter_upwards [e.open_source.mem_nhds hs,near] with z hz hzΩ
-    have val := paid.after.map_eq (show e z∈Ω from hzΩ)
-    simpa only [Function.comp_apply,e.left_inv hz] using val
-  exact atState.mdifferentiableAt (by simp)
+    {x : X} (hx : x∈Ω) : MDifferentiableAt IM 𝓘(ℝ,Y) (realize (n:=n) data bank initial width height p u (m+1)).F (e.symm x) := by
+  exact (funded_in_chart_smooth _ _ e he Ω op sub paid.post_smooth paid.after.map_eq x hx).mdifferentiableAt (by simp)
 
 end Prefix
 
@@ -139,7 +151,7 @@ def funded_recipe_shape_inputs
     (subset : Ω ⊆ Ω₀) (within : MapsTo w₀.point V Ω) (withinK : MapsTo w₀.point V K)
     (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Rest)) (recipe : Recipe M m k) (χ : Fin m→M→ℝ)
     (initial : M→Y) (S : ∀ x,CriticalEmbedding.E q →ₗᵢ[ℝ] normalSpace (I:=IM) initial x)
-    (weak : Fin k→M→Y) (width : Fin m→Scale) (p : Scale) (L B a : ℝ)
+    (weak : Fin k→M→Y) (width : Fin m→FiniteInstallationFamily.Scale) (p : FiniteInstallationFamily.Scale) (L B a : ℝ)
     (ha : 0<a) (column divided axes cut : ℝ≥0)
     (e : OpenPartialHomeomorph M X) (he : e∈IsManifold.maximalAtlas IM ∞ M)
     (op : IsOpen Ω) (target : Ω ⊆ e.target) (rle : (p:ℝ)≤1)
@@ -181,7 +193,7 @@ def funded_recipe_shape_inputs
   have mat : MapsTo w.point V Ω := v.material
   have old : nativePosition physical w.center w.scale=w.old :=
     congrArg (fun u : Window Reg Lab (Fin m) Copy n d N => u.old) fixed
-  have read := funded_post_physical_firsts data bank initial e Ω width p height u L B a column w.eOld op reads
+  have read := funded_post_physical_firsts (J:=J) data bank initial e Ω width p height u L B a column w.eOld op reads
   have aff : ContDiff ℝ ∞ w.point := contDiff_const.add (contDiff_id.const_smul _)
   have oldSmooth : ContDiffOn ℝ ∞ w.old V := by
     rw [←old]
@@ -200,7 +212,7 @@ def funded_recipe_shape_inputs
   have sameReader : ((q:ℝ)*((2:ℝ)^J*(1+(cut:ℝ))*(axes:ℝ)))=(price.reader:ℝ) := by
     simp [price,fundedShapePrices,FundedShapeCaps.prices]
   have reader : JetBudget J nativeScale w.domain w.observations (frame.reader w.C) (price.reader:ℝ) :=
-    sameReader ▸ funds.1
+    by rw [← sameReader]; exact funds.1
   have oldFee : hist.oldFirst ≤ price.firsts := le_max_left _ _
   have changeFee : divided ≤ price.firsts := le_max_right _ _
   have rawFirst : WeightedJetBound (J+1) nativeScale V (fderiv ℝ w.old) price.firsts :=

@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeElectedSliceRegularity
 import CriticalEmbedding.Coefficients.NativeElectedDebitAmplitude
 import CriticalEmbedding.Coefficients.OriginalPulsePacketElection
 
@@ -14,9 +15,7 @@ open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorPro
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
-open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
-  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
-  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+open SliceCoordinates Stress NativeStress Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
   Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
   Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
@@ -24,6 +23,7 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
 open Installation.TerminalShapeBudget Installation.TerminalMetricBudget
 open scoped AtlasParameterInstances
 
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
@@ -41,7 +41,6 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
-local notation "Angles" => Torus (n/20)
 local notation "Arr" => FourColumnFamily n Amb
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
@@ -65,8 +64,6 @@ local notation "Raw" => (Fin (4*n) → FourEnergy →L[ℝ] Amb)
 local notation "lo₄" => materialPulseLower 4
 local notation "hi₄" => materialPulseUpper 4
 
-/-- The normalized slab coordinate of the physical incoming acceleration.
-The formula uses the same two strict bounds for all histories. -/
 def physicalPulseCoordinate {u v : ℝ} (width : u<v) (p : Icc u v) : Pulse :=
   ⟨(p.val-u)/(v-u),div_nonneg (sub_nonneg.mpr p.property.1) (sub_nonneg.mpr width.le),
     (div_le_one (sub_pos.mpr width)).mpr (sub_le_sub_right p.property.2 _)⟩
@@ -104,14 +101,14 @@ theorem reference_pulse_debit_prices (metric : Reference.Draft.Metric n M)
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (rangeSite : ∀ j,range (ds j)⊆Icc 0 1)
     (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
     (win : NativeExactHeldWindow «D» raw z m ρ sf θ d ds b g lo₄ hi₄ δ C code) :
-    ∃ cap>0,∃ limit>0,∀ ε'∈Ioc 0 limit,
+    ∃ cap > (0 : ℝ),∃ limit : ℝ,0<limit ∧ ∀ ε'∈Ioc (0 : ℝ) limit,
       ∀ (r : OldLine n → M → ℝ) (ordRatio : Fin «D».beforePulse → ℝ) (pRatio tRatio cost : ℝ),
       0<cost → (∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (r i)) →
       let Eₚ := materialReferencePulseEnergy «D» raw z m ρ θ ds ε' weight weak fields cost
       let H := materialEnergyDebit «D» raw z m ρ sf θ d ds ε' δ C code r ordRatio pRatio tRatio cost
         (fun _ => 1) Eₚ
       (∀ x,0≤Eₚ x ∧ Eₚ x≤cap) ∧ H.Smooth (n := n) ∧
-        ∃ L>0,∀ A : ℝ,Phase1.IsSmoothSymmetricTensor (H.family (n := n) A) ∧
+        ∃ L > (0 : ℝ),∀ A : ℝ,Phase1.IsSmoothSymmetricTensor (H.family (n := n) A) ∧
           ∀ x v,|H.family A x v v|≤L*A^2*metric.inner x v v := by
   obtain ⟨cap,hcap,bound⟩ := exists_reference_pulse_energy_cap 4
   obtain ⟨limit,positive,works⟩ := materialEnergyDebit_price_window
@@ -137,15 +134,15 @@ theorem exists_reference_pulse_debit_prices (metric : Reference.Draft.Metric n M
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (rangeSite : ∀ j,range (ds j)⊆Icc 0 1)
     (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
     (win : NativeExactHeldWindow «D» raw z m ρ sf θ d ds b g lo₄ hi₄ δ C code) :
-    ∃ cap>0,∃ (μ : Fin 4 → M → ℝ) (v : Fin 4 → M → Amb)
-      (hw : ReferencePulseFields (f := f) μ v),∃ limit>0,∀ ε'∈Ioc 0 limit,
+    ∃ cap > (0 : ℝ),∃ (μ : Fin 4 → M → ℝ) (v : Fin 4 → M → Amb)
+      (hw : ReferencePulseFields (f := f) μ v),∃ limit : ℝ,0<limit ∧ ∀ ε'∈Ioc (0 : ℝ) limit,
       ∀ (r : OldLine n → M → ℝ) (ordRatio : Fin «D».beforePulse → ℝ) (pRatio tRatio cost : ℝ),
       0<cost → (∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (r i)) →
       let Eₚ := materialReferencePulseEnergy «D» raw z m ρ θ ds ε' μ v hw cost
       let H := materialEnergyDebit «D» raw z m ρ sf θ d ds ε' δ C code r ordRatio pRatio tRatio cost
         (fun _ => 1) Eₚ
       (∀ x,0≤Eₚ x ∧ Eₚ x≤cap) ∧ H.Smooth (n := n) ∧
-        ∃ L>0,∀ A : ℝ,Phase1.IsSmoothSymmetricTensor (H.family (n := n) A) ∧
+        ∃ L > (0 : ℝ),∀ A : ℝ,Phase1.IsSmoothSymmetricTensor (H.family (n := n) A) ∧
           ∀ x v,|H.family A x v v|≤L*A^2*metric.inner x v v := by
   obtain ⟨μ,v,hw⟩ := referencePulse_materials seed
   let fields' : ReferencePulseFields (f := f) μ v := hw
