@@ -1,4 +1,5 @@
-import CriticalEmbedding.Coefficients.NativeSmallPathOpen
+import CriticalEmbedding.Coefficients.CompactProjectiveRoots
+import Mathlib.Geometry.Manifold.PartitionOfUnity
 import CriticalEmbedding.Coefficients.Continuation.CommonElection
 import CriticalEmbedding.Coefficients.ColoredSiteElection
 import Mathlib.Topology.Order.Lattice
@@ -13,6 +14,8 @@ This gives the refinement needed for the section construction without a
 triangulation hypothesis on the material manifold.
 -/
 noncomputable section
+set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 100000
 
 open Set Function Filter MeasureTheory Manifold
 open scoped Classical BigOperators ContDiff Topology
@@ -54,14 +57,15 @@ theorem ae_no_material_ties (K : Set X) (compact : IsCompact K) (s : X → Fin p
 excessive sublist. A repeated label is never charged. -/
 theorem tieGap {Y : Type*} [TopologicalSpace Y] [CompactSpace Y] (s : Y → Fin p → ℝ) (hs : Continuous s)
     (ht : ∀ y,∀ e : Fin (d+2) ↪ Fin p,tieDifferences e (s y)≠0) :
-    ∃ δ : ℝ,0<δ ∧ ∀ y,∀ e : Fin (d+2) ↪ Fin p,∃ j : Fin (d+1),δ<|s y (e j.succ)-s y (e 0)| := by
-  have each (e : Fin (d+2) ↪ Fin p) : ∀ᶠ t in 𝓝 (0:ℝ),∀ y,∃ j : Fin (d+1),t<|s y (e j.succ)-s y (e 0)| := by
-    apply compact_mark_eventually (0:ℝ)
+    ∃ δ : ℝ,0<δ ∧ ∀ y,∀ e : Fin (d+2) ↪ Fin p,∃ j : Fin (d+1),δ < |s y (e j.succ)-s y (e 0)| := by
+  have each (e : Fin (d+2) ↪ Fin p) : ∀ᶠ t in 𝓝 (0:ℝ),∀ y,∃ j : Fin (d+1),t < |s y (e j.succ)-s y (e 0)| := by
+    apply compact_mark_eventually (0 : ℝ) (fun v : ℝ × Y =>
+      ∃ j : Fin (d+1), v.1 < |s v.2 (e j.succ) - s v.2 (e 0)|)
     intro y
     obtain ⟨j,hj⟩ : ∃ j,tieDifferences e (s y) j≠0 := by
       by_contra! h
       exact ht y e (funext h)
-    have eq : 0<|s y (e j.succ)-s y (e 0)| := abs_pos.mpr hj
+    have eq : 0 < |s y (e j.succ)-s y (e 0)| := abs_pos.mpr hj
     have fn : Continuous (fun v : ℝ × Y => |s v.2 (e j.succ)-s v.2 (e 0)|) :=
       ((((continuous_apply _).comp hs).comp continuous_snd).sub (((continuous_apply _).comp hs).comp continuous_snd)).abs
     filter_upwards [(isOpen_lt continuous_fst fn).mem_nhds eq] with v hv
@@ -78,6 +82,7 @@ variable {V H X : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ V H} [I.Boundaryless] [TopologicalSpace X]
   [ChartedSpace H X] [T2Space X] [SigmaCompactSpace X] [IsManifold I ∞ X] {d p : ℕ}
 
+include I in
 /-- A finite, arbitrarily prescribed open cover has continuous subordinate
 weights with at most `d+1` active labels. The original labels are retained. -/
 theorem boundedMultiplicity (K : Set X) (compact : IsCompact K) (U : Fin p → Set X)
@@ -108,7 +113,7 @@ theorem boundedMultiplicity (K : Set X) (compact : IsCompact K) (U : Fin p → S
     have b : ‖a‖<r := by simpa only [B,Metric.mem_ball,dist_zero_right] using ha
     simpa only [Real.norm_eq_abs] using (pi_norm_lt_iff hr).mp b i
   let f (x : X) (i : Fin p) := a i+χ i x
-  have cf : Continuous f := continuous_pi fun i => continuous_const.add (χ i).continuous
+  have cf : Continuous f := continuous_pi fun i => continuous_const.add (χ i).property.continuous
   letI : CompactSpace K := isCompact_iff_compactSpace.mp compact
   obtain ⟨δ,hδ,gap⟩ := tieGap (fun y : K => f y.val) (cf.comp continuous_subtype_val)
     (fun y e => tie y.val y.property e)
@@ -149,13 +154,14 @@ theorem boundedMultiplicity (K : Set X) (compact : IsCompact K) (U : Fin p → S
   · intro x hx
     by_contra! big
     let activeSet := Finset.univ.filter (fun i => 0<w i x)
-    obtain ⟨S,hS,size⟩ := Finset.exists_subset_card_eq (s := activeSet) (show d+2≤activeSet.card by omega)
+    change d + 1 < activeSet.card at big
+    obtain ⟨S,hS,size⟩ := Finset.exists_subset_card_eq (s := activeSet) (Nat.succ_le_of_lt big)
     let enum : Fin (d+2) ≃ S := (Fintype.equivFinOfCardEq (by simpa using size)).symm
     let e : Fin (d+2) ↪ Fin p := enum.toEmbedding.trans ⟨Subtype.val,Subtype.val_injective⟩
     have low (j : Fin (d+2)) : top x-τ<f x (e j) :=
       (active _ _).mp ((Finset.mem_filter.mp (hS (enum j).property)).2)
     obtain ⟨j,strict⟩ := gap (⟨x,hx⟩ : K) e
-    change δ<|f x (e j.succ)-f x (e 0)| at strict
+    change δ < |f x (e j.succ)-f x (e 0)| at strict
     have sep : |f x (e j.succ)-f x (e 0)|<δ := by
       rw [abs_lt]
       constructor <;> linarith [low j.succ,low 0,leTop (e j.succ) x,leTop (e 0) x,min_le_left δ r]
@@ -300,11 +306,18 @@ theorem material_slab_colored_weights (ord : lo≤hi) (U : Fin p → Set Slo)
         ∀ y s t,0<W s y → 0<W t y → upperSiteColor s=upperSiteColor t → s=t := by
   classical
   let K : Set Full := (univ : Set M) ×ˢ Icc lo hi
-  let ret (x : Full) : Slo := (x.1,SmallEndpoint.clampPulse ord x.2)
+  let clip (t : ℝ) : Icc lo hi :=
+    ⟨max lo (min t hi), le_max_left _ _, max_le ord (min_le_right _ _)⟩
+  have cclip : Continuous clip :=
+    (continuous_const.max (continuous_id.min continuous_const)).subtype_mk _
+  have fixed (t : Icc lo hi) : clip t.val = t := by
+    apply Subtype.ext
+    exact (congrArg (max lo) (min_eq_left t.property.2)).trans (max_eq_right t.property.1)
+  let ret (x : Full) : Slo := (x.1,clip x.2)
   let emb (y : Slo) : Full := (y.1,y.2.val)
-  have cr : Continuous ret := continuous_fst.prodMk ((SmallEndpoint.clampPulse_continuous ord).comp continuous_snd)
+  have cr : Continuous ret := continuous_fst.prodMk (cclip.comp continuous_snd)
   have ce : Continuous emb := continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)
-  have fix (y : Slo) : ret (emb y)=y := Prod.ext rfl (SmallEndpoint.clampPulse_on ord y.2)
+  have fix (y : Slo) : ret (emb y)=y := Prod.ext rfl (fixed y.2)
   have mem (y : Slo) : emb y∈K := ⟨mem_univ _,y.2.property⟩
   let V (i : Fin p) := ret ⁻¹' U i
   have all : K ⊆ ⋃ i,V i := fun x _ => mem_iUnion.mpr (cover (ret x))
