@@ -549,7 +549,9 @@ theorem exists_selected_material_grid_stage_with_rows (ex : Cuts → Row → ℝ
       intro a z _
       change _ ≤ (nativeGridCountRate «ι» n:ℝ)*(L).amplitude^(-(0:ℝ))
       rw [neg_zero,Real.rpow_zero,mul_one]
-      simpa [nativeGridCountRate] using cutCount a z
+      have countBound : ((Finset.image cell (activeIntegerPacketModes (L).chart (fun a ↦ (out a).source)
+          (fun a ↦ (out a).body) a z)).card : ℝ) ≤ (Fintype.card «ι» : ℝ) * 2 ^ n := cutCount a z
+      simpa only [nativeGridCountRate, NNReal.coe_mul, NNReal.coe_natCast, NNReal.coe_pow, NNReal.coe_ofNat] using countBound
     meanCount := meanData.count
     summands := meanData.summands
     meanValue := meanData.value
@@ -681,7 +683,7 @@ theorem selectedGridInputs_of_material (inverse : MixedInverseRates) (C : Materi
   intro c l
   have row := actual c l (seen c l)
   refine ⟨W c l,row.origin,row.frequency,row.phase,row.wavelength,row.samples,row.outer.trans row.samples,?_,?_,?_,?_⟩
-  · rw [← row.samples]; exact row.solving
+  · erw [← row.samples]; exact row.solving
   · rw [row.exponent]; exact kinds c l
   · rw [row.determinant]
     apply rawCost.buffered_floor
@@ -1423,7 +1425,7 @@ theorem exists_fixedMoment_selected_quartic_at_reserved_order_with_geometry
   have caps := earlyMixedTotals_spec (κ := Key) (q := q) j β basis base.atlas winₘ topₕ d Rₘ ratesₕ
     (N : ℝ≥0).property K₀ E₀
   refine ⟨s,hs,t,ht,v,hv,gs,gt,gv,rfl,zero,?_⟩
-  apply quarticPacketPrices_of_reserved_grid_stages (Cuts := Cuts) j β basis r m demand Rₘ Qₕ
+  apply quarticPacketPrices_of_reserved_grid_stages («Cuts» := Cuts) j β basis r m demand Rₘ Qₕ
     (nativeGridCountRate «ι» n) Lₘ Uₕ coverₕ block s t v K₀ E₀
     (fun a z hz ↦ ⟨(price a z hz).some.lower_order (Nat.le_max_left m demand)⟩)
     total.1 total.2 caps.1 caps.2.2.1 caps.2.2.2.1 budget
