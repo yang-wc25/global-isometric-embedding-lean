@@ -63,6 +63,7 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeI
 
 local notation "Nrm" => normalSpace (I := IM) f
 open Installation.FiniteInstallationFamily Endpoint Endpoint.InvoicePrimitives
+open Incidence.ActualCopies DirectedMasterFunding
 
 
 local notation "Pulse" => Icc (0 : ℝ) 1
@@ -220,8 +221,9 @@ theorem elected_initial_event_bound
     have owner : initialReceiver i.2.1.val=i.1.val := source
     have actual : |H.cutoff i.2.1 y*size i.1 y|≤ cut*radius := by
       change |d i.2.1.val x*fundedHistoryStrength «D» σ strength (fun a => (pulse a).val) i.1.val x|≤_
-      rw [← owner]
-      exact pulse_site_bound marked strength pulse _ _ cut (cutBound _ _)
+      have bound := pulse_site_bound («D»:=«D») marked strength pulse i.2.1.val x cut (cutBound i.2.1.val x)
+      rw [owner] at bound
+      exact bound
     have scalar : |-(2:ℝ)*H.masterAmplitude*H.code i.1 i.2.2.1|≤2*slot := by
       rw [mul_assoc,abs_mul]
       have two : |-(2:ℝ)|=2 := by norm_num
@@ -239,18 +241,6 @@ private abbrev electedCopyShare (g : Group) (c : Fin 2) (x : M) : ℝ :=
   ((ClosedCopyPrograms.partitions (I := IM) «D».name core d ds copies).choose g c) x
 local notation "pieces" => electedCopyShare core copies
 local notation "Share" => nativeFundedPartition (N := criticalDim n) «D» reference pieces
-local notation "Occ" => (Σ o : Ev,Σ c : Fin 2,Fin ((Scheme) o c).count)
-
-local notation "CostBound" cap:arg =>
-  (∀ (o : Fin «D».beforePulse → ℝ) (up rt strength : ℝ) (t : M → Pulse) (pulse : M → Point)
-    (pull : Model → M) (L : ∀ x : M, WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target),
-    let T := terminalFourierChartData (Table t) pull
-    let H := terminalDebitChartData (Debit o up rt strength) pull
-    let plan := nativeInvoicePlan (N := criticalDim n) «D» z m raw pull ε pieces H
-    let axes := fun a y => fundedTerminalNamedAxis (L (pull y)) a
-    let size := fun a y => fundedHistoryStrength «D» σ strength (fun x => (pulse x).val) a (pull y)
-    let packet₀ := fundedCarriedMainPacket T H (fun y => L (pull y)) id
-    ∀ (j : plan.Entry) y,|plan.slowCharge (packet₀.amplitude (receivingScale H axes size)) j y|≤ cap)
 
 /-- Bound every actual individual copy and payer. Its funding coefficient
 comes from the fixed integer and measuring parameter, and its share from
@@ -259,7 +249,16 @@ later split, height, amplitude or radius. -/
 theorem elected_initial_copy_charge
     (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (marked : ∀ j,tsupport (d j)⊆interior {x | σ j x=1}) :
-    ∃ cap>0,CostBound cap := by
+    ∃ cap>0,
+    (∀ (o : Fin «D».beforePulse → ℝ) (up rt strength : ℝ) (t : M → Pulse) (pulse : M → Point)
+    (pull : Model → M) (L : ∀ x : M, WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target),
+    let T := terminalFourierChartData (Table t) pull
+    let H := terminalDebitChartData (Debit o up rt strength) pull
+    let plan := nativeInvoicePlan (N := criticalDim n) «D» z m raw pull ε pieces H
+    let axes := fun a y => fundedTerminalNamedAxis (L (pull y)) a
+    let size := fun a y => fundedHistoryStrength «D» σ strength (fun x => (pulse x).val) a (pull y)
+    let packet₀ := fundedCarriedMainPacket T H (fun y => L (pull y)) id
+    ∀ (j : plan.Entry) y,|plan.slowCharge (packet₀.amplitude (receivingScale H axes size)) j y|≤ cap) := by
   classical
   obtain ⟨A,hA,events⟩ := elected_initial_event_bound (seed := seed) (B := B) (spray := spray) (q := q)
     (weight := weight) (weak := weak) (fields := fields) hsf hds hd marked
@@ -268,7 +267,7 @@ theorem elected_initial_copy_charge
     let program := ClosedCopyPrograms.partitions (I := IM) «D».name core d ds copies
     exact (native_funded_partition_smooth (N := criticalDim n) «D» reference _ program.choose j.1 j.2).continuous
   obtain ⟨P,hP,partition⟩ := compact_finite_values share reg
-  let weightOf := fun j : Occ => ((Scheme) j.1 j.2.1).weight j.2.2
+  let weightOf := fun j : (Σ o : Ev,Σ c : Fin 2,Fin ((Scheme) o c).count) => ((Scheme) j.1 j.2.1).weight j.2.2
   obtain ⟨F,hF,fee⟩ := uniform_finite_values weightOf
   refine ⟨(P*A)*F,mul_pos (mul_pos hP hA) hF,?_⟩
   intro o up rt strength t pulse pull L T H plan axes size packet₀ j y
