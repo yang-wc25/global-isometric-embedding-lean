@@ -514,7 +514,10 @@ theorem funded_scalar_remainder_smooth
     e.target (df left hl) (df right hr) (df angle hw) (df shift hs) (df step ht)
   apply (((reg part hp).mul (reg amp ha)).smul remainder).congr
   intro z hz
-  simp only [Pi.smul_apply,der,inv,Function.comp_apply,terminal_scalar_first_chart left hl e he hz,
+  change _ = (part (e.symm z)*amp (e.symm z)) •
+    fund.remainder (der left z) (der right z) (der angle z) (der shift z) (der step z)
+  dsimp only [der, inv]
+  rw [terminal_scalar_first_chart left hl e he hz,
     terminal_scalar_first_chart right hr e he hz,terminal_scalar_first_chart angle hw e he hz,
     terminal_scalar_first_chart shift hs e he hz,terminal_scalar_first_chart step ht e he hz]
 
