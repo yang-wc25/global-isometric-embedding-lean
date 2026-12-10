@@ -340,7 +340,7 @@ theorem quarticFoldedSourceRows_prepaid_seed
     (fun hi ↦ ⟨fun l ↦ ((third hi).1 l).1.budget.2.1,(third hi).2⟩)
   let Cst := (2:ℝ)^N*‖integerFeedbackStressRead j‖*forcingTransitionPrice (T:ℝ) N
   have t0 : 0 ≤ forcingTransitionPrice (T:ℝ) N := by unfold forcingTransitionPrice packetTransportPrice; positivity
-  have c0 : 0 ≤ Cst := mul_nonneg (mul_nonneg (by positivity) (norm_nonneg _)) t0
+  have c0 : 0 ≤ Cst := mul_nonneg (mul_nonneg (by positivity) (ContinuousLinearMap.opNorm_nonneg _)) t0
   have fixed : (ForcingSeedRate.fixed Cst.toNNReal).Pays h δ τ 0 Cst :=
     ForcingSeedRate.fixed_pays c0 (by rw [Real.coe_toNNReal _ c0])
   have both := (price m).add hh small hδ hτ (price (-m))
@@ -770,9 +770,9 @@ theorem forcingSeed_mixed_slot_mass {I Cut : Type*} [DecidableEq I] [DecidableEq
   refine sum.trans_eq ?_
   unfold ForcingSeedRate.value mixedActiveSeedRate
   push_cast
-  have hexp : -(↑pieces.loss * τ + ↑degree * (↑primary.loss * τ) + ↑source.loss * τ) =
-      -(↑pieces.loss + ↑degree * ↑primary.loss + ↑source.loss) * τ := by ring
-  rw [hexp]
+  apply congrArg (· * _)
+  apply congrArg (_ * ·)
+  apply congrArg (h ^ ·)
   ring
 
 /-- Adding the actual mean and dropping the zero-germ exterior yields
