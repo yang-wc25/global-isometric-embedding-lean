@@ -46,19 +46,21 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
-  {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+  («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
-  (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+  {lo hi : ℝ} {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
-local notation "G" => (Probe D.atlas → ℝ)
+local notation "G" => (Probe «D».atlas → ℝ)
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Endp" ε' => UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+local notation "Endp" ε' => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
 
 
 open CategoryTheory
@@ -73,7 +75,7 @@ attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
+local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
 
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 local notation "ℓ" => sprayLabel n
@@ -90,45 +92,49 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 open NativeStress
 local notation "lowerₚ" => materialPulseLower 4
 local notation "upperₚ" => materialPulseUpper 4
-local notation "orderₚ" => (materialPulseInterval 4).2.1.le
+local notation "orderₚ" => le_of_lt (And.left (And.right (materialPulseInterval 4)))
 local notation "radius₁" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
 local notation "PhysicalSlow" => (M × Icc lowerₚ upperₚ)
-local notation "accel" B q y i => materialSpray (f := f) radius₁ B (materialRawDecode q) y i
+local notation "accel" B:arg q:arg y:arg i:arg => materialSpray (f := f) radius₁ B (materialRawDecode (n := n) q) y i
 
 
 open Endpoint CriticalEmbedding.Reference Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
-local notation "Site" => RetainedSite n (D.beforePulse+1)
+local notation "Site" => RetainedSite n («D».beforePulse+1)
 local notation "Time" => Icc (0:ℝ) 1
 local notation "Q" => ((n-2)*(n-1)/2)
 
 variable (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n)
-  (height : M → CriticalEmbedding.E Q) (s : ℝ) (dist : M → M → ℝ) (cb db : ℝ)
-  (lim : M → Amb) (χ : Site → M → ℝ) (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb)
+  (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (s : ℝ) (dist : M → M → ℝ) (cb db : ℝ)
+  (lim : M → ReferenceAmbient n) (χ : RetainedSite n («D».beforePulse+1) → M → ℝ)
+  (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → ReferenceAmbient n)
   (fields : ReferencePulseFields (f := f) weight weak)
 
-local notation "Hdebit" e ratios p t cost => electedInnerDebit D raw z m ρ sf θ d ds e δ C code
+local notation "Hdebit" e ratios p t cost => electedInnerDebit «D» raw z m ρ sf θ d ds e δ C code
   χ weight weak fields (fun _ _ => 1) ratios p t cost
-local notation "Tread" B spray q pulse => electedFourierTable D raw z m ρ sf θ d ds ε δ C code
-  seed orderₚ radius₁ B spray (materialRawDecode q) pulse
+local notation "Tread" B spray q pulse => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
+  seed orderₚ radius₁ B spray (materialRawDecode (n := n) q) pulse
 
 
-variable (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height)
-  (ratios : Fin D.beforePulse → ℝ) (rp rt strength A price η μ : ℝ)
-  (B : M×ℝ → Arr)
-  (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) orderₚ radius₁ B)
-  (q : Parameter) (u : M → Amb)
+variable (hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
+  (ratios : Fin «D».beforePulse → ℝ) (rp rt strength A price η μ : ℝ)
+  (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
+  (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+    (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ)) B)
+  (q : Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)
+  (u : M → ReferenceAmbient n)
 
 local notation "H₁" => Hdebit ε ratios rp rt strength
-local notation "Placed" => OriginalGraphAt g₀ g h₇ height s dist cb db lim f (H₁.family (n := n) A) A price η u
 local notation "physical" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
 local notation "Th" t => Tread B spray q t
 local notation "priceRead" => (∀ τ : M → Time,
   (Th τ).RowSeparation H₁ ∧ (Th τ).install H₁=H₁ ∧
-    ∀ a x (v w : TangentSpace IM x),(Th τ).meanValue H₁ a x v w=H₁.family a x v w)
+    ∀ a x (v w : TangentSpace IM x),(Th τ).meanValue H₁ a x v w=(H₁).family a x v w)
 
-variable {b D raw z m ρ sf θ d ds ε δ C code seed g g₀ h₇ height s dist cb db lim χ weight weak fields}
+variable {b «D» raw z m ρ sf θ d ds ε δ C code seed g g₀ h₇ height s dist cb db lim χ weight weak fields}
 variable {hh ratios rp rt strength A price η μ B spray q u}
-variable (place : Placed)
+variable (place : OriginalGraphAt g₀ g h₇ height s dist cb db lim f
+  ((electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C code χ weight weak fields
+    (fun _ _ => 1) ratios rp rt strength).family (n := n) A) A price η u)
 
 /-- The bilinear map whose native derivatives are controlled by the
 jet purchase has exactly the original metric, the realized graph Gram
@@ -137,45 +143,45 @@ theorem mean_original_coordinate_read (read : priceRead) (τ : M → Time)
     (e : OpenPartialHomeomorph M Model) (z v w : Model) :
     let x := e.symm z
     let L := inverseChartDifferential e z
-    initialSlowDefectCoordinates g (H₁.family A) physical e z v w =
+    initialSlowDefectCoordinates g ((H₁).family A) physical e z v w =
       g.inner x (L v) (L w)-(Th τ).meanValue H₁ A x (L v) (L w)-
         inducedMetric (I := IM) physical x (L v) (L w) := by
   intro x L
   rw [(read τ).2.2] <;> rfl
 
-local notation "innerData" => innerPulseRecipe D raw z m ρ θ ds χ ε strength weight
+local notation "innerData" => innerPulseRecipe «D» raw z m ρ θ ds χ ε strength weight
 local notation "member₄" => (fun (i : Fin 4) (x : M) _ => fields.2.2.2.1 i x)
-local notation "physicalHeight" => inventoryHeight D height
+local notation "physicalHeight" => inventoryHeight «D» height
 local notation "initial" => referenceGraph u physicalHeight s
 local notation "columns" => actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄
 local notation "valid" => actualGraphColumns_valid innerData f u physicalHeight s place.smooth
-  (inventoryHeight_smooth D hh) place.immersive place.door weak member₄
+  (inventoryHeight_smooth «D» hh) place.immersive place.door weak member₄
   (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
 
 /-- Each allowed later history of these concrete columns has the
 physical incoming speed and pulse energy. The original metric error is
 evaluated with that speed, even if it varies across the manifold. -/
 def PlacedHistoryReadings : Prop :=
-  ∀ (width : Fin D.beforePulse → Scale) (slope : Fin D.beforePulse → ℝ)
-    (pulseWidth : Scale) (pulseSlope : ℝ),
+  ∀ (width : Fin «D».beforePulse → Installation.FiniteInstallationFamily.Scale) (slope : Fin «D».beforePulse → ℝ)
+    (pulseWidth : Installation.FiniteInstallationFamily.Scale) (pulseSlope : ℝ),
     let st := realize (n := n) innerData columns initial width slope pulseWidth pulseSlope
-    ∀ doors : ∀ j≤D.beforePulse,ProjectionDoor (n := n) (st j).F (st (j+1)).F,
-    let prior := st D.beforePulse
-    let carry := realize_carries innerData columns initial width slope pulseWidth pulseSlope valid doors D.beforePulse
+    ∀ doors : ∀ j≤«D».beforePulse,ProjectionDoor (n := n) (st j).F (st (j+1)).F,
+    let prior := st «D».beforePulse
+    let carry := realize_carries innerData columns initial width slope pulseWidth pulseSlope valid doors «D».beforePulse
     let speed := incomingPulseMark innerData columns initial prior valid carry pulseWidth
     let τ := fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 (speed x)
     let T := Th τ
     T.RowSeparation H₁ ∧ T.install H₁=H₁ ∧
       (∀ x,sprayPulse lowerₚ upperₚ orderₚ (τ x)=speed x ∧
         (speed x).val∈Ioo lowerₚ upperₚ ∧
-        H₁.pulseEnergy x=PulseCompanion.energy (2*Real.pi) (fun t => pulseK innerData columns prior (x,t))) ∧
+        (H₁).pulseEnergy x=PulseCompanion.energy (2*Real.pi) (fun t => pulseK innerData columns prior (x,t))) ∧
       (∀ x (v : TangentSpace IM x),v≠0 →
         let e := (g.inner x v v-inducedMetric (I := IM) initial x v v-T.meanValue H₁ A x v v)/μ^2
         0<e ∧ e<η*g₀.inner x v v/μ^2) ∧
       ∀ (e : OpenPartialHomeomorph M Model) (z v w : Model),
         let x := e.symm z
         let L := inverseChartDifferential e z
-        initialSlowDefectCoordinates g (H₁.family A) physical e z v w =
+        initialSlowDefectCoordinates g ((H₁).family A) physical e z v w =
           g.inner x (L v) (L w)-T.meanValue H₁ A x (L v) (L w)-inducedMetric (I := IM) initial x (L v) (L w)
 
 theorem placed_inner_history_reads (hμ : 0<μ) (read : priceRead) :
@@ -191,23 +197,24 @@ theorem placed_inner_history_reads (hμ : 0<μ) (read : priceRead) :
       (actualGraph_pulse_energy innerData f u physicalHeight s place.immersive place.door weak member₄ x (2*Real.pi))).symm
   · intro x v hv
     dsimp only
-    rw [inventory_graph_tensor D h₇ u height s place.smooth hh x v v,table.2.2 A x v v]
+    rw [inventory_graph_tensor «D» h₇ u height s place.smooth hh x v v,table.2.2 A x v v]
     have h := place.error x v hv
     exact ⟨div_pos h.1 (sq_pos_of_pos hμ),(div_lt_div_iff_of_pos_right (sq_pos_of_pos hμ)).2 h.2⟩
   · intro e z v w
     dsimp only
-    rw [inventory_graph_tensor D h₇ u height s place.smooth hh]
+    rw [inventory_graph_tensor «D» h₇ u height s place.smooth hh]
     exact mean_original_coordinate_read (g := g) (h₇ := h₇) (height := height) (s := s) (u := u) (seed := seed) (spray := spray) (q := q) read τ e z v w
 
-variable {ι : Type*} [Finite ι] (chart : ι → OpenPartialHomeomorph M Model)
-  (maximal : ∀ i,chart i∈IsManifold.maximalAtlas IM ∞ M) (K : ι → Set Model)
+variable {«ι» : Type*} [Finite «ι»] (chart : «ι» → OpenPartialHomeomorph M (CriticalEmbedding.E n))
+  (maximal : ∀ i,chart i∈IsManifold.maximalAtlas 𝓘(ℝ,CriticalEmbedding.E n) ∞ M)
+  (K : «ι» → Set (CriticalEmbedding.E n))
   (compact : ∀ i,IsCompact (K i)) (within : ∀ i,K i⊆(chart i).target)
 
 /-- A rotation is frozen first. The amplitude price has no dependency on
 the final horizontal map, absolute widths or desired terminal accuracy.
 All scalar and native-jet claims concern the same responding placement. -/
 def FixedRotationGraphProgram : Prop :=
-  ∀ (ratios : Fin D.beforePulse → ℝ) (rp rt strength : ℝ),0<strength →
+  ∀ (ratios : Fin «D».beforePulse → ℝ) (rp rt strength : ℝ),0<strength →
     let H := Hdebit ε ratios rp rt strength
     ∃ L A₀ price : ℝ,0<L ∧ 0<A₀ ∧ 0<price ∧
       (∀ A : ℝ,Phase1.IsSmoothSymmetricTensor (H.family (n := n) A) ∧
@@ -222,8 +229,8 @@ def FixedRotationGraphProgram : Prop :=
 
 include maximal compact within in
 theorem buy_fixed_rotation
-    (prices : GraphDebitPrices D raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
-    (allReads : ∀ (o : Fin D.beforePulse → ℝ) (p t c : ℝ) (τ : M → Time),
+    (prices : GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
+    (allReads : ∀ (o : Fin «D».beforePulse → ℝ) (p t c : ℝ) (τ : M → Time),
       let H := Hdebit ε o p t c
       let T := Th τ
       T.RowSeparation H ∧ T.install H=H ∧ ∀ a x (v w : TangentSpace IM x),T.meanValue H a x v w=H.family a x v w) :
@@ -253,16 +260,16 @@ include maximal compact within in
 the material fiber. The same rotation satisfies any prescribed conull
 extra test and then serves every allowed subsequent graph history. -/
 theorem elected_metric_history (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
-    (rotations : RotatedOriginalMean b D raw z m ρ sf θ d ds ε δ C code seed χ weight weak fields imm)
-    (prices : GraphDebitPrices D raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields) :
-    ∃ E : UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε (lo := lowerₚ) (hi := upperₚ),
+    (rotations : RotatedOriginalMean b «D» raw z m ρ sf θ d ds ε δ C code seed χ weight weak fields imm)
+    (prices : GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields) :
+    ∃ E : UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε (lo := lowerₚ) (hi := upperₚ),
       ∃ (V : Set (M×ℝ)) (B : M×ℝ → Arr),IsOpen V ∧ (univ : Set M) ×ˢ Icc lowerₚ upperₚ⊆V ∧
       ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V ∧ (∀ y∈V,∀ i,(∀ v,energyColumnOperator (B y i) v∈Nrm y.1) ∧ ‖B y i‖=1) ∧
       (∀ (y : PhysicalSlow) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-        (nativeGoodPairArrow D raw z m ρ sf θ d ds δ C code ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
-      ∃ spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) orderₚ radius₁ B,
+        (nativeGoodPairArrow (f := f) (lo := lowerₚ) (hi := upperₚ) «D» raw z m ρ sf θ d ds δ C code ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
+      ∃ spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) orderₚ radius₁ B,
         ∀ (extra : Parameter → Prop),(∀ᵐ q : Parameter,extra q) → ∀ U : Set Parameter, IsOpen U → 0∈U →
-          ∃ q∈U,extra q ∧ OriginalFourRotation b D raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B imm q ∧
+          ∃ q∈U,extra q ∧ OriginalFourRotation b «D» raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B imm q ∧
             (∀ (y : PhysicalSlow) (i : Label),seedColumnEnergy (accel B q y i)=1) ∧
             FixedRotationGraphProgram (hh := hh) (seed := seed) (spray := spray) (q := q) (chart := chart) (K := K)
               (g := g) (g₀ := g₀) (h₇ := h₇) (s := s) (dist := dist) (cb := cb) (db := db)
