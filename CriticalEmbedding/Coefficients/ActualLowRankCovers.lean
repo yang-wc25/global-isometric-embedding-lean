@@ -273,6 +273,12 @@ theorem original_low_rank_parameter_cover (hn : 100≤n) (hR : ∀ i,0<R i) :
 
 end Ambient
 
+private theorem contDiffOn_chart_pullback {U : Type*} {V : Type*} {T : Type*}
+    [NormedAddCommGroup U] [NormedSpace ℝ U] [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup T] [NormedSpace ℝ T] (e : U ≃L[ℝ] V) {g : V → T}
+    {s : Set V} (hg : ContDiffOn ℝ ∞ g s) : ContDiffOn ℝ ∞ (fun x => g (e x)) (e ⁻¹' s) :=
+  hg.comp e.contDiff.contDiffOn (mapsTo_preimage _ _)
+
 section First
 
 set_option maxHeartbeats 2700000
@@ -405,9 +411,10 @@ theorem original_low_first_cover (hn : 100≤n) (hR : ∀ i,0<R i) (κ : ℝ)
     have hRestrict : IsOpen restrict := hnp.inter (openV.preimage hmark.continuous)
     let W' := W ∩ g ⁻¹' restrict
     have hprg := proj.comp_contDiffOn hg
+    have hreparam := contDiffOn_chart_pullback e (hprg.mono (show W' ⊆ W from inter_subset_left))
     have openW : IsOpen W' := hg.continuousOn.isOpen_inter_preimage hW hRestrict
     refine ⟨U∩restrict,hU.inter hRestrict,⟨inU,np,here⟩,Module.finrank ℝ K,e ⁻¹' W',fun c => pr (g (e c)),?_,openW.preimage e.continuous,
-      (hprg.mono inter_subset_left).comp e.contDiff.contDiffOn (mapsTo_preimage _ _),?_,?_⟩
+      hreparam,?_,?_⟩
     · have dx : Module.finrank ℝ X=Module.finrank ℝ P+n/20+(n-1-1) := by
         simp only [X,FirstLowSource,Module.finrank_prod,Module.finrank_fin_fun,pencilWitnessCoordinates_finrank,Nat.add_assoc]
       change Module.finrank ℝ K + Fintype.card (OldLine n)+(2*n-1)+2*(n-1)=Module.finrank ℝ HostCoeffs+Module.finrank ℝ X+4 at dim
