@@ -248,6 +248,8 @@ end Cases
 
 section Physical
 
+attribute [local instance] rootChartNorm rootChartNS rootChartFD
+
 set_option maxHeartbeats 1400000
 set_option synthInstance.maxHeartbeats 100000
 set_option Elab.async false
@@ -481,7 +483,10 @@ theorem every_original_root_over_exceptional_in_cover
   obtain ⟨r,hr⟩ := Submodule.mem_span_singleton.mp hm
   have nz : r≠0 := fun z => hl (by rw [← hr,z,zero_smul])
   refine ⟨v,l₀,member,eq.trans ?_⟩
-  rw [← diff.1,← hr,record_scale_left x z.oldRows w r nz L hL]
+  have sameAngle : AngleLift w = AngleLift v := diff.1
+  refine (congrArg (fun t => record z.oldRows t l) sameAngle.symm).trans ?_
+  rw [← hr]
+  exact record_scale_left x z.oldRows w r nz L hL
 
 end Physical
 
