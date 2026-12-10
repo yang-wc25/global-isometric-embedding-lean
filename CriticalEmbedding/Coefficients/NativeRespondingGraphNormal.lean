@@ -19,7 +19,7 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbed
 local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Amb" => ReferenceAmbient n
 local notation "Q" => ((n-2)*(n-1)/2)
-local notation "Nrm" F x => normalSpace (I := IM) F x
+local notation "Nrm" F:arg x:arg => normalSpace (I := IM) F x
 
 section Transport
 variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) (P u : M → ReferenceAmbient n)

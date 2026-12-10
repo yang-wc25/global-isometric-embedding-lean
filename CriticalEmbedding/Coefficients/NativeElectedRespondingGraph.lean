@@ -112,7 +112,7 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbed
   [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
 local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Amb" => ReferenceAmbient n
-local notation "Nrm" F x => normalSpace (I := IM) F x
+local notation "Nrm" F:arg x:arg => normalSpace (I := IM) F x
 
 /-- For an actual horizontal C¹ reference and its H2 approximation
 contract, elect the normal bundle, pulse fields and rotating four-column
@@ -137,7 +137,7 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbed
 local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Amb" => ReferenceAmbient n
 local notation "Q" => ((n-2)*(n-1)/2)
-local notation "Nrm" F x => normalSpace (I := IM) F x
+local notation "Nrm" F:arg x:arg => normalSpace (I := IM) F x
 
 /-- The separating height is chosen once. After the R03 horizontal
 limit and its approximation estimates have been constructed for the
@@ -280,9 +280,9 @@ variable (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n)
   (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → ReferenceAmbient n)
   (fields : ReferencePulseFields (f := f) weight weak)
 
-local notation "Hdebit" e ratios p t cost => electedInnerDebit «D» raw z m ρ sf θ d ds e δ C code
+local notation "Hdebit" e:arg ratios:arg p:arg t:arg cost:arg => electedInnerDebit «D» raw z m ρ sf θ d ds e δ C code
   χ weight weak fields (fun _ _ => 1) ratios p t cost
-local notation "Tread" B spray q pulse => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
+local notation "Tread" B:arg spray:arg q:arg pulse:arg => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
   seed orderₚ radius₁ B spray (materialRawDecode (n := n) q) pulse
 
 /-- The uniform slow price and responding graph do not depend on the
