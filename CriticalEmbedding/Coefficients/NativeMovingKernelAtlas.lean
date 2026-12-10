@@ -430,10 +430,10 @@ theorem MaterialKernelPatch.original_mark_section (x : ChartSpace) (hx : x∈P.s
   (original_pulse_mark_section ord (μ x)).comp (P.mark_section x hx)
 
 def MaterialKernelPatch.rawSource : Set (Parameter×ChartSpace) :=
-  (fun p => (materialRawDecode p.1,p.2)) ⁻¹' P.source
+  (fun p => (materialRawDecode (n := n) p.1,p.2)) ⁻¹' P.source
 
 def MaterialKernelPatch.rawRead (p : Parameter×ChartSpace) :=
-  Graph ord radius B μ P.center P.domain P.compression P.center_onto (materialRawDecode p.1,p.2)
+  Graph ord radius B μ P.center P.domain P.compression P.center_onto (materialRawDecode (n := n) p.1,p.2)
 
 /-- Input for the local cubic and Schur elections. Only the raw rotations
 are varied in the onto statement. The point of the material chart stays
