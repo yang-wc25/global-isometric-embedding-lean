@@ -386,7 +386,7 @@ theorem original_low_first_cover (hn : 100≤n) (hR : ∀ i,0<R i) (κ : ℝ)
     have hRestrict : IsOpen restrict := hnp.inter (openV.preimage hmark.continuous)
     let W' := W ∩ g ⁻¹' restrict
     have openW : IsOpen W' := hg.continuousOn.isOpen_inter_preimage hW hRestrict
-    refine ⟨U∩restrict,hU.inter hRestrict,⟨orig ▸ inU,np,here⟩,Module.finrank ℝ K,e ⁻¹' W',fun c => pr (g (e c)),?_,openW.preimage e.continuous,
+    refine ⟨U∩restrict,hU.inter hRestrict,⟨(congrArg (fun t : Src => t∈U) orig).mp inU,np,here⟩,Module.finrank ℝ K,e ⁻¹' W',fun c => pr (g (e c)),?_,openW.preimage e.continuous,
       proj.comp_contDiffOn ((hg.mono inter_subset_left).comp e.contDiff.contDiffOn (mapsTo_preimage _ _)),?_,?_⟩
     · have dx : Module.finrank ℝ X=Module.finrank ℝ P+n/20+(n-1-1) := by
         simp only [X,FirstLowSource,Module.finrank_prod,Module.finrank_fin_fun,pencilWitnessCoordinates_finrank,Nat.add_assoc]
@@ -396,9 +396,10 @@ theorem original_low_first_cover (hn : 100≤n) (hR : ∀ i,0<R i) (κ : ℝ)
     · rintro _ ⟨c,⟨hW,hnp⟩,rfl⟩
       let t := g (e c)
       have inG : t∈U∩G ⁻¹' {0} := by rw [← im]; exact mem_image_of_mem _ hW
-      refine ⟨?_,hL (mark t),hnp.1,(hod t hnp.2).mp (congrArg (fun z => z.2.1) inG.2)⟩
+      have zeroG : G t = 0 := inG.2
+      refine ⟨?_,hL (mark t),hnp.1,(hod t hnp.2).mp (congrArg (fun z => z.2.1) zeroG)⟩
       intro j
-      have en := congrFun (congrArg Prod.fst inG.2) j
+      have en := congrFun (congrArg Prod.fst zeroG) j
       change inner ℝ (t.1 j) (t.1 j)-(R j)^2=0 at en
       rwa [real_inner_self_eq_norm_sq,sub_eq_zero] at en
     · rintro _ ⟨t,⟨good,ht⟩,rfl⟩
@@ -414,7 +415,7 @@ theorem original_low_first_cover (hn : 100≤n) (hR : ∀ i,0<R i) (κ : ℝ)
       refine ⟨e.symm y,?_,?_⟩
       · change e (e.symm y)∈W'
         rw [e.apply_symm_apply]
-        exact ⟨hy,eq.symm ▸ ht.2⟩
+        exact ⟨hy,by change g y ∈ restrict; rw [eq]; exact ht.2⟩
       · rw [e.apply_symm_apply,eq]
   choose U hU hu d W g fee hW hg hJ contains using chart
   have cover : S⊆⋃ a : S,U a := fun p hp => mem_iUnion.mpr ⟨⟨p,hp⟩,hu ⟨p,hp⟩⟩
