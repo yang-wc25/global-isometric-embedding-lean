@@ -1010,7 +1010,7 @@ theorem placed_source_projection_eq_kernel {M : Type*} [TopologicalSpace M] [Cha
     exact raw
   have reference (w : X) : weightChartVelocity site.chart F z w = fderiv ℝ G z w := by
     unfold weightChartVelocity
-    erw [← fderiv_chart_repr_apply F site.chart site.maximal (inside hz)
+    erw [← CriticalEmbedding.Convergence.Smoothing.fderiv_chart_repr_apply F site.chart site.maximal (inside hz)
       (smooth.contMDiffAt.mdifferentiableAt (by simp)) w] <;> rfl
   have full := increments_inducedMetric_hasDerivAt G V z u v
     ((source.regular z hz).differentiableAt (by simp))
