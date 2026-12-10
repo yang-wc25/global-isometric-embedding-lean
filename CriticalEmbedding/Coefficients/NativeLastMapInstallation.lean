@@ -334,11 +334,9 @@ theorem funded_last_map_height (t : Fin (bCount+1) → ℝ) (base : Installation
     (fun i y hy => floor i y (U.observes i hy)) ⟨paidD,paidV⟩
     (fun j hj => (prefixReg j hj).1) (fun j _ => by rw [matchRates j]; exact (prefixCost j).1)
     (fun j _ i y hy => by rw [matchRates j]; exact (prefixCost j).2 i y (U.observes i hy)) smooth pos (fun i y hy => (atPoint i y hy).2)
-  refine ⟨smooth,⟨ins,len,maps,diff⟩,?_⟩
-  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
-  intro d₀ hd₀
-  have margin := place.height_margin
-  rw [hd₀] at margin
-  exact installed_projected_height g Pheight (Pheight ∘ physical) Fout cb db ins smooth margin
+  refine ⟨smooth,⟨ins,len,maps,diff⟩,fun hd => ?_⟩
+  refine installed_projected_height g Pheight (Pheight ∘ physical) Fout cb db ins smooth ?_
+  exact Eq.mp (congrArg (fun d₁ : M → M → ℝ =>
+    Reference.Draft.heightMargins (Pheight ∘ physical) d₁ cb db) hd) place.height_margin
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
