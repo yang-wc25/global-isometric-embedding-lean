@@ -31,8 +31,8 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Nrm" => normalSpace (I := IM) f
 
-variable («D» : NativeInventory IM M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ)
-  (z : NativeInteger n pos Nmin) (seed : UnitReferenceSeed (E := Model) f)
+variable («D» : NativeInventory (𝓘(ℝ,CriticalEmbedding.E n)) M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ)
+  (z : NativeInteger n pos Nmin) (seed : UnitReferenceSeed (E := (CriticalEmbedding.E n)) f)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
@@ -52,11 +52,11 @@ local notation "Target" => CriticalEmbedding.E ((2*n-1)+(«D».beforePulse+1))
 variable (σ : RetainedSite n («D».beforePulse+1) → M → ℝ)
   (strength : ℝ) (weight : Fin 4 → M → ℝ)
   (u : M → ReferenceAmbient n) (height : M → CriticalEmbedding.E («D».beforePulse+1)) (h₀ : ℝ)
-  (hu : ContMDiff IM 𝓘(ℝ,ReferenceAmbient n) ∞ u)
-  (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E («D».beforePulse+1)) ∞ height)
-  (hi : ∀ x, Injective (mfderiv IM 𝓘(ℝ,ReferenceAmbient n) u x))
+  (hu : ContMDiff (𝓘(ℝ,CriticalEmbedding.E n)) 𝓘(ℝ,ReferenceAmbient n) ∞ u)
+  (hh : ContMDiff (𝓘(ℝ,CriticalEmbedding.E n)) 𝓘(ℝ,CriticalEmbedding.E («D».beforePulse+1)) ∞ height)
+  (hi : ∀ x, Injective (mfderiv (𝓘(ℝ,CriticalEmbedding.E n)) 𝓘(ℝ,ReferenceAmbient n) u x))
   (door : ProjectionDoor (n := n) f u) (weak : Fin 4 → M → ReferenceAmbient n)
-  (hw : ∀ i x, weight i x ≠ 0 → weak i x ∈ Nrm x) (hw₁ : ∀ i x, |weight i x| ≤ 1)
+  (hw : ∀ i x, weight i x ≠ 0 → weak i x ∈ (normalSpace (I := (𝓘(ℝ,CriticalEmbedding.E n))) f) x) (hw₁ : ∀ i x, |weight i x| ≤ 1)
   (hunit : ∀ i x, weight i x ≠ 0 → inner ℝ (weak i x) (weak i x) = 1)
 
 local notation "data₁" => innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
@@ -65,7 +65,7 @@ local notation "graphCols" => actualGraphColumns data₁ f u height h₀ hi door
 local notation "graphValid" => actualGraphColumns_valid data₁ f u height h₀ hu hh hi door weak hw hw₁ hunit
 local notation "refMap" => graphRegisteredResidual data₁ f u height h₀ hu hh hi door weak hw
 
-variable {q : ℕ} (names : Fin q ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Rest))
+variable {q : ℕ} (names : Fin q ≃ Fin «D».beforePulse ⊕ (Unit ⊕ (Fin ((2*n-1)-n))))
 
 include hw₁ hunit in
 /-- The complete seed and the original horizontal basis can be retained
@@ -172,9 +172,10 @@ variable {n m k p q : ℕ} {R : Type*} {X : Type*} [TopologicalSpace X]
 local notation "V" => CriticalEmbedding.E n
 local notation "W" => CriticalEmbedding.E p
 local notation "IX" => 𝓘(ℝ,V)
-variable (data : Recipe X m k) (bank : InitialColumns X p m k) (F : X → W)
-  (S : ∀ x,CriticalEmbedding.E q →ₗᵢ[ℝ] normalSpace (I:=IX) F x)
-  (e : OpenPartialHomeomorph X V) (he : e∈IsManifold.maximalAtlas IX ∞ X)
+variable (data : Recipe X m k) (bank : InitialColumns X p m k) (F : X → CriticalEmbedding.E p)
+  (S : ∀ x,CriticalEmbedding.E q →ₗᵢ[ℝ] normalSpace (I:=𝓘(ℝ,CriticalEmbedding.E n)) F x)
+  (e : OpenPartialHomeomorph X (CriticalEmbedding.E n))
+  (he : e∈IsManifold.maximalAtlas 𝓘(ℝ,CriticalEmbedding.E n) ∞ X)
 local notation "ch" => data.inChart e
 local notation "bc" => bank.inChart e
 local notation "inv" => (e.symm : V→X)
@@ -195,20 +196,31 @@ theorem complete_seed_start_window {J : ℕ} (K Ω : Set V) (compact : IsCompact
       OrdinaryStart J ch bc (Sum.elim extra axis) (F ∘ inv) O r slope B' a' cost ε ∧
         ∀ i, ContDiffOn ℝ ∞ (axis i) O ∧ WeightedJetBound (ordinaryGrade J m 0) r O (axis i) cost ∧
           ∀ x∈O,axis i x∈firstJetNormal (fderiv ℝ (F ∘ inv) x) := by
-  let A := fun x : V => (normalSpace (I:=IX) F (inv x)).subtypeₗᵢ.comp (S (inv x))
   have smooth (i : Fin q) : ContDiffOn ℝ ∞ (axis i) Ω :=
     ((allSmooth i).comp ((contMDiffOn_symm_of_mem_maximalAtlas he).mono domain) lies).contDiffOn
-  obtain ⟨limit,positive,one,buy⟩ := completeInitialFrame_width (ordinaryGrade J m 0) K Ω compact opened inside A smooth
+  have unit (i : Fin q) (x : V) : ‖axis i x‖ = 1 := by
+    change ‖S (inv x) ((EuclideanSpace.basisFun (Fin q) ℝ) i)‖ = 1
+    rw [LinearIsometry.norm_map, (EuclideanSpace.basisFun (Fin q) ℝ).norm_eq_one]
+  obtain ⟨limit,positive,one,buy⟩ := exists_initial_material_width (ordinaryGrade J m 0)
+    1 1 zero_le_one zero_lt_one (fun _ : Fin q => K) (fun _ => Ω) (fun _ => compact)
+    (fun _ => opened) (fun _ => inside) axis smooth (fun i x _ => (unit i x).le)
   refine ⟨limit,positive,one,?_⟩
   intro r hr O op sub extra cost B' a' slope ε hcost old
   have reserve (i : Fin q) : ContDiffOn ℝ ∞ (axis i) O ∧ WeightedJetBound (ordinaryGrade J m 0) r O (axis i) cost ∧
       ∀ x∈O,axis i x∈firstJetNormal (fderiv ℝ (F ∘ inv) x) := by
-    have fixed := (buy r hr i).2
-    refine ⟨(smooth i).mono (sub.trans inside),⟨(by linarith),fun j hj x hx => (fixed.2 j hj x (sub hx)).trans hcost⟩,?_⟩
+    have fixed := (buy r hr i).1.2
+    refine ⟨(smooth i).mono (sub.trans inside),⟨(by linarith),fun j hj x hx => (fixed.2 j hj x (sub hx)).trans (by linarith only [hcost])⟩,?_⟩
     intro x hx
     rw [chart_firstJetNormal_eq F e he x (domain (inside (sub hx))) ((originalSmooth (inv x)).mdifferentiableAt (by simp))]
     exact (S (inv x) ((EuclideanSpace.basisFun (Fin q) ℝ) i)).property
-  exact ⟨ordinaryStart_insertAxes ch bc extra axis (F ∘ inv) O r slope B' a' cost cost ε le_rfl old reserve,reserve⟩
+  refine ⟨⟨old.smooth, old.first, old.raw, ?_, old.units, old.pair, old.spare,
+    old.amplitude, old.phase, old.shape⟩, reserve⟩
+  intro slot
+  rcases slot with i | (u | (j | i))
+  · exact old.material (.inl i)
+  · exact old.material (.inr (.inl u))
+  · exact old.material (.inr (.inr j))
+  · exact reserve i
 
 end CompactStart
 #print axioms finite_elected_graph_seed_cover
