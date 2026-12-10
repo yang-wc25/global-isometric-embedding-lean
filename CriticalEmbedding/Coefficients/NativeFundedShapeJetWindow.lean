@@ -39,6 +39,81 @@ fixed, choose both permissible late errors. The window then uses its
 own acceleration, firsts, receiving axes, old position and material
 frame. A constant from centering the genuine terminal position has no
 effect on either part of the measured first jet. -/
+theorem exists_funded_packet_jet_room
+    (J : ℕ) (hJ : 1≤J) (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (T : TerminalFourierData Reg Res Mode X Fib)
+    (base : SlowDebit.FourPartData Ord Res Ax Mode Site X)
+    (init : MainPacket.Event (Label base) (criticalDim n) → ℝ) (K Ω : Set X)
+    (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K⊆Ω)
+    (hp : ∀ i,ContDiffOn ℝ ∞ (materialPhase T base i) Ω)
+    (he : ∀ i,ContDiffOn ℝ ∞ (materialEventPhase T base i) Ω) (hi : ∀ i,0 ≤ init i)
+    (radius : ℝ) (hr : 0<radius) :
+    ∃ Cmin≥(1:ℝ), ∀ C≥Cmin, ∀ hist : ShapePrices, ∃ η>(0:ℝ), ∃ δ>(0:ℝ),
+    ∀ (wt : Ord→X→ℝ) (amp energy : X→ℝ) (ro : Ord→ℝ) (rp rt : ℝ),
+    let data := { base with
+      ordinaryWeight := wt, pulseAmplitude := amp, pulseEnergy := energy,
+      ordinaryRatio := ro, pulseRatio := rp, terminalRatio := rt }
+    ∀ (a b : Res → (x : X) → Fin 2 → Fib x), T.PreservesEnergy a b →
+    let Tact := {T with cosAccel:=a,sinAccel:=b}
+    ∀ (w : Window Reg (Label data) Donor Copy n (criticalDim n) (criticalDim n))
+      (Q : ∀ x,Fib x →ₗᵢ[ℝ] Y) (axis : Ax → X → Y) (ρ phase : Ax → X → ℝ),
+      w.main = packet Tact data Q axis →
+      w.receiverSize = receivingScale data axis ρ →
+      w.receiverFirst = receivingFirst data (fun i => fderiv ℝ (phase i)) →
+      (∀ y ∈ w.domain, ∀ i : ↥data.axes, ‖axis i (w.point y)‖ = 1) →
+    ∀ (frame : OldFrame n (criticalDim n) q) (A : ℝ),
+      w.C=C → w.μ=A*rt → w.μ≤η → w.eOld+w.t+w.μ≤δ →
+      ShapeInputs J K Ω init hist w frame →
+    ∀ (F : X→Y) (offset : Y), EqOn F (fun x => (w.old+w.Z) x-offset) w.domain →
+      let oldShape := physicalMaterialShapeRow j w.μ F (terminalCarrierFrame w frame)
+        (terminalHeldStrength frame w.C)
+      let model := terminalModelShape j w frame
+      ∀ y∈w.observations, DifferentiableAt ℝ oldShape y ∧ DifferentiableAt ℝ model y ∧
+        dist (physicalShapeJetAt oldShape y) (physicalShapeJetAt model y) < radius/2 ∧
+        ∀ target : (S →L[ℝ] Eu q) × (X →L[ℝ] (S →L[ℝ] Eu q)),
+          dist (physicalShapeJetAt model y) target ≤ radius/4 →
+          dist (physicalShapeJetAt oldShape y) target < 3*radius/4 := by
+  obtain ⟨K₀,hK₀,fit⟩ := exists_fourPart_terminalPhysicalShape_budget
+    (κ:=Donor) (G:=Copy) (q:=q) J hJ j T base init K Ω hK hΩ hKΩ hp he hi
+  let gain := ‖terminalTensorStressRead (q:=q) j‖
+  obtain ⟨c,hc,guard⟩ := exists_terminalShape_guard_prices (ρ:=radius/2) (gain:=gain)
+    (K₀:=K₀) (half_pos hr) (ContinuousLinearMap.opNorm_nonneg (terminalTensorStressRead (q:=q) j)) hK₀.le
+  refine ⟨c,hc,?_⟩
+  intro C hC hist
+  obtain ⟨η,hη,k,hk,run⟩ := fit C (hc.trans hC) hist
+  obtain ⟨δ,hδ,late⟩ := guard C hC k hk.le
+  refine ⟨η,hη,δ,hδ,?_⟩
+  intro wt amp energy ro rp rt data a b keep Tact w Q axis ρ phase hmain hsize hfirst hnorm
+    frame A sameC sameμ small wlate inputs F offset centered oldShape model y hy
+  have evaluated := run wt amp energy ro rp rt w frame A a b Q axis ρ phase keep hmain hsize
+    hfirst sameC sameμ small hnorm inputs
+  obtain ⟨realDiff,modelDiff,paid⟩ := evaluated.2.1 y hy
+  have eqjet : EqOn (physicalShapeJetAt oldShape)
+      (physicalShapeJetAt (terminalPhysicalShape j w frame)) w.domain :=
+    ReachedShape.translated_material_shape_jet j w.μ F (w.old+w.Z) offset w.domain
+      inputs.valid.openDomain centered (terminalCarrierFrame w frame) (terminalHeldStrength frame w.C)
+  have eqshape : EqOn oldShape (terminalPhysicalShape j w frame) w.domain :=
+    fun z hz => congrArg Prod.fst (eqjet hz)
+  have hv : y∈w.domain := inputs.valid.observed hy
+  have oldDiff : DifferentiableAt ℝ oldShape y :=
+    (realDiff.hasFDerivAt.congr_of_eventuallyEq
+      (eqshape.eventuallyEq_of_mem (inputs.valid.openDomain.mem_nhds hv))).differentiableAt
+  have nonneg : 0≤w.eOld+w.t+w.μ :=
+    add_nonneg (add_nonneg inputs.valid.oldError_nonneg inputs.valid.t_nonneg) inputs.valid.μ_pos.le
+  have guard₀ := late (w.eOld+w.t+w.μ) 0 nonneg wlate (by positivity)
+  have close : dist (physicalShapeJetAt oldShape y) (physicalShapeJetAt model y)<radius/2 := by
+    rw [eqjet hv]
+    exact paid.trans_lt (by simpa only [gain,add_zero] using guard₀)
+  refine ⟨oldDiff,modelDiff,close,?_⟩
+  intro target htarget
+  exact (dist_triangle (physicalShapeJetAt oldShape y) (physicalShapeJetAt model y) target).trans_lt
+    (by linarith only [close,htarget])
+
+/-- Buy the size of the old-frame gain first. After the history is
+fixed, choose both permissible late errors. The window then uses its
+own acceleration, firsts, receiving axes, old position and material
+frame. A constant from centering the genuine terminal position has no
+effect on either part of the measured first jet. -/
 theorem exists_funded_realized_jet_room
     (J : ℕ) (hJ : 1≤J) (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (T : TerminalFourierData Reg Res Mode X Fib)
@@ -50,8 +125,9 @@ theorem exists_funded_realized_jet_room
     (radius : ℝ) (hr : 0<radius) :
     ∃ Cmin≥(1:ℝ), ∀ C≥Cmin, ∀ hist : ShapePrices, ∃ η>(0:ℝ), ∃ δ>(0:ℝ),
     ∀ (wt : Ord→X→ℝ) (amp energy : X→ℝ) (ro : Ord→ℝ) (rp rt : ℝ),
-    let data := {base with ordinaryWeight:=wt,pulseAmplitude:=amp,pulseEnergy:=energy,
-      ordinaryRatio:=ro,pulseRatio:=rp,terminalRatio:=rt}
+    let data := { base with
+      ordinaryWeight := wt, pulseAmplitude := amp, pulseEnergy := energy,
+      ordinaryRatio := ro, pulseRatio := rp, terminalRatio := rt }
     ∀ (a b : Res → (x : X) → Fin 2 → Fib x), T.PreservesEnergy a b →
     let Tact := {T with cosAccel:=a,sinAccel:=b}
     ∀ (start : Window Reg (Label data) Donor Copy n (criticalDim n) (criticalDim n))
@@ -71,43 +147,17 @@ theorem exists_funded_realized_jet_room
         ∀ target : (S →L[ℝ] Eu q) × (X →L[ℝ] (S →L[ℝ] Eu q)),
           dist (physicalShapeJetAt model y) target ≤ radius/4 →
           dist (physicalShapeJetAt oldShape y) target < 3*radius/4 := by
-  obtain ⟨K₀,hK₀,fit⟩ := exists_fourPart_terminalPhysicalShape_budget
-    (κ:=Donor) (G:=Copy) (q:=q) J hJ j T base init K Ω hK hΩ hKΩ hp he hi
-  let gain := ‖terminalTensorStressRead (q:=q) j‖
-  obtain ⟨c,hc,guard⟩ := exists_terminalShape_guard_prices (ρ:=radius/2) (gain:=gain)
-    (K₀:=K₀) (half_pos hr) (ContinuousLinearMap.opNorm_nonneg (terminalTensorStressRead (q:=q) j)) hK₀.le
+  obtain ⟨c,hc,buy⟩ := exists_funded_packet_jet_room (Donor:=Donor) (Copy:=Copy) (q:=q)
+    J hJ j T base init K Ω hK hΩ hKΩ hp he hi radius hr
   refine ⟨c,hc,?_⟩
   intro C hC hist
-  obtain ⟨η,hη,k,hk,run⟩ := fit C (hc.trans hC) hist
-  obtain ⟨δ,hδ,late⟩ := guard C hC k hk.le
+  obtain ⟨η,hη,δ,hδ,run⟩ := buy C hC hist
   refine ⟨η,hη,δ,hδ,?_⟩
   intro wt amp energy ro rp rt data a b keep Tact start L recv pay phase strength old V obs w
-    frame A sameC sameμ small wlate inputs F offset centered oldShape model y hy
-  let axis := fun i x => terminalNamedAxis (L x) (recv i)
-  have evaluated := run wt amp energy ro rp rt w frame A a b (fun x => terminalWeakReader (L x))
-    axis (fun i => strength (recv i)) (fun i => phase (recv i)) keep rfl rfl rfl sameC sameμ
-    small (fun x _ i => terminalNamedAxis_norm (L (w.point x)) (recv i.val)) inputs
-  obtain ⟨realDiff,modelDiff,paid⟩ := evaluated.2.1 y hy
-  have eqjet : EqOn (physicalShapeJetAt oldShape)
-      (physicalShapeJetAt (terminalPhysicalShape j w frame)) V :=
-    ReachedShape.translated_material_shape_jet j w.μ F (w.old+w.Z) offset V
-      inputs.valid.openDomain centered (terminalCarrierFrame w frame) (terminalHeldStrength frame w.C)
-  have eqshape : EqOn oldShape (terminalPhysicalShape j w frame) V :=
-    fun z hz => congrArg Prod.fst (eqjet hz)
-  have hv : y∈V := inputs.valid.observed hy
-  have oldDiff : DifferentiableAt ℝ oldShape y :=
-    (realDiff.hasFDerivAt.congr_of_eventuallyEq
-      (eqshape.eventuallyEq_of_mem (inputs.valid.openDomain.mem_nhds hv))).differentiableAt
-  have nonneg : 0≤w.eOld+w.t+w.μ :=
-    add_nonneg (add_nonneg inputs.valid.oldError_nonneg inputs.valid.t_nonneg) inputs.valid.μ_pos.le
-  have guard₀ := late (w.eOld+w.t+w.μ) 0 nonneg wlate (by positivity)
-  have close : dist (physicalShapeJetAt oldShape y) (physicalShapeJetAt model y)<radius/2 := by
-    rw [eqjet hv]
-    exact paid.trans_lt (by simpa only [gain,add_zero] using guard₀)
-  refine ⟨oldDiff,modelDiff,close,?_⟩
-  intro target htarget
-  exact (dist_triangle (physicalShapeJetAt oldShape y) (physicalShapeJetAt model y) target).trans_lt
-    (by linarith only [close,htarget])
+  exact run wt amp energy ro rp rt a b keep w (fun x => terminalWeakReader (L x))
+    (fun i x => terminalNamedAxis (L x) (recv i))
+    (fun i => strength (recv i)) (fun i => phase (recv i)) rfl rfl rfl
+    (fun x _ i => terminalNamedAxis_norm (L (w.point x)) (recv i.val))
 
 end FourPart
 
