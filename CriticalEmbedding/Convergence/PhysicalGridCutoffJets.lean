@@ -18,6 +18,14 @@ local notation "X" => E n
 local notation "IM" => 𝓘(ℝ,E n)
 set_option maxHeartbeats 1000000
 set_option synthInstance.maxHeartbeats 100000
+set_option quotPrecheck false
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+private local instance pgcjDualXNorm {n : ℕ} : NormedAddCommGroup (E n →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance pgcjDualXSpace {n : ℕ} : NormedSpace ℝ (E n →L[ℝ] ℝ) := inferInstance
+private local instance pgcjChartFormNorm {n : ℕ} : NormedAddCommGroup (ChartForm (E n)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance pgcjChartFormSpace {n : ℕ} : NormedSpace ℝ (ChartForm (E n)) := inferInstance
 
 /-- The right transition of a cell is precisely the left transition of
 its right neighbor. The support stays a quarter unit inside the grid
@@ -49,8 +57,8 @@ theorem gridCardinalLine_partition (x : ℝ) :
   have hi := Int.lt_floor_add_one x
   have distinct : ⌊x⌋ ≠ ⌊x⌋+1 := by omega
   have join : 2*(x-((⌊x⌋:ℝ)+1))+3/2 = 2*(x-(⌊x⌋:ℝ))-1/2 := by ring
-  simp only [gridCardinalAdjacent,Finset.mem_singleton,Finset.sum_insert (by simpa using distinct),
-    Finset.sum_singleton,gridCardinalLine,Int.cast_add,Int.cast_one,join]
+  simp only [gridCardinalAdjacent,Finset.sum_pair distinct,
+    gridCardinalLine,Int.cast_add,Int.cast_one,join]
   rw [Real.smoothTransition.one_of_one_le (by linarith : 1 ≤ 2*(x-(⌊x⌋:ℝ))+3/2),
     Real.smoothTransition.zero_of_nonpos (by linarith : 2*(x-((⌊x⌋:ℝ)+1))-1/2 ≤ 0)]
   ring
@@ -77,7 +85,7 @@ def gridCardinalStencil (z : X) : Finset (Fin n → ℤ) :=
 theorem gridCardinalCube_smooth : ContDiff ℝ ∞ (gridCardinalCube (n := n)) := by
   apply contDiff_prod
   intro j _
-  exact gridCardinalLine_smooth.comp (PiLp.proj (𝕜 := ℝ) 2 _ j).contDiff
+  exact gridCardinalLine_smooth.comp (EuclideanSpace.proj j : X →L[ℝ] ℝ).contDiff
 
 theorem gridCardinalCube_nonneg (z : X) : 0 ≤ gridCardinalCube z :=
   Finset.prod_nonneg fun _ _ ↦ gridCardinalLine_nonneg _
@@ -85,7 +93,7 @@ theorem gridCardinalCube_nonneg (z : X) : 0 ≤ gridCardinalCube z :=
 theorem gridCardinalCube_partition (z : X) :
     ∑ m ∈ gridCardinalStencil z, gridCardinalCube (z-gridIndexVector m) = 1 := by
   change ∑ m ∈ Fintype.piFinset (fun j ↦ gridCardinalAdjacent (z j)), ∏ j, gridCardinalLine (z j-(m j:ℝ)) = 1
-  rw [← Finset.prod_univ_sum]
+  rw [← Finset.prod_univ_sum (f := fun j a ↦ gridCardinalLine (z j-(a:ℝ)))]
   simp only [gridCardinalLine_partition,Finset.prod_const_one]
 
 theorem gridCardinalCube_off_stencil (z : X) {m : Fin n → ℤ} (miss : m ∉ gridCardinalStencil z) :
@@ -126,14 +134,18 @@ theorem exists_gridCardinalCube_prices (n N : ℕ) :
   · have eq := (notMem_tsupport_iff_eventuallyEq.mp active).iteratedFDeriv ℝ k
     rw [eq.eq_of_nhds]
     cases k with
-    | zero => simpa using hC
-    | succ k => simpa only [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero k) (0:ℝ),Pi.zero_apply,norm_zero] using hC
+    | zero =>
+      change ‖iteratedFDeriv ℝ 0 (fun _ : X ↦ (0:ℝ)) z‖ ≤ C
+      simpa only [norm_iteratedFDeriv_zero, norm_zero] using hC
+    | succ k =>
+      change ‖iteratedFDeriv ℝ (k+1) (fun _ : X ↦ (0:ℝ)) z‖ ≤ C
+      simpa only [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero k) (0:ℝ), Pi.zero_apply, norm_zero] using hC
 
 section Physical
-variable [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M]
+variable [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
   [Fintype «ι»] [DecidableEq «ι»]
-variable (A : BufferedScalarAtlas «ι» n M) (baseOrigin : «ι» → X) (s : {t : ℝ // 0 < t})
-  (o : «ι» → X) (b : {t : ℝ // 0 < t})
+variable (A : BufferedScalarAtlas «ι» n M) (baseOrigin : «ι» → E n) (s : {t : ℝ // 0 < t})
+  (o : «ι» → E n) (b : {t : ℝ // 0 < t})
 local notation "eᵢ" => A.nativeCharts baseOrigin s
 local notation "a₀" => (fun i ↦ nativeChart (eᵢ i) (o i) b)
 
@@ -272,16 +284,6 @@ variable (A : BufferedScalarAtlas «ι» n M) (c : «ι» → X) (s : {t : ℝ /
   (o : «ι» → X) (b : {t : ℝ // 0 < t}) (i : «ι») (m : Fin n → ℤ)
 local notation "e₀" => A.nativeCharts c s i
 local notation "ρ₀" => physicalGridMask A c s o b i m
-set_option quotPrecheck false
-set_option maxHeartbeats 1000000
-set_option synthInstance.maxHeartbeats 100000
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
-private local instance pgcjDualXNorm {n : ℕ} : NormedAddCommGroup (E n →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-private local instance pgcjDualXSpace {n : ℕ} : NormedSpace ℝ (E n →L[ℝ] ℝ) := inferInstance
-private local instance pgcjChartFormNorm {n : ℕ} : NormedAddCommGroup (ChartForm (E n)) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-private local instance pgcjChartFormSpace {n : ℕ} : NormedSpace ℝ (ChartForm (E n)) := inferInstance
 
 /-- The actual compact body in native source coordinates. -/
 def physicalGridSourceBody : Set X := e₀ '' tsupport ρ₀
