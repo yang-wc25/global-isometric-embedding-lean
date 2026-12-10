@@ -88,7 +88,7 @@ column. Consequently the two maps are equal on the original held kernel. -/
 theorem electedSlice_compression (x : M) (angle : Torus (n/20)) :
     let mark : PaidMark n M lo hi := (x,angle,pulse x)
     let G := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε mark
-    let R := originalFourierResidual «D» raw z sf ds x (fun l => (column l x).toLinearMap) angle
+    let R := originalFourierResidual (I := IM) «D» raw z sf ds x (fun l => (column l x).toLinearMap) angle
     R.domRestrict G.ker =
       (materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f) r B q mark).toLinearMap := by
   intro mark G R
@@ -97,8 +97,7 @@ theorem electedSlice_compression (x : M) (angle : Torus (n/20)) :
   let A (l : OldLine n) := materialSpray (f := f) r B q (x,pulse x) ((sprayLabel n).symm l)
   have agrees (l : OldLine n) (t : FourEnergy) : A l t=(column l x t : ReferenceAmbient n) := by
     dsimp only [A]
-    rw [←time,materialSpray_pullback]
-    rfl
+    rw [← time, materialSpray_pullback] <;> rfl
   have fixed (l : OldLine n) : (Nrm x).orthogonalProjectionOnto.comp
       (energyColumnOperator (columnCoordinates (A l)))=column l x := by
     apply ContinuousLinearMap.ext
@@ -108,8 +107,8 @@ theorem electedSlice_compression (x : M) (angle : Torus (n/20)) :
     exact (Nrm x).orthogonalProjectionOnto_mem_subspace_eq_self (column l x t)
   apply LinearMap.ext
   intro t
-  change originalFourierResidual «D» raw z sf ds x (fun l => (column l x).toLinearMap) angle t.val =
-    originalFourierResidual «D» raw z sf ds x (fun l => ((Nrm x).orthogonalProjectionOnto.comp
+  change originalFourierResidual (I := IM) «D» raw z sf ds x (fun l => (column l x).toLinearMap) angle t.val =
+    originalFourierResidual (I := IM) «D» raw z sf ds x (fun l => ((Nrm x).orthogonalProjectionOnto.comp
       (energyColumnOperator (columnCoordinates (A l)))).toLinearMap) angle t.val
   simp only [fixed]
 

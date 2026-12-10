@@ -269,7 +269,7 @@ theorem projectedPacketMatrix_rank (c anchor x : M) (hx : x∈(extChartAt IM c).
     exact projectedPacketMatrix_entry D raw z seed m ρ sf θ d ds ε δ C code lo hi b coord c anchor x hx
       v p fr basis hf E hE a i j
   have dim : A.rank=finrank ℝ (L.comp O).range := by
-    rw [eq,Matrix.rank_eq_finrank_range_toLin _ b₀ basis,Matrix.toLin_toMatrix]
+    rw [eq,Matrix.rank_eq_finrank_range_toLin _ basis b₀,Matrix.toLin_toMatrix]
     change finrank ℝ ((L.comp O).comp E.toLinearMap).range=_
     rw [LinearMap.range_comp_of_range_eq_top _ E.range]
   refine ⟨?_,?_⟩
