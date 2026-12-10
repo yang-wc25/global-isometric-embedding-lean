@@ -106,7 +106,8 @@ theorem elected_smooth_graph_seed (hf : ContMDiff IM 𝓘(ℝ,ReferenceAmbient n
     rw [last,graphRegisteredResidual_apply,beq x hx]
     change left ((actualNormalPolarEquiv (newN x) (old x) (door x) (B x ej)).val) =
       left (actualPolarOperator (newN x).starProjection (old x).starProjection (B x ej).val)
-    rw [← actualNormalPolarEquiv_operator (newN x) (old x) (door x)]
+    rw [← actualNormalPolarEquiv_operator (newN x) (old x) (door x)] <;>
+      simp only [ContinuousLinearMap.comp_apply]
   have vert := actualHeightColumns_vertical_contMDiff (N:=(2*n-1)+(«D».beforePulse+1)) rfl
     data₁ f u height h₀ hu hh hi door weak hw
   intro i
@@ -204,7 +205,7 @@ theorem complete_seed_start_window {J : ℕ} (K Ω : Set V) (compact : IsCompact
     have fixed := (buy r hr i).2
     refine ⟨(smooth i).mono (sub.trans inside),⟨(by linarith),fun j hj x hx => (fixed.2 j hj x (sub hx)).trans hcost⟩,?_⟩
     intro x hx
-    rw [chart_firstJetNormal_eq F e he x (domain (inside (sub hx))) (originalSmooth.mdifferentiableAt (by simp))]
+    rw [chart_firstJetNormal_eq F e he x (domain (inside (sub hx))) ((originalSmooth (inv x)).mdifferentiableAt (by simp))]
     exact (S (inv x) ((EuclideanSpace.basisFun (Fin q) ℝ) i)).property
   exact ⟨ordinaryStart_insertAxes ch bc extra axis (F ∘ inv) O r slope B' a' cost cost ε le_rfl old reserve,reserve⟩
 
