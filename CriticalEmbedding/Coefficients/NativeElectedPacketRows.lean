@@ -143,15 +143,15 @@ local notation "base₀" => fun (x : M) (i : Fin («D».beforePulse+1)) =>
 local notation "recv" => fundedReceiver «D».name
 local notation "detector" => restoredMasterCode z «D».name recv (rowCode code)
 
-private theorem electedUnivSubtypeSum {ι V : Type*} [Fintype ι] [AddCommMonoid V]
-    (s : Finset ι) (hs : s = Finset.univ) (v : ι → V) :
+private theorem electedUnivSubtypeSum {Idx V : Type*} [Fintype Idx] [AddCommMonoid V]
+    (s : Finset Idx) (hs : s = Finset.univ) (v : Idx → V) :
     (∑ i : ↥s, v i.val) = ∑ i, v i := by
   subst s
   exact Finset.sum_coe_sort Finset.univ v
 
-private theorem electedPlacedSum {ι V W : Type*} [Fintype ι]
+private theorem electedPlacedSum {Idx V W : Type*} [Fintype Idx]
     [AddCommMonoid V] [Module ℝ V] [AddCommMonoid W] [Module ℝ W]
-    (A : V →ₗ[ℝ] W) (c : ι → ℝ) (v : ι → V) (t : V)
+    (A : V →ₗ[ℝ] W) (c : Idx → ℝ) (v : Idx → V) (t : V)
     (h : t = ∑ i, c i • v i) : (∑ i, c i • A (v i)) = A t := by
   rw [h, map_sum]
   simp only [map_smul]
@@ -228,28 +228,26 @@ private theorem packet_acceleration_of_columns
       (hW s x (tangent v) (tangent w))
   unfold installedAcceleration
   apply congrArg₂ (·+·)
-  · as_aux_lemma =>
-      calc
-        _ = ∑ l : ↥H.residual, weak l := by
-          apply Finset.sum_congr rfl
-          intro l _
-          change ((fderiv ℝ (T.read (T.residualRow ↑l)) r) v * (fderiv ℝ (T.read (T.residualRow ↑l)) r) w *
-            H.residualMask ↑l r) • place r (fieldWave W s x ↑l) = weak ↑l
-          exact congrArg₂ (fun a b : ℝ => (a*b*installedOptionalMask «D» sf ds (l : OldLine n) x) •
-            place r (fieldWave W s x (l : OldLine n))) (oldRead l v) (oldRead l w)
-        _ = ∑ l, weak l := electedUnivSubtypeSum H.residual rfl weak
-        _ = _ := weakSum
-  · as_aux_lemma =>
-      have master := installedAcceleration_original_products «D» raw z seed sf ds pulse
-        (0 : NormalCoefficientParameters n) m ρ θ d δ C code ε ordinaryRatio pulseRatio terminalRatio
-        (fun i => physicalDonorWeight ds upperSiteLabel strength (Fin.castSucc i))
-        pulseAmp pulseEnergy hf c center s y v w hy p place
-      have both := master axis
-      have weakOnly := master (fun _ _ => 0)
-      simp only [installedAcceleration,smul_zero,Finset.sum_const_zero,add_zero] at weakOnly
-      unfold installedAcceleration at both
-      have result := electedMasterBalance both weakOnly
-      exact result
+  · calc
+      _ = ∑ l : ↥H.residual, weak l := by
+        apply Finset.sum_congr rfl
+        intro l _
+        change ((fderiv ℝ (T.read (T.residualRow ↑l)) r) v * (fderiv ℝ (T.read (T.residualRow ↑l)) r) w *
+          H.residualMask ↑l r) • place r (fieldWave W s x ↑l) = weak ↑l
+        exact congrArg₂ (fun a b : ℝ => (a*b*installedOptionalMask «D» sf ds (l : OldLine n) x) •
+          place r (fieldWave W s x (l : OldLine n))) (oldRead l v) (oldRead l w)
+      _ = ∑ l, weak l := electedUnivSubtypeSum H.residual rfl weak
+      _ = _ := weakSum
+  · have master := installedAcceleration_original_products «D» raw z seed sf ds pulse
+      (0 : NormalCoefficientParameters n) m ρ θ d δ C code ε ordinaryRatio pulseRatio terminalRatio
+      (fun i => physicalDonorWeight ds upperSiteLabel strength (Fin.castSucc i))
+      pulseAmp pulseEnergy hf c center s y v w hy p place
+    have both := master axis
+    have weakOnly := master (fun _ _ => 0)
+    simp only [installedAcceleration,smul_zero,Finset.sum_const_zero,add_zero] at weakOnly
+    unfold installedAcceleration at both
+    have result := electedMasterBalance both weakOnly
+    exact result
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 1600000 in
