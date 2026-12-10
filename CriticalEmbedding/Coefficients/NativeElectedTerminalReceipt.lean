@@ -134,8 +134,8 @@ local notation "ord₄" => le_of_lt (And.left (And.right (materialPulseInterval 
 local notation "zeroTime" => (fun _ : M => (⟨0,by simp⟩ : Pulse))
 
 variable (B : M×ℝ → (FourColumnFamily n (ReferenceAmbient n)))
-  (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) (le_of_lt (And.left (And.right (materialPulseInterval 4)))) ((fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))) B) (q : ((Fin (4*n) → FourEnergy →L[ℝ] (ReferenceAmbient n))))
-local notation "Table" t:arg => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord₄ Radius B spray q t
+  (spray : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) (le_of_lt (And.left (And.right (materialPulseInterval 4)))) ((fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))) B) (q : ((Fin (4*n) → FourEnergy →L[ℝ] (ReferenceAmbient n))))
+local notation "Table" t:arg => SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord₄ Radius B spray q t
 local notation "Debit" o:arg p:arg t:arg s:arg => receiptInnerDebit «D» raw z m ρ sf θ d ds ε δ C code σ weight weak fields
   (fun _ _ => 1) o p t s
 local notation "anchor" => Table zeroTime
@@ -166,7 +166,7 @@ theorem elected_chart_preserves_energy (a : «ι») (t t' : M → Pulse) :
     (‖(Table τ).cosAccel i x j‖^2+‖(Table τ).sinAccel i x j‖^2)/
       (TerminalFourierData.harmonicOrder j : ℝ)^2
   have unit (τ : M → Pulse) : (1/2:ℝ)*energy τ=(1:ℝ)^2 :=
-    electedSliceColumn_energy «D» raw z m ρ sf θ d ds ε δ C code ord₄ Radius B spray q τ i x
+    SliceCoordinates.electedSliceColumn_energy «D» raw z m ρ sf θ d ds ε δ C code ord₄ Radius B spray q τ i x
   change energy t'=energy t
   linarith only [unit t',unit t]
 
