@@ -96,7 +96,7 @@ theorem paid_complete_frame_readings (J : ℕ) (φ : Fin m→X→ℝ) (ψ : X→
     (ph : ∀ i,ContDiffOn ℝ ∞ (φ i) (Ω 0)) (Kp : Set X) (compact : IsCompact Kp)
     (ends : Kp⊆Ω m) (ps : ContDiffOn ℝ ∞ ψ (Ω m)) (B a R col : ℝ)
     (ha : 0<a) (hR : 0≤R) (hcol : 0≤col) :
-    ∃ fee>0,∃ maxA>0,∀ (data : Recipe M m k) (bank : InitialColumns M p m k) (F : M→Y)
+    ∃ fee>(0:ℝ),∃ maxA>(0:ℝ),∀ (data : Recipe M m k) (bank : InitialColumns M p m k) (F : M→Y)
       (e : OpenPartialHomeomorph M X),
       let d := data.inChart e
       let b := bank.inChart e

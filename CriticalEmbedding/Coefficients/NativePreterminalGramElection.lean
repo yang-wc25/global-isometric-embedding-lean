@@ -50,7 +50,7 @@ structure NativePrefixPayment : Prop where
   carries : ∀ j,Carries (n := n) F (sequence₀ j)
   prefix_gram : ∀ i,JetBudget J pulse (U.patch i) (U.patch i)
     (nativePrefixGramError data bank F width slopes pulse pSlope (atlas.chart i)) (target*tSlope^2)
-  chart_readings : ∃ upper : ℝ,∃ lower>0,∃ C>0,∃ cap : ℝ,∀ i,
+  chart_readings : ∃ upper : ℝ,∃ lower>(0:ℝ),∃ C>(0:ℝ),∃ cap : ℝ,∀ i,
     cap≤τ^2*target/((m:ℝ)+2) ∧ PrefixChartReadings data bank F (atlas.chart i) (U.patch i)
       J width pulse slopes pSlope (A/(base:ℝ)) upper lower C cap
 
@@ -113,9 +113,9 @@ theorem elect_native_preterminal_early_height
     (phase : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data.phase j))
     (phasePulse : ContMDiff IM 𝓘(ℝ,ℝ) ∞ data.pulsePhase)
     (upper lower R : ℝ) (hl : 0<lower) (hR : 0≤R) :
-    ∃ P> (0:ℝ),∃ C>0,∃ fee>0,∃ maxA>0,∀ target>0,∀ τ∈Ioc (0:ℝ) 1,
-      ∃ t : Fin (m+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ err> (0:ℝ),
-        ∀ A∈Ioc 0 (min 1 maxA),∀ (bank : InitialColumns M (criticalDim n) m k) (F : M → Y),
+    ∃ P> (0:ℝ),∃ C>(0:ℝ),∃ fee>(0:ℝ),∃ maxA>(0:ℝ),∀ target>(0:ℝ),∀ τ∈Ioc (0:ℝ) 1,
+      ∃ t : Fin (m+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ err> (0:ℝ),
+        ∀ A∈Ioc (0:ℝ) (min 1 maxA),∀ (bank : InitialColumns M (criticalDim n) m k) (F : M → Y),
         bank.Valid (n := n) data F → ∀ base : FiniteInstallationFamily.Scale,(base:ℝ)≤1 →
         PrefixInitialData U data bank F J A base upper lower R err →
         ∃ (width : Fin m → FiniteInstallationFamily.Scale) (pulse terminal : FiniteInstallationFamily.Scale),
@@ -215,9 +215,9 @@ theorem elect_native_preterminal_early
     (phase : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data.phase j))
     (phasePulse : ContMDiff IM 𝓘(ℝ,ℝ) ∞ data.pulsePhase)
     (upper lower R : ℝ) (hl : 0<lower) (hR : 0≤R) :
-    ∃ P> (0:ℝ),∃ C>0,∃ maxA>0,∀ target>0,∀ τ∈Ioc (0:ℝ) 1,
-      ∃ t : Fin (m+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ err> (0:ℝ),
-        ∀ A∈Ioc 0 (min 1 maxA),∀ (bank : InitialColumns M (criticalDim n) m k) (F : M → Y),
+    ∃ P> (0:ℝ),∃ C>(0:ℝ),∃ maxA>(0:ℝ),∀ target>(0:ℝ),∀ τ∈Ioc (0:ℝ) 1,
+      ∃ t : Fin (m+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ err> (0:ℝ),
+        ∀ A∈Ioc (0:ℝ) (min 1 maxA),∀ (bank : InitialColumns M (criticalDim n) m k) (F : M → Y),
         bank.Valid (n := n) data F → ∀ base : FiniteInstallationFamily.Scale,(base:ℝ)≤1 →
         PrefixInitialData U data bank F J A base upper lower R err →
         ∃ (width : Fin m → FiniteInstallationFamily.Scale) (pulse terminal : FiniteInstallationFamily.Scale),
@@ -238,9 +238,9 @@ a bank, a placement or an absolute base radius is given. -/
 theorem elect_native_preterminal_ratios
     (phase : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data.phase j))
     (phasePulse : ContMDiff IM 𝓘(ℝ,ℝ) ∞ data.pulsePhase)
-    (upper lower R : ℝ) (hl : 0<lower) (hR : 0≤R) (goal : 0<target) (tau : τ∈Ioc 0 1) :
-    ∃ t : Fin (m+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA> (0:ℝ),∃ err> (0:ℝ),
-      ∀ A∈Ioc 0 (min 1 maxA),∀ (bank : InitialColumns M (criticalDim n) m k) (F : M → Y),
+    (upper lower R : ℝ) (hl : 0<lower) (hR : 0≤R) (goal : 0<target) (tau : τ∈Ioc (0:ℝ) 1) :
+    ∃ t : Fin (m+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ maxA> (0:ℝ),∃ err> (0:ℝ),
+      ∀ A∈Ioc (0:ℝ) (min 1 maxA),∀ (bank : InitialColumns M (criticalDim n) m k) (F : M → Y),
         bank.Valid (n := n) data F → ∀ base : FiniteInstallationFamily.Scale,(base:ℝ)≤1 →
         PrefixInitialData U data bank F J A base upper lower R err →
         ∃ (width : Fin m → FiniteInstallationFamily.Scale) (pulse terminal : FiniteInstallationFamily.Scale),

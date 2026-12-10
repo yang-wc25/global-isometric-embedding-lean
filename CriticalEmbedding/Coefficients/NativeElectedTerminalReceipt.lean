@@ -182,7 +182,7 @@ theorem elected_terminal_chart_receipt (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) �
     (a : «ι») (J : ℕ) (U : Set Model) (opened : IsOpen U)
     (inside : tsupport (atlas.cutoff a)⊆U) (chart : U⊆(atlas.chart a).target)
     (initial : EventAt a → ℝ) (nn : ∀ e,0 ≤ initial e) :
-    ∃ K₀>0,∀ held≥(1:ℝ),∀ history : HistoryPrices,∃ KC>0,Receipt a J U initial history K₀ KC held := by
+    ∃ K₀>(0:ℝ),∀ held≥(1:ℝ),∀ history : HistoryPrices,∃ KC>(0:ℝ),Receipt a J U initial history K₀ KC held := by
   have sep : (atTable a zeroTime).RowSeparation (base a) := chart_rows a zeroTime (fun _ => 1) 1 1 1 hn hz
   have ph (i) : ContDiffOn ℝ ∞ (materialPhase (atTable a zeroTime) (base a) i) U :=
     chart_reading_smooth hf a (baseRow (atTable a zeroTime) (base a) i) U chart
@@ -221,7 +221,7 @@ private theorem receipt_mono {a : «ι»} {J : ℕ} {U : Set Model} {initial : E
     (mul_le_mul_of_nonneg_right hc positive)),pair.2⟩
 
 private theorem positive_finite_price {κ : Type*} [Fintype κ] (k : κ → ℝ) (pos : ∀ i,0<k i) :
-    ∃ b>0,∀ i,k i≤b := by
+    ∃ b>(0:ℝ),∀ i,k i≤b := by
   classical
   have sum : 0≤∑ i,k i := Finset.sum_nonneg (fun i _ => (pos i).le)
   exact ⟨1+∑ i,k i,by linarith,fun i =>
@@ -236,11 +236,11 @@ theorem elected_terminal_atlas_receipt (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) �
     (J : ℕ) (U : «ι» → Set Model) (opened : ∀ a,IsOpen (U a))
     (inside : ∀ a,tsupport (atlas.cutoff a)⊆U a) (chart : ∀ a,U a⊆(atlas.chart a).target)
     (initial : ∀ a,EventAt a → ℝ) (nn : ∀ a e,0 ≤ initial a e) :
-    ∃ K₀>0,∀ held≥(1:ℝ),∀ history : «ι» → HistoryPrices,∃ KC>0,
+    ∃ K₀>(0:ℝ),∀ held≥(1:ℝ),∀ history : «ι» → HistoryPrices,∃ KC>(0:ℝ),
       ∀ a,Receipt a J (U a) (initial a) (history a) K₀ KC held := by
   classical
   have localPrice (a : «ι») :
-      ∃ k>0,∀ h≥(1:ℝ),∀ hist : HistoryPrices,∃ l>0,Receipt a J (U a) (initial a) hist k l h :=
+      ∃ k>(0:ℝ),∀ h≥(1:ℝ),∀ hist : HistoryPrices,∃ l>(0:ℝ),Receipt a J (U a) (initial a) hist k l h :=
     elected_terminal_chart_receipt hf hn hz a J (U a) (opened a) (inside a) (chart a) (initial a) (nn a)
   choose k kpos before using localPrice
   obtain ⟨K₀,hK,dom⟩ := positive_finite_price k kpos
@@ -274,7 +274,7 @@ theorem elected_carried_terminal_receipt {a : «ι»} {J : ℕ} {U : Set Model}
 strength has been fixed. There are no later choices in the bound on
 the leading strength. -/
 theorem terminal_receipt_error_allowance (K₀ h : ℝ) (hh : 0<h) :
-    ∃ C₀≥(1:ℝ),∀ C≥C₀,∀ KC>0,∃ error>0,∀ e≤error,K₀/C^2+KC*e≤h/4 := by
+    ∃ C₀≥(1:ℝ),∀ C≥C₀,∀ KC>(0:ℝ),∃ error>(0:ℝ),∀ e≤error,K₀/C^2+KC*e≤h/4 := by
   let C₀ := max (1:ℝ) (8*K₀/h)
   refine ⟨C₀,le_max_left _ _,?_⟩
   intro C ge KC hp
