@@ -15,7 +15,7 @@ open Incidence Incidence.OldRows Incidence.FundedGraph Incidence.PhysicalRegiste
   Incidence.OldClassification Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.FundedInventory
   Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding FundedInertia Continuation
 open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
-open scoped AtlasParameterInstances
+open scoped AtlasParameterInstances Matrix.Norms.Elementwise
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relationsClosed {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
@@ -125,15 +125,18 @@ theorem finite_spanning_floors (row : OldLine n → W →L[ℝ] ℝ) (k : ℕ)
   · simp [zero]
   let V := ‖v‖⁻¹•v
   have unit : V∈Metric.sphere (0:W) 1 := by
-    rw [Metric.mem_sphere,dist_zero_right,V,norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr (norm_pos_iff.mpr zero)),
+    rw [Metric.mem_sphere,dist_zero_right]
+    unfold V
+    rw [norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr (norm_pos_iff.mpr zero)),
       inv_mul_cancel₀ (norm_ne_zero_iff.mpr zero)]
   have pos := all t (Finset.mem_univ _) ht V unit
-  have rec (i) : row i v=‖v‖*row i V := by simp [V,map_smul,smul_eq_mul,← mul_assoc,norm_ne_zero_iff.mpr zero]
+  have rescaleRow (i) : row i v=‖v‖*row i V := by simp [V,map_smul,smul_eq_mul,← mul_assoc,norm_ne_zero_iff.mpr zero]
   calc
     κ*‖v‖^2≤f t V*‖v‖^2 := mul_le_mul_of_nonneg_right pos (sq_nonneg _)
     _ = ∑ i∈t,(row i v)^2 := by
-      rw [f,Finset.sum_mul]
-      exact Finset.sum_congr rfl fun i _ => by rw [rec]; ring
+      unfold f
+      rw [Finset.sum_mul]
+      exact Finset.sum_congr rfl fun i _ => by rw [rescaleRow]; ring
 
 theorem nonpolar_riesz_not_in_span {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     {l : E} {r : FourEnergy} {a : EnergyColumnSpace E} (hl : l≠0) (hr : r≠0) (np : a-physicalAxis l r a≠0) :
@@ -144,6 +147,7 @@ theorem nonpolar_riesz_not_in_span {E : Type*} [NormedAddCommGroup E] [InnerProd
   obtain ⟨t,eq⟩ := Submodule.mem_span_singleton.mp him
   have nt : t≠0 := fun zero => nu (by simpa only [zero,zero_smul] using eq.symm)
   have fix : lineMap u u=u := by rw [lineMap_apply,div_self (real_inner_self_pos.mpr nu).ne',one_smul]
+  change t • a = u at eq
   have aeq : a=t⁻¹•u := by rw [← eq,smul_smul,inv_mul_cancel₀ nt,one_smul]
   apply np
   change a-lineMap u a=0
@@ -160,7 +164,7 @@ theorem isOpen_nonpolar_chart {X E : Type*} [TopologicalSpace X] [NormedAddCommG
   let v x := heightRieszColumns (l x) (integerEnergyValue A (θ x) i)
   have hv : Continuous v := riesz_continuous.comp (hl.prodMk ((angular_column_continuous A i).comp hθ))
   have hp : Continuous (fun x => lineMap (v x)) := continuous_iff_continuousAt.mpr fun x =>
-    (lineMap_continuousAt _ (riesz_ne_zero _ _ (hr x) (angular_column_nonzero A _ i))).comp hv.continuousAt
+    (lineMap_continuousAt (v x) (riesz_ne_zero _ _ (hr x) (angular_column_nonzero A (θ x) i))).comp (f := v) hv.continuousAt
   have hh := (continuous_apply i).comp ha
   exact isOpen_ne_fun (hh.sub (hp.clm_apply hh)) continuous_const
 
@@ -270,6 +274,9 @@ theorem original_low_rank_parameter_cover (hn : 100≤n) (hR : ∀ i,0<R i) :
 end Ambient
 
 section First
+
+set_option maxHeartbeats 1400000
+set_option synthInstance.maxHeartbeats 100000
 
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
   (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n) (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
