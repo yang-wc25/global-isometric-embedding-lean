@@ -74,7 +74,7 @@ private local instance normalComplete (x : M) : CompleteSpace (Nrm x) := FiniteD
 
 local notation "Ax" => Fin («D».beforePulse+1)
 local notation "Radius" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
-local notation "ord₄" => (materialPulseInterval 4).2.1.le
+local notation "ord₄" => le_of_lt (And.left (And.right (materialPulseInterval 4)))
 local notation "zeroTime" => (fun _ : M => (⟨0,by simp⟩ : Pulse))
 
 variable (B : M×ℝ → Arr)
@@ -86,7 +86,7 @@ local notation "anchor" => Table zeroTime
 local notation "reference" => Debit (fun _ => 1) 1 1 1
 
 variable {«ι» : Type*} [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M)
-local notation "invAt" a:arg => ((atlas.chart a).symm : Model → M)
+local notation "invAt" a:arg => (OpenPartialHomeomorph.symm (BufferedScalarAtlas.chart atlas a) : Model → M)
 local notation "atTable" a:arg t:arg => terminalFourierChartData (Table t) (invAt a)
 local notation "atDebit" a:arg o:arg p:arg t:arg s:arg => terminalDebitChartData (Debit o p t s) (invAt a)
 local notation "base" a:arg => terminalDebitChartData reference (invAt a)
