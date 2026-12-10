@@ -1,6 +1,4 @@
 import CriticalEmbedding.Coefficients.NativeFourPartStressModel
-import CriticalEmbedding.Coefficients.NativeFundedPostFrame
-import CriticalEmbedding.Coefficients.NativePrefixChartMaterials
 import CriticalEmbedding.Coefficients.NativeFundedShapeDomains
 import CriticalEmbedding.Endpoint.NativePaymentValidity
 
