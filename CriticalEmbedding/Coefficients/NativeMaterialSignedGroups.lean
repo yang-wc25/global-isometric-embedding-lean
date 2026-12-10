@@ -229,7 +229,8 @@ theorem MaterialKernelPatch.original_material_regular_groups
     (materialRawDecode q) s hs onto)
   have cubic (j : Fin (finrank ℝ Cov)) : differentiableImageCover
       (regularCubicFailures W C₀ (RegSpace P s) (originalMaterialPivot j) 96 (P.cubicBeta s) (P.cubicMask s)) Dim₄ := by
-    apply ambient_regular_cubic_image_cover W C₀ (RegSpace P s) _ 96 _ _ (square.trans dimX.symm) (by omega)
+    refine ambient_regular_cubic_image_cover W C₀ (RegSpace P s) (originalMaterialPivot j) 96
+      (P.cubicBeta s) (P.cubicMask s) (square.trans dimX.symm) (d := Dim₄) (by omega) ?_
     intro U φ openU analytic immersed regular
     have one (T : Set (Fin 4 → RealChartSpace Dim₄)) (ψ : (Fin 4 → RealChartSpace Dim₄) → Dirs) (v : Fin 4 → RealChartSpace Dim₄)
         (op : IsOpen T) (hv : v∈T) (smooth : ContDiffAt ℝ ∞ ψ v) (inj : Injective (fderiv ℝ ψ v)) :
@@ -243,7 +244,7 @@ theorem MaterialKernelPatch.original_material_regular_groups
   refine ⟨hC,?_⟩
   intro τ ht sign choice
   have definite := P.original_material_signed_indices b signs imm q s hq τ ht sign choice
-  exact original_regular_groups_of_two_incidence_covers W C₀ tail topology dimX dimW dimension square hC (RegSpace P s)
+  exact original_regular_groups_of_two_incidence_covers W C₀ (n := n) (a := a) tail topology dimX dimW dimension square hC (RegSpace P s)
     (P.cubicBeta s) (P.cubicMask s) symm double minrank τ sign definite high fee cubic
 
 /-- All actual signed group data at one elected compression. The only
