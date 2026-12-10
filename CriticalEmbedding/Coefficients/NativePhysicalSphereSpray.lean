@@ -104,7 +104,8 @@ theorem sprayTwoReads_continuous (i : Label) (j : Fin 2) : Continuous (fun v : U
     continuous_finsetSum _ fun l _ => (continuous_zsmul (z.oldRows (ℓ i) l)).comp (continuous_apply l)
   have char : Continuous angle := hrow.comp continuous_snd
   have htwo : Continuous (fun v : UnitMark => (2:ℕ) • angle v) := by
-    simpa only [two_nsmul] using char.add char
+    simp only [two_nsmul]
+    exact char.add char
   have c := Real.Angle.continuous_cos.comp char
   have s := Real.Angle.continuous_sin.comp char
   have c₂ := Real.Angle.continuous_cos.comp htwo
@@ -184,7 +185,7 @@ theorem spray_compression_surjective_iff (ord : lo≤hi) (v : UnitMark) (B : Raw
     Surjective (∑ i : Label,((Row v i).comp (Held ord v).ker.subtypeL).smulRight
       ((B i).codRestrict (Nrm v.1.1) (normal i) (sprayTwoReads z v i 0))) ↔
       Surjective (wk (fun l => columnCoordinates (B ((sprayLabel n).symm l))) (sprayMark ord v)) := by
-  simpa only [Surjective, Pi.sum_apply, ContinuousLinearMap.sum_apply] using
+  simpa only [Surjective, Finset.sum_apply, ContinuousLinearMap.sum_apply] using
     (spray_compression_clm_iff «D» raw z m ρ sf θ d ds ε δ C code ord v B normal)
 
 local notation "Time" ord:arg y:arg => ((Prod.fst (y : UnitSlow),Subtype.val (sprayPulse lo hi ord (Prod.snd (y : UnitSlow)))) : M×ℝ)
