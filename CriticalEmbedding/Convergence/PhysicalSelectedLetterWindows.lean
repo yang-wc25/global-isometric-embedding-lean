@@ -387,12 +387,13 @@ theorem selectedGaussian_grid_center_source (U₂ U₃ : Fields) (stage : Fin 3)
     l selected x ell sample geo
   obtain ⟨kind,fast,_,smooth,prices⟩ := selectedGaussian_grid_phase_tables base «D» rule P other wOther cost
     U₂ U₃ stage o b i m₀ atlas diam params grade price freq radii l selected
+  have step : stage.val+2 ≤ 4 := Nat.add_le_add_right (Nat.le_of_lt_succ stage.isLt) 2
   have mass : (∑ k ∈ l.support, |(l k:ℝ)|) ≤ 4 :=
-    (selectedReturnWordSet_spec selected).2.2.1.trans (by exact_mod_cast (show stage.val+2 ≤ 4 by omega))
+    (selectedReturnWordSet_spec selected).2.2.1.trans (by exact_mod_cast step)
   have centerIn : center ∈ Z := mem_closedBall_self (materialGridRadius_pos n b).le
   have f₁ (k : Key) (hk : k ∈ l.support) (z : X) (hz : z ∈ Z) :
       ‖fderiv ℝ ((site).phase i k) z‖ ≤ R.phase := by
-    have up := (prices k hk z hz).2 1 le_rfl (by omega)
+    have up := (prices k hk z hz).2 1 le_rfl (Nat.le_add_left 1 grade)
     exact (by simpa only [pow_one,norm_iteratedFDeriv_one] using up : ‖fderiv ℝ ((site).phase i k) z‖ ≤ (price:ℝ)*T₀).trans first
   have atCenter (k : Key) (hk : k ∈ l.support) : fderiv ℝ ((site).phase i k) center = d k :=
     (prices k hk center centerIn).1
@@ -409,9 +410,12 @@ theorem selectedGaussian_grid_center_source (U₂ U₃ : Fields) (stage : Fin 3)
     (fun k hk ↦ ((smooth k hk O inChart).contDiffAt (op.mem_nhds (inner centerIn))).of_le (by simp))
   have cov : materialSignedReading l ((site).amplitude^x) waves (fun k ↦ fderiv ℝ ((site).phase i k) center) = ξ :=
     materialSignedReading_congr l _ waves _ _ fun k hk ↦ (prices k hk center centerIn).1
+  have two : 2 ≤ grade + 1 := Nat.add_le_add_right grade₁ 1
+  have hessian (z : X) (hz : z ∈ Z) (k : Key) (hk : k ∈ l.support) :
+      ‖iteratedFDeriv ℝ 2 ((site).phase i k) z‖ ≤ (C.hessian:ℝ) :=
+    ((prices k hk z hz).2 2 (by decide) two).trans second
   refine ⟨⟨O,op,inner,frame,strength,e,ξ,(add_le_add actual.2.2.2.1 (le_refl 1)).trans angles,?_,?_,fast,
-    fun k hk ↦ smooth k hk O inChart,fun z hz k hk ↦ f₁ k hk z hz,
-    fun z hz k hk ↦ ((prices k hk z hz).2 2 (by omega) (by omega)).trans second,?_,slope,geo⟩⟩
+    fun k hk ↦ smooth k hk O inChart,fun z hz k hk ↦ f₁ k hk z hz,hessian,?_,slope,geo⟩⟩
   · rw [eq]
     change dist (Complex.ofRealCLM.comp (materialSignedReading l _ waves _)) (Complex.ofRealCLM.comp ξ) ≤ _
     rw [cov,dist_self]
@@ -422,7 +426,7 @@ theorem selectedGaussian_grid_center_source (U₂ U₃ : Fields) (stage : Fin 3)
     have wt : ell^v ≤ Δ :=
       (by simpa only [pow_one] using pow_le_pow_of_le_one (Real.sqrt_nonneg _) small hv : ell^v ≤ ell).trans fit
     have hT : 1 ≤ T₀ := (P.affine_phase_tables grade).choose_spec.1
-    have derivatives := ((prices k hk z hz).2 (v+1) (by omega) (by omega)).trans
+    have derivatives := ((prices k hk z hz).2 (v+1) (Nat.le_add_left 1 v) (Nat.add_le_add_right vN 1)).trans
       ((mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hT (Nat.add_le_add_right vN 1)) price.2).trans high)
     exact (mul_le_mul wt derivatives (norm_nonneg _) actual.1.le).trans_eq (mul_comm _ _)
 
