@@ -115,7 +115,7 @@ theorem FundedPolarChartCover.cutoff_price {I : Type*} [Fintype I] (J : ℕ)
   refine ⟨((sm (C.chart a,i)).mono (sub.trans (U.patch_target _))).of_le (by simp),?_,?_⟩
   · norm_num
   · intro j hj x hx
-    simpa using z.2 j hj x (src (included hx))
+    exact (z.2 j hj x (src (included hx))).trans (show (1:ℝ) + 1 ≤ 2 by norm_num)
 
 private theorem finite_frame_prices {B : Type*} (labels : Finset B) (fee top : B→ℝ)
     (positive : ∀ a,0<top a) :
