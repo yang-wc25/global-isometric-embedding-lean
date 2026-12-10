@@ -1,5 +1,3 @@
-import CriticalEmbedding.Coefficients.NativeFundedPostFrame
-import CriticalEmbedding.Coefficients.NativePrefixChartMaterials
 import CriticalEmbedding.Convergence.PhysicalTerminalReferenceJets
 
 /-! The positive chart cutoff gives a whole open domain on which the
@@ -124,20 +122,20 @@ theorem workingShapeWindow_displacement_smooth (w : Window Reg Label Donor Copy 
     change reached y = w.old y + w.Z y - offset at e
     rw [e]
     abel)
-  exact hz.const_smul _
+  exact hz.const_smul (w.μ⁻¹ : ℝ)
 
 section Atlas
 
-variable {M ι : Type*} [TopologicalSpace M] [ChartedSpace X M] [T2Space M]
+variable {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace X M] [T2Space M]
   [CompactSpace M] [IsManifold 𝓘(ℝ,X) ∞ M] [BoundarylessManifold 𝓘(ℝ,X) M]
-  [Fintype ι] (atlas : BufferedScalarAtlas ι n M)
+  [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M)
 
 /-- A positive original partition term supplies an entire native open
 ball in the funded observations. Its closed half-radius core is a
 neighborhood of the same material point for any given centers and
 positive terminal scale. -/
-theorem funded_shape_domains_cover (center : ι → X) (s : Scale) (x : M) :
-    ∃ i : ι, ∃ y : X, ∃ V S : Set X,
+theorem funded_shape_domains_cover (center : «ι» → X) (s : Scale) (x : M) :
+    ∃ i : «ι», ∃ y : X, ∃ V S : Set X,
       let pt := fun z : X => center i+(s:ℝ) • z
       (atlas.chart i).symm (pt y) = x ∧ IsOpen V ∧ IsClosed S ∧ S ∈ 𝓝 y ∧
       S ⊆ V ∧ V ⊆ pt ⁻¹' tsupport (atlas.cutoff i) ∧
