@@ -28,8 +28,10 @@ open GlobalEmbedding.Paper.SymmetricSquareNorms CriticalEmbedding.Phase1
 open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle AtlasParameterInstances
 
 /-- Assemble the original paid operator and all weak tests into the
-chosen full ordering. This is a linear map on original stresses. -/
-def completePacketOperator {q m r : ℕ} {V W : Type*} [AddCommGroup V] [Module ℝ V]
+chosen full ordering. This is the same three readings as `completePacketOperator`
+in `OriginalCompleteNormalPacket`, expanded here so that the rank strata do
+not depend on the subsequent realization of an elected frame. -/
+abbrev packetStratumRows {q m r : ℕ} {V W : Type*} [AddCommGroup V] [Module ℝ V]
     [NormedAddCommGroup W] [InnerProductSpace ℝ W]
     (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Fin r)) (b : CriticalEmbedding.E r ≃ₗᵢ[ℝ] W)
     (Γ : V →ₗ[ℝ] (Fin (m+1) → ℝ)) (R : V →ₗ[ℝ] W) : V →ₗ[ℝ] (Fin q → ℝ) :=
@@ -38,27 +40,27 @@ def completePacketOperator {q m r : ℕ} {V W : Type*} [AddCommGroup V] [Module 
     | .inr (.inl _) => (LinearMap.proj (Fin.last m)).comp Γ
     | .inr (.inr i) => (innerSL ℝ (b ((EuclideanSpace.basisFun (Fin r) ℝ) i))).toLinearMap.comp R
 
-theorem completePacketOperator_ker {q m r : ℕ} {V W : Type*} [AddCommGroup V] [Module ℝ V]
+theorem packetStratumRows_ker {q m r : ℕ} {V W : Type*} [AddCommGroup V] [Module ℝ V]
     [NormedAddCommGroup W] [InnerProductSpace ℝ W]
     (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Fin r)) (b : CriticalEmbedding.E r ≃ₗᵢ[ℝ] W)
     (Γ : V →ₗ[ℝ] (Fin (m+1) → ℝ)) (R : V →ₗ[ℝ] W) :
-    (completePacketOperator names b Γ R).ker = Γ.ker ⊓ R.ker := by
+    (packetStratumRows names b Γ R).ker = Γ.ker ⊓ R.ker := by
   classical
   ext v
-  change completePacketOperator names b Γ R v=0 ↔ Γ v=0 ∧ R v=0
+  change packetStratumRows names b Γ R v=0 ↔ Γ v=0 ∧ R v=0
   constructor
   · intro h
     constructor
     · funext i
       refine Fin.lastCases ?_ (fun j => ?_) i
-      · simpa [completePacketOperator] using congrFun h (names.symm (.inr (.inl ())))
-      · simpa [completePacketOperator] using congrFun h (names.symm (.inl j))
+      · simpa [packetStratumRows] using congrFun h (names.symm (.inr (.inl ())))
+      · simpa [packetStratumRows] using congrFun h (names.symm (.inl j))
     · apply b.symm.injective
       rw [map_zero]
       ext i
       rw [← EuclideanSpace.basisFun_inner _ _ (b.symm (R v)) i]
       have hz : inner ℝ (b ((EuclideanSpace.basisFun (Fin r) ℝ) i)) (R v)=0 := by
-        simpa [completePacketOperator] using congrFun h (names.symm (.inr (.inr i)))
+        simpa [packetStratumRows] using congrFun h (names.symm (.inr (.inr i)))
       calc
         _ = inner ℝ (b ((EuclideanSpace.basisFun (Fin r) ℝ) i)) (b (b.symm (R v))) :=
           (b.inner_map_map _ _).symm
@@ -66,7 +68,7 @@ theorem completePacketOperator_ker {q m r : ℕ} {V W : Type*} [AddCommGroup V] 
   · rintro ⟨hΓ,hR⟩
     funext i
     obtain ⟨j,rfl⟩ := names.symm.surjective i
-    rcases j with j | (j | j) <;> simp [completePacketOperator,hΓ,hR]
+    rcases j with j | (j | j) <;> simp [packetStratumRows,hΓ,hR]
 
 section Rows
 
@@ -76,11 +78,11 @@ variable {q m r : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] 
 /-- Solve all paid coordinates first and solve the remaining equations
 using the original held kernel. No new perturbation of the paid rows
 is introduced at this second step. -/
-theorem completePacketOperator_onto
+theorem packetStratumRows_onto
     (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Fin r)) (b : CriticalEmbedding.E r ≃ₗᵢ[ℝ] W)
     (G : V →ₗ[ℝ] (Fin (m+1) → ℝ)) (R : V →ₗ[ℝ] W)
     (hG : Surjective G) (hR : Surjective (R.domRestrict G.ker)) :
-    Surjective (completePacketOperator names b G R) := by
+    Surjective (packetStratumRows names b G R) := by
   intro y
   let paid : Fin (m+1) → ℝ := Fin.lastCases (y (names.symm (.inr (.inl ())))) (fun i => y (names.symm (.inl i)))
   let w : CriticalEmbedding.E r := WithLp.toLp 2 (fun j => y (names.symm (.inr (.inr j))))
@@ -95,10 +97,10 @@ theorem completePacketOperator_onto
   funext i
   obtain ⟨a,rfl⟩ := names.symm.surjective i
   rcases a with a | (⟨⟩ | a)
-  · simpa [completePacketOperator,paidEq,paid]
-  · simpa [completePacketOperator,paidEq,paid]
+  · simpa [packetStratumRows,paidEq,paid]
+  · simpa [packetStratumRows,paidEq,paid]
   · change _ = y (names.symm (.inr (.inr a)))
-    simp only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
+    simp only [packetStratumRows,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
       ContinuousLinearMap.coe_coe,innerSL_apply_apply,weakEq,b.inner_map_map,EuclideanSpace.basisFun_inner]
     <;> rfl
 
@@ -119,36 +121,38 @@ of the actual frame. The pulse has its own paid coordinate. -/
 def completePacketCoordinates : (HeldRows × W) ≃ₗ[ℝ] FullRows := by
   let p := LinearMap.fst ℝ HeldRows W
   let s := LinearMap.snd ℝ HeldRows W
-  let F := completePacketOperator names b p s
+  let F := packetStratumRows names b p s
   refine LinearEquiv.ofBijective F ⟨LinearMap.ker_eq_bot.mp ?_,?_⟩
-  · rw [show F.ker=p.ker ⊓ s.ker from completePacketOperator_ker names b p s]
+  · rw [show F.ker=p.ker ⊓ s.ker from packetStratumRows_ker names b p s]
     refine le_antisymm ?_ bot_le
     rintro ⟨y,w⟩ ⟨hy,hw⟩
     change y=0 at hy
     change w=0 at hw
     exact show (y,w)=(0,0) from Prod.ext hy hw
-  · apply completePacketOperator_onto names b p s
+  · apply packetStratumRows_onto names b p s
     · exact fun y => ⟨(y,0),rfl⟩
     · exact fun w => ⟨⟨(0,w),rfl⟩,rfl⟩
 
 variable (G : V →ₗ[ℝ] (Fin (h+1) → ℝ)) (R : V →ₗ[ℝ] W)
 
 theorem completePacketCoordinates_read (v : V) :
-    completePacketCoordinates names b (G v,R v) = completePacketOperator names b G R v := by
+    completePacketCoordinates names b (G v,R v) = packetStratumRows names b G R v := by
+  change packetStratumRows names b (LinearMap.fst ℝ HeldRows W) (LinearMap.snd ℝ HeldRows W)
+    (G v, R v) = packetStratumRows names b G R v
   funext i
   obtain ⟨j,rfl⟩ := names.symm.surjective i
   rcases j with j | (⟨⟩ | j) <;>
-    simp only [completePacketCoordinates,LinearEquiv.ofBijective_apply,completePacketOperator,
+    simp only [packetStratumRows,
       LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,LinearMap.fst_apply,LinearMap.snd_apply]
 
-local notation "Full" => completePacketOperator names b G R
+local notation "Full" => packetStratumRows names b G R
 local notation "K" => G.ker
 local notation "B" => R.domRestrict K
 
 /-- Inclusion into the paid kernel of the stresses killed by the entire
 packet, including its weak rows. -/
 def packetKernelInHeld : (Full).ker →ₗ[ℝ] K :=
-  Submodule.inclusion (show (Full).ker≤K by rw [completePacketOperator_ker]; exact inf_le_left)
+  Submodule.inclusion (show (Full).ker≤K by rw [packetStratumRows_ker]; exact inf_le_left)
 
 /-- A weak output, reduced modulo the actual full image. -/
 def weakPacketClass : W →ₗ[ℝ] (FullRows ⧸ (Full).range) :=
@@ -194,9 +198,9 @@ def completePacketCokernel (paid : Surjective G) : (W ⧸ (B).range) ≃ₗ[ℝ]
 original paid kernel. Both directions retain the original tensor. -/
 def completePacketRestrictedKernel : (Full).ker ≃ₗ[ℝ] (B).ker where
   toFun v := ⟨packetKernelInHeld names b G R v,by
-    exact ((completePacketOperator_ker names b G R).le v.property).2⟩
+    exact ((packetStratumRows_ker names b G R).le v.property).2⟩
   invFun v := ⟨v.val.val,by
-    exact (completePacketOperator_ker names b G R).symm.le ⟨v.val.property,v.property⟩⟩
+    exact (packetStratumRows_ker names b G R).symm.le ⟨v.val.property,v.property⟩⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_add' _ _ := rfl
@@ -298,7 +302,7 @@ local notation "Γ" => nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C 
 local notation "rough" H:max => originalFourierResidual (I := IM) «D» raw z sf ds (Prod.fst mark) H (Prod.fst (Prod.snd mark))
 local notation "residual" a:max => originalFourierResidual (I := IM) «D» raw z sf ds (Prod.fst mark)
   (fun i => seed.parameterNormal (Prod.fst mark) (a i)) (Prod.fst (Prod.snd mark))
-local notation "full" a:max => completePacketOperator names e Γ (residual a)
+local notation "full" a:max => packetStratumRows names e Γ (residual a)
 local notation "vel" i:max => accelerationEnergyCoordinates (fourHarmonicVelocity (markedIntegerAngle (z.oldRows i) (Prod.fst (Prod.snd mark))))
 local notation "exactPaid" => NativeExactHeldAt «D» raw z m ρ θ d ds b metric δ C code ε mark
 local notation "optFloor" k:max => OriginalOptionalFloor «D» raw z sf ds m ρ θ d metric lo hi δ C code ε k
@@ -525,7 +529,7 @@ theorem ElectedPulseGeometry.rank_normal_submersion (weight : Fin 4 → M → �
     (frame : CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm t.1) :
     let G := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε t
     let R := originalFourierResidual (I := IM) «D» raw z sf ds t.1 (fun i => seed.parameterNormal t.1 (a i)) t.2.1
-    let S := completePacketOperator names frame G R
+    let S := packetStratumRows names frame G R
     let c := finrank ℝ ((Fin q → ℝ) ⧸ S.range)
     finrank ℝ S.ker=n+c ∧ finrank ℝ (S.ker →ₗ[ℝ] ((Fin q → ℝ) ⧸ S.range))=(n+c)*c ∧
       ∀ {«ι» η : Type*} [Fintype «ι»] [Fintype η] (B : Basis «ι» ℝ S.ker)

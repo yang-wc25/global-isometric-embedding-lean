@@ -62,10 +62,38 @@ private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) :=
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) :=
   inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
+/-- Assemble the original paid operator and all weak tests into the
+chosen full ordering. This is a linear map on original stresses. -/
+def completePacketOperator {q m r : ℕ} {V W : Type*} [AddCommGroup V] [Module ℝ V]
+    [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+    (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Fin r)) (b : CriticalEmbedding.E r ≃ₗᵢ[ℝ] W)
+    (Γ : V →ₗ[ℝ] (Fin (m+1) → ℝ)) (R : V →ₗ[ℝ] W) : V →ₗ[ℝ] (Fin q → ℝ) :=
+  LinearMap.pi fun j => match names j with
+    | .inl i => (LinearMap.proj i.castSucc).comp Γ
+    | .inr (.inl _) => (LinearMap.proj (Fin.last m)).comp Γ
+    | .inr (.inr i) => (innerSL ℝ (b ((EuclideanSpace.basisFun (Fin r) ℝ) i))).toLinearMap.comp R
+
+theorem completePacketOperator_ker {q m r : ℕ} {V W : Type*} [AddCommGroup V] [Module ℝ V]
+    [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+    (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Fin r)) (b : CriticalEmbedding.E r ≃ₗᵢ[ℝ] W)
+    (Γ : V →ₗ[ℝ] (Fin (m+1) → ℝ)) (R : V →ₗ[ℝ] W) :
+    (completePacketOperator names b Γ R).ker = Γ.ker ⊓ R.ker := by
+  exact packetStratumRows_ker names b Γ R
+
 section Rows
 
 variable {q m r : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+
+/-- Solve all paid coordinates first and solve the remaining equations
+using the original held kernel. No new perturbation of the paid rows
+is introduced at this second step. -/
+theorem completePacketOperator_onto
+    (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Fin r)) (b : CriticalEmbedding.E r ≃ₗᵢ[ℝ] W)
+    (G : V →ₗ[ℝ] (Fin (m+1) → ℝ)) (R : V →ₗ[ℝ] W)
+    (hG : Surjective G) (hR : Surjective (R.domRestrict G.ker)) :
+    Surjective (completePacketOperator names b G R) := by
+  exact packetStratumRows_onto names b G R hG hR
 
 /-- A genuine right inverse and a finite operator-norm bound, for the
 whole physical reading including its pulse and weak columns. -/
@@ -145,10 +173,10 @@ theorem originalPacket_rank_at (a : Par) (mark : PaidMark n M lo hi)
   have held : ExactHeldMap n (Gop mark) := hG.1
   have hr : Surjective ((Rop a mark.1 mark.2.1).domRestrict (Gop mark).ker) := hc
   have rank := completePacketOperator_rank names frame (Gop mark) (Rop a mark.1 mark.2.1) held.1 hr
-  have hdim := rank.2
+  have hdim : Module.finrank ℝ full.ker + ((2*n-1)-n) = Module.finrank ℝ (Gop mark).ker := rank.2
   rw [held.2.1] at hdim
-  exact ⟨completePacketOperator_onto names frame _ _ held.1 hr,by omega,
-    completePacketOperator_rightInverse names frame _ _ held.1 hr⟩
+  exact ⟨completePacketOperator_onto names frame (Gop mark) (Rop a mark.1 mark.2.1) held.1 hr,by omega,
+    completePacketOperator_rightInverse names frame (Gop mark) (Rop a mark.1 mark.2.1) held.1 hr⟩
 
 /-- Produce the compact slow buffers for the complete physical operator.
 The same old field, coupling and integer list apply on every buffer.
@@ -250,6 +278,7 @@ theorem fixedAnglePacketChart_smooth
     (nativeIntegerHeldChart_smooth (I := IM) b c «D» raw z m ρ θ d ds δ C code ε hf hd hs).comp here.contDiffOn
       (fun _ _ => ⟨(extChartAt IM c).map_source hx,mem_univ _⟩)
   apply contDiffOn_univ.mp
+  unfold fixedAnglePacketChart
   apply stackEuclidean_smooth
   intro j
   obtain ⟨i,rfl⟩ := names.symm.surjective j
