@@ -130,6 +130,7 @@ variable {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbeddin
   [CompactSpace M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [Fintype «ι»]
 
+set_option maxHeartbeats 800000 in
 /-- A positive original partition term supplies an entire native open
 ball in the funded observations. Its closed half-radius core is a
 neighborhood of the same material point for any given centers and
