@@ -151,7 +151,7 @@ theorem realized_terminal_readers_smooth
     contMDiffOn_univ.mp (actualHeightColumns_weighted_weak_contMDiffOn (N := d+(m+1)) rfl data f u b δ hf hfI hu hi door weak mem
       univ j (hw j).contMDiffOn)
   have valid := actualGraphColumns_valid data f u b δ hu hb hi door weak mem val unitW
-  have act := postPulseReadersOfValidHistory (data := data) (cols := cols) (F := init) (valid := valid)
+  have act := postPulseReadersOfValidHistory (data := data) («cols» := cols) (F := init) (valid := valid)
     (rp := rp) (r := r) (slope := slope) (up := up) base baseI doors amp phase axes.1 axes.2
     weight weakSmooth pulseAmp pulsePhase
   constructor
