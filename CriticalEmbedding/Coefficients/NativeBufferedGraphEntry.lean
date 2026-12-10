@@ -22,8 +22,8 @@ local notation "IM" => 𝓘(ℝ,X)
 local notation "Amb" => ReferenceAmbient n
 local notation "Q" => ((n-2)*(n-1)/2)
 
-variable {g g₀ : Draft.Metric n M} {h₇ : 7≤n} {height : M → CriticalEmbedding.E Q}
-  {s cb db : ℝ} {dist : M → M → ℝ} {f P u : M → Amb} {A charge η μ h : ℝ}
+variable {g g₀ : Draft.Metric n M} {h₇ : 7≤n} {height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)}
+  {s cb db : ℝ} {dist : M → M → ℝ} {f P u : M → ReferenceAmbient n} {A charge η μ h : ℝ}
   {H : Phase1.CovariantTwoTensorField n M}
 local notation "physical" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
 local notation "Placed" => OriginalGraphAt g₀ g h₇ height s dist cb db f P H A charge η u
