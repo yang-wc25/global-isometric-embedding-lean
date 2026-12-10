@@ -282,7 +282,7 @@ theorem physical_sphere_polynomial_normal_with_frame (metric : ContMDiffRiemanni
       fr U hU hs ker sr k u mem root simple
   let row (i : OldLine n) : Module.Dual ℝ FC := (Row fr i (yAt k.1)).toLinearMap
   have count : (31*n+9)/10≤(Finset.univ : Finset (OldLine n)).card := by
-    simp only [Finset.card_univ,OldLine,RetainedOldLineName,Fintype.card_sum,Fintype.card_fin]
+    simp only [Finset.card_univ,OldLine,Fintype.card_sum,Fintype.card_fin]
     omega
   have fixed : Surjective (fderiv ℝ (fun v : Tg => S ((v,u),k)) 0) :=
     energyProduct_read_onto R hR a row (chartLeft basis pivot k.2) (chartLeft_ne basis pivot k.2)
@@ -296,12 +296,12 @@ theorem physical_sphere_polynomial_normal_with_frame (metric : ContMDiffRiemanni
     have ds : DifferentiableAt ℝ S (insertMark (0,u)) := baseSm.differentiableAt (by simp)
     have d₁ : DifferentiableAt ℝ insertMark (0,u) :=
       (hasFDerivAt_prodMk_left (𝕜 := ℝ) ((0,u) : Par) k).differentiableAt
-    have df : DifferentiableAt ℝ F (insertPoly 0) := ds.comp (0,u) d₁
+    have df : DifferentiableAt ℝ F (insertPoly 0) := ds.comp ((0,u) : Par) d₁
     have di : HasFDerivAt insertPoly (ContinuousLinearMap.inl ℝ Tg Pol) 0 :=
       hasFDerivAt_prodMk_left (𝕜 := ℝ) (0:Tg) u
     have h : fderiv ℝ (fun v : Tg => S ((v,u),k)) 0 =
         (fderiv ℝ F (0,u)).comp (ContinuousLinearMap.inl ℝ Tg Pol) :=
-      (df.hasFDerivAt.comp 0 di).fderiv
+      (df.hasFDerivAt.comp (0 : Tg) di).fderiv
     intro y
     obtain ⟨t,ht⟩ := fixed y
     have atT : fderiv ℝ (fun v : Tg => S ((v,u),k)) 0 t = fderiv ℝ F (0,u) (t,0) :=
