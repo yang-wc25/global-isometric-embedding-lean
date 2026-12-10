@@ -113,7 +113,7 @@ theorem boundedMultiplicity (K : Set X) (compact : IsCompact K) (U : Fin p → S
     have b : ‖a‖<r := by simpa only [B,Metric.mem_ball,dist_zero_right] using ha
     simpa only [Real.norm_eq_abs] using (pi_norm_lt_iff hr).mp b i
   let f (x : X) (i : Fin p) := a i+χ i x
-  have cf : Continuous f := continuous_pi fun i => continuous_const.add (χ i).property.continuous
+  have cf : Continuous f := continuous_pi fun i => continuous_const.add (χ i).contMDiff.continuous
   letI : CompactSpace K := isCompact_iff_compactSpace.mp compact
   obtain ⟨δ,hδ,gap⟩ := tieGap (fun y : K => f y.val) (cf.comp continuous_subtype_val)
     (fun y e => tie y.val y.property e)
