@@ -149,24 +149,24 @@ private theorem funded_graph_seed_columns {d k : ℕ}
   let T := actualGraphSlope u height s hi
   let J := horizontalPolarReader P u door
   let L := fun x => graphSplitReader (T x) (J x)
-  choose D hD using fun x => funded_ordered_coordinates names (B x)
-  have mem (x) (v : Eu q) : L x (D x v) ∈ N x := by
-    change L x (D x v) ∈ normalSpace (I:=IM) (Reference.referenceGraph u height s) x
+  choose coords hD using fun x => funded_ordered_coordinates names (B x)
+  have mem (x) (v : Eu q) : L x (coords x v) ∈ N x := by
+    change L x (coords x v) ∈ normalSpace (I:=IM) (Reference.referenceGraph u height s) x
     rw [actualGraphNormal_eq u height s hu hh hi x]
-    exact graphSplitReader_mem (T x) (J x) (D x v)
+    exact graphSplitReader_mem (T x) (J x) (coords x v)
   let S : ∀ x,Eu q →ₗᵢ[ℝ] N x := fun x =>
-    ⟨((L x).comp (D x)).toLinearMap.codRestrict (N x) (mem x),
-      fun v => ((L x).comp (D x)).norm_map v⟩
+    ⟨((L x).comp (coords x)).toLinearMap.codRestrict (N x) (mem x),
+      fun v => ((L x).comp (coords x)).norm_map v⟩
   refine ⟨S,?_,?_⟩
   · have meas : (recipeInitialColumns names F S cols.weak).measured = cols.measured := by
       funext i x
-      change L x (D x (EuclideanSpace.basisFun (Fin q) ℝ (names.symm (.inl i)))) = _
+      change L x (coords x (EuclideanSpace.basisFun (Fin q) ℝ (names.symm (.inl i)))) = _
       rw [(hD x).1]
       unfold L
       rw [graphSplitReader_parts,map_zero,add_zero,graphVerticalReader_basis] <;> rfl
     have sp : (recipeInitialColumns names F S cols.weak).spare = cols.spare := by
       funext x
-      change L x (D x (EuclideanSpace.basisFun (Fin q) ℝ (recipePulseIndex names))) = _
+      change L x (coords x (EuclideanSpace.basisFun (Fin q) ℝ (recipePulseIndex names))) = _
       rw [(hD x).2.1]
       unfold L
       rw [graphSplitReader_parts,map_zero,add_zero,graphVerticalReader_basis] <;> rfl
@@ -215,7 +215,7 @@ variable (σ : RetainedSite n («D».beforePulse+1) → M → ℝ)
 
 local notation "data₁" => strengthRecipe
   (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight)
-  (fun i => donorFraction σ (upperSiteLabel (p:=«D».beforePulse+1) (d:=siteColorBound (oldDegree n))) i.castSucc)
+  (fun i => donorFraction σ (upperSiteLabel (p:=«D».beforePulse+1) (d:=siteColorBound (oldDegree n))) (Fin.castSucc i))
   strength
 local notation "graph₀" => Reference.referenceGraph u height h₀
 local notation "graphCols" => actualGraphColumns data₁ f u height h₀ hi door weak hw
