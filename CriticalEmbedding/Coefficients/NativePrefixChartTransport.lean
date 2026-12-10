@@ -47,8 +47,10 @@ theorem critical_prefix_chart_readings {pos : 0<n} («D» : NativeInventory IM M
       chart O J w p α μ L B a C cap := by
   have same : (blockIndexIsometry (inventory_target_size «D») ∘ referenceGraph u (inventoryHeight «D» height) s) =
       (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s) := by
-    rw [←inventoryGraphCoordinates_index «D» h₇]
-    exact funext (inventoryGraphCoordinates_graph «D» h₇ u height s)
+    exact (congrArg (fun A : CriticalEmbedding.E ((2*n-1)+(«D».beforePulse+1)) ≃ₗᵢ[ℝ]
+        CriticalEmbedding.E (criticalDim n) => A ∘ referenceGraph u (inventoryHeight «D» height) s)
+      (inventoryGraphCoordinates_index «D» h₇).symm).trans
+        (funext (inventoryGraphCoordinates_graph «D» h₇ u height s))
   rw [←same]
   exact reindex_prefix_chart_readings (inventory_target_size «D») data cols
     (referenceGraph u (inventoryHeight «D» height) s) chart O J w p α μ L B a C cap
