@@ -180,13 +180,18 @@ theorem chart_reading_smooth (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
   have slow : ContMDiff IM 𝓘(ℝ,Register n → ℝ) ∞ (anchor).slow :=
     masterSlowMap_smooth (fundedTorusAxis n) raw hf
   have coord (j : Register n) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x => (anchor).slow x j) :=
-    (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Register n => ℝ) j).contMDiff.comp slow
+    (contMDiff_pi_module_iff.mp slow) j
   have rd : ContMDiff IM 𝓘(ℝ,ℝ) ∞ ((anchor).read k) :=
-    ContMDiff.sum (fun j _ => contMDiff_const.mul (coord j))
+    by
+      change ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x => ∑ j : Register n, (k j : ℝ) * (anchor).slow x j)
+      apply ContMDiff.sum
+      intro j _
+      exact (show ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun _ : M => (k j : ℝ)) from contMDiff_const).mul (coord j)
   have readOn : ContDiffOn ℝ ∞ ((anchor).read k ∘ invAt a) U :=
     ((rd.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas (atlas.smoothChart a))).contDiffOn).mono chart
   change ContDiffOn ℝ ∞ (fun y => (anchor).read k ((atlas.chart a).symm y)/1) U
-  simpa only [div_one] using readOn
+  simp only [div_one]
+  exact readOn
 
 /-- The conclusion can be used after filling the other fields of the
 working window, including its inverse tangent lift. The scope of all
@@ -242,7 +247,7 @@ theorem elected_terminal_chart_receipt (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) �
     (fun y _ => by
       apply orthonormal_iff_ite.mpr
       intro i j
-      simp only [fundedTerminalNamedAxis_inner, Subtype.val_injective.eq_iff])
+      simp only [axes, fundedTerminalNamedAxis_inner, Subtype.val_injective.eq_iff])
     (fun y _ i v => funded_terminal_weak_named (L ((atlas.chart a).symm y)) v i.val) valid covered
   refine ⟨result.1,?_⟩
   intro y hy v v'
@@ -314,7 +319,7 @@ theorem elected_carried_terminal_receipt {a : «ι»} {J : ℕ} {U : Set Model}
 strength has been fixed. There are no later choices in the bound on
 the leading strength. -/
 theorem terminal_receipt_error_allowance (K₀ h : ℝ) (hh : 0<h) :
-    ∃ C₀≥(1:ℝ),∀ C≥C₀,∀ KC>(0:ℝ),∃ error>(0:ℝ),∀ e≤error,K₀/C^2+KC*e≤h/4 := by
+    ∃ C₀≥(1:ℝ),∀ C ≥ C₀, ∀ KC > (0:ℝ), ∃ error > (0:ℝ), ∀ e ≤ error, K₀/C^2+KC*e ≤ h/4 := by
   let C₀ := max (1:ℝ) (8*K₀/h)
   refine ⟨C₀,le_max_left _ _,?_⟩
   intro C ge KC hp
@@ -322,13 +327,13 @@ theorem terminal_receipt_error_allowance (K₀ h : ℝ) (hh : 0<h) :
   have cpos : 0<C := zero_lt_one.trans_le unit
   have budget : 8*K₀≤C*h := (div_le_iff₀ hh).mp ((le_max_right _ _).trans ge)
   have square : C≤C^2 := by nlinarith only [mul_nonneg cpos.le (sub_nonneg.mpr unit)]
-  have lead : K₀/C^2≤h/8 := by
+  have lead : K₀/C^2≤ h/8 := by
     apply (div_le_iff₀ (pow_pos cpos 2)).mpr
     nlinarith only [budget,mul_le_mul_of_nonneg_right square hh.le]
   refine ⟨(h/8)/KC,div_pos (by positivity) hp,?_⟩
   intro e he
-  have tail : e*KC≤h/8 := (le_div_iff₀ hp).mp he
-  have tail' : KC*e≤h/8 := by simpa only [mul_comm KC e] using tail
+  have tail : e*KC≤ h/8 := (le_div_iff₀ hp).mp he
+  have tail' : KC*e≤ h/8 := by simpa only [mul_comm KC e] using tail
   linarith only [lead,tail']
 
 #print axioms elected_chart_terminal_debit
