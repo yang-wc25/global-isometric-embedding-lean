@@ -21,6 +21,10 @@ namespace CriticalEmbedding.Endpoint
 
 open CriticalEmbedding.Phase1 Convergence Convergence.Smoothing Correction.Phase1 Installation GaussianPrimary
 
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxHeartbeats 220000
+
 section Window
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -50,7 +54,7 @@ theorem exists_gaussianSourceTube (K W U : Set X) (hK : IsCompact K) (hW : IsCom
 
 /-- One common positive cutoff width for a finite collection of tubes.
 No inhabited index is needed. The individual chart buffers are kept. -/
-theorem exists_finite_gaussian_width {ι : Type*} [Fintype ι] (K W U : ι → Set X)
+theorem exists_finite_gaussian_width {«ι» : Type*} [Fintype «ι»] (K W U : «ι» → Set X)
     (T : ∀ i, GaussianSourceTube (K i) (W i) (U i)) :
     ∃ d > 0, ∀ i, d ≤ (T i).cap := by
   classical
@@ -72,7 +76,7 @@ support, independently of the value of either amplitude. -/
 theorem GaussianSourceTube.cutoff_body {K W U : Set X} (T : GaussianSourceTube K W U)
     (χ : X → ℝ) (support : tsupport χ ⊆ W) (x : X) (hx : x ∈ T.centerWindow)
     (d : {a : ℝ // 0 < a}) {ρ : ℝ} (hr : ρ ≠ 0) (small : |(d:ℝ)/ρ| ≤ T.cap) :
-    primaryCutoffBody (fun y ↦ χ (ρ • y)) x d ⊆ U := by
+    (fun y : X ↦ x+(d:ℝ) • y) '' tsupport (fun y : X ↦ χ (ρ • y)) ⊆ U := by
   rintro _ ⟨y,hy,rfl⟩
   have sy : ρ • y ∈ tsupport χ :=
     tsupport_comp_subset_preimage χ (continuous_const.smul continuous_id) hy
@@ -84,7 +88,7 @@ center, angle, physical positions or quadrature nodes are selected. -/
 theorem exists_gaussian_radius_width {ρ : ℝ → ℝ} (cap : ℝ) (pos : 0 < cap)
     (small : Tendsto (fun d ↦ d/ρ d) (𝓝[>] (0:ℝ)) (𝓝 0))
     (nonzero : ∀ᶠ d in 𝓝[>] (0:ℝ), ρ d ≠ 0) :
-    ∃ η > 0, ∀ d ∈ Ioc 0 η, ρ d ≠ 0 ∧ |d/ρ d| ≤ cap := by
+    ∃ η : ℝ, 0 < η ∧ ∀ d ∈ Ioc 0 η, ρ d ≠ 0 ∧ |d/ρ d| ≤ cap := by
   have paid : ∀ᶠ d in 𝓝[>] (0:ℝ), ρ d ≠ 0 ∧ |d/ρ d| ≤ cap := by
     have lim : Tendsto (fun d ↦ |d/ρ d|) (𝓝[>] (0:ℝ)) (𝓝 0) := by simpa using small.abs
     filter_upwards [nonzero,lim.eventually_lt_const pos] with d hd bd using ⟨hd,bd.le⟩
@@ -101,27 +105,34 @@ theorem gaussian_power_effective_radius {ν : ℝ} (small : ν < 1) :
   have h := gaussian_inverseRadius_tendsto (show Tendsto (fun d : ℝ ↦ d) (𝓝[>] (0:ℝ)) (𝓝 0)
     from nhdsWithin_le_nhds) (show 0 < 1-ν by linarith)
   apply h.congr'
-  filter_upwards [self_mem_nhdsWithin : Ioi (0:ℝ) ∈ 𝓝[>] (0:ℝ)] with d hd
+  filter_upwards [(self_mem_nhdsWithin : Ioi (0:ℝ) ∈ 𝓝[>] (0:ℝ))] with d hd
   rw [Real.rpow_sub hd,Real.rpow_one]
 
 end Window
 
 section Material
 
-variable {n : ℕ} {ι M Ω : Type*} [Fintype ι] [TopologicalSpace M] [ChartedSpace (E n) M]
+variable {n : ℕ} {«ι» M Ω : Type*} [Fintype «ι»] [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
 local notation "X" => E n
 local notation "V" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,X)
 local notation "IV" => 𝓘(ℝ,V)
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
 local notation "Pos" => {d : ℝ // 0 < d}
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+@[reducible] private local instance gspChartFormNorm (n : ℕ) : NormedAddCommGroup (ChartForm (E n)) :=
+  inferInstanceAs (NormedAddCommGroup (E n →L[ℝ] StrongDual ℝ (E n)))
+@[reducible] private local instance gspChartFormSpace (n : ℕ) : NormedSpace ℝ (ChartForm (E n)) :=
+  inferInstanceAs (NormedSpace ℝ (E n →L[ℝ] StrongDual ℝ (E n)))
+
+private local instance gspFinMetric (N : ℕ) : MetricSpace (Fin N) :=
+  (MetricSpace.induced (fun i : Fin N => (i.val : ℝ)) (Nat.cast_injective.comp Fin.val_injective) inferInstance).replaceTopology
+    (by ext s; simp [isOpen_discrete])
 
 /-- The existing fixed-site implementations use the same source-chart
 indicator. The observation compact is independent of either global
 position; an empty observation compact suffices for this comparison. -/
-def fixedGaussianEndpointSite {site : Site} (B : FixedGaussianMaterial site) :
+def fixedGaussianEndpointSite {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M} (B : FixedGaussianMaterial site) :
     FixedGaussianSite n M where
   chart := B.chart
   maximal := nativeChart_mem_maximalAtlas (site.atlas.smoothChart B.source) _ _
@@ -142,7 +153,7 @@ def fixedGaussianEndpointSite {site : Site} (B : FixedGaussianMaterial site) :
 
 /-- Strict identity on the two whole global position maps. No
 comparison via spectra or scalar Gram values is needed. -/
-theorem fixedGaussian_sourceFamily_eq {site : Site} (B : Ω → FixedGaussianMaterial site) :
+theorem fixedGaussian_sourceFamily_eq {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M} (B : Ω → FixedGaussianMaterial site) :
     fixedGaussianPrimary (fun θ ↦ fixedGaussianEndpointSite (B θ)) = FixedGaussianMaterial.family B := rfl
 
 /-- Coefficients may vary with angle and center, but the polynomial
@@ -175,17 +186,33 @@ fixed source's compact cutoff is applied separately and exactly once. -/
 def amplitude (θ : Ω) (p : ℝ × X) (imag : Bool) : X → V :=
   (G.mark θ p).chartAmplitude G.cutoff G.coordinate G.grade G.multi false imag 0
 
-theorem amplitude_regular (θ : Ω) (p : ℝ × X) (imag : Bool) : ContDiff ℝ ∞ (G.amplitude θ p imag) := by
-  let m := G.mark θ p
-  let c := m.chartAmplitude G.cutoff G.coordinate G.grade G.multi
-  have s : ContDiff ℝ ∞ (c true imag 0) :=
-    (GaussianPrimary.chartAmplitude_joint (G.mark θ) (G.mark_smooth θ) G.cutoff G.regularCutoff
-      G.coordinate G.grade G.multi (fun _ ↦ 0) contDiff_const imag).comp (contDiff_const.prodMk contDiff_id)
-  have same : c true imag 0 = G.amplitude θ p imag := by
-    funext y
-    simp only [c,amplitude,m,PolynomialMark.chartAmplitude,zero_smul,
-      G.plateau 0 (by simp),one_smul,ite_true,ite_false]
-  exact same ▸ s
+private theorem smoothRelativeDamping {Q : X → ℝ} (hQ : ContDiff ℝ ∞ Q) :
+    ContDiff ℝ ∞ (relativeFactor Q) := by
+  unfold relativeFactor
+  have hsq : ContDiff ℝ ∞ (fun y : X => ‖y‖ ^ 2) := by
+    have heq : (fun y : X => ‖y‖ ^ 2) = fun y : X => inner ℝ y y :=
+      funext fun y => (real_inner_self_eq_norm_sq y).symm
+    rw [heq]
+    exact (contDiff_id (E := X)).inner ℝ contDiff_id
+  exact (contDiff_const.mul (hsq.sub hQ)).exp
+
+private theorem uncut_regular {J : Type} [Fintype J] (m : PolynomialMark J n (criticalDim n))
+    (χ : X → ℝ) (coord : Fin n → X →L[ℝ] ℝ) (grade : J → ℕ) (multi : J → Fin n → ℕ)
+    (imag : Bool) : ContDiff ℝ ∞ (m.chartAmplitude χ coord grade multi false imag 0) := by
+  have poly (c : J → V) : ContDiff ℝ ∞ (m.polynomial coord grade multi c) := by
+    unfold PolynomialMark.polynomial
+    fun_prop
+  have phase : ContDiff ℝ ∞ (fun y : X ↦ m.chirp y y / 2) := by fun_prop
+  have gaussian : ContDiff ℝ ∞ (relativeFactor (fun y : X ↦ m.damping y y)) :=
+    smoothRelativeDamping (m.damping.contDiff.clm_apply contDiff_id)
+  have wave : ContDiff ℝ ∞ (m.chirped coord grade multi imag) := by
+    cases imag
+    · exact (phase.cos.smul (poly _)).sub (phase.sin.smul (poly _))
+    · exact (phase.sin.smul (poly _)).add (phase.cos.smul (poly _))
+  exact gaussian.smul wave
+
+theorem amplitude_regular (θ : Ω) (p : ℝ × X) (imag : Bool) : ContDiff ℝ ∞ (G.amplitude θ p imag) :=
+  uncut_regular (G.mark θ p) G.cutoff G.coordinate G.grade G.multi imag
 
 theorem cut_amplitude (θ : Ω) (p : ℝ × X) (imag : Bool) (ρ : ℝ) :
     (fun y ↦ G.cutoff (ρ • y) • G.amplitude θ p imag y) =
@@ -197,10 +224,14 @@ theorem cut_amplitude (θ : Ω) (p : ℝ × X) (imag : Bool) (ρ : ℝ) :
 /-- The actual common open part of the chosen native chart and its
 prescribed physical window. Membership in a closed window alone would
 not allow movement of the center. -/
-def sourceInterior (site : Site) (i : ι) : Set X :=
+def sourceInterior (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (i : «ι») : Set X :=
   interior ((site.chart i).target ∩ ((site.chart i).symm ⁻¹' site.window i))
+private theorem sourceInterior_mem {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M} {i : «ι»} {v : X}
+    (h : v ∈ sourceInterior site i) : v ∈ (site.chart i).target ∧ (site.chart i).symm v ∈ site.window i :=
+  show v ∈ ((site.chart i).target ∩ ((site.chart i).symm ⁻¹' site.window i)) from interior_subset h
 
-def material {site : Site} {i : ι} {K W : Set X}
+
+def material {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M} {i : «ι»} {K W : Set X}
     (T : GaussianSourceTube K W (sourceInterior site i)) (support : tsupport G.cutoff ⊆ W)
     (d : Pos) (x : X) (hx : x ∈ T.centerWindow) (θ : Ω) (ρ : ℝ) (hr : ρ ≠ 0)
     (small : |(d:ℝ)/ρ| ≤ T.cap) : FixedGaussianMaterial site where
@@ -215,15 +246,15 @@ def material {site : Site} {i : ι} {K W : Set X}
   sine := G.amplitude θ (d,x) true
   cosine_regular := G.amplitude_regular θ (d,x) false
   sine_regular := G.amplitude_regular θ (d,x) true
-  target := fun _ hy ↦ (interior_subset (T.cutoff_body G.cutoff support x hx d hr small hy)).1
+  target := fun _ hy ↦ (sourceInterior_mem (T.cutoff_body G.cutoff support x hx d hr small hy)).1
   window := by
     rintro _ ⟨v,hv,rfl⟩
-    exact (interior_subset (T.cutoff_body G.cutoff support x hx d hr small hv)).2
+    exact (sourceInterior_mem (T.cutoff_body G.cutoff support x hx d hr small hv)).2
 
 /-- Both indicator positions have their prescribed Gaussian germs at
 every point of the native chart, including points outside the support.
 They are the same fields used to select the finite cubature nodes. -/
-theorem material_germs {site : Site} {i : ι} {K W : Set X}
+theorem material_germs {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M} {i : «ι»} {K W : Set X}
     (T : GaussianSourceTube K W (sourceInterior site i)) (support : tsupport G.cutoff ⊆ W)
     (d : Pos) (x : X) (hx : x ∈ T.centerWindow) (θ : Ω) (ρ : ℝ) (hr : ρ ≠ 0)
     (small : |(d:ℝ)/ρ| ≤ T.cap) (v : X) (hv : v ∈ (site.chart i).target) :
@@ -239,15 +270,20 @@ theorem material_germs {site : Site} {i : ι} {K W : Set X}
   have ia : B.imagShape = c true ρ := G.cut_amplitude θ (d,x) true ρ
   have real := B.real_spec.2.2 v hv
   have imag := B.imag_spec.2.2 v hv
-  simp only [FixedGaussianMaterial.nativeReal,FixedGaussianMaterial.nativeImag,ra,ia] at real imag
-  exact ⟨real,imag⟩
+  refine ⟨real.trans ?_,imag.trans ?_⟩
+  · unfold FixedGaussianMaterial.nativeReal
+    rw [ra,ia]
+    exact Filter.EventuallyEq.rfl
+  · unfold FixedGaussianMaterial.nativeImag
+    rw [ra,ia]
+    exact Filter.EventuallyEq.rfl
 
 end CenteredGaussianMenu
 
 /-- An inverse radius may be nonsmooth at zero. One physical upper
 width controls all angular marks and all centers in the open buffer.
 The test window is fixed before that width is obtained. -/
-structure GaussianSourcePlan (G : CenteredGaussianMenu Ω n) (site : Site) (i : ι)
+structure GaussianSourcePlan (G : CenteredGaussianMenu Ω n) (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (i : «ι»)
     (K W : Set X) (ρ : ℝ → ℝ) where
   tube : GaussianSourceTube K (tsupport G.cutoff ∪ W) (CenteredGaussianMenu.sourceInterior site i)
   cap : ℝ
@@ -255,7 +291,7 @@ structure GaussianSourcePlan (G : CenteredGaussianMenu Ω n) (site : Site) (i : 
   cutoffScale : ∀ d ∈ Ioc 0 cap, ρ d ≠ 0 ∧ |d/ρ d| ≤ tube.cap
   observeScale : cap ≤ tube.cap
 
-theorem exists_gaussianSourcePlan (G : CenteredGaussianMenu Ω n) (site : Site) (i : ι)
+theorem exists_gaussianSourcePlan (G : CenteredGaussianMenu Ω n) (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (i : «ι»)
     (K W : Set X) (hk : IsCompact K) (hw : IsCompact W)
     (inside : K ⊆ CenteredGaussianMenu.sourceInterior site i)
     (ρ : ℝ → ℝ) (nonzero : ∀ᶠ d in 𝓝[>] (0:ℝ), ρ d ≠ 0)
@@ -269,7 +305,7 @@ theorem exists_gaussianSourcePlan (G : CenteredGaussianMenu Ω n) (site : Site) 
 
 namespace GaussianSourcePlan
 
-variable {G : CenteredGaussianMenu Ω n} {site : Site} {i : ι} {K W : Set X} {ρ : ℝ → ℝ}
+variable {G : CenteredGaussianMenu Ω n} {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M} {i : «ι»} {K W : Set (E n)} {ρ : ℝ → ℝ}
   (P : GaussianSourcePlan G site i K W ρ)
 
 def selected (d : ℝ) (hd : d ∈ Ioc 0 P.cap) (x : X) (hx : x ∈ P.tube.centerWindow) (θ : Ω) :
@@ -280,17 +316,17 @@ def selected (d : ℝ) (hd : d ∈ Ioc 0 P.cap) (x : X) (hx : x ∈ P.tube.cente
 theorem observed {x : X} (hx : x ∈ P.tube.centerWindow) {y : X} (hy : y ∈ W)
     {d : ℝ} (hd : d ∈ Ioc 0 P.cap) : x+d • y ∈ (site.chart i).target := by
   have small : |d| ≤ P.tube.cap := by rw [abs_of_pos hd.1]; exact hd.2.trans P.observeScale
-  exact (interior_subset (P.tube.flight d small x hx y (Or.inr hy))).1
+  exact (CenteredGaussianMenu.sourceInterior_mem (P.tube.flight d small x hx y (Or.inr hy))).1
 
 theorem observed_eventually {x : X} (hx : x ∈ P.tube.centerWindow) (y : X) :
     ∀ᶠ d in 𝓝[>] (0:ℝ), x+d • y ∈ (site.chart i).target := by
-  have here := (interior_subset (P.tube.inside hx)).1
+  have here := (CenteredGaussianMenu.sourceInterior_mem (P.tube.inside hx)).1
   have c : Continuous (fun d : ℝ ↦ x+d • y) := continuous_const.add (continuous_id.smul continuous_const)
   have hit : x+(0:ℝ) • y ∈ (site.chart i).target := by simpa using here
-  exact ((c.continuousAt.preimage_mem_nhds ((site.chart i).open_target.mem_nhds hit))).filter_mono nhdsWithin_le_nhds
+  exact nhdsWithin_le_nhds (c.continuousAt.preimage_mem_nhds ((site.chart i).open_target.mem_nhds hit))
 
 theorem placed_widths : ∀ᶠ d in 𝓝[>] (0:ℝ), d ∈ Ioc 0 P.cap := by
-  filter_upwards [self_mem_nhdsWithin : Ioi (0:ℝ) ∈ 𝓝[>] (0:ℝ),
+  filter_upwards [(self_mem_nhdsWithin : Ioi (0:ℝ) ∈ 𝓝[>] (0:ℝ)),
     (eventually_lt_nhds P.positive).filter_mono (nhdsWithin_le_nhds (s := Ioi (0:ℝ)))] with d hd h
   exact ⟨hd,h.le⟩
 
@@ -329,8 +365,8 @@ theorem family_chart_germs {d : ℝ} (hd : d ∈ Ioc 0 P.cap) {x : X} (hx : x �
     (P.cutoffScale d hd).1 (P.cutoffScale d hd).2 v hv
 
 variable {S : Type} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S] {k : ℕ}
-  [MeasurableSpace Ω] {σ : ℝ} {F : M → V} {D : NormalMeanChart S k F (site.chart i) σ}
-  {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω}
+  [MeasurableSpace Ω] {σ : ℝ} {F : M → E (criticalDim n)} {«D» : NormalMeanChart S k F (site.chart i) σ}
+  {A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Ω}
 
 local notation "Cov" => StrongDual ℝ S
 
@@ -414,8 +450,7 @@ theorem selected_node_hermitian {Z : Type*} [NormedAddCommGroup Z] [InnerProduct
     R.weight j * kernel m.frequency S.realProfile S.imagProfile d y u v at fee
   rw [real,imag] at fee
   rw [P.family_endpoint d hd x hx,fee]
-  change m.weight * (R.weight j * _) = R.weight j * (m.weight * _)
-  ring
+  exact mul_left_comm m.weight (R.weight j) (kernel m.frequency (c false (ρ d)) (c true (ρ d)) d y u v)
 
 end GaussianSourcePlan
 
@@ -433,18 +468,34 @@ theorem zero_cut_amplitude (θ : Ω) (p : ℝ × X) (imag : Bool) :
   funext y
   simp only [zero_smul,G.plateau 0 (by simp),one_smul]
 
+private theorem kernel_germ (ξ : X →L[ℝ] ℝ) {a b f g : X → V} (d : ℝ) (y u v : X)
+    (ha : a =ᶠ[𝓝 y] f) (hb : b =ᶠ[𝓝 y] g) :
+    kernel ξ a b d y u v = kernel ξ f g d y u v := by
+  simp only [kernel,realRow,imagRow,envelopeRow,ha.eq_of_nhds,hb.eq_of_nhds,
+    ha.fderiv_eq (𝕜 := ℝ),hb.fderiv_eq (𝕜 := ℝ)]
+
+private theorem plateau_amplitude (θ : Ω) (p : ℝ × X) {r : ℝ} {y : X}
+    (inside : ‖r • y‖ < 1) (im : Bool) :
+    (G.mark θ p).chartAmplitude G.cutoff G.coordinate G.grade G.multi true im r =ᶠ[𝓝 y]
+      (G.mark θ p).chartAmplitude G.cutoff G.coordinate G.grade G.multi true im 0 := by
+  rw [← G.cut_amplitude, G.zero_cut_amplitude]
+  have small : ∀ᶠ z in 𝓝 y, ‖r • z‖ < 1 :=
+    (show Continuous (fun z : X ↦ ‖r • z‖) by fun_prop).continuousAt.eventually_lt continuousAt_const inside
+  filter_upwards [small] with z good
+  simp only [G.plateau _ good, one_smul]
+
+private theorem mark_slot (θ : Ω) (p : ℝ × X) (r : ℝ) (y u v : X) :
+    (G.mark θ p).cutSlot G.cutoff G.coordinate G.grade G.multi r y u v =
+      (G.mark θ p).weight * kernel (G.mark θ p).frequency
+        ((G.mark θ p).chartAmplitude G.cutoff G.coordinate G.grade G.multi true false r)
+        ((G.mark θ p).chartAmplitude G.cutoff G.coordinate G.grade G.multi true true r)
+        p.1 y u v := rfl
+
 theorem plateau_slot {θ : Ω} {p : ℝ × X} {r : ℝ} {y : X} (inside : ‖r • y‖ < 1) (u v : X) :
     (G.mark θ p).cutSlot G.cutoff G.coordinate G.grade G.multi r y u v =
       (G.mark θ p).cutSlot G.cutoff G.coordinate G.grade G.multi 0 y u v := by
-  let c := (G.mark θ p).chartAmplitude G.cutoff G.coordinate G.grade G.multi true
-  have small : ∀ᶠ z in 𝓝 y, ‖r • z‖ < 1 :=
-    (isOpen_lt ((continuous_const.smul continuous_id).norm) continuous_const).mem_nhds inside
-  have eq (im : Bool) : c im r =ᶠ[𝓝 y] c im 0 := by
-    filter_upwards [small] with z good
-    simp only [c,PolynomialMark.chartAmplitude,zero_smul,G.plateau _ good,G.plateau 0 (by simp)]
-  change _ * kernel _ (c false r) (c true r) _ y u v = _ * kernel _ (c false 0) (c true 0) _ y u v
-  simp only [kernel,realRow,imagRow,envelopeRow,(eq false).eq_of_nhds,(eq true).eq_of_nhds,
-    (eq false).fderiv_eq (𝕜 := ℝ),(eq true).fderiv_eq (𝕜 := ℝ)]
+  rw [G.mark_slot, G.mark_slot, kernel_germ (G.mark θ p).frequency p.1 y u v
+    (G.plateau_amplitude θ p inside false) (G.plateau_amplitude θ p inside true)]
 
 /-- At zero width the envelope-derivative terms vanish in both physical
 rows. The scalar is the sum of the squared norms of the two complex
@@ -466,28 +517,28 @@ end CenteredGaussianMenu
 section BuildSource
 
 variable {S : Type} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
-  [MeasurableSpace Ω] {k : ℕ} {site : Site} {i : ι} {σ : ℝ} {F : M → V}
-  {D : NormalMeanChart S k F (site.chart i) σ}
-  {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω}
+  [MeasurableSpace Ω] {k : ℕ} {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M} {i : «ι»} {σ : ℝ} {F : M → E (criticalDim n)}
+  {«D» : NormalMeanChart S k F (site.chart i) σ}
+  {A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Ω}
 local notation "Cov" => StrongDual ℝ S
-variable {G : CenteredGaussianMenu Ω n} {K W : Set X} {ρ : ℝ → ℝ}
+variable {G : CenteredGaussianMenu Ω n} {K W : Set (E n)} {ρ : ℝ → ℝ}
   (P : GaussianSourcePlan G site i K W ρ)
 
 /-- Only the measure, menu, scalar profile and its normalization are
 provided. Source positions, tensor representatives, germs, and all
 leading and higher tensor coefficients will be constructed. -/
-structure GaussianSourceMeasure (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω) where
+structure GaussianSourceMeasure (A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Ω) where
   center : X
-  assign : X → Option ((z : D.domain) × (b : Fin (A z).count) × Fin ((A z).menu b).count)
+  assign : X → Option ((z : «D».domain) × (b : Fin (A z).count) × Fin ((A z).menu b).count)
   jacobian : X → ℝ
   measure : Measure X
   transport : Cov ≃L[ℝ] Cov
   profile : X → X → Ω → ℝ
-  mass : ∀ x (z : D.domain) (b : Fin (A z).count) (l : Fin ((A z).menu b).count),
+  mass : ∀ x (z : «D».domain) (b : Fin (A z).count) (l : Fin ((A z).menu b).count),
     assign x = some ⟨z,b,l⟩ → ∀ θ, jacobian x * (∫ y, profile x y θ ∂measure) = 1
-  integrableProfile : ∀ x (z : D.domain) (b : Fin (A z).count) (l : Fin ((A z).menu b).count),
+  integrableProfile : ∀ x (z : «D».domain) (b : Fin (A z).count) (l : Fin ((A z).menu b).count),
     assign x = some ⟨z,b,l⟩ → Integrable (fun p : X × Ω ↦
-      profile x p.1 p.2 • D.primaryIntegrand z.1 (((A z).menu b).mark l p.2))
+      profile x p.1 p.2 • «D».primaryIntegrand z.1 (((A z).menu b).mark l p.2))
         (measure.prod (((A z).menu b).law l))
   sigmaNative : SFinite measure
   sigmaAngular : ∀ z b l, SFinite (((A z).menu b).law l)
@@ -506,47 +557,52 @@ pair, expressed in the observation coordinates before inverse source
 transport. All normalized profiles outside the chart are handled later
 by the zero source scalar. -/
 def extended (y : X) (θ : Ω) (p : ℝ × X) : Cov :=
-  D.ofNativeSlots (fun j ↦ (G.mark θ p).cutSlot G.cutoff G.coordinate G.grade G.multi 0 y
+  «D».ofNativeSlots (fun j ↦ (G.mark θ p).cutSlot G.cutoff G.coordinate G.grade G.multi 0 y
     (nativeSlotBasis n j.1) (nativeSlotBasis n j.2))
 
 theorem extended_smooth (y : X) (θ : Ω) :
-    ContDiff ℝ ∞ (extended (D := D) (G := G) y θ) := by
-  apply D.ofNativeSlots.contDiff.comp
+    ContDiff ℝ ∞ (extended («D» := «D») (G := G) y θ) := by
+  apply «D».ofNativeSlots.contDiff.comp
   apply contDiff_pi.mpr
   intro j
   exact (PolynomialMark.cutSlot_joint (G.mark θ) (G.mark_smooth θ) G.cutoff G.regularCutoff
     G.coordinate G.grade G.multi (fun _ ↦ 0) contDiff_const (nativeSlotBasis n j.1) (nativeSlotBasis n j.2)).comp
       (contDiff_id.prodMk contDiff_const)
 
+private theorem chart_reading (R I : M → V) (hr : ContMDiff IM IV ∞ R) (hi : ContMDiff IM IV ∞ I)
+    (z u v : X) (hit : z ∈ (site.chart i).target) :
+    «D».readGlobalMeanTensor (physicalHermitianMeanTensor R I) z
+      («D».stress.symm (symmetricSquareProduct X u v)) =
+      (1/2:ℝ)*(inner ℝ (fderiv ℝ (R ∘ ((site.chart i).symm : X → M)) z u)
+        (fderiv ℝ (R ∘ ((site.chart i).symm : X → M)) z v) +
+          inner ℝ (fderiv ℝ (I ∘ ((site.chart i).symm : X → M)) z u)
+            (fderiv ℝ (I ∘ ((site.chart i).symm : X → M)) z v)) := by
+  have hc := nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
+  rw [«D».readGlobalMeanTensor_slot]
+  simp only [fderiv_chart_repr_apply R _ hc hit (hr.contMDiffAt.mdifferentiableAt (by simp)),
+    fderiv_chart_repr_apply I _ hc hit (hi.contMDiffAt.mdifferentiableAt (by simp))] <;> rfl
+
+private theorem placed_profile_smooth (θ : Ω) (p : ℝ × X) (r : ℝ) (b : Bool) :
+    ContDiff ℝ ∞ ((G.mark θ p).chartAmplitude G.cutoff G.coordinate G.grade G.multi true b r) := by
+  rw [← G.cut_amplitude]
+  have lin : ContDiff ℝ ∞ (fun y : X ↦ r • y) := by fun_prop
+  exact (G.regularCutoff.comp lin).smul (G.amplitude_regular θ p b)
+
 theorem actual_slot {d : ℝ} (hd : d ∈ Ioc 0 P.cap) {x : X} (hx : x ∈ P.tube.centerWindow)
     (y u v : X) (θ : Ω) (hit : x+d • y ∈ (site.chart i).target) :
     let H := P.family d x
-    (G.mark θ (d,x)).weight * D.readGlobalMeanTensor
+    (G.mark θ (d,x)).weight * «D».readGlobalMeanTensor
       (physicalHermitianMeanTensor (H.realPosition θ) (H.imagPosition θ)) (x+d • y)
-        (D.stress.symm (symmetricSquareProduct X u v)) =
+        («D».stress.symm (symmetricSquareProduct X u v)) =
       (G.mark θ (d,x)).cutSlot G.cutoff G.coordinate G.grade G.multi (ρ d) y u v := by
   intro H
-  let z := x+d • y
-  let m := G.mark θ (d,x)
-  let c := m.chartAmplitude G.cutoff G.coordinate G.grade G.multi true
-  have cs (b : Bool) : ContDiff ℝ ∞ (c b (ρ d)) :=
-    (GaussianPrimary.chartAmplitude_joint (G.mark θ) (G.mark_smooth θ) G.cutoff G.regularCutoff
-      G.coordinate G.grade G.multi (fun _ ↦ ρ d) contDiff_const b).comp (contDiff_const.prodMk contDiff_id)
-  have hc := nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
-  have slots : D.readGlobalMeanTensor (physicalHermitianMeanTensor (H.realPosition θ) (H.imagPosition θ)) z
-      (D.stress.symm (symmetricSquareProduct X u v)) =
-        (1/2:ℝ)*(inner ℝ (fderiv ℝ (H.realPosition θ ∘ ((site.chart i).symm : X → M)) z u)
-          (fderiv ℝ (H.realPosition θ ∘ ((site.chart i).symm : X → M)) z v) +
-            inner ℝ (fderiv ℝ (H.imagPosition θ ∘ ((site.chart i).symm : X → M)) z u)
-              (fderiv ℝ (H.imagPosition θ ∘ ((site.chart i).symm : X → M)) z v)) := by
-    rw [D.readGlobalMeanTensor_slot]
-    simp only [fderiv_chart_repr_apply _ _ hc hit ((H.realSmooth θ).contMDiffAt.mdifferentiableAt (by simp)),
-      fderiv_chart_repr_apply _ _ hc hit ((H.imagSmooth θ).contMDiffAt.mdifferentiableAt (by simp))] <;> rfl
+  rw [G.mark_slot, chart_reading (H.realPosition θ) (H.imagPosition θ)
+    (H.realSmooth θ) (H.imagSmooth θ) (x+d • y) u v hit]
   obtain ⟨r,b⟩ := P.family_chart_germs hd hx θ hit
-  rw [r.fderiv_eq (𝕜 := ℝ),b.fderiv_eq (𝕜 := ℝ)] at slots
-  have pair := GaussianPrimary.actual_hermitian m.frequency (c false (ρ d)) (c true (ρ d)) hd.1.ne' x y u v
-    ((cs false).differentiable (by simp) y) ((cs true).differentiable (by simp) y)
-  exact congrArg (fun a : ℝ ↦ m.weight*a) (slots.trans pair)
+  rw [r.fderiv_eq (𝕜 := ℝ), b.fderiv_eq (𝕜 := ℝ)]
+  rw [GaussianPrimary.actual_hermitian (G.mark θ (d,x)).frequency _ _ hd.1.ne' x y u v
+    ((placed_profile_smooth (G := G) θ (d,x) (ρ d) false).differentiable (by simp) y)
+    ((placed_profile_smooth (G := G) θ (d,x) (ρ d) true).differentiable (by simp) y)]
 
 /-- For each fixed offset the entire physical tensor has the same
 positive-width germ as the jointly smooth Gaussian extension. No
@@ -555,22 +611,22 @@ theorem actual_cov_germ (vanish : Tendsto ρ (𝓝[>] (0:ℝ)) (𝓝 0)) {x : X}
     (hx : x ∈ P.tube.centerWindow) (y : X) (θ : Ω) :
     (fun d ↦
       let H := P.family d x
-      (G.mark θ (d,x)).weight • D.readGlobalMeanTensor
+      (G.mark θ (d,x)).weight • «D».readGlobalMeanTensor
         (physicalHermitianMeanTensor (H.realPosition θ) (H.imagPosition θ)) (x+d • y)) =ᶠ[𝓝[>] (0:ℝ)]
-      (fun d ↦ extended (D := D) (G := G) y θ (d,x)) := by
+      (fun d ↦ extended («D» := «D») (G := G) y θ (d,x)) := by
   have lim : Tendsto (fun d ↦ ‖ρ d • y‖) (𝓝[>] (0:ℝ)) (𝓝 0) := by
     simpa only [zero_smul,norm_zero] using (vanish.smul (tendsto_const_nhds (x := y))).norm
   filter_upwards [P.placed_widths,P.observed_eventually hx y,lim.eventually_lt_const zero_lt_one] with d hd hit inside
   let H := P.family d x
-  let t := (G.mark θ (d,x)).weight • D.readGlobalMeanTensor
+  let t := (G.mark θ (d,x)).weight • «D».readGlobalMeanTensor
     (physicalHermitianMeanTensor (H.realPosition θ) (H.imagPosition θ)) (x+d • y)
-  have slots : D.nativeSlotMap t = (fun j ↦ (G.mark θ (d,x)).cutSlot G.cutoff G.coordinate G.grade G.multi 0 y
+  have slots : «D».nativeSlotMap t = (fun j ↦ (G.mark θ (d,x)).cutSlot G.cutoff G.coordinate G.grade G.multi 0 y
       (nativeSlotBasis n j.1) (nativeSlotBasis n j.2)) := by
     funext j
-    exact (P.actual_slot (D := D) hd hx y (nativeSlotBasis n j.1) (nativeSlotBasis n j.2) θ hit).trans
+    exact (P.actual_slot («D» := «D») hd hx y (nativeSlotBasis n j.1) (nativeSlotBasis n j.2) θ hit).trans
       (G.plateau_slot inside _ _)
-  change t = D.ofNativeSlots _
-  rw [← slots,D.ofNativeSlots_read]
+  change t = «D».ofNativeSlots _
+  rw [← slots,«D».ofNativeSlots_read]
 
 end GaussianSourcePlan
 
@@ -586,23 +642,24 @@ structure GaussianSourcePolarization (P : GaussianSourcePlan G site i K W ρ)
   shapes : ∀ x z b l, B.assign x = some ⟨z,b,l⟩ → ∀ y θ,
     let m := ((A z).menu b).mark l θ
     ∃ a b : ℝ,
-      G.amplitude θ (0,x) false y = a • D.primaryVector z.1 m ∧
-      G.amplitude θ (0,x) true y = b • D.primaryVector z.1 m ∧
+      G.amplitude θ (0,x) false y = a • «D».primaryVector z.1 m ∧
+      G.amplitude θ (0,x) true y = b • «D».primaryVector z.1 m ∧
       (G.mark θ (0,x)).weight * Real.exp (-‖y‖^2) * (a^2+b^2) = B.profile x y θ * m.mass
 
 namespace GaussianSourcePlan
 
 variable (B : GaussianSourceMeasure A) (Q : GaussianSourcePolarization P B)
 
+include Q in
 /-- The limiting full tensor is produced by two independent slots. The
 norm includes the actual normal frame already present in primaryVector. -/
-theorem leading_at (x : X) (z : D.domain) (b : Fin (A z).count) (l : Fin ((A z).menu b).count)
+theorem leading_at (x : X) (z : «D».domain) (b : Fin (A z).count) (l : Fin ((A z).menu b).count)
     (active : B.assign x = some ⟨z,b,l⟩) (y : X) (θ : Ω) :
-    extended (D := D) (G := G) y θ (0,x) =
-      B.profile x y θ • D.primaryIntegrand z.1 (((A z).menu b).mark l θ) := by
+    extended («D» := «D») (G := G) y θ (0,x) =
+      B.profile x y θ • «D».primaryIntegrand z.1 (((A z).menu b).mark l θ) := by
   let m := ((A z).menu b).mark l θ
-  let v := D.primaryVector z.1 m
-  let H := B.profile x y θ • D.primaryIntegrand z.1 m
+  let v := «D».primaryVector z.1 m
+  let H := B.profile x y θ • «D».primaryIntegrand z.1 m
   obtain ⟨a,c,re,im,normalized⟩ := Q.shapes x z b l active y θ
   have energy : (G.mark θ (0,x)).weight * Real.exp (-‖y‖^2) *
       (‖G.amplitude θ (0,x) false y‖^2 + ‖G.amplitude θ (0,x) true y‖^2) =
@@ -611,17 +668,17 @@ theorem leading_at (x : X) (z : D.domain) (b : Fin (A z).count) (l : Fin ((A z).
     simp only [norm_smul,Real.norm_eq_abs,mul_pow,sq_abs,v]
     ring
   have eq : (fun j : Fin n × Fin n ↦ (G.mark θ (0,x)).cutSlot G.cutoff G.coordinate G.grade G.multi 0 y
-      (nativeSlotBasis n j.1) (nativeSlotBasis n j.2)) = D.nativeSlotMap H := by
+      (nativeSlotBasis n j.1) (nativeSlotBasis n j.2)) = «D».nativeSlotMap H := by
     funext j
     let u := nativeSlotBasis n j.1
     let w := nativeSlotBasis n j.2
     change (G.mark θ (0,x)).cutSlot G.cutoff G.coordinate G.grade G.multi 0 y u w =
-      B.profile x y θ * D.primaryIntegrand z.1 m (D.stress.symm (symmetricSquareProduct X u w))
-    rw [G.zero_slot,energy,Q.direction x z b l active θ,D.primaryIntegrand_slot]
+      B.profile x y θ * «D».primaryIntegrand z.1 m («D».stress.symm (symmetricSquareProduct X u w))
+    rw [G.zero_slot,energy,Q.direction x z b l active θ,«D».primaryIntegrand_slot]
     dsimp only [v,m]
     ring
-  change D.ofNativeSlots _ = H
-  rw [eq,D.ofNativeSlots_read]
+  change «D».ofNativeSlots _ = H
+  rw [eq,«D».ofNativeSlots_read]
 
 /-- Agreement in the physical stress fiber. Independent real and imaginary
 ground polarizations only have to produce the correct Hermitian tensor.
@@ -629,8 +686,8 @@ The producer evaluates the two actual native velocity slots. -/
 structure EnergyAgreement (P : GaussianSourcePlan G site i K W ρ) (B : GaussianSourceMeasure A) : Prop where
   active : ∀ x z b l, B.assign x = some ⟨z,b,l⟩ → x ∈ P.tube.centerWindow
   leading : ∀ x z b l, B.assign x = some ⟨z,b,l⟩ → ∀ y θ,
-    extended (D := D) (G := G) y θ (0,x) =
-      B.profile x y θ • D.primaryIntegrand z.1 (((A z).menu b).mark l θ)
+    extended («D» := «D») (G := G) y θ (0,x) =
+      B.profile x y θ • «D».primaryIntegrand z.1 (((A z).menu b).mark l θ)
 
 /-- Legacy collinear amplitudes still construct the same two global
 fields and all the same data. -/
@@ -657,31 +714,31 @@ def materialFromEnergy (E : EnergyAgreement P B) (order : ℕ) (vanish : Tendsto
   imagSmooth d _ x := (P.family d x).imagSmooth
   order := order
   resolved x y θ d := if x ∈ P.tube.centerWindow then
-    B.transport.symm (extended (D := D) (G := G) y θ (d,x)) else 0
+    B.transport.symm (extended («D» := «D») (G := G) y θ (d,x)) else 0
   regular x y θ := by
     by_cases hx : x ∈ P.tube.centerWindow
     · simp only [if_pos hx]
       exact ((B.transport.symm.toContinuousLinearMap.contDiff.comp
-        ((extended_smooth (D := D) (G := G) y θ).comp (contDiff_id.prodMk contDiff_const))).contDiffAt).of_le (by simp)
+        ((extended_smooth («D» := «D») (G := G) y θ).comp (contDiff_id.prodMk contDiff_const))).contDiffAt).of_le (by simp)
     · simp only [if_neg hx]
       exact contDiffAt_const
   transport := B.transport
   physical x y θ := by
     by_cases hx : x ∈ P.tube.centerWindow
     · simp only [if_pos hx]
-      filter_upwards [P.actual_cov_germ (D := D) vanish hx y θ] with d eq
+      filter_upwards [P.actual_cov_germ («D» := «D») vanish hx y θ] with d eq
       exact congrArg B.transport.symm eq.symm
     · simp only [if_neg hx,zero_smul,map_zero] <;> exact Filter.EventuallyEq.rfl
   profile := B.profile
   leading x z b l chosen y θ := by
     have hx := E.active x z b l chosen
     simp only [if_pos hx]
-    have smooth : ContDiff ℝ ∞ (fun d : ℝ ↦ extended (D := D) (G := G) y θ (d,x)) :=
-      (extended_smooth (D := D) (G := G) y θ).comp (contDiff_id.prodMk contDiff_const)
+    have smooth : ContDiff ℝ ∞ (fun d : ℝ ↦ extended («D» := «D») (G := G) y θ (d,x)) :=
+      (extended_smooth («D» := «D») (G := G) y θ).comp (contDiff_id.prodMk contDiff_const)
     have lim := (smooth.continuous.continuousAt (x := 0)).tendsto.mono_left
       (nhdsWithin_le_nhds (s := Ioi (0:ℝ)))
     rw [← E.leading x z b l chosen y θ]
-    exact lim.congr' (P.actual_cov_germ (D := D) vanish hx y θ).symm
+    exact lim.congr' (P.actual_cov_germ («D» := «D») vanish hx y θ).symm
   profileMass := B.mass
   productIntegrable := B.integrableProfile
   sigmaNative := B.sigmaNative
