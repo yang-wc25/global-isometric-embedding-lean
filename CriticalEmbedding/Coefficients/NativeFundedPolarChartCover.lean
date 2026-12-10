@@ -187,6 +187,7 @@ theorem stage_collars {atlas : BufferedScalarAtlas «ι» n M} {U : PrefixChartC
   · intro y hy
     exact C.supported a y (Metric.ball_subset_closedBall hy)
 
+set_option maxHeartbeats 650000 in
 /-- Each late native center and scale reads the same preselected
 material ball. Its open domain and compact material core are contained
 in the already funded old observations. -/
@@ -209,22 +210,25 @@ theorem native_observation_rooms {atlas : BufferedScalarAtlas «ι» n M} {U : P
   have py : center i+(s:ℝ) • y = atlas.chart i x := by
     dsimp only [y]
     rw [smul_smul,mul_inv_cancel₀ s.property.ne',one_smul]
-    abel
+    exact (add_comm _ _).trans (sub_add_cancel _ _)
   refine ⟨a,ha,y,?_⟩
   intro i' c r pt V K Ω
   have hr : 0<r := C.positive a
   have room : K⊆Ω := Metric.closedBall_subset_ball (by dsimp [r]; linarith [C.positive a])
   have publicRows (z : X) (hz : z∈Ω) := C.supported a z
     (Metric.ball_subset_closedBall (Metric.ball_subset_ball (show r/4≤r by linarith) hz))
-  refine ⟨?_,?_,Metric.isOpen_ball.preimage (continuous_const.add (continuous_const.smul continuous_id)),
-    isCompact_closedBall _ _,Metric.isOpen_ball,fun _ hz => Metric.ball_subset_closedBall hz,
+  have cont : Continuous pt := continuous_const.add (continuous_const.smul continuous_id)
+  have coreMap : MapsTo pt V K := fun z hz =>
+    Metric.ball_subset_closedBall (show pt z ∈ Metric.ball c (r/8) from hz)
+  refine ⟨?_,?_,Metric.isOpen_ball.preimage cont,
+    isCompact_closedBall _ _,Metric.isOpen_ball,coreMap,
     room,fun _ hz => (publicRows _ hz).1,?_,fun _ hz => (publicRows _ hz).2.2⟩
   · change (atlas.chart i).symm (center i+(s:ℝ) • y)=x
     rw [py,(atlas.chart i).left_inv hx]
   · change center i+(s:ℝ) • y∈Metric.ball c (r/8)
     rwa [py]
   · intro z hz
-    exact subset_tsupport _ ((publicRows _ (room (Metric.ball_subset_closedBall hz))).2.1.trans_ne one_ne_zero)
+    exact subset_tsupport _ ((publicRows (pt z) (room (coreMap hz))).2.1.trans_ne one_ne_zero)
 
 end FundedPolarChartCover
 #print axioms exists_preferred_unit_bufferedScalarAtlas
