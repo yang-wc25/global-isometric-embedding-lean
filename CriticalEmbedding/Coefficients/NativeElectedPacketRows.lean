@@ -1,4 +1,5 @@
-import CriticalEmbedding.Coefficients.NativeElectedPulseMean
+import CriticalEmbedding.Coefficients.NativeElectedFourierDebit
+import CriticalEmbedding.Coefficients.OriginalPulsePacketElection
 
 /-! The terminal table is pulled to each actual material chart with the
 same coefficients and phase readings as its global version. The
@@ -13,9 +14,7 @@ open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorPro
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
-open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
-  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
-  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+open SmallEndpoint Stress NativeStress Equatorial Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
   Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
   Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
@@ -23,6 +22,7 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
 open Installation.TerminalShapeBudget Installation.TerminalMetricBudget
 open scoped AtlasParameterInstances
 
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
@@ -57,13 +57,8 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
     (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
-local notation "G" => (Probe «D».atlas → ℝ)
-local notation "Slo" => M × Icc lo hi
-local notation "Marks" => PaidMark n M lo hi
-local notation "Endp" ε' => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
 
 
-open CategoryTheory
 open scoped Manifold
 
 local notation "Pulse" => Icc (0:ℝ) 1
@@ -79,7 +74,7 @@ local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
 
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 local notation "ℓ" => sprayLabel n
-local notation "Time" ord:arg y:arg => ((Prod.fst (y : UnitSlow),Subtype.val (sprayPulse lo hi ord (Prod.snd y))) : M×ℝ)
+local notation "Time" ord:arg y:arg => ((Prod.fst (y : UnitSlow),Subtype.val (sprayPulse lo hi ord (Prod.snd (y : UnitSlow)))) : M×ℝ)
 local notation "Coeffs" B:arg ord:arg => (fun (i : Label) (y : UnitSlow) => energyColumnOperator (B (Time ord y) (ℓ i)))
 local notation "Rads" radius:arg ord:arg => (fun (i : Label) (y : UnitSlow) => radius (ℓ i) (Time ord y))
 local notation "Ωat" B:arg radius:arg ord:arg => referenceNormalSprayGlobalFamily (I := IM) f (Prod.fst : UnitSlow → M)
@@ -92,7 +87,7 @@ variable (q : Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n) (pulse : M 
 local notation "cols" => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code ord radius B spray q pulse
 local notation "Tmat" => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord radius B spray q pulse
 local notation "angles" s:arg x:arg => physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s x
-local notation "res" x:arg s:arg => originalFourierResidual «D» raw z sf ds x
+local notation "res" x:arg s:arg => originalFourierResidual (I := IM) «D» raw z sf ds x
   (fun l => ContinuousLinearMap.toLinearMap (cols l x)) (angles s x)
 
 /-- Pull back the elected table along the chart itself. Its row vectors
@@ -117,16 +112,18 @@ theorem electedPacketWave_original (s : ℝ) (x : M) (l : OldLine n) :
     wave s x l=terminalFourierVector z (fun j => (cols j x).toLinearMap) (angles s x) l :=
   electedFourierTable_wave «D» raw z m ρ sf θ d ds ε δ C code seed ord radius B spray q pulse x s l
 
+set_option backward.isDefEq.respectTransparency false in
 theorem electedPacket_primitive (s : ℝ) {c x : M} (hx : x∈(extChartAt IM c).source)
     (h : Fin ((n+1).choose 2)) :
-    res x s (originalPrimitiveStress b hx h)=
+    (res x s) (originalPrimitiveStress (I := IM) b hx h)=
       ∑ l,(installedOptionalMask «D» sf ds l x *
-        materialSquareRow ((materialCoframe b hx).equivFun (terminalCovector «D» raw z x l)) h) • wave s x l := by
+        materialSquareRow ((materialCoframe (I := IM) b hx).equivFun (terminalCovector «D» raw z x l)) h) • wave s x l := by
   rw [originalPrimitive_residual]
-  simp only [residualPrimitiveColumn,electedPacketWave_original]
+  simp only [residualPrimitiveColumn,electedPacketWave_original] <;> rfl
 
+set_option backward.isDefEq.respectTransparency false in
 theorem electedPacket_products (s : ℝ) (x : M) (v w : TangentSpace IM x) :
-    res x s (stressProductProbe x v w)=∑ l,
+    (res x s) (stressProductProbe (I := IM) x v w)=∑ l,
       (terminalCovector «D» raw z x l v*terminalCovector «D» raw z x l w*installedOptionalMask «D» sf ds l x) •
         wave s x l := by
   rw [originalFourierResidual_apply]
@@ -145,6 +142,7 @@ local notation "base₀" => fun (x : M) (i : Fin («D».beforePulse+1)) =>
 local notation "recv" => fundedReceiver «D».name
 local notation "detector" => restoredMasterCode z «D».name recv (rowCode code)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Every original chart product reads the four modes on the newly
 selected base field, with the two held primary differentials and
 their sum carrying the actual restored detector code. -/
@@ -158,13 +156,13 @@ theorem electedAcceleration_original_products {N : ℕ} (hf : ∀ i, ContMDiff I
     let x := point r
     let hx : x∈(extChartAt IM c).source := (extChartAt IM c).map_target hy
     let tangent := (chart_tangent_equiv hx).choose.symm
-    let Q := stressProductProbe x (tangent v) (tangent w)
+    let Q := stressProductProbe (I := IM) x (tangent v) (tangent w)
     let T := chartTable point
     let H := materialChartDebit fourParts point
     let mark : PaidMark n M lo hi := (x,angles s x,p)
     let L := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε mark
-    let coeff := fun l => (cols l x).toLinearMap
-    let R := originalFourierResidual «D» raw z sf ds x coeff mark.2.1
+    let coeff : OldLine n → FourEnergy →ₗ[ℝ] Nrm x := fun l => (cols l x).toLinearMap
+    let R := originalFourierResidual (I := IM) «D» raw z sf ds x coeff mark.2.1
     let solved (i : Fin («D».beforePulse+1)) (u : M) := solvedScalarFamily layout₀ ds base₀ ε u i
     installedAcceleration T H place axis center s y v w = place r (R Q) +
       ∑ i, (L Q i - pulseDiagonal (Fin.last «D».beforePulse) p.val i *
@@ -205,6 +203,8 @@ theorem electedAcceleration_original_products {N : ℕ} (hf : ∀ i, ContMDiff I
       _ = ∑ l : ↥H.residual, weak l := by
         apply Finset.sum_congr rfl
         intro l _
+        change ((fderiv ℝ (T.read (T.residualRow ↑l)) r) v * (fderiv ℝ (T.read (T.residualRow ↑l)) r) w *
+          H.residualMask ↑l r) • place r (wave s x ↑l) = weak ↑l
         simp only [oldRead]
         rfl
       _ = ∑ l, weak l := by
@@ -226,7 +226,7 @@ theorem electedAcceleration_original_products {N : ℕ} (hf : ∀ i, ContMDiff I
         rw [masterRead,masterRead,masterPhase]
         change _ = d site x * (δ*(if recv i=mode.1 then C.mulVec (detector i) mode.2 else 0)) *
           (-Real.cos (φ mode k x/(s:ℝ)) * originalSquare (I := IM) x (mvfderiv IM (φ mode k) x)
-            (stressProductProbe x (tangent v) (tangent w)))
+            (stressProductProbe (I := IM) x (tangent v) (tangent w)))
         rw [originalSquare_product]
         dsimp only [Function.comp_apply]
         ring
@@ -252,13 +252,13 @@ theorem electedAcceleration_gamma {N : ℕ} (hf : ∀ i, ContMDiff IM 𝓘(ℝ,�
     let x := point r
     let hx : x∈(extChartAt IM c).source := (extChartAt IM c).map_target hy
     let tangent := (chart_tangent_equiv hx).choose.symm
-    let Q := stressProductProbe x (tangent v) (tangent w)
+    let Q := stressProductProbe (I := IM) x (tangent v) (tangent w)
     let T := chartTable point
     let H := materialChartDebit fourParts point
     let mark : PaidMark n M lo hi := (x,angles s x,p)
     let Γ := nativeCoupledGammaRows «D» raw z m ρ θ d ds δ C code ε mark
-    let coeff := fun l => (cols l x).toLinearMap
-    let R := originalFourierResidual «D» raw z sf ds x coeff mark.2.1
+    let coeff : OldLine n → FourEnergy →ₗ[ℝ] Nrm x := fun l => (cols l x).toLinearMap
+    let R := originalFourierResidual (I := IM) «D» raw z sf ds x coeff mark.2.1
     let solved (i : Fin («D».beforePulse+1)) (u : M) := solvedScalarFamily layout₀ ds base₀ ε u i
     let diagonal (i : Fin («D».beforePulse+1)) := pulseDiagonal (Fin.last «D».beforePulse) p.val i *
       originalSquare (I := IM) x (mvfderiv IM (solved i) x) Q

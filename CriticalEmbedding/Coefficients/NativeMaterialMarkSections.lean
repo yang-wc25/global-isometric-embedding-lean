@@ -25,8 +25,10 @@ theorem LocalMarkSectionAt.comp {p : X → Y} {q : Y → Z} {a : X}
     (hq : LocalMarkSectionAt q (p a)) (hp : LocalMarkSectionAt p a) : LocalMarkSectionAt (q ∘ p) a := by
   obtain ⟨s,cs,hs,es⟩ := hp
   obtain ⟨t,ct,ht,et⟩ := hq
-  have cv : Tendsto t (𝓝 (q (p a))) (𝓝 (p a)) := ht ▸ ct
-  have cs' : ContinuousAt s (t (q (p a))) := ht.symm ▸ cs
+  have cv : Tendsto t (𝓝 (q (p a))) (𝓝 (p a)) := by
+    change Tendsto t (𝓝 (q (p a))) (𝓝 (t (q (p a)))) at ct
+    simpa only [ht] using ct
+  have cs' : ContinuousAt s (t (q (p a))) := by rw [ht]; exact cs
   refine ⟨s ∘ t,cs'.comp ct,by change s (t (q (p a)))=a; rw [ht,hs],?_⟩
   filter_upwards [cv.eventually es,et] with y hy hq
   change q (p (s (t y)))=y
@@ -35,7 +37,9 @@ theorem LocalMarkSectionAt.comp {p : X → Y} {q : Y → Z} {a : X}
 theorem LocalMarkSectionAt.image_mem_nhds {p : X → Y} {a : X} (h : LocalMarkSectionAt p a)
     {V : Set X} (hV : V∈𝓝 a) : p '' V∈𝓝 (p a) := by
   obtain ⟨s,cs,hs,eq⟩ := h
-  have cv : Tendsto s (𝓝 (p a)) (𝓝 a) := hs ▸ cs
+  have cv : Tendsto s (𝓝 (p a)) (𝓝 a) := by
+    change Tendsto s (𝓝 (p a)) (𝓝 (s (p a))) at cs
+    simpa only [hs] using cs
   filter_upwards [cv hV,eq] with y hy hsy
   exact ⟨s y,hy,hsy⟩
 

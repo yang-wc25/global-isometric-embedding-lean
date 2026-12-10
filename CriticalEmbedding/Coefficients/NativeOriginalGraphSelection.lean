@@ -1,5 +1,7 @@
 import CriticalEmbedding.Coefficients.NativeMovingKernelAtlas
+import CriticalEmbedding.Coefficients.NativeElectedFourierDebit
 import CriticalEmbedding.Coefficients.NativeGlobalThom
+import CriticalEmbedding.Coefficients.NativeMaterialPathCoordinates
 
 /-! Election of a single family of original coefficient tables on the
 entire slow slab. The retained pair comparison is supplied for each
@@ -86,6 +88,51 @@ local notation "Rads" radius:arg ord:arg => (fun (i : Label) (y : UnitSlow) => r
 local notation "Ωat" B:arg radius:arg ord:arg => referenceNormalSprayGlobalFamily (I := IM) f (Prod.fst : UnitSlow → M)
   (Rads radius ord) (fun _ _ => (1:ℝ)) (Coeffs B ord)
 
+/-- Elect one table and one TB01 sphere spray for the same ε, integer
+data, Fourier samples, independent radii and original material-pulse
+interval. The original deleted-pair comparison is the only remaining
+topological input. -/
+theorem elect_physical_spray_from_original_comparison (ord : lo≤hi) (hn : 100≤n)
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
+    (win : NativeExactHeldWindow «D» raw z m ρ sf θ d ds b g lo hi δ C code) :
+    ∃ η : ℝ,0<η ∧ ∀ ε'∈Ioc 0 η,∃ E : Endp ε',
+      ∀ radius : OldLine n → M×ℝ → ℝ,(∀ i,ContMDiff IS 𝓘(ℝ,ℝ) ∞ (radius i)) →
+        (∀ i (y : Slo),0<radius i (y.1,y.2.val)) →
+        (∀ (y : Slo) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
+          (nativeGoodPairArrow (f := f) «D» raw z m ρ sf θ d ds δ C code ε' y.1 y.2 E.fourier (fun i => radius i (y.1,y.2.val))))) →
+        ∃ (V : Set (M×ℝ)) (B : M×ℝ → Arr) (L : ℝ),IsOpen V ∧ (univ : Set M) ×ˢ Icc lo hi ⊆ V ∧
+          0<L ∧ ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V ∧
+          (∀ y∈V,∀ i,(∀ v,energyColumnOperator (B y i) v∈Nrm y.1) ∧ ‖B y i‖=radius i y) ∧
+          (∀ y : Slo,allFourRankThree (B (y.1,y.2.val))) ∧
+          (∀ (k : Marks) (v : Nrm k.1),∃ t : G,‖t‖≤L*‖v‖ ∧
+            ∃ Q : (originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε' k).ker,
+            (Q : Old k.1)=heldProjection «D» raw z m ρ θ d ds δ C code ε' g k (ProbeRetraction.original «D» k.1 t) ∧
+            SmallEndpoint.weak «D» raw z m ρ sf θ d ds ε' δ C code f (B (k.1,k.2.2.val)) k Q=v) ∧
+          NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε' δ C code (f := f) ord radius B := by
+  obtain ⟨a,ha,all⟩ := elect_smooth_from_original_comparison (b := b) («D» := «D»)
+    (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds)
+    (δ := δ) (C := C) (code := code) (f := f) (seed := seed) (g := g)
+    ord hn href imm hf hflag hsite hinner win
+  obtain ⟨_,_,a₀,_,ha₀,_,_,_,_,_,works,paid⟩ := win
+  refine ⟨min a a₀,lt_min ha ha₀,?_⟩
+  intro ε' he
+  have e₀ : ε'∈Ioc 0 a₀ := ⟨he.1,he.2.trans (min_le_right _ _)⟩
+  obtain ⟨E,fields⟩ := all ε' ⟨he.1,he.2.trans (min_le_left _ _)⟩
+  refine ⟨E,?_⟩
+  intro radius rad hr compare
+  obtain ⟨V,B,L,op,slab,price,smooth,normal,rank,solve⟩ := fields radius rad hr compare
+  refine ⟨V,B,L,op,slab,price,smooth,normal,rank,solve,?_⟩
+  have hs := (works ε' (by rw [abs_of_pos he.1]; exact e₀.2)).1
+  refine physical_ball_of_elected_field «D» raw z m ρ sf θ d ds ε' δ C code ord radius B V
+    slab smooth normal rank ?_ hr rad href imm hf hflag hsite hinner hs (fun k => ((paid ε' e₀).2.2.2 k).1.1)
+  intro k v
+  obtain ⟨_,_,Q,_,hQ⟩ := solve k v
+  exact ⟨Q,hQ⟩
+
+#print axioms elect_physical_spray_from_original_comparison
+
 /-- Every prescribed radius uses the same elected endpoint and all
 material and pulse marks. Each raw parameter in the certified ball
 uses the same smooth coefficient field and actual weak kernel. -/
@@ -154,4 +201,61 @@ theorem elect_original_kernel_graphs (ord : lo≤hi) (hn : 100≤n)
       ord (by omega) radius B imm hh hκ₂ h₂ ball
 
 #print axioms elect_original_kernel_graphs
+
+section FourierElection
+
+variable (ord : lo≤hi)
+variable (drop : ℕ) (f₀ : «D».Inputs → M → ℝ)
+  (t₀ : Fin (Module.finrank ℝ (FiniteJetParameters «D».atlas «D».Inputs)) → ℝ)
+  (sw : Fin 2 → M → ℝ)
+local notation "actual" => affineGlobalField «D».atlas f₀ («D».jetCoordinates t₀)
+local notation "endpoint" ε' => UniformEndpoint b «D» actual z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+local notation "pay" ε':arg R:arg B':arg proof:arg => ElectedFourierMeanAt «D» actual z m ρ sf θ d ds ε' δ C code seed ord R B' proof
+
+/-- An original Fourier candidate and its actual held window elect the
+base field and graph ball together with the four-part mean of each
+rotated table, for every independent smooth radius and every pulse slice. -/
+theorem elect_graphs_with_elected_debit
+    (candidate : NativeFourierCandidate «D» drop f₀ t₀ b g ρ sf θ sw d ds lo hi C code z m)
+    (hn : 100≤n) (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (actual j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
+    (win : NativeExactHeldWindow «D» actual z m ρ sf θ d ds b g lo hi δ C code) :
+    ∃ η : ℝ,0<η ∧ ∀ ε'∈Ioc 0 η,∃ E : endpoint ε',
+      ∀ R : OldLine n → M×ℝ → ℝ,(∀ i,ContMDiff IS 𝓘(ℝ,ℝ) ∞ (R i)) →
+        (∀ i (y : Slo),0<R i (y.1,y.2.val)) →
+        ∃ (V : Set (M×ℝ)) (B' : M×ℝ → Arr),IsOpen V ∧ (univ : Set M) ×ˢ Icc lo hi ⊆ V ∧
+          ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B' V ∧
+          (∀ y∈V,∀ i,(∀ u,energyColumnOperator (B' y i) u∈Nrm y.1) ∧ ‖B' y i‖=R i y) ∧
+          (∀ (y : Slo) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
+            (nativeGoodPairArrow (f := f) «D» actual z m ρ sf θ d ds δ C code ε' y.1 y.2 E.fourier
+              (fun i => R i (y.1,y.2.val))))) ∧
+          ∃ spray' : NativePhysicalSprayAt «D» actual z m ρ sf θ d ds ε' δ C code (f := f) ord R B',
+            (pay ε' R B' spray') ∧
+            NativeMovingKernelAtlas «D» actual z m ρ sf θ d ds ε' δ C code (f := f) ord R B' ∧
+            ∃ a : ℝ,0<a ∧ ∀ q∈Metric.ball (0:Raw) a,∀ v : UnitMark,
+              NativeCurrentKernelGraph «D» actual z m ρ sf θ d ds ε' δ C code (f := f) ord R B' q v := by
+  obtain ⟨η,hη,choose⟩ := elect_original_kernel_graphs (b := b) («D» := «D»)
+    (raw := actual) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds)
+    (δ := δ) (C := C) (code := code) (f := f) (seed := seed) (g := g)
+    ord hn href imm hf hflag hsite hinner win
+  obtain ⟨hn',sep⟩ := candidate.2.2.2.2.2
+  refine ⟨η,hη,?_⟩
+  intro ε' he
+  obtain ⟨E,elect⟩ := choose ε' he
+  refine ⟨E,?_⟩
+  intro R smooth posR
+  obtain ⟨V,B',_,op,slab,_,sm,norm,_,_,comp,sp,atlas,a,ha,current⟩ := elect R smooth posR
+  refine ⟨V,B',op,slab,sm,norm,comp,sp,?_,atlas,a,ha,?_⟩
+  · intro q pulse ordRatio pRatio tRatio strength pAmp pEnergy
+    exact electedFourierTable_mean «D» actual z m ρ sf θ d ds ε' δ C code seed ord R B' sp
+      ordRatio pRatio tRatio strength pAmp pEnergy hn' sep q pulse
+  · intro q hq v
+    exact (current q hq v).2.2.2
+
+#print axioms elect_graphs_with_elected_debit
+
+end FourierElection
+
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
