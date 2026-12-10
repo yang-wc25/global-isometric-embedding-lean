@@ -150,7 +150,7 @@ theorem funded_shape_domains_cover (atlas : BufferedScalarAtlas «ι» n M)
     dsimp [pt,y]
     rw [smul_smul, mul_inv_cancel₀ s.property.ne', one_smul]
     abel
-  have cont : Continuous pt := continuous_const.add (continuous_const.smul continuous_id)
+  have cont : Continuous pt := continuous_const.add (continuous_const_smul (T := X) (s : ℝ))
   let V := pt ⁻¹' Metric.ball c (BufferedScalarAtlas.radius atlas)
   let S := pt ⁻¹' Metric.closedBall c ((BufferedScalarAtlas.radius atlas)/2)
   have mem : pt y ∈ Metric.ball c ((BufferedScalarAtlas.radius atlas)/2) := by
