@@ -22,90 +22,7 @@ open Function Set Manifold Topology Bundle GlobalEmbedding.Paper GlobalEmbedding
 open scoped ContDiff Topology InnerProductSpace Classical
 section OriginalPulsePlacement
 open Stress
-section PurchasedInventory
-open NativeStress Endpoint DenseFundedCharacters DenseRewrittenFunding Incidence.FundedGraph
-open scoped BigOperators
-variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
-  [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
-  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M] {pos : 0<n}
-local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
-local notation "Amb" => ReferenceAmbient n
-local notation "Q" => ((n-2)*(n-1)/2)
 
-variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
-local notation "Paid" => CriticalEmbedding.E («D».beforePulse+1)
-local notation "Graph" => CriticalEmbedding.E ((2*n-1)+(«D».beforePulse+1))
-
-variable (f : M → ReferenceAmbient n) (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (s : ℝ)
-  (hf : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) ∞ f) (hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
-  (inj : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x))
-local notation "height₀" => inventoryHeight «D» height
-local notation "P₀" => referenceGraph f height₀ s
-local notation "sourceNormal" x => normalSpace (I := IM) f x
-local notation "targetNormal" x => normalSpace (I := IM) P₀ x
-local notation "slope" x => actualGraphSlope f height₀ s inj x
-local notation "polar" x => horizontalPolarReader f f (same_horizontal_door (n := n) f) x
-
-/-- The original pulse recipe uses the same elected raw, integer, two
-banks and selector. Every measured axis and the spare are the vertical
-part of the full normal equivalence, and its four weak inputs are the
-horizontal part on their exact supports. -/
-theorem inventory_pulse_columns {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ)
-    (z : NativeInteger n pos Nmin) (m : DenseRewrittenFunding.MasterChoices n)
-    (ρ : Incidence.FundedGraph.OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-    (ds σ : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε strength : ℝ)
-    (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb) (fields : ReferencePulseFields (f := f) weight weak) :
-    let data := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
-    let member : ∀ i x,data.weight i x≠0 → weak i x∈sourceNormal x := fun i x _ => fields.2.2.2.1 i x
-    let cols := actualGraphColumns data f f height₀ s inj (same_horizontal_door (n := n) f) weak member
-    cols.Valid (n := n) data P₀ ∧
-      (∀ i x, Fin.lastCases cols.spare cols.measured i x =
-        ((inventoryNormalSplit «D» f height s hf hh inj x
-          (WithLp.toLp 2 ((EuclideanSpace.basisFun (Fin («D».beforePulse+1)) ℝ) i,0)) : targetNormal x) : Graph)) ∧
-      ∀ j x,cols.weak j x=((inventoryNormalSplit «D» f height s hf hh inj x
-        (WithLp.toLp 2 (0,activeWeak data f weak member j x)) : targetNormal x) : Graph) := by
-  intro data member cols
-  refine ⟨actualGraphColumns_valid data f f height₀ s hf (inventoryHeight_smooth «D» hh) inj
-    (same_horizontal_door (n := n) f) weak member (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1,?_,?_⟩
-  · intro i x
-    rw [inventoryNormalSplit_read,map_zero,add_zero,graphVerticalReader_basis]
-    induction i using Fin.lastCases <;> simp [cols, actualGraphColumns]
-  · intro j x
-    rw [inventoryNormalSplit_read,map_zero,zero_add]
-    rfl
-
-/-- Buying the donor selector in the interior of the original sites
-keeps its finite incidence pattern when it supplies the strength of the
-ordinary rows. The pulse and vertical coordinates remain in the full
-normal equivalence of the given graph. -/
-theorem exists_inventory_inner_program (raw : «D».Inputs → M → ℝ)
-    (base : AllCoordinates n pos (RemainingRegister n) (MasterRegister n))
-    (ρ sf : OldLine n → M → ℝ) (θ sw : Fin 2 → M → ℝ)
-    (K O : RetainedSite n («D».beforePulse+1) → Set M) (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ)
-    (η : ℝ) (sites : InstalledRewrittenSites (I := IM) pos «D».name raw base ρ sf θ sw K O d ds η)
-    (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb) (fields : ReferencePulseFields (f := f) weight weak) :
-    ∃ σ : RetainedSite n («D».beforePulse+1) → M → ℝ,
-      (∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (σ j) ∧ range (σ j)⊆Icc 0 1) ∧
-      (∀ j,tsupport (d j)⊆interior {x | σ j x=1} ∧ tsupport (σ j)⊆interior {x | ds j x=1}) ∧
-      (∀ J : Finset (RetainedSite n («D».beforePulse+1)),
-        (⋂ j∈J,tsupport (σ j))=∅ ↔ (⋂ j∈J,tsupport (d j))=∅) ∧
-      ∀ (Nmin : Fin 2 → ℕ) (z : NativeInteger n pos Nmin) (m : MasterChoices n) (ε strength : ℝ),
-        let data := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
-        let member : ∀ i x,data.weight i x≠0 → weak i x∈sourceNormal x := fun i x _ => fields.2.2.2.1 i x
-        let cols := actualGraphColumns data f f height₀ s inj (same_horizontal_door (n := n) f) weak member
-        cols.Valid (n := n) data P₀ ∧
-        (∀ i x,Fin.lastCases cols.spare cols.measured i x=
-          ((inventoryNormalSplit «D» f height s hf hh inj x
-            (WithLp.toLp 2 ((EuclideanSpace.basisFun (Fin («D».beforePulse+1)) ℝ) i,0)) : targetNormal x) : Graph)) ∧
-        ∀ j x,cols.weak j x=((inventoryNormalSplit «D» f height s hf hh inj x
-          (WithLp.toLp 2 (0,activeWeak data f weak member j x)) : targetNormal x) : Graph) := by
-  obtain ⟨σ,smooth,inside,inc⟩ := exists_inner_strength_selectors «D» raw base ρ sf θ sw K O d ds η sites
-  exact ⟨σ,smooth,inside,inc,fun _ z m ε strength =>
-    inventory_pulse_columns «D» f height s hf hh inj raw z m ρ θ ds σ ε strength weight weak fields⟩
-
-#print axioms exists_inventory_inner_program
-#print axioms inventory_pulse_columns
-end PurchasedInventory
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
@@ -139,6 +56,8 @@ local notation "Amb" => ReferenceAmbient n
 local notation "Q" => ((n-2)*(n-1)/2)
 local notation "Nrm" F:arg x:arg => normalSpace (I := IM) F x
 
+attribute [local instance 2000] _root_.finiteInstallationRiemannianTangentNorm
+
 /-- The separating height is chosen once. After the R03 horizontal
 limit and its approximation estimates have been constructed for the
 resulting reserved metric, a single smooth normal bundle supports the
@@ -162,25 +81,13 @@ theorem height_and_responding_four_directions (hn : originalFourThreshold≤n) (
             FourDirectionPulseData P inj g U Nmin ∧ OriginalMetricGraphResponse g₀ g h₇ height s dist cb db f P := by
   intro h₇
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
-  let dist := fun x y : M => (riemannianEDist IM x y).toReal
-  obtain ⟨b₀,smooth,embed,injd⟩ := heightExists_of_compact (n := n) (M := M)
-  let J := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1
-  let height := J ∘ b₀
-  have sm : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height := J.toContinuousLinearMap.contMDiff.comp smooth
-  have hinj : Injective height := J.injective.comp embed.injective
-  have dheight (x : M) : Injective (mfderiv IM 𝓘(ℝ,CriticalEmbedding.E Q) height x) :=
-    injective_mfderiv_linear_isometry J (smooth.mdifferentiableAt (by simp)) (injd x)
-  obtain ⟨s,hs,g₀,reserve,half⟩ := exists_reserved_height_metric g height sm
-  obtain ⟨cb,db,margins⟩ := exists_heightMargins_of_injective_immersion g height (sm.of_le (by simp)) hinj dheight
-  have margin : Draft.heightMargins (fun x => s • height x) dist (s*cb) (s*db) := by
-    simpa only [LinearIsometry.id_apply] using
-      heightMargins_scaled_isometry margins hs (LinearIsometry.id : CriticalEmbedding.E Q →ₗᵢ[ℝ] CriticalEmbedding.E Q)
-  refine ⟨b₀,smooth,embed,s,hs,g₀,s*cb,s*db,reserve,half,margin,?_⟩
+  obtain ⟨b₀,smooth,embed,s,hs,g₀,cb,db,reserve,half,margin,respond⟩ :=
+    reserved_height_graph_response h₇ g
+  refine ⟨b₀,smooth,embed,s,hs,g₀,cb,db,reserve,half,margin,?_⟩
   intro f hf contract
-  obtain ⟨P,a,pa,upper,sP,inj,pos,der,fields,respond⟩ :=
+  obtain ⟨P,a,pa,upper,sP,inj,pos,der,fields,buy⟩ :=
     four_directions_on_smooth_horizontal_reference hn g₀ g f hf contract U hU Nmin
-  exact ⟨P,a,pa,upper,sP,inj,pos,der,fields,original_metric_graph_response g₀ g h₇ height s sm hs hinj
-    reserve half dist (s*cb) (s*db) margin f P respond⟩
+  exact ⟨P,a,pa,upper,sP,inj,pos,der,fields,respond f P buy⟩
 
 #print axioms height_and_responding_four_directions
 end RespondingSelection
@@ -211,7 +118,7 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
-local notation "Angles" => Torus (n/20)
+local notation "Angles" => (Fin (n/20) → Real.Angle)
 local notation "Arr" => FourColumnFamily n Amb
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
@@ -243,7 +150,7 @@ local notation "UnitMark" => UnitSlow × Angles
 local notation "Label" => Fin (4*n)
 
 attribute [local instance] NewBatch05.realAngleChartedSpace
-private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
+private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Fin p → Real.Angle) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
 local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
@@ -475,6 +382,7 @@ theorem FourDirectionPulseData.responding_material {P : M → Amb} {imm : ∀ x,
     imm smooth respond r Nmin (fun _ _ => 0) (fun _ => contMDiff_const) t old bank w region (every region hreg)
 
 open CriticalEmbedding.Reference Topology
+attribute [local instance 2000] _root_.finiteInstallationRiemannianTangentNorm
 theorem elected_graphs_for_original_metric (hn : originalFourThreshold≤n) (g : Draft.Metric n M)
     (U : M → Set M) (hU : ∀ x,U x∈𝓝 x) (Nmin : Fin 2 → ℕ) :
     let h₇ : 7≤n := (show 7≤6400*(2048+1) by decide).trans ((le_max_right _ _).trans hn)
