@@ -65,10 +65,10 @@ local notation "Ref" => ReferenceAmbient n
 local notation "Frames" => Fin (2*n-1) → Host → StressCoordinateModel n
 local notation "Rect" => RectBlock (n-1) (2*n-1)
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
-  Fintype.ofFinite _
-local instance : CompactSpace Real.Angle := by
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+private local instance originalPacketCorankWindowCompactAngle : CompactSpace Real.Angle := by
   letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
@@ -91,7 +91,9 @@ def PacketLiftedMarks.chart {lo hi : ℝ} (c : M) (t : PacketLiftedMarks n M lo 
 
 private theorem PacketLiftedMarks.continuous_chart {lo hi : ℝ} (c : M) :
     ContinuousOn (PacketLiftedMarks.chart (n := n) (lo := lo) (hi := hi) c) (Prod.fst ⁻¹' (extChartAt IM c).source) := by
-  have hx := (continuousOn_extChartAt (I := IM) c).comp continuous_fst.continuousOn (fun _ h => h)
+  have hx : ContinuousOn (fun t : PacketLiftedMarks n M lo hi => extChartAt IM c t.1)
+      (Prod.fst ⁻¹' (extChartAt IM c).source) :=
+    (continuousOn_extChartAt (I := IM) c).comp continuous_fst.continuousOn (fun _ h => h)
   have hv : Continuous (fun t : PacketLiftedMarks n M lo hi => fun i => (t.2.1 i).val) :=
     continuous_pi fun i => continuous_subtype_val.comp ((continuous_apply i).comp (continuous_fst.comp continuous_snd))
   exact hx.prodMk (hv.prodMk (continuous_subtype_val.comp (continuous_snd.comp continuous_snd))).continuousOn
@@ -110,38 +112,37 @@ structure PacketMinorPatch (n : ℕ) (M : Type*) [TopologicalSpace M] [ChartedSp
   rows : Fin order ↪ Fin (n-1)
   cols : Fin order ↪ Fin (2*n-1)
 
-variable (D : NativeInventory IM M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ)
-  (z : NativeInteger n pos Nmin) (seed : UnitReferenceSeed (E := Model) f)
+variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ)
+  (z : NativeInteger n pos Nmin) (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  (lo hi : ℝ) (metric : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
-  (b : Basis (Fin n) ℝ Model) {k : ℕ} (coord : (Fin k → ℝ) ≃L[ℝ] Par)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+  (lo hi : ℝ) (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n) (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+  (b : Basis (Fin n) ℝ (CriticalEmbedding.E n)) {k : ℕ} (coord : (Fin k → ℝ) ≃L[ℝ] NormalCoefficientParameters n)
 
 local notation "Patch" => PacketMinorPatch n M f
 local notation "Box" => PacketLiftedMarks n M lo hi
 local notation "Raw" => Fin k → ℝ
 local notation "Noise" => Raw × (Rect × ℝ)
-local notation "sol" => terminalSolvedScalars D raw z m ρ θ ds ε
-local notation "held" c => nativeIntegerHeldChart b c D raw z m ρ θ d ds δ C code ε
-local notation "Bop" => originalSlowCompression seed D raw z m ρ sf θ d ds lo hi ε δ C code
+local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
+local notation "Bop" => originalSlowCompression seed «D» raw z m ρ sf θ d ds lo hi ε δ C code
 
 def PacketMinorPatch.sound (P : Patch) : Prop :=
   IsOpen P.domain ∧ P.domain ⊆ (extChartAt IM P.center).target ×ˢ univ ∧
   (∀ i,ContDiffOn ℝ ∞ (P.frame i) P.domain) ∧
   (∀ y∈P.domain,LinearIndependent ℝ (fun j => P.frame j y) ∧
-    Submodule.span ℝ (range fun j => P.frame j y)=(held P.center y).ker) ∧
-  ∀ l,ContDiffOn ℝ ∞ (frameOptionalRow D raw z sf ds b P.center P.frame l) P.domain
+    Submodule.span ℝ (range fun j => P.frame j y)=(nativeIntegerHeldChart b P.center «D» raw z m ρ θ d ds δ C code ε y).ker) ∧
+  ∀ l,ContDiffOn ℝ ∞ (frameOptionalRow «D» raw z sf ds b P.center P.frame l) P.domain
 
 def PacketMinorPatch.matrix (P : Patch) (a : Raw) (u : Box) : Rect :=
-  projectedPacketMatrix D raw z seed sf ds b coord P.center P.anchor P.frame P.basis (a,PacketLiftedMarks.chart P.center u)
+  projectedPacketMatrix «D» raw z seed sf ds b coord P.center P.anchor P.frame P.basis (a,PacketLiftedMarks.chart P.center u)
 
 def PacketMinorPatch.valid (P : Patch) (t : Noise×Box) : Prop :=
   t.2.1∈(extChartAt IM P.center).source ∧ PacketLiftedMarks.chart P.center t.2∈P.domain ∧
-    t.1.2.2 < ‖((Matrix.of (P.matrix D raw z seed sf ds lo hi b coord t.1.1 t.2 + t.1.2.1)).submatrix P.rows P.cols).det‖
+    t.1.2.2 < ‖((Matrix.of (P.matrix «D» raw z seed sf ds lo hi b coord t.1.1 t.2 + t.1.2.1)).submatrix P.rows P.cols).det‖
 
-local notation "sound" => PacketMinorPatch.sound D raw z m ρ sf θ d ds ε δ C code b
-local notation "accept" => PacketMinorPatch.valid D raw z seed sf ds lo hi b coord
+local notation "sound" => PacketMinorPatch.sound «D» raw z m ρ sf θ d ds ε δ C code b
+local notation "accept" => PacketMinorPatch.valid «D» raw z seed sf ds lo hi b coord
 
 /-- The minor stays strict under simultaneous changes of the physical
 coefficient array and an independent additive error in the resulting
@@ -158,7 +159,7 @@ theorem PacketMinorPatch.open_valid (P : Patch) (hP : sound P)
   let O := Z∩loc ⁻¹' P.domain
   have oo : IsOpen O := cl.isOpen_inter_preimage zo hP.1
   have cb : ContinuousOn base O := (continuous_fst.comp continuous_fst).continuousOn.prodMk (cl.mono inter_subset_left)
-  have cm := (projectedPacketMatrix_smooth D raw z seed sf ds b coord c P.anchor P.frame P.basis P.domain hP.2.1
+  have cm := (projectedPacketMatrix_smooth «D» raw z seed sf ds b coord c P.anchor P.frame P.basis P.domain hP.2.1
     hP.2.2.2.2 href inj).continuousOn.comp cb (fun _ ht => ⟨mem_univ _,ht.2⟩)
   have noise : Continuous (fun t : Noise×Box => t.1.2.1) := continuous_fst.comp (continuous_snd.comp continuous_fst)
   let minor (A : Rect) := ((Matrix.of A).submatrix P.rows P.cols).det
@@ -172,7 +173,7 @@ theorem PacketMinorPatch.open_valid (P : Patch) (hP : sound P)
   have det := (cminor.comp_continuousOn (cm.add noise.continuousOn)).norm
   have thresh : Continuous (fun t : Noise×Box => t.1.2.2) := continuous_snd.comp (continuous_snd.comp continuous_fst)
   have hopen : IsOpen (O∩(fun t : Noise×Box =>
-      ‖((Matrix.of (P.matrix D raw z seed sf ds lo hi b coord t.1.1 t.2 + t.1.2.1)).submatrix P.rows P.cols).det‖-t.1.2.2) ⁻¹' Ioi 0) :=
+      ‖((Matrix.of (P.matrix «D» raw z seed sf ds lo hi b coord t.1.1 t.2 + t.1.2.1)).submatrix P.rows P.cols).det‖-t.1.2.2) ⁻¹' Ioi 0) :=
     (det.sub thresh.continuousOn).isOpen_inter_preimage oo isOpen_Ioi
   convert hopen using 1
   ext t
@@ -184,21 +185,21 @@ theorem PacketMinorPatch.open_valid (P : Patch) (hP : sound P)
 ball and compact lifted-mark buffers. The index sets of each displayed
 minor stay fixed on its buffer. -/
 theorem compactPacketCorankMargin (a₀ : Raw) (κ : ℝ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (frames : NativeOptionalFramesOn «D» raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
     (good : ∀ t : PaidMark n M lo hi,finrank ℝ (Nrm t.1 ⧸ (Bop (coord a₀) t).range)≤1)
     (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
-    (hs : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ sol)
+    (hs : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ sol)
     (href : ContMDiff IM 𝓘(ℝ,Ref) ∞ f) (inj : ∀ x, Injective (mfderiv IM 𝓘(ℝ,Ref) f x)) :
     ∃ (s : Finset {P : Patch // sound P}) (V : s → Set Box) (η : ℝ), 0<η ∧
       (univ : Set Box)⊆⋃ j,V j ∧ ∀ j, IsOpen (V j) ∧ IsCompact (closure (V j)) ∧
         ∀ a∈Metric.closedBall a₀ η, ∀ y∈closure (V j), let P := j.val.val
           y.1∈(extChartAt IM P.center).source ∧ PacketLiftedMarks.chart P.center y∈P.domain ∧
-            ∀ A : Rect, ‖A‖≤η → η < ‖((Matrix.of (P.matrix D raw z seed sf ds lo hi b coord a y+A)).submatrix P.rows P.cols).det‖ := by
+            ∀ A : Rect, ‖A‖≤η → η < ‖((Matrix.of (P.matrix «D» raw z seed sf ds lo hi b coord a y+A)).submatrix P.rows P.cols).det‖ := by
   classical
   let J := {P : Patch // sound P}
   let base : Noise := (a₀,0,0)
   let test (j : J) := {t : Noise×Box | accept j.val t}
-  have openTest (j : J) : IsOpen (test j) := PacketMinorPatch.open_valid D raw z seed m ρ sf θ d ds ε δ C code
+  have openTest (j : J) : IsOpen (test j) := PacketMinorPatch.open_valid «D» raw z seed m ρ sf θ d ds ε δ C code
     lo hi b coord j.val j.property href inj
   have baseTests (t : Box) : ∃ j : J,(base,t)∈test j := by
     let x := t.1
@@ -210,20 +211,21 @@ theorem compactPacketCorankMargin (a₀ : Raw) (κ : ℝ)
     have hdim : finrank ℝ (Nrm x)=n-1 := referenceHorizontalNormal_finrank (I := IM) f
       (by simp [CriticalEmbedding.E]) x (inj x)
     let basis := Module.finBasisOfFinrankEq ℝ (Nrm x) hdim
-    let A := Matrix.of (projectedPacketMatrix D raw z seed sf ds b coord x x fr basis (a₀,y))
-    obtain ⟨E,hE⟩ := originalFrameKernelEquiv D raw z m ρ θ d ds ε δ C code lo hi b x x hx v p fr
+    let A := Matrix.of (projectedPacketMatrix «D» raw z seed sf ds b coord x x fr basis (a₀,y))
+    obtain ⟨E,hE⟩ := originalFrameKernelEquiv «D» raw z m ρ θ d ds ε δ C code lo hi b x x hx v p fr
       hf hs (full y hy).1 (full y hy).2
     let T := Bop (coord a₀) (PacketLiftedMarks.physical t)
-    have rk : A.rank=finrank ℝ T.range := (projectedPacketMatrix_rank D raw z seed m ρ sf θ d ds
+    have rk : A.rank=finrank ℝ T.range := (projectedPacketMatrix_rank «D» raw z seed m ρ sf θ d ds
       ε δ C code lo hi b coord x x x hx v p fr basis hf E hE a₀).2 rfl
     have bill := T.range.finrank_quotient_add_finrank
+    change finrank ℝ (Nrm x ⧸ T.range) + finrank ℝ T.range = finrank ℝ (Nrm x) at bill
     rw [hdim] at bill
     have cap : finrank ℝ (Nrm x ⧸ T.range)≤1 := good (PacketLiftedMarks.physical t)
     obtain ⟨i,j,hdet⟩ := existsInvertibleRectangularPivot A
     let P : Patch := ⟨x,x,basis,fr,U,A.rank,by omega,i,j⟩
     have soundP : sound P := ⟨ho,sub,sm,full,read⟩
     refine ⟨⟨P,soundP⟩,hx,hy,?_⟩
-    change 0<‖((Matrix.of (projectedPacketMatrix D raw z seed sf ds b coord x x fr basis (a₀,y)+0)).submatrix i j).det‖
+    change 0<‖((Matrix.of (projectedPacketMatrix «D» raw z seed sf ds b coord x x fr basis (a₀,y)+0)).submatrix i j).det‖
     rw [add_zero]
     exact norm_pos_iff.mpr hdet
   obtain ⟨s,V,η,hη,cover,works⟩ := compactBufferedParameterCharts base test openTest baseTests
@@ -245,20 +247,20 @@ original material compression on every mark of the corresponding buffer. -/
 theorem PacketMinorPatch.physical_corank (P : Patch) (hP : sound P) (a : Raw) (y : Box)
     (src : y.1∈(extChartAt IM P.center).source) (inside : PacketLiftedMarks.chart P.center y∈P.domain)
     (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
-    (hs : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ sol)
+    (hs : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ sol)
     (inj : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Ref) f x))
-    (hdet : ((Matrix.of (P.matrix D raw z seed sf ds lo hi b coord a y)).submatrix P.rows P.cols).det≠0) :
+    (hdet : ((Matrix.of (P.matrix «D» raw z seed sf ds lo hi b coord a y)).submatrix P.rows P.cols).det≠0) :
     let t := PacketLiftedMarks.physical y
     finrank ℝ (Nrm t.1 ⧸ (Bop (coord a) t).range)≤1 := by
   intro t
   let loc := PacketLiftedMarks.chart P.center y
   let v := fun j => (y.2.1 j).val
-  let B := Matrix.of (P.matrix D raw z seed sf ds lo hi b coord a y)
+  let B := Matrix.of (P.matrix «D» raw z seed sf ds lo hi b coord a y)
   have frame := hP.2.2.2.1 loc inside
-  obtain ⟨E,hE⟩ := originalFrameKernelEquiv D raw z m ρ θ d ds ε δ C code lo hi b P.center y.1 src v y.2.2
+  obtain ⟨E,hE⟩ := originalFrameKernelEquiv «D» raw z m ρ θ d ds ε δ C code lo hi b P.center y.1 src v y.2.2
     P.frame hf hs frame.1 frame.2
   have rank : B.rank ≤ finrank ℝ (Bop (coord a) t).range :=
-    (projectedPacketMatrix_rank D raw z seed m ρ sf θ d ds ε δ C code lo hi b coord P.center P.anchor
+    (projectedPacketMatrix_rank «D» raw z seed m ρ sf θ d ds ε δ C code lo hi b coord P.center P.anchor
       y.1 src v y.2.2 P.frame P.basis hf E hE a).1
   have pivot : (B.submatrix P.rows P.cols).rank=P.order := by simpa only [Fintype.card_fin] using Matrix.rank_of_det_ne_zero hdet
   have avail := B.rank_submatrix_le P.rows P.cols
@@ -273,14 +275,14 @@ theorem PacketMinorPatch.physical_corank (P : Patch) (hP : sound P) (a : Raw) (y
 /-- All material components of the single parameter's corank bound persist
 on a closed parameter ball around it. -/
 theorem open_all_mark_corank_window (a₀ : Raw) (κ : ℝ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (frames : NativeOptionalFramesOn «D» raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
     (good : ∀ t : PaidMark n M lo hi,finrank ℝ (Nrm t.1 ⧸ (Bop (coord a₀) t).range)≤1)
     (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
-    (hs : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ sol)
+    (hs : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ sol)
     (href : ContMDiff IM 𝓘(ℝ,Ref) ∞ f) (inj : ∀ x, Injective (mfderiv IM 𝓘(ℝ,Ref) f x)) :
     ∃ η>0,∀ a∈Metric.closedBall a₀ η, ∀ t : PaidMark n M lo hi,
       finrank ℝ (Nrm t.1 ⧸ (Bop (coord a) t).range)≤1 := by
-  obtain ⟨s,V,η,hη,cov,charts⟩ := compactPacketCorankMargin D raw z seed m ρ sf θ d ds ε δ C code lo hi metric b coord
+  obtain ⟨s,V,η,hη,cov,charts⟩ := compactPacketCorankMargin «D» raw z seed m ρ sf θ d ds ε δ C code lo hi metric b coord
     a₀ κ frames good hf hs href inj
   refine ⟨η,hη,?_⟩
   intro a ha t
@@ -290,7 +292,7 @@ theorem open_all_mark_corank_window (a₀ : Raw) (κ : ℝ)
   obtain ⟨src,hU,margin⟩ := (charts j).2.2 a ha y (subset_closure hy)
   have lower := margin 0 (by simp [hη.le])
   rw [add_zero] at lower
-  exact P.physical_corank D raw z seed m ρ sf θ d ds ε δ C code lo hi b coord j.val.property a y src hU hf hs inj
+  exact P.physical_corank «D» raw z seed m ρ sf θ d ds ε δ C code lo hi b coord j.val.property a y src hU hf hs inj
     (norm_pos_iff.mp (hη.trans lower))
 
 /-- Intersect the projected Schur election with a prescribed positive
@@ -298,9 +300,9 @@ parameter region and retain a common quantitative window on the chosen
 point. Every complete frame and every allowed future chart error uses
 the same point of the original parameter space. -/
 theorem ElectedPulseGeometry.elect_buffered_corank_margin (weight : Fin 4 → M → ℝ) (rad : ℝ)
-    (geom : ElectedPulseGeometry D raw z seed m ρ sf θ d ds ε δ C code b metric weight rad)
+    (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code b metric weight rad)
     (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
-    (hs : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ sol)
+    (hs : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ sol)
     (href : ContMDiff IM 𝓘(ℝ,Ref) ∞ f) (inj : ∀ x, Injective (mfderiv IM 𝓘(ℝ,Ref) f x))
     (P : Set Raw) (hP : 0<volume P) (sub : ∀ a∈P,coord a∈Metric.closedBall (0 : Par) rad) :
     let S₀ := materialPulseLower 4
@@ -311,26 +313,30 @@ theorem ElectedPulseGeometry.elect_buffered_corank_margin (weight : Fin 4 → M 
       (∀ j, IsOpen (V j) ∧ IsCompact (closure (V j)) ∧
         ∀ a∈Metric.closedBall a₀ η, ∀ y∈closure (V j), let J := j.val.val
           y.1∈(extChartAt IM J.center).source ∧ PacketLiftedMarks.chart J.center y∈J.domain ∧
-            ∀ A : Rect, ‖A‖≤η → η < ‖((Matrix.of (J.matrix D raw z seed sf ds S₀ S₁ b coord a y+A)).submatrix J.rows J.cols).det‖) ∧
+            ∀ A : Rect, ‖A‖≤η → η < ‖((Matrix.of (J.matrix «D» raw z seed sf ds S₀ S₁ b coord a y+A)).submatrix J.rows J.cols).det‖) ∧
       ∀ a∈Metric.closedBall a₀ η, ∀ (t : PaidMark n M S₀ S₁) {q : ℕ}
-        (names : Fin q ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)))
+        (names : Fin q ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)))
         (e : CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm t.1),
-        let G := nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code ε t
-        let R := originalFourierResidual D raw z sf ds t.1 (fun l => seed.parameterNormal t.1 (coord a l)) t.2.1
+        let G := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε t
+        let R := originalFourierResidual (I := IM) «D» raw z sf ds t.1 (fun l => seed.parameterNormal t.1 (coord a l)) t.2.1
         let full := completePacketOperator names e G R
         let c := finrank ℝ ((Fin q → ℝ) ⧸ full.range)
         c≤1 ∧ finrank ℝ full.ker=n+c ∧ finrank ℝ full.range+c=q := by
   intro lo' hi' marks
   obtain ⟨κ,hκ,geometry,every,_,fields⟩ := geom
   let fixed : M → Icc lo' hi' := fun _ => ⟨lo',le_rfl,(materialPulseInterval 4).2.1.le⟩
-  have rank (a : Par) (ha : a∈Metric.closedBall 0 rad) (i : OldLine n) (x : M) :
+  have rank (a : Par) (ha : a∈Metric.closedBall (0 : Par) rad) (i : OldLine n) (x : M) :
       3≤finrank ℝ (seed.deformed a i x).toLinearMap.range := by
     have supply := (fields a ha).1 1 le_rfl fixed (fun _ => 0) 0 0 (fun _ => 1) (fun _ => 0)
     exact (supply.2.2.2.2.1 i x).1
-  have ae := ae_originalPacket_corank_le_one D raw z seed m ρ sf θ d ds ε δ C code lo' hi' metric b coord rad κ hκ geometry.2.1
+  have ae := ae_originalPacket_corank_le_one «D» raw z seed m ρ sf θ d ds ε δ C code lo' hi' metric b coord rad κ hκ geometry.2.1
     rank hf hs href inj
-  obtain ⟨a₀,ha,good⟩ := MeasureTheory.exists_mem_of_measure_ne_zero_of_ae hP.ne' (ae_restrict_of_ae ae)
-  obtain ⟨s,V,η,hη,cov,patch⟩ := compactPacketCorankMargin D raw z seed m ρ sf θ d ds ε δ C code lo' hi'
+  have pick (pred : (Fin k → ℝ) → Prop) (h : ∀ᵐ a ∂volume, pred a) : ∃ a∈P, pred a := by
+    by_contra none
+    apply hP.ne'
+    exact measure_mono_null (fun a ha hpa => none ⟨a,ha,hpa⟩) (ae_iff.mp h)
+  obtain ⟨a₀,ha,good⟩ := pick _ ae
+  obtain ⟨s,V,η,hη,cov,patch⟩ := compactPacketCorankMargin «D» raw z seed m ρ sf θ d ds ε δ C code lo' hi'
     metric b coord a₀ κ geometry.2.1 (good (sub a₀ ha)) hf hs href inj
   refine ⟨a₀,ha,s,V,η,hη,cov,patch,?_⟩
   intro a hta t q names e G R full c
@@ -340,10 +346,10 @@ theorem ElectedPulseGeometry.elect_buffered_corank_margin (weight : Fin 4 → M 
   obtain ⟨src,dom,margin⟩ := (patch j).2.2 a hta y (subset_closure hj)
   have lower := margin 0 (by simp [hη.le])
   rw [add_zero] at lower
-  have cap := J.physical_corank D raw z seed m ρ sf θ d ds ε δ C code lo' hi' b coord j.val.property a y
+  have cap := J.physical_corank «D» raw z seed m ρ sf θ d ds ε δ C code lo' hi' b coord j.val.property a y
     src dom hf hs inj (norm_pos_iff.mp (hη.trans lower))
   rw [hy] at cap
-  have dims := originalPacket_stratum_dimensions D raw z seed m ρ sf θ d ds ε δ C code t metric b names e (coord a) (every t).1
+  have dims := originalPacket_stratum_dimensions «D» raw z seed m ρ sf θ d ds ε δ C code t metric b names e (coord a) (every t).1
   have ident : c=finrank ℝ (Nrm t.1 ⧸ (R.domRestrict G.ker).range) := dims.1
   rw [ident]
   exact ⟨cap,dims.2.2.1,dims.2.1⟩
