@@ -258,12 +258,14 @@ theorem fixedAnglePacketChart_read
     hf hs x hx v pulse Q i
   obtain ⟨i,rfl⟩ := names.symm.surjective j
   rcases i with i | (⟨⟩ | i)
-  · simpa only [full,mark,fixedAnglePacketChart,stackEuclidean_apply,names.apply_symm_apply,paidProjection,
+  · simp only [full,mark,fixedAnglePacketChart,stackEuclidean_apply,names.apply_symm_apply,paidProjection,
       ContinuousLinearMap.comp_apply,innerSL_apply_apply,EuclideanSpace.basisFun_inner,
-      completePacketOperator,LinearMap.pi_apply,LinearMap.comp_apply,LinearMap.proj_apply] using paid i.castSucc
-  · simpa only [full,mark,fixedAnglePacketChart,stackEuclidean_apply,names.apply_symm_apply,paidProjection,
+      completePacketOperator,LinearMap.pi_apply,LinearMap.comp_apply,LinearMap.proj_apply]
+    exact paid i.castSucc
+  · simp only [full,mark,fixedAnglePacketChart,stackEuclidean_apply,names.apply_symm_apply,paidProjection,
       ContinuousLinearMap.comp_apply,innerSL_apply_apply,EuclideanSpace.basisFun_inner,
-      completePacketOperator,LinearMap.pi_apply,LinearMap.comp_apply,LinearMap.proj_apply] using paid (Fin.last «D».beforePulse)
+      completePacketOperator,LinearMap.pi_apply,LinearMap.comp_apply,LinearMap.proj_apply]
+    exact paid (Fin.last «D».beforePulse)
   · simp only [fixedAnglePacketChart,stackEuclidean_apply,names.apply_symm_apply,ContinuousLinearMap.sum_apply,
       ContinuousLinearMap.smul_apply,ContinuousLinearMap.comp_apply,full,completePacketOperator,LinearMap.pi_apply,
       LinearMap.comp_apply,ContinuousLinearMap.coe_coe,innerSL_apply_apply,originalFourierResidual,
@@ -287,9 +289,9 @@ theorem fixedAnglePacketChart_smooth
   intro j
   obtain ⟨i,rfl⟩ := names.symm.surjective j
   rcases i with i | (⟨⟩ | i)
-  · simpa only [names.apply_symm_apply] using
+  · simpa only [names.apply_symm_apply,Function.comp_apply,atMark] using
       (contDiffOn_const (c := paidProjection «D» i.castSucc)).clm_comp held
-  · simpa only [names.apply_symm_apply] using
+  · simpa only [names.apply_symm_apply,Function.comp_apply,atMark] using
       (contDiffOn_const (c := paidProjection «D» (Fin.last «D».beforePulse))).clm_comp held
   · simp only [names.apply_symm_apply]
     apply ContDiffOn.sum
