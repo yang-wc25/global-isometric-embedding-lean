@@ -140,18 +140,37 @@ def fullIso (G : Set P) (good : ∀ p∈H.chart.source,p∈G ↔ (H.chart p).2�
     (integral k).obj (originalPair H G s r) ≅ (integral k).obj (normalPair Y) :=
   originalDiskIso H G good s r hs box k ≪≫ diskInclusionIso Y r hr IntObject k
 
-set_option maxHeartbeats 1400000 in
+private theorem composed_read (Q : TopPair.{0} ⥤ ModuleCat.{0} ℤ)
+    {X₀ X₁ X₂ X₃ : TopPair.{0}} (e : X₀ ≅ X₁) (v : X₁ ⟶ X₂) (w : X₂ ⟶ X₃)
+    (u : X₀ ⟶ X₃) (j : Q.obj X₁ ≅ Q.obj X₂) (l : Q.obj X₂ ≅ Q.obj X₃)
+    (hv : j.hom=Q.map v) (hw : l.hom=Q.map w) (he : (e.hom ≫ v) ≫ w=u) :
+    ((Q.mapIso e ≪≫ j) ≪≫ l).hom=Q.map u := by
+  change (Q.map e.hom ≫ j.hom) ≫ l.hom=Q.map u
+  rw [hv,hw,← Q.map_comp,← Q.map_comp,he]
+
+private theorem convex_projection_hom {X : TopCat.{0}} (U : Set X)
+    {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
+    (Z : Set W) (hZ : Convex ℝ Z) (b : Z) (k : ℕ) :
+    (convexTubeIso U Z hZ b IntObject k).hom=(integral k).map (projection (TopCat.of Z) U) := rfl
+
+private theorem disk_inclusion_hom (r : ℝ) (hr : 0<r) (k : ℕ) :
+    (diskInclusionIso Y r hr IntObject k).hom=(integral k).map (diskInclusion Y r) := rfl
+
+set_option maxHeartbeats 600000 in
 theorem fullIso_hom (G : Set P) (good : ∀ p∈H.chart.source,p∈G ↔ (H.chart p).2≠0) (s r : ℝ) (hs : 0<s) (hr : 0<r)
     (box : Base (F := F) (a := a) s ×ˢ Metric.closedBall (0:Y) r⊆H.chart.target) (k : ℕ) :
     (fullIso H G good s r hs hr box k).hom=(integral k).map (read H G good s r) := by
   let U : Set (Disk Y r) := {v | (v:Y)≠0}
   let B := TopCat.of (Base (F := F) (a := a) s)
-  change ((integral k).map (patchEquiv H G good s r box).hom ≫ (integral k).map (projection B U)) ≫
-    (integral k).map (diskInclusion Y r)=_
+  let Z := Base (F := F) (a := a) s
+  let b : Z := ⟨0,Metric.mem_ball_self hs⟩
   have readEq : ((patchEquiv H G good s r box).hom ≫ projection B U) ≫ diskInclusion Y r =
       read H G good s r := by
     apply MorphismProperty.Arrow.Hom.ext <;> apply TopCat.ext <;> intro x <;> rfl
-  rw [← (integral k).map_comp,← (integral k).map_comp,readEq]
+  exact composed_read (integral k) (patchEquiv H G good s r box) (projection B U)
+    (diskInclusion Y r) (read H G good s r)
+    (convexTubeIso U Z (convex_ball _ _) b IntObject k) (diskInclusionIso Y r hr IntObject k)
+    (convex_projection_hom U Z (convex_ball _ _) b k) (disk_inclusion_hom (Y := Y) r hr k) readEq
 
 def inclusion (G : Set P) {s r t u : ℝ} (small : patch H s r⊆patch H t u) :
     originalPair H G s r ⟶ originalPair H G t u :=
