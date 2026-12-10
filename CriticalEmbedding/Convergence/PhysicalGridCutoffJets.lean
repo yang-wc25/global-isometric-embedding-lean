@@ -441,7 +441,8 @@ end Prices
 section PhysicalSpacing
 variable [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype «ι»] [DecidableEq «ι»]
 variable {A : BufferedScalarAtlas «ι» n M} {c : «ι» → E n} {s : {t : ℝ // 0 < t}} {hs : (s:ℝ) ≤ 1}
-  {B : ℕ → TransferBlock} {metric : ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)}
+  {B : ℕ → TransferBlock}
+  {metric : ContMDiffRiemannianMetric 𝓘(ℝ,E n) ∞ (E n) (TangentSpace 𝓘(ℝ,E n) : M → Type _)}
   {Fstar : M → E (criticalDim n)} {σ : ℝ} {r : ℕ} {p : PhysicalIterationState (n := n) (M := M)}
 
 /-- The same grid spacing works on every material word. The inherited
@@ -481,13 +482,14 @@ theorem PhysicalIterationStandard.grid_spacing (std : PhysicalIterationStandard 
     mul_le_one₀ (mul_le_one₀ κ1 hb.le b1) hD.le small,?_,
     fun C Δ floor ↦ mul_le_mul_of_nonneg_left floor (mul_nonneg κ.property.le hb.le)⟩
   intro x kind
-  obtain ⟨_,_,_,_,_,_,_,window,_⟩ := std.feedback_windows exp P (C := 1) (Δ := h^P.detLoss)
-    zero_lt_one (by rw [one_mul]) kind
-  have ratio : Real.sqrt (h^x)/(base*h^P.detLoss) ≤ (κ:ℝ) :=
-    (by simpa only [one_mul] using window : Real.sqrt (h^x)/(base*h^P.detLoss) ≤ h^(physicalFeedbackGain r)) |>.trans fraction
-  exact ((div_le_iff₀ (mul_pos hb hD)).mp ratio).trans_eq (by
-    change (κ:ℝ)*(base*h^P.detLoss) = ((κ:ℝ)*base)*h^P.detLoss
-    ring)
+  have reserve : p.amplitude ^ P.detLoss ≤ (1 : ℝ) * h ^ P.detLoss := by
+    exact le_of_eq (one_mul _).symm
+  have windows := PhysicalIterationStandard.feedback_windows std exp P
+    (C := 1) (Δ := h ^ P.detLoss) (x := x) zero_lt_one reserve kind
+  have ratio : Real.sqrt (h^x) / (base * h^P.detLoss) ≤ h^(physicalFeedbackGain r) := by
+    exact (windows.2.2.2.2.2.2.2.1).trans_eq (one_mul _)
+  exact ((div_le_iff₀ (mul_pos hb hD)).mp (ratio.trans fraction)).trans_eq
+    (mul_assoc (κ : ℝ) base (h ^ P.detLoss)).symm
 
 /-- Preselect the true partition's coefficient and a positive amplitude cap
 before any origins, mesh or mask are supplied. The physical grid spacing
