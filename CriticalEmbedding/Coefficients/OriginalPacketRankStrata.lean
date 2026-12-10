@@ -206,7 +206,10 @@ theorem completePacket_lift_normal (paid : Surjective G) (T : (Full).ker →ₗ[
     ∃ A : K →ₗ[ℝ] W, ∀ v : (Full).ker,
       weakPacketClass names b G R (A (packetKernelInHeld names b G R v))=T v := by
   let embedPaid := packetKernelInHeld names b G R
-  have hinj : Injective embedPaid := fun u v eq => Subtype.ext (congrArg Subtype.val eq)
+  have hinj : Injective embedPaid := by
+    intro u v eq
+    apply Subtype.ext
+    exact congrArg (fun w : K => (w : V)) eq
   obtain ⟨retPaid,hret⟩ := embedPaid.exists_leftInverse_of_injective (LinearMap.ker_eq_bot.mpr hinj)
   let P := weakPacketClass names b G R
   obtain ⟨J,hJ⟩ := P.exists_rightInverse_of_surjective (LinearMap.range_eq_top.mpr
@@ -305,7 +308,11 @@ theorem originalPacket_residual_hasDerivAt (a v : Par) (w : Old mark.1) :
       ((rough (seed.normalVelocity a mark.1 v)) w) 0 := by
   simp only [originalFourierResidual_apply,terminalFourierVector]
   exact HasDerivAt.fun_sum fun i _ =>
-    (seed.normalVelocity_hasDerivAt a v i mark.1 _).const_smul _
+    HasDerivAt.fun_const_smul
+      (installedOptionalMask «D» sf ds i mark.1 *
+        originalSquare (I := IM) mark.1 (terminalCovector (I := IM) «D» raw z mark.1 i) w)
+      (seed.normalVelocity_hasDerivAt a v i mark.1
+        (accelerationEnergyCoordinates (fourHarmonicColumn (markedIntegerAngle (z.oldRows i) mark.2.1))))
 
 /-- The physical coefficient parameter supplies the full first derivative
 of the weak operator on the paid kernel, together with independently
@@ -387,10 +394,20 @@ private theorem originalPacket_value_smooth (w : Old mark.1) :
     intro i _
     apply ContDiff.const_smul
     let u := accelerationEnergyCoordinates (fourHarmonicColumn (markedIntegerAngle (z.oldRows i) mark.2.1))
-    have h : ContDiff ℝ ∞ (fun p : Par => energyColumnOperator (seed.parameterColumns mark.1 (p i))) :=
-      energyColumnOperator.contDiff.comp ((seed.parameterColumns_contDiff mark.1).comp (contDiff_apply ℝ _ i))
-    simpa only [FlagStarRows.UnitReferenceSeed.parameterColumns,energyColumnOperator_apply,u]
-      using h.clm_apply (contDiff_const (c := u))
+    letI : NormedSpace ℝ (EnergyColumnSpace (Nrm mark.1)) :=
+      PiLp.normedSpace (p := 2) (𝕜 := ℝ) (β := fun _ : Fin 4 => Nrm mark.1)
+    let ev : EnergyColumnSpace (Nrm mark.1) →L[ℝ] Nrm mark.1 := ({
+      toFun := fun H => (energyColumnEquiv.symm H : FourEnergy →ₗ[ℝ] Nrm mark.1) u
+      map_add' := fun H K => by rw [map_add]; rfl
+      map_smul' := fun c H => by rw [map_smul]; rfl } :
+      EnergyColumnSpace (Nrm mark.1) →ₗ[ℝ] Nrm mark.1).toContinuousLinearMap
+    have he (p : Par) : ev (seed.parameterColumns mark.1 (p i)) =
+        seed.parameterNormal mark.1 (p i) u :=
+      congrArg (fun H : FourEnergy →ₗ[ℝ] Nrm mark.1 => H u)
+        (energyColumnEquiv.symm_apply_apply (seed.parameterNormal mark.1 (p i)))
+    change ContDiff ℝ ∞ (fun p : Par => seed.parameterNormal mark.1 (p i) u)
+    rw [← funext he]
+    exact ev.contDiff.comp ((seed.parameterColumns_contDiff mark.1).comp (contDiff_apply ℝ _ i))
   let coordinates := (completePacketCoordinates names e).toLinearMap.toContinuousLinearMap
   have pair : ContDiff ℝ ∞ (fun p : Par => (Γ w,(residual p) w)) := contDiff_const.prodMk resid
   have out := coordinates.contDiff.comp pair
@@ -438,9 +455,21 @@ theorem originalPacketNormalEntries_submersive (a : Par) {«ι» η : Type*} [Fi
   have jac : DifferentiableAt ℝ F a :=
     (originalPacketNormalEntries_smooth «D» raw z seed m ρ sf θ d ds ε δ C code mark names e a k c).differentiable
       (by simp) a
+  have vz : (0 : ℝ) • v = (0 : Par) := by
+    funext i
+    apply ContinuousLinearMap.ext
+    intro y
+    apply PiLp.ext
+    intro j
+    change (0 : ℝ) * (v i y) j = 0
+    exact zero_mul _
   have ray : HasDerivAt (fun s : ℝ => a+s•v) v 0 := by
-    simpa only [one_smul] using ((hasDerivAt_id (0 : ℝ)).smul_const v).const_add a
-  have hj : HasFDerivAt F (fderiv ℝ F a) (a+(0:ℝ)•v) := by simpa only [zero_smul,add_zero] using jac.hasFDerivAt
+    rw [hasDerivAt_iff_hasFDerivAt, hasFDerivAt_iff_isLittleOTVS]
+    refine (Asymptotics.IsLittleOTVS.zero _ _).congr_left fun t => ?_
+    change (0 : Par) = (a + t • v) - (a + (0 : ℝ) • v) - (t - 0) • v
+    simp [vz]
+  have hj : HasFDerivAt F (fderiv ℝ F a) (a+(0:ℝ)•v) := by
+    simpa only [vz,add_zero] using jac.hasFDerivAt
   have observation := hj.comp_hasDerivAt 0 ray
   funext ij
   let read := ((c.coord ij.2).comp (full a).range.mkQ).toContinuousLinearMap
