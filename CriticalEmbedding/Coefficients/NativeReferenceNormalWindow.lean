@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeCriticalGraphColumns
+import CriticalEmbedding.Coefficients.NativeFourDirectionPulsePacket
 import CriticalEmbedding.Installation.H2SingleWitness
 import CriticalEmbedding.Installation.H1FixedCoverTransport
 
