@@ -866,7 +866,7 @@ variable {k : ℕ} {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M} {i : «ι
   {plan : GaussianSourcePlan G site i K W ρ} {data : GaussianSourceMeasure A}
   {polar : GaussianSourcePlan.EnergyAgreement plan data} {order : ℕ} {vanish : Tendsto ρ (𝓝[>] (0:ℝ)) (𝓝 0)}
   {t : MeanIntensityField A} {ν : Measure Θ} [IsFiniteMeasure ν] {key : Θ → P}
-  {m : P × (ℝ × X) → PolynomialMark (Fin G.size) n (criticalDim n)} {density : P × (ℝ × X) → ℝ}
+  {m : P × (ℝ × E n) → PolynomialMark (Fin G.size) n (criticalDim n)} {density : P × (ℝ × E n) → ℝ}
 
 /-- Every fixed source contributes an integrable native summand of the
 actual material operator. Both factorials, the negative spatial
