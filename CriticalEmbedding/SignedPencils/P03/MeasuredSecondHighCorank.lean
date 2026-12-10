@@ -14,6 +14,7 @@ namespace CriticalEmbedding.SignedPencils.P03
 
 open Module Submodule Set Filter Topology MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade SignedPencilScratch
 open scoped ContDiff MeasureTheory
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 section Rank
 
@@ -48,11 +49,14 @@ theorem projected_exact_nullity_charts
       hO ContinuousLinearMap.isOpen_setOfPred_isInvertible
     have hwV : w.val ∈ V := by
       refine ⟨hw,?_⟩
+      change (rankQBlockA T (F w.val)).IsInvertible
       rw [show rankQBlockA T (F w.val)=ContinuousLinearMap.id ℝ T.range from rankQBlockA_self T]
       exact ⟨ContinuousLinearEquiv.refl ℝ _,rfl⟩
     have hf : ContDiffOn ℝ ∞ f V := fun x hx =>
       ((rankQSchur_contDiffAt T (F x) hx.2).comp x (hF.contDiffAt (hO.mem_nhds hx.1))).contDiffWithinAt
-    have hd := (rankQSchur_hasFDerivAt_self T).comp w.val
+    have hschur : HasFDerivAt (rankQSchur T) (rankQNormalBlock T) (F w.val) :=
+      rankQSchur_hasFDerivAt_self T
+    have hd := hschur.comp w.val
       ((hF.contDiffAt (hO.mem_nhds hw)).differentiableAt (by simp)).hasFDerivAt
     have hsur : Function.Surjective (fderiv ℝ f w.val) := by
       rw [show fderiv ℝ f w.val=(rankQNormalBlock T).comp (fderiv ℝ F w.val) from hd.fderiv]
@@ -135,8 +139,10 @@ private theorem restrictedEvaluation_fderiv_onto (w : (A × EFrame K Z) × X)
   let R := sameMarkEvaluation (M w.1.1) w.2
   let L := ContinuousLinearMap.compL ℝ K Z Y R
   let ins := (ContinuousLinearMap.inl ℝ (A × E) X).comp (ContinuousLinearMap.inr ℝ A E)
+  have hins : ((0 : E →L[ℝ] A).prod (ContinuousLinearMap.id ℝ E)).prod (0 : E →L[ℝ] X) = ins :=
+    ContinuousLinearMap.ext fun _ => rfl
   have hi : HasFDerivAt (fun f : E => ((w.1.1,f),w.2)) ins w.1.2 :=
-    ((hasFDerivAt_const w.1.1 w.1.2).prodMk (hasFDerivAt_id w.1.2)).prodMk (hasFDerivAt_const w.2 w.1.2)
+    hins ▸ (((hasFDerivAt_const w.1.1 w.1.2).prodMk (hasFDerivAt_id w.1.2)).prodMk (hasFDerivAt_const w.2 w.1.2))
   have h : (fderiv ℝ (sameMarkRestrictedEvaluation (K := K) M) w).comp ins=L :=
     (ht.hasFDerivAt.comp w.1.2 hi).unique L.hasFDerivAt
   obtain ⟨T,hT⟩ := R.exists_rightInverse_of_surjective (LinearMap.range_eq_top.mpr hs)
@@ -324,6 +330,7 @@ theorem ae_supported_high_corank_bound
     apply highCorank_mark_budget hn hsize
     rw [hX]; omega
   filter_upwards [ae_moving_second_evaluation_nullity j M O hO hM D hD F hF hr hk hc] with q hq
+  dsimp only
   intro a ha hs hi u _ honto
   let s := (a,sec (q,a))
   let W := materialCubicHeld (M s)

@@ -98,6 +98,7 @@ theorem ae_supported_label_span_angular_bounds
     B hB M (fun s => terminalLabelFrame f.2 (β s)) O hO hM (terminalLabelFrame_smooth f.2 β O hβ)
     D hD C sec hpiv hF hr hX hZ hN (by simpa [RealChartSpace] using f.1.property) hn hmarks hbudget
   filter_upwards [ae_all_iff.mpr heach] with q hq
+  dsimp only
   intro a ha hs hi hdim hsym hsingle hdouble hrank
   let s := (a,sec (q,a))
   let P := span ℝ (range (β s))

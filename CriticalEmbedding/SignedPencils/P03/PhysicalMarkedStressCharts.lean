@@ -63,7 +63,7 @@ theorem physicalCoefficientTensor_contraction (b : Basis (Fin n) ℝ X)
   have hterm (i j : Fin n) : L (symmetricSquareProduct X (b i) (b j)) =
       (U i * V j + V i * U j)/2 := by
     change u (contractionKernelQuotientMap v.toLinearMap (symmetricSquareProduct X (b i) (b j)))=_
-    simp only [contractionKernelQuotientMap_product, map_smul, map_add, smul_eq_mul]
+    simp only [contractionKernelQuotientMap_product, map_smul, map_add, smul_eq_mul, ContinuousLinearMap.coe_coe]
     change _=(u (b i)*v (b j)+v (b i)*u (b j))/2
     ring
   have hpair : L (physicalCoefficientTensor b q) =
@@ -71,8 +71,8 @@ theorem physicalCoefficientTensor_contraction (b : Basis (Fin n) ℝ X)
     change L (physicalCoefficientTensor b q) =
       (coordinateStress n A U V+coordinateStress n A V U)/2
     simp only [physicalCoefficientTensor,LinearMap.sum_apply,LinearMap.smulRight_apply,
-      LinearMap.proj_apply,map_sum,map_smul,smul_eq_mul,hterm,coordinateStress_apply]
-    rw [← Finset.sum_add_distrib,Finset.sum_div]
+      LinearMap.proj_apply,map_sum,map_smul,smul_eq_mul,hterm]
+    rw [coordinateStress_apply A U V,coordinateStress_apply A V U,← Finset.sum_add_distrib,Finset.sum_div]
     apply Finset.sum_congr rfl
     intro i _
     rw [← Finset.sum_add_distrib,Finset.sum_div]
@@ -109,7 +109,7 @@ def physicalCoefficientTensorEquiv (b : Basis (Fin n) ℝ X) :
     rw [← (LinearEquiv.ofInjective _ (physicalCoefficientTensor_injective b)).finrank_eq]
     have hX : finrank ℝ X=n := by simpa using Module.finrank_eq_card_basis b
     have hS : finrank ℝ (SymmetricSquare X)=CriticalEmbedding.criticalDim n := by
-      simpa only [hX,CriticalEmbedding.criticalDim] using symmetricSquare_finrank X
+      simpa only [hX,CriticalEmbedding.criticalDim] using GlobalEmbedding.Paper.symmetricSquare_finrank X
     rw [hS,← stressCoordinateCount]
     simp only [PencilStressCoordinates,Module.finrank_fin_fun]⟩
 
@@ -197,6 +197,7 @@ theorem markedStressFrame_kernel (b : Basis (Fin n) ℝ X) (j : S ≃ₗ[ℝ] Sy
   · ext t
     constructor
     · rintro ⟨z,rfl⟩
+      change markedStressFrame b j s J z ∈ (physicalMeasuredTable b j held).ker
       rw [he]
       exact (E (eW z)).property
     · intro ht
@@ -312,14 +313,23 @@ theorem chart_markedStressFrame_eq_model
 variable {H M : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private local instance (x : M) : NormedAddCommGroup ((stressBundleCore I M).Fiber x) :=
+private local instance pmscStressFiberNorm (x : M) : NormedAddCommGroup ((stressBundleCore I M).Fiber x) :=
   inferInstanceAs (NormedAddCommGroup (SymmetricSquare E))
 
-private local instance (x : M) : NormedSpace ℝ ((stressBundleCore I M).Fiber x) :=
+private local instance pmscStressFiberSpace (x : M) : NormedSpace ℝ ((stressBundleCore I M).Fiber x) :=
   inferInstanceAs (NormedSpace ℝ (SymmetricSquare E))
 
-private local instance (x : M) : FiniteDimensional ℝ ((stressBundleCore I M).Fiber x) :=
+private local instance pmscStressFiberFinDim (x : M) : FiniteDimensional ℝ ((stressBundleCore I M).Fiber x) :=
   Module.Finite.equiv (stressFiberEquiv I M x).symm
+
+private local instance pmscTangentFiberNorm (x : M) : NormedAddCommGroup ((tangentBundleCore I M).Fiber x) :=
+  inferInstanceAs (NormedAddCommGroup E)
+
+private local instance pmscTangentFiberSpace (x : M) : NormedSpace ℝ ((tangentBundleCore I M).Fiber x) :=
+  inferInstanceAs (NormedSpace ℝ E)
+
+private local instance pmscTangentFiberFinDim (x : M) : FiniteDimensional ℝ ((tangentBundleCore I M).Fiber x) :=
+  inferInstanceAs (FiniteDimensional ℝ E)
 
 /-- For the original stress bundle the action on both factors follows
 from the tangent and stress local trivializations of the same chart. -/
@@ -481,7 +491,7 @@ theorem markedStressKernelGraph_transport (anchor : Z →L[ℝ] F) (ha : Functio
     C.ker.map (eW.trans g).toLinearMap=K.map g.toLinearMap ∧
       ((supportedKernelParametrization anchor ha C).range).map (eW.trans g).toLinearMap=K.map g.toLinearMap := by
   have h : ((supportedKernelParametrization anchor ha C).range).map (eW.trans g).toLinearMap=K.map g.toLinearMap := by
-    rw [← hK,Submodule.map_map] <;> rfl
+    rw [← hK,Submodule.map_comp]; rfl
   obtain ⟨a,ha'⟩ := hblock
   exact ⟨by simpa only [supportedKernelParametrization_range anchor ha C a ha'.symm] using h,h⟩
 
@@ -491,8 +501,21 @@ their kernels transport by dependent substitution. -/
 theorem measured_vertical_count_eq_physical {n : ℕ} (hn : fixedDimensionThreshold ≤ n) (hn₂ : 2≤n) :
     verticalSlotCount n=(n-2)*(n-1)/2 := by
   have h := (fixedDimensionNumerics hn).exactTarget
-  have h' := (CriticalEmbedding.Phase1.dimension_split n hn₂).1
-  rw [Nat.mul_comm (n-1) (n-2)] at h'
+  have hcd : criticalDim n = n * (n + 1) / 2 := rfl
+  have hid : 2 * (2 * n - 1) + (n - 2) * (n - 1) = n * (n + 1) := by
+    zify [show 1 ≤ n by omega, hn₂]; ring
+  have hev : 2 ∣ (n - 2) * (n - 1) := by
+    rcases Nat.even_or_odd (n - 2) with ⟨k, hk⟩ | ⟨k, hk⟩
+    · exact ⟨k * (n - 1), by rw [hk]; ring⟩
+    · refine ⟨(n - 2) * (k + 1), ?_⟩
+      have h1 : n - 1 = 2 * (k + 1) := by omega
+      rw [h1]; ring
+  rcases hev with ⟨m, hm⟩
+  have hdiv : n * (n + 1) / 2 = (2 * n - 1) + m := by
+    rw [← hid, hm, show 2 * (2 * n - 1) + 2 * m = 2 * ((2 * n - 1) + m) by ring]
+    exact Nat.mul_div_right _ (by decide)
+  have hm2 : (n - 2) * (n - 1) / 2 = m := by
+    rw [hm]; exact Nat.mul_div_right _ (by decide)
   omega
 
 end Graph

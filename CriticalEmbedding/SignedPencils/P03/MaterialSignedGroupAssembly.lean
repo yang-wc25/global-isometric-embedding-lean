@@ -56,7 +56,7 @@ private theorem full_schur_onto_of_top
 theorem material_full_schur_onto
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E) (x : X)
     (h : Function.Surjective (intrinsicTerminalSchur W ⊤ C x)) :
-    Function.Surjective ((rankQNormalBlock (H := CubicKernelCoordinates C.ker)
+    Function.Surjective ((rankQNormalBlock (W := CubicKernelCoordinates C.ker)
       (materialKernelRieszPencil W C x)).comp (materialKernelRieszPencil W C)) :=
   full_schur_onto_of_top (materialKernelRieszPencil W C) x
     ((materialKernelRieszPencil_normal W C ⊤ x).mpr h)
