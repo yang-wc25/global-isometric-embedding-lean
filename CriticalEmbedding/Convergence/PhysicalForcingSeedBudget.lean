@@ -347,7 +347,9 @@ theorem quarticFoldedSourceRows_prepaid_seed
   have all := (fixed.mul hh hδ maskPaid).mul hh hδ both
   have eq : Cst*P*(Q m i+Q (-m) i) = seed := by dsimp [Cst,Q,seed]; ring
   rw [eq] at all
-  exact ⟨input,by simpa only [Nat.zero_add] using all⟩
+  refine ⟨input, ?_⟩
+  dsimp only [rate, foldedPhysicalSeedRate]
+  simpa only [Cst, Nat.zero_add] using all
 
 /-- The ratio between any two allowed slow widths is at most h to
 minus beta. Taking all N derivatives costs at most N times beta,
@@ -770,9 +772,7 @@ theorem forcingSeed_mixed_slot_mass {I Cut : Type*} [DecidableEq I] [DecidableEq
   refine sum.trans_eq ?_
   unfold ForcingSeedRate.value mixedActiveSeedRate
   push_cast
-  apply congrArg (· * _)
-  apply congrArg (_ * ·)
-  apply congrArg (h ^ ·)
+  refine congrArg (· * _) (congrArg (HMul.hMul _) (congrArg (HPow.hPow h) ?_))
   ring
 
 /-- Adding the actual mean and dropping the zero-germ exterior yields
