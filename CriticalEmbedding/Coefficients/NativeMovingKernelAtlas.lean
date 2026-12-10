@@ -358,8 +358,8 @@ theorem moving_atlas_of_elected_field (ord : lo≤hi) (hn : 2≤n)
     let undo (x : ChartSpace) := ((trivializationAt SF (fun x : M => Old x) b.val.2).symmL ℝ (foot x).1.1).comp
       I₀.symm.toContinuousLinearMap
     let centerHeld (x : ChartSpace) := H₀.toContinuousLinearMap.comp ((Held ord (foot x)).comp (undo x))
-    let «D»₀ (i : c) := (centerHeld i.val.val.2).ker
-    let op (i : c) (p : Raw×ChartSpace) : «D»₀ i →L[ℝ] Nrm (foot i.val.val.2).1.1 :=
+    let «D₀» (i : c) := (centerHeld i.val.val.2).ker
+    let op (i : c) (p : Raw×ChartSpace) : «D₀» i →L[ℝ] Nrm (foot i.val.val.2).1.1 :=
       ∑ l : Label,(((Row (foot p.2) l).comp (undo p.2)).comp (J i p.2)).smulRight
         ((Nrm (foot i.val.val.2).1.1).orthogonalProjectionOnto
           (Ωat B radius ord p.1 (foot p.2).1 l (phaseZero l (angleRow z (foot p.2) l))))
@@ -368,7 +368,7 @@ theorem moving_atlas_of_elected_field (ord : lo≤hi) (hn : 2≤n)
       (supportedRankKernelGraph (op i i.val.val) (onto i) (op i p),fun l : Label =>
         (Nrm (foot i.val.val.2).1.1).orthogonalProjectionOnto
           (Ωat B radius ord p.1 (foot p.2).1 l (phaseOne l (angleRow z (foot p.2) l))))
-    have readEq (i : c) : Graph ord radius B foot i.val.val («D»₀ i) (op i) (onto i)=read i := by
+    have readEq (i : c) : Graph ord radius B foot i.val.val («D₀» i) (op i) (onto i)=read i := by
       funext p
       apply Prod.ext
       · rfl
@@ -376,7 +376,7 @@ theorem moving_atlas_of_elected_field (ord : lo≤hi) (hn : 2≤n)
         simp only [materialGraphRead,materialVelocity,Equiv.symm_apply_apply,read,angleRow,phaseOne] <;> rfl
     have make (i : c) : ∃ P : Patch ord radius B foot,P.source=patch i ∧ P.support=U i := by
       obtain ⟨opSmooth,hopen,hcenter,hpivot,hsmooth,hder,hker⟩ := regular i
-      refine ⟨{ domain := «D»₀ i,center := i.val.val,source := patch i,support := U i,
+      refine ⟨{ domain := «D₀» i,center := i.val.val,source := patch i,support := U i,
         mem_source := hcenter,open_source := hopen,open_support := (frames i).1,
         within_support := fun p hp => (hDU i hp).2,
         anchor := b.val.2,anchor_model := I₀,anchor_mem := fun _ hx => (hU i hx).2,
