@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeFundedSeedStarts
 import CriticalEmbedding.Coefficients.NativePreterminalGramElection
+import CriticalEmbedding.Endpoint.CompleteFramePrices
 
 /-! # The complete reader after the paid ordinary and pulse history
 
