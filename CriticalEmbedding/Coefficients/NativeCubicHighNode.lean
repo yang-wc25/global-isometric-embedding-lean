@@ -119,7 +119,7 @@ theorem original_high_node_on_common_frame {n k t a : ℕ}
   have good : u∉bad j := hS j u us une
   have scaled : finrank ℝ (rightAt W C u)=finrank ℝ (rightAt W C (x:X)) :=
     congrArg (fun J : Submodule ℝ X => finrank ℝ J) (original_right_at_scale W C (x:X) _ (inv_ne_zero live))
-  have high : 96≤finrank ℝ (rightAt W C u) := scaled.symm ▸ rank
+  have high : 96≤finrank ℝ (rightAt W C u) := le_trans rank (le_of_eq scaled.symm)
   exact ⟨T,S,j,u,hT,hTinj,hTdim.trans (by simp [V]),sub,hs,us,hu,strict _ (sub us) une,high,
     Classical.byContradiction (fun h => good ⟨hu,high,h⟩)⟩
 
@@ -178,7 +178,7 @@ theorem original_signed_sheet_of_two_incidence_covers {n a : ℕ}
   obtain ⟨n96,room⟩ := signedHighNodeThreshold96_spec topology
   obtain ⟨T,S,j,u,both,_,dk,inD,_,us,normed,positive,rank,onP⟩ :=
     original_high_node_on_common_frame W C hn dimW dimE hC n96 le_rfl room P τ sign definite high
-      (hn.symm ▸ cost) ready aeReady
+      (le_trans cost (le_of_eq hn.symm)) ready aeReady
   have une : u≠0 := fun eq => by rw [eq,map_zero] at normed; exact zero_ne_one normed
   have full := both.1 u (inD us) une onP
   obtain ⟨Q,dim,an,projective,registered⟩ := original_plane_signed_projective_sheet W C (square.trans hn.symm)
