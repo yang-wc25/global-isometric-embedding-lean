@@ -156,20 +156,11 @@ theorem original_polar_ext (j : «S» ≃ₗ[ℝ] SymmetricSquare Model) {c x : 
     (hx : x∈(extChartAt IM c).source) {Q R : Old x}
     (same : ∀ u : StrongDual ℝ (TangentSpace IM x),originalPolarRow x u u Q=originalPolarRow x u u R) :
     Q=R := by
-  let E := originalChartTensorEquiv j hx
-  let A : «S» →L[ℝ] ℝ := 0
-  let t : A.ker := ⟨E (Q-R),by simp [A]⟩
-  by_contra different
-  have nonzero : t≠0 := by
-    intro h
-    have hz : E (Q-R)=0 := congrArg Subtype.val h
-    exact different (sub_eq_zero.mp (E.injective (hz.trans E.map_zero.symm)))
-  apply physicalStressQuadratic_ne_zero j A nonzero
+  apply (Stress.referenceNormalSprayStressQuadratic_spec (I := IM) (M := M) x).1
   apply DFunLike.ext
   intro u
-  change mixedStressCovector j u u (E (Q-R))=0
-  rw [originalChartTensorEquiv_mixed j hx,map_sub,sub_eq_zero]
-  apply same
+  exact (HeldPencil.bilinear_diagonal (Stress.referenceNormalSprayStressQuadratic IM M x) Q u).symm.trans
+    ((same u).trans (HeldPencil.bilinear_diagonal (Stress.referenceNormalSprayStressQuadratic IM M x) R u))
 
 /-- Cross-chart comparison for the very same elected full operator.
 The stress equivalence sends the actual Schur left vectors to the

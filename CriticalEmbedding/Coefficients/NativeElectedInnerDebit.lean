@@ -133,11 +133,11 @@ theorem reference_inner_debit_prices (metric : Reference.Draft.Metric n M)
   exact ⟨smooth,H.amplitude_family metric smooth⟩
 
 variable (ord : lo≤hi) (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
-  (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord
+  (spray : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord
     (fun (i : OldLine n) (y : M×ℝ) => r i (Prod.fst y)) B)
   (q : Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n) (pulse : M → Icc (0:ℝ) 1)
 
-local notation "T₀" => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord radii B spray q pulse
+local notation "T₀" => SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord radii B spray q pulse
 
 theorem electedInnerDebit_mean (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn) :
     (T₀).RowSeparation H₀ ∧ (T₀).install H₀=H₀ ∧
@@ -145,7 +145,7 @@ theorem electedInnerDebit_mean (hn : 100≤n) (hz : z.normalized (fundedTorusAxi
   have sep : (T₀).RowSeparation H₀ := elected_integer_row_separation hn z hz T₀ H₀
     upperSiteLabel d (fundedReceiver «D».name) C (restoredMasterCode z «D».name (fundedReceiver «D».name) (rowCode code))
   have outer : (T₀).install outer₀=outer₀ :=
-    electedSlowDebit_closed «D» raw z m ρ sf θ d ds ε δ C code seed ord radii B spray
+    SliceCoordinates.electedSlowDebit_closed «D» raw z m ρ sf θ d ds ε δ C code seed ord radii B spray
       ratios rp rt strength (fun _ => 1) energy₀ q pulse
   have installed : (T₀).install H₀=H₀ :=
     congrArg (fun H : SlowDebit.FourPartData (Fin «D».beforePulse) (OldLabel n) (Fin («D».beforePulse+1))

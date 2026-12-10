@@ -79,17 +79,17 @@ section Compression
 
 variable {lo hi : ℝ} (width : lo<hi) (r : OldLine n → M×ℝ → ℝ)
   (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
-  (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) width.le r B)
+  (spray : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) width.le r B)
   (q : Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n) (pulse : M → Icc lo hi)
 
 local notation "unitTime" => (fun x : M => physicalPulseCoordinate width (pulse x))
-local notation "column" => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code width.le r B spray q unitTime
+local notation "column" => SliceCoordinates.electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code width.le r B spray q unitTime
 
 private theorem recoverElectedNormalColumn
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
     (N : Submodule ℝ V) (A : FourEnergy →L[ℝ] V) (C : FourEnergy →L[ℝ] N)
     (h : ∀ t, A t = (C t : V)) :
-    N.orthogonalProjectionOnto.comp (energyColumnOperator (columnCoordinates A)) = C := by
+    N.orthogonalProjectionOnto.comp (energyColumnOperator (SliceCoordinates.columnCoordinates A)) = C := by
   rw [operator_coordinates]
   apply ContinuousLinearMap.ext
   intro t
@@ -108,18 +108,18 @@ theorem electedSlice_compression (x : M) (angle : Fin (n/20) → Real.Angle) :
   intro mark G R
   let y : M×Icc (0:ℝ) 1 := (x,unitTime x)
   have time : spraySlow width.le y=(x,pulse x) := Prod.ext rfl (sprayPulse_physicalPulseCoordinate width _)
-  let A (l : OldLine n) := materialSpray (f := f) r B q (x,pulse x) ((sprayLabel n).symm l)
+  let A (l : OldLine n) := materialSpray (f := f) r B q (x,pulse x) ((SliceCoordinates.sprayLabel n).symm l)
   have agrees (l : OldLine n) (t : FourEnergy) : A l t=(column l x t : ReferenceAmbient n) := by
     dsimp only [A]
     rw [← time, materialSpray_pullback] <;> rfl
   have fixed (l : OldLine n) : (Nrm x).orthogonalProjectionOnto.comp
-      (energyColumnOperator (columnCoordinates (A l)))=column l x :=
+      (energyColumnOperator (SliceCoordinates.columnCoordinates (A l)))=column l x :=
     recoverElectedNormalColumn (Nrm x) (A l) (column l x) (agrees l)
   apply LinearMap.ext
   intro t
   change originalFourierResidual (I := IM) «D» raw z sf ds x (fun l => (column l x).toLinearMap) angle t.val =
     originalFourierResidual (I := IM) «D» raw z sf ds x (fun l => ((Nrm x).orthogonalProjectionOnto.comp
-      (energyColumnOperator (columnCoordinates (A l)))).toLinearMap) angle t.val
+      (energyColumnOperator (SliceCoordinates.columnCoordinates (A l)))).toLinearMap) angle t.val
   simp only [fixed]
 
 end Compression
@@ -186,11 +186,11 @@ local notation "Arr" => FourColumnFamily n Amb
 
 variable (Radii : OldLine n → M → ℝ) (baseField : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
 local notation "materialRad" => (fun (i : OldLine n) (v : M×ℝ) => Radii i (Prod.fst v))
-variable (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun i (v : M×ℝ) => Radii i (Prod.fst v)) baseField)
+variable (spray : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun i (v : M×ℝ) => Radii i (Prod.fst v)) baseField)
   (parameter : Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)
   (ord : Fin «D».beforePulse → ℝ) (pulseRatio terminalRatio : ℝ)
 local notation "rot₀" => materialRawDecode (n := n) parameter
-local notation "electedField" => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code
+local notation "electedField" => SliceCoordinates.electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code
   ord₄ materialRad baseField spray rot₀ time₁
 local notation "chartFourier" «π» => electedChartFourier «D» raw z m ρ sf θ d ds ε δ C code seed
   ord₄ materialRad baseField spray rot₀ time₁ «π»

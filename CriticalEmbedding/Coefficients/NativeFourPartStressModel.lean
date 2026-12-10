@@ -232,10 +232,10 @@ local notation "Arr" => FourColumnFamily n Amb
 
 variable (Radii : OldLine n → M → ℝ) (baseField : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
 local notation "materialRad" => (fun (i : OldLine n) (v : M×ℝ) => Radii i (Prod.fst v))
-variable (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun i (v : M×ℝ) => Radii i (Prod.fst v)) baseField)
+variable (spray : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun i (v : M×ℝ) => Radii i (Prod.fst v)) baseField)
   (rotation : Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)
   (ord : Fin «D».beforePulse → ℝ) (pulseRatio terminalRatio : ℝ)
-local notation "electedField" => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code
+local notation "electedField" => SliceCoordinates.electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code
   ord₄ materialRad baseField spray rotation time₁
 local notation "chartFourier" chartPoint:max => electedChartFourier «D» raw z m ρ sf θ d ds ε δ C code seed
   ord₄ materialRad baseField spray rotation time₁ chartPoint
