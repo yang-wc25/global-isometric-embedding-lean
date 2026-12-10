@@ -247,13 +247,14 @@ theorem gaussian_sum_jet (N : ℕ) {t : ℝ} (ht : |t| ≤ 1) (d : ℝ) (hd : d 
 
 section Placement
 variable {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [Fintype «ι»]
-variable (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (s : «ι») (center : X) (ξ : StrongDual ℝ X) (d : Pos)
-    (fits : primaryCutoffBody A.cutoff center d ⊆ (site.chart s).target)
-    (inside : (site.chart s).symm '' primaryCutoffBody A.cutoff center d ⊆ site.window s)
 
 /-- Make the law-indexed Gaussian mark from that finite menu. This
 installs the very two chirped sums whose derivatives are purchased. -/
-def material (p : P) (t : ℝ) : FixedGaussianMaterial site where
+def material
+    (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (s : «ι») (center : E n) (ξ : StrongDual ℝ (E n)) (d : {r : ℝ // 0 < r})
+    (fits : primaryCutoffBody A.cutoff center d ⊆ (site.chart s).target)
+    (inside : (site.chart s).symm '' primaryCutoffBody A.cutoff center d ⊆ site.window s)
+    (p : P) (t : ℝ) : FixedGaussianMaterial site where
   source := s
   center := center
   width := d
@@ -271,9 +272,13 @@ def material (p : P) (t : ℝ) : FixedGaussianMaterial site where
 /-- The three primitive rows of the fixed moment velocity theorem are
 all outputs of the menu. The normalized image of the native cutoff
 body lies inside its original compact normalized support. -/
-theorem material_profile (N : ℕ) (p : P) (hp : p ∈ A.parameters) (hd : (d:ℝ) ∈ A.kernelWidth)
+theorem material_profile
+    (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (s : «ι») (center : E n) (ξ : StrongDual ℝ (E n)) (d : {r : ℝ // 0 < r})
+    (fits : primaryCutoffBody A.cutoff center d ⊆ (site.chart s).target)
+    (inside : (site.chart s).symm '' primaryCutoffBody A.cutoff center d ⊆ site.window s)
+    (N : ℕ) (p : P) (hp : p ∈ A.parameters) (hd : (d:ℝ) ∈ A.kernelWidth)
     (t : ℝ) (ht : |t| ≤ 1) :
-    let B := A.material site s center ξ d fits inside p t
+    let B : FixedGaussianMaterial site := A.material site s center ξ d fits inside p t
     let Z := GaussianPrimary.offset B.center B.width '' B.body
     ForcingJet N oneWidth univ Z B.cutoff (A.cutoffPrice N) ∧
       ForcingJet N oneWidth univ Z (fun y ↦ GaussianPrimary.envelope y • B.cosine y) (A.gaussianSumPrice N) ∧
@@ -290,7 +295,7 @@ position germs. This form uses C's unscaled terms. Its common price
 is fixed by the menu before d and b are known. -/
 def sampled_original_material (N : ℕ) (p : P) (hp : p ∈ A.parameters) (hd : (d:ℝ) ∈ A.kernelWidth)
     (b : Pos) (band : (d:ℝ) ≤ b) (small : (b:ℝ) ≤ 1) :
-    let B := A.material site s center ξ d fits inside p (d:ℝ)
+    let B : FixedGaussianMaterial site := A.material site s center ξ d fits inside p (d:ℝ)
     SampledGaussianMaterial B.chart B.body (B.onManifold B.nativeReal) (B.onManifold B.nativeImag)
       (B.extension.phase ∘ (B.chart.symm : X → M)) ((d:ℝ)^2) N := by
   intro B
@@ -314,7 +319,7 @@ band d≤b. No bound on an arbitrary family depending singularly on b
 is inferred from smoothness at each positive b. -/
 def sampled_buffer_material (N : ℕ) (p : P) (hp : p ∈ A.parameters) (hd : (d:ℝ) ∈ A.kernelWidth)
     (b : Pos) (band : (d:ℝ) ≤ b) :
-    let B := A.material site s center ξ d fits inside p ((d:ℝ)/b)
+    let B : FixedGaussianMaterial site := A.material site s center ξ d fits inside p ((d:ℝ)/b)
     SampledGaussianMaterial B.chart B.body (B.onManifold B.nativeReal) (B.onManifold B.nativeImag)
       (B.extension.phase ∘ (B.chart.symm : X → M)) ((d:ℝ)^2) N := by
   intro B
@@ -363,7 +368,7 @@ open MeasureTheory
 variable {M «ι» Θ V : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
     [T2Space M] [Fintype «ι»] [MeasurableSpace Θ] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] {μ : Measure Θ} {moment : Θ → V} {labels : ℕ}
-variable (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (source : Θ → «ι») (center : Θ → X) (ξ : Θ → StrongDual ℝ X) (spatial : Θ → Pos)
+variable (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (source : Θ → «ι») (center : Θ → E n) (ξ : Θ → StrongDual ℝ (E n)) (spatial : Θ → {r : ℝ // 0 < r})
     (target : ∀ θ, primaryCutoffBody A.cutoff (center θ) (spatial θ) ⊆ (site.chart (source θ)).target)
     (window : ∀ θ, (site.chart (source θ)).symm '' primaryCutoffBody A.cutoff (center θ) (spatial θ)
       ⊆ site.window (source θ))
@@ -378,13 +383,14 @@ local notation "Lₚ" => site.withMaterialPhases Φₚ λₚ
 local notation "cellsₚ" => fixedLabelCells labels
 local notation "Gₚ" => ((FixedGaussianMaterial.family Dₚ).select R.node)
 variable {m depth : ℕ} {K fee : ℝ}
-variable (cost : SampledPrimaryCosts cellsₚ R.indexMass id Gₚ waveₚ Lₚ m depth K fee)
 
 /-- The fixed-rule stage window from the joint coefficient menu.
 The only bounds read at a selected node concern its original
 coordinates, its spatial band, and its affine frequency. Neither
 normalized profile jets nor completed velocity prices are supplied. -/
-theorem fixedMomentWindow (order k : ℕ) (grade : k ≤ order)
+theorem fixedMomentWindow
+    (cost : SampledPrimaryCosts cellsₚ R.indexMass id Gₚ waveₚ Lₚ m depth K fee)
+    (order k : ℕ) (grade : k ≤ order)
     (a β η : ℝ) (ha : 0 ≤ a) (hβ : 0 ≤ β) (hη : 0 ≤ η)
     (x : Fin labels → ℝ) (radii : ∀ i, ((spatial (R.node i)):ℝ) = Real.sqrt (site.amplitude^(x i)))
     (kinds : ∀ i, x i = a ∨ x i = a+2*β) (y : ℝ) (kind : y = a ∨ y = a+2*β)
