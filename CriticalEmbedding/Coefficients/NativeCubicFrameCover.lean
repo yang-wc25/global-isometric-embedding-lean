@@ -141,10 +141,10 @@ private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
 
 
 local notation "Axes" P:arg p:arg U:arg => MarkedMaterialCubicAxes p U ChartSpace (Velocities P)
-local notation "«D»₄" => (n-1-96*96)
+local notation "D₄" => (n-1-96*96)
 local notation "Directions" => (Fin 4 → RealRowCoordinates Cov)
 local notation "RawDim" => Module.finrank ℝ Raw
-local notation "Fee" k:arg => (k<RawDim+4*«D»₄)
+local notation "Fee" k:arg => (k<RawDim+4*D₄)
 
 local notation "RegSpace" P:arg s:arg => Submodule.span ℝ (Set.range (MaterialKernelPatch.cubicBeta P s))
 local notation "RightAxes" piv:arg => AmbientRightFrameAxes piv 96
@@ -271,7 +271,7 @@ end Patch
 section Elected
 
 local notation "Directions" => (Fin 4 → RealRowCoordinates Cov)
-local notation "«D»₄" => (n-1-96*96)
+local notation "D₄" => (n-1-96*96)
 local notation "RawDim" => Module.finrank ℝ Raw
 local notation "Ωold" => materialSpray (f := f)
 local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
@@ -302,15 +302,15 @@ theorem elect_material_four_frame_fiber {F : Type*} [Countable F]
         (∀ j,IsOpen (U j) ∧ ContMDiffOn 𝓘(ℝ,ChartSpace) MarkModel ∞ (μ j) (U j)) ∧
         (∀ k : Marks,∃ j : ↥centers,∃ x∈U j,∃ l : L j,sprayMark ord (μ j x)=k ∧
           (q,x)∈(charts j l).rawSource) ∧
-        ∀ (T : Set (Fin 4 → RealChartSpace «D»₄)) (φ : (Fin 4 → RealChartSpace «D»₄) → Directions)
-          (x : Fin 4 → RealChartSpace «D»₄),IsOpen T → x∈T → ContDiffAt ℝ ∞ φ x →
+        ∀ (T : Set (Fin 4 → RealChartSpace D₄)) (φ : (Fin 4 → RealChartSpace D₄) → Directions)
+          (x : Fin 4 → RealChartSpace D₄),IsOpen T → x∈T → ContDiffAt ℝ ∞ φ x →
           Injective (fderiv ℝ φ x) → ∃ w∈T,∀ j l e,(q,φ w)∉(charts j l).ambientFailures b (piv e) univ imm := by
   obtain ⟨a,ha,physical,centers,U,μ,chartSmooth,_,represented,patches⟩ := atlas
   choose L count charts source using patches
   letI : ∀ j,Countable (L j) := count
   let Index := (j : ↥centers) × (L j × F)
   let S := fun i : Index => (charts i.1 i.2.1).ambientFailures b (piv i.2.2) univ imm
-  have covers (i : Index) : smoothImagesIn (S i) univ (fun k => k<RawDim+4*«D»₄) :=
+  have covers (i : Index) : smoothImagesIn (S i) univ (fun k => k<RawDim+4*D₄) :=
     (charts i.1 i.2.1).all_original_frame_charts b g tail imm hf hflag hsite hκ geom floor
       numeric sw K O η installed (piv i.2.2) pick
   have fibers := ae_direction_outside_union S covers
