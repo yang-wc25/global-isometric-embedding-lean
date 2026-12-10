@@ -127,46 +127,6 @@ local notation "basis" => EuclideanSpace.basisFun (Fin q) ℝ
 
 section Material
 
-private theorem affine_pull_first {r : Installation.TerminalMetricBudget.Scale} {O S : Set X} {B : ℝ} {P : X→Y}
-    (w : Win) (opened : IsOpen O) (sub : MapsTo w.point S O)
-    (paid : JetBudget 1 r O (w.point '' S) P B) (ratio : w.t=(w.scale:ℝ)/(r:ℝ))
-    {y : X} (hy : y∈S) :
-    DifferentiableAt ℝ (P ∘ w.point) y ∧ ‖fderiv ℝ (P ∘ w.point) y‖≤w.t*B := by
-  have atP := (paid.1.contDiffAt (opened.mem_nhds (sub hy))).differentiableAt_one
-  have pt : HasFDerivAt w.point ((w.scale:ℝ) • ContinuousLinearMap.id ℝ X) y :=
-    ((hasFDerivAt_id y).const_smul (w.scale:ℝ)).const_add w.center
-  have comp := atP.hasFDerivAt.comp y pt
-  have exactD : fderiv ℝ (P ∘ w.point) y = (w.scale:ℝ) • fderiv ℝ P (w.point y) := by
-    rw [comp.fderiv]
-    ext v : 1
-    simp
-  have mat : (r:ℝ)*‖fderiv ℝ P (w.point y)‖≤B := by
-    simpa only [pow_one,norm_iteratedFDeriv_one] using paid.2.2 1 le_rfl (w.point y) ⟨y,hy,rfl⟩
-  have nonneg : 0≤w.t := by rw [ratio]; exact div_nonneg w.scale.property.le r.property.le
-  refine ⟨comp.differentiableAt,?_⟩
-  rw [exactD,norm_smul,Real.norm_eq_abs,abs_of_pos w.scale.property]
-  calc
-    _ = w.t*((r:ℝ)*‖fderiv ℝ P (w.point y)‖) := by rw [ratio]; field_simp [r.property.ne']
-    _ ≤ w.t*B := mul_le_mul_of_nonneg_left mat nonneg
-
-private theorem gain_material_price {r : Installation.TerminalMetricBudget.Scale} {O S : Set X} (opened : IsOpen O) (inside : S⊆O)
-    {C B : ℝ} (large : 1≤C) {cut : X→ℝ} (paid : JetBudget 1 r O S cut B) :
-    JetBudget 1 r O S (fun y => 1-cut y+cut y/C) (1+B) := by
-  have one : JetBudget 1 r O S (fun _ : X => (1:ℝ)) 1 := by
-    refine ⟨contDiffOn_const,zero_le_one,?_⟩
-    intro l hl x hx
-    interval_cases l <;> simp [norm_iteratedFDeriv_zero,norm_iteratedFDeriv_one]
-  have cp := zero_lt_one.trans_le large
-  have invbound : C⁻¹≤1 := (inv_le_one₀ cp).2 large
-  have coeff : |C⁻¹-1|≤1 := by rw [abs_of_nonpos (by linarith)]; linarith [inv_pos.mpr cp]
-  have eq : (fun y => 1-cut y+cut y/C)=(fun _ : X => (1:ℝ))+(C⁻¹-1) • cut := by
-    funext y
-    simp only [Pi.add_apply,Pi.smul_apply,smul_eq_mul,div_eq_mul_inv]
-    ring
-  rw [eq]
-  exact (JetBudget.add opened inside one (JetBudget.const_smul opened inside _ paid)).le
-    (add_le_add_left (mul_le_of_le_one_left paid.2.1 coeff) _)
-
 variable {M Rest : Type*} {m k : ℕ} [Fintype Rest] [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
   [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M]
 
@@ -196,18 +156,10 @@ theorem funded_recipe_old_columns (w : Win) (names : Fin q≃Fin m⊕(Unit⊕Res
     | .inl j => fun x => 1-χ j (e.symm x)+χ j (e.symm x)/w.C
     | .inr _ => fun _ => 1
   have sub : MapsTo w.point w.observations U := fun _ h => mapped (observed h)
-  have obs : w.point '' w.observations ⊆ U := by rintro z ⟨x,hx,rfl⟩; exact sub hx
-  have gPrice : JetBudget 1 r U (w.point '' w.observations) gain (1+cut) := by
-    rcases tag : names i with j|j
-    · simpa only [gain,tag,Function.comp_apply] using gain_material_price ho obs large (cuts j)
-    · refine ⟨?_,by linarith,?_⟩
-      · simp only [gain,tag]; exact contDiffOn_const
-      · intro l hl x hx
-        interval_cases l <;> simp [gain,tag,norm_iteratedFDeriv_zero,norm_iteratedFDeriv_one,cutNN]
   let mat := fun x => gain x • axis x
-  have full : JetBudget 1 r U (w.point '' w.observations) mat (2*(1+cut)*axes) := by
-    simpa only [mat,pow_one] using JetBudget.smul ho obs gPrice (raw i)
-  have pull := affine_pull_first w ho sub full ratio hy
+  have pull : DifferentiableAt ℝ (mat ∘ w.point) y ∧ ‖fderiv ℝ (mat ∘ w.point) y‖ ≤ 1 :=
+    funded_material_column_price w (names i) axis (fun j => χ j ∘ e.symm)
+      ratio large ho sub cutNN (raw i) cuts small y hy
   have eq : EqOn (gainedOldColumn frame w.C i) (mat ∘ w.point) w.domain := by
     intro x hx
     have col : frame.frame x (basis i)=axis (w.point x) :=
@@ -223,7 +175,7 @@ theorem funded_recipe_old_columns (w : Win) (names : Fin q≃Fin m⊕(Unit⊕Res
   have germ := eq.eventuallyEq_of_mem (op.mem_nhds (observed hy))
   refine ⟨pull.1.congr_of_eventuallyEq germ,?_⟩
   rw [germ.fderiv_eq]
-  exact pull.2.trans small
+  exact pull.2
 
 end Material
 
