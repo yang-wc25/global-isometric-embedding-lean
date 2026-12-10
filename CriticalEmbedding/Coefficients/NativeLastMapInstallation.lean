@@ -221,6 +221,15 @@ local notation "funded" i:arg y:arg start:arg => workAt i (prepared i y start) (
 local notation "Pheight" => criticalHeightReadout n h₇
 local notation "heightSequence" => nativeInstalledHistory (n:=n) innerData paid physical width α pulseWidth αp Fout
 
+section InstalledMetric
+/-- The operator norms in the material histories use the prescribed fiber metric.
+On Euclidean targets this is the standard tangent metric of the vector space. -/
+private local instance (priority := 2100) lastMapRiemannianTangentNorm
+    {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+    [h : Bundle.RiemannianBundle (TangentSpace (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) : M → Type _)] (x : M) :
+    NormedAddCommGroup (TangentSpace (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) x) :=
+  (h.g.toCore x).toNormedAddCommGroupOfTopology (h.g.continuousAt x) (h.g.isVonNBounded x)
+
 /-- The projected height, all consecutive increments and the installed
 length refer to the original map entering the metric correction. The
 geometric clause specializes the given distance to that of the original
@@ -232,6 +241,8 @@ def OriginalInstalledHeight : Prop :=
   (letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
    let d₀ := fun x y : M => (riemannianEDist IM x y).toReal
    dist=d₀ → Reference.Draft.heightMargins (Pheight ∘ Fout) d₀ (cb/2) (db/2) ∧ Topology.IsClosedEmbedding Fout)
+
+end InstalledMetric
 
 local notation "PositionPrice" i:arg init:arg hist:arg bill:arg =>
   ElectedTerminalDisplacementAt («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
@@ -315,13 +326,12 @@ theorem funded_last_map_height (t : Fin (bCount+1) → ℝ) (base : Installation
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (J:=J) (charge:=charge)
       (fund:=fund) (cap:=cap) (τ:=τ) i y hy (start i y) (hist i) lead tail Kterm
       (prices i) (receiptCost i) refSmooth refImm regular ranged hs solve (good i y).1 (good i y).2
-  have installedReg := original_funded_terminal_map_smooth (hh:=hh) (place:=place) (seed:=seed) (q:=q) (spray:=spray)
+  have smooth : ContMDiff IM 𝓘(ℝ,Target) ∞ Fout := (original_funded_terminal_map_smooth.{_, _, 0} (hh:=hh) (place:=place) (seed:=seed) (q:=q) (spray:=spray)
     (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
     (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas)
     refSmooth refImm regular ranged hsf hds hd hs solve μpos unit U.patch U.patch_open U.observes U.patch_target
     (fun _ _ => charge) (fun i => (start i 0).mainPrices) (fun i => (start i 0).tangentPrices)
-    (fun i => (hist i).columnPositive)
-  have smooth := installedReg.2.2.2.1
+    (fun i => (hist i).columnPositive)).2.2.2.1
   have prefixReg := original_prefix_smooth_immersions (hh:=hh) (place:=place) width pulseWidth doors
     refSmooth refImm regular ranged hs solve
   have pos (x : M) : ‖(Fout-pre) x‖≤(terminalWidth:ℝ)*αt*Kterm := by
