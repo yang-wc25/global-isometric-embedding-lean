@@ -1,7 +1,8 @@
 import CriticalEmbedding.Coefficients.NativeCriticalHistoryTransport
 import CriticalEmbedding.Coefficients.OriginalPulsePacketElection
 import CriticalEmbedding.Reference.CriticalSeed
-import CriticalEmbedding.Endpoint.NativePaymentValidity
+import CriticalEmbedding.Coefficients.Continuation.PreselectedSiteCutoffs
+import CriticalEmbedding.Coefficients.PhysicalDonorStrength
 
 /-! The elected held inventory has exactly the number of coordinates of
 the reserved height. Its measured axes and its spare lie in the normal
@@ -11,7 +12,9 @@ normal they exhaust that normal at each material point. -/
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open Function Set Manifold Topology Bundle GlobalEmbedding.Paper CriticalEmbedding.Reference
-  NativeStress Installation Installation.FiniteInstallationFamily Stress Endpoint
+  NativeStress Installation Installation.FiniteInstallationFamily Stress
+  Incidence Incidence.OldRows Incidence.FundedInventory Incidence.MasterGroup Incidence.PhysicalRegister
+  Incidence.SharpBaseline Incidence.DetectorElection Incidence.FundedBaseline Continuation
   DenseFundedCharacters DenseRewrittenFunding Incidence.FundedGraph
 open scoped ContDiff Topology InnerProductSpace Classical BigOperators
 
@@ -200,6 +203,10 @@ theorem criticalNormalSplit_read (h₇ : 7≤n) (x : M) (v : Paid) (w : sourceNo
   rw [cast_read]
   rfl
 
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
+
+-- The inner recipe below is unfolded at the original packet: only its
+-- ordinary amplitude changes, leaving the four other fields untouched.
 /-- The original pulse recipe uses the same elected raw, integer, two
 banks and selector. Every measured axis and the spare are the vertical
 part of the full normal equivalence, and its four weak inputs are the
@@ -209,9 +216,11 @@ theorem inventory_pulse_columns {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M
     (ρ : Incidence.FundedGraph.OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
     (ds σ : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε strength : ℝ)
     (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb) (fields : ReferencePulseFields (f := f) weight weak) :
-    let data := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
-    let member : ∀ i x,data.weight i x≠0 → weak i x∈sourceNormal x := fun i x _ => fields.2.2.2.1 i x
-    let cols := actualGraphColumns data f f height₀ s inj (same_horizontal_door (n := n) f) weak member
+    let data : Recipe M «D».beforePulse 4 := { (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) with
+      amplitude := fun i => physicalDonorWeight σ (upperSiteLabel (p := «D».beforePulse+1)
+        (d := siteColorBound (oldDegree n))) strength i.castSucc }
+    let member : ∀ i x,Recipe.weight data i x≠0 → weak i x∈sourceNormal x := fun i x _ => fields.2.2.2.1 i x
+    let cols : InitialColumns M ((2*n-1)+(«D».beforePulse+1)) «D».beforePulse 4 := actualGraphColumns data f f height₀ s inj (same_horizontal_door (n := n) f) weak member
     cols.Valid (n := n) data P₀ ∧
       (∀ i x, Fin.lastCases cols.spare cols.measured i x =
         ((inventoryNormalSplit «D» f height s hf hh inj x
@@ -244,18 +253,26 @@ theorem exists_inventory_inner_program (raw : «D».Inputs → M → ℝ)
       (∀ J : Finset (RetainedSite n («D».beforePulse+1)),
         (⋂ j∈J,tsupport (σ j))=∅ ↔ (⋂ j∈J,tsupport (d j))=∅) ∧
       ∀ (Nmin : Fin 2 → ℕ) (z : NativeInteger n pos Nmin) (m : MasterChoices n) (ε strength : ℝ),
-        let data := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
-        let member : ∀ i x,data.weight i x≠0 → weak i x∈sourceNormal x := fun i x _ => fields.2.2.2.1 i x
-        let cols := actualGraphColumns data f f height₀ s inj (same_horizontal_door (n := n) f) weak member
+        let data : Recipe M «D».beforePulse 4 := { (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) with
+          amplitude := fun i => physicalDonorWeight σ (upperSiteLabel (p := «D».beforePulse+1)
+            (d := siteColorBound (oldDegree n))) strength i.castSucc }
+        let member : ∀ i x,Recipe.weight data i x≠0 → weak i x∈sourceNormal x := fun i x _ => fields.2.2.2.1 i x
+        let cols : InitialColumns M ((2*n-1)+(«D».beforePulse+1)) «D».beforePulse 4 := actualGraphColumns data f f height₀ s inj (same_horizontal_door (n := n) f) weak member
         cols.Valid (n := n) data P₀ ∧
         (∀ i x,Fin.lastCases cols.spare cols.measured i x=
           ((inventoryNormalSplit «D» f height s hf hh inj x
             (WithLp.toLp 2 ((EuclideanSpace.basisFun (Fin («D».beforePulse+1)) ℝ) i,0)) : targetNormal x) : Graph)) ∧
         ∀ j x,cols.weak j x=((inventoryNormalSplit «D» f height s hf hh inj x
           (WithLp.toLp 2 (0,activeWeak data f weak member j x)) : targetNormal x) : Graph) := by
-  obtain ⟨σ,smooth,inside,inc⟩ := exists_inner_strength_selectors «D» raw base ρ sf θ sw K O d ds η sites
-  exact ⟨σ,smooth,inside,inc,fun _ z m ε strength =>
+  obtain ⟨menu,_,reg,pick⟩ := existsPreselectedIncidenceSiteCutoffs
+    («D» := RetainedSite n («D».beforePulse+1)) (M := M) IM
+  obtain ⟨V,σ,hm,openV,_,plate,inc⟩ := pick (fun j => tsupport (d j))
+    (fun j => interior {x | ds j x = 1})
+    (fun j => ⟨(isClosed_tsupport _).isCompact,isOpen_interior,sites.layout.selector_plateau j⟩)
+  refine ⟨σ,fun j => ⟨(reg σ hm j).1,(reg σ hm j).2.1⟩,?_,inc,fun _ z m ε strength =>
     inventory_pulse_columns «D» f height s hf hh inj raw z m ρ θ ds σ ε strength weight weak fields⟩
+  intro j
+  exact ⟨(plate j).1,(plate j).2.1.trans (subset_closure.trans (openV j).2.2.1)⟩
 
 #print axioms inventory_graph_tensor
 #print axioms inventoryNormalSplit
