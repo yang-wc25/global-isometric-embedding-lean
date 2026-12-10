@@ -89,6 +89,7 @@ theorem native_invoice_global_entries (H : Debit) (z : NativeInteger n pos Nmin)
     let plan := nativeInvoicePlan (N:=N) «D» z choices raw pull ε pieces (terminalDebitChartData H pull)
     plan.scheme=nativeFundedScheme (N:=N) «D» H z choices ε ∧
       ∀ o c, plan.partition o c=nativeFundedPartition (N:=N) «D» H pieces o c ∘ pull := by
+  intro plan
   constructor
   · funext o c
     cases o with
@@ -134,13 +135,13 @@ theorem native_funded_partition_regular (H : Debit) (pieces : Group → Fin 2 �
         let j := primaryEquiv (count n) (b.2.2.1.val.2,b.2.2.2)
         change ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (fun x =>
           primaryPairPartition a.2.2.1.val.1 i j c (fun bank t copy => pieces (bank,.inr t) copy x))
-        by_cases lt : i<j
-        · simpa only [primaryPairPartition,dif_pos lt] using
-            smooth (a.2.2.1.val.1,.inr ⟨(i,j),lt⟩) c
+        by_cases lt : i < j
+        · simp only [primaryPairPartition, dif_pos lt]
+          exact smooth (a.2.2.1.val.1, .inr ⟨(i,j),lt⟩) c
         by_cases gt : j < i
-        · simpa only [primaryPairPartition,dif_neg lt,dif_pos gt] using
-            smooth (a.2.2.1.val.1,.inr ⟨(j,i),gt⟩) c
-        · simp only [primaryPairPartition,dif_neg lt,dif_neg gt]
+        · simp only [primaryPairPartition, dif_neg lt, dif_pos gt]
+          exact smooth (a.2.2.1.val.1, .inr ⟨(j,i),gt⟩) c
+        · simp only [primaryPairPartition, dif_neg lt, dif_neg gt]
           exact contMDiff_const
 
 /-- Direct consumer of the protected partitions selected before the
