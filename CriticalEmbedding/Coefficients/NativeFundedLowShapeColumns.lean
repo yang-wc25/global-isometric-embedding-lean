@@ -1,4 +1,4 @@
-import CriticalEmbedding.Convergence.PhysicalShapeRowInverse
+import CriticalEmbedding.Coefficients.NativeSmoothedMaterialRows
 import CriticalEmbedding.Endpoint.RealizedShapeHistory
 
 /-! The low comparison radius is fixed at two. The original column is
