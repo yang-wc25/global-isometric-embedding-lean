@@ -474,7 +474,9 @@ private theorem kernel_germ (ξ : X →L[ℝ] ℝ) {a b f g : X → V} (d : ℝ)
   simp only [kernel,realRow,imagRow,envelopeRow,ha.eq_of_nhds,hb.eq_of_nhds,
     ha.fderiv_eq (𝕜 := ℝ),hb.fderiv_eq (𝕜 := ℝ)]
 
-set_option maxHeartbeats 5200000 in
+private theorem slot_mul_congr (a : ℝ) {s t : ℝ} (h : s = t) : a * s = a * t := by
+  rw [h]
+
 theorem plateau_slot {θ : Ω} {p : ℝ × X} {r : ℝ} {y : X} (inside : ‖r • y‖ < 1) (u v : X) :
     (G.mark θ p).cutSlot G.cutoff G.coordinate G.grade G.multi r y u v =
       (G.mark θ p).cutSlot G.cutoff G.coordinate G.grade G.multi 0 y u v := by
@@ -486,7 +488,8 @@ theorem plateau_slot {θ : Ω} {p : ℝ × X} {r : ℝ} {y : X} (inside : ‖r �
     have e (t : ℝ) : c im t z = G.cutoff (t • z) • G.amplitude θ p im z :=
       congrFun (G.cut_amplitude θ p im t).symm z
     rw [e r, e 0, zero_smul, G.plateau _ good, G.plateau 0 (by simp)]
-  exact congrArg (fun z : ℝ ↦ (G.mark θ p).weight * z)
+  unfold PolynomialMark.cutSlot
+  exact slot_mul_congr (G.mark θ p).weight
     (kernel_germ (G.mark θ p).frequency (G.mark θ p).width y u v (eq false) (eq true))
 
 /-- At zero width the envelope-derivative terms vanish in both physical
@@ -561,7 +564,6 @@ theorem extended_smooth (y : X) (θ : Ω) :
     G.coordinate G.grade G.multi (fun _ ↦ 0) contDiff_const (nativeSlotBasis n j.1) (nativeSlotBasis n j.2)).comp
       (contDiff_id.prodMk contDiff_const)
 
-set_option maxHeartbeats 6000000 in
 theorem actual_slot {d : ℝ} (hd : d ∈ Ioc 0 P.cap) {x : X} (hx : x ∈ P.tube.centerWindow)
     (y u v : X) (θ : Ω) (hit : x+d • y ∈ (site.chart i).target) :
     let H := P.family d x
@@ -590,7 +592,11 @@ theorem actual_slot {d : ℝ} (hd : d ∈ Ioc 0 P.cap) {x : X} (hx : x ∈ P.tub
   rw [r.fderiv_eq (𝕜 := ℝ),b.fderiv_eq (𝕜 := ℝ)] at slots
   have pair := GaussianPrimary.actual_hermitian m.frequency (c false (ρ d)) (c true (ρ d)) hd.1.ne' x y u v
     ((cs false).differentiable (by simp) y) ((cs true).differentiable (by simp) y)
-  exact congrArg (fun a : ℝ ↦ m.weight*a) (slots.trans pair)
+  have read : «D».readGlobalMeanTensor (physicalHermitianMeanTensor (H.realPosition θ) (H.imagPosition θ)) z
+      («D».stress.symm (symmetricSquareProduct X u v)) =
+      kernel m.frequency (c false (ρ d)) (c true (ρ d)) d y u v := slots.trans pair
+  unfold PolynomialMark.cutSlot
+  exact CenteredGaussianMenu.slot_mul_congr m.weight read
 
 /-- For each fixed offset the entire physical tensor has the same
 positive-width germ as the jointly smooth Gaussian extension. No
