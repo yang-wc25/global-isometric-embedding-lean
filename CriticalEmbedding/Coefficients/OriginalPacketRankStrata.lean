@@ -2,6 +2,8 @@ import CriticalEmbedding.Coefficients.OriginalInstalledFrameRows
 import CriticalEmbedding.Coefficients.SlowCompressionPersistence
 import CriticalEmbedding.Coefficients.Continuation.FiniteOrderBounds
 import CriticalEmbedding.Coefficients.MovedAngularVariation
+import Mathlib.Analysis.Calculus.LineDeriv.Basic
+import Mathlib.Analysis.Calculus.Deriv.Prod
 
 /-! # Rank loss of the complete material packet
 
@@ -455,25 +457,11 @@ theorem originalPacketNormalEntries_submersive (a : Par) {«ι» η : Type*} [Fi
   have jac : DifferentiableAt ℝ F a :=
     (originalPacketNormalEntries_smooth «D» raw z seed m ρ sf θ d ds ε δ C code mark names e a k c).differentiable
       (by simp) a
-  have vz : (0 : ℝ) • v = (0 : Par) := by
-    funext i
-    apply ContinuousLinearMap.ext
-    intro y
-    apply PiLp.ext
-    intro j
-    change (0 : ℝ) * (v i y) j = 0
-    exact zero_mul _
-  have ray : HasDerivAt (fun s : ℝ => a+s•v) v 0 := by
-    rw [hasDerivAt_iff_hasFDerivAt, hasFDerivAt_iff_isLittleOTVS]
-    refine (Asymptotics.IsLittleOTVS.zero _ _).congr_left fun t => ?_
-    change (0 : Par) = (a + t • v) - (a + (0 : ℝ) • v) - (t - 0) • v
-    simp [vz]
-  have hj : HasFDerivAt F (fderiv ℝ F a) (a+(0:ℝ)•v) := by
-    simpa only [vz,add_zero] using jac.hasFDerivAt
-  have observation := hj.comp_hasDerivAt 0 ray
+  have observation := jac.hasFDerivAt.hasLineDerivAt v
+  change HasDerivAt (fun s : ℝ => F (a+s•v)) (fderiv ℝ F a v) 0 at observation
   funext ij
   let read := ((c.coord ij.2).comp (full a).range.mkQ).toContinuousLinearMap
-  have cell := (ContinuousLinearMap.proj (R := ℝ) ij).hasFDerivAt.comp_hasDerivAt 0 observation
+  have cell := (hasDerivAt_pi.mp observation) ij
   have material := read.hasFDerivAt.comp_hasDerivAt 0 (der (k ij.1))
   have same : fderiv ℝ F a v ij=read (L (k ij.1)) := cell.unique material
   rw [same]
