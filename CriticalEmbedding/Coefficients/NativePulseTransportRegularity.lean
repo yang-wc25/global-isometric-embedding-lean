@@ -21,7 +21,7 @@ local notation "V" => CriticalEmbedding.E N
 local notation "IV" => 𝓘(ℝ,V)
 local notation "IR" => 𝓘(ℝ,ℝ)
 
-variable (data : Recipe M m k) (cols : InitialColumns M N m k) (F : M → V)
+variable (data : Recipe M m k) (cols : InitialColumns M N m k) (F : M → CriticalEmbedding.E N)
   (st : State M N) (valid : cols.Valid (n := n) data F) (carry : Carries (n := n) F st)
   (rp : Scale)
 
@@ -39,7 +39,7 @@ theorem incoming_rotation_smooth
     (phase : ContMDiff IM IR ∞ data.pulsePhase) :
     ContMDiff IM IV ∞ unit ∧
       ContMDiff IM 𝓘(ℝ,V →L[ℝ] V) ∞ (fun x => PulseRotation.rotation (st.read cols.spare x) (unit x)) := by
-  have arg : ContMDiff IM (IM.prod IR) ∞ (fun x : M => (x,(rp:ℝ)⁻¹*data.pulsePhase x)) :=
+  have arg : ContMDiff IM (ModelWithCorners.prod IM IR) ∞ (fun x : M => (x,(rp:ℝ)⁻¹*data.pulsePhase x)) :=
     contMDiff_id.prodMk (contMDiff_const.mul phase)
   have hk : ContMDiff IM IV ∞ Kval :=
     (PulseWindowGlobalBudget.acceleration_smooth _ _ _ spare weight weighted).comp arg
@@ -47,18 +47,21 @@ theorem incoming_rotation_smooth
   have nz (x : M) : (pSpeed x).val ≠ 0 :=
     ((materialPulseInterval k).1.trans_le (pSpeed x).property.1).ne'
   have scalar : ContMDiff IM IR ∞ (fun x : M => (pSpeed x).val⁻¹) :=
-    fun x => (contDiffAt_inv (nz x)).comp_contMDiffAt (norm x)
+    fun x => (contDiffAt_inv ℝ (nz x)).comp_contMDiffAt
+      (f := fun y : M => (pSpeed y).val) (x := x) (norm x)
   have us : ContMDiff IM IV ∞ unit := scalar.smul hk
   refine ⟨us,?_⟩
   intro x
   let z : V × V := (st.read cols.spare x,unit x)
   have nonzero : 1+inner ℝ z.1 z.2 ≠ 0 := by
     have pos := (incomingPulseMark_interior data cols F st valid carry rp x).2
+    change 0 < 1 + inner ℝ (st.read cols.spare x) (Kval x) / ‖Kval x‖ at pos
     change 1+inner ℝ (st.read cols.spare x) (‖Kval x‖⁻¹ • Kval x) ≠ 0
     simpa only [real_inner_smul_right,div_eq_inv_mul] using pos.ne'
   have smooth : ContDiffAt ℝ ∞ (fun t : V × V => PulseRotation.rotation t.1 t.2) z :=
     PulseRotation.rotation_contDiffAt contDiffAt_fst contDiffAt_snd nonzero
-  exact smooth.comp_contMDiffAt ((spare x).prodMk_space (us x))
+  exact smooth.comp_contMDiffAt
+    (f := fun y : M => (st.read cols.spare y, unit y)) (x := x) ((spare x).prodMk_space (us x))
 
 variable (r : Fin m → Scale) (slope : Fin m → ℝ) (up : ℝ)
 local notation "run" => realize (n := n) data cols F r slope rp up
@@ -85,6 +88,7 @@ theorem post_pulse_smooth_readers (base : ContMDiff IM IV ∞ F)
   have here := realize_carries data cols F r slope rp up valid gap m
   have moved (i : Fin k) : ContMDiff IM IV ∞ (fun x => data.weight i x • prev.read (cols.weak i) x) := by
     have h := test (fun x => data.weight i x • cols.weak i x) (weak i)
+    change ContMDiff IM IV ∞ (fun x => prev.G x (data.weight i x • cols.weak i x)) at h
     simpa only [State.read,map_smul] using h
   have turn := (incoming_rotation_smooth data cols F prev valid here rp
     (test _ spare) weight moved pulsePhase).2
