@@ -28,11 +28,12 @@ local notation "Site" => MixedPhysicalSite κ ι n M
 local notation "Row" => κ →₀ ℤ
 local notation "Weight" => MixedPhysicalWeight κ n M
 local notation "Word" => MixedIntegerWord κ ι S F n q
+set_option quotPrecheck false
 set_option maxHeartbeats 1100000
 set_option synthInstance.maxHeartbeats 120000
 
 section Support
-variable (L : Site) (o : ι → X) (b : Pos) (i : ι) (m : Fin n → ℤ)
+variable (L : MixedPhysicalSite κ ι n M) (o : ι → E n) (b : {r : ℝ // 0 < r}) (i : ι) (m : Fin n → ℤ)
 local notation "e" => L.chart i
 local notation "mask" => physicalGridMask L.atlas L.center L.scale o b i m
 local notation "K" => physicalGridSourceBody L.atlas L.center L.scale o b i m
@@ -41,14 +42,14 @@ local notation "extmask" => nativeGridMaskExtension L.atlas L.center L.scale o b
 /-- In both directions the source chart retains precisely the physical
 support. Consequently membership of a physical point in this outer set
 is a test of the actual cutoff's closed support. -/
-theorem physicalGridSourceBody_inverse_image : e.symm '' K = tsupport mask := by
+theorem physicalGridSourceBody_inverse_image : (e).symm '' K = tsupport mask := by
   have src := (physicalGridMask_tsupport L.atlas L.center L.scale o b i m).trans (L.atlas.subordinate i)
   ext x
   constructor
   · rintro ⟨y,⟨x',hx',rfl⟩,rfl⟩
-    simpa only [e.left_inv (src hx')] using hx'
+    simpa only [(e).left_inv (src hx')] using hx'
   · intro hx
-    exact ⟨e x,⟨x,hx,rfl⟩,e.left_inv (src hx)⟩
+    exact ⟨e x,⟨x,hx,rfl⟩,(e).left_inv (src hx)⟩
 
 /-- The global smooth extension has exactly the physical source body as
 its topological support, even at boundary points where its value vanishes. -/
@@ -57,23 +58,23 @@ theorem physicalGridMaskExtension_tsupport : tsupport extmask = K := by
   apply le_antisymm known.1
   rintro _ ⟨x,hx,rfl⟩
   by_contra out
-  have src : x ∈ e.source := L.atlas.subordinate i
+  have src : x ∈ (e).source := L.atlas.subordinate i
     (physicalGridMask_tsupport L.atlas L.center L.scale o b i m hx)
-  have cont := e.continuousAt src
+  have cont := (e).continuousAt src
   have dead := (notMem_tsupport_iff_eventuallyEq.mp out).comp_tendsto cont
-  have value := (known.2.2 (e x) (e.map_source src)).comp_tendsto cont
+  have value := (known.2.2 (e x) ((e).map_source src)).comp_tendsto cont
   apply (notMem_tsupport_iff_eventuallyEq.mpr ?_) hx
-  filter_upwards [dead,value,e.open_source.mem_nhds src] with z zero eq hit
+  filter_upwards [dead,value,(e).open_source.mem_nhds src] with z zero eq hit
   change extmask (e z) = 0 at zero
-  change extmask (e z) = mask (e.symm (e z)) at eq
-  simpa only [e.left_inv hit] using eq.symm.trans zero
+  change extmask (e z) = mask ((e).symm (e z)) at eq
+  simpa only [(e).left_inv hit] using eq.symm.trans zero
 
 /-- Every order of the source germ agrees with the actual manifold
 mask in the native chart. Outside the compact body the full jet of its
 smooth extension vanishes, including outside the chart target. -/
 theorem physicalGridMaskExtension_all_jets :
-    (∀ x ∈ e.target, ∀ k, iteratedFDeriv ℝ k extmask x =
-      iteratedFDeriv ℝ k (mask ∘ (e.symm : X → M)) x) ∧
+    (∀ x ∈ (e).target, ∀ k, iteratedFDeriv ℝ k extmask x =
+      iteratedFDeriv ℝ k (mask ∘ ((e).symm : X → M)) x) ∧
     (∀ x ∉ K, extmask =ᶠ[𝓝 x] (fun _ : X ↦ (0:ℝ)) ∧
       ∀ k, iteratedFDeriv ℝ k extmask x = 0) := by
   have smooth := nativeGridMaskExtension_spec L.atlas L.center L.scale o b i m L.smallScale
@@ -89,8 +90,8 @@ theorem physicalGridMaskExtension_all_jets :
 
 /-- On a genuine source chart the original pulled-back mask vanishes in
 a neighborhood of every point outside the observation body. -/
-theorem physicalGridMask_native_germ_off {x : X} (chart : x ∈ e.target) (outside : x ∉ K) :
-    (mask ∘ (e.symm : X → M)) =ᶠ[𝓝 x] (fun _ : X ↦ (0:ℝ)) :=
+theorem physicalGridMask_native_germ_off {x : X} (chart : x ∈ (e).target) (outside : x ∉ K) :
+    (mask ∘ ((e).symm : X → M)) =ᶠ[𝓝 x] (fun _ : X ↦ (0:ℝ)) :=
   ((nativeGridMaskExtension_spec L.atlas L.center L.scale o b i m L.smallScale).2.2 x chart).symm.trans
     ((physicalGridMaskExtension_all_jets L o b i m).2 x outside).1
 
@@ -99,8 +100,8 @@ end Support
 section Geometry
 variable [DecidableEq κ] [Fintype J] [DecidableEq J] [NormedAddCommGroup S] [InnerProductSpace ℝ S]
   [FiniteDimensional ℝ S] [NormedAddCommGroup F] [NormedSpace ℝ F]
-variable {L : Site} {j : S ≃ₗ[ℝ] SymmetricSquare X} {i : ι}
-variable (P : MaterialWordPatch L j i F q) (o : ι → X) (b : Pos) (m : Fin n → ℤ)
+variable {L : MixedPhysicalSite κ ι n M} {j : S ≃ₗ[ℝ] SymmetricSquare (E n)} {i : ι}
+variable (P : MaterialWordPatch L j i F q) (o : ι → E n) (b : {r : ℝ // 0 < r}) (m : Fin n → ℤ)
 local notation "K" => physicalGridSourceBody L.atlas L.center L.scale o b i m
 local notation "mask" => physicalGridMask L.atlas L.center L.scale o b i m
 local notation "readMask" => (mask ∘ ((L.chart i).symm : X → M))
@@ -258,7 +259,7 @@ end Geometry
 section EntireGrid
 variable [DecidableEq κ] [Fintype J] [DecidableEq J] [NormedAddCommGroup S] [InnerProductSpace ℝ S]
   [FiniteDimensional ℝ S] [NormedAddCommGroup F] [NormedSpace ℝ F]
-variable (L : Site) (o : ι → X) (b : Pos)
+variable (L : MixedPhysicalSite κ ι n M) (o : ι → E n) (b : {r : ℝ // 0 < r})
   (box : Finset (Fin n → ℤ))
   (enough : ∀ i x, x ∈ tsupport (L.atlas.part i) →
     gridCardinalStencil (nativeChart (L.chart i) (o i) b x) ⊆ box)
