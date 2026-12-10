@@ -7,6 +7,9 @@ and the held-row election give a right inverse and the dimension of the
 kernel of the complete, transported old-frame operator. -/
 
 noncomputable section
+set_option maxHeartbeats 1200000
+set_option synthInstance.maxHeartbeats 100000
+set_option backward.isDefEq.respectTransparency false
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
@@ -82,10 +85,21 @@ variable {lo hi : ℝ} (width : lo<hi) (r : OldLine n → M×ℝ → ℝ)
 local notation "unitTime" => (fun x : M => physicalPulseCoordinate width (pulse x))
 local notation "column" => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code width.le r B spray q unitTime
 
+private theorem recoverElectedNormalColumn
+    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    (N : Submodule ℝ V) (A : FourEnergy →L[ℝ] V) (C : FourEnergy →L[ℝ] N)
+    (h : ∀ t, A t = (C t : V)) :
+    N.orthogonalProjectionOnto.comp (energyColumnOperator (columnCoordinates A)) = C := by
+  rw [operator_coordinates]
+  apply ContinuousLinearMap.ext
+  intro t
+  rw [ContinuousLinearMap.comp_apply, h]
+  exact N.orthogonalProjectionOnto_mem_subspace_eq_self (C t)
+
 /-- At an actual, potentially varying pulse slice, projection in the
 original material compression fixes every elected reference-normal
 column. Consequently the two maps are equal on the original held kernel. -/
-theorem electedSlice_compression (x : M) (angle : Torus (n/20)) :
+theorem electedSlice_compression (x : M) (angle : Fin (n/20) → Real.Angle) :
     let mark : PaidMark n M lo hi := (x,angle,pulse x)
     let G := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε mark
     let R := originalFourierResidual (I := IM) «D» raw z sf ds x (fun l => (column l x).toLinearMap) angle
@@ -99,12 +113,8 @@ theorem electedSlice_compression (x : M) (angle : Torus (n/20)) :
     dsimp only [A]
     rw [← time, materialSpray_pullback] <;> rfl
   have fixed (l : OldLine n) : (Nrm x).orthogonalProjectionOnto.comp
-      (energyColumnOperator (columnCoordinates (A l)))=column l x := by
-    apply ContinuousLinearMap.ext
-    intro t
-    change (Nrm x).orthogonalProjectionOnto (energyColumnOperator (columnCoordinates (A l)) t)=_
-    rw [operator_coordinates,agrees]
-    exact (Nrm x).orthogonalProjectionOnto_mem_subspace_eq_self (column l x t)
+      (energyColumnOperator (columnCoordinates (A l)))=column l x :=
+    recoverElectedNormalColumn (Nrm x) (A l) (column l x) (agrees l)
   apply LinearMap.ext
   intro t
   change originalFourierResidual (I := IM) «D» raw z sf ds x (fun l => (column l x).toLinearMap) angle t.val =
@@ -219,7 +229,7 @@ theorem electedFrame_rank (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
     let full := installedFrameContraction b hx (fun v w =>
       F.model strength point y v w + F.reader strength y (packetAcceleration packet center s y v w))
     full.ker=G.ker⊓R.ker ∧ Surjective full ∧ Module.finrank ℝ full.ker=n ∧
-      ∃ lift : (Fin q → ℝ) →L[ℝ] Old x,∃ price>0,
+      ∃ lift : (Fin q → ℝ) →L[ℝ] Old x,∃ price > (0 : ℝ),
         (∀ target,full (lift target)=target) ∧ ∀ target,‖lift target‖≤price*‖target‖ := by
   intro inv point r x hx mark G P R T H L packet F full
   obtain ⟨shape,kernel⟩ := electedFrame_original_stress («D» := «D») (raw := raw) (z := z) (seed := seed)
