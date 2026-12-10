@@ -422,7 +422,7 @@ local notation "prior" => states «D».beforePulse
 local notation "pulse₁" => incomingPulseMark data₁ graphCols graph₀ prior graphValid
   (realize_carries data₁ graphCols graph₀ radii slopes rp up graphValid gap «D».beforePulse) rp
 local notation "splitAt" => realizedTerminalSplit data₁ f u height h₀ hu hh hi door weak hw hw₁ hunit radii slopes rp up gap
-local notation "fraction" => fun i : Fin «D».beforePulse => donorFraction σ target₀ i.castSucc
+local notation "fraction" => fun i : Fin «D».beforePulse => donorFraction σ target₀ (Fin.castSucc i)
 
 variable {q : ℕ} (names : Fin q ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)))
   (S : ∀ x, CriticalEmbedding.E q →ₗᵢ[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n))
@@ -447,6 +447,7 @@ local notation "debit" => nativeSlowDebit «D» raw z m ρ sf θ d ds ε δ C co
   (Recipe.amplitude data₁) (Recipe.pulseAmplitude data₁) (fun x =>
     PulseCompanion.energy (2*Real.pi) (fun t => pulseK data₁ graphCols (start graph₀) (x,t)))
 
+set_option maxRecDepth 8192 in
 include same horizontal in
 /-- Full row rank of the actual TB07 frame and the carried material packet on an elected slow region. -/
 theorem actualPacket_rank_on_window (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))

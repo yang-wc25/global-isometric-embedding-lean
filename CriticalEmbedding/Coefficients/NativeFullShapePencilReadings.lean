@@ -85,8 +85,8 @@ theorem originalChartTensorEquiv_mixed (Q : Old x) (u v : StrongDual ℝ Model) 
     have push : j (tensor Q) = symmetricSquareLinearMap e.toLinearMap (stressFiberEquiv IM M x Q) :=
       j.apply_symm_apply _
     rw [push,supported_square_push]
-    exact (originalSquare_apply (I := IM) x (pull a) Q).symm.trans
-      (HeldPencil.bilinear_diagonal _ Q (pull a)).symm
+    exact ((Stress.referenceNormalSprayStressQuadratic_spec (I := IM) (M := M) x).2 Q (pull a)).symm.trans
+      (HeldPencil.bilinear_diagonal (Stress.referenceNormalSprayStressQuadratic IM M x) Q (pull a)).symm
   have add : pull (u+v) = pull u+pull v := by ext a; rfl
   have ha : A v u=A u v := contractionKernelCovectorEval_symmetric _ v u
   have hb : B (pull v) (pull u)=B (pull u) (pull v) :=

@@ -349,7 +349,9 @@ private theorem fullFrame_paid_coefficients (inv : Model → M) (point : Model �
       change F.gain strength (recipePulseIndex names) y = 1
       simp [F,OldFrame.gain,recipeTerminalFrame,recipeKind,recipePulseIndex]
     refine ⟨form.2.1,?_,?_⟩
-    · simpa only [terminalOptionSlot,paidSlotGain,if_pos rfl] using gain
+    · change F.gain strength i y = paidSlotGain «D» σ strength (Fin.last «D».beforePulse) x
+      rw [paidSlotGain,if_pos rfl]
+      exact gain
     · change F.gain strength (recipePulseIndex names) y*F.modelWeight strength (recipePulseIndex names) y = _
       change F.gain strength (recipePulseIndex names) y = 1 at gain
       rw [gain,form.2.2]
@@ -365,7 +367,7 @@ private theorem fullFrame_paid_coefficients (inv : Model → M) (point : Model �
       change (fullFrame inv point).gain strength (names.symm (.inl a)) y = _
       simp [OldFrame.gain,recipeTerminalFrame,recipeKind,physicalLeftMultiplier,x]
     refine ⟨form.2.1,?_,?_⟩
-    · simpa only [terminalOptionSlot,paidSlotGain,if_neg fresh] using gain
+    · simpa only [j,terminalOptionSlot,paidSlotGain,if_neg fresh] using gain
     · have nz := (physicalLeftMultiplier_pos σ rangeσ target₀ (by linarith : 0<strength) a.castSucc x).ne'
       change F.gain strength (names.symm (.inl a)) y*F.modelWeight strength (names.symm (.inl a)) y = _
       change F.gain strength (names.symm (.inl a)) y = physicalLeftMultiplier σ target₀ strength a.castSucc x at gain
@@ -489,6 +491,7 @@ theorem completeFrame_reader_of_decomposition (hf : ∀ i, ContMDiff IM 𝓘(ℝ
     rw [axes.2 j]
     exact split_weak_read L acc residual ξ diag g decomp
 
+set_option maxRecDepth 8192 in
 include same horizontal in
 /-- Pointwise equality of the complete TB07 old-frame tensor with the
 original paid rows and all horizontal coordinates of the original
@@ -564,6 +567,7 @@ theorem completePacketOperator_ker {q m r : ℕ} {V W : Type*} [AddCommGroup V] 
     (completePacketOperator names b Γ R).ker = Γ.ker ⊓ R.ker := by
   exact packetStratumRows_ker names b Γ R
 
+set_option maxRecDepth 8192 in
 include same horizontal in
 /-- Contract the actual old-frame model and actual packet acceleration
 on an arbitrary original stress. The complete row operator has kernel
@@ -608,12 +612,15 @@ theorem completeFrame_original_stress (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) �
     (materialChartBasis b hx j) (materialChartBasis b hx k) i
   obtain ⟨h,rfl⟩ := names.symm.surjective i
   rcases h with h | (⟨⟩ | h)
-  · simpa only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
-      LinearMap.proj_apply] using (entry.1 (some h)).trans (paid h.castSucc).symm
-  · simpa only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
-      LinearMap.proj_apply] using (entry.1 none).trans (paid (Fin.last «D».beforePulse)).symm
-  · simpa only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
-      ContinuousLinearMap.coe_coe,innerSL_apply_apply] using entry.2 h
+  · simp only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
+      LinearMap.proj_apply]
+    exact (entry.1 (some h)).trans (paid h.castSucc).symm
+  · simp only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
+      LinearMap.proj_apply]
+    exact (entry.1 none).trans (paid (Fin.last «D».beforePulse)).symm
+  · simp only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
+      ContinuousLinearMap.coe_coe,innerSL_apply_apply]
+    exact entry.2 h
 
 end Complete
 

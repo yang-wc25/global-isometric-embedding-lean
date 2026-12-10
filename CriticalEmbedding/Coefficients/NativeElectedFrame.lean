@@ -150,6 +150,7 @@ theorem electedFrame_pulseEnergy (x : M) :
   exact ((pulseEnergy_from_initial data₁ graphCols graph₀ prior graphValid carry x (2*Real.pi)).trans
     (actualGraph_pulse_energy data₁ f u height h₀ hi door weak mem₄ x (2*Real.pi))).symm
 
+set_option maxRecDepth 8192 in
 include same horizontal in
 /-- The named and horizontal rows of the actual old-frame model and
 terminal packet are evaluated at the pulse delivered by this same
@@ -206,6 +207,7 @@ theorem electedFrame_model_reader (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (r
     (gap := gap) (names := names) (S := S) (basis := basis) (same := same) (horizontal := horizontal)
     hf hsolved hs rangeσ marked c center s y v w hy acc (R Q) decomp
 
+set_option maxRecDepth 8192 in
 include same horizontal in
 /-- Contract the actual old-frame model and actual packet acceleration
 on an arbitrary original stress. The complete row operator has kernel
@@ -250,12 +252,15 @@ theorem electedFrame_original_stress (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞
     (materialChartBasis b hx j) (materialChartBasis b hx k) i
   obtain ⟨h,rfl⟩ := names.symm.surjective i
   rcases h with h | (⟨⟩ | h)
-  · simpa only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
-      LinearMap.proj_apply] using (entry.1 (some h)).trans (paid h.castSucc).symm
-  · simpa only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
-      LinearMap.proj_apply] using (entry.1 none).trans (paid (Fin.last «D».beforePulse)).symm
-  · simpa only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
-      ContinuousLinearMap.coe_coe,innerSL_apply_apply] using entry.2 h
+  · simp only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
+      LinearMap.proj_apply]
+    exact (entry.1 (some h)).trans (paid h.castSucc).symm
+  · simp only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
+      LinearMap.proj_apply]
+    exact (entry.1 none).trans (paid (Fin.last «D».beforePulse)).symm
+  · simp only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
+      ContinuousLinearMap.coe_coe,innerSL_apply_apply]
+    exact entry.2 h
 
 end Complete
 
