@@ -44,10 +44,10 @@ theorem primaryGridIntegerWindow_card (R : ℕ) :
   omega
 
 theorem primaryGrid_integer_shift {t : ℝ} {m : ℤ} {R : ℕ}
-    (near : |t - (m : ℝ)| ≤ R) :
+    («near» : |t - (m : ℝ)| ≤ R) :
     m - ⌊t⌋ ∈ primaryGridIntegerWindow R := by
-  have low := (abs_le.mp near).1
-  have high := (abs_le.mp near).2
+  have low := (abs_le.mp «near»).1
+  have high := (abs_le.mp «near»).2
   have floored := Int.floor_le t
   have ceiling := Int.lt_floor_add_one t
   apply Finset.mem_Icc.mpr
@@ -70,7 +70,7 @@ theorem primary_grid_card_of_coordinate_bounds {A J : Type*} [Fintype J]
     (I : Finset A) (tag : A → J) (index : A → Fin n → ℤ)
     (unique : Injective (fun a ↦ (tag a, index a)))
     (coordinate : J → Fin n → ℝ) (R : ℕ)
-    (near : ∀ a ∈ I, ∀ j, |coordinate (tag a) j - (index a j : ℝ)| ≤ R) :
+    («near» : ∀ a ∈ I, ∀ j, |coordinate (tag a) j - (index a j : ℝ)| ≤ R) :
     I.card ≤ Fintype.card J * (2 * R + 3) ^ n := by
   classical
   let shift (a : A) : J × (Fin n → ℤ) :=
@@ -92,7 +92,7 @@ theorem primary_grid_card_of_coordinate_bounds {A J : Type*} [Fintype J]
     apply Finset.mem_product.mpr
     refine ⟨Finset.mem_univ _, Fintype.mem_piFinset.mpr ?_⟩
     intro j
-    exact primaryGrid_integer_shift (near b hb j)
+    exact primaryGrid_integer_shift («near» b hb j)
   calc
     I.card = (I.image shift).card := (Finset.card_image_of_injective I injective).symm
     _ ≤ (Finset.univ ×ˢ primaryGridIntegerBox n R).card := Finset.card_le_card contains
@@ -105,10 +105,10 @@ theorem primary_grid_card_of_real_coordinate_bounds {A J : Type*} [Fintype J]
     (I : Finset A) (tag : A → J) (index : A → Fin n → ℤ)
     (unique : Injective (fun a ↦ (tag a, index a)))
     (coordinate : J → Fin n → ℝ) {R : ℝ} (hR : 0 ≤ R)
-    (near : ∀ a ∈ I, ∀ j, |coordinate (tag a) j - (index a j : ℝ)| ≤ R) :
+    («near» : ∀ a ∈ I, ∀ j, |coordinate (tag a) j - (index a j : ℝ)| ≤ R) :
     (I.card : ℝ) ≤ Fintype.card J * (2 * R + 5) ^ n := by
   have natural := primary_grid_card_of_coordinate_bounds I tag index unique coordinate ⌈R⌉₊
-    (fun a ha j ↦ (near a ha j).trans (Nat.le_ceil R))
+    (fun a ha j ↦ («near» a ha j).trans (Nat.le_ceil R))
   have casted : (I.card : ℝ) ≤ (Fintype.card J : ℝ) * (2 * (⌈R⌉₊ : ℝ) + 3) ^ n := by
     exact_mod_cast natural
   have ceiling : (⌈R⌉₊ : ℝ) ≤ R + 1 := (Nat.ceil_lt_add_one hR).le
@@ -127,12 +127,12 @@ theorem primaryGrid_displacement_coordinate (o x : X) (mesh : Pos)
 
 theorem primaryGrid_coordinate_bound (o x : X) (mesh : Pos)
     (m : Fin n → ℤ) {R : ℝ}
-    (near : ∀ j, |(x - nativeGridCenter o mesh m) j| ≤ (mesh : ℝ) * R) :
+    («near» : ∀ j, |(x - nativeGridCenter o mesh m) j| ≤ (mesh : ℝ) * R) :
     ∀ j, |((mesh : ℝ)⁻¹ • (x - o)) j - (m j : ℝ)| ≤ R := by
   intro j
   rw [primaryGrid_displacement_coordinate, abs_div, abs_of_pos mesh.property]
   apply (div_le_iff₀ mesh.property).mpr
-  simpa only [mul_comm] using near j
+  simpa only [mul_comm] using! «near» j
 
 /-- A genuine cutoff body satisfies the native center estimate, including
 its boundary. No localization property of the Gaussian is asserted. -/
@@ -163,7 +163,7 @@ theorem exists_fixed_primary_cutoff_radius {J : Type*} [Fintype J]
     have single : max 0 (R a) ≤ ∑ a, max 0 (R a) :=
       Finset.single_le_sum (fun a _ ↦ le_max_left _ _) (Finset.mem_univ a)
     have total : R a ≤ C := by dsimp [C]; linarith [le_max_right (0 : ℝ) (R a)]
-    simpa only [Real.norm_eq_abs] using ((PiLp.norm_apply_le y j).trans (bound a y hy)).trans total
+    simpa only [Real.norm_eq_abs] using! ((PiLp.norm_apply_le y j).trans (bound a y hy)).trans total
 
 /-- A growing cutoff is the same fixed profile evaluated at a smaller
 argument. Its support radius follows from that identity on the closure. -/
@@ -335,7 +335,7 @@ theorem exists_early_primary_grid_prices {M «ι» J : Type*}
     tag chartOf (fun _ ↦ rfl) origin mesh index unique target
     (mul_nonneg C.property (Real.rpow_nonneg hh.le _)) halo b z
   apply primaryGridCountRate_pays _ (Fintype.card J) C (gridLoss + tailLoss) hh small hτ
-  simpa only [NNReal.coe_add] using count
+  simpa only [NNReal.coe_add] using! count
 
 section PhysicalCover
 
@@ -376,7 +376,7 @@ def MixedPrimaryCover.withPrimaryGridPrices
       (activeIntegerPacketModes L.chart cover.source cover.body b z)
       (Fintype.card J) C loss (δ := L.δ) positive small τ.property count
     simpa only [ForcingSeedRate.value, NNReal.coe_mul, Nat.cast_zero, mul_zero,
-      zero_div, Real.rpow_zero, mul_one, neg_mul, neg_zero] using paid.bound
+      zero_div, Real.rpow_zero, mul_one, neg_mul, neg_zero] using! paid.bound
 
 /-- The velocity source may consume the repriced cover with exactly the
 original fields and labels. This equality also covers the empty family. -/
