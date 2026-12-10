@@ -192,13 +192,14 @@ theorem MaterialKernelPatch.original_material_signed_indices
   obtain ⟨hp,hn⟩ := signs (Kmark s) Q ne
   have matchDiag (x : Cov) : (kernelForm W C₀ τ).toQuadraticMap x=Q.val.toQuadraticMap (e x) :=
     P.toOriginalForm_apply b s hs τ.val x x
-  have transfer := signed_index_of_reindex e _ _ matchDiag sign
+  have same : (kernelForm W C₀ τ).toQuadraticMap.Equivalent Q.val.toQuadraticMap :=
+    ⟨{ e with map_app' := fun x => (matchDiag x).symm }⟩
   have hk : n/9≤n/8 := by omega
   rcases sg with rfl | rfl
-  · rw [signedInertiaIndex_one_eq_sigPos] at transfer
-    exact (hk.trans hp).trans transfer
-  · rw [signedInertiaIndex_neg_one_eq_sigNeg] at transfer
-    exact (hk.trans hn).trans transfer
+  · rw [signedInertiaIndex_one_eq_sigPos, same.sigPos_eq]
+    exact hk.trans hp
+  · rw [signedInertiaIndex_neg_one_eq_sigNeg, same.sigNeg_eq]
+    exact hk.trans hn
 
 /-- On the original compression, the elected directions belong to the
 parametrized sheet where the restricted and registered Schur maps are
