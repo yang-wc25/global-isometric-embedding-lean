@@ -109,6 +109,7 @@ theorem ae_full_frame_misses_cubic_images {d h : ℕ} (S : Set X) (cover : diffe
       conv_rhs => rw [show k=(k-1)+1 by omega,add_mul,one_mul]
     have cost := small a.1
     have hd : finrank ℝ (RealChartSpace h)=h := by simp [RealChartSpace]
+    rw [vdim,total,hd,← sum]
     omega
   filter_upwards [ae_joint_fibers_avoid_immersed_patches (T := RealChartSpace h) dim dom frame dir budget df ddir] with θ outside
   intro T U φ z openU hin smooth injective inRange
@@ -157,7 +158,7 @@ private theorem frame_transverse_at_registered (square : finrank ℝ C.ker=finra
   filter_upwards [ae_linearFrame_transverse_actual_pencil (k := k) B] with θ trans
   intro T x inside hx onto
   obtain ⟨y,rfl⟩ := inside
-  have hy : y≠0 := fun h => hx (h ▸ T.map_zero)
+  have hy : y≠0 := fun h => hx (by rw [h,map_zero])
   let N := rankQNormalBlock (B (T y))
   have hP := (original_schur_normal_onto_iff W C square P (T y)).mpr onto
   have ambient : Surjective (N.comp B) := by
