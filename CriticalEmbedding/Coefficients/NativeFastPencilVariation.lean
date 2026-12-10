@@ -1,10 +1,14 @@
 import CriticalEmbedding.Coefficients.NativeNormalCoefficientVariation
 import CriticalEmbedding.Coefficients.NativeSprayPhysicalRows
+import CriticalEmbedding.Coefficients.NativeElectedPulseMean
 
 /-! Angular differentiation of the paid master rows and the masked weak
 columns in the original material stress fiber. -/
 
 noncomputable section
+set_option maxHeartbeats 1200000
+set_option synthInstance.maxHeartbeats 100000
+set_option backward.isDefEq.respectTransparency false
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
@@ -67,7 +71,7 @@ local notation "recv" => fundedReceiver «D».name
 local notation "detector" => restoredMasterCode z «D».name recv (rowCode code)
 local notation "Brow" => sprayMasterRow z
 local notation "target₀" => upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))
-local notation "Hold" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
+local notation "Hold" => originalIntegerHeld (I:=IM) «D» raw z m ρ θ d ds δ C code ε
 
 /-- The speed of an old integer label on a material tangent is the
 differential of precisely its own installed scalar. -/
@@ -127,7 +131,11 @@ theorem fastHeldRows_hasDerivAt {lo hi : ℝ} (ord : lo≤hi) (x : M) (p : Icc l
       fastMasterMode «D» raw x Q a «ω» (Brow (recv j) l 0+Brow (recv j) l 1)
   have hm (l : Fin (count n)) : HasDerivAt (modes l) (rate l) 0 :=
     ((mode _).add (mode _)).add (mode _)
-  have sum' := HasDerivAt.fun_sum (u := Finset.univ) fun l _ => (hm l).const_mul (C.mulVec (detector j) l)
+  have sum' : HasDerivAt (fun t => ∑ l,C.mulVec (detector j) l*modes l t)
+      (∑ l,C.mulVec (detector j) l*rate l) 0 := by
+    apply HasDerivAt.fun_sum
+    intro l _
+    exact (hm l).const_mul _
   let A := δ*siteAmplitude target₀ d j x
   let diag := pulseDiagonal (Fin.last «D».beforePulse) (sprayPulse lo hi ord s).val j *
     sourceSquare x (fun y => terminalSolvedScalars «D» raw z m ρ θ ds ε y j) Q
@@ -174,7 +182,7 @@ theorem original_fast_normal_read (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ra
     (names : Fin q ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r)) (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] W)
     (e : Fin q → ℝ) :
     let speed := mvfderiv IM (masterSlowMap axis raw) x v
-    let F (t : ℝ) := completePacketOperator names basis (Hold (x,torusLine a speed t,p)).toLinearMap
+    let F (t : ℝ) := packetStratumRows names basis (Hold (x,torusLine a speed t,p)).toLinearMap
       (originalFourierResidual «D» raw z sf ds x (fun l => (columns l).toLinearMap) (torusLine a speed t))
     HasDerivAt (fun t => ∑ i,e i*F t Q i)
       (paidNormalCovector names e (fastHeldRows «D» raw z d δ C code x Q a speed) +
@@ -197,26 +205,24 @@ theorem original_fast_normal_read (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ra
 
 end Residual
 
-open SmallEndpoint Equatorial GlobalPolynomialEndpoint AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction
-
 /-- The transpose solution for the material packet and its full angular
 variation use the same weak columns at the pulse and rotation already
 selected by the installation. All tangent directions use this one lift. -/
 theorem elected_fast_pencil_lift (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j))
     {lo hi : ℝ} (width : lo<hi) (radius : OldLine n → M×ℝ → ℝ)
     (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
-    (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) width.le radius B)
+    (spray : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) width.le radius B)
     (q : Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n) (pulse : M → Icc lo hi)
     (x : M) (a : Angles) {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm x) (ξ η : TangentSpace IM x →L[ℝ] ℝ) :
     let time := fun y => physicalPulseCoordinate width (pulse y)
-    let columns := fun l => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code
+    let columns := fun l => SliceCoordinates.electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code
       width.le radius B spray q time l x
-    let F := fun (b : Angles) => completePacketOperator names basis
+    let F := fun (b : Angles) => packetStratumRows names basis
       (nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε (x,b,pulse x))
       (originalFourierResidual «D» raw z sf ds x (fun l => (columns l).toLinearMap) b)
-    Surjective (F a) → (∀ t : (F a).ker,originalPolarRow x ξ η t.val=0) →
-      ∃! e : Fin h → ℝ,(∀ t,∑ i,e i*F a t i=originalPolarRow x ξ η t) ∧
+    Surjective (F a) → (∀ t : (F a).ker,packetPolarRow x ξ η t.val=0) →
+      ∃! e : Fin h → ℝ,(∀ t,∑ i,e i*F a t i=packetPolarRow x ξ η t) ∧
         ∀ (v : TangentSpace IM x) (Q : Old x),
           let speed := mvfderiv IM (masterSlowMap axis raw) x v
           HasDerivAt (fun t => ∑ i,e i*F (torusLine a speed t) Q i)
@@ -225,7 +231,7 @@ theorem elected_fast_pencil_lift (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw
                (fastFourierColumn z columns a l) * originalSquare (I := IM) x (terminalCovector «D» raw z x l) Q *
                terminalCovector «D» raw z x l v) 0 := by
   intro time columns F onto right
-  obtain ⟨e,he,one⟩ := (normalCoefficient_iff (F a) onto (originalPolarRow x ξ η)).mpr right
+  obtain ⟨e,he,one⟩ := (packetNormalCoefficient_iff (F a) onto (packetPolarRow x ξ η)).mpr right
   refine ⟨e,⟨he,?_⟩,fun e' h => one e' h.1⟩
   intro v Q
   exact original_fast_normal_read «D» raw z m ρ sf θ d ds ε δ C code hf width.le x (pulse x) v a Q columns names basis e
