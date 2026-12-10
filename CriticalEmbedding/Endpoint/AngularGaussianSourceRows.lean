@@ -16,6 +16,10 @@ polynomial costs of the signed center directions have been absorbed.
 noncomputable section
 open Set Filter Metric MeasureTheory Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
 open scoped Topology ContDiff BigOperators Classical NNReal ENNReal
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2200000
+set_option synthInstance.maxHeartbeats 240000
 namespace CriticalEmbedding.Endpoint
 open CriticalEmbedding.Phase1 Convergence Convergence.Smoothing Correction.Phase1 Installation GaussianPrimary
 
@@ -70,8 +74,8 @@ private theorem gram_change (A : GrowingPrimaryMenu J P n)
     (plateau : ∀ y : X, ‖y‖ < 1 → A.cutoff y = 1) (u v : X) (p : P) (y : X) (ρ : ℝ) :
     (A.mark p).windowDifference A.cutoff A.coordinate A.grade A.powers u v ρ y =
       (A.mark p).cutSlot A.cutoff A.coordinate A.grade A.powers ρ y u v - A.fullSlot u v (p,y) := by
-  simp [PolynomialMark.windowDifference,fullSlot,PolynomialMark.cutSlot,PolynomialMark.chartAmplitude,
-    plateau 0 (by simp),mul_sub]
+  unfold fullSlot PolynomialMark.cutSlot PolynomialMark.chartAmplitude
+  simp [PolynomialMark.windowDifference,plateau 0 (by simp),mul_sub]
 
 /-- Outside the compact cutoff support the cut field and all its
 spatial derivatives vanish locally. This is a neighborhood statement
@@ -88,11 +92,11 @@ private theorem change_off (A : GrowingPrimaryMenu J P n) (plateau : ∀ y : X, 
   let r := t.1.1
   let m := A.mark t.1.2
   let c := m.chartAmplitude A.cutoff A.coordinate A.grade A.powers true
-  have near : ∀ᶠ w in 𝓝 t.2, r • w ∉ tsupport A.cutoff :=
-    (continuous_const.smul continuous_id).continuousAt.preimage_mem_nhds
-      ((isClosed_tsupport A.cutoff).isOpen_compl.mem_nhds ht)
+  have «near» : ∀ᶠ w in 𝓝 t.2, r • w ∉ tsupport A.cutoff :=
+    (show Continuous (fun w : X ↦ r • w) by fun_prop).continuousAt.preimage_mem_nhds
+      ((isClosed_tsupport A.cutoff).isOpen_compl.mem_nhds (show r • t.2 ∈ (tsupport A.cutoff)ᶜ from ht))
   have vanish (im : Bool) : c im r =ᶠ[𝓝 t.2] (fun _ ↦ 0) := by
-    filter_upwards [near] with w hw
+    filter_upwards [«near»] with w hw
     simp only [c,PolynomialMark.chartAmplitude,if_true,image_eq_zero_of_notMem_tsupport hw,zero_smul,smul_zero]
   have zero : m.cutSlot A.cutoff A.coordinate A.grade A.powers r t.2 u v = 0 := by
     change m.weight * kernel m.frequency (c false r) (c true r) m.width t.2 u v = 0
@@ -111,10 +115,10 @@ theorem fullSlot_mixed_price (A : GrowingPrimaryMenu J P n) (plateau : ∀ y : X
       ‖iteratedFDeriv ℝ j (A.fullSlot u v) (p,y)‖ ≤ C*Real.exp (-(A.dampingFloor/2)*‖y‖^2) := by
   classical
   let F := A.fullSlot u v
-  let π := (ContinuousLinearMap.snd ℝ ℝ P).comp (ContinuousLinearMap.fst ℝ (ℝ × P) X)
+  let «π» := (ContinuousLinearMap.snd ℝ ℝ P).comp (ContinuousLinearMap.fst ℝ (ℝ × P) X)
   let Y := ContinuousLinearMap.snd ℝ (ℝ × P) X
   let wide := fun t : (ℝ × P) × X ↦ F (t.1.2,t.2)
-  have reg : ContDiff ℝ ∞ wide := (A.fullSlot_smooth u v).comp (π.contDiff.prodMk Y.contDiff)
+  have reg : ContDiff ℝ ∞ wide := (A.fullSlot_smooth u v).comp («π».contDiff.prodMk Y.contDiff)
   let lift : P × X →L[ℝ] (ℝ × P) × X :=
     ((0 : P × X →L[ℝ] ℝ).prod (ContinuousLinearMap.fst ℝ P X)).prod (ContinuousLinearMap.snd ℝ P X)
   let base : (ℝ × P) × X := ((1,0),0)
@@ -133,7 +137,8 @@ theorem fullSlot_mixed_price (A : GrowingPrimaryMenu J P n) (plateau : ∀ y : X
   have exterior (p : P) (hp : p ∈ A.parameters) (y : X) (hy : y ∉ tsupport A.cutoff) (j : ℕ) (hj : j ≤ N) :
       ‖iteratedFDeriv ℝ j F (p,y)‖ ≤ C*Real.exp (-(A.dampingFloor/2)*‖y‖^2) := by
     have estimate := tail (h := 1) (ν := 0) (show (1:ℝ) ∈ Ioc 0 1 from ⟨one_pos,le_rfl⟩) le_rfl p hp y j hj
-    have raw : ‖iteratedFDeriv ℝ j outer ((1,p),y)‖ ≤ _ := by simpa [outer] using estimate
+    have raw : ‖iteratedFDeriv ℝ j outer ((1,p),y)‖ ≤ C*Real.exp (-(A.dampingFloor/2)*‖y‖^2) := by
+      simpa [outer] using estimate
     have eq := ((A.change_off plateau u v p y hy).iteratedFDeriv ℝ j).eq_of_nhds
     change iteratedFDeriv ℝ j outer ((1,p),y) = iteratedFDeriv ℝ j (-wide) ((1,p),y) at eq
     rw [eq,iteratedFDeriv_neg_apply,norm_neg] at raw
@@ -270,12 +275,13 @@ def angularIntegral_gaussianRows (μ : Measure Θ) [IsFiniteMeasure μ] (key : �
     MaterialIntegralRows N v O native f := by
   let H := angularIntegral μ key F
   have smooth := angularIntegral_smooth μ key ck F sf
-  have near (z : Z) (hz : z ∈ O) (y : X) : f y =ᶠ[𝓝 z] (fun x ↦ H (x,y)) :=
-    (op.mem_nhds hz).mono fun x hx ↦ actual x hx y
+  have «near» (z : Z) (hz : z ∈ O) (y : X) : f y =ᶠ[𝓝 z] (fun x ↦ H (x,y)) := by
+    filter_upwards [op.mem_nhds hz] with x hx
+    exact actual x hx y
   have exactJet (z : Z) (hz : z ∈ O) (y : X) (j : ℕ) :
       iteratedFDeriv ℝ j (f y) z = (iteratedFDeriv ℝ j H (z,y)).compContinuousLinearMap
         (fun _ ↦ ContinuousLinearMap.inl ℝ Z X) :=
-    (((near z hz y).iteratedFDeriv ℝ j).eq_of_nhds).trans (freeze_offset H smooth z y j)
+    (((«near» z hz y).iteratedFDeriv ℝ j).eq_of_nhds).trans (freeze_offset H smooth z y j)
   refine {
     openDomain := op
     regular := ae_of_all _ fun y ↦ ((smooth.comp (contDiff_id.prodMk contDiff_const)).contDiffOn).congr
@@ -299,7 +305,7 @@ def angularIntegral_gaussianRows (μ : Measure Θ) [IsFiniteMeasure μ] (key : �
     apply (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ v.property.le small)).trans
     apply ((iteratedFDeriv ℝ j H (z,y)).norm_compContinuousLinearMap_le _).trans
     rw [Finset.prod_const,Finset.card_univ,Fintype.card_fin]
-    apply (mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) ContinuousLinearMap.norm_inl_le_one)).trans
+    apply (mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) (ContinuousLinearMap.norm_inl_le_one ℝ Z X))).trans
     have integral := angularIntegral_jet_price μ key ck F sf (z,y) j
       ((inside z hz).mono fun θ h ↦ paid (key θ,z) h y j hj)
     simpa only [mul_right_comm] using integral
@@ -350,10 +356,11 @@ theorem gaussianTensorRead_price (T : Slots →L[ℝ] B) (A : GrowingPrimaryMenu
   let φ := fun i : Fin n × Fin n ↦ A.fullSlot (nativeSlotBasis n i.1) (nativeSlotBasis n i.2)
   let col := fun i : Fin n × Fin n ↦ (ContinuousLinearMap.id ℝ ℝ).smulRight (T (Pi.single i 1))
   have sφ (i) : ContDiff ℝ ∞ (φ i) := A.fullSlot_smooth _ _
-  have expand : gaussianTensorRead T A = fun s ↦ ∑ i, col i (φ i s) := by
+  have expand : gaussianTensorRead T A = fun s ↦ ∑ i, ((col i) ∘ φ i) s := by
     funext s
     have eq := congrArg T (pi_eq_sum_univ' (fun i ↦ φ i s))
-    simpa only [map_sum,map_smul,ContinuousLinearMap.smulRight_apply,ContinuousLinearMap.id_apply,col] using eq
+    simp only [map_sum,map_smul] at eq
+    exact eq
   choose cost pos paid using fun i : Fin n × Fin n ↦ A.fullSlot_mixed_price plateau
     (nativeSlotBasis n i.1) (nativeSlotBasis n i.2) N
   refine ⟨∑ i, ‖col i‖*cost i,Finset.sum_nonneg (fun i _ ↦ mul_nonneg (norm_nonneg _) (pos i).le),?_⟩
@@ -370,23 +377,23 @@ theorem gaussianTensorRead_price (T : Slots →L[ℝ] B) (A : GrowingPrimaryMenu
 end Tensor
 
 section Actual
-variable {n : ℕ} {ι M Ω Θ P : Type*} {S : Type} [Fintype ι] [TopologicalSpace M] [ChartedSpace (E n) M]
+variable {n : ℕ} {«ι» M Ω Θ P : Type*} {S : Type} [Fintype «ι»] [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [MeasurableSpace Ω]
   [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
   [MetricSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [BorelSpace Θ]
 local notation "X" => E n
 local notation "V" => E (criticalDim n)
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M
 local notation "Cov" => StrongDual ℝ S
 local notation "Pos" => {d : ℝ // 0 < d}
 local notation "Phase" => ℝ × X
 local notation "Mat" => P × Phase
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
-variable {k : ℕ} {site : Site} {i : ι} {σ : ℝ} {F : M → V}
-  {D : NormalMeanChart S k F (site.chart i) σ} {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω}
-  {G : CenteredGaussianMenu Ω n} {K W : Set X} {ρ : ℝ → ℝ}
+variable {k : ℕ} {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M} {i : «ι»} {σ : ℝ} {F : M → E (criticalDim n)}
+  {«D» : NormalMeanChart S k F (site.chart i) σ} {A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Ω}
+  {G : CenteredGaussianMenu Ω n} {K W : Set (E n)} {ρ : ℝ → ℝ}
 
 namespace GaussianSourcePlan
 
@@ -458,10 +465,10 @@ theorem materialAngularIntegrand_eq
     {O : Set Phase} (realized : AngularMaterialRealization plan data polar order vanish t ν key m density O)
     (z : Phase) (hz : z ∈ O) (y : X) :
     materialAngularIntegrand plan data polar order vanish t y z =
-      angularIntegral ν key (gaussianTensorRead (data.transport.symm.toContinuousLinearMap.comp D.ofNativeSlots)
+      angularIntegral ν key (gaussianTensorRead (data.transport.symm.toContinuousLinearMap.comp «D».ofNativeSlots)
         (angularMenu G m sm density sd menu compact c pos floor)) (z,y) := by
   let L := plan.materialFromEnergy data polar order vanish
-  let R := data.transport.symm.toContinuousLinearMap.comp D.ofNativeSlots
+  let R := data.transport.symm.toContinuousLinearMap.comp «D».ofNativeSlots
   let d := L.siteIntensity t z.2 * data.jacobian z.2
   let h := fun θ ↦ L.resolved z.2 y θ z.1
   have hm : AEStronglyMeasurable h ((ν.withDensity (fun θ ↦ realized.weight z.2 θ)).map (realized.angle z.2)) :=
@@ -509,7 +516,7 @@ theorem exists_materialAngular_rows {t : MeanIntensityField A} {ν : Measure Θ}
       ∃ rows : MaterialIntegralRows N v O (plan.materialFromEnergy data polar order vanish).nativeMeasure
         (materialAngularIntegrand plan data polar order vanish t), rows.price = fee := by
   let U := angularMenu G m sm density sd menu compact c pos floor
-  let T := data.transport.symm.toContinuousLinearMap.comp D.ofNativeSlots
+  let T := data.transport.symm.toContinuousLinearMap.comp «D».ofNativeSlots
   let H := gaussianTensorRead T U
   obtain ⟨C,hC,charge⟩ := gaussianTensorRead_price T U G.plateau N
   let E := fun y : X ↦ (C*ν.real univ)*Real.exp (-(c/2)*‖y‖^2)
@@ -533,6 +540,13 @@ local notation "X" => E n
 local notation "Wide" => ((P × (ℝ × X)) × X)
 local notation "Narrow" => ((P × X) × X)
 
+private theorem jet_post_isometry {U A C : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup C] [NormedSpace ℝ C]
+    (L : A ≃ₗᵢ[ℝ] C) (g : U → A) (x : U) (k : ℕ) :
+    ‖iteratedFDeriv ℝ k (L ∘ g) x‖ = ‖iteratedFDeriv ℝ k g x‖ := by
+  rw [LinearIsometryEquiv.norm_iteratedFDeriv_comp_left]
+
+set_option maxHeartbeats 10000000 in
 /-- Currying preserves the entire operator norm when reading a second
 list of derivatives of an already differentiated field. -/
 theorem material_jet_tower_norm {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -541,10 +555,14 @@ theorem material_jet_tower_norm {E : Type*} [NormedAddCommGroup E] [NormedSpace 
   induction j generalizing k with
   | zero => rw [iteratedFDeriv_zero_eq_comp,LinearIsometryEquiv.norm_iteratedFDeriv_comp_left,Nat.add_zero]
   | succ j ih =>
-    rw [iteratedFDeriv_succ_eq_comp_left,LinearIsometryEquiv.norm_iteratedFDeriv_comp_left,
-      norm_iteratedFDeriv_fderiv,ih]
+    rw [iteratedFDeriv_succ_eq_comp_left]
+    have step := jet_post_isometry (U := E)
+      (A := E →L[ℝ] (E [×j]→L[ℝ] B)) (C := E [×j+1]→L[ℝ] B)
+      (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (j+1) ↦ E) B).symm
+      (fderiv ℝ (iteratedFDeriv ℝ j f)) x k
     have eq : (k+1)+j = k+(j+1) := by omega
-    rw [eq]
+    rw [norm_iteratedFDeriv_fderiv, ih, eq] at step
+    exact step
 
 private def zeroWidthInsertion : Narrow →L[ℝ] Wide :=
   ((ContinuousLinearMap.fst ℝ P X ∘L ContinuousLinearMap.fst ℝ (P × X) X).prod
@@ -564,7 +582,7 @@ def materialWidthCoefficient (j : ℕ) (F : Wide → B) (s : Narrow) : B :=
 theorem materialWidthCoefficient_smooth (j : ℕ) (F : Wide → B) (sf : ContDiff ℝ ∞ F) :
     ContDiff ℝ ∞ (materialWidthCoefficient j F) :=
   (widthCoefficientMap (P := P) (n := n) (B := B) j).contDiff.comp
-    ((sf.iteratedFDeriv_right (m := ∞) (i := j) (by simp)).comp zeroWidthInsertion.contDiff)
+    ((sf.iteratedFDeriv_right (m := ∞) (i := j) (by simp)).comp (zeroWidthInsertion (P := P) (n := n)).contDiff)
 
 theorem materialWidthCoefficient_apply (j : ℕ) (F : Wide → B) (sf : ContDiff ℝ ∞ F) (p : P) (x y : X) :
     materialWidthCoefficient j F ((p,x),y) =
@@ -602,27 +620,27 @@ theorem materialWidthCoefficient_price (j k : ℕ) (F : Wide → B) (sf : ContDi
 end WidthJet
 
 section TaylorRows
-variable {n : ℕ} {ι M Ω Θ P : Type*} {S : Type} [Fintype ι] [TopologicalSpace M] [ChartedSpace (E n) M]
+variable {n : ℕ} {«ι» M Ω Θ P : Type*} {S : Type} [Fintype «ι»] [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [MeasurableSpace Ω]
   [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
   [MetricSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [BorelSpace Θ]
 local notation "X" => E n
 local notation "V" => E (criticalDim n)
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M
 local notation "Cov" => StrongDual ℝ S
 local notation "Pos" => {d : ℝ // 0 < d}
 local notation "Phase" => ℝ × X
 local notation "Mat" => P × Phase
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
-variable {k : ℕ} {site : Site} {i : ι} {σ : ℝ} {F : M → V}
-  {D : NormalMeanChart S k F (site.chart i) σ} {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω}
-  {G : CenteredGaussianMenu Ω n} {K W : Set X} {ρ : ℝ → ℝ}
+variable {k : ℕ} {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M} {i : «ι»} {σ : ℝ} {F : M → E (criticalDim n)}
+  {«D» : NormalMeanChart S k F (site.chart i) σ} {A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Ω}
+  {G : CenteredGaussianMenu Ω n} {K W : Set (E n)} {ρ : ℝ → ℝ}
   {plan : GaussianSourcePlan G site i K W ρ} {data : GaussianSourceMeasure A}
   {polar : GaussianSourcePlan.EnergyAgreement plan data} {order : ℕ} {vanish : Tendsto ρ (𝓝[>] (0:ℝ)) (𝓝 0)}
   {t : MeanIntensityField A} {ν : Measure Θ} {key : Θ → P}
-  {m : Mat → PolynomialMark (Fin G.size) n (criticalDim n)} {density : Mat → ℝ}
+  {m : P × (ℝ × E n) → PolynomialMark (Fin G.size) n (criticalDim n)} {density : P × (ℝ × E n) → ℝ}
 
 namespace GaussianSourcePlan
 
@@ -640,11 +658,11 @@ theorem material_centerAmplitude_eq (sm : PolynomialMarkSmooth m) (sd : ContDiff
       ((plan.materialFromEnergy data polar order vanish).siteLaw x)) :
     (plan.materialFromEnergy data polar order vanish).toTaylor.centerAmplitude t j y x =
       angularIntegral ν key (materialWidthCoefficient j
-        (gaussianTensorRead (data.transport.symm.toContinuousLinearMap.comp D.ofNativeSlots)
+        (gaussianTensorRead (data.transport.symm.toContinuousLinearMap.comp «D».ofNativeSlots)
           (angularMenu G m sm density sd menu compact c pos floor))) (x,y) := by
   let L := plan.materialFromEnergy data polar order vanish
   let M := angularMenu G m sm density sd menu compact c pos floor
-  let T := data.transport.symm.toContinuousLinearMap.comp D.ofNativeSlots
+  let T := data.transport.symm.toContinuousLinearMap.comp «D».ofNativeSlots
   let H := gaussianTensorRead T M
   let w := L.siteIntensity t x * data.jacobian x
   let f := L.kernelCoefficient j x y
@@ -663,13 +681,13 @@ theorem material_centerAmplitude_eq (sm : PolynomialMarkSmooth m) (sd : ContDiff
   let α := w*(R.weight x θ : ℝ)
   let h := L.resolved x y a
   have center := R.center (0,x) hx
-  have original : h = fun d ↦ data.transport.symm (extended (D := D) (G := G) y a (d,x)) := by
+  have original : h = fun d ↦ data.transport.symm (extended («D» := «D») (G := G) y a (d,x)) := by
     funext d
     exact if_pos center
   have smooth : ContDiff ℝ ∞ h := by
     rw [original]
     exact data.transport.symm.toContinuousLinearMap.contDiff.comp
-      ((extended_smooth (D := D) (G := G) y a).comp (contDiff_id.prodMk contDiff_const))
+      ((extended_smooth («D» := «D») (G := G) y a).comp (contDiff_id.prodMk contDiff_const))
   have tube : ∀ᶠ d in 𝓝 (0:ℝ), (d,x) ∈ O :=
     (continuous_id.prodMk continuous_const).continuousAt.preimage_mem_nhds (op.mem_nhds hx)
   have germs : (fun d : ℝ ↦ H ((key θ,(d,x)),y)) =ᶠ[𝓝 (0:ℝ)] fun d ↦ α • h d := by
@@ -710,13 +728,14 @@ theorem exists_material_centerAmplitude_rows [IsFiniteMeasure ν] (ck : Continuo
         (L.toTaylor.centerAmplitude t j), rows.price = fee ∧
           ∀ r y, rows.envelope r y = bound*Real.exp (-(c/2)*‖y‖^2) := by
   let M := angularMenu G m sm density sd menu compact c pos floor
-  let T := data.transport.symm.toContinuousLinearMap.comp D.ofNativeSlots
+  let T := data.transport.symm.toContinuousLinearMap.comp «D».ofNativeSlots
   let H := gaussianTensorRead T M
   obtain ⟨C,hC,price⟩ := gaussianTensorRead_price T M G.plateau (N+j)
   let opPrice := ‖widthCoefficientMap (P := P) (n := n) (B := Cov) j‖
+  have opNonneg : 0 ≤ opPrice := norm_nonneg (widthCoefficientMap (P := P) (n := n) (B := Cov) j)
   let E := fun y : X ↦ ((opPrice*C)*ν.real univ)*Real.exp (-(c/2)*‖y‖^2)
   let fee := ∑ r ∈ Finset.range (N+1), ∫ y, E y ∂data.measure
-  have hc : 0 ≤ opPrice*C := mul_nonneg (norm_nonneg _) hC
+  have hc : 0 ≤ opPrice*C := mul_nonneg opNonneg hC
   refine ⟨fee, Finset.sum_nonneg (fun _ _ ↦ integral_nonneg (fun _ ↦
     mul_nonneg (mul_nonneg hc measureReal_nonneg) (Real.exp_pos _).le)),
       (opPrice*C)*ν.real univ,mul_nonneg hc measureReal_nonneg,?_⟩
@@ -728,7 +747,7 @@ theorem exists_material_centerAmplitude_rows [IsFiniteMeasure ν] (ck : Continuo
       ‖iteratedFDeriv ℝ k (materialWidthCoefficient j H) (p,y)‖ ≤ opPrice*C*Real.exp (-(c/2)*‖y‖^2) := by
     apply (materialWidthCoefficient_price j k H (gaussianTensorRead_smooth T M) (p,y)).trans
     have h := price (p.1,((0:ℝ),p.2)) hp y (k+j) (by omega)
-    exact (mul_le_mul_of_nonneg_left h (norm_nonneg _)).trans_eq (mul_assoc _ _ _).symm
+    exact (mul_le_mul_of_nonneg_left h opNonneg).trans_eq (mul_assoc _ _ _).symm
   let rows := angularIntegral_gaussianRows ν key ck (materialWidthCoefficient j H)
     (materialWidthCoefficient_smooth j H (gaussianTensorRead_smooth T M)) K₀ (c := c/2) (half_pos pos) hc
     data.measure (native_gaussian_integrable _ mass native (half_pos pos)) N paid v hv window openW
@@ -795,8 +814,8 @@ enters the price. -/
 theorem weightedHaar_material_jet_rows (A : GrowingPrimaryMenu J (P × (ℝ × X)) n)
     (plateau : ∀ y : X, ‖y‖ < 1 → A.cutoff y = 1) (T : (Fin n × Fin n → ℝ) →L[ℝ] B)
     (haar : Measure P) [haar.IsAddHaarMeasure] {K₀ K : Set P} (hK : IsCompact K₀)
-    (meas : MeasurableSet K) (inside : K ⊆ K₀) (weight : P → ℝ≥0∞) (D : ℝ≥0)
-    (density : weight ≤ᵐ[haar.restrict K] fun _ ↦ (D : ℝ≥0∞)) (j N : ℕ) :
+    (meas : MeasurableSet K) (inside : K ⊆ K₀) (weight : P → ℝ≥0∞) («D» : ℝ≥0)
+    (density : weight ≤ᵐ[haar.restrict K] fun _ ↦ («D» : ℝ≥0∞)) (j N : ℕ) :
     let law := (haar.restrict K).withDensity weight
     let H := materialWidthCoefficient j (gaussianTensorRead T A)
     ∃ fee ≥ 0, ∀ x : X, (∀ p ∈ K₀, (p,((0:ℝ),x)) ∈ A.parameters) → ∀ y : X, ∀ k ≤ N,
@@ -805,7 +824,7 @@ theorem weightedHaar_material_jet_rows (A : GrowingPrimaryMenu J (P × (ℝ × X
   intro law H
   let ν := law.comap ((↑) : K₀ → P)
   letI : CompactSpace K₀ := isCompact_iff_compactSpace.mp hK
-  obtain ⟨_,finite,push⟩ := weightedHaar_compact_source haar hK meas inside weight D density
+  obtain ⟨_,finite,push⟩ := weightedHaar_compact_source haar hK meas inside weight «D» density
   letI : IsFiniteMeasure ν := finite
   have eq : (fun s : X × X ↦ ∫ θ, H ((θ,s.1),s.2) ∂law) = angularIntegral ν ((↑) : K₀ → P) H := by
     funext s
@@ -817,13 +836,14 @@ theorem weightedHaar_material_jet_rows (A : GrowingPrimaryMenu J (P × (ℝ × X
   have smooth := gaussianTensorRead_smooth T A
   obtain ⟨C,hC,paid⟩ := gaussianTensorRead_price T A plateau (N+j)
   let D₀ := ‖widthCoefficientMap (P := P) (n := n) (B := B) j‖
-  refine ⟨(D₀*C)*ν.real univ,mul_nonneg (mul_nonneg (norm_nonneg _) hC) measureReal_nonneg,?_⟩
+  have hd : 0 ≤ D₀ := norm_nonneg (widthCoefficientMap (P := P) (n := n) (B := B) j)
+  refine ⟨(D₀*C)*ν.real univ,mul_nonneg (mul_nonneg hd hC) measureReal_nonneg,?_⟩
   intro x hx y k hk
   rw [eq]
   have point (θ : K₀) : ‖iteratedFDeriv ℝ k H ((θ.val,x),y)‖ ≤ (D₀*C)*Real.exp (-(A.dampingFloor/2)*‖y‖^2) := by
     apply (materialWidthCoefficient_price j k _ smooth _).trans
     have h := paid (θ.val,((0:ℝ),x)) (hx θ.val θ.property) y (k+j) (by omega)
-    exact (mul_le_mul_of_nonneg_left h (norm_nonneg _)).trans_eq (mul_assoc _ _ _).symm
+    exact (mul_le_mul_of_nonneg_left h hd).trans_eq (mul_assoc _ _ _).symm
   have result := angularIntegral_jet_price ν ((↑) : K₀ → P) continuous_subtype_val H
     (materialWidthCoefficient_smooth j _ smooth) (x,y) k (ae_of_all _ point)
   simpa only [mul_right_comm] using result
@@ -831,22 +851,22 @@ theorem weightedHaar_material_jet_rows (A : GrowingPrimaryMenu J (P × (ℝ × X
 end WeightedHaar
 
 section NativeMoment
-variable {n : ℕ} {ι M Ω Θ P : Type*} {S : Type} [Fintype ι] [TopologicalSpace M] [ChartedSpace (E n) M]
+variable {n : ℕ} {«ι» M Ω Θ P : Type*} {S : Type} [Fintype «ι»] [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [MeasurableSpace Ω]
   [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
   [MetricSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [BorelSpace Θ]
 local notation "X" => E n
 local notation "V" => E (criticalDim n)
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
-variable {k : ℕ} {site : Site} {i : ι} {σ : ℝ} {F : M → V}
-  {D : NormalMeanChart S k F (site.chart i) σ} {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω}
-  {G : CenteredGaussianMenu Ω n} {K W : Set X} {ρ : ℝ → ℝ}
+variable {k : ℕ} {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M} {i : «ι»} {σ : ℝ} {F : M → E (criticalDim n)}
+  {«D» : NormalMeanChart S k F (site.chart i) σ} {A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Ω}
+  {G : CenteredGaussianMenu Ω n} {K W : Set (E n)} {ρ : ℝ → ℝ}
   {plan : GaussianSourcePlan G site i K W ρ} {data : GaussianSourceMeasure A}
   {polar : GaussianSourcePlan.EnergyAgreement plan data} {order : ℕ} {vanish : Tendsto ρ (𝓝[>] (0:ℝ)) (𝓝 0)}
   {t : MeanIntensityField A} {ν : Measure Θ} [IsFiniteMeasure ν] {key : Θ → P}
-  {m : P × (ℝ × X) → PolynomialMark (Fin G.size) n (criticalDim n)} {density : P × (ℝ × X) → ℝ}
+  {m : P × (ℝ × E n) → PolynomialMark (Fin G.size) n (criticalDim n)} {density : P × (ℝ × E n) → ℝ}
 
 /-- Every fixed source contributes an integrable native summand of the
 actual material operator. Both factorials, the negative spatial
@@ -865,10 +885,14 @@ theorem GaussianSourcePlan.nativeTerm_integrable_of_angular_material
     let L := plan.materialFromEnergy data polar order vanish
     Integrable (L.nativeTerm t j r) L.nativeMeasure := by
   intro L
-  obtain ⟨_,_,a,ha,all⟩ := GaussianSourcePlan.exists_material_centerAmplitude_rows
+  have bought := GaussianSourcePlan.exists_material_centerAmplitude_rows
     (plan := plan) (data := data) (polar := polar) (order := order) (vanish := vanish) (t := t) (ν := ν)
-    ck sm sd menu compact c pos floor mass native j r
-  obtain ⟨rows,_,envelope⟩ := all ⟨1,one_pos⟩ le_rfl O op R reached read
+    (m := m) (density := density) (key := key) ck sm sd menu compact c pos floor mass native j r
+  refine Exists.elim bought fun _ fees ↦ ?_
+  refine Exists.elim fees.2 fun a pay ↦ ?_
+  have ha := pay.1
+  refine Exists.elim (pay.2 ⟨1,one_pos⟩ le_rfl O op R reached read) fun rows spec ↦ ?_
+  have envelope := spec.2
   have result := rows.signed_offset_integrable r le_rfl data.center center (half_pos pos) ha (envelope r) mass native
   exact L.transport.toContinuousLinearMap.integrable_comp (result.smul ((r.factorial:ℝ)⁻¹))
 
