@@ -99,7 +99,6 @@ local notation "Target" => CriticalEmbedding.E (criticalDim n)
 local notation "Site" => RetainedSite n («D».beforePulse+1)
 
 local notation "Point" => Icc (materialPulseLower 4) (materialPulseUpper 4)
-local notation "Ev" => MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label reference) (criticalDim n)
 
 
 private local instance (j : ℕ) : Fintype (RetainedPlanePoint j) := Fintype.ofFinite _
@@ -126,7 +125,7 @@ private theorem jet_cutoff_times_strength (d σ : Site → M → ℝ)
     simp only [jetHistoryStrength,Fin.lastCases_castSucc,Fin.castSucc_ne_last,if_false,mul_one]
     by_cases active : d s x=0
     · rw [active,zero_mul]
-    · have hact : σ s x=1 := interior_subset (marked s (subset_tsupport _ active))
+    · have hact : x ∈ {y | σ s y=1} := interior_subset (marked s (subset_tsupport _ active))
       have own : physicalDonorWeight σ initialReceiver C j.castSucc x=1 := by
         rw [← ord]
         exact physicalDonorWeight_on_mark σ initialReceiver C s x hact
@@ -212,7 +211,7 @@ theorem elected_event_jet_prices (J : ℕ) (e : «ι» → OpenPartialHomeomorph
     let axes := fun a y => fundedTerminalNamedAxis (L (pull y)) a
     let size := fun a y => jetHistoryStrength «D» σ strength (fun x => (p x).val) a (pull y)
     let packet₀ := fundedCarriedMainPacket T H (fun y => L (pull y)) id
-    ∀ evt : Ev,JetBudget J rp (U l) (K l) (packet₀.amplitude (receivingScale H axes size) evt) (fee l) := by
+    ∀ evt : MainPacket.Event (Label H) (criticalDim n), JetBudget J rp (U l) (K l) (packet₀.amplitude (receivingScale H axes size) evt) (fee l) := by
   classical
   let masks (l : «ι») : OldLine n ⊕ Site → Model → ℝ := Sum.elim
     (fun i => installedOptionalMask «D» sf ds i ∘ ((e l).symm : Model → M))
