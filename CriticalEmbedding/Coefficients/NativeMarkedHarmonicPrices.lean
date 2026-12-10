@@ -155,8 +155,8 @@ theorem elected_marked_harmonic_prices {«ι» : Type*} [Finite «ι»] (k J : �
     (φ : M → ℝ) (smooth : ContMDiff IM 𝓘(ℝ,ℝ) ∞ φ) :
     ∃ Q > (0:ℝ), ∀ w : «ι» → Model → Fin k → ℝ,
       (∀ l,ContDiffOn ℝ ∞ (w l) (U l)) → (∀ l,∀ x∈U l,∀ i,|w l x i|≤1) →
-      ∃ rmax > (0:ℝ), rmax≤1 ∧ ∀ r₀ : Scale,(r₀:ℝ)≤rmax →
-      ∀ rp : «ι» → Scale,(∀ l,(rp l:ℝ)≤r₀) → ∀ q∈Kpar,
+      ∃ rmax > (0:ℝ), rmax≤1 ∧ ∀ r₀ : FiniteInstallationFamily.Scale,(r₀:ℝ)≤rmax →
+      ∀ rp : «ι» → FiniteInstallationFamily.Scale,(∀ l,(rp l:ℝ)≤r₀) → ∀ q∈Kpar,
       ∀ (l : «ι») (V S : Set Model),IsOpen V → V⊆U l → S⊆V∩K l →
       ∀ (Y : Type*) [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
         (p : Model → Y) (v : Fin k → Model → Y),

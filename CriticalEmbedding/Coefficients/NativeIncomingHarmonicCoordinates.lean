@@ -80,7 +80,7 @@ open Installation.FiniteInstallationFamily Installation.PulseWindowAcceleration 
 local notation "T" => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord radius B spray
 local notation "Harm" => markedChartHarmonic «D» raw z m ρ sf θ d ds ε δ C code seed ord radius B spray
 
-private theorem coordinate_paid {J d : ℕ} {r : Scale} {V S : Set Model} {Z : Model → CriticalEmbedding.E d}
+private theorem coordinate_paid {J d : ℕ} {r : FiniteInstallationFamily.Scale} {V S : Set Model} {Z : Model → CriticalEmbedding.E d}
     {Q : ℝ} (hV : IsOpen V) (hS : S⊆V) (full : JetBudget J r V S Z Q) (i : Fin d) :
     JetBudget J r V S (fun y => Z y i) Q := by
   let coord : CriticalEmbedding.E d →L[ℝ] ℝ := PiLp.proj 2 (fun _ : Fin d => ℝ) i
@@ -105,7 +105,7 @@ theorem elected_incoming_harmonic_coordinates {«ι» : Type*} [Finite «ι»] (
     (chart : ∀ l,U l⊆(e l).target) (φ : M → ℝ) (hφ : ContMDiff IM 𝓘(ℝ,ℝ) ∞ φ) :
     ∃ Q > (0:ℝ), ∀ weight : Fin k → M → ℝ,
       (∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight i)) → (∀ i x, |weight i x|≤1) →
-      ∃ rmax > (0:ℝ), rmax≤1 ∧ ∀ (base rp : Scale),(base:ℝ)≤rmax → (rp:ℝ)≤base →
+      ∃ rmax > (0:ℝ), rmax≤1 ∧ ∀ (base rp : FiniteInstallationFamily.Scale),(base:ℝ)≤rmax → (rp:ℝ)≤base →
       ∀ {N m' : ℕ} (data : Recipe M m' k),data.weight=weight → data.pulsePhase=φ →
       ∀ (cols : InitialColumns M N m' k) (F : M → CriticalEmbedding.E N) (prior : State M N)
         (valid : cols.Valid (n := n) data F) (carry : Carries (n := n) F prior),
