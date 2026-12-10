@@ -70,7 +70,7 @@ theorem materialSignedReading_norm (l : Row) (w : ℝ) (hw : 0 < w) («λ₀» :
     ‖materialSignedReading l w «λ₀» d‖ ≤ 4*K := by
   calc
     _ ≤ ∑ k ∈ l.support, ‖((l k:ℝ)*(w/«λ₀» k)) • d k‖ := norm_sum_le _ _
-    _ ≤ ∑ k ∈ l.support, |(l k:ℝ)|*K := by
+    _ ≤ ∑ k ∈ l.support, |(l k:ℝ)| * K := by
       apply Finset.sum_le_sum
       intro k hk
       have pos := hw.trans_le (fast k hk)
@@ -128,9 +128,11 @@ theorem materialInteger_center_from_chart_readings (L : Site) (i : «ι») (l : 
     materialGridCenterCarrier L i l x z = Complex.ofRealCLM.comp (materialSignedReading l
       (L.amplitude^x) (L.wavelength i) d) := by
   intro d
-  rw [materialGridCenterCarrier_eq L i l x z fast reg]
+  refine Eq.trans (normalized_carrier_fderiv_and_jet_bound l (L.phase i) (L.wavelength i)
+    (Real.rpow_pos_of_pos L.positive x) fast 1 z reg).1 ?_
   apply congrArg (fun u : StrongDual ℝ X ↦ Complex.ofRealCLM.comp u)
-  apply materialSignedReading_congr
+  refine materialSignedReading_congr l (L.amplitude^x) (L.wavelength i)
+    (fun k ↦ fderiv ℝ (L.phase i k) z) d ?_
   intro k hk
   exact (germ k hk).fderiv_eq.trans (materialAffinePhase_center_reading L.atlas L.center L.scale i (src k)
     (letter k) (offset k) z hz (hit k hk))
@@ -402,6 +404,10 @@ abbrev materialKernelRiesz (j : S ≃ₗ[ℝ] SymmetricSquare V) (C : S →L[ℝ
 
 end KernelPencil
 
+private def materialTwoBasis (D : Type*) [NormedAddCommGroup D] [NormedSpace ℝ D]
+    [FiniteDimensional ℝ D] (dim : finrank ℝ D = 2) : Basis (Fin 2) ℝ D :=
+  finBasisOfFinrankEq ℝ D dim
+
 /-- On an angular host which detects all genuine quadratics, choose the
 second ordinary ray so that the *actual* pencil on the sum of the two
 rays is regular. The other ray may itself have a singular pencil. -/
@@ -426,8 +432,8 @@ theorem exists_mixed_riesz_pencil_regular_ray
     B.toLinearMap.finrank_range_add_finrank_ker
   have horth := B.range.finrank_add_finrank_orthogonal
   have hc : finrank ℝ B.rangeᗮ = 2 := by omega
-  let b := finBasisOfFinrankEq ℝ B.ker hk
-  let c := finBasisOfFinrankEq ℝ B.rangeᗮ hc
+  let b := materialTwoBasis B.ker hk
+  let c := materialTwoBasis B.rangeᗮ hc
   let coordinates := schurOperatorCoordinates B b c
   let L := coordinates.toContinuousLinearMap.comp ((rankQNormalBlock B).comp A)
   let K (z : StrongDual ℝ V) := coordinates (rankQSchur B (B + A z))
@@ -435,7 +441,7 @@ theorem exists_mixed_riesz_pencil_regular_ray
   obtain ⟨form,nonzero,read⟩ := exists_schur_minor_quadratic L.toLinearMap onto
   obtain ⟨θ,hθ,hv⟩ := detect form nonzero
   let v := angle θ
-  have hvdet : (L v).det ≠ 0 := by rwa [←read]
+  have hvdet : (L v).det ≠ 0 := fun h ↦ hv ((read v).trans h)
   obtain ⟨hzero,_,hder⟩ := actual_pencil_schur_data B b c A
   have hK0 : K 0 = 0 := hzero
   have hKder : HasFDerivAt K L 0 := hder
@@ -461,7 +467,8 @@ theorem exists_mixed_riesz_pencil_regular_ray
   filter_upwards [good,pivot.filter_mono nhdsWithin_le_nhds] with t ht ha
   have hdet : (K (t • v)).det ≠ 0 := by
     intro hz
-    simp only [Matrix.det_smul,hz,mul_zero] at ht
+    apply ht
+    rw [Matrix.det_smul, hz, mul_zero]
   have full := Matrix.rank_of_isUnit (K (t • v))
     ((K (t • v)).isUnit_iff_isUnit_det.mpr (isUnit_iff_ne_zero.mpr hdet))
   have rk := actual_pencil_rank_eq_add_schur_matrix_rank B (B + A (t • v)) b c ha
@@ -600,9 +607,10 @@ theorem exists_material_mixed_center_regular_radial_line
   have square : finrank ℝ (StrongDual ℝ X) = finrank ℝ B.ker :=
     (finrank_eq_card_basis β).trans (finrank_eq_card_basis (u.map e.symm.toLinearEquiv)).symm
   obtain ⟨θ,hθ,ht⟩ := exists_mixed_riesz_pencil_regular_ray j B ξ₁ angle room ordinary square transverse detect
-  obtain ⟨t,hpos,hinj⟩ := ((self_mem_nhdsWithin : Set.Ioi (0:ℝ) ∈ 𝓝[>] (0:ℝ)).and ht).exists
+  have right : ∀ᶠ t : ℝ in 𝓝[>] (0:ℝ), 0 < t := self_mem_nhdsWithin
+  obtain ⟨t,hpos,hinj⟩ := (right.and ht).exists
   let R := materialCenterRowLinear j β u B e rows
-  rw [normedMixedStressPencil_eq_mixedStressPencil] at hinj
+  change Injective (mixedStressPencil j B (ξ₁ + t • angle θ)) at hinj
   have nonsing := materialCenterCoefficientMatrix_det_ne_zero_of_injective j β u B e rows _ hinj
   refine ⟨θ,hθ,t,hpos,fun offset ↦ ?_⟩
   change ∀ᶠ s : ℝ in Filter.cofinite, (R (offset + s • (ξ₁ + t • angle θ))).det ≠ 0
@@ -679,7 +687,8 @@ theorem exists_material_mixed_word_radial_sublevel [DecidableEq κ]
   have square : finrank ℝ (StrongDual ℝ X) = finrank ℝ B.ker :=
     (finrank_eq_card_basis β).trans (finrank_eq_card_basis (u.map e.symm.toLinearEquiv)).symm
   obtain ⟨θ,hθ,ht⟩ := exists_mixed_riesz_pencil_regular_ray j B (d a) ang room ordinary square transverse detect
-  obtain ⟨t,hpos,hinj⟩ := ((self_mem_nhdsWithin : Set.Ioi (0:ℝ) ∈ 𝓝[>] (0:ℝ)).and ht).exists
+  have right : ∀ᶠ t : ℝ in 𝓝[>] (0:ℝ), 0 < t := self_mem_nhdsWithin
+  obtain ⟨t,hpos,hinj⟩ := (right.and ht).exists
   let dθ := Function.update d b (ang θ)
   let C₁ := materialCenterRowLinear j β u B e rows
   let A₁ := C₁ (dθ a + t • dθ b)
@@ -756,7 +765,7 @@ theorem exists_material_mixed_word_from_installed_sheets [DecidableEq κ]
   have normal := physical_sheet_full_normal second
   obtain ⟨U,openU,inU,test⟩ := ordinary_test_of_homogeneous_square_pencil hr A chart square high normal
   obtain ⟨_,_,_,_,_,acc,_⟩ := exists_homogeneous_pencil_host_jet_floor hr A chart square high normal
-  obtain ⟨x,hx,hord⟩ := (mem_closure_iff.mp acc) (O ∩ U) (hO.inter openU) ⟨h₀,inU⟩
+  obtain ⟨x,hx,hord⟩ := (_root_.mem_closure_iff.mp acc) (O ∩ U) (hO.inter openU) ⟨h₀,inU⟩
   let room := {z : Z | z ∈ O ∩ U ∧ finrank ℝ (A (chart (1,z))).ker = 2}
   have detect (f : QuadraticForm ℝ (StrongDual ℝ X)) (hf : f ≠ 0) :
       ∃ z ∈ room, f (reader (chart (1,z))) ≠ 0 := by
