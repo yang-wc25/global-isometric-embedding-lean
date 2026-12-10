@@ -197,11 +197,11 @@ local notation "workAt" i:arg win:arg fund:arg rad:arg => jetWithNativeTangentLi
 open Installation.PolarGap Installation.FiniteStageMetricBudget GlobalEmbedding.NormalPolar GlobalEmbedding.Offline
 open scoped NNReal
 private abbrev refJetAlignment {Reg Lab Donor Copy : Type*} {n' d' N' : ℕ}
-    (w : Window Reg Lab Donor Copy n' d' N') (c : CriticalEmbedding.E n')
+    (w : Window Reg Lab Donor Copy n' d' N') (ratio oldCap : ℝ) (c : CriticalEmbedding.E n')
     (r : FiniteInstallationFamily.Scale) (μ held : ℝ) (U K : Set (CriticalEmbedding.E n')) :
     Window Reg Lab Donor Copy n' d' N' :=
   {w with
-    center := c,scale := r,μ := μ,C := held,
+    t := ratio, eOld := oldCap, center := c,scale := r,μ := μ,C := held,
     domain := (fun y => c+(r:ℝ) • y) ⁻¹' U,observations := (fun y => c+(r:ℝ) • y) ⁻¹' K}
 
 variable {atlas}
@@ -214,7 +214,7 @@ local notation "Receipt" i:arg J:arg U₀:arg init:arg history:arg lead:arg tail
     (atlas:=atlas) i J U₀ (fun _ => init) history lead tail strength
 
 variable (J : ℕ) (charge fund cap τ : ℝ)
-local notation "prepared" i:arg y:arg start:arg => refJetAlignment ({start with t := τ, eOld := cap} : Local)
+local notation "prepared" i:arg y:arg start:arg => refJetAlignment start τ cap
   y terminalWidth αt strength (U.patch i) (tsupport (atlas.cutoff i))
 local notation "funded" i:arg y:arg start:arg => workAt i (prepared i y start) (fun _ => fund) (fun _ => pulseWidth)
 
