@@ -43,6 +43,37 @@ private local instance compactAngle : CompactSpace Real.Angle := by
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
+open Installation.TerminalMetricBudget.InstalledPacket
+
+/-- Read a row on the chosen chart directly from the very same slow
+table. The acceleration and polar fields play no role in this step. -/
+private theorem carriedChartPhaseSmooth
+    {n N m : ℕ} {Reg Ord Res Ax Mode Site M : Type*} [Fintype Reg]
+    [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+    [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
+    {W : M → Type*} [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)]
+    [∀ x, CompleteSpace (W x)]
+    (T : TerminalFourierData Reg Res Mode M W)
+    (H : SlowDebit.FourPartData Ord Res Ax Mode Site M)
+    (L : ∀ x, WithLp 2 (CriticalEmbedding.E (m+1) × W x) →ₗᵢ[ℝ] CriticalEmbedding.E N)
+    (receive : Ax → Fin (m+1))
+    (slow : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,Reg → ℝ) ∞ T.slow)
+    (e : OpenPartialHomeomorph M (CriticalEmbedding.E n))
+    (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ,CriticalEmbedding.E n) ∞ M)
+    (U : Set (CriticalEmbedding.E n)) (hu : U ⊆ e.target) (j : physicalTerminalLabels H) :
+    ContDiffOn ℝ ∞ ((terminalCarriedChart T H L receive (e.symm : CriticalEmbedding.E n → M)).phase j) U := by
+  have rd (k : Reg → ℤ) : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (T.read k) := by
+    change ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (fun x => ∑ i : Reg, (k i : ℝ) * T.slow x i)
+    apply ContMDiff.sum
+    intro i _
+    exact (show ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (fun _ : M => (k i : ℝ)) from contMDiff_const).mul
+      ((contMDiff_pi_module_iff.mp slow) i)
+  have hj : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (terminalLabelAngle T H j) := by
+    unfold terminalLabelAngle
+    exact rd _
+  rw [terminalLabelAngle_chart]
+  exact ((hj.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas he)).contDiffOn).mono hu
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
@@ -285,13 +316,10 @@ theorem original_funded_terminal_map_smooth
     (native_funded_step_smooth (N:=criticalDim n) «D» H₁ z m raw rawSmooth ε ψ)
     hF.1 hF.2 cosOK sinOK named (fun _ _ j _ => hd j) (fun i _ j _ => (hd j).mul (amp i))
   refine ⟨smooth.1,smooth.2.1,smooth.2.2.1,smooth.2.2.2.1,smooth.2.2.2.2,?_⟩
-  let packets := fun i => fundedCarriedMainPacket (terminalFourierChartData table (pull i))
-    (terminalDebitChartData H₁ (pull i)) (fun y => lastLift ((pull i) y)) id
-  have regularRow (i : «ι») (j : Cells) : ContDiffOn ℝ ∞ ((packets i).phase j) (U i) := by
-    exact chart_reading_smooth («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf)
-      (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (B:=B)
-      (spray:=spray) (q:=mapRawDecode (n:=n) q) (atlas:=atlas)
-      rawSmooth i ((packets i).row j) (U i) (target i)
+  let packets := fun i => terminalCarriedChart table H₁ lastLift id (pull i)
+  have regularRow (i : «ι») (j : Cells) : ContDiffOn ℝ ∞ ((packets i).phase j) (U i) :=
+    carriedChartPhaseSmooth (N:=criticalDim n) (W:=fun x : M => Nrm x) table H₁ lastLift id
+      slow (atlas.chart i) (atlas.smoothChart i) (U i) (target i) j
   obtain ⟨K,kn,buy⟩ := history_terminal_displacement_on_priced_atlas
     (Reg:=Register n) (d:=criticalDim n) (N:=criticalDim n) (Donor:=Fin «D».beforePulse) (Copy:=Fin 2)
     atlas.chart (fun i => (packets i).phase) (fun i => (packets i).eventPhase) initialCharge
