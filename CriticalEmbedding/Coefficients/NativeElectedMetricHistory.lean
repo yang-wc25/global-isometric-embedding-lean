@@ -135,11 +135,13 @@ theorem mean_original_coordinate_read (read : (∀ τ : M → Time,
   intro x L
   rw [(read τ).2.2 A x (L v) (L w)] <;> rfl
 
-local notation "innerData" =>
+private abbrev metricHistoryRecipe : Recipe M «D».beforePulse 4 :=
   ({ (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) with
       amplitude := fun i => physicalDonorWeight χ
         (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n)))
         strength i.castSucc } : Recipe M «D».beforePulse 4)
+local notation "innerData" => metricHistoryRecipe («D» := «D») (raw := raw) (z := z) (m := m)
+  (ρ := ρ) (θ := θ) (ds := ds) (ε := ε) (strength := strength) (weight := weight) (χ := χ)
 local notation "member₄" => (fun (i : Fin 4) (x : M) _ => (And.left (And.right (And.right (And.right fields)))) i x)
 local notation "physicalHeight" => inventoryHeight «D» height
 local notation "initial" => referenceGraph u physicalHeight s
@@ -196,6 +198,31 @@ theorem placed_inner_history_reads (hμ : 0<μ) (read : (∀ τ : M → Time,
     dsimp only
     rw [inventory_graph_tensor «D» h₇ u height s place.smooth hh]
     exact mean_original_coordinate_read (g := g) (h₇ := h₇) (height := height) (s := s) (u := u) (seed := seed) (spray := spray) (q := q) read τ e z v w
+
+section FixedPartitions
+open Incidence.ActualCopies
+local notation "Group" => DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))
+variable (core : RetainedSite n («D».beforePulse+1) → Set M) (copies : ClosedCopyPrograms «D».name core d ds)
+
+def originalPaidCopyWeight (g : Group) (c : Fin 2) (x : M) : ℝ :=
+  ((ClosedCopyPrograms.partitions (I := IM) «D».name core d ds copies).choose g c) x
+
+/-- The two factors used in the invoice are the fixed protected partition
+of the original selected core. Their product with each active scalar
+sums to that scalar on the whole manifold. -/
+theorem originalPaidCopyWeight_reads (g : Group) (k : M → ℝ) (hk : ContMDiff IM 𝓘(ℝ,ℝ) ∞ k)
+    (hs : support k⊆typeSites (fun j => tsupport (ds j)) upperSiteLabel (fundedReceiver «D».name) g.1) :
+    (∀ c,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x => originalPaidCopyWeight core copies g c x • k x) ∧
+      tsupport (fun x => originalPaidCopyWeight core copies g c x • k x)⊆
+        goodCopy (fun j => tsupport (ds j)) upperSiteLabel «D».name g c) ∧
+    ∀ x,∑ c,originalPaidCopyWeight core copies g c x • k x=k x := by
+  let h := ClosedCopyPrograms.partitions (I := IM) «D».name core d ds copies
+  have piece := (h.choose_spec g).2 k hk hs
+  exact ⟨piece.1,piece.2.1⟩
+
+
+#print axioms originalPaidCopyWeight_reads
+end FixedPartitions
 
 section TruePrefixPayment
 local notation "α" => (fun i : Fin «D».beforePulse => A*ratios i)
@@ -309,6 +336,28 @@ theorem original_elected_prefix_balance (hn : 100≤n)
     _ = originalResidual g (moves (bCount+1)) x v w/αt^2-(zeroValue x v w)/αt^2 := sub_div _ _ _
     _ = _ := by rw [balance,←remaining]; ring
 
+/-- The last step uses the exact Gram increment of its terminal map.
+The same identity then applies to the map built with the funded copies. -/
+theorem original_terminal_balance_for_map (terminalMap : M → CriticalEmbedding.E (criticalDim n))
+    (hn : 100≤n)
+    (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (hA : 0<A) (hord : ∀ i,0<ratios i) (hp : 0<rp) (ht : 0<rt)
+    (x : M) (v w : TangentSpace IM x) :
+    let err := (inducedMetric (I := IM) terminalMap x v w-inducedMetric (I := IM) (moves (bCount+1)) x v w-
+      zeroValue x v w)/αt^2
+    originalResidual g terminalMap x v w/αt^2 =
+      (g₀.inner x v w-inducedMetric (I := IM) u x v w-(H₁).family A x v w)/αt^2 -
+        (∑ i∈Finset.range (bCount+1),(slope i/αt)^2*errs i x v w)-err := by
+  intro err
+  have h := original_elected_prefix_balance (hh := hh) (place := place) (seed := seed)
+    (spray := spray) (q := q) width pulseWidth doors hn hz hA hord hp ht x v w
+  rw [←h]
+  change (g.inner x v w-inducedMetric (I := IM) terminalMap x v w)/αt^2 =
+    ((g.inner x v w-inducedMetric (I := IM) (moves (bCount+1)) x v w)-_) / αt^2 -
+      (inducedMetric (I := IM) terminalMap x v w-inducedMetric (I := IM) (moves (bCount+1)) x v w-_) / αt^2
+  ring
+
+#print axioms original_terminal_balance_for_map
 #print axioms original_elected_terminal_means
 #print axioms original_elected_prefix_balance
 end TruePrefixPayment

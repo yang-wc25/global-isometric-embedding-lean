@@ -168,11 +168,13 @@ theorem elected_metric_history (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) 
 #print axioms elected_metric_history
 end ElectedRotationHistory
 
-local notation "innerData" =>
+private abbrev balancedHistoryRecipe : Recipe M «D».beforePulse 4 :=
   ({ (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) with
       amplitude := fun i => physicalDonorWeight χ
         (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n)))
         strength i.castSucc } : Recipe M «D».beforePulse 4)
+local notation "innerData" => balancedHistoryRecipe («D» := «D») (raw := raw) (z := z) (m := m)
+  (ρ := ρ) (θ := θ) (ds := ds) (ε := ε) (strength := strength) (weight := weight) (χ := χ)
 local notation "member₄" => (fun (i : Fin 4) (x : M) _ => (And.left (And.right (And.right (And.right fields)))) i x)
 local notation "physicalHeight" => inventoryHeight «D» height
 local notation "initial" => referenceGraph u physicalHeight s
@@ -220,22 +222,6 @@ local notation "Group" => DuplicateGroup (Primary (count n) × Fin (colors n)) (
 variable (rawSmooth : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw i))
   (core : RetainedSite n («D».beforePulse+1) → Set M) (copies : ClosedCopyPrograms «D».name core d ds) (terminalWidth : Installation.TerminalMetricBudget.Scale)
 
-def originalPaidCopyWeight (g : Group) (c : Fin 2) (x : M) : ℝ :=
-  ((ClosedCopyPrograms.partitions (I := IM) «D».name core d ds copies).choose g c) x
-
-/-- The two factors used in the invoice are the fixed protected partition
-of the original selected core. Their product with each active scalar
-sums to that scalar on the whole manifold. -/
-theorem originalPaidCopyWeight_reads (g : Group) (k : M → ℝ) (hk : ContMDiff IM 𝓘(ℝ,ℝ) ∞ k)
-    (hs : support k⊆typeSites (fun j => tsupport (ds j)) upperSiteLabel (fundedReceiver «D».name) g.1) :
-    (∀ c,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x => originalPaidCopyWeight core copies g c x • k x) ∧
-      tsupport (fun x => originalPaidCopyWeight core copies g c x • k x)⊆
-        goodCopy (fun j => tsupport (ds j)) upperSiteLabel «D».name g c) ∧
-    ∀ x,∑ c,originalPaidCopyWeight core copies g c x • k x=k x := by
-  let h := ClosedCopyPrograms.partitions (I := IM) «D».name core d ds copies
-  have piece := (h.choose_spec g).2 k hk hs
-  exact ⟨piece.1,piece.2.1⟩
-
 local notation "ψ" => originalPaidCopyWeight core copies
 local notation "paidPhase" => (fun i : Fin (bCount+1) => Fin.lastCases (Recipe.pulsePhase innerData) (Recipe.phase innerData) i)
 local notation "paidStrength" => paidHistoryStrength «D» χ strength (fun x => Subtype.val (speed x))
@@ -256,14 +242,8 @@ theorem original_funded_terminal_balance (hn : 100≤n)
     originalResidual g last x v w/αt^2 =
       (g₀.inner x v w-inducedMetric (I := IM) u x v w-(H₁).family A x v w)/αt^2 -
         (∑ i∈Finset.range (bCount+1),(slope i/αt)^2*errs i x v w)-err := by
-  intro err
-  have h := original_elected_prefix_balance (hh := hh) (place := place) (seed := seed)
-    (spray := spray) (q := q) width pulseWidth doors hn hz hA hord hp ht x v w
-  rw [←h]
-  change (g.inner x v w-inducedMetric (I := IM) last x v w)/αt^2 =
-    ((g.inner x v w-inducedMetric (I := IM) (moves (bCount+1)) x v w)-_) / αt^2 -
-      (inducedMetric (I := IM) last x v w-inducedMetric (I := IM) (moves (bCount+1)) x v w-_) / αt^2
-  ring
+  exact original_terminal_balance_for_map (hh := hh) (place := place) (seed := seed)
+    (spray := spray) (q := q) width pulseWidth doors last hn hz hA hord hp ht x v w
 
 #print axioms original_funded_terminal_balance
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
