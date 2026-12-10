@@ -86,9 +86,9 @@ def OriginalOpeningReserve (P V : T → D₂ →ₗ[ℝ] Matrix ι (Fin 2) ℝ) 
 theorem OriginalOpeningReserve.to_spectrum {P V : T → D₂ →ₗ[ℝ] Matrix ι (Fin 2) ℝ}
     {b : Fin 2 → D₂} {whereGood : T → Prop} {δ : ℝ} (reserve : OriginalOpeningReserve P V b whereGood δ) :
     OriginalOpeningSpectrum P V b whereGood δ := by
-  obtain ⟨p,L,t,R,slope,gap,c,upper,price,d,root,H,hp,pb,hL,Lt,tR,Rb,ps,_,pc,_,_,_,_,hit,irr,_,_,on,_⟩ := reserve
+  obtain ⟨p,L,t,R,slope,gap,c,upper,price,d,root,H,hp,pb,hL,Lt,tR,Rb,ps,_,pc,_,_,_,_,hit,irr,_,_,atTime,_⟩ := reserve
   obtain ⟨geom,ds,_,smr,small,_,_,compat,smH,sym,interpolates,im,_,gram,eq,plus,_,minus,_⟩ :=
-    on t ⟨Lt.le,tR.le⟩
+    atTime t ⟨Lt.le,tR.le⟩
   exact ⟨p,t,c,d,root,H,hp,pb,hL.trans Lt,tR.trans Rb,geom,pc,smr,small,compat,smH,sym,interpolates,
     im,gram,eq,plus,minus,ps.trans ds,hit,irr⟩
 
@@ -124,7 +124,7 @@ theorem buy_original_opening_reserve (P V : T → D₂ →ₗ[ℝ] Matrix ι (Fi
   have strict : p∈Metric.ball (0:ℝ) ρ := by
     rw [Metric.mem_ball,Real.dist_eq,sub_zero,abs_of_pos hp]
     exact (half_lt_self (lt_min hbound hρ)).trans_le (min_le_right _ _)
-  obtain ⟨smTime,left,right,on,ht,hit,unique,inverse,divisors⟩ := all p pr
+  obtain ⟨smTime,left,right,atTime,ht,hit,unique,inverse,divisors⟩ := all p pr
 
   let UU := fun y : T => rightChartColumns (physicalRightColumns (P y) b) (root y)
   let ZZ := fun y : T => sqrtWeightedColumns (phaseImaginaryWeight (H y)) (UU y)
@@ -143,7 +143,7 @@ theorem buy_original_opening_reserve (P V : T → D₂ →ₗ[ℝ] Matrix ι (Fi
       rw [abs_of_neg hn] at lower
       change minus y< -c
       linarith only [lower]
-    · obtain ⟨physical,_,_,_,_⟩ := on (τ p) ⟨ht.1.le,ht.2.le⟩
+    · obtain ⟨physical,_,_,_,_⟩ := atTime (τ p) ⟨ht.1.le,ht.2.le⟩
       exact physical.2.1
   have moving : ∀ᶠ p' in 𝓝 p,τ p'∈Ioo L R ∧ plus (p',τ p')/|minus (p',τ p')|=quadraticSurd q := by
     filter_upwards [Metric.isOpen_ball.mem_nhds strict] with p' hclose
@@ -163,11 +163,11 @@ theorem buy_original_opening_reserve (P V : T → D₂ →ₗ[ℝ] Matrix ι (Fi
     have near : dist (p,s) ((0,0):T) < ε := by
       simpa [Prod.dist_eq,Real.dist_eq,abs_of_pos hp,abs_of_pos hsPos] using
         max_lt (pb.trans_le (min_le_left _ _)) (hsBound.trans_le (min_le_left _ _))
-    obtain ⟨physical,pfloor,pmax,nfloor,nmax⟩ := on s hs
+    obtain ⟨physical,pfloor,pmax,nfloor,nmax⟩ := atTime s hs
     obtain ⟨ds,sρ,sr,small,sU,sV,compat,sH,sym,interpolates,im,ind,gram,eq,_,_,_,es₁,es₂,_⟩ := physical
     exact ⟨window near hp.ne',ds,sρ,sr,small,sU,sV,compat,sH,sym,interpolates,im,ind,gram,eq,
       pfloor,pmax,nfloor,nmax,es₁,es₂⟩
-  · obtain ⟨ph,_,_,_,_⟩ := on (τ p) ⟨ht.1.le,ht.2.le⟩
+  · obtain ⟨ph,_,_,_,_⟩ := atTime (τ p) ⟨ht.1.le,ht.2.le⟩
     obtain ⟨_,_,_,_,_,_,compat,_,_,_,_,_,gram,eq,_⟩ := ph
     exact simple_at_irrational_ratio _ _ _ compat gram eq (hit.symm ▸ quadraticSurd_irrational q)
 
@@ -232,11 +232,11 @@ theorem OriginalOpeningReserve.map {P V : T → D₂ →ₗ[ℝ] Matrix ι (Fin 
     {g g' : T → Prop} {δ : ℝ} (bought : OriginalOpeningReserve P V b g δ) (keep : ∀ z,g z → g' z) :
     OriginalOpeningReserve P V b g' δ := by
   obtain ⟨p,L,t,R,slope,gap,c,cap,price,d,root,H,hp,pb,hL,Lt,tR,Rb,ps,pg,pc,cc,pprice,
-    lo,hi,hit,irr,unique,inverse,on,divisors⟩ := bought
+    lo,hi,hit,irr,unique,inverse,atTime,divisors⟩ := bought
   refine ⟨p,L,t,R,slope,gap,c,cap,price,d,root,H,hp,pb,hL,Lt,tR,Rb,ps,pg,pc,cc,pprice,
     lo,hi,hit,irr,unique,inverse,?_,divisors⟩
   intro s hs
-  exact ⟨keep (p,s) (on s hs).1,(on s hs).2⟩
+  exact ⟨keep (p,s) (atTime s hs).1,(atTime s hs).2⟩
 
 theorem OriginalOpeningReserve.mono_radius {P V : T → D₂ →ₗ[ℝ] Matrix ι (Fin 2) ℝ}
     {b : Fin 2 → D₂} {g : T → Prop} {α β : ℝ} (bought : OriginalOpeningReserve P V b g α) (ab : α≤β) :
