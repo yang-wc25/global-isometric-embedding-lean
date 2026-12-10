@@ -66,7 +66,6 @@ local notation "Sols" => solvedScalarFamily layout ds restoredBase₀ ε
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
-
 local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
 local notation "yAt" => (fun (v : Ang) => ((extChartAt I₀ x x,v,s.val) : Host))
 local notation "Row" => frameOptionalRow D raw z sf ds b x
@@ -75,7 +74,6 @@ local notation "Offset" => originalNominatedOffset x s c b
 local notation "HostCoeffs" => FourColumnFamily n (Nrm x)
 local notation "Mark" => (Ang × Nrm x)
 local notation "FullMark" => (Mark × Pol)
-
 
 local notation "root" => originalNominatedRoot (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (code := code) (f := f) D raw z m ρ sf θ d ds δ C ε x s c
@@ -250,11 +248,13 @@ end Cases
 
 section Physical
 
+set_option maxHeartbeats 1400000
+set_option synthInstance.maxHeartbeats 100000
+set_option Elab.async false
+
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
   (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
     (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
-  (basis : Module.Basis (Fin (n-1)) ℝ (normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x))
-  (pol : P →L[ℝ] (J → Old x →L[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)) (R : OldLine n → ℝ)
 
 local notation "Case" => RootChartCase (n/20) (n-1)
 
@@ -271,8 +271,6 @@ def originalMarkCaseSet (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) (pol : P 
         else (m₁ a.2.2).2∉Submodule.span ℝ {(m₀ a.2.2).2}) ∧
       root (m₀ a.2.2).1 (m₀ a.2.2).2 (pol a.2.1) a.1 ∧ root (m₁ a.2.2).1 (m₁ a.2.2).2 (pol a.2.1) a.1}
 
-
-
 def exceptionalParameterImages (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) (pol : P →L[ℝ] Pol) (R : OldLine n → ℝ) : Set (HostCoeffs × P) :=
   ⋃ j : Case,(fun t : HostCoeffs × (P × RootChartCoordinates j) => (t.1,t.2.1)) '' originalMarkCaseSet (f := f) (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c basis pol R j
 
@@ -283,7 +281,9 @@ def exceptionalFirstMarkImages (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) (p
 the retained first incidence its codimension drops exactly by the first
 incidence codimension n+1−p. The radius and the finite polynomial space
 are common to all pivot charts and all three types of exceptional mark. -/
-theorem original_exceptional_chart_covers (hn : 100≤n) (hR : ∀ i,0<R i) (κ : ℝ)
+theorem original_exceptional_chart_covers
+    (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) (pol : P →L[ℝ] Pol) (R : OldLine n → ℝ)
+    (hn : 100≤n) (hR : ∀ i,0<R i) (κ : ℝ)
     (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
       (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i)) (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols) :
@@ -370,13 +370,12 @@ theorem record_scale_left (A : Matrix (OldLine n) (Fin (n/20)) ℤ) (v : Ang) (r
   · exact lineMap_scale r hr l hl
   · exact funext fun i => physicalAxis_scale l _ r hr hl (angular_column_nonzero A _ i)
 
-
-
-
 /-- Every genuinely different pair of original projective roots enters
 the finite coordinate diagrams. The retained representative has exactly
 the same projector record as the initially nominated mark. -/
-theorem original_two_roots_in_cover {a : HostCoeffs} {p : P} {v w : Ang} {l m' : Nrm x}
+theorem original_two_roots_in_cover
+    (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) (pol : P →L[ℝ] Pol) (R : OldLine n → ℝ)
+    {a : HostCoeffs} {p : P} {v w : Ang} {l m' : Nrm x}
     (en : ∀ i,‖a i‖^2=(R i)^2) (rank : allFourRankThree a) (hl : l≠0) (hm : m'≠0)
     (first : root v l (pol p) a) (second : root w m' (pol p) a)
     (distinct : AngleLift v≠AngleLift w ∨ Submodule.span ℝ {l}≠Submodule.span ℝ {m'}) :
@@ -424,7 +423,9 @@ theorem original_two_roots_in_cover {a : HostCoeffs} {p : P} {v w : Ang} {l m' :
       exact (originalRoot_rescale (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi)
         (code := code) (f := f) D raw z m ρ sf θ d ds δ C ε x s c hβ).mpr second
 
-theorem original_singular_root_in_cover {a : HostCoeffs} {p : P} {v «ω» : Ang} {l dl : Nrm x}
+theorem original_singular_root_in_cover
+    (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) (pol : P →L[ℝ] Pol) (R : OldLine n → ℝ)
+    {a : HostCoeffs} {p : P} {v «ω» : Ang} {l dl : Nrm x}
     (en : ∀ i,‖a i‖^2=(R i)^2) (rank : allFourRankThree a) (hl : l≠0) (hit : root v l (pol p) a)
     (dir : direction v «ω» l dl (pol p) a) (nonradial : «ω»≠0 ∨ dl∉Submodule.span ℝ {l}) :
     (a,p)∈(exceptionalParameterImages (f := f) (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c basis pol R) ∧ ∃ l₀,((a,p),v,l₀)∈(exceptionalFirstMarkImages (f := f) (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c basis pol R) ∧ record z.oldRows (AngleLift v) l₀=record z.oldRows (AngleLift v) l := by
@@ -453,7 +454,9 @@ theorem original_singular_root_in_cover {a : HostCoeffs} {p : P} {v «ω» : Ang
 If the originally nominated witness is a different projective mark, the
 two-root diagram applies to this new pair. Otherwise both records agree.
 Thus the bounds also cover the entire inverse image over the parameter. -/
-theorem every_original_root_over_exceptional_in_cover {a : HostCoeffs} {p : P}
+theorem every_original_root_over_exceptional_in_cover
+    (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) (pol : P →L[ℝ] Pol) (R : OldLine n → ℝ)
+    {a : HostCoeffs} {p : P}
     (en : ∀ i,‖a i‖^2=(R i)^2) (rank : allFourRankThree a)
     (bad : ∃ v l,l≠0 ∧ root v l (pol p) a ∧
       ((∃ w m',m'≠0 ∧ root w m' (pol p) a ∧
