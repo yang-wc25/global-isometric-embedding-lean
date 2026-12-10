@@ -140,13 +140,13 @@ local notation "innerData" =>
       amplitude := fun i => physicalDonorWeight χ
         (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n)))
         strength i.castSucc } : Recipe M «D».beforePulse 4)
-local notation "member₄" => (fun (i : Fin 4) (x : M) _ => fields.2.2.2.1 i x)
+local notation "member₄" => (fun (i : Fin 4) (x : M) _ => (And.left (And.right (And.right (And.right fields)))) i x)
 local notation "physicalHeight" => inventoryHeight «D» height
 local notation "initial" => referenceGraph u physicalHeight s
 local notation "columns" => actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄
 local notation "valid" => actualGraphColumns_valid innerData f u physicalHeight s place.smooth
   (inventoryHeight_smooth «D» hh) place.immersive place.door weak member₄
-  (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
+  (fun i x => And.right ((And.left (And.right fields)) i x)) (And.left (And.right (And.right (And.right (And.right fields)))))
 
 /-- Each allowed later history of these concrete columns has the
 physical incoming speed and pulse energy. The original metric error is
