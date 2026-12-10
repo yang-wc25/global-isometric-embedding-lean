@@ -191,6 +191,9 @@ theorem original_metric_graph_response (g₀ g : Draft.Metric n M) (h₇ : 7≤n
       mul_le_mul_of_nonneg_left (by linarith only [lower]) (mul_nonneg hK (sq_nonneg A))
     _ = _ := by ring
 
+section ReservedHeight
+attribute [local instance 2000] _root_.finiteInstallationRiemannianTangentNorm
+
 /-- Choose the separating height before the horizontal bundle. Every purchase
 on that bundle gives a response for the same original metric and margins. -/
 theorem reserved_height_graph_response (h₇ : 7≤n) (g : Draft.Metric n M) :
@@ -222,6 +225,8 @@ theorem reserved_height_graph_response (h₇ : 7≤n) (g : Draft.Metric n M) :
   intro f P buy
   exact original_metric_graph_response g₀ g h₇ height s sm hs hinj
     reserve half dist cb db margin f P buy
+
+end ReservedHeight
 
 #print axioms reserved_height_graph_response
 #print axioms respondingGraphSplit_read
