@@ -389,7 +389,7 @@ theorem linearStrain_jet_on_support (ob : OpenPartialHomeomorph M X) (hob : ob �
         ((ob.symm.continuousOn.continuousAt (ob.open_target.mem_nhds ht.1)).tendsto)
       have zero : fderiv ℝ (S.realPosition ∘ (ob.symm : X → M)) t=0 := by
         change (S.realPosition ∘ (ob.symm : X → M)) =ᶠ[𝓝 t] (fun _ ↦ (0:Y)) at killed
-        erw [killed.fderiv_eq (𝕜:=ℝ),fderiv_const]
+        erw [killed.fderiv_eq (𝕜:=ℝ),fderiv_const] <;> rfl
       have vel (a : X) : weightChartVelocity ob S.realPosition t a=0 := by
         unfold weightChartVelocity
         erw [←fderiv_chart_repr_apply S.realPosition ob hob ht.1 (S.real_placement.1.contMDiffAt.mdifferentiableAt (by simp)) a,zero] <;> rfl
@@ -667,7 +667,7 @@ def primaryCosts_of_source (m depth : ℕ) (A : G.AtlasPrice L.atlas L.window (q
       apply Real.rpow_le_rpow_of_exponent_ge L.positive L.small
       norm_num
     have paid := mul_le_mul_of_nonneg_right shrink (mul_nonneg (Real.sqrt_nonneg (N:ℝ)) A.positive.le)
-    simpa only [abs_of_nonneg (Real.sqrt_nonneg _),mul_zero,zero_div,Real.rpow_zero,mul_one,mul_comm] using paid
+    simpa only [abs_of_nonneg (Real.sqrt_nonneg _),mul_zero,zero_mul,one_mul,zero_div,Real.rpow_zero,mul_one,mul_comm] using paid
   · intro b z hz k hk
     have quantity : Real.sqrt L.amplitude*H=L.amplitude^(2+1/8:ℝ) := by
       rw [Real.sqrt_eq_rpow,←Real.rpow_add L.positive]
@@ -730,7 +730,7 @@ theorem projectedResidual_of_reconstruction (m r J : ℕ) (order : gaussianProje
     _ = L.amplitude^(gain*(J:ℝ)) := by rw [Real.rpow_mul L.positive.le,Real.rpow_natCast]
     _ ≤ _ := Real.rpow_le_rpow_of_exponent_ge L.positive L.small enough
   have reg := (input.smooth i z hz u v).of_le (show (q:ℕ∞ω) ≤ (m:ℕ∞ω) by exact_mod_cast hq)
-  have reconstructed : («D».material (R.node i)).sourceProjection L.reference L.σ u v =ᶠ[𝓝 z] gainFactor • input.row i u v :=
+  have reconstructed : («D».material (R.node i)).sourceProjection L.reference L.σ u v =ᶠ[𝓝 z] (fun t ↦ gainFactor • input.row i u v t) :=
     input.reconstructed i z hz u v
   erw [(reconstructed.iteratedFDeriv ℝ q).eq_of_nhds,iteratedFDeriv_const_smul_apply' reg,norm_smul,Real.norm_eq_abs,abs_of_nonneg gainNonneg]
   calc
