@@ -126,16 +126,16 @@ theorem workingShapeWindow_displacement_smooth (w : Window Reg Label Donor Copy 
 
 section Atlas
 
-variable {M ι : Type*} [TopologicalSpace M] [ChartedSpace X M] [T2Space M]
+variable {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace X M] [T2Space M]
   [CompactSpace M] [IsManifold 𝓘(ℝ,X) ∞ M] [BoundarylessManifold 𝓘(ℝ,X) M]
-  [Fintype ι] (atlas : BufferedScalarAtlas ι n M)
+  [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M)
 
 /-- A positive original partition term supplies an entire native open
 ball in the funded observations. Its closed half-radius core is a
 neighborhood of the same material point for any given centers and
 positive terminal scale. -/
-theorem funded_shape_domains_cover (center : ι → X) (s : Scale) (x : M) :
-    ∃ i : ι, ∃ y : X, ∃ V S : Set X,
+theorem funded_shape_domains_cover (center : «ι» → X) (s : Scale) (x : M) :
+    ∃ i : «ι», ∃ y : X, ∃ V S : Set X,
       let pt := fun z : X => center i+(s:ℝ) • z
       (atlas.chart i).symm (pt y) = x ∧ IsOpen V ∧ IsClosed S ∧ S ∈ 𝓝 y ∧
       S ⊆ V ∧ V ⊆ pt ⁻¹' tsupport (atlas.cutoff i) ∧
