@@ -201,9 +201,9 @@ theorem materialSpatialJet_uniform (F : ℝ × X → Y) (O : Set (ℝ × X)) (hO
   let cost (z : ℝ × X) := dist (jet z) (jet (0,z.2))
   have cont (x : X) (hx : x ∈ K) : ContinuousAt cost (0,x) := by
     have h := smooth.continuousOn.continuousAt (hO.mem_nhds (inside x hx))
-    have hc : ContinuousAt (fun z : ℝ × X => (0, z.2)) (0, x) := continuousAt_const.prodMk continuousAt_snd
-    have h2 : ContinuousAt (jet ∘ fun z : ℝ × X => (0, z.2)) (0, x) :=
-      ContinuousAt.comp (g := jet) (f := fun z : ℝ × X => (0, z.2)) (x := (0, x)) h hc
+    have hc : ContinuousAt (fun z : ℝ × X => ((0 : ℝ), z.2)) ((0 : ℝ), x) := continuousAt_const.prodMk continuousAt_snd
+    have h2 : ContinuousAt (jet ∘ fun z : ℝ × X => ((0 : ℝ), z.2)) ((0 : ℝ), x) :=
+      ContinuousAt.comp (g := jet) (f := fun z : ℝ × X => ((0 : ℝ), z.2)) (x := ((0 : ℝ), x)) h hc
     exact h.dist h2
   let V := O ∩ cost ⁻¹' Iio δ
   have «near» (x : X) (hx : x ∈ K) : V ∈ 𝓝 ((0:ℝ),x) := by
