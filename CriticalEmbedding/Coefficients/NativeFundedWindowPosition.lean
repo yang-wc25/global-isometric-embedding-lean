@@ -8,7 +8,8 @@ observation window. -/
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 2700000
+set_option maxHeartbeats 3600000
+set_option Elab.async false
 set_option synthInstance.maxHeartbeats 200000
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -47,6 +48,50 @@ private theorem position_actual_lift (w : Window Reg Lab Donor Copy n d N)
       dualTangentLift (fderiv ℝ w.old y) ξ := by
   change freeGramRightInverse (fderiv ℝ w.old (undoTerminalPoint w (w.point y))) _ = _
   rw [undoTerminalPoint_left]; rfl
+
+private abbrev chartPositionRead {M : Type*} [TopologicalSpace M]
+    (w : Window Reg Lab Donor Copy n d N) (e : OpenPartialHomeomorph M (Eu n))
+    (F Fnew : M → Eu N) : Prop :=
+  w.old=nativePosition (F ∘ (e.symm : Eu n → M)) w.center w.scale ∧
+    (∀ y∈w.domain, (Fnew-F) (e.symm (w.point y))=(w.scale:ℝ) • w.Z y) ∧
+    EqOn (nativePosition (Fnew ∘ (e.symm : Eu n → M)) w.center w.scale)
+      (fun y => (w.old+w.Z) y-(w.scale:ℝ)⁻¹ • (Fnew-F) (e.symm w.center)) w.domain
+
+private theorem chartPositionOfParts {M : Type*} [TopologicalSpace M]
+    (w : Window Reg Lab Donor Copy n d N) (e : OpenPartialHomeomorph M (Eu n))
+    (Fpre main strong tangent : M → Eu N)
+    (old : w.old = nativePosition (Fpre ∘ (e.symm : Eu n → M)) w.center w.scale)
+    (hm : ∀ y ∈ w.domain, main (e.symm (w.point y)) =
+      ((w.scale : ℝ) * w.μ) • w.main.position w.center w.scale y)
+    (hs : ∀ y ∈ w.domain, strong (e.symm (w.point y)) =
+      ((w.scale : ℝ) * w.μ / (2*w.C)) • packetPosition Finset.univ w.b w.donorColumn y)
+    (ht : ∀ y ∈ w.domain, tangent (e.symm (w.point y)) =
+      ((w.scale : ℝ) * w.μ^2) • w.tangent.position w.center w.scale y) :
+    chartPositionRead w e Fpre (Fpre + (main + strong + tangent)) := by
+  let U := main + strong + tangent
+  have subF : Fpre + U - Fpre = U := by abel
+  unfold chartPositionRead
+  rw [subF]
+  have atPoint (y : Eu n) (hy : y ∈ w.domain) :
+      U (e.symm (w.point y)) = (w.scale : ℝ) • w.Z y := by
+    change main _ + strong _ + tangent _ =
+      (w.scale : ℝ) • (w.μ • w.main.position w.center w.scale y +
+        (w.μ/(2*w.C)) • packetPosition Finset.univ w.b w.donorColumn y +
+        w.μ^2 • w.tangent.position w.center w.scale y)
+    rw [hm y hy, hs y hy, ht y hy]
+    simp only [smul_add, smul_smul, mul_div_assoc]
+  refine ⟨old, atPoint, ?_⟩
+  intro y hy
+  have horig := congrFun old.symm y
+  change (w.scale : ℝ)⁻¹ • (Fpre (e.symm (w.point y)) - Fpre (e.symm w.center)) =
+    w.old y at horig
+  change (w.scale : ℝ)⁻¹ •
+    ((Fpre (e.symm (w.point y)) + U (e.symm (w.point y))) -
+     (Fpre (e.symm w.center) + U (e.symm w.center))) =
+    (w.old y + w.Z y) - (w.scale : ℝ)⁻¹ • U (e.symm w.center)
+  rw [atPoint y hy, ← horig]
+  simp only [smul_sub, smul_add, smul_smul, inv_mul_cancel₀ w.scale.property.ne', one_smul]
+  abel
 
 end JetLift
 
@@ -151,12 +196,8 @@ theorem funded_window_position
     let bare : Local := positionBare (n := n) (N := criticalDim n) (m := «D».beforePulse)
       (W := W) T H L id id phase strength F pull registered
     let w : Local := jetWithNativeTangentLift bare
-    let Fnew := endMap s μ C₀
-    w.old=nativePosition (F ∘ inv) w.center w.scale ∧
-      (∀ y∈w.domain,(Fnew-F) ((inv) (w.point y))=(w.scale:ℝ) • w.Z y) ∧
-      EqOn (nativePosition (Fnew ∘ inv) w.center w.scale)
-        (fun y => (w.old+w.Z) y-(w.scale:ℝ)⁻¹ • (Fnew-F) ((inv) w.center)) w.domain := by
-  intro pull registered bare w Fnew
+    chartPositionRead w e F (endMap s μ C₀) := by
+  intro pull registered bare w
   have matRead : (pay).Reads w e U :=
     native_funded_materials_read (N := criticalDim n) «D» H z m raw rawSmooth ε pieces T L
       phase strength slow ph e he U target F baseWindow payScale payWidth
@@ -170,44 +211,18 @@ theorem funded_window_position
   have hs : w.scale=s := sr
   have hm : w.μ=μ := mu
   have hc : w.C=C₀ := co
-  let main := terminalMainPhysical T H Qlast Alast s μ
-  let correction := main+terminalStrongPosition (pay) s μ C₀+terminalTangentPosition (pay) F s μ
-  have sub : Fnew-F=correction := by
-    change F+correction-F=correction
-    abel
-  have atPoint (y : Model) (hy : y∈w.domain) : correction ((inv) (w.point y))=(w.scale:ℝ) • w.Z y := by
-    have mRead : main ((inv) (w.point y))=((w.scale:ℝ)*w.μ) • w.main.position w.center w.scale y := by
-      dsimp only [main]
-      rw [←hs,←hm]
-      exact terminalMainPhysical_native_read T H Qlast Alast (inv) w.center w.scale w.μ y
-        (fun i _ => fundedTerminalNamedAxis_norm _ i)
-    have sRead : terminalStrongPosition (pay) s μ C₀ ((inv) (w.point y)) =
-        ((w.scale:ℝ)*w.μ/(2*w.C)) • packetPosition Finset.univ w.b w.donorColumn y := by
-      rw [←hs,←hm,←hc]
-      exact strong hy
-    have tRead : terminalTangentPosition (pay) F s μ ((inv) (w.point y)) =
-        ((w.scale:ℝ)*w.μ^2) • w.tangent.position w.center w.scale y := by
-      rw [←hs,←hm]
-      exact tangent hy
-    change main ((inv) (w.point y)) + terminalStrongPosition (pay) s μ C₀ ((inv) (w.point y)) +
-        terminalTangentPosition (pay) F s μ ((inv) (w.point y)) =
-      (w.scale:ℝ) • (w.μ • w.main.position w.center w.scale y +
-        (w.μ/(2*w.C)) • packetPosition Finset.univ w.b w.donorColumn y +
-        w.μ^2 • w.tangent.position w.center w.scale y)
-    rw [mRead,sRead,tRead]
-    simp only [smul_add,smul_smul,mul_div_assoc]
-  refine ⟨same,?_,?_⟩
+  apply chartPositionOfParts w e F (terminalMainPhysical T H Qlast Alast s μ)
+    (terminalStrongPosition (pay) s μ C₀) (terminalTangentPosition (pay) F s μ) same
+  · intro y _
+    rw [←hs,←hm]
+    exact terminalMainPhysical_native_read T H Qlast Alast (inv) w.center w.scale w.μ y
+      (fun i _ => fundedTerminalNamedAxis_norm _ i)
   · intro y hy
-    rw [sub]
-    exact atPoint y hy
+    rw [←hs,←hm,←hc]
+    exact strong hy
   · intro y hy
-    rw [sub]
-    change (w.scale:ℝ)⁻¹ • ((F ((inv) (w.point y))+correction ((inv) (w.point y)))-
-      (F ((inv) w.center)+correction ((inv) w.center))) =
-      ((w.scale:ℝ)⁻¹ • (F ((inv) (w.point y))-F ((inv) w.center))+w.Z y)-
-        (w.scale:ℝ)⁻¹ • correction ((inv) w.center)
-    rw [atPoint y hy]
-    simp only [smul_sub,smul_add,smul_smul,inv_mul_cancel₀ w.scale.property.ne',one_smul] <;> abel
+    rw [←hs,←hm]
+    exact tangent hy
 
 #print axioms funded_window_position
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
