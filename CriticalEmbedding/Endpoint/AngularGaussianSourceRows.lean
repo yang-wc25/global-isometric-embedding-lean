@@ -546,6 +546,7 @@ private theorem jet_post_isometry {U A C : Type*} [NormedAddCommGroup U] [Normed
     ‖iteratedFDeriv ℝ k (L ∘ g) x‖ = ‖iteratedFDeriv ℝ k g x‖ := by
   rw [LinearIsometryEquiv.norm_iteratedFDeriv_comp_left]
 
+set_option maxHeartbeats 10000000 in
 /-- Currying preserves the entire operator norm when reading a second
 list of derivatives of an already differentiated field. -/
 theorem material_jet_tower_norm {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -555,11 +556,13 @@ theorem material_jet_tower_norm {E : Type*} [NormedAddCommGroup E] [NormedSpace 
   | zero => rw [iteratedFDeriv_zero_eq_comp,LinearIsometryEquiv.norm_iteratedFDeriv_comp_left,Nat.add_zero]
   | succ j ih =>
     rw [iteratedFDeriv_succ_eq_comp_left]
-    refine (jet_post_isometry (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (j+1) ↦ E) B).symm
-      (fderiv ℝ (iteratedFDeriv ℝ j f)) x k).trans ?_
-    rw [norm_iteratedFDeriv_fderiv,ih]
+    have step := jet_post_isometry (U := E)
+      (A := E →L[ℝ] (E [×j]→L[ℝ] B)) (C := E [×j+1]→L[ℝ] B)
+      (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (j+1) ↦ E) B).symm
+      (fderiv ℝ (iteratedFDeriv ℝ j f)) x k
     have eq : (k+1)+j = k+(j+1) := by omega
-    rw [eq]
+    rw [norm_iteratedFDeriv_fderiv, ih, eq] at step
+    exact step
 
 private def zeroWidthInsertion : Narrow →L[ℝ] Wide :=
   ((ContinuousLinearMap.fst ℝ P X ∘L ContinuousLinearMap.fst ℝ (P × X) X).prod
