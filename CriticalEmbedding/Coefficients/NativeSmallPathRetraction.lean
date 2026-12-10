@@ -13,6 +13,9 @@ physical Fourier operator is preserved along this interpolation.
 -/
 
 noncomputable section
+set_option maxHeartbeats 1600000
+set_option synthInstance.maxHeartbeats 100000
+set_option backward.isDefEq.respectTransparency false
 open Set Function Filter Bundle Manifold GlobalEmbedding.Paper
 open scoped Classical BigOperators ContDiff Topology InnerProductSpace
 
@@ -98,7 +101,8 @@ on the two physical coefficient arrays. -/
 theorem isOpen_admissible (op : IsOpen good) : IsOpen {h : Vars | e.Admissible good h} := by
   rw [isOpen_iff_mem_nhds]
   intro h hh
-  apply compact_mark_eventually h
+  apply compact_mark_eventually h (fun z : Vars × I₁ =>
+    (∀ i, e.vector z.2 z.1 i ≠ 0) ∧ e.realize z.2 z.1 ∈ good)
   intro t
   have nz := (hh t).1
   have allN : ∀ᶠ z : Vars × I₁ in 𝓝 (h,t), ∀ i,e.vector z.2 z.1 i≠0 := by
@@ -130,7 +134,8 @@ private theorem realized_genuine (r : Raw) :
   · simp only [realize,polynomial,r.val.property.2,map_zero,show ((0:I₁):ℝ)=0 from rfl,zero_smul,add_zero]
   intro t
   refine ⟨fun i => ⟨?_,?_⟩,?_,(r.property t).2⟩
-  · change e.project i (_ • e.vector t r.val i)=_ • e.vector t r.val i
+  · change e.project i ((e.radius i / ‖e.vector t r.val i‖) • e.vector t r.val i) =
+      (e.radius i / ‖e.vector t r.val i‖) • e.vector t r.val i
     rw [map_smul,vector,map_add,e.fixes,e.idem]
   · change ‖(e.radius i/‖e.vector t r.val i‖) • e.vector t r.val i‖=e.radius i
     rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg (div_nonneg (e.pos i).le (norm_nonneg _)),
@@ -264,7 +269,7 @@ theorem realize_blend (τ : I₁) (h : Raw) (t : I₁) :
   apply Prod.ext
   · funext i
     obtain ⟨hd,hv⟩ := blend_ray e good τ h t i
-    change (_/‖e.vector t (blend τ (canonical e good h) h.val) i‖) • e.vector t (blend τ (canonical e good h) h.val) i=_
+    change (e.radius i/‖e.vector t (blend τ (canonical e good h) h.val) i‖) • e.vector t (blend τ (canonical e good h) h.val) i=_
     rw [hv]
     exact normalize_ray _ _ _ hd ((h.property t).1 i)
   · change e.polynomial t (blend τ (canonical e good h) h.val)=e.polynomial t h.val
@@ -348,7 +353,7 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
-local notation "Angles" => Torus (n/20)
+local notation "Angles" => (Fin (n/20) → Real.Angle)
 local notation "Freq" => Frequency (n/20)
 local notation "Arr" => FourColumnFamily n Amb
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
@@ -376,7 +381,7 @@ def compressPoly (x : M) (A : G →L[ℝ] Amb) : Old x →L[ℝ] Nrm x :=
 def liftPoly (x : M) (u : Old x →L[ℝ] Nrm x) : G →L[ℝ] Amb :=
   (Nrm x).subtypeL.comp (u.comp (ProbeRetraction.original D x))
 
-@[simp] theorem compress_liftPoly (x : M) (u : Old x →L[ℝ] Nrm x) : compressPoly D x (liftPoly D x u)=u := by
+@[simp] theorem compress_liftPoly (x : M) (u : Old x →L[ℝ] Nrm x) : compressPoly D (f := f) x (liftPoly D (f := f) x u)=u := by
   apply ContinuousLinearMap.ext
   intro v
   change (Nrm x).orthogonalProjectionOnto (u (ProbeRetraction.original D x (originalProbes D.atlas x v)) : Amb)=u v
@@ -419,7 +424,7 @@ def materialGood (y : Slo) : Set (Arr × Pol) :=
   {v | allFourRankThree v.1 ∧ ∀ θ₀ : Angles,Surjective (indexedOperator (n := n) (M := M) (pos := pos)
     (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) (code := code) D raw z sf ds m ρ θ d δ C ε a y.1 y.2
     (fun i => ((Nrm y.1).orthogonalProjectionOnto.comp (energyColumnOperator (v.1 i))).toLinearMap)
-    (fun j => compressPoly D y.1 (v.2 j)) θ₀)}
+    (fun j => compressPoly D (f := f) y.1 (v.2 j)) θ₀)}
 
 local notation "Good" => materialGood (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (code := code) (f := f) D raw z m ρ sf θ d ds ε δ C
@@ -434,7 +439,7 @@ def materialEndpoint (y : Slo) : Endpoint (OldLine n) EC (e.samples → G →L[�
   project := fun _ => normalProjector (f := f) y.1
   polyProject := polyProjector D (f := f) y.1
   value := fun i => R i y • columnCoordinates (seed.columns y.1)
-  poly := fun j => liftPoly D y.1 (e.coefficientsAt «λ₀» y.1 y.2 j)
+  poly := fun j => liftPoly D (f := f) y.1 (e.coefficientsAt «λ₀» y.1 y.2 j)
   radius := fun i => R i y
   pos := fun i => hR i y
   norm_value := by
@@ -453,13 +458,13 @@ def materialEndpoint (y : Slo) : Endpoint (OldLine n) EC (e.samples → G →L[�
     exact seed.normal y.1 v
   fixesPoly := by
     funext j
-    change liftPoly D y.1 (compressPoly D y.1 (liftPoly D y.1 _))=_
+    change liftPoly D (f := f) y.1 (compressPoly D (f := f) y.1 (liftPoly D (f := f) y.1 _))=_
     rw [compress_liftPoly]
-  idem := fun _ => normalProjector_idem _
+  idem := fun _ => normalProjector_idem (f := f) y.1
   idemPoly := by
     intro v
     funext j
-    change liftPoly D y.1 (compressPoly D y.1 (liftPoly D y.1 (compressPoly D y.1 (v j))))=_
+    change liftPoly D (f := f) y.1 (compressPoly D (f := f) y.1 (liftPoly D (f := f) y.1 (compressPoly D (f := f) y.1 (v j))))=_
     rw [compress_liftPoly]
 
 local notation "Ept" => materialEndpoint (b := b) (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ)
@@ -485,7 +490,7 @@ theorem materialEndpoint_good (hl : e.threshold≤«λ₀») (y : Slo) : ((UnitE
     change Surjective (indexedOperator (n := n) (M := M) (pos := pos) (Nmin := Nmin)
       (lo := lo) (hi := hi) (f := f) (code := code) D raw z sf ds m ρ θ d δ C ε e.fourier y.1 y.2
       (fun _ => ((Nrm y.1).orthogonalProjectionOnto.comp (energyColumnOperator ((1:ℝ) • columnCoordinates (seed.columns y.1)))).toLinearMap)
-      (fun j => compressPoly D y.1 (liftPoly D y.1 (e.coefficientsAt «λ₀» y.1 y.2 j))) angle)
+      (fun j => compressPoly D (f := f) y.1 (liftPoly D (f := f) y.1 (e.coefficientsAt «λ₀» y.1 y.2 j))) angle)
     simpa only [one_smul,first,compress_liftPoly] using! e.endpoint_onto «λ₀» hl y.1 y.2 angle
 
 /-- Strong deformation retraction over the chosen original slow point. Both
@@ -581,7 +586,7 @@ theorem bare_of_path_section (radius : OldLine n → M × ℝ → ℝ) (rad : �
     change Surjective (indexedOperator (n := n) (M := M) (pos := pos) (Nmin := Nmin)
       (lo := lo) (hi := hi) (f := f) (code := code) D raw z sf ds m ρ θ d δ C ε e.fourier y.1 y.2
       (fun i => ((Nrm y.1).orthogonalProjectionOnto.comp (energyColumnOperator (A y i))).toLinearMap)
-      (fun j => compressPoly D y.1 (((p y).val 0).2 j)) k.2.1) at onto
+      (fun j => compressPoly D (f := f) y.1 (((p y).val 0).2 j)) k.2.1) at onto
     rw [zpoly] at onto
     intro v
     obtain ⟨Q,hQ⟩ := onto v
