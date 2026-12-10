@@ -195,13 +195,13 @@ theorem ae_frame_slice_and_schur (square : finrank ℝ C.ker=finrank ℝ X)
   apply actual_bad_charts_of_dense_good W C β mask square U openU φ analytic (fun y hy => (regular y hy).2.1)
   intro V openV ne sub
   obtain ⟨z,hz⟩ := ne
-  have on (v) (hv : v∈V) : φ v≠0 ∧ φ v∈T.range := by
+  have rangeWitness (v) (hv : v∈V) : φ v≠0 ∧ φ v∈T.range := by
     refine ⟨?_,inPlane v (sub hv)⟩
     intro zero
     have normed := (regular v (sub hv)).1
     rw [zero,map_zero] at normed
     exact zero_ne_one normed
-  obtain ⟨y,hy,good⟩ := misses j V φ z openV hz (analytic z (sub hz)).contDiffAt (immersed z (sub hz)) on
+  obtain ⟨y,hy,good⟩ := misses j V φ z openV hz (analytic z (sub hz)).contDiffAt (immersed z (sub hz)) rangeWitness
   exact ⟨y,hy,fun fail => good ⟨regular y (sub hy),fail⟩⟩
 
 end RegularFrames
