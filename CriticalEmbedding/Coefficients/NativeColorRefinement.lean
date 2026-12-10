@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeSmallPathOpen
 import CriticalEmbedding.Coefficients.CompactProjectiveRoots
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import CriticalEmbedding.Coefficients.Continuation.CommonElection
@@ -113,7 +114,7 @@ theorem boundedMultiplicity (K : Set X) (compact : IsCompact K) (U : Fin p → S
     have b : ‖a‖<r := by simpa only [B,Metric.mem_ball,dist_zero_right] using ha
     simpa only [Real.norm_eq_abs] using (pi_norm_lt_iff hr).mp b i
   let f (x : X) (i : Fin p) := a i+χ i x
-  have cf : Continuous f := continuous_pi fun i => continuous_const.add (χ i).property.continuous
+  have cf : Continuous f := continuous_pi fun i => continuous_const.add (χ i).contMDiff.continuous
   letI : CompactSpace K := isCompact_iff_compactSpace.mp compact
   obtain ⟨δ,hδ,gap⟩ := tieGap (fun y : K => f y.val) (cf.comp continuous_subtype_val)
     (fun y e => tie y.val y.property e)
@@ -294,7 +295,7 @@ variable {n p : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmb
 
 local notation "Slo" => M × Icc lo hi
 local notation "Full" => M × ℝ
-local notation "IS" => (𝓘(ℝ,CriticalEmbedding.E n)).prod 𝓘(ℝ,ℝ)
+local notation "IS" => (ModelWithCorners.prod 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ))
 
 /-- A finite open cover of the actual closed slow slab receives a partition
 with `n+2` colors. A positive index belongs to every original open set named
@@ -306,18 +307,11 @@ theorem material_slab_colored_weights (ord : lo≤hi) (U : Fin p → Set Slo)
         ∀ y s t,0<W s y → 0<W t y → upperSiteColor s=upperSiteColor t → s=t := by
   classical
   let K : Set Full := (univ : Set M) ×ˢ Icc lo hi
-  let clip (t : ℝ) : Icc lo hi :=
-    ⟨max lo (min t hi), le_max_left _ _, max_le ord (min_le_right _ _)⟩
-  have cclip : Continuous clip :=
-    (continuous_const.max (continuous_id.min continuous_const)).subtype_mk _
-  have fixed (t : Icc lo hi) : clip t.val = t := by
-    apply Subtype.ext
-    exact (congrArg (max lo) (min_eq_left t.property.2)).trans (max_eq_right t.property.1)
-  let ret (x : Full) : Slo := (x.1,clip x.2)
+  let ret (x : Full) : Slo := (x.1,SmallEndpoint.clampPulse ord x.2)
   let emb (y : Slo) : Full := (y.1,y.2.val)
-  have cr : Continuous ret := continuous_fst.prodMk (cclip.comp continuous_snd)
+  have cr : Continuous ret := continuous_fst.prodMk ((SmallEndpoint.clampPulse_continuous ord).comp continuous_snd)
   have ce : Continuous emb := continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)
-  have fix (y : Slo) : ret (emb y)=y := Prod.ext rfl (fixed y.2)
+  have fix (y : Slo) : ret (emb y)=y := Prod.ext rfl (SmallEndpoint.clampPulse_on ord y.2)
   have mem (y : Slo) : emb y∈K := ⟨mem_univ _,y.2.property⟩
   let V (i : Fin p) := ret ⁻¹' U i
   have all : K ⊆ ⋃ i,V i := fun x _ => mem_iUnion.mpr (cover (ret x))
