@@ -402,13 +402,13 @@ theorem original_low_first_cover (hn : 100≤n) (hR : ∀ i,0<R i) (κ : ℝ)
       change inner ℝ (t.1 j) (t.1 j)-(R j)^2=0 at en
       rwa [real_inner_self_eq_norm_sq,sub_eq_zero] at en
     · rintro _ ⟨t,⟨good,ht⟩,rfl⟩
-      obtain ⟨energy,_,root,low⟩ := good
+      obtain ⟨energy,_,rootHit,low⟩ := good
       have zero : G t=0 := by
         apply Prod.ext
         · ext p
           change inner ℝ (t.1 p) (t.1 p)-(R p)^2=0
           rw [real_inner_self_eq_norm_sq,energy p,sub_self]
-        exact Prod.ext ((hod t ht.2.2).mpr root) low
+        exact Prod.ext ((hod t ht.2.2).mpr rootHit) low
       have mem : t∈g '' W := by rw [im]; exact ⟨ht.1,zero⟩
       obtain ⟨y,hy,eq⟩ := mem
       refine ⟨e.symm y,?_,?_⟩
@@ -471,7 +471,7 @@ local notation "EJ" => exceptionalFirstMarkImages D raw z m ρ sf θ d ds δ C c
 def exceptionalOriginalSet : Set (HostCoeffs × P) := {p | (∀ i,‖p.1 i‖^2=(R i)^2) ∧
   (p∈LoH ∨ ∃ v l,l≠0 ∧ root v l (pol p.2) p.1 ∧
     ((∃ w m',m'≠0 ∧ root w m' (pol p.2) p.1 ∧ (AngleLift v≠AngleLift w ∨ Submodule.span ℝ {l}≠Submodule.span ℝ {m'})) ∨
-     ∃ ω dl,direction v ω l dl (pol p.2) p.1 ∧ (ω≠0 ∨ dl∉Submodule.span ℝ {l})))}
+     ∃ «ω» dl,direction v «ω» l dl (pol p.2) p.1 ∧ («ω»≠0 ∨ dl∉Submodule.span ℝ {l})))}
 
 local notation "Bad" => exceptionalOriginalSet D raw z m ρ sf θ d ds δ C code ε x s c R pol
 
@@ -505,7 +505,8 @@ theorem original_exceptional_parameter_and_mark_covers (hn : 100≤n) (hR : ∀ 
       exact nlow ⟨hp.1,i,by omega⟩
     exact every_original_root_over_exceptional_in_cover D raw z m ρ sf θ d ds δ C code ε x s c basis pol R hp.1 rank (hp.2.resolve_left nlow)
   have h1 := loH.mono subset_rfl subset_rfl (q := fun k => k+Fintype.card (OldLine n)+(n+6)≤total) (by intro k h; omega)
-  have h2 := upper.1.mono subset_rfl (fun _ h => h.2) (fun _ h => h)
+  have h2 : smoothImagesIn EH energy (fun k => k+Fintype.card (OldLine n)+(n+6)≤total) :=
+    upper.1.mono subset_rfl (fun _ h => h.2) (fun _ h => h)
   refine ⟨(h1.union h2).mono (fun p hp => by by_cases h : p∈LoH; exact Or.inl h; exact Or.inr (lift p hp h).1) subset_rfl (fun _ h => h),?_,?_⟩
   · apply smoothImagesIn.union
     · exact loJ.mono subset_rfl subset_rfl (by intro k hk; dsimp only [cod] at hk ⊢; omega)
@@ -517,11 +518,11 @@ theorem original_exceptional_parameter_and_mark_covers (hn : 100≤n) (hR : ∀ 
       have hB : fourEnergyColumns B=a i := (energyColumnEquiv (V := Nrm x)).apply_symm_apply _
       have h := nonpolar_of_rank l hl (integerEnergyValue z.oldRows (AngleLift v) i) B (rank i)
       rwa [hB] at h
-  · intro p hp v l hl np root
+  · intro p hp v l hl np rootHit
     by_cases h : p∈LoH
-    · obtain ⟨l',mem,eq⟩ := every_low_first_root_in_cover D raw z m ρ sf θ d ds δ C code ε x s c R basis pol h.1 h.2 hl np root
+    · obtain ⟨l',mem,eq⟩ := every_low_first_root_in_cover D raw z m ρ sf θ d ds δ C code ε x s c R basis pol h.1 h.2 hl np rootHit
       exact ⟨v,l',Or.inl mem,eq⟩
-    · obtain ⟨w,l',mem,eq⟩ := (lift p hp h).2 v l hl root
+    · obtain ⟨w,l',mem,eq⟩ := (lift p hp h).2 v l hl rootHit
       exact ⟨w,l',Or.inr mem,eq⟩
 
 end First
