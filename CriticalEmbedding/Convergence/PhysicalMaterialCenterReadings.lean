@@ -25,51 +25,56 @@ open Endpoint Installation Correction.Phase1 Correction.IntegerCarriers NewBatch
 open Coefficients Coefficients.Continuation Incidence
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
-variable {κ ι S F M : Type*} {n q : ℕ}
+set_option maxHeartbeats 1400000
+set_option synthInstance.maxHeartbeats 120000
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+
+variable {κ «ι» S F M : Type*} {n q : ℕ}
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "Q" => E q
 local notation "Row" => κ →₀ ℤ
-local notation "Site" => MixedPhysicalSite κ ι n M
+local notation "Site" => MixedPhysicalSite κ «ι» n M
 
 section SignedReading
 variable [DecidableEq κ] {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 /-- The entire signed sum in units of v, on exactly the given support. -/
-def materialSignedReading (l : Row) (v : ℝ) (λ₀ : κ → ℝ) (d : κ → V) : V :=
-  ∑ k ∈ l.support, ((l k:ℝ)*(v/λ₀ k)) • d k
+def materialSignedReading (l : Row) (v : ℝ) («λ₀» : κ → ℝ) (d : κ → V) : V :=
+  ∑ k ∈ l.support, ((l k:ℝ)*(v/«λ₀» k)) • d k
 
-theorem materialSignedReading_congr (l : Row) (v : ℝ) (λ₀ : κ → ℝ) (d d' : κ → V)
+theorem materialSignedReading_congr (l : Row) (v : ℝ) («λ₀» : κ → ℝ) (d d' : κ → V)
     (eq : ∀ k ∈ l.support, d k = d' k) :
-    materialSignedReading l v λ₀ d = materialSignedReading l v λ₀ d' :=
-  Finset.sum_congr rfl fun k hk ↦ congrArg (fun u : V ↦ ((l k:ℝ)*(v/λ₀ k)) • u) (eq k hk)
+    materialSignedReading l v «λ₀» d = materialSignedReading l v «λ₀» d' :=
+  Finset.sum_congr rfl fun k hk ↦ congrArg (fun u : V ↦ ((l k:ℝ)*(v/«λ₀» k)) • u) (eq k hk)
 
 theorem materialSignedReading_change_units (l : Row) {v : ℝ} (hv : v ≠ 0) (w : ℝ)
-    (λ₀ : κ → ℝ) (d : κ → V) :
-    materialSignedReading l w λ₀ d = (w/v) • materialSignedReading l v λ₀ d := by
+    («λ₀» : κ → ℝ) (d : κ → V) :
+    materialSignedReading l w «λ₀» d = (w/v) • materialSignedReading l v «λ₀» d := by
   unfold materialSignedReading
   rw [Finset.smul_sum]
   apply Finset.sum_congr rfl
   intro k hk
   rw [smul_smul]
   congr 1
-  by_cases hl : λ₀ k = 0
+  by_cases hl : «λ₀» k = 0
   · simp [hl]
   · field_simp [hv,hl] <;> ring
 
 /-- All wavelength ratios are at most one at the fastest active scale. -/
-theorem materialSignedReading_norm (l : Row) (w : ℝ) (hw : 0 < w) (λ₀ : κ → ℝ)
+theorem materialSignedReading_norm (l : Row) (w : ℝ) (hw : 0 < w) («λ₀» : κ → ℝ)
     (d : κ → V) {K : ℝ} (nonneg : 0 ≤ K) (bound : ∀ k ∈ l.support, ‖d k‖ ≤ K)
-    (fast : ∀ k ∈ l.support, w ≤ λ₀ k) (mass : (∑ k ∈ l.support, |(l k:ℝ)|) ≤ 4) :
-    ‖materialSignedReading l w λ₀ d‖ ≤ 4*K := by
+    (fast : ∀ k ∈ l.support, w ≤ «λ₀» k) (mass : (∑ k ∈ l.support, |(l k:ℝ)|) ≤ 4) :
+    ‖materialSignedReading l w «λ₀» d‖ ≤ 4*K := by
   calc
-    _ ≤ ∑ k ∈ l.support, ‖((l k:ℝ)*(w/λ₀ k)) • d k‖ := norm_sum_le _ _
-    _ ≤ ∑ k ∈ l.support, |(l k:ℝ)|*K := by
+    _ ≤ ∑ k ∈ l.support, ‖((l k:ℝ)*(w/«λ₀» k)) • d k‖ := norm_sum_le _ _
+    _ ≤ ∑ k ∈ l.support, |(l k:ℝ)| * K := by
       apply Finset.sum_le_sum
       intro k hk
       have pos := hw.trans_le (fast k hk)
-      have ratio : w/λ₀ k ≤ 1 := (div_le_one pos).mpr (fast k hk)
+      have ratio : w/«λ₀» k ≤ 1 := (div_le_one pos).mpr (fast k hk)
       rw [norm_smul,Real.norm_eq_abs,abs_mul,abs_of_pos (div_pos hw pos),mul_assoc]
       apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
       exact ((mul_le_mul_of_nonneg_right ratio (norm_nonneg _)).trans_eq (one_mul _)).trans (bound k hk)
@@ -77,15 +82,15 @@ theorem materialSignedReading_norm (l : Row) (w : ℝ) (hw : 0 < w) (λ₀ : κ 
     _ ≤ _ := mul_le_mul_of_nonneg_right mass nonneg
 
 theorem materialSignedReading_dist (l : Row) (w : ℝ) (hw : 0 < w)
-    (λ₀ : κ → ℝ) (d d' : κ → V) {ε : ℝ} (eps : 0 ≤ ε)
+    («λ₀» : κ → ℝ) (d d' : κ → V) {ε : ℝ} (eps : 0 ≤ ε)
     (accuracy : ∀ k ∈ l.support, dist (d k) (d' k) ≤ ε)
-    (fast : ∀ k ∈ l.support, w ≤ λ₀ k) (mass : (∑ k ∈ l.support, |(l k:ℝ)|) ≤ 4) :
-    dist (materialSignedReading l w λ₀ d) (materialSignedReading l w λ₀ d') ≤ 4*ε := by
-  have same : materialSignedReading l w λ₀ (fun k ↦ d k-d' k) =
-      materialSignedReading l w λ₀ d-materialSignedReading l w λ₀ d' := by
+    (fast : ∀ k ∈ l.support, w ≤ «λ₀» k) (mass : (∑ k ∈ l.support, |(l k:ℝ)|) ≤ 4) :
+    dist (materialSignedReading l w «λ₀» d) (materialSignedReading l w «λ₀» d') ≤ 4*ε := by
+  have same : materialSignedReading l w «λ₀» (fun k ↦ d k-d' k) =
+      materialSignedReading l w «λ₀» d-materialSignedReading l w «λ₀» d' := by
     simp only [materialSignedReading,smul_sub,Finset.sum_sub_distrib]
   rw [dist_eq_norm,← same]
-  exact materialSignedReading_norm l w hw λ₀ _ eps (fun k hk ↦ by
+  exact materialSignedReading_norm l w hw «λ₀» _ eps (fun k hk ↦ by
     simpa only [dist_eq_norm] using accuracy k hk) fast mass
 
 end SignedReading
@@ -96,8 +101,8 @@ variable [DecidableEq κ]
 /-- The extended material function is read at the original ray of each
 letter. An additive constant and every later extension disappear under the
 first derivative, even when the source chart differs from the receiver. -/
-theorem materialAffinePhase_center_reading (A : BufferedScalarAtlas ι n M) (c : ι → X)
-    (s : {v : ℝ // 0 < v}) (i a : ι) (ξ : StrongDual ℝ X) (offset : ℝ) (z : X)
+theorem materialAffinePhase_center_reading (A : BufferedScalarAtlas «ι» n M) (c : «ι» → X)
+    (s : {v : ℝ // 0 < v}) (i a : «ι») (ξ : StrongDual ℝ X) (offset : ℝ) (z : X)
     (hz : z ∈ (A.nativeCharts c s i).target)
     (hit : (A.nativeCharts c s i).symm z ∈ (A.nativeCharts c s a).source) :
     let ob := A.nativeCharts c s i
@@ -112,8 +117,8 @@ theorem materialAffinePhase_center_reading (A : BufferedScalarAtlas ι n M) (c :
   have deriv := ξ.hasFDerivAt.comp z (reg.differentiableAt (by simp)).hasFDerivAt
   exact (deriv.add_const offset).fderiv
 
-theorem materialInteger_center_from_chart_readings (L : Site) (i : ι) (l : Row) (z : X) (x : ℝ)
-    (src : κ → ι) (letter : κ → StrongDual ℝ X) (offset : κ → ℝ)
+theorem materialInteger_center_from_chart_readings (L : Site) (i : «ι») (l : Row) (z : X) (x : ℝ)
+    (src : κ → «ι») (letter : κ → StrongDual ℝ X) (offset : κ → ℝ)
     (hz : z ∈ (L.chart i).target) (hit : ∀ k ∈ l.support, (L.chart i).symm z ∈ (L.chart (src k)).source)
     (germ : ∀ k ∈ l.support, L.phase i k =ᶠ[𝓝 z]
       materialAffinePhase L.atlas L.center L.scale (src k) (letter k) (offset k) ∘ ((L.chart i).symm : X → M))
@@ -123,9 +128,11 @@ theorem materialInteger_center_from_chart_readings (L : Site) (i : ι) (l : Row)
     materialGridCenterCarrier L i l x z = Complex.ofRealCLM.comp (materialSignedReading l
       (L.amplitude^x) (L.wavelength i) d) := by
   intro d
-  rw [materialGridCenterCarrier_eq L i l x z fast reg]
+  refine Eq.trans (normalized_carrier_fderiv_and_jet_bound l (L.phase i) (L.wavelength i)
+    (Real.rpow_pos_of_pos L.positive x) fast 1 z reg).1 ?_
   apply congrArg (fun u : StrongDual ℝ X ↦ Complex.ofRealCLM.comp u)
-  apply materialSignedReading_congr
+  refine materialSignedReading_congr l (L.amplitude^x) (L.wavelength i)
+    (fun k ↦ fderiv ℝ (L.phase i k) z) d ?_
   intro k hk
   exact (germ k hk).fderiv_eq.trans (materialAffinePhase_center_reading L.atlas L.center L.scale i (src k)
     (letter k) (offset k) z hz (hit k hk))
@@ -137,8 +144,8 @@ variable [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   {T : Type*} [AddCommGroup T] [Module ℝ T]
 
-variable (j : S ≃ₗ[ℝ] SymmetricSquare X) (basis : Module.Basis (Fin n) ℝ (StrongDual ℝ X))
-  (u : Module.Basis (Fin n) ℝ F) (B : S →L[ℝ] Q) (e : B.ker ≃ₗᵢ[ℝ] F)
+variable (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (basis : Module.Basis (Fin n) ℝ (StrongDual ℝ (E n)))
+  (u : Module.Basis (Fin n) ℝ F) (B : S →L[ℝ] (E q)) (e : B.ker ≃ₗᵢ[ℝ] F)
   {H : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ)}
   {P : PencilStressCoordinates n →ₗ[ℝ] T}
 
@@ -166,9 +173,9 @@ theorem materialCenterCoefficientMatrix_smul (rows : InstalledPencilRows j B bas
   simp only [map_smul,LinearMap.smul_apply,smul_eq_mul]
 
 theorem materialGridCenterMatrix_signed_det [DecidableEq κ] (rows : InstalledPencilRows j B basis H P)
-    (l : Row) {v : ℝ} (hv : 0 < v) (w : ℝ) (λ₀ : κ → ℝ) (d : κ → StrongDual ℝ X) :
-    (materialGridCenterMatrix j basis u B e (materialSignedReading l w λ₀ d)).det =
-      (w/v)^n * (materialCenterCoefficientMatrix j basis u B e rows (materialSignedReading l v λ₀ d)).det := by
+    (l : Row) {v : ℝ} (hv : 0 < v) (w : ℝ) («λ₀» : κ → ℝ) (d : κ → StrongDual ℝ X) :
+    (materialGridCenterMatrix j basis u B e (materialSignedReading l w «λ₀» d)).det =
+      (w/v)^n * (materialCenterCoefficientMatrix j basis u B e rows (materialSignedReading l v «λ₀» d)).det := by
   rw [materialGridCenterMatrix_eq_measured j basis u B e rows,
     materialSignedReading_change_units l hv.ne' w,
     materialCenterCoefficientMatrix_smul,Matrix.det_smul,Fintype.card_fin]
@@ -229,7 +236,7 @@ theorem materialCenterReserve_spec {h exponent fee : ℝ} (hh : 0 < h) (h1 : h �
       _ = _ := by ring
 
 section Material
-variable [DecidableEq κ] [Fintype ι] [DecidableEq ι] [CompactSpace M] [T2Space M]
+variable [DecidableEq κ] [Fintype «ι»] [DecidableEq «ι»] [CompactSpace M] [T2Space M]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   {T : Type*} [AddCommGroup T] [Module ℝ T]
@@ -250,7 +257,7 @@ coarse band, the center buys two copies of Δ, and the word retains Δ/2.
 Per-letter center discrepancies, when present, are measured in the observing
 coordinates before summing. -/
 theorem material_selected_center_from_measured_rows
-    (L : Site) (i : ι) (label : Row) (z : X) {r : ℕ} (params : PhysicalFeedbackParameters n r)
+    (L : Site) (i : «ι») (label : Row) (z : X) {r : ℕ} (params : PhysicalFeedbackParameters n r)
     (x : ℝ) (band : x = blockExponent r ∨ x = blockExponent r+2*params.β)
     (mass : (∑ k ∈ label.support, |(label k:ℝ)|) ≤ 4)
     (fast : ∀ k ∈ label.support, L.amplitude^x ≤ L.wavelength i k)
@@ -294,14 +301,14 @@ readings as the sampling columns removes the center-error input entirely. -/
 def MaterialGridCarrierSource.of_measured_center (L : Site)
     (j : S ≃ₗ[ℝ] SymmetricSquare X) (basis : Module.Basis (Fin n) ℝ (StrongDual ℝ X))
     (u : Module.Basis (Fin n) ℝ F) (R : MixedInverseRates) (C : MaterialGridKernelCosts) (N : ℕ) (N₁ : 1 ≤ N)
-    {block : ℕ} (params : PhysicalFeedbackParameters n block) (i : ι) (label : Row) (o : X)
+    {block : ℕ} (params : PhysicalFeedbackParameters n block) (i : «ι») (label : Row) (o : X)
     (r exponent fee : ℝ) (hr : 0 ≤ r) (hfee : 1 ≤ fee)
     (band : exponent = blockExponent block ∨ exponent = blockExponent block+2*params.β)
     (mass : (∑ k ∈ label.support, |(label k:ℝ)|) ≤ 4)
     (domain : Set X) (op : IsOpen domain) (inside : closedBall o r ⊆ domain) (seen : closedBall o r ⊆ L.obs i)
     (frame : X → Q →L[ℝ] Y) (strength : X → Q →L[ℝ] Q) (blockData : TransferBlock)
     (book : CorrectionSourceObservation L.atlas blockData N)
-    (src : κ → ι) (letter : κ → StrongDual ℝ X) (offset : κ → ℝ) (price : ℝ≥0)
+    (src : κ → «ι») (letter : κ → StrongDual ℝ X) (offset : κ → ℝ) (price : ℝ≥0)
     (letterPaid : ∀ k ∈ label.support, ‖letter k‖ ≤ price)
     (active : ∀ z ∈ closedBall o r, ∀ k ∈ label.support, src k ∈ L.atlas.part.fintsupport ((L.chart i).symm z))
     (germs : ∀ z ∈ closedBall o r, ∀ k ∈ label.support, L.phase i k =ᶠ[𝓝 z]
@@ -323,7 +330,7 @@ def MaterialGridCarrierSource.of_measured_center (L : Site)
       (normalizedNormalShapeRow L.slope map (physicalShapeColumns frame strength l)) z‖) ≤ C.rowSlope) →
     PhysicalSourceRowGeometry j L.slope map frame strength domain (closedBall o r) ell (Δ/2) N
       R.immersion R.position (2*(R.shapeJet:ℝ)) R.rightInverse R.frame R.strength →
-    MaterialGridCarrierSource L j basis u R C N i label o r exponent Δ := by
+    MaterialGridCarrierSource (q := q) L j basis u R C N i label o r exponent Δ := by
   intro t w ell Δ map row d p₀ p₁ p₂ angles one fits fast e rows sample slope source
   let G := TransferAtlas.ofBufferedScalarAtlas L.atlas L.center L.scale L.smallScale
   have ho : o ∈ closedBall o r := mem_closedBall_self hr
@@ -352,7 +359,7 @@ end Material
 section MixedRadii
 
 open Module GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01
-open scoped Matrix.Norms.Elementwise
+open scoped Matrix.Norms.Frobenius
 
 /-- The determinant of the two ordinary Schur rows is an actual homogeneous
 quadratic of the second angular covector. Surjectivity detects it at the
@@ -376,6 +383,31 @@ private theorem exists_schur_minor_quadratic {V : Type*} [AddCommGroup V] [Modul
   rw [hξ, Matrix.det_one, hz] at h
   norm_num at h
 
+section KernelPencil
+-- Only the kernel inherits an inner product. Expand the two mixed-stress
+-- operators here so the ambient target W retains its arbitrary norm.
+variable {V S W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup W] [NormedSpace ℝ W]
+
+abbrev materialKernelPencil (j : S ≃ₗ[ℝ] SymmetricSquare V) (C : S →L[ℝ] W) :
+    StrongDual ℝ V →L[ℝ] (StrongDual ℝ V →L[ℝ] StrongDual ℝ C.ker) :=
+  let R := contractionKernelCovectorOperator (j.toLinearMap.comp C.ker.subtype)
+  (ContinuousLinearMap.precomp (StrongDual ℝ C.ker) R).comp
+    (ContinuousLinearMap.compL ℝ C.ker V ℝ)
+
+abbrev materialKernelRiesz (j : S ≃ₗ[ℝ] SymmetricSquare V) (C : S →L[ℝ] W) :
+    StrongDual ℝ V →L[ℝ] (StrongDual ℝ V →L[ℝ] C.ker) :=
+  let R := (InnerProductSpace.toDual ℝ C.ker).symm.toContinuousLinearEquiv.toContinuousLinearMap
+  ((ContinuousLinearMap.compL ℝ (StrongDual ℝ V) (StrongDual ℝ C.ker) C.ker) R).comp
+    (materialKernelPencil j C)
+
+end KernelPencil
+
+private def materialTwoBasis («D» : Type*) [NormedAddCommGroup «D»] [NormedSpace ℝ «D»]
+    [FiniteDimensional ℝ «D»] (dim : finrank ℝ «D» = 2) : Basis (Fin 2) ℝ «D» :=
+  finBasisOfFinrankEq ℝ «D» dim
+
 /-- On an angular host which detects all genuine quadratics, choose the
 second ordinary ray so that the *actual* pencil on the sum of the two
 rays is regular. The other ray may itself have a singular pencil. -/
@@ -385,23 +417,23 @@ theorem exists_mixed_riesz_pencil_regular_ray
     [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
     (j₀ : S₀ ≃ₗ[ℝ] SymmetricSquare V) (C : S₀ →L[ℝ] W) (ξ₁ : StrongDual ℝ V)
     (angle : Θ → StrongDual ℝ V) (room : Set Θ)
-    (ordinary : finrank ℝ (mixedStressRieszPencil j₀ C ξ₁).ker = 2)
+    (ordinary : finrank ℝ (materialKernelRiesz j₀ C ξ₁).ker = 2)
     (square : finrank ℝ (StrongDual ℝ V) = finrank ℝ C.ker)
-    (transverse : Surjective ((rankQNormalBlock (mixedStressRieszPencil j₀ C ξ₁)).comp
-      (mixedStressRieszPencil j₀ C)))
+    (transverse : Surjective ((rankQNormalBlock (materialKernelRiesz j₀ C ξ₁)).comp
+      (materialKernelRiesz j₀ C)))
     (detect : ∀ Q₂ : QuadraticForm ℝ (StrongDual ℝ V), Q₂ ≠ 0 → ∃ θ ∈ room, Q₂ (angle θ) ≠ 0) :
     ∃ θ ∈ room, ∀ᶠ t : ℝ in 𝓝[>] 0,
-      Injective (mixedStressPencil j₀ C (ξ₁ + t • angle θ)) := by
+      Injective (normedMixedStressPencil j₀ C (ξ₁ + t • angle θ)) := by
   classical
-  let A := mixedStressRieszPencil j₀ C
+  let A := materialKernelRiesz j₀ C
   let B := A ξ₁
   have hk : finrank ℝ B.ker = 2 := ordinary
   have hnull : finrank ℝ B.range + finrank ℝ B.ker = finrank ℝ (StrongDual ℝ V) :=
     B.toLinearMap.finrank_range_add_finrank_ker
   have horth := B.range.finrank_add_finrank_orthogonal
   have hc : finrank ℝ B.rangeᗮ = 2 := by omega
-  let b := finBasisOfFinrankEq ℝ B.ker hk
-  let c := finBasisOfFinrankEq ℝ B.rangeᗮ hc
+  let b := materialTwoBasis B.ker hk
+  let c := materialTwoBasis B.rangeᗮ hc
   let coordinates := schurOperatorCoordinates B b c
   let L := coordinates.toContinuousLinearMap.comp ((rankQNormalBlock B).comp A)
   let K (z : StrongDual ℝ V) := coordinates (rankQSchur B (B + A z))
@@ -409,7 +441,7 @@ theorem exists_mixed_riesz_pencil_regular_ray
   obtain ⟨form,nonzero,read⟩ := exists_schur_minor_quadratic L.toLinearMap onto
   obtain ⟨θ,hθ,hv⟩ := detect form nonzero
   let v := angle θ
-  have hvdet : (L v).det ≠ 0 := by rwa [←read]
+  have hvdet : (L v).det ≠ 0 := fun h ↦ hv ((read v).trans h)
   obtain ⟨hzero,_,hder⟩ := actual_pencil_schur_data B b c A
   have hK0 : K 0 = 0 := hzero
   have hKder : HasFDerivAt K L 0 := hder
@@ -435,7 +467,8 @@ theorem exists_mixed_riesz_pencil_regular_ray
   filter_upwards [good,pivot.filter_mono nhdsWithin_le_nhds] with t ht ha
   have hdet : (K (t • v)).det ≠ 0 := by
     intro hz
-    simp only [Matrix.det_smul,hz,mul_zero] at ht
+    apply ht
+    rw [Matrix.det_smul, hz, mul_zero]
   have full := Matrix.rank_of_isUnit (K (t • v))
     ((K (t • v)).isUnit_iff_isUnit_det.mpr (isUnit_iff_ne_zero.mpr hdet))
   have rk := actual_pencil_rank_eq_add_schur_matrix_rank B (B + A (t • v)) b c ha
@@ -445,12 +478,13 @@ theorem exists_mixed_riesz_pencil_regular_ray
   have trivial : (B + A (t • v)).ker = ⊥ := Submodule.finrank_eq_zero.mp (by
     simp only [Fintype.card_fin] at full
     omega)
-  have actual : (mixedStressPencil j₀ C (ξ₁ + t • v)).ker = ⊥ := by
-    rw [← mixedStressRieszPencil_ker]
-    change (A (ξ₁ + t • v)).ker = ⊥
+  have actual : (A (ξ₁ + t • v)).ker = ⊥ := by
     rw [map_add]
     exact trivial
-  exact LinearMap.ker_eq_bot.mp actual
+  have inj : Injective (A (ξ₁ + t • v)) := LinearMap.ker_eq_bot.mp (show (A (ξ₁ + t • v)).toLinearMap.ker = ⊥ from actual)
+  intro a b hab
+  apply inj
+  exact congrArg (InnerProductSpace.toDual ℝ C.ker).symm hab
 
 
 variable [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
@@ -502,14 +536,14 @@ private theorem material_affine_matrix_characteristic
   classical
   have unit : IsUnit B := B.isUnit_iff_isUnit_det.mpr (isUnit_iff_ne_zero.mpr hB)
   obtain ⟨U,rfl⟩ := unit
-  let D := -((↑U⁻¹ : Matrix (Fin n) (Fin n) ℝ) * A)
-  refine ⟨D.charpoly,D.charpoly_monic,by simp,fun t ↦ ?_⟩
+  let «D» := -((↑U⁻¹ : Matrix (Fin n) (Fin n) ℝ) * A)
+  refine ⟨«D».charpoly,«D».charpoly_monic,by simp,fun t ↦ ?_⟩
   have scalar : Matrix.scalar (Fin n) t = t • (1 : Matrix (Fin n) (Fin n) ℝ) := by
     ext i k
     by_cases h : i = k <;> simp [Matrix.scalar_apply,Matrix.diagonal_apply,Matrix.one_apply,h]
-  have fac : (U : Matrix (Fin n) (Fin n) ℝ) * (Matrix.scalar (Fin n) t - D) =
+  have fac : (U : Matrix (Fin n) (Fin n) ℝ) * (Matrix.scalar (Fin n) t - «D») =
       A + t • (U : Matrix (Fin n) (Fin n) ℝ) := by
-    simp only [D,scalar,sub_neg_eq_add,mul_add,mul_smul_comm,mul_one,←mul_assoc,
+    simp only [«D»,scalar,sub_neg_eq_add,mul_add,mul_smul_comm,mul_one,←mul_assoc,
       Units.mul_inv,one_mul,add_comm]
   rw [←fac,Matrix.det_mul,Matrix.eval_charpoly]
 
@@ -573,8 +607,10 @@ theorem exists_material_mixed_center_regular_radial_line
   have square : finrank ℝ (StrongDual ℝ X) = finrank ℝ B.ker :=
     (finrank_eq_card_basis β).trans (finrank_eq_card_basis (u.map e.symm.toLinearEquiv)).symm
   obtain ⟨θ,hθ,ht⟩ := exists_mixed_riesz_pencil_regular_ray j B ξ₁ angle room ordinary square transverse detect
-  obtain ⟨t,hpos,hinj⟩ := ((self_mem_nhdsWithin : Set.Ioi (0:ℝ) ∈ 𝓝[>] (0:ℝ)).and ht).exists
+  have right : ∀ᶠ t : ℝ in 𝓝[>] (0:ℝ), 0 < t := self_mem_nhdsWithin
+  obtain ⟨t,hpos,hinj⟩ := (right.and ht).exists
   let R := materialCenterRowLinear j β u B e rows
+  change Injective (mixedStressPencil j B (ξ₁ + t • angle θ)) at hinj
   have nonsing := materialCenterCoefficientMatrix_det_ne_zero_of_injective j β u B e rows _ hinj
   refine ⟨θ,hθ,t,hpos,fun offset ↦ ?_⟩
   change ∀ᶠ s : ℝ in Filter.cofinite, (R (offset + s • (ξ₁ + t • angle θ))).det ≠ 0
@@ -651,7 +687,8 @@ theorem exists_material_mixed_word_radial_sublevel [DecidableEq κ]
   have square : finrank ℝ (StrongDual ℝ X) = finrank ℝ B.ker :=
     (finrank_eq_card_basis β).trans (finrank_eq_card_basis (u.map e.symm.toLinearEquiv)).symm
   obtain ⟨θ,hθ,ht⟩ := exists_mixed_riesz_pencil_regular_ray j B (d a) ang room ordinary square transverse detect
-  obtain ⟨t,hpos,hinj⟩ := ((self_mem_nhdsWithin : Set.Ioi (0:ℝ) ∈ 𝓝[>] (0:ℝ)).and ht).exists
+  have right : ∀ᶠ t : ℝ in 𝓝[>] (0:ℝ), 0 < t := self_mem_nhdsWithin
+  obtain ⟨t,hpos,hinj⟩ := (right.and ht).exists
   let dθ := Function.update d b (ang θ)
   let C₁ := materialCenterRowLinear j β u B e rows
   let A₁ := C₁ (dθ a + t • dθ b)
@@ -677,8 +714,8 @@ theorem exists_material_mixed_word_radial_sublevel [DecidableEq κ]
 
 private theorem physical_sheet_full_normal
     {ξ : StrongDual ℝ X} {B : S →L[ℝ] Q} {j : S ≃ₗ[ℝ] SymmetricSquare X}
-    {q₀ : B.ker} {s : ℝ} {r : ℕ} {D : Submodule ℝ (StrongDual ℝ X)}
-    {ℓ : StrongDual ℝ (StrongDual ℝ X)} (point : PhysicalSheetPoint j B q₀ s r D ℓ ξ) :
+    {q₀ : B.ker} {s : ℝ} {r : ℕ} {«D» : Submodule ℝ (StrongDual ℝ X)}
+    {ℓ : StrongDual ℝ (StrongDual ℝ X)} (point : PhysicalSheetPoint j B q₀ s r «D» ℓ ξ) :
     Surjective ((rankQNormalBlock (mixedStressRieszPencil j B ξ)).comp (mixedStressRieszPencil j B)) := by
   intro y
   obtain ⟨z,hz⟩ := point.normal y
@@ -728,7 +765,7 @@ theorem exists_material_mixed_word_from_installed_sheets [DecidableEq κ]
   have normal := physical_sheet_full_normal second
   obtain ⟨U,openU,inU,test⟩ := ordinary_test_of_homogeneous_square_pencil hr A chart square high normal
   obtain ⟨_,_,_,_,_,acc,_⟩ := exists_homogeneous_pencil_host_jet_floor hr A chart square high normal
-  obtain ⟨x,hx,hord⟩ := (mem_closure_iff.mp acc) (O ∩ U) (hO.inter openU) ⟨h₀,inU⟩
+  obtain ⟨x,hx,hord⟩ := (_root_.mem_closure_iff.mp acc) (O ∩ U) (hO.inter openU) ⟨h₀,inU⟩
   let room := {z : Z | z ∈ O ∩ U ∧ finrank ℝ (A (chart (1,z))).ker = 2}
   have detect (f : QuadraticForm ℝ (StrongDual ℝ X)) (hf : f ≠ 0) :
       ∃ z ∈ room, f (reader (chart (1,z))) ≠ 0 := by
