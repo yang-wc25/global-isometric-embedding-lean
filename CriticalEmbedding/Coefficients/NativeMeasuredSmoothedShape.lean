@@ -348,7 +348,7 @@ state there. It simultaneously controls the demand tables and all the
 smoothed normal rows on the polar cover of the same installed map. -/
 def OriginalRefinedShapeStates
     (requestCaps : ℕ→ℝ) (guard : ℝ) (positive : 0<guard)
-    (starts : «ι»→Model→Local) (L α₀ radius : ℝ) : Prop :=
+    (starts : «ι» → Model → Local) (L α₀ radius : ℝ) : Prop :=
   ∀ centers : «ι»→Model,∃ small : (terminalWidth:ℝ)≤1,
     ∃ budget : ℕ→ℝ,(∀ j,0<budget j ∧ budget j≤requestCaps j) ∧ budget 0=requestCaps 0 ∧
     installedQuarticAmplitude atlas blocks budget guard positive=
@@ -369,7 +369,7 @@ def OriginalRefinedShapeStates
 include hh in
 theorem original_refined_shape_states
     (requestCaps : ℕ→ℝ) (fundedInitial : ∀ j,0<requestCaps j) (guard : ℝ) (positive : 0<guard)
-    (starts : «ι»→Model→Local) (L α₀ radius cap₂ : ℝ)
+    (starts : «ι» → Model → Local) (L α₀ radius cap₂ : ℝ)
     (μpos : 0<αt) (μone : αt≤1) (guarded : guard≤cap₂)
     (early : OriginalTwoColumnSmoothing (q:=qFrame) g atlas material radius cap₂)
     (heightOk : OriginalInstalledHeight (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
@@ -2164,7 +2164,7 @@ def OriginalSignedIteration (basis₀ : Basis (Fin n) ℝ Model) (metric : Fibre
     (coords : Basis (Fin n) ℝ Model) (chart : «ι»→M)
     (law : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Measure (NativeMarkSource 96 d))
     (support : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Set (NativeMarkSource 96 d)) (r : ℝ)
-    (requestCaps : ℕ→ℝ) (guard : ℝ) (positive : 0<guard) (starts : «ι»→Model→Local)
+    (requestCaps : ℕ→ℝ) (guard : ℝ) (positive : 0<guard) (starts : «ι» → Model → Local)
     (L α₀ : ℝ) (requireRank : Bool := false) : Prop :=
   ∃ slot : M→M,(∀ x,slot x∈rooms.centers) ∧
   ∀ centers : «ι»→Model,∃ small : (terminalWidth:ℝ)≤1,∃ budget : ℕ→ℝ,
@@ -2193,7 +2193,7 @@ def OriginalRoomSignedIteration (basis₀ : Basis (Fin n) ℝ Model) (metric : F
     (coords : Basis (Fin n) ℝ Model) (chart : «ι»→M)
     (law : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Measure (NativeMarkSource 96 d))
     (support : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Set (NativeMarkSource 96 d)) (r : ℝ)
-    (requestCaps : ℕ→ℝ) (guard : ℝ) (positive : 0<guard) (starts : «ι»→Model→Local)
+    (requestCaps : ℕ→ℝ) (guard : ℝ) (positive : 0<guard) (starts : «ι» → Model → Local)
     (L α₀ tol : ℝ) (requireRank : Bool := false) : Prop :=
   ∃ slot : M→M,(∀ x,slot x∈rooms.centers ∧ atlas.chart (rooms.chart (slot x)) x∈roomBase (slot x)) ∧
   ∀ centers : «ι»→Model,∃ small : (terminalWidth:ℝ)≤1,∃ budget : ℕ→ℝ,
@@ -2224,7 +2224,7 @@ def OriginalRoomQuarticIteration (basis₀ : Basis (Fin n) ℝ Model) (metric : 
     (coords : Basis (Fin n) ℝ Model) (chart : «ι»→M)
     (law : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Measure (NativeMarkSource 96 d))
     (support : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Set (NativeMarkSource 96 d)) (r : ℝ)
-    (requestCaps : ℕ→ℝ) (guard : ℝ) (positive : 0<guard) (starts : «ι»→Model→Local)
+    (requestCaps : ℕ→ℝ) (guard : ℝ) (positive : 0<guard) (starts : «ι» → Model → Local)
     (L α₀ tol : ℝ) : Prop :=
   ∃ slot : M→M,(∀ x,slot x∈rooms.centers ∧ atlas.chart (rooms.chart (slot x)) x∈roomBase (slot x)) ∧
   ∀ centers : «ι»→Model,∃ small : (terminalWidth:ℝ)≤1,∃ budget : ℕ→ℝ,
@@ -2259,7 +2259,7 @@ theorem OriginalRoomQuarticIteration.installed_first_state (basis₀ : Basis (Fi
     (coords : Basis (Fin n) ℝ Model) (chart : «ι»→M)
     (law : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Measure (NativeMarkSource 96 d))
     (support : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Set (NativeMarkSource 96 d)) (r : ℝ)
-    (requestCaps : ℕ→ℝ) (guard : ℝ) (positive : 0<guard) (starts : «ι»→Model→Local)
+    (requestCaps : ℕ→ℝ) (guard : ℝ) (positive : 0<guard) (starts : «ι» → Model → Local)
     (L α₀ tol : ℝ) (requestPos:∀ k,0<requestCaps k)
     (installed:OriginalInstalledCorrectionAt (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
       (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
@@ -2313,7 +2313,7 @@ theorem OriginalRoomSignedIteration.at_feedback_order
     (coords : Basis (Fin n) ℝ Model) (chart : «ι»→M)
     (law : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Measure (NativeMarkSource 96 d))
     (support : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Set (NativeMarkSource 96 d)) (r : ℝ)
-    (requestCaps : ℕ→ℝ) (guard : ℝ) (positive : 0<guard) (starts : «ι»→Model→Local)
+    (requestCaps : ℕ→ℝ) (guard : ℝ) (positive : 0<guard) (starts : «ι» → Model → Local)
     (L α₀ tol : ℝ) (G₁:ℕ)
     (stageOrder:∀ j,firstMeasuredFeedbackOrder blocks G₁ j=
       quarticFeedbackOrder (blocks.block (j+1)).grade (nativeGridFeedbackDepth n j))
@@ -2369,7 +2369,7 @@ theorem OriginalRoomQuarticIteration.with_successor_entries
     (coords : Basis (Fin n) ℝ Model) (chart : «ι»→M)
     (law : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Measure (NativeMarkSource 96 d))
     (support : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Set (NativeMarkSource 96 d)) (r : ℝ)
-    (requestCaps : ℕ→ℝ) (guard : ℝ) (positive : 0<guard) (starts : «ι»→Model→Local)
+    (requestCaps : ℕ→ℝ) (guard : ℝ) (positive : 0<guard) (starts : «ι» → Model → Local)
     (L α₀ tol : ℝ)
     (paid:OriginalRoomQuarticIteration (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
       (hh:=hh) (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q)
@@ -2458,7 +2458,7 @@ private theorem refined_signed_iteration_data
     (rankBought : requireRank=true → originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas)
       (spray:=spray) (g:=g) (fields:=fields) tensor basis₀ chart tol)
     (supports : ∀ i u k,IsCompact (support i u k)) (mass : ∀ i u k,0<law i u k (support i u k))
-    (requestCaps : ℕ→ℝ) (guard : ℝ) (positive : 0<guard) (starts : «ι»→Model→Local) (L α₀ : ℝ)
+    (requestCaps : ℕ→ℝ) (guard : ℝ) (positive : 0<guard) (starts : «ι» → Model → Local) (L α₀ : ℝ)
     (states : OriginalRefinedShapeStates (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
       (seeds:=seeds) (doors:=doors) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
       (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth)
@@ -2517,7 +2517,7 @@ theorem OriginalRefinedShapeStates.funded_signed_iteration
     (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart r tol)
     (supports : ∀ i u k,IsCompact (support i u k)) (mass : ∀ i u k,0<law i u k (support i u k))
-    (requestCaps : ℕ→ℝ) (guard : ℝ) (positive : 0<guard) (starts : «ι»→Model→Local) (L α₀ : ℝ)
+    (requestCaps : ℕ→ℝ) (guard : ℝ) (positive : 0<guard) (starts : «ι» → Model → Local) (L α₀ : ℝ)
     (states : OriginalRefinedShapeStates (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
       (seeds:=seeds) (doors:=doors) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
       (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth)
@@ -2631,7 +2631,7 @@ private theorem measured_signed_height_data
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
         (blocks.block 1).grade (blocks.block 0).ε (installedQuarticAmplitude atlas blocks requestCaps guard positive) ∧
       ∃ savedCap : ℝ,savedCap≤τ^2*(installedQuarticAmplitude atlas blocks requestCaps guard positive/4)/((bCount:ℝ)+2) ∧
-      ∃ starts : «ι»→Model→runLocal,(∀ i center,
+      ∃ starts : «ι» → Model → runLocal,(∀ i center,
         FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
           (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
           (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=runDoors)
@@ -2723,7 +2723,7 @@ theorem MeasuredTerminalRunFor.full_rank_signed_iteration_with_initial_normals
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
         (blocks.block 1).grade (blocks.block 0).ε (installedQuarticAmplitude atlas blocks requestCaps guard positive) ∧
       ∃ savedCap : ℝ,savedCap≤τ^2*(installedQuarticAmplitude atlas blocks requestCaps guard positive/4)/((bCount:ℝ)+2) ∧
-      ∃ starts : «ι»→Model→runLocal,(∀ i center,
+      ∃ starts : «ι» → Model → runLocal,(∀ i center,
         FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
           (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
           (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=runDoors)
@@ -2823,7 +2823,7 @@ theorem MeasuredQuarticTerminalRun.full_rank_quartic_iteration
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
         (blocks.block 1).grade (blocks.block 0).ε (installedQuarticAmplitude atlas blocks requestCaps guard positive) ∧
       ∃ savedCap : ℝ,savedCap≤τ^2*(installedQuarticAmplitude atlas blocks requestCaps guard positive/4)/((bCount:ℝ)+2) ∧
-      ∃ starts : «ι»→Model→runLocal,(∀ i center,
+      ∃ starts : «ι» → Model → runLocal,(∀ i center,
         FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
           (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
           (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=runDoors)
@@ -2932,7 +2932,7 @@ theorem MeasuredTerminalRun.full_rank_signed_iteration_with_columns
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
         (blocks.block 1).grade (blocks.block 0).ε (installedQuarticAmplitude atlas blocks requestCaps guard positive) ∧
       ∃ savedCap : ℝ,savedCap≤τ^2*(installedQuarticAmplitude atlas blocks requestCaps guard positive/4)/((bCount:ℝ)+2) ∧
-      ∃ starts : «ι»→Model→runLocal,(∀ i center,
+      ∃ starts : «ι» → Model → runLocal,(∀ i center,
         FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
           (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
           (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=runDoors)
@@ -3016,7 +3016,7 @@ theorem MeasuredTerminalRun.full_rank_signed_iteration
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
         (blocks.block 1).grade (blocks.block 0).ε (installedQuarticAmplitude atlas blocks requestCaps guard positive) ∧
       ∃ savedCap : ℝ,savedCap≤τ^2*(installedQuarticAmplitude atlas blocks requestCaps guard positive/4)/((bCount:ℝ)+2) ∧
-      ∃ starts : «ι»→Model→runLocal,(∀ i center,
+      ∃ starts : «ι» → Model → runLocal,(∀ i center,
         FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
           (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
           (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=runDoors)
@@ -3104,7 +3104,7 @@ theorem MeasuredTerminalRun.signed_iteration_with_height
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
         (blocks.block 1).grade (blocks.block 0).ε (installedQuarticAmplitude atlas blocks requestCaps guard positive) ∧
       ∃ savedCap : ℝ,savedCap≤τ^2*(installedQuarticAmplitude atlas blocks requestCaps guard positive/4)/((bCount:ℝ)+2) ∧
-      ∃ starts : «ι»→Model→runLocal,(∀ i center,
+      ∃ starts : «ι» → Model → runLocal,(∀ i center,
         FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
           (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
           (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=runDoors)
@@ -3180,7 +3180,7 @@ theorem MeasuredTerminalRun.signed_iteration
        (terminalWidth:ℝ)*(chosenSeeds.framePrice href imm chart charts a)*(rates (rooms.chart a)).2)<tol/4) →
     ∃ runDoors : ∀ k≤bCount,ProjectionDoor (n:=n) (runTrajectory k).F (runTrajectory (k+1)).F,
       ∃ savedCap : ℝ,savedCap≤τ^2*(installedQuarticAmplitude atlas blocks requestCaps guard positive/4)/((bCount:ℝ)+2) ∧
-      ∃ starts : «ι»→Model→runLocal,
+      ∃ starts : «ι» → Model → runLocal,
         OriginalSignedIteration (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (seed:=seed) (hh:=hh) (place:=pl) (doors:=runDoors) (spray:=spray) (q:=q)
           (seeds:=chosenSeeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U)
           (fund:=fund) (cap:=savedCap) (τ:=τ) (terminalWidth:=terminalWidth) (blocks:=blocks)
@@ -3222,7 +3222,7 @@ def FullRankQuarticRunAt
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
         (blocks.block 1).grade (blocks.block 0).ε (installedQuarticAmplitude atlas blocks requestCaps guard positive) ∧
       ∃ savedCap : ℝ,savedCap≤τ^2*(installedQuarticAmplitude atlas blocks requestCaps guard positive/4)/((bCount:ℝ)+2) ∧
-      ∃ starts : «ι»→Model→runLocal,(∀ i center,
+      ∃ starts : «ι» → Model → runLocal,(∀ i center,
         FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
           (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
           (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=runDoors)
@@ -10503,7 +10503,7 @@ private theorem lattice_error_on_material_union {L Y : Type*} [Fintype L]
 
 private theorem material_mesh_limit (g J : ℕ) {B d V ε : ℝ}
     (hB : 0<B) (hd : 0<d) (hV : 0≤V) (he : 0<ε) :
-    ∃ limit>0,limit≤d ∧ ∀ r,0<r→r≤limit→∀ v,0≤v→v≤V→∀ q≤J,
+    ∃ limit>0,limit≤d ∧ ∀ r,0 < r → r ≤ limit→∀ v,0≤v→v≤V→∀ q≤J,
       (v/d)^q*(r/d)^(g+1)*B<ε := by
   let H := (1+V/d)^J*B
   have one : (1:ℝ)≤1+V/d := le_add_of_nonneg_right (div_nonneg hV hd.le)
@@ -15084,7 +15084,7 @@ def RadialFixedMomentPacket.atoms {k degree slots : ℕ} {arity : Fin k→ℕ}
 def RadialMomentStrata {k : ℕ} (arity : Fin k→ℕ) (degree slots : ℕ) (reserve : ℝ) : Prop :=
   ∃ U : Fin slots→Set (radialMomentBody arity),
     (∀j,IsOpen (U j) ∧ ENNReal.ofReal reserve ≤ radialMomentHaar arity (U j)) ∧
-    ∀node : Fin slots→radialMomentBody arity,(∀j,node j∈U j) →
+    ∀node : Fin slots → radialMomentBody arity,(∀j,node j∈U j) →
       ∃ packet : RadialFixedMomentPacket arity degree slots,packet.rule.node=node
 
 private theorem radial_moment_strata_eventually {k : ℕ} (arity : Fin k→ℕ) (degree : ℕ) :
@@ -15463,7 +15463,7 @@ private theorem registered_material_remainder
     {V:Set Space} (openV:IsOpen V) (hz:z∈V) (hostSmooth:ContDiffOn ℝ ∞ host V)
     (outer:∀ θ:K,∀t∈Icc (0:ℝ) 1,∀ l≤m,
       ‖iteratedFDeriv ℝ (degree+1+l) raw (t • (radius • read θ.val),host z)‖≤fee)
-    (inner:∀ l,1≤l→l≤m→scale^l*‖iteratedFDeriv ℝ l host z‖≤hostFee) :
+    (inner:∀ l,1 ≤ l → l ≤ m → scale^l*‖iteratedFDeriv ℝ l host z‖≤hostFee) :
     let e:=nativeMomentEuclidean arity
     let transform:=((read.comp e.symm.toContinuousLinearMap).comp
       (ContinuousLinearMap.snd ℝ Host _)).prod (ContinuousLinearMap.fst ℝ Host _)
@@ -15557,7 +15557,7 @@ theorem NativeFixedMomentPacket.material_remainder
     {V:Set Space} (openV:IsOpen V) (hz:z∈V) (hostSmooth:ContDiffOn ℝ ∞ host V)
     (outer:∀ θ:nativeMomentBody arity,∀t∈Icc (0:ℝ) 1,∀ l≤m,
       ‖iteratedFDeriv ℝ (degree+1+l) raw (t • (radius • read θ.val),host z)‖≤fee)
-    (inner:∀ l,1≤l→l≤m→scale^l*‖iteratedFDeriv ℝ l host z‖≤hostFee) :
+    (inner:∀ l,1 ≤ l → l ≤ m → scale^l*‖iteratedFDeriv ℝ l host z‖≤hostFee) :
     let e:=nativeMomentEuclidean arity
     let transform:=((read.comp e.symm.toContinuousLinearMap).comp
       (ContinuousLinearMap.snd ℝ Host _)).prod (ContinuousLinearMap.fst ℝ Host _)
@@ -15594,7 +15594,7 @@ theorem RadialFixedMomentPacket.material_remainder
     {V:Set Space} (openV:IsOpen V) (hz:z∈V) (hostSmooth:ContDiffOn ℝ ∞ host V)
     (outer:∀ θ:radialMomentBody arity,∀t∈Icc (0:ℝ) 1,∀ l≤m,
       ‖iteratedFDeriv ℝ (degree+1+l) raw (t • (radius • read θ.val),host z)‖≤fee)
-    (inner:∀ l,1≤l→l≤m→scale^l*‖iteratedFDeriv ℝ l host z‖≤hostFee) :
+    (inner:∀ l,1 ≤ l → l ≤ m → scale^l*‖iteratedFDeriv ℝ l host z‖≤hostFee) :
     let e:=nativeMomentEuclidean (fun j=>arity j+1)
     let transform:=((read.comp e.symm.toContinuousLinearMap).comp
       (ContinuousLinearMap.snd ℝ Host _)).prod (ContinuousLinearMap.fst ℝ Host _)
@@ -25464,7 +25464,7 @@ theorem OriginalTerminalTemplates.Anchors.installed_first_weak_material_windows 
     (bufferAt:∀ h w:ℝ,0<h → h≤entry → 0<w → w≤1 →
       2*(w*h^(blockExponent 0/2048))≤atlas.radius)
     (requestCaps:ℕ→ℝ) (requestPositive:∀ k,0<requestCaps k) (guard:ℝ) (guardPositive:0<guard)
-    (starts:«ι»→Model→Local) (comparison velocity:ℕ→ℝ≥0)
+    (starts:«ι» → Model → Local) (comparison velocity:ℕ→ℝ≥0)
     (ordinary:ObservedQuarticBlockPrices blocks comparison velocity)
     (initialPaid:installedQuarticAmplitude atlas blocks requestCaps guard guardPositive≤entry)
     (normals:∀ a∈rooms.centers,∀ center:Model,let i:=rooms.chart a
@@ -26220,7 +26220,7 @@ open scoped NNReal in
 of the same installed map. Only the initial stage carries an entry test. -/
 def OriginalTerminalTemplates.Anchors.QuarticMaterialStages
     (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout) (requestCaps:ℕ→ℝ)
-    (guard:ℝ) (gpos:0<guard) (starts:«ι»→Model→Local) (L α₀ tol:ℝ) (flight:ℕ→ℝ) : Prop :=
+    (guard:ℝ) (gpos:0<guard) (starts:«ι» → Model → Local) (L α₀ tol:ℝ) (flight:ℕ→ℝ) : Prop :=
     ∃ γ>0,∃ valueBound:ℝ,∃ λ>0,∃ gaussianValue>0,∃ scalar>0,
       ∃ slow jointCost:ℕ→ℝ,∃ unit:ℕ→ℝ≥0,∃ entry:ℕ→ℝ,
       (∀ j,0<entry j ∧ 1≤slow j) ∧
@@ -26331,7 +26331,7 @@ theorem OriginalTerminalTemplates.Anchors.quartic_material_iterations
     (isHaar:∀ i l k,(laws i l k).IsAddHaarMeasure)
     (compact:∀ i l k,IsCompact (bodies i l k)) (mass:∀ i l k,0<laws i l k (bodies i l k))
     (cash:anchors.PrepaidGaussianBounds 3) (tol:ℝ) (ht:0<tol) (within:tol≤δ₁/8)
-    (requestCaps:ℕ→ℝ) (guard:ℝ) (gpos:0<guard) (starts:«ι»→Model→Local)
+    (requestCaps:ℕ→ℝ) (guard:ℝ) (gpos:0<guard) (starts:«ι» → Model → Local)
     (signed:OriginalRoomQuarticIteration (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh)
       (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap) (τ:=τ)
@@ -26430,7 +26430,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticStagesSelectingWi
     (useAngle:ℕ→ℝ→(ℝ→Prop)→Prop) (grades : PaidMaterialGrades n) (interpolation : Bool)
     {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
     (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout) (requestCaps:ℕ→ℝ)
-    (guard:ℝ) (gpos:0<guard) (starts:«ι»→Model→Local) (L α₀:ℝ) (flight:ℕ→ℝ) : Prop :=
+    (guard:ℝ) (gpos:0<guard) (starts:«ι» → Model → Local) (L α₀:ℝ) (flight:ℕ→ℝ) : Prop :=
     let J₀:=quarticFeedbackBase (grades.grade 0 (blocks.block 1).grade) (nativeGridFeedbackDepth n 0) (0:Fin 2).castSucc+3
     let R₀:=max 1 (tol+quote.Kfast+quote.η)
     let host₀:=max (max anchors.stemBudget (max R₀ R₀)) 2
@@ -26542,7 +26542,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticStagesSelectingWi
     (useAngle:ℕ→ℝ→(ℝ→Prop)→Prop) (grades : PaidMaterialGrades n) (interpolation : Bool)
     {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
     (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout) (requestCaps:ℕ→ℝ)
-    (guard:ℝ) (gpos:0<guard) (starts:«ι»→Model→Local) (L α₀:ℝ) (flight:ℕ→ℝ) : Prop :=
+    (guard:ℝ) (gpos:0<guard) (starts:«ι» → Model → Local) (L α₀:ℝ) (flight:ℕ→ℝ) : Prop :=
   quote.QuarticStagesSelectingWithRowPrices (keepRows:=false) (rowCost:=fun _=>0) (inverseCost:=fun _=>0)
     (useAngle:=useAngle) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors)
     (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh) (place:=place)
@@ -26556,7 +26556,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticStagesWithOrders
     (sampleAll:Bool:=false) (grades : PaidMaterialGrades n) (interpolation : Bool)
     {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
     (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout) (requestCaps:ℕ→ℝ)
-    (guard:ℝ) (gpos:0<guard) (starts:«ι»→Model→Local) (L α₀:ℝ) (flight:ℕ→ℝ) : Prop :=
+    (guard:ℝ) (gpos:0<guard) (starts:«ι» → Model → Local) (L α₀:ℝ) (flight:ℕ→ℝ) : Prop :=
   quote.QuarticStagesSelectingWithOrders (useAngle:=fun _ _=>MaterialAngularScales sampleAll r) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth)
     (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
     (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
@@ -26569,7 +26569,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.FixedMomentQuarticStages
     (grades : PaidMaterialGrades n) (interpolation : Bool)
     {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
     (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout) (requestCaps:ℕ→ℝ)
-    (guard:ℝ) (gpos:0<guard) (starts:«ι»→Model→Local) (L α₀:ℝ) (flight:ℕ→ℝ) : Prop :=
+    (guard:ℝ) (gpos:0<guard) (starts:«ι» → Model → Local) (L α₀:ℝ) (flight:ℕ→ℝ) : Prop :=
   quote.QuarticStagesSelectingWithOrders (useAngle:=fun _ _=>MaterialAngularScales true r) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth)
     (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
     (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
@@ -26582,7 +26582,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticStagesAtAngularRa
     (angularAt:ℕ→ℝ→ℝ) (grades : PaidMaterialGrades n) (interpolation : Bool)
     {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
     (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout) (requestCaps:ℕ→ℝ)
-    (guard:ℝ) (gpos:0<guard) (starts:«ι»→Model→Local) (L α₀:ℝ) (flight:ℕ→ℝ) : Prop :=
+    (guard:ℝ) (gpos:0<guard) (starts:«ι» → Model → Local) (L α₀:ℝ) (flight:ℕ→ℝ) : Prop :=
   quote.QuarticStagesSelectingWithOrders (useAngle:=fun j h test=>test (angularAt j h)) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth)
     (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
     (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
@@ -26596,7 +26596,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.row_prices_at_angula
     (grades : PaidMaterialGrades n) (interpolation : Bool)
     {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
     (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout) (requestCaps:ℕ→ℝ)
-    (guard:ℝ) (gpos:0<guard) (starts:«ι»→Model→Local) (L α₀:ℝ) (flight:ℕ→ℝ)
+    (guard:ℝ) (gpos:0<guard) (starts:«ι» → Model → Local) (L α₀:ℝ) (flight:ℕ→ℝ)
     (paid:quote.QuarticStagesSelectingWithRowPrices (keepRows:=true) (rowCost:=rowCost) (inverseCost:=inverseCost)
       (useAngle:=fun _ _=>MaterialAngularScales true r) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth)
     (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
@@ -26632,7 +26632,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.FixedMomentQuarticSt
     (grades : PaidMaterialGrades n) (interpolation : Bool)
     {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
     (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout) (requestCaps:ℕ→ℝ)
-    (guard:ℝ) (gpos:0<guard) (starts:«ι»→Model→Local) (L α₀:ℝ) (flight:ℕ→ℝ)
+    (guard:ℝ) (gpos:0<guard) (starts:«ι» → Model → Local) (L α₀:ℝ) (flight:ℕ→ℝ)
     (paid:quote.FixedMomentQuarticStagesWithOrders (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth)
     (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
     (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
@@ -26665,7 +26665,7 @@ open scoped NNReal in
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticStages
     {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (blocks.block 1).grade)
     (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout) (requestCaps:ℕ→ℝ)
-    (guard:ℝ) (gpos:0<guard) (starts:«ι»→Model→Local) (L α₀:ℝ) (flight:ℕ→ℝ) : Prop :=
+    (guard:ℝ) (gpos:0<guard) (starts:«ι» → Model → Local) (L α₀:ℝ) (flight:ℕ→ℝ) : Prop :=
     let J₀:=quarticFeedbackBase (blocks.block 1).grade (nativeGridFeedbackDepth n 0) (0:Fin 2).castSucc+3
     let R₀:=max 1 (tol+quote.Kfast+quote.η)
     let host₀:=max (max anchors.stemBudget (max R₀ R₀)) 2
@@ -26783,7 +26783,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
     (isHaar:∀ i l k,(laws i l k).IsAddHaarMeasure)
     (compact:∀ i l k,IsCompact (bodies i l k)) (mass:∀ i l k,0<laws i l k (bodies i l k))
     (cash:anchors.PrepaidGaussianBounds 3) (tol:ℝ) (ht:0<tol) (within:tol≤δ₁/8)
-    (requestCaps:ℕ→ℝ) (guard:ℝ) (gpos:0<guard) (starts:«ι»→Model→Local)
+    (requestCaps:ℕ→ℝ) (guard:ℝ) (gpos:0<guard) (starts:«ι» → Model → Local)
     (signed:OriginalRoomQuarticIteration (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh)
       (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap) (τ:=τ)
@@ -26974,7 +26974,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
     (isHaar:∀ i l k,(laws i l k).IsAddHaarMeasure)
     (compact:∀ i l k,IsCompact (bodies i l k)) (mass:∀ i l k,0<laws i l k (bodies i l k))
     (cash:anchors.PrepaidGaussianBounds 3) (tol:ℝ) (ht:0<tol) (within:tol≤δ₁/8)
-    (requestCaps:ℕ→ℝ) (guard:ℝ) (gpos:0<guard) (starts:«ι»→Model→Local)
+    (requestCaps:ℕ→ℝ) (guard:ℝ) (gpos:0<guard) (starts:«ι» → Model → Local)
     (signed:OriginalRoomQuarticIteration (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh)
       (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap) (τ:=τ)
@@ -27042,7 +27042,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations
     (isHaar:∀ i l k,(laws i l k).IsAddHaarMeasure)
     (compact:∀ i l k,IsCompact (bodies i l k)) (mass:∀ i l k,0<laws i l k (bodies i l k))
     (cash:anchors.PrepaidGaussianBounds 3) (tol:ℝ) (ht:0<tol) (within:tol≤δ₁/8)
-    (requestCaps:ℕ→ℝ) (guard:ℝ) (gpos:0<guard) (starts:«ι»→Model→Local)
+    (requestCaps:ℕ→ℝ) (guard:ℝ) (gpos:0<guard) (starts:«ι» → Model → Local)
     (signed:OriginalRoomQuarticIteration (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh)
       (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap) (τ:=τ)
@@ -27216,7 +27216,7 @@ def OriginalTerminalTemplates.Anchors.QuarticMaterialRun
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
         (blocks.block 1).grade (blocks.block 0).ε (installedQuarticAmplitude atlas blocks requestCaps guard positive) ∧
       ∃ savedCap : ℝ,savedCap≤τ^2*(installedQuarticAmplitude atlas blocks requestCaps guard positive/4)/((bCount:ℝ)+2) ∧
-      ∃ starts : «ι»→Model→runLocal,(∀ i center,
+      ∃ starts : «ι» → Model → runLocal,(∀ i center,
         FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
           (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
           (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=runDoors)
@@ -27380,7 +27380,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticRunWithRowPrices 
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
         (blocks.block 1).grade (blocks.block 0).ε (installedQuarticAmplitude atlas blocks requestCaps guard positive) ∧
       ∃ savedCap : ℝ,savedCap≤τ^2*(installedQuarticAmplitude atlas blocks requestCaps guard positive/4)/((bCount:ℝ)+2) ∧
-      ∃ starts : «ι»→Model→runLocal,(∀ i center,
+      ∃ starts : «ι» → Model → runLocal,(∀ i center,
         FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
           (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
           (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=runDoors)
@@ -27439,7 +27439,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticRunWithOrders
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
         (blocks.block 1).grade (blocks.block 0).ε (installedQuarticAmplitude atlas blocks requestCaps guard positive) ∧
       ∃ savedCap : ℝ,savedCap≤τ^2*(installedQuarticAmplitude atlas blocks requestCaps guard positive/4)/((bCount:ℝ)+2) ∧
-      ∃ starts : «ι»→Model→runLocal,(∀ i center,
+      ∃ starts : «ι» → Model → runLocal,(∀ i center,
         FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
           (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
           (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=runDoors)
@@ -27500,7 +27500,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticRun
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
         (blocks.block 1).grade (blocks.block 0).ε (installedQuarticAmplitude atlas blocks requestCaps guard positive) ∧
       ∃ savedCap : ℝ,savedCap≤τ^2*(installedQuarticAmplitude atlas blocks requestCaps guard positive/4)/((bCount:ℝ)+2) ∧
-      ∃ starts : «ι»→Model→runLocal,(∀ i center,
+      ∃ starts : «ι» → Model → runLocal,(∀ i center,
         FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
           (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
           (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=runDoors)
