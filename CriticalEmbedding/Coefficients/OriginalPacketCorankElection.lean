@@ -209,12 +209,8 @@ theorem originalFrameKernelEquiv (c x : M) (hx : x∈(extChartAt IM c).source)
       exact PiLp.ext fun j => (nativeIntegerHeldChart_original b c «D» raw z m ρ θ d ds δ C code ε hf hs x hx v p Q j).trans (congrFun hQ j)
   let L : FC →ₗ[ℝ] G.ker := (e.toLinearEquiv.toLinearMap.comp h).codRestrict G.ker
     (fun u => (ker _).mp (image ▸ ⟨u,rfl⟩ : h u∈(chart c y).ker))
-  have hinj : Injective h := by
-    intro u v hv
-    apply sub_eq_zero.mp
-    exact funext ((Fintype.linearIndependent_iff.mp indep) (u-v)
-      (by change h (u-v)=0; rw [map_sub,hv,sub_self]))
-  have injL : Injective L := fun u v huv => hinj (e.injective (congrArg Subtype.val huv))
+  have hinj : Injective h := linearIndependent_iff_injective_fintypeLinearCombination.mp indep
+  have injL : Injective L := fun u v huv => hinj (e.injective (congrArg (fun w : G.ker => w.val) huv))
   have surL : Surjective L := by
     rintro ⟨Q,hQ⟩
     have mem : e.symm Q∈(chart c y).ker := (ker _).mpr (by rwa [e.apply_symm_apply])
