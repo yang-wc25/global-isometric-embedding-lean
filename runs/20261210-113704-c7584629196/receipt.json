@@ -1,0 +1,66 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-1796902624279",
+  "timestamp_utc": "2026-12-10T11:38:48Z",
+  "commit_sha": "e90b17ab8cced1261d11606894583af35d4bf09f",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 3,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeFundedPayerRows"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.funded_payer_cutoff_on_support",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.funded_carried_payer_window",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.funded_payer_window_is_recipe"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeFundedPayerRows.lean": {
+      "bytes": 38905,
+      "git_blob_sha": "0a587aaaac2cb6488a07b1b1fe83801f064d713b"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeFundedPayerRows",
+      "exit_code": 0,
+      "duration_sec": 84.12,
+      "output_bytes": 2504022
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 6.67,
+      "output_bytes": 16900
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 108.78
+}
