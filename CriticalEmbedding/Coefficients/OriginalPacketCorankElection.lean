@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.OriginalPacketRankStrata
 import CriticalEmbedding.Coefficients.JointFirstRank
+import Mathlib.Analysis.Calculus.LineDeriv.Basic
 
 /-! # One material parameter with weak cokernel of dimension at most one
 
@@ -117,29 +118,29 @@ private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) :=
   inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) :=
   inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
-  Fintype.ofFinite _
-local instance : CompactSpace Real.Angle := by
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+private local instance originalPacketCorankElectionCompactAngle : CompactSpace Real.Angle := by
   letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
-variable (D : NativeInventory IM M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ)
-  (z : NativeInteger n pos Nmin) (seed : UnitReferenceSeed (E := Model) f)
+variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ)
+  (z : NativeInteger n pos Nmin) (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  (lo hi : ℝ) (metric : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
-  (b : Basis (Fin n) ℝ Model) {k : ℕ} (coord : (Fin k → ℝ) ≃L[ℝ] Par)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+  (lo hi : ℝ) (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n) (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+  (b : Basis (Fin n) ℝ (CriticalEmbedding.E n)) {k : ℕ} (coord : (Fin k → ℝ) ≃L[ℝ] NormalCoefficientParameters n)
 
 local notation "Src" => (Fin k → ℝ) × Host
 local notation "U₀" => Fin (2*n-1) → Host → StressCoordinateModel n
-local notation "sol" => terminalSolvedScalars D raw z m ρ θ ds ε
-local notation "chart" c => nativeIntegerHeldChart b c D raw z m ρ θ d ds δ C code ε
-local notation "hold" => nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code ε
-local notation "Bop" => originalSlowCompression seed D raw z m ρ sf θ d ds lo hi ε δ C code
-local notation "angle" y => (fun j : Fin (n/20) => ((y.2.1 j : ℝ) : Real.Angle))
+local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
+local notation "chart" c:max => nativeIntegerHeldChart b c «D» raw z m ρ θ d ds δ C code ε
+local notation "hold" => nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε
+local notation "Bop" => originalSlowCompression seed «D» raw z m ρ sf θ d ds lo hi ε δ C code
+local notation "angle" y:max => (fun j : Fin (n/20) => ((Prod.fst (Prod.snd y) j : ℝ) : Real.Angle))
 
 /-- Matrix on an unrestricted chart coordinate for the pulse and the
 lifted angles, with the moving normal outputs projected onto the anchor
@@ -147,16 +148,16 @@ normal space. It agrees with the actual reading on physical marks. -/
 def projectedPacketMatrix (c anchor : M) (fr : U₀) (basis : Basis (Fin (n-1)) ℝ (Nrm anchor))
     (t : Src) : RectBlock (n-1) (2*n-1) :=
   fun i j => basis.coord i ((Nrm anchor).orthogonalProjectionOnto
-    (∑ l,frameOptionalRow D raw z sf ds b c fr l t.2 (Pi.single j 1) •
+    (∑ l,frameOptionalRow «D» raw z sf ds b c fr l t.2 (Pi.single j 1) •
       seed.deformed (coord t.1) l ((extChartAt IM c).symm t.2.1) (integerEnergyValue z.oldRows (angle t.2) l)))
 
 /-- All matrix entries vary smoothly in the same parameter and in the
 full set of material, angular and pulse coordinates of a local chart. -/
 theorem projectedPacketMatrix_smooth (c anchor : M) (fr : U₀) (basis : Basis (Fin (n-1)) ℝ (Nrm anchor))
     (U : Set Host) (inside : U ⊆ (extChartAt IM c).target ×ˢ univ)
-    (rows : ∀ i, ContDiffOn ℝ ∞ (frameOptionalRow D raw z sf ds b c fr i) U)
+    (rows : ∀ i, ContDiffOn ℝ ∞ (frameOptionalRow «D» raw z sf ds b c fr i) U)
     (hf : ContMDiff IM 𝓘(ℝ,Ref) ∞ f) (inj : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Ref) f x)) :
-    ContDiffOn ℝ ∞ (projectedPacketMatrix D raw z seed sf ds b coord c anchor fr basis) (univ ×ˢ U) := by
+    ContDiffOn ℝ ∞ (projectedPacketMatrix «D» raw z seed sf ds b coord c anchor fr basis) (univ ×ˢ U) := by
   let W : Set Src := univ ×ˢ U
   let inv := (extChartAt IM c).symm
   have foot : ContMDiffOn 𝓘(ℝ,Src) IM ∞ (fun t : Src => inv t.2.1) W :=
@@ -176,15 +177,15 @@ theorem projectedPacketMatrix_smooth (c anchor : M) (fr : U₀) (basis : Basis (
   have phi : ContDiff ℝ ∞ (fun t : Src => t.2.2.1) := (contDiff_fst.comp contDiff_snd).comp contDiff_snd
   exact row.smul (coeff.clm_apply (((integerEnergyValue_lift_smooth z.oldRows l).comp phi).contDiffOn))
 
-local notation "markOf" x y p => ((x,angle y,p) : PaidMark n M lo hi)
-local notation "comb" fr y => Fintype.linearCombination ℝ (fun j => fr j y)
+local notation "markOf" x:max y:max p:max => ((x,angle y,p) : PaidMark n M lo hi)
+local notation "comb" fr:max y:max => Fintype.linearCombination ℝ (fun j => fr j y)
 
 /-- A material frame parametrizes the actual paid kernel at its own mark.
 This identification is independent of the Fourier parameter. -/
 theorem originalFrameKernelEquiv (c x : M) (hx : x∈(extChartAt IM c).source)
     (v : Fin (n/20) → ℝ) (p : Icc lo hi) (fr : U₀)
     (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
-    (hs : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ sol)
+    (hs : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ sol)
     (indep : let y : Host := (extChartAt IM c x,v,p.val)
       LinearIndependent ℝ (fun j => fr j y))
     (spans : let y : Host := (extChartAt IM c x,v,p.val)
@@ -203,18 +204,14 @@ theorem originalFrameKernelEquiv (c x : M) (hx : x∈(extChartAt IM c).source)
     constructor
     · intro hQ
       funext j
-      exact (nativeIntegerHeldChart_original b c D raw z m ρ θ d ds δ C code ε hf hs x hx v p Q j).symm.trans
-        (congrArg (fun u : EuclideanSpace ℝ (Fin (D.beforePulse+1)) => u j) hQ)
+      exact (nativeIntegerHeldChart_original b c «D» raw z m ρ θ d ds δ C code ε hf hs x hx v p Q j).symm.trans
+        (congrArg (fun u : EuclideanSpace ℝ (Fin («D».beforePulse+1)) => u j) hQ)
     · intro hQ
-      exact PiLp.ext fun j => (nativeIntegerHeldChart_original b c D raw z m ρ θ d ds δ C code ε hf hs x hx v p Q j).trans (congrFun hQ j)
+      exact PiLp.ext fun j => (nativeIntegerHeldChart_original b c «D» raw z m ρ θ d ds δ C code ε hf hs x hx v p Q j).trans (congrFun hQ j)
   let L : FC →ₗ[ℝ] G.ker := (e.toLinearEquiv.toLinearMap.comp h).codRestrict G.ker
     (fun u => (ker _).mp (image ▸ ⟨u,rfl⟩ : h u∈(chart c y).ker))
-  have hinj : Injective h := by
-    intro u v hv
-    apply sub_eq_zero.mp
-    exact funext ((Fintype.linearIndependent_iff.mp indep) (u-v)
-      (by change h (u-v)=0; rw [map_sub,hv,sub_self]))
-  have injL : Injective L := fun u v huv => hinj (e.injective (congrArg Subtype.val huv))
+  have hinj : Injective h := linearIndependent_iff_injective_fintypeLinearCombination.mp indep
+  have injL : Injective L := fun u v huv => hinj (e.injective (congrArg (fun w : G.ker => w.val) huv))
   have surL : Surjective L := by
     rintro ⟨Q,hQ⟩
     have mem : e.symm Q∈(chart c y).ker := (ker _).mpr (by rwa [e.apply_symm_apply])
@@ -233,16 +230,16 @@ theorem projectedPacketMatrix_entry (c anchor x : M) (hx : x∈(extChartAt IM c)
     let mark := markOf x y p
     ∀ (E : FC ≃ₗ[ℝ] (hold mark).ker),
       (∀ u, (E u).val=originalStressFrame b c x hx ((comb fr y) u)) →
-      ∀ (a : Fin k → ℝ) i j, projectedPacketMatrix D raw z seed sf ds b coord c anchor fr basis (a,y) i j =
+      ∀ (a : Fin k → ℝ) i j, projectedPacketMatrix «D» raw z seed sf ds b coord c anchor fr basis (a,y) i j =
         basis.coord i ((Nrm anchor).orthogonalProjectionOnto (((Bop (coord a) mark) (E (Pi.single j 1)) : Nrm x) : Ref)) := by
   intro y mark E hE a i j
   let u : FC := Pi.single j 1
-  have row (l) : frameOptionalRow D raw z sf ds b c fr l y u=originalMaskedOptional D raw z sf ds x l (E u).val := by
+  have row (l) : frameOptionalRow «D» raw z sf ds b c fr l y u=originalMaskedOptional «D» raw z sf ds x l (E u).val := by
     rw [hE]
-    exact frameOptionalRow_original D raw z sf ds b c hf fr l x hx v p.val u
+    exact frameOptionalRow_original «D» raw z sf ds b c hf fr l x hx v p.val u
   apply congrArg (basis.coord i)
   apply congrArg (Nrm anchor).orthogonalProjectionOnto
-  change (∑ l, frameOptionalRow D raw z sf ds b c fr l y u •
+  change (∑ l, frameOptionalRow «D» raw z sf ds b c fr l y u •
     seed.deformed (coord a) l ((extChartAt IM c).symm (extChartAt IM c x)) (integerEnergyValue z.oldRows (angle y) l)) =
       (Nrm x).subtype ((Bop (coord a) mark) (E u))
   simp only [(extChartAt IM c).left_inv hx,originalSlowCompression,LinearMap.domRestrict_apply,LinearMap.sum_apply,
@@ -256,7 +253,7 @@ theorem projectedPacketMatrix_rank (c anchor x : M) (hx : x∈(extChartAt IM c).
     let y : Host := (extChartAt IM c x,v,p.val)
     let mark := markOf x y p
     ∀ (E : FC ≃ₗ[ℝ] (hold mark).ker), (∀ u, (E u).val=originalStressFrame b c x hx ((comb fr y) u)) →
-      ∀ a : Fin k → ℝ, let A := Matrix.of (projectedPacketMatrix D raw z seed sf ds b coord c anchor fr basis (a,y))
+      ∀ a : Fin k → ℝ, let A := Matrix.of (projectedPacketMatrix «D» raw z seed sf ds b coord c anchor fr basis (a,y))
         A.rank≤finrank ℝ (Bop (coord a) mark).range ∧
           (anchor=x → A.rank=finrank ℝ (Bop (coord a) mark).range) := by
   intro y mark E hE a A
@@ -266,10 +263,12 @@ theorem projectedPacketMatrix_rank (c anchor x : M) (hx : x∈(extChartAt IM c).
   let b₀ := Pi.basisFun ℝ (Fin (2*n-1))
   have eq : A=LinearMap.toMatrix b₀ basis G := by
     ext i j
-    exact projectedPacketMatrix_entry D raw z seed m ρ sf θ d ds ε δ C code lo hi b coord c anchor x hx
+    rw [LinearMap.toMatrix_apply]
+    simp only [b₀, Pi.basisFun_apply]
+    exact projectedPacketMatrix_entry «D» raw z seed m ρ sf θ d ds ε δ C code lo hi b coord c anchor x hx
       v p fr basis hf E hE a i j
   have dim : A.rank=finrank ℝ (L.comp O).range := by
-    rw [eq,Matrix.rank_eq_finrank_range_toLin _ b₀ basis,Matrix.toLin_toMatrix]
+    rw [eq,Matrix.rank_eq_finrank_range_toLin _ basis b₀,Matrix.toLin_toMatrix]
     change finrank ℝ ((L.comp O).comp E.toLinearMap).range=_
     rw [LinearMap.range_comp_of_range_eq_top _ E.range]
   refine ⟨?_,?_⟩
@@ -286,43 +285,42 @@ The perturbation changes only the original coefficient parameter. -/
 theorem projectedPacketMatrix_anchor_onto (c x : M) (hx : x∈(extChartAt IM c).source)
     (v : Fin (n/20) → ℝ) (p : Icc lo hi) (fr : U₀) (basis : Basis (Fin (n-1)) ℝ (Nrm x))
     (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
-    (κ : ℝ) (hκ : 0<κ) (floor : OriginalOptionalFloor D raw z sf ds m ρ θ d metric lo hi δ C code ε κ)
+    (κ : ℝ) (hκ : 0<κ) (floor : OriginalOptionalFloor «D» raw z sf ds m ρ θ d metric lo hi δ C code ε κ)
     (a : Fin k → ℝ) (rank : ∀ i,3≤finrank ℝ (seed.deformed (coord a) i x).toLinearMap.range) :
     let y : Host := (extChartAt IM c x,v,p.val)
     let mark := markOf x y p
-    let read := projectedPacketMatrix D raw z seed sf ds b coord c x fr basis
+    let read := projectedPacketMatrix «D» raw z seed sf ds b coord c x fr basis
     ∀ (E : FC ≃ₗ[ℝ] (hold mark).ker), (∀ u,(E u).val=originalStressFrame b c x hx ((comb fr y) u)) →
       DifferentiableAt ℝ read (a,y) → Surjective (fderiv ℝ read (a,y)) := by
   intro y mark read E hE diff Y
   let byCol (j : Fin (2*n-1)) := basis.equivFun.symm (fun i => Y i j)
   let target := ((Pi.basisFun ℝ (Fin (2*n-1))).constr ℝ byCol).comp E.symm.toLinearMap
-  obtain ⟨u,der,_⟩ := originalPacket_held_velocities D raw z seed m ρ sf θ d ds ε δ C code mark metric
+  obtain ⟨u,der,_⟩ := originalPacket_held_velocities «D» raw z seed m ρ sf θ d ds ε δ C code mark metric
     (coord a) κ hκ floor rank target 0
   let ds₀ : Src := (coord.symm u,0)
   let ray (t : ℝ) := (a,y)+t•ds₀
-  have ray' : HasDerivAt ray ds₀ 0 := by
-    simpa only [one_smul] using ((hasDerivAt_id (0:ℝ)).smul_const ds₀).const_add (a,y)
-  have base : HasFDerivAt read (fderiv ℝ read (a,y)) (ray 0) := by simpa [ray] using diff.hasFDerivAt
-  have path := base.comp_hasDerivAt 0 ray'
+  have path : HasDerivAt (fun t : ℝ => read (ray t)) (fderiv ℝ read (a,y) ds₀) 0 :=
+    diff.hasFDerivAt.hasLineDerivAt ds₀
   refine ⟨ds₀,?_⟩
   funext i j
   let obs : RectBlock (n-1) (2*n-1) →L[ℝ] ℝ :=
     (ContinuousLinearMap.proj (R := ℝ) j).comp (ContinuousLinearMap.proj (R := ℝ) i)
   let w := E (Pi.single j 1)
-  have first := obs.hasFDerivAt.comp_hasDerivAt 0 path
+  have first := (hasDerivAt_pi.mp ((hasDerivAt_pi.mp path) i)) j
   have second := (basis.coord i).toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt 0 (der w)
   have readEq (t : ℝ) : obs (read (ray t)) = basis.coord i (Bop (coord a+t•u) mark w) := by
     have lift : ray t = (a+t•coord.symm u,y) := by simp [ray,ds₀,Prod.smul_mk]
     rw [lift]
-    change projectedPacketMatrix D raw z seed sf ds b coord c x fr basis (a+t•coord.symm u,y) i j=_
-    rw [projectedPacketMatrix_entry D raw z seed m ρ sf θ d ds ε δ C code lo hi b coord c x x hx
+    change projectedPacketMatrix «D» raw z seed sf ds b coord c x fr basis (a+t•coord.symm u,y) i j=_
+    rw [projectedPacketMatrix_entry «D» raw z seed m ρ sf θ d ds ε δ C code lo hi b coord c x x hx
       v p fr basis hf E hE, map_add,map_smul,coord.apply_symm_apply]
     exact congrArg (basis.coord i) ((Nrm x).orthogonalProjectionOnto_mem_subspace_eq_self _)
   have along : fderiv ℝ read (a,y) ds₀ i j=basis.coord i (target w) :=
     first.unique (second.congr_of_eventuallyEq (Filter.Eventually.of_forall readEq))
   rw [along]
   change basis.coord i (((Pi.basisFun ℝ (Fin (2*n-1))).constr ℝ byCol) (E.symm (E (Pi.single j 1))))=_
-  rw [E.symm_apply_apply,(Pi.basisFun ℝ (Fin (2*n-1))).constr_basis ℝ byCol j]
+  rw [E.symm_apply_apply, ← Pi.basisFun_apply ℝ (Fin (2*n-1)) j,
+    (Pi.basisFun ℝ (Fin (2*n-1))).constr_basis ℝ byCol j]
   exact basis.coord_equivFun_symm i _
 
 /-- Physical points of an exact rank in a given lifted material chart.
@@ -335,15 +333,15 @@ def packetRankMarks (rad : ℝ) (c : M) (r : ℕ) : Set Src :=
 weak cokernel has dimension at least two, allowing the material point,
 all angles, and the pulse to vary jointly. -/
 theorem packetRankMarks_projection_null (rad κ : ℝ) (hκ : 0<κ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
-    (floor : OriginalOptionalFloor D raw z sf ds m ρ θ d metric lo hi δ C code ε κ)
+    (frames : NativeOptionalFramesOn «D» raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (floor : OriginalOptionalFloor «D» raw z sf ds m ρ θ d metric lo hi δ C code ε κ)
     (rank : ∀ a∈Metric.closedBall (0 : Par) rad, ∀ i x,3≤finrank ℝ (seed.deformed a i x).toLinearMap.range)
     (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
-    (hs : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ sol)
+    (hs : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ sol)
     (href : ContMDiff IM 𝓘(ℝ,Ref) ∞ f) (inj : ∀ x, Injective (mfderiv IM 𝓘(ℝ,Ref) f x))
     (c : M) (r : ℕ) (defect : r+2≤n-1) :
-    volume (Prod.fst '' packetRankMarks D raw z seed m ρ sf θ d ds ε δ C code lo hi coord rad c r)=0 := by
-  let bad := packetRankMarks D raw z seed m ρ sf θ d ds ε δ C code lo hi coord rad c r
+    volume (Prod.fst '' packetRankMarks «D» raw z seed m ρ sf θ d ds ε δ C code lo hi coord rad c r)=0 := by
+  let bad := packetRankMarks «D» raw z seed m ρ sf θ d ds ε δ C code lo hi coord rad c r
   apply GlobalEmbedding.Paper.avoidance_image_null_of_locally_null volume bad Prod.fst
   rintro ⟨a,loc,v,ss⟩ ⟨ha,x,hx,p,hy,hp,hR⟩
   dsimp only at hy hp
@@ -355,16 +353,16 @@ theorem packetRankMarks_projection_null (rad κ : ℝ) (hκ : 0<κ)
   have hdim : finrank ℝ (Nrm x)=n-1 := referenceHorizontalNormal_finrank (I := IM) f
     (by simp [CriticalEmbedding.E]) x (inj x)
   let basis := Module.finBasisOfFinrankEq ℝ (Nrm x) hdim
-  let read := projectedPacketMatrix D raw z seed sf ds b coord c x fr basis
-  have smooth := projectedPacketMatrix_smooth D raw z seed sf ds b coord c x fr basis U inside rows href inj
+  let read := projectedPacketMatrix «D» raw z seed sf ds b coord c x fr basis
+  have smooth := projectedPacketMatrix_smooth «D» raw z seed sf ds b coord c x fr basis U inside rows href inj
   let W : Set Src := univ ×ˢ U
   have openW : IsOpen W := isOpen_univ.prod ho
   have atW : (a,y)∈W := ⟨mem_univ _,hyU⟩
-  obtain ⟨E,hE⟩ := originalFrameKernelEquiv D raw z m ρ θ d ds ε δ C code lo hi b c x hx v p fr hf hs
+  obtain ⟨E,hE⟩ := originalFrameKernelEquiv «D» raw z m ρ θ d ds ε δ C code lo hi b c x hx v p fr hf hs
     (frame y hyU).1 (frame y hyU).2
-  have rd := projectedPacketMatrix_rank D raw z seed m ρ sf θ d ds ε δ C code lo hi b coord c x x hx v p fr basis hf E hE a
+  have rd := projectedPacketMatrix_rank «D» raw z seed m ρ sf θ d ds ε δ C code lo hi b coord c x x hx v p fr basis hf E hE a
   have size : (Matrix.of (read (a,y))).rank=r := (rd.2 rfl).trans hR
-  have sur := projectedPacketMatrix_anchor_onto D raw z seed m ρ sf θ d ds ε δ C code lo hi metric b coord
+  have sur := projectedPacketMatrix_anchor_onto «D» raw z seed m ρ sf θ d ds ε δ C code lo hi metric b coord
     c x hx v p fr basis hf κ hκ floor a (fun i => rank (coord a) ha i x) E hE
     ((smooth.contDiffAt (openW.mem_nhds atW)).differentiableAt (by simp))
   have fee : finrank ℝ Host < ((n-1)-r)*((2*n-1)-r) := by
@@ -381,9 +379,9 @@ theorem packetRankMarks_projection_null (rad κ : ℝ) (hκ : 0<κ)
   subst ss'
   let y' : Host := (extChartAt IM c x',v',p'.val)
   have hy'U : y'∈U := (hNW hn).2
-  obtain ⟨E',hE'⟩ := originalFrameKernelEquiv D raw z m ρ θ d ds ε δ C code lo hi b c x' hx' v' p' fr hf hs
+  obtain ⟨E',hE'⟩ := originalFrameKernelEquiv «D» raw z m ρ θ d ds ε δ C code lo hi b c x' hx' v' p' fr hf hs
     (frame y' hy'U).1 (frame y' hy'U).2
-  have bound := (projectedPacketMatrix_rank D raw z seed m ρ sf θ d ds ε δ C code lo hi b coord
+  have bound := (projectedPacketMatrix_rank «D» raw z seed m ρ sf θ d ds ε δ C code lo hi b coord
     c x x' hx' v' p' fr basis hf E' hE' a').1
   refine ⟨(a',y'),⟨hn,?_⟩,rfl⟩
   exact bound.trans ((le_of_eq small).trans (le_of_eq size.symm))
@@ -392,23 +390,23 @@ theorem packetRankMarks_projection_null (rad κ : ℝ) (hκ : 0<κ)
 every material component, pulse, and angle. Coordinate lifting uses the
 existing finite material atlas. -/
 theorem ae_originalPacket_corank_le_one (rad κ : ℝ) (hκ : 0<κ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (frames : NativeOptionalFramesOn «D» raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
     (rank : ∀ a∈Metric.closedBall (0 : Par) rad, ∀ i x,3≤finrank ℝ (seed.deformed a i x).toLinearMap.range)
     (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
-    (hs : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ sol)
+    (hs : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ sol)
     (href : ContMDiff IM 𝓘(ℝ,Ref) ∞ f) (inj : ∀ x, Injective (mfderiv IM 𝓘(ℝ,Ref) f x)) :
     ∀ᵐ a ∂(volume : Measure (Fin k → ℝ)), coord a∈Metric.closedBall 0 rad →
       ∀ t : PaidMark n M lo hi, finrank ℝ (Nrm t.1 ⧸ (Bop (coord a) t).range)≤1 := by
-  have floor := originalFloor_of_optionalFrames D raw z m ρ sf θ d ds ε δ C code metric b κ frames hf hs
-  let excluded (c : D.atlas.centers) (r : ℕ) := Prod.fst '' packetRankMarks D raw z seed m ρ sf θ d ds
+  have floor := originalFloor_of_optionalFrames «D» raw z m ρ sf θ d ds ε δ C code metric b κ frames hf hs
+  let excluded (c : «D».atlas.centers) (r : ℕ) := Prod.fst '' packetRankMarks «D» raw z seed m ρ sf θ d ds
     ε δ C code lo hi coord rad c.val r
-  have each (c : D.atlas.centers) (r : ℕ) : ∀ᵐ a ∂(volume : Measure (Fin k → ℝ)), r+2≤n-1 → a∉excluded c r := by
+  have each (c : «D».atlas.centers) (r : ℕ) : ∀ᵐ a ∂(volume : Measure (Fin k → ℝ)), r+2≤n-1 → a∉excluded c r := by
     by_cases h : r+2≤n-1
-    · filter_upwards [measure_eq_zero_iff_ae_notMem.mp (packetRankMarks_projection_null D raw z seed m ρ sf θ d ds
+    · filter_upwards [measure_eq_zero_iff_ae_notMem.mp (packetRankMarks_projection_null «D» raw z seed m ρ sf θ d ds
         ε δ C code lo hi metric b coord rad κ hκ frames floor rank hf hs href inj c.val r h)] with a ha
       exact fun _ => ha
     · exact Filter.Eventually.of_forall fun _ hr => (h hr).elim
-  have allRanks (c : D.atlas.centers) := ae_all_iff.mpr (each c)
+  have allRanks (c : «D».atlas.centers) := ae_all_iff.mpr (each c)
   filter_upwards [ae_all_iff.mpr allRanks] with a good
   intro ha t
   rcases t with ⟨x,ζ,p⟩
@@ -420,7 +418,7 @@ theorem ae_originalPacket_corank_le_one (rad κ : ℝ) (hκ : 0<κ)
   by_contra! hard
   change 1<finrank ℝ (Nrm x ⧸ T.range) at hard
   have defect : finrank ℝ T.range+2≤n-1 := by omega
-  obtain ⟨c,hx,_⟩ := D.atlas.covers x
+  obtain ⟨c,hx,_⟩ := «D».atlas.covers x
   apply good c (finrank ℝ T.range) defect
   let v : Fin (n/20) → ℝ := fun i => (ζ i).toReal
   let y : Host := (extChartAt IM c.val x,v,p.val)
@@ -434,17 +432,17 @@ manifold, one common parameter leaves at most one missing output
 coordinate in every complete packet frame. A positive-measure parameter
 region inside the rank-three ball can be specified before this choice. -/
 theorem ElectedPulseGeometry.elect_corank_one (weight : Fin 4 → M → ℝ) (rad : ℝ)
-    (geom : ElectedPulseGeometry D raw z seed m ρ sf θ d ds ε δ C code b metric weight rad)
+    (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code b metric weight rad)
     (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
-    (hs : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ sol)
+    (hs : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ sol)
     (href : ContMDiff IM 𝓘(ℝ,Ref) ∞ f) (inj : ∀ x, Injective (mfderiv IM 𝓘(ℝ,Ref) f x))
     (P : Set (Fin k → ℝ)) (hP : 0<volume P)
     (sub : ∀ a∈P, coord a∈Metric.closedBall (0 : Par) rad) :
     ∃ a∈P, ∀ (t : PaidMark n M (materialPulseLower 4) (materialPulseUpper 4)) {q : ℕ}
-      (names : Fin q ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)))
+      (names : Fin q ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)))
       (e : CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm t.1),
-      let G := nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code ε t
-      let R := originalFourierResidual D raw z sf ds t.1 (fun i => seed.parameterNormal t.1 (coord a i)) t.2.1
+      let G := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε t
+      let R := originalFourierResidual «D» raw z sf ds t.1 (fun i => seed.parameterNormal t.1 (coord a i)) t.2.1
       let S := completePacketOperator names e G R
       let c := finrank ℝ ((Fin q → ℝ) ⧸ S.range)
       c≤1 ∧ finrank ℝ S.ker=n+c ∧ finrank ℝ S.range+c=q := by
@@ -455,12 +453,12 @@ theorem ElectedPulseGeometry.elect_corank_one (weight : Fin 4 → M → ℝ) (ra
       3≤finrank ℝ (seed.deformed a i x).toLinearMap.range := by
     have supply := (fields a ha).1 1 le_rfl fixed (fun _ => 0) 0 0 (fun _ => 1) (fun _ => 0)
     exact (supply.2.2.2.2.1 i x).1
-  have ae := ae_originalPacket_corank_le_one D raw z seed m ρ sf θ d ds ε δ C code
+  have ae := ae_originalPacket_corank_le_one «D» raw z seed m ρ sf θ d ds ε δ C code
     (materialPulseLower 4) (materialPulseUpper 4) metric b coord rad κ hκ geometry.2.1 rank hf hs href inj
   obtain ⟨a,ha,good⟩ := MeasureTheory.exists_mem_of_measure_ne_zero_of_ae hP.ne' (ae_restrict_of_ae ae)
   refine ⟨a,ha,?_⟩
   intro t q names e G R S c
-  have dims := originalPacket_stratum_dimensions D raw z seed m ρ sf θ d ds ε δ C code t metric b names e (coord a) (every t).1
+  have dims := originalPacket_stratum_dimensions «D» raw z seed m ρ sf θ d ds ε δ C code t metric b names e (coord a) (every t).1
   have co : c=finrank ℝ (Nrm t.1 ⧸ (R.domRestrict G.ker).range) := dims.1
   rw [co]
   exact ⟨good (sub a ha) t,dims.2.2.1,dims.2.1⟩
