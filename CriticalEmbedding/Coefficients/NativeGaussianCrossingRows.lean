@@ -1,4 +1,5 @@
-import CriticalEmbedding.Coefficients.NativeOrdinaryGaussianReadings
+import CriticalEmbedding.NewBatch06.PhysicalLeftRestriction
+import CriticalEmbedding.NewBatch06.PhysicalCrossingCertificate
 import CriticalEmbedding.NewBatch06.CrossingSpectralInputs
 import CriticalEmbedding.NewBatch06.PhysicalRootDivisors
 
@@ -10,7 +11,7 @@ the same physical matrix pair. -/
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
-open Function Set Module Filter GlobalEmbedding.Paper CriticalEmbedding.SignedPencils.P04
+open Function Set Module Filter CriticalEmbedding.SignedPencils.P04
   CriticalEmbedding.NewBatch06
 open scoped Classical BigOperators ContDiff Topology Matrix ComplexOrder Matrix.Norms.Elementwise
 
@@ -24,11 +25,13 @@ local notation "Pair" => (ℝ×ℝ)
 
 /-- Form the two measured output columns in their nominated order. -/
 def openingReadTable (B : I → A →L[ℝ] Y →L[ℝ] ℝ) (r : Fin 2 → A) (l : K → Y) :
-    Two →ₗ[ℝ] Matrix I K ℝ := physicalPairMap (fun ν i k => B i (r ν) (l k))
+    Two →ₗ[ℝ] Matrix I K ℝ :=
+  (Pi.basisFun ℝ (Fin 2)).constr ℝ (fun ν => (fun i k => B i (r ν) (l k) : Matrix I K ℝ))
 
 private theorem openingReadTable_basis (B : I → A →L[ℝ] Y →L[ℝ] ℝ) (r : Fin 2 → A) (l : K → Y)
     (ν : Fin 2) : openingReadTable B r l (Pi.single ν 1)=fun i k => B i (r ν) (l k) :=
-  physicalPairMap_single _ _
+  (Pi.basisFun ℝ (Fin 2)).constr_basis ℝ
+    (fun j => (fun i k => B i (r j) (l k) : Matrix I K ℝ)) ν
 
 private theorem openingReadTable_restrict (B : I → A →L[ℝ] Y →L[ℝ] ℝ) (r : Fin 2 → A)
     (v : K → Y) (a c : K → ℝ) (b : Fin 2 → Two) :
@@ -42,7 +45,8 @@ private theorem openingReadTable_restrict (B : I → A →L[ℝ] Y →L[ℝ] ℝ
     change openingReadTable B r ![row a,row c] (Pi.single ν 1)=
       openingReadTable B r v (Pi.single ν 1) * (fun k i => ![a,c] i k : Matrix K (Fin 2) ℝ)
     rw [openingReadTable_basis,openingReadTable_basis]
-    ext i h : 1
+    apply Matrix.ext
+    intro i h
     change B i (r ν) (![row a,row c] h)=∑ k,B i (r ν) (v k)*![a,c] h k
     have side : ![row a,row c] h=row (![a,c] h) := by fin_cases h <;> rfl
     rw [side]
@@ -72,27 +76,43 @@ theorem opening_gaussian_germs
     ∀ t,physicalRightColumns (P (0,t)) b=physicalRightColumns P₀ b * realPairColumns a (c₀+t • c₁) ∧
       physicalRightColumns (V (0,t)) b=physicalRightColumns V₀ b * realPairColumns a (c₀+t • c₁) := by
   intro P₀ V₀ P V
-  have weights (T : Fin 2 → Matrix I (Fin 2) ℝ) (e : Two) : physicalPairMap T e=∑ ν,e ν • T ν := by
-    have eq : physicalPairMap T=Fintype.linearCombination ℝ T := by
-      apply (Pi.basisFun ℝ (Fin 2)).ext
-      intro i
-      change physicalPairMap T (Pi.single i 1)=Fintype.linearCombination ℝ T (Pi.single i 1)
-      simp only [physicalPairMap_single,Fintype.linearCombination_apply_single,one_smul]
-    rw [eq,Fintype.linearCombination_apply]
-  have both (y : Pair) (h : ContDiffAt ℝ ∞ u y ∧ (∀ i,ContDiffAt ℝ ∞ (fun z => r z i) y) ∧
-      ∀ i,ContDiffAt ℝ ∞ (fun z => l z i) y) := smooth_ordinary_gaussian_tables X F u r l h.1 h.2.1 h.2.2
+  have evaluate (L : Pair → Two →ₗ[ℝ] Matrix I (Fin 2) ℝ) (e : Two) (y : Pair)
+      (h : ∀ j,ContDiffAt ℝ ∞ (fun z => L z (Pi.single j 1)) y) :
+      ContDiffAt ℝ ∞ (fun z => L z e) y := by
+    have expand : e = e 0 • Pi.single (0 : Fin 2) (1 : ℝ) + e 1 • Pi.single (1 : Fin 2) (1 : ℝ) := by
+      funext j
+      fin_cases j <;> simp [Pi.single_apply]
+    rw [expand]
+    simp only [map_add,map_smul]
+    exact (contDiffAt_const.smul (h 0)).add (contDiffAt_const.smul (h 1))
   constructor
   · intro ν
     filter_upwards [smooth] with y hy
-    change ContDiffAt ℝ ∞ (fun t => physicalPairMap _ (b ν)) y
-    simp_rw [weights]
-    exact ContDiffAt.sum fun i _ => contDiffAt_const.smul ((both y hy).1 i)
+    apply evaluate P (b ν) y
+    intro j
+    dsimp only [P]
+    simp_rw [openingReadTable_basis]
+    apply contDiffAt_pi.mpr
+    intro i
+    apply contDiffAt_pi.mpr
+    intro k
+    have hr : ContDiffAt ℝ ∞ (fun z => X i (r z j)) y :=
+      (X i).contDiff.contDiffAt.comp (f := fun z => r z j) y (hy.2.1 j)
+    exact hr.clm_apply (hy.2.2 k)
   constructor
   · intro ν
     filter_upwards [smooth] with y hy
-    change ContDiffAt ℝ ∞ (fun t => physicalPairMap _ (b ν)) y
-    simp_rw [weights]
-    exact ContDiffAt.sum fun i _ => contDiffAt_const.smul ((both y hy).2 i)
+    apply evaluate V (b ν) y
+    intro j
+    dsimp only [V]
+    simp_rw [openingReadTable_basis]
+    apply contDiffAt_pi.mpr
+    intro i
+    apply contDiffAt_pi.mpr
+    intro k
+    have hu : ContDiffAt ℝ ∞ (fun z => F i (u z)) y :=
+      (F i).contDiff.contDiffAt.comp (f := u) y hy.1
+    exact (hu.clm_apply (hy.2.1 j)).clm_apply (hy.2.2 k)
   · intro t
     obtain ⟨hu,hr,hl⟩ := atCenter t
     dsimp only [P,V,P₀,V₀]
@@ -178,7 +198,7 @@ theorem buy_original_opened_spectrum (P V : T → D₂ →ₗ[ℝ] Matrix ι (Fi
     (central : ∀ᶠ t in 𝓝 (0:ℝ),physicalRightColumns (P (0,t)) b=X*realPairColumns a (c₀+t • c₁) ∧
       physicalRightColumns (V (0,t)) b=F*realPairColumns a (c₀+t • c₁)) :
     OriginalOpeningSpectrum P V b good δ := by
-  obtain ⟨ε,hε,window⟩ := Metric.mem_nhds_iff.mp geometry
+  obtain ⟨ε,hε,window⟩ := Metric.eventually_nhds_iff.mp geometry
   let bound := min ε δ
   have hbound : 0<bound := lt_min hε hδ
   obtain ⟨q,l,t₀,r,μ,hl,hlt,htr,hr,hμ,hP,hV,matchRows,hzero,hbase,him,hfloor,hcenter⟩ :=
@@ -196,8 +216,8 @@ theorem buy_original_opened_spectrum (P V : T → D₂ →ₗ[ℝ] Matrix ι (Fi
   obtain ⟨_,_,_,family,ht,hit,_,_,_⟩ := all p pr
   have htpos := hl.trans (hlL.trans ht.1)
   have tb := ht.2.trans (hRr.trans hr)
-  have near : (p,τ p)∈Metric.ball ((0,0):T) ε := by
-    simpa [Metric.mem_ball,Prod.dist_eq,Real.dist_eq,abs_of_pos hp,abs_of_pos htpos] using
+  have near : dist (p,τ p) ((0,0):T) < ε := by
+    simpa [Prod.dist_eq,Real.dist_eq,abs_of_pos hp,abs_of_pos htpos] using
       max_lt (pb.trans_le (min_le_left _ _)) (tb.trans_le (min_le_left _ _))
   obtain ⟨ph,cp,_,cn,_⟩ := family (τ p) ⟨ht.1.le,ht.2.le⟩
   obtain ⟨derivative,_,smoothRoot,smallRoot,_,_,compat,smoothH,sym,graph,imag,_,gram,eq,_,_,_,_,_,_,_⟩ := ph
