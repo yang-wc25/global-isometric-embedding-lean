@@ -9,6 +9,7 @@ the installed packet acceleration.
 -/
 
 noncomputable section
+set_option synthInstance.maxHeartbeats 100000
 
 namespace CriticalEmbedding.SignedPencils.P04
 
@@ -76,17 +77,23 @@ theorem registeredReferenceShape_output (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n
     rw [← Finset.sum_add_distrib]
     apply Finset.sum_congr rfl
     intro k _
-    by_cases hk : f.kind k = .ordinary <;> simp [ξ,gain,hk,OldFrame.rowModel,d₀,e]
+    by_cases hk : f.kind k = .ordinary
+    · ext v z : 2; simp [ξ,gain,hk,OldFrame.rowModel,d₀,e]
+    · ext v z : 2; simp [ξ,gain,hk,OldFrame.rowModel,d₀,e]
   have read : normalHessianPair (e i) H = gain i • (ξ i).smulRight (ξ i) := by
     unfold H
     rw [map_sum,Finset.sum_eq_single i]
-    · simpa only [if_pos rfl] using registered_rank_basis_pair i i (ξ i) (gain i)
+    · simpa [e] using registered_rank_basis_pair i i (ξ i) (gain i)
     · intro k _ hki
       simpa only [if_neg hki.symm] using registered_rank_basis_pair i k (ξ k) (gain k)
     · simp
   have model : registeredReferenceShape j w f rows slots b P first y = terminalTensorStressRead j (H+packet) := by
     unfold registeredReferenceShape nonordinaryTerminalTensor
-    rw [← add_assoc,combined]
+    apply congrArg (terminalTensorStressRead j)
+    ext v z : 2
+    have hc := congrArg (fun T : HeldShapeTensor n q => T v z) combined
+    simp only [ContinuousLinearMap.add_apply] at hc ⊢
+    rw [← add_assoc, hc]
   rw [model,map_add,ContinuousLinearMap.add_apply]
   change terminalTensorStressRead j H x i + terminalTensorStressRead j packet x i = _
   congr 1
