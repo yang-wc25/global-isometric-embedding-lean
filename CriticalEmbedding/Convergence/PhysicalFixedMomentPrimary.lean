@@ -24,7 +24,7 @@ local notation "Site" => MixedPhysicalSite Key «ι» n M
 local notation "Pos" => {d : ℝ // 0 < d}
 local notation "oneWidth" => (⟨1,one_pos⟩ : Pos)
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
-set_option maxHeartbeats 1000000
+set_option maxHeartbeats 1800000
 set_option synthInstance.maxHeartbeats 100000
 
 @[reducible] private local instance pfmChartFormNorm (n : ℕ) : NormedAddCommGroup (ChartForm (E n)) :=
@@ -55,117 +55,117 @@ structure FixedGaussianMaterial (site : Site) where
   window : (site.chart source).symm '' primaryCutoffBody cutoff center width ⊆ site.window source
 
 namespace FixedGaussianMaterial
-variable {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M} (D : FixedGaussianMaterial site)
-abbrev chart := site.chart D.source
-abbrev body := primaryCutoffBody D.cutoff D.center D.width
-def realShape := D.cutoff • D.cosine
-def imagShape := D.cutoff • D.sine
-def nativeReal := GaussianPrimary.realPosition D.frequency D.realShape D.imagShape D.center D.width
-def nativeImag := GaussianPrimary.imagPosition D.frequency D.realShape D.imagShape D.center D.width
+variable {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M} («D» : FixedGaussianMaterial site)
+abbrev chart := site.chart «D».source
+abbrev body := primaryCutoffBody «D».cutoff «D».center «D».width
+def realShape := «D».cutoff • «D».cosine
+def imagShape := «D».cutoff • «D».sine
+def nativeReal := GaussianPrimary.realPosition «D».frequency «D».realShape «D».imagShape «D».center «D».width
+def nativeImag := GaussianPrimary.imagPosition «D».frequency «D».realShape «D».imagShape «D».center «D».width
 def localPhase : LocalMaterialPhase n M where
-  chart := D.chart
-  smoothChart := nativeChart_mem_maximalAtlas (site.atlas.smoothChart D.source) _ _
-  domain := D.chart.target
-  openDomain := D.chart.open_target
+  chart := «D».chart
+  smoothChart := nativeChart_mem_maximalAtlas (site.atlas.smoothChart «D».source) _ _
+  domain := «D».chart.target
+  openDomain := «D».chart.open_target
   inChart := Subset.rfl
-  body := D.body
-  compactBody := primaryCutoffBody_compact D.cutoff D.compact D.center D.width
-  bodyIn := D.target
-  phase := GaussianPrimary.phase D.frequency D.center
-  regular := (D.frequency.contDiff.comp (contDiff_id.sub contDiff_const)).contDiffOn
+  body := «D».body
+  compactBody := primaryCutoffBody_compact «D».cutoff «D».compact «D».center «D».width
+  bodyIn := «D».target
+  phase := GaussianPrimary.phase «D».frequency «D».center
+  regular := («D».frequency.contDiff.comp (contDiff_id.sub contDiff_const)).contDiffOn
 
-abbrev extension := extendMaterialPhase D.localPhase
+abbrev extension := extendMaterialPhase «D».localPhase
 
-theorem smooth_shapes : ContDiff ℝ ∞ D.realShape ∧ ContDiff ℝ ∞ D.imagShape :=
-  ⟨D.regular.smul D.cosine_regular,D.regular.smul D.sine_regular⟩
+theorem smooth_shapes : ContDiff ℝ ∞ «D».realShape ∧ ContDiff ℝ ∞ «D».imagShape :=
+  ⟨«D».regular.smul «D».cosine_regular,«D».regular.smul «D».sine_regular⟩
 
-theorem native_regular : ContDiff ℝ ∞ D.nativeReal ∧ ContDiff ℝ ∞ D.nativeImag := by
-  let angle := fun x ↦ GaussianPrimary.phase D.frequency D.center x/(D.width:ℝ)^2
-  have angleReg : ContDiff ℝ ∞ angle := (D.frequency.contDiff.comp (contDiff_id.sub contDiff_const)).div_const _
-  have offs : ContDiff ℝ ∞ (GaussianPrimary.offset D.center (D.width:ℝ)) :=
+theorem native_regular : ContDiff ℝ ∞ «D».nativeReal ∧ ContDiff ℝ ∞ «D».nativeImag := by
+  let angle := fun x ↦ GaussianPrimary.phase «D».frequency «D».center x/(«D».width:ℝ)^2
+  have angleReg : ContDiff ℝ ∞ angle := («D».frequency.contDiff.comp (contDiff_id.sub contDiff_const)).div_const _
+  have offs : ContDiff ℝ ∞ (GaussianPrimary.offset «D».center («D».width:ℝ)) :=
     (contDiff_id.sub contDiff_const).const_smul _
-  let A := GaussianPrimary.positionAmplitude D.realShape D.center D.width
-  let B := GaussianPrimary.positionAmplitude D.imagShape D.center D.width
-  have smooth (f : X → Y) (hf : ContDiff ℝ ∞ f) : ContDiff ℝ ∞ (GaussianPrimary.positionAmplitude f D.center D.width) :=
+  let A := GaussianPrimary.positionAmplitude «D».realShape «D».center «D».width
+  let B := GaussianPrimary.positionAmplitude «D».imagShape «D».center «D».width
+  have smooth (f : X → Y) (hf : ContDiff ℝ ∞ f) : ContDiff ℝ ∞ (GaussianPrimary.positionAmplitude f «D».center «D».width) :=
     ((GaussianPrimary.envelope_smooth.smul hf).comp offs).const_smul _
-  have re : D.nativeReal = fun x ↦ Real.cos (angle x) • A x-Real.sin (angle x) • B x := by
+  have re : «D».nativeReal = fun x ↦ Real.cos (angle x) • A x-Real.sin (angle x) • B x := by
     funext x; ext i
     change (Complex.exp (((angle x:ℝ):ℂ)*Complex.I)*((A x i:ℂ)+Complex.I*(B x i:ℂ))).re =
       Real.cos (angle x)*A x i-Real.sin (angle x)*B x i
     simp [Complex.mul_re,Complex.mul_im,Complex.exp_ofReal_mul_I_re,Complex.exp_ofReal_mul_I_im]
-  have im : D.nativeImag = fun x ↦ Real.sin (angle x) • A x+Real.cos (angle x) • B x := by
+  have im : «D».nativeImag = fun x ↦ Real.sin (angle x) • A x+Real.cos (angle x) • B x := by
     funext x; ext i
     change (Complex.exp (((angle x:ℝ):ℂ)*Complex.I)*((A x i:ℂ)+Complex.I*(B x i:ℂ))).im =
       Real.sin (angle x)*A x i+Real.cos (angle x)*B x i
     simp [Complex.mul_re,Complex.mul_im,Complex.exp_ofReal_mul_I_re,Complex.exp_ofReal_mul_I_im,add_comm]
   rw [re,im]
-  have pa := smooth _ D.smooth_shapes.1
-  have pb := smooth _ D.smooth_shapes.2
+  have pa := smooth _ «D».smooth_shapes.1
+  have pb := smooth _ «D».smooth_shapes.2
   have cs := Real.contDiff_cos.comp angleReg
   have sn := Real.contDiff_sin.comp angleReg
   exact ⟨(cs.smul pa).sub (sn.smul pb),(sn.smul pa).add (cs.smul pb)⟩
 
-theorem native_support : tsupport D.nativeReal ⊆ D.body ∧ tsupport D.nativeImag ⊆ D.body := by
-  have closed := (primaryCutoffBody_compact D.cutoff D.compact D.center D.width).isClosed
-  have off (x : X) (hx : x ∉ D.body) : D.nativeReal x = 0 ∧ D.nativeImag x = 0 := by
-    have cut : D.cutoff (GaussianPrimary.offset D.center D.width x) = 0 :=
-      image_eq_zero_of_notMem_tsupport (fun h ↦ hx ((primaryCutoffBody_offset D.cutoff D.center D.width x).2 h))
-    have a : GaussianPrimary.positionAmplitude D.realShape D.center D.width x = 0 := by
+theorem native_support : tsupport «D».nativeReal ⊆ «D».body ∧ tsupport «D».nativeImag ⊆ «D».body := by
+  have closed := (primaryCutoffBody_compact «D».cutoff «D».compact «D».center «D».width).isClosed
+  have off (x : X) (hx : x ∉ «D».body) : «D».nativeReal x = 0 ∧ «D».nativeImag x = 0 := by
+    have cut : «D».cutoff (GaussianPrimary.offset «D».center «D».width x) = 0 :=
+      image_eq_zero_of_notMem_tsupport (fun h ↦ hx ((primaryCutoffBody_offset «D».cutoff «D».center «D».width x).2 h))
+    have a : GaussianPrimary.positionAmplitude «D».realShape «D».center «D».width x = 0 := by
       simp [GaussianPrimary.positionAmplitude,realShape,cut]
-    have b : GaussianPrimary.positionAmplitude D.imagShape D.center D.width x = 0 := by
+    have b : GaussianPrimary.positionAmplitude «D».imagShape «D».center «D».width x = 0 := by
       simp [GaussianPrimary.positionAmplitude,imagShape,cut]
     constructor <;> ext i <;> simp [nativeReal,nativeImag,GaussianPrimary.realPosition,GaussianPrimary.imagPosition,a,b]
   exact ⟨closure_minimal (fun x hx ↦ Classical.byContradiction (fun h ↦ hx (off x h).1)) closed,
     closure_minimal (fun x hx ↦ Classical.byContradiction (fun h ↦ hx (off x h).2)) closed⟩
 
-def onManifold (f : X → Y) : M → Y := D.chart.source.indicator (f ∘ (D.chart : M → X))
+def onManifold (f : X → Y) : M → Y := «D».chart.source.indicator (f ∘ («D».chart : M → X))
 
-theorem closedBody : IsClosed (D.chart.symm '' D.body) :=
-  ((primaryCutoffBody_compact D.cutoff D.compact D.center D.width).image_of_continuousOn
-    (D.chart.symm.continuousOn.mono D.target)).isClosed
+theorem closedBody : IsClosed («D».chart.symm '' «D».body) :=
+  ((primaryCutoffBody_compact «D».cutoff «D».compact «D».center «D».width).image_of_continuousOn
+    («D».chart.symm.continuousOn.mono «D».target)).isClosed
 
-theorem onManifold_spec (f : X → Y) (regular : ContDiff ℝ ∞ f) (supported : tsupport f ⊆ D.body) :
-    ContMDiff IM IY ∞ (D.onManifold f) ∧ tsupport (D.onManifold f) ⊆ D.chart.symm '' D.body ∧
-    ∀ x ∈ D.chart.target, D.onManifold f ∘ (D.chart.symm : X → M) =ᶠ[𝓝 x] f := by
-  have buffer : closure (D.chart.symm '' D.body) ⊆ D.chart.source := by
-    rw [D.closedBody.closure_eq]
+theorem onManifold_spec (f : X → Y) (regular : ContDiff ℝ ∞ f) (supported : tsupport f ⊆ «D».body) :
+    ContMDiff IM IY ∞ («D».onManifold f) ∧ tsupport («D».onManifold f) ⊆ «D».chart.symm '' «D».body ∧
+    ∀ x ∈ «D».chart.target, «D».onManifold f ∘ («D».chart.symm : X → M) =ᶠ[𝓝 x] f := by
+  have buffer : closure («D».chart.symm '' «D».body) ⊆ «D».chart.source := by
+    rw [«D».closedBody.closure_eq]
     rintro _ ⟨y,hy,rfl⟩
-    exact D.chart.map_target (D.target hy)
-  have h := NewBatch09.chartSourceIndicator_contMDiff_of_support_buffer D.chart
-    (nativeChart_mem_maximalAtlas (site.atlas.smoothChart D.source) _ _) f regular.contDiffOn supported buffer
-  exact ⟨h.1,(by simpa only [D.closedBody.closure_eq] using h.2.1),fun x hx ↦ (h.2.2.2 x hx).symm⟩
+    exact «D».chart.map_target («D».target hy)
+  have h := NewBatch09.chartSourceIndicator_contMDiff_of_support_buffer «D».chart
+    (nativeChart_mem_maximalAtlas (site.atlas.smoothChart «D».source) _ _) f regular.contDiffOn supported buffer
+  exact ⟨h.1,(by simpa only [«D».closedBody.closure_eq] using h.2.1),fun x hx ↦ (h.2.2.2 x hx).symm⟩
 
 theorem real_spec :
-    ContMDiff IM IY ∞ (D.onManifold D.nativeReal) ∧ tsupport (D.onManifold D.nativeReal) ⊆ D.chart.symm '' D.body ∧
-    ∀ x ∈ D.chart.target, D.onManifold D.nativeReal ∘ (D.chart.symm : X → M) =ᶠ[𝓝 x] D.nativeReal :=
-  D.onManifold_spec D.nativeReal D.native_regular.1 D.native_support.1
+    ContMDiff IM IY ∞ («D».onManifold «D».nativeReal) ∧ tsupport («D».onManifold «D».nativeReal) ⊆ «D».chart.symm '' «D».body ∧
+    ∀ x ∈ «D».chart.target, «D».onManifold «D».nativeReal ∘ («D».chart.symm : X → M) =ᶠ[𝓝 x] «D».nativeReal :=
+  «D».onManifold_spec «D».nativeReal «D».native_regular.1 «D».native_support.1
 
 theorem imag_spec :
-    ContMDiff IM IY ∞ (D.onManifold D.nativeImag) ∧ tsupport (D.onManifold D.nativeImag) ⊆ D.chart.symm '' D.body ∧
-    ∀ x ∈ D.chart.target, D.onManifold D.nativeImag ∘ (D.chart.symm : X → M) =ᶠ[𝓝 x] D.nativeImag :=
-  D.onManifold_spec D.nativeImag D.native_regular.2 D.native_support.2
+    ContMDiff IM IY ∞ («D».onManifold «D».nativeImag) ∧ tsupport («D».onManifold «D».nativeImag) ⊆ «D».chart.symm '' «D».body ∧
+    ∀ x ∈ «D».chart.target, «D».onManifold «D».nativeImag ∘ («D».chart.symm : X → M) =ᶠ[𝓝 x] «D».nativeImag :=
+  «D».onManifold_spec «D».nativeImag «D».native_regular.2 «D».native_support.2
 
 /-- The fields tested under the material law. Their construction does
 not involve spectral nodes or their corrected weights. -/
-def family (D : Θ → FixedGaussianMaterial site) : GlobalSamplingPrimary Θ n M where
-  realPosition θ := (D θ).onManifold (D θ).nativeReal
-  imagPosition θ := (D θ).onManifold (D θ).nativeImag
-  realSmooth θ := (D θ).real_spec.1
-  imagSmooth θ := (D θ).imag_spec.1
+def family («D» : Θ → FixedGaussianMaterial site) : GlobalSamplingPrimary Θ n M where
+  realPosition θ := («D» θ).onManifold («D» θ).nativeReal
+  imagPosition θ := («D» θ).onManifold («D» θ).nativeImag
+  realSmooth θ := («D» θ).real_spec.1
+  imagSmooth θ := («D» θ).imag_spec.1
 
 /-- Identify a pre-existing material family by the original local
 values on each compact chart body and its original exterior zero
 extension. This permits direct rewriting of its old moments and its
 selected positions, while keeping their common input law. -/
-theorem family_eq_of_chart_values (D : Θ → FixedGaussianMaterial site) (G : GlobalSamplingPrimary Θ n M)
-    (native : ∀ θ y, y ∈ (D θ).body →
-      G.realPosition θ ((D θ).chart.symm y) = (D θ).nativeReal y ∧
-      G.imagPosition θ ((D θ).chart.symm y) = (D θ).nativeImag y)
-    (outside : ∀ θ x, x ∉ (D θ).chart.symm '' (D θ).body → G.realPosition θ x = 0 ∧ G.imagPosition θ x = 0) :
-    G = family D := by
+theorem family_eq_of_chart_values («D» : Θ → FixedGaussianMaterial site) (G : GlobalSamplingPrimary Θ n M)
+    (native : ∀ θ y, y ∈ («D» θ).body →
+      G.realPosition θ ((«D» θ).chart.symm y) = («D» θ).nativeReal y ∧
+      G.imagPosition θ ((«D» θ).chart.symm y) = («D» θ).nativeImag y)
+    (outside : ∀ θ x, x ∉ («D» θ).chart.symm '' («D» θ).body → G.realPosition θ x = 0 ∧ G.imagPosition θ x = 0) :
+    G = family «D» := by
   have values (θ : Θ) (x : M) :
-      G.realPosition θ x = (family D).realPosition θ x ∧ G.imagPosition θ x = (family D).imagPosition θ x := by
-    let B := D θ
+      G.realPosition θ x = (family «D»).realPosition θ x ∧ G.imagPosition θ x = (family «D»).imagPosition θ x := by
+    let B := «D» θ
     by_cases hit : x ∈ B.chart.symm '' B.body
     · obtain ⟨y,hy,rfl⟩ := hit
       have yy := native θ y hy
@@ -186,9 +186,9 @@ end FixedGaussianMaterial
 section Rule
 variable [MeasurableSpace Θ] [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 variable {μ : Measure Θ} {φ : Θ → V}
-variable (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (D : Θ → FixedGaussianMaterial site) (R : PositiveMomentRule μ φ N)
-local notation "G₀" => FixedGaussianMaterial.family D
-local notation "D₀" => (fun i : Fin N ↦ D (R.node i))
+variable (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) («D» : Θ → FixedGaussianMaterial site) (R : PositiveMomentRule μ φ N)
+local notation "G₀" => FixedGaussianMaterial.family «D»
+local notation "D₀" => (fun i : Fin N ↦ «D» (R.node i))
 
 /-- Keep all unused letters of an existing phase register. For the
 old primary letters install the phase of the *same selected mark*.
@@ -202,8 +202,8 @@ def fixedGaussianMaterial_waves (other : Key → ℝ) : Key → ℝ
   | .inr i => other (.inr i)
 
 variable (other : (ℕ ⊕ ℕ) → M → ℝ) (wOther : (ℕ ⊕ ℕ) → ℝ)
-local notation "Φ₀" => fixedGaussianMaterial_phases site D R other
-local notation "waveReg₀" => fixedGaussianMaterial_waves site D R wOther
+local notation "Φ₀" => fixedGaussianMaterial_phases site «D» R other
+local notation "waveReg₀" => fixedGaussianMaterial_waves site «D» R wOther
 local notation "L₀" => site.withMaterialPhases Φ₀ waveReg₀
 local notation "w₀" => (fun i : Fin N ↦ ((D₀ i).width:ℝ)^2)
 
@@ -216,10 +216,10 @@ local notation "cells" => (fixedLabelCells N)
 local notation "Gᵣ" => ((G₀).select R.node)
 variable {m l : ℕ} {K fee : ℝ}
 variable (cost : SampledPrimaryCosts (fixedLabelCells N) R.indexMass id
-  ((FixedGaussianMaterial.family D).select R.node)
-  (fun i : Fin N ↦ ((D (R.node i)).width:ℝ)^2)
-  (site.withMaterialPhases (fixedGaussianMaterial_phases site D R other)
-    (fixedGaussianMaterial_waves site D R wOther)) m l K fee)
+  ((FixedGaussianMaterial.family «D»).select R.node)
+  (fun i : Fin N ↦ ((«D» (R.node i)).width:ℝ)^2)
+  (site.withMaterialPhases (fixedGaussianMaterial_phases site «D» R other)
+    (fixedGaussianMaterial_waves site «D» R wOther)) m l K fee)
 
 /-- Use the original fixed-rule primary cover. Both support premises
 follow from the compact native cutoff on the very fields in the
@@ -231,7 +231,7 @@ def fixedGaussianMaterial_primaryCover : MixedPrimaryCover L₀ (cost.components
        image_eq_zero_of_notMem_tsupport (fun hit ↦ outside ((D₀ i).imag_spec.2.1 hit))⟩)
 
 theorem fixedGaussianMaterial_cover_rates :
-    let C := fixedGaussianMaterial_primaryCover site D R other wOther cost
+    let C := fixedGaussianMaterial_primaryCover site «D» R other wOther cost
     C.countRate = N ∧ C.loss = 0 := ⟨rfl,rfl⟩
 
 /-- The original corrected masses already form the probability rule on
@@ -327,7 +327,7 @@ theorem fixedGaussianMaterial_angular_table (s : «ι») (same : ∀ i : Fin N, 
     let fees := Option.elim' 0 (fun i : Fin N ↦ Real.sqrt (R.weight i)*((max 1 ((ell:ℝ)/(D₀ i).width))^k*C))
     FullVelocityJetTable tab (site.chart s) k ell Ω Z fees ∧ (∑ i,fees i) ≤ Real.sqrt N*(H^k*C) := by
   intro U tab fees
-  let placements := fixedGaussianMaterial_placements site D R other wOther s same Ω buffer
+  let placements := fixedGaussianMaterial_placements site «D» R other wOther s same Ω buffer
   exact ⟨placements.full_table (nativeChart_mem_maximalAtlas (site.atlas.smoothChart s) _ _) target
     k ell Z openΩ inside C c0 rows,placements.full_table_mass k ell C H c0 h1 widths⟩
 
@@ -365,7 +365,7 @@ def fixedGaussianMaterial_sampled_source (i : Fin N) (order : ℕ) (cut shape : 
       ((Gᵣ).realPosition i) ((Gᵣ).imagPosition i) ((L₀).phase B.source (.inl i.val)) (waveReg₀ (.inl i.val)) order := by
   intro B Z cutJet reJet imJet
   have jets := fixedGaussianMaterial_profile (site := site) (B := B) Z cut shape cutJet reJet imJet
-  refine ⟨B.center,B.frequency,B.width,fixedGaussianMaterial_wave_node site D R wOther i,
+  refine ⟨B.center,B.frequency,B.width,fixedGaussianMaterial_wave_node site «D» R wOther i,
     B.realShape,B.imagShape,B.extension.buffer,univ,B.extension.openBuffer,isOpen_univ,B.extension.bodyIn,
     B.extension.domainIn,(fun _ _ ↦ mem_univ _),?_,?_,?_,(2:ℝ≥0)^(order+1)*cut*shape,jets.1,jets.2⟩
   · intro x hx
@@ -395,14 +395,14 @@ theorem fixedGaussianMaterial_primary_window (order k : ℕ) (grade : k ≤ orde
     (frequencies : ∀ i, ‖(D₀ i).frequency‖ ≤ frequency)
     (charts : returnedVelocityChartPrice (site.atlas.returnedVelocityTransition site.window site.closed site.inside k) k ≤ chart)
     (b : «ι») (z : X) (hz : z ∈ (L₀).obs b) :
-    let cover := fixedGaussianMaterial_primaryCover site D R other wOther cost
+    let cover := fixedGaussianMaterial_primaryCover site «D» R other wOther cost
     let U := (cost.components cells R.indexMass id Gᵣ w₀).selected
     let ell : Pos := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
     let price := sampledPrimarySeedRate (ForcingSeedRate.fixed N) 1 ((2:ℝ≥0)^(order+1)*cut*shape) frequency chart order
     cover.countRate = N ∧ cover.loss = 0 ∧ (L₀).observedVelocityWindow U b k ell price (β+η) 0 z := by
   intro cover U ell price
   refine ⟨rfl,rfl,?_⟩
-  let raw (i : Fin N) := fixedGaussianMaterial_sampled_source site D R other wOther i order cut shape
+  let raw (i : Fin N) := fixedGaussianMaterial_sampled_source site «D» R other wOther i order cut shape
     (profile i).1 (profile i).2.1 (profile i).2.2
   have run := sampledPrimary_observed_velocity_window cells R.indexMass id Gᵣ (fun _ ↦ 1) w₀
     site Φ₀ waveReg₀ (m := m) (d := l) (K := K) (fee := fee)
@@ -452,16 +452,16 @@ theorem exists_fixedGaussian_feedback_history
     (inverse : Fin 3 → MixedInverseRates) (rates : Fin 3 → MixedStageRates)
     (primaryK primaryFee : ℝ≥0) :
     ∃ K fee : Fin 4 → ℝ≥0, K 0 = primaryK ∧ fee 0 = primaryFee ∧
-      ∀ (site : Site) (D : Θ → FixedGaussianMaterial site) (R : PositiveMomentRule μ φ N)
+      ∀ (site : Site) («D» : Θ → FixedGaussianMaterial site) (R : PositiveMomentRule μ φ N)
         (other : Key → M → ℝ) (wOther : Key → ℝ),
       site.atlas = A → site.window = geometry.window →
-      let current := site.withMaterialPhases (fixedGaussianMaterial_phases site D R other)
-        (fixedGaussianMaterial_waves site D R wOther)
-      let G := (FixedGaussianMaterial.family D).select R.node
-      let wave := fun i : Fin N ↦ ((D (R.node i)).width : ℝ)^2
+      let current := site.withMaterialPhases (fixedGaussianMaterial_phases site «D» R other)
+        (fixedGaussianMaterial_waves site «D» R wOther)
+      let G := (FixedGaussianMaterial.family «D»).select R.node
+      let wave := fun i : Fin N ↦ ((«D» (R.node i)).width : ℝ)^2
       ∀ cost : SampledPrimaryCosts (fixedLabelCells N) R.indexMass id G wave current m d (K 0) (fee 0),
       let U := (cost.components (fixedLabelCells N) R.indexMass id G wave).selected
-      let cover := fixedGaussianMaterial_primaryCover site D R other wOther cost
+      let cover := fixedGaussianMaterial_primaryCover site «D» R other wOther cost
       let stage := fun (i : Fin 3) (W Z : MixedPhysicalWeight Key n M) ↦
         MixedStageInput (Cut:=Cut) (q:=q) j dual basis current (inverse i) (rates i)
           (quarticFeedbackBase m d i) d U W Z i cover
@@ -472,12 +472,12 @@ theorem exists_fixedGaussian_feedback_history
   let K : Fin 4 → ℝ≥0 := Fin.cases primaryK (fun i ↦ (prices i).1.toNNReal)
   let fee : Fin 4 → ℝ≥0 := Fin.cases primaryFee (fun i ↦ (prices i).2.toNNReal)
   refine ⟨K,fee,rfl,rfl,?_⟩
-  intro site D R other wOther atlas window current G wave cost U cover stage second third fourth
+  intro site «D» R other wOther atlas window current G wave cost U cover stage second third fourth
   refine ⟨⟨cost.components (fixedLabelCells N) R.indexMass id G wave,cover,inverse,rates,?_,
     second,third,fourth⟩⟩
   intro i amount
   have count : cover.countRate = (N : ℝ≥0) :=
-    (fixedGaussianMaterial_cover_rates site D R other wOther cost).1
+    (fixedGaussianMaterial_cover_rates site «D» R other wOther cost).1
   have same : amount = prices i := by
     simp only [amount,prices,earlyMixedWeightPrices,count]
     exact mixedChainPrices_eq_early j dual basis A geometry current atlas window _ _ _ _ _ _
