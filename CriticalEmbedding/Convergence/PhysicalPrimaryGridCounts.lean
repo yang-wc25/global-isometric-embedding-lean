@@ -85,7 +85,8 @@ theorem primary_grid_card_of_coordinate_bounds {A J : Type*} [Fintype J]
     change index a j - ⌊coordinate (tag a) j⌋ =
       index b j - ⌊coordinate (tag b) j⌋ at h
     rw [tagEq] at h
-    exact sub_right_cancel h
+    change index a j = index b j
+    omega
   have contains : I.image shift ⊆ Finset.univ ×ˢ primaryGridIntegerBox n R := by
     intro a ha
     obtain ⟨b, hb, rfl⟩ := Finset.mem_image.mp ha
