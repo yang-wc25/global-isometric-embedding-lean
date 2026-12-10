@@ -126,8 +126,8 @@ theorem workingShapeWindow_displacement_smooth (w : Window Reg Label Donor Copy 
 
 section Atlas
 
-variable {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace X M] [T2Space M]
-  [CompactSpace M] [IsManifold 𝓘(ℝ,X) ∞ M] [BoundarylessManifold 𝓘(ℝ,X) M]
+variable {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M] [T2Space M]
+  [CompactSpace M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [Fintype «ι»]
 
 /-- A positive original partition term supplies an entire native open
@@ -150,7 +150,7 @@ theorem funded_shape_domains_cover (atlas : BufferedScalarAtlas «ι» n M)
     dsimp [pt,y]
     rw [smul_smul, mul_inv_cancel₀ s.property.ne', one_smul]
     abel
-  have cont : Continuous pt := continuous_const.add (continuous_const.smul continuous_id)
+  have cont : Continuous pt := continuous_const.add (continuous_const_smul (T := X) (s : ℝ))
   let V := pt ⁻¹' Metric.ball c (BufferedScalarAtlas.radius atlas)
   let S := pt ⁻¹' Metric.closedBall c ((BufferedScalarAtlas.radius atlas)/2)
   have mem : pt y ∈ Metric.ball c ((BufferedScalarAtlas.radius atlas)/2) := by
@@ -159,9 +159,10 @@ theorem funded_shape_domains_cover (atlas : BufferedScalarAtlas «ι» n M)
   have half_mem : pt ⁻¹' Metric.ball c ((BufferedScalarAtlas.radius atlas)/2) ∈ 𝓝 y :=
     (Metric.isOpen_ball.preimage cont).mem_nhds mem
   have core : S ∈ 𝓝 y := Filter.mem_of_superset half_mem
-    (fun _ hz => Metric.ball_subset_closedBall hz)
-  have small : S ⊆ V := fun _ hz =>
-    Metric.closedBall_subset_ball (half_lt_self (BufferedScalarAtlas.radius_pos atlas)) hz
+    (Set.preimage_mono (f := pt)
+      (Metric.ball_subset_closedBall (x := c) (ε := (BufferedScalarAtlas.radius atlas)/2)))
+  have small : S ⊆ V := Set.preimage_mono (f := pt)
+    (Metric.closedBall_subset_ball (x := c) (half_lt_self (BufferedScalarAtlas.radius_pos atlas)))
   have plateau (z : X) (hz : z ∈ V) : BufferedScalarAtlas.cutoff atlas i (pt z)=1 :=
     BufferedScalarAtlas.plateau atlas i x active hz
   refine ⟨i,y,V,S,?_,Metric.isOpen_ball.preimage cont,Metric.isClosed_closedBall.preimage cont,
