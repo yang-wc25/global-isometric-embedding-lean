@@ -174,17 +174,23 @@ theorem MixedPhysicalSite.exists_materialWord_unitGeometry (L : Site) (j : S ≃
     filter_upwards [nb,(cont.continuousAt nb).tendsto.eventually_const_lt
       ((half_lt_self hd).trans_le (measured x hx))] with y hy hm
     exact ⟨hy,hm.le⟩
-  have included (x : X) (hx : x ∈ O) : x ∈ O₁ ∧ Δ/2 ≤ init.kernelDet j β u w x := interior_subset hx
+  have included (x : X) (hx : x ∈ O) : x ∈ O₁ ∧ Δ/2 ≤ init.kernelDet j β u w x := by
+    change x ∈ interior _ at hx; exact interior_subset hx
   have sub : O ⊆ U := fun x hx ↦ (included x hx).1.1.1
   obtain ⟨δ,hδ,pad⟩ := compact.exists_thickening_subset_open isOpen_interior (body.trans keep)
   refine ⟨O,δ,isOpen_interior,keep,sub,hδ,pad,?_⟩
   have geom : PhysicalSourceRowGeometry j L.slope (L.G ∘ ((L.chart i).symm : X → M))
       frame strength O Z ell (Δ/2) N R.immersion R.position (2*(R.shapeJet:ℝ)) R.rightInverse R.frame R.strength :=
-    {geo with smooth := geo.smooth.mono sub,immersion := fun x hx ↦ geo.immersion x (sub hx),
-      rowSmooth := geo.rowSmooth.mono sub,onto := fun x hx ↦ geo.onto x (sub hx),
-      reading := fun x hx ↦ geo.reading x (sub hx),normal := fun x hx ↦ geo.normal x (sub hx),
-      components := fun l ↦ (geo.components l).mono sub,frameSmooth := geo.frameSmooth.mono sub,
-      strengthSmooth := geo.strengthSmooth.mono sub}
+    { geo with
+      smooth := geo.smooth.mono sub
+      immersion := fun x hx ↦ geo.immersion x (sub hx)
+      rowSmooth := geo.rowSmooth.mono sub
+      onto := fun x hx ↦ geo.onto x (sub hx)
+      reading := fun x hx ↦ geo.reading x (sub hx)
+      normal := fun x hx ↦ geo.normal x (sub hx)
+      components := fun l ↦ (geo.components l).mono sub
+      frameSmooth := geo.frameSmooth.mono sub
+      strengthSmooth := geo.strengthSmooth.mono sub }
   exact L.materialWord_unitGeometry j β u R N i label exponent Δ O Z K isOpen_interior keep compact body
     (fun x hx ↦ (included x hx).1.1.2) frame strength o chart (fun x hx ↦ (included x hx).1.2)
     hd hΔ mass (fun l hl ↦ (phase l hl).mono sub) first fast phaseJet geom (fun x hx ↦ (included x hx).2) kernel
@@ -224,7 +230,7 @@ theorem materialWord_buffered_band {r : ℕ} (P : PhysicalFeedbackParameters n r
 end Fees
 
 section Phases
-variable [Fintype «ι»] [T2Space M]
+variable [Fintype «ι»] [T2Space M] [DecidableEq κ]
 
 /-- For a word whose actual material phases are locally affine in a source
 chart, obtain the first and higher phase prices directly from the transition
@@ -275,7 +281,7 @@ theorem materialWord_extended_affine_germs (L : Site) («D» : κ → LocalMater
   have hit := measured x hx l hl
   have value := mixedSiteWithLocalMaterialPhases_native_germ L «D» wavelength i l (seen hx) hit.1 hit.2
   have path : ContinuousAt ((«D» l).chart ∘ ((L.chart i).symm : X → M)) x :=
-    ((«D» l).chart.continuousOn.continuousAt ((«D» l).chart.open_source.mem_nhds hit.1)).comp x
+    ((«D» l).chart.continuousOn.continuousAt ((«D» l).chart.open_source.mem_nhds hit.1)).comp
       ((L.chart i).symm.continuousOn.continuousAt ((L.chart i).open_target.mem_nhds (seen hx)))
   have id := ((affine l hl).eventuallyEq_of_mem
     ((«D» l).openDomain.mem_nhds ((«D» l).bodyIn hit.2))).comp_tendsto path.tendsto
@@ -317,7 +323,7 @@ theorem exists_prepaid_material_inverseRates {A : Type*} [Fintype A] (menu : A �
   classical
   let total := fun (v : MixedInverseRates → ℝ≥0) ↦ ∑ i, v (menu i)
   have pays (v : MixedInverseRates → ℝ≥0) (i : A) : v (menu i) ≤ total v :=
-    Finset.single_le_sum (fun k _ ↦ zero_le (v (menu k))) (Finset.mem_univ i)
+    Finset.single_le_sum (fun k _ ↦ bot_le) (Finset.mem_univ i)
   let den := 1+∑ i, ((menu i).immersion:ℝ)⁻¹
   have hd : 0 < den := add_pos_of_pos_of_nonneg zero_lt_one
     (Finset.sum_nonneg fun i _ ↦ (inv_pos.mpr (menu i).immersion.property).le)
@@ -449,7 +455,8 @@ theorem exists_materialGrid_unitBlanks (L : Site) (j : S ≃ₗ[ℝ] SymmetricSq
     have b := (get c m hit).choose_spec.choose_spec
     change R.buffered.words j β u ({((patch c m).cell m (domain c m)).blank with seed := 1} : Word)
       (L.chart (origin c)) L.G L.slope L.amplitude N
-    simpa only [domain,dif_pos hit] using b.2.2.2.2.2
+    rw [show domain c m = (get c m hit).choose from dif_pos hit]
+    exact b.2.2.2.2.2
 
 /-- Replace the unit slots and their unit price by the covectors built from
 the actual three lower weights. The new word retains the geometric chart,
