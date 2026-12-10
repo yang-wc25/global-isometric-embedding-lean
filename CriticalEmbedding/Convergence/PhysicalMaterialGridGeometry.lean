@@ -477,7 +477,7 @@ theorem PhysicalIterationStandard.material_grid_spacing (std : PhysicalIteration
       ∀ Δ : ℝ, p.amplitude^P.detLoss ≤ (detPrice:ℝ)*Δ →
         materialGridRadius n ⟨b,hb⟩ ≤ (spectral:ℝ)*Δ := by
   intro κ cap b
-  obtain ⟨positive,small,bands,_⟩ := std.grid_spacing exp P κ (materialGridFraction_le_one _ _ _ _) cap
+  have κ1 : (κ:ℝ) ≤ 1 := materialGridFraction_le_one n ⟨A.radius,A.radius_pos⟩ spectral detPrice
   let base := p.width*p.amplitude^(B r).ε
   let d := p.amplitude^P.detLoss
   have hε : 0 ≤ (B r).ε := by rw [exp]; exact div_nonneg (blockExponent_pos r).le (by norm_num)
@@ -493,7 +493,22 @@ theorem PhysicalIterationStandard.material_grid_spacing (std : PhysicalIteration
     apply le_of_eq
     field_simp [detPrice.2.ne']
   have orig := (all (d/(detPrice:ℝ)) divFloor).1
-  exact ⟨positive,small,orig,bands,fun Δ paid ↦ (all Δ paid).2⟩
+  have hb : 0 < b := mul_pos (mul_pos κ.2 posBase) hD
+  have small : b ≤ 1 :=
+    (mul_le_of_le_one_right (mul_nonneg κ.2.le posBase.le) dSmall).trans
+      ((mul_le_of_le_one_right κ.2.le baseSmall).trans κ1)
+  refine ⟨hb, small, orig, ?_, fun Δ paid ↦ (all Δ paid).2⟩
+  intro x band
+  -- Use this chart's own spectral fraction as part of the determinant reserve.
+  have reserve : p.amplitude ^ P.detLoss ≤ (κ:ℝ)⁻¹ * ((κ:ℝ) * d) := by
+    exact le_of_eq (by rw [← mul_assoc, inv_mul_cancel₀ κ.2.ne', one_mul])
+  have windows := PhysicalIterationStandard.feedback_windows std exp P
+    (C := (κ:ℝ)⁻¹) (Δ := (κ:ℝ) * d) (x := x) (inv_pos.mpr κ.2) reserve band
+  have paid := ((physicalFeedbackEntryCap_spec (r := r) (inv_pos.mpr κ.2)
+    (le_refl (1:ℝ))).2.2 _ p.positive cap).2
+  have size : Real.sqrt (p.amplitude ^ x) ≤ base * ((κ:ℝ) * d) :=
+    (div_le_one (mul_pos posBase (mul_pos κ.2 hD))).mp (windows.2.2.2.2.2.2.2.1.trans paid)
+  exact size.trans_eq (by change base * ((κ:ℝ) * d) = (κ:ℝ) * base * d; ring)
 
 end PhysicalSpacing
 
