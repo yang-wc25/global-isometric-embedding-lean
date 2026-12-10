@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeFundedPostFrame
+import CriticalEmbedding.Coefficients.NativeFundedRecipeShapeInputs
 import CriticalEmbedding.Coefficients.NativeCriticalHistoryTransport
 import CriticalEmbedding.Endpoint.TerminalShapeCoordinates
 
