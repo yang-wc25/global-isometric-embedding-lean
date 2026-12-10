@@ -67,7 +67,7 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 
 local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
-local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
+local notation "yAt" => (fun (v : Ang) => ((extChartAt I₀ x x,v,s.val) : Host))
 local notation "Row" => frameOptionalRow D raw z sf ds b x
 local notation "Read" => originalNominatedRead D raw z sf ds x s b
 local notation "Offset" => originalNominatedOffset x s c b
@@ -185,9 +185,12 @@ theorem originalDirection_pure_left {v : Ang} {l dl : Nrm x} {a : HostCoeffs} {u
   let V := output B (AngleLift v) Q+angularPolynomialValue c u (AngleLift v) Q
   have live : ∀ᶠ t in 𝓝 (0:ℝ),Q∈K (AngleLift (v+t•(0:Ang))) :=
     Filter.Eventually.of_forall fun _ => by simpa only [smul_zero,add_zero] using hQ
-  have zero := dir (fun _ => Q) differentiableAt_const live
+  have zero := dir (fun _ => Q) (differentiableAt_const Q) live
   have dl' : HasDerivAt (fun t : ℝ => l+t•dl) dl 0 := by
-    simpa only [one_smul] using ((hasDerivAt_id (0:ℝ)).smul_const dl).const_add l
+    rw [hasDerivAt_iff_hasFDerivAt,hasFDerivAt_iff_isLittleOTVS]
+    refine (Asymptotics.IsLittleOTVS.zero _ _).congr_left fun t => ?_
+    change (0 : Nrm x) = (l+t•dl) - (l+(0:ℝ)•dl) - (t-0)•dl
+    simp
   have hd := dl'.inner ℝ (hasDerivAt_const (0:ℝ) V)
   have he : HasDerivAt (fun t : ℝ => inner ℝ (l+t•dl) V) 0 0 := by simpa only [V,smul_zero,add_zero] using zero
   simpa only [zero_smul,add_zero,inner_zero_right,zero_add] using hd.unique he
