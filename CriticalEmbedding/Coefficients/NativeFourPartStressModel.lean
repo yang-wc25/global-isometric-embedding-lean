@@ -1,5 +1,7 @@
 import CriticalEmbedding.Coefficients.NativeElectedFrame
 import CriticalEmbedding.Endpoint.TerminalShapeCoordinates
+import GlobalEmbedding.Paper.SymmetricSquareLinearMap
+import GlobalEmbedding.Paper.SymmetricBilinearDescendEvaluation
 
 /-! # The terminal stress model on the elected four-part material history -/
 
@@ -71,8 +73,9 @@ private theorem symmetric_square_inverse {U V : Type*} [AddCommGroup U] [Module 
   intro a b
   change symmetricSquareLinearMap e.symm.toLinearMap
     (symmetricSquareLinearMap e.toLinearMap (symmetricSquareProduct U a b))=symmetricSquareProduct U a b
-  rw [symmetricSquareLinearMap_product,symmetricSquareLinearMap_product]
-  exact congrArg₂ (symmetricSquareProduct U) (e.symm_apply_apply a) (e.symm_apply_apply b)
+  simp only [symmetricSquareLinearMap, symmetricBilinearDescend_product,
+    LinearMap.comp_apply, LinearMap.compl₂_apply, LinearEquiv.coe_toLinearMap,
+    LinearEquiv.symm_apply_apply]
 
 variable {Fibre : Type*} [NormedAddCommGroup Fibre] [NormedSpace ℝ Fibre] [FiniteDimensional ℝ Fibre]
 
@@ -98,7 +101,9 @@ theorem originalChartTensorEquiv_product (j : Fibre ≃ₗ[ℝ] SymmetricSquare 
   change j.symm (symmetricSquareLinearMap e.toLinearMap ((stressFiberEquiv IM M x)
     ((stressFiberEquiv IM M x).symm (symmetricSquareProduct (TangentSpace IM x)
       (e.symm (b i)) (e.symm (b k))))))=_
-  rw [LinearEquiv.apply_symm_apply,symmetricSquareLinearMap_product]
+  rw [LinearEquiv.apply_symm_apply]
+  simp only [symmetricSquareLinearMap, symmetricBilinearDescend_product,
+    LinearMap.comp_apply, LinearMap.compl₂_apply]
   change j.symm (symmetricSquareProduct Model (e (e.symm (b i))) (e (e.symm (b k))))=_
   rw [e.apply_symm_apply,e.apply_symm_apply]
 
