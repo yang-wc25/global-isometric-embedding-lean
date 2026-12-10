@@ -1,0 +1,91 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-1796935644003",
+  "timestamp_utc": "2026-12-10T20:58:35Z",
+  "commit_sha": "72f425d8495e50075655c7b1651dbee80a2d72b5",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 49,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.PhysicalSelectedGridStages"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.PrimaryChirpedMenu.exists_selected_quartic_with_zero_cubic_mean",
+    "CriticalEmbedding.Convergence.PrimaryChirpedMenu.exists_selected_quartic",
+    "CriticalEmbedding.Convergence.PrimaryChirpedMenu.exists_prepaid_selected_quartic",
+    "CriticalEmbedding.Convergence.selected_quadratic_label_no_single_character",
+    "CriticalEmbedding.Convergence.cubic_formalMean_zero_of_quadratic_labels",
+    "CriticalEmbedding.Convergence.selectedQuadratic_cubicMeanData",
+    "CriticalEmbedding.Convergence.selectedGridComponents_cubicMeanData",
+    "CriticalEmbedding.Convergence.selectedGrid_physical_principal_sum",
+    "CriticalEmbedding.Convergence.selectedGridInputs_of_material",
+    "CriticalEmbedding.Convergence.exists_selected_material_grid_stage_with_geometry",
+    "CriticalEmbedding.Convergence.exists_selected_material_grid_stage_with_rows",
+    "CriticalEmbedding.Convergence.exists_selected_material_grid_stage_with_exponent",
+    "CriticalEmbedding.Convergence.exists_selected_material_grid_stage",
+    "CriticalEmbedding.Convergence.exists_selected_history_with_zero_cubic_mean",
+    "CriticalEmbedding.Convergence.exists_selected_history_with_zero_cubic_mean_and_geometry",
+    "CriticalEmbedding.Convergence.MaterialGridReturn.observed_of_zero_cubic_mean",
+    "CriticalEmbedding.Convergence.MaterialGridReturn.observed_same_width",
+    "CriticalEmbedding.Convergence.MaterialGridReturn.normalized_fourth_at_coarse_width",
+    "CriticalEmbedding.Convergence.MaterialGridReturn.normalized_fourth_tensor_at_coarse_width",
+    "CriticalEmbedding.Convergence.MaterialGridReturn.normalized_fourth_tensor_regular",
+    "CriticalEmbedding.Convergence.MaterialGridReturn.normalized_fourth_tensor_of_modes",
+    "CriticalEmbedding.Convergence.MaterialGridReturn.normalized_fourth_tensor_regular_of_modes",
+    "CriticalEmbedding.Convergence.exists_fixedMoment_selected_quartic_with_fourth_source",
+    "CriticalEmbedding.Convergence.exists_fixedMoment_selected_quartic_with_zero_cubic_mean",
+    "CriticalEmbedding.Convergence.exists_fixedMoment_selected_quartic_at_reserved_order",
+    "CriticalEmbedding.Convergence.exists_fixedMoment_selected_quartic_at_reserved_order_with_geometry",
+    "CriticalEmbedding.Convergence.exists_prepaid_fixedMoment_selected_quartic",
+    "CriticalEmbedding.Convergence.exists_fixedMoment_selected_quartic"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/PhysicalSelectedGridStages.lean": {
+      "bytes": 128108,
+      "git_blob_sha": "adb739b96e9252819b00d60ab940ee29c3288710"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.PhysicalSelectedGridStages",
+      "exit_code": 0,
+      "duration_sec": 644.88,
+      "output_bytes": 1384165
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 5.05,
+      "output_bytes": 118218
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 675.3
+}
