@@ -241,8 +241,10 @@ theorem original_working_window_readings
   have hΦ := contMDiff_pi_module_iff.mp solve.2.1
   have phases (i : Fin (bCount+1)) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (paidPhase i) := by
     refine Fin.lastCases ?_ (fun j => ?_) i
-    · simpa only [Fin.lastCases_last] using hΦ (Fin.last bCount)
-    · simpa only [Fin.lastCases_castSucc] using hΦ j.castSucc
+    · simp only [Fin.lastCases_last]
+      exact hΦ (Fin.last bCount)
+    · simp only [Fin.lastCases_castSucc]
+      exact hΦ j.castSucc
   have slow : ContMDiff IM 𝓘(ℝ,Register n → ℝ) ∞ (table).slow := masterSlowMap_smooth (fundedTorusAxis n) raw rawSmooth
   have position := funded_window_position (N := criticalDim n) (W := fun x : M => Nrm x) («D» := «D») (raw := raw) (z := z) (m := m) (ε := ε)
     H₁ table rawSmooth lastLift paidPhase paidStrength ψ pre oldChart window fund paint
