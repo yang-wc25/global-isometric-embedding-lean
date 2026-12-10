@@ -24,6 +24,8 @@ local notation "Y" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,E n)
 local notation "IY" => 𝓘(ℝ,Y)
 
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1300000
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 namespace GaussianPrimary
@@ -84,7 +86,8 @@ structure FixedGaussianSite (n : ℕ) (M : Type*) [TopologicalSpace M] [ChartedS
   cutoff : E n → ℝ
   smoothCutoff : ContDiff ℝ ∞ cutoff
   compactCutoff : HasCompactSupport cutoff
-  reAmplitude imAmplitude : E n → E (criticalDim n)
+  reAmplitude : E n → E (criticalDim n)
+  imAmplitude : E n → E (criticalDim n)
   smoothReal : ContDiff ℝ ∞ reAmplitude
   smoothImag : ContDiff ℝ ∞ imAmplitude
   footprintIn : (fun y ↦ center+(width:ℝ) • y) '' tsupport cutoff ⊆ chart.target
@@ -209,9 +212,9 @@ theorem transported_positions (ob : OpenPartialHomeomorph M X) {z : X} (hz : z �
     (S.realPosition ∘ (ob.symm : X → M)) =ᶠ[𝓝 z] S.localReal ∘ transition ∧
     (S.imagPosition ∘ (ob.symm : X → M)) =ᶠ[𝓝 z] S.localImag ∘ transition := by
   intro transition
-  have near := (ob.symm.continuousOn.continuousAt (ob.open_target.mem_nhds hz)).eventually
+  have inChartNhd := (ob.symm.continuousOn.continuousAt (ob.open_target.mem_nhds hz)).eventually
     (S.chart.open_source.mem_nhds source)
-  exact ⟨near.mono (fun x hx ↦ indicator_of_mem hx _),near.mono (fun x hx ↦ indicator_of_mem hx _)⟩
+  exact ⟨inChartNhd.mono (fun x hx ↦ indicator_of_mem hx _),inChartNhd.mono (fun x hx ↦ indicator_of_mem hx _)⟩
 
 theorem transported_jets (ob : OpenPartialHomeomorph M X) {z : X} (hz : z ∈ ob.target) (k : ℕ) :
     (ob.symm z ∈ S.physicalBody →
@@ -227,11 +230,11 @@ theorem transported_jets (ob : OpenPartialHomeomorph M X) {z : X} (hz : z ∈ ob
     obtain ⟨re,im⟩ := S.transported_positions ob hz (S.body_in hit)
     exact ⟨(re.iteratedFDeriv ℝ k).eq_of_nhds,(im.iteratedFDeriv ℝ k).eq_of_nhds⟩
   · intro outside
-    have near := (ob.symm.continuousOn.continuousAt (ob.open_target.mem_nhds hz)).tendsto
+    have inChartNhd := (ob.symm.continuousOn.continuousAt (ob.open_target.mem_nhds hz)).tendsto
     obtain ⟨re,im⟩ := S.source_off_germ outside
     have killed (f : M → Y) (h : f =ᶠ[𝓝 (ob.symm z)] (fun _ ↦ 0)) :
         iteratedFDeriv ℝ k (f ∘ (ob.symm : X → M)) z = 0 := by
-      have g : (f ∘ (ob.symm : X → M)) =ᶠ[𝓝 z] (fun _ ↦ (0:Y)) := h.comp_tendsto near
+      have g : (f ∘ (ob.symm : X → M)) =ᶠ[𝓝 z] (fun _ ↦ (0:Y)) := h.comp_tendsto inChartNhd
       rw [(g.iteratedFDeriv ℝ k).eq_of_nhds]
       simp only [iteratedFDeriv_fun_zero,Pi.zero_apply]
     exact ⟨killed _ re,killed _ im⟩
@@ -320,8 +323,8 @@ theorem correctedGaussian_support (i : Fin N) :
 /-- C's primary support cover is supplied directly by the constructed
 positions and their native source charts. Its amplitude loss is zero
 and the cardinal bound is the old count fixed before election. -/
-def fixedGaussian_primary_cover {ι : Type*} [Fintype ι] (site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M)
-    (source : Θ → ι) (chart : ∀ θ, (material θ).chart = site.chart (source θ))
+def fixedGaussian_primary_cover {«ι» : Type*} [Fintype «ι»] (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M)
+    (source : Θ → «ι») (chart : ∀ θ, (material θ).chart = site.chart (source θ))
     (m d : ℕ) (K fee : ℝ)
     (cost : SampledPrimaryCosts (fixedLabelCells N) R.indexMass id ((fixedGaussianPrimary material).select R.node)
       (sampledGaussianWave R material) site m d K fee) :
@@ -459,9 +462,11 @@ theorem fixedWindowOperator_smooth (χ : X → ℝ) (ξ : P → X →L[ℝ] ℝ)
       (smoothAmp f hf).comp (by fun_prop)
     have slope : ContDiff ℝ ∞ (fun t : T ↦ fderiv ℝ (fun y ↦ amp f (t.1,y)) t.2) :=
       family.fderiv contDiff_snd (by simp)
-    have bilinear := (ContinuousLinearMap.smulRightL ℝ X Y).contDiff.comp ((innerSL ℝ).contDiff.comp contDiff_snd)
-    exact slope.sub (bilinear.clm_apply (smoothAmp f hf))
-  have coeff := hξ.comp (contDiff_snd.comp contDiff_fst)
+    have part : ContDiff ℝ ∞ (fun t : T ↦ (innerSL ℝ t.2).smulRight (amp f t)) :=
+      ((((ContinuousLinearMap.smulRightL ℝ X Y).comp (innerSL ℝ (E := X))).contDiff.comp
+        (contDiff_snd : ContDiff ℝ ∞ (Prod.snd : T → X))).clm_apply (smoothAmp f hf))
+    exact slope.sub part
+  have coeff : ContDiff ℝ ∞ (fun t : T ↦ ξ t.1.2) := hξ.comp (contDiff_snd.comp contDiff_fst)
   have rank (f : T → Y) (hf : ContDiff ℝ ∞ f) :
       ContDiff ℝ ∞ (fun t : T ↦ (ξ t.1.2).smulRight (amp f t)) :=
     ((ContinuousLinearMap.smulRightL ℝ X Y).contDiff.comp coeff).clm_apply (smoothAmp f hf)
@@ -473,8 +478,8 @@ theorem fixedWindowOperator_smooth (χ : X → ℝ) (ξ : P → X →L[ℝ] ℝ)
 private theorem local_profile_off (χ : X → ℝ) (ξ : P → X →L[ℝ] ℝ) (a b : T → Y)
     (s : ℝ × P) {y : X} (outside : y ∉ tsupport χ) :
     (fun z ↦ fixedWindowOperator χ ξ a b (s,z)) =ᶠ[𝓝 y] (fun _ ↦ 0) := by
-  have near := (isClosed_tsupport χ).isOpen_compl.mem_nhds outside
-  filter_upwards [near] with z hz
+  have inChartNhd := (isClosed_tsupport χ).isOpen_compl.mem_nhds outside
+  filter_upwards [inChartNhd] with z hz
   have killed (f : T → Y) : (fun t ↦ χ t • f (s,t)) =ᶠ[𝓝 z] fun _ ↦ (0:Y) :=
     ((isClosed_tsupport χ).isOpen_compl.mem_nhds hz).mono fun t ht ↦ by rw [image_eq_zero_of_notMem_tsupport ht,zero_smul]
   have re := (killed a).fderiv_eq (𝕜:=ℝ)
