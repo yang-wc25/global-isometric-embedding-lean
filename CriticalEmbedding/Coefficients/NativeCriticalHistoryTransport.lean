@@ -23,8 +23,8 @@ variable {pos : 0<n}
 local notation "Amb" => ReferenceAmbient n
 local notation "Q" => ((n-2)*(n-1)/2)
 
-theorem inventory_height_count (D : NativeInventory IM M n pos) : D.beforePulse+1=Q := by
-  rw [D.heldCount,Nat.choose_two_right,show n-1-1=n-2 by omega,Nat.mul_comm]
+theorem inventory_height_count («D» : NativeInventory IM M n pos) : «D».beforePulse+1=Q := by
+  rw [«D».heldCount,Nat.choose_two_right,show n-1-1=n-2 by omega,Nat.mul_comm]
 
 /-- Reindexing by equality makes both block embeddings commute with
 the stored finite name, including the last pulse. -/
@@ -39,22 +39,22 @@ private theorem cast_graph {a b m : ℕ} (eq : a=b) (f : M → CriticalEmbedding
   subst b
   rfl
 
-variable (D : NativeInventory IM M n pos)
-local notation "Paid" => CriticalEmbedding.E (D.beforePulse+1)
-local notation "Graph" => CriticalEmbedding.E ((2*n-1)+(D.beforePulse+1))
+variable («D» : NativeInventory IM M n pos)
+local notation "Paid" => CriticalEmbedding.E («D».beforePulse+1)
+local notation "Graph" => CriticalEmbedding.E ((2*n-1)+(«D».beforePulse+1))
 
 def inventoryHeight (height : M → CriticalEmbedding.E Q) : M → Paid :=
-  blockIndexIsometry (inventory_height_count D).symm ∘ height
+  blockIndexIsometry (inventory_height_count «D»).symm ∘ height
 
 def inventoryGraphCoordinates (h₇ : 7≤n) : Graph ≃ₗᵢ[ℝ] CriticalEmbedding.E (criticalDim n) :=
-  (blockIndexIsometry (congrArg (fun j => (2*n-1)+j) (inventory_height_count D))).trans
+  (blockIndexIsometry (congrArg (fun j => (2*n-1)+j) (inventory_height_count «D»))).trans
     (criticalGraphCoordinates n h₇)
 
 theorem inventoryGraphCoordinates_graph (h₇ : 7≤n) (f : M → Amb) (height : M → CriticalEmbedding.E Q)
-    (s : ℝ) (x : M) : inventoryGraphCoordinates D h₇ (referenceGraph f (inventoryHeight D height) s x)=
+    (s : ℝ) (x : M) : inventoryGraphCoordinates «D» h₇ (referenceGraph f (inventoryHeight «D» height) s x)=
       criticalGraphCoordinates n h₇ (referenceGraph f height s x) := by
   apply congrArg (criticalGraphCoordinates n h₇)
-  exact cast_graph (inventory_height_count D).symm f height s x
+  exact cast_graph (inventory_height_count «D»).symm f height s x
 
 end InventoryCoordinates
 
