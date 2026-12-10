@@ -14,6 +14,15 @@ set_option backward.isDefEq.respectTransparency false
 open Set Filter Function Bundle Manifold GlobalEmbedding.Paper
 open scoped BigOperators ContDiff InnerProductSpace Topology NNReal
 
+open scoped Bundle
+/-- The operator norms in the material histories use the prescribed fiber metric.
+On Euclidean targets this is the standard tangent metric of the vector space. -/
+private local instance (priority := 2100) prefixHeightRiemannianTangentNorm
+    {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+    [h : Bundle.RiemannianBundle (TangentSpace (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) : M → Type _)] (x : M) :
+    NormedAddCommGroup (TangentSpace (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) x) :=
+  (h.g.toCore x).toNormedAddCommGroupOfTopology (h.g.continuousAt x) (h.g.isVonNBounded x)
+
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Endpoint Convergence Convergence.Smoothing GlobalEmbedding.Offline
@@ -104,7 +113,7 @@ private theorem projected_chart_step (g : Reference.Draft.Metric n M)
   have df := (hF ((e i).symm z)).mdifferentiableAt (by simp)
   have dg := (hG ((e i).symm z)).mdifferentiableAt (by simp)
   have value : mvfderiv (IM n) (P ∘ (G-F)) ((e i).symm z) v=P ((read G-read F) w) := by
-    rw [mvfderiv_linear_postcomp P (((hG.sub hF) ((e i).symm z)).mdifferentiableAt (by simp)),mvfderiv_sub dg df]
+    rw [Reference.mvfderiv_linear_postcomp P (((hG.sub hF) ((e i).symm z)).mdifferentiableAt (by simp)),mvfderiv_sub dg df]
     change P (mvfderiv (IM n) G ((e i).symm z) v-mvfderiv (IM n) F ((e i).symm z) v)=_
     rw [ContinuousLinearMap.sub_apply,chartRead G hG,chartRead F hF]
   rw [norm_tangentSpace_vectorSpace (v:=mfderiv (IM n) (IM h) (P ∘ (G-F)) ((e i).symm z) v)]
@@ -241,7 +250,9 @@ theorem install_projected_history (g : Reference.Draft.Metric n M)
       apply (mul_le_of_le_one_left (norm_nonneg _) normP).trans
       rw [show F (j+1) x-F j x=(F (j+1) x-raw x)-(F j x-raw x) by abel]
       exact (norm_sub_le _ _).trans ((add_le_add (vals (j+1) (by omega) x) (vals j hj.le x)).trans_eq (by ring))
-    derivativeBudget := by simpa [charge] using paid.1
+    derivativeBudget := by
+      have coeCharge : (charge : ℝ) = 2*((2/a)*(K*A)) := rfl
+      simpa only [coeCharge, Finset.sum_const, Finset.card_range, nsmul_eq_mul] using paid.1
     valueBudget := by simpa using paid.2 }
   exact ⟨cert,rfl,rfl,rfl⟩
 
@@ -258,7 +269,8 @@ theorem installed_projected_height (g : Reference.Draft.Metric n M)
   intro d margin
   have retain : Reference.Draft.heightMargins (P ∘ last) d (cb/2) (db/2) := by
     simpa only [Function.comp_def,show cb-cb/2=cb/2 by ring,show db-2*(db/4)=db/2 by ring] using
-      I.heightMargins margin (by linarith only [margin.1]) (by linarith only [margin.2.1])
+      I.heightMargins (cb:=cb) (db:=db) margin (by linarith only [margin.1])
+        (by linarith only [margin.2.1])
   exact ⟨retain, Reference.isClosedEmbedding_of_projected_heightMargins smooth.continuous P retain⟩
 
 #print axioms install_projected_history
