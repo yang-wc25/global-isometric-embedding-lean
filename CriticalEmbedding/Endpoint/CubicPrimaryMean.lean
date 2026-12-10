@@ -19,7 +19,11 @@ open scoped BigOperators ContDiff Topology NNReal
 namespace CriticalEmbedding.Endpoint
 open Installation Convergence Convergence.Smoothing Correction.Phase1
 
-variable {κ ι M : Type*} {n : ℕ} [DecidableEq κ]
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2200000
+set_option synthInstance.maxHeartbeats 240000
+variable {κ «ι» M : Type*} {n : ℕ} [DecidableEq κ]
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
@@ -27,7 +31,7 @@ local notation "IM" => 𝓘(ℝ,X)
 local notation "IY" => 𝓘(ℝ,Y)
 local notation "Row" => κ →₀ ℤ
 local notation "Weight" => MixedPhysicalWeight κ n M
-local notation "Site" => MixedPhysicalSite κ ι n M
+local notation "Site" => MixedPhysicalSite κ «ι» n M
 
 /-- The original free integer character. No reduction modulo a finite
 phase-grid order occurs in this definition. -/
@@ -217,7 +221,7 @@ weight and carrier register. No averaging over a finite phase grid
 is used to infer this free integer zero character. -/
 theorem cubic_formalMean_eq_zero (L : Site) (U V Z : Weight) (cover : MixedPrimaryCover L U)
     (zero : U.weight.mean = 0) (uses : L.uses V (L.forcing U U U 0))
-    (b : ι) (u v : X) :
+    (b : «ι») (u v : X) :
     EqOn (fun z ↦ (mixedChartLift L U V Z 1).formalMean b (L.chart b) u v z)
       (fun _ ↦ (0:ℝ)) (L.chart b).target := by
   intro z hz
@@ -245,7 +249,7 @@ theorem cubic_formalMean_eq_zero (L : Site) (U V Z : Weight) (cover : MixedPrima
   simp
 
 section ActualStage
-variable {J S F Cut : Type*} {q : ℕ} [Fintype ι] [T2Space M] [DecidableEq Cut]
+variable {J S F Cut : Type*} {q : ℕ} [Fintype «ι»] [T2Space M] [DecidableEq Cut]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
 
@@ -257,7 +261,7 @@ theorem actual_second_return_cubic_mean (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (L : Site) (R : MixedInverseRates) (c : MixedStageRates) (m depth : ℕ)
     (U Z : Weight) (cover : MixedPrimaryCover L U) (zero : U.weight.mean = 0)
     (stage : MixedStageInput (Cut := Cut) (q := q) j β basis L R c m depth U U U 0 cover)
-    (b : ι) (u v : X) :
+    (b : «ι») (u v : X) :
     EqOn (fun z ↦ (mixedChartLift L U (stage.output j β basis) Z 1).formalMean b (L.chart b) u v z)
       (fun _ ↦ (0:ℝ)) (L.chart b).target :=
   cubic_formalMean_eq_zero L U _ Z cover zero (stage.uses_source j β basis) b u v
@@ -282,11 +286,11 @@ private theorem zero_mean_observation_price (z : X) (m : ℕ) (δ : ℝ) :
   simp [meanObservationPrice,jets]
 
 section MaterialGrid
-variable {J S F : Type*} {q : ℕ} [Fintype ι] [DecidableEq ι] [T2Space M] [CompactSpace M]
+variable {J S F : Type*} {q : ℕ} [Fintype «ι»] [DecidableEq «ι»] [T2Space M] [CompactSpace M]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
-variable (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
-  (site : Site) (phase : κ → M → ℝ) (wave : κ → ℝ) (r m : ℕ)
+variable (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J ℝ (StrongDual ℝ (E n))) (basis : Module.Basis J ℝ F)
+  (site : MixedPhysicalSite κ «ι» n M) (phase : κ → M → ℝ) (wave : κ → ℝ) (r m : ℕ)
   (rawRates : Fin 3 → MixedInverseRates) (rawCost : NativeGridSeedCosts)
 local notation "L" => site.withMaterialPhases phase wave
 
@@ -295,7 +299,7 @@ position. Its continuum, sampling and normal errors are all proved zero
 on the full chart, while the nonzero grid words are constructed by the
 unchanged material forcing supplier. -/
 def cubicMaterialGridMeanData (U V Z : Weight) (cover : MixedPrimaryCover L U)
-    (zero : U.weight.mean = 0) (uses : L.uses V (L.forcing U U U 0)) :
+    (zero : U.weight.mean = 0) (uses : (L).uses V ((L).forcing U U U 0)) :
     MaterialGridMeanData (q := q) j β basis site phase wave r m rawRates rawCost U V Z 1 := by
   let means : Fin 0 → QuarticMeanField n M := fun a ↦ Fin.elim0 a
   have field : (finiteNormalMean Finset.univ means).field = (0 : M → Y) := by
@@ -312,16 +316,16 @@ def cubicMaterialGridMeanData (U V Z : Weight) (cover : MixedPrimaryCover L U)
     jets := ?_ }
   · intro a z hz
     rw [field]
-    simpa only [Function.comp_def,Pi.zero_apply] using (zero_mean_observation_price (n := n) z _ L.δ).le
+    simpa only [Function.comp_def,Pi.zero_apply] using (zero_mean_observation_price (n := n) z _ (L).δ).le
   · intro a z hz k hk u v
-    let e := L.chart a
-    have inside : z ∈ e.target := nativeOuterCutoff_support_in_chart (L.atlas.supportCutoff a) _ _ hz
+    let e := (L).chart a
+    have inside : z ∈ e.target := nativeOuterCutoff_support_in_chart ((L).atlas.supportCutoff a) _ _ hz
     have formal := cubic_formalMean_eq_zero L U V Z cover zero uses a u v
     refine ⟨e.target,(fun t ↦ Fin.elim0 t),(fun _ ↦ (0:ℝ)),0,0,e.open_target,inside,?_,by simp,?_,?_⟩
     · intro t
       exact Fin.elim0 t
-    · exact ⟨zero_jet_on_open e.open_target inside (by intro x hx; simpa using formal hx) k L.δ⟩
-    · exact ⟨zero_jet_on_open e.open_target inside (by simp) k L.δ⟩
+    · exact ⟨zero_jet_on_open e.open_target inside (by intro x hx; simpa using formal hx) k (L).δ⟩
+    · exact ⟨zero_jet_on_open e.open_target inside (by simp) k (L).δ⟩
   · intro a z hz
     simp only [mul_zero]
     exact mul_nonneg (rawCost.meanMovement 1).property
@@ -334,14 +338,14 @@ def cubicMaterialGridMeanData (U V Z : Weight) (cover : MixedPrimaryCover L U)
     · let d := nativeGridFeedbackDepth n r
       let Q := rawCost.physicalAtlasPrices site.atlas site.window site.closed site.inside r m
       let R := fun i : Fin 3 ↦ (rawRates i).buffered
-      let P := nativeGridFeedbackParameters (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m R Q (nativeGridCountRate ι n)
+      let P := nativeGridFeedbackParameters (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis r m R Q (nativeGridCountRate «ι» n)
       simpa using (rawCost.mean l).value_nonneg site.positive.le (Real.rpow_nonneg site.positive.le _)
         (P.β+P.η) (l.val+1)
     · intro t
       exact Fin.elim0 t
 
 @[simp] theorem cubicMaterialGridMeanData_count (U V Z : Weight) (cover : MixedPrimaryCover L U)
-    (zero : U.weight.mean = 0) (uses : L.uses V (L.forcing U U U 0)) :
+    (zero : U.weight.mean = 0) (uses : (L).uses V ((L).forcing U U U 0)) :
     (cubicMaterialGridMeanData (q := q) j β basis site phase wave r m rawRates rawCost U V Z cover zero uses).count = 0 := rfl
 
 /-- A genuine first return supplies the entire ancestry hypothesis of
@@ -357,11 +361,11 @@ def actualSecondReturn_cubicMeanData {Cut : Type*} [DecidableEq Cut]
 end MaterialGrid
 
 section Sampled
-variable {Θ : Type*} [MetricSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [BorelSpace Θ] [Fintype ι]
+variable {Θ : Type*} [MetricSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [BorelSpace Θ] [Fintype «ι»]
   {rad : ℝ}
 variable (cells : MeanSamplingCells Θ rad) (law : Measure Θ) [IsFiniteMeasure law]
   (pick : Fin cells.count → Θ) (G : GlobalSamplingPrimary Θ n M) (wave : Fin cells.count → ℝ)
-  {site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M} {m depth : ℕ} {K fee : ℝ}
+  {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M} {m depth : ℕ} {K fee : ℝ}
 
 /-- The empty initial mean is a literal field identity of the sampled
 primary constructor, including zero cell mass and an empty index set. -/
@@ -378,7 +382,7 @@ theorem SampledPrimaryCosts.cubic_formalMean_zero
     (V Z : MixedPhysicalWeight (ℕ ⊕ ℕ) n M)
     (uses : site.uses V (site.forcing (cost.components cells law pick G wave).selected
       (cost.components cells law pick G wave).selected (cost.components cells law pick G wave).selected 0))
-    (b : ι) (u v : X) :
+    (b : «ι») (u v : X) :
     EqOn (fun z ↦ (mixedChartLift site (cost.components cells law pick G wave).selected V Z 1).formalMean
       b (site.chart b) u v z) (fun _ ↦ (0:ℝ)) (site.chart b).target :=
   cubic_formalMean_eq_zero site _ V Z cover rfl uses b u v
@@ -387,11 +391,11 @@ theorem SampledPrimaryCosts.cubic_formalMean_zero
 of the material grid constructor by reduction. The later site's global
 phase register and every earlier returned field are the original ones. -/
 def SampledPrimaryCosts.cubicMeanData {J S F : Type*} {q : ℕ}
-    [DecidableEq ι] [T2Space M] [CompactSpace M]
+    [DecidableEq «ι»] [T2Space M] [CompactSpace M]
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
     (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
-    (baseSite : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M) (phase : (ℕ ⊕ ℕ) → M → ℝ)
+    (baseSite : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (phase : (ℕ ⊕ ℕ) → M → ℝ)
     (registerWave : (ℕ ⊕ ℕ) → ℝ) (r targetGrade : ℕ)
     (rawRates : Fin 3 → MixedInverseRates) (rawCost : NativeGridSeedCosts)
     (cost : SampledPrimaryCosts cells law pick G wave (baseSite.withMaterialPhases phase registerWave) m depth K fee)
