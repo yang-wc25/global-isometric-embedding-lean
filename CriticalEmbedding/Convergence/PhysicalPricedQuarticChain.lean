@@ -55,8 +55,8 @@ theorem finiteNormalMean_observed_jet (L : Site) {v : ℕ} (means : Fin v → Qu
     _ ≤ _ := Finset.sum_le_sum fun k _ ↦ (mul_le_mul_of_nonneg_right
       (pow_le_pow_left₀ positive smaller t) (norm_nonneg _)).trans (prices k)
 
-variable (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
-  (site : Site) (phase : κ → M → ℝ) (wave : κ → ℝ) (r m : ℕ)
+variable (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J ℝ (StrongDual ℝ (E n))) (basis : Module.Basis J ℝ F)
+  (site : MixedPhysicalSite κ «ι» n M) (phase : κ → M → ℝ) (wave : κ → ℝ) (r m : ℕ)
   (rawRates : Fin 3 → MixedInverseRates) (rawCost : NativeGridSeedCosts)
 local notation "Lᵖ" => site.withMaterialPhases phase wave
 local notation "dᵖ" => nativeGridFeedbackDepth n r
@@ -73,13 +73,13 @@ local notation "coarseᵖ" => (blockExponent r)
 local notation "fineᵖ" => (blockExponent r+2*(Pᵖ).β)
 local notation "coarseRadiusᵖ" => Real.sqrt (site.amplitude^coarseᵖ)
 
-variable (o : «ι» → X) (b : Pos) (box : Finset (Fin n → ℤ))
+variable (o : «ι» → E n) (b : {t : ℝ // 0 < t}) (box : Finset (Fin n → ℤ))
   (enough : ∀ a x, x ∈ tsupport (site.atlas.part a) → gridCardinalStencil (nativeChart (site.chart a) (o a) b x) ⊆ box)
 local notation "Cutsᵖ" => (Finset.univ ×ˢ box : Finset («ι» × (Fin n → ℤ)))
 local notation "partitionᵖ" => physicalGridPartition site.atlas site.center site.scale o b box enough
 local notation "bodyᵖ" => (fun t : Cutsᵖ ↦ physicalGridSourceBody site.atlas site.center site.scale o b t.val.1 t.val.2)
 local notation "searchᵖ" => (fun t : Cutsᵖ ↦ nativeGridPaletteWindow Lᵖ o b t.val.1 t.val.2)
-variable (U : Weight) (cover : MixedPrimaryCover Lᵖ U)
+variable (U : MixedPhysicalWeight κ n M) (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) U)
 local notation "paletteᵖ" => (fun t : Cutsᵖ ↦ fourierCellPrimaryPalette Lᵖ U cover t.val.1 (searchᵖ t))
 
 /-- Only two earlier smooth means can be read by a later receiver.
@@ -347,8 +347,8 @@ def NativeGridSeedCosts.withFixedMomentGaussian (K : NativeGridSeedCosts) (A : B
 variable {Θ Vₘ : Type*} [MeasurableSpace Θ] [NormedAddCommGroup Vₘ] [InnerProductSpace ℝ Vₘ]
   [FiniteDimensional ℝ Vₘ] {μ : Measure Θ} {φ : Θ → Vₘ} {N : ℕ}
 local notation "Key" => (ℕ ⊕ ℕ)
-variable (base : MixedPhysicalSite Key «ι» n M) («D» : Θ → FixedGaussianMaterial base)
-  (rule : PositiveMomentRule μ φ N) (other : Key → M → ℝ) (oldWave : Key → ℝ)
+variable (base : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) («D» : Θ → FixedGaussianMaterial base)
+  (rule : PositiveMomentRule μ φ N) (other : (ℕ ⊕ ℕ) → M → ℝ) (oldWave : (ℕ ⊕ ℕ) → ℝ)
 local notation "φₘ" => fixedGaussianMaterial_phases base «D» rule other
 local notation "λₘ" => fixedGaussianMaterial_waves base «D» rule oldWave
 local notation "Lₘ" => base.withMaterialPhases φₘ λₘ
@@ -367,7 +367,11 @@ local notation "bookₘ" => prepaidGridBook (κ := Key) («ι» := «ι») (q :=
 local notation "orderₘ" => quarticFeedbackOrder m dᵖ
 local notation "unitWidth" => (⟨1,one_pos⟩ : Pos)
 variable {K₀ E₀ : ℝ}
-variable (prim : SampledPrimaryCosts cellsₘ rule.indexMass id marks wₘ Lₘ m dᵖ K₀ E₀)
+variable (prim : SampledPrimaryCosts (fixedLabelCells N) rule.indexMass id
+  ((FixedGaussianMaterial.family «D»).select rule.node)
+  (fun t : Fin N ↦ ((«D» (rule.node t)).width:ℝ)^2)
+  (base.withMaterialPhases (fixedGaussianMaterial_phases base «D» rule other)
+    (fixedGaussianMaterial_waves base «D» rule oldWave)) m (nativeGridFeedbackDepth n r) K₀ E₀)
 local notation "componentsₘ" => prim.components cellsₘ rule.indexMass id marks wₘ
 local notation "Uₘ" => (componentsₘ).selected
 local notation "coverₘ" => fixedGaussianMaterial_primaryCover base «D» rule other oldWave prim
