@@ -174,14 +174,15 @@ theorem FundedPolarChartCover.axis_initial_width {d : Recipe M m k}
         WeightedJetBound (ordinaryGrade J m 0) base ((collars a) 0) (axes i) (max R 2) ∧
         ∀ y∈(collars a) 0,axes i y∈firstJetNormal (fderiv ℝ F₀ y) := by
   classical
-  have single (a : M) := by
+  have single (a : M) :=
     let e := fundedChartAt a
     let c := center a
     let r := C.radius a
-    obtain ⟨_,_,_,_,_,_,small,compact,inside,support⟩ := C.stage_collars a
-    exact NativeStress.complete_seed_start_window (Z:=Fin k) (J:=J) d b F (S a) e
-      (atlas.smoothChart _) (Metric.closedBall c (3*r/4)) (Metric.ball c r) compact
-      Metric.isOpen_ball inside (fun x hx => U.patch_target _ (support x hx).1)
+    let roomData := (C.stage_collars a).2.2.2.2.2.2.2
+    let support := roomData.2.2
+    NativeStress.complete_seed_start_window (Z:=Fin k) (J:=J) d b F (S a) e
+      (atlas.smoothChart _) (Metric.closedBall c (3*r/4)) (Metric.ball c r) roomData.1
+      Metric.isOpen_ball roomData.2.1 (fun x hx => U.patch_target _ (support x hx).1)
       (P (C.frame a)) (fun x hx => (support x hx).2.2) (smooth a) smoothF
   choose limit positive unit pay using single
   obtain ⟨_,_,floor,hfloor,all⟩ := finite_frame_prices C.centers (fun _ => 0) limit positive
@@ -227,15 +228,16 @@ theorem FundedPolarChartCover.axis_pulse_prices {q : ℕ} (J : ℕ)
         ∀ i,ContDiffOn ℝ ∞ (post.read (axis i)) (room a) ∧
           WeightedJetBound J p (room a) (post.read (axis i)) price := by
   classical
-  have localPrice (a : M) := by
-    obtain ⟨opened,compact,inside,nest,compactPulse,last,_,_,_,_⟩ := C.stage_collars a
+  have localPrice (a : M) :=
+    let stages := C.stage_collars a
+    let pulseData := stages.2.2.2.2
     let e := fundedChartAt a
     have atlasSmooth := contMDiffOn_symm_of_mem_maximalAtlas (atlas.smoothChart (C.chart a))
     have inChart (j : ℕ) := (collar_sub_patch C a j).trans (U.patch_target _)
-    exact paid_complete_frame_readings (n:=n) (p:=criticalDim n) (q:=q) (k:=k) J (fun i => φ i ∘ (e.symm : X→M))
-      (ψ ∘ (e.symm : X→M)) (collars a) (steps a) opened compact inside nest
+    paid_complete_frame_readings (M:=M) (n:=n) (p:=criticalDim n) (q:=q) (k:=k) J (fun i => φ i ∘ (e.symm : X→M))
+      (ψ ∘ (e.symm : X→M)) (collars a) (steps a) stages.1 stages.2.1 stages.2.2.1 stages.2.2.2.1
       (fun i => ((regular i).comp_contMDiffOn atlasSmooth).contDiffOn.mono (inChart 0))
-      (Metric.closedBall (center a) (C.radius a/4)) compactPulse last
+      (Metric.closedBall (center a) (C.radius a/4)) pulseData.1 pulseData.2.1
       ((regularPulse.comp_contMDiffOn atlasSmooth).contDiffOn.mono (inChart m)) B low R column hl
       (le_trans (by norm_num : (0:ℝ)≤2) hR) hc
   choose fee feePos ceiling maxPos buy using localPrice
