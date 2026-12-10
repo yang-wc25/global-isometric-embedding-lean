@@ -256,8 +256,10 @@ theorem original_funded_terminal_map_smooth
   have φ := contMDiff_pi_module_iff.mp solved.2.1
   have ph (i : Fin (bCount+1)) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (paidPhase i) := by
     refine Fin.lastCases ?_ (fun j => ?_) i
-    · simpa only [Fin.lastCases_last] using φ (Fin.last bCount)
-    · simpa only [Fin.lastCases_castSucc] using φ j.castSucc
+    · simp only [Fin.lastCases_last]
+      exact φ (Fin.last bCount)
+    · simp only [Fin.lastCases_castSucc]
+      exact φ j.castSucc
   have amp (i : Fin (bCount+1)) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (paidStrength i) := by
     refine Fin.lastCases ?_ (fun j => ?_) i
     · simpa only [fundedHistoryStrength,Fin.lastCases_last] using
@@ -266,11 +268,11 @@ theorem original_funded_terminal_map_smooth
         physicalDonorWeight_smooth χ regular ranged (upperSiteLabel (p:=«D».beforePulse+1) (d:=siteColorBound (oldDegree n))) hs j.castSucc
   have slow : ContMDiff IM 𝓘(ℝ,Register n → ℝ) ∞ (table).slow := masterSlowMap_smooth (fundedTorusAxis n) raw rawSmooth
   let pieces := (ClosedCopyPrograms.partitions (I := IM) «D».name core d ds copies).choose
-  have cosOK : ∀ j∈H₁.residual,∀ a : Fin 2,ContMDiff IM 𝓘(ℝ,Target) ∞
-      (fun x => H₁.residualMask j x • fundedTerminalWeakReader (lastLift x) ((table).cosAccel j x a)) :=
+  have cosOK : ∀ j∈(H₁).residual,∀ a : Fin 2,ContMDiff IM 𝓘(ℝ,Target) ∞
+      (fun x => (H₁).residualMask j x • fundedTerminalWeakReader (lastLift x) ((table).cosAccel j x a)) :=
     fun j _ a => (installedOptionalMask_smooth «D» sf ds hsf hds j).smul (pair j a).1
-  have sinOK : ∀ j∈H₁.residual,∀ a : Fin 2,ContMDiff IM 𝓘(ℝ,Target) ∞
-      (fun x => H₁.residualMask j x • fundedTerminalWeakReader (lastLift x) ((table).sinAccel j x a)) :=
+  have sinOK : ∀ j∈(H₁).residual,∀ a : Fin 2,ContMDiff IM 𝓘(ℝ,Target) ∞
+      (fun x => (H₁).residualMask j x • fundedTerminalWeakReader (lastLift x) ((table).sinAccel j x a)) :=
     fun j _ a => (installedOptionalMask_smooth «D» sf ds hsf hds j).smul (pair j a).2
   have smooth := funded_terminal_installation_smooth table H₁ lastLift id id paidPhase paidStrength
     (nativeFundedScheme (N:=criticalDim n) «D» H₁ z m ε)
@@ -284,7 +286,7 @@ theorem original_funded_terminal_map_smooth
     hF.1 hF.2 cosOK sinOK named (fun _ _ j _ => hd j) (fun i _ j _ => (hd j).mul (amp i))
   refine ⟨smooth.1,smooth.2.1,smooth.2.2.1,smooth.2.2.2.1,smooth.2.2.2.2,?_⟩
   let packets := fun i => fundedCarriedMainPacket (terminalFourierChartData table (pull i))
-    (terminalDebitChartData H₁ (pull i)) (fun y => lastLift (pull i y)) id
+    (terminalDebitChartData H₁ (pull i)) (fun y => lastLift ((pull i) y)) id
   have regularRow (i : «ι») (j : Cells) : ContDiffOn ℝ ∞ ((packets i).phase j) (U i) := by
     exact chart_reading_smooth («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf)
       (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (B:=B)
