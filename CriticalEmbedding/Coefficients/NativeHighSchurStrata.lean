@@ -79,7 +79,8 @@ private theorem original_normal_surjective (A : X →L[ℝ] Y) : Surjective (ran
     (LinearMap.ker_eq_bot.mpr A.ker.subtype_injective)
   intro T
   refine ⟨A.rangeᗮ.subtypeL.comp (T.comp p.toContinuousLinearMap),?_⟩
-  ext k
+  apply ContinuousLinearMap.ext
+  intro k
   have eq : p k.val=k := LinearMap.congr_fun left k
   change A.rangeᗮ.orthogonalProjectionOnto ((T (p k.val) : A.rangeᗮ) : Y)=T k
   rw [eq,Submodule.orthogonalProjectionOnto_mem_subspace_eq_self]
@@ -113,8 +114,7 @@ theorem originalRegisteredPresentation_onto (V : Z →L[ℝ] (X →L[ℝ] Y)) (A
     obtain ⟨⟨v,L,R⟩,eq⟩ := all H
     have hz := (original_normal_zero_iff_frame_variation A (L.comp A+A.comp R)).mpr ⟨L,R,rfl⟩
     refine ⟨v,?_⟩
-    rw [←eq,originalRegisteredPresentation_apply,map_add,hz,add_zero]
-    rfl
+    rw [←eq,originalRegisteredPresentation_apply,map_add,hz,add_zero] <;> rfl
   · intro all H
     obtain ⟨v,hv⟩ := all (rankQNormalBlock A H)
     have zero : rankQNormalBlock A (H-V v)=0 := by
@@ -297,8 +297,8 @@ private theorem high_branch_fee {N a : ℕ} (e : RealChartSpace N ≃L[ℝ] X)
   let V := t ⁻¹' b.domain
   have openV : IsOpen V := b.isOpen_domain.preimage (continuous_const.add inc.continuous)
   have inside : (0 : RealChartSpace a)∈V := by simpa only [V,t,mem_preimage,map_zero,add_zero] using hx
-  have dt : HasFDerivAt t inc 0 := by simpa only [zero_add] using (hasFDerivAt_const (0 : RealChartSpace a) x).add inc.hasFDerivAt
-  have smooth : ContDiffAt ℝ ∞ b.map (t 0) := (b.analytic _ (show t 0∈b.domain from inside)).contDiffAt.of_le (by simp)
+  have dt : HasFDerivAt t inc 0 := by simpa only [zero_add] using (hasFDerivAt_const x (0 : RealChartSpace a)).add inc.hasFDerivAt
+  have smooth : ContDiffAt ℝ ∞ b.map (t 0) := (b.analytic _ (show t 0∈b.domain from inside)).contDiffAt
   have db := (smooth.differentiableAt (by simp)).hasFDerivAt
   let φ := e ∘ b.map ∘ t
   have deriv : fderiv ℝ φ 0=e.toContinuousLinearMap.comp ((fderiv ℝ b.map (t 0)).comp inc) :=
