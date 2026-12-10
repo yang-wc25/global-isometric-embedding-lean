@@ -96,7 +96,6 @@ local notation "reference" => Debit (fun _ => 1) 1 1 1
 
 
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
-local notation "Group" => DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))
 local notation "Site" => RetainedSite n («D».beforePulse+1)
 
 local notation "Point" => Icc (materialPulseLower 4) (materialPulseUpper 4)
@@ -127,10 +126,10 @@ private theorem jet_cutoff_times_strength (d σ : Site → M → ℝ)
     simp only [jetHistoryStrength,Fin.lastCases_castSucc,Fin.castSucc_ne_last,if_false,mul_one]
     by_cases active : d s x=0
     · rw [active,zero_mul]
-    · have on : σ s x=1 := interior_subset (marked s (subset_tsupport _ active))
+    · have hact : σ s x=1 := interior_subset (marked s (subset_tsupport _ active))
       have own : physicalDonorWeight σ initialReceiver C j.castSucc x=1 := by
         rw [← ord]
-        exact physicalDonorWeight_on_mark σ initialReceiver C s x on
+        exact physicalDonorWeight_on_mark σ initialReceiver C s x hact
       rw [own,mul_one]
 
 
@@ -271,17 +270,17 @@ theorem elected_event_jet_prices (J : ℕ) (e : «ι» → OpenPartialHomeomorph
       JetBudget J rp (U l) (K l) (masterInvoiceScalar H i h) (atom l) := by
     let c := H.masterAmplitude*H.code i.1 i.2.2.1
     have cut : JetBudget J rp (U l) (K l) (H.cutoff i.2.1) (Msk l) := maskBill rp hrp l (.inr i.2.1.val)
-    by_cases on : h=0
+    by_cases hact : h=0
     · have value := JetBudget.const_smul sV sK (-c) cut
       have actual : masterInvoiceScalar H i h=(-c) • H.cutoff i.2.1 := by
         funext y
-        simp only [masterInvoiceScalar,on,if_pos rfl,Pi.smul_apply,smul_eq_mul,c]
+        simp only [masterInvoiceScalar,hact,if_pos rfl,Pi.smul_apply,smul_eq_mul,c]
         exact mul_comm _ _
       rw [actual]
       apply value.le
       rw [abs_neg]
       exact (mul_le_mul_of_nonneg_right (slotBound (i.1.val,i.2.2.1.val)) (maskPos l).le).trans (le_max_right _ _)
-    · have actual : masterInvoiceScalar H i h=(fun _ => 0) := by funext y; simp [masterInvoiceScalar,on]
+    · have actual : masterInvoiceScalar H i h=(fun _ => 0) := by funext y; simp [masterInvoiceScalar,hact]
       rw [actual]
       exact (scalar_zero_jet J rp (U l) (K l)).le (nnA l)
   have recvAtom (i : MasterEntry H) :
