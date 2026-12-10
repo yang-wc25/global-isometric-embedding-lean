@@ -133,8 +133,8 @@ variable {k : ℕ} (data : Recipe M «D».beforePulse k) (cols : InitialColumns 
   (width : Fin «D».beforePulse → Installation.FiniteInstallationFamily.Scale) (slope : Fin «D».beforePulse → ℝ) (r : Installation.FiniteInstallationFamily.Scale) (p : ℝ)
 local notation "J" => inventoryGraphCoordinates «D» h₇
 local notation "hsize" =>
-  ((congrArg (fun j : ℕ => (2*n-1)+j) (inventory_height_count «D»)).trans
-    (Phase1Check.reference_inventory n h₇).1)
+  Eq.trans (congrArg (fun j : ℕ => (2*n-1)+j) (inventory_height_count «D»))
+    (And.left (Phase1Check.reference_inventory n h₇))
 local notation "old" => referenceGraph u (inventoryHeight «D» vertical) s
 local notation "physical" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u vertical s)
 
