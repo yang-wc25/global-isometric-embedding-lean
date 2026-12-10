@@ -1,5 +1,5 @@
-import CriticalEmbedding.Coefficients.NativeMaterialPathCoordinates
-import CriticalEmbedding.Stress.ReferenceNormalSprayPhysicalCompression
+import CriticalEmbedding.Coefficients.NativeOptionalKernelCharts
+import CriticalEmbedding.Stress.ReferenceNormalSprayLeadingRows
 import Mathlib.Geometry.Manifold.Instances.Icc
 
 /-! # Physical held and optional rows for the normal sphere spray
@@ -18,15 +18,14 @@ open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorPro
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
-open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
-  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
-  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+open Stress NativeStress Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
   Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
   Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
 
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
@@ -43,38 +42,23 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbed
 local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
-local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
-local notation "Freq" => Frequency (n/20)
-local notation "Arr" => FourColumnFamily n Amb
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
-  («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
-  {lo hi : ℝ} {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
-  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
-    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+  {lo hi : ℝ}
 
-local notation "Nrm" => normalSpace (I := IM) f
-local notation "G" => (Probe «D».atlas → ℝ)
-local notation "EC" => EnergyColumnSpace Amb
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Hold" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
-local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
-local notation "Proj" => heldProjection «D» raw z m ρ θ d ds δ C code ε g
-local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
-local notation "Read" => ambientRead «D» raw z sf ds
-local notation "Endp" ε' => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+local notation "Hold" => originalIntegerHeld (I := IM) «D» raw z m ρ θ d ds δ C code ε
 
 
-open CategoryTheory
 open scoped Manifold
 
 local notation "Pulse" => Icc (0:ℝ) 1
@@ -168,7 +152,7 @@ def sprayHeld (ord : lo≤hi) (v : UnitMark) : Old v.1.1 →L[ℝ] (HeldIndex �
   (Pi.compRightL ℝ (fun _ : Fin («D».beforePulse+1) => ℝ) (sprayHeldIndex «D»)).comp (Hold (sprayMark ord v))
 
 def sprayRow (v : UnitMark) (i : Label) : Old v.1.1 →L[ℝ] ℝ :=
-  originalMaskedOptional «D» raw z sf ds v.1.1 (sprayLabel n i)
+  originalMaskedOptional (I := IM) «D» raw z sf ds v.1.1 (sprayLabel n i)
 
 local notation "Held" => sprayHeld «D» raw z m ρ θ d ds ε δ C code
 local notation "Row" => sprayRow «D» raw z sf ds
@@ -195,7 +179,7 @@ theorem sprayHeld_ker (ord : lo≤hi) (v : UnitMark) : (Held ord v).ker=(Hold (s
 
 def sourceSquare (x : M) (φ : M → ℝ) (Q : Old x) : ℝ :=
   referenceNormalSprayStressQuadratic IM M x Q
-    ((tangentSpaceCastModel 𝓘(ℝ) (φ x)).toContinuousLinearMap.comp (mfderiv IM 𝓘(ℝ) φ x))
+    ((tangentSpaceCastModel 𝓘(ℝ,ℝ) (φ x)).toContinuousLinearMap.comp (mfderiv IM 𝓘(ℝ,ℝ) φ x))
 
 private theorem square_eq (x : M) (φ : M → ℝ) (Q : Old x) :
     NativeStress.originalSquare (I := IM) x (mvfderiv IM φ x) Q=sourceSquare x φ Q := by

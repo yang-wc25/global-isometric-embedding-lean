@@ -1,4 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeSprayPhysicalRows
+import CriticalEmbedding.Coefficients.NativeMaterialPathCoordinates
+import CriticalEmbedding.Stress.ReferenceNormalSprayPhysicalCompression
 
 /-! # One true normal-coefficient spray on the entire material slab
 
