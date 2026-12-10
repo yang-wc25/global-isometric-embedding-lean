@@ -135,10 +135,10 @@ theorem exists_gridCardinalCube_prices (n N : ℕ) :
     rw [eq.eq_of_nhds]
     cases k with
     | zero =>
-      change ‖iteratedFDeriv ℝ 0 (0 : X → ℝ) z‖ ≤ C
+      change ‖iteratedFDeriv ℝ 0 (0 : E n → ℝ) z‖ ≤ C
       simpa only [norm_iteratedFDeriv_zero, Pi.zero_apply, norm_zero] using hC
     | succ k =>
-      change ‖iteratedFDeriv ℝ (k+1) (fun _ : X ↦ (0:ℝ)) z‖ ≤ C
+      change ‖iteratedFDeriv ℝ (k+1) (fun _ : E n ↦ (0:ℝ)) z‖ ≤ C
       simpa only [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero k) (0:ℝ), Pi.zero_apply, norm_zero] using hC
 
 section Physical
@@ -427,7 +427,8 @@ theorem exists_physicalGridMask_prices (A : BufferedScalarAtlas «ι» n M) (N :
   have maskJet := ForcingJet.congr openΩ incl combine identity
   change ForcingJet N ell Ω Z _ ((max 1 ((ell:ℝ)/(b:ℝ)))^N*(total:ℝ))
   have moved := maskJet.change_width (v := ell) le_rfl (Subset.rfl : Ω ⊆ Ω) (Subset.rfl : Z ⊆ Z)
-  simpa only [total, NNReal.coe_mul, NNReal.coe_pow, NNReal.coe_ofNat, NNReal.coe_mk, mul_assoc] using moved
+  convert moved using 1
+  dsimp [total]; push_cast; ring
 
 end Prices
 
