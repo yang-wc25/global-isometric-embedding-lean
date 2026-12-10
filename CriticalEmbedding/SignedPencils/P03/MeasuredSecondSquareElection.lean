@@ -154,7 +154,7 @@ theorem ae_secondReading_square_zero_tuples (hcost : finrank ℝ S+2*finrank ℝ
   obtain ⟨i,y,hy,he⟩ := hcover s f u h
   exact ⟨i,y,hy,congrArg (fun w => w.1.1) he,congrArg (fun w => (w.2.1,w.1.2)) he,congrArg (fun w => w.2.2) he⟩
 
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+private local instance msseSubBilinAddCommGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
 include hO hM hD hF hr in

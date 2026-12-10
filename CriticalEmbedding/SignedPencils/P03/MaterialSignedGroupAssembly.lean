@@ -27,9 +27,9 @@ variable {X : Type u} {E I : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
     [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
 
-private local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+private local instance msgaSubBilinAddCommGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
-private local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E) : AddCommGroup C.ker :=
+private local instance msgaKerAddCommGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E) : AddCommGroup C.ker :=
   Module.addCommMonoidToAddCommGroup ℝ
 
 /-- The quadratic reading used to choose the definite plane is exactly
@@ -52,8 +52,7 @@ theorem material_full_schur_onto
   have ht := (materialKernelRieszPencil_normal W C ⊤ x).mpr h
   intro z
   obtain ⟨v,hv⟩ := ht z
-  refine ⟨(v : X), ?_⟩
-  simpa only [ContinuousLinearMap.comp_apply, Submodule.coe_subtypeL', Submodule.coe_subtype] using hv
+  exact ⟨(v : X), hv⟩
 
 /-- The normal derivative on an injective frame gives the normal on
 its actual range. This keeps the allowed plane attached to that frame. -/
