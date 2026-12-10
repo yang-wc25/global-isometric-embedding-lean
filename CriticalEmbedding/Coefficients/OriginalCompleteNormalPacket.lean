@@ -16,7 +16,124 @@ set_option maxHeartbeats 1400000
 set_option synthInstance.maxHeartbeats 100000
 set_option backward.isDefEq.respectTransparency false
 
+namespace CriticalEmbedding.Coefficients.NativeStress.PacketColumns
+open Set Function Filter Manifold GlobalEmbedding.Paper GlobalEmbedding.NormalPolar
+open Installation Installation.FiniteInstallationFamily Installation.TerminalMetricBudget
+open Installation.TerminalMetricBudget.InstalledPacket Installation.TerminalShapeBudget
+open Installation.PolarGap Installation.NativeAccelerationJets Installation.NativeCircleJets
+open ThirdBatch07.TerminalMixedGram CriticalEmbedding.NewBatch09 CriticalEmbedding.Reference
+open Convergence Convergence.Smoothing Installation.DonorGramJets
+open scoped ContDiff InnerProductSpace BigOperators Classical Topology
+
+local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
+local notation "Width" => FiniteInstallationFamily.Scale
+
+local instance {p : ℕ} (S : Submodule ℝ (Eu p)) : CompleteSpace S :=
+  FiniteDimensional.complete ℝ S
+
+section Splitting
+
+variable {n d m k : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M]
+  [IsManifold 𝓘(ℝ,Eu n) ∞ M]
+local notation "IM" => 𝓘(ℝ,Eu n)
+
+/-- The graph polar gives both parts of the initial normal in one map.
+The target is the normal of the actual graph, before the first corrugation. -/
+def terminalGraphSeed (P u : M → Eu d) (b : M → Eu (m+1)) (δ : ℝ)
+    (hu : ContMDiff IM 𝓘(ℝ,Eu d) ∞ u) (hb : ContMDiff IM 𝓘(ℝ,Eu (m+1)) ∞ b)
+    (hi : ∀ x, Injective (mfderiv IM 𝓘(ℝ,Eu d) u x))
+    (door : ProjectionDoor (n:=n) P u) (x : M) :
+    WithLp 2 (Eu (m+1) × normalSpace (I:=IM) P x) →ₗᵢ[ℝ]
+      normalSpace (I:=IM) (Reference.referenceGraph u b δ) x :=
+  let L := graphSplitReader (actualGraphSlope u b δ hi x) (horizontalPolarReader P u door x)
+  let into := L.toLinearMap.codRestrict (normalSpace (I:=IM) (Reference.referenceGraph u b δ) x)
+    (fun z => by
+      rw [actualGraphNormal_eq u b δ hu hb hi x]
+      exact graphSplitReader_mem _ _ z)
+  into.isometryOfInner (fun z t => L.inner_map_map z t)
+
+/-- This reader uses the last state of the very recursion for which the
+adjacent normal projection doors were bought. -/
+def realizedTerminalSplit (data : Recipe M m k) (P u : M → Eu d) (b : M → Eu (m+1)) (δ : ℝ)
+    (hu : ContMDiff IM 𝓘(ℝ,Eu d) ∞ u) (hb : ContMDiff IM 𝓘(ℝ,Eu (m+1)) ∞ b)
+    (hi : ∀ x, Injective (mfderiv IM 𝓘(ℝ,Eu d) u x))
+    (door : ProjectionDoor (n:=n) P u) (weak : Fin k → M → Eu d)
+    (hw : ∀ i x, data.weight i x ≠ 0 → weak i x ∈ normalSpace (I:=IM) P x)
+    (weight : ∀ i x, |data.weight i x|≤1)
+    (unit : ∀ i x, data.weight i x ≠ 0 → inner ℝ (weak i x) (weak i x)=1)
+    (r : Fin m → Width) (μ : Fin m → ℝ) (rp : Width) (up : ℝ)
+    (doors : let cols := actualGraphColumns data P u b δ hi door weak hw
+      let st := realize (n:=n) data cols (Reference.referenceGraph u b δ) r μ rp up
+      ∀ j ≤ m, ProjectionDoor (n:=n) (st j).F (st (j+1)).F) (x : M) :
+    WithLp 2 (Eu (m+1) × normalSpace (I:=IM) P x) →ₗᵢ[ℝ] Eu (d+(m+1)) :=
+  let cols := actualGraphColumns data P u b δ hi door weak hw
+  let valid := actualGraphColumns_valid data P u b δ hu hb hi door weak hw weight unit
+  let carry := realize_carries data cols (Reference.referenceGraph u b δ) r μ rp up valid doors (m+1)
+  (carry.normalIsometry x).comp (terminalGraphSeed P u b δ hu hb hi door x)
+
+/-- Evaluation on a vertical vector and a horizontal normal uses one
+post-pulse operator on the sum of the two true graph vectors. -/
+theorem realizedTerminalSplit_apply (data : Recipe M m k) (P u : M → Eu d) (b : M → Eu (m+1)) (δ : ℝ)
+    (hu : ContMDiff IM 𝓘(ℝ,Eu d) ∞ u) (hb : ContMDiff IM 𝓘(ℝ,Eu (m+1)) ∞ b)
+    (hi : ∀ x, Injective (mfderiv IM 𝓘(ℝ,Eu d) u x))
+    (door : ProjectionDoor (n:=n) P u) (weak : Fin k → M → Eu d)
+    (hw : ∀ i x, data.weight i x ≠ 0 → weak i x ∈ normalSpace (I:=IM) P x)
+    (weight : ∀ i x, |data.weight i x|≤1)
+    (unit : ∀ i x, data.weight i x ≠ 0 → inner ℝ (weak i x) (weak i x)=1)
+    (r : Fin m → Width) (μ : Fin m → ℝ) (rp : Width) (up : ℝ)
+    (doors : let cols := actualGraphColumns data P u b δ hi door weak hw
+      let st := realize (n:=n) data cols (Reference.referenceGraph u b δ) r μ rp up
+      ∀ j ≤ m, ProjectionDoor (n:=n) (st j).F (st (j+1)).F)
+    (x : M) (a : Eu (m+1)) (v : normalSpace (I:=IM) P x) :
+    let cols := actualGraphColumns data P u b δ hi door weak hw
+    let st := realize (n:=n) data cols (Reference.referenceGraph u b δ) r μ rp up
+    realizedTerminalSplit data P u b δ hu hb hi door weak hw weight unit r μ rp up doors x
+      (WithLp.toLp 2 (a,v)) =
+      (st (m+1)).G x (graphVerticalReader (actualGraphSlope u b δ hi x) a +
+        graphHorizontalReader (m+1) (horizontalPolarReader P u door x) v) := rfl
+
+end Splitting
+
+section Readers
+
+variable {q N : ℕ} {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+
+def terminalWeakInclusion : W →ₗᵢ[ℝ] WithLp 2 (Eu q × W) :=
+  let L := ((WithLp.linearEquiv 2 ℝ (Eu q × W)).symm.toLinearMap).comp (LinearMap.inr ℝ (Eu q) W)
+  L.isometryOfInner (by
+    intro v w
+    change inner ℝ (WithLp.toLp 2 ((0:Eu q),v)) (WithLp.toLp 2 ((0:Eu q),w)) = _
+    rw [WithLp.prod_inner_apply]
+    simp)
+
+def terminalWeakReader (L : WithLp 2 (Eu q × W) →ₗᵢ[ℝ] Eu N) : W →ₗᵢ[ℝ] Eu N :=
+  L.comp terminalWeakInclusion
+
+def terminalNamedAxis (L : WithLp 2 (Eu q × W) →ₗᵢ[ℝ] Eu N) (i : Fin q) : Eu N :=
+  L (WithLp.toLp 2 ((EuclideanSpace.basisFun (Fin q) ℝ) i,(0:W)))
+
+theorem terminalWeak_named (L : WithLp 2 (Eu q × W) →ₗᵢ[ℝ] Eu N) (v : W) (i : Fin q) :
+    inner ℝ (terminalWeakReader L v) (terminalNamedAxis L i) = 0 := by
+  change inner ℝ (L (WithLp.toLp 2 ((0:Eu q),v)))
+    (L (WithLp.toLp 2 ((EuclideanSpace.basisFun (Fin q) ℝ) i,(0:W)))) = 0
+  rw [L.inner_map_map,WithLp.prod_inner_apply]
+  simp
+
+theorem terminalNamedAxis_inner (L : WithLp 2 (Eu q × W) →ₗᵢ[ℝ] Eu N) (i j : Fin q) :
+    inner ℝ (terminalNamedAxis L i) (terminalNamedAxis L j) = if i=j then 1 else 0 := by
+  rw [terminalNamedAxis,terminalNamedAxis,L.inner_map_map,WithLp.prod_inner_apply]
+  simpa using orthonormal_iff_ite.mp (EuclideanSpace.basisFun (Fin q) ℝ).orthonormal i j
+
+end Readers
+
+def terminalOptionSlot {m : ℕ} : Option (Fin m) → Fin (m+1)
+  | none => Fin.last m
+  | some a => a.castSucc
+
+end CriticalEmbedding.Coefficients.NativeStress.PacketColumns
+
 namespace CriticalEmbedding.Coefficients.NativeStress
+open PacketColumns
 
 open Bundle Manifold Set Function Matrix Module Filter MeasureTheory GlobalEmbedding.Paper
 open FlagStarRows Continuation Incidence Incidence.OldRows Incidence.FundedInventory Incidence.FundedGraph
@@ -240,6 +357,260 @@ theorem exists_inner_complete_frame {q : ℕ} (names : Fin q ≃ Fin «D».befor
     (fun x => c.symm (c (B x))) patch at hB
   refine ⟨op,hx,basis,B,?_,fun _ _ => rfl,S,same,fun x j => last x j⟩
   simpa only [ContinuousLinearEquiv.symm_apply_apply] using hB
+
+variable (radii : Fin «D».beforePulse → FiniteInstallationFamily.Scale) (slopes : Fin «D».beforePulse → ℝ) (rp : FiniteInstallationFamily.Scale) (up : ℝ)
+local notation "states" => realize (n := n) data₁ graphCols graph₀ radii slopes rp up
+variable (gap : ∀ j ≤ «D».beforePulse,
+  let recipe := data₁
+  let columns := actualGraphColumns recipe f u height h₀ hi door weak hw
+  let history := realize (n := n) recipe columns (Reference.referenceGraph u height h₀) radii slopes rp up
+  ProjectionDoor (n := n) (history j).F (history (j+1)).F)
+local notation "endState" => states («D».beforePulse+1)
+local notation "endCarry" => realize_carries data₁ graphCols graph₀ radii slopes rp up graphValid gap («D».beforePulse+1)
+local notation "prior" => states «D».beforePulse
+local notation "pulse₁" => incomingPulseMark data₁ graphCols graph₀ prior graphValid
+  (realize_carries data₁ graphCols graph₀ radii slopes rp up graphValid gap «D».beforePulse) rp
+local notation "splitAt" => realizedTerminalSplit data₁ f u height h₀ hu hh hi door weak hw hw₁ hunit radii slopes rp up gap
+local notation "fraction" => fun i : Fin «D».beforePulse => donorFraction σ target₀ (Fin.castSucc i)
+
+/-- The output label of a registered ordinary or pulse axis, in a
+full output ordering which also enumerates the horizontal complement. -/
+def completePaidLabel {q m : ℕ} {R : Type*} (names : Fin q ≃ Fin m ⊕ (Unit ⊕ R)) :
+    Option (Fin m) → Fin q
+  | some i => names.symm (.inl i)
+  | none => recipePulseIndex names
+
+variable {q : ℕ} (names : Fin q ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)))
+  (S : ∀ x, CriticalEmbedding.E q →ₗᵢ[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n))
+    (Reference.referenceGraph u height h₀) x)
+  (basis : ∀ x, CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)
+  (same : let recipe := data₁
+    let columns := actualGraphColumns recipe f u height h₀ hi door weak hw
+    recipeInitialColumns names (Reference.referenceGraph u height h₀) S columns.weak = columns)
+  (horizontal : ∀ x (j : Fin ((2*n-1)-n)),
+    let recipe := data₁
+    (S x ((EuclideanSpace.basisFun (Fin q) ℝ) (names.symm (.inr (.inr j))))).val =
+      graphSplitReader (actualGraphSlope u height h₀ hi x) (horizontalPolarReader f u door x)
+        (WithLp.toLp 2 ((0 : CriticalEmbedding.E («D».beforePulse+1)),
+          basis x (EuclideanSpace.basisFun Rest ℝ j))))
+
+local notation "carried" => recipeCarriedAxes graph₀ S endState endCarry
+local notation "pulseVector" => fun x => pulseK data₁ graphCols prior (x,(rp:ℝ)⁻¹*Recipe.pulsePhase data₁ x)
+local notation "fullFrame" inv:max point:max => recipeTerminalFrame names data₁ fraction inv point
+  (fun y => carried (inv (point y))) pulseVector
+
+include same horizontal in
+/-- Every column in the transported full seed equals the corresponding
+column of the graph's orthogonal terminal splitting. Horizontal
+columns follow exactly the same sequence of projection doors. -/
+theorem completeSeed_carried_columns (x : M) :
+    (∀ h : Option (Fin «D».beforePulse), carried x ((EuclideanSpace.basisFun (Fin q) ℝ) (completePaidLabel names h)) =
+      terminalNamedAxis (splitAt x) (terminalOptionSlot h)) ∧
+    ∀ j : Rest, carried x ((EuclideanSpace.basisFun (Fin q) ℝ) (names.symm (.inr (.inr j)))) =
+      terminalWeakReader (splitAt x) (basis x ((EuclideanSpace.basisFun Rest ℝ) j)) := by
+  constructor
+  · intro h
+    rw [terminalNamedAxis,realizedTerminalSplit_apply,map_zero,add_zero,graphVerticalReader_basis]
+    cases h with
+    | none =>
+      have h := recipeCarriedAxes_pulse names graph₀ S (graphCols).weak endState endCarry x
+      rw [same] at h
+      exact h
+    | some j =>
+      have h := recipeCarriedAxes_measured names graph₀ S (graphCols).weak endState endCarry j x
+      rw [same] at h
+      exact h
+  · intro j
+    change _ = (splitAt x) (WithLp.toLp 2 ((0 : CriticalEmbedding.E («D».beforePulse+1)),
+      basis x (EuclideanSpace.basisFun Rest ℝ j)))
+    rw [realizedTerminalSplit_apply,map_zero,zero_add]
+    have h := horizontal x j
+    dsimp only at h
+    rw [graphSplitReader_parts,map_zero,zero_add] at h
+    exact congrArg ((endState).G x) h
+
+/-- Compute the realization using any proof that the columns of the
+complete seed equal the applied columns. Both sides contain the same
+initial seed, pre-pulse state and post-pulse transport. -/
+theorem realizedRecipeFrame_withColumns {m k n p q : ℕ} {X R : Type*}
+    [TopologicalSpace X] [ChartedSpace (CriticalEmbedding.E n) X] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ X]
+    (names : Fin q ≃ Fin m ⊕ (Unit ⊕ R)) (base : Recipe X m k) (χ : Fin m → X → ℝ) (C : ℝ)
+    (F : X → CriticalEmbedding.E p)
+    (S : ∀ x, CriticalEmbedding.E q →ₗᵢ[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) F x)
+    (weak : Fin k → X → CriticalEmbedding.E p) (cols : InitialColumns X p m k)
+    (same : recipeInitialColumns names F S weak=cols)
+    (r : Fin m → FiniteInstallationFamily.Scale) (μ : Fin m → ℝ) (rp : FiniteInstallationFamily.Scale) (up : ℝ) (inv : CriticalEmbedding.E n → X)
+    (point : CriticalEmbedding.E n → CriticalEmbedding.E n) :
+    let data := strengthRecipe base χ C
+    let st := realize (n := n) data cols F r μ rp up
+    ∀ (valid : cols.Valid (n := n) data F)
+      (gap : ∀ j ≤ m, ProjectionDoor (n := n) (st j).F (st (j+1)).F),
+      realizedRecipeFrame names base χ C F S weak r μ rp up inv point
+        (by rw [same]; exact valid) (by rw [same]; exact gap) =
+      recipeTerminalFrame names data χ inv point
+        (fun y => recipeCarriedAxes F S (st (m+1)) (realize_carries data cols F r μ rp up valid gap (m+1))
+          (inv (point y))) (fun x => pulseK data cols (st m) (x,(rp:ℝ)⁻¹*data.pulsePhase x)) := by
+  subst cols
+  intro data st valid gap
+  rfl
+
+private theorem fullFrame_paid_coefficients (inv : Model → M) (point : Model → Model) (y : Model)
+    (hs : 1 ≤ strength) (rangeσ : ∀ j, Set.range (σ j) ⊆ Icc 0 1) (h : Option (Fin «D».beforePulse)) :
+    let F := fullFrame inv point
+    let i := completePaidLabel names h
+    let j := terminalOptionSlot h
+    let x := inv (point y)
+    F.phase i = (fun u => solvedScalarFamily layout₀ ds base₀ ε u j) ∘ inv ∧
+      F.gain strength i y = paidSlotGain «D» σ strength j x ∧
+      F.gain strength i y*F.modelWeight strength i y = pulseDiagonal (Fin.last «D».beforePulse) (pulse₁ x).val j := by
+  intro F i j x
+  cases h with
+  | none =>
+    have form := recipeTerminalFrame_pulse names data₁ fraction strength inv point
+      (fun y => carried (inv (point y))) pulseVector y
+    have gain : F.gain strength i y=1 := by
+      change F.gain strength (recipePulseIndex names) y = 1
+      simp [F,OldFrame.gain,recipeTerminalFrame,recipeKind,recipePulseIndex]
+    refine ⟨form.2.1,?_,?_⟩
+    · simpa only [terminalOptionSlot,paidSlotGain,if_pos rfl] using gain
+    · change F.gain strength (recipePulseIndex names) y*F.modelWeight strength (recipePulseIndex names) y = _
+      change F.gain strength (recipePulseIndex names) y = 1 at gain
+      rw [gain,form.2.2]
+      change 1 * (1 * ‖pulseVector x‖) = pulseDiagonal (Fin.last «D».beforePulse) (pulse₁ x).val (Fin.last «D».beforePulse)
+      simp only [one_mul,pulseDiagonal,if_pos rfl]
+      <;> rfl
+  | some a =>
+    have form := recipeTerminalFrame_ordinary names
+      (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) fraction strength inv point
+      (fun y => carried (inv (point y))) pulseVector a y
+    have fresh : a.castSucc ≠ Fin.last «D».beforePulse := Fin.castSucc_ne_last a
+    have gain : F.gain strength i y = physicalLeftMultiplier σ target₀ strength a.castSucc x := by
+      change (fullFrame inv point).gain strength (names.symm (.inl a)) y = _
+      simp [OldFrame.gain,recipeTerminalFrame,recipeKind,physicalLeftMultiplier,x]
+    refine ⟨form.2.1,?_,?_⟩
+    · simpa only [terminalOptionSlot,paidSlotGain,if_neg fresh] using gain
+    · have nz := (physicalLeftMultiplier_pos σ rangeσ target₀ (by linarith : 0<strength) a.castSucc x).ne'
+      change F.gain strength (names.symm (.inl a)) y*F.modelWeight strength (names.symm (.inl a)) y = _
+      change F.gain strength (names.symm (.inl a)) y = physicalLeftMultiplier σ target₀ strength a.castSucc x at gain
+      rw [gain,form.2.2]
+      change physicalLeftMultiplier σ target₀ strength a.castSucc x * (physicalLeftMultiplier σ target₀ strength a.castSucc x)⁻¹ =
+        pulseDiagonal (Fin.last «D».beforePulse) (pulse₁ x).val a.castSucc
+      rw [mul_inv_cancel₀ nz,pulseDiagonal,if_neg fresh]
+
+private theorem fullFrame_horizontal_coefficients (inv : Model → M) (point : Model → Model) (y : Model) (j : Rest) :
+    let F := fullFrame inv point
+    let i := names.symm (.inr (.inr j))
+    F.gain strength i y = 1 ∧ F.modelWeight strength i y = 0 := by
+  intro F i
+  have row := recipeTerminalFrame_spare names data₁ fraction strength inv point
+    (fun y => carried (inv (point y))) pulseVector j y
+  exact ⟨by simp [OldFrame.gain,F,i,recipeTerminalFrame,recipeKind],row.2⟩
+
+variable (ord : Fin «D».beforePulse → ℝ) (pulseRatio terminalRatio : ℝ)
+local notation "debit" => nativeSlowDebit «D» raw z m ρ sf θ d ds ε δ C code ord pulseRatio terminalRatio
+  (Recipe.amplitude data₁) (Recipe.pulseAmplitude data₁) (fun x =>
+    PulseCompanion.energy (2*Real.pi) (fun t => pulseK data₁ graphCols (start graph₀) (x,t)))
+
+private theorem split_weak_read {k N : ℕ} {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+    (L : WithLp 2 (CriticalEmbedding.E k × W) →ₗᵢ[ℝ] CriticalEmbedding.E N)
+    (A : CriticalEmbedding.E N) (w v : W) (diag g : Fin k → ℝ)
+    (h : A + ∑ i, diag i • terminalNamedAxis L i =
+      terminalWeakReader L w + ∑ i, g i • terminalNamedAxis L i) :
+    inner ℝ (terminalWeakReader L v) A = inner ℝ v w := by
+  classical
+  have vanish (s : Fin k → ℝ) :
+      inner ℝ (terminalWeakReader L v) (∑ i, s i • terminalNamedAxis L i) = 0 := by
+    simp only [inner_sum,real_inner_smul_right,terminalWeak_named,mul_zero,Finset.sum_const_zero]
+  have z := congrArg (inner ℝ (terminalWeakReader L v)) h
+  simpa only [inner_add_right,vanish,add_zero,(terminalWeakReader L).inner_map_map] using z
+
+include seed same horizontal in
+/-- The exact old-frame model and reader on a decomposition in the
+actual post-pulse splitting. This identity applies to every choice
+of the terminal Fourier columns in the same normal fibre. -/
+theorem completeFrame_reader_of_decomposition (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hsolved : ContMDiff IM 𝓘(ℝ,Rows → ℝ) ∞ (solvedScalarFamily layout₀ ds base₀ ε))
+    (hs : 1≤strength) (rangeσ : ∀ j, Set.range (σ j) ⊆ Icc 0 1)
+    (marked : ∀ j, tsupport (d j) ⊆ interior {x | σ j x=1})
+    (c : M) (center : Model) (s : FiniteInstallationFamily.Scale) (y v w : Model)
+    (hy : center+(s:ℝ) • y ∈ (extChartAt IM c).target)
+    (acc : Target) (residual : Nrm ((extChartAt IM c).symm (center+(s:ℝ) • y))) :
+    let inv := (extChartAt IM c).symm
+    let point := fun b : Model => center+(s:ℝ) • b
+    let r := point y
+    let x := inv r
+    let hx : x ∈ (extChartAt IM c).source := (extChartAt IM c).map_target hy
+    let tangent := (chart_tangent_equiv hx).choose.symm
+    let Q := stressProductProbe (I := IM) x (tangent v) (tangent w)
+    let mark : PaidMark n M (materialPulseLower 4) (materialPulseUpper 4) := (x,angles₀ s x,pulse₁ x)
+    let Γ := nativeCoupledGammaRows «D» raw z m ρ θ d ds δ C code ε mark
+    let solved (i : Rows) (b : M) := solvedScalarFamily layout₀ ds base₀ ε b i
+    let diag (i : Rows) := pulseDiagonal (Fin.last «D».beforePulse) (pulse₁ x).val i *
+      originalSquare (I := IM) x (mvfderiv IM (solved i) x) Q
+    let L := splitAt x
+    let F := fullFrame inv point
+    let measured := F.model strength point y v w + F.reader strength y acc
+    acc + ∑ i,diag i • terminalNamedAxis L i =
+      terminalWeakReader L residual + ∑ i,Γ i (tangent v) (tangent w) • terminalNamedAxis L i →
+    (∀ h : Option (Fin «D».beforePulse),measured (completePaidLabel names h)=
+      Γ (terminalOptionSlot h) (tangent v) (tangent w)) ∧
+      ∀ j : Rest,measured (names.symm (.inr (.inr j)))=
+        inner ℝ (basis x ((EuclideanSpace.basisFun Rest ℝ) j)) residual := by
+  classical
+  intro inv point r x hx tangent Q mark Γ solved diag L F measured decomp
+  let place := terminalWeakReader L
+  let axis (i : Rows) := terminalNamedAxis L i
+  let g (i : Rows) := Γ i (tangent v) (tangent w)
+  have axes := completeSeed_carried_columns («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (θ := θ)
+    (ds := ds) (ε := ε) (σ := σ) (strength := strength) (weight := weight)
+    (u := u) (height := height) (h₀ := h₀) (hu := hu) (hh := hh) (hi := hi) (door := door)
+    (weak := weak) (hw := hw) (hw₁ := hw₁) (hunit := hunit) (radii := radii) (slopes := slopes)
+    (rp := rp) (up := up) (gap := gap) (names := names) (S := S) (basis := basis) same horizontal x
+  have fixed (j : Rows) : paidSlotGain «D» σ strength j x * (g j-diag j) = g j-diag j := by
+    have swap := native_original_products «D» raw hf z m ρ θ d ds δ C code ε mark (tangent v) (tangent w) j
+    change _ * (Γ j (tangent v) (tangent w) - diag j) = Γ j (tangent v) (tangent w) - diag j
+    rw [← swap]
+    exact inner_gain_master «D» raw z seed m ρ θ d ds ε δ C code σ marked strength s x pulse₁ 0 j Q
+  constructor
+  · intro h
+    let i := completePaidLabel names h
+    let j := terminalOptionSlot h
+    have coeff := fullFrame_paid_coefficients («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (θ := θ)
+      (ds := ds) (ε := ε) (σ := σ) (strength := strength) (weight := weight) (u := u) (height := height)
+      (h₀ := h₀) (hu := hu) (hh := hh) (hi := hi) (door := door) (weak := weak) (hw := hw)
+      (hw₁ := hw₁) (hunit := hunit) (radii := radii) (slopes := slopes) (rp := rp) (up := up)
+      (gap := gap) (names := names) (S := S) inv point y hs rangeσ h
+    have smooth : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (solved j) :=
+      (ContinuousLinearMap.proj j : (Rows → ℝ) →L[ℝ] ℝ).contMDiff.comp hsolved
+    have deriv (b : Model) : fderiv ℝ (F.phase i) r b = mvfderiv IM (solved j) x (tangent b) := by
+      rw [coeff.1]
+      exact paid_phase_read c r hy (solved j) smooth b
+    have model : (F.model strength point y v w) i = diag j := by
+      rw [oldFrame_model_coordinate,coeff.2.2]
+      change _ * (fderiv ℝ (F.phase i) r v * fderiv ℝ (F.phase i) r w) = diag j
+      rw [deriv,deriv]
+      exact (congrArg (_ * ·) (originalSquare_product x (mvfderiv IM (solved j) x) (tangent v) (tangent w))).symm
+    have read : (F.reader strength y acc) i = paidSlotGain «D» σ strength j x * inner ℝ (axis j) acc := by
+      rw [oldFrame_reader_coordinate,coeff.2.1]
+      exact congrArg (fun v : Target => paidSlotGain «D» σ strength j x * inner ℝ v acc) (axes.1 h)
+    change (F.model strength point y v w) i + (F.reader strength y acc) i = g j
+    rw [model,read]
+    exact read_packet_slot (fun j => axis j) acc (place residual) diag g
+      (fun j => paidSlotGain «D» σ strength j x) (terminalNamedAxis_inner L)
+      (fun j => (real_inner_comm _ _).trans (terminalWeak_named L residual j)) decomp fixed j
+  · intro j
+    let i := names.symm (.inr (.inr j))
+    let ξ := basis x ((EuclideanSpace.basisFun Rest ℝ) j)
+    have coeff := fullFrame_horizontal_coefficients («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ)
+      (θ := θ) (ds := ds) (ε := ε) (σ := σ) (strength := strength) (weight := weight) (u := u)
+      (height := height) (h₀ := h₀) (hu := hu) (hh := hh) (hi := hi) (door := door) (weak := weak)
+      (hw := hw) (hw₁ := hw₁) (hunit := hunit) (radii := radii) (slopes := slopes) (rp := rp)
+      (up := up) (gap := gap) (names := names) (S := S) inv point y j
+    change (F.model strength point y v w) i+(F.reader strength y acc) i = inner ℝ ξ residual
+    rw [oldFrame_model_coordinate,coeff.2,mul_zero,zero_mul,zero_add,oldFrame_reader_coordinate,coeff.1,one_mul]
+    change inner ℝ (carried x ((EuclideanSpace.basisFun (Fin q) ℝ) i)) acc = inner ℝ ξ residual
+    rw [axes.2 j]
+    exact split_weak_read L acc residual ξ diag g decomp
 
 /-- Assemble the original paid operator and all weak tests into the
 chosen full ordering. This is a linear map on original stresses. -/
