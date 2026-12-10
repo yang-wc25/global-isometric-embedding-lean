@@ -107,8 +107,8 @@ open MeasureTheory
 local notation "Time" ord:arg y:arg =>
   ((Prod.fst (y : UnitSlow),Subtype.val (sprayPulse lo hi ord (Prod.snd (y : UnitSlow)))) : M×ℝ)
 local notation "Coeffs" B:arg ord:arg => (fun (i : Label) (y : UnitSlow) => energyColumnOperator (B (Time ord y) (ℓ i)))
-local notation "Rads" radius:arg ord:arg => (fun (i : Label) (y : UnitSlow) => radius (ℓ i) (Time ord y))
-local notation "Ωat" B:arg radius:arg ord:arg => referenceNormalSprayGlobalFamily (I := IM) f (Prod.fst : UnitSlow → M)
+local notation:max "Rads" radius:arg ord:arg => (fun (i : Label) (y : UnitSlow) => radius (ℓ i) (Time ord y))
+local notation:max "Ωat" B:arg radius:arg ord:arg => referenceNormalSprayGlobalFamily (I := IM) f (Prod.fst : UnitSlow → M)
   (Rads radius ord) (fun _ _ => (1:ℝ)) (Coeffs B ord)
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
 local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
@@ -215,7 +215,7 @@ theorem material_signed_kernel (ord : lo≤hi) (radius : OldLine n → M×ℝ �
   have same (w : (Held ord v).ker) : T w = MC radius B q (sprayMark ord v) (castHeld ord v w) := by
     rw [show T w=∑ i : Label,row v i w.val • A v.1 i (phaseZero i (angleRow z v i)) from
       Stress.Phase1.compression_apply _ _ _ _ _ _ _ _]
-    have h := spray_compression_eq «D» raw z m ρ sf θ d ds ε δ C code ord v _ (norm q v.1) w
+    have h := spray_compression_eq «D» raw z m ρ sf θ d ds ε δ C code ord v (Ωat B radius ord q v.1) (norm q v.1) w
     simpa only [ContinuousLinearMap.sum_apply,ContinuousLinearMap.smulRight_apply,
       ContinuousLinearMap.comp_apply,Submodule.subtypeL_apply] using h
   ext w
@@ -283,7 +283,7 @@ theorem moving_atlas_of_elected_field (ord : lo≤hi) (hn : 2≤n)
     rwa [eq,LinearMap.range_comp,Submodule.finrank_map_subtype_eq] at old
   have hC (v : UnitMark) : Surjective (∑ i : Label,((Row v i).comp (Held ord v).ker.subtypeL).smulRight
       ((A i v.1).codRestrict (Nrm v.1.1) (hN v.1 i) (sprayTwoReads z v i 0))) := by
-    apply (spray_compression_surjective_iff «D» raw z m ρ sf θ d ds ε δ C code ord v _ _).mpr
+    apply (spray_compression_surjective_iff «D» raw z m ρ sf θ d ds ε δ C code ord v (fun i => A i v.1) (hN v.1)).mpr
     have old : (fun l => columnCoordinates (A ((sprayLabel n).symm l) v.1))=B (Time ord v.1) := by
       funext l
       simp only [A,Equiv.apply_symm_apply,coordinates_operator]
@@ -341,7 +341,7 @@ theorem moving_atlas_of_elected_field (ord : lo≤hi) (hn : 2≤n)
       have lower : 3≤Module.finrank ℝ L.range := rankAt i
       change 3≤Module.finrank ℝ ((Nrm v.1.1).subtype.comp L).range
       rwa [LinearMap.range_comp,Submodule.finrank_map_subtype_eq]
-    · apply (spray_compression_surjective_iff «D» raw z m ρ sf θ d ds ε δ C code ord v _ (allNormal q v.1)).mp
+    · apply (spray_compression_surjective_iff «D» raw z m ρ sf θ d ds ε δ C code ord v (Ωat B radius ord q v.1) (allNormal q v.1)).mp
       intro y
       obtain ⟨w,hw⟩ := onto y
       refine ⟨w,?_⟩
