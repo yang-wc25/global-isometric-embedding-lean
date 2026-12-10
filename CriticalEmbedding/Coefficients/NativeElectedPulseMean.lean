@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeElectedSliceRegularity
 import CriticalEmbedding.Coefficients.NativeElectedDebitAmplitude
 import CriticalEmbedding.Coefficients.OriginalPulsePacketElection
 
@@ -64,12 +65,6 @@ local notation "Pulse" => Icc (0 : ℝ) 1
 local notation "Raw" => (Fin (4*n) → FourEnergy →L[ℝ] Amb)
 local notation "lo₄" => materialPulseLower 4
 local notation "hi₄" => materialPulseUpper 4
-
-/-- The normalized slab coordinate of the physical incoming acceleration.
-The formula uses the same two strict bounds for all histories. -/
-def physicalPulseCoordinate {u v : ℝ} (width : u<v) (p : Icc u v) : Pulse :=
-  ⟨(p.val-u)/(v-u),div_nonneg (sub_nonneg.mpr p.property.1) (sub_nonneg.mpr width.le),
-    (div_le_one (sub_pos.mpr width)).mpr (sub_le_sub_right p.property.2 _)⟩
 
 @[simp] theorem sprayPulse_physicalPulseCoordinate {u v : ℝ} (width : u<v) (p : Icc u v) :
     sprayPulse u v width.le (physicalPulseCoordinate width p)=p := by
@@ -226,5 +221,63 @@ end ActualGraph
 
 #print axioms exists_reference_pulse_debit_prices
 #print axioms actualGraph_electedPulseMean
+
+section SmoothElectedSlices
+
+open CategoryTheory
+open scoped Manifold
+
+local notation "UnitSlow" => M × Pulse
+local notation "UnitMark" => UnitSlow × Angles
+local notation "Label" => Fin (4*n)
+
+attribute [local instance] NewBatch05.realAngleChartedSpace
+private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
+  freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
+
+local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
+
+local notation "ℓ" => sprayLabel n
+local notation "Time" ord:arg y:arg => ((Prod.fst (y : UnitSlow),Subtype.val (sprayPulse lo hi ord (Prod.snd y))) : M×ℝ)
+local notation "Coeffs" B:arg ord:arg => (fun (i : Label) (y : UnitSlow) => energyColumnOperator (B (Time ord y) (ℓ i)))
+local notation "Rads" radius:arg ord:arg => (fun (i : Label) (y : UnitSlow) => radius (ℓ i) (Time ord y))
+local notation "Ωat" B:arg radius:arg ord:arg => referenceNormalSprayGlobalFamily (I := IM) f (Prod.fst : UnitSlow → M)
+  (Rads radius ord) (fun _ _ => (1:ℝ)) (Coeffs B ord)
+
+variable (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
+variable (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+
+local notation "IUnit" => ModelWithCorners.prod IM (𝓡∂ 1)
+local notation "Col" => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code ord radius B spray
+
+/-- Evaluate the smooth global sphere spray at one fixed parameter and
+an arbitrary smooth marked time. The vectors are the actual elected
+columns, after forgetting the normal-subtype wrapper at each point. -/
+theorem elected_slice_evaluation_smooth (q : Raw) (τ : M → Pulse)
+    (hτ : ContMDiff IM (𝓡∂ 1) ∞ τ) (i : OldLine n) (v : FourEnergy) :
+    ContMDiff IM 𝓘(ℝ,Amb) ∞ (fun x => ((Col q τ i x v : Nrm x) : Amb)) := by
+  let Ω := Ωat B radius ord
+  have joint : ContMDiff (𝓘(ℝ,Raw).prod IUnit) 𝓘(ℝ,Raw) ∞
+      (fun t : Raw × UnitSlow => Ω t.1 t.2) := spray.choose_spec.1
+  have arg : ContMDiff IM (𝓘(ℝ,Raw).prod IUnit) ∞ (fun x : M => (q,(x,τ x))) :=
+    contMDiff_const.prodMk (contMDiff_id.prodMk hτ)
+  have field := contMDiff_pi_module_iff.mp (joint.comp arg) ((sprayLabel n).symm i)
+  exact field.clm_apply (show ContMDiff IM 𝓘(ℝ,FourEnergy) ∞ (fun _ : M => v) from contMDiff_const)
+
+local notation "Table" => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord radius B spray
+open Installation.FiniteInstallationFamily
+
+/-- Smoothness of all four true unmasked Fourier vectors as ambient
+sections, with the same amplitude normalization as the physical table. -/
+theorem elected_slice_harmonics_smooth (q : Raw) (τ : M → Pulse)
+    (hτ : ContMDiff IM (𝓡∂ 1) ∞ τ) (i : OldLine n) (a : Fin 2) :
+    ContMDiff IM 𝓘(ℝ,Amb) ∞ (fun x => (((Table q τ).cosAccel i x a : Nrm x) : Amb)) ∧
+    ContMDiff IM 𝓘(ℝ,Amb) ∞ (fun x => (((Table q τ).sinAccel i x a : Nrm x) : Amb)) := by
+  have atVec := elected_slice_evaluation_smooth «D» raw z m ρ sf θ d ds ε δ C code ord radius B spray q τ hτ i
+  exact ⟨contMDiff_const.smul (atVec (EuclideanSpace.single (![0,2] a) 1)),
+    contMDiff_const.smul (atVec (EuclideanSpace.single (![1,3] a) 1))⟩
+
+#print axioms elected_slice_harmonics_smooth
+end SmoothElectedSlices
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
