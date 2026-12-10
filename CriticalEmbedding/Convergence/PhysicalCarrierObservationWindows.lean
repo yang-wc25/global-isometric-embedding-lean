@@ -67,7 +67,9 @@ theorem physicalGridMaskExtension_tsupport : tsupport extmask = K := by
   filter_upwards [dead,value,(e).open_source.mem_nhds src] with z zero eq hit
   change extmask (e z) = 0 at zero
   change extmask (e z) = mask ((e).symm (e z)) at eq
-  simpa only [(e).left_inv hit] using eq.symm.trans zero
+  change mask z = 0
+  rw [(e).left_inv hit] at eq
+  exact eq.symm.trans zero
 
 /-- Every order of the source germ agrees with the actual manifold
 mask in the native chart. Outside the compact body the full jet of its
@@ -171,7 +173,7 @@ theorem carrierObservationCutoffPrice_spec (L : Site) (N : ℕ) (o : «ι» → 
   have measured := physicalGridSourceBody_spec L.atlas L.center L.scale o b i m L.smallScale
   have price := (exists_physicalGridMask_prices L.atlas N).choose_spec L.center L.scale L.smallScale o b small
     ell i m O {z} op inside (Set.singleton_subset_iff.mpr inO) (Set.singleton_subset_iff.mpr (measured.2.1 hz))
-  exact ⟨by simpa only [max_eq_left ((div_le_one b.property).mpr fit),one_pow,one_mul] using price,
+  exact ⟨by simpa only [C, carrierObservationCutoffPrice, max_eq_left ((div_le_one b.property).mpr fit), one_pow, one_mul] using price,
     ForcingSeedRate.fixed_pays C.property le_rfl⟩
 
 /-- Combine the three genuine earlier observations and the native grid
@@ -264,7 +266,7 @@ variable (L : MixedPhysicalSite κ «ι» n M) (o : «ι» → E n) (b : {r : �
   (enough : ∀ i x, x ∈ tsupport (L.atlas.part i) →
     gridCardinalStencil (nativeChart (L.chart i) (o i) b x) ⊆ box)
 local notation "I" => (Finset.univ ×ˢ box : Finset («ι» × (Fin n → ℤ)))
-local notation "π" => physicalGridPartition L.atlas L.center L.scale o b box enough
+local notation "partΠ" => physicalGridPartition L.atlas L.center L.scale o b box enough
 local notation "origin" => (fun c : I ↦ c.val.1)
 local notation "body" => (fun c : I ↦ physicalGridSourceBody L.atlas L.center L.scale o b (origin c) c.val.2)
 
@@ -284,7 +286,7 @@ theorem nativeGridPaletteWindow_spec (i : «ι») (m : Fin n → ℤ) :
   rintro _ ⟨x,hx,rfl⟩
   have hit := physicalGridMask_window L.atlas L.center L.scale o b i m hx
   refine ⟨(L.chart i).map_source hit.1,?_⟩
-  change (L.chart i).symm ((L.chart i) x) ∈ _
+  change (L.chart i).symm ((L.chart i) x) ∈ nativeGridWindow (L.chart i) (L.chart i).source (o i) b m
   rwa [(L.chart i).left_inv hit.1]
 
 local notation "search" => (fun c : I ↦ nativeGridPaletteWindow L o b (origin c) c.val.2)
@@ -306,7 +308,7 @@ theorem exists_materialCarrier_observation_grid (j : S ≃ₗ[ℝ] SymmetricSqua
     let p := fun (c : I) (l : Row) ↦ (patch c l).atGridMask o b c.val.2
     (∀ c l, l ∈ selected c → (p c l).Measured β u R N l) →
     ∃ grid : MixedFourierCells (Cut := I) (S := S) (F := F) (q := q) L U V W stage,
-      grid.origin = origin ∧ grid.palette = atlas ∧ grid.window = body ∧ grid.partition = π ∧
+      grid.origin = origin ∧ grid.palette = atlas ∧ grid.window = body ∧ grid.partition = partΠ ∧
       (∀ x, (grid.partition.fintsupport x).card ≤ Fintype.card «ι»*2^n) ∧
       ∀ a : Fin (Fintype.card (MixedGridEntries selected)),
         let c := mixedGridCell selected a
@@ -326,17 +328,17 @@ theorem exists_materialCarrier_observation_grid (j : S ≃ₗ[ℝ] SymmetricSqua
       (fun _ _ _ ↦ Subset.rfl)
   let geo := fun c l ↦ (p c l).cell l (domains c l)
   have keep (c : I) := nativeGridPaletteWindow_spec L o b (origin c) c.val.2
-  have cover (c : I) (x : M) (hx : π c x ≠ 0) :
+  have cover (c : I) (x : M) (hx : partΠ c x ≠ 0) :
       x ∈ (L.chart (origin c)).source ∧ L.chart (origin c) x ∈ body c := by
     have alive : x ∈ tsupport (physicalGridMask L.atlas L.center L.scale o b (origin c) c.val.2) :=
       subset_tsupport _ hx
     exact ⟨L.atlas.subordinate (origin c)
       (physicalGridMask_tsupport L.atlas L.center L.scale o b (origin c) c.val.2 alive),⟨x,alive,rfl⟩⟩
   let probe := MixedFourierCells.of_previous (S := S) (F := F) (q := q) L U V W stage P origin search
-    (fun c ↦ (keep c).1) (fun c ↦ (keep c).2.1) π (fun c l ↦ (p c l).cell l (search c))
+    (fun c ↦ (keep c).1) (fun c ↦ (keep c).2.1) partΠ (fun c l ↦ (p c l).cell l (search c))
     priorV priorW (fun c x hx ↦ ⟨(cover c x hx).1,(keep c).2.2 (cover c x hx).2⟩) (fun _ _ _ ↦ Subset.rfl)
   let grid : MixedFourierCells (Cut := I) (S := S) (F := F) (q := q) L U V W stage :=
-    ⟨origin,atlas,body,π,geo,fun c x hx ↦ probe.primary c x ((keep c).2.2 hx),
+    ⟨origin,atlas,body,partΠ,geo,fun c x hx ↦ probe.primary c x ((keep c).2.2 hx),
       fun h c x hx ↦ probe.second h c x ((keep c).2.2 hx),fun h c x hx ↦ probe.third h c x ((keep c).2.2 hx),
       cover,fun c l hl ↦ (guard c l hl).2.2⟩
   have πspec := physicalGridPartition_spec L.atlas L.center L.scale o b box enough
