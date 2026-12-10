@@ -122,7 +122,7 @@ theorem workingShapeWindow_displacement_smooth (w : Window Reg Label Donor Copy 
     change reached y = w.old y + w.Z y - offset at e
     rw [e]
     abel)
-  exact hz.const_smul _
+  exact hz.const_smul (w.μ⁻¹ : ℝ)
 
 section Atlas
 
