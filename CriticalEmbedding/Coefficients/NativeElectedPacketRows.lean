@@ -137,6 +137,12 @@ local notation "base₀" => fun (x : M) (i : Fin («D».beforePulse+1)) =>
 local notation "recv" => fundedReceiver «D».name
 local notation "detector" => restoredMasterCode z «D».name recv (rowCode code)
 
+private theorem electedMasterScalar (a₁ a₂ cutoff co detectorGain : ℝ) :
+    a₁ * a₂ * cutoff * co * (-detectorGain) =
+      cutoff * detectorGain * (-co * (a₁ * a₂)) := by
+  ring
+
+set_option maxHeartbeats 1600000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- Every original chart product reads the four modes on the newly
 selected base field, with the two held primary differentials and
@@ -224,7 +230,7 @@ theorem electedAcceleration_original_products {N : ℕ} (hf : ∀ i, ContMDiff I
             (stressProductProbe (I := IM) x (tangent v) (tangent w)))
         rw [originalSquare_product]
         dsimp only [Function.comp_apply]
-        ring
+        exact electedMasterScalar _ _ _ _ _
       _ = ∑ i, ∑ site ∈ Finset.univ.filter (fun t => upperSiteLabel t=i),
           ∑ e : PublicMode n, ∑ k, master i site e k • axis i r :=
         sum_master_entries H (fun i site e k => master i site e k • axis i r)
@@ -234,6 +240,7 @@ theorem electedAcceleration_original_products {N : ℕ} (hf : ∀ i, ContMDiff I
         rw [← masterSum]
         simp only [Finset.sum_smul]
 
+set_option maxHeartbeats 900000 in
 /-- Restoring the preceding solved diagonal to the genuine terminal
 packet gives the original measured tensor family Γ and the selected
 four-harmonic residual in their respective target placements. -/

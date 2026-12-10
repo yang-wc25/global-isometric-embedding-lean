@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeElectedPacketRows
 import CriticalEmbedding.Coefficients.NativeElectedInnerDebit
+import CriticalEmbedding.Coefficients.OriginalCompleteNormalPacket
 
 /-! The post-pulse normal splitting gives the full old-frame operator on
 the same rotated terminal packet that was selected on the four-direction

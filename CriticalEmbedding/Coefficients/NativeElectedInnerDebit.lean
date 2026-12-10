@@ -1,6 +1,7 @@
 import CriticalEmbedding.Coefficients.NativeElectedPulseMean
 import CriticalEmbedding.Coefficients.NativeFourDirectionPulsePacket
-import CriticalEmbedding.Coefficients.OriginalCompleteNormalPacket
+import CriticalEmbedding.Coefficients.Continuation.PreselectedSiteCutoffs
+import CriticalEmbedding.Coefficients.PhysicalDonorStrength
 
 /-! The ordinary donor amplitude is evaluated with its inner selector.
 The optional mask and the solved phases keep the outer selector.
@@ -41,7 +42,7 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
-local notation "Angles" => Torus (n/20)
+local notation "Angles" => (Fin (n/20) → Real.Angle)
 local notation "Arr" => FourColumnFamily n Amb
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
@@ -59,7 +60,6 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 local notation "Nrm" => normalSpace (I := IM) f
 open Installation.FiniteInstallationFamily
-open Endpoint CriticalEmbedding.SignedPencils.P04
 
 local notation "Pulse" => Icc (0 : ℝ) 1
 local notation "Raw" => (Fin (4*n) → FourEnergy →L[ℝ] Amb)
@@ -92,7 +92,10 @@ amplitude update. This is an identity of the actual normalized weak
 vectors in the original split reference normal. -/
 theorem electedInnerDebit_pulse (x : M) :
     (H₀).pulseEnergy x =
-      referencePulseEnergy (innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight) f weak
+      referencePulseEnergy
+        ({ (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) with
+          amplitude := fun i => physicalDonorWeight σ target₀ strength i.castSucc } :
+          Recipe M «D».beforePulse 4) f weak
         (fun i y _ => fields.2.2.2.1 i y) x (2*Real.pi) := rfl
 
 theorem electedInnerDebit_smooth (hs : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (σ i))
@@ -179,14 +182,22 @@ theorem elect_inner_priced_pulse (metric : Reference.Draft.Metric n M)
           let H := electedInnerDebit «D» raw z m ρ sf θ d ds e δ C code χ weight weak fields R o p t s
           H.Smooth (n := n) ∧ ∃ L>0,∀ A : ℝ,Phase1.IsSmoothSymmetricTensor (H.family (n := n) A) ∧
             ∀ x v,|H.family A x v v|≤L*A^2*metric.inner x v v := by
-  obtain ⟨χ,reg,nested,nerve⟩ := exists_inner_strength_selectors «D» raw base ρ sf θ sw K O d ds η sites
+  obtain ⟨menu,_,menuReg,pick⟩ := existsPreselectedIncidenceSiteCutoffs
+    («D» := RetainedSite n («D».beforePulse+1)) (M := M) IM
+  obtain ⟨V,χ,hm,openV,_,plate,inc⟩ := pick (fun j => tsupport (d j))
+    (fun j => interior {x | ds j x = 1})
+    (fun j => ⟨(isClosed_tsupport _).isCompact,isOpen_interior,sites.layout.selector_plateau j⟩)
+  have reg (j) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ j) ∧ range (χ j)⊆Icc 0 1 :=
+    ⟨(menuReg χ hm j).1,(menuReg χ hm j).2.1⟩
+  have nested (j) : tsupport (d j)⊆interior {x | χ j x=1} ∧ tsupport (χ j)⊆interior {x | ds j x=1} :=
+    ⟨(plate j).1,(plate j).2.1.trans (subset_closure.trans (openV j).2.2.1)⟩
   have basic := NativeMainlineWindow.basic «D» raw z m ρ sf θ d ds b g lo₄ hi₄ δ C code main
   have hold := NativeBasicRankWindow.exact_held «D» raw z m ρ sf θ d ds b g lo₄ hi₄ δ C code basic
   obtain ⟨limit,hlim,works⟩ := reference_inner_debit_prices (b := b) (g := g)
     («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ)
     (d := d) (ds := ds) (δ := δ) (C := C) (code := code) weight weak fields metric href imm
     hf hflag sites.layout.selector_smooth sites.layout.selector_range sites.layout.donor_smooth hold
-  refine ⟨χ,reg,nested,nerve,?_⟩
+  refine ⟨χ,reg,nested,inc,?_⟩
   intro upper hu
   obtain ⟨e,he,geometry,fields₄⟩ := elect_joint_pulse_rotations b «D» raw z m ρ sf θ d ds δ C code seed g
     imm weight rad base sw K O η sites main mixed rot (min upper limit) (lt_min hu hlim)
