@@ -130,7 +130,7 @@ variable {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbeddin
   [CompactSpace M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [Fintype «ι»]
 
-set_option maxHeartbeats 800000 in
+set_option maxHeartbeats 200000 in
 /-- A positive original partition term supplies an entire native open
 ball in the funded observations. Its closed half-radius core is a
 neighborhood of the same material point for any given centers and
@@ -142,8 +142,10 @@ theorem funded_shape_domains_cover (atlas : BufferedScalarAtlas «ι» n M)
       (BufferedScalarAtlas.chart atlas i).symm (pt y) = x ∧ IsOpen V ∧ IsClosed S ∧ S ∈ 𝓝 y ∧
       S ⊆ V ∧ V ⊆ pt ⁻¹' tsupport (BufferedScalarAtlas.cutoff atlas i : X → ℝ) ∧
       ∀ z ∈ V, BufferedScalarAtlas.cutoff atlas i (pt z)=1 := by
+  trace_state
   obtain ⟨i,positive⟩ := SmoothPartitionOfUnity.exists_pos_of_mem (BufferedScalarAtlas.part atlas) (mem_univ x)
   have active : x∈tsupport ((BufferedScalarAtlas.part atlas) i) := subset_tsupport _ positive.ne'
+  trace_state
   let c := BufferedScalarAtlas.chart atlas i x
   let pt := fun z : X => center i+(s:ℝ) • z
   let y := (s:ℝ)⁻¹ • (c-center i)
@@ -151,20 +153,27 @@ theorem funded_shape_domains_cover (atlas : BufferedScalarAtlas «ι» n M)
     dsimp [pt,y]
     rw [smul_smul, mul_inv_cancel₀ s.property.ne', one_smul]
     abel
+  trace_state
   have cont : Continuous pt := continuous_const.add (continuous_const_smul (T := X) (s : ℝ))
+  trace_state
   let V := pt ⁻¹' Metric.ball c (BufferedScalarAtlas.radius atlas)
   let S := pt ⁻¹' Metric.closedBall c ((BufferedScalarAtlas.radius atlas)/2)
   have mem : pt y ∈ Metric.ball c ((BufferedScalarAtlas.radius atlas)/2) := by
     rw [pt_y]
     exact Metric.mem_ball_self (half_pos (BufferedScalarAtlas.radius_pos atlas))
+  trace_state
   have half_mem : pt ⁻¹' Metric.ball c ((BufferedScalarAtlas.radius atlas)/2) ∈ 𝓝 y :=
     (Metric.isOpen_ball.preimage cont).mem_nhds mem
+  trace_state
   have core : S ∈ 𝓝 y := Filter.mem_of_superset half_mem
     (fun _ hz => Metric.ball_subset_closedBall hz)
+  trace_state
   have small : S ⊆ V := fun _ hz =>
     Metric.closedBall_subset_ball (half_lt_self (BufferedScalarAtlas.radius_pos atlas)) hz
+  trace_state
   have plateau (z : X) (hz : z ∈ V) : BufferedScalarAtlas.cutoff atlas i (pt z)=1 :=
     BufferedScalarAtlas.plateau atlas i x active hz
+  trace_state
   refine ⟨i,y,V,S,?_,Metric.isOpen_ball.preimage cont,Metric.isClosed_closedBall.preimage cont,
     core,small,?_,plateau⟩
   · change (BufferedScalarAtlas.chart atlas i).symm (pt y)=x
