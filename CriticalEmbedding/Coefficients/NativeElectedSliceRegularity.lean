@@ -103,8 +103,10 @@ theorem elected_slice_harmonics_smooth (q : Raw) (τ : M → Pulse)
     ContMDiff IM 𝓘(ℝ,Amb) ∞ (fun x => (((Table q τ).cosAccel i x a : Nrm x) : Amb)) ∧
     ContMDiff IM 𝓘(ℝ,Amb) ∞ (fun x => (((Table q τ).sinAccel i x a : Nrm x) : Amb)) := by
   have atVec := elected_slice_evaluation_smooth «D» raw z m ρ sf θ d ds ε δ C code ord radius B spray q τ hτ i
-  exact ⟨contMDiff_const.smul (atVec (EuclideanSpace.single (![0,2] a) 1)),
-    contMDiff_const.smul (atVec (EuclideanSpace.single (![1,3] a) 1))⟩
+  have hscale : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun _ : M =>
+      Real.sqrt 2 * (TerminalFourierData.harmonicOrder a : ℝ)) := contMDiff_const
+  exact ⟨hscale.smul (atVec (EuclideanSpace.single (![0,2] a) 1)),
+    hscale.smul (atVec (EuclideanSpace.single (![1,3] a) 1))⟩
 
 /-- The normalized slab coordinate of the physical incoming acceleration.
 The formula uses the same two strict bounds for all histories. -/
