@@ -129,9 +129,11 @@ private theorem realized_genuine (r : Raw) :
     · funext i
       change (e.radius i/‖e.vector 1 r.val i‖) • e.vector 1 r.val i = e.value i
       rw [final_vector,e.norm_value,div_self (e.pos i).ne',one_smul]
-    · simp only [realize,polynomial,r.val.property.1,Prod.snd_zero,map_zero,show ((1:I₁):ℝ)=1 from rfl,one_smul,add_zero]
+    · change e.polynomial 1 r.val = e.poly
+      simp only [polynomial,r.val.property.1,Prod.snd_zero,map_zero,show ((1:I₁):ℝ)=1 from rfl,one_smul,add_zero]
   constructor
-  · simp only [realize,polynomial,r.val.property.2,map_zero,show ((0:I₁):ℝ)=0 from rfl,zero_smul,add_zero]
+  · change e.polynomial 0 r.val = 0
+    simp only [polynomial,r.val.property.2,map_zero,show ((0:I₁):ℝ)=0 from rfl,zero_smul,add_zero]
   intro t
   refine ⟨fun i => ⟨?_,?_⟩,?_,(r.property t).2⟩
   · change e.project i ((e.radius i / ‖e.vector t r.val i‖) • e.vector t r.val i) =
@@ -206,8 +208,10 @@ def fromGenuine : C(TruePath,Raw) where
 /-- Straight-line interpolation of the ambient perturbations. The first
 endpoint is the canonical lift, the last one is the supplied ambient path. -/
 def blend (τ : I₁) (p q : Vars) : Vars := by
+  have ca : Continuous (fun _ : I₁ => 1-(τ:ℝ)) := continuous_const
+  have cb : Continuous (fun _ : I₁ => (τ:ℝ)) := continuous_const
   let r : Paths := ⟨fun t => (1-(τ:ℝ)) • p.val t+(τ:ℝ) • q.val t,
-    (continuous_const.smul p.val.continuous).add (continuous_const.smul q.val.continuous)⟩
+    (ca.smul p.val.continuous).add (cb.smul q.val.continuous)⟩
   refine ⟨r,?_,?_⟩
   · change (1-(τ:ℝ)) • p.val 1+(τ:ℝ) • q.val 1=0
     rw [p.property.1,q.property.1,smul_zero,smul_zero,add_zero]
@@ -252,7 +256,9 @@ private theorem blend_ray (τ : I₁) (h : Raw) (t : I₁) (i : ι) :
     0<d ∧ e.vector t (blend τ (canonical e good h) h.val) i=d • v := by
   intro v d
   refine ⟨factor_pos τ _ (div_pos (e.pos i) (norm_pos_iff.mpr ((h.property t).1 i))),?_⟩
-  rw [blend_vector,(lift_values e good (toGenuine e good h) t).1 i]
+  have atLift : e.vector t (canonical e good h) i = (e.radius i/‖v‖) • v :=
+    (lift_values e good (toGenuine e good h) t).1 i
+  rw [blend_vector,atLift]
   change (1-(τ:ℝ)) • ((e.radius i/‖v‖) • v)+(τ:ℝ) • v=d • v
   rw [smul_smul,← add_smul]
 
@@ -273,7 +279,9 @@ theorem realize_blend (τ : I₁) (h : Raw) (t : I₁) :
     rw [hv]
     exact normalize_ray _ _ _ hd ((h.property t).1 i)
   · change e.polynomial t (blend τ (canonical e good h) h.val)=e.polynomial t h.val
-    rw [blend_polynomial,(lift_values e good (toGenuine e good h) t).2]
+    have atLift : e.polynomial t (canonical e good h) = e.polynomial t h.val :=
+      (lift_values e good (toGenuine e good h) t).2
+    rw [blend_polynomial,atLift]
     change (1-(τ:ℝ)) • e.polynomial t h.val+(τ:ℝ) • e.polynomial t h.val=_
     rw [← add_smul,sub_add_cancel,one_smul]
 
@@ -465,7 +473,7 @@ def materialEndpoint (y : Slo) : Endpoint (OldLine n) EC (e.samples → G →L[�
     intro v
     funext j
     change liftPoly D (f := f) y.1 (compressPoly D (f := f) y.1 (liftPoly D (f := f) y.1 (compressPoly D (f := f) y.1 (v j))))=_
-    rw [compress_liftPoly]
+    rw [compress_liftPoly] <;> rfl
 
 local notation "Ept" => materialEndpoint (b := b) (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ)
   (sf := sf) (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code)
@@ -563,7 +571,7 @@ theorem bare_of_path_section (radius : OldLine n → M × ℝ → ℝ) (rad : �
     intro i
     let c (y : Slo) := (h y).val 0
     have ch : Continuous c := (continuous_eval_const (0:I₁)).comp (continuous_subtype_val.comp cont)
-    have hproj := (smooth_immersion_normal_projection (I := IM) f href imm).continuous.comp (continuous_fst (β := Icc lo hi))
+    have hproj := (smooth_immersion_normal_projection (I := IM) f href imm).continuous.comp (show Continuous (fun y : Slo => y.1) from continuous_fst)
     have hin : Continuous (fun y : Slo => projectColumns (Nrm y.1).starProjection ((c y).1 i)) :=
       projectColumns_smooth.continuous.comp (hproj.prodMk (((continuous_apply i).comp continuous_fst).comp ch))
     let v (y : Slo) := R i y • columnCoordinates (seed.columns y.1)+projectColumns (Nrm y.1).starProjection ((c y).1 i)
