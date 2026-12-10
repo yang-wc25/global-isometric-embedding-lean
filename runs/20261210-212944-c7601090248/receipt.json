@@ -1,0 +1,85 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-3-1796938184858",
+  "timestamp_utc": "2026-12-10T21:30:55Z",
+  "commit_sha": "5ce601632998df6abaefbb58773926ef4c8cf586",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 1,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.AngularGaussianSourceRows"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.material_affine_slice_jet",
+    "CriticalEmbedding.Endpoint.material_affine_slice_bound",
+    "CriticalEmbedding.Convergence.GrowingPrimaryMenu.fullSlot_smooth",
+    "CriticalEmbedding.Convergence.GrowingPrimaryMenu.fullSlot_mixed_price",
+    "CriticalEmbedding.Endpoint.angularIntegral_smooth",
+    "CriticalEmbedding.Endpoint.angularIntegral_jet_price",
+    "CriticalEmbedding.Endpoint.weightedGaussianMark_slot",
+    "CriticalEmbedding.Endpoint.weightedGaussianMark_smooth",
+    "CriticalEmbedding.Endpoint.gaussianTensorRead_smooth",
+    "CriticalEmbedding.Endpoint.gaussianTensorRead_price",
+    "CriticalEmbedding.Endpoint.GaussianSourcePlan.materialAngularIntegrand_eq",
+    "CriticalEmbedding.Endpoint.GaussianSourcePlan.native_gaussian_integrable",
+    "CriticalEmbedding.Endpoint.GaussianSourcePlan.exists_materialAngular_rows",
+    "CriticalEmbedding.Endpoint.material_jet_tower_norm",
+    "CriticalEmbedding.Endpoint.materialWidthCoefficient_smooth",
+    "CriticalEmbedding.Endpoint.materialWidthCoefficient_apply",
+    "CriticalEmbedding.Endpoint.materialWidthCoefficient_price",
+    "CriticalEmbedding.Endpoint.GaussianSourcePlan.material_centerAmplitude_eq",
+    "CriticalEmbedding.Endpoint.GaussianSourcePlan.exists_material_centerAmplitude_rows",
+    "CriticalEmbedding.Endpoint.MaterialIntegralRows.signed_offset_integrable",
+    "CriticalEmbedding.Endpoint.weightedHaar_material_jet_rows",
+    "CriticalEmbedding.Endpoint.GaussianSourcePlan.nativeTerm_integrable_of_angular_material"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/AngularGaussianSourceRows.lean": {
+      "bytes": 54689,
+      "git_blob_sha": "41d015ed425f392b672742a13d70185dc571e6e3"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.AngularGaussianSourceRows",
+      "exit_code": 0,
+      "duration_sec": 49.02,
+      "output_bytes": 1408902
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 5.74,
+      "output_bytes": 23788
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 76.57
+}
