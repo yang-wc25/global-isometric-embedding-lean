@@ -151,7 +151,7 @@ variable (U : PrefixChartCollars atlas bCount)
 /-- The original chart tensor, the initial state of block zero and the
 vertical margins of the very same smooth closed embedding. -/
 def EmbeddedMetricStart (height₀ : M → CriticalEmbedding.E Q) (cb₀ db₀ : ℝ)
-    (last : M → Target) (r₀ : Scale) (slope₀ : ℝ) : Prop :=
+    (last : M → Target) (r₀ : Installation.TerminalMetricBudget.Scale) (slope₀ : ℝ) : Prop :=
   ContMDiff IM 𝓘(ℝ,Target) ∞ last ∧ IsClosedEmbedding last ∧
   (letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
    Draft.heightMargins (criticalHeightReadout n h₇ ∘ last)
@@ -181,7 +181,7 @@ theorem OriginalCorrectionHeightHistory.embedded_start {held τ : ℝ} {t : Fin 
     (bound : ℝ) (positive : 0<bound) :
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
     dist=(fun x y : M => (riemannianEDist IM x y).toReal) →
-    ∃ (last : M → Target) (r₀ : Scale),(r₀:ℝ)≤bound ∧ StartAt last r₀ (A*(termR τ t)) := by
+    ∃ (last : M → Target) (r₀ : Installation.TerminalMetricBudget.Scale),(r₀:ℝ)≤bound ∧ StartAt last r₀ (A*(termR τ t)) := by
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
   intro hd
   obtain ⟨base,within,small,rawTable,width,p,e,paid,doors,metric,geometry⟩ := hist bound positive
@@ -201,7 +201,7 @@ def EmbeddedBlockStarts {ι₀ : Type*} [Fintype ι₀] {atlas₀ : BufferedScal
   ∃ cap>(0:ℝ), WeightMetricAllowance g' atlas₀ cap ∧
     ∀ (request : ℕ → ℝ), (∀ j,0<request j) → ∀ (room : ℝ) (positive : 0<room),
       let allow := weightInitialAllowance request cap
-      ∃ hp : ∀ j,0<allow j,∀ bound>(0:ℝ),∃ (F : M → Target) (r : Scale) (μ : ℝ),
+      ∃ hp : ∀ j,0<allow j,∀ bound>(0:ℝ),∃ (F : M → Target) (r : Installation.TerminalMetricBudget.Scale) (μ : ℝ),
         (r:ℝ)≤bound ∧ 0<μ ∧ μ≤1 ∧
         EmbeddedMetricStart (g:=g') (h₇:=h) (blocks:=B₀) (analytic:=allow) (hα:=hp)
           (guard:=room) (hg:=positive) height₀ cb₀ db₀ F r μ
@@ -232,7 +232,7 @@ def InstalledRotationHistories : Prop :=
         OriginalCorrectionHeightHistory (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
           (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
           (analytic:=allow) (hα:=hp) (guard:=room) (hg:=positive) collar held τ t A fee η u pl ∧
-        ∀ bound>(0:ℝ),∃ (F : M → Target) (r : Scale),(r:ℝ)≤bound ∧
+        ∀ bound>(0:ℝ),∃ (F : M → Target) (r : Installation.TerminalMetricBudget.Scale),(r:ℝ)≤bound ∧
           EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=blocks) (analytic:=allow) (hα:=hp)
             (guard:=room) (hg:=positive) (fun x => s • height x) cb db F r (A*(termR τ t))
 
