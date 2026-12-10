@@ -414,8 +414,8 @@ theorem paid_complete_frame_readings (J : ℕ) (φ : Fin m→X→ℝ) (ψ : X→
     (pos m) (hP.le.trans p_le) hcol
   refine ⟨fee,hfee,maxA,hMax,?_⟩
   intro data bank F e d b init weak hφ hψ valid S base width pulse A err stage cap O L slope pr axes post
-    unit positive small down pd openO sub start readAxes weights amp ampBudget prefix paid
-  have geom := paid_pulse_seed_geometry data bank F e valid prefix
+    unit positive small down pd openO sub start readAxes weights amp ampBudget hpre paid
+  have geom := paid_pulse_seed_geometry data bank F e valid hpre
   have startAll := ordinaryStart_insertAxes d b weak axes init (Ω 0) base L B a R (max R 2) err
     (le_max_left _ _) start readAxes
   have old := go d hφ base width A err unit positive small down b (Sum.elim weak axes) init startAll m le_rfl
