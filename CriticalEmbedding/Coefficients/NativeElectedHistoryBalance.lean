@@ -204,6 +204,18 @@ local notation "Hdebit" e:arg ratios:arg p:arg t:arg cost:arg => HistoryCoordina
 local notation "Tread" B:arg spray:arg q:arg pulse:arg => SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
   seed orderₚ radius₁ B spray (historyRawDecode (n := n) q) pulse
 
+/-- Uniform response prices at the inner debit, before fixing a
+rotation. The response includes all height, immersion and splitting
+requirements of the actual horizontal placement. -/
+abbrev HistoryCoordinates.GraphDebitPrices : Prop :=
+  ∀ (ratios : Fin «D».beforePulse → ℝ) (p t cost : ℝ),0<cost →
+    let H := Hdebit ε ratios p t cost
+    H.Smooth (n := n) ∧ ∃ K A₀ price : ℝ,0<K ∧ 0<A₀ ∧ 0<price ∧
+      (∀ A : ℝ,Phase1.IsSmoothSymmetricTensor (H.family (n := n) A) ∧
+        ∀ x v,|H.family A x v v|≤K*A^2*g.inner x v v) ∧
+      ∀ A∈Ioo 0 A₀,∀ η : ℝ,0<η →
+        metricJetResponse g₀ g h₇ height s dist cb db lim f (H.family (n := n)) A η price
+
 variable (hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
   (ratios : Fin «D».beforePulse → ℝ) (rp rt strength A price η μ : ℝ)
   (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
@@ -236,6 +248,61 @@ local notation "columns" => actualGraphColumns innerData f u physicalHeight s pl
 local notation "valid" => actualGraphColumns_valid innerData f u physicalHeight s place.smooth
   (inventoryHeight_smooth «D» hh) place.immersive place.door weak member₄
   (fun i x => And.right ((And.left (And.right fields)) i x)) (And.left (And.right (And.right (And.right (And.right fields)))))
+
+namespace HistoryCoordinates
+
+/-- Each allowed later history of these concrete columns has the
+physical incoming speed and pulse energy. The original metric error is
+evaluated with that speed, even if it varies across the manifold. -/
+def PlacedHistoryReadings : Prop :=
+  ∀ (width : Fin «D».beforePulse → Installation.FiniteInstallationFamily.Scale) (slope : Fin «D».beforePulse → ℝ)
+    (pulseWidth : Installation.FiniteInstallationFamily.Scale) (pulseSlope : ℝ),
+    let st := realize (n := n) innerData columns initial width slope pulseWidth pulseSlope
+    ∀ doors : ∀ j≤«D».beforePulse,ProjectionDoor (n := n) (st j).F (st (j+1)).F,
+    let prior := st «D».beforePulse
+    let carry := realize_carries innerData columns initial width slope pulseWidth pulseSlope valid doors «D».beforePulse
+    let speed := incomingPulseMark innerData columns initial prior valid carry pulseWidth
+    let τ := fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 (speed x)
+    let T := Th τ
+    T.RowSeparation H₁ ∧ T.install H₁=H₁ ∧
+      (∀ x,SliceCoordinates.sprayPulse lowerₚ upperₚ orderₚ (τ x)=speed x ∧
+        (speed x).val∈Ioo lowerₚ upperₚ ∧
+        (H₁).pulseEnergy x=PulseCompanion.energy (2*Real.pi) (fun t => pulseK innerData columns prior (x,t))) ∧
+      (∀ x (v : TangentSpace IM x),v≠0 →
+        let e := (g.inner x v v-inducedMetric (I := IM) initial x v v-T.meanValue H₁ A x v v)/μ^2
+        0<e ∧ e<η*g₀.inner x v v/μ^2) ∧
+      ∀ (e : OpenPartialHomeomorph M Model) (z v w : Model),
+        let x := e.symm z
+        let L := inverseChartDifferential e z
+        initialSlowDefectCoordinates g ((H₁).family A) physical e z v w =
+          g.inner x (L v) (L w)-T.meanValue H₁ A x (L v) (L w)-inducedMetric (I := IM) initial x (L v) (L w)
+
+/-- Obtain every reading from row separation and the placement, with no
+extra hypothesis about an elected mean or an incoming speed. -/
+theorem placed_inner_history_reads (hμ : 0<μ) (hn : 100≤n)
+    (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn) :
+    PlacedHistoryReadings (hh := hh) (B := B) (spray := spray) (q := q) (seed := seed) (μ := μ) place := by
+  intro width slope pulseWidth pulseSlope st doors prior carry speed τ T
+  have table := innerDebit_mean «D» raw z m ρ sf θ d ds ε δ C code seed χ weight weak fields
+    (fun _ _ => 1) ratios rp rt strength orderₚ B spray (historyRawDecode (n := n) q) τ hn hz
+  refine ⟨table.1,table.2.1,?_,?_,?_⟩
+  · intro x
+    refine ⟨sprayPulse_physicalPulseCoordinate _ _,(incomingPulseMark_interior innerData columns initial
+      prior valid carry pulseWidth x).1,?_⟩
+    rw [innerDebit_pulse]
+    exact ((pulseEnergy_from_initial innerData columns initial prior valid carry x (2*Real.pi)).trans
+      (actualGraph_pulse_energy innerData f u physicalHeight s place.immersive place.door weak member₄ x (2*Real.pi))).symm
+  · intro x v hv
+    dsimp only
+    rw [inventory_graph_tensor «D» h₇ u height s place.smooth hh x v v,table.2.2 A x v v]
+    have h := place.error x v hv
+    exact ⟨div_pos h.1 (sq_pos_of_pos hμ),(div_lt_div_iff_of_pos_right (sq_pos_of_pos hμ)).2 h.2⟩
+  · intro e z v w
+    dsimp only
+    rw [inventory_graph_tensor «D» h₇ u height s place.smooth hh]
+    rw [table.2.2 A (e.symm z) (inverseChartDifferential e z v) (inverseChartDifferential e z w)] <;> rfl
+
+end HistoryCoordinates
 
 local notation "α" => (fun i : Fin «D».beforePulse => A*ratios i)
 local notation "αp" => (A*rp)
