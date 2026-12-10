@@ -18,7 +18,6 @@ open CriticalEmbedding.NewBatch01 CriticalEmbedding.Phase1
 open CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 SignedPencilScratch
 open scoped Classical InnerProductSpace
 
-
 section InstalledKernelJets
 
 open CriticalEmbedding.SignedPencils.P04
@@ -37,7 +36,8 @@ theorem fullShapeJetTableFor_kernel_congr {κ : Type*}
     («D» D' : X →L[ℝ] S →L[ℝ] N) (same : ∀ v (q : C.ker), «D» v q = D' v q)
     (u b : StrongDual ℝ X) (Q : κ → S) (left : ∀ k, Q k ∈ C.ker) :
     fullShapeJetTableFor j metric e (C,«D») u b Q = fullShapeJetTableFor j metric e (C,D') u b Q := by
-  apply Prod.ext rfl
+  refine Prod.ext ?_ ?_
+  · rfl
   funext i k
   exact congrArg (metricRowCoefficient metric C (mixedStressCovector j u b))
     (same (e i) ⟨Q k,left k⟩)
@@ -109,7 +109,7 @@ theorem installedProjectedJet_bound (C₀ : S →L[ℝ] N) («D» D₀ : X →L[
       rw [hg]
       exact add_le_add (h₁.trans (mul_le_mul_of_nonneg_left (P.le_opNorm q) (by positivity)))
         (h₂.trans (mul_le_mul (D₀.le_opNorm v) ((P-P₀).le_opNorm q) (norm_nonneg _)
-          (mul_nonneg (norm_nonneg _) (norm_nonneg _))))
+          (by positivity)))
     _ = _ := by dsimp [K]; ring
 
 variable {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
@@ -148,6 +148,9 @@ end InstalledKernelJets
 section NativeCellJets
 
 open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 MeasureTheory Measure Manifold Bundle Filter
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+set_option synthInstance.maxHeartbeats 120000
+set_option maxHeartbeats 1200000
 open scoped ContDiff Topology Manifold ENNReal Matrix.Norms.Elementwise
 
 variable {V S N A P K «ι» κ : Type*}
@@ -198,19 +201,19 @@ theorem centeredCellJet_bound (Ci : Shape) (Di : Jet) (C : Shape) («D» : Jet)
     (onto : Surjective Ci) (pivot : (rankQBlockA Ci C).IsInvertible)
     (δ : ℝ) (hδ : 0≤δ) (pay : ∀ v (q : C.ker),‖«D» v q-Di v q‖ ≤ δ*‖v‖*‖(q:S)‖) :
     ‖centeredCellJet Ci Di C «D»-Di‖ ≤ δ*‖cellKernelProjection Ci C‖ := by
-  let Π := cellKernelProjection Ci C
-  have eq : centeredCellJet Ci Di C «D»-Di=((ContinuousLinearMap.compL ℝ S S N).flip Π).comp («D»-Di) := by
+  let projK := cellKernelProjection Ci C
+  have eq : centeredCellJet Ci Di C «D»-Di=((ContinuousLinearMap.compL ℝ S S N).flip projK).comp («D»-Di) := by
     unfold centeredCellJet
     abel
   rw [eq]
-  apply ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg hδ (norm_nonneg Π))
+  apply ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg hδ (norm_nonneg projK))
   intro v
   apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
   intro z
-  change ‖«D» v (Π z) - Di v (Π z)‖ ≤ δ*‖Π‖*‖v‖*‖z‖
+  change ‖«D» v (projK z) - Di v (projK z)‖ ≤ δ*‖projK‖*‖v‖*‖z‖
   calc
-    _ ≤ δ*‖v‖*‖Π z‖ := pay v ⟨Π z,cellKernelProjection_mem Ci C onto pivot z⟩
-    _ ≤ δ*‖v‖*(‖Π‖*‖z‖) := mul_le_mul_of_nonneg_left (Π.le_opNorm z) (by positivity)
+    _ ≤ δ*‖v‖*‖projK z‖ := pay v ⟨projK z,cellKernelProjection_mem Ci C onto pivot z⟩
+    _ ≤ δ*‖v‖*(‖projK‖*‖z‖) := mul_le_mul_of_nonneg_left (projK.le_opNorm z) (by positivity)
     _ = _ := by ring
 
 def cellPivotDomain (Ci : Shape) : Set Shape :=
@@ -276,12 +279,12 @@ theorem kernelJetCell_guard {r : ℕ} (c : NativeMarkedCell r A P V S N «ι») 
     exact Filter.inter_mem (shape.tendsto ((cellPivotDomain_open Ci).mem_nhds ht.1))
       ((«near» t ht).continuousAt.tendsto (opened.mem_nhds ht.2))
   · obtain ⟨sr,sl,sh,sa⟩ := smooth
+    dsimp only [NativeMarkedCell.smoothOnGuard, kernelJetCell]
     refine ⟨fun i t ht => ?_,fun i t ht => ?_,fun t ht => ?_,fun t ht => ?_⟩
     · exact (((sr i).contDiffAt (opened.mem_nhds ht.2)).comp t («near» t ht)).contDiffWithinAt
     · exact (((sl i).contDiffAt (opened.mem_nhds ht.2)).comp t («near» t ht)).contDiffWithinAt
     · exact ((sh.contDiffAt (opened.mem_nhds ht.2)).comp t («near» t ht)).contDiffWithinAt
     · exact ((sa.contDiffAt (opened.mem_nhds ht.2)).comp t («near» t ht)).contDiffWithinAt
-
 
 private theorem cell_native_pair_eq
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S) (e : Basis «ι» ℝ V)
@@ -322,8 +325,13 @@ theorem kernelJetCell_works {r : ℕ} (c : NativeMarkedCell r A P V S N «ι»)
   let w : RawCell×NativeMarkSource r c.d := (v,c.sectionPoint (T v))
   let u (t : RawCell×NativeMarkSource r c.d) := s.chart (1,c.angle (F t))
   obtain ⟨mem,sectionSmooth,inv,dim,ker,pos,ratio,rs,ls,corr,angleSmooth,allSample,allInv,law⟩ := old
-  refine ⟨⟨inDomain,mem⟩,sectionSmooth.comp v (cellJetMap_smooth Ci Di v inDomain.1),
-    inv,dim,ker,pos,ratio,rs,ls,?_,angleSmooth.comp w (cellTimeMap_smooth Ci Di w inDomain.1),?_,?_,?_⟩
+  have ss : ContDiffAt ℝ ∞ (c.sectionPoint ∘ T) v := sectionSmooth.comp v
+    (show ContDiffAt ℝ ∞ T v from cellJetMap_smooth Ci Di v inDomain.1)
+  have oldAngle : ContDiffAt ℝ ∞ c.angle (F w) := angleSmooth
+  have aa : ContDiffAt ℝ ∞ (c.angle ∘ F) w := oldAngle.comp w
+    (show ContDiffAt ℝ ∞ F w from cellTimeMap_smooth Ci Di w inDomain.1)
+  refine ⟨⟨inDomain,mem⟩,ss,
+    inv,dim,ker,pos,ratio,rs,ls,?_,aa,?_,?_,?_⟩
   · have same := cell_native_pair_eq j metric e Ci v.2.1 Di v.2.2 inDomain.1 (u w)
       (c.right (F w)) (c.left (F w)) (fun i => (ls i).1)
     exact (congrArg (fun pair : Matrix «ι» (Fin 2) ℂ × Matrix «ι» (Fin 2) ℂ =>
@@ -372,7 +380,6 @@ theorem native_cell_kernel_jet_reserve {r : ℕ} (c : NativeMarkedCell r A P V S
   change max (dist p x) (max (dist C Ci) (dist (centeredCellJet Ci Di C «D») Di))<ρ
   exact max_lt (hp.trans_lt toR) (max_lt (by simpa only [dist_eq_norm] using hC.trans_lt toR)
     (by simpa only [dist_eq_norm] using dprice))
-
 
 /-- Shrink each nominated cell before taking a finite subcover. The common tolerance
 controls the material variable, the shape, and the derivative restricted to the current
@@ -456,7 +463,6 @@ end NativeCellJets
 #print axioms native_cell_kernel_jet_reserve
 #print axioms compact_native_kernel_jet_sampling
 
-
 section OutputCovariance
 open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 MeasureTheory Measure Manifold Bundle Filter
 open scoped ContDiff Topology Manifold ENNReal Matrix.Norms.Elementwise
@@ -499,11 +505,11 @@ private theorem angularOnKernel_shape (j : S ≃ₗ[ℝ] SymmetricSquare V) (C :
   apply (InnerProductSpace.toDual ℝ C.ker).injective
   apply ContinuousLinearMap.ext
   intro q
-  change ⟪angularOnKernel j C.ker u b,q⟫_ℝ = ⟪mixedStressRieszPencil j C u b,q⟫_ℝ
-  calc
-    _ = mixedStressCovector j u b (q:S) := InnerProductSpace.toDual_symm_apply
-    _ = _ := (show ⟪mixedStressRieszPencil j C u b,q⟫_ℝ = mixedStressCovector j u b (q:S) from
-      InnerProductSpace.toDual_symm_apply).symm
+  change (InnerProductSpace.toDual ℝ C.ker) ((InnerProductSpace.toDual ℝ C.ker).symm
+      (mixedStressPencil j C u b)) q =
+    (InnerProductSpace.toDual ℝ C.ker) ((InnerProductSpace.toDual ℝ C.ker).symm
+      (mixedStressPencil j C u b)) q
+  rfl
 
 private def normalOntoOnKernel (j : S ≃ₗ[ℝ] SymmetricSquare V) (u : StrongDual ℝ V)
     (K : Submodule ℝ S) : Prop :=
@@ -513,13 +519,14 @@ theorem same_shape_kernel_normal (j : S ≃ₗ[ℝ] SymmetricSquare V)
     (C C' : S →L[ℝ] N) (same : C'.ker = C.ker) (u : StrongDual ℝ V)
     (onto : Surjective ((rankQNormalBlock (mixedStressRieszPencil j C u)).comp (mixedStressRieszPencil j C))) :
     Surjective ((rankQNormalBlock (mixedStressRieszPencil j C' u)).comp (mixedStressRieszPencil j C')) := by
-  have old : normalOntoOnKernel j u C.ker := by
-    unfold normalOntoOnKernel
-    rw [angularOnKernel_shape]
-    exact onto
+  let good (K : Submodule ℝ S) (L : StrongDual ℝ V →L[ℝ] StrongDual ℝ V →L[ℝ] K) : Prop :=
+    Surjective ((rankQNormalBlock (L u)).comp L)
+  have old : normalOntoOnKernel j u C.ker :=
+    (congrArg (good C.ker) (angularOnKernel_shape j C)).mpr onto
+
   have current : normalOntoOnKernel j u C'.ker := (congrArg (normalOntoOnKernel j u) same).mpr old
-  unfold normalOntoOnKernel at current
-  simpa only [angularOnKernel_shape] using current
+
+  exact (congrArg (good C'.ker) (angularOnKernel_shape j C')).mp current
 
 /-- The covector representing the same mixed functional on the original
 stress space transforms by the inverse output map. -/
@@ -554,7 +561,8 @@ theorem fullShapeJetTableFor_output_change {κ : Type*}
     fullShapeJetTableFor j metric e
       (T.toContinuousLinearMap.comp C,outputChangedJet T.toContinuousLinearMap «D») u b Q =
       fullShapeJetTableFor j metric e (C,«D») u b Q := by
-  apply Prod.ext rfl
+  refine Prod.ext ?_ ?_
+  · rfl
   funext i k
   change metricRowCoefficient metric (T.toContinuousLinearMap.comp C) (mixedStressCovector j u b)
     (T («D» (e i) (Q k))) = _
@@ -685,12 +693,13 @@ theorem compact_orthogonal_output_sampling
         (outputOrbitStress C τ z) (sg z.1) := by
     have win := installed_success_forward j metric hm e (C z.1) («D» z.1)
       (orthogonalActionEquiv z.2 hz.2) (τ z.1) (sg z.1) (elect z.1 hz.1)
+    change InstalledCubicSuccess j metric e (z.2.comp (C z.1)) (outputChangedJet z.2 («D» z.1)) (τ z.1 : S) (sg z.1)
     simpa only [orthogonalActionEquiv_map] using win
   exact compact_smooth_native_sampled_stress_cover j metric hm e hdim H
     (hB.prod isCompact_orthogonalOutputActions) (outputOrbitShape C) (outputOrbitJet «D») hc' hd'
     (outputOrbitStress C τ) (fun z => sg z.1) (ht.comp continuous_fst.continuousOn proj)
     (hs.comp continuous_fst.continuousOn proj) all g (fun z => base z.1)
-    (hbase.comp contMDiff_fst) (fun z => μ ⟨z.val.1,z.property.1⟩)
+    (hbase.comp (ContinuousLinearMap.fst ℝ A (N →L[ℝ] N)).contDiff.contMDiff) (fun z => μ ⟨z.val.1,z.property.1⟩)
     (fun z d => haar ⟨z.val.1,z.property.1⟩ d) (fun z => L ⟨z.val.1,z.property.1⟩)
     (fun z d => hL ⟨z.val.1,z.property.1⟩ d)
 
@@ -712,7 +721,6 @@ def actualSmoothSamplingAt (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃
           (c i).works j metric e (s i.val) (μ i.val (c i).d) (L i.val (c i).d) (p,(C,«D»)) ∧
             ∀ scale : ℝ, 0 ≤ scale → scale ≤ ρ → ∀ t ∈ L i.val (c i).d,
               ρ < (c i).sampledStress j (s i.val).chart (p,(C,«D»)) σ a scale t
-
 
 theorem smoothNativeSamplingAt_smaller
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S) (e : Basis «ι» ℝ V)
