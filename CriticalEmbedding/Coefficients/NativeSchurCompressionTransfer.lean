@@ -41,18 +41,18 @@ local notation "mixed" => mixedStressRieszPencil j shape
 /-- Decode the functional on the original kernel, pull it to the actual
 shape kernel, and apply the latter kernel's own Riesz inverse. -/
 def originalMixedOutputEquiv (r : C.ker ≃ₗ[ℝ] shape.ker) : Coord ≃L[ℝ] shape.ker :=
-  (encode.symm.trans
+  ((encode).symm.trans
     ((r.arrowCongr (LinearEquiv.refl ℝ ℝ)).trans
       (LinearMap.toContinuousLinearMap.trans
         (InnerProductSpace.toDual ℝ shape.ker).symm.toContinuousLinearEquiv.toLinearEquiv))).toContinuousLinearEquiv
 
 theorem originalMixedOutputEquiv_dual (r : C.ker ≃ₗ[ℝ] shape.ker) (y : Coord) :
     (InnerProductSpace.toDual ℝ shape.ker) (originalMixedOutputEquiv W C shape r y)=
-      ((r.arrowCongr (LinearEquiv.refl ℝ ℝ)) (encode.symm y)).toContinuousLinearMap := by
+      ((r.arrowCongr (LinearEquiv.refl ℝ ℝ)) ((encode).symm y)).toContinuousLinearMap := by
   exact (InnerProductSpace.toDual ℝ shape.ker).apply_symm_apply _
 
 theorem originalMixedOutputEquiv_pair (r : C.ker ≃ₗ[ℝ] shape.ker) (y : Coord) (Q : shape.ker) :
-    ⟪originalMixedOutputEquiv W C shape r y,Q⟫_ℝ=encode.symm y (r.symm Q) := by
+    ⟪originalMixedOutputEquiv W C shape r y,Q⟫_ℝ=(encode).symm y (r.symm Q) := by
   have identity := DFunLike.congr_fun (originalMixedOutputEquiv_dual W C shape r y) Q
   exact identity
 
@@ -85,8 +85,8 @@ theorem original_mixed_operator (a b : X) :
     _ = (InnerProductSpace.toDual ℝ shape.ker)
         (originalMixedOutputEquiv W C shape r (op a b)) Q := by
       rw [originalMixedOutputEquiv_dual,originalDirectionOperator_apply]
-      change pencilAt W C a b (r.symm Q)=encode.symm (encode (pencilAt W C a b)) (r.symm Q)
-      rw [encode.symm_apply_apply]
+      change pencilAt W C a b (r.symm Q)=(encode).symm (encode (pencilAt W C a b)) (r.symm Q)
+      rw [(encode).symm_apply_apply]
 
 /-- Every right kernel vector is transported by the same angular map. -/
 theorem original_mixed_right_iff (u v : X) :
@@ -174,11 +174,11 @@ theorem original_schur_mixed_normal_on
     (square : finrank ℝ C.ker=finrank ℝ X) (T : Submodule ℝ X) (u : X)
     (onto : Surjective (intrinsicTerminalSchur W T C u)) :
     Surjective ((rankQNormalBlock (mixed (l u))).comp
-      (mixed.comp (l.toContinuousLinearEquiv.toContinuousLinearMap.comp T.subtypeL))) := by
+      ((mixed).comp (l.toContinuousLinearEquiv.toContinuousLinearMap.comp T.subtypeL))) := by
   let lc := l.toContinuousLinearEquiv
   let e := originalMixedOutputEquiv W C shape r
-  let old := op.comp T.subtypeL
-  let actual := mixed.comp (lc.toContinuousLinearMap.comp T.subtypeL)
+  let old := (op).comp T.subtypeL
+  let actual := (mixed).comp (lc.toContinuousLinearMap.comp T.subtypeL)
   apply angular_normal_of_conjugacy (op u) (mixed (l u)) old actual lc e
   · intro v
     exact original_mixed_operator W C j shape l r pair u v
