@@ -14,14 +14,25 @@ open Set Filter Function Manifold IsManifold Bundle MeasureTheory GlobalEmbeddin
 open scoped ContDiff Topology BigOperators NNReal Classical
 namespace CriticalEmbedding.Convergence
 open Endpoint Installation Correction.Phase1 Smoothing
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2200000
+set_option synthInstance.maxHeartbeats 240000
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+@[reducible] private local instance spbChartFormNorm (n : ℕ) : NormedAddCommGroup (ChartForm (E n)) :=
+  inferInstanceAs (NormedAddCommGroup (E n →L[ℝ] StrongDual ℝ (E n)))
+@[reducible] private local instance spbChartFormSpace (n : ℕ) : NormedSpace ℝ (ChartForm (E n)) :=
+  inferInstanceAs (NormedSpace ℝ (E n →L[ℝ] StrongDual ℝ (E n)))
+
+private local instance spbFinMetric (N : ℕ) : MetricSpace (Fin N) :=
+  (MetricSpace.induced (fun i : Fin N => (i.val : ℝ)) (Nat.cast_injective.comp Fin.val_injective) inferInstance).replaceTopology
+    (by ext s; simp [isOpen_discrete])
 variable {n : ℕ}
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "Pos" => {d : ℝ // 0 < d}
 local notation "IM" => 𝓘(ℝ,X)
 local notation "IY" => 𝓘(ℝ,Y)
-set_option maxHeartbeats 1000000
-set_option synthInstance.maxHeartbeats 100000
 
 /-- At the actual wavelength the affine trigonometric carrier has a
 uniform jet price. No derivative of the quadratic chirp is removed:
@@ -42,7 +53,8 @@ theorem spatialPrimary_affine_trig (g : ℝ → ℝ) (smooth : ContDiff ℝ ∞ 
   rw [same]
   refine ⟨full.contDiffOn,full.contDiffOn.of_le (by simp),pow_nonneg (le_max_of_le_left zero_le_one) _,?_⟩
   intro k hk x _
-  rw [iteratedFDeriv_comp_add_left k (-o) f x]
+  rw [show iteratedFDeriv ℝ k (fun z ↦ f (-o+z)) x = iteratedFDeriv ℝ k f (-o+x) from
+    iteratedFDeriv_comp_add_left k (-o) x]
   change (w:ℝ)^k * ‖iteratedFDeriv ℝ k (g ∘ L) (-o+x)‖ ≤ _
   rw [L.iteratedFDeriv_comp_right smooth _ (by simp : (k:ℕ∞ω) ≤ ∞)]
   have norm := (iteratedFDeriv ℝ k g (L (-o+x))).norm_compContinuousLinearMap_le (fun _ ↦ L)
@@ -54,7 +66,7 @@ theorem spatialPrimary_affine_trig (g : ℝ → ℝ) (smooth : ContDiff ℝ ∞ 
     rw [show L = (w:ℝ)⁻¹ • ξ from rfl,norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr w.property)]
   calc
     _ ≤ (w:ℝ)^k * (1*‖L‖^k) := mul_le_mul_of_nonneg_left
-      (norm.trans (mul_le_mul_of_nonneg_right outer (by positivity))) (by positivity)
+      (norm.trans (mul_le_mul_of_nonneg_right outer (pow_nonneg (norm_nonneg L) _))) (pow_nonneg w.property.le _)
     _ = ‖ξ‖^k := by rw [one_mul,normL,← mul_pow,← mul_assoc,mul_inv_cancel₀ w.property.ne',one_mul]
     _ ≤ (max 1 ‖ξ‖)^k := pow_le_pow_left₀ (norm_nonneg _) (le_max_right _ _) _
     _ ≤ _ := pow_le_pow_right₀ (le_max_left _ _) hk
@@ -66,62 +78,62 @@ def spatialPrimaryNativePrice (g : ℕ) (freq shape : ℝ) : ℝ :=
   2*((2:ℝ)^(g+1)*(max 1 freq)^(g+1)*shape)
 
 section Native
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M]
-  {e : OpenPartialHomeomorph M X} {K : Set X} {R I : M → Y} {φ : X → ℝ} {wave : ℝ} {g : ℕ}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+  {e : OpenPartialHomeomorph M (E n)} {K : Set (E n)} {R I : M → E (criticalDim n)} {φ : E n → ℝ} {wave : ℝ} {g : ℕ}
 
-theorem SampledGaussianMaterial.native_pair (D : SampledGaussianMaterial e K R I φ wave g)
-    (small : (D.spatial:ℝ) ≤ 1) {v : ℝ} (hv : 0 ≤ v) (band : v ≤ wave)
+theorem SampledGaussianMaterial.native_pair («D» : SampledGaussianMaterial e K R I φ wave g)
+    (small : («D».spatial:ℝ) ≤ 1) {v : ℝ} (hv : 0 ≤ v) (band : v ≤ wave)
     (z : X) (hz : z ∈ K) :
-    let fee := spatialPrimaryNativePrice g ‖D.frequency‖ D.profile
+    let fee := spatialPrimaryNativePrice g ‖«D».frequency‖ «D».profile
     NativePacketBound e z g v R fee ∧ NativePacketBound e z g v I fee := by
   intro fee
-  let d := D.spatial
+  let d := «D».spatial
   let w : Pos := ⟨(d:ℝ)^2,sq_pos_of_pos d.property⟩
-  let r := GaussianPrimary.positionAmplitude D.realShape D.center d
-  let i := GaussianPrimary.positionAmplitude D.imagShape D.center d
-  let angle := fun x ↦ GaussianPrimary.phase D.frequency D.center x / (w:ℝ)
+  let r := GaussianPrimary.positionAmplitude «D».realShape «D».center d
+  let i := GaussianPrimary.positionAmplitude «D».imagShape «D».center d
+  let angle := fun x ↦ GaussianPrimary.phase «D».frequency «D».center x / (w:ℝ)
   have wd' : (w:ℝ) ≤ d := by
     change (d:ℝ)^2 ≤ d
     rw [pow_two]
     exact mul_le_of_le_one_right d.property.le small
   have w1 : (w:ℝ) ≤ 1 := wd'.trans small
-  have vw : v ≤ w := by simpa only [D.width] using band
-  have pos (a : X → Y) (h : ForcingJet (g+1) (⟨1,one_pos⟩ : Pos) D.normalized
-      (GaussianPrimary.offset D.center d '' K) (fun y ↦ GaussianPrimary.envelope y • a y) D.profile) :
-      ForcingJet (g+1) w D.native K (GaussianPrimary.positionAmplitude a D.center d) ((w:ℝ)*D.profile) := by
-    have full := gaussianPrimary_positionAmplitude_slow (g+1) d D.center a D.native D.normalized K
-      D.openNormalized D.maps D.marked _ h
-    have changed := full.change_width (v := w) (U' := D.native) (Z' := K) (le_refl (g+1)) Subset.rfl Subset.rfl
+  have vw : v ≤ w := by simpa only [«D».width] using band
+  have pos (a : X → Y) (h : ForcingJet (g+1) (⟨1,one_pos⟩ : Pos) «D».normalized
+      (GaussianPrimary.offset «D».center d '' K) (fun y ↦ GaussianPrimary.envelope y • a y) «D».profile) :
+      ForcingJet (g+1) w «D».native K (GaussianPrimary.positionAmplitude a «D».center d) ((w:ℝ)*«D».profile) := by
+    have full := gaussianPrimary_positionAmplitude_slow (g+1) d «D».center a «D».native «D».normalized K
+      «D».openNormalized «D».maps «D».marked _ h
+    have changed := full.change_width (v := w) (U' := «D».native) (Z' := K) (le_refl (g+1)) Subset.rfl Subset.rfl
     simpa only [max_eq_left ((div_le_one d.property).2 wd'),one_pow,one_mul,w] using changed
-  have re := pos _ D.realJets
-  have im := pos _ D.imagJets
+  have re := pos _ «D».realJets
+  have im := pos _ «D».imagJets
   have cs := spatialPrimary_affine_trig Real.cos Real.contDiff_cos Real.abs_iteratedDeriv_cos_le_one
-    D.frequency D.center w (g+1) D.native K
+    «D».frequency «D».center w (g+1) «D».native K
   have sn := spatialPrimary_affine_trig Real.sin Real.contDiff_sin Real.abs_iteratedDeriv_sin_le_one
-    D.frequency D.center w (g+1) D.native K
+    «D».frequency «D».center w (g+1) «D».native K
   let rc := fun x ↦ Real.cos (angle x) • r x - Real.sin (angle x) • i x
   let ic := fun x ↦ Real.sin (angle x) • r x + Real.cos (angle x) • i x
-  have Rj : ForcingJet (g+1) w D.native K rc ((w:ℝ)*fee) := by
-    have row := ForcingJet.sub D.openNative D.marked (ForcingJet.product D.openNative D.marked cs re)
-      (ForcingJet.product D.openNative D.marked sn im)
+  have Rj : ForcingJet (g+1) w «D».native K rc ((w:ℝ)*fee) := by
+    have row := ForcingJet.sub «D».openNative «D».marked (ForcingJet.product «D».openNative «D».marked cs re)
+      (ForcingJet.product «D».openNative «D».marked sn im)
     apply row.increase
     dsimp [fee,spatialPrimaryNativePrice]
     exact le_of_eq (by ring)
-  have Ij : ForcingJet (g+1) w D.native K ic ((w:ℝ)*fee) := by
-    have row := ForcingJet.add D.openNative D.marked (ForcingJet.product D.openNative D.marked sn re)
-      (ForcingJet.product D.openNative D.marked cs im)
+  have Ij : ForcingJet (g+1) w «D».native K ic ((w:ℝ)*fee) := by
+    have row := ForcingJet.add «D».openNative «D».marked (ForcingJet.product «D».openNative «D».marked sn re)
+      (ForcingJet.product «D».openNative «D».marked cs im)
     apply row.increase
     dsimp [fee,spatialPrimaryNativePrice]
     exact le_of_eq (by ring)
-  have real := Rj.congr D.openNative D.marked (g := R ∘ (e.symm : X → M)) (by
+  have real := Rj.congr «D».openNative «D».marked (g := R ∘ (e.symm : X → M)) (by
     intro x hx
-    rw [D.realPosition hx]
+    rw [«D».realPosition hx]
     exact (GaussianPrimary.position_rotation _ _ _ _ _ _).1)
-  have imag := Ij.congr D.openNative D.marked (g := I ∘ (e.symm : X → M)) (by
+  have imag := Ij.congr «D».openNative «D».marked (g := I ∘ (e.symm : X → M)) (by
     intro x hx
-    rw [D.imagPosition hx]
+    rw [«D».imagPosition hx]
     exact (GaussianPrimary.position_rotation _ _ _ _ _ _).2)
-  have convert (f : M → Y) (h : ForcingJet (g+1) w D.native K (f ∘ (e.symm : X → M)) ((w:ℝ)*fee)) :
+  have convert (f : M → Y) (h : ForcingJet (g+1) w «D».native K (f ∘ (e.symm : X → M)) ((w:ℝ)*fee)) :
       NativePacketBound e z g v f fee := by
     have nonneg : 0 ≤ fee := by dsimp [fee,spatialPrimaryNativePrice]; positivity
     constructor
@@ -129,7 +141,7 @@ theorem SampledGaussianMaterial.native_pair (D : SampledGaussianMaterial e K R I
       rw [pow_zero,one_mul,norm_iteratedFDeriv_zero] at k0
       exact k0.trans (mul_le_of_le_one_left nonneg w1)
     · intro k hk
-      rw [iteratedFDerivWithin_of_isOpen _ e.open_target (D.target (D.marked hz))]
+      rw [iteratedFDerivWithin_of_isOpen _ e.open_target («D».target («D».marked hz))]
       have k1 := h.budget.2.2 (k+1) (Nat.add_le_add_right hk 1) z hz
       have div : (w:ℝ)^k * ‖iteratedFDeriv ℝ (k+1) (f ∘ (e.symm : X → M)) z‖ ≤ fee :=
         by
@@ -143,8 +155,8 @@ theorem SampledGaussianMaterial.native_pair (D : SampledGaussianMaterial e K R I
 end Native
 
 section Observed
-variable {M ι : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M] [Fintype ι] [T2Space M]
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
+variable {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype «ι»] [T2Space M]
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M
 
 /-- Transfer the actual source fields to an occupied observation. Outside
 the closed body both fields and all their derivatives vanish. -/
@@ -152,7 +164,7 @@ theorem spatialPrimary_observed_native (site : Site) (B : FixedGaussianMaterial 
     {φ : X → ℝ} {wave : ℝ} {g : ℕ}
     (raw : SampledGaussianMaterial B.chart B.body (B.onManifold B.nativeReal)
       (B.onManifold B.nativeImag) φ wave g)
-    (small : (raw.spatial:ℝ) ≤ 1) (band : site.δ ≤ wave) (b : ι) (z : X) (hz : z ∈ site.obs b) :
+    (small : (raw.spatial:ℝ) ≤ 1) (band : site.δ ≤ wave) (b : «ι») (z : X) (hz : z ∈ site.obs b) :
     let T := site.atlas.integerPacketTransitionCost site.window site.closed site.inside g
     let P := spatialPrimaryNativePrice g ‖raw.frequency‖ raw.profile
     let budget := if (site.chart b).symm z ∈ B.chart.symm '' B.body then packetTransitionPrice T g*P else 0
@@ -193,9 +205,9 @@ variable {Center I Θ V : Type*} [Fintype Center] [Fintype I] [MeasurableSpace �
 
 /-- The exact square root in the flattened atomic quadrature; it allows
 zero intensity and does not normalize the spatial masses. -/
-theorem spatialPrimary_root_factor {h δ t ω : ℝ} (hh : 0 < h) (n : ℕ) :
-    Real.sqrt (h^((n:ℝ)*δ)*ω)*Real.sqrt t =
-      h^((n:ℝ)*δ/2)*Real.sqrt ω*Real.sqrt t := by
+theorem spatialPrimary_root_factor {h δ t «ω» : ℝ} (hh : 0 < h) (n : ℕ) :
+    Real.sqrt (h^((n:ℝ)*δ)*«ω»)*Real.sqrt t =
+      h^((n:ℝ)*δ/2)*Real.sqrt «ω»*Real.sqrt t := by
   rw [Real.sqrt_mul (Real.rpow_nonneg hh.le _),Real.sqrt_eq_rpow (h^((n:ℝ)*δ)),
     ← Real.rpow_mul hh.le,show (n:ℝ)*δ*(1/2) = (n:ℝ)*δ/2 by ring]
 
@@ -236,7 +248,8 @@ theorem spatialPrimary_active_root_sum (index : I ≃ Center × Fin N)
     _ = ∑ i : I, if i ∈ active then
           Real.sqrt (h^((n:ℝ)*δ)*(R (index i).1).weight (index i).2)*Real.sqrt (t i)*p i else 0 := by simp
     _ = ∑ s : Center × Fin N, Real.sqrt ((R s.1).weight s.2)*q s.1 s.2 :=
-      (Finset.sum_congr rfl (fun i _ ↦ term i)).trans (index.sum_comp _)
+      (Finset.sum_congr rfl (fun i _ ↦ term i)).trans
+        (index.sum_comp (fun s : Center × Fin N ↦ Real.sqrt ((R s.1).weight s.2)*q s.1 s.2))
     _ = ∑ c : Center, ∑ j : Fin N, Real.sqrt ((R c).weight j)*q c j := Fintype.sum_prod_type _
     _ = ∑ c ∈ centers, ∑ j : Fin N, Real.sqrt ((R c).weight j)*q c j :=
       (Finset.sum_subset (Finset.subset_univ centers) (fun c _ hc ↦ by simp [away c hc])).symm
@@ -273,8 +286,8 @@ theorem spatialPrimary_depth_ratio {h w d b γ : ℝ} (hh : 0 < h) (h1 : h ≤ 1
 
 /-- The attained standard state supplies the margin for both surviving
 primary widths, including the coarse one. -/
-theorem PhysicalIterationStandard.spatialPrimary_ratio {M ι : Type*} [TopologicalSpace M] [ChartedSpace X M]
-    [IsManifold IM ∞ M] [Fintype ι] {A : BufferedScalarAtlas ι n M} {c : ι → X}
+theorem PhysicalIterationStandard.spatialPrimary_ratio {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace X M]
+    [IsManifold IM ∞ M] [Fintype «ι»] {A : BufferedScalarAtlas «ι» n M} {c : «ι» → X}
     {s : Pos} {hs : (s:ℝ) ≤ 1} {B : ℕ → TransferBlock}
     {metric : ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)}
     {Fstar : M → Y} {σ : ℝ} {r : ℕ} {p : PhysicalIterationState (n:=n) (M:=M)}
@@ -286,10 +299,16 @@ theorem PhysicalIterationStandard.spatialPrimary_ratio {M ι : Type*} [Topologic
     d/b ≤ h^(physicalFeedbackMargin r) ∧
       h^x*(d/b)^(nativeGridFeedbackDepth n r+1) ≤ h^(2:ℝ) := by
   intro h d b
-  have ratio := gaussian_radius_buffer_margin std reserve coarse
+  have ratio : Real.sqrt (p.amplitude^x)/(p.width*p.amplitude^(B r).ε) ≤
+      p.amplitude^(physicalFeedbackMargin r) := by
+    have buffer : p.width*p.amplitude^(B r).ε = p.amplitude^(p.incomingExponent+(B r).ε) :=
+      (Real.rpow_add p.positive _ _).symm
+    rw [buffer,Real.sqrt_eq_rpow,←Real.rpow_mul p.positive.le,←Real.rpow_sub p.positive]
+    apply Real.rpow_le_rpow_of_exponent_ge p.positive p.small.le
+    linarith only [std.feedback_margin reserve,coarse]
   exact ⟨ratio,(spatialPrimary_depth_ratio p.positive p.small.le (Real.rpow_nonneg p.positive.le _)
     (Real.rpow_le_one p.positive.le p.small.le ((blockExponent_pos r).le.trans coarse)) (Real.sqrt_nonneg _)
-    (mul_pos p.width_pos (Real.rpow_pos_of_pos p.positive _)) ratio _ (by
+    (mul_pos p.width_pos (Real.rpow_pos_of_pos p.positive _)) ratio (nativeGridFeedbackDepth n r+1) (by
       linarith only [(nativeGridFeedbackDepth_spec n r).1] )).2⟩
 
 /-- Shrinking the two sampling exponents absorbs the explicit center
@@ -310,8 +329,8 @@ theorem spatialPrimary_choose_loss (n r : ℕ) (grid tail : ℝ≥0) :
 theorem spatialPrimary_two_charges {h loss A P E v e : ℝ} (hh : 0 < h) (small : h ≤ 1)
     (ha : 0 ≤ A) (hp : 0 ≤ P) (he : 0 ≤ E) (reserve : loss ≤ 1/40)
     (value : v ≤ A*P*h^(-loss)) (residual : e ≤ A*(E*h^(2:ℝ))*h^(-loss)) :
-    |Real.sqrt h|*v ≤ (A*P)*h^(1/2-1/40:ℝ) ∧
-      |Real.sqrt h|*e ≤ (A*E)*h^(2+1/8:ℝ) := by
+    |Real.sqrt h| * v ≤ (A*P)*h^(1/2-1/40:ℝ) ∧
+      |Real.sqrt h| * e ≤ (A*E)*h^(2+1/8:ℝ) := by
   rw [abs_of_nonneg (Real.sqrt_nonneg _),Real.sqrt_eq_rpow]
   constructor
   · calc
@@ -341,7 +360,7 @@ theorem spatialPrimary_grid_fee (R : ∀ c, PositiveMomentRule (μ c) (φ c) N)
     (halo radius P : ℝ≥0) (t p : Slot → ℝ)
     (intensity : ∀ a ∈ active, t a ≤ (radius:ℝ)^2)
     (price : ∀ a ∈ active, p a ≤ P)
-    (near : ∀ a ∈ active, ∀ j, |coordinate (tag (ix a).1) j - (index (ix a).1 j:ℝ)| ≤
+    («near» : ∀ a ∈ active, ∀ j, |coordinate (tag (ix a).1) j - (index (ix a).1 j:ℝ)| ≤
       (halo:ℝ)*h^(-(δ+ν))) :
     let A := (Fintype.card J:ℝ)*(2*(halo:ℝ)+5)^n*Real.sqrt N*radius
     (∑ a ∈ active, Real.sqrt (spatialPrimaryMass R (fun _ ↦ h^((n:ℝ)*δ)) a)*Real.sqrt (t a)*p a) ≤
@@ -350,12 +369,12 @@ theorem spatialPrimary_grid_fee (R : ∀ c, PositiveMomentRule (μ c) (φ c) N)
   intro A
   let centers := active.image (fun a ↦ (ix a).1)
   have covered (a : Slot) (ha : a ∈ active) : (ix a).1 ∈ centers := Finset.mem_image_of_mem _ ha
-  have root := spatialPrimary_active_root_sum ix R active centers covered t radius P intensity p price hh n
+  have root := spatialPrimary_active_root_sum (δ := δ) ix R active centers covered t radius P intensity p price hh n
   have count := primary_grid_card_of_real_coordinate_bounds centers tag index unique coordinate
     (mul_nonneg halo.2 (Real.rpow_nonneg hh.le _)) (by
       intro c hc j
       obtain ⟨a,ha,rfl⟩ := Finset.mem_image.mp hc
-      exact near a ha j)
+      exact «near» a ha j)
   have big : 1 ≤ h^(-(δ+ν)) := by
     simpa using Real.rpow_le_rpow_of_exponent_ge hh small (show -(δ+ν) ≤ 0 by linarith)
   have factor : 2*((halo:ℝ)*h^(-(δ+ν)))+5 ≤ (2*(halo:ℝ)+5)*h^(-(δ+ν)) := by nlinarith only [big]
@@ -380,8 +399,8 @@ theorem spatialPrimary_grid_fee (R : ∀ c, PositiveMomentRule (μ c) (φ c) N)
 end Kernel
 
 section SourceProjection
-variable {M ι : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M] [T2Space M] [Fintype ι]
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
+variable {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [Fintype «ι»]
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M
 
 /-- Read C's projection on the same chart indicator, at the same
 positive width and with precisely the growing cutoff of this mark. -/
@@ -418,7 +437,7 @@ theorem spatialPrimary_projection_row {L : Site} (B : FixedGaussianMaterial L)
     (smooth : ∀ x ∈ B.body, ∀ u v, ContDiffAt ℝ m (row u v) x)
     (jets : ∀ x ∈ B.body, ∀ k ≤ m, ∀ u v, L.δ^k*‖iteratedFDeriv ℝ k (row u v) x‖ ≤ (E:ℝ)*‖u‖*‖v‖)
     (ratio : (B.width:ℝ)^2*((B.width:ℝ)/buffer)^S ≤ L.amplitude^(2:ℝ))
-    (b : ι) (z : X) (hz : z ∈ L.obs b) (k : ℕ) (hk : k ≤ m) (u v : X) :
+    (b : «ι») (z : X) (hz : z ∈ L.obs b) (k : ℕ) (hk : k ≤ m) (u v : X) :
     let price := gaussianProjectionFactor L.atlas L.window L.closed L.inside m*E*L.amplitude^(2:ℝ)
     let charge := if (L.chart b).symm z ∈ B.chart.symm '' B.body then price else 0
     Nonempty (QuarticComponentJet (fun y ↦ quarticPacketComponent (L.chart b) u v
@@ -446,14 +465,15 @@ theorem spatialPrimary_projection_row {L : Site} (B : FixedGaussianMaterial L)
     rw [← eq,B.chart.right_inv (B.target hx)]
     exact hx
   let gain := (B.width:ℝ)^2*((B.width:ℝ)/buffer)^S
-  have gain0 : 0 ≤ gain := by dsimp [gain]; positivity
+  have gain0 : 0 ≤ gain := mul_nonneg (sq_nonneg _) (pow_nonneg (div_nonneg B.width.2.le buffer.2.le) _)
   let unit := (E:ℝ)*L.amplitude^(2:ℝ)
   have unit0 : 0 ≤ unit := mul_nonneg E.2 (Real.rpow_nonneg L.positive.le _)
   have read (q : ℕ) (hq : q ≤ k) (a d : X) :
       L.δ^q*‖iteratedFDeriv ℝ q (F.sourceProjection L.reference L.σ a d) (B.chart ((L.chart b).symm z))‖ ≤ unit*‖a‖*‖d‖ := by
     let x := B.chart ((L.chart b).symm z)
     have reg := (smooth x xmem a d).of_le (show (q:ℕ∞ω) ≤ (m:ℕ∞ω) by exact_mod_cast hq.trans hk)
-    rw [((exactRow x xmem a d).iteratedFDeriv ℝ q).eq_of_nhds,iteratedFDeriv_const_smul_apply' reg,
+    have germ : B.spatialSite.sourceProjection L.reference L.σ a d =ᶠ[𝓝 x] (fun t ↦ gain • row a d t) := exactRow x xmem a d
+    rw [(germ.iteratedFDeriv ℝ q).eq_of_nhds,iteratedFDeriv_const_smul_apply' reg,
       norm_smul,Real.norm_eq_abs,abs_of_nonneg gain0]
     calc
       _ = gain*(L.δ^q*‖iteratedFDeriv ℝ q (row a d) x‖) := by ring
@@ -472,14 +492,14 @@ theorem spatialPrimary_projection_row {L : Site} (B : FixedGaussianMaterial L)
 end SourceProjection
 
 section Placed
-variable {C J Θ V M ι : Type*} [Fintype C] [Fintype J] [MeasurableSpace Θ]
+variable {C J Θ V M «ι» : Type*} [Fintype C] [Fintype J] [MeasurableSpace Θ]
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
-  [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M] [T2Space M] [Fintype ι]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [Fintype «ι»]
   {N : ℕ} {μ : C → Measure Θ} {φ : C → Θ → V}
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M
 local notation "Slot" => Fin (Fintype.card (C × Fin N))
 local notation "ix" => spatialPrimaryIndex C N
-variable (L : Site) (R : ∀ c, PositiveMomentRule (μ c) (φ c) N)
+variable (L : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (R : ∀ c, PositiveMomentRule (μ c) (φ c) N)
   (original : C → Θ → FixedGaussianMaterial L) (t : C → Θ → ℝ)
 local notation "nodeₚ" => (fun a : Slot ↦ (R (ix a).1).node (ix a).2)
 local notation "matₚ" => (fun a : Slot ↦ original (ix a).1 (nodeₚ a))
@@ -501,9 +521,9 @@ def spatialPrimaryCosts_of_reconstruction (m depth r S : ℕ)
     (depthPaid : nativeGridFeedbackDepth n r+1 ≤ S)
     (δ ν : ℝ) (hδ : 0 ≤ δ) (hν : 0 ≤ ν) (reserve : spatialPrimaryLoss n δ ν ≤ 1/40)
     (tag : C → J) (index : C → Fin n → ℤ) (unique : Injective (fun c ↦ (tag c,index c)))
-    (coordinate : ι → X → J → Fin n → ℝ) (halo radius freq shape E : ℝ≥0)
+    (coordinate : «ι» → X → J → Fin n → ℝ) (halo radius freq shape E : ℝ≥0)
     (intensity : ∀ a : Slot, tₚ a ≤ (radius:ℝ)^2)
-    (near : ∀ b z, z ∈ L.obs b → ∀ a ∈ occₚ b z, ∀ j,
+    («near» : ∀ b z, z ∈ L.obs b → ∀ a ∈ occₚ b z, ∀ j,
       |coordinate b z (tag (ix a).1) j - (index (ix a).1 j:ℝ)| ≤ (halo:ℝ)*L.amplitude^(-(δ+ν)))
     (raw : ∀ a : Slot, SampledGaussianMaterial (matₚ a).chart (matₚ a).body
       ((matₚ a).onManifold (matₚ a).nativeReal) ((matₚ a).onManifold (matₚ a).nativeImag)
@@ -529,7 +549,7 @@ def spatialPrimaryCosts_of_reconstruction (m depth r S : ℕ)
   let coef (a : Slot) := Real.sqrt (mass a)*Real.sqrt (tₚ a)
   let B := matₚ
   let h := L.amplitude
-  let charge (b : ι) (z : X) (C₀ : ℝ) (a : Slot) := coef a * (if a ∈ occₚ b z then C₀ else 0)
+  let charge (b : «ι») (z : X) (C₀ : ℝ) (a : Slot) := coef a * (if a ∈ occₚ b z then C₀ else 0)
   have c0 (a : Slot) : 0 ≤ coef a := mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
   have hpos := L.positive
   have space0 (c : C) : 0 ≤ space c := Real.rpow_nonneg hpos.le _
@@ -543,17 +563,17 @@ def spatialPrimaryCosts_of_reconstruction (m depth r S : ℕ)
   have P0 : 0 ≤ P := mul_nonneg tr0 (by unfold spatialPrimaryNativePrice; positivity)
   have A0 : 0 ≤ A := by dsimp [A,spatialPrimaryTotalPrice]; positivity
   have decomp (a : Slot) :
-      (cellsₚ.positions (spatialPrimaryLaw R space) id (spatialPrimaryRaw R Gₚ)).realPosition a =
+      ((cellsₚ).positions (spatialPrimaryLaw R space) id (spatialPrimaryRaw R Gₚ)).realPosition a =
           coef a • (B a).onManifold (B a).nativeReal ∧
-      (cellsₚ.positions (spatialPrimaryLaw R space) id (spatialPrimaryRaw R Gₚ)).imagPosition a =
+      ((cellsₚ).positions (spatialPrimaryLaw R space) id (spatialPrimaryRaw R Gₚ)).imagPosition a =
           coef a • (B a).onManifold (B a).nativeImag := by
     rw [spatialPrimary_indexed_positions R space space0]
     exact ⟨(mul_smul _ _ _).symm,(mul_smul _ _ _).symm⟩
-  have paid (b : ι) (z : X) (hz : z ∈ L.obs b) (v : ℝ) (vn : 0 ≤ v) :
+  have paid (b : «ι») (z : X) (hz : z ∈ L.obs b) (v : ℝ) (vn : 0 ≤ v) :
       ∑ a, charge b z v a ≤ A*v*h^(-spatialPrimaryLoss n δ ν) := by
     let cap : ℝ≥0 := ⟨v,vn⟩
     have grid := spatialPrimary_grid_fee R (occₚ b z) tag index unique (coordinate b z) h δ ν hpos L.small
-      hδ hν halo radius cap tₚ (fun _ ↦ v) (fun a _ ↦ intensity a) (fun _ _ ↦ le_rfl) (near b z hz)
+      hδ hν halo radius cap tₚ (fun _ ↦ v) (fun a _ ↦ intensity a) (fun _ _ ↦ le_rfl) («near» b z hz)
     have equal : (∑ a, charge b z v a) = ∑ a ∈ occₚ b z, coef a*v := by
       simp only [charge,mul_ite,mul_zero,activeIntegerPacketModes,Finset.sum_filter,Finset.mem_filter,Finset.mem_univ,true_and]
     exact equal.trans_le grid
@@ -566,7 +586,7 @@ def spatialPrimaryCosts_of_reconstruction (m depth r S : ℕ)
     exact (spatialPrimary_depth_ratio hpos L.small (sq_nonneg _) (pow_le_one₀ (B a).width.property.le (small a))
       (B a).width.property.le buffer.property (bufferRatio a) S bought).2
   have realFee0 : 0 ≤ Q*h^(2:ℝ) := mul_nonneg Q0 (Real.rpow_nonneg hpos.le _)
-  have totals (b : ι) (z : X) (hz : z ∈ L.obs b) := spatialPrimary_two_charges hpos L.small A0 P0 Q0 reserve
+  have totals (b : «ι») (z : X) (hz : z ∈ L.obs b) := spatialPrimary_two_charges hpos L.small A0 P0 Q0 reserve
     (paid b z hz P P0) (paid b z hz (Q*h^(2:ℝ)) realFee0)
   refine { value := fun b z a ↦ charge b z P a
            error := fun b z _ a ↦ charge b z (Q*h^(2:ℝ)) a
@@ -603,20 +623,23 @@ def spatialPrimaryCosts_of_reconstruction (m depth r S : ℕ)
     let f := fun y ↦ quarticPacketComponent (L.chart b) u v
       (linearStrain (I:=IM) L.σ L.reference ((B a).onManifold (B a).nativeReal)) y
     have actual : (fun y ↦ quarticPacketComponent (L.chart b) u v (linearStrain (I:=IM) L.σ L.reference
-        ((cellsₚ.positions (spatialPrimaryLaw R space) id (spatialPrimaryRaw R Gₚ)).realPosition a)) y) = coef a • f := by
+        (((cellsₚ).positions (spatialPrimaryLaw R space) id (spatialPrimaryRaw R Gₚ)).realPosition a)) y) = coef a • f := by
       rw [(decomp a).1]
       exact funext fun y ↦ primary_strain_smul L.reference _ (B a).real_spec.1 L.σ (coef a) _ _ _ y
     rw [actual]
     have weight := primary_jet_nonnegative_smul (c0 a) p
-    simpa only [charge,activeIntegerPacketModes,Finset.mem_filter,Finset.mem_univ,true_and,mul_assoc] using weight
+    simp only [charge,activeIntegerPacketModes,Finset.mem_filter,Finset.mem_univ,true_and,Q,h,mul_assoc] at weight ⊢
+    exact weight
   · intro b z hz
-    simpa only [pow_one,zero_add,mul_zero,zero_div,Real.rpow_zero,mul_one] using (totals b z hz).1
+    simp only [pow_one,zero_add,mul_zero,zero_div,Real.rpow_zero,mul_one]
+    exact (totals b z hz).1
   · intro b z hz k hk
-    simpa only [pow_one] using (totals b z hz).2
+    simp only [pow_one]
+    exact (totals b z hz).2
 
 /-- The coordinate argument of the spatial fee follows from the actual
 material center, the source chart and the growing compact cutoff. -/
-theorem spatialPrimary_active_coordinates (tag : C → J) (chartOf : J → ι)
+theorem spatialPrimary_active_coordinates (tag : C → J) (chartOf : J → «ι»)
     (origin : J → X) (mesh : J → Pos) (index : C → Fin n → ℤ)
     (sourceEq : ∀ a : Slot, (matₚ a).source = chartOf (tag (ix a).1))
     (centerEq : ∀ a : Slot, (matₚ a).center = nativeGridCenter (origin (tag (ix a).1))
@@ -625,7 +648,7 @@ theorem spatialPrimary_active_coordinates (tag : C → J) (chartOf : J → ι)
     (spacing : ∀ a : Slot, (mesh (tag (ix a).1):ℝ) = ((matₚ a).width:ℝ)*L.amplitude^δ)
     (cutoff : ∀ a : Slot, ∀ y ∈ tsupport (matₚ a).cutoff, ∀ j,
       |y j| ≤ (halo:ℝ)*L.amplitude^(-ν))
-    (b : ι) (z : X) :
+    (b : «ι») (z : X) :
     let coordinate := fun t : J ↦ (mesh t:ℝ)⁻¹ • ((L.chart (chartOf t)) ((L.chart b).symm z)-origin t)
     ∀ a ∈ occₚ b z, ∀ j, |coordinate (tag (ix a).1) j - (index (ix a).1 j:ℝ)| ≤
       (halo:ℝ)*L.amplitude^(-(δ+ν)) := by
@@ -655,10 +678,10 @@ end Placed
 /-- Specialize the growing menu at the genuinely chosen mark. This is
 the raw pair and both early numerical caps used by the spatial costs
 constructor; the displayed radius is also the one in its buffer ratio. -/
-theorem GrowingPrimaryMenu.spatial_raw_prices {P J M ι : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
-    [FiniteDimensional ℝ P] [Fintype J] [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M]
-    [T2Space M] [Fintype ι] (A : GrowingPrimaryMenu J P n)
-    (L : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M) (source : ι) (p : P) (hp : p ∈ A.parameters)
+theorem GrowingPrimaryMenu.spatial_raw_prices {P J M «ι» : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
+    [FiniteDimensional ℝ P] [Fintype J] [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    [T2Space M] [Fintype «ι»] (A : GrowingPrimaryMenu J P n)
+    (L : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (source : «ι») (p : P) (hp : p ∈ A.parameters)
     (o : X) (d : Pos) (ν : ℝ) (hn : 0 ≤ ν)
     (fit : primaryCutoffBody (fun y : X ↦ A.cutoff (L.amplitude^ν • y)) o d ⊆ (L.chart source).target)
     (window : (L.chart source).symm '' primaryCutoffBody (fun y : X ↦ A.cutoff (L.amplitude^ν • y))
@@ -672,8 +695,8 @@ theorem GrowingPrimaryMenu.spatial_raw_prices {P J M ι : Type*} [NormedAddCommG
   exact ⟨A.sampled L source p o d ρ fit window hp (Real.rpow_le_one L.positive.le L.small hn) g,rfl,rfl,rfl⟩
 
 section Scheduled
-variable {M ι : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M] [Fintype ι]
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
+variable {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype «ι»]
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M
 
 /-- The expenditure on one observation of the attained primary. An
 empty observation set costs zero; a nonnegative price is unchanged by
@@ -681,16 +704,16 @@ the positive part. Both costs refer to the same selected positions. -/
 def spatialPrimaryObservedDebit {N m d : ℕ} (site : Site) (law : Measure (Fin N)) [IsFiniteMeasure law]
     (G : GlobalSamplingPrimary (Fin N) n M) (wave : Fin N → ℝ) {K fee : ℝ}
     (cost : SampledPrimaryCosts (fixedLabelCells N) law id G wave site m d K fee)
-    (b : ι) (z : X) (k : ℕ) : ℝ := by
+    (b : «ι») (z : X) (k : ℕ) : ℝ := by
   classical
   exact if z ∈ site.obs b then
-    max 0 (|Real.sqrt site.amplitude|*∑ a, cost.value b z a) +
-    max 0 (|Real.sqrt site.amplitude|*∑ a, cost.error b z k a) else 0
+    max 0 (|Real.sqrt site.amplitude| * ∑ a, cost.value b z a) +
+    max 0 (|Real.sqrt site.amplitude| * ∑ a, cost.error b z k a) else 0
 
 theorem spatialPrimaryObservedDebit_bound {N m d : ℕ} (site : Site) (law : Measure (Fin N)) [IsFiniteMeasure law]
     (G : GlobalSamplingPrimary (Fin N) n M) (wave : Fin N → ℝ) {K fee : ℝ}
     (cost : SampledPrimaryCosts (fixedLabelCells N) law id G wave site m d K fee)
-    (kn : 0 ≤ K) (en : 0 ≤ fee) (b : ι) (z : X) (k : ℕ) (hk : k ≤ m) :
+    (kn : 0 ≤ K) (en : 0 ≤ fee) (b : «ι») (z : X) (k : ℕ) (hk : k ≤ m) :
     0 ≤ spatialPrimaryObservedDebit site law G wave cost b z k ∧
       spatialPrimaryObservedDebit site law G wave cost b z k ≤ (K+fee)*site.amplitude^(1/3:ℝ) := by
   classical
@@ -698,11 +721,11 @@ theorem spatialPrimaryObservedDebit_bound {N m d : ℕ} (site : Site) (law : Mea
   · rw [spatialPrimaryObservedDebit,if_pos hz]
     have mcap := cost.movement b z hz
     have ecap := cost.comparison b z hz k hk
-    have m' : |Real.sqrt site.amplitude|*(∑ a, cost.value b z a) ≤ K*site.amplitude^(1/3:ℝ) := by
+    have m' : |Real.sqrt site.amplitude| * (∑ a, cost.value b z a) ≤ K*site.amplitude^(1/3:ℝ) := by
       apply (show _ ≤ K*site.amplitude^(1/2-1/40:ℝ) by
         simpa only [zero_add,mul_zero,zero_div,Real.rpow_zero,mul_one,pow_one] using mcap).trans
       exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_ge site.positive site.small (by norm_num)) kn
-    have e' : |Real.sqrt site.amplitude|*(∑ a, cost.error b z k a) ≤ fee*site.amplitude^(1/3:ℝ) :=
+    have e' : |Real.sqrt site.amplitude| * (∑ a, cost.error b z k a) ≤ fee*site.amplitude^(1/3:ℝ) :=
       (show _ ≤ fee*site.amplitude^(2+1/8:ℝ) by simpa only [pow_one] using ecap).trans
         (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_ge site.positive site.small (by norm_num)) en)
     rw [add_mul]
@@ -725,7 +748,7 @@ theorem spatialPrimary_scheduled_charges (entry : ℕ → ℕ) (strict : StrictM
     (G : ∀ j, GlobalSamplingPrimary (Fin (slots j)) n M) (wave : ∀ j, Fin (slots j) → ℝ)
     (cost : ∀ j, SampledPrimaryCosts (fixedLabelCells (slots j)) (law j) id (G j) (wave j)
       (site j) (m j) (d j) (K (stageIndex entry j)) (E₀ (stageIndex entry j)))
-    (observe : ℕ → ι) (point : ℕ → X) (order : ℕ → ℕ) (grade : ∀ j, order j ≤ m j) :
+    (observe : ℕ → «ι») (point : ℕ → X) (order : ℕ → ℕ) (grade : ∀ j, order j ≤ m j) :
     let q := fun j ↦ spatialPrimaryObservedDebit (site j) (law j) (G j) (wave j) (cost j) (observe j) (point j) (order j)
     (∀ r, ∑ j ∈ Finset.Ico (entry r) (entry (r+1)), q j ≤ movementQuota ρ r) ∧
       Summable q ∧ (∑' j, q j) ≤ ρ/4 := by
