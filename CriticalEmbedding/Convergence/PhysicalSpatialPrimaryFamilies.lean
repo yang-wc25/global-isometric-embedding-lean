@@ -168,6 +168,7 @@ theorem spatialPrimaryMass_total (space : C → ℝ) :
   refine (spatialPrimary_sum (fun p : C × Fin N ↦ space p.1 * (R p.1).weight p.2)).trans ?_
   apply Finset.sum_congr rfl
   intro c _
+  change (∑ j : Fin N, space c * (R c).weight j) = space c
   rw [← Finset.mul_sum, (R c).total, mul_one]
 
 def spatialPrimaryLaw (space : C → ℝ) : Measure (Fin (Fintype.card (C × Fin N))) :=
@@ -256,7 +257,7 @@ theorem spatialPrimaryWeight_field (space : C → ℝ) (nonneg : ∀ c, 0 ≤ sp
   change (∑ j, Real.sqrt (space c) • ((R c).positions (G c)).realPosition j) =
     Real.sqrt (space c) • ((0 : M → Y) + ∑ j,
       ((fixedLabelCells N).positions (R c).indexMass id ((G c).select (R c).node)).realPosition j)
-  rw [zero_add, (R c).indexed_positions, Finset.smul_sum]
+  rw [zero_add, (R c).indexed_positions, Finset.smul_sum] <;> rfl
 
 /-- The same spatial masses multiply the Hermitian means, with both
 quadratures retained. Angular means still refer to their original laws. -/
@@ -277,7 +278,9 @@ theorem spatialPrimary_hermitian_diagonal (space : C → ℝ) (nonneg : ∀ c, 0
   simp_rw [each]
   refine (spatialPrimary_sum (fun p : C × Fin N ↦
     space p.1 • ((R p.1).weight p.2 • (G p.1).chartMean e ((R p.1).node p.2) z))).trans ?_
-  exact Finset.sum_congr rfl (fun c _ ↦ (Finset.smul_sum ..).symm)
+  apply Finset.sum_congr rfl
+  intro c _
+  rw [Finset.smul_sum] <;> rfl
 
 /-- Integer phase averaging sees this exact diagonal. Its label is the
 flattened original center and angular slot, not the selected mark value. -/
