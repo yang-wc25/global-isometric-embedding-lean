@@ -47,7 +47,8 @@ theorem material_full_schur_onto
   have ht := (materialKernelRieszPencil_normal W C ⊤ x).mpr h
   intro z
   obtain ⟨v,hv⟩ := ht z
-  exact ⟨(v : X),hv⟩
+  refine ⟨(v : X), ?_⟩
+  simpa only [ContinuousLinearMap.comp_apply, Submodule.coe_subtypeL', Submodule.coe_subtype] using hv
 
 /-- The normal derivative on an injective frame gives the normal on
 its actual range. This keeps the allowed plane attached to that frame. -/
@@ -162,26 +163,29 @@ theorem exists_material_signed_group_patch
     have hz' : small w = 0 := by rw [hz,map_zero]
     exact huneX (hw.symm.trans hz')
   have husign : 0 < s * kernelForm W C τ (u : X) (u : X) := by
-    have h := (hsmall w hwne).1
+    have h : 0 < s * materialStressQuadratic W C τ (small w) := (hsmall w hwne).1
     rw [hw] at h
     exact h
   have huavoid : (u : X) ∉ bad := by
-    have h := (hsmall w hwne).2
+    have h : small w ∉ bad := (hsmall w hwne).2
     rwa [hw] at h
   have hiw : inc w ≠ 0 := fun hz =>
     hwne (hinc (hz.trans inc.map_zero.symm))
   have hamb : Function.Surjective ((rankQNormalBlock (A (T (inc w)))).comp A) := by
-    change Function.Surjective ((rankQNormalBlock (A (small w))).comp A)
-    rw [hw]
-    exact material_full_schur_onto W C u ((houtside u huneX huavoid).1)
+    have hcong : ∀ y : X, y = (u : X) → Function.Surjective ((rankQNormalBlock (A y)).comp A) := by
+      rintro _ rfl
+      exact material_full_schur_onto W C u ((houtside u huneX huavoid).1)
+    exact hcong (T (inc w)) hw
   have hallowed := frame_normal_onto_range A T (inc w) (hTnormal (inc w) hiw hamb)
   let P := T.range
   let up : P := ⟨u,⟨inc w,hw⟩⟩
   have hup : Function.Surjective (intrinsicTerminalSchur W P C (up : X)) := by
     apply (materialKernelRieszPencil_normal W C P up).mp
-    change Function.Surjective ((rankQNormalBlock (A (u : X))).comp (A.comp P.subtypeL))
-    change Function.Surjective ((rankQNormalBlock (A (small w))).comp (A.comp P.subtypeL)) at hallowed
-    rwa [hw] at hallowed
+    have hcong : ∀ y : X, y = (u : X) →
+        Function.Surjective ((rankQNormalBlock (A y)).comp (A.comp P.subtypeL)) →
+        Function.Surjective ((rankQNormalBlock (A (u : X))).comp (A.comp P.subtypeL)) := by
+      rintro _ rfl h; exact h
+    exact hcong (T (inc w)) hw hallowed
   obtain ⟨D,hDdim,hDplane,hDa,hDnormal⟩ := exists_held_signed_projective_sheet_below_high_point
     W C hC (by rwa [hn]) (by rwa [hn]) (by omega) P up τ s badᶜ hbad.isOpen_compl
       huavoid husign hhigh rfl hup
@@ -214,8 +218,7 @@ theorem exists_material_signed_group_patch
   have hK : finrank ℝ C.ker=finrank ℝ X := by omega
   let D' : ExactSignedProjectiveSheet W C τ s (D.φ '' D.U) r :=
     { D with onSheet := fun y hy => ⟨y,hy,rfl⟩ }
-  refine ⟨{ plane := P, planeDimension := hTdim, chart := D, dimension := hdk,
-    inPlane := hDplane, analytic := hDa, normal := hDnormal, step := ?_ }⟩
+  refine ⟨MaterialSignedGroupPatch.mk P hTdim D hdk hDplane hDa hDnormal ?_⟩
   apply signedGroupStep_of_cubic_bad_charts W C hC τ s (D.φ '' D.U) β mask r R G J D' B
     (by rwa [hn]) hK hsymm hr hrank hdouble
   · change r*G+finrank ℝ X<D.d+R

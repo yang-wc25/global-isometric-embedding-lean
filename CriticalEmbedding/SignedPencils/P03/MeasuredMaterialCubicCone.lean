@@ -23,7 +23,7 @@ section BasicResidual
 
 variable {Z X N : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     [NormedAddCommGroup N] [NormedSpace ℝ N]
-    [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
 
 def supportedMaterialResidual (T : MaterialCubicOperator Z X) (hT : Function.Injective (materialCubicForm T))
     (C : Z →L[ℝ] N) : materialCubicHeld T →ₗ[ℝ] N :=
