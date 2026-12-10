@@ -56,7 +56,8 @@ theorem inventory_graph_height_margin (h₇ : 7≤n) (f : M → Amb) (height : M
     simpa only [comp_def,criticalHeightReadout_graph] using hm
   have moved := heightMargins_scaled_isometry old (show (0:ℝ)<1 by norm_num) A.toLinearIsometry
   have projected : Draft.heightMargins (graphHeight (2*n-1) («D».beforePulse+1) ∘ P) d cb db := by
-    simpa only [P,comp_def,graphHeight_referenceGraph,inventoryHeight,A,map_smul,one_smul,one_mul] using moved
+    simp only [P,comp_def,graphHeight_referenceGraph,inventoryHeight,A,map_smul,one_smul,one_mul] at moved ⊢
+    exact moved
   exact ⟨projected,heightMargins_of_linear_projection (graphHeight _ _) (graphHeight_norm_le _ _) projected⟩
 
 theorem same_horizontal_door (f : M → Amb) : ProjectionDoor (n := n) f f := by
@@ -78,14 +79,14 @@ private theorem actual_normal_dimension {a : ℕ} (P : M → CriticalEmbedding.E
   exact h
 
 variable (f : M → ReferenceAmbient n) (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (s : ℝ)
-  (hf : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height)
-  (inj : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+  (hf : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) ∞ f) (hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
+  (inj : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x))
 local notation "height₀" => inventoryHeight «D» height
 local notation "P₀" => referenceGraph f height₀ s
 local notation "sourceNormal" x => normalSpace (I := IM) f x
 local notation "targetNormal" x => normalSpace (I := IM) P₀ x
-local notation "slope" x => actualGraphSlope f height₀ s inj x
-local notation "polar" x => horizontalPolarReader f f (same_horizontal_door f) x
+local notation "slope" x => actualGraphSlope (n := n) (d := 2*n-1) (m := «D».beforePulse) f height₀ s inj x
+local notation "polar" x => horizontalPolarReader (n := n) (d := 2*n-1) f f (same_horizontal_door (n := n) f) x
 
 /-- The surjectivity of this split is internal. The source dimension is
 the vertical inventory plus the original horizontal normal dimension. -/
@@ -99,12 +100,12 @@ def inventoryNormalSplit (x : M) :
         f height₀ s hf (inventoryHeight_smooth «D» hh) inj x
     exact (congrArg (fun U : Submodule ℝ Graph => S v ∈ U) space).mpr
       (graphSplitReader_mem (slope x) (polar x) v)
-  let A : WithLp 2 (Paid × sourceNormal x) →ₗᵢ[ℝ] targetNormal x :=
-    (S.toLinearMap.codRestrict _ mem).isometryOfInner (fun v w => S.inner_map_map v w)
+  let restricted := S.toLinearMap.codRestrict (targetNormal x) mem
+  let A := restricted.isometryOfInner (fun v w => S.inner_map_map v w)
   have graphInj := injective_mfderiv_referenceGraph (hf.mdifferentiableAt (by simp))
     ((inventoryHeight_smooth «D» hh).mdifferentiableAt (by simp)) (inj x) s
-  have source := actual_normal_dimension f x (inj x)
-  have target := actual_normal_dimension P₀ x graphInj
+  have source := actual_normal_dimension (n := n) f x (inj x)
+  have target := actual_normal_dimension (n := n) P₀ x graphInj
   have dim : Module.finrank ℝ (WithLp 2 (Paid × sourceNormal x))=
       Module.finrank ℝ (targetNormal x) := by
     rw [(WithLp.linearEquiv 2 ℝ (Paid × sourceNormal x)).finrank_eq,Module.finrank_prod,
