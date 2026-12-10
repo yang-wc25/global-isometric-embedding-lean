@@ -50,7 +50,7 @@ theorem exists_primary_section_jet_price {A B : Type*} [NormedAddCommGroup A] [N
   have sm : ContDiff ℝ ∞ (fun y ↦ f (p,y)) := regular.comp (contDiff_const.prodMk contDiff_id)
   refine ⟨sm.contDiffOn,sm.contDiffOn.of_le (by simp),hC.le,?_⟩
   intro k hk y hy
-  simpa only [oneWidth,one_pow,one_mul] using! prices p y ⟨hp,inside hy⟩ k hk
+  simpa only [one_pow,one_mul] using! prices p y ⟨hp,inside hy⟩ k hk
 
 /-- Keep a common price for a finite collection of actual sections.
 The bound is obtained from the fixed parameter set, with no choice of
@@ -65,7 +65,7 @@ theorem exists_primary_finite_section_prices {J A B : Type*} [Fintype J]
   refine ⟨∑ j,c j,?_⟩
   intro j p hp Z hZ
   apply (raw j p hp Z hZ).increase
-  exact_mod_cast Finset.single_le_sum (f := c) (fun j _ ↦ zero_le _) (Finset.mem_univ j)
+  exact_mod_cast Finset.single_le_sum (f := c) (fun j _ ↦ (show (0:ℝ≥0) ≤ c j from zero_le)) (Finset.mem_univ j)
 
 /-- Real and imaginary parts of the *same* damped quadratic transport.
 Their two coefficient rows are neither separated in the source nor
@@ -125,7 +125,7 @@ theorem primaryBufferTerm_paid {J : Type*} (grade : J → ℕ) (b : Pos) (f : J 
     (j : J) (d : ℝ) (p : P) (Z : Set X) (N : ℕ) (C : ℝ≥0)
     (raw : ForcingJet N oneWidth univ Z (fun y ↦ f j ((d,p),y)) C) :
     ForcingJet N oneWidth univ Z (fun y ↦ primaryBufferTerm grade b f j ((d,p),y)) ((b:ℝ)⁻¹^(grade j)*C) := by
-  simpa only [abs_of_nonneg (pow_nonneg (inv_nonneg.mpr b.property.le) _)] using
+  simpa only [abs_of_nonneg (pow_nonneg (inv_nonneg.mpr b.property.le) _)] using!
     ForcingJet.scale isOpen_univ (subset_univ Z) ((b:ℝ)⁻¹^(grade j)) raw
 
 /-- The real and imaginary chirped terms are homogeneous together.
@@ -236,7 +236,7 @@ theorem sum_jet (N : ℕ) {t : ℝ} (ht : |t| ≤ 1) (d : ℝ) (hd : d ∈ A.ker
     exact mul_le_of_le_one_left (A.coefficientPrice N).2 (pow_le_one₀ (abs_nonneg t) ht)
   have summed := ForcingJet.sum isOpen_univ (subset_univ Z) Finset.univ _ (fun _ : J ↦ (A.coefficientPrice N:ℝ))
     (fun j _ ↦ pieces j)
-  simpa only [sum,sumPrice,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,NNReal.coe_mul,NNReal.coe_natCast] using summed
+  simpa only [sum,sumPrice,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,NNReal.coe_mul,NNReal.coe_natCast] using! summed
 
 theorem gaussian_sum_jet (N : ℕ) {t : ℝ} (ht : |t| ≤ 1) (d : ℝ) (hd : d ∈ A.kernelWidth)
     (p : P) (hp : p ∈ A.parameters) (Z : Set X) (hZ : Z ⊆ tsupport A.cutoff) (im : Bool) :
@@ -246,9 +246,8 @@ theorem gaussian_sum_jet (N : ℕ) {t : ℝ} (ht : |t| ≤ 1) (d : ℝ) (hd : d 
   simpa [gaussianSumPrice] using total
 
 section Placement
-variable {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M] [T2Space M] [Fintype «ι»]
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M
-variable (site : Site) (s : «ι») (center : X) (ξ : StrongDual ℝ X) (d : Pos)
+variable {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [Fintype «ι»]
+variable (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (s : «ι») (center : X) (ξ : StrongDual ℝ X) (d : Pos)
     (fits : primaryCutoffBody A.cutoff center d ⊆ (site.chart s).target)
     (inside : (site.chart s).symm '' primaryCutoffBody A.cutoff center d ⊆ site.window s)
 
@@ -361,11 +360,10 @@ private local instance menuFinMetric (N : ℕ) : MetricSpace (Fin N) :=
   (MetricSpace.induced (fun i : Fin N => (i.val : ℝ)) (Nat.cast_injective.comp Fin.val_injective) inferInstance).replaceTopology
     (by ext s; simp [isOpen_discrete])
 open MeasureTheory
-variable {M «ι» Θ V : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M]
+variable {M «ι» Θ V : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
     [T2Space M] [Fintype «ι»] [MeasurableSpace Θ] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] {μ : Measure Θ} {moment : Θ → V} {labels : ℕ}
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M
-variable (site : Site) (source : Θ → «ι») (center : Θ → X) (ξ : Θ → StrongDual ℝ X) (spatial : Θ → Pos)
+variable (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (source : Θ → «ι») (center : Θ → X) (ξ : Θ → StrongDual ℝ X) (spatial : Θ → Pos)
     (target : ∀ θ, primaryCutoffBody A.cutoff (center θ) (spatial θ) ⊆ (site.chart (source θ)).target)
     (window : ∀ θ, (site.chart (source θ)).symm '' primaryCutoffBody A.cutoff (center θ) (spatial θ)
       ⊆ site.window (source θ))
