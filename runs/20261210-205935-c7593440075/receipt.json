@@ -1,0 +1,78 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-2-1796936375490",
+  "timestamp_utc": "2026-12-10T21:01:11Z",
+  "commit_sha": "ac77257726f0326c60917476ca26ffa0cb9dddc8",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 2,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.SignedPencils.P03.NativeMovingTerminalRows"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.SignedPencils.P03.nativeChartTerminalCoordinates_at_point",
+    "CriticalEmbedding.SignedPencils.P03.nativeChartTerminalCoordinates_smooth",
+    "CriticalEmbedding.SignedPencils.P03.nativeChartBasicJets_at_point",
+    "CriticalEmbedding.SignedPencils.P03.nativeChartBasicJets_smooth",
+    "CriticalEmbedding.SignedPencils.P03.nativeChartTerminalMask_at_point",
+    "CriticalEmbedding.SignedPencils.P03.nativeChartTerminalMask_smooth",
+    "CriticalEmbedding.SignedPencils.P03.nativeChartTerminalLabel_coordinates",
+    "CriticalEmbedding.SignedPencils.P03.nativeChartTerminalLabel_smooth",
+    "CriticalEmbedding.SignedPencils.P03.nativeChartTerminalLabel_eq_transport",
+    "CriticalEmbedding.SignedPencils.P03.nativeChartTerminalLabel_square",
+    "CriticalEmbedding.SignedPencils.P03.nativeChartTerminalLabel_masked_entry",
+    "CriticalEmbedding.SignedPencils.P03.nativeRegisteredRead_smooth",
+    "CriticalEmbedding.SignedPencils.P03.nativeRegisteredRead_inverse_smooth",
+    "CriticalEmbedding.SignedPencils.P03.nativeMovingTerminalLabel_smooth",
+    "CriticalEmbedding.SignedPencils.P03.nativeMovingTerminalLabel_at_mark",
+    "CriticalEmbedding.SignedPencils.P03.nativeMovingTerminalLabel_masked_entry",
+    "CriticalEmbedding.SignedPencils.P03.nativeMovingTerminalMask_smooth_installed",
+    "CriticalEmbedding.SignedPencils.P03.nativeTerminalMarkDomain_open",
+    "CriticalEmbedding.SignedPencils.P03.native_terminal_mark_data_smooth",
+    "CriticalEmbedding.SignedPencils.P03.native_fixed_terminal_reference",
+    "CriticalEmbedding.SignedPencils.P03.native_chart_registered_terminal_inputs"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/SignedPencils/P03/NativeMovingTerminalRows.lean": {
+      "bytes": 24627,
+      "git_blob_sha": "d98791f1499154b43132fa72f54a3161668987eb"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.SignedPencils.P03.NativeMovingTerminalRows",
+      "exit_code": 1,
+      "duration_sec": 80.19,
+      "output_bytes": 1461112
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 110.94
+}
