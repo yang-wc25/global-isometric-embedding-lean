@@ -19,7 +19,8 @@ open Installation.PolarGap Installation.FirstJetClass Installation.NativeAcceler
 open Installation.NativeCircleJets Convergence Convergence.Smoothing
 open scoped ContDiff InnerProductSpace BigOperators Classical Topology
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+set_option backward.isDefEq.respectTransparency false
+set_option synthInstance.maxHeartbeats 100000
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 local notation "Width" => FiniteInstallationFamily.Scale
 
@@ -37,21 +38,27 @@ theorem ordinaryStart_insertAxes (data : Recipe (Eu n) m k) (cols : InitialColum
     (regular : ∀ i, ContDiffOn ℝ ∞ (axis i) O ∧ WeightedJetBound (ordinaryGrade J m 0) r₀ O (axis i) R' ∧
       ∀ x∈O, axis i x∈firstJetNormal (fderiv ℝ F x)) :
     OrdinaryStart J data cols (Sum.elim extra axis) F O r₀ L B a R' e₀ := by
-  have enlarge {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y] {g : Eu n → Y}
-      (hb : WeightedJetBound (ordinaryGrade J m 0) r₀ O g R) : WeightedJetBound (ordinaryGrade J m 0) r₀ O g R' :=
-    ⟨hb.1.trans prior,fun i hi x hx => (hb.2 i hi x hx).trans prior⟩
-  refine ⟨start.smooth,start.first,enlarge start.raw,?_,start.units,start.pair,start.spare,?_,?_,start.shape⟩
-  · intro sl
-    rcases sl with i | (u | (old | new))
-    · have h := start.material (.inl i)
-      exact ⟨h.1,enlarge h.2.1,h.2.2⟩
-    · have h := start.material (.inr (.inl u))
-      exact ⟨h.1,enlarge h.2.1,h.2.2⟩
-    · have h := start.material (.inr (.inr old))
-      exact ⟨h.1,enlarge h.2.1,h.2.2⟩
-    · exact regular new
-  · exact fun i => ⟨(start.amplitude i).1,enlarge (start.amplitude i).2⟩
-  · exact fun i => enlarge (start.phase i)
+  have hraw : WeightedJetBound (ordinaryGrade J m 0) r₀ O (fderiv ℝ F) R' :=
+    ⟨start.raw.1.trans prior, fun i hi x hx => (start.raw.2 i hi x hx).trans prior⟩
+  have oldMaterial (sl : Fin m ⊕ (Unit ⊕ E)) :
+      ContDiffOn ℝ ∞ (ordinaryInventory cols extra sl) O ∧
+      WeightedJetBound (ordinaryGrade J m 0) r₀ O (ordinaryInventory cols extra sl) R' ∧
+      ∀ x ∈ O, ordinaryInventory cols extra sl x ∈ firstJetNormal (fderiv ℝ F x) := by
+    have h := start.material sl
+    exact ⟨h.1, ⟨h.2.1.1.trans prior, fun i hi x hx => (h.2.1.2 i hi x hx).trans prior⟩, h.2.2⟩
+  have hamp : ∀ i, ContDiffOn ℝ ∞ (data.amplitude i) O ∧
+      WeightedJetBound (ordinaryGrade J m 0) r₀ O (data.amplitude i) R' :=
+    fun i => ⟨(start.amplitude i).1,
+      ⟨(start.amplitude i).2.1.trans prior, fun j hj x hx => ((start.amplitude i).2.2 j hj x hx).trans prior⟩⟩
+  have hphase : ∀ i, WeightedJetBound (ordinaryGrade J m 0) r₀ O (fderiv ℝ (data.phase i)) R' :=
+    fun i => ⟨(start.phase i).1.trans prior, fun j hj x hx => ((start.phase i).2 j hj x hx).trans prior⟩
+  refine ⟨start.smooth, start.first, hraw, ?_, start.units, start.pair, start.spare, hamp, hphase, start.shape⟩
+  intro sl
+  rcases sl with i | (u | (old | new))
+  · exact oldMaterial (.inl i)
+  · exact oldMaterial (.inr (.inl u))
+  · exact oldMaterial (.inr (.inr old))
+  · exact regular new
 
 /-- A compact material buffer gives an initial width for the entire
 frame. The value of each actual isometric column is one; only its
@@ -65,7 +72,7 @@ theorem completeInitialFrame_width (grade : ℕ) (K U : Set (Eu n)) (hK : IsComp
   have unit (i : Fin q) (x : Eu n) : ‖axis i x‖=1 := by simp [axis]
   obtain ⟨r,hr,hr1,buy⟩ := exists_initial_material_width grade 1 1 (by norm_num) (by norm_num) (fun _ : Fin q => K)
     (fun _ => U) (fun _ => hK) (fun _ => hU) (fun _ => inside) axis smooth (fun i x _ => (unit i x).le)
-  exact ⟨r,hr,hr1,fun s hs i => by simpa using (buy s hs i).1⟩
+  exact ⟨r,hr,hr1,fun s hs i => by simpa only [show (1:ℝ)+1=2 by norm_num] using (buy s hs i).1⟩
 
 /-- Uniform prefix purchase of every complete frame axis, using the
 same finite positions even when the width and all amplitudes are late.
@@ -208,12 +215,13 @@ def frameAxisReader (i : Fin q) : Eu p →L[ℝ] (Eu p →L[ℝ] Eu q) :=
     map_add' := by
       intro v w
       ext z : 1
-      change inner ℝ (v+w) z • _ = inner ℝ v z • _ + inner ℝ w z • _
+      change inner ℝ (v+w) z • EuclideanSpace.basisFun (Fin q) ℝ i =
+        inner ℝ v z • EuclideanSpace.basisFun (Fin q) ℝ i + inner ℝ w z • EuclideanSpace.basisFun (Fin q) ℝ i
       rw [inner_add_left,add_smul]
     map_smul' := by
       intro a v
       ext z : 1
-      change inner ℝ (a • v) z • _ = a • inner ℝ v z • _
+      change inner ℝ (a • v) z • EuclideanSpace.basisFun (Fin q) ℝ i = a • (inner ℝ v z • EuclideanSpace.basisFun (Fin q) ℝ i)
       rw [real_inner_smul_left,smul_smul] }
 
 theorem frameAxisReader_norm (i : Fin q) : ‖frameAxisReader (p:=p) i‖ ≤ 1 := by
@@ -223,7 +231,9 @@ theorem frameAxisReader_norm (i : Fin q) : ‖frameAxisReader (p:=p) i‖ ≤ 1 
   apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
   intro z
   change ‖inner ℝ v z • EuclideanSpace.basisFun (Fin q) ℝ i‖ ≤ ‖v‖*‖z‖
-  simpa [norm_smul] using norm_inner_le_norm v z
+  have he : ‖EuclideanSpace.basisFun (Fin q) ℝ i‖ = 1 := (EuclideanSpace.basisFun (Fin q) ℝ).orthonormal.1 i
+  rw [norm_smul, Real.norm_eq_abs, he, mul_one]
+  exact norm_inner_le_norm (𝕜 := ℝ) v z
 
 private theorem price_fixed_reader {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y] {f : Eu n → X} (L : X →L[ℝ] Y) (unit : ‖L‖≤1)
@@ -270,9 +280,15 @@ theorem oldFrame_gain_budget (f : OldFrame n p q) (C : ℝ) (hC : 1≤C) (i : Fi
       ring
     rw [affine]
     exact (JetBudget.add opened observed one (JetBudget.const_smul opened observed _ (cutoff tag))).le
-      (add_le_add_left (mul_le_of_le_one_left hbill coeff) _)
-  | pulse => simpa only [OldFrame.gain,tag] using one.le (by linarith : (1:ℝ)≤1+bill)
-  | spare => simpa only [OldFrame.gain,tag] using one.le (by linarith : (1:ℝ)≤1+bill)
+      (add_le_add le_rfl (mul_le_of_le_one_left hbill coeff))
+  | pulse =>
+    have h1 : f.gain C i = fun _ => (1:ℝ) := funext fun y => by simp [OldFrame.gain,tag]
+    rw [h1]
+    exact one.le (by linarith : (1:ℝ)≤1+bill)
+  | spare =>
+    have h1 : f.gain C i = fun _ => (1:ℝ) := funext fun y => by simp [OldFrame.gain,tag]
+    rw [h1]
+    exact one.le (by linarith : (1:ℝ)≤1+bill)
 
 /-- The complete reader is the sum of the actual q weighted axis
 readers. The price includes derivatives of the cutoff and of the
@@ -290,7 +306,8 @@ theorem completeOldFrame_reader_budget (f : OldFrame n p q) (C : ℝ) (hC : 1≤
         (frameAxisReader i (f.frame y (EuclideanSpace.basisFun (Fin q) ℝ i))) := by
       funext y
       ext z : 1
-      change inner ℝ _ z • (f.gain C i y • _) = f.gain C i y • (inner ℝ _ z • _)
+      change inner ℝ (f.frame y (EuclideanSpace.basisFun (Fin q) ℝ i)) z • (f.gain C i y • EuclideanSpace.basisFun (Fin q) ℝ i) =
+        f.gain C i y • (inner ℝ (f.frame y (EuclideanSpace.basisFun (Fin q) ℝ i)) z • EuclideanSpace.basisFun (Fin q) ℝ i)
       rw [smul_comm]
     rw [same]
     exact JetBudget.smul opened observed gain pay
@@ -309,7 +326,7 @@ theorem completeOldFrame_reader_budget (f : OldFrame n p q) (C : ℝ) (hC : 1≤
 The state comparison acts on the whole old transport operator; the
 initial true frame is evaluated at the same material point on both
 sides. -/
-theorem actualCompleteFrame_reader [TopologicalSpace M] [ChartedSpace (Eu n) M] [IsManifold 𝓘(ℝ,Eu n) ∞ M]
+theorem actualCompleteFrame_reader [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [IsManifold 𝓘(ℝ,Eu n) ∞ M]
     (w : Window Reg Lab Donor Copy n d p) (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Rest)) (data : Recipe M m k)
     (χ : Fin m → M → ℝ) (accel : M → Eu p) (F : M → Eu p) (seed : ∀ x, Eu q →ₗᵢ[ℝ] normalSpace (I:=𝓘(ℝ,Eu n)) F x)
     (globalState : State M p) (carried : Carries (n:=n) F globalState) (localState : State (Eu n) p)
@@ -420,7 +437,7 @@ theorem exists_completePreterminalFrame_prices (J : ℕ) (φ : Fin m → Eu n �
     (fun i => ⟨(full i).1,restrict_axis_budget hi le_rfl sub p_le (full i).2.1,fun x hx => (full i).2.2 x (sub hx)⟩)
   exact nextEq.symm ▸ after
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M] [IsManifold 𝓘(ℝ,Eu n) ∞ M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [IsManifold 𝓘(ℝ,Eu n) ∞ M]
 local notation "IM" => 𝓘(ℝ,Eu n)
 
 /-- Pointwise rotation geometry in a true chart. Zero-weight weak
@@ -458,7 +475,7 @@ theorem chartPulse_frameGeometry (data : Recipe M m k) (cols : InitialColumns M 
     let H := firstJetNormal (fderiv ℝ localState.F x)
     have same : normalSpace (I:=IM) state.F (e.symm x)=H := by
       rw [← chart_firstJetNormal_eq state.F e chart x (inside hx) (regular x hx),
-        (reads.map_eq.eventuallyEq_of_mem (opened.mem_nhds hx)).fderiv_eq]
+        (reads.map_eq.eventuallyEq_of_mem (opened.mem_nhds hx)).fderiv_eq (𝕜:=ℝ)]
     have spmem : spare x∈H := by
       rw [sp x hx,← same]
       exact carry.mem _ _ (valid.spare_mem _)
@@ -500,6 +517,54 @@ theorem unweightedReaderModel_axis (f : OldFrame n p q) (C : ℝ) (point : Eu n 
     rw [real_inner_smul_right,(f.frame y).inner_map_map,e.orthonormal.inner_eq_zero (Ne.symm ne),mul_zero]
   · simp
 
+private theorem recipeWindow_donorError_eq (w : Window Reg Lab Donor Copy n d p) (physical : Eu n → Eu p)
+    (f : OldFrame n p q) (payer : Donor → Fin q) (L : ℝ) (hL : 0 < L) (strength : w.μ = L * (w.scale : ℝ))
+    (smooth : ∀ y ∈ w.domain, ContDiffAt ℝ 2 physical (w.point y))
+    (normal : ∀ y ∈ w.domain, ∀ v : Eu q, f.frame y v ∈ firstJetNormal (fderiv ℝ physical (w.point y)))
+    (j : Donor) :
+    let actual := recipeMaterialWindow w physical f payer
+    let err := PulseStageMetricBudget.oldError physical L (heldPhysicalArray w f)
+    let col := fun y => f.frame y (EuclideanSpace.basisFun (Fin q) ℝ (payer j))
+    EqOn (fun y => normalizedNormalShapeRow actual.μ actual.old (actual.donorColumn j) y -
+        actual.donorStrength j y • actual.rank j y)
+      (fun y => normalHessianPair (col y) (err (w.point y))) w.domain := by
+  intro actual err col y hy
+  ext a b : 2
+  have project := congrArg (fun T : Eu n →L[ℝ] Eu n →L[ℝ] ℝ => T a b)
+    (normalHessianPair_nativeSecondFormArray physical (w.point y) (col y) (normal y hy _))
+  change inner ℝ (col y) (nativeSecondFormArray physical (w.point y) a b) =
+    inner ℝ (col y) (fderiv ℝ (fderiv ℝ physical) (w.point y) a b) at project
+  have model := unweightedReaderModel_axis f w.C w.point y (payer j) a b
+  change inner ℝ (col y) (unweightedReaderModel f w.C w.point y a b) = _ at model
+  have nativeDer := nativePosition_fderiv physical w.center w.scale y ((smooth y hy).differentiableAt (by norm_num))
+  have nativeNormal : col y ∈ firstJetNormal (fderiv ℝ (nativePosition physical w.center w.scale) y) := by
+    rw [nativeDer]
+    exact normal y hy _
+  have nativeProjection := congrArg (fun T : Eu n →L[ℝ] Eu n →L[ℝ] ℝ => T a b)
+    (normalHessianPair_nativeSecondFormArray (nativePosition physical w.center w.scale) y (col y) nativeNormal)
+  change inner ℝ (col y) (nativeSecondFormArray (nativePosition physical w.center w.scale) y a b) =
+    inner ℝ (col y) (fderiv ℝ (fderiv ℝ (nativePosition physical w.center w.scale)) y a b) at nativeProjection
+  have hcoeff : w.μ⁻¹ * (w.scale : ℝ) = L⁻¹ := by
+    rw [strength]; field_simp [w.scale.property.ne', hL.ne']
+  have hsym : ∀ (ξ : StrongDual ℝ (Eu n)), sym ξ ξ a b = ξ a * ξ b := fun ξ => by
+    simp [Installation.TerminalMetricBudget.sym]; ring
+  change w.μ⁻¹ * inner ℝ (col y) (nativeSecondFormArray (nativePosition physical w.center w.scale) y a b) -
+    (f.modelWeight w.C (payer j) y) * sym (actual.donorFirst j (w.point y)) (actual.donorFirst j (w.point y)) a b =
+    inner ℝ (col y) ((L⁻¹ • nativeSecondFormArray physical (w.point y) - heldPhysicalArray w f (w.point y)) a b)
+  rw [nativeProjection, native_hessian_apply physical w.center w.scale y a b (smooth y hy)]
+  simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply, inner_sub_right, real_inner_smul_right,
+    heldPhysicalArray, undoTerminalPoint_left, model, project, hsym, smul_eq_mul]
+  have hd : actual.donorFirst j (w.point y) = fderiv ℝ (f.phase (payer j)) (w.point y) := rfl
+  rw [hd]
+  calc
+    w.μ⁻¹ * ((w.scale : ℝ) * inner ℝ (col y) (fderiv ℝ (fderiv ℝ physical) (w.point y) a b)) -
+        f.modelWeight w.C (payer j) y * (fderiv ℝ (f.phase (payer j)) (w.point y) a * fderiv ℝ (f.phase (payer j)) (w.point y) b)
+      = (w.μ⁻¹ * (w.scale : ℝ)) * inner ℝ (col y) (fderiv ℝ (fderiv ℝ physical) (w.point y) a b) -
+        f.modelWeight w.C (payer j) y * fderiv ℝ (f.phase (payer j)) (w.point y) a * fderiv ℝ (f.phase (payer j)) (w.point y) b := by ring
+    _ = L⁻¹ * inner ℝ (col y) (fderiv ℝ (fderiv ℝ physical) (w.point y) a b) -
+        f.modelWeight w.C (payer j) y * fderiv ℝ (f.phase (payer j)) (w.point y) a * fderiv ℝ (f.phase (payer j)) (w.point y) b := by rw [hcoeff]
+
+set_option maxHeartbeats 400000 in
 theorem recipeWindow_donorError (w : Window Reg Lab Donor Copy n d p) (physical : Eu n → Eu p)
     (f : OldFrame n p q) (payer : Donor → Fin q) (U : Set (Eu n)) (r : Width) (L B axisBill : ℝ)
     (hL : 0<L) (strength : w.μ=L*(w.scale:ℝ)) (small : (w.scale:ℝ)≤r)
@@ -519,30 +584,11 @@ theorem recipeWindow_donorError (w : Window Reg Lab Donor Copy n d p) (physical 
   have bound := JetBudget.bilinear opened observed normalHessianPair norm_normalHessianPair_le_one (axis (payer j)) native
   have fee : (2:ℝ)^J*axisBill*(w.eOld*B)=w.eOld*((2:ℝ)^J*axisBill*B) := by ring
   rw [← fee]
-  apply transfer_native_price opened observed (g := fun y => normalHessianPair (col y) (err (w.point y))) _ bound
-  intro y hy
-  ext a b : 2
-  have project := congrArg (fun T : Eu n →L[ℝ] Eu n →L[ℝ] ℝ => T a b)
-    (normalHessianPair_nativeSecondFormArray physical (w.point y) (col y) (normal y hy _))
-  change inner ℝ (col y) (nativeSecondFormArray physical (w.point y) a b) =
-    inner ℝ (col y) (fderiv ℝ (fderiv ℝ physical) (w.point y) a b) at project
-  have model := unweightedReaderModel_axis f w.C w.point y (payer j) a b
-  change inner ℝ (col y) (unweightedReaderModel f w.C w.point y a b) = _ at model
-  have nativeDer := nativePosition_fderiv physical w.center w.scale y ((smooth y hy).differentiableAt (by norm_num))
-  have nativeNormal : col y∈firstJetNormal (fderiv ℝ (nativePosition physical w.center w.scale) y) := by
-    rw [nativeDer]
-    exact normal y hy _
-  have nativeProjection := congrArg (fun T : Eu n →L[ℝ] Eu n →L[ℝ] ℝ => T a b)
-    (normalHessianPair_nativeSecondFormArray (nativePosition physical w.center w.scale) y (col y) nativeNormal)
-  change inner ℝ (col y) (nativeSecondFormArray (nativePosition physical w.center w.scale) y a b) =
-    inner ℝ (col y) (fderiv ℝ (fderiv ℝ (nativePosition physical w.center w.scale)) y a b) at nativeProjection
-  change w.μ⁻¹*inner ℝ (col y) (nativeSecondFormArray (nativePosition physical w.center w.scale) y a b) -
-    (f.modelWeight w.C (payer j) y) * sym (actual.donorFirst j (w.point y)) (actual.donorFirst j (w.point y)) a b =
-    inner ℝ (col y) ((L⁻¹ • nativeSecondFormArray physical (w.point y)-heldPhysicalArray w f (w.point y)) a b)
-  rw [nativeProjection,native_hessian_apply physical w.center w.scale y a b (smooth y hy)]
-  simp only [ContinuousLinearMap.sub_apply,ContinuousLinearMap.smul_apply,inner_sub_right,real_inner_smul_right,
-    heldPhysicalArray,undoTerminalPoint_left,model,project,strength]
-  simp [actual,recipeMaterialWindow,Window.donorFirst,Installation.TerminalMetricBudget.sym,smul_eq_mul] <;> field_simp [w.scale.property.ne',hL.ne'] <;> ring
+  have hpt := recipeWindow_donorError_eq w physical f payer L hL strength smooth normal j
+  refine ⟨bound.1.congr (fun _ h => hpt h), bound.2.1, ?_⟩
+  intro k hk y hy
+  rw [((hpt.eventuallyEq_of_mem (opened.mem_nhds (observed hy))).iteratedFDeriv ℝ k).eq_of_nhds]
+  exact bound.2.2 k hk y hy
 
 /-- Pay the actual donor columns' positive derivatives by the
 previous-width ratio. This additional small factor applies to old
@@ -589,7 +635,7 @@ theorem recipeWindow_supportPlateau (w : Window Reg Lab Donor Copy n d p) (physi
 /-- On a genuine post-state chart every donor uses its named axis.
 The actual chart comparison supplies the pointwise and jet identities
 needed for the valid window's donor fields. -/
-theorem actualCompleteFrame_donors {M Rest : Type*} {m k : ℕ} [TopologicalSpace M] [ChartedSpace (Eu n) M]
+theorem actualCompleteFrame_donors {M Rest : Type*} {m k : ℕ} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
     [IsManifold 𝓘(ℝ,Eu n) ∞ M] (w : Window Reg Lab Donor Copy n d p) (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Rest))
     (data : Recipe M m k) (χ : Fin m → M → ℝ) (accel : M → Eu p) (physical : Eu n → Eu p) (F : M → Eu p)
     (seed : ∀ x, Eu q →ₗᵢ[ℝ] normalSpace (I:=𝓘(ℝ,Eu n)) F x) (globalState : State M p)
@@ -626,7 +672,7 @@ end Donors
 section Realization
 
 variable {n p q m k d J : ℕ} {M Rest Reg Lab Donor Copy : Type*} [TopologicalSpace M]
-  [ChartedSpace (Eu n) M] [IsManifold 𝓘(ℝ,Eu n) ∞ M] [Fintype Lab] [Fintype Donor] [Fintype Copy]
+  [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [IsManifold 𝓘(ℝ,Eu n) ∞ M] [Fintype Lab] [Fintype Donor] [Fintype Copy]
 local notation "IM" => 𝓘(ℝ,Eu n)
 
 /-- Feed the paid extra-column output into the very same full frame and
@@ -709,7 +755,7 @@ theorem finiteInitialStarts_completeFrames (K Ω : Atlas → Set (Eu n)) (compac
   refine ⟨min t s,lt_min ht hs,min_le_left _ _,(min_le_left _ _).trans one,?_⟩
   intro r₀ small c O op sub weak axis
   have paid (j : Fin q) : JetBudget (ordinaryGrade J m 0) r₀ (Ω c) (K c) (axis j) 2 := by
-    simpa using (family r₀ (small.trans (min_le_right _ _)) (c,j)).1
+    simpa only [show (1:ℝ)+1=2 by norm_num] using (family r₀ (small.trans (min_le_right _ _)) (c,j)).1
   have fresh (i : Fin q) : ContDiffOn ℝ ∞ (axis i) O ∧ WeightedJetBound (ordinaryGrade J m 0) r₀ O (axis i) R ∧
       ∀ x∈O, axis i x∈firstJetNormal (fderiv ℝ (F c) x) :=
     ⟨(smooth c i).mono (sub.trans (inside c)),restrict_axis_budget le_rfl le_rfl sub room (paid i).2,
