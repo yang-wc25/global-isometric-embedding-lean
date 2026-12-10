@@ -515,10 +515,7 @@ theorem exists_inner_complete_frame {q : ℕ} (names : Fin q ≃ Fin «D».befor
 variable (radii : Fin «D».beforePulse → FiniteInstallationFamily.Scale) (slopes : Fin «D».beforePulse → ℝ) (rp : FiniteInstallationFamily.Scale) (up : ℝ)
 local notation "states" => realize (n := n) data₁ graphCols graph₀ radii slopes rp up
 variable (gap : ∀ j ≤ «D».beforePulse,
-  let recipe := strengthRecipe (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight)
-    (fun i => donorFraction σ
-      (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n)))
-      (Fin.castSucc i)) strength
+  let recipe := strengthRecipe (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) (fun i => donorFraction σ (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (Fin.castSucc i)) strength
   let columns := actualGraphColumns recipe f u height h₀ hi door weak hw
   let history := realize (n := n) recipe columns (Reference.referenceGraph u height h₀) radii slopes rp up
   ProjectionDoor (n := n) (history j).F (history (j+1)).F)
@@ -541,17 +538,11 @@ variable {q : ℕ} (names : Fin q ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((
   (S : ∀ x, CriticalEmbedding.E q →ₗᵢ[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n))
     (Reference.referenceGraph u height h₀) x)
   (basis : ∀ x, CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)
-  (same : let recipe := strengthRecipe (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight)
-    (fun i => donorFraction σ
-      (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n)))
-      (Fin.castSucc i)) strength
+  (same : let recipe := strengthRecipe (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) (fun i => donorFraction σ (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (Fin.castSucc i)) strength
     let columns := actualGraphColumns recipe f u height h₀ hi door weak hw
     recipeInitialColumns names (Reference.referenceGraph u height h₀) S columns.weak = columns)
   (horizontal : ∀ x (j : Fin ((2*n-1)-n)),
-    let recipe := strengthRecipe (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight)
-    (fun i => donorFraction σ
-      (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n)))
-      (Fin.castSucc i)) strength
+    let recipe := strengthRecipe (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) (fun i => donorFraction σ (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (Fin.castSucc i)) strength
     (S x ((EuclideanSpace.basisFun (Fin q) ℝ) (names.symm (.inr (.inr j))))).val =
       graphSplitReader (actualGraphSlope u height h₀ hi x) (horizontalPolarReader f u door x)
         (WithLp.toLp 2 ((0 : CriticalEmbedding.E («D».beforePulse+1)),
@@ -635,7 +626,7 @@ private theorem fullFrame_paid_coefficients (inv : Model → M) (point : Model �
       change F.gain strength (recipePulseIndex names) y = 1
       simp [F,OldFrame.gain,recipeTerminalFrame,recipeKind,recipePulseIndex]
     refine ⟨form.2.1,?_,?_⟩
-    · simpa only [terminalOptionSlot,paidSlotGain,if_pos rfl] using gain
+    · simpa only [j,terminalOptionSlot,paidSlotGain,if_pos rfl] using gain
     · change F.gain strength (recipePulseIndex names) y*F.modelWeight strength (recipePulseIndex names) y = _
       change F.gain strength (recipePulseIndex names) y = 1 at gain
       rw [gain,form.2.2]
@@ -651,7 +642,7 @@ private theorem fullFrame_paid_coefficients (inv : Model → M) (point : Model �
       change (fullFrame inv point).gain strength (names.symm (.inl a)) y = _
       simp [OldFrame.gain,recipeTerminalFrame,recipeKind,physicalLeftMultiplier,x]
     refine ⟨form.2.1,?_,?_⟩
-    · simpa only [terminalOptionSlot,paidSlotGain,if_neg fresh] using gain
+    · simpa only [j,terminalOptionSlot,paidSlotGain,if_neg fresh] using gain
     · have nz := (physicalLeftMultiplier_pos σ rangeσ target₀ (by linarith : 0<strength) a.castSucc x).ne'
       change F.gain strength (names.symm (.inl a)) y*F.modelWeight strength (names.symm (.inl a)) y = _
       change F.gain strength (names.symm (.inl a)) y = physicalLeftMultiplier σ target₀ strength a.castSucc x at gain
@@ -775,6 +766,7 @@ theorem completeFrame_reader_of_decomposition (hf : ∀ i, ContMDiff IM 𝓘(ℝ
     rw [axes.2 j]
     exact split_weak_read L acc residual ξ diag g decomp
 
+set_option maxRecDepth 8192 in
 include same horizontal in
 /-- Pointwise equality of the complete TB07 old-frame tensor with the
 original paid rows and all horizontal coordinates of the original
@@ -850,6 +842,7 @@ theorem completePacketOperator_ker {q m r : ℕ} {V W : Type*} [AddCommGroup V] 
     (completePacketOperator names b Γ R).ker = Γ.ker ⊓ R.ker := by
   exact packetStratumRows_ker names b Γ R
 
+set_option maxRecDepth 8192 in
 include same horizontal in
 /-- Contract the actual old-frame model and actual packet acceleration
 on an arbitrary original stress. The complete row operator has kernel
