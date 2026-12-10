@@ -237,8 +237,12 @@ theorem cubic_formalMean_eq_zero (L : Site) (U V Z : Weight) (cover : MixedPrima
       simp
   have inherited : PhysicalReturnUsesSource kb (L.chart b) (L.chart b).target
       (fun a c w ↦ -physicalGramCoefficients ka ka (L.chart b) w a c) := by
-    simpa only [MixedPhysicalSite.forcing,integerQuarticForcingTable] using
-      uses b (L.chart b).target (L.chart b).open_target Subset.rfl
+    have original := uses b (L.chart b).target (L.chart b).open_target Subset.rfl
+    have eq : L.forcing U U U 0 b = (fun a c w ↦ -physicalGramCoefficients ka ka (L.chart b) w a c) := by
+      funext a c w
+      rfl
+    rw [eq] at original
+    exact original
   have left := (primary_quadraticReturn_gram_zero ka kb zero label (L.chart b) (L.chart b).target inherited z hz u v).1
   have reversed := (primary_quadraticReturn_gram_zero ka kb zero label (L.chart b) (L.chart b).target inherited z hz v u).1
   have right : (physicalGramCoefficients kb ka (L.chart b) z u v).1 0 = 0 :=
@@ -268,7 +272,7 @@ theorem actual_second_return_cubic_mean (j : S ≃ₗ[ℝ] SymmetricSquare X)
 
 end ActualStage
 
-private theorem zero_jet_on_open {f : X → ℝ} {O : Set X} (openO : IsOpen O) {z : X}
+private def zero_jet_on_open {f : X → ℝ} {O : Set X} (openO : IsOpen O) {z : X}
     (hz : z ∈ O) (zero : EqOn f (fun _ ↦ (0:ℝ)) O) (k : ℕ) (δ : ℝ) :
     QuarticComponentJet f z k δ 0 := by
   refine ⟨O,openO,hz,contDiffWithinAt_const.congr_of_mem (fun _ h ↦ zero h) hz,?_⟩
@@ -325,7 +329,7 @@ def cubicMaterialGridMeanData (U V Z : Weight) (cover : MixedPrimaryCover L U)
     · intro t
       exact Fin.elim0 t
     · exact ⟨zero_jet_on_open e.open_target inside (by intro x hx; simpa using formal hx) k (L).δ⟩
-    · exact ⟨zero_jet_on_open e.open_target inside (by simp) k (L).δ⟩
+    · exact ⟨zero_jet_on_open e.open_target inside (by intro x hx; simp) k (L).δ⟩
   · intro a z hz
     simp only [mul_zero]
     exact mul_nonneg (rawCost.meanMovement 1).property
@@ -339,8 +343,9 @@ def cubicMaterialGridMeanData (U V Z : Weight) (cover : MixedPrimaryCover L U)
       let Q := rawCost.physicalAtlasPrices site.atlas site.window site.closed site.inside r m
       let R := fun i : Fin 3 ↦ (rawRates i).buffered
       let P := nativeGridFeedbackParameters (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis r m R Q (nativeGridCountRate «ι» n)
-      simpa using (rawCost.mean l).value_nonneg site.positive.le (Real.rpow_nonneg site.positive.le _)
-        (P.β+P.η) (l.val+1)
+      simp only [Finset.sum_const_zero]
+      have hδ : 0 ≤ (L).δ := Real.rpow_nonneg site.positive.le _
+      exact (rawCost.mean l).value_nonneg site.positive.le hδ (P.β+P.η) (l.val+1)
     · intro t
       exact Fin.elim0 t
 
