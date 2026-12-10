@@ -59,7 +59,7 @@ section JetLift
 
 variable {n N d : ℕ} {Reg Lab Donor Copy : Type*} [Fintype Lab] [Fintype Donor] [Fintype Copy]
 
-private def jetWithNativeTangentLift (w : Window Reg Lab Donor Copy n d N) :
+def jetWithNativeTangentLift (w : Window Reg Lab Donor Copy n d N) :
     Window Reg Lab Donor Copy n d N :=
   {w with lift:=fun x => freeGramRightInverse (fderiv ℝ w.old (undoTerminalPoint w x))}
 
@@ -73,7 +73,7 @@ variable {n m N : ℕ} {Reg Ord Res Ax Mode Site Donor Copy : Type*}
 local notation "Src" => Eu n
 local notation "Dst" => Eu N
 
-private def receiptCarriedWindow (T : TerminalFourierData Reg Res Mode Src W)
+def receiptCarriedWindow (T : TerminalFourierData Reg Res Mode Src W)
     (data : SlowDebit.FourPartData Ord Res Ax Mode Site Src)
     (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Dst)
     (receive : Ax → Fin (m+1)) (pay : Donor → Fin m)
