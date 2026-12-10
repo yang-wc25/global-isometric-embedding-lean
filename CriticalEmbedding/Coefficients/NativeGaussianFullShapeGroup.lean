@@ -354,9 +354,7 @@ local notation "HomTo" T:arg => (fun x : M => Old x →L[ℝ] (Bundle.Trivial M 
 
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
 local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
-local notation "Primitives" => (Fin ((n+1).choose 2) → ℝ)
 local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Pressed" ord v => (Hold (sprayMark ord v)).ker
 local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 
@@ -381,10 +379,12 @@ local notation "Moving" radius B => MovingOriginalStressMarks «D» raw z m ρ s
   (lo := lo) (hi := hi) radius B
 local notation "UnitAt" radius B => movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
   (lo := lo) (hi := hi) g radius B
-local notation "PacketSite" P p a => (a,Prod.snd ((P).rawRead (p,a)))
-local notation "Cmp" P p a ha imm => (P).cubicCompression b p (PacketSite P p a) ((P).within_support (materialRawDecode p,a) ha) imm
-local notation "Register" P s => Submodule.span ℝ (Set.range ((P).cubicBeta s))
-local notation "Forms" P s => materialCubicHeld ((P).cubicOperator b s)
+local notation "PacketSite" patch:arg p:arg a:arg => (a,Prod.snd (MaterialKernelPatch.rawRead (P := patch) (p,a)))
+local notation "Cmp" patch:arg p:arg a:arg ha:arg imm:arg =>
+  MaterialKernelPatch.cubicCompression (b := b) (P := patch) p (PacketSite patch p a)
+    (MaterialKernelPatch.within_support patch (materialRawDecode p,a) ha) imm
+local notation "Register" patch:arg s:arg => Submodule.span ℝ (Set.range (MaterialKernelPatch.cubicBeta (P := patch) s))
+local notation "Forms" patch:arg s:arg => materialCubicHeld (MaterialKernelPatch.cubicOperator (b := b) (P := patch) s)
 private local instance formGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
@@ -401,7 +401,6 @@ variable {«D» raw z m ρ sf θ d ds ε δ C code} {ord : lo≤hi} {radius : Ol
   {τ : (Cmp P q a ha imm).ker} {plane : Submodule ℝ Cov} {pivot : Fin (finrank ℝ Cov)} {sign : ℝ}
   {F : RegularSignedGroupFamily (Forms P (PacketSite P q a)) (Cmp P q a ha imm) onto τ sign plane (Register P (PacketSite P q a))
     (originalMaterialPivot pivot) (P.cubicBeta (PacketSite P q a)) (P.cubicMask (PacketSite P q a)) n}
-local notation "Z" => ((Parameter×ChartSpace) × CubicKernelCoordinates (Cmp P q a ha imm).ker)
 local notation "Groups" => Fin (n/(17*96))
 local notation "Mark" w:arg => sprayMark ord (μ (Prod.snd (Prod.fst w)))
 local notation "At" w:arg => PacketSite P (Prod.fst (Prod.fst w)) (Prod.snd (Prod.fst w))
@@ -414,7 +413,7 @@ variable {b} in
 /-- The actual P04 structured rows of a complete chart jet, retaining
 the previously elected pair and the normalization of every left tensor. -/
 def MaterialKernelPatch.RawSignedProgram.terminalGroupTarget
-    (L : P.RawSignedProgram b q a ha imm F) (w : Z) (hw : w.1∈P.rawSource)
+    (L : P.RawSignedProgram b q a ha imm F) (w : ((Parameter×ChartSpace) × CubicKernelCoordinates (Cmp P q a ha imm).ker)) (hw : w.1∈P.rawSource)
     (group : Groups) {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (frame : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ w.1.2).1.1)
     (j : Fibre ≃ₗ[ℝ] SymmetricSquare Model) (metric : Fibre ≃L[ℝ] StrongDual ℝ Fibre)
@@ -437,8 +436,8 @@ variable {b} in
 theorem MaterialKernelPatch.RawSignedProgram.installed_rows_at_core_of_jet_distance
     (L : P.RawSignedProgram b q a ha imm F)
     (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
-    (group : Groups) (v : Fin 96 → ℝ) (K : Set Z) (κ : ℝ) (core : L.gaussianCoreReadings g group v K κ)
-    (sub : K⊆L.region) (w : Z) (within : w∈K) (hw : w.1∈P.rawSource)
+    (group : Groups) (v : Fin 96 → ℝ) (K : Set ((Parameter×ChartSpace) × CubicKernelCoordinates (Cmp P q a ha imm).ker)) (κ : ℝ) (core : L.gaussianCoreReadings g group v K κ)
+    (sub : K⊆L.region) (w : ((Parameter×ChartSpace) × CubicKernelCoordinates (Cmp P q a ha imm).ker)) (within : w∈K) (hw : w.1∈P.rawSource)
     (gonto : Surjective (Hold (Mark w)))
     {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (frame : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ w.1.2).1.1)
@@ -662,7 +661,7 @@ variable {b} in
 /-- The high group keeps its appointed pair of independent weak duals
 when represented by P04's metric row on the complete terminal output. -/
 theorem MaterialKernelPatch.RawSignedProgram.high_named_weak_independent
-    (L : P.RawSignedProgram b q a ha imm F) (w : Z) (within : w∈L.region)
+    (L : P.RawSignedProgram b q a ha imm F) (w : ((Parameter×ChartSpace) × CubicKernelCoordinates (Cmp P q a ha imm).ker)) (within : w∈L.region)
     (hp : w.1∈P.rawSource) (group : Groups)
     (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) ord radius B)
     (gonto : Surjective (Hold (Mark w))) {h r : ℕ}
@@ -702,8 +701,8 @@ one signed group, in its true metric and chart. -/
 theorem MaterialKernelPatch.RawSignedProgram.installed_at_core_of_jet_distance
     (L : P.RawSignedProgram b q a ha imm F)
     (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
-    (group : Groups) (v : Fin 96 → ℝ) (K : Set Z) (κ : ℝ) (core : L.gaussianCoreReadings g group v K κ)
-    (sub : K⊆L.region) (w : Z) (within : w∈K) (hw : w.1∈P.rawSource)
+    (group : Groups) (v : Fin 96 → ℝ) (K : Set ((Parameter×ChartSpace) × CubicKernelCoordinates (Cmp P q a ha imm).ker)) (κ : ℝ) (core : L.gaussianCoreReadings g group v K κ)
+    (sub : K⊆L.region) (w : ((Parameter×ChartSpace) × CubicKernelCoordinates (Cmp P q a ha imm).ker)) (within : w∈K) (hw : w.1∈P.rawSource)
     (gonto : Surjective (Hold (Mark w)))
     {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (frame : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ w.1.2).1.1)

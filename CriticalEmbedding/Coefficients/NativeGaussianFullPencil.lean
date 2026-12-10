@@ -104,9 +104,7 @@ local notation "HomTo" T:arg => (fun x : M => Old x →L[ℝ] (Bundle.Trivial M 
 
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
 local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
-local notation "Primitives" => (Fin ((n+1).choose 2) → ℝ)
 local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Pressed" ord v => (Hold (sprayMark ord v)).ker
 local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 
@@ -134,7 +132,7 @@ variable (P : Patch ord radius B μ)
 
 local notation "Paid" => Fin («D».beforePulse+1) → ℝ
 local notation "Obs" => (Paid × Amb)
-local notation "MarkAt" p:arg x:arg => (x,(P.rawRead (p,x)).2)
+local notation "MarkAt" p:arg x:arg => (x,Prod.snd (P.rawRead (p,x)))
 local notation "AtCompression" p:arg x:arg hx:arg imm:arg =>
   P.cubicCompression b p (MarkAt p x) (P.within_support (materialRawDecode p,x) hx) imm
 local notation "Forms" s:arg => materialCubicHeld (P.cubicOperator b s)

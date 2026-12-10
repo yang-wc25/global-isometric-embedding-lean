@@ -275,7 +275,7 @@ variable {q : ℕ} (names : Fin q ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((
         (basis x ((EuclideanSpace.basisFun (Fin ((2*n-1)-n)) ℝ) j))).val)
 
 local notation "carried" => recipeCarriedAxes graph₀ S endState endCarry
-local notation "pulseVector" => fun x => pulseK data₁ graphCols prior (x,(rp:ℝ)⁻¹*(data₁).pulsePhase x)
+local notation "pulseVector" => fun x => pulseK data₁ graphCols prior (x,(rp:ℝ)⁻¹*Recipe.pulsePhase data₁ x)
 local notation "fullFrame" inv:max point:max => recipeTerminalFrame names data₁ fraction inv point
   (fun y => carried (inv (point y))) pulseVector
 
@@ -385,7 +385,7 @@ private theorem fullFrame_horizontal_coefficients (inv : Model → M) (point : M
 
 variable (ord : Fin «D».beforePulse → ℝ) (pulseRatio terminalRatio : ℝ)
 local notation "debit" => nativeSlowDebit «D» raw z m ρ sf θ d ds ε δ C code ord pulseRatio terminalRatio
-  (data₁).amplitude (data₁).pulseAmplitude (fun x =>
+  (Recipe.amplitude data₁) (Recipe.pulseAmplitude data₁) (fun x =>
     PulseCompanion.energy (2*Real.pi) (fun t => pulseK data₁ graphCols (start graph₀) (x,t)))
 
 private theorem split_weak_read {k N : ℕ} {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
