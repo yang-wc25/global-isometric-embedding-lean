@@ -104,13 +104,13 @@ structure MixedCellPointTables («D» : Word) (L : Site) (U V Z : Weight) (i : F
       ⟨Real.sqrt (L.amplitude^«D».exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos L.positive _)⟩
     let e := L.chart «D».source
     let φ := L.phase «D».source
-    let λ₀ := L.wavelength «D».source
+    let «λ₀» := L.wavelength «D».source
     ForcingJet N ell patch {z} mask cutoffFee ∧ cut.Pays L.amplitude L.δ τ 0 cutoffFee ∧
-    FullVelocityJetTable (WeightCarrierTable.integer U.weight U.label φ λ₀) e N ell patch {z} firstFees ∧
+    FullVelocityJetTable (WeightCarrierTable.integer U.weight U.label φ «λ₀») e N ell patch {z} firstFees ∧
     primary.Pays L.amplitude L.δ τ 0 (∑ l,firstFees l) ∧
-    (1 ≤ i.val → FullVelocityJetTable (WeightCarrierTable.integer V.weight V.label φ λ₀) e N ell patch {z} secondFees ∧
+    (1 ≤ i.val → FullVelocityJetTable (WeightCarrierTable.integer V.weight V.label φ «λ₀») e N ell patch {z} secondFees ∧
       second.Pays L.amplitude L.δ τ 1 (∑ l,secondFees l)) ∧
-    (2 ≤ i.val → FullVelocityJetTable (WeightCarrierTable.integer Z.weight Z.label φ λ₀) e N ell patch {z} thirdFees ∧
+    (2 ≤ i.val → FullVelocityJetTable (WeightCarrierTable.integer Z.weight Z.label φ «λ₀») e N ell patch {z} thirdFees ∧
       third.Pays L.amplitude L.δ τ 2 (∑ l,thirdFees l))
 
 /-- Elect a positive price before reading any of the pointwise active
@@ -139,10 +139,10 @@ theorem MixedIntegerWord.prepaidMaterialCell_input («D» : Word) (j : S ≃ₗ[
   intro out rate
   let e := L.chart «D».source
   let φ := L.phase «D».source
-  let λ₀ := L.wavelength «D».source
-  let ku := U.carriers φ λ₀
-  let kv := V.carriers φ λ₀
-  let kz := Z.carriers φ λ₀
+  let «λ₀» := L.wavelength «D».source
+  let ku := U.carriers φ «λ₀»
+  let kv := V.carriers φ «λ₀»
+  let kz := Z.carriers φ «λ₀»
   let ell : {t : ℝ // 0 < t} :=
     ⟨Real.sqrt (L.amplitude^«D».exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos L.positive _)⟩
   have one : (ell:ℝ) ≤ 1 := by simpa [ell] using Real.sqrt_le_sqrt width
@@ -292,13 +292,13 @@ theorem MixedIntegerWord.prepaid_geometry_on_mask («D» : Word) (j : S ≃ₗ[�
 /-- Each constructed word is observed with its two native Jacobians
 in every chart, using the global material phase chosen for the cell. -/
 theorem MixedIntegerWord.prepaidMaterialCell_reads («D» : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X)
-    (site : Site) (phase : κ → M → ℝ) (λ₀ : κ → ℝ) (U V Z : Weight)
+    (site : Site) (phase : κ → M → ℝ) («λ₀» : κ → ℝ) (U V Z : Weight)
     (i : Fin 3) (N : ℕ) (mask : X → ℝ) (cut primary second third : ForcingSeedRate) (τ : ℝ)
     (inside : «D».domain ⊆ (site.chart «D».source).target) :
-    let L := site.withMaterialPhases phase λ₀
+    let L := site.withMaterialPhases phase «λ₀»
     let W := «D».prepaidMaterialCell j L U V Z i mask N cut primary second third τ
     ∀ b, W.reads j (L.chart W.source) (L.chart b) mask (L.forcing U V Z i b) :=
-  «D».withFoldedSource_reads j site phase λ₀ U V Z i mask inside
+  «D».withFoldedSource_reads j site phase «λ₀» U V Z i mask inside
 
 /-- The distinct cut count can be paid before the source support is
 computed. Any active folded character belongs to its original outer
@@ -400,13 +400,15 @@ theorem fullIntegerVelocityOperators_zero_off_positions {W : QuarticWeight n M}
   let I := 𝓘(ℝ,E n)
   let IY := 𝓘(ℝ,E (criticalDim n))
   have zeroVel (f : M → E (criticalDim n)) (off : e.symm z ∉ tsupport f) :
-      actualVelocity (I := I) f (e.symm z) = 0 := by
+      actualVelocity (I := 𝓘(ℝ,E n)) f (e.symm z) = 0 := by
     have germ : f =ᶠ[nhds (e.symm z)] (fun _ ↦ (0 : E (criticalDim n))) :=
       notMem_tsupport_iff_eventuallyEq.mp off
     change mfderiv I IY f (e.symm z) = 0
     rw [germ.mfderiv_eq (I := I) (I' := IY)]
     simp
-  simp [fullIntegerVelocityOperators,weightRealSlot,weightImagSlot,zeroVel _ r,zeroVel _ i]
+  simp only [fullIntegerVelocityOperators,weightRealSlot,weightImagSlot]
+  rw [zeroVel _ r,zeroVel _ i]
+  simp
 
 /-- Price the active physical positions at the observation, and give
 every inactive position price zero using its two actual support germs.
@@ -433,8 +435,8 @@ theorem exists_singleton_fullVelocityJetTable {W : QuarticWeight n M} (tab : Wei
     · simpa only [price,if_pos hi] using present i hi
     · let B := tsupport (W.realField i) ∪ tsupport (W.imagField i)
       have closed : IsClosed B := (isClosed_tsupport _).union (isClosed_tsupport _)
-      have near := e.continuousAt_symm target (closed.isOpen_compl.mem_nhds (off i hi))
-      obtain ⟨O,sub,openO,hit⟩ := mem_nhds_iff.mp near
+      have «near» := e.continuousAt_symm target (closed.isOpen_compl.mem_nhds (off i hi))
+      obtain ⟨O,sub,openO,hit⟩ := mem_nhds_iff.mp «near»
       have both (y : X) (hy : y ∈ O) : fullIntegerVelocityOperators tab e y (some i) = 0 :=
         fullIntegerVelocityOperators_zero_off_positions tab e y i
           (fun hr ↦ sub hy (Or.inl hr)) (fun hm ↦ sub hy (Or.inr hm))
