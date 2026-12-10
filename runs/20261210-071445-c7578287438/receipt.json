@@ -1,0 +1,87 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-l4-1-1796886885615",
+  "timestamp_utc": "2026-12-10T07:22:56Z",
+  "commit_sha": "2ceec3fbf1f8d1c32cde1ce7dbf36e30fba12de0",
+  "worker_session": "lean-l4-1",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=12 ram=52Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 5,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeCriticalHistoryTransport"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.inventory_height_count",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.blockIndexIsometry",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.inventoryHeight",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.inventoryGraphCoordinates",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.inventoryGraphCoordinates_graph",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.reindexInitialColumns",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.reindexPhysicalState",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.reindexInitialColumns_read",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.reindexPhysicalState_map",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.reindexPhysicalState_operator",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.reindex_history_state",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.reindex_history_map",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.reindex_history_debit",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.reindex_history_pulse",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.reindex_initial_valid",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.reindex_history_doors",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.reindex_history_carries",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.reindex_incoming_pulse",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.inventory_target_size",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.inventoryGraphCoordinates_index",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.criticalHistoryColumns",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.critical_history_valid",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.critical_history_realize",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.critical_history_map",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.critical_history_operator",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.critical_history_debit",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.critical_history_doors",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.critical_history_carries",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.critical_history_waveform",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.critical_history_incoming"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeCriticalHistoryTransport.lean": {
+      "bytes": 11621,
+      "git_blob_sha": "65a3a678bde30005adb9a26ea962d73a5a364b0b"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeCriticalHistoryTransport",
+      "exit_code": 1,
+      "duration_sec": 470.53,
+      "output_bytes": 1330349
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 509.39
+}
