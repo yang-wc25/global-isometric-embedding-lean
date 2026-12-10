@@ -17,21 +17,41 @@ normal solve are three different operations on those same positions.
 
 noncomputable section
 open Set Function Filter Metric MeasureTheory Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
-open scoped ContDiff Topology BigOperators NNReal Classical
+open scoped ContDiff Topology BigOperators NNReal ENNReal Classical
 namespace CriticalEmbedding.Endpoint
 
 open CriticalEmbedding.Phase1 Convergence Convergence.Smoothing Correction.Phase1 Installation
 
-variable {n : ℕ} {M ι : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
-  [Fintype ι]
+variable {n : ℕ} {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+  [Fintype «ι»]
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,E n)
 local notation "IY" => 𝓘(ℝ,E (criticalDim n))
 local notation "Demand" => SymmetricTensorSection (I:=IM) (M:=M)
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M
 
+set_option quotPrecheck false
+set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 100000
+set_option backward.isDefEq.respectTransparency false
+private abbrev pfaMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+private abbrev pfaMapSeminorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : SeminormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+private abbrev pfaMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
+private abbrev pfaMapOpNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : Norm (A →L[ℝ] B) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+attribute [local instance 2300] pfaMapNorm pfaMapSeminorm pfaMapSpace pfaMapOpNorm
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+set_option synthInstance.maxHeartbeats 100000
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
 
 /-- Actual old and fine indices in the fixed ambient register. -/
 def sampleRegister (N Q : ℕ) : (Fin N ⊕ Fin Q) ↪ (ℕ ⊕ ℕ) :=
@@ -85,7 +105,7 @@ theorem primaryModeGerm_of_homogeneous_strain (mode : QuarticModeField n M) (F :
       fun y ↦ quarticPacketComponent e u v (linearStrain (I:=IM) σ F mode.realField) y := by
     funext y
     rw [cancels,←primaryMetricSpeed_divided F mode.realField smooth mode.realSmooth]
-    change wave*((((re y/(σ*wave):ℝ):ℂ)+Complex.I*((im y/(σ*wave):ℝ):ℂ)).re = σ⁻¹*re y
+    change wave*(((re y/(σ*wave):ℝ):ℂ)+Complex.I*((im y/(σ*wave):ℝ):ℂ)).re = σ⁻¹*re y
     simp only [Complex.add_re,Complex.ofReal_re,Complex.mul_re,Complex.I_re,Complex.I_im,Complex.ofReal_im,
       zero_mul,one_mul,sub_zero,add_zero]
     field_simp [hσ,hw] <;> ring
@@ -109,7 +129,7 @@ private theorem primary_zero_strain (F : M → Y) (smooth : ContMDiff IM IY ∞ 
     linearStrain (I:=IM) σ F (0 : M → Y) = 0 := by
   funext x
   ext u v
-  change σ⁻¹*metricCrossTerm (I:=IM) F (0 : M → Y) x u v = 0
+  change σ⁻¹*metricCrossTerm (I:=IM) F (fun _ : M ↦ (0 : Y)) x u v = 0
   rw [←deriv_actual_metric_path F _ smooth contMDiff_const]
   simp
 
@@ -136,8 +156,8 @@ fields. The only analytic error charged to a primary mode is its
 original normalized linear strain; its real and imaginary positions
 are both available to subsequent mixed sources. -/
 structure SampledPrimaryCosts (site : Site) (m d : ℕ) (K fee : ℝ) where
-  value : ι → X → Fin cells.count → ℝ
-  error : ι → X → ℕ → Fin cells.count → ℝ
+  value : «ι» → X → Fin cells.count → ℝ
+  error : «ι» → X → ℕ → Fin cells.count → ℝ
   wave_ne : ∀ a, wave a ≠ 0
   native : ∀ b z, z ∈ site.obs b → ∀ a,
     NativePacketBound (site.chart b) z (quarticFeedbackOrder m d) site.δ
@@ -164,33 +184,33 @@ def SampledPrimaryCosts.components {site : Site} {m d : ℕ} {K fee : ℝ}
   let mode (i : Fin cells.count) : QuarticModeField n M :=
     ⟨W.realPosition i,W.imagPosition i,W.realSmooth i⟩
   let zeroMean : QuarticMeanField n M := ⟨0,contMDiff_const⟩
-  let D : QuarticComponentData n ι cells.count :=
+  let «D» : QuarticComponentData n «ι» cells.count :=
     { wavelength := wave, carrier := fun b a ↦ materialIntegerPhase (sampledPrimaryLabel a) (site.phase b) (site.wavelength b),
       principal := fun _ _ _ _ _ ↦ 0, meanValue := fun _ _ ↦ 0, packetValue := cost.value,
       meanError := fun _ _ _ ↦ 0, packetError := cost.error }
   have grades : m+2 ≤ quarticFeedbackOrder m d := by unfold quarticFeedbackOrder; omega
-  refine ⟨cells.count,D,zeroMean,mode,sampledPrimaryLabel,?_,?_,?_,?_⟩
+  refine ⟨cells.count,«D»,zeroMean,mode,sampledPrimaryLabel,?_,?_,?_,?_⟩
   · intro b z hz
     refine ⟨primary_zero_native _ _ _ _,?_⟩
     intro k hk u v
     have eq : (fun y ↦ quarticPacketComponent (site.chart b) u v (0:TensorSection (I:=IM) (M:=M)) y -
         quarticPacketComponent (site.chart b) u v (linearStrain (I:=IM) site.σ site.reference zeroMean.field) y -
-        ∑ a, (D.carrier b a y*D.principal b a u v y).re) = fun _ : X ↦ (0:ℝ) := by
+        ∑ a, («D».carrier b a y*«D».principal b a u v y).re) = fun _ : X ↦ (0:ℝ) := by
       funext y
-      simp [zeroMean,D,primary_zero_strain site.reference site.smooth site.σ,quarticPacketComponent,chartBilinCoefficient]
+      simp [zeroMean,«D»,primary_zero_strain site.reference site.smooth site.σ,quarticPacketComponent,chartBilinCoefficient]
     rw [eq]
-    simpa only [D,zero_mul] using primary_zero_jet z k site.δ
+    simpa only [«D»,zero_mul] using primary_zero_jet z k site.δ
   · intro a b z hz
     refine ⟨(cost.native b z hz a).1.lower_order grades,?_⟩
     intro k hk u v
     exact primaryModeGerm_of_homogeneous_strain (mode a) site.reference site.smooth (site.chart b) u v z k
-      site.σ site.δ (wave a) _ (mul_ne_zero site.scale.property.ne' site.slope_ne) (cost.wave_ne a) (D.carrier b a)
-      (fun y ↦ norm_ne_zero_iff.mp (by rw [show ‖D.carrier b a y‖ = 1 from materialIntegerPhase_unit _ _ _ _]; norm_num))
+      site.σ site.δ (wave a) _ (mul_ne_zero site.scale.property.ne' site.slope_ne) (cost.wave_ne a) («D».carrier b a)
+      (fun y ↦ norm_ne_zero_iff.mp (by rw [show ‖«D».carrier b a y‖ = 1 from materialIntegerPhase_unit _ _ _ _]; norm_num))
       (cost.homogeneous b z hz a k hk u v).some
   · intro b z hz
-    simpa only [D,zero_add] using cost.movement b z hz
+    simpa only [«D»,zero_add] using cost.movement b z hz
   · intro b z hz k hk
-    simpa only [D,zero_add] using cost.comparison b z hz k hk
+    simpa only [«D»,zero_add] using cost.comparison b z hz k hk
 
 @[simp] theorem SampledPrimaryCosts.selected_weight {site : Site} {m d : ℕ} {K fee : ℝ}
     (cost : SampledPrimaryCosts cells law pick G wave site m d K fee) :
@@ -208,7 +228,7 @@ def SampledPrimaryCosts.native_rows {site : Site} {m d : ℕ} {K fee : ℝ}
 singleton label is forced by the sample index, including at zero mass. -/
 def SampledPrimaryCosts.cover {site : Site} {m d : ℕ} {K fee : ℝ}
     (cost : SampledPrimaryCosts cells law pick G wave site m d K fee)
-    (source : Fin cells.count → ι) (body : Fin cells.count → Set X)
+    (source : Fin cells.count → «ι») (body : Fin cells.count → Set X)
     (closed : ∀ i, IsClosed ((site.chart (source i)).symm '' body i))
     (realBody : ∀ i, tsupport ((cells.positions law pick G).realPosition i) ⊆ (site.chart (source i)).symm '' body i)
     (imagBody : ∀ i, tsupport ((cells.positions law pick G).imagPosition i) ⊆ (site.chart (source i)).symm '' body i)
@@ -244,11 +264,11 @@ theorem exists_haar_feedback_primary_sample (haar : Measure E) [haar.IsAddHaarMe
     (regular : ∀ i, ContDiffAt ℝ 1 (R i) (base,center))
     (transverse : ∀ i, 0 < fderiv ℝ (R i) (base,center) (0,dir i)) {K₀ : Set E} (compact : IsCompact K₀) :
     ∃ (Op : Set P) (W : Set E) (a₀ : ℝ), IsOpen Op ∧ base ∈ Op ∧ IsOpen W ∧ center ∈ W ∧ 0 < a₀ ∧
-    ∀ K : Set E, MeasurableSet K → K ⊆ K₀ → ∀ (w : E → ℝ≥0∞) (D : ℝ≥0),
-      (w ≤ᵐ[haar.restrict K] fun _ ↦ (D:ℝ≥0∞)) →
+    ∀ K : Set E, MeasurableSet K → K ⊆ K₀ → ∀ (w : E → ℝ≥0∞) («D» : ℝ≥0),
+      (w ≤ᵐ[haar.restrict K] fun _ ↦ («D»:ℝ≥0∞)) →
     ∀ (law : Measure Θ) [IsFiniteMeasure law] (source : Θ → E), Measurable source →
       law.map source = (haar.restrict K).withDensity w →
-    ∀ (A : GlobalPrimaryObservations Γ ι Θ n M m) (δ tol : ℝ), 0 ≤ δ → 0 < tol →
+    ∀ (A : GlobalPrimaryObservations Γ «ι» Θ n M m) (δ tol : ℝ), 0 ≤ δ → 0 < tol →
     ∃ rad > 0, ∃ cells : MeanSamplingCells Θ rad, ∀ material ∈ Op, ∀ c ∈ W, ∀ a : ℝ, 0 < a → a ≤ a₀ →
       (∀ i, MapsTo (fun x : E ↦ (material,c+a • x)) K₀ (U i)) ∧
       ∃ ε > 0, ε ≤ 1 ∧ ∃ pick : Fin cells.count → Θ,
@@ -260,11 +280,11 @@ theorem exists_haar_feedback_primary_sample (haar : Measure E) [haar.IsAddHaarMe
           (QuarticComponentJet (fun y ↦ A.finiteDiagonal cells law pick p b y u v-A.continuum law p b y u v)
             z k δ (tol*(‖u‖*‖v‖))) := by
   obtain ⟨Op,W,a₀,op,atP,ow,atC,h₀,windows⟩ :=
-    exists_uniform_haar_spectral_mean_sample (Θ:=Θ) (Γ:=Γ) (ι:=ι) (X:=X) (B:=ChartForm X) (order:=m)
+    exists_uniform_haar_spectral_mean_sample (Θ:=Θ) (Γ:=Γ) («ι»:=«ι») («X»:=X) (B:=ChartForm X) (order:=m)
       haar R base center dir U openU inside regular transverse compact
   refine ⟨Op,W,a₀,op,atP,ow,atC,h₀,?_⟩
-  intro K measurable subset weight D bounded law inst source meas pushed A δ tol hδ htol
-  obtain ⟨rad,hr,cells,serve⟩ := windows K measurable subset weight D bounded law source meas pushed A.family δ tol hδ htol
+  intro K measurable subset weight «D» bounded law inst source meas pushed A δ tol hδ htol
+  obtain ⟨rad,hr,cells,serve⟩ := windows K measurable subset weight «D» bounded law source meas pushed A.family δ tol hδ htol
   refine ⟨rad,hr,cells,?_⟩
   intro material inO c inW a ha small
   obtain ⟨defined,ε,he,hε,pick,close,spectral,zero,raw⟩ := serve material inO c inW a ha small
@@ -272,7 +292,7 @@ theorem exists_haar_feedback_primary_sample (haar : Measure E) [haar.IsAddHaarMe
   intro p b z hz k hk u v
   rw [A.finiteDiagonal_eq]
   let ob := A.family.atInput p b
-  have reg := ((cells.sampled_regular law pick ob).of_le (show (k:ℕ∞ω) ≤ ∞ by simp)).sub
+  have reg := ((cells.sampled_regular law pick ob).of_le (show (k:ℕ∞ω) ≤ (∞ : ℕ∞ω) by simp)).sub
     ((ob.mean_regular law).of_le (by exact_mod_cast hk))
   exact quadrature_bilinear_jet ob.openDomain (A.inside b hz) (reg z (A.inside b hz)) hδ
     (raw p b z hz k hk) u v
@@ -292,43 +312,70 @@ patch. Its observation on a different chart requires no support test on
 the latter chart. -/
 def FromSampledSecondRow (label : Row) : Prop :=
   ∃ (e : OpenPartialHomeomorph M X) (φ : (Fin cells.count ⊕ Fin Q) → X → ℝ)
-    (λ₀ : (Fin cells.count ⊕ Fin Q) → ℝ) (dom : Set X) (sites : Finset (Fin cells.count ⊕ Fin Q)) (budget : ℕ),
-    label ∈ sampledSecondSites cells law pick G wave φ λ₀ e dom sites budget
+    («λ₀» : (Fin cells.count ⊕ Fin Q) → ℝ) (dom : Set X) (sites : Finset (Fin cells.count ⊕ Fin Q)) (budget : ℕ),
+    label ∈ sampledSecondSites cells law pick G wave φ «λ₀» e dom sites budget
 
 theorem FromSampledSecondRow.degree {label : Row}
     (chosen : FromSampledSecondRow cells law pick G wave label) :
     label ≠ 0 ∧ PhaseDegree (phaseExponentEquiv label) 2 := by
-  obtain ⟨e,φ,λ₀,dom,sites,budget,hit⟩ := chosen
-  let P := cells.oldPhaseLabels (J:=Fin Q) law pick G wave
-  let K := sampledIntegerLift cells law pick G wave φ λ₀
-  have same := sampledIntegerLift_labels cells law pick G wave φ λ₀
-  exact PhaseTableOn.selected (fun (t : X × X × X) _ ↦
-    (physicalGram_phaseTable P P K K same same e t.1 t.2.1 t.2.2).neg) hit
+  obtain ⟨e,φ,«λ₀»,dom,sites,budget,hit⟩ := chosen
+  let W := cells.weightField law pick G wave
+  let T : WeightCarrierTable W := WeightCarrierTable.integer W
+    (fun i ↦ Finsupp.single (Sum.inl i : Fin cells.count ⊕ Fin Q) (1 : ℤ)) φ «λ₀»
+  let P : PhysicalPhaseLabels (Fin cells.count) (Fin Q) W 1 := cells.oldPhaseLabels (J:=Fin Q) law pick G wave
+  let K : LiftedWeightCarriers T ((Fin cells.count ⊕ Fin Q) →₀ ℤ) :=
+    sampledIntegerLift cells law pick G wave φ «λ₀»
+  have same : K.oldFine.label = P.label := sampledIntegerLift_labels cells law pick G wave φ «λ₀»
+  have htab (t : X × X × X) (_ : t ∈ {t : X × X × X | t.1 ∈ dom}) :
+      PhaseTableOn 2 (sampledSecondTable cells law pick G wave φ «λ₀» e t) := by
+    change PhaseTableOn 2 (-(physicalGramCoefficients K K e t.1 t.2.1 t.2.2))
+    exact (physicalGram_phaseTable (O := Fin cells.count) (J := Fin Q) (n := n) (M := M)
+      (A := W) (B := W) (T := T) (U := T) (a := 1) (b := 1)
+      P P K K same same e t.1 t.2.1 t.2.2).neg
+  have hit' : label ∈ @integerPatchActive (Fin cells.count ⊕ Fin Q)
+      (@instDecidableEqSum (Fin cells.count) (Fin Q)
+        (fun a b : Fin cells.count ↦ Classical.propDecidable (a = b))
+        (fun a b : Fin Q ↦ Classical.propDecidable (a = b)))
+      (X × X × X) sites budget {t : X × X × X | t.1 ∈ dom}
+      (sampledSecondTable cells law pick G wave φ «λ₀» e) := by
+    refine Eq.mp (congrArg
+      (fun d : DecidableEq (Fin cells.count ⊕ Fin Q) ↦
+        label ∈ @integerPatchActive (Fin cells.count ⊕ Fin Q) d (X × X × X)
+          sites budget {t : X × X × X | t.1 ∈ dom}
+          (sampledSecondTable cells law pick G wave φ «λ₀» e))
+      (Subsingleton.elim
+        (@instDecidableEqSum (Fin cells.count) (Fin Q) (instDecidableEqFin cells.count)
+          (fun a b : Fin Q ↦ Classical.propDecidable (a = b)))
+        (@instDecidableEqSum (Fin cells.count) (Fin Q)
+          (fun a b : Fin cells.count ↦ Classical.propDecidable (a = b))
+          (fun a b : Fin Q ↦ Classical.propDecidable (a = b))))) ?_
+    simpa only [sampledSecondSites] using hit
+  exact PhaseTableOn.selected (O := Fin cells.count) (J := Fin Q) htab hit'
 
 /-- The observation includes the actual chosen carrier and principal,
 even when the solving and observing charts differ. The finite root
 action is the scalar character of that same registered word. -/
-def sampledMixedRootRow (T : Demand) (e : OpenPartialHomeomorph M X) (D : QuarticComponentData n ι count)
-    (label : Fin count → Row) (b : ι) (u v y : X) (d : QuarticPhaseGrid (Fin cells.count) (Fin Q)) : ℝ :=
+def sampledMixedRootRow (T : Demand) (e : OpenPartialHomeomorph M X) («D» : QuarticComponentData n «ι» count)
+    (label : Fin count → Row) (b : «ι») (u v y : X) (d : QuarticPhaseGrid (Fin cells.count) (Fin Q)) : ℝ :=
   quarticPacketComponent e u v (quarticSecondForcing T ((cells.oldPhaseLabels law pick G wave).rephase d)) y -
-    ∑ a, (quarticRootCharacter (phaseExponentEquiv (label a)) d * (D.carrier b a y*D.principal b a u v y)).re
+    ∑ a, (quarticRootCharacter (phaseExponentEquiv (label a)) d * («D».carrier b a y*«D».principal b a u v y)).re
 
-theorem sampledMixedRootRow_identity (T : Demand) (e : OpenPartialHomeomorph M X) (D : QuarticComponentData n ι count)
-    (label : Fin count → Row) (b : ι) (u v y : X) :
-    sampledMixedRootRow cells law pick G wave T e D label b u v y 0 =
+theorem sampledMixedRootRow_identity (T : Demand) (e : OpenPartialHomeomorph M X) («D» : QuarticComponentData n «ι» count)
+    (label : Fin count → Row) (b : «ι») (u v y : X) :
+    sampledMixedRootRow cells law pick G wave T e «D» label b u v y 0 =
       quarticPacketComponent e u v (quarticSecondForcing T (cells.weightField law pick G wave)) y -
-        ∑ a, (D.carrier b a y*D.principal b a u v y).re := by
+        ∑ a, («D».carrier b a y*«D».principal b a u v y).re := by
   simp [sampledMixedRootRow,PhysicalPhaseLabels.rephase_zero]
 
-theorem sampledMixedRootRow_average (T : Demand) (e : OpenPartialHomeomorph M X) (D : QuarticComponentData n ι count)
+theorem sampledMixedRootRow_average (T : Demand) (e : OpenPartialHomeomorph M X) («D» : QuarticComponentData n «ι» count)
     (label : Fin count → Row) (chosen : ∀ a, FromSampledSecondRow cells law pick G wave (label a))
-    (b : ι) (u v y : X) :
-    quarticPhaseAverage (Fin cells.count) (Fin Q) (sampledMixedRootRow cells law pick G wave T e D label b u v y) =
+    (b : «ι») (u v y : X) :
+    quarticPhaseAverage (Fin cells.count) (Fin Q) (sampledMixedRootRow cells law pick G wave T e «D» label b u v y) =
       quarticPacketComponent e u v T.val y - ∑ j, (cells.positions law pick G).chartMean e j y u v := by
   let P := cells.oldPhaseLabels (J:=Fin Q) law pick G wave
   let term (a : Fin count) (d : QuarticPhaseGrid (Fin cells.count) (Fin Q)) :=
-    (quarticRootCharacter (phaseExponentEquiv (label a)) d*(D.carrier b a y*D.principal b a u v y)).re
-  have all : sampledMixedRootRow cells law pick G wave T e D label b u v y =
+    (quarticRootCharacter (phaseExponentEquiv (label a)) d*(«D».carrier b a y*«D».principal b a u v y)).re
+  have all : sampledMixedRootRow cells law pick G wave T e «D» label b u v y =
       ((fun _ ↦ quarticPacketComponent e u v T.val y)-
        (fun d ↦ quarticPacketComponent e u v (inducedMetric (I:=IM) (P.rephase d).field) y)) -
        ∑ a, term a := by
@@ -348,21 +395,21 @@ the diagonal and the chosen principals, with the signs of the physical
 second forcing. Membership of each purchased label in an active patch
 does not assert completeness of that purchase. -/
 theorem sampled_second_signed_remainder (target : Demand) (e : OpenPartialHomeomorph M X)
-    (D : QuarticComponentData n ι count) (label : Fin count → Row)
+    («D» : QuarticComponentData n «ι» count) (label : Fin count → Row)
     (chosen : ∀ a, FromSampledSecondRow cells law pick G wave (label a))
     (old : (Fin cells.count ⊕ Fin Q) → X → ℝ) (wavelength : (Fin cells.count ⊕ Fin Q) → ℝ)
-    (b : ι) (u v : X) :
-    let phase := sampledMixedRootRow cells law pick G wave target e D label b u v
+    (b : «ι») (u v : X) :
+    let phase := sampledMixedRootRow cells law pick G wave target e «D» label b u v
     let lift := sampledIntegerLift cells law pick G wave old wavelength
     (fun y ↦ phase y 0-quarticPhaseAverage (Fin cells.count) (Fin Q) (phase y)) =
       fun y ↦ (∑ a, (cells.positions law pick G).chartMean e a y u v) -
         trigRealize (lift.angle y) (physicalGramCoefficients lift lift e y u v) -
-        ∑ a, (D.carrier b a y*D.principal b a u v y).re := by
+        ∑ a, («D».carrier b a y*«D».principal b a u v y).re := by
   intro phase lift
   funext y
   have expanded := (quartic_forcing_realized_coefficients target lift lift lift e y u v rfl rfl).1
-  change sampledMixedRootRow cells law pick G wave target e D label b u v y 0 - _ = _
-  rw [sampledMixedRootRow_identity,sampledMixedRootRow_average cells law pick G wave target e D label chosen,
+  change sampledMixedRootRow cells law pick G wave target e «D» label b u v y 0 - _ = _
+  rw [sampledMixedRootRow_identity,sampledMixedRootRow_average cells law pick G wave target e «D» label chosen,
     expanded]
   ring
 
@@ -371,25 +418,25 @@ and mixed principals suffices to set the oscillation fee to zero. An
 incomplete cover can instead supply the measured jet of the previous
 theorem's remainder. -/
 theorem sampled_second_jet_of_complete_signed_cover (target : Demand) (e : OpenPartialHomeomorph M X)
-    (D : QuarticComponentData n ι count) (label : Fin count → Row)
+    («D» : QuarticComponentData n «ι» count) (label : Fin count → Row)
     (chosen : ∀ a, FromSampledSecondRow cells law pick G wave (label a))
     (old : (Fin cells.count ⊕ Fin Q) → X → ℝ) (wavelength : (Fin cells.count ⊕ Fin Q) → ℝ)
-    (b : ι) (u v z : X) (k : ℕ) (δ : ℝ) (hd : 0 ≤ δ) (O : Set X) (ho : IsOpen O) (hz : z ∈ O)
+    (b : «ι») (u v z : X) (k : ℕ) (δ : ℝ) (hd : 0 ≤ δ) (O : Set X) (ho : IsOpen O) (hz : z ∈ O)
     (covers : ∀ y ∈ O, let lift := sampledIntegerLift cells law pick G wave old wavelength
-      (∑ a, (D.carrier b a y*D.principal b a u v y).re) =
+      (∑ a, («D».carrier b a y*«D».principal b a u v y).re) =
         (∑ a, (cells.positions law pick G).chartMean e a y u v) -
         trigRealize (lift.angle y) (physicalGramCoefficients lift lift e y u v)) :
-    let phase := sampledMixedRootRow cells law pick G wave target e D label b u v
+    let phase := sampledMixedRootRow cells law pick G wave target e «D» label b u v
     Nonempty (QuarticComponentJet (fun y ↦ phase y 0-quarticPhaseAverage (Fin cells.count) (Fin Q) (phase y)) z k δ 0) := by
   intro phase
-  rw [sampled_second_signed_remainder cells law pick G wave target e D label chosen old wavelength b u v]
+  rw [sampled_second_signed_remainder cells law pick G wave target e «D» label chosen old wavelength b u v]
   let lift := sampledIntegerLift cells law pick G wave old wavelength
   let rest := fun y ↦ (∑ a, (cells.positions law pick G).chartMean e a y u v) -
     trigRealize (lift.angle y) (physicalGramCoefficients lift lift e y u v) -
-    ∑ a, (D.carrier b a y*D.principal b a u v y).re
+    ∑ a, («D».carrier b a y*«D».principal b a u v y).re
   have zero : EqOn rest (fun _ : X ↦ (0:ℝ)) O := by
     intro y hy
-    change _-∑ a, (D.carrier b a y*D.principal b a u v y).re = 0
+    change _-∑ a, («D».carrier b a y*«D».principal b a u v y).re = 0
     rw [covers y hy,sub_self]
   obtain ⟨paid⟩ := primary_zero_jet z k δ
   refine ⟨⟨O,ho,hz,contDiffWithinAt_const.congr_of_mem (fun _ hy ↦ zero hy) hz,?_⟩⟩
@@ -399,7 +446,7 @@ theorem sampled_second_jet_of_complete_signed_cover (target : Demand) (e : OpenP
 section Registered
 variable {H F' : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
   [NormedAddCommGroup F'] [NormedSpace ℝ F'] [T2Space M] {q : ℕ}
-local notation "Word" => MixedIntegerWord (ℕ ⊕ ℕ) ι H F' n q
+local notation "Word" => MixedIntegerWord (ℕ ⊕ ℕ) «ι» H F' n q
 
 /-- Each scalar character in the root test acts on the actual returned
 principal of the globally named word. Outside the solving overlap the
@@ -407,15 +454,15 @@ observed principal vanishes. No sign or Jacobian is changed by embedding
 the finite leaf labels in the fixed infinite register. -/
 theorem registered_observed_mixed_principal (W : Fin count → Word) (label : Fin count → Row)
     (name : ∀ a, (W a).label = (label a).embDomain (sampleRegister cells.count Q))
-    (j : H ≃ₗ[ℝ] SymmetricSquare X) (chart : ι → OpenPartialHomeomorph M X) (L m : ℕ)
-    (μ h C K T δ : ℝ) (value : ι → X → ℝ) (error : ι → X → ℕ → ℝ)
-    (b : ι) (a : Fin count) (u v z : X) (d : QuarticPhaseGrid (Fin cells.count) (Fin Q)) :
-    let D := mixedComponentData W j chart L m μ h C K T δ value error
+    (j : H ≃ₗ[ℝ] SymmetricSquare X) (chart : «ι» → OpenPartialHomeomorph M X) (L m : ℕ)
+    (μ h C K T δ : ℝ) (value : «ι» → X → ℝ) (error : «ι» → X → ℕ → ℝ)
+    (b : «ι») (a : Fin count) (u v z : X) (d : QuarticPhaseGrid (Fin cells.count) (Fin Q)) :
+    let «D» := mixedComponentData W j chart L m μ h C K T δ value error
     observedIntegerCarrier (chart (W a).source) (chart b) (W a).domain
       (phasePrincipalCarrier d (label a) ((W a).phase ∘ sampleRegister cells.count Q)
-        ((W a).wavelength ∘ sampleRegister cells.count Q)) z * D.principal b a u v z =
-      quarticRootCharacter (phaseExponentEquiv (label a)) d*(D.carrier b a z*D.principal b a u v z) := by
-  intro D
+        ((W a).wavelength ∘ sampleRegister cells.count Q)) z * «D».principal b a u v z =
+      quarticRootCharacter (phaseExponentEquiv (label a)) d*(«D».carrier b a z*«D».principal b a u v z) := by
+  intro «D»
   have same : materialIntegerPhase (label a) ((W a).phase ∘ sampleRegister cells.count Q)
       ((W a).wavelength ∘ sampleRegister cells.count Q) = (W a).carrier := by
     funext y
@@ -446,42 +493,42 @@ private theorem subtract_primary_jets {f g : X → ℝ} {z : X} {k : ℕ} {δ a 
 /-- The observation family is read on the same native atlas as the
 physical operation. Its windows may contain the observation windows
 of the current state. -/
-theorem sampled_second_fourier_book (A : GlobalPrimaryObservations Γ ι Θ n M m) (p : Γ) (site : Site)
+theorem sampled_second_fourier_book (A : GlobalPrimaryObservations Γ «ι» Θ n M m) (p : Γ) (site : Site)
     (charts : A.chart = site.chart) (windows : ∀ b, site.obs b ⊆ A.window b)
-    (D : QuarticComponentData n ι count) (label : Fin count → Row)
+    («D» : QuarticComponentData n «ι» count) (label : Fin count → Row)
     (elected : ∀ a, FromSampledSecondRow cells law pick (A.primary p) wave (label a))
     (tol : ℝ) (sampled : ∀ b, ∀ z ∈ A.window b, ∀ k ≤ m, ∀ u v : X,
       Nonempty (QuarticComponentJet (fun y ↦ A.finiteDiagonal cells law pick p b y u v-A.continuum law p b y u v)
         z k site.δ (tol*(‖u‖*‖v‖))))
     {α : Type*} (I : Finset α) (fields : α → QuarticMeanField n M)
     (source : ∀ b, ∀ z ∈ site.obs b, ∀ k ≤ m, ∀ u v : X,
-      let phase := sampledMixedRootRow cells law pick (A.primary p) wave site.demand (site.chart b) D label b u v
+      let phase := sampledMixedRootRow cells law pick (A.primary p) wave site.demand (site.chart b) «D» label b u v
       ∃ (O : Set X) (read : α → X → X → X → ℝ) (osc normal : ℝ),
         IsOpen O ∧ z ∈ O ∧ (∀ i ∈ I, NormalMeanReading site.G (site.chart b) site.slope (fields i) O (read i)) ∧
-        (osc+tol*(‖u‖*‖v‖))+normal ≤ D.meanError b z k*(‖u‖*‖v‖) ∧
+        (osc+tol*(‖u‖*‖v‖))+normal ≤ «D».meanError b z k*(‖u‖*‖v‖) ∧
         Nonempty (QuarticComponentJet (fun y ↦ phase y 0-quarticPhaseAverage (Fin cells.count) (Fin Q) (phase y))
           z k site.δ osc) ∧
         Nonempty (QuarticComponentJet (fun y ↦ continuumForcing A law p site.demand b u v y-∑ i ∈ I, read i u v y)
           z k site.δ normal)) :
     let W := cells.weightField law pick (A.primary p) wave
     let carrier := fun b ↦ WeightCarrierTable.integer W sampledPrimaryLabel (site.phase b) (site.wavelength b)
-    FourierMeanErrorBounds (.second site.demand W carrier) D site.chart site.obs site.G site.slope site.δ m I fields := by
+    FourierMeanErrorBounds (.second site.demand W carrier) «D» site.chart site.obs site.G site.slope site.δ m I fields := by
   intro W carrier b z hz k hk u v
-  let phase := sampledMixedRootRow cells law pick (A.primary p) wave site.demand (site.chart b) D label b u v
-  let T : SelectedMeanForcing n M ι := .second site.demand W carrier
+  let phase := sampledMixedRootRow cells law pick (A.primary p) wave site.demand (site.chart b) «D» label b u v
+  let T : SelectedMeanForcing n M «ι» := .second site.demand W carrier
   let sampling := fun y ↦ A.finiteDiagonal cells law pick p b y u v-A.continuum law p b y u v
   let osc := fun y ↦ phase y 0-quarticPhaseAverage (Fin cells.count) (Fin Q) (phase y)
   have same := congrFun charts b
   have split : (fun y ↦ T.observed b (site.chart b) y u v -
-      (∑ a, (D.carrier b a y*D.principal b a u v y).re)-continuumForcing A law p site.demand b u v y) =
+      (∑ a, («D».carrier b a y*«D».principal b a u v y).re)-continuumForcing A law p site.demand b u v y) =
       osc-sampling := by
     funext y
-    have atRoot := sampledMixedRootRow_identity cells law pick (A.primary p) wave site.demand (site.chart b) D label b u v y
-    have neutral := sampledMixedRootRow_average cells law pick (A.primary p) wave site.demand (site.chart b) D label
+    have atRoot := sampledMixedRootRow_identity cells law pick (A.primary p) wave site.demand (site.chart b) «D» label b u v y
+    have neutral := sampledMixedRootRow_average cells law pick (A.primary p) wave site.demand (site.chart b) «D» label
       elected b u v y
     change T.observed b (site.chart b) y u v-_ - _ = (phase y 0-_)-sampling y
     rw [←T.observed_eq]
-    dsimp only [osc,sampling,phase,continuumForcing,GlobalPrimaryObservations.finiteDiagonal,ContinuousLinearMap.sum_apply]
+    simp only [osc,sampling,phase,continuumForcing,GlobalPrimaryObservations.finiteDiagonal,ContinuousLinearMap.sum_apply]
     rw [atRoot,neutral,same]
     change _ = _
     dsimp only [T,SelectedMeanForcing.tensor,W]
@@ -502,7 +549,18 @@ variable {Θ Γ : Type*} [MetricSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
   [NormedAddCommGroup F'] [NormedSpace ℝ F'] [Fintype J] [DecidableEq J] [DecidableEq Cut]
   {q m d N Q : ℕ} {r : ℝ}
-local notation "Word" => MixedIntegerWord (ℕ ⊕ ℕ) ι H F' n q
+local notation "Word" => MixedIntegerWord (ℕ ⊕ ℕ) «ι» H F' n q
+private local instance pfaDualXNorm {n : ℕ} : NormedAddCommGroup (E n →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance pfaDualXSpace {n : ℕ} : NormedSpace ℝ (E n →L[ℝ] ℝ) := inferInstance
+private local instance pfaChartFormNorm {n : ℕ} : NormedAddCommGroup (ChartForm (E n)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance pfaChartFormSpace {n : ℕ} : NormedSpace ℝ (ChartForm (E n)) := inferInstance
+private local instance pfaDualGenericNorm {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] :
+    NormedAddCommGroup (StrongDual ℝ S) := ContinuousLinearMap.toNormedAddCommGroup
+private local instance pfaDualGenericSpace {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] :
+    NormedSpace ℝ (StrongDual ℝ S) := inferInstance
+
 local notation "grade" => quarticFeedbackBase m d 0
 
 /-- Use the actually observed rephased product on each chart. Each
@@ -510,14 +568,14 @@ solving chart retains its own cutoff, its original forcing and both
 transported covectors. -/
 def physicalSecondRoot (cells : MeanSamplingCells Θ r) (law : Measure Θ) [IsFiniteMeasure law]
     (pick : Fin cells.count → Θ) (G : GlobalSamplingPrimary Θ n M) (wave : Fin cells.count → ℝ)
-    (site : Site) (D : QuarticComponentData n ι N) (W : Fin N → Word)
-    (label : Fin N → (Fin cells.count ⊕ Fin Q) →₀ ℤ) (b : ι) (u v y : X)
+    (site : Site) («D» : QuarticComponentData n «ι» N) (W : Fin N → Word)
+    (label : Fin N → (Fin cells.count ⊕ Fin Q) →₀ ℤ) (b : «ι») (u v y : X)
     (root : QuarticPhaseGrid (Fin cells.count) (Fin Q)) : ℝ :=
   quarticPacketComponent (site.chart b) u v
     (quarticSecondForcing site.demand ((cells.oldPhaseLabels law pick G wave).rephase root)) y -
     ∑ a, (observedIntegerCarrier (site.chart (W a).source) (site.chart b) (W a).domain
       (phasePrincipalCarrier root (label a) ((W a).phase ∘ sampleRegister cells.count Q)
-        ((W a).wavelength ∘ sampleRegister cells.count Q)) y * D.principal b a u v y).re
+        ((W a).wavelength ∘ sampleRegister cells.count Q)) y * «D».principal b a u v y).re
 
 /-- Construct the second mixed stage from the old primary just selected
 and the actual finite material cells. The observation and blank-cell
@@ -527,7 +585,7 @@ the spectral sampling has paid the intervening quadrature term. -/
 def sampled_second_stage_of_material_cells
     (j : H ≃ₗ[ℝ] SymmetricSquare X) (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F')
     (baseSite : Site) (globalPhase : (ℕ ⊕ ℕ) → M → ℝ) (globalWave : (ℕ ⊕ ℕ) → ℝ)
-    (A : GlobalPrimaryObservations Γ ι Θ n M grade) (p : Γ) (cells : MeanSamplingCells Θ r)
+    (A : GlobalPrimaryObservations Γ «ι» Θ n M grade) (p : Γ) (cells : MeanSamplingCells Θ r)
     (law : Measure Θ) [IsFiniteMeasure law] (pick : Fin cells.count → Θ) (wave : Fin cells.count → ℝ)
     (K fee : Fin 4 → ℝ≥0) (inverse : MixedInverseRates) (rates : MixedStageRates) (tol : ℝ) :
     let site := baseSite.withMaterialPhases globalPhase globalWave
@@ -546,15 +604,15 @@ def sampled_second_stage_of_material_cells
       (∀ a, let w := site.amplitude^(raw a).exponent
         site.δ ≤ w ∧ w ≤ 1 ∧ 0 < (raw a).determinant ∧ site.δ^(1/2:ℝ) ≤ rates.determinant*(raw a).determinant ∧
         w/(Real.sqrt w*(raw a).determinant) ≤ rates.determinant*site.amplitude^rates.gap) →
-    let unit := mixedUnitFees (κ:=ℕ ⊕ ℕ) (ι:=ι) (q:=q) (M:=M) j dual basis inverse grade d
+    let unit := mixedUnitFees (κ:=ℕ ⊕ ℕ) («ι»:=«ι») (q:=q) (M:=M) j dual basis inverse grade d
     3 ≤ rates.gap*((d+1:ℕ):ℝ) → unit.1*(rates.determinant*site.amplitude^rates.gap) ≤ 1 →
     rates.cutLoss+2*(cover.loss:ℝ)+rates.seedLoss ≤ 1/40 →
     (∀ a, (raw a).seed ≤ (rates.seed:ℝ)*site.amplitude^(-rates.seedLoss)*site.δ^(-3*(0:ℝ)/2)) →
     (∀ b z, z ∈ site.obs b →
       (((activeIntegerPacketModes site.chart (fun a ↦ (W a).source) (fun a ↦ (W a).body) b z).image cut).card:ℝ) ≤
         (rates.cut:ℝ)*site.amplitude^(-rates.cutLoss)) →
-    ∀ (nMean : ℕ) (fields : Fin nMean → QuarticMeanField n M) (value : ι → X → ℝ) (error : ι → X → ℕ → ℝ),
-    let D := mixedComponentData W j site.chart d grade site.slope site.amplitude unit.1 unit.2 (site.transition grade)
+    ∀ (nMean : ℕ) (fields : Fin nMean → QuarticMeanField n M) (value : «ι» → X → ℝ) (error : «ι» → X → ℕ → ℝ),
+    let «D» := mixedComponentData W j site.chart d grade site.slope site.amplitude unit.1 unit.2 (site.transition grade)
       site.δ value error
     A.chart = site.chart → (∀ b, site.obs b ⊆ A.window b) →
     (∀ b, ∀ z ∈ A.window b, ∀ k ≤ grade, ∀ u v : X, Nonempty (QuarticComponentJet (fun y ↦
@@ -562,7 +620,7 @@ def sampled_second_stage_of_material_cells
     (∀ b z, z ∈ site.obs b → meanObservationPrice ((finiteNormalMean Finset.univ fields).field ∘
       ((site.chart b).symm : X → M)) z grade site.δ ≤ value b z) →
     (∀ b, ∀ z ∈ site.obs b, ∀ k ≤ grade, ∀ u v : X,
-      let phase := physicalSecondRoot cells law pick G wave site D W label b u v
+      let phase := physicalSecondRoot cells law pick G wave site «D» W label b u v
       ∃ (O : Set X) (read : Fin nMean → X → X → X → ℝ) (osc normal : ℝ), IsOpen O ∧ z ∈ O ∧
         (∀ i ∈ (Finset.univ : Finset (Fin nMean)), NormalMeanReading site.G (site.chart b) site.slope (fields i) O (read i)) ∧
         (osc+tol*(‖u‖*‖v‖))+normal ≤ error b z k*(‖u‖*‖v‖) ∧
@@ -576,17 +634,19 @@ def sampled_second_stage_of_material_cells
       rates.meanError*site.amplitude^(2+1/8:ℝ)) →
     MixedStageInput (Cut:=Cut) (q:=q) j dual basis site inverse rates grade d primary primary primary 0 cover := by
   intro site G cost primary cover raw cut mask unique W label name selected geometry slow inWindow band unit
-    deep small reserve seed overlap nMean fields value error D charts windows sampled measured loc move last
+    deep small reserve seed overlap nMean fields value error «D» charts windows sampled measured loc move last
   have reserve' : rates.cutLoss+((((0:Fin 3).val+2):ℕ):ℝ)*cover.loss+rates.seedLoss ≤ 1/40 := by
     simpa using reserve
   refine mixedStageInput_of_material_cells j dual basis baseSite globalPhase globalWave inverse rates grade d
-    primary primary primary 0 cover N raw cut mask unique geometry slow inWindow band deep small reserve' seed overlap
-    nMean fields value error measured ?_ move last
-  apply sampled_second_fourier_book cells law pick wave A p site charts windows D label selected tol sampled Finset.univ fields
+    primary primary primary 0 cover N raw cut mask unique geometry slow inWindow band deep small reserve'
+    (fun a ↦ by simpa only [Fin.val_zero, Nat.cast_zero] using seed a) overlap
+    nMean fields value error measured ?_
+    (fun b z hz ↦ by simpa only [Fin.val_succ, Fin.val_zero, Nat.zero_add, Nat.cast_one] using move b z hz) last
+  apply sampled_second_fourier_book cells law pick wave A p site charts windows «D» label selected tol sampled Finset.univ fields
   intro b z hz k hk u v
   obtain ⟨O,read,a,l,ho,mem,rows,price,osc,normals⟩ := loc b z hz k hk u v
-  have roots : physicalSecondRoot cells law pick G wave site D W label b u v =
-      sampledMixedRootRow cells law pick G wave site.demand (site.chart b) D label b u v := by
+  have roots : physicalSecondRoot cells law pick G wave site «D» W label b u v =
+      sampledMixedRootRow cells law pick G wave site.demand (site.chart b) «D» label b u v := by
     funext y root
     apply congrArg (fun x : ℝ ↦ quarticPacketComponent (site.chart b) u v
       (quarticSecondForcing site.demand ((cells.oldPhaseLabels law pick G wave).rephase root)) y - x)
@@ -610,8 +670,7 @@ def sampled_feedback_operations
     let primary := cost.components cells law pick G wave
     let U := primary.selected
     ∀ cover : MixedPrimaryCover site U,
-    (∀ i : Fin 3, let price := mixedChainPrices (q:=q) j dual basis site (inverse i) (rates i)
-        (quarticFeedbackBase m d i) d (i.val+2) cover.countRate
+    (∀ i : Fin 3, let price := mixedChainPrices (q:=q) j dual basis site (inverse i) (rates i) (quarticFeedbackBase m d i) d (i.val+2) cover.countRate
       price.1 ≤ K i.succ ∧ price.2 ≤ fee i.succ) →
     let stage := fun (i : Fin 3) (V Z : MixedPhysicalWeight (ℕ ⊕ ℕ) n M) ↦ MixedStageInput (Cut:=Cut) (q:=q)
       j dual basis site (inverse i) (rates i) (quarticFeedbackBase m d i) d U V Z i cover
@@ -632,6 +691,7 @@ def sampled_feedback_operations
 end Material
 
 section Grid
+attribute [-instance] Classical.propDecidable
 
 /-- Injectively registering phase exponents preserves both neutral tests
 in the real Gram polynomial, including the opposite-label term. The
@@ -662,10 +722,10 @@ variable (cells : MeanSamplingCells Θ r) (law : Measure Θ) [IsFiniteMeasure la
 /-- The zero coefficient in the actual countable register equals the
 Hermitian diagonal of the sampled physical positions. The observation
 angle may vary by chart. -/
-theorem sampled_registered_zero_coefficient (φ : (ℕ ⊕ ℕ) → X → ℝ) (λ₀ : (ℕ ⊕ ℕ) → ℝ)
+theorem sampled_registered_zero_coefficient (φ : (ℕ ⊕ ℕ) → X → ℝ) («λ₀» : (ℕ ⊕ ℕ) → ℝ)
     (e : OpenPartialHomeomorph M X) (y u v : X) :
     let W := cells.weightField law pick G wave
-    let K := LiftedWeightCarriers.integer W sampledPrimaryLabel φ λ₀
+    let K := LiftedWeightCarriers.integer W sampledPrimaryLabel φ «λ₀»
     formalTrigMean (physicalGramCoefficients K K e y u v) = ∑ j, (cells.positions law pick G).chartMean e j y u v := by
   classical
   intro W K
@@ -682,7 +742,7 @@ theorem sampled_registered_zero_coefficient (φ : (ℕ ⊕ ℕ) → X → ℝ) (
     change sampledPrimaryLabel i = (phaseExponentEquiv.symm (phaseExponentEquiv raw)).embDomain _
     rw [AddEquiv.symm_apply_apply]
     simp [raw,sampledPrimaryLabel,sampleRegister]
-  let a : LiftedWeightCarriers (WeightCarrierTable.integer W sampledPrimaryLabel φ λ₀)
+  let a : LiftedWeightCarriers (WeightCarrierTable.integer W sampledPrimaryLabel φ «λ₀»)
       (PhaseExponent (Fin cells.count) (Fin 0)) := {
     label := P.label
     angle := fun z ↦ (K.angle z).comp f
@@ -703,76 +763,135 @@ theorem sampled_diagonal_symmetric (e : OpenPartialHomeomorph M X) (y u v : X) :
     ←selected_primary_phase_diagonal (J:=Fin 0) cells law pick G (fun _ ↦ 1) e y u v]
   apply congrArg (quarticPhaseAverage (Fin cells.count) (Fin 0))
   funext d
-  exact real_inner_comm _ _
+  exact @real_inner_comm Y _ _ _ _
 
 variable {H F' Cut : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
   [NormedAddCommGroup F'] [NormedSpace ℝ F'] [Fintype Cut] [T2Space M] {q : ℕ}
-local notation "Word" => MixedIntegerWord (ℕ ⊕ ℕ) ι H F' n q
+local notation "Word" => MixedIntegerWord (ℕ ⊕ ℕ) «ι» H F' n q
 local notation "Row" => (ℕ ⊕ ℕ) →₀ ℤ
-variable (base : Site) (phase : (ℕ ⊕ ℕ) → M → ℝ) (λ₀ : (ℕ ⊕ ℕ) → ℝ)
-variable (origin : Cut → ι) (O : Cut → Set X) (π : SmoothPartitionOfUnity Cut IM M univ)
-  (j : H ≃ₗ[ℝ] SymmetricSquare X) (geometry : Cut → Row → Word)
-local notation "site" => base.withMaterialPhases phase λ₀
+variable (base : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (phase : (ℕ ⊕ ℕ) → M → ℝ) («λ₀» : (ℕ ⊕ ℕ) → ℝ)
+variable (origin : Cut → «ι») (O : Cut → Set (E n)) («π» : SmoothPartitionOfUnity Cut 𝓘(ℝ,E n) M univ)
+  (j : H ≃ₗ[ℝ] SymmetricSquare (E n)) (geometry : Cut → ((ℕ ⊕ ℕ) →₀ ℤ) → MixedIntegerWord (ℕ ⊕ ℕ) «ι» H F' n q)
+local notation "site" => base.withMaterialPhases phase «λ₀»
 local notation "old" => (cells.weightField law pick G wave)
 local notation "U₀" => (⟨old,sampledPrimaryLabel⟩ : MixedPhysicalWeight (ℕ ⊕ ℕ) n M)
-local notation "palette" => ((Finset.univ : Finset (Fin cells.count)).image (fun i ↦ Sum.inl (β:=ℕ) i.val))
+local notation "palette" => ((Finset.univ : Finset (Fin cells.count)).image (fun i : Fin cells.count ↦ Sum.inl (β:=ℕ) i.val))
 local notation "sets" => (fun c ↦ selectedReturnWordSet palette 2 (O c) ((site).forcing U₀ U₀ U₀ 0 (origin c)))
 local notation "size" => Fintype.card (MixedGridEntries sets)
 local notation "raw" => mixedGridWord site sets origin geometry
-local notation "mask" => (fun (a : Fin size) (z : X) ↦ π (mixedGridCell sets a) (((site).chart (raw a).source).symm z))
-local notation "pieces" => (fun (a : Fin size) ↦ (raw a).withFoldedSource j site U₀ U₀ U₀ 0 (mask a))
+local notation "mask" => (fun a (z : X) ↦ «π» (mixedGridCell sets a) (((site).chart (raw a).source).symm z))
+local notation "pieces" => (fun a ↦ (raw a).withFoldedSource j site U₀ U₀ U₀ 0 (mask a))
+
+private theorem pfa_mixedComponentData_carrier {N : ℕ} (W : Fin N → Word)
+    (chart : «ι» → OpenPartialHomeomorph M X) (d m : ℕ) (μ h C K T v : ℝ)
+    (mv : «ι» → X → ℝ) (me : «ι» → X → ℕ → ℝ) (b : «ι») (a : Fin N) (y : X) :
+    (mixedComponentData W j chart d m μ h C K T v mv me).carrier b a y =
+      observedIntegerCarrier (chart (W a).source) (chart b) (W a).domain (W a).carrier y := rfl
+
+private theorem pfa_mixedComponentData_principal {N : ℕ} (W : Fin N → Word)
+    (chart : «ι» → OpenPartialHomeomorph M X) (d m : ℕ) (μ h C K T v : ℝ)
+    (mv : «ι» → X → ℝ) (me : «ι» → X → ℕ → ℝ) (b : «ι») (a : Fin N) (u v' y : X) :
+    (mixedComponentData W j chart d m μ h C K T v mv me).principal b a u v' y =
+      observedIntegerPrincipal (chart (W a).source) (chart b) (W a).domain
+        (integerReturnPrincipal j (W a).forcing) u v' y := rfl
+
+private theorem pfa_mixedGridWord_source (L : Site) (S : Cut → Finset Row)
+    (orig : Cut → «ι») (geom : Cut → Row → Word) (a : Fin (Fintype.card (MixedGridEntries S))) :
+    (mixedGridWord L S orig geom a).source = orig (mixedGridCell S a) := rfl
+
+private theorem pfa_forcing_zero (L : Site) (U : MixedPhysicalWeight (ℕ ⊕ ℕ) n M)
+    (b : «ι») (u v y : X) :
+    L.forcing U U U 0 b u v y =
+      -physicalGramCoefficients (U.carriers (L.phase b) (L.wavelength b))
+        (U.carriers (L.phase b) (L.wavelength b)) (L.chart b) y u v := rfl
 
 /-- The complete grid of genuine signed second-forcing words pays the
 entire off-diagonal part in the given observing chart. The palette is
 derived from the sample. Each native cell uses the actual folded source
 and partition mask from the stage constructor. -/
 theorem sampled_grid_principal_identity
-    (cover : ∀ c x, π c x ≠ 0 → x ∈ ((site).chart (origin c)).source ∧ (site).chart (origin c) x ∈ O c)
+    (cover : ∀ c x, «π» c x ≠ 0 → x ∈ ((site).chart (origin c)).source ∧ (site).chart (origin c) x ∈ O c)
     (domains : ∀ c l, l ∈ sets c → O c ⊆ (geometry c l).domain)
-    (d m : ℕ) (C K : ℝ) (value : ι → X → ℝ) (error : ι → X → ℕ → ℝ)
-    (b : ι) (y u v : X) (inside : y ∈ ((site).chart b).target) :
-    let D := mixedComponentData pieces j (site).chart d m (site).slope (site).amplitude C K ((site).transition m) (site).δ value error
+    (d m : ℕ) (C K : ℝ) (value : «ι» → X → ℝ) (error : «ι» → X → ℕ → ℝ)
+    (b : «ι») (y u v : X) (inside : y ∈ ((site).chart b).target) :
+    let S := sets
+    let raw' := mixedGridWord site S origin geometry
+    let pieces' := fun a ↦ (raw' a).withFoldedSource j site U₀ U₀ U₀ 0
+      (fun z ↦ «π» (mixedGridCell S a) (((site).chart (raw' a).source).symm z))
+    let «D» := mixedComponentData (N := Fintype.card (MixedGridEntries S)) pieces' j (site).chart d m (site).slope (site).amplitude C K ((site).transition m) (site).δ value error
     let carrier := WeightCarrierTable.integer old sampledPrimaryLabel ((site).phase b) ((site).wavelength b)
-    (∑ a, (D.carrier b a y*D.principal b a u v y).re) =
+    (∑ a, («D».carrier b a y*«D».principal b a u v y).re) =
       (∑ i, (cells.positions law pick G).chartMean ((site).chart b) i y u v) - selfFourierGram carrier ((site).chart b) y u v := by
-  classical
-  intro D carrier
-  have one (a : Fin cells.count) : sampledPrimaryLabel a ∈ integerPrimaryWords palette 1 := by
-    apply integerPrimaryWords_of_letter
-    refine (mem_integerPrimaryLetters _ _).2 (Or.inr ⟨.inl a.val,?_,Or.inl rfl⟩)
-    exact Finset.mem_image.mpr ⟨a,Finset.mem_univ _,rfl⟩
-  have words (c : Cut) (z : X) (_ : z ∈ O c) (u v : X) :
-      IntegerTableOn palette 2 ((site).forcing U₀ U₀ U₀ 0 (origin c) u v z) :=
-    mixedForcing_supported_by_prior_words site U₀ U₀ U₀ 0 palette one
+  intro S raw' pieces' «D» carrier
+  let P : Finset (ℕ ⊕ ℕ) := palette
+  have words : ∀ (c : Cut) (z : X), z ∈ O c → ∀ (u v : X),
+      IntegerTableOn P ((0 : Fin 3).val + 2) ((site).forcing U₀ U₀ U₀ 0 (origin c) u v z) :=
+    fun c z _ u v ↦ mixedForcing_supported_by_prior_words site U₀ U₀ U₀ 0 P
+      (fun a ↦ by
+        apply integerPrimaryWords_of_letter
+        refine (mem_integerPrimaryLetters _ _).2 (Or.inr ⟨.inl a.val,?_,Or.inl rfl⟩)
+        exact Finset.mem_image.mpr ⟨a,Finset.mem_univ _,rfl⟩)
       (fun h ↦ False.elim ((by decide : ¬1 ≤ (0:Fin 3).val) h)) (fun h ↦ False.elim ((by decide : ¬2 ≤ (0:Fin 3).val) h)) (origin c) z u v
-  have all := mixedGrid_physical_principal_sum base phase λ₀ U₀ U₀ U₀ 0 origin (fun _ ↦ palette) O π j geometry
+  have all := mixedGrid_physical_principal_sum base phase «λ₀» U₀ U₀ U₀ 0 origin (fun _ ↦ P) O «π» j geometry
     words cover domains b y u v inside
   let L := (U₀).carriers ((site).phase b) ((site).wavelength b)
   let g := fun a t ↦ physicalGramCoefficients L L ((site).chart b) y a t
   let actual := fun a t ↦ inner ℝ (weightChartVelocity ((site).chart b) (old).field y a) (weightChartVelocity ((site).chart b) (old).field y t)
   let diagonal := fun a t ↦ ∑ i, (cells.positions law pick G).chartMean ((site).chart b) i y a t
-  have read (a t : X) : trigRealize (L.angle y) (-(g a t)) = -actual a t := by
+  have read (a t : X) : trigRealize (materialIntegerAngle ((site).phase b) ((site).wavelength b) y)
+      ((site).forcing U₀ U₀ U₀ 0 b a t y) = -actual a t := by
+    rw [pfa_forcing_zero]
+    change trigRealize (L.angle y) (-(g a t)) = -actual a t
     rw [map_neg,physicalGramCoefficients_realize L L _ _ _ _ rfl,weightFourierPairing_eq] <;> rfl
-  have mean (a t : X) : (-(g a t)).1 0 = -diagonal a t := by
+  have mean (a t : X) : ((site).forcing U₀ U₀ U₀ 0 b a t y).1 0 = -diagonal a t := by
+    rw [pfa_forcing_zero]
     change -formalTrigMean (g a t) = _
-    rw [sampled_registered_zero_coefficient cells law pick G wave ((site).phase b) ((site).wavelength b) ((site).chart b) y a t]
+    exact congrArg Neg.neg (sampled_registered_zero_coefficient cells law pick G wave ((site).phase b) ((site).wavelength b) ((site).chart b) y a t)
   have exchange : actual v u = actual u v := real_inner_comm _ _
   have symmetry : diagonal v u = diagonal u v := sampled_diagonal_symmetric cells law pick G ((site).chart b) y u v
-  change (trigRealize (L.angle y) (-(g u v))+trigRealize (L.angle y) (-(g v u)))/2-
-    (∑ a, (D.carrier b a y*D.principal b a u v y).re) = ((-(g u v)).1 0+(-(g v u)).1 0)/2 at all
-  rw [read,read,mean,mean,exchange,symmetry] at all
+  have h_sum : (∑ a : Fin (Fintype.card (MixedGridEntries S)),
+      (observedIntegerCarrier ((site).chart (pieces' a).source) ((site).chart b) (pieces' a).domain (pieces' a).carrier y *
+        observedIntegerPrincipal ((site).chart (pieces' a).source) ((site).chart b) (pieces' a).domain
+          (integerReturnPrincipal j (pieces' a).forcing) u v y).re) =
+      ∑ a, («D».carrier b a y * «D».principal b a u v y).re := by
+    refine Finset.sum_congr rfl fun a _ ↦ ?_
+    rw [pfa_mixedComponentData_carrier, pfa_mixedComponentData_principal]
+  have all' := all
+  dsimp only [Fin.val_zero, zero_add] at all'
+  rw [read u v, read v u, mean u v, mean v u, exchange, symmetry] at all'
+  have h_eq : (∑ a : Fin (Fintype.card (MixedGridEntries S)),
+      (observedIntegerCarrier ((site).chart ((raw' a).withFoldedSource j site U₀ U₀ U₀ 0
+          (fun z ↦ «π» (mixedGridCell S a) (((site).chart (origin (mixedGridCell S a))).symm z))).source)
+          ((site).chart b)
+          ((raw' a).withFoldedSource j site U₀ U₀ U₀ 0
+          (fun z ↦ «π» (mixedGridCell S a) (((site).chart (origin (mixedGridCell S a))).symm z))).domain
+          ((raw' a).withFoldedSource j site U₀ U₀ U₀ 0
+          (fun z ↦ «π» (mixedGridCell S a) (((site).chart (origin (mixedGridCell S a))).symm z))).carrier y *
+        observedIntegerPrincipal ((site).chart ((raw' a).withFoldedSource j site U₀ U₀ U₀ 0
+          (fun z ↦ «π» (mixedGridCell S a) (((site).chart (origin (mixedGridCell S a))).symm z))).source)
+          ((site).chart b)
+          ((raw' a).withFoldedSource j site U₀ U₀ U₀ 0
+          (fun z ↦ «π» (mixedGridCell S a) (((site).chart (origin (mixedGridCell S a))).symm z))).domain
+          (integerReturnPrincipal j ((raw' a).withFoldedSource j site U₀ U₀ U₀ 0
+          (fun z ↦ «π» (mixedGridCell S a) (((site).chart (origin (mixedGridCell S a))).symm z))).forcing) u v y).re) =
+      ∑ a, («D».carrier b a y * «D».principal b a u v y).re := by
+    rw [← h_sum]
+    refine Finset.sum_congr rfl fun a _ ↦ ?_
+    have hsrc : (raw' a).source = origin (mixedGridCell S a) := pfa_mixedGridWord_source site S origin geometry a
+    simp only [pieces', hsrc]
+  rw [h_eq] at all'
   rw [selfFourierGram_eq,weightFourierPairing_eq]
   change _ = diagonal u v-actual u v
-  linarith only [all]
+  linarith only [all']
 
 /-- Zero charge for the entire signed native-grid remainder on the open
 target. This includes its zeroth jet and every spatial derivative. -/
 theorem sampled_grid_fourier_book {Γ : Type*} [PseudoMetricSpace Γ] [CompactSpace Γ]
-    {m : ℕ} (A : GlobalPrimaryObservations Γ ι Θ n M m) (p : Γ) (chosen : A.primary p = G)
+    {m : ℕ} (A : GlobalPrimaryObservations Γ «ι» Θ n M m) (p : Γ) (chosen : A.primary p = G)
     (charts : A.chart = (site).chart) (windows : ∀ b, (site).obs b ⊆ A.window b)
-    (cover : ∀ c x, π c x ≠ 0 → x ∈ ((site).chart (origin c)).source ∧ (site).chart (origin c) x ∈ O c)
+    (cover : ∀ c x, «π» c x ≠ 0 → x ∈ ((site).chart (origin c)).source ∧ (site).chart (origin c) x ∈ O c)
     (domains : ∀ c l, l ∈ sets c → O c ⊆ (geometry c l).domain)
-    (d : ℕ) (C K tol : ℝ) (value : ι → X → ℝ) (error : ι → X → ℕ → ℝ)
+    (d : ℕ) (C K tol : ℝ) (value : «ι» → X → ℝ) (error : «ι» → X → ℕ → ℝ)
     (sampled : ∀ b, ∀ z ∈ A.window b, ∀ k ≤ m, ∀ u v : X, Nonempty (QuarticComponentJet (fun y ↦
       A.finiteDiagonal cells law pick p b y u v-A.continuum law p b y u v) z k (site).δ (tol*(‖u‖*‖v‖))))
     {I : Type*} (cuts : Finset I) (fields : I → QuarticMeanField n M)
@@ -782,21 +901,25 @@ theorem sampled_grid_fourier_book {Γ : Type*} [PseudoMetricSpace Γ] [CompactSp
         tol*(‖u‖*‖v‖)+fee ≤ error b z k*(‖u‖*‖v‖) ∧
         Nonempty (QuarticComponentJet (fun y ↦ continuumForcing A law p (site).demand b u v y-
           ∑ i ∈ cuts, read i u v y) z k (site).δ fee)) :
-    let D := mixedComponentData pieces j (site).chart d m (site).slope (site).amplitude C K ((site).transition m) (site).δ value error
+    let S := sets
+    let raw' := mixedGridWord site S origin geometry
+    let pieces' := fun a ↦ (raw' a).withFoldedSource j site U₀ U₀ U₀ 0
+      (fun z ↦ «π» (mixedGridCell S a) (((site).chart (raw' a).source).symm z))
+    let «D» := mixedComponentData (N := Fintype.card (MixedGridEntries S)) pieces' j (site).chart d m (site).slope (site).amplitude C K ((site).transition m) (site).δ value error
     FourierMeanErrorBounds (mixedChartSelection (site).demand U₀ U₀ U₀ (site).phase (site).wavelength 0)
-      D (site).chart (site).obs (site).G (site).slope (site).δ m cuts fields := by
+      «D» (site).chart (site).obs (site).G (site).slope (site).δ m cuts fields := by
   subst G
-  intro D b z hz k hk u v
+  intro S raw' pieces' «D» b z hz k hk u v
   let e := (site).chart b
   let carrier := fun b ↦ WeightCarrierTable.integer (cells.weightField law pick (A.primary p) wave)
     sampledPrimaryLabel ((site).phase b) ((site).wavelength b)
-  let fast := finitePrincipalRemainder A cells law pick p wave D b (carrier b) u v
+  let fast := finitePrincipalRemainder A cells law pick p wave «D» b (carrier b) u v
   have inside : z ∈ e.target := nativeOuterCutoff_support_in_chart ((site).atlas.supportCutoff b) _ _ hz
   have zero : EqOn fast (fun _ : X ↦ (0:ℝ)) e.target := by
     intro y hy
-    have full := sampled_grid_principal_identity cells law pick (A.primary p) wave base phase λ₀ origin O π j geometry
+    have full := sampled_grid_principal_identity cells law pick (A.primary p) wave base phase «λ₀» origin O «π» j geometry
       cover domains d m C K value error b y u v hy
-    dsimp only [fast,finitePrincipalRemainder,GlobalPrimaryObservations.finiteDiagonal,
+    simp only [fast,finitePrincipalRemainder,GlobalPrimaryObservations.finiteDiagonal,
       ContinuousLinearMap.sum_apply,carrier]
     rw [congrFun charts b,full]
     ring
@@ -808,8 +931,12 @@ theorem sampled_grid_fourier_book {Γ : Type*} [PseudoMetricSpace Γ] [CompactSp
   obtain ⟨small⟩ := sampled b z (windows b hz) k hk u v
   obtain ⟨place,read,fee,op,mem,placed,total,normal⟩ := normals b z hz k hk u v
   refine ⟨place,read,continuumForcing A law p (site).demand b u v,tol*(‖u‖*‖v‖),fee,op,mem,placed,total,?_,normal⟩
-  have eq := secondMeanSampling_identity A cells law pick p wave D (site).demand carrier b u v
+  have eq := secondMeanSampling_identity A cells law pick p wave «D» (site).demand carrier b u v
   rw [congrFun charts b] at eq
+  change Nonempty (QuarticComponentJet (fun z ↦
+    (SelectedMeanForcing.second (site).demand (cells.weightField law pick (A.primary p) wave) carrier).observed
+      b ((site).chart b) z u v - (∑ j, («D».carrier b j z * «D».principal b j u v z).re) -
+      continuumForcing A law p (site).demand b u v z) z k (site).δ _)
   rw [eq]
   simpa only [zero_add] using subtract_primary_jets (Real.rpow_nonneg (site).positive.le _) free small
 
@@ -821,19 +948,31 @@ variable {Θ Γ Base J H F' : Type*} [MetricSpace Θ] [CompactSpace Θ] [Measura
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
   [NormedAddCommGroup F'] [NormedSpace ℝ F'] [T2Space M] {q m d : ℕ} {r : ℝ}
 local notation "grade" => quarticFeedbackBase m d 0
-local notation "Word" => MixedIntegerWord (ℕ ⊕ ℕ) ι H F' n q
+local notation "Word" => MixedIntegerWord (ℕ ⊕ ℕ) «ι» H F' n q
 local notation "Row" => (ℕ ⊕ ℕ) →₀ ℤ
+@[reducible] private local instance pfaNatDualX : NormedAddCommGroup (X →L[ℝ] ℝ) := inferInstance
+@[reducible] private local instance pfaNatDualXS : NormedSpace ℝ (X →L[ℝ] ℝ) := inferInstance
+@[reducible] private local instance pfaNatChartForm : NormedAddCommGroup (ChartForm X) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+@[reducible] private local instance pfaNatChartFormS : NormedSpace ℝ (ChartForm X) :=
+  ContinuousLinearMap.toNormedSpace
+@[reducible] private local instance pfaNatDualH : NormedAddCommGroup (StrongDual ℝ H) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+@[reducible] private local instance pfaNatDualHS : NormedSpace ℝ (StrongDual ℝ H) :=
+  ContinuousLinearMap.toNormedSpace
+@[reducible] private local instance pfaNatStressOpNorm : Norm (ChartForm X →L[ℝ] StrongDual ℝ H) :=
+  ContinuousLinearMap.hasOpNorm
 
 /-- Reuse the ambient lattice as the cut type after selecting a finite
 subgrid. An injection changes neither the count of active spatial
 patches nor the actual list of words, fields and measured errors. -/
-def MixedStageInput.registerCuts {C D : Type*} [DecidableEq C] [DecidableEq D] {j : H ≃ₗ[ℝ] SymmetricSquare X}
+def MixedStageInput.registerCuts {C «D» : Type*} [DecidableEq C] [DecidableEq «D»] {j : H ≃ₗ[ℝ] SymmetricSquare X}
     {β : Module.Basis J ℝ (StrongDual ℝ X)} {basis : Module.Basis J ℝ F'} {site : Site} {R : MixedInverseRates}
     {rates : MixedStageRates} {U V Z : MixedPhysicalWeight (ℕ ⊕ ℕ) n M} {i : Fin 3} {cover : MixedPrimaryCover site U}
-    (a : MixedStageInput (Cut:=C) (q:=q) j β basis site R rates m d U V Z i cover) (embed : C ↪ D) :
-    MixedStageInput (Cut:=D) (q:=q) j β basis site R rates m d U V Z i cover :=
+    (a : MixedStageInput (Cut:=C) (q:=q) j β basis site R rates m d U V Z i cover) (embed : C ↪ «D») :
+    MixedStageInput (Cut:=«D») (q:=q) j β basis site R rates m d U V Z i cover :=
   {a with cut := embed ∘ a.cut
-          unique := fun _ _ h ↦ a.unique (Prod.ext (embed.injective (congrArg Prod.fst h)) (congrArg Prod.snd h))
+          unique := fun _ _ h ↦ a.unique (Prod.ext (embed.injective (congrArg (fun p : «D» × _ ↦ p.1) h)) (congrArg (fun p : «D» × _ ↦ p.2) h))
           cutCount := by
             intro b z hz
             rw [←Finset.image_image,Finset.card_image_of_injective _ embed.injective]
@@ -846,19 +985,19 @@ mean slot occurs in the same incoming sum as all selected positions.
 Selecting the geometry seed by this formula leaves all domains and
 the finite spatial grid independent of the positive majorant. -/
 theorem sampled_second_word_from_seed_rates
-    (j : H ≃ₗ[ℝ] SymmetricSquare X) (site : Site) (U : MixedPhysicalWeight (ℕ ⊕ ℕ) n M) (D : Word)
+    (j : H ≃ₗ[ℝ] SymmetricSquare X) (site : Site) (U : MixedPhysicalWeight (ℕ ⊕ ℕ) n M) («D» : Word)
     (N : ℕ) (mask : X → ℝ) (P : ℝ) (cut incoming : ForcingSeedRate) (τ : ℝ) (hτ : 0 ≤ τ)
     (template : MixedStageRates) (fees : Option (Fin U.weight.count) → ℝ) :
     let rate := foldedPhysicalSeedRate j N 1 cut incoming incoming incoming 0
-    let out := D.withFoldedSeed D.forcing rate site.amplitude site.δ τ 0
-    let ell : {t : ℝ // 0 < t} := ⟨Real.sqrt (site.amplitude^D.exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
-    let e := site.chart D.source
-    let Uc := U.carriers (site.phase D.source) (site.wavelength D.source)
+    let out := «D».withFoldedSeed «D».forcing rate site.amplitude site.δ τ 0
+    let ell : {t : ℝ // 0 < t} := ⟨Real.sqrt (site.amplitude^«D».exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
+    let e := site.chart «D».source
+    let Uc := U.carriers (site.phase «D».source) (site.wavelength «D».source)
     let prices := rate.stageRates template τ
-    ForcingJet N ell D.domain D.samples mask P →
-    (∀ y ∈ D.domain, y ∉ D.outerBody → mask y = 0) →
-    FullVelocityJetTable (WeightCarrierTable.integer U.weight U.label (site.phase D.source) (site.wavelength D.source))
-      e N ell D.domain D.samples fees →
+    ForcingJet N ell «D».domain «D».samples mask P →
+    (∀ y ∈ «D».domain, y ∉ «D».outerBody → mask y = 0) →
+    FullVelocityJetTable (WeightCarrierTable.integer U.weight U.label (site.phase «D».source) (site.wavelength «D».source))
+      e N ell «D».domain «D».samples fees →
     cut.Pays site.amplitude site.δ τ 0 P → incoming.Pays site.amplitude site.δ τ 0 (∑ l,fees l) →
     Nonempty (MixedWordNativeSource j out site U U U 0 N mask) ∧
       0 < out.seed ∧ out.seed ≤ (prices.seed:ℝ)*site.amplitude^(-prices.seedLoss)*site.δ^(-3*(0:ℝ)/2) := by
@@ -872,17 +1011,17 @@ theorem sampled_second_word_from_seed_rates
   let C := (2:ℝ)^N*‖integerFeedbackStressRead j‖*forcingTransitionPrice 1 N
   have c0 : 0 ≤ C := by
     have ht : 0 ≤ forcingTransitionPrice 1 N := by unfold forcingTransitionPrice packetTransportPrice; positivity
-    exact mul_nonneg (mul_nonneg (by positivity) (norm_nonneg _)) ht
+    exact mul_nonneg (mul_nonneg (by positivity) (ContinuousLinearMap.opNorm_nonneg _)) ht
   have fixed : (ForcingSeedRate.fixed C.toNNReal).Pays site.amplitude site.δ τ 0 C :=
     ForcingSeedRate.fixed_pays c0 (by rw [Real.coe_toNNReal _ c0])
-  have signed := (price D.label).add site.positive site.small hδ hτ (price (-D.label))
+  have signed := (price «D».label).add site.positive site.small hδ hτ (price (-«D».label))
   have bill := ((fixed.mul site.positive hδ maskPaid).mul site.positive hδ signed).bound
-  have elected := rate.positiveRate_spec site.positive hδ 0
+  have elected := rate.positiveRate_spec (τ := τ) site.positive hδ 0
   have paid : (2:ℝ)^N*P*(‖integerFeedbackStressRead j‖*(forcingTransitionPrice 1 N*
-      (Q D.label 0+Q (-D.label) 0))) ≤ out.seed := by
+      (Q «D».label 0+Q (-«D».label) 0))) ≤ out.seed := by
     calc
-      _ = C*P*(Q D.label 0+Q (-D.label) 0) := by dsimp [C]; ring
-      _ ≤ rate.value site.amplitude site.δ τ 0 := bill
+      _ = C*P*(Q «D».label 0+Q (-«D».label) 0) := by dsimp [C]; ring
+      _ ≤ rate.value site.amplitude site.δ τ 0 := by dsimp only [rate, foldedPhysicalSeedRate]; simpa only [C, Q, Fin.val_zero, Nat.zero_add, NNReal.coe_one] using bill
       _ ≤ _ := elected.2
   refine ⟨⟨⟨fees,fees,fees,P,cutoff,outside,rows,?_,?_,paid⟩⟩,elected.1,?_⟩
   · intro h
@@ -891,7 +1030,8 @@ theorem sampled_second_word_from_seed_rates
     omega
   · dsimp only [out,prices,MixedIntegerWord.withFoldedSeed,ForcingSeedRate.stageRates,ForcingSeedRate.positiveRate,
       ForcingSeedRate.value]
-    rw [neg_mul]
+    simp only [Fin.val_zero, Nat.cast_zero, neg_mul]
+    exact le_rfl
 
 /-- Make the second physical solve at its cascading base order directly
 on the actual native partition. Coefficient coverage, active cutoff
@@ -901,22 +1041,22 @@ global sample estimate and the continuous normal response. -/
 def sampled_second_stage_of_native_grid
     (j : H ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F')
     (baseChart : Base → OpenPartialHomeomorph M X) (window : Base → Set M) (origin : Base → X)
-    (spacing : {a : ℝ // 0 < a}) (I : Finset (Base × (Fin n → ℤ))) (π : SmoothPartitionOfUnity I IM M univ)
-    (sub : π.IsSubordinate (fun c ↦ nativeGridWindow (baseChart c.val.1) (window c.val.1) (origin c.val.1) spacing c.val.2))
-    (base : Site) (phase : (ℕ ⊕ ℕ) → M → ℝ) (λ₀ : (ℕ ⊕ ℕ) → ℝ)
-    (A : GlobalPrimaryObservations Γ ι Θ n M grade) (p : Γ) (cells : MeanSamplingCells Θ r)
+    (spacing : {a : ℝ // 0 < a}) (I : Finset (Base × (Fin n → ℤ))) («π» : SmoothPartitionOfUnity I IM M univ)
+    (sub : «π».IsSubordinate (fun c ↦ nativeGridWindow (baseChart c.val.1) (window c.val.1) (origin c.val.1) spacing c.val.2))
+    (base : Site) (phase : (ℕ ⊕ ℕ) → M → ℝ) («λ₀» : (ℕ ⊕ ℕ) → ℝ)
+    (A : GlobalPrimaryObservations Γ «ι» Θ n M grade) (p : Γ) (cells : MeanSamplingCells Θ r)
     (law : Measure Θ) [IsFiniteMeasure law] (pick : Fin cells.count → Θ) (wave : Fin cells.count → ℝ)
-    (rates : MixedStageRates) (R : MixedInverseRates) (tol : ℝ) (source : I → ι) (O : I → Set X) (geometry : I → Row → Word) :
-    let site := base.withMaterialPhases phase λ₀
+    (rates : MixedStageRates) (R : MixedInverseRates) (tol : ℝ) (source : I → «ι») (O : I → Set X) (geometry : I → Row → Word) :
+    let site := base.withMaterialPhases phase «λ₀»
     let old := cells.weightField law pick (A.primary p) wave
     let U : MixedPhysicalWeight (ℕ ⊕ ℕ) n M := ⟨old,sampledPrimaryLabel⟩
     let palette := (Finset.univ : Finset (Fin cells.count)).image (fun a ↦ Sum.inl (β:=ℕ) a.val)
     let S := fun c ↦ selectedReturnWordSet palette 2 (O c) (site.forcing U U U 0 (source c))
     let raw := mixedGridWord site S source geometry
-    let mask := fun a z ↦ π (mixedGridCell S a) ((site.chart (raw a).source).symm z)
-    let unit := mixedUnitFees (κ:=ℕ ⊕ ℕ) (ι:=ι) (q:=q) (M:=M) j β basis R grade d
+    let mask := fun a z ↦ «π» (mixedGridCell S a) ((site.chart (raw a).source).symm z)
+    let unit := mixedUnitFees (κ:=ℕ ⊕ ℕ) («ι»:=«ι») (q:=q) (M:=M) j β basis R grade d
     ∀ (cover : MixedPrimaryCover site U),
-    (∀ c x, π c x ≠ 0 → x ∈ (site.chart (source c)).source ∧ site.chart (source c) x ∈ O c) →
+    (∀ c x, «π» c x ≠ 0 → x ∈ (site.chart (source c)).source ∧ site.chart (source c) x ∈ O c) →
     (∀ c l, l ∈ S c → O c ⊆ (geometry c l).domain) →
     (∀ a, R.words j β basis (raw a).blank (site.chart (raw a).source) site.G site.slope site.amplitude (grade+3+d)) →
     (∀ a, MixedWordNativeSource j (raw a) site U U U 0 (grade+3+d) (mask a)) →
@@ -928,7 +1068,7 @@ def sampled_second_stage_of_native_grid
     rates.cutLoss+2*(cover.loss:ℝ)+rates.seedLoss ≤ 1/40 →
     (∀ a, (raw a).seed ≤ (rates.seed:ℝ)*site.amplitude^(-rates.seedLoss)*site.δ^(-3*(0:ℝ)/2)) →
     (Fintype.card Base:ℝ)*2^n ≤ rates.cut → 0 ≤ rates.cutLoss →
-    ∀ (N : ℕ) (fields : Fin N → QuarticMeanField n M) (value : ι → X → ℝ) (error : ι → X → ℕ → ℝ),
+    ∀ (N : ℕ) (fields : Fin N → QuarticMeanField n M) (value : «ι» → X → ℝ) (error : «ι» → X → ℕ → ℝ),
     A.chart = site.chart → (∀ b, site.obs b ⊆ A.window b) →
     (∀ b, ∀ z ∈ A.window b, ∀ k ≤ grade, ∀ u v : X, Nonempty (QuarticComponentJet (fun y ↦
       A.finiteDiagonal cells law pick p b y u v-A.continuum law p b y u v) z k site.δ (tol*(‖u‖*‖v‖)))) →
@@ -948,11 +1088,13 @@ def sampled_second_stage_of_native_grid
   intro site old U palette S raw mask unit cover placed dom blank slow windowed band deep gain reserve seed cut loss
     N fields value error charts windows sampled position normal movement last
   have budget : rates.cutLoss+((((0:Fin 3).val+2):ℕ):ℝ)*cover.loss+rates.seedLoss ≤ 1/40 := by simpa using reserve
-  have mean := sampled_grid_fourier_book cells law pick (A.primary p) wave base phase λ₀ source O π j geometry
+  have mean := sampled_grid_fourier_book cells law pick (A.primary p) wave base phase «λ₀» source O «π» j geometry
     A p rfl charts windows placed dom d unit.1 unit.2 tol value error sampled Finset.univ fields normal
-  let native := mixedStageInput_of_native_grid j β basis baseChart window origin spacing I π sub base phase λ₀ R rates
-    grade d U U U 0 cover source (fun _ ↦ palette) O geometry blank slow windowed band deep gain budget seed cut loss
-    N fields value error position mean movement last
+  let native := mixedStageInput_of_native_grid j β basis baseChart window origin spacing I «π» sub base phase «λ₀» R rates
+    grade d U U U 0 cover source (fun _ ↦ palette) O geometry blank slow windowed band deep gain budget
+    (fun a ↦ by simpa only [Fin.val_zero, Nat.cast_zero] using seed a) cut loss
+    N fields value error position mean
+    (fun b z hz ↦ by simpa only [Fin.val_succ, Fin.val_zero, Nat.zero_add, Nat.cast_one] using movement b z hz) last
   exact MixedStageInput.registerCuts native (Function.Embedding.subtype _)
 
 end Native

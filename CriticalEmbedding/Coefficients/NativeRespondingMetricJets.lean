@@ -1,4 +1,6 @@
-import CriticalEmbedding.Coefficients.NativeRespondingGraphNormal
+import CriticalEmbedding.Coefficients.NativeCriticalGraphColumns
+import CriticalEmbedding.Installation.H2SingleWitness
+import CriticalEmbedding.Installation.H1FixedCoverTransport
 import CriticalEmbedding.Installation.NativeResidualNorm
 
 /-! After the amplitude and terminal slope have been set, the H2 accuracy
@@ -22,12 +24,39 @@ local notation "X" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,X)
 local notation "Amb" => ReferenceAmbient n
 local notation "Q" => ((n-2)*(n-1)/2)
-local notation "Nrm" f x => normalSpace (I := IM) f x
+local notation "Nrm" f:arg x:arg => normalSpace (I := IM) f x
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 
-variable (g₀ g : Draft.Metric n M) (h₇ : 7≤n) (height : M → CriticalEmbedding.E Q)
-  (s : ℝ) (dist : M → M → ℝ) (cb db : ℝ) (lim P : M → Amb)
-  (H : Phase1.CovariantTwoTensorField n M) (A price η : ℝ) (u : M → Amb)
+variable (g₀ g : Draft.Metric n M) (h₇ : 7≤n) (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2))
+  (s : ℝ) (dist : M → M → ℝ) (cb db : ℝ) (lim P : M → ReferenceAmbient n)
+  (H : Phase1.CovariantTwoTensorField n M) (A price η : ℝ) (u : M → ReferenceAmbient n)
+
+/- The placement estimate uses only the defining inequalities, before
+any four-direction election. These abbreviations expand the predicates
+of NativeReferenceNormalWindow and NativeRespondingGraphNormal verbatim. -/
+open Stress in
+private abbrev jetDerivativeBound (g : Draft.Metric n M) (f P : M → Amb) (a : ℝ) : Prop :=
+  ∀ x (v : TangentSpace IM x),
+    ‖mvfderiv IM P x v-mvfderiv IM f x v‖^2≤a^2*g.inner x v v
+
+private abbrev jetResponse (f P : M → Amb) (H : ℝ → Phase1.CovariantTwoTensorField n M) (A η price : ℝ) : Prop :=
+  ∃ u : M → Amb, ∃ hu : ContMDiff IM 𝓘(ℝ,Amb) ∞ u,
+    ∃ inj : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) u x), ∃ door : ProjectionDoor (n := n) P u,
+    let F := criticalGraphCoordinates n h₇ ∘ referenceGraph u height s
+    (∀ x,‖u x-f x‖≤price*A) ∧ jetDerivativeBound g₀ f u (price*A) ∧
+    (∀ x,‖(Nrm u x).starProjection-(Nrm P x).starProjection‖≤1/2) ∧
+    ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ F ∧ IsClosedEmbedding F ∧
+    (∀ x,Injective (mfderiv IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) F x)) ∧
+    Draft.heightMargins (criticalHeightReadout n h₇ ∘ F) dist cb db ∧ Draft.heightMargins F dist cb db ∧
+    (∀ x v w,g.inner x v w-inducedMetric (I := IM) F x v w=g₀.inner x v w-inducedMetric (I := IM) u x v w) ∧
+    (∀ x (v : TangentSpace IM x),v≠0 →
+      let error := g.inner x v v-inducedMetric (I := IM) F x v v-H A x v v
+      0<error ∧ error<η*g₀.inner x v v) ∧
+    ∀ {pos : 0<n} («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) (x : M),
+      ∃ e : WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm P x) ≃ₗᵢ[ℝ] Nrm F x,
+      ∀ z w,(e (WithLp.toLp 2 (z,w))).val = inventoryGraphCoordinates «D» h₇
+        (graphVerticalReader (actualGraphSlope (n := n) (d := 2*n-1) (m := «D».beforePulse) u (inventoryHeight «D» height) s inj x) z +
+          graphHorizontalReader («D».beforePulse+1) (horizontalPolarReader (n := n) (d := 2*n-1) P u door x) w)
 
 local notation "physical" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
 
@@ -39,7 +68,7 @@ structure OriginalGraphAt : Prop where
   immersive : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) u x)
   door : ProjectionDoor (n := n) P u
   position : ∀ x,‖u x-lim x‖≤price*A
-  derivative : referenceDerivativeBound g₀ lim u (price*A)
+  derivative : jetDerivativeBound g₀ lim u (price*A)
   projection : ∀ x,‖(Nrm u x).starProjection-(Nrm P x).starProjection‖≤1/2
   graph_smooth : ContMDiff IM 𝓘(ℝ,Target) ∞ physical
   graph_closed : IsClosedEmbedding physical
@@ -51,19 +80,19 @@ structure OriginalGraphAt : Prop where
   error : ∀ x (v : TangentSpace IM x), v≠0 →
     let r := g.inner x v v-inducedMetric (I := IM) physical x v v-H x v v
     0<r ∧ r<η*g₀.inner x v v
-  split : ∀ {pos : 0<n} (D : NativeInventory IM M n pos) (x : M),
-    ∃ e : WithLp 2 (CriticalEmbedding.E (D.beforePulse+1) × Nrm P x) ≃ₗᵢ[ℝ] Nrm physical x,
-    ∀ z w,(e (WithLp.toLp 2 (z,w))).val=inventoryGraphCoordinates D h₇
-      (graphVerticalReader (actualGraphSlope u (inventoryHeight D height) s immersive x) z +
-        graphHorizontalReader (D.beforePulse+1) (horizontalPolarReader P u door x) w)
+  split : ∀ {pos : 0<n} («D» : NativeInventory IM M n pos) (x : M),
+    ∃ e : WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm P x) ≃ₗᵢ[ℝ] Nrm physical x,
+    ∀ z w,(e (WithLp.toLp 2 (z,w))).val=inventoryGraphCoordinates «D» h₇
+      (graphVerticalReader (actualGraphSlope (n := n) (d := 2*n-1) (m := «D».beforePulse) u (inventoryHeight «D» height) s immersive x) z +
+        graphHorizontalReader («D».beforePulse+1) (horizontalPolarReader (n := n) (d := 2*n-1) P u door x) w)
 
-local notation "Placed" U H' η' => OriginalGraphAt g₀ g h₇ height s dist cb db lim P H' A price η' U
+local notation "Placed" U:arg H':arg η':arg => OriginalGraphAt g₀ g h₇ height s dist cb db lim P H' A price η' U
 
 section ReadPlacement
 variable {g₀ g h₇ height s dist cb db lim P A price η}
 
 theorem RespondingGraph.placement {debit : ℝ → Phase1.CovariantTwoTensorField n M}
-    (paid : RespondingGraph g₀ g h₇ height s dist cb db lim P debit A η price) :
+    (paid : jetResponse g₀ g h₇ height s dist cb db lim P debit A η price) :
     ∃ u : M → Amb, Placed u (debit A) η := by
   obtain ⟨u,sm,inj,door,hp,hd,gap,gsm,cl,gin,hmargin,gmargin,balance,err,split⟩ := paid
   exact ⟨u,sm,inj,door,hp,hd,gap,gsm,cl,gin,hmargin,gmargin,balance,err,split⟩
@@ -71,10 +100,12 @@ theorem RespondingGraph.placement {debit : ℝ → Phase1.CovariantTwoTensorFiel
 end ReadPlacement
 
 section Charts
-variable {ι : Type*} [Finite ι] (chart : ι → OpenPartialHomeomorph M X)
-  (maximal : ∀ i,chart i∈IsManifold.maximalAtlas IM ∞ M) (K : ι → Set X)
+set_option synthInstance.maxHeartbeats 120000
+variable {«ι» : Type*} [Finite «ι»] (chart : «ι» → OpenPartialHomeomorph M (CriticalEmbedding.E n))
+  (maximal : ∀ i,chart i∈IsManifold.maximalAtlas 𝓘(ℝ,CriticalEmbedding.E n) ∞ M)
+  (K : «ι» → Set (CriticalEmbedding.E n))
   (compact : ∀ i,IsCompact (K i)) (within : ∀ i,K i⊆(chart i).target)
-  (μ tol : ℝ) (F : M → Target)
+  (μ tol : ℝ) (F : M → CriticalEmbedding.E (criticalDim n))
 
 /-- Bounds on the native maps and the original normalized symmetric
 two-tensor over every block. The absolute radius may be further reduced
@@ -96,7 +127,6 @@ theorem OriginalGraphAt.coordinates_eq (placed : Placed u H η)
     initialSlowDefectCoordinates g H physical e z=initialSlowDefectCoordinates g₀ H u e z := by
   ext v w
   rw [initialSlowDefectCoordinates_apply,initialSlowDefectCoordinates_apply]
-  dsimp only
   have balance := placed.tensor (e.symm z) (inverseChartDifferential e z v) (inverseChartDifferential e z w)
   linarith only [balance]
 
@@ -130,7 +160,8 @@ theorem OriginalGraphAt.metric_jets (placed : Placed u H η)
     dsimp only at h ⊢
     constructor <;> linarith only [h.1,h.2,t]
   obtain ⟨a,ha,left⟩ := exists_finite_initialSlowDefect_all_orders g₀ g₀
-    (fun _ _ => le_rfl) H smoothH u placed.smooth chart maximal K compact within hη hμ htol budget ceiling er J
+    (fun _ _ => le_rfl) H smoothH u placed.smooth chart maximal K compact within
+    (η := η) (B := B) (μ := μ) (ε := tol) hη hμ htol budget ceiling er J
   obtain ⟨b,hb,right⟩ := exists_finite_initialSlowDefect_radius g H smoothH physical placed.graph_smooth
     chart maximal K compact within μ tol hμ htol J
   refine ⟨min a b,lt_min ha hb,?_⟩
@@ -155,18 +186,20 @@ before choosing the responding map. All derivative orders then use that
 single map, with a separate radius for each requested finite order. -/
 theorem responding_graph_at_jet_accuracy {debit : ℝ → Phase1.CovariantTwoTensorField n M}
     (smoothH : Phase1.IsSmoothSymmetricTensor (debit A))
-    (buy : ∀ η> (0:ℝ),RespondingGraph g₀ g h₇ height s dist cb db lim P debit A η price)
+    (buy : ∀ η> (0:ℝ),jetResponse g₀ g h₇ height s dist cb db lim P debit A η price)
     (hμ : 0<μ) (htol : 0<tol) :
     ∃ η> (0:ℝ),∃ u : M → Amb,Placed u (debit A) η ∧
       OriginalMetricJets g (debit A) u chart K μ tol (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s) := by
   obtain ⟨B,hB,ceil⟩ := exists_original_chart_ceiling g₀ chart maximal K compact within
   let η := tol*μ^2/B^2
   have hp : 0<η := div_pos (mul_pos htol (sq_pos_of_pos hμ)) (sq_pos_of_pos hB)
-  have payment : η*B^2/μ^2≤tol := by
+  have payment : η*B^2/μ^2=tol := by
     dsimp only [η]
     rw [div_mul_cancel₀ _ (pow_ne_zero _ hB.ne'),mul_div_cancel_right₀ _ (pow_ne_zero _ hμ.ne')]
   obtain ⟨u,placed⟩ := RespondingGraph.placement (buy η hp)
-  exact ⟨η,hp,u,placed,placed.metric_jets chart maximal K compact within μ tol smoothH hp.le hμ htol B ceil payment⟩
+  exact ⟨η,hp,u,placed,OriginalGraphAt.metric_jets (chart := chart) (maximal := maximal)
+    (K := K) (compact := compact) (within := within) (μ := μ) (tol := tol)
+    placed smoothH hp.le hμ htol B ceil payment.le⟩
 
 end Charts
 #print axioms OriginalGraphAt.coordinates_eq

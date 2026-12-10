@@ -40,7 +40,6 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
-local notation "Angles" => Torus (n/20)
 local notation "Arr" => FourColumnFamily n Amb
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
@@ -62,12 +61,7 @@ open scoped Manifold
 
 local notation "Pulse" => Icc (0:ℝ) 1
 local notation "UnitSlow" => M × Pulse
-local notation "UnitMark" => UnitSlow × Angles
 local notation "Label" => Fin (4*n)
-
-attribute [local instance] NewBatch05.realAngleChartedSpace
-private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
-  freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
 local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
 
@@ -109,8 +103,10 @@ theorem elected_slice_harmonics_smooth (q : Raw) (τ : M → Pulse)
     ContMDiff IM 𝓘(ℝ,Amb) ∞ (fun x => (((Table q τ).cosAccel i x a : Nrm x) : Amb)) ∧
     ContMDiff IM 𝓘(ℝ,Amb) ∞ (fun x => (((Table q τ).sinAccel i x a : Nrm x) : Amb)) := by
   have atVec := elected_slice_evaluation_smooth «D» raw z m ρ sf θ d ds ε δ C code ord radius B spray q τ hτ i
-  exact ⟨contMDiff_const.smul (atVec (EuclideanSpace.single (![0,2] a) 1)),
-    contMDiff_const.smul (atVec (EuclideanSpace.single (![1,3] a) 1))⟩
+  have hscale : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun _ : M =>
+      Real.sqrt 2 * (TerminalFourierData.harmonicOrder a : ℝ)) := contMDiff_const
+  exact ⟨hscale.smul (atVec (EuclideanSpace.single (![0,2] a) 1)),
+    hscale.smul (atVec (EuclideanSpace.single (![1,3] a) 1))⟩
 
 /-- The normalized slab coordinate of the physical incoming acceleration.
 The formula uses the same two strict bounds for all histories. -/
