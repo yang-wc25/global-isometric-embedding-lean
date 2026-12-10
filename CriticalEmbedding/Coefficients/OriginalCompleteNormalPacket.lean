@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.OriginalFourierPacketColumns
 import CriticalEmbedding.Coefficients.NativeFundedSeedStarts
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import CriticalEmbedding.Coefficients.OriginalInstalledFrameRows
@@ -22,6 +23,7 @@ open Installation Installation.FiniteInstallationFamily Installation.TerminalMet
 open Installation.TerminalMetricBudget.InstalledPacket Installation.TerminalShapeBudget
 open Installation.PolarGap Installation.NativeAccelerationJets Installation.NativeCircleJets
 open ThirdBatch07.TerminalMixedGram CriticalEmbedding.NewBatch09 CriticalEmbedding.Reference
+open Installation.NativeCircleStage Installation.NativeCircleAcceleration Installation.NativeRadialTensorJets
 open Convergence Convergence.Smoothing Installation.DonorGramJets
 open scoped ContDiff InnerProductSpace BigOperators Classical Topology
 
@@ -124,11 +126,163 @@ theorem terminalNamedAxis_inner (L : WithLp 2 (Eu q × W) →ₗᵢ[ℝ] Eu N) (
   rw [terminalNamedAxis,terminalNamedAxis,L.inner_map_map,WithLp.prod_inner_apply]
   simpa using orthonormal_iff_ite.mp (EuclideanSpace.basisFun (Fin q) ℝ).orthonormal i j
 
+theorem terminalNamedAxis_norm (L : WithLp 2 (Eu q × W) →ₗᵢ[ℝ] Eu N) (i : Fin q) :
+    ‖terminalNamedAxis L i‖ = 1 := by
+  have h := terminalNamedAxis_inner L i i
+  rw [real_inner_self_eq_norm_sq,if_pos rfl] at h
+  nlinarith [norm_nonneg (terminalNamedAxis L i)]
+
 end Readers
 
 def terminalOptionSlot {m : ℕ} : Option (Fin m) → Fin (m+1)
   | none => Fin.last m
   | some a => a.castSucc
+
+section Packet
+
+variable {n N m : ℕ} {Reg Res Ord Ax Mode Site Donor Copy : Type*} [Fintype Reg]
+  {W : Eu n → Type*} [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)]
+  [∀ x, CompleteSpace (W x)]
+local notation "Src" => Eu n
+local notation "Dst" => Eu N
+
+/-- Fix the physical primitive labels and the transported reference fiber.
+The weak operator is the projection QQ*, and a master uses the projection
+onto its particular carried axis. Both operators act on the full target. -/
+def carriedMainPacket (T : TerminalFourierData Reg Res Mode Src W)
+    (data : SlowDebit.FourPartData Ord Res Ax Mode Site Src)
+    (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Dst) (receive : Ax → Fin (m+1)) :
+    MainPacket Reg (Label data) n N N :=
+  packet T data (fun x => terminalWeakReader (L x)) (fun i x => terminalNamedAxis (L x) (receive i))
+
+theorem carriedMainPacket_phase (T : TerminalFourierData Reg Res Mode Src W)
+    (data : SlowDebit.FourPartData Ord Res Ax Mode Site Src)
+    (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Dst) (receive : Ax → Fin (m+1)) (i : Label data) :
+    (carriedMainPacket T data L receive).phase i = materialPhase T data i := by
+  funext x
+  cases i <;> rfl
+
+private theorem weakFix {x : Src} (Q : W x →ₗᵢ[ℝ] Dst) (v : W x) :
+    Q (Q.toContinuousLinearMap.adjoint (Q v)) = Q v := by
+  have h := congrArg (fun f : W x →L[ℝ] W x => f v) Q.adjoint_comp_self
+  exact congrArg Q h
+
+private theorem namedFix (U : Dst) (h : ‖U‖ = 1) :
+    inner ℝ U U • U = U := by
+  rw [real_inner_self_eq_norm_sq,h]
+  norm_num
+
+/-- Projecting the cosine and sine acceleration slots cannot change them.
+This holds even when the scalar switch vanishes and for the unused
+second harmonic of each master. -/
+theorem carriedMainPacket_accel_fixed (T : TerminalFourierData Reg Res Mode Src W)
+    (data : SlowDebit.FourPartData Ord Res Ax Mode Site Src)
+    (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Dst) (receive : Ax → Fin (m+1))
+    (i : Label data) (x : Src) (h : Fin 2) :
+    let p := carriedMainPacket T data L receive
+    p.transport i x ((p.accel i x).1 h) = (p.accel i x).1 h ∧
+      p.transport i x ((p.accel i x).2 h) = (p.accel i x).2 h := by
+  intro p
+  cases i with
+  | inl j =>
+    exact ⟨weakFix (terminalWeakReader (L x)) _,weakFix (terminalWeakReader (L x)) _⟩
+  | inr a =>
+    let U := terminalNamedAxis (L x) (receive a.1)
+    let proj := (innerSL ℝ U).smulRight U
+    let A := data.masterAmplitude * data.code a.1 a.2.2.1
+    change proj (if h=0 then -A • U else 0) = _ ∧ proj 0=0
+    refine ⟨?_,map_zero _⟩
+    change proj (if h=0 then -A • U else 0) = (if h=0 then -A • U else 0)
+    have fix : proj U=U := namedFix U (terminalNamedAxis_norm _ _)
+    split_ifs <;> simp only [map_smul,map_zero,fix]
+
+/-- The leading tensor in the H7 terminal shape uses the physical changed
+Fourier slots at the native point. Each summand retains its own frequency,
+mask and two evaluations of the actual material first derivative. -/
+theorem carriedMainPacket_shape (T : TerminalFourierData Reg Res Mode Src W)
+    (data : SlowDebit.FourPartData Ord Res Ax Mode Site Src)
+    (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Dst) (receive : Ax → Fin (m+1))
+    (c : Src) (s : Width) (y v z : Src) :
+    let p := carriedMainPacket T data L receive
+    let x := c+(s:ℝ) • y
+    packetAcceleration p c s y v z = ∑ a : Label data × Fin 2,
+      let ξ := fderiv ℝ (materialPhase T data a.1) x
+      let θ := (TerminalFourierData.harmonicOrder a.2 : ℝ) * nativePhase (materialPhase T data a.1) c s y
+      ξ v • (ξ z • (p.mask a.1 x • primitiveCircle θ ((p.accel a.1 x).1 a.2) ((p.accel a.1 x).2 a.2))) := by
+  classical
+  intro p x
+  simp only [packetAcceleration,ContinuousLinearMap.sum_apply]
+  apply Finset.sum_congr rfl
+  intro a _
+  let ξ := fderiv ℝ (p.phase a.1) x
+  let θ := (TerminalFourierData.harmonicOrder a.2 : ℝ) * nativePhase (p.phase a.1) c s y
+  change ξ v • (ξ z • (p.mask a.1 x • primitiveCircle θ
+    (p.transport a.1 x ((p.accel a.1 x).1 a.2)) (p.transport a.1 x ((p.accel a.1 x).2 a.2)))) = _
+  obtain ⟨hc,hs⟩ := carriedMainPacket_accel_fixed T data L receive a.1 x a.2
+  rw [hc,hs]
+  simp only [ξ,θ,p,carriedMainPacket_phase]
+
+/-- Group the two true harmonics of every residual label and all three
+site-specific master occurrences. This identifies precisely the argument
+of the registered projection theorem with the native terminal shape. -/
+theorem carriedMainPacket_installedAcceleration (T : TerminalFourierData Reg Res Mode Src W)
+    (data : SlowDebit.FourPartData Ord Res Ax Mode Site Src)
+    (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Dst) (receive : Ax → Fin (m+1))
+    (c : Src) (s : Width) (y v z : Src) :
+    packetAcceleration (carriedMainPacket T data L receive) c s y v z =
+      installedAcceleration T data (fun x => terminalWeakReader (L x))
+        (fun a x => terminalNamedAxis (L x) (receive a)) c s y v z := by
+  classical
+  let x := c+(s:ℝ) • y
+  let p := carriedMainPacket T data L receive
+  let term (a : Label data × Fin 2) :=
+    let φ := materialPhase T data a.1
+    let ξ := fderiv ℝ φ x
+    let θ := (TerminalFourierData.harmonicOrder a.2 : ℝ)*nativePhase φ c s y
+    ξ v • (ξ z • (p.mask a.1 x • primitiveCircle θ ((p.accel a.1 x).1 a.2) ((p.accel a.1 x).2 a.2)))
+  have shape : packetAcceleration p c s y v z = ∑ a, term a :=
+    carriedMainPacket_shape T data L receive c s y v z
+  have first (a : Label data) : materialPhase T data a = T.read (baseRow T data a) := by
+    funext u
+    change T.read (baseRow T data a) u / 1 = _
+    rw [div_one]
+  have ang (φ : Src → ℝ) : nativePhase φ c s y = φ x / (s:ℝ) := by
+    change (s:ℝ)⁻¹ * φ x = _
+    rw [div_eq_mul_inv,mul_comm]
+  rw [shape,Fintype.sum_prod_type,Fintype.sum_sum_type]
+  unfold installedAcceleration
+  congr 1
+  · apply Finset.sum_congr rfl
+    intro j _
+    simp only [trigWave,map_sum,Finset.smul_sum]
+    apply Finset.sum_congr rfl
+    intro h _
+    let Q := terminalWeakReader (L x)
+    let φ := T.read (T.residualRow j)
+    let ξ := fderiv ℝ φ x
+    let θ := (TerminalFourierData.harmonicOrder h : ℝ)*(φ x/(s:ℝ))
+    dsimp only [term]
+    rw [first,ang]
+    change ξ v • (ξ z • (data.residualMask j x • primitiveCircle θ
+        (Q (T.cosAccel j x h)) (Q (T.sinAccel j x h)))) =
+      (ξ v*ξ z*data.residualMask j x) • Q (Real.cos θ • T.cosAccel j x h + Real.sin θ • T.sinAccel j x h)
+    simp only [primitiveCircle,map_add,map_smul,smul_smul,mul_assoc]
+  · apply Finset.sum_congr rfl
+    intro a _
+    let φ := T.read (T.masterRow (a.2.2.1,a.2.2.2))
+    let ξ := fderiv ℝ φ x
+    let A := data.masterAmplitude*data.code a.1 a.2.2.1
+    let U := terminalNamedAxis (L x) (receive a.1)
+    let χ := data.cutoff a.2.1 x
+    have one (h : Fin 2) : term (.inr a,h) =
+        ξ v • (ξ z • (χ • primitiveCircle ((TerminalFourierData.harmonicOrder h : ℝ)*(φ x/(s:ℝ)))
+          (if h=0 then -A • U else 0) 0)) := by
+      dsimp only [term]
+      rw [first,ang] <;> rfl
+    rw [Fin.sum_univ_two,one,one]
+    norm_num [TerminalFourierData.harmonicOrder,primitiveCircle,smul_smul,mul_assoc,ξ,φ,A,U,χ,x]
+
+end Packet
 
 end CriticalEmbedding.Coefficients.NativeStress.PacketColumns
 
@@ -395,7 +549,7 @@ variable {q : ℕ} (names : Fin q ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((
           basis x (EuclideanSpace.basisFun Rest ℝ j))))
 
 local notation "carried" => recipeCarriedAxes graph₀ S endState endCarry
-local notation "pulseVector" => fun x => pulseK data₁ graphCols prior (x,(rp:ℝ)⁻¹*Recipe.pulsePhase data₁ x)
+local notation "pulseVector" => fun x => pulseK data₁ graphCols prior (x,(rp:ℝ)⁻¹*FiniteInstallationFamily.Recipe.pulsePhase data₁ x)
 local notation "fullFrame" inv:max point:max => recipeTerminalFrame names data₁ fraction inv point
   (fun y => carried (inv (point y))) pulseVector
 
@@ -612,6 +766,63 @@ theorem completeFrame_reader_of_decomposition (hf : ∀ i, ContMDiff IM 𝓘(ℝ
     rw [axes.2 j]
     exact split_weak_read L acc residual ξ diag g decomp
 
+include same horizontal in
+/-- Pointwise equality of the complete TB07 old-frame tensor with the
+original paid rows and all horizontal coordinates of the original
+four-harmonic residual. The incoming pulse norm, the post-pulse axes,
+the solved outer phases and the inner donor gains are computed from
+one realization. -/
+theorem completeFrame_model_reader (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hsolved : ContMDiff IM 𝓘(ℝ,Rows → ℝ) ∞ (solvedScalarFamily layout₀ ds base₀ ε))
+    (hs : 1≤strength) (rangeσ : ∀ j, Set.range (σ j) ⊆ Icc 0 1)
+    (marked : ∀ j, tsupport (d j) ⊆ interior {x | σ j x=1})
+    (a : NormalCoefficientParameters n) (c : M) (center : Model) (s : FiniteInstallationFamily.Scale) (y v w : Model)
+    (hy : center+(s:ℝ) • y ∈ (extChartAt IM c).target) :
+    let inv := (extChartAt IM c).symm
+    let point := fun b : Model => center+(s:ℝ) • b
+    let r := point y
+    let x := inv r
+    let hx : x ∈ (extChartAt IM c).source := (extChartAt IM c).map_target hy
+    let tangent := (chart_tangent_equiv hx).choose.symm
+    let Q := stressProductProbe (I := IM) x (tangent v) (tangent w)
+    let mark : PaidMark n M (materialPulseLower 4) (materialPulseUpper 4) := (x,angles₀ s x,pulse₁ x)
+    let Γ := nativeCoupledGammaRows «D» raw z m ρ θ d ds δ C code ε mark
+    let P := fun l => (terminalSpray seed inv (pulse₁ ∘ inv) a l r).toLinearMap
+    let R := originalFourierResidual (I := IM) «D» raw z sf ds x P mark.2.1
+    let T := selectedPacketTable «D» raw z seed inv (pulse₁ ∘ inv) a
+    let H := materialChartDebit debit inv
+    let L := fun b : Model => splitAt (inv b)
+    let packet := carriedMainPacket T H L id
+    let F := fullFrame inv point
+    let measured := F.model strength point y v w + F.reader strength y (packetAcceleration packet center s y v w)
+    (∀ h : Option (Fin «D».beforePulse), measured (completePaidLabel names h) =
+      Γ (terminalOptionSlot h) (tangent v) (tangent w)) ∧
+      ∀ j : Rest, measured (names.symm (.inr (.inr j))) =
+        inner ℝ (basis x ((EuclideanSpace.basisFun Rest ℝ) j)) (R Q) := by
+  classical
+  intro inv point r x hx tangent Q mark Γ P R T H L packet F measured
+  let place (b : Model) := terminalWeakReader (L b)
+  let axis (i : Rows) (b : Model) := terminalNamedAxis (L b) i
+  let acc := packetAcceleration packet center s y v w
+  let solved (i : Rows) (b : M) := solvedScalarFamily layout₀ ds base₀ ε b i
+  let diag (i : Rows) := pulseDiagonal (Fin.last «D».beforePulse) (pulse₁ x).val i *
+    originalSquare (I := IM) x (mvfderiv IM (solved i) x) Q
+  let g (i : Rows) := Γ i (tangent v) (tangent w)
+  have decomp : acc + ∑ i, diag i • axis i r = place r (R Q) + ∑ i, g i • axis i r := by
+    change packetAcceleration (carriedMainPacket T H L id) center s y v w + _ = _
+    rw [carriedMainPacket_installedAcceleration]
+    exact installedAcceleration_gamma «D» raw z seed sf ds pulse₁ a m ρ θ d δ C code ε
+      ord pulseRatio terminalRatio (data₁).amplitude (data₁).pulseAmplitude
+      (fun x => PulseCompanion.energy (2 * Real.pi) (fun t => pulseK data₁ graphCols (start graph₀) (x,t)))
+      hf c center s y v w hy (pulse₁ x) place axis
+  exact completeFrame_reader_of_decomposition («D» := «D») (raw := raw) (z := z) (seed := seed)
+    (m := m) (ρ := ρ) (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code)
+    (σ := σ) (strength := strength) (weight := weight) (u := u) (height := height) (h₀ := h₀)
+    (hu := hu) (hh := hh) (hi := hi) (door := door) (weak := weak) (hw := hw)
+    (hw₁ := hw₁) (hunit := hunit) (radii := radii) (slopes := slopes) (rp := rp) (up := up)
+    (gap := gap) (names := names) (S := S) (basis := basis) (same := same) (horizontal := horizontal)
+    hf hsolved hs rangeσ marked c center s y v w hy acc (R Q) decomp
+
 /-- Assemble the original paid operator and all weak tests into the
 chosen full ordering. This is a linear map on original stresses. -/
 def completePacketOperator {q m r : ℕ} {V W : Type*} [AddCommGroup V] [Module ℝ V]
@@ -629,6 +840,57 @@ theorem completePacketOperator_ker {q m r : ℕ} {V W : Type*} [AddCommGroup V] 
     (Γ : V →ₗ[ℝ] (Fin (m+1) → ℝ)) (R : V →ₗ[ℝ] W) :
     (completePacketOperator names b Γ R).ker = Γ.ker ⊓ R.ker := by
   exact packetStratumRows_ker names b Γ R
+
+include same horizontal in
+/-- Contract the actual old-frame model and actual packet acceleration
+on an arbitrary original stress. The complete row operator has kernel
+equal to the intersection of the held kernel and the residual kernel. -/
+theorem completeFrame_original_stress (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hsolved : ContMDiff IM 𝓘(ℝ,Rows → ℝ) ∞ (solvedScalarFamily layout₀ ds base₀ ε))
+    (hs : 1≤strength) (rangeσ : ∀ j, Set.range (σ j) ⊆ Icc 0 1)
+    (marked : ∀ j, tsupport (d j) ⊆ interior {x | σ j x=1})
+    (a : NormalCoefficientParameters n) (b : Basis (Fin n) ℝ Model) (c : M) (center : Model)
+    (s : FiniteInstallationFamily.Scale) (y : Model) (hy : center+(s:ℝ) • y ∈ (extChartAt IM c).target) :
+    let inv := (extChartAt IM c).symm
+    let point := fun v : Model => center+(s:ℝ) • v
+    let r := point y
+    let x := inv r
+    let hx : x ∈ (extChartAt IM c).source := (extChartAt IM c).map_target hy
+    let mark : PaidMark n M (materialPulseLower 4) (materialPulseUpper 4) := (x,angles₀ s x,pulse₁ x)
+    let G := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε mark
+    let P := fun l => (terminalSpray seed inv (pulse₁ ∘ inv) a l r).toLinearMap
+    let R := originalFourierResidual (I := IM) «D» raw z sf ds x P mark.2.1
+    let T := selectedPacketTable «D» raw z seed inv (pulse₁ ∘ inv) a
+    let H := materialChartDebit debit inv
+    let L := fun v : Model => splitAt (inv v)
+    let packet := carriedMainPacket T H L id
+    let F := fullFrame inv point
+    let full := installedFrameContraction b hx (fun v w =>
+      F.model strength point y v w + F.reader strength y (packetAcceleration packet center s y v w))
+    full = completePacketOperator names (basis x) G R ∧ full.ker = G.ker ⊓ R.ker := by
+  intro inv point r x hx mark G P R T H L packet F full
+  suffices h : full = completePacketOperator names (basis x) G R by
+    exact ⟨h,by rw [h,completePacketOperator_ker]⟩
+  apply installedFrameContraction_eq
+  intro j k i
+  have entry := completeFrame_model_reader («D» := «D») (raw := raw) (z := z) (seed := seed) (m := m)
+    (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code)
+    (σ := σ) (strength := strength) (weight := weight) (u := u) (height := height) (h₀ := h₀)
+    (hu := hu) (hh := hh) (hi := hi) (door := door) (weak := weak) (hw := hw) (hw₁ := hw₁)
+    (hunit := hunit) (radii := radii) (slopes := slopes) (rp := rp) (up := up) (gap := gap)
+    (names := names) (S := S) (basis := basis) (same := same) (horizontal := horizontal)
+    (ord := ord) (pulseRatio := pulseRatio) (terminalRatio := terminalRatio)
+    hf hsolved hs rangeσ marked a c center s y (b j) (b k) hy
+  have paid (i : Rows) := native_original_products «D» raw hf z m ρ θ d ds δ C code ε mark
+    (materialChartBasis b hx j) (materialChartBasis b hx k) i
+  obtain ⟨h,rfl⟩ := names.symm.surjective i
+  rcases h with h | (⟨⟩ | h)
+  · simpa only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
+      LinearMap.proj_apply] using (entry.1 (some h)).trans (paid h.castSucc).symm
+  · simpa only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
+      LinearMap.proj_apply] using (entry.1 none).trans (paid (Fin.last «D».beforePulse)).symm
+  · simpa only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
+      ContinuousLinearMap.coe_coe,innerSL_apply_apply] using entry.2 h
 
 end Complete
 
