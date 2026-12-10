@@ -27,6 +27,11 @@ variable {X : Type u} {E I : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
     [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
 
+private local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+  Module.addCommMonoidToAddCommGroup ℝ
+private local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E) : AddCommGroup C.ker :=
+  Module.addCommMonoidToAddCommGroup ℝ
+
 /-- The quadratic reading used to choose the definite plane is exactly
 the original stress evaluated twice on the direction. -/
 def materialStressQuadratic (W : Submodule ℝ (LinearMap.BilinForm ℝ X))
@@ -162,13 +167,14 @@ theorem exists_material_signed_group_patch
     intro hz
     have hz' : small w = 0 := by rw [hz,map_zero]
     exact huneX (hw.symm.trans hz')
+  have hw' : small w = (u : X) := hw
   have husign : 0 < s * kernelForm W C τ (u : X) (u : X) := by
     have h : 0 < s * materialStressQuadratic W C τ (small w) := (hsmall w hwne).1
-    rw [hw] at h
+    rw [hw'] at h
     exact h
   have huavoid : (u : X) ∉ bad := by
     have h : small w ∉ bad := (hsmall w hwne).2
-    rwa [hw] at h
+    rwa [hw'] at h
   have hiw : inc w ≠ 0 := fun hz =>
     hwne (hinc (hz.trans inc.map_zero.symm))
   have hamb : Function.Surjective ((rankQNormalBlock (A (T (inc w)))).comp A) := by

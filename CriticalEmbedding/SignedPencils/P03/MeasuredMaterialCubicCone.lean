@@ -21,7 +21,7 @@ open scoped ContDiff
 
 section BasicResidual
 
-variable {Z X N : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+variable {Z X N : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
     [NormedAddCommGroup N] [NormedSpace ℝ N]
     [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
 
