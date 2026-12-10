@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeElectedPulseMean
-import CriticalEmbedding.Coefficients.NativePulseTransportRegularity
+import CriticalEmbedding.Coefficients.NativeIncomingPulseSpeed
+import Mathlib.Geometry.Manifold.Instances.Icc
 
 /-! The original two harmonic pairs are evaluated at the actual incoming
 pulse by the same elected global reference spray. The half-space
@@ -122,7 +123,7 @@ theorem elected_slice_harmonics_smooth (q : Raw) (τ : M → Pulse)
 the manifold with boundary on the unit interval. -/
 theorem normalized_incoming_smooth {N a k : ℕ} (data : Recipe M a k) (cols : InitialColumns M N a k)
     (F : M → CriticalEmbedding.E N) (st : State M N)
-    (valid : cols.Valid (n := n) data F) (carry : Carries (n := n) F st) (rp : Scale)
+    (valid : cols.Valid (n := n) data F) (carry : Carries (n := n) F st) (rp : Installation.FiniteInstallationFamily.Scale)
     (hw : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data.weight j))
     (hφ : ContMDiff IM 𝓘(ℝ,ℝ) ∞ data.pulsePhase) :
     ContMDiff IM (𝓡∂ 1) ∞ (fun x => physicalPulseCoordinate (materialPulseInterval k).2.1
