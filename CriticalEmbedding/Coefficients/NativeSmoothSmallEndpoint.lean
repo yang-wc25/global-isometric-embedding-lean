@@ -225,7 +225,8 @@ theorem ambientRead_continuous (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j
     Continuous (fun t : Array × Marks => ambientRead D raw z sf ds t.1 t.2) := by
   apply continuous_finset_sum
   intro i _
-  have hrow := (continuous_probeRow b D raw z sf ds hf hflag hsite (lo := lo) (hi := hi) i).comp continuous_snd
+  have hrow : Continuous (fun t : Array × Marks => probeRow D raw z sf ds i t.2) :=
+    (continuous_probeRow b D raw z sf ds hf hflag hsite (lo := lo) (hi := hi) i).comp continuous_snd
   have col : Continuous (fun t : Array × Marks => energyColumnOperator (t.1 i)) :=
     energyColumnOperator.continuous.comp ((continuous_apply i).comp continuous_fst)
   have phase : Continuous (fun t : Array × Marks => integerEnergyValue z.oldRows t.2.2.1 i) :=
