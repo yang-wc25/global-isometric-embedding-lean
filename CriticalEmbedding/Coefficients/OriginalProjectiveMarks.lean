@@ -234,11 +234,11 @@ theorem projectiveLeftVelocity_smooth (b : Module.Basis (Fin h) ℝ V) (j : Fin 
 
 theorem projectiveLeftChart_coeff (b : Module.Basis (Fin h) ℝ V) (j : Fin h) (u : PencilWitnessCoordinates j) :
     b.equivFun (projectiveLeftChart b j u) j=1 := by
-  simp only [projectiveLeftChart,b.equivFun.apply_symm_apply,normalizedPencilCoefficients,dif_pos rfl]
+  rw [projectiveLeftChart,b.equivFun.apply_symm_apply,normalizedPencilCoefficients,dif_pos (rfl : j = j)]
 
 theorem projectiveLeftVelocity_coeff (b : Module.Basis (Fin h) ℝ V) (j : Fin h) (u : PencilWitnessCoordinates j) :
     b.equivFun (projectiveLeftVelocity b j u) j=0 := by
-  simp only [projectiveLeftVelocity,b.equivFun.apply_symm_apply,dif_pos rfl]
+  rw [projectiveLeftVelocity,b.equivFun.apply_symm_apply,dif_pos (rfl : j = j)]
 
 theorem exists_projectiveLeftChart (b : Module.Basis (Fin h) ℝ V) {l : V} (hl : l≠0) :
     ∃ (j : Fin h) (u : PencilWitnessCoordinates j) (c : ℝ),c≠0 ∧ projectiveLeftChart b j u=c•l := by
