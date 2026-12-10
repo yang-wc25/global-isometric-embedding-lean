@@ -14,7 +14,7 @@ noncomputable section
 open Set Filter Function Metric Manifold IsManifold MeasureTheory Bundle GlobalEmbedding.Offline GlobalEmbedding.Paper
 open scoped BigOperators ContDiff Topology NNReal
 namespace CriticalEmbedding.Convergence
-open Endpoint Installation Correction.Phase1 Correction.IntegerCarriers Smoothing
+open Endpoint Installation Correction.Phase1 Correction.IntegerCarriers Smoothing NewBatch09 CriticalEmbedding.Phase1
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 set_option quotPrecheck false
@@ -100,6 +100,7 @@ theorem selected_grid_phase_witnesses (L : Site) (U V W : Weight) (stage : Fin 3
       Z ⊆ L.obs i ∧
       ∀ k ∈ l.support, ∃ a : Fin U.weight.count, cover.primary a = k ∧
         ∃ y ∈ Z, y ∈ L.obs i ∧ (L.chart i).symm y ∈ (L.chart (cover.source a)).symm '' cover.body a := by
+  classical
   intro K O Z l selected
   obtain ⟨w,hw,_,_,_⟩ := (selectedReturnWordSet_spec selected).2.2.2
   have obs := physicalGrid_closedBall_observed L o b i m ⟨w,hw⟩ atlas
@@ -393,10 +394,12 @@ theorem selectedGaussian_grid_center_source (U₂ U₃ : Fields) (stage : Fin 3)
       ‖fderiv ℝ ((site).phase i k) z‖ ≤ R.phase := by
     have up := (prices k hk z hz).2 1 le_rfl (by omega)
     exact (by simpa only [pow_one,norm_iteratedFDeriv_one] using up : ‖fderiv ℝ ((site).phase i k) z‖ ≤ (price:ℝ)*T₀).trans first
+  have atCenter (k : Key) (hk : k ∈ l.support) : fderiv ℝ ((site).phase i k) center = d k :=
+    (prices k hk center centerIn).1
   have actual := material_selected_center_from_measured_rows site i l center params x kind mass fast j basis u B e rows d
     R.phase 0 cDet R.phase.2 le_rfl detPos
-    (fun k hk ↦ by rw [← (prices k hk center centerIn).1]; exact f₁ k hk center centerIn)
-    (fun k hk ↦ by rw [(prices k hk center centerIn).1,dist_self]) sample
+    (fun k hk ↦ by rw [← atCenter k hk]; exact f₁ k hk center centerIn)
+    (fun k hk ↦ by rw [atCenter k hk,dist_self]) sample
   have bounds := materialCenterReserve_spec base.positive base.small
     (add_nonneg params.eta_pos.le (mul_nonneg (by positivity) params.beta_pos.le) : 0 ≤ params.detLoss) detPos
   have fit := bandFit x kind
@@ -404,7 +407,7 @@ theorem selectedGaussian_grid_center_source (U₂ U₃ : Fields) (stage : Fin 3)
   let ξ := materialSignedReading l (base.amplitude^x) waves d
   have eq := materialGridCenterCarrier_eq site i l x center fast
     (fun k hk ↦ ((smooth k hk O inChart).contDiffAt (op.mem_nhds (inner centerIn))).of_le (by simp))
-  have cov : materialSignedReading l (base.amplitude^x) waves (fun k ↦ fderiv ℝ ((site).phase i k) center) = ξ :=
+  have cov : materialSignedReading l ((site).amplitude^x) waves (fun k ↦ fderiv ℝ ((site).phase i k) center) = ξ :=
     materialSignedReading_congr l _ waves _ _ fun k hk ↦ (prices k hk center centerIn).1
   refine ⟨⟨O,op,inner,frame,strength,e,ξ,(add_le_add actual.2.2.2.1 (le_refl 1)).trans angles,?_,?_,fast,
     fun k hk ↦ smooth k hk O inChart,fun z hz k hk ↦ f₁ k hk z hz,
