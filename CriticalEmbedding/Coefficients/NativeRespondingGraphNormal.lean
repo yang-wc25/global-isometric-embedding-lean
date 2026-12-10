@@ -216,7 +216,8 @@ theorem reserved_height_graph_response (h₇ : 7≤n) (g : Draft.Metric n M) :
   obtain ⟨cb,db,hm⟩ := exists_scaled_vertical_heightMargins h₇ g b₀
     (smooth.of_le (by simp)) embed.injective injd hs
   have margin : Draft.heightMargins (fun x => s • height x) dist cb db := by
-    simpa only [map_smul, height, Function.comp_apply, J, dist] using hm
+    simp only [map_smul, height, Function.comp_apply, J, dist] at hm ⊢
+    exact hm
   refine ⟨b₀,smooth,embed,s,hs,g₀,cb,db,reserve,half,margin,?_⟩
   intro f P buy
   exact original_metric_graph_response g₀ g h₇ height s sm hs hinj
