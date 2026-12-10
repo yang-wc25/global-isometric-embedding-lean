@@ -169,7 +169,7 @@ theorem buy_original_opening_reserve (P V : T → D₂ →ₗ[ℝ] Matrix ι (Fi
       pfloor,pmax,nfloor,nmax,es₁,es₂⟩
   · obtain ⟨ph,_,_,_,_⟩ := atTime (τ p) ⟨ht.1.le,ht.2.le⟩
     obtain ⟨_,_,_,_,_,_,compat,_,_,_,_,_,gram,eq,_⟩ := ph
-    exact simple_at_irrational_ratio _ _ _ compat gram eq (hit.symm ▸ quadraticSurd_irrational q)
+    exact simple_at_irrational_ratio _ _ _ compat gram eq ((congrArg Irrational hit).mpr (quadraticSurd_irrational q))
 
 
 
