@@ -19,6 +19,20 @@ namespace CriticalEmbedding.Endpoint
 open CriticalEmbedding.Phase1 Convergence Convergence.Smoothing Correction.Phase1 Installation
 open CriticalEmbedding.NewBatch09 Installation.NativeAccelerationJets
 
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2200000
+set_option synthInstance.maxHeartbeats 240000
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+@[reducible] private local instance mnpChartFormNorm (n : ℕ) : NormedAddCommGroup (ChartForm (E n)) :=
+  inferInstanceAs (NormedAddCommGroup (E n →L[ℝ] StrongDual ℝ (E n)))
+@[reducible] private local instance mnpChartFormSpace (n : ℕ) : NormedSpace ℝ (ChartForm (E n)) :=
+  inferInstanceAs (NormedSpace ℝ (E n →L[ℝ] StrongDual ℝ (E n)))
+
+private local instance mnpFinMetric (N : ℕ) : MetricSpace (Fin N) :=
+  (MetricSpace.induced (fun i : Fin N => (i.val : ℝ)) (Nat.cast_injective.comp Fin.val_injective) inferInstance).replaceTopology
+    (by ext s; simp [isOpen_discrete])
+
 section IntegratedRows
 variable {X Y Θ : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y] [MeasurableSpace Θ]
@@ -125,51 +139,51 @@ local notation "V" => E k
 local notation "IM" => 𝓘(ℝ,X)
 local notation "Cov" => StrongDual ℝ S
 local notation "Pos" => {s : ℝ // 0 < s}
-variable {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ} {D : NormalMeanChart S k F e σ}
+variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ} {«D» : NormalMeanChart S k F e σ}
 local notation "Fc" => (F ∘ (e.symm : X → M))
 
 /-- The original row is onto on the full symmetric-square stress fiber.
 Consequently its adjoint synthesized on all ordered tangent slot pairs
 is injective, even in rank zero. No quantitative inverse price is
 deduced from this pointwise statement. -/
-theorem NormalMeanChart.entry_injective (D : NormalMeanChart S k F e σ) {z : X} (hz : z ∈ D.domain) :
-    Injective (normalRowEntryMap σ Fc (fun j y ↦ D.frame y (EuclideanSpace.single j 1)) z) := by
-  let col := fun (j : Fin k) (y : X) ↦ D.frame y (EuclideanSpace.single j 1)
+theorem NormalMeanChart.entry_injective («D» : NormalMeanChart S k F e σ) {z : X} (hz : z ∈ «D».domain) :
+    Injective (normalRowEntryMap σ Fc (fun j y ↦ «D».frame y (EuclideanSpace.single j 1)) z) := by
+  let col := fun (j : Fin k) (y : X) ↦ «D».frame y (EuclideanSpace.single j 1)
   intro a b slots
   have forms : normalRowSynthesis σ Fc col z a = normalRowSynthesis σ Fc col z b :=
     bilinearEntries_injective n slots
-  let l := fun u : V ↦ (InnerProductSpace.toDual ℝ V u).comp (D.row z)
+  let l := fun u : V ↦ (InnerProductSpace.toDual ℝ V u).comp («D».row z)
   have raw : l a = l b := by
-    apply D.nativeSlotMap_injective
+    apply «D».nativeSlotMap_injective
     funext j
     let v := nativeSlotBasis n j.1
     let w := nativeSlotBasis n j.2
-    change inner ℝ a (D.row z (D.stress.symm (symmetricSquareProduct X v w))) =
-      inner ℝ b (D.row z (D.stress.symm (symmetricSquareProduct X v w)))
-    rw [← RealizedNormalMean.synthesis_pair D z hz a v w,← RealizedNormalMean.synthesis_pair D z hz b v w]
+    change inner ℝ a («D».row z («D».stress.symm (symmetricSquareProduct X v w))) =
+      inner ℝ b («D».row z («D».stress.symm (symmetricSquareProduct X v w)))
+    rw [← RealizedNormalMean.synthesis_pair «D» z hz a v w,← RealizedNormalMean.synthesis_pair «D» z hz b v w]
     exact congrArg (fun t : X →L[ℝ] X →L[ℝ] ℝ ↦ t v w) forms
   apply (InnerProductSpace.toDual ℝ V).injective
   apply ContinuousLinearMap.ext
   intro u
-  obtain ⟨q,rfl⟩ := D.onto z hz u
+  obtain ⟨q,rfl⟩ := «D».onto z hz u
   exact congrArg (fun c : Cov ↦ c q) raw
 
-variable {Ω : Type*} [MeasurableSpace Ω] {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω}
+variable {Ω : Type*} [MeasurableSpace Ω] {A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Ω}
 
-theorem NormalMeanChart.material_position_eq (D : NormalMeanChart S k F e σ)
-    (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω) (table : MaterialPrimaryTable A)
+theorem NormalMeanChart.material_position_eq («D» : NormalMeanChart S k F e σ)
+    (A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Ω) (table : MaterialPrimaryTable A)
     (T : SymmetricTensorSection (I := IM) (M := M)) (C : ℝ) (a : ℕ) (cut : X → ℝ)
-    (smooth : ContDiffOn ℝ ∞ (D.materialMeanDifference A table T C a) D.domain)
-    (hc : ContDiffOn ℝ ∞ cut D.domain) (outside : ∀ z ∈ D.domain, z ∉ D.support → cut z = 0)
-    {z : X} (hz : z ∈ D.domain) :
-    let N := D.withPrimaryDifference (D.materialMeanDifference A table T C a) cut smooth hc outside
-    N.position z = inImageNormalDisplacement σ Fc (fun j y ↦ D.frame y (EuclideanSpace.single j 1))
+    (smooth : ContDiffOn ℝ ∞ («D».materialMeanDifference A table T C a) «D».domain)
+    (hc : ContDiffOn ℝ ∞ cut «D».domain) (outside : ∀ z ∈ «D».domain, z ∉ «D».support → cut z = 0)
+    {z : X} (hz : z ∈ «D».domain) :
+    let N := «D».withPrimaryDifference («D».materialMeanDifference A table T C a) cut smooth hc outside
+    N.position z = inImageNormalDisplacement σ Fc (fun j y ↦ «D».frame y (EuclideanSpace.single j 1))
       (RealizedNormalMean.signedForm N) z := by
   intro N
   apply RealizedNormalMean.position_eq_inImage N z hz _ (N.entry_injective hz)
   intro q hq
-  change -(cut z * D.materialMeanDifference A table T C a z q) = 0
-  rw [D.materialMeanDifference_kills_kernel A table T C a z hz q hq,mul_zero,neg_zero]
+  change -(cut z * «D».materialMeanDifference A table T C a z q) = 0
+  rw [«D».materialMeanDifference_kills_kernel A table T C a z hz q hq,mul_zero,neg_zero]
 
 namespace MaterialPrimarySource
 
@@ -195,20 +209,20 @@ variable (table : MaterialPrimaryTable A)
 /-- Every menu and every summand can depend on the actual
 observation. Their sums are formed at that observation, before one
 differentiates the resulting physical integrand. -/
-def operatorIntegrand (t : MeanIntensityField A) (a : ℕ) (z : D.domain) (y : X) : Cov :=
+def operatorIntegrand (t : MeanIntensityField A) (a : ℕ) (z : «D».domain) (y : X) : Cov :=
   ∑ i, ∑ l, ∑ j : Fin (a+1), (table.source z i l).nativeTerm t j.val (a-j.val) y
 
-def NativeTermsIntegrable (μ : Measure X) (t : MeanIntensityField A) (a : ℕ) (z : D.domain) : Prop :=
+def NativeTermsIntegrable (μ : Measure X) (t : MeanIntensityField A) (a : ℕ) (z : «D».domain) : Prop :=
   ∀ i l (j : Fin (a+1)), Integrable ((table.source z i l).nativeTerm t j.val (a-j.val)) μ
 
-theorem operatorIntegrable {μ : Measure X} {t : MeanIntensityField A} {a : ℕ} {z : D.domain}
+theorem operatorIntegrable {μ : Measure X} {t : MeanIntensityField A} {a : ℕ} {z : «D».domain}
     (h : table.NativeTermsIntegrable μ t a z) : Integrable (table.operatorIntegrand t a z) μ :=
   integrable_finsetSum _ fun i _ ↦ integrable_finsetSum _ fun l _ ↦ integrable_finsetSum _ fun j _ ↦ h i l j
 
 /-- Only the outer measure is common. The very same conditional law
 and tensor transport of each original patch remain in every native
 summand. -/
-theorem operator_eq_integral {μ : Measure X} (t : MeanIntensityField A) (a : ℕ) (z : D.domain)
+theorem operator_eq_integral {μ : Measure X} (t : MeanIntensityField A) (a : ℕ) (z : «D».domain)
     (native : ∀ i l, (table.source z i l).nativeMeasure = μ)
     (h : table.NativeTermsIntegrable μ t a z) :
     table.operator a t z = ∫ y, table.operatorIntegrand t a z y ∂μ := by
@@ -233,21 +247,21 @@ theorem operator_eq_integral {μ : Measure X} (t : MeanIntensityField A) (a : �
 There is one term for each possible grade of the kernel at the
 already chosen intensity stage of complementary degree. -/
 def diagonalIntegrand (T : SymmetricTensorSection (I := IM) (M := M)) (C : ℝ) (a : ℕ) (y z : X) : Cov :=
-  if hz : z ∈ D.domain then
-    let stages := constructedMeanGrade A (fun x ↦ D.readGlobalMeanTensor T x.1) C table.operator
+  if hz : z ∈ «D».domain then
+    let stages := constructedMeanGrade A (fun x ↦ «D».readGlobalMeanTensor T x.1) C table.operator
     ∑ q : Fin (a+1), table.operatorIntegrand (stages (a-q.val)).2 q.val ⟨z,hz⟩ y
   else 0
 
 def DiagonalIntegrable (μ : Measure X) (T : SymmetricTensorSection (I := IM) (M := M)) (C : ℝ) (a : ℕ) : Prop :=
-  let stages := constructedMeanGrade A (fun x ↦ D.readGlobalMeanTensor T x.1) C table.operator
+  let stages := constructedMeanGrade A (fun x ↦ «D».readGlobalMeanTensor T x.1) C table.operator
   ∀ z (q : Fin (a+1)), table.NativeTermsIntegrable μ (stages (a-q.val)).2 q.val z
 
 /-- Integration of the diagonal uses the actual finite material table,
 including all lower recursive intensity fields. -/
 theorem diagonal_integral (μ : Measure X) (T : SymmetricTensorSection (I := IM) (M := M))
     (C : ℝ) (a : ℕ) (native : ∀ z i l, (table.source z i l).nativeMeasure = μ)
-    (h : table.DiagonalIntegrable μ T C a) (z : X) (hz : z ∈ D.domain) :
-    let stages := constructedMeanGrade A (fun x ↦ D.readGlobalMeanTensor T x.1) C table.operator
+    (h : table.DiagonalIntegrable μ T C a) (z : X) (hz : z ∈ «D».domain) :
+    let stages := constructedMeanGrade A (fun x ↦ «D».readGlobalMeanTensor T x.1) C table.operator
     (∫ y, table.diagonalIntegrand T C a y z ∂μ) =
       ∑ q : Fin (a+1), table.operator q.val (stages (a-q.val)).2 ⟨z,hz⟩ := by
   intro stages
@@ -261,26 +275,26 @@ end MaterialPrimaryTable
 
 /-- The original tensor is subtracted only in degree zero. It is not
 silently placed inside a spatial integral of possibly infinite mass. -/
-def NormalMeanChart.gradeTarget (D : NormalMeanChart S k F e σ)
+def NormalMeanChart.gradeTarget («D» : NormalMeanChart S k F e σ)
     (T : SymmetricTensorSection (I := IM) (M := M)) (a : ℕ) (z : X) : Cov :=
-  if a=0 then D.readGlobalMeanTensor T z else 0
+  if a=0 then «D».readGlobalMeanTensor T z else 0
 
 namespace MaterialPrimaryTable
 variable (table : MaterialPrimaryTable A)
 
 theorem difference_eq_nativeIntegral (μ : Measure X) (T : SymmetricTensorSection (I := IM) (M := M))
     (C : ℝ) (a : ℕ) (native : ∀ z i l, (table.source z i l).nativeMeasure = μ)
-    (h : table.DiagonalIntegrable μ T C a) (z : X) (hz : z ∈ D.domain) :
-    D.materialMeanDifference A table T C a z = (∫ y, table.diagonalIntegrand T C a y z ∂μ) - D.gradeTarget T a z := by
-  let x : D.domain := ⟨z,hz⟩
-  let stages := constructedMeanGrade A (fun w ↦ D.readGlobalMeanTensor T w.1) C table.operator
+    (h : table.DiagonalIntegrable μ T C a) (z : X) (hz : z ∈ «D».domain) :
+    «D».materialMeanDifference A table T C a z = (∫ y, table.diagonalIntegrand T C a y z ∂μ) - «D».gradeTarget T a z := by
+  let x : «D».domain := ⟨z,hz⟩
+  let stages := constructedMeanGrade A (fun w ↦ «D».readGlobalMeanTensor T w.1) C table.operator
   rw [table.diagonal_integral μ T C a native h z hz]
-  have cancellations := D.materialMeanDifference_coefficients A table T C x
+  have cancellations := «D».materialMeanDifference_coefficients A table T C x
   cases a with
   | zero =>
     simp only [Fin.sum_univ_one,Fin.val_zero,Nat.sub_zero,NormalMeanChart.gradeTarget,if_true]
     have eq := cancellations.1
-    change table.operator 0 (stages 0).2 x - D.materialMeanDifference A table T C 0 z = D.readGlobalMeanTensor T z at eq
+    change table.operator 0 (stages 0).2 x - «D».materialMeanDifference A table T C 0 z = «D».readGlobalMeanTensor T z at eq
     exact eq_sub_of_add_eq (by rw [← eq]; abel)
   | succ b =>
     rw [Fin.sum_univ_succ]
@@ -295,22 +309,22 @@ the price. There is no price hypothesis on the integral itself. -/
 theorem difference_native_budget (μ : Measure X) (T : SymmetricTensorSection (I := IM) (M := M))
     (C : ℝ) (a N : ℕ) (v : Pos) (native : ∀ z i l, (table.source z i l).nativeMeasure = μ)
     (h : table.DiagonalIntegrable μ T C a)
-    (rows : MaterialIntegralRows N v D.domain μ (table.diagonalIntegrand T C a))
-    (smooth : ContDiffOn ℝ ∞ (D.materialMeanDifference A table T C a) D.domain)
-    (target : ContDiffOn ℝ N (D.gradeTarget T a) D.domain) {targetFee : ℝ}
-    (price : WeightedJetBound N v D.domain (D.gradeTarget T a) targetFee) :
-    WeightedJetBound N v D.domain (D.materialMeanDifference A table T C a) (rows.price+targetFee) := by
-  let w := D.materialMeanDifference A table T C a
+    (rows : MaterialIntegralRows N v «D».domain μ (table.diagonalIntegrand T C a))
+    (smooth : ContDiffOn ℝ ∞ («D».materialMeanDifference A table T C a) «D».domain)
+    (target : ContDiffOn ℝ N («D».gradeTarget T a) «D».domain) {targetFee : ℝ}
+    (price : WeightedJetBound N v «D».domain («D».gradeTarget T a) targetFee) :
+    WeightedJetBound N v «D».domain («D».materialMeanDifference A table T C a) (rows.price+targetFee) := by
+  let w := «D».materialMeanDifference A table T C a
   let mean := fun z ↦ ∫ y, table.diagonalIntegrand T C a y z ∂μ
-  let goal := D.gradeTarget T a
-  have equal (x : X) (hx : x ∈ D.domain) : w =ᶠ[𝓝 x] (fun z ↦ mean z-goal z) :=
-    (D.openDomain.mem_nhds hx).mono fun z hz ↦ table.difference_eq_nativeIntegral μ T C a native h z hz
-  have add (x : X) (hx : x ∈ D.domain) : mean =ᶠ[𝓝 x] (fun z ↦ w z+goal z) := by
+  let goal := «D».gradeTarget T a
+  have equal (x : X) (hx : x ∈ «D».domain) : w =ᶠ[𝓝 x] (fun z ↦ mean z-goal z) :=
+    («D».openDomain.mem_nhds hx).mono fun z hz ↦ table.difference_eq_nativeIntegral μ T C a native h z hz
+  have add (x : X) (hx : x ∈ «D».domain) : mean =ᶠ[𝓝 x] (fun z ↦ w z+goal z) := by
     filter_upwards [equal x hx] with z hz
     rw [hz,sub_add_cancel]
   refine ⟨add_nonneg rows.price_nonnegative price.1,?_⟩
   intro j hj z hz
-  have og := D.openDomain.mem_nhds hz
+  have og := «D».openDomain.mem_nhds hz
   have hj' : (j:ℕ∞ω) ≤ N := by exact_mod_cast hj
   have reg : ContDiffAt ℝ j mean z :=
     ((((smooth.of_le (by simp)).add target).contDiffAt og).of_le hj').congr_of_eventuallyEq (add z hz)
@@ -325,12 +339,12 @@ for the original comparison tensor is charged in those degrees. -/
 theorem difference_positive_budget (μ : Measure X) (T : SymmetricTensorSection (I := IM) (M := M))
     (C : ℝ) (a N : ℕ) (v : Pos) (native : ∀ z i l, (table.source z i l).nativeMeasure = μ)
     (h : table.DiagonalIntegrable μ T C (a+1))
-    (rows : MaterialIntegralRows N v D.domain μ (table.diagonalIntegrand T C (a+1)))
-    (smooth : ContDiffOn ℝ ∞ (D.materialMeanDifference A table T C (a+1)) D.domain) :
-    WeightedJetBound N v D.domain (D.materialMeanDifference A table T C (a+1)) rows.price := by
-  have zero : D.gradeTarget T (a+1) = fun _ ↦ 0 := by funext z; simp [NormalMeanChart.gradeTarget]
-  have reg : ContDiffOn ℝ N (D.gradeTarget T (a+1)) D.domain := by rw [zero]; exact contDiffOn_const
-  have fee : WeightedJetBound N v D.domain (D.gradeTarget T (a+1)) 0 := by
+    (rows : MaterialIntegralRows N v «D».domain μ (table.diagonalIntegrand T C (a+1)))
+    (smooth : ContDiffOn ℝ ∞ («D».materialMeanDifference A table T C (a+1)) «D».domain) :
+    WeightedJetBound N v «D».domain («D».materialMeanDifference A table T C (a+1)) rows.price := by
+  have zero : «D».gradeTarget T (a+1) = fun _ ↦ 0 := by funext z; simp [NormalMeanChart.gradeTarget]
+  have reg : ContDiffOn ℝ N («D».gradeTarget T (a+1)) «D».domain := by rw [zero]; exact contDiffOn_const
+  have fee : WeightedJetBound N v «D».domain («D».gradeTarget T (a+1)) 0 := by
     rw [zero]
     refine ⟨le_rfl,?_⟩
     intro j hj x hx
@@ -347,26 +361,26 @@ frame retain their separate actual costs. For J=grade+2, every raw
 integral and mask is required through grade+3. -/
 def materialNormalSourcePrices (table : MaterialPrimaryTable A) (μ : Measure X)
     (T : SymmetricTensorSection (I := IM) (M := M)) (C : ℝ) (a J : ℕ) (v : Pos) (cut : X → ℝ)
-    (hw : ContDiffOn ℝ ∞ (D.materialMeanDifference A table T C a) D.domain)
-    (hc : ContDiffOn ℝ ∞ cut D.domain) (outside : ∀ z ∈ D.domain, z ∉ D.support → cut z = 0)
+    (hw : ContDiffOn ℝ ∞ («D».materialMeanDifference A table T C a) «D».domain)
+    (hc : ContDiffOn ℝ ∞ cut «D».domain) (outside : ∀ z ∈ «D».domain, z ∉ «D».support → cut z = 0)
     (native : ∀ z i l, (table.source z i l).nativeMeasure = μ)
     (h : table.DiagonalIntegrable μ T C a)
-    (data : MaterialIntegralRows (J+1) v D.domain μ (table.diagonalIntegrand T C a))
-    (targetReg : ContDiffOn ℝ (J+1) (D.gradeTarget T a) D.domain)
+    (data : MaterialIntegralRows (J+1) v «D».domain μ (table.diagonalIntegrand T C a))
+    (targetReg : ContDiffOn ℝ (J+1) («D».gradeTarget T a) «D».domain)
     (targetFee cutFee upper lower frameFee : ℝ) (rowFee : Fin k → ℝ)
-    (target : WeightedJetBound (J+1) v D.domain (D.gradeTarget T a) targetFee)
-    (mask : WeightedJetBound (J+1) v D.domain cut cutFee)
+    (target : WeightedJetBound (J+1) v «D».domain («D».gradeTarget T a) targetFee)
+    (mask : WeightedJetBound (J+1) v «D».domain cut cutFee)
     (positive : 0 < lower)
     (shape : ∀ i : Fin k, ContDiffOn ℝ ∞ (normalizedNormalShapeRow σ Fc
-      (fun x ↦ D.frame x (EuclideanSpace.single i 1))) D.domain)
-    (guard : ∀ z ∈ D.domain, normalRowEntryMap σ Fc
-      (fun i x ↦ D.frame x (EuclideanSpace.single i 1)) z ∈ FirstJetClass.firstJets upper lower)
-    (geometry : ∀ i : Fin k, WeightedJetBound (J+1) v D.domain (normalizedNormalShapeRow σ Fc
-      (fun x ↦ D.frame x (EuclideanSpace.single i 1))) (rowFee i))
-    (columns : JetBudget (J+1) v D.domain D.domain D.frame frameFee) :
+      (fun x ↦ «D».frame x (EuclideanSpace.single i 1))) «D».domain)
+    (guard : ∀ z ∈ «D».domain, normalRowEntryMap σ Fc
+      (fun i x ↦ «D».frame x (EuclideanSpace.single i 1)) z ∈ FirstJetClass.firstJets upper lower)
+    (geometry : ∀ i : Fin k, WeightedJetBound (J+1) v «D».domain (normalizedNormalShapeRow σ Fc
+      (fun x ↦ «D».frame x (EuclideanSpace.single i 1))) (rowFee i))
+    (columns : JetBudget (J+1) v «D».domain «D».domain «D».frame frameFee) :
     RealizedNormalMean.SourcePrices
-      (D.withPrimaryDifference (D.materialMeanDifference A table T C a) cut hw hc outside) J v :=
-  normalMeanSourcePrices_of_primaryDifference D _ cut hw hc outside upper lower cutFee
+      («D».withPrimaryDifference («D».materialMeanDifference A table T C a) cut hw hc outside) J v :=
+  normalMeanSourcePrices_of_primaryDifference «D» _ cut hw hc outside upper lower cutFee
     (data.price+targetFee) frameFee rowFee positive shape guard geometry mask
     (table.difference_native_budget μ T C a (J+1) v native h data hw targetReg target) columns
 
@@ -408,15 +422,15 @@ private theorem observed_gaussian_slice_le (f : X × X → B) (smooth : ContDiff
 The vector directions may be arbitrary fixed covectors; the scalar
 coefficients may already include all derivatives of transported
 densities, center shifts, and chirps. -/
-def finiteGaussianNormalIntegrand {ι : Type*} [Fintype ι] (dir : ι → ℝ →L[ℝ] B)
-    (A Q : ι → X × X → ℝ) (z : X × X) : B :=
+def finiteGaussianNormalIntegrand {«ι» : Type*} [Fintype «ι»] (dir : «ι» → ℝ →L[ℝ] B)
+    (A Q : «ι» → X × X → ℝ) (z : X × X) : B :=
   ∑ i, dir i (A i z * Real.exp (-(Q i z)))
 
 /-- Prepay the original Lebesgue integral over the unbounded native
 offset. The fee precedes any particular radius v≤1 or observing
 point. No angular quadrature or compact offset cutoff is used. -/
-theorem exists_finiteGaussian_normal_rows {ι : Type*} [Fintype ι] (dir : ι → ℝ →L[ℝ] B)
-    (A Q : ι → X × X → ℝ) (amp : ∀ i, Function.HasTemperateGrowth (A i))
+theorem exists_finiteGaussian_normal_rows {«ι» : Type*} [Fintype «ι»] (dir : «ι» → ℝ →L[ℝ] B)
+    (A Q : «ι» → X × X → ℝ) (amp : ∀ i, Function.HasTemperateGrowth (A i))
     (quad : ∀ i, Function.HasTemperateGrowth (Q i)) {λ₀ : ℝ} (hλ : 0 < λ₀)
     (K : Set X) (hK : IsCompact K) (floor : ∀ i, ∀ z ∈ K, ∀ y, λ₀*‖y‖^2 ≤ Q i (z,y))
     (J : ℕ) :
@@ -427,7 +441,7 @@ theorem exists_finiteGaussian_normal_rows {ι : Type*} [Fintype ι] (dir : ι �
   classical
   let φ := fun i (s : X × X) ↦ A i s * Real.exp (-(Q i s))
   let H := finiteGaussianNormalIntegrand dir A Q
-  have reg (i : ι) : ContDiff ℝ ∞ (φ i) := (amp i).1.mul (quad i).1.neg.exp
+  have reg (i : «ι») : ContDiff ℝ ∞ (φ i) := (amp i).1.mul (quad i).1.neg.exp
   have sH : ContDiff ℝ ∞ H := ContDiff.sum fun i _ ↦ (dir i).contDiff.comp (reg i)
   choose c positive paid using fun i ↦
     GaussianPrimary.gaussian_mixed_moment (A i) (Q i) (amp i) (quad i) K hK hλ (floor i) J 0
