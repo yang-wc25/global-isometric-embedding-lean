@@ -34,7 +34,7 @@ private theorem simple_at_irrational_ratio (U A Z : Matrix ι (Fin 2) ℂ)
     have equal := (congrArg (fun v => spectralRatio v (gramDet Z)) (cross.trans zero)).trans
       (spectralRatio_zero (gramDet_pos_of_posDef Z pd))
     exact not_irrational_one (equal ▸ irr)
-  let b := fun ν : Fin 2 => Pi.single ν (1:ℝ)
+  let b : Fin 2 → D₂ := fun ν => Pi.single ν (1:ℝ)
   let M := fun S : Matrix ι (Fin 2) ℂ => Fintype.linearCombination ℝ ![S.map Complex.re,S.map Complex.im]
   have hM (S : Matrix ι (Fin 2) ℂ) : physicalRightColumns (M S) b=S := by
     unfold physicalRightColumns
@@ -92,6 +92,7 @@ theorem OriginalOpeningReserve.to_spectrum {P V : T → D₂ →ₗ[ℝ] Matrix 
   exact ⟨p,t,c,d,root,H,hp,pb,hL.trans Lt,tR.trans Rb,geom,pc,smr,small,compat,smH,sym,interpolates,
     im,gram,eq,plus,minus,ps.trans ds,hit,irr⟩
 
+set_option maxHeartbeats 900000 in
 /-- A geometric restriction valid on the ordinary germ holds throughout
 the entire selected closed interval at the same positive opening. -/
 theorem buy_original_opening_reserve (P V : T → D₂ →ₗ[ℝ] Matrix ι (Fin 2) ℝ) (b : Fin 2 → D₂)
@@ -105,7 +106,7 @@ theorem buy_original_opening_reserve (P V : T → D₂ →ₗ[ℝ] Matrix ι (Fi
     (central : ∀ᶠ t in 𝓝 (0:ℝ),physicalRightColumns (P (0,t)) b=X*realPairColumns a (c₀+t • c₁) ∧
       physicalRightColumns (V (0,t)) b=F*realPairColumns a (c₀+t • c₁)) :
     OriginalOpeningReserve P V b good δ := by
-  obtain ⟨ε,hε,window⟩ := Metric.mem_nhds_iff.mp geometry
+  obtain ⟨ε,hε,window⟩ := Metric.eventually_nhds_iff.mp geometry
   let bound := min ε δ
   have hbound : 0<bound := lt_min hε hδ
   obtain ⟨q,l,t₀,r,μ,hl,hlt,htr,hr,hμ,hP,hV,matchRows,hzero,hbase,him,hfloor,hcenter⟩ :=
@@ -159,8 +160,8 @@ theorem buy_original_opening_reserve (P V : T → D₂ →ₗ[ℝ] Matrix ι (Fi
   · intro s hs
     have hsPos : 0<s := (hl.trans hlL).trans_le hs.1
     have hsBound : s<bound := hs.2.trans_lt (hRr.trans hr)
-    have near : (p,s)∈Metric.ball ((0,0):T) ε := by
-      simpa [Metric.mem_ball,Prod.dist_eq,Real.dist_eq,abs_of_pos hp,abs_of_pos hsPos] using
+    have near : dist (p,s) ((0,0):T) < ε := by
+      simpa [Prod.dist_eq,Real.dist_eq,abs_of_pos hp,abs_of_pos hsPos] using
         max_lt (pb.trans_le (min_le_left _ _)) (hsBound.trans_le (min_le_left _ _))
     obtain ⟨physical,pfloor,pmax,nfloor,nmax⟩ := on s hs
     obtain ⟨ds,sρ,sr,small,sU,sV,compat,sH,sym,interpolates,im,ind,gram,eq,_,_,_,es₁,es₂,_⟩ := physical
@@ -179,8 +180,25 @@ theorem crossing_coefficient_gain (a c₀ c₁ : κ → ℝ) (ind : LinearIndepe
     ∃ radius gain : ℝ,0<radius ∧ 0<gain ∧ ∀ t : ℝ,|t|≤radius →
       ∀ s : Fin 2 → ℝ,‖s‖=1 → gain≤‖∑ i,s i • ![a,c₀+t • c₁] i‖ := by
   let pair : Fin 2 → κ → ℝ := ![a,c₀]
-  obtain ⟨k,pk,low⟩ := compact_synthesis_floor ({(0:ℝ)} : Set ℝ) isCompact_singleton
-    (fun _ : ℝ => pair) (fun _ => continuousOn_const) (fun _ _ => ind)
+  let sphere := Metric.sphere (0 : D₂) 1
+  let value (v : D₂) := ‖∑ i,v i • pair i‖
+  have compact : IsCompact sphere := isCompact_sphere _ _
+  have cont : Continuous value :=
+    (continuous_finsetSum _ fun i _ =>
+      (show Continuous (fun v : D₂ => v i) from continuous_apply i).smul
+        (show Continuous (fun _ : D₂ => pair i) from continuous_const)).norm
+  have positive (v : D₂) (hv : v∈sphere) : 0<value v := by
+    apply norm_pos_iff.mpr
+    intro hz
+    have eq : v=0 := funext ((Fintype.linearIndependent_iff.mp ind) v hz)
+    have unit : ‖v‖=1 := by simpa only [sphere,Metric.mem_sphere,dist_zero_right] using hv
+    rw [eq,norm_zero] at unit
+    exact zero_ne_one unit
+  obtain ⟨k,pk,low⟩ : ∃ k : ℝ,0<k ∧ ∀ v∈sphere,k≤value v := by
+    by_cases live : sphere.Nonempty
+    · obtain ⟨v,hv,hmin⟩ := compact.exists_isMinOn live cont.continuousOn
+      exact ⟨value v,positive v hv,fun _ hw => hmin hw⟩
+    · exact ⟨1,zero_lt_one,fun v hv => (live ⟨v,hv⟩).elim⟩
   let cap := ‖c₁‖+1
   have pos : 0<cap := add_pos_of_nonneg_of_pos (norm_nonneg c₁) zero_lt_one
   let r := (k/2)/cap
@@ -188,7 +206,8 @@ theorem crossing_coefficient_gain (a c₀ c₁ : κ → ℝ) (ind : LinearIndepe
   refine ⟨r,k/2,pr,half_pos pk,?_⟩
   intro t ht v hv
   have initial : k≤‖v 0 • a+v 1 • c₀‖ := by
-    simpa [pair,Fin.sum_univ_two] using low 0 (by simp) v hv
+    have mem : v∈sphere := by simpa only [sphere,Metric.mem_sphere,dist_zero_right] using hv
+    simpa [value,pair,Fin.sum_univ_two] using low v mem
   have scalar : ‖v 1‖≤1 := (pi_norm_le_iff_of_nonneg zero_le_one).mp hv.le 1
   have budget : |t| * cap≤k/2 := (le_div_iff₀ pos).mp ht
   have error : ‖v 1 • (t • c₁)‖≤k/2 := calc
