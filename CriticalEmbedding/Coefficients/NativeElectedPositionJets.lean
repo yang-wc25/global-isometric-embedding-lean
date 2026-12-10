@@ -159,7 +159,7 @@ private theorem position_chart_reading_smooth (hf : ∀ i,ContMDiff IM 𝓘(ℝ,
 
 theorem elected_chart_position_jets (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (J : ℕ)
     (a : «ι») (U : Set Model) (hU : IsOpen U) (inside : tsupport (atlas.cutoff a)⊆U)
-    (target : U⊆(atlas.chart a).target) (initial : EventAt a → ℝ) (nn : ∀ j,0≤initial j)
+    (target : U⊆(atlas.chart a).target) (initial : EventAt a → ℝ) (nn : ∀ j,0 ≤ initial j)
     (hist : HistoryPrices) : ∃ price>(0:ℝ), JetPrice a J U initial hist price := by
   have phase (j) : ContDiffOn ℝ ∞ (materialPhase (atTable a zeroTime) (base a) j) U :=
     position_chart_reading_smooth («D» := «D») (seed := seed) (spray := spray) (q := q) (atlas := atlas) hf a (baseRow (atTable a zeroTime) (base a) j) U target
@@ -186,7 +186,7 @@ of the chart center, rotation time and terminal width. -/
 theorem elected_atlas_position_jets (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (J : ℕ)
     (U : «ι» → Set Model) (opened : ∀ a,IsOpen (U a)) (inside : ∀ a,tsupport (atlas.cutoff a)⊆U a)
     (target : ∀ a,U a⊆(atlas.chart a).target) (initial : ∀ a,EventAt a → ℝ)
-    (nn : ∀ a j,0≤initial a j) (hist : «ι» → HistoryPrices) :
+    (nn : ∀ a j,0 ≤ initial a j) (hist : «ι» → HistoryPrices) :
     ∃ price≥(0:ℝ),∀ a,JetPrice a J (U a) (initial a) (hist a) price := by
   classical
   choose bound positive buy using fun a => elected_chart_position_jets («D»:=«D») (seed:=seed) (atlas:=atlas)
