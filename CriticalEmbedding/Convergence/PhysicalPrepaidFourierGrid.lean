@@ -84,8 +84,9 @@ theorem mixedComponentData_setSeed {N : ℕ} (W : Fin N → Word) (seed : Fin N 
     let original := mixedComponentData W j chart depth m μ h C K T δ meanValue meanError
     let unit := mixedComponentData (fun a ↦ {(W a) with seed := 1}) j chart depth m μ h C K T δ meanValue meanError
     let after := mixedComponentData (fun a ↦ {(W a) with seed := seed a}) j chart depth m μ h C K T δ meanValue meanError
-    after = {original with packetValue := fun b z a ↦ seed a*unit.packetValue b z a,
-      packetError := fun b z k a ↦ seed a*unit.packetError b z k a} := by
+    after = { original with
+      packetValue := fun b z a ↦ seed a*unit.packetValue b z a
+      packetError := fun b z k a ↦ seed a*unit.packetError b z k a } := by
   classical
   intro original unit after
   have up (a : Fin N) := (W a).setSeed_fees (seed a) depth μ h C K
@@ -152,13 +153,14 @@ local notation "Qₚ" => mixedChartSelection (Lₚ).demand U V Z (Lₚ).phase (L
 local notation "Kₚ" => mixedChartLift Lₚ U V Z i
 
 theorem prepaid_component_symbols :
-    data.wavelength = baseData.wavelength ∧ data.carrier = baseData.carrier ∧
-    data.principal = baseData.principal ∧ data.meanValue = baseData.meanValue ∧ data.meanError = baseData.meanError :=
+    (data).wavelength = (baseData).wavelength ∧ (data).carrier = (baseData).carrier ∧
+    (data).principal = (baseData).principal ∧ (data).meanValue = (baseData).meanValue ∧ (data).meanError = (baseData).meanError :=
   ⟨rfl,rfl,rfl,rfl,rfl⟩
 
 theorem prepaid_component_fees :
-    data = {baseData with packetValue := fun b z a ↦ budget*unitData.packetValue b z a,
-      packetError := fun b z k a ↦ budget*unitData.packetError b z k a} :=
+    data = { baseData with
+      packetValue := fun b z a ↦ budget*(unitData).packetValue b z a
+      packetError := fun b z k a ↦ budget*(unitData).packetError b z k a } :=
   mixedComponentData_setSeed old (fun _ ↦ budget)
     (fun _ ↦ ForcingSeedRate.value_nonneg _ (Lₚ).positive.le (Real.rpow_nonneg (Lₚ).positive.le _) _ _)
     j (Lₚ).chart d m (Lₚ).slope (Lₚ).amplitude C K T δ value error
@@ -167,12 +169,12 @@ theorem prepaid_component_fees :
 vanishes in the entire observation chart, including off the cut bodies. -/
 theorem prepaid_principal_remainder (b : «ι») (u v : X) :
     EqOn (fun z ↦ (Qₚ).observed b ((Lₚ).chart b) z u v-(Kₚ).formalMean b ((Lₚ).chart b) u v z-
-      ∑ a, (data.carrier b a z*data.principal b a u v z).re) 0 ((Lₚ).chart b).target :=
+      ∑ a, ((data).carrier b a z*(data).principal b a u v z).re) 0 ((Lₚ).chart b).target :=
   G.principal_remainder site phase wave U V Z i j d m C K T δ value error b u v
 
 theorem prepaid_principal_derivatives (b : «ι») (z u v : X) (hz : z ∈ ((Lₚ).chart b).target) (k : ℕ) :
     let r := fun y ↦ (Qₚ).observed b ((Lₚ).chart b) y u v-(Kₚ).formalMean b ((Lₚ).chart b) u v y-
-      ∑ a, (data.carrier b a y*data.principal b a u v y).re
+      ∑ a, ((data).carrier b a y*(data).principal b a u v y).re
     iteratedFDeriv ℝ k r z = 0 ∧ iteratedFDerivWithin ℝ k r ((Lₚ).chart b).target z = 0 :=
   G.principal_remainder_derivatives site phase wave U V Z i j d m C K T δ value error b z u v hz k
 
@@ -188,7 +190,7 @@ theorem prepaidGrid_meanReady {α : Type*} (hδ : 0 ≤ δ) (I : Finset α) (mea
     (movement : ∀ b, ∀ z ∈ (Lₚ).obs b,
       meanObservationPrice ((finiteNormalMean I means).field ∘ (((Lₚ).chart b).symm : X → M)) z m δ ≤ value b z)
     (remaining : G.RemainingMeanErrors site phase wave U V Z i j d m C K T δ value error (Lₚ).slope I means) :
-    data.MeanReady (Lₚ).chart (Lₚ).obs (Qₚ).tensor (Lₚ).G (Lₚ).slope δ m (finiteNormalMean I means) :=
+    (data).MeanReady (Lₚ).chart (Lₚ).obs (Qₚ).tensor (Lₚ).G (Lₚ).slope δ m (finiteNormalMean I means) :=
   G.meanReady_of_remaining_errors site phase wave U V Z i j d m C K T δ value error hδ I means movement remaining
 
 end MixedFourierCells
