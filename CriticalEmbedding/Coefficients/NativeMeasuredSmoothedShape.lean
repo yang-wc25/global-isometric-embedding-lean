@@ -3972,7 +3972,7 @@ theorem AffineMeasuredShapeChart.normalized_weighted_row
       let fn := fun z => (s:ℝ)⁻¹ • G z-offset
       ContDiffOn ℝ ∞ G Ω → (∀ z∈Ω,Injective (fderiv ℝ fn z)) →
       (∀ z∈B,∀ t:Model,a*‖t‖≤‖fderiv ℝ fn z t‖) → WeightedJetBound I v B (fderiv ℝ fn) P →
-      ∀ H:ℝ,0≤H → (∀ k≤I,∀ z∈B,(v:ℝ)^k*(|μ⁻¹|*‖iteratedFDeriv ℝ (k+2) fn z‖)≤H) →
+      ∀ H:ℝ,0≤H → (∀ k≤I,∀ z∈B,(v:ℝ)^k*(|μ⁻¹| * ‖iteratedFDeriv ℝ (k+2) fn z‖)≤H) →
       ∀ y∈B,B⊆Metric.closedBall y (v:ℝ) → ∀ (actual : Model→ObsOut→L[ℝ] Target)
         (U : ℝ), ‖actual y‖≤U →
       ∀ (N : NormalMeanChart Fibre qFrame F e ((s:ℝ)*μ)),
@@ -4550,7 +4550,7 @@ theorem reached_affine_normal_row_price (d₁ : ℕ) (L α₀ : ℝ) (hα : 0<α
       let old := originalModel₀ terminalWidth i a (centers i) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
       _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
-      let H := |αt⁻¹|*P
+      let H := |αt⁻¹| * P
       let R := ∑ k:Fin qFrame, ‖materialRowInsertion tensor k‖*
         (2^m₁*(((qFrame:ℝ)*2)*Cproj)*H)
       WeightedJetBound d₁ v S N.row ((1+((d₁:ℝ)+1)*((tol+‖fast‖+R)*K))*R) := by
@@ -4700,7 +4700,7 @@ theorem reached_affine_normal_row_at_source_order (d₁ : ℕ) (L α₀ : ℝ) (
       N.row y=field y → fderiv ℝ N.row y=fderiv ℝ field y →
       ∀ (metric:Fibre≃L[ℝ]StrongDual ℝ Fibre) (K:ℝ),FullMetricRowJetPrice metric d₁ K (field y) →
       ∀ M₁:ℝ,‖fderiv ℝ field y‖≤M₁ →
-      let H := |αt⁻¹|*P
+      let H := |αt⁻¹| * P
       let R := ∑ k:Fin qFrame, ‖materialRowInsertion tensor k‖*
         (2^m₁*(((qFrame:ℝ)*2)*Cproj)*H)
       WeightedJetBound d₁ v S N.row ((1+((d₁:ℝ)+1)*((M₁+R)*K))*R) := by
@@ -4795,7 +4795,7 @@ theorem reached_affine_normal_row_on_observation (d₁ : ℕ) (L α₀ : ℝ) (h
       N.row y=field y → fderiv ℝ N.row y=fderiv ℝ field y →
       ∀ (metric:Fibre≃L[ℝ]StrongDual ℝ Fibre) (K:ℝ),FullMetricRowJetPrice metric d₁ K (field y) →
       ∀ M₁:ℝ,‖fderiv ℝ field y‖≤M₁ →
-      let H := |αt⁻¹|*P
+      let H := |αt⁻¹| * P
       let R := ∑ k:Fin qFrame, ‖materialRowInsertion tensor k‖*
         (2^m₁*(((qFrame:ℝ)*2)*Cproj)*H)
       WeightedJetBound d₁ v S N.row ((1+((d₁:ℝ)+1)*((M₁+R)*K))*R) := by
@@ -4891,7 +4891,7 @@ theorem reached_affine_row_on_sampled_band (flight : Bool := true) (basis₀ : B
   intro stage K tol η b eta hb
   let rowPrice := fun (j:ℕ) (p:ℝ) =>
       let V := ∑ i:Fin qFrame,‖materialRowInsertion tensor i‖*
-        (2^(max 1 j)*(((qFrame:ℝ)*2)*p)*(|αt⁻¹|*max L 1))
+        (2^(max 1 j)*(((qFrame:ℝ)*2)*p)*(|αt⁻¹| * max L 1))
       (1+((j:ℝ)+1)*((tol+Kfast+V)*K))*V
   let kernel := fixedSmoothingKernel (volume:Measure Model) 1 zero_lt_one 511
   let M₁ := rowPrice 1 C₁*kernelGainConstant volume kernel J+
@@ -5700,7 +5700,7 @@ theorem reached_unscaled_affine_frame_price (basis₀ : Basis (Fin n) ℝ Model)
   obtain ⟨Cf,cf,buyFrame⟩ := exists_weighted_frozen_affine_frame_price n (criticalDim n) qFrame 1 α₀ P hα hP
   refine ⟨Kfast,kp,?_⟩
   intro K tol
-  let H := |αt⁻¹|*P
+  let H := |αt⁻¹| * P
   let U₀ := (qFrame:ℝ)*2
   let R := ∑ k:Fin qFrame,‖materialRowInsertion tensor k‖*(2^1*(U₀*Cr)*H)
   let Λ := 1+|(tol+Kfast+R)*K|
@@ -5733,7 +5733,7 @@ theorem reached_unscaled_affine_frame_price (basis₀ : Basis (Fin n) ℝ Model)
   have slopes : WeightedJetBound 1 one O (fderiv ℝ f₁) P :=
     ⟨hP,fun k hk z hz=>by simpa only [one,one_pow,one_mul] using lowJets k (by omega) z hz⟩
   have curves (k:ℕ) (hk:k≤1) (z:Model) (hz:z∈O) :
-      (one:ℝ)^k*(|αt⁻¹|*‖iteratedFDeriv ℝ (k+2) f₁ z‖)≤H := by
+      (one:ℝ)^k*(|αt⁻¹| * ‖iteratedFDeriv ℝ (k+2) f₁ z‖)≤H := by
     have h := mul_le_mul_of_nonneg_left (lowJets (k+1) (by omega) z hz) (abs_nonneg αt⁻¹)
     simpa only [one,one_pow,one_mul,norm_iteratedFDeriv_fderiv] using h
   let baseAt := (base y).comp (strength₁ y)
@@ -6423,7 +6423,7 @@ theorem reached_normal_row_with_original_fast_price (basis₀ : Basis (Fin n) �
       let old := originalModel₀ terminalWidth i a (centers i) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
       _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
-      let H := |αt⁻¹|*P
+      let H := |αt⁻¹| * P
       let R := ∑ k:Fin qFrame, ‖materialRowInsertion tensor k‖*
         (2^m₁*(((qFrame:ℝ)*2)*Cproj)*H)
       WeightedJetBound d₁ v S N.row ((1+((d₁:ℝ)+1)*((tol+Kfast+R)*K))*R) := by
@@ -6511,7 +6511,7 @@ theorem reached_normal_row_first_jet_from_state (basis₀ : Basis (Fin n) ℝ Mo
       let old := originalModel₀ terminalWidth i a (centers i) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
       _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
-      let H := |αt⁻¹|*P
+      let H := |αt⁻¹| * P
       let R := ∑ k:Fin qFrame, ‖materialRowInsertion tensor k‖*
         (2^m₁*(((qFrame:ℝ)*2)*Cproj)*H)
       let Rrow := (1+((m₁:ℝ)+1)*((tol+Kfast+R)*K))*R
@@ -6634,7 +6634,7 @@ theorem reached_spatial_row_pair_at_length (basis₀ : Basis (Fin n) ℝ Model)
       let old := originalModel₀ terminalWidth i a (centers i) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
       _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
-      let H := |αt⁻¹|*P
+      let H := |αt⁻¹| * P
       let R := ∑ k:Fin qFrame, ‖materialRowInsertion tensor k‖*
         (2^m₁*(((qFrame:ℝ)*2)*Cproj)*H)
       let Rrow := (1+((m₁:ℝ)+1)*((tol+Kfast+R)*K))*R
@@ -8943,7 +8943,7 @@ theorem reached_priced_normal_mean_buffer (basis₀ : Basis (Fin n) ℝ Model) (
           S⊆V∩e.target ∧ S⊆N.domain ∧ EqOn N.forcing forcing S ∧
           ∀ K:ℝ,FullMetricRowJetPrice metric order K (field y) →
           let R := ∑ k:Fin qFrame,‖materialRowInsertion tensor k‖*
-            (2^m₁*(((qFrame:ℝ)*2)*Cproj)*(|αt⁻¹|*P))
+            (2^m₁*(((qFrame:ℝ)*2)*Cproj)*(|αt⁻¹| * P))
           WeightedJetBound order v S N.row ((1+((order:ℝ)+1)*((tol+‖fast‖+R)*K))*R) := by
   intro m₁ P
   obtain ⟨Cproj,pos,price⟩ := reached_affine_normal_row_price (width:=width) (pulseWidth:=pulseWidth)
@@ -9709,7 +9709,7 @@ theorem materialCollarDifferenceChart_zero_price {S₀ : Type} [NormedAddCommGro
     (covered : ∀ z∈N.domain,mask (eN.symm z)≠0→z∈K)
     (W : ℝ) (paidMask : ForcingJet J v N.domain Z (mask ∘ (eN.symm:Model→M)) W) :
     let uncut := N.materialMeanDifference A table T C 0
-    let fee := |C|*B₀+(2:ℝ)^J*B₁*(‖integerFeedbackStressRead N.stress‖*Bₜ)
+    let fee := |C| * B₀+(2:ℝ)^J*B₁*(‖integerFeedbackStressRead N.stress‖*Bₜ)
     ∃ data : ForcingJet J v N.domain Z uncut fee,
       ForcingJet J v N.domain Z (materialCollarDifferenceChart N K compact inside mask regular maximal
         covered uncut data.smooth).forcing ((2:ℝ)^J*W*fee) := by

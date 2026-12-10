@@ -1976,7 +1976,7 @@ private def MaterialHaarRoom.GroundWindow.ballPlan {a:ℝ} (W:P.GroundWindow a)
           rcases hu with h|h
           · simpa only [Metric.mem_closedBall,dist_zero_right] using W.cutSupport h
           · exact (show ‖u‖≤1 by simpa only [Metric.mem_closedBall,dist_zero_right] using h).trans (by norm_num)
-        have dist₀:dist (z+s•u) z=|s|*‖u‖:=by rw [dist_eq_norm,show z+s•u-z=s•u by abel,norm_smul,Real.norm_eq_abs]
+        have dist₀:dist (z+s•u) z=|s| * ‖u‖:=by rw [dist_eq_norm,show z+s•u-z=s•u by abel,norm_smul,Real.norm_eq_abs]
         have disp:dist (z+s•u) z≤c*2:=by rw [dist₀]; exact mul_le_mul hs offset (norm_nonneg _) hc.le
         apply fits
         apply Metric.mem_closedBall.mpr
@@ -12710,7 +12710,7 @@ theorem ReachedGaussianPartition.selected_mask_prices (i:↥E₀.labels)
     fin_cases s <;> simp [normField,scaledMaskedMultiplier,maskedMomentMultiplier,maskedCutDerivativeCount,
       scaledMaterialMaskWeights,b₀,b₁,map_smul,smul_eq_mul] <;> field_simp [Lpos.ne'] <;> ring
   have amplified:=weighted_jet_fixed_scalar normField openO regular Subset.rfl v J hprice (L^(maskedCutDerivativeCount s))
-  have less:|L^(maskedCutDerivativeCount s)|*(2^J*A*A)≤L^2*(2^J*A*A):=by
+  have less:|L^(maskedCutDerivativeCount s)| * (2^J*A*A)≤L^2*(2^J*A*A):=by
     rw [abs_of_nonneg (pow_nonneg Lpos.le _)]
     apply mul_le_mul_of_nonneg_right _ hprice.1
     apply pow_le_pow_right₀ L1
@@ -12980,7 +12980,7 @@ theorem ReachedGaussianTarget.normalized_native_tensor (order j k:ℕ) (C:ℝ) (
     · exact unitGain.trans (le_add_of_nonneg_right (mul_nonneg (zero_le_one.trans mpos) dn))
     · rw [show gain*(mass*(density/gain))=mass*density by field_simp [zeroGain.ne']]
       linarith
-  have less:|gain|*(max 1 (mass*(density/gain))*S₀)≤(1+mass*density)*S₀:=by
+  have less:|gain| * (max 1 (mass*(density/gain))*S₀)≤(1+mass*density)*S₀:=by
     rw [abs_of_pos zeroGain,←mul_assoc]
     exact mul_le_mul_of_nonneg_right factor nnS
   have actual:(fun z=>(v:ℝ)^(j+k) • H₁.localPrimary R E₀ order j k C i z)=(fun z=>gain • F z):=by
@@ -13766,7 +13766,7 @@ theorem ReachedGaussianTarget.normalized_sheet_price (order j:ℕ) (C:ℝ) (i:�
     rw [mul_max_of_nonneg _ _ gp.le,show gain*(targetFee/gain)=targetFee by field_simp [gp.ne']]
     apply max_le _ (le_max_right _ _)
     exact ((mul_le_of_le_one_left (norm_nonneg _) gs).trans left).trans (le_max_left _ _)
-  have fee:|gain|*(coefficient*max ‖lead‖ (targetFee/gain))≤coefficient*max ‖C‖ targetFee:=by
+  have fee:|gain| * (coefficient*max ‖lead‖ (targetFee/gain))≤coefficient*max ‖C‖ targetFee:=by
     rw [abs_of_pos gp,mul_left_comm]
     exact mul_le_mul_of_nonneg_left bound non
   exact ⟨scaled.1.trans fee,fun l hl z hz=>(scaled.2 l hl z hz).trans fee⟩
@@ -16687,7 +16687,7 @@ theorem ReachedGaussianPartition.fixed_center_positive_hermitian_price
       (gs s).contDiffOn (subset_univ ({z}:Set Model)) v₀ N mh gh
     have scaled:=weighted_jet_fixed_scalar (fun t=>mul₀ s t • prof s t) isOpen_univ
       ((ms s).smul (gs s)).contDiffOn (subset_univ ({z}:Set Model)) v₀ N both (pref s)
-    have upper:|pref s|*(2^N*maskFee*(val s*expY))≤2^N*maskFee*(val s*expY):=by
+    have upper:|pref s| * (2^N*maskFee*(val s*expY))≤2^N*maskFee*(val s*expY):=by
       rw [abs_of_nonneg (prefNN s)]
       exact mul_le_of_le_one_left both.1 (prefOne s)
     exact ⟨scaled.1.trans upper,fun k hk t ht=>(scaled.2 k hk t ht).trans upper⟩
@@ -17210,7 +17210,7 @@ theorem ReachedGaussianPartition.positiveBandMean_observer_price
     let maskFee:=(max 1 (max ‖u‖ ‖v‖))^2*(2^N*A*A)
     let slots:=∑s:Fin 4,2^N*maskFee*(2*max 1 (P.density a:ℝ)*groundParameterPrice rate value positive
       ν (physical_band_radius par band).1 test (maskedMomentSlot u v s) N 0)
-    let price:=physicalDensityPolynomialFee p 0 fee*|slots|*Q.law₀.real univ*
+    let price:=physicalDensityPolynomialFee p 0 fee*|slots| * Q.law₀.real univ*
       ∫y:Model,Real.exp (-(rate/2)*‖y‖^2)
     (∀z:(E₀.equation R i).domain,(1/2:ℝ)≤E₀.actualStrength R order p C i a d z.val) →
       ∀z∈ball (R i.val).center (E₀.width i.val/2),∀k≤N,
@@ -17267,7 +17267,7 @@ theorem ReachedGaussianPartition.positiveBandMean_observer_price
       (mul_le_mul_of_nonneg_left (le_abs_self _) (le_max_left _ _)).trans
         (mul_le_mul_of_nonneg_right (top c hc) (abs_nonneg _))
     calc
-      _≤d^k*(value₀*|slots|*phi y):=mul_le_mul_of_nonneg_left
+      _≤d^k*(value₀*|slots| * phi y):=mul_le_mul_of_nonneg_left
         (mul_le_mul_of_nonneg_right growth (Real.exp_pos _).le) (pow_nonneg hd.le _)
       _=bound*phi y:=by dsimp only [bound];ring
   have ck:IsCompact K:=isCompact_closedBall _ _
@@ -17581,7 +17581,7 @@ private theorem ReachedGaussianPartition.charged_site_error_of_slot_prices
       (integral s).1.contDiffOn (subset_univ _) v₀ N maskJet (pointPrice s)
     have scaled:=weighted_jet_fixed_scalar _ isOpen_univ ((ms s).smul (integral s).1).contDiffOn
       (subset_univ _) v₀ N both (scalar s)
-    have le:|scalar s|*(2^N*mask*(slotFee s*tail))≤2^N*mask*(slotFee s*tail):=by
+    have le:|scalar s| * (2^N*mask*(slotFee s*tail))≤2^N*mask*(slotFee s*tail):=by
       rw [abs_of_nonneg (coeffNN s)];exact mul_le_of_le_one_left both.1 (coeffOne s)
     exact ⟨scaled.1.trans le,fun k hk t ht=>(scaled.2 k hk t ht).trans le⟩
   intro k hk
@@ -17966,7 +17966,7 @@ theorem ReachedGaussianPartition.charged_grid_mean_price (order p N grade Ngrid:
     have fpos:0≤factor b.2:=mul_nonneg (pow_nonneg dd.le _) (pow_nonneg tp _)
     have fone:factor b.2≤1:=mul_le_one₀ (pow_le_one₀ dd.le (small.trans one))
       (pow_nonneg tp _) (pow_le_one₀ tp to₁)
-    have limit:|M b|*(2^N*mask*(max 1 (den b.1)*(t^(q b+1)*A b+grid*D₁ b)))≤scale*κ b:=by
+    have limit:|M b| * (2^N*mask*(max 1 (den b.1)*(t^(q b+1)*A b+grid*D₁ b)))≤scale*κ b:=by
       rw [abs_of_nonneg (mul_nonneg (pow_nonneg dd.le _) fpos)]
       exact positive_grid_damping p j hj dd.le w.property one small mn raw.1 fone
         (mul_nonneg (by positivity) mask₀) (nz b).1 (nz b).2 dg
@@ -18249,7 +18249,7 @@ theorem ReachedGaussianPartition.finite_positive_band_observer_price
     let slots:=∑s:Fin 4,2^N*maskFee*(2*max 1 (P.density a:ℝ)*groundParameterPrice rate value positive
       ν (physical_band_radius par band).1 test (maskedMomentSlot u v s) N 0)
     let gridFee:=(exists_original_physical_gaussian_lattice_mass n (rate/2) (half_pos positive)).choose
-    let price:=physicalDensityPolynomialFee p 0 fee*|slots|*Q.law₀.real univ*gridFee
+    let price:=physicalDensityPolynomialFee p 0 fee*|slots| * Q.law₀.real univ*gridFee
     (∀c:(E₀.equation R i).domain,(1/2:ℝ)≤E₀.actualStrength R order p C i a d c.val) →
       ∀ step:{t:ℝ//0<t},(step:ℝ)≤d →
       let sites:=physicalLatticeSites K compact step
@@ -18319,7 +18319,7 @@ theorem ReachedGaussianPartition.finite_positive_band_observer_price
         (mul_le_mul_of_nonneg_right top (abs_nonneg _))
     change d^k*(max 0 (strength c)*slots*phi y)≤B*phi y
     calc
-      _≤d^k*(value₀*|slots|*phi y):=mul_le_mul_of_nonneg_left
+      _≤d^k*(value₀*|slots| * phi y):=mul_le_mul_of_nonneg_left
         (mul_le_mul_of_nonneg_right growth (Real.exp_pos _).le) (pow_nonneg hd.le _)
       _=_:=by dsimp only [B];ring
   have grid:= (exists_original_physical_gaussian_lattice_mass n (rate/2) (half_pos positive)).choose_spec.2
@@ -23853,7 +23853,7 @@ theorem material_word_reference_difference {Key:Type*} [DecidableEq Key]
   apply (norm_sum_le _ _).trans
   calc
     ∑l∈m.support,‖((m l:ℝ)*(weight/wavelength l)) • frozen l-
-        ((m l:ℝ)*(weight/wavelength l)) • reference l‖ ≤ ∑l∈m.support,|(m l:ℝ)|*osc:=by
+        ((m l:ℝ)*(weight/wavelength l)) • reference l‖ ≤ ∑l∈m.support,|(m l:ℝ)| * osc:=by
       apply Finset.sum_le_sum
       intro l hl
       have pos:=positive.trans_le (fastest l hl)
@@ -23958,7 +23958,7 @@ theorem ReachedGaussianPartition.charged_material_grid_source_at_reference {q₁
   have normNominal:‖nominal‖≤(degree:ℝ)*(value*T):=by
     apply (norm_sum_le _ _).trans
     calc
-      ∑l∈m.support,‖((m l:ℝ)*(weight/waves l)) • ξ l‖ ≤ ∑l∈m.support,|(m l:ℝ)|*(value*T):=by
+      ∑l∈m.support,‖((m l:ℝ)*(weight/waves l)) • ξ l‖ ≤ ∑l∈m.support,|(m l:ℝ)| * (value*T):=by
         apply Finset.sum_le_sum
         intro l hl
         have positive:=posWeight.trans_le (fastest l hl)
@@ -24182,7 +24182,7 @@ theorem ReachedGaussianPartition.charged_material_grid_source_with_wavelengths {
   have normNominal:‖nominal‖≤(degree:ℝ)*(value*T):=by
     apply (norm_sum_le _ _).trans
     calc
-      ∑l∈m.support,‖((m l:ℝ)*(weight/waves l)) • ξ l‖ ≤ ∑l∈m.support,|(m l:ℝ)|*(value*T):=by
+      ∑l∈m.support,‖((m l:ℝ)*(weight/waves l)) • ξ l‖ ≤ ∑l∈m.support,|(m l:ℝ)| * (value*T):=by
         apply Finset.sum_le_sum
         intro l hl
         have positive:=posWeight.trans_le (fastest l hl)
@@ -27614,13 +27614,13 @@ open GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01 in
 private theorem native_hessian_quadratic_scale {V W:Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W]
     [FiniteDimensional ℝ W] (Q:QuadraticForm ℝ V) (chart:(ℝ×W)→ₗ[ℝ]V) (s:ℝ) :
-    homogeneousCoefficientNorm ((s • Q).comp chart)=|s|*homogeneousCoefficientNorm (Q.comp chart) := by
+    homogeneousCoefficientNorm ((s • Q).comp chart)=|s| * homogeneousCoefficientNorm (Q.comp chart) := by
   let B:=(homogeneousCoordinateEquiv W).symm.toLinearEquiv.toLinearMap
   have q : ((s • Q).comp chart).comp B=s • ((Q.comp chart).comp B) := by
     ext z
     rfl
   change ‖quadraticCoefficientFunctional (((s • Q).comp chart).comp B)‖=
-    |s|*‖quadraticCoefficientFunctional ((Q.comp chart).comp B)‖
+    |s| * ‖quadraticCoefficientFunctional ((Q.comp chart).comp B)‖
   rw [q]
   change ‖quadraticCoefficientLinearMap _ (s • _)‖=_
   rw [map_smul,norm_smul,Real.norm_eq_abs] <;> rfl
@@ -28179,12 +28179,12 @@ theorem selected_return_spectral_cases {Key:Type*} [DecidableEq Key]
     (Θ:Key→Type*) (draw:(a:Key)→Θ a) (ratio:(a:Key)→Θ a→ℝ) (ordinary mixed:ℝ) (test:QuarticStratumTest Key→ℝ)
     (ordinaryPaid:∀a∈m.support,draw a∉Endpoint.spectralFailure (ratio a) ordinary)
     (mixedPaid:2≤m.support.card→∃s:Fin 4→Fin 3,∃l:Fin 4→Key,
-      quarticOccurrenceWord s l=m ∧ mixed<|test (some s,l)|) :
+      quarticOccurrenceWord s l=m ∧ mixed < |test (some s,l)|) :
     (∃z∈body,∃u v,Convergence.foldedIntegerSource (source u v z) m≠0) ∧
       ((∃a∈palette,∃k:ℤ,k≠0 ∧ |(k:ℝ)|≤4 ∧ m=Finsupp.single a k ∧
         Endpoint.SpectralSeparated (ratio a (draw a)) ordinary) ∨
        (2≤m.support.card ∧ ∃s:Fin 4→Fin 3,∃l:Fin 4→Key,
-         quarticOccurrenceWord s l=m ∧ mixed<|test (some s,l)|)) := by
+         quarticOccurrenceWord s l=m ∧ mixed < |test (some s,l)|)) := by
   classical
   obtain ⟨nonzero,used,mass,active⟩:=Convergence.selectedReturnWordSet_spec selected
   refine ⟨active,?_⟩
@@ -28594,13 +28594,13 @@ private theorem ReachedGaussianPartition.registered_radial_moment_subzones [Deci
         (∀(s:Fin 4→Fin 3)(l:Fin 4→Key),(some s,l)∈registeredClusterTests zone →
           let e:QuarticStratumTest Key:=(some s,l)
           let m:=quarticOccurrenceWord s l
-          mixed<|(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
+          mixed < |(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
             (∑a∈m.support,((m a:ℝ)*(fast e/wave a)) • freq e a (draw a))).det|) ∧
         ∀m:Key→₀ℤ,2≤m.support.card→(∑a∈m.support,|(m a:ℝ)|)≤4 →
           (∀a∈m.support,∀b∈m.support,b∈zone a) →
           ∃s:Fin 4→Fin 3,∃l:Fin 4→Key,quarticOccurrenceWord s l=m ∧
             let e:QuarticStratumTest Key:=(some s,l)
-            mixed<|(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
+            mixed < |(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
               (∑a∈m.support,((m a:ℝ)*(fast e/wave a)) • freq e a (draw a))).det| := by
   classical
   intro Sites Key Θ μ roomCap centers origin halo zero small parent zone sub cap basis rows ratio freq wave fast ordinary
@@ -28630,7 +28630,7 @@ private theorem ReachedGaussianPartition.registered_radial_moment_subzones [Deci
   have passed (s:Fin 4→Fin 3) (l:Fin 4→Key) (tested:(some s,l)∈tests) :
       let e:QuarticStratumTest Key:=(some s,l)
       let m:=quarticOccurrenceWord s l
-      mixed<|(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
+      mixed < |(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
         (∑a∈m.support,((m a:ℝ)*(fast e/wave a)) • freq e a (draw a))).det| := by
     intro e m
     apply lt_of_not_ge
@@ -28685,13 +28685,13 @@ theorem ReachedGaussianPartition.registered_radial_moment_grids [DecidableEq L] 
         (∀(s:Fin 4→Fin 3)(l:Fin 4→Key),(some s,l)∈registeredClusterTests zone →
           let e:QuarticStratumTest Key:=(some s,l)
           let m:=quarticOccurrenceWord s l
-          mixed<|(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
+          mixed < |(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
             (∑a∈m.support,((m a:ℝ)*(fast e/wave a)) • freq e a (draw a))).det|) ∧
         ∀m:Key→₀ℤ,2≤m.support.card→(∑a∈m.support,|(m a:ℝ)|)≤4 →
           (∀a∈m.support,∀b∈m.support,b∈zone a) →
           ∃s:Fin 4→Fin 3,∃l:Fin 4→Key,quarticOccurrenceWord s l=m ∧
             let e:QuarticStratumTest Key:=(some s,l)
-            mixed<|(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
+            mixed < |(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
               (∑a∈m.support,((m a:ℝ)*(fast e/wave a)) • freq e a (draw a))).det| := by
   classical
   intro Sites Key Θ μ roomCap origin halo zero small centers zone
@@ -28749,13 +28749,13 @@ theorem ReachedGaussianPartition.registered_visible_radial_moment_grids [Decidab
         (∀(s:Fin 4→Fin 3)(l:Fin 4→Key),(some s,l)∈registeredClusterTests zone →
           let e:QuarticStratumTest Key:=(some s,l)
           let m:=quarticOccurrenceWord s l
-          mixed<|(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
+          mixed < |(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
             (∑a∈m.support,((m a:ℝ)*(fast e/wave a)) • freq e a (draw a))).det|) ∧
         ∀m:Key→₀ℤ,2≤m.support.card→(∑a∈m.support,|(m a:ℝ)|)≤4 →
           (∀a∈m.support,∀b∈m.support,b∈zone a) →
           ∃s:Fin 4→Fin 3,∃l:Fin 4→Key,quarticOccurrenceWord s l=m ∧
             let e:QuarticStratumTest Key:=(some s,l)
-            mixed<|(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
+            mixed < |(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
               (∑a∈m.support,((m a:ℝ)*(fast e/wave a)) • freq e a (draw a))).det| := by
   classical
   intro Sites Key Θ μ roomCap centers halo nonnegative small zone
@@ -34096,7 +34096,7 @@ theorem MaterialHaarRoom.pure_draw_transport
     let U:=sqrtWeightedColumns (phaseImaginaryWeight (field.angular.hessian point)) pair.1
     let plus:=spectralPlus (gramCross U) (gramDet U)
     let minus:=spectralMinus (gramCross U) (gramDet U)
-    minus<0 ∧ (∀a b:ℕ,|minus|*ε₀/((a:ℝ)+1)^2≤|((a:ℝ)+1)*plus+((b:ℝ)+1)*minus|) ∧
+    minus<0 ∧ (∀a b:ℕ,|minus| * ε₀/((a:ℝ)+1)^2≤|((a:ℝ)+1)*plus+((b:ℝ)+1)*minus|) ∧
     (∀k:ℤ,k≠0→∀(index:Type) (p q height:index→ℕ), (∀i,p i≤height i) →
       ∀(f:index→ℂ) (weight:index→ℝ),
         let value:=fun i=>occupationCurlMultiplier k plus minus (p i) (q i)
@@ -34104,7 +34104,7 @@ theorem MaterialHaarRoom.pure_draw_transport
         (∀i,value i*solved i=f i) ∧
           (Summable (fun i=>weight i^2*(((height i:ℝ)+1)^2*‖f i‖)^2) →
            Summable (fun i=>weight i^2*‖solved i‖^2) ∧
-           (∑'i,weight i^2*‖solved i‖^2)≤(|(k:ℝ)|*(|minus|*ε₀))⁻¹^2*
+           (∑'i,weight i^2*‖solved i‖^2)≤(|(k:ℝ)| * (|minus| * ε₀))⁻¹^2*
              ∑'i,weight i^2*(((height i:ℝ)+1)^2*‖f i‖)^2)) ∧
     ∀(d:ℕ) (k:ℝ),0<k→∀f g:MvPolynomial (Fin n) ℂ,f.totalDegree≤d+1→g.totalDegree≤d+1→
       let sol:=Endpoint.PrimaryGaussianTransport.transportPair d k U f g
@@ -35028,7 +35028,7 @@ theorem MaterialHaarRoom.pure_draw_curl_l2
       ∀ D₀ : ℕ, ∀ m₀ : ℝ, 0<m₀ → ∀ f : MvPolynomial (Fin n) ℂ, f.totalDegree≤D₀ →
         let solution:=originalCurlInverse D₀ m₀ U f
         physicalRowCurl m₀ U solution=f ∧
-          ‖S solution‖ ≤ (((D₀+n:ℕ):ℝ)+1)^2 / (m₀*(|minus|*ε₀))*‖S f‖ := by
+          ‖S solution‖ ≤ (((D₀+n:ℕ):ℝ)+1)^2 / (m₀*(|minus| * ε₀))*‖S f‖ := by
   classical
   intro field point pair U minus Z
   obtain ⟨S,original,cost⟩:=physical_hermite_original_curl_gap (n:=n)
@@ -35039,11 +35039,11 @@ theorem MaterialHaarRoom.pure_draw_curl_l2
       data.2.2.1 data.2.2.2.1 data.2.2.2.2.1.posSemidef
   have definite : (twoColumnGram U).PosDef := gram.symm ▸ data.2.2.2.2.2.2.1
   have measured:=P.pure_draw_transport j z hz t positive selected
-  have strict : 0<|minus|*ε₀ := mul_pos (abs_pos.mpr measured.1.ne) positive
+  have strict : 0 < |minus| * ε₀ := mul_pos (abs_pos.mpr measured.1.ne) positive
   intro D₀ m₀ hm f hf solution
   let H:=(((D₀+n:ℕ):ℝ)+1)^2
   have hH:0<H:=by dsimp [H]; positivity
-  let gap:=|minus|*ε₀/H
+  let gap:=|minus| * ε₀/H
   have gapPos:0<gap:=div_pos strict hH
   have reserve (i) (hi:i≤D₀+n) (l) (_:l≤D₀+n) :
       gap≤|((i:ℝ)+1)*spectralPlus (gramCross U) (gramDet U)+((l:ℝ)+1)*minus| := by
@@ -35058,7 +35058,7 @@ theorem MaterialHaarRoom.pure_draw_curl_l2
   have divBound:= (le_div_iff₀ (mul_pos hm gapPos)).mpr (by simpa only [mul_comm] using paid)
   calc
     ‖S solution‖ ≤ ‖S f‖/(m₀*gap) := divBound
-    _=H/(m₀*(|minus|*ε₀))*‖S f‖ := by dsimp only [gap]; field_simp [hm.ne',strict.ne',hH.ne'] <;> ring
+    _=H/(m₀*(|minus| * ε₀))*‖S f‖ := by dsimp only [gap]; field_simp [hm.ne',strict.ne',hH.ne'] <;> ring
 
 end PhysicalHermiteCurl
 
@@ -35934,7 +35934,7 @@ theorem MaterialHaarRoom.pure_draw_schwartz_curl
     Lp.ext ((physical (tensorHermiteMode a)).trans (original a).symm)
   refine ⟨B,?_⟩
   intro m hm f coef piece
-  have tcost:0<m*(|minus|*ε₀):=mul_pos hm (mul_pos (abs_pos.mpr (P.pure_draw_transport j z hz t positive selected).1.ne) positive)
+  have tcost:0<m*(|minus| * ε₀):=mul_pos hm (mul_pos (abs_pos.mpr (P.pure_draw_transport j z hz t positive selected).1.ne) positive)
   have rapid (Q:ℕ):Summable (fun a:Fin n→ℕ↦‖B.repr (f.toLp 2 volume) a‖*physicalOccupationHeight a^Q) :=
     physical_source_weighted_l1 B f (fun l↦by obtain ⟨g,h,_⟩:=weighted f l;exact ⟨g,h⟩) Q
   have grad (a:Fin n→ℕ):tensorHermiteMode a∈restrictTotalDegree (Fin n) ℂ (∑i,a i) := by
@@ -35944,7 +35944,7 @@ theorem MaterialHaarRoom.pure_draw_schwartz_curl
   have degree (a:Fin n→ℕ):inverse a∈restrictTotalDegree (Fin n) ℂ (∑i,a i) :=
     inverseAtPoles_preserves _ _ (physicalRowCurl_cut m hm.le U _) _ (grad a)
   have solved (a:Fin n→ℕ):physicalRowCurl m U (inverse a)=tensorHermiteMode a ∧
-      ‖S (inverse a)‖≤(n+1:ℝ)^2/(m*(|minus|*ε₀))*physicalOccupationHeight a^2 := by
+      ‖S (inverse a)‖≤(n+1:ℝ)^2/(m*(|minus| * ε₀))*physicalOccupationHeight a^2 := by
     obtain ⟨eq,cost⟩:=solve (∑i,a i) m hm (tensorHermiteMode a) ((mem_restrictTotalDegree _ _ _).mp (grad a))
     refine ⟨eq,?_⟩
     rw [same,B.orthonormal.norm_eq_one,mul_one] at cost
@@ -35953,13 +35953,13 @@ theorem MaterialHaarRoom.pure_draw_schwartz_curl
       nlinarith [mul_nonneg (Nat.cast_nonneg (α:=ℝ) n) (Nat.cast_nonneg (α:=ℝ) (∑i,a i))]
     calc
       _≤_:=cost
-      _≤(((n:ℝ)+1)*physicalOccupationHeight a)^2/(m*(|minus|*ε₀)):=
+      _≤(((n:ℝ)+1)*physicalOccupationHeight a)^2/(m*(|minus| * ε₀)):=
         div_le_div_of_nonneg_right (pow_le_pow_left₀ (by positivity) den 2) tcost.le
       _=_:=by rw [mul_pow];ring
   have paid (k l:ℕ):Summable (fun a↦SchwartzMap.seminorm ℂ k l (piece a)) := by
     let Q:=n+(n+k+l)
     obtain ⟨R,hr,sem⟩:=physical_cut_seminorm_price B S same k l
-    let fee:=‖Z₀‖*R*((n+1:ℝ)^2/(m*(|minus|*ε₀)))
+    let fee:=‖Z₀‖*R*((n+1:ℝ)^2/(m*(|minus| * ε₀)))
     apply ((rapid (Q+2)).mul_left fee).of_nonneg_of_le (fun _↦apply_nonneg _ _)
     intro a
     change _≤fee*(‖B.repr (f.toLp 2 volume) a‖*physicalOccupationHeight a^(Q+2))
@@ -35970,7 +35970,7 @@ theorem MaterialHaarRoom.pure_draw_schwartz_curl
     have height:(((∑i,a i:ℕ):ℝ)+1)=physicalOccupationHeight a:=by simp [physicalOccupationHeight,add_comm]
     rw [height] at pr
     calc
-      _≤‖coef a‖*((R*physicalOccupationHeight a^Q)*(((n+1:ℝ)^2/(m*(|minus|*ε₀)))*physicalOccupationHeight a^2)):=
+      _≤‖coef a‖*((R*physicalOccupationHeight a^Q)*(((n+1:ℝ)^2/(m*(|minus| * ε₀)))*physicalOccupationHeight a^2)):=
         mul_le_mul_of_nonneg_left (pr.trans (mul_le_mul_of_nonneg_left (solved a).2
           (mul_nonneg hr (pow_nonneg (zero_le_one.trans (physicalOccupationHeight_one a)) _)))) (norm_nonneg _)
       _=_:=by rw [orig,pow_add];dsimp [fee];ring
@@ -38752,7 +38752,7 @@ theorem exists_selected_ordinary_curl_rectangle :
         let pair := nativePhysicalPair N₁.stress (N₁.metric z) P.basis (N₁.row z) (fderiv ℝ N₁.row z)
           (field.frequency point) (field.angular.right point) (field.angular.left point)
         let U := sqrtWeightedColumns (phaseImaginaryWeight (field.angular.hessian point)) pair.1
-        let gap := m*(|spectralMinus (gramCross U) (gramDet U)|*ε)
+        let gap := m*(|spectralMinus (gramCross U) (gramDet U)| * ε)
         ∀ f : SchwartzMap Model ℂ, ∃ u : SchwartzMap Model ℂ, physicalSchwartzRowCurl m U u = f ∧
           ∀ k l, SchwartzMap.seminorm ℂ k l u ≤
             C k l/gap*((s k l).sup (schwartzSeminormFamily ℂ Model ℂ)) f := by
@@ -38969,7 +38969,7 @@ theorem exists_selected_ordinary_pair_rectangle :
         let pair := nativePhysicalPair N₁.stress (N₁.metric z) P.basis (N₁.row z) (fderiv ℝ N₁.row z)
           (field.frequency point) (field.angular.right point) (field.angular.left point)
         let U := sqrtWeightedColumns (phaseImaginaryWeight (field.angular.hessian point)) pair.1
-        let gap := m*(|spectralMinus (gramCross U) (gramDet U)|*ε)
+        let gap := m*(|spectralMinus (gramCross U) (gramDet U)| * ε)
         ∀ g : Fin 2 → SchwartzMap Model ℂ, ∃ X Y : SchwartzMap Model ℂ,
           (∀ i, physicalSchwartzRow m (U.col i) false X - physicalSchwartzRow m (U.col i) true Y = g i) ∧
           ∀ k l, SchwartzMap.seminorm ℂ k l X + SchwartzMap.seminorm ℂ k l Y ≤
@@ -39110,7 +39110,7 @@ theorem exists_physical_double_rows_rectangle (floor cap : ℝ) (lower : 0 < flo
         let pair := nativePhysicalPair N₁.stress (N₁.metric z) P.basis (N₁.row z) (fderiv ℝ N₁.row z)
           (field.frequency point) (field.angular.right point) (field.angular.left point)
         let U := sqrtWeightedColumns (phaseImaginaryWeight (field.angular.hessian point)) pair.1
-        let gap := 2*(|spectralMinus (gramCross U) (gramDet U)|*ε)
+        let gap := 2*(|spectralMinus (gramCross U) (gramDet U)| * ε)
         ∀ g : Fin 2 → SchwartzMap Model ℂ, ∃ A B : SchwartzMap Model ℂ,
           (∀ i y, physicalOrdinaryStressRow 2 (pair.1.col i) (pair.2.col i) A y +
             physicalOrdinaryStressRow 2 (fun a ↦ conj (pair.1 a i)) (fun a ↦ conj (pair.2 a i)) B y = g i y) ∧
@@ -39339,7 +39339,7 @@ theorem exists_ordinary_reprojected_kernel_drift_price
         ∀ (v : Vg) (y : Model) (k : ℕ), k ≤ N →
           ‖y‖^w * ‖iteratedFDeriv ℝ k (fun z ↦
             χ (x z)*((m/d)*(p z*L (P (x z) (P c (P (x z) v))-P (x z) v)))) y‖ ≤
-              ((max 1 (d/(bχ : ℝ)))^N*Cχ)*|m|*‖L‖*C*(Δ*d/(b : ℝ)^2)*‖v‖*rectangle := by
+              ((max 1 (d/(bχ : ℝ)))^N*Cχ)*|m| * ‖L‖*C*(Δ*d/(b : ℝ)^2)*‖v‖*rectangle := by
   obtain ⟨C,hC,buy⟩ := exists_physicalHermite_geometry_normal_row_variation_price_all_ranks
     (n:=n) j met positive Rrows R_B N first
   refine ⟨C,hC,?_⟩
@@ -39699,7 +39699,7 @@ theorem ordinaryOffsetRemainder_rectangle (c:Model) (d b m:ℝ) (hd:0<d) (hb:d�
       have raw:‖iteratedFDeriv ℝ i L Y‖≤(K/b)*W^2:=
         (material_divided_difference_prices A sa c b d hd hb J K hK).2.2 price.1 i ij Y
       calc
-        _ ≤ |m|*((K/b)*W^2):=mul_le_mul_of_nonneg_left raw (abs_nonneg _)
+        _ ≤ |m| * ((K/b)*W^2):=mul_le_mul_of_nonneg_left raw (abs_nonneg _)
         _ ≤ C*W^2:=by dsimp [C];nlinarith only [mul_nonneg nkb (sq_nonneg W)]
     · rcases s with a|u
       · have first:=(material_divided_difference_prices (dir a) (sd a) c b d hd hb J K hK).2.1
