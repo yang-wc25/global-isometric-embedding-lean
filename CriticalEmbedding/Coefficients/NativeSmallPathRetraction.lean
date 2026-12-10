@@ -302,6 +302,7 @@ theorem deform_zero (h : Raw) : deform e good 0 h=fromGenuine e good (toGenuine 
   ext t : 1
   change (1-((0:I₁):ℝ)) • (canonical e good h).val t+((0:I₁):ℝ) • h.val.val t=_
   rw [show ((0:I₁):ℝ)=0 from rfl,sub_zero,one_smul,zero_smul,add_zero]
+  rfl
 
 theorem deform_one (h : Raw) : deform e good 1 h=h := by
   apply Subtype.ext
