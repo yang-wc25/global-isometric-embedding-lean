@@ -1,4 +1,6 @@
-import CriticalEmbedding.Coefficients.NativeRespondingGraphNormal
+import CriticalEmbedding.Coefficients.NativeCriticalGraphColumns
+import CriticalEmbedding.Installation.H2SingleWitness
+import CriticalEmbedding.Installation.H1FixedCoverTransport
 import CriticalEmbedding.Installation.NativeResidualNorm
 
 /-! After the amplitude and terminal slope have been set, the H2 accuracy
@@ -29,6 +31,33 @@ variable (g₀ g : Draft.Metric n M) (h₇ : 7≤n) (height : M → CriticalEmbe
   (s : ℝ) (dist : M → M → ℝ) (cb db : ℝ) (lim P : M → ReferenceAmbient n)
   (H : Phase1.CovariantTwoTensorField n M) (A price η : ℝ) (u : M → ReferenceAmbient n)
 
+/- The placement estimate uses only the defining inequalities, before
+any four-direction election. These abbreviations expand the predicates
+of NativeReferenceNormalWindow and NativeRespondingGraphNormal verbatim. -/
+open Stress in
+private abbrev jetDerivativeBound (g : Draft.Metric n M) (f P : M → Amb) (a : ℝ) : Prop :=
+  ∀ x (v : TangentSpace IM x),
+    ‖mvfderiv IM P x v-mvfderiv IM f x v‖^2≤a^2*g.inner x v v
+
+private abbrev jetResponse (f P : M → Amb) (H : ℝ → Phase1.CovariantTwoTensorField n M) (A η price : ℝ) : Prop :=
+  ∃ u : M → Amb, ∃ hu : ContMDiff IM 𝓘(ℝ,Amb) ∞ u,
+    ∃ inj : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) u x), ∃ door : ProjectionDoor (n := n) P u,
+    let F := criticalGraphCoordinates n h₇ ∘ referenceGraph u height s
+    (∀ x,‖u x-f x‖≤price*A) ∧ jetDerivativeBound g₀ f u (price*A) ∧
+    (∀ x,‖(Nrm u x).starProjection-(Nrm P x).starProjection‖≤1/2) ∧
+    ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ F ∧ IsClosedEmbedding F ∧
+    (∀ x,Injective (mfderiv IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) F x)) ∧
+    Draft.heightMargins (criticalHeightReadout n h₇ ∘ F) dist cb db ∧ Draft.heightMargins F dist cb db ∧
+    (∀ x v w,g.inner x v w-inducedMetric (I := IM) F x v w=g₀.inner x v w-inducedMetric (I := IM) u x v w) ∧
+    (∀ x (v : TangentSpace IM x),v≠0 →
+      let error := g.inner x v v-inducedMetric (I := IM) F x v v-H A x v v
+      0<error ∧ error<η*g₀.inner x v v) ∧
+    ∀ {pos : 0<n} («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) (x : M),
+      ∃ e : WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm P x) ≃ₗᵢ[ℝ] Nrm F x,
+      ∀ z w,(e (WithLp.toLp 2 (z,w))).val = inventoryGraphCoordinates «D» h₇
+        (graphVerticalReader (actualGraphSlope (n := n) (d := 2*n-1) (m := «D».beforePulse) u (inventoryHeight «D» height) s inj x) z +
+          graphHorizontalReader («D».beforePulse+1) (horizontalPolarReader (n := n) (d := 2*n-1) P u door x) w)
+
 local notation "physical" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
 
 /-- The witnesses of the response are available for evaluation of a
@@ -39,7 +68,7 @@ structure OriginalGraphAt : Prop where
   immersive : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) u x)
   door : ProjectionDoor (n := n) P u
   position : ∀ x,‖u x-lim x‖≤price*A
-  derivative : referenceDerivativeBound g₀ lim u (price*A)
+  derivative : jetDerivativeBound g₀ lim u (price*A)
   projection : ∀ x,‖(Nrm u x).starProjection-(Nrm P x).starProjection‖≤1/2
   graph_smooth : ContMDiff IM 𝓘(ℝ,Target) ∞ physical
   graph_closed : IsClosedEmbedding physical
@@ -63,7 +92,7 @@ section ReadPlacement
 variable {g₀ g h₇ height s dist cb db lim P A price η}
 
 theorem RespondingGraph.placement {debit : ℝ → Phase1.CovariantTwoTensorField n M}
-    (paid : RespondingGraph g₀ g h₇ height s dist cb db lim P debit A η price) :
+    (paid : jetResponse g₀ g h₇ height s dist cb db lim P debit A η price) :
     ∃ u : M → Amb, Placed u (debit A) η := by
   obtain ⟨u,sm,inj,door,hp,hd,gap,gsm,cl,gin,hmargin,gmargin,balance,err,split⟩ := paid
   exact ⟨u,sm,inj,door,hp,hd,gap,gsm,cl,gin,hmargin,gmargin,balance,err,split⟩
@@ -157,7 +186,7 @@ before choosing the responding map. All derivative orders then use that
 single map, with a separate radius for each requested finite order. -/
 theorem responding_graph_at_jet_accuracy {debit : ℝ → Phase1.CovariantTwoTensorField n M}
     (smoothH : Phase1.IsSmoothSymmetricTensor (debit A))
-    (buy : ∀ η> (0:ℝ),RespondingGraph g₀ g h₇ height s dist cb db lim P debit A η price)
+    (buy : ∀ η> (0:ℝ),jetResponse g₀ g h₇ height s dist cb db lim P debit A η price)
     (hμ : 0<μ) (htol : 0<tol) :
     ∃ η> (0:ℝ),∃ u : M → Amb,Placed u (debit A) η ∧
       OriginalMetricJets g (debit A) u chart K μ tol (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s) := by

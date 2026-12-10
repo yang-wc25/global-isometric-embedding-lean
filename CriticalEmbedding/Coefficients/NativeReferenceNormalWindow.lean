@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeCriticalGraphColumns
+import CriticalEmbedding.Coefficients.NativeFourDirectionPulsePacket
 import CriticalEmbedding.Installation.H2SingleWitness
 import CriticalEmbedding.Installation.H1FixedCoverTransport
 
@@ -17,7 +18,7 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbed
   [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
 local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Amb" => ReferenceAmbient n
-local notation "Nrm" F x => normalSpace (I := IM) F x
+local notation "Nrm" F:arg x:arg => normalSpace (I := IM) F x
 
 def referenceDerivativeBound (g : Draft.Metric n M) (f P : M → Amb) (a : ℝ) : Prop :=
   ∀ x (v : TangentSpace IM x),
@@ -32,6 +33,9 @@ theorem reference_projection_estimate (g : Draft.Metric n M) (f P u : M → Amb)
     (p : referenceDerivativeBound g f P a) (h : referenceDerivativeBound g f u b) (x : M) :
     ‖(Nrm u x).starProjection-(Nrm P x).starProjection‖≤4*(a+b) := by
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+  letI metricNorm (x : M) : NormedAddCommGroup (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) x) :=
+    (g.toRiemannianMetric.toCore x).toNormedAddCommGroupOfTopology
+      (g.toRiemannianMetric.continuousAt x) (g.toRiemannianMetric.isVonNBounded x)
   let A := mvfderiv IM f x
   let B := mvfderiv IM P x
   let C := mvfderiv IM u x
