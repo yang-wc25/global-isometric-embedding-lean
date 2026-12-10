@@ -1,6 +1,11 @@
 import CriticalEmbedding.Endpoint.TerminalShapeCoordinates
 import CriticalEmbedding.Endpoint.MaterialTaylorTube
 import CriticalEmbedding.SignedPencils.Mainline
+import CriticalEmbedding.Installation.FiniteInstallationFamily
+import CriticalEmbedding.Coefficients.CompactSparseElection
+import CriticalEmbedding.Incidence.FiniteJetFamily
+import CriticalEmbedding.Incidence.RegisteredFundingFrame
+import CriticalEmbedding.Endpoint.ManifoldCases
 
 /-!
 # Ordinary phases in the finite installation and the complete terminal model
@@ -26,7 +31,24 @@ open Convergence Convergence.Smoothing Installation.FirstJetClass Installation.P
 open Installation.DonorGramJets CriticalEmbedding.NewBatch09 Correction.Phase1 Correction.IntegerCarriers
 open scoped ContDiff Topology BigOperators Classical
 
+set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 100000
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance opaLineNorm {n q : ℕ} : NormedAddCommGroup (E n →L[ℝ] E q) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance opaLineSpace {n q : ℕ} : NormedSpace ℝ (E n →L[ℝ] E q) := inferInstance
+private local instance opaHeldTensorNorm {n q : ℕ} : NormedAddCommGroup (HeldShapeTensor n q) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance opaHeldTensorSpace {n q : ℕ} : NormedSpace ℝ (HeldShapeTensor n q) := inferInstance
+private local instance opaShapeNorm {q : ℕ} {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] :
+    NormedAddCommGroup (S →L[ℝ] E q) := ContinuousLinearMap.toNormedAddCommGroup
+private local instance opaShapeSpace {q : ℕ} {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] :
+    NormedSpace ℝ (S →L[ℝ] E q) := inferInstance
+private local instance opaJetShapeNorm {n q : ℕ} {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] :
+    NormedAddCommGroup (E n →L[ℝ] S →L[ℝ] E q) := ContinuousLinearMap.toNormedAddCommGroup
+private local instance opaJetShapeSpace {n q : ℕ} {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] :
+    NormedSpace ℝ (E n →L[ℝ] S →L[ℝ] E q) := inferInstance
 
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 
@@ -39,7 +61,7 @@ the ordinary rotations, pulse conversion and installation widths. -/
 def ordinaryObservationRecipe (base : Recipe M m k) (phase : Fin m → M → ℝ) : Recipe M m k :=
   {base with phase := phase}
 
-variable [TopologicalSpace M] [ChartedSpace (Eu n) M]
+variable [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
 
 theorem ordinaryObservation_native [IsManifold 𝓘(ℝ,Eu n) ∞ M] (base : Recipe M m k) (phase : Fin m → M → ℝ)
     (cols : InitialColumns M p m k) (state : State M p) (i : Fin m) (r : FiniteInstallationFamily.Scale) (μ : ℝ)
@@ -90,8 +112,8 @@ open Incidence.OldClassification Incidence.OldRows Incidence.BaselineBlocks
 
 variable {n q v m k : ℕ} {W N L R U M Site Color : Type*}
   [Fintype W] [Fintype L] [Fintype R] [Fintype U] [Fintype Site]
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (h : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n h)) :=
+private local instance opa_fintype_inst1 (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
+private local instance opa_fintype_inst2 (n : ℕ) (h : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n h)) :=
   Fintype.ofFinite _
 
 /-- The unchanged numerical-register order, complete funded first,
@@ -125,7 +147,7 @@ theorem namedCoupledOrdinaryRecipe_registered {hpos : 0<n} (base : Recipe M m k)
   intro F layout i x
   rw [namedCoupledOrdinaryRecipe_zero] <;> rfl
 
-variable [TopologicalSpace M] [ChartedSpace (Eu n) M]
+variable [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
 variable {p : ℕ}
 
 /-- Pulling the selectors and baseline through the same material chart
@@ -179,13 +201,16 @@ theorem materialSpatialJet_uniform (F : ℝ × X → Y) (O : Set (ℝ × X)) (hO
   let cost (z : ℝ × X) := dist (jet z) (jet (0,z.2))
   have cont (x : X) (hx : x ∈ K) : ContinuousAt cost (0,x) := by
     have h := smooth.continuousOn.continuousAt (hO.mem_nhds (inside x hx))
-    exact h.dist (h.comp (continuousAt_const.prodMk continuousAt_snd))
+    have hc : ContinuousAt (fun z : ℝ × X => (0, z.2)) (0, x) := continuousAt_const.prodMk continuousAt_snd
+    have h2 : ContinuousAt (jet ∘ fun z : ℝ × X => (0, z.2)) (0, x) :=
+      ContinuousAt.comp (g := jet) (f := fun z : ℝ × X => (0, z.2)) (x := (0, x)) h hc
+    exact h.dist h2
   let V := O ∩ cost ⁻¹' Iio δ
-  have near (x : X) (hx : x ∈ K) : V ∈ 𝓝 ((0:ℝ),x) := by
+  have «near» (x : X) (hx : x ∈ K) : V ∈ 𝓝 ((0:ℝ),x) := by
     apply Filter.inter_mem (hO.mem_nhds (inside x hx))
     exact cont x hx (Iio_mem_nhds (by simpa [cost] using positive))
   obtain ⟨r,hr,B,_,cover,tube⟩ := exists_material_width_tube K compact (interior V) isOpen_interior
-    (fun x hx => mem_interior_iff_mem_nhds.mpr (near x hx))
+    (fun x hx => mem_interior_iff_mem_nhds.mpr («near» x hx))
   refine ⟨r,hr,fun ε he x hx => ?_⟩
   have here := interior_subset (tube ε he x (cover hx))
   have hz := reg.contDiffAt (hO.mem_nhds here.1)
@@ -276,8 +301,10 @@ theorem coupledOrdinaryStress_uniform (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
   let task := fun z : ℝ × Eu n => ordinary z.1 z.2
   have trackReg : Continuous track := continuous_fst.prodMk (pt.continuous.comp continuous_snd)
   have openV : IsOpen V := hΩ.preimage trackReg
-  have hs : ContDiffOn ℝ ∞ task V := (terminalTensorStressRead (q := q) j).contDiff.comp_contDiffOn
-    (solved_ordinary_tensor_regular f rows slots _ Ω hΩ joint point pt)
+  have hs : ContDiffOn ℝ ∞ task V := by
+    change ContDiffOn ℝ ∞ ((terminalTensorStressRead (q := q) j) ∘ _) V
+    exact (terminalTensorStressRead (q := q) j).contDiff.comp_contDiffOn
+      (solved_ordinary_tensor_regular f rows slots (fun z => (couplingInverse (layout.operator η) z) (F z.2)) Ω hΩ joint point pt)
   have center (x : Eu n) (hx : x ∈ K) : ((0:ℝ),x) ∈ V :=
     cover ⟨⟨by linarith,hd.le⟩,x,hx,rfl⟩
   obtain ⟨r,hr,good⟩ := materialSpatialJet_uniform task V openV hs K compact center δ positive
@@ -286,7 +313,7 @@ theorem coupledOrdinaryStress_uniform (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
   obtain ⟨ok,bound⟩ := good ε he y hy
   have sliceReg (t : ℝ) (ht : (t,y) ∈ V) : DifferentiableAt ℝ (ordinary t) y :=
     ((hs.contDiffAt (openV.mem_nhds ht)).differentiableAt (by simp)).comp y
-      (differentiableAt_const.prodMk differentiableAt_id)
+      ((differentiableAt_const t).prodMk differentiableAt_id)
   have anch : ordinary 0 = reference := by simp [ordinary,reference,localSolvedObservations_zero]
   refine ⟨sliceReg ε ok,anch ▸ sliceReg 0 (center y hy),?_⟩
   change dist (physicalShapeJetAt (ordinary ε) y) (physicalShapeJetAt reference y) < δ
@@ -298,7 +325,7 @@ end OrdinaryPart
 section Model
 
 variable {m k n p q d : ℕ} {M Reg Lab Donor Copy S : Type*} [Fintype Lab] [Fintype Donor] [Fintype Copy]
-  [TopologicalSpace M] [ChartedSpace (Eu n) M]
+  [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
   [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
 
 /-- Physical part containing all nonordinary old positions and the main
@@ -333,14 +360,15 @@ theorem frameFromOrdinaryRecipe_model (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
         ξ.smulRight (ξ.smulRight (EuclideanSpace.basisFun (Fin q) ℝ i))
       else 0) + (if f.kind i=.ordinary then 0 else f.rowModel w.C i w.point y) := by
     by_cases hi : f.kind i=.ordinary
-    · rw [dif_pos hi,if_pos hi,add_zero]
+    · simp only [dif_pos hi, if_pos hi, add_zero]
       change (fderiv ℝ (F.phase i) (w.point y)).smulRight ((fderiv ℝ (F.phase i) (w.point y)).smulRight
         ((F.gain w.C i y*F.modelWeight w.C i y) • EuclideanSpace.basisFun (Fin q) ℝ i)) = _
       rw [cr i hi,one_smul]
       have eq := frameFromOrdinaryRecipe_reads f rows data e (⟨i,hi⟩ : OrdinaryFramePosition f)
       rw [show F.phase i = _ from eq]
-    · rw [dif_neg hi,if_neg hi,zero_add]
-      simp [F,frameFromOrdinaryRecipe,OldFrame.rowModel,hi]
+    · simp only [dif_neg hi, if_neg hi, zero_add]
+      unfold OldFrame.rowModel
+      simp [F,frameFromOrdinaryRecipe,OldFrame.gain,OldFrame.modelWeight,hi]
   change terminalTensorStressRead j (terminalShapeModel w F y) = _
   have all : terminalShapeModel w F y =
       ordinaryPhaseTensor f rows (fun i => data.phase i ∘ e.symm) w.point y + nonordinaryTerminalTensor w f y := by
@@ -369,7 +397,8 @@ private theorem jet_dist_le_of_sub {X Y : Type*} [NormedAddCommGroup X] [NormedS
   simp only [dist_eq_norm]
   apply max_le_max le_rfl
   by_cases hb : DifferentiableAt ℝ b y
-  · rw [((reg.mpr hb).hasFDerivAt.sub hb.hasFDerivAt).fderiv]
+  · have hsub : HasFDerivAt (fun x => a x - b x) (fderiv ℝ a y - fderiv ℝ b y) y := (reg.mpr hb).hasFDerivAt.sub hb.hasFDerivAt
+    rw [hsub.fderiv]
   · have ha : ¬ DifferentiableAt ℝ a y := fun h => hb (reg.mp h)
     rw [fderiv_zero_of_not_differentiableAt ha,fderiv_zero_of_not_differentiableAt hb,sub_zero,norm_zero]
     exact norm_nonneg _
@@ -397,7 +426,7 @@ theorem fullOrdinaryRecipe_uniform_with_difference {s : ℕ} {Site Color : Type*
   let ord := fun ε => ordinaryPhaseStress j f rows (loc ε) w.point
   have matchPhase (ε : ℝ) : (fun i => (recipe ε).phase i ∘ (e.symm : Eu n → M)) = loc ε :=
     funext (namedCoupledOrdinaryRecipe_chart base slots layout η F e ε)
-  have flat : loc 0 = fun i x => F (e.symm x) (slots i) := localSolvedObservations_zero _ _ _ _
+  have flat : loc 0 = fun i x => (F ∘ (e.symm : Eu n → M)) x (slots i) := localSolvedObservations_zero _ _ _ _
   have pt : ContDiff ℝ ∞ w.point := contDiff_const.add (contDiff_id.const_smul _)
   obtain ⟨r,hr,observed⟩ := coupledOrdinaryStress_uniform j f rows slots layout (fun a => η a ∘ e.symm)
     (F ∘ e.symm) w.point pt U K openU compact into sel fields δ positive
@@ -405,15 +434,17 @@ theorem fullOrdinaryRecipe_uniform_with_difference {s : ℕ} {Site Color : Type*
   intro ε small y hy
   have checks := observed ε small y hy
   change DifferentiableAt ℝ (ord ε) y ∧ DifferentiableAt ℝ (ordinaryPhaseStress j f rows
-    (fun i x => F (e.symm x) (slots i)) w.point) y ∧ _ at checks
+    (fun i x => (F ∘ (e.symm : Eu n → M)) x (slots i)) w.point) y ∧
+    dist (physicalShapeJetAt (ord ε) y) (physicalShapeJetAt (ordinaryPhaseStress j f rows
+      (fun i x => (F ∘ (e.symm : Eu n → M)) x (slots i)) w.point) y) < δ at checks
   rw [← flat] at checks
-  have on (t : ℝ) (x : Eu n) (hx : x ∈ w.domain) :
+  have hon (t : ℝ) (x : Eu n) (hx : x ∈ w.domain) :
       installed t x = ord t x + terminalTensorStressRead j (nonordinaryTerminalTensor w f x) := by
     exact (frameFromOrdinaryRecipe_model j w f rows (recipe t) e x hC (fun i => cutoff i x hx)).trans
       (by rw [matchPhase t])
   have difference : (fun z => installed ε z-installed 0 z) =ᶠ[𝓝 y] fun z => ord ε z-ord 0 z := by
     filter_upwards [domain.mem_nhds (within hy)] with x hx
-    rw [on ε x hx,on 0 x hx]
+    rw [hon ε x hx,hon 0 x hx]
     abel
   let diff := fun x => installed ε x-installed 0 x
   have localDer := checks.1.hasFDerivAt.sub checks.2.1.hasFDerivAt
@@ -568,7 +599,7 @@ theorem terminalPhysicalShape_reference_jet_of_model
   have bound := (dist_triangle (physicalShapeJetAt real y) (physicalShapeJetAt model y)
     (physicalShapeJetAt raw y)).trans (add_le_add funded (coupling.2 hm).le)
   exact ⟨hr,hm,(terminalTargetChange_jet T real raw y hr hraw).trans
-    (mul_le_mul_of_nonneg_left bound (norm_nonneg _))⟩
+    (mul_le_mul_of_nonneg_left bound (ContinuousLinearMap.opNorm_nonneg _))⟩
 
 end ReferenceJet
 
@@ -578,13 +609,13 @@ open Incidence.OldClassification Incidence.OldRows Incidence.BaselineBlocks
 open scoped AtlasParameterInstances
 
 variable {n p q v m k d s h : ℕ} {M W N U L R Reg Lab Donor Copy S Site Color : Type*}
-  [TopologicalSpace M] [ChartedSpace (Eu n) M] [T2Space M] [IsManifold 𝓘(ℝ,Eu n) ∞ M]
+  [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [T2Space M] [IsManifold 𝓘(ℝ,Eu n) ∞ M]
   [Fintype W] [Fintype N] [Fintype U] [Fintype L] [Fintype R] [Fintype Site]
   [Fintype Lab] [Fintype Donor] [Fintype Copy] [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
 
 local notation "IM" => 𝓘(ℝ,Eu n)
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
+private local instance opa_fintype_inst3 (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
+private local instance opa_fintype_inst4 (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
   Fintype.ofFinite _
 
 def fullRegisteredChartSample (ord : Fin v ≃ PhysicalRegisterNames n W) (numbers : PhysicalNumericWeights n U L R)
@@ -617,19 +648,19 @@ theorem fullRegisteredChartSample_first {pos : 0<n} (ord : Fin v ≃ PhysicalReg
   let weight := registeredFirstWeights ord numbers (first i)
   let α := fun a j => fderiv ℝ (G (input a) ∘ chartInv) z (b j)
   let g := fun y a => G (input a) (chartInv y)
-  let D := ContinuousLinearMap.pi fun a => fderiv ℝ (G (input a) ∘ chartInv) z
+  let «D» := ContinuousLinearMap.pi fun a => fderiv ℝ (G (input a) ∘ chartInv) z
   let V := PhysicalRegister.RawNames n W L R U
   let H : (V → ℝ) →L[ℝ] ℝ := ∑ a, weight a • ContinuousLinearMap.proj a
   have Hread (y : V → ℝ) : H y = ∑ a, weight a*y a := by
     simp [H,ContinuousLinearMap.sum_apply,smul_eq_mul]
-  have gder : HasFDerivAt g D z := hasFDerivAt_pi.mpr fun a => (regular a).hasFDerivAt
+  have gder : HasFDerivAt g «D» z := hasFDerivAt_pi.mpr fun a => (regular a).hasFDerivAt
   have same : (fun y => F (chartInv y) i) = H ∘ g := funext fun y => (Hread (g y)).symm
   rw [same,(H.hasFDerivAt.comp z gder).fderiv]
   apply (terminalCovectorBasis b).equivFun.injective
   rw [LinearEquiv.apply_symm_apply]
   funext a
   rw [terminalCovectorBasis_apply]
-  exact (Hread (D (b a))).trans (registeredFirstWeights_read ord numbers α (first i) a).symm
+  exact (Hread («D» (b a))).trans (registeredFirstWeights_read ord numbers α (first i) a).symm
 
 def registeredOrdinaryTensor (f : OldFrame n p q) (rows : OrdinaryFramePosition f → Fin m) (slots : Fin m → Fin s)
     (b : Basis (Fin n) ℝ (Eu n)) (P : Matrix (Fin n) (Fin v) ℝ) (first : Fin s → Fin v → ℝ) : HeldShapeTensor n q :=
@@ -674,7 +705,8 @@ theorem registeredReferenceShape_anchor {pos : 0<n} (j : S ≃ₗ[ℝ] Symmetric
     apply Finset.sum_congr rfl
     intro i _
     by_cases hi : f.kind i=.ordinary
-    · simp only [dif_pos hi,row,fullRegisteredChartSample_first ord numbers input G mark banks b e.symm (w.point y) reg]
+    · simp only [dif_pos hi, row]
+      rw [fullRegisteredChartSample_first ord numbers input G mark banks b (e.symm : Eu n → M) (w.point y) reg (slots (rows ⟨i, hi⟩))]
     · simp only [dif_neg hi]
   change terminalTensorStressRead j (ordinaryPhaseTensor f rows phase w.point y) + _ = terminalTensorStressRead j (_+_)
   rw [eqn,map_add]
@@ -735,16 +767,16 @@ theorem registeredOrdinaryModel_uniform_with_difference {pos : 0<n} (j : S ≃�
     compact (fun y hy => into (within hy)) sel (contDiffOn_pi.mpr smooth) domain within hC cutoff δ positive
   refine ⟨r,hr,?_⟩
   intro y hy
-  have near : total 0 =ᶠ[𝓝 y] raw := by
+  have «near» : total 0 =ᶠ[𝓝 y] raw := by
     filter_upwards [domain.mem_nhds (within hy)] with x hx
     exact registeredReferenceShape_anchor j w f rows base slots ord numbers input G mark banks b e layout η x hC
       (fun i => cutoff i x hx) (fun a => reg a _ (into hx))
-  have eqJet : physicalShapeJetAt (total 0) y = physicalShapeJetAt raw y := Prod.ext near.eq_of_nhds near.fderiv_eq
+  have eqJet : physicalShapeJetAt (total 0) y = physicalShapeJetAt raw y := Prod.ext «near».eq_of_nhds «near».fderiv_eq
   refine ⟨eqJet,?_⟩
   intro ε small
   obtain ⟨⟨smoothEq,bound⟩,diffReg,diffPaid⟩ := all ε small y hy
   have diffGerm : (fun x => total ε x-raw x) =ᶠ[𝓝 y] fun x => total ε x-total 0 x := by
-    filter_upwards [near] with x hx
+    filter_upwards [«near»] with x hx
     rw [hx]
   have diffBound : max ‖total ε y-raw y‖ ‖fderiv ℝ (fun x => total ε x-raw x) y‖ < δ := by
     have val : total ε y-raw y = total ε y-total 0 y := diffGerm.eq_of_nhds
@@ -754,8 +786,8 @@ theorem registeredOrdinaryModel_uniform_with_difference {pos : 0<n} (j : S ≃�
     (diffReg.hasFDerivAt.congr_of_eventuallyEq diffGerm).differentiableAt
   refine ⟨?_,relative,diffBound⟩
   have rawSmooth : DifferentiableAt ℝ (total 0) y ↔ DifferentiableAt ℝ raw y :=
-    ⟨fun h => (h.hasFDerivAt.congr_of_eventuallyEq near.symm).differentiableAt,
-     fun h => (h.hasFDerivAt.congr_of_eventuallyEq near).differentiableAt⟩
+    ⟨fun h => (h.hasFDerivAt.congr_of_eventuallyEq «near».symm).differentiableAt,
+     fun h => (h.hasFDerivAt.congr_of_eventuallyEq «near»).differentiableAt⟩
   have modelDiff : dist (physicalShapeJetAt (total ε) y) (physicalShapeJetAt raw y) < δ := eqJet ▸ bound
   refine ⟨smoothEq.trans rawSmooth,modelDiff,?_⟩
   intro J Ω₀ Ω₁ initial history hist hJ bill budget seen Hout instG instV T real anchor
@@ -864,8 +896,8 @@ theorem absoluteSignedEndpoint_dimension {n : ℕ} (hn : absoluteSignedEndpointT
 
 open Incidence.OldClassification Incidence.OldRows Incidence.BaselineBlocks Coefficients.FundedRestricted
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (h : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n h)) :=
+private local instance opa_fintype_inst5 (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
+private local instance opa_fintype_inst6 (n : ℕ) (h : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n h)) :=
   Fintype.ofFinite _
 
 /-- Elect the genuine registered graph once. Every deletion and every
@@ -952,7 +984,7 @@ variable {I Z N V S X : Type*} [Fintype I]
   [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
 
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+private local instance opaSubBilinAddCommGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
 /-- Apply A's measured joint election at the literal registered loss.
@@ -982,21 +1014,21 @@ theorem ae_absoluteMeasured_signed_patches {n p b e l : ℕ}
       let s := (a,second (q,a))
       s∈O → ∀ hi : Function.Injective (materialCubicForm (T s)),
       let W := materialCubicHeld (T s)
-      let D := supportedMaterialResidual (T s) hi (C (q,a))
+      let «D» := supportedMaterialResidual (T s) hi (C (q,a))
       let P := span ℝ (range (β s))
       n/20-1≤finrank ℝ P → finrank ℝ P≤l →
       (∀ L : Finset I, L.card=b → span ℝ (measuredTerminalLabel (β s) '' (L : Set I))=⊤) →
       e+b≤(Finset.univ.filter (fun i => mask s i≠0)).card+1 →
       (∀ L : Finset I, L.card=e → (∀ i∈L, mask s i≠0) →
         span ℝ (heldCubicSquare W P (measuredTerminalLabel (β s)) (mask s) '' (L : Set I))=⊤) →
-      (∀ v : W, ∀ x y : X, (v : LinearMap.BilinForm ℝ X) x y=v y x) →
+      (∀ v : W, ∀ x y : X, (v : LinearMap.BilinForm ℝ X) x y=(v : LinearMap.BilinForm ℝ X) y x) →
       (∀ x : X, x≠0 → finrank ℝ (W.subtype.flip x).ker≤n-1+13603*ceilSqrt n) →
       (∀ x y : X, LinearIndependent ℝ ![x,y] → finrank ℝ (doubleStressKernel W x y)≤13603*ceilSqrt n) →
-      (∀ v : D.ker, v≠0 → 97*n/100≤finrank ℝ (kernelForm W D v).range) →
-      ∃ hD : Function.Surjective D, ∀ (τ : D.ker) (sign : ℝ),
-        n/9≤signedInertiaIndex (materialStressQuadratic W D τ) sign →
-        let bad := materialAngularFailureCone W D ⊤ ∪ materialAngularFailureCone W D P
-        Nonempty (MaterialSignedGroupPatch W D hD τ sign bad (β s) (mask s)
+      (∀ v : «D».ker, v≠0 → 97*n/100≤finrank ℝ (kernelForm W «D» v).range) →
+      ∃ hD : Function.Surjective «D», ∀ (τ : «D».ker) (sign : ℝ),
+        n/9≤signedInertiaIndex (materialStressQuadratic W «D» τ) sign →
+        let bad := materialAngularFailureCone W «D» ⊤ ∪ materialAngularFailureCone W «D» P
+        Nonempty (MaterialSignedGroupPatch W «D» hD τ sign bad (β s) (mask s)
           96 (n/(17*96)) (n/9)) := by
   have positive : 0<n := by have h := (absoluteMeasuredEndpoint_dimension hn).source; omega
   exact ae_supported_material_signed_patches (J := 13603*ceilSqrt n) 27206 (by norm_num)
@@ -1032,8 +1064,8 @@ theorem ae_absoluteMeasured_registered_patches {n p : ℕ}
       read s = basis.equivFun.toContinuousLinearEquiv.toContinuousLinearMap →
       ∀ hframe : (frame s).range = B.ker, ∀ hi : Function.Injective (frame s),
       let j := measuredStressCoefficientFrame B (frame s) hframe hi
-      let D := (C (q,a)).toLinearMap.comp j.symm.toLinearMap
-      measuredSignedPatchConclusion (measuredHeldForms basis B) (measuredHeldResidual basis B D)
+      let «D» := (C (q,a)).toLinearMap.comp j.symm.toLinearMap
+      measuredSignedPatchConclusion (measuredHeldForms basis B) (measuredHeldResidual basis B «D»)
         (β s) (mask s) n (13603*(Nat.sqrt n+1)) (n/20) ((31*n+9)/10) (n/20) := by
   exact ae_original_measured_signed_group_patches 27206 (by norm_num) ((le_max_right _ _).trans hn)
     (funded_direction_fee_bound (absoluteMeasuredEndpoint_dimension hn).slice.positive)
@@ -1090,7 +1122,7 @@ theorem ae_absoluteMeasured_registered_both_signs {p : ℕ}
       (frame s).range = B.ker → ∃ j : Z ≃ₗ[ℝ] B.ker,
       (∀ z, (j z : PencilStressCoordinates n) = frame s z) ∧
       let W := measuredHeldForms basis B
-      let D := measuredHeldResidual basis B ((C (q,a)).toLinearMap.comp j.symm.toLinearMap)
+      let «D» := measuredHeldResidual basis B ((C (q,a)).toLinearMap.comp j.symm.toLinearMap)
       (∀ u : Fin 2 → Fin n → ℂ, LinearIndependent ℂ u →
         finrank ℂ (MaterialDirection.held (span ℂ (range u)) (fun i => (A i).map Complex.ofReal))
           ≤ 13603*(Nat.sqrt n+1)) →
@@ -1111,11 +1143,11 @@ theorem ae_absoluteMeasured_registered_both_signs {p : ℕ}
         IsMeasuredSquare basis B (σ (mvfderiv IM (g (joint i)) x))) →
       (∀ i j, i ≠ j → color i = color j → ({i,j} : Finset _) ∉ (active d).image name →
         IsMeasuredSquare basis B (σ (mvfderiv IM (g (joint i)) x)+σ (mvfderiv IM (g (joint j)) x))) →
-      ∃ hD : Function.Surjective D, ∀ τ : D.ker, τ ≠ 0 →
+      ∃ hD : Function.Surjective «D», ∀ τ : «D».ker, τ ≠ 0 →
         let P := span ℝ (range (β s))
-        let bad := materialAngularFailureCone W D ⊤ ∪ materialAngularFailureCone W D P
-        Nonempty (MaterialSignedGroupPatch W D hD τ 1 bad (β s) (mask s) 96 (n/(17*96)) (n/9)) ∧
-        Nonempty (MaterialSignedGroupPatch W D hD τ (-1) bad (β s) (mask s) 96 (n/(17*96)) (n/9)) := by
+        let bad := materialAngularFailureCone W «D» ⊤ ∪ materialAngularFailureCone W «D» P
+        Nonempty (MaterialSignedGroupPatch W «D» hD τ 1 bad (β s) (mask s) 96 (n/(17*96)) (n/9)) ∧
+        Nonempty (MaterialSignedGroupPatch W «D» hD τ (-1) bad (β s) (mask s) 96 (n/(17*96)) (n/9)) := by
   filter_upwards [ae_original_measured_signed_group_patches_of_range
     (J := 13603*(Nat.sqrt n+1)) (b := n/20) (e := (31*n+9)/10) (l := n/20)
     27206 (by norm_num) ((le_max_right _ _).trans hn)
@@ -1130,7 +1162,7 @@ theorem ae_absoluteMeasured_registered_both_signs {p : ℕ}
   obtain ⟨j, hj, elected⟩ := elect a ha hs basis B hread hframe
   refine ⟨j, hj, ?_⟩
   let W := measuredHeldForms basis B
-  let D := measuredHeldResidual basis B ((C (q,a)).toLinearMap.comp j.symm.toLinearMap)
+  let «D» := measuredHeldResidual basis B ((C (q,a)).toLinearMap.comp j.symm.toLinearMap)
   intro two first slot weight hw hrow hrank
   intro x d σ hg hlabel hzeros κ hκ hfloor hord hsingle hpair
   have twoReal (u v : X) (huv : LinearIndependent ℝ ![u,v]) :
@@ -1148,11 +1180,11 @@ theorem ae_absoluteMeasured_registered_both_signs {p : ℕ}
         · exact congrArg Prod.snd hz)
     rw [← Set.range_comp] at bound
     exact bound.trans (two _ hi)
-  have rankReal := measured_residual_rank_of_weighted_ordinary basis B D
+  have rankReal := measured_residual_rank_of_weighted_ordinary basis B «D»
     first slot weight hw
     (fun i => recordedMaterialTable_square A (slot i) (weight i) (first i) (hrow i)) _ hrank
   rw [hlabel] at elected ⊢
-  exact measured_signed_patches_both_signs_of_double material x d hg σ reg hdet hcard coords basis B D (mask s)
+  exact measured_signed_patches_both_signs_of_double material x d hg σ reg hdet hcard coords basis B «D» (mask s)
     loss cost hsize hcost hzeros κ hκ hfloor twoReal rankReal hord hsingle hpair elected
 
 open scoped AtlasParameterInstances
@@ -1199,7 +1231,7 @@ theorem ae_absoluteMeasured_registered_released_both_signs {p : ℕ}
       (frame s).range = B.ker → ∃ j : Z ≃ₗ[ℝ] B.ker,
       (∀ z, (j z : PencilStressCoordinates n) = frame s z) ∧
       let W := measuredHeldForms basis B
-      let D := measuredHeldResidual basis B ((C (q,a)).toLinearMap.comp j.symm.toLinearMap)
+      let «D» := measuredHeldResidual basis B ((C (q,a)).toLinearMap.comp j.symm.toLinearMap)
       (∀ u : Fin 2 → Fin n → ℂ, LinearIndependent ℂ u →
         finrank ℂ (MaterialDirection.held (span ℂ (range u)) (fun i => (A i).map Complex.ofReal))
           ≤ 13603*(Nat.sqrt n+1)) →
@@ -1224,11 +1256,11 @@ theorem ae_absoluteMeasured_registered_released_both_signs {p : ℕ}
         IsMeasuredSquare basis B (σ (mvfderiv IM (field (joint i)) x))) →
       (∀ i j, i ≠ j → color i = color j → ({i,j} : Finset _) ∉ (active d).image name →
         IsMeasuredSquare basis B (σ (mvfderiv IM (field (joint i)) x)+σ (mvfderiv IM (field (joint j)) x))) →
-      ∃ hD : Function.Surjective D, ∀ τ : D.ker, τ ≠ 0 →
+      ∃ hD : Function.Surjective «D», ∀ τ : «D».ker, τ ≠ 0 →
         let P := span ℝ (range (β s))
-        let bad := materialAngularFailureCone W D ⊤ ∪ materialAngularFailureCone W D P
-        Nonempty (MaterialSignedGroupPatch W D hD τ 1 bad (β s) (mask s) 96 (n/(17*96)) (n/9)) ∧
-        Nonempty (MaterialSignedGroupPatch W D hD τ (-1) bad (β s) (mask s) 96 (n/(17*96)) (n/9)) := by
+        let bad := materialAngularFailureCone W «D» ⊤ ∪ materialAngularFailureCone W «D» P
+        Nonempty (MaterialSignedGroupPatch W «D» hD τ 1 bad (β s) (mask s) 96 (n/(17*96)) (n/9)) ∧
+        Nonempty (MaterialSignedGroupPatch W «D» hD τ (-1) bad (β s) (mask s) 96 (n/(17*96)) (n/9)) := by
   filter_upwards [ae_original_measured_signed_group_patches_of_range
     (J := 13603*(Nat.sqrt n+1)) (b := n/20) (e := (31*n+9)/10) (l := n/20)
     27206 (by norm_num) ((le_max_right _ _).trans hn)
@@ -1246,9 +1278,8 @@ theorem ae_absoluteMeasured_registered_released_both_signs {p : ℕ}
   obtain ⟨j, hj, elected⟩ := elect a ha hs basis B hread hframe
   refine ⟨j, hj, ?_⟩
   let W := measuredHeldForms basis B
-  let D := measuredHeldResidual basis B ((C (q,a)).toLinearMap.comp j.symm.toLinearMap)
+  let «D» := measuredHeldResidual basis B ((C (q,a)).toLinearMap.comp j.symm.toLinearMap)
   intro two center y hy omitted
-  dsimp only
   let first := releasedMaterialFirsts atlas parameters f₀ b₀ (releasedNames omitted) center (q,y)
   intro slot weight hw hrow field material
   intro x d σ hg hlabel hzeros κ hκ hfloor hord hsingle hpair
@@ -1276,11 +1307,11 @@ theorem ae_absoluteMeasured_registered_released_both_signs {p : ℕ}
       (fun i => (mul_eq_zero.mp (hz i)).resolve_left (ht i))
     have cut : 97*n/100 ≤ 98*n/100 := Nat.div_le_div_right (by omega)
     exact cut.trans bound.le
-  have rankReal := measured_residual_rank_of_weighted_ordinary basis B D
+  have rankReal := measured_residual_rank_of_weighted_ordinary basis B «D»
     first slot weight hw
     (fun i => recordedMaterialTable_square A (slot i) (weight i) (first i) (hrow i)) _ releasedRank
   rw [hlabel] at elected ⊢
-  exact measured_signed_patches_both_signs_of_double material x d hg σ reg hdet hcard coords basis B D (mask s)
+  exact measured_signed_patches_both_signs_of_double material x d hg σ reg hdet hcard coords basis B «D» (mask s)
     loss cost hsize hcost hzeros κ hκ hfloor twoReal rankReal hord hsingle hpair elected
 
 #print axioms ae_absoluteMeasured_registered_released_both_signs
@@ -1329,7 +1360,7 @@ theorem ae_absoluteMeasured_registered_affine_both_signs {p : ℕ}
       (frame s).range = B.ker → ∃ j : Z ≃ₗ[ℝ] B.ker,
       (∀ z, (j z : PencilStressCoordinates n) = frame s z) ∧
       let W := measuredHeldForms basis B
-      let D := measuredHeldResidual basis B ((C (q,a)).toLinearMap.comp j.symm.toLinearMap)
+      let «D» := measuredHeldResidual basis B ((C (q,a)).toLinearMap.comp j.symm.toLinearMap)
       (∀ u : Fin 2 → Fin n → ℂ, LinearIndependent ℂ u →
         finrank ℂ (MaterialDirection.held (span ℂ (range u)) (fun i => (A i).map Complex.ofReal))
           ≤ 13603*(Nat.sqrt n+1)) →
@@ -1352,11 +1383,11 @@ theorem ae_absoluteMeasured_registered_affine_both_signs {p : ℕ}
         IsMeasuredSquare basis B (σ (mvfderiv IM (field (joint i)) x))) →
       (∀ i j, i ≠ j → color i = color j → ({i,j} : Finset _) ∉ (active d).image name →
         IsMeasuredSquare basis B (σ (mvfderiv IM (field (joint i)) x)+σ (mvfderiv IM (field (joint j)) x))) →
-      ∃ hD : Function.Surjective D, ∀ τ : D.ker, τ ≠ 0 →
+      ∃ hD : Function.Surjective «D», ∀ τ : «D».ker, τ ≠ 0 →
         let P := span ℝ (range (β s))
-        let bad := materialAngularFailureCone W D ⊤ ∪ materialAngularFailureCone W D P
-        Nonempty (MaterialSignedGroupPatch W D hD τ 1 bad (β s) (mask s) 96 (n/(17*96)) (n/9)) ∧
-        Nonempty (MaterialSignedGroupPatch W D hD τ (-1) bad (β s) (mask s) 96 (n/(17*96)) (n/9)) := by
+        let bad := materialAngularFailureCone W «D» ⊤ ∪ materialAngularFailureCone W «D» P
+        Nonempty (MaterialSignedGroupPatch W «D» hD τ 1 bad (β s) (mask s) 96 (n/(17*96)) (n/9)) ∧
+        Nonempty (MaterialSignedGroupPatch W «D» hD τ (-1) bad (β s) (mask s) 96 (n/(17*96)) (n/9)) := by
   have dim : finrank ℝ E₁ = n := by simpa using Module.finrank_eq_card_basis b₀
   have groups := ae_absoluteMeasured_registered_released_both_signs
     (joint := joint) (basic := basic) (color := color) (count := count) (live := live)
