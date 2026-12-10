@@ -32,6 +32,9 @@ theorem reference_projection_estimate (g : Draft.Metric n M) (f P u : M → Amb)
     (p : referenceDerivativeBound g f P a) (h : referenceDerivativeBound g f u b) (x : M) :
     ‖(Nrm u x).starProjection-(Nrm P x).starProjection‖≤4*(a+b) := by
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+  letI metricNorm (x : M) : NormedAddCommGroup (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) x) :=
+    (g.toRiemannianMetric.toCore x).toNormedAddCommGroupOfTopology
+      (g.toRiemannianMetric.continuousAt x) (g.toRiemannianMetric.isVonNBounded x)
   let A := mvfderiv IM f x
   let B := mvfderiv IM P x
   let C := mvfderiv IM u x
