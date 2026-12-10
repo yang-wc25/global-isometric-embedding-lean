@@ -1,5 +1,3 @@
-import CriticalEmbedding.Coefficients.NativeFundedPostFrame
-import CriticalEmbedding.Coefficients.NativePrefixChartMaterials
 import CriticalEmbedding.Convergence.PhysicalTerminalReferenceJets
 
 /-! The positive chart cutoff gives a whole open domain on which the
