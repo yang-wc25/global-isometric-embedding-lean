@@ -113,7 +113,7 @@ end FourPart
 
 section Smooth
 
-variable {n q : ℕ} {S M ι : Type*} [Fintype ι] [TopologicalSpace M]
+variable {n q : ℕ} {S M «ι» : Type*} [Fintype «ι»] [TopologicalSpace M]
   [ChartedSpace (Eu n) M] [IsManifold 𝓘(ℝ,Eu n) ∞ M]
   [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
 
@@ -128,16 +128,16 @@ local notation "Table" => (Shape) × (X →L[ℝ] (Shape))
 reached correction and the smoothing scale. The continued normal frame
 and the spatial derivative are those of the actual smoothed immersion. -/
 theorem exists_funded_smoothed_jet_room (g : CriticalEmbedding.Reference.Draft.Metric n M)
-    (atlas : BufferedScalarAtlas ι n M) (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (atlas : BufferedScalarAtlas «ι» n M) (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (R radius : ℝ) (hr : 0<radius) :
-    ∃ cap>(0:ℝ), cap≤1 ∧ ∀ (c : ι→X) (s : {r : ℝ // 0<r}), (s:ℝ)≤1 →
+    ∃ cap>(0:ℝ), cap≤1 ∧ ∀ (c : «ι»→X) (s : {r : ℝ // 0<r}), (s:ℝ)≤1 →
     ∀ μ : ℝ,0<μ → μ≤1 → ∀ (F W : M→Y) (hF : ContMDiff IM IY ∞ F) (hW : ContMDiff IM IY ∞ W),
       (∀ x v, |originalResidual g F x v v|≤(1/2:ℝ)*g.inner x v v) →
       ‖atlas.lowPosition c s W hW‖≤cap → ∀ (m : ℕ) (b : ℝ), 0<b → 2*b≤atlas.radius →
-    ∀ D : SymmetricTensorSection (I:=IM) (M:=M),
-    let pair := smoothedCorrectionPair m ((s:ℝ)*b) atlas.part atlas.chart atlas.cutoff W D
+    ∀ «D» : SymmetricTensorSection (I:=IM) (M:=M),
+    let pair := smoothedCorrectionPair m ((s:ℝ)*b) atlas.part atlas.chart atlas.cutoff W «D»
     let current := installedPosition F pair.1 ((s:ℝ)*μ)
-    ∀ (i : ι) (O : Set X), IsOpen O → O⊆atlas.observationSet c s i →
+    ∀ (i : «ι») (O : Set X), IsOpen O → O⊆atlas.observationSet c s i →
     let chart := atlas.chart i
     let f := nativePosition (F ∘ (chart.symm : X→M)) (c i) s
     let fbar := nativePosition (current ∘ (chart.symm : X→M)) (c i) s
@@ -154,9 +154,9 @@ theorem exists_funded_smoothed_jet_room (g : CriticalEmbedding.Reference.Draft.M
   obtain ⟨cap,hcap,unit,pay⟩ := ReachedShape.smoothed_material_shape_jet_window g atlas q j R
     (radius/4) (by positivity)
   refine ⟨cap,hcap,unit,?_⟩
-  intro c s hs μ hp hμ F W hF hW metric size m b hb hbuf D pair current i O ho sub chart f fbar jets
+  intro c s hs μ hp hμ F W hF hW metric size m b hb hbuf «D» pair current i O ho sub chart f fbar jets
     frame strength ν columns actual smoothed y hy differentiable target old
-  have nearby := pay c s hs μ hp hμ F W hF hW metric size m b hb hbuf D i O ho sub
+  have nearby := pay c s hs μ hp hμ F W hF hW metric size m b hb hbuf «D» i O ho sub
     jets frame strength columns y hy differentiable
   exact (dist_triangle (physicalShapeJetAt smoothed y) (physicalShapeJetAt actual y) target).trans_lt
     (by linarith only [nearby,old])
