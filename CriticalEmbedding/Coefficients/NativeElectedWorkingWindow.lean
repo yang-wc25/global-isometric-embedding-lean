@@ -2,7 +2,7 @@ import CriticalEmbedding.Coefficients.NativePolarHistoryRegularity
 import CriticalEmbedding.Coefficients.NativeFundedWindowPosition
 import CriticalEmbedding.Coefficients.NativeElectedInitialCharge
 import CriticalEmbedding.Coefficients.OriginalHeldPencil
-import CriticalEmbedding.Coefficients.NativeIncomingPulseSpeed
+import CriticalEmbedding.Coefficients.NativeTransportedTerminalReaders
 import Mathlib.Geometry.Manifold.Instances.Icc
 
 /-! The original H2 graph and all its realized ordinary and pulse
@@ -99,17 +99,6 @@ local notation "Tread" B:arg spray:arg q:arg pulse:arg => SliceCoordinates.elect
   seed orderₚ radius₁ B spray (workingRawDecode (n := n) q) pulse
 
 
-private abbrev workingSignedSolution (e : ℝ) : Prop :=
-  let layout := CoupledQuint.measuring pos «D».name
-    (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
-  let base := fun (x : M) (i : Fin («D».beforePulse+1)) =>
-    restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x
-  (∀ y : PaidMark n M lowerₚ upperₚ,∀ form : originalHeldForms y.1
-      (nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code e y),form ≠ 0 →
-    n/8≤sigPos form.val.toQuadraticMap ∧ n/8≤sigNeg form.val.toQuadraticMap) ∧
-  ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ (solvedScalarFamily layout ds base e) ∧
-  ∀ x,couplingOperator (layout.operator ds) (e,x) (solvedScalarFamily layout ds base e x)=base x
-
 variable (hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
   (ratios : Fin «D».beforePulse → ℝ) (rp rt strength A price η μ : ℝ)
   (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
@@ -174,25 +163,12 @@ recipe. The immersion of each successor is paid by its true polar door. -/
 theorem original_prefix_smooth_immersions
     (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (refImm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i,range (χ i)⊆Icc 0 1)
-    (hs : 0<strength) (solved : workingSignedSolution «D» raw z m ρ θ d ds δ C code ε) :
+    (hs : 0<strength) (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε) :
     ∀ j≤bCount+1,
       let F := historyMap (n := n) innerData paid physical width α pulseWidth αp j
       ContMDiff IM 𝓘(ℝ,Target) ∞ F ∧ ∀ x,Injective (mfderiv IM 𝓘(ℝ,Target) F x) := by
-  have realDoors := (critical_history_doors «D» h₇ innerData columns u height s width α pulseWidth αp).mpr doors
-  have φ := contMDiff_pi_module_iff.mp solved.2.1
-  have axes := actualHeightColumns_vertical_contMDiff (inventory_target_size (M := M) (n := n) (pos := pos) «D») innerData f u physicalHeight s
-    place.smooth (inventoryHeight_smooth «D» hh) place.immersive place.door weak member₄
-  have moved (i : Fin 4) : ContMDiff IM 𝓘(ℝ,Target) ∞ (fun x => (innerData).weight i x • (paid).weak i x) :=
-    contMDiffOn_univ.mp (actualHeightColumns_weighted_weak_contMDiffOn (inventory_target_size (M := M) (n := n) (pos := pos) «D»)
-      innerData f u physicalHeight s refSmooth refImm place.smooth place.immersive place.door weak member₄
-      univ i (fields.2.2.2.2.2 i).contMDiffOn)
-  have amp (i : Fin bCount) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ ((innerData).amplitude i) :=
-    physicalDonorWeight_smooth χ regular ranged upperSiteLabel hs i.castSucc
-  have smooth := realized_history_maps_smooth innerData paid physical width α pulseWidth αp
-    place.graph_smooth place.graph_immersive realDoors amp (fun i => φ i.castSucc) axes.1 axes.2
-    fields.1 moved contMDiff_const (φ (Fin.last bCount))
-  have inj := realized_history_immersions innerData paid physical width α pulseWidth αp place.graph_immersive realDoors
-  exact fun j hj => ⟨smooth j hj,inj j hj⟩
+  exact HistoryCoordinates.prefix_smooth_immersions (hh:=hh) (place:=place) width pulseWidth doors
+    refSmooth refImm regular ranged hs solved
 
 local notation "lastLift" => (fun x : M => LinearIsometry.comp
   (LinearIsometryEquiv.toLinearIsometry (inventoryGraphCoordinates «D» h₇))
@@ -204,8 +180,8 @@ variable (rawSmooth : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,�
   (core : RetainedSite n («D».beforePulse+1) → Set M) (copies : ClosedCopyPrograms «D».name core d ds) (terminalWidth : Installation.FiniteInstallationFamily.Scale)
 
 local notation "ψ" => originalPaidCopyWeight core copies
-local notation "paidPhase" => (fun i : Fin (bCount+1) => Fin.lastCases (innerData).pulsePhase (innerData).phase i)
-local notation "paidStrength" => fundedHistoryStrength «D» χ strength (fun x => (speed x).val)
+local notation "paidPhase" => (fun i : Fin (bCount+1) => Fin.lastCases (Recipe.pulsePhase innerData) (Recipe.phase innerData) i)
+local notation "paidStrength" => fundedHistoryStrength «D» χ strength (fun x => Subtype.val (speed x))
 local notation "invoice" => nativeFundedMaterials (N := criticalDim n) «D» H₁ z m raw rawSmooth ε ψ
   table lastLift paidPhase paidStrength
 
@@ -219,7 +195,8 @@ private local instance normalComplete (x : M) : CompleteSpace (Nrm x) := FiniteD
 
 variable {«ι» : Type*} [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M) (a : «ι»)
 local notation "oldChart" => atlas.chart a
-local notation "pull" => ((oldChart).symm : Model → M)
+private abbrev workingChartInverse (i : «ι») : Model → M := (atlas.chart i).symm
+local notation "pull" => workingChartInverse atlas a
 local notation "Hchart" => terminalDebitChartData H₁ pull
 local notation "plan" => nativeInvoicePlan (N := criticalDim n) «D» z m raw pull ε ψ Hchart
 local notation "Local" => Window (Register n) (physicalTerminalLabels H₁) (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n)
@@ -244,7 +221,7 @@ on the entire working domain. -/
 theorem original_working_window_readings
     (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (refImm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i,range (χ i)⊆Icc 0 1) (hs : 0<strength)
-    (solve : workingSignedSolution «D» raw z m ρ θ d ds δ C code ε)
+    (solve : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (J : ℕ) (U : Set Model) (openU : IsOpen U) (target : U⊆(oldChart).target) (init : Ev → ℝ)
     (hist : HistoryPrices) (lead late : ℝ) (pricing : fixedReceipt J U init hist lead late)
     (widthEq : window.scale=terminalWidth) (ampEq : window.μ=αt) (holdEq : window.C=strength) :
