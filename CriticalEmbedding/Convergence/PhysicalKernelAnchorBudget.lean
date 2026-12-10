@@ -16,6 +16,7 @@ open Set Filter Function Metric Manifold IsManifold Bundle GlobalEmbedding.Paper
 open scoped NNReal ContDiff Topology BigOperators
 namespace CriticalEmbedding.Convergence
 open CriticalEmbedding.Phase1 Correction.IntegerCarriers Correction.Phase1 Endpoint Smoothing NewBatch09 Installation Installation.PolarGap
+set_option quotPrecheck false
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 set_option maxHeartbeats 1300000
 set_option synthInstance.maxHeartbeats 120000
@@ -50,7 +51,7 @@ theorem kernelAnchor_of_model_prices (c : KernelAtlasChart B F i) (o : X)
     apply mul_le_mul_of_nonneg_left _ inc.property
     change ‖c.coordinates (s-w)‖ ≤ _
     rw [map_sub]
-    exact (norm_sub_le _ _).trans (add_le_add_left (reader w) _)
+    exact (norm_sub_le _ _).trans (add_le_add le_rfl (reader w))
   have split : ‖s‖ ≤ ‖(k:S)‖+‖w‖ := by
     change ‖s‖ ≤ ‖s-w‖+‖w‖
     simpa only [sub_add_cancel] using norm_add_le (s-w) w
@@ -58,10 +59,10 @@ theorem kernelAnchor_of_model_prices (c : KernelAtlasChart B F i) (o : X)
   have coefficient : 0 ≤ 1+(inc:ℝ)*(coord:ℝ) := by positivity
   have splitPaid : ‖s‖ ≤ (inc:ℝ)*‖c.coordinates s‖+((1+(inc:ℝ)*(coord:ℝ))*(right:ℝ))*‖B o s‖ := by
     calc
-      _ ≤ (inc:ℝ)*(‖c.coordinates s‖+(coord:ℝ)*‖w‖)+‖w‖ := split.trans (add_le_add_right hk _)
+      _ ≤ (inc:ℝ)*(‖c.coordinates s‖+(coord:ℝ)*‖w‖)+‖w‖ := split.trans (add_le_add hk le_rfl)
       _ = (inc:ℝ)*‖c.coordinates s‖+(1+(inc:ℝ)*(coord:ℝ))*‖w‖ := by ring
       _ ≤ (inc:ℝ)*‖c.coordinates s‖+(1+(inc:ℝ)*(coord:ℝ))*((right:ℝ)*‖B o s‖) :=
-        add_le_add_left (mul_le_mul_of_nonneg_left hw coefficient) _
+        add_le_add le_rfl (mul_le_mul_of_nonneg_left hw coefficient)
       _ = _ := by ring
   unfold materialKernelAnchor
   rw [show (1/(1+(inc:ℝ)+(1+(inc:ℝ)*(coord:ℝ))*(right:ℝ)))*‖s‖ =
@@ -69,12 +70,16 @@ theorem kernelAnchor_of_model_prices (c : KernelAtlasChart B F i) (o : X)
   apply (div_le_iff₀ d).2
   apply splitPaid.trans
   have hi : (inc:ℝ) ≤ 1+(inc:ℝ)+(1+(inc:ℝ)*(coord:ℝ))*(right:ℝ) := by
-    linarith only [mul_nonneg coefficient right.property]
+    have hprod : 0 ≤ (1+(inc:ℝ)*(coord:ℝ))*(right:ℝ) := mul_nonneg coefficient right.property
+    linarith only [hprod]
   have hr : (1+(inc:ℝ)*(coord:ℝ))*(right:ℝ) ≤ 1+(inc:ℝ)+(1+(inc:ℝ)*(coord:ℝ))*(right:ℝ) := by
     linarith only [inc.property]
-  rw [add_mul]
-  exact add_le_add ((mul_le_mul_of_nonneg_right hi (norm_nonneg _)).trans_eq (mul_comm _ _))
-    ((mul_le_mul_of_nonneg_right hr (norm_nonneg _)).trans_eq (mul_comm _ _))
+  calc
+    (inc:ℝ)*‖c.coordinates s‖+((1+(inc:ℝ)*(coord:ℝ))*(right:ℝ))*‖B o s‖
+      ≤ (1+(inc:ℝ)+(1+(inc:ℝ)*(coord:ℝ))*(right:ℝ))*‖c.coordinates s‖ +
+        (1+(inc:ℝ)+(1+(inc:ℝ)*(coord:ℝ))*(right:ℝ))*‖B o s‖ :=
+        add_le_add (mul_le_mul_of_nonneg_right hi (norm_nonneg _)) (mul_le_mul_of_nonneg_right hr (norm_nonneg _))
+    _ = (‖c.coordinates s‖+‖B o s‖)*(1+(inc:ℝ)+(1+(inc:ℝ)*(coord:ℝ))*(right:ℝ)) := by ring
 
 /-- If the center already has an elected kernel graph, use its own
 inclusion and coordinates. Its fiber equivalence proves the estimate
@@ -86,7 +91,7 @@ theorem kernelAnchor_of_actual_chart (c : KernelAtlasChart B F i) (o : X) (inO :
   · intro k
     have val : c.inclusion o (c.coordinates k) = (k:S) := by
       rw [c.inclusion_eq o inO,c.coordinates_eq o inO,ContinuousLinearEquiv.apply_symm_apply]
-    simpa only [val] using (c.inclusion o).le_opNorm (c.coordinates k)
+    simpa only [val, coe_nnnorm] using (c.inclusion o).le_opNorm (c.coordinates k)
   · exact fun v ↦ c.coordinates.le_opNorm v
 
 /-- Price a finite menu of normed model conversions before any of the
@@ -105,7 +110,7 @@ theorem finiteMaterialKernelAnchor_spec {I : Type*} [Fintype I] (inc coord right
     ∀ s : S, finiteMaterialKernelAnchor inc coord right*‖s‖ ≤ ‖c.coordinates s‖+‖B o s‖ := by
   classical
   have sum (p : I → ℝ≥0) : p a ≤ ∑ x,p x :=
-    Finset.single_le_sum (fun x _ ↦ zero_le (p x)) (Finset.mem_univ a)
+    Finset.single_le_sum (f := p) (fun _ _ ↦ bot_le) (Finset.mem_univ a)
   exact kernelAnchor_of_model_prices c o _ _ _ R inverse
     (fun v ↦ (kernel v).trans (mul_le_mul_of_nonneg_right (show (inc a:ℝ) ≤ ((∑ x,inc x:ℝ≥0):ℝ) from sum _) (norm_nonneg _)))
     (fun v ↦ (reader v).trans (mul_le_mul_of_nonneg_right (show (coord a:ℝ) ≤ ((∑ x,coord x:ℝ≥0):ℝ) from sum _) (norm_nonneg _)))
@@ -114,7 +119,7 @@ theorem finiteMaterialKernelAnchor_spec {I : Type*} [Fintype I] (inc coord right
 end Anchor
 
 section Material
-variable {κ ι J S F M : Type*} {n q : ℕ} [DecidableEq κ] [Fintype J] [DecidableEq J]
+variable {κ «ι» J S F M : Type*} {n q : ℕ} [DecidableEq κ] [Fintype J] [DecidableEq J]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
@@ -122,8 +127,8 @@ local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "Q" => E q
 local notation "Row" => κ →₀ ℤ
-local notation "Site" => MixedPhysicalSite κ ι n M
-local notation "Word" => MixedIntegerWord κ ι S F n q
+local notation "Site" => MixedPhysicalSite κ «ι» n M
+local notation "Word" => MixedIntegerWord κ «ι» S F n q
 local notation "Form" => X →L[ℝ] X →L[ℝ] ℝ
 
 /-- Only the row's first derivative and the finitely many phase Hessians
@@ -213,16 +218,16 @@ def materialPencilDetPrice (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Ba
     (u : Module.Basis J ℝ F) (γ : {x : ℝ // 0 < x}) (Qbar : ℝ≥0) : ℝ≥0 :=
   (mixed_carrier_determinant_prices_of_kernel_columns j β u (kernelColumnPrice u γ) (kernelColumnPrice u γ).2 Qbar).choose
 
-theorem materialKernelChart_minor (D : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X)
+theorem materialKernelChart_minor («D» : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (β : Module.Basis J ℝ (StrongDual ℝ X)) (u : Module.Basis J ℝ F)
     (γ : {x : ℝ // 0 < x}) (Qbar : ℝ≥0) (o : X) (r ε H₂ Δ w : ℝ)
     (hε : 0 ≤ ε) (small : ε ≤ (γ:ℝ)/2) (hH : 0 ≤ H₂) (hd : 0 < Δ) (hw : 0 < w)
-    (inChart : ball o r ⊆ D.kernel.domain)
-    (anchor : o ∈ ball o r → ∀ s : S, (γ:ℝ)*‖s‖ ≤ ‖D.kernel.coordinates s‖+‖D.B o s‖)
-    (drift : ∀ y ∈ ball o r, ‖D.B y-D.B o‖ ≤ ε)
-    (fast : ∀ l ∈ D.label.support, w ≤ D.wavelength l) (mass : (∑ l ∈ D.label.support, |(D.label l:ℝ)|) ≤ 4)
-    (phase : ∀ l ∈ D.label.support, ContDiffOn ℝ ∞ (D.phase l) (ball o r))
-    (hess : ∀ x ∈ ball o r, ∀ l ∈ D.label.support, ‖iteratedFDeriv ℝ 2 (D.phase l) x‖ ≤ H₂)
+    (inChart : ball o r ⊆ «D».kernel.domain)
+    (anchor : o ∈ ball o r → ∀ s : S, (γ:ℝ)*‖s‖ ≤ ‖«D».kernel.coordinates s‖+‖«D».B o s‖)
+    (drift : ∀ y ∈ ball o r, ‖«D».B y-«D».B o‖ ≤ ε)
+    (fast : ∀ l ∈ «D».label.support, w ≤ «D».wavelength l) (mass : (∑ l ∈ «D».label.support, |(«D».label l:ℝ)|) ≤ 4)
+    (phase : ∀ l ∈ «D».label.support, ContDiffOn ℝ ∞ («D».phase l) (ball o r))
+    (hess : ∀ x ∈ ball o r, ∀ l ∈ «D».label.support, ‖iteratedFDeriv ℝ 2 («D».phase l) x‖ ≤ H₂)
     (ξ₀ : StrongDual ℝ X) (e₀ : ℝ) :
     let V := kernelColumnPrice u γ
     let t := materialPencilColumnCost j β
@@ -231,36 +236,36 @@ theorem materialKernelChart_minor (D : Word) (j : S ≃ₗ[ℝ] SymmetricSquare 
     let L := det*Real.toNNReal (t*(V:ℝ))
     let driftCost := (det:ℝ)*t*(Qbar:ℝ)*(ε*(V:ℝ)/(γ:ℝ))
     let radius := e₀+4*H₂*r
-    let a := fun x : X ↦ Complex.exp (Complex.I*((∑ l ∈ D.label.support,
-      (D.label l:ℝ)*D.phase l x/D.wavelength l : ℝ):ℂ))
+    let a := fun x : X ↦ Complex.exp (Complex.I*((∑ l ∈ «D».label.support,
+      («D».label l:ℝ)*«D».phase l x/«D».wavelength l : ℝ):ℂ))
     let κ₀ := fun x ↦ (-Complex.I*(w:ℂ)*(a x)⁻¹) • fderiv ℝ a x
     let mat := fun x (v : X →L[ℝ] ℂ) ↦ (fun k l ↦ coordinatePencilOperator j (Complex.reCLM.comp v)
-      (D.kernel.inclusion x) (β l) (u k) : Matrix J J ℝ)
+      («D».kernel.inclusion x) (β l) (u k) : Matrix J J ℝ)
     ‖q₀‖ + max 0 radius ≤ (Qbar:ℝ) → dist (κ₀ o) q₀ ≤ e₀ →
-    Δ+driftCost+(L:ℝ)*radius ≤ |(mat o q₀).det| →
-    (∀ x ∈ ball o r, ∀ k, ‖D.kernel.inclusion x (u k)‖ ≤ (V:ℝ)) ∧
-      ∀ x ∈ ball o r, Δ ≤ D.kernelDet j β u w x := by
+    Δ+driftCost+(L:ℝ)*radius ≤ |Matrix.det (mat o q₀)| →
+    (∀ x ∈ ball o r, ∀ k, ‖«D».kernel.inclusion x (u k)‖ ≤ (V:ℝ)) ∧
+      ∀ x ∈ ball o r, Δ ≤ «D».kernelDet j β u w x := by
   intro V t det q₀ L driftCost radius a κ₀ mat cap center reserve
   let U := ∑ l, ‖u l‖
   have pos : 0 < (γ:ℝ)-ε := by linarith only [small,γ.property]
-  have lower := mixed_carrier_kernel_columns_of_row_drift D.kernel u o r inChart γ ε γ.2 hε
+  have lower := mixed_carrier_kernel_columns_of_row_drift «D».kernel u o r inChart γ ε γ.2 hε
     (sub_pos.mp pos) anchor drift
   have upper : U/((γ:ℝ)-ε) ≤ V := by
     change U/((γ:ℝ)-ε) ≤ 2*U/(γ:ℝ)
     apply (div_le_div_iff₀ pos γ.2).2
     nlinarith only [mul_nonneg (show 0 ≤ U from Finset.sum_nonneg fun _ _ ↦ norm_nonneg _)
       (show 0 ≤ (γ:ℝ)-2*ε by linarith only [small])]
-  have values (x : X) (hx : x ∈ ball o r) (k : J) : ‖D.kernel.inclusion x (u k)‖ ≤ V :=
+  have values (x : X) (hx : x ∈ ball o r) (k : J) : ‖«D».kernel.inclusion x (u k)‖ ≤ V :=
     (lower.1 x hx k).trans upper
   have nonneg : 0 ≤ ε*(V:ℝ)/(γ:ℝ) := div_nonneg (mul_nonneg hε V.2) γ.2.le
   let diff : ℝ≥0 := ⟨ε*(V:ℝ)/(γ:ℝ),nonneg⟩
-  have motion (x : X) (hx : x ∈ ball o r) (k : J) : ‖D.kernel.inclusion x (u k)-D.kernel.inclusion o (u k)‖ ≤ (diff:ℝ) :=
+  have motion (x : X) (hx : x ∈ ball o r) (k : J) : ‖«D».kernel.inclusion x (u k)-«D».kernel.inclusion o (u k)‖ ≤ (diff:ℝ) :=
     (lower.2 x hx k).trans (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left upper hε) γ.2.le)
   have paid := (mixed_carrier_determinant_prices_of_kernel_columns j β u V V.2 Qbar).choose_spec.2
-    diff o r D.kernel.inclusion q₀ radius cap values motion
-  have guard := mixed_carrier_nominal_gap_on_open_ball D.kernel j β u o r inChart D.label D.phase D.wavelength
+    diff o r «D».kernel.inclusion q₀ radius cap values motion
+  have guard := mixed_carrier_nominal_gap_on_open_ball «D».kernel j β u o r inChart «D».label «D».phase «D».wavelength
     hw hH hd fast mass phase hess ξ₀ L e₀ driftCost center paid.1 paid.2 reserve
-  have matchPencil := (mixed_carrier_actual_pencil_coordinate D.kernel j β u D.label D.phase D.wavelength hw fast).2.2
+  have matchPencil := (mixed_carrier_actual_pencil_coordinate «D».kernel j β u «D».label «D».phase «D».wavelength hw fast).2.2
   refine ⟨values,?_⟩
   intro x hx
   have read := matchPencil x (inChart hx) (fun l hl ↦
@@ -270,10 +275,57 @@ theorem materialKernelChart_minor (D : Word) (j : S ≃ₗ[ℝ] SymmetricSquare 
 end Material
 
 section Terminal
+set_option synthInstance.maxHeartbeats 300000
+set_option backward.isDefEq.respectTransparency false
 variable {n q : ℕ}
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "Q" => E q
+private abbrev pkabMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+private abbrev pkabMapSeminorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : SeminormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+private abbrev pkabMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
+private abbrev pkabMapOpNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : Norm (A →L[ℝ] B) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+attribute [local instance 2300] pkabMapNorm pkabMapSeminorm pkabMapSpace pkabMapOpNorm
+@[reducible] private local instance pkabDualNorm : NormedAddCommGroup (X →L[ℝ] ℝ) := inferInstance
+@[reducible] private local instance pkabDualSpace : NormedSpace ℝ (X →L[ℝ] ℝ) := inferInstance
+@[reducible] private local instance pkabFormNorm : NormedAddCommGroup (X →L[ℝ] X →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
+@[reducible] private local instance pkabFormSpace : NormedSpace ℝ (X →L[ℝ] X →L[ℝ] ℝ) := inferInstance
+@[reducible] private local instance pkabLinNorm : NormedAddCommGroup (X →L[ℝ] Y) := inferInstance
+@[reducible] private local instance pkabLinSpace : NormedSpace ℝ (X →L[ℝ] Y) := inferInstance
+@[reducible] private local instance pkabHessNorm : NormedAddCommGroup (X →L[ℝ] X →L[ℝ] Y) := ContinuousLinearMap.toNormedAddCommGroup
+@[reducible] private local instance pkabHessSpace : NormedSpace ℝ (X →L[ℝ] X →L[ℝ] Y) := inferInstance
+
+private theorem pkab_op_half {U V' : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup V'] [NormedSpace ℝ V'] {L A : U →L[ℝ] V'} {α : ℝ}
+    (paid : ∀ u, α*‖u‖ ≤ ‖L u‖) (hnear : ‖L-A‖ ≤ α/2) (u : U) : (α/2)*‖u‖ ≤ ‖A u‖ := by
+  have gap := ((L-A).le_opNorm u).trans (mul_le_mul_of_nonneg_right hnear (norm_nonneg _))
+  have tri := norm_add_le ((L-A) u) (A u)
+  rw [ContinuousLinearMap.sub_apply] at gap
+  rw [ContinuousLinearMap.sub_apply,sub_add_cancel] at tri
+  linarith only [paid u,gap,tri]
+
+private theorem pkab_ev_jet {I' E' : Type*} [Fintype I'] [NormedAddCommGroup E'] [NormedSpace ℝ E']
+    {O : Set X} (op : IsOpen O) {y₀ : X} (hy₀ : y₀ ∈ O) (wt : ℕ → ℝ) (P : ℝ)
+    (h : I' → X → E') (hreg : ∀ i, ContDiffOn ℝ ∞ (h i) O)
+    (hpaid : ∀ i k, k ≤ 1 → wt k*‖iteratedFDeriv ℝ k (h i) y₀‖ ≤ P) :
+    ∀ᶠ y in 𝓝 y₀, ∀ i k, k ≤ 1 → wt k*‖iteratedFDeriv ℝ k (h i) y‖ ≤ P+1 := by
+  have each (i : I') (j : Fin 2) :
+      ∀ᶠ y in 𝓝 y₀, wt j.val*‖iteratedFDeriv ℝ j.val (h i) y‖ < P+1 := by
+    have hj := ContinuousOn.continuousOn_iteratedFDeriv (hreg i) op (by simp : (j.val : ℕ∞ω) ≤ ∞)
+    have hc : ContinuousAt (fun y ↦ wt j.val*‖iteratedFDeriv ℝ j.val (h i) y‖) y₀ :=
+      continuousAt_const.mul (hj.continuousAt (op.mem_nhds hy₀)).norm
+    exact hc.tendsto.eventually_lt_const ((hpaid i j.val (by omega)).trans_lt (lt_add_one _))
+  have all := eventually_all.mpr (fun i : I' ↦ eventually_all.mpr (each i))
+  filter_upwards [all] with y hy
+  exact fun i k hk ↦ (hy i ⟨k,by omega⟩).le
 
 /-- Evaluate the existing transport estimate on the same comparison
 at auxiliary price parameters ell=b and Delta=b. The first derivative
@@ -285,7 +337,7 @@ theorem exists_terminal_material_row_drift_price (B a Hf Hu F₀ E₀ V Rold : �
       ∀ (O Z : Set X), IsOpen O → Z ⊆ O → ∀ f fbar : X → Y,
       let v := μ⁻¹ • (fbar-f)
       ContDiffOn ℝ ∞ f O → ContDiffOn ℝ ∞ v O →
-      (∀ x ∈ Z, fderiv ℝ f x ∈ firstJets B a) →
+      (∀ x ∈ Z, fderiv ℝ f x ∈ FirstJetClass.firstJets B a) →
       (∀ x ∈ Z, ‖fderiv ℝ v x‖ ≤ a/48) →
       ∀ (frame : X → Q →L[ℝ] Y) (strength : X → Q →L[ℝ] Q),
       ContDiffOn ℝ ∞ frame O → ContDiffOn ℝ ∞ strength O →
@@ -299,13 +351,59 @@ theorem exists_terminal_material_row_drift_price (B a Hf Hu F₀ E₀ V Rold : �
       let actual := carrierTransportedFrame f fbar frame
       ∀ x ∈ Z, (∑ l : Fin q, ‖iteratedFDeriv ℝ 1
         (normalizedNormalShapeRow μ fbar (physicalShapeColumns actual strength l)) x‖) ≤ (R₁:ℝ) := by
-  obtain ⟨R,_,hR,_,price⟩ := exists_terminal_sampled_transport_prices (n := n) (q := q) 1 B a Hf Hu F₀ E₀ V Rold ha hF hE
+  classical
+  obtain ⟨R,hR,priceRows⟩ := exists_carrier_transported_row_price (n := n) 1 (B+1) (a/2) (Hf+1) (Hu+1)
+    (half_pos ha) (fun _ : Fin q ↦ V+1) (fun _ ↦ Rold+1)
   refine ⟨⟨R,hR⟩,?_⟩
   intro b μ hb small positive unit O Z op sample f fbar v smooth vSmooth first low frame strength rf re normal
     jets ν old actual x hx
-  obtain ⟨_,_,_,_,_,sum,_⟩ := price b μ b ⟨b,hb⟩ le_rfl small le_rfl positive unit O Z op sample
-    f fbar smooth vSmooth first low frame strength rf re normal jets old
-  have bound := sum 1 le_rfl le_rfl x hx
+  let wt := fun k : ℕ ↦ b^(k-1)
+  let g := fderiv ℝ f
+  let d := fderiv ℝ v
+  have rg := smooth.fderiv_of_isOpen op (m := ∞) (by simp)
+  have rd := vSmooth.fderiv_of_isOpen op (m := ∞) (by simp)
+  have hessF : ContDiffOn ℝ ∞ (ShapeResponse.rawHessian f) O := rg.fderiv_of_isOpen op (m := ∞) (by simp)
+  have hessV : ContDiffOn ℝ ∞ (ShapeResponse.rawHessian v) O := rd.fderiv_of_isOpen op (m := ∞) (by simp)
+  have smoothν (i : Fin q) : ContDiffOn ℝ ∞ (ν i) O := rf.clm_apply (re.clm_apply contDiffOn_const)
+  have smoothRow := terminalSource_components op μ f frame strength smooth rf re normal
+
+  let good : Set X := {y | y ∈ O ∧ g y ∈ FirstJetClass.firstJets (B+1) (a/2) ∧ ‖d y‖ ≤ (a/2)/12 ∧
+    (∀ k ≤ 1, wt k*‖iteratedFDeriv ℝ k (ShapeResponse.rawHessian f) y‖ ≤ Hf+1 ∧
+      wt k*‖iteratedFDeriv ℝ k (ShapeResponse.rawHessian v) y‖ ≤ Hu+1) ∧
+    ∀ i k, k ≤ 1 → wt k*‖iteratedFDeriv ℝ k (ν i) y‖ ≤ V+1 ∧
+      wt k*‖iteratedFDeriv ℝ k (normalizedNormalShapeRow μ f (ν i)) y‖ ≤ Rold+1}
+  have keep : Z ⊆ interior good := by
+    intro z hz
+    have mem := sample hz
+    have nb := op.mem_nhds mem
+    have gc : ContinuousAt g z := rg.continuousOn.continuousAt nb
+    have dv : ContinuousAt d z := rd.continuousOn.continuousAt nb
+    have upper := gc.norm.tendsto.eventually_lt_const ((first z hz).1.trans_lt (lt_add_one _))
+    have hlow := (continuousAt_const.sub gc).norm.tendsto.eventually_lt_const
+      (show ‖g z-g z‖ < a/2 by simpa only [sub_self,norm_zero] using half_pos ha)
+    have vs := dv.norm.tendsto.eventually_lt_const (show ‖d z‖ < (a/2)/12 from (low z hz).trans_lt (by linarith))
+    have localJet {E' : Type} [NormedAddCommGroup E'] [NormedSpace ℝ E'] (h : X → E') (hreg : ContDiffOn ℝ ∞ h O)
+        (P : ℝ) (pay : ∀ k ≤ 1, wt k*‖iteratedFDeriv ℝ k h z‖ ≤ P) :
+        ∀ᶠ y in 𝓝 z, ∀ k ≤ 1, wt k*‖iteratedFDeriv ℝ k h y‖ ≤ P+1 :=
+      (pkab_ev_jet op mem wt P (fun _ : Unit ↦ h) (fun _ ↦ hreg)
+        (fun _ ↦ pay)).mono (fun _ h' ↦ h' ())
+    have h₁ := localJet _ hessF Hf (fun k hk ↦ (jets k hk z hz).1)
+    have h₂ := localJet _ hessV Hu (fun k hk ↦ (jets k hk z hz).2.1)
+    have h₅ := pkab_ev_jet op mem wt V ν smoothν (fun i k hk ↦ (old i k hk z hz).1)
+    have h₆ := pkab_ev_jet op mem wt Rold _ smoothRow (fun i k hk ↦ (old i k hk z hz).2)
+    apply mem_interior_iff_mem_nhds.mpr
+    filter_upwards [nb,upper,hlow,vs,h₁,h₂,h₅,h₆] with y hy hbu hbl hbs a₁ a₂ a₅ a₆
+    exact ⟨hy,⟨hbu.le,pkab_op_half (first z hz).2 hbl.le⟩,hbs.le,
+      fun k hk ↦ ⟨a₁ k hk,a₂ k hk⟩,fun i k hk ↦ ⟨a₅ i k hk,a₆ i k hk⟩⟩
+  let U := interior good
+  have load (y : X) (hy : y ∈ U) : y ∈ good := interior_subset hy
+  have inside : U ⊆ O := fun y hy ↦ (load y hy).1
+  have rows := priceRows b b b μ hb small hb.le le_rfl le_rfl positive unit U Z isOpen_interior keep
+    f fbar (smooth.mono inside) (vSmooth.mono inside) (fun y hy ↦ (load y hy).2.1)
+    (fun y hy ↦ (load y hy).2.2.1) frame strength (fun i ↦ (smoothν i).mono inside)
+    (fun i y hy ↦ normal y (inside hy) _) (fun k hk y hy ↦ (load y hy).2.2.2.1 k hk)
+    (fun i k hk y hy ↦ (load y hy).2.2.2.2 i k hk)
+  have bound := rows 1 le_rfl le_rfl x hx
   simp only [pow_one,← Finset.mul_sum] at bound
   by_contra! bad
   exact (not_lt_of_ge (bound.trans_eq (mul_comm R b))) (mul_lt_mul_of_pos_left bad hb)
@@ -313,38 +411,38 @@ theorem exists_terminal_material_row_drift_price (B a Hf Hu F₀ E₀ V Rold : �
 end Terminal
 
 section Output
-variable {κ ι J S F M : Type*} {n q : ℕ} [DecidableEq κ] [Fintype J] [DecidableEq J]
+variable {κ «ι» J S F M : Type*} {n q : ℕ} [DecidableEq κ] [Fintype J] [DecidableEq J]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [NormedAddCommGroup F] [NormedSpace ℝ F]
-  [Fintype ι] [DecidableEq ι] [TopologicalSpace M] [ChartedSpace (E n) M]
+  [Fintype «ι»] [DecidableEq «ι»] [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M] [CompactSpace M] [T2Space M]
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "Q" => E q
 local notation "Row" => κ →₀ ℤ
-local notation "Site" => MixedPhysicalSite κ ι n M
-local notation "Word" => MixedIntegerWord κ ι S F n q
+local notation "Site" => MixedPhysicalSite κ «ι» n M
+local notation "Word" => MixedIntegerWord κ «ι» S F n q
 local notation "Pos" => {r : ℝ // 0 < r}
 
 /-- The fixed original atlas radius, before the new kernel buffers,
 already provides a true observation collar around each native grid
 mask. This supplies observations on any ball known to sit in this
 collar without changing the compact source set. -/
-theorem physicalGridSourceBody_observation_collar (L : Site) (o : ι → X) (b : Pos) (i : ι) (m : Fin n → ℤ) :
+theorem physicalGridSourceBody_observation_collar (L : Site) (o : «ι» → X) (b : Pos) (i : «ι») (m : Fin n → ℤ) :
     let K := physicalGridSourceBody L.atlas L.center L.scale o b i m
     thickening L.atlas.radius K ⊆ L.obs i := by
   intro K y hy
-  obtain ⟨z,⟨x,hx,rfl⟩,near⟩ := mem_thickening_iff.mp hy
+  obtain ⟨z,⟨x,hx,rfl⟩,hnear⟩ := mem_thickening_iff.mp hy
   apply L.atlas.native_window_subset_cutoff L.center L.scale L.smallScale i
   apply subset_closure
-  exact mem_thickening_iff.mpr ⟨(L.chart i) x,⟨x,physicalGridMask_tsupport L.atlas L.center L.scale o b i m hx,rfl⟩,near⟩
+  exact mem_thickening_iff.mpr ⟨(L.chart i) x,⟨x,physicalGridMask_tsupport L.atlas L.center L.scale o b i m hx,rfl⟩,hnear⟩
 
 /-- The material phase Hessian can be purchased without a power of
 the wavelength: the covector acts on the actual atlas transition.
 Only active letters and points of the preregistered sampling set are
 used. -/
 theorem actual_material_anchor_phase_hessians (L : Site) (B : TransferBlock)
-    (paid : CorrectionSourceObservation L.atlas B 1) (i : ι) (label : Row) (Z : Set X) (seen : Z ⊆ L.obs i)
-    (src : κ → ι) (ξ : κ → StrongDual ℝ X) (offset : κ → ℝ) (price : ℝ≥0)
+    (paid : CorrectionSourceObservation L.atlas B 1) (i : «ι») (label : Row) (Z : Set X) (seen : Z ⊆ L.obs i)
+    (src : κ → «ι») (ξ : κ → StrongDual ℝ X) (offset : κ → ℝ) (price : ℝ≥0)
     (cov : ∀ l ∈ label.support, ‖ξ l‖ ≤ price)
     (active : ∀ x ∈ Z, ∀ l ∈ label.support, src l ∈ L.atlas.part.fintsupport ((L.chart i).symm x))
     (actual : ∀ x ∈ Z, ∀ l ∈ label.support, L.phase i l =ᶠ[𝓝 x]
@@ -396,7 +494,7 @@ theorem PhysicalSourceRowGeometry.exists_normalized_anchor
 /-- Exact nominal condition read in the specified kernel chart. The two
 angular arguments are the actual exponential logarithmic derivative
 and the physical nominal covector. -/
-def MixedIntegerWord.materialKernelNominal (D : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X)
+def MixedIntegerWord.materialKernelNominal («D» : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (β : Module.Basis J ℝ (StrongDual ℝ X)) (u : Module.Basis J ℝ F) (γ : Pos) (Qbar : ℝ≥0)
     (o : X) (r ε H₂ Δ w : ℝ) (ξ₀ : StrongDual ℝ X) (e₀ : ℝ) : Prop :=
   let V := kernelColumnPrice u γ
@@ -405,11 +503,11 @@ def MixedIntegerWord.materialKernelNominal (D : Word) (j : S ≃ₗ[ℝ] Symmetr
   let q₀ := Complex.ofRealCLM.comp ξ₀
   let L := det*Real.toNNReal (t*(V:ℝ))
   let radius := e₀+4*H₂*r
-  let a := fun x : X ↦ Complex.exp (Complex.I*((∑ l ∈ D.label.support,
-    (D.label l:ℝ)*D.phase l x/D.wavelength l : ℝ):ℂ))
+  let a := fun x : X ↦ Complex.exp (Complex.I*((∑ l ∈ «D».label.support,
+    («D».label l:ℝ)*«D».phase l x/«D».wavelength l : ℝ):ℂ))
   let realCarrier := (-Complex.I*(w:ℂ)*(a o)⁻¹) • fderiv ℝ a o
   let mat : Matrix J J ℝ := fun k l ↦ coordinatePencilOperator j (Complex.reCLM.comp q₀)
-    (D.kernel.inclusion o) (β l) (u k)
+    («D».kernel.inclusion o) (β l) (u k)
   ‖q₀‖+max 0 radius ≤ (Qbar:ℝ) ∧ dist realCarrier q₀ ≤ e₀ ∧
     Δ+(det:ℝ)*t*(Qbar:ℝ)*(ε*(V:ℝ)/(γ:ℝ))+(L:ℝ)*radius ≤ |mat.det|
 
@@ -436,8 +534,9 @@ theorem exists_material_kernel_radius_fraction (γ : Pos) (row frame angle hess 
   have mg : margin ≤ (γ:ℝ)/2 := min_le_right _ _
   have ta : 0 ≤ (angle:ℝ)*A := mul_nonneg angle.2 posA.le
   have one : 1 ≤ T := by dsimp [T]; linarith only [row.2,frame.2,ta,posA.le]
-  refine ⟨κ,(show (κ:ℝ) ≤ T*(κ:ℝ) by simpa only [one_mul] using
-      mul_le_mul_of_nonneg_right one κ.2.le).trans (budget.le.trans ma),?_⟩
+  have hκle : (κ:ℝ) ≤ T*(κ:ℝ) := by
+    simpa only [one_mul] using mul_le_mul_of_nonneg_right one κ.2.le
+  refine ⟨κ, hκle.trans (budget.le.trans ma), ?_⟩
   intro Δ r e hd h1 hr rb eb
   have rd : (κ:ℝ)*Δ ≤ κ := (mul_le_mul_of_nonneg_left h1 κ.2.le).trans_eq (mul_one _)
   have arg : e+4*(hess:ℝ)*r ≤ A*((κ:ℝ)*Δ) := by
@@ -462,11 +561,11 @@ theorem exists_material_kernel_radius_fraction (γ : Pos) (row frame angle hess 
 /-- Make a physical material patch with the normalized graph being used
 for this particular nominal center. Its seed samples and outer body are
 the original closed support of the grid mask. -/
-def materialKernelPatch (L : Site) (j : S ≃ₗ[ℝ] SymmetricSquare X) (i : ι)
+def materialKernelPatch (L : Site) (j : S ≃ₗ[ℝ] SymmetricSquare X) (i : «ι»)
     (o : X) (exponent Δ : ℝ) (O K : Set X) (frame : X → Q →L[ℝ] Y) (strength : X → Q →L[ℝ] Q)
     (c : KernelAtlasChart (physicalMaterialShapeRow j L.slope (L.G ∘ ((L.chart i).symm : X → M)) frame strength) F o) :
-    MaterialWordPatch L j i F q := {
-      exponent := exponent, determinant := Δ, domain := O, samples := K, body := K,
+    MaterialWordPatch L j i F q :=
+  { exponent := exponent, determinant := Δ, domain := O, samples := K, body := K,
       frame := frame, strength := strength, center := o, kernel := c }
 
 /-- The observed first normal-row price and phase Hessians give a
@@ -474,9 +573,9 @@ finite-jet open buffer. On a guarded ball within it the TB10 chart,
 its kernel-column price and the minor are generated together. The only
 spectral input is the preselected nominal margin for this same chart.
 The operator price R' is fixed before the chart and the material center. -/
-theorem exists_kernel_measured_window (L : Site) (j : S ≃ₗ[ℝ] SymmetricSquare X) (i : ι)
+theorem exists_kernel_measured_window (L : Site) (j : S ≃ₗ[ℝ] SymmetricSquare X) (i : «ι»)
     (frame : X → Q →L[ℝ] Y) (strength : X → Q →L[ℝ] Q) (O : Set X)
-    (oGrid : ι → X) (mesh : Pos) (index : Fin n → ℤ) (exponent Δ : ℝ)
+    (oGrid : «ι» → X) (mesh : Pos) (index : Fin n → ℤ) (exponent Δ : ℝ)
     (β : Module.Basis J ℝ (StrongDual ℝ X)) (u : Module.Basis J ℝ F)
     (R : MixedInverseRates) (Qbar R₁ H₂ : ℝ≥0) (N : ℕ) (label : Row)
     (Z : Set X) (op : IsOpen O) (sample : Z ⊆ O)
@@ -532,12 +631,18 @@ theorem exists_kernel_measured_window (L : Site) (j : S ≃ₗ[ℝ] SymmetricSqu
   refine ⟨c,domain,inc,?_⟩
   intro P ξ₀ e₀ nominal
   have chart : ball o r ⊆ c.domain := by rw [domain]
-  let D := P.cell label O
-  have paid := materialKernelChart_minor D j β u γ Qbar o r ε ((H₂:ℝ)+1) Δ w he size
+  let «D» := P.cell label O
+  have paid := materialKernelChart_minor «D» j β u γ Qbar o r ε ((H₂:ℝ)+1) Δ w he size
     (by positivity) hd (Real.rpow_pos_of_pos L.positive _) chart (fun _ ↦ anchor)
-    (by simpa only [full,NNReal.coe_add,NNReal.coe_one] using grow) fast mass
+    (fun y hy ↦ by
+      have hg := grow y hy
+      change ‖physicalMaterialShapeRow j L.slope map frame strength y -
+        physicalMaterialShapeRow j L.slope map frame strength o‖ ≤ materialKernelDriftFactor j * ((R₁:ℝ) + 1) * r
+      simpa only [full, NNReal.coe_add, NNReal.coe_one] using hg) fast mass
     (fun l hl ↦ (phase l hl).mono (cell.trans small))
-    (fun y hy l hl ↦ by simpa only [mul_one,div_one] using (prices y (cell hy)).1 l hl)
+    (fun y hy l hl ↦ by
+      change ‖iteratedFDeriv ℝ 2 (L.phase i l) y‖ ≤ (H₂:ℝ) + 1
+      simpa only [mul_one, div_one] using (prices y (cell hy)).1 l hl)
     ξ₀ e₀ nominal.1 nominal.2.1 nominal.2.2
   exact P.measured_atGridMask oGrid mesh index β u R' N label Z contains (contains.trans sample) op
     (body.trans chart) hd h₁ phase first fast high geo
