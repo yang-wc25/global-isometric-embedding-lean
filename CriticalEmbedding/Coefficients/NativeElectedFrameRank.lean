@@ -7,6 +7,9 @@ and the held-row election give a right inverse and the dimension of the
 kernel of the complete, transported old-frame operator. -/
 
 noncomputable section
+set_option maxHeartbeats 1200000
+set_option synthInstance.maxHeartbeats 100000
+set_option backward.isDefEq.respectTransparency false
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
@@ -69,7 +72,7 @@ local notation "base₀" => fun (x : M) (i : Fin («D».beforePulse+1)) =>
 local notation "angles₀" s:max x:max => physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s x
 
 
-open Endpoint SignedPencils.P04
+open Endpoint SignedPencils.P04 CriticalEmbedding.Coefficients.NativeStress.PacketColumns
 open SmallEndpoint Equatorial GlobalPolynomialEndpoint AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction
 
 section Compression
@@ -82,13 +85,24 @@ variable {lo hi : ℝ} (width : lo<hi) (r : OldLine n → M×ℝ → ℝ)
 local notation "unitTime" => (fun x : M => physicalPulseCoordinate width (pulse x))
 local notation "column" => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code width.le r B spray q unitTime
 
+private theorem recoverElectedNormalColumn
+    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    (N : Submodule ℝ V) (A : FourEnergy →L[ℝ] V) (C : FourEnergy →L[ℝ] N)
+    (h : ∀ t, A t = (C t : V)) :
+    N.orthogonalProjectionOnto.comp (energyColumnOperator (columnCoordinates A)) = C := by
+  rw [operator_coordinates]
+  apply ContinuousLinearMap.ext
+  intro t
+  rw [ContinuousLinearMap.comp_apply, h]
+  exact N.orthogonalProjectionOnto_mem_subspace_eq_self (C t)
+
 /-- At an actual, potentially varying pulse slice, projection in the
 original material compression fixes every elected reference-normal
 column. Consequently the two maps are equal on the original held kernel. -/
-theorem electedSlice_compression (x : M) (angle : Torus (n/20)) :
+theorem electedSlice_compression (x : M) (angle : Fin (n/20) → Real.Angle) :
     let mark : PaidMark n M lo hi := (x,angle,pulse x)
     let G := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε mark
-    let R := originalFourierResidual «D» raw z sf ds x (fun l => (column l x).toLinearMap) angle
+    let R := originalFourierResidual (I := IM) «D» raw z sf ds x (fun l => (column l x).toLinearMap) angle
     R.domRestrict G.ker =
       (materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f) r B q mark).toLinearMap := by
   intro mark G R
@@ -97,19 +111,14 @@ theorem electedSlice_compression (x : M) (angle : Torus (n/20)) :
   let A (l : OldLine n) := materialSpray (f := f) r B q (x,pulse x) ((sprayLabel n).symm l)
   have agrees (l : OldLine n) (t : FourEnergy) : A l t=(column l x t : ReferenceAmbient n) := by
     dsimp only [A]
-    rw [←time,materialSpray_pullback]
-    rfl
+    rw [← time, materialSpray_pullback] <;> rfl
   have fixed (l : OldLine n) : (Nrm x).orthogonalProjectionOnto.comp
-      (energyColumnOperator (columnCoordinates (A l)))=column l x := by
-    apply ContinuousLinearMap.ext
-    intro t
-    change (Nrm x).orthogonalProjectionOnto (energyColumnOperator (columnCoordinates (A l)) t)=_
-    rw [operator_coordinates,agrees]
-    exact (Nrm x).orthogonalProjectionOnto_mem_subspace_eq_self (column l x t)
+      (energyColumnOperator (columnCoordinates (A l)))=column l x :=
+    recoverElectedNormalColumn (Nrm x) (A l) (column l x) (agrees l)
   apply LinearMap.ext
   intro t
-  change originalFourierResidual «D» raw z sf ds x (fun l => (column l x).toLinearMap) angle t.val =
-    originalFourierResidual «D» raw z sf ds x (fun l => ((Nrm x).orthogonalProjectionOnto.comp
+  change originalFourierResidual (I := IM) «D» raw z sf ds x (fun l => (column l x).toLinearMap) angle t.val =
+    originalFourierResidual (I := IM) «D» raw z sf ds x (fun l => ((Nrm x).orthogonalProjectionOnto.comp
       (energyColumnOperator (columnCoordinates (A l)))).toLinearMap) angle t.val
   simp only [fixed]
 
@@ -133,16 +142,15 @@ local notation "mem₄" => (fun (i : Fin 4) (x : M) _ => (And.left (And.right (A
 local notation "bound₄" => (fun i x => And.right ((And.left (And.right fields)) i x))
 local notation "unit₄" => And.left (And.right (And.right (And.right (And.right fields))))
 
-local notation "data₁" => innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
+local notation "data₁" => strengthRecipe (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) (fun i => donorFraction σ (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (Fin.castSucc i)) strength
 local notation "graph₀" => Reference.referenceGraph u height h₀
 local notation "graphCols" => actualGraphColumns data₁ f u height h₀ hi door weak mem₄
 local notation "graphValid" => actualGraphColumns_valid data₁ f u height h₀ hu hh hi door weak mem₄ bound₄ unit₄
-local notation "refMap" => graphRegisteredResidual data₁ f u height h₀ hu hh hi door weak mem₄
 
 variable (radii : Fin «D».beforePulse → FiniteInstallationFamily.Scale) (slopes : Fin «D».beforePulse → ℝ) (rp : FiniteInstallationFamily.Scale) (up : ℝ)
 local notation "states" => realize (n := n) data₁ graphCols graph₀ radii slopes rp up
 variable (gap : ∀ j ≤ «D».beforePulse,
-  let recipe := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
+  let recipe := strengthRecipe (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) (fun i => donorFraction σ (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (Fin.castSucc i)) strength
   let columns := actualGraphColumns recipe f u height h₀ hi door weak (fun i x _ => fields.2.2.2.1 i x)
   let history := realize (n := n) recipe columns (Reference.referenceGraph u height h₀) radii slopes rp up
   ProjectionDoor (n := n) (history j).F (history (j+1)).F)
@@ -157,13 +165,14 @@ local notation "fraction" => fun i : Fin «D».beforePulse => donorFraction σ t
 variable {q : ℕ} (names : Fin q ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)))
   (S : ∀ x, CriticalEmbedding.E q →ₗᵢ[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) (Reference.referenceGraph u height h₀) x)
   (basis : ∀ x, CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)
-  (same : let recipe := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
+  (same : let recipe := strengthRecipe (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) (fun i => donorFraction σ (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (Fin.castSucc i)) strength
     let columns := actualGraphColumns recipe f u height h₀ hi door weak (fun i x _ => fields.2.2.2.1 i x)
     recipeInitialColumns names (Reference.referenceGraph u height h₀) S columns.weak = columns)
   (horizontal : ∀ x (j : Fin ((2*n-1)-n)), (S x ((EuclideanSpace.basisFun (Fin q) ℝ) (names.symm (.inr (.inr j))))).val =
-    let recipe := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
-    (graphRegisteredResidual recipe f u height h₀ hu hh hi door weak (fun i x _ => fields.2.2.2.1 i x) x
-      (basis x ((EuclideanSpace.basisFun (Fin ((2*n-1)-n)) ℝ) j))).val)
+    let recipe := strengthRecipe (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) (fun i => donorFraction σ (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (Fin.castSucc i)) strength
+    graphSplitReader (actualGraphSlope u height h₀ hi x) (horizontalPolarReader f u door x)
+        (WithLp.toLp 2 ((0 : CriticalEmbedding.E («D».beforePulse+1)),
+          basis x (EuclideanSpace.basisFun (Fin ((2*n-1)-n)) ℝ j))))
 
 local notation "carried" => recipeCarriedAxes graph₀ S endState endCarry
 local notation "pulseVector" => fun x => pulseK data₁ graphCols prior (x,(rp:ℝ)⁻¹*FiniteInstallationFamily.Recipe.pulsePhase data₁ x)
@@ -207,11 +216,11 @@ theorem electedFrame_rank (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
     let point := fun v : Model => center+(s:ℝ) • v
     let r := point y
     let x := inv r
-    let hx := (extChartAt IM c).map_target hy
+    let hx : x ∈ (extChartAt IM c).source := (extChartAt IM c).map_target hy
     let mark : PaidMark n M (materialPulseLower 4) (materialPulseUpper 4) := (x,angles₀ s x,pulse₁ x)
     let G := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε mark
-    let P := fun l => (electedField l x).toLinearMap
-    let R := originalFourierResidual «D» raw z sf ds x P mark.2.1
+    let P : OldLine n → FourEnergy →ₗ[ℝ] Nrm x := fun l => (electedField l x).toLinearMap
+    let R := originalFourierResidual (I := IM) «D» raw z sf ds x P mark.2.1
     let T := chartFourier inv
     let H := materialChartDebit debit inv
     let L := fun v : Model => splitAt (inv v)
@@ -220,7 +229,7 @@ theorem electedFrame_rank (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
     let full := installedFrameContraction b hx (fun v w =>
       F.model strength point y v w + F.reader strength y (packetAcceleration packet center s y v w))
     full.ker=G.ker⊓R.ker ∧ Surjective full ∧ Module.finrank ℝ full.ker=n ∧
-      ∃ lift : (Fin q → ℝ) →L[ℝ] Old x,∃ price>0,
+      ∃ lift : (Fin q → ℝ) →L[ℝ] Old x,∃ price > (0 : ℝ),
         (∀ target,full (lift target)=target) ∧ ∀ target,‖lift target‖≤price*‖target‖ := by
   intro inv point r x hx mark G P R T H L packet F full
   obtain ⟨shape,kernel⟩ := electedFrame_original_stress («D» := «D») (raw := raw) (z := z) (seed := seed)

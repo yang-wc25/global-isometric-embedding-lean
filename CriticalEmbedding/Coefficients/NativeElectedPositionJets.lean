@@ -1,3 +1,5 @@
+import CriticalEmbedding.Coefficients.NativeElectedTerminalDisplacement
+import CriticalEmbedding.Coefficients.NativeTerminalReferenceRows
 import CriticalEmbedding.Coefficients.NativeElectedInnerDebit
 import CriticalEmbedding.Convergence.PhysicalTerminalReferenceJets
 import CriticalEmbedding.Installation.FiniteInstallationFamily
@@ -16,7 +18,9 @@ open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorPro
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
-open SmallEndpoint Stress NativeStress Equatorial Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
+  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
+  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
   Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
   Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
@@ -60,26 +64,7 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 local notation "Nrm" => normalSpace (I := IM) f
 open Installation.FiniteInstallationFamily
-open Endpoint
 
-section PositionReaders
-variable {q N : ℕ} {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
-
-private def positionWeakInclusion : W →ₗᵢ[ℝ] WithLp 2 (CriticalEmbedding.E q × W) :=
-  let L := ((WithLp.linearEquiv 2 ℝ (CriticalEmbedding.E q × W)).symm.toLinearMap).comp (LinearMap.inr ℝ (CriticalEmbedding.E q) W)
-  L.isometryOfInner (by
-    intro v w
-    change inner ℝ (WithLp.toLp 2 ((0:CriticalEmbedding.E q),v)) (WithLp.toLp 2 ((0:CriticalEmbedding.E q),w)) = _
-    rw [WithLp.prod_inner_apply]
-    simp)
-
-private def positionWeakReader (L : WithLp 2 (CriticalEmbedding.E q × W) →ₗᵢ[ℝ] CriticalEmbedding.E N) : W →ₗᵢ[ℝ] CriticalEmbedding.E N :=
-  L.comp positionWeakInclusion
-
-private def positionNamedAxis (L : WithLp 2 (CriticalEmbedding.E q × W) →ₗᵢ[ℝ] CriticalEmbedding.E N) (i : Fin q) : CriticalEmbedding.E N :=
-  L (WithLp.toLp 2 ((EuclideanSpace.basisFun (Fin q) ℝ) i,(0:W)))
-
-end PositionReaders
 
 local notation "Pulse" => Icc (0 : ℝ) 1
 local notation "Raw" => (Fin (4*n) → FourEnergy →L[ℝ] Amb)
@@ -112,7 +97,8 @@ local notation "anchor" => Table zeroTime
 local notation "reference" => Debit (fun _ => 1) 1 1 1
 
 variable {«ι» : Type*} [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M)
-local notation "invAt" a:arg => ((atlas.chart a).symm : Model → M)
+private abbrev positionChartInverse (a : «ι») : Model → M := (atlas.chart a).symm
+local notation "invAt" a:arg => positionChartInverse atlas a
 local notation "atTable" a:arg t:arg => terminalFourierChartData (Table t) (invAt a)
 local notation "atDebit" a:arg o:arg p:arg t:arg s:arg => terminalDebitChartData (Debit o p t s) (invAt a)
 local notation "base" a:arg => terminalDebitChartData reference (invAt a)
@@ -120,7 +106,6 @@ local notation "Target" => CriticalEmbedding.E (criticalDim n)
 local notation "WindowAt" a:arg => Window (Register n) (Installation.TerminalMetricBudget.InstalledPacket.Label (base a))
   (Fin «D».beforePulse) (Fin 2) n (criticalDim n) (criticalDim n)
 local notation "EventAt" a:arg => MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label (base a)) (criticalDim n)
-local notation "Split" => (∀ x : M, WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target)
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code seed σ weight weak fields B spray q atlas}
 
@@ -129,11 +114,11 @@ named donor and tangential terms, at every observed point of the
 actual window. -/
 def ElectedPositionJetsAt (a : «ι») (J : ℕ) (U : Set Model)
     (initial : EventAt a → ℝ) (hist : HistoryPrices) (price : ℝ) : Prop :=
-  ∀ (o : Fin «D».beforePulse → ℝ) (up rt held : ℝ) (t : M → Pulse) (L : Split) (w : WindowAt a),
+  ∀ (o : Fin «D».beforePulse → ℝ) (up rt held : ℝ) (t : M → Pulse) (L : ∀ x : M, WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target) (w : WindowAt a),
     let T := atTable a t
     let H := atDebit a o up rt held
-    w.main=packet T H (fun y => positionWeakReader (L ((invAt a) y)))
-      (fun i y => positionNamedAxis (L ((invAt a) y)) i) →
+    w.main=packet T H (fun y => fundedTerminalWeakReader (L ((invAt a) y)))
+      (fun i y => fundedTerminalNamedAxis (L ((invAt a) y)) i) →
     w.Valid J (tsupport (atlas.cutoff a)) U initial → hist.Covers w →
     JetBudget (J+1) nativeScale w.domain w.observations (w.μ⁻¹ • w.Z) price
 
@@ -149,17 +134,20 @@ private theorem position_chart_reading_smooth (hf : ∀ i,ContMDiff IM 𝓘(ℝ,
   have slow : ContMDiff IM 𝓘(ℝ,Register n → ℝ) ∞ (anchor).slow :=
     masterSlowMap_smooth (fundedTorusAxis n) raw hf
   have coord (j : Register n) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x => (anchor).slow x j) :=
-    (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Register n => ℝ) j).contDiff.comp_contMDiff slow
-  have rd : ContMDiff IM 𝓘(ℝ,ℝ) ∞ ((anchor).read k) :=
-    ContMDiff.sum (fun j _ => contMDiff_const.mul (coord j))
+    (contMDiff_pi_module_iff.mp slow) j
+  have rd : ContMDiff IM 𝓘(ℝ,ℝ) ∞ ((anchor).read k) := by
+    change ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x => ∑ j : Register n, (k j : ℝ) * (anchor).slow x j)
+    apply ContMDiff.sum
+    intro j _
+    exact contMDiff_const.mul (coord j)
   have readOn : ContDiffOn ℝ ∞ ((anchor).read k ∘ invAt a) U :=
     ((rd.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas (atlas.smoothChart a))).contDiffOn).mono chart
   change ContDiffOn ℝ ∞ (fun y => (anchor).read k ((atlas.chart a).symm y)/1) U
-  simpa only [div_one] using readOn
+  simpa only [Function.comp_def,positionChartInverse,div_one] using readOn
 
 theorem elected_chart_position_jets (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (J : ℕ)
     (a : «ι») (U : Set Model) (hU : IsOpen U) (inside : tsupport (atlas.cutoff a)⊆U)
-    (target : U⊆(atlas.chart a).target) (initial : EventAt a → ℝ) (nn : ∀ j,0≤initial j)
+    (target : U⊆(atlas.chart a).target) (initial : EventAt a → ℝ) (nn : ∀ j,0 ≤ initial j)
     (hist : HistoryPrices) : ∃ price>(0:ℝ), JetPrice a J U initial hist price := by
   have phase (j) : ContDiffOn ℝ ∞ (materialPhase (atTable a zeroTime) (base a) j) U :=
     position_chart_reading_smooth («D» := «D») (seed := seed) (spray := spray) (q := q) (atlas := atlas) hf a (baseRow (atTable a zeroTime) (base a) j) U target
@@ -172,13 +160,13 @@ theorem elected_chart_position_jets (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (
     initial (tsupport (atlas.cutoff a)) U (atlas.compactCutoff a) hU inside phase event nn hist
   refine ⟨price,hp,?_⟩
   intro o up rt held t L w T H main valid covered
-  refine buy w ?_ ?_ (TerminalPositionInputs.of_valid valid) covered
-  · rw [main]
-    funext j y
-    cases j <;> rfl
-  · rw [main]
-    funext j y
-    cases j <;> rfl
+  let A := Debit o up rt held
+  have phases := terminal_packet_chart_phases_eq_seed anchor reference (invAt a)
+    (Table t).cosAccel (Table t).sinAccel A.ordinaryWeight A.pulseAmplitude A.pulseEnergy
+    o up rt (fun x => fundedTerminalWeakReader (L x)) (fun i x => fundedTerminalNamedAxis (L x) i)
+  exact buy w ((congrArg MainPacket.phase main).trans phases.1)
+    ((congrArg MainPacket.eventPhase main).trans phases.2)
+    (TerminalPositionInputs.of_valid valid) covered
 
 /-- The single bound depends on the elected material phases and the
 already paid history of each chart. It applies for all later choices
@@ -186,7 +174,7 @@ of the chart center, rotation time and terminal width. -/
 theorem elected_atlas_position_jets (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (J : ℕ)
     (U : «ι» → Set Model) (opened : ∀ a,IsOpen (U a)) (inside : ∀ a,tsupport (atlas.cutoff a)⊆U a)
     (target : ∀ a,U a⊆(atlas.chart a).target) (initial : ∀ a,EventAt a → ℝ)
-    (nn : ∀ a j,0≤initial a j) (hist : «ι» → HistoryPrices) :
+    (nn : ∀ a j,0 ≤ initial a j) (hist : «ι» → HistoryPrices) :
     ∃ price≥(0:ℝ),∀ a,JetPrice a J (U a) (initial a) (hist a) price := by
   classical
   choose bound positive buy using fun a => elected_chart_position_jets («D»:=«D») (seed:=seed) (atlas:=atlas)
