@@ -26,7 +26,14 @@ def readIso (P : TopPair.{0}) (k : ℕ) : (Cut P k).homology ≅ Group P k :=
   (ShortComplex.homologyMapIso (chainAt (relative P) k)).symm ≪≫ relativeHomologyIso P k
 
 def classOf (P : TopPair.{0}) (k : ℕ) : Cycle P k →ₗ[ℤ] Group P k :=
-  (readIso P k).hom.hom.comp ((Cut P k).homologyπ.hom.comp (Cut P k).moduleCatCyclesIso.inv.hom)
+  let f : Cycle P k →+ Group P k :=
+    (readIso P k).hom.hom.toAddMonoidHom.comp
+      ((Cut P k).homologyπ.hom.toAddMonoidHom.comp
+        (Cut P k).moduleCatCyclesIso.inv.hom.toAddMonoidHom)
+  { toFun := f
+    map_add' := f.map_add
+    map_smul' := fun s z => by
+      simpa only [Int.cast_id, RingHom.id_apply] using (map_intCast_smul f ℤ ℤ s z) }
 
 theorem classOf_apply (P : TopPair.{0}) (k : ℕ) (z : Cycle P k) :
     classOf P k z=(readIso P k).hom (represented (Cut P k) z) := rfl
@@ -66,18 +73,21 @@ def send {P Q : TopPair.{0}} (f : P ⟶ Q) (k : ℕ) (z : Cycle P k) : Cycle Q k
 theorem readIso_natural {P Q : TopPair.{0}} (f : P ⟶ Q) (k : ℕ) :
     ShortComplex.homologyMap (chainArrow (relativeMap f) k) ≫ (readIso Q k).hom=
       (readIso P k).hom ≫ (LocalRelativeHomology.integral k).map f := by
-  let a := ShortComplex.homologyMapIso (chainAt (relative P) k)
-  let b := ShortComplex.homologyMapIso (chainAt (relative Q) k)
+  let a : (relative P).homology k ≅ (Cut P k).homology :=
+    ShortComplex.homologyMapIso (chainAt (relative P) k)
+  let b : (relative Q).homology k ≅ (Cut Q k).homology :=
+    ShortComplex.homologyMapIso (chainAt (relative Q) k)
   let m := ShortComplex.homologyMap (chainArrow (relativeMap f) k)
   let F := HomologicalComplex.homologyMap (relativeMap f) k
   have sq : F ≫ b.hom=a.hom ≫ m := chain_natural (relativeMap f) k
   have back : m ≫ b.inv=a.inv ≫ F := by
-    apply (cancel_epi a.hom).mp
-    rw [← Category.assoc,← sq]
-    simp [Category.assoc]
+    apply (cancel_mono b.hom).mp
+    simp only [Category.assoc, Iso.inv_hom_id, Category.comp_id, sq, Iso.inv_hom_id_assoc]
   change m ≫ b.inv ≫ (relativeHomologyIso Q k).hom=
     (a.inv ≫ (relativeHomologyIso P k).hom) ≫ _
-  rw [← Category.assoc,back,Category.assoc,relativeHomology_natural,Category.assoc]
+  rw [← Category.assoc m b.inv, back, Category.assoc a.inv F]
+  exact (congrArg (fun g => a.inv ≫ g) (relativeHomology_natural f k)).trans
+    (Category.assoc a.inv (relativeHomologyIso P k).hom ((LocalRelativeHomology.integral k).map f)).symm
 
 theorem classOf_send {P Q : TopPair.{0}} (f : P ⟶ Q) (k : ℕ) (z : Cycle P k) :
     classOf Q k (send f k z)=(LocalRelativeHomology.integral k).map f (classOf P k z) := by
@@ -90,7 +100,7 @@ theorem classOf_send {P Q : TopPair.{0}} (f : P ⟶ Q) (k : ℕ) (z : Cycle P k)
 theorem fill_after_map {P Q : TopPair.{0}} (f : P ⟶ Q) (k : ℕ)
     (x : Cycle P k) (y : Cycle Q k)
     (agree : (LocalRelativeHomology.integral k).map f (classOf P k x)=classOf Q k y) :
-    ∃ w : (relative Q).X (k+1),(relative Q).d (k+1) k w=(relativeMap f).f k x.val-y.val :=
+    ∃ w : (relative Q).X (k+1),(relative Q).d (k+1) k w=(fun u v : (relative Q).X k => u-v) ((relativeMap f).f k x.val) y.val :=
   (classOf_eq Q k (send f k x) y).mp ((classOf_send f k x).trans agree)
 
 /-- Both sheets use integer multiples of one chosen relative cycle. -/
@@ -101,7 +111,12 @@ theorem representative_read {P : TopPair.{0}} {k : ℕ} (h : Group P k) :
     classOf P k (representative h)=h := (classOf_surjective P k h).choose_spec
 
 theorem signed_read {P : TopPair.{0}} {k : ℕ} (h : Group P k) (s : ℤ) :
-    classOf P k (s • representative h)=s • h := by rw [map_smul,representative_read]
+    classOf P k (s • representative h)=s • h := by
+  calc
+    _ = s • classOf P k (representative h) := by
+      exact ((classOf P k).map_smul s (representative h)).trans
+        (int_smul_eq_zsmul (Group P k).isModule s (classOf P k (representative h)))
+    _ = _ := congrArg (fun z : Group P k => s • z) (representative_read h)
 
 theorem relativeMap_id (P : TopPair.{0}) : relativeMap (𝟙 P)=𝟙 (relative P) := by
   apply (cancel_epi (cokernel.π (mapComplex P.map))).mp
