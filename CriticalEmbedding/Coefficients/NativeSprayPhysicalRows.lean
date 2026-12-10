@@ -1,4 +1,5 @@
-import CriticalEmbedding.Coefficients.NativeMaterialPathCoordinates
+import CriticalEmbedding.Coefficients.NativeMaterialMarkSections
+import CriticalEmbedding.Coefficients.NativeOptionalKernelCharts
 import CriticalEmbedding.Stress.ReferenceNormalSprayPhysicalCompression
 import Mathlib.Geometry.Manifold.Instances.Icc
 
@@ -82,13 +83,10 @@ def sprayHeldIndex : HeldIndex ≃ Fin («D».beforePulse+1) :=
   finCongr (by rw [«D».heldCount,Nat.choose_two_right,show n-1-1=n-2 by omega,Nat.mul_comm (n-1) (n-2)])
 
 def sprayPulse (lo hi : ℝ) (ord : lo≤hi) (t : Pulse) : Icc lo hi :=
-  ⟨lo+(hi-lo)*(t:ℝ),by
-    have a := mul_nonneg (sub_nonneg.mpr ord) t.property.1
-    have b := mul_le_mul_of_nonneg_left t.property.2 (sub_nonneg.mpr ord)
-    constructor <;> linarith⟩
+  affineMarkPulse lo hi ord t
 
-@[simp] theorem sprayPulse_zero (ord : lo≤hi) : (sprayPulse lo hi ord 0).val=lo := by simp [sprayPulse]
-@[simp] theorem sprayPulse_one (ord : lo≤hi) : (sprayPulse lo hi ord 1).val=hi := by simp [sprayPulse]
+@[simp] theorem sprayPulse_zero (ord : lo≤hi) : (sprayPulse lo hi ord 0).val=lo := by simp [sprayPulse,affineMarkPulse]
+@[simp] theorem sprayPulse_one (ord : lo≤hi) : (sprayPulse lo hi ord 1).val=hi := by simp [sprayPulse,affineMarkPulse]
 
 theorem sprayPulse_onto (ord : lo≤hi) : Surjective (sprayPulse lo hi ord) := by
   intro p
