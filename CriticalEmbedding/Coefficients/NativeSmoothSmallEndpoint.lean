@@ -107,7 +107,7 @@ local notation "Hold" => originalIntegerHeld (I := IM) (M := M) (n := n) (pos :=
 /-- The actual Fourier compression of a slow ambient coefficient array.
 The target projection is the original normal projection at this material point. -/
 def weak (a : Array) (k : Marks) : (Hold k).ker →L[ℝ] Nrm k.1 :=
-  ((originalFourierResidual D raw z sf ds k.1 (fun i => ((Nrm k.1).orthogonalProjectionOnto.comp
+  (originalFourierResidual D raw z sf ds k.1 (fun i => ((Nrm k.1).orthogonalProjectionOnto.comp
     (energyColumnOperator (a i))).toLinearMap) k.2.1).toContinuousLinearMap.comp (Hold k).ker.subtypeL
 
 #print axioms columnCoordinates_eval
