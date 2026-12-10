@@ -142,6 +142,9 @@ theorem normalizeColumns_normal (N : Submodule ℝ V) (a : EnergyColumnSpace V) 
 
 end Normalization
 
+set_option maxHeartbeats 1600000
+set_option synthInstance.maxHeartbeats 100000
+
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relationsClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] : IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) :=
@@ -273,7 +276,9 @@ def includeNormal (P : ∀ y : Slo,OldLine n → FourEnergy →L[ℝ] Nrm y.1) (
 theorem includeNormal_energy (P : ∀ y : Slo,OldLine n → FourEnergy →L[ℝ] Nrm y.1) (y : Slo) (i : OldLine n) :
     ‖includeNormal f P y i‖=‖columnCoordinates (P y i)‖ := by
   have sq : ‖includeNormal f P y i‖^2=‖columnCoordinates (P y i)‖^2 := by
-    simp only [PiLp.norm_sq_eq_of_L2] <;> rfl
+    rw [PiLp.norm_sq_eq_of_L2 _ (includeNormal f P y i),
+      PiLp.norm_sq_eq_of_L2 _ (columnCoordinates (P y i))]
+    exact Finset.sum_congr rfl fun _ _ => rfl
   nlinarith [norm_nonneg (includeNormal f P y i),norm_nonneg (columnCoordinates (P y i))]
 
 theorem includeNormal_rank (P : ∀ y : Slo,OldLine n → FourEnergy →L[ℝ] Nrm y.1) (y : Slo) (i : OldLine n) :
@@ -475,7 +480,7 @@ theorem smooth_small_endpoint (ord : lo≤hi) (hA : BareAt R A)
   have add (y : Slo) (i : OldLine n) : A y i+u y i=T (y.1,y.2.val) i := by
     change A y i+(T (y.1,y.2.val) i-A y i)=_
     abel
-  have on (y : Slo) : N (u y) y=B (y.1,y.2.val) := by funext i; simp only [normalized,B,P,add]
+  have onSlab (y : Slo) : N (u y) y=B (y.1,y.2.val) := by funext i; simp only [normalized,B,P,add]
   let O : Set (M × ℝ) := ⋂ i : OldLine n, {y | projectColumns (P y) (T y i)≠0 ∧ 0<R i y}
   have op : IsOpen O := isOpen_iInter_of_finite fun i =>
     (isOpen_ne_fun (projectColumns_smooth.continuous.comp (hP.continuous.prodMk ((continuous_apply i).comp hT.continuous))) continuous_const).inter
@@ -499,10 +504,10 @@ theorem smooth_small_endpoint (ord : lo≤hi) (hA : BareAt R A)
     obtain ⟨nz,pos'⟩ := mem_iInter.mp hy i
     exact ⟨normalizeColumns_normal _ _ _,normalized_norm _ pos'.le _ _ nz⟩
   · intro y
-    rw [← on y]
+    rw [← onSlab y]
     exact ⟨ball (by simpa only [Metric.mem_ball,dist_zero_right] using (small y).trans_le (min_le_right _ _)) y,((win y).1 y).2⟩
   · intro k v
-    rw [← on (k.1,k.2.2)]
+    rw [← onSlab (k.1,k.2.2)]
     exact (win (k.1,k.2.2)).2 k v
 
 #print axioms bare_of_normal_family
