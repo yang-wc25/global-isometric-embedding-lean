@@ -30,6 +30,47 @@ theorem four_invoice_column_bounds {W : Type*} [NormedAddCommGroup W] (a b : Fin
   rcases two with rfl | rfl <;> constructor <;> apply nonneg_le_nonneg_of_sq_le_sq (by norm_num : 0≤(4:ℝ)) <;>
     nlinarith only [eqn,sq_nonneg ‖a 0‖,sq_nonneg ‖b 0‖,sq_nonneg ‖a 1‖,sq_nonneg ‖b 1‖]
 
+/-- The harmonic mask and a fiberwise isometry act on the original sine
+and cosine accelerations with opposite signs and the true reciprocal frequency. -/
+theorem funded_masked_harmonic_bound {W Y : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] (a b : Fin 2 → W) (L : W →ₗᵢ[ℝ] Y)
+    (w mask : ℝ) (hmask : |w| ≤ mask)
+    (energy : (1/2 : ℝ)*∑ h : Fin 2,(‖a h‖^2+‖b h‖^2)/(TerminalFourierData.harmonicOrder h : ℝ)^2=1)
+    (k : Fin 2) (tag : Bool) :
+    let freq := (TerminalFourierData.harmonicOrder k : ℝ)⁻¹
+    ‖if tag then w • (freq • L (a k)) else w • ((-freq) • L (b k))‖ ≤ mask*4 := by
+  dsimp only
+  have coeff := four_invoice_column_bounds a b energy k
+  have freq : |((TerminalFourierData.harmonicOrder k : ℝ)⁻¹)|≤1 := by
+    have two : k = 0 ∨ k = 1 := by omega
+    rcases two with rfl | rfl <;> norm_num [TerminalFourierData.harmonicOrder]
+  have scaled (v : W) (hv : ‖v‖≤4) : |((TerminalFourierData.harmonicOrder k : ℝ)⁻¹)| * ‖v‖≤4 :=
+    (mul_le_mul freq hv (norm_nonneg v) zero_le_one).trans_eq (one_mul _)
+  cases tag
+  · simp only [Bool.false_eq_true,if_false,norm_smul,Real.norm_eq_abs,abs_neg,
+      LinearIsometry.norm_map]
+    exact mul_le_mul hmask (scaled _ coeff.2) (by positivity) ((abs_nonneg _).trans hmask)
+  · simp only [if_true,norm_smul,Real.norm_eq_abs,LinearIsometry.norm_map]
+    exact mul_le_mul hmask (scaled _ coeff.1) (by positivity) ((abs_nonneg _).trans hmask)
+
+theorem funded_signed_pair_bound {R cc ss cs sc : ℝ}
+    (h₁ : |cc|≤R) (h₂ : |ss|≤R) (h₃ : |cs|≤R) (h₄ : |sc|≤R) (k : Fin 4) :
+    | ![(cc+ss)/2,(cc-ss)/2,(sc-cs)/2,(sc+cs)/2] k|≤R := by
+  obtain ⟨lo₁,up₁⟩ := abs_le.mp h₁
+  obtain ⟨lo₂,up₂⟩ := abs_le.mp h₂
+  obtain ⟨lo₃,up₃⟩ := abs_le.mp h₃
+  obtain ⟨lo₄,up₄⟩ := abs_le.mp h₄
+  have four : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 := by omega
+  rcases four with rfl | rfl | rfl | rfl
+  · change |(cc+ss)/2| ≤ R
+    exact abs_le.mpr ⟨by linarith, by linarith⟩
+  · change |(cc-ss)/2| ≤ R
+    exact abs_le.mpr ⟨by linarith, by linarith⟩
+  · change |(sc-cs)/2| ≤ R
+    exact abs_le.mpr ⟨by linarith, by linarith⟩
+  · change |(sc+cs)/2| ≤ R
+    exact abs_le.mpr ⟨by linarith, by linarith⟩
+
 end Bounds
 
 variable {n N m J : ℕ} {Reg Ord Res Mode Site Donor Copy : Type*}

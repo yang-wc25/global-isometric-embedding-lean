@@ -19,17 +19,18 @@ attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 set_option maxHeartbeats 1400000
 set_option synthInstance.maxHeartbeats 120000
 
-variable {κ ι J S F M : Type*} {n q : ℕ}
+variable {κ «ι» J S F M : Type*} {n q : ℕ}
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
-  [Fintype ι] [DecidableEq ι] [CompactSpace M] [T2Space M]
+  [Fintype «ι»] [DecidableEq «ι»] [CompactSpace M] [T2Space M]
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "Q" => E q
 local notation "Pos" => {a : ℝ // 0 < a}
-local notation "Site" => MixedPhysicalSite κ ι n M
+local notation "Site" => MixedPhysicalSite κ «ι» n M
 local notation "Weight" => MixedPhysicalWeight κ n M
-local notation "Word" => MixedIntegerWord κ ι S F n q
+local notation "Word" => MixedIntegerWord κ «ι» S F n q
 local notation "Row" => κ →₀ ℤ
+set_option quotPrecheck false
 
 def materialGridRadius (n : ℕ) (b : Pos) : ℝ := (Real.sqrt (n:ℝ)+1)*(b:ℝ)
 
@@ -38,8 +39,8 @@ theorem materialGridRadius_pos (n : ℕ) (b : Pos) : 0 < materialGridRadius n b 
 
 /-- The three-quarter support bound holds on the *closed* physical
 support. Equality at a boundary point is permitted. -/
-theorem physicalGridSourceBody_coordinate (L : Site) (o : ι → X) (b : Pos)
-    (i : ι) (m : Fin n → ℤ) {z : X}
+theorem physicalGridSourceBody_coordinate (L : Site) (o : «ι» → X) (b : Pos)
+    (i : «ι») (m : Fin n → ℤ) {z : X}
     (hz : z ∈ physicalGridSourceBody L.atlas L.center L.scale o b i m) (k : Fin n) :
     |(z-nativeGridCenter (o i) b m) k| ≤ (3/4:ℝ)*(b:ℝ) := by
   obtain ⟨x,hx,rfl⟩ := hz
@@ -65,7 +66,7 @@ theorem physicalGridSourceBody_coordinate (L : Site) (o : ι → X) (b : Pos)
 
 /-- The same nominal center works for every selected frequency in this
 cell. The strict slack also covers the zero-dimensional chart. -/
-theorem physicalGridSourceBody_ball (L : Site) (o : ι → X) (b : Pos) (i : ι) (m : Fin n → ℤ) :
+theorem physicalGridSourceBody_ball (L : Site) (o : «ι» → X) (b : Pos) (i : «ι») (m : Fin n → ℤ) :
     physicalGridSourceBody L.atlas L.center L.scale o b i m ⊆
       ball (nativeGridCenter (o i) b m) (materialGridRadius n b) := by
   intro z hz
@@ -88,14 +89,15 @@ theorem physicalGridSourceBody_ball (L : Site) (o : ι → X) (b : Pos) (i : ι)
 /-- From any genuine point of the cell, every point of its closed
 purchased ball is still in the fixed source observation collar. No
 frame or smoothness condition is inferred outside that collar. -/
-theorem physicalGrid_closedBall_observed (L : Site) (o : ι → X) (b : Pos) (i : ι) (m : Fin n → ℤ)
+theorem physicalGrid_closedBall_observed (L : Site) (o : «ι» → X) (b : Pos) (i : «ι») (m : Fin n → ℤ)
     (active : (physicalGridSourceBody L.atlas L.center L.scale o b i m).Nonempty)
     (fit : 2*materialGridRadius n b ≤ L.atlas.radius) :
     closedBall (nativeGridCenter (o i) b m) (materialGridRadius n b) ⊆ L.obs i := by
+  classical
   let center := nativeGridCenter (o i) b m
   let r := materialGridRadius n b
   obtain ⟨a,ha⟩ := active
-  have near := Metric.mem_ball.mp (physicalGridSourceBody_ball L o b i m ha)
+  have hnear := Metric.mem_ball.mp (physicalGridSourceBody_ball L o b i m ha)
   intro y hy
   apply physicalGridSourceBody_observation_collar L o b i m
   apply mem_thickening_iff.mpr
@@ -104,9 +106,9 @@ theorem physicalGrid_closedBall_observed (L : Site) (o : ι → X) (b : Pos) (i 
   rw [dist_comm center a] at distA
   have distY := Metric.mem_closedBall.mp hy
   change dist y center ≤ r at distY
-  change dist a center < r at near
+  change dist a center < r at hnear
   change 2*r ≤ _ at fit
-  linarith only [distA,distY,near,fit]
+  linarith only [distA,distY,hnear,fit]
 
 section Mesh
 /-- The conversion between a coordinate cube and a Euclidean ball is
@@ -177,8 +179,9 @@ def rates : MixedInverseRates := {R with kernel := kernelColumnPrice u (joint R)
 def driftRate : ℝ≥0 :=
   ⟨materialKernelDriftFactor j*((C.rowSlope:ℝ)+1),mul_nonneg (materialKernelDriftFactor_pos j).le (by positivity)⟩
 
-def columnRate : ℝ≥0 := ⟨materialPencilColumnCost j β,
-  mul_nonneg (norm_nonneg _) (Finset.sum_nonneg fun _ _ ↦ norm_nonneg _)⟩
+def columnRate : ℝ≥0 := ⟨materialPencilColumnCost j β, by
+  unfold materialPencilColumnCost
+  exact mul_nonneg (ContinuousLinearMap.opNorm_nonneg _) (Finset.sum_nonneg fun _ _ ↦ norm_nonneg _)⟩
 
 def frameRate : ℝ≥0 :=
   let γ := joint R
@@ -207,10 +210,12 @@ theorem spectralFraction_spec {Δ r err : ℝ} (hd : 0 < Δ) (h1 : Δ ≤ 1) (hr
   have paid := (exists_material_kernel_radius_fraction (joint R) (C.driftRate j) (C.frameRate j β u R)
     (C.angleRate j β u R) (C.hessian+1)).choose_spec.2 Δ r err hd h1 hr scale center
   have frame : (C.frameRate j β u R:ℝ)*r = moved := by
-    simp only [frameRate,NNReal.coe_mul,NNReal.coe_div,Real.coe_toNNReal _ γ.2.le]
-    change ((K:ℝ)*materialPencilColumnCost j β*(C.angles:ℝ)*
-      ((materialKernelDriftFactor j*((C.rowSlope:ℝ)+1))*(V:ℝ)/(γ:ℝ)))*r = _
-    dsimp only [moved,rB]
+    change (((K * columnRate j β * C.angles * (C.driftRate j * V / Real.toNNReal (γ : ℝ)) : ℝ≥0) : ℝ)) * r = moved
+    rw [NNReal.coe_mul, NNReal.coe_mul, NNReal.coe_mul, NNReal.coe_div, NNReal.coe_mul,
+      Real.coe_toNNReal _ γ.2.le]
+    change ((K : ℝ) * materialPencilColumnCost j β * (C.angles : ℝ) *
+      ((materialKernelDriftFactor j * ((C.rowSlope : ℝ) + 1)) * (V : ℝ) / (γ : ℝ))) * r = moved
+    dsimp only [moved, rB]
     ring
   exact ⟨paid.1,by simpa only [NNReal.coe_add,NNReal.coe_one] using paid.2.1,
     by simpa only [frame,NNReal.coe_add,NNReal.coe_one] using paid.2.2⟩
@@ -224,7 +229,7 @@ def materialGridCenterMatrix (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.
   let inc := B.ker.subtypeL.comp e.symm.toContinuousLinearEquiv.toContinuousLinearMap
   fun k l ↦ coordinatePencilOperator j (Complex.reCLM.comp (Complex.ofRealCLM.comp ξ)) inc (β l) (u k)
 
-def materialGridCenterCarrier (L : Site) (i : ι) (l : Row) (x : ℝ) (z : X) : X →L[ℝ] ℂ :=
+def materialGridCenterCarrier (L : Site) (i : «ι») (l : Row) (x : ℝ) (z : X) : X →L[ℝ] ℂ :=
   let a := fun y : X ↦ Complex.exp (Complex.I*((∑ v ∈ l.support, (l v:ℝ)*L.phase i v y/L.wavelength i v : ℝ):ℂ))
   (-Complex.I*(L.amplitude^x:ℝ)*(a z)⁻¹) • fderiv ℝ a z
 
@@ -240,7 +245,7 @@ word, moving kernel chart, or measured determinant is supplied. -/
 structure MaterialGridCarrierSource (L : Site) (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (β : Module.Basis J ℝ (StrongDual ℝ X)) (u : Module.Basis J ℝ F)
     (R : MixedInverseRates) (C : MaterialGridKernelCosts) (N : ℕ)
-    (i : ι) (label : Row) (center : X) (r exponent Δ : ℝ) where
+    (i : «ι») (label : Row) (center : X) (r exponent Δ : ℝ) where
   domain : Set X
   openDomain : IsOpen domain
   readingDomain : closedBall center r ⊆ domain
@@ -277,7 +282,7 @@ theorem materialGridCenterMatrix_eq_intrinsic (j : S ≃ₗ[ℝ] SymmetricSquare
 
 /-- The true logarithmic derivative of the signed exponent reads the
 original real phase sum, including its physical wavelengths. -/
-theorem materialGridCenterCarrier_eq (L : Site) (i : ι) (l : Row) (x : ℝ) (z : X)
+theorem materialGridCenterCarrier_eq (L : Site) (i : «ι») (l : Row) (x : ℝ) (z : X)
     (fast : ∀ a ∈ l.support, L.amplitude^x ≤ L.wavelength i a)
     (reg : ∀ a ∈ l.support, ContDiffAt ℝ 2 (L.phase i a) z) :
     materialGridCenterCarrier L i l x z = Complex.ofRealCLM.comp
@@ -299,11 +304,11 @@ source row. None of the three phase-jet tables is a new hypothesis. -/
 def MaterialGridCarrierSource.of_material_center (L : Site) (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (β : Module.Basis J ℝ (StrongDual ℝ X)) (u : Module.Basis J ℝ F)
     (R : MixedInverseRates) (C : MaterialGridKernelCosts) (N : ℕ) (N₁ : 1 ≤ N)
-    (i : ι) (label : Row) (o : X) (r exponent Δ : ℝ) (hr : 0 ≤ r)
+    (i : «ι») (label : Row) (o : X) (r exponent Δ : ℝ) (hr : 0 ≤ r)
     (domain : Set X) (op : IsOpen domain) (inside : closedBall o r ⊆ domain) (seen : closedBall o r ⊆ L.obs i)
     (frame : X → Q →L[ℝ] Y) (strength : X → Q →L[ℝ] Q)
     (B : TransferBlock) (book : CorrectionSourceObservation L.atlas B N)
-    (src : κ → ι) (letter : κ → StrongDual ℝ X) (offset : κ → ℝ) (price : ℝ≥0)
+    (src : κ → «ι») (letter : κ → StrongDual ℝ X) (offset : κ → ℝ) (price : ℝ≥0)
     (letterPaid : ∀ l ∈ label.support, ‖letter l‖ ≤ price)
     (active : ∀ z ∈ closedBall o r, ∀ l ∈ label.support, src l ∈ L.atlas.part.fintsupport ((L.chart i).symm z))
     (germs : ∀ z ∈ closedBall o r, ∀ l ∈ label.support, L.phase i l =ᶠ[𝓝 z]
@@ -324,7 +329,7 @@ def MaterialGridCarrierSource.of_material_center (L : Site) (j : S ≃ₗ[ℝ] S
       (normalizedNormalShapeRow L.slope map (physicalShapeColumns frame strength l)) z‖) ≤ C.rowSlope) →
     PhysicalSourceRowGeometry j L.slope map frame strength domain (closedBall o r) ell (Δ/2) N
       R.immersion R.position (2*(R.shapeJet:ℝ)) R.rightInverse R.frame R.strength →
-    MaterialGridCarrierSource L j β u R C N i label o r exponent Δ := by
+    MaterialGridCarrierSource (q := q) L j β u R C N i label o r exponent Δ := by
   intro t w ell map row ξ p₀ p₁ p₂ small fits fast e ξ₀ cap center gap rowFee source
   have hp := materialWord_affine_phase_prices L B N book i label (closedBall o r) seen src letter offset
     price price.2 letterPaid active germs (Real.sqrt_nonneg w) small fits
@@ -347,16 +352,16 @@ def MaterialGridCarrierSource.of_material_center (L : Site) (j : S ≃ₗ[ℝ] S
 coarse terminal geometry. The center spectrum is tested on the same rows
 and the same nominal covector as in the material purchase. -/
 def MaterialGridCarrierSource.of_terminal_mean_geometry
-    (L : MixedPhysicalSite κ ι n M) (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (L : MixedPhysicalSite κ «ι» n M) (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (β : Module.Basis J ℝ (StrongDual ℝ X)) (u : Module.Basis J ℝ F)
     (R : MixedInverseRates) (C : MaterialGridKernelCosts) (N : ℕ) (order : 1 ≤ N)
     (rowPrice : ℝ≥0) (rowCap : rowPrice ≤ R.shapeJet) (slopeCap : rowPrice ≤ C.rowSlope)
-    (r : ℕ) (i : ι) (label : κ →₀ ℤ) (o : X) (radius exponent Δ : ℝ) (hr : 0 ≤ radius)
+    (r : ℕ) (i : «ι») (label : κ →₀ ℤ) (o : X) (radius exponent Δ : ℝ) (hr : 0 ≤ radius)
     (band : blockExponent r ≤ exponent) (domain : Set X) (op : IsOpen domain)
     (inside : closedBall o radius ⊆ domain) (seen : closedBall o radius ⊆ L.obs i)
     (frame : X → E q →L[ℝ] Y) (strength : X → E q →L[ℝ] E q)
     (block : TransferBlock) (book : CorrectionSourceObservation L.atlas block N)
-    (src : κ → ι) (letter : κ → StrongDual ℝ X) (offset : κ → ℝ) (price : ℝ≥0)
+    (src : κ → «ι») (letter : κ → StrongDual ℝ X) (offset : κ → ℝ) (price : ℝ≥0)
     (letterPaid : ∀ l ∈ label.support, ‖letter l‖ ≤ price)
     (active : ∀ z ∈ closedBall o radius, ∀ l ∈ label.support,
       src l ∈ L.atlas.part.fintsupport ((L.chart i).symm z))
@@ -378,7 +383,7 @@ def MaterialGridCarrierSource.of_terminal_mean_geometry
     2*Δ ≤ |(Matrix.det (fun k l ↦ normedMixedStressPencil j row ξ₀ (β l) (e.symm (u k))))| →
     PhysicalSourceRowGeometry j L.slope G frame strength domain (closedBall o radius) v v N
       R.immersion R.position rowPrice R.rightInverse R.frame R.strength →
-    MaterialGridCarrierSource L j β u R C N i label o radius exponent Δ := by
+    MaterialGridCarrierSource (q := q) L j β u R C N i label o radius exponent Δ := by
   intro tr w ell v G row ξ phaseCap phaseJetCap hessianCap fits fast e ξ₀ angle center spectrum coarse
   have pos : 0 < v := Real.sqrt_pos.2 (Real.rpow_pos_of_pos L.positive _)
   have leWidth : ell ≤ v := Real.sqrt_le_sqrt (Real.rpow_le_rpow_of_exponent_ge L.positive L.small band)
@@ -400,7 +405,7 @@ def terminalMaterialRowBooks (R : MixedInverseRates) (C : MaterialGridKernelCost
 /-- Use the early books in the actual center solver. The remaining arguments are
 the original chart, terminal frame, signed phase data, center spectrum and coarse geometry. -/
 def MaterialGridCarrierSource.of_prepaid_terminal_mean_geometry
-    (L : MixedPhysicalSite κ ι n M) (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (L : MixedPhysicalSite κ «ι» n M) (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (β : Module.Basis J ℝ (StrongDual ℝ X)) (u : Module.Basis J ℝ F)
     (R : MixedInverseRates) (C : MaterialGridKernelCosts) (rowPrice : ℝ≥0) (N : ℕ) (order : 1 ≤ N) :=
   MaterialGridCarrierSource.of_terminal_mean_geometry (q := q) L j β u
@@ -412,7 +417,7 @@ def MaterialGridCarrierSource.of_prepaid_terminal_mean_geometry
 ball. The inclusion of K in the ball and the ball in the analytic jet
 buffer are conclusions. The factor two in the nominal spectrum pays
 both losses already included in the spectral fraction. -/
-theorem materialGridCarrier_measured (L : Site) (o : ι → X) (b : Pos) (i : ι) (m : Fin n → ℤ)
+theorem materialGridCarrier_measured (L : Site) (o : «ι» → X) (b : Pos) (i : «ι») (m : Fin n → ℤ)
     (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J ℝ (StrongDual ℝ X))
     (u : Module.Basis J ℝ F) (R : MixedInverseRates) (C : MaterialGridKernelCosts) (N : ℕ)
     (label : Row) (x Δ : ℝ) (hd : 0 < Δ) (h1 : Δ ≤ 1)
@@ -422,7 +427,7 @@ theorem materialGridCarrier_measured (L : Site) (o : ι → X) (b : Pos) (i : ι
     let r := materialGridRadius n b
     let K := physicalGridSourceBody L.atlas L.center L.scale o b i m
     let rates := MaterialGridKernelCosts.rates u R
-    ∀ source : MaterialGridCarrierSource L j β u R C N i label center r x Δ,
+    ∀ source : MaterialGridCarrierSource (q := q) L j β u R C N i label center r x Δ,
     let B := physicalMaterialShapeRow j L.slope (L.G ∘ ((L.chart i).symm : X → M)) source.frame source.strength
     ∃ c : KernelAtlasChart B F center, c.domain = ball center r ∧
       c.inclusion center = (B center).ker.subtypeL.comp source.referenceBasis.symm.toContinuousLinearEquiv.toContinuousLinearMap ∧
@@ -442,8 +447,8 @@ theorem materialGridCarrier_measured (L : Site) (o : ι → X) (b : Pos) (i : ι
   let γ := MaterialGridKernelCosts.joint R
   let total := err+4*((C.hessian:ℝ)+1)*r
   have arg : max 0 total ≤ 1 := max_le zero_le_one fit.2.1
-  refine ⟨(add_le_add_left arg _).trans source.angleBound,le_rfl,?_⟩
-  have reserve := add_le_add_left fit.2.2 Δ
+  refine ⟨(add_le_add le_rfl arg).trans source.angleBound,le_rfl,?_⟩
+  have reserve := add_le_add (le_refl Δ) fit.2.2
   have spectral := source.spectrum
   unfold materialGridCenterMatrix at spectral
   change 2*Δ ≤ |(Matrix.det (fun k l ↦ coordinatePencilOperator j
@@ -451,12 +456,12 @@ theorem materialGridCarrier_measured (L : Site) (o : ι → X) (b : Pos) (i : ι
     ((B center).ker.subtypeL.comp source.referenceBasis.symm.toContinuousLinearEquiv.toContinuousLinearMap) (β l) (u k)))| at spectral
   rw [← cols] at spectral
   apply le_trans _ spectral
-  simpa only [← add_assoc,← two_mul] using reserve
+  simpa only [← add_assoc, ← two_mul, MaterialGridKernelCosts.joint, MaterialGridKernelCosts.angleRate, MaterialGridKernelCosts.rates] using reserve
 
 end Material
 
 section PhysicalSpacing
-variable {A : BufferedScalarAtlas ι n M} {c : ι → E n} {s : Pos} {hs : (s:ℝ) ≤ 1}
+variable {A : BufferedScalarAtlas «ι» n M} {c : «ι» → E n} {s : {a : ℝ // 0 < a}} {hs : (s:ℝ) ≤ 1}
   {B : ℕ → TransferBlock} {metric : ContMDiffRiemannianMetric 𝓘(ℝ,E n) ∞ (E n) (TangentSpace 𝓘(ℝ,E n) : M → Type _)}
   {Fstar : M → E (criticalDim n)} {σ : ℝ} {r : ℕ} {p : PhysicalIterationState (n := n) (M := M)}
 
@@ -503,59 +508,59 @@ test, its selected kernel basis and the constant Riesz metric of the word. -/
 structure MaterialGridWordReceipt (L : Site) (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (β : Module.Basis J ℝ (StrongDual ℝ X)) (u : Module.Basis J ℝ F)
     (R : MixedInverseRates) (C : MaterialGridKernelCosts) (N : ℕ)
-    (o : ι → X) (b : Pos) (i : ι) (m : Fin n → ℤ) (label : Row) (x Δ : ℝ)
+    (o : «ι» → X) (b : Pos) (i : «ι») (m : Fin n → ℤ) (label : Row) (x Δ : ℝ)
     (source : MaterialGridCarrierSource L j β u R C N i label (nativeGridCenter (o i) b m) (materialGridRadius n b) x Δ)
-    (D : Word) : Prop where
-  origin : D.source = i
-  frequency : D.label = label
-  phase : D.phase = L.phase i
-  wavelength : D.wavelength = L.wavelength i
-  registered : ({D with source := i,label := label,phase := L.phase i,wavelength := L.wavelength i} : Word) = D
-  exponent : D.exponent = x
-  determinant : D.determinant = Δ/2
-  samples : D.samples = physicalGridSourceBody L.atlas L.center L.scale o b i m
-  outer : D.outerBody = D.samples
-  observed : D.samples ⊆ L.obs i
-  maskSupport : D.domain ∩ tsupport ((physicalGridMask L.atlas L.center L.scale o b i m) ∘
-    ((L.chart i).symm : X → M)) ⊆ D.outerBody
-  physicalSupport : (L.chart i).symm '' D.outerBody = tsupport (physicalGridMask L.atlas L.center L.scale o b i m)
-  solving : D.samples ⊆ D.domain
-  buffer : ∃ pad : ℝ, 0 < pad ∧ thickening pad D.outerBody ⊆ D.domain
-  raw : (MaterialGridKernelCosts.rates u R).buffered.words j β u ({D.blank with seed := 1} : Word)
+    («D» : Word) : Prop where
+  origin : «D».source = i
+  frequency : «D».label = label
+  phase : «D».phase = L.phase i
+  wavelength : «D».wavelength = L.wavelength i
+  registered : ({«D» with source := i,label := label,phase := L.phase i,wavelength := L.wavelength i} : Word) = «D»
+  exponent : «D».exponent = x
+  determinant : «D».determinant = Δ/2
+  samples : «D».samples = physicalGridSourceBody L.atlas L.center L.scale o b i m
+  outer : «D».outerBody = «D».samples
+  observed : «D».samples ⊆ L.obs i
+  maskSupport : «D».domain ∩ tsupport ((physicalGridMask L.atlas L.center L.scale o b i m) ∘
+    ((L.chart i).symm : X → M)) ⊆ «D».outerBody
+  physicalSupport : (L.chart i).symm '' «D».outerBody = tsupport (physicalGridMask L.atlas L.center L.scale o b i m)
+  solving : «D».samples ⊆ «D».domain
+  buffer : ∃ pad : ℝ, 0 < pad ∧ thickening pad «D».outerBody ⊆ «D».domain
+  raw : (MaterialGridKernelCosts.rates u R).buffered.words j β u ({«D».blank with seed := 1} : Word)
     (L.chart i) L.G L.slope L.amplitude N
-  row : D.B = physicalMaterialShapeRow j L.slope (L.G ∘ ((L.chart i).symm : X → M)) source.frame source.strength
-  centerColumns : D.kernel.inclusion (nativeGridCenter (o i) b m) =
+  row : «D».B = physicalMaterialShapeRow j L.slope (L.G ∘ ((L.chart i).symm : X → M)) source.frame source.strength
+  centerColumns : «D».kernel.inclusion (nativeGridCenter (o i) b m) =
     (physicalMaterialShapeRow j L.slope (L.G ∘ ((L.chart i).symm : X → M)) source.frame source.strength
       (nativeGridCenter (o i) b m)).ker.subtypeL.comp source.referenceBasis.symm.toContinuousLinearEquiv.toContinuousLinearMap
-  metric : D.H = fun _ ↦ (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv
+  metric : «D».H = fun _ ↦ (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv
 
 theorem exists_materialGridWordReceipt (L : Site) (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J ℝ (StrongDual ℝ X))
     (u : Module.Basis J ℝ F) (R : MixedInverseRates) (C : MaterialGridKernelCosts) (N : ℕ)
-    (o : ι → X) (b : Pos) (i : ι) (m : Fin n → ℤ) (label : Row) (x Δ : ℝ)
+    (o : «ι» → X) (b : Pos) (i : «ι») (m : Fin n → ℤ) (label : Row) (x Δ : ℝ)
     (hd : 0 < Δ) (h1 : Δ ≤ 1) (mass : (∑ l ∈ label.support, |(label l:ℝ)|) ≤ 4)
     (size : materialGridRadius n b ≤ (C.spectralFraction j β u R:ℝ)*Δ)
     (source : MaterialGridCarrierSource L j β u R C N i label (nativeGridCenter (o i) b m) (materialGridRadius n b) x Δ) :
-    ∃ D : Word, MaterialGridWordReceipt L j β u R C N o b i m label x Δ source D := by
+    ∃ «D» : Word, MaterialGridWordReceipt L j β u R C N o b i m label x Δ source «D» := by
   obtain ⟨chart,_,cols,measured⟩ := materialGridCarrier_measured L o b i m j β u R C N label x Δ hd h1 mass size source
   let P := materialKernelPatch L j i (nativeGridCenter (o i) b m) x Δ source.domain
     (physicalGridSourceBody L.atlas L.center L.scale o b i m) source.frame source.strength chart
   obtain ⟨O,pad,_,sample,_,positive,buffer,raw⟩ := measured.unitBlank mass
-  let D := P.cell label O
-  have price : (MaterialGridKernelCosts.rates u R).buffered.words j β u ({D.blank with seed := 1} : Word)
+  let «D» := P.cell label O
+  have price : (MaterialGridKernelCosts.rates u R).buffered.words j β u ({«D».blank with seed := 1} : Word)
       (L.chart i) L.G L.slope L.amplitude N := raw
   have cutoff := physicalGrid_mask_samples L.atlas L.center L.scale o b i m L.smallScale
     (Ω := O) price.inChart
-  exact ⟨D,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,cutoff.2.1,cutoff.1,
+  exact ⟨«D»,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,cutoff.2.1,cutoff.1,
     physicalGridSourceBody_inverse_image L o b i m,sample,⟨pad,positive,buffer⟩,price,rfl,cols,rfl⟩
 
 #print axioms MaterialGridWordReceipt
 #print axioms MaterialGridWordReceipt.mk
 #print axioms exists_materialGridWordReceipt
 
-variable (L : MixedPhysicalSite κ ι n M) (o : ι → E n) (b : Pos) (box : Finset (Fin n → ℤ))
+variable (L : MixedPhysicalSite κ «ι» n M) (o : «ι» → E n) (b : {a : ℝ // 0 < a}) (box : Finset (Fin n → ℤ))
   (enough : ∀ i x, x ∈ tsupport (L.atlas.part i) → gridCardinalStencil (nativeChart (L.chart i) (o i) b x) ⊆ box)
-local notation "I" => (Finset.univ ×ˢ box : Finset (ι × (Fin n → ℤ)))
-local notation "π" => physicalGridPartition L.atlas L.center L.scale o b box enough
+local notation "I" => (Finset.univ ×ˢ box : Finset («ι» × (Fin n → ℤ)))
+local notation "partΠ" => physicalGridPartition L.atlas L.center L.scale o b box enough
 local notation "origin" => (fun c : I ↦ c.val.1)
 local notation "K" => (fun c : I ↦ physicalGridSourceBody L.atlas L.center L.scale o b (origin c) c.val.2)
 local notation "center" => (fun c : I ↦ nativeGridCenter (o (origin c)) b c.val.2)
@@ -575,7 +580,7 @@ theorem exists_selected_material_grid_geometry (j : S ≃ₗ[ℝ] SymmetricSquar
     (∀ c (l : ↥(labels c)), 0 < Δ c l ∧ Δ c l ≤ 1 ∧ r ≤ (C.spectralFraction j β u R:ℝ)*Δ c l) →
     ∀ material : ∀ c (l : ↥(labels c)), closedBall (center c) r ⊆ L.obs (origin c) →
       MaterialGridCarrierSource L j β u R C N (origin c) l (center c) r (x c l) (Δ c l),
-    (∀ z, (π.fintsupport z).card ≤ Fintype.card ι*2^n) ∧
+    (∀ z, ((partΠ).fintsupport z).card ≤ Fintype.card «ι»*2^n) ∧
       (∀ c (l : ↥(labels c)), closedBall (center c) r ⊆ L.obs (origin c)) ∧
       ∃ words : (c : I) → ↥(labels c) → Word,
       ∀ c (l : ↥(labels c)) (seen : closedBall (center c) r ⊆ L.obs (origin c)),
@@ -611,7 +616,7 @@ def PhysicalGridSelectedPurchase (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Mod
     (∀ c (l : ↥(labels c)), Δ c l ≤ 1 ∧ reserve ≤ coefficient*Δ c l) →
     ∀ material : ∀ c (l : ↥(labels c)), closedBall (center c) r ⊆ L.obs (origin c) →
       MaterialGridCarrierSource L j β u R C N (origin c) l (center c) r (x c l) (Δ c l),
-    (∀ z : M, ((physicalGridPartition L.atlas L.center L.scale o b box enough).fintsupport z).card ≤ Fintype.card ι*2^n) ∧
+    (∀ z : M, ((physicalGridPartition L.atlas L.center L.scale o b box enough).fintsupport z).card ≤ Fintype.card «ι»*2^n) ∧
       (∀ c (l : ↥(labels c)), closedBall (center c) r ⊆ L.obs (origin c)) ∧
       ∃ words : (c : I) → ↥(labels c) → Word, ∀ c (l : ↥(labels c))
         (seen : closedBall (center c) r ⊆ L.obs (origin c)),
@@ -640,9 +645,9 @@ theorem PhysicalIterationStandard.exists_material_purchased_grid (L : Site)
     L.amplitude ≤ physicalFeedbackEntryCap r (κ:ℝ)⁻¹ 1 →
     ∃ b : Pos, (b:ℝ) = physicalGridSpacing L.amplitude p.width (B r).ε P.detLoss κ ∧ (b:ℝ) ≤ 1 ∧
       (∀ x : ℝ, x = blockExponent r ∨ x = blockExponent r+2*P.β → Real.sqrt (L.amplitude^x) ≤ b) ∧
-      ∀ o : ι → X, ∃ box : Finset (Fin n → ℤ), ∃ enough : ∀ i y, y ∈ tsupport (L.atlas.part i) →
+      ∀ o : «ι» → X, ∃ box : Finset (Fin n → ℤ), ∃ enough : ∀ i y, y ∈ tsupport (L.atlas.part i) →
         gridCardinalStencil (nativeChart (L.chart i) (o i) b y) ⊆ box,
-        PhysicalGridSelectedPurchase L o b box j β u R C N (L.amplitude^P.detLoss) detPrice enough := by
+        PhysicalGridSelectedPurchase (q := q) L o b box j β u R C N (L.amplitude^P.detLoss) detPrice enough := by
   intro frac κ cap
   have enter : p.amplitude ≤ physicalFeedbackEntryCap r (κ:ℝ)⁻¹ 1 := same ▸ cap
   obtain ⟨pos,one,collar,bands,size⟩ := std.material_grid_spacing exp P frac detPrice enter
