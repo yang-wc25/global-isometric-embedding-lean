@@ -466,7 +466,8 @@ theorem fixedWindowOperator_smooth (χ : X → ℝ) (ξ : P → X →L[ℝ] ℝ)
   let amp := fun (f : T → Y) (t : T) ↦ χ t.2 • f t
   have smoothAmp (f : T → Y) (hf : ContDiff ℝ ∞ f) : ContDiff ℝ ∞ (amp f) := (hχ.comp contDiff_snd).smul hf
   let smulOp : StrongDual ℝ X →L[ℝ] Y →L[ℝ] (X →L[ℝ] Y) := ContinuousLinearMap.smulRightL ℝ X Y
-  have smulSmooth : ContDiff ℝ ∞ (fun v : StrongDual ℝ X ↦ smulOp v) := smulOp.contDiff
+  have smulSmooth := ContinuousLinearMap.contDiff (𝕜 := ℝ) (n := ∞)
+    (E := StrongDual ℝ X) (F := Y →L[ℝ] (X →L[ℝ] Y)) smulOp
   have attach (ξ₀ : T → StrongDual ℝ X) (hξ₀ : ContDiff ℝ ∞ ξ₀)
       (b₀ : T → Y) (hb₀ : ContDiff ℝ ∞ b₀) :
       ContDiff ℝ ∞ (fun t ↦ (ξ₀ t).smulRight (b₀ t)) := by
