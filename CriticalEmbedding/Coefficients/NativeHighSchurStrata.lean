@@ -297,7 +297,7 @@ private theorem high_branch_fee {N a : ℕ} (e : RealChartSpace N ≃L[ℝ] X)
   let V := t ⁻¹' b.domain
   have openV : IsOpen V := b.isOpen_domain.preimage (continuous_const.add inc.continuous)
   have inside : (0 : RealChartSpace a)∈V := by simpa only [V,t,mem_preimage,map_zero,add_zero] using hx
-  have dt : HasFDerivAt t inc 0 := by simpa only [zero_add] using (hasFDerivAt_const (0 : RealChartSpace a) x).add inc.hasFDerivAt
+  have dt : HasFDerivAt t inc 0 := by simpa only [zero_add] using (hasFDerivAt_const x (0 : RealChartSpace a)).add inc.hasFDerivAt
   have smooth : ContDiffAt ℝ ∞ b.map (t 0) := (b.analytic _ (show t 0∈b.domain from inside)).contDiffAt.of_le (by simp)
   have db := (smooth.differentiableAt (by simp)).hasFDerivAt
   let φ := e ∘ b.map ∘ t
