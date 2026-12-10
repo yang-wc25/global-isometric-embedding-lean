@@ -519,7 +519,7 @@ theorem gaussianCutoffRead_tail (j : S ≃ₗ[ℝ] SymmetricSquare X) (χ : X �
       rw [cutoffStress_constant_germ j _ _ «near»,map_zero]
     change ‖iteratedFDeriv ℝ h field t‖ ≤ _
     rw [(vanish.iteratedFDeriv ℝ h).eq_of_nhds,iteratedFDeriv_fun_zero,Pi.zero_apply,norm_zero]
-    positivity
+    exact mul_nonneg (pow_nonneg hρ.1 _) (mul_nonneg hC.le (Real.exp_pos _).le)
   · have thick : 1 ≤ ρ*‖y‖ := by
       simpa only [norm_smul,Real.norm_eq_abs,abs_of_nonneg hρ.1] using le_of_not_gt inner
     have gain := one_le_pow₀ thick (n:=b)
