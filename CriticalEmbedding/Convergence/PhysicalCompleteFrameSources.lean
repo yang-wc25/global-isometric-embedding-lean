@@ -19,6 +19,9 @@ namespace CriticalEmbedding.Convergence
 open Endpoint Installation Installation.FiniteInstallationFamily Installation.TerminalMetricBudget Installation.TerminalShapeBudget
 open Installation.PolarGap Installation.FirstJetClass Installation.NativeAccelerationJets Installation.DonorGramJets
 open Smoothing NewBatch09 Correction.Phase1 Correction.IntegerCarriers
+set_option backward.isDefEq.respectTransparency false
+set_option synthInstance.maxHeartbeats 180000
+set_option maxHeartbeats 1700000
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 variable {n p q m k d J : ℕ} {Reg Lab Donor Copy : Type*} [Fintype Lab] [Fintype Donor] [Fintype Copy]
 local notation "X" => E n
@@ -36,7 +39,7 @@ private theorem completeFrame_jet_congr {V : Type*} [NormedAddCommGroup V] [Norm
   exact paid.2.2 j hj y hy
 
 section Physical
-variable {M Rest : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M]
+variable {M Rest : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
 local notation "IM" => 𝓘(ℝ,X)
 
 /-- Identify every complete material column with the chart state, including
@@ -358,9 +361,9 @@ theorem completeMainAcceleration_of_hessian (w : Win) (opened : IsOpen w.domain)
       (B*w.t)) :
     JetBudget J nativeScale w.domain w.observations (packetAcceleration w.main w.center w.scale) (2*B) := by
   let H := fderiv ℝ (fderiv ℝ (w.main.position w.center w.scale))
-  let D := fun y ↦ H y-packetAcceleration w.main w.center w.scale y
+  let «D» := fun y ↦ H y-packetAcceleration w.main w.center w.scale y
   have sub := JetBudget.add opened seen raw (JetBudget.const_smul opened seen (-1:ℝ) difference)
-  have eq : EqOn (packetAcceleration w.main w.center w.scale) (H+(-1:ℝ) • D) w.domain := by
+  have eq : EqOn (packetAcceleration w.main w.center w.scale) (H+(-1:ℝ) • «D») w.domain := by
     intro x _
     change packetAcceleration w.main w.center w.scale x = H x+(-1:ℝ) • (H x-_)
     rw [neg_one_smul]
@@ -398,14 +401,14 @@ theorem completeTerminal_firstJets (w : Win) (f : OldFrame n p q)
     (scale.trans (mul_le_of_le_one_left hist.firsts.property small))).trans_eq (two_mul _).symm),?_⟩
   intro v
   let L := fderiv ℝ w.old y
-  let D := w.μ • fderiv ℝ u y
-  have term : ‖D v‖ ≤ (hist.elliptic/2)*‖v‖ :=
-    (D.le_opNorm v).trans (mul_le_mul_of_nonneg_right (scale.trans reserve) (norm_nonneg _))
-  have tri : ‖L v‖ ≤ ‖(L+D) v‖+‖D v‖ := by
-    simpa only [ContinuousLinearMap.add_apply,add_sub_cancel_right] using norm_sub_le ((L+D) v) (D v)
+  let «D» := w.μ • fderiv ℝ u y
+  have term : ‖«D» v‖ ≤ (hist.elliptic/2)*‖v‖ :=
+    («D».le_opNorm v).trans (mul_le_mul_of_nonneg_right (scale.trans reserve) (norm_nonneg _))
+  have tri : ‖L v‖ ≤ ‖(L+«D») v‖+‖«D» v‖ := by
+    simpa only [ContinuousLinearMap.add_apply,add_sub_cancel_right] using norm_sub_le ((L+«D») v) («D» v)
   have lb := h.lower y hy v
   change hist.elliptic*‖v‖ ≤ ‖L v‖ at lb
-  change (hist.elliptic/2)*‖v‖ ≤ ‖(L+D) v‖
+  change (hist.elliptic/2)*‖v‖ ≤ ‖(L+«D») v‖
   linarith only [tri,lb,term]
 
 /-- The ordinary gain cancels its material strength and the spare squares
@@ -493,7 +496,7 @@ end Model
 
 section Fitted
 open Installation.NativeTangentialLeakageJets
-variable {M Rest : Type*} [Fintype Rest] [TopologicalSpace M] [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M]
+variable {M Rest : Type*} [Fintype Rest] [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
 local notation "IM" => 𝓘(ℝ,X)
 
 /-- The fitted chart tensor belongs to the actual ordinary prefix and
@@ -591,10 +594,10 @@ theorem exists_completeComparison_kernel_geometry (j : S ≃ₗ[ℝ] SymmetricSq
   let lowR := max R Vr
   obtain ⟨lim,R₀,Fnew,hlim,hR₀,hFnew,geometry⟩ := exists_sampled_physicalComparison_geometry
     (q:=q) j N B a lowR (α/2) Hf Hu F₀ E₀ Vr Rold pos (half_pos ha) hF hE
-  obtain ⟨D,Df,hD,_,firstBound⟩ := exists_terminal_sampled_transport_prices (n:=n) (q:=q)
+  obtain ⟨«D»,Df,hD,_,firstBound⟩ := exists_terminal_sampled_transport_prices (n:=n) (q:=q)
     1 B a Hf Hu F₀ E₀ Vr Rold pos hF hE
   let low := min lim (a/48)
-  refine ⟨low,R₀,Fnew,⟨angles,⟨D,hD⟩,hessian⟩,rfl,rfl,lt_min hlim (div_pos pos (by norm_num)),hR₀,hFnew,?_⟩
+  refine ⟨low,R₀,Fnew,⟨angles,⟨«D»,hD⟩,hessian⟩,rfl,rfl,lt_min hlim (div_pos pos (by norm_num)),hR₀,hFnew,?_⟩
   intro w f K₀ O₀ initial h small reserve ops Φ pulseBill accelBill residual gradients pulseTable accelTable err
     fees half O Z K openO domain sample obs compact body signed G frame strength Gbar b Δ ell eb b1 ed v smoothV motion
     lowH hess cG G₀ cg gram position det detSmooth minor updated
