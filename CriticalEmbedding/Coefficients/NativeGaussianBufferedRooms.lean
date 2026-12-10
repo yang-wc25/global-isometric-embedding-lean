@@ -105,7 +105,7 @@ local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace 
 local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
 local notation "Primitives" => (Fin (Nat.choose (n+1) 2) → ℝ)
 local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Pressed" ord v => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (sprayMark ord v)))
+local notation "Pressed" ord:arg v:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (sprayMark ord v)))
 local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 
@@ -126,19 +126,19 @@ local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 open SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
 open scoped Matrix.Norms.Elementwise
 
-local notation "Moving" radius B => MovingOriginalStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "Moving" radius:arg B:arg => MovingOriginalStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
   (lo := lo) (hi := hi) radius B
-local notation "UnitAt" radius B => movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "UnitAt" radius:arg B:arg => movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
   (lo := lo) (hi := hi) g radius B
-local notation "S" P p a => (a,Prod.snd (MaterialKernelPatch.rawRead P (p,a)))
-local notation "Cmp" P p a ha imm => MaterialKernelPatch.cubicCompression b P p (S P p a) (MaterialKernelPatch.within_support P (materialRawDecode p,a) ha) imm
-local notation "Register" P s => Submodule.span ℝ (Set.range (MaterialKernelPatch.cubicBeta P s))
-local notation "Forms" P s => materialCubicHeld (MaterialKernelPatch.cubicOperator b P s)
+local notation "S" P:arg p:arg a:arg => (a,Prod.snd (MaterialKernelPatch.rawRead P (p,a)))
+local notation "Cmp" P:arg p:arg a:arg ha:arg imm:arg => MaterialKernelPatch.cubicCompression b P p (S P p a) (MaterialKernelPatch.within_support P (materialRawDecode p,a) ha) imm
+local notation "Register" P:arg s:arg => Submodule.span ℝ (Set.range (MaterialKernelPatch.cubicBeta P s))
+local notation "Forms" P:arg s:arg => materialCubicHeld (MaterialKernelPatch.cubicOperator b P s)
 private local instance formGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
 local notation "Names" => completeOutputOrder «D».beforePulse (n-1)
-local notation "NB" imm μ => (fun x => originalGaussianBasis (f := f) imm (Prod.fst (Prod.fst (μ x))))
+local notation "NB" imm:arg μ:arg => (fun x => originalGaussianBasis (f := f) imm (Prod.fst (Prod.fst (μ x))))
 local notation "TC" μ => (fun x => originalGaussianTangent b (Prod.fst (Prod.fst (μ x))))
 
 
@@ -195,9 +195,9 @@ def PaidGaussianRoom (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B 
           ∀ y∈O,∃ w : P.rawSource × CubicKernelCoordinates cmp.ker,(w.1.val,w.2)∈K ∧
             P.movingStressMarkMap b q a ha imm w=y
 
-local notation "Room" ord radius B imm q sign order O κ price => PaidGaussianRoom b «D» raw z m ρ sf θ d ds ε δ C code
+local notation "Room" ord:arg radius:arg B:arg imm:arg q:arg sign:arg order:arg O:arg κ:arg price:arg => PaidGaussianRoom b «D» raw z m ρ sf θ d ds ε δ C code
   g ord radius B imm q sign order O κ price
-local notation "Stable" ord radius B imm q sign y => OriginalGaussianNeighborhoodAt b «D» raw z m ρ sf θ d ds ε δ C code
+local notation "Stable" ord:arg radius:arg B:arg imm:arg q:arg sign:arg y:arg => OriginalGaussianNeighborhoodAt b «D» raw z m ρ sf θ d ds ε δ C code
   ord radius B imm q sign y
 
 theorem OriginalGaussianNeighborhoodAt.paid_room
@@ -272,7 +272,7 @@ def FiniteGaussianRooms (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) 
     (∀ i,IsOpen (O i) ∧ ∃ low cap : ℝ,κ≤low ∧ cap≤price ∧ Room ord radius B imm q sign order (O i) low cap) ∧
     ∀ y∈UnitAt radius B,y.val.1∈Metric.closedBall p r → ∃ i,y∈O i
 
-local notation "Atlas" ord radius B imm q p sign order r low high => FiniteGaussianRooms b «D» raw z m ρ sf θ d ds ε δ C code
+local notation "Atlas" ord:arg radius:arg B:arg imm:arg q:arg p:arg sign:arg order:arg r:arg low:arg high:arg => FiniteGaussianRooms b «D» raw z m ρ sf θ d ds ε δ C code
   g ord radius B imm q p sign order r low high
 
 theorem finite_gaussian_rooms_at_rotation

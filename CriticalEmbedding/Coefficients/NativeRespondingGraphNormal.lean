@@ -17,7 +17,7 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbed
 local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Amb" => ReferenceAmbient n
 local notation "Q" => ((n-2)*(n-1)/2)
-local notation "Nrm" F x => normalSpace (I := IM) F x
+local notation "Nrm" F:arg x:arg => normalSpace (I := IM) F x
 
 section Transport
 variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) (P u : M → ReferenceAmbient n)
@@ -34,12 +34,12 @@ split has an explicit inverse. Conjugating by it makes the second
 summand exactly the polar from the elected reference to the H2 map. -/
 private def respondingHorizontalChange (x : M) : Nrm P x ≃ₗᵢ[ℝ] Nrm u x :=
   (actualNormalPolarEquiv (Nrm u x) (Nrm P x) (door x)).trans
-    (actualNormalPolarEquiv (Nrm u x) (Nrm u x) (same_horizontal_door u x)).symm
+    (actualNormalPolarEquiv (Nrm u x) (Nrm u x) (same_horizontal_door (n := n) u x)).symm
 
 private theorem horizontalChange_read (x : M) (w : Nrm P x) :
-    horizontalPolarReader u u (same_horizontal_door u) x (respondingHorizontalChange P u door x w)=
-      horizontalPolarReader P u door x w := by
-  let J := actualNormalPolarEquiv (Nrm u x) (Nrm u x) (same_horizontal_door u x)
+    horizontalPolarReader (n := n) (d := 2*n-1) u u (same_horizontal_door (n := n) u) x (respondingHorizontalChange P u door x w)=
+      horizontalPolarReader (n := n) (d := 2*n-1) P u door x w := by
+  let J := actualNormalPolarEquiv (Nrm u x) (Nrm u x) (same_horizontal_door (n := n) u x)
   let B := actualNormalPolarEquiv (Nrm u x) (Nrm P x) (door x)
   change J (J.symm (B w))=B w
   exact J.apply_symm_apply _
@@ -52,13 +52,13 @@ def respondingGraphSplit (x : M) : WithLp 2 (Paid × Nrm P x) ≃ₗᵢ[ℝ] Nrm
 theorem respondingGraphSplit_read (x : M) (z : Paid) (w : Nrm P x) :
     ((respondingGraphSplit «D» P u height s smooth hh inj door h₇ x (WithLp.toLp 2 (z,w)) : Nrm graph₀ x) :
       CriticalEmbedding.E (criticalDim n)) = inventoryGraphCoordinates «D» h₇
-        (graphVerticalReader (actualGraphSlope u (inventoryHeight «D» height) s inj x) z +
-          graphHorizontalReader («D».beforePulse+1) (horizontalPolarReader P u door x) w) := by
+        (graphVerticalReader (actualGraphSlope (n := n) (d := 2*n-1) (m := «D».beforePulse) u (inventoryHeight «D» height) s inj x) z +
+          graphHorizontalReader («D».beforePulse+1) (horizontalPolarReader (n := n) (d := 2*n-1) P u door x) w) := by
   change ((criticalNormalSplit «D» u height s smooth hh inj h₇ x
     (WithLp.toLp 2 (z,respondingHorizontalChange P u door x w)) : Nrm graph₀ x) : _) = _
   rw [criticalNormalSplit_read]
   change inventoryGraphCoordinates «D» h₇ (_ + Reference.graphLeft (2*n-1) («D».beforePulse+1)
-    ((horizontalPolarReader u u (same_horizontal_door u) x (respondingHorizontalChange P u door x w) : _) : Amb)) = _
+    ((horizontalPolarReader (n := n) (d := 2*n-1) u u (same_horizontal_door (n := n) u) x (respondingHorizontalChange P u door x w) : _) : Amb)) = _
   rw [horizontalChange_read] <;> rfl
 end Transport
 
@@ -104,8 +104,8 @@ def RespondingGraph (f P : M → Amb) (H : ℝ → Phase1.CovariantTwoTensorFiel
     ∀ {pos : 0<n} («D» : NativeInventory IM M n pos) (x : M),
       ∃ e : WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm P x) ≃ₗᵢ[ℝ] Nrm F x,
       ∀ z w,(e (WithLp.toLp 2 (z,w))).val = inventoryGraphCoordinates «D» h₇
-        (graphVerticalReader (actualGraphSlope u (inventoryHeight «D» height) s inj x) z +
-          graphHorizontalReader («D».beforePulse+1) (horizontalPolarReader P u door x) w)
+        (graphVerticalReader (actualGraphSlope (n := n) (d := 2*n-1) (m := «D».beforePulse) u (inventoryHeight «D» height) s inj x) z +
+          graphHorizontalReader («D».beforePulse+1) (horizontalPolarReader (n := n) (d := 2*n-1) P u door x) w)
 
 include hh spos binj exactReserve heightFloor in
 theorem responding_graphs_for_debits (f P : M → Amb) (buy : HandlesHorizontalDebits g₀ f P)

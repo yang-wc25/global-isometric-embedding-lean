@@ -22,7 +22,7 @@ local notation "X" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,X)
 local notation "Amb" => ReferenceAmbient n
 local notation "Q" => ((n-2)*(n-1)/2)
-local notation "Nrm" f x => normalSpace (I := IM) f x
+local notation "Nrm" f:arg x:arg => normalSpace (I := IM) f x
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 
 variable (g₀ g : Draft.Metric n M) (h₇ : 7≤n) (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2))
@@ -54,10 +54,10 @@ structure OriginalGraphAt : Prop where
   split : ∀ {pos : 0<n} («D» : NativeInventory IM M n pos) (x : M),
     ∃ e : WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm P x) ≃ₗᵢ[ℝ] Nrm physical x,
     ∀ z w,(e (WithLp.toLp 2 (z,w))).val=inventoryGraphCoordinates «D» h₇
-      (graphVerticalReader (actualGraphSlope u (inventoryHeight «D» height) s immersive x) z +
-        graphHorizontalReader («D».beforePulse+1) (horizontalPolarReader P u door x) w)
+      (graphVerticalReader (actualGraphSlope (n := n) (d := 2*n-1) (m := «D».beforePulse) u (inventoryHeight «D» height) s immersive x) z +
+        graphHorizontalReader («D».beforePulse+1) (horizontalPolarReader (n := n) (d := 2*n-1) P u door x) w)
 
-local notation "Placed" U H' η' => OriginalGraphAt g₀ g h₇ height s dist cb db lim P H' A price η' U
+local notation "Placed" U:arg H':arg η':arg => OriginalGraphAt g₀ g h₇ height s dist cb db lim P H' A price η' U
 
 section ReadPlacement
 variable {g₀ g h₇ height s dist cb db lim P A price η}
