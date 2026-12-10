@@ -75,7 +75,7 @@ theorem elected_smooth_graph_seed (hf : ContMDiff IM 𝓘(ℝ,ReferenceAmbient n
     let U := {x : M | ‖(Nrm x).starProjection-(Nrm x₀).starProjection‖<1}
     IsOpen U ∧ x₀∈U ∧ ∃ B : ∀ x,CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x,
       ∃ S : ∀ x,CriticalEmbedding.E q →ₗᵢ[ℝ] normalSpace (I:=IM) graph₀ x,
-        recipeInitialColumns names graph₀ S graphCols.weak=graphCols ∧
+        recipeInitialColumns names graph₀ S (graphCols).weak=graphCols ∧
         (∀ x (j : Rest),(S x (EuclideanSpace.basisFun (Fin q) ℝ (names.symm (.inr (.inr j))))).val=
           (refMap x (B x (EuclideanSpace.basisFun Rest ℝ j))).val) ∧
         ∀ i : Fin q,ContMDiffOn IM 𝓘(ℝ,Target) ∞
@@ -112,11 +112,11 @@ theorem elected_smooth_graph_seed (hf : ContMDiff IM 𝓘(ℝ,ReferenceAmbient n
   intro i
   obtain ⟨k,rfl⟩ := names.symm.surjective i
   rcases k with a | (a | a)
-  · change ContMDiffOn IM 𝓘(ℝ,Target) ∞ ((recipeInitialColumns names graph₀ S graphCols.weak).measured a) U
+  · change ContMDiffOn IM 𝓘(ℝ,Target) ∞ ((recipeInitialColumns names graph₀ S (graphCols).weak).measured a) U
     rw [first]
     exact (vert.1 a).contMDiffOn
   · cases a
-    change ContMDiffOn IM 𝓘(ℝ,Target) ∞ (recipeInitialColumns names graph₀ S graphCols.weak).spare U
+    change ContMDiffOn IM 𝓘(ℝ,Target) ∞ (recipeInitialColumns names graph₀ S (graphCols).weak).spare U
     rw [first]
     exact vert.2.contMDiffOn
   · exact weakSmooth a
@@ -133,7 +133,7 @@ theorem finite_elected_graph_seed_cover (hf : ContMDiff IM 𝓘(ℝ,ReferenceAmb
         {x : M | gap a x≤1/2}⊆{x | gap a x<1} ∧
         ∃ B : ∀ x,CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x,
           ∃ S : ∀ x,CriticalEmbedding.E q →ₗᵢ[ℝ] normalSpace (I:=IM) graph₀ x,
-            recipeInitialColumns names graph₀ S graphCols.weak=graphCols ∧
+            recipeInitialColumns names graph₀ S (graphCols).weak=graphCols ∧
             (∀ x (h : Rest),(S x (EuclideanSpace.basisFun (Fin q) ℝ (names.symm (.inr (.inr h))))).val=
               (refMap x (B x (EuclideanSpace.basisFun Rest ℝ h))).val) ∧
             ∀ i : Fin q,ContMDiffOn IM 𝓘(ℝ,Target) ∞
@@ -176,7 +176,7 @@ variable (data : Recipe X m k) (bank : InitialColumns X p m k) (F : X → W)
 local notation "ch" => data.inChart e
 local notation "bc" => bank.inChart e
 local notation "inv" => (e.symm : V→X)
-local notation "axis" => fun (i : Fin q) (y : V) => (S (inv y) ((EuclideanSpace.basisFun (Fin q) ℝ) i)).val
+local notation "axis" => fun (i : Fin q) (y : V) => Subtype.val (S (inv y) ((EuclideanSpace.basisFun (Fin q) ℝ) i))
 
 include he in
 /-- One material width on the compact buffer buys the entire seed at
