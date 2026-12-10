@@ -1,4 +1,3 @@
-import CriticalEmbedding.Coefficients.NativeReachedShapeJets
 import CriticalEmbedding.Convergence.PhysicalStressComparison
 
 /-! # Complete normalized shape rows on the actual smoothed comparison
