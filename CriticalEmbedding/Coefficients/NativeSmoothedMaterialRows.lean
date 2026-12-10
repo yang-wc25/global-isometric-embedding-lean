@@ -173,7 +173,7 @@ theorem smoothed_material_shape_jet_window (g : Reference.Draft.Metric n M) (A :
           dist (physicalShapeJetAt new y) (physicalShapeJetAt old y)<η := by
   let L := ‖assembleShapeRows q j‖
   let δ := η/(1+L)
-  have hL : 0≤L := norm_nonneg _
+  have hL : 0≤L := (assembleShapeRows q j).opNorm_nonneg
   have denom : 0<1+L := by positivity
   have hδ : 0<δ := div_pos positive denom
   have margin : L*δ<η := by
@@ -208,6 +208,11 @@ theorem smoothed_material_shape_jet_window (g : Reference.Draft.Metric n M) (A :
   have bound : ‖err y‖<η ∧ ‖fderiv ℝ err y‖<η := by
     rw [exactErr]
     exact ⟨prices.1.trans_lt margin,prices.2.trans_lt margin⟩
+  letI valueSeminorm : SeminormedAddCommGroup (S →L[ℝ] E q) :=
+    ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := S) (F := E q)
+  letI jetSeminorm : SeminormedAddCommGroup (X →L[ℝ] S →L[ℝ] E q) :=
+    ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := X) (F := S →L[ℝ] E q)
+  letI : AddGroup (X →L[ℝ] S →L[ℝ] E q) := jetSeminorm.toAddCommGroup.toAddGroup
   have der : fderiv ℝ new y-fderiv ℝ old y=fderiv ℝ err y := by
     have hnew : fderiv ℝ new y=fderiv ℝ err y+fderiv ℝ old y := by
       rw [eNew]
