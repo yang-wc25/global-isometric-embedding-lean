@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeElectedRespondingGraph
 import CriticalEmbedding.Coefficients.NativeRespondingMetricJets
+import CriticalEmbedding.Coefficients.PhysicalDonorStrength
 
 /-! For the elected Fourier table, the same H2 horizontal placement works
 at every incoming pulse reading. Its physical metric, original normal
@@ -98,7 +99,7 @@ local notation "PhysicalSlow" => (M × Icc lowerₚ upperₚ)
 local notation "accel" B:arg q:arg y:arg i:arg => materialSpray (f := f) radius₁ B (materialRawDecode (n := n) q) y i
 
 
-open Endpoint CriticalEmbedding.Reference Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
+open CriticalEmbedding.Reference Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
 local notation "Site" => RetainedSite n («D».beforePulse+1)
 local notation "Time" => Icc (0:ℝ) 1
 local notation "Q" => ((n-2)*(n-1)/2)
@@ -149,7 +150,11 @@ theorem mean_original_coordinate_read (read : priceRead) (τ : M → Time)
   intro x L
   rw [(read τ).2.2] <;> rfl
 
-local notation "innerData" => innerPulseRecipe «D» raw z m ρ θ ds χ ε strength weight
+local notation "innerData" =>
+  ({ (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) with
+      amplitude := fun i => physicalDonorWeight χ
+        (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n)))
+        strength i.castSucc } : Recipe M «D».beforePulse 4)
 local notation "member₄" => (fun (i : Fin 4) (x : M) _ => fields.2.2.2.1 i x)
 local notation "physicalHeight" => inventoryHeight «D» height
 local notation "initial" => referenceGraph u physicalHeight s
