@@ -1,6 +1,7 @@
 import CriticalEmbedding.Coefficients.NativeFourPartStressModel
 import CriticalEmbedding.Coefficients.NativeFundedShapeDomains
 import CriticalEmbedding.Endpoint.NativePaymentValidity
+import CriticalEmbedding.Endpoint.NativeTerminalGeometry
 
 /-! The supported ordinary payer is the same row of the complete
 post-pulse frame, including at boundary points of its charged copies. -/
@@ -205,13 +206,16 @@ theorem funded_payer_window_is_recipe {p : ℕ} {Ord : Type*}
     simpa only [terminalHistoryStrength,Fin.lastCases_castSucc,Function.comp_apply] using
       (readings j y).2.2
   · intro j y
-    have named := completeSeed_carried_columns («D»:=«D») (raw:=raw) (z:=z) (m:=m)
-      (ρ:=ρ) (θ:=θ) (ds:=ds) (ε:=ε) (σ:=σ) (strength:=strength) (weight:=weight)
-      (u:=u) (height:=height) (h₀:=h₀) (hu:=hu) (hh:=hh) (hi:=hi) (door:=door)
-      (weak:=weak) (hw:=mem₄) (hw₁:=bound₄) (hunit:=unit₄) (radii:=radii) (slopes:=slopes)
-      (rp:=rp) (up:=up) (gap:=gap) (names:=names) (S:=S) (basis:=basis)
-      same horizontal (inv (w.point y))
-    exact congrArg (fun z => targetIso z) (named.1 (some j))
+    let x := inv (w.point y)
+    have split := realizedTerminalSplit_registeredWeak data₁ f u height h₀ hu hh hi door weak
+      mem₄ bound₄ unit₄ radii slopes rp up gap x
+    have measured := recipeCarriedAxes_measured names graph₀ S
+      (Installation.FiniteInstallationFamily.InitialColumns.weak graphCols) endState endCarry j x
+    rw [same] at measured
+    have named : carried x (EuclideanSpace.basisFun (Fin q) ℝ (names.symm (.inl j))) =
+        terminalNamedAxis (splitAt x) j.castSucc :=
+      measured.trans (split.2 (some j)).symm
+    exact congrArg (fun z : Target => targetIso z) named
 
 end FrameIdentity
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
