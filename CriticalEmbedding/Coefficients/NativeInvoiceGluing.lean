@@ -240,17 +240,17 @@ def registeredMasterPairs (choices : MasterChoices n)
     (ψ : Fin 2 → PairIndex (count n) → Fin 2 → M → ℝ)
     (old : CopyPlan (MainPacket.PairEvent ↥four.residual) (Fin «D».beforePulse) (Fin 2) n) :
     CopyPlan (MainPacket.PairEvent (Label four)) (Fin «D».beforePulse) (Fin 2) n where
-  scheme := splitPair (four:=four) old.scheme (fun a h b k ch c =>
+  scheme := splitPair (four:=four) «D» old.scheme (fun a h b k ch c =>
     primaryPairFunding «D» choices a.2.2.1.val.1 (invoicePrimary «D» a) (invoicePrimary «D» b)
       (leftHarmonic h) (rightHarmonic k ch) c) (fun _ => .unused)
-  partition := splitPair (four:=four) old.partition (fun a _ b _ _ c x =>
+  partition := splitPair (four:=four) «D» old.partition (fun a _ b _ _ c x =>
     primaryPairPartition a.2.2.1.val.1 (invoicePrimary «D» a) (invoicePrimary «D» b) c
       (fun bank j d => ψ bank j d (inv x))) (fun _ _ => 0)
-  shiftFirst := splitPair (four:=four) old.shiftFirst (fun a _ b _ _ c x =>
+  shiftFirst := splitPair (four:=four) «D» old.shiftFirst (fun a _ b _ _ c x =>
     primaryPairShift a.2.2.1.val.1 (invoicePrimary «D» a) (invoicePrimary «D» b) c
       (fun bank j => registeredPrivate «D» G inv bank j x)) (fun _ _ => 0)
-  baseFirst := splitPair (four:=four) old.baseFirst (fun _ _ _ _ _ _ _ => 0) (fun _ _ => 0)
-  stepFirst := splitPair (four:=four) old.stepFirst (fun _ _ _ _ _ _ _ => 0) (fun _ _ => 0)
+  baseFirst := splitPair (four:=four) «D» old.baseFirst (fun _ _ _ _ _ _ _ => 0) (fun _ _ => 0)
+  stepFirst := splitPair (four:=four) «D» old.stepFirst (fun _ _ _ _ _ _ _ => 0) (fun _ _ => 0)
 variable {Nmin : Fin 2 → ℕ}
 
 def residualScheme (z : NativeInteger n pos Nmin) (i j : OldLine n) (a b : OldHarmonic) :
@@ -787,7 +787,20 @@ theorem native_global_copy_potentials (H : Debit) (z : NativeInteger n pos Nmin)
   classical
   by_cases inhabited : Nonempty M
   · let fixed : Eu n → M := fun _ => Classical.choice inhabited
-    exact native_registered_copy_potentials «D» z choices raw smooth (terminalDebitChartData H fixed) ε pieces
+    intro o c
+    obtain ⟨shift,step,h₀,h₁,read⟩ :=
+      native_registered_copy_potentials (N:=N) «D» z choices raw smooth
+        (terminalDebitChartData H fixed) ε pieces o c
+    refine ⟨shift,step,h₀,h₁,?_⟩
+    intro pull x
+    have here := read pull x
+    cases o with
+    | inl p =>
+      rcases p with ⟨⟨⟨a,h⟩,⟨b,k⟩⟩,tag⟩
+      cases a <;> cases b <;> exact here
+    | inr p =>
+      rcases p with ⟨⟨a,h⟩,tag⟩
+      cases a <;> exact here
   · intro o c
     refine ⟨fun _ => 0,fun _ => 0,contMDiff_const,contMDiff_const,?_⟩
     intro pull x
