@@ -217,7 +217,9 @@ theorem native_observation_rooms {atlas : BufferedScalarAtlas «ι» n M} {U : P
   have room : K⊆Ω := Metric.closedBall_subset_ball (by dsimp [r]; linarith [C.positive a])
   have publicRows (z : X) (hz : z∈Ω) := C.supported a z
     (Metric.ball_subset_closedBall (Metric.ball_subset_ball (show r/4≤r by linarith) hz))
-  have cont : Continuous pt := continuous_const.add (continuous_const.smul continuous_id)
+  have cont : Continuous pt := by
+    change Continuous (fun z : X => center i' + (s : ℝ) • z)
+    fun_prop
   have coreMap : MapsTo pt V K := fun z hz =>
     Metric.ball_subset_closedBall (show pt z ∈ Metric.ball c (r/8) from hz)
   refine ⟨?_,?_,Metric.isOpen_ball.preimage cont,
