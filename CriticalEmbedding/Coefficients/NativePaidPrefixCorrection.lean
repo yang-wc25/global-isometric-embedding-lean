@@ -225,7 +225,7 @@ local notation "termR" τ:arg t:arg => totalRatio τ t
 errors. The factor retained in the old-shape estimate is the one
 actually paid by the preterminal chart construction. -/
 theorem terminal_ratio_for_paid_prefix (m : ℕ) (goal budget : ℝ) (hg : 0<goal) (hb : 0<budget) :
-    ∃ τ∈Ioc (0:ℝ) 1,∀ (t : Fin (m+1) → ℝ), (∀ i,t i∈Ioc 0 1) →
+    ∃ τ∈Ioc (0:ℝ) 1,∀ (t : Fin (m+1) → ℝ), (∀ i,t i∈Ioc (0:ℝ) 1) →
       ∀ A∈Ioc (0:ℝ) 1,∀ old≤τ^2*goal/((m:ℝ)+2),old+τ+A*totalRatio τ t≤budget := by
   let τ := min 1 (budget/(goal+2))
   have den : 0<goal+2 := by linarith only [hg]
@@ -353,7 +353,7 @@ theorem elected_paid_prefix_correction
     ∃ U : PrefixChartCollars atlas bCount,∃ charge>(0:ℝ),∃ minimum≥(1:ℝ),
       ∀ held≥minimum,∃ upper> (0:ℝ),∃ lower>(0:ℝ),∃ stages>(0:ℝ),∃ columnPrice>(0:ℝ),
       ∀ hist : «ι» → HistoryPrices,∃ τ∈Ioc (0:ℝ) 1,
-        ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ error>(0:ℝ),∃ maxA>(0:ℝ),∃ fee>(0:ℝ),∀ A∈Ioo (0:ℝ) maxA,
+        ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ error>(0:ℝ),∃ maxA>(0:ℝ),∃ fee>(0:ℝ),∀ A∈Ioo (0:ℝ) maxA,
         ∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
         ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
           ElectedPrefixCorrectionAt (hh := hh) (seed := seed) (spray := spray) (q := q) (rawSmooth := rawSmooth)
@@ -361,7 +361,7 @@ theorem elected_paid_prefix_correction
             (guard := guard) (hg := hg) U held charge upper lower stages columnPrice error hist τ t A fee η u pl := by
   classical
   obtain ⟨U⟩ := exists_prefix_chart_collars atlas bCount
-  obtain ⟨charge,hcharge,minimum,one,reserve⟩ := original_funded_entry_allowance
+  obtain ⟨charge,hcharge,minimum,one,reserve⟩ := original_funded_entry_allowance (atlas := atlas)
     (blocks := blocks) (analytic := analytic) (hα := hα) (guard := guard) (hg := hg)
     (seed := seed) (spray := spray) (q := q) (rawSmooth := rawSmooth) (core := core) (copies := copies)
     (weight := weight) (weak := weak) (fields := fields)
