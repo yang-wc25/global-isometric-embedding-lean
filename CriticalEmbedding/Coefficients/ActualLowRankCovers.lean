@@ -47,7 +47,6 @@ variable (D : NativeInventory I₀ M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inpu
 
 local notation "Nrm" => normalSpace (I := I₀) f
 local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "K" => (fun a : Angles => (Hold (x,a,s)).ker)
 local notation "Rows" => (fun _ : Angles => originalMaskedOptional D raw z sf ds x)
 
 local notation "Ang" => (Fin (n/20) → ℝ)
