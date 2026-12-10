@@ -566,7 +566,18 @@ private theorem recipeWindow_donorError_eq (w : Window Reg Lab Donor Copy n d p)
 
 section DonorErrorPrice
 
+private local instance donor_diffNorm : NormedAddCommGroup (E n →L[ℝ] E p) := ContinuousLinearMap.toNormedAddCommGroup
+private local instance donor_diffSpace : NormedSpace ℝ (E n →L[ℝ] E p) := inferInstance
+private local instance donor_dualNorm : NormedAddCommGroup (E n →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
+private local instance donor_dualSpace : NormedSpace ℝ (E n →L[ℝ] ℝ) := inferInstance
+private local instance donor_formNorm : NormedAddCommGroup (E n →L[ℝ] E n →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
+private local instance donor_formSpace : NormedSpace ℝ (E n →L[ℝ] E n →L[ℝ] ℝ) := inferInstance
+private local instance donor_hessNorm : NormedAddCommGroup (E n →L[ℝ] E n →L[ℝ] E p) := ContinuousLinearMap.toNormedAddCommGroup
+private local instance donor_hessSpace : NormedSpace ℝ (E n →L[ℝ] E n →L[ℝ] E p) := inferInstance
+
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+set_option synthInstance.maxHeartbeats 300000
+set_option maxHeartbeats 2400000
 
 private theorem donor_normal_row_price {O S : Set (Eu n)}
     (opened : IsOpen O) (observed : S ⊆ O)
@@ -578,11 +589,9 @@ private theorem donor_normal_row_price {O S : Set (Eu n)}
     JetBudget J nativeScale O S row (e*((2:ℝ)^J*a*b)) := by
   have combined : JetBudget J nativeScale O S
       (fun y => normalHessianPair (col y) (err y)) ((2:ℝ)^J*a*(e*b)) :=
-    JetBudget.bilinear (X := Eu n) (A := Eu p)
-      (B := Eu n →L[ℝ] Eu n →L[ℝ] Eu p) (G := Eu n →L[ℝ] Eu n →L[ℝ] ℝ)
-      opened observed
-      (normalHessianPair : Eu p →L[ℝ] (Eu n →L[ℝ] Eu n →L[ℝ] Eu p) →L[ℝ]
-        (Eu n →L[ℝ] Eu n →L[ℝ] ℝ)) norm_normalHessianPair_le_one axis native
+    JetBudget.bilinear (X := E n) (A := E p)
+      (B := E n →L[ℝ] E n →L[ℝ] E p) (G := E n →L[ℝ] E n →L[ℝ] ℝ)
+      opened observed normalHessianPair norm_normalHessianPair_le_one axis native
   have fee : (2:ℝ)^J*a*(e*b) = e*((2:ℝ)^J*a*b) := by ring
   exact (transfer_native_price opened observed same combined).le fee.le
 
