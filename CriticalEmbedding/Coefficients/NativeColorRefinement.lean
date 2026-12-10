@@ -294,7 +294,7 @@ variable {n p : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmb
 
 local notation "Slo" => M × Icc lo hi
 local notation "Full" => M × ℝ
-local notation "IS" => (𝓘(ℝ,CriticalEmbedding.E n)).prod 𝓘(ℝ,ℝ)
+local notation "IS" => (ModelWithCorners.prod 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ))
 
 /-- A finite open cover of the actual closed slow slab receives a partition
 with `n+2` colors. A positive index belongs to every original open set named
