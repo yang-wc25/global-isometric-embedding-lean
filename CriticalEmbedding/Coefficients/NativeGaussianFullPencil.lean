@@ -132,11 +132,12 @@ variable (P : Patch ord radius B μ)
 
 local notation "Paid" => Fin («D».beforePulse+1) → ℝ
 local notation "Obs" => (Paid × Amb)
-local notation "MarkAt" p:arg x:arg => (x,Prod.snd (P.rawRead (p,x)))
+local notation "MarkAt" p:arg x:arg => (x,Prod.snd (MaterialKernelPatch.rawRead (P := P) (p,x)))
 local notation "AtCompression" p:arg x:arg hx:arg imm:arg =>
-  P.cubicCompression b p (MarkAt p x) (P.within_support (materialRawDecode p,x) hx) imm
-local notation "Forms" s:arg => materialCubicHeld (P.cubicOperator b s)
-local notation "Reg" s:arg => Submodule.span ℝ (Set.range (P.cubicBeta s))
+  MaterialKernelPatch.cubicCompression (b := b) (P := P) p (MarkAt p x)
+    (MaterialKernelPatch.within_support P (materialRawDecode (n := n) p,x) hx) imm
+local notation "Forms" s:arg => materialCubicHeld (MaterialKernelPatch.cubicOperator (b := b) (P := P) s)
+local notation "Reg" s:arg => Submodule.span ℝ (Set.range (MaterialKernelPatch.cubicBeta (P := P) s))
 
 variable {«S» : Type*} [NormedAddCommGroup «S»] [InnerProductSpace ℝ «S»] [FiniteDimensional ℝ «S»]
 
@@ -196,7 +197,7 @@ theorem MaterialKernelPatch.gaussian_full_shape_pencil
   let k := sprayMark ord mark
   let G := (Hold k).toLinearMap
   let col := materialMarkColumn (f := f) ord radius B mark p
-  let R := originalFourierResidual «D» raw z sf ds k.1 (fun i => (col i).toLinearMap) mark.2
+  let R := originalFourierResidual (I := IM) «D» raw z sf ds k.1 (fun i => (col i).toLinearMap) mark.2
   let K := materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f := f) radius B (materialRawDecode p) k
   have exactKer : V.ker=K := by
     change (completePacketOperator names basis G R).ker=K
@@ -255,7 +256,7 @@ theorem MaterialKernelPatch.gaussian_full_shape_tables
   intro mark s hs V shape cot L coeff T table
   let k := sprayMark ord mark
   let col := materialMarkColumn (f := f) ord radius B mark p
-  let R := originalFourierResidual «D» raw z sf ds mark.1.1 (fun l => (col l).toLinearMap) mark.2
+  let R := originalFourierResidual (I := IM) «D» raw z sf ds mark.1.1 (fun l => (col l).toLinearMap) mark.2
   obtain ⟨e',⟨rep,_⟩,_⟩ := P.signed_weak_vector b width p s hs imm onto gonto spray names basis u ⟨v,right⟩
   have exactRow (t : Old mark.1.1) :
       ∑ i,e' i*V t i=originalPolarRow mark.1.1 (cot u) (cot v) t := by

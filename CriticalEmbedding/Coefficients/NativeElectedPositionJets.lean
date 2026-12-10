@@ -134,12 +134,15 @@ private theorem position_chart_reading_smooth (hf : ∀ i,ContMDiff IM 𝓘(ℝ,
     masterSlowMap_smooth (fundedTorusAxis n) raw hf
   have coord (j : Register n) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x => (anchor).slow x j) :=
     (contMDiff_pi_module_iff.mp slow) j
-  have rd : ContMDiff IM 𝓘(ℝ,ℝ) ∞ ((anchor).read k) :=
-    ContMDiff.sum (fun j _ => contMDiff_const.mul (coord j))
+  have rd : ContMDiff IM 𝓘(ℝ,ℝ) ∞ ((anchor).read k) := by
+    change ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x => ∑ j : Register n, (k j : ℝ) * (anchor).slow x j)
+    apply ContMDiff.sum
+    intro j _
+    exact contMDiff_const.mul (coord j)
   have readOn : ContDiffOn ℝ ∞ ((anchor).read k ∘ invAt a) U :=
     ((rd.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas (atlas.smoothChart a))).contDiffOn).mono chart
   change ContDiffOn ℝ ∞ (fun y => (anchor).read k ((atlas.chart a).symm y)/1) U
-  simpa only [div_one] using readOn
+  simpa only [Function.comp_def,positionChartInverse,div_one] using readOn
 
 theorem elected_chart_position_jets (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (J : ℕ)
     (a : «ι») (U : Set Model) (hU : IsOpen U) (inside : tsupport (atlas.cutoff a)⊆U)
@@ -156,13 +159,13 @@ theorem elected_chart_position_jets (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (
     initial (tsupport (atlas.cutoff a)) U (atlas.compactCutoff a) hU inside phase event nn hist
   refine ⟨price,hp,?_⟩
   intro o up rt held t L w T H main valid covered
-  refine buy w ?_ ?_ (TerminalPositionInputs.of_valid valid) covered
-  · rw [main]
-    funext j y
-    cases j <;> rfl
-  · rw [main]
-    funext j y
-    cases j <;> rfl
+  let A := Debit o up rt held
+  have phases := terminal_packet_chart_phases_eq_seed anchor reference (invAt a)
+    (Table t).cosAccel (Table t).sinAccel A.ordinaryWeight A.pulseAmplitude A.pulseEnergy
+    o up rt (fun x => terminalWeakReader (L x)) (fun i x => terminalNamedAxis (L x) i)
+  exact buy w ((congrArg MainPacket.phase main).trans phases.1)
+    ((congrArg MainPacket.eventPhase main).trans phases.2)
+    (TerminalPositionInputs.of_valid valid) covered
 
 /-- The single bound depends on the elected material phases and the
 already paid history of each chart. It applies for all later choices

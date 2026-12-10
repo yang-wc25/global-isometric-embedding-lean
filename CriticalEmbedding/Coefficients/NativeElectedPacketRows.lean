@@ -165,12 +165,33 @@ private theorem electedMasterScalar (a₁ a₂ cutoff co detectorGain : ℝ) :
       cutoff * detectorGain * (-co * (a₁ * a₂)) := by
   ring
 
+private def packetColumnsChart
+    (W : OldLine n → (x : M) → FourEnergy →L[ℝ] Nrm x) {X : Type*} (point : X → M) :
+    TerminalFourierData (Register n) (OldLabel n) (PublicMode n) X (fun x => Nrm (point x)) :=
+  {nativeFourierTable «D» raw z seed point with
+    cosAccel := fun i x => pairCos (W i (point x))
+    sinAccel := fun i x => pairSin (W i (point x))}
+
+local notation "chartOf" W:arg pt:arg => packetColumnsChart «D» raw z seed W pt
+
+private def packetColumnsWave
+    (W : OldLine n → (x : M) → FourEnergy →L[ℝ] Nrm x)
+    (s : ℝ) (x : M) (l : OldLine n) : Nrm x :=
+  trigWave Finset.univ TerminalFourierData.harmonicOrder (pairCos (W l x)) (pairSin (W l x))
+    (fun k => (k : ℝ)*((chartOf W id).read ((chartOf W id).residualRow l) x/s))
+
+local notation "fieldWave" W:arg s:arg x:arg l:arg => packetColumnsWave «D» raw z seed W s x l
+
 set_option maxHeartbeats 1600000 in
 set_option backward.isDefEq.respectTransparency false in
-/-- Every original chart product reads the four modes on the newly
-selected base field, with the two held primary differentials and
-their sum carrying the actual restored detector code. -/
-theorem electedAcceleration_original_products {N : ℕ} (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
+private theorem packet_acceleration_of_columns
+    (W : OldLine n → (x : M) → FourEnergy →L[ℝ] Nrm x)
+    (hW : ∀ (s : ℝ) (x : M) (v w : TangentSpace IM x),
+      originalFourierResidual (I := IM) «D» raw z sf ds x
+        (fun l => (W l x).toLinearMap) (angles s x) (stressProductProbe (I := IM) x v w) =
+        ∑ l, (terminalCovector «D» raw z x l v * terminalCovector «D» raw z x l w *
+          installedOptionalMask «D» sf ds l x) • fieldWave W s x l)
+    {N : ℕ} (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
     (c : M) (center : Model) (s : {r : ℝ // 0<r}) (y v w : Model)
     (hy : center+(s:ℝ) • y ∈ (extChartAt IM c).target) (p : Icc lo hi)
     (place : (r : Model) → Nrm ((extChartAt IM c).symm r) →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin N))
@@ -181,11 +202,11 @@ theorem electedAcceleration_original_products {N : ℕ} (hf : ∀ i, ContMDiff I
     let hx : x∈(extChartAt IM c).source := (extChartAt IM c).map_target hy
     let tangent := (chart_tangent_equiv hx).choose.symm
     let Q := stressProductProbe (I := IM) x (tangent v) (tangent w)
-    let T := chartTable point
+    let T := chartOf W point
     let H := materialChartDebit fourParts point
     let mark : PaidMark n M lo hi := (x,angles s x,p)
     let L := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε mark
-    let coeff : OldLine n → FourEnergy →ₗ[ℝ] Nrm x := fun l => (cols l x).toLinearMap
+    let coeff : OldLine n → FourEnergy →ₗ[ℝ] Nrm x := fun l => (W l x).toLinearMap
     let R := originalFourierResidual (I := IM) «D» raw z sf ds x coeff mark.2.1
     let solved (i : Fin («D».beforePulse+1)) (u : M) := solvedScalarFamily layout₀ ds base₀ ε u i
     installedAcceleration T H place axis center s y v w = place r (R Q) +
@@ -194,7 +215,7 @@ theorem electedAcceleration_original_products {N : ℕ} (hf : ∀ i, ContMDiff I
   classical
   intro point r x hx tangent Q T H mark L coeff R solved
   let α (l : OldLine n) := installedOptionalScalar «D» raw z l
-  let φ (e : PublicMode n) (k : Fin 3) := (Tmat).read ((Tmat).masterRow (e,k))
+  let φ (e : PublicMode n) (k : Fin 3) := (chartOf W id).read ((chartOf W id).masterRow (e,k))
   have oldPhase (l : OldLine n) : T.read (T.residualRow l) = α l ∘ point :=
     funext fun t => nativeFourierTable_old_phase «D» raw z seed point l t
   have masterPhase (e : PublicMode n) (k : Fin 3) :
@@ -208,13 +229,13 @@ theorem electedAcceleration_original_products {N : ℕ} (hf : ∀ i, ContMDiff I
     rw [masterPhase]
     exact material_chart_read c hy _ (primitive_master_provider_smooth «D» raw z seed pulse 0 hf e k) u
   let weak (l : OldLine n) := (terminalCovector «D» raw z x l (tangent v) * terminalCovector «D» raw z x l (tangent w) *
-    installedOptionalMask «D» sf ds l x) • place r (wave s x l)
+    installedOptionalMask «D» sf ds l x) • place r (fieldWave W s x l)
   have weakSum : (∑ l, weak l) = place r (R Q) :=
     electedPlacedSum (place r).toLinearMap
       (fun l => terminalCovector «D» raw z x l (tangent v) *
         terminalCovector «D» raw z x l (tangent w) * installedOptionalMask «D» sf ds l x)
-      (fun l => wave s x l) (R Q)
-      (electedPacket_products «D» raw z m ρ sf θ d ds ε δ C code seed ord radius B spray q pulse s x (tangent v) (tangent w))
+      (fun l => fieldWave W s x l) (R Q)
+      (hW s x (tangent v) (tangent w))
   let master (i : Fin («D».beforePulse+1)) (site : RetainedSite n («D».beforePulse+1)) (e : PublicMode n) (k : Fin 3) :=
     d site x * (δ * (if recv i=e.1 then C.mulVec (detector i) e.2 else 0)) *
       packetMasterStress «D» raw z seed pulse 0 s x e k Q
@@ -237,9 +258,9 @@ theorem electedAcceleration_original_products {N : ℕ} (hf : ∀ i, ContMDiff I
           apply Finset.sum_congr rfl
           intro l _
           change ((fderiv ℝ (T.read (T.residualRow ↑l)) r) v * (fderiv ℝ (T.read (T.residualRow ↑l)) r) w *
-            H.residualMask ↑l r) • place r (wave s x ↑l) = weak ↑l
+            H.residualMask ↑l r) • place r (fieldWave W s x ↑l) = weak ↑l
           exact congrArg₂ (fun a b : ℝ => (a*b*installedOptionalMask «D» sf ds (l : OldLine n) x) •
-            place r (wave s x (l : OldLine n))) (oldRead l v) (oldRead l w)
+            place r (fieldWave W s x (l : OldLine n))) (oldRead l v) (oldRead l w)
         _ = ∑ l, weak l := electedUnivSubtypeSum H.residual rfl weak
         _ = _ := weakSum
   · as_aux_lemma =>
@@ -268,6 +289,41 @@ theorem electedAcceleration_original_products {N : ℕ} (hf : ∀ i, ContMDiff I
         _ = _ := electedWeightedMasterSum
           (fun i => Finset.univ.filter (fun t => upperSiteLabel t=i)) master
           (fun i => axis i r) _ masterSum
+
+set_option maxHeartbeats 1600000 in
+set_option backward.isDefEq.respectTransparency false in
+/-- Every original chart product reads the four modes on the newly
+selected base field, with the two held primary differentials and
+their sum carrying the actual restored detector code. -/
+theorem electedAcceleration_original_products {N : ℕ} (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
+    (c : M) (center : Model) (s : {r : ℝ // 0<r}) (y v w : Model)
+    (hy : center+(s:ℝ) • y ∈ (extChartAt IM c).target) (p : Icc lo hi)
+    (place : (r : Model) → Nrm ((extChartAt IM c).symm r) →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin N))
+    (axis : Fin («D».beforePulse+1) → Model → EuclideanSpace ℝ (Fin N)) :
+    let point := (extChartAt IM c).symm
+    let r := center+(s:ℝ) • y
+    let x := point r
+    let hx : x∈(extChartAt IM c).source := (extChartAt IM c).map_target hy
+    let tangent := (chart_tangent_equiv hx).choose.symm
+    let Q := stressProductProbe (I := IM) x (tangent v) (tangent w)
+    let T := chartTable point
+    let H := materialChartDebit fourParts point
+    let mark : PaidMark n M lo hi := (x,angles s x,p)
+    let L := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε mark
+    let coeff : OldLine n → FourEnergy →ₗ[ℝ] Nrm x := fun l => (cols l x).toLinearMap
+    let R := originalFourierResidual (I := IM) «D» raw z sf ds x coeff mark.2.1
+    let solved (i : Fin («D».beforePulse+1)) (u : M) := solvedScalarFamily layout₀ ds base₀ ε u i
+    installedAcceleration T H place axis center s y v w = place r (R Q) +
+      ∑ i, (L Q i - pulseDiagonal (Fin.last «D».beforePulse) p.val i *
+        originalSquare (I := IM) x (mvfderiv IM (solved i) x) Q) • axis i r := by
+  exact packet_acceleration_of_columns («D» := «D») (raw := raw) (z := z) (m := m)
+    (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ)
+    (C := C) (code := code) (seed := seed) (ord := ord) (radius := radius)
+    (pulse := pulse) (ordinaryRatio := ordinaryRatio) (pulseRatio := pulseRatio)
+    (terminalRatio := terminalRatio) (strength := strength)
+    (pulseAmp := pulseAmp) (pulseEnergy := pulseEnergy) cols
+    (electedPacket_products «D» raw z m ρ sf θ d ds ε δ C code seed ord radius B spray q pulse)
+    hf c center s y v w hy p place axis
 
 set_option maxHeartbeats 900000 in
 /-- Restoring the preceding solved diagonal to the genuine terminal

@@ -382,7 +382,7 @@ local notation "UnitAt" radius B => movingUnitStressMarks «D» raw z m ρ sf θ
 local notation "PacketSite" patch:arg p:arg a:arg => (a,Prod.snd (MaterialKernelPatch.rawRead (P := patch) (p,a)))
 local notation "Cmp" patch:arg p:arg a:arg ha:arg imm:arg =>
   MaterialKernelPatch.cubicCompression (b := b) (P := patch) p (PacketSite patch p a)
-    (MaterialKernelPatch.within_support patch (materialRawDecode p,a) ha) imm
+    (MaterialKernelPatch.within_support patch (materialRawDecode (n := n) p,a) ha) imm
 local notation "Register" patch:arg s:arg => Submodule.span ℝ (Set.range (MaterialKernelPatch.cubicBeta (P := patch) s))
 local notation "Forms" patch:arg s:arg => materialCubicHeld (MaterialKernelPatch.cubicOperator (b := b) (P := patch) s)
 private local instance formGroup {X : Type*} [AddCommGroup X] [Module ℝ X]

@@ -275,7 +275,7 @@ variable {q : ℕ} (names : Fin q ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((
         (basis x ((EuclideanSpace.basisFun (Fin ((2*n-1)-n)) ℝ) j))).val)
 
 local notation "carried" => recipeCarriedAxes graph₀ S endState endCarry
-local notation "pulseVector" => fun x => pulseK data₁ graphCols prior (x,(rp:ℝ)⁻¹*Recipe.pulsePhase data₁ x)
+local notation "pulseVector" => fun x => pulseK data₁ graphCols prior (x,(rp:ℝ)⁻¹*FiniteInstallationFamily.Recipe.pulsePhase data₁ x)
 local notation "fullFrame" inv:max point:max => recipeTerminalFrame names data₁ fraction inv point
   (fun y => carried (inv (point y))) pulseVector
 
@@ -418,7 +418,7 @@ theorem completeFrame_reader_of_decomposition (hf : ∀ i, ContMDiff IM 𝓘(ℝ
     let x := inv r
     let hx : x ∈ (extChartAt IM c).source := (extChartAt IM c).map_target hy
     let tangent := (chart_tangent_equiv hx).choose.symm
-    let Q := stressProductProbe x (tangent v) (tangent w)
+    let Q := stressProductProbe (I := IM) x (tangent v) (tangent w)
     let mark : PaidMark n M (materialPulseLower 4) (materialPulseUpper 4) := (x,angles₀ s x,pulse₁ x)
     let Γ := nativeCoupledGammaRows «D» raw z m ρ θ d ds δ C code ε mark
     let solved (i : Rows) (b : M) := solvedScalarFamily layout₀ ds base₀ ε b i
@@ -507,11 +507,11 @@ theorem completeFrame_model_reader (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (
     let x := inv r
     let hx : x ∈ (extChartAt IM c).source := (extChartAt IM c).map_target hy
     let tangent := (chart_tangent_equiv hx).choose.symm
-    let Q := stressProductProbe x (tangent v) (tangent w)
+    let Q := stressProductProbe (I := IM) x (tangent v) (tangent w)
     let mark : PaidMark n M (materialPulseLower 4) (materialPulseUpper 4) := (x,angles₀ s x,pulse₁ x)
     let Γ := nativeCoupledGammaRows «D» raw z m ρ θ d ds δ C code ε mark
     let P := fun l => (terminalSpray seed inv (pulse₁ ∘ inv) a l r).toLinearMap
-    let R := originalFourierResidual «D» raw z sf ds x P mark.2.1
+    let R := originalFourierResidual (I := IM) «D» raw z sf ds x P mark.2.1
     let T := paidNativeFourier «D» raw z seed inv (pulse₁ ∘ inv) a
     let H := chartTerminalDebit debit inv
     let L := fun b : Model => splitAt (inv b)
@@ -582,7 +582,7 @@ theorem completeFrame_original_stress (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) �
     let mark : PaidMark n M (materialPulseLower 4) (materialPulseUpper 4) := (x,angles₀ s x,pulse₁ x)
     let G := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε mark
     let P := fun l => (terminalSpray seed inv (pulse₁ ∘ inv) a l r).toLinearMap
-    let R := originalFourierResidual «D» raw z sf ds x P mark.2.1
+    let R := originalFourierResidual (I := IM) «D» raw z sf ds x P mark.2.1
     let T := paidNativeFourier «D» raw z seed inv (pulse₁ ∘ inv) a
     let H := chartTerminalDebit debit inv
     let L := fun v : Model => splitAt (inv v)
