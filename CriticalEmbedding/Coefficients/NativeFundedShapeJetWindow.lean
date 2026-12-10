@@ -75,7 +75,7 @@ theorem exists_funded_realized_jet_room
     (κ:=Donor) (G:=Copy) (q:=q) J hJ j T base init K Ω hK hΩ hKΩ hp he hi
   let gain := ‖terminalTensorStressRead (q:=q) j‖
   obtain ⟨c,hc,guard⟩ := exists_terminalShape_guard_prices (ρ:=radius/2) (gain:=gain)
-    (K₀:=K₀) (half_pos hr) (norm_nonneg _) hK₀.le
+    (K₀:=K₀) (half_pos hr) (ContinuousLinearMap.opNorm_nonneg (terminalTensorStressRead (q:=q) j)) hK₀.le
   refine ⟨c,hc,?_⟩
   intro C hC hist
   obtain ⟨η,hη,k,hk,run⟩ := fit C (hc.trans hC) hist
