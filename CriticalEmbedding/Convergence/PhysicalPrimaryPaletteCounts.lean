@@ -93,7 +93,8 @@ theorem primary_cell_grid_count {M «ι» J : Type*} [TopologicalSpace M] [Finty
     exact (abs_add_le _ _).trans ((add_le_add (one k) (halo a y hy k)).trans_eq (by ring))
   have normalized := primaryGrid_coordinate_bound (origin (tag a))
     (chart (source a) ((chart b).symm center)) (mesh (tag a)) (index a) total j
-  simpa only [coordinate, ← sourceEq a] using normalized
+  simp only [coordinate, ← sourceEq a]
+  exact normalized
 
 section Collar
 
@@ -203,8 +204,8 @@ theorem primary_cell_radius_join (C «D» a b loss : ℝ≥0)
     Real.rpow_le_rpow_of_exponent_ge hh small (by nlinarith)
   have pb : h ^ (-(b : ℝ) * τ) ≤ h ^ (-(loss : ℝ) * τ) :=
     Real.rpow_le_rpow_of_exponent_ge hh small (by nlinarith)
-  simpa only [NNReal.coe_add, add_mul] using
-    add_le_add (mul_le_mul_of_nonneg_left pa C.property) (mul_le_mul_of_nonneg_left pb «D».property)
+  rw [NNReal.coe_add, add_mul]
+  exact add_le_add (mul_le_mul_of_nonneg_left pa C.property) (mul_le_mul_of_nonneg_left pb «D».property)
 
 /-- The receiver radius and the source packet may use different bands.
 Their real width ratio is retained in the cluster price. -/
@@ -257,6 +258,7 @@ theorem primary_cell_palette_power (L : Site) (U : Weight) (cover : MixedPrimary
   apply primaryGridCountRate_pays _ tags (C + «D») loss L.positive L.small ht
   apply geometric.trans
   apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg tags)
+  have hpos : 0 < L.amplitude := L.positive
   apply pow_le_pow_left₀ (by positivity)
   linarith [primary_cell_radius_join C «D» a loss₁ loss ha hb L.positive L.small ht]
 
@@ -274,7 +276,8 @@ theorem primary_cell_integer_word_count (L : Site) (U : Weight) (cover : MixedPr
     simpa [ForcingSeedRate.value, neg_mul] using paid.bound
   have finite := integerWords_count_of_overlap (fourierCellPrimaryPalette L U cover b O) degree
     L.positive L.small rate.coefficient.property (mul_nonneg rate.loss.property ht) source
-  simpa only [mul_assoc] using finite
+  rw [mul_assoc (degree : ℝ)]
+  exact finite
 
 end Powers
 
