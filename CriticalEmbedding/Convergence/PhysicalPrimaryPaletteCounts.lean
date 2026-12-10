@@ -19,34 +19,39 @@ open scoped BigOperators ContDiff Topology NNReal Classical
 namespace CriticalEmbedding.Convergence
 open Endpoint Installation Correction.Phase1 Smoothing
 
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2200000
+set_option synthInstance.maxHeartbeats 240000
+
 variable {n : ℕ}
 local notation "X" => E n
 local notation "Pos" => {s : ℝ // 0 < s}
 
 /-- The literal list used by the Fourier palette before its label image. -/
-def primaryCellSlots {M ι : Type*} [TopologicalSpace M] {N : ℕ}
-    (chart : ι → OpenPartialHomeomorph M X) (source : Fin N → ι)
-    (body : Fin N → Set X) (b : ι) (O : Set X) : Finset (Fin N) :=
+def primaryCellSlots {M «ι» : Type*} [TopologicalSpace M] {N : ℕ}
+    (chart : «ι» → OpenPartialHomeomorph M X) (source : Fin N → «ι»)
+    (body : Fin N → Set X) (b : «ι») (O : Set X) : Finset (Fin N) :=
   Finset.univ.filter (fun a ↦ ∃ z ∈ O,
     (chart b).symm z ∈ (chart (source a)).symm '' body a)
 
-theorem primaryCellSlots_mem {M ι : Type*} [TopologicalSpace M] {N : ℕ}
-    (chart : ι → OpenPartialHomeomorph M X) (source : Fin N → ι)
-    (body : Fin N → Set X) (b : ι) (O : Set X) (a : Fin N) :
+theorem primaryCellSlots_mem {M «ι» : Type*} [TopologicalSpace M] {N : ℕ}
+    (chart : «ι» → OpenPartialHomeomorph M X) (source : Fin N → «ι»)
+    (body : Fin N → Set X) (b : «ι») (O : Set X) (a : Fin N) :
     a ∈ primaryCellSlots chart source body b O ↔
       ∃ z ∈ O, (chart b).symm z ∈ (chart (source a)).symm '' body a := by
   simp only [primaryCellSlots, Finset.mem_filter, Finset.mem_univ, true_and]
 
 /-- A geometric cell count before taking the image of the registered
 labels. Source motion and the original body radius have separate fees. -/
-theorem primary_cell_grid_count {M ι J : Type*} [TopologicalSpace M] [Fintype J]
-    {N : ℕ} (chart : ι → OpenPartialHomeomorph M X)
-    (source : Fin N → ι) (body : Fin N → Set X)
-    (tag : Fin N → J) (chartOf : J → ι) (sourceEq : ∀ a, source a = chartOf (tag a))
+theorem primary_cell_grid_count {M «ι» J : Type*} [TopologicalSpace M] [Fintype J]
+    {N : ℕ} (chart : «ι» → OpenPartialHomeomorph M X)
+    (source : Fin N → «ι») (body : Fin N → Set X)
+    (tag : Fin N → J) (chartOf : J → «ι») (sourceEq : ∀ a, source a = chartOf (tag a))
     (origin : J → X) (mesh : J → Pos) (index : Fin N → Fin n → ℤ)
     (unique : Injective (fun a ↦ (tag a, index a)))
     (target : ∀ a, body a ⊆ (chart (source a)).target)
-    (b : ι) (O : Set X) (center : X) {R move : ℝ} (hR : 0 ≤ R) (hm : 0 ≤ move)
+    (b : «ι») (O : Set X) (center : X) {R move : ℝ} (hR : 0 ≤ R) (hm : 0 ≤ move)
     (halo : ∀ a, ∀ y ∈ body a, ∀ j,
       |(y - nativeGridCenter (origin (tag a)) (mesh (tag a)) (index a)) j| ≤ (mesh (tag a) : ℝ) * R)
     (motion : ∀ a ∈ primaryCellSlots chart source body b O, ∀ z ∈ O,
@@ -63,8 +68,8 @@ theorem primary_cell_grid_count {M ι J : Type*} [TopologicalSpace M] [Fintype J
   have value : chart (source a) ((chart b).symm z) = y := by
     rw [← same]
     exact (chart (source a)).right_inv (target a hy)
-  have near := motion a ha z hz
-  rw [value] at near
+  have «near» := motion a ha z hz
+  rw [value] at «near»
   have one (k : Fin n) :
       |(chart (source a) ((chart b).symm center) - y) k| ≤ (mesh (tag a) : ℝ) * move := by
     have coord := PiLp.norm_apply_le (chart (source a) ((chart b).symm center) - y) k
@@ -92,17 +97,17 @@ theorem primary_cell_grid_count {M ι J : Type*} [TopologicalSpace M] [Fintype J
 
 section Collar
 
-variable {κ ι M : Type*} [DecidableEq κ] [TopologicalSpace M] [ChartedSpace X M]
-  [IsManifold 𝓘(ℝ, X) ∞ M] [CompactSpace M] [T2Space M] [Fintype ι]
-local notation "Site" => MixedPhysicalSite κ ι n M
+variable {κ «ι» M : Type*} [DecidableEq κ] [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ, E n) ∞ M] [CompactSpace M] [T2Space M] [Fintype «ι»]
+local notation "Site" => MixedPhysicalSite κ «ι» n M
 local notation "Weight" => MixedPhysicalWeight κ n M
 
 /-- One early first-derivative price controls every later receiver ball.
 Only a single genuine support witness is needed for each source chart. -/
 theorem MaterialPhaseCollar.exists_cell_transition_motion
-    {A : BufferedScalarAtlas ι n M} {window : ι → Set M} (P : MaterialPhaseCollar A window) :
-    ∃ T : ℝ, 1 ≤ T ∧ ∀ (c : ι → X) (s : Pos), (s : ℝ) ≤ 1 →
-      ∀ (a b : ι) (center : X) (r : ℝ), 0 ≤ r → 2 * r ≤ P.radius →
+    {A : BufferedScalarAtlas «ι» n M} {window : «ι» → Set M} (P : MaterialPhaseCollar A window) :
+    ∃ T : ℝ, 1 ≤ T ∧ ∀ (c : «ι» → X) (s : Pos), (s : ℝ) ≤ 1 →
+      ∀ (a b : «ι») (center : X) (r : ℝ), 0 ≤ r → 2 * r ≤ P.radius →
       closedBall center r ⊆ A.observationSet c s b →
       (∃ y ∈ closedBall center r, (A.nativeCharts c s b).symm y ∈ window a) →
       ∀ z ∈ closedBall center r,
@@ -141,7 +146,7 @@ theorem MaterialPhaseCollar.exists_cell_transition_motion
     (by simpa only [dist_eq_norm] using Metric.mem_closedBall.mp hz) (zero_le_one.trans hT))
 
 theorem fourierCellPrimaryPalette_card_le (L : Site) (U : Weight) (cover : MixedPrimaryCover L U)
-    (b : ι) (O : Set X) :
+    (b : «ι») (O : Set X) :
     (fourierCellPrimaryPalette L U cover b O).card ≤
       (primaryCellSlots L.chart cover.source cover.body b O).card :=
   Finset.card_image_le
@@ -152,12 +157,12 @@ theorem MaterialPhaseCollar.exists_cell_palette_prices (L : Site)
     (P : MaterialPhaseCollar L.atlas L.window) :
     ∃ T : ℝ, 1 ≤ T ∧ ∀ (U : Weight) (cover : MixedPrimaryCover L U),
       (∀ a, (L.chart (cover.source a)).symm '' cover.body a ⊆ L.window (cover.source a)) →
-      ∀ {J : Type*} [Fintype J] (tag : Fin U.weight.count → J) (chartOf : J → ι),
+      ∀ {J : Type*} [Fintype J] (tag : Fin U.weight.count → J) (chartOf : J → «ι»),
       (∀ a, cover.source a = chartOf (tag a)) →
       ∀ (origin : J → X) (mesh : J → Pos) (index : Fin U.weight.count → Fin n → ℤ),
       Injective (fun a ↦ (tag a, index a)) →
       (∀ a, cover.body a ⊆ (L.chart (cover.source a)).target) →
-      ∀ (b : ι) (center : X) (r R move : ℝ), 0 ≤ r → 0 ≤ R → 0 ≤ move →
+      ∀ (b : «ι») (center : X) (r R move : ℝ), 0 ≤ r → 0 ≤ R → 0 ≤ move →
       2 * r ≤ P.radius → closedBall center r ⊆ L.obs b →
       ∀ O : Set X, O ⊆ closedBall center r →
       (∀ a, ∀ y ∈ cover.body a, ∀ j,
@@ -187,11 +192,11 @@ end Collar
 
 /-- Two different geometric losses can be paid by one preselected loss.
 The larger exponent is fixed before the amplitude is supplied. -/
-theorem primary_cell_radius_join (C D a b loss : ℝ≥0)
+theorem primary_cell_radius_join (C «D» a b loss : ℝ≥0)
     (ha : a ≤ loss) (hb : b ≤ loss) {h τ : ℝ}
     (hh : 0 < h) (small : h ≤ 1) (ht : 0 ≤ τ) :
-    (C : ℝ) * h ^ (-(a : ℝ) * τ) + (D : ℝ) * h ^ (-(b : ℝ) * τ) ≤
-      ((C + D : ℝ≥0) : ℝ) * h ^ (-(loss : ℝ) * τ) := by
+    (C : ℝ) * h ^ (-(a : ℝ) * τ) + («D» : ℝ) * h ^ (-(b : ℝ) * τ) ≤
+      ((C + «D» : ℝ≥0) : ℝ) * h ^ (-(loss : ℝ) * τ) := by
   have a' : (a : ℝ) ≤ loss := ha
   have b' : (b : ℝ) ≤ loss := hb
   have pa : h ^ (-(a : ℝ) * τ) ≤ h ^ (-(loss : ℝ) * τ) :=
@@ -199,7 +204,7 @@ theorem primary_cell_radius_join (C D a b loss : ℝ≥0)
   have pb : h ^ (-(b : ℝ) * τ) ≤ h ^ (-(loss : ℝ) * τ) :=
     Real.rpow_le_rpow_of_exponent_ge hh small (by nlinarith)
   simpa only [NNReal.coe_add, add_mul] using
-    add_le_add (mul_le_mul_of_nonneg_left pa C.property) (mul_le_mul_of_nonneg_left pb D.property)
+    add_le_add (mul_le_mul_of_nonneg_left pa C.property) (mul_le_mul_of_nonneg_left pb «D».property)
 
 /-- The receiver radius and the source packet may use different bands.
 Their real width ratio is retained in the cluster price. -/
@@ -233,32 +238,32 @@ theorem primary_cell_mesh_ratio (T K aspect grid : ℝ≥0)
 
 section Powers
 
-variable {κ ι M : Type*} [DecidableEq κ] [TopologicalSpace M] [ChartedSpace X M]
-  [IsManifold 𝓘(ℝ, X) ∞ M]
-local notation "Site" => MixedPhysicalSite κ ι n M
+variable {κ «ι» M : Type*} [DecidableEq κ] [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ, E n) ∞ M]
+local notation "Site" => MixedPhysicalSite κ «ι» n M
 local notation "Weight" => MixedPhysicalWeight κ n M
 
 /-- Convert the actual whole-cell count to the same early power rate
 used by the finite returns. Neither this rate nor its coefficient counts
 the total number of spatial centers. -/
 theorem primary_cell_palette_power (L : Site) (U : Weight) (cover : MixedPrimaryCover L U)
-    (b : ι) (O : Set X) (tags : ℕ) (C D a loss₁ loss : ℝ≥0)
+    (b : «ι») (O : Set X) (tags : ℕ) (C «D» a loss₁ loss : ℝ≥0)
     (ha : a ≤ loss) (hb : loss₁ ≤ loss) {τ : ℝ} (ht : 0 ≤ τ)
     (geometric : ((fourierCellPrimaryPalette L U cover b O).card : ℝ) ≤
       tags * (2 * ((C : ℝ) * L.amplitude ^ (-(a : ℝ) * τ) +
-        (D : ℝ) * L.amplitude ^ (-(loss₁ : ℝ) * τ)) + 5) ^ n) :
-    (primaryGridCountRate n tags (C + D) loss).Pays L.amplitude L.δ τ 0
+        («D» : ℝ) * L.amplitude ^ (-(loss₁ : ℝ) * τ)) + 5) ^ n) :
+    (primaryGridCountRate n tags (C + «D») loss).Pays L.amplitude L.δ τ 0
       ((fourierCellPrimaryPalette L U cover b O).card : ℝ) := by
-  apply primaryGridCountRate_pays _ tags (C + D) loss L.positive L.small ht
+  apply primaryGridCountRate_pays _ tags (C + «D») loss L.positive L.small ht
   apply geometric.trans
   apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg tags)
   apply pow_le_pow_left₀ (by positivity)
-  linarith [primary_cell_radius_join C D a loss₁ loss ha hb L.positive L.small ht]
+  linarith [primary_cell_radius_join C «D» a loss₁ loss ha hb L.positive L.small ht]
 
 /-- The actual signed search words cost one copy of the primary cell
 loss per degree. This controls the quadratic, cubic and quartic inventories. -/
 theorem primary_cell_integer_word_count (L : Site) (U : Weight) (cover : MixedPrimaryCover L U)
-    (b : ι) (O : Set X) (rate : ForcingSeedRate) {τ : ℝ} (ht : 0 ≤ τ)
+    (b : «ι») (O : Set X) (rate : ForcingSeedRate) {τ : ℝ} (ht : 0 ≤ τ)
     (paid : rate.Pays L.amplitude L.δ τ 0 ((fourierCellPrimaryPalette L U cover b O).card : ℝ))
     (degree : ℕ) :
     ((integerPrimaryWords (fourierCellPrimaryPalette L U cover b O) degree).card : ℝ) ≤
@@ -275,9 +280,9 @@ end Powers
 
 section ActualGrid
 
-variable {κ ι M : Type*} [DecidableEq κ] [TopologicalSpace M] [ChartedSpace X M]
-  [IsManifold 𝓘(ℝ, X) ∞ M] [CompactSpace M] [T2Space M] [Fintype ι]
-local notation "Site" => MixedPhysicalSite κ ι n M
+variable {κ «ι» M : Type*} [DecidableEq κ] [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ, E n) ∞ M] [CompactSpace M] [T2Space M] [Fintype «ι»]
+local notation "Site" => MixedPhysicalSite κ «ι» n M
 local notation "Weight" => MixedPhysicalWeight κ n M
 
 /-- For a nonempty original cutoff cell, the Fourier search window and
@@ -286,12 +291,12 @@ theorem MaterialPhaseCollar.exists_grid_palette_count (L : Site)
     (P : MaterialPhaseCollar L.atlas L.window) :
     ∃ T : ℝ, 1 ≤ T ∧ ∀ (U : Weight) (cover : MixedPrimaryCover L U),
       (∀ a, (L.chart (cover.source a)).symm '' cover.body a ⊆ L.window (cover.source a)) →
-      ∀ {J : Type*} [Fintype J] (tag : Fin U.weight.count → J) (chartOf : J → ι),
+      ∀ {J : Type*} [Fintype J] (tag : Fin U.weight.count → J) (chartOf : J → «ι»),
       (∀ a, cover.source a = chartOf (tag a)) →
       ∀ (origin : J → X) (mesh : J → Pos) (index : Fin U.weight.count → Fin n → ℤ),
       Injective (fun a ↦ (tag a, index a)) →
       (∀ a, cover.body a ⊆ (L.chart (cover.source a)).target) →
-      ∀ (o : ι → X) (b : Pos) (i : ι) (m : Fin n → ℤ),
+      ∀ (o : «ι» → X) (b : Pos) (i : «ι») (m : Fin n → ℤ),
       (physicalGridSourceBody L.atlas L.center L.scale o b i m).Nonempty →
       2 * materialGridRadius n b ≤ L.atlas.radius →
       2 * materialGridRadius n b ≤ P.radius →
@@ -306,9 +311,8 @@ theorem MaterialPhaseCollar.exists_grid_palette_count (L : Site)
   intro U cover carried J _ tag chartOf sourceEq origin mesh index unique target
     o b i m active atlas collar R move hR hm halo ratio
   exact count U cover carried tag chartOf sourceEq origin mesh index unique target i
-    (nativeGridCenter (o i) b m) (materialGridRadius n b) R move (by
-      unfold materialGridRadius
-      positivity) hR hm collar (physicalGrid_closedBall_observed L o b i m active atlas)
+    (nativeGridCenter (o i) b m) (materialGridRadius n b) R move (materialGridRadius_pos n b).le
+    hR hm collar (physicalGrid_closedBall_observed L o b i m active atlas)
     (nativeGridPaletteWindow L o b i m)
     (fun _ hz ↦ ball_subset_closedBall (nativeGridPaletteWindow_subset_receiver L o b i m hz)) halo ratio
 
@@ -316,7 +320,7 @@ theorem MaterialPhaseCollar.exists_grid_palette_count (L : Site)
 its original compact cell, so the previous theorem never asks for data
 on unused or empty cells. -/
 theorem selected_grid_cell_nonempty (L : Site) (U V W : Weight) (stage : Fin 3)
-    (cover : MixedPrimaryCover L U) (o : ι → X) (b : Pos) (i : ι) (m : Fin n → ℤ)
+    (cover : MixedPrimaryCover L U) (o : «ι» → X) (b : Pos) (i : «ι») (m : Fin n → ℤ)
     (l : κ →₀ ℤ)
     (selected : l ∈ selectedReturnWordSet
       (fourierCellPrimaryPalette L U cover i (nativeGridPaletteWindow L o b i m)) (stage.val + 2)
