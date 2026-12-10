@@ -480,7 +480,7 @@ private theorem plateau_amplitude (θ : Ω) (p : ℝ × X) {r : ℝ} {y : X}
       (G.mark θ p).chartAmplitude G.cutoff G.coordinate G.grade G.multi true im 0 := by
   rw [← G.cut_amplitude, G.zero_cut_amplitude]
   have small : ∀ᶠ z in 𝓝 y, ‖r • z‖ < 1 :=
-    (isOpen_lt ((continuous_const.smul continuous_id).norm) continuous_const).mem_nhds inside
+    (show Continuous (fun z : X ↦ ‖r • z‖) by fun_prop).continuousAt.eventually_lt continuousAt_const inside
   filter_upwards [small] with z good
   simp only [G.plateau _ good, one_smul]
 
@@ -585,7 +585,8 @@ private theorem chart_reading (R I : M → V) (hr : ContMDiff IM IV ∞ R) (hi :
 private theorem placed_profile_smooth (θ : Ω) (p : ℝ × X) (r : ℝ) (b : Bool) :
     ContDiff ℝ ∞ ((G.mark θ p).chartAmplitude G.cutoff G.coordinate G.grade G.multi true b r) := by
   rw [← G.cut_amplitude]
-  exact (G.regularCutoff.comp (contDiff_const.smul contDiff_id)).smul (G.amplitude_regular θ p b)
+  have lin : ContDiff ℝ ∞ (fun y : X ↦ r • y) := by fun_prop
+  exact (G.regularCutoff.comp lin).smul (G.amplitude_regular θ p b)
 
 theorem actual_slot {d : ℝ} (hd : d ∈ Ioc 0 P.cap) {x : X} (hx : x ∈ P.tube.centerWindow)
     (y u v : X) (θ : Ω) (hit : x+d • y ∈ (site.chart i).target) :
