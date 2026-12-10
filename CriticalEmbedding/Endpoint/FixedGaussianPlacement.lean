@@ -459,6 +459,7 @@ marks and widths. -/
 def fixedWindowOperator (χ : X → ℝ) (ξ : P → X →L[ℝ] ℝ) (a b : T → Y) (t : T) : Op × Op :=
   gaussianSlowPair (ξ t.1.2) (fun y ↦ χ y • a (t.1,y)) (fun y ↦ χ y • b (t.1,y)) t.1.1 t.2
 
+set_option synthInstance.maxHeartbeats 350000 in
 theorem fixedWindowOperator_smooth (χ : X → ℝ) (ξ : P → X →L[ℝ] ℝ) (a b : T → Y)
     (hχ : ContDiff ℝ ∞ χ) (hξ : ContDiff ℝ ∞ ξ) (ha : ContDiff ℝ ∞ a) (hb : ContDiff ℝ ∞ b) :
     ContDiff ℝ ∞ (fixedWindowOperator χ ξ a b) := by
