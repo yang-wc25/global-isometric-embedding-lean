@@ -40,7 +40,7 @@ private theorem half_sum_price (opened : IsOpen U) (seen : K⊆U) {a b : X → �
   have half {v : X → ℝ} (hv : JetBudget J r U K v (R+R)) :
       JetBudget J r U K (fun x => v x/2) R := by
     have w := JetBudget.const_smul opened seen (1/2 : ℝ) hv
-    have bill : |(1/2:ℝ)| * (R+R)=R := by rw [abs_of_pos (by norm_num)]; ring
+    have bill : |(1/2:ℝ)| * (R+R)=R := by rw [abs_of_pos (by norm_num : (0:ℝ)<1/2)]; ring
     rw [bill] at w
     have name : (1/2 : ℝ) • v = fun x => v x/2 := by funext x; change (1/2:ℝ)*v x=v x/2; ring
     rwa [name] at w
@@ -139,7 +139,7 @@ theorem carried_invoice_event_jets
 weight are the entire individual occurrence. The same bound controls
 its value and every normalized derivative. -/
 theorem funded_occurrence_jet_price {Ev : Type*} [Fintype Ev] (plan : CopyPlan Ev Donor Copy n)
-    (a : Ev → X → ℝ) (part event : ℝ) (opened : IsOpen U) (seen : K⊆U)
+    (a : Ev → (EuclideanSpace ℝ (Fin n)) → ℝ) (part event : ℝ) (opened : IsOpen U) (seen : K⊆U)
     (partition : ∀ e j,JetBudget J r U K (plan.partition e j) part)
     (amplitude : ∀ e,JetBudget J r U K (a e) event) (i : plan.Entry) :
     let fee := |(plan.scheme i.1 i.2.1).weight i.2.2| * ((2:ℝ)^J*part*event)
@@ -160,15 +160,15 @@ theorem funded_occurrence_jet_price {Ev : Type*} [Fintype Ev] (plan : CopyPlan E
 Its remaining one-form contains all copies and their original
 ordinary, measuring, diagonal or unused funding program. -/
 def paidRemainder {Lab : Type*} [Fintype Lab] (p : MainPacket Reg Lab n N N)
-    (plan : CopyPlan (MainPacket.Event Lab N) Donor Copy n) (v : Lab → X → Cov)
-    (e : MainPacket.Event Lab N) (x : X) : Cov :=
+    (plan : CopyPlan (MainPacket.Event Lab N) Donor Copy n) (v : Lab → (EuclideanSpace ℝ (Fin n)) → (StrongDual ℝ (EuclideanSpace ℝ (Fin n))))
+    (e : MainPacket.Event Lab N) (x : (EuclideanSpace ℝ (Fin n))) : (StrongDual ℝ (EuclideanSpace ℝ (Fin n))) :=
   ∑ c : Copy, plan.partition e c x • (plan.scheme e c).remainder
     (p.firstLeft v e x) (p.firstRight v e x) (p.angularFirst e x)
     (plan.shiftFirst e c x) (plan.stepFirst e c x)
 
 theorem paidCovector_factor {Lab : Type*} [Fintype Lab] (p : MainPacket Reg Lab n N N)
-    (plan : CopyPlan (MainPacket.Event Lab N) Donor Copy n) (v : Lab → X → Cov)
-    (size : Lab × Fin N → X → ℝ) (e : MainPacket.Event Lab N) :
+    (plan : CopyPlan (MainPacket.Event Lab N) Donor Copy n) (v : Lab → (EuclideanSpace ℝ (Fin n)) → (StrongDual ℝ (EuclideanSpace ℝ (Fin n))))
+    (size : Lab × Fin N → (EuclideanSpace ℝ (Fin n)) → ℝ) (e : MainPacket.Event Lab N) :
     p.paidCovector plan size v e=fun x => p.amplitude size e x • paidRemainder p plan v e x := by
   funext x
   change (∑ c : Copy, (plan.partition e c x * p.amplitude size e x) • _) = _ • ∑ c : Copy, _ • _
@@ -176,8 +176,8 @@ theorem paidCovector_factor {Lab : Type*} [Fintype Lab] (p : MainPacket Reg Lab 
   exact Finset.sum_congr rfl (fun c _ => by rw [smul_smul,mul_comm])
 
 theorem paidCovector_jet_price {Lab : Type*} [Fintype Lab] (p : MainPacket Reg Lab n N N)
-    (plan : CopyPlan (MainPacket.Event Lab N) Donor Copy n) (v : Lab → X → Cov)
-    (size : Lab × Fin N → X → ℝ) (e : MainPacket.Event Lab N) (R cost : ℝ)
+    (plan : CopyPlan (MainPacket.Event Lab N) Donor Copy n) (v : Lab → (EuclideanSpace ℝ (Fin n)) → (StrongDual ℝ (EuclideanSpace ℝ (Fin n))))
+    (size : Lab × Fin N → (EuclideanSpace ℝ (Fin n)) → ℝ) (e : MainPacket.Event Lab N) (R cost : ℝ)
     (opened : IsOpen U) (seen : K⊆U) (amp : JetBudget J r U K (p.amplitude size e) R)
     (rem : JetBudget J r U K (paidRemainder p plan v e) cost) :
     JetBudget J r U K (p.paidCovector plan size v e) ((2:ℝ)^J*R*cost) := by

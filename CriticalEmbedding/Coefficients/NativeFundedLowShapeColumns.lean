@@ -75,10 +75,10 @@ private theorem project_one_jet {A B : Type*} [NormedAddCommGroup A] [NormedSpac
     (unit : ‖L‖≤1) {x : X} (hx : x∈S) :
     DifferentiableAt ℝ (L ∘ H) x ∧ ‖L (H x)‖≤cap ∧ ‖fderiv ℝ (L ∘ H) x‖≤cap := by
   have dh : DifferentiableAt ℝ H x := (paid.1.contDiffAt (opened.mem_nhds (sub hx))).differentiableAt_one
-  have z : ‖H x‖≤cap := by simpa only [nativeScale,one_pow,one_mul,norm_iteratedFDeriv_zero]
-    using paid.2.2 0 (Nat.zero_le _) x hx
-  have d : ‖fderiv ℝ H x‖≤cap := by simpa only [nativeScale,one_pow,one_mul,norm_iteratedFDeriv_one]
-    using paid.2.2 1 le_rfl x hx
+  have z : ‖H x‖≤cap := by
+    simpa only [nativeScale,one_pow,one_mul,norm_iteratedFDeriv_zero] using (paid.2.2 0 (Nat.zero_le _) x hx)
+  have d : ‖fderiv ℝ H x‖≤cap := by
+    simpa only [nativeScale,one_pow,one_mul,norm_iteratedFDeriv_one] using (paid.2.2 1 le_rfl x hx)
   have comp := L.hasFDerivAt.comp x dh.hasFDerivAt
   refine ⟨comp.differentiableAt,
     (L.le_opNorm _).trans ((mul_le_of_le_one_left (norm_nonneg _) unit).trans z),?_⟩
@@ -131,24 +131,32 @@ theorem exists_funded_low_shape_columns (hist : ShapePrices) :
     abel
   obtain ⟨smold,limit⟩ := prev i y hy
   have hd := smold.hasFDerivAt.add (smooth.hasFDerivAt.const_smul w.μ)
+  have actual : HasFDerivAt ν
+      (fderiv ℝ (gainedOldColumn frame w.C i) y + w.μ • fderiv ℝ (A ∘ E) y) y := by
+    rw [eq]
+    exact hd
   have normOld := old_column_norm H i (v.observed hy)
   have value : ‖ν y‖≤2 := by
     rw [eq]
     exact (norm_add_le _ _).trans (by
       rw [norm_smul,Real.norm_eq_abs,abs_of_pos v.μ_pos]
-      linarith only [normOld,mul_le_mul_of_nonneg_left z v.μ_pos.le,tiny])
+      exact (add_le_add normOld ((mul_le_mul_of_nonneg_left z v.μ_pos.le).trans tiny)).trans
+        (by norm_num))
   have derivative : ‖fderiv ℝ ν y‖≤2 := by
-    rw [eq,hd.fderiv]
+    rw [actual.fderiv]
     exact (norm_add_le _ _).trans (by
       rw [norm_smul,Real.norm_eq_abs,abs_of_pos v.μ_pos]
-      linarith only [limit,mul_le_mul_of_nonneg_left one v.μ_pos.le,tiny])
+      exact (add_le_add limit ((mul_le_mul_of_nonneg_left one v.μ_pos.le).trans tiny)).trans
+        (by norm_num))
   have update : w.old+w.μ • (w.μ⁻¹ • w.Z)=w.old+w.Z := by
     rw [smul_smul,mul_inv_cancel₀ v.μ_pos.ne',one_smul]
   have absorb := absorbs y (v.observed hy)
   rw [update] at absorb
-  have same := (ReachedShape.translated_first_second F (w.old+w.Z) shift w.domain v.openDomain centered).1
-  refine ⟨eq.symm ▸ hd.differentiableAt,?_,value,derivative⟩
-  rw [same (v.observed hy)]
+  have same : fderiv ℝ F y = fderiv ℝ (w.old+w.Z) y :=
+    (centered.eventuallyEq_of_mem (v.openDomain.mem_nhds (v.observed hy))).fderiv_eq.trans
+      (fderiv_sub_const shift)
+  refine ⟨actual.differentiableAt,?_,value,derivative⟩
+  rw [same]
   exact terminal_carrier_column_normal w frame v.μ_pos y absorb i
 
 section Material
