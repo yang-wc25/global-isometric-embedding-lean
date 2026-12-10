@@ -428,7 +428,7 @@ theorem exists_physicalGridMask_prices (A : BufferedScalarAtlas «ι» n M) (N :
   change ForcingJet N ell Ω Z _ ((max 1 ((ell:ℝ)/(b:ℝ)))^N*(total:ℝ))
   have moved := maskJet.change_width (v := ell) le_rfl (Subset.rfl : Ω ⊆ Ω) (Subset.rfl : Z ⊆ Z)
   have htot : (total : ℝ) = (2 : ℝ) ^ N * P * (C : ℝ) := by
-    change ((2 ^ N * (⟨P, hP⟩ : ℝ≥0) * C : ℝ≥0) : ℝ) = _
+    dsimp only [total]
     rw [NNReal.coe_mul, NNReal.coe_mul, NNReal.coe_pow]
     simp only [NNReal.coe_ofNat, NNReal.coe_mk]
   rw [htot]
