@@ -137,10 +137,12 @@ variable (G : V →ₗ[ℝ] (Fin (h+1) → ℝ)) (R : V →ₗ[ℝ] W)
 
 theorem completePacketCoordinates_read (v : V) :
     completePacketCoordinates names b (G v,R v) = packetStratumRows names b G R v := by
+  change packetStratumRows names b (LinearMap.fst ℝ HeldRows W) (LinearMap.snd ℝ HeldRows W)
+    (G v, R v) = packetStratumRows names b G R v
   funext i
   obtain ⟨j,rfl⟩ := names.symm.surjective i
   rcases j with j | (⟨⟩ | j) <;>
-    simp only [completePacketCoordinates,LinearEquiv.ofBijective_apply,packetStratumRows,
+    simp only [packetStratumRows,
       LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,LinearMap.fst_apply,LinearMap.snd_apply]
 
 local notation "Full" => packetStratumRows names b G R
