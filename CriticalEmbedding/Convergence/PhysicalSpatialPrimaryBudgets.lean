@@ -66,7 +66,7 @@ theorem spatialPrimary_affine_trig (g : ℝ → ℝ) (smooth : ContDiff ℝ ∞ 
     rw [show L = (w:ℝ)⁻¹ • ξ from rfl,norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr w.property)]
   calc
     _ ≤ (w:ℝ)^k * (1*‖L‖^k) := mul_le_mul_of_nonneg_left
-      (norm.trans (mul_le_mul_of_nonneg_right outer (by positivity))) (by positivity)
+      (norm.trans (mul_le_mul_of_nonneg_right outer (pow_nonneg (norm_nonneg L) _))) (pow_nonneg w.property.le _)
     _ = ‖ξ‖^k := by rw [one_mul,normL,← mul_pow,← mul_assoc,mul_inv_cancel₀ w.property.ne',one_mul]
     _ ≤ (max 1 ‖ξ‖)^k := pow_le_pow_left₀ (norm_nonneg _) (le_max_right _ _) _
     _ ≤ _ := pow_le_pow_right₀ (le_max_left _ _) hk
@@ -628,11 +628,14 @@ def spatialPrimaryCosts_of_reconstruction (m depth r S : ℕ)
       exact funext fun y ↦ primary_strain_smul L.reference _ (B a).real_spec.1 L.σ (coef a) _ _ _ y
     rw [actual]
     have weight := primary_jet_nonnegative_smul (c0 a) p
-    simpa only [charge,activeIntegerPacketModes,Finset.mem_filter,Finset.mem_univ,true_and,mul_assoc] using weight
+    simp only [charge,activeIntegerPacketModes,Finset.mem_filter,Finset.mem_univ,true_and,Q,h,mul_assoc] at weight ⊢
+    exact weight
   · intro b z hz
-    simpa only [pow_one,zero_add,mul_zero,zero_div,Real.rpow_zero,mul_one] using (totals b z hz).1
+    simp only [pow_one,zero_add,mul_zero,zero_div,Real.rpow_zero,mul_one]
+    exact (totals b z hz).1
   · intro b z hz k hk
-    simpa only [pow_one] using (totals b z hz).2
+    simp only [pow_one]
+    exact (totals b z hz).2
 
 /-- The coordinate argument of the spatial fee follows from the actual
 material center, the source chart and the growing compact cutoff. -/
