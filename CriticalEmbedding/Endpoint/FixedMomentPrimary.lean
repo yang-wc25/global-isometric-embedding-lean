@@ -14,20 +14,31 @@ All comparison integrals below are over the original material law.
 
 noncomputable section
 open Set Function Filter Metric MeasureTheory Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
-open scoped ContDiff Topology BigOperators NNReal Classical ENNReal
+open scoped ContDiff Topology BigOperators NNReal Classical
 namespace CriticalEmbedding.Endpoint
 open CriticalEmbedding.Phase1 Convergence Convergence.Smoothing Correction.Phase1 Installation
 
 variable {Θ V : Type*} [MeasurableSpace Θ] [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {μ : Measure Θ} {φ : Θ → V} {N n : ℕ}
-variable {M ι : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype ι]
+variable {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype «ι»]
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,E n)
 local notation "IY" => 𝓘(ℝ,Y)
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+set_option quotPrecheck false
+set_option synthInstance.maxHeartbeats 200000
+set_option maxHeartbeats 600000
+
+@[reducible] private local instance fmpChartFormNorm (n : ℕ) : NormedAddCommGroup (ChartForm (E n)) :=
+  inferInstanceAs (NormedAddCommGroup (E n →L[ℝ] StrongDual ℝ (E n)))
+@[reducible] private local instance fmpChartFormSpace (n : ℕ) : NormedSpace ℝ (ChartForm (E n)) :=
+  inferInstanceAs (NormedSpace ℝ (E n →L[ℝ] StrongDual ℝ (E n)))
+
+private local instance fmpFinMetric (N : ℕ) : MetricSpace (Fin N) :=
+  (MetricSpace.induced (fun i : Fin N => (i.val : ℝ)) (Nat.cast_injective.comp Fin.val_injective) inferInstance).replaceTopology
+    (by ext s; simp [isOpen_discrete])
 
 /-- Singleton index sets allow the existing physical packet constructor
 to use arbitrary positive corrected masses, including coincident marks. -/
@@ -107,7 +118,7 @@ theorem registered_zero (G : GlobalSamplingPrimary Θ n M) (w : Fin N → ℝ)
       (∑ i, R.weight i • G.chartMean e (R.node i) z) u v := by
   intro lift
   rw [←R.hermitian_diagonal,←R.indexed_positions]
-  simpa only [ContinuousLinearMap.sum_apply] using
+  simpa only [lift, PositiveMomentRule.weightField, ContinuousLinearMap.sum_apply] using
     sampled_registered_zero_coefficient (fixedLabelCells N) R.indexMass id (G.select R.node) w phase wave e z u v
 
 /-- The total amplitude of the corrected positions costs at most sqrt N
@@ -159,6 +170,7 @@ theorem primary_strain_smul (F U : M → Y) (smooth : ContMDiff IM IY ∞ U) (σ
   let q := inverseChartTangent e z v
   change σ⁻¹*(inner ℝ (actualVelocity (I:=IM) F x p) (actualVelocity (I:=IM) (a • U) x q)+
       inner ℝ (actualVelocity (I:=IM) (a • U) x p) (actualVelocity (I:=IM) F x q)) = _
+  unfold actualVelocity
   rw [ambientDerivative_const_rescale U smooth a x]
   change σ⁻¹*(inner ℝ (actualVelocity (I:=IM) F x p) (a • actualVelocity (I:=IM) U x q)+
       inner ℝ (a • actualVelocity (I:=IM) U x p) (actualVelocity (I:=IM) F x q)) =
@@ -178,12 +190,12 @@ theorem primary_jet_nonnegative_smul {f : X → ℝ} {k : ℕ} {z : X} {a δ C :
 
 namespace PositiveMomentRule
 variable (R : PositiveMomentRule μ φ N)
-variable (G : GlobalSamplingPrimary Θ n M) (w : Fin N → ℝ) (site : Site) (m d : ℕ)
+variable (G : GlobalSamplingPrimary Θ n M) (w : Fin N → ℝ) (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (m d : ℕ)
 
 /-- Derive both quadrature rows and the full first-weight block charges
 from unweighted pointwise geometry. The factor sqrt N is paid before
 the spectral representatives or their corrected weights are chosen. -/
-def primaryCosts (hw : ∀ i, w i ≠ 0) (position : ι → X → ℝ) (strain : ι → X → ℕ → ℝ)
+def primaryCosts (hw : ∀ i, w i ≠ 0) (position : «ι» → X → ℝ) (strain : «ι» → X → ℕ → ℝ)
     (geometry : ∀ b z, z ∈ site.obs b → ∀ i,
       NativePacketBound (site.chart b) z (quarticFeedbackOrder m d) site.δ (G.realPosition (R.node i)) (position b z) ∧
       NativePacketBound (site.chart b) z (quarticFeedbackOrder m d) site.δ (G.imagPosition (R.node i)) (position b z))
@@ -191,9 +203,9 @@ def primaryCosts (hw : ∀ i, w i ≠ 0) (position : ι → X → ℝ) (strain :
       Nonempty (QuarticComponentJet (fun y ↦ quarticPacketComponent (site.chart b) u v
         (linearStrain (I:=IM) site.σ site.reference (G.realPosition (R.node i))) y) z k site.δ (strain b z k*(‖u‖*‖v‖))))
     (K fee : ℝ) (pos : ∀ b z, z ∈ site.obs b → 0 ≤ position b z) (err : ∀ b z, z ∈ site.obs b → ∀ k ≤ m, 0 ≤ strain b z k)
-    (movement : ∀ b z, z ∈ site.obs b → |Real.sqrt site.amplitude|*(Real.sqrt N*position b z) ≤
+    (movement : ∀ b z, z ∈ site.obs b → |Real.sqrt site.amplitude| * (Real.sqrt N*position b z) ≤
       K*(site.amplitude^(((0:ℝ)+1)/2-1/40)*site.δ^(-3*(0:ℝ)/2)))
-    (last : ∀ b z, z ∈ site.obs b → ∀ k ≤ m, |Real.sqrt site.amplitude|*(Real.sqrt N*strain b z k) ≤
+    (last : ∀ b z, z ∈ site.obs b → ∀ k ≤ m, |Real.sqrt site.amplitude| * (Real.sqrt N*strain b z k) ≤
       fee*site.amplitude^(2+1/8:ℝ)) :
     SampledPrimaryCosts (fixedLabelCells N) R.indexMass id (G.select R.node) w site m d K fee where
   wave_ne := hw
@@ -232,11 +244,11 @@ with zero exponent of h. The placement assumption is imposed only on
 the source fields before multiplication by their positive weights. -/
 def primaryCover {K fee : ℝ}
     (cost : SampledPrimaryCosts (fixedLabelCells N) R.indexMass id (G.select R.node) w site m d K fee)
-    (source : Fin N → ι) (body : Fin N → Set X)
+    (source : Fin N → «ι») (body : Fin N → Set X)
     (closed : ∀ i, IsClosed ((site.chart (source i)).symm '' body i))
     (off : ∀ i x, x ∉ (site.chart (source i)).symm '' body i →
       G.realPosition (R.node i) x = 0 ∧ G.imagPosition (R.node i) x = 0) :
-    MixedPrimaryCover site (cost.components _ R.indexMass id (G.select R.node) w).selected := by
+    MixedPrimaryCover site (cost.components (fixedLabelCells N) R.indexMass id (G.select R.node) w).selected := by
   refine cost.cover (fixedLabelCells N) R.indexMass id (G.select R.node) w source body closed ?_ ?_ (N:ℝ≥0) 0 ?_
   · intro i
     rw [R.indexed_positions]
@@ -266,23 +278,23 @@ variable {Θ V : Type*} [MetricSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] 
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {μ : Measure Θ} [IsProbabilityMeasure μ] {φ : Θ → V} {N m : ℕ}
 variable {Γ : Type*} [PseudoMetricSpace Γ] [CompactSpace Γ]
-variable (R : PositiveMomentRule μ φ N) (A : GlobalPrimaryObservations Γ ι Θ n M m)
+variable (R : PositiveMomentRule μ φ N) (A : GlobalPrimaryObservations Γ «ι» Θ n M m)
 
 /-- The finite Hermitian diagonal on the original observing atlas.
 Weights cannot move with spatial differentiation. -/
-def PositiveMomentRule.diagonal (p : Γ) (b : ι) (y : X) : ChartForm X :=
+def PositiveMomentRule.diagonal (p : Γ) (b : «ι») (y : X) : ChartForm X :=
   ∑ i, (R.positions (A.primary p)).chartMean (A.chart b) i y
 
-theorem PositiveMomentRule.diagonal_eq (p : Γ) (b : ι) :
+theorem PositiveMomentRule.diagonal_eq (p : Γ) (b : «ι») :
     R.diagonal A p b = fun y ↦ ∑ i, R.weight i • (A.family.atInput p b).field (R.node i) y :=
   funext fun y ↦ R.hermitian_diagonal (A.primary p) (A.chart b) y
 
-theorem PositiveMomentRule.diagonal_regular (p : Γ) (b : ι) :
+theorem PositiveMomentRule.diagonal_regular (p : Γ) (b : «ι») :
     ContDiffOn ℝ ∞ (R.diagonal A p b) (A.chart b).target := by
   rw [R.diagonal_eq]
   exact ContDiffOn.sum fun i _ ↦ ((A.family.atInput p b).regular (R.node i)).const_smul _
 
-theorem PositiveMomentRule.diagonal_jet (p : Γ) (b : ι) (y : X) (hy : y ∈ (A.chart b).target) (k : ℕ) :
+theorem PositiveMomentRule.diagonal_jet (p : Γ) (b : «ι») (y : X) (hy : y ∈ (A.chart b).target) (k : ℕ) :
     iteratedFDeriv ℝ k (R.diagonal A p b) y = ∑ i, R.weight i • (A.family.atInput p b).jet k y (R.node i) := by
   let a := A.family.atInput p b
   have reg (i : Fin N) : ContDiffAt ℝ k (a.field (R.node i)) y :=
@@ -293,7 +305,7 @@ theorem PositiveMomentRule.diagonal_jet (p : Γ) (b : ι) (y : X) (hy : y ∈ (A
 /-- Each tested spatial derivative can have its own affine approximation
 in the *same* finite moment space. The rule pays every such actual
 derivative by twice that approximation error, without increasing N. -/
-theorem PositiveMomentRule.diagonal_error_jet (hi : Integrable φ μ) (p : Γ) (b : ι) {z : X} (hz : z ∈ A.window b)
+theorem PositiveMomentRule.diagonal_error_jet (hi : Integrable φ μ) (p : Γ) (b : «ι») {z : X} (hz : z ∈ A.window b)
     {k : ℕ} (hk : k ≤ m) {δ η : ℝ} (hδ : 0 ≤ δ) (hη : 0 ≤ η)
     (L : V →L[ℝ] (X [×k]→L[ℝ] (ChartForm X))) (c : X [×k]→L[ℝ] (ChartForm X))
     (close : ∀ θ, ‖(A.family.atInput p b).jet k z θ-(c+L (φ θ))‖ ≤ η)
@@ -372,17 +384,19 @@ theorem PositiveMomentRule.gaussian_full_velocities
   have first (u : X) : weightChartVelocity e ((R.weightField G wave).realField i) x u =
       (mass*envelope y) • (Real.cos t • realRow ξ a b d y u-Real.sin t • imagRow ξ a b d y u) := by
     rw [R.realField]
-    unfold weightChartVelocity
+    unfold weightChartVelocity actualVelocity
     rw [ambientDerivative_const_rescale _ (G.realSmooth _) mass (e.symm x)]
     change mass • actualVelocity (I:=IM) (G.realPosition (R.node i)) (e.symm x) (inverseChartTangent e x u) = _
+    unfold actualVelocity inverseChartTangent
     rw [←fderiv_chart_repr_apply _ e he seen ((G.realSmooth _).contMDiffAt.mdifferentiableAt (by simp)) u,
       atReal.fderiv_eq (𝕜:=ℝ),(position_derivatives ξ a b hd z y u ha hb).1,smul_smul]
   have second (u : X) : weightChartVelocity e ((R.weightField G wave).imagField i) x u =
       (mass*envelope y) • (Real.sin t • realRow ξ a b d y u+Real.cos t • imagRow ξ a b d y u) := by
     rw [R.imagField]
-    unfold weightChartVelocity
+    unfold weightChartVelocity actualVelocity
     rw [ambientDerivative_const_rescale _ (G.imagSmooth _) mass (e.symm x)]
     change mass • actualVelocity (I:=IM) (G.imagPosition (R.node i)) (e.symm x) (inverseChartTangent e x u) = _
+    unfold actualVelocity inverseChartTangent
     rw [←fderiv_chart_repr_apply _ e he seen ((G.imagSmooth _).contMDiffAt.mdifferentiableAt (by simp)) u,
       atImag.fderiv_eq (𝕜:=ℝ),(position_derivatives ξ a b hd z y u ha hb).2,smul_smul]
   have point (u : X) : (ops.1 u,ops.2 u) =
@@ -395,8 +409,7 @@ theorem PositiveMomentRule.gaussian_full_velocities
     dsimp only [c,re,im]
     rw [inv,Complex.exp_ofReal_mul_I_re,Complex.exp_ofReal_mul_I_im,Real.cos_neg,Real.sin_neg,neg_neg,first,second]
     rw [rotate_back_rows t (mass*envelope y)]
-    rw [congrArg Prod.fst slow,congrArg Prod.snd slow]
-    simp only [smul_smul,smul_neg]
+    simp only [gaussianSlowPair,ContinuousLinearMap.smul_apply,ContinuousLinearMap.neg_apply,smul_smul,smul_neg,neg_smul]
   apply Prod.ext
   · exact ContinuousLinearMap.ext (fun u ↦ congrArg Prod.fst (point u))
   · exact ContinuousLinearMap.ext (fun u ↦ congrArg Prod.snd (point u))
@@ -445,10 +458,10 @@ theorem exists_normalized_profile_fee {P B : Type*} [TopologicalSpace P] [Normed
   intro p y hit k hk
   let i : Fin (m+1) := ⟨k,by omega⟩
   have one : |limit i| ≤ ∑ j, |limit j| := Finset.single_le_sum (fun j _ ↦ abs_nonneg (limit j)) (Finset.mem_univ i)
-  exact (bounded i (p,y) hit).trans ((le_abs_self _).trans (one.trans (by dsimp only [C]; linarith)))
+  exact (bounded i (p,y) hit).trans ((le_abs_self _).trans (one.trans (by show ∑ j, |limit j| ≤ 1 + ∑ j, |limit j|; linarith)))
 
 variable (R : PositiveMomentRule μ φ N) (G : GlobalSamplingPrimary Θ n M) (wave : Fin N → ℝ)
-variable (e : OpenPartialHomeomorph M X) (tab : WeightCarrierTable (R.weightField G wave))
+variable (e : OpenPartialHomeomorph M (E n)) (tab : WeightCarrierTable (R.weightField G wave))
 
 /-- Placements of the *unweighted* global positions on a real native
 cell. The corrected weight can be taken after selecting the mark. Each
@@ -457,7 +470,8 @@ structure GaussianPrimaryPlacements (Ω : Set X) where
   width : Fin N → {s : ℝ // 0 < s}
   center : Fin N → X
   phaseCovector : Fin N → X →L[ℝ] ℝ
-  reAmplitude imAmplitude : Fin N → X → Y
+  reAmplitude : Fin N → X → Y
+  imAmplitude : Fin N → X → Y
   reSmooth : ∀ i, ContDiff ℝ ∞ (reAmplitude i)
   imSmooth : ∀ i, ContDiff ℝ ∞ (imAmplitude i)
   realGerm : ∀ i x, x ∈ Ω → (G.realPosition (R.node i) ∘ (e.symm : X → M)) =ᶠ[𝓝 x]
@@ -469,36 +483,36 @@ structure GaussianPrimaryPlacements (Ω : Set X) where
 
 namespace GaussianPrimaryPlacements
 
-variable {R G wave e tab} {Ω : Set X} (D : GaussianPrimaryPlacements R G wave e tab Ω)
+variable {R G wave e tab} {Ω : Set (E n)} («D» : GaussianPrimaryPlacements R G wave e tab Ω)
 
-def slow (i : Fin N) (y : X) := gaussianSlowPair (D.phaseCovector i) (D.reAmplitude i) (D.imAmplitude i) (D.width i) y
+def slow (i : Fin N) (y : X) := gaussianSlowPair («D».phaseCovector i) («D».reAmplitude i) («D».imAmplitude i) («D».width i) y
 
-theorem slow_regular (i : Fin N) : ContDiff ℝ ∞ (D.slow i) := by
+theorem slow_regular (i : Fin N) : ContDiff ℝ ∞ («D».slow i) := by
   have derivative (f : X → Y) (hf : ContDiff ℝ ∞ f) :
       ContDiff ℝ ∞ (fun y : X ↦ fderiv ℝ f y-(innerSL ℝ y).smulRight (f y)) := by
     have A := hf.fderiv_right (m:=∞) (by simp)
     have B : ContDiff ℝ ∞ fun y : X ↦ (innerSL ℝ y).smulRight (f y) :=
-      ((ContinuousLinearMap.smulRightL ℝ X Y).contDiff.comp (innerSL ℝ).contDiff).clm_apply hf
+      ((ContinuousLinearMap.smulRightL ℝ X Y).comp (innerSL ℝ (E := X))).contDiff.clm_apply hf
     exact A.sub B
-  have rank (f : X → Y) (hf : ContDiff ℝ ∞ f) : ContDiff ℝ ∞ (fun y ↦ (D.phaseCovector i).smulRight (f y)) :=
-    ((ContinuousLinearMap.smulRightL ℝ X Y) (D.phaseCovector i)).contDiff.comp hf
-  exact (envelope_smooth.smul (((derivative _ (D.reSmooth i)).const_smul (D.width i:ℝ)).sub
-    (rank _ (D.imSmooth i)))).prodMk ((envelope_smooth.smul (((derivative _ (D.imSmooth i)).const_smul (D.width i:ℝ)).add
-      (rank _ (D.reSmooth i)))).neg)
+  have rank (f : X → Y) (hf : ContDiff ℝ ∞ f) : ContDiff ℝ ∞ (fun y ↦ («D».phaseCovector i).smulRight (f y)) :=
+    ((ContinuousLinearMap.smulRightL ℝ X Y) («D».phaseCovector i)).contDiff.comp hf
+  exact (envelope_smooth.smul (((derivative _ («D».reSmooth i)).const_smul («D».width i:ℝ)).sub
+    (rank _ («D».imSmooth i)))).prodMk ((envelope_smooth.smul (((derivative _ («D».imSmooth i)).const_smul («D».width i:ℝ)).add
+      (rank _ («D».reSmooth i)))).neg)
 
 theorem read (he : e ∈ IsManifold.maximalAtlas IM ∞ M) (inChart : Ω ⊆ e.target) (i : Fin N) (x : X) (hx : x ∈ Ω) :
-    let y := offset (D.center i) (D.width i) x
+    let y := offset («D».center i) («D».width i) x
     fullIntegerVelocityOperators tab e x (some i) =
-      (Real.sqrt (R.weight i) • (D.slow i y).1, Real.sqrt (R.weight i) • (D.slow i y).2) := by
+      (Real.sqrt (R.weight i) • («D».slow i y).1, Real.sqrt (R.weight i) • («D».slow i y).2) := by
   intro y
-  have eval : D.center i+(D.width i:ℝ) • y=x := by
+  have eval : «D».center i+(«D».width i:ℝ) • y=x := by
     dsimp only [y,offset]
-    rw [smul_smul,mul_inv_cancel₀ (D.width i).property.ne',one_smul] <;> abel
-  have call := R.gaussian_full_velocities G wave e he tab i (D.phaseCovector i) (D.reAmplitude i) (D.imAmplitude i)
-    (D.width i) (D.width i).property.ne' (D.center i) y (by rw [eval]; exact inChart hx)
-    (by rw [eval]; exact D.realGerm i x hx) (by rw [eval]; exact D.imagGerm i x hx)
-    ((D.reSmooth i).differentiable (by simp) y) ((D.imSmooth i).differentiable (by simp) y)
-    (by rw [eval]; exact D.carrier i x hx)
+    rw [smul_smul,mul_inv_cancel₀ («D».width i).property.ne',one_smul] <;> abel
+  have call := R.gaussian_full_velocities G wave e he tab i («D».phaseCovector i) («D».reAmplitude i) («D».imAmplitude i)
+    («D».width i) («D».width i).property.ne' («D».center i) y (by rw [eval]; exact inChart hx)
+    (by rw [eval]; exact «D».realGerm i x hx) (by rw [eval]; exact «D».imagGerm i x hx)
+    ((«D».reSmooth i).differentiable (by simp) y) ((«D».imSmooth i).differentiable (by simp) y)
+    (by rw [eval]; exact «D».carrier i x hx)
   simpa only [eval,slow] using call
 
 /-- The real Gaussian strain tested by the two actual tangent slots of the
@@ -506,33 +520,33 @@ comparison map. All trigonometric factors here are still present: this
 linear variation is a single oscillatory position, unlike its Hermitian
 self term. -/
 def projectedStrain (F : M → Y) (σ : ℝ) (i : Fin N) (u v x : X) : ℝ :=
-  let y := GaussianPrimary.offset (D.center i) (D.width i) x
-  let t := GaussianPrimary.phase (D.phaseCovector i) (D.center i) x/(D.width i:ℝ)^2
-  let re := GaussianPrimary.realRow (D.phaseCovector i) (D.reAmplitude i) (D.imAmplitude i) (D.width i) y
-  let im := GaussianPrimary.imagRow (D.phaseCovector i) (D.reAmplitude i) (D.imAmplitude i) (D.width i) y
+  let y := GaussianPrimary.offset («D».center i) («D».width i) x
+  let t := GaussianPrimary.phase («D».phaseCovector i) («D».center i) x/(«D».width i:ℝ)^2
+  let re := GaussianPrimary.realRow («D».phaseCovector i) («D».reAmplitude i) («D».imAmplitude i) («D».width i) y
+  let im := GaussianPrimary.imagRow («D».phaseCovector i) («D».reAmplitude i) («D».imAmplitude i) («D».width i) y
   let actual := fun a ↦ GaussianPrimary.envelope y • (Real.cos t • re a-Real.sin t • im a)
   σ⁻¹*(inner ℝ (weightChartVelocity e F x u) (actual v)+inner ℝ (actual u) (weightChartVelocity e F x v))
 
 theorem original_strain (F : M → Y) (σ : ℝ) (he : e ∈ IsManifold.maximalAtlas IM ∞ M)
     (inChart : Ω ⊆ e.target) (i : Fin N) (u v : X) :
     EqOn (fun x ↦ quarticPacketComponent e u v (linearStrain (I:=IM) σ F (G.realPosition (R.node i))) x)
-      (D.projectedStrain F σ i u v) Ω := by
+      («D».projectedStrain F σ i u v) Ω := by
   intro x hx
-  let y := GaussianPrimary.offset (D.center i) (D.width i) x
-  have same : D.center i+(D.width i:ℝ) • y=x := by
+  let y := GaussianPrimary.offset («D».center i) («D».width i) x
+  have same : «D».center i+(«D».width i:ℝ) • y=x := by
     dsimp only [y,GaussianPrimary.offset]
-    rw [smul_smul,mul_inv_cancel₀ (D.width i).property.ne',one_smul] <;> abel
-  let re := GaussianPrimary.realRow (D.phaseCovector i) (D.reAmplitude i) (D.imAmplitude i) (D.width i) y
-  let im := GaussianPrimary.imagRow (D.phaseCovector i) (D.reAmplitude i) (D.imAmplitude i) (D.width i) y
-  let t := GaussianPrimary.phase (D.phaseCovector i) (D.center i) x/(D.width i:ℝ)^2
+    rw [smul_smul,mul_inv_cancel₀ («D».width i).property.ne',one_smul] <;> abel
+  let re := GaussianPrimary.realRow («D».phaseCovector i) («D».reAmplitude i) («D».imAmplitude i) («D».width i) y
+  let im := GaussianPrimary.imagRow («D».phaseCovector i) («D».reAmplitude i) («D».imAmplitude i) («D».width i) y
+  let t := GaussianPrimary.phase («D».phaseCovector i) («D».center i) x/(«D».width i:ℝ)^2
   have vel (a : X) : weightChartVelocity e (G.realPosition (R.node i)) x a =
       GaussianPrimary.envelope y • (Real.cos t • re a-Real.sin t • im a) := by
-    unfold weightChartVelocity
-    rw [←fderiv_chart_repr_apply _ e he (inChart hx) ((G.realSmooth _).contMDiffAt.mdifferentiableAt (by simp)) a,
-      (D.realGerm i x hx).fderiv_eq (𝕜:=ℝ)]
-    have actual := (GaussianPrimary.position_derivatives (D.phaseCovector i) (D.reAmplitude i) (D.imAmplitude i)
-      (D.width i).property.ne' (D.center i) y a ((D.reSmooth i).differentiable (by simp) y)
-      ((D.imSmooth i).differentiable (by simp) y)).1
+    unfold weightChartVelocity actualVelocity inverseChartTangent
+    erw [←fderiv_chart_repr_apply _ e he (inChart hx) ((G.realSmooth _).contMDiffAt.mdifferentiableAt (by simp)) a,
+      («D».realGerm i x hx).fderiv_eq (𝕜:=ℝ)]
+    have actual := (GaussianPrimary.position_derivatives («D».phaseCovector i) («D».reAmplitude i) («D».imAmplitude i)
+      («D».width i).property.ne' («D».center i) y a ((«D».reSmooth i).differentiable (by simp) y)
+      ((«D».imSmooth i).differentiable (by simp) y)).1
     simpa only [same,re,im,t] using actual
   change σ⁻¹*(inner ℝ (weightChartVelocity e F x u) (weightChartVelocity e (G.realPosition (R.node i)) x v)+
     inner ℝ (weightChartVelocity e (G.realPosition (R.node i)) x u) (weightChartVelocity e F x v)) = _
@@ -544,13 +558,13 @@ map and its own slope. It can be used for each point and each derivative
 in PositiveMomentRule.primaryCosts. -/
 theorem original_strain_jet (F : M → Y) (σ : ℝ) (he : e ∈ IsManifold.maximalAtlas IM ∞ M)
     (inChart : Ω ⊆ e.target) (op : IsOpen Ω) (i : Fin N) (u v z : X) (hz : z ∈ Ω) (k : ℕ) (δ C : ℝ)
-    (row : QuarticComponentJet (D.projectedStrain F σ i u v) z k δ C) :
+    (row : QuarticComponentJet («D».projectedStrain F σ i u v) z k δ C) :
     Nonempty (QuarticComponentJet (fun x ↦ quarticPacketComponent e u v
       (linearStrain (I:=IM) σ F (G.realPosition (R.node i))) x) z k δ C) := by
   let W := row.window ∩ Ω
   have opened : IsOpen W := row.isOpen.inter op
   have mem : z ∈ W := ⟨row.mem,hz⟩
-  have eq := (D.original_strain F σ he inChart i u v).mono (show W ⊆ Ω from inter_subset_right)
+  have eq := («D».original_strain F σ he inChart i u v).mono (show W ⊆ Ω from inter_subset_right)
   have reg := row.reg.mono (show W ⊆ row.window from inter_subset_left)
   refine ⟨⟨W,opened,mem,reg.congr_of_mem (fun _ hy ↦ eq hy) mem,?_⟩⟩
   rw [eq.iteratedFDerivWithin k mem]
@@ -562,10 +576,10 @@ for the unmodulated forcing. -/
 theorem full_table (he : e ∈ IsManifold.maximalAtlas IM ∞ M) (inChart : Ω ⊆ e.target)
     (m : ℕ) (ell : {s : ℝ // 0 < s}) (Z : Set X) (op : IsOpen Ω) (inside : Z ⊆ Ω)
     (C : ℝ) (hc : 0 ≤ C) (price : ∀ i k, k ≤ m → ∀ x ∈ Z,
-      let y := GaussianPrimary.offset (D.center i) (D.width i) x
-      ‖iteratedFDeriv ℝ k (fun t ↦ (D.slow i t).1) y‖ ≤ C ∧
-      ‖iteratedFDeriv ℝ k (fun t ↦ (D.slow i t).2) y‖ ≤ C) :
-    let charge := fun i ↦ Real.sqrt (R.weight i)*((max 1 ((ell:ℝ)/(D.width i)))^m*C)
+      let y := GaussianPrimary.offset («D».center i) («D».width i) x
+      ‖iteratedFDeriv ℝ k (fun t ↦ («D».slow i t).1) y‖ ≤ C ∧
+      ‖iteratedFDeriv ℝ k (fun t ↦ («D».slow i t).2) y‖ ≤ C) :
+    let charge := fun i ↦ Real.sqrt (R.weight i)*((max 1 ((ell:ℝ)/(«D».width i)))^m*C)
     FullVelocityJetTable tab e m ell Ω Z (Option.elim' 0 charge) := by
   intro charge
   apply fullVelocityJetTable_of_slots tab e m ell Ω Z 0 charge
@@ -574,20 +588,20 @@ theorem full_table (he : e ∈ IsManifold.maximalAtlas IM ∞ M) (inChart : Ω �
     change (ell:ℝ)^k*‖iteratedFDeriv ℝ (k+1) (fun _ : X ↦ (0:Y)) z‖ ≤ 0
     simp [iteratedFDeriv_const_of_ne (by omega : k+1 ≠ 0)]
   · intro i
-    let y := GaussianPrimary.offset (D.center i) (D.width i)
+    let y := GaussianPrimary.offset («D».center i) («D».width i)
     have each := fun (p : (X →L[ℝ] Y) × (X →L[ℝ] Y) →L[ℝ] (X →L[ℝ] Y))
-      (bounds : ∀ k ≤ m, ∀ x ∈ Z, ‖iteratedFDeriv ℝ k (fun t ↦ p (D.slow i t)) (y x)‖ ≤ C) ↦
+      (bounds : ∀ k ≤ m, ∀ x ∈ Z, ‖iteratedFDeriv ℝ k (fun t ↦ p («D».slow i t)) (y x)‖ ≤ C) ↦
         ForcingJet.scale op inside (Real.sqrt (R.weight i)) (forcingJet_of_normalized_offset
-          (fun t ↦ p (D.slow i t)) (D.center i) (D.width i) ell m Ω Z (p.contDiff.comp (D.slow_regular i)) C hc bounds)
+          (fun t ↦ p («D».slow i t)) («D».center i) («D».width i) ell m Ω Z (p.contDiff.comp («D».slow_regular i)) C hc bounds)
     have re := each (ContinuousLinearMap.fst ℝ _ _) (fun k hk x hx ↦ (price i k hk x hx).1)
     have im := each (ContinuousLinearMap.snd ℝ _ _) (fun k hk x hx ↦ (price i k hk x hx).2)
     rw [abs_of_nonneg (Real.sqrt_nonneg _)] at re im
-    exact ⟨ForcingJet.congr op inside re (fun x hx ↦ congrArg Prod.fst (D.read he inChart i x hx)),
-      ForcingJet.congr op inside im (fun x hx ↦ congrArg Prod.snd (D.read he inChart i x hx))⟩
+    exact ⟨ForcingJet.congr op inside re (fun x hx ↦ congrArg Prod.fst («D».read he inChart i x hx)),
+      ForcingJet.congr op inside im (fun x hx ↦ congrArg Prod.snd («D».read he inChart i x hx))⟩
 
 theorem full_table_mass (m : ℕ) (ell : {s : ℝ // 0 < s}) (C H : ℝ) (hc : 0 ≤ C) (hh : 1 ≤ H)
-    (ratios : ∀ i, (ell:ℝ)/(D.width i) ≤ H) :
-    let charge := fun i ↦ Real.sqrt (R.weight i)*((max 1 ((ell:ℝ)/(D.width i)))^m*C)
+    (ratios : ∀ i, (ell:ℝ)/(«D».width i) ≤ H) :
+    let charge := fun i ↦ Real.sqrt (R.weight i)*((max 1 ((ell:ℝ)/(«D».width i)))^m*C)
     (∑ l : Option (Fin N),Option.elim' 0 charge l) ≤ Real.sqrt N*(H^m*C) := by
   intro charge
   rw [Fintype.sum_option]
@@ -600,8 +614,8 @@ end GaussianTables
 
 section Seed
 variable {H F' : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
-  [NormedAddCommGroup F'] [NormedSpace ℝ F'] {q : ℕ}
-local notation "Word" => MixedIntegerWord (ℕ ⊕ ℕ) ι H F' n q
+  [NormedAddCommGroup F'] [NormedSpace ℝ F'] [T2Space M] {q : ℕ}
+local notation "Word" => MixedIntegerWord (ℕ ⊕ ℕ) «ι» H F' n q
 
 /-- The Gaussian tables pay the original two signed forcing rows on a
 native grid cell. The incoming debit is the fixed sqrt N bound on
@@ -609,37 +623,37 @@ slow velocities at the physical width ratio. There is no separate
 outgoing seed estimate or full velocity table in the premises. -/
 theorem PositiveMomentRule.gaussian_native_seed
     (R : PositiveMomentRule μ φ N) (G : GlobalSamplingPrimary Θ n M) (wave : Fin N → ℝ)
-    (j : H ≃ₗ[ℝ] SymmetricSquare X) (site : Site) (D : Word) (m : ℕ) (mask : X → ℝ)
+    (j : H ≃ₗ[ℝ] SymmetricSquare X) (site : Site) («D» : Word) (m : ℕ) (mask : X → ℝ)
     (P C Hratio τ : ℝ) (hc : 0 ≤ C) (hH : 1 ≤ Hratio) (ht : 0 ≤ τ)
     (cut incoming : ForcingSeedRate) (template : MixedStageRates) :
     let U : MixedPhysicalWeight (ℕ ⊕ ℕ) n M := ⟨R.weightField G wave,sampledPrimaryLabel⟩
-    let e := site.chart D.source
-    let tab := WeightCarrierTable.integer U.weight U.label (site.phase D.source) (site.wavelength D.source)
-    let ell : {t : ℝ // 0 < t} := ⟨Real.sqrt (site.amplitude^D.exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
+    let e := site.chart «D».source
+    let tab := WeightCarrierTable.integer U.weight U.label (site.phase «D».source) (site.wavelength «D».source)
+    let ell : {t : ℝ // 0 < t} := ⟨Real.sqrt (site.amplitude^«D».exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
     let rate := foldedPhysicalSeedRate j m 1 cut incoming incoming incoming 0
-    let out := D.withFoldedSeed D.forcing rate site.amplitude site.δ τ 0
+    let out := «D».withFoldedSeed «D».forcing rate site.amplitude site.δ τ 0
     let prices := rate.stageRates template τ
-    ∀ placements : GaussianPrimaryPlacements R G wave e tab D.domain,
+    ∀ placements : GaussianPrimaryPlacements R G wave e tab «D».domain,
     (∀ i, (ell:ℝ)/(placements.width i) ≤ Hratio) →
-    IsOpen D.domain → D.samples ⊆ D.domain → D.domain ⊆ e.target →
-    (∀ i k, k ≤ m → ∀ x ∈ D.samples, let y := GaussianPrimary.offset (placements.center i) (placements.width i) x
+    IsOpen «D».domain → «D».samples ⊆ «D».domain → «D».domain ⊆ e.target →
+    (∀ i k, k ≤ m → ∀ x ∈ «D».samples, let y := GaussianPrimary.offset (placements.center i) (placements.width i) x
       ‖iteratedFDeriv ℝ k (fun t ↦ (placements.slow i t).1) y‖ ≤ C ∧
       ‖iteratedFDeriv ℝ k (fun t ↦ (placements.slow i t).2) y‖ ≤ C) →
-    ForcingJet m ell D.domain D.samples mask P → (∀ y ∈ D.domain, y ∉ D.outerBody → mask y = 0) →
+    ForcingJet m ell «D».domain «D».samples mask P → (∀ y ∈ «D».domain, y ∉ «D».outerBody → mask y = 0) →
     cut.Pays site.amplitude site.δ τ 0 P → incoming.Pays site.amplitude site.δ τ 0 (Real.sqrt N*(Hratio^m*C)) →
       Nonempty (MixedWordNativeSource j out site U U U 0 m mask) ∧ 0 < out.seed ∧
         out.seed ≤ (prices.seed:ℝ)*site.amplitude^(-prices.seedLoss)*site.δ^(-3*(0:ℝ)/2) := by
   intro U e tab ell rate out prices data ratios openD sample inside price cutoff outside held paid
   let charge := fun i ↦ Real.sqrt (R.weight i)*((max 1 ((ell:ℝ)/(data.width i)))^m*C)
   let fees := Option.elim' 0 charge
-  have reg := nativeChart_mem_maximalAtlas (site.atlas.smoothChart D.source) (site.center D.source) site.scale
-  have rows := data.full_table reg inside m ell D.samples openD sample C hc price
+  have reg := nativeChart_mem_maximalAtlas (site.atlas.smoothChart «D».source) (site.center «D».source) site.scale
+  have rows := data.full_table reg inside m ell «D».samples openD sample C hc price
   have nonneg : 0 ≤ ∑ i,fees i := Finset.sum_nonneg (fun i _ ↦ by
     cases i with
     | none => exact le_rfl
     | some i =>
       exact mul_nonneg (Real.sqrt_nonneg _) (mul_nonneg (pow_nonneg (zero_le_one.trans (le_max_left _ _)) _) hc))
-  exact sampled_second_word_from_seed_rates j site U D m mask P cut incoming τ ht template fees
+  exact sampled_second_word_from_seed_rates j site U «D» m mask P cut incoming τ ht template fees
     cutoff outside rows held (paid.down nonneg (data.full_table_mass m ell C Hratio hc hH ratios))
 
 end Seed
@@ -665,7 +679,7 @@ theorem exists_fixed_haar_primary_rule
     ∀ p ∈ Op, ∀ b ∈ W, ∀ a : ℝ, 0 < a → a ≤ cap →
     (∀ i, MapsTo (fun v : B ↦ (p,b+a • v)) K₀ (guards i)) ∧
     ∀ K : Set B, MeasurableSet K → K ⊆ K₀ →
-    ∀ (density : B → ℝ≥0∞) (D : ℝ≥0), (density ≤ᵐ[haar.restrict K] fun _ ↦ (D:ℝ≥0∞)) →
+    ∀ (density : B → ENNReal) («D» : ℝ≥0), (density ≤ᵐ[haar.restrict K] fun _ ↦ («D»:ENNReal)) →
     ∀ source : Θ → B, Measurable source → μ.map source = (haar.restrict K).withDensity density →
     ∃ ε > 0, ε ≤ 1 ∧ ∃ R : PositiveMomentRule μ φ N, (∀ i, R.node i ∈ U i) ∧
       (∀ j i, SpectralSeparated (test i (p,b+a • source (R.node j))) ε) ∧
@@ -679,19 +693,19 @@ theorem exists_fixed_haar_primary_rule
   intro p hp b hb a ha hcap
   obtain ⟨inside,read⟩ := serve p hp b hb a ha hcap
   refine ⟨inside,?_⟩
-  intro K measurable sub density D dom source ms pushed
+  intro K measurable sub density «D» dom source ms pushed
   let Ψ := fun i (v : B) ↦ test i (p,b+a • v)
   let factor := fun i ↦ 4*(2*(numerators i:ℝ)+3)
-  let cost := fun i ↦ (D:ℝ)*(C i/a)*factor i
+  let cost := fun i ↦ («D»:ℝ)*(C i/a)*factor i
   have hfactor (i) : 0 ≤ factor i := by dsimp only [factor]; positivity
   have hC (i) := div_nonneg (price i).le ha.le
-  have hcost (i) := mul_nonneg (mul_nonneg D.coe_nonneg (hC i)) (hfactor i)
+  have hcost (i) := mul_nonneg (mul_nonneg «D».coe_nonneg (hC i)) (hfactor i)
   have bounded (ε : ℝ) (he : 0 ≤ ε) (he1 : ε ≤ 1) (i : I) :
       μ (spectralFailure (Ψ i ∘ source) ε) ≤ ENNReal.ofReal (cost i*ε) := by
-    have data := (read K measurable sub density D dom i).2.2 ε he he1
-    have bill : (D:ℝ≥0∞)*ENNReal.ofReal (C i/a)*ENNReal.ofReal (factor i*ε) = ENNReal.ofReal (cost i*ε) := by
-      rw [show cost i*ε = ((D:ℝ)*(C i/a))*(factor i*ε) by dsimp [cost]; ring,
-        ENNReal.ofReal_mul (mul_nonneg D.coe_nonneg (hC i)),ENNReal.ofReal_mul D.coe_nonneg,ENNReal.ofReal_coe_nnreal]
+    have data := (read K measurable sub density «D» dom i).2.2 ε he he1
+    have bill : («D»:ENNReal)*ENNReal.ofReal (C i/a)*ENNReal.ofReal (factor i*ε) = ENNReal.ofReal (cost i*ε) := by
+      rw [show cost i*ε = ((«D»:ℝ)*(C i/a))*(factor i*ε) by dsimp [cost]; ring,
+        ENNReal.ofReal_mul (mul_nonneg «D».coe_nonneg (hC i)),ENNReal.ofReal_mul «D».coe_nonneg,ENNReal.ofReal_coe_nnreal]
     exact spectral_failure_bound_of_source_law μ _ source ms pushed (Ψ i) ε _ (data.trans_eq bill)
   obtain ⟨ε,he,he1,R,each,good⟩ := rules I (fun i ↦ Ψ i ∘ source) cost hcost bounded
   exact ⟨ε,he,he1,R,each,good,R.sqrt_weight_sum⟩
@@ -704,19 +718,19 @@ variable {Θ Γ V : Type*} [MetricSpace Θ] [CompactSpace Θ] [MeasurableSpace �
   {μ : Measure Θ} [IsProbabilityMeasure μ] {φ : Θ → V} {N m q : ℕ}
   {Cut H F' : Type*} [Fintype Cut] [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
   [NormedAddCommGroup F'] [NormedSpace ℝ F'] [T2Space M]
-local notation "Word" => MixedIntegerWord (ℕ ⊕ ℕ) ι H F' n q
+local notation "Word" => MixedIntegerWord (ℕ ⊕ ℕ) «ι» H F' n q
 local notation "Row" => (ℕ ⊕ ℕ) →₀ ℤ
-variable (R : PositiveMomentRule μ φ N) (A : GlobalPrimaryObservations Γ ι Θ n M m) (p : Γ)
-  (wave : Fin N → ℝ) (base : Site) (phase : (ℕ ⊕ ℕ) → M → ℝ) (λ₀ : (ℕ ⊕ ℕ) → ℝ)
-  (origin : Cut → ι) (Ω : Cut → Set X) (π : SmoothPartitionOfUnity Cut IM M univ)
-  (j : H ≃ₗ[ℝ] SymmetricSquare X) (geometric : Cut → Row → Word)
-local notation "Σₚ" => base.withMaterialPhases phase λ₀
+variable (R : PositiveMomentRule μ φ N) (A : GlobalPrimaryObservations Γ «ι» Θ n M m) (p : Γ)
+  (wave : Fin N → ℝ) (base : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (phase : (ℕ ⊕ ℕ) → M → ℝ) («λ₀» : (ℕ ⊕ ℕ) → ℝ)
+  (origin : Cut → «ι») (Ω : Cut → Set (E n)) («π» : SmoothPartitionOfUnity Cut 𝓘(ℝ,E n) M univ)
+  (j : H ≃ₗ[ℝ] SymmetricSquare (E n)) (geometric : Cut → ((ℕ ⊕ ℕ) →₀ ℤ) → MixedIntegerWord (ℕ ⊕ ℕ) «ι» H F' n q)
+local notation "Σₚ" => base.withMaterialPhases phase «λ₀»
 local notation "Uₚ" => (⟨R.weightField (A.primary p) wave,sampledPrimaryLabel⟩ : MixedPhysicalWeight (ℕ ⊕ ℕ) n M)
-local notation "Λₚ" => ((Finset.univ : Finset (Fin N)).image (fun i ↦ Sum.inl (β:=ℕ) i.val))
+local notation "Λₚ" => ((Finset.univ : Finset (Fin N)).image (fun i : Fin N ↦ Sum.inl (β:=ℕ) i.val))
 local notation "Sₚ" => (fun c ↦ selectedReturnWordSet Λₚ 2 (Ω c) ((Σₚ).forcing Uₚ Uₚ Uₚ 0 (origin c)))
 local notation "wₚ" => mixedGridWord Σₚ Sₚ origin geometric
 local notation "Zₚ" => (fun (a : Fin (Fintype.card (MixedGridEntries Sₚ))) ↦ (wₚ a).withFoldedSource j Σₚ Uₚ Uₚ Uₚ 0
-    (fun y ↦ π (mixedGridCell Sₚ a) (((Σₚ).chart (wₚ a).source).symm y)))
+    (fun y ↦ «π» (mixedGridCell Sₚ a) (((Σₚ).chart (wₚ a).source).symm y)))
 
 /-- The native grid principal cancels the whole signed second forcing
 apart from the finite Hermitian diagonal. Subtract the corresponding
@@ -724,28 +738,28 @@ integral over the original material law. At every spatial order the
 remaining row is paid by the affine accuracy of that very moment map. -/
 theorem PositiveMomentRule.grid_sample_jet
     (charts : A.chart = (Σₚ).chart)
-    (covered : ∀ c x, π c x ≠ 0 → x ∈ ((Σₚ).chart (origin c)).source ∧ (Σₚ).chart (origin c) x ∈ Ω c)
+    (covered : ∀ c x, «π» c x ≠ 0 → x ∈ ((Σₚ).chart (origin c)).source ∧ (Σₚ).chart (origin c) x ∈ Ω c)
     (domains : ∀ c l, l ∈ Sₚ c → Ω c ⊆ (geometric c l).domain)
-    (d : ℕ) (C K : ℝ) (value : ι → X → ℝ) (error : ι → X → ℕ → ℝ)
-    (hi : Integrable φ μ) (b : ι) (z : X) (hz : z ∈ A.window b) (k : ℕ) (hk : k ≤ m)
+    (d : ℕ) (C K : ℝ) (value : «ι» → X → ℝ) (error : «ι» → X → ℕ → ℝ)
+    (hi : Integrable φ μ) (b : «ι») (z : X) (hz : z ∈ A.window b) (k : ℕ) (hk : k ≤ m)
     (η : ℝ) (hη : 0 ≤ η) (L : V →L[ℝ] (X [×k]→L[ℝ] (ChartForm X))) (c : X [×k]→L[ℝ] (ChartForm X))
     (approximation : ∀ θ, ‖(A.family.atInput p b).jet k z θ-(c+L (φ θ))‖ ≤ η) (u v : X) :
-    let D := mixedComponentData Zₚ j (Σₚ).chart d m (Σₚ).slope (Σₚ).amplitude C K ((Σₚ).transition m) (Σₚ).δ value error
+    let «D» := mixedComponentData Zₚ j (Σₚ).chart d m (Σₚ).slope (Σₚ).amplitude C K ((Σₚ).transition m) (Σₚ).δ value error
     let test := mixedChartSelection (Σₚ).demand Uₚ Uₚ Uₚ (Σₚ).phase (Σₚ).wavelength 0
     Nonempty (QuarticComponentJet (fun y ↦ test.observed b ((Σₚ).chart b) y u v-
-      (∑ a, (D.carrier b a y*D.principal b a u v y).re)-continuumForcing A μ p (Σₚ).demand b u v y)
+      (∑ a, («D».carrier b a y*«D».principal b a u v y).re)-continuumForcing A μ p (Σₚ).demand b u v y)
       z k (Σₚ).δ (((Σₚ).δ^k*(2*η))*(‖u‖*‖v‖))) := by
-  intro D test
+  intro «D» test
   let e := (Σₚ).chart b
   let carrier := WeightCarrierTable.integer (R.weightField (A.primary p) wave) sampledPrimaryLabel ((Σₚ).phase b) ((Σₚ).wavelength b)
   let finiteError := fun y ↦ R.diagonal A p b y u v-A.continuum μ p b y u v
-  let residual := fun y ↦ test.observed b e y u v-(∑ a, (D.carrier b a y*D.principal b a u v y).re)-
+  let residual := fun y ↦ test.observed b e y u v-(∑ a, («D».carrier b a y*«D».principal b a u v y).re)-
     continuumForcing A μ p (Σₚ).demand b u v y
   have eq : EqOn residual (-finiteError) e.target := by
     intro y hy
     have full := sampled_grid_principal_identity (fixedLabelCells N) R.indexMass id ((A.primary p).select R.node) wave
-      base phase λ₀ origin Ω π j geometric covered domains d m C K value error b y u v hy
-    change (∑ a, (D.carrier b a y*D.principal b a u v y).re) =
+      base phase «λ₀» origin Ω «π» j geometric covered domains d m C K value error b y u v hy
+    change (∑ a, («D».carrier b a y*«D».principal b a u v y).re) =
       (∑ i, ((fixedLabelCells N).positions R.indexMass id ((A.primary p).select R.node)).chartMean e i y u v)-
       selfFourierGram carrier e y u v at full
     rw [R.indexed_positions] at full
