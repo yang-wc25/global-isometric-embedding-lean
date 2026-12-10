@@ -101,8 +101,8 @@ def inventoryNormalSplit (x : M) :
         f height₀ s hf (inventoryHeight_smooth «D» hh) inj x
     exact (congrArg (fun U : Submodule ℝ Graph => S v ∈ U) space).mpr
       (graphSplitReader_mem (slope x) (polar x) v)
-  let restricted := S.toLinearMap.codRestrict (targetNormal x) mem
-  let A := restricted.isometryOfInner (fun v w => S.inner_map_map v w)
+  let A : WithLp 2 (Paid × sourceNormal x) →ₗᵢ[ℝ] (targetNormal x) :=
+    ⟨S.toLinearMap.codRestrict (targetNormal x) mem,fun v => S.norm_map v⟩
   have graphInj := injective_mfderiv_referenceGraph (hf.mdifferentiableAt (by simp))
     ((inventoryHeight_smooth «D» hh).mdifferentiableAt (by simp)) (inj x) s
   have source := actual_normal_dimension (n := n) f x (inj x)
@@ -190,7 +190,7 @@ theorem inventory_pulse_columns {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M
     (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb) (fields : ReferencePulseFields (f := f) weight weak) :
     let data := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
     let member : ∀ i x,data.weight i x≠0 → weak i x∈sourceNormal x := fun i x _ => fields.2.2.2.1 i x
-    let cols := actualGraphColumns data f f height₀ s inj (same_horizontal_door f) weak member
+    let cols := actualGraphColumns data f f height₀ s inj (same_horizontal_door (n := n) f) weak member
     cols.Valid (n := n) data P₀ ∧
       (∀ i x, Fin.lastCases cols.spare cols.measured i x =
         ((inventoryNormalSplit «D» f height s hf hh inj x
@@ -199,7 +199,7 @@ theorem inventory_pulse_columns {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M
         (WithLp.toLp 2 (0,activeWeak data f weak member j x)) : targetNormal x) : Graph) := by
   intro data member cols
   refine ⟨actualGraphColumns_valid data f f height₀ s hf (inventoryHeight_smooth «D» hh) inj
-    (same_horizontal_door f) weak member (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1,?_,?_⟩
+    (same_horizontal_door (n := n) f) weak member (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1,?_,?_⟩
   · intro i x
     rw [inventoryNormalSplit_read,map_zero,add_zero,graphVerticalReader_basis]
     induction i using Fin.lastCases <;> simp [cols, actualGraphColumns]
@@ -225,7 +225,7 @@ theorem exists_inventory_inner_program (raw : «D».Inputs → M → ℝ)
       ∀ (Nmin : Fin 2 → ℕ) (z : NativeInteger n pos Nmin) (m : MasterChoices n) (ε strength : ℝ),
         let data := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
         let member : ∀ i x,data.weight i x≠0 → weak i x∈sourceNormal x := fun i x _ => fields.2.2.2.1 i x
-        let cols := actualGraphColumns data f f height₀ s inj (same_horizontal_door f) weak member
+        let cols := actualGraphColumns data f f height₀ s inj (same_horizontal_door (n := n) f) weak member
         cols.Valid (n := n) data P₀ ∧
         (∀ i x,Fin.lastCases cols.spare cols.measured i x=
           ((inventoryNormalSplit «D» f height s hf hh inj x
