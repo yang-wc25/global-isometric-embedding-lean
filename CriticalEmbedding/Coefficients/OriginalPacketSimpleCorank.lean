@@ -70,12 +70,12 @@ theorem on_pivot_graph (Z : Blocks) (hp : Z∈OpenPivot) :
   let A := Matrix.of Z.1.1
   let B := Matrix.of Z.1.2.1
   let C := Matrix.of Z.1.2.2
-  let D := Matrix.of Z.2
+  let «D» := Matrix.of Z.2
   have hu : IsUnit A.det := isUnit_iff_ne_zero.mpr hp
   apply Prod.ext
   · change (-C*A⁻¹)*A+C=0
     rw [Matrix.mul_assoc,Matrix.nonsing_inv_mul _ hu,Matrix.mul_one,neg_add_cancel]
-  · change (-C*A⁻¹)*B+D=D-C*(A⁻¹*B)
+  · change (-C*A⁻¹)*B+«D»=«D»-C*(A⁻¹*B)
     rw [Matrix.mul_assoc,Matrix.neg_mul]
     abel
 
@@ -362,25 +362,25 @@ local notation "FC" => Fin (2*n-1) → ℝ
 local notation "Ang" => Fin (n/20) → ℝ
 local notation "Ref" => ReferenceAmbient n
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
-  Fintype.ofFinite _
-local instance : CompactSpace Real.Angle := by
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+private local instance originalPacketSimpleCorankCompactAngle : CompactSpace Real.Angle := by
   letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
-variable (D : NativeInventory IM M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ)
-  (z : NativeInteger n pos Nmin) (seed : UnitReferenceSeed (E := Model) f)
+variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ)
+  (z : NativeInteger n pos Nmin) (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  (lo hi : ℝ) (metric : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
-  (b : Basis (Fin n) ℝ Model) {p : ℕ} (coord : (Fin p → ℝ) ≃L[ℝ] Par)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+  (lo hi : ℝ) (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n) (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+  (b : Basis (Fin n) ℝ (CriticalEmbedding.E n)) {p : ℕ} (coord : (Fin p → ℝ) ≃L[ℝ] Par)
 
-local notation "Bop" => originalSlowCompression seed D raw z m ρ sf θ d ds lo hi ε δ C code
-local notation "sol" => terminalSolvedScalars D raw z m ρ θ ds ε
-local notation "liftMark" x v pulse => ((x,(fun j : Fin (n/20) => ((v j : ℝ) : Real.Angle)),pulse) : PaidMark n M lo hi)
+local notation "Bop" => originalSlowCompression seed «D» raw z m ρ sf θ d ds lo hi ε δ C code
+local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
+local notation "liftMark" x:max v:max pulse:max => ((x,(fun j : Fin (n/20) => ((v j : ℝ) : Real.Angle)),pulse) : PaidMark n M lo hi)
 local notation "Frames" => Fin (2*n-1) → Host → StressCoordinateModel n
 
 /-- The left covector and its Riesz representative have exactly the same
@@ -396,7 +396,7 @@ theorem packetLeftRiesz {V Y : Type*} [AddCommGroup V] [Module ℝ V]
 
 def angularPacketMatrix (x : M) (pulse : Icc lo hi) (a : Fin p → ℝ) (fr : Frames)
     (basis : Basis (Fin (n-1)) ℝ (Nrm x)) (v : Ang) : RectBlock (n-1) (2*n-1) :=
-  projectedPacketMatrix D raw z seed sf ds b coord x x fr basis (a,(extChartAt IM x x,v,pulse.val))
+  projectedPacketMatrix «D» raw z seed sf ds b coord x x fr basis (a,(extChartAt IM x x,v,pulse.val))
 
 /-- A single angular chart about a genuine defect-one mark. Its left line
 is the annihilator of the actual original compression. On this chart the
@@ -404,15 +404,15 @@ simple-mark derivative is injective precisely when the reduced Schur
 row has injective angular derivative. At a zero this gives the same
 normalized projective test, without retaining an extra free left vector. -/
 theorem originalPacket_simple_left_chart (x : M) (pulse : Icc lo hi) (a : Fin p → ℝ) (v₀ : Ang)
-    (κ : ℝ) (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (κ : ℝ) (frames : NativeOptionalFramesOn «D» raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
     (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
-    (hs : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ sol)
+    (hs : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ sol)
     (href : ContMDiff IM 𝓘(ℝ,Ref) ∞ f) (inj : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Ref) f y))
     (one : finrank ℝ (Nrm x ⧸ (Bop (coord a) (liftMark x v₀ pulse)).range)=1) :
     ∃ (r k : ℕ) (basis : Basis (Fin (n-1)) ℝ (Nrm x)) (fr : Frames)
       (rows : (Fin r⊕Fin 1) ≃ Fin (n-1)) (cols : (Fin r⊕Fin k) ≃ Fin (2*n-1))
       (U : Set Ang), r+1=n-1 ∧ k=n+1 ∧ IsOpen U ∧ v₀∈U ∧
-      let data := fun v => simplePacketBlocks rows cols (Matrix.of (angularPacketMatrix D raw z seed sf ds lo hi b coord x pulse a fr basis v))
+      let data := fun v => simplePacketBlocks rows cols (Matrix.of (angularPacketMatrix «D» raw z seed sf ds lo hi b coord x pulse a fr basis v))
       let left := fun v => SimpleLeft.pivotLeft (data v)
       let schur := rectangularNormal ∘ data
       ContDiffOn ℝ ∞ left U ∧ ContDiffOn ℝ ∞ schur U ∧ schur v₀=0 ∧
@@ -430,16 +430,16 @@ theorem originalPacket_simple_left_chart (x : M) (pulse : Icc lo hi) (a : Fin p 
     (by simp [CriticalEmbedding.E]) x (inj x)
   let basis := Module.finBasisOfFinrankEq ℝ (Nrm x) dim
   let b₀ := Pi.basisFun ℝ (Fin (2*n-1))
-  let A := angularPacketMatrix D raw z seed sf ds lo hi b coord x pulse a fr basis
+  let A := angularPacketMatrix «D» raw z seed sf ds lo hi b coord x pulse a fr basis
   let T (v : Ang) := Bop (coord a) (liftMark x v pulse)
   have frAt (v : Ang) (hv : foot v∈O) :
-      ∃ E : FC ≃ₗ[ℝ] (nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code ε (liftMark x v pulse)).ker,
+      ∃ E : FC ≃ₗ[ℝ] (nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε (liftMark x v pulse)).ker,
         LinearMap.toMatrix b₀ basis ((T v).comp E.toLinearMap)=Matrix.of (A v) := by
-    obtain ⟨E,hE⟩ := originalFrameKernelEquiv D raw z m ρ θ d ds ε δ C code lo hi b x x hx v pulse fr hf hs
+    obtain ⟨E,hE⟩ := originalFrameKernelEquiv «D» raw z m ρ θ d ds ε δ C code lo hi b x x hx v pulse fr hf hs
       (ker (foot v) hv).1 (ker (foot v) hv).2
     refine ⟨E,?_⟩
     ext i j
-    have hit := projectedPacketMatrix_entry D raw z seed m ρ sf θ d ds ε δ C code lo hi b coord
+    have hit := projectedPacketMatrix_entry «D» raw z seed m ρ sf θ d ds ε δ C code lo hi b coord
       x x x hx v pulse fr basis hf E hE a i j
     rw [(Nrm x).orthogonalProjectionOnto_mem_subspace_eq_self] at hit
     exact hit.symm
@@ -447,7 +447,7 @@ theorem originalPacket_simple_left_chart (x : M) (pulse : Icc lo hi) (a : Fin p 
   obtain ⟨E₀,mat₀⟩ := frAt v₀ here
   have sz : A₀.rank=finrank ℝ (T v₀).range := by
     rw [show A₀=LinearMap.toMatrix b₀ basis ((T v₀).comp E₀.toLinearMap) from mat₀.symm,
-      Matrix.rank_eq_finrank_range_toLin _ b₀ basis,Matrix.toLin_toMatrix,LinearMap.range_comp_of_range_eq_top _ E₀.range]
+      Matrix.rank_eq_finrank_range_toLin _ basis b₀,Matrix.toLin_toMatrix,LinearMap.range_comp_of_range_eq_top _ E₀.range]
   have bill := (T v₀).range.finrank_quotient_add_finrank
   rw [one,dim] at bill
   have border : A₀.rank+1=n-1 := by omega
@@ -459,7 +459,7 @@ theorem originalPacket_simple_left_chart (x : M) (pulse : Icc lo hi) (a : Fin p 
   have footSm : ContDiff ℝ ∞ foot := contDiff_const.prodMk (contDiff_id.prodMk contDiff_const)
   have openO : IsOpen (foot ⁻¹' O) := ho.preimage footSm.continuous
   have aSm : ContDiffOn ℝ ∞ A (foot ⁻¹' O) :=
-    (projectedPacketMatrix_smooth D raw z seed sf ds b coord x x fr basis O sub rowsSm href inj).comp
+    (projectedPacketMatrix_smooth «D» raw z seed sf ds b coord x x fr basis O sub rowsSm href inj).comp
       (contDiff_const.prodMk footSm).contDiffOn (fun _ h => ⟨mem_univ _,h⟩)
   let split : RectBlock (n-1) (2*n-1) →L[ℝ] RectangularData r 1 k :=
     (regroupRectangular r 1 k).comp (ContinuousLinearMap.pi fun i => ContinuousLinearMap.pi fun j =>
