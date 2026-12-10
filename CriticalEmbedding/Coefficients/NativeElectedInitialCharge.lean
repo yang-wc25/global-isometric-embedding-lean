@@ -308,7 +308,15 @@ theorem elected_funded_atlas_receipt
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
     (J : ℕ) (U : «ι» → Set Model) (opened : ∀ a,IsOpen (U a)) (inside : ∀ a,tsupport (atlas.cutoff a)⊆U a)
     (chart : ∀ a,U a⊆(atlas.chart a).target) :
-    ∃ bound>0,CostBound bound ∧ ∃ K₀>0,∀ held≥(1:ℝ),∀ hist : «ι» → HistoryPrices,∃ KC>0,
+    ∃ bound>0,(∀ (o : Fin «D».beforePulse → ℝ) (up rt strength : ℝ) (t : M → Pulse) (pulse : M → Point)
+    (pull : Model → M) (L : ∀ x : M, WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target),
+    let T := terminalFourierChartData (Table t) pull
+    let H := terminalDebitChartData (Debit o up rt strength) pull
+    let plan := nativeInvoicePlan (N := criticalDim n) «D» z m raw pull ε pieces H
+    let axes := fun a y => fundedTerminalNamedAxis (L (pull y)) a
+    let size := fun a y => fundedHistoryStrength «D» σ strength (fun x => (pulse x).val) a (pull y)
+    let packet₀ := fundedCarriedMainPacket T H (fun y => L (pull y)) id
+    ∀ (j : plan.Entry) y,|plan.slowCharge (packet₀.amplitude (receivingScale H axes size)) j y|≤ bound) ∧ ∃ K₀>0,∀ held≥(1:ℝ),∀ hist : «ι» → HistoryPrices,∃ KC>0,
       ∀ a,AtReceipt a J (U a) (fun _ => bound) (hist a) K₀ KC held := by
   obtain ⟨bound,positive,all⟩ := elected_initial_copy_charge
     (B := B) (spray := spray) (q := q) (seed := seed) (weight := weight) (weak := weak) (fields := fields)
