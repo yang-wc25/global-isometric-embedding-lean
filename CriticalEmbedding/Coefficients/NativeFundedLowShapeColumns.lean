@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeFundedRecipeShapeInputs
 import CriticalEmbedding.Coefficients.NativeFundedShapeJetWindow
 import CriticalEmbedding.Endpoint.CompleteFramePrices
 
@@ -20,6 +21,99 @@ open scoped ContDiff BigOperators Topology InnerProductSpace
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
+
+open CriticalEmbedding.Reference CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+  Installation.TerminalMetricBudget.InstalledPacket
+
+section FourPart
+
+variable {n m q : ℕ} {Reg Ord Res Ax Mode Site Donor Copy S : Type*}
+  [Fintype Reg] [Fintype Donor] [Fintype Copy]
+  [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+  {Fib : Eu n → Type*} [∀ x, NormedAddCommGroup (Fib x)] [∀ x, InnerProductSpace ℝ (Fib x)]
+  [∀ x, CompleteSpace (Fib x)]
+
+local notation "X" => Eu n
+local notation "Y" => Eu (criticalDim n)
+
+/-- Buy the size of the old-frame gain first. After the history is
+fixed, choose both permissible late errors. The window then uses its
+own acceleration, firsts, receiving axes, old position and material
+frame. A constant from centering the genuine terminal position has no
+effect on either part of the measured first jet. -/
+theorem exists_funded_realized_jet_room
+    (J : ℕ) (hJ : 1≤J) (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (T : TerminalFourierData Reg Res Mode X Fib)
+    (base : SlowDebit.FourPartData Ord Res Ax Mode Site X)
+    (init : MainPacket.Event (Label base) (criticalDim n) → ℝ) (K Ω : Set X)
+    (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K⊆Ω)
+    (hp : ∀ i,ContDiffOn ℝ ∞ (materialPhase T base i) Ω)
+    (he : ∀ i,ContDiffOn ℝ ∞ (materialEventPhase T base i) Ω) (hi : ∀ i,0≤init i)
+    (radius : ℝ) (hr : 0<radius) :
+    ∃ Cmin≥(1:ℝ), ∀ C≥Cmin, ∀ hist : ShapePrices, ∃ η>(0:ℝ), ∃ δ>(0:ℝ),
+    ∀ (wt : Ord→X→ℝ) (amp energy : X→ℝ) (ro : Ord→ℝ) (rp rt : ℝ),
+    let data := {base with ordinaryWeight:=wt,pulseAmplitude:=amp,pulseEnergy:=energy,
+      ordinaryRatio:=ro,pulseRatio:=rp,terminalRatio:=rt}
+    ∀ (a b : Res → (x : X) → Fin 2 → Fib x), T.PreservesEnergy a b →
+    let Tact := {T with cosAccel:=a,sinAccel:=b}
+    ∀ (start : Window Reg (Label data) Donor Copy n (criticalDim n) (criticalDim n))
+      (L : ∀ x,WithLp 2 (Eu (m+1) × Fib x) →ₗᵢ[ℝ] Y) (recv : Ax→Fin (m+1))
+      (pay : Donor→Fin m) (phase strength : Fin (m+1)→X→ℝ) (old : X→Y) (V obs : Set X),
+    let w := workingShapeWindow (withNativeTangentLift
+      (carriedTerminalWindow Tact data L recv pay phase strength old start)) V obs
+    ∀ (frame : OldFrame n (criticalDim n) q) (A : ℝ),
+      w.C=C → w.μ=A*rt → w.μ≤η → w.eOld+w.t+w.μ≤δ →
+      ShapeInputs J K Ω init hist w frame →
+    ∀ (F : X→Y) (offset : Y), EqOn F (fun x => (w.old+w.Z) x-offset) V →
+      let oldShape := physicalMaterialShapeRow j w.μ F (terminalCarrierFrame w frame)
+        (terminalHeldStrength frame w.C)
+      let model := terminalModelShape j w frame
+      ∀ y∈obs, DifferentiableAt ℝ oldShape y ∧ DifferentiableAt ℝ model y ∧
+        dist (physicalShapeJetAt oldShape y) (physicalShapeJetAt model y) < radius/2 ∧
+        ∀ target : (S →L[ℝ] Eu q) × (X →L[ℝ] (S →L[ℝ] Eu q)),
+          dist (physicalShapeJetAt model y) target ≤ radius/4 →
+          dist (physicalShapeJetAt oldShape y) target < 3*radius/4 := by
+  obtain ⟨K₀,hK₀,fit⟩ := exists_fourPart_terminalPhysicalShape_budget
+    (κ:=Donor) (G:=Copy) (q:=q) J hJ j T base init K Ω hK hΩ hKΩ hp he hi
+  let gain := ‖terminalTensorStressRead (q:=q) j‖
+  obtain ⟨c,hc,guard⟩ := exists_terminalShape_guard_prices (ρ:=radius/2) (gain:=gain)
+    (K₀:=K₀) (half_pos hr) (norm_nonneg _) hK₀.le
+  refine ⟨c,hc,?_⟩
+  intro C hC hist
+  obtain ⟨η,hη,k,hk,run⟩ := fit C (hc.trans hC) hist
+  obtain ⟨δ,hδ,late⟩ := guard C hC k hk.le
+  refine ⟨η,hη,δ,hδ,?_⟩
+  intro wt amp energy ro rp rt data a b keep Tact start L recv pay phase strength old V obs w
+    frame A sameC sameμ small wlate inputs F offset centered oldShape model y hy
+  let axis := fun i x => terminalNamedAxis (L x) (recv i)
+  have evaluated := run wt amp energy ro rp rt w frame A a b (fun x => terminalWeakReader (L x))
+    axis (fun i => strength (recv i)) (fun i => phase (recv i)) keep rfl rfl rfl sameC sameμ
+    small (fun x _ i => terminalNamedAxis_norm (L (w.point x)) (recv i.val)) inputs
+  obtain ⟨realDiff,modelDiff,paid⟩ := evaluated.2.1 y hy
+  have eqjet : EqOn (physicalShapeJetAt oldShape)
+      (physicalShapeJetAt (terminalPhysicalShape j w frame)) V :=
+    ReachedShape.translated_material_shape_jet j w.μ F (w.old+w.Z) offset V
+      inputs.valid.openDomain centered (terminalCarrierFrame w frame) (terminalHeldStrength frame w.C)
+  have eqshape : EqOn oldShape (terminalPhysicalShape j w frame) V :=
+    fun z hz => congrArg Prod.fst (eqjet hz)
+  have hv : y∈V := inputs.valid.observed hy
+  have oldDiff : DifferentiableAt ℝ oldShape y :=
+    (realDiff.hasFDerivAt.congr_of_eventuallyEq
+      (eqshape.eventuallyEq_of_mem (inputs.valid.openDomain.mem_nhds hv))).differentiableAt
+  have nonneg : 0≤w.eOld+w.t+w.μ :=
+    add_nonneg (add_nonneg inputs.valid.oldError_nonneg inputs.valid.t_nonneg) inputs.valid.μ_pos.le
+  have guard₀ := late (w.eOld+w.t+w.μ) 0 nonneg wlate (by positivity)
+  have close : dist (physicalShapeJetAt oldShape y) (physicalShapeJetAt model y)<radius/2 := by
+    rw [eqjet hv]
+    exact paid.trans_lt (by simpa only [gain,add_zero] using guard₀)
+  refine ⟨oldDiff,modelDiff,close,?_⟩
+  intro target htarget
+  exact (dist_triangle (physicalShapeJetAt oldShape y) (physicalShapeJetAt model y) target).trans_lt
+    (by linarith only [close,htarget])
+
+end FourPart
+
+#print axioms exists_funded_realized_jet_room
 
 variable {n d p q : ℕ} {Reg Lab Donor Copy : Type*}
   [Fintype Lab] [Fintype Donor] [Fintype Copy]
@@ -153,7 +247,7 @@ theorem exists_funded_low_shape_columns (hist : ShapePrices) :
 
 section Material
 
-private theorem affine_pull_first {r : Scale} {O S : Set X} {B : ℝ} {P : X→Y}
+private theorem affine_pull_first {r : Installation.TerminalMetricBudget.Scale} {O S : Set X} {B : ℝ} {P : X→Y}
     (w : Win) (opened : IsOpen O) (sub : MapsTo w.point S O)
     (paid : JetBudget 1 r O (w.point '' S) P B) (ratio : w.t=(w.scale:ℝ)/(r:ℝ))
     {y : X} (hy : y∈S) :
@@ -175,7 +269,7 @@ private theorem affine_pull_first {r : Scale} {O S : Set X} {B : ℝ} {P : X→Y
     _ = w.t*((r:ℝ)*‖fderiv ℝ P (w.point y)‖) := by rw [ratio]; field_simp [r.property.ne']
     _ ≤ w.t*B := mul_le_mul_of_nonneg_left mat nonneg
 
-private theorem gain_material_price {r : Scale} {O S : Set X} (opened : IsOpen O) (inside : S⊆O)
+private theorem gain_material_price {r : Installation.TerminalMetricBudget.Scale} {O S : Set X} (opened : IsOpen O) (inside : S⊆O)
     {C B : ℝ} (large : 1≤C) {cut : X→ℝ} (paid : JetBudget 1 r O S cut B) :
     JetBudget 1 r O S (fun y => 1-cut y+cut y/C) (1+B) := by
   have one : JetBudget 1 r O S (fun _ : X => (1:ℝ)) 1 := by
@@ -204,7 +298,7 @@ theorem funded_recipe_old_columns (w : Win) (names : Fin q≃Fin m⊕(Unit⊕Res
     (seed : ∀ x,Q →ₗᵢ[ℝ] normalSpace (I:=𝓘(ℝ,X)) F x)
     (st : State M p) (carry : Carries (n:=n) F st) (loc : State X p)
     (e : OpenPartialHomeomorph M X) (U : Set X) (chart : st.InChart loc e U)
-    (r : Scale) (ratio : w.t=(w.scale:ℝ)/(r:ℝ)) (large : 1≤w.C)
+    (r : Installation.TerminalMetricBudget.Scale) (ratio : w.t=(w.scale:ℝ)/(r:ℝ)) (large : 1≤w.C)
     (ho : IsOpen U) (mapped : MapsTo w.point w.domain U)
     (op : IsOpen w.domain) (observed : w.observations⊆w.domain)
     (axes cut : ℝ) (cutNN : 0≤cut)
