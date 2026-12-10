@@ -404,9 +404,9 @@ abbrev materialKernelRiesz (j : S ≃ₗ[ℝ] SymmetricSquare V) (C : S →L[ℝ
 
 end KernelPencil
 
-private def materialTwoBasis (D : Type*) [NormedAddCommGroup D] [NormedSpace ℝ D]
-    [FiniteDimensional ℝ D] (dim : finrank ℝ D = 2) : Basis (Fin 2) ℝ D :=
-  finBasisOfFinrankEq ℝ D dim
+private def materialTwoBasis («D» : Type*) [NormedAddCommGroup «D»] [NormedSpace ℝ «D»]
+    [FiniteDimensional ℝ «D»] (dim : finrank ℝ «D» = 2) : Basis (Fin 2) ℝ «D» :=
+  finBasisOfFinrankEq ℝ «D» dim
 
 /-- On an angular host which detects all genuine quadratics, choose the
 second ordinary ray so that the *actual* pencil on the sum of the two
