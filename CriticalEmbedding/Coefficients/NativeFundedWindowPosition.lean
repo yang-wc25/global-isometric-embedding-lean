@@ -109,20 +109,19 @@ local notation "IM" => 𝓘(ℝ,Model)
 local notation "Amb" => ReferenceAmbient n
 variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
-  (m : MasterChoices n) (ε : ℝ) {f : M → ReferenceAmbient n}
-local notation "Nrm" => normalSpace (I := IM) f
+  (m : MasterChoices n) (ε : ℝ) {W : M → Type*}
+  [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
 local notation "Site" => RetainedSite n («D».beforePulse+1)
 
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 local notation "Axis" => Fin («D».beforePulse+1)
 local notation "Group" => DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))
-private local instance normalComplete (x : M) : CompleteSpace (Nrm x) := FiniteDimensional.complete ℝ _
 
 variable {«D» raw z m ε}
 variable (H : SlowDebit.FourPartData (Fin «D».beforePulse) (OldLabel n) (Fin («D».beforePulse+1)) (PublicMode n) (RetainedSite n («D».beforePulse+1)) M)
-  (T : TerminalFourierData (Register n) (OldLabel n) (PublicMode n) M (fun x => Nrm x))
+  (T : TerminalFourierData (Register n) (OldLabel n) (PublicMode n) M W)
   (rawSmooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
-  (L : ∀ x : M,WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target)
+  (L : ∀ x : M,WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × W x) →ₗᵢ[ℝ] Target)
   (phase strength : Axis → M → ℝ) (pieces : Group → Fin 2 → M → ℝ) (F : M → Target)
   (e : OpenPartialHomeomorph M Model)
 local notation "pay" => nativeFundedMaterials (N := criticalDim n) «D» H z m raw rawSmooth ε pieces T L phase strength
@@ -138,7 +137,8 @@ local notation "endMap" s:arg μ:arg C:arg => terminalInstalledMap T H Qlast Ala
 
 /-- The paid terminal program has the same main packet, copy partition,
 donor columns, covectors and old map as its literal native window.
-Smoothness of the new map is unnecessary for this pointwise transfer. -/
+This pointwise identity is uniform in the reference fibres. In particular
+it applies to the finite-dimensional normal spaces of the reference map. -/
 theorem funded_window_position
     (he : e∈IsManifold.maximalAtlas IM ∞ M) (U : Set Model) (opened : IsOpen U) (target : U⊆e.target)
     (hF : ContMDiff IM 𝓘(ℝ,Target) ∞ F) (inj : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Target) F x))
@@ -149,7 +149,7 @@ theorem funded_window_position
     let pull := (e.symm : Model → M)
     let registered : Local := withRegisteredNativeInvoice (N:=criticalDim n) «D» H z m raw ε pieces pull baseWindow payScale payWidth
     let bare : Local := positionBare (n := n) (N := criticalDim n) (m := «D».beforePulse)
-      (W := fun x : M => Nrm x) T H L id id phase strength F pull registered
+      (W := W) T H L id id phase strength F pull registered
     let w : Local := jetWithNativeTangentLift bare
     let Fnew := endMap s μ C₀
     w.old=nativePosition (F ∘ inv) w.center w.scale ∧
