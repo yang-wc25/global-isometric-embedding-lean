@@ -8,6 +8,9 @@ positive radii, at a single large multiplier for the whole slow slab. The
 path domain uses the original Fourier operator on the current held kernel.
 -/
 noncomputable section
+set_option maxHeartbeats 1600000
+set_option synthInstance.maxHeartbeats 100000
+set_option backward.isDefEq.respectTransparency false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -41,7 +44,7 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
-local notation "Angles" => Torus (n/20)
+local notation "Angles" => (Fin (n/20) → Real.Angle)
 local notation "Freq" => Frequency (n/20)
 local notation "Arr" => FourColumnFamily n Amb
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
@@ -160,7 +163,7 @@ theorem materialGood_open (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x
   have op : IsOpen S := by
     rw [isOpen_iff_mem_nhds]
     intro t ht
-    apply compact_mark_eventually t
+    apply compact_mark_eventually t (fun q : (Slo × State) × Angles => Surjective (test q))
     intro u
     exact (isOpen_surjective_finite_target.preimage ct).mem_nhds (ht u)
   have eq : {t : Slo × State | t.2∈Good t.1} = {t : Slo × State | allFourRankThree t.2.1} ∩ S := by
@@ -267,7 +270,8 @@ theorem materialPathDomain_open (rc : ∀ i,Continuous (R i))
   have openGood := materialGood_open b D raw z m ρ sf θ d ds ε δ C code g e.fourier href imm hf hflag hsite hinner hs paid
   rw [isOpen_iff_mem_nhds]
   intro p hp
-  apply compact_mark_eventually p
+  apply compact_mark_eventually p (fun q : Point =>
+    (∀ i,vec i q ≠ 0) ∧ (Ept (y q)).realize q.2 q.1.2 ∈ Good (y q))
   intro s
   have nz := (hp s).1
   have live : ∀ᶠ t : Point in 𝓝 (p,s), ∀ i,vec i t≠0 := by
@@ -287,7 +291,7 @@ including the case where the slow space is empty. -/
 theorem positiveRadii_floor (rc : ∀ i,Continuous (R i)) :
     ∃ r : ℝ,0<r ∧ ∀ i y,r<R i y := by
   have each (i : OldLine n) : ∀ᶠ s in 𝓝 (0:ℝ),∀ y : Slo,s<R i y := by
-    apply compact_mark_eventually (0:ℝ)
+    apply compact_mark_eventually (0:ℝ) (fun q : ℝ × Slo => q.1 < R i q.2)
     intro y
     exact (isOpen_lt continuous_fst ((rc i).comp continuous_snd)).mem_nhds (hR i y)
   have near := Filter.eventually_all.mpr each
