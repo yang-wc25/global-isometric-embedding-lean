@@ -99,7 +99,7 @@ theorem ResidualCoordinates.normal_disk {F : P → Y} {a : P} {O : Set P} (H : R
       ∀ u∈U,∀ v∈Metric.closedBall (0:Y) r,
         H.chart.symm (u,v)∈O ∧ F (H.chart.symm (u,v))=v := by
   have start : ((0 : (fderiv ℝ F a).toLinearMap.ker),(0 : Y))∈H.chart.target := H.at_center ▸ H.chart.map_source H.center
-  obtain ⟨U,V,hU,hV,uz,vz,box⟩ := mem_nhds_prod_iff'.mp (H.chart.open_target.mem_nhds start)
+  obtain ⟨U,V,hU,uz,hV,vz,box⟩ := mem_nhds_prod_iff'.mp (H.chart.open_target.mem_nhds start)
   obtain ⟨R,hR,Rt⟩ := Metric.mem_nhds_iff.mp (hV.mem_nhds vz)
   let r : ℝ := R/2
   have hr : 0<r := half_pos hR
