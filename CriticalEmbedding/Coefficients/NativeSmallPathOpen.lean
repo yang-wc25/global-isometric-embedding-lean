@@ -13,6 +13,9 @@ open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEm
 open GlobalEmbedding.Paper.SymmetricSquareNorms
 open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
 
+set_option maxHeartbeats 1600000
+set_option synthInstance.maxHeartbeats 100000
+
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
@@ -41,7 +44,7 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
-local notation "Angles" => Torus (n/20)
+local notation "Angles" => (Fin (n/20) → Real.Angle)
 local notation "Freq" => Frequency (n/20)
 local notation "Arr" => FourColumnFamily n Amb
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
@@ -116,7 +119,7 @@ local notation "Idx" => indexedOperator (n := n) (M := M) (pos := pos) (Nmin := 
 /-- Evaluation of a fixed probe polynomial against an original stress. -/
 theorem polynomial_read (p : Pol) (k : Marks) (Q : Old k.1) :
     (Nrm k.1).orthogonalProjectionOnto (angularPolynomialValue a p k.2.1 (originalProbes D.atlas k.1 Q))=
-      angularPolynomialValue a (fun j => compressPoly D k.1 (p j)) k.2.1 Q := by
+      angularPolynomialValue a (fun j => compressPoly D (f := f) k.1 (p j)) k.2.1 Q := by
   simp only [angularPolynomialValue,compressPoly,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,
     ContinuousLinearMap.comp_apply,map_sum,map_smul]
 
@@ -126,7 +129,7 @@ def totalRead (v : State) (k : Marks) : G →L[ℝ] Amb := Read v.1 k+angularPol
 theorem totalRead_on_original (v : State) (k : Marks) (Q : (Hold k).ker) :
     (Nrm k.1).orthogonalProjectionOnto (totalRead D raw z sf ds a v k (originalProbes D.atlas k.1 Q))=
       Idx k.1 k.2.2 (fun i => ((Nrm k.1).orthogonalProjectionOnto.comp (energyColumnOperator (v.1 i))).toLinearMap)
-      (fun j => compressPoly D k.1 (v.2 j)) k.2.1 Q := by
+      (fun j => compressPoly D (f := f) k.1 (v.2 j)) k.2.1 Q := by
   rw [totalRead,ContinuousLinearMap.add_apply,map_add,ambientRead_weak D raw z m ρ sf θ d ds ε δ C code f,
     polynomial_read D a,indexedOperator_apply] <;> rfl
 
@@ -160,7 +163,7 @@ theorem materialGood_open (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x
   have op : IsOpen S := by
     rw [isOpen_iff_mem_nhds]
     intro t ht
-    apply compact_mark_eventually t
+    apply compact_mark_eventually t (fun q : (Slo × State) × Angles => Surjective (test q))
     intro u
     exact (isOpen_surjective_finite_target.preimage ct).mem_nhds (ht u)
   have eq : {t : Slo × State | t.2∈Good t.1} = {t : Slo × State | allFourRankThree t.2.1} ∩ S := by
@@ -267,7 +270,8 @@ theorem materialPathDomain_open (rc : ∀ i,Continuous (R i))
   have openGood := materialGood_open b D raw z m ρ sf θ d ds ε δ C code g e.fourier href imm hf hflag hsite hinner hs paid
   rw [isOpen_iff_mem_nhds]
   intro p hp
-  apply compact_mark_eventually p
+  apply compact_mark_eventually p (fun q : Point =>
+    (∀ i,vec i q ≠ 0) ∧ (Ept (y q)).realize q.2 q.1.2 ∈ Good (y q))
   intro s
   have nz := (hp s).1
   have live : ∀ᶠ t : Point in 𝓝 (p,s), ∀ i,vec i t≠0 := by
@@ -287,7 +291,7 @@ including the case where the slow space is empty. -/
 theorem positiveRadii_floor (rc : ∀ i,Continuous (R i)) :
     ∃ r : ℝ,0<r ∧ ∀ i y,r<R i y := by
   have each (i : OldLine n) : ∀ᶠ s in 𝓝 (0:ℝ),∀ y : Slo,s<R i y := by
-    apply compact_mark_eventually (0:ℝ)
+    apply compact_mark_eventually (0:ℝ) (fun q : ℝ × Slo => q.1 < R i q.2)
     intro y
     exact (isOpen_lt continuous_fst ((rc i).comp continuous_snd)).mem_nhds (hR i y)
   have near := Filter.eventually_all.mpr each
@@ -363,7 +367,7 @@ theorem elect_prescribed_radii_endpoint (hn : 11≤n)
   change indexedOperator (n := n) (M := M) (pos := pos) (Nmin := Nmin)
     (lo := lo) (hi := hi) (f := f) (code := code) D raw z sf ds m ρ θ d δ C ε' E.fourier y.1 y.2
     (fun i => ((Nrm y.1).orthogonalProjectionOnto.comp (energyColumnOperator (vals y i))).toLinearMap)
-    (fun j => compressPoly D y.1 (liftPoly D y.1 (E.coefficientsAt scale y.1 y.2 j))) ξ Q=v
+    (fun j => compressPoly D (f := f) y.1 (liftPoly D (f := f) y.1 (E.coefficientsAt scale y.1 y.2 j))) ξ Q=v
   simp only [compress_liftPoly,indexedOperator_apply]
   rw [E.coefficient_polynomial_original scale y.1 y.2 ξ Q]
   exact hQ
