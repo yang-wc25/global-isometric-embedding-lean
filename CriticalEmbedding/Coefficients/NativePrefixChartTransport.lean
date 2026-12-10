@@ -35,22 +35,22 @@ theorem reindex_prefix_chart_readings {a b m k : ℕ} (h : a=b)
 /-- Unindexed terminal chart for the same original graph passed to the
 physical terminal-validity theorem. The last graph uses the fixed
 dimension isometry of the elected inventory. -/
-theorem critical_prefix_chart_readings {pos : 0<n} (D : NativeInventory IM M n pos) (h₇ : 7≤n)
-    {k : ℕ} (data : Recipe M D.beforePulse k) (cols : InitialColumns M ((2*n-1)+(D.beforePulse+1)) D.beforePulse k)
+theorem critical_prefix_chart_readings {pos : 0<n} (inventory : NativeInventory IM M n pos) (h₇ : 7≤n)
+    {k : ℕ} (data : Recipe M inventory.beforePulse k) (cols : InitialColumns M ((2*n-1)+(inventory.beforePulse+1)) inventory.beforePulse k)
     (u : M → ReferenceAmbient n) (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (s : ℝ)
     (chart : OpenPartialHomeomorph M X) (O : Set X) (J : ℕ)
-    (w : Fin D.beforePulse → Installation.FiniteInstallationFamily.Scale) (p : Installation.FiniteInstallationFamily.Scale) (α : Fin D.beforePulse → ℝ) (μ L B a C cap : ℝ) :
-    PrefixChartReadings data (criticalHistoryColumns D h₇ cols) (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
+    (w : Fin inventory.beforePulse → Installation.FiniteInstallationFamily.Scale) (p : Installation.FiniteInstallationFamily.Scale) (α : Fin inventory.beforePulse → ℝ) (μ L B a C cap : ℝ) :
+    PrefixChartReadings data (criticalHistoryColumns inventory h₇ cols) (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
       chart O J w p α μ L B a C cap ↔
-    PrefixChartReadings data cols (referenceGraph u (inventoryHeight D height) s)
+    PrefixChartReadings data cols (referenceGraph u (inventoryHeight inventory height) s)
       chart O J w p α μ L B a C cap := by
-  have same : (blockIndexIsometry (inventory_target_size D) ∘ referenceGraph u (inventoryHeight D height) s) =
+  have same : (blockIndexIsometry (inventory_target_size inventory) ∘ referenceGraph u (inventoryHeight inventory height) s) =
       (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s) := by
-    rw [←inventoryGraphCoordinates_index D h₇]
-    exact funext (inventoryGraphCoordinates_graph D h₇ u height s)
+    rw [←inventoryGraphCoordinates_index inventory h₇]
+    exact funext (inventoryGraphCoordinates_graph inventory h₇ u height s)
   rw [←same]
-  exact reindex_prefix_chart_readings (inventory_target_size D) data cols
-    (referenceGraph u (inventoryHeight D height) s) chart O J w p α μ L B a C cap
+  exact reindex_prefix_chart_readings (inventory_target_size inventory) data cols
+    (referenceGraph u (inventoryHeight inventory height) s) chart O J w p α μ L B a C cap
 
 section Windows
 variable {Reg Lab Donor Copy : Type*} [Fintype Reg] [Fintype Lab] [Fintype Donor] [Fintype Copy]
