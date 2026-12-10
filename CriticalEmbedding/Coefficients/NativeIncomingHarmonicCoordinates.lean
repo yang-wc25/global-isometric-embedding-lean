@@ -85,7 +85,8 @@ private theorem coordinate_paid {J d : ℕ} {r : FiniteInstallationFamily.Scale}
     JetBudget J r V S (fun y => Z y i) Q := by
   let coord : CriticalEmbedding.E d →L[ℝ] ℝ := PiLp.proj 2 (fun _ : Fin d => ℝ) i
   have unit : ‖coord‖≤1 := coord.opNorm_le_bound zero_le_one (fun u => by
-    simpa only [one_mul] using PiLp.norm_apply_le u i)
+    rw [one_mul]
+    exact PiLp.norm_apply_le u i)
   change JetBudget J r V S (coord ∘ Z) Q
   refine ⟨coord.contDiff.comp_contDiffOn full.1,full.2.1,?_⟩
   intro a ha x hx
@@ -134,10 +135,10 @@ theorem elected_incoming_harmonic_coordinates {«ι» : Type*} [Finite «ι»] (
   have hp (y : Model) (_ : y∈V) : inner ℝ (spare y) (spare y)=1 := by
     let x := (e l).symm y
     exact (carry.inner_eq x _ _ (valid.spare_mem x) (valid.spare_mem x)).trans (valid.spare_inner x)
-  have hv (y : Model) (_ : y∈V) (i : Fin k) (on : w l y i≠0) :
+  have hv (y : Model) (_ : y∈V) (i : Fin k) (activeWeight : w l y i≠0) :
       inner ℝ (spare y) (weak i y)=0 ∧ inner ℝ (weak i y) (weak i y)=1 := by
     let x := (e l).symm y
-    have nz : data.weight i x ≠ 0 := by rw [hw]; exact on
+    have nz : data.weight i x ≠ 0 := by rw [hw]; exact activeWeight
     exact ⟨(carry.inner_eq x _ _ (valid.spare_mem x) (valid.weak_mem i x nz)).trans (valid.spare_weak i x nz),
       (carry.inner_eq x _ _ (valid.weak_mem i x nz) (valid.weak_mem i x nz)).trans (valid.weak_inner i x nz)⟩
   let speed (y : Model) := ‖acceleration (spare y) (w l y) (fun i => weak i y) (φ ((e l).symm y)/(rp:ℝ))‖
