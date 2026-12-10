@@ -454,6 +454,7 @@ private local instance payerComplete {p : ℕ} (S : Submodule ℝ (Eu p)) : Comp
   FiniteDimensional.complete ℝ S
 
 section FrameIdentity
+open Endpoint.InvoicePrimitives
 
 private theorem recipe_window_of_field_eq {Reg Lab Donor Copy : Type*}
     {n d N q : ℕ} [Fintype Lab] [Fintype Donor] [Fintype Copy]
