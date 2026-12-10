@@ -90,8 +90,34 @@ theorem post_pulse_smooth_readers (base : ContMDiff IM IV ∞ F)
     have h := test (fun x => data.weight i x • cols.weak i x) (weak i)
     change ContMDiff IM IV ∞ (fun x => prev.G x (data.weight i x • cols.weak i x)) at h
     simpa only [State.read,map_smul] using h
-  have turn := (incoming_rotation_smooth data cols F prev valid here rp
-    (test _ spare) weight moved pulsePhase).2
+  have turn : ContMDiff IM 𝓘(ℝ,V →L[ℝ] V) ∞
+      (fun x => PulseRotation.rotation (prev.read cols.spare x) (pulseUnit data cols prev rp x)) := by
+    let speed := incomingPulseMark data cols F prev valid here rp
+    let kval := fun x : M => pulseK data cols prev (x,(rp:ℝ)⁻¹*data.pulsePhase x)
+    have hs := test _ spare
+    have arg : ContMDiff IM (ModelWithCorners.prod IM IR) ∞ (fun x : M => (x,(rp:ℝ)⁻¹*data.pulsePhase x)) :=
+      contMDiff_id.prodMk (contMDiff_const.mul pulsePhase)
+    have hk : ContMDiff IM IV ∞ kval :=
+      (PulseWindowGlobalBudget.acceleration_smooth _ _ _ hs weight moved).comp arg
+    have norm := incomingPulseMark_smooth data cols F prev valid here weight pulsePhase rp
+    have nz (x : M) : (speed x).val ≠ 0 :=
+      ((materialPulseInterval k).1.trans_le (speed x).property.1).ne'
+    have scalar : ContMDiff IM IR ∞ (fun x : M => (speed x).val⁻¹) :=
+      fun x => (contDiffAt_inv ℝ (nz x)).comp_contMDiffAt
+        (f := fun y : M => (speed y).val) (x := x) (norm x)
+    have us : ContMDiff IM IV ∞ (pulseUnit data cols prev rp) := scalar.smul hk
+    intro x
+    let z : V × V := (prev.read cols.spare x,pulseUnit data cols prev rp x)
+    have nonzero : 1+inner ℝ z.1 z.2 ≠ 0 := by
+      have pos := (incomingPulseMark_interior data cols F prev valid here rp x).2
+      change 0 < 1 + inner ℝ (prev.read cols.spare x) (kval x) / ‖kval x‖ at pos
+      change 1+inner ℝ (prev.read cols.spare x) (‖kval x‖⁻¹ • kval x) ≠ 0
+      simpa only [real_inner_smul_right,div_eq_inv_mul] using pos.ne'
+    have smooth : ContDiffAt ℝ ∞ (fun t : V × V => PulseRotation.rotation t.1 t.2) z :=
+      PulseRotation.rotation_contDiffAt contDiffAt_fst contDiffAt_snd nonzero
+    exact smooth.comp_contMDiffAt
+      (f := fun y : M => (prev.read cols.spare y, pulseUnit data cols prev rp y)) (x := x)
+      ((hs x).prodMk_space (us x))
   intro v hv
   let rotated := fun x => PulseRotation.rotation (prev.read cols.spare x) (pulseUnit data cols prev rp x)
     (prev.read v x)
