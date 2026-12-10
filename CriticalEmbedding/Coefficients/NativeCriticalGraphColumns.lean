@@ -1,4 +1,6 @@
-import CriticalEmbedding.Coefficients.NativeFourDirectionPulsePacket
+import CriticalEmbedding.Coefficients.NativeCriticalHistoryTransport
+import CriticalEmbedding.Coefficients.OriginalPulsePacketElection
+import CriticalEmbedding.Reference.CriticalSeed
 import CriticalEmbedding.Endpoint.NativePaymentValidity
 
 /-! The elected held inventory has exactly the number of coordinates of
@@ -20,38 +22,9 @@ local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Amb" => ReferenceAmbient n
 local notation "Q" => ((n-2)*(n-1)/2)
 
-theorem inventory_height_count (D : NativeInventory IM M n pos) : D.beforePulse+1=Q := by
-  rw [D.heldCount,Nat.choose_two_right,show n-1-1=n-2 by omega,Nat.mul_comm]
-
-/-- Reindexing by equality makes both block embeddings commute with
-the stored finite name, including the last pulse. -/
-def blockIndexIsometry {a b : ℕ} (h : a=b) : CriticalEmbedding.E a ≃ₗᵢ[ℝ] CriticalEmbedding.E b := by
-  subst b
-  exact LinearIsometryEquiv.refl ℝ _
-
-private theorem cast_graph {a b m : ℕ} (eq : a=b) (f : M → CriticalEmbedding.E m)
-    (height : M → CriticalEmbedding.E a) (s : ℝ) (x : M) :
-    blockIndexIsometry (congrArg (fun j => m+j) eq.symm)
-      (referenceGraph f (blockIndexIsometry eq ∘ height) s x)=referenceGraph f height s x := by
-  subst b
-  rfl
-
 variable (D : NativeInventory IM M n pos)
 local notation "Paid" => CriticalEmbedding.E (D.beforePulse+1)
 local notation "Graph" => CriticalEmbedding.E ((2*n-1)+(D.beforePulse+1))
-
-def inventoryHeight (height : M → CriticalEmbedding.E Q) : M → Paid :=
-  blockIndexIsometry (inventory_height_count D).symm ∘ height
-
-def inventoryGraphCoordinates (h₇ : 7≤n) : Graph ≃ₗᵢ[ℝ] CriticalEmbedding.E (criticalDim n) :=
-  (blockIndexIsometry (congrArg (fun j => (2*n-1)+j) (inventory_height_count D))).trans
-    (criticalGraphCoordinates n h₇)
-
-theorem inventoryGraphCoordinates_graph (h₇ : 7≤n) (f : M → Amb) (height : M → CriticalEmbedding.E Q)
-    (s : ℝ) (x : M) : inventoryGraphCoordinates D h₇ (referenceGraph f (inventoryHeight D height) s x)=
-      criticalGraphCoordinates n h₇ (referenceGraph f height s x) := by
-  apply congrArg (criticalGraphCoordinates n h₇)
-  exact cast_graph (inventory_height_count D).symm f height s x
 
 theorem inventoryHeight_smooth {height : M → CriticalEmbedding.E Q}
     (h : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height) : ContMDiff IM 𝓘(ℝ,Paid) ∞ (inventoryHeight D height) :=
@@ -121,8 +94,11 @@ def inventoryNormalSplit (x : M) :
     WithLp 2 (Paid × sourceNormal x) ≃ₗᵢ[ℝ] targetNormal x := by
   let S := graphSplitReader (slope x) (polar x)
   have mem (v : WithLp 2 (Paid × sourceNormal x)) : S v∈targetNormal x := by
-    rw [actualGraphNormal_eq f height₀ s hf (inventoryHeight_smooth D hh) inj x]
-    exact graphSplitReader_mem (slope x) (polar x) v
+    have space : (targetNormal x) = (Reference.graphTangentPlane (slope x))ᗮ :=
+      actualGraphNormal_eq (n := n) (d := 2*n-1) (m := D.beforePulse)
+        f height₀ s hf (inventoryHeight_smooth D hh) inj x
+    exact (congrArg (fun U : Submodule ℝ Graph => S v ∈ U) space).mpr
+      (graphSplitReader_mem (slope x) (polar x) v)
   let A : WithLp 2 (Paid × sourceNormal x) →ₗᵢ[ℝ] targetNormal x :=
     (S.toLinearMap.codRestrict _ mem).isometryOfInner (fun v w => S.inner_map_map v w)
   have graphInj := injective_mfderiv_referenceGraph (hf.mdifferentiableAt (by simp))
@@ -224,7 +200,7 @@ theorem inventory_pulse_columns {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M →
     (same_horizontal_door f) weak member (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1,?_,?_⟩
   · intro i x
     rw [inventoryNormalSplit_read,map_zero,add_zero,graphVerticalReader_basis]
-    refine Fin.lastCases ?_ (fun j => ?_) i <;> rfl
+    induction i using Fin.lastCases <;> simp [cols, actualGraphColumns]
   · intro j x
     rw [inventoryNormalSplit_read,map_zero,zero_add]
     rfl
