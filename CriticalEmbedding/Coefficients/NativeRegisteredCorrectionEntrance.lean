@@ -132,7 +132,8 @@ theorem prefixPurchase (recipe : Recipe M m k) (bank : InitialColumns M (critica
     intro i _
     exact (historyDebit_ordinary_chart recipe bank raw r σ s μp i e he z hz (φ i) p q).symm
   · have h := historyDebit_pulse_chart recipe bank raw r σ s μp e he z hz ψ p q
-    simpa only [realize, if_pos (Nat.le_refl m)] using h.symm
+    simp only [realize, if_pos (Nat.le_refl m)] at h
+    exact h.symm
 
 theorem twoSlotPayment (T : TerminalFourierData Reg Res Mode M W)
     («D» : SlowDebit.FourPartData (Fin m) Res Ax Mode Site M) (sep : T.RowSeparation «D»)
@@ -265,6 +266,14 @@ private theorem entry_affine_price {Z : Type*} [NormedAddCommGroup Z] [NormedSpa
   rw [pull,norm_smul,Real.norm_eq_abs,abs_of_nonneg (pow_nonneg s.property.le j)]
   exact (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ s.property.le down j) (norm_nonneg _)).trans bill
 
+private theorem entry_scaled_price {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    (v : Eu n → Z) (y : Eu n) (j : ℕ) (μ prior : ℝ) (hp : 0 < μ)
+    (reg : ContDiffAt ℝ j v y) (cost : ‖iteratedFDeriv ℝ j v y‖ ≤ prior * μ^2) :
+    ‖iteratedFDeriv ℝ j ((μ^2)⁻¹ • v) y‖ ≤ prior := by
+  rw [iteratedFDeriv_const_smul_apply reg, norm_smul,
+    Real.norm_of_nonneg (inv_nonneg.mpr (sq_nonneg _))]
+  exact (mul_le_mul_of_nonneg_left cost (inv_nonneg.mpr (sq_nonneg _))).trans_eq (by field_simp [hp.ne'])
+
 /-- Here the purchased window is already centered at the observation
 origin. Its domain is open, so the balance can be differentiated there
 without extending a pointwise equality off the observation set. -/
@@ -302,11 +311,9 @@ theorem priceAtCenter (g : Reference.Draft.Metric n M) (last : M → Eu (critica
     rw [hz]
     abel)
   have earlyBound := entry_affine_price early c s rp width y j (prior*μ^2) (earlyPrice.2.2 j hj _ zMem)
-  have pricedP : ‖iteratedFDeriv ℝ j P y‖≤prior := by
-    change ‖iteratedFDeriv ℝ j ((μ^2)⁻¹ • (early ∘ physical)) y‖≤prior
-    rw [iteratedFDeriv_const_smul_apply ((oldAt.comp y (aff.contDiffAt.of_le (by simp))).of_le (by exact_mod_cast hj)),
-      norm_smul,Real.norm_of_nonneg (inv_nonneg.mpr (sq_nonneg _))]
-    exact (mul_le_mul_of_nonneg_left earlyBound (inv_nonneg.mpr (sq_nonneg _))).trans_eq (by field_simp [μpos.ne'])
+  have pricedP : ‖iteratedFDeriv ℝ j P y‖≤prior :=
+    entry_scaled_price (early ∘ physical) y j μ prior μpos
+      ((oldAt.comp y (aff.contDiffAt.of_le (by simp))).of_le (by exact_mod_cast hj)) earlyBound
   have pricedE : ‖iteratedFDeriv ℝ j residual y‖≤tail := by
     simpa only [nativeScale,one_pow,one_mul] using finalPrice.2.2 j hj _ seen
   rw [physicalMultiplier_nativeHistory_jet g last μ e he c s (show y∈(nativeChart e c s).target from zt) j]
@@ -639,8 +646,10 @@ theorem registered_original_correction_entry
   rw [sameMap] at elliptic
   refine ⟨samples,⟨std,seedBound.1,seedBound.2.1,seedBound.2.2,?_⟩,elliptic,zero,?_⟩
   · rw [zero]; simp
-  · rw [zero]
-    simpa using hg
+  · have strictZero {X : Type*} [SeminormedAddCommGroup X] (v : X) (hz : v = 0) : ‖v‖ < guard := by
+      rw [hz, norm_zero]
+      exact hg
+    exact strictZero _ zero
 
 #print axioms original_funded_entry_allowance
 #print axioms registered_original_correction_entry
