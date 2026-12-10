@@ -1,5 +1,5 @@
 import CriticalEmbedding.Coefficients.NativePolarHistoryRegularity
-import CriticalEmbedding.Coefficients.NativeFundedWindowPosition
+import CriticalEmbedding.Coefficients.NativeElectedWorkingWindow
 import CriticalEmbedding.Coefficients.NativeElectedInitialCharge
 import CriticalEmbedding.Coefficients.OriginalHeldPencil
 import CriticalEmbedding.Coefficients.NativeTransportedTerminalReaders
@@ -12,6 +12,7 @@ position and derivative bounds, independent of the local grades. -/
 
 noncomputable section
 set_option maxHeartbeats 6000000
+set_option maxRecDepth 4096
 set_option synthInstance.maxHeartbeats 100000
 set_option backward.isDefEq.respectTransparency false
 
@@ -280,7 +281,7 @@ theorem original_funded_terminal_map_smooth
       ∀ l y,y∈(w l).observations →
         ‖fderiv ℝ ((Fout-pre) ∘ (pull (patch l))) ((w l).point y)‖≤αt*K := by
   intro main strong tangential
-  have hF := HistoryCoordinates.prefix_smooth_immersions (hh := hh) (place := place) width pulseWidth doors
+  have hF := original_prefix_smooth_immersions (hh := hh) (place := place) width pulseWidth doors
     refSmooth refImm regular ranged hs solved (bCount+1) le_rfl
   obtain ⟨named,pair⟩ := original_carried_harmonics_smooth (seed := seed) (q := q) (spray := spray)
     (hh := hh) (place := place) width pulseWidth doors refSmooth refImm regular ranged hs solved
@@ -328,7 +329,16 @@ theorem original_funded_terminal_map_smooth
     (fun i => (mainPrice i).total) (fun i => (tangentPrice i).total) columnPrice
   refine ⟨K,kn,?_⟩
   intro L patch start grade fund rad w good scales prices covered
-  refine buy patch w grade (Fout-pre) terminalWidth αt (fun _ => rfl) (fun _ => rfl)
+  have packetAt (l : L) : (w l).main = packets (patch l) := by
+    let i := patch l
+    have rows := registeredWindow_rows (n:=n) (m:=bCount) (N:=criticalDim n)
+      (terminalFourierChartData table (pull i)) (terminalDebitChartData H₁ (pull i))
+      (fun y => lastLift ((pull i) y)) (fun j => paidPhase j ∘ (pull i)) (fun j => paidStrength j ∘ (pull i))
+      (pre ∘ (pull i)) (startAt i (start l) (fund l) (rad l))
+    exact rows.1
+  refine buy patch w grade (Fout-pre) terminalWidth αt
+    (fun l => congrArg MainPacket.phase (packetAt l))
+    (fun l => congrArg MainPacket.eventPhase (packetAt l))
     good (fun l => ⟨(scales l).1,(scales l).2.1⟩)
     (fun l => ⟨mapSlotTotal (prices l).1,mapSlotTotal (prices l).2.1,(prices l).2.2⟩) ?_ covered
   intro l

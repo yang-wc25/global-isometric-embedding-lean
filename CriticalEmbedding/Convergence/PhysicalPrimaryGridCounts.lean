@@ -25,6 +25,10 @@ open scoped BigOperators Topology ContDiff NNReal
 namespace CriticalEmbedding.Convergence
 open Smoothing Endpoint Installation Correction.Phase1
 
+set_option quotPrecheck false
+set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 100000
+
 variable {n : ℕ}
 local notation "X" => E n
 local notation "Pos" => {s : ℝ // 0 < s}
@@ -40,10 +44,10 @@ theorem primaryGridIntegerWindow_card (R : ℕ) :
   omega
 
 theorem primaryGrid_integer_shift {t : ℝ} {m : ℤ} {R : ℕ}
-    (near : |t - (m : ℝ)| ≤ R) :
+    («near» : |t - (m : ℝ)| ≤ R) :
     m - ⌊t⌋ ∈ primaryGridIntegerWindow R := by
-  have low := (abs_le.mp near).1
-  have high := (abs_le.mp near).2
+  have low := (abs_le.mp «near»).1
+  have high := (abs_le.mp «near»).2
   have floored := Int.floor_le t
   have ceiling := Int.lt_floor_add_one t
   apply Finset.mem_Icc.mpr
@@ -66,7 +70,7 @@ theorem primary_grid_card_of_coordinate_bounds {A J : Type*} [Fintype J]
     (I : Finset A) (tag : A → J) (index : A → Fin n → ℤ)
     (unique : Injective (fun a ↦ (tag a, index a)))
     (coordinate : J → Fin n → ℝ) (R : ℕ)
-    (near : ∀ a ∈ I, ∀ j, |coordinate (tag a) j - (index a j : ℝ)| ≤ R) :
+    («near» : ∀ a ∈ I, ∀ j, |coordinate (tag a) j - (index a j : ℝ)| ≤ R) :
     I.card ≤ Fintype.card J * (2 * R + 3) ^ n := by
   classical
   let shift (a : A) : J × (Fin n → ℤ) :=
@@ -81,14 +85,15 @@ theorem primary_grid_card_of_coordinate_bounds {A J : Type*} [Fintype J]
     change index a j - ⌊coordinate (tag a) j⌋ =
       index b j - ⌊coordinate (tag b) j⌋ at h
     rw [tagEq] at h
-    exact sub_right_cancel h
+    change index a j = index b j
+    omega
   have contains : I.image shift ⊆ Finset.univ ×ˢ primaryGridIntegerBox n R := by
     intro a ha
     obtain ⟨b, hb, rfl⟩ := Finset.mem_image.mp ha
     apply Finset.mem_product.mpr
     refine ⟨Finset.mem_univ _, Fintype.mem_piFinset.mpr ?_⟩
     intro j
-    exact primaryGrid_integer_shift (near b hb j)
+    exact primaryGrid_integer_shift («near» b hb j)
   calc
     I.card = (I.image shift).card := (Finset.card_image_of_injective I injective).symm
     _ ≤ (Finset.univ ×ˢ primaryGridIntegerBox n R).card := Finset.card_le_card contains
@@ -101,10 +106,10 @@ theorem primary_grid_card_of_real_coordinate_bounds {A J : Type*} [Fintype J]
     (I : Finset A) (tag : A → J) (index : A → Fin n → ℤ)
     (unique : Injective (fun a ↦ (tag a, index a)))
     (coordinate : J → Fin n → ℝ) {R : ℝ} (hR : 0 ≤ R)
-    (near : ∀ a ∈ I, ∀ j, |coordinate (tag a) j - (index a j : ℝ)| ≤ R) :
+    («near» : ∀ a ∈ I, ∀ j, |coordinate (tag a) j - (index a j : ℝ)| ≤ R) :
     (I.card : ℝ) ≤ Fintype.card J * (2 * R + 5) ^ n := by
   have natural := primary_grid_card_of_coordinate_bounds I tag index unique coordinate ⌈R⌉₊
-    (fun a ha j ↦ (near a ha j).trans (Nat.le_ceil R))
+    (fun a ha j ↦ («near» a ha j).trans (Nat.le_ceil R))
   have casted : (I.card : ℝ) ≤ (Fintype.card J : ℝ) * (2 * (⌈R⌉₊ : ℝ) + 3) ^ n := by
     exact_mod_cast natural
   have ceiling : (⌈R⌉₊ : ℝ) ≤ R + 1 := (Nat.ceil_lt_add_one hR).le
@@ -119,17 +124,16 @@ theorem primaryGrid_displacement_coordinate (o x : X) (mesh : Pos)
       (x - nativeGridCenter o mesh m) j / (mesh : ℝ) := by
   change (mesh : ℝ)⁻¹ * (x j - o j) - (m j : ℝ) =
     (x j - (o j + (mesh : ℝ) * (m j : ℝ))) / (mesh : ℝ)
-  field_simp [mesh.property.ne']
-  ring
+  field_simp [mesh.property.ne'] <;> ring
 
 theorem primaryGrid_coordinate_bound (o x : X) (mesh : Pos)
     (m : Fin n → ℤ) {R : ℝ}
-    (near : ∀ j, |(x - nativeGridCenter o mesh m) j| ≤ (mesh : ℝ) * R) :
+    («near» : ∀ j, |(x - nativeGridCenter o mesh m) j| ≤ (mesh : ℝ) * R) :
     ∀ j, |((mesh : ℝ)⁻¹ • (x - o)) j - (m j : ℝ)| ≤ R := by
   intro j
   rw [primaryGrid_displacement_coordinate, abs_div, abs_of_pos mesh.property]
   apply (div_le_iff₀ mesh.property).mpr
-  simpa only [mul_comm] using near j
+  simpa only [mul_comm] using! «near» j
 
 /-- A genuine cutoff body satisfies the native center estimate, including
 its boundary. No localization property of the Gaussian is asserted. -/
@@ -160,7 +164,7 @@ theorem exists_fixed_primary_cutoff_radius {J : Type*} [Fintype J]
     have single : max 0 (R a) ≤ ∑ a, max 0 (R a) :=
       Finset.single_le_sum (fun a _ ↦ le_max_left _ _) (Finset.mem_univ a)
     have total : R a ≤ C := by dsimp [C]; linarith [le_max_right (0 : ℝ) (R a)]
-    exact ((PiLp.norm_apply_le y j).trans (bound a y hy)).trans total
+    simpa only [Real.norm_eq_abs] using! ((PiLp.norm_apply_le y j).trans (bound a y hy)).trans total
 
 /-- A growing cutoff is the same fixed profile evaluated at a smaller
 argument. Its support radius follows from that identity on the closure. -/
@@ -186,17 +190,15 @@ theorem growing_primary_cutoff_radius (χ : X → ℝ) (C loss : ℝ≥0)
   have paid := scaled_primary_cutoff_radius χ (Real.rpow_pos_of_pos hh ((loss : ℝ) * τ)) radius
   have equal : (C : ℝ) / h ^ ((loss : ℝ) * τ) =
       (C : ℝ) * h ^ (-(loss : ℝ) * τ) := by
-    rw [div_eq_mul_inv, ← Real.rpow_neg hh.le]
-    congr 2
-    ring
+    rw [div_eq_mul_inv, ← Real.rpow_neg hh.le, neg_mul]
   simpa only [equal] using paid
 
 /-- Width, angular slot, material window and source chart are all permitted
 in J. The support count is independent of the late finite truncation. -/
-theorem actual_primary_grid_count {M ι J : Type*} [TopologicalSpace M] [Fintype J]
-    {N : ℕ} (chart : ι → OpenPartialHomeomorph M X)
-    (source : Fin N → ι) (body : Fin N → Set X)
-    (tag : Fin N → J) (chartOf : J → ι) (sourceEq : ∀ a, source a = chartOf (tag a))
+theorem actual_primary_grid_count {M «ι» J : Type*} [TopologicalSpace M] [Fintype J]
+    {N : ℕ} (chart : «ι» → OpenPartialHomeomorph M X)
+    (source : Fin N → «ι») (body : Fin N → Set X)
+    (tag : Fin N → J) (chartOf : J → «ι») (sourceEq : ∀ a, source a = chartOf (tag a))
     (origin : J → X) (mesh : J → Pos) (index : Fin N → Fin n → ℤ)
     (unique : Injective (fun a ↦ (tag a, index a)))
     (target : ∀ a, body a ⊆ (chart (source a)).target)
@@ -204,7 +206,7 @@ theorem actual_primary_grid_count {M ι J : Type*} [TopologicalSpace M] [Fintype
     (halo : ∀ a, ∀ y ∈ body a, ∀ j,
       |(y - nativeGridCenter (origin (tag a)) (mesh (tag a)) (index a)) j| ≤
         (mesh (tag a) : ℝ) * R)
-    (b : ι) (z : X) :
+    (b : «ι») (z : X) :
     ((activeIntegerPacketModes chart source body b z).card : ℝ) ≤
       Fintype.card J * (2 * R + 5) ^ n := by
   classical
@@ -301,9 +303,9 @@ theorem primaryGrid_halo_of_width_ratio {radius width mesh C A B : ℝ}
 /-- Elect the spatial count coefficient from the fixed cutoffs first.
 The amplitude, all positive widths, chart origins, finite truncation and
 chosen angular nodes then vary without changing this coefficient. -/
-theorem exists_early_primary_grid_prices {M ι J : Type*}
+theorem exists_early_primary_grid_prices {M «ι» J : Type*}
     [TopologicalSpace M] [Fintype J]
-    (chart : ι → OpenPartialHomeomorph M X) (chartOf : J → ι)
+    (chart : «ι» → OpenPartialHomeomorph M X) (chartOf : J → «ι»)
     (χ : J → X → ℝ) (compact : ∀ a, HasCompactSupport (χ a))
     (gridLoss tailLoss : ℝ≥0) :
     ∃ C : ℝ≥0, 1 ≤ C ∧ ∀ (h δ τ : ℝ), 0 < h → h ≤ 1 → 0 ≤ τ →
@@ -334,20 +336,20 @@ theorem exists_early_primary_grid_prices {M ι J : Type*}
     tag chartOf (fun _ ↦ rfl) origin mesh index unique target
     (mul_nonneg C.property (Real.rpow_nonneg hh.le _)) halo b z
   apply primaryGridCountRate_pays _ (Fintype.card J) C (gridLoss + tailLoss) hh small hτ
-  simpa only [NNReal.coe_add] using count
+  simpa only [NNReal.coe_add] using! count
 
 section PhysicalCover
 
-variable {κ ι M : Type*} [DecidableEq κ] [TopologicalSpace M]
-  [ChartedSpace X M] [IsManifold 𝓘(ℝ, X) ∞ M]
+variable {κ «ι» M : Type*} [DecidableEq κ] [TopologicalSpace M]
+  [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
 
 /-- Reprice the actual primary cover using its full spatial/angle labels.
 The old count may be the finite total number of placed samples; it is not
 used by this construction. Every geometric field is definitionally retained. -/
 def MixedPrimaryCover.withPrimaryGridPrices
-    {L : MixedPhysicalSite κ ι n M} {U : MixedPhysicalWeight κ n M}
+    {L : MixedPhysicalSite κ «ι» n M} {U : MixedPhysicalWeight κ n M}
     (cover : MixedPrimaryCover L U) {J : Type*} [Fintype J]
-    (tag : Fin U.weight.count → J) (chartOf : J → ι)
+    (tag : Fin U.weight.count → J) (chartOf : J → «ι»)
     (sourceEq : ∀ a, cover.source a = chartOf (tag a))
     (origin : J → X) (mesh : J → Pos) (index : Fin U.weight.count → Fin n → ℤ)
     (unique : Injective (fun a ↦ (tag a, index a)))
@@ -374,14 +376,15 @@ def MixedPrimaryCover.withPrimaryGridPrices
     have paid := primaryGridCountRate_pays
       (activeIntegerPacketModes L.chart cover.source cover.body b z)
       (Fintype.card J) C loss (δ := L.δ) positive small τ.property count
-    simpa [ForcingSeedRate.value, NNReal.coe_mul, neg_mul] using paid.bound
+    simpa only [ForcingSeedRate.value, NNReal.coe_mul, Nat.cast_zero, mul_zero,
+      zero_div, Real.rpow_zero, mul_one, neg_mul, neg_zero] using! paid.bound
 
 /-- The velocity source may consume the repriced cover with exactly the
 original fields and labels. This equality also covers the empty family. -/
 theorem MixedPrimaryCover.withPrimaryGridPrices_fields
-    {L : MixedPhysicalSite κ ι n M} {U : MixedPhysicalWeight κ n M}
+    {L : MixedPhysicalSite κ «ι» n M} {U : MixedPhysicalWeight κ n M}
     (cover : MixedPrimaryCover L U) {J : Type*} [Fintype J]
-    (tag : Fin U.weight.count → J) (chartOf : J → ι)
+    (tag : Fin U.weight.count → J) (chartOf : J → «ι»)
     (sourceEq : ∀ a, cover.source a = chartOf (tag a))
     (origin : J → X) (mesh : J → Pos) (index : Fin U.weight.count → Fin n → ℤ)
     (unique : Injective (fun a ↦ (tag a, index a)))

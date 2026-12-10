@@ -26,6 +26,18 @@ local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "Pos" => {d : ℝ // 0 < d}
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+set_option backward.isDefEq.respectTransparency false
+set_option quotPrecheck false
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxHeartbeats 180000
+@[reducible] private local instance spatialChartFormNorm (n : ℕ) : NormedAddCommGroup (ChartForm (E n)) :=
+  inferInstanceAs (NormedAddCommGroup (E n →L[ℝ] StrongDual ℝ (E n)))
+@[reducible] private local instance spatialChartFormSpace (n : ℕ) : NormedSpace ℝ (ChartForm (E n)) :=
+  inferInstanceAs (NormedSpace ℝ (E n →L[ℝ] StrongDual ℝ (E n)))
+
+private local instance spatialFinMetric (N : ℕ) : MetricSpace (Fin N) :=
+  (MetricSpace.induced (fun i : Fin N => (i.val : ℝ)) (Nat.cast_injective.comp Fin.val_injective) inferInstance).replaceTopology
+    (by ext s; simp [isOpen_discrete])
 
 /-- A finite positive atomic law need not have total mass one. -/
 def primaryAtomicLaw {K : ℕ} (mass : Fin K → ℝ) : Measure (Fin K) :=
@@ -111,14 +123,14 @@ def spatialPrimaryWaves {C : Type*} [Fintype C]
     (i : Fin (Fintype.card (C × Fin N))) :
     spatialPrimaryPhases selected other (.inl i.val) =
       selected (spatialPrimaryIndex C N i).1 (spatialPrimaryIndex C N i).2 := by
-  simp [spatialPrimaryPhases, i.isLt]
+  rw [spatialPrimaryPhases, dif_pos i.isLt]
 
 @[simp] theorem spatialPrimary_wave_node {C : Type*} [Fintype C]
     (selected : C → Fin N → ℝ) (other : (ℕ ⊕ ℕ) → ℝ)
     (i : Fin (Fintype.card (C × Fin N))) :
     spatialPrimaryWaves selected other (.inl i.val) =
       selected (spatialPrimaryIndex C N i).1 (spatialPrimaryIndex C N i).2 := by
-  simp [spatialPrimaryWaves, i.isLt]
+  rw [spatialPrimaryWaves, dif_pos i.isLt]
 
 theorem spatialPrimary_phases_smooth {C : Type*} [Fintype C]
     (selected : C → Fin N → M → ℝ) (other : (ℕ ⊕ ℕ) → M → ℝ)
@@ -153,9 +165,10 @@ theorem spatialPrimaryMass_total (space : C → ℝ) :
     (∑ i, spatialPrimaryMass R space i) = ∑ c, space c := by
   change (∑ i, (fun p : C × Fin N ↦ space p.1 * (R p.1).weight p.2)
     (spatialPrimaryIndex C N i)) = _
-  rw [spatialPrimary_sum]
+  refine (spatialPrimary_sum (fun p : C × Fin N ↦ space p.1 * (R p.1).weight p.2)).trans ?_
   apply Finset.sum_congr rfl
   intro c _
+  change (∑ j : Fin N, space c * (R c).weight j) = space c
   rw [← Finset.mul_sum, (R c).total, mul_one]
 
 def spatialPrimaryLaw (space : C → ℝ) : Measure (Fin (Fintype.card (C × Fin N))) :=
@@ -237,13 +250,14 @@ theorem spatialPrimaryWeight_field (space : C → ℝ) (nonneg : ∀ c, 0 ≤ sp
       id (spatialPrimaryRaw R G)).realPosition i = _
   rw [zero_add, spatialPrimary_indexed_positions R space nonneg]
   simp_rw [spatialPrimary_real_position R space nonneg]
-  rw [spatialPrimary_sum]
+  refine (spatialPrimary_sum (fun p : C × Fin N ↦
+    Real.sqrt (space p.1) • ((R p.1).positions (G p.1)).realPosition p.2)).trans ?_
   apply Finset.sum_congr rfl
   intro c _
   change (∑ j, Real.sqrt (space c) • ((R c).positions (G c)).realPosition j) =
     Real.sqrt (space c) • ((0 : M → Y) + ∑ j,
       ((fixedLabelCells N).positions (R c).indexMass id ((G c).select (R c).node)).realPosition j)
-  rw [zero_add, (R c).indexed_positions, Finset.smul_sum]
+  rw [zero_add, (R c).indexed_positions, Finset.smul_sum] <;> rfl
 
 /-- The same spatial masses multiply the Hermitian means, with both
 quadratures retained. Angular means still refer to their original laws. -/
@@ -262,26 +276,29 @@ theorem spatialPrimary_hermitian_diagonal (space : C → ℝ) (nonneg : ∀ c, 0
     change (space _ * (R _).weight _) • (G _).chartMean e _ z = _
     exact mul_smul _ _ _
   simp_rw [each]
-  rw [spatialPrimary_sum]
-  exact Finset.sum_congr rfl (fun c _ ↦ (Finset.smul_sum ..).symm)
+  refine (spatialPrimary_sum (fun p : C × Fin N ↦
+    space p.1 • ((R p.1).weight p.2 • (G p.1).chartMean e ((R p.1).node p.2) z))).trans ?_
+  apply Finset.sum_congr rfl
+  intro c _
+  rw [Finset.smul_sum] <;> rfl
 
 /-- Integer phase averaging sees this exact diagonal. Its label is the
 flattened original center and angular slot, not the selected mark value. -/
 theorem spatialPrimary_registered_zero (space : C → ℝ) (nonneg : ∀ c, 0 ≤ space c)
     (G : C → GlobalSamplingPrimary Θ n M) (wave : C → Fin N → ℝ)
-    (phase : (ℕ ⊕ ℕ) → X → ℝ) (λ : (ℕ ⊕ ℕ) → ℝ)
+    (phase : (ℕ ⊕ ℕ) → X → ℝ) («λ» : (ℕ ⊕ ℕ) → ℝ)
     (e : OpenPartialHomeomorph M X) (z u v : X) :
     let lift := LiftedWeightCarriers.integer (spatialPrimaryWeight R space G wave)
-      sampledPrimaryLabel phase λ
+      sampledPrimaryLabel phase «λ»
     formalTrigMean (physicalGramCoefficients lift lift e z u v) =
       (∑ c, space c • (∑ j, (R c).weight j • (G c).chartMean e ((R c).node j) z)) u v := by
   intro lift
   rw [← spatialPrimary_hermitian_diagonal R space nonneg G,
     ← spatialPrimary_indexed_positions R space nonneg G]
-  simpa only [ContinuousLinearMap.sum_apply] using
+  simpa only [ContinuousLinearMap.sum_apply] using!
     sampled_registered_zero_coefficient (fixedLabelCells (Fintype.card (C × Fin N)))
       (spatialPrimaryLaw R space) id (spatialPrimaryRaw R G)
-      (fun i ↦ wave (spatialPrimaryIndex C N i).1 (spatialPrimaryIndex C N i).2) phase λ e z u v
+      (fun i ↦ wave (spatialPrimaryIndex C N i).1 (spatialPrimaryIndex C N i).2) phase «λ» e z u v
 
 /-- The lattice scaling appears literally in the reconstructed position.
 Its mass is not turned into a probability on the spatial truncation. -/
@@ -297,18 +314,19 @@ theorem spatialPrimary_lattice_mass {h δ : ℝ} (hh : 0 < h)
 
 section Supports
 
-variable {ι : Type*} [Fintype ι]
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
+variable {«ι» : Type*} [Fintype «ι»]
 
 variable (space : C → ℝ) (nonneg : ∀ c, 0 ≤ space c)
   (G : C → GlobalSamplingPrimary Θ n M) (wave : C → Fin N → ℝ)
-  (site : Site) (m depth : ℕ) (K fee : ℝ)
+  (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (m depth : ℕ) (K fee : ℝ)
 local notation "cells" => fixedLabelCells (Fintype.card (C × Fin N))
 local notation "raw" => spatialPrimaryRaw R G
 local notation "law" => spatialPrimaryLaw R space
 local notation "waves" => fun i ↦ wave (spatialPrimaryIndex C N i).1 (spatialPrimaryIndex C N i).2
 
-variable (cost : SampledPrimaryCosts cells law id raw waves site m depth K fee)
+variable (cost : SampledPrimaryCosts (fixedLabelCells (Fintype.card (C × Fin N)))
+    (spatialPrimaryLaw R space) id (spatialPrimaryRaw R G)
+    (fun i ↦ wave (spatialPrimaryIndex C N i).1 (spatialPrimaryIndex C N i).2) site m depth K fee)
 
 theorem spatialPrimary_selected_weight :
     (cost.components cells law id raw waves).selected.weight = spatialPrimaryWeight R space G wave := rfl
@@ -316,7 +334,7 @@ theorem spatialPrimary_selected_weight :
 /-- Construct the global support cover from the actual source supports.
 The count comes from the geometric halo on the fixed tag inventory. -/
 def spatialPrimary_gridCover {J : Type*} [Fintype J]
-    (source : C → ι) (body : C → Set X) (tag : C → J) (chartOf : J → ι)
+    (source : C → «ι») (body : C → Set X) (tag : C → J) (chartOf : J → «ι»)
     (sourceEq : ∀ c, source c = chartOf (tag c))
     (origin : J → X) (mesh : J → Pos) (index : C → Fin n → ℤ)
     (unique : Injective (fun c ↦ (tag c, index c)))
@@ -373,47 +391,47 @@ end AngularRules
 
 section OriginalGaussianFamily
 
-variable {C Θ ι : Type*} [Fintype C] [Fintype ι] [T2Space M]
-variable {site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M}
+variable {C Θ «ι» : Type*} [Fintype C] [Fintype «ι»] [T2Space M]
+variable {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M}
 
 /-- The multicenter raw family can be made from the existing literal
 chart indicators; the extension and the Gaussian are not rebuilt. -/
-def spatialGaussianOriginal (D : C → Θ → FixedGaussianMaterial site) :
-    C → GlobalSamplingPrimary Θ n M := fun c ↦ FixedGaussianMaterial.family (D c)
+def spatialGaussianOriginal («D» : C → Θ → FixedGaussianMaterial site) :
+    C → GlobalSamplingPrimary Θ n M := fun c ↦ FixedGaussianMaterial.family («D» c)
 
-theorem spatialGaussianOriginal_fields (D : C → Θ → FixedGaussianMaterial site)
+theorem spatialGaussianOriginal_fields («D» : C → Θ → FixedGaussianMaterial site)
     (c : C) (θ : Θ) :
-    (spatialGaussianOriginal D c).realPosition θ = (D c θ).onManifold (D c θ).nativeReal ∧
-    (spatialGaussianOriginal D c).imagPosition θ = (D c θ).onManifold (D c θ).nativeImag :=
+    (spatialGaussianOriginal «D» c).realPosition θ = («D» c θ).onManifold («D» c θ).nativeReal ∧
+    (spatialGaussianOriginal «D» c).imagPosition θ = («D» c θ).onManifold («D» c θ).nativeImag :=
   ⟨rfl, rfl⟩
 
-theorem spatialGaussianOriginal_supports (D : C → Θ → FixedGaussianMaterial site)
+theorem spatialGaussianOriginal_supports («D» : C → Θ → FixedGaussianMaterial site)
     (c : C) (θ : Θ) :
-    tsupport ((spatialGaussianOriginal D c).realPosition θ) ⊆
-        (D c θ).chart.symm '' (D c θ).body ∧
-    tsupport ((spatialGaussianOriginal D c).imagPosition θ) ⊆
-        (D c θ).chart.symm '' (D c θ).body :=
-  ⟨(D c θ).real_spec.2.1, (D c θ).imag_spec.2.1⟩
+    tsupport ((spatialGaussianOriginal «D» c).realPosition θ) ⊆
+        («D» c θ).chart.symm '' («D» c θ).body ∧
+    tsupport ((spatialGaussianOriginal «D» c).imagPosition θ) ⊆
+        («D» c θ).chart.symm '' («D» c θ).body :=
+  ⟨(«D» c θ).real_spec.2.1, («D» c θ).imag_spec.2.1⟩
 
 /-- A common spatial body may contain the angle-dependent original
 cutoff bodies. Exterior zero follows from those actual placements. -/
-theorem spatialGaussianOriginal_off (D : C → Θ → FixedGaussianMaterial site)
-    (source : C → ι) (body : C → Set X)
-    (same : ∀ c θ, (D c θ).source = source c)
-    (inside : ∀ c θ, (D c θ).body ⊆ body c)
+theorem spatialGaussianOriginal_off («D» : C → Θ → FixedGaussianMaterial site)
+    (source : C → «ι») (body : C → Set X)
+    (same : ∀ c θ, («D» c θ).source = source c)
+    (inside : ∀ c θ, («D» c θ).body ⊆ body c)
     (c : C) (θ : Θ) (x : M)
     (outside : x ∉ (site.chart (source c)).symm '' body c) :
-    (spatialGaussianOriginal D c).realPosition θ x = 0 ∧
-      (spatialGaussianOriginal D c).imagPosition θ x = 0 := by
-  have original : x ∉ (D c θ).chart.symm '' (D c θ).body := by
+    (spatialGaussianOriginal «D» c).realPosition θ x = 0 ∧
+      (spatialGaussianOriginal «D» c).imagPosition θ x = 0 := by
+  have original : x ∉ («D» c θ).chart.symm '' («D» c θ).body := by
     intro hit
     apply outside
     obtain ⟨y, hy, equal⟩ := hit
     refine ⟨y, inside c θ hy, ?_⟩
-    change (site.chart (D c θ).source).symm y = x at equal
+    change (site.chart («D» c θ).source).symm y = x at equal
     simpa only [same c θ] using equal
-  exact ⟨image_eq_zero_of_notMem_tsupport (fun seen ↦ original ((D c θ).real_spec.2.1 seen)),
-    image_eq_zero_of_notMem_tsupport (fun seen ↦ original ((D c θ).imag_spec.2.1 seen))⟩
+  exact ⟨image_eq_zero_of_notMem_tsupport (fun seen ↦ original ((«D» c θ).real_spec.2.1 seen)),
+    image_eq_zero_of_notMem_tsupport (fun seen ↦ original ((«D» c θ).imag_spec.2.1 seen))⟩
 
 end OriginalGaussianFamily
 

@@ -13,6 +13,9 @@ open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEm
 open GlobalEmbedding.Paper.SymmetricSquareNorms
 open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
 
+set_option maxHeartbeats 1600000
+set_option synthInstance.maxHeartbeats 100000
+
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
@@ -41,7 +44,7 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
-local notation "Angles" => Torus (n/20)
+local notation "Angles" => (Fin (n/20) → Real.Angle)
 local notation "Freq" => Frequency (n/20)
 local notation "Arr" => FourColumnFamily n Amb
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
@@ -83,7 +86,8 @@ def slowResidual (A : Slo → Arr) (k : Marks) : Old k.1 →L[ℝ] Nrm k.1 :=
 probe retraction onto the old stress fiber. -/
 theorem slowResidual_shadow (A : Slo → Arr) (k : Marks) :
     shadow D f (slowResidual D raw z sf ds (f := f) A) k=(Nrm k.1).starProjection.comp (Read (A (k.1,k.2.2)) k) := by
-  ext u
+  apply ContinuousLinearMap.ext
+  intro u
   change (Nrm k.1).subtypeL (originalFourierResidual D raw z sf ds k.1 (fun i => ((Nrm k.1).orthogonalProjectionOnto.comp
     (energyColumnOperator (A (k.1,k.2.2) i))).toLinearMap) k.2.1 (ProbeRetraction.original D k.1 u))=_
   simp only [ambientRead,probeRow,ContinuousLinearMap.comp_apply,ContinuousLinearMap.sum_apply,
@@ -116,7 +120,7 @@ local notation "Idx" => indexedOperator (n := n) (M := M) (pos := pos) (Nmin := 
 /-- Evaluation of a fixed probe polynomial against an original stress. -/
 theorem polynomial_read (p : Pol) (k : Marks) (Q : Old k.1) :
     (Nrm k.1).orthogonalProjectionOnto (angularPolynomialValue a p k.2.1 (originalProbes D.atlas k.1 Q))=
-      angularPolynomialValue a (fun j => compressPoly D k.1 (p j)) k.2.1 Q := by
+      angularPolynomialValue a (fun j => compressPoly D (f := f) k.1 (p j)) k.2.1 Q := by
   simp only [angularPolynomialValue,compressPoly,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,
     ContinuousLinearMap.comp_apply,map_sum,map_smul]
 
@@ -126,20 +130,34 @@ def totalRead (v : State) (k : Marks) : G →L[ℝ] Amb := Read v.1 k+angularPol
 theorem totalRead_on_original (v : State) (k : Marks) (Q : (Hold k).ker) :
     (Nrm k.1).orthogonalProjectionOnto (totalRead D raw z sf ds a v k (originalProbes D.atlas k.1 Q))=
       Idx k.1 k.2.2 (fun i => ((Nrm k.1).orthogonalProjectionOnto.comp (energyColumnOperator (v.1 i))).toLinearMap)
-      (fun j => compressPoly D k.1 (v.2 j)) k.2.1 Q := by
+      (fun j => compressPoly D (f := f) k.1 (v.2 j)) k.2.1 Q := by
   rw [totalRead,ContinuousLinearMap.add_apply,map_add,ambientRead_weak D raw z m ρ sf θ d ds ε δ C code f,
     polynomial_read D a,indexedOperator_apply] <;> rfl
+
+private theorem continuous_read_with_polynomial
+    {A B W : Type*} [TopologicalSpace A] [TopologicalSpace B]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] {p : ℕ}
+    (c : J → Frequency p →₀ ℂ) (R : A → B → W) (angle : B → Torus p)
+    (hR : Continuous (fun x : A × B => R x.1 x.2)) (ha : Continuous angle) :
+    Continuous (fun x : (A × (J → W)) × B =>
+      R x.1.1 x.2 + ∑ j, realPolynomial (c j) (angle x.2) • x.1.2 j) := by
+  have hr : Continuous (fun x : (A × (J → W)) × B => R x.1.1 x.2) :=
+    hR.comp (f := fun x : (A × (J → W)) × B => (x.1.1,x.2))
+      ((continuous_fst.comp continuous_fst).prodMk continuous_snd)
+  refine hr.add ?_
+  apply continuous_finset_sum
+  intro j _
+  have coeff : Continuous (fun x : (A × (J → W)) × B => x.1.2 j) :=
+    ((continuous_apply j).comp continuous_snd).comp continuous_fst
+  exact ((realPolynomial (c j)).continuous.comp (ha.comp continuous_snd)).smul coeff
 
 include b in
 theorem totalRead_continuous (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) : Continuous (fun x : State × Marks => totalRead D raw z sf ds a x.1 x.2) := by
-  apply Continuous.add
-  · exact (ambientRead_continuous b D raw z sf ds hf hflag hsite).comp
-      ((continuous_fst.comp continuous_fst).prodMk continuous_snd)
-  · apply continuous_finset_sum
-    intro j _
-    have angle : Continuous (fun x : State × Marks => x.2.2.1) := continuous_fst.comp (continuous_snd.comp continuous_snd)
-    exact ((realPolynomial (a j)).continuous.comp angle).smul (((continuous_apply j).comp continuous_snd).comp continuous_fst)
+  have readCont := ambientRead_continuous b D raw z sf ds (lo := lo) (hi := hi) hf hflag hsite
+  have angleCont : Continuous (fun k : Marks => k.2.1) := continuous_fst.comp continuous_snd
+  exact continuous_read_with_polynomial a (ambientRead D raw z sf ds (lo := lo) (hi := hi))
+    (fun k : Marks => k.2.1) readCont angleCont
 
 include b g in
 theorem materialGood_open (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
@@ -160,7 +178,7 @@ theorem materialGood_open (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x
   have op : IsOpen S := by
     rw [isOpen_iff_mem_nhds]
     intro t ht
-    apply compact_mark_eventually t
+    apply compact_mark_eventually t (fun q : (Slo × State) × Angles => Surjective (test q))
     intro u
     exact (isOpen_surjective_finite_target.preimage ct).mem_nhds (ht u)
   have eq : {t : Slo × State | t.2∈Good t.1} = {t : Slo × State | allFourRankThree t.2.1} ∩ S := by
@@ -257,7 +275,8 @@ theorem materialPathDomain_open (rc : ∀ i,Continuous (R i))
       ext v
       rfl
     simp_rw [eq]
-    exact continuous_const.smul (cf.comp k)
+    have constant : Continuous (fun _ : Point => «λ₀») := continuous_const
+    exact constant.smul (cf.comp k)
   have cup (j : e.samples) : Continuous (fun t : Point => (Ept (y t)).polynomial t.2 t.1.2 j) := by
     have rawJ := (((continuous_apply j).comp continuous_snd).comp params)
     have corr := proj.clm_comp (rawJ.clm_comp input)
@@ -267,7 +286,8 @@ theorem materialPathDomain_open (rc : ∀ i,Continuous (R i))
   have openGood := materialGood_open b D raw z m ρ sf θ d ds ε δ C code g e.fourier href imm hf hflag hsite hinner hs paid
   rw [isOpen_iff_mem_nhds]
   intro p hp
-  apply compact_mark_eventually p
+  apply compact_mark_eventually p (fun q : Point =>
+    (∀ i,vec i q ≠ 0) ∧ (Ept (y q)).realize q.2 q.1.2 ∈ Good (y q))
   intro s
   have nz := (hp s).1
   have live : ∀ᶠ t : Point in 𝓝 (p,s), ∀ i,vec i t≠0 := by
@@ -278,7 +298,13 @@ theorem materialPathDomain_open (rc : ∀ i,Continuous (R i))
     apply ContinuousAt.prodMk _ (continuous_pi cup).continuousAt
     apply continuousAt_pi.mpr
     intro i
-    exact (((rc i).comp cy).continuousAt.div (cvec i).continuousAt.norm (norm_ne_zero_iff.mpr (nz i))).smul (cvec i).continuousAt
+    have hv : ContinuousAt (vec i) (p,s) := (cvec i).continuousAt
+    have nonzero : vec i (p,s) ≠ 0 := nz i
+    have cr : ContinuousAt (fun t : Point => R i (y t)) (p,s) := ((rc i).comp cy).continuousAt
+    have weight : ContinuousAt (fun t : Point => R i (y t) / ‖vec i t‖) (p,s) :=
+      cr.div hv.norm (norm_ne_zero_iff.mpr nonzero)
+    change ContinuousAt (fun t : Point => (R i (y t) / ‖vec i t‖) • vec i t) (p,s)
+    exact weight.smul hv
   exact live.and ((cy.continuousAt.prodMk ce) (openGood.mem_nhds ((hp s).2)))
 
 include hR in
@@ -287,7 +313,7 @@ including the case where the slow space is empty. -/
 theorem positiveRadii_floor (rc : ∀ i,Continuous (R i)) :
     ∃ r : ℝ,0<r ∧ ∀ i y,r<R i y := by
   have each (i : OldLine n) : ∀ᶠ s in 𝓝 (0:ℝ),∀ y : Slo,s<R i y := by
-    apply compact_mark_eventually (0:ℝ)
+    apply compact_mark_eventually (0:ℝ) (fun q : ℝ × Slo => q.1 < R i q.2)
     intro y
     exact (isOpen_lt continuous_fst ((rc i).comp continuous_snd)).mem_nhds (hR i y)
   have near := Filter.eventually_all.mpr each
@@ -363,10 +389,10 @@ theorem elect_prescribed_radii_endpoint (hn : 11≤n)
   change indexedOperator (n := n) (M := M) (pos := pos) (Nmin := Nmin)
     (lo := lo) (hi := hi) (f := f) (code := code) D raw z sf ds m ρ θ d δ C ε' E.fourier y.1 y.2
     (fun i => ((Nrm y.1).orthogonalProjectionOnto.comp (energyColumnOperator (vals y i))).toLinearMap)
-    (fun j => compressPoly D y.1 (liftPoly D y.1 (E.coefficientsAt scale y.1 y.2 j))) ξ Q=v
-  simp only [compress_liftPoly,indexedOperator_apply]
-  rw [E.coefficient_polynomial_original scale y.1 y.2 ξ Q]
-  exact hQ
+    (fun j => compressPoly D (f := f) y.1 (liftPoly D (f := f) y.1 (E.coefficientsAt scale y.1 y.2 j))) ξ Q=v
+  simp only [compress_liftPoly]
+  have evaluation := E.coefficient_polynomial_original scale y.1 y.2 ξ Q
+  exact (congrArg (fun u : Nrm y.1 => res k Q.val + u) evaluation).trans hQ
 
 /-- Choose a coupling below the requested upper bound and one finite
 polynomial for the entire slow slab. After a positive radius is prescribed
