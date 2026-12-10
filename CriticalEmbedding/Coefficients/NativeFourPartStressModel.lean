@@ -324,8 +324,11 @@ theorem elected_packet_full_model_jet (j : Fibre ≃ₗ[ℝ] SymmetricSquare Mod
       else 0
     EqOn (physicalShapeJetAt model) (physicalShapeJetAt actual) (point ⁻¹' (extChartAt IM c).target) := by
   intro inv point T H L packet F model actual
+  have point_cont : Continuous point := by
+    change Continuous (fun v : Model => center + (s : ℝ) • v)
+    fun_prop
   have opened : IsOpen (point ⁻¹' (extChartAt IM c).target) :=
-    (isOpen_extChartAt_target c).preimage (continuous_const.add (continuous_const.smul continuous_id))
+    (isOpen_extChartAt_target (I := IM) c).preimage point_cont
   have equal : EqOn model actual (point ⁻¹' (extChartAt IM c).target) := by
     intro y hy
     have inside : point y∈(extChartAt IM c).target := hy
