@@ -1425,6 +1425,16 @@ private theorem physicalSchwartz_bounded_slice_growth {Q : Type*}
 abbrev PhysicalChirpData (X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X] :=
   ℝ × (X →L[ℝ] ℝ) × (X →L[ℝ] X →L[ℝ] ℝ) × X
 
+private theorem projection_growth (U V : Type*) [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] (L : U →L[ℝ] V) :
+    Function.HasTemperateGrowth (fun p : U => L p) :=
+  L.hasTemperateGrowth
+
+private theorem difference_growth (U V : Type*) [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] (L M : U →L[ℝ] V) :
+    Function.HasTemperateGrowth (fun p : U => L p - M p) :=
+  (L-M).hasTemperateGrowth
+
 def jointPhysicalSchwartzChirp (p : PhysicalChirpData X × X) : ℂ :=
   physicalSchwartzChirp p.1.1 p.1.2.1 p.1.2.2.1 (p.2-p.1.2.2.2)
 
@@ -1438,10 +1448,13 @@ theorem jointPhysicalSchwartzChirp_temperate :
   let tail := (ContinuousLinearMap.snd ℝ ℝ ((X →L[ℝ] ℝ) × (X →L[ℝ] X →L[ℝ] ℝ) × X)).comp src
   let pair := (ContinuousLinearMap.snd ℝ (X →L[ℝ] ℝ) ((X →L[ℝ] X →L[ℝ] ℝ) × X)).comp tail
   let center := (ContinuousLinearMap.snd ℝ (X →L[ℝ] X →L[ℝ] ℝ) X).comp pair
-  have hv : v.HasTemperateGrowth := (arg - center).hasTemperateGrowth
-  have hξ := ((ContinuousLinearMap.fst ℝ (X →L[ℝ] ℝ) ((X →L[ℝ] X →L[ℝ] ℝ) × X)).comp tail).hasTemperateGrowth
-  have hB := ((ContinuousLinearMap.fst ℝ (X →L[ℝ] X →L[ℝ] ℝ) X).comp pair).hasTemperateGrowth
-  have hm := ((ContinuousLinearMap.fst ℝ ℝ ((X →L[ℝ] ℝ) × (X →L[ℝ] X →L[ℝ] ℝ) × X)).comp src).hasTemperateGrowth
+  have hv : v.HasTemperateGrowth := difference_growth (PhysicalChirpData X × X) X arg center
+  have hξ := projection_growth (PhysicalChirpData X × X) (X →L[ℝ] ℝ)
+    ((ContinuousLinearMap.fst ℝ (X →L[ℝ] ℝ) ((X →L[ℝ] X →L[ℝ] ℝ) × X)).comp tail)
+  have hB := projection_growth (PhysicalChirpData X × X) (X →L[ℝ] X →L[ℝ] ℝ)
+    ((ContinuousLinearMap.fst ℝ (X →L[ℝ] X →L[ℝ] ℝ) X).comp pair)
+  have hm := projection_growth (PhysicalChirpData X × X) ℝ
+    ((ContinuousLinearMap.fst ℝ ℝ ((X →L[ℝ] ℝ) × (X →L[ℝ] X →L[ℝ] ℝ) × X)).comp src)
   have hlin : (fun p : PhysicalChirpData X × X => p.1.2.1 (v p)).HasTemperateGrowth :=
     (ContinuousLinearMap.id ℝ (X →L[ℝ] ℝ)).bilinear_hasTemperateGrowth hξ hv
   have hfirst : (fun p : PhysicalChirpData X × X => p.1.2.2.1 (v p)).HasTemperateGrowth :=
@@ -1777,14 +1790,16 @@ theorem jointPhysicalAffine_temperate :
   let pair := (ContinuousLinearMap.snd ℝ (X →L[ℝ] ℝ) ((X →L[ℝ] X →L[ℝ] ℝ) × X)).comp tail
   let center := (ContinuousLinearMap.snd ℝ (X →L[ℝ] X →L[ℝ] ℝ) X).comp pair
   exact (ContinuousLinearMap.id ℝ (X →L[ℝ] X)).bilinear_hasTemperateGrowth
-    whiten.hasTemperateGrowth (arg - center).hasTemperateGrowth
+    (projection_growth (PhysicalTransportData X × X) (X →L[ℝ] X) whiten)
+    (difference_growth (PhysicalTransportData X × X) X arg center)
 
 theorem jointPhysicalPhase_temperate :
     (jointPhysicalPhase (X := X)).HasTemperateGrowth := by
   let chirp := (ContinuousLinearMap.fst ℝ (PhysicalChirpData X) (X →L[ℝ] X)).comp
     (ContinuousLinearMap.fst ℝ (PhysicalTransportData X) X)
   let slice := chirp.prod (ContinuousLinearMap.snd ℝ (PhysicalTransportData X) X)
-  exact jointPhysicalSchwartzChirp_temperate.comp slice.hasTemperateGrowth
+  exact (jointPhysicalSchwartzChirp_temperate (X := X)).comp
+    (projection_growth (PhysicalTransportData X × X) (PhysicalChirpData X × X) slice)
 
 /-- Simultaneous variation of the phase, centre and real coordinate map,
 with the same original Schwartz amplitude. -/
@@ -1802,6 +1817,15 @@ theorem jointPhysicalSchwartzRestore_apply (m : ℝ) (ξ : X →L[ℝ] ℝ)
       physicalSchwartzTransport m ξ B e z f x :=
   (physicalSchwartzTransport_apply m ξ B e z f x).symm
 
+
+private abbrev jetNormOn (U V : Type*) [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] (j : ℕ) : Norm (U [×j]→L[ℝ] V) :=
+  inferInstance
+
+@[reducible] private local instance transportJetNorm (j : ℕ) {V : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    Norm ((PhysicalTransportData X × X) [×j]→L[ℝ] V) :=
+  jetNormOn (PhysicalTransportData X × X) V j
 
 /-- The explicit numerical cost of the original joint transform, from
 the joint growth estimates of its actual phase and affine map. -/
