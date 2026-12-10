@@ -26,6 +26,60 @@ open Stress NativeStress Incidence Incidence.OldRows Incidence.OldClassification
 open Installation.TerminalShapeBudget Installation.TerminalMetricBudget
 open scoped AtlasParameterInstances
 
+namespace HistoryCoordinates
+
+open GlobalEmbedding.NormalPolar Installation.FiniteInstallationFamily CriticalEmbedding.Reference
+open CriticalEmbedding.ThirdBatch07.TerminalMixedGram CriticalEmbedding.NewBatch09
+local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
+local notation "Width" => FiniteInstallationFamily.Scale
+
+local instance {p : ℕ} (S : Submodule ℝ (Eu p)) : CompleteSpace S :=
+  FiniteDimensional.complete ℝ S
+
+section Splitting
+
+variable {n d m k : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M]
+  [IsManifold 𝓘(ℝ,Eu n) ∞ M]
+local notation "IM" => 𝓘(ℝ,Eu n)
+
+/-- The graph polar gives both parts of the initial normal in one map.
+The target is the normal of the actual graph, before the first corrugation. -/
+def terminalGraphSeed (P u : M → Eu d) (b : M → Eu (m+1)) (δ : ℝ)
+    (hu : ContMDiff IM 𝓘(ℝ,Eu d) ∞ u) (hb : ContMDiff IM 𝓘(ℝ,Eu (m+1)) ∞ b)
+    (hi : ∀ x, Injective (mfderiv IM 𝓘(ℝ,Eu d) u x))
+    (door : ProjectionDoor (n:=n) P u) (x : M) :
+    WithLp 2 (Eu (m+1) × normalSpace (I:=IM) P x) →ₗᵢ[ℝ]
+      normalSpace (I:=IM) (Reference.referenceGraph u b δ) x :=
+  let L := graphSplitReader (actualGraphSlope u b δ hi x) (horizontalPolarReader P u door x)
+  let into := L.toLinearMap.codRestrict (normalSpace (I:=IM) (Reference.referenceGraph u b δ) x)
+    (fun z => by
+      rw [actualGraphNormal_eq u b δ hu hb hi x]
+      exact graphSplitReader_mem _ _ z)
+  into.isometryOfInner (fun z t => L.inner_map_map z t)
+
+/-- This reader uses the last state of the very recursion for which the
+adjacent normal projection doors were bought. -/
+def realizedTerminalSplit (data : Recipe M m k) (P u : M → Eu d) (b : M → Eu (m+1)) (δ : ℝ)
+    (hu : ContMDiff IM 𝓘(ℝ,Eu d) ∞ u) (hb : ContMDiff IM 𝓘(ℝ,Eu (m+1)) ∞ b)
+    (hi : ∀ x, Injective (mfderiv IM 𝓘(ℝ,Eu d) u x))
+    (door : ProjectionDoor (n:=n) P u) (weak : Fin k → M → Eu d)
+    (hw : ∀ i x, data.weight i x ≠ 0 → weak i x ∈ normalSpace (I:=IM) P x)
+    (weight : ∀ i x, |data.weight i x|≤1)
+    (unit : ∀ i x, data.weight i x ≠ 0 → inner ℝ (weak i x) (weak i x)=1)
+    (r : Fin m → Width) (μ : Fin m → ℝ) (rp : Width) (up : ℝ)
+    (doors : let cols := actualGraphColumns data P u b δ hi door weak hw
+      let st := realize (n:=n) data cols (Reference.referenceGraph u b δ) r μ rp up
+      ∀ j ≤ m, ProjectionDoor (n:=n) (st j).F (st (j+1)).F) (x : M) :
+    WithLp 2 (Eu (m+1) × normalSpace (I:=IM) P x) →ₗᵢ[ℝ] Eu (d+(m+1)) :=
+  let cols := actualGraphColumns data P u b δ hi door weak hw
+  let valid := actualGraphColumns_valid data P u b δ hu hb hi door weak hw weight unit
+  let carry := realize_carries data cols (Reference.referenceGraph u b δ) r μ rp up valid doors (m+1)
+  (carry.normalIsometry x).comp (terminalGraphSeed P u b δ hu hb hi door x)
+
+end Splitting
+
+end HistoryCoordinates
+
 attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -316,7 +370,7 @@ theorem original_terminal_balance_for_map (terminalMap : M → CriticalEmbedding
 
 local notation "lastLift" => (fun x : M => LinearIsometry.comp
   (LinearIsometryEquiv.toLinearIsometry (inventoryGraphCoordinates «D» h₇))
-  (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
+  (HistoryCoordinates.realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
     place.immersive place.door weak member₄ (fun i x => And.right ((And.left (And.right fields)) i x)) (And.left (And.right (And.right (And.right (And.right fields)))))
     width α pulseWidth αp doors x))
 local notation "Group" => DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))
@@ -342,7 +396,7 @@ theorem originalPaidCopyWeight_reads (g : Group) (k : M → ℝ) (hk : ContMDiff
 local notation "ψ" => originalPaidCopyWeight core copies
 local notation "paidPhase" => (fun i : Fin (bCount+1) => Fin.lastCases (Recipe.pulsePhase innerData) (Recipe.phase innerData) i)
 local notation "paidStrength" => (fun i : Fin (bCount+1) => Fin.lastCases (fun x => Subtype.val (speed x))
-  (fun j : Fin bCount => physicalDonorWeight χ upperSiteLabel strength j.castSucc) i)
+  (fun j : Fin bCount => physicalDonorWeight χ upperSiteLabel strength (Fin.castSucc j)) i)
 local notation "invoice" => nativeFundedMaterials (N := criticalDim n) «D» H₁ z m raw rawSmooth ε ψ
   table lastLift paidPhase paidStrength
 local notation "lastFunded" => terminalInstalledMap table H₁ (fun x => fundedTerminalWeakReader (lastLift x))
