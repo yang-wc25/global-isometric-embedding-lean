@@ -125,12 +125,12 @@ variable (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height)
   (q : Parameter) (u : M → Amb)
 
 local notation "H₁" => Hdebit ε ratios rp rt strength
-local notation "Placed" => OriginalGraphAt g₀ g h₇ height s dist cb db lim f (H₁.family (n := n) A) A price η u
+local notation "Placed" => OriginalGraphAt g₀ g h₇ height s dist cb db lim f (_root_.CriticalEmbedding.Installation.SlowDebit.FourPartData.family (n := n) H₁ A) A price η u
 local notation "physical" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
 local notation "Th" t => Tread B spray q t
 local notation "priceRead" => (∀ τ : M → Time,
-  (Th τ).RowSeparation H₁ ∧ (Th τ).install H₁=H₁ ∧
-    ∀ a x (v w : TangentSpace IM x),(Th τ).meanValue H₁ a x v w=H₁.family a x v w)
+  _root_.CriticalEmbedding.Installation.TerminalFourierData.RowSeparation (Th τ) H₁ ∧ _root_.CriticalEmbedding.Installation.TerminalFourierData.install (Th τ) H₁=H₁ ∧
+    ∀ a x (v w : TangentSpace IM x),_root_.CriticalEmbedding.Installation.TerminalFourierData.meanValue (n := n) (Th τ) H₁ a x v w=_root_.CriticalEmbedding.Installation.SlowDebit.FourPartData.family (n := n) H₁ a x v w)
 
 variable {b «D» raw z m ρ sf θ d ds ε δ C code seed g g₀ h₇ height s dist cb db lim χ weight weak fields}
 variable {hh ratios rp rt strength A price η μ B spray q u}
@@ -4020,7 +4020,7 @@ theorem AffineMeasuredShapeChart.normalized_weighted_row
     simpa only [A,sub_self,map_zero,add_zero,ContinuousLinearMap.id_comp] using eq (inside hy)
   have physical : FullMetricRowJetPrice metric J K (normRow y) := N0 ▸ early
   have derivative := (eq.eventuallyEq_of_mem (op.mem_nhds (inside hy))).fderiv_eq.symm.trans jet
-  have fnSmooth : ContDiffOn ℝ ∞ fn Ω := (smooth.const_smul _).sub contDiffOn_const
+  have fnSmooth : ContDiffOn ℝ ∞ fn Ω := (smooth.const_smul ((s : ℝ)⁻¹)).sub contDiffOn_const
   have price := buy v Ω B op inside fn fnSmooth inject lower slopes μ H hH curves (actual y) U cap
     y hy window metric K physical measured M₁ measuredCost L derivative
   refine ⟨price.1,?_⟩
@@ -4058,7 +4058,7 @@ theorem AffineMeasuredShapeChart.normalized_weighted_frame
   refine ⟨L,rows,frames,?_⟩
   intro v offset Ω Z fn opened inside smooth inject lower slopes ball U Λ cap slope
   let normRef:=fun z=>(firstJetNormal (fderiv ℝ fn z)).starProjection.comp (actual y)
-  have fnSmooth : ContDiffOn ℝ ∞ fn Ω := (smooth.const_smul _).sub contDiffOn_const
+  have fnSmooth : ContDiffOn ℝ ∞ fn Ω := (smooth.const_smul ((s : ℝ)⁻¹)).sub contDiffOn_const
   have normalized := scaled_terminal_shape_reading tensor opened G fn smooth s s.property μ offset
     (fun _=>rfl) normRef (fun _=>ContinuousLinearMap.id ℝ ObsOut)
   have eq : EqOn N.frame
@@ -4284,7 +4284,7 @@ theorem initial_elected_affine_row_frame_prices
     (physical_chart_immersion Fbar nativeFacts.1 nativeFacts.2.1 e (native.maximal i)).1.mono obsTarget
   have normReg:ContDiffOn ℝ ∞ fn Ω:=by
     rw [←centered]
-    exact (reg.const_smul _).sub contDiffOn_const
+    exact (reg.const_smul ((s₀ : ℝ)⁻¹)).sub contDiffOn_const
   have inj:∀z∈Ω,Injective (fderiv ℝ fn z):=by
     intro z hz u v heq
     by_contra hne
@@ -5514,7 +5514,7 @@ theorem reached_normal_projection_price (L α₀:ℝ) (hα:0<α₀) :
   have sf:ContDiffOn ℝ ∞ f₁ O:=by
     have eq:f₁=(fun z=>(terminalWidth:ℝ)⁻¹ • G z-off):=funext centered
     rw [eq]
-    exact (smooth.const_smul _).sub contDiffOn_const
+    exact (smooth.const_smul ((terminalWidth : ℝ)⁻¹)).sub contDiffOn_const
   have lower (z:Model) (hz:z∈O) (u:Model):α₀*‖u‖≤‖fderiv ℝ f₁ z u‖:=
     ((facts.2.2 i z (inside hz).1).1).2 u
   have inject (z:Model) (hz:z∈O):Injective (fderiv ℝ f₁ z):=by
@@ -5537,7 +5537,7 @@ theorem reached_normal_projection_price (L α₀:ℝ) (hα:0<α₀) :
     have hdG:=((smooth.contDiffAt (opened.mem_nhds hz)).differentiableAt (by simp)).hasFDerivAt
     have dEq:fderiv ℝ f₁ z=(terminalWidth:ℝ)⁻¹ • fderiv ℝ G z:=by
       rw [show f₁=(fun z=>(terminalWidth:ℝ)⁻¹ • G z-off) from funext centered]
-      exact ((hdG.const_smul _).sub_const off).fderiv
+      exact ((hdG.const_smul ((terminalWidth : ℝ)⁻¹)).sub_const off).fderiv
     have same:firstJetNormal (fderiv ℝ f₁ z)=firstJetNormal (fderiv ℝ G z):=by
       unfold firstJetNormal
       congr 1
@@ -5717,7 +5717,7 @@ theorem reached_unscaled_affine_frame_price (basis₀ : Basis (Fin n) ℝ Model)
     (physical_chart_immersion Fbar facts.1 facts.2.1 e (native.maximal i)).1.mono (fun _ hz=>(inside hz).2)
   have sf : ContDiffOn ℝ ∞ f₁ O := by
     rw [←centered]
-    exact (smooth.const_smul _).sub contDiffOn_const
+    exact (smooth.const_smul ((terminalWidth : ℝ)⁻¹)).sub contDiffOn_const
   have first (z:Model) (hz:z∈O) := (facts.2.2 i z (inside hz).1).1
   have lowJets (j:ℕ) (hj:j≤2) (z:Model) (hz:z∈O) :
       ‖iteratedFDeriv ℝ j (fderiv ℝ f₁) z‖≤P :=
@@ -6130,7 +6130,7 @@ theorem reached_mtj_frame_on_sampled_band_with_orders (grades : PaidMaterialGrad
   have facts := source.native_source small
   have smooth : ContDiffOn ℝ ∞ G O :=
     (physical_chart_immersion Fbar facts.1 facts.2.1 e (native.maximal i)).1.mono (fun _ hz=>(inside hz).2)
-  have sf : ContDiffOn ℝ ∞ f₁ O := by rw [←centered]; exact (smooth.const_smul _).sub contDiffOn_const
+  have sf : ContDiffOn ℝ ∞ f₁ O := by rw [←centered]; exact (smooth.const_smul ((terminalWidth : ℝ)⁻¹)).sub contDiffOn_const
   have inject (z:Model) (hz:z∈O) : Injective (fderiv ℝ f₁ z) := by
     intro u v eq
     by_contra ne
