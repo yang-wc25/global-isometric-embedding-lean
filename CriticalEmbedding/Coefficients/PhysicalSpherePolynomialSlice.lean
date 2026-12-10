@@ -5,6 +5,9 @@ sphere-product. The constant-polynomial slice inherits the actual
 implicit mark and the same residual target of the large system. -/
 
 noncomputable section
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxHeartbeats 160000
 namespace CriticalEmbedding.Coefficients.FlagStarRows
 
 open Set Function Filter Module Manifold
@@ -33,12 +36,16 @@ theorem RegularProjectionGerm.fixed_parameter {S : (P×W)×Z → Y} {p : P} {w :
   let ins : P →L[ℝ] P×W := ContinuousLinearMap.inl ℝ P W
   have inc : HasFDerivAt i ins p := hasFDerivAt_prodMk_left (𝕜 := ℝ) p w
   let atMark (t : P×W) : Y := S (t,z)
-  have d₀ : DifferentiableAt ℝ atMark (p,w) :=
-    (sm.differentiableAt (by simp)).comp _ (hasFDerivAt_prodMk_left (𝕜 := ℝ) (p,w) z).differentiableAt
+  let freeze (t : P×W) := (t,z)
+  have ds : DifferentiableAt ℝ S (freeze (p,w)) := sm.differentiableAt (by simp)
+  have df : DifferentiableAt ℝ freeze (p,w) :=
+    (hasFDerivAt_prodMk_left (𝕜 := ℝ) (p,w) z).differentiableAt
+  have d₀ : DifferentiableAt ℝ atMark (i p) := ds.comp (p,w) df
   have small : fderiv ℝ (fun v : P => S ((v,w),z)) p = (fderiv ℝ atMark (p,w)).comp ins :=
     (d₀.hasFDerivAt.comp p inc).fderiv
+  have dG : DifferentiableAt ℝ G.residual (i p) := G.residual_smooth.differentiableAt (by simp)
   have dg : fderiv ℝ (G.residual ∘ i) p = (fderiv ℝ G.residual (p,w)).comp ins :=
-    ((G.residual_smooth.differentiableAt (by simp)).hasFDerivAt.comp p inc).fderiv
+    (dG.hasFDerivAt.comp p inc).fderiv
   have eq : fderiv ℝ (G.residual ∘ i) p=G.normal_read.comp (fderiv ℝ (fun v : P => S ((v,w),z)) p) := by
     rw [dg,G.normal_derivative,small] <;> rfl
   refine ⟨eq,?_,?_,?_⟩
@@ -142,9 +149,11 @@ private theorem original_mark_read_smooth (fr : Fr) (U : Set Host)
     ContDiffOn ℝ ∞ (fun k : Mark => Read fr k.1 k.2 a.val+Offset fr k.1 k.2 u) (foot ⁻¹' U) := by
   intro foot
   have hF : ContDiff ℝ ∞ foot := contDiff_const.prodMk (contDiff_fst.prodMk contDiff_const)
-  exact (originalNominatedRead_smooth D raw z sf ds x s b _ _ _ fr _ contDiff_fst.contDiffOn contDiff_snd.contDiffOn
+  exact (originalNominatedRead_smooth (f := f) D raw z sf ds x s b (foot ⁻¹' U)
+    (Prod.fst : Mark → Ang) (Prod.snd : Mark → Nrm x) fr (fun _ => a.val) contDiff_fst.contDiffOn contDiff_snd.contDiffOn
     contDiffOn_const (fun i => (sr i).comp hF.contDiffOn (mapsTo_preimage _ _))).add
-      (originalNominatedOffset_smooth x s c b _ _ _ _ fr contDiff_fst.contDiffOn contDiff_snd.contDiffOn
+      (originalNominatedOffset_smooth (f := f) x s c b (foot ⁻¹' U)
+        (Prod.fst : Mark → Ang) (Prod.snd : Mark → Nrm x) (fun _ => u) fr contDiff_fst.contDiffOn contDiff_snd.contDiffOn
         contDiffOn_const (fun i => (hs i).comp hF.contDiffOn (mapsTo_preimage _ _)))
 
 theorem spherePolynomialEquation_smooth (hR : ∀ i,0<R i) (fr : Fr) (U : Set Host)
@@ -272,11 +281,17 @@ theorem physical_sphere_polynomial_normal_with_frame (metric : ContMDiffRiemanni
         (span _ count) v (fun i => h i.val)) rank
   have full : Surjective (fderiv ℝ (fun q : Par => S (q,k)) (0,u)) := by
     let F (q : Par) : FC := S (q,k)
-    have df : DifferentiableAt ℝ F (0,u) := (baseSm.differentiableAt (by simp)).comp _
-      (hasFDerivAt_prodMk_left (𝕜 := ℝ) (0,u) k).differentiableAt
+    let insertMark (q : Par) := (q,k)
+    let insertPoly (v : Tg) := (v,u)
+    have ds : DifferentiableAt ℝ S (insertMark (0,u)) := baseSm.differentiableAt (by simp)
+    have d₁ : DifferentiableAt ℝ insertMark (0,u) :=
+      (hasFDerivAt_prodMk_left (𝕜 := ℝ) ((0,u) : Par) k).differentiableAt
+    have df : DifferentiableAt ℝ F (insertPoly 0) := ds.comp (0,u) d₁
+    have di : HasFDerivAt insertPoly (ContinuousLinearMap.inl ℝ Tg Pol) 0 :=
+      hasFDerivAt_prodMk_left (𝕜 := ℝ) (0:Tg) u
     have h : fderiv ℝ (fun v : Tg => S ((v,u),k)) 0 =
         (fderiv ℝ F (0,u)).comp (ContinuousLinearMap.inl ℝ Tg Pol) :=
-      (df.hasFDerivAt.comp 0 (hasFDerivAt_prodMk_left (𝕜 := ℝ) (0:Tg) u)).fderiv
+      (df.hasFDerivAt.comp 0 di).fderiv
     intro y
     obtain ⟨t,ht⟩ := fixed y
     have atT : fderiv ℝ (fun v : Tg => S ((v,u),k)) 0 t = fderiv ℝ F (0,u) (t,0) :=
