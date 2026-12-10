@@ -22,7 +22,7 @@ variable {X Z : Type*}
   [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
   (M : MaterialCubicOperator Z X)
 
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+private local instance psbSubBilinAddCommGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
 /-- Any open piece of dimension greater than dim L + J contains an
@@ -88,7 +88,9 @@ theorem exists_open_independent_squares
     intro i
     apply continuousAt_pi.mpr
     intro k
-    have hu := (hφ.continuousOn.continuousAt (hU.mem_nhds (hz i))).comp (continuous_apply i).continuousAt
+    have hu : ContinuousAt (fun y : Fin 2 → RealChartSpace d => φ (y i)) z :=
+      ContinuousAt.comp (g := φ) (f := fun y : Fin 2 → RealChartSpace d => y i) (x := z)
+        (hφ.continuousOn.continuousAt (hU.mem_nhds (hz i))) ((continuous_apply i).continuousAt (x := z))
     change ContinuousAt (fun y : Fin 2 → RealChartSpace d => M (base k) (φ (y i)) (φ (y i))) z
     exact ((M (base k)).continuous.continuousAt.comp hu).clm_apply hu
   have hl : ∀ᶠ y : Fin 2 → RealChartSpace d in 𝓝 z, ∀ i, y i ∈ U :=
@@ -156,7 +158,9 @@ theorem squareZeroCone_projective_cover {t : ℕ} (hbound : SquareZeroBranchBoun
     intro v _
     cases a with
     | inl a => exact ((ContinuousLinearMap.proj i : RealChartSpace n →L[ℝ] ℝ).analyticAt v).sub analyticAt_const
-    | inr a => exact ((M (F (b a))).analyticAt_bilinear (e.symm v,e.symm v)).comp
+    | inr a =>
+      exact AnalyticAt.comp (f := fun x : RealChartSpace n => (e.symm x, e.symm x))
+        ((M (F (b a))).analyticAt_bilinear (e.symm v, e.symm v))
         ((e.symm.analyticAt v).prod (e.symm.analyticAt v))
   have hz (i : Fin n) (v : RealChartSpace n) :
       (∀ a, eqn i a v = 0) ↔ v i=1 ∧ e.symm v ∈ materialSquareZeroCone M F := by
@@ -216,13 +220,13 @@ variable {K H Z S X : Type*}
   [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
   [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
-  {p t : ℕ} (j : K × H ≃L[ℝ] Z) (M : S → MaterialCubicOperator Z X)
+  {p t : ℕ} (j : (K × H) ≃L[ℝ] Z) (M : S → MaterialCubicOperator Z X)
   (O : Set S) (hO : IsOpen O) (hM : ContDiffOn ℝ ∞ M O)
   (D : Set (RealChartSpace p × S)) (hD : IsOpen D)
   (T : RealChartSpace p × S → K →L[ℝ] H) (hT : ContDiffOn ℝ ∞ T D)
   (ht : ∀ x ∈ D, Function.Surjective (fderiv ℝ (fun q => T (q,x.2)) x.1))
 
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+private local instance psbSubBilinAddCommGroup2 (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
 include hO hM hD hT ht in
@@ -258,8 +262,21 @@ variable {Z V X S A : Type*}
   [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
   {p t : ℕ} (B : Z →L[ℝ] V) (hB : Function.Surjective B)
 
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+private local instance psbSubBilinAddCommGroup3 (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
+
+private theorem psb_surjective_fderiv_fst {p : ℕ} {U V A : Type*}
+    [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup A] [NormedSpace ℝ A]
+    {f : RealChartSpace p → (U →L[ℝ] V)} {g : RealChartSpace p → A} {x : RealChartSpace p}
+    (hf : HasFDerivAt (fun q => (f q, g q)) (fderiv ℝ (fun q => (f q, g q)) x) x)
+    (hs : Function.Surjective (fderiv ℝ (fun q => (f q, g q)) x)) :
+    Function.Surjective (fderiv ℝ f x) := by
+  rw [(HasFDerivAt.fst hf).fderiv]
+  intro y
+  obtain ⟨v, hv⟩ := hs (y, 0)
+  exact ⟨v, congrArg Prod.fst hv⟩
 
 /-- The measured graph of the original compression produces the countable
 low-dimensional projective cover at every qualifying mark after a single
@@ -286,15 +303,8 @@ theorem ae_measured_squareZero_projective_cover
           ∃ i z, z ∈ U i ∧ ∃ c : ℝ, c ≠ 0 ∧ c • x = γ i z := by
   let T := fun x => supportedRankKernelGraph B hB (C x)
   have ht (x : RealChartSpace p × S) (hx : x ∈ D) :
-      Function.Surjective (fderiv ℝ (fun q => T (q,x.2)) x.1) := by
-    let f := fun q : RealChartSpace p => (T (q,x.2),second (q,x.2))
-    let π := ContinuousLinearMap.fst ℝ (B.ker →L[ℝ] B.kerᗮ) A
-    have h := π.hasFDerivAt.comp x.1 (show HasFDerivAt f (fderiv ℝ f x.1) x.1 from (hraw x hx).1)
-    change Function.Surjective (fderiv ℝ (π ∘ f) x.1)
-    rw [h.fderiv]
-    intro z
-    obtain ⟨v,hv⟩ := (hraw x hx).2 (z,0)
-    exact ⟨v,congrArg Prod.fst hv⟩
+      Function.Surjective (fderiv ℝ (fun q => T (q,x.2)) x.1) :=
+    psb_surjective_fderiv_fst (hraw x hx).1 (hraw x hx).2
   filter_upwards [ae_parallelSquare_branch_bound (supportedRankKernelCoordinates B) M O hO hM D hD T hΨ.fst ht hcost] with q hq
   intro s hs hD' hW hsym J hcostJ hsingle
   have h := hq s hs hD' hW hsym J hcostJ hsingle

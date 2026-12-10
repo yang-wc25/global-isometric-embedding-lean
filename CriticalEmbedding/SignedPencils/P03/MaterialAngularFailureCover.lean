@@ -8,6 +8,7 @@ exceptional set of the full material evaluation after the measured
 compression election. Both parts are covered projectively. -/
 
 noncomputable section
+set_option maxHeartbeats 1200000
 
 namespace CriticalEmbedding.SignedPencils.P03
 
@@ -99,7 +100,9 @@ theorem low_angular_failure_projective_cover (R t : ℕ)
       · change finrank ℝ (A (e.symm (e (c • x)))).ker = _
         rw [e.symm_apply_apply,hker,materialKernelRieszPencil_ker]
       · change ¬ Function.Surjective ((rankQNormalBlock (A (e.symm (e (c • x))))).comp D)
-        rw [e.symm_apply_apply]; exact hbad
+        have hcong : ∀ y : X, y = c • x → ¬ Function.Surjective ((rankQNormalBlock (A y)).comp D) := by
+          rintro _ rfl; exact hbad
+        exact hcong _ (e.symm_apply_apply _)
     rw [hb k] at hmem
     obtain ⟨a,z,hz,heq⟩ := mem_iUnion.mp hmem
     exact ⟨⟨k,a,z,hz⟩,z,hz,c,hc',(e.symm_apply_apply _).symm.trans (congrArg e.symm heq.symm)⟩

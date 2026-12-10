@@ -14,14 +14,15 @@ namespace CriticalEmbedding.SignedPencils.P03
 
 open Module Set Submodule Filter Topology MeasureTheory GlobalEmbedding.Paper SignedPencilScratch
 open scoped ContDiff MeasureTheory
+set_option maxHeartbeats 1200000
 
 section Labels
 
-variable {X K E : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
+variable {X K E : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
   [AddCommGroup K] [Module ℝ K] [FiniteDimensional ℝ K] [AddCommGroup E] [Module ℝ E]
   (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E) (P : Submodule ℝ X)
-local instance : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
-local instance : AddCommGroup C.ker := Module.addCommMonoidToAddCommGroup ℝ
+private local instance afbeLabelsSubBilinAddCommGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+private local instance afbeLabelsKerAddCommGroup : AddCommGroup C.ker := Module.addCommMonoidToAddCommGroup ℝ
 
 theorem orderedFailure_of_original_bases {G r : ℕ} (u : Fin G → X)
     (e : K ≃ₗ[ℝ] C.ker) (F : K →ₗ[ℝ] W) (he : ∀ k, F k = (e k : W))
@@ -53,34 +54,30 @@ variable {X Z K E : Type*}
   [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]
   [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
   (M : MaterialCubicOperator Z X)
-local notation "W₀" => materialCubicHeld M
-local instance : AddCommGroup W₀ := Module.addCommMonoidToAddCommGroup ℝ
-variable (C : W₀ →ₗ[ℝ] E) (P : Submodule ℝ X)
-local instance : AddCommGroup C.ker := Module.addCommMonoidToAddCommGroup ℝ
-
-/-- A normalized branch of actual failed angular normals provides a
-nonempty open product of eligible tuples in the original frame, including
-the nonparallel condition needed by the Schur witness variation. -/
-theorem angular_failure_branch_eligible_product
-    {G r d t : ℕ} (T : K →ₗ[ℝ] Z) (e : K ≃ₗ[ℝ] C.ker)
-    (he : ∀ k, materialCubicRow M (T k) = (e k : W₀))
+private local instance afbePatchSubBilinAddCommGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+  Module.addCommMonoidToAddCommGroup ℝ
+private theorem angular_failure_branch_eligible_product_aux
+    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E) (P : Submodule ℝ X)
+    {G r d t : ℕ} (T : K →ₗ[ℝ] Z) (row : K →ₗ[ℝ] W) (e : K ≃ₗ[ℝ] C.ker)
+    (he : ∀ k, row k = (e k : W))
+    (hrow : ∀ k, (row k : LinearMap.BilinForm ℝ X) = materialCubicForm M (T k))
     (hSq : SquareZeroBranchBound M T t) (hd : t ≤ d)
-    (hW : finrank ℝ W₀ = 2*finrank ℝ X-1) (hsq : finrank ℝ C.ker = finrank ℝ X)
-    (hsym : ∀ q : W₀, ∀ x y : X, (q : LinearMap.BilinForm ℝ X) x y = (q : LinearMap.BilinForm ℝ X) y x)
-    (J R : ℕ) (hsingle : ∀ u : X, u ≠ 0 → finrank ℝ ((W₀).subtype.flip u).ker ≤ finrank ℝ X-1+J)
-    (hdouble : ∀ v w : X, LinearIndependent ℝ ![v,w] → finrank ℝ (doubleStressKernel W₀ v w) ≤ J)
-    (hrank : ∀ q : C.ker, q ≠ 0 → R ≤ finrank ℝ (kernelForm W₀ C q).range)
+    (hW : finrank ℝ W = 2*finrank ℝ X-1) (hsq : finrank ℝ C.ker = finrank ℝ X)
+    (hsym : ∀ q : W, ∀ x y : X, (q : LinearMap.BilinForm ℝ X) x y = (q : LinearMap.BilinForm ℝ X) y x)
+    (J R : ℕ) (hsingle : ∀ u : X, u ≠ 0 → finrank ℝ (W.subtype.flip u).ker ≤ finrank ℝ X-1+J)
+    (hdouble : ∀ v w : X, LinearIndependent ℝ ![v,w] → finrank ℝ (doubleStressKernel W v w) ≤ J)
+    (hrank : ∀ q : C.ker, q ≠ 0 → R ≤ finrank ℝ (kernelForm W C q).range)
     (U : Set (RealChartSpace d)) (hU : IsOpen U) (hne : U.Nonempty)
     (φ : RealChartSpace d → X) (hφ : ContDiffOn ℝ ∞ φ U)
     (hi : ∀ z ∈ U, Function.Injective (fderiv ℝ φ z)) (ell : StrongDual ℝ X) (hn : ∀ z ∈ U, ell (φ z) = 1)
-    (hlvl : ∀ z ∈ U, finrank ℝ (rightAt W₀ C (φ z)) = r)
-    (hbad : ∀ z ∈ U, ¬ Function.Surjective (intrinsicTerminalSchur W₀ P C (φ z)))
+    (hlvl : ∀ z ∈ U, finrank ℝ (rightAt W C (φ z)) = r)
+    (hbad : ∀ z ∈ U, ¬ Function.Surjective (intrinsicTerminalSchur W P C (φ z)))
     (hleft : r*G+finrank ℝ X < d+R) (hright : r*G+J < d) :
     ∃ (V : Set (Fin G → RealChartSpace d)) (z : Fin G → RealChartSpace d),
       IsOpen V ∧ z ∈ V ∧
       ContDiffAt ℝ ∞ (fun y : Fin G → RealChartSpace d => fun i => cubicKernelCoordinatesEquiv X (φ (y i))) z ∧
       Function.Injective (fderiv ℝ (fun y : Fin G → RealChartSpace d => fun i => cubicKernelCoordinatesEquiv X (φ (y i))) z) ∧
-      ∀ y ∈ V, orderedSchurFailureTuple W₀ P r ((materialCubicRow M).comp T) (fun i => φ (y i)) := by
+      ∀ y ∈ V, orderedSchurFailureTuple W P r row (fun i => φ (y i)) := by
   classical
   have hnonzero (x) (hx : x ∈ U) : φ x ≠ 0 := fun h => one_ne_zero ((hn x hx).symm.trans (by rw [h,map_zero]))
   obtain ⟨a,ha,ha'⟩ : ∃ a ∈ U, φ a ∉ materialSquareZeroCone M T := by
@@ -90,7 +87,7 @@ theorem angular_failure_branch_eligible_product
     ((materialSquareZeroCone_closed M T).isOpen_compl.mem_nhds ha')
   obtain ⟨U',hu',ho',haU'⟩ := mem_nhds_iff.mp (inter_mem (hU.mem_nhds ha) hnear)
   have hsub : U' ⊆ U := fun _ h => (hu' h).1
-  obtain ⟨V,hV,⟨z,hz⟩,_,hpair⟩ := exists_open_independent_projective_direction_tuples W₀ C
+  obtain ⟨V,hV,⟨z,hz⟩,_,hpair⟩ := exists_open_independent_projective_direction_tuples W C
     hW hsq hsym J R hsingle hdouble hrank U' ho' ⟨a,haU'⟩ φ (hφ.mono hsub) (fun y h => hi y (hsub h))
     ell (fun y h => hn y (hsub h)) (fun y h => hlvl y (hsub h)) G hleft hright
   let c := (cubicKernelCoordinatesEquiv X).toContinuousLinearEquiv
@@ -111,14 +108,41 @@ theorem angular_failure_branch_eligible_product
     exact fun x y h => funext fun i => hi (z i) (hzi i) (c.injective (congrFun h i))
   · intro y hy
     obtain ⟨hyU,_,L,B,hL,hR⟩ := hpair y hy
-    refine orderedFailure_of_original_bases W₀ C P _ e _ he L B hL hR ?_ (fun i => hbad _ (hsub (hyU i)))
+    refine orderedFailure_of_original_bases W C P _ e row he L B hL hR ?_ (fun i => hbad _ (hsub (hyU i)))
     intro i h
     apply (hu' (hyU i)).2
     intro k
-    have hread := DFunLike.congr_fun (show pencilAt W₀ C (φ (y i)) (φ (y i)) = 0 from h) (e k)
-    change ((e k : W₀) : LinearMap.BilinForm ℝ X) (φ (y i)) (φ (y i)) = 0 at hread
-    rw [← he] at hread
+    have hread := DFunLike.congr_fun (show pencilAt W C (φ (y i)) (φ (y i)) = 0 from h) (e k)
+    change ((e k : W) : LinearMap.BilinForm ℝ X) (φ (y i)) (φ (y i)) = 0 at hread
+    rw [← he k, hrow k] at hread
     exact hread
+
+/-- A normalized branch of actual failed angular normals provides a
+nonempty open product of eligible tuples in the original frame, including
+the nonparallel condition needed by the Schur witness variation. -/
+theorem angular_failure_branch_eligible_product
+    (C : materialCubicHeld M →ₗ[ℝ] E) (P : Submodule ℝ X)
+    {G r d t : ℕ} (T : K →ₗ[ℝ] Z) (e : K ≃ₗ[ℝ] C.ker)
+    (he : ∀ k, materialCubicRow M (T k) = (e k : materialCubicHeld M))
+    (hSq : SquareZeroBranchBound M T t) (hd : t ≤ d)
+    (hW : finrank ℝ (materialCubicHeld M) = 2*finrank ℝ X-1) (hsq : finrank ℝ C.ker = finrank ℝ X)
+    (hsym : ∀ q : materialCubicHeld M, ∀ x y : X, (q : LinearMap.BilinForm ℝ X) x y = (q : LinearMap.BilinForm ℝ X) y x)
+    (J R : ℕ) (hsingle : ∀ u : X, u ≠ 0 → finrank ℝ ((materialCubicHeld M).subtype.flip u).ker ≤ finrank ℝ X-1+J)
+    (hdouble : ∀ v w : X, LinearIndependent ℝ ![v,w] → finrank ℝ (doubleStressKernel (materialCubicHeld M) v w) ≤ J)
+    (hrank : ∀ q : C.ker, q ≠ 0 → R ≤ finrank ℝ (kernelForm (materialCubicHeld M) C q).range)
+    (U : Set (RealChartSpace d)) (hU : IsOpen U) (hne : U.Nonempty)
+    (φ : RealChartSpace d → X) (hφ : ContDiffOn ℝ ∞ φ U)
+    (hi : ∀ z ∈ U, Function.Injective (fderiv ℝ φ z)) (ell : StrongDual ℝ X) (hn : ∀ z ∈ U, ell (φ z) = 1)
+    (hlvl : ∀ z ∈ U, finrank ℝ (rightAt (materialCubicHeld M) C (φ z)) = r)
+    (hbad : ∀ z ∈ U, ¬ Function.Surjective (intrinsicTerminalSchur (materialCubicHeld M) P C (φ z)))
+    (hleft : r*G+finrank ℝ X < d+R) (hright : r*G+J < d) :
+    ∃ (V : Set (Fin G → RealChartSpace d)) (z : Fin G → RealChartSpace d),
+      IsOpen V ∧ z ∈ V ∧
+      ContDiffAt ℝ ∞ (fun y : Fin G → RealChartSpace d => fun i => cubicKernelCoordinatesEquiv X (φ (y i))) z ∧
+      Function.Injective (fderiv ℝ (fun y : Fin G → RealChartSpace d => fun i => cubicKernelCoordinatesEquiv X (φ (y i))) z) ∧
+      ∀ y ∈ V, orderedSchurFailureTuple (materialCubicHeld M) P r ((materialCubicRow M).comp T) (fun i => φ (y i)) :=
+  angular_failure_branch_eligible_product_aux M (materialCubicHeld M) C P T ((materialCubicRow M).comp T) e
+    he (fun _ => rfl) hSq hd hW hsq hsym J R hsingle hdouble hrank U hU hne φ hφ hi ell hn hlvl hbad hleft hright
 
 end Patch
 
@@ -131,13 +155,13 @@ variable {X S K H Z Y : Type*}
   [NormedAddCommGroup H] [NormedSpace ℝ H] [FiniteDimensional ℝ H]
   [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
   [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
-  {p t G r J : ℕ} (j : K × H ≃L[ℝ] Z) (M : S → MaterialCubicOperator Z X) (τ : S → Y →L[ℝ] X)
+  {p t G r J : ℕ} (j : (K × H) ≃L[ℝ] Z) (M : S → MaterialCubicOperator Z X) (τ : S → Y →L[ℝ] X)
   (O : Set S) (hO : IsOpen O) (hM : ContDiffOn ℝ ∞ M O) (hτ : ContDiffOn ℝ ∞ τ O)
   (hZ : finrank ℝ Z = 2*finrank ℝ X-1) (hn : 1 ≤ finrank ℝ X)
   (D : Set (RealChartSpace p × S)) (hD : IsOpen D)
   (T : RealChartSpace p × S → K →L[ℝ] H) (hT : ContDiffOn ℝ ∞ T D)
   (ht : ∀ x ∈ D, Function.Surjective (fderiv ℝ (fun q => T (q,x.2)) x.1))
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+private local instance afbeBoundsSubBilinAddCommGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
 /-- Failure of the actual restricted normal on a normalized immersed branch
@@ -169,10 +193,9 @@ theorem ae_angular_failure_branch_bound {E : Type*} [AddCommGroup E] [Module ℝ
   have heach (a : {d : ℕ // t ≤ d}) := ae_movingSchur_original_kernelGraph (r := r) (J := J) (G := G) (d := a.val)
     j M τ O hO hM hτ hZ hn D hD T hT ht (hschur.trans_le (Nat.add_le_add_right (Nat.mul_le_mul_left G a.property) _))
   filter_upwards [ae_parallelSquare_branch_bound j M O hO hM D hD T hT ht hsquare,ae_all_iff.mpr heach] with q hsqraw hraw
-  intro s hs hD' C e he hM' hτ' hsq hsym hsingle hdouble R hR hleft d U φ ell hU hne hφ hi hnorm hlevel hbad
+  intro s hs hD' W F C e he hM' hτ' hsq hsym hsingle hdouble R hR hleft d U φ ell hU hne hφ hi hnorm hlevel hbad
   by_contra! hd
   have hW := (materialCubicRowEquiv (M s) hM').finrank_eq.symm.trans hZ
-  let F := originalGraphFrame j (T (q,s))
   obtain ⟨V,z,hV,hz,hsm,hinj,hprod⟩ := angular_failure_branch_eligible_product (M s) C (τ s).range
     F e he (hsqraw s hs hD' hW hsym J hJ hsingle) hd hW hsq hsym J R hsingle hdouble hR U hU hne φ hφ hi
     ell hnorm hlevel hbad (hleft.trans_le (Nat.add_le_add_right hd _)) (hright.trans_le hd)

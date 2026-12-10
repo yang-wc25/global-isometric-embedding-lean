@@ -26,7 +26,7 @@ variable {K N Z X : Type*}
   (M : MaterialCubicOperator Z X) (hi : Function.Injective (materialCubicForm M))
   (C : Z →L[ℝ] N) (hp : (supportedKernelRightBlock (supportedRankKernelChartOperator B hB C)).IsInvertible)
 
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+private local instance mafdSubBilinAddCommGroup1 (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
 include hp in
@@ -74,7 +74,7 @@ variable {Z N V S X Y : Type*}
   (hr : ∀ z ∈ D, Function.Surjective (fderiv ℝ (fun q =>
     (supportedRankKernelGraph B hB (C (q,z.2)),sec (q,z.2))) z.1))
 
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+private local instance mafdSubBilinAddCommGroup2 (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
 include hO hM hτ hD hpiv hF hr in
@@ -98,11 +98,8 @@ theorem ae_supported_angular_branch_bounds
   have heach (b : {d : ℕ // t ≤ d}) := ae_secondReading_angular_failure_tuples (d := b.val) (G := G) (r := r) (J := J)
     j M τ O hO hM hτ hZ hn D hD F hF hr (hcost.trans_le (Nat.add_le_add_right (Nat.mul_le_mul_left G b.property) _))
   filter_upwards [ae_secondReading_square_branch_bound j M O hO hM D hD F hF hr hsquare,ae_all_iff.mpr heach] with q hsqraw hraw
-  intro a ha hs hi hτi hsym hsingle hdouble R hR hleft d U φ ell hU hne hφ him hnorm hlevel hbad
-  let s := (a,sec (q,a))
+  intro a ha s hs hi hτi W D₀ hsym hsingle hdouble R hR hleft d U φ ell hU hne hφ him hnorm hlevel hbad
   let T := originalGraphFrame j (F (q,a)).1
-  let W := materialCubicHeld (M s)
-  let D₀ := supportedMaterialResidual (M s) hi (C (q,a))
   obtain ⟨e,he⟩ := supportedAngularKernelEquiv B hB (M s) hi (C (q,a)) (hpiv _ ha)
   have hW := (materialCubicRowEquiv (M s) hi).finrank_eq.symm.trans hZ
   have hsq : finrank ℝ D₀.ker=finrank ℝ X := e.finrank_eq.symm.trans hk
@@ -136,7 +133,7 @@ variable {Z N V S X Y : Type*}
   (hF : ContDiffOn ℝ ∞ (fun z => (supportedRankKernelGraph B hB (C z),sec z)) D)
   (hr : ∀ z ∈ D, Function.Surjective (fderiv ℝ (fun q => (supportedRankKernelGraph B hB (C (q,z.2)),sec (q,z.2))) z.1))
 
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+private local instance mafdSubBilinAddCommGroup3 (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
 include hO hM hτ hD hpiv hF hr in
@@ -191,6 +188,7 @@ theorem ae_supported_full_terminal_angular_bounds
       B hB M τ O hO hM hτ D hD C sec hpiv hF hr h₁ h₂ hk hsq h64 hJ (by simpa [mul_comm] using hR64)
     exact hs₁.and hs₂
   filter_upwards [ae_all_iff.mpr heach] with q hq
+  dsimp only
   intro a ha hs hi hτi hsym hsingle hdouble hrank
   constructor
   · intro r hr'

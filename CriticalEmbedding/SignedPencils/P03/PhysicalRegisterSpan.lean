@@ -165,6 +165,7 @@ theorem actualBasicRegister_character (g : N → M → ℝ) (basic : Fin p → N
   rw [h]
   simp only [s,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,smul_eq_mul,dotProduct,
     register_tuple_derivative g basic x hg]
+  rfl
 
 /-- Reading the basic field derivatives on a primal tangent frame gives
 precisely the finite jet used in the raw score matrix. -/
@@ -191,7 +192,7 @@ variable {E H M N D Site J X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {color : Fin (2*(n/2)) → Bool} {count : D → ℕ} {live : ∀ d, Fin (count d) ↪ N}
     {active : D → Finset Site} {name : Site → Finset (Fin (2*(n/2)))}
 
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+private local instance prsSubBilinAddCommGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
 theorem actualBasicRegister_dimension (h : MaterialRankInertia I g joint basic color count live active name)
@@ -357,6 +358,13 @@ variable {E H M N K J : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Finit
     [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
     [Fintype N] [Fintype K] [Fintype J] {n p r k : ℕ}
 
+private local instance prsTangentNormed (x : M) : NormedAddCommGroup (TangentSpace I x) :=
+  inferInstanceAs (NormedAddCommGroup E)
+private local instance prsTangentSpace (x : M) : NormedSpace ℝ (TangentSpace I x) :=
+  inferInstanceAs (NormedSpace ℝ E)
+private local instance prsTangentFinite (x : M) : FiniteDimensional ℝ (TangentSpace I x) :=
+  inferInstanceAs (FiniteDimensional ℝ E)
+
 /-- Use the true derivative of the original material chart to identify
 the manifold register with the same affine jet array used by raw
 deletion. This also identifies each terminal scalar derivative with
@@ -403,11 +411,12 @@ theorem affine_material_register_identification
     simpa using hi i
   refine ⟨hi,hmap,?_⟩
   intro j
-  rw [← actualBasicRegister_character g basic x hd σ chars j,hmap]
+  refine (actualBasicRegister_character g basic x hd σ chars j).symm.trans ?_
+  rw [hmap]
   funext a
   have h := congrFun (characterMaterialMap_row (Pi.basisFun ℝ (Fin n)) reg spec (chars j)) a
   change (Pi.basisFun ℝ (Fin n)).repr _ a=characterJetFirst (chars j) reg spec a at h
-  simpa only [Pi.basisFun_repr] using h
+  simpa only [Pi.basisFun_repr, physicalRegisterLabels] using h
 
 end SameAffineRegister
 

@@ -52,7 +52,7 @@ theorem absolute_measured_group_costs (c : ℝ) (hc : 0≤c) :
     exact_mod_cast (show 1≤n by omega)
   have hJplus : ((J+1 : ℕ) : ℝ)≤(c+1)*Real.sqrt (n : ℝ) := by
     push_cast
-    nlinarith
+    linarith [hJ, hsqrt]
   refine ⟨hlarge,hrn,ht,fun r hr => hs n hn r (J+1) hr hJplus,hleft',hweak',?_,?_,?_,?_⟩
   all_goals omega
 
@@ -62,6 +62,9 @@ variable {Z N X : Type*}
     [NormedAddCommGroup Z] [InnerProductSpace ℝ Z] [FiniteDimensional ℝ Z]
     [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N]
     [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+
+private local instance msgeResSubBilinAddCommGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+  Module.addCommMonoidToAddCommGroup ℝ
 
 /-- The supported pivot and the original held dimensions imply that
 the actual residual is onto. There is no separate residual epimorphism
@@ -110,7 +113,7 @@ variable {I Z N V S X : Type*} [Fintype I]
     [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
     [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
 
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+private local instance msgeCommonSubBilinAddCommGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
 /-- The original terminal labels, with values in their actual span.
@@ -159,13 +162,20 @@ theorem single_stress_kernel_bound_of_double_all_dimensions
       change ((W.subtype.flip x) w.val.val,(W.subtype.flip y) w.val.val) = (0,0)
       exact Prod.ext w.val.property w.property
   have hi : Function.Injective inc := fun _ _ h =>
-    Subtype.ext (Subtype.ext (congrArg Subtype.val h))
+    Subtype.ext (Subtype.ext (congrArg (Subtype.val : doubleStressKernel W x y → W) h))
   have hk : finrank ℝ T.ker ≤ J :=
     ((LinearEquiv.ofInjective inc hi).finrank_eq.le.trans inc.range.finrank_le).trans (hdouble x y hxy)
   have ha := Subspace.finrank_add_finrank_dualCoannihilator_eq T.range
   have ht := T.finrank_range_add_finrank_ker
+  have hrange : finrank ℝ T.range ≤ finrank ℝ X - 1 := by
+    have hlt : finrank ℝ T.range < finrank ℝ X := by
+      calc finrank ℝ T.range < finrank ℝ T.range + finrank ℝ T.range.dualCoannihilator :=
+            Nat.lt_add_of_pos_right hpos
+        _ = finrank ℝ X := ha
+    exact Nat.le_sub_one_of_lt hlt
   change finrank ℝ K ≤ finrank ℝ X - 1 + J
-  omega
+  calc finrank ℝ K = finrank ℝ T.range + finrank ℝ T.ker := ht.symm
+    _ ≤ (finrank ℝ X - 1) + J := Nat.add_le_add hrange hk
 
 /-- Specialization of the single-kernel estimate to spaces with an
 independent second direction. -/

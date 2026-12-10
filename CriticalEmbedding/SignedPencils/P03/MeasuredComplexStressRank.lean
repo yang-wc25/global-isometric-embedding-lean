@@ -105,7 +105,7 @@ theorem real_bilinear_matrix_rank (b : Basis (Fin n) ℝ X) (Q : LinearMap.Bilin
     ext i j
     simp [LinearMap.BilinForm.toMatrix_apply,LinearMap.toMatrix_apply,Basis.dualBasis_repr]
   rw [← Matrix.rank_transpose (LinearMap.BilinForm.toMatrix b Q),hm,
-    Matrix.rank_eq_finrank_range_toLin _ b b.dualBasis,Matrix.toLin_toMatrix]
+    Matrix.rank_eq_finrank_range_toLin _ b.dualBasis b,Matrix.toLin_toMatrix]
 
 /-- The real matrix entries of a measured stress are the unordered-pair
 coordinates, in precisely the basis in which the row table was recorded. -/
@@ -118,8 +118,10 @@ theorem measured_bilinear_toMatrix (b : Basis (Fin n) ℝ X) (q : PencilStressCo
   have hcoord (k : Fin n) : b.equivFun (b k)=Pi.single k 1 := by
     funext a
     change b.repr (b k) a=_
-    simp [Pi.single_apply,Finsupp.single_apply]
-  rw [hcoord,hcoord,coordinateStress_apply]
+    simp [Pi.single_apply,Finsupp.single_apply,eq_comm]
+  rw [hcoord,hcoord]
+  change (∑ a, ∑ c, materialStressEntries n q a c * (Pi.single (M := fun _ => ℝ) i (1 : ℝ) a * Pi.single (M := fun _ => ℝ) j (1 : ℝ) c)) =
+    materialStressEntries n q i j
   simp [Pi.single_apply]
 
 def measuredComplexMatrix (b : Basis (Fin n) ℝ X) (q : PencilStressCoordinates n) :
@@ -145,7 +147,7 @@ theorem measuredComplexMatrix_symm (b : Basis (Fin n) ℝ X) (q : PencilStressCo
     (measuredComplexMatrix b q).IsSymm := by
   apply Matrix.ext
   intro i j
-  change ((pencilStressReading b q (b j) (b i) : ℝ) : ℂ)=((pencilStressReading b q (b i) (b j) : ℝ) : ℂ)
+  simp only [Matrix.transpose_apply,measuredComplexMatrix,Matrix.map_apply,LinearMap.BilinForm.toMatrix_apply]
   exact congrArg Complex.ofReal (materialStress_symm q _ _)
 
 /-- Test the exact C04 scalar square of this same complex matrix in a
@@ -157,8 +159,8 @@ theorem measuredComplexMatrix_square (b : Basis (Fin n) ℝ X) (q : PencilStress
       (pencilStressReading b q (b.equivFun.symm x) (b.equivFun.symm x) : ℝ) := by
   rw [measuredComplexMatrix,measured_bilinear_toMatrix,pencilStressReading_apply,LinearEquiv.apply_symm_apply]
   change (∑ i, ∑ j, (materialStressEntries n q i j : ℂ) * (x i : ℂ) * (x j : ℂ)) =
-    ((coordinateStress n (materialStressEntries n q) x x : ℝ) : ℂ)
-  simp only [coordinateStress_apply,Complex.ofReal_sum,Complex.ofReal_mul,mul_assoc]
+    ((∑ i, ∑ j, materialStressEntries n q i j * (x i * x j) : ℝ) : ℂ)
+  simp only [Complex.ofReal_sum,Complex.ofReal_mul,mul_assoc]
 
 end BilinearMatrix
 
@@ -167,7 +169,7 @@ section HeldRank
 variable {X Y J : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
     [AddCommGroup Y] [Module ℝ Y] {n : ℕ}
 
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+private local instance mcsrHeldSubBilinAddCommGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
 /-- Apply the ordinary complex-matrix test to each nonzero *real* held
@@ -184,7 +186,7 @@ theorem measured_held_rank_of_complex_ordinary
   obtain ⟨q,rfl⟩ := (measuredHeldEquiv b B).surjective w
   have hq : q.val ≠ 0 := by
     intro hz
-    exact hw (by rw [show q=0 from Subtype.ext hz,map_zero])
+    exact hw (by rw [show q=0 from Subtype.ext hz]; exact Subtype.ext (LinearMap.map_zero (pencilStressReading b)))
   have hr := hcomplex (measuredComplexMatrix b q.val) (measuredComplexMatrix_ne_zero b hq)
     (measuredComplexMatrix_symm b q.val) (fun j => by
       rw [measuredComplexMatrix_square]
@@ -248,7 +250,7 @@ variable {n p c : ℕ} {N E H M X D Y : Type*}
     [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
     [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X] [AddCommGroup Y] [Module ℝ Y]
 
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+private local instance mcsrAffineSubBilinAddCommGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
 /-- Use the original conull source directly. A single scalar parameter
@@ -287,7 +289,7 @@ variable {E H M Site Color Names X Y Chart D : Type*} [Fintype Names] [Fintype S
     [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X] [AddCommGroup Y] [Module ℝ Y]
     {n : ℕ}
 
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+private local instance mcsrPosSubBilinAddCommGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
 /-- The released ordinary names on the original solved scalar family
