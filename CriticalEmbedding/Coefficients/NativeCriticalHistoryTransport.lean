@@ -168,8 +168,15 @@ theorem inventory_target_size («D» : NativeInventory 𝓘(ℝ,CriticalEmbeddin
 
 theorem inventoryGraphCoordinates_index :
     inventoryGraphCoordinates «D» h₇=blockIndexIsometry (inventory_target_size «D») := by
-  unfold inventoryGraphCoordinates criticalGraphCoordinates
-  rw [finiteIndexIsometry,finiteIndexIsometry_trans]
+  let eqHeight : ((2*n-1)+(«D».beforePulse+1)) = (2*n-1)+(n-2)*(n-1)/2 :=
+    congrArg (fun j : ℕ => (2*n-1)+j) (inventory_height_count (M := M) (n := n) (pos := pos) «D»)
+  let eqTarget : (2*n-1)+(n-2)*(n-1)/2 = criticalDim n :=
+    (Phase1Check.reference_inventory n h₇).1
+  have seed : criticalGraphCoordinates n h₇=blockIndexIsometry eqTarget :=
+    finiteIndexIsometry eqTarget
+  exact (congrArg (fun A : CriticalEmbedding.E ((2*n-1)+(n-2)*(n-1)/2) ≃ₗᵢ[ℝ]
+      CriticalEmbedding.E (criticalDim n) => (blockIndexIsometry eqHeight).trans A) seed).trans
+    (finiteIndexIsometry_trans eqHeight eqTarget)
 
 variable {k : ℕ} (data : Recipe M «D».beforePulse k) (cols : InitialColumns M ((2*n-1)+(«D».beforePulse+1)) «D».beforePulse k)
   (u : M → ReferenceAmbient n) (vertical : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (s : ℝ)
@@ -188,8 +195,9 @@ local notation "oldRun" => realize (n := n) data cols old width slope r p
 local notation "actual" => realize (n := n) data paid physical width slope r p
 
 private theorem index_graph_placement : blockIndexIsometry hsize ∘ old=physical := by
-  rw [←inventoryGraphCoordinates_index «D» h₇]
-  exact funext (inventoryGraphCoordinates_graph «D» h₇ u vertical s)
+  exact (congrArg (fun A : Gr ≃ₗᵢ[ℝ] CriticalEmbedding.E (criticalDim n) => A ∘ old)
+    (inventoryGraphCoordinates_index «D» h₇).symm).trans
+      (funext (inventoryGraphCoordinates_graph «D» h₇ u vertical s))
 
 theorem critical_history_valid : (paid).Valid (n := n) data physical ↔ cols.Valid (n := n) data old := by
   rw [←index_graph_placement «D» h₇ u vertical s]
@@ -201,7 +209,7 @@ theorem critical_history_realize (j : ℕ) : actual j=reindexPhysicalState hsize
 
 theorem critical_history_map (j : ℕ) : (actual j).F=J ∘ (oldRun j).F := by
   rw [critical_history_realize «D» h₇ data cols u vertical s width slope r p j,
-    reindexPhysicalState_map hsize (oldRun j),inventoryGraphCoordinates_index «D» h₇]
+    reindexPhysicalState_map hsize (oldRun j),inventoryGraphCoordinates_index «D» h₇] <;> rfl
 
 theorem critical_history_operator (j : ℕ) (x : M) (v : Gr) :
     (actual j).G x (J v)=J ((oldRun j).G x v) := by
