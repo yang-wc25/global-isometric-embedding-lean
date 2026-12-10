@@ -47,15 +47,39 @@ private theorem half_sum_price (opened : IsOpen U) (seen : K⊆U) {a b : X → �
   refine ⟨half (JetBudget.add opened seen ha hb),?_⟩
   simpa only [Pi.add_apply,Pi.neg_apply,sub_eq_add_neg] using half (JetBudget.add opened seen ha nb)
 
-private theorem signed_gram_price (opened : IsOpen U) (seen : K⊆U) {a b c d : X → ℝ} {R : ℝ}
+/-- Each signed Fourier channel preserves the common jet price, including
+the reversed order in the third slot. -/
+theorem funded_pair_channels (opened : IsOpen U) (seen : K⊆U) {a b c d : X → ℝ} {R : ℝ}
     (ha : JetBudget J r U K a R) (hb : JetBudget J r U K b R)
     (hc : JetBudget J r U K c R) (hd : JetBudget J r U K d R) (tag : Fin 4) :
-    JetBudget J r U K (fun x => signedInvoiceGram (a x) (b x) (c x) (d x) tag) R := by
+    JetBudget J r U K (fun x => ![(a x+b x)/2,(a x-b x)/2,(d x-c x)/2,(d x+c x)/2] tag) R := by
   fin_cases tag
   · exact (half_sum_price opened seen ha hb).1
   · exact (half_sum_price opened seen ha hb).2
   · exact (half_sum_price opened seen hd hc).2
   · exact (half_sum_price opened seen hd hc).1
+
+/-- The four quadratures of the two reference modes share a single
+Leibniz factor, independently of the ambient isometric placement. -/
+theorem funded_reference_pair_channels (opened : IsOpen U) (seen : K⊆U)
+    {a b c d : X → Y} {P : ℝ}
+    (ha : JetBudget J r U K a P) (hb : JetBudget J r U K b P)
+    (hc : JetBudget J r U K c P) (hd : JetBudget J r U K d P) (tag : Fin 4) :
+    JetBudget J r U K (fun x =>
+      ![(inner ℝ (a x) (c x)+inner ℝ (b x) (d x))/2,
+        (inner ℝ (a x) (c x)-inner ℝ (b x) (d x))/2,
+        (inner ℝ (b x) (c x)-inner ℝ (a x) (d x))/2,
+        (inner ℝ (b x) (c x)+inner ℝ (a x) (d x))/2] tag) ((2:ℝ)^J*P*P) := by
+  have cross {f g : X → Y} (hf : JetBudget J r U K f P) (hg : JetBudget J r U K g P) :
+      JetBudget J r U K (fun x => inner ℝ (f x) (g x)) ((2:ℝ)^J*P*P) :=
+    JetBudget.bilinear opened seen (innerSL ℝ) (norm_innerSL_le ℝ) hf hg
+  exact funded_pair_channels opened seen (cross ha hc) (cross hb hd) (cross ha hd) (cross hb hc) tag
+
+private theorem signed_gram_price (opened : IsOpen U) (seen : K⊆U) {a b c d : X → ℝ} {R : ℝ}
+    (ha : JetBudget J r U K a R) (hb : JetBudget J r U K b R)
+    (hc : JetBudget J r U K c R) (hd : JetBudget J r U K d R) (tag : Fin 4) :
+    JetBudget J r U K (fun x => signedInvoiceGram (a x) (b x) (c x) (d x) tag) R :=
+  funded_pair_channels opened seen ha hb hc hd tag
 
 /-- A price for the complete material jet of the signed event.
 An absent or canceled row and either mixed ordering use the zero
@@ -78,9 +102,6 @@ theorem carried_invoice_event_jets
   let R := (2:ℝ)^J*P*P
   have nn : 0≤R := mul_nonneg (mul_nonneg (by positivity) hP) hP
   have zero := (zero_jet J r U K).le nn
-  have boundInner (i j : ↥H.residual) (h k : Fin 2) (a b : Bool) :
-      JetBudget J r U K (fun x => inner ℝ (weakInvoiceAtom T H ref i h a x) (weakInvoiceAtom T H ref j k b x)) R :=
-    JetBudget.bilinear o seen (innerSL ℝ) (norm_innerSL_le ℝ) (weak i h a) (weak j k b)
   cases e with
   | inr rcv =>
     rcases rcv with ⟨⟨j,h⟩,side⟩
@@ -114,8 +135,8 @@ theorem carried_invoice_event_jets
       cases j with
       | inl j =>
         simp_rw [show p=carriedMainPacket T H L id from rfl,residual_pair_signed_gram T H L id ref]
-        exact signed_gram_price o seen (boundInner i j h k false false) (boundInner i j h k true true)
-          (boundInner i j h k false true) (boundInner i j h k true false) ch
+        exact funded_reference_pair_channels o seen (weak i h false) (weak i h true)
+          (weak j k false) (weak j k true) ch
       | inr j =>
         have eqn : p.quadCoeff (((.inl i,h),(.inr j,k)),ch)=(fun _ => 0) :=
           funext fun x => (mixed_pair_invoices_zero T H L id i j h k ch x).1
