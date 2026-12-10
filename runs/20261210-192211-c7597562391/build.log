@@ -1,0 +1,39 @@
+$ lake build CriticalEmbedding.Endpoint.PhysicalScaling
+[exit=0 duration=2.31s]
+⚠ [2102/2104] Replayed GlobalEmbedding.Paper.InverseDerivativeBounds
+warning: src/Foundations/GlobalEmbedding/Paper/InverseDerivativeBounds.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InverseDerivativeBounds.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2103/2104] Replayed Smoothing.WeightedActualInverse
+warning: src/Analysis/Smoothing/WeightedActualInverse.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Analysis/Smoothing/WeightedActualInverse.lean:118:0: 'GlobalEmbedding.Continuation.iteratedFDeriv_slowDilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Analysis/Smoothing/WeightedActualInverse.lean:119:0: 'GlobalEmbedding.Continuation.actual_inverse_slow_weighted_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2104 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=3.81s]
+@CriticalEmbedding.Endpoint.physicalIncrement_iteratedFDeriv : ∀ {X : Type u_1} {V : Type u_2}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup V] [inst_3 : NormedSpace ℝ V]
+  (s : { r // 0 < r }) (μ : ℝ) (c : X) (native : X → V) (k : ℕ) {O : Set X},
+  IsOpen O →
+    ContDiffOn ℝ (↑k) native O →
+      ∀ {x : X},
+        (↑s)⁻¹ • (x - c) ∈ O →
+          iteratedFDeriv ℝ k (fun z => (↑s * μ) • native ((↑s)⁻¹ • (z - c))) x =
+            (↑s * μ * (↑s)⁻¹ ^ k) • iteratedFDeriv ℝ k native ((↑s)⁻¹ • (x - c))
+'CriticalEmbedding.Endpoint.physicalIncrement_iteratedFDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.Endpoint.physicalIncrement_norm_le : ∀ {X : Type u_1} {V : Type u_2} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup V] [inst_3 : NormedSpace ℝ V] (s : { r // 0 < r }) (μ : ℝ),
+  0 ≤ μ →
+    ∀ (c : X) (native actual : X → V) (k : ℕ) {O P : Set X},
+      IsOpen O →
+        IsOpen P →
+          ContDiffOn ℝ (↑k) native O →
+            Set.MapsTo (fun z => (↑s)⁻¹ • (z - c)) P O →
+              Set.EqOn actual (fun z => (↑s * μ) • native ((↑s)⁻¹ • (z - c))) P →
+                ∀ {B : ℝ},
+                  (∀ y ∈ O, ‖iteratedFDeriv ℝ k native y‖ ≤ B) →
+                    ∀ {x : X}, x ∈ P → ‖iteratedFDerivWithin ℝ k actual P x‖ ≤ ↑s * μ * (↑s)⁻¹ ^ k * B
+'CriticalEmbedding.Endpoint.physicalIncrement_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
