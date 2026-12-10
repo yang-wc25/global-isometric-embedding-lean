@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeCriticalGraphColumns
 import CriticalEmbedding.Coefficients.NativeReferenceNormalWindow
 
 /-! Transfer the entire elected horizontal normal to the responding H2
@@ -19,11 +20,12 @@ local notation "Q" => ((n-2)*(n-1)/2)
 local notation "Nrm" F x => normalSpace (I := IM) F x
 
 section Transport
-variable (D : NativeInventory IM M n pos) (P u : M → Amb) (height : M → CriticalEmbedding.E Q)
+variable («D» : NativeInventory IM M n pos) (P u : M → ReferenceAmbient n)
+  (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2))
   (s : ℝ) (smooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ u) (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height)
   (inj : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) u x)) (door : ProjectionDoor (n := n) P u)
   (h₇ : 7≤n)
-local notation "Paid" => CriticalEmbedding.E (D.beforePulse+1)
+local notation "Paid" => CriticalEmbedding.E («D».beforePulse+1)
 local notation "graph₀" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
 
 /-- The same-reference polar already present in the installed graph
@@ -44,24 +46,24 @@ private theorem horizontalChange_read (x : M) (w : Nrm P x) :
 def respondingGraphSplit (x : M) : WithLp 2 (Paid × Nrm P x) ≃ₗᵢ[ℝ] Nrm graph₀ x :=
   (LinearIsometryEquiv.withLpProdCongr 2 (LinearIsometryEquiv.refl ℝ Paid)
     (respondingHorizontalChange P u door x)).trans
-    (criticalNormalSplit D u height s smooth hh inj h₇ x)
+    (criticalNormalSplit «D» u height s smooth hh inj h₇ x)
 
 theorem respondingGraphSplit_read (x : M) (z : Paid) (w : Nrm P x) :
-    ((respondingGraphSplit D P u height s smooth hh inj door h₇ x (WithLp.toLp 2 (z,w)) : Nrm graph₀ x) :
-      CriticalEmbedding.E (criticalDim n)) = inventoryGraphCoordinates D h₇
-        (graphVerticalReader (actualGraphSlope u (inventoryHeight D height) s inj x) z +
-          graphHorizontalReader (D.beforePulse+1) (horizontalPolarReader P u door x) w) := by
-  change ((criticalNormalSplit D u height s smooth hh inj h₇ x
+    ((respondingGraphSplit «D» P u height s smooth hh inj door h₇ x (WithLp.toLp 2 (z,w)) : Nrm graph₀ x) :
+      CriticalEmbedding.E (criticalDim n)) = inventoryGraphCoordinates «D» h₇
+        (graphVerticalReader (actualGraphSlope u (inventoryHeight «D» height) s inj x) z +
+          graphHorizontalReader («D».beforePulse+1) (horizontalPolarReader P u door x) w) := by
+  change ((criticalNormalSplit «D» u height s smooth hh inj h₇ x
     (WithLp.toLp 2 (z,respondingHorizontalChange P u door x w)) : Nrm graph₀ x) : _) = _
   rw [criticalNormalSplit_read]
-  change inventoryGraphCoordinates D h₇ (_ + Reference.graphLeft (2*n-1) (D.beforePulse+1)
+  change inventoryGraphCoordinates «D» h₇ (_ + Reference.graphLeft (2*n-1) («D».beforePulse+1)
     ((horizontalPolarReader u u (same_horizontal_door u) x (respondingHorizontalChange P u door x w) : _) : Amb)) = _
   rw [horizontalChange_read] <;> rfl
 end Transport
 
 section Debit
 variable (g₀ g : Draft.Metric n M) (h₇ : 7≤n)
-  (height : M → CriticalEmbedding.E Q) (s : ℝ)
+  (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (s : ℝ)
   (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height) (spos : 0<s) (binj : Injective height)
   (exactReserve : ∀ x v w,g₀.inner x v w = g.inner x v w-s^2*inducedMetric (I := IM) height x v w)
   (dist : M → M → ℝ) (cb db : ℝ) (heightFloor : Draft.heightMargins (fun x => s • height x) dist cb db)
@@ -76,9 +78,11 @@ private theorem graph_original_tensor (u : M → Amb) (hu : ContMDiff IM 𝓘(�
   let P := referenceGraph u height s
   have sm := contMDiff_referenceGraph hu hh s
   change g.inner x v w-inducedMetric (I := IM) ((criticalGraphCoordinates n h₇).toLinearIsometry ∘ P) x v w=_
-  rw [inducedMetric_linear_isometry _ (sm.mdifferentiableAt (by simp))]
+  rw [inducedMetric_linear_isometry (criticalGraphCoordinates n h₇).toLinearIsometry
+    (sm.mdifferentiableAt (by simp)) v w]
   change g.inner x v w-inducedMetric (I := IM) (referenceGraph u height s) x v w=_
-  rw [inducedMetric_referenceGraph (hu.mdifferentiableAt (by simp)) (hh.mdifferentiableAt (by simp)),exactReserve]
+  rw [inducedMetric_referenceGraph (hu.mdifferentiableAt (by simp))
+    (hh.mdifferentiableAt (by simp)) s v w,exactReserve x v w]
   ring
 
 /-- For a responding horizontal map, assemble the actual critical graph
@@ -96,11 +100,11 @@ def RespondingGraph (f P : M → Amb) (H : ℝ → Phase1.CovariantTwoTensorFiel
     (∀ x (v : TangentSpace IM x),v≠0 →
       let error := g.inner x v v-inducedMetric (I := IM) F x v v-H A x v v
       0<error ∧ error<η*g₀.inner x v v) ∧
-    ∀ {pos : 0<n} (D : NativeInventory IM M n pos) (x : M),
-      ∃ e : WithLp 2 (CriticalEmbedding.E (D.beforePulse+1) × Nrm P x) ≃ₗᵢ[ℝ] Nrm F x,
-      ∀ z w,(e (WithLp.toLp 2 (z,w))).val = inventoryGraphCoordinates D h₇
-        (graphVerticalReader (actualGraphSlope u (inventoryHeight D height) s inj x) z +
-          graphHorizontalReader (D.beforePulse+1) (horizontalPolarReader P u door x) w)
+    ∀ {pos : 0<n} («D» : NativeInventory IM M n pos) (x : M),
+      ∃ e : WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm P x) ≃ₗᵢ[ℝ] Nrm F x,
+      ∀ z w,(e (WithLp.toLp 2 (z,w))).val = inventoryGraphCoordinates «D» h₇
+        (graphVerticalReader (actualGraphSlope u (inventoryHeight «D» height) s inj x) z +
+          graphHorizontalReader («D».beforePulse+1) (horizontalPolarReader P u door x) w)
 
 include hh spos binj exactReserve heightFloor in
 theorem responding_graphs_for_debits (f P : M → Amb) (buy : HandlesHorizontalDebits g₀ f P)
@@ -111,8 +115,8 @@ theorem responding_graphs_for_debits (f P : M → Amb) (buy : HandlesHorizontalD
         ∀ η : ℝ,0<η → RespondingGraph g₀ g h₇ height s dist cb db f P H A η C := by
   obtain ⟨A₀,C,pos,cpos,respond⟩ := buy K nonneg
   refine ⟨A₀,C,pos,cpos,?_⟩
-  intro H A hA lA smA small η hη
-  obtain ⟨u,hu,inj,err,hpos,first,pgap,door⟩ := respond H A hA lA smA small η hη
+  intro H A hA lA scaled smoothH priceH η hη
+  obtain ⟨u,hu,inj,err,hpos,first,pgap,door⟩ := respond H A hA lA scaled smoothH priceH η hη
   let G := referenceGraph u height s
   let J := criticalGraphCoordinates n h₇
   let F := J ∘ G
@@ -135,9 +139,9 @@ theorem responding_graphs_for_debits (f P : M → Amb) (buy : HandlesHorizontalD
     have bounds := err x v hv
     dsimp only at bounds ⊢
     constructor <;> linarith only [bounds.1,bounds.2]
-  · intro _ D x
-    exact ⟨respondingGraphSplit D P u height s hu hh inj door h₇ x,
-      respondingGraphSplit_read D P u height s hu hh inj door h₇ x⟩
+  · intro _ «D» x
+    exact ⟨respondingGraphSplit «D» P u height s hu hh inj door h₇ x,
+      respondingGraphSplit_read «D» P u height s hu hh inj door h₇ x⟩
 
 end Debit
 
