@@ -32,6 +32,7 @@ variable {n : ℕ} {X S F Y I : Type*}
 local notation "Cov" => StrongDual ℝ X
 local notation "W₀" => measuredHeldForms b B
 local notation "C₀" => measuredHeldResidual b B (R.domRestrict B.ker)
+set_option maxHeartbeats 2000000
 
 /-- A single actual direction with equal left and right nullities determines
 whether the entire held pencil is square. -/
@@ -53,14 +54,14 @@ private theorem square_of_material_nullities
   omega
 
 variable (a : InstalledPencilRows j C b B R) (hC : Function.Surjective C)
-    {τ : C.ker} {s : ℝ} {bad : Set Cov} {β : I → Cov} {mask : I → ℝ} {k : ℕ}
+    {τ : C.ker} {s : ℝ} {bad : Set (StrongDual ℝ X)} {β : I → StrongDual ℝ X} {mask : I → ℝ} {k : ℕ}
 
 /-- Every point of the elected material chart has the required physical
 rank, sign and normal on the actual normalized tangent hyperplane. -/
 private theorem physical_point_of_material_chart
     (H : MaterialSignedGroupPatch W₀ C₀ (a.group_surjective hC) (a.groupKernel τ)
       s bad β mask 96 (installedGroupCount n) k)
-    (hsquare : finrank ℝ C₀.ker = finrank ℝ Cov) (y : Fin H.chart.d → ℝ) (hy : y ∈ H.chart.U) :
+    (hsquare : finrank ℝ (C₀).ker = finrank ℝ Cov) (y : Fin H.chart.d → ℝ) (hy : y ∈ H.chart.U) :
     PhysicalSheetPoint j C τ s 96 H.plane H.chart.ell.toContinuousLinearMap (H.chart.φ y) := by
   let u := H.chart.φ y
   let l : StrongDual ℝ Cov := H.chart.ell.toContinuousLinearMap
@@ -69,7 +70,7 @@ private theorem physical_point_of_material_chart
   have hrr : finrank ℝ (rightAt W₀ C₀ u) = 96 := H.chart.rightDimension y hy
   refine ⟨hu,hnorm,?_,?_,?_,?_,?_⟩
   · intro hzero
-    have hz : l u = 0 := by rw [hzero,map_zero]
+    have hz : l u = 0 := by change l (H.chart.φ y) = 0; rw [hzero, map_zero]
     exact zero_ne_one (hz.symm.trans hnorm)
   · have hs := H.chart.signed y hy
     rw [a.groupForm] at hs
