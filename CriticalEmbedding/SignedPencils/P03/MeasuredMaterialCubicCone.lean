@@ -19,12 +19,11 @@ namespace CriticalEmbedding.SignedPencils.P03
 open Module Set Submodule Filter MeasureTheory GlobalEmbedding.Paper SignedPencilScratch
 open scoped ContDiff
 
-section Residual
+section BasicResidual
 
-variable {Z X N : Type*} [NormedAddCommGroup Z] [InnerProductSpace ℝ Z] [FiniteDimensional ℝ Z]
-    [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N]
+variable {Z X N : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
+    [NormedAddCommGroup N] [NormedSpace ℝ N]
     [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
-    (B : Z →L[ℝ] N) (hB : Function.Surjective B)
 
 def supportedMaterialResidual (T : MaterialCubicOperator Z X) (hT : Function.Injective (materialCubicForm T))
     (C : Z →L[ℝ] N) : materialCubicHeld T →ₗ[ℝ] N :=
@@ -47,6 +46,15 @@ theorem supportedMaterialResidual_ker (T : MaterialCubicOperator Z X) (hT : Func
   · intro h
     let e := materialCubicRowEquiv T hT
     exact ⟨e.symm q,h,e.apply_symm_apply q⟩
+
+end BasicResidual
+
+section Residual
+
+variable {Z X N : Type*} [NormedAddCommGroup Z] [InnerProductSpace ℝ Z] [FiniteDimensional ℝ Z]
+    [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N]
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    (B : Z →L[ℝ] N) (hB : Function.Surjective B)
 
 /-- The Grassmann section on the completion slots represents precisely the
 actual compression kernel on the right-block domain of the spray. -/
@@ -98,12 +106,12 @@ variable {M V X Z N J : Type*}
     [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N]
     [Fintype J] {n p : ℕ}
 
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+private local instance mmccSubBilinAddCommGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
 private def firstTwoCubicRows : Fin 2 ↪ Fin 96 where
   toFun i := ⟨i.val,by have := i.isLt; omega⟩
-  inj' _ _ he := Fin.ext (congrArg Fin.val he)
+  inj' _ _ he := Fin.ext (congrArg (Fin.val : Fin 96 → ℕ) he)
 
 /-- The same raw parameter works at every mark in the actual supported
 kernel chart. Both the completion coordinates and the kernel-image

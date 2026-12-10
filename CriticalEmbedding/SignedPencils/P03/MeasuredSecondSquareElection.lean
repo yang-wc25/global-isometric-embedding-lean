@@ -62,23 +62,32 @@ theorem moving_square_frame_charts :
   let E := (LinearMap.toContinuousLinearMap.symm.trans (b.constr (M' := Fin 2 → ℝ) ℝ).symm).toContinuousLinearEquiv
   have hr (w : S) (hw : w ∈ B) : 2*finrank ℝ K ≤ finrank ℝ (fderiv ℝ vals w).range := by
     rcases w with ⟨⟨s,F⟩,u⟩
-    let λ' := materialSquarePair (M s) u
-    let L := E.toContinuousLinearMap.comp (ContinuousLinearMap.compL ℝ K Z (Fin 2 → ℝ) λ')
+    let lam' := materialSquarePair (M s) u
+    let L := E.toContinuousLinearMap.comp (ContinuousLinearMap.compL ℝ K Z (Fin 2 → ℝ) lam')
     have honto : Function.Surjective L := by
-      obtain ⟨sec,hsec⟩ := λ'.exists_rightInverse_of_surjective
+      obtain ⟨sec,hsec⟩ := lam'.exists_rightInverse_of_surjective
         (LinearMap.range_eq_top.mpr (materialSquarePair_onto (M s) u hw.2.1))
       intro a
       refine ⟨sec.comp (E.symm a),?_⟩
       apply E.symm.injective
-      change E.symm (E (λ'.comp (sec.comp (E.symm a))))=E.symm a
+      change E.symm (E (lam'.comp (sec.comp (E.symm a))))=E.symm a
       rw [E.symm_apply_apply]
       ext1 k
       exact DFunLike.congr_fun hsec ((E.symm a) k)
     let ins := (ContinuousLinearMap.inl ℝ (A × V) (Fin 2 → X)).comp (ContinuousLinearMap.inr ℝ A V)
-    have hi : HasFDerivAt (fun G : V => ((s,G),u)) ins F :=
-      ((hasFDerivAt_const s F).prodMk (hasFDerivAt_id F)).prodMk (hasFDerivAt_const u F)
+    have hins : ((0 : V →L[ℝ] A).prod (ContinuousLinearMap.id ℝ V)).prod (0 : V →L[ℝ] (Fin 2 → X)) = ins :=
+      ContinuousLinearMap.ext fun v => by simp [ins]
+    have hi := ((hasFDerivAt_const (𝕜 := ℝ) s F).prodMk (hasFDerivAt_id (𝕜 := ℝ) F)).prodMk (hasFDerivAt_const (𝕜 := ℝ) u F)
+    rw [hins] at hi
     have hv := ((hs.contDiffAt (hopen.mem_nhds hw.1)).differentiableAt (by simp)).hasFDerivAt
-    have hd : (fderiv ℝ vals ((s,F),u)).comp ins = L := (hv.comp F hi).unique L.hasFDerivAt
+    have hval : (vals ∘ fun x : V => ((s, id x), u)) = L := by
+      funext G a i
+      simp [vals, L, E, lam', materialSquarePair]
+      rfl
+    have hd : (fderiv ℝ vals ((s,F),u)).comp ins = L := by
+      have h1 := hv.comp F hi
+      rw [hval] at h1
+      exact h1.unique L.hasFDerivAt
     have hsur : Function.Surjective (fderiv ℝ vals ((s,F),u)) := fun y => by
       obtain ⟨a,ha⟩ := honto y
       exact ⟨ins a,(DFunLike.congr_fun hd a).trans ha⟩
@@ -91,15 +100,17 @@ theorem moving_square_frame_charts :
   have hdim : finrank ℝ S=finrank ℝ A+finrank ℝ (K →ₗ[ℝ] Z)+2*finrank ℝ X := by
     simp [S,Module.finrank_prod,Module.finrank_pi_fintype,hf]
   letI : Countable I := hI.to_subtype
-  let c : I ≃ Shrink.{0} I := equivShrink I
+  let c : I ≃ Shrink.{0} I := equivShrink.{0} I
   letI : Countable (Shrink.{0} I) := c.symm.injective.countable
   refine ⟨Shrink.{0} I,inferInstance,fun i => m (c.symm i),fun i => U (c.symm i),fun i => g (c.symm i),
     fun i => ⟨(hg (c.symm i)).1,(hg (c.symm i)).2.1,hdim ▸ (hg (c.symm i)).2.2⟩,?_⟩
   intro s F u hw
   obtain ⟨i,hi⟩ := mem_iUnion.mp (hcov ⟨((s,F.toContinuousLinearMap),u),hw,rfl⟩)
   refine ⟨c i,?_⟩
-  rw [c.symm_apply_apply]
-  exact hi
+  have hmem : ∀ j, j = i → ∃ y ∈ U j, g j y = (s, (cubicKernelCoordinatesEquiv (K →ₗ[ℝ] Z)) F, u) := by
+    rintro _ rfl
+    exact hi
+  exact hmem (c.symm (c i)) (c.symm_apply_apply i)
 
 end Charts
 
@@ -112,7 +123,7 @@ variable {K H Z V S X : Type*}
   [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
-  {p d t : ℕ} (j : K × H ≃L[ℝ] Z)
+  {p d t : ℕ} (j : (K × H) ≃L[ℝ] Z)
   (M : S × V → MaterialCubicOperator Z X) (O : Set (S × V)) (hO : IsOpen O) (hM : ContDiffOn ℝ ∞ M O)
   (D : Set (RealChartSpace p × S)) (hD : IsOpen D)
   (F : RealChartSpace p × S → (K →L[ℝ] H) × V) (hF : ContDiffOn ℝ ∞ F D)
@@ -143,7 +154,7 @@ theorem ae_secondReading_square_zero_tuples (hcost : finrank ℝ S+2*finrank ℝ
   obtain ⟨i,y,hy,he⟩ := hcover s f u h
   exact ⟨i,y,hy,congrArg (fun w => w.1.1) he,congrArg (fun w => (w.2.1,w.1.2)) he,congrArg (fun w => w.2.2) he⟩
 
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+private local instance msseSubBilinAddCommGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
 include hO hM hD hF hr in
@@ -158,7 +169,7 @@ theorem ae_secondReading_square_branch_bound (hcost : finrank ℝ S+2*finrank �
   have heach (a : {k : ℕ // t ≤ k}) := ae_secondReading_square_zero_tuples (d := a.val)
     j M O hO hM D hD F hF hr (by have h := a.property; omega)
   filter_upwards [ae_all_iff.mpr heach] with q hq
-  intro s hD' hO' hW hsym J hJ hsingle d U φ hU hne hφ hi hn hzero
+  intro s hD' hO' T W hW hsym J hJ hsingle d U φ hU hne hφ hi hn hzero
   by_contra! hd
   obtain ⟨V,z,hV,hz,hsm,hder,hgood⟩ := exists_open_independent_squares _ hW hsym J hsingle
     U hU hne φ hφ hi hn (hJ.trans_le hd)

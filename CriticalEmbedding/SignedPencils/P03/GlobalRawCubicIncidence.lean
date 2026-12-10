@@ -60,7 +60,7 @@ variable {M : Type u} {V : Type v} {X : Type w} {Z : Type uZ} {K H E J : Type*}
     (split : (K × H) ≃L[ℝ] Z) (coord : (FourCompletionSlots 96 k → ℝ) ≃L[ℝ] K)
     (T : M × V → MaterialCubicOperator Z X) (β : M × V → J → X) (mask : M × V → J → ℝ)
 
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+private local instance grciSubBilinAddCommGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
 abbrev AmbientMaterialCubicFrames (M V : Type*) := (M × V) × AmbientRightFrameAxes piv 96
