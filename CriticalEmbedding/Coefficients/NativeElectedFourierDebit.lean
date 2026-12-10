@@ -101,13 +101,13 @@ def electedSliceColumn (q : Raw) (pulse : M → Pulse) (i : OldLine n) (x : M) :
 local notation "cols" => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code ord radius B spray
 
 theorem electedSliceColumn_value (q : Raw) (pulse : M → Pulse) (i : OldLine n) (x : M) (t : FourEnergy) :
-    ((cols q pulse i x t : Nrm x) : Amb)=Ωat B radius ord q (x,pulse x) ((sprayLabel n).symm i) t := rfl
+    ((cols q pulse i x t : Nrm x) : Amb)=(Ωat B radius ord) q (x,pulse x) ((sprayLabel n).symm i) t := rfl
 
 theorem electedSliceColumn_energy (q : Raw) (pulse : M → Pulse) (i : OldLine n) (x : M) :
     (1/2 : ℝ)*∑ k : Fin 2,(‖pairCos (cols q pulse i x) k‖^2+‖pairSin (cols q pulse i x) k‖^2)/
       (TerminalFourierData.harmonicOrder k : ℝ)^2=radius i (Time ord (x,pulse x))^2 := by
   rw [true_pair_energy]
-  change seedColumnEnergy (Ωat B radius ord q (x,pulse x) ((sprayLabel n).symm i))=_
+  change seedColumnEnergy ((Ωat B radius ord) q (x,pulse x) ((sprayLabel n).symm i))=_
   have h := spray.choose_spec.2.2.1 q (x,pulse x) ((sprayLabel n).symm i)
   simpa only [Equiv.apply_symm_apply] using h
 
@@ -130,8 +130,10 @@ theorem electedFourierTable_wave (q : Raw) (pulse : M → Pulse) (x : M) (s : �
   intro T
   change trigWave _ _ (pairCos (cols q pulse i x)) (pairSin (cols q pulse i x))
     (fun k => (k : ℝ)*((nativeFourierTable «D» raw z seed id).read (z.oldRows i) x/s))=_
-  rw [packetWave_eq_energyColumn,terminalFourierVector,oldAngle_on_material (fundedTorusAxis n) z raw i s x,
-    nativeFourierTable_old_phase]
+  rw [packetWave_eq_energyColumn,terminalFourierVector,oldAngle_on_material (fundedTorusAxis n) z raw i s x]
+  exact congrArg (fun r : ℝ => cols q pulse i x
+    (accelerationEnergyCoordinates (fourHarmonicColumn (r/s : ℝ))))
+      (nativeFourierTable_old_phase «D» raw z seed id i x)
 
 variable (ordinaryRatio : Fin «D».beforePulse → ℝ) (pulseRatio terminalRatio strength : ℝ)
   (pulseAmp pulseEnergy : M → ℝ)

@@ -65,7 +65,7 @@ local notation "lo₄" => materialPulseLower 4
 local notation "hi₄" => materialPulseUpper 4
 
 variable (σ : RetainedSite n («D».beforePulse+1) → M → ℝ)
-  (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb)
+  (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → ReferenceAmbient n)
   (fields : ReferencePulseFields (f := f) weight weak)
 
 open Convergence Convergence.Smoothing Installation.NativeAccelerationJets Installation.DonorGramJets
@@ -78,23 +78,25 @@ local notation "Radius" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
 local notation "ord₄" => le_of_lt (And.left (And.right (materialPulseInterval 4)))
 local notation "zeroTime" => (fun _ : M => (⟨0,by simp⟩ : Pulse))
 
-variable (B : M×ℝ → Arr)
-  (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord₄ Radius B) (q : Raw)
-local notation "Table" t => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord₄ Radius B spray q t
-local notation "Debit" o p t s => electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C code σ weight weak fields
+variable (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
+  (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+    (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ)) B)
+  (q : Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)
+local notation "Table" t:arg => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord₄ Radius B spray q t
+local notation "Debit" o:arg p:arg t:arg s:arg => electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C code σ weight weak fields
   (fun _ _ => 1) o p t s
 local notation "anchor" => Table zeroTime
 local notation "reference" => Debit (fun _ => 1) 1 1 1
 
 variable {«ι» : Type*} [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M)
-local notation "invAt" a => ((atlas.chart a).symm : Model → M)
-local notation "atTable" a t => terminalFourierChartData (Table t) (invAt a)
-local notation "atDebit" a o p t s => terminalDebitChartData (Debit o p t s) (invAt a)
-local notation "base" a => terminalDebitChartData reference (invAt a)
+local notation "invAt" a:arg => ((atlas.chart a).symm : Model → M)
+local notation "atTable" a:arg t:arg => terminalFourierChartData (Table t) (invAt a)
+local notation "atDebit" a:arg o:arg p:arg t:arg s:arg => terminalDebitChartData (Debit o p t s) (invAt a)
+local notation "base" a:arg => terminalDebitChartData reference (invAt a)
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
-local notation "WindowAt" a => Window (Register n) (Installation.TerminalMetricBudget.InstalledPacket.Label (base a))
+local notation "WindowAt" a:arg => Window (Register n) (Installation.TerminalMetricBudget.InstalledPacket.Label (base a))
   (Fin «D».beforePulse) (Fin 2) n (criticalDim n) (criticalDim n)
-local notation "EventAt" a => MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label (base a)) (criticalDim n)
+local notation "EventAt" a:arg => MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label (base a)) (criticalDim n)
 local notation "Split" => (∀ x : M, WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target)
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code seed σ weight weak fields B spray q atlas}
@@ -112,7 +114,7 @@ def ElectedPositionJetsAt (a : «ι») (J : ℕ) (U : Set Model)
     w.Valid J (tsupport (atlas.cutoff a)) U initial → hist.Covers w →
     JetBudget (J+1) nativeScale w.domain w.observations (w.μ⁻¹ • w.Z) price
 
-local notation "JetPrice" a J U init hist bill =>
+local notation "JetPrice" a:arg J:arg U:arg init:arg hist:arg bill:arg =>
   ElectedPositionJetsAt («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
     (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (σ:=σ)
     (weight:=weight) (weak:=weak) (fields:=fields) (B:=B) (spray:=spray) (q:=q)
@@ -147,13 +149,13 @@ theorem elected_atlas_position_jets (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (
     (nn : ∀ a j,0≤initial a j) (hist : «ι» → HistoryPrices) :
     ∃ price≥(0:ℝ),∀ a,JetPrice a J (U a) (initial a) (hist a) price := by
   classical
-  choose B pos buy using fun a => elected_chart_position_jets («D»:=«D») (seed:=seed) (atlas:=atlas)
+  choose bound positive buy using fun a => elected_chart_position_jets («D»:=«D») (seed:=seed) (atlas:=atlas)
     (spray:=spray) (q:=q) (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields)
     hf J a (U a) (opened a) (inside a) (target a) (initial a) (nn a) (hist a)
-  refine ⟨∑ a,B a,Finset.sum_nonneg (fun a _ => (pos a).le),?_⟩
+  refine ⟨∑ a,bound a,Finset.sum_nonneg (fun a _ => (positive a).le),?_⟩
   intro a o up rt held t L w T H main valid covered
   have b := buy a o up rt held t L w main valid covered
-  have cap : B a≤∑ j,B j := Finset.single_le_sum (fun j _ => (pos j).le) (Finset.mem_univ a)
+  have cap : bound a ≤ ∑ j,bound j := Finset.single_le_sum (fun j _ => (positive j).le) (Finset.mem_univ a)
   exact JetBudget.le b cap
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

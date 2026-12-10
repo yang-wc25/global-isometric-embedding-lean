@@ -18,15 +18,14 @@ open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorPro
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
-open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
-  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
-  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+open Stress NativeStress Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
   Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
   Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
 
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
@@ -37,44 +36,33 @@ private local instance compactAngle : CompactSpace Real.Angle := by
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
+/-- Concatenate the two actual old batches in order. -/
+def sprayLabel (n : ℕ) : Fin (4*n) ≃ OldLine n :=
+  (finCongr (show 4*n=2*n+2*n from Nat.add_mul 2 2 n)).trans finSumFinEquiv.symm
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
 local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
-local notation "Amb" => ReferenceAmbient n
-local notation "Angles" => Torus (n/20)
-local notation "Freq" => Frequency (n/20)
-local notation "Arr" => FourColumnFamily n Amb
+local notation "Angles" => (Fin (n/20) → Real.Angle)
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
-  («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
-  {lo hi : ℝ} {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
-  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
-    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+  {lo hi : ℝ}
 
-local notation "Nrm" => normalSpace (I := IM) f
-local notation "G" => (Probe «D».atlas → ℝ)
-local notation "EC" => EnergyColumnSpace Amb
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Hold" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
-local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
-local notation "Proj" => heldProjection «D» raw z m ρ θ d ds δ C code ε g
-local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
-local notation "Read" => ambientRead «D» raw z sf ds
-local notation "Endp" ε' => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+local notation "Hold" => originalIntegerHeld (I := IM) «D» raw z m ρ θ d ds δ C code ε
 
 
-open CategoryTheory
 open scoped Manifold
 
 local notation "Pulse" => Icc (0:ℝ) 1
@@ -87,10 +75,6 @@ local notation "axis" => fundedTorusAxis n
 local notation "recv" => fundedReceiver «D».name
 local notation "Sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
 local notation "Detector" => restoredMasterCode z «D».name recv (rowCode code)
-
-/-- Concatenate the two actual old batches in order. -/
-def sprayLabel (n : ℕ) : Fin (4*n) ≃ OldLine n :=
-  (finCongr (show 4*n=2*n+2*n by omega)).trans finSumFinEquiv.symm
 
 /-- The pulse is the distinguished final original held row. The
 bijection changes only its name in the TB01 index set. -/
@@ -168,7 +152,7 @@ def sprayHeld (ord : lo≤hi) (v : UnitMark) : Old v.1.1 →L[ℝ] (HeldIndex �
   (Pi.compRightL ℝ (fun _ : Fin («D».beforePulse+1) => ℝ) (sprayHeldIndex «D»)).comp (Hold (sprayMark ord v))
 
 def sprayRow (v : UnitMark) (i : Label) : Old v.1.1 →L[ℝ] ℝ :=
-  originalMaskedOptional «D» raw z sf ds v.1.1 (sprayLabel n i)
+  originalMaskedOptional (I := IM) «D» raw z sf ds v.1.1 (sprayLabel n i)
 
 local notation "Held" => sprayHeld «D» raw z m ρ θ d ds ε δ C code
 local notation "Row" => sprayRow «D» raw z sf ds
@@ -195,7 +179,7 @@ theorem sprayHeld_ker (ord : lo≤hi) (v : UnitMark) : (Held ord v).ker=(Hold (s
 
 def sourceSquare (x : M) (φ : M → ℝ) (Q : Old x) : ℝ :=
   referenceNormalSprayStressQuadratic IM M x Q
-    ((tangentSpaceCastModel 𝓘(ℝ) (φ x)).toContinuousLinearMap.comp (mfderiv IM 𝓘(ℝ) φ x))
+    ((tangentSpaceCastModel 𝓘(ℝ,ℝ) (φ x)).toContinuousLinearMap.comp (mfderiv IM 𝓘(ℝ,ℝ) φ x))
 
 private theorem square_eq (x : M) (φ : M → ℝ) (Q : Old x) :
     NativeStress.originalSquare (I := IM) x (mvfderiv IM φ x) Q=sourceSquare x φ Q := by
@@ -204,6 +188,8 @@ private theorem square_eq (x : M) (φ : M → ℝ) (Q : Old x) :
 
 def sprayMode (v : UnitMark) (r : Fin (n/20) → ℤ) (Q : Old v.1.1) : ℝ :=
   (integerRowCharacter r v.2).cos * sourceSquare v.1.1 (Slow r) Q
+
+set_option backward.isDefEq.respectTransparency false
 
 /-- All three cosine modes, with their original signs and weights.
 In particular the last mode evaluates the square of the sum potential. -/
@@ -215,8 +201,13 @@ theorem sprayHarmonic_value (ord : lo≤hi) (v : UnitMark) (a : Fin 2) (l : Fin 
         sprayMode «D» raw v (Brow a l 0+Brow a l 1) Q) := by
   have scalar (j : Fin 2) : Slow (Brow a l j)=publicScalar axis z raw a l j :=
     funext (sprayMaster_scalar «D» raw z a l j)
-  simp only [originalPublicHarmonic,ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,
-    smul_eq_mul,sprayMark,Prod.fst,sprayMode,char_add,slow_add «D» raw,sprayMaster_angle,scalar,square_eq]
+  let u := publicScalar axis z raw a l 0
+  let w := publicScalar axis z raw a l 1
+  let α := publicAngle axis z.elementary a l 0 v.2
+  let β := publicAngle axis z.elementary a l 1 v.2
+  let sq (φ : M → ℝ) := NativeStress.originalSquare (I := IM) v.1.1 (mvfderiv IM φ v.1.1) Q
+  change (-α.cos) * sq u + (-β.cos) * sq w + (-(α + β).cos) * sq (u + w) = _
+  simp only [sq, square_eq, sprayMode, char_add, slow_add «D» raw, sprayMaster_angle, scalar, u, w, α, β]
   ring
 
 /-- The actual measuring potential is the scalar solved at ε. Its
@@ -232,9 +223,15 @@ theorem sprayHeld_natural (ord : lo≤hi) (v : UnitMark) (Q : Old v.1.1) (i : He
   intro j A D₀
   change (Hold (sprayMark ord v)) Q j=_
   simp only [originalIntegerHeld,NativeStress.originalHeld,ContinuousLinearMap.pi_apply,ContinuousLinearMap.add_apply,
-    ContinuousLinearMap.smul_apply,ContinuousLinearMap.sum_apply,smul_eq_mul,paidPulse,sprayHarmonic_value,
-    square_eq,mul_neg,Finset.sum_neg_distrib,←sub_eq_add_neg]
-  <;> rfl
+    ContinuousLinearMap.smul_apply,ContinuousLinearMap.sum_apply,smul_eq_mul,paidPulse,square_eq]
+  conv_rhs => rw [sub_eq_add_neg, ← mul_neg, ← Finset.sum_neg_distrib]
+  refine congrArg₂ (fun x y : ℝ => x+y) rfl ?_
+  refine congrArg (fun y : ℝ => δ*A*y) ?_
+  apply Finset.sum_congr rfl
+  intro l _
+  rw [← mul_neg]
+  exact congrArg (fun y : ℝ => C.mulVec (Detector j) l * y)
+    (sprayHarmonic_value «D» raw z ε ord v (recv j) l Q)
 
 theorem sprayRow_natural (v : UnitMark) (Q : Old v.1.1) (i : Label) :
     Row v i Q=installedOptionalMask «D» sf ds (sprayLabel n i) v.1.1 *

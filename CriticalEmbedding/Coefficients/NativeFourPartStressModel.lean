@@ -68,14 +68,20 @@ private theorem symmetric_square_inverse {U V : Type*} [AddCommGroup U] [Module 
     [AddCommGroup V] [Module ℝ V] (e : U ≃ₗ[ℝ] V) :
     (symmetricSquareLinearMap e.symm.toLinearMap).comp (symmetricSquareLinearMap e.toLinearMap) =
       LinearMap.id := by
-  apply (symmetricSquareRelations U).linearMap_qext
-  apply TensorProduct.ext'
-  intro a b
-  change symmetricSquareLinearMap e.symm.toLinearMap
-    (symmetricSquareLinearMap e.toLinearMap (symmetricSquareProduct U a b))=symmetricSquareProduct U a b
-  simp only [symmetricSquareLinearMap, symmetricBilinearDescend_product,
-    LinearMap.comp_apply, LinearMap.compl₂_apply, LinearEquiv.coe_toLinearMap,
-    LinearEquiv.symm_apply_apply]
+  have onTensor :
+      ((symmetricSquareLinearMap e.symm.toLinearMap).comp (symmetricSquareLinearMap e.toLinearMap)).comp
+        (symmetricSquareQuotient U) =
+      (LinearMap.id : SymmetricSquare U →ₗ[ℝ] SymmetricSquare U).comp (symmetricSquareQuotient U) := by
+    apply TensorProduct.ext'
+    intro a b
+    change symmetricSquareLinearMap e.symm.toLinearMap
+      (symmetricSquareLinearMap e.toLinearMap (symmetricSquareProduct U a b))=symmetricSquareProduct U a b
+    change symmetricSquareProduct U (e.symm (e a)) (e.symm (e b)) = symmetricSquareProduct U a b
+    rw [e.symm_apply_apply, e.symm_apply_apply]
+  apply LinearMap.ext
+  intro z
+  induction z using Submodule.Quotient.induction_on with
+  | _ t => exact congrArg (fun L : U ⊗[ℝ] U →ₗ[ℝ] SymmetricSquare U => L t) onTensor
 
 variable {Fibre : Type*} [NormedAddCommGroup Fibre] [NormedSpace ℝ Fibre] [FiniteDimensional ℝ Fibre]
 
@@ -95,15 +101,13 @@ def originalChartTensorEquiv (j : Fibre ≃ₗ[ℝ] SymmetricSquare Model) {c x 
 theorem originalChartTensorEquiv_product (j : Fibre ≃ₗ[ℝ] SymmetricSquare Model)
     {c x : M} (hx : x∈(extChartAt IM c).source) (b : Basis (Fin n) ℝ Model) (i k : Fin n) :
     originalChartTensorEquiv j hx
-      (stressProductProbe x (materialChartBasis b hx i) (materialChartBasis b hx k)) =
+      (stressProductProbe (I := IM) x (materialChartBasis b hx i) (materialChartBasis b hx k)) =
       j.symm (symmetricSquareProduct Model (b i) (b k)) := by
   let e := (chart_tangent_equiv hx).choose
   change j.symm (symmetricSquareLinearMap e.toLinearMap ((stressFiberEquiv IM M x)
     ((stressFiberEquiv IM M x).symm (symmetricSquareProduct (TangentSpace IM x)
       (e.symm (b i)) (e.symm (b k))))))=_
   rw [LinearEquiv.apply_symm_apply]
-  simp only [symmetricSquareLinearMap, symmetricBilinearDescend_product,
-    LinearMap.comp_apply, LinearMap.compl₂_apply]
   change j.symm (symmetricSquareProduct Model (e (e.symm (b i))) (e (e.symm (b k))))=_
   rw [e.apply_symm_apply,e.apply_symm_apply]
 
@@ -130,7 +134,7 @@ theorem original_frame_tensor_read (j : Fibre ≃ₗ[ℝ] SymmetricSquare Model)
   have eq := installedFrameContraction_eq b hx (fun v w => A v w) L (by
     intro a k h
     change (A (b a) (b k)) h = terminalTensorStressRead j A
-      (originalChartTensorEquiv j hx (stressProductProbe x (materialChartBasis b hx a) (materialChartBasis b hx k))) h
+      (originalChartTensorEquiv j hx (stressProductProbe (I := IM) x (materialChartBasis b hx a) (materialChartBasis b hx k))) h
     rw [originalChartTensorEquiv_product,stressRead_on_products j A symmetric])
   exact (congrArg (fun f : Old x →ₗ[ℝ] (Fin q → ℝ) => f Q i) eq).symm
 
@@ -141,8 +145,8 @@ theorem original_packet_symmetric {Reg Lab : Type*} [Fintype Lab]
   simp only [packetAcceleration,ContinuousLinearMap.sum_apply]
   apply Finset.sum_congr rfl
   intro a _
-  change fderiv ℝ (P.phase a.1) (c+(s:ℝ) • y) v • (fderiv ℝ (P.phase a.1) (c+(s:ℝ) • y) w • _) =
-    fderiv ℝ (P.phase a.1) (c+(s:ℝ) • y) w • (fderiv ℝ (P.phase a.1) (c+(s:ℝ) • y) v • _)
+  change fderiv ℝ (P.phase a.1) (c+(s:ℝ) • y) v • (fderiv ℝ (P.phase a.1) (c+(s:ℝ) • y) w • (_ : CriticalEmbedding.E p)) =
+    fderiv ℝ (P.phase a.1) (c+(s:ℝ) • y) w • (fderiv ℝ (P.phase a.1) (c+(s:ℝ) • y) v • (_ : CriticalEmbedding.E p))
   rw [smul_comm]
 
 theorem full_frame_tensor_symmetric {Reg Lab : Type*} [Fintype Lab]
