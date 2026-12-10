@@ -234,9 +234,15 @@ theorem original_low_rank_parameter_cover (hn : 100≤n) (hR : ∀ i,0<R i) :
         (fun _ => contDiffOn_const) contDiffOn_const i normalBasis (fun j => (energyColumnEquiv (V := Nrm x)).symm (a.1 j))
         a.2 (mem_univ _) (fun j => by simpa only [show fourEnergyColumns ((energyColumnEquiv (V := Nrm x)).symm (a.1 j))=a.1 j
           from (energyColumnEquiv (V := Nrm x)).apply_symm_apply _] using en j) first j T ker (Or.inl rfl)).1
+      have fits : Fintype.card (OldLine n)+0+2*h ≤ total+4 := by
+        dsimp only [total]
+        omega
+      have chartDim : k + (Fintype.card (OldLine n)+0+2*h) = total+4 :=
+        Nat.sub_add_cancel fits
+      have fee : k+Fintype.card (OldLine n)+2*((n-1)-2)≤total := by omega
       refine smoothImagesIn_of_charts (fun _ : t => k) W g ?_ ?_
       · intro z
-        refine ⟨by dsimp only [k,total] at *; omega,(hg z).1,(hg z).2.1,?_⟩
+        refine ⟨fee,(hg z).1,(hg z).2.1,?_⟩
         intro y hy j'
         obtain ⟨_,t,eq,he⟩ := (hg z).2.2 hy
         subst y
