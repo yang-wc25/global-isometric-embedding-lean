@@ -187,8 +187,12 @@ theorem original_frame_mixed_ray (fr : Fr) (U : Set Host) (hU : IsOpen U) (sm : 
           simp
         · change (0 : Nrm x) = (l+t•dl) - (l+(0:ℝ)•dl) - (t-0)•dl
           simp
-      · change (0 : Pol) = u-u-(t-0)•(0 : Pol)
-        simp)
+      · apply funext
+        intro j
+        apply ContinuousLinearMap.ext
+        intro Q
+        change (0 : Nrm x) = u j Q-u j Q-(t-0)•(0 : Nrm x)
+        rw [sub_self,smul_zero,sub_self])
   exact read.add (by simpa only [Function.comp_def,σ,originalMixedOffset] using composed)
 
 /-- At an original first root, vanishing of the full mixed equation is
