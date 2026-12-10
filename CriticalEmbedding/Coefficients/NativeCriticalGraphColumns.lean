@@ -22,13 +22,13 @@ local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Amb" => ReferenceAmbient n
 local notation "Q" => ((n-2)*(n-1)/2)
 
-variable («D» : NativeInventory IM M n pos)
+variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
 local notation "Paid" => CriticalEmbedding.E («D».beforePulse+1)
 local notation "Graph" => CriticalEmbedding.E ((2*n-1)+(«D».beforePulse+1))
 
 theorem inventoryHeight_smooth {height : M → CriticalEmbedding.E Q}
     (h : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height) : ContMDiff IM 𝓘(ℝ,Paid) ∞ (inventoryHeight «D» height) :=
-  (blockIndexIsometry (inventory_height_count «D»).symm).toContinuousLinearEquiv.contDiff.contMDiff.comp h
+  (blockIndexIsometry (inventory_height_count (M := M) (n := n) (pos := pos) «D»).symm).toContinuousLinearEquiv.contDiff.contMDiff.comp h
 
 theorem inventory_graph_tensor (h₇ : 7≤n) (f : M → Amb) (height : M → CriticalEmbedding.E Q)
     (s : ℝ) (hf : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height)
@@ -52,7 +52,7 @@ theorem inventory_graph_height_margin (h₇ : 7≤n) (f : M → Amb) (height : M
     Draft.heightMargins (graphHeight (2*n-1) («D».beforePulse+1) ∘ P) d cb db ∧
       Draft.heightMargins P d cb db := by
   intro P
-  let A := blockIndexIsometry (inventory_height_count «D»).symm
+  let A := blockIndexIsometry (inventory_height_count (M := M) (n := n) (pos := pos) «D»).symm
   have old : Draft.heightMargins (fun x => s • height x) d cb db := by
     simpa only [comp_def,criticalHeightReadout_graph] using hm
   have moved := heightMargins_scaled_isometry old (show (0:ℝ)<1 by norm_num) A.toLinearIsometry
@@ -78,7 +78,7 @@ private theorem actual_normal_dimension {a : ℕ} (P : M → CriticalEmbedding.E
   rw [dSource,dTarget] at h
   exact h
 
-variable (f : M → Amb) (height : M → CriticalEmbedding.E Q) (s : ℝ)
+variable (f : M → ReferenceAmbient n) (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (s : ℝ)
   (hf : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height)
   (inj : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
 local notation "height₀" => inventoryHeight «D» height
