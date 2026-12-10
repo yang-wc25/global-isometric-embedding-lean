@@ -348,7 +348,10 @@ theorem funded_measured_shape_in_room (a : M) (center : Model) (start : Local) (
   have cost₀ : JetBudget (j+2) nativeScale w₀.domain w₀.observations (w₀.μ⁻¹ • w₀.Z) divided :=
     ⟨cost.1.of_le (by exact_mod_cast (show j+2≤J+1 by omega)),cost.2.1,
       fun l hl y hy => cost.2.2 l (by omega) y hy⟩
-  have dim := (funded_frame_dimension pos names).trans (inventory_target_size «D» h₇)
+  have dim : qFrame + n = criticalDim n :=
+    (funded_frame_dimension pos names).trans
+      ((congrArg (fun t : ℕ => (2*n-1)+t) (inventory_height_count «D»)).trans
+        (Phase1Check.reference_inventory n h₇).1)
   have lowerReads := prefix_readings_in_room (reads.lower_order (show j≤J by omega)) sub
   have obsRoom : w.point '' w.observations⊆Ω := by
     rintro _ ⟨y,hy,rfl⟩
