@@ -515,7 +515,10 @@ theorem exists_inner_complete_frame {q : ℕ} (names : Fin q ≃ Fin «D».befor
 variable (radii : Fin «D».beforePulse → FiniteInstallationFamily.Scale) (slopes : Fin «D».beforePulse → ℝ) (rp : FiniteInstallationFamily.Scale) (up : ℝ)
 local notation "states" => realize (n := n) data₁ graphCols graph₀ radii slopes rp up
 variable (gap : ∀ j ≤ «D».beforePulse,
-  let recipe := data₁
+  let recipe := strengthRecipe (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight)
+    (fun i => donorFraction σ
+      (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n)))
+      (Fin.castSucc i)) strength
   let columns := actualGraphColumns recipe f u height h₀ hi door weak hw
   let history := realize (n := n) recipe columns (Reference.referenceGraph u height h₀) radii slopes rp up
   ProjectionDoor (n := n) (history j).F (history (j+1)).F)
@@ -538,15 +541,21 @@ variable {q : ℕ} (names : Fin q ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((
   (S : ∀ x, CriticalEmbedding.E q →ₗᵢ[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n))
     (Reference.referenceGraph u height h₀) x)
   (basis : ∀ x, CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)
-  (same : let recipe := data₁
+  (same : let recipe := strengthRecipe (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight)
+    (fun i => donorFraction σ
+      (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n)))
+      (Fin.castSucc i)) strength
     let columns := actualGraphColumns recipe f u height h₀ hi door weak hw
     recipeInitialColumns names (Reference.referenceGraph u height h₀) S columns.weak = columns)
   (horizontal : ∀ x (j : Fin ((2*n-1)-n)),
-    let recipe := data₁
+    let recipe := strengthRecipe (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight)
+    (fun i => donorFraction σ
+      (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n)))
+      (Fin.castSucc i)) strength
     (S x ((EuclideanSpace.basisFun (Fin q) ℝ) (names.symm (.inr (.inr j))))).val =
       graphSplitReader (actualGraphSlope u height h₀ hi x) (horizontalPolarReader f u door x)
         (WithLp.toLp 2 ((0 : CriticalEmbedding.E («D».beforePulse+1)),
-          basis x (EuclideanSpace.basisFun Rest ℝ j))))
+          basis x (EuclideanSpace.basisFun (Fin ((2*n-1)-n)) ℝ j))))
 
 local notation "carried" => recipeCarriedAxes graph₀ S endState endCarry
 local notation "pulseVector" => fun x => pulseK data₁ graphCols prior (x,(rp:ℝ)⁻¹*FiniteInstallationFamily.Recipe.pulsePhase data₁ x)
