@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeWindowPriceBook
+import CriticalEmbedding.Installation.TerminalShapeBudget
 
 /-! Individual prices of the two terminal packets. The prices are read
 from the unit-width copies of the very same native tables. Each finite
@@ -10,11 +10,9 @@ open scoped Classical BigOperators NNReal
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
-open Endpoint Installation Installation.TerminalMetricBudget
+open Installation Installation.TerminalMetricBudget
   Installation.TerminalMetricBudget.InstalledPacket Installation.TerminalShapeBudget
-  Installation.FiniteInstallationFamily Installation.NativeAccelerationJets Installation.NativeCircleJets
-  Installation.FirstJetClass Installation.PolarGap Installation.DonorGramJets Convergence Convergence.Smoothing
-  CriticalEmbedding.NewBatch09 CriticalEmbedding.NewBatch06 Correction.Phase1
+  CriticalEmbedding.NewBatch09
 
 /-- Seven bounds needed separately when differentiating the physical
 normal rather than squaring the complete terminal increment. -/
@@ -48,6 +46,49 @@ private theorem le_cap {α : Type*} [Fintype α] (f : α → ℝ) (i : α) :
 variable {Ord Res Ax Mode Site : Type*}
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 
+/- These are the fixed coordinate maps and the two packet tables of
+Endpoint.NativePacketPrices.  Keeping their formulas transparent here
+lets this bound use the tables without a prior realization of the window. -/
+private abbrev Slots (N : ℕ) := (Fin 2 → Eu N) × (Fin 2 → Eu N)
+
+private abbrev shapeSlotInsertion (side : Bool) (h : Fin 2) : Eu N →L[ℝ] Slots N :=
+  LinearMap.toContinuousLinearMap {
+    toFun := fun (v : Eu N) => if side then (0,fun k => if h=k then v else 0) else (fun k => if h=k then v else 0,0)
+    map_add' := by
+      intro u v
+      cases side <;> apply Prod.ext <;> funext k <;> by_cases eqn : h=k <;> simp [eqn]
+    map_smul' := by
+      intro c v
+      cases side <;> apply Prod.ext <;> funext k <;> by_cases eqn : h=k <;> simp [eqn] }
+
+private abbrev shapeHalfSlot (sine : Bool) : StrongDual ℝ (Eu n) →L[ℝ] Slots n :=
+  let sharp := (InnerProductSpace.toDual ℝ (Eu n)).symm.toContinuousLinearEquiv.toContinuousLinearMap
+  if sine then (-(2:ℝ)⁻¹) • (shapeSlotInsertion false 0).comp sharp
+  else ((2:ℝ)⁻¹) • (shapeSlotInsertion true 0).comp sharp
+
+private abbrev expandedMainPrices (H : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n)) (r : {t : ℝ // 0<t})
+    (mask : Label H → ℝ) (weakSlot : ↥H.residual → Bool × Fin 2 → ℝ) (C P : ℝ) (J N m : ℕ) :
+    PacketPrices (Label H) where
+  mask := mask
+  transport :=
+    let amt := (2:ℝ)^(J+1)*C*C
+    Sum.elim (fun _ => P+((m+1:ℕ):ℝ)*amt) (fun _ => amt)
+  accel := fun i => ∑ c : Bool × Fin 2, ‖shapeSlotInsertion (N:=N) c.1 c.2‖*
+    Sum.elim weakSlot (fun (j : MasterEntry H) (c : Bool × Fin 2) => if c.1=false ∧ c.2=0 then
+      |-(H.masterAmplitude*H.code j.1 j.2.2.1)| * C else 0) i c
+  rMask := fun _ => r
+  rTransport := fun _ => r
+  rAccel := fun _ => r
+
+private abbrev expandedTangentPrices (r : {t : ℝ // 0<t}) (R : MainPacket.Event Lab d → ℝ) (L : ℝ) :
+    PacketPrices (MainPacket.Event Lab d) where
+  mask := fun _ => 1
+  transport := fun _ => L
+  accel := fun o => ‖shapeHalfSlot (n:=n) (MainPacket.eventSine o)‖*R o
+  rMask := fun _ => r
+  rTransport := fun _ => r
+  rAccel := fun _ => r
+
 /-- The six coefficient arrays do not contain the radius fields of
 their two packets. A unit width therefore computes the bounds even
 before the physical pulse width is chosen. -/
@@ -56,8 +97,8 @@ def ofNative (H : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n)) (J m N : �
     (slots : ↥H.residual → Bool × Fin 2 → ℝ) (cov : MainPacket.Event (Label H) N → ℝ) :
     FundedShapeCaps :=
   let one : {t : ℝ // 0<t} := ⟨1,zero_lt_one⟩
-  let main := nativeMainPrices H one mask slots C proj J N m
-  let tang := nativeTangentPrices (n:=n) one cov inversePrice
+  let main := expandedMainPrices H one mask slots C proj J N m
+  let tang := expandedTangentPrices (n:=n) one cov inversePrice
   ⟨cap main.mask,cap main.transport,cap main.accel,cap tang.mask,cap tang.transport,cap tang.accel,
    ⟨|C|,abs_nonneg C⟩⟩
 
@@ -65,13 +106,13 @@ theorem ofNative_holds (H : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n)) 
     (mask : Label H → ℝ) (proj C inversePrice : ℝ)
     (slots : ↥H.residual → Bool × Fin 2 → ℝ) (cov : MainPacket.Event (Label H) N → ℝ)
     (r : {t : ℝ // 0<t}) (w : Window Reg (Label H) (Fin m) (Fin 2) n N N)
-    (main : w.mainPrices=nativeMainPrices H r mask slots C proj J N m)
-    (tang : w.tangentPrices=nativeTangentPrices (n:=n) r cov inversePrice)
+    (main : w.mainPrices=expandedMainPrices H r mask slots C proj J N m)
+    (tang : w.tangentPrices=expandedTangentPrices (n:=n) r cov inversePrice)
     (column : ∀ j,w.columnPrice j=C) :
     (ofNative H J m N mask proj C inversePrice slots cov).Holds w := by
   let one : {t : ℝ // 0<t} := ⟨1,zero_lt_one⟩
-  let M := nativeMainPrices H one mask slots C proj J N m
-  let T := nativeTangentPrices (n:=n) one cov inversePrice
+  let M := expandedMainPrices H one mask slots C proj J N m
+  let T := expandedTangentPrices (n:=n) one cov inversePrice
   refine ⟨?_,?_,?_⟩
   · intro i
     rw [main]

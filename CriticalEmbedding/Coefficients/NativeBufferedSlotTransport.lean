@@ -47,8 +47,6 @@ private theorem prefix_previous_le (base : FiniteInstallationFamily.Scale) (r : 
     exact (down t).trans (ih (by omega))
 
 variable (upper lower P C H : ℝ)
-local notation "phase" => (fun l => (data.inChart (atlas.chart l)).phase)
-local notation "phaseP" => (fun l => (data.inChart (atlas.chart l)).pulsePhase)
 
 /-- For any later table whose original coordinate bill is H, obtain the
 actual carried bill before choosing a graph or a single radius. -/
@@ -88,16 +86,18 @@ theorem paid_prefix_slot_transport
             (loc.read (fun y => actualHeightWeakReader room f u door ((atlas.chart l).symm y) (slot i tag y))) (cost l) ∧
             JetBudget (J+1) p (U.patch l) S (fun y => Q ((atlas.chart l).symm y) (slot i tag y)) (cost l) := by
   classical
-  have sm (l : «ι») (i : Fin m) : ContDiffOn ℝ ∞ (phase l i) (U.domain l 0) :=
+  let ordinaryPhase (l : «ι») := (data.inChart (atlas.chart l)).phase
+  let finalPhase (l : «ι») := (data.inChart (atlas.chart l)).pulsePhase
+  have sm (l : «ι») (i : Fin m) : ContDiffOn ℝ ∞ (ordinaryPhase l i) (U.domain l 0) :=
     ((ordinary i).comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas (atlas.smoothChart l))).contDiffOn.mono
       (U.domain_target l 0)
-  have ps (l : «ι») : ContDiffOn ℝ ∞ (phaseP l) (U.domain l m) :=
+  have ps (l : «ι») : ContDiffOn ℝ ∞ (finalPhase l) (U.domain l m) :=
     (pulseSmooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas (atlas.smoothChart l))).contDiffOn.mono
       (U.domain_target l m)
   obtain ⟨bill,positive,buy⟩ := exists_same_history_residual_slot_prices
     (Reg:=Reg) (Res:=Res) (Mode:=Mode) (k:=4) J room atlas.chart atlas.smoothChart U.initial
     (fun l => (atlas.chart l).target) U.initial_compact (fun l => (atlas.chart l).open_target)
-    U.initial_target (fun _ => Subset.rfl) phase phaseP U.domain U.compactStage U.domain_open
+    U.initial_target (fun _ => Subset.rfl) ordinaryPhase finalPhase U.domain U.compactStage U.domain_open
     U.stage_compact U.stage_inside U.next_inside U.starts_inside sm U.pulse U.patch U.pulse_compact
     U.pulse_domain ps U.patch_open U.patch_pulse upper lower P C 2 hl hP hC (by norm_num)
   let sumCost (l : «ι») := ∑ _i : Fin d,(2:ℝ)^(J+1)*H*bill l
