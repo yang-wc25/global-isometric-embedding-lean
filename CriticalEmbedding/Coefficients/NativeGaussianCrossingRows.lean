@@ -115,8 +115,18 @@ theorem opening_gaussian_germs
     intro i
     apply contDiffAt_pi.mpr
     intro k
-    have hF : ContDiffAt ℝ ∞ (fun _ : Pair => F i) y := contDiffAt_const
-    exact ((hF.clm_apply hy.1).clm_apply (hy.2.1 j)).clm_apply (hy.2.2 k)
+    letI : SeminormedAddCommGroup (StrongDual ℝ Y) :=
+      ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := Y) (F := ℝ)
+    letI : NormedAddCommGroup (A →L[ℝ] Y →L[ℝ] ℝ) :=
+      ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := StrongDual ℝ Y)
+    letI : SeminormedAddCommGroup (A →L[ℝ] Y →L[ℝ] ℝ) :=
+      ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := StrongDual ℝ Y)
+    letI : NormedSpace ℝ (A →L[ℝ] Y →L[ℝ] ℝ) :=
+      ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := A) (F := StrongDual ℝ Y)
+    have hF : ContDiff ℝ ∞ (F i) :=
+      ContinuousLinearMap.contDiff (𝕜 := ℝ) (n := ∞) (E := A) (F := A →L[ℝ] Y →L[ℝ] ℝ) (F i)
+    have hu : ContDiffAt ℝ ∞ (fun z => F i (u z)) y := hF.contDiffAt.comp (f := u) y hy.1
+    exact (hu.clm_apply (hy.2.1 j)).clm_apply (hy.2.2 k)
   · intro t
     obtain ⟨hu,hr,hl⟩ := atCenter t
     dsimp only [P,V,P₀,V₀]
