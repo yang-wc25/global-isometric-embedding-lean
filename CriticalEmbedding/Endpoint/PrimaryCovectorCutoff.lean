@@ -19,6 +19,11 @@ namespace CriticalEmbedding.Endpoint.PrimaryGaussianTransport
 open CriticalEmbedding.Convergence CriticalEmbedding.Convergence.Smoothing
 open CriticalEmbedding.Installation CriticalEmbedding.Phase1
 
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2200000
+set_option synthInstance.maxHeartbeats 240000
+
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 variable {n k : ℕ} {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
   [FiniteDimensional ℝ S]
@@ -218,24 +223,24 @@ theorem cutoffNormalCorrection_bound (j : S ≃ₗ[ℝ] SymmetricSquare X)
 section Locality
 
 theorem homogeneousStress_congr_germ (j : S ≃ₗ[ℝ] SymmetricSquare X)
-    (G : X → Y) {C D : X → X} {z : X} (same : C =ᶠ[𝓝 z] D) :
-    homogeneousStress j G C z = homogeneousStress j G D z := by
-  have forms : packetLeviCivitaForm G C z = packetLeviCivitaForm G D z := by
+    (G : X → Y) {C «D» : X → X} {z : X} (same : C =ᶠ[𝓝 z] «D») :
+    homogeneousStress j G C z = homogeneousStress j G «D» z := by
+  have forms : packetLeviCivitaForm G C z = packetLeviCivitaForm G «D» z := by
     apply ContinuousLinearMap.ext
     intro u
     apply ContinuousLinearMap.ext
     intro v
     change inner ℝ (fderiv ℝ C z u) v+inner ℝ (fderiv ℝ C z v) u-
-      2*inner ℝ _ (C z) = inner ℝ (fderiv ℝ D z u) v+inner ℝ (fderiv ℝ D z v) u-2*inner ℝ _ (D z)
+      2*inner ℝ _ (C z) = inner ℝ (fderiv ℝ «D» z u) v+inner ℝ (fderiv ℝ «D» z v) u-2*inner ℝ _ («D» z)
     rw [same.fderiv_eq,same.eq_of_nhds]
   unfold homogeneousStress
   rw [forms]
 
 theorem reconstructedPosition_congr_germ (j : S ≃ₗ[ℝ] SymmetricSquare X)
-    (μ : ℝ) (G : X → Y) {C D : X → X}
+    (μ : ℝ) (G : X → Y) {C «D» : X → X}
     (frame : X → N →L[ℝ] Y) (strength : X → N →L[ℝ] N) {z : X}
-    (same : C =ᶠ[𝓝 z] D) :
-    reconstructedPosition j μ G C frame strength z = reconstructedPosition j μ G D frame strength z := by
+    (same : C =ᶠ[𝓝 z] «D») :
+    reconstructedPosition j μ G C frame strength z = reconstructedPosition j μ G «D» frame strength z := by
   unfold reconstructedPosition reconstructedCoefficient
   rw [homogeneousStress_congr_germ j G same,same.eq_of_nhds]
 
@@ -250,22 +255,22 @@ theorem reconstructedPosition_zero (j : S ≃ₗ[ℝ] SymmetricSquare X)
   simp [reconstructedPosition,reconstructedCoefficient,homogeneousStress,form,metricRowCoefficient]
 
 theorem reconstructedPosition_eqOn (j : S ≃ₗ[ℝ] SymmetricSquare X)
-    (μ : ℝ) (G : X → Y) (C D : X → X)
+    (μ : ℝ) (G : X → Y) (C «D» : X → X)
     (frame : X → N →L[ℝ] Y) (strength : X → N →L[ℝ] N) {U : Set X}
-    (op : IsOpen U) (same : EqOn C D U) :
-    EqOn (reconstructedPosition j μ G C frame strength) (reconstructedPosition j μ G D frame strength) U :=
+    (op : IsOpen U) (same : EqOn C «D» U) :
+    EqOn (reconstructedPosition j μ G C frame strength) (reconstructedPosition j μ G «D» frame strength) U :=
   fun z hz => reconstructedPosition_congr_germ j μ G frame strength
     (same.eventuallyEq_of_mem (op.mem_nhds hz))
 
 /-- All spatial derivatives of the reconstruction agree where the
 covectors agree on an open set, with the moving inverse retained. -/
 theorem reconstructedPosition_jet_eqOn (j : S ≃ₗ[ℝ] SymmetricSquare X)
-    (μ : ℝ) (G : X → Y) (C D : X → X)
+    (μ : ℝ) (G : X → Y) (C «D» : X → X)
     (frame : X → N →L[ℝ] Y) (strength : X → N →L[ℝ] N) {U : Set X}
-    (op : IsOpen U) (same : EqOn C D U) (r : ℕ) {z : X} (hz : z ∈ U) :
+    (op : IsOpen U) (same : EqOn C «D» U) (r : ℕ) {z : X} (hz : z ∈ U) :
     iteratedFDeriv ℝ r (reconstructedPosition j μ G C frame strength) z =
-      iteratedFDeriv ℝ r (reconstructedPosition j μ G D frame strength) z :=
-  (((reconstructedPosition_eqOn j μ G C D frame strength op same).eventuallyEq_of_mem
+      iteratedFDeriv ℝ r (reconstructedPosition j μ G «D» frame strength) z :=
+  (((reconstructedPosition_eqOn j μ G C «D» frame strength op same).eventuallyEq_of_mem
     (op.mem_nhds hz)).iteratedFDeriv ℝ r).eq_of_nhds
 
 /-- The entire reconstructed position, including the normal cutoff
@@ -277,9 +282,9 @@ theorem reconstructedPosition_cutoff_support (j : S ≃ₗ[ℝ] SymmetricSquare 
   apply closure_minimal _ (isClosed_tsupport _)
   intro z hz
   by_contra outside
-  have near := notMem_tsupport_iff_eventuallyEq.mp outside
+  have «near» := notMem_tsupport_iff_eventuallyEq.mp outside
   have zero : (fun x => χ x • C x) =ᶠ[𝓝 z] fun _ => (0:X) :=
-    near.mono (fun x hx => by rw [hx,zero_smul])
+    «near».mono (fun x hx => by change χ x = 0 at hx; rw [hx,zero_smul])
   exact hz ((reconstructedPosition_congr_germ j μ G frame strength zero).trans
     (reconstructedPosition_zero j μ G frame strength z))
 
@@ -393,16 +398,16 @@ theorem cutoffNormalCorrection_growing_support (j : S ≃ₗ[ℝ] SymmetricSquar
   intro y active
   constructor
   · by_contra outside
-    have near : (fun z : X => χ (ρ • z)) =ᶠ[𝓝 y] fun _ => 0 :=
+    have «near» : (fun z : X => χ (ρ • z)) =ᶠ[𝓝 y] fun _ => 0 :=
       (notMem_tsupport_iff_eventuallyEq.mp outside).comp_tendsto cont.continuousAt
-    exact active (cutoffNormalCorrection_constant_germ j μ G _ C frame strength near)
+    exact active (cutoffNormalCorrection_constant_germ j μ G _ C frame strength «near»)
   · by_contra small
     have hy : ‖ρ • y‖ < 1 := lt_of_not_ge small
     have inside : ∀ᶠ z : X in 𝓝 y, ‖ρ • z‖ < 1 :=
       cont.norm.continuousAt.eventually_lt continuousAt_const hy
-    have near : (fun z : X => χ (ρ • z)) =ᶠ[𝓝 y] fun _ => 1 :=
+    have «near» : (fun z : X => χ (ρ • z)) =ᶠ[𝓝 y] fun _ => 1 :=
       inside.mono (fun z hz => plateau _ hz)
-    exact active (cutoffNormalCorrection_constant_germ j μ G _ C frame strength near)
+    exact active (cutoffNormalCorrection_constant_germ j μ G _ C frame strength «near»)
 
 /-- The normal synthesis is an actual bounded linear map in the stress
 input.  The material point, frame, strengths and row inverse are fixed
@@ -426,8 +431,8 @@ section GaussianTail
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
 local notation "Mat" => (ℝ × P) × X
 
-private theorem cutoff_growth_derivative {D V : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D]
-    [NormedAddCommGroup V] [NormedSpace ℝ V] {f : D → V} (h : Function.HasTemperateGrowth f) :
+private theorem cutoff_growth_derivative {«D» V : Type*} [NormedAddCommGroup «D»] [NormedSpace ℝ «D»]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] {f : «D» → V} (h : Function.HasTemperateGrowth f) :
     Function.HasTemperateGrowth (fderiv ℝ f) := by
   refine ⟨h.1.fderiv_right (by simp),?_⟩
   intro r
@@ -501,12 +506,12 @@ theorem gaussianCutoffRead_tail (j : S ≃ₗ[ℝ] SymmetricSquare X) (χ : X �
       (show Continuous (fun s : Mat => ‖s.1.1 • s.2‖) by fun_prop).continuousAt.eventually_lt continuousAt_const inner
     have vanish : field =ᶠ[𝓝 t] fun _ => (0:ℝ) := by
       filter_upwards [openInner] with s hs
-      have near : (fun z : X => χ (s.1.1 • z)) =ᶠ[𝓝 s.2] fun _ => 1 := by
+      have «near» : (fun z : X => χ (s.1.1 • z)) =ᶠ[𝓝 s.2] fun _ => 1 := by
         have inside : ∀ᶠ z : X in 𝓝 s.2, ‖s.1.1 • z‖ < 1 :=
           (continuous_const.smul continuous_id).norm.continuousAt.eventually_lt continuousAt_const hs
         exact inside.mono (fun z hz => plateau _ hz)
       dsimp only [field,gaussianCutoffRead]
-      rw [cutoffStress_constant_germ j _ _ near,map_zero]
+      rw [cutoffStress_constant_germ j _ _ «near»,map_zero]
     change ‖iteratedFDeriv ℝ h field t‖ ≤ _
     rw [(vanish.iteratedFDeriv ℝ h).eq_of_nhds,iteratedFDeriv_fun_zero,Pi.zero_apply,norm_zero]
     positivity
