@@ -113,9 +113,13 @@ private theorem projected_chart_step (g : Reference.Draft.Metric n M)
   have df := (hF ((e i).symm z)).mdifferentiableAt (by simp)
   have dg := (hG ((e i).symm z)).mdifferentiableAt (by simp)
   have value : mvfderiv (IM n) (P ∘ (G-F)) ((e i).symm z) v=P ((read G-read F) w) := by
-    rw [Reference.mvfderiv_linear_postcomp P (((hG.sub hF) ((e i).symm z)).mdifferentiableAt (by simp)),mvfderiv_sub dg df]
-    change P (mvfderiv (IM n) G ((e i).symm z) v-mvfderiv (IM n) F ((e i).symm z) v)=_
-    rw [ContinuousLinearMap.sub_apply,chartRead G hG,chartRead F hF]
+    have post : mvfderiv (IM n) (P ∘ (G-F)) ((e i).symm z) v =
+        P (mvfderiv (IM n) (G-F) ((e i).symm z) v) :=
+      congrArg (fun T : TangentSpace (IM n) ((e i).symm z) →L[ℝ] Eu h => T v)
+        (Reference.mvfderiv_linear_postcomp (u:=G-F) P
+          (((hG.sub hF) ((e i).symm z)).mdifferentiableAt (by simp)))
+    refine post.trans (congrArg P ?_)
+    simp only [mvfderiv_sub dg df, ContinuousLinearMap.sub_apply, chartRead G hG, chartRead F hF]
   rw [norm_tangentSpace_vectorSpace (v:=mfderiv (IM n) (IM h) (P ∘ (G-F)) ((e i).symm z) v)]
   change ‖mvfderiv (IM n) (P ∘ (G-F)) ((e i).symm z) v‖≤_
   rw [value]
