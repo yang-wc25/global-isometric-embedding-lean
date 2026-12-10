@@ -62,7 +62,15 @@ theorem translated_material_shape_jet (j : S ≃ₗ[ℝ] SymmetricSquare X) (μ 
     (frame : X → E q →L[ℝ] E p) (strength : X → E q →L[ℝ] E q) :
     EqOn (physicalShapeJetAt (physicalMaterialShapeRow j μ F frame strength))
       (physicalShapeJetAt (physicalMaterialShapeRow j μ W frame strength)) O := by
-  have cols := ((translated_normal_rows F W offset O opened same μ).2.2 q (physicalShapeColumns frame strength)).1
+  have first : EqOn (fderiv ℝ F) (fderiv ℝ W) O := by
+    intro y hy
+    exact (same.eventuallyEq_of_mem (opened.mem_nhds hy)).fderiv_eq.trans (fderiv_sub_const offset)
+  have cols (i : Fin q) : EqOn (normalizedNormalShapeRow μ F (physicalShapeColumns frame strength i))
+      (normalizedNormalShapeRow μ W (physicalShapeColumns frame strength i)) O := by
+    intro y hy
+    have second : fderiv ℝ (fderiv ℝ F) y = fderiv ℝ (fderiv ℝ W) y :=
+      (first.eventuallyEq_of_mem (opened.mem_nhds hy)).fderiv_eq
+    simp only [normalizedNormalShapeRow, nativeSecondFormArray, first hy, second]
   have shape : EqOn (physicalMaterialShapeRow j μ F frame strength) (physicalMaterialShapeRow j μ W frame strength) O := by
     intro x hx
     rw [assembled_material_shape,assembled_material_shape]
