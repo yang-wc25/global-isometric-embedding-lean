@@ -45,7 +45,7 @@ private theorem initial_axis_pair (F : M → Eu p) (cols : InitialColumns M p m 
   cases i with
   | none =>
     cases h with
-    | none => simpa only [initialRegisteredAxis,if_pos rfl] using valid.spare_inner x
+    | none => simpa only [initialRegisteredAxis,ite_true] using valid.spare_inner x
     | some h =>
       change inner ℝ (cols.spare x) (cols.measured h x) = 0
       exact (real_inner_comm _ _).trans (valid.measured_spare h x)
@@ -81,8 +81,8 @@ theorem registeredSplitMode_pairings (F : M → Eu p) (cols : InitialColumns M p
   · intro i
     change inner ℝ (state.G x (initialRegisteredAxis cols i x)) (state.G x v) = _
     rw [carries.inner_eq x _ _ (initial_axis_mem F cols data valid i x) hv]
-    simp [v,inner_add_right,inner_sum,real_inner_smul_right,initial_axis_residual x r i,
-      initial_axis_pair F cols data valid,mul_ite]
+    simp only [v,inner_add_right,inner_sum,real_inner_smul_right,initial_axis_residual x r i,
+      initial_axis_pair F cols data valid,mul_ite,mul_one,mul_zero,Finset.sum_ite_eq,Finset.mem_univ,ite_true,zero_add]
   · intro s
     change inner ℝ (state.G x s.val) (state.G x v) = _
     rw [carries.inner_eq x _ _ s.property.1 hv]

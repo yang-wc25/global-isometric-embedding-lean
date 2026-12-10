@@ -100,8 +100,8 @@ local notation "IM" => 𝓘(ℝ,Eu n)
 local notation "Shape" => S →L[ℝ] F
 local notation "Cov" => StrongDual ℝ (Eu n)
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) := Fintype.ofFinite _
+private local instance rps_inst1 (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
+private local instance rps_inst2 (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) := Fintype.ofFinite _
 
 private theorem prepaid_jet_component_bounds {E G : Type*}
     [NormedAddCommGroup E] [NormedAddCommGroup G] {x anchor nominal : E × G} {ρ : ℝ}

@@ -69,11 +69,11 @@ produces real finite Gaussian/Haar charts on all original compact material
 marks. The source retains both actual operator tolerances after this raw
 coefficient has been chosen. -/
 theorem elect_shared_smooth_signed_native_haar_cover
-    {ref : M → Amb} {π : T → M} {rad χ : I → T → ℝ} {cols : I → T → Cols}
+    {ref : M → Amb} {«π» : T → M} {rad χ : I → T → ℝ} {cols : I → T → Cols}
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
     (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V) (hdim : finrank ℝ S = finrank ℝ F + finrank ℝ V)
     (K : Set Z) (hK : IsCompact K) (C : Raw × Z → Shape) (D : Raw × Z → Jet)
-    (center : ∀ x : K, ReferenceCubicMarkRows (IM := IM) n ref π rad χ cols j C D x)
+    (center : ∀ x : K, ReferenceCubicMarkRows (IM := IM) n ref «π» rad χ cols j C D x)
     (hs : ∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ D z)
     (τ : ∀ z, (C z).ker) (sign : Z → ℝ)
     (ht : ∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContinuousAt (fun z => (τ z : S)) z)
@@ -100,11 +100,11 @@ theorem elect_shared_smooth_signed_native_haar_cover
 /-- The selected raw coefficient and its finite signed source are
 unchanged when the extra smoothness fields are forgotten. -/
 theorem elect_shared_signed_native_haar_cover
-    {ref : M → Amb} {π : T → M} {rad χ : I → T → ℝ} {cols : I → T → Cols}
+    {ref : M → Amb} {«π» : T → M} {rad χ : I → T → ℝ} {cols : I → T → Cols}
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
     (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V) (hdim : finrank ℝ S = finrank ℝ F + finrank ℝ V)
     (K : Set Z) (hK : IsCompact K) (C : Raw × Z → Shape) (D : Raw × Z → Jet)
-    (center : ∀ x : K, ReferenceCubicMarkRows (IM := IM) n ref π rad χ cols j C D x)
+    (center : ∀ x : K, ReferenceCubicMarkRows (IM := IM) n ref «π» rad χ cols j C D x)
     (hs : ∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ D z)
     (τ : ∀ z, (C z).ker) (sign : Z → ℝ)
     (ht : ∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContinuousAt (fun z => (τ z : S)) z)
@@ -129,11 +129,11 @@ residual coordinates. The model jet need not be the full material derivative;
 the subsequent column estimates pay the difference at the same raw coefficient. -/
 theorem elect_coordinated_smooth_signed_native_haar_cover
     {Y : Type*} [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [FiniteDimensional ℝ Y]
-    {ref : M → Amb} {π : T → M} {rad χ : I → T → ℝ} {cols : I → T → Cols}
+    {ref : M → Amb} {«π» : T → M} {rad χ : I → T → ℝ} {cols : I → T → Cols}
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
     (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V) (hdim : finrank ℝ S = finrank ℝ F + finrank ℝ V)
     (K : Set Z) (hK : IsCompact K) (C : Raw × Z → Shape) (D : Raw × Z → Jet)
-    (center : ∀ x : K, CoordinatedReferenceCubicMarkRows (Y := Y) (IM := IM) n ref π rad χ cols j C D x)
+    (center : ∀ x : K, CoordinatedReferenceCubicMarkRows (Y := Y) (IM := IM) n ref «π» rad χ cols j C D x)
     (hs : ∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ D z)
     (τ : ∀ z, (C z).ker) (sign : Z → ℝ)
     (ht : ∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContinuousAt (fun z => (τ z : S)) z)
@@ -167,11 +167,11 @@ local notation "JetW" => W →L[ℝ] S →L[ℝ] F
 /-- The elected raw coefficient supplies the signed Haar charts and a common bound
 for their canonical sections at every allowed scale and radial frequency. -/
 theorem elect_shared_smooth_signed_native_haar_cover_with_radial_section_bound
-    {ref : M → Amb} {π : T → M} {rad χ : I → T → ℝ} {cols : I → T → Cols}
+    {ref : M → Amb} {«π» : T → M} {rad χ : I → T → ℝ} {cols : I → T → Cols}
     (j : S ≃ₗ[ℝ] SymmetricSquare W) (metric : S ≃L[ℝ] StrongDual ℝ S)
     (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ W) (hdim : finrank ℝ S = finrank ℝ F + finrank ℝ W)
     (K : Set Z) (hK : IsCompact K) (C : Raw × Z → Shape) (D : Raw × Z → JetW)
-    (center : ∀ x : K, ReferenceCubicMarkRows (IM := IM) n ref π rad χ cols j C D x)
+    (center : ∀ x : K, ReferenceCubicMarkRows (IM := IM) n ref «π» rad χ cols j C D x)
     (hs : ∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ D z)
     (τ : ∀ z, (C z).ker) (sign : Z → ℝ)
     (ht : ∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContinuousAt (fun z => (τ z : S)) z)
@@ -199,11 +199,11 @@ theorem elect_shared_smooth_signed_native_haar_cover_with_radial_section_bound
 signed samples and the radial section estimate for its original material fields. -/
 theorem elect_coordinated_smooth_signed_native_haar_cover_with_radial_section_bound
     {Y : Type*} [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [FiniteDimensional ℝ Y]
-    {ref : M → Amb} {π : T → M} {rad χ : I → T → ℝ} {cols : I → T → Cols}
+    {ref : M → Amb} {«π» : T → M} {rad χ : I → T → ℝ} {cols : I → T → Cols}
     (j : S ≃ₗ[ℝ] SymmetricSquare W) (metric : S ≃L[ℝ] StrongDual ℝ S)
     (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ W) (hdim : finrank ℝ S = finrank ℝ F + finrank ℝ W)
     (K : Set Z) (hK : IsCompact K) (C : Raw × Z → Shape) (D : Raw × Z → JetW)
-    (center : ∀ x : K, CoordinatedReferenceCubicMarkRows (Y := Y) (IM := IM) n ref π rad χ cols j C D x)
+    (center : ∀ x : K, CoordinatedReferenceCubicMarkRows (Y := Y) (IM := IM) n ref «π» rad χ cols j C D x)
     (hs : ∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ D z)
     (τ : ∀ z, (C z).ker) (sign : Z → ℝ)
     (ht : ∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContinuousAt (fun z => (τ z : S)) z)

@@ -22,8 +22,8 @@ open CriticalEmbedding.Installation.TerminalMetricBudget CriticalEmbedding.Conve
 open CriticalEmbedding.Installation.NativeAccelerationJets CriticalEmbedding.Installation.DonorGramJets
 open scoped BigOperators Classical
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (hn : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n hn)) :=
+private local instance rchr_inst1 (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
+private local instance rchr_inst2 (n : ℕ) (hn : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n hn)) :=
   Fintype.ofFinite _
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 variable {n q m v d p : ℕ} {W Reg Lab Donor Copy S : Type*} [Fintype W]
