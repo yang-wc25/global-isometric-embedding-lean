@@ -1,4 +1,5 @@
-import CriticalEmbedding.Coefficients.NativeElectedCorrectionEntry
+import CriticalEmbedding.Coefficients.NativeInvoiceGluing
+import CriticalEmbedding.Coefficients.NativeCriticalGraphColumns
 
 /-! The registered working window observes the global three-part
 terminal map. Its center offset is evaluated from the difference
@@ -6,191 +7,232 @@ of the two actual maps, whether or not the center lies in the
 observation window. -/
 
 noncomputable section
-
-open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
-open GlobalEmbedding.Paper.SymmetricSquareNorms
-open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 3600000
+set_option Elab.async false
+set_option synthInstance.maxHeartbeats 200000
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
-open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
-  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
-  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
-  Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
-  Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
-  DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
-  Installation.MasterSeparationWindow Continuation
-open scoped AtlasParameterInstances
+open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper
+open Continuation NativeStress
+open Coefficients.DenseRewrittenFunding Coefficients.DenseFundedCharacters Coefficients.DirectedMasterFunding
+open Incidence Incidence.FundedGraph Incidence.FundedInventory Incidence.MasterGroup
+open Incidence.OldRows Incidence.OldClassification Incidence.DetectorElection
+open Incidence.PhysicalRegister Incidence.FundedBaseline Incidence.SharpBaseline Incidence.ActualCopies
+open Installation Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
+open Installation.TerminalMetricBudget.InstalledPacket Installation.ElectedHarmonics Stress
+open Convergence Convergence.Smoothing
+open scoped Classical ContDiff BigOperators Topology AtlasParameterInstances
 
-attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
-private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
-private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
-private local instance compactAngle : CompactSpace Real.Angle := by
-  letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
-  change CompactSpace (AddCircle (2*Real.pi))
-  infer_instance
+open Endpoint Endpoint.InvoicePrimitives CriticalEmbedding.Reference
 
-variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
-  [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
-  [CompactSpace M] {pos : 0<n}
-local notation "Model" => CriticalEmbedding.E n
-local notation "IM" => 𝓘(ℝ,Model)
-local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
-local notation "Amb" => ReferenceAmbient n
-local notation "Angles" => Torus (n/20)
-local notation "Arr" => FourColumnFamily n Amb
-private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
-private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
-private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
+local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
+local notation "IW" n:arg => 𝓘(ℝ,EuclideanSpace ℝ (Fin n))
 
-variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
-  {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
-  (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
-  (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+attribute [local instance] Coefficients.FlagStarRows.rewrittenPlaneFintype
+  Coefficients.FlagStarRows.rewrittenFlagFintype
 
-local notation "Nrm" => normalSpace (I := IM) f
-local notation "G" => (Probe D.atlas → ℝ)
-local notation "Slo" => M × Icc lo hi
-local notation "Marks" => PaidMark n M lo hi
-local notation "Endp" ε' => UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+open CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+open CriticalEmbedding.NewBatch09 Installation.TerminalShapeBudget Installation.DonorGramJets
+open Installation.NativeAccelerationJets
+open scoped InnerProductSpace
+
+section JetLift
+
+variable {n N d : ℕ} {Reg Lab Donor Copy : Type*} [Fintype Lab] [Fintype Donor] [Fintype Copy]
+
+private theorem position_actual_lift (w : Window Reg Lab Donor Copy n d N)
+    (y : Eu n) (ξ : StrongDual ℝ (Eu n)) :
+    (jetWithNativeTangentLift w).lift (w.point y) ((InnerProductSpace.toDual ℝ (Eu n)).symm ξ) =
+      dualTangentLift (fderiv ℝ w.old y) ξ := by
+  change freeGramRightInverse (fderiv ℝ w.old (undoTerminalPoint w (w.point y))) _ = _
+  rw [undoTerminalPoint_left]; rfl
+
+private abbrev chartPositionRead {M : Type*} [TopologicalSpace M]
+    (w : Window Reg Lab Donor Copy n d N) (e : OpenPartialHomeomorph M (Eu n))
+    (F Fnew : M → Eu N) : Prop :=
+  w.old=nativePosition (F ∘ (e.symm : Eu n → M)) w.center w.scale ∧
+    (∀ y∈w.domain, (Fnew-F) (e.symm (w.point y))=(w.scale:ℝ) • w.Z y) ∧
+    EqOn (nativePosition (Fnew ∘ (e.symm : Eu n → M)) w.center w.scale)
+      (fun y => (w.old+w.Z) y-(w.scale:ℝ)⁻¹ • (Fnew-F) (e.symm w.center)) w.domain
+
+private theorem chartPositionOfParts {M : Type*} [TopologicalSpace M]
+    (w : Window Reg Lab Donor Copy n d N) (e : OpenPartialHomeomorph M (Eu n))
+    (Fpre main strong tangent : M → Eu N)
+    (old : w.old = nativePosition (Fpre ∘ (e.symm : Eu n → M)) w.center w.scale)
+    (hm : ∀ y ∈ w.domain, main (e.symm (w.point y)) =
+      ((w.scale : ℝ) * w.μ) • w.main.position w.center w.scale y)
+    (hs : ∀ y ∈ w.domain, strong (e.symm (w.point y)) =
+      ((w.scale : ℝ) * w.μ / (2*w.C)) • packetPosition Finset.univ w.b w.donorColumn y)
+    (ht : ∀ y ∈ w.domain, tangent (e.symm (w.point y)) =
+      ((w.scale : ℝ) * w.μ^2) • w.tangent.position w.center w.scale y) :
+    chartPositionRead w e Fpre (Fpre + (main + strong + tangent)) := by
+  let U := main + strong + tangent
+  have subF : Fpre + U - Fpre = U := by abel
+  unfold chartPositionRead
+  rw [subF]
+  have atPoint (y : Eu n) (hy : y ∈ w.domain) :
+      U (e.symm (w.point y)) = (w.scale : ℝ) • w.Z y := by
+    change main _ + strong _ + tangent _ =
+      (w.scale : ℝ) • (w.μ • w.main.position w.center w.scale y +
+        (w.μ/(2*w.C)) • packetPosition Finset.univ w.b w.donorColumn y +
+        w.μ^2 • w.tangent.position w.center w.scale y)
+    rw [hm y hy, hs y hy, ht y hy]
+    simp only [smul_add, smul_smul, mul_div_assoc]
+  refine ⟨old, atPoint, ?_⟩
+  intro y hy
+  have horig := congrFun old.symm y
+  change (w.scale : ℝ)⁻¹ • (Fpre (e.symm (w.point y)) - Fpre (e.symm w.center)) =
+    w.old y at horig
+  change (w.scale : ℝ)⁻¹ •
+    ((Fpre (e.symm (w.point y)) + U (e.symm (w.point y))) -
+     (Fpre (e.symm w.center) + U (e.symm w.center))) =
+    (w.old y + w.Z y) - (w.scale : ℝ)⁻¹ • U (e.symm w.center)
+  rw [atPoint y hy, ← horig]
+  simp only [smul_sub, smul_add, smul_smul, inv_mul_cancel₀ w.scale.property.ne', one_smul]
+  abel
+
+end JetLift
+
+section OriginalWindow
+
+variable {n N m : ℕ} {Reg Ord Res Ax Mode Site Donor Copy M : Type*} [Fintype Reg]
+  [Fintype Donor] [Fintype Copy] [TopologicalSpace M] [ChartedSpace (Eu n) M] [IsManifold (IW n) ∞ M]
+  {W : M → Type*} [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
+
+private theorem positionReadSmooth (T : TerminalFourierData Reg Res Mode M W)
+    (slow : ContMDiff (IW n) 𝓘(ℝ,Reg → ℝ) ∞ T.slow) (row : Reg → ℤ) :
+    ContMDiff (IW n) 𝓘(ℝ,ℝ) ∞ (T.read row) := by
+  change ContMDiff (IW n) 𝓘(ℝ,ℝ) ∞ (fun x => ∑ i : Reg, (row i : ℝ) * T.slow x i)
+  apply ContMDiff.sum
+  intro i _
+  exact (show ContMDiff (IW n) 𝓘(ℝ,ℝ) ∞ (fun _ : M => (row i : ℝ)) from contMDiff_const).mul
+    ((contMDiff_pi_module_iff.mp slow) i)
+
+private theorem funded_position_phase_smooth (T : TerminalFourierData Reg Res Mode M W)
+    («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M)
+    (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N) (receive : Ax → Fin (m+1))
+    (slow : ContMDiff (IW n) 𝓘(ℝ,Reg → ℝ) ∞ T.slow) (o : MainPacket.Event (physicalTerminalLabels «D») N) :
+    ContMDiff (IW n) 𝓘(ℝ,ℝ) ∞ (terminalEventAngle (n:=n) T «D» L receive o) := by
+  intro x
+  let pin := fun _ : Eu n => x
+  let p := terminalCarriedChart T «D» L receive pin
+  let row := p.eventRow o
+  have f : terminalEventAngle (n:=n) T «D» L receive o=T.read row := by
+    funext y
+    let q := terminalCarriedChart T «D» L receive (fun _ : Eu n => y)
+    have same (i : physicalTerminalLabels «D») : q.row i=p.row i := by cases i <;> rfl
+    have eq : q.eventRow o=p.eventRow o := by
+      cases o <;> simp only [MainPacket.eventRow,MainPacket.atomRow,same]
+    change q.slow 0 (q.eventRow o) = T.read row y
+    rw [eq]
+    exact div_one (T.read row y)
+  rw [f]
+  exact positionReadSmooth T slow row x
+
+-- Form the chart pullback with its fibre still abstract. In particular,
+-- the two occurrences of the pulled-back inner product use the same instance.
+private abbrev positionBare (T : TerminalFourierData Reg Res Mode M W)
+    (H : SlowDebit.FourPartData Ord Res Ax Mode Site M)
+    (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N)
+    (receive : Ax → Fin (m+1)) (payer : Donor → Fin m)
+    (phase strength : Fin (m+1) → M → ℝ) (F : M → Eu N) (pull : Eu n → M)
+    (base : Window Reg (physicalTerminalLabels H) Donor Copy n N N) :
+    Window Reg (physicalTerminalLabels H) Donor Copy n N N :=
+  receiptCarriedWindow (terminalFourierChartData T pull) (terminalDebitChartData H pull)
+    (fun y => L (pull y)) receive payer (fun i => phase i ∘ pull)
+    (fun i => strength i ∘ pull) (F ∘ pull) base
 
 
-open CategoryTheory
-open scoped Manifold
-
-local notation "Pulse" => Icc (0:ℝ) 1
-local notation "UnitSlow" => M × Pulse
-local notation "UnitMark" => UnitSlow × Angles
-local notation "Label" => Fin (4*n)
-
-attribute [local instance] NewBatch05.realAngleChartedSpace
-private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
-  freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
-
-local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
-
-local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
-local notation "ℓ" => sprayLabel n
-
-open MeasureTheory
-open scoped MeasureTheory
-private local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-private local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
-  Fintype.ofFinite _
-
-local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
-
-
-open NativeStress
-local notation "lowerₚ" => materialPulseLower 4
-local notation "upperₚ" => materialPulseUpper 4
-local notation "orderₚ" => (materialPulseInterval 4).2.1.le
-local notation "radius₁" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
-local notation "PhysicalSlow" => (M × Icc lowerₚ upperₚ)
-local notation "accel" B q y i => materialSpray (f := f) radius₁ B (materialRawDecode q) y i
-
-
-open Endpoint CriticalEmbedding.Reference Incidence.ActualCopies Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
-local notation "Site" => RetainedSite n (D.beforePulse+1)
-local notation "Time" => Icc (0:ℝ) 1
-local notation "Q" => ((n-2)*(n-1)/2)
-
-
-open Installation.TerminalMetricBudget.InstalledPacket Convergence.Smoothing
-open CriticalEmbedding.ThirdBatch07.TerminalMixedGram (packetPosition)
-
-local notation "Target" => CriticalEmbedding.E (criticalDim n)
-local notation "Axis" => Fin (D.beforePulse+1)
-local notation "Group" => DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))
-local notation "HType" => SlowDebit.FourPartData (Fin D.beforePulse) (OldLabel n) Axis (PublicMode n) Site M
-private local instance normalComplete (x : M) : CompleteSpace (Nrm x) := FiniteDimensional.complete ℝ _
-
-variable {D raw z m ε}
-variable (H : HType)
-  (T : TerminalFourierData (Register n) (OldLabel n) (PublicMode n) M (fun x => Nrm x))
-  (rawSmooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
-  (L : ∀ x : M,WithLp 2 (CriticalEmbedding.E (D.beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target)
-  (phase strength : Axis → M → ℝ) (pieces : Group → Fin 2 → M → ℝ) (F : M → Target)
-  (e : OpenPartialHomeomorph M Model)
-local notation "pay" => nativeFundedMaterials (N := criticalDim n) D H z m raw rawSmooth ε pieces T L phase strength
-local notation "inv" => (e.symm : Model → M)
-local notation "ChartPlan" => nativeInvoicePlan (N := criticalDim n) D z m raw inv ε pieces (terminalDebitChartData H inv)
-local notation "Local" => Window (Register n) (physicalTerminalLabels H) (Fin D.beforePulse) (Fin 2)
-  n (criticalDim n) (criticalDim n)
-variable (baseWindow : Local) (payScale : (ChartPlan).Entry → ℝ) (payWidth : (ChartPlan).Entry → Scale)
-local notation "start" => withRegisteredNativeInvoice (N := criticalDim n) D H z m raw ε pieces inv baseWindow payScale payWidth
-local notation "working" => withNativeTangentLift (carriedTerminalWindow (terminalFourierChartData T inv)
-  (terminalDebitChartData H inv) (fun y => L ((inv) y)) id id (fun i => phase i ∘ inv)
-  (fun i => strength i ∘ inv) (F ∘ inv) start)
-local notation "Qlast" => (fun x : M => terminalWeakReader (L x))
-local notation "Alast" => (fun i x => terminalNamedAxis (L x) i)
-local notation "endMap" s μ C => terminalInstalledMap T H Qlast Alast pay F s μ C
-
-/-- The paid terminal program has the same main packet, copy partition,
-donor columns, covectors and old map as its literal native window.
-Smoothness of the new map is unnecessary for this pointwise transfer. -/
-theorem funded_window_position
-    (he : e∈IsManifold.maximalAtlas IM ∞ M) (U : Set Model) (opened : IsOpen U) (target : U⊆e.target)
-    (hF : ContMDiff IM 𝓘(ℝ,Target) ∞ F) (inj : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Target) F x))
-    (slow : ContMDiff IM 𝓘(ℝ,Register n → ℝ) ∞ T.slow)
-    (ph : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (phase i))
-    (s : Scale) (μ C₀ : ℝ) (sr : baseWindow.scale=s) (mu : baseWindow.μ=μ) (co : baseWindow.C=C₀)
-    (op : IsOpen baseWindow.domain) (domain : MapsTo baseWindow.point baseWindow.domain U) :
-    let w := working
-    let Fnew := endMap s μ C₀
-    w.old=nativePosition (F ∘ inv) w.center w.scale ∧
-      (∀ y∈w.domain,(Fnew-F) ((inv) (w.point y))=(w.scale:ℝ) • w.Z y) ∧
-      EqOn (nativePosition (Fnew ∘ inv) w.center w.scale)
-        (fun y => (w.old+w.Z) y-(w.scale:ℝ)⁻¹ • (Fnew-F) ((inv) w.center)) w.domain := by
-  intro w Fnew
-  have matRead : (pay).Reads w e U :=
-    native_funded_materials_read (N := criticalDim n) D H z m raw rawSmooth ε pieces T L
-      phase strength slow ph e he U target F baseWindow payScale payWidth
-  have phaseOK (o) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ ((pay).phase o) := terminalEventAngle_smooth T H L id slow o
-  have lift : ∀ y∈w.domain,∀ ξ : StrongDual ℝ Model,
-      w.lift (w.point y) ((InnerProductSpace.toDual ℝ Model).symm ξ)=dualTangentLift (fderiv ℝ w.old y) ξ :=
-    fun y _ ξ => withNativeTangentLift_actual _ y ξ
-  have same : w.old=nativePosition (F ∘ inv) w.center w.scale := rfl
-  obtain ⟨strong,tangent⟩ := terminalReceiverPositions_native_read (pay) F w e he U opened target op domain
+private theorem positionOfCarriedMaterials
+    (T : TerminalFourierData Reg Res Mode M W)
+    (H : SlowDebit.FourPartData Ord Res Ax Mode Site M)
+    (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N)
+    (receive : Ax → Fin (m+1)) (payer : Donor → Fin m)
+    (phase strength : Fin (m+1) → M → ℝ) (F : M → Eu N)
+    (e : OpenPartialHomeomorph M (Eu n))
+    (base : Window Reg (physicalTerminalLabels H) Donor Copy n N N)
+    (mat : TerminalReceiverMaterials (physicalTerminalLabels H) Donor Copy M n N N)
+    (he : e∈IsManifold.maximalAtlas (IW n) ∞ M) (U : Set (Eu n)) (opened : IsOpen U) (target : U⊆e.target)
+    (hF : ContMDiff (IW n) (IW N) ∞ F) (inj : ∀ x,Injective (mfderiv (IW n) (IW N) F x))
+    (phaseOK : ∀ o,ContMDiff (IW n) 𝓘(ℝ,ℝ) ∞ (mat.phase o))
+    (s : Installation.TerminalMetricBudget.Scale) (μ C₀ : ℝ) (sr : base.scale=s) (mu : base.μ=μ) (co : base.C=C₀)
+    (op : IsOpen base.domain) (domain : MapsTo base.point base.domain U) :
+    let pull := (e.symm : Eu n → M)
+    let bare := positionBare T H L receive payer phase strength F pull base
+    let w := jetWithNativeTangentLift bare
+    mat.Reads w e U →
+    chartPositionRead w e F (terminalInstalledMap T H (fun x => fundedTerminalWeakReader (L x))
+      (fun i x => fundedTerminalNamedAxis (L x) (receive i)) mat F s μ C₀) := by
+  intro pull bare w matRead
+  have lift : ∀ y∈w.domain,∀ ξ : StrongDual ℝ (Eu n),
+      w.lift (w.point y) ((InnerProductSpace.toDual ℝ (Eu n)).symm ξ)=dualTangentLift (fderiv ℝ w.old y) ξ :=
+    fun y _ ξ => position_actual_lift bare y ξ
+  have same : w.old=nativePosition (F ∘ pull) w.center w.scale := rfl
+  obtain ⟨strong,tangent⟩ := terminalReceiverPositions_native_read mat F w e he U opened target op domain
     hF inj phaseOK (fun _ _ => rfl) lift matRead
   have hs : w.scale=s := sr
   have hm : w.μ=μ := mu
   have hc : w.C=C₀ := co
-  let main := terminalMainPhysical T H Qlast Alast s μ
-  let correction := main+terminalStrongPosition (pay) s μ C₀+terminalTangentPosition (pay) F s μ
-  have sub : Fnew-F=correction := by
-    change F+correction-F=correction
-    abel
-  have atPoint (y : Model) (hy : y∈w.domain) : correction ((inv) (w.point y))=(w.scale:ℝ) • w.Z y := by
-    have mRead : main ((inv) (w.point y))=((w.scale:ℝ)*w.μ) • w.main.position w.center w.scale y := by
-      dsimp only [main]
-      rw [←hs,←hm]
-      exact terminalMainPhysical_native_read T H Qlast Alast (inv) w.center w.scale w.μ y
-        (fun i _ => terminalNamedAxis_norm _ _)
-    change main ((inv) (w.point y)) + terminalStrongPosition (pay) s μ C₀ ((inv) (w.point y)) +
-        terminalTangentPosition (pay) F s μ ((inv) (w.point y)) =
-      (w.scale:ℝ) • (w.μ • w.main.position w.center w.scale y +
-        (w.μ/(2*w.C)) • packetPosition Finset.univ w.b w.donorColumn y +
-        w.μ^2 • w.tangent.position w.center w.scale y)
-    rw [mRead,←hs,←hm,←hc,strong hy,tangent hy]
-    simp only [smul_add,smul_smul,mul_div_assoc]
-  refine ⟨same,?_,?_⟩
+  let Q := fun x => fundedTerminalWeakReader (L x)
+  let axes := fun i x => fundedTerminalNamedAxis (L x) (receive i)
+  refine chartPositionOfParts w e F (terminalMainPhysical T H Q axes s μ)
+    (terminalStrongPosition mat s μ C₀) (terminalTangentPosition mat F s μ) same ?_ ?_ ?_
+  · intro y _
+    rw [←hs,←hm]
+    exact terminalMainPhysical_native_read T H Q axes pull w.center w.scale w.μ y
+      (fun i _ => fundedTerminalNamedAxis_norm _ (receive i))
   · intro y hy
-    rw [sub]
-    exact atPoint y hy
+    rw [←hs,←hm,←hc]
+    exact strong hy
   · intro y hy
-    rw [sub]
-    change (w.scale:ℝ)⁻¹ • ((F ((inv) (w.point y))+correction ((inv) (w.point y)))-
-      (F ((inv) w.center)+correction ((inv) w.center))) =
-      ((w.scale:ℝ)⁻¹ • (F ((inv) (w.point y))-F ((inv) w.center))+w.Z y)-
-        (w.scale:ℝ)⁻¹ • correction ((inv) w.center)
-    rw [atPoint y hy]
-    simp only [smul_sub,smul_add,smul_smul,inv_mul_cancel₀ w.scale.property.ne',one_smul] <;> abel
+    rw [←hs,←hm]
+    exact tangent hy
+
+end OriginalWindow
+
+variable {n N : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M]
+  [T2Space M] [IsManifold (IW n) ∞ M] [BoundarylessManifold (IW n) M] [CompactSpace M] {pos : 0<n}
+  {«D» : NativeInventory (IW n) M n pos} {Nmin : Fin 2 → ℕ}
+  {W : M → Type*} [∀ x, NormedAddCommGroup (W x)]
+  [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
+
+/-- The actual three-part installed map reads the registered chart window,
+including its old position, displacement and the offset at the center. -/
+theorem funded_window_position
+    {raw : «D».Inputs → M → ℝ} {z : NativeInteger n pos Nmin} {m : MasterChoices n} {ε : ℝ}
+    (H : SlowDebit.FourPartData (Fin «D».beforePulse) (OldLabel n) (Fin («D».beforePulse+1))
+      (PublicMode n) (RetainedSite n («D».beforePulse+1)) M)
+    (T : TerminalFourierData (Register n) (OldLabel n) (PublicMode n) M W)
+    (rawSmooth : ∀ i,ContMDiff (IW n) 𝓘(ℝ,ℝ) ∞ (raw i))
+    (L : ∀ x : M,WithLp 2 (Eu («D».beforePulse+1) × W x) →ₗᵢ[ℝ] Eu N)
+    (phase strength : Fin («D».beforePulse+1) → M → ℝ)
+    (pieces : DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n)) → Fin 2 → M → ℝ)
+    (F : M → Eu N) (e : OpenPartialHomeomorph M (Eu n))
+    (baseWindow : Window (Register n) (physicalTerminalLabels H) (Fin «D».beforePulse) (Fin 2) n N N)
+    (payScale : (nativeInvoicePlan (N:=N) «D» z m raw (e.symm : Eu n → M) ε pieces
+      (terminalDebitChartData H (e.symm : Eu n → M))).Entry → ℝ)
+    (payWidth : (nativeInvoicePlan (N:=N) «D» z m raw (e.symm : Eu n → M) ε pieces
+      (terminalDebitChartData H (e.symm : Eu n → M))).Entry → Installation.TerminalMetricBudget.Scale)
+    (he : e∈IsManifold.maximalAtlas (IW n) ∞ M) (U : Set (Eu n)) (opened : IsOpen U) (target : U⊆e.target)
+    (hF : ContMDiff (IW n) (IW N) ∞ F) (inj : ∀ x,Injective (mfderiv (IW n) (IW N) F x))
+    (slow : ContMDiff (IW n) 𝓘(ℝ,Register n → ℝ) ∞ T.slow)
+    (ph : ∀ i,ContMDiff (IW n) 𝓘(ℝ,ℝ) ∞ (phase i))
+    (s : Installation.TerminalMetricBudget.Scale) (μ C₀ : ℝ) (sr : baseWindow.scale=s) (mu : baseWindow.μ=μ) (co : baseWindow.C=C₀)
+    (op : IsOpen baseWindow.domain) (domain : MapsTo baseWindow.point baseWindow.domain U) :
+    let pull := (e.symm : Eu n → M)
+    let registered := withRegisteredNativeInvoice (N:=N) «D» H z m raw ε pieces pull baseWindow payScale payWidth
+    let bare := positionBare T H L id id phase strength F pull registered
+    let w := jetWithNativeTangentLift bare
+    let mat := nativeFundedMaterials (N:=N) «D» H z m raw rawSmooth ε pieces T L phase strength
+    chartPositionRead w e F (terminalInstalledMap T H (fun x => fundedTerminalWeakReader (L x))
+      (fun i x => fundedTerminalNamedAxis (L x) i) mat F s μ C₀) := by
+  intro pull registered bare w mat
+  exact positionOfCarriedMaterials T H L id id phase strength F e registered mat he U opened target hF inj
+    (funded_position_phase_smooth T H L id slow) s μ C₀ sr mu co op domain
+    (native_funded_materials_read (N:=N) «D» H z m raw rawSmooth ε pieces T L
+      phase strength slow ph e he U target F baseWindow payScale payWidth)
 
 #print axioms funded_window_position
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
