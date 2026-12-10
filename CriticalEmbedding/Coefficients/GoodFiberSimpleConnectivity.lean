@@ -54,11 +54,11 @@ private theorem segment_fill {X : Type*} [TopologicalSpace X] (fill : FillsFaces
     fin_cases i <;> fin_cases j <;> first | rfl | simp [hi,hj] at total
   obtain ⟨g,atG⟩ := paste_closed (fun i : Fin 2 => zeroSide i) zeroSide_closed zeroSide_cover
     (fun i => ContinuousMap.const _ (value i)) equal
-  obtain ⟨F,extends⟩ := fill Finset.univ g
+  obtain ⟨F,onBoundary⟩ := fill Finset.univ g
   let p := F.comp (⟨segmentWeights,segmentWeights_cont⟩ : C(unitInterval,Face 2))
   have endpt (t : unitInterval) (j : Fin 2) (hj : weight (segmentWeights t).val j=0) : p t=value j := by
     let z : Edge 2 := ⟨segmentWeights t,j,Finset.mem_univ _,hj⟩
-    exact (extends z).trans (atG z j (Subtype.ext hj))
+    exact (onBoundary z).trans (atG z j (Subtype.ext hj))
   exact ⟨⟨p,endpt 0 1 rfl,endpt 1 0 (by simp [weight,segmentWeights,fullWeights,revI])⟩⟩
 
 private def triangleWeights (q : unitInterval×unitInterval) : Face 3 :=
@@ -115,13 +115,13 @@ private theorem triangle_homotopy {X : Type*} [TopologicalSpace X] (fill : Fills
     · rfl
   obtain ⟨g,atG⟩ := paste_closed (fun i : Fin 3 => zeroSide i) zeroSide_closed zeroSide_cover
     (fun i => (value i).restrict (zeroSide i)) pair
-  obtain ⟨F,extends⟩ := fill Finset.univ g
+  obtain ⟨F,onBoundary⟩ := fill Finset.univ g
   let H := F.comp (⟨triangleWeights,triangleWeights_cont⟩ : C(unitInterval×unitInterval,Face 3))
   have boundaryAt (t u : unitInterval) (i : Fin 3) (hi : weight (triangleWeights (t,u)).val i=0) :
       let z : Edge 3 := ⟨triangleWeights (t,u),i,Finset.mem_univ _,hi⟩
       H (t,u)=value i z := by
     intro z
-    exact (extends z).trans (atG z i (Subtype.ext hi))
+    exact (onBoundary z).trans (atG z i (Subtype.ext hi))
   refine ⟨{toContinuousMap := H,map_zero_left := ?_,map_one_left := ?_,prop' := ?_}⟩
   · intro u
     have h := boundaryAt 0 u 2 (by simp [triangleWeights,fullWeights,weight])
@@ -227,7 +227,7 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 
 local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
-local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
+local notation "yAt" => (fun (v : Ang) => ((extChartAt I₀ x x,v,s.val) : Host))
 local notation "Row" => frameOptionalRow D raw z sf ds b x
 local notation "Read" => originalNominatedRead D raw z sf ds x s b
 local notation "Offset" => originalNominatedOffset x s c b
