@@ -1,0 +1,64 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-t4-1-1796929844922",
+  "timestamp_utc": "2026-12-10T19:11:10Z",
+  "commit_sha": "1b98ba187bf0466ade6c21963174cad5b44cc873",
+  "worker_session": "lean-t4-1",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=12 ram=52Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 7,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativePrefixChartTransport"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.reindex_prefix_chart_readings",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.critical_prefix_chart_readings",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.reindexFundedWindow",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.reindexEventCharge",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.reindexFundedWindow_valid",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.reindexFundedWindow_covers",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.reindexFundedWindow_rates"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativePrefixChartTransport.lean": {
+      "bytes": 4754,
+      "git_blob_sha": "f0b6bccebfca3ae537355d81492281f1e61a0bf6"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativePrefixChartTransport",
+      "exit_code": 1,
+      "duration_sec": 7.42,
+      "output_bytes": 1466602
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 31.03
+}
