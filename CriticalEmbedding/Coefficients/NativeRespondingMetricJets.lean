@@ -71,6 +71,7 @@ theorem RespondingGraph.placement {debit : ℝ → Phase1.CovariantTwoTensorFiel
 end ReadPlacement
 
 section Charts
+set_option synthInstance.maxHeartbeats 120000
 variable {«ι» : Type*} [Finite «ι»] (chart : «ι» → OpenPartialHomeomorph M (CriticalEmbedding.E n))
   (maximal : ∀ i,chart i∈IsManifold.maximalAtlas 𝓘(ℝ,CriticalEmbedding.E n) ∞ M)
   (K : «ι» → Set (CriticalEmbedding.E n))
@@ -97,7 +98,6 @@ theorem OriginalGraphAt.coordinates_eq (placed : Placed u H η)
     initialSlowDefectCoordinates g H physical e z=initialSlowDefectCoordinates g₀ H u e z := by
   ext v w
   rw [initialSlowDefectCoordinates_apply,initialSlowDefectCoordinates_apply]
-  dsimp only
   have balance := placed.tensor (e.symm z) (inverseChartDifferential e z v) (inverseChartDifferential e z w)
   linarith only [balance]
 
