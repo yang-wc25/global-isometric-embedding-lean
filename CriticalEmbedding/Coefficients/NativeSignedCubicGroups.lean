@@ -214,7 +214,7 @@ contains all left vectors and both weak readings of all groups. -/
 theorem MaterialKernelPatch.ae_original_signed_groups_from_high_node
     (tail : 1000000000000≤n) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     {κ : ℝ} (geom : Runtime κ) (q : Parameter) (s : Point P) (hq : (q,s.1)∈P.rawSource)
-    (second : (P.rawRead (q,s.1)).2=s.2) (onto : Surjective (MC radius B (materialRawDecode q) (Kmark s)))
+    (second : (P.rawRead (q,s.1)).2=s.2) (onto : Surjective (MC radius B (materialRawDecode (n := n) q) (Kmark s)))
     (pivot : CubicWitnessPivot Cov ℝ)
     (fiber : ∀ (T : Set (Fin 4 → RealChartSpace Dim₄))
       (φ : (Fin 4 → RealChartSpace Dim₄) → Dirs) (z : Fin 4 → RealChartSpace Dim₄),
@@ -222,7 +222,7 @@ theorem MaterialKernelPatch.ae_original_signed_groups_from_high_node
         ∃ w∈T,(q,φ w)∉P.ambientFailures b (fun _ => pivot) univ imm)
     (L : Cov →L[ℝ] RealChartSpace (n-n/9)) (span : Surjective (L.toLinearMap.comp pivot.read.ker.subtype)) :
     let W := Forms b P s
-    let hs := P.within_support (materialRawDecode q,s.1) hq
+    let hs := P.within_support (materialRawDecode (n := n) q,s.1) hq
     let C₀ := P.cubicCompression b q s hs imm
     ∃ hC : Surjective C₀,∀ᵐ a : RealChartSpace (n-n/9),
       let A := translatedMaterialPlane pivot.read L a
@@ -233,7 +233,7 @@ theorem MaterialKernelPatch.ae_original_signed_groups_from_high_node
       signedCubicGroups W C₀ hC τ sign (G∩(A:Set Cov)∩{x | pivot.read x=1}) (P.cubicBeta s) (P.cubicMask s) n := by
   intro W hs C₀
   have hC : Surjective C₀ := (P.normalCoord s imm).surjective.comp (P.formCompression_onto b
-    (materialRawDecode q) s hs onto)
+    (materialRawDecode (n := n) q) s hs onto)
   obtain ⟨dimX,dimW,square,symm,_,double,minrank⟩ := P.original_direction_geometry b g (by omega) imm geom q s hq onto
   refine ⟨hC,?_⟩
   have thin := P.ae_original_slice_bad_charts b g (by omega) imm geom q s hq second onto pivot fiber L
