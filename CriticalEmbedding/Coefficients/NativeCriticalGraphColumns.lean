@@ -216,11 +216,11 @@ theorem inventory_pulse_columns {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M
     (ρ : Incidence.FundedGraph.OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
     (ds σ : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε strength : ℝ)
     (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb) (fields : ReferencePulseFields (f := f) weight weak) :
-    let data := { (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) with
+    let data : Recipe M «D».beforePulse 4 := { (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) with
       amplitude := fun i => physicalDonorWeight σ (upperSiteLabel (p := «D».beforePulse+1)
         (d := siteColorBound (oldDegree n))) strength i.castSucc }
-    let member : ∀ i x,data.weight i x≠0 → weak i x∈sourceNormal x := fun i x _ => fields.2.2.2.1 i x
-    let cols := actualGraphColumns data f f height₀ s inj (same_horizontal_door (n := n) f) weak member
+    let member : ∀ i x,Recipe.weight data i x≠0 → weak i x∈sourceNormal x := fun i x _ => fields.2.2.2.1 i x
+    let cols : InitialColumns M ((2*n-1)+(«D».beforePulse+1)) «D».beforePulse 4 := actualGraphColumns data f f height₀ s inj (same_horizontal_door (n := n) f) weak member
     cols.Valid (n := n) data P₀ ∧
       (∀ i x, Fin.lastCases cols.spare cols.measured i x =
         ((inventoryNormalSplit «D» f height s hf hh inj x
@@ -253,11 +253,11 @@ theorem exists_inventory_inner_program (raw : «D».Inputs → M → ℝ)
       (∀ J : Finset (RetainedSite n («D».beforePulse+1)),
         (⋂ j∈J,tsupport (σ j))=∅ ↔ (⋂ j∈J,tsupport (d j))=∅) ∧
       ∀ (Nmin : Fin 2 → ℕ) (z : NativeInteger n pos Nmin) (m : MasterChoices n) (ε strength : ℝ),
-        let data := { (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) with
+        let data : Recipe M «D».beforePulse 4 := { (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) with
           amplitude := fun i => physicalDonorWeight σ (upperSiteLabel (p := «D».beforePulse+1)
             (d := siteColorBound (oldDegree n))) strength i.castSucc }
-        let member : ∀ i x,data.weight i x≠0 → weak i x∈sourceNormal x := fun i x _ => fields.2.2.2.1 i x
-        let cols := actualGraphColumns data f f height₀ s inj (same_horizontal_door (n := n) f) weak member
+        let member : ∀ i x,Recipe.weight data i x≠0 → weak i x∈sourceNormal x := fun i x _ => fields.2.2.2.1 i x
+        let cols : InitialColumns M ((2*n-1)+(«D».beforePulse+1)) «D».beforePulse 4 := actualGraphColumns data f f height₀ s inj (same_horizontal_door (n := n) f) weak member
         cols.Valid (n := n) data P₀ ∧
         (∀ i x,Fin.lastCases cols.spare cols.measured i x=
           ((inventoryNormalSplit «D» f height s hf hh inj x
@@ -265,7 +265,7 @@ theorem exists_inventory_inner_program (raw : «D».Inputs → M → ℝ)
         ∀ j x,cols.weak j x=((inventoryNormalSplit «D» f height s hf hh inj x
           (WithLp.toLp 2 (0,activeWeak data f weak member j x)) : targetNormal x) : Graph) := by
   obtain ⟨menu,_,reg,pick⟩ := existsPreselectedIncidenceSiteCutoffs
-    (D := RetainedSite n («D».beforePulse+1)) (M := M) IM
+    («D» := RetainedSite n («D».beforePulse+1)) (M := M) IM
   obtain ⟨V,σ,hm,openV,_,plate,inc⟩ := pick (fun j => tsupport (d j))
     (fun j => interior {x | ds j x = 1})
     (fun j => ⟨(isClosed_tsupport _).isCompact,isOpen_interior,sites.layout.selector_plateau j⟩)
