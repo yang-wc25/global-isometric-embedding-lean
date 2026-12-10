@@ -142,12 +142,11 @@ variable (doors :
 
 local notation "valid₀" => actualGraphColumns_valid data₁ f u hgt s hu hh₁ hi door weak weakMem
   bound₄ unit₄
-local notation "valid₁" => (critical_history_valid «D» h₇ data₁ oldCols u height s).mpr valid₀
-local notation "doors₁" => (critical_history_doors «D» h₇ data₁ oldCols u height s width heightSlot p up).mpr doors
+local notation "valid₁" => Iff.mpr (critical_history_valid «D» h₇ data₁ oldCols u height s) valid₀
+local notation "doors₁" => Iff.mpr (critical_history_doors «D» h₇ data₁ oldCols u height s width heightSlot p up) doors
 local notation "oldCarries" => realize_carries data₁ oldCols old width heightSlot p up valid₀ doors (count₁+1)
 local notation "newCarries" => realize_carries data₁ crit physical width heightSlot p up valid₁ doors₁ (count₁+1)
 local notation "J₀" => HistoryCoordinates.inventoryGraphCoordinates «D» h₇
-local notation "oldF" => (oldRun (count₁+1)).F
 local notation "oldPulse" => (fun x => pulseK data₁ oldCols (oldRun count₁) (x,(p:ℝ)⁻¹*Recipe.pulsePhase data₁ x))
 local notation "splitAt" => HistoryCoordinates.realizedTerminalSplit data₁ f u hgt s hu hh₁ hi door weak weakMem
   bound₄ unit₄ width heightSlot p up doors
@@ -231,7 +230,7 @@ theorem measured_polar_window_is_recipe {Ord : Type*} (a : M) (inv : X→M)
   intro L f₁ v w
   rw [measured_polar_frame_eq «D» raw z m ρ θ ds σ ε strength weight weak fields u height s h₇
       hu hh hi door rooms names seeds width heightSlot p up doors a inv w.point]
-  have physicalEq : f₁=(fun x => J₀ (oldF (inv x))) :=
+  have physicalEq : f₁=(fun x => J₀ ((oldRun (count₁+1)).F (inv x))) :=
     congrArg (fun F => F ∘ inv) (critical_history_map «D» h₇ data₁ oldCols u height s width heightSlot p up (count₁+1))
   have h := funded_payer_window_is_recipe («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ) (ds:=ds) (ε:=ε)
     (σ:=σ) (strength:=strength) (weight:=weight) (u:=u) (height:=hgt) (h₀:=s) (hu:=hu) (hh:=hh₁)
