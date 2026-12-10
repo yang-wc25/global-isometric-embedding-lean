@@ -235,13 +235,15 @@ private theorem cellPivotDomain_center (Ci : Shape) : Ci∈cellPivotDomain Ci :=
 private def cellJetMap (Ci : Shape) (Di : Jet) (v : RawCell) : RawCell :=
   (v.1,(v.2.1,centeredCellJet Ci Di v.2.1 v.2.2))
 
+set_option backward.isDefEq.respectTransparency false in
 private theorem cellJetMap_smooth (Ci : Shape) (Di : Jet) (v : RawCell)
     (hp : (rankQBlockA Ci v.2.1).IsInvertible) : ContDiffAt ℝ ∞ (cellJetMap Ci Di) v := by
   have shape : ContDiffAt ℝ ∞ (fun w : RawCell => w.2.1) v := contDiffAt_fst.comp v contDiffAt_snd
   have jet : ContDiffAt ℝ ∞ (fun w : RawCell => w.2.2) v := contDiffAt_snd.comp v contDiffAt_snd
   have proj := (cellKernelProjection_smooth Ci v.2.1 hp).comp v shape
   let post : (S →L[ℝ] S) →L[ℝ] (Shape →L[ℝ] Shape) := (ContinuousLinearMap.compL ℝ S S N).flip
-  have postSmooth : ContDiff ℝ ∞ post := post.contDiff
+  have postSmooth := ContinuousLinearMap.contDiff (𝕜 := ℝ) (E := S →L[ℝ] S)
+    (F := Shape →L[ℝ] Shape) (n := ∞) post
   have hpj : ContDiffAt ℝ ∞ (fun w : RawCell => post (cellKernelProjection Ci w.2.1)) v :=
     postSmooth.contDiffAt.comp v proj
   have hd : ContDiffAt ℝ ∞ (fun _ : RawCell => Di) v := contDiffAt_const
