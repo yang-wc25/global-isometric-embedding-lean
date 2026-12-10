@@ -18,8 +18,18 @@ local notation "Form" => X →L[ℝ] X →L[ℝ] ℝ
 local notation "Pos" => {d : ℝ // 0 < d}
 local notation "oneWidth" => (⟨1,one_pos⟩ : Pos)
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
-set_option maxHeartbeats 1000000
-set_option synthInstance.maxHeartbeats 120000
+set_option maxHeartbeats 2400000
+set_option synthInstance.maxHeartbeats 240000
+set_option backward.isDefEq.respectTransparency false
+set_option quotPrecheck false
+@[reducible] private local instance growChartFormNorm (n : ℕ) : NormedAddCommGroup (ChartForm (E n)) :=
+  inferInstanceAs (NormedAddCommGroup (E n →L[ℝ] StrongDual ℝ (E n)))
+@[reducible] private local instance growChartFormSpace (n : ℕ) : NormedSpace ℝ (ChartForm (E n)) :=
+  inferInstanceAs (NormedSpace ℝ (E n →L[ℝ] StrongDual ℝ (E n)))
+
+private local instance growFinMetric (N : ℕ) : MetricSpace (Fin N) :=
+  (MetricSpace.induced (fun i : Fin N => (i.val : ℝ)) (Nat.cast_injective.comp Fin.val_injective) inferInstance).replaceTopology
+    (by ext s; simp [isOpen_discrete])
 
 /-- Freezing the material coordinates costs at most one at every
 derivative order. This remains valid for order zero. -/
@@ -61,17 +71,17 @@ private theorem primary_monomial_growth {A : Type*} [NormedAddCommGroup A] [Norm
 /-- Remove the growing cutoff only in the explicit scalar factor when
 uncut positions are requested. In both cases the actual vector profile
 is the two-branch chirped polynomial times exp(-Q/2). -/
-def growingPrimaryProfile (D : PolynomialMark J n (criticalDim n)) (χ : X → ℝ)
+def growingPrimaryProfile («D» : PolynomialMark J n (criticalDim n)) (χ : X → ℝ)
     (coordinates : Fin n → X →L[ℝ] ℝ) (grades : J → ℕ) (powers : J → Fin n → ℕ)
     (cut im : Bool) (ρ : ℝ) (y : X) : Y :=
-  GaussianPrimary.envelope y • D.chartAmplitude χ coordinates grades powers cut im ρ y
+  GaussianPrimary.envelope y • «D».chartAmplitude χ coordinates grades powers cut im ρ y
 
-theorem growingPrimaryProfile_eq (D : PolynomialMark J n (criticalDim n)) (χ : X → ℝ)
+theorem growingPrimaryProfile_eq («D» : PolynomialMark J n (criticalDim n)) (χ : X → ℝ)
     (coordinates : Fin n → X →L[ℝ] ℝ) (grades : J → ℕ) (powers : J → Fin n → ℕ)
     (cut im : Bool) (ρ : ℝ) (y : X) :
-    growingPrimaryProfile D χ coordinates grades powers cut im ρ y =
-      Real.exp (-(D.damping y y/2)) • ((if cut then χ (ρ • y) else 1) • D.chirped coordinates grades powers im y) := by
-  have eq : GaussianPrimary.envelope y*relativeFactor (fun t ↦ D.damping t t) y = Real.exp (-(D.damping y y/2)) := by
+    growingPrimaryProfile «D» χ coordinates grades powers cut im ρ y =
+      Real.exp (-(«D».damping y y/2)) • ((if cut then χ (ρ • y) else 1) • «D».chirped coordinates grades powers im y) := by
+  have eq : GaussianPrimary.envelope y*relativeFactor (fun t ↦ «D».damping t t) y = Real.exp (-(«D».damping y y/2)) := by
     rw [GaussianPrimary.envelope,relativeFactor,← Real.exp_add]
     congr 1; ring
   cases cut <;> simp only [growingPrimaryProfile,PolynomialMark.chartAmplitude,Bool.false_eq_true,if_false,if_true,
@@ -83,12 +93,12 @@ map makes it temperate without restricting any spatial offset. -/
 theorem growingPrimary_coordinate_moment (G : P → PolynomialMark J n (criticalDim n)) (regular : PolynomialMarkSmooth G)
     (χ : X → ℝ) (compactχ : HasCompactSupport χ) (smoothχ : ContDiff ℝ ∞ χ)
     (coordinate : Fin n → X →L[ℝ] ℝ) (grade : J → ℕ) (multi : J → Fin n → ℕ)
-    (K : Set P) (compactK : IsCompact K) (λ : ℝ) (hλ : 0 < λ)
-    (floor : ∀ p ∈ K, ∀ y, λ*‖y‖^2 ≤ (G p).damping y y) (N moment : ℕ)
+    (K : Set P) (compactK : IsCompact K) («λ» : ℝ) (hλ : 0 < «λ»)
+    (floor : ∀ p ∈ K, ∀ y, «λ»*‖y‖^2 ≤ (G p).damping y y) (N moment : ℕ)
     (cut im : Bool) (c : Fin (criticalDim n)) :
     ∃ C > 0, ∀ ρ ∈ Icc (0:ℝ) 1, ∀ p ∈ K, ∀ y, ∀ j ≤ N,
       ‖y‖^moment*‖iteratedFDeriv ℝ j (fun z ↦ growingPrimaryProfile (G p) χ coordinate grade multi cut im ρ z c) y‖ ≤
-        C*Real.exp (-(λ/4)*‖y‖^2) := by
+        C*Real.exp (-(«λ»/4)*‖y‖^2) := by
   classical
   let T := (ℝ × P) × X
   obtain ⟨r,hr⟩ := compactK.exists_bound_of_continuousOn (f := id) continuous_id.continuousOn
@@ -146,8 +156,8 @@ theorem growingPrimary_coordinate_moment (G : P → PolynomialMark J n (critical
     · exact (compactχ.hasTemperateGrowth smoothχ).comp (ρG.smul yG)
   let A := fun t : T ↦ filter t * rot t c
   have aG : Function.HasTemperateGrowth A := fG.mul ((EuclideanSpace.proj c : Y →L[ℝ] ℝ).hasTemperateGrowth.comp rotG)
-  have floor' (v : ℝ × P) (hv : v ∈ Icc (0:ℝ) 1 ×ˢ K) (u : X) : (λ/2)*‖u‖^2 ≤ Q (v,u) := by
-    change (λ/2)*‖u‖^2 ≤ (mark v.2).damping u u/2
+  have floor' (v : ℝ × P) (hv : v ∈ Icc (0:ℝ) 1 ×ˢ K) (u : X) : («λ»/2)*‖u‖^2 ≤ Q (v,u) := by
+    change («λ»/2)*‖u‖^2 ≤ (mark v.2).damping u u/2
     rw [unchanged _ hv.2]
     linarith only [floor _ hv.2 u]
   obtain ⟨C,hC,paid⟩ := gaussian_mixed_moment A Q aG qG (Icc (0:ℝ) 1 ×ˢ K) (isCompact_Icc.prod compactK)
@@ -165,23 +175,23 @@ theorem growingPrimary_coordinate_moment (G : P → PolynomialMark J n (critical
   rw [ident]
   apply (mul_le_mul_of_nonneg_left (primary_section_norm_le f (aG.1.mul qG.1.neg.exp) (u,p) z j)
     (pow_nonneg (norm_nonneg _) _)).trans
-  simpa only [show λ/2/2 = λ/4 by ring] using paid (u,p) ⟨hu,hp⟩ z j hj
+  simpa only [show «λ»/2/2 = «λ»/4 by ring] using paid (u,p) ⟨hu,hp⟩ z j hj
 
 /-- The signed branch is globally smooth as an offset function. -/
-theorem growingPrimaryProfile_smooth (D : PolynomialMark J n (criticalDim n)) (χ : X → ℝ)
+theorem growingPrimaryProfile_smooth («D» : PolynomialMark J n (criticalDim n)) (χ : X → ℝ)
     (hχ : ContDiff ℝ ∞ χ) (coordinate : Fin n → X →L[ℝ] ℝ) (grade : J → ℕ) (multi : J → Fin n → ℕ)
-    (cut im : Bool) (ρ : ℝ) : ContDiff ℝ ∞ (growingPrimaryProfile D χ coordinate grade multi cut im ρ) := by
-  have poly (a : J → Y) : ContDiff ℝ ∞ (D.polynomial coordinate grade multi a) := by unfold PolynomialMark.polynomial; fun_prop
-  have phase : ContDiff ℝ ∞ (fun y : X ↦ D.chirp y y/2) := by fun_prop
-  have rot : ContDiff ℝ ∞ (D.chirped coordinate grade multi im) := by
+    (cut im : Bool) (ρ : ℝ) : ContDiff ℝ ∞ (growingPrimaryProfile «D» χ coordinate grade multi cut im ρ) := by
+  have poly (a : J → Y) : ContDiff ℝ ∞ («D».polynomial coordinate grade multi a) := by unfold PolynomialMark.polynomial; fun_prop
+  have phase : ContDiff ℝ ∞ (fun y : X ↦ «D».chirp y y/2) := by fun_prop
+  have rot : ContDiff ℝ ∞ («D».chirped coordinate grade multi im) := by
     cases im
     · exact (phase.cos.smul (poly _)).sub (phase.sin.smul (poly _))
     · exact (phase.sin.smul (poly _)).add (phase.cos.smul (poly _))
   have c : ContDiff ℝ ∞ (fun y : X ↦ if cut then χ (ρ • y) else 1) := by
     cases cut <;> first | exact contDiff_const | exact hχ.comp (contDiff_id.const_smul ρ)
-  have q : ContDiff ℝ ∞ (fun y : X ↦ Real.exp (-(D.damping y y/2))) := by fun_prop
-  rw [show growingPrimaryProfile D χ coordinate grade multi cut im ρ = _ from
-    funext (growingPrimaryProfile_eq D χ coordinate grade multi cut im ρ)]
+  have q : ContDiff ℝ ∞ (fun y : X ↦ Real.exp (-(«D».damping y y/2))) := by fun_prop
+  rw [show growingPrimaryProfile «D» χ coordinate grade multi cut im ρ = _ from
+    funext (growingPrimaryProfile_eq «D» χ coordinate grade multi cut im ρ)]
   exact q.smul (c.smul rot)
 
 /-- A finite Euclidean vector is reconstructed before taking the norm.
@@ -225,14 +235,14 @@ parameter. The offset ranges over the whole Euclidean space. -/
 theorem growingPrimary_position_moments (G : P → PolynomialMark J n (criticalDim n)) (sm : PolynomialMarkSmooth G)
     (χ : X → ℝ) (hc : HasCompactSupport χ) (hs : ContDiff ℝ ∞ χ)
     (coordinate : Fin n → X →L[ℝ] ℝ) (grade : J → ℕ) (multi : J → Fin n → ℕ)
-    (K : Set P) (hk : IsCompact K) (λ : ℝ) (hλ : 0 < λ)
-    (floor : ∀ p ∈ K, ∀ y, λ*‖y‖^2 ≤ (G p).damping y y) (N moment : ℕ) :
+    (K : Set P) (hk : IsCompact K) («λ» : ℝ) (hλ : 0 < «λ»)
+    (floor : ∀ p ∈ K, ∀ y, «λ»*‖y‖^2 ≤ (G p).damping y y) (N moment : ℕ) :
     ∃ C > 0, ∀ cut im ρ, ρ ∈ Icc (0:ℝ) 1 → ∀ p ∈ K, ∀ y, ∀ j ≤ N,
       ‖y‖^moment*‖iteratedFDeriv ℝ j (growingPrimaryProfile (G p) χ coordinate grade multi cut im ρ) y‖ ≤
-        C*Real.exp (-(λ/4)*‖y‖^2) := by
+        C*Real.exp (-(«λ»/4)*‖y‖^2) := by
   classical
   choose C hC bound using (fun cut im c ↦ growingPrimary_coordinate_moment G sm χ hc hs coordinate grade multi K hk
-    λ hλ floor N moment cut im c)
+    «λ» hλ floor N moment cut im c)
   let axis := fun c : Fin (criticalDim n) ↦ (ContinuousLinearMap.id ℝ ℝ).smulRight
     ((EuclideanSpace.basisFun (Fin (criticalDim n)) ℝ) c)
   let price := fun a : Bool × Bool ↦ ∑ c, ‖axis c‖*C a.1 a.2 c
@@ -240,7 +250,7 @@ theorem growingPrimary_position_moments (G : P → PolynomialMark J n (criticalD
   refine ⟨1+∑ a,price a,by positivity,?_⟩
   intro cut im ρ hρ p hp y j hj
   have result := primary_vector_jet_from_coordinates (growingPrimaryProfile (G p) χ coordinate grade multi cut im ρ)
-    (growingPrimaryProfile_smooth _ _ hs _ _ _ _ _ _) j y (‖y‖^moment) (Real.exp (-(λ/4)*‖y‖^2))
+    (growingPrimaryProfile_smooth _ _ hs _ _ _ _ _ _) j y (‖y‖^moment) (Real.exp (-(«λ»/4)*‖y‖^2))
     (pow_nonneg (norm_nonneg _) _) (C cut im) (fun c ↦ bound cut im c ρ hρ p hp y j hj)
   apply result.trans
   apply mul_le_mul_of_nonneg_right _ (Real.exp_pos _).le
@@ -253,19 +263,19 @@ powers of ρ: all its derivatives vanish on the plateau. -/
 theorem growingPrimary_position_tail (G : P → PolynomialMark J n (criticalDim n)) (sm : PolynomialMarkSmooth G)
     (χ : X → ℝ) (hc : HasCompactSupport χ) (hs : ContDiff ℝ ∞ χ) (plateau : ∀ y, ‖y‖ < 1 → χ y = 1)
     (coordinate : Fin n → X →L[ℝ] ℝ) (grade : J → ℕ) (multi : J → Fin n → ℕ)
-    (K : Set P) (hk : IsCompact K) (λ : ℝ) (hλ : 0 < λ)
-    (floor : ∀ p ∈ K, ∀ y, λ*‖y‖^2 ≤ (G p).damping y y) (N tail : ℕ) :
+    (K : Set P) (hk : IsCompact K) («λ» : ℝ) (hλ : 0 < «λ»)
+    (floor : ∀ p ∈ K, ∀ y, «λ»*‖y‖^2 ≤ (G p).damping y y) (N tail : ℕ) :
     ∃ C > 0, ∀ im ρ, ρ ∈ Icc (0:ℝ) 1 → ∀ p ∈ K, ∀ y, ∀ j ≤ N,
       let A := fun cut ↦ growingPrimaryProfile (G p) χ coordinate grade multi cut im ρ
-      ‖iteratedFDeriv ℝ j (A true-A false) y‖ ≤ ρ^tail*(C*Real.exp (-(λ/4)*‖y‖^2)) := by
-  obtain ⟨C,hC,paid⟩ := growingPrimary_position_moments G sm χ hc hs coordinate grade multi K hk λ hλ floor N tail
+      ‖iteratedFDeriv ℝ j (A true-A false) y‖ ≤ ρ^tail*(C*Real.exp (-(«λ»/4)*‖y‖^2)) := by
+  obtain ⟨C,hC,paid⟩ := growingPrimary_position_moments G sm χ hc hs coordinate grade multi K hk «λ» hλ floor N tail
   refine ⟨2*C,by positivity,?_⟩
   intro im ρ hρ p hp y j hj A
   have reg (cut : Bool) : ContDiffAt ℝ j (A cut) y :=
     (growingPrimaryProfile_smooth _ _ hs _ _ _ _ _ _).contDiffAt.of_le (by simp)
-  by_cases near : ‖ρ • y‖ < 1
+  by_cases «near» : ‖ρ • y‖ < 1
   · have openPatch : ∀ᶠ t : X in 𝓝 y, ‖ρ • t‖ < 1 :=
-      (show Continuous (fun t : X ↦ ‖ρ • t‖) by fun_prop).continuousAt.eventually_lt continuousAt_const near
+      (show Continuous (fun t : X ↦ ‖ρ • t‖) by fun_prop).continuousAt.eventually_lt continuousAt_const «near»
     have zero : A true-A false =ᶠ[𝓝 y] (0:X → Y) := by
       filter_upwards [openPatch] with t ht
       change growingPrimaryProfile (G p) χ coordinate grade multi true im ρ t -
@@ -273,11 +283,11 @@ theorem growingPrimary_position_tail (G : P → PolynomialMark J n (criticalDim 
       simp only [growingPrimaryProfile_eq,if_true,Bool.false_eq_true,if_false,plateau t ht,one_smul,sub_self]
     rw [(zero.iteratedFDeriv ℝ j).eq_of_nhds,iteratedFDeriv_fun_zero,Pi.zero_apply,norm_zero]
     positivity
-  · have large : 1 ≤ ρ*‖y‖ := by simpa only [norm_smul,Real.norm_eq_abs,abs_of_nonneg hρ.1] using le_of_not_gt near
+  · have large : 1 ≤ ρ*‖y‖ := by simpa only [norm_smul,Real.norm_eq_abs,abs_of_nonneg hρ.1] using le_of_not_gt «near»
     have one := one_le_pow₀ large (n := tail)
     rw [mul_pow] at one
     have both := add_le_add (paid true im ρ hρ p hp y j hj) (paid false im ρ hρ p hp y j hj)
-    let d := Real.exp (-(λ/4)*‖y‖^2)
+    let d := Real.exp (-(«λ»/4)*‖y‖^2)
     have estimate : ‖y‖^tail*‖iteratedFDeriv ℝ j (A true-A false) y‖ ≤ (2*C)*d := by
       rw [iteratedFDeriv_sub_apply (reg true) (reg false)]
       apply (mul_le_mul_of_nonneg_left (norm_sub_le _ _) (pow_nonneg (norm_nonneg y) _)).trans
@@ -331,13 +341,13 @@ well as the uncut normalized positions. -/
 theorem growingPrimary_profile_prices (G : P → PolynomialMark J n (criticalDim n)) (sm : PolynomialMarkSmooth G)
     (χ : X → ℝ) (hc : HasCompactSupport χ) (hs : ContDiff ℝ ∞ χ)
     (coordinate : Fin n → X →L[ℝ] ℝ) (grade : J → ℕ) (multi : J → Fin n → ℕ)
-    (K : Set P) (hk : IsCompact K) (λ : ℝ) (hλ : 0 < λ)
-    (floor : ∀ p ∈ K, ∀ y, λ*‖y‖^2 ≤ (G p).damping y y) (N : ℕ) :
+    (K : Set P) (hk : IsCompact K) («λ» : ℝ) (hλ : 0 < «λ»)
+    (floor : ∀ p ∈ K, ∀ y, «λ»*‖y‖^2 ≤ (G p).damping y y) (N : ℕ) :
     ∃ cutPrice profilePrice : ℝ≥0, ∀ ρ ∈ Icc (0:ℝ) 1, ∀ p ∈ K, ∀ Z : Set X,
       ForcingJet N oneWidth univ Z (fun y ↦ χ (ρ • y)) cutPrice ∧
       ∀ cut im, ForcingJet N oneWidth univ Z (growingPrimaryProfile (G p) χ coordinate grade multi cut im ρ) profilePrice := by
   obtain ⟨c,cutoff⟩ := growingPrimary_cutoff_price χ hc hs N
-  obtain ⟨C,hC,all⟩ := growingPrimary_position_moments G sm χ hc hs coordinate grade multi K hk λ hλ floor N 0
+  obtain ⟨C,hC,all⟩ := growingPrimary_position_moments G sm χ hc hs coordinate grade multi K hk «λ» hλ floor N 0
   refine ⟨c,⟨C,hC.le⟩,?_⟩
   intro ρ hρ p hp Z
   refine ⟨cutoff ρ hρ Z,?_⟩
@@ -345,90 +355,90 @@ theorem growingPrimary_profile_prices (G : P → PolynomialMark J n (criticalDim
   have reg := growingPrimaryProfile_smooth (G p) χ hs coordinate grade multi cut im ρ
   refine ⟨reg.contDiffOn,reg.contDiffOn.of_le (by simp),hC.le,?_⟩
   intro j hj y _
-  have e : Real.exp (-(λ/4)*‖y‖^2) ≤ 1 := Real.exp_le_one_iff.mpr (by have := sq_nonneg ‖y‖; nlinarith)
+  have e : Real.exp (-(«λ»/4)*‖y‖^2) ≤ 1 := Real.exp_le_one_iff.mpr (by have := sq_nonneg ‖y‖; nlinarith)
   simpa only [pow_zero,one_pow,one_mul] using (all cut im ρ hρ p hp y j hj).trans
     (mul_le_of_le_one_right hC.le e)
 
 /-- If the original polynomial coefficients carry b^{-grade}, the
 parameter of the polynomial becomes d/b. The damping, chirp and
 physical position wavelength still use the original material mark. -/
-theorem polynomialMark_buffer_reading (D : PolynomialMark J n (criticalDim n)) (b : Pos)
+theorem polynomialMark_buffer_reading («D» : PolynomialMark J n (criticalDim n)) (b : Pos)
     (coordinate : Fin n → X →L[ℝ] ℝ) (grade : J → ℕ) (multi : J → Fin n → ℕ) (im : Bool) (y : X) :
-    let normalized := {D with width := D.width/(b:ℝ)}
-    let physical := {D with realCoeff := fun j ↦ (b:ℝ)⁻¹^(grade j) • D.realCoeff j,
-      imagCoeff := fun j ↦ (b:ℝ)⁻¹^(grade j) • D.imagCoeff j}
+    let normalized := {«D» with width := «D».width/(b:ℝ)}
+    let physical := {«D» with realCoeff := fun j ↦ (b:ℝ)⁻¹^(grade j) • «D».realCoeff j,
+      imagCoeff := fun j ↦ (b:ℝ)⁻¹^(grade j) • «D».imagCoeff j}
     normalized.chirped coordinate grade multi im y = physical.chirped coordinate grade multi im y := by
   intro normalized physical
   have poly (f : J → Y) : normalized.polynomial coordinate grade multi f y =
       physical.polynomial coordinate grade multi (fun j ↦ (b:ℝ)⁻¹^(grade j) • f j) y := by
     apply Finset.sum_congr rfl
     intro j _
-    change ((D.width/(b:ℝ))^(grade j)*_) • f j = (D.width^(grade j)*_) • ((b:ℝ)⁻¹^(grade j) • f j)
+    change ((«D».width/(b:ℝ))^(grade j)*_) • f j = («D».width^(grade j)*_) • ((b:ℝ)⁻¹^(grade j) • f j)
     rw [smul_smul,div_eq_mul_inv,mul_pow]
     congr 1; ring
   have re : normalized.polynomial coordinate grade multi normalized.realCoeff y =
-      physical.polynomial coordinate grade multi physical.realCoeff y := poly D.realCoeff
+      physical.polynomial coordinate grade multi physical.realCoeff y := poly «D».realCoeff
   have ii : normalized.polynomial coordinate grade multi normalized.imagCoeff y =
-      physical.polynomial coordinate grade multi physical.imagCoeff y := poly D.imagCoeff
+      physical.polynomial coordinate grade multi physical.imagCoeff y := poly «D».imagCoeff
   cases im <;> simp only [PolynomialMark.chirped,Bool.false_eq_true,if_false,if_true,re,ii] <;> rfl
 
 section Placed
-variable {M ι : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M]
-    [T2Space M] [Fintype ι]
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
+variable {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    [T2Space M] [Fintype «ι»]
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M
 
 /-- The true chart amplitude without the cutoff. The isotropic
 Gaussian is accounted for just once, in positionAmplitude. -/
-private theorem growingPrimary_uncut_smooth (D : PolynomialMark J n (criticalDim n)) (χ : X → ℝ)
+private theorem growingPrimary_uncut_smooth («D» : PolynomialMark J n (criticalDim n)) (χ : X → ℝ)
     (coordinate : Fin n → X →L[ℝ] ℝ) (grade : J → ℕ) (multi : J → Fin n → ℕ) (im : Bool) (ρ : ℝ) :
-    ContDiff ℝ ∞ (D.chartAmplitude χ coordinate grade multi false im ρ) := by
-  have poly (f : J → Y) : ContDiff ℝ ∞ (D.polynomial coordinate grade multi f) := by
+    ContDiff ℝ ∞ («D».chartAmplitude χ coordinate grade multi false im ρ) := by
+  have poly (f : J → Y) : ContDiff ℝ ∞ («D».polynomial coordinate grade multi f) := by
     unfold PolynomialMark.polynomial; fun_prop
-  have angle : ContDiff ℝ ∞ (fun y : X ↦ D.chirp y y/2) := by fun_prop
-  have rot : ContDiff ℝ ∞ (D.chirped coordinate grade multi im) := by
+  have angle : ContDiff ℝ ∞ (fun y : X ↦ «D».chirp y y/2) := by fun_prop
+  have rot : ContDiff ℝ ∞ («D».chirped coordinate grade multi im) := by
     cases im
     · exact (angle.cos.smul (poly _)).sub (angle.sin.smul (poly _))
     · exact (angle.sin.smul (poly _)).add (angle.cos.smul (poly _))
-  have damping : ContDiff ℝ ∞ (relativeFactor (fun t : X ↦ D.damping t t)) := by unfold relativeFactor; fun_prop
+  have damping : ContDiff ℝ ∞ (relativeFactor (fun t : X ↦ «D».damping t t)) := by unfold relativeFactor; fun_prop
   exact damping.smul rot
 
 /-- Install the actual chart amplitude of C's polynomial mark, after
 the growing cutoff has been applied. The physical radius d is separate
 from its normalized polynomial width (which can be d/b). -/
-def growingPrimary_material (D : PolynomialMark J n (criticalDim n)) (χ : X → ℝ) (hc : HasCompactSupport χ)
+def growingPrimary_material («D» : PolynomialMark J n (criticalDim n)) (χ : X → ℝ) (hc : HasCompactSupport χ)
     (hs : ContDiff ℝ ∞ χ) (coordinate : Fin n → X →L[ℝ] ℝ) (grade : J → ℕ) (multi : J → Fin n → ℕ)
-    (site : Site) (s : ι) (center : X) (d ρ : Pos)
+    (site : Site) (s : «ι») (center : X) (d ρ : Pos)
     (target : primaryCutoffBody (fun y ↦ χ ((ρ:ℝ) • y)) center d ⊆ (site.chart s).target)
     (window : (site.chart s).symm '' primaryCutoffBody (fun y ↦ χ ((ρ:ℝ) • y)) center d ⊆ site.window s) :
     FixedGaussianMaterial site where
   source := s
   center := center
   width := d
-  frequency := D.frequency
+  frequency := «D».frequency
   cutoff := fun y ↦ χ ((ρ:ℝ) • y)
   regular := hs.comp (contDiff_id.const_smul _)
   compact := growingPrimary_cutoff_compact hc ρ.property
-  cosine := D.chartAmplitude χ coordinate grade multi false false ρ
-  sine := D.chartAmplitude χ coordinate grade multi false true ρ
-  cosine_regular := growingPrimary_uncut_smooth D χ coordinate grade multi false ρ
-  sine_regular := growingPrimary_uncut_smooth D χ coordinate grade multi true ρ
+  cosine := «D».chartAmplitude χ coordinate grade multi false false ρ
+  sine := «D».chartAmplitude χ coordinate grade multi false true ρ
+  cosine_regular := growingPrimary_uncut_smooth «D» χ coordinate grade multi false ρ
+  sine_regular := growingPrimary_uncut_smooth «D» χ coordinate grade multi true ρ
   target := target
   window := window
 
 /-- The two native positions still have the exact original growing
 chart amplitudes. This is an identity of the actual positions, before
 any derivative or Gram calculation. -/
-theorem growingPrimary_material_fields (D : PolynomialMark J n (criticalDim n)) (χ : X → ℝ)
+theorem growingPrimary_material_fields («D» : PolynomialMark J n (criticalDim n)) (χ : X → ℝ)
     (hc : HasCompactSupport χ) (hs : ContDiff ℝ ∞ χ) (coordinate : Fin n → X →L[ℝ] ℝ)
-    (grade : J → ℕ) (multi : J → Fin n → ℕ) (site : Site) (s : ι) (center : X) (d ρ : Pos)
+    (grade : J → ℕ) (multi : J → Fin n → ℕ) (site : Site) (s : «ι») (center : X) (d ρ : Pos)
     (target : primaryCutoffBody (fun y ↦ χ ((ρ:ℝ) • y)) center d ⊆ (site.chart s).target)
     (window : (site.chart s).symm '' primaryCutoffBody (fun y ↦ χ ((ρ:ℝ) • y)) center d ⊆ site.window s) :
-    let B := growingPrimary_material D χ hc hs coordinate grade multi site s center d ρ target window
-    B.realShape = D.chartAmplitude χ coordinate grade multi true false ρ ∧
-      B.imagShape = D.chartAmplitude χ coordinate grade multi true true ρ := by
+    let B := growingPrimary_material «D» χ hc hs coordinate grade multi site s center d ρ target window
+    B.realShape = «D».chartAmplitude χ coordinate grade multi true false ρ ∧
+      B.imagShape = «D».chartAmplitude χ coordinate grade multi true true ρ := by
   intro B
-  have eq (im : Bool) : (fun y ↦ χ ((ρ:ℝ) • y) • D.chartAmplitude χ coordinate grade multi false im ρ y) =
-      D.chartAmplitude χ coordinate grade multi true im ρ := by
+  have eq (im : Bool) : (fun y ↦ χ ((ρ:ℝ) • y) • «D».chartAmplitude χ coordinate grade multi false im ρ y) =
+      «D».chartAmplitude χ coordinate grade multi true im ρ := by
     funext y
     change χ ((ρ:ℝ) • y) • (_ • _) = _ • (χ ((ρ:ℝ) • y) • _)
     exact smul_comm _ _ _
@@ -488,22 +498,25 @@ def schwartz (p : P) (hp : p ∈ A.parameters) (ρ : ℝ) (hρ : ρ ∈ Icc (0:�
     exact Real.exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (by linarith [A.positive]) (sq_nonneg _))
 
 section Material
-variable {M ι : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M]
-    [T2Space M] [Fintype ι]
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
-variable (site : Site) (s : ι) (p : P) (center : X) (d ρ : Pos)
-local notation "χᵥ" => (fun y : X ↦ A.cutoff ((ρ:ℝ) • y))
-variable (target : primaryCutoffBody χᵥ center d ⊆ (site.chart s).target)
-    (window : (site.chart s).symm '' primaryCutoffBody χᵥ center d ⊆ site.window s)
+variable {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    [T2Space M] [Fintype «ι»]
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M
 
-abbrev material := growingPrimary_material (A.mark p) A.cutoff A.compactCutoff A.smoothCutoff
+abbrev material
+    (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (s : «ι») (p : P) (center : E n) (d ρ : {x : ℝ // 0 < x})
+    (target : primaryCutoffBody (fun y ↦ A.cutoff ((ρ:ℝ) • y)) center d ⊆ (site.chart s).target)
+    (window : (site.chart s).symm '' primaryCutoffBody (fun y ↦ A.cutoff ((ρ:ℝ) • y)) center d ⊆ site.window s) := growingPrimary_material (A.mark p) A.cutoff A.compactCutoff A.smoothCutoff
   A.coordinate A.grade A.powers site s center d ρ target window
 
 /-- Fill each normalized material profile and both unweighted global
 position identities, including the moving cutoff boundary. The
 uniform positionPrice already includes the differentiated cutoff. -/
-def sampled (hp : p ∈ A.parameters) (small : (ρ:ℝ) ≤ 1) (N : ℕ) :
-    let B := A.material site s p center d ρ target window
+def sampled
+    (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (s : «ι») (p : P) (center : E n) (d ρ : {x : ℝ // 0 < x})
+    (target : primaryCutoffBody (fun y ↦ A.cutoff ((ρ:ℝ) • y)) center d ⊆ (site.chart s).target)
+    (window : (site.chart s).symm '' primaryCutoffBody (fun y ↦ A.cutoff ((ρ:ℝ) • y)) center d ⊆ site.window s)
+    (hp : p ∈ A.parameters) (small : (ρ:ℝ) ≤ 1) (N : ℕ) :
+    let B : FixedGaussianMaterial site := A.material site s p center d ρ target window
     SampledGaussianMaterial B.chart B.body (B.onManifold B.nativeReal) (B.onManifold B.nativeImag)
       (B.extension.phase ∘ (B.chart.symm : X → M)) ((d:ℝ)^2) N := by
   intro B
@@ -522,8 +535,12 @@ def sampled (hp : p ∈ A.parameters) (small : (ρ:ℝ) ≤ 1) (N : ℕ) :
 
 /-- The very same mark satisfies the primary moment rule's raw
 slots, on the selected sample body or any other sampling set. -/
-theorem material_profile (hp : p ∈ A.parameters) (small : (ρ:ℝ) ≤ 1) (N : ℕ) (Z : Set X) :
-    let B := A.material site s p center d ρ target window
+theorem material_profile
+    (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (s : «ι») (p : P) (center : E n) (d ρ : {x : ℝ // 0 < x})
+    (target : primaryCutoffBody (fun y ↦ A.cutoff ((ρ:ℝ) • y)) center d ⊆ (site.chart s).target)
+    (window : (site.chart s).symm '' primaryCutoffBody (fun y ↦ A.cutoff ((ρ:ℝ) • y)) center d ⊆ site.window s)
+    (hp : p ∈ A.parameters) (small : (ρ:ℝ) ≤ 1) (N : ℕ) (Z : Set X) :
+    let B : FixedGaussianMaterial site := A.material site s p center d ρ target window
     ForcingJet N oneWidth univ Z B.cutoff (A.cutoffPrice N) ∧
       ForcingJet N oneWidth univ Z (fun y ↦ GaussianPrimary.envelope y • B.cosine y) (A.positionPrice N) ∧
       ForcingJet N oneWidth univ Z (fun y ↦ GaussianPrimary.envelope y • B.sine y) (A.positionPrice N) := by
@@ -534,16 +551,16 @@ theorem material_profile (hp : p ∈ A.parameters) (small : (ρ:ℝ) ≤ 1) (N :
 end Material
 
 section PhysicalRule
-variable {M ι Θ V : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M]
-    [T2Space M] [Fintype ι] [MeasurableSpace Θ] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+variable {M «ι» Θ V : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    [T2Space M] [Fintype «ι»] [MeasurableSpace Θ] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] {μ : Measure Θ} {moment : Θ → V} {labels : ℕ}
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
-variable (site : Site) (ν : ℝ) (hν : 0 ≤ ν)
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M
+variable (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (ν : ℝ) (hν : 0 ≤ ν)
 local notation "ρₚ" => (⟨site.amplitude^ν,Real.rpow_pos_of_pos site.positive _⟩ : Pos)
 local notation "χₚ" => (fun y : X ↦ A.cutoff (site.amplitude^ν • y))
-variable (source : Θ → ι) (center : Θ → X) (spatial : Θ → Pos) (parameter : Θ → P)
-    (target : ∀ θ, primaryCutoffBody χₚ (center θ) (spatial θ) ⊆ (site.chart (source θ)).target)
-    (window : ∀ θ, (site.chart (source θ)).symm '' primaryCutoffBody χₚ (center θ) (spatial θ) ⊆ site.window (source θ))
+variable (source : Θ → «ι») (center : Θ → E n) (spatial : Θ → {x : ℝ // 0 < x}) (parameter : Θ → P)
+    (target : ∀ θ, primaryCutoffBody (fun y ↦ A.cutoff (site.amplitude^ν • y)) (center θ) (spatial θ) ⊆ (site.chart (source θ)).target)
+    (window : ∀ θ, (site.chart (source θ)).symm '' primaryCutoffBody (fun y ↦ A.cutoff (site.amplitude^ν • y)) (center θ) (spatial θ) ⊆ site.window (source θ))
 variable (R : PositiveMomentRule μ moment labels) (other : (ℕ ⊕ ℕ) → M → ℝ) (wOther : (ℕ ⊕ ℕ) → ℝ)
 local notation "Dₚ" => (fun θ ↦ A.material site (source θ) (parameter θ) (center θ) (spatial θ) ρₚ (target θ) (window θ))
 local notation "Lₚ" => site.withMaterialPhases (fixedGaussianMaterial_phases site Dₚ R other)
@@ -552,27 +569,28 @@ local notation "waveₚ" => (fun i : Fin labels ↦ ((spatial (R.node i)):ℝ)^2
 local notation "cellsₚ" => fixedLabelCells labels
 local notation "Gₚ" => ((FixedGaussianMaterial.family Dₚ).select R.node)
 variable {m depth : ℕ} {K fee : ℝ}
-variable (cost : SampledPrimaryCosts cellsₚ R.indexMass id Gₚ waveₚ Lₚ m depth K fee)
 
 include hν in
 /-- With ρ=h^ν, the cutoff radius is actually 1/ρ. Its growth changes
 the spatial overlap price, whereas the single angular rule's two
 full physical position tables use the uniform preselected prices. -/
-theorem fixedMomentWindow (order k : ℕ) (grade : k ≤ order)
+theorem fixedMomentWindow
+    (cost : SampledPrimaryCosts cellsₚ R.indexMass id Gₚ waveₚ Lₚ m depth K fee)
+    (order k : ℕ) (grade : k ≤ order)
     (a β η : ℝ) (ha : 0 ≤ a) (hβ : 0 ≤ β) (hη : 0 ≤ η)
     (x : Fin labels → ℝ) (radii : ∀ i, ((spatial (R.node i)):ℝ) = Real.sqrt (site.amplitude^(x i)))
     (kinds : ∀ i, x i = a ∨ x i = a+2*β) (y : ℝ) (kind : y = a ∨ y = a+2*β)
     (membership : ∀ i, parameter (R.node i) ∈ A.parameters)
     (frequency chart : ℝ≥0) (freq : ∀ i, ‖(A.mark (parameter (R.node i))).frequency‖ ≤ frequency)
     (charts : returnedVelocityChartPrice (site.atlas.returnedVelocityTransition site.window site.closed site.inside k) k ≤ chart)
-    (b : ι) (z : X) (hz : z ∈ Lₚ.obs b) :
+    (b : «ι») (z : X) (hz : z ∈ (Lₚ).obs b) :
     let cover := fixedGaussianMaterial_primaryCover site Dₚ R other wOther cost
     let U := (cost.components cellsₚ R.indexMass id Gₚ waveₚ).selected
     let ell : Pos := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
     let C := (2:ℝ≥0)^(order+1)*A.cutoffPrice (order+1)*A.positionPrice (order+1)
     let rate := sampledPrimarySeedRate (ForcingSeedRate.fixed labels) 1 C frequency chart order
     1 ≤ (site.amplitude^ν)⁻¹ ∧ cover.countRate = labels ∧ cover.loss = 0 ∧
-      Lₚ.observedVelocityWindow U b k ell rate (β+η) 0 z := by
+      (Lₚ).observedVelocityWindow U b k ell rate (β+η) 0 z := by
   intro cover U ell C rate
   have small : site.amplitude^ν ≤ 1 := Real.rpow_le_one site.positive.le site.small hν
   refine ⟨(one_le_inv₀ (Real.rpow_pos_of_pos site.positive ν)).2 small,?_⟩
@@ -583,24 +601,23 @@ theorem fixedMomentWindow (order k : ℕ) (grade : k ≤ order)
 
 end PhysicalRule
 section FiniteLaw
-variable {M ι Θ : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M]
-    [T2Space M] [Fintype ι] [MetricSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [BorelSpace Θ]
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
-variable (site : Site) (ν : ℝ) (hν : 0 ≤ ν)
+variable {M «ι» Θ : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    [T2Space M] [Fintype «ι»] [MetricSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [BorelSpace Θ]
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M
+variable (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (ν : ℝ) (hν : 0 ≤ ν)
 local notation "ρₛ" => (⟨site.amplitude^ν,Real.rpow_pos_of_pos site.positive _⟩ : Pos)
 local notation "χₛ" => (fun y : X ↦ A.cutoff (site.amplitude^ν • y))
-variable (source : Θ → ι) (center : Θ → X) (spatial : Θ → Pos) (parameter : Θ → P)
-  (target : ∀ θ, primaryCutoffBody χₛ (center θ) (spatial θ) ⊆ (site.chart (source θ)).target)
-  (window : ∀ θ, (site.chart (source θ)).symm '' primaryCutoffBody χₛ (center θ) (spatial θ) ⊆ site.window (source θ))
+variable (source : Θ → «ι») (center : Θ → E n) (spatial : Θ → {x : ℝ // 0 < x}) (parameter : Θ → P)
+  (target : ∀ θ, primaryCutoffBody (fun y ↦ A.cutoff (site.amplitude^ν • y)) (center θ) (spatial θ) ⊆ (site.chart (source θ)).target)
+  (window : ∀ θ, (site.chart (source θ)).symm '' primaryCutoffBody (fun y ↦ A.cutoff (site.amplitude^ν • y)) (center θ) (spatial θ) ⊆ site.window (source θ))
 local notation "Dₛ" => (fun θ ↦ A.material site (source θ) (parameter θ) (center θ) (spatial θ) ρₛ (target θ) (window θ))
 variable {radius : ℝ} (cells : MeanSamplingCells Θ radius) (law : Measure Θ) [IsFiniteMeasure law]
   (pick : Fin cells.count → Θ) (intensity : Θ → ℝ) (phase : (ℕ ⊕ ℕ) → M → ℝ) (wave : (ℕ ⊕ ℕ) → ℝ)
 local notation "Lₛ" => site.withMaterialPhases phase wave
 local notation "wₛ" => (fun i : Fin cells.count ↦ ((spatial (pick i)):ℝ)^2)
 local notation "Gₛ" => FixedGaussianMaterial.family Dₛ
-local notation "Wₛ" => Gₛ.reweight intensity
+local notation "Wₛ" => (Gₛ).reweight intensity
 variable {m depth : ℕ} {K fee : ℝ}
-variable (cost : SampledPrimaryCosts cells law pick Wₛ wₛ Lₛ m depth K fee)
 
 include hν in
 /-- All spatial centers may share one finite, unnormalized atomic
@@ -608,6 +625,7 @@ measure. Each real and imaginary position carries the same atom mass
 and the same original material intensity. The supplied geometric
 cover can carry the actual grid/angle multiplicity. -/
 theorem window_of_cover
+    (cost : SampledPrimaryCosts cells law pick Wₛ wₛ Lₛ m depth K fee)
     (cover : MixedPrimaryCover Lₛ (cost.components cells law pick Wₛ wₛ).selected)
     (src : ∀ i, cover.source i = source (pick i))
     (body : ∀ i, cover.body i = (Dₛ (pick i)).body)
@@ -623,16 +641,16 @@ theorem window_of_cover
     (mass : ∀ i, cells.weight law i * intensity (pick i) ≤ (atom:ℝ)^2)
     (frequency : ∀ i, ‖(A.mark (parameter (pick i))).frequency‖ ≤ freq)
     (charts : returnedVelocityChartPrice (site.atlas.returnedVelocityTransition site.window site.closed site.inside k) k ≤ chart)
-    (b : ι) (z : X) (hz : z ∈ Lₛ.obs b) :
+    (b : «ι») (z : X) (hz : z ∈ (Lₛ).obs b) :
     let U := (cost.components cells law pick Wₛ wₛ).selected
     let v : Pos := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
     let rate := sampledPrimarySeedRate count atom (A.positionPrice (order+1)) freq chart order
-    Lₛ.observedVelocityWindow U b k v rate (β+η) 0 z := by
+    (Lₛ).observedVelocityWindow U b k v rate (β+η) 0 z := by
   intro U v rate
   have small : site.amplitude^ν ≤ 1 := Real.rpow_le_one site.positive.le site.small hν
   have produce (i : Fin cells.count) :
-      ∃ raw : SampledGaussianMaterial (Lₛ.chart (cover.source i)) (cover.body i)
-          (Gₛ.realPosition (pick i)) (Gₛ.imagPosition (pick i)) (Lₛ.phase (cover.source i) (.inl i.val)) (wave (.inl i.val)) order,
+      ∃ raw : SampledGaussianMaterial ((Lₛ).chart (cover.source i)) (cover.body i)
+          ((Gₛ).realPosition (pick i)) ((Gₛ).imagPosition (pick i)) ((Lₛ).phase (cover.source i) (.inl i.val)) (wave (.inl i.val)) order,
         raw.spatial = spatial (pick i) ∧ raw.profile = A.positionPrice (order+1) ∧
           raw.frequency = (A.mark (parameter (pick i))).frequency := by
     rw [src i,body i,waves i]
