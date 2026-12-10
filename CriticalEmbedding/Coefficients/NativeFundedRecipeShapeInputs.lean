@@ -81,17 +81,20 @@ theorem funded_shape_material_valid {d : ℕ} {Reg : Type*} {Lab : Type invoiceL
 
 section Prefix
 
-variable (data : Recipe M m k) (bank : InitialColumns M N m k) (initial : M → Y)
-  (e : OpenPartialHomeomorph M X) (Ω : Set X) (width : Fin m → FiniteInstallationFamily.Scale) (p : FiniteInstallationFamily.Scale)
-  (height : Fin m → ℝ) (u L B a column cap : ℝ)
 /-- Both the derivative floor and the raw positive derivatives belong
 to the same true preterminal map pulled into the material chart. -/
-theorem funded_post_physical_firsts (op : IsOpen Ω)
+theorem funded_post_physical_firsts (data : Recipe M m k) (bank : InitialColumns M N m k) (initial : M → (CriticalEmbedding.E N))
+  (e : OpenPartialHomeomorph M (CriticalEmbedding.E n)) (Ω : Set (CriticalEmbedding.E n)) (width : Fin m → FiniteInstallationFamily.Scale) (p : FiniteInstallationFamily.Scale)
+  (height : Fin m → ℝ) (u L B a column cap : ℝ)
+    (op : IsOpen Ω)
     (paid : PrefixChartReadings data bank initial e Ω J width p height u L B a column cap) :
     ContDiffOn ℝ ∞ ((realize (n:=n) data bank initial width height p u (m+1)).F ∘ (e.symm : X → M)) Ω ∧
     (∀ x∈Ω, ∀ j≤J+1, (p:ℝ)^j*‖iteratedFDeriv ℝ (j+1) ((realize (n:=n) data bank initial width height p u (m+1)).F ∘ (e.symm : X → M)) x‖≤column) ∧
     ∀ x∈Ω, ∀ v:X, (ordinaryReserves B a (m+1)).2*‖v‖≤‖fderiv ℝ ((realize (n:=n) data bank initial width height p u (m+1)).F ∘ (e.symm : X → M)) x v‖ := by
-  have eqn := paid.after.map_eq
+  have eqn : EqOn ((realize (n:=n) data bank initial width height p u (m+1)).F ∘ (e.symm : X → M))
+      (pulseStep (n:=n) (data.inChart e) (bank.inChart e)
+        (ordinaryPrefix (n:=n) (data.inChart e) (bank.inChart e) (initial ∘ (e.symm : X → M)) width height m) p u).F Ω :=
+    paid.after.map_eq
   refine ⟨paid.post_smooth.congr eqn,?_,?_⟩
   · intro x hx j hj
     rw [((eqn.eventuallyEq_of_mem (op.mem_nhds hx)).iteratedFDeriv ℝ (j+1)).eq_of_nhds]
@@ -120,7 +123,10 @@ private theorem funded_in_chart_smooth {ChartRange : Type*} [NormedAddCommGroup 
 
 /-- A paid coordinate representative supplies manifold differentiability
 at every material point of its open chart. -/
-private theorem funded_post_mdifferentiable (he : e ∈ IsManifold.maximalAtlas IM ∞ M)
+private theorem funded_post_mdifferentiable (data : Recipe M m k) (bank : InitialColumns M N m k) (initial : M → (CriticalEmbedding.E N))
+  (e : OpenPartialHomeomorph M (CriticalEmbedding.E n)) (Ω : Set (CriticalEmbedding.E n)) (width : Fin m → FiniteInstallationFamily.Scale) (p : FiniteInstallationFamily.Scale)
+  (height : Fin m → ℝ) (u L B a column cap : ℝ)
+    (he : e ∈ IsManifold.maximalAtlas IM ∞ M)
     (op : IsOpen Ω) (sub : Ω ⊆ e.target)
     (paid : PrefixChartReadings data bank initial e Ω J width p height u L B a column cap)
     {x : X} (hx : x∈Ω) : MDifferentiableAt IM 𝓘(ℝ,Y) (realize (n:=n) data bank initial width height p u (m+1)).F (e.symm x) := by
@@ -187,7 +193,7 @@ def funded_recipe_shape_inputs
   have mat : MapsTo w.point V Ω := v.material
   have old : nativePosition physical w.center w.scale=w.old :=
     congrArg (fun u : Window Reg Lab (Fin m) Copy n d N => u.old) fixed
-  have read := funded_post_physical_firsts data bank initial e Ω width p height u L B a column w.eOld op reads
+  have read := funded_post_physical_firsts (J:=J) data bank initial e Ω width p height u L B a column w.eOld op reads
   have aff : ContDiff ℝ ∞ w.point := contDiff_const.add (contDiff_id.const_smul _)
   have oldSmooth : ContDiffOn ℝ ∞ w.old V := by
     rw [←old]
