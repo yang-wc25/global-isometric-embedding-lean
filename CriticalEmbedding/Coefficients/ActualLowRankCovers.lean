@@ -275,8 +275,8 @@ end Ambient
 
 section First
 
-set_option maxHeartbeats 1400000
-set_option synthInstance.maxHeartbeats 100000
+set_option maxHeartbeats 2700000
+set_option synthInstance.maxHeartbeats 420000
 
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
   (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n) (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
@@ -363,24 +363,21 @@ theorem original_low_first_cover (hn : 100≤n) (hR : ∀ i,0<R i) (κ : ℝ)
     have hp := ContinuousLinearMap.contDiff (𝕜 := ℝ) (E := P) (F := Pol) (n := ∞) pol
     have hoff : ContDiffOn ℝ ∞ add V := originalNominatedOffset_smooth x s c b V v L (fun t : X => pol t.1) fr hv.contDiffOn hl.contDiffOn
       (hp.comp (show ContDiff ℝ ∞ (fun t : X => t.1) from contDiff_fst)).contDiffOn (fun i => (smooth i).comp hy.contDiffOn (mapsTo_preimage _ _))
+    have frameEq (t : Src) (ht : mark t ∈ V) :
+        columnFirstRead (row (mark t)) (L (mark t)) (reading (mark t)) t.1 + add (mark t) = 0 ↔
+          root (v (mark t)) (L (mark t)) (pol (mark t).1) t.1 := by
+      exact root_frame_iff (n := n) (M := M) (f := f) (pos := pos) (Nmin := Nmin)
+        (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b hf hsol fr
+        (v (mark t)) (L (mark t)) (pol (mark t).1) t.1 (span _ ht).2
     have hod (t : Src) (ht : mark t∈V) :
         (fun j => (∑ i,row (mark t) i (Pi.single j 1) * inner ℝ (L (mark t)) (energyColumnOperator (t.1 i) (reading (mark t) i)))+
           add (mark t) j) =0 ↔ root (v (mark t)) (L (mark t)) (pol (mark t).1) t.1 := by
-      let B' i := (energyColumnEquiv (V := Nrm x)).symm (t.1 i)
-      have eq : (fun i => fourEnergyColumns (B' i))=t.1 := funext fun i => (energyColumnEquiv (V := Nrm x)).apply_symm_apply (t.1 i)
-      have cmp := originalNominated_zero_iff (n := n) (M := M) (f := f) (pos := pos) (Nmin := Nmin)
-        (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b hf hsol fr
-        (v (mark t)) (L (mark t)) B' (pol (mark t).1) (span _ ht).2
-      rw [eq] at cmp
-      convert cmp using 2
-      funext j
-      exact congrArg (fun z => z+add (mark t) j) (columnFirstRead_eval _ _ _ _ j).symm
-    have original := (hod a₀ here).mpr hit
+      refine Iff.trans ?_ (frameEq t ht)
+      constructor <;> intro hz <;> funext j <;>
+        simpa only [Pi.add_apply, columnFirstRead_eval, Pi.zero_apply] using congrFun hz j
     have first : dualEntries _ (scalarIncidenceVariation (row (mark a₀)) (L (mark a₀)) (reading (mark a₀)) B)+add (mark a₀)=0 := by
-      funext j
-      have val := congrFun original j
-      simp only [Pi.add_apply,dualEntries_apply,scalarIncidenceVariation_apply,Pi.zero_apply]
-      simpa only [← coeff,energyColumnOperator_apply] using val
+      rw [← columnFirstRead_on_columns (row (mark a₀)) (L (mark a₀)) (reading (mark a₀)) B, coeff]
+      exact (frameEq a₀ here).mpr hit
     let cost := (31*n+9)/10
     have cap : cost≤Fintype.card (OldLine n)-1 := by
       simp only [cost,OldLine,RetainedOldLineName,Fintype.card_sum,Fintype.card_fin]
@@ -390,18 +387,27 @@ theorem original_low_first_cover (hn : 100≤n) (hR : ∀ i,0<R i) (κ : ℝ)
     have eligible (i' : OldLine n) : heightRieszColumns (L (mark a₀)) (reading (mark a₀) i')∉Submodule.span ℝ {fourEnergyColumns (B i')} := by
       rw [congrFun coeff i']
       exact nonpolar_riesz_not_in_span (hL (mark a₀)) (angular_column_nonzero z.oldRows _ i') (np i')
-    obtain ⟨dim,U,W,g,hU,inU,hW,_,hg,im⟩ := fourKernelPlane_local_chart_at R hR row L reading add V openV hr hl.contDiffOn
-      hv' hoff i basis B (mark a₀) here (fun i => by simpa only [congrFun coeff i] using energy i) first
-      k a₀.2.2 low (Or.inr ⟨cost,κ',cap,hκ',floor,fun i _ => eligible i⟩)
-    have orig : (((fun i => fourEnergyColumns (B i)),mark a₀,a₀.2.2) : Src)=a₀ := Prod.ext coeff rfl
-    let K := (fderiv ℝ G ((fun i => fourEnergyColumns (B i)),mark a₀,a₀.2.2)).ker
+    have energyB (q : OldLine n) : ‖fourEnergyColumns (B q)‖^2 = (R q)^2 := by
+      rw [show fourEnergyColumns (B q) = a₀.1 q from congrFun coeff q]
+      exact energy q
+    have orig : (((fun q => fourEnergyColumns (B q)), mark a₀, a₀.2.2) : Src) = a₀ :=
+      Prod.ext coeff rfl
+    have charts := fourKernelPlane_local_chart_at (V := Nrm x) (X := X) (n := n)
+      (w := 2*n-1) (h := n-1) R hR row L reading add V openV hr hl.contDiffOn hv' hoff
+      i basis B (mark a₀) here energyB first k a₀.2.2 low
+      (Or.inr ⟨cost, κ', cap, hκ', floor, fun q _ => eligible q⟩)
+    dsimp only at charts
+    rw [orig] at charts
+    obtain ⟨dim,U,W,g,hU,inU,hW,_,hg,im⟩ := charts
+    let K := (fderiv ℝ G a₀).ker
     let e : (Fin (Module.finrank ℝ K) → ℝ) ≃L[ℝ] K := ContinuousLinearEquiv.ofFinrankEq (Module.finrank_fin_fun ℝ)
     let restrict := nonpol ∩ mark ⁻¹' V
     have hRestrict : IsOpen restrict := hnp.inter (openV.preimage hmark.continuous)
     let W' := W ∩ g ⁻¹' restrict
+    have hprg := proj.comp_contDiffOn hg
     have openW : IsOpen W' := hg.continuousOn.isOpen_inter_preimage hW hRestrict
-    refine ⟨U∩restrict,hU.inter hRestrict,⟨(congrArg (fun t : Src => t∈U) orig).mp inU,np,here⟩,Module.finrank ℝ K,e ⁻¹' W',fun c => pr (g (e c)),?_,openW.preimage e.continuous,
-      proj.comp_contDiffOn ((hg.mono inter_subset_left).comp e.contDiff.contDiffOn (mapsTo_preimage _ _)),?_,?_⟩
+    refine ⟨U∩restrict,hU.inter hRestrict,⟨inU,np,here⟩,Module.finrank ℝ K,e ⁻¹' W',fun c => pr (g (e c)),?_,openW.preimage e.continuous,
+      (hprg.mono inter_subset_left).comp e.contDiff.contDiffOn (mapsTo_preimage _ _),?_,?_⟩
     · have dx : Module.finrank ℝ X=Module.finrank ℝ P+n/20+(n-1-1) := by
         simp only [X,FirstLowSource,Module.finrank_prod,Module.finrank_fin_fun,pencilWitnessCoordinates_finrank,Nat.add_assoc]
       change Module.finrank ℝ K + Fintype.card (OldLine n)+(2*n-1)+2*(n-1)=Module.finrank ℝ HostCoeffs+Module.finrank ℝ X+4 at dim
@@ -411,7 +417,7 @@ theorem original_low_first_cover (hn : 100≤n) (hR : ∀ i,0<R i) (κ : ℝ)
       let t := g (e c)
       have inG : t∈U∩G ⁻¹' {0} := by rw [← im]; exact mem_image_of_mem _ hW
       have zeroG : G t = 0 := inG.2
-      refine ⟨?_,hL (mark t),hnp.1,(hod t hnp.2).mp (congrArg (fun z => z.2.1) zeroG)⟩
+      refine ⟨?_,hL (mark t),hnp.1,(hod t hnp.2).mp (congrArg (fun q : (OldLine n → ℝ) × FC × Matrix (Fin (n-1)) (Fin 2) ℝ => q.2.1) zeroG)⟩
       intro j
       have en := congrFun (congrArg Prod.fst zeroG) j
       change inner ℝ (t.1 j) (t.1 j)-(R j)^2=0 at en
@@ -430,9 +436,14 @@ theorem original_low_first_cover (hn : 100≤n) (hR : ∀ i,0<R i) (κ : ℝ)
       · change e (e.symm y)∈W'
         rw [e.apply_symm_apply]
         exact ⟨hy,by change g y ∈ restrict; rw [eq]; exact ht.2⟩
-      · rw [e.apply_symm_apply,eq]
+      · change pr (g (e (e.symm y))) = pr t
+        rw [e.apply_symm_apply,eq]
   choose U hU hu d W g fee hW hg hJ contains using chart
   have cover : S⊆⋃ a : S,U a := fun p hp => mem_iUnion.mpr ⟨⟨p,hp⟩,hu ⟨p,hp⟩⟩
+  let euclid : Src ≃L[ℝ] (Fin (Module.finrank ℝ Src) → ℝ) :=
+    ContinuousLinearEquiv.ofFinrankEq (by rw [Module.finrank_fin_fun])
+  letI : SecondCountableTopology (FourGraphSource n (Nrm x) (FirstLowSource P j)) :=
+    euclid.toHomeomorph.secondCountableTopology
   obtain ⟨t,ht,tcover⟩ := (HereditarilyLindelofSpace.isLindelof S).elim_countable_subcover U hU cover
   letI : Countable t := ht.to_subtype
   apply smoothImagesIn_of_charts (fun a : t => d a.val) (fun a => W a.val) (fun a => g a.val)
