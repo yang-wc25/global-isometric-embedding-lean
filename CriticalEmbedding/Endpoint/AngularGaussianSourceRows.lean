@@ -19,6 +19,19 @@ open scoped Topology ContDiff BigOperators Classical NNReal ENNReal
 namespace CriticalEmbedding.Endpoint
 open CriticalEmbedding.Phase1 Convergence Convergence.Smoothing Correction.Phase1 Installation GaussianPrimary
 
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2200000
+set_option synthInstance.maxHeartbeats 240000
+@[reducible] private local instance agsChartFormNorm (n : ℕ) : NormedAddCommGroup (ChartForm (E n)) :=
+  inferInstanceAs (NormedAddCommGroup (E n →L[ℝ] StrongDual ℝ (E n)))
+@[reducible] private local instance agsChartFormSpace (n : ℕ) : NormedSpace ℝ (ChartForm (E n)) :=
+  inferInstanceAs (NormedSpace ℝ (E n →L[ℝ] StrongDual ℝ (E n)))
+
+private local instance agsFinMetric (N : ℕ) : MetricSpace (Fin N) :=
+  (MetricSpace.induced (fun i : Fin N => (i.val : ℝ)) (Nat.cast_injective.comp Fin.val_injective) inferInstance).replaceTopology
+    (by ext s; simp [isOpen_discrete])
+
 section Pullback
 variable {E₁ E₂ B : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
   [NormedAddCommGroup E₂] [NormedSpace ℝ E₂] [NormedAddCommGroup B] [NormedSpace ℝ B]
@@ -88,11 +101,11 @@ private theorem change_off (A : GrowingPrimaryMenu J P n) (plateau : ∀ y : X, 
   let r := t.1.1
   let m := A.mark t.1.2
   let c := m.chartAmplitude A.cutoff A.coordinate A.grade A.powers true
-  have near : ∀ᶠ w in 𝓝 t.2, r • w ∉ tsupport A.cutoff :=
+  have «near» : ∀ᶠ w in 𝓝 t.2, r • w ∉ tsupport A.cutoff :=
     (continuous_const.smul continuous_id).continuousAt.preimage_mem_nhds
       ((isClosed_tsupport A.cutoff).isOpen_compl.mem_nhds ht)
   have vanish (im : Bool) : c im r =ᶠ[𝓝 t.2] (fun _ ↦ 0) := by
-    filter_upwards [near] with w hw
+    filter_upwards [«near»] with w hw
     simp only [c,PolynomialMark.chartAmplitude,if_true,image_eq_zero_of_notMem_tsupport hw,zero_smul,smul_zero]
   have zero : m.cutSlot A.cutoff A.coordinate A.grade A.powers r t.2 u v = 0 := by
     change m.weight * kernel m.frequency (c false r) (c true r) m.width t.2 u v = 0
@@ -270,12 +283,13 @@ def angularIntegral_gaussianRows (μ : Measure Θ) [IsFiniteMeasure μ] (key : �
     MaterialIntegralRows N v O native f := by
   let H := angularIntegral μ key F
   have smooth := angularIntegral_smooth μ key ck F sf
-  have near (z : Z) (hz : z ∈ O) (y : X) : f y =ᶠ[𝓝 z] (fun x ↦ H (x,y)) :=
-    (op.mem_nhds hz).mono fun x hx ↦ actual x hx y
+  have «near» (z : Z) (hz : z ∈ O) (y : X) : f y =ᶠ[𝓝 z] (fun x ↦ H (x,y)) := by
+    filter_upwards [op.mem_nhds hz] with x hx
+    exact actual x hx y
   have exactJet (z : Z) (hz : z ∈ O) (y : X) (j : ℕ) :
       iteratedFDeriv ℝ j (f y) z = (iteratedFDeriv ℝ j H (z,y)).compContinuousLinearMap
         (fun _ ↦ ContinuousLinearMap.inl ℝ Z X) :=
-    (((near z hz y).iteratedFDeriv ℝ j).eq_of_nhds).trans (freeze_offset H smooth z y j)
+    (((«near» z hz y).iteratedFDeriv ℝ j).eq_of_nhds).trans (freeze_offset H smooth z y j)
   refine {
     openDomain := op
     regular := ae_of_all _ fun y ↦ ((smooth.comp (contDiff_id.prodMk contDiff_const)).contDiffOn).congr
@@ -299,7 +313,7 @@ def angularIntegral_gaussianRows (μ : Measure Θ) [IsFiniteMeasure μ] (key : �
     apply (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ v.property.le small)).trans
     apply ((iteratedFDeriv ℝ j H (z,y)).norm_compContinuousLinearMap_le _).trans
     rw [Finset.prod_const,Finset.card_univ,Fintype.card_fin]
-    apply (mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) ContinuousLinearMap.norm_inl_le_one)).trans
+    apply (mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) (ContinuousLinearMap.norm_inl_le_one ℝ Z X))).trans
     have integral := angularIntegral_jet_price μ key ck F sf (z,y) j
       ((inside z hz).mono fun θ h ↦ paid (key θ,z) h y j hj)
     simpa only [mul_right_comm] using integral
@@ -370,23 +384,23 @@ theorem gaussianTensorRead_price (T : Slots →L[ℝ] B) (A : GrowingPrimaryMenu
 end Tensor
 
 section Actual
-variable {n : ℕ} {ι M Ω Θ P : Type*} {S : Type} [Fintype ι] [TopologicalSpace M] [ChartedSpace (E n) M]
+variable {n : ℕ} {«ι» M Ω Θ P : Type*} {S : Type} [Fintype «ι»] [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [MeasurableSpace Ω]
   [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
   [MetricSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [BorelSpace Θ]
 local notation "X" => E n
 local notation "V" => E (criticalDim n)
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M
 local notation "Cov" => StrongDual ℝ S
 local notation "Pos" => {d : ℝ // 0 < d}
 local notation "Phase" => ℝ × X
 local notation "Mat" => P × Phase
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
-variable {k : ℕ} {site : Site} {i : ι} {σ : ℝ} {F : M → V}
-  {D : NormalMeanChart S k F (site.chart i) σ} {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω}
-  {G : CenteredGaussianMenu Ω n} {K W : Set X} {ρ : ℝ → ℝ}
+variable {k : ℕ} {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M} {i : «ι»} {σ : ℝ} {F : M → E (criticalDim n)}
+  {«D» : NormalMeanChart S k F (site.chart i) σ} {A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Ω}
+  {G : CenteredGaussianMenu Ω n} {K W : Set (E n)} {ρ : ℝ → ℝ}
 
 namespace GaussianSourcePlan
 
@@ -458,10 +472,10 @@ theorem materialAngularIntegrand_eq
     {O : Set Phase} (realized : AngularMaterialRealization plan data polar order vanish t ν key m density O)
     (z : Phase) (hz : z ∈ O) (y : X) :
     materialAngularIntegrand plan data polar order vanish t y z =
-      angularIntegral ν key (gaussianTensorRead (data.transport.symm.toContinuousLinearMap.comp D.ofNativeSlots)
+      angularIntegral ν key (gaussianTensorRead (data.transport.symm.toContinuousLinearMap.comp «D».ofNativeSlots)
         (angularMenu G m sm density sd menu compact c pos floor)) (z,y) := by
   let L := plan.materialFromEnergy data polar order vanish
-  let R := data.transport.symm.toContinuousLinearMap.comp D.ofNativeSlots
+  let R := data.transport.symm.toContinuousLinearMap.comp «D».ofNativeSlots
   let d := L.siteIntensity t z.2 * data.jacobian z.2
   let h := fun θ ↦ L.resolved z.2 y θ z.1
   have hm : AEStronglyMeasurable h ((ν.withDensity (fun θ ↦ realized.weight z.2 θ)).map (realized.angle z.2)) :=
@@ -509,7 +523,7 @@ theorem exists_materialAngular_rows {t : MeanIntensityField A} {ν : Measure Θ}
       ∃ rows : MaterialIntegralRows N v O (plan.materialFromEnergy data polar order vanish).nativeMeasure
         (materialAngularIntegrand plan data polar order vanish t), rows.price = fee := by
   let U := angularMenu G m sm density sd menu compact c pos floor
-  let T := data.transport.symm.toContinuousLinearMap.comp D.ofNativeSlots
+  let T := data.transport.symm.toContinuousLinearMap.comp «D».ofNativeSlots
   let H := gaussianTensorRead T U
   obtain ⟨C,hC,charge⟩ := gaussianTensorRead_price T U G.plateau N
   let E := fun y : X ↦ (C*ν.real univ)*Real.exp (-(c/2)*‖y‖^2)
@@ -602,23 +616,23 @@ theorem materialWidthCoefficient_price (j k : ℕ) (F : Wide → B) (sf : ContDi
 end WidthJet
 
 section TaylorRows
-variable {n : ℕ} {ι M Ω Θ P : Type*} {S : Type} [Fintype ι] [TopologicalSpace M] [ChartedSpace (E n) M]
+variable {n : ℕ} {«ι» M Ω Θ P : Type*} {S : Type} [Fintype «ι»] [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [MeasurableSpace Ω]
   [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
   [MetricSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [BorelSpace Θ]
 local notation "X" => E n
 local notation "V" => E (criticalDim n)
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M
 local notation "Cov" => StrongDual ℝ S
 local notation "Pos" => {d : ℝ // 0 < d}
 local notation "Phase" => ℝ × X
 local notation "Mat" => P × Phase
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
-variable {k : ℕ} {site : Site} {i : ι} {σ : ℝ} {F : M → V}
-  {D : NormalMeanChart S k F (site.chart i) σ} {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω}
-  {G : CenteredGaussianMenu Ω n} {K W : Set X} {ρ : ℝ → ℝ}
+variable {k : ℕ} {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M} {i : «ι»} {σ : ℝ} {F : M → E (criticalDim n)}
+  {«D» : NormalMeanChart S k F (site.chart i) σ} {A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Ω}
+  {G : CenteredGaussianMenu Ω n} {K W : Set (E n)} {ρ : ℝ → ℝ}
   {plan : GaussianSourcePlan G site i K W ρ} {data : GaussianSourceMeasure A}
   {polar : GaussianSourcePlan.EnergyAgreement plan data} {order : ℕ} {vanish : Tendsto ρ (𝓝[>] (0:ℝ)) (𝓝 0)}
   {t : MeanIntensityField A} {ν : Measure Θ} {key : Θ → P}
@@ -640,11 +654,11 @@ theorem material_centerAmplitude_eq (sm : PolynomialMarkSmooth m) (sd : ContDiff
       ((plan.materialFromEnergy data polar order vanish).siteLaw x)) :
     (plan.materialFromEnergy data polar order vanish).toTaylor.centerAmplitude t j y x =
       angularIntegral ν key (materialWidthCoefficient j
-        (gaussianTensorRead (data.transport.symm.toContinuousLinearMap.comp D.ofNativeSlots)
+        (gaussianTensorRead (data.transport.symm.toContinuousLinearMap.comp «D».ofNativeSlots)
           (angularMenu G m sm density sd menu compact c pos floor))) (x,y) := by
   let L := plan.materialFromEnergy data polar order vanish
   let M := angularMenu G m sm density sd menu compact c pos floor
-  let T := data.transport.symm.toContinuousLinearMap.comp D.ofNativeSlots
+  let T := data.transport.symm.toContinuousLinearMap.comp «D».ofNativeSlots
   let H := gaussianTensorRead T M
   let w := L.siteIntensity t x * data.jacobian x
   let f := L.kernelCoefficient j x y
@@ -663,13 +677,13 @@ theorem material_centerAmplitude_eq (sm : PolynomialMarkSmooth m) (sd : ContDiff
   let α := w*(R.weight x θ : ℝ)
   let h := L.resolved x y a
   have center := R.center (0,x) hx
-  have original : h = fun d ↦ data.transport.symm (extended (D := D) (G := G) y a (d,x)) := by
+  have original : h = fun d ↦ data.transport.symm (extended («D» := «D») (G := G) y a (d,x)) := by
     funext d
     exact if_pos center
   have smooth : ContDiff ℝ ∞ h := by
     rw [original]
     exact data.transport.symm.toContinuousLinearMap.contDiff.comp
-      ((extended_smooth (D := D) (G := G) y a).comp (contDiff_id.prodMk contDiff_const))
+      ((extended_smooth («D» := «D») (G := G) y a).comp (contDiff_id.prodMk contDiff_const))
   have tube : ∀ᶠ d in 𝓝 (0:ℝ), (d,x) ∈ O :=
     (continuous_id.prodMk continuous_const).continuousAt.preimage_mem_nhds (op.mem_nhds hx)
   have germs : (fun d : ℝ ↦ H ((key θ,(d,x)),y)) =ᶠ[𝓝 (0:ℝ)] fun d ↦ α • h d := by
@@ -710,7 +724,7 @@ theorem exists_material_centerAmplitude_rows [IsFiniteMeasure ν] (ck : Continuo
         (L.toTaylor.centerAmplitude t j), rows.price = fee ∧
           ∀ r y, rows.envelope r y = bound*Real.exp (-(c/2)*‖y‖^2) := by
   let M := angularMenu G m sm density sd menu compact c pos floor
-  let T := data.transport.symm.toContinuousLinearMap.comp D.ofNativeSlots
+  let T := data.transport.symm.toContinuousLinearMap.comp «D».ofNativeSlots
   let H := gaussianTensorRead T M
   obtain ⟨C,hC,price⟩ := gaussianTensorRead_price T M G.plateau (N+j)
   let opPrice := ‖widthCoefficientMap (P := P) (n := n) (B := Cov) j‖
@@ -795,8 +809,8 @@ enters the price. -/
 theorem weightedHaar_material_jet_rows (A : GrowingPrimaryMenu J (P × (ℝ × X)) n)
     (plateau : ∀ y : X, ‖y‖ < 1 → A.cutoff y = 1) (T : (Fin n × Fin n → ℝ) →L[ℝ] B)
     (haar : Measure P) [haar.IsAddHaarMeasure] {K₀ K : Set P} (hK : IsCompact K₀)
-    (meas : MeasurableSet K) (inside : K ⊆ K₀) (weight : P → ℝ≥0∞) (D : ℝ≥0)
-    (density : weight ≤ᵐ[haar.restrict K] fun _ ↦ (D : ℝ≥0∞)) (j N : ℕ) :
+    (meas : MeasurableSet K) (inside : K ⊆ K₀) (weight : P → ℝ≥0∞) («D» : ℝ≥0)
+    (density : weight ≤ᵐ[haar.restrict K] fun _ ↦ («D» : ℝ≥0∞)) (j N : ℕ) :
     let law := (haar.restrict K).withDensity weight
     let H := materialWidthCoefficient j (gaussianTensorRead T A)
     ∃ fee ≥ 0, ∀ x : X, (∀ p ∈ K₀, (p,((0:ℝ),x)) ∈ A.parameters) → ∀ y : X, ∀ k ≤ N,
@@ -805,7 +819,7 @@ theorem weightedHaar_material_jet_rows (A : GrowingPrimaryMenu J (P × (ℝ × X
   intro law H
   let ν := law.comap ((↑) : K₀ → P)
   letI : CompactSpace K₀ := isCompact_iff_compactSpace.mp hK
-  obtain ⟨_,finite,push⟩ := weightedHaar_compact_source haar hK meas inside weight D density
+  obtain ⟨_,finite,push⟩ := weightedHaar_compact_source haar hK meas inside weight «D» density
   letI : IsFiniteMeasure ν := finite
   have eq : (fun s : X × X ↦ ∫ θ, H ((θ,s.1),s.2) ∂law) = angularIntegral ν ((↑) : K₀ → P) H := by
     funext s
@@ -831,18 +845,18 @@ theorem weightedHaar_material_jet_rows (A : GrowingPrimaryMenu J (P × (ℝ × X
 end WeightedHaar
 
 section NativeMoment
-variable {n : ℕ} {ι M Ω Θ P : Type*} {S : Type} [Fintype ι] [TopologicalSpace M] [ChartedSpace (E n) M]
+variable {n : ℕ} {«ι» M Ω Θ P : Type*} {S : Type} [Fintype «ι»] [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [MeasurableSpace Ω]
   [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
   [MetricSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [BorelSpace Θ]
 local notation "X" => E n
 local notation "V" => E (criticalDim n)
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
-variable {k : ℕ} {site : Site} {i : ι} {σ : ℝ} {F : M → V}
-  {D : NormalMeanChart S k F (site.chart i) σ} {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω}
-  {G : CenteredGaussianMenu Ω n} {K W : Set X} {ρ : ℝ → ℝ}
+variable {k : ℕ} {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M} {i : «ι»} {σ : ℝ} {F : M → E (criticalDim n)}
+  {«D» : NormalMeanChart S k F (site.chart i) σ} {A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Ω}
+  {G : CenteredGaussianMenu Ω n} {K W : Set (E n)} {ρ : ℝ → ℝ}
   {plan : GaussianSourcePlan G site i K W ρ} {data : GaussianSourceMeasure A}
   {polar : GaussianSourcePlan.EnergyAgreement plan data} {order : ℕ} {vanish : Tendsto ρ (𝓝[>] (0:ℝ)) (𝓝 0)}
   {t : MeanIntensityField A} {ν : Measure Θ} [IsFiniteMeasure ν] {key : Θ → P}
