@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeFourPartStressModel
+import CriticalEmbedding.Coefficients.OriginalPulsePacketElection
 import CriticalEmbedding.Coefficients.NativeFundedShapeDomains
 import CriticalEmbedding.Endpoint.NativePaymentValidity
 import CriticalEmbedding.Endpoint.NativeTerminalGeometry
@@ -7,6 +7,9 @@ import CriticalEmbedding.Endpoint.NativeTerminalGeometry
 post-pulse frame, including at boundary points of its charged copies. -/
 
 noncomputable section
+set_option maxHeartbeats 1800000
+set_option synthInstance.maxHeartbeats 100000
+set_option backward.isDefEq.respectTransparency false
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
@@ -200,7 +203,7 @@ local notation "endState" => states («D».beforePulse+1)
 local notation "endCarry" => realize_carries data₁ graphCols graph₀ radii slopes rp up graphValid gap («D».beforePulse+1)
 local notation "prior" => states «D».beforePulse
 local notation "splitAt" => realizedTerminalSplit data₁ f u height h₀ hu hh hi door weak mem₄ bound₄ unit₄ radii slopes rp up gap
-local notation "fraction" => fun i : Fin «D».beforePulse => donorFraction σ target₀ (Fin.castSucc i)
+local notation "fraction" => (fun i : Fin «D».beforePulse => donorFraction σ target₀ (Fin.castSucc i))
 
 variable {q : ℕ} (names : Fin q ≃ Fin «D».beforePulse ⊕ (Unit ⊕ (Fin ((2*n-1)-n))))
   (S : ∀ x, CriticalEmbedding.E q →ₗᵢ[ℝ] normalSpace (I := (𝓘(ℝ,CriticalEmbedding.E n))) (Reference.referenceGraph u height h₀) x)
@@ -218,7 +221,7 @@ variable {q : ℕ} (names : Fin q ≃ Fin «D».beforePulse ⊕ (Unit ⊕ (Fin (
       ((fun (i : Fin 4) (x : M) _ => (And.left (And.right (And.right (And.right fields)))) i x))) x
       (basis x ((EuclideanSpace.basisFun (Fin ((2*n-1)-n)) ℝ) j))).val)
 local notation "carried" => recipeCarriedAxes graph₀ S endState endCarry
-local notation "pulseVector" => fun x => pulseK data₁ graphCols prior (x,(rp:ℝ)⁻¹*Installation.FiniteInstallationFamily.Recipe.pulsePhase data₁ x)
+local notation "pulseVector" => (fun x => pulseK data₁ graphCols prior (x,(rp:ℝ)⁻¹*Installation.FiniteInstallationFamily.Recipe.pulsePhase data₁ x))
 
 include same horizontal in
 /-- The four fields inserted by the shape recipe are the literal
