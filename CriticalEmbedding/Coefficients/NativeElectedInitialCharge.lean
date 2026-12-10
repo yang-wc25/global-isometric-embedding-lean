@@ -1,6 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeInvoiceEventBounds
 import CriticalEmbedding.Coefficients.NativeElectedTerminalReceipt
-import CriticalEmbedding.Coefficients.NativeElectedHistoryBalance
+import CriticalEmbedding.Coefficients.NativeInvoiceGluing
 
 /-! The initial amplitude ceiling for the fixed funded plan precedes the
 held strength, the H2 graph and every pulse time. Ordinary receivers at
@@ -8,6 +8,9 @@ their own site have unit strength. The pulse receiver stays in its
 original compact waveform interval. -/
 
 noncomputable section
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxHeartbeats 100000
+set_option backward.isDefEq.respectTransparency false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -15,15 +18,17 @@ open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorPro
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
-open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
-  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
-  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+open SmallEndpoint Stress NativeStress Equatorial Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
   Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
   Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open Installation.TerminalShapeBudget Installation.TerminalMetricBudget
 open scoped AtlasParameterInstances
+
+
+open CriticalEmbedding.NewBatch09 CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+  Installation.TerminalMetricBudget.InstalledPacket
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -42,31 +47,31 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
-local notation "Angles" => Torus (n/20)
+local notation "Angles" => (Fin (n/20) → Real.Angle)
 local notation "Arr" => FourColumnFamily n Amb
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
-  {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeInventory (𝓘(ℝ,(CriticalEmbedding.E n))) M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
-  (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+  {lo hi : ℝ} {f : M → (ReferenceAmbient n)} (seed : UnitReferenceSeed (E := (CriticalEmbedding.E n)) f)
+  (g : ContMDiffRiemannianMetric (𝓘(ℝ,(CriticalEmbedding.E n))) ∞ (CriticalEmbedding.E n) (TangentSpace (𝓘(ℝ,(CriticalEmbedding.E n))) : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
-open Installation.FiniteInstallationFamily
-open Endpoint CriticalEmbedding.SignedPencils.P04
+open Installation.FiniteInstallationFamily Endpoint CriticalEmbedding.SignedPencils.P04
+
 
 local notation "Pulse" => Icc (0 : ℝ) 1
 local notation "Raw" => (Fin (4*n) → FourEnergy →L[ℝ] Amb)
 local notation "lo₄" => materialPulseLower 4
 local notation "hi₄" => materialPulseUpper 4
 
-variable (σ : RetainedSite n (D.beforePulse+1) → M → ℝ)
-  (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb)
+variable (σ : RetainedSite n («D».beforePulse+1) → M → ℝ)
+  (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → (ReferenceAmbient n))
   (fields : ReferencePulseFields (f := f) weight weak)
 
 open Convergence Convergence.Smoothing Installation.NativeAccelerationJets Installation.DonorGramJets
@@ -74,15 +79,15 @@ open Installation.TerminalMetricBudget.InstalledPacket
 
 private local instance normalComplete (x : M) : CompleteSpace (Nrm x) := FiniteDimensional.complete ℝ _
 
-local notation "Ax" => Fin (D.beforePulse+1)
+local notation "Ax" => Fin («D».beforePulse+1)
 local notation "Radius" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
-local notation "ord₄" => (materialPulseInterval 4).2.1.le
+local notation "ord₄" => le_of_lt (And.left (And.right (materialPulseInterval 4)))
 local notation "zeroTime" => (fun _ : M => (⟨0,by simp⟩ : Pulse))
 
-variable (B : M×ℝ → Arr)
-  (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord₄ Radius B) (q : Raw)
-local notation "Table" t => electedFourierTable D raw z m ρ sf θ d ds ε δ C code seed ord₄ Radius B spray q t
-local notation "Debit" o p t s => electedInnerDebit D raw z m ρ sf θ d ds ε δ C code σ weight weak fields
+variable (B : M×ℝ → (FourColumnFamily n (ReferenceAmbient n)))
+  (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) (le_of_lt (And.left (And.right (materialPulseInterval 4)))) ((fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))) B) (q : ((Fin (4*n) → FourEnergy →L[ℝ] (ReferenceAmbient n))))
+local notation "Table" t:arg => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord₄ Radius B spray q t
+local notation "Debit" o:arg p:arg t:arg s:arg => electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C code σ weight weak fields
   (fun _ _ => 1) o p t s
 local notation "anchor" => Table zeroTime
 local notation "reference" => Debit (fun _ => 1) 1 1 1
@@ -90,11 +95,11 @@ local notation "reference" => Debit (fun _ => 1) 1 1 1
 
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 local notation "Group" => DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))
-local notation "Site" => RetainedSite n (D.beforePulse+1)
-local notation "Split" => (∀ x : M,WithLp 2 (CriticalEmbedding.E (D.beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target)
+local notation "Site" => RetainedSite n («D».beforePulse+1)
+
 local notation "Point" => Icc (materialPulseLower 4) (materialPulseUpper 4)
-local notation "Ev" => MainPacket.Event (physicalTerminalLabels reference) (criticalDim n)
-local notation "Scheme" => nativeFundedScheme (N := criticalDim n) D reference z m ε
+local notation "Ev" => MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label reference) (criticalDim n)
+local notation "Scheme" => nativeFundedScheme (N := criticalDim n) «D» reference z m ε
 
 private local instance (j : ℕ) : Fintype (RetainedPlanePoint j) := Fintype.ofFinite _
 private local instance (j : ℕ) (pj : 0<j) : Fintype (RetainedFlag (RetainedPlanePoint j) (oldRetainedLines j pj)) :=
@@ -121,14 +126,14 @@ private theorem compact_finite_values {I X : Type*} [Fintype I] [TopologicalSpac
   obtain ⟨k,hk,all⟩ := uniform_finite_values cap
   exact ⟨k,hk,fun i x => (hcap i x).trans ((le_abs_self _).trans (all i))⟩
 
-variable {D raw z m ρ sf θ d ds ε δ C code seed σ weight weak fields B spray q}
+variable {«D» raw z m ρ sf θ d ds ε δ C code seed σ weight weak fields B spray q}
 
 private theorem pulse_site_bound
     (marked : ∀ j,tsupport (d j)⊆interior {x | σ j x=1}) (strength : ℝ) (pulse : M → Point)
-    (site : Site) (x : M) (cut : ℝ) (bound : |d site x|≤cut) :
-    |d site x*paidHistoryStrength D σ strength (fun y => (pulse y).val) (retainedTerminalTarget D site) x|
-      ≤cut*(max 1 (materialPulseUpper 4)) := by
-  rw [cutoff_times_paid_strength D d σ marked,abs_mul]
+    (site : Site) (x : M) (cut : ℝ) (bound : |d site x|≤ cut) :
+    |d site x*paidHistoryStrength «D» σ strength (fun y => (pulse y).val) (retainedTerminalTarget «D» site) x|
+      ≤ cut*(max 1 (materialPulseUpper 4)) := by
+  rw [cutoff_times_paid_strength «D» d σ marked,abs_mul]
   have pos : 0≤(pulse x).val := (materialPulseInterval 4).1.le.trans (pulse x).property.1
   have rbound : |(pulse x).val|≤max 1 (materialPulseUpper 4) := by
     rw [abs_of_nonneg pos]
@@ -144,17 +149,17 @@ all heights, splits, ratios and chart maps are still free. -/
 theorem elected_initial_event_bound
     (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (marked : ∀ j,tsupport (d j)⊆interior {x | σ j x=1}) :
-    ∃ cap>0,∀ (o : Fin D.beforePulse → ℝ) (up rt strength : ℝ) (t : M → Pulse) (pulse : M → Point)
-      (pull : Model → M) (L : Split),
+    ∃ cap>0,∀ (o : Fin «D».beforePulse → ℝ) (up rt strength : ℝ) (t : M → Pulse) (pulse : M → Point)
+      (pull : Model → M) (L : ∀ x : M, WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target),
       let T := terminalFourierChartData (Table t) pull
       let H := terminalDebitChartData (Debit o up rt strength) pull
-      let axes := fun a y => terminalNamedAxis (L (pull y)) a
-      let size := fun a y => paidHistoryStrength D σ strength (fun x => (pulse x).val) a (pull y)
-      let packet₀ := carriedMainPacket T H (fun y => L (pull y)) id
-      ∀ (e : Ev) y,|packet₀.amplitude (receivingScale H axes size) e y|≤cap := by
+      let axes := fun a y => fundedTerminalNamedAxis (L (pull y)) a
+      let size := fun a y => paidHistoryStrength «D» σ strength (fun x => (pulse x).val) a (pull y)
+      let packet₀ := fundedCarriedMainPacket T H (fun y => L (pull y)) id
+      ∀ (e : Ev) y,|packet₀.amplitude (receivingScale H axes size) e y|≤ cap := by
   classical
-  obtain ⟨mask,hmask,maskBound⟩ := compact_finite_values (installedOptionalMask D sf ds)
-    (fun i => (installedOptionalMask_smooth D sf ds hsf hds i).continuous)
+  obtain ⟨mask,hmask,maskBound⟩ := compact_finite_values (installedOptionalMask «D» sf ds)
+    (fun i => (installedOptionalMask_smooth «D» sf ds hsf hds i).continuous)
   obtain ⟨cut,hcut,cutBound⟩ := compact_finite_values d (fun j => (hd j).continuous)
   obtain ⟨slot,hslot,slotBound⟩ := uniform_finite_values
     (fun v : Ax × PublicMode n => (reference).masterAmplitude*(reference).code v.1 v.2)
@@ -170,10 +175,10 @@ theorem elected_initial_event_bound
   let x := pull y
   let ref := fun z : Model => (Nrm (pull z)).subtypeₗᵢ
   have weak (i : ↥H.residual) (h : Fin 2) (tag : Bool) :
-      ‖weakInvoiceAtom T H ref i h tag y‖≤atom := by
+      ‖fundedWeakInvoiceAtom T H ref i h tag y‖≤atom := by
     have energy : (1/2:ℝ)*∑ j : Fin 2,(‖T.cosAccel i y j‖^2+‖T.sinAccel i y j‖^2)/
         (TerminalFourierData.harmonicOrder j:ℝ)^2=1 := by
-      have eqn := electedSliceColumn_energy D raw z m ρ sf θ d ds ε δ C code ord₄ Radius B spray q t i.val x
+      have eqn := electedSliceColumn_energy «D» raw z m ρ sf θ d ds ε δ C code ord₄ Radius B spray q t i.val x
       change (1/2:ℝ)*∑ j : Fin 2,(‖T.cosAccel i y j‖^2+‖T.sinAccel i y j‖^2)/
         (TerminalFourierData.harmonicOrder j:ℝ)^2=(1:ℝ)^2 at eqn
       simpa only [one_pow] using eqn
@@ -186,9 +191,9 @@ theorem elected_initial_event_bound
   have receiver (i : MasterEntry H) :
       |(-2*H.masterAmplitude*H.code i.1 i.2.2.1)*(H.cutoff i.2.1 y*size i.1 y)|≤recv := by
     have source : upperSiteLabel i.2.1.val=i.1.val := (Finset.mem_filter.mp i.2.1.property).2
-    have owner : retainedTerminalTarget D i.2.1.val=i.1.val := source
-    have actual : |H.cutoff i.2.1 y*size i.1 y|≤cut*radius := by
-      change |d i.2.1.val x*paidHistoryStrength D σ strength (fun a => (pulse a).val) i.1.val x|≤_
+    have owner : retainedTerminalTarget «D» i.2.1.val=i.1.val := source
+    have actual : |H.cutoff i.2.1 y*size i.1 y|≤ cut*radius := by
+      change |d i.2.1.val x*paidHistoryStrength «D» σ strength (fun a => (pulse a).val) i.1.val x|≤_
       rw [← owner]
       exact pulse_site_bound marked strength pulse _ _ cut (cutBound _ _)
     have scalar : |-(2:ℝ)*H.masterAmplitude*H.code i.1 i.2.2.1|≤2*slot := by
@@ -202,21 +207,23 @@ theorem elected_initial_event_bound
     weak master receiver e
   exact bound.trans (by linarith)
 
-variable (core : Site → Set M) (copies : ClosedCopyPrograms D.name core d ds)
-local notation "pieces" => originalPaidCopyWeight core copies
-local notation "Share" => nativeFundedPartition (N := criticalDim n) D reference pieces
+variable (core : Site → Set M) (copies : ClosedCopyPrograms «D».name core d ds)
+private abbrev electedCopyShare (g : Group) (c : Fin 2) (x : M) : ℝ :=
+  ((ClosedCopyPrograms.partitions (I := IM) «D».name core d ds copies).choose g c) x
+local notation "pieces" => electedCopyShare core copies
+local notation "Share" => nativeFundedPartition (N := criticalDim n) «D» reference pieces
 local notation "Occ" => (Σ o : Ev,Σ c : Fin 2,Fin ((Scheme) o c).count)
 
-local notation "CostBound" cap =>
-  (∀ (o : Fin D.beforePulse → ℝ) (up rt strength : ℝ) (t : M → Pulse) (pulse : M → Point)
-    (pull : Model → M) (L : Split),
+local notation "CostBound" cap:arg =>
+  (∀ (o : Fin «D».beforePulse → ℝ) (up rt strength : ℝ) (t : M → Pulse) (pulse : M → Point)
+    (pull : Model → M) (L : ∀ x : M, WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target),
     let T := terminalFourierChartData (Table t) pull
     let H := terminalDebitChartData (Debit o up rt strength) pull
-    let plan := nativeInvoicePlan (N := criticalDim n) D z m raw pull ε pieces H
-    let axes := fun a y => terminalNamedAxis (L (pull y)) a
-    let size := fun a y => paidHistoryStrength D σ strength (fun x => (pulse x).val) a (pull y)
-    let packet₀ := carriedMainPacket T H (fun y => L (pull y)) id
-    ∀ (j : plan.Entry) y,|plan.slowCharge (packet₀.amplitude (receivingScale H axes size)) j y|≤cap)
+    let plan := nativeInvoicePlan (N := criticalDim n) «D» z m raw pull ε pieces H
+    let axes := fun a y => fundedTerminalNamedAxis (L (pull y)) a
+    let size := fun a y => paidHistoryStrength «D» σ strength (fun x => (pulse x).val) a (pull y)
+    let packet₀ := fundedCarriedMainPacket T H (fun y => L (pull y)) id
+    ∀ (j : plan.Entry) y,|plan.slowCharge (packet₀.amplitude (receivingScale H axes size)) j y|≤ cap)
 
 /-- Bound every actual individual copy and payer. Its funding coefficient
 comes from the fixed integer and measuring parameter, and its share from
@@ -231,17 +238,17 @@ theorem elected_initial_copy_charge
     (weight := weight) (weak := weak) (fields := fields) hsf hds hd marked
   let share := fun (j : Ev × Fin 2) (x : M) => (Share) j.1 j.2 x
   have reg (j : Ev × Fin 2) : Continuous (share j) := by
-    let program := ClosedCopyPrograms.partitions (I := IM) D.name core d ds copies
-    exact (native_funded_partition_smooth (N := criticalDim n) D reference _ program.choose j.1 j.2).continuous
+    let program := ClosedCopyPrograms.partitions (I := IM) «D».name core d ds copies
+    exact (native_funded_partition_smooth (N := criticalDim n) «D» reference _ program.choose j.1 j.2).continuous
   obtain ⟨P,hP,partition⟩ := compact_finite_values share reg
   let weightOf := fun j : Occ => ((Scheme) j.1 j.2.1).weight j.2.2
   obtain ⟨F,hF,fee⟩ := uniform_finite_values weightOf
   refine ⟨(P*A)*F,mul_pos (mul_pos hP hA) hF,?_⟩
   intro o up rt strength t pulse pull L T H plan axes size packet₀ j y
-  have agree := native_invoice_global_entries (N := criticalDim n) D (Debit o up rt strength) z m raw ε pieces pull
+  have agree := native_invoice_global_entries (N := criticalDim n) «D» (Debit o up rt strength) z m raw ε pieces pull
   have scheme (v : Ev) (k : Fin 2) : plan.scheme v k=(Scheme) v k :=
     congrFun (congrFun agree.1 v) k
-  have key (Z : Funding (Fin D.beforePulse)) (same : Z=(Scheme) j.1 j.2.1) :
+  have key (Z : Funding (Fin «D».beforePulse)) (same : Z=(Scheme) j.1 j.2.1) :
       ∀ i : Fin Z.count,|Z.weight i|≤F := by
     subst Z
     intro i
@@ -258,9 +265,9 @@ theorem elected_initial_copy_charge
   rw [abs_mul,abs_mul]
   exact mul_le_mul (mul_le_mul one two (abs_nonneg _) hP.le) three (abs_nonneg _) (mul_nonneg hP.le hA.le)
 
-variable {ι : Type*} [Fintype ι] (atlas : BufferedScalarAtlas ι n M)
-local notation "AtReceipt" a J U initial hist lead tail held =>
-  ElectedTerminalReceiptAt (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ)
+variable {«ι» : Type*} [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M)
+local notation "AtReceipt" a:arg J:arg U:arg initial:arg hist:arg lead:arg tail:arg held:arg =>
+  ElectedTerminalReceiptAt («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ)
     (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code) (seed := seed) (σ := σ)
     (weight := weight) (weak := weak) (fields := fields) (B := B) (spray := spray) (q := q)
     (atlas := atlas) a J U initial hist lead tail held
@@ -273,9 +280,9 @@ theorem elected_funded_atlas_receipt
     (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (marked : ∀ j,tsupport (d j)⊆interior {x | σ j x=1})
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
-    (J : ℕ) (U : ι → Set Model) (opened : ∀ a,IsOpen (U a)) (inside : ∀ a,tsupport (atlas.cutoff a)⊆U a)
+    (J : ℕ) (U : «ι» → Set Model) (opened : ∀ a,IsOpen (U a)) (inside : ∀ a,tsupport (atlas.cutoff a)⊆U a)
     (chart : ∀ a,U a⊆(atlas.chart a).target) :
-    ∃ bound>0,CostBound bound ∧ ∃ K₀>0,∀ held≥(1:ℝ),∀ hist : ι → HistoryPrices,∃ KC>0,
+    ∃ bound>0,CostBound bound ∧ ∃ K₀>0,∀ held≥(1:ℝ),∀ hist : «ι» → HistoryPrices,∃ KC>0,
       ∀ a,AtReceipt a J (U a) (fun _ => bound) (hist a) K₀ KC held := by
   obtain ⟨bound,positive,all⟩ := elected_initial_copy_charge
     (B := B) (spray := spray) (q := q) (seed := seed) (weight := weight) (weak := weak) (fields := fields)

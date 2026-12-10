@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativePrefixChartReadings
-import CriticalEmbedding.Endpoint.NativeInstallationEntry
+import CriticalEmbedding.Installation.FiniteStageMetricBudget
+import CriticalEmbedding.Installation.FiniteInstallationFamily
 
 /-! The finite-family estimates select the ordinary and pulse ratios
 before the responding map. On the actual buffered atlas they return
@@ -13,8 +14,65 @@ open scoped Classical BigOperators ContDiff Topology
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Installation Installation.NativeAccelerationJets Installation.PolarGap
-  Installation.FiniteInstallationFamily Installation.FiniteStageMetricBudget Endpoint
+  Installation.FiniteInstallationFamily Installation.FiniteStageMetricBudget
   Convergence Convergence.Smoothing
+
+section FundedPrefix
+open Installation.PulseStageMetricBudget
+local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
+variable {n m k : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M]
+  [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M]
+
+/-- Ordinary and pulse purchases in the same chart as the realized map. -/
+def fundedPrefixDebits (recipe : Recipe M m k) (bank : InitialColumns M (criticalDim n) m k)
+    (raw : M → Eu (criticalDim n)) (r : Fin m → FiniteInstallationFamily.Scale) (σ : Fin m → ℝ) (μp : ℝ)
+    (e : OpenPartialHomeomorph M (Eu n)) (z : Eu n) : Eu n →L[ℝ] Eu n →L[ℝ] ℝ :=
+  let chart := recipe.inChart e
+  let old := ordinaryPrefix (n:=n) recipe bank raw r σ m
+  (∑ i, (σ i)^2 • ordinaryDebit (chart.amplitude i) (chart.phase i) z) +
+    μp^2 • PulseStageMetricBudget.debit (fun p : Eu n × ℝ => pulseK recipe bank old (e.symm p.1,p.2))
+      chart.pulseAmplitude chart.pulsePhase z
+
+/-- Signed error of the entire ordinary and pulse prefix, before dividing
+by the terminal slope. This expression is the Family preterminal budget. -/
+def fundedPrefixGramError (recipe : Recipe M m k) (bank : InitialColumns M (criticalDim n) m k)
+    (raw : M → Eu (criticalDim n)) (r : Fin m → FiniteInstallationFamily.Scale) (σ : Fin m → ℝ) (s : FiniteInstallationFamily.Scale) (μp : ℝ)
+    (e : OpenPartialHomeomorph M (Eu n)) (z : Eu n) : Eu n →L[ℝ] Eu n →L[ℝ] ℝ :=
+  let pre := historyMap (n:=n) recipe bank raw r σ s μp (m+1)
+  nativeChartGramForm (fderiv ℝ (pre ∘ (e.symm : Eu n → M)) z) -
+    nativeChartGramForm (fderiv ℝ (raw ∘ (e.symm : Eu n → M)) z) -
+    fundedPrefixDebits recipe bank raw r σ μp e z
+
+private theorem funded_prefix_gram_price (recipe : Recipe M m k) (bank : InitialColumns M (criticalDim n) m k)
+    (raw : M → Eu (criticalDim n)) (r : Fin m → FiniteInstallationFamily.Scale) (σ : Fin m → ℝ) (s : FiniteInstallationFamily.Scale) (μp : ℝ)
+    (e : OpenPartialHomeomorph M (Eu n)) (O : Set (Eu n)) (J : ℕ) (η μ : ℝ) :
+    let d := recipe.inChart e
+    let old := ordinaryPrefix (n:=n) recipe bank raw r σ m
+    let pre := historyMap (n:=n) recipe bank raw r σ s μp (m+1)
+    JetBudget J s O O (fun z => nativeChartGramForm (fderiv ℝ (pre ∘ (e.symm : Eu n → M)) z) -
+      nativeChartGramForm (fderiv ℝ (raw ∘ (e.symm : Eu n → M)) z) -
+      (∑ i, (σ i)^2 • ordinaryDebit (d.amplitude i) (d.phase i) z) -
+      μp^2 • PulseStageMetricBudget.debit (fun q : Eu n × ℝ => pulseK recipe bank old (e.symm q.1,q.2))
+        d.pulseAmplitude d.pulsePhase z) (η*μ^2) →
+      JetBudget J s O O (fundedPrefixGramError recipe bank raw r σ s μp e) (η*μ^2) := by
+  intro d old pre paid
+  have same : fundedPrefixGramError recipe bank raw r σ s μp e = (fun z => nativeChartGramForm (fderiv ℝ (pre ∘ (e.symm : Eu n → M)) z) -
+      nativeChartGramForm (fderiv ℝ (raw ∘ (e.symm : Eu n → M)) z) -
+      (∑ i, (σ i)^2 • ordinaryDebit (d.amplitude i) (d.phase i) z) -
+      μp^2 • PulseStageMetricBudget.debit (fun q : Eu n × ℝ => pulseK recipe bank old (e.symm q.1,q.2))
+        d.pulseAmplitude d.pulsePhase z) := by
+    funext z
+    apply ContinuousLinearMap.ext
+    intro v
+    apply ContinuousLinearMap.ext
+    intro w
+    simp only [fundedPrefixGramError, fundedPrefixDebits, ContinuousLinearMap.sub_apply,
+      ContinuousLinearMap.add_apply]
+    exact sub_add_eq_sub_sub _ _ _
+  rw [same]
+  exact paid
+
+end FundedPrefix
 
 variable {n m k : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
@@ -49,7 +107,7 @@ structure NativePrefixPayment : Prop where
   doors : ∀ j≤m,ProjectionDoor (n := n) (sequence₀ j).F (sequence₀ (j+1)).F
   carries : ∀ j,Carries (n := n) F (sequence₀ j)
   prefix_gram : ∀ i,JetBudget J pulse (U.patch i) (U.patch i)
-    (nativePrefixGramError data bank F width slopes pulse pSlope (atlas.chart i)) (target*tSlope^2)
+    (fundedPrefixGramError data bank F width slopes pulse pSlope (atlas.chart i)) (target*tSlope^2)
   chart_readings : ∃ upper : ℝ,∃ lower>(0:ℝ),∃ C>(0:ℝ),∃ cap : ℝ,∀ i,
     cap≤τ^2*target/((m:ℝ)+2) ∧ PrefixChartReadings data bank F (atlas.chart i) (U.patch i)
       J width pulse slopes pSlope (A/(base:ℝ)) upper lower C cap
@@ -173,9 +231,9 @@ theorem elect_native_preterminal_early_height
       · simpa only [realize,if_neg (Nat.not_succ_le_self m)] using shape
       · simpa only [realize,if_neg (Nat.not_succ_le_self m)] using first
       · simpa only [realize,if_neg (Nat.not_succ_le_self m)] using regular
-      · intro y hy
+      · intro localData localBank previous following y hy
         simpa only [realize,if_neg (Nat.not_succ_le_self m)] using (gap y hy).1
-      · intro y hy
+      · intro localData localBank previous following y hy
         simpa only [realize,if_neg (Nat.not_succ_le_self m)] using (gap y hy).2
       · simpa only [realize,if_neg (Nat.not_succ_le_self m)] using inventory
     exact ⟨small,by simpa only [ordinary,pulseSlope] using chartRead⟩
@@ -198,11 +256,13 @@ theorem elect_native_preterminal_early_height
       exact after.map_eq)
   refine ⟨r,p,e,⟨hr,hp,htm,divides,(fun i => (steps i).2),pulseStepBound,down,down.trans pb,?_,?_,?_,?_,upper,lower,hl,C,hC,cap,allCharts⟩,
     ⟨?_,cap,allCharts⟩,?_⟩
-  · simpa only [←ordinary,←pulseSlope] using smooth
+  · intro j
+    rw [←ordinary,←pulseSlope]
+    exact smooth j
   · simpa only [←ordinary,←pulseSlope] using doors
   · simpa only [←ordinary,←pulseSlope] using carried
   · intro i
-    have price := native_prefix_gram_price data bank F r (fun i => L*(r i:ℝ)) p (L*(p:ℝ))
+    have price := funded_prefix_gram_price data bank F r (fun i => L*(r i:ℝ)) p (L*(p:ℝ))
       (atlas.chart i) (U.patch i) J target (L*(e:ℝ)) (paid i).2.2
     simpa only [ordinary,pulseSlope,termSlope] using price
   · exact fun i => (paid i).1.2.2.1

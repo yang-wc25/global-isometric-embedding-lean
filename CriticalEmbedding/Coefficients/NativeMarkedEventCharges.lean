@@ -1,5 +1,4 @@
 import CriticalEmbedding.Coefficients.NativeInvoiceEventBounds
-import CriticalEmbedding.Endpoint.NativePacketPrices
 
 /-! Weighted derivative estimates for the signed events of a carried
 terminal packet. Only its actual marked reference slots, master scalars
@@ -9,10 +8,159 @@ factor of the tangent covector is independent of the accelerations. -/
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
-open Function Set Manifold GlobalEmbedding.Paper Endpoint
+open Function Set Manifold GlobalEmbedding.Paper CriticalEmbedding.NewBatch09
 open Installation Installation.NativeAccelerationJets Installation.TerminalMetricBudget
   Installation.TerminalMetricBudget.InstalledPacket
 open scoped Classical BigOperators ContDiff InnerProductSpace
+
+section CharacteristicPairs
+local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
+variable {n N m : ℕ} {Reg Ord Res Ax Mode Site : Type*} [Fintype Reg]
+  {W : Eu n → Type*} [∀ x,NormedAddCommGroup (W x)] [∀ x,InnerProductSpace ℝ (W x)]
+  [∀ x,CompleteSpace (W x)]
+  {Y : Type*} [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+
+private def chargedSignedGram (cc ss cs sc : ℝ) (ch : Fin 4) : ℝ :=
+  ![(cc+ss)/2,(cc-ss)/2,(sc-cs)/2,(sc+cs)/2] ch
+
+private theorem fundedWeakInvoiceAtom_inner {Z : Type*} [NormedAddCommGroup Z] [InnerProductSpace ℝ Z]
+    (T : TerminalFourierData Reg Res Mode (Eu n) W) (data : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n))
+    (place : ∀ x, W x →ₗᵢ[ℝ] Y) (other : ∀ x, W x →ₗᵢ[ℝ] Z)
+    (i j : ↥data.residual) (h k : Fin 2) (left right : Bool) (x : Eu n) :
+    inner ℝ (fundedWeakInvoiceAtom T data place i h left x) (fundedWeakInvoiceAtom T data place j k right x) =
+      inner ℝ (fundedWeakInvoiceAtom T data other i h left x) (fundedWeakInvoiceAtom T data other j k right x) := by
+  cases left <;> cases right <;> simp only [fundedWeakInvoiceAtom,Bool.false_eq_true,if_false,if_true,
+    real_inner_smul_left,real_inner_smul_right,LinearIsometry.inner_map_map]
+
+private theorem charged_residual_pair_signed_gram
+    (T : TerminalFourierData Reg Res Mode (Eu n) W) (data : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n))
+    (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N) (receive : Ax → Fin (m+1))
+    (ref : ∀ x, W x →ₗᵢ[ℝ] Y) (i j : ↥data.residual) (h k : Fin 2) (ch : Fin 4) (x : Eu n) :
+    let weak := fundedWeakInvoiceAtom T data ref
+    (fundedCarriedMainPacket T data L receive).quadCoeff (((.inl i,h),(.inl j,k)),ch) x =
+      chargedSignedGram (inner ℝ (weak i h false x) (weak j k false x))
+        (inner ℝ (weak i h true x) (weak j k true x)) (inner ℝ (weak i h false x) (weak j k true x))
+        (inner ℝ (weak i h true x) (weak j k false x)) ch := by
+  intro weak
+  let p := fundedCarriedMainPacket T data L receive
+  let Q := fun y => fundedTerminalWeakReader (L y)
+  obtain ⟨ci,si⟩ := funded_actual_weak_invoice_atoms T data L receive i h x
+  obtain ⟨cj,sj⟩ := funded_actual_weak_invoice_atoms T data L receive j k x
+  change chargedSignedGram (inner ℝ (p.atomCos (.inl i,h) x) (p.atomCos (.inl j,k) x))
+    (inner ℝ (p.atomSin (.inl i,h) x) (p.atomSin (.inl j,k) x))
+    (inner ℝ (p.atomCos (.inl i,h) x) (p.atomSin (.inl j,k) x))
+    (inner ℝ (p.atomSin (.inl i,h) x) (p.atomCos (.inl j,k) x)) ch=_
+  rw [ci,si,cj,sj]
+  simp only [weak, Q, fundedWeakInvoiceAtom_inner T data (fun y => fundedTerminalWeakReader (L y)) ref]
+
+private def chargedMasterScalar (data : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n))
+    (i : MasterEntry data) (h : Fin 2) (x : Eu n) : ℝ :=
+  if h=0 then data.cutoff i.2.1 x * (-(data.masterAmplitude*data.code i.1 i.2.2.1)) else 0
+
+private theorem charged_master_columns
+    (T : TerminalFourierData Reg Res Mode (Eu n) W) (data : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n))
+    (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N) (receive : Ax → Fin (m+1))
+    (a : MasterEntry data) (h : Fin 2) (x : Eu n) :
+    let p := fundedCarriedMainPacket T data L receive
+    let U := fundedTerminalNamedAxis (L x) (receive a.1)
+    let c := data.cutoff a.2.1 x * (-(data.masterAmplitude * data.code a.1 a.2.2.1))
+    p.atomCos (.inr a,h) x=0 ∧ p.atomSin (.inr a,h) x = (if h=0 then c • U else 0) := by
+  intro p U c
+  let op := p.transport (.inr a) x
+  have fixes : op U = U := by
+    change inner ℝ U U • U = _
+    rw [real_inner_self_eq_norm_sq,show ‖U‖=1 from fundedTerminalNamedAxis_norm _ _,one_pow,one_smul]
+  constructor
+  · change data.cutoff a.2.1 x • op (-(TerminalFourierData.harmonicOrder h : ℝ)⁻¹ • (0:Eu N)) = 0
+    rw [smul_zero,map_zero,smul_zero]
+  · change data.cutoff a.2.1 x • op ((TerminalFourierData.harmonicOrder h : ℝ)⁻¹ •
+      (if h=0 then -(data.masterAmplitude * data.code a.1 a.2.2.1) • U else (0 : Eu N))) = _
+    by_cases hz : h=0
+    · subst h
+      rw [if_pos rfl,map_smul,map_smul,fixes,if_pos rfl]
+      norm_num [TerminalFourierData.harmonicOrder,c,smul_smul]
+    · simp [hz]
+
+private theorem charged_master_pair_signed_gram (T : TerminalFourierData Reg Res Mode (Eu n) W)
+    (data : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n))
+    (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N) (receive : Ax → Fin (m+1))
+    (i j : MasterEntry data) (h k : Fin 2) (ch : Fin 4) (x : Eu n) :
+    (fundedCarriedMainPacket T data L receive).quadCoeff (((.inr i,h),(.inr j,k)),ch) x =
+      chargedSignedGram 0 (if receive i.1=receive j.1 then chargedMasterScalar data i h x *
+        chargedMasterScalar data j k x else 0) 0 0 ch := by
+  classical
+  let p := fundedCarriedMainPacket T data L receive
+  let U (i : MasterEntry data) := fundedTerminalNamedAxis (L x) (receive i.1)
+  have cols (a : MasterEntry data) (t : Fin 2) :
+      p.atomCos (.inr a,t) x=0 ∧ p.atomSin (.inr a,t) x=chargedMasterScalar data a t x • U a := by
+    have read := charged_master_columns T data L receive a t x
+    refine ⟨read.1,?_⟩
+    by_cases ht : t=0 <;> simpa [U,chargedMasterScalar,ht] using read.2
+  obtain ⟨ci,si⟩ := cols i h
+  obtain ⟨cj,sj⟩ := cols j k
+  change chargedSignedGram (inner ℝ (p.atomCos (.inr i,h) x) (p.atomCos (.inr j,k) x))
+    (inner ℝ (p.atomSin (.inr i,h) x) (p.atomSin (.inr j,k) x))
+    (inner ℝ (p.atomCos (.inr i,h) x) (p.atomSin (.inr j,k) x))
+    (inner ℝ (p.atomSin (.inr i,h) x) (p.atomCos (.inr j,k) x)) ch=_
+  by_cases same : receive i.1=receive j.1 <;>
+    simp only [ci,si,cj,sj,inner_zero_left,inner_zero_right,real_inner_smul_left,real_inner_smul_right,U,
+      fundedTerminalNamedAxis_inner,same,if_true,if_false,mul_one,mul_zero]
+  rw [mul_comm (chargedMasterScalar data j k x) (chargedMasterScalar data i h x)]
+
+private theorem charged_weight_zero {Lab : Type*} [Fintype Lab] {d : ℕ} (p : MainPacket Reg Lab n d N) (i j : MainPacket.Atom Lab)
+    (ch : Fin 4) (x : Eu n)
+    (cc : inner ℝ (p.atomCos i x) (p.atomCos j x) = 0)
+    (ss : inner ℝ (p.atomSin i x) (p.atomSin j x) = 0)
+    (cs : inner ℝ (p.atomCos i x) (p.atomSin j x) = 0)
+    (sc : inner ℝ (p.atomSin i x) (p.atomCos j x) = 0) :
+    p.quadCoeff ((i,j),ch) x = 0 := by
+  change ![(inner ℝ (p.atomCos i x) (p.atomCos j x)+inner ℝ (p.atomSin i x) (p.atomSin j x))/2,
+    (inner ℝ (p.atomCos i x) (p.atomCos j x)-inner ℝ (p.atomSin i x) (p.atomSin j x))/2,
+    (inner ℝ (p.atomSin i x) (p.atomCos j x)-inner ℝ (p.atomCos i x) (p.atomSin j x))/2,
+    (inner ℝ (p.atomSin i x) (p.atomCos j x)+inner ℝ (p.atomCos i x) (p.atomSin j x))/2] ch = 0
+  rw [cc,ss,cs,sc]
+  fin_cases ch <;> norm_num
+
+/-- Crossed transported weak and master velocities have zero signed
+invoice, for both orders, at every point and for arbitrary weak
+accelerations. This uses the actual two orthogonal summands of L. -/
+private theorem charged_mixed_pair_zero
+    (T : TerminalFourierData Reg Res Mode (Eu n) W) (data : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n))
+    (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N) (receive : Ax → Fin (m+1))
+    (r : ↥data.residual) (a : MasterEntry data) (h k : Fin 2) (ch : Fin 4) (x : Eu n) :
+    let p := fundedCarriedMainPacket T data L receive
+    p.quadCoeff (((.inl r,h),(.inr a,k)),ch) x = 0 ∧
+    p.quadCoeff (((.inr a,k),(.inl r,h)),ch) x = 0 := by
+  intro p
+  let U := fundedTerminalNamedAxis (L x) (receive a.1)
+  let Q := fundedTerminalWeakReader (L x)
+  have weak (v : Eu N) : inner ℝ (p.transport (.inl r) x v) U = 0 := by
+    change inner ℝ (Q (Q.toContinuousLinearMap.adjoint v)) U=0
+    exact funded_terminal_weak_named (L x) _ _
+  have c : inner ℝ (p.atomCos (.inl r,h) x) U = 0 := by
+    change inner ℝ (_ • p.transport (.inl r) x _) U = 0
+    rw [real_inner_smul_left,weak,mul_zero]
+  have s : inner ℝ (p.atomSin (.inl r,h) x) U = 0 := by
+    change inner ℝ (_ • p.transport (.inl r) x _) U = 0
+    rw [real_inner_smul_left,weak,mul_zero]
+  have cols := charged_master_columns T data L receive a k x
+  have ac : p.atomCos (.inr a,k) x=0 := cols.1
+  have axisEq := cols.2
+  have wc : inner ℝ (p.atomCos (.inl r,h) x) (p.atomSin (.inr a,k) x)=0 := by
+    rw [axisEq]
+    split_ifs <;> simp [real_inner_smul_right,show inner ℝ (p.atomCos (.inl r,h) x) (fundedTerminalNamedAxis (L x) (receive a.1))=0 from c]
+  have ws : inner ℝ (p.atomSin (.inl r,h) x) (p.atomSin (.inr a,k) x)=0 := by
+    rw [axisEq]
+    split_ifs <;> simp [real_inner_smul_right,show inner ℝ (p.atomSin (.inl r,h) x) (fundedTerminalNamedAxis (L x) (receive a.1))=0 from s]
+  constructor
+  · apply charged_weight_zero <;> simp [ac,wc,ws]
+  · apply charged_weight_zero
+    · simp [ac]
+    · exact (real_inner_comm _ _).trans ws
+    · simp [ac]
+    · exact (real_inner_comm _ _).trans wc
+
+end CharacteristicPairs
 
 variable {n N m J : ℕ} {Reg Ord Res Mode Site Donor Copy : Type*}
   [Fintype Reg] [Fintype Donor] [Fintype Copy]
@@ -78,7 +226,7 @@ theorem funded_reference_pair_channels (opened : IsOpen U) (seen : K⊆U)
 private theorem signed_gram_price (opened : IsOpen U) (seen : K⊆U) {a b c d : X → ℝ} {R : ℝ}
     (ha : JetBudget J r U K a R) (hb : JetBudget J r U K b R)
     (hc : JetBudget J r U K c R) (hd : JetBudget J r U K d R) (tag : Fin 4) :
-    JetBudget J r U K (fun x => signedInvoiceGram (a x) (b x) (c x) (d x) tag) R :=
+    JetBudget J r U K (fun x => chargedSignedGram (a x) (b x) (c x) (d x) tag) R :=
   funded_pair_channels opened seen ha hb hc hd tag
 
 /-- A price for the complete material jet of the signed event.
@@ -90,12 +238,12 @@ theorem carried_invoice_event_jets
     (L : ∀ x,WithLp 2 (EuclideanSpace ℝ (Fin (m+1)) × W x) →ₗᵢ[ℝ] Out)
     (ref : ∀ x,W x →ₗᵢ[ℝ] Y) (size : Fin (m+1) → X → ℝ) (o : IsOpen U) (seen : K⊆U)
     (P V : ℝ) (hP : 0≤P) (hV : 0≤V)
-    (weak : ∀ i h tag, JetBudget J r U K (weakInvoiceAtom T H ref i h tag) P)
-    (scalar : ∀ i h,JetBudget J r U K (masterInvoiceScalar H i h) P)
+    (weak : ∀ i h tag, JetBudget J r U K (fundedWeakInvoiceAtom T H ref i h tag) P)
+    (scalar : ∀ i h,JetBudget J r U K (chargedMasterScalar H i h) P)
     (recv : ∀ i : MasterEntry H,JetBudget J r U K
       (fun x => (-2*H.masterAmplitude*H.code i.1 i.2.2.1)*(H.cutoff i.2.1 x*size i.1 x)) V) :
-    let p := carriedMainPacket T H L id
-    let amounts := receivingScale H (fun a y => terminalNamedAxis (L y) a) size
+    let p := fundedCarriedMainPacket T H L id
+    let amounts := receivingScale H (fun a y => fundedTerminalNamedAxis (L y) a) size
     ∀ e,JetBudget J r U K (p.amplitude amounts e) (max ((2:ℝ)^J*P*P) V) := by
   classical
   intro p amounts e
@@ -117,43 +265,54 @@ theorem carried_invoice_event_jets
           if h=0 ∧ side=false then
             (-2*H.masterAmplitude*H.code j.1 j.2.2.1)*(H.cutoff j.2.1 x*size j.1 x) else 0 := by
         funext x
-        rw [MainPacket.amplitude,receiver_signed_scalar]
+        have read := funded_receiver_signed_scalar T H L id size j h side x
+        dsimp only [id_eq] at read
+        rw [MainPacket.amplitude]
+        change (fundedCarriedMainPacket T H L id).receiverCoeff
+          (receivingScale H (fun a y => fundedTerminalNamedAxis (L y) a) size) ((.inr j,h),side) x=_
+        rw [read]
         split_ifs <;> ring
       rw [name]
       by_cases receiverActive : h=0 ∧ side=false
       · simpa only [if_pos receiverActive] using (recv j).le (le_max_right R V)
       · simpa only [if_neg receiverActive] using zero.le (le_max_left R V)
   | inl pair =>
-    change JetBudget J r U K (fun x => if p.eventRow (.inl pair)=0 then 0 else p.quadCoeff pair x) _
     by_cases canceled : p.eventRow (.inl pair)=0
-    · simpa only [if_pos canceled] using zero.le (le_max_left R V)
-    simp only [if_neg canceled]
+    · have off : p.amplitude amounts (.inl pair) = fun _ => 0 := by
+        funext x
+        rw [MainPacket.amplitude, if_pos canceled]
+      rw [off]
+      exact zero.le (le_max_left R V)
+    have active : p.amplitude amounts (.inl pair) = fun x => p.quadCoeff pair x := by
+      funext x
+      rw [MainPacket.amplitude, if_neg canceled]
+    rw [active]
     apply JetBudget.le _ (le_max_left R V)
     rcases pair with ⟨⟨⟨i,h⟩,⟨j,k⟩⟩,ch⟩
     cases i with
     | inl i =>
       cases j with
       | inl j =>
-        simp_rw [show p=carriedMainPacket T H L id from rfl,residual_pair_signed_gram T H L id ref]
+        simp only [p, charged_residual_pair_signed_gram T H L id ref]
         exact funded_reference_pair_channels o seen (weak i h false) (weak i h true)
           (weak j k false) (weak j k true) ch
       | inr j =>
         have eqn : p.quadCoeff (((.inl i,h),(.inr j,k)),ch)=(fun _ => 0) :=
-          funext fun x => (mixed_pair_invoices_zero T H L id i j h k ch x).1
+          funext fun x => (charged_mixed_pair_zero T H L id i j h k ch x).1
         rwa [eqn]
     | inr i =>
       cases j with
       | inl j =>
         have eqn : p.quadCoeff (((.inr i,h),(.inl j,k)),ch)=(fun _ => 0) :=
-          funext fun x => (mixed_pair_invoices_zero T H L id j i k h ch x).2
+          funext fun x => (charged_mixed_pair_zero T H L id j i k h ch x).2
         rwa [eqn]
       | inr j =>
         have both : JetBudget J r U K (fun x => if (i.1 : Fin (m+1)) = (j.1 : Fin (m+1)) then
-            masterInvoiceScalar H i h x*masterInvoiceScalar H j k x else 0) R := by
+            chargedMasterScalar H i h x*chargedMasterScalar H j k x else 0) R := by
           split_ifs
           · exact JetBudget.smul o seen (scalar i h) (scalar j k)
           · exact zero
-        simp_rw [show p=carriedMainPacket T H L id from rfl,master_pair_signed_gram]
+        simp only [p,charged_master_pair_signed_gram T H L id,id_eq]
         exact signed_gram_price o seen zero both zero zero ch
 
 /-- One copy factor, one signed amplitude and the prescribed constant

@@ -1,5 +1,4 @@
 import CriticalEmbedding.Coefficients.NativeFundedShapeJetWindow
-import CriticalEmbedding.Endpoint.CompleteFramePrices
 
 /-! The low comparison radius is fixed at two. The original column is
 the gained transported unit axis of the old frame. The change to the
@@ -267,9 +266,10 @@ theorem funded_recipe_old_columns (w : Win) (names : Fin q≃Fin m⊕(Unit⊕Res
     | .inr _ => fun _ => 1
   have sub : MapsTo w.point w.observations U := fun _ h => mapped (observed h)
   let mat := fun x => gain x • axis x
-  have pull : DifferentiableAt ℝ (mat ∘ w.point) y ∧ ‖fderiv ℝ (mat ∘ w.point) y‖ ≤ 1 :=
-    funded_material_column_price w (names i) axis (fun j => χ j ∘ e.symm)
+  have pull : DifferentiableAt ℝ (mat ∘ w.point) y ∧ ‖fderiv ℝ (mat ∘ w.point) y‖ ≤ 1 := by
+    have paid := funded_material_column_price w (names i) axis (fun j => χ j ∘ e.symm)
       ratio large ho sub cutNN (raw i) cuts small y hy
+    cases tag : names i <;> simpa only [mat, gain, tag, Function.comp_apply] using paid
   have eq : EqOn (gainedOldColumn frame w.C i) (mat ∘ w.point) w.domain := by
     intro x hx
     have col : frame.frame x (basis i)=axis (w.point x) :=

@@ -1,11 +1,16 @@
 import CriticalEmbedding.Coefficients.NativeElectedInnerDebit
-import CriticalEmbedding.Endpoint.NativeInstallationEntry
+import CriticalEmbedding.Coefficients.NativeInvoiceEventBounds
+import CriticalEmbedding.Installation.FiniteInstallationFamily
+import CriticalEmbedding.Convergence.ManifoldScalarSmoothing
 
 /-! A terminal metric receipt for the elected rotation. The price uses the
 zero-time Fourier table of the original spray. The material point and the
 pulse time in every resulting debit are those of the realized history. -/
 
 noncomputable section
+set_option maxHeartbeats 1200000
+set_option synthInstance.maxHeartbeats 100000
+set_option backward.isDefEq.respectTransparency false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -13,15 +18,46 @@ open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorPro
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
-open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
-  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
-  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+open SmallEndpoint Stress NativeStress Equatorial Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
   Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
   Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open Installation.TerminalShapeBudget Installation.TerminalMetricBudget
 open scoped AtlasParameterInstances
+
+
+open CriticalEmbedding.NewBatch09 CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+  Installation.TerminalMetricBudget.InstalledPacket
+
+section ReceiptPullbacks
+
+local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
+variable {n m N : ℕ} {Reg Ord Res Ax Mode Site Donor Copy : Type*}
+  [Fintype Reg] [Fintype Donor] [Fintype Copy]
+  {W : Eu n → Type*} [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)]
+  [∀ x, CompleteSpace (W x)]
+local notation "Src" => Eu n
+local notation "Dst" => Eu N
+
+private def receiptCarriedWindow (T : TerminalFourierData Reg Res Mode Src W)
+    (data : SlowDebit.FourPartData Ord Res Ax Mode Site Src)
+    (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Dst)
+    (receive : Ax → Fin (m+1)) (pay : Donor → Fin m)
+    (phase : Fin (m+1) → Src → ℝ) (strength : Fin (m+1) → Src → ℝ)
+    (physical : Src → Dst) (w : Window Reg (Label data) Donor Copy n N N) :
+    Window Reg (Label data) Donor Copy n N N :=
+  {w with
+    main := fundedCarriedMainPacket T data L receive
+    old := nativePosition physical w.center w.scale
+    receiverSize := receivingScale data (fun a x => fundedTerminalNamedAxis (L x) (receive a))
+      (fun a => strength (receive a))
+    receiverFirst := receivingFirst data (fun a => fderiv ℝ (phase (receive a)))
+    donorPhase := fun j => phase (pay j).castSucc
+    donorStrength := fun j y => strength (pay j).castSucc (w.point y)
+    donorColumn := fun j y => fundedTerminalNamedAxis (L (w.point y)) (pay j).castSucc}
+
+end ReceiptPullbacks
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -40,7 +76,7 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
-local notation "Angles" => Torus (n/20)
+local notation "Angles" => (Fin (n/20) → Real.Angle)
 local notation "Arr" => FourColumnFamily n Amb
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
@@ -56,7 +92,7 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeI
 
 local notation "Nrm" => normalSpace (I := IM) f
 open Installation.FiniteInstallationFamily
-open Endpoint CriticalEmbedding.SignedPencils.P04
+
 
 local notation "Pulse" => Icc (0 : ℝ) 1
 local notation "Raw" => (Fin (4*n) → FourEnergy →L[ℝ] Amb)
@@ -86,7 +122,8 @@ local notation "anchor" => Table zeroTime
 local notation "reference" => Debit (fun _ => 1) 1 1 1
 
 variable {«ι» : Type*} [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M)
-local notation "invAt" a:arg => (OpenPartialHomeomorph.symm (BufferedScalarAtlas.chart atlas a) : Model → M)
+private abbrev receiptChartInverse (a : «ι») : Model → M := (atlas.chart a).symm
+local notation "invAt" a:arg => receiptChartInverse atlas a
 local notation "atTable" a:arg t:arg => terminalFourierChartData (Table t) (invAt a)
 local notation "atDebit" a:arg o:arg p:arg t:arg s:arg => terminalDebitChartData (Debit o p t s) (invAt a)
 local notation "base" a:arg => terminalDebitChartData reference (invAt a)
@@ -94,7 +131,7 @@ local notation "Target" => CriticalEmbedding.E (criticalDim n)
 local notation "WindowAt" a:arg => Window (Register n) (Installation.TerminalMetricBudget.InstalledPacket.Label (base a))
   (Fin «D».beforePulse) (Fin 2) n (criticalDim n) (criticalDim n)
 local notation "EventAt" a:arg => MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label (base a)) (criticalDim n)
-local notation "Split" => (∀ x : M, WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target)
+
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code seed σ weight weak fields B spray q atlas}
 
@@ -143,13 +180,18 @@ theorem chart_reading_smooth (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
   have slow : ContMDiff IM 𝓘(ℝ,Register n → ℝ) ∞ (anchor).slow :=
     masterSlowMap_smooth (fundedTorusAxis n) raw hf
   have coord (j : Register n) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x => (anchor).slow x j) :=
-    (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Register n => ℝ) j).contDiff.comp_contMDiff slow
+    (contMDiff_pi_module_iff.mp slow) j
   have rd : ContMDiff IM 𝓘(ℝ,ℝ) ∞ ((anchor).read k) :=
-    ContMDiff.sum (fun j _ => contMDiff_const.mul (coord j))
+    by
+      change ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x => ∑ j : Register n, (k j : ℝ) * (anchor).slow x j)
+      apply ContMDiff.sum
+      intro j _
+      exact (show ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun _ : M => (k j : ℝ)) from contMDiff_const).mul (coord j)
   have readOn : ContDiffOn ℝ ∞ ((anchor).read k ∘ invAt a) U :=
     ((rd.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas (atlas.smoothChart a))).contDiffOn).mono chart
   change ContDiffOn ℝ ∞ (fun y => (anchor).read k ((atlas.chart a).symm y)/1) U
-  simpa only [div_one] using readOn
+  simp only [div_one]
+  exact readOn
 
 /-- The conclusion can be used after filling the other fields of the
 working window, including its inverse tangent lift. The scope of all
@@ -157,11 +199,11 @@ quantified history inputs is after both stages of pricing. -/
 def ElectedTerminalReceiptAt (a : «ι») (J : ℕ) (U : Set Model)
     (initial : EventAt a → ℝ) (history : HistoryPrices) (lead tail held : ℝ) : Prop :=
   ∀ (o : Fin «D».beforePulse → ℝ) (up rt strength : ℝ) (t : M → Pulse) (A : ℝ)
-    (L : Split) (phase size : Ax → M → ℝ) (w : WindowAt a),
+    (L : ∀ x : M, WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target) (phase size : Ax → M → ℝ) (w : WindowAt a),
     let T := atTable a t
     let H := atDebit a o up rt strength
-    let Q := fun y => terminalWeakReader (L ((atlas.chart a).symm y))
-    let axes := fun i y => terminalNamedAxis (L ((atlas.chart a).symm y)) i
+    let Q := fun y => fundedTerminalWeakReader (L ((atlas.chart a).symm y))
+    let axes := fun i y => fundedTerminalNamedAxis (L ((atlas.chart a).symm y)) i
     w.main=packet T H Q axes →
     w.receiverSize=receivingScale H axes (fun i => size i ∘ invAt a) →
     w.receiverFirst=receivingFirst H (fun i => fderiv ℝ (phase i ∘ invAt a)) →
@@ -189,7 +231,7 @@ theorem elected_terminal_chart_receipt (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) �
   have ang (e) : ContDiffOn ℝ ∞ (materialEventPhase (atTable a zeroTime) (base a) e) U := by
     unfold materialEventPhase
     exact chart_reading_smooth hf a _ U chart
-  obtain ⟨K₀,hK,buy⟩ := native_four_part_entry_receipt (Donor := Fin «D».beforePulse) (Copy := Fin 2)
+  obtain ⟨K₀,hK,buy⟩ := exists_four_part_terminal_metric_budget_uniform_ratios (κ := Fin «D».beforePulse) (G := Fin 2)
     J (atTable a zeroTime) (base a) sep initial (tsupport (atlas.cutoff a)) U
     (atlas.compactCutoff a) opened inside ph ang nn
   refine ⟨K₀,hK,?_⟩
@@ -202,12 +244,15 @@ theorem elected_terminal_chart_receipt (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) �
   have result := estimate H.ordinaryWeight H.pulseAmplitude H.pulseEnergy o up rt w A
     T.cosAccel T.sinAccel Q axes (fun i => size i ∘ invAt a) (fun i => phase i ∘ invAt a)
     energy main sized first wh wa
-    (fun y _ => terminalNamedAxes_orthonormal (L ((atlas.chart a).symm y))
-      (fun i : ↥H.axes => i.val) Subtype.val_injective)
-    (fun y _ i v => terminalWeak_named (L ((atlas.chart a).symm y)) v i.val) valid covered
+    (fun y _ => by
+      apply orthonormal_iff_ite.mpr
+      intro i j
+      simp only [axes, fundedTerminalNamedAxis_inner, Subtype.val_injective.eq_iff])
+    (fun y _ i v => funded_terminal_weak_named (L ((atlas.chart a).symm y)) v i.val) valid covered
   refine ⟨result.1,?_⟩
   intro y hy v v'
-  exact (result.2 y hy v v').trans
+  have idents := result.2.2.1 y hy v v'
+  exact (idents.1.trans idents.2).trans
     (elected_chart_terminal_debit a zeroTime t o up rt strength hn hz A (w.point y) v v').symm
 
 private theorem receipt_mono {a : «ι»} {J : ℕ} {U : Set Model} {initial : EventAt a → ℝ}
@@ -258,10 +303,10 @@ theorem elected_carried_terminal_receipt {a : «ι»} {J : ℕ} {U : Set Model}
     {initial : EventAt a → ℝ} {history : HistoryPrices} {lead tail held : ℝ}
     (paid : Receipt a J U initial history lead tail held)
     (o : Fin «D».beforePulse → ℝ) (up rt strength : ℝ) (t : M → Pulse) (A : ℝ)
-    (L : Split) (phase size : Ax → M → ℝ) (old : M → Target) (starting : WindowAt a) :
+    (L : ∀ x : M, WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target) (phase size : Ax → M → ℝ) (old : M → Target) (starting : WindowAt a) :
     let T := atTable a t
     let H := atDebit a o up rt strength
-    let w := carriedTerminalWindow T H (fun y => L ((atlas.chart a).symm y)) id id
+    let w := receiptCarriedWindow T H (fun y => L ((atlas.chart a).symm y)) id id
       (fun i => phase i ∘ invAt a) (fun i => size i ∘ invAt a) (old ∘ invAt a) starting
     starting.C=held → starting.μ=A*rt → w.Valid J (tsupport (atlas.cutoff a)) U initial → history.Covers w →
     w.old=nativePosition (old ∘ invAt a) w.center w.scale ∧
@@ -274,7 +319,7 @@ theorem elected_carried_terminal_receipt {a : «ι»} {J : ℕ} {U : Set Model}
 strength has been fixed. There are no later choices in the bound on
 the leading strength. -/
 theorem terminal_receipt_error_allowance (K₀ h : ℝ) (hh : 0<h) :
-    ∃ C₀≥(1:ℝ),∀ C≥C₀,∀ KC>(0:ℝ),∃ error>(0:ℝ),∀ e≤error,K₀/C^2+KC*e≤h/4 := by
+    ∃ C₀≥(1:ℝ),∀ C ≥ C₀, ∀ KC > (0:ℝ), ∃ error > (0:ℝ), ∀ e ≤ error, K₀/C^2+KC*e ≤ h/4 := by
   let C₀ := max (1:ℝ) (8*K₀/h)
   refine ⟨C₀,le_max_left _ _,?_⟩
   intro C ge KC hp
@@ -282,13 +327,13 @@ theorem terminal_receipt_error_allowance (K₀ h : ℝ) (hh : 0<h) :
   have cpos : 0<C := zero_lt_one.trans_le unit
   have budget : 8*K₀≤C*h := (div_le_iff₀ hh).mp ((le_max_right _ _).trans ge)
   have square : C≤C^2 := by nlinarith only [mul_nonneg cpos.le (sub_nonneg.mpr unit)]
-  have lead : K₀/C^2≤h/8 := by
+  have lead : K₀/C^2≤ h/8 := by
     apply (div_le_iff₀ (pow_pos cpos 2)).mpr
     nlinarith only [budget,mul_le_mul_of_nonneg_right square hh.le]
   refine ⟨(h/8)/KC,div_pos (by positivity) hp,?_⟩
   intro e he
-  have tail : e*KC≤h/8 := (le_div_iff₀ hp).mp he
-  have tail' : KC*e≤h/8 := by simpa only [mul_comm KC e] using tail
+  have tail : e*KC≤ h/8 := (le_div_iff₀ hp).mp he
+  have tail' : KC*e≤ h/8 := by simpa only [mul_comm KC e] using tail
   linarith only [lead,tail']
 
 #print axioms elected_chart_terminal_debit
