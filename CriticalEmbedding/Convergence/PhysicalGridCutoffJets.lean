@@ -385,7 +385,8 @@ theorem exists_physicalGridMask_prices (A : BufferedScalarAtlas «ι» n M) (N :
         ((max 1 ((ell:ℝ)/(b:ℝ)))^N*(C:ℝ)) := by
   obtain ⟨P,T,hP,_hT,atlas⟩ := A.exists_native_observation_prices N
   obtain ⟨C,hC⟩ := exists_gridCardinalCube_prices n N
-  let total : ℝ≥0 := (2:ℝ≥0)^N*⟨P,hP⟩*C
+  let pNN : ℝ≥0 := ⟨P,hP⟩
+  let total : ℝ≥0 := (2:ℝ≥0)^N*pNN*C
   refine ⟨total,?_⟩
   intro c s hs o b hb ell i m Ω Z openΩ target incl obs
   let e := A.nativeCharts c s i
@@ -430,7 +431,7 @@ theorem exists_physicalGridMask_prices (A : BufferedScalarAtlas «ι» n M) (N :
   have htot : (total : ℝ) = (2 : ℝ) ^ N * P * (C : ℝ) := by
     dsimp only [total]
     rw [NNReal.coe_mul, NNReal.coe_mul, NNReal.coe_pow]
-    simp only [NNReal.coe_ofNat, NNReal.coe_mk]
+    simp only [NNReal.coe_ofNat, pNN, NNReal.coe_mk]
   rw [htot]
   exact moved
 
