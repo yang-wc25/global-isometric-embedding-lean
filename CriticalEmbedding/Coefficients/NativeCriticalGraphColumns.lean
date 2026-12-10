@@ -91,7 +91,8 @@ local notation "polar" x => horizontalPolarReader f f (same_horizontal_door f) x
 /-- The surjectivity of this split is internal. The source dimension is
 the vertical inventory plus the original horizontal normal dimension. -/
 def inventoryNormalSplit (x : M) :
-    WithLp 2 (Paid × sourceNormal x) ≃ₗᵢ[ℝ] targetNormal x := by
+    WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × normalSpace (I := IM) f x) ≃ₗᵢ[ℝ]
+      normalSpace (I := IM) (referenceGraph f (inventoryHeight «D» height) s) x := by
   let S := graphSplitReader (slope x) (polar x)
   have mem (v : WithLp 2 (Paid × sourceNormal x)) : S v∈targetNormal x := by
     have space : (targetNormal x) = (Reference.graphTangentPlane (slope x))ᗮ :=
@@ -152,7 +153,7 @@ private def change_normal_coordinates {a b : ℕ} (A : CriticalEmbedding.E a ≃
 /-- The two summands land in the original dimension-reindexed target.
 Both blocks of this isometry are the physical columns of the graph. -/
 def criticalNormalSplit (h₇ : 7≤n) (x : M) :
-    WithLp 2 (Paid × sourceNormal x) ≃ₗᵢ[ℝ]
+    WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × normalSpace (I := IM) f x) ≃ₗᵢ[ℝ]
       normalSpace (I := IM) (criticalGraphCoordinates n h₇ ∘ referenceGraph f height s) x := by
   let A := inventoryGraphCoordinates «D» h₇
   have same : A ∘ P₀=criticalGraphCoordinates n h₇ ∘ referenceGraph f height s :=
