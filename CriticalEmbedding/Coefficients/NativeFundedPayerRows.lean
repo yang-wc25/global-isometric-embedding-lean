@@ -256,6 +256,7 @@ private theorem old_pair_full_inner_strength
   · exact left (optional_mask_kills_point «D» sf ds s _ j.val.1
       (retainedPairLeft (oldRetainedLines n pos) j).property name x one)
   · exact left (optional_mask_kills_flag «D» sf ds s (retainedPairLeft (oldRetainedLines n pos) j) name x one)
+  · exact right (optional_mask_kills_flag «D» sf ds s (retainedPairRight (oldRetainedLines n pos) j) name x one)
 
 private theorem pair_invoice_data {Reg Lab : Type*} {d : ℕ} (p : MainPacket Reg Lab n d N)
     (size : Lab × Fin d → Eu n → ℝ) (i j : MainPacket.Atom Lab) (ch : Fin 4) (x : Eu n)
@@ -350,11 +351,13 @@ private theorem whole_invoice_inner_fraction {Nmin : Fin 2 → ℕ} (z : NativeI
         have nz := (pair_invoice_data p size (.inl i,h) (.inl j,k) ch x active).2
         have masks := old_masks_of_invoice p (.inl i,h) (.inl j,k) ch x nz
         intro c _
-        change ∀ q : Fin (residualScheme «D» z i.val j.val (leftHarmonic h) (rightHarmonic k ch)).count, _
-        by_cases same : i.val=j.val
-        · simp only [residualScheme,dif_pos same]
-          exact fun q => Fin.elim0 q
-        · simp only [residualScheme,dif_neg same]
+        let Paid (w : Funding (Fin «D».beforePulse)) : Prop :=
+          ∀ h : Fin w.count, donorFraction σ upperSiteLabel (w.name h).castSucc (inv x)=1
+        change Paid (residualScheme «D» z i.val j.val (leftHarmonic h) (rightHarmonic k ch))
+        unfold residualScheme
+        split
+        · exact fun q => Fin.elim0 q
+        · rename_i same
           exact old_pair_full_inner_strength «D» sf ds σ nested ⟨(i.val,j.val),same⟩ (inv x) masks.1 masks.2
     | inr a =>
       cases s with
@@ -430,7 +433,7 @@ theorem funded_payer_cutoff_on_support {Nmin : Fin 2 → ℕ} (z : NativeInteger
   let strengthAt (i : Ax) := payerHistoryStrength «D» σ strength pulseStrength i ∘ inv
   have invoice := whole_invoice_inner_fraction «D» z choices raw sf d ds σ
     (fun s => (layer s).2) ψ sub C V F base inv L strengthAt ε
-  have aff : Continuous v.point := continuous_const.add (continuous_const.smul continuous_id)
+  have aff : Continuous v.point := continuous_const.add (continuous_id.const_smul (v.scale:ℝ))
   have localInv : ContinuousAt inv (v.point y) :=
     e.symm.continuousOn.continuousAt (e.open_target.mem_nhds (chart hy.1))
   let fraction := fun t => donorFraction σ upperSiteLabel j.castSucc (inv (v.point t))
