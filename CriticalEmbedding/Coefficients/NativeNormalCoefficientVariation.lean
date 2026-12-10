@@ -1,4 +1,6 @@
-import CriticalEmbedding.Coefficients.NativeElectedPencilLifts
+import CriticalEmbedding.Coefficients.OriginalPacketRankStrata
+import CriticalEmbedding.Coefficients.OriginalHeldPencil
+import CriticalEmbedding.Stress.ReferenceNormalSprayLeadingRows
 import CriticalEmbedding.Coefficients.MarkedDerivativeNaturality
 
 /-! The physical transpose solution on the weak and measured rows.
@@ -9,38 +11,16 @@ noncomputable section
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
-open NativeStress
-
-open Bundle Manifold Set Function Matrix Module Filter MeasureTheory GlobalEmbedding.Paper
-open FlagStarRows Continuation Incidence Incidence.OldRows Incidence.FundedInventory Incidence.FundedGraph
-  Incidence.PhysicalRegister Incidence.SharpBaseline Incidence.MasterGroup Incidence.DetectorElection
-  Incidence.FundedBaseline Incidence.ActualCopies DenseFundedCharacters DenseRewrittenFunding Stress
-open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
-  Installation.TerminalShapeBudget Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
+open NativeStress Bundle Manifold Set Function Module Filter GlobalEmbedding.Paper
 open GlobalEmbedding.Paper.SymmetricSquareNorms CriticalEmbedding.Phase1
-open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle AtlasParameterInstances
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
 
-variable {n : ℕ} {pos : 0<n} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
-  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M] {f : M → ReferenceAmbient n}
+  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
 
 local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
-local notation "Nrm" => normalSpace (I := IM) f
-
-variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ)
-  (z : NativeInteger n pos Nmin) (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
-  (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
-
-attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
-  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
-
-private local instance nativeNormalCoefficientVariationCompactAngle : CompactSpace Real.Angle := by
-  letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
-  change CompactSpace (AddCircle (2*Real.pi))
-  infer_instance
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 
@@ -60,6 +40,50 @@ private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) :=
 
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) :=
   inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
+
+private theorem functional_coordinate_sum {q : ℕ} (f : (Fin q → ℝ) →ₗ[ℝ] ℝ) (y : Fin q → ℝ) :
+    f y=∑ i,f (Pi.single i 1)*y i := by
+  classical
+  have expand : (∑ i,y i • (Pi.single i 1 : Fin q → ℝ))=y := by
+    funext j
+    simp [Finset.sum_apply,Pi.single_apply]
+  calc
+    f y=f (∑ i,y i • (Pi.single i 1 : Fin q → ℝ)) := congrArg f expand.symm
+    _=∑ i,f (Pi.single i 1)*y i := by simp only [map_sum,map_smul,smul_eq_mul,mul_comm]
+
+/-- A functional on all stresses has a unique physical output vector
+if and only if it annihilates the actual kernel. -/
+theorem packetNormalCoefficient_iff {V : Type*} [AddCommGroup V] [Module ℝ V] {q : ℕ}
+    (F : V →ₗ[ℝ] (Fin q → ℝ)) (onto : Surjective F) (L : V →ₗ[ℝ] ℝ) :
+    (∃! a : Fin q → ℝ,∀ t,∑ i,a i*F t i=L t) ↔ ∀ t : F.ker,L t.val=0 := by
+  classical
+  constructor
+  · rintro ⟨a,rep,_⟩ t
+    rw [←rep t.val,show F t.val=0 from t.property]
+    simp
+  · intro kill
+    obtain ⟨J,inv⟩ := F.exists_rightInverse_of_surjective (LinearMap.range_eq_top.mpr onto)
+    have right (y : Fin q → ℝ) : F (J y)=y := DFunLike.congr_fun inv y
+    let f := L.comp J
+    let a (i : Fin q) := f (Pi.single i 1)
+    have equation (t : V) : ∑ i,a i*F t i=L t := by
+      have mem : t-J (F t)∈F.ker := by change F (t-J (F t))=0; rw [map_sub,right,sub_self]
+      have zero := kill ⟨_,mem⟩
+      change L (t-J (F t))=0 at zero
+      rw [map_sub,sub_eq_zero] at zero
+      exact (functional_coordinate_sum f (F t)).symm.trans zero.symm
+    refine ⟨a,equation,?_⟩
+    intro c hc
+    funext i
+    obtain ⟨t,ht⟩ := onto (Pi.single i (1:ℝ))
+    have same := (hc t).trans (equation t).symm
+    rw [ht] at same
+    simpa [Pi.single_apply] using same
+
+/-- The full tensor row for two intrinsic covectors, linear in the
+original tensor. On the diagonal this is the native square reading. -/
+abbrev packetPolarRow (x : M) (ξ η : TangentSpace IM x →L[ℝ] ℝ) : Old x →ₗ[ℝ] ℝ :=
+  (((HeldPencil.bilinear (Stress.referenceNormalSprayStressQuadratic IM M x)).flip ξ).flip η)
 
 section NormalCoefficients
 
@@ -82,15 +106,15 @@ def paidNormalCovector (a : Fin q → ℝ) : (Fin (m+1) → ℝ) →ₗ[ℝ] ℝ
 
 theorem completeNormalCoefficient_split (G : V →ₗ[ℝ] (Fin (m+1) → ℝ)) (R : V →ₗ[ℝ] W)
     (a : Fin q → ℝ) (Q : V) :
-    ∑ i,a i*completePacketOperator names basis G R Q i=
+    ∑ i,a i*packetStratumRows names basis G R Q i=
       paidNormalCovector names a (G Q)+weakNormalCovector names basis a (R Q) := by
-  let f (j : Fin m ⊕ (Unit ⊕ Fin r)) := a (names.symm j)*completePacketOperator names basis G R Q (names.symm j)
+  let f (j : Fin m ⊕ (Unit ⊕ Fin r)) := a (names.symm j)*packetStratumRows names basis G R Q (names.symm j)
   have reindex := names.sum_comp f
   change (∑ i,f (names i))=∑ j,f j at reindex
-  have lhs : (∑ i,a i*completePacketOperator names basis G R Q i)=∑ j,f j := by
+  have lhs : (∑ i,a i*packetStratumRows names basis G R Q i)=∑ j,f j := by
     simpa only [f,names.symm_apply_apply] using reindex
   rw [lhs,Fintype.sum_sum_type,Fintype.sum_sum_type]
-  simp only [f,completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
+  simp only [f,packetStratumRows,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
     LinearMap.proj_apply,Fintype.sum_unique,paidNormalCovector,weakNormalCovector,LinearMap.add_apply,
     LinearMap.sum_apply,LinearMap.smul_apply,smul_eq_mul,ContinuousLinearMap.coe_coe,innerSL_apply_apply] <;> abel
 
@@ -98,7 +122,7 @@ theorem completeNormalCoefficient_split (G : V →ₗ[ℝ] (Fin (m+1) → ℝ)) 
 Surjectivity of the actual material residual identifies it uniquely. -/
 theorem weakNormalCovector_unique (G : V →ₗ[ℝ] (Fin (m+1) → ℝ)) (R : V →ₗ[ℝ] W)
     (onto : Surjective (R.domRestrict G.ker)) (L : V →ₗ[ℝ] ℝ) (a : Fin q → ℝ)
-    (rep : ∀ Q,∑ i,a i*completePacketOperator names basis G R Q i=L Q) :
+    (rep : ∀ Q,∑ i,a i*packetStratumRows names basis G R Q i=L Q) :
     (∀ Q : G.ker,weakNormalCovector names basis a (R Q.val)=L Q.val) ∧
     ∀ «λ₀» : W →ₗ[ℝ] ℝ,(∀ Q : G.ker,«λ₀» (R Q.val)=L Q.val) →
       «λ₀»=weakNormalCovector names basis a := by
@@ -125,7 +149,7 @@ theorem continued_kernel_derivative (A : X → V →L[ℝ] Y) (Q : X → V) (x :
     (hQ : HasFDerivAt Q dQ x) (equation : ∀ᶠ t in 𝓝 x,A t (Q t)=0) (v : X) :
     (A x) (dQ v)+(dA v) (Q x)=0 := by
   have zero : HasFDerivAt (fun t => A t (Q t)) (0 : X →L[ℝ] Y) x :=
-    (hasFDerivAt_const (0:Y) x).congr_of_eventuallyEq equation
+    (hasFDerivAt_const (𝕜:=ℝ) (0:Y) x).congr_of_eventuallyEq equation
   exact DFunLike.congr_fun ((hA.clm_apply hQ).unique zero) v
 
 /-- At the original kernel section, a moving normal change of basis
@@ -135,7 +159,7 @@ theorem continued_kernel_change_of_frame (A : X → V →L[ℝ] Y) (x : X) (Q : 
     (change : X → Y →L[ℝ] Z) (cont : ContinuousAt change x) :
     HasFDerivAt (fun t => change t (A t Q)) ((change x).comp (dA.flip Q)) x := by
   have col : HasFDerivAt (fun t => A t Q) (dA.flip Q) x := by
-    simpa only [ContinuousLinearMap.comp_zero,zero_add] using hA.clm_apply (hasFDerivAt_const Q x)
+    simpa only [ContinuousLinearMap.comp_zero,zero_add] using hA.clm_apply (hasFDerivAt_const (𝕜:=ℝ) Q x)
   exact MarkedDerivativeNaturality.frame_at_zero (fun t => A t Q) (dA.flip Q) x col zero change cont
 
 end Variation
@@ -147,10 +171,10 @@ theorem original_normal_derivative {X : Type*} [NormedAddCommGroup X] [NormedSpa
     (x : M) {q : ℕ} (ξ η : TangentSpace IM x →L[ℝ] ℝ) (A : X → Old x →L[ℝ] (Fin q → ℝ))
     (Q : X → Old x) (p : X) (dA : X →L[ℝ] Old x →L[ℝ] (Fin q → ℝ)) (dQ : X →L[ℝ] Old x)
     (hA : HasFDerivAt A dA p) (hQ : HasFDerivAt Q dQ p) (equation : ∀ᶠ t in 𝓝 p,A t (Q t)=0)
-    (onto : Surjective (A p)) (right : ∀ t : (A p).ker,originalPolarRow x ξ η t.val=0) :
-    ∃! e : Fin q → ℝ,(∀ t,∑ i,e i*(A p t) i=originalPolarRow x ξ η t) ∧
-      ∀ v,-originalPolarRow x ξ η (dQ v)=∑ i,e i*(dA v (Q p)) i := by
-  obtain ⟨e,rep,one⟩ := (normalCoefficient_iff (A p).toLinearMap onto (originalPolarRow x ξ η)).mpr right
+    (onto : Surjective (A p)) (right : ∀ t : (A p).ker,packetPolarRow x ξ η t.val=0) :
+    ∃! e : Fin q → ℝ,(∀ t,∑ i,e i*(A p t) i=packetPolarRow x ξ η t) ∧
+      ∀ v,-packetPolarRow x ξ η (dQ v)=∑ i,e i*(dA v (Q p)) i := by
+  obtain ⟨e,rep,one⟩ := (packetNormalCoefficient_iff (A p).toLinearMap onto (packetPolarRow x ξ η)).mpr right
   refine ⟨e,⟨rep,?_⟩,fun e' he' => one e' he'.1⟩
   intro v
   have zero := continued_kernel_derivative A Q p dA dQ hA hQ equation v

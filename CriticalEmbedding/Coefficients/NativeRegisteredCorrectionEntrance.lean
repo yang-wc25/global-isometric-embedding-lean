@@ -12,7 +12,6 @@ the primitive window estimates and their scalar history bound. -/
 noncomputable section
 set_option maxHeartbeats 4800000
 set_option maxRecDepth 4096
-set_option maxRecDepth 4096
 set_option synthInstance.maxHeartbeats 100000
 set_option backward.isDefEq.respectTransparency false
 
@@ -133,7 +132,7 @@ theorem prefixPurchase (recipe : Recipe M m k) (bank : InitialColumns M (critica
     intro i _
     exact (historyDebit_ordinary_chart recipe bank raw r σ s μp i e he z hz (φ i) p q).symm
   · have h := historyDebit_pulse_chart recipe bank raw r σ s μp e he z hz ψ p q
-    exact h.symm
+    simpa only [realize, if_pos (Nat.le_refl m)] using h.symm
 
 theorem twoSlotPayment (T : TerminalFourierData Reg Res Mode M W)
     («D» : SlowDebit.FourPartData (Fin m) Res Ax Mode Site M) (sep : T.RowSeparation «D»)
@@ -210,8 +209,10 @@ theorem windowBalance (T : TerminalFourierData Reg Res Mode M W)
   let x := e.symm z
   let I := inverseChartTangent e z
   have zmem := target hy
-  have oldD := (old.eventuallyEq_of_mem (opened.mem_nhds hy)).fderiv_eq
-  have newD := (next.eventuallyEq_of_mem (opened.mem_nhds hy)).fderiv_eq
+  have oldD : fderiv ℝ (nativePosition (pre ∘ (e.symm : Eu n → M)) w.center w.scale) y =
+      fderiv ℝ w.old y := (old.eventuallyEq_of_mem (opened.mem_nhds hy)).fderiv_eq
+  have newD : fderiv ℝ (nativePosition (last ∘ (e.symm : Eu n → M)) w.center w.scale) y =
+      fderiv ℝ (fun z => (w.old+w.Z) z-offset) y := (next.eventuallyEq_of_mem (opened.mem_nhds hy)).fderiv_eq
   rw [fderiv_sub_const] at newD
   apply ContinuousLinearMap.ext
   intro p
@@ -302,7 +303,7 @@ theorem priceAtCenter (g : Reference.Draft.Metric n M) (last : M → Eu (critica
     abel)
   have earlyBound := entry_affine_price early c s rp width y j (prior*μ^2) (earlyPrice.2.2 j hj _ zMem)
   have pricedP : ‖iteratedFDeriv ℝ j P y‖≤prior := by
-    change ‖iteratedFDeriv ℝ j (fun z => (μ^2)⁻¹ • early (physical z)) y‖≤prior
+    change ‖iteratedFDeriv ℝ j ((μ^2)⁻¹ • (early ∘ physical)) y‖≤prior
     rw [iteratedFDeriv_const_smul_apply ((oldAt.comp y (aff.contDiffAt.of_le (by simp))).of_le (by exact_mod_cast hj)),
       norm_smul,Real.norm_of_nonneg (inv_nonneg.mpr (sq_nonneg _))]
     exact (mul_le_mul_of_nonneg_left earlyBound (inv_nonneg.mpr (sq_nonneg _))).trans_eq (by field_simp [μpos.ne'])
@@ -310,7 +311,8 @@ theorem priceAtCenter (g : Reference.Draft.Metric n M) (last : M → Eu (critica
     simpa only [nativeScale,one_pow,one_mul] using finalPrice.2.2 j hj _ seen
   rw [physicalMultiplier_nativeHistory_jet g last μ e he c s (show y∈(nativeChart e c s).target from zt) j]
   change ‖iteratedFDeriv ℝ j H y‖≤_
-  rw [(equal.iteratedFDeriv ℝ j).eq_of_nhds,iteratedFDeriv_sub_apply (smoothS.sub regP) regE,
+  have smoothSP : ContDiffAt ℝ j (S - P) y := smoothS.sub regP
+  rw [(equal.iteratedFDeriv ℝ j).eq_of_nhds,iteratedFDeriv_sub_apply smoothSP regE,
     iteratedFDeriv_sub_apply smoothS regP]
   exact (norm_sub_le _ _).trans (add_le_add ((norm_sub_le _ _).trans (add_le_add slowJet pricedP)) pricedE)
 
@@ -474,7 +476,8 @@ variable (blocks : PhysicalTransferBlocks atlas) (analytic : ℕ → ℝ) (hα :
   (guard : ℝ) (hg : 0<guard)
 local notation "entry" => installedQuarticAmplitude atlas blocks analytic guard hg
 local notation "entrySpec" => installedQuarticAmplitude_spec atlas blocks analytic hα guard hg
-local notation "grade" => (blocks.block 0).grade
+private abbrev registeredFirstOrder (b₀ : PhysicalTransferBlocks atlas) : ℕ := (b₀.block 0).grade
+local notation "grade" => registeredFirstOrder atlas blocks
 local notation "start₀" => PhysicalIterationState.first (n := n) (M := M) entry (entrySpec).1 (entrySpec).2.1
 local notation "Prefix" a:arg => fundedPrefixGramError innerData paid physical width α pulseWidth αp (atlas.chart a)
 local notation "receipt" i:arg U:arg charge:arg hist:arg c₀:arg c₁:arg held:arg =>
@@ -514,7 +517,8 @@ def alignNativeWindow {Reg Lab Donor Copy : Type*} {n' d' N' : ℕ}
     (w : Window Reg Lab Donor Copy n' d' N') (c : CriticalEmbedding.E n')
     (s : Installation.FiniteInstallationFamily.Scale) (μ held : ℝ) (U K : Set (CriticalEmbedding.E n')) :
     Window Reg Lab Donor Copy n' d' N' :=
-  {w with center := c,scale := s,μ := μ,C := held,
+  {w with
+    center := c,scale := s,μ := μ,C := held,
     domain := (fun y => c+(s:ℝ) • y) ⁻¹' U,observations := (fun y => c+(s:ℝ) • y) ⁻¹' K}
 
 private theorem registeredMeanBook
@@ -631,11 +635,12 @@ theorem registered_original_correction_entry
   have elliptic := geom centers terminalWidth small blocks.block Fout αt slopePos unit 0 start std metricBound
   have sameMap : installedPosition Fout start.position ((terminalWidth:ℝ)*αt)=Fout := by
     funext x
-    simp only [start,PhysicalIterationState.first,installedPosition,Pi.zero_apply,smul_zero,add_zero]
+    simp only [start,PhysicalIterationState.first,installedPosition,smul_zero,add_zero]
   rw [sameMap] at elliptic
   refine ⟨samples,⟨std,seedBound.1,seedBound.2.1,seedBound.2.2,?_⟩,elliptic,zero,?_⟩
   · rw [zero]; simp
-  · rwa [zero,norm_zero]
+  · rw [zero]
+    simpa using hg
 
 #print axioms original_funded_entry_allowance
 #print axioms registered_original_correction_entry
