@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeMaterialMarkSections
 import CriticalEmbedding.Coefficients.NativeOptionalKernelCharts
+import CriticalEmbedding.Coefficients.OriginalSlowCompression
 import CriticalEmbedding.Stress.ReferenceNormalSprayPhysicalCompression
 import Mathlib.Geometry.Manifold.Instances.Icc
 
