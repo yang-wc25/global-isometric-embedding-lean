@@ -203,8 +203,13 @@ theorem sprayHarmonic_value (ord : lo≤hi) (v : UnitMark) (a : Fin 2) (l : Fin 
         sprayMode «D» raw v (Brow a l 0+Brow a l 1) Q) := by
   have scalar (j : Fin 2) : Slow (Brow a l j)=publicScalar axis z raw a l j :=
     funext (sprayMaster_scalar «D» raw z a l j)
-  simp only [originalPublicHarmonic,ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,
-    smul_eq_mul,sprayMark,Prod.fst,sprayMode,char_add,slow_add «D» raw,sprayMaster_angle,scalar,square_eq]
+  let u := publicScalar axis z raw a l 0
+  let w := publicScalar axis z raw a l 1
+  let α := publicAngle axis z.elementary a l 0 v.2
+  let β := publicAngle axis z.elementary a l 1 v.2
+  let sq (φ : M → ℝ) := NativeStress.originalSquare (I := IM) v.1.1 (mvfderiv IM φ v.1.1) Q
+  change (-α.cos) * sq u + (-β.cos) * sq w + (-(α + β).cos) * sq (u + w) = _
+  simp only [sq, square_eq, sprayMode, char_add, slow_add «D» raw, sprayMaster_angle, scalar, u, w, α, β]
   ring
 
 /-- The actual measuring potential is the scalar solved at ε. Its
@@ -220,9 +225,15 @@ theorem sprayHeld_natural (ord : lo≤hi) (v : UnitMark) (Q : Old v.1.1) (i : He
   intro j A D₀
   change (Hold (sprayMark ord v)) Q j=_
   simp only [originalIntegerHeld,NativeStress.originalHeld,ContinuousLinearMap.pi_apply,ContinuousLinearMap.add_apply,
-    ContinuousLinearMap.smul_apply,ContinuousLinearMap.sum_apply,smul_eq_mul,paidPulse,sprayHarmonic_value,
-    square_eq,mul_neg,Finset.sum_neg_distrib,←sub_eq_add_neg]
-  <;> rfl
+    ContinuousLinearMap.smul_apply,ContinuousLinearMap.sum_apply,smul_eq_mul,paidPulse,square_eq]
+  conv_rhs => rw [sub_eq_add_neg, ← mul_neg, ← Finset.sum_neg_distrib]
+  refine congrArg₂ (fun x y : ℝ => x+y) rfl ?_
+  refine congrArg (fun y : ℝ => δ*A*y) ?_
+  apply Finset.sum_congr rfl
+  intro l _
+  rw [← mul_neg]
+  exact congrArg (fun y : ℝ => C.mulVec (Detector j) l * y)
+    (sprayHarmonic_value «D» raw z ε ord v (recv j) l Q)
 
 theorem sprayRow_natural (v : UnitMark) (Q : Old v.1.1) (i : Label) :
     Row v i Q=installedOptionalMask «D» sf ds (sprayLabel n i) v.1.1 *
