@@ -30,7 +30,7 @@ private abbrev P («ι» : Type*) := MvPolynomial «ι» ℂ
 def cartesianCreator (j : «ι») : Module.End ℂ (P «ι») where
   toFun := polynomialCreation j
   map_add' f g := by simp only [polynomialCreation, map_add, mul_add]; ring
-  map_smul' r f := by simp only [polynomialCreation, smul_eq_C_mul, pderiv_C_mul]; ring
+  map_smul' r f := by simp only [polynomialCreation, smul_eq_C_mul, pderiv_C_mul, RingHom.id_apply]; ring
 
 /-- The unitary creation direction has its coefficients on the operators,
 with no change of the polynomial argument. -/
@@ -64,7 +64,7 @@ private theorem normal_order_commutator (i j t : «ι») (f : P «ι») :
   have flip : cartesianCreator j (polynomialCreation t (pderiv i f)) =
       polynomialCreation t (polynomialCreation j (pderiv i f)) := creators_commute j t _
   rw [flip]
-  by_cases eq : i=t <;> simp [eq,cartesianCreator]
+  by_cases eq : i=t <;> simp [eq,cartesianCreator,polynomialCreation]
 
 /-- Number operator with its vacuum trace and full non-diagonal matrix.
 All partial derivatives here are still the ambient real-coordinate
@@ -247,7 +247,7 @@ theorem tensorMode_mem_wordSpan (back rows : Matrix «ι» «ι» ℂ) (invert :
       simp [none] at old
     obtain ⟨n,hn⟩ := Nat.exists_eq_succ_of_ne_zero hi
     let a' := Function.update a i n
-    have recover : Function.update a i (n+1) = a := by rw [← hn,Function.update_eq_self]
+    have recover : Function.update a i (n+1) = a := by change a i = n+1 at hn; rw [← hn,Function.update_eq_self]
     have count := sum_update_succ a i n
     rw [recover] at count
     have ht : (∑ j, a' j) ≤ d := by dsimp only [a']; omega
@@ -264,7 +264,7 @@ theorem cartesian_mem_higher_degree (d : ℕ) (i : «ι») {f : P «ι»} (hf : 
   rw [← tensorHermiteMode_span_totalDegree]
   apply Submodule.span_le.mpr
   rintro _ ⟨a, ha, rfl⟩
-  change polynomialCreation i (tensorHermiteMode a) ∈ _
+  change polynomialCreation i (tensorHermiteMode a) ∈ restrictTotalDegree «ι» ℂ (d+1)
   have raise := polynomialCreation_tensorHermiteMode i a (a i)
   rw [Function.update_eq_self] at raise
   rw [raise,← smul_eq_C_mul]
@@ -386,7 +386,7 @@ theorem physicalRowCurl_cut (m : ℝ) (hm : 0 ≤ m) (U : Matrix «ι» (Fin 2) 
   apply (show wordSpan Vᴴ «D» ≤ (wordSpan Vᴴ «D»).comap (physicalRowCurl m U) from ?_) hf
   apply Submodule.span_le.mpr
   rintro _ ⟨w,hw,rfl⟩
-  change physicalRowCurl m U (creationWord Vᴴ w) ∈ _
+  change physicalRowCurl m U (creationWord Vᴴ w) ∈ wordSpan Vᴴ «D»
   rw [physicalRowCurl_shiftedNumber _ hm,creationWord_eigen _ _ _ htrace eig,smul_smul]
   exact Submodule.smul_mem _ _ (word_mem Vᴴ «D» w hw)
 
@@ -441,7 +441,9 @@ theorem originalCurlInverse_spec («D» : ℕ) (m : ℝ) (hm : 0 < m) (U : Matri
     rw [show T (creationWord Vᴴ w) = _ from physicalRowCurl_shiftedNumber m hm.le U _,
       creationWord_eigen _ _ _ htrace eig,smul_smul,energy]
   have hzero : afterPoles T poles f = 0 := vanish hf
-  simpa only [hzero, add_zero] using inverseAtPoles_add_error T poles f
+  have solved := inverseAtPoles_add_error T poles f
+  rw [hzero,add_zero] at solved
+  exact solved
 
 theorem gaussian_adjoint_mem («D» : ℕ) (m : ℝ) (a : «ι» → ℂ)
     {f : P «ι»} (hf : f ∈ restrictTotalDegree «ι» ℂ «D») :
@@ -461,7 +463,7 @@ theorem gaussian_derivative_mem («D» : ℕ) (m : ℝ) (a : «ι» → ℂ)
   rw [← tensorHermiteMode_span_totalDegree]
   apply Submodule.span_le.mpr
   rintro _ ⟨b,hb,rfl⟩
-  change (Real.sqrt (2*m):ℂ) • (∑ i,C (a i)*pderiv i (tensorHermiteMode b)) ∈ _
+  change (Real.sqrt (2*m):ℂ) • (∑ i,C (a i)*pderiv i (tensorHermiteMode b)) ∈ restrictTotalDegree «ι» ℂ «D»
   apply Submodule.smul_mem
   apply Submodule.sum_mem
   intro i _
@@ -502,7 +504,7 @@ theorem const (p : P «ι») : SmoothCoefficientsOn Ω (fun _ => p) :=
 theorem add (hf : SmoothCoefficientsOn Ω f) (hg : SmoothCoefficientsOn Ω g) :
     SmoothCoefficientsOn Ω (fun z => f z+g z) := by
   intro e
-  simpa only [coeff_add] using (hf e).add (hg e)
+  exact (hf e).add (hg e)
 
 theorem sub (hf : SmoothCoefficientsOn Ω f) (hg : SmoothCoefficientsOn Ω g) :
     SmoothCoefficientsOn Ω (fun z => f z-g z) := by
@@ -557,13 +559,19 @@ theorem gaussianAdjoint (m : ℝ) {a : Z → «ι» → ℂ} (ha : ∀ i,ContDif
   change SmoothCoefficientsOn Ω (fun z => ∑ i,C (conj (a z i))*polynomialCreation i (f z))
   apply sum
   intro i _
-  simpa only [smul_eq_C_mul] using scale (Complex.conjCLE.contDiff.comp_contDiffOn (ha i)) (hf.creation i)
+  have hs := scale (Complex.conjCLE.contDiff.comp_contDiffOn (ha i)) (hf.creation i)
+  simp only [smul_eq_C_mul] at hs
+  exact hs
 
 theorem physicalCurl (m : ℝ) {U : Z → Matrix «ι» (Fin 2) ℂ}
     (matrix : ∀ i j,ContDiffOn ℝ ∞ (fun z => U z i j) Ω) (hf : SmoothCoefficientsOn Ω f) :
-    SmoothCoefficientsOn Ω (fun z => physicalRowCurl m (U z) (f z)) :=
-  (gaussianDerivative m (fun i => matrix i 1) (gaussianAdjoint m (fun i => matrix i 0) hf)).sub
-    (gaussianDerivative m (fun i => matrix i 0) (gaussianAdjoint m (fun i => matrix i 1) hf))
+    SmoothCoefficientsOn Ω (fun z => physicalRowCurl m (U z) (f z)) := by
+  let col := fun j (z : Z) => (U z).col j
+  have entry (j : Fin 2) : ∀ i, ContDiffOn ℝ ∞ (fun z => col j z i) Ω := fun i => matrix i j
+  have ad₀ := gaussianAdjoint m (a := col 0) (entry 0) hf
+  have ad₁ := gaussianAdjoint m (a := col 1) (entry 1) hf
+  exact (gaussianDerivative m (a := col 1) (entry 1) ad₀).sub
+    (gaussianDerivative m (a := col 0) (entry 0) ad₁)
 
 theorem inverseOnList {T : Z → Module.End ℂ (P «ι»)}
     (acts : ∀ f, SmoothCoefficientsOn Ω f → SmoothCoefficientsOn Ω (fun z => T z (f z)))
@@ -875,7 +883,8 @@ theorem compact_physical_gram_prices {Z : Type*} [TopologicalSpace Z]
     refine ⟨neg u, max 1 cap, abs_pos.mpr (spectralMinus_neg (detPos u hu)).ne,
       le_max_left _ _, ?_⟩
     intro z hz
-    refine ⟨by simpa only [neg, gramCross, gramDet, same z hz] using low hz, ?_⟩
+    have least : neg u ≤ neg z := low hz
+    refine ⟨by simpa only [neg, gramCross, gramDet, same z hz] using least, ?_⟩
     have paid : fee z ≤ max 1 cap := (upper (mem_image_of_mem fee hz)).trans (le_max_right _ _)
     have column (A : Matrix «ι» (Fin 2) ℂ) (i : «ι») (j : Fin 2) :
         ‖A i j‖ ≤ 1 + (twoColumnGram A j j).re := by
@@ -966,6 +975,7 @@ section PhysicalSchwartzCoordinates
 open scoped NNReal
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 /-- The real linear and quadratic parts of the physical phase are retained
 before whitening. The bilinear form need not be positive or symmetric for
@@ -983,8 +993,8 @@ theorem physicalRealPhase_temperate (ξ : X →L[ℝ] ℝ)
     (B : X →L[ℝ] X →L[ℝ] ℝ) : (physicalRealPhase ξ B).HasTemperateGrowth := by
   have hb : (fun x : X => B x x).HasTemperateGrowth :=
     B.bilinear_hasTemperateGrowth Function.HasTemperateGrowth.id Function.HasTemperateGrowth.id
-  unfold physicalRealPhase
-  fun_prop
+  have linear : (fun x : X => ξ x).HasTemperateGrowth := ξ.hasTemperateGrowth
+  exact linear.add ((Function.HasTemperateGrowth.const (E := X) (1/2:ℝ)).mul hb)
 
 theorem physicalSchwartzChirp_temperate (m : ℝ) (ξ : X →L[ℝ] ℝ)
     (B : X →L[ℝ] X →L[ℝ] ℝ) : (physicalSchwartzChirp m ξ B).HasTemperateGrowth := by
@@ -1015,9 +1025,10 @@ theorem physicalSchwartzChirp_add (m l : ℝ) (ξ : X →L[ℝ] ℝ)
 theorem physicalSchwartzChirp_conjugate (m : ℝ) (ξ : X →L[ℝ] ℝ)
     (B : X →L[ℝ] X →L[ℝ] ℝ) (x : X) :
     conj (physicalSchwartzChirp m ξ B x) = physicalSchwartzChirp (-m) ξ B x := by
-  simp only [physicalSchwartzChirp, Complex.exp_ofReal_mul_I, neg_mul,
-    Real.cos_neg, Real.sin_neg, map_add, map_mul, Complex.conj_ofReal,
-    Complex.conj_I, Complex.ofReal_neg]
+  unfold physicalSchwartzChirp
+  rw [neg_mul]
+  simp only [Complex.exp_ofReal_mul_I,Real.cos_neg, Real.sin_neg, map_add, map_mul,
+    Complex.conj_ofReal, Complex.conj_I, Complex.ofReal_neg]
   ring
 
 @[simp] theorem physicalSchwartzChirp_norm (m : ℝ) (ξ : X →L[ℝ] ℝ)
@@ -1174,11 +1185,11 @@ positive square-root normalization at a negative number. -/
 theorem physicalSchwartz_real_stress_conjugate {ν : Type*} [Fintype ν]
     (m : ℝ) (carrier connection : X → ν → ℝ) (direction : X → ν → X)
     (f : ν → SchwartzMap X ℂ) (x : X) :
-    conj (∑ j, Complex.I * (m : ℂ) * (carrier x j : ℂ) * f j x +
-      fderiv ℝ (f j) x (direction x j) + (connection x j : ℂ) * f j x) =
-    ∑ j, Complex.I * ((-m : ℝ) : ℂ) * (carrier x j : ℂ) * physicalSchwartzConjugate (f j) x +
+    conj (∑ j : ν, (Complex.I * (m : ℂ) * (carrier x j : ℂ) * f j x +
+      fderiv ℝ (f j) x (direction x j) + (connection x j : ℂ) * f j x)) =
+    ∑ j : ν, (Complex.I * ((-m : ℝ) : ℂ) * (carrier x j : ℂ) * physicalSchwartzConjugate (f j) x +
       fderiv ℝ (physicalSchwartzConjugate (f j)) x (direction x j) +
-        (connection x j : ℂ) * physicalSchwartzConjugate (f j) x := by
+        (connection x j : ℂ) * physicalSchwartzConjugate (f j) x) := by
   simp only [map_sum, map_add, map_mul, Complex.conj_I, Complex.conj_ofReal,
     physicalSchwartzConjugate_apply, physicalSchwartzConjugate_fderiv, Complex.ofReal_neg]
   apply Finset.sum_congr rfl
@@ -1191,11 +1202,11 @@ on the amplitude or on its two complex polarization columns. -/
 theorem physicalSchwartz_real_stress_negative {ν : Type*} [Fintype ν]
     (m : ℝ) (carrier connection : X → ν → ℝ) (direction : X → ν → X)
     (f : ν → SchwartzMap X ℂ) (g : X → ℂ)
-    (equation : ∀ x, (∑ j, Complex.I * (m : ℂ) * (carrier x j : ℂ) * f j x +
-      fderiv ℝ (f j) x (direction x j) + (connection x j : ℂ) * f j x) = g x) :
-    ∀ x, (∑ j, Complex.I * ((-m : ℝ) : ℂ) * (carrier x j : ℂ) * physicalSchwartzConjugate (f j) x +
+    (equation : ∀ x, (∑ j : ν, (Complex.I * (m : ℂ) * (carrier x j : ℂ) * f j x +
+      fderiv ℝ (f j) x (direction x j) + (connection x j : ℂ) * f j x)) = g x) :
+    ∀ x, (∑ j : ν, (Complex.I * ((-m : ℝ) : ℂ) * (carrier x j : ℂ) * physicalSchwartzConjugate (f j) x +
       fderiv ℝ (physicalSchwartzConjugate (f j)) x (direction x j) +
-        (connection x j : ℂ) * physicalSchwartzConjugate (f j) x) = conj (g x) := by
+        (connection x j : ℂ) * physicalSchwartzConjugate (f j) x)) = conj (g x) := by
   intro x
   rw [← physicalSchwartz_real_stress_conjugate, equation x]
 
@@ -1264,7 +1275,8 @@ theorem physicalRealSchwartzWave_hasSum {J : Type*} (m : ℝ) (ξ : X →L[ℝ] 
     HasSum (fun j => physicalRealSchwartzWave m ξ B e z (f j))
       (physicalRealSchwartzWave m ξ B e z g) := by
   have ht := ((physicalRealSchwartzWave m ξ B e z).continuous.tendsto g).comp h
-  simpa only [Function.comp_def, map_sum] using ht
+  simp only [Function.comp_def, map_sum] at ht
+  exact ht
 
 /-- The same convergent Schwartz expansion survives restoration of the
 physical coordinate and phase. This uses convergence in the full Schwartz
@@ -1275,13 +1287,15 @@ theorem physicalSchwartzTransport_hasSum {J : Type*} (m : ℝ) (ξ : X →L[ℝ]
     HasSum (fun j => physicalSchwartzTransport m ξ B e z (f j))
       (physicalSchwartzTransport m ξ B e z g) := by
   have ht := ((physicalSchwartzTransport m ξ B e z).continuous.tendsto g).comp h
-  simpa only [Function.comp_def, map_sum] using ht
+  simp only [Function.comp_def, map_sum] at ht
+  exact ht
 
 theorem physicalSchwartzConjugate_hasSum {J : Type*}
     (f : J → SchwartzMap X ℂ) (g : SchwartzMap X ℂ) (h : HasSum f g) :
     HasSum (fun j => physicalSchwartzConjugate (f j)) (physicalSchwartzConjugate g) := by
   have ht := ((physicalSchwartzConjugate (X := X)).continuous.tendsto g).comp h
-  simpa only [Function.comp_def, map_sum] using ht
+  simp only [Function.comp_def, map_sum] at ht
+  exact ht
 
 theorem physicalSchwartzTransport_conjugate_hasSum {J : Type*} (m : ℝ)
     (ξ : X →L[ℝ] ℝ) (B : X →L[ℝ] X →L[ℝ] ℝ) (e : X ≃L[ℝ] X) (z : X)
@@ -1379,7 +1393,7 @@ private theorem physicalSchwartz_fixed_parameter_jet {Q : Type*}
     _ ≤ ‖iteratedFDeriv ℝ n f (p,x)‖ * 1 := by
       apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
       simpa only [Finset.prod_const,Finset.card_univ,Fintype.card_fin] using
-        pow_le_one₀ (norm_nonneg L) hL n
+        pow_le_one₀ (n := n) (norm_nonneg L) hL
     _ = _ := mul_one _
 
 /-- A joint temperate-growth estimate pays all fixed-parameter slices on
@@ -1419,17 +1433,27 @@ including the centre, rather than from an assumed family estimate. -/
 theorem jointPhysicalSchwartzChirp_temperate :
     (jointPhysicalSchwartzChirp (X := X)).HasTemperateGrowth := by
   let v := fun p : PhysicalChirpData X × X => p.2-p.1.2.2.2
-  have hv : v.HasTemperateGrowth := by dsimp only [v]; fun_prop
+  let src := ContinuousLinearMap.fst ℝ (PhysicalChirpData X) X
+  let arg := ContinuousLinearMap.snd ℝ (PhysicalChirpData X) X
+  let lin := X →L[ℝ] ℝ
+  let quad := X →L[ℝ] X →L[ℝ] ℝ
+  let tail := (ContinuousLinearMap.snd ℝ ℝ (lin × quad × X)).comp src
+  let pair := (ContinuousLinearMap.snd ℝ lin (quad × X)).comp tail
+  let center := (ContinuousLinearMap.snd ℝ quad X).comp pair
+  have hv : v.HasTemperateGrowth := (arg - center).hasTemperateGrowth
+  have hξ := ((ContinuousLinearMap.fst ℝ lin (quad × X)).comp tail).hasTemperateGrowth
+  have hB := ((ContinuousLinearMap.fst ℝ quad X).comp pair).hasTemperateGrowth
+  have hm := ((ContinuousLinearMap.fst ℝ ℝ (lin × quad × X)).comp src).hasTemperateGrowth
   have hlin : (fun p : PhysicalChirpData X × X => p.1.2.1 (v p)).HasTemperateGrowth :=
-    (ContinuousLinearMap.id ℝ (X →L[ℝ] ℝ)).bilinear_hasTemperateGrowth (by fun_prop) hv
+    (ContinuousLinearMap.id ℝ (X →L[ℝ] ℝ)).bilinear_hasTemperateGrowth hξ hv
   have hfirst : (fun p : PhysicalChirpData X × X => p.1.2.2.1 (v p)).HasTemperateGrowth :=
     (ContinuousLinearMap.id ℝ (X →L[ℝ] X →L[ℝ] ℝ)).bilinear_hasTemperateGrowth
-      (by fun_prop) hv
+      hB hv
   have hquad : (fun p : PhysicalChirpData X × X => p.1.2.2.1 (v p) (v p)).HasTemperateGrowth :=
     (ContinuousLinearMap.id ℝ (X →L[ℝ] ℝ)).bilinear_hasTemperateGrowth hfirst hv
   have phase : (fun p : PhysicalChirpData X × X =>
       p.1.1*(p.1.2.1 (v p)+(1/2:ℝ)*p.1.2.2.1 (v p) (v p))).HasTemperateGrowth := by
-    fun_prop
+    exact hm.mul (hlin.add ((Function.HasTemperateGrowth.const (E := PhysicalChirpData X × X) (1/2:ℝ)).mul hquad))
   exact Complex.hasTemperateGrowth_exp_mul_I.comp phase
 
 theorem physicalSchwartzChirp_uniform_growth (R : ℝ) (hR : 0 ≤ R) (N : ℕ) :
@@ -1439,7 +1463,7 @@ theorem physicalSchwartzChirp_uniform_growth (R : ℝ) (hR : 0 ≤ R) (N : ℕ) 
         ‖iteratedFDeriv ℝ j (fun y => physicalSchwartzChirp m ξ B (y-z)) x‖ ≤
           C*(1+‖x‖)^l := by
   obtain ⟨l,C,hC,paid⟩ := physicalSchwartz_bounded_slice_growth
-    jointPhysicalSchwartzChirp jointPhysicalSchwartzChirp_temperate R hR N
+    (jointPhysicalSchwartzChirp (X := X)) jointPhysicalSchwartzChirp_temperate R hR N
   exact ⟨l,C,hC,fun m ξ B z hp j hj x => paid (m,ξ,B,z) hp j hj x⟩
 
 /-- The affine part of the same physical coordinate restoration. -/
@@ -1458,7 +1482,7 @@ theorem physicalSchwartzAffine_jet (e : X ≃L[ℝ] X) (z : X)
       ‖e.toContinuousLinearMap‖^j * ‖iteratedFDeriv ℝ j f (e (x-z))‖ := by
   change ‖iteratedFDeriv ℝ j (fun y => (f ∘ e) (y-z)) x‖ ≤ _
   rw [iteratedFDeriv_comp_sub]
-  rw [e.toContinuousLinearMap.iteratedFDeriv_comp_right f.smooth' (x-z) (i := j) (by simp)]
+  erw [e.toContinuousLinearMap.iteratedFDeriv_comp_right f.smooth' (x-z) (i := j) (by simp)]
   simpa only [Finset.prod_const,Finset.card_univ,Fintype.card_fin,mul_comm] using
     (iteratedFDeriv ℝ j f (e (x-z))).norm_compContinuousLinearMap_le
       (fun _ : Fin j => e.toContinuousLinearMap)
@@ -1512,7 +1536,7 @@ theorem physicalSchwartzTransport_uniform_prices (R : ℝ) (hR : 1 ≤ R) (k n :
   let y := e (x-z)
   have point (j : ℕ) (hj : j ≤ n) :
       (1+‖y‖)^(l+k)*‖iteratedFDeriv ℝ j f y‖ ≤ 2^(l+k)*Q :=
-    SchwartzMap.one_add_le_sup_seminorm_apply ℝ le_rfl hj f y
+    SchwartzMap.one_add_le_sup_seminorm_apply le_rfl hj f y
   have derivative (j : ℕ) (hj : j ≤ n) :
       ‖iteratedFDeriv ℝ j g x‖ ≤ R^n*‖iteratedFDeriv ℝ j f y‖ := by
     apply (physicalSchwartzAffine_jet e z f x j).trans
@@ -1744,13 +1768,25 @@ def jointPhysicalPhase (p : PhysicalTransportData X × X) : ℂ :=
   jointPhysicalSchwartzChirp (p.1.1,p.2)
 
 theorem jointPhysicalAffine_temperate :
-    (jointPhysicalAffine (X := X)).HasTemperateGrowth :=
-  (ContinuousLinearMap.id ℝ (X →L[ℝ] X)).bilinear_hasTemperateGrowth
-    (by fun_prop) (by fun_prop)
+    (jointPhysicalAffine (X := X)).HasTemperateGrowth := by
+  let src := ContinuousLinearMap.fst ℝ (PhysicalTransportData X) X
+  let arg := ContinuousLinearMap.snd ℝ (PhysicalTransportData X) X
+  let whiten := (ContinuousLinearMap.snd ℝ (PhysicalChirpData X) (X →L[ℝ] X)).comp src
+  let lin := X →L[ℝ] ℝ
+  let quad := X →L[ℝ] X →L[ℝ] ℝ
+  let chirp := (ContinuousLinearMap.fst ℝ (PhysicalChirpData X) (X →L[ℝ] X)).comp src
+  let tail := (ContinuousLinearMap.snd ℝ ℝ (lin × quad × X)).comp chirp
+  let pair := (ContinuousLinearMap.snd ℝ lin (quad × X)).comp tail
+  let center := (ContinuousLinearMap.snd ℝ quad X).comp pair
+  exact (ContinuousLinearMap.id ℝ (X →L[ℝ] X)).bilinear_hasTemperateGrowth
+    whiten.hasTemperateGrowth (arg - center).hasTemperateGrowth
 
 theorem jointPhysicalPhase_temperate :
-    (jointPhysicalPhase (X := X)).HasTemperateGrowth :=
-  jointPhysicalSchwartzChirp_temperate.comp (by fun_prop)
+    (jointPhysicalPhase (X := X)).HasTemperateGrowth := by
+  let chirp := (ContinuousLinearMap.fst ℝ (PhysicalChirpData X) (X →L[ℝ] X)).comp
+    (ContinuousLinearMap.fst ℝ (PhysicalTransportData X) X)
+  let slice := chirp.prod (ContinuousLinearMap.snd ℝ (PhysicalTransportData X) X)
+  exact jointPhysicalSchwartzChirp_temperate.comp slice.hasTemperateGrowth
 
 /-- Simultaneous variation of the phase, centre and real coordinate map,
 with the same original Schwartz amplitude. -/
@@ -1808,7 +1844,7 @@ private theorem jointPhysicalSchwartzRestore_price_of_growth
   have hF : 0 ≤ F := by dsimp only [F]; positivity
   have point (i : ℕ) (hi : i ≤ n) : ‖iteratedFDeriv ℝ i f y‖ ≤ F := by
     apply (le_div_iff₀' den).mpr
-    exact SchwartzMap.one_add_le_sup_seminorm_apply ℝ le_rfl hi f y
+    exact SchwartzMap.one_add_le_sup_seminorm_apply le_rfl hi f y
   let J := («D»+1)*(1+‖x‖)^v
   have hJ : 1 ≤ J := by
     have first : 1 ≤ «D»+1 := by linarith
@@ -2049,7 +2085,7 @@ theorem physicalSchwartzUntransport_rescaledSource_L2_price
   have onInverse : (slots.sup p) v ≤ invFee*Q := by
     apply Seminorm.finset_sup_apply_le (mul_nonneg hiFee hQ)
     intro i hi
-    have weight : loss i+i.1 ≤ K := Finset.le_sup hi
+    have weight : loss i+i.1 ≤ K := Finset.le_sup (f := fun i => loss i+i.1) hi
     have order : i.2 ≤ N := Finset.le_sup hi
     exact (inversePrice i m ξ B e hp he hei f).trans (mul_le_mul
       (Finset.single_le_sum (fun j _ => hc j) hi) (physicalSchwartz_rectangle_mono weight order f)
@@ -2255,7 +2291,7 @@ theorem movingPhysicalSchwartzValue_negative_jet_le
     apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
     intro u
     simp
-  have price := Complex.conjCLE.toContinuousLinearMap.norm_iteratedFDeriv_comp_left
+  have price := Complex.conjCLE.toContinuousLinearMap.norm_iteratedFDeriv_comp_left (x := t)
     (movingPhysicalSchwartzValue_smooth m ξ B e z x f smooth).contDiffAt
       (n := j) (by simp)
   exact price.trans (by
@@ -2332,9 +2368,8 @@ theorem jointPhysicalSchwartzRestore_finite_family_prices
         _ = (N.choose j:ℝ)*‖iteratedFDeriv ℝ j (c i) t‖*
             (w*‖iteratedFDeriv ℝ (N-j) (F i) t‖) := by ring
         _ ≤ (N.choose j:ℝ)*(A*J^j)*((C*R^p*J^(N-j))*Q i) := by
-          gcongr
-          · exact coef i j hjn
-          · exact lower i (N-j) (Nat.sub_le N j)
+          exact mul_le_mul (mul_le_mul_of_nonneg_left (coef i j hjn) (Nat.cast_nonneg _))
+            (lower i (N-j) (Nat.sub_le N j)) (mul_nonneg hw (norm_nonneg _)) (by positivity)
         _ = (N.choose j:ℝ)*(A*C*R^p*(J^j*J^(N-j))*Q i) := by ring
         _ = _ := by rw [← pow_add,add]
     have binomial : (∑ j ∈ Finset.range (N+1), (N.choose j:ℝ)) = 2^N := by
@@ -2915,7 +2950,8 @@ private theorem physicalHermite_cut_row_composition_bound
       apply physical_unit_jet_at regP hP
       intro i hi
       have paid := physical_rescaled_jet_at P c Y hd b (fun j hj => proj.budget.2.2 j hj _ hit) i hi
-      simpa only [max_eq_left ((div_le_one b.property).mpr fit),one_pow,one_mul] using paid
+      simp only [max_eq_left ((div_le_one b.property).mpr fit),one_pow,one_mul] at paid
+      exact paid
     let ev : (S →L[ℝ] S) →L[ℝ] S := ContinuousLinearMap.apply ℝ S t
     have eNorm : ‖ev‖ ≤ ‖t‖ := by
       apply ev.opNorm_le_bound (norm_nonneg _)
@@ -2932,7 +2968,8 @@ private theorem physicalHermite_cut_row_composition_bound
     have profile : ForcingJet N unit O {Y} (p : X → ℝ) quad := by
       apply physical_unit_jet_at p.smooth'.contDiffOn (Finset.sum_nonneg fun _ _ => norm_nonneg _)
       intro i hi
-      exact Finset.single_le_sum (fun j _ => norm_nonneg _) (Finset.mem_range_succ_iff.mpr hi)
+      exact Finset.single_le_sum (f := fun j => ‖iteratedFDeriv ℝ j (p : X → ℝ) Y‖)
+        (fun _ _ => norm_nonneg _) (Finset.mem_range_succ_iff.mpr hi)
     have cutAt : ForcingJet N unit O {Y} (χ ∘ x) cutFee :=
       physical_unit_jet_at ((contDiffOn_univ.mp cut.smooth).comp affine).contDiffOn cutNN
         (physical_rescaled_jet_at χ c Y hd bχ (fun i hi => cut.budget.2.2 i hi _ (Set.mem_univ _)))
@@ -3123,7 +3160,7 @@ private theorem exists_physicalHermite_geometry_row_cost
       (EuclideanSpace.equiv (Fin q) ℝ).symm.toContinuousLinearMap).comp
         ((ContinuousLinearMap.piEquivL ℝ S (fun _ : Fin q => ℝ)).toContinuousLinearMap.comp reads)
   let MB := ‖A‖ * max 0 Rrows
-  have hMB : 0 ≤ MB := mul_nonneg (norm_nonneg _) (le_max_left _ _)
+  have hMB : 0 ≤ MB := mul_nonneg (norm_nonneg A) (le_max_left _ _)
   refine ⟨MB,hMB,?_⟩
   intro b Ω K Δ hΔ op inside μ cG G₀ F₀ E₀ G frame strength geo B
   let row := fun i : Fin q => normalizedNormalShapeRow μ G (physicalShapeColumns frame strength i)
