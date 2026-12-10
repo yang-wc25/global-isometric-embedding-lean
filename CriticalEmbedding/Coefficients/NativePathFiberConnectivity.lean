@@ -218,7 +218,6 @@ def blendTime (r u v : unitInterval) : unitInterval :=
 
 theorem blendTime_cont : Continuous (fun p : unitInterval × unitInterval × unitInterval => blendTime p.1 p.2.1 p.2.2) := by
   apply Continuous.subtype_mk
-  unfold blendTime
   fun_prop
 
 @[simp] theorem blendTime_zero (u v : unitInterval) : blendTime 0 u v=u := Subtype.ext (by simp [blendTime])
