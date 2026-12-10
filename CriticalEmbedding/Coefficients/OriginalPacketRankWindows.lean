@@ -227,7 +227,7 @@ local notation "atLift" v:max => (extChartAt IM c x,v,pulse.val)
 local notation "chartG" => nativeIntegerHeldChart (I := IM) b c «D» raw z m ρ θ d ds δ C code ε
 local notation "eOld" => originalStressFrame (I := IM) b c x hx
 
-set_option maxHeartbeats 1000000 in
+set_option maxHeartbeats 1600000 in
 /-- All paid rows and every residual coordinate, in the actual source
 stress chart and a fixed frame of this reference normal. The angular
 lift varies freely on the entire real parameter space. -/
@@ -237,14 +237,15 @@ def fixedAnglePacketChart (v : Angles) : StressCoord →L[ℝ] CriticalEmbedding
     | .inr (.inl _) => (paidProjection «D» (Fin.last «D».beforePulse)).comp (chartG (atLift v))
     | .inr (.inr i) => ∑ l : OldLine n,
         (inner ℝ (frame ((EuclideanSpace.basisFun Rest ℝ) i))
-          (seed.parameterNormal x (a l) (integerEnergyValue z.oldRows (liftAngles v) l) : Nrm x) : ℝ) •
+          ((show FourEnergy →ₗ[ℝ] Nrm x from seed.parameterNormal x (a l))
+            (integerEnergyValue z.oldRows (liftAngles v) l) : Nrm x) : ℝ) •
           (originalMaskedOptional (I := IM) «D» raw z sf ds x l).comp (eOld).toContinuousLinearMap
 
 local notation "Hangle" => fixedAnglePacketChart «D» raw z seed m ρ sf θ d ds ε δ C code b
   lo hi a c x hx pulse names frame
 
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 1000000
+set_option maxHeartbeats 1600000
 theorem fixedAnglePacketChart_read
     (hf : ∀ j, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j))
     (hs : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ (terminalSolvedScalars «D» raw z m ρ θ ds ε))
@@ -257,10 +258,10 @@ theorem fixedAnglePacketChart_read
     hf hs x hx v pulse Q i
   obtain ⟨i,rfl⟩ := names.symm.surjective j
   rcases i with i | (⟨⟩ | i)
-  · simpa only [fixedAnglePacketChart,stackEuclidean_apply,names.apply_symm_apply,paidProjection,
+  · simpa only [full,mark,fixedAnglePacketChart,stackEuclidean_apply,names.apply_symm_apply,paidProjection,
       ContinuousLinearMap.comp_apply,innerSL_apply_apply,EuclideanSpace.basisFun_inner,
       completePacketOperator,LinearMap.pi_apply,LinearMap.comp_apply,LinearMap.proj_apply] using paid i.castSucc
-  · simpa only [fixedAnglePacketChart,stackEuclidean_apply,names.apply_symm_apply,paidProjection,
+  · simpa only [full,mark,fixedAnglePacketChart,stackEuclidean_apply,names.apply_symm_apply,paidProjection,
       ContinuousLinearMap.comp_apply,innerSL_apply_apply,EuclideanSpace.basisFun_inner,
       completePacketOperator,LinearMap.pi_apply,LinearMap.comp_apply,LinearMap.proj_apply] using paid (Fin.last «D».beforePulse)
   · simp only [fixedAnglePacketChart,stackEuclidean_apply,names.apply_symm_apply,ContinuousLinearMap.sum_apply,
