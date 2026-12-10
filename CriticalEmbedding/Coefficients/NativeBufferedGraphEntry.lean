@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeElectedMetricHistory
+import CriticalEmbedding.Coefficients.NativeRespondingMetricJets
 import CriticalEmbedding.Convergence.PhysicalRawGraphEntry
 
 /-! Use the actual cutoff supports of the buffered atlas. The single
@@ -12,10 +12,11 @@ namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open Set Function Manifold Topology Bundle GlobalEmbedding.Paper CriticalEmbedding.Reference
   Installation Installation.FiniteInstallationFamily Convergence Convergence.Smoothing
 open scoped Classical ContDiff
+set_option synthInstance.maxHeartbeats 120000
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
-  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M] {ι : Type*} [Fintype ι]
+  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M] {«ι» : Type*} [Fintype «ι»]
 local notation "X" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,X)
 local notation "Amb" => ReferenceAmbient n
@@ -26,12 +27,12 @@ variable {g g₀ : Draft.Metric n M} {h₇ : 7≤n} {height : M → CriticalEmbe
   {H : Phase1.CovariantTwoTensorField n M}
 local notation "physical" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
 local notation "Placed" => OriginalGraphAt g₀ g h₇ height s dist cb db f P H A charge η u
-local notation "blocks" atlas => (fun i => tsupport (BufferedScalarAtlas.cutoff atlas i))
+local notation "blocks" atlas:arg => (fun i => tsupport (BufferedScalarAtlas.cutoff atlas i))
 
 /-- Both the tensor and horizontal components use the actual support
 stored by the atlas. The final component concerns the critical graph in
 exactly the same charts, with the same center, scale and observation. -/
-theorem OriginalGraphAt.buffered_tables (place : Placed) (atlas : BufferedScalarAtlas ι n M)
+theorem OriginalGraphAt.buffered_tables (place : Placed) (atlas : BufferedScalarAtlas «ι» n M)
     (jets : OriginalMetricJets g H u atlas.chart (blocks atlas) μ (h/2) physical)
     (J : ℕ) (cap : ℝ) (hcap : 0<cap) :
     ∃ r : {a : ℝ // 0<a},(r:ℝ)≤cap ∧ (r:ℝ)≤1 ∧ RawHorizontalNativeTables atlas g₀ H u μ h J r ∧
@@ -56,10 +57,10 @@ theorem OriginalGraphAt.buffered_tables (place : Placed) (atlas : BufferedScalar
 
 /-- The chart price and the requested accuracy select one horizontal
 map. Every later order and radius cap sees that same map. -/
-theorem responding_graph_on_buffered_atlas (atlas : BufferedScalarAtlas ι n M)
+theorem responding_graph_on_buffered_atlas (atlas : BufferedScalarAtlas «ι» n M)
     (debit : ℝ → Phase1.CovariantTwoTensorField n M)
     (smooth : Phase1.IsSmoothSymmetricTensor (debit A))
-    (buy : ∀ η> (0:ℝ),RespondingGraph g₀ g h₇ height s dist cb db f P debit A η charge)
+    (buy : ∀ η> (0:ℝ),metricJetResponse g₀ g h₇ height s dist cb db f P debit A η charge)
     (hμ : 0<μ) (hh : 0<h) :
     ∃ η> (0:ℝ),∃ u : M → Amb,OriginalGraphAt g₀ g h₇ height s dist cb db f P (debit A) A charge η u ∧
       ∀ (J : ℕ) (cap : ℝ),0<cap → ∃ r : {a : ℝ // 0<a},(r:ℝ)≤cap ∧ (r:ℝ)≤1 ∧
