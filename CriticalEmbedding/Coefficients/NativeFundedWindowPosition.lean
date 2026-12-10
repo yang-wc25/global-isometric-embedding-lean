@@ -8,7 +8,7 @@ observation window. -/
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 2200000
+set_option maxHeartbeats 2700000
 set_option synthInstance.maxHeartbeats 200000
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -71,8 +71,18 @@ private theorem funded_position_phase_smooth (T : TerminalFourierData Reg Res Mo
     (slow : ContMDiff (IW n) 𝓘(ℝ,Reg → ℝ) ∞ T.slow) (o : MainPacket.Event (physicalTerminalLabels «D») N) :
     ContMDiff (IW n) 𝓘(ℝ,ℝ) ∞ (terminalEventAngle (n:=n) T «D» L receive o) := by
   intro x
-  let row := (terminalCarriedChart T «D» L receive (fun _ : Eu n => x)).eventRow o
-  have f : terminalEventAngle (n:=n) T «D» L receive o=T.read row := by funext y; exact div_one _
+  let pin := fun _ : Eu n => x
+  let p := terminalCarriedChart T «D» L receive pin
+  let row := p.eventRow o
+  have f : terminalEventAngle (n:=n) T «D» L receive o=T.read row := by
+    funext y
+    let q := terminalCarriedChart T «D» L receive (fun _ : Eu n => y)
+    have same (i : physicalTerminalLabels «D») : q.row i=p.row i := by cases i <;> rfl
+    have eq : q.eventRow o=p.eventRow o := by
+      cases o <;> simp only [MainPacket.eventRow,MainPacket.atomRow,same]
+    change q.slow 0 (q.eventRow o) = T.read row y
+    rw [eq]
+    exact div_one (T.read row y)
   rw [f]
   exact positionReadSmooth T slow row x
 end OriginalWindow
@@ -108,9 +118,6 @@ local notation "Local" => Window (Register n) (physicalTerminalLabels H) (Fin «
   n (criticalDim n) (criticalDim n)
 variable (baseWindow : Local) (payScale : (ChartPlan).Entry → ℝ) (payWidth : (ChartPlan).Entry → Installation.TerminalMetricBudget.Scale)
 local notation "start" => withRegisteredNativeInvoice (N := criticalDim n) «D» H z m raw ε pieces inv baseWindow payScale payWidth
-local notation "working" => jetWithNativeTangentLift (receiptCarriedWindow (terminalFourierChartData T inv)
-  (terminalDebitChartData H inv) (fun y => L ((inv) y)) id id (fun i => phase i ∘ inv)
-  (fun i => strength i ∘ inv) (F ∘ inv) start)
 local notation "Qlast" => (fun x : M => fundedTerminalWeakReader (L x))
 local notation "Alast" => (fun i x => fundedTerminalNamedAxis (L x) i)
 local notation "endMap" s:arg μ:arg C:arg => terminalInstalledMap T H Qlast Alast pay F s μ C
@@ -125,20 +132,27 @@ theorem funded_window_position
     (ph : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (phase i))
     (s : Installation.TerminalMetricBudget.Scale) (μ C₀ : ℝ) (sr : baseWindow.scale=s) (mu : baseWindow.μ=μ) (co : baseWindow.C=C₀)
     (op : IsOpen baseWindow.domain) (domain : MapsTo baseWindow.point baseWindow.domain U) :
-    let w := working
+    let pull := (e.symm : Model → M)
+    let registered : Local := withRegisteredNativeInvoice (N:=criticalDim n) «D» H z m raw ε pieces pull baseWindow payScale payWidth
+    let bare : Local := receiptCarriedWindow (m:=«D».beforePulse) (N:=criticalDim n)
+      (W := fun y : Model => Nrm (pull y))
+      (terminalFourierChartData T pull) (terminalDebitChartData H pull)
+      (fun y => L (pull y)) id id
+      (fun i => phase i ∘ pull) (fun i => strength i ∘ pull) (F ∘ pull) registered
+    let w : Local := jetWithNativeTangentLift bare
     let Fnew := endMap s μ C₀
     w.old=nativePosition (F ∘ inv) w.center w.scale ∧
       (∀ y∈w.domain,(Fnew-F) ((inv) (w.point y))=(w.scale:ℝ) • w.Z y) ∧
       EqOn (nativePosition (Fnew ∘ inv) w.center w.scale)
         (fun y => (w.old+w.Z) y-(w.scale:ℝ)⁻¹ • (Fnew-F) ((inv) w.center)) w.domain := by
-  intro w Fnew
+  intro pull registered bare w Fnew
   have matRead : (pay).Reads w e U :=
     native_funded_materials_read (N := criticalDim n) «D» H z m raw rawSmooth ε pieces T L
       phase strength slow ph e he U target F baseWindow payScale payWidth
   have phaseOK (o) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ ((pay).phase o) := funded_position_phase_smooth T H L id slow o
   have lift : ∀ y∈w.domain,∀ ξ : StrongDual ℝ Model,
       w.lift (w.point y) ((InnerProductSpace.toDual ℝ Model).symm ξ)=dualTangentLift (fderiv ℝ w.old y) ξ :=
-    fun y _ ξ => position_actual_lift _ y ξ
+    fun y _ ξ => position_actual_lift bare y ξ
   have same : w.old=nativePosition (F ∘ inv) w.center w.scale := rfl
   obtain ⟨strong,tangent⟩ := terminalReceiverPositions_native_read (pay) F w e he U opened target op domain
     hF inj phaseOK (fun _ _ => rfl) lift matRead
