@@ -1,6 +1,6 @@
 import CriticalEmbedding.Convergence.BufferedPairMoments
 import CriticalEmbedding.Coefficients.NativeFundedShapeDomains
-import CriticalEmbedding.Coefficients.NativeFundedSeedStarts
+import CriticalEmbedding.Coefficients.NativePrefixChartMaterials
 
 /-! Finite simultaneous localization of the positive material cutoff
 and the original normal frame. Its balls and all prefix collars are
@@ -112,7 +112,7 @@ theorem exists_funded_polar_chart_cover (atlas : BufferedScalarAtlas «ι» n M)
     let c := e x
     have inv : e.symm c=x := e.left_inv hs
     have inTarget : c∈e.target := e.map_source hs
-    have isIn : e.symm c∈P a := inv.symm ▸ ha
+    have isIn : e.symm c∈P a := by rw [inv]; exact ha
     have «near» : (e.symm : X→M) ⁻¹' P a ∈ 𝓝 c :=
       (e.symm.continuousAt inTarget).preimage_mem_nhds ((opened a).mem_nhds isIn)
     have all : Metric.ball c atlas.radius ∩ ((e.symm : X→M) ⁻¹' P a) ∈ 𝓝 c :=
@@ -145,7 +145,7 @@ def collarRadius (r : ℝ) (j : ℕ) : ℝ := r/4+r/((j:ℝ)+2)
 private theorem collar_strict {r : ℝ} (hr : 0<r) (j : ℕ) :
     collarRadius r (j+1)<collarRadius r j := by
   unfold collarRadius
-  apply add_lt_add_left
+  refine add_lt_add_of_le_of_lt (le_refl _) ?_
   apply div_lt_div_of_pos_left hr (by positivity)
   push_cast
   linarith
@@ -191,7 +191,7 @@ theorem stage_collars {atlas : BufferedScalarAtlas «ι» n M} {U : PrefixChartC
 material ball. Its open domain and compact material core are contained
 in the already funded old observations. -/
 theorem native_observation_rooms {atlas : BufferedScalarAtlas «ι» n M} {U : PrefixChartCollars atlas m}
-    {P : A→Set M} (C : FundedPolarChartCover atlas U P) (center : «ι»→X) (s : Scale) (x : M) :
+    {P : A→Set M} (C : FundedPolarChartCover atlas U P) (center : «ι»→X) (s : FiniteInstallationFamily.Scale) (x : M) :
     ∃ a∈C.centers, ∃ y : X,
       let i := C.chart a
       let c := atlas.chart i a
