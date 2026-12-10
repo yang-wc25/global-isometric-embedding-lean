@@ -47,12 +47,15 @@ theorem energyHemisphere_derivative (R : I → ℝ) (hR : ∀ i,0<R i) (a : I �
     simpa only [map_zero] using hemispherePoint_tangent_hasFDerivAt_zero (hR i) (a i)
   exact hi.comp 0 ev.hasFDerivAt
 
-def hemispherePositive (a : I → V) : Set (I → V) := {B | ∀ i,0<inner ℝ (a i) (B i)}
+def hemispherePositive (a : I → V) : Set (I → V) := {B | ∀ i, 0 < inner ℝ (a i) (B i)}
 
 theorem isOpen_hemispherePositive (a : I → V) : IsOpen (hemispherePositive a) := by
-  change IsOpen {B : I → V | ∀ i,0<inner ℝ (a i) (B i)}
+  change IsOpen {B : I → V | ∀ i, 0 < inner ℝ (a i) (B i)}
   simp only [Set.setOf_forall]
-  exact isOpen_iInter_of_finite fun i => (isOpen_hemisphereHalfSpace (a i)).preimage (continuous_apply i)
+  apply isOpen_iInter_of_finite
+  intro i
+  have eval : Continuous (fun B : I → V => B i) := continuous_apply i
+  exact (isOpen_hemisphereHalfSpace (a i)).preimage eval
 
 def energyProductCoordinates (R : I → ℝ) (a : I → V) (B : I → V) : EnergyTangentProduct a :=
   fun i => (innerSL ℝ (a i)).toLinearMap.ker.orthogonalProjectionOnto (hemisphereCoordinates (R i) (a i) (B i))
@@ -116,6 +119,8 @@ end IndependentCharts
 
 section Rank
 
+open Incidence.FundedGraph (OldLine)
+
 variable {n w : ℕ} {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
 /-- Dimension of the actual independent sphere parameters, including
@@ -125,7 +130,7 @@ theorem energyTangentProduct_finrank {I V : Type*} [Fintype I] [NormedAddCommGro
     Module.finrank ℝ (EnergyTangentProduct a)=Fintype.card I*(Module.finrank ℝ V-1) := by
   have dim (i : I) : Module.finrank ℝ (innerSL ℝ (a i)).toLinearMap.ker=Module.finrank ℝ V-1 := by
     let L : V →L[ℝ] ℝ := innerSL ℝ (a i)
-    have on : Surjective L := by
+    have hsurj : Surjective L := by
       intro c
       refine ⟨(c/inner ℝ (a i) (a i)) • a i,?_⟩
       calc
@@ -133,14 +138,14 @@ theorem energyTangentProduct_finrank {I V : Type*} [Fintype I] [NormedAddCommGro
             (c / inner ℝ (a i) (a i)) * inner ℝ (a i) (a i) := real_inner_smul_right _ _ _
         _ = c := div_mul_cancel₀ _ (real_inner_self_pos.mpr (live i)).ne'
     have rk := L.toLinearMap.finrank_range_add_finrank_ker
-    rw [LinearMap.range_eq_top.mpr on,finrank_top,Module.finrank_self] at rk
+    rw [LinearMap.range_eq_top.mpr hsurj,finrank_top,Module.finrank_self] at rk
     change Module.finrank ℝ L.toLinearMap.ker=_
     omega
   calc
     Module.finrank ℝ (EnergyTangentProduct a) = ∑ i : I, Module.finrank ℝ (innerSL ℝ (a i)).toLinearMap.ker :=
       Module.finrank_pi_fintype ℝ
     _ = ∑ _ : I, (Module.finrank ℝ V - 1) := Finset.sum_congr rfl (fun i _ => dim i)
-    _ = _ := by simp only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
+    _ = _ := by simp [nsmul_eq_mul]
 
 /-- Holding the entire polynomial fixed, the marked section derivative
 on the product-sphere variables is onto. It uses the same four-column
@@ -165,7 +170,7 @@ theorem energyProduct_read_onto (R : OldLine n → ℝ) (hR : ∀ i,0<R i)
   let t : EnergyTangentProduct a.val := fun i => ⟨fourEnergyColumns (v.val i),by
     change inner ℝ (a.val i) (fourEnergyColumns (v.val i))=0
     rw [← hB i]
-    exact v.property i (Finset.mem_univ _)⟩
+    exact v.property i (Set.mem_univ i)⟩
   have embedded : energyProductInclusion a.val t = fun i => fourEnergyColumns (v.val i) :=
     funext fun _ => rfl
   refine ⟨t,?_⟩
