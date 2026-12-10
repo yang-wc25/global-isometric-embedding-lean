@@ -152,6 +152,8 @@ local notation "unitData" => mixedComponentData (fun a ↦ {(old a) with seed :=
 local notation "Qₚ" => mixedChartSelection (Lₚ).demand U V Z (Lₚ).phase (Lₚ).wavelength i
 local notation "Kₚ" => mixedChartLift Lₚ U V Z i
 
+include j value error
+
 theorem prepaid_component_symbols :
     (data).wavelength = (baseData).wavelength ∧ (data).carrier = (baseData).carrier ∧
     (data).principal = (baseData).principal ∧ (data).meanValue = (baseData).meanValue ∧ (data).meanError = (baseData).meanError :=
