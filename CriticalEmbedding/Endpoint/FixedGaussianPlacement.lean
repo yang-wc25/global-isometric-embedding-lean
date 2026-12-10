@@ -336,7 +336,7 @@ def fixedGaussian_primary_cover {«ι» : Type*} [Fintype «ι»] (site : MixedP
     (m d : ℕ) (K fee : ℝ)
     (cost : SampledPrimaryCosts (fixedLabelCells N) R.indexMass id ((fixedGaussianPrimary material).select R.node)
       (sampledGaussianWave R material) site m d K fee) :
-    MixedPrimaryCover site (cost.components _ R.indexMass id ((fixedGaussianPrimary material).select R.node)
+    MixedPrimaryCover site (cost.components (fixedLabelCells N) R.indexMass id ((fixedGaussianPrimary material).select R.node)
       (sampledGaussianWave R material)).selected := by
   refine R.primaryCover (fixedGaussianPrimary material) (sampledGaussianWave R material) site m d cost
     (fun i ↦ source (R.node i)) (fun i ↦ (material (R.node i)).footprint) ?_ ?_
@@ -464,6 +464,13 @@ theorem fixedWindowOperator_smooth (χ : X → ℝ) (ξ : P → X →L[ℝ] ℝ)
     ContDiff ℝ ∞ (fixedWindowOperator χ ξ a b) := by
   let amp := fun (f : T → Y) (t : T) ↦ χ t.2 • f t
   have smoothAmp (f : T → Y) (hf : ContDiff ℝ ∞ f) : ContDiff ℝ ∞ (amp f) := (hχ.comp contDiff_snd).smul hf
+  let smulOp : StrongDual ℝ X →L[ℝ] Y →L[ℝ] (X →L[ℝ] Y) := ContinuousLinearMap.smulRightL ℝ X Y
+  have smulSmooth : ContDiff ℝ ∞ (fun v : StrongDual ℝ X ↦ smulOp v) := smulOp.contDiff
+  have attach (ξ₀ : T → StrongDual ℝ X) (hξ₀ : ContDiff ℝ ∞ ξ₀)
+      (b₀ : T → Y) (hb₀ : ContDiff ℝ ∞ b₀) :
+      ContDiff ℝ ∞ (fun t ↦ (ξ₀ t).smulRight (b₀ t)) := by
+    have lifted := smulSmooth.comp hξ₀
+    exact lifted.clm_apply hb₀
   let grad := fun (f : T → Y) (t : T) ↦ fderiv ℝ (fun y ↦ amp f (t.1,y)) t.2-(innerSL ℝ t.2).smulRight (amp f t)
   have smoothGrad (f : T → Y) (hf : ContDiff ℝ ∞ f) : ContDiff ℝ ∞ (grad f) := by
     have family : ContDiff ℝ ∞ (Function.uncurry fun (t : T) (y : X) ↦ amp f (t.1,y)) :=
@@ -471,13 +478,14 @@ theorem fixedWindowOperator_smooth (χ : X → ℝ) (ξ : P → X →L[ℝ] ℝ)
     have slope : ContDiff ℝ ∞ (fun t : T ↦ fderiv ℝ (fun y ↦ amp f (t.1,y)) t.2) :=
       family.fderiv contDiff_snd (by simp)
     have part : ContDiff ℝ ∞ (fun t : T ↦ (innerSL ℝ t.2).smulRight (amp f t)) :=
-      ((((ContinuousLinearMap.smulRightL ℝ X Y).comp (innerSL ℝ (E := X))).contDiff).comp
-        (contDiff_snd : ContDiff ℝ ∞ (Prod.snd : T → X))).clm_apply (smoothAmp f hf)
+      attach (fun t ↦ innerSL ℝ t.2)
+        ((innerSL ℝ (E := X)).contDiff.comp (contDiff_snd : ContDiff ℝ ∞ (Prod.snd : T → X)))
+        (amp f) (smoothAmp f hf)
     exact slope.sub part
   have coeff : ContDiff ℝ ∞ (fun t : T ↦ ξ t.1.2) := hξ.comp (contDiff_snd.comp contDiff_fst)
   have rank (f : T → Y) (hf : ContDiff ℝ ∞ f) :
       ContDiff ℝ ∞ (fun t : T ↦ (ξ t.1.2).smulRight (amp f t)) :=
-    ((ContinuousLinearMap.smulRightL ℝ X Y).contDiff.comp coeff).clm_apply (smoothAmp f hf)
+    attach (fun t ↦ ξ t.1.2) coeff (amp f) (smoothAmp f hf)
   have width : ContDiff ℝ ∞ (fun t : T ↦ t.1.1) := contDiff_fst.comp contDiff_fst
   have env := envelope_smooth.comp (contDiff_snd : ContDiff ℝ ∞ (Prod.snd : T → X))
   exact (env.smul ((width.smul (smoothGrad a ha)).sub (rank b hb))).prodMk
