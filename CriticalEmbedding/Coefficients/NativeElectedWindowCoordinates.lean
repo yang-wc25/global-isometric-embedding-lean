@@ -162,7 +162,6 @@ local notation "reference" => Debit (fun _ => 1) 1 1 1
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 local notation "Group" => DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))
 local notation "Site" => RetainedSite n («D».beforePulse+1)
-local notation "Split" => (∀ x : M,WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target)
 local notation "Point" => Icc (materialPulseLower 4) (materialPulseUpper 4)
 local notation "Ev" => MainPacket.Event (physicalTerminalLabels reference) (criticalDim n)
 
@@ -195,18 +194,46 @@ theorem elected_chart_rows (pull : Model → M) (pulse : M → Pulse) :
       Sigma.fst (@firstPublic n) (@secondPublic n) Installation.MasterSeparationWindow.register z.oldRows
       z.elementary = T := rfl
 
+private theorem copy_plan_by_event {U V W : Type*} {d' : ℕ} (P Q : CopyPlan U V W d')
+    (each : ∀ v c, P.scheme v c = Q.scheme v c ∧ P.partition v c = Q.partition v c ∧
+      P.shiftFirst v c = Q.shiftFirst v c ∧ P.baseFirst v c = Q.baseFirst v c ∧
+      P.stepFirst v c = Q.stepFirst v c) : P = Q := by
+  have h₁ : P.scheme = Q.scheme := funext fun v => funext fun c => (each v c).1
+  have h₂ : P.partition = Q.partition := funext fun v => funext fun c => (each v c).2.1
+  have h₃ : P.shiftFirst = Q.shiftFirst := funext fun v => funext fun c => (each v c).2.2.1
+  have h₄ : P.baseFirst = Q.baseFirst := funext fun v => funext fun c => (each v c).2.2.2.1
+  have h₅ : P.stepFirst = Q.stepFirst := funext fun v => funext fun c => (each v c).2.2.2.2
+  cases P
+  cases Q
+  dsimp only at h₁ h₂ h₃ h₄ h₅
+  cases h₁
+  cases h₂
+  cases h₃
+  cases h₄
+  cases h₅
+  rfl
+
 /-- Insertion of the actual terminal ratio does not change the charged
 event or its copy partition. -/
 theorem elected_chart_plan (pull : Model → M) (ψ : Group → Fin 2 → M → ℝ)
     (o : Fin «D».beforePulse → ℝ) (p t s : ℝ) :
     nativeInvoicePlan («N»:=N) «D» z m raw pull ε ψ (terminalDebitChartData (Debit o p t s) pull)=
-      nativeInvoicePlan («N»:=N) «D» z m raw pull ε ψ (terminalDebitChartData (Debit (fun _ => 1) 1 1 s) pull) := rfl
+      nativeInvoicePlan («N»:=N) «D» z m raw pull ε ψ (terminalDebitChartData (Debit (fun _ => 1) 1 1 s) pull) := by
+  apply copy_plan_by_event
+  intro v c
+  cases v with
+  | inl pair =>
+    rcases pair with ⟨⟨⟨i,h⟩,⟨j,k⟩⟩,tag⟩
+    cases i <;> cases j <;> exact ⟨rfl,rfl,rfl,rfl,rfl⟩
+  | inr recvr =>
+    rcases recvr with ⟨⟨i,h⟩,tag⟩
+    cases i <;> exact ⟨rfl,rfl,rfl,rfl,rfl⟩
 
 /-- The actual whole window, including tangent position and all donor
 columns, reads the early mask, named coordinates and integer phases.
 The starting window carries the displayed ratios in either expression. -/
 theorem elected_chart_working_window (pull : Model → M) (pulse : M → Pulse)
-    (L : Split) (phase size : Ax → M → ℝ) (physical : M → Target)
+    (L : ∀ x : M, WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target) (phase size : Ax → M → ℝ) (physical : M → Target)
     (ψ : Group → Fin 2 → M → ℝ) (o : Fin «D».beforePulse → ℝ) (p t s : ℝ)
     (fund : ℝ) (r : Installation.FiniteInstallationFamily.Scale) (start : Win) :
     let Ha := terminalDebitChartData (Debit (fun _ => 1) 1 1 s) pull
@@ -219,7 +246,32 @@ theorem elected_chart_working_window (pull : Model → M) (pulse : M → Pulse)
     jetWithNativeTangentLift (receiptCarriedWindow T H (fun y => L (pull y)) id id
       (fun i => phase i ∘ pull) (fun i => size i ∘ pull) (physical ∘ pull) actual)=
     jetWithNativeTangentLift (receiptCarriedWindow T Ha (fun y => L (pull y)) id id
-      (fun i => phase i ∘ pull) (fun i => size i ∘ pull) (physical ∘ pull) base) := rfl
+      (fun i => phase i ∘ pull) (fun i => size i ∘ pull) (physical ∘ pull) base) := by
+  intro Ha H T plan base actual
+  let put : CopyPlan Ev (Fin «D».beforePulse) (Fin 2) n → Win :=
+    fun P => {start with plan := P, amplitudePrice := fun _ => fund, amplitudeWidth := fun _ => r}
+  have fixed : actual = base :=
+    congrArg put (elected_chart_plan («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf)
+      (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (σ:=σ)
+      (weight:=weight) (weak:=weak) (fields:=fields) pull ψ o p t s)
+  let R := fun y => L (pull y)
+  let axes := fun (i : Ax) (y : Model) => fundedTerminalNamedAxis (R y) i
+  have mainEq : fundedCarriedMainPacket T H R id = fundedCarriedMainPacket T Ha R id := by
+    unfold fundedCarriedMainPacket packet
+    congr 1 <;> funext i <;> cases i <;> rfl
+  have sizeEq : receivingScale H axes (fun i => size i ∘ pull) =
+      receivingScale Ha axes (fun i => size i ∘ pull) := by
+    funext a y
+    rcases a with ⟨i,k⟩
+    cases i <;> rfl
+  have firstEq : receivingFirst H (fun i => fderiv ℝ (phase i ∘ pull)) =
+      receivingFirst Ha (fun i => fderiv ℝ (phase i ∘ pull)) := by
+    funext i y
+    cases i <;> rfl
+  rw [fixed]
+  apply congrArg jetWithNativeTangentLift
+  unfold receiptCarriedWindow
+  rw [mainEq, sizeEq, firstEq]
 
 /-- The six scalar prices charged to the history are fixed before
 either the pulse or the terminal width is taken. -/
@@ -232,8 +284,11 @@ theorem elected_chart_price_book (pull : Model → M) (o : Fin «D».beforePulse
         mask coef proj price inverse slot cov := rfl
 
 local notation "siteTarget" => (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n)))
-local notation "heldData" c:arg => ({ (originalPulseRecipe «D» raw z m ρ θ ds ε c weight) with
+private abbrev chartRecipe (c : ℝ) : Recipe M «D».beforePulse 4 := ({ (originalPulseRecipe «D» raw z m ρ θ ds ε c weight) with
   amplitude := fun i => physicalDonorWeight σ siteTarget c i.castSucc } : Recipe M «D».beforePulse 4)
+
+local notation "heldData" c:arg => chartRecipe («D»:=«D») (raw:=raw) (z:=z) (m:=m)
+  (ρ:=ρ) (θ:=θ) (ds:=ds) (ε:=ε) (weight:=weight) (σ:=σ) c
 
 /-- On an arbitrary realized graph the normalized radial value appearing
 in each selected event is the last entry of the actual history strength. -/
@@ -281,8 +336,9 @@ theorem critical_chart_last_physical (h₇ : 7≤n) {k : ℕ} (data : Recipe M �
       fun y => blockIndexIsometry (inventory_target_size (M:=M) (n:=n) (pos:=pos) «D») ((realize (n:=n) data cols old r α rp a j).F (pull y)) := by
   intro paid old actual j
   funext y
-  simpa only [Function.comp_apply,inventoryGraphCoordinates_index «D» h₇] using
-    congrFun (critical_history_map «D» h₇ data cols u v s r α rp a j) (pull y)
+  have step := congrFun (critical_history_map «D» h₇ data cols u v s r α rp a j) (pull y)
+  rw [inventoryGraphCoordinates_index «D» h₇] at step
+  exact step
 
 #print axioms elected_chart_working_window
 #print axioms inner_history_chart_fields
