@@ -66,8 +66,10 @@ theorem actualCompleteFrame_materials (w : Win) (names : Fin q ≃ Fin m ⊕ (Un
       let v := fun z ↦ (seed (e.symm z) (EuclideanSpace.basisFun (Fin q) ℝ i) : Y)
       EqOn (fun y ↦ f.frame y (EuclideanSpace.single i (1:ℝ))) ((localState.read v) ∘ w.point) w.domain := by
     intro v y hy
-    simpa only [EuclideanSpace.basisFun_apply] using!
-      congrArg (fun G : Y →L[ℝ] Y ↦ G (v (w.point y))) (chart.operator_eq (mapped hy))
+    have basis : EuclideanSpace.single i (1:ℝ) = EuclideanSpace.basisFun (Fin q) ℝ i := by
+      rw [EuclideanSpace.basisFun_apply]
+    rw [basis]
+    exact congrArg (fun G : Y →L[ℝ] Y ↦ G (v (w.point y))) (chart.operator_eq (mapped hy))
   have axis (i : Fin q) :
       ContDiffOn ℝ ∞ (fun y ↦ f.frame y (EuclideanSpace.single i 1)) w.domain ∧
       JetBudget J nativeScale w.domain w.observations (fun y ↦ f.frame y (EuclideanSpace.single i 1)) axisBill := by
@@ -352,9 +354,33 @@ private theorem complete_tensor_price {O Z : Set X} (opened : IsOpen O) (seen : 
     {L : X → Y →L[ℝ] Q} {H : X → X →L[ℝ] X →L[ℝ] Y} {A B : ℝ}
     (reader : JetBudget J nativeScale O Z L A) (table : JetBudget J nativeScale O Z H B) :
     JetBudget J nativeScale O Z (fun y ↦ readTensor (L y) (H y)) ((2:ℝ)^J*A*B) := by
-  exact JetBudget.bilinear («X» := E n) (A := E p →L[ℝ] E q)
-    (B := E n →L[ℝ] E n →L[ℝ] E p) (G := E n →L[ℝ] E n →L[ℝ] E q)
-    opened seen (readTensorBilinear (n:=n) (p:=p) (q:=q)) readTensorBilinear_norm reader table
+  have reg : ContDiffOn ℝ J (fun x => readTensor (L x) (H x)) O :=
+    ((ContinuousLinearMap.compL ℝ X Y Q).contDiff.comp_contDiffOn reader.1).clm_comp table.1
+  refine ⟨reg, NativeRadialTensorJets.vector_tensor_jet_bound J O Z opened seen _ reg _
+    (mul_nonneg (mul_nonneg (by positivity) reader.2.1) table.2.1) ?_⟩
+  intro v w hv hw
+  let ev : (X →L[ℝ] X →L[ℝ] Y) →L[ℝ] Y := (ContinuousLinearMap.apply ℝ Y w).comp
+    (ContinuousLinearMap.apply ℝ (X →L[ℝ] Y) v)
+  have hn : ‖ev‖ ≤ 1 := by
+    apply ev.opNorm_le_bound zero_le_one
+    intro T
+    change ‖T v w‖ ≤ 1*‖T‖
+    rw [one_mul]
+    exact ((T v).le_opNorm w).trans
+      ((mul_le_of_le_one_right (norm_nonneg _) hw).trans
+        ((T.le_opNorm v).trans (mul_le_of_le_one_right (norm_nonneg _) hv)))
+  have slot : JetBudget J nativeScale O Z (ev ∘ H) B := by
+    refine ⟨ev.contDiff.comp_contDiffOn table.1,table.2.1,?_⟩
+    intro j hj x hx
+    have hj' : (j:ℕ∞ω) ≤ J := by exact_mod_cast hj
+    have bd := ev.norm_iteratedFDeriv_comp_left (table.1.contDiffAt (opened.mem_nhds (seen hx))) hj'
+    exact (mul_le_mul_of_nonneg_left (bd.trans (mul_le_of_le_one_left (norm_nonneg _) hn))
+      (pow_nonneg nativeScale.property.le _)).trans (table.2.2 j hj x hx)
+  have hid : ‖ContinuousLinearMap.id ℝ (Y →L[ℝ] Q)‖ ≤ 1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro z
+    simp
+  exact (JetBudget.bilinear opened seen (ContinuousLinearMap.id ℝ (Y →L[ℝ] Q)) hid reader slot).2
 
 private theorem complete_rank_price {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {O Z : Set X} (opened : IsOpen O) (seen : Z ⊆ O) {L : X → X →L[ℝ] ℝ}
@@ -398,8 +424,9 @@ theorem completeMainAcceleration_of_hessian (w : Win) (opened : IsOpen w.domain)
   have eq : EqOn (packetAcceleration w.main w.center w.scale) (H+(-1:ℝ) • «D») w.domain := by
     intro x _
     change packetAcceleration w.main w.center w.scale x = H x+(-1:ℝ) • (H x-_)
-    rw [neg_smul, one_smul]
-    abel
+    have reverse {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] (u v : V) :
+        v = u + (-1:ℝ) • (u-v) := by rw [neg_smul,one_smul]; abel
+    exact reverse (H x) (packetAcceleration w.main w.center w.scale x)
   apply (completeFrame_jet_congr opened seen eq sub).le
   rw [abs_neg,abs_one,one_mul,two_mul]
   exact add_le_add le_rfl (mul_le_of_le_one_right raw.2.1 small)
@@ -470,6 +497,9 @@ theorem terminalShapeModel_complete_squares (w : Win) (f : OldFrame n p q)
     cases j with
     | zero => simp only [pow_zero,one_mul,norm_iteratedFDeriv_zero,le_rfl]
     | succ j => simp [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero j),norm_nonneg]
+  have fixedZero {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] :
+      JetBudget J nativeScale w.domain w.observations (fun _ ↦ (0 : V)) 0 := by
+    simpa only [norm_zero] using fixed (0 : V)
   have each (i : Fin q) : JetBudget J nativeScale w.domain w.observations (row i) cap := by
     by_cases passive : f.kind i = .spare
     · have zero : row i = fun _ ↦ (0 : HeldShapeTensor n q) := by
@@ -477,7 +507,7 @@ theorem terminalShapeModel_complete_squares (w : Win) (f : OldFrame n p q)
         ext a b : 2
         simp [row,oldFrameSquareScale,passive,ContinuousLinearMap.smulRight_apply]
       rw [zero]
-      exact (fixed (0 : HeldShapeTensor n q)).le (by simp only [norm_zero]; dsimp [cap]; positivity)
+      exact (fixedZero (V := HeldShapeTensor n q)).le (by dsimp [cap]; positivity)
     · let e := EuclideanSpace.basisFun (Fin q) ℝ i
       have ec : JetBudget J nativeScale w.domain w.observations (fun _ ↦ e) 1 := by simpa [e] using fixed e
       have scalar : JetBudget J nativeScale w.domain w.observations (oldFrameSquareScale f i) (1+(pulseCost:ℝ)) := by
@@ -503,7 +533,9 @@ theorem terminalShapeModel_complete_squares (w : Win) (f : OldFrame n p q)
     have finite (s : Finset (Fin q)) : JetBudget J nativeScale w.domain w.observations
         (∑ i ∈ s, row i) ((s.card:ℝ)*cap) := by
       induction s using Finset.induction_on with
-      | empty => simpa using fixed (0 : HeldShapeTensor n q)
+      | empty =>
+        rw [Finset.sum_empty,Finset.card_empty,Nat.cast_zero,zero_mul]
+        exact fixedZero (V := HeldShapeTensor n q)
       | insert i s fresh ih =>
         rw [Finset.sum_insert fresh,Finset.card_insert_of_notMem fresh]
         apply (JetBudget.add openO seen (each i) ih).le
@@ -525,8 +557,11 @@ theorem terminalShapeModel_complete_squares (w : Win) (f : OldFrame n p q)
   congr 1
   apply Finset.sum_congr rfl
   intro i _
-  simp only [row,ContinuousLinearMap.smulRight_apply,smul_smul]
-  congr 1 <;> ring
+  let ξ := fderiv ℝ (f.phase i) (w.point y)
+  let e := EuclideanSpace.basisFun (Fin q) ℝ i
+  let r := oldFrameSquareScale f i y
+  change (ξ a * ξ b * r) • e = ξ a • (ξ b • (r • e))
+  rw [smul_smul,smul_smul]
 
 end Model
 
@@ -587,6 +622,23 @@ local notation "W" => Window Reg Lab Donor Copy n d (criticalDim n)
 attribute [local instance 2300] frameMapNorm frameMapSeminorm frameMapSpace frameMapOpNorm
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 4800000
+
+private theorem complete_pair_floor (v : Q) (R T : X →L[ℝ] X →L[ℝ] Q) {α ε : ℝ}
+    (bound : α * ‖v‖ ≤ ‖normalHessianPair v T‖) (cost : ‖R‖ ≤ ε) (half : ε ≤ α/2) :
+    α/2 * ‖v‖ ≤ ‖normalHessianPair v (R+T)‖ := by
+  have unit : ‖normalHessianPair («X» := E n) (H := E q)‖ ≤ 1 := norm_normalHessianPair_le_one
+  have normL : ‖normalHessianPair («X» := E n) v‖ ≤ ‖v‖ :=
+    ((normalHessianPair («X» := E n) (H := E q)).le_opNorm v).trans
+      (mul_le_of_le_one_left (norm_nonneg _) unit)
+  have remainder : ‖normalHessianPair v R‖ ≤ ε * ‖v‖ :=
+    ((normalHessianPair v).le_opNorm R).trans
+      ((mul_le_mul normL cost (norm_nonneg _) (norm_nonneg _)).trans_eq (mul_comm _ _))
+  have tri : ‖normalHessianPair v T‖ ≤ ‖normalHessianPair v (R+T)‖ + ‖normalHessianPair v R‖ := by
+    rw [map_add]
+    simpa only [add_sub_cancel_left] using norm_sub_le
+      (normalHessianPair v R + normalHessianPair v T) (normalHessianPair v R)
+  have paid := mul_le_mul_of_nonneg_right half (norm_nonneg v)
+  linarith only [bound,tri,remainder,paid]
 
 /-- Both halves of the registered full-row price. The high part retains
 the actual word's width and determinant reserve. At first order the raw
@@ -689,7 +741,7 @@ theorem exists_completeComparison_kernel_geometry (j : S ≃ₗ[ℝ] SymmetricSq
     O Z openO sample G Gbar reg smoothV first small₁ frame strength rf re normal
     (fun t ht x hx ↦ by simpa only [Nat.sub_eq_zero_of_le ht,pow_zero] using high t (ht.trans (le_max_right _ _)) x hx)
     (fun i t ht x hx ↦ by simpa only [Nat.sub_eq_zero_of_le ht,pow_zero] using old i t (ht.trans (le_max_right _ _)) x hx)
-  refine ⟨fun x hx ↦ by simpa only [one,one_pow,one_mul,mul_one] using drift 1 le_rfl le_rfl x hx,?_⟩
+  refine ⟨fun x hx ↦ by simpa only [one,one_pow,one_mul,mul_one] using! drift 1 le_rfl le_rfl x hx,?_⟩
   refine geometry b w.μ Δ ell eb b1 ed h.valid.μ_pos small O Z K openO sample compact body G Gbar reg smoothV
     (fun x hx ↦ ⟨first x hx,(lowH x hx).1.trans (le_max_left ..),(lowH x hx).2.trans (le_max_left ..)⟩)
     (fun x hx ↦ ⟨(motion x hx).1.trans (min_le_left ..),(motion x hx).2.1.trans (min_le_left ..),
@@ -699,28 +751,17 @@ theorem exists_completeComparison_kernel_geometry (j : S ≃ₗ[ℝ] SymmetricSq
   · intro i x hx
     have z0 := unweight (cols i) 0 (Nat.zero_le _) x hx
     have z1 := unweight (cols i) 1 grade x hx
-    exact ⟨(by simpa only [norm_iteratedFDeriv_zero] using z0 : ‖ν i x‖≤Vr).trans (le_max_right ..),
-      (by simpa only [norm_iteratedFDeriv_one] using z1 : ‖fderiv ℝ (ν i) x‖≤Vr).trans (le_max_right ..)⟩
+    exact ⟨(by simpa only [norm_iteratedFDeriv_zero] using! z0 : ‖ν i x‖≤Vr).trans (le_max_right ..),
+      (by simpa only [norm_iteratedFDeriv_one] using! z1 : ‖fderiv ℝ (ν i) x‖≤Vr).trans (le_max_right ..)⟩
   · intro x hx t
     have s : ∀ v : Q, α*‖v‖≤‖normalHessianPair v (terminalShapeModel w f x)‖ := by
       rw [terminalShapeModel_read_complete]
       exact signed x hx
     have delta := terminal_shape_synthesis_eq w f h.valid.μ_pos x (ops.absorbs x (domain (sample hx))) t
-    have normL : ‖normalHessianPair («X»:=X) t‖ ≤ ‖t‖ :=
-      ((normalHessianPair («X»:=X) (H:=Q)).le_opNorm t).trans
-        (mul_le_of_le_one_left (norm_nonneg _) norm_normalHessianPair_le_one)
     have atx := unweight err 0 (Nat.zero_le _) x hx
-    have cost : ‖shapeResidual w f x‖≤residual := by simpa only [norm_iteratedFDeriv_zero] using atx
-    have remainder : ‖normalHessianPair t (shapeResidual w f x)‖ ≤ residual*‖t‖ :=
-      ((normalHessianPair t).le_opNorm _).trans ((mul_le_mul normL cost (norm_nonneg _) (norm_nonneg _)).trans_eq (mul_comm _ _))
-    have tri : ‖normalHessianPair t (terminalShapeModel w f x)‖ ≤
-        ‖normalRowSynthesis w.μ G ν x t‖+‖normalHessianPair t (shapeResidual w f x)‖ := by
-      rw [delta,map_add]
-      simpa only [add_sub_cancel_left] using norm_sub_le
-        (normalHessianPair t (shapeResidual w f x)+normalHessianPair t (terminalShapeModel w f x))
-        (normalHessianPair t (shapeResidual w f x))
-    have paid := mul_le_mul_of_nonneg_right half (norm_nonneg t)
-    linarith only [s t,tri,remainder,paid]
+    have cost : ‖shapeResidual w f x‖ ≤ residual := by simpa only [norm_iteratedFDeriv_zero] using! atx
+    erw [delta]
+    exact complete_pair_floor t (shapeResidual w f x) (terminalShapeModel w f x) (s t) cost half
 
 end Source
 end CriticalEmbedding.Convergence
