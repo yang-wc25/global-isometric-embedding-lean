@@ -97,14 +97,14 @@ theorem reference_pulse_debit_prices (metric : Reference.Draft.Metric n M)
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (rangeSite : ∀ j,range (ds j)⊆Icc 0 1)
     (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
     (win : NativeExactHeldWindow «D» raw z m ρ sf θ d ds b g lo₄ hi₄ δ C code) :
-    ∃ cap>0,∃ limit>0,∀ ε'∈Ioc 0 limit,
+    ∃ cap > (0 : ℝ),∃ limit : ℝ,0<limit ∧ ∀ ε'∈Ioc (0 : ℝ) limit,
       ∀ (r : OldLine n → M → ℝ) (ordRatio : Fin «D».beforePulse → ℝ) (pRatio tRatio cost : ℝ),
       0<cost → (∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (r i)) →
       let Eₚ := materialReferencePulseEnergy «D» raw z m ρ θ ds ε' weight weak fields cost
       let H := materialEnergyDebit «D» raw z m ρ sf θ d ds ε' δ C code r ordRatio pRatio tRatio cost
         (fun _ => 1) Eₚ
       (∀ x,0≤Eₚ x ∧ Eₚ x≤cap) ∧ H.Smooth (n := n) ∧
-        ∃ L>0,∀ A : ℝ,Phase1.IsSmoothSymmetricTensor (H.family (n := n) A) ∧
+        ∃ L > (0 : ℝ),∀ A : ℝ,Phase1.IsSmoothSymmetricTensor (H.family (n := n) A) ∧
           ∀ x v,|H.family A x v v|≤L*A^2*metric.inner x v v := by
   obtain ⟨cap,hcap,bound⟩ := exists_reference_pulse_energy_cap 4
   obtain ⟨limit,positive,works⟩ := materialEnergyDebit_price_window
@@ -130,15 +130,15 @@ theorem exists_reference_pulse_debit_prices (metric : Reference.Draft.Metric n M
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (rangeSite : ∀ j,range (ds j)⊆Icc 0 1)
     (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
     (win : NativeExactHeldWindow «D» raw z m ρ sf θ d ds b g lo₄ hi₄ δ C code) :
-    ∃ cap>0,∃ (μ : Fin 4 → M → ℝ) (v : Fin 4 → M → Amb)
-      (hw : ReferencePulseFields (f := f) μ v),∃ limit>0,∀ ε'∈Ioc 0 limit,
+    ∃ cap > (0 : ℝ),∃ (μ : Fin 4 → M → ℝ) (v : Fin 4 → M → Amb)
+      (hw : ReferencePulseFields (f := f) μ v),∃ limit : ℝ,0<limit ∧ ∀ ε'∈Ioc (0 : ℝ) limit,
       ∀ (r : OldLine n → M → ℝ) (ordRatio : Fin «D».beforePulse → ℝ) (pRatio tRatio cost : ℝ),
       0<cost → (∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (r i)) →
       let Eₚ := materialReferencePulseEnergy «D» raw z m ρ θ ds ε' μ v hw cost
       let H := materialEnergyDebit «D» raw z m ρ sf θ d ds ε' δ C code r ordRatio pRatio tRatio cost
         (fun _ => 1) Eₚ
       (∀ x,0≤Eₚ x ∧ Eₚ x≤cap) ∧ H.Smooth (n := n) ∧
-        ∃ L>0,∀ A : ℝ,Phase1.IsSmoothSymmetricTensor (H.family (n := n) A) ∧
+        ∃ L > (0 : ℝ),∀ A : ℝ,Phase1.IsSmoothSymmetricTensor (H.family (n := n) A) ∧
           ∀ x v,|H.family A x v v|≤L*A^2*metric.inner x v v := by
   obtain ⟨μ,v,hw⟩ := referencePulse_materials seed
   let fields' : ReferencePulseFields (f := f) μ v := hw
