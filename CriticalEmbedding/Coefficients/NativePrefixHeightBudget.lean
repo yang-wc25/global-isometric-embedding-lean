@@ -38,14 +38,12 @@ theorem installed_projected_height (g : Reference.Draft.Metric n M)
     letI : RiemannianBundle (TangentSpace (IM n) : M → Type _) := ⟨g.toRiemannianMetric⟩
     let d := fun x y : M => (riemannianEDist (IM n) x y).toReal
     Reference.Draft.heightMargins base d cb db →
-      Reference.Draft.heightMargins (P ∘ last) d (cb/2) (db/2) ∧ IsClosedEmbedding last := by
+      Reference.Draft.heightMargins (P ∘ last) d (cb/2) (db/2) ∧ Topology.IsClosedEmbedding last := by
   letI : RiemannianBundle (TangentSpace (IM n) : M → Type _) := ⟨g.toRiemannianMetric⟩
   intro d margin
   have retain : Reference.Draft.heightMargins (P ∘ last) d (cb/2) (db/2) := by
     simpa only [Function.comp_def,show cb-cb/2=cb/2 by ring,show db-2*(db/4)=db/2 by ring] using
       I.heightMargins margin (by linarith only [margin.1]) (by linarith only [margin.2.1])
-  refine ⟨retain,smooth.continuous.isClosedEmbedding ?_⟩
-  intro x y hxy
-  exact Reference.injective_of_heightMargins retain (congrArg P hxy)
+  exact ⟨retain, Reference.isClosedEmbedding_of_projected_heightMargins smooth.continuous P retain⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
