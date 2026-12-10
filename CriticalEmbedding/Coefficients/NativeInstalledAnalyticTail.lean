@@ -29,7 +29,6 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbed
 
 local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Q" => ((n-2)*(n-1)/2)
-local notation "Amb" => ReferenceAmbient n
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 
 local notation "X" => CriticalEmbedding.E n
@@ -42,7 +41,7 @@ def OriginalAnalyticRefinement {«ι» : Type*} [Fintype «ι»] (atlas : Buffer
     (B : PhysicalTransferBlocks atlas) (g : Draft.Metric n M) (F : M → Target) (c : «ι» → X)
     (e : Rad) (small : (e:ℝ)≤1) (μ L α room : ℝ) (pos : 0<room) (initial : ℕ → ℝ) : Prop :=
   let h := installedQuarticAmplitude atlas B initial room pos
-  ∃ analytic : ℕ → ℝ,(∀ j,0<analytic j ∧ analytic j≤initial j) ∧ analytic 0=initial 0 ∧
+  ∃ analytic : ℕ → ℝ,(∀ j,0<analytic j ∧ analytic j ≤ initial j) ∧ analytic 0=initial 0 ∧
     installedQuarticAmplitude atlas B analytic room pos=h ∧
     EndpointReferenceTable atlas B c e F analytic room pos ∧
     ∀ j (p : State),PhysicalIterationStandard atlas c e small B.block g F ((e:ℝ)*μ) j p →
@@ -61,7 +60,7 @@ theorem prepaid_measured_analytic_refinement {«ι» : Type*} [Fintype «ι»] (
         ExitObservation (TransferAtlas.ofBufferedScalarAtlas atlas c e small) (B.block j)
           (B.block (j+1)).grade (atlas.nativeCharts c e i) y) →
       ∃ cap>(0:ℝ),WeightMetricAllowance g atlas cap ∧
-      ∀ (initial : ℕ → ℝ) (paid : ∀ j,0<initial j),initial 0≤cap →
+      ∀ (initial : ℕ → ℝ) (paid : ∀ j,0 < initial j),initial 0≤cap →
       ∀ (F : M → Target) (c : «ι» → X) (e : Rad) (small : (e:ℝ)≤1) (μ : ℝ),0<μ → μ≤1 →
         ContMDiff IM 𝓘(ℝ,Target) ∞ F →
         let h := installedQuarticAmplitude atlas B initial room pos
@@ -180,7 +179,7 @@ theorem prepaid_analytic_first_table {«ι» : Type*} [Fintype «ι»] (atlas : 
           analyticFirstTables B g h₇ height cb db →
           ∀ request : ℕ → ℝ,(∀ j,0<request j) →
             let initial := weightInitialAllowance request cap
-            ∃ hp : ∀ j,0<initial j,∀ bound>(0:ℝ),∃ (F : M → Target) (e : Rad) (μ : ℝ),
+            ∃ hp : ∀ j,0 < initial j,∀ bound>(0:ℝ),∃ (F : M → Target) (e : Rad) (μ : ℝ),
               (e:ℝ)≤bound ∧ 0<μ ∧ μ≤1 ∧
               analyticMetricStart (g:=g) (h₇:=h₇) (blocks:=B) (analytic:=initial) (hα:=hp)
                 (guard:=room) (hg:=pos) height cb db F e μ ∧
@@ -215,8 +214,9 @@ theorem firstMeasuredFeedbackOrder_full {i₀ : Type*} [Fintype i₀] {atlas : B
     firstMeasuredFeedbackOrder B G r=quarticFeedbackOrder (B.block (r+1)).grade (nativeGridFeedbackDepth n r) := by
   by_cases atZero:r=0
   · subst r
-    simp only [firstMeasuredFeedbackOrder,if_pos rfl,Nat.zero_add,min_eq_right first]
-  · simp only [firstMeasuredFeedbackOrder,if_neg atZero]
+    change min G (quarticFeedbackOrder (B.block 1).grade (nativeGridFeedbackDepth n 0)) = _
+    exact min_eq_right first
+  · simp only [firstMeasuredFeedbackOrder,ite_eq_right atZero]
 
 /-- The reference table, the source class at the three feedback orders, and
 the original entrance share the very same tail. Its zeroth slot is fixed. -/
@@ -224,7 +224,7 @@ def OriginalFeedbackRefinement {i₀ : Type*} [Fintype i₀] (atlas : BufferedSc
     (B : PhysicalTransferBlocks atlas) (g : Draft.Metric n M) (F : M → Target) (c : i₀ → X)
     (e : Rad) (small : (e:ℝ)≤1) (μ L α room : ℝ) (pos : 0<room) (initial : ℕ → ℝ) (G:ℕ) : Prop :=
   let h:=installedQuarticAmplitude atlas B initial room pos
-  ∃ tail:ℕ→ℝ,(∀ r,0<tail r ∧ tail r≤initial r) ∧ tail 0=initial 0 ∧
+  ∃ tail:ℕ→ℝ,(∀ r,0<tail r ∧ tail r ≤ initial r) ∧ tail 0=initial 0 ∧
     installedQuarticAmplitude atlas B tail room pos=h ∧
     EndpointReferenceTable atlas B c e F tail room pos ∧
     ∀ r (p:State), PhysicalIterationStandard atlas c e small B.block g F ((e:ℝ)*μ) r p →
@@ -239,7 +239,7 @@ theorem OriginalFeedbackRefinement.at_quartic_order {i₀ : Type*} [Fintype i₀
     (h : OriginalFeedbackRefinement atlas B g F c e small μ L α room pos initial G)
     (first : quarticFeedbackOrder (B.block 1).grade (nativeGridFeedbackDepth n 0)≤G) :
     let h₀:=installedQuarticAmplitude atlas B initial room pos
-    ∃ tail:ℕ→ℝ,(∀ r,0<tail r ∧ tail r≤initial r) ∧ tail 0=initial 0 ∧
+    ∃ tail:ℕ→ℝ,(∀ r,0<tail r ∧ tail r ≤ initial r) ∧ tail 0=initial 0 ∧
       installedQuarticAmplitude atlas B tail room pos=h₀ ∧
       EndpointReferenceTable atlas B c e F tail room pos ∧
       ∀ r (p:State),PhysicalIterationStandard atlas c e small B.block g F ((e:ℝ)*μ) r p →
@@ -272,7 +272,7 @@ theorem prepaid_installed_feedback_refinement {i₀ : Type*} [Fintype i₀]
       (∀ r,CorrectionSourceObservation atlas (B.block r)
         (quarticFeedbackOrder (B.block (r+1)).grade (nativeGridFeedbackDepth n r))) →
       ∀ G:ℕ,(B.block 1).grade≤G → ∃ cap>0,WeightMetricAllowance g atlas cap ∧
-      ∀ (initial:ℕ→ℝ) (paid:∀ r,0<initial r),initial 0≤cap →
+      ∀ (initial:ℕ→ℝ) (paid:∀ r,0 < initial r),initial 0≤cap →
       ∀ (F:M→Target) (c:i₀→X) (e:Rad) (small:(e:ℝ)≤1) (μ:ℝ),
         0<μ → μ≤1 → ContMDiff IM 𝓘(ℝ,Target) ∞ F →
         let h:=installedQuarticAmplitude atlas B initial room pos
@@ -295,11 +295,13 @@ theorem prepaid_installed_feedback_refinement {i₀ : Type*} [Fintype i₀]
     · subst r
       change (B.block 1).grade≤min G (quarticFeedbackOrder (B.block 1).grade (nativeGridFeedbackDepth n 0))
       exact le_min firstGrade (by dsimp only [quarticFeedbackOrder]; omega)
-    · simp only [orders,firstMeasuredFeedbackOrder,if_neg hr,quarticFeedbackOrder]; omega
+    · simp only [orders,firstMeasuredFeedbackOrder,ite_eq_right hr,quarticFeedbackOrder]; omega
   have limit (r:ℕ):orders r≤quarticFeedbackOrder (B.block (r+1)).grade (nativeGridFeedbackDepth n r):=by
     by_cases hr:r=0
-    · simp only [orders,firstMeasuredFeedbackOrder,if_pos hr]; exact min_le_right _ _
-    · simp only [orders,firstMeasuredFeedbackOrder,if_neg hr,le_refl]
+    · subst r
+      change min G (quarticFeedbackOrder (B.block 1).grade (nativeGridFeedbackDepth n 0)) ≤ _
+      exact min_le_right _ _
+    · simp only [orders,firstMeasuredFeedbackOrder,ite_eq_right hr,le_refl]
   have obs (r:ℕ) : CorrectionSourceObservation atlas (B.block r) (orders r) :=
     fun c e hs i z hz=>(highObs r c e hs i z hz).lower_grade (limit r)
   have lowObs (c:i₀→X) (e:Rad) (small:(e:ℝ)≤1) (r:ℕ) (i:i₀) (y:X)
@@ -321,7 +323,7 @@ theorem prepaid_installed_feedback_refinement {i₀ : Type*} [Fintype i₀]
   let original:=finiteExitCap atlas B initial room pos
   have originalPos (r:ℕ):0<original r:=(finiteExitCap_spec atlas B c e small initial paid room pos r).1
   have hspec:=physicalInitialAmplitude_spec atlas B.block original room pos originalPos
-  have hFirst:h≤initial 0 :=
+  have hFirst:h≤ initial 0 :=
     hspec.2.2.trans (((physicalUniformThreshold_spec atlas B.block original room pos originalPos 0).2.2.1).trans
       ((finiteExitCap_le_uniform atlas B initial room pos 0).trans (min_le_left _ _)))
   choose later laterPos laterBelow laterRows using fun k:ℕ=>exists_physicalComparisonFirstArray_cap
@@ -334,7 +336,7 @@ theorem prepaid_installed_feedback_refinement {i₀ : Type*} [Fintype i₀]
   have below (r:ℕ):tail r≤old r:=by cases r with
     | zero => exact le_rfl
     | succ k => exact min_le_left _ _
-  have fees (r:ℕ):0<tail r ∧ tail r≤initial r:=by
+  have fees (r:ℕ):0<tail r ∧ tail r ≤ initial r:=by
     refine ⟨?_,(below r).trans (oldPaid r).2⟩
     cases r with
     | zero => exact (oldPaid 0).1
