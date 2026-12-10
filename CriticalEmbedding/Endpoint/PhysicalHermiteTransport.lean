@@ -975,7 +975,7 @@ section PhysicalSchwartzCoordinates
 open scoped NNReal
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+set_option synthInstance.maxSize 4096
 
 /-- The real linear and quadratic parts of the physical phase are retained
 before whitening. The bilinear form need not be positive or symmetric for
@@ -1026,8 +1026,8 @@ theorem physicalSchwartzChirp_conjugate (m : ℝ) (ξ : X →L[ℝ] ℝ)
     (B : X →L[ℝ] X →L[ℝ] ℝ) (x : X) :
     conj (physicalSchwartzChirp m ξ B x) = physicalSchwartzChirp (-m) ξ B x := by
   unfold physicalSchwartzChirp
-  rw [neg_mul]
-  simp only [Complex.exp_ofReal_mul_I,Real.cos_neg, Real.sin_neg, map_add, map_mul,
+  rw [neg_mul, Complex.exp_ofReal_mul_I, Complex.exp_ofReal_mul_I]
+  simp only [Real.cos_neg, Real.sin_neg, map_add, map_mul,
     Complex.conj_ofReal, Complex.conj_I, Complex.ofReal_neg]
   ring
 
@@ -1435,15 +1435,13 @@ theorem jointPhysicalSchwartzChirp_temperate :
   let v := fun p : PhysicalChirpData X × X => p.2-p.1.2.2.2
   let src := ContinuousLinearMap.fst ℝ (PhysicalChirpData X) X
   let arg := ContinuousLinearMap.snd ℝ (PhysicalChirpData X) X
-  let lin := X →L[ℝ] ℝ
-  let quad := X →L[ℝ] X →L[ℝ] ℝ
-  let tail := (ContinuousLinearMap.snd ℝ ℝ (lin × quad × X)).comp src
-  let pair := (ContinuousLinearMap.snd ℝ lin (quad × X)).comp tail
-  let center := (ContinuousLinearMap.snd ℝ quad X).comp pair
+  let tail := (ContinuousLinearMap.snd ℝ ℝ ((X →L[ℝ] ℝ) × (X →L[ℝ] X →L[ℝ] ℝ) × X)).comp src
+  let pair := (ContinuousLinearMap.snd ℝ (X →L[ℝ] ℝ) ((X →L[ℝ] X →L[ℝ] ℝ) × X)).comp tail
+  let center := (ContinuousLinearMap.snd ℝ (X →L[ℝ] X →L[ℝ] ℝ) X).comp pair
   have hv : v.HasTemperateGrowth := (arg - center).hasTemperateGrowth
-  have hξ := ((ContinuousLinearMap.fst ℝ lin (quad × X)).comp tail).hasTemperateGrowth
-  have hB := ((ContinuousLinearMap.fst ℝ quad X).comp pair).hasTemperateGrowth
-  have hm := ((ContinuousLinearMap.fst ℝ ℝ (lin × quad × X)).comp src).hasTemperateGrowth
+  have hξ := ((ContinuousLinearMap.fst ℝ (X →L[ℝ] ℝ) ((X →L[ℝ] X →L[ℝ] ℝ) × X)).comp tail).hasTemperateGrowth
+  have hB := ((ContinuousLinearMap.fst ℝ (X →L[ℝ] X →L[ℝ] ℝ) X).comp pair).hasTemperateGrowth
+  have hm := ((ContinuousLinearMap.fst ℝ ℝ ((X →L[ℝ] ℝ) × (X →L[ℝ] X →L[ℝ] ℝ) × X)).comp src).hasTemperateGrowth
   have hlin : (fun p : PhysicalChirpData X × X => p.1.2.1 (v p)).HasTemperateGrowth :=
     (ContinuousLinearMap.id ℝ (X →L[ℝ] ℝ)).bilinear_hasTemperateGrowth hξ hv
   have hfirst : (fun p : PhysicalChirpData X × X => p.1.2.2.1 (v p)).HasTemperateGrowth :=
@@ -1483,9 +1481,11 @@ theorem physicalSchwartzAffine_jet (e : X ≃L[ℝ] X) (z : X)
   change ‖iteratedFDeriv ℝ j (fun y => (f ∘ e) (y-z)) x‖ ≤ _
   rw [iteratedFDeriv_comp_sub]
   erw [e.toContinuousLinearMap.iteratedFDeriv_comp_right f.smooth' (x-z) (i := j) (by simp)]
-  simpa only [Finset.prod_const,Finset.card_univ,Fintype.card_fin,mul_comm] using
-    (iteratedFDeriv ℝ j f (e (x-z))).norm_compContinuousLinearMap_le
+  have bound := (iteratedFDeriv ℝ j f (e (x-z))).norm_compContinuousLinearMap_le
       (fun _ : Fin j => e.toContinuousLinearMap)
+  simp only [Finset.prod_const,Finset.card_univ,Fintype.card_fin] at bound
+  rw [mul_comm (‖e.toContinuousLinearMap‖^j)]
+  exact bound
 
 private theorem physicalSchwartz_affine_weight (R : ℝ) (hR : 0 ≤ R)
     (e : X ≃L[ℝ] X) (z x : X)
@@ -1536,7 +1536,7 @@ theorem physicalSchwartzTransport_uniform_prices (R : ℝ) (hR : 1 ≤ R) (k n :
   let y := e (x-z)
   have point (j : ℕ) (hj : j ≤ n) :
       (1+‖y‖)^(l+k)*‖iteratedFDeriv ℝ j f y‖ ≤ 2^(l+k)*Q :=
-    SchwartzMap.one_add_le_sup_seminorm_apply le_rfl hj f y
+    SchwartzMap.one_add_le_sup_seminorm_apply (𝕜 := ℝ) (m := (l+k,n)) (k := l+k) (n := j) le_rfl hj f y
   have derivative (j : ℕ) (hj : j ≤ n) :
       ‖iteratedFDeriv ℝ j g x‖ ≤ R^n*‖iteratedFDeriv ℝ j f y‖ := by
     apply (physicalSchwartzAffine_jet e z f x j).trans
@@ -1772,12 +1772,10 @@ theorem jointPhysicalAffine_temperate :
   let src := ContinuousLinearMap.fst ℝ (PhysicalTransportData X) X
   let arg := ContinuousLinearMap.snd ℝ (PhysicalTransportData X) X
   let whiten := (ContinuousLinearMap.snd ℝ (PhysicalChirpData X) (X →L[ℝ] X)).comp src
-  let lin := X →L[ℝ] ℝ
-  let quad := X →L[ℝ] X →L[ℝ] ℝ
   let chirp := (ContinuousLinearMap.fst ℝ (PhysicalChirpData X) (X →L[ℝ] X)).comp src
-  let tail := (ContinuousLinearMap.snd ℝ ℝ (lin × quad × X)).comp chirp
-  let pair := (ContinuousLinearMap.snd ℝ lin (quad × X)).comp tail
-  let center := (ContinuousLinearMap.snd ℝ quad X).comp pair
+  let tail := (ContinuousLinearMap.snd ℝ ℝ ((X →L[ℝ] ℝ) × (X →L[ℝ] X →L[ℝ] ℝ) × X)).comp chirp
+  let pair := (ContinuousLinearMap.snd ℝ (X →L[ℝ] ℝ) ((X →L[ℝ] X →L[ℝ] ℝ) × X)).comp tail
+  let center := (ContinuousLinearMap.snd ℝ (X →L[ℝ] X →L[ℝ] ℝ) X).comp pair
   exact (ContinuousLinearMap.id ℝ (X →L[ℝ] X)).bilinear_hasTemperateGrowth
     whiten.hasTemperateGrowth (arg - center).hasTemperateGrowth
 
@@ -1844,7 +1842,7 @@ private theorem jointPhysicalSchwartzRestore_price_of_growth
   have hF : 0 ≤ F := by dsimp only [F]; positivity
   have point (i : ℕ) (hi : i ≤ n) : ‖iteratedFDeriv ℝ i f y‖ ≤ F := by
     apply (le_div_iff₀' den).mpr
-    exact SchwartzMap.one_add_le_sup_seminorm_apply le_rfl hi f y
+    exact SchwartzMap.one_add_le_sup_seminorm_apply (𝕜 := ℝ) (m := (q,n)) (k := q) (n := i) le_rfl hi f y
   let J := («D»+1)*(1+‖x‖)^v
   have hJ : 1 ≤ J := by
     have first : 1 ≤ «D»+1 := by linarith
