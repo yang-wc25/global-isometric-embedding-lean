@@ -192,7 +192,7 @@ energy equations, and the other coefficients and polynomial have their
 original unrestricted coordinates. -/
 theorem original_low_rank_parameter_cover (hn : 100≤n) (hR : ∀ i,0<R i) :
     let total := Module.finrank ℝ HostCoeffs+Module.finrank ℝ P
-    smoothImagesIn (originalLowRankSet (P := P) x R) {z : HostCoeffs × P | ∀ i,‖z.1 i‖^2=(R i)^2}
+    smoothImagesIn (originalLowRankSet (P := P) (f := f) x R) {z : HostCoeffs × P | ∀ i,‖z.1 i‖^2=(R i)^2}
       (fun k => k+Fintype.card (OldLine n)+2*((n-1)-2)≤total) := by
   intro total
   let h := Module.finrank ℝ (Nrm x)
@@ -347,8 +347,9 @@ theorem original_low_first_cover (hn : 100≤n) (hR : ∀ i,0<R i) (κ : ℝ)
     have hr (i t) : ContDiffOn ℝ ∞ (fun y : X => row y i (Pi.single t 1)) V :=
       ((rd i).comp hy.contDiffOn (mapsTo_preimage _ _)).clm_apply contDiffOn_const
     have hv' (i) : ContDiffOn ℝ ∞ (fun a : X => reading a i) V := ((integerEnergyValue_lift_smooth z.oldRows i).comp hv).contDiffOn
+    have hp := ContinuousLinearMap.contDiff (𝕜 := ℝ) (E := P) (F := Pol) (n := ∞) pol
     have hoff : ContDiffOn ℝ ∞ add V := originalNominatedOffset_smooth x s c b V v L (fun t : X => pol t.1) fr hv.contDiffOn hl.contDiffOn
-      (pol.contDiff.comp contDiff_fst).contDiffOn (fun i => (smooth i).comp hy.contDiffOn (mapsTo_preimage _ _))
+      (hp.comp (show ContDiff ℝ ∞ (fun t : X => t.1) from contDiff_fst)).contDiffOn (fun i => (smooth i).comp hy.contDiffOn (mapsTo_preimage _ _))
     have hod (t : Src) (ht : mark t∈V) :
         (fun j => (∑ i,row (mark t) i (Pi.single j 1) * inner ℝ (L (mark t)) (energyColumnOperator (t.1 i) (reading (mark t) i)))+
           add (mark t) j) =0 ↔ root (v (mark t)) (L (mark t)) (pol (mark t).1) t.1 := by
@@ -464,7 +465,7 @@ theorem smoothImagesIn.union {T : Type*} [NormedAddCommGroup T] [NormedSpace ℝ
 
 local notation "direction" => originalNominatedDirection (n := n) (M := M) (f := f) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c
-local notation "LoH" => originalLowRankSet (P := P) x R
+local notation "LoH" => originalLowRankSet (P := P) (f := f) x R
 local notation "LoJ" => originalLowFirstImages D raw z m ρ sf θ d ds δ C code ε x s c R basis pol
 local notation "EH" => exceptionalParameterImages D raw z m ρ sf θ d ds δ C code ε x s c basis pol R
 local notation "EJ" => exceptionalFirstMarkImages D raw z m ρ sf θ d ds δ C code ε x s c basis pol R
