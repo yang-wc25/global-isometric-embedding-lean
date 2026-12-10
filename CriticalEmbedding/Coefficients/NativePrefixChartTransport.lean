@@ -26,7 +26,7 @@ transports the chart operators as well as the norm of every derivative. -/
 theorem reindex_prefix_chart_readings {a b m k : ℕ} (h : a=b)
     (data : Recipe M m k) (cols : InitialColumns M a m k) (F : M → CriticalEmbedding.E a)
     (chart : OpenPartialHomeomorph M X) (O : Set X) (J : ℕ)
-    (w : Fin m → Scale) (p : Scale) (α : Fin m → ℝ) (μ L upper lower C cap : ℝ) :
+    (w : Fin m → Installation.FiniteInstallationFamily.Scale) (p : Installation.FiniteInstallationFamily.Scale) (α : Fin m → ℝ) (μ L upper lower C cap : ℝ) :
     PrefixChartReadings data (reindexInitialColumns h cols) (blockIndexIsometry h ∘ F)
       chart O J w p α μ L upper lower C cap ↔ PrefixChartReadings data cols F chart O J w p α μ L upper lower C cap := by
   subst b
@@ -39,17 +39,17 @@ theorem critical_prefix_chart_readings {pos : 0<n} (D : NativeInventory IM M n p
     {k : ℕ} (data : Recipe M D.beforePulse k) (cols : InitialColumns M ((2*n-1)+(D.beforePulse+1)) D.beforePulse k)
     (u : M → ReferenceAmbient n) (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (s : ℝ)
     (chart : OpenPartialHomeomorph M X) (O : Set X) (J : ℕ)
-    (w : Fin D.beforePulse → Scale) (p : Scale) (α : Fin D.beforePulse → ℝ) (μ L B a C cap : ℝ) :
+    (w : Fin D.beforePulse → Installation.FiniteInstallationFamily.Scale) (p : Installation.FiniteInstallationFamily.Scale) (α : Fin D.beforePulse → ℝ) (μ L B a C cap : ℝ) :
     PrefixChartReadings data (criticalHistoryColumns D h₇ cols) (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
       chart O J w p α μ L B a C cap ↔
     PrefixChartReadings data cols (referenceGraph u (inventoryHeight D height) s)
       chart O J w p α μ L B a C cap := by
-  have same : (blockIndexIsometry (inventory_target_size D h₇) ∘ referenceGraph u (inventoryHeight D height) s) =
+  have same : (blockIndexIsometry (inventory_target_size D) ∘ referenceGraph u (inventoryHeight D height) s) =
       (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s) := by
-    rw [←inventoryGraphCoordinates_index]
+    rw [←inventoryGraphCoordinates_index D h₇]
     exact funext (inventoryGraphCoordinates_graph D h₇ u height s)
   rw [←same]
-  exact reindex_prefix_chart_readings (inventory_target_size D h₇) data cols
+  exact reindex_prefix_chart_readings (inventory_target_size D) data cols
     (referenceGraph u (inventoryHeight D height) s) chart O J w p α μ L B a C cap
 
 section Windows
