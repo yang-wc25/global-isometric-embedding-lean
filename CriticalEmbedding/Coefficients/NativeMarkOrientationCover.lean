@@ -131,7 +131,8 @@ theorem NativeOptionalFramesOn.held_mark_frame (hiRef : Injective (mfderiv Iₘ 
   refine ⟨⟨vectors,frame p hp,fun _ => dif_pos hp,?_⟩⟩
   intro j
   have col : ContinuousAt (fun k : Marks => fr j (host k)) p :=
-    ((smo j).continuousOn.continuousAt (op.mem_nhds atP)).comp smooth
+    ContinuousAt.comp (f := host) (g := fr j) (x := p)
+      ((smo j).continuousOn.continuousAt (op.mem_nhds atP)) smooth
   have co : ContinuousAt (fun k : Marks => e (fr j (host k))) p :=
     ContinuousAt.comp (f := fun k : Marks => fr j (host k)) (g := ⇑e) (x := p)
       e.continuous.continuousAt col
