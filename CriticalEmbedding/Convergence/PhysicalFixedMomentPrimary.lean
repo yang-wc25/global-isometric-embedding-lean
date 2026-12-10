@@ -133,7 +133,7 @@ theorem onManifold_spec (f : X → Y) (regular : ContDiff ℝ ∞ f) (supported 
     exact «D».chart.map_target («D».target hy)
   have h := NewBatch09.chartSourceIndicator_contMDiff_of_support_buffer «D».chart
     (nativeChart_mem_maximalAtlas (site.atlas.smoothChart «D».source) _ _) f regular.contDiffOn supported buffer
-  exact ⟨h.1,(by simpa only [«D».closedBody.closure_eq] using h.2.1),fun x hx ↦ (h.2.2.2 x hx).symm⟩
+  exact ⟨h.1,(by simpa only [onManifold, «D».closedBody.closure_eq] using! h.2.1),fun x hx ↦ (h.2.2.2 x hx).symm⟩
 
 theorem real_spec :
     ContMDiff IM IY ∞ («D».onManifold «D».nativeReal) ∧ tsupport («D».onManifold «D».nativeReal) ⊆ «D».chart.symm '' «D».body ∧
@@ -270,7 +270,7 @@ theorem fixedGaussianMaterial_slow_read (i : Fin N) (x : X) (hx : x ∈ (D₀ i)
       exact B.extension.agrees hx
     change (∏ t ∈ l.support,Complex.exp (Complex.I*(((L₀).phase B.source t x/waveReg₀ t:ℝ):ℂ))^(l t)) = _
     simp only [support,Finset.prod_singleton,l,Finsupp.single_eq_same,zpow_one,letter,k,fixedGaussianMaterial_wave_node,
-      mul_comm Complex.I]
+      mul_comm Complex.I, B]
   have native := R.gaussian_full_velocities G₀ w₀ e (nativeChart_mem_maximalAtlas (site.atlas.smoothChart B.source) _ _)
     tab i B.frequency B.realShape B.imagShape B.width B.width.property.ne' B.center y
     (by rw [same]; exact target) (by rw [same]; exact B.real_spec.2.2 x target)
@@ -308,7 +308,7 @@ def fixedGaussianMaterial_placements (s : «ι») (same : ∀ i : Fin N, (D₀ i
       exact B.extension.agrees (buffer i hx)
     change (∏ t ∈ l.support,Complex.exp (Complex.I*(((L₀).phase s t x/waveReg₀ t:ℝ):ℂ))^(l t)) = _
     simp only [support,Finset.prod_singleton,l,Finsupp.single_eq_same,zpow_one,letter,k,fixedGaussianMaterial_wave_node,
-      mul_comm Complex.I]
+      mul_comm Complex.I, B]
 
 /-- For a co-chart angular rule the Cauchy--Schwarz estimate for the
 actual positive weights pays sqrt(N), even when some marks coincide.
