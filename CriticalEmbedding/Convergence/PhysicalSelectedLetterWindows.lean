@@ -358,33 +358,30 @@ theorem selectedGaussian_grid_center_source
       ((node a).width:ℝ)^2 = base.amplitude^(blockExponent r+2*params.β))
     (j : S ≃ₗ[ℝ] SymmetricSquare X) (basis : Module.Basis (Fin n) ℝ (StrongDual ℝ X))
     (u : Module.Basis (Fin n) ℝ F) (R : MixedInverseRates) (C : MaterialGridKernelCosts) (cDet : ℝ) (detPos : 1 ≤ cDet) :
-    let T₀ := P.phaseOrderPrice grade
-    (price:ℝ)*T₀ ≤ R.phase → (price:ℝ)*T₀^2 ≤ C.hessian → (price:ℝ)*T₀^(grade+1) ≤ R.phaseJet →
+    (price:ℝ)*(P.phaseOrderPrice grade) ≤ R.phase → (price:ℝ)*(P.phaseOrderPrice grade)^2 ≤ C.hessian → (price:ℝ)*(P.phaseOrderPrice grade)^(grade+1) ≤ R.phaseJet →
     4*(R.phase:ℝ)+1 ≤ C.angles →
-    let mask := physicalGridSourceBody base.atlas base.center base.scale o b i m₀
-    let search := nativeGridPaletteWindow site o b i m₀
-    let center := nativeGridCenter (o i) b m₀
-    let Z := closedBall center (materialGridRadius n b)
-    let Δ := materialCenterReserve base.amplitude params.detLoss cDet
-    (∀ x : ℝ, x = blockExponent r ∨ x = blockExponent r+2*params.β → Real.sqrt (base.amplitude^x) ≤ Δ) →
-    ∀ (O : Set X), IsOpen O → Z ⊆ O → O ⊆ (base.chart i).target →
+    (∀ x : ℝ, x = blockExponent r ∨ x = blockExponent r+2*params.β → Real.sqrt (base.amplitude^x) ≤ (materialCenterReserve base.amplitude params.detLoss cDet)) →
+    ∀ (O : Set X), IsOpen O → (closedBall (nativeGridCenter (o i) b m₀) (materialGridRadius n b)) ⊆ O → O ⊆ (base.chart i).target →
     ∀ (frame : X → E q →L[ℝ] E (criticalDim n)) (strength : X → E q →L[ℝ] E q),
-    let g := base.G ∘ ((base.chart i).symm : X → M)
-    let B := physicalMaterialShapeRow j base.slope g frame strength center
-    let d := gaussianReceiverReading base «D» rule i center
-    ∀ (e : B.ker ≃ₗᵢ[ℝ] F) (rows : InstalledPencilRows j B basis H P₀),
-    (∀ y ∈ Z, (∑ k : Fin q, ‖iteratedFDeriv ℝ 1 (normalizedNormalShapeRow base.slope g
+    ∀ (e : (physicalMaterialShapeRow j base.slope (base.G ∘ ((base.chart i).symm : X → M)) frame strength (nativeGridCenter (o i) b m₀)).ker ≃ₗᵢ[ℝ] F) (rows : InstalledPencilRows j (physicalMaterialShapeRow j base.slope (base.G ∘ ((base.chart i).symm : X → M)) frame strength (nativeGridCenter (o i) b m₀)) basis H P₀),
+    (∀ y ∈ (closedBall (nativeGridCenter (o i) b m₀) (materialGridRadius n b)), (∑ k : Fin q, ‖iteratedFDeriv ℝ 1 (normalizedNormalShapeRow base.slope (base.G ∘ ((base.chart i).symm : X → M))
       (physicalShapeColumns frame strength k)) y‖) ≤ C.rowSlope) →
-    ∀ l ∈ selectedReturnWordSet (fourierCellPrimaryPalette site U cover i search) (stage.val+2) mask ((site).forcing U U₂ U₃ stage i),
-      let x := materialFastestExponent l waves base.amplitude (blockExponent r) params.β
-      let ell := Real.sqrt (base.amplitude^x)
-      base.amplitude^params.η ≤ cDet*|(materialCenterCoefficientMatrix j basis u B e rows
-        (materialSignedReading l (base.amplitude^(blockExponent r)) waves d)).det| →
-      PhysicalSourceRowGeometry j base.slope g frame strength O Z ell (Δ/2) grade R.immersion R.position
+    ∀ l ∈ selectedReturnWordSet (fourierCellPrimaryPalette site U cover i (nativeGridPaletteWindow site o b i m₀)) (stage.val+2) (physicalGridSourceBody base.atlas base.center base.scale o b i m₀) ((site).forcing U U₂ U₃ stage i),
+      base.amplitude^params.η ≤ cDet*|(materialCenterCoefficientMatrix j basis u (physicalMaterialShapeRow j base.slope (base.G ∘ ((base.chart i).symm : X → M)) frame strength (nativeGridCenter (o i) b m₀)) e rows
+        (materialSignedReading l (base.amplitude^(blockExponent r)) waves (gaussianReceiverReading base «D» rule i (nativeGridCenter (o i) b m₀)))).det| →
+      PhysicalSourceRowGeometry j base.slope (base.G ∘ ((base.chart i).symm : X → M)) frame strength O (closedBall (nativeGridCenter (o i) b m₀) (materialGridRadius n b)) (Real.sqrt (base.amplitude^(materialFastestExponent l waves base.amplitude (blockExponent r) params.β))) ((materialCenterReserve base.amplitude params.detLoss cDet)/2) grade R.immersion R.position
         (2*(R.shapeJet:ℝ)) R.rightInverse R.frame R.strength →
-      Nonempty (MaterialGridCarrierSource (q := q) site j basis u R C grade i l center (materialGridRadius n b) x Δ) := by
-  intro T₀ first second high angles mask search center Z Δ bandFit O op inner inChart frame strength g B d e rows slope
-    l selected x ell sample geo
+      Nonempty (MaterialGridCarrierSource (q := q) site j basis u R C grade i l (nativeGridCenter (o i) b m₀) (materialGridRadius n b) (materialFastestExponent l waves base.amplitude (blockExponent r) params.β) (materialCenterReserve base.amplitude params.detLoss cDet)) := by
+  intro first second high angles bandFit O op inner inChart frame strength e rows slope l selected sample geo
+  let T₀ := P.phaseOrderPrice grade
+  let center := nativeGridCenter (o i) b m₀
+  let Z := closedBall center (materialGridRadius n b)
+  let Δ := materialCenterReserve base.amplitude params.detLoss cDet
+  let g := base.G ∘ ((base.chart i).symm : X → M)
+  let B := physicalMaterialShapeRow j base.slope g frame strength center
+  let d := gaussianReceiverReading base «D» rule i center
+  let x := materialFastestExponent l waves base.amplitude (blockExponent r) params.β
+  let ell := Real.sqrt (base.amplitude^x)
   have tables := selectedGaussian_grid_phase_tables base «D» rule P other wOther cost
     U₂ U₃ stage o b i m₀ atlas diam params grade price freq radii l selected
   have kind := tables.1
