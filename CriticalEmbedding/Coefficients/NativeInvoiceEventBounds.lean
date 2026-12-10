@@ -29,22 +29,29 @@ private def fundedTerminalWeakInclusion : W →ₗᵢ[ℝ] WithLp 2 (Eu q × W) 
     rw [WithLp.prod_inner_apply]
     simp)
 
-private def fundedTerminalWeakReader (L : WithLp 2 (Eu q × W) →ₗᵢ[ℝ] Eu N) : W →ₗᵢ[ℝ] Eu N :=
+def fundedTerminalWeakReader (L : WithLp 2 (Eu q × W) →ₗᵢ[ℝ] Eu N) : W →ₗᵢ[ℝ] Eu N :=
   L.comp fundedTerminalWeakInclusion
 
-private def fundedTerminalNamedAxis (L : WithLp 2 (Eu q × W) →ₗᵢ[ℝ] Eu N) (i : Fin q) : Eu N :=
+def fundedTerminalNamedAxis (L : WithLp 2 (Eu q × W) →ₗᵢ[ℝ] Eu N) (i : Fin q) : Eu N :=
   L (WithLp.toLp 2 ((EuclideanSpace.basisFun (Fin q) ℝ) i,(0:W)))
 
-private theorem fundedTerminalNamedAxis_inner (L : WithLp 2 (Eu q × W) →ₗᵢ[ℝ] Eu N) (i j : Fin q) :
+theorem fundedTerminalNamedAxis_inner (L : WithLp 2 (Eu q × W) →ₗᵢ[ℝ] Eu N) (i j : Fin q) :
     inner ℝ (fundedTerminalNamedAxis L i) (fundedTerminalNamedAxis L j) = if i=j then 1 else 0 := by
   rw [fundedTerminalNamedAxis,fundedTerminalNamedAxis,L.inner_map_map,WithLp.prod_inner_apply]
   simpa using orthonormal_iff_ite.mp (EuclideanSpace.basisFun (Fin q) ℝ).orthonormal i j
 
-private theorem fundedTerminalNamedAxis_norm (L : WithLp 2 (Eu q × W) →ₗᵢ[ℝ] Eu N) (i : Fin q) :
+theorem fundedTerminalNamedAxis_norm (L : WithLp 2 (Eu q × W) →ₗᵢ[ℝ] Eu N) (i : Fin q) :
     ‖fundedTerminalNamedAxis L i‖ = 1 := by
   have h := fundedTerminalNamedAxis_inner L i i
   rw [real_inner_self_eq_norm_sq,if_pos rfl] at h
   nlinarith [norm_nonneg (fundedTerminalNamedAxis L i)]
+
+theorem funded_terminal_weak_named (L : WithLp 2 (Eu q × W) →ₗᵢ[ℝ] Eu N) (v : W) (i : Fin q) :
+    inner ℝ (fundedTerminalWeakReader L v) (fundedTerminalNamedAxis L i) = 0 := by
+  change inner ℝ (L (WithLp.toLp 2 ((0:Eu q),v)))
+    (L (WithLp.toLp 2 ((EuclideanSpace.basisFun (Fin q) ℝ) i,(0:W)))) = 0
+  rw [L.inner_map_map,WithLp.prod_inner_apply]
+  simp
 
 end PhysicalReaders
 
@@ -57,7 +64,7 @@ variable {n N m : ℕ} {Reg Ord Res Ax Mode Site : Type*} [Fintype Reg]
 local notation "Src" => Eu n
 local notation "Dst" => Eu N
 
-private def fundedCarriedMainPacket (T : TerminalFourierData Reg Res Mode Src W)
+def fundedCarriedMainPacket (T : TerminalFourierData Reg Res Mode Src W)
     (data : SlowDebit.FourPartData Ord Res Ax Mode Site Src)
     (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Dst) (receive : Ax → Fin (m+1)) :
     MainPacket Reg (Label data) n N N :=
@@ -66,14 +73,14 @@ private def fundedCarriedMainPacket (T : TerminalFourierData Reg Res Mode Src W)
 /-- Unsliced reference-ambient weak velocity atoms. The sine
 acceleration gives the negative cosine velocity and the cosine
 acceleration gives the positive sine velocity. -/
-private def fundedWeakInvoiceAtom (T : TerminalFourierData Reg Res Mode (Eu n) W)
+def fundedWeakInvoiceAtom (T : TerminalFourierData Reg Res Mode (Eu n) W)
     (data : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n))
     (place : ∀ x, W x →ₗᵢ[ℝ] Y) (j : ↥data.residual) (h : Fin 2) (sin : Bool) (x : Eu n) : Y :=
   let freq := (TerminalFourierData.harmonicOrder h : ℝ)⁻¹
   if sin then data.residualMask j x • (freq • place x (T.cosAccel j x h))
   else data.residualMask j x • ((-freq) • place x (T.sinAccel j x h))
 
-private theorem funded_actual_weak_invoice_atoms
+theorem funded_actual_weak_invoice_atoms
     (T : TerminalFourierData Reg Res Mode (Eu n) W) (data : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n))
     (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N) (receive : Ax → Fin (m+1))
     (i : ↥data.residual) (h : Fin 2) (x : Eu n) :
@@ -87,7 +94,7 @@ private theorem funded_actual_weak_invoice_atoms
   constructor <;> change _ • Q x ((Q x).toContinuousLinearMap.adjoint (_ • Q x _))=_ <;>
     simp only [map_smul,fix,fundedWeakInvoiceAtom,Bool.false_eq_true,if_false,if_true]
 
-private theorem funded_receiver_signed_scalar (T : TerminalFourierData Reg Res Mode (Eu n) W)
+theorem funded_receiver_signed_scalar (T : TerminalFourierData Reg Res Mode (Eu n) W)
     (data : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n))
     (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N) (receive : Ax → Fin (m+1))
     (strength : Ax → Eu n → ℝ) (i : MasterEntry data) (h : Fin 2) (sine : Bool) (x : Eu n) :
