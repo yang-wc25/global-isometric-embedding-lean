@@ -66,8 +66,13 @@ local notation "base" => fun (y : M) (i : Fin (D.beforePulse+1)) =>
   restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw i y
 local notation "Hold" => originalIntegerHeld (I := Iₘ) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
-local notation "K" => (fun v : AngularPolynomial.Torus (n/20) =>
-  ((Hold (x,v,pulse)).ker : Submodule ℝ (Old x)))
+private abbrev heldAtMark (v : AngularPolynomial.Torus (n/20)) : Submodule ℝ (Old x) :=
+  let L : Old x →L[ℝ] (Fin (D.beforePulse+1) → ℝ) := Hold (x,v,pulse)
+  L.toLinearMap.ker
+
+local notation "K" => heldAtMark (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (x := x) (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ) (θ := θ) (d := d) (ds := ds)
+  (lo := lo) (hi := hi) (ε := ε) (δ := δ) (C := C) (code := code) (pulse := pulse)
 
 local notation "Marks" => Equatorial.ProjectiveMark (E := Nrm x) z.oldRows
 
