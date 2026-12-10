@@ -177,9 +177,8 @@ theorem PacketMinorPatch.open_valid (P : Patch) (hP : sound P)
     (det.sub thresh.continuousOn).isOpen_inter_preimage oo isOpen_Ioi
   convert hopen using 1
   ext t
-  change (_ ∧ _ ∧ _) ↔ (_ ∧ _) ∧ 0<_-_
-  simp only [sub_pos]
-  tauto
+  simp only [Set.mem_setOf_eq, PacketMinorPatch.valid, Set.mem_inter_iff, Set.mem_preimage,
+    Set.mem_Ioi, O, Z, loc, c, sub_pos, and_assoc]
 
 /-- All rank-preserving inequalities hold on the same closed parameter
 ball and compact lifted-mark buffers. The index sets of each displayed
