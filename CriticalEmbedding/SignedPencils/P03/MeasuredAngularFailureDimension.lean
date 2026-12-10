@@ -188,6 +188,7 @@ theorem ae_supported_full_terminal_angular_bounds
       B hB M τ O hO hM hτ D hD C sec hpiv hF hr h₁ h₂ hk hsq h64 hJ (by simpa [mul_comm] using hR64)
     exact hs₁.and hs₂
   filter_upwards [ae_all_iff.mpr heach] with q hq
+  dsimp only
   intro a ha hs hi hτi hsym hsingle hdouble hrank
   constructor
   · intro r hr'

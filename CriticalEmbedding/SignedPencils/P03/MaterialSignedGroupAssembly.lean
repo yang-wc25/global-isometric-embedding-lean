@@ -44,15 +44,22 @@ def materialStressQuadratic (W : Submodule ℝ (LinearMap.BilinForm ℝ X))
 
 /-- An unrestricted intrinsic Schur map is the normal derivative of
 the canonical Riesz pencil on the entire original direction space. -/
+private theorem full_schur_onto_of_top
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+    (A : X →L[ℝ] (X →L[ℝ] H)) (x : X)
+    (h : Function.Surjective ((rankQNormalBlock (A x)).comp (A.comp (⊤ : Submodule ℝ X).subtypeL))) :
+    Function.Surjective ((rankQNormalBlock (A x)).comp A) := by
+  intro z
+  obtain ⟨v,hv⟩ := h z
+  exact ⟨(v : X), hv⟩
+
 theorem material_full_schur_onto
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E) (x : X)
     (h : Function.Surjective (intrinsicTerminalSchur W ⊤ C x)) :
-    Function.Surjective ((rankQNormalBlock (materialKernelRieszPencil W C x)).comp
-      (materialKernelRieszPencil W C)) := by
-  have ht := (materialKernelRieszPencil_normal W C ⊤ x).mpr h
-  intro z
-  obtain ⟨v,hv⟩ := ht z
-  exact ⟨(v : X), hv⟩
+    Function.Surjective ((rankQNormalBlock (H := CubicKernelCoordinates C.ker)
+      (materialKernelRieszPencil W C x)).comp (materialKernelRieszPencil W C)) :=
+  full_schur_onto_of_top (materialKernelRieszPencil W C) x
+    ((materialKernelRieszPencil_normal W C ⊤ x).mpr h)
 
 /-- The normal derivative on an injective frame gives the normal on
 its actual range. This keeps the allowed plane attached to that frame. -/

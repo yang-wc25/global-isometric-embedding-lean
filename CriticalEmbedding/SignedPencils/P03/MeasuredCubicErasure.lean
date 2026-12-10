@@ -326,6 +326,7 @@ theorem affineChart_deletions_span_measured_squares
       rw [hb i hi] at hzero
       exact (mul_eq_zero.mp hzero).resolve_left (hd i hi)
     · intro i hi
+      dsimp only
       rw [← measuredSquareRow_integer_character b chars reg spec i q.val]
       exact (mul_eq_zero.mp (hw i (hTL hi))).resolve_left (hm i (hTL hi))
   have he : q=0 := Subtype.ext hz
