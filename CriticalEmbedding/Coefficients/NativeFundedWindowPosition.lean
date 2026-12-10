@@ -144,85 +144,95 @@ private abbrev positionBare (T : TerminalFourierData Reg Res Mode M W)
     (fun y => L (pull y)) receive payer (fun i => phase i ∘ pull)
     (fun i => strength i ∘ pull) (F ∘ pull) base
 
-end OriginalWindow
 
-variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
-  [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
-  [CompactSpace M] {pos : 0<n}
-local notation "Model" => CriticalEmbedding.E n
-local notation "IM" => 𝓘(ℝ,Model)
-local notation "Amb" => ReferenceAmbient n
-variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
-  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
-  (m : MasterChoices n) (ε : ℝ) {W : M → Type*}
-  [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
-local notation "Site" => RetainedSite n («D».beforePulse+1)
-
-local notation "Target" => CriticalEmbedding.E (criticalDim n)
-local notation "Axis" => Fin («D».beforePulse+1)
-local notation "Group" => DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))
-
-variable {«D» raw z m ε}
-variable (H : SlowDebit.FourPartData (Fin «D».beforePulse) (OldLabel n) (Fin («D».beforePulse+1)) (PublicMode n) (RetainedSite n («D».beforePulse+1)) M)
-  (T : TerminalFourierData (Register n) (OldLabel n) (PublicMode n) M W)
-  (rawSmooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
-  (L : ∀ x : M,WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × W x) →ₗᵢ[ℝ] Target)
-  (phase strength : Axis → M → ℝ) (pieces : Group → Fin 2 → M → ℝ) (F : M → Target)
-  (e : OpenPartialHomeomorph M Model)
-local notation "pay" => nativeFundedMaterials (N := criticalDim n) «D» H z m raw rawSmooth ε pieces T L phase strength
-local notation "inv" => (e.symm : Model → M)
-local notation "ChartPlan" => nativeInvoicePlan (N := criticalDim n) «D» z m raw inv ε pieces (terminalDebitChartData H inv)
-local notation "Local" => Window (Register n) (physicalTerminalLabels H) (Fin «D».beforePulse) (Fin 2)
-  n (criticalDim n) (criticalDim n)
-variable (baseWindow : Local) (payScale : (ChartPlan).Entry → ℝ) (payWidth : (ChartPlan).Entry → Installation.TerminalMetricBudget.Scale)
-local notation "start" => withRegisteredNativeInvoice (N := criticalDim n) «D» H z m raw ε pieces inv baseWindow payScale payWidth
-local notation "Qlast" => (fun x : M => fundedTerminalWeakReader (L x))
-local notation "Alast" => (fun i x => fundedTerminalNamedAxis (L x) i)
-local notation "endMap" s:arg μ:arg C:arg => terminalInstalledMap T H Qlast Alast pay F s μ C
-
-/-- The paid terminal program has the same main packet, copy partition,
-donor columns, covectors and old map as its literal native window.
-This pointwise identity is uniform in the reference fibres. In particular
-it applies to the finite-dimensional normal spaces of the reference map. -/
-theorem funded_window_position
-    (he : e∈IsManifold.maximalAtlas IM ∞ M) (U : Set Model) (opened : IsOpen U) (target : U⊆e.target)
-    (hF : ContMDiff IM 𝓘(ℝ,Target) ∞ F) (inj : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Target) F x))
-    (slow : ContMDiff IM 𝓘(ℝ,Register n → ℝ) ∞ T.slow)
-    (ph : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (phase i))
-    (s : Installation.TerminalMetricBudget.Scale) (μ C₀ : ℝ) (sr : baseWindow.scale=s) (mu : baseWindow.μ=μ) (co : baseWindow.C=C₀)
-    (op : IsOpen baseWindow.domain) (domain : MapsTo baseWindow.point baseWindow.domain U) :
-    let pull := (e.symm : Model → M)
-    let registered : Local := withRegisteredNativeInvoice (N:=criticalDim n) «D» H z m raw ε pieces pull baseWindow payScale payWidth
-    let bare : Local := positionBare (n := n) (N := criticalDim n) (m := «D».beforePulse)
-      (W := W) T H L id id phase strength F pull registered
-    let w : Local := jetWithNativeTangentLift bare
-    chartPositionRead w e F (endMap s μ C₀) := by
-  intro pull registered bare w
-  have matRead : (pay).Reads w e U :=
-    native_funded_materials_read (N := criticalDim n) «D» H z m raw rawSmooth ε pieces T L
-      phase strength slow ph e he U target F baseWindow payScale payWidth
-  have phaseOK (o) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ ((pay).phase o) := funded_position_phase_smooth T H L id slow o
-  have lift : ∀ y∈w.domain,∀ ξ : StrongDual ℝ Model,
-      w.lift (w.point y) ((InnerProductSpace.toDual ℝ Model).symm ξ)=dualTangentLift (fderiv ℝ w.old y) ξ :=
+private theorem positionOfCarriedMaterials
+    (T : TerminalFourierData Reg Res Mode M W)
+    (H : SlowDebit.FourPartData Ord Res Ax Mode Site M)
+    (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N)
+    (receive : Ax → Fin (m+1)) (payer : Donor → Fin m)
+    (phase strength : Fin (m+1) → M → ℝ) (F : M → Eu N)
+    (e : OpenPartialHomeomorph M (Eu n))
+    (base : Window Reg (physicalTerminalLabels H) Donor Copy n N N)
+    (mat : TerminalReceiverMaterials (physicalTerminalLabels H) Donor Copy M n N N)
+    (he : e∈IsManifold.maximalAtlas (IW n) ∞ M) (U : Set (Eu n)) (opened : IsOpen U) (target : U⊆e.target)
+    (hF : ContMDiff (IW n) (IW N) ∞ F) (inj : ∀ x,Injective (mfderiv (IW n) (IW N) F x))
+    (phaseOK : ∀ o,ContMDiff (IW n) 𝓘(ℝ,ℝ) ∞ (mat.phase o))
+    (s : Installation.TerminalMetricBudget.Scale) (μ C₀ : ℝ) (sr : base.scale=s) (mu : base.μ=μ) (co : base.C=C₀)
+    (op : IsOpen base.domain) (domain : MapsTo base.point base.domain U) :
+    let pull := (e.symm : Eu n → M)
+    let bare := positionBare T H L receive payer phase strength F pull base
+    let w := jetWithNativeTangentLift bare
+    mat.Reads w e U →
+    chartPositionRead w e F (terminalInstalledMap T H (fun x => fundedTerminalWeakReader (L x))
+      (fun i x => fundedTerminalNamedAxis (L x) (receive i)) mat F s μ C₀) := by
+  intro pull bare w matRead
+  have lift : ∀ y∈w.domain,∀ ξ : StrongDual ℝ (Eu n),
+      w.lift (w.point y) ((InnerProductSpace.toDual ℝ (Eu n)).symm ξ)=dualTangentLift (fderiv ℝ w.old y) ξ :=
     fun y _ ξ => position_actual_lift bare y ξ
-  have same : w.old=nativePosition (F ∘ inv) w.center w.scale := rfl
-  obtain ⟨strong,tangent⟩ := terminalReceiverPositions_native_read (pay) F w e he U opened target op domain
+  have same : w.old=nativePosition (F ∘ pull) w.center w.scale := rfl
+  obtain ⟨strong,tangent⟩ := terminalReceiverPositions_native_read mat F w e he U opened target op domain
     hF inj phaseOK (fun _ _ => rfl) lift matRead
   have hs : w.scale=s := sr
   have hm : w.μ=μ := mu
   have hc : w.C=C₀ := co
-  apply chartPositionOfParts w e F (terminalMainPhysical T H Qlast Alast s μ)
-    (terminalStrongPosition (pay) s μ C₀) (terminalTangentPosition (pay) F s μ) same
+  let Q := fun x => fundedTerminalWeakReader (L x)
+  let axes := fun i x => fundedTerminalNamedAxis (L x) (receive i)
+  refine chartPositionOfParts w e F (terminalMainPhysical T H Q axes s μ)
+    (terminalStrongPosition mat s μ C₀) (terminalTangentPosition mat F s μ) same ?_ ?_ ?_
   · intro y _
     rw [←hs,←hm]
-    exact terminalMainPhysical_native_read T H Qlast Alast (inv) w.center w.scale w.μ y
-      (fun i _ => fundedTerminalNamedAxis_norm _ i)
+    exact terminalMainPhysical_native_read T H Q axes pull w.center w.scale w.μ y
+      (fun i _ => fundedTerminalNamedAxis_norm _ (receive i))
   · intro y hy
     rw [←hs,←hm,←hc]
     exact strong hy
   · intro y hy
     rw [←hs,←hm]
     exact tangent hy
+
+end OriginalWindow
+
+variable {n N : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M]
+  [T2Space M] [IsManifold (IW n) ∞ M] [BoundarylessManifold (IW n) M] [CompactSpace M] {pos : 0<n}
+  {«D» : NativeInventory (IW n) M n pos} {Nmin : Fin 2 → ℕ}
+  {W : M → Type*} [∀ x, NormedAddCommGroup (W x)]
+  [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
+
+/-- The actual three-part installed map reads the registered chart window,
+including its old position, displacement and the offset at the center. -/
+theorem funded_window_position
+    {raw : «D».Inputs → M → ℝ} {z : NativeInteger n pos Nmin} {m : MasterChoices n} {ε : ℝ}
+    (H : SlowDebit.FourPartData (Fin «D».beforePulse) (OldLabel n) (Fin («D».beforePulse+1))
+      (PublicMode n) (RetainedSite n («D».beforePulse+1)) M)
+    (T : TerminalFourierData (Register n) (OldLabel n) (PublicMode n) M W)
+    (rawSmooth : ∀ i,ContMDiff (IW n) 𝓘(ℝ,ℝ) ∞ (raw i))
+    (L : ∀ x : M,WithLp 2 (Eu («D».beforePulse+1) × W x) →ₗᵢ[ℝ] Eu N)
+    (phase strength : Fin («D».beforePulse+1) → M → ℝ)
+    (pieces : DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n)) → Fin 2 → M → ℝ)
+    (F : M → Eu N) (e : OpenPartialHomeomorph M (Eu n))
+    (baseWindow : Window (Register n) (physicalTerminalLabels H) (Fin «D».beforePulse) (Fin 2) n N N)
+    (payScale : (nativeInvoicePlan (N:=N) «D» z m raw (e.symm : Eu n → M) ε pieces
+      (terminalDebitChartData H (e.symm : Eu n → M))).Entry → ℝ)
+    (payWidth : (nativeInvoicePlan (N:=N) «D» z m raw (e.symm : Eu n → M) ε pieces
+      (terminalDebitChartData H (e.symm : Eu n → M))).Entry → Installation.TerminalMetricBudget.Scale)
+    (he : e∈IsManifold.maximalAtlas (IW n) ∞ M) (U : Set (Eu n)) (opened : IsOpen U) (target : U⊆e.target)
+    (hF : ContMDiff (IW n) (IW N) ∞ F) (inj : ∀ x,Injective (mfderiv (IW n) (IW N) F x))
+    (slow : ContMDiff (IW n) 𝓘(ℝ,Register n → ℝ) ∞ T.slow)
+    (ph : ∀ i,ContMDiff (IW n) 𝓘(ℝ,ℝ) ∞ (phase i))
+    (s : Installation.TerminalMetricBudget.Scale) (μ C₀ : ℝ) (sr : baseWindow.scale=s) (mu : baseWindow.μ=μ) (co : baseWindow.C=C₀)
+    (op : IsOpen baseWindow.domain) (domain : MapsTo baseWindow.point baseWindow.domain U) :
+    let pull := (e.symm : Eu n → M)
+    let registered := withRegisteredNativeInvoice (N:=N) «D» H z m raw ε pieces pull baseWindow payScale payWidth
+    let bare := positionBare T H L id id phase strength F pull registered
+    let w := jetWithNativeTangentLift bare
+    let mat := nativeFundedMaterials (N:=N) «D» H z m raw rawSmooth ε pieces T L phase strength
+    chartPositionRead w e F (terminalInstalledMap T H (fun x => fundedTerminalWeakReader (L x))
+      (fun i x => fundedTerminalNamedAxis (L x) i) mat F s μ C₀) := by
+  intro pull registered bare w mat
+  exact positionOfCarriedMaterials T H L id id phase strength F e registered mat he U opened target hF inj
+    (funded_position_phase_smooth T H L id slow) s μ C₀ sr mu co op domain
+    (native_funded_materials_read (N:=N) «D» H z m raw rawSmooth ε pieces T L
+      phase strength slow ph e he U target F baseWindow payScale payWidth)
 
 #print axioms funded_window_position
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
