@@ -115,12 +115,12 @@ variable (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height)
   (q : Parameter) (u : M → Amb)
 
 local notation "H₁" => Hdebit ε ratios rp rt strength
-local notation "Placed" => OriginalGraphAt g₀ g h₇ height s dist cb db lim f (H₁.family (n := n) A) A price η u
+local notation "Placed" => OriginalGraphAt g₀ g h₇ height s dist cb db lim f (_root_.CriticalEmbedding.Installation.SlowDebit.FourPartData.family (n := n) H₁ A) A price η u
 local notation "physical" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
 local notation "Th" t => Tread B spray q t
 local notation "priceRead" => (∀ τ : M → Time,
-  (Th τ).RowSeparation H₁ ∧ (Th τ).install H₁=H₁ ∧
-    ∀ a x (v w : TangentSpace IM x),(Th τ).meanValue H₁ a x v w=H₁.family a x v w)
+  _root_.CriticalEmbedding.Installation.TerminalFourierData.RowSeparation (Th τ) H₁ ∧ _root_.CriticalEmbedding.Installation.TerminalFourierData.install (Th τ) H₁=H₁ ∧
+    ∀ a x (v w : TangentSpace IM x),_root_.CriticalEmbedding.Installation.TerminalFourierData.meanValue (n := n) (Th τ) H₁ a x v w=_root_.CriticalEmbedding.Installation.SlowDebit.FourPartData.family (n := n) H₁ a x v w)
 
 variable {b «D» raw z m ρ sf θ d ds ε δ C code seed g g₀ h₇ height s dist cb db lim χ weight weak fields}
 variable {hh ratios rp rt strength A price η μ B spray q u}
@@ -164,7 +164,7 @@ variable (rawSmooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
   (core : Site → Set M) (copies : ClosedCopyPrograms «D».name core d ds) (terminalWidth : Installation.FiniteInstallationFamily.Scale)
 
 local notation "ψ" => originalPaidCopyWeight core copies
-local notation "paidPhase" => (fun i : Fin (bCount+1) => Fin.lastCases (Recipe.pulsePhase innerData) (Recipe.phase innerData) i)
+local notation "paidPhase" => (fun i : Fin (bCount+1) => Fin.lastCases (Installation.FiniteInstallationFamily.Recipe.pulsePhase innerData) (Installation.FiniteInstallationFamily.Recipe.phase innerData) i)
 local notation "paidStrength" => paidHistoryStrength «D» χ strength (fun x => (speed x).val)
 local notation "invoice" => nativeFundedMaterials (N := criticalDim n) «D» H₁ z m raw rawSmooth ε ψ
   table lastLift paidPhase paidStrength
