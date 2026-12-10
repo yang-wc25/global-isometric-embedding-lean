@@ -637,11 +637,11 @@ theorem native_registered_copy_potentials (z : NativeInteger n pos Nmin) (choice
         let priv (t : Triples n) := CoupledQuint.bankPotential G bank (DirectedMasterFunding.donor t)
         have reg (t : Triples n) : ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (priv t) :=
           linearMaterialPotential_smooth _ _ (fun s => hg (.inr (bank,s)))
-        by_cases lt : i<j
+        by_cases lt : i < j
         · refine ⟨priv (⟨(i,j),lt⟩,c),nul,reg _,zn,fun pull x => ⟨?_,dz pull x⟩⟩
           change primaryPairShift bank i j c (fun b t => registeredPrivate «D» G pull b t x)=_
           simp only [primaryPairShift,dif_pos lt,registeredPrivate,priv]
-        by_cases gt : j<i
+        by_cases gt : j < i
         · refine ⟨priv (⟨(j,i),gt⟩,c),nul,reg _,zn,fun pull x => ⟨?_,dz pull x⟩⟩
           change primaryPairShift bank i j c (fun b t => registeredPrivate «D» G pull b t x)=_
           simp only [primaryPairShift,dif_neg lt,dif_pos gt,registeredPrivate,priv]
