@@ -24,11 +24,16 @@ namespace PrimaryGaussianTransport
 open CriticalEmbedding.NewBatch06 CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.SignedPencils.P04
 
-variable {ι : Type*} [Fintype ι]
-private abbrev Pol (ι : Type*) := MvPolynomial ι ℂ
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2200000
+set_option synthInstance.maxHeartbeats 240000
+
+variable {«ι» : Type*} [Fintype «ι»]
+private abbrev Pol («ι» : Type*) := MvPolynomial «ι» ℂ
 
 /-- One horizontal derivative of the actual Gaussian polynomial. -/
-theorem directional_mul (m : ℝ) (a : ι → ℂ) (f g : Pol ι) :
+theorem directional_mul (m : ℝ) (a : «ι» → ℂ) (f g : Pol «ι») :
     gaussianPolynomialDerivative m a (f*g) =
       gaussianPolynomialDerivative m a f * g + f * gaussianPolynomialDerivative m a g := by
   have h : polynomialRowDerivative a (f*g) =
@@ -45,12 +50,12 @@ theorem directional_mul (m : ℝ) (a : ι → ℂ) (f g : Pol ι) :
   simp only [MvPolynomial.smul_eq_C_mul]
   ring
 
-private theorem directional_one (m : ℝ) (a : ι → ℂ) :
-    gaussianPolynomialDerivative m a (1 : Pol ι) = 0 := by
-  change (Real.sqrt (2*m) : ℂ) • (∑ i, C (a i) * pderiv i (1 : Pol ι)) = _
+private theorem directional_one (m : ℝ) (a : «ι» → ℂ) :
+    gaussianPolynomialDerivative m a (1 : Pol «ι») = 0 := by
+  change (Real.sqrt (2*m) : ℂ) • (∑ i, C (a i) * pderiv i (1 : Pol «ι»)) = _
   simp [pderiv_one]
 
-private theorem directional_pow (m : ℝ) (a : ι → ℂ) (u : Pol ι) (k : ℕ) :
+private theorem directional_pow (m : ℝ) (a : «ι» → ℂ) (u : Pol «ι») (k : ℕ) :
     gaussianPolynomialDerivative m a (u^(k+1)) =
       (k+1 : ℂ) • (u^k * gaussianPolynomialDerivative m a u) := by
   induction k with
@@ -62,10 +67,10 @@ private theorem directional_pow (m : ℝ) (a : ι → ℂ) (u : Pol ι) (k : ℕ
 
 /-- The degree filtration, expressed on the actual coefficients. This
 form includes the constant and the zero polynomial without exceptions. -/
-private def Below (f : Pol ι) (N : ℕ) : Prop :=
-  ∀ a : ι →₀ ℕ, N < ∑ i, a i → f.coeff a = 0
+private def Below (f : Pol «ι») (N : ℕ) : Prop :=
+  ∀ a : «ι» →₀ ℕ, N < ∑ i, a i → f.coeff a = 0
 
-private theorem below_iff (f : Pol ι) (N : ℕ) : Below f N ↔ f.totalDegree ≤ N := by
+private theorem below_iff (f : Pol «ι») (N : ℕ) : Below f N ↔ f.totalDegree ≤ N := by
   classical
   constructor
   · intro h
@@ -79,17 +84,17 @@ private theorem below_iff (f : Pol ι) (N : ℕ) : Below f N ↔ f.totalDegree �
     rw [Finsupp.sum_fintype _ _ (fun _ => rfl)] at h'
     omega
 
-private theorem directional_coeff (m : ℝ) (a : ι → ℂ) (f : Pol ι) (e : ι →₀ ℕ) :
+private theorem directional_coeff (m : ℝ) (a : «ι» → ℂ) (f : Pol «ι») (e : «ι» →₀ ℕ) :
     (gaussianPolynomialDerivative m a f).coeff e =
       (Real.sqrt (2*m) : ℂ) * (∑ i, a i * (f.coeff (e + Finsupp.single i 1) * (e i + 1))) := by
   change ((Real.sqrt (2*m) : ℂ) • (∑ i, C (a i) * pderiv i f)).coeff e = _
   simp only [MvPolynomial.smul_eq_C_mul, coeff_C_mul, coeff_sum, coeff_pderiv]
 
-private theorem sum_exponent_succ [DecidableEq ι] (e : ι →₀ ℕ) (i : ι) :
-    (∑ j, (e + Finsupp.single i 1) j) = (∑ j, e j) + 1 := by
+private theorem sum_exponent_succ [DecidableEq «ι»] (e : «ι» →₀ ℕ) (i : «ι») :
+    (∑ j : «ι», (e + Finsupp.single i 1 : «ι» →₀ ℕ) j) = (∑ j, e j) + 1 := by
   simp [Finset.sum_add_distrib, Finsupp.single_apply]
 
-private theorem directional_below (m : ℝ) (a : ι → ℂ) {f : Pol ι} {N : ℕ}
+private theorem directional_below (m : ℝ) (a : «ι» → ℂ) {f : Pol «ι»} {N : ℕ}
     (hf : Below f (N+1)) : Below (gaussianPolynomialDerivative m a f) N := by
   classical
   intro e he
@@ -100,14 +105,14 @@ private theorem directional_below (m : ℝ) (a : ι → ℂ) {f : Pol ι} {N : �
   rw [hf (e + Finsupp.single i 1) (by rw [sum_exponent_succ]; omega)]
   simp
 
-private theorem directional_constant (m : ℝ) (a : ι → ℂ) {f : Pol ι}
+private theorem directional_constant (m : ℝ) (a : «ι» → ℂ) {f : Pol «ι»}
     (hf : Below f 0) : gaussianPolynomialDerivative m a f = 0 := by
   classical
   apply MvPolynomial.ext
   intro e
   rw [directional_coeff]
-  simp only [coeff_zero]
-  suffices (∑ i, a i * (f.coeff (e + Finsupp.single i 1) * (e i + 1))) = 0 by rw [this, mul_zero]
+  suffices (∑ i, a i * (f.coeff (e + Finsupp.single i 1) * (e i + 1))) = 0 by
+    rw [this, mul_zero] <;> rfl
   apply Finset.sum_eq_zero
   intro i _
   rw [hf (e + Finsupp.single i 1) (by rw [sum_exponent_succ]; omega)]
@@ -116,20 +121,20 @@ private theorem directional_constant (m : ℝ) (a : ι → ℂ) {f : Pol ι}
 /-- Finite integration by parts in a slice coordinate. The recursion is
 linear in the input and does not test a coefficient, choose a monomial,
 or choose an eigenvector. Its depth may be fixed before the forcing. -/
-def slicePrimitive (T : Module.End ℂ (Pol ι)) (u : Pol ι) :
-    ℕ → ℕ → Pol ι → Pol ι
+def slicePrimitive (T : Module.End ℂ (Pol «ι»)) (u : Pol «ι») :
+    ℕ → ℕ → Pol «ι» → Pol «ι»
   | 0, _, _ => 0
   | n+1, k, f => (k+1 : ℂ)⁻¹ •
       (u^(k+1)*f - slicePrimitive T u n (k+1) (T f))
 
-theorem slice_zero (T : Module.End ℂ (Pol ι)) (u : Pol ι) (n k : ℕ) :
+theorem slice_zero (T : Module.End ℂ (Pol «ι»)) (u : Pol «ι») (n k : ℕ) :
     slicePrimitive T u n k 0 = 0 := by
   induction n generalizing k with
   | zero => rfl
   | succ n ih => simp [slicePrimitive, ih]
 
-private theorem directional_slice_step (m : ℝ) (a : ι → ℂ) {u : Pol ι}
-    (hu : gaussianPolynomialDerivative m a u = 1) (n k : ℕ) (f : Pol ι)
+private theorem directional_slice_step (m : ℝ) (a : «ι» → ℂ) {u : Pol «ι»}
+    (hu : gaussianPolynomialDerivative m a u = 1) (n k : ℕ) (f : Pol «ι»)
     (hrec : gaussianPolynomialDerivative m a
         (slicePrimitive (gaussianPolynomialDerivative m a) u n (k+1)
           (gaussianPolynomialDerivative m a f)) =
@@ -142,8 +147,8 @@ private theorem directional_slice_step (m : ℝ) (a : ι → ℂ) {u : Pol ι}
   rw [inv_mul_cancel₀ hn, one_smul]
 
 /-- Exact right inverse at depth one more than the degree. -/
-theorem directional_slice (m : ℝ) (a : ι → ℂ) {u : Pol ι}
-    (hu : gaussianPolynomialDerivative m a u = 1) (N k : ℕ) (f : Pol ι)
+theorem directional_slice (m : ℝ) (a : «ι» → ℂ) {u : Pol «ι»}
+    (hu : gaussianPolynomialDerivative m a u = 1) (N k : ℕ) (f : Pol «ι»)
     (hf : f.totalDegree ≤ N) :
     gaussianPolynomialDerivative m a (slicePrimitive (gaussianPolynomialDerivative m a) u
         (N+1) k f) = u^k*f := by
@@ -158,8 +163,8 @@ theorem directional_slice (m : ℝ) (a : ι → ℂ) {u : Pol ι}
 
 /-- A transverse derivative passes through the very same primitive when
 it annihilates the slice coordinate. -/
-theorem directional_slice_commute (m : ℝ) (a b : ι → ℂ) {u : Pol ι}
-    (hu : gaussianPolynomialDerivative m b u = 0) (N k : ℕ) (f : Pol ι) :
+theorem directional_slice_commute (m : ℝ) (a b : «ι» → ℂ) {u : Pol «ι»}
+    (hu : gaussianPolynomialDerivative m b u = 0) (N k : ℕ) (f : Pol «ι») :
     gaussianPolynomialDerivative m b
         (slicePrimitive (gaussianPolynomialDerivative m a) u N k f) =
       slicePrimitive (gaussianPolynomialDerivative m a) u N k
@@ -171,11 +176,11 @@ theorem directional_slice_commute (m : ℝ) (a b : ι → ℂ) {u : Pol ι}
       mul_zero, smul_zero, zero_mul, zero_add, ih,
       gaussianPolynomialDerivative_commute m b a f]
 
-private theorem degree_smul (c : ℂ) (f : Pol ι) : (c • f).totalDegree ≤ f.totalDegree := by
+private theorem degree_smul (c : ℂ) (f : Pol «ι») : (c • f).totalDegree ≤ f.totalDegree := by
   rw [MvPolynomial.smul_eq_C_mul]
   simpa only [totalDegree_C, zero_add] using totalDegree_mul (C c) f
 
-private theorem degree_sub (f g : Pol ι) :
+private theorem degree_sub (f g : Pol «ι») :
     (f-g).totalDegree ≤ max f.totalDegree g.totalDegree := by
   have hneg : (-g).totalDegree ≤ g.totalDegree := by
     simpa only [neg_one_smul] using degree_smul (-1 : ℂ) g
@@ -184,11 +189,11 @@ private theorem degree_sub (f g : Pol ι) :
 
 /-- The primitive raises the degree by only one, including both the
 correction for the other row and all integration-by-parts terms. -/
-theorem slice_degree (m : ℝ) (a : ι → ℂ) (u : Pol ι)
-    (hu : u.totalDegree ≤ 1) (N k : ℕ) (f : Pol ι) (D : ℕ)
-    (hf : f.totalDegree ≤ D) :
-    (slicePrimitive (gaussianPolynomialDerivative m a) u N k f).totalDegree ≤ k+1+D := by
-  induction N generalizing k f D with
+theorem slice_degree (m : ℝ) (a : «ι» → ℂ) (u : Pol «ι»)
+    (hu : u.totalDegree ≤ 1) (N k : ℕ) (f : Pol «ι») («D» : ℕ)
+    (hf : f.totalDegree ≤ «D») :
+    (slicePrimitive (gaussianPolynomialDerivative m a) u N k f).totalDegree ≤ k+1+«D» := by
+  induction N generalizing k f «D» with
   | zero => simp [slicePrimitive]
   | succ N ih =>
     unfold slicePrimitive
@@ -198,44 +203,44 @@ theorem slice_degree (m : ℝ) (a : ι → ℂ) (u : Pol ι)
     · have hpow := (totalDegree_pow u (k+1)).trans
           (Nat.mul_le_mul_left (k+1) hu)
       exact (totalDegree_mul _ _).trans (Nat.add_le_add (by simpa using hpow) hf)
-    · cases D with
+    · cases «D» with
       | zero =>
         rw [directional_constant m a ((below_iff f 0).2 hf), slice_zero]
         simp
-      | succ D =>
-        have hg := (below_iff _ D).1 (directional_below m a ((below_iff _ _).2 hf))
-        exact (ih (k+1) _ D hg).trans (by omega)
+      | succ «D» =>
+        have hg := (below_iff _ «D»).1 (directional_below m a ((below_iff _ _).2 hf))
+        exact (ih (k+1) _ «D» hg).trans (by omega)
 
-private def linearCoordinate (l : ι → ℂ) : Pol ι := ∑ i, C (l i) * X i
+private def linearCoordinate (l : «ι» → ℂ) : Pol «ι» := ∑ i, C (l i) * X i
 
-private theorem linearCoordinate_degree (l : ι → ℂ) : (linearCoordinate l).totalDegree ≤ 1 := by
+private theorem linearCoordinate_degree (l : «ι» → ℂ) : (linearCoordinate l).totalDegree ≤ 1 := by
   classical
-  have h (s : Finset ι) : (∑ i ∈ s, C (l i) * X i : Pol ι).totalDegree ≤ 1 := by
+  have h (s : Finset «ι») : (∑ i ∈ s, C (l i) * X i : Pol «ι»).totalDegree ≤ 1 := by
     induction s using Finset.induction_on with
     | empty => simp
     | insert i s hi ih =>
       rw [Finset.sum_insert hi]
       apply (totalDegree_add _ _).trans (max_le _ ih)
       simpa only [totalDegree_C, totalDegree_X, zero_add] using
-        totalDegree_mul (C (l i) : Pol ι) (X i)
+        totalDegree_mul (C (l i) : Pol «ι») (X i)
   exact h Finset.univ
 
-private theorem pderiv_coordinate [DecidableEq ι] (l : ι → ℂ) (i : ι) :
+private theorem pderiv_coordinate [DecidableEq «ι»] (l : «ι» → ℂ) (i : «ι») :
     pderiv i (linearCoordinate l) = C (l i) := by
   classical
   simp [linearCoordinate, map_sum, pderiv_C_mul, pderiv_X, Pi.single_apply, mul_ite]
 
 /-- The coordinates dual to the two whitened Gaussian rows incorporate
 the same factor √(2m) as their physical annihilators. -/
-def sliceCoordinate (m : ℝ) (L : Matrix (Fin 2) ι ℂ) (j : Fin 2) : Pol ι :=
+def sliceCoordinate (m : ℝ) (L : Matrix (Fin 2) «ι» ℂ) (j : Fin 2) : Pol «ι» :=
   (Real.sqrt (2*m) : ℂ)⁻¹ • linearCoordinate (L j)
 
-theorem sliceCoordinate_degree (m : ℝ) (L : Matrix (Fin 2) ι ℂ) (j : Fin 2) :
+theorem sliceCoordinate_degree (m : ℝ) (L : Matrix (Fin 2) «ι» ℂ) (j : Fin 2) :
     (sliceCoordinate m L j).totalDegree ≤ 1 :=
   (degree_smul _ _).trans (linearCoordinate_degree _)
 
-theorem directional_sliceCoordinate [DecidableEq ι] (m : ℝ) (hm : 0 < m)
-    (W : Matrix ι (Fin 2) ℂ) (L : Matrix (Fin 2) ι ℂ) (hL : L * W = 1)
+theorem directional_sliceCoordinate [DecidableEq «ι»] (m : ℝ) (hm : 0 < m)
+    (W : Matrix «ι» (Fin 2) ℂ) (L : Matrix (Fin 2) «ι» ℂ) (hL : L * W = 1)
     (j k : Fin 2) :
     gaussianPolynomialDerivative m (W.col k) (sliceCoordinate m L j) =
       if j = k then 1 else 0 := by
@@ -260,12 +265,12 @@ theorem directional_sliceCoordinate [DecidableEq ι] (m : ℝ) (hm : 0 < m)
 
 /-- A primitive for a pair of compatible physical rows. A single degree
 bound works for both forcings and all chosen coordinates. -/
-theorem compatible_two_row_primitive [DecidableEq ι] (m : ℝ) (hm : 0 < m)
-    (W : Matrix ι (Fin 2) ℂ) (L : Matrix (Fin 2) ι ℂ) (hL : L * W = 1)
-    (g₁ g₂ : Pol ι) (D : ℕ) (h₁ : g₁.totalDegree ≤ D) (h₂ : g₂.totalDegree ≤ D)
+theorem compatible_two_row_primitive [DecidableEq «ι»] (m : ℝ) (hm : 0 < m)
+    (W : Matrix «ι» (Fin 2) ℂ) (L : Matrix (Fin 2) «ι» ℂ) (hL : L * W = 1)
+    (g₁ g₂ : Pol «ι») («D» : ℕ) (h₁ : g₁.totalDegree ≤ «D») (h₂ : g₂.totalDegree ≤ «D»)
     (compat : gaussianPolynomialDerivative m (W.col 0) g₂ =
       gaussianPolynomialDerivative m (W.col 1) g₁) :
-    ∃ A : Pol ι, A.totalDegree ≤ D+1 ∧
+    ∃ A : Pol «ι», A.totalDegree ≤ «D»+1 ∧
       gaussianPolynomialDerivative m (W.col 0) A = g₁ ∧
       gaussianPolynomialDerivative m (W.col 1) A = g₂ := by
   let r := W.col 0
@@ -278,25 +283,25 @@ theorem compatible_two_row_primitive [DecidableEq ι] (m : ℝ) (hm : 0 < m)
     simpa [s, v] using directional_sliceCoordinate m hm W L hL 1 1
   have ht : gaussianPolynomialDerivative m r v = 0 := by
     simpa [r, v] using directional_sliceCoordinate m hm W L hL 1 0
-  let A := slicePrimitive (gaussianPolynomialDerivative m r) u (D+1) 0 g₁
+  let A := slicePrimitive (gaussianPolynomialDerivative m r) u («D»+1) 0 g₁
   have hA : gaussianPolynomialDerivative m r A = g₁ := by
-    simpa [A] using directional_slice m r hr D 0 g₁ h₁
-  have dA : A.totalDegree ≤ D+1 := by
-    simpa [A, Nat.add_comm] using slice_degree m r u (sliceCoordinate_degree m L 0) (D+1) 0 g₁ D h₁
+    simpa [A] using directional_slice m r hr «D» 0 g₁ h₁
+  have dA : A.totalDegree ≤ «D»+1 := by
+    simpa [A, Nat.add_comm] using slice_degree m r u (sliceCoordinate_degree m L 0) («D»+1) 0 g₁ «D» h₁
   let f := g₂ - gaussianPolynomialDerivative m s A
   have closed : gaussianPolynomialDerivative m r f = 0 := by
     dsimp only [f]
     rw [map_sub, gaussianPolynomialDerivative_commute m r s A, hA, compat, sub_self]
-  have df : f.totalDegree ≤ D := (degree_sub _ _).trans (max_le h₂
-    ((below_iff _ D).1 (directional_below m s ((below_iff _ _).2 dA))))
-  let B := slicePrimitive (gaussianPolynomialDerivative m s) v (D+1) 0 f
+  have df : f.totalDegree ≤ «D» := (degree_sub _ _).trans (max_le h₂
+    ((below_iff _ «D»).1 (directional_below m s ((below_iff _ _).2 dA))))
+  let B := slicePrimitive (gaussianPolynomialDerivative m s) v («D»+1) 0 f
   have hB : gaussianPolynomialDerivative m s B = f := by
-    simpa [B] using directional_slice m s hs D 0 f df
+    simpa [B] using directional_slice m s hs «D» 0 f df
   have hBr : gaussianPolynomialDerivative m r B = 0 := by
     change gaussianPolynomialDerivative m r (slicePrimitive _ v _ _ f) = 0
     rw [directional_slice_commute m s r ht, closed, slice_zero]
-  have dB : B.totalDegree ≤ D+1 := by
-    simpa [B, Nat.add_comm] using slice_degree m s v (sliceCoordinate_degree m L 1) (D+1) 0 f D df
+  have dB : B.totalDegree ≤ «D»+1 := by
+    simpa [B, Nat.add_comm] using slice_degree m s v (sliceCoordinate_degree m L 1) («D»+1) 0 f «D» df
   refine ⟨A+B, (totalDegree_add A B).trans (max_le dA dB), ?_, ?_⟩
   · change gaussianPolynomialDerivative m r (A+B) = _
     rw [map_add, hA, hBr, add_zero]
@@ -307,9 +312,9 @@ theorem compatible_two_row_primitive [DecidableEq ι] (m : ℝ) (hm : 0 < m)
 
 /-- The two coordinate rows can be read off the original positive Gram
 after the physical unitary change of frame. -/
-theorem eigenframe_dual_rows [DecidableEq ι] (U : Matrix ι (Fin 2) ℂ)
+theorem eigenframe_dual_rows [DecidableEq «ι»] (U : Matrix «ι» (Fin 2) ℂ)
     (hG : (twoColumnGram U).PosDef) :
-    let V : Matrix ι ι ℂ := (twoColumnOperator_isHermitian U).eigenvectorUnitary
+    let V : Matrix «ι» «ι» ℂ := (twoColumnOperator_isHermitian U).eigenvectorUnitary
     let W := Vᴴ * U
     ((twoColumnGram U)⁻¹ * Wᴴ) * W = 1 := by
   intro V W
@@ -326,14 +331,14 @@ theorem eigenframe_dual_rows [DecidableEq ι] (U : Matrix ι (Fin 2) ℂ)
     simpa only [gramDet, hz, Complex.zero_re, lt_self_iff_false] using hd
   rw [Matrix.mul_assoc, hw, Matrix.nonsing_inv_mul _ hu]
 
-private theorem pderiv_le (i : ι) (f : Pol ι) : (pderiv i f).totalDegree ≤ f.totalDegree := by
+private theorem pderiv_le (i : «ι») (f : Pol «ι») : (pderiv i f).totalDegree ≤ f.totalDegree := by
   classical
   apply (below_iff _ _).1
   intro e he
   rw [coeff_pderiv, ((below_iff f f.totalDegree).2 le_rfl) (e+Finsupp.single i 1)
     (by rw [sum_exponent_succ]; omega), zero_mul]
 
-private theorem adjoint_degree (m : ℝ) (r : ι → ℂ) (f : Pol ι) :
+private theorem adjoint_degree (m : ℝ) (r : «ι» → ℂ) (f : Pol «ι») :
     (gaussianPolynomialAdjoint m r f).totalDegree ≤ f.totalDegree+1 := by
   change ((Real.sqrt (2*m) : ℂ) • (∑ i, C (star (r i)) * polynomialCreation i f)).totalDegree ≤ _
   apply (degree_smul _ _).trans
@@ -342,70 +347,70 @@ private theorem adjoint_degree (m : ℝ) (r : ι → ℂ) (f : Pol ι) :
   apply (totalDegree_mul _ _).trans
   rw [totalDegree_C, zero_add]
   apply (degree_sub _ _).trans (max_le _ _)
-  · simpa [Nat.add_comm] using totalDegree_mul (X i : Pol ι) f
+  · simpa [Nat.add_comm] using totalDegree_mul (X i : Pol «ι») f
   · exact (pderiv_le i f).trans (by omega)
 
 /-- The actual Hermite inverse and the corrected primitive solve both
 original equations with the prescribed finite degree. The second unknown
 is the explicit diagonal inverse evaluated on the very same curl. -/
-theorem finite_two_row_transport [DecidableEq ι] (U : Matrix ι (Fin 2) ℂ)
-    (hG : (twoColumnGram U).PosDef) (D : ℕ) (m : ℝ) (hm : 0 < m) :
+theorem finite_two_row_transport [DecidableEq «ι»] (U : Matrix «ι» (Fin 2) ℂ)
+    (hG : (twoColumnGram U).PosDef) («D» : ℕ) (m : ℝ) (hm : 0 < m) :
     let hK := twoColumnOperator_isHermitian U
-    let V : Matrix ι ι ℂ := hK.eigenvectorUnitary
+    let V : Matrix «ι» «ι» ℂ := hK.eigenvectorUnitary
     let W := Vᴴ * U
     let eigen := fun i => (hK.eigenvalues i : ℂ)
-    (∀ a : ι → ℕ, (∑ i, a i) ≤ D → ∑ i, eigen i * ((a i : ℂ)+1) ≠ 0) →
-    ∀ g₁ g₂ : Pol ι, g₁.totalDegree ≤ D+1 → g₂.totalDegree ≤ D+1 →
+    (∀ a : «ι» → ℕ, (∑ i, a i) ≤ «D» → ∑ i, eigen i * ((a i : ℂ)+1) ≠ 0) →
+    ∀ g₁ g₂ : Pol «ι», g₁.totalDegree ≤ «D»+1 → g₂.totalDegree ≤ «D»+1 →
     ∃ hd : gaussianPolynomialDerivative m (W.col 0) g₂ -
-         gaussianPolynomialDerivative m (W.col 1) g₁ ∈ restrictTotalDegree ι ℂ D,
-      let Y := (finiteDiagonalCurlInverse D m eigen ⟨_, hd⟩).val
-      ∃ A : Pol ι, Y.totalDegree ≤ D ∧ A.totalDegree ≤ D+2 ∧
+         gaussianPolynomialDerivative m (W.col 1) g₁ ∈ restrictTotalDegree «ι» ℂ «D»,
+      let Y := (finiteDiagonalCurlInverse «D» m eigen ⟨_, hd⟩).val
+      ∃ A : Pol «ι», Y.totalDegree ≤ «D» ∧ A.totalDegree ≤ «D»+2 ∧
         gaussianPolynomialDerivative m (W.col 0) A - gaussianPolynomialAdjoint m (W.col 0) Y = g₁ ∧
         gaussianPolynomialDerivative m (W.col 1) A - gaussianPolynomialAdjoint m (W.col 1) Y = g₂ := by
   intro hK V W eigen nonzero g₁ g₂ dg₁ dg₂
-  have dec₁ := (below_iff _ D).1 (directional_below m (W.col 1) ((below_iff _ _).2 dg₁))
-  have dec₂ := (below_iff _ D).1 (directional_below m (W.col 0) ((below_iff _ _).2 dg₂))
-  have hd := (mem_restrictTotalDegree _).2 ((degree_sub _ _).trans (max_le dec₂ dec₁))
+  have dec₁ := (below_iff _ «D»).1 (directional_below m (W.col 1) ((below_iff _ _).2 dg₁))
+  have dec₂ := (below_iff _ «D»).1 (directional_below m (W.col 0) ((below_iff _ _).2 dg₂))
+  have hd := (mem_restrictTotalDegree _ «D» _).2 ((degree_sub _ _).trans (max_le dec₂ dec₁))
   refine ⟨hd, ?_⟩
-  let Y := (finiteDiagonalCurlInverse D m eigen ⟨_, hd⟩).val
-  have dY : Y.totalDegree ≤ D := (mem_restrictTotalDegree _).1
-    (finiteDiagonalCurlInverse D m eigen ⟨_, hd⟩).prop
-  have hdiag (i j : ι) : polynomialCurlMatrix (W.col 0) (W.col 1) i j =
+  let Y := (finiteDiagonalCurlInverse «D» m eigen ⟨_, hd⟩).val
+  have dY : Y.totalDegree ≤ «D» := (mem_restrictTotalDegree _ «D» _).1
+    (finiteDiagonalCurlInverse «D» m eigen ⟨_, hd⟩).prop
+  have hdiag (i j : «ι») : polynomialCurlMatrix (W.col 0) (W.col 1) i j =
       if i = j then eigen i else 0 := by
     rw [show polynomialCurlMatrix (W.col 0) (W.col 1) = Matrix.diagonal eigen from
       polynomialCurlMatrix_in_eigenframe U]
     by_cases eq : i=j <;> simp [Matrix.diagonal, eq]
-  have hcompat := finiteDiagonalCurlInverse_corrected_rows D m hm (W.col 0) (W.col 1) eigen
+  have hcompat := finiteDiagonalCurlInverse_corrected_rows «D» m hm (W.col 0) (W.col 1) eigen
     hdiag nonzero g₁ g₂ hd
-  have drow (r : ι → ℂ) {g : Pol ι} (dg : g.totalDegree ≤ D+1) :
-      (g + gaussianPolynomialAdjoint m r Y).totalDegree ≤ D+1 :=
+  have drow (r : «ι» → ℂ) {g : Pol «ι»} (dg : g.totalDegree ≤ «D»+1) :
+      (g + gaussianPolynomialAdjoint m r Y).totalDegree ≤ «D»+1 :=
     (totalDegree_add _ _).trans (max_le dg ((adjoint_degree m r Y).trans (Nat.add_le_add_right dY 1)))
   obtain ⟨A, dA, hA₁, hA₂⟩ := compatible_two_row_primitive m hm W
     ((twoColumnGram U)⁻¹ * Wᴴ) (eigenframe_dual_rows U hG)
     (g₁ + gaussianPolynomialAdjoint m (W.col 0) Y)
-    (g₂ + gaussianPolynomialAdjoint m (W.col 1) Y) (D+1) (drow _ dg₁) (drow _ dg₂) hcompat
+    (g₂ + gaussianPolynomialAdjoint m (W.col 1) Y) («D»+1) (drow _ dg₁) (drow _ dg₂) hcompat
   exact ⟨A, dY, dA, by rw [hA₁, add_sub_cancel_right], by rw [hA₂, add_sub_cancel_right]⟩
 
 /-- At the elected physical center, the same Hessian that interpolates
 the original position and covector rows gives the two Gaussian unknowns
 at every chosen finite degree. -/
-theorem exists_physical_two_row_transport [DecidableEq ι] (X F : Matrix ι (Fin 2) ℂ)
+theorem exists_physical_two_row_transport [DecidableEq «ι»] (X F : Matrix «ι» (Fin 2) ℂ)
     (hΩ : phaseCompatibilityMatrix X F = 0) (hT : (phaseRowGram X F).PosDef)
     (hirr : Irrational (spectralPlus (phaseRowGram X F 0 1).im (phaseRowGram X F).det.re /
       |spectralMinus (phaseRowGram X F 0 1).im (phaseRowGram X F).det.re|)) :
-    ∃ H : Matrix ι ι ℂ, H.transpose = H ∧ H * X = F ∧ (phaseImaginaryWeight H).PosDef ∧
+    ∃ H : Matrix «ι» «ι» ℂ, H.transpose = H ∧ H * X = F ∧ (phaseImaginaryWeight H).PosDef ∧
       let U := sqrtWeightedColumns (phaseImaginaryWeight H) X
       let hK := twoColumnOperator_isHermitian U
-      let V : Matrix ι ι ℂ := hK.eigenvectorUnitary
+      let V : Matrix «ι» «ι» ℂ := hK.eigenvectorUnitary
       let W := Vᴴ * U
       let eigen := fun i => (hK.eigenvalues i : ℂ)
       twoColumnGram U = phaseRowGram X F ∧
-      ∀ (D : ℕ) (m : ℝ), 0 < m → ∀ g₁ g₂ : Pol ι,
-        g₁.totalDegree ≤ D+1 → g₂.totalDegree ≤ D+1 →
+      ∀ («D» : ℕ) (m : ℝ), 0 < m → ∀ g₁ g₂ : Pol «ι»,
+        g₁.totalDegree ≤ «D»+1 → g₂.totalDegree ≤ «D»+1 →
         ∃ hd : gaussianPolynomialDerivative m (W.col 0) g₂ -
-            gaussianPolynomialDerivative m (W.col 1) g₁ ∈ restrictTotalDegree ι ℂ D,
-          let Y := (finiteDiagonalCurlInverse D m eigen ⟨_, hd⟩).val
-          ∃ A : Pol ι, Y.totalDegree ≤ D ∧ A.totalDegree ≤ D+2 ∧
+            gaussianPolynomialDerivative m (W.col 1) g₁ ∈ restrictTotalDegree «ι» ℂ «D»,
+          let Y := (finiteDiagonalCurlInverse «D» m eigen ⟨_, hd⟩).val
+          ∃ A : Pol «ι», Y.totalDegree ≤ «D» ∧ A.totalDegree ≤ «D»+2 ∧
             gaussianPolynomialDerivative m (W.col 0) A - gaussianPolynomialAdjoint m (W.col 0) Y = g₁ ∧
             gaussianPolynomialDerivative m (W.col 1) A - gaussianPolynomialAdjoint m (W.col 1) Y = g₂ := by
   obtain ⟨H, sym, interp, pos⟩ := exists_physical_hessian X F hT hΩ
@@ -418,8 +423,8 @@ theorem exists_physical_two_row_transport [DecidableEq ι] (X F : Matrix ι (Fin
       |spectralMinus (gramCross U) (gramDet U)|) := by
     simpa only [gramCross, gramDet, gram] using hirr
   refine ⟨gram, ?_⟩
-  intro D m hm
-  apply finite_two_row_transport U hG D m hm
+  intro «D» m hm
+  apply finite_two_row_transport U hG «D» m hm
   exact fun a _ => physical_shifted_eigenvalue_sum_ne_zero U hG hi a
 
 /-- Retain a single angular thickness about a compact set of material
@@ -467,12 +472,12 @@ theorem compact_shifted_divisor_patch {Z : Type*} [PseudoMetricSpace Z]
 
 /-- Count the two nonzero signed branches in an actual shifted
 occupation. Multiplicities and the vacuum shifts are included. -/
-theorem shifted_occupation_eq [DecidableEq ι] (U : Matrix ι (Fin 2) ℂ)
-    (hG : (twoColumnGram U).PosDef) (D : ℕ) (a : ι → ℕ) (ha : (∑ i, a i) ≤ D) :
+theorem shifted_occupation_eq [DecidableEq «ι»] (U : Matrix «ι» (Fin 2) ℂ)
+    (hG : (twoColumnGram U).PosDef) («D» : ℕ) (a : «ι» → ℕ) (ha : (∑ i, a i) ≤ «D») :
     let eigen := (twoColumnOperator_isHermitian U).eigenvalues
     let p := spectralPlus (gramCross U) (gramDet U)
     let q := spectralMinus (gramCross U) (gramDet U)
-    ∃ u ≤ D+Fintype.card ι, ∃ v ≤ D+Fintype.card ι,
+    ∃ u ≤ «D»+Fintype.card «ι», ∃ v ≤ «D»+Fintype.card «ι»,
       (∑ i, eigen i * ((a i : ℝ)+1)) = ((u : ℝ)+1)*p + ((v : ℝ)+1)*q := by
   classical
   intro eigen p q
@@ -486,7 +491,7 @@ theorem shifted_occupation_eq [DecidableEq ι] (U : Matrix ι (Fin 2) ℂ)
   obtain ⟨_, ⟨iq, rfl⟩, eqn⟩ := hiq
   have heP : eigen ip = p := Complex.ofReal_injective ep
   have heQ : eigen iq = q := Complex.ofReal_injective eqn
-  have branch (i : ι) : eigen i = 0 ∨ eigen i = p ∨ eigen i = q := by
+  have branch (i : «ι») : eigen i = 0 ∨ eigen i = p ∨ eigen i = q := by
     by_cases h : eigen i = 0
     · exact Or.inl h
     have inSpectrum : (eigen i : ℂ) ∈ spectrum ℂ (twoColumnOperator U) := by
@@ -496,12 +501,12 @@ theorem shifted_occupation_eq [DecidableEq ι] (U : Matrix ι (Fin 2) ℂ)
     · exact Or.inr (Or.inl (Complex.ofReal_injective h'))
     · exact Or.inr (Or.inr (Complex.ofReal_injective h'))
   let count (r : ℝ) := ∑ i, if eigen i = r then a i+1 else 0
-  have nonzero (r : ℝ) (i : ι) (hi : eigen i = r) : 0 < count r := by
+  have nonzero (r : ℝ) (i : «ι») (hi : eigen i = r) : 0 < count r := by
     apply Finset.sum_pos' (fun _ _ => Nat.zero_le _)
     exact ⟨i, Finset.mem_univ _, by simp [hi]⟩
-  have bound (r : ℝ) : count r ≤ D+Fintype.card ι := calc
+  have bound (r : ℝ) : count r ≤ «D»+Fintype.card «ι» := calc
     _ ≤ ∑ i, (a i+1) := Finset.sum_le_sum fun i _ => by split_ifs <;> omega
-    _ = (∑ i, a i)+Fintype.card ι := by simp [Finset.sum_add_distrib]
+    _ = (∑ i, a i)+Fintype.card «ι» := by simp [Finset.sum_add_distrib]
     _ ≤ _ := Nat.add_le_add_right ha _
   have hsum : (∑ i, eigen i * ((a i : ℝ)+1)) = (count p : ℝ)*p+(count q : ℝ)*q := by
     dsimp only [count]
@@ -521,9 +526,9 @@ theorem shifted_occupation_eq [DecidableEq ι] (U : Matrix ι (Fin 2) ℂ)
 /-- A whole buffered angular patch serves the same finite inverse and
 primitive. No irrationality assumption is made at the later sampled
 nodes. The floor bounds every occupied denominator there. -/
-theorem compact_physical_two_row_transport [DecidableEq ι] {Z : Type*} [PseudoMetricSpace Z]
-    (K : Set Z) (compact : IsCompact K) (U : Z → Matrix ι (Fin 2) ℂ)
-    (D : ℕ) (fee : ℝ) (paid : 0 < fee) :
+theorem compact_physical_two_row_transport [DecidableEq «ι»] {Z : Type*} [PseudoMetricSpace Z]
+    (K : Set Z) (compact : IsCompact K) (U : Z → Matrix «ι» (Fin 2) ℂ)
+    («D» : ℕ) (fee : ℝ) (paid : 0 < fee) :
     let p := fun z => spectralPlus (gramCross (U z)) (gramDet (U z))
     let q := fun z => spectralMinus (gramCross (U z)) (gramDet (U z))
     (∀ z ∈ K, ContinuousAt p z) → (∀ z ∈ K, ContinuousAt q z) →
@@ -531,25 +536,25 @@ theorem compact_physical_two_row_transport [DecidableEq ι] {Z : Type*} [PseudoM
     ∃ radius floor : ℝ, 0 < radius ∧ 0 < floor ∧
       ∀ z ∈ Metric.cthickening radius K, (twoColumnGram (U z)).PosDef →
         let hK := twoColumnOperator_isHermitian (U z)
-        let V : Matrix ι ι ℂ := hK.eigenvectorUnitary
+        let V : Matrix «ι» «ι» ℂ := hK.eigenvectorUnitary
         let W := Vᴴ * U z
         let eigen := fun i => (hK.eigenvalues i : ℂ)
-        (∀ a : ι → ℕ, (∑ i, a i) ≤ D → floor < |∑ i, hK.eigenvalues i*((a i : ℝ)+1)|) ∧
-        ∀ d ≤ D, ∀ m : ℝ, 0 < m → ∀ g₁ g₂ : Pol ι, g₁.totalDegree ≤ d+1 → g₂.totalDegree ≤ d+1 →
+        (∀ a : «ι» → ℕ, (∑ i, a i) ≤ «D» → floor < |∑ i, hK.eigenvalues i*((a i : ℝ)+1)|) ∧
+        ∀ d ≤ «D», ∀ m : ℝ, 0 < m → ∀ g₁ g₂ : Pol «ι», g₁.totalDegree ≤ d+1 → g₂.totalDegree ≤ d+1 →
           ∃ hd : gaussianPolynomialDerivative m (W.col 0) g₂ -
-              gaussianPolynomialDerivative m (W.col 1) g₁ ∈ restrictTotalDegree ι ℂ d,
+              gaussianPolynomialDerivative m (W.col 1) g₁ ∈ restrictTotalDegree «ι» ℂ d,
             let Y := (finiteDiagonalCurlInverse d m eigen ⟨_, hd⟩).val
-            ∃ A : Pol ι, Y.totalDegree ≤ d ∧ A.totalDegree ≤ d+2 ∧
+            ∃ A : Pol «ι», Y.totalDegree ≤ d ∧ A.totalDegree ≤ d+2 ∧
               gaussianPolynomialDerivative m (W.col 0) A - gaussianPolynomialAdjoint m (W.col 0) Y = g₁ ∧
               gaussianPolynomialDerivative m (W.col 1) A - gaussianPolynomialAdjoint m (W.col 1) Y = g₂ := by
   intro p q hp hq center
   obtain ⟨radius, floor, hr, hf, all⟩ := compact_shifted_divisor_patch K compact p q hp hq fee paid center
-    (D+Fintype.card ι)
+    («D»+Fintype.card «ι»)
   refine ⟨radius, floor, hr, hf, ?_⟩
   intro z hz hG hK V W eigen
-  have current (a : ι → ℕ) (ha : (∑ i, a i) ≤ D) :
+  have current (a : «ι» → ℕ) (ha : (∑ i, a i) ≤ «D») :
       floor < |∑ i, hK.eigenvalues i*((a i : ℝ)+1)| := by
-    obtain ⟨u, hu, v, hv, row⟩ := shifted_occupation_eq (U z) hG D a ha
+    obtain ⟨u, hu, v, hv, row⟩ := shifted_occupation_eq (U z) hG «D» a ha
     rw [row]
     exact all z hz u hu v hv
   refine ⟨current, ?_⟩
@@ -568,25 +573,25 @@ variable {κ ν : Type*} [Fintype κ] [Fintype ν]
 
 /-- Apply each coefficient of the frozen matrix symbol, or each spatial
 derivative of that symbol, to the same null direction B. -/
-def symbolColumns (T : ι → Matrix κ ν ℂ) (B : ν → ℂ) : Matrix κ ι ℂ :=
+def symbolColumns (T : «ι» → Matrix κ ν ℂ) (B : ν → ℂ) : Matrix κ «ι» ℂ :=
   fun t i => (T i *ᵥ B) t
 
 /-- On the constant initial covector B, the derivative in Y contributes
 zero. The remaining two terms of P₁ are its spatial derivative and the
 quadratic phase gradient, in that order. -/
-def firstCoefficient (spatial symbol : ι → Matrix κ ν ℂ) (B : ν → ℂ)
-    (H : Matrix ι ι ℂ) : Matrix κ ι ℂ :=
+def firstCoefficient (spatial symbol : «ι» → Matrix κ ν ℂ) (B : ν → ℂ)
+    (H : Matrix «ι» «ι» ℂ) : Matrix κ «ι» ℂ :=
   symbolColumns spatial B + symbolColumns symbol B * H
 
 /-- The two missing readings of the first coefficient vanish by the
 actual interpolation H X = f. Transposition is ordinary bilinear
 transposition in this identity. -/
-theorem firstCoefficient_left (spatial symbol : ι → Matrix κ ν ℂ) (B : ν → ℂ)
-    (L : Matrix (Fin 2) κ ℂ) (H : Matrix ι ι ℂ) (sym : H.transpose = H)
+theorem firstCoefficient_left (spatial symbol : «ι» → Matrix κ ν ℂ) (B : ν → ℂ)
+    (L : Matrix (Fin 2) κ ℂ) (H : Matrix «ι» «ι» ℂ) (sym : H.transpose = H)
     (interp : H * (L * symbolColumns symbol B).transpose =
         -(L * symbolColumns spatial B).transpose) :
     L * firstCoefficient spatial symbol B H = 0 := by
-  have h := congrArg (fun A : Matrix ι (Fin 2) ℂ => A.transpose) interp
+  have h := congrArg (fun A : Matrix «ι» (Fin 2) ℂ => A.transpose) interp
   simp only [Matrix.transpose_mul, Matrix.transpose_transpose, Matrix.transpose_neg, sym] at h
   unfold firstCoefficient
   rw [Matrix.mul_add, ← Matrix.mul_assoc, h, add_neg_cancel]
@@ -613,19 +618,19 @@ theorem symbolSection_bound (M : Matrix κ ν ℂ) (y : M.mulVecLin.range) :
 fixed right complement. The coefficient is a linear polynomial in Y
 and its cost is the norm of the section of this very M₀. -/
 theorem first_complementary_coefficient (M : Matrix κ ν ℂ)
-    (spatial symbol : ι → Matrix κ ν ℂ) (B : ν → ℂ) (null : M *ᵥ B = 0)
+    (spatial symbol : «ι» → Matrix κ ν ℂ) (B : ν → ℂ) (null : M *ᵥ B = 0)
     (L : Matrix (Fin 2) κ ℂ) (completeRows : M.mulVecLin.range = L.mulVecLin.ker)
-    (H : Matrix ι ι ℂ) (sym : H.transpose = H)
+    (H : Matrix «ι» «ι» ℂ) (sym : H.transpose = H)
     (interp : H * (L * symbolColumns symbol B).transpose =
         -(L * symbolColumns spatial B).transpose) :
     let P := firstCoefficient spatial symbol B H
-    ∃ C₁ : (ι → ℂ) →ₗ[ℂ] (ν → ℂ), Complex.I • (M *ᵥ B) = 0 ∧
+    ∃ C₁ : («ι» → ℂ) →ₗ[ℂ] (ν → ℂ), Complex.I • (M *ᵥ B) = 0 ∧
       (∀ y, C₁ y ∈ (symbolSection M).range) ∧
       (∀ y, Complex.I • (M *ᵥ C₁ y) + Complex.I • (P *ᵥ y) = 0) ∧
       ∀ y, ‖C₁ y‖ ≤ ‖(symbolSection M).toContinuousLinearMap‖ * ‖P *ᵥ y‖ := by
   intro P
   have left : L * P = 0 := firstCoefficient_left spatial symbol B L H sym interp
-  have lands (y : ι → ℂ) : P.mulVecLin y ∈ M.mulVecLin.range := by
+  have lands (y : «ι» → ℂ) : P.mulVecLin y ∈ M.mulVecLin.range := by
     rw [completeRows, LinearMap.mem_ker, Matrix.mulVecLin_apply, Matrix.mulVecLin_apply,
       Matrix.mulVec_mulVec, left, Matrix.zero_mulVec]
   let outgoing := P.mulVecLin.codRestrict M.mulVecLin.range lands
@@ -902,24 +907,25 @@ theorem exists_placed_material_forcing_covector
   obtain ⟨regular,measured⟩ := material_forcing_covector_metric j met positive nonzero G C₀ T
     frame strength op geo (hχ.smul hc) hT
   let f := Ω.indicator V
-  have germ {x : X} (hx : x ∈ Ω) : f =ᶠ[𝓝 x] V :=
-    (op.mem_nhds hx).mono fun y hy ↦ indicator_of_mem hy _
+  have germ {x : X} (hx : x ∈ Ω) : f =ᶠ[𝓝 x] V := by
+    filter_upwards [op.mem_nhds hx] with y hy
+    exact indicator_of_mem hy _
   have vanishes {x : X} (out : x ∉ K) : f x = 0 := by
     by_cases hx : x ∈ Ω
     · have nearχ := notMem_tsupport_iff_eventuallyEq.mp (fun h ↦ out (cutoff h))
-      have near : C₀ =ᶠ[𝓝 x] (fun _ ↦ (0 : X)) :=
-        nearχ.mono (fun y hy ↦ by simp only [C₀,hy,zero_smul])
+      have «near» : C₀ =ᶠ[𝓝 x] (fun _ ↦ (0 : X)) :=
+        nearχ.mono (fun y hy ↦ by change χ y = 0 at hy; simp only [C₀,hy,zero_smul])
       have form : packetLeviCivitaForm G C₀ x = 0 := by
         ext u v
         change inner ℝ (fderiv ℝ C₀ x u) v + inner ℝ (fderiv ℝ C₀ x v) u -
           2 * inner ℝ _ (C₀ x) = 0
-        rw [near.fderiv_eq,near.eq_of_nhds]
+        rw [«near».fderiv_eq,«near».eq_of_nhds]
         simp
       have hs : H x = 0 := by simp [H,homogeneousStress,form]
       have zero : coeff x = 0 := by
         simp [coeff,hs,supportT x hx out,metricRowCoefficient]
       rw [show f x = V x from indicator_of_mem hx _]
-      simp [V,zero,near.eq_of_nhds]
+      simp [V,zero,«near».eq_of_nhds]
     · exact indicator_of_notMem hx _
   have smoothf : ContDiff ℝ ∞ f := by
     apply contDiff_iff_contDiffAt.mpr
@@ -927,8 +933,9 @@ theorem exists_placed_material_forcing_covector
     by_cases hx : x ∈ Ω
     · exact (regular.contDiffAt (op.mem_nhds hx)).congr_of_eventuallyEq (germ hx)
     · have outer : x ∉ K := fun h ↦ hx (buffer h)
-      have zero : f =ᶠ[𝓝 x] (fun _ ↦ (0 : Y)) :=
-        (compact.isClosed.compl_mem_nhds outer).mono (fun y hy ↦ vanishes hy)
+      have zero : f =ᶠ[𝓝 x] (fun _ ↦ (0 : Y)) := by
+        filter_upwards [compact.isClosed.compl_mem_nhds outer] with y hy
+        exact vanishes hy
       exact (contDiffAt_const (c := (0 : Y))).congr_of_eventuallyEq zero
   have supp : tsupport f ⊆ K := closure_minimal (fun _ h ↦ by
     by_contra out
@@ -950,9 +957,13 @@ theorem exists_placed_material_forcing_covector
     ((regular.contDiffAt (op.mem_nhds hx)).differentiableAt (by simp))
   have read := speed.unique (measured x hx u v)
   have cross := metricCrossTerm_chart_eqOn e chart F U smooth regU u v (inside hx)
-  rw [(localU x hx).fderiv_eq] at cross
+  change _ = inner ℝ (fderiv ℝ G x u) (fderiv ℝ (U ∘ (e.symm : X → M)) x v) +
+    inner ℝ (fderiv ℝ (U ∘ (e.symm : X → M)) x u) (fderiv ℝ G x v) at cross
+  rw [(localU x hx).fderiv_eq (𝕜 := ℝ)] at cross
   change μ⁻¹ * chartBilinCoefficient e (metricCrossTerm (I := 𝓘(ℝ,X)) F U) u v x = _
   rw [cross,read,← mul_assoc,inv_mul_cancel₀ nonzero,one_mul]
+
+open GaussianPrimary
 
 /-- At every point of an actual Gaussian footprint the placed reference
 projection equals the stress reading left after normal reconstruction.
@@ -981,18 +992,39 @@ theorem placed_source_projection_eq_kernel {M : Type*} [TopologicalSpace M] [Cha
   obtain ⟨hV, measure⟩ := original_primary_metric_projection j μ α nonzero G C frame strength
     op source imm hc hf hs normal
   filter_upwards [op.mem_nhds (buffer hx)] with z hz
-  have same : (site.realPosition ∘ (site.chart.symm : X → M)) =ᶠ[𝓝 z] V :=
-    (site.real_placement.2.2 z (inside hz)).trans ((op.mem_nhds hz).mono fun y hy => placed hy)
+  have same : site.localReal =ᶠ[𝓝 z] V := by
+    filter_upwards [op.mem_nhds hz] with y hy
+    exact placed hy
+  have amplitude (w : X) : fderiv ℝ V z w = site.sourceOscillation z w := by
+    let y := offset site.center site.width z
+    have back : site.center + (site.width:ℝ) • y = z := by
+      dsimp only [y,offset]
+      rw [smul_smul,mul_inv_cancel₀ site.width.property.ne',one_smul]
+      abel
+    have raw := (GaussianPrimary.position_derivatives site.covector site.realProfile site.imagProfile
+      site.width.property.ne' site.center y w
+      ((site.smoothCutoff.smul site.smoothReal).differentiable (by simp) y)
+      ((site.smoothCutoff.smul site.smoothImag).differentiable (by simp) y)).1
+    rw [back] at raw
+    rw [← same.fderiv_eq (𝕜 := ℝ)]
+    exact raw
+  have reference (w : X) : weightChartVelocity site.chart F z w = fderiv ℝ G z w := by
+    unfold weightChartVelocity
+    erw [← CriticalEmbedding.Convergence.Smoothing.fderiv_chart_repr_apply F site.chart site.maximal (inside hz)
+      (smooth.contMDiffAt.mdifferentiableAt (by simp)) w] <;> rfl
   have full := increments_inducedMetric_hasDerivAt G V z u v
     ((source.regular z hz).differentiableAt (by simp))
     ((hV.contDiffAt (op.mem_nhds hz)).differentiableAt (by simp))
   have scale := full.unique (measure z hz u v).2
-  have cross := metricCrossTerm_chart_eqOn site.chart site.maximal F site.realPosition
-    smooth site.real_placement.1 u v (inside hz)
-  rw [same.fderiv_eq] at cross
-  rw [← site.sourceProjection_eqOn F μ u v (inside hz)]
-  change μ⁻¹ * chartBilinCoefficient site.chart (metricCrossTerm (I:=𝓘(ℝ,X)) F site.realPosition) u v z = _
-  rw [cross, scale]
+  have projected : site.sourceProjection F μ u v z =
+      μ⁻¹ * (inner ℝ (fderiv ℝ G z u) (fderiv ℝ V z v) +
+        inner ℝ (fderiv ℝ V z u) (fderiv ℝ G z v)) := by
+    rw [amplitude v,amplitude u,← reference u,← reference v]
+    simp only [FixedGaussianSite.sourceOscillation,FixedGaussianSite.sourceProjection,
+      FixedGaussianSite.projectedQuadrature,Bool.false_eq_true,if_false,if_true,
+      real_inner_smul_left,real_inner_smul_right,inner_sub_left,inner_sub_right]
+    ring
+  rw [projected,scale]
   field_simp [nonzero] <;> ring
 
 end OriginalProjection
