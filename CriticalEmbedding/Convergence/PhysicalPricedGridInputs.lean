@@ -322,7 +322,7 @@ theorem exists_priced_material_grid_stage_with_mean
   let mask := fun (a : Fin count) ↦ G.partition (cell a) ∘ (((Lᵖ).chart («D» a).source).symm : X → M)
   have selectedEq : labels = selectedᵖ := by
     dsimp only [labels]
-    rw [paletteEq, windowEq, originEq]
+    rw [paletteEq, windowEq, originEq] <;> rfl
   have facts : ∀ a : Fin count,
       let t := cell a
       let l := mixedGridLabel labels a
