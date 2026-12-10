@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativePrefixChartReadings
-import CriticalEmbedding.Endpoint.NativeInstallationEntry
+import CriticalEmbedding.Installation.FiniteStageMetricBudget
+import CriticalEmbedding.Installation.FiniteInstallationFamily
 
 /-! The finite-family estimates select the ordinary and pulse ratios
 before the responding map. On the actual buffered atlas they return
@@ -13,20 +14,77 @@ open scoped Classical BigOperators ContDiff Topology
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Installation Installation.NativeAccelerationJets Installation.PolarGap
-  Installation.FiniteInstallationFamily Installation.FiniteStageMetricBudget Endpoint
+  Installation.FiniteInstallationFamily Installation.FiniteStageMetricBudget
   Convergence Convergence.Smoothing
+
+section FundedPrefix
+open Installation.PulseStageMetricBudget
+local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
+variable {n m k : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M]
+  [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M]
+
+/-- Ordinary and pulse purchases in the same chart as the realized map. -/
+def fundedPrefixDebits (recipe : Recipe M m k) (bank : InitialColumns M (criticalDim n) m k)
+    (raw : M → Eu (criticalDim n)) (r : Fin m → FiniteInstallationFamily.Scale) (σ : Fin m → ℝ) (μp : ℝ)
+    (e : OpenPartialHomeomorph M (Eu n)) (z : Eu n) : Eu n →L[ℝ] Eu n →L[ℝ] ℝ :=
+  let chart := recipe.inChart e
+  let old := ordinaryPrefix (n:=n) recipe bank raw r σ m
+  (∑ i, (σ i)^2 • ordinaryDebit (chart.amplitude i) (chart.phase i) z) +
+    μp^2 • PulseStageMetricBudget.debit (fun p : Eu n × ℝ => pulseK recipe bank old (e.symm p.1,p.2))
+      chart.pulseAmplitude chart.pulsePhase z
+
+/-- Signed error of the entire ordinary and pulse prefix, before dividing
+by the terminal slope. This expression is the Family preterminal budget. -/
+def fundedPrefixGramError (recipe : Recipe M m k) (bank : InitialColumns M (criticalDim n) m k)
+    (raw : M → Eu (criticalDim n)) (r : Fin m → FiniteInstallationFamily.Scale) (σ : Fin m → ℝ) (s : FiniteInstallationFamily.Scale) (μp : ℝ)
+    (e : OpenPartialHomeomorph M (Eu n)) (z : Eu n) : Eu n →L[ℝ] Eu n →L[ℝ] ℝ :=
+  let pre := historyMap (n:=n) recipe bank raw r σ s μp (m+1)
+  nativeChartGramForm (fderiv ℝ (pre ∘ (e.symm : Eu n → M)) z) -
+    nativeChartGramForm (fderiv ℝ (raw ∘ (e.symm : Eu n → M)) z) -
+    fundedPrefixDebits recipe bank raw r σ μp e z
+
+private theorem funded_prefix_gram_price (recipe : Recipe M m k) (bank : InitialColumns M (criticalDim n) m k)
+    (raw : M → Eu (criticalDim n)) (r : Fin m → FiniteInstallationFamily.Scale) (σ : Fin m → ℝ) (s : FiniteInstallationFamily.Scale) (μp : ℝ)
+    (e : OpenPartialHomeomorph M (Eu n)) (O : Set (Eu n)) (J : ℕ) (η μ : ℝ) :
+    let d := recipe.inChart e
+    let old := ordinaryPrefix (n:=n) recipe bank raw r σ m
+    let pre := historyMap (n:=n) recipe bank raw r σ s μp (m+1)
+    JetBudget J s O O (fun z => nativeChartGramForm (fderiv ℝ (pre ∘ (e.symm : Eu n → M)) z) -
+      nativeChartGramForm (fderiv ℝ (raw ∘ (e.symm : Eu n → M)) z) -
+      (∑ i, (σ i)^2 • ordinaryDebit (d.amplitude i) (d.phase i) z) -
+      μp^2 • PulseStageMetricBudget.debit (fun q : Eu n × ℝ => pulseK recipe bank old (e.symm q.1,q.2))
+        d.pulseAmplitude d.pulsePhase z) (η*μ^2) →
+      JetBudget J s O O (fundedPrefixGramError recipe bank raw r σ s μp e) (η*μ^2) := by
+  intro d old pre paid
+  have same : fundedPrefixGramError recipe bank raw r σ s μp e = (fun z => nativeChartGramForm (fderiv ℝ (pre ∘ (e.symm : Eu n → M)) z) -
+      nativeChartGramForm (fderiv ℝ (raw ∘ (e.symm : Eu n → M)) z) -
+      (∑ i, (σ i)^2 • ordinaryDebit (d.amplitude i) (d.phase i) z) -
+      μp^2 • PulseStageMetricBudget.debit (fun q : Eu n × ℝ => pulseK recipe bank old (e.symm q.1,q.2))
+        d.pulseAmplitude d.pulsePhase z) := by
+    funext z
+    apply ContinuousLinearMap.ext
+    intro v
+    apply ContinuousLinearMap.ext
+    intro w
+    simp only [fundedPrefixGramError, fundedPrefixDebits, ContinuousLinearMap.sub_apply,
+      ContinuousLinearMap.add_apply]
+    exact sub_add_eq_sub_sub _ _ _
+  rw [same]
+  exact paid
+
+end FundedPrefix
 
 variable {n m k : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
-  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M] {ι : Type*} [Fintype ι]
+  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M] {«ι» : Type*} [Fintype «ι»]
 local notation "X" => CriticalEmbedding.E n
 local notation "Y" => CriticalEmbedding.E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,X)
-variable {atlas : BufferedScalarAtlas ι n M} (U : PrefixChartCollars atlas m)
-  (data : Recipe M m k) (bank : InitialColumns M (criticalDim n) m k) (F : M → Y)
-  (J : ℕ) (t : Fin (m+1) → ℝ) (τ target A : ℝ) (base : Scale)
-  (width : Fin m → Scale) (pulse terminal : Scale)
-local notation "ratio" => (fun i : Fin m => prefixRatio t i.castSucc)
+variable {atlas : BufferedScalarAtlas «ι» n M} (U : PrefixChartCollars atlas m)
+  (data : Recipe M m k) (bank : InitialColumns M (criticalDim n) m k) (F : M → (CriticalEmbedding.E (criticalDim n)))
+  (J : ℕ) (t : Fin (m+1) → ℝ) (τ target A : ℝ) (base : FiniteInstallationFamily.Scale)
+  (width : Fin m → FiniteInstallationFamily.Scale) (pulse terminal : FiniteInstallationFamily.Scale)
+local notation "ratio" => (fun i : Fin m => prefixRatio t (Fin.castSucc i))
 local notation "pRatio" => prefixRatio t (Fin.last m)
 local notation "tRatio" => totalRatio τ t
 local notation "slopes" => (fun i : Fin m => A*ratio i)
@@ -49,8 +107,8 @@ structure NativePrefixPayment : Prop where
   doors : ∀ j≤m,ProjectionDoor (n := n) (sequence₀ j).F (sequence₀ (j+1)).F
   carries : ∀ j,Carries (n := n) F (sequence₀ j)
   prefix_gram : ∀ i,JetBudget J pulse (U.patch i) (U.patch i)
-    (nativePrefixGramError data bank F width slopes pulse pSlope (atlas.chart i)) (target*tSlope^2)
-  chart_readings : ∃ upper : ℝ,∃ lower>0,∃ C>0,∃ cap : ℝ,∀ i,
+    (fundedPrefixGramError data bank F width slopes pulse pSlope (atlas.chart i)) (target*tSlope^2)
+  chart_readings : ∃ upper : ℝ,∃ lower>(0:ℝ),∃ C>(0:ℝ),∃ cap : ℝ,∀ i,
     cap≤τ^2*target/((m:ℝ)+2) ∧ PrefixChartReadings data bank F (atlas.chart i) (U.patch i)
       J width pulse slopes pSlope (A/(base:ℝ)) upper lower C cap
 
@@ -87,11 +145,11 @@ def PrefixC1Displacement (fee : ℝ) : Prop :=
     ∀ i y,y∈U.patch i → ‖fderiv ℝ ((sequence₀ j).F ∘ ((atlas.chart i).symm : X → M)) y-
       fderiv ℝ (F ∘ ((atlas.chart i).symm : X → M)) y‖≤fee*A
 
-private theorem first_jet_price {r : Scale} {O : Set X} {F : X → ℝ} {R : ℝ} {j : ℕ}
+private theorem first_jet_price {r : FiniteInstallationFamily.Scale} {O : Set X} {F : X → ℝ} {R : ℝ} {j : ℕ}
     (hj : 1≤j) (h : WeightedJetBound j r O F R) : WeightedJetBound 1 r O F R :=
   ⟨h.1,fun k hk y hy => h.2 k (hk.trans hj) y hy⟩
 
-theorem PrefixChartCollars.patch_subset_domain (i : ι) {j : ℕ} (hj : j≤m) :
+theorem PrefixChartCollars.patch_subset_domain (i : «ι») {j : ℕ} (hj : j≤m) :
     U.patch i⊆U.domain i j := by
   have down (k : ℕ) (hjk : j≤k) (hkm : k≤m) : U.domain i k⊆U.domain i j := by
     induction k with
@@ -113,21 +171,21 @@ theorem elect_native_preterminal_early_height
     (phase : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data.phase j))
     (phasePulse : ContMDiff IM 𝓘(ℝ,ℝ) ∞ data.pulsePhase)
     (upper lower R : ℝ) (hl : 0<lower) (hR : 0≤R) :
-    ∃ P> (0:ℝ),∃ C>0,∃ fee>0,∃ maxA>0,∀ target>0,∀ τ∈Ioc (0:ℝ) 1,
-      ∃ t : Fin (m+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ err> (0:ℝ),
-        ∀ A∈Ioc 0 (min 1 maxA),∀ (bank : InitialColumns M (criticalDim n) m k) (F : M → Y),
-        bank.Valid (n := n) data F → ∀ base : Scale,(base:ℝ)≤1 →
+    ∃ P> (0:ℝ),∃ C>(0:ℝ),∃ fee>(0:ℝ),∃ maxA>(0:ℝ),∀ target>(0:ℝ),∀ τ∈Ioc (0:ℝ) 1,
+      ∃ t : Fin (m+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ err> (0:ℝ),
+        ∀ A∈Ioc (0:ℝ) (min 1 maxA),∀ (bank : InitialColumns M (criticalDim n) m k) (F : M → Y),
+        bank.Valid (n := n) data F → ∀ base : FiniteInstallationFamily.Scale,(base:ℝ)≤1 →
         PrefixInitialData U data bank F J A base upper lower R err →
-        ∃ (width : Fin m → Scale) (pulse terminal : Scale),
+        ∃ (width : Fin m → FiniteInstallationFamily.Scale) (pulse terminal : FiniteInstallationFamily.Scale),
           NativePrefixPayment U data bank F J t τ target A base width pulse terminal ∧
           FixedPrefixChartPrices U data bank F J t τ target A base width pulse upper lower P C err ∧
           PrefixC1Displacement U data bank F t A base width pulse fee := by
-  let ph (i : ι) := (data.inChart (atlas.chart i)).phase
-  let ps (i : ι) := (data.inChart (atlas.chart i)).pulsePhase
-  have inverse (i : ι) := contMDiffOn_symm_of_mem_maximalAtlas (atlas.smoothChart i)
-  have sm (i : ι) (j : Fin m) : ContDiffOn ℝ ∞ (ph i j) (U.domain i 0) :=
+  let ph (i : «ι») := (data.inChart (atlas.chart i)).phase
+  let ps (i : «ι») := (data.inChart (atlas.chart i)).pulsePhase
+  have inverse (i : «ι») := contMDiffOn_symm_of_mem_maximalAtlas (atlas.smoothChart i)
+  have sm (i : «ι») (j : Fin m) : ContDiffOn ℝ ∞ (ph i j) (U.domain i 0) :=
     ((phase j).comp_contMDiffOn (inverse i)).contDiffOn.mono (U.domain_target i 0)
-  have sp (i : ι) : ContDiffOn ℝ ∞ (ps i) (U.domain i m) :=
+  have sp (i : «ι») : ContDiffOn ℝ ∞ (ps i) (U.domain i m) :=
     (phasePulse.comp_contMDiffOn (inverse i)).contDiffOn.mono (U.domain_target i m)
   obtain ⟨P,hP,C,hC,amax,ha,all⟩ :=
     covered_history_early_prices (dv := criticalDim n) (k := k) J ph ps
@@ -158,7 +216,7 @@ theorem elect_native_preterminal_early_height
     (fun i _ => (ht i).1.le) (fun i _ => (ht i).2)
   have pb : (p:ℝ)≤base := hp.trans_le (by simpa only [mul_one] using mul_le_mul_of_nonneg_left bound base.property.le)
   let cap := C*(accumulated base r L error m+(p:ℝ)/(previousWidth base r m:ℝ)+L*(p:ℝ))
-  have allCharts (i : ι) : cap≤τ^2*target/((m:ℝ)+2) ∧ PrefixChartReadings data bank F
+  have allCharts (i : «ι») : cap≤τ^2*target/((m:ℝ)+2) ∧ PrefixChartReadings data bank F
       (atlas.chart i) (U.patch i) J r p (fun j => A*prefixRatio t j.castSucc)
       (A*prefixRatio t (Fin.last m)) L upper lower C cap := by
     obtain ⟨⟨before,after,stages,shape,_,first,regular,gap,inventory⟩,small,_⟩ := paid i
@@ -173,9 +231,9 @@ theorem elect_native_preterminal_early_height
       · simpa only [realize,if_neg (Nat.not_succ_le_self m)] using shape
       · simpa only [realize,if_neg (Nat.not_succ_le_self m)] using first
       · simpa only [realize,if_neg (Nat.not_succ_le_self m)] using regular
-      · intro y hy
+      · intro localData localBank previous following y hy
         simpa only [realize,if_neg (Nat.not_succ_le_self m)] using (gap y hy).1
-      · intro y hy
+      · intro localData localBank previous following y hy
         simpa only [realize,if_neg (Nat.not_succ_le_self m)] using (gap y hy).2
       · simpa only [realize,if_neg (Nat.not_succ_le_self m)] using inventory
     exact ⟨small,by simpa only [ordinary,pulseSlope] using chartRead⟩
@@ -198,11 +256,13 @@ theorem elect_native_preterminal_early_height
       exact after.map_eq)
   refine ⟨r,p,e,⟨hr,hp,htm,divides,(fun i => (steps i).2),pulseStepBound,down,down.trans pb,?_,?_,?_,?_,upper,lower,hl,C,hC,cap,allCharts⟩,
     ⟨?_,cap,allCharts⟩,?_⟩
-  · simpa only [←ordinary,←pulseSlope] using smooth
+  · intro j
+    rw [←ordinary,←pulseSlope]
+    exact smooth j
   · simpa only [←ordinary,←pulseSlope] using doors
   · simpa only [←ordinary,←pulseSlope] using carried
   · intro i
-    have price := native_prefix_gram_price data bank F r (fun i => L*(r i:ℝ)) p (L*(p:ℝ))
+    have price := funded_prefix_gram_price data bank F r (fun i => L*(r i:ℝ)) p (L*(p:ℝ))
       (atlas.chart i) (U.patch i) J target (L*(e:ℝ)) (paid i).2.2
     simpa only [ordinary,pulseSlope,termSlope] using price
   · exact fun i => (paid i).1.2.2.1
@@ -215,12 +275,12 @@ theorem elect_native_preterminal_early
     (phase : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data.phase j))
     (phasePulse : ContMDiff IM 𝓘(ℝ,ℝ) ∞ data.pulsePhase)
     (upper lower R : ℝ) (hl : 0<lower) (hR : 0≤R) :
-    ∃ P> (0:ℝ),∃ C>0,∃ maxA>0,∀ target>0,∀ τ∈Ioc (0:ℝ) 1,
-      ∃ t : Fin (m+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ err> (0:ℝ),
-        ∀ A∈Ioc 0 (min 1 maxA),∀ (bank : InitialColumns M (criticalDim n) m k) (F : M → Y),
-        bank.Valid (n := n) data F → ∀ base : Scale,(base:ℝ)≤1 →
+    ∃ P> (0:ℝ),∃ C>(0:ℝ),∃ maxA>(0:ℝ),∀ target>(0:ℝ),∀ τ∈Ioc (0:ℝ) 1,
+      ∃ t : Fin (m+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ err> (0:ℝ),
+        ∀ A∈Ioc (0:ℝ) (min 1 maxA),∀ (bank : InitialColumns M (criticalDim n) m k) (F : M → Y),
+        bank.Valid (n := n) data F → ∀ base : FiniteInstallationFamily.Scale,(base:ℝ)≤1 →
         PrefixInitialData U data bank F J A base upper lower R err →
-        ∃ (width : Fin m → Scale) (pulse terminal : Scale),
+        ∃ (width : Fin m → FiniteInstallationFamily.Scale) (pulse terminal : FiniteInstallationFamily.Scale),
           NativePrefixPayment U data bank F J t τ target A base width pulse terminal ∧
           FixedPrefixChartPrices U data bank F J t τ target A base width pulse upper lower P C err := by
   obtain ⟨P,hP,C,hC,fee,hfee,amax,ha,run⟩ :=
@@ -238,12 +298,12 @@ a bank, a placement or an absolute base radius is given. -/
 theorem elect_native_preterminal_ratios
     (phase : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data.phase j))
     (phasePulse : ContMDiff IM 𝓘(ℝ,ℝ) ∞ data.pulsePhase)
-    (upper lower R : ℝ) (hl : 0<lower) (hR : 0≤R) (goal : 0<target) (tau : τ∈Ioc 0 1) :
-    ∃ t : Fin (m+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA> (0:ℝ),∃ err> (0:ℝ),
-      ∀ A∈Ioc 0 (min 1 maxA),∀ (bank : InitialColumns M (criticalDim n) m k) (F : M → Y),
-        bank.Valid (n := n) data F → ∀ base : Scale,(base:ℝ)≤1 →
+    (upper lower R : ℝ) (hl : 0<lower) (hR : 0≤R) (goal : 0<target) (tau : τ∈Ioc (0:ℝ) 1) :
+    ∃ t : Fin (m+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ maxA> (0:ℝ),∃ err> (0:ℝ),
+      ∀ A∈Ioc (0:ℝ) (min 1 maxA),∀ (bank : InitialColumns M (criticalDim n) m k) (F : M → Y),
+        bank.Valid (n := n) data F → ∀ base : FiniteInstallationFamily.Scale,(base:ℝ)≤1 →
         PrefixInitialData U data bank F J A base upper lower R err →
-        ∃ (width : Fin m → Scale) (pulse terminal : Scale),
+        ∃ (width : Fin m → FiniteInstallationFamily.Scale) (pulse terminal : FiniteInstallationFamily.Scale),
           NativePrefixPayment U data bank F J t τ target A base width pulse terminal := by
   obtain ⟨_,_,_,_,maxA,ha,early⟩ := elect_native_preterminal_early U data J phase phasePulse upper lower R hl hR
   obtain ⟨t,ht,err,he,pay⟩ := early target goal τ tau

@@ -139,7 +139,7 @@ private local instance formGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
 
 local notation "Names" => completeOutputOrder «D».beforePulse (n-1)
 local notation "NB" imm:arg μ:arg => (fun x => originalGaussianBasis (f := f) imm (Prod.fst (Prod.fst (μ x))))
-local notation "TC" μ => (fun x => originalGaussianTangent b (Prod.fst (Prod.fst (μ x))))
+local notation "TC" μ:arg => (fun x => originalGaussianTangent b (Prod.fst (Prod.fst (μ x))))
 
 
 section Program

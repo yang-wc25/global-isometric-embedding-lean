@@ -126,10 +126,7 @@ variable (hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedd
 
 local notation "H₁" => Hdebit ε ratios rp rt strength
 local notation "physical" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
-local notation "Th" t => Tread B spray q t
-local notation "priceRead" => (∀ τ : M → Time,
-  (Th τ).RowSeparation H₁ ∧ (Th τ).install H₁=H₁ ∧
-    ∀ a x (v w : TangentSpace IM x),(Th τ).meanValue H₁ a x v w=(H₁).family a x v w)
+local notation "Th" t:arg => Tread B spray q t
 
 variable {b «D» raw z m ρ sf θ d ds ε δ C code seed g g₀ h₇ height s dist cb db lim χ weight weak fields}
 variable {hh ratios rp rt strength A price η μ B spray q u}
@@ -140,7 +137,9 @@ variable (place : OriginalGraphAt g₀ g h₇ height s dist cb db lim f
 /-- The bilinear map whose native derivatives are controlled by the
 jet purchase has exactly the original metric, the realized graph Gram
 and the complete Fourier mean in the two inverse-chart slots. -/
-theorem mean_original_coordinate_read (read : priceRead) (τ : M → Time)
+theorem mean_original_coordinate_read (read : (∀ τ : M → Time,
+        (Th τ).RowSeparation H₁ ∧ (Th τ).install H₁=H₁ ∧
+          ∀ a x (v w : TangentSpace IM x),(Th τ).meanValue H₁ a x v w=(H₁).family a x v w)) (τ : M → Time)
     (e : OpenPartialHomeomorph M Model) (z v w : Model) :
     let x := e.symm z
     let L := inverseChartDifferential e z
@@ -148,7 +147,7 @@ theorem mean_original_coordinate_read (read : priceRead) (τ : M → Time)
       g.inner x (L v) (L w)-(Th τ).meanValue H₁ A x (L v) (L w)-
         inducedMetric (I := IM) physical x (L v) (L w) := by
   intro x L
-  rw [(read τ).2.2] <;> rfl
+  rw [(read τ).2.2 A x (L v) (L w)] <;> rfl
 
 local notation "innerData" =>
   ({ (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) with
@@ -189,7 +188,9 @@ def PlacedHistoryReadings : Prop :=
         initialSlowDefectCoordinates g ((H₁).family A) physical e z v w =
           g.inner x (L v) (L w)-T.meanValue H₁ A x (L v) (L w)-inducedMetric (I := IM) initial x (L v) (L w)
 
-theorem placed_inner_history_reads (hμ : 0<μ) (read : priceRead) :
+theorem placed_inner_history_reads (hμ : 0<μ) (read : (∀ τ : M → Time,
+        (Th τ).RowSeparation H₁ ∧ (Th τ).install H₁=H₁ ∧
+          ∀ a x (v w : TangentSpace IM x),(Th τ).meanValue H₁ a x v w=(H₁).family a x v w)) :
     PlacedHistoryReadings (hh := hh) (B := B) (spray := spray) (q := q) (seed := seed) (μ := μ) place := by
   intro width slope pulseWidth pulseSlope st doors prior carry speed τ T
   have table := read τ

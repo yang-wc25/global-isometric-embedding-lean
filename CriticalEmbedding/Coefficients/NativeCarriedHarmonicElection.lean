@@ -80,7 +80,7 @@ variable (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code
 local notation "IUnit" => ModelWithCorners.prod IM (𝓡∂ 1)
 open Installation.FiniteInstallationFamily Installation.PulseWindowAcceleration Installation.NativeAccelerationJets
 local notation "T" => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord radius B spray
-open Endpoint Convergence Convergence.Smoothing CriticalEmbedding.Reference
+open Convergence Convergence.Smoothing CriticalEmbedding.Reference
 local notation "bCount" => «D».beforePulse
 local notation "hsize" => inventory_target_size «D»
 
@@ -123,7 +123,9 @@ theorem elected_carried_harmonic_slots
         r μ p (L*(p:ℝ)) doors
       ∀ (l : «ι») (S : Set Model),S⊆U.patch l →
       let foot := ((atlas.chart l).symm : Model → M)
-      let Tc := registeredTerminalFourier «D» (terminalFourierChartData table foot) z raw foot
+      -- Registration changes only slow and the row labels. Both acceleration
+      -- projections below are definitionally those of the pulled-back table.
+      let Tc := terminalFourierChartData table foot
       let loc := realize (n:=n) (data.inChart (atlas.chart l)) (bank.inChart (atlas.chart l))
         (init ∘ foot) r μ p (L*(p:ℝ)) (bCount+1)
       ∀ (j : OldLine n) (tag : Bool × Fin 2),
