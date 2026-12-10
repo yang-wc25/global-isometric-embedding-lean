@@ -1,0 +1,6 @@
+$ lake build CriticalEmbedding.CompactParametrix.FiniteLocalLemmaIncidence
+[exit=0 duration=11.2s]
+✔ [1977/1979] Built CriticalEmbedding.CompactParametrix.FiniteLocalLemma (2.7s)
+✔ [1978/1979] Built CriticalEmbedding.CompactParametrix.FiniteLocalLemmaExp (1.7s)
+✔ [1979/1979] Built CriticalEmbedding.CompactParametrix.FiniteLocalLemmaIncidence (1.8s)
+Build completed successfully (1979 jobs).
