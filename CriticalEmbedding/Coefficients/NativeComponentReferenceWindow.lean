@@ -9,7 +9,7 @@ chart's local component costs on a single chosen family of starts. -/
 
 noncomputable section
 set_option maxHeartbeats 6000000
-set_option maxRecDepth 8192
+set_option maxRecDepth 4096
 set_option synthInstance.maxHeartbeats 100000
 set_option backward.isDefEq.respectTransparency false
 
@@ -19,7 +19,7 @@ open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorPro
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
-open Stress NativeStress Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+open SliceCoordinates Stress NativeStress Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
   Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
   Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
@@ -154,7 +154,6 @@ local notation "time" => (fun x : M => physicalPulseCoordinate (And.left (And.ri
 local notation "table" => Th time
 local notation "paid" => criticalHistoryColumns «D» h₇ columns
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
-
 local notation "lastLift" => (fun x : M => LinearIsometry.comp
   (LinearIsometryEquiv.toLinearIsometry (inventoryGraphCoordinates «D» h₇))
   (HistoryCoordinates.realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
@@ -171,7 +170,6 @@ local notation "invoice" => nativeFundedMaterials (N := criticalDim n) «D» H�
   table lastLift paidPhase paidStrength
 
 open Convergence Convergence.Smoothing Installation.TerminalMetricBudget.InstalledPacket
-  Installation.FiniteStageMetricBudget Installation.PolarGap
   Installation.NativeAccelerationJets Installation.DonorGramJets
 local notation "pre" => historyMap (n := n) innerData paid physical width α pulseWidth αp (bCount+1)
 local notation "Fout" => terminalInstalledMap table H₁ (fun x => fundedTerminalWeakReader (lastLift x))
@@ -179,20 +177,11 @@ local notation "Fout" => terminalInstalledMap table H₁ (fun x => fundedTermina
 
 private local instance normalComplete (x : M) : CompleteSpace (Nrm x) := FiniteDimensional.complete ℝ _
 
-private abbrev componentAlignment {Reg Lab Donor Copy : Type*} {n' d' N' : ℕ}
-    (w : Window Reg Lab Donor Copy n' d' N') (ratio oldCap : ℝ) (c : CriticalEmbedding.E n')
-    (r : FiniteInstallationFamily.Scale) (μ held : ℝ) (U K : Set (CriticalEmbedding.E n')) :
-    Window Reg Lab Donor Copy n' d' N' :=
-  {w with
-    t := ratio,eOld := oldCap,
-    center := c,scale := r,μ := μ,C := held,
-    domain := (fun y => c+(r:ℝ) • y) ⁻¹' U,observations := (fun y => c+(r:ℝ) • y) ⁻¹' K}
-
-variable {«ι» : Type*} [Fintype «ι»] {atlas : BufferedScalarAtlas «ι» n M}
-variable (U : PrefixChartCollars atlas bCount)
-local notation "Local" => Window (Register n) (physicalTerminalLabels H₁) (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n)
-private abbrev componentInverse (e : BufferedScalarAtlas «ι» n M) (i : «ι») : Model → M := (e.chart i).symm
-local notation "pull" i:arg => componentInverse atlas i
+variable {«ι» : Type*} [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M)
+local notation "Cells" => physicalTerminalLabels H₁
+local notation "Local" => Window (Register n) Cells (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n)
+private abbrev componentChartPull (i : «ι») : Model → M := (atlas.chart i).symm
+local notation "pull" i:arg => componentChartPull atlas i
 local notation "startAt" i:arg win:arg fund:arg rad:arg => withRegisteredNativeInvoice (N := criticalDim n) «D» H₁ z m raw ε ψ
   (pull i) win fund rad
 local notation "workAt" i:arg win:arg fund:arg rad:arg => jetWithNativeTangentLift
@@ -200,10 +189,22 @@ local notation "workAt" i:arg win:arg fund:arg rad:arg => jetWithNativeTangentLi
     (fun y => lastLift ((pull i) y)) id id (fun j => paidPhase j ∘ (pull i)) (fun j => paidStrength j ∘ (pull i))
     (pre ∘ (pull i)) (startAt i win fund rad))
 
+open Installation.PolarGap Installation.FiniteStageMetricBudget
+private abbrev componentAlignment {Reg Lab Donor Copy : Type*} {n' d' N' : ℕ}
+    (w : Window Reg Lab Donor Copy n' d' N') (ratio oldCap : ℝ) (c : CriticalEmbedding.E n')
+    (r : FiniteInstallationFamily.Scale) (μ held : ℝ) (U K : Set (CriticalEmbedding.E n')) :
+    Window Reg Lab Donor Copy n' d' N' :=
+  {w with
+    t := ratio, eOld := oldCap, center := c,scale := r,μ := μ,C := held,
+    domain := (fun y => c+(r:ℝ) • y) ⁻¹' U,observations := (fun y => c+(r:ℝ) • y) ⁻¹' K}
+
+variable {atlas}
+variable (U : PrefixChartCollars atlas «D».beforePulse)
+
 local notation "Receipt" i:arg J:arg U₀:arg init:arg history:arg lead:arg tail:arg =>
   ElectedTerminalReceiptAt («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
     (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (σ:=χ)
-    (weight:=weight) (weak:=weak) (fields:=fields) (B:=B) (spray:=spray) (q:=componentRawDecode (n := n) q)
+    (weight:=weight) (weak:=weak) (fields:=fields) (B:=B) (spray:=spray) (q:=componentRawDecode (n:=n) q)
     (atlas:=atlas) i J U₀ (fun _ => init) history lead tail strength
 
 variable (J : ℕ) (charge fund cap τ : ℝ)
@@ -214,7 +215,7 @@ local notation "funded" i:arg y:arg start:arg => workAt i (prepared i y start) (
 local notation "JetPrice" i:arg J:arg init:arg history:arg bill:arg =>
   ElectedPositionJetsAt («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
     (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (σ:=χ)
-    (weight:=weight) (weak:=weak) (fields:=fields) (B:=B) (spray:=spray) (q:=componentRawDecode (n := n) q)
+    (weight:=weight) (weak:=weak) (fields:=fields) (B:=B) (spray:=spray) (q:=componentRawDecode (n:=n) q)
     (atlas:=atlas) i J (U.patch i) (fun _ => init) history bill
 
 section WindowFacts
@@ -253,15 +254,31 @@ private theorem componentWindowFirsts {w : Window Reg Lab Donor Copy n d₀ N₀
 
 end WindowFacts
 
+private abbrev componentInstalledWindow (i : «ι») (c : Model) (sourceWindow : Local) : Local :=
+  funded i c sourceWindow
+
+private abbrev componentInstalledMap : M → Target := Fout
+
+#print axioms componentInstalledWindow
+#print axioms componentInstalledMap
+#print axioms componentWindowFacts
+
 /-- The full material accounting at one elected start. The two
 position identities are on its entire true domain. Only its observed
 subdomains are charged for the derivative of the divided displacement. -/
 def FundedReferenceWindowAt (i : «ι») (center : Model) (start : Local) (shapeOrder : ℕ)
     (hist : HistoryPrices) (fees : FundedShapeCaps) (bill : ℝ) : Prop :=
-  componentWindowFacts (funded i center start) (tsupport (atlas.cutoff i)) (U.patch i)
-    (pull i) pre Fout center terminalWidth J shapeOrder charge hist fees bill
+  let w : Local := componentInstalledWindow (hh:=hh) (place:=place) (seed:=seed) (q:=q)
+    (spray:=spray) (width:=width) (pulseWidth:=pulseWidth) (doors:=doors)
+    (terminalWidth:=terminalWidth) (core:=core) (copies:=copies)
+    (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) i center start
+  let installed : M → Target := componentInstalledMap (hh:=hh) (place:=place) (seed:=seed)
+    (q:=q) (spray:=spray) (width:=width) (pulseWidth:=pulseWidth) (doors:=doors)
+    (terminalWidth:=terminalWidth) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+  componentWindowFacts w (tsupport (atlas.cutoff i)) (U.patch i)
+    (pull i) pre installed center terminalWidth J shapeOrder charge hist fees bill
 
-include hh in
+include hh doors in
 theorem funded_reference_window_at (i : «ι») (center : Model) (start : Local) (shapeOrder : ℕ)
     (order : shapeOrder+1≤J) (hist : HistoryPrices) (fees : FundedShapeCaps)
     (bill lead tail : ℝ)
