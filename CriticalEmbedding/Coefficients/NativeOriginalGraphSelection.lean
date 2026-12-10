@@ -43,7 +43,7 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
-local notation "Angles" => Torus (n/20)
+local notation "Angles" => (Fin (n/20) → Real.Angle)
 local notation "Arr" => FourColumnFamily n Amb
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
@@ -75,7 +75,7 @@ local notation "UnitMark" => UnitSlow × Angles
 local notation "Label" => Fin (4*n)
 
 attribute [local instance] NewBatch05.realAngleChartedSpace
-private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
+private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Fin p → Real.Angle) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
 local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
@@ -158,10 +158,10 @@ theorem elect_original_kernel_graphs (ord : lo≤hi) (hn : 100≤n)
           NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε' δ C code (f := f) ord radius B ∧
           NativeMovingKernelAtlas «D» raw z m ρ sf θ d ds ε' δ C code (f := f) ord radius B ∧
           ∃ a : ℝ,0<a ∧ ∀ q∈Metric.ball (0:Raw) a,∀ v : UnitMark,
-            (∀ i,seedColumnEnergy (Ωat B radius ord q v.1 i)=(Rads radius ord i v.1)^2) ∧
-            (∀ i,3≤Module.finrank ℝ (Ωat B radius ord q v.1 i).toLinearMap.range) ∧
+            (∀ i,seedColumnEnergy ((Ωat B radius ord) q v.1 i)=((Rads radius ord) i v.1)^2) ∧
+            (∀ i,3≤Module.finrank ℝ ((Ωat B radius ord) q v.1 i).toLinearMap.range) ∧
             Surjective (SmallEndpoint.weak «D» raw z m ρ sf θ d ds ε' δ C code f
-              (fun i => columnCoordinates (Ωat B radius ord q v.1 ((sprayLabel n).symm i))) (sprayMark ord v)) ∧
+              (fun i => columnCoordinates ((Ωat B radius ord) q v.1 ((sprayLabel n).symm i))) (sprayMark ord v)) ∧
             NativeCurrentKernelGraph «D» raw z m ρ sf θ d ds ε' δ C code (f := f) ord radius B q v := by
   obtain ⟨a,ha,elect⟩ := elect_physical_spray_from_original_comparison (b := b) («D» := «D»)
     (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds)
