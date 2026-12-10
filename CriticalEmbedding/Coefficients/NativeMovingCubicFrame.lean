@@ -170,7 +170,7 @@ theorem MaterialKernelPatch.cubic_inputs (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) 
   have base : MapsTo (Prod.fst : ChartSpace × Velocities P → ChartSpace) U P.support := fun _ hp => hp.1
   exact ⟨P.open_support.prod isOpen_univ,contDiffOn_const.clm_comp (frame.comp contDiff_fst.contDiffOn base),
     fun i => (hs i).comp contDiff_fst.contDiffOn base,fun i => (hm i).comp contDiff_fst.contDiffOn base,
-    fun p hp => ⟨P.within_support (materialRawDecode p.1,p.2) hp,mem_univ _⟩⟩
+    fun p hp => ⟨P.within_support (materialRawDecode (n := n) p.1,p.2) hp,mem_univ _⟩⟩
 
 def MaterialKernelPatch.materialForm (p : ChartSpace × Velocities P) :
     P.domain →ₗ[ℝ] LinearMap.BilinForm ℝ Cov where
