@@ -155,8 +155,7 @@ theorem exists_funded_packet_jet_room
           dist (physicalShapeJetAt oldShape y) target < 3*radius/4 := by
   obtain ⟨K₀,hK₀,fit⟩ := exists_fourPart_terminalPhysicalShape_budget
     (κ:=Donor) (G:=Copy) (q:=q) J hJ j T base init K Ω hK hΩ hKΩ hp he hi
-  let gain := ‖terminalTensorStressRead (q:=q) j‖
-  obtain ⟨c,hc,guard⟩ := exists_terminalShape_guard_prices (ρ:=radius/2) (gain:=gain)
+  obtain ⟨c,hc,guard⟩ := exists_terminalShape_guard_prices (ρ:=radius/2)
     (K₀:=K₀) (half_pos hr) (ContinuousLinearMap.opNorm_nonneg (terminalTensorStressRead (q:=q) j)) hK₀.le
   refine ⟨c,hc,?_⟩
   intro C hC hist
@@ -183,7 +182,7 @@ theorem exists_funded_packet_jet_room
   have guard₀ := late (w.eOld+w.t+w.μ) 0 nonneg wlate (by positivity)
   have close : dist (physicalShapeJetAt oldShape y) (physicalShapeJetAt model y)<radius/2 := by
     rw [eqjet hv]
-    exact paid.trans_lt (by simpa only [gain,add_zero] using guard₀)
+    exact paid.trans_lt (by simpa only [add_zero] using guard₀)
   refine ⟨oldDiff,modelDiff,close,?_⟩
   intro target htarget
   exact (dist_triangle (physicalShapeJetAt oldShape y) (physicalShapeJetAt model y) target).trans_lt
