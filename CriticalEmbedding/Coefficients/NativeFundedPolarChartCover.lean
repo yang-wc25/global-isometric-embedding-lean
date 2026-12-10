@@ -1,6 +1,6 @@
 import CriticalEmbedding.Convergence.BufferedPairMoments
 import CriticalEmbedding.Coefficients.NativeFundedShapeDomains
-import CriticalEmbedding.Coefficients.NativeFundedSeedStarts
+import CriticalEmbedding.Coefficients.NativePrefixChartMaterials
 
 /-! Finite simultaneous localization of the positive material cutoff
 and the original normal frame. Its balls and all prefix collars are
@@ -44,7 +44,7 @@ theorem exists_preferred_unit_bufferedScalarAtlas :
       (fun i => (e i).open_source) cover' (fun _ => Subset.rfl)
   let original : BufferedScalarAtlas indices n M := {
     chart := e
-    smoothChart := fun i => chart_mem_maximalAtlas (I := 𝓘(ℝ,X)) (i : M)
+    smoothChart := fun i => IsManifold.chart_mem_maximalAtlas (I := 𝓘(ℝ,X)) (i : M)
     part := part
     subordinate := subordinate
     cutoff := cutoff
@@ -76,7 +76,7 @@ theorem exists_preferred_unit_bufferedScalarAtlas :
     exact Real.smoothTransition.le_one _
   · intro i
     change (chartAt X (i : M)).toPartialEquiv = extChartAt 𝓘(ℝ,X) (i : M)
-    simp [extChartAt,OpenPartialHomeomorph.extend]
+    exact ((chartAt X (i : M)).toPartialEquiv.trans_refl).symm
 
 /-- Material balls with fixed centers and normal-frame labels. Each
 entire closed ball stays in one original normal patch and in the
@@ -112,7 +112,7 @@ theorem exists_funded_polar_chart_cover (atlas : BufferedScalarAtlas «ι» n M)
     let c := e x
     have inv : e.symm c=x := e.left_inv hs
     have inTarget : c∈e.target := e.map_source hs
-    have isIn : e.symm c∈P a := inv.symm ▸ ha
+    have isIn : e.symm c∈P a := by rw [inv]; exact ha
     have «near» : (e.symm : X→M) ⁻¹' P a ∈ 𝓝 c :=
       (e.symm.continuousAt inTarget).preimage_mem_nhds ((opened a).mem_nhds isIn)
     have all : Metric.ball c atlas.radius ∩ ((e.symm : X→M) ⁻¹' P a) ∈ 𝓝 c :=
@@ -145,7 +145,7 @@ def collarRadius (r : ℝ) (j : ℕ) : ℝ := r/4+r/((j:ℝ)+2)
 private theorem collar_strict {r : ℝ} (hr : 0<r) (j : ℕ) :
     collarRadius r (j+1)<collarRadius r j := by
   unfold collarRadius
-  apply add_lt_add_left
+  refine add_lt_add_of_le_of_lt (le_refl _) ?_
   apply div_lt_div_of_pos_left hr (by positivity)
   push_cast
   linarith
@@ -187,11 +187,12 @@ theorem stage_collars {atlas : BufferedScalarAtlas «ι» n M} {U : PrefixChartC
   · intro y hy
     exact C.supported a y (Metric.ball_subset_closedBall hy)
 
+set_option maxHeartbeats 650000 in
 /-- Each late native center and scale reads the same preselected
 material ball. Its open domain and compact material core are contained
 in the already funded old observations. -/
 theorem native_observation_rooms {atlas : BufferedScalarAtlas «ι» n M} {U : PrefixChartCollars atlas m}
-    {P : A→Set M} (C : FundedPolarChartCover atlas U P) (center : «ι»→X) (s : Scale) (x : M) :
+    {P : A→Set M} (C : FundedPolarChartCover atlas U P) (center : «ι»→X) (s : FiniteInstallationFamily.Scale) (x : M) :
     ∃ a∈C.centers, ∃ y : X,
       let i := C.chart a
       let c := atlas.chart i a
@@ -209,22 +210,27 @@ theorem native_observation_rooms {atlas : BufferedScalarAtlas «ι» n M} {U : P
   have py : center i+(s:ℝ) • y = atlas.chart i x := by
     dsimp only [y]
     rw [smul_smul,mul_inv_cancel₀ s.property.ne',one_smul]
-    abel
+    exact (add_comm _ _).trans (sub_add_cancel _ _)
   refine ⟨a,ha,y,?_⟩
   intro i' c r pt V K Ω
   have hr : 0<r := C.positive a
   have room : K⊆Ω := Metric.closedBall_subset_ball (by dsimp [r]; linarith [C.positive a])
   have publicRows (z : X) (hz : z∈Ω) := C.supported a z
     (Metric.ball_subset_closedBall (Metric.ball_subset_ball (show r/4≤r by linarith) hz))
-  refine ⟨?_,?_,Metric.isOpen_ball.preimage (continuous_const.add (continuous_const.smul continuous_id)),
-    isCompact_closedBall _ _,Metric.isOpen_ball,fun _ hz => Metric.ball_subset_closedBall hz,
+  have cont : Continuous pt := by
+    change Continuous (fun z : X => center i' + (s : ℝ) • z)
+    fun_prop
+  have coreMap : MapsTo pt V K := fun z hz =>
+    Metric.ball_subset_closedBall (show pt z ∈ Metric.ball c (r/8) from hz)
+  refine ⟨?_,?_,Metric.isOpen_ball.preimage cont,
+    isCompact_closedBall _ _,Metric.isOpen_ball,coreMap,
     room,fun _ hz => (publicRows _ hz).1,?_,fun _ hz => (publicRows _ hz).2.2⟩
   · change (atlas.chart i).symm (center i+(s:ℝ) • y)=x
     rw [py,(atlas.chart i).left_inv hx]
   · change center i+(s:ℝ) • y∈Metric.ball c (r/8)
     rwa [py]
   · intro z hz
-    exact subset_tsupport _ ((publicRows _ (room (Metric.ball_subset_closedBall hz))).2.1.trans_ne one_ne_zero)
+    exact subset_tsupport _ ((publicRows (pt z) (room (coreMap hz))).2.1.trans_ne one_ne_zero)
 
 end FundedPolarChartCover
 #print axioms exists_preferred_unit_bufferedScalarAtlas

@@ -1,5 +1,5 @@
 import CriticalEmbedding.Coefficients.NativePreterminalGramElection
-import CriticalEmbedding.Coefficients.NativePrefixChartTransport
+import CriticalEmbedding.Coefficients.NativePrefixChartMaterials
 
 /-! Prices of the carried coordinate columns on the actual preterminal
 history. Every stage, both fitted differentials, and the finite graph
@@ -18,17 +18,17 @@ open scoped Classical BigOperators ContDiff Topology InnerProductSpace
 variable {n m d : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
   [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
-  {ι : Type*} [Fintype ι] {Reg Res Mode : Type*}
+  {«ι» : Type*} [Fintype «ι»] {Reg Res Mode : Type*}
 local notation "X" => CriticalEmbedding.E n
 local notation "Y" => CriticalEmbedding.E d
 local notation "IM" => 𝓘(ℝ,X)
 local notation "N" => criticalDim n
 local notation "Eₙ" => CriticalEmbedding.E N
 
-variable {atlas : BufferedScalarAtlas ι n M} (U : PrefixChartCollars atlas m)
-  (data : Recipe M m 4) (J : ℕ) (room : d+(m+1)=N) (f : M → Y)
+variable {atlas : BufferedScalarAtlas «ι» n M} (U : PrefixChartCollars atlas m)
+  (data : Recipe M m 4) (J : ℕ) (room : d+(m+1)=criticalDim n) (f : M → CriticalEmbedding.E d)
 
-private theorem prefix_domain_first (i : ι) (a : ℕ) (ha : a≤m) :
+private theorem prefix_domain_first (i : «ι») (a : ℕ) (ha : a≤m) :
     U.domain i a⊆U.domain i 0 := by
   induction a with
   | zero => exact Subset.rfl
@@ -36,7 +36,7 @@ private theorem prefix_domain_first (i : ι) (a : ℕ) (ha : a≤m) :
     let t : Fin m := ⟨a,by omega⟩
     exact ((U.next_inside i t).trans (U.stage_inside i t)).trans (ih (by omega))
 
-private theorem prefix_previous_le (base : Scale) (r : Fin m → Scale)
+private theorem prefix_previous_le (base : FiniteInstallationFamily.Scale) (r : Fin m → FiniteInstallationFamily.Scale)
     (down : ∀ i,(r i:ℝ)≤previousWidth base r i.val) (j : ℕ) (hj : j≤m) :
     (previousWidth base r j:ℝ)≤base := by
   induction j with
@@ -47,8 +47,6 @@ private theorem prefix_previous_le (base : Scale) (r : Fin m → Scale)
     exact (down t).trans (ih (by omega))
 
 variable (upper lower P C H : ℝ)
-local notation "phase" => (fun l => (data.inChart (atlas.chart l)).phase)
-local notation "phaseP" => (fun l => (data.inChart (atlas.chart l)).pulsePhase)
 
 /-- For any later table whose original coordinate bill is H, obtain the
 actual carried bill before choosing a graph or a single radius. -/
@@ -58,7 +56,7 @@ theorem paid_prefix_slot_transport
     (pulseSmooth : ContMDiff IM 𝓘(ℝ,ℝ) ∞ data.pulsePhase)
     (weightReg : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data.weight i))
     (weightBound : ∀ i x,|data.weight i x|≤1) (hl : 0<lower) (hP : 0≤P) (hC : 0≤C) (hH : 0≤H) :
-    ∃ cost : ι → ℝ,(∀ l,0<cost l) ∧ ∀ (u : M → Y) (height : M → CriticalEmbedding.E (m+1)) (δ : ℝ)
+    ∃ cost : «ι» → ℝ,(∀ l,0<cost l) ∧ ∀ (u : M → Y) (height : M → CriticalEmbedding.E (m+1)) (δ : ℝ)
       (hu : ContMDiff IM 𝓘(ℝ,Y) ∞ u) (iu : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Y) u x))
       (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (m+1)) ∞ height) (door : ProjectionDoor (n := n) f u)
       (weak : Fin 4 → M → Y) (mem : ∀ i x,data.weight i x≠0 → weak i x∈normalSpace (I:=IM) f x)
@@ -66,7 +64,7 @@ theorem paid_prefix_slot_transport
       let init := initialHeightGraph room δ u height
       let bank := actualHeightColumns room data f u height δ iu door weak mem
       ContMDiff IM 𝓘(ℝ,Eₙ) ∞ init → ∃ cutoff> (0:ℝ),cutoff≤1 ∧
-      ∀ (base : Scale),(base:ℝ)≤cutoff → ∀ (r : Fin m → Scale) (p tEnd : Scale)
+      ∀ (base : FiniteInstallationFamily.Scale),(base:ℝ)≤cutoff → ∀ (r : Fin m → FiniteInstallationFamily.Scale) (p tEnd : FiniteInstallationFamily.Scale)
         (t : Fin (m+1) → ℝ) (τ target A err : ℝ),
         NativePrefixPayment U data bank init J t τ target A base r p tEnd →
         FixedPrefixChartPrices U data bank init J t τ target A base r p upper lower P C err →
@@ -76,7 +74,7 @@ theorem paid_prefix_slot_transport
         ∃ doors : ∀ j≤m,ProjectionDoor (n:=n) (st j).F (st (j+1)).F,
         let Q := sameHistoryTerminalWeakIsometry room data f u height δ hu hh iu door weak mem weightBound unit
           r μ p (L*(p:ℝ)) doors
-        ∀ (l : ι) (rows : Finset Res)
+        ∀ (l : «ι») (rows : Finset Res)
           (T : TerminalFourierData Reg Res Mode X (fun y => normalSpace (I:=IM) f ((atlas.chart l).symm y)))
           (S : Set X), S⊆U.patch l →
           let loc := realize (n:=n) (data.inChart (atlas.chart l)) (bank.inChart (atlas.chart l))
@@ -88,20 +86,22 @@ theorem paid_prefix_slot_transport
             (loc.read (fun y => actualHeightWeakReader room f u door ((atlas.chart l).symm y) (slot i tag y))) (cost l) ∧
             JetBudget (J+1) p (U.patch l) S (fun y => Q ((atlas.chart l).symm y) (slot i tag y)) (cost l) := by
   classical
-  have sm (l : ι) (i : Fin m) : ContDiffOn ℝ ∞ (phase l i) (U.domain l 0) :=
+  let ordinaryPhase (l : «ι») := (data.inChart (atlas.chart l)).phase
+  let finalPhase (l : «ι») := (data.inChart (atlas.chart l)).pulsePhase
+  have sm (l : «ι») (i : Fin m) : ContDiffOn ℝ ∞ (ordinaryPhase l i) (U.domain l 0) :=
     ((ordinary i).comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas (atlas.smoothChart l))).contDiffOn.mono
       (U.domain_target l 0)
-  have ps (l : ι) : ContDiffOn ℝ ∞ (phaseP l) (U.domain l m) :=
+  have ps (l : «ι») : ContDiffOn ℝ ∞ (finalPhase l) (U.domain l m) :=
     (pulseSmooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas (atlas.smoothChart l))).contDiffOn.mono
       (U.domain_target l m)
   obtain ⟨bill,positive,buy⟩ := exists_same_history_residual_slot_prices
     (Reg:=Reg) (Res:=Res) (Mode:=Mode) (k:=4) J room atlas.chart atlas.smoothChart U.initial
     (fun l => (atlas.chart l).target) U.initial_compact (fun l => (atlas.chart l).open_target)
-    U.initial_target (fun _ => Subset.rfl) phase phaseP U.domain U.compactStage U.domain_open
+    U.initial_target (fun _ => Subset.rfl) ordinaryPhase finalPhase U.domain U.compactStage U.domain_open
     U.stage_compact U.stage_inside U.next_inside U.starts_inside sm U.pulse U.patch U.pulse_compact
     U.pulse_domain ps U.patch_open U.patch_pulse upper lower P C 2 hl hP hC (by norm_num)
-  let sumCost (l : ι) := ∑ _i : Fin d,(2:ℝ)^(J+1)*H*bill l
-  have snn (l : ι) : 0≤sumCost l := Finset.sum_nonneg (fun _ _ =>
+  let sumCost (l : «ι») := ∑ _i : Fin d,(2:ℝ)^(J+1)*H*bill l
+  have snn (l : «ι») : 0≤sumCost l := Finset.sum_nonneg (fun _ _ =>
     mul_nonneg (mul_nonneg (by positivity) hH) (positive l).le)
   obtain ⟨wmax,hwmax,wone,weights⟩ := U.pulse_weight_prices data.weight weightReg weightBound (J+1)
   refine ⟨fun l => 1+sumCost l,fun l => add_pos_of_pos_of_nonneg zero_lt_one (snn l),?_⟩
@@ -112,7 +112,7 @@ theorem paid_prefix_slot_transport
   have cancel (a : ℝ) : L*((base:ℝ)*a)=A*a := by
     dsimp only [L]
     rw [←mul_assoc,div_mul_cancel₀ _ base.property.ne']
-  have ord : μ=(fun i : Fin m => A*prefixRatio t i.castSucc) := funext fun i => by
+  have ord : μ=(fun i : Fin m => A*prefixRatio t (Fin.castSucc i)) := funext fun i => by
     change L*(r i:ℝ)=_
     rw [payment.ordinary_width i,cancel]
   have pulse : L*(p:ℝ)=A*prefixRatio t (Fin.last m) := by rw [payment.pulse_width,cancel]

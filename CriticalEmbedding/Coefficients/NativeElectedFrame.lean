@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeElectedPacketRows
-import CriticalEmbedding.Coefficients.NativeElectedInnerDebit
+import CriticalEmbedding.Coefficients.NativeElectedPulseMean
+import CriticalEmbedding.Coefficients.OriginalCompleteNormalPacket
 
 /-! The post-pulse normal splitting gives the full old-frame operator on
 the same rotated terminal packet that was selected on the four-direction
@@ -7,6 +8,9 @@ window. Both the ordinary and horizontal slots use the elected inner
 donor selector and the physical incoming pulse of the same history. -/
 
 noncomputable section
+set_option maxHeartbeats 1800000
+set_option synthInstance.maxHeartbeats 120000
+set_option backward.isDefEq.respectTransparency false
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
@@ -66,7 +70,7 @@ local notation "base₀" => fun (x : M) (i : Fin («D».beforePulse+1)) =>
 local notation "angles₀" s:max x:max => physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s x
 
 
-open Endpoint SignedPencils.P04
+open Endpoint SignedPencils.P04 CriticalEmbedding.Coefficients.NativeStress.PacketColumns
 section Complete
 
 local notation "Rows" => Fin («D».beforePulse+1)
@@ -85,16 +89,15 @@ local notation "mem₄" => (fun (i : Fin 4) (x : M) _ => (And.left (And.right (A
 local notation "bound₄" => (fun i x => And.right ((And.left (And.right fields)) i x))
 local notation "unit₄" => And.left (And.right (And.right (And.right (And.right fields))))
 
-local notation "data₁" => innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
+local notation "data₁" => strengthRecipe (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) (fun i => donorFraction σ (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (Fin.castSucc i)) strength
 local notation "graph₀" => Reference.referenceGraph u height h₀
 local notation "graphCols" => actualGraphColumns data₁ f u height h₀ hi door weak mem₄
 local notation "graphValid" => actualGraphColumns_valid data₁ f u height h₀ hu hh hi door weak mem₄ bound₄ unit₄
-local notation "refMap" => graphRegisteredResidual data₁ f u height h₀ hu hh hi door weak mem₄
 
 variable (radii : Fin «D».beforePulse → FiniteInstallationFamily.Scale) (slopes : Fin «D».beforePulse → ℝ) (rp : FiniteInstallationFamily.Scale) (up : ℝ)
 local notation "states" => realize (n := n) data₁ graphCols graph₀ radii slopes rp up
 variable (gap : ∀ j ≤ «D».beforePulse,
-  let recipe := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
+  let recipe := strengthRecipe (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) (fun i => donorFraction σ (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (Fin.castSucc i)) strength
   let columns := actualGraphColumns recipe f u height h₀ hi door weak (fun i x _ => fields.2.2.2.1 i x)
   let history := realize (n := n) recipe columns (Reference.referenceGraph u height h₀) radii slopes rp up
   ProjectionDoor (n := n) (history j).F (history (j+1)).F)
@@ -109,13 +112,14 @@ local notation "fraction" => fun i : Fin «D».beforePulse => donorFraction σ t
 variable {q : ℕ} (names : Fin q ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)))
   (S : ∀ x, CriticalEmbedding.E q →ₗᵢ[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) (Reference.referenceGraph u height h₀) x)
   (basis : ∀ x, CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)
-  (same : let recipe := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
+  (same : let recipe := strengthRecipe (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) (fun i => donorFraction σ (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (Fin.castSucc i)) strength
     let columns := actualGraphColumns recipe f u height h₀ hi door weak (fun i x _ => fields.2.2.2.1 i x)
     recipeInitialColumns names (Reference.referenceGraph u height h₀) S columns.weak = columns)
   (horizontal : ∀ x (j : Fin ((2*n-1)-n)), (S x ((EuclideanSpace.basisFun (Fin q) ℝ) (names.symm (.inr (.inr j))))).val =
-    let recipe := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
-    (graphRegisteredResidual recipe f u height h₀ hu hh hi door weak (fun i x _ => fields.2.2.2.1 i x) x
-      (basis x ((EuclideanSpace.basisFun (Fin ((2*n-1)-n)) ℝ) j))).val)
+    let recipe := strengthRecipe (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) (fun i => donorFraction σ (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (Fin.castSucc i)) strength
+    graphSplitReader (actualGraphSlope u height h₀ hi x) (horizontalPolarReader f u door x)
+        (WithLp.toLp 2 ((0 : CriticalEmbedding.E («D».beforePulse+1)),
+          basis x (EuclideanSpace.basisFun (Fin ((2*n-1)-n)) ℝ j))))
 
 local notation "carried" => recipeCarriedAxes graph₀ S endState endCarry
 local notation "pulseVector" => fun x => pulseK data₁ graphCols prior (x,(rp:ℝ)⁻¹*FiniteInstallationFamily.Recipe.pulsePhase data₁ x)
@@ -129,15 +133,16 @@ local notation "Arr" => FourColumnFamily n Amb
 
 variable (Radii : OldLine n → M → ℝ) (baseField : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
 local notation "materialRad" => (fun (i : OldLine n) (v : M×ℝ) => Radii i (Prod.fst v))
-variable (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun i (v : M×ℝ) => Radii i (Prod.fst v)) baseField)
+variable (spray : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun i (v : M×ℝ) => Radii i (Prod.fst v)) baseField)
   (rotation : Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)
   (ord : Fin «D».beforePulse → ℝ) (pulseRatio terminalRatio : ℝ)
-local notation "electedField" => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code
+local notation "electedField" => SliceCoordinates.electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code
   ord₄ materialRad baseField spray rotation time₁
 local notation "chartFourier" chartPoint:max => electedChartFourier «D» raw z m ρ sf θ d ds ε δ C code seed
   ord₄ materialRad baseField spray rotation time₁ chartPoint
-local notation "debit" => electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C code σ weight weak fields
-  Radii ord pulseRatio terminalRatio strength
+local notation "debit" => ({ (materialEnergyDebit «D» raw z m ρ sf θ d ds ε δ C code Radii ord pulseRatio
+  terminalRatio strength (fun _ => 1) (materialReferencePulseEnergy «D» raw z m ρ θ ds ε weight weak fields strength))
+  with ordinaryWeight := fun i => physicalDonorWeight σ target₀ strength (Fin.castSucc i) })
 
 include hu hh gap in
 /-- The inner pulse of this full old-frame history pays the already
@@ -145,10 +150,10 @@ chosen material tensor's pulse term, at every material point. -/
 theorem electedFrame_pulseEnergy (x : M) :
     (debit).pulseEnergy x=PulseCompanion.energy (2*Real.pi) (fun t => pulseK data₁ graphCols prior (x,t)) := by
   let carry := realize_carries data₁ graphCols graph₀ radii slopes rp up graphValid gap «D».beforePulse
-  rw [electedInnerDebit_pulse]
   exact ((pulseEnergy_from_initial data₁ graphCols graph₀ prior graphValid carry x (2*Real.pi)).trans
     (actualGraph_pulse_energy data₁ f u height h₀ hi door weak mem₄ x (2*Real.pi))).symm
 
+set_option maxRecDepth 8192 in
 include same horizontal in
 /-- The named and horizontal rows of the actual old-frame model and
 terminal packet are evaluated at the pulse delivered by this same
@@ -163,13 +168,13 @@ theorem electedFrame_model_reader (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (r
     let point := fun b : Model => center+(s:ℝ) • b
     let r := point y
     let x := inv r
-    let hx := (extChartAt IM c).map_target hy
+    let hx : x ∈ (extChartAt IM c).source := (extChartAt IM c).map_target hy
     let tangent := (chart_tangent_equiv hx).choose.symm
-    let Q := stressProductProbe x (tangent v) (tangent w)
+    let Q := stressProductProbe (I := IM) x (tangent v) (tangent w)
     let mark : PaidMark n M (materialPulseLower 4) (materialPulseUpper 4) := (x,angles₀ s x,pulse₁ x)
     let Γ := nativeCoupledGammaRows «D» raw z m ρ θ d ds δ C code ε mark
-    let P := fun l => (electedField l x).toLinearMap
-    let R := originalFourierResidual «D» raw z sf ds x P mark.2.1
+    let P : OldLine n → FourEnergy →ₗ[ℝ] Nrm x := fun l => (electedField l x).toLinearMap
+    let R := originalFourierResidual (I := IM) «D» raw z sf ds x P mark.2.1
     let T := chartFourier inv
     let H := materialChartDebit debit inv
     let L := fun b : Model => splitAt (inv b)
@@ -205,6 +210,7 @@ theorem electedFrame_model_reader (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (r
     (gap := gap) (names := names) (S := S) (basis := basis) (same := same) (horizontal := horizontal)
     hf hsolved hs rangeσ marked c center s y v w hy acc (R Q) decomp
 
+set_option maxRecDepth 8192 in
 include same horizontal in
 /-- Contract the actual old-frame model and actual packet acceleration
 on an arbitrary original stress. The complete row operator has kernel
@@ -219,11 +225,11 @@ theorem electedFrame_original_stress (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞
     let point := fun v : Model => center+(s:ℝ) • v
     let r := point y
     let x := inv r
-    let hx := (extChartAt IM c).map_target hy
+    let hx : x ∈ (extChartAt IM c).source := (extChartAt IM c).map_target hy
     let mark : PaidMark n M (materialPulseLower 4) (materialPulseUpper 4) := (x,angles₀ s x,pulse₁ x)
     let G := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε mark
-    let P := fun l => (electedField l x).toLinearMap
-    let R := originalFourierResidual «D» raw z sf ds x P mark.2.1
+    let P : OldLine n → FourEnergy →ₗ[ℝ] Nrm x := fun l => (electedField l x).toLinearMap
+    let R := originalFourierResidual (I := IM) «D» raw z sf ds x P mark.2.1
     let T := chartFourier inv
     let H := materialChartDebit debit inv
     let L := fun v : Model => splitAt (inv v)
@@ -249,12 +255,15 @@ theorem electedFrame_original_stress (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞
     (materialChartBasis b hx j) (materialChartBasis b hx k) i
   obtain ⟨h,rfl⟩ := names.symm.surjective i
   rcases h with h | (⟨⟩ | h)
-  · simpa only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
-      LinearMap.proj_apply] using (entry.1 (some h)).trans (paid h.castSucc).symm
-  · simpa only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
-      LinearMap.proj_apply] using (entry.1 none).trans (paid (Fin.last «D».beforePulse)).symm
-  · simpa only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
-      ContinuousLinearMap.coe_coe,innerSL_apply_apply] using entry.2 h
+  · simp only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
+      LinearMap.proj_apply]
+    exact (entry.1 (some h)).trans (paid h.castSucc).symm
+  · simp only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
+      LinearMap.proj_apply]
+    exact (entry.1 none).trans (paid (Fin.last «D».beforePulse)).symm
+  · simp only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
+      ContinuousLinearMap.coe_coe,innerSL_apply_apply]
+    exact entry.2 h
 
 end Complete
 
