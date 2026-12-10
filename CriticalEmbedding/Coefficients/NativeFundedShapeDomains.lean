@@ -138,7 +138,7 @@ theorem funded_shape_domains_cover (center : «ι» → X) (s : Scale) (x : M) :
     ∃ i : «ι», ∃ y : X, ∃ V S : Set X,
       let pt := fun z : X => center i+(s:ℝ) • z
       (atlas.chart i).symm (pt y) = x ∧ IsOpen V ∧ IsClosed S ∧ S ∈ 𝓝 y ∧
-      S ⊆ V ∧ V ⊆ pt ⁻¹' tsupport (atlas.cutoff i) ∧
+      S ⊆ V ∧ V ⊆ pt ⁻¹' tsupport (atlas.cutoff i : X → ℝ) ∧
       ∀ z ∈ V, atlas.cutoff i (pt z)=1 := by
   obtain ⟨i,positive⟩ := atlas.part.exists_pos_of_mem (mem_univ x)
   have active : x∈tsupport (atlas.part i) := subset_tsupport _ positive.ne'
