@@ -38,6 +38,10 @@ private local instance compactAngle : CompactSpace Real.Angle := by
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
+/-- Concatenate the two actual old batches in order. -/
+def sprayLabel (n : ℕ) : Fin (4*n) ≃ OldLine n :=
+  (finCongr (show 4*n=2*n+2*n from Nat.add_mul 2 2 n)).trans finSumFinEquiv.symm
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
@@ -73,10 +77,6 @@ local notation "axis" => fundedTorusAxis n
 local notation "recv" => fundedReceiver «D».name
 local notation "Sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
 local notation "Detector" => restoredMasterCode z «D».name recv (rowCode code)
-
-/-- Concatenate the two actual old batches in order. -/
-def sprayLabel (n : ℕ) : Fin (4*n) ≃ OldLine n :=
-  (finCongr (show 4*n=2*n+2*n by omega)).trans finSumFinEquiv.symm
 
 /-- The pulse is the distinguished final original held row. The
 bijection changes only its name in the TB01 index set. -/
@@ -190,6 +190,8 @@ private theorem square_eq (x : M) (φ : M → ℝ) (Q : Old x) :
 
 def sprayMode (v : UnitMark) (r : Fin (n/20) → ℤ) (Q : Old v.1.1) : ℝ :=
   (integerRowCharacter r v.2).cos * sourceSquare v.1.1 (Slow r) Q
+
+set_option backward.isDefEq.respectTransparency false
 
 /-- All three cosine modes, with their original signs and weights.
 In particular the last mode evaluates the square of the sum potential. -/
