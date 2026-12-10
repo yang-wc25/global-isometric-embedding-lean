@@ -41,21 +41,24 @@ dependent subtype of selected rows. -/
 def selectedGridWord (L : Site) (labels : Cut → Finset Row) (origin : Cut → «ι»)
     (geometry : (c : Cut) → ↥(labels c) → Word₀) (a : Fin (Fintype.card (MixedGridEntries labels))) : Word₀ :=
   let entry := mixedGridIndex labels a
-  {geometry entry.1 entry.2 with source := origin entry.1,label := entry.2.val,
-    phase := L.phase (origin entry.1),wavelength := L.wavelength (origin entry.1)}
+  { geometry entry.1 entry.2 with
+    source := origin entry.1
+    label := entry.2.val
+    phase := L.phase (origin entry.1)
+    wavelength := L.wavelength (origin entry.1) }
 
 /-- The real signed principal sum over the dependent selected pairs.
 The single-word identity is applied separately to the actual word at
 its selected slot; the earlier Fourier expansion uses only the spectrum. -/
 theorem selectedGrid_physical_principal_sum (site : Site) (phase : κ → M → ℝ) (wavelength : κ → ℝ)
     (U B C : Weight) (i : Fin 3) (origin : Cut → «ι») (P : Cut → Finset κ) (O : Cut → Set X)
-    (π : SmoothPartitionOfUnity Cut IM M univ) (j : S₀ ≃ₗ[ℝ] SymmetricSquare X) :
+    («π» : SmoothPartitionOfUnity Cut IM M univ) (j : S₀ ≃ₗ[ℝ] SymmetricSquare X) :
     let L := site.withMaterialPhases phase wavelength
     let f := fun c ↦ L.forcing U B C i (origin c)
     let S := fun c ↦ selectedReturnWordSet (P c) (i.val+2) (O c) (f c)
     ∀ geometry : (c : Cut) → ↥(S c) → Word₀,
     (∀ c y, y ∈ O c → ∀ u v, IntegerTableOn (P c) (i.val+2) (f c u v y)) →
-    (∀ c x, π c x ≠ 0 → x ∈ (L.chart (origin c)).source ∧ L.chart (origin c) x ∈ O c) →
+    (∀ c x, «π» c x ≠ 0 → x ∈ (L.chart (origin c)).source ∧ L.chart (origin c) x ∈ O c) →
     (∀ c m, O c ⊆ (geometry c m).domain) →
     ∀ (b : «ι») (z u v : X), z ∈ (L.chart b).target →
     let θ := materialIntegerAngle (L.phase b) (L.wavelength b) z
@@ -63,7 +66,7 @@ theorem selectedGrid_physical_principal_sum (site : Site) (phase : κ → M → 
     let W := fun a : Fin (Fintype.card (MixedGridEntries S)) ↦
       let c := mixedGridCell S a
       let raw := selectedGridWord L S origin geometry a
-      raw.withFoldedSource j L U B C i (fun y ↦ π c ((L.chart (origin c)).symm y))
+      raw.withFoldedSource j L U B C i (fun y ↦ «π» c ((L.chart (origin c)).symm y))
     (trigRealize θ (obs u v)+trigRealize θ (obs v u))/2-
       (∑ a, (observedIntegerCarrier (L.chart (W a).source) (L.chart b) (W a).domain (W a).carrier z*
         observedIntegerPrincipal (L.chart (W a).source) (L.chart b) (W a).domain
@@ -76,16 +79,16 @@ theorem selectedGrid_physical_principal_sum (site : Site) (phase : κ → M → 
   let t := fun (u v : X) (a : Fin (Fintype.card (MixedGridEntries S))) ↦
     let c := mixedGridCell S a
     let m := mixedGridLabel S a
-    π c x*(materialIntegerPhase m (L.phase (origin c)) (L.wavelength (origin c)) (center c)*
+    «π» c x*(materialIntegerPhase m (L.phase (origin c)) (L.wavelength (origin c)) (center c)*
       foldedIntegerSource (f c (J c u) (J c v) (center c)) m).re
   have each (u v : X) : trigRealize θ (obs u v) = (obs u v).1 0+∑ a, t u v a :=
-    mixedGrid_physical_fourier_sum site phase wavelength U B C i origin P O π words covered b z u v hz
+    mixedGrid_physical_fourier_sum site phase wavelength U B C i origin P O «π» words covered b z u v hz
   let term := fun a ↦ (observedIntegerCarrier (L.chart (W a).source) (L.chart b) (W a).domain (W a).carrier z*
     observedIntegerPrincipal (L.chart (W a).source) (L.chart b) (W a).domain (integerReturnPrincipal j (W a).forcing) u v z).re
   have sym (a) : term a = (t u v a+t v u a)/2 := by
     let entry := mixedGridIndex S a
     let W₀ := geometry entry.1 entry.2
-    exact mixedGrid_observed_principal L j U B C i π S origin (fun _ _ ↦ W₀) a (fun x active ↦
+    exact mixedGrid_observed_principal L j U B C i «π» S origin (fun _ _ ↦ W₀) a (fun x active ↦
       ⟨(covered _ x active).1,domains entry.1 entry.2 (covered _ x active).2⟩) b z u v hz
   have ledger : (∑ a, term a) = ((∑ a, t u v a)+(∑ a, t v u a))/2 := by
     calc
@@ -114,7 +117,7 @@ theorem physicalGrid_source_spectrum (L : Site) (U V Z : Weight) (i : Fin 3) (P 
       tsupport (U.weight.realField a) ∪ tsupport (U.weight.imagField a)) :
       U.label a ∈ integerPrimaryWords (palette c) 1 := by
     have body : (L.chart (origin c)).symm y ∈ (L.chart (P.source a)).symm '' P.body a :=
-      active.elim (P.realBody a) (P.imagBody a)
+      active.elim (fun h ↦ P.realBody a h) (fun h ↦ P.imagBody a h)
     have mem : P.primary a ∈ palette c :=
       Finset.mem_image.mpr ⟨a,Finset.mem_filter.mpr ⟨Finset.mem_univ _,y,hy,body⟩,rfl⟩
     exact integerPrimaryWords_of_letter ((mem_integerPrimaryLetters (palette c) _).2
@@ -507,7 +510,7 @@ theorem exists_selected_material_grid_stage_with_rows (ex : Cuts → Row → ℝ
   have inWindow (a : Fin slotCount) : ((L).chart (word a).source).symm '' (word a).outerBody ⊆ (L).window (word a).source := by
     rw [(actual a).outer]
     change ((L).chart (base (cell a))).symm '' body (cell a) ⊆ (L).window (base (cell a))
-    rw [physicalGridSourceBody_inverse_image L o b (base (cell a)) (cell a).val.2]
+    erw [physicalGridSourceBody_inverse_image L o b (base (cell a)) (cell a).val.2]
     exact (physicalGridMask_tsupport site.atlas site.center site.scale o b _ _).trans (carry _)
   have inTarget (a : Fin slotCount) : (out a).body ⊆ ((L).chart (out a).source).target :=
     (mixedWordBody_subset (out a).forcing (geom a).compact.isClosed (geom a).input.2.2.1).trans
@@ -520,10 +523,10 @@ theorem exists_selected_material_grid_stage_with_rows (ex : Cuts → Row → ℝ
     V Z i geometry meanData priorV priorZ (fun c l ↦ (owns c l).inside)
   let s : stage := {
     count := slotCount
-    words := out
+    «words» := out
     cut := cell
     unique := mixedGridCell_label_injective labels
-    mask := readMask
+    «mask» := readMask
     reads := fun a k ↦ (word k).prepaidMaterialCell_reads j site phase wave U V Z i (order i) (readMask k)
       ((Q).mask i) ((book).2 0) ((book).2 1) ((book).2 2) τ (actual k).blank.inChart a
     geometry := geom
@@ -592,8 +595,8 @@ theorem exists_selected_material_grid_stage_with_geometry (ex : Cuts → Row →
   obtain ⟨s,mean,stored,selected,located,_⟩ := exists_selected_material_grid_stage_with_rows
     j β basis site phase wave r m rawRates rawCost o b box enough U cover V Z i meanData ex
     (fun _ _ _ _ _ ↦ True) (fun c l ↦ by
-      obtain ⟨W,entry,installed⟩ := supply c l
-      exact ⟨W,entry,installed,True.intro⟩) priorV priorZ small fits width amplitudeCap loss carry primary second third
+      obtain ⟨W,owned,installed⟩ := supply c l
+      exact ⟨W,owned,installed,True.intro⟩) priorV priorZ small fits width amplitudeCap loss carry primary second third
   exact ⟨s,mean,stored,selected,located⟩
 
 include enough in
@@ -670,10 +673,10 @@ theorem selectedGridInputs_of_material (inverse : MixedInverseRates) (C : Materi
     (floors : ∀ c (l : ↥(labels c)), site.amplitude^(P).detLoss ≤ (rawCost.det i:ℝ)*Δ c l)
     (material : ∀ c (l : ↥(labels c)), Metric.closedBall (nativeGridCenter (o (base c)) b c.val.2)
         (materialGridRadius n b) ⊆ (L).obs (base c) →
-      MaterialGridCarrierSource L j β basis inverse C (order i) (base c) l
+      MaterialGridCarrierSource (q := q) L j β basis inverse C (order i) (base c) l
         (nativeGridCenter (o (base c)) b c.val.2) (materialGridRadius n b) (x c l) (Δ c l)) :
     ∀ c l, ∃ W : Word, entry c l W := by
-  obtain ⟨_,seen,W,actual⟩ := exists_selected_material_grid_geometry L o b box enough j β basis inverse C (order i)
+  obtain ⟨_,seen,W,actual⟩ := exists_selected_material_grid_geometry (q := q) L o b box enough j β basis inverse C (order i)
     U V Z i cover x Δ collar sizes material
   intro c l
   have row := actual c l (seen c l)
@@ -683,7 +686,8 @@ theorem selectedGridInputs_of_material (inverse : MixedInverseRates) (C : Materi
   · rw [row.determinant]
     apply rawCost.buffered_floor
     exact floors c l
-  · rw [calibrated,row.origin]
+  · dsimp only
+    rw [calibrated,row.origin]
     exact row.raw
 
 /-- Only the selected nonzero words and their physical chart geometry. -/
@@ -736,8 +740,13 @@ private theorem cubic_mode_window
   have zero : ((Q).mean 1).Pays (L).amplitude (L).δ τ 2 0 :=
     ⟨le_rfl,((Q).mean 1).value_nonneg (L).positive.le dp.le _ _⟩
   have p₃ : ((book).2 2).Pays (L).amplitude (L).δ τ 2 (∑ l,f₃ l) := by
-    rw [prepaidGridBook_returned j β basis m d R Q (nativeGridCountRate «ι» n) (1 : Fin 2)]
-    simpa only [zero_add] using zero.add (L).positive (L).small dp (add_nonneg (P).beta_pos.le (P).eta_pos.le) modePaid
+    have hret := prepaidGridBook_returned (κ := κ) («ι» := «ι») (q := q) (M := M)
+      j β basis m d R Q (nativeGridCountRate «ι» n) (1 : Fin 2)
+    change ((book).2 (1 : Fin 2).succ).Pays (L).amplitude (L).δ τ 2 (∑ l,f₃ l)
+    rw [hret]
+    have purchased := zero.add (L).positive (L).small dp (add_nonneg (P).beta_pos.le (P).eta_pos.le) modePaid
+    rw [zero_add] at purchased
+    exact purchased
   exact ⟨O₃,f₃,op₃,h₃,target,j₃,p₃⟩
 
 /-- The cubic mean vanishes for this actual second return. Its full velocity
@@ -761,7 +770,8 @@ theorem MaterialGridReturn.observed_of_zero_cubic_mean
   · exact fullVelocityJetTable_of_zero_mean_modes tab ((L).chart a)
       (nativeChart_mem_maximalAtlas ((L).atlas.smoothChart a) _ _) (order 2) w O {z} opened
       (Set.singleton_subset_iff.2 hit) target zero f modes
-  · simpa only [Fintype.sum_option,Option.elim',zero_add,add_zero] using paid
+  · simp only [Fintype.sum_option,Option.elim',zero_add,add_zero]
+    exact paid
 
 /-- Read every slot of this selected return at the actual width of its words.
 The stored mean pays its original rate at this very radius. The unit inverse
@@ -875,7 +885,7 @@ theorem exists_selected_history_with_zero_cubic_mean_and_geometry
     (primary : ∀ i : Fin 3, velₓ U i 0)
     (firstData : supplyₓ U U 0)
     (primaryZero : U.weight.mean = 0)
-    (secondWords : ∀ s : stageₓ 0 U U, retₓ s → SelectedMaterialGridWords j β basis site phase wave
+    (secondWords : ∀ s : stageₓ 0 U U, retₓ s → SelectedMaterialGridWords (q := q) j β basis site phase wave
       r m rawRates rawCost o b box U cover (s.output j β basis) U 1)
     (thirdData : ∀ (s : stageₓ 0 U U) (t : stageₓ 1 (s.output j β basis) U),
        retₓ s → retₓ t → (t.output j β basis).weight.mean = 0 →
@@ -911,7 +921,7 @@ theorem exists_selected_history_with_zero_cubic_mean
     (primary : ∀ i : Fin 3, velₓ U i 0)
     (firstData : supplyₓ U U 0)
     (primaryZero : U.weight.mean = 0)
-    (secondWords : ∀ s : stageₓ 0 U U, retₓ s → SelectedMaterialGridWords j β basis site phase wave
+    (secondWords : ∀ s : stageₓ 0 U U, retₓ s → SelectedMaterialGridWords (q := q) j β basis site phase wave
       r m rawRates rawCost o b box U cover (s.output j β basis) U 1)
     (thirdData : ∀ (s : stageₓ 0 U U) (t : stageₓ 1 (s.output j β basis) U),
        retₓ s → retₓ t → (t.output j β basis).weight.mean = 0 →
@@ -1105,6 +1115,10 @@ theorem MaterialGridReturn.normalized_fourth_tensor_regular_of_modes
 
 end SelectedAssembly
 
+private local instance sgsFinMetric (N : ℕ) : MetricSpace (Fin N) :=
+  (MetricSpace.induced (fun i : Fin N => (i.val : ℝ)) (Nat.cast_injective.comp Fin.val_injective) inferInstance).replaceTopology
+    (by ext s; simp [isOpen_discrete])
+
 section FixedMoment
 variable (demand : ℕ)
 variable {Θ Vₘ : Type*} [MeasurableSpace Θ] [NormedAddCommGroup Vₘ] [InnerProductSpace ℝ Vₘ]
@@ -1163,7 +1177,7 @@ private theorem fixedMoment_selected_history
       ForcingJet (orderₘ+1) unitWidth univ Z (fun y ↦ GaussianPrimary.envelope y • B.sine y) shape₀)
     (frequency : ∀ t, ‖(«D» (rule.node t)).frequency‖ ≤ freq₀)
     (firstData : sourceₘ Uₘ Uₘ 0)
-    (secondWords : ∀ s : stageₘ 0 Uₘ Uₘ, receiptₘ s → SelectedMaterialGridWords j β basis base φₘ λₘ
+    (secondWords : ∀ s : stageₘ 0 Uₘ Uₘ, receiptₘ s → SelectedMaterialGridWords (q := q) j β basis base φₘ λₘ
       r m rawRates rawₘ o b box Uₘ coverₘ (s.output j β basis) Uₘ 1)
     (thirdData : ∀ (s : stageₘ 0 Uₘ Uₘ) (t : stageₘ 1 (s.output j β basis) Uₘ),
       receiptₘ s → receiptₘ t → (t.output j β basis).weight.mean = 0 →
@@ -1218,7 +1232,7 @@ theorem exists_fixedMoment_selected_quartic_with_zero_cubic_mean
       ForcingJet (orderₘ+1) unitWidth univ Z (fun y ↦ GaussianPrimary.envelope y • B.sine y) shape₀)
     (frequency : ∀ t, ‖(«D» (rule.node t)).frequency‖ ≤ freq₀)
     (firstData : sourceₘ Uₘ Uₘ 0)
-    (secondWords : ∀ s : stageₘ 0 Uₘ Uₘ, receiptₘ s → SelectedMaterialGridWords j β basis base φₘ λₘ
+    (secondWords : ∀ s : stageₘ 0 Uₘ Uₘ, receiptₘ s → SelectedMaterialGridWords (q := q) j β basis base φₘ λₘ
       r m rawRates rawₘ o b box Uₘ coverₘ (s.output j β basis) Uₘ 1)
     (thirdData : ∀ (s : stageₘ 0 Uₘ Uₘ) (t : stageₘ 1 (s.output j β basis) Uₘ),
       receiptₘ s → receiptₘ t → (t.output j β basis).weight.mean = 0 →
@@ -1370,7 +1384,7 @@ theorem exists_fixedMoment_selected_quartic_at_reserved_order_with_geometry
       ForcingJet (maxOrderₕ+1) unitWidth univ Z (fun y ↦ GaussianPrimary.envelope y • B.sine y) shape₀)
     (frequency : ∀ t, ‖(«D» (rule.node t)).frequency‖ ≤ freq₀)
     (firstData : sourceₕ Uₕ Uₕ 0)
-    (secondWords : ∀ s : stageₕ 0 Uₕ Uₕ, receiptₕ s → SelectedMaterialGridWords j β basis base φₘ λₘ
+    (secondWords : ∀ s : stageₕ 0 Uₕ Uₕ, receiptₕ s → SelectedMaterialGridWords (q := q) j β basis base φₘ λₘ
       r topₕ rawRates rawₕ o b box Uₕ coverₕ (s.output j β basis) Uₕ 1)
     (thirdData : ∀ (s : stageₕ 0 Uₕ Uₕ) (t : stageₕ 1 (s.output j β basis) Uₕ),
       receiptₕ s → receiptₕ t → (t.output j β basis).weight.mean = 0 →
@@ -1433,7 +1447,7 @@ theorem exists_fixedMoment_selected_quartic_at_reserved_order
       ForcingJet (maxOrderₕ+1) unitWidth univ Z (fun y ↦ GaussianPrimary.envelope y • B.sine y) shape₀)
     (frequency : ∀ t, ‖(«D» (rule.node t)).frequency‖ ≤ freq₀)
     (firstData : sourceₕ Uₕ Uₕ 0)
-    (secondWords : ∀ s : stageₕ 0 Uₕ Uₕ, receiptₕ s → SelectedMaterialGridWords j β basis base φₘ λₘ
+    (secondWords : ∀ s : stageₕ 0 Uₕ Uₕ, receiptₕ s → SelectedMaterialGridWords (q := q) j β basis base φₘ λₘ
       r topₕ rawRates rawₕ o b box Uₕ coverₕ (s.output j β basis) Uₕ 1)
     (thirdData : ∀ (s : stageₕ 0 Uₕ Uₕ) (t : stageₕ 1 (s.output j β basis) Uₕ),
       receiptₕ s → receiptₕ t → (t.output j β basis).weight.mean = 0 →
@@ -1478,7 +1492,7 @@ abbrev FixedMomentReservedGridSelectionFrom (profileData : Prop) (block : Transf
     (profile : profileData)
     (frequency : ∀ t, ‖(«D» (rule.node t)).frequency‖ ≤ freq₀)
     (firstData : sourceₕ Uₕ Uₕ 0)
-    (secondWords : ∀ s : stageₕ 0 Uₕ Uₕ, receiptₕ s → SelectedMaterialGridWords j β basis base φₘ λₘ
+    (secondWords : ∀ s : stageₕ 0 Uₕ Uₕ, receiptₕ s → SelectedMaterialGridWords (q := q) j β basis base φₘ λₘ
       r topₕ rawRates rawₕ o b box Uₕ coverₕ (s.output j β basis) Uₕ 1)
     (thirdData : ∀ (s : stageₕ 0 Uₕ Uₕ) (t : stageₕ 1 (s.output j β basis) Uₕ),
       receiptₕ s → receiptₕ t → (t.output j β basis).weight.mean = 0 →
@@ -1681,7 +1695,7 @@ theorem PrimaryChirpedMenu.exists_selected_quartic_with_zero_cubic_mean
     (factors : ∀ t, |factor (rule.node t)| ≤ 1)
     (frequency : ∀ t, ‖ξ (rule.node t)‖ ≤ freq₀)
     (firstData : sourceₘ Uₘ Uₘ 0)
-    (secondWords : ∀ s : stageₘ 0 Uₘ Uₘ, receiptₘ s → SelectedMaterialGridWords j β basis base φₘ λₘ
+    (secondWords : ∀ s : stageₘ 0 Uₘ Uₘ, receiptₘ s → SelectedMaterialGridWords (q := q) j β basis base φₘ λₘ
       r m rawRates rawₘ o b box Uₘ coverₘ (s.output j β basis) Uₘ 1)
     (thirdData : ∀ (s : stageₘ 0 Uₘ Uₘ) (t : stageₘ 1 (s.output j β basis) Uₘ),
       receiptₘ s → receiptₘ t → (t.output j β basis).weight.mean = 0 →
