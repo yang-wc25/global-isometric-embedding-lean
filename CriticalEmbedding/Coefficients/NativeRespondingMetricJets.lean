@@ -39,7 +39,7 @@ private abbrev jetDerivativeBound (g : Draft.Metric n M) (f P : M → Amb) (a : 
   ∀ x (v : TangentSpace IM x),
     ‖mvfderiv IM P x v-mvfderiv IM f x v‖^2≤a^2*g.inner x v v
 
-private abbrev jetResponse (f P : M → Amb) (H : ℝ → Phase1.CovariantTwoTensorField n M) (A η price : ℝ) : Prop :=
+abbrev metricJetResponse (f P : M → Amb) (H : ℝ → Phase1.CovariantTwoTensorField n M) (A η price : ℝ) : Prop :=
   ∃ u : M → Amb, ∃ hu : ContMDiff IM 𝓘(ℝ,Amb) ∞ u,
     ∃ inj : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) u x), ∃ door : ProjectionDoor (n := n) P u,
     let F := criticalGraphCoordinates n h₇ ∘ referenceGraph u height s
@@ -92,7 +92,7 @@ section ReadPlacement
 variable {g₀ g h₇ height s dist cb db lim P A price η}
 
 theorem RespondingGraph.placement {debit : ℝ → Phase1.CovariantTwoTensorField n M}
-    (paid : jetResponse g₀ g h₇ height s dist cb db lim P debit A η price) :
+    (paid : metricJetResponse g₀ g h₇ height s dist cb db lim P debit A η price) :
     ∃ u : M → Amb, Placed u (debit A) η := by
   obtain ⟨u,sm,inj,door,hp,hd,gap,gsm,cl,gin,hmargin,gmargin,balance,err,split⟩ := paid
   exact ⟨u,sm,inj,door,hp,hd,gap,gsm,cl,gin,hmargin,gmargin,balance,err,split⟩
@@ -186,7 +186,7 @@ before choosing the responding map. All derivative orders then use that
 single map, with a separate radius for each requested finite order. -/
 theorem responding_graph_at_jet_accuracy {debit : ℝ → Phase1.CovariantTwoTensorField n M}
     (smoothH : Phase1.IsSmoothSymmetricTensor (debit A))
-    (buy : ∀ η> (0:ℝ),jetResponse g₀ g h₇ height s dist cb db lim P debit A η price)
+    (buy : ∀ η> (0:ℝ),metricJetResponse g₀ g h₇ height s dist cb db lim P debit A η price)
     (hμ : 0<μ) (htol : 0<tol) :
     ∃ η> (0:ℝ),∃ u : M → Amb,Placed u (debit A) η ∧
       OriginalMetricJets g (debit A) u chart K μ tol (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s) := by
