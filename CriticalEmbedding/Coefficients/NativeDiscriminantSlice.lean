@@ -4,6 +4,8 @@ import CriticalEmbedding.Coefficients.ProjectiveDiscriminantChart
 including the surrounding good parameters and the zero section. -/
 
 noncomputable section
+set_option maxHeartbeats 1400000
+set_option synthInstance.maxHeartbeats 100000
 namespace CriticalEmbedding.Coefficients.FlagStarRows.ClosedIncidence
 
 open Set Function Filter Module Manifold
@@ -48,7 +50,7 @@ theorem residualCoordinates (F : P → Y) (a : P) (O : Set P) (ho : IsOpen O) (a
       have hv := congrArg (fun t : D.toLinearMap.ker => (t : P)) ht
       change p-R (D p)=q-R (D q) at hv
       rw [hd] at hv
-      exact sub_right_cancel hv
+      simpa only [sub_add_cancel] using congrArg (fun z : P => z + R (D q)) hv
     · rintro ⟨t,y⟩
       refine ⟨t.val+R y,Prod.ext (Subtype.ext ?_) ?_⟩
       · change (t.val+R y)-R (D (t.val+R y))=t.val
@@ -57,37 +59,28 @@ theorem residualCoordinates (F : P → Y) (a : P) (O : Set P) (ho : IsOpen O) (a
         rw [map_add,show D t.val=0 from t.property,right,zero_add]
   let e : P ≃L[ℝ] D.toLinearMap.ker×Y := (LinearEquiv.ofBijective L.toLinearMap bij).toContinuousLinearEquiv
   let H (p : P) : D.toLinearMap.ker×Y := (T p-T a,F p)
-  have on : ContDiffOn ℝ ∞ H O := (T.contDiff.contDiffOn.sub contDiffOn_const).prodMk sm
-  have centerSmooth : ContDiffAt ℝ ∞ H a := on.contDiffAt (ho.mem_nhds atO)
+  have hChart : ContDiffOn ℝ ∞ H O := (T.contDiff.contDiffOn.sub contDiffOn_const).prodMk sm
+  have centerSmooth : ContDiffAt ℝ ∞ H a := hChart.contDiffAt (ho.mem_nhds atO)
   have sm₀ : ContDiffAt ℝ ∞ F a := sm.contDiffAt (ho.mem_nhds atO)
   have derivL : HasFDerivAt H L a :=
     (T.hasFDerivAt.sub_const (T a)).prodMk (sm₀.differentiableAt (by simp)).hasFDerivAt
   have deriv : HasFDerivAt H (e : P →L[ℝ] D.toLinearMap.ker×Y) a := derivL
   let coord := centerSmooth.toOpenPartialHomeomorph H (f' := e) deriv (by simp)
-  let U : Set P := {p | Surjective (fderiv ℝ H p)}
-  have openSurj : IsOpen {d : P →L[ℝ] D.toLinearMap.ker × Y | Surjective d} :=
-    CriticalEmbedding.Stress.isOpen_surjective_finite_target
-  have dsmooth : ContDiffOn ℝ ∞ (fderiv ℝ H) O := on.fderiv_of_isOpen ho (by simp)
-  have hU : IsOpen (O∩U) := dsmooth.continuousOn.isOpen_inter_preimage ho openSurj
+  let U := {p : P | fderiv ℝ H p ∈
+    range ((↑) : (P ≃L[ℝ] D.toLinearMap.ker × Y) → (P →L[ℝ] D.toLinearMap.ker × Y))}
+  have invert : U ∈ 𝓝 a :=
+    (centerSmooth.continuousAt_fderiv (by simp)).tendsto (deriv.fderiv.symm ▸ e.nhds)
   have center : a∈coord.source := centerSmooth.mem_toOpenPartialHomeomorph_source (f' := e) deriv (by simp)
-  have inside : a∈U := by
-    change Surjective (fderiv ℝ H a)
-    rw [deriv.fderiv]
-    exact e.surjective
-  let chart := coord.restrOpen (O∩U) hU
-  refine ⟨⟨chart,fun _ h => h.2.1,⟨center,atO,inside⟩,Prod.ext (sub_self _) zero,fun _ => rfl,
-    on.mono (fun _ h => h.2.1),?_⟩⟩
+  let chart := coord.restrOpen (O ∩ interior U) (ho.inter isOpen_interior)
+  refine ⟨⟨chart,fun _ h => h.2.1,⟨center,atO,mem_interior_iff_mem_nhds.mpr invert⟩,
+    Prod.ext (sub_self _) zero,fun _ => rfl,hChart.mono (fun _ h => h.2.1),?_⟩⟩
   intro y hy
-  have pre : chart.symm y∈O∩U := (chart.map_target hy).2
-  let d : P →L[ℝ] D.toLinearMap.ker × Y := fderiv ℝ H (chart.symm y)
-  have dims : Module.finrank ℝ P = Module.finrank ℝ (D.toLinearMap.ker × Y) := e.toLinearEquiv.finrank_eq
-  have surj : Surjective d := pre.2
-  have inj : Injective d := (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (f := d.toLinearMap) dims).mpr surj
-  let eqv : P ≃L[ℝ] D.toLinearMap.ker × Y :=
-    (LinearEquiv.ofBijective d.toLinearMap ⟨inj,surj⟩).toContinuousLinearEquiv
-  have smoothAt : ContDiffAt ℝ ∞ H (chart.symm y) := on.contDiffAt (ho.mem_nhds pre.1)
+  have pre : chart.symm y ∈ O ∩ interior U := (chart.map_target hy).2
+  have inU : chart.symm y ∈ U := interior_subset pre.2
+  obtain ⟨eqv,heq⟩ := inU
+  have smoothAt : ContDiffAt ℝ ∞ H (chart.symm y) := hChart.contDiffAt (ho.mem_nhds pre.1)
   have Dinv : HasFDerivAt H (eqv : P →L[ℝ] D.toLinearMap.ker × Y) (chart.symm y) :=
-    (smoothAt.differentiableAt (by simp)).hasFDerivAt
+    heq.symm ▸ (smoothAt.differentiableAt (by simp)).hasFDerivAt
   exact (chart.contDiffAt_symm (f₀' := eqv) hy Dinv smoothAt).contDiffWithinAt
 
 /-- In normal product coordinates an open tangent set and a positive
@@ -99,7 +92,7 @@ theorem ResidualCoordinates.normal_disk {F : P → Y} {a : P} {O : Set P} (H : R
       ∀ u∈U,∀ v∈Metric.closedBall (0:Y) r,
         H.chart.symm (u,v)∈O ∧ F (H.chart.symm (u,v))=v := by
   have start : ((0 : (fderiv ℝ F a).toLinearMap.ker),(0 : Y))∈H.chart.target := H.at_center ▸ H.chart.map_source H.center
-  obtain ⟨U,V,hU,hV,uz,vz,box⟩ := mem_nhds_prod_iff'.mp (H.chart.open_target.mem_nhds start)
+  obtain ⟨U,V,hU,uz,hV,vz,box⟩ := mem_nhds_prod_iff'.mp (H.chart.open_target.mem_nhds start)
   obtain ⟨R,hR,Rt⟩ := Metric.mem_nhds_iff.mp (hV.mem_nhds vz)
   let r : ℝ := R/2
   have hr : 0<r := half_pos hR

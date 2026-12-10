@@ -321,11 +321,11 @@ theorem funded_last_reference_jets (i : «ι») (c y : Model)
     rw [oldEq]
     exact centered_native_smooth (k:=j+1) (pre ∘ (pull i)) c terminalWidth y
       ((past.contDiffAt ((U.patch_open i).mem_nhds visible)).of_le (by simp))
-  have prior : ‖iteratedFDeriv ℝ (j+1) w.old y‖≤((terminalWidth:ℝ)/(pulseWidth:ℝ))^j*column := by
+  have priorBound : ‖iteratedFDeriv ℝ (j+1) w.old y‖≤((terminalWidth:ℝ)/(pulseWidth:ℝ))^j*column := by
     rw [oldEq]
     exact old.terminal_positive (U.patch_open i) terminalWidth c y visible j (by omega)
   exact final_native_jet_addition _ w.old w.Z w.domain w.observations y seen inside validWindow.openDomain
-    _ j (J+1) (by omega) w.μ bill _ validWindow.μ_pos read.2.2.2.2.1 reg cost prior
+    _ j (J+1) (by omega) w.μ bill _ validWindow.μ_pos read.2.2.2.2.1 reg cost priorBound
 
 /-- The absolute unweighted second and third reference derivatives
 are simultaneously bounded on every cutoff of this installed map. -/
