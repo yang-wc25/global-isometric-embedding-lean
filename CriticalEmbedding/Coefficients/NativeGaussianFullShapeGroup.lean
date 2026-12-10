@@ -65,6 +65,53 @@ theorem InstalledCubicRowsAt.output_change
   · simpa only [tab 0,tab 1] using rank
   · simpa only [tab 0,tab 1] using forms
 
+section NativeNamedCenter
+
+variable {V «S» N ι : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup «S»] [InnerProductSpace ℝ «S»] [FiniteDimensional ℝ «S»]
+    [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N] [Fintype ι] [DecidableEq ι]
+
+local notation "Cov" => StrongDual ℝ V
+
+private theorem elected_center_with_both_rights
+    (j : «S» ≃ₗ[ℝ] SymmetricSquare V) (metric : «S» ≃L[ℝ] StrongDual ℝ «S») (e : Basis ι ℝ V)
+    (C : «S» →L[ℝ] N) (D : V →L[ℝ] «S» →L[ℝ] N) (hon : Function.Surjective C)
+    (hdim : finrank ℝ «S» = finrank ℝ N + finrank ℝ V) (σ : C.ker) (sg : ℝ)
+    (u : Cov) (l : StrongDual ℝ Cov) (chart : (ℝ × l.ker) ≃L[ℝ] Cov) (hu : chart (1,0) = u)
+    (slice : l.ker →L[ℝ] l.ker) (b : Fin 2 → Cov) (Q : Fin 96 → «S»)
+    (hr : finrank ℝ (mixedStressPencil j C u).ker = 96) (hsg : 0 < sg * mixedStressCovector j u u σ)
+    (hb : ∀ i, mixedStressPencil j C u (b i) = 0)
+    (hQ : ∀ k, Q k ∈ C.ker ∧ ∀ y, mixedStressCovector j u y (Q k) = 0) (hi : LinearIndependent ℝ Q)
+    (hn : Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C u)).comp
+      ((mixedStressRieszPencil j C).comp (affineAngularSlice (V := V) (P := l.ker) (K := l.ker) chart slice))))
+    (hg :
+      let T := fun i => fullShapeJetTableFor j metric e (C,D) u (b i) Q
+      let X := columnsOfRealImag (T 0).1 (T 1).1
+      let F := columnsOfRealImag (T 0).2 (T 1).2
+      9 ≤ ((phaseRowGram X F).map Complex.re).rank ∧ ∃ a : Fin 96 → ℝ, LinearIndependent ℝ (fun i => physicalReadingForms X F i a)) :
+    ∃ s : NativeCubicCenter 96 j metric e C D l.ker l.ker (Fin 96),
+      s.stress = σ ∧ s.sign = sg ∧ s.chart = chart ∧ s.slice = slice ∧ ∀ i, (s.right i).val = b i := by
+  subst u
+  let u := chart (1,0)
+  let B := mixedStressRieszPencil j C u
+  let right : Fin 2 → B.ker := fun i => ⟨b i,by rw [mixedStressRieszPencil_ker]; exact hb i⟩
+  obtain ⟨target,he⟩ := exists_native_target_reading_elected_stresses j C hon hdim u hr Q hQ hi
+  let rows := fun k => ((target.coord k).toContinuousLinearMap).comp B.rangeᗮ.orthogonalProjectionOnto
+  have htab (i : Fin 2) : materialShapeTables j metric C D e (chart (1,0)) (right i : Cov)
+      (fun k => ((target.coord k).toContinuousLinearMap).comp B.rangeᗮ.orthogonalProjectionOnto) =
+      fullShapeJetTableFor j metric e (C,D) (chart (1,0)) (b i) Q := by
+    have hvals : (fun k => ((InnerProductSpace.toDual ℝ C.ker).symm (rows k) : «S»)) = Q := funext he
+    exact congrArg (fullShapeJetTableFor j metric e (C,D) (chart (1,0)) (b i)) hvals
+  let s : NativeCubicCenter 96 j metric e C D l.ker l.ker (Fin 96) :=
+    { chart := chart, slice := slice, stress := σ, sign := sg, onto := hon, positive := hsg, corank := hr,
+      normal := hn, right := right, target := target, readings := by
+        dsimp only at hg ⊢
+        rw [htab 0,htab 1]
+        exact hg }
+  exact ⟨s,rfl,rfl,rfl,rfl,fun _ => rfl⟩
+
+end NativeNamedCenter
+
 /-- Choosing the reciprocal target basis fixes both appointed right
 vectors of the high crossing. In particular any joint assertion on
 their two output covectors survives this first choice of center. -/
@@ -115,28 +162,11 @@ theorem InstalledCubicRowsAt.native_center
     rw [← hw]
     simp
     rfl
-  let rr : Fin 2 → (mixedStressRieszPencil j C₁ (angular (1,0))).ker :=
-    fun i => ⟨b i,by rw [hc,mixedStressRieszPencil_ker]; exact rb i⟩
-  have rank' : finrank ℝ (mixedStressPencil j C₁ (angular (1,0))).ker=96 := hc.symm ▸ rank
-  have kl' (k) : Q k∈C₁.ker ∧ ∀ v,mixedStressCovector j (angular (1,0)) v (Q k)=0 :=
-    hc.symm ▸ kl k
-  obtain ⟨target,hread⟩ := exists_native_target_reading_elected_stresses j C₁ hon dim
-    (angular (1,0)) rank' Q kl' ind
-  let cov := fun k => (target.coord k).toContinuousLinearMap.comp
-    (mixedStressRieszPencil j C₁ (angular (1,0))).rangeᗮ.orthogonalProjectionOnto
-  have table (i : Fin 2) : materialShapeTables j metric C₁ jet e (angular (1,0)) (rr i) cov=
-      fullShapeJetTableFor j metric e (C₁,jet) u (b i) Q := by
-    have same : (fun k => ((InnerProductSpace.toDual ℝ C₁.ker).symm (cov k):«S»))=Q := funext hread
-    exact (congrArg (fullShapeJetTableFor j metric e (C₁,jet) (angular (1,0)) (b i)) same).trans
-      (congrArg (fun angle => fullShapeJetTableFor j metric e (C₁,jet) angle (b i) Q) hc)
-  let s : NativeCubicCenter 96 j metric e C₁ jet l.ker l.ker (Fin 96) :=
-    { chart := angular, slice := slice, stress := σ, sign := sign, onto := hon,
-      positive := by simpa only [hc] using signed,
-      corank := rank', normal := by simpa only [hc,B] using normOn,
-      right := rr, target := target, readings := by
-        dsimp only at good ⊢
-        simpa only [table] using good }
-  exact ⟨l,s,rfl,rfl,rfl,by change l (angular (1,0))=1; rw [hc,hl],hc,fun _ => rfl⟩
+  obtain ⟨s,hs,hsg,hch,hsl,hr⟩ := elected_center_with_both_rights j metric e C₁ jet hon dim
+    σ sign u l angular hc slice b Q rank signed rb kl ind normOn good
+  refine ⟨l,s,hs,hsg,hsl,?_,?_,hr⟩
+  · rw [hch,hc,hl]
+  · rw [hch,hc]
 
 /-- Restriction of a complete output covector to the actual weak slots,
 in their named order. -/
