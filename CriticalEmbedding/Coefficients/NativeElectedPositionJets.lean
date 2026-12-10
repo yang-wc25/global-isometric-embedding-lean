@@ -143,24 +143,6 @@ local notation "JetPrice" a:arg J:arg U:arg init:arg hist:arg bill:arg =>
     (weight:=weight) (weak:=weak) (fields:=fields) (B:=B) (spray:=spray) (q:=q)
     (atlas:=atlas) a J U init hist bill
 
-private theorem position_phases_by_rows
-    {Ord Res Ax Mde Site Reg : Type*} [Fintype Reg] {N' : ℕ}
-    {W : Model → Type*} [∀ x, NormedAddCommGroup (W x)]
-    [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
-    (T : TerminalFourierData Reg Res Mde Model W)
-    (H : SlowDebit.FourPartData Ord Res Ax Mde Site Model)
-    (p : MainPacket Reg (Installation.TerminalMetricBudget.InstalledPacket.Label H)
-      n (criticalDim n) N')
-    (slow : ∀ x, p.slow x = T.physicalReading 1 x)
-    (row : p.row = baseRow T H) :
-    p.phase = materialPhase T H ∧ p.eventPhase = materialEventPhase T H := by
-  constructor
-  · funext j y
-    rw [MainPacket.phase, slow, row] <;> rfl
-  · funext j y
-    rw [MainPacket.eventPhase, slow]
-    cases j <;> simp only [MainPacket.eventRow,MainPacket.atomRow,row,materialEventPhase]
-
 private theorem position_chart_reading_smooth (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (a : «ι»)
     (k : Register n → ℤ) (U : Set Model) (chart : U⊆(atlas.chart a).target) :
     ContDiffOn ℝ ∞ (fun y => (atTable a zeroTime).physicalReading 1 y k) U := by
@@ -168,7 +150,7 @@ private theorem position_chart_reading_smooth (hf : ∀ i,ContMDiff IM 𝓘(ℝ,
     masterSlowMap_smooth (fundedTorusAxis n) raw hf
   have coord (j : Register n) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x => (anchor).slow x j) :=
     (contMDiff_pi_module_iff.mp slow) j
-  have rd : ContMDiff IM 𝓘(ℝ,ℝ) ∞ ((anchor).read k) :=
+  have rd : ContMDiff IM 𝓘(ℝ,ℝ) ∞ ((anchor).read k) := by
     change ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x => ∑ j : Register n, (k j : ℝ) * (anchor).slow x j)
     apply ContMDiff.sum
     intro j _
@@ -193,13 +175,13 @@ theorem elected_chart_position_jets (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (
     initial (tsupport (atlas.cutoff a)) U (atlas.compactCutoff a) hU inside phase event nn hist
   refine ⟨price,hp,?_⟩
   intro o up rt held t L w T H main valid covered
-  have fixed := position_phases_by_rows (atTable a zeroTime) (base a) w.main
-    (by intro x; rw [main] <;> rfl)
-    (by
-      rw [main]
-      funext j
-      cases j <;> rfl)
-  exact buy w fixed.1 fixed.2 (TerminalPositionInputs.of_valid valid) covered
+  let A := Debit o up rt held
+  have phases := terminal_packet_chart_phases_eq_seed anchor reference (invAt a)
+    (Table t).cosAccel (Table t).sinAccel A.ordinaryWeight A.pulseAmplitude A.pulseEnergy
+    o up rt (fun x => positionWeakReader (L x)) (fun i x => positionNamedAxis (L x) i)
+  exact buy w ((congrArg MainPacket.phase main).trans phases.1)
+    ((congrArg MainPacket.eventPhase main).trans phases.2)
+    (TerminalPositionInputs.of_valid valid) covered
 
 /-- The single bound depends on the elected material phases and the
 already paid history of each chart. It applies for all later choices
