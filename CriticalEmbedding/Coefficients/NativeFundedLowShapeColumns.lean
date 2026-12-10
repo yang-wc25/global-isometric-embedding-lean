@@ -153,7 +153,7 @@ theorem exists_funded_low_shape_columns (hist : ShapePrices) :
 
 section Material
 
-private theorem affine_pull_first {r : Scale} {O S : Set X} {B : ℝ} {P : X→Y}
+private theorem affine_pull_first {r : Installation.TerminalMetricBudget.Scale} {O S : Set X} {B : ℝ} {P : X→Y}
     (w : Win) (opened : IsOpen O) (sub : MapsTo w.point S O)
     (paid : JetBudget 1 r O (w.point '' S) P B) (ratio : w.t=(w.scale:ℝ)/(r:ℝ))
     {y : X} (hy : y∈S) :
@@ -175,7 +175,7 @@ private theorem affine_pull_first {r : Scale} {O S : Set X} {B : ℝ} {P : X→Y
     _ = w.t*((r:ℝ)*‖fderiv ℝ P (w.point y)‖) := by rw [ratio]; field_simp [r.property.ne']
     _ ≤ w.t*B := mul_le_mul_of_nonneg_left mat nonneg
 
-private theorem gain_material_price {r : Scale} {O S : Set X} (opened : IsOpen O) (inside : S⊆O)
+private theorem gain_material_price {r : Installation.TerminalMetricBudget.Scale} {O S : Set X} (opened : IsOpen O) (inside : S⊆O)
     {C B : ℝ} (large : 1≤C) {cut : X→ℝ} (paid : JetBudget 1 r O S cut B) :
     JetBudget 1 r O S (fun y => 1-cut y+cut y/C) (1+B) := by
   have one : JetBudget 1 r O S (fun _ : X => (1:ℝ)) 1 := by
@@ -204,7 +204,7 @@ theorem funded_recipe_old_columns (w : Win) (names : Fin q≃Fin m⊕(Unit⊕Res
     (seed : ∀ x,Q →ₗᵢ[ℝ] normalSpace (I:=𝓘(ℝ,X)) F x)
     (st : State M p) (carry : Carries (n:=n) F st) (loc : State X p)
     (e : OpenPartialHomeomorph M X) (U : Set X) (chart : st.InChart loc e U)
-    (r : Scale) (ratio : w.t=(w.scale:ℝ)/(r:ℝ)) (large : 1≤w.C)
+    (r : Installation.TerminalMetricBudget.Scale) (ratio : w.t=(w.scale:ℝ)/(r:ℝ)) (large : 1≤w.C)
     (ho : IsOpen U) (mapped : MapsTo w.point w.domain U)
     (op : IsOpen w.domain) (observed : w.observations⊆w.domain)
     (axes cut : ℝ) (cutNN : 0≤cut)
