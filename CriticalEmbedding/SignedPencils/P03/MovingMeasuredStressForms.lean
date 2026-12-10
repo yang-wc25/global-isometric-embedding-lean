@@ -157,24 +157,17 @@ def measuredStressCoefficientFrame (hi : Function.Injective J) : Z ≃ₗ[ℝ] B
 theorem measuredStressCoefficientFrame_val (hi : Function.Injective J) (z : Z) :
     (measuredStressCoefficientFrame B J hJ hi z : PencilStressCoordinates n)=J z := rfl
 
-#check @supportedMaterialResidual
-#check @measuredStressMaterialOperator_held
-
-set_option maxHeartbeats 400000 in
 /-- Transport one material residual through equal held subspaces.
 The result equals the actual residual on the complete measured table.
 The equality of the two full rows is proved on every ambient input. -/
 theorem supportedMaterialResidual_to_measured (hi : Function.Injective J) (D : B.ker →ₗ[ℝ] E) :
     let T₀ := measuredStressMaterialOperator J (basisCoordMap b)
-    let W := materialCubicHeld T₀
     let j := measuredStressCoefficientFrame B J hJ hi
-    let hW : W = measuredHeldForms b B := measuredStressMaterialOperator_held b B J hJ
-    let e := LinearEquiv.ofEq W (measuredHeldForms b B) hW
+    let e := LinearEquiv.ofEq _ _ (measuredStressMaterialOperator_held b B J hJ)
     let hT := measuredStressMaterialOperator_injective J (basisCoordMap b) hi (basisCoordMap_surjective b)
     let C := (D.comp j.toLinearMap).toContinuousLinearMap
-    let R : W →ₗ[ℝ] E := supportedMaterialResidual T₀ hT C
-    R.comp e.symm.toLinearMap = measuredHeldResidual b B D := by
-  intro T₀ W j hW e hT C R
+    (supportedMaterialResidual T₀ hT C).comp e.symm.toLinearMap = measuredHeldResidual b B D := by
+  intro T₀ j e hT C
   apply LinearMap.ext
   intro q
   obtain ⟨v,rfl⟩ := (measuredHeldEquiv b B).surjective q

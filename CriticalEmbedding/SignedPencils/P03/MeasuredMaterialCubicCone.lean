@@ -19,12 +19,11 @@ namespace CriticalEmbedding.SignedPencils.P03
 open Module Set Submodule Filter MeasureTheory GlobalEmbedding.Paper SignedPencilScratch
 open scoped ContDiff
 
-section Residual
+section BasicResidual
 
-variable {Z X N : Type*} [NormedAddCommGroup Z] [InnerProductSpace ℝ Z] [FiniteDimensional ℝ Z]
-    [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N]
-    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
-    (B : Z →L[ℝ] N) (hB : Function.Surjective B)
+variable {Z X N : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    [NormedAddCommGroup N] [NormedSpace ℝ N]
+    [NormedAddCommGroup X] [NormedSpace ℝ X]
 
 def supportedMaterialResidual (T : MaterialCubicOperator Z X) (hT : Function.Injective (materialCubicForm T))
     (C : Z →L[ℝ] N) : materialCubicHeld T →ₗ[ℝ] N :=
@@ -47,6 +46,15 @@ theorem supportedMaterialResidual_ker (T : MaterialCubicOperator Z X) (hT : Func
   · intro h
     let e := materialCubicRowEquiv T hT
     exact ⟨e.symm q,h,e.apply_symm_apply q⟩
+
+end BasicResidual
+
+section Residual
+
+variable {Z X N : Type*} [NormedAddCommGroup Z] [InnerProductSpace ℝ Z] [FiniteDimensional ℝ Z]
+    [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N]
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    (B : Z →L[ℝ] N) (hB : Function.Surjective B)
 
 /-- The Grassmann section on the completion slots represents precisely the
 actual compression kernel on the right-block domain of the spray. -/
