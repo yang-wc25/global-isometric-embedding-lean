@@ -315,9 +315,9 @@ theorem elect_material_four_frame_fiber {F : Type*} [Countable F]
       numeric sw K O η installed (piv i.2.2) pick
   have fibers := ae_direction_outside_union S covers
   let e := materialRawDecode (n := n)
-  let near : Set Parameter := V ∩ e ⁻¹' Metric.ball (0:Raw) a
-  have hnear : IsOpen near := openV.inter (Metric.isOpen_ball.preimage e.continuous)
-  have h₀ : (0:Parameter)∈near := ⟨origin,by simpa only [mem_preimage,map_zero,Metric.mem_ball,dist_self] using ha⟩
+  let nearSet : Set Parameter := V ∩ e ⁻¹' Metric.ball (0:Raw) a
+  have hnear : IsOpen nearSet := openV.inter (Metric.isOpen_ball.preimage e.continuous)
+  have h₀ : (0:Parameter)∈nearSet := ⟨origin,by simpa only [mem_preimage,map_zero,Metric.mem_ball,dist_self] using ha⟩
   obtain ⟨q,hq,hext,hfiber⟩ := ((frequently_ae_mem_iff.mpr ((hnear.measure_pos volume ⟨0,h₀⟩).ne')).and_eventually
     (regular.and fibers)).exists
   refine ⟨q,a,ha,hq.1,hext,hq.2,physical _ hq.2,centers,U,μ,L,charts,chartSmooth,?_,?_⟩
