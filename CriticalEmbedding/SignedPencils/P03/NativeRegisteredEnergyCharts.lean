@@ -1,3 +1,4 @@
+import CriticalEmbedding.SignedPencils.P03.RegisteredHeldFramePivot
 import CriticalEmbedding.SignedPencils.P03.NativeHeldChartCoordinates
 import CriticalEmbedding.SignedPencils.P04.RegisteredOriginalHeldTable
 
