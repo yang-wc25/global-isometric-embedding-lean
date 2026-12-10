@@ -82,7 +82,7 @@ local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
 
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 local notation "ℓ" => sprayLabel n
-local notation "Time" ord:arg y:arg => ((Prod.fst (y : UnitSlow),Subtype.val (sprayPulse lo hi ord (Prod.snd y))) : M×ℝ)
+local notation "Time" ord:arg y:arg => ((Prod.fst (y : UnitSlow),Subtype.val (sprayPulse lo hi ord (Prod.snd (y : UnitSlow)))) : M×ℝ)
 local notation "Coeffs" B:arg ord:arg => (fun (i : Label) (y : UnitSlow) => energyColumnOperator (B (Time ord y) (ℓ i)))
 local notation "Rads" radius:arg ord:arg => (fun (i : Label) (y : UnitSlow) => radius (ℓ i) (Time ord y))
 local notation "Ωat" B:arg radius:arg ord:arg => referenceNormalSprayGlobalFamily (I := IM) f (Prod.fst : UnitSlow → M)
@@ -128,9 +128,10 @@ theorem electedFourierTable_wave (q : Raw) (pulse : M → Pulse) (x : M) (s : �
       terminalFourierVector z (fun l => (cols q pulse l x).toLinearMap)
         (physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s x) i := by
   intro T
-  change trigWave _ _ (pairCos (cols q pulse i x)) (pairSin (cols q pulse i x))
-    (fun k => (k : ℝ)*((nativeFourierTable «D» raw z seed id).read (z.oldRows i) x/s))=_
-  rw [packetWave_eq_energyColumn,terminalFourierVector,oldAngle_on_material (fundedTorusAxis n) z raw i s x]
+  refine Eq.trans (packetWave_eq_energyColumn (cols q pulse i x)
+    ((nativeFourierTable «D» raw z seed id).read (z.oldRows i) x / s)) ?_
+  unfold terminalFourierVector
+  rw [oldAngle_on_material (fundedTorusAxis n) z raw i s x]
   exact congrArg (fun r : ℝ => cols q pulse i x
     (accelerationEnergyCoordinates (fourHarmonicColumn (r/s : ℝ))))
       (nativeFourierTable_old_phase «D» raw z seed id i x)

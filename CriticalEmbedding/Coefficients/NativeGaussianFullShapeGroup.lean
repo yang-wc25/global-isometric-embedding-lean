@@ -46,7 +46,7 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
-local notation "Angles" => Torus (n/20)
+local notation "Angles" => (Fin (n/20) → Real.Angle)
 local notation "Freq" => Frequency (n/20)
 local notation "Arr" => FourColumnFamily n Amb
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
@@ -91,7 +91,7 @@ local notation "Sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
 local notation "Detector" => restoredMasterCode z «D».name recv (rowCode code)
 
 attribute [local instance] NewBatch05.realAngleChartedSpace
-private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
+private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Fin p → Real.Angle) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
 local notation "MarkModel" => ModelWithCorners.prod UnitModel 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
@@ -134,8 +134,8 @@ local notation "Moving" radius B => MovingOriginalStressMarks «D» raw z m ρ s
   (lo := lo) (hi := hi) radius B
 local notation "UnitAt" radius B => movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
   (lo := lo) (hi := hi) g radius B
-local notation "S" P p a => (a,Prod.snd ((P).rawRead (p,a)))
-local notation "Cmp" P p a ha imm => (P).cubicCompression b p (S P p a) ((P).within_support (materialRawDecode p,a) ha) imm
+local notation "PacketSite" P p a => (a,Prod.snd ((P).rawRead (p,a)))
+local notation "Cmp" P p a ha imm => (P).cubicCompression b p (PacketSite P p a) ((P).within_support (materialRawDecode p,a) ha) imm
 local notation "Register" P s => Submodule.span ℝ (Set.range ((P).cubicBeta s))
 local notation "Forms" P s => materialCubicHeld ((P).cubicOperator b s)
 private local instance formGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
@@ -147,18 +147,18 @@ local notation "TC" μ => (fun x => originalGaussianTangent b (Prod.fst (Prod.fs
 
 
 section Program
-variable {«D» raw z m ρ sf θ d ds ε δ C code} {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr}
-  {μ : ChartSpace → UnitMark} {P : Patch ord radius B μ} {q : Parameter} {a : ChartSpace} {ha : (q,a)∈P.rawSource}
+variable {«D» raw z m ρ sf θ d ds ε δ C code} {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
+  {μ : ChartSpace → UnitMark} {P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ}
+  {q : Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ} {a : ChartSpace} {ha : (q,a)∈P.rawSource}
   {imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)} {onto : Surjective (Cmp P q a ha imm)}
   {τ : (Cmp P q a ha imm).ker} {plane : Submodule ℝ Cov} {pivot : Fin (finrank ℝ Cov)} {sign : ℝ}
-  {F : RegularSignedGroupFamily (Forms P (S P q a)) (Cmp P q a ha imm) onto τ sign plane (Register P (S P q a))
-    (originalMaterialPivot pivot) (P.cubicBeta (S P q a)) (P.cubicMask (S P q a)) n}
+  {F : RegularSignedGroupFamily (Forms P (PacketSite P q a)) (Cmp P q a ha imm) onto τ sign plane (Register P (PacketSite P q a))
+    (originalMaterialPivot pivot) (P.cubicBeta (PacketSite P q a)) (P.cubicMask (PacketSite P q a)) n}
 local notation "Z" => ((Parameter×ChartSpace) × CubicKernelCoordinates (Cmp P q a ha imm).ker)
 local notation "Groups" => Fin (n/(17*96))
 local notation "Mark" w:arg => sprayMark ord (μ (Prod.snd (Prod.fst w)))
-local notation "At" w:arg => S P (Prod.fst (Prod.fst w)) (Prod.snd (Prod.fst w))
+local notation "At" w:arg => PacketSite P (Prod.fst (Prod.fst w)) (Prod.snd (Prod.fst w))
 local notation "CmpAt" w:arg hx:arg => Cmp P (Prod.fst (Prod.fst w)) (Prod.snd (Prod.fst w)) hx imm
-local notation "Target" L:arg => P.continuedGaussianTarget b q a ha imm Names (NB imm μ) (TC μ) (L).u (L).right (L).left
 
 
 variable {Fibre : Type*} [NormedAddCommGroup Fibre] [InnerProductSpace ℝ Fibre] [FiniteDimensional ℝ Fibre]
@@ -318,7 +318,9 @@ theorem MaterialKernelPatch.RawSignedProgram.installed_rows_at_core_of_jet_dista
     (j : Fibre ≃ₗ[ℝ] SymmetricSquare Model) (metric : Fibre ≃L[ℝ] StrongDual ℝ Fibre)
     (coords : Basis (Fin n) ℝ Model) {c : M} (chart : (μ w.1.2).1.1∈(extChartAt IM c).source)
     (jet : Model →L[ℝ] Fibre →L[ℝ] CriticalEmbedding.E h)
-    (distance : dist (L.terminalGroupTarget w hw group names frame j metric coords chart jet) (Target L w group)≤κ) :
+    (distance : dist (L.terminalGroupTarget w hw group names frame j metric coords chart jet) (P.continuedGaussianTarget b q a ha imm
+      (completeOutputOrder «D».beforePulse (n-1)) (fun x => originalGaussianBasis (f := f) imm (μ x).1.1)
+      (fun x => originalGaussianTangent b (μ x).1.1) L.u L.right L.left w group)≤κ) :
     let p := w.1.1
     let x := w.1.2
     let e := P.varyingStressEquiv b q a ha p x hw imm
@@ -344,7 +346,7 @@ theorem MaterialKernelPatch.RawSignedProgram.installed_rows_at_core_of_jet_dista
   obtain ⟨_,price,normal,_,_,_,onto₁,_,_⟩ := core w within
   have material := (L.physical w hreg).choose_spec.1
   obtain ⟨_,_,positive,rank,right_in,basis,basis_at⟩ := material.2.2 group
-  have square₀ := RegularSignedGroupFamily.square_at_group (W := Forms P (S P q a))
+  have square₀ := RegularSignedGroupFamily.square_at_group (W := Forms P (PacketSite P q a))
     (C := Cmp P q a ha imm) F group
   have square : finrank ℝ C₁.ker=finrank ℝ Cov := e.finrank_eq.symm.trans square₀
   obtain ⟨surj,move,carried,pair⟩ :=
@@ -465,7 +467,9 @@ theorem MaterialKernelPatch.RawSignedProgram.installed_rows_at_core_of_jet_dista
     have sameLeft := funext tensor_eq
     dsimp only [U,A,table]
     rw [sameLeft] <;> rfl
-  have close : dist (physicalCubicTarget U A) (Target L w group)≤κ := by
+  have close : dist (physicalCubicTarget U A) (P.continuedGaussianTarget b q a ha imm
+      (completeOutputOrder «D».beforePulse (n-1)) (fun x => originalGaussianBasis (f := f) imm (μ x).1.1)
+      (fun x => originalGaussianTangent b (μ x).1.1) L.u L.right L.left w group)≤κ := by
     rw [eqTarget]
     exact distance
   have minor := (gaussianSuccessWindow_physical U A v).mp (price (Metric.mem_closedBall.mpr close))
@@ -579,15 +583,15 @@ theorem MaterialKernelPatch.gaussian_metric_weak_read
 
     (j : Fibre≃ₗ[ℝ] SymmetricSquare Model) (metric : Fibre≃L[ℝ] StrongDual ℝ Fibre)
     (positive : ∀ A : Fibre,A≠0 → 0<metric A A) {c : M} (chart : (μ x).1.1∈(extChartAt IM c).source)
-    (u : Cov) (v : rightAt (Forms P (S P p x)) (Cmp P p x hx imm) u) :
+    (u : Cov) (v : rightAt (Forms P (PacketSite P p x)) (Cmp P p x hx imm) u) :
     let hs := P.within_support (materialRawDecode p,x) hx
-    let change := (P.cotangentReindex (S P p x) hs).trans (originalChartCotangentEquiv chart)
+    let change := (P.cotangentReindex (PacketSite P p x) hs).trans (originalChartCotangentEquiv chart)
     let packet := gaussianValuePacket «D» raw z m ρ sf θ d ds ε δ C code (ord:=ord) radius B (μ x) names frame p
     let shape := chartNamedShape j chart packet.toLinearMap
     let e := fun i => metricRowCoefficient metric shape (mixedStressCovector j (change u) (change v.val))
       ((EuclideanSpace.basisFun (Fin h) ℝ) i)
     e=P.gaussianNormalRead p x hx names frame u v.val ∧
-      weakNormalCovector names frame e=P.physicalWeakReading b p (S P p x) hs imm sur u v := by
+      weakNormalCovector names frame e=P.physicalWeakReading b p (PacketSite P p x) hs imm sur u v := by
   intro hs change packet shape e
   have tables := P.gaussian_full_shape_tables b width spray p x hx imm sur gonto names frame j metric positive
     chart u v.val v.property (fun _ => 0) b 0
@@ -597,10 +601,10 @@ theorem MaterialKernelPatch.gaussian_metric_weak_read
       ((EuclideanSpace.basisFun (Fin _) ℝ) i)=_
     rw [tables.2.1]
     simp [chartOutputCovector_apply,EuclideanSpace.basisFun_apply,PiLp.single_apply]
-  obtain ⟨e',⟨rep,correct⟩,_⟩ := P.signed_weak_vector b width p (S P p x) hs imm sur gonto spray names frame u v
+  obtain ⟨e',⟨rep,correct⟩,_⟩ := P.signed_weak_vector b width p (PacketSite P p x) hs imm sur gonto spray names frame u v
   have rep' (Q : Old (μ x).1.1) :
       ∑ i,e' i*(packet Q) i=originalPolarRow (μ x).1.1
-        (P.cotangentReindex (S P p x) hs u) (P.cotangentReindex (S P p x) hs v.val) Q := by
+        (P.cotangentReindex (PacketSite P p x) hs u) (P.cotangentReindex (PacketSite P p x) hs v.val) Q := by
     simpa only [packet,gaussianValuePacket,
       materialMarkColumn_elected «D» raw z m ρ sf θ d ds ε δ C code width radius B spray] using rep Q
   have equal := P.gaussianNormalRead_unique b width spray p x hx imm sur gonto names frame u v.val e' rep'
@@ -658,7 +662,9 @@ theorem MaterialKernelPatch.RawSignedProgram.installed_at_core_of_jet_distance
     (j : Fibre ≃ₗ[ℝ] SymmetricSquare Model) (metric : Fibre ≃L[ℝ] StrongDual ℝ Fibre)
     (coords : Basis (Fin n) ℝ Model) {c : M} (chart : (μ w.1.2).1.1∈(extChartAt IM c).source)
     (jet : Model →L[ℝ] Fibre →L[ℝ] CriticalEmbedding.E h)
-    (distance : dist (L.terminalGroupTarget w hw group names frame j metric coords chart jet) (Target L w group)≤κ) :
+    (distance : dist (L.terminalGroupTarget w hw group names frame j metric coords chart jet) (P.continuedGaussianTarget b q a ha imm
+      (completeOutputOrder «D».beforePulse (n-1)) (fun x => originalGaussianBasis (f := f) imm (μ x).1.1)
+      (fun x => originalGaussianTangent b (μ x).1.1) L.u L.right L.left w group)≤κ) :
     let p := w.1.1
     let x := w.1.2
     let e := P.varyingStressEquiv b q a ha p x hw imm
