@@ -252,8 +252,8 @@ theorem elected_packet_tensor_original (j : Fibre ≃ₗ[ℝ] SymmetricSquare Mo
     let hx := (extChartAt IM c).map_target hy
     let mark : PaidMark n M (materialPulseLower 4) (materialPulseUpper 4) := (x,angles₀ s x,pulse₁ x)
     let G := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε mark
-    let P := fun l => (electedField l x).toLinearMap
-    let R := originalFourierResidual «D» raw z sf ds x P mark.2.1
+    let P : OldLine n → FourEnergy →ₗ[ℝ] Nrm x := fun l => (electedField l x).toLinearMap
+    let R := originalFourierResidual (I := IM) «D» raw z sf ds x P mark.2.1
     let T := chartFourier inv
     let H := materialChartDebit debit inv
     let L := fun v : Model => splitAt (inv v)
@@ -304,8 +304,8 @@ theorem elected_packet_full_model_jet (j : Fibre ≃ₗ[ℝ] SymmetricSquare Mod
       let hx := (extChartAt IM c).map_target hy
       let mark : PaidMark n M (materialPulseLower 4) (materialPulseUpper 4) := (x,angles₀ s x,pulse₁ x)
       let G := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε mark
-      let P := fun l => (electedField l x).toLinearMap
-      let R := originalFourierResidual «D» raw z sf ds x P mark.2.1
+      let P : OldLine n → FourEnergy →ₗ[ℝ] Nrm x := fun l => (electedField l x).toLinearMap
+      let R := originalFourierResidual (I := IM) «D» raw z sf ds x P mark.2.1
       (EuclideanSpace.equiv (Fin q) ℝ).symm.toContinuousLinearMap.comp
         (((completePacketOperator names (basis x) G R).comp (originalChartTensorEquiv j hx).symm.toLinearMap).toContinuousLinearMap)
       else 0
