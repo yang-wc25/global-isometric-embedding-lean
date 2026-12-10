@@ -23,7 +23,7 @@ open NativeStress Bundle Manifold Set Function Module GlobalEmbedding.Paper
 open GlobalEmbedding.Paper.SymmetricSquareNorms CriticalEmbedding.Phase1
 open SignedPencils.P04 Endpoint
 open CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 SignedPencilScratch
-open scoped Classical BigOperators TensorProduct InnerProductSpace
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
@@ -120,7 +120,8 @@ private theorem supported_square_push {U V : Type*} [AddCommGroup U] [Module ℝ
 
 section Readings
 variable {«S» : Type*} [NormedAddCommGroup «S»] [InnerProductSpace ℝ «S»] [FiniteDimensional ℝ «S»]
-variable (j : «S» ≃ₗ[ℝ] SymmetricSquare Model) {c x : M} (hx : x∈(extChartAt IM c).source)
+variable (j : «S» ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n)) {c x : M}
+  (hx : x∈(extChartAt 𝓘(ℝ,CriticalEmbedding.E n) c).source)
 
 local notation "tangent" => (Exists.choose (chart_tangent_equiv hx))
 local notation "tensor" => pencilChartEquiv j hx
