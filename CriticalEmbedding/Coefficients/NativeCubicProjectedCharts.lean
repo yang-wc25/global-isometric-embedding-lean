@@ -272,7 +272,7 @@ theorem MaterialKernelPatch.original_four_projection
     (R : (i : Fin 4) → Basis (Fin 96) ℝ (planes i)) (pick : Fin 2 ↪ Fin 96)
     (p₀ : Parameter×ChartSpace) (h₀ : p₀∈P.rawSource) (a₀ : FourCubicAxes piv planes) :
     let s₀ : Axes P piv planes := ((p₀.2,(P.rawRead p₀).2),a₀)
-    let hb := P.within_support (materialRawDecode p₀.1,p₀.2) h₀
+    let hb := P.within_support (materialRawDecode (n := n) p₀.1,p₀.2) h₀
     let W₀ := Forms b P s₀.1
     let C₀ := P.cubicCompression b p₀.1 s₀.1 hb imm
     let dirs := movingCubicDirection piv planes a₀
@@ -326,7 +326,7 @@ theorem MaterialKernelPatch.original_four_projection
     hfee (fun i => (charts i).1) hm hγ hd
   refine ⟨N,openN,here,joint.mono ?_ (Subset.rfl) (fun _ h => h)⟩
   rintro ⟨q,y⟩ ⟨s,hs,hΩ,second,hfail,eqy⟩
-  let supp := P.within_support (materialRawDecode q,s.1.1) hΩ
+  let supp := P.within_support (materialRawDecode (n := n) q,s.1.1) hΩ
   have regs := P.cubic_active_register b g tail hf hκ geom floor numeric sw K O η installed s.1 supp
   obtain ⟨hr,hmix,hleft,hSchur,allbad⟩ := hfail
   obtain ⟨hM,hGr,hR,hI,⟨L,hL⟩,region,v,hv,hp,hσ,hgen,budget,erase,bad⟩ :=
