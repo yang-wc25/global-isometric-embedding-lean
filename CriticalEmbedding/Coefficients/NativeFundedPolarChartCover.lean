@@ -44,7 +44,7 @@ theorem exists_preferred_unit_bufferedScalarAtlas :
       (fun i => (e i).open_source) cover' (fun _ => Subset.rfl)
   let original : BufferedScalarAtlas indices n M := {
     chart := e
-    smoothChart := fun i => chart_mem_maximalAtlas (I := 𝓘(ℝ,X)) (i : M)
+    smoothChart := fun i => IsManifold.chart_mem_maximalAtlas (I := 𝓘(ℝ,X)) (i : M)
     part := part
     subordinate := subordinate
     cutoff := cutoff
@@ -76,7 +76,7 @@ theorem exists_preferred_unit_bufferedScalarAtlas :
     exact Real.smoothTransition.le_one _
   · intro i
     change (chartAt X (i : M)).toPartialEquiv = extChartAt 𝓘(ℝ,X) (i : M)
-    simp [extChartAt,OpenPartialHomeomorph.extend]
+    exact ((chartAt X (i : M)).toPartialEquiv.trans_refl).symm
 
 /-- Material balls with fixed centers and normal-frame labels. Each
 entire closed ball stays in one original normal patch and in the
