@@ -60,7 +60,26 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 local notation "Nrm" => normalSpace (I := IM) f
 open Installation.FiniteInstallationFamily
-open Endpoint CriticalEmbedding.SignedPencils.P04
+open Endpoint
+
+section PositionReaders
+variable {q N : ℕ} {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+
+private def positionWeakInclusion : W →ₗᵢ[ℝ] WithLp 2 (CriticalEmbedding.E q × W) :=
+  let L := ((WithLp.linearEquiv 2 ℝ (CriticalEmbedding.E q × W)).symm.toLinearMap).comp (LinearMap.inr ℝ (CriticalEmbedding.E q) W)
+  L.isometryOfInner (by
+    intro v w
+    change inner ℝ (WithLp.toLp 2 ((0:CriticalEmbedding.E q),v)) (WithLp.toLp 2 ((0:CriticalEmbedding.E q),w)) = _
+    rw [WithLp.prod_inner_apply]
+    simp)
+
+private def positionWeakReader (L : WithLp 2 (CriticalEmbedding.E q × W) →ₗᵢ[ℝ] CriticalEmbedding.E N) : W →ₗᵢ[ℝ] CriticalEmbedding.E N :=
+  L.comp positionWeakInclusion
+
+private def positionNamedAxis (L : WithLp 2 (CriticalEmbedding.E q × W) →ₗᵢ[ℝ] CriticalEmbedding.E N) (i : Fin q) : CriticalEmbedding.E N :=
+  L (WithLp.toLp 2 ((EuclideanSpace.basisFun (Fin q) ℝ) i,(0:W)))
+
+end PositionReaders
 
 local notation "Pulse" => Icc (0 : ℝ) 1
 local notation "Raw" => (Fin (4*n) → FourEnergy →L[ℝ] Amb)
@@ -113,8 +132,8 @@ def ElectedPositionJetsAt (a : «ι») (J : ℕ) (U : Set Model)
   ∀ (o : Fin «D».beforePulse → ℝ) (up rt held : ℝ) (t : M → Pulse) (L : Split) (w : WindowAt a),
     let T := atTable a t
     let H := atDebit a o up rt held
-    w.main=packet T H (fun y => terminalWeakReader (L ((invAt a) y)))
-      (fun i y => terminalNamedAxis (L ((invAt a) y)) i) →
+    w.main=packet T H (fun y => positionWeakReader (L ((invAt a) y)))
+      (fun i y => positionNamedAxis (L ((invAt a) y)) i) →
     w.Valid J (tsupport (atlas.cutoff a)) U initial → hist.Covers w →
     JetBudget (J+1) nativeScale w.domain w.observations (w.μ⁻¹ • w.Z) price
 
