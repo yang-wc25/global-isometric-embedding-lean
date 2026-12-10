@@ -180,7 +180,7 @@ theorem MaterialKernelPatch.original_material_signed_indices
     (signs : originalMaterialSigns «D» raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (q : Parameter) (s : Point P) (hq : (q,s.1)∈P.rawSource) :
     let W := Forms b P s
-    let hs := P.within_support (materialRawDecode q,s.1) hq
+    let hs := P.within_support (materialRawDecode (n := n) q,s.1) hq
     let C₀ := P.cubicCompression b q s hs imm
     ∀ τ : C₀.ker,τ≠0 → ∀ sign : ℝ,sign=1 ∨ sign= -1 →
       n/9≤signedInertiaIndex (kernelForm W C₀ τ).toQuadraticMap sign := by
@@ -208,14 +208,14 @@ theorem MaterialKernelPatch.original_material_regular_groups
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) {κ : ℝ} (geom : Runtime κ)
     (signs : originalMaterialSigns «D» raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε)
     (q : Parameter) (s : Point P) (hq : (q,s.1)∈P.rawSource) (second : (P.rawRead (q,s.1)).2=s.2)
-    (onto : Surjective (MC radius B (materialRawDecode q) (Kmark s)))
+    (onto : Surjective (MC radius B (materialRawDecode (n := n) q) (Kmark s)))
     (fiber : ∀ (T : Set (Fin 4 → RealChartSpace Dim₄))
       (φ : (Fin 4 → RealChartSpace Dim₄) → Dirs) (z : Fin 4 → RealChartSpace Dim₄),
       IsOpen T → z∈T → ContDiffAt ℝ ∞ φ z → Injective (fderiv ℝ φ z) →
         ∃ w∈T,∀ j : Fin (finrank ℝ Cov),(q,φ w)∉P.ambientFailures b (fun _ => originalMaterialPivot j) univ imm)
     {a : ℕ} (fee : a+(pencilTestDim 96 n+1)≤n) :
     let W := Forms b P s
-    let hs := P.within_support (materialRawDecode q,s.1) hq
+    let hs := P.within_support (materialRawDecode (n := n) q,s.1) hq
     let C₀ := P.cubicCompression b q s hs imm
     (∀ j : Fin (finrank ℝ Cov),differentiableImageCover
       (highRegisteredSchurFailure W C₀ (RegSpace P s) (originalMaterialPivot j) 96) a) →
@@ -226,7 +226,7 @@ theorem MaterialKernelPatch.original_material_regular_groups
   intro W hs C₀ high
   obtain ⟨dimX,dimW,square,symm,_,double,minrank⟩ := P.original_direction_geometry b g (by omega) imm geom q s hq onto
   have hC : Surjective C₀ := (P.normalCoord s imm).surjective.comp (P.formCompression_onto b
-    (materialRawDecode q) s hs onto)
+    (materialRawDecode (n := n) q) s hs onto)
   have cubic (j : Fin (finrank ℝ Cov)) : differentiableImageCover
       (regularCubicFailures W C₀ (RegSpace P s) (originalMaterialPivot j) 96 (P.cubicBeta s) (P.cubicMask s)) Dim₄ := by
     apply ambient_regular_cubic_image_cover W C₀ (RegSpace P s) _ 96 _ _ (square.trans dimX.symm) (by omega)
@@ -255,14 +255,14 @@ theorem MaterialKernelPatch.original_material_signed_groups
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) {κ : ℝ} (geom : Runtime κ)
     (signs : originalMaterialSigns «D» raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε)
     (q : Parameter) (s : Point P) (hq : (q,s.1)∈P.rawSource) (second : (P.rawRead (q,s.1)).2=s.2)
-    (onto : Surjective (MC radius B (materialRawDecode q) (Kmark s)))
+    (onto : Surjective (MC radius B (materialRawDecode (n := n) q) (Kmark s)))
     (fiber : ∀ (T : Set (Fin 4 → RealChartSpace Dim₄))
       (φ : (Fin 4 → RealChartSpace Dim₄) → Dirs) (z : Fin 4 → RealChartSpace Dim₄),
       IsOpen T → z∈T → ContDiffAt ℝ ∞ φ z → Injective (fderiv ℝ φ z) →
         ∃ w∈T,∀ j : Fin (finrank ℝ Cov),(q,φ w)∉P.ambientFailures b (fun _ => originalMaterialPivot j) univ imm)
     {a : ℕ} (fee : a+(pencilTestDim 96 n+1)≤n) :
     let W := Forms b P s
-    let hs := P.within_support (materialRawDecode q,s.1) hq
+    let hs := P.within_support (materialRawDecode (n := n) q,s.1) hq
     let C₀ := P.cubicCompression b q s hs imm
     (∀ j : Fin (finrank ℝ Cov),differentiableImageCover
       (highRegisteredSchurFailure W C₀ (RegSpace P s) (originalMaterialPivot j) 96) a) →
