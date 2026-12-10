@@ -453,7 +453,9 @@ theorem funded_event_phase_regular (p : MainPacket Reg Lab n d N) (U : Set (Eu n
   have atom (i : MainPacket.Atom Lab) : ContDiffOn ℝ ∞ (fun y => p.slow y (p.atomRow i)) U := by
     apply ((phase i.1).const_smul (TerminalFourierData.harmonicOrder i.2 : ℝ)).congr
     intro y _
-    simp [MainPacket.atomRow, MainPacket.phase, zsmul_eq_mul]
+    unfold MainPacket.atomRow
+    rw [map_zsmul]
+    simp only [Pi.smul_apply, MainPacket.phase, zsmul_eq_mul, smul_eq_mul]
   rintro (⟨⟨i,j⟩,ch⟩ | ⟨i,tag⟩)
   · have sub : ContDiffOn ℝ ∞ (fun y => p.slow y (p.atomRow i - p.atomRow j)) U := by
       apply ((atom i).sub (atom j)).congr
@@ -512,7 +514,7 @@ theorem funded_scalar_remainder_smooth
     e.target (df left hl) (df right hr) (df angle hw) (df shift hs) (df step ht)
   apply (((reg part hp).mul (reg amp ha)).smul remainder).congr
   intro z hz
-  simp only [der,inv,Function.comp_apply,terminal_scalar_first_chart left hl e he hz,
+  simp only [Pi.smul_apply,der,inv,Function.comp_apply,terminal_scalar_first_chart left hl e he hz,
     terminal_scalar_first_chart right hr e he hz,terminal_scalar_first_chart angle hw e he hz,
     terminal_scalar_first_chart shift hs e he hz,terminal_scalar_first_chart step ht e he hz]
 
