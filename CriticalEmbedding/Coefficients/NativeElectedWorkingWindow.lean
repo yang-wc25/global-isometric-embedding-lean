@@ -43,6 +43,30 @@ private local instance compactAngle : CompactSpace Real.Angle := by
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
+section RegisteredRows
+open Installation.TerminalMetricBudget.InstalledPacket
+local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
+
+/-- Project the three fields before specializing to the realized graph.
+Changing the tangent lift preserves each of the main and receiver rows. -/
+theorem registeredWindow_rows
+    {n m N : ℕ} {Reg Ord Res Mode Site Copy : Type*} [Fintype Reg] [Fintype Copy]
+    {W : Eu n → Type*} [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)]
+    [∀ x, CompleteSpace (W x)]
+    (T : TerminalFourierData Reg Res Mode (Eu n) W)
+    (H : SlowDebit.FourPartData Ord Res (Fin (m+1)) Mode Site (Eu n))
+    (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N)
+    (phase size : Fin (m+1) → Eu n → ℝ) (F : Eu n → Eu N)
+    (base : Window Reg (Label H) (Fin m) Copy n N N) :
+    let w := jetWithNativeTangentLift (receiptCarriedWindow T H L id id phase size F base)
+    let axes := fun i x => fundedTerminalNamedAxis (L x) i
+    w.main = packet T H (fun x => fundedTerminalWeakReader (L x)) axes ∧
+    w.receiverSize = receivingScale H axes size ∧
+    w.receiverFirst = receivingFirst H (fun i => fderiv ℝ (phase i)) := by
+  exact ⟨rfl,rfl,rfl⟩
+
+end RegisteredRows
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
@@ -207,6 +231,7 @@ local notation "fixedReceipt" J:arg U:arg init:arg hist:arg k₀:arg kc:arg =>
     (weight := weight) (weak := weak) (fields := fields) (B := B) (spray := spray) (q := workingRawDecode (n := n) q)
     (atlas := atlas) a J U init hist k₀ kc strength
 
+set_option maxRecDepth 4096 in
 /-- This is the literal last registered window with its own native
 lift, all funded copies and the same ratios as the prefix. The old map
 is a proved smooth immersion, and the cash and metric equalities hold
@@ -250,8 +275,11 @@ theorem original_working_window_readings
     H₁ table rawSmooth lastLift paidPhase paidStrength ψ pre oldChart window fund paint
     (atlas.smoothChart a) U openU target orig.1 orig.2 slow phases terminalWidth αt strength widthEq ampEq holdEq
     good.openDomain good.material
-  have purchase := pricing ratios rp rt strength time A lastLift paidPhase paidStrength w rfl rfl rfl
-    holdEq ampEq good covered
+  have rows := registeredWindow_rows (n:=n) (m:=bCount) (N:=criticalDim n)
+    (terminalFourierChartData table pull) Hchart (fun y => lastLift (pull y))
+    (fun i => paidPhase i ∘ pull) (fun i => paidStrength i ∘ pull) (pre ∘ pull) registered
+  have purchase := pricing ratios rp rt strength time A lastLift paidPhase paidStrength w
+    rows.1 rows.2.1 rows.2.2 holdEq ampEq good covered
   exact ⟨orig.1,orig.2,position.1,position.2.1,position.2.2,purchase.1,purchase.2⟩
 
 #print axioms original_prefix_smooth_immersions
