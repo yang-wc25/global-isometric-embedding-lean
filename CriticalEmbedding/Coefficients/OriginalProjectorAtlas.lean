@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.ActualLowRankCovers
+import CriticalEmbedding.Coefficients.OriginalProjectiveMarks
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Topology.Instances.AddCircle.Defs
 
