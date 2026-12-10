@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeRespondingGraphNormal
 import CriticalEmbedding.Coefficients.NativeElectedInnerDebit
+import CriticalEmbedding.Coefficients.Continuation.PreselectedSiteCutoffs
 
 /-! One raw material parameter, the original finite menus and a single
 integer and rotation feed the H2 response. The inner switches are
@@ -98,7 +99,6 @@ local notation "PhysicalSlow" => (M × Icc lowerₚ upperₚ)
 local notation "accel" B:arg q:arg y:arg i:arg => materialSpray (f := f) radius₁ B (materialRawDecode (n := n) q) y i
 
 
-open Endpoint
 local notation "Site" => RetainedSite n («D».beforePulse+1)
 local notation "Time" => Icc (0:ℝ) 1
 local notation "Q" => ((n-2)*(n-1)/2)
@@ -251,7 +251,16 @@ theorem named_responding_fiber (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) 
   obtain ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,tubes,rows,K,O,d,ds,η,sites,copies,code,memCode,detect,choose⟩ := full
   unfold NamedRespondingFiber
   intro raw base
-  obtain ⟨χ,reg,inside,nerve⟩ := exists_inner_strength_selectors «D» raw base ρ sf θ sw K O d ds η sites
+  obtain ⟨menu,_,menuReg,pickSites⟩ := existsPreselectedIncidenceSiteCutoffs
+    («D» := RetainedSite n («D».beforePulse+1)) (M := M) IM
+  obtain ⟨V,χ,hm,openV,_,plate,nerve⟩ := pickSites (fun j => tsupport (d j))
+    (fun j => interior {x | ds j x = 1})
+    (fun j => ⟨(isClosed_tsupport _).isCompact,isOpen_interior,sites.layout.selector_plateau j⟩)
+  have reg (j : Site) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ j) ∧ range (χ j) ⊆ Icc 0 1 :=
+    ⟨(menuReg χ hm j).1,(menuReg χ hm j).2.1⟩
+  have inside (j : Site) : tsupport (d j) ⊆ interior {x | χ j x = 1} ∧
+      tsupport (χ j) ⊆ interior {x | ds j x = 1} :=
+    ⟨(plate j).1,(plate j).2.1.trans (subset_closure.trans (openV j).2.2.1)⟩
   refine ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,tubes,rows,K,O,d,ds,η,sites,copies,χ,reg,inside,nerve,
     code,memCode,detect,?_⟩
   intro δ hδ J opened mem
