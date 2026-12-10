@@ -19,21 +19,17 @@ open Installation Installation.PolarGap Installation.FiniteInstallationFamily
 
 variable {n p m k q J : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
-local notation "X" => CriticalEmbedding.E n
-local notation "Y" => CriticalEmbedding.E p
-local notation "IM" => 𝓘(ℝ,X)
-local notation "IY" => 𝓘(ℝ,Y)
 
-variable (data : Recipe M m k) (bank : InitialColumns M p m k) (F : M→Y)
-  (e : OpenPartialHomeomorph M X)
-set_option Elab.async false in
+variable (data : Recipe M m k) (bank : InitialColumns M p m k) (F : M→(CriticalEmbedding.E p))
+  (e : OpenPartialHomeomorph M (CriticalEmbedding.E n))
+
 /-- Cancel a nonzero weight only in the active summand. The ordinary
 inner products and the true original unit conditions then give exactly
 the bounds and the full normality of the current pulse acceleration. -/
 theorem paid_pulse_seed_geometry (valid : bank.Valid (n:=n) data F)
-    {Ω : ℕ → Set X} {base : FiniteInstallationFamily.Scale} {width : Fin m→FiniteInstallationFamily.Scale} {slope B a err C : ℝ}
-    (old : FiniteInstallationFamily.OrdinaryPrefixBound J m (data.inChart e) (bank.inChart e) (fun (i : Fin k) x => (data.inChart e).weight i x • (bank.inChart e).weak i x) (F ∘ (e.symm : X → M)) Ω base width slope B a err C) :
-    let st := FiniteInstallationFamily.ordinaryPrefix (n:=n) (data.inChart e) (bank.inChart e) (F ∘ (e.symm : X → M)) width (fun i => slope*(width i:ℝ)) m
+    {Ω : ℕ → Set (CriticalEmbedding.E n)} {base : FiniteInstallationFamily.Scale} {width : Fin m→FiniteInstallationFamily.Scale} {slope B a err C : ℝ}
+    (old : FiniteInstallationFamily.OrdinaryPrefixBound J m (data.inChart e) (bank.inChart e) (fun (i : Fin k) x => (data.inChart e).weight i x • (bank.inChart e).weak i x) (F ∘ (e.symm : (CriticalEmbedding.E n) → M)) Ω base width slope B a err C) :
+    let st := FiniteInstallationFamily.ordinaryPrefix (n:=n) (data.inChart e) (bank.inChart e) (F ∘ (e.symm : (CriticalEmbedding.E n) → M)) width (fun i => slope*(width i:ℝ)) m
     let spare := st.read (bank.inChart e).spare
     let weak := fun j : Fin k => st.read ((bank.inChart e).weak j)
     ∀ x∈Ω m, (inner ℝ (spare x) (spare x)=1 ∧ (∀ i,|(data.inChart e).weight i x|≤1) ∧
