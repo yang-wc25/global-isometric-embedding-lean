@@ -191,6 +191,38 @@ theorem original_metric_graph_response (g₀ g : Draft.Metric n M) (h₇ : 7≤n
       mul_le_mul_of_nonneg_left (by linarith only [lower]) (mul_nonneg hK (sq_nonneg A))
     _ = _ := by ring
 
+/-- Choose the separating height before the horizontal bundle. Every purchase
+on that bundle gives a response for the same original metric and margins. -/
+theorem reserved_height_graph_response (h₇ : 7≤n) (g : Draft.Metric n M) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let dist := fun x y : M => (riemannianEDist IM x y).toReal
+    ∃ b₀ : M → CriticalEmbedding.E (2*n+1),
+      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) ∞ b₀ ∧ IsEmbedding b₀ ∧
+      let height := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1 ∘ b₀
+      ∃ s : ℝ,0<s ∧ ∃ g₀ : Draft.Metric n M,∃ cb db : ℝ,
+        (∀ x v w,g₀.inner x v w=g.inner x v w-s^2*inducedMetric (I := IM) height x v w) ∧
+        (∀ x v,(1/2:ℝ)*g.inner x v v≤g₀.inner x v v) ∧
+        Draft.heightMargins (fun x => s • height x) dist cb db ∧
+        ∀ f P : M → Amb, HandlesHorizontalDebits g₀ f P →
+          OriginalMetricGraphResponse g₀ g h₇ height s dist cb db f P := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+  let dist := fun x y : M => (riemannianEDist IM x y).toReal
+  obtain ⟨b₀,smooth,embed,injd⟩ := heightExists_of_compact (n := n) (M := M)
+  let J := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1
+  let height := J ∘ b₀
+  have sm : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height := J.toContinuousLinearMap.contMDiff.comp smooth
+  have hinj : Injective height := J.injective.comp embed.injective
+  obtain ⟨s,hs,g₀,reserve,half⟩ := exists_reserved_height_metric g height sm
+  obtain ⟨cb,db,hm⟩ := exists_scaled_vertical_heightMargins h₇ g b₀
+    (smooth.of_le (by simp)) embed.injective injd hs
+  have margin : Draft.heightMargins (fun x => s • height x) dist cb db := by
+    simpa only [map_smul, height, Function.comp_apply, J, dist] using hm
+  refine ⟨b₀,smooth,embed,s,hs,g₀,cb,db,reserve,half,margin,?_⟩
+  intro f P buy
+  exact original_metric_graph_response g₀ g h₇ height s sm hs hinj
+    reserve half dist cb db margin f P buy
+
+#print axioms reserved_height_graph_response
 #print axioms respondingGraphSplit_read
 #print axioms responding_graphs_for_debits
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
