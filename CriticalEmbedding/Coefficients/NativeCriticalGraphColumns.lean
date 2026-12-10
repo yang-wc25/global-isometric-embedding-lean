@@ -22,25 +22,25 @@ local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Amb" => ReferenceAmbient n
 local notation "Q" => ((n-2)*(n-1)/2)
 
-variable (D : NativeInventory IM M n pos)
-local notation "Paid" => CriticalEmbedding.E (D.beforePulse+1)
-local notation "Graph" => CriticalEmbedding.E ((2*n-1)+(D.beforePulse+1))
+variable («D» : NativeInventory IM M n pos)
+local notation "Paid" => CriticalEmbedding.E («D».beforePulse+1)
+local notation "Graph" => CriticalEmbedding.E ((2*n-1)+(«D».beforePulse+1))
 
 theorem inventoryHeight_smooth {height : M → CriticalEmbedding.E Q}
-    (h : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height) : ContMDiff IM 𝓘(ℝ,Paid) ∞ (inventoryHeight D height) :=
-  (blockIndexIsometry (inventory_height_count D).symm).toContinuousLinearEquiv.contDiff.contMDiff.comp h
+    (h : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height) : ContMDiff IM 𝓘(ℝ,Paid) ∞ (inventoryHeight «D» height) :=
+  (blockIndexIsometry (inventory_height_count «D»).symm).toContinuousLinearEquiv.contDiff.contMDiff.comp h
 
 theorem inventory_graph_tensor (h₇ : 7≤n) (f : M → Amb) (height : M → CriticalEmbedding.E Q)
     (s : ℝ) (hf : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height)
     (x : M) (v w : TangentSpace IM x) :
-    inducedMetric (I := IM) (referenceGraph f (inventoryHeight D height) s) x v w =
+    inducedMetric (I := IM) (referenceGraph f (inventoryHeight «D» height) s) x v w =
       inducedMetric (I := IM) (criticalGraphCoordinates n h₇ ∘ referenceGraph f height s) x v w := by
-  let P := referenceGraph f (inventoryHeight D height) s
-  let A := (inventoryGraphCoordinates D h₇).toLinearIsometry
+  let P := referenceGraph f (inventoryHeight «D» height) s
+  let A := (inventoryGraphCoordinates «D» h₇).toLinearIsometry
   have smooth : ContMDiff IM 𝓘(ℝ,Graph) ∞ P :=
-    contMDiff_referenceGraph hf (inventoryHeight_smooth D hh) s
+    contMDiff_referenceGraph hf (inventoryHeight_smooth «D» hh) s
   have same : A ∘ P=criticalGraphCoordinates n h₇ ∘ referenceGraph f height s :=
-    funext (inventoryGraphCoordinates_graph D h₇ f height s)
+    funext (inventoryGraphCoordinates_graph «D» h₇ f height s)
   rw [←same]
   exact (inducedMetric_linear_isometry A (smooth.mdifferentiableAt (by simp)) v w).symm
 
@@ -48,15 +48,15 @@ theorem inventory_graph_height_margin (h₇ : 7≤n) (f : M → Amb) (height : M
     (s : ℝ) {d : M → M → ℝ} {cb db : ℝ}
     (hm : Draft.heightMargins (criticalHeightReadout n h₇ ∘
       (criticalGraphCoordinates n h₇ ∘ referenceGraph f height s)) d cb db) :
-    let P := referenceGraph f (inventoryHeight D height) s
-    Draft.heightMargins (graphHeight (2*n-1) (D.beforePulse+1) ∘ P) d cb db ∧
+    let P := referenceGraph f (inventoryHeight «D» height) s
+    Draft.heightMargins (graphHeight (2*n-1) («D».beforePulse+1) ∘ P) d cb db ∧
       Draft.heightMargins P d cb db := by
   intro P
-  let A := blockIndexIsometry (inventory_height_count D).symm
+  let A := blockIndexIsometry (inventory_height_count «D»).symm
   have old : Draft.heightMargins (fun x => s • height x) d cb db := by
     simpa only [comp_def,criticalHeightReadout_graph] using hm
   have moved := heightMargins_scaled_isometry old (show (0:ℝ)<1 by norm_num) A.toLinearIsometry
-  have projected : Draft.heightMargins (graphHeight (2*n-1) (D.beforePulse+1) ∘ P) d cb db := by
+  have projected : Draft.heightMargins (graphHeight (2*n-1) («D».beforePulse+1) ∘ P) d cb db := by
     simpa only [P,comp_def,graphHeight_referenceGraph,inventoryHeight,A,map_smul,one_smul,one_mul] using moved
   exact ⟨projected,heightMargins_of_linear_projection (graphHeight _ _) (graphHeight_norm_le _ _) projected⟩
 
@@ -81,7 +81,7 @@ private theorem actual_normal_dimension {a : ℕ} (P : M → CriticalEmbedding.E
 variable (f : M → Amb) (height : M → CriticalEmbedding.E Q) (s : ℝ)
   (hf : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height)
   (inj : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
-local notation "height₀" => inventoryHeight D height
+local notation "height₀" => inventoryHeight «D» height
 local notation "P₀" => referenceGraph f height₀ s
 local notation "sourceNormal" x => normalSpace (I := IM) f x
 local notation "targetNormal" x => normalSpace (I := IM) P₀ x
@@ -95,27 +95,27 @@ def inventoryNormalSplit (x : M) :
   let S := graphSplitReader (slope x) (polar x)
   have mem (v : WithLp 2 (Paid × sourceNormal x)) : S v∈targetNormal x := by
     have space : (targetNormal x) = (Reference.graphTangentPlane (slope x))ᗮ :=
-      actualGraphNormal_eq (n := n) (d := 2*n-1) (m := D.beforePulse)
-        f height₀ s hf (inventoryHeight_smooth D hh) inj x
+      actualGraphNormal_eq (n := n) (d := 2*n-1) (m := «D».beforePulse)
+        f height₀ s hf (inventoryHeight_smooth «D» hh) inj x
     exact (congrArg (fun U : Submodule ℝ Graph => S v ∈ U) space).mpr
       (graphSplitReader_mem (slope x) (polar x) v)
   let A : WithLp 2 (Paid × sourceNormal x) →ₗᵢ[ℝ] targetNormal x :=
     (S.toLinearMap.codRestrict _ mem).isometryOfInner (fun v w => S.inner_map_map v w)
   have graphInj := injective_mfderiv_referenceGraph (hf.mdifferentiableAt (by simp))
-    ((inventoryHeight_smooth D hh).mdifferentiableAt (by simp)) (inj x) s
+    ((inventoryHeight_smooth «D» hh).mdifferentiableAt (by simp)) (inj x) s
   have source := actual_normal_dimension f x (inj x)
   have target := actual_normal_dimension P₀ x graphInj
   have dim : Module.finrank ℝ (WithLp 2 (Paid × sourceNormal x))=
       Module.finrank ℝ (targetNormal x) := by
     rw [(WithLp.linearEquiv 2 ℝ (Paid × sourceNormal x)).finrank_eq,Module.finrank_prod,
-      (show Module.finrank ℝ Paid=D.beforePulse+1 from finrank_euclideanSpace_fin)]
+      (show Module.finrank ℝ Paid=«D».beforePulse+1 from finrank_euclideanSpace_fin)]
     omega
   exact LinearIsometryEquiv.ofSurjective A
     ((LinearMap.injective_iff_surjective_of_finrank_eq_finrank dim (f := A.toLinearMap)).mp A.injective)
 
 theorem inventoryNormalSplit_read (x : M) (v : Paid) (w : sourceNormal x) :
-    ((inventoryNormalSplit D f height s hf hh inj x (WithLp.toLp 2 (v,w)) : targetNormal x) : Graph) =
-      graphVerticalReader (slope x) v + graphHorizontalReader (D.beforePulse+1) (polar x) w := rfl
+    ((inventoryNormalSplit «D» f height s hf hh inj x (WithLp.toLp 2 (v,w)) : targetNormal x) : Graph) =
+      graphVerticalReader (slope x) v + graphHorizontalReader («D».beforePulse+1) (polar x) w := rfl
 
 private theorem normal_at_iff {a : ℕ} (P : M → CriticalEmbedding.E a) (x : M) (w : CriticalEmbedding.E a) :
     w∈normalSpace (I := IM) P x ↔ ∀ v : TangentSpace IM x,inner ℝ (mvfderiv IM P x v) w=0 := by
@@ -154,18 +154,18 @@ Both blocks of this isometry are the physical columns of the graph. -/
 def criticalNormalSplit (h₇ : 7≤n) (x : M) :
     WithLp 2 (Paid × sourceNormal x) ≃ₗᵢ[ℝ]
       normalSpace (I := IM) (criticalGraphCoordinates n h₇ ∘ referenceGraph f height s) x := by
-  let A := inventoryGraphCoordinates D h₇
+  let A := inventoryGraphCoordinates «D» h₇
   have same : A ∘ P₀=criticalGraphCoordinates n h₇ ∘ referenceGraph f height s :=
-    funext (inventoryGraphCoordinates_graph D h₇ f height s)
-  have sm := contMDiff_referenceGraph hf (inventoryHeight_smooth D hh) s
-  exact same ▸ (inventoryNormalSplit D f height s hf hh inj x).trans
+    funext (inventoryGraphCoordinates_graph «D» h₇ f height s)
+  have sm := contMDiff_referenceGraph hf (inventoryHeight_smooth «D» hh) s
+  exact same ▸ (inventoryNormalSplit «D» f height s hf hh inj x).trans
     (change_normal_coordinates A P₀ x (sm.mdifferentiableAt (by simp)))
 
 theorem criticalNormalSplit_read (h₇ : 7≤n) (x : M) (v : Paid) (w : sourceNormal x) :
-    ((criticalNormalSplit D f height s hf hh inj h₇ x (WithLp.toLp 2 (v,w)) :
+    ((criticalNormalSplit «D» f height s hf hh inj h₇ x (WithLp.toLp 2 (v,w)) :
       normalSpace (I := IM) (criticalGraphCoordinates n h₇ ∘ referenceGraph f height s) x) :
-      CriticalEmbedding.E (criticalDim n)) = inventoryGraphCoordinates D h₇
-        (graphVerticalReader (slope x) v+graphHorizontalReader (D.beforePulse+1) (polar x) w) := by
+      CriticalEmbedding.E (criticalDim n)) = inventoryGraphCoordinates «D» h₇
+        (graphVerticalReader (slope x) v+graphHorizontalReader («D».beforePulse+1) (polar x) w) := by
   have cast_read {F F' : M → CriticalEmbedding.E (criticalDim n)} (eq : F=F')
       (L : WithLp 2 (Paid × sourceNormal x) ≃ₗᵢ[ℝ] normalSpace (I := IM) F x)
       (u : WithLp 2 (Paid × sourceNormal x)) :
@@ -181,22 +181,22 @@ theorem criticalNormalSplit_read (h₇ : 7≤n) (x : M) (v : Paid) (w : sourceNo
 banks and selector. Every measured axis and the spare are the vertical
 part of the full normal equivalence, and its four weak inputs are the
 horizontal part on their exact supports. -/
-theorem inventory_pulse_columns {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ)
+theorem inventory_pulse_columns {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ)
     (z : NativeInteger n pos Nmin) (m : DenseRewrittenFunding.MasterChoices n)
     (ρ : Incidence.FundedGraph.OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-    (ds σ : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε strength : ℝ)
+    (ds σ : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε strength : ℝ)
     (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb) (fields : ReferencePulseFields (f := f) weight weak) :
-    let data := innerPulseRecipe D raw z m ρ θ ds σ ε strength weight
+    let data := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
     let member : ∀ i x,data.weight i x≠0 → weak i x∈sourceNormal x := fun i x _ => fields.2.2.2.1 i x
     let cols := actualGraphColumns data f f height₀ s inj (same_horizontal_door f) weak member
     cols.Valid (n := n) data P₀ ∧
       (∀ i x, Fin.lastCases cols.spare cols.measured i x =
-        ((inventoryNormalSplit D f height s hf hh inj x
-          (WithLp.toLp 2 ((EuclideanSpace.basisFun (Fin (D.beforePulse+1)) ℝ) i,0)) : targetNormal x) : Graph)) ∧
-      ∀ j x,cols.weak j x=((inventoryNormalSplit D f height s hf hh inj x
+        ((inventoryNormalSplit «D» f height s hf hh inj x
+          (WithLp.toLp 2 ((EuclideanSpace.basisFun (Fin («D».beforePulse+1)) ℝ) i,0)) : targetNormal x) : Graph)) ∧
+      ∀ j x,cols.weak j x=((inventoryNormalSplit «D» f height s hf hh inj x
         (WithLp.toLp 2 (0,activeWeak data f weak member j x)) : targetNormal x) : Graph) := by
   intro data member cols
-  refine ⟨actualGraphColumns_valid data f f height₀ s hf (inventoryHeight_smooth D hh) inj
+  refine ⟨actualGraphColumns_valid data f f height₀ s hf (inventoryHeight_smooth «D» hh) inj
     (same_horizontal_door f) weak member (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1,?_,?_⟩
   · intro i x
     rw [inventoryNormalSplit_read,map_zero,add_zero,graphVerticalReader_basis]
@@ -209,30 +209,30 @@ theorem inventory_pulse_columns {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M →
 keeps its finite incidence pattern when it supplies the strength of the
 ordinary rows. The pulse and vertical coordinates remain in the full
 normal equivalence of the given graph. -/
-theorem exists_inventory_inner_program (raw : D.Inputs → M → ℝ)
+theorem exists_inventory_inner_program (raw : «D».Inputs → M → ℝ)
     (base : AllCoordinates n pos (RemainingRegister n) (MasterRegister n))
     (ρ sf : OldLine n → M → ℝ) (θ sw : Fin 2 → M → ℝ)
-    (K O : RetainedSite n (D.beforePulse+1) → Set M) (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ)
-    (η : ℝ) (sites : InstalledRewrittenSites (I := IM) pos D.name raw base ρ sf θ sw K O d ds η)
+    (K O : RetainedSite n («D».beforePulse+1) → Set M) (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ)
+    (η : ℝ) (sites : InstalledRewrittenSites (I := IM) pos «D».name raw base ρ sf θ sw K O d ds η)
     (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb) (fields : ReferencePulseFields (f := f) weight weak) :
-    ∃ σ : RetainedSite n (D.beforePulse+1) → M → ℝ,
+    ∃ σ : RetainedSite n («D».beforePulse+1) → M → ℝ,
       (∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (σ j) ∧ range (σ j)⊆Icc 0 1) ∧
       (∀ j,tsupport (d j)⊆interior {x | σ j x=1} ∧ tsupport (σ j)⊆interior {x | ds j x=1}) ∧
-      (∀ J : Finset (RetainedSite n (D.beforePulse+1)),
+      (∀ J : Finset (RetainedSite n («D».beforePulse+1)),
         (⋂ j∈J,tsupport (σ j))=∅ ↔ (⋂ j∈J,tsupport (d j))=∅) ∧
       ∀ (Nmin : Fin 2 → ℕ) (z : NativeInteger n pos Nmin) (m : MasterChoices n) (ε strength : ℝ),
-        let data := innerPulseRecipe D raw z m ρ θ ds σ ε strength weight
+        let data := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
         let member : ∀ i x,data.weight i x≠0 → weak i x∈sourceNormal x := fun i x _ => fields.2.2.2.1 i x
         let cols := actualGraphColumns data f f height₀ s inj (same_horizontal_door f) weak member
         cols.Valid (n := n) data P₀ ∧
         (∀ i x,Fin.lastCases cols.spare cols.measured i x=
-          ((inventoryNormalSplit D f height s hf hh inj x
-            (WithLp.toLp 2 ((EuclideanSpace.basisFun (Fin (D.beforePulse+1)) ℝ) i,0)) : targetNormal x) : Graph)) ∧
-        ∀ j x,cols.weak j x=((inventoryNormalSplit D f height s hf hh inj x
+          ((inventoryNormalSplit «D» f height s hf hh inj x
+            (WithLp.toLp 2 ((EuclideanSpace.basisFun (Fin («D».beforePulse+1)) ℝ) i,0)) : targetNormal x) : Graph)) ∧
+        ∀ j x,cols.weak j x=((inventoryNormalSplit «D» f height s hf hh inj x
           (WithLp.toLp 2 (0,activeWeak data f weak member j x)) : targetNormal x) : Graph) := by
-  obtain ⟨σ,smooth,inside,inc⟩ := exists_inner_strength_selectors D raw base ρ sf θ sw K O d ds η sites
+  obtain ⟨σ,smooth,inside,inc⟩ := exists_inner_strength_selectors «D» raw base ρ sf θ sw K O d ds η sites
   exact ⟨σ,smooth,inside,inc,fun _ z m ε strength =>
-    inventory_pulse_columns D f height s hf hh inj raw z m ρ θ ds σ ε strength weight weak fields⟩
+    inventory_pulse_columns «D» f height s hf hh inj raw z m ρ θ ds σ ε strength weight weak fields⟩
 
 #print axioms inventory_graph_tensor
 #print axioms inventoryNormalSplit
