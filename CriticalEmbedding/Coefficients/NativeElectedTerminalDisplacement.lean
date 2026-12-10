@@ -118,9 +118,12 @@ theorem elected_packet_fixed_phases (a : «ι») (t : M → Pulse)
       p.eventPhase=materialEventPhase (atTable a zeroTime) (base a) := by
   intro T H p
   let A := Debit o up rt held
-  exact terminal_packet_chart_phases_eq_seed anchor reference (invAt a)
+  have fixed := terminal_packet_chart_phases_eq_seed anchor reference (invAt a)
     (Table t).cosAccel (Table t).sinAccel A.ordinaryWeight A.pulseAmplitude A.pulseEnergy
     o up rt (fun x => fundedTerminalWeakReader (L x)) (fun i x => fundedTerminalNamedAxis (L x) i)
+  constructor
+  · exact fixed.1
+  · exact fixed.2
 
 /-- The same local charge applies to an arbitrary late material chart
 window. Its right hand sides use the original physical width and
