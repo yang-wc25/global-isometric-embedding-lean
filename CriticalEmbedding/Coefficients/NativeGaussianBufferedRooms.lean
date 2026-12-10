@@ -77,7 +77,7 @@ open scoped Manifold
 local notation "Pulse" => Icc (0:ℝ) 1
 local notation "UnitSlow" => M × Pulse
 local notation "UnitMark" => UnitSlow × Angles
-local notation "UnitModel" => IM.prod (𝓡∂ 1)
+local notation "UnitModel" => ModelWithCorners.prod IM (𝓡∂ 1)
 local notation "HeldIndex" => Fin ((n-2)*(n-1)/2)
 local notation "Label" => Fin (4*n)
 local notation "axis" => fundedTorusAxis n
@@ -89,8 +89,8 @@ attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-local notation "MarkModel" => UnitModel.prod 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
-local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
+local notation "MarkModel" => ModelWithCorners.prod UnitModel 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
+local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
 local notation "Held" => sprayHeld «D» raw z m ρ θ d ds ε δ C code
 local notation "Row" => sprayRow «D» raw z sf ds
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
@@ -102,9 +102,9 @@ local notation "HomTo" T:arg => (fun x : M => Old x →L[ℝ] (Bundle.Trivial M 
 
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
 local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
-local notation "Primitives" => (Fin ((n+1).choose 2) → ℝ)
+local notation "Primitives" => (Fin (Nat.choose (n+1) 2) → ℝ)
 local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Pressed" ord v => (Hold (sprayMark ord v)).ker
+local notation "Pressed" ord v => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (sprayMark ord v)))
 local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 
@@ -129,16 +129,16 @@ local notation "Moving" radius B => MovingOriginalStressMarks «D» raw z m ρ s
   (lo := lo) (hi := hi) radius B
 local notation "UnitAt" radius B => movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
   (lo := lo) (hi := hi) g radius B
-local notation "S" P p a => (a,((P).rawRead (p,a)).2)
-local notation "Cmp" P p a ha imm => (P).cubicCompression b p (S P p a) ((P).within_support (materialRawDecode p,a) ha) imm
-local notation "Register" P s => Submodule.span ℝ (Set.range ((P).cubicBeta s))
-local notation "Forms" P s => materialCubicHeld ((P).cubicOperator b s)
+local notation "S" P p a => (a,Prod.snd (MaterialKernelPatch.rawRead P (p,a)))
+local notation "Cmp" P p a ha imm => MaterialKernelPatch.cubicCompression b P p (S P p a) (MaterialKernelPatch.within_support P (materialRawDecode p,a) ha) imm
+local notation "Register" P s => Submodule.span ℝ (Set.range (MaterialKernelPatch.cubicBeta P s))
+local notation "Forms" P s => materialCubicHeld (MaterialKernelPatch.cubicOperator b P s)
 private local instance formGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
 local notation "Names" => completeOutputOrder «D».beforePulse (n-1)
-local notation "NB" imm μ => (fun x => originalGaussianBasis (f := f) imm (μ x).1.1)
-local notation "TC" μ => (fun x => originalGaussianTangent b (μ x).1.1)
+local notation "NB" imm μ => (fun x => originalGaussianBasis (f := f) imm (Prod.fst (Prod.fst (μ x))))
+local notation "TC" μ => (fun x => originalGaussianTangent b (Prod.fst (Prod.fst (μ x))))
 
 
 section Program
@@ -148,12 +148,12 @@ variable {«D» raw z m ρ sf θ d ds ε δ C code} {ord : lo≤hi} {radius : Ol
   {τ : (Cmp P q a ha imm).ker} {plane : Submodule ℝ Cov} {pivot : Fin (finrank ℝ Cov)} {sign : ℝ}
   {F : RegularSignedGroupFamily (Forms P (S P q a)) (Cmp P q a ha imm) onto τ sign plane (Register P (S P q a))
     (originalMaterialPivot pivot) (P.cubicBeta (S P q a)) (P.cubicMask (S P q a)) n}
-local notation "Z" => ((Parameter×ChartSpace) × CubicKernelCoordinates (Cmp P q a ha imm).ker)
+local notation "Z" => ((Parameter×ChartSpace) × CubicKernelCoordinates (LinearMap.ker (Cmp P q a ha imm)))
 local notation "Groups" => Fin (n/(17*96))
 local notation "Mark" w:arg => sprayMark ord (μ (w).1.2)
 local notation "At" w:arg => S P (w).1.1 (w).1.2
 local notation "CmpAt" w:arg hx:arg => Cmp P (w).1.1 (w).1.2 hx imm
-local notation "Target" L:arg => P.continuedGaussianTarget b q a ha imm Names (NB imm μ) (TC μ) (L).u (L).right (L).left
+local notation "Target" L:arg => P.continuedGaussianTarget b q a ha imm Names (NB imm μ) (TC μ) (MaterialKernelPatch.RawSignedProgram.u L) (MaterialKernelPatch.RawSignedProgram.right L) (MaterialKernelPatch.RawSignedProgram.left L)
 
 variable {b} in
 def MaterialKernelPatch.RawSignedProgram.gaussianCoreReadings (L : P.RawSignedProgram b q a ha imm F)
@@ -286,18 +286,18 @@ theorem finite_gaussian_rooms_at_rotation
   have localRooms (i : J) := OriginalGaussianNeighborhoodAt.paid_room b «D» raw z m ρ sf θ d ds ε δ C code g
     width radius B spray imm q sign hf hflag hsite hinner hsol gonto order i.val (success i.val i.property.1 i.property.2)
   choose O low cap op center pos posCap roomData using localRooms
-  obtain ⟨S,r,hr,cover⟩ := movingUnitStressMarks_finite_window b «D» raw z m ρ sf θ d ds ε δ C code g
+  obtain ⟨selected,r,hr,cover⟩ := movingUnitStressMarks_finite_window b «D» raw z m ρ sf θ d ds ε δ C code g
     width.le radius B imm p elected O op (fun y hy hp => ⟨⟨y,hy,hp⟩,center _⟩)
-  obtain ⟨κ,hκ,uniform⟩ := finite_reading_floor (fun i : S => low i.val) (fun i => pos i.val)
-  let price := 1+∑ i : S,cap i.val
-  have hsum : 0≤∑ i : S,cap i.val := Finset.sum_nonneg (fun i _ => (posCap i.val).le)
+  obtain ⟨κ,hκ,uniform⟩ := finite_reading_floor (fun i : selected => low i.val) (fun i => pos i.val)
+  let price := 1+∑ i : selected,cap i.val
+  have hsum : 0≤∑ i : selected,cap i.val := Finset.sum_nonneg (fun i _ => (posCap i.val).le)
   have hprice : 0<price := by dsimp [price]; linarith only [hsum]
-  let e := Fintype.equivFin S
-  refine ⟨r,κ,price,hr,hκ,hprice,Fintype.card S,fun i => O (e.symm i).val,?_,?_⟩
+  let e := Fintype.equivFin selected
+  refine ⟨r,κ,price,hr,hκ,hprice,Fintype.card selected,fun i => O (e.symm i).val,?_,?_⟩
   · intro i
     let j := e.symm i
-    have upper : cap j.val≤∑ t : S,cap t.val :=
-      Finset.single_le_sum (f := fun t : S => cap t.val) (fun t _ => (posCap t.val).le) (Finset.mem_univ j)
+    have upper : cap j.val≤∑ t : selected,cap t.val :=
+      Finset.single_le_sum (f := fun t : selected => cap t.val) (fun t _ => (posCap t.val).le) (Finset.mem_univ j)
     exact ⟨op j.val,low j.val,cap j.val,uniform j,by dsimp [price]; linarith,roomData j.val⟩
   · intro y hy hp
     obtain ⟨i,mem,within⟩ := cover y hy hp
