@@ -286,18 +286,18 @@ theorem finite_gaussian_rooms_at_rotation
   have localRooms (i : J) := OriginalGaussianNeighborhoodAt.paid_room b «D» raw z m ρ sf θ d ds ε δ C code g
     width radius B spray imm q sign hf hflag hsite hinner hsol gonto order i.val (success i.val i.property.1 i.property.2)
   choose O low cap op center pos posCap roomData using localRooms
-  obtain ⟨S,r,hr,cover⟩ := movingUnitStressMarks_finite_window b «D» raw z m ρ sf θ d ds ε δ C code g
+  obtain ⟨selected,r,hr,cover⟩ := movingUnitStressMarks_finite_window b «D» raw z m ρ sf θ d ds ε δ C code g
     width.le radius B imm p elected O op (fun y hy hp => ⟨⟨y,hy,hp⟩,center _⟩)
-  obtain ⟨κ,hκ,uniform⟩ := finite_reading_floor (fun i : S => low i.val) (fun i => pos i.val)
-  let price := 1+∑ i : S,cap i.val
-  have hsum : 0≤∑ i : S,cap i.val := Finset.sum_nonneg (fun i _ => (posCap i.val).le)
+  obtain ⟨κ,hκ,uniform⟩ := finite_reading_floor (fun i : selected => low i.val) (fun i => pos i.val)
+  let price := 1+∑ i : selected,cap i.val
+  have hsum : 0≤∑ i : selected,cap i.val := Finset.sum_nonneg (fun i _ => (posCap i.val).le)
   have hprice : 0<price := by dsimp [price]; linarith only [hsum]
-  let e := Fintype.equivFin S
-  refine ⟨r,κ,price,hr,hκ,hprice,Fintype.card S,fun i => O (e.symm i).val,?_,?_⟩
+  let e := Fintype.equivFin selected
+  refine ⟨r,κ,price,hr,hκ,hprice,Fintype.card selected,fun i => O (e.symm i).val,?_,?_⟩
   · intro i
     let j := e.symm i
-    have upper : cap j.val≤∑ t : S,cap t.val :=
-      Finset.single_le_sum (f := fun t : S => cap t.val) (fun t _ => (posCap t.val).le) (Finset.mem_univ j)
+    have upper : cap j.val≤∑ t : selected,cap t.val :=
+      Finset.single_le_sum (f := fun t : selected => cap t.val) (fun t _ => (posCap t.val).le) (Finset.mem_univ j)
     exact ⟨op j.val,low j.val,cap j.val,uniform j,by dsimp [price]; linarith,roomData j.val⟩
   · intro y hy hp
     obtain ⟨i,mem,within⟩ := cover y hy hp
