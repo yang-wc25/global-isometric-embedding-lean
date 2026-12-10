@@ -256,7 +256,7 @@ private theorem gain_material_price {r : Installation.TerminalMetricBudget.Scale
     ring
   rw [eq]
   exact (JetBudget.add opened inside one (JetBudget.const_smul opened inside _ paid)).le
-    (add_le_add_left (mul_le_of_le_one_left paid.2.1 coeff) _)
+    (add_le_add (le_refl (1:ℝ)) (mul_le_of_le_one_left paid.2.1 coeff))
 
 /-- Pulling a gained axis into the observation window costs exactly one
 width ratio. The two nonordinary kinds retain their unit gain. -/
