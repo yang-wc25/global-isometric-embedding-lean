@@ -140,7 +140,7 @@ local notation "α" => (fun i : Fin «D».beforePulse => A*ratios i)
 local notation "αp" => (A*rp)
 local notation "αt" => (A*rt)
 local notation "bCount" => «D».beforePulse
-variable (width : Fin «D».beforePulse → Scale) (pulseWidth : Scale)
+variable (width : Fin «D».beforePulse → Installation.FiniteInstallationFamily.Scale) (pulseWidth : Installation.FiniteInstallationFamily.Scale)
 local notation "st" => realize (n := n) innerData columns initial width α pulseWidth αp
 variable (doors : ∀ j≤bCount,ProjectionDoor (n := n) (st j).F (st (j+1)).F)
 local notation "rows" => historyDebit (n := n) innerData columns initial width α pulseWidth αp
@@ -161,7 +161,7 @@ local notation "lastLift" => (fun x : M => (inventoryGraphCoordinates «D» h₇
     width α pulseWidth αp doors x))
 local notation "Group" => DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))
 variable (rawSmooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
-  (core : Site → Set M) (copies : ClosedCopyPrograms «D».name core d ds) (terminalWidth : Scale)
+  (core : Site → Set M) (copies : ClosedCopyPrograms «D».name core d ds) (terminalWidth : Installation.FiniteInstallationFamily.Scale)
 
 local notation "ψ" => originalPaidCopyWeight core copies
 local notation "paidPhase" => (fun i : Fin (bCount+1) => Fin.lastCases (innerData).pulsePhase (innerData).phase i)
@@ -171,7 +171,7 @@ local notation "invoice" => nativeFundedMaterials (N := criticalDim n) «D» H�
 
 open Convergence Convergence.Smoothing Correction.Phase1 Installation.TerminalMetricBudget.InstalledPacket
   Installation.NativeAccelerationJets Installation.DonorGramJets Installation.FiniteStageMetricBudget GlobalEmbedding.Offline
-local notation "paid" => criticalHistoryColumns «D» h₇ columns
+local notation "paid" => criticalHistoryColumns «D» columns
 local notation "pre" => historyMap (n := n) innerData paid physical width α pulseWidth αp (bCount+1)
 local notation "Fout" => terminalInstalledMap table H₁ (fun x => terminalWeakReader (lastLift x))
   (fun i x => terminalNamedAxis (lastLift x) i) invoice pre terminalWidth αt strength
@@ -274,7 +274,7 @@ theorem funded_reference_recipe_eq (i : «ι») (a : M) (center : Model) (start 
   exact h
 
 private theorem localized_centered_smooth {i : «ι»} {F : M→Target} (smooth : ContMDiff IM 𝓘(ℝ,Target) ∞ F)
-    (center : Model) (e : Scale) {V : Set Model}
+    (center : Model) (e : Installation.FiniteInstallationFamily.Scale) {V : Set Model}
     (maps : MapsTo (fun y : Model => center+(e:ℝ) • y) V (atlas.chart i).target) :
     ContDiffOn ℝ ∞ (nativePosition (F ∘ (pull i)) center e) V := by
   let g := fun y : Model => center+(e:ℝ) • y
@@ -348,7 +348,7 @@ theorem funded_measured_shape_in_room (a : M) (center : Model) (start : Local) (
   have cost₀ : JetBudget (j+2) nativeScale w₀.domain w₀.observations (w₀.μ⁻¹ • w₀.Z) divided :=
     ⟨cost.1.of_le (by exact_mod_cast (show j+2≤J+1 by omega)),cost.2.1,
       fun l hl y hy => cost.2.2 l (by omega) y hy⟩
-  have dim := (funded_frame_dimension pos names).trans (inventory_target_size «D» h₇)
+  have dim := (funded_frame_dimension pos names).trans (inventory_target_size «D»)
   have lowerReads := prefix_readings_in_room (reads.lower_order (show j≤J by omega)) sub
   have obsRoom : w.point '' w.observations⊆Ω := by
     rintro _ ⟨y,hy,rfl⟩
