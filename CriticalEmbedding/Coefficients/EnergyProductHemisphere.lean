@@ -5,9 +5,11 @@ after adjoining the finite polynomial coefficients. The coordinates
 come from the original four-column matrices on each label. -/
 
 noncomputable section
+set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 100000
 namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 
-open Set Function Filter Module Manifold Stress Incidence Incidence.OldRows
+open Set Function Filter Module Manifold Stress Incidence Incidence.OldRows Incidence.FundedGraph
 open scoped Topology ContDiff Classical InnerProductSpace BigOperators
 
 section IndependentCharts
@@ -47,10 +49,10 @@ theorem energyHemisphere_derivative (R : I → ℝ) (hR : ∀ i,0<R i) (a : I �
     simpa only [map_zero] using hemispherePoint_tangent_hasFDerivAt_zero (hR i) (a i)
   exact hi.comp 0 ev.hasFDerivAt
 
-def hemispherePositive (a : I → V) : Set (I → V) := {B | ∀ i,0<inner ℝ (a i) (B i)}
+def hemispherePositive (a : I → V) : Set (I → V) := {B | ∀ i,0 < inner ℝ (a i) (B i)}
 
 theorem isOpen_hemispherePositive (a : I → V) : IsOpen (hemispherePositive a) := by
-  change IsOpen {B : I → V | ∀ i,0<inner ℝ (a i) (B i)}
+  change IsOpen {B : I → V | ∀ i,0 < inner ℝ (a i) (B i)}
   simp only [Set.setOf_forall]
   exact isOpen_iInter_of_finite fun i => (isOpen_hemisphereHalfSpace (a i)).preimage (continuous_apply i)
 
@@ -125,7 +127,7 @@ theorem energyTangentProduct_finrank {I V : Type*} [Fintype I] [NormedAddCommGro
     Module.finrank ℝ (EnergyTangentProduct a)=Fintype.card I*(Module.finrank ℝ V-1) := by
   have dim (i : I) : Module.finrank ℝ (innerSL ℝ (a i)).toLinearMap.ker=Module.finrank ℝ V-1 := by
     let L : V →L[ℝ] ℝ := innerSL ℝ (a i)
-    have on : Surjective L := by
+    have ontoL : Surjective L := by
       intro c
       refine ⟨(c/inner ℝ (a i) (a i)) • a i,?_⟩
       calc
@@ -133,7 +135,7 @@ theorem energyTangentProduct_finrank {I V : Type*} [Fintype I] [NormedAddCommGro
             (c / inner ℝ (a i) (a i)) * inner ℝ (a i) (a i) := real_inner_smul_right _ _ _
         _ = c := div_mul_cancel₀ _ (real_inner_self_pos.mpr (live i)).ne'
     have rk := L.toLinearMap.finrank_range_add_finrank_ker
-    rw [LinearMap.range_eq_top.mpr on,finrank_top,Module.finrank_self] at rk
+    rw [LinearMap.range_eq_top.mpr ontoL,finrank_top,Module.finrank_self] at rk
     change Module.finrank ℝ L.toLinearMap.ker=_
     omega
   calc
@@ -151,7 +153,7 @@ theorem energyProduct_read_onto (R : OldLine n → ℝ) (hR : ∀ i,0<R i)
     (r : OldLine n → FourEnergy) (hr : ∀ i,r i≠0) (offset : Fin w → ℝ)
     (detect : ∀ u : Fin w → ℝ,(∀ i,row i u=0) → u=0)
     (rank : ∀ i,3≤Module.finrank ℝ ((energyColumnEquiv (V := V)).symm (a.val i)).range) :
-    Surjective (fderiv ℝ (fun t => columnFirstRead row l r (energyHemisphereFamily R a.val t)+offset) 0) := by
+    Surjective (fderiv ℝ (fun t : EnergyTangentProduct a.val => columnFirstRead row l r (energyHemisphereFamily R a.val t)+offset) 0) := by
   let B (i : OldLine n) : FourEnergy →ₗ[ℝ] V := (energyColumnEquiv (V := V)).symm (a.val i)
   have hB (i) : fourEnergyColumns (B i)=a.val i := (energyColumnEquiv (V := V)).apply_symm_apply _
   let read : FourColumnFamily n V →L[ℝ] (Fin w → ℝ) := columnFirstRead row l r
