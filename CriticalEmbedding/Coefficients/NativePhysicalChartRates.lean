@@ -95,7 +95,8 @@ private abbrev rateAlignment {Reg Lab Donor Copy : Type*} {n' d' N' : ℕ}
     (w : Window Reg Lab Donor Copy n' d' N') (c : CriticalEmbedding.E n')
     (r : FiniteInstallationFamily.Scale) (μ held : ℝ) (U K : Set (CriticalEmbedding.E n')) :
     Window Reg Lab Donor Copy n' d' N' :=
-  {w with center := c,scale := r,μ := μ,C := held,
+  {w with
+    center := c,scale := r,μ := μ,C := held,
     domain := (fun y => c+(r:ℝ) • y) ⁻¹' U,observations := (fun y => c+(r:ℝ) • y) ⁻¹' K}
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code seed σ weight weak fields B spray q}
@@ -112,8 +113,12 @@ variable {core : RetainedSite n («D».beforePulse+1) → Set M}
   {p e : FiniteInstallationFamily.Scale} {cap : ℝ}
 
 local notation "axisOf" => (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n)))
-local notation "rateData" => ({ (originalPulseRecipe «D» raw z m ρ θ ds ε held weight) with
-  amplitude := fun i => physicalDonorWeight σ axisOf held i.castSucc } : Recipe M «D».beforePulse 4)
+private abbrev rateRecipe (c : ℝ) : Recipe M «D».beforePulse 4 :=
+  { (originalPulseRecipe «D» raw z m ρ θ ds ε c weight) with
+    amplitude := fun i => physicalDonorWeight σ axisOf c i.castSucc }
+
+local notation "rateData" => rateRecipe («D»:=«D») (raw:=raw) (z:=z) (m:=m)
+  (ρ:=ρ) (θ:=θ) (ds:=ds) (ε:=ε) (weight:=weight) (σ:=σ) held
 local notation "rateHeight" => inventoryHeight «D» height
 local notation "rateGraph" => referenceGraph u rateHeight s
 local notation "member₄" => (fun (i : Fin 4) (x : M) _ => (And.left (And.right (And.right (And.right fields)))) i x)
@@ -148,10 +153,11 @@ def chartWindowAtRates (o : Fin «D».beforePulse → ℝ) (pr tr : ℝ) (center
   let pulse := incomingPulseMark rateData rateCols rateGraph priorState rateValid carry p
   let table := terminalFourierChartData
     (Table (fun x => physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse x))) foot
-  let frame := fun x : M => LinearIsometry.comp
-    (LinearIsometryEquiv.toLinearIsometry (inventoryGraphCoordinates «D» h₇))
-    (HistoryCoordinates.realizedTerminalSplit rateData f u rateHeight s hu (inventoryHeight_smooth «D» hv)
-      hi door weak member₄ rateBound rateUnit width amount p pulseAmount doorAt x)
+  let frame : ∀ x : M, WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target :=
+    fun x => LinearIsometry.comp
+      (LinearIsometryEquiv.toLinearIsometry (inventoryGraphCoordinates «D» h₇))
+      (HistoryCoordinates.realizedTerminalSplit rateData f u rateHeight s hu (inventoryHeight_smooth «D» hv)
+        hi door weak member₄ rateBound rateUnit width amount p pulseAmount doorAt x)
   let sizes : Ax → M → ℝ := fun i : Ax => Fin.lastCases (fun x => (pulse x).val)
     (fun j : Fin «D».beforePulse => physicalDonorWeight σ axisOf held j.castSucc) i
   let phases : Ax → M → ℝ := fun i : Ax => Fin.lastCases (rateData).pulsePhase (rateData).phase i
