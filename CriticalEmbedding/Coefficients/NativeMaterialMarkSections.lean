@@ -48,7 +48,8 @@ theorem LocalMarkSectionAt.prod {X' Y' : Type*} [TopologicalSpace X'] [Topologic
     (hq : LocalMarkSectionAt q a') : LocalMarkSectionAt (Prod.map p q) (a,a') := by
   obtain ⟨s,cs,hs,es⟩ := hp
   obtain ⟨t,ct,ht,et⟩ := hq
-  refine ⟨Prod.map s t,(cs.comp continuousAt_fst).prodMk (ct.comp continuousAt_snd),Prod.ext hs ht,?_⟩
+  refine ⟨Prod.map s t,(cs.comp_of_eq (x := (p a,q a')) continuousAt_fst rfl).prodMk
+    (ct.comp_of_eq (x := (p a,q a')) continuousAt_snd rfl),Prod.ext hs ht,?_⟩
   have left : Tendsto (Prod.fst : Y×Y' → Y) (𝓝 (p a,q a')) (𝓝 (p a)) := continuousAt_fst
   have right : Tendsto (Prod.snd : Y×Y' → Y') (𝓝 (p a,q a')) (𝓝 (q a')) := continuousAt_snd
   filter_upwards [left.eventually es,right.eventually et] with y hy hy'
@@ -187,8 +188,9 @@ theorem inverse_charts_pulse_section {M T E H : Type*} [TopologicalSpace M] [Top
   have sp : Continuous (fun v : A => v.1.2) := continuous_snd.comp continuous_fst
   have ce : ContinuousAt e m := e.continuousOn.continuousAt (e.open_source.mem_nhds em)
   have cg : ContinuousAt g t := g.continuousOn.continuousAt (g.open_source.mem_nhds gt)
-  refine ⟨lift,(ce.comp fp.continuousAt).prodMk (((chartPulseLift_continuous _).continuousAt.comp sp.continuousAt).prodMk
-    (cg.comp continuousAt_snd)),Prod.ext (e.right_inv hx) (Prod.ext (chartPulseLift_center _) (g.right_inv hy)),?_⟩
+  refine ⟨lift,(ce.comp_of_eq (x := ((m,p),t)) fp.continuousAt rfl).prodMk
+    (((chartPulseLift_continuous x.2.1).comp sp).continuousAt.prodMk
+    (cg.comp_of_eq (x := ((m,p),t)) continuousAt_snd rfl)),Prod.ext (e.right_inv hx) (Prod.ext (chartPulseLift_center _) (g.right_inv hy)),?_⟩
   have left : Tendsto (fun v : A => v.1.1) (𝓝 ((m,p),t)) (𝓝 m) := fp.continuousAt
   have right : Tendsto (Prod.snd : A → T) (𝓝 ((m,p),t)) (𝓝 t) := continuousAt_snd
   filter_upwards [left (e.open_source.mem_nhds em),right (g.open_source.mem_nhds gt)] with v hv he
@@ -237,7 +239,7 @@ theorem original_pulse_mark_section (ord : lo≤hi) (v : (M×Pulse)×A) :
   let pick (y : M×A×Icc lo hi) := ((y.1,s y.2.2),y.2.1)
   have last : Continuous (fun y : M×A×Icc lo hi => y.2.2) := continuous_snd.comp continuous_snd
   have mid : Continuous (fun y : M×A×Icc lo hi => y.2.1) := continuous_fst.comp continuous_snd
-  refine ⟨pick,(continuousAt_fst.prodMk (cont.comp last.continuousAt)).prodMk mid.continuousAt,
+  refine ⟨pick,(continuousAt_fst.prodMk (cont.comp_of_eq (x := k) last.continuousAt rfl)).prodMk mid.continuousAt,
     Prod.ext (Prod.ext rfl base) rfl,?_⟩
   have tl : Tendsto (fun y : M×A×Icc lo hi => y.2.2) (𝓝 k) (𝓝 (affineMarkPulse lo hi ord v.1.2)) := last.continuousAt
   filter_upwards [tl.eventually undo] with y hy
