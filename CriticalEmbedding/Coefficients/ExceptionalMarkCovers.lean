@@ -346,10 +346,10 @@ theorem original_exceptional_chart_covers
         frames hf hsol v₀ v₁ l₀ l₁ u hv₀ hv₁ hl₀ hl₁ hu (markCase_shared j)
       letI : Countable t := ht.to_subtype
       let S := originalMarkCaseSet (f := f) (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c basis pol R j
-      have hset : S ⊆ ⋃ i,g i '' W i := by simpa only [S,originalMarkCaseSet,mixed,if_false,allFourRankThree] using hcover
+      have hset : S ⊆ ⋃ i,g i '' W i := by simpa only [S,originalMarkCaseSet,mixed,Bool.false_eq_true,if_false,allFourRankThree] using! hcover
       have live : ∀ y∈S,allFourRankThree y.1 ∧ l₀ y.2≠0 := by
         intro y hy
-        simp only [S,originalMarkCaseSet,mixed,if_false,mem_setOf_eq] at hy
+        simp only [S,originalMarkCaseSet,mixed,Bool.false_eq_true,if_false,mem_setOf_eq] at hy
         exact ⟨hy.2.1,hy.2.2.1⟩
       refine project_original_root_charts (X := X) (P := P) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R Prod.fst contDiff_fst pol v₀ l₀ hv₀ hl₀ S live t dim W g fee ?_ hset
       intro i
