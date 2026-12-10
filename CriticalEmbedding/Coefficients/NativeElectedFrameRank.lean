@@ -207,11 +207,11 @@ theorem electedFrame_rank (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
     let point := fun v : Model => center+(s:ℝ) • v
     let r := point y
     let x := inv r
-    let hx := (extChartAt IM c).map_target hy
+    let hx : x ∈ (extChartAt IM c).source := (extChartAt IM c).map_target hy
     let mark : PaidMark n M (materialPulseLower 4) (materialPulseUpper 4) := (x,angles₀ s x,pulse₁ x)
     let G := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε mark
-    let P := fun l => (electedField l x).toLinearMap
-    let R := originalFourierResidual «D» raw z sf ds x P mark.2.1
+    let P : OldLine n → FourEnergy →ₗ[ℝ] Nrm x := fun l => (electedField l x).toLinearMap
+    let R := originalFourierResidual (I := IM) «D» raw z sf ds x P mark.2.1
     let T := chartFourier inv
     let H := materialChartDebit debit inv
     let L := fun v : Model => splitAt (inv v)
