@@ -1,6 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeCriticalGraphColumns
-import CriticalEmbedding.Endpoint.NativePaymentValidity
-import CriticalEmbedding.Coefficients.NativeFourDirectionPulsePacket
+import CriticalEmbedding.Coefficients.NativeCriticalHistoryTransport
 import CriticalEmbedding.Installation.H2SingleWitness
 import CriticalEmbedding.Installation.H1FixedCoverTransport
 
@@ -14,91 +12,6 @@ namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open Function Set Manifold Topology Bundle GlobalEmbedding.Paper CriticalEmbedding.Reference
   Installation Installation.FiniteInstallationFamily Stress
 open scoped ContDiff Topology InnerProductSpace Classical
-section PurchasedInventory
-open NativeStress Endpoint DenseFundedCharacters DenseRewrittenFunding Incidence.FundedGraph
-open scoped BigOperators
-variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
-  [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
-  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M] {pos : 0<n}
-local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
-local notation "Amb" => ReferenceAmbient n
-local notation "Q" => ((n-2)*(n-1)/2)
-
-variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
-local notation "Paid" => CriticalEmbedding.E («D».beforePulse+1)
-local notation "Graph" => CriticalEmbedding.E ((2*n-1)+(«D».beforePulse+1))
-
-variable (f : M → ReferenceAmbient n) (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (s : ℝ)
-  (hf : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height)
-  (inj : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
-local notation "height₀" => inventoryHeight «D» height
-local notation "P₀" => referenceGraph f height₀ s
-local notation "sourceNormal" x => normalSpace (I := IM) f x
-local notation "targetNormal" x => normalSpace (I := IM) P₀ x
-local notation "slope" x => actualGraphSlope f height₀ s inj x
-local notation "polar" x => horizontalPolarReader f f (same_horizontal_door f) x
-
-/-- The original pulse recipe uses the same elected raw, integer, two
-banks and selector. Every measured axis and the spare are the vertical
-part of the full normal equivalence, and its four weak inputs are the
-horizontal part on their exact supports. -/
-theorem inventory_pulse_columns {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ)
-    (z : NativeInteger n pos Nmin) (m : DenseRewrittenFunding.MasterChoices n)
-    (ρ : Incidence.FundedGraph.OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-    (ds σ : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε strength : ℝ)
-    (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb) (fields : ReferencePulseFields (f := f) weight weak) :
-    let data := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
-    let member : ∀ i x,data.weight i x≠0 → weak i x∈sourceNormal x := fun i x _ => fields.2.2.2.1 i x
-    let cols := actualGraphColumns data f f height₀ s inj (same_horizontal_door f) weak member
-    cols.Valid (n := n) data P₀ ∧
-      (∀ i x, Fin.lastCases cols.spare cols.measured i x =
-        ((inventoryNormalSplit «D» f height s hf hh inj x
-          (WithLp.toLp 2 ((EuclideanSpace.basisFun (Fin («D».beforePulse+1)) ℝ) i,0)) : targetNormal x) : Graph)) ∧
-      ∀ j x,cols.weak j x=((inventoryNormalSplit «D» f height s hf hh inj x
-        (WithLp.toLp 2 (0,activeWeak data f weak member j x)) : targetNormal x) : Graph) := by
-  intro data member cols
-  refine ⟨actualGraphColumns_valid data f f height₀ s hf (inventoryHeight_smooth «D» hh) inj
-    (same_horizontal_door f) weak member (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1,?_,?_⟩
-  · intro i x
-    rw [inventoryNormalSplit_read,map_zero,add_zero,graphVerticalReader_basis]
-    induction i using Fin.lastCases <;> simp [cols, actualGraphColumns]
-  · intro j x
-    rw [inventoryNormalSplit_read,map_zero,zero_add]
-    rfl
-
-/-- Buying the donor selector in the interior of the original sites
-keeps its finite incidence pattern when it supplies the strength of the
-ordinary rows. The pulse and vertical coordinates remain in the full
-normal equivalence of the given graph. -/
-theorem exists_inventory_inner_program (raw : «D».Inputs → M → ℝ)
-    (base : AllCoordinates n pos (RemainingRegister n) (MasterRegister n))
-    (ρ sf : OldLine n → M → ℝ) (θ sw : Fin 2 → M → ℝ)
-    (K O : RetainedSite n («D».beforePulse+1) → Set M) (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ)
-    (η : ℝ) (sites : InstalledRewrittenSites (I := IM) pos «D».name raw base ρ sf θ sw K O d ds η)
-    (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb) (fields : ReferencePulseFields (f := f) weight weak) :
-    ∃ σ : RetainedSite n («D».beforePulse+1) → M → ℝ,
-      (∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (σ j) ∧ range (σ j)⊆Icc 0 1) ∧
-      (∀ j,tsupport (d j)⊆interior {x | σ j x=1} ∧ tsupport (σ j)⊆interior {x | ds j x=1}) ∧
-      (∀ J : Finset (RetainedSite n («D».beforePulse+1)),
-        (⋂ j∈J,tsupport (σ j))=∅ ↔ (⋂ j∈J,tsupport (d j))=∅) ∧
-      ∀ (Nmin : Fin 2 → ℕ) (z : NativeInteger n pos Nmin) (m : MasterChoices n) (ε strength : ℝ),
-        let data := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
-        let member : ∀ i x,data.weight i x≠0 → weak i x∈sourceNormal x := fun i x _ => fields.2.2.2.1 i x
-        let cols := actualGraphColumns data f f height₀ s inj (same_horizontal_door f) weak member
-        cols.Valid (n := n) data P₀ ∧
-        (∀ i x,Fin.lastCases cols.spare cols.measured i x=
-          ((inventoryNormalSplit «D» f height s hf hh inj x
-            (WithLp.toLp 2 ((EuclideanSpace.basisFun (Fin («D».beforePulse+1)) ℝ) i,0)) : targetNormal x) : Graph)) ∧
-        ∀ j x,cols.weak j x=((inventoryNormalSplit «D» f height s hf hh inj x
-          (WithLp.toLp 2 (0,activeWeak data f weak member j x)) : targetNormal x) : Graph) := by
-  obtain ⟨σ,smooth,inside,inc⟩ := exists_inner_strength_selectors «D» raw base ρ sf θ sw K O d ds η sites
-  exact ⟨σ,smooth,inside,inc,fun _ z m ε strength =>
-    inventory_pulse_columns «D» f height s hf hh inj raw z m ρ θ ds σ ε strength weight weak fields⟩
-
-#print axioms exists_inventory_inner_program
-#print axioms inventory_pulse_columns
-end PurchasedInventory
-
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
   [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
@@ -216,21 +129,6 @@ theorem handles_horizontal_debits (g : Draft.Metric n M) (f P : M → Amb) (hf :
   have door := reference_projection_door g f P u hf a (C*A) ha (mul_pos hC pos).le small bound before first
   exact ⟨u,smooth,inj,err,position,first,door⟩
 
-/-- For an actual horizontal C¹ reference and its H2 approximation
-contract, elect the normal bundle, pulse fields and rotating four-column
-family before requesting a priced smooth debit. -/
-theorem four_directions_on_smooth_horizontal_reference (hn : originalFourThreshold≤n)
-    (g₀ g : Draft.Metric n M) (f : M → Amb) (hf : Draft.c1Realizes g₀ f)
-    (contract : Draft.approximationContract g₀ f) (U : M → Set M) (hU : ∀ x,U x∈𝓝 x) (Nmin : Fin 2 → ℕ) :
-    ∃ (P : M → Amb) (a : ℝ),0<a ∧ a≤1/16 ∧ ContMDiff IM 𝓘(ℝ,Amb) ∞ P ∧
-      ∃ inj : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) P x),
-        (∀ x,‖P x-f x‖≤a) ∧ referenceDerivativeBound g₀ f P a ∧
-        FourDirectionPulseData P inj g U Nmin ∧ HandlesHorizontalDebits g₀ f P := by
-  obtain ⟨P,a,pos,bound,smooth,inj,d0,d1⟩ := smooth_normal_reference g₀ f hf contract
-  exact ⟨P,a,pos,bound,smooth,inj,d0,d1,exists_four_direction_pulse_fiber hn P smooth inj g U hU Nmin,
-    handles_horizontal_debits g₀ f P hf contract a pos.le bound d1⟩
-
 #print axioms reference_projection_estimate
 #print axioms smooth_normal_reference
-#print axioms four_directions_on_smooth_horizontal_reference
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
