@@ -132,11 +132,13 @@ variable (place : OriginalGraphAt g₀ g h₇ height s dist cb db lim f
   ((electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C code χ weight weak fields
     (fun _ _ => 1) ratios rp rt strength).family (n := n) A) A price η u)
 
-local notation "innerData" =>
+private abbrev balancedHistoryRecipe : Recipe M «D».beforePulse 4 :=
   ({ (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) with
       amplitude := fun i => physicalDonorWeight χ
         (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n)))
         strength i.castSucc } : Recipe M «D».beforePulse 4)
+local notation "innerData" => balancedHistoryRecipe («D» := «D») (raw := raw) (z := z) (m := m)
+  (ρ := ρ) (θ := θ) (ds := ds) (ε := ε) (strength := strength) (weight := weight) (χ := χ)
 local notation "member₄" => (fun (i : Fin 4) (x : M) _ => (And.left (And.right (And.right (And.right fields)))) i x)
 local notation "physicalHeight" => inventoryHeight «D» height
 local notation "initial" => referenceGraph u physicalHeight s
@@ -257,6 +259,26 @@ theorem original_elected_prefix_balance (hn : 100≤n)
     _ = originalResidual g (moves (bCount+1)) x v w/αt^2-(zeroValue x v w)/αt^2 := sub_div _ _ _
     _ = _ := by rw [balance,←remaining]; ring
 
+/-- The scaled error identity depends only on the Gram increment from the last map. -/
+theorem original_terminal_balance_for_map (terminalMap : M → CriticalEmbedding.E (criticalDim n))
+    (hn : 100≤n)
+    (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (hA : 0<A) (hord : ∀ i,0<ratios i) (hp : 0<rp) (ht : 0<rt)
+    (x : M) (v w : TangentSpace IM x) :
+    let err := (inducedMetric (I := IM) terminalMap x v w-inducedMetric (I := IM) (moves (bCount+1)) x v w-
+      zeroValue x v w)/αt^2
+    originalResidual g terminalMap x v w/αt^2 =
+      (g₀.inner x v w-inducedMetric (I := IM) u x v w-(H₁).family A x v w)/αt^2 -
+        (∑ i∈Finset.range (bCount+1),(slope i/αt)^2*errs i x v w)-err := by
+  intro err
+  have h := original_elected_prefix_balance (hh := hh) (place := place) (seed := seed)
+    (spray := spray) (q := q) width pulseWidth doors hn hz hA hord hp ht x v w
+  rw [←h]
+  change (g.inner x v w-inducedMetric (I := IM) terminalMap x v w)/αt^2 =
+    ((g.inner x v w-inducedMetric (I := IM) (moves (bCount+1)) x v w)-_) / αt^2 -
+      (inducedMetric (I := IM) terminalMap x v w-inducedMetric (I := IM) (moves (bCount+1)) x v w-_) / αt^2
+  ring
+
 local notation "lastLift" => (fun x : M => LinearIsometry.comp
   (LinearIsometryEquiv.toLinearIsometry (inventoryGraphCoordinates «D» h₇))
   (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
@@ -302,14 +324,8 @@ theorem original_funded_terminal_balance (hn : 100≤n)
     originalResidual g last x v w/αt^2 =
       (g₀.inner x v w-inducedMetric (I := IM) u x v w-(H₁).family A x v w)/αt^2 -
         (∑ i∈Finset.range (bCount+1),(slope i/αt)^2*errs i x v w)-err := by
-  intro err
-  have h := original_elected_prefix_balance (hh := hh) (place := place) (seed := seed)
-    (spray := spray) (q := q) width pulseWidth doors hn hz hA hord hp ht x v w
-  rw [←h]
-  change (g.inner x v w-inducedMetric (I := IM) last x v w)/αt^2 =
-    ((g.inner x v w-inducedMetric (I := IM) (moves (bCount+1)) x v w)-_) / αt^2 -
-      (inducedMetric (I := IM) last x v w-inducedMetric (I := IM) (moves (bCount+1)) x v w-_) / αt^2
-  ring
+  exact original_terminal_balance_for_map (hh := hh) (place := place) (seed := seed)
+    (spray := spray) (q := q) width pulseWidth doors last hn hz hA hord hp ht x v w
 
 #print axioms original_elected_terminal_means
 #print axioms original_elected_prefix_balance

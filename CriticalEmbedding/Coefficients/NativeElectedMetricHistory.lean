@@ -149,11 +149,13 @@ theorem mean_original_coordinate_read (read : (∀ τ : M → Time,
   intro x L
   rw [(read τ).2.2 A x (L v) (L w)] <;> rfl
 
-local notation "innerData" =>
+private abbrev metricHistoryRecipe : Recipe M «D».beforePulse 4 :=
   ({ (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) with
       amplitude := fun i => physicalDonorWeight χ
         (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n)))
         strength i.castSucc } : Recipe M «D».beforePulse 4)
+local notation "innerData" => metricHistoryRecipe («D» := «D») (raw := raw) (z := z) (m := m)
+  (ρ := ρ) (θ := θ) (ds := ds) (ε := ε) (strength := strength) (weight := weight) (χ := χ)
 local notation "member₄" => (fun (i : Fin 4) (x : M) _ => fields.2.2.2.1 i x)
 local notation "physicalHeight" => inventoryHeight «D» height
 local notation "initial" => referenceGraph u physicalHeight s
