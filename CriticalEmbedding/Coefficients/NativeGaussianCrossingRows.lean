@@ -26,14 +26,14 @@ local notation "Pair" => (ℝ×ℝ)
 /-- Form the two measured output columns in their nominated order. -/
 def openingReadTable (B : I → A →L[ℝ] Y →L[ℝ] ℝ) (r : Fin 2 → A) (l : K → Y) :
     Two →ₗ[ℝ] Matrix I K ℝ :=
-  (Pi.basisFun ℝ (Fin 2)).constr ℝ (fun ν => (fun i k => B i (r ν) (l k) : Matrix I K ℝ))
+  (Pi.basisFun ℝ (Fin 2)).constr ℝ (fun ν => Matrix.of (fun i k => B i (r ν) (l k)))
 
 private theorem openingReadTable_basis (B : I → A →L[ℝ] Y →L[ℝ] ℝ) (r : Fin 2 → A) (l : K → Y)
     (ν : Fin 2) : openingReadTable B r l (Pi.single ν 1)=fun i k => B i (r ν) (l k) :=
   by
-    simpa only [Pi.basisFun_apply,openingReadTable] using
-      (Pi.basisFun ℝ (Fin 2)).constr_basis ℝ
-        (fun j => (fun i k => B i (r j) (l k) : Matrix I K ℝ)) ν
+    let T : Fin 2 → Matrix I K ℝ := fun j => Matrix.of (fun i k => B i (r j) (l k))
+    change (Pi.basisFun ℝ (Fin 2)).constr ℝ T (Pi.single ν 1) = T ν
+    simpa only [Pi.basisFun_apply] using (Pi.basisFun ℝ (Fin 2)).constr_basis ℝ T ν
 
 private theorem openingReadTable_restrict (B : I → A →L[ℝ] Y →L[ℝ] ℝ) (r : Fin 2 → A)
     (v : K → Y) (a c : K → ℝ) (b : Fin 2 → Two) :
@@ -44,6 +44,7 @@ private theorem openingReadTable_restrict (B : I → A →L[ℝ] Y →L[ℝ] ℝ
   have maps : openingReadTable B r ![row a,row c] = restrictPhysicalLeftPair (openingReadTable B r v) a c := by
     apply (Pi.basisFun ℝ (Fin 2)).ext
     intro ν
+    rw [Pi.basisFun_apply]
     let L : Matrix K (Fin 2) ℝ := fun k i => ![a,c] i k
     change openingReadTable B r ![row a,row c] (Pi.single ν 1)=
       openingReadTable B r v (Pi.single ν 1) * L
@@ -84,10 +85,11 @@ theorem opening_gaussian_germs
       ContDiffAt ℝ ∞ (fun z => L z e) y := by
     have expand : e = e 0 • Pi.single (0 : Fin 2) (1 : ℝ) + e 1 • Pi.single (1 : Fin 2) (1 : ℝ) := by
       funext j
-      fin_cases j <;> simp [Pi.single_apply]
+      fin_cases j <;> simp
     rw [expand]
     simp only [map_add,map_smul]
-    exact (contDiffAt_const.smul (h 0)).add (contDiffAt_const.smul (h 1))
+    have scalar (j : Fin 2) : ContDiffAt ℝ ∞ (fun _ : Pair => e j) y := contDiffAt_const
+    exact ((scalar 0).smul (h 0)).add ((scalar 1).smul (h 1))
   constructor
   · intro ν
     filter_upwards [smooth] with y hy
@@ -113,9 +115,8 @@ theorem opening_gaussian_germs
     intro i
     apply contDiffAt_pi.mpr
     intro k
-    have hu : ContDiffAt ℝ ∞ (fun z => F i (u z)) y :=
-      (F i).contDiff.contDiffAt.comp (f := u) y hy.1
-    exact (hu.clm_apply (hy.2.1 j)).clm_apply (hy.2.2 k)
+    have hF : ContDiffAt ℝ ∞ (fun _ : Pair => F i) y := contDiffAt_const
+    exact ((hF.clm_apply hy.1).clm_apply (hy.2.1 j)).clm_apply (hy.2.2 k)
   · intro t
     obtain ⟨hu,hr,hl⟩ := atCenter t
     dsimp only [P,V,P₀,V₀]
@@ -127,7 +128,7 @@ theorem opening_gaussian_germs
 The left rows used by the angular opening are exactly those selected
 by the compatibility and Gram tests on that orientation. -/
 theorem elect_original_crossing_rows (P V : Two →ₗ[ℝ] Matrix I K ℝ)
-    (good : let e := fun ν : Fin 2 => Pi.single ν (1:ℝ)
+    (good : let e : Fin 2 → Two := fun ν => Pi.single ν (1:ℝ)
       let X := columnsOfRealImag (P (e 0)) (P (e 1))
       let F := columnsOfRealImag (V (e 0)) (V (e 1))
       9≤((phaseRowGram X F).map Complex.re).rank ∧ ∃ v : K → ℝ,LinearIndependent ℝ (fun i => physicalReadingForms X F i v)) :
@@ -139,7 +140,7 @@ theorem elect_original_crossing_rows (P V : Two →ₗ[ℝ] Matrix I K ℝ)
       0<physicalRealForm X F a a ∧ 0<physicalRealForm X F c₀ c₀ ∧ physicalRealForm X F a c₀=0 ∧
       ∀ t : ℝ,physicalCompatibilityRealForm X F a (c₀+t • c₁)=0 ∧
         physicalCompatibilityImagForm X F a (c₀+t • c₁)=0 ∧ physicalImagForm X F a (c₀+t • c₁)=t := by
-  let e := fun ν : Fin 2 => Pi.single ν (1:ℝ)
+  let e : Fin 2 → Two := fun ν => Pi.single ν (1:ℝ)
   obtain ⟨d,hd,_,a,c₀,c₁,_,hc⟩ := exists_physical_right_crossing_certificate P V (e 0) (e 1) good.1 good.2
   let b := ![e 0,d]
   let S := physicalRealForm (columnsOfRealImag (P (b 0)) (P (b 1))) (columnsOfRealImag (V (b 0)) (V (b 1)))
