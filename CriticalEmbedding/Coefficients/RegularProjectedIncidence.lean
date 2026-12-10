@@ -93,11 +93,14 @@ theorem regularProjectionGerm (S : P×Z → Y) (a : P) (u : Z) (zero : S (a,u)=0
   let inv (p : P) : P×Z := chart.symm (line p)
   let m (p : P) : Z := (inv p).2
   have center : H (a,u)=line a := by
-    apply Prod.ext rfl
+    refine Prod.ext ?_ ?_
+    · rfl
     change T (S (a,u))=0
     rw [zero,map_zero]
   have home : (a,u)∈chart.source := sH.mem_toOpenPartialHomeomorph_source (f' := e) de (by simp)
-  have hit : line a∈chart.target := center ▸ chart.map_source home
+  have hit : line a∈chart.target := by
+    rw [← center]
+    exact chart.map_source home
   have good : ∀ᶠ p in 𝓝 a,line p∈chart.target :=
     (show Continuous line from continuous_id.prodMk continuous_const).continuousAt.tendsto
       (chart.open_target.mem_nhds hit)
