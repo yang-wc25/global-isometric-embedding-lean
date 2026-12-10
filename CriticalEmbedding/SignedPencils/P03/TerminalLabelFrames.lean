@@ -69,7 +69,7 @@ variable {I Z N V S X : Type*} [Fintype I]
   (hF : ContDiffOn ℝ ∞ (fun z => (supportedRankKernelGraph B hB (C z),sec z)) D)
   (hr : ∀ z ∈ D, Function.Surjective (fderiv ℝ (fun q => (supportedRankKernelGraph B hB (C (q,z.2)),sec (q,z.2))) z.1))
 
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+private local instance tlfSubBilinAddCommGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
 include hO hM hβ hD hpiv hF hr in

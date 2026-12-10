@@ -55,8 +55,10 @@ theorem projected_exact_nullity_charts
       ((rankQSchur_contDiffAt T (F x) hx.2).comp x (hF.contDiffAt (hO.mem_nhds hx.1))).contDiffWithinAt
     have hschur : HasFDerivAt (rankQSchur T) (rankQNormalBlock T) (F w.val) :=
       rankQSchur_hasFDerivAt_self T
-    have hd := hschur.comp w.val
+    have hFd : HasFDerivAt F (fderiv ℝ F w.val) w.val :=
       ((hF.contDiffAt (hO.mem_nhds hw)).differentiableAt (by simp)).hasFDerivAt
+    have hd : HasFDerivAt f ((rankQNormalBlock T).comp (fderiv ℝ F w.val)) w.val :=
+      HasFDerivAt.comp (g := rankQSchur T) (f := F) w.val hschur hFd
     have hsur : Function.Surjective (fderiv ℝ f w.val) := by
       rw [show fderiv ℝ f w.val=(rankQNormalBlock T).comp (fderiv ℝ F w.val) from hd.fderiv]
       exact (rankQNormalBlock_surjective T).comp hs
@@ -119,6 +121,12 @@ def sameMarkRestrictedEvaluation (w : (A × EFrame K Z) × X) :=
 include hM in
 private theorem restrictedEvaluation_smooth :
     ContDiffOn ℝ ∞ (sameMarkRestrictedEvaluation (K := K) M) {w | w.1.1 ∈ O} := by
+  letI : NormedAddCommGroup (StrongDual ℝ X) := ContinuousLinearMap.toNormedAddCommGroup
+  letI : NormedSpace ℝ (StrongDual ℝ X) := inferInstance
+  letI : NormedAddCommGroup (Z →L[ℝ] StrongDual ℝ X) := ContinuousLinearMap.toNormedAddCommGroup
+  letI : NormedSpace ℝ (Z →L[ℝ] StrongDual ℝ X) := inferInstance
+  letI : NormedAddCommGroup (X →L[ℝ] (Z →L[ℝ] StrongDual ℝ X)) := ContinuousLinearMap.toNormedAddCommGroup
+  letI : NormedSpace ℝ (X →L[ℝ] (Z →L[ℝ] StrongDual ℝ X)) := inferInstance
   let f : MaterialCubicOperator Z X →L[ℝ] (X →L[ℝ] (Z →L[ℝ] StrongDual ℝ X)) :=
     ((ContinuousLinearMap.flipₗᵢ ℝ Z X (StrongDual ℝ X)).toLinearMap :
       MaterialCubicOperator Z X →ₗ[ℝ] (X →L[ℝ] (Z →L[ℝ] StrongDual ℝ X))).toContinuousLinearMap

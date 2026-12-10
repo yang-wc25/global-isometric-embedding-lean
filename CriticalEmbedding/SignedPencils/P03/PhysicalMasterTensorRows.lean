@@ -166,13 +166,15 @@ end Matrix
 
 section Original
 
+set_option quotPrecheck false
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
-private local instance {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+private local instance pmtrRelClosed {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] : IsClosed (symmetricSquareRelations E : Set (E ⊗[ℝ] E)) :=
   Submodule.closed_of_finiteDimensional _
 
-private local instance {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+private local instance pmtrSqNorm {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] : NormedAddCommGroup (SymmetricSquare E) :=
   Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations E)
 
@@ -182,15 +184,22 @@ variable {E H M Mark Site Color : Type*} [NormedAddCommGroup E] [InnerProductSpa
     [T2Space M] [CompactSpace M] [TopologicalSpace Mark] [CompactSpace Mark] [Fintype Site]
     {n q k m : ℕ}
 
+private local instance pmtrTangentNormed (x : M) : NormedAddCommGroup (TangentSpace I x) :=
+  inferInstanceAs (NormedAddCommGroup E)
+private local instance pmtrTangentSpace (x : M) : NormedSpace ℝ (TangentSpace I x) :=
+  inferInstanceAs (NormedSpace ℝ E)
+private local instance pmtrTangentFinite (x : M) : FiniteDimensional ℝ (TangentSpace I x) :=
+  inferInstanceAs (FiniteDimensional ℝ E)
+
 local notation "Old" => (stressBundleCore I M).Fiber
 
-private local instance (x : M) : NormedAddCommGroup (Old x) :=
+private local instance pmtrOldNorm (x : M) : NormedAddCommGroup ((stressBundleCore I M).Fiber x) :=
   inferInstanceAs (NormedAddCommGroup (SymmetricSquare E))
 
-private local instance (x : M) : NormedSpace ℝ (Old x) :=
+private local instance pmtrOldSpace (x : M) : NormedSpace ℝ ((stressBundleCore I M).Fiber x) :=
   inferInstanceAs (NormedSpace ℝ (SymmetricSquare E))
 
-private local instance (x : M) : FiniteDimensional ℝ (Old x) :=
+private local instance pmtrOldFinite (x : M) : FiniteDimensional ℝ ((stressBundleCore I M).Fiber x) :=
   Module.Finite.equiv (stressFiberEquiv I M x).symm
 
 /-- A square in the original stress fiber has the expected coefficient
@@ -207,7 +216,7 @@ variable (foot : Mark → M) (layout : MeasuringLayout Site Color (Fin q))
     (sw donor : Site → M → ℝ) (base : M → Fin q → ℝ) (recv : Fin q → Fin 2)
     (diag : ℝ × Mark → Fin q → ℝ) (δ : ℝ) (code : Matrix (Fin k) (Fin m) ℝ)
     (detector : Fin q → Fin m → ℝ)
-    (Harm : (z : ℝ × Mark) → Fin 2 → Fin k → Old (foot z.2) →L[ℝ] ℝ)
+    (Harm : (z : ℝ × Mark) → Fin 2 → Fin k → (stressBundleCore I M).Fiber (foot z.2) →L[ℝ] ℝ)
 
 local notation "held" => NativeStress.originalHeld (I := I) foot layout sw donor base recv diag δ code detector Harm
 local notation "solvedJetAt" z:arg a:arg => mvfderiv I (fun y => solvedScalarFamily layout sw base z.1 y a) (foot z.2)
@@ -396,10 +405,9 @@ theorem original_character_square_score {Names J : Type*} [Fintype Names] [Finty
   intro jet χ
   let idCo := LinearEquiv.refl ℝ (StrongDual ℝ (TangentSpace I x))
   have h := actualRegister_measured_square (basic := reg) (g := pot) x hg idCo A (physicalCovectorBasis b) a t
-  change measuredSquareRow (physicalCovectorBasis b) (mvfderiv I χ x) t=
-    dotProduct (optionalCharacterRows A id
-      (fun i => (pot (reg i) x,(physicalCovectorBasis b).equivFun (mvfderiv I (pot (reg i)) x))) a) t at h
-  simp only [measuredSquareRow_apply,pencilStressReading_apply,physicalCovectorBasis_read] at h
+  dsimp only [idCo, LinearEquiv.refl_apply] at h
+  rw [measuredSquareRow_apply, pencilStressReading_apply] at h
+  simp only [physicalCovectorBasis_read] at h
   rw [materialSquareRow_apply]
   exact h
 
