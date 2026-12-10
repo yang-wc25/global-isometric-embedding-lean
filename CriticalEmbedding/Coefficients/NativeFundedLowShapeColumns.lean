@@ -1,5 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeSmoothedMaterialRows
-import CriticalEmbedding.Endpoint.RealizedShapeHistory
+import CriticalEmbedding.Coefficients.NativeFundedShapeJetWindow
 
 /-! The low comparison radius is fixed at two. The original column is
 the gained transported unit axis of the old frame. The change to the
