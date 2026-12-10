@@ -773,7 +773,8 @@ theorem forcingSeed_mixed_slot_mass {I Cut : Type*} [DecidableEq I] [DecidableEq
   unfold ForcingSeedRate.value mixedActiveSeedRate
   push_cast
   refine congrArg (· * _) (congrArg (HMul.hMul _) (congrArg (HPow.hPow h) ?_))
-  ring
+  simp only [NNReal.val_eq_coe, NNReal.coe_add, NNReal.coe_mul, NNReal.coe_natCast]
+  first | ring | (ring_nf; rfl)
 
 /-- Adding the actual mean and dropping the zero-germ exterior yields
 the mass of the same list of velocity slots used in the Gram. -/
