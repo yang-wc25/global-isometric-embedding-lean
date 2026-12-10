@@ -445,7 +445,7 @@ theorem MixedPhysicalWeight.returned_velocity_mode_window_on_selected_grid
         ((Lᵣ).chart (source (gridSlot a))).symm '' marked (gridSlot a) := by
     intro y hy
     obtain ⟨p,hp,eq⟩ := support a hy
-    exact ⟨p,⟨hp, by change ((Lᵣ).chart (source (gridSlot a))).symm p ∈ _; rw [eq]; exact onCell a hy⟩,eq⟩
+    exact ⟨p,⟨hp, by have h := onCell a hy; rw [← eq] at h; exact h⟩,eq⟩
   apply W.returned_velocity_mode_window_of_occupied_seeds site phase wave N v hv
     (fun a ↦ source (gridSlot a)) (fun a ↦ domain (gridSlot a)) (fun a ↦ samples (gridSlot a))
     (fun a ↦ marked (gridSlot a)) localGeometry localSupport fee native chart chartBudget seed (fun a ↦ gridCut (gridSlot a))
@@ -458,7 +458,7 @@ theorem MixedPhysicalWeight.returned_velocity_mode_window_on_selected_grid
   · intro a _ d _ eq
     change (gridCut (gridSlot a),W.label a) = (gridCut (gridSlot d),W.label d) at eq
     rw [labels a,labels d] at eq
-    exact Fin.ext (by simpa [gridSlot] using congrArg Fin.val (unique eq))
+    exact Fin.ext (by simpa only [Fin.coe_cast] using congrArg Fin.val (unique eq))
   · exact fun a ha ↦ seedPaid a (earlier a ha)
   · exact fun a ha ↦ single a (earlier a ha)
 
@@ -809,7 +809,8 @@ private theorem MixedStageInput.returned_velocity_mode_window_of_native
     K.primaryCount (ForcingSeedRate.fixed count) incoming slot τₚ (add_nonneg P.beta_pos.le P.eta_pos.le) b z hz primaryPaid
   · apply ForcingSeedRate.fixed_pays (Nat.cast_nonneg _)
     simp only [prepaidGridRates,ForcingSeedRate.stageRates,prepaidGridBase,neg_zero,Real.rpow_zero,mul_one]
-    convert S₀.cutCount b z hz
+    refine le_trans (le_of_eq ?_) (S₀.cutCount b z hz)
+    congr 1; congr 1; ext x; simp
   · exact letters
   · exact S₀.unique.injOn
   · intro a _
@@ -872,6 +873,7 @@ theorem MixedStageInput.returned_velocity_mode_window
   refine returnedRate_value_mono (Lₚ).positive (Lₚ).small (Real.rpow_nonneg (Lₚ).positive.le _)
     (add_nonneg P.beta_pos.le P.eta_pos.le) rfl ?_
   have loss := returnedSlot_covers_order (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis m d R K i k earlier
+  dsimp only [mixedActiveSeedRate, ForcingSeedRate.times, ForcingSeedRate.fixed]
   gcongr
 
 /-- The native word fees at the receiving width use the original selected seed sum. -/
