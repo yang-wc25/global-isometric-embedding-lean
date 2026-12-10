@@ -117,7 +117,7 @@ open Installation.NativeAccelerationJets Installation.PolarGap Installation.Puls
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 variable {«ι» : Type*} [Fintype «ι»] {atlas : BufferedScalarAtlas «ι» n M}
 variable (U : PrefixChartCollars atlas «D».beforePulse)
-local notation "ord" t:arg => (fun i : Fin «D».beforePulse => prefixRatio t i.castSucc)
+local notation "ord" t:arg => (fun i : Fin «D».beforePulse => prefixRatio t (Fin.castSucc i))
 local notation "pulseR" t:arg => prefixRatio t (Fin.last «D».beforePulse)
 local notation "termR" τ:arg t:arg => totalRatio τ t
 local notation "Hfixed" τ:arg t:arg => Hdebit ε (ord t) (pulseR t) (termR τ t) strength
@@ -221,9 +221,9 @@ theorem original_preterminal_seed_height (J : ℕ)
     (hs : 0<strength) (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (prices : HistoryCoordinates.GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn) :
-    ∃ initialPrice≥(2:ℝ),∃ upper> (0:ℝ),∃ lower>0,∃ stages>0,∃ column>0,∃ movePrice>0,∀ target>0,∀ τ∈Ioc (0:ℝ) 1,∀ rawTol>0,
-      ∃ t : Fin («D».beforePulse+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ error>0,∃ amax> (0:ℝ),∃ fee> (0:ℝ),
-      ∀ A∈Ioo 0 amax,0<A*(termR τ t) ∧ A*(termR τ t)≤1 ∧ ∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
+    ∃ initialPrice≥(2:ℝ),∃ upper> (0:ℝ),∃ lower>(0:ℝ),∃ stages>(0:ℝ),∃ column>(0:ℝ),∃ movePrice>(0:ℝ),∀ target>(0:ℝ),∀ τ∈Ioc (0:ℝ) 1,∀ rawTol>(0:ℝ),
+      ∃ t : Fin («D».beforePulse+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ error>(0:ℝ),∃ amax> (0:ℝ),∃ fee> (0:ℝ),
+      ∀ A∈Ioo (0:ℝ) amax,0<A*(termR τ t) ∧ A*(termR τ t)≤1 ∧ ∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
         ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((Hfixed τ t).family A) A fee η u,
           OriginalSeedPricedPrefixAt (seed := seed) (q := q) (spray := spray) (hh := hh)
             U initialPrice upper lower stages column movePrice error J t τ target rawTol A fee η u pl := by
@@ -250,10 +250,10 @@ theorem original_preterminal_seed_height (J : ℕ)
     (mul_le_of_le_one_right tau.1.le (Finset.prod_le_one₀ (fun i _ => (ht i).1.le) (fun i _ => (ht i).2))).trans tau.2
   refine ⟨t,ht,err,herr,min early scaleMax,lt_min hearly.1 hmax,fee,hfee,?_⟩
   intro A hA
-  have small : A∈Ioo 0 early := ⟨hA.1,hA.2.trans_le (min_le_left _ _)⟩
-  have old : A∈Ioo 0 a := ⟨hA.1,small.2.trans_le hearly.2⟩
+  have small : A∈Ioo (0:ℝ) early := ⟨hA.1,hA.2.trans_le (min_le_left _ _)⟩
+  have old : A∈Ioo (0:ℝ) a := ⟨hA.1,small.2.trans_le hearly.2⟩
   obtain ⟨unit,_,el⟩ := amplitude A small
-  have paidA : A∈Ioc 0 (min 1 scaleMax) := ⟨hA.1,le_min unit (hA.2.le.trans (min_le_right _ _))⟩
+  have paidA : A∈Ioc (0:ℝ) (min 1 scaleMax) := ⟨hA.1,le_min unit (hA.2.le.trans (min_le_right _ _))⟩
   have hμ := mul_pos hA.1 totalPos
   obtain ⟨η,hη,u,pl,tables⟩ := capped_horizontal_response (h := rawTol) atlas
     ((Hfixed τ t).family (n := n)) (bound A).1 (buy A old) hμ rawGoal (1/4) (by norm_num)
@@ -296,9 +296,9 @@ theorem original_preterminal_early_height (J : ℕ)
     (hs : 0<strength) (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (prices : HistoryCoordinates.GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn) :
-    ∃ upper> (0:ℝ),∃ lower>0,∃ stages>0,∃ column>0,∃ movePrice>0,∀ target>0,∀ τ∈Ioc (0:ℝ) 1,∀ rawTol>0,
-      ∃ t : Fin («D».beforePulse+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ error>0,∃ amax> (0:ℝ),∃ fee> (0:ℝ),
-      ∀ A∈Ioo 0 amax,0<A*(termR τ t) ∧ A*(termR τ t)≤1 ∧ ∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
+    ∃ upper> (0:ℝ),∃ lower>(0:ℝ),∃ stages>(0:ℝ),∃ column>(0:ℝ),∃ movePrice>(0:ℝ),∀ target>(0:ℝ),∀ τ∈Ioc (0:ℝ) 1,∀ rawTol>(0:ℝ),
+      ∃ t : Fin («D».beforePulse+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ error>(0:ℝ),∃ amax> (0:ℝ),∃ fee> (0:ℝ),
+      ∀ A∈Ioo (0:ℝ) amax,0<A*(termR τ t) ∧ A*(termR τ t)≤1 ∧ ∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
         ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((Hfixed τ t).family A) A fee η u,
           OriginalHeightPricedPrefixAt (seed := seed) (q := q) (spray := spray) (hh := hh)
             U upper lower stages column movePrice error J t τ target rawTol A fee η u pl := by
@@ -313,8 +313,8 @@ theorem original_preterminal_early_height (J : ℕ)
   obtain ⟨positive,one,η,hη,u,pl,mean,elliptic,pay⟩ := response A hA
   refine ⟨positive,one,η,hη,u,pl,mean,elliptic,?_⟩
   intro cap hcap
-  obtain ⟨r,small,unit,tables,width,p,e,prefix,_,stage,height,floor,doors⟩ := pay cap hcap
-  exact ⟨r,small,unit,tables,width,p,e,prefix,stage,height,floor,doors⟩
+  obtain ⟨r,small,unit,tables,width,p,e,pricedPayment,_,stage,height,floor,doors⟩ := pay cap hcap
+  exact ⟨r,small,unit,tables,width,p,e,pricedPayment,stage,height,floor,doors⟩
 
 /-- Retain the chart and Gram prices of the same installation. -/
 theorem original_preterminal_early (J : ℕ)
@@ -323,9 +323,9 @@ theorem original_preterminal_early (J : ℕ)
     (hs : 0<strength) (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (prices : HistoryCoordinates.GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn) :
-    ∃ upper> (0:ℝ),∃ lower>0,∃ stages>0,∃ column>0,∀ target>0,∀ τ∈Ioc (0:ℝ) 1,∀ rawTol>0,
-      ∃ t : Fin («D».beforePulse+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ error>0,∃ amax> (0:ℝ),∃ fee> (0:ℝ),
-      ∀ A∈Ioo 0 amax,0<A*(termR τ t) ∧ A*(termR τ t)≤1 ∧ ∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
+    ∃ upper> (0:ℝ),∃ lower>(0:ℝ),∃ stages>(0:ℝ),∃ column>(0:ℝ),∀ target>(0:ℝ),∀ τ∈Ioc (0:ℝ) 1,∀ rawTol>(0:ℝ),
+      ∃ t : Fin («D».beforePulse+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ error>(0:ℝ),∃ amax> (0:ℝ),∃ fee> (0:ℝ),
+      ∀ A∈Ioo (0:ℝ) amax,0<A*(termR τ t) ∧ A*(termR τ t)≤1 ∧ ∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
         ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((Hfixed τ t).family A) A fee η u,
           OriginalPricedPrefixAt (seed := seed) (q := q) (spray := spray) (hh := hh)
             U upper lower stages column error J t τ target rawTol A fee η u pl := by
@@ -348,14 +348,14 @@ the remaining successive ratios first. Every sufficiently small
 positive amplitude has one responding map and one Fourier reading at
 each incoming pulse mark. All absolute radius caps remain available. -/
 theorem original_preterminal_payment (J : ℕ) (τ target rawTol : ℝ)
-    (tau : τ∈Ioc 0 1) (goal : 0<target) (rawGoal : 0<rawTol)
+    (tau : τ∈Ioc (0:ℝ) 1) (goal : 0<target) (rawGoal : 0<rawTol)
     (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (refImm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i,range (χ i)⊆Icc 0 1)
     (hs : 0<strength) (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (prices : HistoryCoordinates.GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn) :
-    ∃ t : Fin («D».beforePulse+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ amax> (0:ℝ),∃ fee> (0:ℝ),
-      ∀ A∈Ioo 0 amax,0<A*(termR τ t) ∧ A*(termR τ t)≤1 ∧ ∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
+    ∃ t : Fin («D».beforePulse+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ amax> (0:ℝ),∃ fee> (0:ℝ),
+      ∀ A∈Ioo (0:ℝ) amax,0<A*(termR τ t) ∧ A*(termR τ t)≤1 ∧ ∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
         ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((Hfixed τ t).family A) A fee η u,
           OriginalPaidPrefixAt (seed := seed) (q := q) (spray := spray) (hh := hh)
             U J t τ target rawTol A fee η u pl := by

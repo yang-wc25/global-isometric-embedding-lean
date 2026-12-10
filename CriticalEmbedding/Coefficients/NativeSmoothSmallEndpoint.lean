@@ -98,8 +98,17 @@ def projectColumns (P : V →L[ℝ] V) (a : EnergyColumnSpace V) :=
 def normalizeColumns (r : ℝ) (P : V →L[ℝ] V) (a : EnergyColumnSpace V) :=
   (r/‖projectColumns P a‖) • projectColumns P a
 
-theorem projectColumns_smooth : ContDiff ℝ ∞ (fun z : (V →L[ℝ] V) × EnergyColumnSpace V => projectColumns z.1 z.2) :=
-  columnCoordinates.contDiff.comp (contDiff_fst.clm_comp (energyColumnOperator.contDiff.comp contDiff_snd))
+theorem projectColumns_smooth : ContDiff ℝ ∞ (fun z : (V →L[ℝ] V) × EnergyColumnSpace V => projectColumns z.1 z.2) := by
+    have op : ContDiff ℝ ∞ (fun a : EnergyColumnSpace V => energyColumnOperator a) :=
+      ContinuousLinearMap.contDiff (𝕜 := ℝ) (E := EnergyColumnSpace V)
+        (F := FourEnergy →L[ℝ] V) (n := ∞) energyColumnOperator
+    have coords : ContDiff ℝ ∞ (fun B : FourEnergy →L[ℝ] V => columnCoordinates B) :=
+      ContinuousLinearMap.contDiff (𝕜 := ℝ) (E := FourEnergy →L[ℝ] V)
+        (F := EnergyColumnSpace V) (n := ∞) columnCoordinates
+    have proj : ContDiff ℝ ∞ (fun z : (V →L[ℝ] V) × EnergyColumnSpace V =>
+        z.1.comp (energyColumnOperator z.2)) :=
+      contDiff_fst.clm_comp (op.comp contDiff_snd)
+    exact coords.comp proj
 
 theorem normalizeColumns_smoothAt (r : ℝ) (P : V →L[ℝ] V) (a : EnergyColumnSpace V) (h : projectColumns P a ≠ 0) :
     ContDiffAt ℝ ∞ (fun z : ℝ × ((V →L[ℝ] V) × EnergyColumnSpace V) => normalizeColumns z.1 z.2.1 z.2.2) (r,P,a) := by
@@ -132,6 +141,9 @@ theorem normalizeColumns_normal (N : Submodule ℝ V) (a : EnergyColumnSpace V) 
   exact N.starProjection_apply_mem _
 
 end Normalization
+
+set_option maxHeartbeats 1600000
+set_option synthInstance.maxHeartbeats 100000
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relationsClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
@@ -175,7 +187,7 @@ local notation "G" => Probe D.atlas → ℝ
 local notation "Nrm" => normalSpace (I := IM) f
 local notation "Hold" => originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
-local notation "Proj" => heldProjection (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+local notation "Proj" => FrozenNormal.heldProjection (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε g
 local notation "KP" => kernelProbe (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε g
@@ -213,7 +225,7 @@ theorem continuous_probeRow (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) 
 /-- The actual Fourier compression of a slow ambient coefficient array.
 The target projection is the original normal projection at this material point. -/
 def weak (a : Array) (k : Marks) : (Hold k).ker →L[ℝ] Nrm k.1 :=
-  ((originalFourierResidual D raw z sf ds k.1 (fun i => ((Nrm k.1).orthogonalProjectionOnto.comp
+  (originalFourierResidual D raw z sf ds k.1 (fun i => ((Nrm k.1).orthogonalProjectionOnto.comp
     (energyColumnOperator (a i))).toLinearMap) k.2.1).toContinuousLinearMap.comp (Hold k).ker.subtypeL
 
 def ambientRead (a : Array) (k : Marks) : G →L[ℝ] Amb :=
@@ -225,7 +237,8 @@ theorem ambientRead_continuous (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j
     Continuous (fun t : Array × Marks => ambientRead D raw z sf ds t.1 t.2) := by
   apply continuous_finset_sum
   intro i _
-  have hrow := (continuous_probeRow b D raw z sf ds hf hflag hsite (lo := lo) (hi := hi) i).comp continuous_snd
+  have hrow : Continuous (fun t : Array × Marks => probeRow D raw z sf ds i t.2) :=
+    (continuous_probeRow b D raw z sf ds hf hflag hsite (lo := lo) (hi := hi) i).comp continuous_snd
   have col : Continuous (fun t : Array × Marks => energyColumnOperator (t.1 i)) :=
     energyColumnOperator.continuous.comp ((continuous_apply i).comp continuous_fst)
   have phase : Continuous (fun t : Array × Marks => integerEnergyValue z.oldRows t.2.2.1 i) :=
@@ -263,7 +276,9 @@ def includeNormal (P : ∀ y : Slo,OldLine n → FourEnergy →L[ℝ] Nrm y.1) (
 theorem includeNormal_energy (P : ∀ y : Slo,OldLine n → FourEnergy →L[ℝ] Nrm y.1) (y : Slo) (i : OldLine n) :
     ‖includeNormal f P y i‖=‖columnCoordinates (P y i)‖ := by
   have sq : ‖includeNormal f P y i‖^2=‖columnCoordinates (P y i)‖^2 := by
-    simp only [PiLp.norm_sq_eq_of_L2] <;> rfl
+    rw [PiLp.norm_sq_eq_of_L2 _ (includeNormal f P y i),
+      PiLp.norm_sq_eq_of_L2 _ (columnCoordinates (P y i))]
+    exact Finset.sum_congr rfl fun _ _ => rfl
   nlinarith [norm_nonneg (includeNormal f P y i),norm_nonneg (columnCoordinates (P y i))]
 
 theorem includeNormal_rank (P : ∀ y : Slo,OldLine n → FourEnergy →L[ℝ] Nrm y.1) (y : Slo) (i : OldLine n) :
@@ -354,10 +369,14 @@ theorem bare_uniform_window (hA : BareAt R A)
     intro i
     have hr : Continuous (fun t : Array × Slo => R i (t.2.1,t.2.2.val)) :=
       (rad i).comp ((continuous_fst.comp continuous_snd).prodMk (continuous_subtype_val.comp (continuous_snd.comp continuous_snd)))
-    exact (normalizeColumns_smoothAt _ _ _ (nz y i)).continuousAt.comp (hr.prodMk (cp i)).continuousAt
+    let inp (t : Array × Slo) := (R i (t.2.1,t.2.2.val),pre i t)
+    have hin : ContinuousAt inp (0,y) := (hr.prodMk (cp i)).continuousAt
+    exact (normalizeColumns_smoothAt (V := Amb) (R i (y.1,y.2.val)) (P y)
+      (A y i+(0:Array) i) (nz y i)).continuousAt.comp (f := inp) hin
   have rank : ∀ᶠ u in 𝓝 (0:Array),∀ y : Slo,
       (∀ i,projectColumns (P y) (A y i+u i)≠0) ∧ allFourRankThree (N u y) := by
-    apply compact_mark_eventually (0:Array)
+    apply compact_mark_eventually (0 : Array) (fun t : Array × Slo =>
+      (∀ i,projectColumns (P t.2) (A t.2 i+t.1 i) ≠ 0) ∧ allFourRankThree (N t.1 t.2))
     intro y
     have current : allFourRankThree (N 0 y) := (fixed y).symm ▸ hA.rank y
     exact (Filter.eventually_all.mpr (live y)).and ((ca y) ((isOpen_allFourRankThree n).mem_nhds current))
@@ -367,9 +386,16 @@ theorem bare_uniform_window (hA : BareAt R A)
   have cprobes := kernelProbe_continuous b D raw z m ρ θ d ds δ C code ε g hf hinner hs paid
   have cr := ambientRead_continuous b D raw z sf ds (lo := lo) (hi := hi) hf hflag hsite
   have cS (k : Marks) : ContinuousAt S (0,k) := by
-    have cn : ContinuousAt (fun q : Array × Marks => N q.1 (slow q.2)) (0,k) :=
-      (ca (slow k)).comp (continuous_fst.prodMk (cslow.comp continuous_snd)).continuousAt
-    have cre := cr.continuousAt.comp (cn.prodMk continuousAt_snd)
+    let slowInput (q : Array × Marks) := (q.1,slow q.2)
+    have slowCont : Continuous slowInput := continuous_fst.prodMk (cslow.comp continuous_snd)
+    have nc : ContinuousAt (fun t : Array × Slo => N t.1 t.2) (slowInput (0,k)) := ca (slow k)
+    have sc : ContinuousAt slowInput (0,k) := slowCont.continuousAt
+    have composite := nc.comp (f := slowInput) sc
+    have cn : ContinuousAt (fun q : Array × Marks => N q.1 (slow q.2)) (0,k) := composite
+    let readInput (q : Array × Marks) := (N q.1 (slow q.2),q.2)
+    have readCont : ContinuousAt readInput (0,k) := cn.prodMk continuousAt_snd
+    have cre : ContinuousAt (fun q : Array × Marks => Read (N q.1 (slow q.2)) q.2) (0,k) :=
+      cr.continuousAt.comp (f := readInput) readCont
     have cproj : Continuous (fun q : Array × Marks => (Nrm q.2.1).starProjection) := proj.comp (continuous_fst.comp continuous_snd)
     have maps := cre.clm_comp (cprobes.comp continuous_snd).continuousAt
     exact (cproj.continuousAt.clm_comp (maps.clm_comp continuousAt_const)).add
@@ -391,7 +417,7 @@ theorem bare_uniform_window (hA : BareAt R A)
   intro k v
   obtain ⟨t,hit,bound⟩ := ok.2 k (v:Amb)
   let q := Proj k (ProbeRetraction.original D k.1 t.1)
-  let Q : (Hold k).ker := ⟨q,(heldProjection_spec D raw z m ρ θ d ds δ C code ε g k (paid k) _).1⟩
+  let Q : (Hold k).ker := ⟨q,(FrozenNormal.heldProjection_spec D raw z m ρ θ d ds δ C code ε g k (paid k) _).1⟩
   have pre := unstack (Nrm k.1) (Read (N u (slow k)) k) (KP k) v t hit
   exact ⟨t.1,(norm_fst_le t).trans bound,Q,rfl,(ambientRead_weak D raw z m ρ sf θ d ds ε δ C code f (N u (slow k)) k Q).symm.trans pre⟩
 
@@ -433,7 +459,7 @@ theorem smooth_small_endpoint (ord : lo≤hi) (hA : BareAt R A)
   let P (y : M×ℝ) := (Nrm y.1).starProjection
   have hP : ContMDiff IS 𝓘(ℝ,Amb →L[ℝ] Amb) ∞ P := (smooth_immersion_normal_projection (I := IM) f href imm).comp contMDiff_fst
   have near : ∀ᶠ u in 𝓝 (0:Array),∀ y : Slo,‖N u y-A y‖<η := by
-    apply compact_mark_eventually (0:Array)
+    apply compact_mark_eventually (0 : Array) (fun t : Array × Slo => ‖N t.1 t.2 - A t.2‖ < η)
     intro y
     have hnorm : ContinuousAt (fun t : Array × Slo => N t.1 t.2) (0,y) := by
       apply continuousAt_pi.mpr
@@ -445,15 +471,20 @@ theorem smooth_small_endpoint (ord : lo≤hi) (hA : BareAt R A)
       have cr : Continuous (fun t : Array × Slo => R i (t.2.1,t.2.2.val)) := ((rad i).continuous).comp
         ((continuous_fst.comp continuous_snd).prodMk (continuous_subtype_val.comp (continuous_snd.comp continuous_snd)))
       have nz := ((window 0 (by simpa using hr)).1 y).1 i
-      exact (normalizeColumns_smoothAt _ _ _ nz).continuousAt.comp
-        (cr.prodMk (proj.prodMk arg)).continuousAt
+      let inp (t : Array × Slo) :=
+        (R i (t.2.1,t.2.2.val),(Nrm t.2.1).starProjection,A t.2 i+t.1 i)
+      have hin : ContinuousAt inp (0,y) := (cr.prodMk (proj.prodMk arg)).continuousAt
+      exact (normalizeColumns_smoothAt (V := Amb) (R i (y.1,y.2.val)) (Nrm y.1).starProjection
+        (A y i+(0:Array) i) nz).continuousAt.comp (f := inp) hin
     have fixed : N 0 y=A y := by
       funext i
       change normalizeColumns _ _ (A y i+0)=_
       rw [add_zero]
       exact normalizeColumns_fixed _ _ (posR y i) (hA.normal y i) (hA.energy y i)
     apply ((hnorm.sub (hA.continuous.comp continuous_snd).continuousAt).norm).eventually_lt continuousAt_const
-    simpa only [fixed,sub_self,norm_zero] using eta
+    change ‖N 0 y - A y‖ < η
+    rw [fixed, sub_self, norm_zero]
+    exact eta
   obtain ⟨s,hs₀,ball⟩ := Metric.mem_nhds_iff.mp near
   obtain ⟨T,hT,close⟩ := smoothOnCompact (I := IS) slab (isCompact_univ.prod isCompact_Icc) (fun y => A (retract y))
     (hA.continuous.comp cont) (lt_min hr hs₀)
@@ -464,7 +495,7 @@ theorem smooth_small_endpoint (ord : lo≤hi) (hA : BareAt R A)
   have add (y : Slo) (i : OldLine n) : A y i+u y i=T (y.1,y.2.val) i := by
     change A y i+(T (y.1,y.2.val) i-A y i)=_
     abel
-  have on (y : Slo) : N (u y) y=B (y.1,y.2.val) := by funext i; simp only [normalized,B,P,add]
+  have onSlab (y : Slo) : N (u y) y=B (y.1,y.2.val) := by funext i; simp only [normalized,B,P,add]
   let O : Set (M × ℝ) := ⋂ i : OldLine n, {y | projectColumns (P y) (T y i)≠0 ∧ 0<R i y}
   have op : IsOpen O := isOpen_iInter_of_finite fun i =>
     (isOpen_ne_fun (projectColumns_smooth.continuous.comp (hP.continuous.prodMk ((continuous_apply i).comp hT.continuous))) continuous_const).inter
@@ -483,15 +514,19 @@ theorem smooth_small_endpoint (ord : lo≤hi) (hA : BareAt R A)
     have present := (mem_iInter.mp hy i).1
     have ev := (contMDiff_pi_module_iff.mp hT i).contMDiffAt (x := y)
     have mat := (hP.contMDiffAt (x := y)).prodMk_space ev
-    exact (normalizeColumns_smoothAt _ _ _ present).contMDiffAt.comp y (((rad i).contMDiffAt).prodMk_space mat)
+    have input := ((rad i).contMDiffAt (x := y)).prodMk_space mat
+    have normAt := (normalizeColumns_smoothAt (V := Amb) (R i y) (P y) (T y i) present).contMDiffAt
+    have composed := normAt.comp y (f := fun x => (R i x, P x, T x i)) input
+    exact composed
   · intro y hy i
     obtain ⟨nz,pos'⟩ := mem_iInter.mp hy i
-    exact ⟨normalizeColumns_normal _ _ _,normalized_norm _ pos'.le _ _ nz⟩
+    exact ⟨normalizeColumns_normal (Nrm y.1) (T y i) (R i y),
+      normalized_norm (R i y) pos'.le (P y) (T y i) nz⟩
   · intro y
-    rw [← on y]
+    rw [← onSlab y]
     exact ⟨ball (by simpa only [Metric.mem_ball,dist_zero_right] using (small y).trans_le (min_le_right _ _)) y,((win y).1 y).2⟩
   · intro k v
-    rw [← on (k.1,k.2.2)]
+    rw [← onSlab (k.1,k.2.2)]
     exact (win (k.1,k.2.2)).2 k v
 
 #print axioms bare_of_normal_family
