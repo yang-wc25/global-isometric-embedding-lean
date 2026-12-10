@@ -1,0 +1,61 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-1796902758617",
+  "timestamp_utc": "2026-12-10T11:40:49Z",
+  "commit_sha": "6b1728be0ce2447b6dd6a31f5389fbbeb2fc0861",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 7,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeElectedInitialCharge"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.funded_cutoff_times_strength",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.elected_initial_event_bound",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.elected_initial_copy_charge",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.elected_funded_atlas_receipt"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeElectedInitialCharge.lean": {
+      "bytes": 19793,
+      "git_blob_sha": "e58fbe663b0e1dba3515126faf9a672d8855b139"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeElectedInitialCharge",
+      "exit_code": 1,
+      "duration_sec": 78.47,
+      "output_bytes": 2594543
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 106.26
+}
