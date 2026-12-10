@@ -157,7 +157,7 @@ theorem MixedIntegerWord.prepaidMaterialCell_input («D» : Word) (j : S ≃ₗ[
       obtain ⟨maskJet,maskFee,a,aFee,b,c⟩ := v.bounds
       have self := sameChart_seed_transition e v.patch (v.inside.trans inside)
       let R := (e : M → X) ∘ (e.symm : X → M)
-      have im : R '' ({z}:Set X) = {z} := by rw [Set.image_singleton,(self.2.2 z v.hit).1]
+      have im : R '' ({z}:Set X) = {z} := by rw [Set.image_singleton]; dsimp only [R]; rw [(self.2.2 z v.hit).1]
       have sing : ({z}:Set X) ⊆ v.patch := Set.singleton_subset_iff.2 v.hit
       have paid := quarticFoldedSourceRows_prepaid_seed j ku kv kz e e «D».label i mask N ell one
         v.patch v.patch {z} «D».outerBody v.openPatch v.openPatch sing v.firstFees v.secondFees v.thirdFees 1 v.cutoffFee
@@ -408,7 +408,7 @@ theorem fullIntegerVelocityOperators_zero_off_positions {W : QuarticWeight n M}
     simp
   simp only [fullIntegerVelocityOperators,weightRealSlot,weightImagSlot]
   rw [zeroVel _ r,zeroVel _ i]
-  simp
+  exact Prod.ext (by ext v; simp) (by ext v; simp)
 
 /-- Price the active physical positions at the observation, and give
 every inactive position price zero using its two actual support germs.
