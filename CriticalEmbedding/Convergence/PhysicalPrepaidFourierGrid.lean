@@ -127,7 +127,7 @@ variable {Cut : Type*} [Fintype Cut]
 variable (site : MixedPhysicalSite κ «ι» n M) (phase : κ → M → ℝ) (wave : κ → ℝ) (U V Z : MixedPhysicalWeight κ n M) (i : Fin 3)
 local notation "Lₚ" => site.withMaterialPhases phase wave
 variable (G : MixedFourierCells (Cut := Cut) (S := S) (F := F) (q := q) (site.withMaterialPhases phase wave) U V Z i)
-variable (j : S ≃ₗ[ℝ] SymmetricSquare X)
+variable (j : S ≃ₗ[ℝ] SymmetricSquare (E n))
 local notation "labels" => (fun c ↦ selectedReturnWordSet (G.palette c) (i.val+2) (G.window c) ((Lₚ).forcing U V Z i (G.origin c)))
 local notation "slots" => Fintype.card (MixedGridEntries labels)
 local notation "raw" => mixedGridWord Lₚ labels G.origin G.geometry
@@ -144,7 +144,7 @@ local notation "budget" => (foldedPhysicalSeedRate j order 1 cut primary second 
 both material phases of the grid slot after purchasing a seed. -/
 theorem prepaid_word_eq (a : Fin slots) : paidWord a = {(old a) with seed := budget} := rfl
 
-variable (d m : ℕ) (C K T δ : ℝ) (value : «ι» → X → ℝ) (error : «ι» → X → ℕ → ℝ)
+variable (d m : ℕ) (C K T δ : ℝ) (value : «ι» → E n → ℝ) (error : «ι» → E n → ℕ → ℝ)
 local notation "data" => mixedComponentData paidWord j (Lₚ).chart d m (Lₚ).slope (Lₚ).amplitude C K T δ value error
 local notation "baseData" => mixedComponentData old j (Lₚ).chart d m (Lₚ).slope (Lₚ).amplitude C K T δ value error
 local notation "unitData" => mixedComponentData (fun a ↦ {(old a) with seed := 1}) j (Lₚ).chart d m
