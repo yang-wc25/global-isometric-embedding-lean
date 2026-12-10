@@ -155,7 +155,7 @@ variable (U : PrefixChartCollars atlas «D».beforePulse)
 vertical margins of the very same smooth closed embedding. -/
 def EmbeddedMetricStart (height₀ : M → CriticalEmbedding.E Q) (cb₀ db₀ : ℝ)
     (last : M → Target) (r₀ : Installation.TerminalMetricBudget.Scale) (slope₀ : ℝ) : Prop :=
-  ContMDiff IM 𝓘(ℝ,Target) ∞ last ∧ IsClosedEmbedding last ∧
+  ContMDiff IM 𝓘(ℝ,Target) ∞ last ∧ Topology.IsClosedEmbedding last ∧
   (letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
    Draft.heightMargins (criticalHeightReadout n h₇ ∘ last)
      (fun x y : M => (riemannianEDist IM x y).toReal) (cb₀/2) (db₀/2)) ∧
