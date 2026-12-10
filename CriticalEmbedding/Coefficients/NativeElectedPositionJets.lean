@@ -112,7 +112,8 @@ local notation "anchor" => Table zeroTime
 local notation "reference" => Debit (fun _ => 1) 1 1 1
 
 variable {«ι» : Type*} [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M)
-local notation "invAt" a:arg => ((atlas.chart a).symm : Model → M)
+private abbrev positionChartInverse (a : «ι») : Model → M := (atlas.chart a).symm
+local notation "invAt" a:arg => positionChartInverse atlas a
 local notation "atTable" a:arg t:arg => terminalFourierChartData (Table t) (invAt a)
 local notation "atDebit" a:arg o:arg p:arg t:arg s:arg => terminalDebitChartData (Debit o p t s) (invAt a)
 local notation "base" a:arg => terminalDebitChartData reference (invAt a)
@@ -120,7 +121,6 @@ local notation "Target" => CriticalEmbedding.E (criticalDim n)
 local notation "WindowAt" a:arg => Window (Register n) (Installation.TerminalMetricBudget.InstalledPacket.Label (base a))
   (Fin «D».beforePulse) (Fin 2) n (criticalDim n) (criticalDim n)
 local notation "EventAt" a:arg => MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label (base a)) (criticalDim n)
-local notation "Split" => (∀ x : M, WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target)
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code seed σ weight weak fields B spray q atlas}
 
@@ -129,7 +129,7 @@ named donor and tangential terms, at every observed point of the
 actual window. -/
 def ElectedPositionJetsAt (a : «ι») (J : ℕ) (U : Set Model)
     (initial : EventAt a → ℝ) (hist : HistoryPrices) (price : ℝ) : Prop :=
-  ∀ (o : Fin «D».beforePulse → ℝ) (up rt held : ℝ) (t : M → Pulse) (L : Split) (w : WindowAt a),
+  ∀ (o : Fin «D».beforePulse → ℝ) (up rt held : ℝ) (t : M → Pulse) (L : ∀ x : M, WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target) (w : WindowAt a),
     let T := atTable a t
     let H := atDebit a o up rt held
     w.main=packet T H (fun y => positionWeakReader (L ((invAt a) y)))
@@ -149,7 +149,7 @@ private theorem position_chart_reading_smooth (hf : ∀ i,ContMDiff IM 𝓘(ℝ,
   have slow : ContMDiff IM 𝓘(ℝ,Register n → ℝ) ∞ (anchor).slow :=
     masterSlowMap_smooth (fundedTorusAxis n) raw hf
   have coord (j : Register n) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x => (anchor).slow x j) :=
-    (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Register n => ℝ) j).contDiff.comp_contMDiff slow
+    (contMDiff_pi_module_iff.mp slow) j
   have rd : ContMDiff IM 𝓘(ℝ,ℝ) ∞ ((anchor).read k) :=
     ContMDiff.sum (fun j _ => contMDiff_const.mul (coord j))
   have readOn : ContDiffOn ℝ ∞ ((anchor).read k ∘ invAt a) U :=
