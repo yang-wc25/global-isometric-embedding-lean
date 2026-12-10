@@ -262,7 +262,7 @@ theorem elected_smooth_graph_seed (hf : ContMDiff IM 𝓘(ℝ,ReferenceAmbient n
       left (actualPolarOperator (newN x).starProjection (old x).starProjection (B x ej).val)
     rw [← actualNormalPolarEquiv_operator (newN x) (old x) (door x)] <;>
       simp only [ContinuousLinearMap.comp_apply,
-        Submodule.orthogonalProjectionOnto_mem_subspace_eq_self]
+        Submodule.orthogonalProjectionOnto_mem_subspace_eq_self] <;> rfl
   have vert := actualHeightColumns_vertical_contMDiff (N:=(2*n-1)+(«D».beforePulse+1)) rfl
     data₁ f u height h₀ hu hh hi door weak hw
   intro i
