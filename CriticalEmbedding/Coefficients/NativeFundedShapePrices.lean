@@ -75,7 +75,7 @@ private abbrev expandedMainPrices (H : SlowDebit.FourPartData Ord Res Ax Mode Si
     Sum.elim (fun _ => P+((m+1:ℕ):ℝ)*amt) (fun _ => amt)
   accel := fun i => ∑ c : Bool × Fin 2, ‖shapeSlotInsertion (N:=N) c.1 c.2‖*
     Sum.elim weakSlot (fun (j : MasterEntry H) (c : Bool × Fin 2) => if c.1=false ∧ c.2=0 then
-      |-(H.masterAmplitude*H.code j.1 j.2.2.1)|*C else 0) i c
+      |-(H.masterAmplitude*H.code j.1 j.2.2.1)| * C else 0) i c
   rMask := fun _ => r
   rTransport := fun _ => r
   rAccel := fun _ => r
