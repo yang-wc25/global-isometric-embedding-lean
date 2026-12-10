@@ -255,17 +255,17 @@ theorem elected_chart_working_window (pull : Model → M) (pulse : M → Pulse)
       (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (σ:=σ)
       (weight:=weight) (weak:=weak) (fields:=fields) pull ψ o p t s)
   let R := fun y => L (pull y)
-  let axes := fun (i : Ax) (y : Model) => fundedTerminalNamedAxis (R y) i
+  let axes := fun (i : Ax) (y : Model) => fundedTerminalNamedAxis (R y) (id i)
   have mainEq : fundedCarriedMainPacket T H R id = fundedCarriedMainPacket T Ha R id := by
     unfold fundedCarriedMainPacket packet
     congr 1 <;> funext i <;> cases i <;> rfl
-  have sizeEq : receivingScale H axes (fun i => size i ∘ pull) =
-      receivingScale Ha axes (fun i => size i ∘ pull) := by
+  have sizeEq : receivingScale H axes (fun i => size (id i) ∘ pull) =
+      receivingScale Ha axes (fun i => size (id i) ∘ pull) := by
     funext a y
     rcases a with ⟨i,k⟩
     cases i <;> rfl
-  have firstEq : receivingFirst H (fun i => fderiv ℝ (phase i ∘ pull)) =
-      receivingFirst Ha (fun i => fderiv ℝ (phase i ∘ pull)) := by
+  have firstEq : receivingFirst H (fun i => fderiv ℝ (phase (id i) ∘ pull)) =
+      receivingFirst Ha (fun i => fderiv ℝ (phase (id i) ∘ pull)) := by
     funext i y
     cases i <;> rfl
   rw [fixed]
