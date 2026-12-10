@@ -167,7 +167,7 @@ theorem exists_funded_packet_jet_room
         ∀ target : (S →L[ℝ] Eu q) × (X →L[ℝ] (S →L[ℝ] Eu q)),
           dist (physicalShapeJetAt model y) target ≤ radius/4 →
           dist (physicalShapeJetAt oldShape y) target < 3*radius/4 := by
-  obtain ⟨K₀,hK₀,fit⟩ := exists_fourPart_terminalPhysicalShape_budget
+  obtain ⟨K₀,hK₀,fit⟩ := exists_fourPart_terminalPhysicalShape_budget.{_, _, _, _, _, _, _, _, _, _, 0}
     (κ:=Donor) (G:=Copy) (q:=q) J hJ j T base init K Ω hK hΩ hKΩ hp he hi
   let gain := ‖terminalTensorStressRead (q:=q) j‖
   obtain ⟨c,hc,guard⟩ := exists_terminalShape_guard_prices (ρ:=radius/2) (gain:=gain)
