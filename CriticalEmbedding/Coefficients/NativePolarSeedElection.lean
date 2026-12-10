@@ -52,14 +52,14 @@ theorem exists_reference_polar_chart_cover {f : M→Amb}
   · intro x
     exact ⟨x,by simp [referencePolarPatch]⟩
 
-variable («D» : NativeInventory IM M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ)
+variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ)
   (z : NativeInteger n pos Nmin) (m : MasterChoices n) (ρ : OldLine n→M→ℝ)
   (θ : Fin 2→M→ℝ) (ds σ : RetainedSite n («D».beforePulse+1)→M→ℝ) (ε strength : ℝ)
-  (weight : Fin 4→M→ℝ) {f : M→Amb} (weak : Fin 4→M→Amb)
+  (weight : Fin 4→M→ℝ) {f : M→(ReferenceAmbient n)} (weak : Fin 4→M→(ReferenceAmbient n))
   (fields : ReferencePulseFields (f:=f) weight weak)
-  (u : M→Amb) (height : M→CriticalEmbedding.E H) (s : ℝ) (h₇ : 7≤n)
-  (hu : ContMDiff IM 𝓘(ℝ,Amb) ∞ u) (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E H) ∞ height)
-  (hi : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) u x)) (door : ProjectionDoor (n:=n) f u)
+  (u : M→(ReferenceAmbient n)) (height : M→CriticalEmbedding.E ((n-2)*(n-1)/2)) (s : ℝ) (h₇ : 7≤n)
+  (hu : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,(ReferenceAmbient n)) ∞ u) (hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
+  (hi : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,(ReferenceAmbient n)) u x)) (door : ProjectionDoor (n:=n) f u)
 
 private theorem polar_height_smooth (A : M → CriticalEmbedding.E H)
     (hA : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E H) ∞ A) :
@@ -92,7 +92,7 @@ local notation "Nrm" => normalSpace (I:=IM) f
 
 variable {«ι» : Type*} [Fintype «ι»] {atlas : BufferedScalarAtlas «ι» n M} {U : PrefixChartCollars atlas «D».beforePulse}
   (rooms : FundedPolarChartCover atlas U (referencePolarPatch f))
-  {q : ℕ} (names : Fin q≃Fin «D».beforePulse⊕(Unit⊕Rest))
+  {q : ℕ} (names : Fin q≃Fin «D».beforePulse⊕(Unit⊕Fin ((2*n-1)-n)))
 
 /-- Retain both realizations of the same normal basis. The comparison
 with the original reference basis is later used to identify payer rows. -/
