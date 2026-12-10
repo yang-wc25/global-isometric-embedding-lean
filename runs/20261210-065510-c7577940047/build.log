@@ -1,0 +1,92 @@
+$ lake build CriticalEmbedding.Coefficients.NativePhysicalGradeBall
+[exit=0 duration=5.21s]
+⚠ [2457/2522] Replayed CriticalEmbedding.NewBatch06.TransversePlane
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2458/2522] Replayed CriticalEmbedding.NewBatch06.TransversePlaneRestriction
+warning: CriticalEmbedding/NewBatch06/TransversePlaneRestriction.lean: imports `Mathlib.LinearAlgebra.LinearIndependent.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2499/2522] Replayed CriticalEmbedding.NewBatch06.QuadraticRatioBracket
+warning: CriticalEmbedding/NewBatch06/QuadraticRatioBracket.lean: imports `Mathlib.Analysis.Calculus.Deriv.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/QuadraticRatioBracket.lean: imports `Mathlib.NumberTheory.Real.Irrational` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2500/2522] Replayed CriticalEmbedding.Correction.Phase1.AlgebraChecks
+info: CriticalEmbedding/Correction/Phase1/AlgebraChecks.lean:66:0: 'CriticalEmbedding.Correction.Phase1.shiftedCurlFloor_of_diophantine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/AlgebraChecks.lean:67:0: 'CriticalEmbedding.Correction.Phase1.finiteCorrection_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2520/2522] Replayed CriticalEmbedding.NewBatch06.QuadraticDiophantine
+warning: CriticalEmbedding/NewBatch06/QuadraticDiophantine.lean: imports `Mathlib.Algebra.Polynomial.Degree.SmallDegree` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/QuadraticDiophantine.lean: imports `Mathlib.NumberTheory.Transcendental.Liouville.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2522/2522] Built CriticalEmbedding.Coefficients.NativePhysicalGradeBall (3.0s)
+warning: CriticalEmbedding/Coefficients/NativePhysicalGradeBall.lean: imports `Mathlib.Analysis.Calculus.ContDiff.RCLike` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/NativePhysicalGradeBall.lean:68:55: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Coefficients/NativePhysicalGradeBall.lean:68:55: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/Coefficients/NativePhysicalGradeBall.lean:123:49: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Coefficients/NativePhysicalGradeBall.lean:123:53: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Coefficients/NativePhysicalGradeBall.lean:123:53: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+info: CriticalEmbedding/Coefficients/NativePhysicalGradeBall.lean:174:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_finite_grade_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/NativePhysicalGradeBall.lean:175:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalFiniteGradeWindow.moving_centers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2522 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=3.46s]
+CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_quadratic_linear_floor : ∀ (q : ℚ),
+  ∃ η, 0 < η ∧ ∀ (j : ℕ), 0 < j → ∀ (i : ℤ), η / ↑j ≤ |↑j * CriticalEmbedding.NewBatch06.quadraticSurd q - ↑i|
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_quadratic_linear_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_finite_grade_window : ∀ {X : Type u_1}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (pos neg : X → ℝ) (x : X) (q : ℚ) {c : ℝ},
+  0 < c →
+    (∀ᶠ (y : X) in nhds x, neg y < -c) →
+      ContDiffAt ℝ (↑⊤) (fun y => pos y / |neg y|) x →
+        CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalFiniteGradeWindow pos neg x q
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_finite_grade_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalFiniteGradeWindow.moving_centers : ∀ {X : Type u_1}
+  {Y : Type u_2} [inst : PseudoMetricSpace X] [inst_1 : TopologicalSpace Y] {pos neg : X → ℝ} {x : X} {q : ℚ},
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalFiniteGradeWindow pos neg x q →
+    ∀ (center : Y → X) (y₀ : Y),
+      center y₀ = x →
+        ContinuousAt center y₀ →
+          (∀ᶠ (y : Y) in nhds y₀, pos (center y) / |neg (center y)| = CriticalEmbedding.NewBatch06.quadraticSurd q) →
+            ∃ O,
+              IsOpen O ∧
+                y₀ ∈ O ∧
+                  ∃ width price,
+                    0 < width ∧
+                      0 < price ∧
+                        ∀ y ∈ O,
+                          ∀ (K : ℕ),
+                            0 < K →
+                              ∀ z ∈ Metric.closedBall (center y) (width / ↑K ^ 2),
+                                neg z < 0 ∧
+                                  ∀ (u v : ℕ),
+                                    u + 1 ≤ K →
+                                      price / (↑u + 1) ≤ |(↑u + 1) * pos z + (↑v + 1) * neg z| ∧
+                                        0 < |(↑u + 1) * pos z + (↑v + 1) * neg z|
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalFiniteGradeWindow.moving_centers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
