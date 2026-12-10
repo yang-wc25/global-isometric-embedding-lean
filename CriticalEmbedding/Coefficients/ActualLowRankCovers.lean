@@ -293,9 +293,8 @@ coefficient carry their complete 2(h−2) codimension. In these charts
 the low coefficient and all the other positive-energy coefficients vary;
 the nominated first root and polynomial are retained. -/
 theorem original_low_first_cover (hn : 100≤n) (hR : ∀ i,0<R i) (κ : ℝ)
-    (frames : NativeOptionalFramesOn (E := E₀) (H := E₀) (I := I₀) (M := M) (n := n)
-      (pos := pos) (Nmin := Nmin) (D := D) (metric := metric) (code := code)
-      raw z sf ds b m ρ θ d lo hi δ C ε κ)
+    (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i)) (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols) :
     let total := Module.finrank ℝ HostCoeffs+Module.finrank ℝ P
     let cod := n+1-n/20
@@ -481,9 +480,8 @@ least n+6. Over the original nonpolar incidence, every marked lift over
 that set is represented in the smooth chart images of codimension at least
 n+6−c. In particular low coefficients have been included on both sides. -/
 theorem original_exceptional_parameter_and_mark_covers (hn : 100≤n) (hR : ∀ i,0<R i) (κ : ℝ)
-    (frames : NativeOptionalFramesOn (E := E₀) (H := E₀) (I := I₀) (M := M) (n := n)
-      (pos := pos) (Nmin := Nmin) (D := D) (metric := metric) (code := code)
-      raw z sf ds b m ρ θ d lo hi δ C ε κ)
+    (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i)) (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols) :
     let total := Module.finrank ℝ HostCoeffs+Module.finrank ℝ P
     let cod := n+1-n/20
