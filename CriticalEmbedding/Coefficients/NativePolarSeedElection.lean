@@ -100,11 +100,11 @@ structure OriginalPolarSeeds where
   basis : ∀ a x : M,CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x
   original : ∀ a x : M,CriticalEmbedding.E q →ₗᵢ[ℝ] normalSpace (I:=IM) old x
   critical : ∀ a x : M,CriticalEmbedding.E q →ₗᵢ[ℝ] normalSpace (I:=IM) physical x
-  original_columns : ∀ a,recipeInitialColumns names old (original a) oldCols.weak=oldCols
+  original_columns : ∀ a,recipeInitialColumns names old (original a) (oldCols).weak=oldCols
   horizontal_read : ∀ a x (i : Rest),
     (original a x ((EuclideanSpace.basisFun (Fin q) ℝ) (names.symm (.inr (.inr i))))).val =
       refRead x (basis a x ((EuclideanSpace.basisFun Rest ℝ) i))
-  critical_columns : ∀ a,recipeInitialColumns names physical (critical a) crit.weak=crit
+  critical_columns : ∀ a,recipeInitialColumns names physical (critical a) (crit).weak=crit
   critical_read : ∀ a x y,(critical a x y).val=HistoryCoordinates.inventoryGraphCoordinates «D» h₇ (original a x y).val
   regular : ∀ a i,ContMDiffOn IM 𝓘(ℝ,Tgt) ∞
     (fun x => (critical a x ((EuclideanSpace.basisFun (Fin q) ℝ) i)).val)
@@ -221,7 +221,8 @@ theorem OriginalPolarSeeds.basis_chart_smoothAt
   have opened : IsOpen (referencePolarPatch f (rooms.frame a)) :=
     isOpen_lt (((smooth_immersion_normal_projection (I:=IM) f href hiRef).continuous.sub
       continuous_const).norm) continuous_const
-  have hB := (seeds.basis_regular href hiRef a).contMDiffAt (opened.mem_nhds hp)
+  have hB := (OriginalPolarSeeds.basis_regular «D» raw z m ρ θ ds σ ε strength weight weak fields
+    u height s h₇ hu hh hi door rooms names seeds href hiRef a).contMDiffAt (opened.mem_nhds hp)
   have hc := (contMDiffOn_extChartAt_symm (I:=IM) (n:=∞) c).contMDiffAt
     ((isOpen_extChartAt_target (I:=IM) c).mem_nhds hv)
   exact (hB.comp v hc).contDiffAt
@@ -239,7 +240,8 @@ theorem OriginalPolarSeeds.scaled_basis_differentiableAt
     DifferentiableAt ℝ (fun v : X =>
       let x := (extChartAt IM c).symm (center+scale • v)
       (Nrm x).subtypeL.comp (seeds.basis a x).toContinuousLinearEquiv.toContinuousLinearMap) y := by
-  have hB := seeds.basis_chart_smoothAt href hiRef a c (center+scale • y) hy hp
+  have hB := OriginalPolarSeeds.basis_chart_smoothAt «D» raw z m ρ θ ds σ ε strength weight weak fields
+    u height s h₇ hu hh hi door rooms names seeds href hiRef a c (center+scale • y) hy hp
   have affine : DifferentiableAt ℝ (fun v : X => center+scale • v) y := by fun_prop
   exact (hB.differentiableAt (by simp)).comp y affine
 
