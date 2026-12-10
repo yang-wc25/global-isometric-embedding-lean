@@ -280,7 +280,7 @@ theorem current_kernel_graph_at (ord : lo≤hi) (hn : 2≤n) (radius : OldLine n
   have onto : Surjective (comp q) := by
     rw [same]
     have h : Surjective (native q) :=
-      (spray_compression_surjective_iff «D» raw z m ρ sf θ d ds ε δ C code ord v _
+      (spray_compression_surjective_iff (f := f) «D» raw z m ρ sf θ d ds ε δ C code ord v (Ω q v.1)
         (normal q)).mpr epi
     exact h.comp e.surjective
   refine ⟨onto,?_,?_⟩
@@ -288,7 +288,7 @@ theorem current_kernel_graph_at (ord : lo≤hi) (hn : 2≤n) (radius : OldLine n
     have read (w : HW ord v) : comp p w =
         wk (fun l => columnCoordinates (Ω p v.1 ((sprayLabel n).symm l))) (sprayMark ord v) (old w) := by
       rw [same]
-      exact spray_compression_eq «D» raw z m ρ sf θ d ds ε δ C code ord v _ (normal p) (e w)
+      exact spray_compression_eq (f := f) «D» raw z m ρ sf θ d ds ε δ C code ord v (Ω p v.1) (normal p) (e w)
     ext t
     constructor
     · rintro ⟨w,hw,rfl⟩
