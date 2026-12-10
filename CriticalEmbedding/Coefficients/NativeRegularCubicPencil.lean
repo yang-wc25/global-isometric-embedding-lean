@@ -364,7 +364,7 @@ the same elected raw rotation, original labels and original integer mask. -/
 theorem MaterialKernelPatch.original_regular_direction_bad_charts
     (tail : 1000000000≤n) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     {κ : ℝ} (geom : Runtime κ) (q : Parameter) (s : Point P) (hq : (q,s.1)∈P.rawSource)
-    (second : (P.rawRead (q,s.1)).2=s.2) (onto : Surjective (MC radius B (materialRawDecode q) (Kmark s)))
+    (second : (P.rawRead (q,s.1)).2=s.2) (onto : Surjective (MC radius B (materialRawDecode (n := n) q) (Kmark s)))
     (pivot : CubicWitnessPivot Cov ℝ)
     (fiber : ∀ (T : Set (Fin 4 → RealChartSpace Dim₄))
       (φ : (Fin 4 → RealChartSpace Dim₄) → Dirs) (z : Fin 4 → RealChartSpace Dim₄),
@@ -372,7 +372,7 @@ theorem MaterialKernelPatch.original_regular_direction_bad_charts
         ∃ w∈T,(q,φ w)∉P.ambientFailures b (fun _ => pivot) univ imm)
     (u : Cov) (normalized : pivot.read u=1) :
     let W := Forms b P s
-    let hs := P.within_support (materialRawDecode q,s.1) hq
+    let hs := P.within_support (materialRawDecode (n := n) q,s.1) hq
     let C₀ := P.cubicCompression b q s hs imm
     finrank ℝ (rightAt W C₀ u)=96 → Surjective (intrinsicTerminalSchur W (RegSpace P s) C₀ u) →
     ∃ (φ : RealChartSpace Dim₄ → Cov) (U : Set (RealChartSpace Dim₄)),
@@ -415,7 +415,7 @@ theorem original_regular_cubic_charts_on_window
             ∃ w∈T,(q,φ w)∉P.ambientFailures b (fun _ => pivot) univ imm) →
         ∀ u : Cov, pivot.read u = 1 →
           let s := (v,(P.rawRead (q,v)).2)
-          let hs := P.within_support (materialRawDecode q,v) inSource
+          let hs := P.within_support (materialRawDecode (n := n) q,v) inSource
           let W := Forms b P s
           let C₀ := P.cubicCompression b q s hs imm
           finrank ℝ (rightAt W C₀ u) = 96 → Surjective (intrinsicTerminalSchur W (RegSpace P s) C₀ u) →
