@@ -98,7 +98,8 @@ on the two physical coefficient arrays. -/
 theorem isOpen_admissible (op : IsOpen good) : IsOpen {h : Vars | e.Admissible good h} := by
   rw [isOpen_iff_mem_nhds]
   intro h hh
-  apply compact_mark_eventually h
+  apply compact_mark_eventually h (fun z : Vars × I₁ =>
+    (∀ i, e.vector z.2 z.1 i ≠ 0) ∧ e.realize z.2 z.1 ∈ good)
   intro t
   have nz := (hh t).1
   have allN : ∀ᶠ z : Vars × I₁ in 𝓝 (h,t), ∀ i,e.vector z.2 z.1 i≠0 := by
@@ -130,7 +131,8 @@ private theorem realized_genuine (r : Raw) :
   · simp only [realize,polynomial,r.val.property.2,map_zero,show ((0:I₁):ℝ)=0 from rfl,zero_smul,add_zero]
   intro t
   refine ⟨fun i => ⟨?_,?_⟩,?_,(r.property t).2⟩
-  · change e.project i (_ • e.vector t r.val i)=_ • e.vector t r.val i
+  · change e.project i ((e.radius i / ‖e.vector t r.val i‖) • e.vector t r.val i) =
+      (e.radius i / ‖e.vector t r.val i‖) • e.vector t r.val i
     rw [map_smul,vector,map_add,e.fixes,e.idem]
   · change ‖(e.radius i/‖e.vector t r.val i‖) • e.vector t r.val i‖=e.radius i
     rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg (div_nonneg (e.pos i).le (norm_nonneg _)),
@@ -264,7 +266,7 @@ theorem realize_blend (τ : I₁) (h : Raw) (t : I₁) :
   apply Prod.ext
   · funext i
     obtain ⟨hd,hv⟩ := blend_ray e good τ h t i
-    change (_/‖e.vector t (blend τ (canonical e good h) h.val) i‖) • e.vector t (blend τ (canonical e good h) h.val) i=_
+    change (e.radius i/‖e.vector t (blend τ (canonical e good h) h.val) i‖) • e.vector t (blend τ (canonical e good h) h.val) i=_
     rw [hv]
     exact normalize_ray _ _ _ hd ((h.property t).1 i)
   · change e.polynomial t (blend τ (canonical e good h) h.val)=e.polynomial t h.val
