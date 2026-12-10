@@ -1,6 +1,7 @@
 import CriticalEmbedding.SignedPencils.P03.MeasuredCubicErasure
 import CriticalEmbedding.SignedPencils.P03.PhysicalDefinitePlanes
 import CriticalEmbedding.Foundations.Phase1.StressBundleCore
+import CriticalEmbedding.Foundations.Phase1.TensorInterfaces
 import CriticalEmbedding.Stress.Phase1.FiberInterface
 
 /-!
@@ -491,7 +492,7 @@ theorem markedStressKernelGraph_transport (anchor : Z →L[ℝ] F) (ha : Functio
     C.ker.map (eW.trans g).toLinearMap=K.map g.toLinearMap ∧
       ((supportedKernelParametrization anchor ha C).range).map (eW.trans g).toLinearMap=K.map g.toLinearMap := by
   have h : ((supportedKernelParametrization anchor ha C).range).map (eW.trans g).toLinearMap=K.map g.toLinearMap := by
-    rw [← hK,Submodule.map_comp]; rfl
+    rw [← hK,← Submodule.map_comp]; rfl
   obtain ⟨a,ha'⟩ := hblock
   exact ⟨by simpa only [supportedKernelParametrization_range anchor ha C a ha'.symm] using h,h⟩
 
@@ -503,7 +504,7 @@ theorem measured_vertical_count_eq_physical {n : ℕ} (hn : fixedDimensionThresh
   have h := (fixedDimensionNumerics hn).exactTarget
   have hcd : criticalDim n = n * (n + 1) / 2 := rfl
   have hid : 2 * (2 * n - 1) + (n - 2) * (n - 1) = n * (n + 1) := by
-    zify [show 1 ≤ n by omega, hn₂]; ring
+    zify [show 1 ≤ 2 * n by omega, hn₂]; ring
   have hev : 2 ∣ (n - 2) * (n - 1) := by
     rcases Nat.even_or_odd (n - 2) with ⟨k, hk⟩ | ⟨k, hk⟩
     · exact ⟨k * (n - 1), by rw [hk]; ring⟩

@@ -14,7 +14,6 @@ namespace CriticalEmbedding.SignedPencils.P03
 
 open Module Submodule Set Filter Topology MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade SignedPencilScratch
 open scoped ContDiff MeasureTheory
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 section Rank
 
@@ -120,7 +119,9 @@ def sameMarkRestrictedEvaluation (w : (A × EFrame K Z) × X) :=
 include hM in
 private theorem restrictedEvaluation_smooth :
     ContDiffOn ℝ ∞ (sameMarkRestrictedEvaluation (K := K) M) {w | w.1.1 ∈ O} := by
-  let f := (ContinuousLinearMap.flipₗᵢ ℝ Z X (StrongDual ℝ X)).toContinuousLinearEquiv
+  let f : MaterialCubicOperator Z X →L[ℝ] (X →L[ℝ] (Z →L[ℝ] StrongDual ℝ X)) :=
+    ((ContinuousLinearMap.flipₗᵢ ℝ Z X (StrongDual ℝ X)).toLinearMap :
+      MaterialCubicOperator Z X →ₗ[ℝ] (X →L[ℝ] (Z →L[ℝ] StrongDual ℝ X))).toContinuousLinearMap
   have h := hM.comp (contDiff_fst.comp contDiff_fst).contDiffOn
     (show MapsTo (fun w : (A × EFrame K Z) × X => w.1.1) {w | w.1.1∈O} O from fun _ h => h)
   have hf := (f.contDiff.comp_contDiffOn h).clm_apply contDiff_snd.contDiffOn
@@ -144,7 +145,7 @@ private theorem restrictedEvaluation_fderiv_onto (w : (A × EFrame K Z) × X)
   have hi : HasFDerivAt (fun f : E => ((w.1.1,f),w.2)) ins w.1.2 :=
     hins ▸ (((hasFDerivAt_const w.1.1 w.1.2).prodMk (hasFDerivAt_id w.1.2)).prodMk (hasFDerivAt_const w.2 w.1.2))
   have h : (fderiv ℝ (sameMarkRestrictedEvaluation (K := K) M) w).comp ins=L :=
-    (ht.hasFDerivAt.comp w.1.2 hi).unique L.hasFDerivAt
+    (ht.hasFDerivAt.comp w.1.2 hi).unique (show HasFDerivAt ((sameMarkRestrictedEvaluation (K := K) M) ∘ fun f : E => ((w.1.1, f), w.2)) L w.1.2 from L.hasFDerivAt)
   obtain ⟨T,hT⟩ := R.exists_rightInverse_of_surjective (LinearMap.range_eq_top.mpr hs)
   intro F
   refine ⟨ins (T.comp F),(DFunLike.congr_fun h _).trans ?_⟩
