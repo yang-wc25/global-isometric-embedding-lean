@@ -93,7 +93,7 @@ theorem gridCardinalCube_nonneg (z : X) : 0 ≤ gridCardinalCube z :=
 theorem gridCardinalCube_partition (z : X) :
     ∑ m ∈ gridCardinalStencil z, gridCardinalCube (z-gridIndexVector m) = 1 := by
   change ∑ m ∈ Fintype.piFinset (fun j ↦ gridCardinalAdjacent (z j)), ∏ j, gridCardinalLine (z j-(m j:ℝ)) = 1
-  rw [← Finset.prod_univ_sum (f := fun j a ↦ gridCardinalLine (z j-(a:ℝ)))]
+  rw [← Finset.prod_univ_sum (f := fun j (a : ℤ) ↦ gridCardinalLine (z j-(a:ℝ)))]
   simp only [gridCardinalLine_partition,Finset.prod_const_one]
 
 theorem gridCardinalCube_off_stencil (z : X) {m : Fin n → ℤ} (miss : m ∉ gridCardinalStencil z) :
@@ -134,12 +134,8 @@ theorem exists_gridCardinalCube_prices (n N : ℕ) :
   · have eq := (notMem_tsupport_iff_eventuallyEq.mp active).iteratedFDeriv ℝ k
     rw [eq.eq_of_nhds]
     cases k with
-    | zero =>
-      change ‖iteratedFDeriv ℝ 0 (fun _ : X ↦ (0:ℝ)) z‖ ≤ C
-      simpa only [norm_iteratedFDeriv_zero, norm_zero] using hC
-    | succ k =>
-      change ‖iteratedFDeriv ℝ (k+1) (fun _ : X ↦ (0:ℝ)) z‖ ≤ C
-      simpa only [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero k) (0:ℝ), Pi.zero_apply, norm_zero] using hC
+    | zero => simpa only [NNReal.coe_mk, norm_iteratedFDeriv_zero, Pi.zero_apply, norm_zero] using hC
+    | succ k => simpa only [NNReal.coe_mk, iteratedFDeriv_const_of_ne (Nat.succ_ne_zero k) (0:ℝ), Pi.zero_apply, norm_zero] using hC
 
 section Physical
 variable [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
@@ -251,16 +247,16 @@ def physicalGridPartition (box : Finset (Fin n → ℤ))
         have subset := Finset.sum_subset stencil (fun m _ h ↦ gridCardinalCube_off_stencil (a₀ p x) h)
         rw [← subset,gridCardinalCube_partition,mul_one]
     change (∑ a : I, (fun y : «ι» × (Fin n → ℤ) ↦ physicalGridMask A baseOrigin s o b y.1 y.2 x) a.val) = 1
-    rw [Finset.sum_coe_sort]
+    rw [Finset.sum_coe_sort (Finset.univ ×ˢ box)]
     change (∑ a ∈ Finset.univ ×ˢ box, physicalGridMask A baseOrigin s o b a.1 a.2 x) = 1
     rw [Finset.sum_product]
     simp_rw [one]
-    simpa only [finsum_fintype] using A.part.sum_eq_one (Set.mem_univ x)
+    simpa only [finsum_eq_sum_of_fintype] using A.part.sum_eq_one (Set.mem_univ x)
   exact { toFun := f
           locallyFinite' := locallyFinite_of_finite _
           nonneg' := fun a x ↦ mul_nonneg (A.part.nonneg _ _) (gridCardinalCube_nonneg _)
-          sum_eq_one' := fun x _ ↦ by simpa only [finsum_fintype] using sum x
-          sum_le_one' := fun x ↦ by simpa only [finsum_fintype] using (sum x).le }
+          sum_eq_one' := fun x _ ↦ by simpa only [finsum_eq_sum_of_fintype] using sum x
+          sum_le_one' := fun x ↦ by simpa only [finsum_eq_sum_of_fintype] using (sum x).le }
 
 theorem physicalGridPartition_spec (box : Finset (Fin n → ℤ))
     (enough : ∀ p x, x ∈ tsupport (A.part p) → gridCardinalStencil (a₀ p x) ⊆ box) :
@@ -278,10 +274,10 @@ theorem physicalGridPartition_spec (box : Finset (Fin n → ℤ))
 end Physical
 
 section Body
-variable [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M]
+variable [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
   [Fintype «ι»] [DecidableEq «ι»] [CompactSpace M] [T2Space M]
-variable (A : BufferedScalarAtlas «ι» n M) (c : «ι» → X) (s : {t : ℝ // 0 < t})
-  (o : «ι» → X) (b : {t : ℝ // 0 < t}) (i : «ι») (m : Fin n → ℤ)
+variable (A : BufferedScalarAtlas «ι» n M) (c : «ι» → E n) (s : {t : ℝ // 0 < t})
+  (o : «ι» → E n) (b : {t : ℝ // 0 < t}) (i : «ι») (m : Fin n → ℤ)
 local notation "e₀" => A.nativeCharts c s i
 local notation "ρ₀" => physicalGridMask A c s o b i m
 
@@ -322,8 +318,7 @@ theorem nativeGridMaskExtension_spec (hs : (s:ℝ) ≤ 1) :
     apply closure_minimal _ target.1.isClosed
     intro z hz
     by_cases h : z ∈ (e₀).target
-    · exact ⟨(e₀).symm z,subset_tsupport _ (by simpa only [f,nativeGridMaskExtension,
-        Set.indicator_of_mem h,Function.comp_apply] using hz),(e₀).right_inv h⟩
+    · exact ⟨(e₀).symm z,subset_tsupport _ (by simpa only [f,nativeGridMaskExtension,Set.indicator_of_mem h,Function.comp_apply] using hz),(e₀).right_inv h⟩
     · exact (hz (Set.indicator_of_notMem h _)).elim
   refine ⟨sub,contDiff_iff_contDiffAt.mpr (fun z ↦ ?_),onTarget⟩
   by_cases h : z ∈ tsupport f
@@ -355,7 +350,7 @@ theorem physicalGrid_mask_samples (hs : (s:ℝ) ≤ 1) {Ω : Set X} (chart : Ω 
 end Body
 
 section Prices
-variable [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M] [Fintype «ι»] [DecidableEq «ι»]
+variable [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype «ι»] [DecidableEq «ι»]
 
 /-- Derivatives of the affine grid read cancel their spacing to the
 original fixed-cube derivatives, including the zeroth derivative. -/
@@ -378,8 +373,8 @@ theorem gridCardinalCube_scaled_jet (N : ℕ) (C : ℝ≥0)
 and lattice translate. A wavelength larger than the grid spacing pays
 the explicit Nth power of their ratio. -/
 theorem exists_physicalGridMask_prices (A : BufferedScalarAtlas «ι» n M) (N : ℕ) :
-    ∃ C : ℝ≥0, ∀ (c : «ι» → X) (s : {t : ℝ // 0 < t}), (s:ℝ) ≤ 1 →
-      ∀ (o : «ι» → X) (b : {t : ℝ // 0 < t}), (b:ℝ) ≤ 1 → ∀ (ell : {t : ℝ // 0 < t})
+    ∃ C : ℝ≥0, ∀ (c : «ι» → E n) (s : {t : ℝ // 0 < t}), (s:ℝ) ≤ 1 →
+      ∀ (o : «ι» → E n) (b : {t : ℝ // 0 < t}), (b:ℝ) ≤ 1 → ∀ (ell : {t : ℝ // 0 < t})
         (i : «ι») (m : Fin n → ℤ) (Ω Z : Set X), IsOpen Ω → Ω ⊆ (A.nativeCharts c s i).target →
         Z ⊆ Ω → Z ⊆ A.observationSet c s i →
       ForcingJet N ell Ω Z ((physicalGridMask A c s o b i m) ∘ ((A.nativeCharts c s i).symm : X → M))
@@ -433,8 +428,8 @@ theorem exists_physicalGridMask_prices (A : BufferedScalarAtlas «ι» n M) (N :
 end Prices
 
 section PhysicalSpacing
-variable [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M] [Fintype «ι»] [DecidableEq «ι»]
-variable {A : BufferedScalarAtlas «ι» n M} {c : «ι» → X} {s : {t : ℝ // 0 < t}} {hs : (s:ℝ) ≤ 1}
+variable [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype «ι»] [DecidableEq «ι»]
+variable {A : BufferedScalarAtlas «ι» n M} {c : «ι» → E n} {s : {t : ℝ // 0 < t}} {hs : (s:ℝ) ≤ 1}
   {B : ℕ → TransferBlock} {metric : ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)}
   {Fstar : M → E (criticalDim n)} {σ : ℝ} {r : ℕ} {p : PhysicalIterationState (n := n) (M := M)}
 
@@ -488,8 +483,8 @@ before any origins, mesh or mask are supplied. The physical grid spacing
 costs zero loss coefficient, including at the highest mixed source order. -/
 theorem exists_prepaid_physicalGridCutoffs (A : BufferedScalarAtlas «ι» n M) (N r : ℕ) (κ : {t : ℝ // 0 < t}) :
     ∃ C : ℝ≥0, 0 < physicalFeedbackEntryCap r (κ:ℝ)⁻¹ 1 ∧ physicalFeedbackEntryCap r (κ:ℝ)⁻¹ 1 < 1 ∧
-      ∀ (c : «ι» → X) (s : {t : ℝ // 0 < t}), (s:ℝ) ≤ 1 →
-      ∀ (o : «ι» → X) (b : {t : ℝ // 0 < t}), (b:ℝ) ≤ 1 → ∀ (ell : {t : ℝ // 0 < t}), (ell:ℝ) ≤ b →
+      ∀ (c : «ι» → E n) (s : {t : ℝ // 0 < t}), (s:ℝ) ≤ 1 →
+      ∀ (o : «ι» → E n) (b : {t : ℝ // 0 < t}), (b:ℝ) ≤ 1 → ∀ (ell : {t : ℝ // 0 < t}), (ell:ℝ) ≤ b →
       ∀ (i : «ι») (m : Fin n → ℤ) (Ω Z : Set X), IsOpen Ω → Ω ⊆ (A.nativeCharts c s i).target → Z ⊆ Ω →
         Z ⊆ A.observationSet c s i → ∀ h δ τ : ℝ,
       ForcingJet N ell Ω Z ((physicalGridMask A c s o b i m) ∘ ((A.nativeCharts c s i).symm : X → M)) C ∧
@@ -505,15 +500,15 @@ theorem exists_prepaid_physicalGridCutoffs (A : BufferedScalarAtlas «ι» n M) 
 end PhysicalSpacing
 
 section Elected
-variable [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M] [Fintype «ι»] [DecidableEq «ι»]
+variable [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype «ι»] [DecidableEq «ι»]
   [CompactSpace M] [T2Space M]
 
 /-- Elect the fixed derivative coefficient first, then the finite native
 partition for the selected spatial scale. The overlap, the compact
 source sampling set and all cutoff jets read this same partition. -/
 theorem exists_actual_prepaid_native_grid (A : BufferedScalarAtlas «ι» n M) (N : ℕ) :
-    ∃ C : ℝ≥0, ∀ (c : «ι» → X) (s : {t : ℝ // 0 < t}), (s:ℝ) ≤ 1 →
-    ∀ (o : «ι» → X) (b : {t : ℝ // 0 < t}), (b:ℝ) ≤ 1 →
+    ∃ C : ℝ≥0, ∀ (c : «ι» → E n) (s : {t : ℝ // 0 < t}), (s:ℝ) ≤ 1 →
+    ∀ (o : «ι» → E n) (b : {t : ℝ // 0 < t}), (b:ℝ) ≤ 1 →
     ∃ I : Finset («ι» × (Fin n → ℤ)), ∃ «π» : SmoothPartitionOfUnity I IM M univ,
     let e := A.nativeCharts c s
     «π».IsSubordinate (fun a ↦ nativeGridWindow (e a.val.1) (e a.val.1).source (o a.val.1) b a.val.2) ∧
