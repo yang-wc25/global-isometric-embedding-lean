@@ -192,7 +192,11 @@ theorem regularProjectionGerm (S : P×Z → Y) (a : P) (u : Z) (zero : S (a,u)=0
       have smoothInverse : ContDiffAt ℝ ∞ chart.symm (line p) := chart.contDiffAt_symm (f₀' := eqv) hp dHp hH
       have mp : ContDiffAt ℝ ∞ m p :=
         contDiff_snd.contDiffAt.comp p (smoothInverse.comp p (contDiff_id.prodMk contDiff_const).contDiffAt)
-      exact ⟨mp,R.contDiff.contDiffAt.comp p (hSg.comp p (contDiff_id.contDiffAt.prodMk mp)),hfull⟩
+      have atGraph : ContDiffAt ℝ ∞ S (p,m p) := hSg
+      have graphSmooth : ContDiffAt ℝ ∞ (fun t => (t,m t)) p := contDiff_id.contDiffAt.prodMk mp
+      have along : ContDiffAt ℝ ∞ (fun t => S (t,m t)) p :=
+        ContDiffAt.comp (f := fun t => (t,m t)) (g := S) p atGraph graphSmooth
+      exact ⟨mp,R.contDiff.contDiffAt.comp p along,hfull⟩
     obtain ⟨O,inside,op,center⟩ := mem_nhds_iff.mp near
     exact ⟨O,op,center,fun p hp => (inside hp).1.contDiffWithinAt,
       fun p hp => (inside hp).2.1.contDiffWithinAt,fun p hp => (inside hp).2.2⟩
