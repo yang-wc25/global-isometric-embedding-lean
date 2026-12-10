@@ -808,8 +808,9 @@ private theorem MixedStageInput.returned_velocity_mode_window_of_native
     fee jets (K.chart i) chartBudget (fun a ↦ (S₀.words a).seed) S₀.cut pool (i.val+2) i.val
     K.primaryCount (ForcingSeedRate.fixed count) incoming slot τₚ (add_nonneg P.beta_pos.le P.eta_pos.le) b z hz primaryPaid
   · apply ForcingSeedRate.fixed_pays (Nat.cast_nonneg _)
-    simp only [prepaidGridRates,ForcingSeedRate.stageRates,prepaidGridBase,neg_zero,Real.rpow_zero,mul_one]
-    refine le_trans (le_of_eq ?_) (S₀.cutCount b z hz)
+    have hcc := S₀.cutCount b z hz
+    simp only [prepaidGridRates,ForcingSeedRate.stageRates,prepaidGridBase,neg_zero,Real.rpow_zero,mul_one] at hcc
+    refine le_trans (le_of_eq ?_) hcc
     congr 1; congr 1; ext x; simp
   · exact letters
   · exact S₀.unique.injOn
