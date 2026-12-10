@@ -55,7 +55,7 @@ theorem respondingGraphSplit_read (x : M) (z : Paid) (w : Nrm P x) :
         (graphVerticalReader (actualGraphSlope (n := n) (d := 2*n-1) (m := «D».beforePulse) u (inventoryHeight «D» height) s inj x) z +
           graphHorizontalReader («D».beforePulse+1) (horizontalPolarReader (n := n) (d := 2*n-1) P u door x) w) := by
   change ((criticalNormalSplit «D» u height s smooth hh inj h₇ x
-    (WithLp.toLp 2 (z,respondingHorizontalChange P u door x w)) : Nrm graph₀ x) : _) = _
+    (WithLp.toLp 2 (z,respondingHorizontalChange P u door x w)) : Nrm graph₀ x) : CriticalEmbedding.E (criticalDim n)) = _
   rw [criticalNormalSplit_read]
   change inventoryGraphCoordinates «D» h₇ (_ + Reference.graphLeft (2*n-1) («D».beforePulse+1)
     ((horizontalPolarReader (n := n) (d := 2*n-1) u u (same_horizontal_door (n := n) u) x (respondingHorizontalChange P u door x w) : _) : Amb)) = _
