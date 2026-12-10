@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeFundedLowShapeColumns
+import CriticalEmbedding.Installation.FiniteStageMetricBudget
 
 /-! An early smoothing radius for columns of size two, followed by the
 reader and ratio tolerances of a finite family of physical rooms. -/
@@ -12,7 +13,7 @@ open Set Filter Manifold GlobalEmbedding.Paper CriticalEmbedding.Phase1
   Convergence Convergence.Smoothing Correction.Phase1 Correction.IntegerCarriers
   Endpoint Installation Installation.PolarGap Installation.NativeAccelerationJets
   Installation.DonorGramJets Installation.TerminalMetricBudget Installation.TerminalShapeBudget
-  Installation.FiniteInstallationFamily CriticalEmbedding.Reference CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+  Installation.FiniteStageMetricBudget Installation.FiniteInstallationFamily CriticalEmbedding.Reference CriticalEmbedding.ThirdBatch07.TerminalMixedGram
   Installation.TerminalMetricBudget.InstalledPacket
 open scoped ContDiff BigOperators Topology InnerProductSpace
 
