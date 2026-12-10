@@ -98,11 +98,24 @@ theorem materialKernel_sign_planes {lo hi : ℝ}
     exact nonzero (Subtype.ext (congrArg Subtype.val hv))
   obtain ⟨pos,neg⟩ := signs k Q hQ
   have index : n/9≤signedInertiaIndex Q.val.toQuadraticMap sign := by
+    have hk : n/9≤n/8 := by omega
     rcases hsign with rfl | rfl
-    · rw [signedInertiaIndex_one_eq_sigPos]
-      exact (show n/9≤n/8 by omega).trans pos
-    · rw [signedInertiaIndex_neg_one_eq_sigNeg]
-      exact (show n/9≤n/8 by omega).trans neg
+    · obtain ⟨V,hd,hV⟩ := exists_finrank_eq_sigPos_and_posDef Q.val.toQuadraticMap
+      apply (hk.trans pos).trans
+      rw [← hd]
+      apply definite_testPlane_finrank_le_index Q.val.toQuadraticMap 1 V
+      intro x hx hne
+      have hp : 0 < Q.val.toQuadraticMap x :=
+        hV (⟨x,hx⟩ : V) (fun h => hne (congrArg Subtype.val h))
+      simpa only [one_mul] using hp
+    · obtain ⟨V,hd,hV⟩ := exists_finrank_eq_sigNeg_and_negDef Q.val.toQuadraticMap
+      apply (hk.trans neg).trans
+      rw [← hd]
+      apply definite_testPlane_finrank_le_index Q.val.toQuadraticMap (-1) V
+      intro x hx hne
+      have hp := hV (⟨x,hx⟩ : V) (fun h => hne (congrArg Subtype.val h))
+      change 0 < -Q.val.toQuadraticMap x at hp
+      simpa only [neg_one_mul] using hp
   obtain ⟨V,dim,good⟩ := exists_definite_testPlane_of_index Q.val.toQuadraticMap sign index
   refine ⟨V,dim,?_⟩
   intro u hu ne
