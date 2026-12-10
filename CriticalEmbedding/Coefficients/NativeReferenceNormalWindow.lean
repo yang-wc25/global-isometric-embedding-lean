@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeCriticalHistoryTransport
+import CriticalEmbedding.Coefficients.NativeCriticalGraphColumns
 import CriticalEmbedding.Installation.H2SingleWitness
 import CriticalEmbedding.Installation.H1FixedCoverTransport
 
