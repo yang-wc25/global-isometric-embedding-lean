@@ -6,7 +6,8 @@ implicit mark and the same residual target of the large system. -/
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option maxHeartbeats 5000000
 set_option synthInstance.maxHeartbeats 160000
 namespace CriticalEmbedding.Coefficients.FlagStarRows
 
@@ -258,7 +259,16 @@ theorem physical_sphere_polynomial_normal_with_frame (metric : ContMDiffRiemanni
       Surjective (fderiv ℝ (fun v : Tg => G.residual (v,u)) 0) ∧
       fderiv ℝ (fun v : Tg => G.residual (v,u)) 0 =
         G.normal_read.comp (fderiv ℝ (fun v : Tg => Eqn fr ((v,u),k)) 0) := by
-  obtain ⟨U,hU,mem,_,fr,hs,ker,sr,_,span,_,_,_⟩ := frames x x (mem_extChartAt_source (I := I₀) x) k.1 s
+  have localFrame := frames x x (mem_extChartAt_source (I := I₀) x) k.1 s
+  let U : Set Host := localFrame.choose
+  have hU : IsOpen U := localFrame.choose_spec.1
+  have mem : yAt k.1 ∈ U := localFrame.choose_spec.2.1
+  have atU := localFrame.choose_spec.2.2.2
+  let fr : Fr := atU.choose
+  have hs : ∀ j,ContDiffOn ℝ ∞ (fr j) U := atU.choose_spec.1
+  have ker := atU.choose_spec.2.1
+  have sr : ∀ i,ContDiffOn ℝ ∞ (Row fr i) U := atU.choose_spec.2.2.1
+  have span := atU.choose_spec.2.2.2.2.1
   let S : Par×Model → FC := Eqn fr
   let B (p : Par×Model) : Host := yAt p.2.1
   have smB : Continuous B := continuous_const.prodMk ((continuous_fst.comp continuous_snd).prodMk continuous_const)
@@ -303,7 +313,9 @@ theorem physical_sphere_polynomial_normal_with_frame (metric : ContMDiffRiemanni
   have zero : S ((0,u),k)=0 := (seen _ mem).mpr (by simpa only [energyHemisphere_zero R hR] using root)
   obtain ⟨G⟩ := regularProjectionGerm S (0,u) k zero baseSm full mixed
   obtain ⟨O,hO,ctr,markO,resO,all⟩ := G.uniform_if (valid.mono fun q hq => smooth.contDiffAt (op.mem_nhds hq))
-  obtain ⟨norm,small,_,_⟩ := G.fixed_parameter baseSm fixed
+  have restricted := G.fixed_parameter baseSm fixed
+  have norm := restricted.1
+  have small := restricted.2.1
   have lifted : Tendsto (fun q => (q,G.mark q)) (𝓝 (0,u)) (𝓝 ((0,u),k)) := by
     have h : ContinuousAt (fun q : Par => (q,G.mark q)) (0,u) := continuousAt_id.prodMk G.mark_smooth.continuousAt
     simpa only [G.mark_at] using h.tendsto
@@ -336,9 +348,10 @@ theorem physical_sphere_polynomial_normal (metric : ContMDiffRiemannianMetric �
       Surjective (fderiv ℝ (fun v : Tg => G.residual (v,u)) 0) ∧
       fderiv ℝ (fun v : Tg => G.residual (v,u)) 0 =
         G.normal_read.comp (fderiv ℝ (fun v : Tg => Eqn fr ((v,u),k)) 0) := by
-  obtain ⟨fr,G,O,_,verified⟩ := physical_sphere_polynomial_normal_with_frame (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R a basis pivot
+  have result := physical_sphere_polynomial_normal_with_frame (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R a basis pivot
     metric hn κ frames hR hf hsol rank u k root simple
-  exact ⟨fr,G,O,verified⟩
+  exact ⟨result.choose,result.choose_spec.choose,result.choose_spec.choose_spec.choose,
+    result.choose_spec.choose_spec.choose_spec.2⟩
 
 #print axioms RegularProjectionGerm.fixed_parameter
 #print axioms spherePolynomialEquation
