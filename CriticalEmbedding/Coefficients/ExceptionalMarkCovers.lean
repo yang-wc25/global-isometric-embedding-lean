@@ -61,8 +61,8 @@ local notation "FC" => (Fin (2*n-1) → ℝ)
 local notation "axis" => fundedTorusAxis n
 local notation "layout" => CoupledQuint.measuring pos D.name
   (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
-local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
-local notation "Sols" => solvedScalarFamily layout ds base ε
+local notation "restoredBase₀" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
+local notation "Sols" => solvedScalarFamily layout ds restoredBase₀ ε
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
