@@ -54,14 +54,14 @@ theorem exists_common_haar_sampling_windows
       ∀ p ∈ Op, ∀ b ∈ W, ∀ a : ℝ, 0 < a → a ≤ a₀ →
         (∀ i, MapsTo (fun v : E ↦ (p,b+a • v)) K₀ (U i)) ∧
         ∀ K : Set E, MeasurableSet K → K ⊆ K₀ →
-        ∀ (w : E → ℝ≥0∞) (D : ℝ≥0), (w ≤ᵐ[m.restrict K] fun _ ↦ (D : ℝ≥0∞)) →
+        ∀ (w : E → ℝ≥0∞) («D» : ℝ≥0), (w ≤ᵐ[m.restrict K] fun _ ↦ («D» : ℝ≥0∞)) →
         let Q := (m.restrict K).withDensity w
         ∀ i, let Φ := fun v : E ↦ R i (p,b+a • v)
           AEMeasurable Φ Q ∧
-          Q.map Φ ≤ ((D : ℝ≥0∞)*ENNReal.ofReal (C i/a)) • volume ∧
+          Q.map Φ ≤ ((«D» : ℝ≥0∞)*ENNReal.ofReal (C i/a)) • volume ∧
           ∀ ε : ℝ, 0 ≤ ε → ε ≤ 1 →
             Q (spectralFailure Φ ε) ≤
-              (D : ℝ≥0∞)*ENNReal.ofReal (C i/a)*
+              («D» : ℝ≥0∞)*ENNReal.ofReal (C i/a)*
                 ENNReal.ofReal (4*(2*(N i : ℝ)+3)*ε) := by
   classical
   have each (i : I) := Correction.SpectralSampling.exists_local_haar_sampling_window
@@ -76,8 +76,8 @@ theorem exists_common_haar_sampling_windows
   have actual (i : I) := source i p (mem_iInter.mp hp i) b (mem_iInter.mp hb i)
     a ha (haa.trans (small i (Finset.mem_univ i)))
   refine ⟨fun i ↦ (actual i).1,?_⟩
-  intro K hK hKK w D hw Q i
-  exact (actual i).2 K hK hKK w D hw
+  intro K hK hKK w «D» hw Q i
+  exact (actual i).2 K hK hKK w «D» hw
 
 /-- Restrict the original weighted Haar law to its compact source as a
 measure on the subtype. Pushing it forward recovers precisely that law;
@@ -85,18 +85,18 @@ the density is not renormalized and its total mass is retained. -/
 theorem weightedHaar_compact_source
     (m : Measure E) [m.IsAddHaarMeasure] {K₀ K : Set E}
     (compact : IsCompact K₀) (measurable : MeasurableSet K) (within : K ⊆ K₀)
-    (w : E → ℝ≥0∞) (D : ℝ≥0) (bounded : w ≤ᵐ[m.restrict K] fun _ ↦ (D : ℝ≥0∞)) :
+    (w : E → ℝ≥0∞) («D» : ℝ≥0) (bounded : w ≤ᵐ[m.restrict K] fun _ ↦ («D» : ℝ≥0∞)) :
     let Q := (m.restrict K).withDensity w
     let μ := Q.comap ((↑) : K₀ → E)
     IsFiniteMeasure Q ∧ IsFiniteMeasure μ ∧ μ.map ((↑) : K₀ → E) = Q := by
   intro Q μ
   haveI : IsFiniteMeasure (m.restrict K) := ⟨by
     simpa using (measure_mono within).trans_lt compact.measure_lt_top⟩
-  have dominated : Q ≤ (D : ℝ≥0∞) • m.restrict K := by
+  have dominated : Q ≤ («D» : ℝ≥0∞) • m.restrict K := by
     simpa only [Q,withDensity_const] using withDensity_mono bounded
-  letI : IsFiniteMeasure ((D : ℝ≥0∞) • m.restrict K) :=
+  letI : IsFiniteMeasure ((«D» : ℝ≥0∞) • m.restrict K) :=
     (m.restrict K).smul_finite ENNReal.coe_ne_top
-  letI : IsFiniteMeasure Q := isFiniteMeasure_of_le ((D : ℝ≥0∞) • m.restrict K) dominated
+  letI : IsFiniteMeasure Q := isFiniteMeasure_of_le ((«D» : ℝ≥0∞) • m.restrict K) dominated
   have hK : ∀ᵐ x ∂Q, x ∈ K :=
     (withDensity_absolutelyContinuous (m.restrict K) w).ae_le (ae_restrict_mem measurable)
   have hQ : ∀ᵐ x ∂Q, x ∈ K₀ := hK.mono (fun _ h ↦ within h)
@@ -259,16 +259,16 @@ end Nodes
 
 section Quadrature
 
-variable {Θ Γ ι I X B : Type*}
+variable {Θ Γ «ι» I X B : Type*}
   [MetricSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [BorelSpace Θ]
-  [PseudoMetricSpace Γ] [CompactSpace Γ] [Fintype ι] [Fintype I]
+  [PseudoMetricSpace Γ] [CompactSpace Γ] [Fintype «ι»] [Fintype I]
   [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
   [NormedAddCommGroup B] [NormedSpace ℝ B] [CompleteSpace B] {m : ℕ}
 
 /-- The observation family fixes the cells before any divisor values
 or representative marks are selected. Avoidance changes only the
 representatives, so every admitted input keeps its original jet error. -/
-theorem exists_spectral_mean_sample (A : MaterialObservationFamily Γ ι Θ X B m)
+theorem exists_spectral_mean_sample (A : MaterialObservationFamily Γ «ι» Θ X B m)
     (μ : Measure Θ) [IsFiniteMeasure μ] (δ tol : ℝ) (hδ : 0 ≤ δ) (htol : 0 < tol) :
     ∃ r > 0, ∃ P : MeanSamplingCells Θ r,
       ∀ (Φ : I → Θ → ℝ) (price : I → ℝ), (∀ i, 0 ≤ price i) →
@@ -290,7 +290,7 @@ theorem exists_spectral_mean_sample (A : MaterialObservationFamily Γ ι Θ X B 
 /-- The same late representatives preserve an almost-everywhere source
 identity or sign while retaining all original simultaneous jet prices.
 The cells are fixed before this property and the divisor values. -/
-theorem exists_spectral_mean_sample_ae (A : MaterialObservationFamily Γ ι Θ X B m)
+theorem exists_spectral_mean_sample_ae (A : MaterialObservationFamily Γ «ι» Θ X B m)
     (μ : Measure Θ) [IsFiniteMeasure μ] (δ tol : ℝ) (hδ : 0 ≤ δ) (htol : 0 < tol) :
     ∃ r > 0, ∃ P : MeanSamplingCells Θ r,
       ∀ (Φ : I → Θ → ℝ) (price : I → ℝ), (∀ i, 0 ≤ price i) →
@@ -318,16 +318,16 @@ section GlobalPositions
 
 open Manifold Convergence Convergence.Smoothing
 
-variable {Θ Γ ι I M : Type*} {n m : ℕ}
+variable {Θ Γ «ι» I M : Type*} {n m : ℕ}
   [MetricSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [BorelSpace Θ]
-  [PseudoMetricSpace Γ] [CompactSpace Γ] [Fintype ι] [Fintype I]
+  [PseudoMetricSpace Γ] [CompactSpace Γ] [Fintype «ι»] [Fintype I]
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
 
 /-- The representative marks select actual global real and imaginary
 positions with the original square roots of the cell masses. The same
 positions are used on every chart and in every two-slot observation. -/
 theorem GlobalPrimaryObservations.exists_spectral_global_sample
-    (A : GlobalPrimaryObservations Γ ι Θ n M m) (μ : Measure Θ) [IsFiniteMeasure μ]
+    (A : GlobalPrimaryObservations Γ «ι» Θ n M m) (μ : Measure Θ) [IsFiniteMeasure μ]
     (δ tol : ℝ) (hδ : 0 ≤ δ) (htol : 0 < tol) :
     ∃ r > 0, ∃ P : MeanSamplingCells Θ r,
       ∀ (Φ : I → Θ → ℝ) (price : I → ℝ), (∀ i, 0 ≤ price i) →
@@ -352,7 +352,7 @@ representatives retaining the original law's almost-everywhere property.
 Their masses and every two-slot mean error are those of the original
 cells, including zero-mass cells. -/
 theorem GlobalPrimaryObservations.exists_spectral_global_sample_ae
-    (A : GlobalPrimaryObservations Γ ι Θ n M m) (μ : Measure Θ) [IsFiniteMeasure μ]
+    (A : GlobalPrimaryObservations Γ «ι» Θ n M m) (μ : Measure Θ) [IsFiniteMeasure μ]
     (δ tol : ℝ) (hδ : 0 ≤ δ) (htol : 0 < tol) :
     ∃ r > 0, ∃ P : MeanSamplingCells Θ r,
       ∀ (Φ : I → Θ → ℝ) (price : I → ℝ), (∀ i, 0 ≤ price i) →
@@ -379,12 +379,12 @@ end GlobalPositions
 
 section ActualHaarSource
 
-variable {P E I Θ Γ ι X B : Type*}
+variable {P E I Θ Γ «ι» X B : Type*}
   [NormedAddCommGroup P] [NormedSpace ℝ P]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] [Fintype I]
   [MetricSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [BorelSpace Θ]
-  [PseudoMetricSpace Γ] [CompactSpace Γ] [Fintype ι]
+  [PseudoMetricSpace Γ] [CompactSpace Γ] [Fintype «ι»]
   [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
   [NormedAddCommGroup B] [NormedSpace ℝ B] [CompleteSpace B] {order : ℕ}
 
@@ -403,10 +403,10 @@ theorem exists_uniform_haar_spectral_mean_sample
     ∃ (Op : Set P) (W : Set E) (a₀ : ℝ),
       IsOpen Op ∧ p₀ ∈ Op ∧ IsOpen W ∧ x₀ ∈ W ∧ 0 < a₀ ∧
       ∀ K : Set E, MeasurableSet K → K ⊆ K₀ →
-      ∀ (w : E → ℝ≥0∞) (D : ℝ≥0), (w ≤ᵐ[m.restrict K] fun _ ↦ (D : ℝ≥0∞)) →
+      ∀ (w : E → ℝ≥0∞) («D» : ℝ≥0), (w ≤ᵐ[m.restrict K] fun _ ↦ («D» : ℝ≥0∞)) →
       ∀ (μ : Measure Θ) [IsFiniteMeasure μ] (source : Θ → E), Measurable source →
       μ.map source = (m.restrict K).withDensity w →
-      ∀ (A : MaterialObservationFamily Γ ι Θ X B order) (δ tol : ℝ), 0 ≤ δ → 0 < tol →
+      ∀ (A : MaterialObservationFamily Γ «ι» Θ X B order) (δ tol : ℝ), 0 ≤ δ → 0 < tol →
       ∃ r > 0, ∃ cells : MeanSamplingCells Θ r,
       ∀ p ∈ Op, ∀ b ∈ W, ∀ a : ℝ, 0 < a → a ≤ a₀ →
         (∀ i, MapsTo (fun v : E ↦ (p,b+a • v)) K₀ (U i)) ∧
@@ -422,7 +422,7 @@ theorem exists_uniform_haar_spectral_mean_sample
   obtain ⟨Op,W,a₀,C,N,openP,baseP,openW,baseW,positive,prices,window⟩ :=
     exists_common_haar_sampling_windows m R p₀ x₀ d U openU inside regular direction compact
   refine ⟨Op,W,a₀,openP,baseP,openW,baseW,positive,?_⟩
-  intro K hK hKK w D hw μ finite source measurable law A δ tol hδ htol
+  intro K hK hKK w «D» hw μ finite source measurable law A δ tol hδ htol
   letI : IsFiniteMeasure μ := finite
   obtain ⟨r,hr,cells,quadrature⟩ := exists_simultaneous_mean_sample A μ δ tol hδ htol
   refine ⟨r,hr,cells,?_⟩
@@ -431,18 +431,18 @@ theorem exists_uniform_haar_spectral_mean_sample
   refine ⟨placement,?_⟩
   let Φ : I → E → ℝ := fun i v ↦ R i (p,b+a • v)
   let factor : I → ℝ := fun i ↦ 4*(2*(N i : ℝ)+3)
-  let price : I → ℝ := fun i ↦ (D : ℝ)*(C i/a)*factor i
+  let price : I → ℝ := fun i ↦ («D» : ℝ)*(C i/a)*factor i
   have hf (i : I) : 0 ≤ factor i := by dsimp [factor]; positivity
   have hc (i : I) : 0 ≤ C i/a := div_nonneg (prices i).le ha.le
-  have hprice (i : I) : 0 ≤ price i := mul_nonneg (mul_nonneg D.coe_nonneg (hc i)) (hf i)
+  have hprice (i : I) : 0 ≤ price i := mul_nonneg (mul_nonneg «D».coe_nonneg (hc i)) (hf i)
   have actual (ε : ℝ) (he : 0 ≤ ε) (he₁ : ε ≤ 1) (i : I) :
       μ (spectralFailure (Φ i ∘ source) ε) ≤ ENNReal.ofReal (price i*ε) := by
-    have event := (read K hK hKK w D hw i).2.2 ε he he₁
-    have cost : (D : ℝ≥0∞)*ENNReal.ofReal (C i/a)*ENNReal.ofReal (factor i*ε) =
+    have event := (read K hK hKK w «D» hw i).2.2 ε he he₁
+    have cost : («D» : ℝ≥0∞)*ENNReal.ofReal (C i/a)*ENNReal.ofReal (factor i*ε) =
         ENNReal.ofReal (price i*ε) := by
-      rw [show price i*ε = ((D : ℝ)*(C i/a))*(factor i*ε) by dsimp only [price]; ring,
-        ENNReal.ofReal_mul (mul_nonneg D.coe_nonneg (hc i)),
-        ENNReal.ofReal_mul D.coe_nonneg,ENNReal.ofReal_coe_nnreal]
+      rw [show price i*ε = ((«D» : ℝ)*(C i/a))*(factor i*ε) by dsimp only [price]; ring,
+        ENNReal.ofReal_mul (mul_nonneg «D».coe_nonneg (hc i)),
+        ENNReal.ofReal_mul «D».coe_nonneg,ENNReal.ofReal_coe_nnreal]
     exact spectral_failure_bound_of_source_law μ _ source measurable law (Φ i) ε _
       (event.trans_eq cost)
   obtain ⟨ε,he,he₁,pick,close,good,zero⟩ := cells.exists_spectral_nodes hr μ
@@ -463,10 +463,10 @@ theorem exists_uniform_haar_spectral_mean_sample_ae
     ∃ (Op : Set P) (W : Set E) (a₀ : ℝ),
       IsOpen Op ∧ p₀ ∈ Op ∧ IsOpen W ∧ x₀ ∈ W ∧ 0 < a₀ ∧
       ∀ K : Set E, MeasurableSet K → K ⊆ K₀ →
-      ∀ (w : E → ℝ≥0∞) (D : ℝ≥0), (w ≤ᵐ[m.restrict K] fun _ ↦ (D : ℝ≥0∞)) →
+      ∀ (w : E → ℝ≥0∞) («D» : ℝ≥0), (w ≤ᵐ[m.restrict K] fun _ ↦ («D» : ℝ≥0∞)) →
       ∀ (μ : Measure Θ) [IsFiniteMeasure μ] (source : Θ → E), Measurable source →
       μ.map source = (m.restrict K).withDensity w →
-      ∀ (A : MaterialObservationFamily Γ ι Θ X B order) (δ tol : ℝ), 0 ≤ δ → 0 < tol →
+      ∀ (A : MaterialObservationFamily Γ «ι» Θ X B order) (δ tol : ℝ), 0 ≤ δ → 0 < tol →
       ∃ r > 0, ∃ cells : MeanSamplingCells Θ r,
       ∀ p ∈ Op, ∀ b ∈ W, ∀ a : ℝ, 0 < a → a ≤ a₀ →
         (∀ i, MapsTo (fun v : E ↦ (p,b+a • v)) K₀ (U i)) ∧
@@ -484,7 +484,7 @@ theorem exists_uniform_haar_spectral_mean_sample_ae
   obtain ⟨Op,W,a₀,C,N,openP,baseP,openW,baseW,positive,prices,window⟩ :=
     exists_common_haar_sampling_windows m R p₀ x₀ d U openU inside regular direction compact
   refine ⟨Op,W,a₀,openP,baseP,openW,baseW,positive,?_⟩
-  intro K hK hKK w D hw μ finite source measurable law A δ tol hδ htol
+  intro K hK hKK w «D» hw μ finite source measurable law A δ tol hδ htol
   letI : IsFiniteMeasure μ := finite
   obtain ⟨r,hr,cells,quadrature⟩ := exists_simultaneous_mean_sample A μ δ tol hδ htol
   refine ⟨r,hr,cells,?_⟩
@@ -494,18 +494,18 @@ theorem exists_uniform_haar_spectral_mean_sample_ae
   intro good full
   let Φ : I → E → ℝ := fun i v ↦ R i (p,b+a • v)
   let factor : I → ℝ := fun i ↦ 4*(2*(N i : ℝ)+3)
-  let price : I → ℝ := fun i ↦ (D : ℝ)*(C i/a)*factor i
+  let price : I → ℝ := fun i ↦ («D» : ℝ)*(C i/a)*factor i
   have hf (i : I) : 0 ≤ factor i := by dsimp [factor]; positivity
   have hc (i : I) : 0 ≤ C i/a := div_nonneg (prices i).le ha.le
-  have hprice (i : I) : 0 ≤ price i := mul_nonneg (mul_nonneg D.coe_nonneg (hc i)) (hf i)
+  have hprice (i : I) : 0 ≤ price i := mul_nonneg (mul_nonneg «D».coe_nonneg (hc i)) (hf i)
   have actual (ε : ℝ) (he : 0 ≤ ε) (he₁ : ε ≤ 1) (i : I) :
       μ (spectralFailure (Φ i ∘ source) ε) ≤ ENNReal.ofReal (price i*ε) := by
-    have event := (read K hK hKK w D hw i).2.2 ε he he₁
-    have cost : (D : ℝ≥0∞)*ENNReal.ofReal (C i/a)*ENNReal.ofReal (factor i*ε) =
+    have event := (read K hK hKK w «D» hw i).2.2 ε he he₁
+    have cost : («D» : ℝ≥0∞)*ENNReal.ofReal (C i/a)*ENNReal.ofReal (factor i*ε) =
         ENNReal.ofReal (price i*ε) := by
-      rw [show price i*ε = ((D : ℝ)*(C i/a))*(factor i*ε) by dsimp only [price]; ring,
-        ENNReal.ofReal_mul (mul_nonneg D.coe_nonneg (hc i)),
-        ENNReal.ofReal_mul D.coe_nonneg,ENNReal.ofReal_coe_nnreal]
+      rw [show price i*ε = ((«D» : ℝ)*(C i/a))*(factor i*ε) by dsimp only [price]; ring,
+        ENNReal.ofReal_mul (mul_nonneg «D».coe_nonneg (hc i)),
+        ENNReal.ofReal_mul «D».coe_nonneg,ENNReal.ofReal_coe_nnreal]
     exact spectral_failure_bound_of_source_law μ _ source measurable law (Φ i) ε _
       (event.trans_eq cost)
   obtain ⟨ε,he,he₁,pick,close,separated,kept,zero⟩ := cells.exists_spectral_nodes_ae hr μ

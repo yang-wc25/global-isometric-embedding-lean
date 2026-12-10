@@ -1,4 +1,4 @@
-import CriticalEmbedding.Endpoint.NativeFinalMaterialAssembly
+import CriticalEmbedding.Installation.FiniteInstallationFamily
 
 /-! A terminal position price from the six aggregate prices of the
 actual covered history. The window may change its old widths, its
@@ -11,36 +11,185 @@ open scoped Classical ContDiff BigOperators InnerProductSpace Topology
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
-open Endpoint Installation Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
+open Installation Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
 open Installation.TerminalMetricBudget.InstalledPacket Installation.DonorGramJets
 open Installation.NativeAccelerationJets Installation.NativeCircleJets
 open Convergence Convergence.Smoothing CriticalEmbedding.NewBatch09
+open CriticalEmbedding.ThirdBatch07.MaskedFourModeFinitePosition
 open CriticalEmbedding.ThirdBatch07.TerminalMixedGram (packetPosition)
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 
-private theorem history_slot_bill_le {L : Type*} [Fintype L] (H : L → ℝ)
-    (hH : ∀ i, 0≤H i) (pr : PacketPrices L)
-    (hm : ∀ i,0≤pr.mask i) (ht : ∀ i,0≤pr.transport i) (ha : ∀ i,0≤pr.accel i)
-    (bound : ℝ) (covered : pr.total≤bound) :
-    terminalSlotBill H pr ≤ (∑ i,H i)*bound := by
+private theorem history_position_sum {n N k : ℕ} {L : Type*} [Fintype L]
+    {O S : Set (Eu n)} (hO : IsOpen O) (hS : S ⊆ O)
+    (f : L → Eu n → Eu N) (A : L → ℝ) (row : ∀ i, JetBudget k nativeScale O S (f i) (A i)) :
+    JetBudget k nativeScale O S (fun y => ∑ i, f i y) (∑ i, A i) := by
   classical
-  have one (i : L) : 0≤pr.mask i*pr.transport i*pr.accel i :=
-    mul_nonneg (mul_nonneg (hm i) (ht i)) (ha i)
-  have cap (i : L) : H i ≤ ∑ j,H j :=
-    Finset.single_le_sum (fun j _ => hH j) (Finset.mem_univ i)
-  calc
-    terminalSlotBill H pr ≤ ∑ i,(∑ j,H j)*(pr.mask i*pr.transport i*pr.accel i) := by
-      apply Finset.sum_le_sum
-      intro i _
-      rw [abs_of_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (hH i) (hm i)) (ht i)) (ha i))]
-      simpa only [mul_assoc] using mul_le_mul_of_nonneg_right (cap i) (one i)
-    _ = (∑ i,H i)*pr.total := by simp only [PacketPrices.total,Finset.mul_sum]
-    _ ≤ _ := mul_le_mul_of_nonneg_left covered (Finset.sum_nonneg (fun i _ => hH i))
+  refine ⟨ContDiffOn.sum (fun i _ => (row i).1), Finset.sum_nonneg (fun i _ => (row i).2.1), ?_⟩
+  intro j hj y hy
+  have ord : (j : ℕ∞ω) ≤ k := by exact_mod_cast hj
+  rw [iteratedFDeriv_fun_sum_apply (fun i _ => ((row i).1.contDiffAt (hO.mem_nhds (hS hy))).of_le ord)]
+  simp only [nativeScale, one_pow, one_mul]
+  exact (norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => by
+    simpa only [nativeScale, one_pow, one_mul] using (row i).2.2 j hj y hy)
+
+private theorem history_first_jet {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {n J : ℕ} {r : {r : ℝ // 0 < r}} {O S : Set (Eu n)} {f : Eu n → V} {B : ℝ}
+    (pay : JetBudget (J+1) r O S f B) : JetBudget 1 r O S f B :=
+  ⟨pay.1.of_le (by exact_mod_cast Nat.succ_le_succ (Nat.zero_le J)),
+    pay.2.1, fun i hi => pay.2.2 i (by omega)⟩
 
 variable {n d N : ℕ} {Reg Lab Donor Copy : Type*}
   [Fintype Lab] [Fintype Donor] [Fintype Copy]
+
+private theorem history_packet_position (φ : Lab → Eu n → ℝ) (K U : Set (Eu n))
+    (compact : IsCompact K) (opened : IsOpen U) (inside : K ⊆ U)
+    (smooth : ∀ i, ContDiffOn ℝ ∞ (φ i) U) :
+    ∃ A : ℝ, 0 ≤ A ∧
+      ∀ (p : MainPacket Reg Lab n d N) (pr : PacketPrices Lab) (c : Eu n)
+        (s : {r : ℝ // 0 < r}) (t : ℝ) (O S : Set (Eu n)) (J : ℕ),
+        p.phase=φ → IsOpen O → S⊆O →
+        MapsTo (fun y => c+(s:ℝ) • y) O U → MapsTo (fun y => c+(s:ℝ) • y) S K →
+        (s:ℝ)≤1 → t≤1 → pr.Valid p J U S c s t →
+        JetBudget 1 nativeScale O S (p.position c s) (A * pr.total) := by
+  classical
+  choose H pos buy using fun i => exists_masked_fourModePrimitive_finite_position_budget
+    (d:=d) (N:=N) 0 (φ i) K U compact opened inside (smooth i)
+  refine ⟨∑ i, H i, Finset.sum_nonneg (fun i _ => (pos i).le), ?_⟩
+  intro p pr c s t O S grade phases domain seen mat obs short fast valid
+  have width (r : {r : ℝ // 0 < r}) (bound : (s:ℝ)/(r:ℝ)≤t) : (s:ℝ)≤r := by
+    simpa only [one_mul] using (div_le_iff₀ r.property).mp (bound.trans fast)
+  let term (i : Lab) (y : Eu n) :=
+    let z := c+(s:ℝ) • y
+    p.mask i z • p.transport i z (harmonicPrimitive Finset.univ TerminalFourierData.harmonicOrder
+      (p.accel i z).1 (p.accel i z).2 (nativePhase (p.phase i) c s y))
+  have each (i : Lab) : JetBudget 1 nativeScale O S (term i)
+      ((∑ j, H j) * (pr.mask i * pr.transport i * pr.accel i)) := by
+    have paid := buy i (pr.mask i) (pr.transport i) (pr.accel i) c s (pr.rMask i) (pr.rTransport i)
+      (pr.rAccel i) short (width _ (valid.widths i).1) (width _ (valid.widths i).2.1)
+      (width _ (valid.widths i).2.2) O S (p.mask i) (p.transport i) (p.accel i) domain seen mat obs
+      (history_first_jet (valid.masks i)) (history_first_jet (valid.transports i))
+      (history_first_jet (valid.accelerations i)) 0
+    have cap : H i ≤ ∑ j, H j :=
+      Finset.single_le_sum (fun j _ => (pos j).le) (Finset.mem_univ i)
+    have prices := mul_nonneg (mul_nonneg (valid.masks i).2.1 (valid.transports i).2.1)
+      (valid.accelerations i).2.1
+    apply JetBudget.le _ (mul_le_mul_of_nonneg_right cap prices)
+    change JetBudget 1 nativeScale O S (term i) (H i * (pr.mask i * pr.transport i * pr.accel i))
+    dsimp only [term]
+    rw [phases]
+    have order_eq : TerminalFourierData.harmonicOrder = (fun j : Fin 2 => (j.val : ℤ) + 1) := rfl
+    rw [order_eq]
+    simpa only [zero_add, mul_assoc] using paid
+  have position_eq : p.position c s = fun y => ∑ i, term i y := rfl
+  rw [position_eq, PacketPrices.total, Finset.mul_sum]
+  exact history_position_sum domain seen term _ each
+
+private theorem history_occurrence_price (ψ : MainPacket.Event Lab d → Eu n → ℝ)
+    (v : MainPacket.Event Lab d → ℝ) (K U : Set (Eu n)) (compact : IsCompact K)
+    (opened : IsOpen U) (inside : K⊆U) (regular : ∀ o, ContDiffOn ℝ ∞ (ψ o) U) :
+    ∃ H : MainPacket.Event Lab d → ℝ, (∀ o, 0<H o) ∧
+      ∀ (w : Window Reg Lab Donor Copy n d N) (J : ℕ),
+        w.main.eventPhase=ψ → w.Valid J K U v → ∀ a : w.plan.Entry,
+        JetBudget 1 nativeScale w.domain w.observations
+          (fun y => w.plan.slowCharge (w.main.amplitude w.receiverSize) a (w.point y) *
+            w.main.carrier a.1 w.center w.scale y) (H a.1) := by
+  classical
+  choose H hH price using fun o => ThirdBatch07.strong_coefficient_budget_consumer 0 ({()} : Finset Unit)
+    (fun _ => ψ o) K U compact opened inside (fun _ _ => regular o) (fun _ => |v o|)
+      (fun _ _ => abs_nonneg _)
+  refine ⟨H,hH,?_⟩
+  intro w grade phases h a
+  let q := w.plan.slowCharge (w.main.amplitude w.receiverSize) a
+  let A := w.amplitudePrice a
+  obtain ⟨δ,_,eqδ,_,use⟩ := price a.1 (fun _ => A) (fun _ _ => h.positiveAmplitudePrice a)
+  have δeq : δ=(1+A)⁻¹ := by simpa using eqδ
+  let tag := MainPacket.eventSine a.1
+  let off : ℝ := if tag then -(Real.pi/2) else 0
+  have bill := use w.center w.scale (fun _ => w.amplitudeWidth a) h.scale_le
+    (fun _ _ => by simpa only [δeq] using h.amplitudeRatio a) w.domain w.observations (fun _ => q) (fun _ => off)
+    h.openDomain h.observed h.material h.compactMaterial
+    (fun _ _ => (h.regularAmplitude a).of_le (by exact_mod_cast Nat.succ_le_succ (Nat.zero_le grade)))
+    (fun _ _ x hx => (h.boundedAmplitude a x hx).trans (le_abs_self _))
+    (fun _ _ j h1 hj x hx => h.slowAmplitude a j h1 (by omega) x hx)
+  change JetBudget 1 _ _ _ (fun y => q (w.point y) *
+    (if tag then Real.sin (nativePhase (w.main.eventPhase a.1) w.center w.scale y)
+     else Real.cos (nativePhase (w.main.eventPhase a.1) w.center w.scale y))) _
+  rw [phases]
+  have point_eq (y : Eu n) : w.point y = w.center + (w.scale : ℝ) • y := rfl
+  cases ht : tag <;> simpa [point_eq, off, ht, add_comm (-(Real.pi/2)), ← sub_eq_add_neg,
+    Real.cos_sub_pi_div_two] using bill
+
+private theorem history_occurrence_count {Ev : Type*} [Fintype Ev] (plan : CopyPlan Ev Donor Copy n)
+    (price : Ev → ℝ) (hp : ∀ o, 0≤price o) :
+    (∑ a : plan.Entry, price a.1) ≤ ∑ o : Ev, ∑ _g : Copy, (5:ℝ)*price o := by
+  classical
+  rw [Fintype.sum_sigma]
+  apply Finset.sum_le_sum
+  intro o _
+  rw [Fintype.sum_sigma]
+  apply Finset.sum_le_sum
+  intro g _
+  simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
+  have count : (plan.scheme o g).count≤5 := by cases plan.scheme o g <;> simp [Funding.count]
+  exact mul_le_mul_of_nonneg_right (by exact_mod_cast count) (hp o)
+
+private theorem history_occurrence_sum (w : Window Reg Lab Donor Copy n d N) :
+    packetPosition Finset.univ w.b w.donorColumn = fun y =>
+      ∑ a : w.plan.Entry, (w.plan.slowCharge (w.main.amplitude w.receiverSize) a (w.point y) *
+        w.main.carrier a.1 w.center w.scale y) • w.donorColumn (w.plan.payName a) y := by
+  classical
+  funext y
+  let val (a : w.plan.Entry) := w.plan.slowCharge (w.main.amplitude w.receiverSize) a (w.point y) *
+    w.main.carrier a.1 w.center w.scale y
+  change (∑ j : Donor, (∑ a : w.plan.Entry, if w.plan.payName a=j then val a else 0) • w.donorColumn j y) = _
+  simp only [Finset.sum_smul]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro a _
+  calc
+    (∑ j : Donor, (if w.plan.payName a=j then val a else 0) • w.donorColumn j y) =
+        ∑ j : Donor, if w.plan.payName a=j then val a • w.donorColumn j y else 0 := by
+          apply Finset.sum_congr rfl
+          intro j _
+          split_ifs <;> simp
+    _ = val a • w.donorColumn (w.plan.payName a) y := by simp
+
+private theorem history_donor_position (ψ : MainPacket.Event Lab d → Eu n → ℝ)
+    (initial : MainPacket.Event Lab d → ℝ) (K U : Set (Eu n)) (compact : IsCompact K)
+    (opened : IsOpen U) (inside : K⊆U) (smooth : ∀ o, ContDiffOn ℝ ∞ (ψ o) U) :
+    ∃ H : MainPacket.Event Lab d → ℝ, (∀ o, 0<H o) ∧
+      ∀ (C : ℝ) (w : Window Reg Lab Donor Copy n d N) (J : ℕ),
+        w.main.eventPhase=ψ → w.Valid J K U initial → (∀ j, w.columnPrice j≤C) →
+        JetBudget 1 nativeScale w.domain w.observations (packetPosition Finset.univ w.b w.donorColumn)
+          (∑ o : MainPacket.Event Lab d, ∑ _g : Copy, (5:ℝ)*(2*|H o| * (1+|C|))) := by
+  classical
+  obtain ⟨H,hH,buy⟩ := history_occurrence_price (d:=d) (Reg:=Reg) (Donor:=Donor) (Copy:=Copy) (N:=N)
+    ψ initial K U compact opened inside smooth
+  refine ⟨H,hH,?_⟩
+  intro C w grade phase h prices
+  have col (j : Donor) : JetBudget 1 nativeScale w.domain w.observations (w.donorColumn j) (1+|C|) := by
+    refine ⟨(h.regularDonor j).of_le (by exact_mod_cast Nat.succ_le_succ (Nat.zero_le grade)),by positivity,?_⟩
+    intro k hk y hy
+    have casesK : k=0 ∨ k=1 := by omega
+    rcases casesK with rfl|rfl
+    · simp only [pow_zero,one_mul,norm_iteratedFDeriv_zero]
+      exact (h.donorUnit j y hy).trans (le_add_of_nonneg_right (abs_nonneg C))
+    · simp only [nativeScale,one_pow,one_mul]
+      have pos := (h.slowColumn j).2 0 (Nat.zero_le grade) y hy
+      exact pos.trans ((mul_le_of_le_one_left (h.nonnegColumn j) h.t_le).trans
+        ((prices j).trans ((le_abs_self _).trans (le_add_of_nonneg_left zero_le_one))))
+  let f (a : w.plan.Entry) (y : Eu n) :=
+    (w.plan.slowCharge (w.main.amplitude w.receiverSize) a (w.point y) *
+      w.main.carrier a.1 w.center w.scale y) • w.donorColumn (w.plan.payName a) y
+  let price (o : MainPacket.Event Lab d) := 2*|H o| * (1+|C|)
+  have each (a : w.plan.Entry) : JetBudget 1 nativeScale w.domain w.observations (f a) (price a.1) := by
+    have both := JetBudget.smul h.openDomain h.observed (buy w grade phase h a) (col (w.plan.payName a))
+    simpa only [f,price,pow_one,abs_of_pos (hH a.1)] using both
+  rw [history_occurrence_sum]
+  exact JetBudget.le (history_position_sum h.openDomain h.observed f
+    (fun a => price a.1) each) (history_occurrence_count w.plan price (fun o => by dsimp [price]; positivity))
 
 /-- At a fixed material chart the three prices depend on its phases,
 its initial event charge, and its covered history. In particular their
@@ -57,30 +206,26 @@ theorem history_terminal_profile_prices (φ : Lab → Eu n → ℝ)
         JetBudget 1 nativeScale w.domain w.observations (packetPosition Finset.univ w.b w.donorColumn) s ∧
         JetBudget 1 nativeScale w.domain w.observations (w.tangent.position w.center w.scale) t := by
   classical
-  obtain ⟨H,hH,main⟩ := terminal_profile_slot_bill (Reg := Reg) (d := d) (N := N)
+  obtain ⟨H,hH,main⟩ := history_packet_position (Reg := Reg) (d := d) (N := N)
     φ K U compact opened inside hφ
-  obtain ⟨P,_,strong⟩ := terminal_profile_strong_bill (Reg := Reg) (Donor := Donor) (Copy := Copy)
+  obtain ⟨P,_,strong⟩ := history_donor_position (d := d) (Reg := Reg) (Donor := Donor) (Copy := Copy)
     (N := N) ψ init K U compact opened inside hψ
-  obtain ⟨T,hT,tangent⟩ := terminal_profile_slot_bill (Reg := Reg) (d := n) (N := N)
+  obtain ⟨T,hT,tangent⟩ := history_packet_position (Reg := Reg) (d := n) (N := N)
     ψ K U compact opened inside hψ
-  refine ⟨(∑ i,H i)*(hist.main:ℝ),terminalStrongBill P (hist.columnPositive:ℝ) Copy,
-    (∑ i,T i)*(hist.tangent:ℝ),
-    mul_nonneg (Finset.sum_nonneg (fun i _ => (hH i).le)) hist.main.property,
+  refine ⟨H*(hist.main:ℝ),
+    (∑ o : MainPacket.Event Lab d, ∑ _g : Copy, (5:ℝ)*(2*|P o| * (1+|(hist.columnPositive:ℝ)|))),
+    T*(hist.tangent:ℝ), mul_nonneg hH hist.main.property,
     Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg (fun _ _ => by positivity)),
-    mul_nonneg (Finset.sum_nonneg (fun i _ => (hT i).le)) hist.tangent.property,?_⟩
+    mul_nonneg hT hist.tangent.property,?_⟩
   intro w J phase event valid covered
   have m := main w.main w.mainPrices w.center w.scale w.t w.domain w.observations J phase
     valid.openDomain valid.observed valid.material valid.compactMaterial valid.scale_le valid.t_le valid.regularMain
   have t := tangent w.tangent w.tangentPrices w.center w.scale w.t w.domain w.observations J
     (show w.tangent.phase=ψ from event) valid.openDomain valid.observed valid.material valid.compactMaterial
     valid.scale_le valid.t_le valid.regularTangent
-  exact ⟨m.le (history_slot_bill_le H (fun i => (hH i).le) w.mainPrices
-    (fun i => (valid.regularMain.masks i).2.1) (fun i => (valid.regularMain.transports i).2.1)
-    (fun i => (valid.regularMain.accelerations i).2.1) _ covered.1),
+  exact ⟨m.le (mul_le_mul_of_nonneg_left covered.1 hH),
     strong hist.columnPositive w J event valid covered.2.2.2.1,
-    t.le (history_slot_bill_le T (fun i => (hT i).le) w.tangentPrices
-      (fun i => (valid.regularTangent.masks i).2.1) (fun i => (valid.regularTangent.transports i).2.1)
-      (fun i => (valid.regularTangent.accelerations i).2.1) _ covered.2.1)⟩
+    t.le (mul_le_mul_of_nonneg_left covered.2.1 hT)⟩
 
 /-- In the original unrescaled coordinates the radius multiplies the
 value, and the slope alone multiplies the differential. The result
@@ -98,7 +243,7 @@ theorem history_terminal_displacement {M : Type*} [TopologicalSpace M] [ChartedS
         ‖move (e.symm (w.point y))‖ ≤ (w.scale:ℝ)*(w.μ*F) ∧
         ‖fderiv ℝ (move ∘ (e.symm : Eu n → M)) (w.point y)‖ ≤ w.μ*F := by
   obtain ⟨m,s,t,hm,hs,ht,profiles⟩ :=
-    history_terminal_profile_prices (Reg := Reg) (Donor := Donor) (Copy := Copy) (N := N)
+    history_terminal_profile_prices (d := d) (Reg := Reg) (Donor := Donor) (Copy := Copy) (N := N)
       φ ψ init K U compact opened inside hφ hψ hist
   refine ⟨m+s+t,by positivity,?_⟩
   intro w J move phase event valid covered read

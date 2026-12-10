@@ -118,11 +118,11 @@ theorem bounded [DecidableEq O] [DecidableEq J] (w : PhysicalPhaseWord O J) : Ph
 
 end PhysicalPhaseWord
 
-private def phaseResidue {ι : Type*} [Fintype ι] (N : ℕ) (k : ι → ℤ) (d : ι → ZMod N) : ZMod N :=
+private def phaseResidue {«ι» : Type*} [Fintype «ι»] (N : ℕ) (k : «ι» → ℤ) (d : «ι» → ZMod N) : ZMod N :=
   dotProduct (fun i ↦ (k i : ZMod N)) d
 
-private theorem phaseResidue_add_left {ι : Type*} [Fintype ι] (N : ℕ)
-    (k l : ι → ℤ) (d : ι → ZMod N) : phaseResidue N (k+l) d = phaseResidue N k d + phaseResidue N l d := by
+private theorem phaseResidue_add_left {«ι» : Type*} [Fintype «ι»] (N : ℕ)
+    (k l : «ι» → ℤ) (d : «ι» → ZMod N) : phaseResidue N (k+l) d = phaseResidue N k d + phaseResidue N l d := by
   simp [phaseResidue, dotProduct, add_mul, Finset.sum_add_distrib]
 
 /-- The actual finite character. Each exponent can depend on all

@@ -32,7 +32,7 @@ open Installation.TerminalMetricBudget TerminalMetricBudget.InstalledPacket
 universe u v
 
 variable {n a : ℕ} {M : Type u} [TopologicalSpace M] [ChartedSpace (E n) M]
-  [IsManifold 𝓘(ℝ,E n) ∞ M] {ι : Type v} [Fintype ι]
+  [IsManifold 𝓘(ℝ,E n) ∞ M] {«ι» : Type v} [Fintype «ι»]
 
 local notation "X" => E n
 local notation "V" => E (criticalDim n)
@@ -43,15 +43,22 @@ local notation "State" => PhysicalIterationState (n := n) (M := M)
 local notation "Debit" => CriticalEmbedding.Phase1.CovariantTwoTensorField n M
 local notation "MetricData" => Reference.Draft.Metric n M
 
+@[reducible] private local instance (priority := 2500) feedbackHessianRiemannianENorm
+    [RiemannianBundle (TangentSpace IM : M → Type _)] (x : M) :
+    ENorm (TangentSpace IM x) :=
+  letI : NormedAddCommGroup (TangentSpace IM x) :=
+    Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal x
+  SeminormedAddGroup.toESeminormedAddMonoid.toENorm
+
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 set_option synthInstance.maxHeartbeats 120000
 
 /-- Read the divided raw Hessian of the final reference on its original
 native chart. Its order `k` is position order `k+2` of that same map. -/
-theorem TerminalReferenceSlopeJets.divided_rawHessian {A : BufferedScalarAtlas ι n M}
-    {c : ι → X} {s : Scale} {F : M → V} {μ price : ℝ} {J : ℕ}
+theorem TerminalReferenceSlopeJets.divided_rawHessian {A : BufferedScalarAtlas «ι» n M}
+    {c : «ι» → X} {s : Scale} {F : M → V} {μ price : ℝ} {J : ℕ}
     (paid : TerminalReferenceSlopeJets A c s F μ J price) (hμ : 0 < μ) (smooth : ContMDiff IM IV ∞ F)
-    (j : ι) (z : X) (hz : z ∈ A.observationSet c s j) (k : ℕ) (order : k+1 ≤ J) :
+    (j : «ι») (z : X) (hz : z ∈ A.observationSet c s j) (k : ℕ) (order : k+1 ≤ J) :
     ‖iteratedFDeriv ℝ k (μ⁻¹ • ShapeResponse.rawHessian (nativeReferenceMap A c s F j)) z‖ ≤ price := by
   letI : NormedSpace ℝ (X →L[ℝ] V) :=
     ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := X) (F := V)
@@ -75,8 +82,8 @@ theorem TerminalReferenceSlopeJets.divided_rawHessian {A : BufferedScalarAtlas �
     _ = price := by rw [← mul_assoc,inv_mul_cancel₀ hμ.ne',one_mul]
 
 /-- The terminal reference is smooth throughout the target of its native chart. -/
-theorem nativeReferenceMap_contDiffOn_target (A : BufferedScalarAtlas ι n M) (c : ι → X)
-    (s : Scale) (F : M → V) (smooth : ContMDiff IM IV ∞ F) (j : ι) :
+theorem nativeReferenceMap_contDiffOn_target (A : BufferedScalarAtlas «ι» n M) (c : «ι» → X)
+    (s : Scale) (F : M → V) (smooth : ContMDiff IM IV ∞ F) (j : «ι») :
     ContDiffOn ℝ ∞ (nativeReferenceMap A c s F j) (A.nativeCharts c s j).target := by
   intro z hz
   have coordinate := contMDiffAt_symm_of_mem_maximalAtlas
@@ -87,12 +94,12 @@ theorem nativeReferenceMap_contDiffOn_target (A : BufferedScalarAtlas ι n M) (c
 
 /-- Keep the open native target for differentiation and charge the divided
 Hessian to the installed slope table on precisely its observations. -/
-theorem PerformedWaveformSource.divided_rawHessian_target_jet {A : BufferedScalarAtlas ι n M}
-    {c : ι → X} {s : Scale} {F P : ℕ → M → V} {m J N : ℕ} {μ h price : ℝ}
+theorem PerformedWaveformSource.divided_rawHessian_target_jet {A : BufferedScalarAtlas «ι» n M}
+    {c : «ι» → X} {s : Scale} {F P : ℕ → M → V} {m J N : ℕ} {μ h price : ℝ}
     (source : PerformedWaveformSource A F P m J s μ h)
     (smooth : ContMDiff IM IV ∞ (F m))
     (paid : TerminalReferenceSlopeJets A c s (F m) μ J price) (nonneg : 0 ≤ price)
-    (order : N+1 ≤ J) (j : ι) (ell : Scale) (unit : (ell : ℝ) ≤ 1) :
+    (order : N+1 ≤ J) (j : «ι») (ell : Scale) (unit : (ell : ℝ) ≤ 1) :
     A.observationSet c s j ⊆ (A.nativeCharts c s j).target ∧
       ForcingJet N ell (A.nativeCharts c s j).target (A.observationSet c s j)
         (μ⁻¹ • ShapeResponse.rawHessian (nativeReferenceMap A c s (F m) j)) price := by
@@ -114,12 +121,12 @@ theorem PerformedWaveformSource.divided_rawHessian_target_jet {A : BufferedScala
     (paid.divided_rawHessian source.amplitude_pos smooth j z hz k (by omega))
 
 /-- Restrict the smoothness domain of the installed jet to the observations. -/
-theorem PerformedWaveformSource.divided_rawHessian_jet {A : BufferedScalarAtlas ι n M}
-    {c : ι → X} {s : Scale} {F P : ℕ → M → V} {m J N : ℕ} {μ h price : ℝ}
+theorem PerformedWaveformSource.divided_rawHessian_jet {A : BufferedScalarAtlas «ι» n M}
+    {c : «ι» → X} {s : Scale} {F P : ℕ → M → V} {m J N : ℕ} {μ h price : ℝ}
     (source : PerformedWaveformSource A F P m J s μ h)
     (smooth : ContMDiff IM IV ∞ (F m))
     (paid : TerminalReferenceSlopeJets A c s (F m) μ J price) (nonneg : 0 ≤ price)
-    (order : N+1 ≤ J) (j : ι) (ell : Scale) (unit : (ell : ℝ) ≤ 1) :
+    (order : N+1 ≤ J) (j : «ι») (ell : Scale) (unit : (ell : ℝ) ≤ 1) :
     let O := A.observationSet c s j
     ForcingJet N ell O O (μ⁻¹ • ShapeResponse.rawHessian (nativeReferenceMap A c s (F m) j)) price := by
   obtain ⟨inside,jet⟩ := source.divided_rawHessian_target_jet smooth paid nonneg order j ell unit
@@ -128,8 +135,8 @@ theorem PerformedWaveformSource.divided_rawHessian_jet {A : BufferedScalarAtlas 
 /-- The original partition plateau gives an observed native ball around
 every point of its support. Its radius is fixed by the atlas, before the
 terminal map or the installation slope is chosen. -/
-theorem native_partition_ball_observed (A : BufferedScalarAtlas ι n M)
-    (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1) (j : ι) (x : M)
+theorem native_partition_ball_observed (A : BufferedScalarAtlas «ι» n M)
+    (c : «ι» → X) (s : Scale) (hs : (s : ℝ) ≤ 1) (j : «ι») (x : M)
     (live : x ∈ tsupport (A.part j)) :
     Metric.ball (A.nativeCharts c s j x) (TransferAtlas.ofBufferedScalarAtlas A c s hs).radius ⊆
       A.observationSet c s j := by
@@ -140,8 +147,8 @@ theorem native_partition_ball_observed (A : BufferedScalarAtlas ι n M)
 
 /-- Both ends of a local Taylor segment may move inside the same original
 partition ball. Every intermediate point remains an actual observation. -/
-theorem native_partition_segment_observed (A : BufferedScalarAtlas ι n M)
-    (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1) (j : ι) (x : M)
+theorem native_partition_segment_observed (A : BufferedScalarAtlas «ι» n M)
+    (c : «ι» → X) (s : Scale) (hs : (s : ℝ) ≤ 1) (j : «ι») (x : M)
     (live : x ∈ tsupport (A.part j)) (y z : X)
     (hy : y ∈ Metric.ball (A.nativeCharts c s j x) (TransferAtlas.ofBufferedScalarAtlas A c s hs).radius)
     (hz : z ∈ Metric.ball (A.nativeCharts c s j x) (TransferAtlas.ofBufferedScalarAtlas A c s hs).radius) :
@@ -150,12 +157,12 @@ theorem native_partition_segment_observed (A : BufferedScalarAtlas ι n M)
 
 /-- The paid divided Hessian has an open observation domain of the atlas's
 preselected radius at a live partition point, with no increase in price. -/
-theorem PerformedWaveformSource.divided_rawHessian_partition_jet {A : BufferedScalarAtlas ι n M}
-    {c : ι → X} {s : Scale} {F P : ℕ → M → V} {m J N : ℕ} {μ h price : ℝ}
+theorem PerformedWaveformSource.divided_rawHessian_partition_jet {A : BufferedScalarAtlas «ι» n M}
+    {c : «ι» → X} {s : Scale} {F P : ℕ → M → V} {m J N : ℕ} {μ h price : ℝ}
     (source : PerformedWaveformSource A F P m J s μ h)
     (smooth : ContMDiff IM IV ∞ (F m))
     (paid : TerminalReferenceSlopeJets A c s (F m) μ J price) (nonneg : 0 ≤ price)
-    (order : N+1 ≤ J) (hs : (s : ℝ) ≤ 1) (j : ι) (x : M) (live : x ∈ tsupport (A.part j))
+    (order : N+1 ≤ J) (hs : (s : ℝ) ≤ 1) (j : «ι») (x : M) (live : x ∈ tsupport (A.part j))
     (ell : Scale) (unit : (ell : ℝ) ≤ 1) :
     let U := Metric.ball (A.nativeCharts c s j x) (TransferAtlas.ofBufferedScalarAtlas A c s hs).radius
     IsOpen U ∧ ForcingJet N ell U U
@@ -170,10 +177,10 @@ theorem PerformedWaveformSource.divided_rawHessian_partition_jet {A : BufferedSc
 
 /-- The change of the full tangent map between two receivers costs their
 separation times the terminal price, after division by the actual slope. -/
-theorem TerminalReferenceSlopeJets.divided_tangent_sub_le {A : BufferedScalarAtlas ι n M}
-    {c : ι → X} {s : Scale} {F : M → V} {μ price : ℝ} {J : ℕ}
+theorem TerminalReferenceSlopeJets.divided_tangent_sub_le {A : BufferedScalarAtlas «ι» n M}
+    {c : «ι» → X} {s : Scale} {F : M → V} {μ price : ℝ} {J : ℕ}
     (paid : TerminalReferenceSlopeJets A c s F μ J price) (hμ : 0 < μ) (smooth : ContMDiff IM IV ∞ F)
-    (order : 1 ≤ J) (j : ι) (x y : X) (inside : segment ℝ x y ⊆ A.observationSet c s j) :
+    (order : 1 ≤ J) (j : «ι») (x y : X) (inside : segment ℝ x y ⊆ A.observationSet c s j) :
     let G := nativeReferenceMap A c s F j
     ‖μ⁻¹ • (fderiv ℝ G y - fderiv ℝ G x)‖ ≤ price*‖y-x‖ := by
   intro G
@@ -201,8 +208,8 @@ theorem TerminalReferenceSlopeJets.divided_tangent_sub_le {A : BufferedScalarAtl
 /-- The same positive position table pays the first array and the
 additional Hessian derivative. No comparison between different
 installations or between unrelated source fields occurs here. -/
-theorem feedback_quarters_of_position_rows (A : BufferedScalarAtlas ι n M)
-    (c : ι → X) (s : Scale) (P : ℕ → M → V) (slope : ℕ → ℝ) (m N : ℕ)
+theorem feedback_quarters_of_position_rows (A : BufferedScalarAtlas «ι» n M)
+    (c : «ι» → X) (s : Scale) (P : ℕ → M → V) (slope : ℕ → ℝ) (m N : ℕ)
     (rows : ∀ i < m, ∀ b, ∀ z ∈ A.observationSet c s b, ∀ k ≤ N+1,
       ‖iteratedFDeriv ℝ (k+1) (P i ∘ ((A.nativeCharts c s b).symm : X → M)) z‖ ≤
         referenceJetStageQuarter m (slope i))
@@ -217,8 +224,8 @@ theorem feedback_quarters_of_position_rows (A : BufferedScalarAtlas ι n M)
 /-- The original source quote is a weaker use of that identical table.
 The permitted order need not be at least two; the corresponding range
 of requested positive derivatives can be empty. -/
-theorem source_quarters_of_position_rows (A : BufferedScalarAtlas ι n M)
-    (c : ι → X) (s : Scale) (P : ℕ → M → V) (slope : ℕ → ℝ) (m N : ℕ)
+theorem source_quarters_of_position_rows (A : BufferedScalarAtlas «ι» n M)
+    (c : «ι» → X) (s : Scale) (P : ℕ → M → V) (slope : ℕ → ℝ) (m N : ℕ)
     (rows : ∀ i < m, ∀ b, ∀ z ∈ A.observationSet c s b, ∀ k ≤ N+1,
       ‖iteratedFDeriv ℝ (k+1) (P i ∘ ((A.nativeCharts c s b).symm : X → M)) z‖ ≤
         referenceJetStageQuarter m (slope i))
@@ -233,7 +240,7 @@ theorem source_quarters_of_position_rows (A : BufferedScalarAtlas ι n M)
 /-- A numerical cap is read before invoking the actual installation.
 It is the endpoint's attained first amplitude, including its joint cap,
 and not the external analytic allowance at index zero. -/
-theorem installed_feedback_width_unit (A : BufferedScalarAtlas ι n M)
+theorem installed_feedback_width_unit (A : BufferedScalarAtlas «ι» n M)
     (B : PhysicalTransferBlocks A) (initial : ℕ → ℝ) (positive : ∀ r, 0 < initial r)
     (ρ : ℝ) (hρ : 0 < ρ) :
     let h := installedQuarticAmplitude A B initial ρ hρ
@@ -248,9 +255,9 @@ theorem installed_feedback_width_unit (A : BufferedScalarAtlas ι n M)
 /-- The extra source order is installed once. The result simultaneously
 controls the reference first array and raw Hessian at every amplitude
 below that same h₀ and every allowed incoming width. -/
-theorem installed_feedback_reference_of_position_rows (A : BufferedScalarAtlas ι n M)
+theorem installed_feedback_reference_of_position_rows (A : BufferedScalarAtlas «ι» n M)
     (B : PhysicalTransferBlocks A) (initial : ℕ → ℝ) (positive : ∀ r, 0 < initial r)
-    (ρ : ℝ) (hρ : 0 < ρ) (c : ι → X) (s : Scale)
+    (ρ : ℝ) (hρ : 0 < ρ) (c : «ι» → X) (s : Scale)
     (F P : ℕ → M → V) (slope : ℕ → ℝ) (m N : ℕ)
     (step : ∀ i < m, F (i+1) = F i + ((s : ℝ)*slope i) • P i)
     (raw : ContMDiff IM IV ∞ (F 0)) (smooth : ∀ i < m, ContMDiff IM IV ∞ (P i))
@@ -274,7 +281,7 @@ theorem installed_feedback_reference_of_position_rows (A : BufferedScalarAtlas �
 /-- Every actual state already carries positive amplitude and a width
 at most one. The fixed reference table is consequently available on
 that very state without another choice of scale. -/
-theorem feedback_reference_on_state {A : BufferedScalarAtlas ι n M} {c : ι → X} {s : Scale}
+theorem feedback_reference_on_state {A : BufferedScalarAtlas «ι» n M} {c : «ι» → X} {s : Scale}
     {F : M → V} {h ε : ℝ} {N : ℕ}
     (paid : FeedbackReferenceTables A c s F h ε N) (p : State) (small : p.amplitude ≤ h) :
     ∀ b, ∀ z ∈ A.observationSet c s b, ∀ j ≤ N,
@@ -286,8 +293,8 @@ theorem feedback_reference_on_state {A : BufferedScalarAtlas ι n M} {c : ι →
 
 /-- Intersecting future analytic caps preserves the reference estimate
 because the attained initial amplitude is unchanged. -/
-theorem feedback_reference_preserved_at_initial {A : BufferedScalarAtlas ι n M}
-    {B : PhysicalTransferBlocks A} {c : ι → X} {s : Scale} {F : M → V}
+theorem feedback_reference_preserved_at_initial {A : BufferedScalarAtlas «ι» n M}
+    {B : PhysicalTransferBlocks A} {c : «ι» → X} {s : Scale} {F : M → V}
     {initial analytic : ℕ → ℝ} {ρ : ℝ} {hρ : 0 < ρ} {N : ℕ}
     (same : installedQuarticAmplitude A B analytic ρ hρ = installedQuarticAmplitude A B initial ρ hρ)
     (paid : FeedbackReferenceTables A c s F (installedQuarticAmplitude A B initial ρ hρ) (B.block 0).ε N) :
@@ -303,7 +310,7 @@ variable [CompactSpace M] [T2Space M]
 from the same performed path. The continuation still requires the
 actual finite component solver; this result provides its reference
 geometry and full order source at the installed map. -/
-theorem feedback_source_preparation_with_hessian {A : BufferedScalarAtlas ι n M}
+theorem feedback_source_preparation_with_hessian {A : BufferedScalarAtlas «ι» n M}
     {B : PhysicalTransferBlocks A} {orders : ℕ → ℕ} {g auxiliary : MetricData}
     {R : V →L[ℝ] E a} {cb db reserve L α firstCap ρ : ℝ} {hρ : 0 < ρ}
     {K fee : ℕ → Fin 4 → ℝ≥0} {initial β : ℕ → ℝ} {LW αW : ℝ}
@@ -311,7 +318,7 @@ theorem feedback_source_preparation_with_hessian {A : BufferedScalarAtlas ι n M
     (within : ρ ≤ reserve) (quoteSource : FeedbackFiniteSourceQuote A B orders g L α firstCap ρ hρ)
     (positive : ∀ r, 0 < initial r) (firstSmall : initial 0 ≤ firstCap)
     (hβ₀ : ∀ r, 0 ≤ β r) (hβ : ∀ r, 2*β r ≤ blockExponent r/4096)
-    (F P : ℕ → M → V) (m : ℕ) (slope : ℕ → ℝ) (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
+    (F P : ℕ → M → V) (m : ℕ) (slope : ℕ → ℝ) (c : «ι» → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
     (μ : ℝ) (hμ : 0 < μ) (hμ1 : μ ≤ 1) (raw : ContMDiff IM IV ∞ (F 0))
     (smooth : ∀ i < m, ContMDiff IM IV ∞ (P i))
     (step : ∀ i < m, F (i+1) = F i + ((s : ℝ)*slope i) • P i)
@@ -353,7 +360,7 @@ the amplitude, raw graph and maps of the performed installation.
 Every reference conclusion belongs to F m at the original h₀. -/
 theorem exists_mixed_feedback_reference_source {Donor Copy : Type*} [Fintype Donor] [Fintype Copy]
     (auxiliary : MetricData)
-    (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
+    (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A)
     (initial : ℕ → ℝ) (positive : ∀ r, 0 < initial r) (ρ : ℝ) (hρ : 0 < ρ)
     (R : V →L[ℝ] E a) (cb db : ℝ) (hcb : 0 < cb) (hdb : 0 < db)
     (T : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) W)
@@ -369,16 +376,16 @@ theorem exists_mixed_feedback_reference_source {Donor Copy : Type*} [Fintype Don
     ∃ price : ℝ, 0 < price ∧ ∀ (m : ℕ) (ratio : ℕ → ℝ),
       (∀ i < m, 0 < ratio i ∧ ratio i ≤ 1) → ∀ metricCap : ℝ, 0 < metricCap →
       ∃ a₀ : ℝ, 0 < a₀ ∧ a₀ ≤ metricCap ∧ ∀ amplitude : ℝ, 0 < amplitude → amplitude ≤ a₀ →
-      ∀ (c : ι → X) (s : Scale) (F P : ℕ → M → V) (D : ℕ → Debit) (slope : ℕ → ℝ) (μ : ℝ),
+      ∀ (c : «ι» → X) (s : Scale) (F P : ℕ → M → V) («D» : ℕ → Debit) (slope : ℕ → ℝ) (μ : ℝ),
         (∀ i < m, slope i = amplitude*ratio i) →
         (∀ i < m, F (i+1) = F i + ((s : ℝ)*slope i) • P i) →
         ContMDiff IM IV ∞ (F 0) → (∀ i < m, ContMDiff IM IV ∞ (P i)) → 0 < μ → μ ≤ 1 →
         NativeSourcePositiveJets A (F 0) μ h (N+2) s →
         Reference.Draft.heightMargins (R ∘ F 0) distance cb db →
         (∀ i < m, ∀ b, ∀ z ∈ A.observationSet c s b,
-          AppliedPulseObservation pulse (N+1) F D slope i (A.chart b) (c b) s z ∨
+          AppliedPulseObservation pulse (N+1) F «D» slope i (A.chart b) (c b) s z ∨
           AnchoredTerminalObservation (Donor:=Donor) (Copy:=Copy) T data S hist anchorFee
-            g (N+1) C δ amplitude F D slope i (A.chart b) (c b) s z ∨
+            g (N+1) C δ amplitude F «D» slope i (A.chart b) (c b) s z ∨
           StrongPositionObservation strong (N+1) (F i) (F (i+1)) (slope i) (A.chart b) (c b) s z) →
         FiniteInstallationNativeSteps A F m (fun _ ↦ ⟨1,zero_lt_one⟩) slope (fun _ ↦ price) ∧
         WaveformInstalledHeight auxiliary R F P m s slope μ cb db ∧
@@ -402,9 +409,9 @@ theorem exists_mixed_feedback_reference_source {Donor Copy : Type*} [Fintype Don
   intro m ratio ratios metricCap positiveCap
   obtain ⟨a₀,ha₀,below,read⟩ := buy m ratio ratios metricCap positiveCap
   refine ⟨a₀,ha₀,below,?_⟩
-  intro amplitude positiveAmplitude small c s F P D slope μ slopes step raw smooth hμ hμ1 graph height windows
+  intro amplitude positiveAmplitude small c s F P «D» slope μ slopes step raw smooth hμ hμ1 graph height windows
   have seed := installed_feedback_width_unit A B initial positive ρ hρ
-  obtain ⟨steps,installed,rows,low⟩ := read amplitude positiveAmplitude small c s F P D slope μ h
+  obtain ⟨steps,installed,rows,low⟩ := read amplitude positiveAmplitude small c s F P «D» slope μ h
     slopes step raw smooth hμ hμ1 seed.1.le seed.2.1 graph height windows
   exact ⟨steps,installed,low,rows,
     feedback_quarters_of_position_rows A c s P slope m N rows (h^(B.block 0).ε) seed.2.2.1 seed.2.2.2,
@@ -421,9 +428,9 @@ variable [CompactSpace M] [T2Space M]
 first block in the actual recorded run. Later blocks retain their own
 finite order source; this assertion does not replace them by the
 single finite order of the first block. -/
-theorem feedback_reference_on_first_block_run {A : BufferedScalarAtlas ι n M}
+theorem feedback_reference_on_first_block_run {A : BufferedScalarAtlas «ι» n M}
     {B : PhysicalTransferBlocks A} {g : MetricData} {F : M → V} {μ : ℝ}
-    {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1} {analytic β : ℕ → ℝ}
+    {c : «ι» → X} {s : Scale} {hs : (s : ℝ) ≤ 1} {analytic β : ℕ → ℝ}
     {ρ h : ℝ} {hρ : 0 < ρ} {hp : 0 < h} {hsmall : h < 1} {N : ℕ}
     (paid : FeedbackReferenceTables A c s F h (B.block 0).ε N)
     (run : AttainedLocalRun (finiteExitSystem A c s hs B.block g F ((s : ℝ)*μ) β
@@ -442,9 +449,9 @@ theorem feedback_reference_on_first_block_run {A : BufferedScalarAtlas ι n M}
 /-- Extract the actual convergent series from its prepared source and
 retain both geometric readings on that same run. The only remaining
 analytic input is the finite component solver on reached states. -/
-theorem feedback_series_with_first_reference_hessian {A : BufferedScalarAtlas ι n M}
+theorem feedback_series_with_first_reference_hessian {A : BufferedScalarAtlas «ι» n M}
     {B : PhysicalTransferBlocks A} {orders : ℕ → ℕ} {g : MetricData} {F : M → V} {μ : ℝ}
-    {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1} {K fee : ℕ → Fin 4 → ℝ≥0}
+    {c : «ι» → X} {s : Scale} {hs : (s : ℝ) ≤ 1} {K fee : ℕ → Fin 4 → ℝ≥0}
     {initial β : ℕ → ℝ} {positive : ∀ r, 0 < initial r} {ρ : ℝ} {hρ : 0 < ρ} {L α : ℝ}
     (prepared : FeedbackSourcePreparation A B orders g F μ c s hs K fee initial β positive ρ hρ L α)
     (reference : FeedbackReferenceTables A c s F (installedQuarticAmplitude A B initial ρ hρ)
@@ -488,9 +495,9 @@ theorem feedback_series_with_first_reference_hessian {A : BufferedScalarAtlas ι
 
 /-- Issue the actual analytic cap and its measured rows before accepting the
 four priced weights. The first-block Hessian is read on the resulting run. -/
-theorem FeedbackPricedSourcePreparation.series_with_first_reference_hessian {A : BufferedScalarAtlas ι n M}
+theorem FeedbackPricedSourcePreparation.series_with_first_reference_hessian {A : BufferedScalarAtlas «ι» n M}
     {B : PhysicalTransferBlocks A} {orders : ℕ → ℕ} {g : MetricData} {F : M → V} {μ : ℝ}
-    {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1} {K fee : ℕ → Fin 4 → ℝ≥0}
+    {c : «ι» → X} {s : Scale} {hs : (s : ℝ) ≤ 1} {K fee : ℕ → Fin 4 → ℝ≥0}
     {initial β : ℕ → ℝ} {positive : ∀ r, 0 < initial r} {ρ : ℝ} {hρ : 0 < ρ} {L α : ℝ}
     (prepared : FeedbackPricedSourcePreparation A B orders g F μ c s hs K fee initial β positive ρ hρ L α)
     (reference : FeedbackReferenceTables A c s F (installedQuarticAmplitude A B initial ρ hρ)

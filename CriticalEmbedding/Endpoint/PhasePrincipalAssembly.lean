@@ -268,12 +268,12 @@ theorem selected_principal_phase_average {Z : Type*} {N n order budget : ℕ}
 
 section PurchasedRows
 
-variable {ι M H F : Type*} {n q N : ℕ} [Fintype ι] [TopologicalSpace M] [T2Space M]
+variable {«ι» M H F : Type*} {n q N : ℕ} [Fintype «ι»] [TopologicalSpace M] [T2Space M]
   [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H] [NormedAddCommGroup F] [NormedSpace ℝ F]
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
-local notation "Word" => MixedIntegerWord (O ⊕ J) ι H F n q
+local notation "Word" => MixedIntegerWord (O ⊕ J) «ι» H F n q
 
 /-- The multiplier commutes with observation of the *product* of a
 carrier and its principal. Off the solve overlap the observed carrier is
@@ -295,7 +295,7 @@ and the same purchase supplies the imaginary smoothness. -/
 def mixedPurchased_phaseLabels {Z : Type*} {budget order : ℕ} (sites : Finset (O ⊕ J)) (dom : Set Z)
     (source : Z → Table) (grade : ∀ z ∈ dom, PhaseTableOn order (source z)) (W : Fin N → Word)
     (selected : ∀ i, (W i).label ∈ integerPatchActive sites budget dom source) (stress : H ≃ₗ[ℝ] SymmetricSquare X)
-    (chart : ι → OpenPartialHomeomorph M X) (G : M → Y) (m L : ℕ) (μ h C K : ℝ)
+    (chart : «ι» → OpenPartialHomeomorph M X) (G : M → Y) (m L : ℕ) (μ h C K : ℝ)
     (op : ∀ i, IsOpen (W i).domain) (ic : ∀ i, (W i).domain ⊆ (chart (W i).source).target)
     (pay : ∀ i, (W i).sourcePlaced stress (chart (W i).source) G m L μ h C K) (mean : QuarticMeanField n M) :
     let piece := fun i ↦ (W i).purchasedPiece stress (chart (W i).source) G m L μ h C K (op i) (ic i) (pay i)
@@ -311,23 +311,23 @@ different solving charts, with repeated returned labels and empty bodies. -/
 theorem mixed_component_principals_phase_mean {Z : Type*} {budget order : ℕ} (sites : Finset (O ⊕ J)) (dom : Set Z)
     (source : Z → Table) (grade : ∀ z ∈ dom, PhaseTableOn order (source z)) (size : order ≤ 4)
     (W : Fin N → Word) (selected : ∀ i, (W i).label ∈ integerPatchActive sites budget dom source)
-    (stress : H ≃ₗ[ℝ] SymmetricSquare X) (chart : ι → OpenPartialHomeomorph M X) (L m : ℕ)
-    (μ h C K T δ : ℝ) (value : ι → X → ℝ) (error : ι → X → ℕ → ℝ)
-    (b : ι) (u v z : X) :
-    let D := mixedComponentData W stress chart L m μ h C K T δ value error
+    (stress : H ≃ₗ[ℝ] SymmetricSquare X) (chart : «ι» → OpenPartialHomeomorph M X) (L m : ℕ)
+    (μ h C K T δ : ℝ) (value : «ι» → X → ℝ) (error : «ι» → X → ℕ → ℝ)
+    (b : «ι») (u v z : X) :
+    let «D» := mixedComponentData W stress chart L m μ h C K T δ value error
     let terms := fun (d : QuarticPhaseGrid O J) i ↦
       (observedIntegerCarrier (chart (W i).source) (chart b) (W i).domain
-        (phasePrincipalCarrier d (W i).label (W i).phase (W i).wavelength) z * D.principal b i u v z).re
-    (∀ i, terms 0 i = (D.carrier b i z * D.principal b i u v z).re) ∧
+        (phasePrincipalCarrier d (W i).label (W i).phase (W i).wavelength) z * «D».principal b i u v z).re
+    (∀ i, terms 0 i = («D».carrier b i z * «D».principal b i u v z).re) ∧
       quarticPhaseAverage O J (fun d ↦ ∑ i, terms d i) = 0 := by
   classical
-  intro D terms
+  intro «D» terms
   have ident (d : QuarticPhaseGrid O J) (i : Fin N) : terms d i =
-      (quarticRootCharacter (phaseExponentEquiv (W i).label) d * (D.carrier b i z * D.principal b i u v z)).re :=
+      (quarticRootCharacter (phaseExponentEquiv (W i).label) d * («D».carrier b i z * «D».principal b i u v z)).re :=
     congrArg Complex.re (observed_phase_principal (W i).label d (chart (W i).source) (chart b) (W i).domain
       (W i).phase (W i).wavelength (integerReturnPrincipal stress (W i).forcing) u v z)
   have sum : (fun d ↦ ∑ i, terms d i) = ∑ i : Fin N, (fun d ↦
-      (quarticRootCharacter (phaseExponentEquiv (W i).label) d * (D.carrier b i z * D.principal b i u v z)).re) := by
+      (quarticRootCharacter (phaseExponentEquiv (W i).label) d * («D».carrier b i z * «D».principal b i u v z)).re) := by
     funext d
     simp only [Finset.sum_apply,ident]
   refine ⟨fun i ↦ by rw [ident 0 i]; simp,?_⟩
@@ -344,7 +344,7 @@ section Primary
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
 variable {Θ : Type*} [MetricSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [BorelSpace Θ]
-variable {Γ ι : Type*} [PseudoMetricSpace Γ] [CompactSpace Γ] [Fintype ι]
+variable {Γ «ι» : Type*} [PseudoMetricSpace Γ] [CompactSpace Γ] [Fintype «ι»]
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,X)
@@ -596,7 +596,7 @@ theorem sampled_second_principal_neutral (T : Demand) (e : OpenPartialHomeomorph
       simpa only [sampledSecondSites] using (pieces i).property⟩)
     φ «λ₀» y (fun i ↦ principal i u v y)
 
-variable {m : ℕ} (A : GlobalPrimaryObservations Γ ι Θ n M m)
+variable {m : ℕ} (A : GlobalPrimaryObservations Γ «ι» Θ n M m)
 
 /-- The common global angular sampling theorem applied to the actual
 neutral principal row. Only after choosing one finite partition and one
@@ -605,7 +605,7 @@ chosen. The uniform jet price is inherited from the physical Hermitian
 tensor, before any costs for the spatial Taylor expansion. -/
 theorem exists_sampled_principal_neutral_jet (μ : Measure Θ) [IsFiniteMeasure μ] (δ ε : ℝ) (hδ : 0 ≤ δ) (hε : 0 < ε) :
     ∃ r > 0, ∃ S : MeanSamplingCells Θ r, ∀ pick : Fin S.count → Θ, (∀ i, dist (pick i) (S.origin i) < r) →
-    ∀ (p : Γ) (w : Fin S.count → ℝ) (T : Demand) (b : ι) (old : (Fin S.count ⊕ J) → X → ℝ)
+    ∀ (p : Γ) (w : Fin S.count → ℝ) (T : Demand) (b : «ι») (old : (Fin S.count ⊕ J) → X → ℝ)
       (width : (Fin S.count ⊕ J) → ℝ) (dom : Set X) (sites : Finset (Fin S.count ⊕ J)) (budget N : ℕ)
       (pieces : Fin N → {l // l ∈ sampledSecondSites S μ pick (A.primary p) w old width (A.chart b) dom sites budget})
       (φ : Fin N → (Fin S.count ⊕ J) → X → ℝ) («λ₀» : Fin N → (Fin S.count ⊕ J) → ℝ)
@@ -633,34 +633,34 @@ section MixedPrimary
 
 variable {H F' : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
   [NormedAddCommGroup F'] [NormedSpace ℝ F'] [T2Space M] {q N : ℕ}
-local notation "Wrd" => MixedIntegerWord (Fin S.count ⊕ J) ι H F' n q
+local notation "Wrd" => MixedIntegerWord (Fin S.count ⊕ J) «ι» H F' n q
 
 /-- The actual observed B principal table and the sampled global old
 weight use one and the same phase element. The identity element recovers
 the original source row; its finite average is the prescribed target
 minus the physically sampled Hermitian tensor. No imaginary smoothness,
 ancestry certificate, or neutral-principal assumption is an input. -/
-theorem mixed_sampled_second_principal_neutral (target : Demand) (chart : ι → OpenPartialHomeomorph M X)
-    (b : ι) (old : (Fin S.count ⊕ J) → X → ℝ) (width : (Fin S.count ⊕ J) → ℝ)
+theorem mixed_sampled_second_principal_neutral (target : Demand) (chart : «ι» → OpenPartialHomeomorph M X)
+    (b : «ι») (old : (Fin S.count ⊕ J) → X → ℝ) (width : (Fin S.count ⊕ J) → ℝ)
     (dom : Set X) (sites : Finset (Fin S.count ⊕ J)) (budget : ℕ) (W : Fin N → Wrd)
     (selected : ∀ i, (W i).label ∈ sampledSecondSites S μ pick G w old width (chart b) dom sites budget)
     (stress : H ≃ₗ[ℝ] SymmetricSquare X) (L m : ℕ) (μ₀ h C K T₀ δ : ℝ)
-    (value : ι → X → ℝ) (error : ι → X → ℕ → ℝ) (u v z : X) :
-    let D := mixedComponentData W stress chart L m μ₀ h C K T₀ δ value error
+    (value : «ι» → X → ℝ) (error : «ι» → X → ℕ → ℝ) (u v z : X) :
+    let «D» := mixedComponentData W stress chart L m μ₀ h C K T₀ δ value error
     let P := S.oldPhaseLabels (J := J) μ pick G w
     let test := fun (d : QuarticPhaseGrid (Fin S.count) J) ↦ quarticPacketComponent (chart b) u v
       (quarticSecondForcing target (P.rephase d)) z - ∑ j,
       (observedIntegerCarrier (chart (W j).source) (chart b) (W j).domain
-        (phasePrincipalCarrier d (W j).label (W j).phase (W j).wavelength) z * D.principal b j u v z).re
+        (phasePrincipalCarrier d (W j).label (W j).phase (W j).wavelength) z * «D».principal b j u v z).re
     test 0 = quarticPacketComponent (chart b) u v (quarticSecondForcing target (S.weightField μ pick G w)) z -
-      ∑ j, (D.carrier b j z * D.principal b j u v z).re ∧
+      ∑ j, («D».carrier b j z * «D».principal b j u v z).re ∧
       quarticPhaseAverage (Fin S.count) J test =
         quarticPacketComponent (chart b) u v target.val z - ∑ j, (S.positions μ pick G).chartMean (chart b) j z u v := by
-  intro D P test
+  intro «D» P test
   let tab := sampledSecondTable S μ pick G w old width (chart b)
   obtain ⟨atZero,neutral⟩ := mixed_component_principals_phase_mean
     (O := Fin S.count) (J := J) (Z := X × X × X) (n := n) (M := M)
-    (ι := ι) (H := H) (F := F') (q := q) (N := N) (budget := budget) (order := 2)
+    («ι» := «ι») (H := H) (F := F') (q := q) (N := N) (budget := budget) (order := 2)
     sites {t : X × X × X | t.1 ∈ dom} tab
     (fun t _ ↦ sampledSecondTable_phaseOn S μ pick G w old width (chart b) t)
     (by decide) W (fun i ↦ by
@@ -684,7 +684,7 @@ theorem mixed_sampled_second_principal_neutral (target : Demand) (chart : ι →
       (Finset.sum_congr rfl (fun i _ ↦ atZero i))
   · exact sampledPhaseAverage_second_sub (J := J) S μ pick G w target (chart b) u v z
       (fun d ↦ ∑ i, (observedIntegerCarrier (chart (W i).source) (chart b) (W i).domain
-        (phasePrincipalCarrier d (W i).label (W i).phase (W i).wavelength) z * D.principal b i u v z).re) neutral
+        (phasePrincipalCarrier d (W i).label (W i).phase (W i).wavelength) z * «D».principal b i u v z).re) neutral
 
 end MixedPrimary
 
@@ -692,10 +692,10 @@ section PlacedNormal
 
 variable {H : Type} [NormedAddCommGroup H] [NormedSpace ℝ H] [FiniteDimensional ℝ H]
   {l : ℕ} {e : OpenPartialHomeomorph M (E n)} {F : M → E (criticalDim n)} {σ : ℝ} {Ω : Type*} [MeasurableSpace Ω]
-  {D : NormalMeanChart (n := n) H l F e σ} {cover : (z : D.domain) → PhysicalMeanCover (n := n) D z.1 z.2 Ω}
+  {«D» : NormalMeanChart (n := n) H l F e σ} {cover : (z : «D».domain) → PhysicalMeanCover (n := n) «D» z.1 z.2 Ω}
 
-abbrev PrimaryMarkChoice (cover : (z : D.domain) → PhysicalMeanCover (n := n) D z.1 z.2 Ω) :=
-  (z : D.domain) × (i : Fin (cover z).count) × Fin ((cover z).menu i).count
+abbrev PrimaryMarkChoice (cover : (z : «D».domain) → PhysicalMeanCover (n := n) «D» z.1 z.2 Ω) :=
+  (z : «D».domain) × (i : Fin (cover z).count) × Fin ((cover z).menu i).count
 
 /-- Each mark names a concrete source of the same material table that
 constructs the normal. Its center, true finite-width fields and physical
@@ -735,19 +735,19 @@ minus its true strain is *exactly* the finite Hermitian quadrature
 error. This is an identity on a set, and hence of all within-jets.
 It uses one table, one target and the same selected normal throughout. -/
 theorem NormalMeanChart.exists_selected_principal_kernel_row [T2Space M]
-    (D : NormalMeanChart (n := n) H l F e σ) (cover : (z : D.domain) → PhysicalMeanCover (n := n) D z.1 z.2 Ω)
+    («D» : NormalMeanChart (n := n) H l F e σ) (cover : (z : «D».domain) → PhysicalMeanCover (n := n) «D» z.1 z.2 Ω)
     (table : MaterialPrimaryTable cover) (T : Demand) (C : ℝ)
     (chart : e ∈ IsManifold.maximalAtlas IM ∞ M) (smooth : ContMDiff IM IY ∞ F) (hσ : σ ≠ 0)
-    (cut : X → ℝ) (hw : ContDiffOn ℝ ∞ (D.materialMeanDifference cover table T C 0) D.domain)
-    (hc : ContDiffOn ℝ ∞ cut D.domain) (outside : ∀ y ∈ D.domain, y ∉ D.support → cut y = 0)
+    (cut : X → ℝ) (hw : ContDiffOn ℝ ∞ («D».materialMeanDifference cover table T C 0) «D».domain)
+    (hc : ContDiffOn ℝ ∞ cut «D».domain) (outside : ∀ y ∈ «D».domain, y ∉ «D».support → cut y = 0)
     {d : ℝ} (hd : 0 < d) (chooseSite : Θ → PrimaryMarkChoice cover) (offset : Θ → X) (angle : Θ → Ω)
     (μ : Measure Θ) [IsFiniteMeasure μ] :
     let G := table.selectedAngularFields hd chooseSite offset angle
     let avg := fun u v y ↦ (∫ θ, G.chartMean e θ y ∂μ) u v
-    let row := fun u v y ↦ -(cut y * D.materialMeanDifference cover table T C 0 y
-      (D.stress.symm (symmetricSquareProduct X u v)))
-    ∃ V : QuarticMeanField n M, tsupport V.field ⊆ e.symm '' D.support ∧ NormalMeanReading F e σ V D.domain row ∧
-      ∀ O ⊆ D.domain, (∀ y ∈ O, cut y=1) → ∀ (r : ℝ) (S : MeanSamplingCells Θ r) (pick : Fin S.count → Θ)
+    let row := fun u v y ↦ -(cut y * «D».materialMeanDifference cover table T C 0 y
+      («D».stress.symm (symmetricSquareProduct X u v)))
+    ∃ V : QuarticMeanField n M, tsupport V.field ⊆ e.symm '' «D».support ∧ NormalMeanReading F e σ V «D».domain row ∧
+      ∀ O ⊆ «D».domain, (∀ y ∈ O, cut y=1) → ∀ (r : ℝ) (S : MeanSamplingCells Θ r) (pick : Fin S.count → Θ)
         (w : Fin S.count → ℝ) (old : (Fin S.count ⊕ J) → X → ℝ) (width : (Fin S.count ⊕ J) → ℝ)
         (dom : Set X) (sites : Finset (Fin S.count ⊕ J)) (budget N : ℕ)
         (pieces : Fin N → {k // k ∈ sampledSecondSites S μ pick G w old width e dom sites budget})
@@ -755,12 +755,12 @@ theorem NormalMeanChart.exists_selected_principal_kernel_row [T2Space M]
         (principal : Fin N → X → X → X → ℂ) (u v : X),
         let neutral := fun y ↦ quarticPhaseAverage (Fin S.count) J (selectedPhasePrincipalRow S μ pick G w T e
           (fun j ↦ (pieces j).val) φ «λ₀» principal u v y)
-        let full := fun y ↦ (D.primaryMeanLeadingOnChart cover table T C y (D.stress.symm (symmetricSquareProduct X u v)) -
+        let full := fun y ↦ («D».primaryMeanLeadingOnChart cover table T C y («D».stress.symm (symmetricSquareProduct X u v)) -
           avg u v y) - (neutral y - quarticPacketComponent e u v (linearStrain (I := IM) σ F V.field) y)
         let quadrature := fun y ↦ (∑ j, (S.positions μ pick G).chartMean e j y u v) - avg u v y
         EqOn full quadrature O ∧ ∀ k, EqOn (iteratedFDerivWithin ℝ k full O) (iteratedFDerivWithin ℝ k quadrature O) O := by
   intro G avg row
-  obtain ⟨V,support,reading,identity⟩ := D.exists_sampling_continuousPrimary_row cover table T C chart smooth hσ
+  obtain ⟨V,support,reading,identity⟩ := «D».exists_sampling_continuousPrimary_row cover table T C chart smooth hσ
     cut hw hc outside G μ
   refine ⟨V,support,reading,?_⟩
   intro O inside plateau r S pick w old width dom sites budget N pieces φ «λ₀» principal u v neutral full quadrature
@@ -769,7 +769,7 @@ theorem NormalMeanChart.exists_selected_principal_kernel_row [T2Space M]
     have op := (identity O inside plateau u v).1 hy
     change quarticPacketComponent e u v T.val y - avg u v y -
       quarticPacketComponent e u v (linearStrain (I := IM) σ F V.field) y =
-      D.primaryMeanLeadingOnChart cover table T C y (D.stress.symm (symmetricSquareProduct X u v)) - avg u v y at op
+      «D».primaryMeanLeadingOnChart cover table T C y («D».stress.symm (symmetricSquareProduct X u v)) - avg u v y at op
     have modes : neutral y = quarticPacketComponent e u v T.val y - ∑ j, (S.positions μ pick G).chartMean e j y u v :=
       sampled_second_principal_neutral S μ pick G w T e old width dom sites budget pieces φ «λ₀» principal u v y
     dsimp only [full,quadrature]
