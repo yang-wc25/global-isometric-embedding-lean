@@ -60,11 +60,14 @@ theorem pivotValue_smooth (j : Fin h) (v : V) : ContDiff ℝ ∞ (pivotValue b j
 theorem projectorInverseSlots_smoothAt (j : Fin h) (v : V) (P : V →L[ℝ] V) (ok : pivotValue b j v P≠0) :
     ContDiffAt ℝ ∞ (projectorInverseSlots b j v) P := by
   have smooth : ContDiffAt ℝ ∞ (projectorNormalized b j v) P :=
-    (((pivotValue_smooth b j v).contDiffAt).inv ok).smul ((ContinuousLinearMap.apply ℝ V v).contDiffAt)
-  apply (projectorSlots j).symm.contDiffAt.comp P
-  apply contDiffAt_pi.mpr
-  intro i
-  exact (contDiff_apply ℝ _ i.val).contDiffAt.comp P (b.equivFun.toContinuousLinearEquiv.contDiffAt.comp P smooth)
+    (((pivotValue_smooth b j v).contDiffAt).inv ok).smul ((ContinuousLinearMap.apply ℝ V v).contDiff.contDiffAt)
+  have hc := b.equivFun.toContinuousLinearEquiv.contDiff.contDiffAt.comp P smooth
+  have hs : ContDiffAt ℝ ∞ (fun T : V →L[ℝ] V => (fun i => b.equivFun (projectorNormalized b j v T) i.val : PencilWitnessCoordinates j)) P := by
+    apply contDiffAt_pi.mpr
+    intro i
+    have hi := (contDiff_apply ℝ (fun _ : Fin h => ℝ) i.val).contDiffAt.comp P hc
+    exact hi
+  exact (projectorSlots j).symm.contDiff.contDiffAt.comp P hs
 
 theorem chartLeft_inverseSlots (j : Fin h) (v : V) (P : V →L[ℝ] V) (ok : pivotValue b j v P≠0) :
     chartLeft b j (projectorInverseSlots b j v P)=projectorNormalized b j v P := by
@@ -148,15 +151,21 @@ theorem liftedMarkRecord_smooth (j : Fin h) : ContDiff ℝ ∞ (liftedMarkRecord
   have hl : ContDiff ℝ ∞ l := (chartLeft_smooth b j).comp contDiff_snd
   apply ContDiff.prodMk contDiff_fst
   apply ContDiff.prodMk
-  · exact contDiff_iff_contDiffAt.mpr fun z => (lineMap_smoothAt _ (chartLeft_ne b j z.2)).comp z hl.contDiffAt
+  · apply contDiff_iff_contDiffAt.mpr
+    intro z
+    have sm := (lineMap_smoothAt (l z) (chartLeft_ne b j z.2)).comp z hl.contDiffAt
+    exact sm
   apply contDiff_pi.mpr
   intro i
   let r (v : ProjectorModel n h) : FourEnergy := integerEnergyValue A (θAt v.1) i
   have hr : ContDiff ℝ ∞ r := (integerEnergyValue_lift_smooth A i).comp contDiff_fst
   have hRiesz : ContDiff ℝ ∞ (fun v : ProjectorModel n h => heightRieszColumns (l v) (r v)) :=
     (smooth_heightRiesz (V := V)).comp (hl.prodMk hr)
-  exact contDiff_iff_contDiffAt.mpr fun z => (lineMap_smoothAt _
+  apply contDiff_iff_contDiffAt.mpr
+  intro z
+  have sm := (lineMap_smoothAt (heightRieszColumns (l z) (r z))
     (riesz_ne_zero (l z) (r z) (chartLeft_ne b j z.2) (angular_column_nonzero A _ i))).comp z hRiesz.contDiffAt
+  exact sm
 
 def chartMark (j : Fin h) (z : ProjectorModel n h) : Marks :=
   leftRecord A (θAt z.1) (chartLeft b j z.2) (chartLeft_ne b j z.2)
@@ -218,16 +227,20 @@ def originalProjectorChart : OpenPartialHomeomorph (ProjectorModel n h) Marks wh
     (projectorSlots_left_inv b d.pivot d.probe z.2 hz.2)
   right_inv' := fun m hm => chartMark_right_inv A b d m hm
   open_source := by
+    change IsOpen ({z : ProjectorModel n h | ∀ i,z.1 i∈(projectorAngleWindow (d.cut i)).source} ∩
+      {z | pivotValue b d.pivot d.probe (lineMap (chartLeft b d.pivot z.2))≠0})
     apply IsOpen.inter
     · simp only [Set.setOf_forall]
-      exact isOpen_iInter_of_finite fun i => (projectorAngleWindow _).open_source.preimage ((continuous_apply i).comp continuous_fst)
+      exact isOpen_iInter_of_finite fun i => (projectorAngleWindow (d.cut i)).open_source.preimage ((continuous_apply i).comp continuous_fst)
     · have line : Continuous (fun z : ProjectorModel n h => lineMap (chartLeft b d.pivot z.2)) :=
         continuous_fst.comp (continuous_snd.comp (liftedMarkRecord_smooth A b d.pivot).continuous)
       exact isOpen_ne_fun ((pivotValue_smooth b d.pivot d.probe).continuous.comp line) continuous_const
   open_target := by
+    change IsOpen ({m : Marks | ∀ i,m.val.1 i∈(projectorAngleWindow (d.cut i)).target} ∩
+      {m | pivotValue b d.pivot d.probe m.val.2.1≠0})
     apply IsOpen.inter
     · simp only [Set.setOf_forall]
-      exact isOpen_iInter_of_finite fun i => (projectorAngleWindow _).open_target.preimage
+      exact isOpen_iInter_of_finite fun i => (projectorAngleWindow (d.cut i)).open_target.preimage
         ((continuous_apply i).comp (continuous_fst.comp continuous_subtype_val))
     · exact isOpen_ne_fun ((pivotValue_smooth b d.pivot d.probe).continuous.comp
         (continuous_fst.comp (continuous_snd.comp continuous_subtype_val))) continuous_const
@@ -305,11 +318,15 @@ theorem originalProjectorChart_transition (d' : ProjectorChartIndex n h V) :
   apply ContDiffAt.prodMk
   · apply contDiffAt_pi.mpr
     intro j
-    exact (angleWindow_transition_smoothAt (d'.cut j) (v.1 j) (hv.2.1 j)).comp v
-      ((contDiff_apply ℝ _ j).comp contDiff_fst).contDiffAt
+    have hc : ContDiff ℝ ∞ (fun x : ProjectorModel n h => x.1 j) :=
+      (contDiff_apply ℝ (fun _ : Fin (n/20) => ℝ) j).comp contDiff_fst
+    have hw := (angleWindow_transition_smoothAt (d'.cut j) (v.1 j) (hv.2.1 j)).comp v hc.contDiffAt
+    exact hw
+
   · have sm : ContDiff ℝ ∞ (fun p : ProjectorModel n h => (liftedMarkRecord A b d.pivot p).2.1) :=
       contDiff_fst.comp (contDiff_snd.comp (liftedMarkRecord_smooth A b d.pivot))
-    exact (projectorInverseSlots_smoothAt b d'.pivot d'.probe _ hv.2.2).comp v sm.contDiffAt
+    have hm := (projectorInverseSlots_smoothAt b d'.pivot d'.probe (liftedMarkRecord A b d.pivot v).2.1 hv.2.2).comp v sm.contDiffAt
+    exact hm
 
 /-- A charted-space structure on the actual projector subtype, using the
 pre-existing quotient topology and one common model for every pivot. -/
@@ -342,8 +359,8 @@ theorem originalProjectorChart_contMDiff :
   letI := originalProjectorChartedSpace A b
   letI : IsManifold 𝓘(ℝ,ProjectorModel n h) ∞ Marks := originalProjector_isManifold A b
   have member : (originalProjectorChart A b d).symm ∈ atlas (ProjectorModel n h) Marks := ⟨d,rfl⟩
-  have maximal : (originalProjectorChart A b d).symm ∈ maximalAtlas 𝓘(ℝ,ProjectorModel n h) ∞ Marks :=
-    subset_maximalAtlas member
+  have maximal : (originalProjectorChart A b d).symm ∈ IsManifold.maximalAtlas 𝓘(ℝ,ProjectorModel n h) ∞ Marks :=
+    IsManifold.subset_maximalAtlas member
   exact ⟨contMDiffOn_symm_of_mem_maximalAtlas maximal,contMDiffOn_of_mem_maximalAtlas maximal⟩
 
 def liftedMarkInverse (j : Fin h) (probe : V) (y : LiftedProjectors n V) : ProjectorModel n h :=
@@ -354,7 +371,9 @@ the actual map storing all the projectors. -/
 theorem liftedMarkInverse_smoothAt (j : Fin h) (probe : V) (y : LiftedProjectors n V)
     (hy : pivotValue b j probe y.2.1≠0) : ContDiffAt ℝ ∞ (liftedMarkInverse b j probe) y := by
   apply ContDiffAt.prodMk contDiff_fst.contDiffAt
-  exact (projectorInverseSlots_smoothAt b j probe y.2.1 hy).comp y (contDiff_fst.comp contDiff_snd).contDiffAt
+  have hs : ContDiff ℝ ∞ (fun z : LiftedProjectors n V => z.2.1) := contDiff_fst.comp contDiff_snd
+  have hm := (projectorInverseSlots_smoothAt b j probe y.2.1 hy).comp y hs.contDiffAt
+  exact hm
 
 theorem liftedMarkInverse_record (j : Fin h) (probe : V) (u : ProjectorModel n h)
     (hu : pivotValue b j probe (lineMap (chartLeft b j u.2))≠0) :
