@@ -18,22 +18,22 @@ open Set Function Filter Metric Manifold IsManifold Bundle GlobalEmbedding.Paper
 open scoped BigOperators ContDiff Topology NNReal
 namespace CriticalEmbedding.Convergence
 open Endpoint Installation Correction.Phase1 Smoothing
-variable {κ ι J M S F : Type*} {n q : ℕ}
-  [Fintype ι] [DecidableEq ι] [TopologicalSpace M] [ChartedSpace (E n) M]
+variable {κ «ι» J M S F : Type*} {n q : ℕ}
+  [Fintype «ι»] [DecidableEq «ι»] [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M] [CompactSpace M] [T2Space M]
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "Pos" => {r : ℝ // 0 < r}
-local notation "Site" => MixedPhysicalSite κ ι n M
+local notation "Site" => MixedPhysicalSite κ «ι» n M
 local notation "Row" => κ →₀ ℤ
 local notation "Weight" => MixedPhysicalWeight κ n M
-local notation "Word" => MixedIntegerWord κ ι S F n q
+local notation "Word" => MixedIntegerWord κ «ι» S F n q
 set_option quotPrecheck false
 set_option maxHeartbeats 1100000
 set_option synthInstance.maxHeartbeats 120000
 
 section Support
-variable (L : MixedPhysicalSite κ ι n M) (o : ι → E n) (b : {r : ℝ // 0 < r}) (i : ι) (m : Fin n → ℤ)
+variable (L : MixedPhysicalSite κ «ι» n M) (o : «ι» → E n) (b : {r : ℝ // 0 < r}) (i : «ι») (m : Fin n → ℤ)
 local notation "e" => L.chart i
 local notation "mask" => physicalGridMask L.atlas L.center L.scale o b i m
 local notation "K" => physicalGridSourceBody L.atlas L.center L.scale o b i m
@@ -100,8 +100,8 @@ end Support
 section Geometry
 variable [DecidableEq κ] [Fintype J] [DecidableEq J] [NormedAddCommGroup S] [InnerProductSpace ℝ S]
   [FiniteDimensional ℝ S] [NormedAddCommGroup F] [NormedSpace ℝ F]
-variable {L : MixedPhysicalSite κ ι n M} {j : S ≃ₗ[ℝ] SymmetricSquare (E n)} {i : ι}
-variable (P : MaterialWordPatch L j i F q) (o : ι → E n) (b : {r : ℝ // 0 < r}) (m : Fin n → ℤ)
+variable {L : MixedPhysicalSite κ «ι» n M} {j : S ≃ₗ[ℝ] SymmetricSquare (E n)} {i : «ι»}
+variable (P : MaterialWordPatch L j i F q) (o : «ι» → E n) (b : {r : ℝ // 0 < r}) (m : Fin n → ℤ)
 local notation "K" => physicalGridSourceBody L.atlas L.center L.scale o b i m
 local notation "mask" => physicalGridMask L.atlas L.center L.scale o b i m
 local notation "readMask" => (mask ∘ ((L.chart i).symm : X → M))
@@ -145,7 +145,7 @@ theorem MaterialWordPatch.measured_atGridMask
 /-- This is exactly the one-point output of the returned velocity
 construction, including its true chart target and the sum of its
 individual full dual prices. -/
-def MixedPhysicalSite.observedVelocityWindow (L : Site) (W : Weight) (i : ι) (N : ℕ) (ell : Pos)
+def MixedPhysicalSite.observedVelocityWindow (L : Site) (W : Weight) (i : «ι») (N : ℕ) (ell : Pos)
     (rate : ForcingSeedRate) (τ : ℝ) (prior : ℕ) (z : X) : Prop :=
   ∃ O : Set X, ∃ fees : Option (Fin W.weight.count) → ℝ, IsOpen O ∧ z ∈ O ∧ O ⊆ (L.chart i).target ∧
     FullVelocityJetTable (WeightCarrierTable.integer W.weight W.label (L.phase i) (L.wavelength i))
@@ -154,14 +154,14 @@ def MixedPhysicalSite.observedVelocityWindow (L : Site) (W : Weight) (i : ι) (N
 /-- The cutoff coefficient depends on the fixed atlas and derivative
 order. The native scale, the current site, the lattice and the realized
 integer labels are read only after it is fixed. -/
-def carrierObservationCutoffPrice (A : BufferedScalarAtlas ι n M) (N : ℕ) : ℝ≥0 :=
+def carrierObservationCutoffPrice (A : BufferedScalarAtlas «ι» n M) (N : ℕ) : ℝ≥0 :=
   (exists_physicalGridMask_prices A N).choose
 
 /-- The actually purchased fixed cutoff price gives the cutoff table
 on any solving domain, at every point of K, for either carrier band
 which fits the mesh. No derivatives are charged outside K. -/
-theorem carrierObservationCutoffPrice_spec (L : Site) (N : ℕ) (o : ι → X) (b : Pos) (small : (b:ℝ) ≤ 1)
-    (i : ι) (m : Fin n → ℤ) (ell : Pos) (fit : (ell:ℝ) ≤ b) (O : Set X)
+theorem carrierObservationCutoffPrice_spec (L : Site) (N : ℕ) (o : «ι» → X) (b : Pos) (small : (b:ℝ) ≤ 1)
+    (i : «ι») (m : Fin n → ℤ) (ell : Pos) (fit : (ell:ℝ) ≤ b) (O : Set X)
     (op : IsOpen O) (inside : O ⊆ (L.chart i).target) (z : X)
     (inO : z ∈ O) (hz : z ∈ physicalGridSourceBody L.atlas L.center L.scale o b i m) (τ : ℝ) :
     let C := carrierObservationCutoffPrice L.atlas N
@@ -177,21 +177,21 @@ theorem carrierObservationCutoffPrice_spec (L : Site) (N : ℕ) (o : ι → X) (
 /-- Combine the three genuine earlier observations and the native grid
 cutoff at a single sample of an already chosen word domain. Different
 velocity slots may use different neighborhoods of the point. -/
-theorem MixedIntegerWord.observedGridPointTable (D : Word) (L : Site) (o : ι → X) (b : Pos)
-    (m : Fin n → ℤ) (N : ℕ) (small : (b:ℝ) ≤ 1) (fit : Real.sqrt (L.amplitude^D.exponent) ≤ b)
-    (op : IsOpen D.domain) (inside : D.domain ⊆ (L.chart D.source).target)
-    (z : X) (inO : z ∈ D.domain) (hz : z ∈ physicalGridSourceBody L.atlas L.center L.scale o b D.source m)
+theorem MixedIntegerWord.observedGridPointTable («D» : Word) (L : Site) (o : «ι» → X) (b : Pos)
+    (m : Fin n → ℤ) (N : ℕ) (small : (b:ℝ) ≤ 1) (fit : Real.sqrt (L.amplitude^«D».exponent) ≤ b)
+    (op : IsOpen «D».domain) (inside : «D».domain ⊆ (L.chart «D».source).target)
+    (z : X) (inO : z ∈ «D».domain) (hz : z ∈ physicalGridSourceBody L.atlas L.center L.scale o b «D».source m)
     (U V W : Weight) (stage : Fin 3) (primary second third : ForcingSeedRate) (τ : ℝ) :
-    let i := D.source
+    let i := «D».source
     let cut := ForcingSeedRate.fixed (carrierObservationCutoffPrice L.atlas N)
     let nativeMask := physicalGridMask L.atlas L.center L.scale o b i m ∘ ((L.chart i).symm : X → M)
-    let ell : Pos := ⟨Real.sqrt (L.amplitude^D.exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos L.positive _)⟩
+    let ell : Pos := ⟨Real.sqrt (L.amplitude^«D».exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos L.positive _)⟩
     L.observedVelocityWindow U i N ell primary τ 0 z →
     (1 ≤ stage.val → L.observedVelocityWindow V i N ell second τ 1 z) →
     (2 ≤ stage.val → L.observedVelocityWindow W i N ell third τ 2 z) →
-    Nonempty (MixedCellPointTables D L U V W stage N nativeMask cut primary second third τ z) := by
+    Nonempty (MixedCellPointTables «D» L U V W stage N nativeMask cut primary second third τ z) := by
   intro i cut nativeMask ell first mv mw
-  have cost := carrierObservationCutoffPrice_spec L N o b small i m ell fit D.domain op inside z inO hz τ
+  have cost := carrierObservationCutoffPrice_spec L N o b small i m ell fit «D».domain op inside z inO hz τ
   have supply (Z : Weight) (a : ℕ) (price : ForcingSeedRate)
       (paid : L.observedVelocityWindow Z i N ell price τ a z) :
       ∃ T : Set X, ∃ fees : Option (Fin Z.weight.count) → ℝ, IsOpen T ∧ z ∈ T ∧
@@ -199,7 +199,7 @@ theorem MixedIntegerWord.observedGridPointTable (D : Word) (L : Site) (o : ι �
           (L.chart i) N ell T {z} fees ∧ price.Pays L.amplitude L.δ τ a (∑ l,fees l)) := by
     obtain ⟨T,fees,opT,hit,_,table,charge⟩ := paid
     exact ⟨T,fees,opT,hit,fun _ ↦ ⟨table,charge⟩⟩
-  exact nonempty_mixedCellPointTables_of_windows D L U V W stage N nativeMask cut primary second third τ z D.domain op
+  exact nonempty_mixedCellPointTables_of_windows «D» L U V W stage N nativeMask cut primary second third τ z «D».domain op
     inO Subset.rfl (carrierObservationCutoffPrice L.atlas N) cost.1 cost.2
     (supply _ _ _ first) (fun h ↦ supply _ _ _ (mv h))
     (fun h ↦ supply _ _ _ (mw h))
@@ -215,28 +215,28 @@ theorem MaterialWordPatch.exists_observedGridWord
     let cut := ForcingSeedRate.fixed (carrierObservationCutoffPrice L.atlas N)
     let ell : Pos := ⟨Real.sqrt (L.amplitude^P.exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos L.positive _)⟩
     ∃ (O : Set X) (δ : ℝ), IsOpen O ∧ K ⊆ O ∧ O ⊆ P.domain ∧ 0 < δ ∧ thickening δ K ⊆ O ∧
-      let D := (P.atGridMask o b m).cell label O
-      D.samples = K ∧ D.outerBody = K ∧ O ∩ tsupport readMask ⊆ K ∧
-      R.buffered.words j β u ({D.blank with seed := 1} : Word) (L.chart i) L.G L.slope L.amplitude N ∧
+      let «D» := (P.atGridMask o b m).cell label O
+      «D».samples = K ∧ «D».outerBody = K ∧ O ∩ tsupport readMask ⊆ K ∧
+      R.buffered.words j β u ({«D».blank with seed := 1} : Word) (L.chart i) L.G L.slope L.amplitude N ∧
       ∀ (U V W : Weight) (stage : Fin 3) (primary second third : ForcingSeedRate) (τ : ℝ), 0 ≤ τ →
         (∀ z ∈ L.obs i, L.observedVelocityWindow U i N ell primary τ 0 z) →
         (1 ≤ stage.val → ∀ z ∈ L.obs i, L.observedVelocityWindow V i N ell second τ 1 z) →
         (2 ≤ stage.val → ∀ z ∈ L.obs i, L.observedVelocityWindow W i N ell third τ 2 z) →
-        (∀ z ∈ K, Nonempty (MixedCellPointTables D L U V W stage N readMask cut primary second third τ z)) ∧
-        let actual := D.prepaidMaterialCell j L U V W stage readMask N cut primary second third τ
+        (∀ z ∈ K, Nonempty (MixedCellPointTables «D» L U V W stage N readMask cut primary second third τ z)) ∧
+        let actual := «D».prepaidMaterialCell j L U V W stage readMask N cut primary second third τ
         R.buffered.words j β u actual (L.chart i) L.G L.slope L.amplitude N ∧
           (L.chart i).symm '' actual.body ⊆ tsupport mask := by
   intro cut ell
   obtain ⟨O,δ,op,inO,sub,hd,pad,blank⟩ := material.unitBlank mass
   refine ⟨O,δ,op,inO,sub,hd,pad,?_⟩
-  intro D
+  intro «D»
   have trueBody := physicalGridSourceBody_spec L.atlas L.center L.scale o b i m L.smallScale
   have chart : O ⊆ (L.chart i).target := blank.inChart
   have support := physicalGrid_mask_samples L.atlas L.center L.scale o b i m L.smallScale chart
   refine ⟨rfl,rfl,support.1,blank,?_⟩
   intro U V W stage primary second third τ hτ first mv mw
-  have mk (z : X) (hz : z ∈ K) : Nonempty (MixedCellPointTables D L U V W stage N readMask cut primary second third τ z) :=
-    D.observedGridPointTable L o b m N small fits op chart z (inO hz) hz U V W stage primary second third τ
+  have mk (z : X) (hz : z ∈ K) : Nonempty (MixedCellPointTables «D» L U V W stage N readMask cut primary second third τ z) :=
+    «D».observedGridPointTable L o b m N small fits op chart z (inO hz) hz U V W stage primary second third τ
       (first z (trueBody.2.1 hz)) (fun h ↦ mv h z (trueBody.2.1 hz)) (fun h ↦ mw h z (trueBody.2.1 hz))
   have nonneg := (Real.rpow_pos_of_pos L.positive P.exponent).le
   have width : L.amplitude^P.exponent ≤ 1 := by
@@ -247,7 +247,7 @@ theorem MaterialWordPatch.exists_observedGridWord
       _ = 1 := one_pow 2
   refine ⟨mk,?_⟩
   intro actual
-  have raw := D.prepaid_geometry_on_mask j β u L R.buffered U V W stage N readMask cut primary second third τ hτ
+  have raw := «D».prepaid_geometry_on_mask j β u L R.buffered U V W stage N readMask cut primary second third τ hτ
     blank support.2.2 width (fun _ hz ↦ trueBody.2.1 hz.1) (fun z hz _ ↦ (mk z hz).some)
   have subset : actual.body ⊆ K := mixedWordBody_subset actual.forcing raw.compact.isClosed raw.input.2.2.1
   refine ⟨raw,?_⟩
@@ -259,11 +259,11 @@ end Geometry
 section EntireGrid
 variable [DecidableEq κ] [Fintype J] [DecidableEq J] [NormedAddCommGroup S] [InnerProductSpace ℝ S]
   [FiniteDimensional ℝ S] [NormedAddCommGroup F] [NormedSpace ℝ F]
-variable (L : MixedPhysicalSite κ ι n M) (o : ι → E n) (b : {r : ℝ // 0 < r})
+variable (L : MixedPhysicalSite κ «ι» n M) (o : «ι» → E n) (b : {r : ℝ // 0 < r})
   (box : Finset (Fin n → ℤ))
   (enough : ∀ i x, x ∈ tsupport (L.atlas.part i) →
     gridCardinalStencil (nativeChart (L.chart i) (o i) b x) ⊆ box)
-local notation "I" => (Finset.univ ×ˢ box : Finset (ι × (Fin n → ℤ)))
+local notation "I" => (Finset.univ ×ˢ box : Finset («ι» × (Fin n → ℤ)))
 local notation "π" => physicalGridPartition L.atlas L.center L.scale o b box enough
 local notation "origin" => (fun c : I ↦ c.val.1)
 local notation "body" => (fun c : I ↦ physicalGridSourceBody L.atlas L.center L.scale o b (origin c) c.val.2)
@@ -272,10 +272,10 @@ local notation "body" => (fun c : I ↦ physicalGridSourceBody L.atlas L.center 
 can invoke its return-to-source theorem. This use of a larger window
 only establishes its signed alphabet; no analytic derivative price is
 ever requested on the larger neighborhood. -/
-def nativeGridPaletteWindow (L : Site) (o : ι → X) (b : Pos) (i : ι) (m : Fin n → ℤ) : Set X :=
+def nativeGridPaletteWindow (L : Site) (o : «ι» → X) (b : Pos) (i : «ι») (m : Fin n → ℤ) : Set X :=
   (L.chart i).target ∩ (L.chart i).symm ⁻¹' nativeGridWindow (L.chart i) (L.chart i).source (o i) b m
 
-theorem nativeGridPaletteWindow_spec (i : ι) (m : Fin n → ℤ) :
+theorem nativeGridPaletteWindow_spec (i : «ι») (m : Fin n → ℤ) :
     let O := nativeGridPaletteWindow L o b i m
     IsOpen O ∧ O ⊆ (L.chart i).target ∧ physicalGridSourceBody L.atlas L.center L.scale o b i m ⊆ O := by
   intro O
@@ -307,18 +307,18 @@ theorem exists_materialCarrier_observation_grid (j : S ≃ₗ[ℝ] SymmetricSqua
     (∀ c l, l ∈ selected c → (p c l).Measured β u R N l) →
     ∃ grid : MixedFourierCells (Cut := I) (S := S) (F := F) (q := q) L U V W stage,
       grid.origin = origin ∧ grid.palette = atlas ∧ grid.window = body ∧ grid.partition = π ∧
-      (∀ x, (grid.partition.fintsupport x).card ≤ Fintype.card ι*2^n) ∧
+      (∀ x, (grid.partition.fintsupport x).card ≤ Fintype.card «ι»*2^n) ∧
       ∀ a : Fin (Fintype.card (MixedGridEntries selected)),
         let c := mixedGridCell selected a
-        let D := mixedGridWord L selected grid.origin grid.geometry a
-        let ψ := grid.partition c ∘ ((L.chart D.source).symm : X → M)
-        D.source = origin c ∧ D.exponent = (patch c (mixedGridLabel selected a)).exponent ∧
-          D.determinant = (patch c (mixedGridLabel selected a)).determinant/2 ∧
-          D.samples = body c ∧ D.outerBody = body c ∧ D.samples ⊆ L.obs D.source ∧
-          D.domain ∩ tsupport ψ ⊆ D.outerBody ∧
-          (L.chart D.source).symm '' D.outerBody = tsupport (grid.partition c) ∧
-          (∃ δ : ℝ, 0 < δ ∧ thickening δ D.outerBody ⊆ D.domain) ∧
-          R.buffered.words j β u ({D.blank with seed := 1} : Word) (L.chart D.source) L.G L.slope L.amplitude N := by
+        let «D» := mixedGridWord L selected grid.origin grid.geometry a
+        let ψ := grid.partition c ∘ ((L.chart «D».source).symm : X → M)
+        «D».source = origin c ∧ «D».exponent = (patch c (mixedGridLabel selected a)).exponent ∧
+          «D».determinant = (patch c (mixedGridLabel selected a)).determinant/2 ∧
+          «D».samples = body c ∧ «D».outerBody = body c ∧ «D».samples ⊆ L.obs «D».source ∧
+          «D».domain ∩ tsupport ψ ⊆ «D».outerBody ∧
+          (L.chart «D».source).symm '' «D».outerBody = tsupport (grid.partition c) ∧
+          (∃ δ : ℝ, 0 < δ ∧ thickening δ «D».outerBody ⊆ «D».domain) ∧
+          R.buffered.words j β u ({«D».blank with seed := 1} : Word) (L.chart «D».source) L.G L.slope L.amplitude N := by
   classical
   intro atlas selected p material
   obtain ⟨domains,pad,guard,unit⟩ :=
@@ -341,13 +341,13 @@ theorem exists_materialCarrier_observation_grid (j : S ≃ₗ[ℝ] SymmetricSqua
       cover,fun c l hl ↦ (guard c l hl).2.2⟩
   have πspec := physicalGridPartition_spec L.atlas L.center L.scale o b box enough
   refine ⟨grid,rfl,rfl,rfl,rfl,πspec.2.2.1,?_⟩
-  intro a c D ψ
+  intro a c «D» ψ
   let l := mixedGridLabel selected a
   have chosen : l ∈ selected c := (mixedGridIndex selected a).2.property
   have observed := physicalGridSourceBody_spec L.atlas L.center L.scale o b (origin c) c.val.2 L.smallScale
-  have raw : R.buffered.words j β u ({D.blank with seed := 1} : Word) (L.chart D.source) L.G L.slope L.amplitude N := unit a
+  have raw : R.buffered.words j β u ({«D».blank with seed := 1} : Word) (L.chart «D».source) L.G L.slope L.amplitude N := unit a
   have carry := physicalGrid_mask_samples L.atlas L.center L.scale o b (origin c) c.val.2 L.smallScale
-    (Ω := D.domain) raw.inChart
+    (Ω := «D».domain) raw.inChart
   exact ⟨rfl,rfl,rfl,rfl,rfl,observed.2.1,carry.1,physicalGridSourceBody_inverse_image L o b (origin c) c.val.2,
     ⟨pad c l,(guard c l chosen).1,(guard c l chosen).2.1⟩,raw⟩
 
