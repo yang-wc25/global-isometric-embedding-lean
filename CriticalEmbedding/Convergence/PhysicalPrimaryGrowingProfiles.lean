@@ -87,9 +87,9 @@ theorem growingPrimaryProfile_eq («D» : PolynomialMark J n (criticalDim n)) (�
   cases cut <;> simp only [growingPrimaryProfile,PolynomialMark.chartAmplitude,Bool.false_eq_true,if_false,if_true,
     one_smul,smul_smul,← mul_assoc,eq]
 
-private theorem profileGrowthApply {D G F : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D]
+private theorem profileGrowthApply {«D» G F : Type*} [NormedAddCommGroup «D»] [NormedSpace ℝ «D»]
     [NormedAddCommGroup G] [NormedSpace ℝ G] [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {a : D → G →L[ℝ] F} {b : D → G} (ha : Function.HasTemperateGrowth a)
+    {a : «D» → G →L[ℝ] F} {b : «D» → G} (ha : Function.HasTemperateGrowth a)
     (hb : Function.HasTemperateGrowth b) : Function.HasTemperateGrowth (fun t ↦ a t (b t)) :=
   (ContinuousLinearMap.apply ℝ F).flip.bilinear_hasTemperateGrowth ha hb
 
@@ -125,7 +125,7 @@ theorem growingPrimary_coordinate_moment (G : P → PolynomialMark J n (critical
   have yG : Function.HasTemperateGrowth y := (ContinuousLinearMap.snd ℝ (ℝ × P) X).hasTemperateGrowth
   have ρG : Function.HasTemperateGrowth ρ :=
     ((ContinuousLinearMap.fst ℝ ℝ P).comp (ContinuousLinearMap.fst ℝ (ℝ × P) X)).hasTemperateGrowth
-  have lift {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] (f : P → W) (sm : ContDiff ℝ ∞ f) :
+  have lift {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W] (f : P → W) (sm : ContDiff ℝ ∞ f) :
       Function.HasTemperateGrowth (fun t : T ↦ η (mat t) • f (mat t)) :=
     (η.hasCompactSupport.smul_right.hasTemperateGrowth (η.contDiff.smul sm)).comp mG
   have form (f : P → Form) (sm : ContDiff ℝ ∞ f) :
@@ -134,13 +134,16 @@ theorem growingPrimary_coordinate_moment (G : P → PolynomialMark J n (critical
   let Q := fun t : T ↦ (mark (mat t)).damping (y t) (y t)/2
   let H := fun t : T ↦ (mark (mat t)).chirp (y t) (y t)/2
   have qG : Function.HasTemperateGrowth Q := by
-    simpa only [div_eq_mul_inv] using (form _ regular.damping).mul (Function.HasTemperateGrowth.const ((2:ℝ)⁻¹))
+    simp only [Q, div_eq_mul_inv]
+    exact (form (fun p ↦ (G p).damping) regular.damping).mul (Function.HasTemperateGrowth.const ((2:ℝ)⁻¹))
   have hG : Function.HasTemperateGrowth H := by
-    simpa only [div_eq_mul_inv] using (form _ regular.chirp).mul (Function.HasTemperateGrowth.const ((2:ℝ)⁻¹))
+    simp only [H, div_eq_mul_inv]
+    exact (form (fun p ↦ (G p).chirp) regular.chirp).mul (Function.HasTemperateGrowth.const ((2:ℝ)⁻¹))
   have mo (j : J) : Function.HasTemperateGrowth (fun t : T ↦ ∏ i,(coordinate i (y t))^(multi j i)) :=
     primary_monomial_growth _ (fun i ↦ (coordinate i).hasTemperateGrowth.comp yG) (multi j)
   let width := fun t : T ↦ (mark (mat t)).width
-  have wG : Function.HasTemperateGrowth width := lift _ regular.width
+  have wG : Function.HasTemperateGrowth width := by
+    simpa only [width,mark,PolynomialMark.localize,smul_eq_mul] using lift (fun p ↦ (G p).width) regular.width
   have pol (f : J → T → Y) (fg : ∀ j, Function.HasTemperateGrowth (f j)) :
       Function.HasTemperateGrowth (fun t : T ↦ ∑ j,(width t^(grade j)*∏ i,(coordinate i (y t))^(multi j i)) • f j t) :=
     Function.HasTemperateGrowth.sum (fun j _ ↦ ((wG.pow _).mul (mo j)).smul (fg j))
@@ -288,7 +291,7 @@ theorem growingPrimary_position_tail (G : P → PolynomialMark J n (criticalDim 
         growingPrimaryProfile (G p) χ coordinate grade multi false im ρ t = 0
       simp only [growingPrimaryProfile_eq,if_true,Bool.false_eq_true,if_false,plateau (ρ • t) ht,one_smul,sub_self]
     rw [(zero.iteratedFDeriv ℝ j).eq_of_nhds,iteratedFDeriv_fun_zero,Pi.zero_apply,norm_zero]
-    positivity
+    exact mul_nonneg (pow_nonneg hρ.1 _) (mul_nonneg (by positivity) (Real.exp_pos _).le)
   · have large : 1 ≤ ρ*‖y‖ := by simpa only [norm_smul,Real.norm_eq_abs,abs_of_nonneg hρ.1] using le_of_not_gt «near»
     have one := one_le_pow₀ large (n := tail)
     rw [mul_pow] at one
@@ -363,7 +366,7 @@ theorem growingPrimary_profile_prices (G : P → PolynomialMark J n (criticalDim
   refine ⟨reg.contDiffOn,reg.contDiffOn.of_le (by simp),hC.le,?_⟩
   intro j hj y _
   have e : Real.exp (-(«λ»/4)*‖y‖^2) ≤ 1 := Real.exp_le_one_iff.mpr (by have := sq_nonneg ‖y‖; nlinarith)
-  change ‖iteratedFDeriv ℝ j (growingPrimaryProfile (G p) χ coordinate grade multi cut im ρ) y‖ ≤ C
+  change (1:ℝ)^j * ‖iteratedFDeriv ℝ j (growingPrimaryProfile (G p) χ coordinate grade multi cut im ρ) y‖ ≤ C
   simpa only [pow_zero,one_pow,one_mul] using (all cut im ρ hρ p hp y j hj).trans
     (mul_le_of_le_one_right hC.le e)
 
