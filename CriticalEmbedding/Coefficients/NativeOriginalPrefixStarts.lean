@@ -127,9 +127,6 @@ local notation "paid" => criticalHistoryColumns «D» h₇ columns
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 variable {«ι» : Type*} [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M)
   (K : «ι» → Set (CriticalEmbedding.E n)) (compact : ∀ i,IsCompact (K i)) (inside : ∀ i,K i⊆(atlas.chart i).target)
-local notation "pull" a:arg => ((atlas.chart a).symm : Model → M)
-local notation "chartData" a:arg => (innerData).inChart (atlas.chart a)
-local notation "chartCols" a:arg => (paid).inChart (atlas.chart a)
 
 private theorem early_finite_chart_values {I L : Type*} [Fintype I] [Fintype L]
     (E : I → Set Model) (hE : ∀ i,IsCompact (E i)) (f : I → L → Model → ℝ)
@@ -156,17 +153,17 @@ theorem inner_recipe_initial_price
     (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i,range (χ i)⊆Icc 0 1)
     (hs : 0<strength) (solved : prefixSignedSolution «D» raw z m ρ θ d ds δ C code ε) :
     ∃ R≥(1:ℝ),∀ i j x,x∈K i →
-      |(chartData i).amplitude j x|≤R ∧ ‖fderiv ℝ ((chartData i).phase j) x‖≤R := by
+      |((innerData).inChart (atlas.chart i)).amplitude j x|≤R ∧ ‖fderiv ℝ (((innerData).inChart (atlas.chart i)).phase j) x‖≤R := by
   have φ := contMDiff_pi_module_iff.mp solved.2.1
   have pullSmooth (i) := contMDiffOn_symm_of_mem_maximalAtlas (atlas.smoothChart i)
-  have aa (i j) : ContDiffOn ℝ ∞ ((chartData i).amplitude j) (atlas.chart i).target :=
+  have aa (i j) : ContDiffOn ℝ ∞ (((innerData).inChart (atlas.chart i)).amplitude j) (atlas.chart i).target :=
     ((physicalDonorWeight_smooth χ regular ranged upperSiteLabel hs j.castSucc).comp_contMDiffOn (pullSmooth i)).contDiffOn
-  have ph (i j) : ContDiffOn ℝ ∞ ((chartData i).phase j) (atlas.chart i).target :=
+  have ph (i j) : ContDiffOn ℝ ∞ (((innerData).inChart (atlas.chart i)).phase j) (atlas.chart i).target :=
     ((φ j.castSucc).comp_contMDiffOn (pullSmooth i)).contDiffOn
   obtain ⟨v,hv,one⟩ := early_finite_chart_values K compact
-    (fun i j x => |(chartData i).amplitude j x|) (fun i j => ((aa i j).continuousOn.abs).mono (inside i))
+    (fun i j x => |((innerData).inChart (atlas.chart i)).amplitude j x|) (fun i j => ((aa i j).continuousOn.abs).mono (inside i))
   obtain ⟨d,_,two⟩ := early_finite_chart_values K compact
-    (fun i j x => ‖fderiv ℝ ((chartData i).phase j) x‖)
+    (fun i j x => ‖fderiv ℝ (((innerData).inChart (atlas.chart i)).phase j) x‖)
     (fun i j => (((ph i j).fderiv_of_isOpen (atlas.chart i).open_target (by simp)).continuousOn.norm).mono (inside i))
   exact ⟨max v d,hv.trans (le_max_left _ _),fun i j x hx =>
     ⟨(one i j x hx).trans (le_max_left _ _),(two i j x hx).trans (le_max_right _ _)⟩⟩
@@ -179,20 +176,20 @@ theorem original_graph_reserve_le_metric (x : M) (v : TangentSpace IM x) :
   let P := referenceGraph u height s
   have sm := contMDiff_referenceGraph place.smooth hh s
   have whole := place.tensor x v v
-  change g.inner x v v-inducedMetric (I := IM) ((criticalGraphCoordinates n h₇).toLinearIsometry ∘ P) x v v=
-    g₀.inner x v v-inducedMetric (I := IM) u x v v at whole
+  change g.inner x v v - inducedMetric (I := IM) ((criticalGraphCoordinates n h₇).toLinearIsometry ∘ P) x v v=
+    g₀.inner x v v - inducedMetric (I := IM) u x v v at whole
   rw [inducedMetric_linear_isometry _ (sm.mdifferentiableAt (by simp))] at whole
-  change g.inner x v v-inducedMetric (I := IM) (referenceGraph u height s) x v v=_ at whole
+  change g.inner x v v - inducedMetric (I := IM) (referenceGraph u height s) x v v=_ at whole
   rw [inducedMetric_referenceGraph (place.smooth.mdifferentiableAt (by simp)) (hh.mdifferentiableAt (by simp))] at whole
-  have nonneg : 0≤inducedMetric (I := IM) height x v v := real_inner_self_nonneg
+  have nonneg : 0 ≤ inducedMetric (I := IM) height x v v := real_inner_self_nonneg
   linarith only [whole,mul_nonneg (sq_nonneg s) nonneg]
 
 /-- One actual start in the original critical target, for all the
 smaller radii of the same map. -/
 def OriginalPrefixStartAt (J : ℕ) (a : «ι») (O : Set Model) (r : FiniteInstallationFamily.Scale) (upper lower R error : ℝ) : Prop :=
-  OrdinaryStart J (chartData a) (chartCols a)
-    (fun j x => (innerData).weight j ((pull a) x) • (paid).weak j ((pull a) x))
-    (physical ∘ (pull a)) O r (A/(r:ℝ)) upper lower R error
+  OrdinaryStart J ((innerData).inChart (atlas.chart a)) ((paid).inChart (atlas.chart a))
+    (fun j x => (innerData).weight j (((atlas.chart a).symm : Model → M) x) • (paid).weak j (((atlas.chart a).symm : Model → M) x))
+    (physical ∘ ((atlas.chart a).symm : Model → M)) O r (A/(r:ℝ)) upper lower R error
 
 -- Initial metric prices depend on the atlas, the fixed phases and its first value bound.
 include compact inside hh in
