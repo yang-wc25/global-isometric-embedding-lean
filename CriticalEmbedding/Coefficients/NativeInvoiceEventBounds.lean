@@ -14,6 +14,8 @@ namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Installation Installation.TerminalMetricBudget Installation.NativeAccelerationJets
 
+set_option Elab.async false
+
 section Bounds
 
 /-- The two allowed harmonics retain their actual denominators. Each
@@ -26,7 +28,8 @@ theorem four_invoice_column_bounds {W : Type*} [NormedAddCommGroup W] (a b : Fin
     norm_num [Fin.sum_univ_two,TerminalFourierData.harmonicOrder] at unit
     linarith only [unit]
   intro h
-  fin_cases h <;> constructor <;> apply nonneg_le_nonneg_of_sq_le_sq (by norm_num : 0≤(4:ℝ)) <;>
+  have two : h = 0 ∨ h = 1 := by omega
+  rcases two with rfl | rfl <;> constructor <;> apply nonneg_le_nonneg_of_sq_le_sq (by norm_num : 0≤(4:ℝ)) <;>
     nlinarith only [eqn,sq_nonneg ‖a 0‖,sq_nonneg ‖b 0‖,sq_nonneg ‖a 1‖,sq_nonneg ‖b 1‖]
 
 end Bounds
@@ -45,14 +48,14 @@ weight are the entire individual occurrence. The same bound controls
 its value and every normalized derivative. -/
 theorem funded_occurrence_jet_price {Ev : Type*} [Fintype Ev] (plan : CopyPlan Ev Donor Copy n)
     (a : Ev → X → ℝ) (part event : ℝ) (opened : IsOpen U) (seen : K⊆U)
-    (partition : ∀ e j,JetBudget J r U K (plan.partition e j) part)
-    (amplitude : ∀ e,JetBudget J r U K (a e) event) (i : plan.Entry) :
-    let fee := |(plan.scheme i.1 i.2.1).weight i.2.2|*((2:ℝ)^J*part*event)
-    JetBudget J r U K (plan.slowCharge a i) fee ∧ ∀ x∈K, |plan.slowCharge a i x|≤fee := by
+    (partition : ∀ e j,Installation.NativeAccelerationJets.JetBudget J r U K (plan.partition e j) part)
+    (amplitude : ∀ e,Installation.NativeAccelerationJets.JetBudget J r U K (a e) event) (i : plan.Entry) :
+    let fee := |(plan.scheme i.1 i.2.1).weight i.2.2| * ((2:ℝ)^J*part*event)
+    Installation.NativeAccelerationJets.JetBudget J r U K (plan.slowCharge a i) fee ∧ ∀ x∈K, |plan.slowCharge a i x|≤fee := by
   intro fee
   let c := (plan.scheme i.1 i.2.1).weight i.2.2
-  let h := JetBudget.smul opened seen (partition i.1 i.2.1) (amplitude i.1)
-  have value := JetBudget.const_smul opened seen c h
+  let h := Installation.NativeAccelerationJets.JetBudget.smul opened seen (partition i.1 i.2.1) (amplitude i.1)
+  have value := Installation.NativeAccelerationJets.JetBudget.const_smul opened seen c h
   have same : (c • (fun x => plan.partition i.1 i.2.1 x • a i.1 x))=plan.slowCharge a i := by
     funext x
     change c*(plan.partition i.1 i.2.1 x*a i.1 x)=(plan.partition i.1 i.2.1 x*a i.1 x)*c
@@ -83,11 +86,11 @@ theorem paidCovector_factor {Lab : Type*} [Fintype Lab] (p : MainPacket Reg Lab 
 theorem paidCovector_jet_price {Lab : Type*} [Fintype Lab] (p : MainPacket Reg Lab n N N)
     (plan : CopyPlan (MainPacket.Event Lab N) Donor Copy n) (v : Lab → X → Cov)
     (size : Lab × Fin N → X → ℝ) (e : MainPacket.Event Lab N) (R cost : ℝ)
-    (opened : IsOpen U) (seen : K⊆U) (amp : JetBudget J r U K (p.amplitude size e) R)
-    (rem : JetBudget J r U K (paidRemainder p plan v e) cost) :
-    JetBudget J r U K (p.paidCovector plan size v e) ((2:ℝ)^J*R*cost) := by
+    (opened : IsOpen U) (seen : K⊆U) (amp : Installation.NativeAccelerationJets.JetBudget J r U K (p.amplitude size e) R)
+    (rem : Installation.NativeAccelerationJets.JetBudget J r U K (paidRemainder p plan v e) cost) :
+    Installation.NativeAccelerationJets.JetBudget J r U K (p.paidCovector plan size v e) ((2:ℝ)^J*R*cost) := by
   rw [paidCovector_factor]
-  exact JetBudget.smul opened seen amp rem
+  exact Installation.NativeAccelerationJets.JetBudget.smul opened seen amp rem
 
 #print axioms funded_occurrence_jet_price
 #print axioms paidCovector_jet_price
