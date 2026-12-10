@@ -175,7 +175,7 @@ local notation "G" => Probe D.atlas → ℝ
 local notation "Nrm" => normalSpace (I := IM) f
 local notation "Hold" => originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
-local notation "Proj" => heldProjection (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+local notation "Proj" => FrozenNormal.heldProjection (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε g
 local notation "KP" => kernelProbe (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε g
@@ -393,7 +393,7 @@ theorem bare_uniform_window (hA : BareAt R A)
   intro k v
   obtain ⟨t,hit,bound⟩ := ok.2 k (v:Amb)
   let q := Proj k (ProbeRetraction.original D k.1 t.1)
-  let Q : (Hold k).ker := ⟨q,(heldProjection_spec D raw z m ρ θ d ds δ C code ε g k (paid k) _).1⟩
+  let Q : (Hold k).ker := ⟨q,(FrozenNormal.heldProjection_spec D raw z m ρ θ d ds δ C code ε g k (paid k) _).1⟩
   have pre := unstack (Nrm k.1) (Read (N u (slow k)) k) (KP k) v t hit
   exact ⟨t.1,(norm_fst_le t).trans bound,Q,rfl,(ambientRead_weak D raw z m ρ sf θ d ds ε δ C code f (N u (slow k)) k Q).symm.trans pre⟩
 
