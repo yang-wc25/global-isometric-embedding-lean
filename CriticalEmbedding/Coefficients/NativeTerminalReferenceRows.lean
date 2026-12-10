@@ -25,23 +25,8 @@ theorem centered_native_positive_norm {n N : ℕ} (f : X n → Y N)
     (sm : ContDiffAt ℝ (k+1 : ℕ) f (c+(s:ℝ) • z)) :
     ‖iteratedFDeriv ℝ (k+1) (nativePosition f c s) z‖ =
       (s:ℝ)^k*‖iteratedFDeriv ℝ (k+1) f (c+(s:ℝ) • z)‖ := by
-  let affine := fun y : X n => c+(s:ℝ) • y
-  let offset := (s:ℝ)⁻¹ • f c
-  have expand : nativePosition f c s = ((s:ℝ)⁻¹ • (f ∘ affine)) - fun _ => offset := by
-    funext y
-    exact smul_sub _ _ _
-  have aff : ContDiff ℝ ∞ affine := contDiff_const.add (contDiff_id.const_smul _)
-  have pull : ContDiffAt ℝ (k+1:ℕ) (f ∘ affine) z := sm.comp z (aff.contDiffAt.of_le (by simp))
-  have scaled := GlobalEmbedding.Initialization.iteratedFDeriv_centered_rescaling f c
-    (inv_ne_zero s.property.ne') (k+1) z
-  simp only [inv_inv] at scaled
-  rw [expand,iteratedFDeriv_sub_apply (pull.const_smul _) contDiffAt_const,
-    iteratedFDeriv_const_of_ne (by omega : k+1 ≠ 0) offset,Pi.zero_apply,sub_zero,
-    iteratedFDeriv_const_smul_apply pull]
-  change ‖(s:ℝ)⁻¹ • iteratedFDeriv ℝ (k+1) (fun y => f (c+(s:ℝ) • y)) z‖=_
-  rw [scaled,norm_smul,norm_smul,Real.norm_eq_abs,Real.norm_eq_abs,
-    abs_of_pos (inv_pos.mpr s.property),abs_of_nonneg (pow_nonneg s.property.le _),pow_succ]
-  field_simp [s.property.ne'] <;> ring
+  rw [iteratedFDeriv_nativePosition_succ f c s k z sm, norm_smul,
+    Real.norm_eq_abs, abs_of_nonneg (pow_nonneg s.property.le _)]
 
 /-- Centering does not require differentiability at the subtracted value. -/
 theorem centered_native_smooth {n N k : ℕ} (f : X n → Y N) (c : X n) (s : Rad) (z : X n)
@@ -107,9 +92,11 @@ theorem final_native_jet_addition {n N : ℕ} (final old inc : X n → Y N) (O :
     rw [undo]
     exact same.eventuallyEq_of_mem (opened.mem_nhds inside)
   rw [(eqLocal.iteratedFDeriv ℝ (k+1)).eq_of_nhds,
-    iteratedFDeriv_sub_apply (smooth.add (hq.const_smul _)) contDiffAt_const,
+    iteratedFDeriv_sub_apply (f := old + μ • q) (g := fun _ : X n => shift)
+      (smooth.add (hq.const_smul μ)) (contDiffAt_const (c := shift)),
     iteratedFDeriv_const_of_ne (by omega : k+1≠0) shift,Pi.zero_apply,sub_zero,
-    iteratedFDeriv_add_apply smooth (hq.const_smul _),iteratedFDeriv_const_smul_apply hq]
+    iteratedFDeriv_add_apply (f := old) (g := μ • q) smooth (hq.const_smul μ),
+    iteratedFDeriv_const_smul_apply (a := μ) hq]
   apply (norm_add_le _ _).trans
   rw [norm_smul,Real.norm_of_nonneg hp.le]
   exact add_le_add prior (mul_le_mul_of_nonneg_left qcost hp.le)
