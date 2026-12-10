@@ -23,7 +23,6 @@ set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2200000
 set_option synthInstance.maxHeartbeats 240000
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 @[reducible] private local instance mnpChartFormNorm (n : ℕ) : NormedAddCommGroup (ChartForm (E n)) :=
   inferInstanceAs (NormedAddCommGroup (E n →L[ℝ] StrongDual ℝ (E n)))
 @[reducible] private local instance mnpChartFormSpace (n : ℕ) : NormedSpace ℝ (ChartForm (E n)) :=
@@ -91,7 +90,12 @@ private theorem integral_fderiv {j : ℕ} (hj : j < J) {x : X} (hx : x ∈ O) :
     intro y hy
     apply DifferentiableAt.hasFDerivAt
     apply (smooth.contDiffAt (T.openDomain.mem_nhds hy)).differentiableAt_iteratedFDeriv
-    simp
+    exact lt_of_lt_of_le (show (j : ℕ∞ω) < ↑(j+1) by exact_mod_cast Nat.lt_succ_self j) (by simp)
+
+private theorem uncurry_integral {A B : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] (e : A ≃ₗᵢ[ℝ] B) (a : Θ → A) :
+    e (∫ θ, a θ ∂μ) = ∫ θ, e (a θ) ∂μ :=
+  (e.toContinuousLinearEquiv.integral_comp_comm a).symm
 
 include T in
 theorem integral_jet {j : ℕ} (hj : j ≤ J) {x : X} (hx : x ∈ O) :
@@ -109,8 +113,7 @@ theorem integral_jet {j : ℕ} (hj : j ≤ J) {x : X} (hx : x ∈ O) :
     have deriv := (T.integral_fderiv (j := j) (by omega) hx).congr_of_eventuallyEq same
     change L (fderiv ℝ (iteratedFDeriv ℝ j (fun z ↦ ∫ θ, f θ z ∂μ)) x) = _
     rw [deriv.fderiv]
-    exact (L.toContinuousLinearEquiv.integral_comp_comm
-      (fun θ ↦ fderiv ℝ (iteratedFDeriv ℝ j (f θ)) x) (μ := μ)).symm
+    exact uncurry_integral (μ := μ) L (fun θ ↦ fderiv ℝ (iteratedFDeriv ℝ j (f θ)) x)
 
 /-- One early, explicit number for all rows through J. A sum also works
 when the native measure is infinite or supported on the empty set. -/
@@ -139,6 +142,7 @@ theorem weighted : WeightedJetBound J v O (fun z ↦ ∫ θ, f θ z ∂μ) T.pri
 end MaterialIntegralRows
 end IntegratedRows
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 section Position
 variable {n k : ℕ} {M : Type*} {S : Type} [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M] [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
@@ -477,7 +481,7 @@ theorem exists_finiteGaussian_normal_rows {«ι» : Type*} [Fintype «ι»] (dir
       ‖iteratedFDeriv ℝ j H (z,y)‖ ≤ density y := by
     have expand : iteratedFDeriv ℝ j H (z,y) = ∑ i, (dir i).compContinuousMultilinearMap
         (iteratedFDeriv ℝ j (φ i) (z,y)) := by
-      change iteratedFDeriv ℝ j (fun t ↦ ∑ i, dir i (φ i t)) (z,y) = _
+      change iteratedFDeriv ℝ j (fun t ↦ ∑ i, ((dir i) ∘ φ i) t) (z,y) = _
       rw [iteratedFDeriv_fun_sum_apply (fun i _ ↦ ((dir i).contDiff.comp (reg i)).contDiffAt.of_le (by simp))]
       apply Finset.sum_congr rfl
       intro i _
