@@ -53,7 +53,8 @@ theorem spatialPrimary_affine_trig (g : ℝ → ℝ) (smooth : ContDiff ℝ ∞ 
   rw [same]
   refine ⟨full.contDiffOn,full.contDiffOn.of_le (by simp),pow_nonneg (le_max_of_le_left zero_le_one) _,?_⟩
   intro k hk x _
-  rw [iteratedFDeriv_comp_add_left k (-o) f x]
+  rw [show iteratedFDeriv ℝ k (fun z ↦ f (-o+z)) x = iteratedFDeriv ℝ k f (-o+x) from
+    iteratedFDeriv_comp_add_left k (-o) x]
   change (w:ℝ)^k * ‖iteratedFDeriv ℝ k (g ∘ L) (-o+x)‖ ≤ _
   rw [L.iteratedFDeriv_comp_right smooth _ (by simp : (k:ℕ∞ω) ≤ ∞)]
   have norm := (iteratedFDeriv ℝ k g (L (-o+x))).norm_compContinuousLinearMap_le (fun _ ↦ L)
@@ -204,9 +205,9 @@ variable {Center I Θ V : Type*} [Fintype Center] [Fintype I] [MeasurableSpace �
 
 /-- The exact square root in the flattened atomic quadrature; it allows
 zero intensity and does not normalize the spatial masses. -/
-theorem spatialPrimary_root_factor {h δ t ω : ℝ} (hh : 0 < h) (n : ℕ) :
-    Real.sqrt (h^((n:ℝ)*δ)*ω)*Real.sqrt t =
-      h^((n:ℝ)*δ/2)*Real.sqrt ω*Real.sqrt t := by
+theorem spatialPrimary_root_factor {h δ t «ω» : ℝ} (hh : 0 < h) (n : ℕ) :
+    Real.sqrt (h^((n:ℝ)*δ)*«ω»)*Real.sqrt t =
+      h^((n:ℝ)*δ/2)*Real.sqrt «ω»*Real.sqrt t := by
   rw [Real.sqrt_mul (Real.rpow_nonneg hh.le _),Real.sqrt_eq_rpow (h^((n:ℝ)*δ)),
     ← Real.rpow_mul hh.le,show (n:ℝ)*δ*(1/2) = (n:ℝ)*δ/2 by ring]
 
@@ -247,7 +248,8 @@ theorem spatialPrimary_active_root_sum (index : I ≃ Center × Fin N)
     _ = ∑ i : I, if i ∈ active then
           Real.sqrt (h^((n:ℝ)*δ)*(R (index i).1).weight (index i).2)*Real.sqrt (t i)*p i else 0 := by simp
     _ = ∑ s : Center × Fin N, Real.sqrt ((R s.1).weight s.2)*q s.1 s.2 :=
-      (Finset.sum_congr rfl (fun i _ ↦ term i)).trans (index.sum_comp _)
+      (Finset.sum_congr rfl (fun i _ ↦ term i)).trans
+        (index.sum_comp (fun s : Center × Fin N ↦ Real.sqrt ((R s.1).weight s.2)*q s.1 s.2))
     _ = ∑ c : Center, ∑ j : Fin N, Real.sqrt ((R c).weight j)*q c j := Fintype.sum_prod_type _
     _ = ∑ c ∈ centers, ∑ j : Fin N, Real.sqrt ((R c).weight j)*q c j :=
       (Finset.sum_subset (Finset.subset_univ centers) (fun c _ hc ↦ by simp [away c hc])).symm
@@ -297,10 +299,16 @@ theorem PhysicalIterationStandard.spatialPrimary_ratio {M «ι» : Type*} [Topol
     d/b ≤ h^(physicalFeedbackMargin r) ∧
       h^x*(d/b)^(nativeGridFeedbackDepth n r+1) ≤ h^(2:ℝ) := by
   intro h d b
-  have ratio := gaussian_radius_buffer_margin std reserve coarse
+  have ratio : Real.sqrt (p.amplitude^x)/(p.width*p.amplitude^(B r).ε) ≤
+      p.amplitude^(physicalFeedbackMargin r) := by
+    have buffer : p.width*p.amplitude^(B r).ε = p.amplitude^(p.incomingExponent+(B r).ε) :=
+      (Real.rpow_add p.positive _ _).symm
+    rw [buffer,Real.sqrt_eq_rpow,←Real.rpow_mul p.positive.le,←Real.rpow_sub p.positive]
+    apply Real.rpow_le_rpow_of_exponent_ge p.positive p.small.le
+    linarith only [std.feedback_margin reserve,coarse]
   exact ⟨ratio,(spatialPrimary_depth_ratio p.positive p.small.le (Real.rpow_nonneg p.positive.le _)
     (Real.rpow_le_one p.positive.le p.small.le ((blockExponent_pos r).le.trans coarse)) (Real.sqrt_nonneg _)
-    (mul_pos p.width_pos (Real.rpow_pos_of_pos p.positive _)) ratio _ (by
+    (mul_pos p.width_pos (Real.rpow_pos_of_pos p.positive _)) ratio (nativeGridFeedbackDepth n r+1) (by
       linarith only [(nativeGridFeedbackDepth_spec n r).1] )).2⟩
 
 /-- Shrinking the two sampling exponents absorbs the explicit center
@@ -321,8 +329,8 @@ theorem spatialPrimary_choose_loss (n r : ℕ) (grid tail : ℝ≥0) :
 theorem spatialPrimary_two_charges {h loss A P E v e : ℝ} (hh : 0 < h) (small : h ≤ 1)
     (ha : 0 ≤ A) (hp : 0 ≤ P) (he : 0 ≤ E) (reserve : loss ≤ 1/40)
     (value : v ≤ A*P*h^(-loss)) (residual : e ≤ A*(E*h^(2:ℝ))*h^(-loss)) :
-    |Real.sqrt h|*v ≤ (A*P)*h^(1/2-1/40:ℝ) ∧
-      |Real.sqrt h|*e ≤ (A*E)*h^(2+1/8:ℝ) := by
+    |Real.sqrt h| * v ≤ (A*P)*h^(1/2-1/40:ℝ) ∧
+      |Real.sqrt h| * e ≤ (A*E)*h^(2+1/8:ℝ) := by
   rw [abs_of_nonneg (Real.sqrt_nonneg _),Real.sqrt_eq_rpow]
   constructor
   · calc
@@ -361,7 +369,7 @@ theorem spatialPrimary_grid_fee (R : ∀ c, PositiveMomentRule (μ c) (φ c) N)
   intro A
   let centers := active.image (fun a ↦ (ix a).1)
   have covered (a : Slot) (ha : a ∈ active) : (ix a).1 ∈ centers := Finset.mem_image_of_mem _ ha
-  have root := spatialPrimary_active_root_sum ix R active centers covered t radius P intensity p price hh n
+  have root := spatialPrimary_active_root_sum (δ := δ) ix R active centers covered t radius P intensity p price hh n
   have count := primary_grid_card_of_real_coordinate_bounds centers tag index unique coordinate
     (mul_nonneg halo.2 (Real.rpow_nonneg hh.le _)) (by
       intro c hc j
@@ -457,7 +465,7 @@ theorem spatialPrimary_projection_row {L : Site} (B : FixedGaussianMaterial L)
     rw [← eq,B.chart.right_inv (B.target hx)]
     exact hx
   let gain := (B.width:ℝ)^2*((B.width:ℝ)/buffer)^S
-  have gain0 : 0 ≤ gain := by dsimp [gain]; positivity
+  have gain0 : 0 ≤ gain := mul_nonneg (sq_nonneg _) (pow_nonneg (div_nonneg B.width.2.le buffer.2.le) _)
   let unit := (E:ℝ)*L.amplitude^(2:ℝ)
   have unit0 : 0 ≤ unit := mul_nonneg E.2 (Real.rpow_nonneg L.positive.le _)
   have read (q : ℕ) (hq : q ≤ k) (a d : X) :
@@ -555,9 +563,9 @@ def spatialPrimaryCosts_of_reconstruction (m depth r S : ℕ)
   have P0 : 0 ≤ P := mul_nonneg tr0 (by unfold spatialPrimaryNativePrice; positivity)
   have A0 : 0 ≤ A := by dsimp [A,spatialPrimaryTotalPrice]; positivity
   have decomp (a : Slot) :
-      (cellsₚ.positions (spatialPrimaryLaw R space) id (spatialPrimaryRaw R Gₚ)).realPosition a =
+      ((cellsₚ).positions (spatialPrimaryLaw R space) id (spatialPrimaryRaw R Gₚ)).realPosition a =
           coef a • (B a).onManifold (B a).nativeReal ∧
-      (cellsₚ.positions (spatialPrimaryLaw R space) id (spatialPrimaryRaw R Gₚ)).imagPosition a =
+      ((cellsₚ).positions (spatialPrimaryLaw R space) id (spatialPrimaryRaw R Gₚ)).imagPosition a =
           coef a • (B a).onManifold (B a).nativeImag := by
     rw [spatialPrimary_indexed_positions R space space0]
     exact ⟨(mul_smul _ _ _).symm,(mul_smul _ _ _).symm⟩
@@ -615,7 +623,7 @@ def spatialPrimaryCosts_of_reconstruction (m depth r S : ℕ)
     let f := fun y ↦ quarticPacketComponent (L.chart b) u v
       (linearStrain (I:=IM) L.σ L.reference ((B a).onManifold (B a).nativeReal)) y
     have actual : (fun y ↦ quarticPacketComponent (L.chart b) u v (linearStrain (I:=IM) L.σ L.reference
-        ((cellsₚ.positions (spatialPrimaryLaw R space) id (spatialPrimaryRaw R Gₚ)).realPosition a)) y) = coef a • f := by
+        (((cellsₚ).positions (spatialPrimaryLaw R space) id (spatialPrimaryRaw R Gₚ)).realPosition a)) y) = coef a • f := by
       rw [(decomp a).1]
       exact funext fun y ↦ primary_strain_smul L.reference _ (B a).real_spec.1 L.σ (coef a) _ _ _ y
     rw [actual]
@@ -696,8 +704,8 @@ def spatialPrimaryObservedDebit {N m d : ℕ} (site : Site) (law : Measure (Fin 
     (b : «ι») (z : X) (k : ℕ) : ℝ := by
   classical
   exact if z ∈ site.obs b then
-    max 0 (|Real.sqrt site.amplitude|*∑ a, cost.value b z a) +
-    max 0 (|Real.sqrt site.amplitude|*∑ a, cost.error b z k a) else 0
+    max 0 (|Real.sqrt site.amplitude| * ∑ a, cost.value b z a) +
+    max 0 (|Real.sqrt site.amplitude| * ∑ a, cost.error b z k a) else 0
 
 theorem spatialPrimaryObservedDebit_bound {N m d : ℕ} (site : Site) (law : Measure (Fin N)) [IsFiniteMeasure law]
     (G : GlobalSamplingPrimary (Fin N) n M) (wave : Fin N → ℝ) {K fee : ℝ}
@@ -710,11 +718,11 @@ theorem spatialPrimaryObservedDebit_bound {N m d : ℕ} (site : Site) (law : Mea
   · rw [spatialPrimaryObservedDebit,if_pos hz]
     have mcap := cost.movement b z hz
     have ecap := cost.comparison b z hz k hk
-    have m' : |Real.sqrt site.amplitude|*(∑ a, cost.value b z a) ≤ K*site.amplitude^(1/3:ℝ) := by
+    have m' : |Real.sqrt site.amplitude| * (∑ a, cost.value b z a) ≤ K*site.amplitude^(1/3:ℝ) := by
       apply (show _ ≤ K*site.amplitude^(1/2-1/40:ℝ) by
         simpa only [zero_add,mul_zero,zero_div,Real.rpow_zero,mul_one,pow_one] using mcap).trans
       exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_ge site.positive site.small (by norm_num)) kn
-    have e' : |Real.sqrt site.amplitude|*(∑ a, cost.error b z k a) ≤ fee*site.amplitude^(1/3:ℝ) :=
+    have e' : |Real.sqrt site.amplitude| * (∑ a, cost.error b z k a) ≤ fee*site.amplitude^(1/3:ℝ) :=
       (show _ ≤ fee*site.amplitude^(2+1/8:ℝ) by simpa only [pow_one] using ecap).trans
         (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_ge site.positive site.small (by norm_num)) en)
     rw [add_mul]
