@@ -170,7 +170,7 @@ theorem returnedVelocityAtlasBudget_covers (L : Site) (m d : ℕ) (k : Fin 3) :
     let N := quarticFeedbackSourceOrder m d k
     returnedVelocityChartPrice (L.atlas.returnedVelocityTransition L.window L.closed L.inside N) N ≤
       returnedVelocityAtlasBudget L.atlas L.window L.closed L.inside m d :=
-  Finset.single_le_sum (fun _ _ ↦ bot_le) (Finset.mem_univ k)
+  Finset.single_le_sum (f := fun l : Fin 3 ↦ returnedVelocityChartPrice (L.atlas.returnedVelocityTransition L.window L.closed L.inside (quarticFeedbackSourceOrder m d l)) (quarticFeedbackSourceOrder m d l)) (fun _ _ ↦ bot_le) (Finset.mem_univ k)
 
 /-- Install a valid pair of chart tariffs in the stage rates before
 electing the feedback parameters. Only the physical atlas windows and
@@ -445,7 +445,7 @@ theorem MixedPhysicalWeight.returned_velocity_mode_window_on_selected_grid
         ((Lᵣ).chart (source (gridSlot a))).symm '' marked (gridSlot a) := by
     intro y hy
     obtain ⟨p,hp,eq⟩ := support a hy
-    exact ⟨p,⟨hp,eq.symm ▸ onCell a hy⟩,eq⟩
+    exact ⟨p,⟨hp, by change ((Lᵣ).chart (source (gridSlot a))).symm p ∈ _; rw [eq]; exact onCell a hy⟩,eq⟩
   apply W.returned_velocity_mode_window_of_occupied_seeds site phase wave N v hv
     (fun a ↦ source (gridSlot a)) (fun a ↦ domain (gridSlot a)) (fun a ↦ samples (gridSlot a))
     (fun a ↦ marked (gridSlot a)) localGeometry localSupport fee native chart chartBudget seed (fun a ↦ gridCut (gridSlot a))
@@ -458,7 +458,7 @@ theorem MixedPhysicalWeight.returned_velocity_mode_window_on_selected_grid
   · intro a _ d _ eq
     change (gridCut (gridSlot a),W.label a) = (gridCut (gridSlot d),W.label d) at eq
     rw [labels a,labels d] at eq
-    exact Fin.ext (congrArg Fin.val (unique eq))
+    exact Fin.ext (by simpa [gridSlot] using congrArg Fin.val (unique eq))
   · exact fun a ha ↦ seedPaid a (earlier a ha)
   · exact fun a ha ↦ single a (earlier a ha)
 
@@ -609,7 +609,7 @@ private theorem returnedRate_value_mono {A B : ForcingSeedRate} {h δ τ : ℝ} 
 local notation "receivingSlot" => (⟨(slotRate).coefficient,(Nₖ:ℝ≥0)⟩ : ForcingSeedRate)
 
 private theorem returnedSlot_covers_order (earlier : i.castSucc < k) :
-    receivingSlot.loss ≤ (slotRate).loss := by
+    (receivingSlot).loss ≤ (slotRate).loss := by
   rw [(prepaidGridReturn_spec (κ := κ) («ι» := «ι») (q := q) (M := M)
     j β basis (R i.castSucc) g₀ d (K.det i.castSucc)).2]
   change (Nₖ:ℝ≥0) ≤ ((g₀+2:ℕ):ℝ≥0)
@@ -665,7 +665,7 @@ private theorem MixedStageInput.purchased_native_velocity_between_widths
       (fun x ↦ (fullIntegerVelocityOperators (tab «D».source) ((Lₚ).chart «D».source) x (some a)).1) fee ∧
       ForcingJet Nₖ v «D».domain «D».samples
         (fun x ↦ (fullIntegerVelocityOperators (tab «D».source) ((Lₚ).chart «D».source) x (some a)).2) fee) ∧
-      fee ≤ «D».seed*receivingSlot.value (Lₚ).amplitude (Lₚ).δ (spread+reserve) 1 := by
+      fee ≤ «D».seed*(receivingSlot).value (Lₚ).amplitude (Lₚ).δ (spread+reserve) 1 := by
   intro «D» v
   obtain ⟨fee,fee0,bound,read⟩ := S₀.purchased_velocity_from_native_width j β basis r m d R K count
     P site phase wave U V Z i width small a oldKind floor symbol
@@ -722,7 +722,7 @@ theorem MixedStageInput.purchased_native_velocity_at_same_width
       fee ≤ «D».seed*(ForcingSeedRate.fixed (slotRate).coefficient).value (Lₚ).amplitude (Lₚ).δ τₚ 1 := by
   have h := S₀.purchased_native_velocity_between_widths j β basis r m d R K count P site phase wave U V Z i k
     width small earlier a y oldKind y 0 0 le_rfl le_rfl (Or.inl sameWidth) (Or.inl rfl) floor symbol
-  have price : receivingSlot.value (Lₚ).amplitude (Lₚ).δ (0+0) 1 =
+  have price : (receivingSlot).value (Lₚ).amplitude (Lₚ).δ (0+0) 1 =
       (ForcingSeedRate.fixed (slotRate).coefficient).value (Lₚ).amplitude (Lₚ).δ τₚ 1 := by
     simp [ForcingSeedRate.value,ForcingSeedRate.fixed]
   obtain ⟨fee,jets,bound⟩ := h
@@ -776,7 +776,7 @@ private theorem MixedStageInput.returned_velocity_mode_window_of_native
   let pool := integerObservedPrimaries (Lₚ).chart cover.source cover.body cover.primary b z
   have one (y : X) (hy : y ∈ O) := grid_velocities Lₚ U pool 1 b y (by
     intro a hySupport
-    have inBody := hySupport.elim (cover.realBody a) (cover.imagBody a)
+    have inBody := hySupport.elim (fun hx ↦ cover.realBody a hx) (fun hx ↦ cover.imagBody a hx)
     have localSlot := nearby y hy.1 (Finset.mem_filter.mpr ⟨Finset.mem_univ a,inBody⟩)
     exact integerPrimaryWords_of_letter ((mem_integerPrimaryLetters pool _).2
       (Or.inr ⟨cover.primary a,Finset.mem_image.mpr ⟨a,localSlot,rfl⟩,cover.label a⟩)))
@@ -804,18 +804,18 @@ private theorem MixedStageInput.returned_velocity_mode_window_of_native
     (fun a ↦ (S₀.words a).domain) (fun a ↦ (S₀.words a).samples) (fun a ↦ (S₀.words a).body)
     (fun a ↦ ⟨(S₀.geometry a).openDomain,(bodyOut a).trans (S₀.geometry a).sampledBody,
       (S₀.geometry a).sample,(S₀.geometry a).inChart,(Set.image_mono (bodyOut a)).trans (S₀.inWindow a)⟩)
-    (fun a _ h ↦ h.elim ((S₀.piece j β basis a).paid.realSupport) ((S₀.piece j β basis a).paid.imagSupport))
+    (fun a _ h ↦ h.elim (fun hx ↦ (S₀.piece j β basis a).paid.realSupport hx) (fun hx ↦ (S₀.piece j β basis a).paid.imagSupport hx))
     fee jets (K.chart i) chartBudget (fun a ↦ (S₀.words a).seed) S₀.cut pool (i.val+2) i.val
     K.primaryCount (ForcingSeedRate.fixed count) incoming slot τₚ (add_nonneg P.beta_pos.le P.eta_pos.le) b z hz primaryPaid
   · apply ForcingSeedRate.fixed_pays (Nat.cast_nonneg _)
-    simpa only [prepaidGridRates,ForcingSeedRate.stageRates,prepaidGridBase,neg_zero,Real.rpow_zero,mul_one]
-      using S₀.cutCount b z hz
+    simp only [prepaidGridRates,ForcingSeedRate.stageRates,prepaidGridBase,neg_zero,Real.rpow_zero,mul_one]
+    convert S₀.cutCount b z hz
   · exact letters
   · exact S₀.unique.injOn
   · intro a _
     refine ⟨(S₀.geometry a).seed_pos.le,?_⟩
     simpa only [incoming,ForcingSeedRate.value,prepaidGridRates,ForcingSeedRate.stageRates,
-      ForcingSeedRate.positiveRate,neg_mul] using S₀.seedBound a
+      ForcingSeedRate.positiveRate,neg_mul,Fin.val_castSucc] using S₀.seedBound a
   · exact fun a _ ↦ single a
 
 /-- The actual nonmean velocity slots share an observer window and a total
@@ -869,8 +869,8 @@ theorem MixedStageInput.returned_velocity_mode_window
     j β basis r m d R K count P site phase wave U V Z i k width small earlier y newKind oldKind floor symbols
     earlierB primary loss chartBudget b z hz
   refine ⟨O,fees,openO,hit,target,jets,paid.nonneg,paid.bound.trans ?_⟩
-  apply returnedRate_value_mono (Lₚ).positive (Lₚ).small (Real.rpow_nonneg (Lₚ).positive.le _)
-    (add_nonneg P.beta_pos.le P.eta_pos.le) rfl
+  refine returnedRate_value_mono (Lₚ).positive (Lₚ).small (Real.rpow_nonneg (Lₚ).positive.le _)
+    (add_nonneg P.beta_pos.le P.eta_pos.le) rfl ?_
   have loss := returnedSlot_covers_order (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis m d R K i k earlier
   gcongr
 
