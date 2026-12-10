@@ -1,11 +1,15 @@
 import CriticalEmbedding.Coefficients.NativeHistoryTerminalDisplacement
 import CriticalEmbedding.Coefficients.NativeElectedTerminalReceipt
+import CriticalEmbedding.Coefficients.NativeElectedInnerDebit
+import CriticalEmbedding.Convergence.PhysicalTerminalReferenceJets
+import CriticalEmbedding.Installation.FiniteInstallationFamily
 
-/-! A uniform first-order price for the original registered last map,
-computed from its zero-time slow rows, event cap, and the prior funded
-history. All actual pulse marks and radii are chosen afterwards. -/
+/-! The fixed seed phases give displacement bounds uniform in the pulse and splitting. -/
 
 noncomputable section
+set_option maxHeartbeats 1600000
+set_option synthInstance.maxHeartbeats 100000
+set_option backward.isDefEq.respectTransparency false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -23,6 +27,7 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
 open Installation.TerminalShapeBudget Installation.TerminalMetricBudget
 open scoped AtlasParameterInstances
 
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
@@ -40,19 +45,21 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
-local notation "Angles" => Torus (n/20)
+local notation "Angles" => (Fin (n/20) → Real.Angle)
 local notation "Arr" => FourColumnFamily n Amb
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
-  {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+  («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
-  (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+  {lo hi : ℝ} {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
 open Installation.FiniteInstallationFamily
@@ -63,46 +70,66 @@ local notation "Raw" => (Fin (4*n) → FourEnergy →L[ℝ] Amb)
 local notation "lo₄" => materialPulseLower 4
 local notation "hi₄" => materialPulseUpper 4
 
-variable (σ : RetainedSite n (D.beforePulse+1) → M → ℝ)
-  (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb)
+variable (σ : RetainedSite n («D».beforePulse+1) → M → ℝ)
+  (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → ReferenceAmbient n)
   (fields : ReferencePulseFields (f := f) weight weak)
 
+open CriticalEmbedding.NewBatch09
 open Convergence Convergence.Smoothing Installation.NativeAccelerationJets Installation.DonorGramJets
 open Installation.TerminalMetricBudget.InstalledPacket
 
 private local instance normalComplete (x : M) : CompleteSpace (Nrm x) := FiniteDimensional.complete ℝ _
 
-local notation "Ax" => Fin (D.beforePulse+1)
+local notation "Ax" => Fin («D».beforePulse+1)
 local notation "Radius" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
-local notation "ord₄" => (materialPulseInterval 4).2.1.le
+local notation "ord₄" => le_of_lt (And.left (And.right (materialPulseInterval 4)))
 local notation "zeroTime" => (fun _ : M => (⟨0,by simp⟩ : Pulse))
 
-variable (B : M×ℝ → Arr)
-  (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord₄ Radius B) (q : Raw)
-local notation "Table" t => electedFourierTable D raw z m ρ sf θ d ds ε δ C code seed ord₄ Radius B spray q t
-local notation "Debit" o p t s => electedInnerDebit D raw z m ρ sf θ d ds ε δ C code σ weight weak fields
+variable (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
+  (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+    (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ)) B)
+  (q : Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)
+local notation "Table" t:arg => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord₄ Radius B spray q t
+local notation "Debit" o:arg p:arg t:arg s:arg => electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C code σ weight weak fields
   (fun _ _ => 1) o p t s
 local notation "anchor" => Table zeroTime
 local notation "reference" => Debit (fun _ => 1) 1 1 1
 
-variable {ι : Type*} [Fintype ι] (atlas : BufferedScalarAtlas ι n M)
-local notation "invAt" a => ((atlas.chart a).symm : Model → M)
-local notation "atTable" a t => terminalFourierChartData (Table t) (invAt a)
-local notation "atDebit" a o p t s => terminalDebitChartData (Debit o p t s) (invAt a)
-local notation "base" a => terminalDebitChartData reference (invAt a)
+variable {«ι» : Type*} [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M)
+private abbrev displacementChartInverse (a : «ι») : Model → M := (atlas.chart a).symm
+local notation "invAt" a:arg => displacementChartInverse atlas a
+local notation "atTable" a:arg t:arg => terminalFourierChartData (Table t) (invAt a)
+local notation "atDebit" a:arg o:arg p:arg t:arg s:arg => terminalDebitChartData (Debit o p t s) (invAt a)
+local notation "base" a:arg => terminalDebitChartData reference (invAt a)
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
-local notation "WindowAt" a => Window (Register n) (Installation.TerminalMetricBudget.InstalledPacket.Label (base a))
-  (Fin D.beforePulse) (Fin 2) n (criticalDim n) (criticalDim n)
-local notation "EventAt" a => MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label (base a)) (criticalDim n)
-local notation "Split" => (∀ x : M, WithLp 2 (CriticalEmbedding.E (D.beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target)
+local notation "WindowAt" a:arg => Window (Register n) (Installation.TerminalMetricBudget.InstalledPacket.Label (base a))
+  (Fin «D».beforePulse) (Fin 2) n (criticalDim n) (criticalDim n)
+local notation "EventAt" a:arg => MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label (base a)) (criticalDim n)
 
-variable {D raw z m ρ sf θ d ds ε δ C code seed σ weight weak fields B spray q atlas}
+variable {«D» raw z m ρ sf θ d ds ε δ C code seed σ weight weak fields B spray q atlas}
+
+private theorem displacement_chart_reading_smooth (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (a : «ι»)
+    (k : Register n → ℤ) (U : Set Model) (chart : U⊆(atlas.chart a).target) :
+    ContDiffOn ℝ ∞ (fun y => (atTable a zeroTime).physicalReading 1 y k) U := by
+  have slow : ContMDiff IM 𝓘(ℝ,Register n → ℝ) ∞ (anchor).slow :=
+    masterSlowMap_smooth (fundedTorusAxis n) raw hf
+  have coord (j : Register n) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x => (anchor).slow x j) :=
+    (contMDiff_pi_module_iff.mp slow) j
+  have rd : ContMDiff IM 𝓘(ℝ,ℝ) ∞ ((anchor).read k) := by
+    change ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x => ∑ j : Register n, (k j : ℝ) * (anchor).slow x j)
+    apply ContMDiff.sum
+    intro j _
+    exact contMDiff_const.mul (coord j)
+  have readOn : ContDiffOn ℝ ∞ ((anchor).read k ∘ invAt a) U :=
+    ((rd.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas (atlas.smoothChart a))).contDiffOn).mono chart
+  change ContDiffOn ℝ ∞ (fun y => (anchor).read k ((atlas.chart a).symm y)/1) U
+  simpa only [Function.comp_def,displacementChartInverse,div_one] using readOn
 
 /-- Every actual pulse time reads the original slow Fourier rows. The
 two amplitudes and the weak and strong splittings can all vary in this
 statement. They do not enter either registered phase. -/
-theorem elected_packet_fixed_phases (a : ι) (t : M → Pulse)
-    (o : Fin D.beforePulse → ℝ) (up rt held : ℝ) (L : Split) :
+theorem elected_packet_fixed_phases (a : «ι») (t : M → Pulse)
+    (o : Fin «D».beforePulse → ℝ) (up rt held : ℝ) (L : ∀ x : M, WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target) :
     let T := atTable a t
     let H := atDebit a o up rt held
     let p := packet T H (fun y => terminalWeakReader (L ((invAt a) y)))
@@ -110,18 +137,17 @@ theorem elected_packet_fixed_phases (a : ι) (t : M → Pulse)
     p.phase=materialPhase (atTable a zeroTime) (base a) ∧
       p.eventPhase=materialEventPhase (atTable a zeroTime) (base a) := by
   intro T H p
-  constructor
-  · funext j y
-    cases j <;> rfl
-  · funext j y
-    cases j <;> rfl
+  let A := Debit o up rt held
+  exact terminal_packet_chart_phases_eq_seed anchor reference (invAt a)
+    (Table t).cosAccel (Table t).sinAccel A.ordinaryWeight A.pulseAmplitude A.pulseEnergy
+    o up rt (fun x => terminalWeakReader (L x)) (fun i x => terminalNamedAxis (L x) i)
 
 /-- The same local charge applies to an arbitrary late material chart
 window. Its right hand sides use the original physical width and
 amplitude of that window. -/
-def ElectedTerminalDisplacementAt (a : ι) (U : Set Model)
+def ElectedTerminalDisplacementAt (a : «ι») (U : Set Model)
     (initial : EventAt a → ℝ) (hist : HistoryPrices) (price : ℝ) : Prop :=
-  ∀ (o : Fin D.beforePulse → ℝ) (up rt held : ℝ) (t : M → Pulse) (L : Split)
+  ∀ (o : Fin «D».beforePulse → ℝ) (up rt held : ℝ) (t : M → Pulse) (L : ∀ x : M, WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target)
     (w : WindowAt a) (J : ℕ) (move : M → Target),
     let T := atTable a t
     let H := atDebit a o up rt held
@@ -132,43 +158,43 @@ def ElectedTerminalDisplacementAt (a : ι) (U : Set Model)
     ∀ y∈w.observations,‖move ((invAt a) (w.point y))‖ ≤ (w.scale:ℝ)*(w.μ*price) ∧
       ‖fderiv ℝ (move ∘ invAt a) (w.point y)‖ ≤ w.μ*price
 
-local notation "PositionPrice" a U init hist bill =>
-  ElectedTerminalDisplacementAt (D:=D) (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+local notation "PositionPrice" a:arg U:arg init:arg hist:arg bill:arg =>
+  ElectedTerminalDisplacementAt («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
     (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (σ:=σ)
     (weight:=weight) (weak:=weak) (fields:=fields) (B:=B) (spray:=spray) (q:=q)
     (atlas:=atlas) a U init hist bill
 
 theorem elected_chart_displacement_price (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
-    (a : ι) (U : Set Model) (hU : IsOpen U) (inside : tsupport (atlas.cutoff a)⊆U)
+    (a : «ι») (U : Set Model) (hU : IsOpen U) (inside : tsupport (atlas.cutoff a)⊆U)
     (target : U⊆(atlas.chart a).target) (initial : EventAt a → ℝ) (hist : HistoryPrices) :
     ∃ price≥(0:ℝ), PositionPrice a U initial hist price := by
   have phase (j) : ContDiffOn ℝ ∞ (materialPhase (atTable a zeroTime) (base a) j) U :=
-    chart_reading_smooth hf a (baseRow (atTable a zeroTime) (base a) j) U target
+    displacement_chart_reading_smooth («D» := «D») (seed := seed) (spray := spray) (q := q) (atlas := atlas) hf a (baseRow (atTable a zeroTime) (base a) j) U target
   have event (j) : ContDiffOn ℝ ∞ (materialEventPhase (atTable a zeroTime) (base a) j) U := by
     unfold materialEventPhase
-    exact chart_reading_smooth hf a _ U target
-  obtain ⟨price,nn,buy⟩ := history_terminal_displacement (Reg:=Register n)
-    (Donor:=Fin D.beforePulse) (Copy:=Fin 2) (N:=criticalDim n)
+    exact displacement_chart_reading_smooth («D» := «D») (seed := seed) (spray := spray) (q := q) (atlas := atlas) hf a _ U target
+  obtain ⟨price,nn,buy⟩ := history_terminal_displacement (d := criticalDim n) (Reg:=Register n)
+    (Donor:=Fin «D».beforePulse) (Copy:=Fin 2) (N:=criticalDim n)
     (materialPhase (atTable a zeroTime) (base a)) (materialEventPhase (atTable a zeroTime) (base a))
     initial (tsupport (atlas.cutoff a)) U (atlas.compactCutoff a) hU inside phase event hist (atlas.chart a)
   refine ⟨price,nn,?_⟩
   intro o up rt held t L w J move T H main valid covered read
-  have h := elected_packet_fixed_phases (D:=D) (seed:=seed) (spray:=spray) (q:=q)
+  have h := elected_packet_fixed_phases («D»:=«D») (seed:=seed) (spray:=spray) (q:=q)
     (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) (atlas:=atlas) a t o up rt held L
-  exact buy w J move (by rw [main]; exact h.1) (by rw [main]; exact h.2) valid covered read
+  exact buy w J move ((congrArg MainPacket.phase main).trans h.1) ((congrArg MainPacket.eventPhase main).trans h.2) valid covered read
 
 /-- One price for every center of every chart, before the absolute
 radius, the relative widths, the graph, and its polar history are
 chosen. -/
 theorem elected_atlas_displacement_price (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
-    (U : ι → Set Model) (opened : ∀ a,IsOpen (U a)) (inside : ∀ a,tsupport (atlas.cutoff a)⊆U a)
+    (U : «ι» → Set Model) (opened : ∀ a,IsOpen (U a)) (inside : ∀ a,tsupport (atlas.cutoff a)⊆U a)
     (target : ∀ a,U a⊆(atlas.chart a).target) (initial : ∀ a,EventAt a → ℝ)
-    (hist : ι → HistoryPrices) :
+    (hist : «ι» → HistoryPrices) :
     ∃ price≥(0:ℝ),∀ a,PositionPrice a (U a) (initial a) (hist a) price := by
   classical
-  choose P nn buy using fun a => elected_chart_displacement_price (D:=D) (seed:=seed)
+  choose P nn buy using fun a => elected_chart_displacement_price («D»:=«D») (seed:=seed)
     (spray:=spray) (q:=q) (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields)
-    hf a (U a) (opened a) (inside a) (target a) (initial a) (hist a)
+    (atlas := atlas) hf a (U a) (opened a) (inside a) (target a) (initial a) (hist a)
   refine ⟨∑ a,P a,Finset.sum_nonneg (fun a _ => nn a),?_⟩
   intro a o up rt held t L w J move T H main valid covered read y hy
   have localBound := buy a o up rt held t L w J move main valid covered read y hy

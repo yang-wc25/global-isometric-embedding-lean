@@ -28,6 +28,7 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
 open Installation.TerminalShapeBudget Installation.TerminalMetricBudget
 open scoped AtlasParameterInstances
 
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _

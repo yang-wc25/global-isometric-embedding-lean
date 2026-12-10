@@ -395,12 +395,15 @@ local notation "TC" μ => (fun x => originalGaussianTangent b (Prod.fst (Prod.fs
 
 section Program
 variable {«D» raw z m ρ sf θ d ds ε δ C code} {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
-  {μ : ChartSpace → UnitMark} {P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ}
-  {q : Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ} {a : ChartSpace} {ha : (q,a)∈P.rawSource}
-  {imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)} {onto : Surjective (Cmp P q a ha imm)}
-  {τ : (Cmp P q a ha imm).ker} {plane : Submodule ℝ Cov} {pivot : Fin (finrank ℝ Cov)} {sign : ℝ}
-  {F : RegularSignedGroupFamily (Forms P (PacketSite P q a)) (Cmp P q a ha imm) onto τ sign plane (Register P (PacketSite P q a))
-    (originalMaterialPivot pivot) (P.cubicBeta (PacketSite P q a)) (P.cubicMask (PacketSite P q a)) n}
+  {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × (Fin (n/20) → Real.Angle))} {P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ}
+  {q : Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ} {a : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))} {ha : (q,a)∈P.rawSource}
+  {imm : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,(ReferenceAmbient n)) f x)} {onto : Surjective (MaterialKernelPatch.cubicCompression (b := b) (P := P) q (a,Prod.snd (MaterialKernelPatch.rawRead (P := P) (q,a)))
+      (MaterialKernelPatch.within_support P (materialRawDecode (n := n) q,a) ha) imm)}
+  {τ : (MaterialKernelPatch.cubicCompression (b := b) (P := P) q (a,Prod.snd (MaterialKernelPatch.rawRead (P := P) (q,a)))
+      (MaterialKernelPatch.within_support P (materialRawDecode (n := n) q,a) ha) imm).ker} {plane : Submodule ℝ (CriticalEmbedding.E n →L[ℝ] ℝ)} {pivot : Fin (finrank ℝ (CriticalEmbedding.E n →L[ℝ] ℝ))} {sign : ℝ}
+  {F : RegularSignedGroupFamily (materialCubicHeld (MaterialKernelPatch.cubicOperator (b := b) (P := P) (a,Prod.snd (MaterialKernelPatch.rawRead (P := P) (q,a))))) (MaterialKernelPatch.cubicCompression (b := b) (P := P) q (a,Prod.snd (MaterialKernelPatch.rawRead (P := P) (q,a)))
+      (MaterialKernelPatch.within_support P (materialRawDecode (n := n) q,a) ha) imm) onto τ sign plane (Submodule.span ℝ (Set.range (MaterialKernelPatch.cubicBeta (P := P) (a,Prod.snd (MaterialKernelPatch.rawRead (P := P) (q,a))))))
+    (originalMaterialPivot pivot) (P.cubicBeta (a,Prod.snd (MaterialKernelPatch.rawRead (P := P) (q,a)))) (P.cubicMask (a,Prod.snd (MaterialKernelPatch.rawRead (P := P) (q,a)))) n}
 local notation "Groups" => Fin (n/(17*96))
 local notation "Mark" w:arg => sprayMark ord (μ (Prod.snd (Prod.fst w)))
 local notation "At" w:arg => PacketSite P (Prod.fst (Prod.fst w)) (Prod.snd (Prod.fst w))
@@ -421,7 +424,7 @@ def MaterialKernelPatch.RawSignedProgram.terminalGroupTarget
     (jet : Model →L[ℝ] Fibre →L[ℝ] CriticalEmbedding.E h) : CubicStructuredTarget :=
   let p := w.1.1
   let x := w.1.2
-  let hs := P.within_support (materialRawDecode p,x) hw
+  let hs := P.within_support (materialRawDecode (n := n) p,x) hw
   let change := (P.cotangentReindex (At w) hs).trans (originalChartCotangentEquiv chart)
   let packet := gaussianValuePacket «D» raw z m ρ sf θ d ds ε δ C code (ord := ord) radius B (μ x) names frame p
   let shape := chartNamedShape j chart packet.toLinearMap
@@ -453,14 +456,14 @@ theorem MaterialKernelPatch.RawSignedProgram.installed_rows_at_core_of_jet_dista
     let nat := P.nativeStressAtMark b p x hw imm
     let τ₁ := e ((cubicKernelCoordinatesEquiv (Cmp P q a ha imm).ker).symm w.2)
     let packet := gaussianValuePacket «D» raw z m ρ sf θ d ds ε δ C code (ord := ord) radius B (μ x) names frame p
-    let change := (P.cotangentReindex (At w) (P.within_support (materialRawDecode p,x) hw)).trans (originalChartCotangentEquiv chart)
+    let change := (P.cotangentReindex (At w) (P.within_support (materialRawDecode (n := n) p,x) hw)).trans (originalChartCotangentEquiv chart)
     let actual := fun i => originalChartTensorEquiv j chart (P.gaussianLeftTensor b q a ha imm p x hw (L.left group w i))
     InstalledCubicRowsAt j metric coords (chartNamedShape j chart packet.toLinearMap) jet
       (originalChartTensorEquiv j chart (nat τ₁).val) sign (change (L.u group w)) (fun i => change (L.right group w i)) actual := by
   intro p x e nat τ₁ packet change₁ actual
   let C₁ := CmpAt w hw
   let W₁ := Forms P (At w)
-  let hs := P.within_support (materialRawDecode p,x) hw
+  let hs := P.within_support (materialRawDecode (n := n) p,x) hw
   let cot := P.cotangentReindex (At w) hs
   let change := cot.trans (originalChartCotangentEquiv chart)
   let shape := chartNamedShape j chart packet.toLinearMap
@@ -631,7 +634,7 @@ theorem MaterialKernelPatch.gaussian_metric_weak_read
     (j : Fibre≃ₗ[ℝ] SymmetricSquare Model) (metric : Fibre≃L[ℝ] StrongDual ℝ Fibre)
     (positive : ∀ A : Fibre,A≠0 → 0<metric A A) {c : M} (chart : (μ x).1.1∈(extChartAt IM c).source)
     (u : Cov) (v : rightAt (Forms P (PacketSite P p x)) (Cmp P p x hx imm) u) :
-    let hs := P.within_support (materialRawDecode p,x) hx
+    let hs := P.within_support (materialRawDecode (n := n) p,x) hx
     let change := (P.cotangentReindex (PacketSite P p x) hs).trans (originalChartCotangentEquiv chart)
     let packet := gaussianValuePacket «D» raw z m ρ sf θ d ds ε δ C code (ord:=ord) radius B (μ x) names frame p
     let shape := chartNamedShape j chart packet.toLinearMap
@@ -670,7 +673,7 @@ theorem MaterialKernelPatch.RawSignedProgram.high_named_weak_independent
 
     (j : Fibre≃ₗ[ℝ] SymmetricSquare Model) (metric : Fibre≃L[ℝ] StrongDual ℝ Fibre)
     (positive : ∀ A : Fibre,A≠0 → 0<metric A A) {c : M} (chart : (μ w.1.2).1.1∈(extChartAt IM c).source) :
-    let hs := P.within_support (materialRawDecode w.1.1,w.1.2) hp
+    let hs := P.within_support (materialRawDecode (n := n) w.1.1,w.1.2) hp
     let change := (P.cotangentReindex (At w) hs).trans (originalChartCotangentEquiv chart)
     let packet := gaussianValuePacket «D» raw z m ρ sf θ d ds ε δ C code (ord:=ord) radius B (μ w.1.2) names frame w.1.1
     let shape := chartNamedShape j chart packet.toLinearMap
