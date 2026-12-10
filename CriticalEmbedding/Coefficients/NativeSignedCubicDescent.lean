@@ -77,7 +77,7 @@ theorem original_signed_descent_in_plane (square : finrank ℝ C.ker=finrank ℝ
   intro H
   let B := op u
   let shift (h : H) := u+(h:X)
-  let «D»₀ := (originalDirectionOperator W C).comp H.subtypeL
+  let «D₀» := (originalDirectionOperator W C).comp H.subtypeL
   let P₀ := (originalDirectionOperator W C).comp P.subtypeL
   let value (x : X) := sign*kernelForm W C τ x x
   have hs : Continuous shift := continuous_const.add H.subtypeL.continuous
@@ -93,13 +93,13 @@ theorem original_signed_descent_in_plane (square : finrank ℝ C.ker=finrank ℝ
     ((isOpen_surjective_angular_normal P₀).preimage ((originalDirectionOperator W C).continuous.comp hs)).mem_nhds
       (by change Surjective ((rankQNormalBlock (op (shift 0))).comp P₀); rw [hs0]; exact hnormal)
   have hr : finrank ℝ B.ker=k := by rw [show B.ker=rightAt W C u from originalDirectionOperator_ker W C u,rank]
-  have ht : Surjective ((rankQNormalBlock B).comp «D»₀) := original_plane_tangent_onto W C «D» pivot u inside normed
+  have ht : Surjective ((rankQNormalBlock B).comp «D₀») := original_plane_tangent_onto W C «D» pivot u inside normed
     ((original_schur_normal_onto_iff W C square «D» u).mpr onD)
   obtain ⟨γ,start,analytic,near⟩ := guarded_transverse_exact_corank_arc fee B (square_operator W C square) hr
-    «D»₀ ht guard (first.and (signnear.and normnear))
+    «D₀» ht guard (first.and (signnear.and normnear))
   refine ⟨γ,start,analytic,near.mono ?_⟩
   rintro t ⟨rank',⟨hG',positive',hP⟩,hD⟩
-  have he : op (shift (γ t))=B+«D»₀ (γ t) := map_add op u ((γ t):X)
+  have he : op (shift (γ t))=B+«D₀» (γ t) := map_add op u ((γ t):X)
   rw [←he,originalDirectionOperator_ker] at rank'
   rw [←he] at hD
   have normalized : pivot.read (shift (γ t))=1 := by
