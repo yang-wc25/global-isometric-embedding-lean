@@ -62,7 +62,13 @@ private theorem funded_prefix_gram_price (recipe : Recipe M m k) (bank : Initial
       μp^2 • PulseStageMetricBudget.debit (fun q : Eu n × ℝ => pulseK recipe bank old (e.symm q.1,q.2))
         d.pulseAmplitude d.pulsePhase z) := by
     funext z
-    simp only [fundedPrefixGramError, fundedPrefixDebits, sub_add_eq_sub_sub] <;> rfl
+    apply ContinuousLinearMap.ext
+    intro v
+    apply ContinuousLinearMap.ext
+    intro w
+    simp only [fundedPrefixGramError, fundedPrefixDebits, ContinuousLinearMap.sub_apply,
+      ContinuousLinearMap.add_apply]
+    exact sub_add_eq_sub_sub _ _ _
   rw [same]
   exact paid
 
@@ -225,9 +231,9 @@ theorem elect_native_preterminal_early_height
       · simpa only [realize,if_neg (Nat.not_succ_le_self m)] using shape
       · simpa only [realize,if_neg (Nat.not_succ_le_self m)] using first
       · simpa only [realize,if_neg (Nat.not_succ_le_self m)] using regular
-      · intro y hy
+      · intro localData localBank previous following y hy
         simpa only [realize,if_neg (Nat.not_succ_le_self m)] using (gap y hy).1
-      · intro y hy
+      · intro localData localBank previous following y hy
         simpa only [realize,if_neg (Nat.not_succ_le_self m)] using (gap y hy).2
       · simpa only [realize,if_neg (Nat.not_succ_le_self m)] using inventory
     exact ⟨small,by simpa only [ordinary,pulseSlope] using chartRead⟩
@@ -250,7 +256,9 @@ theorem elect_native_preterminal_early_height
       exact after.map_eq)
   refine ⟨r,p,e,⟨hr,hp,htm,divides,(fun i => (steps i).2),pulseStepBound,down,down.trans pb,?_,?_,?_,?_,upper,lower,hl,C,hC,cap,allCharts⟩,
     ⟨?_,cap,allCharts⟩,?_⟩
-  · simpa only [←ordinary,←pulseSlope] using smooth
+  · intro j
+    rw [←ordinary,←pulseSlope]
+    exact smooth j
   · simpa only [←ordinary,←pulseSlope] using doors
   · simpa only [←ordinary,←pulseSlope] using carried
   · intro i
