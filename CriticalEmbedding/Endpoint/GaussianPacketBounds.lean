@@ -186,7 +186,7 @@ private theorem packet_of_wavelength_profile (e : OpenPartialHomeomorph M X) (x 
       calc
         _ = ell^j*(w:ℝ)⁻¹^j*((w:ℝ)*(w:ℝ)⁻¹) := by ring
         _ = _ := by rw [mul_inv_cancel₀ w.property.ne',mul_one]
-    have factor : 0 ≤ (w:ℝ)*(w:ℝ)⁻¹^(j+1) := by positivity
+    have factor : 0 ≤ (w:ℝ)*(w:ℝ)⁻¹^(j+1) := mul_nonneg w.property.le (pow_nonneg (inv_nonneg.mpr w.property.le) _)
     rw [iteratedFDerivWithin_of_isOpen _ e.open_target hx,(germ.iteratedFDeriv ℝ _).eq_of_nhds,
       native,norm_smul,Real.norm_eq_abs,abs_of_nonneg factor,←mul_assoc,weighted]
     have ratio : (ell/(w:ℝ))^j ≤ A^m :=
@@ -252,7 +252,8 @@ theorem exists_native_position_fee (m : ℕ) :
       · exact held d ⟨d.property.le,hd⟩ p hp y active _ sinBound _ cosNeg
   · have off : e.symm x ∉ S.physicalBody := by
       rintro ⟨t,ht,eq⟩
-      have back : t=x := by simpa only [e.right_inv (S.footprintIn ht),e.right_inv hx] using congrArg (fun q ↦ e q) eq
+      have back : t = x := (e.right_inv (show t ∈ e.target from S.footprintIn ht)).symm.trans
+        ((congrArg (fun q ↦ e q) eq).trans (e.right_inv hx))
       exact active ((S.offset_mem_iff x).mpr (back ▸ ht))
     exact ⟨gaussianPacket_mono (nativePacketBound_off_support _ e x hx (fun hit ↦ off (S.real_placement.2.1 hit)) m ell) hfee,
       gaussianPacket_mono (nativePacketBound_off_support _ e x hx (fun hit ↦ off (S.imag_placement.2.1 hit)) m ell) hfee⟩
@@ -335,7 +336,7 @@ theorem sourceOscillation_eq {x : X} (seen : x ∈ S.chart.target) (u : X) :
     ((S.smoothCutoff.smul S.smoothImag).differentiable (by simp) y)).1
   rw [back] at raw
   unfold weightChartVelocity
-  rw [←fderiv_chart_repr_apply _ S.chart S.maximal seen (S.real_placement.1.contMDiffAt.mdifferentiableAt (by simp)) u,
+  erw [←fderiv_chart_repr_apply S.realPosition S.chart S.maximal seen (S.real_placement.1.contMDiffAt.mdifferentiableAt (by simp)) u,
     (S.real_placement.2.2 x seen).fderiv_eq (𝕜:=ℝ)]
   exact raw
 
@@ -388,10 +389,10 @@ theorem linearStrain_jet_on_support (ob : OpenPartialHomeomorph M X) (hob : ob �
         ((ob.symm.continuousOn.continuousAt (ob.open_target.mem_nhds ht.1)).tendsto)
       have zero : fderiv ℝ (S.realPosition ∘ (ob.symm : X → M)) t=0 := by
         change (S.realPosition ∘ (ob.symm : X → M)) =ᶠ[𝓝 t] (fun _ ↦ (0:Y)) at killed
-        rw [killed.fderiv_eq (𝕜:=ℝ),fderiv_const]
+        erw [killed.fderiv_eq (𝕜:=ℝ),fderiv_const]
       have vel (a : X) : weightChartVelocity ob S.realPosition t a=0 := by
         unfold weightChartVelocity
-        rw [←fderiv_chart_repr_apply _ ob hob ht.1 (S.real_placement.1.contMDiffAt.mdifferentiableAt (by simp)) a,zero] <;> rfl
+        erw [←fderiv_chart_repr_apply S.realPosition ob hob ht.1 (S.real_placement.1.contMDiffAt.mdifferentiableAt (by simp)) a,zero] <;> rfl
       change σ⁻¹*(inner ℝ (weightChartVelocity ob F t u) (weightChartVelocity ob S.realPosition t v)+
         inner ℝ (weightChartVelocity ob S.realPosition t u) (weightChartVelocity ob F t v)) = 0
       simp [vel]
@@ -435,7 +436,7 @@ private theorem strainTensor_regular (e : OpenPartialHomeomorph M X) (he : e ∈
     ContDiffOn ℝ ∞ (chartTensorField e (linearStrain (I:=IM) σ F S.realPosition)) e.target := by
   change ContDiffOn ℝ ∞ (chartTensorField e (σ⁻¹ • metricCrossTerm (I:=IM) F S.realPosition)) e.target
   rw [chartTensorField_smul]
-  exact (chartTensorField_metricCrossTerm_contDiffOn e he _ _ smooth S.real_placement.1).const_smul _
+  exact (chartTensorField_metricCrossTerm_contDiffOn e he _ _ smooth S.real_placement.1).const_smul (σ⁻¹)
 
 /-- Transport the real projection smallness from one source point.
 Every derivative on the right-hand side is in that source chart
@@ -595,7 +596,8 @@ theorem native_at_rule (m : ℕ) (A : G.AtlasPrice L.atlas L.window m)
   have atMark := A.observe L.center L.scale L.smallScale («D».source θ) («D».center θ) («D».width θ) («D».shape θ)
     («D».bounded θ) («D».belongs θ) («D».fits θ) («D».observation θ) («D».compact θ) («D».target θ)
     («D».carried θ) b x hx L.δ ellPos.le one
-  simpa only [max_eq_left ratio,one_pow,one_mul] using atMark
+  simp only [max_eq_left ratio,one_pow,one_mul] at atMark
+  exact atMark
 
 /-- The only analytic input for the primary homogeneous error is the
 original, angle-resolved reference projection in the solving chart at
@@ -664,7 +666,7 @@ def primaryCosts_of_source (m depth : ℕ) (A : G.AtlasPrice L.atlas L.window (q
       rw [Real.sqrt_eq_rpow]
       apply Real.rpow_le_rpow_of_exponent_ge L.positive L.small
       norm_num
-    have paid := mul_le_mul_of_nonneg_right shrink (mul_nonneg (Real.sqrt_nonneg _) A.positive.le)
+    have paid := mul_le_mul_of_nonneg_right shrink (mul_nonneg (Real.sqrt_nonneg (N:ℝ)) A.positive.le)
     simpa only [abs_of_nonneg (Real.sqrt_nonneg _),mul_zero,zero_div,Real.rpow_zero,mul_one,mul_comm] using paid
   · intro b z hz k hk
     have quantity : Real.sqrt L.amplitude*H=L.amplitude^(2+1/8:ℝ) := by
@@ -730,7 +732,7 @@ theorem projectedResidual_of_reconstruction (m r J : ℕ) (order : gaussianProje
   have reg := (input.smooth i z hz u v).of_le (show (q:ℕ∞ω) ≤ (m:ℕ∞ω) by exact_mod_cast hq)
   have reconstructed : («D».material (R.node i)).sourceProjection L.reference L.σ u v =ᶠ[𝓝 z] gainFactor • input.row i u v :=
     input.reconstructed i z hz u v
-  rw [(reconstructed.iteratedFDeriv ℝ q).eq_of_nhds,iteratedFDeriv_const_smul_apply' reg,norm_smul,Real.norm_eq_abs,abs_of_nonneg gainNonneg]
+  erw [(reconstructed.iteratedFDeriv ℝ q).eq_of_nhds,iteratedFDeriv_const_smul_apply' reg,norm_smul,Real.norm_eq_abs,abs_of_nonneg gainNonneg]
   calc
     _ = gainFactor*(L.δ^q*‖iteratedFDeriv ℝ q (input.row i u v) z‖) := by ring
     _ ≤ gainFactor*(E*‖u‖*‖v‖) := mul_le_mul_of_nonneg_left (input.cost i z hz q hq u v) gainNonneg
