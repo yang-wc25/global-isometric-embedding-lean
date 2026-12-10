@@ -264,24 +264,35 @@ theorem carried_invoice_event_jets
           if h=0 ∧ side=false then
             (-2*H.masterAmplitude*H.code j.1 j.2.2.1)*(H.cutoff j.2.1 x*size j.1 x) else 0 := by
         funext x
-        rw [MainPacket.amplitude,funded_receiver_signed_scalar]
+        have read := funded_receiver_signed_scalar T H L id size j h side x
+        dsimp only [id_eq] at read
+        rw [MainPacket.amplitude]
+        change (fundedCarriedMainPacket T H L id).receiverCoeff
+          (receivingScale H (fun a y => fundedTerminalNamedAxis (L y) a) size) ((.inr j,h),side) x=_
+        rw [read]
         split_ifs <;> ring
       rw [name]
       by_cases receiverActive : h=0 ∧ side=false
       · simpa only [if_pos receiverActive] using (recv j).le (le_max_right R V)
       · simpa only [if_neg receiverActive] using zero.le (le_max_left R V)
   | inl pair =>
-    change JetBudget J r U K (fun x => if p.eventRow (.inl pair)=0 then 0 else p.quadCoeff pair x) _
     by_cases canceled : p.eventRow (.inl pair)=0
-    · simpa only [if_pos canceled] using zero.le (le_max_left R V)
-    simp only [if_neg canceled]
+    · have off : p.amplitude amounts (.inl pair) = fun _ => 0 := by
+        funext x
+        rw [MainPacket.amplitude, if_pos canceled]
+      rw [off]
+      exact zero.le (le_max_left R V)
+    have active : p.amplitude amounts (.inl pair) = fun x => p.quadCoeff pair x := by
+      funext x
+      rw [MainPacket.amplitude, if_neg canceled]
+    rw [active]
     apply JetBudget.le _ (le_max_left R V)
     rcases pair with ⟨⟨⟨i,h⟩,⟨j,k⟩⟩,ch⟩
     cases i with
     | inl i =>
       cases j with
       | inl j =>
-        simp_rw [show p=fundedCarriedMainPacket T H L id from rfl,charged_residual_pair_signed_gram T H L id ref]
+        simp only [p, charged_residual_pair_signed_gram T H L id ref]
         exact funded_reference_pair_channels o seen (weak i h false) (weak i h true)
           (weak j k false) (weak j k true) ch
       | inr j =>
@@ -300,7 +311,7 @@ theorem carried_invoice_event_jets
           split_ifs
           · exact JetBudget.smul o seen (scalar i h) (scalar j k)
           · exact zero
-        simp_rw [show p=fundedCarriedMainPacket T H L id from rfl,charged_master_pair_signed_gram]
+        simp only [p,charged_master_pair_signed_gram T H L id,id_eq]
         exact signed_gram_price o seen zero both zero zero ch
 
 /-- One copy factor, one signed amplitude and the prescribed constant
