@@ -137,6 +137,29 @@ local notation "base₀" => fun (x : M) (i : Fin («D».beforePulse+1)) =>
 local notation "recv" => fundedReceiver «D».name
 local notation "detector" => restoredMasterCode z «D».name recv (rowCode code)
 
+private theorem electedUnivSubtypeSum {ι V : Type*} [Fintype ι] [AddCommMonoid V]
+    (s : Finset ι) (hs : s = Finset.univ) (v : ι → V) :
+    (∑ i : ↥s, v i.val) = ∑ i, v i := by
+  subst s
+  exact Finset.sum_coe_sort Finset.univ v
+
+private theorem electedWeightedMasterSum {I S E K V : Type*}
+    [Fintype I] [Fintype E] [Fintype K] [AddCommMonoid V] [Module ℝ V]
+    (sites : I → Finset S) (m : I → S → E → K → ℝ) (a : I → V) (t : I → ℝ)
+    (h : ∀ i, (∑ j ∈ sites i, ∑ e, ∑ k, m i j e k) = t i) :
+    (∑ i, ∑ j ∈ sites i, ∑ e, ∑ k, m i j e k • a i) = ∑ i, t i • a i := by
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [← h i]
+  simp only [Finset.sum_smul]
+
+private theorem electedPlacedSum {ι V W : Type*} [Fintype ι]
+    [AddCommMonoid V] [Module ℝ V] [AddCommMonoid W] [Module ℝ W]
+    (A : V →ₗ[ℝ] W) (c : ι → ℝ) (v : ι → V) (t : V)
+    (h : t = ∑ i, c i • v i) : (∑ i, c i • A (v i)) = A t := by
+  rw [h, map_sum]
+  simp only [map_smul]
+
 private theorem electedMasterScalar (a₁ a₂ cutoff co detectorGain : ℝ) :
     a₁ * a₂ * cutoff * co * (-detectorGain) =
       cutoff * detectorGain * (-co * (a₁ * a₂)) := by
@@ -186,10 +209,12 @@ theorem electedAcceleration_original_products {N : ℕ} (hf : ∀ i, ContMDiff I
     exact material_chart_read c hy _ (primitive_master_provider_smooth «D» raw z seed pulse 0 hf e k) u
   let weak (l : OldLine n) := (terminalCovector «D» raw z x l (tangent v) * terminalCovector «D» raw z x l (tangent w) *
     installedOptionalMask «D» sf ds l x) • place r (wave s x l)
-  have weakSum : (∑ l, weak l) = place r (R Q) := by
-    have idn := electedPacket_products «D» raw z m ρ sf θ d ds ε δ C code seed ord radius B spray q pulse s x (tangent v) (tangent w)
-    have he := congrArg (place r) idn
-    simpa only [map_sum,map_smul,weak] using he.symm
+  have weakSum : (∑ l, weak l) = place r (R Q) :=
+    electedPlacedSum (place r).toLinearMap
+      (fun l => terminalCovector «D» raw z x l (tangent v) *
+        terminalCovector «D» raw z x l (tangent w) * installedOptionalMask «D» sf ds l x)
+      (fun l => wave s x l) (R Q)
+      (electedPacket_products «D» raw z m ρ sf θ d ds ε δ C code seed ord radius B spray q pulse s x (tangent v) (tangent w))
   let master (i : Fin («D».beforePulse+1)) (site : RetainedSite n («D».beforePulse+1)) (e : PublicMode n) (k : Fin 3) :=
     d site x * (δ * (if recv i=e.1 then C.mulVec (detector i) e.2 else 0)) *
       packetMasterStress «D» raw z seed pulse 0 s x e k Q
@@ -198,47 +223,51 @@ theorem electedAcceleration_original_products {N : ℕ} (hf : ∀ i, ContMDiff I
       L Q i - pulseDiagonal (Fin.last «D».beforePulse) p.val i * originalSquare (I := IM) x (mvfderiv IM (solved i) x) Q := by
     have hi := original_held_packet_columns «D» raw z seed ds pulse 0 m ρ θ d δ C code ε s x p i Q
     exact (eq_sub_iff_add_eq.mpr ((add_comm _ _).trans hi.symm))
+  have regroup (F : Fin («D».beforePulse+1) → RetainedSite n («D».beforePulse+1) →
+      PublicMode n → Fin 3 → EuclideanSpace ℝ (Fin N)) :
+      (∑ e : InstalledPacket.MasterEntry H, F e.1 e.2.1 e.2.2.1 e.2.2.2) =
+        ∑ i, ∑ site ∈ Finset.univ.filter (fun t => upperSiteLabel t=i),
+          ∑ md : PublicMode n, ∑ k, F i site md k := by
+    as_aux_lemma => exact sum_master_entries H F
   unfold installedAcceleration
   apply congrArg₂ (·+·)
-  · calc
-      _ = ∑ l : ↥H.residual, weak l := by
-        apply Finset.sum_congr rfl
-        intro l _
-        change ((fderiv ℝ (T.read (T.residualRow ↑l)) r) v * (fderiv ℝ (T.read (T.residualRow ↑l)) r) w *
-          H.residualMask ↑l r) • place r (wave s x ↑l) = weak ↑l
-        simp only [oldRead]
-        rfl
-      _ = ∑ l, weak l := by
-        change (∑ l : ↥(Finset.univ : Finset (OldLine n)), weak l.val) = _
-        exact Finset.sum_coe_sort Finset.univ weak
-      _ = _ := weakSum
-  · calc
-      _ = ∑ e : InstalledPacket.MasterEntry H, master e.1 e.2.1 e.2.2.1 e.2.2.2 • axis e.1 r := by
-        apply Finset.sum_congr rfl
-        intro e _
-        let i : Fin («D».beforePulse+1) := e.1
-        let site : RetainedSite n («D».beforePulse+1) := e.2.1
-        let mode : PublicMode n := e.2.2.1
-        let k : Fin 3 := e.2.2.2
-        apply congrArg (fun t : ℝ => t • axis i r)
-        change fderiv ℝ (T.read (T.masterRow (mode,k))) r v * fderiv ℝ (T.read (T.masterRow (mode,k))) r w *
-          d site x * Real.cos (T.read (T.masterRow (mode,k)) r / (s:ℝ)) *
-          (-(δ*(if recv i=mode.1 then C.mulVec (detector i) mode.2 else 0))) = master i site mode k
-        rw [masterRead,masterRead,masterPhase]
-        change _ = d site x * (δ*(if recv i=mode.1 then C.mulVec (detector i) mode.2 else 0)) *
-          (-Real.cos (φ mode k x/(s:ℝ)) * originalSquare (I := IM) x (mvfderiv IM (φ mode k) x)
-            (stressProductProbe (I := IM) x (tangent v) (tangent w)))
-        rw [originalSquare_product]
-        dsimp only [Function.comp_apply]
-        exact electedMasterScalar _ _ _ _ _
-      _ = ∑ i, ∑ site ∈ Finset.univ.filter (fun t => upperSiteLabel t=i),
-          ∑ e : PublicMode n, ∑ k, master i site e k • axis i r :=
-        sum_master_entries H (fun i site e k => master i site e k • axis i r)
-      _ = _ := by
-        apply Finset.sum_congr rfl
-        intro i _
-        rw [← masterSum]
-        simp only [Finset.sum_smul]
+  · as_aux_lemma =>
+      calc
+        _ = ∑ l : ↥H.residual, weak l := by
+          apply Finset.sum_congr rfl
+          intro l _
+          change ((fderiv ℝ (T.read (T.residualRow ↑l)) r) v * (fderiv ℝ (T.read (T.residualRow ↑l)) r) w *
+            H.residualMask ↑l r) • place r (wave s x ↑l) = weak ↑l
+          exact congrArg₂ (fun a b : ℝ => (a*b*installedOptionalMask «D» sf ds (l : OldLine n) x) •
+            place r (wave s x (l : OldLine n))) (oldRead l v) (oldRead l w)
+        _ = ∑ l, weak l := electedUnivSubtypeSum H.residual rfl weak
+        _ = _ := weakSum
+  · as_aux_lemma =>
+      calc
+        _ = ∑ e : InstalledPacket.MasterEntry H, master e.1 e.2.1 e.2.2.1 e.2.2.2 • axis e.1 r := by
+          apply Finset.sum_congr rfl
+          intro e _
+          let i : Fin («D».beforePulse+1) := e.1
+          let site : RetainedSite n («D».beforePulse+1) := e.2.1
+          let mode : PublicMode n := e.2.2.1
+          let k : Fin 3 := e.2.2.2
+          apply congrArg (fun t : ℝ => t • axis i r)
+          change fderiv ℝ (T.read (T.masterRow (mode,k))) r v * fderiv ℝ (T.read (T.masterRow (mode,k))) r w *
+            d site x * Real.cos (T.read (T.masterRow (mode,k)) r / (s:ℝ)) *
+            (-(δ*(if recv i=mode.1 then C.mulVec (detector i) mode.2 else 0))) = master i site mode k
+          rw [masterRead,masterRead,masterPhase]
+          change _ = d site x * (δ*(if recv i=mode.1 then C.mulVec (detector i) mode.2 else 0)) *
+            (-Real.cos (φ mode k x/(s:ℝ)) * originalSquare (I := IM) x (mvfderiv IM (φ mode k) x)
+              (stressProductProbe (I := IM) x (tangent v) (tangent w)))
+          rw [originalSquare_product]
+          dsimp only [Function.comp_apply]
+          exact electedMasterScalar _ _ _ _ _
+        _ = ∑ i, ∑ site ∈ Finset.univ.filter (fun t => upperSiteLabel t=i),
+            ∑ e : PublicMode n, ∑ k, master i site e k • axis i r :=
+          regroup (fun i site e k => master i site e k • axis i r)
+        _ = _ := electedWeightedMasterSum
+          (fun i => Finset.univ.filter (fun t => upperSiteLabel t=i)) master
+          (fun i => axis i r) _ masterSum
 
 set_option maxHeartbeats 900000 in
 /-- Restoring the preceding solved diagonal to the genuine terminal
