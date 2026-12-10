@@ -20,10 +20,11 @@ local notation "Q" => ((n-2)*(n-1)/2)
 local notation "Nrm" F x => normalSpace (I := IM) F x
 
 section Transport
-variable («D» : NativeInventory IM M n pos) (P u : M → ReferenceAmbient n)
+variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) (P u : M → ReferenceAmbient n)
   (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2))
-  (s : ℝ) (smooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ u) (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height)
-  (inj : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) u x)) (door : ProjectionDoor (n := n) P u)
+  (s : ℝ) (smooth : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) ∞ u)
+  (hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
+  (inj : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) u x)) (door : ProjectionDoor (n := n) P u)
   (h₇ : 7≤n)
 local notation "Paid" => CriticalEmbedding.E («D».beforePulse+1)
 local notation "graph₀" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
@@ -64,8 +65,8 @@ end Transport
 section Debit
 variable (g₀ g : Draft.Metric n M) (h₇ : 7≤n)
   (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (s : ℝ)
-  (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height) (spos : 0<s) (binj : Injective height)
-  (exactReserve : ∀ x v w,g₀.inner x v w = g.inner x v w-s^2*inducedMetric (I := IM) height x v w)
+  (hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height) (spos : 0<s) (binj : Injective height)
+  (exactReserve : ∀ x v w,g₀.inner x v w = g.inner x v w-s^2*inducedMetric (I := 𝓘(ℝ,CriticalEmbedding.E n)) height x v w)
   (dist : M → M → ℝ) (cb db : ℝ) (heightFloor : Draft.heightMargins (fun x => s • height x) dist cb db)
 
 include hh exactReserve in
