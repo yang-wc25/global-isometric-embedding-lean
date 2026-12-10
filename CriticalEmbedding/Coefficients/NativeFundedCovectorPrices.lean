@@ -132,6 +132,32 @@ private theorem fundedRemainder_smooth {n N : ℕ} {R A Donor Copy : Type*} [Fin
   exact (part evt c).smul
     (funded_remainder_smooth (plan.scheme evt c) _ _ _ _ _ U first.1 first.2 angular (shift evt c) (step evt c))
 
+/-- Masks and accelerations enter the amplitude only. The remaining
+one-form is determined by the integer rows, the slow readings, the
+receiving firsts and the four indicated fields of the actual plan. -/
+private theorem fundedRemainder_congr {n N : ℕ} {R A Donor Copy : Type*}
+    [Fintype R] [Fintype A] [Fintype Donor] [Fintype Copy]
+    (p q : MainPacket R A n N N)
+    (P Q : CopyPlan (MainPacket.Event A N) Donor Copy n)
+    (v w : A → CriticalEmbedding.E n → StrongDual ℝ (CriticalEmbedding.E n))
+    (slow : p.slow = q.slow) (row : p.row = q.row) (read : v = w)
+    (copies : ∀ j c, P.scheme j c = Q.scheme j c ∧ P.partition j c = Q.partition j c ∧
+      P.shiftFirst j c = Q.shiftFirst j c ∧ P.stepFirst j c = Q.stepFirst j c)
+    (j : MainPacket.Event A N) : paidRemainder p P v j = paidRemainder q Q w j := by
+  cases p
+  cases q
+  dsimp only at slow row
+  cases slow
+  cases row
+  subst w
+  funext x
+  unfold paidRemainder
+  refine Finset.sum_congr rfl ?_
+  intro c _
+  obtain ⟨scheme,part,shift,step⟩ := copies j c
+  rw [scheme,part,shift,step]
+  cases j <;> rfl
+
 /-- All costs precede the later graph and the normalized pulse width.
 Changing the rotation mark changes the true amplitude and preserves the
 material firsts in the copy remainder. -/
@@ -204,9 +230,20 @@ theorem elected_covector_jet_prices (rawSmooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ
       pulse inv T H axes size pkt plan recv evt
     have amp := events base rp narrow below data hw ph cols F st valid carry o up rt strength L l evt
     have fixed : paidRemainder pkt plan recv evt=rem l evt := by
-      rcases evt with ⟨⟨⟨i,h⟩,⟨j,k⟩⟩,tag⟩ | ⟨⟨i,h⟩,tag⟩
-      · cases i <;> cases j <;> rfl
-      · cases i <;> rfl
+      refine fundedRemainder_congr pkt (p₀ l) plan (plan₀ l) recv (v₀ l) ?_ ?_ ?_ ?_ evt
+      · rfl
+      · funext j
+        cases j <;> rfl
+      · funext j
+        cases j <;> rfl
+      · intro v c
+        cases v with
+        | inl pair =>
+          rcases pair with ⟨⟨⟨i,h⟩,⟨j,k⟩⟩,tag⟩
+          cases i <;> cases j <;> exact ⟨rfl,rfl,rfl,rfl⟩
+        | inr receiver =>
+          rcases receiver with ⟨⟨i,h⟩,tag⟩
+          cases i <;> exact ⟨rfl,rfl,rfl,rfl⟩
     have remBill := bound l rp (below.trans (narrow.trans one)) (U l) (K l) Subset.rfl Subset.rfl evt
     have actual := paidCovector_jet_price pkt plan recv (receivingScale H axes size) evt (A l) (R l evt)
       (ho l) (sub l) amp (by rw [fixed]; exact remBill)
