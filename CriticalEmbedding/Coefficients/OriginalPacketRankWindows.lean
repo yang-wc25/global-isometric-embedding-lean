@@ -304,7 +304,7 @@ theorem fixedAnglePacketChart_smooth
       (integerEnergyValue_lift_smooth z.oldRows l)
     exact ((contDiff_const.inner ℝ val).smul contDiff_const).contDiffOn
 
-/-- Compact angular sets admit a finite collection of smooth exact
+/-- Compact angular sets have a finite collection of smooth exact
 solves and actual orthogonal kernel projections. Every derivative
 order has a common price over every patch of this fixed angle family. -/
 theorem fixedAnglePacket_inverse_windows
