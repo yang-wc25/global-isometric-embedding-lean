@@ -1,0 +1,71 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-l4-1-1796893316840",
+  "timestamp_utc": "2026-12-10T09:02:55Z",
+  "commit_sha": "4b1bb32af0b422903cc4e7c82c48865b94c97d2d",
+  "worker_session": "lean-l4-1",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=12 ram=52Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 17,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeRespondingMetricJets"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.respondingGraphSplit",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.respondingGraphSplit_read",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.RespondingGraph",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.responding_graphs_for_debits",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalMetricGraphResponse",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_metric_graph_response",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.reserved_height_graph_response",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalGraphAt",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.RespondingGraph.placement",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalMetricJets",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalGraphAt.coordinates_eq",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.exists_original_chart_ceiling",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalGraphAt.metric_jets",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.responding_graph_at_jet_accuracy"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeRespondingMetricJets.lean": {
+      "bytes": 9910,
+      "git_blob_sha": "0c45775b19ea3996d9e964f1575ce093aee1091b"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeRespondingMetricJets",
+      "exit_code": 1,
+      "duration_sec": 24.04,
+      "output_bytes": 1334357
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 184.06
+}
