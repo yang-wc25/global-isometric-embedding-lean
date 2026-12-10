@@ -479,19 +479,12 @@ theorem completeFrame_model_reader (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (
     originalSquare (I := IM) x (mvfderiv IM (solved i) x) Q
   let g (i : Rows) := Γ i (tangent v) (tangent w)
   have decomp : acc + ∑ i, diag i • axis i r = place r (R Q) + ∑ i, g i • axis i r := by
-    have read := innerPulse_installedAcceleration_gamma «D» raw hf z m seed ρ sf θ d ds σ ε δ strength C code
-      weight graph₀ graphCols radii slopes rp up ord pulseRatio terminalRatio a c center s y v w hy
-      place axis graphValid gap
-    let p := (data₁).pulseAmplitude x * ‖pulseVector x‖
-    let diagonalAt (t : ℝ) (i : Rows) := pulseDiagonal (Fin.last «D».beforePulse) t i *
-      originalSquare (I := IM) x (mvfderiv IM (solved i) x) Q
-    change installedAcceleration T H place axis center s y v w + (∑ i, diagonalAt p i • axis i r) =
-      place r (R Q) + ∑ i, g i • axis i r at read
-    have pEq : p = (pulse₁ x).val := one_mul _
-    rw [pEq] at read
     change packetAcceleration (carriedMainPacket T H L id) center s y v w + _ = _
     rw [carriedMainPacket_installedAcceleration]
-    exact read
+    exact installedAcceleration_gamma «D» raw z seed sf ds pulse₁ a m ρ θ d δ C code ε
+      ord pulseRatio terminalRatio (data₁).amplitude (data₁).pulseAmplitude
+      (fun x => PulseCompanion.energy (2 * Real.pi) (fun t => pulseK data₁ graphCols (start graph₀) (x,t)))
+      hf c center s y v w hy (pulse₁ x) place axis
   exact completeFrame_reader_of_decomposition («D» := «D») (raw := raw) (z := z) (seed := seed)
     (m := m) (ρ := ρ) (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code)
     (σ := σ) (strength := strength) (weight := weight) (u := u) (height := height) (h₀ := h₀)
