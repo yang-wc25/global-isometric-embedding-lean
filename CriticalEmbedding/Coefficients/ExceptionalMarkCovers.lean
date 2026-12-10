@@ -315,7 +315,9 @@ theorem original_exceptional_chart_covers
     have hv₁ : ContDiff ℝ ∞ v₁ := contDiff_fst.comp (marks.2.comp contDiff_snd)
     have hl₀ : ContDiff ℝ ∞ l₀ := contDiff_snd.comp (marks.1.comp contDiff_snd)
     have hl₁ : ContDiff ℝ ∞ l₁ := contDiff_snd.comp (marks.2.comp contDiff_snd)
-    have hu : ContDiff ℝ ∞ u := pol.contDiff.comp contDiff_fst
+    have hp : ContDiff ℝ ∞ (fun p : P => pol p) :=
+      ContinuousLinearMap.contDiff (𝕜 := ℝ) (E := P) (F := Pol) (n := ∞) pol
+    have hu : ContDiff ℝ ∞ u := hp.comp (show ContDiff ℝ ∞ (fun t : X => t.1) from contDiff_fst)
     have dimX : Module.finrank ℝ X=Module.finrank ℝ P+Module.finrank ℝ (RootChartCoordinates j) := by rw [Module.finrank_prod]
     have pay := rootChart_fee hn j
     by_cases mixed : markCase_isMixed j=true
