@@ -11,17 +11,26 @@ open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Paper Global
 open scoped BigOperators ContDiff Topology NNReal
 namespace CriticalEmbedding.Convergence
 open Endpoint Installation Correction.Phase1 Smoothing
-variable {κ ι J S F M : Type*} {n q : ℕ} [DecidableEq κ]
+variable {κ «ι» J S F M : Type*} {n q : ℕ} [DecidableEq κ]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
 local notation "X" => E n
-local notation "Word" => MixedIntegerWord κ ι S F n q
+local notation "Word" => MixedIntegerWord κ «ι» S F n q
 local notation "Weight" => MixedPhysicalWeight κ n M
-local notation "Site" => MixedPhysicalSite κ ι n M
+local notation "Site" => MixedPhysicalSite κ «ι» n M
 local notation "Rows" => (X → StrongDual ℝ S) × (X → StrongDual ℝ S)
+set_option quotPrecheck false
 set_option maxHeartbeats 1000000
 set_option synthInstance.maxHeartbeats 100000
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance pfcsDualXNorm {n : ℕ} : NormedAddCommGroup (E n →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance pfcsDualXSpace {n : ℕ} : NormedSpace ℝ (E n →L[ℝ] ℝ) := inferInstance
+private local instance pfcsChartFormNorm {n : ℕ} : NormedAddCommGroup (ChartForm (E n)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance pfcsChartFormSpace {n : ℕ} : NormedSpace ℝ (ChartForm (E n)) := inferInstance
 
 /-- Points outside the samples lie off the closed outer body.
 The same argument includes the empty sampling set. -/
@@ -80,22 +89,22 @@ theorem sameChart_seed_transition (e : OpenPartialHomeomorph M X) (O : Set X) (i
 
 /-- The previously purchased lower fields and their costs on a single
 physical observation. Each higher weight first appears when it is used. -/
-structure MixedCellPointTables (D : Word) (L : Site) (U V Z : Weight) (i : Fin 3)
+structure MixedCellPointTables («D» : Word) (L : Site) (U V Z : Weight) (i : Fin 3)
     (N : ℕ) (mask : X → ℝ) (cut primary second third : ForcingSeedRate) (τ : ℝ) (z : X) where
   patch : Set X
   openPatch : IsOpen patch
   hit : z ∈ patch
-  inside : patch ⊆ D.domain
+  inside : patch ⊆ «D».domain
   firstFees : Option (Fin U.weight.count) → ℝ
   secondFees : Option (Fin V.weight.count) → ℝ
   thirdFees : Option (Fin Z.weight.count) → ℝ
   cutoffFee : ℝ
   bounds :
     let ell : {t : ℝ // 0 < t} :=
-      ⟨Real.sqrt (L.amplitude^D.exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos L.positive _)⟩
-    let e := L.chart D.source
-    let φ := L.phase D.source
-    let λ₀ := L.wavelength D.source
+      ⟨Real.sqrt (L.amplitude^«D».exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos L.positive _)⟩
+    let e := L.chart «D».source
+    let φ := L.phase «D».source
+    let λ₀ := L.wavelength «D».source
     ForcingJet N ell patch {z} mask cutoffFee ∧ cut.Pays L.amplitude L.δ τ 0 cutoffFee ∧
     FullVelocityJetTable (WeightCarrierTable.integer U.weight U.label φ λ₀) e N ell patch {z} firstFees ∧
     primary.Pays L.amplitude L.δ τ 0 (∑ l,firstFees l) ∧
@@ -106,41 +115,41 @@ structure MixedCellPointTables (D : Word) (L : Site) (U V Z : Weight) (i : Fin 3
 
 /-- Elect a positive price before reading any of the pointwise active
 lists. The rows still use the original global positions and material phases. -/
-def MixedIntegerWord.prepaidMaterialCell (D : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X) (L : Site)
+def MixedIntegerWord.prepaidMaterialCell («D» : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X) (L : Site)
     (U V Z : Weight) (i : Fin 3) (mask : X → ℝ) (N : ℕ)
     (cut primary second third : ForcingSeedRate) (τ : ℝ) : Word :=
   let rate := foldedPhysicalSeedRate j N 1 cut primary second third i
-  { D.withFoldedSource j L U V Z i mask with seed := rate.positiveRate.value L.amplitude L.δ τ i.val }
+  { «D».withFoldedSource j L U V Z i mask with seed := rate.positiveRate.value L.amplitude L.δ τ i.val }
 
 /-- Both folded stress duals of the actual cell at the common stage
 price, assembled from prices on individual sampling points. -/
-theorem MixedIntegerWord.prepaidMaterialCell_input (D : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X)
+theorem MixedIntegerWord.prepaidMaterialCell_input («D» : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (L : Site) (U V Z : Weight) (i : Fin 3) (N : ℕ) (mask : X → ℝ)
     (cut primary second third : ForcingSeedRate) (τ : ℝ) (hτ : 0 ≤ τ)
-    (openΩ : IsOpen D.domain) (inside : D.domain ⊆ (L.chart D.source).target)
-    (closed : IsClosed D.outerBody) (observed : D.outerBody ⊆ D.samples)
-    (off : ∀ y ∈ D.domain, y ∉ D.outerBody → mask y = 0) (width : L.amplitude^D.exponent ≤ 1)
-    (tables : ∀ z ∈ D.samples, MixedCellPointTables D L U V Z i N mask cut primary second third τ z) :
-    let out := D.prepaidMaterialCell j L U V Z i mask N cut primary second third τ
+    (openΩ : IsOpen «D».domain) (inside : «D».domain ⊆ (L.chart «D».source).target)
+    (closed : IsClosed «D».outerBody) (observed : «D».outerBody ⊆ «D».samples)
+    (off : ∀ y ∈ «D».domain, y ∉ «D».outerBody → mask y = 0) (width : L.amplitude^«D».exponent ≤ 1)
+    (tables : ∀ z ∈ «D».samples, MixedCellPointTables «D» L U V Z i N mask cut primary second third τ z) :
+    let out := «D».prepaidMaterialCell j L U V Z i mask N cut primary second third τ
     let rate := foldedPhysicalSeedRate j N 1 cut primary second third i
     0 < out.seed ∧ IntegerReturnInput out.domain out.samples out.outerBody
       (Real.sqrt (L.amplitude^out.exponent)) N out.seed out.forcing ∧
     ∀ base : MixedStageRates, let c := rate.stageRates base τ
       out.seed = (c.seed:ℝ)*L.amplitude^(-c.seedLoss)*L.δ^(-3*(i.val:ℝ)/2) := by
   intro out rate
-  let e := L.chart D.source
-  let φ := L.phase D.source
-  let λ₀ := L.wavelength D.source
+  let e := L.chart «D».source
+  let φ := L.phase «D».source
+  let λ₀ := L.wavelength «D».source
   let ku := U.carriers φ λ₀
   let kv := V.carriers φ λ₀
   let kz := Z.carriers φ λ₀
   let ell : {t : ℝ // 0 < t} :=
-    ⟨Real.sqrt (L.amplitude^D.exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos L.positive _)⟩
+    ⟨Real.sqrt (L.amplitude^«D».exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos L.positive _)⟩
   have one : (ell:ℝ) ≤ 1 := by simpa [ell] using Real.sqrt_le_sqrt width
   have dp : 0 < L.δ := Real.rpow_pos_of_pos L.positive _
-  have allowance := rate.positiveRate_spec L.positive dp i.val
+  have allowance := rate.positiveRate_spec (τ := τ) L.positive dp i.val
   refine ⟨allowance.1,?_,?_⟩
-  · apply integerReturnInput_of_singleton_windows out.forcing D.domain D.samples D.outerBody openΩ closed observed
+  · apply integerReturnInput_of_singleton_windows out.forcing «D».domain «D».samples «D».outerBody openΩ closed observed
     · intro y hy outside
       simp only [out,prepaidMaterialCell,withFoldedSource,quarticFoldedSourceRows,off y hy outside,zero_smul,and_self]
     · intro z hz
@@ -150,8 +159,8 @@ theorem MixedIntegerWord.prepaidMaterialCell_input (D : Word) (j : S ≃ₗ[ℝ]
       let R := (e : M → X) ∘ (e.symm : X → M)
       have im : R '' ({z}:Set X) = {z} := by rw [Set.image_singleton,(self.2.2 z v.hit).1]
       have sing : ({z}:Set X) ⊆ v.patch := Set.singleton_subset_iff.2 v.hit
-      have paid := quarticFoldedSourceRows_prepaid_seed j ku kv kz e e D.label i mask N ell one
-        v.patch v.patch {z} D.outerBody v.openPatch v.openPatch sing v.firstFees v.secondFees v.thirdFees 1 v.cutoffFee
+      have paid := quarticFoldedSourceRows_prepaid_seed j ku kv kz e e «D».label i mask N ell one
+        v.patch v.patch {z} «D».outerBody v.openPatch v.openPatch sing v.firstFees v.secondFees v.thirdFees 1 v.cutoffFee
         maskJet (fun y hy ↦ off y (v.inside hy)) cut primary second third L.positive L.small dp hτ maskFee
         self.1 self.2.1 (fun y hy k k1 _ ↦ (self.2.2 y (sing hy)).2 k k1)
         (by change FullVelocityJetTable _ e N ell v.patch (R '' {z}) _; rw [im]; exact a) aFee
@@ -167,22 +176,22 @@ theorem MixedIntegerWord.prepaidMaterialCell_input (D : Word) (j : S ≃ₗ[ℝ]
     rw [neg_mul]
 
 section Stage
-variable [Fintype J] [DecidableEq J] [Fintype ι] [T2Space M]
+variable [Fintype J] [DecidableEq J] [Fintype «ι»] [T2Space M]
 
 /-- The geometric blank uses a fixed unit price. Replacing its two
 fields and its price by the purchased covectors preserves each actual
 phase, determinant, shape and center of the original geometric inverse. -/
-theorem MixedIntegerWord.prepaidMaterialCell_geometry (D : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X)
+theorem MixedIntegerWord.prepaidMaterialCell_geometry («D» : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (β : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
     (L : Site) (R : MixedInverseRates) (U V Z : Weight) (i : Fin 3) (N : ℕ) (mask : X → ℝ)
     (cut primary second third : ForcingSeedRate) (τ : ℝ) (hτ : 0 ≤ τ)
-    (shape : R.words j β basis ({D.blank with seed := 1} : Word) (L.chart D.source) L.G L.slope L.amplitude N)
-    (off : ∀ y ∈ D.domain, y ∉ D.outerBody → mask y = 0) (width : L.amplitude^D.exponent ≤ 1)
-    (tables : ∀ z ∈ D.samples, MixedCellPointTables D L U V Z i N mask cut primary second third τ z) :
-    let W := D.prepaidMaterialCell j L U V Z i mask N cut primary second third τ
-    R.words j β basis W (L.chart D.source) L.G L.slope L.amplitude N := by
+    (shape : R.words j β basis ({«D».blank with seed := 1} : Word) (L.chart «D».source) L.G L.slope L.amplitude N)
+    (off : ∀ y ∈ «D».domain, y ∉ «D».outerBody → mask y = 0) (width : L.amplitude^«D».exponent ≤ 1)
+    (tables : ∀ z ∈ «D».samples, MixedCellPointTables «D» L U V Z i N mask cut primary second third τ z) :
+    let W := «D».prepaidMaterialCell j L U V Z i mask N cut primary second third τ
+    R.words j β basis W (L.chart «D».source) L.G L.slope L.amplitude N := by
   intro W
-  have receipt := D.prepaidMaterialCell_input j L U V Z i N mask cut primary second third τ hτ
+  have receipt := «D».prepaidMaterialCell_input j L U V Z i N mask cut primary second third τ hτ
     shape.openDomain shape.inChart shape.compact.isClosed shape.sampledBody off width tables
   exact { shape with seed_pos := receipt.1, input := receipt.2.1 }
 
@@ -190,22 +199,22 @@ theorem MixedIntegerWord.prepaidMaterialCell_geometry (D : Word) (j : S ≃ₗ[�
 true closed support of the current mask. The original sources and the
 original full sampling set are preserved. At an unsampled exterior
 germ both stress duals vanish with all their derivatives. -/
-theorem MixedIntegerWord.prepaid_input_on_mask (D : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X)
+theorem MixedIntegerWord.prepaid_input_on_mask («D» : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (L : Site) (A B C : Weight) (i : Fin 3) (N : ℕ) (mask : X → ℝ)
     (cut primary second third : ForcingSeedRate) (τ : ℝ) (hτ : 0 ≤ τ)
-    (openΩ : IsOpen D.domain) (inChart : D.domain ⊆ (L.chart D.source).target)
-    (closed : IsClosed D.outerBody) (sample : D.outerBody ⊆ D.samples)
-    (off : ∀ y ∈ D.domain, y ∉ D.outerBody → mask y = 0) (unitWidth : L.amplitude^D.exponent ≤ 1)
-    (tables : ∀ z ∈ D.samples ∩ tsupport mask,
-      MixedCellPointTables D L A B C i N mask cut primary second third τ z) :
-    let W := D.prepaidMaterialCell j L A B C i mask N cut primary second third τ
-    0 < W.seed ∧ IntegerReturnInput D.domain D.samples D.outerBody
-      (Real.sqrt (L.amplitude^D.exponent)) N W.seed W.forcing := by
+    (openΩ : IsOpen «D».domain) (inChart : «D».domain ⊆ (L.chart «D».source).target)
+    (closed : IsClosed «D».outerBody) (sample : «D».outerBody ⊆ «D».samples)
+    (off : ∀ y ∈ «D».domain, y ∉ «D».outerBody → mask y = 0) (unitWidth : L.amplitude^«D».exponent ≤ 1)
+    (tables : ∀ z ∈ «D».samples ∩ tsupport mask,
+      MixedCellPointTables «D» L A B C i N mask cut primary second third τ z) :
+    let W := «D».prepaidMaterialCell j L A B C i mask N cut primary second third τ
+    0 < W.seed ∧ IntegerReturnInput «D».domain «D».samples «D».outerBody
+      (Real.sqrt (L.amplitude^«D».exponent)) N W.seed W.forcing := by
   intro W
-  let small := {D with samples := D.samples ∩ tsupport mask,outerBody := D.outerBody ∩ tsupport mask}
+  let small := {«D» with samples := «D».samples ∩ tsupport mask,outerBody := «D».outerBody ∩ tsupport mask}
   have vanish (y : X) (hy : y ∉ tsupport mask) : mask y = 0 :=
     (notMem_tsupport_iff_eventuallyEq.mp hy).eq_of_nhds
-  have offSmall (y : X) (hy : y ∈ D.domain) (out : y ∉ small.outerBody) : mask y = 0 := by
+  have offSmall (y : X) (hy : y ∈ «D».domain) (out : y ∉ small.outerBody) : mask y = 0 := by
     by_cases hm : y ∈ tsupport mask
     · exact off y hy (fun h ↦ out ⟨h,hm⟩)
     · exact vanish y hm
@@ -215,8 +224,8 @@ theorem MixedIntegerWord.prepaid_input_on_mask (D : Word) (j : S ≃ₗ[ℝ] Sym
     exact ⟨t.patch,t.openPatch,t.hit,t.inside,t.firstFees,t.secondFees,t.thirdFees,t.cutoffFee,t.bounds⟩
   have purchase := small.prepaidMaterialCell_input j L A B C i N mask cut primary second third τ hτ
     openΩ inChart (closed.inter (isClosed_tsupport mask)) (fun _ h ↦ ⟨sample h.1,h.2⟩) offSmall unitWidth smallTables
-  have inner : IntegerReturnInput D.domain (D.samples ∩ tsupport mask) (D.outerBody ∩ tsupport mask)
-      (Real.sqrt (L.amplitude^D.exponent)) N W.seed W.forcing := purchase.2.1
+  have inner : IntegerReturnInput «D».domain («D».samples ∩ tsupport mask) («D».outerBody ∩ tsupport mask)
+      (Real.sqrt (L.amplitude^«D».exponent)) N W.seed W.forcing := purchase.2.1
   have pos : 0 < W.seed := purchase.1
   refine ⟨pos,inner.1,inner.2.1,fun y hy outside ↦ inner.2.2.1 y hy (fun h ↦ outside h.1),?_⟩
   intro t ht z hz
@@ -227,7 +236,7 @@ theorem MixedIntegerWord.prepaid_input_on_mask (D : Word) (j : S ≃ₗ[ℝ] Sym
     have owns : ({z}:Set X) ⊆ O := Set.singleton_subset_iff.2 active
     have gone (y : X) (hy : y ∈ O) : W.forcing.1 y = 0 ∧ W.forcing.2 y = 0 := by
       simp only [W,prepaidMaterialCell,withFoldedSource,quarticFoldedSourceRows,vanish y hy,zero_smul,and_self]
-    let ell : {s : ℝ // 0 < s} := ⟨Real.sqrt (L.amplitude^D.exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos L.positive _)⟩
+    let ell : {s : ℝ // 0 < s} := ⟨Real.sqrt (L.amplitude^«D».exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos L.positive _)⟩
     have zero := ForcingJet.zero (V := StrongDual ℝ S) (N := N) (ell := ell) (U := O) (Z := {z})
     have first : ForcingJet N ell O {z} W.forcing.1 0 := zero.congr openO owns (fun y hy ↦ (gone y hy).1)
     have second : ForcingJet N ell O {z} W.forcing.2 0 := zero.congr openO owns (fun y hy ↦ (gone y hy).2)
@@ -235,11 +244,11 @@ theorem MixedIntegerWord.prepaid_input_on_mask (D : Word) (j : S ≃ₗ[ℝ] Sym
 
 /-- The numeric seed of a material cell is fixed before reading the
 old weights, including at points where its mask vanishes. -/
-theorem MixedIntegerWord.prepaidMaterialCell_seed_value (D : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X)
+theorem MixedIntegerWord.prepaidMaterialCell_seed_value («D» : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (L : Site) (A B C : Weight) (i : Fin 3) (N : ℕ) (mask : X → ℝ)
     (cut primary second third : ForcingSeedRate) (τ : ℝ) (base : MixedStageRates) :
     let rate := foldedPhysicalSeedRate j N 1 cut primary second third i
-    let out := D.prepaidMaterialCell j L A B C i mask N cut primary second third τ
+    let out := «D».prepaidMaterialCell j L A B C i mask N cut primary second third τ
     let c := rate.stageRates base τ
     out.seed = (c.seed:ℝ)*L.amplitude^(-c.seedLoss)*L.δ^(-3*(i.val:ℝ)/2) := by
   intro rate out c
@@ -250,53 +259,53 @@ theorem MixedIntegerWord.prepaidMaterialCell_seed_value (D : Word) (j : S ≃ₗ
 /-- Price the complete original word using the two true covectors
 furnished by the masked singleton input. No earlier velocity is read
 outside the closed support of the present partition function. -/
-theorem MixedIntegerWord.prepaid_geometry_of_mask_samples (D : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X)
+theorem MixedIntegerWord.prepaid_geometry_of_mask_samples («D» : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (β : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
     (L : Site) (R : MixedInverseRates) (A B C : Weight) (i : Fin 3) (N : ℕ) (mask : X → ℝ)
     (cut primary second third : ForcingSeedRate) (τ : ℝ) (hτ : 0 ≤ τ)
-    (shape : R.words j β basis ({D.blank with seed := 1} : Word) (L.chart D.source) L.G L.slope L.amplitude N)
-    (off : ∀ y ∈ D.domain, y ∉ D.outerBody → mask y = 0) (unitWidth : L.amplitude^D.exponent ≤ 1)
-    (tables : ∀ z ∈ D.samples ∩ tsupport mask, MixedCellPointTables D L A B C i N mask cut primary second third τ z) :
-    let W := D.prepaidMaterialCell j L A B C i mask N cut primary second third τ
-    R.words j β basis W (L.chart D.source) L.G L.slope L.amplitude N := by
+    (shape : R.words j β basis ({«D».blank with seed := 1} : Word) (L.chart «D».source) L.G L.slope L.amplitude N)
+    (off : ∀ y ∈ «D».domain, y ∉ «D».outerBody → mask y = 0) (unitWidth : L.amplitude^«D».exponent ≤ 1)
+    (tables : ∀ z ∈ «D».samples ∩ tsupport mask, MixedCellPointTables «D» L A B C i N mask cut primary second third τ z) :
+    let W := «D».prepaidMaterialCell j L A B C i mask N cut primary second third τ
+    R.words j β basis W (L.chart «D».source) L.G L.slope L.amplitude N := by
   intro W
-  have receipt := D.prepaid_input_on_mask j L A B C i N mask cut primary second third τ hτ
+  have receipt := «D».prepaid_input_on_mask j L A B C i N mask cut primary second third τ hτ
     shape.openDomain shape.inChart shape.compact.isClosed shape.sampledBody off unitWidth tables
   exact {shape with seed_pos := receipt.1,input := receipt.2}
 
 /-- The geometric unit blank keeps its original outer buffer. If the
 mask support is in the observation set, all of the later word's old
 velocity tables are now requested only at genuine observations. -/
-theorem MixedIntegerWord.prepaid_geometry_on_mask (D : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X)
+theorem MixedIntegerWord.prepaid_geometry_on_mask («D» : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (β : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
     (L : Site) (R : MixedInverseRates) (A B C : Weight) (i : Fin 3) (N : ℕ) (mask : X → ℝ)
     (cut primary second third : ForcingSeedRate) (τ : ℝ) (hτ : 0 ≤ τ)
-    (shape : R.words j β basis ({D.blank with seed := 1} : Word) (L.chart D.source) L.G L.slope L.amplitude N)
-    (off : ∀ y ∈ D.domain, y ∉ D.outerBody → mask y = 0) (unitWidth : L.amplitude^D.exponent ≤ 1)
-    (inObservation : D.samples ∩ tsupport mask ⊆ L.obs D.source)
-    (tables : ∀ z ∈ D.samples, z ∈ L.obs D.source → MixedCellPointTables D L A B C i N mask cut primary second third τ z) :
-    let W := D.prepaidMaterialCell j L A B C i mask N cut primary second third τ
-    R.words j β basis W (L.chart D.source) L.G L.slope L.amplitude N := by
-  exact D.prepaid_geometry_of_mask_samples j β basis L R A B C i N mask cut primary second third τ hτ
+    (shape : R.words j β basis ({«D».blank with seed := 1} : Word) (L.chart «D».source) L.G L.slope L.amplitude N)
+    (off : ∀ y ∈ «D».domain, y ∉ «D».outerBody → mask y = 0) (unitWidth : L.amplitude^«D».exponent ≤ 1)
+    (inObservation : «D».samples ∩ tsupport mask ⊆ L.obs «D».source)
+    (tables : ∀ z ∈ «D».samples, z ∈ L.obs «D».source → MixedCellPointTables «D» L A B C i N mask cut primary second third τ z) :
+    let W := «D».prepaidMaterialCell j L A B C i mask N cut primary second third τ
+    R.words j β basis W (L.chart «D».source) L.G L.slope L.amplitude N := by
+  exact «D».prepaid_geometry_of_mask_samples j β basis L R A B C i N mask cut primary second third τ hτ
     shape off unitWidth (fun z hz ↦ tables z hz.1 (inObservation hz))
 
 /-- Each constructed word is observed with its two native Jacobians
 in every chart, using the global material phase chosen for the cell. -/
-theorem MixedIntegerWord.prepaidMaterialCell_reads (D : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X)
+theorem MixedIntegerWord.prepaidMaterialCell_reads («D» : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (site : Site) (phase : κ → M → ℝ) (λ₀ : κ → ℝ) (U V Z : Weight)
     (i : Fin 3) (N : ℕ) (mask : X → ℝ) (cut primary second third : ForcingSeedRate) (τ : ℝ)
-    (inside : D.domain ⊆ (site.chart D.source).target) :
+    (inside : «D».domain ⊆ (site.chart «D».source).target) :
     let L := site.withMaterialPhases phase λ₀
-    let W := D.prepaidMaterialCell j L U V Z i mask N cut primary second third τ
+    let W := «D».prepaidMaterialCell j L U V Z i mask N cut primary second third τ
     ∀ b, W.reads j (L.chart W.source) (L.chart b) mask (L.forcing U V Z i b) :=
-  D.withFoldedSource_reads j site phase λ₀ U V Z i mask inside
+  «D».withFoldedSource_reads j site phase λ₀ U V Z i mask inside
 
 /-- The distinct cut count can be paid before the source support is
 computed. Any active folded character belongs to its original outer
 body at the same physical observation. -/
 theorem activeIntegerPacketModes_image_mono {N : ℕ} {Cut : Type*} [DecidableEq Cut]
-    (chart : ι → OpenPartialHomeomorph M X) (s : Fin N → ι) (K K' : Fin N → Set X)
-    (small : ∀ a, K a ⊆ K' a) (cut : Fin N → Cut) (b : ι) (z : X) :
+    (chart : «ι» → OpenPartialHomeomorph M X) (s : Fin N → «ι») (K K' : Fin N → Set X)
+    (small : ∀ a, K a ⊆ K' a) (cut : Fin N → Cut) (b : «ι») (z : X) :
     ((activeIntegerPacketModes chart s K b z).image cut).card ≤
       ((activeIntegerPacketModes chart s K' b z).image cut).card := by
   classical
@@ -333,13 +342,13 @@ def mixedStageInput_of_prepaid_cell_samples {Cut : Type*} [DecidableEq Cut]
     (∀ a, let w := L.amplitude^(cells a).exponent
       L.δ ≤ w ∧ w ≤ 1 ∧ 0 < (cells a).determinant ∧ L.δ^(1/2:ℝ) ≤ base.determinant*(cells a).determinant ∧
       w/(Real.sqrt w*(cells a).determinant) ≤ base.determinant*L.amplitude^base.gap) →
-    let fees := mixedUnitFees (κ := κ) (ι := ι) (q := q) (M := M) j β basis R m depth
+    let fees := mixedUnitFees (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis R m depth
     3 ≤ base.gap*((depth+1:ℕ):ℝ) → fees.1*((base.determinant:ℝ)*L.amplitude^base.gap) ≤ 1 →
     base.cutLoss+((i.val+2:ℕ):ℝ)*cover.loss+(rate.loss:ℝ)*τ ≤ 1/40 →
     (∀ b z, z ∈ L.obs b →
       (((activeIntegerPacketModes L.chart (fun a ↦ (cells a).source) (fun a ↦ (cells a).outerBody) b z).image cutIndex).card:ℝ) ≤
         (base.cut:ℝ)*L.amplitude^(-base.cutLoss)) →
-    ∀ (nMean : ℕ) (P : Fin nMean → QuarticMeanField n M) (meanValue : ι → X → ℝ) (meanError : ι → X → ℕ → ℝ),
+    ∀ (nMean : ℕ) (P : Fin nMean → QuarticMeanField n M) (meanValue : «ι» → X → ℝ) (meanError : «ι» → X → ℕ → ℝ),
     let data := mixedComponentData W j L.chart depth m L.slope L.amplitude fees.1 fees.2 (L.transition m) L.δ meanValue meanError
     (∀ b z, z ∈ L.obs b →
       meanObservationPrice ((finiteNormalMean Finset.univ P).field ∘ ((L.chart b).symm : X → M)) z m L.δ ≤ meanValue b z) →
@@ -495,19 +504,19 @@ theorem exists_mixed_active_velocity_window {W : QuarticWeight n M} (tab : Weigh
 older weight. A future weight receives the empty fee list and has no
 jet obligation. The intersection is finite and still contains the
 original sampling point of the geometric cell. -/
-theorem nonempty_mixedCellPointTables_of_windows (D : Word) (L : Site) (U V Z : Weight)
+theorem nonempty_mixedCellPointTables_of_windows («D» : Word) (L : Site) (U V Z : Weight)
     (i : Fin 3) (N : ℕ) (mask : X → ℝ) (cut primary second third : ForcingSeedRate) (τ : ℝ) (z : X)
-    (O : Set X) (op : IsOpen O) (hit : z ∈ O) (inside : O ⊆ D.domain) (P : ℝ) :
+    (O : Set X) (op : IsOpen O) (hit : z ∈ O) (inside : O ⊆ «D».domain) (P : ℝ) :
     let ell : {s : ℝ // 0 < s} :=
-      ⟨Real.sqrt (L.amplitude^D.exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos L.positive _)⟩
+      ⟨Real.sqrt (L.amplitude^«D».exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos L.positive _)⟩
     let window := fun (W : Weight) (r : ℕ) (rate : ForcingSeedRate) (enabled : Prop) ↦
       ∃ T : Set X, ∃ fees : Option (Fin W.weight.count) → ℝ, IsOpen T ∧ z ∈ T ∧
         (enabled → FullVelocityJetTable
-          (WeightCarrierTable.integer W.weight W.label (L.phase D.source) (L.wavelength D.source))
-          (L.chart D.source) N ell T {z} fees ∧ rate.Pays L.amplitude L.δ τ r (∑ l,fees l))
+          (WeightCarrierTable.integer W.weight W.label (L.phase «D».source) (L.wavelength «D».source))
+          (L.chart «D».source) N ell T {z} fees ∧ rate.Pays L.amplitude L.δ τ r (∑ l,fees l))
     ForcingJet N ell O {z} mask P → cut.Pays L.amplitude L.δ τ 0 P →
     window U 0 primary True → (1 ≤ i.val → window V 1 second True) → (2 ≤ i.val → window Z 2 third True) →
-    Nonempty (MixedCellPointTables D L U V Z i N mask cut primary second third τ z) := by
+    Nonempty (MixedCellPointTables «D» L U V Z i N mask cut primary second third τ z) := by
   intro ell window maskJet maskFee u v w
   have elect (W : Weight) (r : ℕ) (rate : ForcingSeedRate) (enabled : Prop)
       (use : enabled → window W r rate True) : window W r rate enabled := by
