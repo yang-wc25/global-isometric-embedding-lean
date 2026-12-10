@@ -505,10 +505,12 @@ theorem smooth_small_endpoint (ord : lo≤hi) (hA : BareAt R A)
     have present := (mem_iInter.mp hy i).1
     have ev := (contMDiff_pi_module_iff.mp hT i).contMDiffAt (x := y)
     have mat := (hP.contMDiffAt (x := y)).prodMk_space ev
-    exact (normalizeColumns_smoothAt _ _ _ present).contMDiffAt.comp y (((rad i).contMDiffAt).prodMk_space mat)
+    exact (normalizeColumns_smoothAt (V := Amb) (R i y) (P y) (T y i) present).contMDiffAt.comp y
+      (((rad i).contMDiffAt (x := y)).prodMk_space mat)
   · intro y hy i
     obtain ⟨nz,pos'⟩ := mem_iInter.mp hy i
-    exact ⟨normalizeColumns_normal _ _ _,normalized_norm _ pos'.le _ _ nz⟩
+    exact ⟨normalizeColumns_normal (Nrm y.1) (T y i) (R i y),
+      normalized_norm (R i y) pos'.le (P y) (T y i) nz⟩
   · intro y
     rw [← onSlab y]
     exact ⟨ball (by simpa only [Metric.mem_ball,dist_zero_right] using (small y).trans_le (min_le_right _ _)) y,((win y).1 y).2⟩
