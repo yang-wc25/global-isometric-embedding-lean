@@ -237,9 +237,8 @@ theorem elected_initial_event_bound
 
 local notation "Scheme" => nativeFundedScheme (N := criticalDim n) «D» reference z m ε
 variable (core : Site → Set M) (copies : ClosedCopyPrograms «D».name core d ds)
-private abbrev electedCopyShare (g : Group) (c : Fin 2) (x : M) : ℝ :=
-  ((ClosedCopyPrograms.partitions (I := IM) «D».name core d ds copies).choose g c) x
-local notation "pieces" => electedCopyShare core copies
+local notation "pieces" => (fun (g : Group) (c : Fin 2) (x : M) =>
+  ((ClosedCopyPrograms.partitions (I := IM) «D».name core d ds copies).choose g c) x)
 local notation "Share" => nativeFundedPartition (N := criticalDim n) «D» reference pieces
 
 /-- Bound every actual individual copy and payer. Its funding coefficient
