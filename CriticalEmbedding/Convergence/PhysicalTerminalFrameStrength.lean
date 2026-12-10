@@ -1035,8 +1035,9 @@ theorem exists_four_part_terminal_sourceRowGeometry_of_model_floor_and_room_jets
       have table := terminal_model_jet_of_full_normal history openV _ same reader full residual
       have reserve : w.eOld+w.t+w.μ ≤ δ := budget.trans (min_le_left ..)
       have fee : K₀/C ^ 2+KC*(w.eOld+w.t+w.μ) ≤ K₀/C ^ 2+KC*δ :=
-        add_le_add_left (mul_le_mul_of_nonneg_left reserve hKC.le) _
-      simpa only [modelPrice,if_pos use] using table.le (add_le_add_left fee ((2:ℝ)^J*V*roomPrice))
+        add_le_add le_rfl (mul_le_mul_of_nonneg_left reserve hKC.le)
+      simpa only [modelPrice,if_pos use] using
+        table.le (add_le_add (le_refl ((2:ℝ)^J*V*roomPrice)) fee)
     · rw [if_neg use] at roomJets
       simpa only [modelPrice,if_neg use] using modelOfHistory initial w f history packetPhase roomPrice roomJets
   exact geometry K U initial w f history small sameC (budget.trans (min_le_left ..)) material
