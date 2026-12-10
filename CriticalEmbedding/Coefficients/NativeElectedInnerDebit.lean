@@ -114,12 +114,12 @@ theorem reference_inner_debit_prices (metric : Reference.Draft.Metric n M)
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (rangeSite : ∀ j,range (ds j)⊆Icc 0 1)
     (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
     (win : NativeExactHeldWindow «D» raw z m ρ sf θ d ds b g lo₄ hi₄ δ C code) :
-    ∃ limit>0,∀ e∈Ioc 0 limit,∀ (χ : RetainedSite n («D».beforePulse+1) → M → ℝ),
+    ∃ limit > (0 : ℝ), ∀ e ∈ Ioc (0 : ℝ) limit,∀ (χ : RetainedSite n («D».beforePulse+1) → M → ℝ),
       (∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) → (∀ i,range (χ i)⊆Icc 0 1) →
       ∀ (R : OldLine n → M → ℝ) (o : Fin «D».beforePulse → ℝ) (p t s : ℝ),0<s →
       (∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (R i)) →
       let H := electedInnerDebit «D» raw z m ρ sf θ d ds e δ C code χ weight weak fields R o p t s
-      H.Smooth (n := n) ∧ ∃ L>0,∀ A : ℝ,Phase1.IsSmoothSymmetricTensor (H.family (n := n) A) ∧
+      H.Smooth (n := n) ∧ ∃ L > (0 : ℝ), ∀ A : ℝ,Phase1.IsSmoothSymmetricTensor (H.family (n := n) A) ∧
         ∀ x v,|H.family A x v v|≤L*A^2*metric.inner x v v := by
   obtain ⟨_,_,limit,hL,works⟩ := reference_pulse_debit_prices
     (b := b) (g := g) («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf)
@@ -174,13 +174,13 @@ theorem elect_inner_priced_pulse (metric : Reference.Draft.Metric n M)
       (∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ j) ∧ range (χ j)⊆Icc 0 1) ∧
       (∀ j,tsupport (d j)⊆interior {x | χ j x=1} ∧ tsupport (χ j)⊆interior {x | ds j x=1}) ∧
       (∀ J : Finset (RetainedSite n («D».beforePulse+1)),(⋂ i∈J,tsupport (χ i))=∅ ↔ (⋂ i∈J,tsupport (d i))=∅) ∧
-      ∀ upper>0,∃ e∈Ioo 0 upper,
+      ∀ upper > (0 : ℝ), ∃ e ∈ Ioo (0 : ℝ) upper,
         ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds e δ C code b g weight rad ∧
         PhysicalFourDirectionAt b «D» raw z m ρ sf θ d ds e δ C code seed imm ∧
         ∀ (R : OldLine n → M → ℝ) (o : Fin «D».beforePulse → ℝ) (p t s : ℝ),0<s →
           (∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (R i)) →
           let H := electedInnerDebit «D» raw z m ρ sf θ d ds e δ C code χ weight weak fields R o p t s
-          H.Smooth (n := n) ∧ ∃ L>0,∀ A : ℝ,Phase1.IsSmoothSymmetricTensor (H.family (n := n) A) ∧
+          H.Smooth (n := n) ∧ ∃ L > (0 : ℝ), ∀ A : ℝ,Phase1.IsSmoothSymmetricTensor (H.family (n := n) A) ∧
             ∀ x v,|H.family A x v v|≤L*A^2*metric.inner x v v := by
   obtain ⟨menu,_,menuReg,pick⟩ := existsPreselectedIncidenceSiteCutoffs
     («D» := RetainedSite n («D».beforePulse+1)) (M := M) IM

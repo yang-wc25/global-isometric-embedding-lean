@@ -1,10 +1,16 @@
 import CriticalEmbedding.Coefficients.NativeElectedTerminalDisplacement
 import CriticalEmbedding.Coefficients.NativeTerminalReferenceRows
+import CriticalEmbedding.Coefficients.NativeElectedInnerDebit
+import CriticalEmbedding.Convergence.PhysicalTerminalReferenceJets
+import CriticalEmbedding.Installation.FiniteInstallationFamily
 
 /-! Native position jets of the whole funded terminal update, priced
 before choosing the terminal-to-pulse ratio or the horizontal graph. -/
 
 noncomputable section
+set_option maxHeartbeats 1600000
+set_option synthInstance.maxHeartbeats 100000
+set_option backward.isDefEq.respectTransparency false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -39,7 +45,7 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
-local notation "Angles" => Torus (n/20)
+local notation "Angles" => (Fin (n/20) → Real.Angle)
 local notation "Arr" => FourColumnFamily n Amb
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
@@ -68,6 +74,7 @@ variable (σ : RetainedSite n («D».beforePulse+1) → M → ℝ)
   (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → ReferenceAmbient n)
   (fields : ReferencePulseFields (f := f) weight weak)
 
+open CriticalEmbedding.NewBatch09
 open Convergence Convergence.Smoothing Installation.NativeAccelerationJets Installation.DonorGramJets
 open Installation.TerminalMetricBudget.InstalledPacket
 
@@ -120,25 +127,42 @@ local notation "JetPrice" a:arg J:arg U:arg init:arg hist:arg bill:arg =>
     (weight:=weight) (weak:=weak) (fields:=fields) (B:=B) (spray:=spray) (q:=q)
     (atlas:=atlas) a J U init hist bill
 
+private theorem position_chart_reading_smooth (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (a : «ι»)
+    (k : Register n → ℤ) (U : Set Model) (chart : U⊆(atlas.chart a).target) :
+    ContDiffOn ℝ ∞ (fun y => (atTable a zeroTime).physicalReading 1 y k) U := by
+  have slow : ContMDiff IM 𝓘(ℝ,Register n → ℝ) ∞ (anchor).slow :=
+    masterSlowMap_smooth (fundedTorusAxis n) raw hf
+  have coord (j : Register n) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x => (anchor).slow x j) :=
+    (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Register n => ℝ) j).contDiff.comp_contMDiff slow
+  have rd : ContMDiff IM 𝓘(ℝ,ℝ) ∞ ((anchor).read k) :=
+    ContMDiff.sum (fun j _ => contMDiff_const.mul (coord j))
+  have readOn : ContDiffOn ℝ ∞ ((anchor).read k ∘ invAt a) U :=
+    ((rd.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas (atlas.smoothChart a))).contDiffOn).mono chart
+  change ContDiffOn ℝ ∞ (fun y => (anchor).read k ((atlas.chart a).symm y)/1) U
+  simpa only [div_one] using readOn
+
 theorem elected_chart_position_jets (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (J : ℕ)
     (a : «ι») (U : Set Model) (hU : IsOpen U) (inside : tsupport (atlas.cutoff a)⊆U)
     (target : U⊆(atlas.chart a).target) (initial : EventAt a → ℝ) (nn : ∀ j,0≤initial j)
     (hist : HistoryPrices) : ∃ price>(0:ℝ), JetPrice a J U initial hist price := by
   have phase (j) : ContDiffOn ℝ ∞ (materialPhase (atTable a zeroTime) (base a) j) U :=
-    chart_reading_smooth («D» := «D») (seed := seed) (spray := spray) (q := q) (atlas := atlas) hf a (baseRow (atTable a zeroTime) (base a) j) U target
+    position_chart_reading_smooth («D» := «D») (seed := seed) (spray := spray) (q := q) (atlas := atlas) hf a (baseRow (atTable a zeroTime) (base a) j) U target
   have event (j) : ContDiffOn ℝ ∞ (materialEventPhase (atTable a zeroTime) (base a) j) U := by
     unfold materialEventPhase
-    exact chart_reading_smooth («D» := «D») (seed := seed) (spray := spray) (q := q) (atlas := atlas) hf a _ U target
-  obtain ⟨price,hp,buy⟩ := exists_terminal_divided_position_price (Reg:=Register n)
+    exact position_chart_reading_smooth («D» := «D») (seed := seed) (spray := spray) (q := q) (atlas := atlas) hf a _ U target
+  obtain ⟨price,hp,buy⟩ := exists_terminal_divided_position_price (n := n) (d := criticalDim n) (Reg:=Register n)
     (Donor:=Fin «D».beforePulse) (Copy:=Fin 2) J
     (materialPhase (atTable a zeroTime) (base a)) (materialEventPhase (atTable a zeroTime) (base a))
     initial (tsupport (atlas.cutoff a)) U (atlas.compactCutoff a) hU inside phase event nn hist
   refine ⟨price,hp,?_⟩
   intro o up rt held t L w T H main valid covered
-  have h := elected_packet_fixed_phases («D»:=«D») (seed:=seed) (spray:=spray) (q:=q)
-    (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) (atlas:=atlas) a t o up rt held L
-  exact buy w (by rw [main]; exact h.1) (by rw [main]; exact h.2)
-    (TerminalPositionInputs.of_valid valid) covered
+  refine buy w ?_ ?_ (TerminalPositionInputs.of_valid valid) covered
+  · rw [main]
+    funext j y
+    cases j <;> rfl
+  · rw [main]
+    funext j y
+    cases j <;> rfl
 
 /-- The single bound depends on the elected material phases and the
 already paid history of each chart. It applies for all later choices
