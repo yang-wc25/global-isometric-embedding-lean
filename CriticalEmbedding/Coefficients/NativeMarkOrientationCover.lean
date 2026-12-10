@@ -11,6 +11,8 @@ parameters. -/
 
 noncomputable section
 set_option autoImplicit false
+set_option maxHeartbeats 1600000
+set_option synthInstance.maxHeartbeats 120000
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows
 
@@ -64,8 +66,13 @@ local notation "base" => fun (y : M) (i : Fin (D.beforePulse+1)) =>
   restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw i y
 local notation "Hold" => originalIntegerHeld (I := Iₘ) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
-local notation "K" => (fun v : AngularPolynomial.Torus (n/20) =>
-  LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,v,pulse))))
+private abbrev heldAtMark (v : AngularPolynomial.Torus (n/20)) : Submodule ℝ (Old x) :=
+  let L : Old x →L[ℝ] (Fin (D.beforePulse+1) → ℝ) := Hold (x,v,pulse)
+  L.toLinearMap.ker
+
+local notation "K" => heldAtMark (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (x := x) (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ) (θ := θ) (d := d) (ds := ds)
+  (lo := lo) (hi := hi) (ε := ε) (δ := δ) (C := C) (code := code) (pulse := pulse)
 
 local notation "Marks" => Equatorial.ProjectiveMark (E := Nrm x) z.oldRows
 
@@ -77,7 +84,7 @@ theorem NativeOptionalFramesOn.held_mark_frame (hiRef : Injective (mfderiv Iₘ 
       (code := code) D raw z sf ds b m ρ θ d g lo hi δ C ε η)
     (hraw : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hsol : ContMDiff Iₘ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (solvedScalarFamily layout ds base ε))
-    (p : Marks) : Nonempty (Equatorial.HeldFrameAt z.oldRows K p (2*n-1)) := by
+    (p : Marks) : Nonempty (Equatorial.HeldFrameAt (E := Nrm x) (V := Old x) z.oldRows K p (2*n-1)) := by
   let hx := mem_extChartAt_source (I := Iₘ) x
   let e := originalStressFrame b x x hx
   let H : HeldChartMark (CriticalEmbedding.E n) (n/20) →
@@ -96,7 +103,9 @@ theorem NativeOptionalFramesOn.held_mark_frame (hiRef : Injective (mfderiv Iₘ 
   obtain ⟨U,op,atP,_,fr,smo,ker,_⟩ := frames x x hx (angle p) pulse
   let valid (k : Marks) := k∈chart.target ∧ host k∈U
   have hp : valid p := ⟨hip,atP⟩
-  have near : ∀ᶠ k in 𝓝 p,valid k := (chart.open_target.mem_nhds hip).and (smooth.preimage_mem_nhds (op.mem_nhds atP))
+  have near : ∀ᶠ k in 𝓝 p,valid k := by
+    filter_upwards [chart.open_target.mem_nhds hip, smooth.preimage_mem_nhds (op.mem_nhds atP)] with k hk hu
+    exact ⟨hk,hu⟩
   have eqn (k : Marks) (hk : valid k) (Q : StressCoordinateModel n) : Q∈(H (host k)).toLinearMap.ker ↔ e Q∈K k.val.1 := by
     rw [← angle_eq k hk.1]
     let «ω» : AngularPolynomial.Torus (n/20) := fun t => (angle k t : Real.Angle)
@@ -122,7 +131,8 @@ theorem NativeOptionalFramesOn.held_mark_frame (hiRef : Injective (mfderiv Iₘ 
   refine ⟨⟨vectors,frame p hp,fun _ => dif_pos hp,?_⟩⟩
   intro j
   have col : ContinuousAt (fun k : Marks => fr j (host k)) p :=
-    ((smo j).continuousOn.continuousAt (op.mem_nhds atP)).comp smooth
+    ContinuousAt.comp (f := host) (g := fr j) (x := p)
+      ((smo j).continuousOn.continuousAt (op.mem_nhds atP)) smooth
   have co : ContinuousAt (fun k : Marks => e (fr j (host k))) p :=
     ContinuousAt.comp (f := fun k : Marks => fr j (host k)) (g := ⇑e) (x := p)
       e.continuous.continuousAt col
@@ -141,15 +151,18 @@ def NativeOptionalFramesOn.mark_orientation_atlas (hn : 100≤n)
       (code := code) D raw z sf ds b m ρ θ d g lo hi δ C ε η)
     (hraw : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hsol : ContMDiff Iₘ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (solvedScalarFamily layout ds base ε)) :
-    IntegralOrientationCover.Atlas (ι := Marks)
-      (fun p => Equatorial.markOrientation z.oldRows K (Fin (n/20+(n-1-1))) (Fin (n+1-n/20)) p) :=
+    @IntegralOrientationCover.Atlas Marks Marks _
+      (fun p : Marks => Equatorial.markOrientation (E := Nrm x) (V := Old x) z.oldRows K
+        (Fin (n/20+(n-1-1))) (Fin (n+1-n/20)) p)
+      (fun p => AddSubgroup.toAddCommGroup (Equatorial.markOrientation (E := Nrm x) (V := Old x)
+        z.oldRows K (Fin (n/20+(n-1-1))) (Fin (n+1-n/20)) p)) :=
   let dim := referenceHorizontalNormal_finrank (I := Iₘ) f (by simp [CriticalEmbedding.E]) x hiRef
   let bN := Module.finBasisOfFinrankEq ℝ (Nrm x) dim
-  let F (p : Marks) : Equatorial.HeldFrameAt z.oldRows K p (2*n-1) :=
+  let F (p : Marks) : Equatorial.HeldFrameAt (E := Nrm x) (V := Old x) z.oldRows K p (2*n-1) :=
     (NativeOptionalFramesOn.held_mark_frame (M := M) (n := n) (pos := pos) (Nmin := Nmin)
       (f := f) (lo := lo) (hi := hi) (code := code)
       x D raw z m ρ sf θ d ds b g ε δ C pulse hiRef η frames hraw hsol p).some
-  Equatorial.markOrientationAtlas z.oldRows K bN F (n+1-n/20) (by omega)
+  Equatorial.markOrientationAtlas (E := Nrm x) (V := Old x) z.oldRows K bN F (n+1-n/20) (by omega)
 
 #print axioms NativeOptionalFramesOn.held_mark_frame
 #print axioms NativeOptionalFramesOn.mark_orientation_atlas

@@ -13,6 +13,7 @@ before removing exceptional parameter values.
 
 noncomputable section
 set_option autoImplicit false
+set_option Elab.async false
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 
@@ -97,7 +98,7 @@ theorem equation_dimension (p : Mk) (T : HeldFrameAt A K p w) : Module.finrank �
   change Module.finrank ℝ (Line p →ₗ[ℝ] ((K p.val.1) →ₗ[ℝ] ℝ))=w
   rw [Module.finrank_linearMap,markLine_dimension,one_mul,Module.finrank_linearMap,Module.finrank_self,mul_one,dim]
 
-variable (frames : ∀ p : Mk,HeldFrameAt A K p w)
+variable (frames : ∀ p : ProjectiveMark (E := E) A, HeldFrameAt A K p w)
 
 def equationGenerators (J : Type*) [Fintype J] (card : Fintype.card J=w) :
     Family J Ambient (Fin h → Fin w → ℝ) (equationFiber (E := E) A K) where
@@ -111,8 +112,13 @@ def equationGenerators (J : Type*) [Fintype J] (card : Fintype.card J=w) :
 /-- The original `det D ⊗ (det TB)*` cover on all marks, including
 marks lying above the future exceptional set. -/
 def markOrientationAtlas (c : ℕ) (size : n/20+(h-1)+c=w) :
-    Atlas (ι := Mk) (fun p => markOrientation A K (Fin (n/20+(h-1))) (Fin c) p) :=
-  determinantAtlas (tangentGenerators A b)
+    @Atlas Mk Mk _ (fun p : Mk => markOrientation (E := E) A K (Fin (n/20+(h-1))) (Fin c) p)
+      (fun p => AddSubgroup.toAddCommGroup
+        (markOrientation (E := E) A K (Fin (n/20+(h-1))) (Fin c) p)) :=
+  determinantAtlas (X := Mk) (ι := Fin (n/20+(h-1))) (κ := Fin c)
+    (E := (Fin (n/20) → ℝ) × (Fin h → Fin h → ℝ)) (E' := Fin h → Fin w → ℝ)
+    (V := tangentFiber (E := E) A) (W := equationFiber (E := E) A K)
+    (tangentGenerators A b)
     (equationGenerators A K b frames (Fin (n/20+(h-1))⊕Fin c) (by simpa using size))
 
 #print axioms equationSection_surj
