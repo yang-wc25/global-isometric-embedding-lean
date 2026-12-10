@@ -105,6 +105,7 @@ private theorem charged_master_pair_signed_gram (T : TerminalFourierData Reg Res
   by_cases same : receive i.1=receive j.1 <;>
     simp only [ci,si,cj,sj,inner_zero_left,inner_zero_right,real_inner_smul_left,real_inner_smul_right,U,
       fundedTerminalNamedAxis_inner,same,if_true,if_false,mul_one,mul_zero]
+  rw [mul_comm (chargedMasterScalar data j k x) (chargedMasterScalar data i h x)]
 
 private theorem charged_weight_zero {Lab : Type*} [Fintype Lab] {d : ℕ} (p : MainPacket Reg Lab n d N) (i j : MainPacket.Atom Lab)
     (ch : Fin 4) (x : Eu n)
