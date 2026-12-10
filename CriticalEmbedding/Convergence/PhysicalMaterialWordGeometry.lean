@@ -174,8 +174,8 @@ theorem MixedPhysicalSite.exists_materialWord_unitGeometry (L : Site) (j : S ≃
     filter_upwards [nb,(cont.continuousAt nb).tendsto.eventually_const_lt
       ((half_lt_self hd).trans_le (measured x hx))] with y hy hm
     exact ⟨hy,hm.le⟩
-  have included (x : X) (hx : x ∈ O) : x ∈ O₁ ∧ Δ/2 ≤ init.kernelDet j β u w x := by
-    change x ∈ interior _ at hx; exact interior_subset hx
+  have included (x : X) (hx : x ∈ O) : x ∈ O₁ ∧ Δ/2 ≤ init.kernelDet j β u w x :=
+    @interior_subset _ _ {y | y ∈ O₁ ∧ Δ/2 ≤ init.kernelDet j β u w y} _ hx
   have sub : O ⊆ U := fun x hx ↦ (included x hx).1.1.1
   obtain ⟨δ,hδ,pad⟩ := compact.exists_thickening_subset_open isOpen_interior (body.trans keep)
   refine ⟨O,δ,isOpen_interior,keep,sub,hδ,pad,?_⟩
@@ -286,7 +286,11 @@ theorem materialWord_extended_affine_germs (L : Site) («D» : κ → LocalMater
   have id := ((affine l hl).eventuallyEq_of_mem
     ((«D» l).openDomain.mem_nhds ((«D» l).bodyIn hit.2))).comp_tendsto path.tendsto
   apply value.symm.trans
-  simpa only [materialAffinePhase,chart l hl,comp_apply] using id
+  have hch := chart l hl
+  change (fun y ↦ («D» l).phase ((«D» l).chart ((L.chart i).symm y))) =ᶠ[𝓝 x]
+    (fun y ↦ ξ l (L.chart (src l) ((L.chart i).symm y)) + offset l)
+  rw [← hch]
+  exact id
 
 /-- Pulling the global extension into the actual chart provides smoothness
 on its whole target. The sampled transition prices can therefore be used
@@ -323,7 +327,7 @@ theorem exists_prepaid_material_inverseRates {A : Type*} [Fintype A] (menu : A �
   classical
   let total := fun (v : MixedInverseRates → ℝ≥0) ↦ ∑ i, v (menu i)
   have pays (v : MixedInverseRates → ℝ≥0) (i : A) : v (menu i) ≤ total v :=
-    Finset.single_le_sum (fun k _ ↦ bot_le) (Finset.mem_univ i)
+    Finset.single_le_sum (f := fun k ↦ v (menu k)) (fun k _ ↦ bot_le) (Finset.mem_univ i)
   let den := 1+∑ i, ((menu i).immersion:ℝ)⁻¹
   have hd : 0 < den := add_pos_of_pos_of_nonneg zero_lt_one
     (Finset.sum_nonneg fun i _ ↦ (inv_pos.mpr (menu i).immersion.property).le)
