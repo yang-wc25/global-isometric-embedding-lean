@@ -134,23 +134,30 @@ theorem totalRead_on_original (v : State) (k : Marks) (Q : (Hold k).ker) :
   rw [totalRead,ContinuousLinearMap.add_apply,map_add,ambientRead_weak D raw z m ρ sf θ d ds ε δ C code f,
     polynomial_read D a,indexedOperator_apply] <;> rfl
 
+private theorem continuous_read_with_polynomial
+    {A B W : Type*} [TopologicalSpace A] [TopologicalSpace B]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] {p : ℕ}
+    (c : J → Frequency p →₀ ℂ) (R : A → B → W) (angle : B → Torus p)
+    (hR : Continuous (fun x : A × B => R x.1 x.2)) (ha : Continuous angle) :
+    Continuous (fun x : (A × (J → W)) × B =>
+      R x.1.1 x.2 + ∑ j, realPolynomial (c j) (angle x.2) • x.1.2 j) := by
+  have hr : Continuous (fun x : (A × (J → W)) × B => R x.1.1 x.2) :=
+    hR.comp (f := fun x : (A × (J → W)) × B => (x.1.1,x.2))
+      ((continuous_fst.comp continuous_fst).prodMk continuous_snd)
+  refine hr.add ?_
+  apply continuous_finset_sum
+  intro j _
+  have coeff : Continuous (fun x : (A × (J → W)) × B => x.1.2 j) :=
+    ((continuous_apply j).comp continuous_snd).comp continuous_fst
+  exact ((realPolynomial (c j)).continuous.comp (ha.comp continuous_snd)).smul coeff
+
 include b in
 theorem totalRead_continuous (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) : Continuous (fun x : State × Marks => totalRead D raw z sf ds a x.1 x.2) := by
-  let arg (x : State × Marks) : Arr × Marks := (x.1.1,x.2)
-  have cArg : Continuous arg := (continuous_fst.comp continuous_fst).prodMk continuous_snd
-  have cRead : Continuous (fun x : State × Marks => Read x.1.1 x.2) :=
-    (ambientRead_continuous b D raw z sf ds (lo := lo) (hi := hi) hf hflag hsite).comp cArg
-  have cPol : Continuous (fun x : State × Marks => angularPolynomialValue a x.1.2 x.2.2.1) := by
-    unfold angularPolynomialValue
-    apply continuous_finsetSum
-    intro j _
-    have angle : Continuous (fun x : State × Marks => x.2.2.1) :=
-      continuous_fst.comp (continuous_snd.comp continuous_snd)
-    have coeff : Continuous (fun x : State × Marks => x.1.2 j) :=
-      ((continuous_apply j).comp continuous_snd).comp continuous_fst
-    exact ((realPolynomial (a j)).continuous.comp angle).smul coeff
-  exact cRead.add cPol
+  have readCont := ambientRead_continuous b D raw z sf ds (lo := lo) (hi := hi) hf hflag hsite
+  have angleCont : Continuous (fun k : Marks => k.2.1) := continuous_fst.comp continuous_snd
+  exact continuous_read_with_polynomial a (ambientRead D raw z sf ds (lo := lo) (hi := hi))
+    (fun k : Marks => k.2.1) readCont angleCont
 
 include b g in
 theorem materialGood_open (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
