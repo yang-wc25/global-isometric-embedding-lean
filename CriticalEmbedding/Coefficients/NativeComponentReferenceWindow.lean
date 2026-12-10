@@ -217,22 +217,49 @@ local notation "JetPrice" i:arg J:arg init:arg history:arg bill:arg =>
     (weight:=weight) (weak:=weak) (fields:=fields) (B:=B) (spray:=spray) (q:=componentRawDecode (n := n) q)
     (atlas:=atlas) i J (U.patch i) (fun _ => init) history bill
 
+section WindowFacts
+
+variable {Reg Lab Donor Copy : Type*} [Fintype Lab] [Fintype Donor] [Fintype Copy] {d₀ N₀ : ℕ}
+
+private def componentWindowFacts (w : Window Reg Lab Donor Copy n d₀ N₀)
+    (K Ω : Set Model) (chartBack : Model → M) (previous installed : M → CriticalEmbedding.E N₀)
+    (center : Model) (scale₀ : FiniteInstallationFamily.Scale) (grade shapeOrder : ℕ)
+    (initialCharge : ℝ) (hist : HistoryPrices) (fees : FundedShapeCaps) (bill : ℝ) : Prop :=
+  w.Valid grade K Ω (fun _ => initialCharge) ∧ hist.Covers w ∧ fees.Holds w ∧
+  JetBudget (grade+1) nativeScale w.domain w.observations (w.μ⁻¹ • w.Z) bill ∧
+  w.old=nativePosition (previous ∘ chartBack) center scale₀ ∧
+  (∀ y∈w.domain,(installed-previous) (chartBack (w.point y))=(w.scale:ℝ) • w.Z y) ∧
+  EqOn (nativePosition (installed ∘ chartBack) center scale₀)
+    (fun y => (w.old+w.Z) y-(w.scale:ℝ)⁻¹ • (installed-previous) (chartBack center)) w.domain ∧
+  ∀ V : Set Model,IsOpen V → V⊆w.observations →
+    (workingShapeWindow w V V).Valid (shapeOrder+1) K Ω (fun _ => initialCharge) ∧
+    WeightedJetBound (shapeOrder+1) nativeScale V (fderiv ℝ w.old) w.oldPrice ∧
+    WeightedJetBound (shapeOrder+1) nativeScale V (fderiv ℝ (w.μ⁻¹ • w.Z)) bill
+
+private theorem componentWindowFirsts {w : Window Reg Lab Donor Copy n d₀ N₀}
+    {K Ω : Set Model} {grade shapeOrder : ℕ} {initialCharge bill : ℝ}
+    (order : shapeOrder+1≤grade)
+    (validWindow : w.Valid grade K Ω (fun _ => initialCharge))
+    (cost : JetBudget (grade+1) nativeScale w.domain w.observations (w.μ⁻¹ • w.Z) bill) :
+  ∀ V : Set Model,IsOpen V → V⊆w.observations →
+    (workingShapeWindow w V V).Valid (shapeOrder+1) K Ω (fun _ => initialCharge) ∧
+    WeightedJetBound (shapeOrder+1) nativeScale V (fderiv ℝ w.old) w.oldPrice ∧
+    WeightedJetBound (shapeOrder+1) nativeScale V (fderiv ℝ (w.μ⁻¹ • w.Z)) bill := by
+  intro V opened seen
+  have lower : JetBudget (shapeOrder+2) nativeScale w.domain w.observations (w.μ⁻¹ • w.Z) bill :=
+    ⟨cost.1.of_le (by exact_mod_cast (show shapeOrder+2≤grade+1 by omega)),cost.2.1,
+      fun a ha y hy => cost.2.2 a (by omega) y hy⟩
+  exact workingShapeWindow_firsts (original_window_lower_order validWindow order) lower opened seen
+
+end WindowFacts
+
 /-- The full material accounting at one elected start. The two
 position identities are on its entire true domain. Only its observed
 subdomains are charged for the derivative of the divided displacement. -/
 def FundedReferenceWindowAt (i : «ι») (center : Model) (start : Local) (shapeOrder : ℕ)
     (hist : HistoryPrices) (fees : FundedShapeCaps) (bill : ℝ) : Prop :=
-  let w := funded i center start
-  w.Valid J (tsupport (atlas.cutoff i)) (U.patch i) (fun _ => charge) ∧ hist.Covers w ∧ fees.Holds w ∧
-  JetBudget (J+1) nativeScale w.domain w.observations (w.μ⁻¹ • w.Z) bill ∧
-  w.old=nativePosition (pre ∘ (pull i)) center terminalWidth ∧
-  (∀ y∈w.domain,(Fout-pre) ((pull i) (w.point y))=(w.scale:ℝ) • w.Z y) ∧
-  EqOn (nativePosition (Fout ∘ (pull i)) center terminalWidth)
-    (fun y => (w.old+w.Z) y-(w.scale:ℝ)⁻¹ • (Fout-pre) ((pull i) center)) w.domain ∧
-  ∀ V : Set Model,IsOpen V → V⊆w.observations →
-    (workingShapeWindow w V V).Valid (shapeOrder+1) (tsupport (atlas.cutoff i)) (U.patch i) (fun _ => charge) ∧
-    WeightedJetBound (shapeOrder+1) nativeScale V (fderiv ℝ w.old) w.oldPrice ∧
-    WeightedJetBound (shapeOrder+1) nativeScale V (fderiv ℝ (w.μ⁻¹ • w.Z)) bill
+  componentWindowFacts (funded i center start) (tsupport (atlas.cutoff i)) (U.patch i)
+    (pull i) pre Fout center terminalWidth J shapeOrder charge hist fees bill
 
 include hh in
 theorem funded_reference_window_at (i : «ι») (center : Model) (start : Local) (shapeOrder : ℕ)
@@ -261,12 +288,8 @@ theorem funded_reference_window_at (i : «ι») (center : Model) (start : Local)
     (fun j => paidStrength j ∘ (pull i)) (pre ∘ (pull i))
     (startAt i (prepared i center start) (fun _ => fund) (fun _ => pulseWidth))
   have cost := price ratios rp rt strength time lastLift w rowsAt.1 validWindow covered
-  refine ⟨validWindow,covered,components,cost,read.2.2.1,read.2.2.2.1,read.2.2.2.2.1,?_⟩
-  intro V opened seen
-  have lower : JetBudget (shapeOrder+2) nativeScale w.domain w.observations (w.μ⁻¹ • w.Z) bill :=
-    ⟨cost.1.of_le (by exact_mod_cast (show shapeOrder+2≤J+1 by omega)),cost.2.1,
-      fun a ha y hy => cost.2.2 a (by omega) y hy⟩
-  exact workingShapeWindow_firsts (original_window_lower_order validWindow order) lower opened seen
+  exact ⟨validWindow,covered,components,cost,read.2.2.1,read.2.2.2.1,read.2.2.2.2.1,
+    componentWindowFirsts order validWindow cost⟩
 
 /-- Arbitrarily small additional ratio ceilings can be chosen after all
 chartwise component prices have been fixed and before the first pulse
