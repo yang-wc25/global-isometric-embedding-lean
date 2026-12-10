@@ -1,3 +1,4 @@
+import CriticalEmbedding.SignedPencils.P04.RegisteredPacketModePlacement
 import CriticalEmbedding.SignedPencils.P04.RegisteredRecipeFrame
 
 /-! # The C51 realized reader and installed packet on one normal history
