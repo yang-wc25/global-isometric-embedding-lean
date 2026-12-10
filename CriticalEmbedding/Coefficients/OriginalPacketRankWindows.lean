@@ -403,7 +403,7 @@ variable (σ : RetainedSite n («D».beforePulse+1) → M → ℝ)
   (hw : ∀ i x, weight i x ≠ 0 → weak i x ∈ normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x) (hw₁ : ∀ i x, |weight i x| ≤ 1)
   (hunit : ∀ i x, weight i x ≠ 0 → inner ℝ (weak i x) (weak i x) = 1)
 
-local notation "data₁" => innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
+local notation "data₁" => strengthRecipe (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) (fun i => donorFraction σ (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (Fin.castSucc i)) strength
 local notation "graph₀" => Reference.referenceGraph u height h₀
 local notation "graphCols" => actualGraphColumns data₁ f u height h₀ hi door weak hw
 local notation "graphValid" => actualGraphColumns_valid data₁ f u height h₀ hu hh hi door weak hw hw₁ hunit
@@ -411,7 +411,7 @@ local notation "graphValid" => actualGraphColumns_valid data₁ f u height h₀ 
 variable (radii : Fin «D».beforePulse → FiniteInstallationFamily.Scale) (slopes : Fin «D».beforePulse → ℝ) (rp : FiniteInstallationFamily.Scale) (up : ℝ)
 local notation "states" => realize (n := n) data₁ graphCols graph₀ radii slopes rp up
 variable (gap : ∀ j ≤ «D».beforePulse,
-  let recipe := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
+  let recipe := strengthRecipe (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) (fun i => donorFraction σ (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (Fin.castSucc i)) strength
   let columns := actualGraphColumns recipe f u height h₀ hi door weak hw
   let history := realize (n := n) recipe columns (Reference.referenceGraph u height h₀) radii slopes rp up
   ProjectionDoor (n := n) (history j).F (history (j+1)).F)
@@ -421,17 +421,17 @@ local notation "prior" => states «D».beforePulse
 local notation "pulse₁" => incomingPulseMark data₁ graphCols graph₀ prior graphValid
   (realize_carries data₁ graphCols graph₀ radii slopes rp up graphValid gap «D».beforePulse) rp
 local notation "splitAt" => realizedTerminalSplit data₁ f u height h₀ hu hh hi door weak hw hw₁ hunit radii slopes rp up gap
-local notation "fraction" => fun i : Fin «D».beforePulse => donorFraction σ target₀ i.castSucc
+local notation "fraction" => fun i : Fin «D».beforePulse => donorFraction σ target₀ (Fin.castSucc i)
 
 variable {q : ℕ} (names : Fin q ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)))
   (S : ∀ x, CriticalEmbedding.E q →ₗᵢ[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n))
     (Reference.referenceGraph u height h₀) x)
   (basis : ∀ x, CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)
-  (same : let recipe := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
+  (same : let recipe := strengthRecipe (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) (fun i => donorFraction σ (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (Fin.castSucc i)) strength
     let columns := actualGraphColumns recipe f u height h₀ hi door weak hw
     recipeInitialColumns names (Reference.referenceGraph u height h₀) S columns.weak = columns)
   (horizontal : ∀ x (j : Fin ((2*n-1)-n)),
-    let recipe := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
+    let recipe := strengthRecipe (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) (fun i => donorFraction σ (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (Fin.castSucc i)) strength
     (S x ((EuclideanSpace.basisFun (Fin q) ℝ) (names.symm (.inr (.inr j))))).val =
       graphSplitReader (actualGraphSlope u height h₀ hi x) (horizontalPolarReader f u door x)
         (WithLp.toLp 2 ((0 : CriticalEmbedding.E («D».beforePulse+1)),
@@ -447,6 +447,7 @@ local notation "debit" => nativeSlowDebit «D» raw z m ρ sf θ d ds ε δ C co
   (Recipe.amplitude data₁) (Recipe.pulseAmplitude data₁) (fun x =>
     PulseCompanion.energy (2*Real.pi) (fun t => pulseK data₁ graphCols (start graph₀) (x,t)))
 
+set_option maxRecDepth 8192 in
 include same horizontal in
 /-- Full row rank of the actual TB07 frame and the carried material packet on an elected slow region. -/
 theorem actualPacket_rank_on_window (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
