@@ -87,7 +87,7 @@ theorem regularProjectionGerm (S : P×Z → Y) (a : P) (u : Z) (zero : S (a,u)=0
       exact Prod.ext rfl (by dsimp; abel)
   let e : P×Z ≃L[ℝ] P×Z := (LinearEquiv.ofBijective L.toLinearMap bij).toContinuousLinearEquiv
   have de : HasFDerivAt H (e : P×Z →L[ℝ] P×Z) (a,u) := dH
-  have sH : ContDiffAt ℝ ∞ H (a,u) := contDiff_fst.contDiffAt.prodMk (T.contDiffAt.comp _ sm)
+  have sH : ContDiffAt ℝ ∞ H (a,u) := contDiff_fst.contDiffAt.prodMk (T.contDiff.contDiffAt.comp _ sm)
   let chart : OpenPartialHomeomorph (P×Z) (P×Z) := sH.toOpenPartialHomeomorph H (f' := e) de (by simp)
   let line (p : P) : P×Z := (p,0)
   let inv (p : P) : P×Z := chart.symm (line p)
@@ -137,7 +137,7 @@ theorem regularProjectionGerm (S : P×Z → Y) (a : P) (u : Z) (zero : S (a,u)=0
   let G (p : P) : T.toLinearMap.ker := R (S (p,m p))
   have smoothGraph : ContDiffAt ℝ ∞ (fun p => (p,m p)) a := contDiff_id.contDiffAt.prodMk mSm
   have smAt : ContDiffAt ℝ ∞ S (a,m a) := point.symm ▸ sm
-  have sg : ContDiffAt ℝ ∞ G a := R.contDiffAt.comp _ (smAt.comp a smoothGraph)
+  have sg : ContDiffAt ℝ ∞ G a := R.contDiff.contDiffAt.comp _ (smAt.comp a smoothGraph)
   have controlled : ∀ᶠ p in 𝓝 a,S (p,m p)=0 ↔ G p=0 := by
     filter_upwards [identity] with p hp
     constructor
@@ -186,13 +186,13 @@ theorem regularProjectionGerm (S : P×Z → Y) (a : P) (u : Z) (zero : S (a,u)=0
     have near : ∀ᶠ p in 𝓝 a,ContDiffAt ℝ ∞ m p ∧ ContDiffAt ℝ ∞ G p ∧ Surjective (fderiv ℝ G p) := by
       filter_upwards [hits nearS,hits invert,good,graphs nearS,epis] with p hSi hi hp hSg hfull
       obtain ⟨eqv,heq⟩ := hi
-      have hH : ContDiffAt ℝ ∞ H (inv p) := contDiff_fst.contDiffAt.prodMk (T.contDiffAt.comp _ hSi)
+      have hH : ContDiffAt ℝ ∞ H (inv p) := contDiff_fst.contDiffAt.prodMk (T.contDiff.contDiffAt.comp _ hSi)
       have dHp : HasFDerivAt H (eqv : P×Z →L[ℝ] P×Z) (inv p) :=
         heq.symm ▸ (hH.differentiableAt (by simp)).hasFDerivAt
       have smoothInverse : ContDiffAt ℝ ∞ chart.symm (line p) := chart.contDiffAt_symm (f₀' := eqv) hp dHp hH
       have mp : ContDiffAt ℝ ∞ m p :=
         contDiff_snd.contDiffAt.comp p (smoothInverse.comp p (contDiff_id.prodMk contDiff_const).contDiffAt)
-      exact ⟨mp,R.contDiffAt.comp p (hSg.comp p (contDiff_id.contDiffAt.prodMk mp)),hfull⟩
+      exact ⟨mp,R.contDiff.contDiffAt.comp p (hSg.comp p (contDiff_id.contDiffAt.prodMk mp)),hfull⟩
     obtain ⟨O,inside,op,center⟩ := mem_nhds_iff.mp near
     exact ⟨O,op,center,fun p hp => (inside hp).1.contDiffWithinAt,
       fun p hp => (inside hp).2.1.contDiffWithinAt,fun p hp => (inside hp).2.2⟩
