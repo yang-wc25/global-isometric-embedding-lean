@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeSprayPhysicalRows
+import Mathlib.Geometry.Manifold.Instances.Icc
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 
 /-! Local sections through the chosen coordinates of a physical mark.
@@ -25,8 +25,10 @@ theorem LocalMarkSectionAt.comp {p : X → Y} {q : Y → Z} {a : X}
     (hq : LocalMarkSectionAt q (p a)) (hp : LocalMarkSectionAt p a) : LocalMarkSectionAt (q ∘ p) a := by
   obtain ⟨s,cs,hs,es⟩ := hp
   obtain ⟨t,ct,ht,et⟩ := hq
-  have cv : Tendsto t (𝓝 (q (p a))) (𝓝 (p a)) := ht ▸ ct
-  have cs' : ContinuousAt s (t (q (p a))) := ht.symm ▸ cs
+  have cv : Tendsto t (𝓝 (q (p a))) (𝓝 (p a)) := by
+    change Tendsto t (𝓝 (q (p a))) (𝓝 (t (q (p a)))) at ct
+    simpa only [ht] using ct
+  have cs' : ContinuousAt s (t (q (p a))) := by rw [ht]; exact cs
   refine ⟨s ∘ t,cs'.comp ct,by change s (t (q (p a)))=a; rw [ht,hs],?_⟩
   filter_upwards [cv.eventually es,et] with y hy hq
   change q (p (s (t y)))=y
@@ -35,7 +37,9 @@ theorem LocalMarkSectionAt.comp {p : X → Y} {q : Y → Z} {a : X}
 theorem LocalMarkSectionAt.image_mem_nhds {p : X → Y} {a : X} (h : LocalMarkSectionAt p a)
     {V : Set X} (hV : V∈𝓝 a) : p '' V∈𝓝 (p a) := by
   obtain ⟨s,cs,hs,eq⟩ := h
-  have cv : Tendsto s (𝓝 (p a)) (𝓝 a) := hs ▸ cs
+  have cv : Tendsto s (𝓝 (p a)) (𝓝 a) := by
+    change Tendsto s (𝓝 (p a)) (𝓝 (s (p a))) at cs
+    simpa only [hs] using cs
   filter_upwards [cv hV,eq] with y hy hsy
   exact ⟨s y,hy,hsy⟩
 
@@ -190,6 +194,14 @@ theorem inverse_charts_pulse_section {M T E H : Type*} [TopologicalSpace M] [Top
   filter_upwards [left (e.open_source.mem_nhds em),right (g.open_source.mem_nhds gt)] with v hv he
   exact Prod.ext (Prod.ext (e.left_inv hv) (chartPulseAt_lift _ _)) (g.left_inv he)
 
+/-- The affine pulse entering the material mark, written before the spray
+is constructed. This has the same underlying function as `sprayPulse`. -/
+abbrev affineMarkPulse (lo hi : ℝ) (ord : lo≤hi) (t : Pulse) : Icc lo hi :=
+  ⟨lo+(hi-lo)*(t:ℝ),by
+    have a := mul_nonneg (sub_nonneg.mpr ord) t.property.1
+    have b := mul_le_mul_of_nonneg_left t.property.2 (sub_nonneg.mpr ord)
+    constructor <;> linarith⟩
+
 section Physical
 
 variable {M A : Type*} [TopologicalSpace M] [TopologicalSpace A] {lo hi : ℝ}
@@ -197,14 +209,14 @@ variable {M A : Type*} [TopologicalSpace M] [TopologicalSpace A] {lo hi : ℝ}
 /-- Through any chosen normalized time of the constant interval take
 the constant section. For a positive interval the affine inverse takes
 both physical endpoints to their original normalized values. -/
-theorem sprayPulse_section (ord : lo≤hi) (t : Pulse) : LocalMarkSectionAt (sprayPulse lo hi ord) t := by
+theorem sprayPulse_section (ord : lo≤hi) (t : Pulse) : LocalMarkSectionAt (affineMarkPulse lo hi ord) t := by
   rcases lt_or_eq_of_le ord with wide | rfl
   · let l (p : Icc lo hi) : Pulse := ⟨(p.val-lo)/(hi-lo),by
       constructor
       · exact div_nonneg (sub_nonneg.mpr p.property.1) (sub_nonneg.mpr wide.le)
       · exact (div_le_one (sub_pos.mpr wide)).mpr (sub_le_sub_right p.property.2 _)⟩
     have cl : Continuous l := by unfold l; fun_prop
-    have recover (p : Icc lo hi) : sprayPulse lo hi ord (l p)=p := by
+    have recover (p : Icc lo hi) : affineMarkPulse lo hi ord (l p)=p := by
       apply Subtype.ext
       change lo+(hi-lo)*((p.val-lo)/(hi-lo))=p.val
       field_simp [(sub_pos.mpr wide).ne'] <;> ring
@@ -219,15 +231,15 @@ theorem sprayPulse_section (ord : lo≤hi) (t : Pulse) : LocalMarkSectionAt (spr
     simp only [sub_self,zero_mul,add_zero,eq]
 
 theorem original_pulse_mark_section (ord : lo≤hi) (v : (M×Pulse)×A) :
-    LocalMarkSectionAt (fun y : (M×Pulse)×A => (y.1.1,y.2,sprayPulse lo hi ord y.1.2)) v := by
+    LocalMarkSectionAt (fun y : (M×Pulse)×A => (y.1.1,y.2,affineMarkPulse lo hi ord y.1.2)) v := by
   obtain ⟨s,cont,base,undo⟩ := sprayPulse_section ord v.1.2
-  let k := (v.1.1,v.2,sprayPulse lo hi ord v.1.2)
+  let k := (v.1.1,v.2,affineMarkPulse lo hi ord v.1.2)
   let pick (y : M×A×Icc lo hi) := ((y.1,s y.2.2),y.2.1)
   have last : Continuous (fun y : M×A×Icc lo hi => y.2.2) := continuous_snd.comp continuous_snd
   have mid : Continuous (fun y : M×A×Icc lo hi => y.2.1) := continuous_fst.comp continuous_snd
   refine ⟨pick,(continuousAt_fst.prodMk (cont.comp last.continuousAt)).prodMk mid.continuousAt,
     Prod.ext (Prod.ext rfl base) rfl,?_⟩
-  have tl : Tendsto (fun y : M×A×Icc lo hi => y.2.2) (𝓝 k) (𝓝 (sprayPulse lo hi ord v.1.2)) := last.continuousAt
+  have tl : Tendsto (fun y : M×A×Icc lo hi => y.2.2) (𝓝 k) (𝓝 (affineMarkPulse lo hi ord v.1.2)) := last.continuousAt
   filter_upwards [tl.eventually undo] with y hy
   exact Prod.ext rfl (Prod.ext rfl hy)
 
