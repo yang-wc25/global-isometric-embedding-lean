@@ -356,11 +356,11 @@ def sampled_buffer_material
   · intro x hx
     have re := (B.real_spec.2.2 x (B.extension.domainIn hx)).eq_of_nhds
     change B.onManifold B.nativeReal (B.chart.symm x) = GaussianPrimary.realPosition ξ B.realShape B.imagShape center d x at re
-    simpa only [realShape,imagShape] using re
+    simpa only [Function.comp_apply,realShape,imagShape] using! re
   · intro x hx
     have im := (B.imag_spec.2.2 x (B.extension.domainIn hx)).eq_of_nhds
     change B.onManifold B.nativeImag (B.chart.symm x) = GaussianPrimary.imagPosition ξ B.realShape B.imagShape center d x at im
-    simpa only [realShape,imagShape] using im
+    simpa only [Function.comp_apply,realShape,imagShape] using! im
   · exact bought.1
   · exact bought.2.1
   · intro j
