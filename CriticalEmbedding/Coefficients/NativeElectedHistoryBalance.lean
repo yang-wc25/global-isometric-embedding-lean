@@ -133,13 +133,13 @@ variable (place : OriginalGraphAt g₀ g h₇ height s dist cb db lim f
     (fun _ _ => 1) ratios rp rt strength).family (n := n) A) A price η u)
 
 local notation "innerData" => innerPulseRecipe «D» raw z m ρ θ ds χ ε strength weight
-local notation "member₄" => (fun (i : Fin 4) (x : M) _ => fields.2.2.2.1 i x)
+local notation "member₄" => (fun (i : Fin 4) (x : M) _ => (And.left (And.right (And.right (And.right fields)))) i x)
 local notation "physicalHeight" => inventoryHeight «D» height
 local notation "initial" => referenceGraph u physicalHeight s
 local notation "columns" => actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄
 local notation "valid" => actualGraphColumns_valid innerData f u physicalHeight s place.smooth
   (inventoryHeight_smooth «D» hh) place.immersive place.door weak member₄
-  (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
+  (fun i x => And.right ((And.left (And.right fields)) i x)) (And.left (And.right (And.right (And.right (And.right fields)))))
 
 
 local notation "α" => (fun i : Fin «D».beforePulse => A*ratios i)
@@ -151,7 +151,7 @@ local notation "st" => realize (n := n) innerData columns initial width α pulse
 variable (doors : ∀ j≤«D».beforePulse,
   let recipe₀ := innerPulseRecipe «D» raw z m ρ θ ds χ ε strength weight
   let cols₀ := actualGraphColumns recipe₀ f u (inventoryHeight «D» height) s
-    place.immersive place.door weak (fun i x _ => fields.2.2.2.1 i x)
+    place.immersive place.door weak (fun i x _ => (And.left (And.right (And.right (And.right fields)))) i x)
   let hist₀ := realize (n := n) recipe₀ cols₀ (referenceGraph u (inventoryHeight «D» height) s)
     width (fun i => A*ratios i) pulseWidth (A*rp)
   ProjectionDoor (n := n) (hist₀ j).F (hist₀ (j+1)).F)
@@ -252,7 +252,7 @@ theorem original_elected_prefix_balance (hn : 100≤n)
 local notation "lastLift" => (fun x : M => LinearIsometry.comp
   (LinearIsometryEquiv.toLinearIsometry (inventoryGraphCoordinates «D» h₇))
   (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-    place.immersive place.door weak member₄ (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
+    place.immersive place.door weak member₄ (fun i x => And.right ((And.left (And.right fields)) i x)) (And.left (And.right (And.right (And.right (And.right fields)))))
     width α pulseWidth αp doors x))
 local notation "Group" => DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))
 variable (rawSmooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
