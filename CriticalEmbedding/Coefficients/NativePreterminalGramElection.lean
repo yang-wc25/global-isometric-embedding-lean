@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeFundedPostFrame
 import CriticalEmbedding.Coefficients.NativePrefixChartReadings
 import CriticalEmbedding.Endpoint.NativeInstallationEntry
 
@@ -18,14 +19,14 @@ open Installation Installation.NativeAccelerationJets Installation.PolarGap
 
 variable {n m k : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
-  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M] {ι : Type*} [Fintype ι]
+  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M] {«ι» : Type*} [Fintype «ι»]
 local notation "X" => CriticalEmbedding.E n
 local notation "Y" => CriticalEmbedding.E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,X)
-variable {atlas : BufferedScalarAtlas ι n M} (U : PrefixChartCollars atlas m)
-  (data : Recipe M m k) (bank : InitialColumns M (criticalDim n) m k) (F : M → Y)
-  (J : ℕ) (t : Fin (m+1) → ℝ) (τ target A : ℝ) (base : Scale)
-  (width : Fin m → Scale) (pulse terminal : Scale)
+variable {atlas : BufferedScalarAtlas «ι» n M} (U : PrefixChartCollars atlas m)
+  (data : Recipe M m k) (bank : InitialColumns M (criticalDim n) m k) (F : M → (CriticalEmbedding.E (criticalDim n)))
+  (J : ℕ) (t : Fin (m+1) → ℝ) (τ target A : ℝ) (base : FiniteInstallationFamily.Scale)
+  (width : Fin m → FiniteInstallationFamily.Scale) (pulse terminal : FiniteInstallationFamily.Scale)
 local notation "ratio" => (fun i : Fin m => prefixRatio t i.castSucc)
 local notation "pRatio" => prefixRatio t (Fin.last m)
 local notation "tRatio" => totalRatio τ t
@@ -87,11 +88,11 @@ def PrefixC1Displacement (fee : ℝ) : Prop :=
     ∀ i y,y∈U.patch i → ‖fderiv ℝ ((sequence₀ j).F ∘ ((atlas.chart i).symm : X → M)) y-
       fderiv ℝ (F ∘ ((atlas.chart i).symm : X → M)) y‖≤fee*A
 
-private theorem first_jet_price {r : Scale} {O : Set X} {F : X → ℝ} {R : ℝ} {j : ℕ}
+private theorem first_jet_price {r : FiniteInstallationFamily.Scale} {O : Set X} {F : X → ℝ} {R : ℝ} {j : ℕ}
     (hj : 1≤j) (h : WeightedJetBound j r O F R) : WeightedJetBound 1 r O F R :=
   ⟨h.1,fun k hk y hy => h.2 k (hk.trans hj) y hy⟩
 
-theorem PrefixChartCollars.patch_subset_domain (i : ι) {j : ℕ} (hj : j≤m) :
+theorem PrefixChartCollars.patch_subset_domain (i : «ι») {j : ℕ} (hj : j≤m) :
     U.patch i⊆U.domain i j := by
   have down (k : ℕ) (hjk : j≤k) (hkm : k≤m) : U.domain i k⊆U.domain i j := by
     induction k with
@@ -116,18 +117,18 @@ theorem elect_native_preterminal_early_height
     ∃ P> (0:ℝ),∃ C>0,∃ fee>0,∃ maxA>0,∀ target>0,∀ τ∈Ioc (0:ℝ) 1,
       ∃ t : Fin (m+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ err> (0:ℝ),
         ∀ A∈Ioc 0 (min 1 maxA),∀ (bank : InitialColumns M (criticalDim n) m k) (F : M → Y),
-        bank.Valid (n := n) data F → ∀ base : Scale,(base:ℝ)≤1 →
+        bank.Valid (n := n) data F → ∀ base : FiniteInstallationFamily.Scale,(base:ℝ)≤1 →
         PrefixInitialData U data bank F J A base upper lower R err →
-        ∃ (width : Fin m → Scale) (pulse terminal : Scale),
+        ∃ (width : Fin m → FiniteInstallationFamily.Scale) (pulse terminal : FiniteInstallationFamily.Scale),
           NativePrefixPayment U data bank F J t τ target A base width pulse terminal ∧
           FixedPrefixChartPrices U data bank F J t τ target A base width pulse upper lower P C err ∧
           PrefixC1Displacement U data bank F t A base width pulse fee := by
-  let ph (i : ι) := (data.inChart (atlas.chart i)).phase
-  let ps (i : ι) := (data.inChart (atlas.chart i)).pulsePhase
-  have inverse (i : ι) := contMDiffOn_symm_of_mem_maximalAtlas (atlas.smoothChart i)
-  have sm (i : ι) (j : Fin m) : ContDiffOn ℝ ∞ (ph i j) (U.domain i 0) :=
+  let ph (i : «ι») := (data.inChart (atlas.chart i)).phase
+  let ps (i : «ι») := (data.inChart (atlas.chart i)).pulsePhase
+  have inverse (i : «ι») := contMDiffOn_symm_of_mem_maximalAtlas (atlas.smoothChart i)
+  have sm (i : «ι») (j : Fin m) : ContDiffOn ℝ ∞ (ph i j) (U.domain i 0) :=
     ((phase j).comp_contMDiffOn (inverse i)).contDiffOn.mono (U.domain_target i 0)
-  have sp (i : ι) : ContDiffOn ℝ ∞ (ps i) (U.domain i m) :=
+  have sp (i : «ι») : ContDiffOn ℝ ∞ (ps i) (U.domain i m) :=
     (phasePulse.comp_contMDiffOn (inverse i)).contDiffOn.mono (U.domain_target i m)
   obtain ⟨P,hP,C,hC,amax,ha,all⟩ :=
     covered_history_early_prices (dv := criticalDim n) (k := k) J ph ps
@@ -158,7 +159,7 @@ theorem elect_native_preterminal_early_height
     (fun i _ => (ht i).1.le) (fun i _ => (ht i).2)
   have pb : (p:ℝ)≤base := hp.trans_le (by simpa only [mul_one] using mul_le_mul_of_nonneg_left bound base.property.le)
   let cap := C*(accumulated base r L error m+(p:ℝ)/(previousWidth base r m:ℝ)+L*(p:ℝ))
-  have allCharts (i : ι) : cap≤τ^2*target/((m:ℝ)+2) ∧ PrefixChartReadings data bank F
+  have allCharts (i : «ι») : cap≤τ^2*target/((m:ℝ)+2) ∧ PrefixChartReadings data bank F
       (atlas.chart i) (U.patch i) J r p (fun j => A*prefixRatio t j.castSucc)
       (A*prefixRatio t (Fin.last m)) L upper lower C cap := by
     obtain ⟨⟨before,after,stages,shape,_,first,regular,gap,inventory⟩,small,_⟩ := paid i
@@ -218,9 +219,9 @@ theorem elect_native_preterminal_early
     ∃ P> (0:ℝ),∃ C>0,∃ maxA>0,∀ target>0,∀ τ∈Ioc (0:ℝ) 1,
       ∃ t : Fin (m+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ err> (0:ℝ),
         ∀ A∈Ioc 0 (min 1 maxA),∀ (bank : InitialColumns M (criticalDim n) m k) (F : M → Y),
-        bank.Valid (n := n) data F → ∀ base : Scale,(base:ℝ)≤1 →
+        bank.Valid (n := n) data F → ∀ base : FiniteInstallationFamily.Scale,(base:ℝ)≤1 →
         PrefixInitialData U data bank F J A base upper lower R err →
-        ∃ (width : Fin m → Scale) (pulse terminal : Scale),
+        ∃ (width : Fin m → FiniteInstallationFamily.Scale) (pulse terminal : FiniteInstallationFamily.Scale),
           NativePrefixPayment U data bank F J t τ target A base width pulse terminal ∧
           FixedPrefixChartPrices U data bank F J t τ target A base width pulse upper lower P C err := by
   obtain ⟨P,hP,C,hC,fee,hfee,amax,ha,run⟩ :=
@@ -241,9 +242,9 @@ theorem elect_native_preterminal_ratios
     (upper lower R : ℝ) (hl : 0<lower) (hR : 0≤R) (goal : 0<target) (tau : τ∈Ioc 0 1) :
     ∃ t : Fin (m+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA> (0:ℝ),∃ err> (0:ℝ),
       ∀ A∈Ioc 0 (min 1 maxA),∀ (bank : InitialColumns M (criticalDim n) m k) (F : M → Y),
-        bank.Valid (n := n) data F → ∀ base : Scale,(base:ℝ)≤1 →
+        bank.Valid (n := n) data F → ∀ base : FiniteInstallationFamily.Scale,(base:ℝ)≤1 →
         PrefixInitialData U data bank F J A base upper lower R err →
-        ∃ (width : Fin m → Scale) (pulse terminal : Scale),
+        ∃ (width : Fin m → FiniteInstallationFamily.Scale) (pulse terminal : FiniteInstallationFamily.Scale),
           NativePrefixPayment U data bank F J t τ target A base width pulse terminal := by
   obtain ⟨_,_,_,_,maxA,ha,early⟩ := elect_native_preterminal_early U data J phase phasePulse upper lower R hl hR
   obtain ⟨t,ht,err,he,pay⟩ := early target goal τ tau
@@ -254,4 +255,119 @@ theorem elect_native_preterminal_ratios
 
 #print axioms elect_native_preterminal_early
 #print axioms elect_native_preterminal_ratios
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+/-! # The complete reader after the paid ordinary and pulse history
+
+The weighted weak entries in the ordinary inventory suffice even when
+their material weights vanish. They give the geometry used by the pulse
+estimate, with the same post-state that supplies its fitted shape error.
+-/
+
+noncomputable section
+open Set Filter Function Manifold Bundle GlobalEmbedding.Paper
+open scoped Topology ContDiff BigOperators Classical InnerProductSpace
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open Installation Installation.PolarGap Installation.FiniteInstallationFamily
+  Installation.DonorGramJets Installation.NativeAccelerationJets Installation.PulseStageMetricBudget
+  Installation.TerminalShapeBudget Installation.TerminalMetricBudget Endpoint Convergence Convergence.Smoothing
+
+variable {n p m k q J : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
+local notation "X" => CriticalEmbedding.E n
+local notation "Y" => CriticalEmbedding.E p
+local notation "IM" => 𝓘(ℝ,X)
+local notation "IY" => 𝓘(ℝ,Y)
+
+variable (data : Recipe M m k) (bank : InitialColumns M p m k) (F : M→(CriticalEmbedding.E p))
+  (e : OpenPartialHomeomorph M (CriticalEmbedding.E n))
+
+/-- The early cap bounds every axis of the original post-pulse state.
+The current first derivative and its gap come directly from the same
+paid PrefixChartReadings. -/
+theorem paid_complete_frame_readings (J : ℕ) (φ : Fin m→X→ℝ) (ψ : X→ℝ) (Ω : ℕ→Set X)
+    (K : Fin m→Set X) (oΩ : ∀ i,IsOpen (Ω i)) (hK : ∀ i,IsCompact (K i))
+    (inside : ∀ i,K i⊆Ω i.val) (nest : ∀ i,Ω (i.val+1)⊆K i)
+    (ph : ∀ i,ContDiffOn ℝ ∞ (φ i) (Ω 0)) (Kp : Set X) (compact : IsCompact Kp)
+    (ends : Kp⊆Ω m) (ps : ContDiffOn ℝ ∞ ψ (Ω m)) (B a R col : ℝ)
+    (ha : 0<a) (hR : 0≤R) (hcol : 0≤col) :
+    ∃ fee>0,∃ maxA>0,∀ (data : Recipe M m k) (bank : InitialColumns M p m k) (F : M→Y)
+      (e : OpenPartialHomeomorph M X),
+      let d := data.inChart e
+      let b := bank.inChart e
+      let init := F ∘ (e.symm : X→M)
+      let weak := fun j x => d.weight j x • b.weak j x
+      d.phase=φ → d.pulsePhase=ψ → bank.Valid (n:=n) data F →
+      ∀ (S : ∀ x,CriticalEmbedding.E q →ₗᵢ[ℝ] normalSpace (I:=IM) F x)
+        (base : FiniteInstallationFamily.Scale) (width : Fin m→FiniteInstallationFamily.Scale) (pulse : FiniteInstallationFamily.Scale) (A err stage cap : ℝ) (O : Set X),
+      let L := A/(base:ℝ)
+      let slope := fun i => L*(width i:ℝ)
+      let pr := previousWidth base width m
+      let axes := fun (i : Fin q) x => (S (e.symm x) ((EuclideanSpace.basisFun (Fin q) ℝ) i)).val
+      let post := pulseStep (n:=n) d b (ordinaryPrefix (n:=n) d b init width slope m) pulse (L*(pulse:ℝ))
+      (base:ℝ)≤1 → 0<A → A≤maxA → (∀ i,(width i:ℝ)≤previousWidth base width i.val) → (pulse:ℝ)≤pr →
+      IsOpen O → O⊆Kp → OrdinaryStart J d b weak init (Ω 0) base L B a R err →
+      (∀ i,ContDiffOn ℝ ∞ (axes i) (Ω 0) ∧ WeightedJetBound (ordinaryGrade J m 0) base (Ω 0) (axes i) (max R 2) ∧
+        ∀ x∈Ω 0,axes i x∈firstJetNormal (fderiv ℝ init x)) →
+      (∀ i,ContDiffOn ℝ ∞ (d.weight i) (Ω m) ∧ WeightedJetBound J pr O (d.weight i) R) →
+      ContDiffOn ℝ ∞ d.pulseAmplitude (Ω m) → WeightedJetBound J pr O d.pulseAmplitude R →
+      OrdinaryPrefixBound J m d b weak init Ω base width L B a err stage →
+      PrefixChartReadings data bank F e O J width pulse slope (L*(pulse:ℝ)) L B a col cap →
+      ∀ i,ContDiffOn ℝ ∞ (post.read (axes i)) O ∧ WeightedJetBound J pulse O (post.read (axes i)) fee := by
+  obtain ⟨fee,pos,maxA,apos,buy⟩ := paid_complete_frame_from_gap
+    (M:=M) (p:=p) (q:=q) (k:=k) J φ ψ Ω K oΩ hK inside nest ph Kp compact ends ps B a R col ha hR hcol
+  refine ⟨fee,pos,maxA,apos,?_⟩
+  intro data bank F e d b init weak hφ hψ valid S base width pulse A err stage cap O L slope pr axes post
+    unit positive small down pd openO sub start readAxes weights amp ampBudget prefix paid
+  exact buy data bank F e hφ hψ valid S base width pulse A err stage O
+    unit positive small down pd openO sub start readAxes weights amp ampBudget prefix
+    paid.post_smooth paid.first_bound paid.derivative_gap
+
+section CompleteWindow
+
+variable {Reg Lab Donor Copy Rest : Type*} [Fintype Lab] [Fintype Donor] [Fintype Copy] [Fintype Rest]
+variable {d : ℕ}
+
+/-- The current full reader and the raw held-tensor error are priced on
+one actual post-pulse history. The error is the fitted second fundamental
+tensor from the prefix reading, with the two frame arguments quantified
+before its derivative is taken. -/
+theorem paid_complete_held_history (w : Window Reg Lab Donor Copy n d p)
+    (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Rest)) (baseData : Recipe M m k) (χ : Fin m→M→ℝ)
+    (F : M→Y) (S : ∀ x,CriticalEmbedding.E q →ₗᵢ[ℝ] normalSpace (I:=IM) F x)
+    (weak : Fin k→M→Y) (width : Fin m→FiniteInstallationFamily.Scale) (pulse : FiniteInstallationFamily.Scale) (slope : ℝ)
+    (e : OpenPartialHomeomorph M X) (he : e∈IsManifold.maximalAtlas IM ∞ M)
+    (O : Set X) (opened : IsOpen O) (inside : O⊆e.target) (maps : MapsTo w.point w.domain O)
+    (wd : IsOpen w.domain) (obs : w.observations⊆w.domain) (small : (w.scale:ℝ)≤pulse)
+    (strong : 1≤w.C) (axisBill cutBill B a col cap : ℝ) (hcut : 0≤cutBill) :
+    let data := strengthRecipe baseData χ w.C
+    let cols := recipeInitialColumns names F S weak
+    let height := fun i => slope*(width i:ℝ)
+    let u := slope*(pulse:ℝ)
+    let st := realize (n:=n) data cols F width height pulse u
+    let bank := cols.inChart e
+    let cd := data.inChart e
+    let prior := ordinaryPrefix (n:=n) cd bank (F ∘ (e.symm : X→M)) width height m
+    let post := pulseStep (n:=n) cd bank prior pulse u
+    let axes := fun (i : Fin q) x => (S (e.symm x) ((EuclideanSpace.basisFun (Fin q) ℝ) i)).val
+    ∀ (valid : cols.Valid (n:=n) data F) (doors : ∀ j≤m,ProjectionDoor (n:=n) (st j).F (st (j+1)).F),
+      PrefixChartReadings data cols F e O J width pulse height u slope B a col cap →
+      (∀ i, ContDiffOn ℝ ∞ (post.read (axes i)) O ∧ WeightedJetBound J pulse O (post.read (axes i)) axisBill) →
+      (∀ i, JetBudget J pulse O (w.point '' w.observations) (χ i ∘ (e.symm : X→M)) cutBill) →
+      (∀ i,ContDiffOn ℝ ∞ (cd.phase i) O) → ContDiffOn ℝ ∞ cd.pulsePhase O →
+      let frame := realizedRecipeFrame names baseData χ w.C F S weak width height pulse u e.symm w.point valid doors
+      JetBudget J nativeScale w.domain w.observations (frame.reader w.C) ((q:ℝ)*((2:ℝ)^J*(1+cutBill)*axisBill)) ∧
+        JetBudget J pulse O (w.point '' w.observations)
+          (oldError ((st (m+1)).F ∘ (e.symm : X→M)) slope (heldPhysicalArray w frame)) cap := by
+  intro data cols height u st bank cd prior post axes valid doors paid rows cuts phase pulsePhase frame
+  exact paid_complete_held_from_charts (J:=J) w names baseData χ F S weak width pulse slope
+    e he O opened inside maps wd obs small strong axisBill cutBill cap hcut valid doors
+    paid.before paid.after paid.old_smooth paid.post_smooth paid.shape rows cuts phase pulsePhase
+
+end CompleteWindow
+
+#print axioms paid_complete_frame_readings
+#print axioms paid_complete_held_history
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
