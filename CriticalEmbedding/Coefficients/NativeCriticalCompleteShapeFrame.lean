@@ -133,8 +133,8 @@ end Physical
 
 section Original
 
-variable [T2Space M] [CompactSpace M] [BoundarylessManifold IM M] {pos : 0<n}
-  («D» : NativeInventory IM M n pos) (hn : 7≤n)
+variable [T2Space M] [CompactSpace M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M] {pos : 0<n}
+  («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) (hn : 7≤n)
 local notation "R" => (2*n-1)+(«D».beforePulse+1)
 local notation "H" => (n-2)*(n-1)/2
 local notation "N" => criticalDim n
