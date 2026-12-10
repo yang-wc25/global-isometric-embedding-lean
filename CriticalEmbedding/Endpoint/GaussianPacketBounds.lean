@@ -20,7 +20,11 @@ namespace CriticalEmbedding.Endpoint
 open CriticalEmbedding.Phase1 Convergence Convergence.Smoothing Correction.Phase1 Installation
 open GaussianPrimary
 
-variable {n : ℕ} {M P Θ ι : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2200000
+set_option synthInstance.maxHeartbeats 240000
+variable {n : ℕ} {M P Θ «ι» : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [NormedAddCommGroup P] [NormedSpace ℝ P]
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
@@ -30,6 +34,14 @@ local notation "Par" => (ℝ × P) × X
 local notation "Mark" => (ℝ × P) × (X × (ℝ × ℝ))
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+@[reducible] private local instance packetChartFormNorm (n : ℕ) : NormedAddCommGroup (ChartForm (E n)) :=
+  inferInstanceAs (NormedAddCommGroup (E n →L[ℝ] StrongDual ℝ (E n)))
+@[reducible] private local instance packetChartFormSpace (n : ℕ) : NormedSpace ℝ (ChartForm (E n)) :=
+  inferInstanceAs (NormedSpace ℝ (E n →L[ℝ] StrongDual ℝ (E n)))
+
+private local instance packetFinMetric (N : ℕ) : MetricSpace (Fin N) :=
+  (MetricSpace.induced (fun i : Fin N => (i.val : ℝ)) (Nat.cast_injective.comp Fin.val_injective) inferInstance).replaceTopology
+    (by ext s; simp [isOpen_discrete])
 
 /-- The fixed material family to be placed in the different solving
 charts. The compact shape set and upper width are specified before
@@ -40,7 +52,8 @@ structure GaussianPacketModel (n : ℕ) (P : Type*) [NormedAddCommGroup P] [Norm
   compactCutoff : HasCompactSupport cutoff
   frequency : P → E n →L[ℝ] ℝ
   smoothFrequency : ContDiff ℝ ∞ frequency
-  reAmplitude imAmplitude : (ℝ × P) × E n → E (criticalDim n)
+  reAmplitude : (ℝ × P) × E n → E (criticalDim n)
+  imAmplitude : (ℝ × P) × E n → E (criticalDim n)
   smoothReal : ContDiff ℝ ∞ reAmplitude
   smoothImag : ContDiff ℝ ∞ imAmplitude
   shapes : Set P
@@ -181,8 +194,8 @@ private theorem packet_of_wavelength_profile (e : OpenPartialHomeomorph M X) (x 
         (pow_le_pow_right₀ hA hj)
     exact mul_le_mul ratio ((jets (j+1) (by omega)).trans hU) (norm_nonneg _) (pow_nonneg hA₀ _)
 
-private theorem gaussianPacket_mono {e : OpenPartialHomeomorph M X} {z : X} {g : ℕ} {ell C D : ℝ}
-    {F : M → Y} (h : NativePacketBound e z g ell F C) (upper : C ≤ D) : NativePacketBound e z g ell F D :=
+private theorem gaussianPacket_mono {e : OpenPartialHomeomorph M X} {z : X} {g : ℕ} {ell C «D» : ℝ}
+    {F : M → Y} (h : NativePacketBound e z g ell F C) (upper : C ≤ «D») : NativePacketBound e z g ell F «D» :=
   ⟨h.1.trans upper,fun j hj ↦ (h.2 j hj).trans upper⟩
 
 namespace GaussianPacketModel
@@ -247,10 +260,10 @@ theorem exists_native_position_fee (m : ℕ) :
 /-- A single finite-atlas charge. The fixed outer windows are physical
 subsets of the manifold. The source center, native atlas scale, mark
 and its two wavelength-scale positions are all subsequently chosen. -/
-structure AtlasPrice [Fintype ι] (A : BufferedScalarAtlas ι n M) (window : ι → Set M) (m : ℕ) where
+structure AtlasPrice [Fintype «ι»] (A : BufferedScalarAtlas «ι» n M) (window : «ι» → Set M) (m : ℕ) where
   price : ℝ
   positive : 0 < price
-  observe : ∀ (c : ι → X) (s : Pos) (hs : (s:ℝ) ≤ 1) (i : ι)
+  observe : ∀ (c : «ι» → X) (s : Pos) (hs : (s:ℝ) ≤ 1) (i : «ι»)
     (z : X) (d : Pos) (p : P), (d:ℝ) ≤ G.cap → p ∈ G.shapes →
     ∀ (fit : (fun y ↦ z+(d:ℝ) • y) '' tsupport G.cutoff ⊆ (A.nativeCharts c s i).target)
       (K : Set X) (compact : IsCompact K) (inside : K ⊆ (A.nativeCharts c s i).target),
@@ -264,7 +277,7 @@ structure AtlasPrice [Fintype ι] (A : BufferedScalarAtlas ι n M) (window : ι 
 
 /-- Buy both the complete local Gaussian and the derivatives of every
 actual chart change simultaneously on the fixed physical buffers. -/
-def atlasPrice [Fintype ι] (A : BufferedScalarAtlas ι n M) (window : ι → Set M)
+def atlasPrice [Fintype «ι»] (A : BufferedScalarAtlas «ι» n M) (window : «ι» → Set M)
     (closed : ∀ a, IsClosed (window a)) (inside : ∀ a, window a ⊆ (A.chart a).source)
     (m : ℕ) : G.AtlasPrice A window m := by
   let C := (G.exists_native_position_fee (M:=M) m).choose
@@ -464,17 +477,17 @@ theorem observed_projection_bound (ob : OpenPartialHomeomorph M X) (hob : ob ∈
 end FixedGaussianSite
 
 section PhysicalAtlas
-variable [Fintype ι]
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
+variable [Fintype «ι»]
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M
 
 /-- The finite atlas constant for transporting the remaining projected
 strain. It is selected from the original physical windows and the
 grade, with no centers, native widths, or reached reference. -/
-def gaussianProjectionTransition (A : BufferedScalarAtlas ι n M) (W : ι → Set M)
+def gaussianProjectionTransition (A : BufferedScalarAtlas «ι» n M) (W : «ι» → Set M)
     (closed : ∀ i, IsClosed (W i)) (inside : ∀ i, W i ⊆ (A.chart i).source) (m : ℕ) : ℝ :=
   (A.exists_packet_transition_price W closed inside m).choose
 
-def gaussianProjectionFactor (A : BufferedScalarAtlas ι n M) (W : ι → Set M)
+def gaussianProjectionFactor (A : BufferedScalarAtlas «ι» n M) (W : «ι» → Set M)
     (closed : ∀ i, IsClosed (W i)) (inside : ∀ i, W i ⊆ (A.chart i).source) (m : ℕ) : ℝ :=
   1+∑ j ∈ Finset.range (m+1), packetTransportPrice (gaussianProjectionTransition A W closed inside m) j
 
@@ -482,7 +495,7 @@ private theorem packetTransport_nonneg {T : ℝ} (h : 0 ≤ T) (k : ℕ) : 0 ≤
   unfold packetTransportPrice
   positivity
 
-theorem gaussianProjectionFactor_spec (A : BufferedScalarAtlas ι n M) (W : ι → Set M)
+theorem gaussianProjectionFactor_spec (A : BufferedScalarAtlas «ι» n M) (W : «ι» → Set M)
     (closed : ∀ i, IsClosed (W i)) (inside : ∀ i, W i ⊆ (A.chart i).source) (m : ℕ) :
     let T := gaussianProjectionTransition A W closed inside m
     let C := gaussianProjectionFactor A W closed inside m
@@ -504,7 +517,7 @@ theorem gaussianProjectionFactor_spec (A : BufferedScalarAtlas ι n M) (W : ι �
 The carrier support is the affine image of the true cutoff. It must
 fit the physical window bought for its assigned source chart. -/
 structure GaussianAtlasMarks (G : GaussianPacketModel n P) (L : Site) (Θ : Type*) where
-  source : Θ → ι
+  source : Θ → «ι»
   center : Θ → X
   width : Θ → Pos
   shape : Θ → P
@@ -535,7 +548,7 @@ theorem nativeGridDepth_pays_gaussianProjection (r : ℕ) : gaussianProjectionOr
 /-- For the actual incoming state and smoother the radius in the
 primary remainder is the physical buffer b. Its exponent is read from
 that very state, before the subsequent center or angular mark. -/
-theorem gaussian_radius_buffer_margin {A : BufferedScalarAtlas ι n M} {c : ι → X} {s : Pos}
+theorem gaussian_radius_buffer_margin {A : BufferedScalarAtlas «ι» n M} {c : «ι» → X} {s : Pos}
     {hs : (s:ℝ) ≤ 1} {blocks : ℕ → TransferBlock}
     {metric : ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)}
     {Fstar : M → Y} {σ : ℝ} {r : ℕ} {p : PhysicalIterationState (n:=n) (M:=M)}
@@ -549,16 +562,16 @@ theorem gaussian_radius_buffer_margin {A : BufferedScalarAtlas ι n M} {c : ι �
   linarith only [std.feedback_margin scale,coarse]
 
 namespace GaussianAtlasMarks
-variable {G : GaussianPacketModel n P} {L : Site} (D : GaussianAtlasMarks G L Θ)
+variable {G : GaussianPacketModel n P} {L : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M} («D» : GaussianAtlasMarks G L Θ)
 def material (θ : Θ) : FixedGaussianSite n M :=
-  G.site (L.chart (D.source θ)) (nativeChart_mem_maximalAtlas (L.atlas.smoothChart _) (L.center _) L.scale)
-    (D.center θ) (D.width θ) (D.shape θ) (D.fits θ) (D.observation θ) (D.compact θ) (D.target θ)
+  G.site (L.chart («D».source θ)) (nativeChart_mem_maximalAtlas (L.atlas.smoothChart _) (L.center _) L.scale)
+    («D».center θ) («D».width θ) («D».shape θ) («D».fits θ) («D».observation θ) («D».compact θ) («D».target θ)
 
 /-- The two sampled bands always have wavelength at least the reached
 smoother's native width. This uses the actual fine-block exponent. -/
 theorem fine_width_le {r : ℕ} (β : ℝ) (beta : 0 ≤ β) (fine : L.exponent=blockExponent r+2*β)
     (θ : Θ) (x : ℝ) (band : x=blockExponent r ∨ x=blockExponent r+2*β)
-    (radius : (D.width θ:ℝ)=Real.sqrt (L.amplitude^x)) : L.δ ≤ (D.width θ:ℝ)^2 := by
+    (radius : («D».width θ:ℝ)=Real.sqrt (L.amplitude^x)) : L.δ ≤ («D».width θ:ℝ)^2 := by
   rw [radius,Real.sq_sqrt (Real.rpow_nonneg L.positive.le _)]
   apply Real.rpow_le_rpow_of_exponent_ge L.positive L.small
   rw [fine]
@@ -570,37 +583,37 @@ variable {F : Type*} [MeasurableSpace Θ] [NormedAddCommGroup F] [InnerProductSp
 /-- Once the tuple is fixed, no loss in any positive order is paid
 for the positions in a coarse or fine wavelength. -/
 theorem native_at_rule (m : ℕ) (A : G.AtlasPrice L.atlas L.window m)
-    (wide : ∀ i, L.δ ≤ (D.width (R.node i):ℝ)^2) :
+    (wide : ∀ i, L.δ ≤ («D».width (R.node i):ℝ)^2) :
     ∀ b x, x ∈ L.obs b → ∀ i,
-    NativePacketBound (L.chart b) x m L.δ ((D.material (R.node i)).realPosition) A.price ∧
-      NativePacketBound (L.chart b) x m L.δ ((D.material (R.node i)).imagPosition) A.price := by
+    NativePacketBound (L.chart b) x m L.δ ((«D».material (R.node i)).realPosition) A.price ∧
+      NativePacketBound (L.chart b) x m L.δ ((«D».material (R.node i)).imagPosition) A.price := by
   intro b x hx i
   let θ := R.node i
   have ellPos : 0 < L.δ := Real.rpow_pos_of_pos L.positive _
   have one : L.δ ≤ 1 := Real.rpow_le_one L.positive.le L.small L.exponent_nonneg
-  have ratio : L.δ/(D.width θ:ℝ)^2 ≤ 1 := (div_le_one (sq_pos_of_pos (D.width θ).property)).mpr (wide i)
-  have atMark := A.observe L.center L.scale L.smallScale (D.source θ) (D.center θ) (D.width θ) (D.shape θ)
-    (D.bounded θ) (D.belongs θ) (D.fits θ) (D.observation θ) (D.compact θ) (D.target θ)
-    (D.carried θ) b x hx L.δ ellPos.le one
+  have ratio : L.δ/(«D».width θ:ℝ)^2 ≤ 1 := (div_le_one (sq_pos_of_pos («D».width θ).property)).mpr (wide i)
+  have atMark := A.observe L.center L.scale L.smallScale («D».source θ) («D».center θ) («D».width θ) («D».shape θ)
+    («D».bounded θ) («D».belongs θ) («D».fits θ) («D».observation θ) («D».compact θ) («D».target θ)
+    («D».carried θ) b x hx L.δ ellPos.le one
   simpa only [max_eq_left ratio,one_pow,one_mul] using atMark
 
 /-- The only analytic input for the primary homogeneous error is the
 original, angle-resolved reference projection in the solving chart at
 the marked point. It is tested on the actual cutoff support. -/
 def ProjectedResidual (m : ℕ) (E : ℝ) : Prop :=
-  ∀ i : Fin N, ∀ x ∈ (D.material (R.node i)).footprint, ∀ q ≤ m, ∀ u v : X,
-    L.δ^q*‖iteratedFDeriv ℝ q ((D.material (R.node i)).sourceProjection L.reference L.σ u v) x‖ ≤
+  ∀ i : Fin N, ∀ x ∈ («D».material (R.node i)).footprint, ∀ q ≤ m, ∀ u v : X,
+    L.δ^q*‖iteratedFDeriv ℝ q ((«D».material (R.node i)).sourceProjection L.reference L.σ u v) x‖ ≤
       (E*L.amplitude^(13/8:ℝ))*‖u‖*‖v‖
 
-private theorem projected_at_rule (m : ℕ) (E : ℝ) (hE : 0 ≤ E) (solved : D.ProjectedResidual R m E) :
+private theorem projected_at_rule (m : ℕ) (E : ℝ) (hE : 0 ≤ E) (solved : «D».ProjectedResidual R m E) :
     let B := gaussianProjectionFactor L.atlas L.window L.closed L.inside m
     ∀ b x, x ∈ L.obs b → ∀ i k, k ≤ m → ∀ u v : X,
       Nonempty (QuarticComponentJet (fun y ↦ quarticPacketComponent (L.chart b) u v
-        (linearStrain (I:=IM) L.σ L.reference (D.material (R.node i)).realPosition) y)
+        (linearStrain (I:=IM) L.σ L.reference («D».material (R.node i)).realPosition) y)
         x k L.δ ((B*E*L.amplitude^(13/8:ℝ))*(‖u‖*‖v‖))) := by
   intro B b x hx i k hk u v
-  let S := D.material (R.node i)
-  let a := D.source (R.node i)
+  let S := «D».material (R.node i)
+  let a := «D».source (R.node i)
   let ob := L.chart b
   let T := gaussianProjectionTransition L.atlas L.window L.closed L.inside m
   have early := gaussianProjectionFactor_spec L.atlas L.window L.closed L.inside m
@@ -612,7 +625,7 @@ private theorem projected_at_rule (m : ℕ) (E : ℝ) (hE : 0 ≤ E) (solved : D
   have obs := nativeOuterCutoff_support_in_chart (L.atlas.supportCutoff b) (L.center b) L.scale hx
   apply S.linearStrain_jet_on_support ob hb L.reference L.σ u v x obs k L.δ _ total
   intro hit
-  have inside : ob.symm x ∈ L.window a := D.carried (R.node i) hit
+  have inside : ob.symm x ∈ L.window a := «D».carried (R.node i) hit
   have atSource : S.chart (ob.symm x) ∈ S.footprint := by
     obtain ⟨y,hy,back⟩ := hit
     rw [←back,S.chart.right_inv (S.footprintIn hy)]
@@ -632,18 +645,18 @@ movement coefficient is fixed as soon as the atlas price and the
 pre-elected count are known. In the linear error the mass root at
 weight one supplies the missing half power of the amplitude. -/
 def primaryCosts_of_source (m depth : ℕ) (A : G.AtlasPrice L.atlas L.window (quarticFeedbackOrder m depth))
-    (wide : ∀ i, L.δ ≤ (D.width (R.node i):ℝ)^2) (E : ℝ) (hE : 0 ≤ E)
-    (solved : D.ProjectedResidual R m E) :
+    (wide : ∀ i, L.δ ≤ («D».width (R.node i):ℝ)^2) (E : ℝ) (hE : 0 ≤ E)
+    (solved : «D».ProjectedResidual R m E) :
     let B := gaussianProjectionFactor L.atlas L.window L.closed L.inside m
-    SampledPrimaryCosts (fixedLabelCells N) R.indexMass id ((fixedGaussianPrimary D.material).select R.node)
-      (sampledGaussianWave R D.material) L m depth (Real.sqrt N*A.price) (Real.sqrt N*(B*E)) := by
+    SampledPrimaryCosts (fixedLabelCells N) R.indexMass id ((fixedGaussianPrimary «D».material).select R.node)
+      (sampledGaussianWave R «D».material) L m depth (Real.sqrt N*A.price) (Real.sqrt N*(B*E)) := by
   intro B
   let H := L.amplitude^(13/8:ℝ)
   have hH : 0 ≤ H := Real.rpow_nonneg L.positive.le _
   have hB := (gaussianProjectionFactor_spec L.atlas L.window L.closed L.inside m).2.1
-  apply R.primaryCosts (fixedGaussianPrimary D.material) (sampledGaussianWave R D.material) L m depth
-    (fun i ↦ pow_ne_zero 2 (D.width (R.node i)).property.ne') (fun _ _ ↦ A.price) (fun _ _ _ ↦ B*E*H)
-    (D.native_at_rule R _ A wide) (D.projected_at_rule R m E hE solved)
+  apply R.primaryCosts (fixedGaussianPrimary «D».material) (sampledGaussianWave R «D».material) L m depth
+    (fun i ↦ pow_ne_zero 2 («D».width (R.node i)).property.ne') (fun _ _ ↦ A.price) (fun _ _ _ ↦ B*E*H)
+    («D».native_at_rule R _ A wide) («D».projected_at_rule R m E hE solved)
     (Real.sqrt N*A.price) (Real.sqrt N*(B*E)) (fun _ _ _ ↦ A.positive.le)
     (fun _ _ _ _ _ ↦ mul_nonneg (mul_nonneg hB hE) hH)
   · intro b z hz
@@ -666,30 +679,30 @@ projection, prior to either transport or quadrature weighting. -/
 def primaryCostsAndCover (m depth r : ℕ) (A : G.AtlasPrice L.atlas L.window (quarticFeedbackOrder m depth))
     (β : ℝ) (hb : 0 ≤ β) (fine : L.exponent=blockExponent r+2*β) (x : Fin N → ℝ)
     (band : ∀ i, x i=blockExponent r ∨ x i=blockExponent r+2*β)
-    (radius : ∀ i, (D.width (R.node i):ℝ)=Real.sqrt (L.amplitude^(x i)))
-    (E : ℝ) (hE : 0 ≤ E) (solved : D.ProjectedResidual R m E) :
-    let F₀ := (fixedGaussianPrimary D.material).select R.node
-    let wave := sampledGaussianWave R D.material
+    (radius : ∀ i, («D».width (R.node i):ℝ)=Real.sqrt (L.amplitude^(x i)))
+    (E : ℝ) (hE : 0 ≤ E) (solved : «D».ProjectedResidual R m E) :
+    let F₀ := (fixedGaussianPrimary «D».material).select R.node
+    let wave := sampledGaussianWave R «D».material
     let B := gaussianProjectionFactor L.atlas L.window L.closed L.inside m
     Σ cost : SampledPrimaryCosts (fixedLabelCells N) R.indexMass id F₀ wave L m depth
       (Real.sqrt N*A.price) (Real.sqrt N*(B*E)),
       MixedPrimaryCover L (cost.components (fixedLabelCells N) R.indexMass id F₀ wave).selected := by
   intro F₀ wave B
-  let wide := fun i ↦ D.fine_width_le β hb fine (R.node i) (x i) (band i) (radius i)
-  let cost := D.primaryCosts_of_source R m depth A wide E hE solved
-  exact ⟨cost,fixedGaussian_primary_cover R D.material L D.source (fun _ ↦ rfl) m depth _ _ cost⟩
+  let wide := fun i ↦ «D».fine_width_le β hb fine (R.node i) (x i) (band i) (radius i)
+  let cost := «D».primaryCosts_of_source R m depth A wide E hE solved
+  exact ⟨cost,fixedGaussian_primary_cover R «D».material L «D».source (fun _ ↦ rfl) m depth _ _ cost⟩
 
 /-- The finite homogeneous transport leaves w(d/b)^J times a bounded
 row on the reached smoothing width. The support, the actual buffer b
 and the shape derivatives all come from this same primary mark. -/
 structure ProjectionRemainder (m J : ℕ) (buffer : Pos) (E : ℝ) where
   row : Fin N → X → X → X → ℝ
-  reconstructed : ∀ i x, x ∈ (D.material (R.node i)).footprint → ∀ u v,
-    let d := (D.width (R.node i):ℝ)
-    (D.material (R.node i)).sourceProjection L.reference L.σ u v =ᶠ[𝓝 x]
+  reconstructed : ∀ i x, x ∈ («D».material (R.node i)).footprint → ∀ u v,
+    let d := («D».width (R.node i):ℝ)
+    («D».material (R.node i)).sourceProjection L.reference L.σ u v =ᶠ[𝓝 x]
       (d^2*(d/(buffer:ℝ))^J) • row i u v
-  smooth : ∀ i x, x ∈ (D.material (R.node i)).footprint → ∀ u v, ContDiffAt ℝ m (row i u v) x
-  cost : ∀ i x, x ∈ (D.material (R.node i)).footprint → ∀ q ≤ m, ∀ u v,
+  smooth : ∀ i x, x ∈ («D».material (R.node i)).footprint → ∀ u v, ContDiffAt ℝ m (row i u v) x
+  cost : ∀ i x, x ∈ («D».material (R.node i)).footprint → ∀ q ≤ m, ∀ u v,
     L.δ^q*‖iteratedFDeriv ℝ q (row i u v) x‖ ≤ E*‖u‖*‖v‖
 
 /-- Buy the power gain from the simultaneous physical buffer. There
@@ -697,14 +710,14 @@ is no negative buffer power hidden in the price of the remainder.
 Only unit-size jets of its coefficient occur on the actual receiver
 width, with the true w(d/b)^J retained in the identity. -/
 theorem projectedResidual_of_reconstruction (m r J : ℕ) (order : gaussianProjectionOrder r ≤ J)
-    (buffer : Pos) (ratio : ∀ i, (D.width (R.node i):ℝ)/(buffer:ℝ) ≤ L.amplitude^(physicalFeedbackMargin r))
-    (wave : ∀ i, (D.width (R.node i):ℝ)^2 ≤ 1)
-    (E : ℝ) (hE : 0 ≤ E) (input : D.ProjectionRemainder R m J buffer E) : D.ProjectedResidual R m E := by
+    (buffer : Pos) (ratio : ∀ i, («D».width (R.node i):ℝ)/(buffer:ℝ) ≤ L.amplitude^(physicalFeedbackMargin r))
+    (wave : ∀ i, («D».width (R.node i):ℝ)^2 ≤ 1)
+    (E : ℝ) (hE : 0 ≤ E) (input : «D».ProjectionRemainder R m J buffer E) : «D».ProjectedResidual R m E := by
   intro i z hz q hq u v
-  let d := (D.width (R.node i):ℝ)
+  let d := («D».width (R.node i):ℝ)
   let gain := physicalFeedbackMargin r
   let gainFactor := d^2*(d/(buffer:ℝ))^J
-  have pos : 0 < d := (D.width _).property
+  have pos : 0 < d := («D».width _).property
   have hd : 0 ≤ d/(buffer:ℝ) := div_nonneg pos.le buffer.property.le
   have gainNonneg : 0 ≤ gainFactor := mul_nonneg (sq_nonneg _) (pow_nonneg hd _)
   have enough : (13/8:ℝ) ≤ gain*(J:ℝ) := (gaussianProjectionOrder_spec r).trans
@@ -715,7 +728,7 @@ theorem projectedResidual_of_reconstruction (m r J : ℕ) (order : gaussianProje
     _ = L.amplitude^(gain*(J:ℝ)) := by rw [Real.rpow_mul L.positive.le,Real.rpow_natCast]
     _ ≤ _ := Real.rpow_le_rpow_of_exponent_ge L.positive L.small enough
   have reg := (input.smooth i z hz u v).of_le (show (q:ℕ∞ω) ≤ (m:ℕ∞ω) by exact_mod_cast hq)
-  have reconstructed : (D.material (R.node i)).sourceProjection L.reference L.σ u v =ᶠ[𝓝 z] gainFactor • input.row i u v :=
+  have reconstructed : («D».material (R.node i)).sourceProjection L.reference L.σ u v =ᶠ[𝓝 z] gainFactor • input.row i u v :=
     input.reconstructed i z hz u v
   rw [(reconstructed.iteratedFDeriv ℝ q).eq_of_nhds,iteratedFDeriv_const_smul_apply' reg,norm_smul,Real.norm_eq_abs,abs_of_nonneg gainNonneg]
   calc
@@ -732,15 +745,15 @@ def primaryCostsAndCover_of_reconstruction (m depth r J : ℕ)
     (A : G.AtlasPrice L.atlas L.window (quarticFeedbackOrder m depth)) (order : gaussianProjectionOrder r ≤ J)
     (β : ℝ) (hb : 0 ≤ β) (fine : L.exponent=blockExponent r+2*β) (x : Fin N → ℝ)
     (band : ∀ i, x i=blockExponent r ∨ x i=blockExponent r+2*β)
-    (radius : ∀ i, (D.width (R.node i):ℝ)=Real.sqrt (L.amplitude^(x i))) (buffer : Pos)
-    (ratio : ∀ i, (D.width (R.node i):ℝ)/(buffer:ℝ) ≤ L.amplitude^(physicalFeedbackMargin r))
-    (E : ℝ) (hE : 0 ≤ E) (input : D.ProjectionRemainder R m J buffer E) := by
-  let unit (i : Fin N) : (D.width (R.node i):ℝ)^2 ≤ 1 := by
+    (radius : ∀ i, («D».width (R.node i):ℝ)=Real.sqrt (L.amplitude^(x i))) (buffer : Pos)
+    (ratio : ∀ i, («D».width (R.node i):ℝ)/(buffer:ℝ) ≤ L.amplitude^(physicalFeedbackMargin r))
+    (E : ℝ) (hE : 0 ≤ E) (input : «D».ProjectionRemainder R m J buffer E) := by
+  let unit (i : Fin N) : («D».width (R.node i):ℝ)^2 ≤ 1 := by
     rw [radius,Real.sq_sqrt (Real.rpow_nonneg L.positive.le _)]
     apply Real.rpow_le_one L.positive.le L.small
     rcases band i with h|h <;> rw [h] <;> linarith [blockExponent_pos r]
-  exact D.primaryCostsAndCover R m depth r A β hb fine x band radius E hE
-    (D.projectedResidual_of_reconstruction R m r J order buffer ratio unit E hE input)
+  exact «D».primaryCostsAndCover R m depth r A β hb fine x band radius E hE
+    («D».projectedResidual_of_reconstruction R m r J order buffer ratio unit E hE input)
 
 end GaussianAtlasMarks
 section Reached
@@ -752,35 +765,35 @@ The two early constants depend only on the material family, atlas,
 fixed outer windows, derivative grade and pre-elected count. Both
 the native shift and the smoothing buffer are those of this operation.
 The reconstruction uses the depth already bought by B's grid. -/
-def physicalGaussianPrimaryAt (model : GaussianPacketModel n P) (A : BufferedScalarAtlas ι n M)
+def physicalGaussianPrimaryAt (model : GaussianPacketModel n P) (A : BufferedScalarAtlas «ι» n M)
     (W : MixedPriceGeometry A) (r m : ℕ) :
     let depth := nativeGridFeedbackDepth n r
     let native := model.atlasPrice A W.window W.closed W.inside (quarticFeedbackOrder m depth)
     let tensor := gaussianProjectionFactor A W.window W.closed W.inside m
-    ∀ (c : ι → X) (s : Pos) (hs : (s:ℝ) ≤ 1) (blocks : ℕ → TransferBlock) (g : Reference.Draft.Metric n M)
+    ∀ (c : «ι» → X) (s : Pos) (hs : (s:ℝ) ≤ 1) (blocks : ℕ → TransferBlock) (g : Reference.Draft.Metric n M)
       (Fstar : M → Y) (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ Fstar) (μ : Pos) (unit : (μ:ℝ) ≤ 1)
       (parameters : PhysicalFeedbackParameters n r) (p : PhysicalIterationState (n:=n) (M:=M))
-      (phase : ι → (ℕ ⊕ ℕ) → X → ℝ) (wave : ι → (ℕ ⊕ ℕ) → ℝ),
+      (phase : «ι» → (ℕ ⊕ ℕ) → X → ℝ) (wave : «ι» → (ℕ ⊕ ℕ) → ℝ),
     let L := physicalMixedSite A W c s hs (blocks r) g Fstar smooth μ μ.property unit r parameters.β
       parameters.beta_pos.le parameters.fine_width p phase wave
     let buffer : Pos := ⟨p.width*p.amplitude^(blocks r).ε,mul_pos p.width_pos (Real.rpow_pos_of_pos p.positive _)⟩
     PhysicalIterationStandard A c s hs blocks g Fstar ((s:ℝ)*μ) r p → (blocks r).ε=blockExponent r/2048 →
-    ∀ (D : GaussianAtlasMarks model L Θ) (R : PositiveMomentRule μlaw φ N) (x : Fin N → ℝ),
+    ∀ («D» : GaussianAtlasMarks model L Θ) (R : PositiveMomentRule μlaw φ N) (x : Fin N → ℝ),
     (∀ i, x i=blockExponent r ∨ x i=blockExponent r+2*parameters.β) →
-    (∀ i, (D.width (R.node i):ℝ)=Real.sqrt (L.amplitude^(x i))) →
-    ∀ E ≥ 0, D.ProjectionRemainder R m (depth+1) buffer E →
-    let F₀ := (fixedGaussianPrimary D.material).select R.node
-    let wavelength := sampledGaussianWave R D.material
+    (∀ i, («D».width (R.node i):ℝ)=Real.sqrt (L.amplitude^(x i))) →
+    ∀ E ≥ 0, «D».ProjectionRemainder R m (depth+1) buffer E →
+    let F₀ := (fixedGaussianPrimary «D».material).select R.node
+    let wavelength := sampledGaussianWave R «D».material
     Σ cost : SampledPrimaryCosts (fixedLabelCells N) R.indexMass id F₀ wavelength L m depth
       (Real.sqrt N*native.price) (Real.sqrt N*(tensor*E)),
       MixedPrimaryCover L (cost.components (fixedLabelCells N) R.indexMass id F₀ wavelength).selected := by
   intro depth native tensor c s hs blocks g Fstar smooth μ unit params p phase wave L buffer std scale
-    D R x band radius E hE input F₀ wavelength
-  have live (i : Fin N) : (D.width (R.node i):ℝ)/(buffer:ℝ) ≤ L.amplitude^(physicalFeedbackMargin r) := by
+    «D» R x band radius E hE input F₀ wavelength
+  have live (i : Fin N) : («D».width (R.node i):ℝ)/(buffer:ℝ) ≤ L.amplitude^(physicalFeedbackMargin r) := by
     rw [radius]
     apply gaussian_radius_buffer_margin std scale
     rcases band i with h|h <;> rw [h] <;> linarith only [params.beta_pos]
-  exact D.primaryCostsAndCover_of_reconstruction R m depth r (depth+1) native (nativeGridDepth_pays_gaussianProjection (n:=n) r)
+  exact «D».primaryCostsAndCover_of_reconstruction R m depth r (depth+1) native (nativeGridDepth_pays_gaussianProjection (n:=n) r)
     params.β params.beta_pos.le rfl x band radius buffer live E hE input
 
 end Reached
@@ -820,13 +833,13 @@ def chirpedPacketModel (freq : ℝ≥0) : GaussianPacketModel n Shape := by
     compactShapes := isCompact_Icc.prod (A.compactParameters.prod (isCompact_closedBall _ _))
     cap := A.widthCap }
 
-variable [Fintype ι] {V : Type*} [MeasurableSpace Θ] [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+variable [Fintype «ι»] {V : Type*} [MeasurableSpace Θ] [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {μlaw : Measure Θ} {φ : Θ → V} {N : ℕ}
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
-variable (site : Site) (source : Θ → ι) (center : Θ → X) (ξ : Θ → StrongDual ℝ X) (spatial : Θ → Pos)
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M
+variable (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (source : Θ → «ι») (center : Θ → E n) (ξ : Θ → StrongDual ℝ (E n)) (spatial : Θ → {w : ℝ // 0 < w})
   (target : ∀ θ, primaryCutoffBody A.cutoff (center θ) (spatial θ) ⊆ (site.chart (source θ)).target)
   (window : ∀ θ, (site.chart (source θ)).symm '' primaryCutoffBody A.cutoff (center θ) (spatial θ) ⊆ site.window (source θ))
-  (p : Θ → P) (buffer : Pos) (freq : ℝ≥0)
+  (p : Θ → P) (buffer : {w : ℝ // 0 < w}) (freq : ℝ≥0)
   (parameters : ∀ θ, p θ ∈ A.parameters) (sizes : ∀ θ, (spatial θ:ℝ) ≤ A.widthCap)
   (fit : ∀ θ, (spatial θ:ℝ) ≤ buffer) (frequencies : ∀ θ, ‖ξ θ‖ ≤ (freq:ℝ))
 local notation "ratioₚ" => (fun θ ↦ (spatial θ:ℝ)/(buffer:ℝ))
@@ -859,8 +872,8 @@ def chirpedPacketMarks : GaussianAtlasMarks modelₚ Lₚ Θ where
 local notation "Dₚ" => chirpedPacketMarks A site source center ξ spatial target window p buffer freq parameters sizes fit frequencies R other otherWave
 
 theorem chirpedPacket_original_pair (θ : Θ) :
-    (Dₚ.material θ).realPosition = (Bₚ θ).onManifold (Bₚ θ).nativeReal ∧
-    (Dₚ.material θ).imagPosition = (Bₚ θ).onManifold (Bₚ θ).nativeImag := ⟨rfl,rfl⟩
+    ((Dₚ).material θ).realPosition = (Bₚ θ).onManifold (Bₚ θ).nativeReal ∧
+    ((Dₚ).material θ).imagPosition = (Bₚ θ).onManifold (Bₚ θ).nativeImag := ⟨rfl,rfl⟩
 
 /-- Pointwise physical identification before differentiating. The
 carrier angle and the genuine quadratic chirp add in each global
@@ -876,8 +889,8 @@ theorem chirpedPacket_physical_phase (θ : Θ) (y : X) :
     let c := ∑ j, (ratioₚ θ)^A.grade j • A.cosine j arg
     let s := ∑ j, (ratioₚ θ)^A.grade j • A.sine j arg
     x ∈ M₀.chart.target →
-      (Dₚ.material θ).realPosition (M₀.chart.symm x)=amp • (Real.cos angle • c-Real.sin angle • s) ∧
-      (Dₚ.material θ).imagPosition (M₀.chart.symm x)=amp • (Real.sin angle • c+Real.cos angle • s) := by
+      ((Dₚ).material θ).realPosition (M₀.chart.symm x)=amp • (Real.cos angle • c-Real.sin angle • s) ∧
+      ((Dₚ).material θ).imagPosition (M₀.chart.symm x)=amp • (Real.sin angle • c+Real.cos angle • s) := by
   intro M₀ d x arg angle amp c s seen
   let α := GaussianPrimary.phase (ξ θ) (center θ) x/d^2
   let β := (A.chirp arg) y y/2
@@ -923,10 +936,10 @@ theorem chirped_primary_window_of_reconstruction (r m depth steps k : ℕ) (kSma
     (band : ∀ i, x i=blockExponent r ∨ x i=blockExponent r+2*params.β)
     (radius : ∀ i, (spatial (R.node i):ℝ)=Real.sqrt (site.amplitude^(x i)))
     (margin : ∀ i, ratioₚ (R.node i) ≤ site.amplitude^(physicalFeedbackMargin r))
-    (E : ℝ) (hE : 0 ≤ E) (raw : Dₚ.ProjectionRemainder R m steps buffer E)
+    (E : ℝ) (hE : 0 ≤ E) (raw : (Dₚ).ProjectionRemainder R m steps buffer E)
     (y : ℝ) (kind : y=blockExponent r ∨ y=blockExponent r+2*params.β) :
     let top := quarticFeedbackOrder m depth
-    let book := modelₚ.atlasPrice site.atlas site.window site.closed site.inside top
+    let book := (modelₚ).atlasPrice site.atlas site.window site.closed site.inside top
     let B := gaussianProjectionFactor site.atlas site.window site.closed site.inside m
     let chart := returnedVelocityChartPrice (site.atlas.returnedVelocityTransition site.window site.closed site.inside k) k
     let ell : Pos := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
@@ -936,10 +949,10 @@ theorem chirped_primary_window_of_reconstruction (r m depth steps k : ℕ) (kSma
       (Real.sqrt N*book.price) (Real.sqrt N*(B*E)),
       let cover := fixedGaussianMaterial_primaryCover site Bₚ R other otherWave cost
       let U := (cost.components (fixedLabelCells N) R.indexMass id familyₚ waves).selected
-      cover.countRate=N ∧ cover.loss=0 ∧ ∀ b z, z ∈ Lₚ.obs b →
-        Lₚ.observedVelocityWindow U b k ell price (params.β+params.η) 0 z := by
+      cover.countRate=N ∧ cover.loss=0 ∧ ∀ b z, z ∈ (Lₚ).obs b →
+        (Lₚ).observedVelocityWindow U b k ell price (params.β+params.η) 0 z := by
   intro top book B chart ell C price
-  let built := Dₚ.primaryCostsAndCover_of_reconstruction R m depth r steps book order params.β params.beta_pos.le fine x band radius
+  let built := (Dₚ).primaryCostsAndCover_of_reconstruction R m depth r steps book order params.β params.beta_pos.le fine x band radius
     buffer margin E hE raw
   let cost : SampledPrimaryCosts (fixedLabelCells N) R.indexMass id familyₚ waves Lₚ m depth
       (Real.sqrt N*book.price) (Real.sqrt N*(B*E)) := built.1
