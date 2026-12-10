@@ -1,5 +1,6 @@
-import CriticalEmbedding.Coefficients.NativeElectedPulseMean
-import CriticalEmbedding.Coefficients.NativePulseTransportRegularity
+import CriticalEmbedding.Coefficients.NativeElectedFourierDebit
+import CriticalEmbedding.Coefficients.NativeIncomingPulseSpeed
+import Mathlib.Geometry.Manifold.Instances.Icc
 
 /-! The original two harmonic pairs are evaluated at the actual incoming
 pulse by the same elected global reference spray. The half-space
@@ -13,9 +14,7 @@ open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorPro
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
-open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
-  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
-  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+open SmallEndpoint Stress NativeStress Equatorial Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
   Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
   Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
@@ -23,6 +22,7 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
 open Installation.TerminalShapeBudget Installation.TerminalMetricBudget
 open scoped AtlasParameterInstances
 
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
@@ -57,13 +57,7 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
     (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
-local notation "G" => (Probe «D».atlas → ℝ)
-local notation "Slo" => M × Icc lo hi
-local notation "Marks" => PaidMark n M lo hi
-local notation "Endp" ε' => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
 
-
-open CategoryTheory
 open scoped Manifold
 
 local notation "Pulse" => Icc (0:ℝ) 1
@@ -79,7 +73,7 @@ local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
 
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 local notation "ℓ" => sprayLabel n
-local notation "Time" ord:arg y:arg => ((Prod.fst (y : UnitSlow),Subtype.val (sprayPulse lo hi ord (Prod.snd y))) : M×ℝ)
+local notation "Time" ord:arg y:arg => ((Prod.fst (y : UnitSlow),Subtype.val (sprayPulse lo hi ord (Prod.snd (y : UnitSlow)))) : M×ℝ)
 local notation "Coeffs" B:arg ord:arg => (fun (i : Label) (y : UnitSlow) => energyColumnOperator (B (Time ord y) (ℓ i)))
 local notation "Rads" radius:arg ord:arg => (fun (i : Label) (y : UnitSlow) => radius (ℓ i) (Time ord y))
 local notation "Ωat" B:arg radius:arg ord:arg => referenceNormalSprayGlobalFamily (I := IM) f (Prod.fst : UnitSlow → M)
@@ -118,11 +112,17 @@ theorem elected_slice_harmonics_smooth (q : Raw) (τ : M → Pulse)
   exact ⟨contMDiff_const.smul (atVec (EuclideanSpace.single (![0,2] a) 1)),
     contMDiff_const.smul (atVec (EuclideanSpace.single (![1,3] a) 1))⟩
 
+/-- The normalized slab coordinate of the physical incoming acceleration.
+The formula uses the same two strict bounds for all histories. -/
+def physicalPulseCoordinate {u v : ℝ} (width : u<v) (p : Icc u v) : Pulse :=
+  ⟨(p.val-u)/(v-u),div_nonneg (sub_nonneg.mpr p.property.1) (sub_nonneg.mpr width.le),
+    (div_le_one (sub_pos.mpr width)).mpr (sub_le_sub_right p.property.2 _)⟩
+
 /-- The true slow pulse used by the table defines a smooth map into
 the manifold with boundary on the unit interval. -/
 theorem normalized_incoming_smooth {N a k : ℕ} (data : Recipe M a k) (cols : InitialColumns M N a k)
     (F : M → CriticalEmbedding.E N) (st : State M N)
-    (valid : cols.Valid (n := n) data F) (carry : Carries (n := n) F st) (rp : Scale)
+    (valid : cols.Valid (n := n) data F) (carry : Carries (n := n) F st) (rp : Installation.FiniteInstallationFamily.Scale)
     (hw : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data.weight j))
     (hφ : ContMDiff IM 𝓘(ℝ,ℝ) ∞ data.pulsePhase) :
     ContMDiff IM (𝓡∂ 1) ∞ (fun x => physicalPulseCoordinate (materialPulseInterval k).2.1
