@@ -1,6 +1,7 @@
 import CriticalEmbedding.Coefficients.NativeInvoiceEventBounds
 import CriticalEmbedding.Coefficients.NativeElectedTerminalReceipt
 import CriticalEmbedding.Coefficients.NativeInvoiceGluing
+import CriticalEmbedding.Coefficients.NativeElectedHistoryBalance
 
 /-! The initial amplitude ceiling for the fixed funded plan precedes the
 held strength, the H2 graph and every pulse time. Ordinary receivers at
@@ -236,9 +237,8 @@ theorem elected_initial_event_bound
   exact bound.trans (by linarith)
 
 local notation "Scheme" => nativeFundedScheme (N := criticalDim n) «D» reference z m ε
-variable (core : Site → Set M) (copies : ClosedCopyPrograms «D».name core d ds)
-local notation "pieces" => (fun (g : Group) (c : Fin 2) (x : M) =>
-  (Exists.choose (ClosedCopyPrograms.partitions (I := IM) «D».name core d ds copies) g c) x)
+variable (core : RetainedSite n («D».beforePulse+1) → Set M) (copies : ClosedCopyPrograms «D».name core d ds)
+local notation "pieces" => originalPaidCopyWeight core copies
 local notation "Share" => nativeFundedPartition (N := criticalDim n) «D» reference pieces
 
 /-- Bound every actual individual copy and payer. Its funding coefficient
