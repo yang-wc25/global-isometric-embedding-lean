@@ -66,7 +66,6 @@ private def jetWithNativeTangentLift (w : Window Reg Lab Donor Copy n d N) :
 end JetLift
 section ReceiptPullbacks
 
-
 variable {n m N : ℕ} {Reg Ord Res Ax Mode Site Donor Copy : Type*}
   [Fintype Reg] [Fintype Donor] [Fintype Copy]
   {W : Eu n → Type*} [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)]
@@ -113,10 +112,8 @@ def fundedEarlierSlot (j : FullPositions n pos (Fin «D».ordinaryCount))
 def bankPayer (a : Fin 2) (j : PaidName (Quints n) (Triples n)) : Fin «D».beforePulse :=
   fundedEarlierSlot «D» (.inr (a,j)) (by intro h; cases h)
 
-
 def pointPayer (p : RetainedPlanePoint n) : Fin «D».beforePulse :=
   fundedEarlierSlot «D» (.inl (.inl p)) (by intro h; cases h)
-
 
 def flagPayer (f : Edge (oldIncidence pos)) : Fin «D».beforePulse :=
   fundedEarlierSlot «D» (.inl (.inr (.inl f))) (by intro h; cases h)
@@ -124,21 +121,17 @@ def flagPayer (f : Edge (oldIncidence pos)) : Fin «D».beforePulse :=
 def receiverQuintGroup (s : RetainedSite n («D».beforePulse+1)) (p : Primary (count n)) (c : Fin 2) : Quints n :=
   ((p,paidSiteColor s),c)
 
-
 def receiverFiveNames (s : RetainedSite n («D».beforePulse+1)) (p : Primary (count n)) (c : Fin 2) :
     Fin 5 → Fin «D».beforePulse :=
   fun t => bankPayer «D» (fundedReceiver «D».name (retainedTerminalTarget «D» s)) (.inl (receiverQuintGroup «D» s p c,t))
 
-
 def pairThreeNames (a : Fin 2) (j : Triples n) : Fin 3 → Fin «D».beforePulse :=
   fun k => bankPayer «D» a (.inr (j,k))
-
 
 def rightChannelSign (a : Fin 4) : ℤ := ![-1,1,-1,1] a
 
 def leftHarmonic (h : Fin 2) : OldHarmonic :=
   ⟨TerminalFourierData.harmonicOrder h,by fin_cases h <;> decide⟩
-
 
 def rightHarmonic (h : Fin 2) (ch : Fin 4) : OldHarmonic :=
   ⟨rightChannelSign ch * TerminalFourierData.harmonicOrder h,by fin_cases h <;> fin_cases ch <;> decide⟩
@@ -155,7 +148,6 @@ def primaryPairFunding (choices : MasterChoices n) (bank : Fin 2)
     let j : Triples n := (⟨(v,u),gt⟩,copy)
     .ordinary (h.val:ℝ) (k.val:ℝ) (choices.val.2 bank j) (choices.val.1 bank j) (reversedPayers (pairThreeNames «D» bank j))
   else .diagonal ((h.val:ℝ)+(k.val:ℝ))
-
 
 def primaryPairShift (bank : Fin 2) (u v : Primary (count n)) (copy : Fin 2)
     (shift : Fin 2 → Triples n → StrongDual ℝ (Eu n)) : StrongDual ℝ (Eu n) :=
@@ -182,16 +174,14 @@ local notation "Src" => Eu n
 local notation "BankGroup" => DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))
 
 variable {O : Type*}
-variable {four : SlowDebit.FourPartData O (OldLabel n) Ax (PublicMode n) Site Src}
-
+variable {four : SlowDebit.FourPartData O (OldLabel n) (Fin («D».beforePulse+1))
+  (PublicMode n) (RetainedSite n («D».beforePulse+1)) (EuclideanSpace ℝ (Fin n))}
 
 def invoicePrimary (a : MasterEntry four) : Primary (count n) :=
   primaryEquiv (count n) (a.2.2.1.val.2,a.2.2.2)
 
-
 def invoiceCopyGroup (a : MasterEntry four) : BankGroup :=
   (fundedReceiver «D».name (retainedTerminalTarget «D» a.2.1.val),.inl (invoicePrimary «D» a,paidSiteColor a.2.1.val))
-
 
 def invoicePrivate (G : PhysicalVertices n (Fin «D».ordinaryCount) → M → ℝ) (a : MasterEntry four)
     (copy slot : Fin 2) : M → ℝ :=
@@ -250,17 +240,17 @@ def registeredMasterPairs (choices : MasterChoices n)
     (ψ : Fin 2 → PairIndex (count n) → Fin 2 → M → ℝ)
     (old : CopyPlan (MainPacket.PairEvent ↥four.residual) (Fin «D».beforePulse) (Fin 2) n) :
     CopyPlan (MainPacket.PairEvent (Label four)) (Fin «D».beforePulse) (Fin 2) n where
-  scheme := splitPair old.scheme (fun a h b k ch c =>
+  scheme := splitPair (four:=four) old.scheme (fun a h b k ch c =>
     primaryPairFunding «D» choices a.2.2.1.val.1 (invoicePrimary «D» a) (invoicePrimary «D» b)
       (leftHarmonic h) (rightHarmonic k ch) c) (fun _ => .unused)
-  partition := splitPair old.partition (fun a _ b _ _ c x =>
+  partition := splitPair (four:=four) old.partition (fun a _ b _ _ c x =>
     primaryPairPartition a.2.2.1.val.1 (invoicePrimary «D» a) (invoicePrimary «D» b) c
       (fun bank j d => ψ bank j d (inv x))) (fun _ _ => 0)
-  shiftFirst := splitPair old.shiftFirst (fun a _ b _ _ c x =>
+  shiftFirst := splitPair (four:=four) old.shiftFirst (fun a _ b _ _ c x =>
     primaryPairShift a.2.2.1.val.1 (invoicePrimary «D» a) (invoicePrimary «D» b) c
       (fun bank j => registeredPrivate «D» G inv bank j x)) (fun _ _ => 0)
-  baseFirst := splitPair old.baseFirst (fun _ _ _ _ _ _ _ => 0) (fun _ _ => 0)
-  stepFirst := splitPair old.stepFirst (fun _ _ _ _ _ _ _ => 0) (fun _ _ => 0)
+  baseFirst := splitPair (four:=four) old.baseFirst (fun _ _ _ _ _ _ _ => 0) (fun _ _ => 0)
+  stepFirst := splitPair (four:=four) old.stepFirst (fun _ _ _ _ _ _ _ => 0) (fun _ _ => 0)
 variable {Nmin : Fin 2 → ℕ}
 
 def residualScheme (z : NativeInteger n pos Nmin) (i j : OldLine n) (a b : OldHarmonic) :
@@ -271,13 +261,11 @@ def residualScheme (z : NativeInteger n pos Nmin) (i j : OldLine n) (a b : OldHa
     .ordinary (a.val:ℝ) (b.val:ℝ) (z.actualShift (retainedPairLeft (oldRetainedLines n pos) e))
       (z.actualShift (retainedPairRight (oldRetainedLines n pos) e)) (oldPairNames «D» e)
 
-
 def residualShift (G : PhysicalVertices n (Fin «D».ordinaryCount) → M → ℝ) (inv : Src → M)
     (i j : OldLine n) (x : Src) : StrongDual ℝ Src :=
   if eqn : i=j then 0 else
     let e : DistinctOldPair (OldLine n) := ⟨(i,j),eqn⟩
     fderiv ℝ (G (.inl (.inr (.inl (retainedPairPoint (oldRetainedLines n pos) e)))) ∘ inv) x
-
 
 def registeredResidualPairs (z : NativeInteger n pos Nmin)
     (G : PhysicalVertices n (Fin «D».ordinaryCount) → M → ℝ) (inv : Src → M) (rows : Finset (OldLine n)) :
@@ -293,8 +281,8 @@ abbrev nativeInvoicePlan {Nmin : Fin 2 → ℕ} (z : NativeInteger n pos Nmin) (
     (data : SlowDebit.FourPartData O (OldLabel n) Ax (PublicMode n) Site (Eu n)) :=
   let G := characterPhysicalFields (Iso:=Fin «D».ordinaryCount) (z.integerRead (fundedTorusAxis n)) (fun j => raw (.inl j))
   let old := registeredResidualPairs «D» z G inv data.residual
-  let pairs := registeredMasterPairs (four:=data) «D» m G inv (fun bank j => ψ (bank,.inr j)) old
-  attachFundedReceivers «D» pairs (fundedReceiverPlan (N:=N) (four:=data) «D» G inv ε ψ)
+  let pairs : CopyPlan (MainPacket.PairEvent (Label data)) (Fin «D».beforePulse) (Fin 2) n := registeredMasterPairs (four:=data) «D» m G inv (fun bank j => ψ (bank,.inr j)) old
+  attachFundedReceivers (L:=Label data) (N:=N) «D» pairs (fundedReceiverPlan (N:=N) (four:=data) «D» G inv ε ψ)
 end ConcretePlans
 
 section PhysicalMaterials
@@ -328,7 +316,6 @@ private theorem terminal_scalar_first_chart (f : M → ℝ) (h : ContMDiff (IM n
     fderiv ℝ (f ∘ (e.symm : Eu n → M)) z = (mvfderiv (IM n) f (e.symm z)).comp (inverseChartDifferential e z) := by
   ext v
   exact (chartPhase_apply f h e he z hz v).symm
-
 
 /-- Convert the native firsts of the four original scalar slots into
 the global tangent fibers used by the same physical receiver material.
@@ -365,7 +352,6 @@ section PhysicalPacket
 variable {n N m : ℕ} {Reg Ord Res Ax Mode Site Donor Copy M : Type*} [Fintype Reg]
   [Fintype Donor] [Fintype Copy] [TopologicalSpace M] [ChartedSpace (Eu n) M] [IsManifold (IM n) ∞ M]
   {W : M → Type*} [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
-
 
 abbrev physicalTerminalLabels («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M) :=
   ↥«D».residual ⊕ (Σ i : ↥«D».axes, ↥(«D».sites i.1) × ↥«D».modes × Fin 3)
@@ -435,13 +421,11 @@ theorem terminalEventAmount_chart (T : TerminalFourierData Reg Res Mode M W)
   | inr e =>
     simp only [MainPacket.amplitude,MainPacket.receiverCoeff,MainPacket.receiverPart,mask,coef,receiver]
 
-
 def terminalEventAngle (T : TerminalFourierData Reg Res Mode M W)
     («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M)
     (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N) (receive : Ax → Fin (m+1))
     (o : MainPacket.Event (physicalTerminalLabels «D») N) (x : M) : ℝ :=
   (terminalCarriedChart T «D» L receive (fun _ : Eu n => x)).eventPhase o 0
-
 
 theorem terminalEventAngle_chart (T : TerminalFourierData Reg Res Mode M W)
     («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M)
@@ -475,11 +459,9 @@ private theorem registeredReadSmooth (T : TerminalFourierData Reg Res Mode M W)
   exact (show ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (fun _ : M => (row i : ℝ)) from contMDiff_const).mul
     ((contMDiff_pi_module_iff.mp slow) i)
 
-
 def terminalLabelAngle (T : TerminalFourierData Reg Res Mode M W)
     («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M) (i : physicalTerminalLabels «D») : M → ℝ :=
   T.read (match i with | .inl j => T.residualRow j | .inr j => T.masterRow (j.2.2.1,j.2.2.2))
-
 
 theorem terminalLabelAngle_chart (T : TerminalFourierData Reg Res Mode M W)
     («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M)
@@ -491,7 +473,6 @@ theorem terminalLabelAngle_chart (T : TerminalFourierData Reg Res Mode M W)
   | inl j => exact div_one _
   | inr j => exact div_one _
 
-
 /-- Choose the left or right first using its true pair entry. A
 receiver reads the phase of its ordinary (or last pulse) axis, with
 the zero covector on residual receivers. -/
@@ -501,7 +482,6 @@ def terminalInvoiceSide (T : TerminalFourierData Reg Res Mode M W)
     MainPacket.Event (physicalTerminalLabels «D») N → M → ℝ
   | .inl p => terminalLabelAngle T «D» (if right then p.1.2.1 else p.1.1.1)
   | .inr p => match p.1.1 with | .inl _ => fun _ => 0 | .inr a => phase (receive a.1)
-
 
 theorem terminalInvoiceSide_smooth (T : TerminalFourierData Reg Res Mode M W)
     («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M) (receive : Ax → Fin (m+1))
@@ -516,7 +496,6 @@ theorem terminalInvoiceSide_smooth (T : TerminalFourierData Reg Res Mode M W)
     cases i with
     | inl j => exact contMDiff_const
     | inr j => exact hp _
-
 
 def terminalCarriedMaterials (T : TerminalFourierData Reg Res Mode M W)
     («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M)
@@ -830,7 +809,6 @@ def nativeFundedStep (H : Debit) (z : NativeInteger n pos Nmin) (choices : Maste
     (o : MainPacket.Event (physicalTerminalLabels H) N) (c : Fin 2) : M → ℝ :=
   (native_global_copy_potentials (N:=N) «D» H z choices raw smooth ε pieces o c).choose_spec.choose
 
-
 theorem native_funded_shift_smooth (H : Debit) (z : NativeInteger n pos Nmin)
     (choices : MasterChoices n) (raw : «D».Inputs → M → ℝ)
     (smooth : ∀ i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (raw i)) (ε : ℝ)
@@ -838,7 +816,6 @@ theorem native_funded_shift_smooth (H : Debit) (z : NativeInteger n pos Nmin)
     (o : MainPacket.Event (physicalTerminalLabels H) N) (c : Fin 2) :
     ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (nativeFundedShift (N:=N) «D» H z choices raw smooth ε pieces o c) :=
   (native_global_copy_potentials (N:=N) «D» H z choices raw smooth ε pieces o c).choose_spec.choose_spec.1
-
 
 theorem native_funded_step_smooth (H : Debit) (z : NativeInteger n pos Nmin)
     (choices : MasterChoices n) (raw : «D».Inputs → M → ℝ)
