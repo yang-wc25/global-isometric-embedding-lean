@@ -1,0 +1,65 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-t4-1-1796931544846",
+  "timestamp_utc": "2026-12-10T19:44:22Z",
+  "commit_sha": "ed6ac3f57f05ef7623fb4821959025a63355fc3d",
+  "worker_session": "lean-t4-1",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=12 ram=52Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 1,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.ResidualHomologyPatch"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.ResidualHomologyPatch.read_original",
+    "CriticalEmbedding.Coefficients.ResidualHomologyPatch.fullIso_hom",
+    "CriticalEmbedding.Coefficients.ResidualHomologyPatch.restriction_isIso",
+    "CriticalEmbedding.Coefficients.ResidualHomologyPatch.cofinal",
+    "CriticalEmbedding.Coefficients.ResidualHomologyPatch.productCoordinates",
+    "CriticalEmbedding.Coefficients.ResidualHomologyPatch.originalDiskIso",
+    "CriticalEmbedding.Coefficients.ResidualHomologyPatch.original_groups",
+    "CriticalEmbedding.Coefficients.ResidualHomologyPatch.restriction"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/ResidualHomologyPatch.lean": {
+      "bytes": 12133,
+      "git_blob_sha": "9b2f3d6de32296183bc0785041fc0e8df189e955"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.ResidualHomologyPatch",
+      "exit_code": 1,
+      "duration_sec": 298.26,
+      "output_bytes": 1169746
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 332.39
+}
