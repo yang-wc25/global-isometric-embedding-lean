@@ -11,7 +11,7 @@ On the same terminal window the actual funded correction has its
 two-slot debit and its correct material-center offset. -/
 
 noncomputable section
-set_option maxHeartbeats 4200000
+set_option maxHeartbeats 6000000
 set_option synthInstance.maxHeartbeats 100000
 set_option backward.isDefEq.respectTransparency false
 
@@ -201,13 +201,6 @@ local notation "Hchart" => terminalDebitChartData H₁ pull
 local notation "plan" => nativeInvoicePlan (N := criticalDim n) «D» z m raw pull ε ψ Hchart
 local notation "Local" => Window (Register n) (physicalTerminalLabels H₁) (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n)
 local notation "Ev" => MainPacket.Event (physicalTerminalLabels H₁) (criticalDim n)
-variable (window : Window (Register n) (physicalTerminalLabels H₁) (Fin «D».beforePulse) (Fin 2) n (criticalDim n) (criticalDim n))
-  (fund : (plan).Entry → ℝ) (paint : (plan).Entry → Installation.FiniteInstallationFamily.Scale)
-local notation "seedWindow" => withRegisteredNativeInvoice (N := criticalDim n) «D» H₁ z m raw ε ψ
-  pull window fund paint
-local notation "realWindow" => jetWithNativeTangentLift (receiptCarriedWindow (terminalFourierChartData table pull)
-  Hchart (fun y => lastLift (pull y)) id id (fun i => paidPhase i ∘ pull) (fun i => paidStrength i ∘ pull)
-  (pre ∘ pull) seedWindow)
 local notation "fixedReceipt" J:arg U:arg init:arg hist:arg k₀:arg kc:arg =>
   ElectedTerminalReceiptAt («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ)
     (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code) (seed := seed) (σ := χ)
@@ -219,24 +212,30 @@ lift, all funded copies and the same ratios as the prefix. The old map
 is a proved smooth immersion, and the cash and metric equalities hold
 on the entire working domain. -/
 theorem original_working_window_readings
+    (window : Local) (fund : (plan).Entry → ℝ) (paint : (plan).Entry → Installation.FiniteInstallationFamily.Scale)
     (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (refImm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i,range (χ i)⊆Icc 0 1) (hs : 0<strength)
     (solve : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (J : ℕ) (U : Set Model) (openU : IsOpen U) (target : U⊆(oldChart).target) (init : Ev → ℝ)
     (hist : HistoryPrices) (lead late : ℝ) (pricing : fixedReceipt J U init hist lead late)
     (widthEq : window.scale=terminalWidth) (ampEq : window.μ=αt) (holdEq : window.C=strength) :
-    let w := realWindow
+    let registered := withRegisteredNativeInvoice (N:=criticalDim n) «D» H₁ z m raw ε ψ pull window fund paint
+    let w := jetWithNativeTangentLift (receiptCarriedWindow (terminalFourierChartData table pull)
+      Hchart (fun y => lastLift (pull y)) id id (fun i => paidPhase i ∘ pull) (fun i => paidStrength i ∘ pull)
+      (pre ∘ pull) registered)
+    let previous := pre
+    let installed := Fout
     w.Valid J (tsupport (atlas.cutoff a)) U init → hist.Covers w →
-    ContMDiff IM 𝓘(ℝ,Target) ∞ pre ∧
-    (∀ x,Injective (mfderiv IM 𝓘(ℝ,Target) pre x)) ∧
-    w.old=nativePosition (pre ∘ pull) w.center w.scale ∧
-    (∀ y∈w.domain,(Fout-pre) (pull (w.point y))=(w.scale:ℝ) • w.Z y) ∧
-    EqOn (nativePosition (Fout ∘ pull) w.center w.scale)
-      (fun y => (w.old+w.Z) y-(w.scale:ℝ)⁻¹ • (Fout-pre) (pull w.center)) w.domain ∧
+    ContMDiff IM 𝓘(ℝ,Target) ∞ previous ∧
+    (∀ x,Injective (mfderiv IM 𝓘(ℝ,Target) previous x)) ∧
+    w.old=nativePosition (previous ∘ pull) w.center w.scale ∧
+    (∀ y∈w.domain,(installed-previous) (pull (w.point y))=(w.scale:ℝ) • w.Z y) ∧
+    EqOn (nativePosition (installed ∘ pull) w.center w.scale)
+      (fun y => (w.old+w.Z) y-(w.scale:ℝ)⁻¹ • (installed-previous) (pull w.center)) w.domain ∧
     JetBudget J nativeScale w.domain w.observations w.residual (lead/strength^2+late*(w.eOld+w.t+w.μ)) ∧
     ∀ y∈w.domain,∀ v v',w.μ^2*w.main.mean (w.point y) v v'=
       terminalDebit (terminalFourierChartData table pull) Hchart A (w.point y) v v' := by
-  intro w good covered
+  intro registered w previous installed good covered
   have orig := original_prefix_smooth_immersions (hh := hh) (place := place) width pulseWidth doors
     refSmooth refImm regular ranged hs solve (bCount+1) le_rfl
   have hΦ := contMDiff_pi_module_iff.mp solve.2.1

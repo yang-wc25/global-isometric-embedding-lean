@@ -191,6 +191,43 @@ private theorem history_donor_position (ψ : MainPacket.Event Lab d → Eu n →
   exact JetBudget.le (history_position_sum h.openDomain h.observed f
     (fun a => price a.1) each) (history_occurrence_count w.plan price (fun o => by dsimp [price]; positivity))
 
+/-- Only the two packet totals and the paid donor column bound enter
+the three position estimates. The old map and metric errors remain free. -/
+theorem history_terminal_profile_prices_of_bounds (φ : Lab → Eu n → ℝ)
+    (ψ : MainPacket.Event Lab d → Eu n → ℝ) (init : MainPacket.Event Lab d → ℝ)
+    (K U : Set (Eu n)) (compact : IsCompact K) (opened : IsOpen U) (inside : K⊆U)
+    (hφ : ∀ i,ContDiffOn ℝ ∞ (φ i) U) (hψ : ∀ o,ContDiffOn ℝ ∞ (ψ o) U)
+    (mainCap tangentCap columnCap : ℝ) :
+    ∃ m s t : ℝ, 0≤m ∧ 0≤s ∧ 0≤t ∧
+      ∀ (w : Window Reg Lab Donor Copy n d N) (J : ℕ),
+        w.main.phase=φ → w.main.eventPhase=ψ → w.Valid J K U init →
+        w.mainPrices.total ≤ mainCap → w.tangentPrices.total ≤ tangentCap →
+        (∀ j, w.columnPrice j ≤ columnCap) →
+        JetBudget 1 nativeScale w.domain w.observations (w.main.position w.center w.scale) m ∧
+        JetBudget 1 nativeScale w.domain w.observations (packetPosition Finset.univ w.b w.donorColumn) s ∧
+        JetBudget 1 nativeScale w.domain w.observations (w.tangent.position w.center w.scale) t := by
+  classical
+  obtain ⟨H,hH,main⟩ := history_packet_position (Reg := Reg) (d := d) (N := N)
+    φ K U compact opened inside hφ
+  obtain ⟨P,_,strong⟩ := history_donor_position (d := d) (Reg := Reg) (Donor := Donor) (Copy := Copy)
+    (N := N) ψ init K U compact opened inside hψ
+  obtain ⟨T,hT,tangent⟩ := history_packet_position (Reg := Reg) (d := n) (N := N)
+    ψ K U compact opened inside hψ
+  refine ⟨H * |mainCap|,
+    (∑ o : MainPacket.Event Lab d, ∑ _g : Copy, (5:ℝ)*(2 * |P o| * (1 + |columnCap|))),
+    T * |tangentCap|, mul_nonneg hH (abs_nonneg _),
+    Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg (fun _ _ => by positivity)),
+    mul_nonneg hT (abs_nonneg _),?_⟩
+  intro w J phase event valid mainBound tangentBound columns
+  have m := main w.main w.mainPrices w.center w.scale w.t w.domain w.observations J phase
+    valid.openDomain valid.observed valid.material valid.compactMaterial valid.scale_le valid.t_le valid.regularMain
+  have t := tangent w.tangent w.tangentPrices w.center w.scale w.t w.domain w.observations J
+    (show w.tangent.phase=ψ from event) valid.openDomain valid.observed valid.material valid.compactMaterial
+    valid.scale_le valid.t_le valid.regularTangent
+  exact ⟨m.le (mul_le_mul_of_nonneg_left (mainBound.trans (le_abs_self _)) hH),
+    strong columnCap w J event valid columns,
+    t.le (mul_le_mul_of_nonneg_left (tangentBound.trans (le_abs_self _)) hT)⟩
+
 /-- At a fixed material chart the three prices depend on its phases,
 its initial event charge, and its covered history. In particular their
 sum precedes the choice of the actual slope and terminal radius. -/
@@ -205,27 +242,12 @@ theorem history_terminal_profile_prices (φ : Lab → Eu n → ℝ)
         JetBudget 1 nativeScale w.domain w.observations (w.main.position w.center w.scale) m ∧
         JetBudget 1 nativeScale w.domain w.observations (packetPosition Finset.univ w.b w.donorColumn) s ∧
         JetBudget 1 nativeScale w.domain w.observations (w.tangent.position w.center w.scale) t := by
-  classical
-  obtain ⟨H,hH,main⟩ := history_packet_position (Reg := Reg) (d := d) (N := N)
-    φ K U compact opened inside hφ
-  obtain ⟨P,_,strong⟩ := history_donor_position (d := d) (Reg := Reg) (Donor := Donor) (Copy := Copy)
-    (N := N) ψ init K U compact opened inside hψ
-  obtain ⟨T,hT,tangent⟩ := history_packet_position (Reg := Reg) (d := n) (N := N)
-    ψ K U compact opened inside hψ
-  refine ⟨H*(hist.main:ℝ),
-    (∑ o : MainPacket.Event Lab d, ∑ _g : Copy, (5:ℝ)*(2*|P o| * (1+|(hist.columnPositive:ℝ)|))),
-    T*(hist.tangent:ℝ), mul_nonneg hH hist.main.property,
-    Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg (fun _ _ => by positivity)),
-    mul_nonneg hT hist.tangent.property,?_⟩
+  obtain ⟨m,s,t,hm,hs,ht,buy⟩ := history_terminal_profile_prices_of_bounds
+    (Reg := Reg) (d := d) (N := N) (Donor := Donor) (Copy := Copy)
+    φ ψ init K U compact opened inside hφ hψ hist.main hist.tangent hist.columnPositive
+  refine ⟨m,s,t,hm,hs,ht,?_⟩
   intro w J phase event valid covered
-  have m := main w.main w.mainPrices w.center w.scale w.t w.domain w.observations J phase
-    valid.openDomain valid.observed valid.material valid.compactMaterial valid.scale_le valid.t_le valid.regularMain
-  have t := tangent w.tangent w.tangentPrices w.center w.scale w.t w.domain w.observations J
-    (show w.tangent.phase=ψ from event) valid.openDomain valid.observed valid.material valid.compactMaterial
-    valid.scale_le valid.t_le valid.regularTangent
-  exact ⟨m.le (mul_le_mul_of_nonneg_left covered.1 hH),
-    strong hist.columnPositive w J event valid covered.2.2.2.1,
-    t.le (mul_le_mul_of_nonneg_left covered.2.1 hT)⟩
+  exact buy w J phase event valid covered.1 covered.2.1 covered.2.2.2.1
 
 /-- In the original unrescaled coordinates the radius multiplies the
 value, and the slope alone multiplies the differential. The result
@@ -250,5 +272,63 @@ theorem history_terminal_displacement {M : Type*} [TopologicalSpace M] [ChartedS
   obtain ⟨main,strong,tangent⟩ := profiles w J phase event valid covered
   exact (terminalDisplacement_low_order m s t move w e valid.openDomain valid.observed valid.C_ge
     valid.μ_pos.le valid.μ_le main strong tangent read).2
+
+/-- Price all centers before choosing the covering windows. Only the
+material atlas is finite. In particular the index of the eventual
+cover need not be finite and its members can have different grades. -/
+theorem history_terminal_displacement_on_priced_atlas
+    {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M] [Fintype «ι»]
+    (e : «ι» → OpenPartialHomeomorph M (Eu n))
+    (φ : «ι» → Lab → Eu n → ℝ) (ψ : «ι» → MainPacket.Event Lab d → Eu n → ℝ)
+    (init : «ι» → MainPacket.Event Lab d → ℝ) (K U : «ι» → Set (Eu n))
+    (compact : ∀ i, IsCompact (K i)) (opened : ∀ i, IsOpen (U i)) (inside : ∀ i, K i ⊆ U i)
+    (hφ : ∀ i j, ContDiffOn ℝ ∞ (φ i j) (U i)) (hψ : ∀ i o, ContDiffOn ℝ ∞ (ψ i o) (U i))
+    (mainCap tangentCap columnCap : «ι» → ℝ) :
+    ∃ B ≥ (0 : ℝ), ∀ {L : Type*} (patch : L → «ι»)
+      (w : L → Window Reg Lab Donor Copy n d N) (grade : L → ℕ)
+      (move : M → Eu N) (r : {r : ℝ // 0 < r}) (μ : ℝ),
+      (∀ l, (w l).main.phase = φ (patch l)) →
+      (∀ l, (w l).main.eventPhase = ψ (patch l)) →
+      (∀ l, (w l).Valid (grade l) (K (patch l)) (U (patch l)) (init (patch l))) →
+      (∀ l, (w l).scale = r ∧ (w l).μ = μ) →
+      (∀ l, (w l).mainPrices.total ≤ mainCap (patch l) ∧
+        (w l).tangentPrices.total ≤ tangentCap (patch l) ∧
+        ∀ j, (w l).columnPrice j ≤ columnCap (patch l)) →
+      (∀ l y, y ∈ (w l).domain →
+        move ((e (patch l)).symm ((w l).point y)) = ((w l).scale:ℝ) • (w l).Z y) →
+      (∀ x : M, ∃ l y, y ∈ (w l).observations ∧ (e (patch l)).symm ((w l).point y) = x) →
+      (∀ x, ‖move x‖ ≤ (r:ℝ)*μ*B) ∧
+      ∀ l y, y ∈ (w l).observations →
+        ‖fderiv ℝ (move ∘ ((e (patch l)).symm : Eu n → M)) ((w l).point y)‖ ≤ μ*B := by
+  classical
+  choose m s t hm hs ht buy using fun i => history_terminal_profile_prices_of_bounds
+    (Reg := Reg) (d := d) (N := N) (Donor := Donor) (Copy := Copy)
+    (φ i) (ψ i) (init i) (K i) (U i) (compact i) (opened i) (inside i) (hφ i) (hψ i)
+    (mainCap i) (tangentCap i) (columnCap i)
+  let cost := fun i => m i + s i + t i
+  have nn (i) : 0 ≤ cost i := add_nonneg (add_nonneg (hm i) (hs i)) (ht i)
+  refine ⟨∑ i, cost i, Finset.sum_nonneg (fun i _ => nn i), ?_⟩
+  intro L patch w grade move r μ phase event valid scales prices read cover
+  have point (l : L) (y : Eu n) (hy : y ∈ (w l).observations) :
+      ‖move ((e (patch l)).symm ((w l).point y))‖ ≤ (r:ℝ)*μ*(∑ i, cost i) ∧
+      ‖fderiv ℝ (move ∘ ((e (patch l)).symm : Eu n → M)) ((w l).point y)‖ ≤ μ*(∑ i, cost i) := by
+    obtain ⟨main,strong,tangent⟩ := buy (patch l) (w l) (grade l) (phase l) (event l)
+      (valid l) (prices l).1 (prices l).2.1 (prices l).2.2
+    have loc := (terminalDisplacement_low_order (m (patch l)) (s (patch l)) (t (patch l))
+      move (w l) (e (patch l)) (valid l).openDomain (valid l).observed (valid l).C_ge
+      (valid l).μ_pos.le (valid l).μ_le main strong tangent (read l)).2 y hy
+    have cap : cost (patch l) ≤ ∑ i, cost i :=
+      Finset.single_le_sum (fun i _ => nn i) (Finset.mem_univ (patch l))
+    have slope := mul_le_mul_of_nonneg_left cap (valid l).μ_pos.le
+    have value := loc.1.trans (mul_le_mul_of_nonneg_left slope (w l).scale.property.le)
+    have deriv := loc.2.trans slope
+    constructor
+    · simpa only [(scales l).1, (scales l).2, mul_assoc] using value
+    · simpa only [(scales l).2] using deriv
+  constructor
+  · intro x
+    obtain ⟨l,y,hy,rfl⟩ := cover x
+    exact (point l y hy).1
+  · exact fun l y hy => (point l y hy).2
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
