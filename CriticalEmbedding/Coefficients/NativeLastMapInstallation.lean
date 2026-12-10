@@ -330,7 +330,7 @@ theorem funded_last_map_height (t : Fin (bCount+1) → ℝ) (base : Installation
   obtain ⟨ins,len,maps,diff⟩ := install_projected_history g Pheight (criticalHeightReadout_norm_le n h₇)
     innerData paid physical Fout width α pulseWidth αp base terminalWidth αt A Kpre Kterm lower cb db
     hA hl hp ht hbase short μpos small atlas.chart (fun i => Ksup i) atlas.smoothChart
-    (fun i h => U.patch_target i (U.observes i h)) (buffered_cutoff_cover atlas) half
+    (fun i => (U.observes i).trans (U.patch_target i)) (buffered_cutoff_cover atlas) half
     (fun i y hy => floor i y (U.observes i hy)) ⟨paidD,paidV⟩
     (fun j hj => (prefixReg j hj).1) (fun j _ => by rw [matchRates j]; exact (prefixCost j).1)
     (fun j _ i y hy => by rw [matchRates j]; exact (prefixCost j).2 i y (U.observes i hy)) smooth pos (fun i y hy => (atPoint i y hy).2)
