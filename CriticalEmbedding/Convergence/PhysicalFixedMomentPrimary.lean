@@ -10,40 +10,52 @@ noncomputable section
 open Set Filter Function Manifold IsManifold Bundle MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Offline
 open scoped BigOperators ContDiff Topology NNReal
 namespace CriticalEmbedding.Convergence
-open Endpoint Installation Correction.Phase1 Smoothing
-variable {n N : ℕ} {M ι Θ V : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
-    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [Fintype ι]
+open Endpoint Installation Correction.Phase1 Smoothing CriticalEmbedding.Phase1
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+variable {n N : ℕ} {M «ι» Θ V : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [Fintype «ι»]
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,X)
 local notation "IY" => 𝓘(ℝ,Y)
 local notation "Key" => (ℕ ⊕ ℕ)
-local notation "Site" => MixedPhysicalSite Key ι n M
+local notation "Site" => MixedPhysicalSite Key «ι» n M
 local notation "Pos" => {d : ℝ // 0 < d}
 local notation "oneWidth" => (⟨1,one_pos⟩ : Pos)
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 set_option maxHeartbeats 1000000
 set_option synthInstance.maxHeartbeats 100000
 
+@[reducible] private local instance pfmChartFormNorm (n : ℕ) : NormedAddCommGroup (ChartForm (E n)) :=
+  inferInstanceAs (NormedAddCommGroup (E n →L[ℝ] StrongDual ℝ (E n)))
+@[reducible] private local instance pfmChartFormSpace (n : ℕ) : NormedSpace ℝ (ChartForm (E n)) :=
+  inferInstanceAs (NormedSpace ℝ (E n →L[ℝ] StrongDual ℝ (E n)))
+
+private local instance pfmFinMetric (N : ℕ) : MetricSpace (Fin N) :=
+  (MetricSpace.induced (fun i : Fin N => (i.val : ℝ)) (Nat.cast_injective.comp Fin.val_injective) inferInstance).replaceTopology
+    (by ext s; simp [isOpen_discrete])
+
 /-- The inputs of one placement are native and precede the quadrature
 rule. The real and imaginary profiles are multiplied by the same
 compact cutoff. -/
 structure FixedGaussianMaterial (site : Site) where
-  source : ι
+  source : «ι»
   center : X
   width : Pos
   frequency : StrongDual ℝ X
   cutoff : X → ℝ
   regular : ContDiff ℝ ∞ cutoff
   compact : HasCompactSupport cutoff
-  cosine sine : X → Y
+  cosine : X → Y
+  sine : X → Y
   cosine_regular : ContDiff ℝ ∞ cosine
   sine_regular : ContDiff ℝ ∞ sine
   target : primaryCutoffBody cutoff center width ⊆ (site.chart source).target
   window : (site.chart source).symm '' primaryCutoffBody cutoff center width ⊆ site.window source
 
 namespace FixedGaussianMaterial
-variable {site : Site} (D : FixedGaussianMaterial site)
+variable {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M} (D : FixedGaussianMaterial site)
 abbrev chart := site.chart D.source
 abbrev body := primaryCutoffBody D.cutoff D.center D.width
 def realShape := D.cutoff • D.cosine
@@ -174,7 +186,7 @@ end FixedGaussianMaterial
 section Rule
 variable [MeasurableSpace Θ] [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 variable {μ : Measure Θ} {φ : Θ → V}
-variable (site : Site) (D : Θ → FixedGaussianMaterial site) (R : PositiveMomentRule μ φ N)
+variable (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (D : Θ → FixedGaussianMaterial site) (R : PositiveMomentRule μ φ N)
 local notation "G₀" => FixedGaussianMaterial.family D
 local notation "D₀" => (fun i : Fin N ↦ D (R.node i))
 
@@ -189,21 +201,25 @@ def fixedGaussianMaterial_waves (other : Key → ℝ) : Key → ℝ
   | .inl i => if h : i < N then ((D₀ ⟨i,h⟩).width:ℝ)^2 else other (.inl i)
   | .inr i => other (.inr i)
 
-variable (other : Key → M → ℝ) (wOther : Key → ℝ)
+variable (other : (ℕ ⊕ ℕ) → M → ℝ) (wOther : (ℕ ⊕ ℕ) → ℝ)
 local notation "Φ₀" => fixedGaussianMaterial_phases site D R other
-local notation "λ₀" => fixedGaussianMaterial_waves site D R wOther
-local notation "L₀" => site.withMaterialPhases Φ₀ λ₀
+local notation "waveReg₀" => fixedGaussianMaterial_waves site D R wOther
+local notation "L₀" => site.withMaterialPhases Φ₀ waveReg₀
 local notation "w₀" => (fun i : Fin N ↦ ((D₀ i).width:ℝ)^2)
 
 @[simp] theorem fixedGaussianMaterial_phase_node (i : Fin N) : Φ₀ (.inl i.val) = (D₀ i).extension.phase := by
   simp [fixedGaussianMaterial_phases,i.isLt]
-@[simp] theorem fixedGaussianMaterial_wave_node (i : Fin N) : λ₀ (.inl i.val) = w₀ i := by
+@[simp] theorem fixedGaussianMaterial_wave_node (i : Fin N) : waveReg₀ (.inl i.val) = w₀ i := by
   simp [fixedGaussianMaterial_waves,i.isLt]
 
 local notation "cells" => (fixedLabelCells N)
-local notation "Gᵣ" => (G₀.select R.node)
+local notation "Gᵣ" => ((G₀).select R.node)
 variable {m l : ℕ} {K fee : ℝ}
-variable (cost : SampledPrimaryCosts cells R.indexMass id Gᵣ w₀ L₀ m l K fee)
+variable (cost : SampledPrimaryCosts (fixedLabelCells N) R.indexMass id
+  ((FixedGaussianMaterial.family D).select R.node)
+  (fun i : Fin N ↦ ((D (R.node i)).width:ℝ)^2)
+  (site.withMaterialPhases (fixedGaussianMaterial_phases site D R other)
+    (fixedGaussianMaterial_waves site D R wOther)) m l K fee)
 
 /-- Use the original fixed-rule primary cover. Both support premises
 follow from the compact native cutoff on the very fields in the
@@ -232,7 +248,7 @@ theorem fixedGaussianMaterial_slow_read (i : Fin N) (x : X) (hx : x ∈ (D₀ i)
     let B := D₀ i
     let e := B.chart
     let U : MixedPhysicalWeight Key n M := ⟨R.weightField G₀ w₀,sampledPrimaryLabel⟩
-    let tab := WeightCarrierTable.integer U.weight U.label (L₀.phase B.source) (L₀.wavelength B.source)
+    let tab := WeightCarrierTable.integer U.weight U.label ((L₀).phase B.source) ((L₀).wavelength B.source)
     let y := GaussianPrimary.offset B.center B.width x
     let slow := gaussianSlowPair B.frequency B.realShape B.imagShape B.width y
     fullIntegerVelocityOperators tab e x (some i) =
@@ -248,11 +264,11 @@ theorem fixedGaussianMaterial_slow_read (i : Fin N) (x : X) (hx : x ∈ (D₀ i)
     let k : Key := .inl i.val
     let l : Key →₀ ℤ := Finsupp.single k 1
     have support : l.support = {k} := by simp [l]
-    have letter : (L₀.phase B.source k x) = GaussianPrimary.phase B.frequency B.center x := by
+    have letter : ((L₀).phase B.source k x) = GaussianPrimary.phase B.frequency B.center x := by
       change Φ₀ (.inl i.val) (B.chart.symm x) = _
       rw [fixedGaussianMaterial_phase_node]
       exact B.extension.agrees hx
-    change (∏ t ∈ l.support,Complex.exp (Complex.I*((L₀.phase B.source t x/λ₀ t:ℝ):ℂ))^(l t)) = _
+    change (∏ t ∈ l.support,Complex.exp (Complex.I*(((L₀).phase B.source t x/waveReg₀ t:ℝ):ℂ))^(l t)) = _
     simp only [support,Finset.prod_singleton,l,Finsupp.single_eq_same,zpow_one,letter,k,fixedGaussianMaterial_wave_node,
       mul_comm Complex.I]
   have native := R.gaussian_full_velocities G₀ w₀ e (nativeChart_mem_maximalAtlas (site.atlas.smoothChart B.source) _ _)
@@ -265,10 +281,10 @@ theorem fixedGaussianMaterial_slow_read (i : Fin N) (x : X) (hx : x ∈ (D₀ i)
 /-- The native chart is fixed for one angular rule at a lattice
 center. All its marked angular envelopes retain their original phases
 on the intersection of their open buffers. -/
-def fixedGaussianMaterial_placements (s : ι) (same : ∀ i : Fin N, (D₀ i).source = s)
+def fixedGaussianMaterial_placements (s : «ι») (same : ∀ i : Fin N, (D₀ i).source = s)
     (Ω : Set X) (buffer : ∀ i : Fin N, Ω ⊆ (D₀ i).extension.buffer) :
     let U : MixedPhysicalWeight Key n M := ⟨R.weightField G₀ w₀,sampledPrimaryLabel⟩
-    let tab := WeightCarrierTable.integer U.weight U.label (L₀.phase s) (L₀.wavelength s)
+    let tab := WeightCarrierTable.integer U.weight U.label ((L₀).phase s) ((L₀).wavelength s)
     GaussianPrimaryPlacements R G₀ w₀ (site.chart s) tab Ω := by
   classical
   intro U tab
@@ -286,11 +302,11 @@ def fixedGaussianMaterial_placements (s : ι) (same : ∀ i : Fin N, (D₀ i).so
     let k : Key := .inl i.val
     let l : Key →₀ ℤ := Finsupp.single k 1
     have support : l.support = {k} := by simp [l]
-    have letter : L₀.phase s k x = GaussianPrimary.phase B.frequency B.center x := by
+    have letter : (L₀).phase s k x = GaussianPrimary.phase B.frequency B.center x := by
       change Φ₀ (.inl i.val) ((site.chart s).symm x) = _
       rw [← chartEq i,fixedGaussianMaterial_phase_node]
       exact B.extension.agrees (buffer i hx)
-    change (∏ t ∈ l.support,Complex.exp (Complex.I*((L₀.phase s t x/λ₀ t:ℝ):ℂ))^(l t)) = _
+    change (∏ t ∈ l.support,Complex.exp (Complex.I*(((L₀).phase s t x/waveReg₀ t:ℝ):ℂ))^(l t)) = _
     simp only [support,Finset.prod_singleton,l,Finsupp.single_eq_same,zpow_one,letter,k,fixedGaussianMaterial_wave_node,
       mul_comm Complex.I]
 
@@ -298,7 +314,7 @@ def fixedGaussianMaterial_placements (s : ι) (same : ∀ i : Fin N, (D₀ i).so
 actual positive weights pays sqrt(N), even when some marks coincide.
 This uses the rule's own full-table constructor. A collection of
 different spatial centers still has its separate spatial count. -/
-theorem fixedGaussianMaterial_angular_table (s : ι) (same : ∀ i : Fin N, (D₀ i).source = s)
+theorem fixedGaussianMaterial_angular_table (s : «ι») (same : ∀ i : Fin N, (D₀ i).source = s)
     (Ω Z : Set X) (buffer : ∀ i : Fin N, Ω ⊆ (D₀ i).extension.buffer)
     (openΩ : IsOpen Ω) (inside : Z ⊆ Ω) (target : Ω ⊆ (site.chart s).target)
     (k : ℕ) (ell : Pos) (C H : ℝ) (c0 : 0 ≤ C) (h1 : 1 ≤ H) (widths : ∀ i, (ell:ℝ)/(D₀ i).width ≤ H)
@@ -307,7 +323,7 @@ theorem fixedGaussianMaterial_angular_table (s : ι) (same : ∀ i : Fin N, (D�
       let slow := gaussianSlowPair B.frequency B.realShape B.imagShape B.width
       ‖iteratedFDeriv ℝ j (fun u ↦ (slow u).1) t‖ ≤ C ∧ ‖iteratedFDeriv ℝ j (fun u ↦ (slow u).2) t‖ ≤ C) :
     let U : MixedPhysicalWeight Key n M := ⟨R.weightField G₀ w₀,sampledPrimaryLabel⟩
-    let tab := WeightCarrierTable.integer U.weight U.label (L₀.phase s) (L₀.wavelength s)
+    let tab := WeightCarrierTable.integer U.weight U.label ((L₀).phase s) ((L₀).wavelength s)
     let fees := Option.elim' 0 (fun i : Fin N ↦ Real.sqrt (R.weight i)*((max 1 ((ell:ℝ)/(D₀ i).width))^k*C))
     FullVelocityJetTable tab (site.chart s) k ell Ω Z fees ∧ (∑ i,fees i) ≤ Real.sqrt N*(H^k*C) := by
   intro U tab fees
@@ -345,8 +361,8 @@ def fixedGaussianMaterial_sampled_source (i : Fin N) (order : ℕ) (cut shape : 
     ForcingJet (order+1) oneWidth univ Z B.cutoff cut →
     ForcingJet (order+1) oneWidth univ Z (fun y ↦ GaussianPrimary.envelope y • B.cosine y) shape →
     ForcingJet (order+1) oneWidth univ Z (fun y ↦ GaussianPrimary.envelope y • B.sine y) shape →
-    SampledGaussianMaterial (L₀.chart B.source) B.body
-      (Gᵣ.realPosition i) (Gᵣ.imagPosition i) (L₀.phase B.source (.inl i.val)) (λ₀ (.inl i.val)) order := by
+    SampledGaussianMaterial ((L₀).chart B.source) B.body
+      ((Gᵣ).realPosition i) ((Gᵣ).imagPosition i) ((L₀).phase B.source (.inl i.val)) (waveReg₀ (.inl i.val)) order := by
   intro B Z cutJet reJet imJet
   have jets := fixedGaussianMaterial_profile (site := site) (B := B) Z cut shape cutJet reJet imJet
   refine ⟨B.center,B.frequency,B.width,fixedGaussianMaterial_wave_node site D R wOther i,
@@ -378,24 +394,24 @@ theorem fixedGaussianMaterial_primary_window (order k : ℕ) (grade : k ≤ orde
       ForcingJet (order+1) oneWidth univ Z (fun t ↦ GaussianPrimary.envelope t • B.sine t) shape)
     (frequencies : ∀ i, ‖(D₀ i).frequency‖ ≤ frequency)
     (charts : returnedVelocityChartPrice (site.atlas.returnedVelocityTransition site.window site.closed site.inside k) k ≤ chart)
-    (b : ι) (z : X) (hz : z ∈ L₀.obs b) :
+    (b : «ι») (z : X) (hz : z ∈ (L₀).obs b) :
     let cover := fixedGaussianMaterial_primaryCover site D R other wOther cost
     let U := (cost.components cells R.indexMass id Gᵣ w₀).selected
     let ell : Pos := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
     let price := sampledPrimarySeedRate (ForcingSeedRate.fixed N) 1 ((2:ℝ≥0)^(order+1)*cut*shape) frequency chart order
-    cover.countRate = N ∧ cover.loss = 0 ∧ L₀.observedVelocityWindow U b k ell price (β+η) 0 z := by
+    cover.countRate = N ∧ cover.loss = 0 ∧ (L₀).observedVelocityWindow U b k ell price (β+η) 0 z := by
   intro cover U ell price
   refine ⟨rfl,rfl,?_⟩
   let raw (i : Fin N) := fixedGaussianMaterial_sampled_source site D R other wOther i order cut shape
     (profile i).1 (profile i).2.1 (profile i).2.2
   have run := sampledPrimary_observed_velocity_window cells R.indexMass id Gᵣ (fun _ ↦ 1) w₀
-    site Φ₀ λ₀ (m := m) (d := l) (K := K) (fee := fee)
+    site Φ₀ waveReg₀ (m := m) (d := l) (K := K) (fee := fee)
   rw [primary_reweight_one] at run
   apply run cost cover order k grade raw (fun i ↦ (D₀ i).window) a β η ha hβ hη x radii kinds y kind
     (ForcingSeedRate.fixed N) 1 ((2:ℝ≥0)^(order+1)*cut*shape) frequency chart le_rfl
     (by change (0:ℝ) ≤ 0*(β+η); simp) _ (fun _ ↦ le_rfl) frequencies charts b z hz
   intro i
-  change Real.sqrt (cells.weight R.indexMass i)*Real.sqrt (1:ℝ) ≤ 1
+  change Real.sqrt ((cells).weight R.indexMass i)*Real.sqrt (1:ℝ) ≤ 1
   rw [R.index_weight,Real.sqrt_one,mul_one]
   exact (Real.sqrt_le_sqrt (R.weight_le_one i)).trans_eq Real.sqrt_one
 
@@ -432,7 +448,7 @@ theorem exists_fixedGaussian_feedback_history
     [MeasurableSpace Θ] [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
     {μ : Measure Θ} {φ : Θ → V} (q N m d : ℕ)
     (j : H ≃ₗ[ℝ] SymmetricSquare X) (dual : Module.Basis J ℝ (StrongDual ℝ X))
-    (basis : Module.Basis J ℝ F) (A : BufferedScalarAtlas ι n M) (geometry : MixedPriceGeometry A)
+    (basis : Module.Basis J ℝ F) (A : BufferedScalarAtlas «ι» n M) (geometry : MixedPriceGeometry A)
     (inverse : Fin 3 → MixedInverseRates) (rates : Fin 3 → MixedStageRates)
     (primaryK primaryFee : ℝ≥0) :
     ∃ K fee : Fin 4 → ℝ≥0, K 0 = primaryK ∧ fee 0 = primaryFee ∧
