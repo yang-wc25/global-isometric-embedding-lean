@@ -193,8 +193,8 @@ private theorem gain_material_price {r : Installation.TerminalMetricBudget.Scale
   exact (JetBudget.add opened inside one (JetBudget.const_smul opened inside _ paid)).le
     (add_le_add_left (mul_le_of_le_one_left paid.2.1 coeff) _)
 
-variable {M Rest : Type*} {m k : ℕ} [Fintype Rest] [TopologicalSpace M] [ChartedSpace X M]
-  [IsManifold 𝓘(ℝ,X) ∞ M]
+variable {M Rest : Type*} {m k : ℕ} [Fintype Rest] [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
+  [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M]
 
 /-- The actual post-pulse trajectory and the actual ordinary cutoff pay
 the derivative of the old gained axis with one full width ratio. The

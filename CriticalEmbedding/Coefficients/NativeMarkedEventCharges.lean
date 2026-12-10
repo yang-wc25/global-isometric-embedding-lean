@@ -19,9 +19,9 @@ variable {n N m J : ℕ} {Reg Ord Res Mode Site Donor Copy : Type*}
 local notation "X" => EuclideanSpace ℝ (Fin n)
 local notation "Out" => EuclideanSpace ℝ (Fin N)
 local notation "Cov" => StrongDual ℝ X
-variable {W : X → Type*} [∀ x,NormedAddCommGroup (W x)] [∀ x,InnerProductSpace ℝ (W x)] [∀ x,CompleteSpace (W x)]
+variable {W : (EuclideanSpace ℝ (Fin n)) → Type*} [∀ x,NormedAddCommGroup (W x)] [∀ x,InnerProductSpace ℝ (W x)] [∀ x,CompleteSpace (W x)]
   {Y : Type*} [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
-variable {r : {r : ℝ // 0<r}} {U K : Set X}
+variable {r : {r : ℝ // 0<r}} {U K : Set (EuclideanSpace ℝ (Fin n))}
 
 private theorem zero_jet (J : ℕ) (r : {r : ℝ // 0<r}) (U K : Set X) :
     JetBudget J r U K (fun _ : X => (0:ℝ)) 0 := by

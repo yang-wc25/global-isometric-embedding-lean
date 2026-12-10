@@ -121,7 +121,7 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM₀" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Nrm" => normalSpace (I := IM₀) f
 
-variable («D» : NativeInventory IM₀ M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ)
+variable («D» : NativeInventory (𝓘(ℝ,CriticalEmbedding.E n)) M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ)
   (z : NativeInteger n pos Nmin) (m : MasterChoices n) (ρ : OldLine n → M → ℝ)
   (θ : Fin 2 → M → ℝ) (ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε : ℝ)
 
@@ -133,9 +133,9 @@ local notation "Target" => CriticalEmbedding.E ((2*n-1)+(«D».beforePulse+1))
 variable (σ : RetainedSite n («D».beforePulse+1) → M → ℝ)
   (strength : ℝ) (weight : Fin 4 → M → ℝ)
   (u : M → ReferenceAmbient n) (height : M → CriticalEmbedding.E («D».beforePulse+1)) (h₀ : ℝ)
-  (hu : ContMDiff IM₀ 𝓘(ℝ,ReferenceAmbient n) ∞ u)
-  (hh : ContMDiff IM₀ 𝓘(ℝ,CriticalEmbedding.E («D».beforePulse+1)) ∞ height)
-  (hi : ∀ x, Injective (mfderiv IM₀ 𝓘(ℝ,ReferenceAmbient n) u x))
+  (hu : ContMDiff (𝓘(ℝ,CriticalEmbedding.E n)) 𝓘(ℝ,ReferenceAmbient n) ∞ u)
+  (hh : ContMDiff (𝓘(ℝ,CriticalEmbedding.E n)) 𝓘(ℝ,CriticalEmbedding.E («D».beforePulse+1)) ∞ height)
+  (hi : ∀ x, Injective (mfderiv (𝓘(ℝ,CriticalEmbedding.E n)) 𝓘(ℝ,ReferenceAmbient n) u x))
   (door : ProjectionDoor (n := n) f u) (weak : Fin 4 → M → ReferenceAmbient n)
   (fields : ReferencePulseFields (f := f) weight weak)
 local notation "mem₄" => (fun (i : Fin 4) (x : M) _ => (And.left (And.right (And.right (And.right fields)))) i x)
@@ -150,19 +150,40 @@ local notation "refMap" => graphRegisteredResidual data₁ f u height h₀ hu hh
 
 variable (radii : Fin «D».beforePulse → Installation.FiniteInstallationFamily.Scale) (slopes : Fin «D».beforePulse → ℝ) (rp : Installation.FiniteInstallationFamily.Scale) (up : ℝ)
 local notation "states" => realize (n := n) data₁ graphCols graph₀ radii slopes rp up
-variable (gap : ∀ j ≤ «D».beforePulse, ProjectionDoor (n := n) (states j).F (states (j+1)).F)
+variable (gap : ∀ j ≤ «D».beforePulse, ProjectionDoor (n := n)
+    ((realize (n := n)
+      (innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight)
+      (actualGraphColumns
+        (innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight) f u height h₀ hi door weak
+        ((fun (i : Fin 4) (x : M) _ => (And.left (And.right (And.right (And.right fields)))) i x)))
+      (Reference.referenceGraph u height h₀) radii slopes rp up) j).F
+    ((realize (n := n)
+      (innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight)
+      (actualGraphColumns
+        (innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight) f u height h₀ hi door weak
+        ((fun (i : Fin 4) (x : M) _ => (And.left (And.right (And.right (And.right fields)))) i x)))
+      (Reference.referenceGraph u height h₀) radii slopes rp up) (j+1)).F)
 local notation "endState" => states («D».beforePulse+1)
 local notation "endCarry" => realize_carries data₁ graphCols graph₀ radii slopes rp up graphValid gap («D».beforePulse+1)
 local notation "prior" => states «D».beforePulse
 local notation "splitAt" => realizedTerminalSplit data₁ f u height h₀ hu hh hi door weak mem₄ bound₄ unit₄ radii slopes rp up gap
 local notation "fraction" => fun i : Fin «D».beforePulse => donorFraction σ target₀ i.castSucc
 
-variable {q : ℕ} (names : Fin q ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Rest))
-  (S : ∀ x, CriticalEmbedding.E q →ₗᵢ[ℝ] normalSpace (I := IM₀) graph₀ x)
-  (basis : ∀ x, CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x)
-  (same : recipeInitialColumns names graph₀ S (Installation.FiniteInstallationFamily.InitialColumns.weak graphCols) = graphCols)
-  (horizontal : ∀ x (j : Rest), (S x ((EuclideanSpace.basisFun (Fin q) ℝ) (names.symm (.inr (.inr j))))).val =
-    (refMap x (basis x ((EuclideanSpace.basisFun Rest ℝ) j))).val)
+variable {q : ℕ} (names : Fin q ≃ Fin «D».beforePulse ⊕ (Unit ⊕ (Fin ((2*n-1)-n))))
+  (S : ∀ x, CriticalEmbedding.E q →ₗᵢ[ℝ] normalSpace (I := (𝓘(ℝ,CriticalEmbedding.E n))) (Reference.referenceGraph u height h₀) x)
+  (basis : ∀ x, CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] (normalSpace (I := (𝓘(ℝ,CriticalEmbedding.E n))) f) x)
+  (same : recipeInitialColumns names (Reference.referenceGraph u height h₀) S
+    (Installation.FiniteInstallationFamily.InitialColumns.weak
+      (actualGraphColumns
+        (innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight) f u height h₀ hi door weak
+        ((fun (i : Fin 4) (x : M) _ => (And.left (And.right (And.right (And.right fields)))) i x)))) =
+      (actualGraphColumns
+        (innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight) f u height h₀ hi door weak
+        ((fun (i : Fin 4) (x : M) _ => (And.left (And.right (And.right (And.right fields)))) i x))))
+  (horizontal : ∀ x (j : (Fin ((2*n-1)-n))), (S x ((EuclideanSpace.basisFun (Fin q) ℝ) (names.symm (.inr (.inr j))))).val =
+    ((graphRegisteredResidual (innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight) f u height h₀ hu hh hi door weak
+      ((fun (i : Fin 4) (x : M) _ => (And.left (And.right (And.right (And.right fields)))) i x))) x
+      (basis x ((EuclideanSpace.basisFun (Fin ((2*n-1)-n)) ℝ) j))).val)
 local notation "carried" => recipeCarriedAxes graph₀ S endState endCarry
 local notation "pulseVector" => fun x => pulseK data₁ graphCols prior (x,(rp:ℝ)⁻¹*Installation.FiniteInstallationFamily.Recipe.pulsePhase data₁ x)
 

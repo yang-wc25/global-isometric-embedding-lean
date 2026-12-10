@@ -23,9 +23,9 @@ local notation "X" => CriticalEmbedding.E n
 local notation "Y" => CriticalEmbedding.E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,X)
 variable {atlas : BufferedScalarAtlas «ι» n M} (U : PrefixChartCollars atlas m)
-  (data : Recipe M m k) (bank : InitialColumns M (criticalDim n) m k) (F : M → Y)
-  (J : ℕ) (t : Fin (m+1) → ℝ) (τ target A : ℝ) (base : Scale)
-  (width : Fin m → Scale) (pulse terminal : Scale)
+  (data : Recipe M m k) (bank : InitialColumns M (criticalDim n) m k) (F : M → (CriticalEmbedding.E (criticalDim n)))
+  (J : ℕ) (t : Fin (m+1) → ℝ) (τ target A : ℝ) (base : FiniteInstallationFamily.Scale)
+  (width : Fin m → FiniteInstallationFamily.Scale) (pulse terminal : FiniteInstallationFamily.Scale)
 local notation "ratio" => (fun i : Fin m => prefixRatio t i.castSucc)
 local notation "pRatio" => prefixRatio t (Fin.last m)
 local notation "tRatio" => totalRatio τ t
@@ -87,7 +87,7 @@ def PrefixC1Displacement (fee : ℝ) : Prop :=
     ∀ i y,y∈U.patch i → ‖fderiv ℝ ((sequence₀ j).F ∘ ((atlas.chart i).symm : X → M)) y-
       fderiv ℝ (F ∘ ((atlas.chart i).symm : X → M)) y‖≤fee*A
 
-private theorem first_jet_price {r : Scale} {O : Set X} {F : X → ℝ} {R : ℝ} {j : ℕ}
+private theorem first_jet_price {r : FiniteInstallationFamily.Scale} {O : Set X} {F : X → ℝ} {R : ℝ} {j : ℕ}
     (hj : 1≤j) (h : WeightedJetBound j r O F R) : WeightedJetBound 1 r O F R :=
   ⟨h.1,fun k hk y hy => h.2 k (hk.trans hj) y hy⟩
 
@@ -116,9 +116,9 @@ theorem elect_native_preterminal_early_height
     ∃ P> (0:ℝ),∃ C>0,∃ fee>0,∃ maxA>0,∀ target>0,∀ τ∈Ioc (0:ℝ) 1,
       ∃ t : Fin (m+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ err> (0:ℝ),
         ∀ A∈Ioc 0 (min 1 maxA),∀ (bank : InitialColumns M (criticalDim n) m k) (F : M → Y),
-        bank.Valid (n := n) data F → ∀ base : Scale,(base:ℝ)≤1 →
+        bank.Valid (n := n) data F → ∀ base : FiniteInstallationFamily.Scale,(base:ℝ)≤1 →
         PrefixInitialData U data bank F J A base upper lower R err →
-        ∃ (width : Fin m → Scale) (pulse terminal : Scale),
+        ∃ (width : Fin m → FiniteInstallationFamily.Scale) (pulse terminal : FiniteInstallationFamily.Scale),
           NativePrefixPayment U data bank F J t τ target A base width pulse terminal ∧
           FixedPrefixChartPrices U data bank F J t τ target A base width pulse upper lower P C err ∧
           PrefixC1Displacement U data bank F t A base width pulse fee := by
@@ -218,9 +218,9 @@ theorem elect_native_preterminal_early
     ∃ P> (0:ℝ),∃ C>0,∃ maxA>0,∀ target>0,∀ τ∈Ioc (0:ℝ) 1,
       ∃ t : Fin (m+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ err> (0:ℝ),
         ∀ A∈Ioc 0 (min 1 maxA),∀ (bank : InitialColumns M (criticalDim n) m k) (F : M → Y),
-        bank.Valid (n := n) data F → ∀ base : Scale,(base:ℝ)≤1 →
+        bank.Valid (n := n) data F → ∀ base : FiniteInstallationFamily.Scale,(base:ℝ)≤1 →
         PrefixInitialData U data bank F J A base upper lower R err →
-        ∃ (width : Fin m → Scale) (pulse terminal : Scale),
+        ∃ (width : Fin m → FiniteInstallationFamily.Scale) (pulse terminal : FiniteInstallationFamily.Scale),
           NativePrefixPayment U data bank F J t τ target A base width pulse terminal ∧
           FixedPrefixChartPrices U data bank F J t τ target A base width pulse upper lower P C err := by
   obtain ⟨P,hP,C,hC,fee,hfee,amax,ha,run⟩ :=
@@ -241,9 +241,9 @@ theorem elect_native_preterminal_ratios
     (upper lower R : ℝ) (hl : 0<lower) (hR : 0≤R) (goal : 0<target) (tau : τ∈Ioc 0 1) :
     ∃ t : Fin (m+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA> (0:ℝ),∃ err> (0:ℝ),
       ∀ A∈Ioc 0 (min 1 maxA),∀ (bank : InitialColumns M (criticalDim n) m k) (F : M → Y),
-        bank.Valid (n := n) data F → ∀ base : Scale,(base:ℝ)≤1 →
+        bank.Valid (n := n) data F → ∀ base : FiniteInstallationFamily.Scale,(base:ℝ)≤1 →
         PrefixInitialData U data bank F J A base upper lower R err →
-        ∃ (width : Fin m → Scale) (pulse terminal : Scale),
+        ∃ (width : Fin m → FiniteInstallationFamily.Scale) (pulse terminal : FiniteInstallationFamily.Scale),
           NativePrefixPayment U data bank F J t τ target A base width pulse terminal := by
   obtain ⟨_,_,_,_,maxA,ha,early⟩ := elect_native_preterminal_early U data J phase phasePulse upper lower R hl hR
   obtain ⟨t,ht,err,he,pay⟩ := early target goal τ tau

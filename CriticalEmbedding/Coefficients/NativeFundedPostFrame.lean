@@ -25,8 +25,8 @@ local notation "Y" => CriticalEmbedding.E p
 local notation "IM" => 𝓘(ℝ,X)
 local notation "IY" => 𝓘(ℝ,Y)
 
-variable (data : Recipe M m k) (bank : InitialColumns M p m k) (F : M→Y)
-  (e : OpenPartialHomeomorph M X)
+variable (data : Recipe M m k) (bank : InitialColumns M p m k) (F : M→(CriticalEmbedding.E p))
+  (e : OpenPartialHomeomorph M (CriticalEmbedding.E n))
 local notation "inv" => (e.symm : X→M)
 local notation "dᵉ" => data.inChart e
 local notation "bᵉ" => bank.inChart e

@@ -44,7 +44,7 @@ private theorem signed_gram_bound {R cc ss cs sc : ℝ}
 variable {n N m : ℕ} {Reg Ord Res Mode Site : Type*} [Fintype Reg]
 local notation "X" => EuclideanSpace ℝ (Fin n)
 local notation "Out" => EuclideanSpace ℝ (Fin N)
-variable {W : X → Type*} [∀ x,NormedAddCommGroup (W x)] [∀ x,InnerProductSpace ℝ (W x)]
+variable {W : (EuclideanSpace ℝ (Fin n)) → Type*} [∀ x,NormedAddCommGroup (W x)] [∀ x,InnerProductSpace ℝ (W x)]
   [∀ x,CompleteSpace (W x)]
   {Y : Type*} [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
 
