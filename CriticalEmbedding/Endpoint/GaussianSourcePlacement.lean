@@ -527,7 +527,8 @@ variable {G : CenteredGaussianMenu Ω n} {K W : Set (E n)} {ρ : ℝ → ℝ}
 /-- Only the measure, menu, scalar profile and its normalization are
 provided. Source positions, tensor representatives, germs, and all
 leading and higher tensor coefficients will be constructed. -/
-structure GaussianSourceMeasure (A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Ω) where
+structure GaussianSourceMeasure {e : OpenPartialHomeomorph M (E n)}
+    {«D» : NormalMeanChart S k F e σ} (A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Ω) where
   center : X
   assign : X → Option ((z : «D».domain) × (b : Fin (A z).count) × Fin ((A z).menu b).count)
   jacobian : X → ℝ
