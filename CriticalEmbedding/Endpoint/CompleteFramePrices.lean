@@ -564,7 +564,29 @@ private theorem recipeWindow_donorError_eq (w : Window Reg Lab Donor Copy n d p)
     _ = L⁻¹ * inner ℝ (col y) (fderiv ℝ (fderiv ℝ physical) (w.point y) a b) -
         f.modelWeight w.C (payer j) y * fderiv ℝ (f.phase (payer j)) (w.point y) a * fderiv ℝ (f.phase (payer j)) (w.point y) b := by rw [hcoeff]
 
-set_option maxHeartbeats 1400000 in
+section DonorErrorPrice
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private theorem donor_normal_row_price {O S : Set (Eu n)}
+    (opened : IsOpen O) (observed : S ⊆ O)
+    (col : Eu n → Eu p) (err : Eu n → Eu n →L[ℝ] Eu n →L[ℝ] Eu p)
+    (row : Eu n → Eu n →L[ℝ] Eu n →L[ℝ] ℝ) (a e b : ℝ)
+    (axis : JetBudget J nativeScale O S col a)
+    (native : JetBudget J nativeScale O S err (e*b))
+    (same : EqOn row (fun y => normalHessianPair (col y) (err y)) O) :
+    JetBudget J nativeScale O S row (e*((2:ℝ)^J*a*b)) := by
+  have combined : JetBudget J nativeScale O S
+      (fun y => normalHessianPair (col y) (err y)) ((2:ℝ)^J*a*(e*b)) :=
+    JetBudget.bilinear (X := Eu n) (A := Eu p)
+      (B := Eu n →L[ℝ] Eu n →L[ℝ] Eu p) (G := Eu n →L[ℝ] Eu n →L[ℝ] ℝ)
+      opened observed
+      (normalHessianPair : Eu p →L[ℝ] (Eu n →L[ℝ] Eu n →L[ℝ] Eu p) →L[ℝ]
+        (Eu n →L[ℝ] Eu n →L[ℝ] ℝ)) norm_normalHessianPair_le_one axis native
+  have fee : (2:ℝ)^J*a*(e*b) = e*((2:ℝ)^J*a*b) := by ring
+  exact (transfer_native_price opened observed same combined).le fee.le
+
+set_option maxHeartbeats 3000000 in
 theorem recipeWindow_donorError (w : Window Reg Lab Donor Copy n d p) (physical : Eu n → Eu p)
     (f : OldFrame n p q) (payer : Donor → Fin q) (U : Set (Eu n)) (r : Width) (L B axisBill : ℝ)
     (hL : 0<L) (strength : w.μ=L*(w.scale:ℝ)) (small : (w.scale:ℝ)≤r)
@@ -579,12 +601,14 @@ theorem recipeWindow_donorError (w : Window Reg Lab Donor Copy n d p) (physical 
         actual.donorStrength j y • actual.rank j y) (w.eOld*((2:ℝ)^J*axisBill*B)) := by
   intro actual j
   let err := PulseStageMetricBudget.oldError physical L (heldPhysicalArray w f)
-  have native := lastPhysicalBudget_native w U r small inside err _ held
-  have bound := JetBudget.bilinear opened observed normalHessianPair norm_normalHessianPair_le_one (axis (payer j)) native
-  have fee : (2:ℝ)^J*axisBill*(w.eOld*B)=w.eOld*((2:ℝ)^J*axisBill*B) := by ring
-  rw [← fee]
-  have hpt := recipeWindow_donorError_eq w physical f payer L hL strength smooth normal j
-  exact transfer_native_price opened observed hpt bound
+  let col := fun y => f.frame y (EuclideanSpace.basisFun (Fin q) ℝ (payer j))
+  let row := fun y => normalizedNormalShapeRow actual.μ actual.old (actual.donorColumn j) y -
+    actual.donorStrength j y • actual.rank j y
+  exact donor_normal_row_price (J := J) opened observed col (err ∘ w.point) row axisBill w.eOld B
+    (axis (payer j)) (lastPhysicalBudget_native w U r small inside err (w.eOld*B) held)
+    (recipeWindow_donorError_eq w physical f payer L hL strength smooth normal j)
+
+end DonorErrorPrice
 
 /-- Pay the actual donor columns' positive derivatives by the
 previous-width ratio. This additional small factor applies to old
