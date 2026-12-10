@@ -648,24 +648,6 @@ theorem sampledPrimary_priced_grid_window_at_material_width (cover : MixedPrimar
     K.primaryCount (mass*mark) shape freq chart countBound lossBound massCap shapeCap freqCap chartBound a z hz
 
 section FineBand
-variable (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) (cost.components cells law pick (G.reweight intensity) waves).selected)
-  (material : ∀ a : Fin cells.count, SampledGaussianMaterial ((site.withMaterialPhases phase wave).chart (cover.source a)) (cover.body a)
-    (G.realPosition (pick a)) (G.imagPosition (pick a)) ((site.withMaterialPhases phase wave).phase (cover.source a) (.inl a.val))
-    (wave (.inl a.val)) order)
-  (carried : ∀ a, ((site.withMaterialPhases phase wave).chart (cover.source a)).symm '' cover.body a ⊆ site.window (cover.source a))
-  (x : Fin cells.count → ℝ) (radii : ∀ a, ((material a).spatial:ℝ) = Real.sqrt (site.amplitude^(x a)))
-  (bands :
-    let params := nativeGridFeedbackParameters (κ := ℕ ⊕ ℕ) («ι» := «ι») (q := q) (M := M)
-      j β basis r m (fun k : Fin 3 ↦ (R k).buffered)
-      ((K.withSampledPrimaryAtMaterialWidth site.atlas site.window site.closed site.inside
-        order mass mark shape freq).physicalAtlasPrices site.atlas site.window site.closed site.inside r m)
-      (nativeGridCountRate «ι» n)
-    ∀ a, x a = blockExponent r ∨ x a = blockExponent r+2*params.β)
-  (countBound : cover.countRate ≤ K.primaryCount.coefficient)
-  (lossBound : (cover.loss:ℝ) ≤ (K.primaryCount.loss:ℝ)*((nativeP).β+(nativeP).η))
-  (lawCap : law.real univ ≤ (mass:ℝ)^2) (markCap : ∀ a, intensity (pick a) ≤ (mark:ℝ)^2)
-  (shapeCap : ∀ a, (material a).profile ≤ shape) (freqCap : ∀ a, ‖(material a).frequency‖ ≤ freq)
-include material carried radii bands countBound lossBound lawCap markCap shapeCap freqCap
 local notation "fineExp" => (blockExponent r+2*(nativeP).β)
 local notation "fineWidth" => (⟨Real.sqrt (site.amplitude^fineExp),
   Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩ : Pos)
@@ -674,6 +656,29 @@ local notation "fineWidth" => (⟨Real.sqrt (site.amplitude^fineExp),
 entry. Its chart tariff uses the reserved derivative order, while its
 amplitude loss is exactly the loss of the observed count. -/
 theorem sampledPrimary_priced_grid_window_at_fine_band
+    (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) (cost.components cells law pick (G.reweight intensity) waves).selected)
+    (material : ∀ a : Fin cells.count, SampledGaussianMaterial ((site.withMaterialPhases phase wave).chart (cover.source a)) (cover.body a)
+      (G.realPosition (pick a)) (G.imagPosition (pick a)) ((site.withMaterialPhases phase wave).phase (cover.source a) (.inl a.val))
+      (wave (.inl a.val)) order)
+    (carried : ∀ a, ((site.withMaterialPhases phase wave).chart (cover.source a)).symm '' cover.body a ⊆ site.window (cover.source a))
+    (x : Fin cells.count → ℝ) (radii : ∀ a, ((material a).spatial:ℝ) = Real.sqrt (site.amplitude^(x a)))
+    (bands :
+      let params := nativeGridFeedbackParameters (κ := ℕ ⊕ ℕ) («ι» := «ι») (q := q) (M := M)
+        j β basis r m (fun k : Fin 3 ↦ (R k).buffered)
+        ((K.withSampledPrimaryAtMaterialWidth site.atlas site.window site.closed site.inside
+          order mass mark shape freq).physicalAtlasPrices site.atlas site.window site.closed site.inside r m)
+        (nativeGridCountRate «ι» n)
+      ∀ a, x a = blockExponent r ∨ x a = blockExponent r+2*params.β)
+    (countBound : cover.countRate ≤ K.primaryCount.coefficient)
+    (lossBound :
+      let params := nativeGridFeedbackParameters (κ := ℕ ⊕ ℕ) («ι» := «ι») (q := q) (M := M)
+        j β basis r m (fun k : Fin 3 ↦ (R k).buffered)
+        ((K.withSampledPrimaryAtMaterialWidth site.atlas site.window site.closed site.inside
+          order mass mark shape freq).physicalAtlasPrices site.atlas site.window site.closed site.inside r m)
+        (nativeGridCountRate «ι» n)
+      (cover.loss:ℝ) ≤ (K.primaryCount.loss:ℝ)*(params.β+params.η))
+    (lawCap : law.real univ ≤ (mass:ℝ)^2) (markCap : ∀ a, intensity (pick a) ≤ (mark:ℝ)^2)
+    (shapeCap : ∀ a, (material a).profile ≤ shape) (freqCap : ∀ a, ‖(material a).frequency‖ ≤ freq)
     (N : ℕ) (grade : N ≤ order) (a : «ι») (z : X) (hz : z ∈ (Lₛ).obs a) :
     (Lₛ).observedVelocityWindow Uₛ a N fineWidth ((nativeBook).2 0) ((nativeP).β+(nativeP).η) 0 z := by
   let chart := sampledPrimaryMaterialChartBudget site.atlas site.window site.closed site.inside order
@@ -693,7 +698,31 @@ theorem sampledPrimary_priced_grid_window_at_fine_band
 /-- An actual fine-band word receives its primary and grid-mask tables at
 the same sample. Its later two slots retain their original stage orders,
 observed fields and prices. -/
-theorem sampledPrimary_fine_grid_point_tables (stage : Fin 3)
+theorem sampledPrimary_fine_grid_point_tables
+    (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) (cost.components cells law pick (G.reweight intensity) waves).selected)
+    (material : ∀ a : Fin cells.count, SampledGaussianMaterial ((site.withMaterialPhases phase wave).chart (cover.source a)) (cover.body a)
+      (G.realPosition (pick a)) (G.imagPosition (pick a)) ((site.withMaterialPhases phase wave).phase (cover.source a) (.inl a.val))
+      (wave (.inl a.val)) order)
+    (carried : ∀ a, ((site.withMaterialPhases phase wave).chart (cover.source a)).symm '' cover.body a ⊆ site.window (cover.source a))
+    (x : Fin cells.count → ℝ) (radii : ∀ a, ((material a).spatial:ℝ) = Real.sqrt (site.amplitude^(x a)))
+    (bands :
+      let params := nativeGridFeedbackParameters (κ := ℕ ⊕ ℕ) («ι» := «ι») (q := q) (M := M)
+        j β basis r m (fun k : Fin 3 ↦ (R k).buffered)
+        ((K.withSampledPrimaryAtMaterialWidth site.atlas site.window site.closed site.inside
+          order mass mark shape freq).physicalAtlasPrices site.atlas site.window site.closed site.inside r m)
+        (nativeGridCountRate «ι» n)
+      ∀ a, x a = blockExponent r ∨ x a = blockExponent r+2*params.β)
+    (countBound : cover.countRate ≤ K.primaryCount.coefficient)
+    (lossBound :
+      let params := nativeGridFeedbackParameters (κ := ℕ ⊕ ℕ) («ι» := «ι») (q := q) (M := M)
+        j β basis r m (fun k : Fin 3 ↦ (R k).buffered)
+        ((K.withSampledPrimaryAtMaterialWidth site.atlas site.window site.closed site.inside
+          order mass mark shape freq).physicalAtlasPrices site.atlas site.window site.closed site.inside r m)
+        (nativeGridCountRate «ι» n)
+      (cover.loss:ℝ) ≤ (K.primaryCount.loss:ℝ)*(params.β+params.η))
+    (lawCap : law.real univ ≤ (mass:ℝ)^2) (markCap : ∀ a, intensity (pick a) ≤ (mark:ℝ)^2)
+    (shapeCap : ∀ a, (material a).profile ≤ shape) (freqCap : ∀ a, ‖(material a).frequency‖ ≤ freq)
+    (stage : Fin 3)
     (grade : quarticFeedbackSourceOrder m dₛ stage ≤ order)
     («D» : MixedIntegerWord Key «ι» S F n q) (fine : «D».exponent = fineExp)
     (o : «ι» → X) (b : Pos) (cell : Fin n → ℤ) (small : (b:ℝ) ≤ 1)
