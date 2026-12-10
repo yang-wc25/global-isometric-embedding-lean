@@ -43,18 +43,19 @@ variable («D» : NativeInventory IM M n pos)
 local notation "Paid" => CriticalEmbedding.E («D».beforePulse+1)
 local notation "Graph" => CriticalEmbedding.E ((2*n-1)+(«D».beforePulse+1))
 
-def inventoryHeight (height : M → CriticalEmbedding.E Q) : M → Paid :=
-  blockIndexIsometry (inventory_height_count «D»).symm ∘ height
+def inventoryHeight (height : M → CriticalEmbedding.E Q) : M → CriticalEmbedding.E («D».beforePulse+1) :=
+  blockIndexIsometry (inventory_height_count (M := M) (n := n) (pos := pos) «D»).symm ∘ height
 
-def inventoryGraphCoordinates (h₇ : 7≤n) : Graph ≃ₗᵢ[ℝ] CriticalEmbedding.E (criticalDim n) :=
-  (blockIndexIsometry (congrArg (fun j => (2*n-1)+j) (inventory_height_count «D»))).trans
+def inventoryGraphCoordinates (h₇ : 7≤n) :
+    CriticalEmbedding.E ((2*n-1)+(«D».beforePulse+1)) ≃ₗᵢ[ℝ] CriticalEmbedding.E (criticalDim n) :=
+  (blockIndexIsometry (congrArg (fun j => (2*n-1)+j) (inventory_height_count (M := M) (n := n) (pos := pos) «D»))).trans
     (criticalGraphCoordinates n h₇)
 
 theorem inventoryGraphCoordinates_graph (h₇ : 7≤n) (f : M → Amb) (height : M → CriticalEmbedding.E Q)
     (s : ℝ) (x : M) : inventoryGraphCoordinates «D» h₇ (referenceGraph f (inventoryHeight «D» height) s x)=
       criticalGraphCoordinates n h₇ (referenceGraph f height s x) := by
   apply congrArg (criticalGraphCoordinates n h₇)
-  exact cast_graph (inventory_height_count «D»).symm f height s x
+  exact cast_graph (inventory_height_count (M := M) (n := n) (pos := pos) «D»).symm f height s x
 
 end InventoryCoordinates
 
@@ -154,8 +155,9 @@ local notation "Gr" => CriticalEmbedding.E OldN
 local notation "Amb" => ReferenceAmbient n
 local notation "N" => criticalDim n
 
-theorem inventory_target_size : OldN=N := by
-  refine (congrArg (fun j : ℕ => (2*n-1)+j) (inventory_height_count «D»)).trans ?_
+theorem inventory_target_size («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) :
+    (2*n-1)+(«D».beforePulse+1)=criticalDim n := by
+  refine (congrArg (fun j : ℕ => (2*n-1)+j) (inventory_height_count (M := M) (n := n) (pos := pos) «D»)).trans ?_
   have dims (d : ℕ) : (2*d-1)+(d-2)*(d-1)/2 = criticalDim d := by
     by_cases hd : 7 ≤ d
     · exact (Phase1Check.reference_inventory d hd).1
@@ -173,7 +175,7 @@ variable {k : ℕ} (data : Recipe M «D».beforePulse k) (cols : InitialColumns 
   (width : Fin «D».beforePulse → Installation.FiniteInstallationFamily.Scale) (slope : Fin «D».beforePulse → ℝ) (r : Installation.FiniteInstallationFamily.Scale) (p : ℝ)
 local notation "J" => inventoryGraphCoordinates «D» h₇
 local notation "hsize" =>
-  Eq.trans (congrArg (fun j : ℕ => (2*n-1)+j) (inventory_height_count «D»))
+  Eq.trans (congrArg (fun j : ℕ => (2*n-1)+j) (inventory_height_count (M := M) (n := n) (pos := pos) «D»))
     (And.left (Phase1Check.reference_inventory n h₇))
 local notation "old" => referenceGraph u (inventoryHeight «D» vertical) s
 local notation "physical" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u vertical s)
@@ -232,8 +234,10 @@ theorem critical_history_incoming (valid : cols.Valid (n := n) data old)
     (carry : Carries (n := n) old (oldRun «D».beforePulse))
     (valid' : (paid).Valid (n := n) data physical)
     (carry' : Carries (n := n) physical (actual «D».beforePulse)) :
-    incomingPulseMark data paid physical (actual «D».beforePulse) valid' carry' r=
-      incomingPulseMark data cols old (oldRun «D».beforePulse) valid carry r := by
+    incomingPulseMark (n := n) (M := M) (m := «D».beforePulse) (k := k) (N := criticalDim n)
+      data paid physical (actual «D».beforePulse) valid' carry' r=
+      incomingPulseMark (n := n) (M := M) (m := «D».beforePulse) (k := k)
+        (N := (2*n-1)+(«D».beforePulse+1)) data cols old (oldRun «D».beforePulse) valid carry r := by
   revert valid' carry'
   rw [←index_graph_placement «D» h₇ u vertical s]
   intro vc cc
