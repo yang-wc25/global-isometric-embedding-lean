@@ -1,4 +1,6 @@
 import CriticalEmbedding.Endpoint.OrdinaryPhaseAnchor
+import CriticalEmbedding.Incidence.RegisteredFundingFrame
+import CriticalEmbedding.Incidence.MeasuringCoupling
 
 /-!
 # The finite installation as the old frame in the terminal window
@@ -19,8 +21,33 @@ open Installation.PolarGap Installation.FirstJetClass Installation.NativeAcceler
 open Convergence Convergence.Smoothing Correction.Phase1 CriticalEmbedding.NewBatch06 Installation.NativeCircleJets
 open scoped ContDiff InnerProductSpace BigOperators Classical Topology
 
+set_option synthInstance.maxHeartbeats 200000
+set_option backward.isDefEq.respectTransparency false
+private abbrev rshMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+private abbrev rshMapSeminorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : SeminormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+private abbrev rshMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
+private abbrev rshMapOpNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : Norm (A →L[ℝ] B) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+attribute [local instance 2300] rshMapNorm rshMapSeminorm rshMapSpace rshMapOpNorm
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
+private local instance rshLinNorm (n p : ℕ) : NormedAddCommGroup (Eu n →L[ℝ] Eu p) := inferInstance
+private local instance rshLinSpace (n p : ℕ) : NormedSpace ℝ (Eu n →L[ℝ] Eu p) := inferInstance
+private local instance rshTensorNorm (n p : ℕ) : NormedAddCommGroup (HeldShapeTensor n p) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance rshTensorSpace (n p : ℕ) : NormedSpace ℝ (HeldShapeTensor n p) :=
+  ContinuousLinearMap.toNormedSpace
+private local instance rshTensorHomNorm (n p q : ℕ) : NormedAddCommGroup (HeldShapeTensor n p →L[ℝ] HeldShapeTensor n q) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance rshTensorHomSpace (n p q : ℕ) : NormedSpace ℝ (HeldShapeTensor n p →L[ℝ] HeldShapeTensor n q) :=
+  ContinuousLinearMap.toNormedSpace
 
 section Positions
 
@@ -56,7 +83,7 @@ theorem strengthRecipe_positive (base : Recipe M m k) (χ : Fin m → M → ℝ)
     exact one_div_pos.mpr h
   · exact add_pos_of_pos_of_nonneg (sub_pos.mpr (lt_of_le_of_ne hi edge)) (div_nonneg lo h.le)
 
-theorem strengthRecipe_smooth [TopologicalSpace M] [ChartedSpace (Eu n) M] (base : Recipe M m k)
+theorem strengthRecipe_smooth [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] (base : Recipe M m k)
     (χ : Fin m → M → ℝ) {C : ℝ} (hC : 1≤C) (i : Fin m)
     (reg : ContMDiff 𝓘(ℝ,Eu n) 𝓘(ℝ,ℝ) ∞ (χ i)) (range : ∀ x, 0≤χ i x ∧ χ i x≤1) :
     ContMDiff 𝓘(ℝ,Eu n) 𝓘(ℝ,ℝ) ∞ ((strengthRecipe base χ C).amplitude i) := by
@@ -112,7 +139,7 @@ end Positions
 section Physical
 
 variable {q m k n p : ℕ} {M Rest : Type*}
-  [TopologicalSpace M] [ChartedSpace (Eu n) M] [IsManifold 𝓘(ℝ,Eu n) ∞ M]
+  [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [IsManifold 𝓘(ℝ,Eu n) ∞ M]
 local notation "IM" => 𝓘(ℝ,Eu n)
 
 /-- These are TB07's actual initial columns obtained from the
@@ -182,7 +209,7 @@ theorem unweightedReaderModel_apply (f : OldFrame n p q) (C : ℝ) (point : Eu n
     unweightedReaderModel f C point y v z = ∑ i : Fin q,
       (f.modelWeight C i y*fderiv ℝ (f.phase i) (point y) v*fderiv ℝ (f.phase i) (point y) z) •
         (f.frame y (EuclideanSpace.basisFun (Fin q) ℝ i)) := by
-  simp only [unweightedReaderModel,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smulRight_apply,smul_smul]
+  simp only [unweightedReaderModel,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smulRight_apply,ContinuousLinearMap.smul_apply,smul_smul]
   apply Finset.sum_congr rfl
   intro i _
   congr 1 <;> ring
@@ -191,7 +218,7 @@ theorem rowReader_on_frameAxis (f : OldFrame n p q) (C : ℝ) (y : Eu n) (i j : 
     f.rowReader C i y (f.frame y (EuclideanSpace.basisFun (Fin q) ℝ j)) =
       if i=j then f.gain C i y • EuclideanSpace.basisFun (Fin q) ℝ i else 0 := by
   let e := EuclideanSpace.basisFun (Fin q) ℝ
-  change inner ℝ (f.frame y (e i)) (f.frame y (e j)) • _ = _
+  change inner ℝ (f.frame y (e i)) (f.frame y (e j)) • (f.gain C i y • e i) = _
   rw [(f.frame y).inner_map_map]
   by_cases eqn : i=j
   · subst j
@@ -207,8 +234,9 @@ theorem rowReader_model (f : OldFrame n p q) (C : ℝ) (point : Eu n → Eu n) (
   rw [unweightedReaderModel_apply,map_sum]
   simp only [map_smul,rowReader_on_frameAxis]
   rw [Finset.sum_eq_single i]
-  · simp only [if_pos rfl,OldFrame.rowModel,ContinuousLinearMap.smulRight_apply,smul_smul]
-    congr 1 <;> ring
+  · rw [if_pos rfl]
+    simp only [OldFrame.rowModel,ContinuousLinearMap.smulRight_apply,ContinuousLinearMap.smul_apply,smul_smul]
+    exact congrArg (· • EuclideanSpace.basisFun (Fin q) ℝ i) (by ring)
   · intro a _ ha
     rw [if_neg (Ne.symm ha),smul_zero]
   · simp
@@ -222,7 +250,7 @@ theorem oldFrame_normalReaders (f : OldFrame n p q) (C : ℝ) (y : Eu n) (E : Su
   have one (i : Fin q) : (f.rowReader C i y).comp E.starProjection = f.rowReader C i y := by
     ext v : 1
     let e := EuclideanSpace.basisFun (Fin q) ℝ i
-    change inner ℝ (f.frame y e) (E.starProjection v) • _ = inner ℝ (f.frame y e) v • _
+    change inner ℝ (f.frame y e) (E.starProjection v) • (f.gain C i y • e) = inner ℝ (f.frame y e) v • (f.gain C i y • e)
     rw [← Submodule.inner_starProjection_left_eq_right,Submodule.starProjection_eq_self_iff.mpr (member i)]
   refine ⟨one,?_⟩
   ext v : 1
@@ -235,7 +263,7 @@ end Model
 section SameHistory
 
 variable {q m k n p : ℕ} {M Rest : Type*} [Fintype Rest]
-  [TopologicalSpace M] [ChartedSpace (Eu n) M] [IsManifold 𝓘(ℝ,Eu n) ∞ M]
+  [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [IsManifold 𝓘(ℝ,Eu n) ∞ M]
 local notation "IM" => 𝓘(ℝ,Eu n)
 
 private theorem actualRecipePhase_chart (φ : M → ℝ) (e : OpenPartialHomeomorph M (Eu n))
@@ -292,18 +320,22 @@ theorem realizedRecipeFrame_heldModel (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Res
     rw [show frame.modelWeight C (names.symm (.inl a)) y = _ from wt,show frame.phase (names.symm (.inl a)) = _ from ph]
     change _ = (data.amplitude a x*mvfderiv IM (data.phase a) x (tangent v)*
       mvfderiv IM (data.phase a) x (tangent z)) • _
-    rw [actualRecipePhase_chart _ e chart _ inside (smooth a) v,actualRecipePhase_chart _ e chart _ inside (smooth a) z]
+    dsimp only [data, x, tangent]
+    rw [show (strengthRecipe base χ C).phase a = base.phase a from rfl]
+    rw [actualRecipePhase_chart (base.phase a) e chart (point y) inside (smooth a) v,actualRecipePhase_chart (base.phase a) e chart (point y) inside (smooth a) z]
   have onePulse : term (names.symm (.inr (.inl ()))) =
       (pulseRow data x (tangent v) (tangent z)*‖accel x‖) • post.read cols.spare x := by
     obtain ⟨_,ph,wt⟩ := recipeTerminalFrame_pulse names data χ C e.symm point (fun y => track (e.symm (point y))) accel y
     have axis : frame.frame y (EuclideanSpace.basisFun (Fin q) ℝ (recipePulseIndex names)) = post.read cols.spare x :=
       (recipeCarriedAxes_pulse names F seed weak _ _ x).trans (congrArg (fun st : State M p => st.read cols.spare x) step)
     change (frame.modelWeight C (recipePulseIndex names) y*fderiv ℝ (frame.phase (recipePulseIndex names)) (point y) v*
-      fderiv ℝ (frame.phase (recipePulseIndex names)) (point y) z) • frame.frame y _ = _
+      fderiv ℝ (frame.phase (recipePulseIndex names)) (point y) z) • frame.frame y (EuclideanSpace.basisFun (Fin q) ℝ (recipePulseIndex names)) = _
     rw [axis,show frame.modelWeight C (recipePulseIndex names) y = _ from wt,show frame.phase (recipePulseIndex names) = _ from ph]
     change _ = ((data.pulseAmplitude x*mvfderiv IM data.pulsePhase x (tangent v)*mvfderiv IM data.pulsePhase x (tangent z))*_) • _
-    rw [actualRecipePhase_chart _ e chart _ inside pulse v,actualRecipePhase_chart _ e chart _ inside pulse z]
-    congr 1 <;> ring
+    dsimp only [data, x, tangent]
+    rw [show (strengthRecipe base χ C).pulsePhase = base.pulsePhase from rfl]
+    rw [actualRecipePhase_chart base.pulsePhase e chart (point y) inside pulse v,actualRecipePhase_chart base.pulsePhase e chart (point y) inside pulse z]
+    exact congrArg (· • post.read cols.spare (e.symm (point y))) (by ring)
   have spare (a : Rest) : term (names.symm (.inr (.inr a))) = 0 := by
     have wt := (recipeTerminalFrame_spare names data χ C e.symm point (fun y => track (e.symm (point y))) accel a y).2
     change (frame.modelWeight C (names.symm (.inr (.inr a))) y * _ * _) • _ = 0
@@ -313,7 +345,7 @@ theorem realizedRecipeFrame_heldModel (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Res
   rw [← names.symm.sum_comp term,Fintype.sum_sum_type,Fintype.sum_sum_type]
   simp only [ordinary,spare,Finset.sum_const_zero,add_zero,Fintype.sum_unique,onePulse]
   change _ = heldModel data cols post m x (tangent v) (tangent z) + _
-  simp [heldModel,post]
+  simp [heldModel,post,accel]
 
 end SameHistory
 
@@ -423,7 +455,7 @@ theorem physicalHeldError_read (w : Window Reg Lab Donor Copy n d p) (f : OldFra
     (normalHessianPair_nativeSecondFormArray physical (w.point y) X axis)
   change inner ℝ X (nativeSecondFormArray physical (w.point y) v z) = inner ℝ X (H v z) at projected
   have ax : A (nativeSecondFormArray physical (w.point y) v z) = A (H v z) := by
-    change inner ℝ X _ • _ = inner ℝ X _ • _
+    change inner ℝ X (nativeSecondFormArray physical (w.point y) v z) • (f.gain w.C i y • EuclideanSpace.basisFun (Fin q) ℝ i) = inner ℝ X (H v z) • (f.gain w.C i y • EuclideanSpace.basisFun (Fin q) ℝ i)
     rw [projected]
   change A ((slope⁻¹ • nativeSecondFormArray physical (w.point y)-heldPhysicalArray w f (w.point y)) v z) =
     w.μ⁻¹ • A (fderiv ℝ (fderiv ℝ (nativePosition physical w.center w.scale)) y v z) -
@@ -460,7 +492,9 @@ theorem isolatedFrameCoordinate_norm (i : Fin q) : ‖isolatedFrameCoordinate i�
   intro v
   let e := EuclideanSpace.basisFun (Fin q) ℝ i
   change ‖inner ℝ e v • e‖ ≤ 1*‖v‖
-  simpa [e,norm_smul] using (norm_inner_le_norm e v)
+  have he : ‖e‖ = 1 := (EuclideanSpace.basisFun (Fin q) ℝ).orthonormal.1 i
+  rw [norm_smul, Real.norm_eq_abs, he, mul_one, one_mul]
+  exact (norm_inner_le_norm (𝕜 := ℝ) e v).trans (by rw [he, one_mul])
 
 theorem isolatedFrameCoordinate_reader (f : OldFrame n p q) (C : ℝ) (i : Fin q) (y : Eu n) :
     (isolatedFrameCoordinate i).comp (f.reader C y) = f.rowReader C i y := by
@@ -520,7 +554,9 @@ theorem recipeMaterialWindow_oldErrors (w : Window Reg Lab Donor Copy n d p) (ph
   have charge : (2:ℝ)^J*A*(w.eOld*B) = w.eOld*((2:ℝ)^J*A*B) := by ring
   refine ⟨reg,charge ▸ combined.2.1,?_⟩
   intro j hj y hy
-  rw [((eqn.eventuallyEq_of_mem (openD.mem_nhds (seen hy))).iteratedFDeriv ℝ j).eq_of_nhds,← charge]
+  rw [((eqn.eventuallyEq_of_mem (openD.mem_nhds (seen hy))).iteratedFDeriv ℝ j).eq_of_nhds]
+  change _ ≤ w.eOld * ((2:ℝ)^J*A*B)
+  rw [← charge]
   exact combined.2.2 j hj y hy
 
 /-- Construct the actual TB07 input record. The independent main-packet
@@ -603,7 +639,7 @@ end Assembly
 
 section NamedFrame
 
-variable {n p q m k : ℕ} {M Rest : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M]
+variable {n p q m k : ℕ} {M Rest : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
   [IsManifold 𝓘(ℝ,Eu n) ∞ M]
 local notation "IM" => 𝓘(ℝ,Eu n)
 
@@ -622,8 +658,7 @@ def ordinaryPositionOrder (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Rest)) (f : Old
       rcases eqn : names i.val with a | u
       · refine ⟨a,Subtype.ext ?_⟩
         exact (names.symm_apply_eq).mpr eqn.symm
-      · have hi := i.property
-        rw [kind] at hi
+      · have hi : recipeKind names i.val = .ordinary := (congrFun kind i.val).symm.trans i.property
         cases u <;> simp [recipeKind,eqn] at hi)).symm
 
 theorem ordinaryPositionOrder_slot (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Rest)) (f : OldFrame n p q)
@@ -649,7 +684,7 @@ theorem recipeTerminalFrame_installed (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Res
       change (frameFromOrdinaryRecipe frame rows data e).phase z = _
       rw [take]
       change _ = recipeRowPhase names data e.symm i
-      simp only [recipeRowPhase,show names i = _ from ord]
+      simp only [recipeRowPhase,show names i = _ from ord]; rfl
     · exact frameFromOrdinaryRecipe_other frame rows data e i hi
   exact congrArg (fun phase => {frame with phase := phase}) phases
 
@@ -695,7 +730,7 @@ end NamedFrame
 section CommonRadius
 
 variable {n q p m k s : ℕ} {M Rest Site Color S : Type*} [Fintype Site]
-  [TopologicalSpace M] [ChartedSpace (Eu n) M]
+  [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
   [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
 
 /-- The universal ordinary-array estimate only needs the position order.
@@ -718,7 +753,7 @@ theorem ordinaryTensor_dependsOnPositions (names : Fin q ≃ Fin m ⊕ (Unit ⊕
   apply Finset.sum_congr rfl
   intro i _
   by_cases hi : f.kind i=.ordinary
-  · have hi' : index.kind i=.ordinary := by simpa only [kind] using hi
+  · have hi' : index.kind i=.ordinary := (congrFun kind i).symm.trans hi
     let a : OrdinaryFramePosition f := ⟨i,hi⟩
     let b : OrdinaryFramePosition index := ⟨i,hi'⟩
     have same : ordinaryPositionOrder names f kind a = ordinaryPositionOrder names index rfl b :=
@@ -744,14 +779,45 @@ private theorem transferJetDifference {X Y : Type*} [NormedAddCommGroup X] [Norm
   have hb := ((ha.sub (hu.sub hv)).hasFDerivAt.congr_of_eventuallyEq germ).differentiableAt
   have der := ((ha.hasFDerivAt.sub hb.hasFDerivAt).fderiv.symm.trans localDiff.fderiv_eq).trans
     (hu.hasFDerivAt.sub hv.hasFDerivAt).fderiv
-  exact ⟨hb,by simp only [Prod.dist_eq,dist_eq_norm,localDiff.eq_of_nhds,der]⟩
+  refine ⟨hb, ?_⟩
+  rw [dist_eq_norm, dist_eq_norm]
+  exact congrArg norm (Prod.ext localDiff.eq_of_nhds der)
 
-open Incidence.FundedInventory Incidence.FundedBaseline Incidence.MasterGroup Incidence.OldClassification Incidence.FundedGraph
+open CriticalEmbedding.Incidence Incidence.FundedInventory Incidence.FundedBaseline Incidence.MasterGroup Incidence.OldClassification Incidence.FundedGraph
 open Incidence.OldRows Incidence.BaselineBlocks Coefficients Coefficients.Continuation
 variable {d v : ℕ} {Reg Lab Donor Copy W N L R U : Type*}
   [Fintype Lab] [Fintype Donor] [Fintype Copy] [Fintype W] [Fintype L] [Fintype R] [Fintype U]
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (h : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n h)) := Fintype.ofFinite _
+private local instance rsh_fintype_inst1 (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
+private local instance rsh_fintype_inst2 (n : ℕ) (h : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n h)) := Fintype.ofFinite _
+
+private theorem rsh_fullRegisteredChartSample_first {pos : 0<n} (ord : Fin v ≃ PhysicalRegisterNames n W)
+    (numbers : PhysicalNumericWeights n U L R) (input : PhysicalRegister.RawNames n W L R U ↪ N)
+    (G : N → M → ℝ) (mark : PhysicalRegister.Mark n s pos W)
+    (banks : Fin 2 → Layout (Fin (count n)) (Quints n) (Triples n))
+    (b : Basis (Fin n) ℝ (Eu n)) (chartInv : Eu n → M) (z : Eu n)
+    (regular : ∀ a, DifferentiableAt ℝ (G (input a) ∘ chartInv) z) (i : Fin s) :
+    let F := fundedBaselineFields ord numbers input G mark banks
+    let first := completeFundedFirst banks mark.enabled mark.shift mark.name (physicalColumnOrder ord)
+    let P := fullRegisteredChartSample ord numbers input G b chartInv z
+    fderiv ℝ (fun y => F (chartInv y) i) z = (terminalCovectorBasis b).equivFun.symm (P.mulVec (first i)) := by
+  intro F first P
+  let weight := registeredFirstWeights ord numbers (first i)
+  let α := fun a j => fderiv ℝ (G (input a) ∘ chartInv) z (b j)
+  let g := fun y a => G (input a) (chartInv y)
+  let dG := ContinuousLinearMap.pi fun a => fderiv ℝ (G (input a) ∘ chartInv) z
+  let V := PhysicalRegister.RawNames n W L R U
+  let H : (V → ℝ) →L[ℝ] ℝ := ∑ a, weight a • ContinuousLinearMap.proj a
+  have Hread (y : V → ℝ) : H y = ∑ a, weight a * y a := by
+    simp only [H, ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply, smul_eq_mul]
+    rfl
+  have gder : HasFDerivAt g dG z := hasFDerivAt_pi.mpr fun a => (regular a).hasFDerivAt
+  have same : (fun y => F (chartInv y) i) = H ∘ g := funext fun y => (Hread (g y)).symm
+  rw [same, (H.hasFDerivAt.comp z gder).fderiv]
+  apply (terminalCovectorBasis b).equivFun.injective
+  rw [LinearEquiv.apply_symm_apply]
+  funext a
+  rw [terminalCovectorBasis_apply]
+  exact (Hread (dG (b a))).trans (registeredFirstWeights_read ord numbers α (first i) a).symm
 
 /-- The radius is chosen before the coupling, the ambient dimension of
 the installation, the old frame, and the terminal window, with a fixed
@@ -807,13 +873,27 @@ theorem registeredReference_commonRadius {pos : 0<n} (j : S ≃ₗ[ℝ] Symmetri
     rw [pointEq]
     exact congrArg (fun A => terminalTensorStressRead j A + terminalTensorStressRead j (nonordinaryTerminalTensor w f x))
       (ordinaryTensor_dependsOnPositions names f kind (phases t) point x)
-  have zero : native 0 = baseline := by
-    simp [native,phases,baseline,localSolvedObservations_zero]
   have reference (x : Eu n) (hx : x ∈ w.domain) :
       ref x = baseline x+terminalTensorStressRead j (nonordinaryTerminalTensor w f x) := by
-    have fit := registeredReferenceShape_anchor j w f rows base slots ord numbers input G mark banks b e layout η x hC
-      (fun i => cutoff i x hx) (fun a => (smooth a).differentiableAt (hO.mem_nhds (by simpa only [pointEq] using into hx)))
-    exact fit.symm.trans (zero ▸ model 0 x hx)
+    have reg : ∀ a, DifferentiableAt ℝ (G (input a) ∘ e.symm) (w.point x) :=
+      fun a => (smooth a).differentiableAt (hO.mem_nhds (by simpa only [pointEq] using into hx))
+    have eqn : ordinaryPhaseTensor f rows (fun i y => F (e.symm y) (slots i)) w.point x =
+        registeredOrdinaryTensor f rows slots b (P (w.point x)) first := by
+      apply Finset.sum_congr rfl
+      intro i _
+      by_cases hi : f.kind i = .ordinary
+      · simp only [dif_pos hi]
+        rw [rsh_fullRegisteredChartSample_first ord numbers input G mark banks b (e.symm : Eu n → M) (w.point x) reg (slots (rows ⟨i, hi⟩))]
+      · simp only [dif_neg hi]
+    have h1 : registeredOrdinaryTensor f rows slots b (P (w.point x)) first =
+        ordinaryPhaseTensor index posOrd (fun i y => F (e.symm y) (slots i)) point x := by
+      rw [← eqn, pointEq]
+      exact ordinaryTensor_dependsOnPositions names f kind (fun i y => F (e.symm y) (slots i)) point x
+    change terminalTensorStressRead j (registeredOrdinaryTensor f rows slots b (P (w.point x)) first + nonordinaryTerminalTensor w f x) =
+      terminalTensorStressRead j (ordinaryPhaseTensor index posOrd (fun i y => F (e.symm y) (slots i)) point x) +
+        terminalTensorStressRead j (nonordinaryTerminalTensor w f x)
+    rw [h1]
+    exact (terminalTensorStressRead j).map_add _ _
   have difference : (fun x => installed x-ref x) =ᶠ[𝓝 y] fun x => native ε x-baseline x := by
     filter_upwards [domain.mem_nhds (within hy)] with x hx
     change terminalModelShape j w _ x-ref x = _
@@ -825,9 +905,10 @@ theorem registeredReference_commonRadius {pos : 0<n} (j : S ≃ₗ[ℝ] Symmetri
   refine ⟨transferred.1,small,?_⟩
   intro Out instA instB T centre ρ guard
   have cmp := (terminalTargetChange_jet T installed ref y hi transferred.1).trans
-    (mul_le_mul_of_nonneg_left small.le (norm_nonneg _))
-  exact lt_of_le_of_lt ((dist_triangle _ (physicalShapeJetAt (fun x => T.comp (ref x)) y) _).trans
-    (add_le_add_right cmp _)) guard
+    (mul_le_mul_of_nonneg_left small.le (ContinuousLinearMap.opNorm_nonneg (terminalTargetChange (S:=S) T)))
+  have tri := dist_triangle (physicalShapeJetAt (fun x => T.comp (installed x)) y)
+    (physicalShapeJetAt (fun x => T.comp (ref x)) y) centre
+  linarith
 
 end CommonRadius
 
@@ -835,7 +916,7 @@ section FittedArray
 
 open Installation.NativeTangentialLeakageJets CriticalEmbedding.NewBatch09
 
-variable {n p m k : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M] [IsManifold 𝓘(ℝ,Eu n) ∞ M]
+variable {n p m k : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [IsManifold 𝓘(ℝ,Eu n) ∞ M]
 local notation "IM" => 𝓘(ℝ,Eu n)
 
 private theorem chartRegular_from_map {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
@@ -901,10 +982,14 @@ theorem inChart_pulseFittedArray (recipe : Recipe M m k) (bank : InitialColumns 
   rw [pulseHeldModel_eq recipe bank F pre r μ valid carry]
   change actualPolarOperator _ _ ((prefixArray data cols loc m x + _) v z) =
     normalTransport (n:=n) pre.F finalG.F (e.symm x) (_+_)
-  rw [normalTransport,Npre,Npost]
+  have hP1 : (normalSpace (I:=IM) pre.F (e.symm x)).starProjection = (firstJetNormal (fderiv ℝ loc.F x)).starProjection := by simp only [Npre]
+  have hP2 : (normalSpace (I:=IM) finalG.F (e.symm x)).starProjection = (firstJetNormal (fderiv ℝ finalL.F x)).starProjection := by simp only [Npost]
+  rw [normalTransport, hP1, hP2]
   apply congrArg
-  simp only [ContinuousLinearMap.add_apply,ContinuousLinearMap.smulRight_apply,smul_smul,samePrefix,scalar,acc]
-  congr 2 <;> ring
+  dsimp only [tx, data] at scalar
+  simp only [ContinuousLinearMap.add_apply,ContinuousLinearMap.smulRight_apply,ContinuousLinearMap.smul_apply,smul_smul,samePrefix,scalar,acc]
+  congr 1
+  exact congrArg (· • pulseK data cols loc (x, (↑r)⁻¹ * recipe.pulsePhase (e.symm x))) (by ring)
 
 /-- Transfer TB07's actual post-pulse error budget, on its open
 physical chart, to the manifold final position and the explicitly
@@ -919,10 +1004,11 @@ theorem inChart_fittedBudget {J : ℕ} (r : FiniteInstallationFamily.Scale) (L b
   have identity : EqOn (PulseStageMetricBudget.oldError physical L model) (PulseStageMetricBudget.oldError localMap L fitted) U := by
     intro x hx
     have germ := positions.eventuallyEq_of_mem (hU.mem_nhds hx)
-    have d := germ.fderiv_eq
-    have dd := (germ.fderiv (𝕜:=ℝ)).fderiv_eq
+    have d := germ.fderiv_eq (𝕜:=ℝ)
+    have dd := (germ.fderiv (𝕜:=ℝ)).fderiv_eq (𝕜:=ℝ)
     unfold PulseStageMetricBudget.oldError nativeSecondFormArray
-    rw [d,dd,rows hx]
+    have hP : (firstJetNormal (fderiv ℝ physical x)).starProjection = (firstJetNormal (fderiv ℝ localMap x)).starProjection := by simp only [d]
+    rw [hP,dd,rows hx]
   have reg := (paid.1.of_le (show (J:ℕ∞ω) ≤ ((J+1:ℕ):ℕ∞ω) by exact_mod_cast Nat.le_succ J)).congr (fun _ hx => identity hx)
   refine ⟨reg,paid.2.1,?_⟩
   intro j hj x hx
@@ -971,7 +1057,7 @@ theorem realizedShapeHistory_fittedBudget {q d J : ℕ} {Rest Reg Lab Donor Copy
     chartRegular_from_map chart opened domain (phase i) (fun _ _ => rfl) hx
   have pulseReg : MDifferentiableAt IM 𝓘(ℝ,ℝ) base.pulsePhase (e.symm x) :=
     chartRegular_from_map chart opened domain pulse (fun _ _ => rfl) hx
-  have step := realize_pulse data cols F r heights rp μ
+  have step := realize_pulse (n:=n) data cols F r heights rp μ
   have afterPulse : (pulseStep (n:=n) data cols (states m) rp μ).InChart post e U := step ▸ after
   have carry := realize_carries data cols F r heights rp μ valid doors m
   ext v z : 2

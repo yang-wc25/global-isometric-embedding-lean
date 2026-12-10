@@ -110,6 +110,39 @@ private theorem recipe_window_of_field_eq {Reg Lab Donor Copy : Type*}
   change {w with old := nativePosition map w.center w.scale, donorPhase := _, donorStrength := _, donorColumn := _} = w
   rw [old,ph,wt,col]
 
+/-- A strength recipe reads the actual final state, even after the target
+is reindexed by an isometry. The ordinary axes are read from the original
+bank, not chosen separately for each observation. -/
+theorem funded_carried_payer_window {n m k N p q d : ℕ} {M Rest Reg Lab Copy : Type*}
+    [TopologicalSpace M] [ChartedSpace (Eu n) M] [IsManifold 𝓘(ℝ,Eu n) ∞ M]
+    [Fintype Lab] [Fintype Copy]
+    (w : Window Reg Lab (Fin m) Copy n d p) (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Rest))
+    (base : Recipe M m k) (χ : Fin m → M → ℝ) (inv : Eu n → M)
+    (targetIso : Eu N ≃ₗᵢ[ℝ] Eu p) (F : M → Eu N)
+    (seed : ∀ x, Eu q →ₗᵢ[ℝ] normalSpace (I := 𝓘(ℝ,Eu n)) F x)
+    (bank : InitialColumns M N m k) (same : recipeInitialColumns names F seed bank.weak = bank)
+    (st : State M N) (carry : Carries (n:=n) F st) (accel : M → Eu N) :
+    let data := strengthRecipe base χ w.C
+    let physical := fun x => targetIso (st.F (inv x))
+    let axes := fun y => targetIso.toLinearIsometry.comp (recipeCarriedAxes F seed st carry (inv (w.point y)))
+    let frame := recipeTerminalFrame names data χ inv w.point axes (fun x => targetIso (accel x))
+    nativePosition physical w.center w.scale = w.old →
+    (∀ j, data.phase j ∘ inv = w.donorPhase j) →
+    (∀ j y, data.amplitude j (inv (w.point y)) = w.donorStrength j y) →
+    (∀ j y, targetIso (st.read (bank.measured j) (inv (w.point y))) = w.donorColumn j y) →
+    recipeMaterialWindow w physical frame (fun j => names.symm (.inl j)) = w := by
+  intro data physical axes frame old ph wt row
+  have readout := recipeTerminalFrame_ordinary names base χ w.C inv w.point axes (fun x => targetIso (accel x))
+  apply recipe_window_of_field_eq w physical frame (fun j => names.symm (.inl j)) old
+  · intro j
+    exact (readout j 0).2.1.trans (ph j)
+  · intro j y
+    exact (readout j y).2.2.trans (wt j y)
+  · intro j y
+    have measured := recipeCarriedAxes_measured names F seed bank.weak st carry j (inv (w.point y))
+    rw [same] at measured
+    exact (congrArg (fun v : Eu N => targetIso v) measured).trans (row j y)
+
 open Installation.NativeCircleJets Installation.NativeCircleStage
   Installation.DonorGramJets Reference GlobalEmbedding.Paper.SymmetricSquareNorms
 
@@ -212,31 +245,21 @@ theorem funded_payer_window_is_recipe {p : ℕ} {Ord : Type*}
       (fun x => targetIso (pulseVector x))
     recipeMaterialWindow w physical F (fun j => names.symm (.inl j)) = w := by
   intro L physical v w F
-  let axes := fun y => targetIso.toLinearIsometry.comp (carried (inv (w.point y)))
-  let accel := fun x => targetIso (pulseVector x)
-  have readings (j : Fin «D».beforePulse) (y : Model) :=
-    recipeTerminalFrame_ordinary names (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight)
-      fraction strength inv w.point axes accel j y
-  apply recipe_window_of_field_eq w physical F (fun j => names.symm (.inl j)) rfl
+  apply funded_carried_payer_window w names
+    (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight)
+    fraction inv targetIso graph₀ S graphCols same endState endCarry pulseVector rfl
   · intro j
-    change F.phase (names.symm (.inl j)) = terminalHistoryPhase data₁ inv j.castSucc
-    simpa only [terminalHistoryPhase, Fin.lastCases_castSucc] using (readings j 0).2.1
+    change (data₁).phase j ∘ inv = terminalHistoryPhase data₁ inv j.castSucc
+    simp only [terminalHistoryPhase, Fin.lastCases_castSucc]
   · intro j y
-    change F.modelWeight strength (names.symm (.inl j)) y =
+    change (data₁).amplitude j (inv (w.point y)) =
       terminalHistoryStrength data₁ graphCols prior rp inv j.castSucc (w.point y)
-    simpa only [terminalHistoryStrength,Fin.lastCases_castSucc,Function.comp_apply] using
-      (readings j y).2.2
+    simp only [terminalHistoryStrength, Fin.lastCases_castSucc, Function.comp_apply]
   · intro j y
     let x := inv (w.point y)
     have split := realizedTerminalSplit_registeredWeak data₁ f u height h₀ hu hh hi door weak
       mem₄ bound₄ unit₄ radii slopes rp up gap x
-    have measured := recipeCarriedAxes_measured names graph₀ S
-      (Installation.FiniteInstallationFamily.InitialColumns.weak graphCols) endState endCarry j x
-    rw [same] at measured
-    have named : carried x (EuclideanSpace.basisFun (Fin q) ℝ (names.symm (.inl j))) =
-        terminalNamedAxis (splitAt x) j.castSucc :=
-      measured.trans (split.2 (some j)).symm
-    exact congrArg (fun z : Target => targetIso z) named
+    exact congrArg (fun z : Target => targetIso z) (split.2 (some j)).symm
 
 end FrameIdentity
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
