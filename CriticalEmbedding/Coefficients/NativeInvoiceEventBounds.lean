@@ -92,7 +92,7 @@ theorem funded_actual_weak_invoice_atoms
   have fix (z : W x) : (Q x).toContinuousLinearMap.adjoint (Q x z)=z :=
     congrArg (fun A : W x →L[ℝ] W x => A z) (Q x).adjoint_comp_self
   constructor <;> change _ • Q x ((Q x).toContinuousLinearMap.adjoint (_ • Q x _))=_ <;>
-    simp only [map_smul,fix,fundedWeakInvoiceAtom,Bool.false_eq_true,if_false,if_true]
+    simp only [map_smul,fix,fundedWeakInvoiceAtom,Bool.false_eq_true,if_false,if_true] <;> rfl
 
 theorem funded_receiver_signed_scalar (T : TerminalFourierData Reg Res Mode (Eu n) W)
     (data : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n))
@@ -172,7 +172,7 @@ theorem funded_masked_harmonic_bound {W Y : Type*} [NormedAddCommGroup W] [Inner
 
 theorem funded_signed_pair_bound {R cc ss cs sc : ℝ}
     (h₁ : |cc|≤R) (h₂ : |ss|≤R) (h₃ : |cs|≤R) (h₄ : |sc|≤R) (k : Fin 4) :
-    | ![(cc+ss)/2,(cc-ss)/2,(sc-cs)/2,(sc+cs)/2] k|≤R := by
+    |(![(cc+ss)/2,(cc-ss)/2,(sc-cs)/2,(sc+cs)/2] k)|≤R := by
   obtain ⟨lo₁,up₁⟩ := abs_le.mp h₁
   obtain ⟨lo₂,up₂⟩ := abs_le.mp h₂
   obtain ⟨lo₃,up₃⟩ := abs_le.mp h₃
@@ -258,7 +258,7 @@ theorem carried_invoice_event_bound (T : TerminalFourierData Reg Res Mode X W)
     (abs_real_inner_le_norm v w).trans (mul_le_mul hv hw (norm_nonneg _) hp)
   cases e with
   | inl e =>
-    change |if p.eventRow (.inl e)=0 then 0 else p.quadCoeff e x|≤_
+    rw [MainPacket.amplitude]
     split_ifs with canceled
     · simpa only [abs_zero] using nonneg
     · refine le_trans ?_ (le_max_left _ V)
@@ -275,7 +275,9 @@ theorem carried_invoice_event_bound (T : TerminalFourierData Reg Res Mode X W)
     | inr i =>
       change |(fundedCarriedMainPacket T H L id).receiverCoeff
         (receivingScale H (fun a y => fundedTerminalNamedAxis (L y) a) size) ((.inr i,h),tag) x|≤_
-      rw [funded_receiver_signed_scalar]
+      have read := funded_receiver_signed_scalar T H L id size i h tag x
+      dsimp only [id_eq] at read
+      rw [read]
       split_ifs
       · exact ((by simpa only [mul_assoc] using receiver i) :
           |-(2:ℝ)*H.masterAmplitude*H.code i.1 i.2.2.1*H.cutoff i.2.1 x*size i.1 x|≤V).trans (le_max_right _ _)
