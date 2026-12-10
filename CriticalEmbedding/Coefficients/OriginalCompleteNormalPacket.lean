@@ -579,7 +579,6 @@ theorem completeSeed_carried_columns (x : M) :
       basis x (EuclideanSpace.basisFun Rest ℝ j)))
     rw [realizedTerminalSplit_apply,map_zero,zero_add]
     have h := horizontal x j
-    dsimp only at h
     rw [graphSplitReader_parts,map_zero,zero_add] at h
     exact congrArg ((endState).G x) h
 
@@ -626,7 +625,9 @@ private theorem fullFrame_paid_coefficients (inv : Model → M) (point : Model �
       change F.gain strength (recipePulseIndex names) y = 1
       simp [F,OldFrame.gain,recipeTerminalFrame,recipeKind,recipePulseIndex]
     refine ⟨form.2.1,?_,?_⟩
-    · simpa only [j,terminalOptionSlot,paidSlotGain,if_pos rfl] using gain
+    · change F.gain strength i y = paidSlotGain «D» σ strength (Fin.last «D».beforePulse) x
+      rw [paidSlotGain,if_pos rfl]
+      exact gain
     · change F.gain strength (recipePulseIndex names) y*F.modelWeight strength (recipePulseIndex names) y = _
       change F.gain strength (recipePulseIndex names) y = 1 at gain
       rw [gain,form.2.2]
@@ -887,12 +888,15 @@ theorem completeFrame_original_stress (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) �
     (materialChartBasis b hx j) (materialChartBasis b hx k) i
   obtain ⟨h,rfl⟩ := names.symm.surjective i
   rcases h with h | (⟨⟩ | h)
-  · simpa only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
-      LinearMap.proj_apply] using (entry.1 (some h)).trans (paid h.castSucc).symm
-  · simpa only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
-      LinearMap.proj_apply] using (entry.1 none).trans (paid (Fin.last «D».beforePulse)).symm
-  · simpa only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
-      ContinuousLinearMap.coe_coe,innerSL_apply_apply] using entry.2 h
+  · simp only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
+      LinearMap.proj_apply]
+    exact (entry.1 (some h)).trans (paid h.castSucc).symm
+  · simp only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
+      LinearMap.proj_apply]
+    exact (entry.1 none).trans (paid (Fin.last «D».beforePulse)).symm
+  · simp only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
+      ContinuousLinearMap.coe_coe,innerSL_apply_apply]
+    exact entry.2 h
 
 end Complete
 
