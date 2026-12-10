@@ -18,11 +18,11 @@ open Installation Installation.NativeAccelerationJets Installation.PolarGap
 
 variable {n m k : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
-  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M] {ι : Type*} [Fintype ι]
+  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M] {«ι» : Type*} [Fintype «ι»]
 local notation "X" => CriticalEmbedding.E n
 local notation "Y" => CriticalEmbedding.E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,X)
-variable {atlas : BufferedScalarAtlas ι n M} (U : PrefixChartCollars atlas m)
+variable {atlas : BufferedScalarAtlas «ι» n M} (U : PrefixChartCollars atlas m)
   (data : Recipe M m k) (bank : InitialColumns M (criticalDim n) m k) (F : M → Y)
   (J : ℕ) (t : Fin (m+1) → ℝ) (τ target A : ℝ) (base : Scale)
   (width : Fin m → Scale) (pulse terminal : Scale)
@@ -91,7 +91,7 @@ private theorem first_jet_price {r : Scale} {O : Set X} {F : X → ℝ} {R : ℝ
     (hj : 1≤j) (h : WeightedJetBound j r O F R) : WeightedJetBound 1 r O F R :=
   ⟨h.1,fun k hk y hy => h.2 k (hk.trans hj) y hy⟩
 
-theorem PrefixChartCollars.patch_subset_domain (i : ι) {j : ℕ} (hj : j≤m) :
+theorem PrefixChartCollars.patch_subset_domain (i : «ι») {j : ℕ} (hj : j≤m) :
     U.patch i⊆U.domain i j := by
   have down (k : ℕ) (hjk : j≤k) (hkm : k≤m) : U.domain i k⊆U.domain i j := by
     induction k with
@@ -122,12 +122,12 @@ theorem elect_native_preterminal_early_height
           NativePrefixPayment U data bank F J t τ target A base width pulse terminal ∧
           FixedPrefixChartPrices U data bank F J t τ target A base width pulse upper lower P C err ∧
           PrefixC1Displacement U data bank F t A base width pulse fee := by
-  let ph (i : ι) := (data.inChart (atlas.chart i)).phase
-  let ps (i : ι) := (data.inChart (atlas.chart i)).pulsePhase
-  have inverse (i : ι) := contMDiffOn_symm_of_mem_maximalAtlas (atlas.smoothChart i)
-  have sm (i : ι) (j : Fin m) : ContDiffOn ℝ ∞ (ph i j) (U.domain i 0) :=
+  let ph (i : «ι») := (data.inChart (atlas.chart i)).phase
+  let ps (i : «ι») := (data.inChart (atlas.chart i)).pulsePhase
+  have inverse (i : «ι») := contMDiffOn_symm_of_mem_maximalAtlas (atlas.smoothChart i)
+  have sm (i : «ι») (j : Fin m) : ContDiffOn ℝ ∞ (ph i j) (U.domain i 0) :=
     ((phase j).comp_contMDiffOn (inverse i)).contDiffOn.mono (U.domain_target i 0)
-  have sp (i : ι) : ContDiffOn ℝ ∞ (ps i) (U.domain i m) :=
+  have sp (i : «ι») : ContDiffOn ℝ ∞ (ps i) (U.domain i m) :=
     (phasePulse.comp_contMDiffOn (inverse i)).contDiffOn.mono (U.domain_target i m)
   obtain ⟨P,hP,C,hC,amax,ha,all⟩ :=
     covered_history_early_prices (dv := criticalDim n) (k := k) J ph ps
@@ -158,7 +158,7 @@ theorem elect_native_preterminal_early_height
     (fun i _ => (ht i).1.le) (fun i _ => (ht i).2)
   have pb : (p:ℝ)≤base := hp.trans_le (by simpa only [mul_one] using mul_le_mul_of_nonneg_left bound base.property.le)
   let cap := C*(accumulated base r L error m+(p:ℝ)/(previousWidth base r m:ℝ)+L*(p:ℝ))
-  have allCharts (i : ι) : cap≤τ^2*target/((m:ℝ)+2) ∧ PrefixChartReadings data bank F
+  have allCharts (i : «ι») : cap≤τ^2*target/((m:ℝ)+2) ∧ PrefixChartReadings data bank F
       (atlas.chart i) (U.patch i) J r p (fun j => A*prefixRatio t j.castSucc)
       (A*prefixRatio t (Fin.last m)) L upper lower C cap := by
     obtain ⟨⟨before,after,stages,shape,_,first,regular,gap,inventory⟩,small,_⟩ := paid i

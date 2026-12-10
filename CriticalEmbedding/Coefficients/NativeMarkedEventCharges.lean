@@ -99,9 +99,9 @@ theorem carried_invoice_event_jets
         rw [MainPacket.amplitude,receiver_signed_scalar]
         split_ifs <;> ring
       rw [name]
-      by_cases on : h=0 ∧ side=false
-      · simpa only [if_pos on] using (recv j).le (le_max_right R V)
-      · simpa only [if_neg on] using zero.le (le_max_left R V)
+      by_cases receiverActive : h=0 ∧ side=false
+      · simpa only [if_pos receiverActive] using (recv j).le (le_max_right R V)
+      · simpa only [if_neg receiverActive] using zero.le (le_max_left R V)
   | inl pair =>
     change JetBudget J r U K (fun x => if p.eventRow (.inl pair)=0 then 0 else p.quadCoeff pair x) _
     by_cases canceled : p.eventRow (.inl pair)=0
@@ -127,7 +127,7 @@ theorem carried_invoice_event_jets
           funext fun x => (mixed_pair_invoices_zero T H L id j i k h ch x).2
         rwa [eqn]
       | inr j =>
-        have both : JetBudget J r U K (fun x => if id i.1=id j.1 then
+        have both : JetBudget J r U K (fun x => if (i.1 : Fin (m+1)) = (j.1 : Fin (m+1)) then
             masterInvoiceScalar H i h x*masterInvoiceScalar H j k x else 0) R := by
           split_ifs
           · exact JetBudget.smul o seen (scalar i h) (scalar j k)

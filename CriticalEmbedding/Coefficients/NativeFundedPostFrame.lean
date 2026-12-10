@@ -31,14 +31,13 @@ local notation "inv" => (e.symm : X→M)
 local notation "dᵉ" => data.inChart e
 local notation "bᵉ" => bank.inChart e
 local notation "Fᵉ" => F ∘ inv
-local notation "weighted" => fun (i : Fin k) x => (dᵉ).weight i x • (bᵉ).weak i x
 
 /-- Cancel a nonzero weight only in the active summand. The ordinary
 inner products and the true original unit conditions then give exactly
 the bounds and the full normality of the current pulse acceleration. -/
 theorem paid_pulse_seed_geometry (valid : bank.Valid (n:=n) data F)
-    {Ω : ℕ → Set X} {base : Scale} {width : Fin m→Scale} {slope B a err C : ℝ}
-    (old : OrdinaryPrefixBound J m dᵉ bᵉ weighted Fᵉ Ω base width slope B a err C) :
+    {Ω : ℕ → Set X} {base : FiniteInstallationFamily.Scale} {width : Fin m→FiniteInstallationFamily.Scale} {slope B a err C : ℝ}
+    (old : OrdinaryPrefixBound J m dᵉ bᵉ (fun (i : Fin k) x => (data.inChart e).weight i x • (bank.inChart e).weak i x) Fᵉ Ω base width slope B a err C) :
     let st := ordinaryPrefix (n:=n) dᵉ bᵉ Fᵉ width (fun i => slope*(width i:ℝ)) m
     let spare := st.read (bᵉ).spare
     let weak := fun j => st.read ((bᵉ).weak j)
@@ -46,7 +45,7 @@ theorem paid_pulse_seed_geometry (valid : bank.Valid (n:=n) data F)
       ∀ i,(dᵉ).weight i x≠0 → inner ℝ (spare x) (weak i x)=0 ∧ inner ℝ (weak i x) (weak i x)=1) ∧
       ∀ θ,pulseK dᵉ bᵉ st (x,θ)∈firstJetNormal (fderiv ℝ st.F x) := by
   intro st spare weak x hx
-  let I := ordinaryInventory bᵉ weighted
+  let I := ordinaryInventory bᵉ (fun (i : Fin k) x => (data.inChart e).weight i x • (bank.inChart e).weak i x)
   let s₀ : Fin m ⊕ (Unit ⊕ Fin k) := .inr (.inl ())
   let z₀ := fun i : Fin k => (.inr (.inr i) : Fin m ⊕ (Unit ⊕ Fin k))
   let H := firstJetNormal (fderiv ℝ st.F x)
@@ -88,7 +87,7 @@ theorem paid_pulse_seed_geometry (valid : bank.Valid (n:=n) data F)
     · exact H.smul_mem _ (wk i h)
 
 private theorem clip_weighted {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {j l : ℕ} {s : Scale} {U : Set X} {f : X→E} {v : ℝ} (le : j≤l) (h : WeightedJetBound l s U f v) :
+    {j l : ℕ} {s : FiniteInstallationFamily.Scale} {U : Set X} {f : X→E} {v : ℝ} (le : j≤l) (h : WeightedJetBound l s U f v) :
     WeightedJetBound j s U f v := ⟨h.1,fun k hk y hy => h.2 k (hk.trans le) y hy⟩
 
 /-- The early cap bounds every axis of the original post-pulse state.
@@ -108,7 +107,7 @@ theorem paid_complete_frame_readings (J : ℕ) (φ : Fin m→X→ℝ) (ψ : X→
       let weak := fun j x => d.weight j x • b.weak j x
       d.phase=φ → d.pulsePhase=ψ → bank.Valid (n:=n) data F →
       ∀ (S : ∀ x,CriticalEmbedding.E q →ₗᵢ[ℝ] normalSpace (I:=IM) F x)
-        (base : Scale) (width : Fin m→Scale) (pulse : Scale) (A err stage cap : ℝ) (O : Set X),
+        (base : FiniteInstallationFamily.Scale) (width : Fin m→FiniteInstallationFamily.Scale) (pulse : FiniteInstallationFamily.Scale) (A err stage cap : ℝ) (O : Set X),
       let L := A/(base:ℝ)
       let slope := fun i => L*(width i:ℝ)
       let pr := previousWidth base width m
@@ -150,7 +149,7 @@ before its derivative is taken. -/
 theorem paid_complete_held_history (w : Window Reg Lab Donor Copy n d p)
     (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Rest)) (baseData : Recipe M m k) (χ : Fin m→M→ℝ)
     (F : M→Y) (S : ∀ x,CriticalEmbedding.E q →ₗᵢ[ℝ] normalSpace (I:=IM) F x)
-    (weak : Fin k→M→Y) (width : Fin m→Scale) (pulse : Scale) (slope : ℝ)
+    (weak : Fin k→M→Y) (width : Fin m→FiniteInstallationFamily.Scale) (pulse : FiniteInstallationFamily.Scale) (slope : ℝ)
     (e : OpenPartialHomeomorph M X) (he : e∈IsManifold.maximalAtlas IM ∞ M)
     (O : Set X) (opened : IsOpen O) (inside : O⊆e.target) (maps : MapsTo w.point w.domain O)
     (wd : IsOpen w.domain) (obs : w.observations⊆w.domain) (small : (w.scale:ℝ)≤pulse)
