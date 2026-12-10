@@ -10,6 +10,9 @@ open Set Filter Function Manifold IsManifold Bundle GlobalEmbedding.Paper Global
 open scoped BigOperators ContDiff Topology NNReal
 namespace CriticalEmbedding.Convergence
 open Endpoint Smoothing
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 variable {n : ℕ} {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
@@ -17,8 +20,8 @@ local notation "T₀" => ((ℝ × P) × X)
 local notation "Form" => X →L[ℝ] X →L[ℝ] ℝ
 local notation "Pos" => {d : ℝ // 0 < d}
 local notation "oneWidth" => (⟨1,one_pos⟩ : Pos)
-set_option maxHeartbeats 1000000
-set_option synthInstance.maxHeartbeats 100000
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxHeartbeats 210000
 
 /-- Differentiating only the offset variable remains jointly smooth in
 the material mark and the offset. -/
@@ -47,7 +50,7 @@ theorem exists_primary_section_jet_price {A B : Type*} [NormedAddCommGroup A] [N
   have sm : ContDiff ℝ ∞ (fun y ↦ f (p,y)) := regular.comp (contDiff_const.prodMk contDiff_id)
   refine ⟨sm.contDiffOn,sm.contDiffOn.of_le (by simp),hC.le,?_⟩
   intro k hk y hy
-  simpa only [one_pow,one_mul] using prices p y ⟨hp,inside hy⟩ k hk
+  simpa only [oneWidth,one_pow,one_mul] using! prices p y ⟨hp,inside hy⟩ k hk
 
 /-- Keep a common price for a finite collection of actual sections.
 The bound is obtained from the fixed parameter set, with no choice of
@@ -141,7 +144,7 @@ theorem exists_primary_frequency_price (ξ : P → StrongDual ℝ X) (K : Set P)
   obtain ⟨c,paid⟩ := compactK.exists_bound_of_continuousOn (f := fun p ↦ ‖ξ p‖) regular.norm
   refine ⟨⟨|c|,abs_nonneg _⟩,fun p hp ↦ ?_⟩
   have bd := paid p hp
-  simpa only [Real.norm_eq_abs,abs_of_nonneg (norm_nonneg _)] using bd.trans (le_abs_self c)
+  simpa only [Real.norm_eq_abs,abs_of_nonneg (norm_nonneg _)] using! bd.trans (le_abs_self c)
 
 /-- A finite material menu specifies the original Gaussian-primary
 coefficient maps, independently of a late mark, chart or width. The
@@ -152,10 +155,12 @@ structure PrimaryChirpedMenu (J P : Type*) [Fintype J] [NormedAddCommGroup P] [N
   cutoff : E n → ℝ
   smoothCutoff : ContDiff ℝ ∞ cutoff
   compactCutoff : HasCompactSupport cutoff
-  damping chirp : (ℝ × P) × E n → E n →L[ℝ] E n →L[ℝ] ℝ
+  damping : (ℝ × P) × E n → E n →L[ℝ] E n →L[ℝ] ℝ
+  chirp : (ℝ × P) × E n → E n →L[ℝ] E n →L[ℝ] ℝ
   smoothDamping : ContDiff ℝ ∞ damping
   smoothChirp : ContDiff ℝ ∞ chirp
-  cosine sine : J → (ℝ × P) × E n → E (criticalDim n)
+  cosine : J → (ℝ × P) × E n → E (criticalDim n)
+  sine : J → (ℝ × P) × E n → E (criticalDim n)
   smoothCosine : ∀ j, ContDiff ℝ ∞ (cosine j)
   smoothSine : ∀ j, ContDiff ℝ ∞ (sine j)
   parameters : Set P
@@ -241,9 +246,9 @@ theorem gaussian_sum_jet (N : ℕ) {t : ℝ} (ht : |t| ≤ 1) (d : ℝ) (hd : d 
   simpa [gaussianSumPrice] using total
 
 section Placement
-variable {M ι : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M] [T2Space M] [Fintype ι]
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
-variable (site : Site) (s : ι) (center : X) (ξ : StrongDual ℝ X) (d : Pos)
+variable {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M] [T2Space M] [Fintype «ι»]
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M
+variable (site : Site) (s : «ι») (center : X) (ξ : StrongDual ℝ X) (d : Pos)
     (fits : primaryCutoffBody A.cutoff center d ⊆ (site.chart s).target)
     (inside : (site.chart s).symm '' primaryCutoffBody A.cutoff center d ⊆ site.window s)
 
@@ -352,12 +357,15 @@ def sampled_buffer_material (N : ℕ) (p : P) (hp : p ∈ A.parameters) (hd : (d
 
 end Placement
 section FixedRule
+private local instance menuFinMetric (N : ℕ) : MetricSpace (Fin N) :=
+  (MetricSpace.induced (fun i : Fin N => (i.val : ℝ)) (Nat.cast_injective.comp Fin.val_injective) inferInstance).replaceTopology
+    (by ext s; simp [isOpen_discrete])
 open MeasureTheory
-variable {M ι Θ V : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M]
-    [T2Space M] [Fintype ι] [MeasurableSpace Θ] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+variable {M «ι» Θ V : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M]
+    [T2Space M] [Fintype «ι»] [MeasurableSpace Θ] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] {μ : Measure Θ} {moment : Θ → V} {labels : ℕ}
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
-variable (site : Site) (source : Θ → ι) (center : Θ → X) (ξ : Θ → StrongDual ℝ X) (spatial : Θ → Pos)
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M
+variable (site : Site) (source : Θ → «ι») (center : Θ → X) (ξ : Θ → StrongDual ℝ X) (spatial : Θ → Pos)
     (target : ∀ θ, primaryCutoffBody A.cutoff (center θ) (spatial θ) ⊆ (site.chart (source θ)).target)
     (window : ∀ θ, (site.chart (source θ)).symm '' primaryCutoffBody A.cutoff (center θ) (spatial θ)
       ⊆ site.window (source θ))
@@ -385,13 +393,13 @@ theorem fixedMomentWindow (order k : ℕ) (grade : k ≤ order)
     (membership : ∀ i, parameter (R.node i) ∈ A.parameters) (sizes : ∀ i, ((spatial (R.node i)):ℝ) ∈ A.kernelWidth)
     (factors : ∀ i, |t (R.node i)| ≤ 1) (frequency chart : ℝ≥0) (freq : ∀ i, ‖ξ (R.node i)‖ ≤ frequency)
     (charts : returnedVelocityChartPrice (site.atlas.returnedVelocityTransition site.window site.closed site.inside k) k ≤ chart)
-    (b : ι) (z : X) (hz : z ∈ Lₚ.obs b) :
+    (b : «ι») (z : X) (hz : z ∈ (Lₚ).obs b) :
     let cover := fixedGaussianMaterial_primaryCover site Dₚ R other wOther cost
     let U := (cost.components cellsₚ R.indexMass id Gₚ waveₚ).selected
     let ell : Pos := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
     let C := (2:ℝ≥0)^(order+1)*A.cutoffPrice (order+1)*A.gaussianSumPrice (order+1)
     let price := sampledPrimarySeedRate (ForcingSeedRate.fixed labels) 1 C frequency chart order
-    cover.countRate = labels ∧ cover.loss = 0 ∧ Lₚ.observedVelocityWindow U b k ell price (β+η) 0 z :=
+    cover.countRate = labels ∧ cover.loss = 0 ∧ (Lₚ).observedVelocityWindow U b k ell price (β+η) 0 z :=
   fixedGaussianMaterial_primary_window site Dₚ R other wOther cost order k grade a β η ha hβ hη x radii kinds
     y kind (A.cutoffPrice (order+1)) (A.gaussianSumPrice (order+1)) frequency chart
     (fun i ↦ A.material_profile site (source (R.node i)) (center (R.node i)) (ξ (R.node i)) (spatial (R.node i))
