@@ -25,6 +25,10 @@ open scoped BigOperators Topology ContDiff NNReal
 namespace CriticalEmbedding.Convergence
 open Smoothing Endpoint Installation Correction.Phase1
 
+set_option quotPrecheck false
+set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 100000
+
 variable {n : ℕ}
 local notation "X" => E n
 local notation "Pos" => {s : ℝ // 0 < s}
@@ -119,8 +123,7 @@ theorem primaryGrid_displacement_coordinate (o x : X) (mesh : Pos)
       (x - nativeGridCenter o mesh m) j / (mesh : ℝ) := by
   change (mesh : ℝ)⁻¹ * (x j - o j) - (m j : ℝ) =
     (x j - (o j + (mesh : ℝ) * (m j : ℝ))) / (mesh : ℝ)
-  field_simp [mesh.property.ne']
-  ring
+  field_simp [mesh.property.ne'] <;> ring
 
 theorem primaryGrid_coordinate_bound (o x : X) (mesh : Pos)
     (m : Fin n → ℤ) {R : ℝ}
@@ -160,7 +163,7 @@ theorem exists_fixed_primary_cutoff_radius {J : Type*} [Fintype J]
     have single : max 0 (R a) ≤ ∑ a, max 0 (R a) :=
       Finset.single_le_sum (fun a _ ↦ le_max_left _ _) (Finset.mem_univ a)
     have total : R a ≤ C := by dsimp [C]; linarith [le_max_right (0 : ℝ) (R a)]
-    exact ((PiLp.norm_apply_le y j).trans (bound a y hy)).trans total
+    simpa only [Real.norm_eq_abs] using ((PiLp.norm_apply_le y j).trans (bound a y hy)).trans total
 
 /-- A growing cutoff is the same fixed profile evaluated at a smaller
 argument. Its support radius follows from that identity on the closure. -/
@@ -186,17 +189,15 @@ theorem growing_primary_cutoff_radius (χ : X → ℝ) (C loss : ℝ≥0)
   have paid := scaled_primary_cutoff_radius χ (Real.rpow_pos_of_pos hh ((loss : ℝ) * τ)) radius
   have equal : (C : ℝ) / h ^ ((loss : ℝ) * τ) =
       (C : ℝ) * h ^ (-(loss : ℝ) * τ) := by
-    rw [div_eq_mul_inv, ← Real.rpow_neg hh.le]
-    congr 2
-    ring
+    rw [div_eq_mul_inv, ← Real.rpow_neg hh.le, neg_mul]
   simpa only [equal] using paid
 
 /-- Width, angular slot, material window and source chart are all permitted
 in J. The support count is independent of the late finite truncation. -/
-theorem actual_primary_grid_count {M ι J : Type*} [TopologicalSpace M] [Fintype J]
-    {N : ℕ} (chart : ι → OpenPartialHomeomorph M X)
-    (source : Fin N → ι) (body : Fin N → Set X)
-    (tag : Fin N → J) (chartOf : J → ι) (sourceEq : ∀ a, source a = chartOf (tag a))
+theorem actual_primary_grid_count {M «ι» J : Type*} [TopologicalSpace M] [Fintype J]
+    {N : ℕ} (chart : «ι» → OpenPartialHomeomorph M X)
+    (source : Fin N → «ι») (body : Fin N → Set X)
+    (tag : Fin N → J) (chartOf : J → «ι») (sourceEq : ∀ a, source a = chartOf (tag a))
     (origin : J → X) (mesh : J → Pos) (index : Fin N → Fin n → ℤ)
     (unique : Injective (fun a ↦ (tag a, index a)))
     (target : ∀ a, body a ⊆ (chart (source a)).target)
@@ -204,7 +205,7 @@ theorem actual_primary_grid_count {M ι J : Type*} [TopologicalSpace M] [Fintype
     (halo : ∀ a, ∀ y ∈ body a, ∀ j,
       |(y - nativeGridCenter (origin (tag a)) (mesh (tag a)) (index a)) j| ≤
         (mesh (tag a) : ℝ) * R)
-    (b : ι) (z : X) :
+    (b : «ι») (z : X) :
     ((activeIntegerPacketModes chart source body b z).card : ℝ) ≤
       Fintype.card J * (2 * R + 5) ^ n := by
   classical
@@ -301,9 +302,9 @@ theorem primaryGrid_halo_of_width_ratio {radius width mesh C A B : ℝ}
 /-- Elect the spatial count coefficient from the fixed cutoffs first.
 The amplitude, all positive widths, chart origins, finite truncation and
 chosen angular nodes then vary without changing this coefficient. -/
-theorem exists_early_primary_grid_prices {M ι J : Type*}
+theorem exists_early_primary_grid_prices {M «ι» J : Type*}
     [TopologicalSpace M] [Fintype J]
-    (chart : ι → OpenPartialHomeomorph M X) (chartOf : J → ι)
+    (chart : «ι» → OpenPartialHomeomorph M X) (chartOf : J → «ι»)
     (χ : J → X → ℝ) (compact : ∀ a, HasCompactSupport (χ a))
     (gridLoss tailLoss : ℝ≥0) :
     ∃ C : ℝ≥0, 1 ≤ C ∧ ∀ (h δ τ : ℝ), 0 < h → h ≤ 1 → 0 ≤ τ →
@@ -338,16 +339,16 @@ theorem exists_early_primary_grid_prices {M ι J : Type*}
 
 section PhysicalCover
 
-variable {κ ι M : Type*} [DecidableEq κ] [TopologicalSpace M]
-  [ChartedSpace X M] [IsManifold 𝓘(ℝ, X) ∞ M]
+variable {κ «ι» M : Type*} [DecidableEq κ] [TopologicalSpace M]
+  [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
 
 /-- Reprice the actual primary cover using its full spatial/angle labels.
 The old count may be the finite total number of placed samples; it is not
 used by this construction. Every geometric field is definitionally retained. -/
 def MixedPrimaryCover.withPrimaryGridPrices
-    {L : MixedPhysicalSite κ ι n M} {U : MixedPhysicalWeight κ n M}
+    {L : MixedPhysicalSite κ «ι» n M} {U : MixedPhysicalWeight κ n M}
     (cover : MixedPrimaryCover L U) {J : Type*} [Fintype J]
-    (tag : Fin U.weight.count → J) (chartOf : J → ι)
+    (tag : Fin U.weight.count → J) (chartOf : J → «ι»)
     (sourceEq : ∀ a, cover.source a = chartOf (tag a))
     (origin : J → X) (mesh : J → Pos) (index : Fin U.weight.count → Fin n → ℤ)
     (unique : Injective (fun a ↦ (tag a, index a)))
@@ -374,14 +375,15 @@ def MixedPrimaryCover.withPrimaryGridPrices
     have paid := primaryGridCountRate_pays
       (activeIntegerPacketModes L.chart cover.source cover.body b z)
       (Fintype.card J) C loss (δ := L.δ) positive small τ.property count
-    simpa [ForcingSeedRate.value, NNReal.coe_mul, neg_mul] using paid.bound
+    simpa only [ForcingSeedRate.value, NNReal.coe_mul, Nat.cast_zero, mul_zero,
+      zero_div, Real.rpow_zero, mul_one, neg_mul, neg_zero] using paid.bound
 
 /-- The velocity source may consume the repriced cover with exactly the
 original fields and labels. This equality also covers the empty family. -/
 theorem MixedPrimaryCover.withPrimaryGridPrices_fields
-    {L : MixedPhysicalSite κ ι n M} {U : MixedPhysicalWeight κ n M}
+    {L : MixedPhysicalSite κ «ι» n M} {U : MixedPhysicalWeight κ n M}
     (cover : MixedPrimaryCover L U) {J : Type*} [Fintype J]
-    (tag : Fin U.weight.count → J) (chartOf : J → ι)
+    (tag : Fin U.weight.count → J) (chartOf : J → «ι»)
     (sourceEq : ∀ a, cover.source a = chartOf (tag a))
     (origin : J → X) (mesh : J → Pos) (index : Fin U.weight.count → Fin n → ℤ)
     (unique : Injective (fun a ↦ (tag a, index a)))
