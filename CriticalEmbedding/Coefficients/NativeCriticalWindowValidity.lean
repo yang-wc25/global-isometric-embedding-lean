@@ -139,7 +139,7 @@ theorem indexed_funded_chart_window {N : ℕ} (room : d+(«D».beforePulse+1)=N)
         let main := carriedMainPacket T four L id
         let charges := plan.slowCharge (main.amplitude (receivingScale four (fun i x => terminalNamedAxis (L x) i) size))
         (∀ i : plan.Entry, JetBudget (J+1) rp U K (charges i) (fund i)) →
-        (∀ i : plan.Entry,∀ x∈K,|charges i x|≤initial i.1) →
+        (∀ i : plan.Entry,∀ x∈K,|charges i x|≤ initial i.1) →
           ∀ (center : Eu n) (radius : OldWidth),
             (∀ i : plan.Entry,(radius:ℝ)/(rp:ℝ)≤(1+fund i)⁻¹) →
             (radius:ℝ)≤rp → (radius:ℝ)≤1 → slope*(radius:ℝ)≤1 →
