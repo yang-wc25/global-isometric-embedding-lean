@@ -30,20 +30,23 @@ def openingReadTable (B : I → A →L[ℝ] Y →L[ℝ] ℝ) (r : Fin 2 → A) (
 
 private theorem openingReadTable_basis (B : I → A →L[ℝ] Y →L[ℝ] ℝ) (r : Fin 2 → A) (l : K → Y)
     (ν : Fin 2) : openingReadTable B r l (Pi.single ν 1)=fun i k => B i (r ν) (l k) :=
-  (Pi.basisFun ℝ (Fin 2)).constr_basis ℝ
-    (fun j => (fun i k => B i (r j) (l k) : Matrix I K ℝ)) ν
+  by
+    simpa only [Pi.basisFun_apply,openingReadTable] using
+      (Pi.basisFun ℝ (Fin 2)).constr_basis ℝ
+        (fun j => (fun i k => B i (r j) (l k) : Matrix I K ℝ)) ν
 
 private theorem openingReadTable_restrict (B : I → A →L[ℝ] Y →L[ℝ] ℝ) (r : Fin 2 → A)
     (v : K → Y) (a c : K → ℝ) (b : Fin 2 → Two) :
     let row (s : K → ℝ) := ∑ i,s i • v i
     physicalRightColumns (openingReadTable B r ![row a,row c]) b =
-      physicalRightColumns (openingReadTable B r v) b * realPairColumns a c := by
+      columnsOfRealImag (openingReadTable B r v (b 0)) (openingReadTable B r v (b 1)) * realPairColumns a c := by
   intro row
   have maps : openingReadTable B r ![row a,row c] = restrictPhysicalLeftPair (openingReadTable B r v) a c := by
     apply (Pi.basisFun ℝ (Fin 2)).ext
     intro ν
+    let L : Matrix K (Fin 2) ℝ := fun k i => ![a,c] i k
     change openingReadTable B r ![row a,row c] (Pi.single ν 1)=
-      openingReadTable B r v (Pi.single ν 1) * (fun k i => ![a,c] i k : Matrix K (Fin 2) ℝ)
+      openingReadTable B r v (Pi.single ν 1) * L
     rw [openingReadTable_basis,openingReadTable_basis]
     apply Matrix.ext
     intro i h
@@ -73,8 +76,8 @@ theorem opening_gaussian_germs
     let V := fun y => openingReadTable (fun i => F i (u y)) (r y) (l y)
     (∀ ν,∀ᶠ y in 𝓝 ((0,0):Pair),ContDiffAt ℝ ∞ (fun z => P z (b ν)) y) ∧
     (∀ ν,∀ᶠ y in 𝓝 ((0,0):Pair),ContDiffAt ℝ ∞ (fun z => V z (b ν)) y) ∧
-    ∀ t,physicalRightColumns (P (0,t)) b=physicalRightColumns P₀ b * realPairColumns a (c₀+t • c₁) ∧
-      physicalRightColumns (V (0,t)) b=physicalRightColumns V₀ b * realPairColumns a (c₀+t • c₁) := by
+    ∀ t,physicalRightColumns (P (0,t)) b=columnsOfRealImag (P₀ (b 0)) (P₀ (b 1)) * realPairColumns a (c₀+t • c₁) ∧
+      physicalRightColumns (V (0,t)) b=columnsOfRealImag (V₀ (b 0)) (V₀ (b 1)) * realPairColumns a (c₀+t • c₁) := by
   intro P₀ V₀ P V
   have evaluate (L : Pair → Two →ₗ[ℝ] Matrix I (Fin 2) ℝ) (e : Two) (y : Pair)
       (h : ∀ j,ContDiffAt ℝ ∞ (fun z => L z (Pi.single j 1)) y) :
@@ -125,21 +128,21 @@ The left rows used by the angular opening are exactly those selected
 by the compatibility and Gram tests on that orientation. -/
 theorem elect_original_crossing_rows (P V : Two →ₗ[ℝ] Matrix I K ℝ)
     (good : let e := fun ν : Fin 2 => Pi.single ν (1:ℝ)
-      let X := physicalRightColumns P e
-      let F := physicalRightColumns V e
+      let X := columnsOfRealImag (P (e 0)) (P (e 1))
+      let F := columnsOfRealImag (V (e 0)) (V (e 1))
       9≤((phaseRowGram X F).map Complex.re).rank ∧ ∃ v : K → ℝ,LinearIndependent ℝ (fun i => physicalReadingForms X F i v)) :
     ∃ d : Two,(d=Pi.single 1 1 ∨ d= -Pi.single 1 1) ∧ ∃ a c₀ c₁ : K → ℝ,
       LinearIndependent ℝ ![a,c₀] ∧
       let b := ![Pi.single 0 (1:ℝ),d]
-      let X := physicalRightColumns P b
-      let F := physicalRightColumns V b
+      let X := columnsOfRealImag (P (b 0)) (P (b 1))
+      let F := columnsOfRealImag (V (b 0)) (V (b 1))
       0<physicalRealForm X F a a ∧ 0<physicalRealForm X F c₀ c₀ ∧ physicalRealForm X F a c₀=0 ∧
       ∀ t : ℝ,physicalCompatibilityRealForm X F a (c₀+t • c₁)=0 ∧
         physicalCompatibilityImagForm X F a (c₀+t • c₁)=0 ∧ physicalImagForm X F a (c₀+t • c₁)=t := by
   let e := fun ν : Fin 2 => Pi.single ν (1:ℝ)
   obtain ⟨d,hd,_,a,c₀,c₁,_,hc⟩ := exists_physical_right_crossing_certificate P V (e 0) (e 1) good.1 good.2
   let b := ![e 0,d]
-  let S := physicalRealForm (physicalRightColumns P b) (physicalRightColumns V b)
+  let S := physicalRealForm (columnsOfRealImag (P (b 0)) (P (b 1))) (columnsOfRealImag (V (b 0)) (V (b 1)))
   have ha : 0<S a a := hc.1
   have hb : 0<S c₀ c₀ := hc.2.1
   have orth : S a c₀=0 := hc.2.2.1
@@ -182,7 +185,7 @@ def OriginalOpeningSpectrum (P V : T → D₂ →ₗ[ℝ] Matrix ι (Fin 2) ℝ)
       ContDiffAt ℝ ∞ H y ∧ (H y).transpose=H y ∧ H y*U y=A y ∧ (phaseImaginaryWeight (H y)).PosDef ∧
       (phaseRowGram (U y) (A y)).PosDef ∧ twoColumnGram (Z y)=phaseRowGram (U y) (A y) ∧
       c<spectralPlus (gramCross (Z y)) (gramDet (Z y)) ∧
-      c<|spectralMinus (gramCross (Z y)) (gramDet (Z y))| ∧
+      c < |spectralMinus (gramCross (Z y)) (gramDet (Z y))| ∧
       0<deriv (fun t' => ratio (p,t')) t ∧ ratio y=quadraticSurd d ∧ Irrational (ratio y)
 
 /-- Select the opening parameter *after* purchasing the ratio reserve,
