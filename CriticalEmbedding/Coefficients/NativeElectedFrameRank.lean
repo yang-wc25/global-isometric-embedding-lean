@@ -337,9 +337,13 @@ theorem electedFrame_rank (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
     exact rot mark
   refine ⟨kernel,?_⟩
   rw [whole]
-  have dim := (frameOperator_rank names (basis x) G R held.1 onto).2
-  rw [held.2.1] at dim
-  exact ⟨frameOperator_onto names (basis x) G R held.1 onto,by omega,
+  have bill : Module.finrank ℝ G.ker = n + ((2*n-1)-n) := by
+    rw [held.2.1]
+    omega
+  have dim : Module.finrank ℝ (completePacketOperator names (basis x) G R).ker + ((2*n-1)-n) =
+      n + ((2*n-1)-n) :=
+    (frameOperator_rank names (basis x) G R held.1 onto).2.trans bill
+  exact ⟨frameOperator_onto names (basis x) G R held.1 onto,Nat.add_right_cancel dim,
     frameOperator_rightInverse names (basis x) G R held.1 onto⟩
 
 end Complete
