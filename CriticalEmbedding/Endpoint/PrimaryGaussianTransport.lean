@@ -91,7 +91,7 @@ private theorem directional_coeff (m : ℝ) (a : «ι» → ℂ) (f : Pol «ι»
   simp only [MvPolynomial.smul_eq_C_mul, coeff_C_mul, coeff_sum, coeff_pderiv]
 
 private theorem sum_exponent_succ [DecidableEq «ι»] (e : «ι» →₀ ℕ) (i : «ι») :
-    (∑ j, (e + Finsupp.single i 1) j) = (∑ j, e j) + 1 := by
+    (∑ j : «ι», (e + Finsupp.single i 1 : «ι» →₀ ℕ) j) = (∑ j, e j) + 1 := by
   simp [Finset.sum_add_distrib, Finsupp.single_apply]
 
 private theorem directional_below (m : ℝ) (a : «ι» → ℂ) {f : Pol «ι»} {N : ℕ}
@@ -111,8 +111,8 @@ private theorem directional_constant (m : ℝ) (a : «ι» → ℂ) {f : Pol «�
   apply MvPolynomial.ext
   intro e
   rw [directional_coeff]
-  simp only [coeff_zero]
-  suffices (∑ i, a i * (f.coeff (e + Finsupp.single i 1) * (e i + 1))) = 0 by rw [this, mul_zero]
+  suffices (∑ i, a i * (f.coeff (e + Finsupp.single i 1) * (e i + 1))) = 0 by
+    rw [this, mul_zero] <;> rfl
   apply Finset.sum_eq_zero
   intro i _
   rw [hf (e + Finsupp.single i 1) (by rw [sum_exponent_succ]; omega)]
@@ -370,10 +370,10 @@ theorem finite_two_row_transport [DecidableEq «ι»] (U : Matrix «ι» (Fin 2)
   intro hK V W eigen nonzero g₁ g₂ dg₁ dg₂
   have dec₁ := (below_iff _ «D»).1 (directional_below m (W.col 1) ((below_iff _ _).2 dg₁))
   have dec₂ := (below_iff _ «D»).1 (directional_below m (W.col 0) ((below_iff _ _).2 dg₂))
-  have hd := (mem_restrictTotalDegree _).2 ((degree_sub _ _).trans (max_le dec₂ dec₁))
+  have hd := (mem_restrictTotalDegree _ «D» _).2 ((degree_sub _ _).trans (max_le dec₂ dec₁))
   refine ⟨hd, ?_⟩
   let Y := (finiteDiagonalCurlInverse «D» m eigen ⟨_, hd⟩).val
-  have dY : Y.totalDegree ≤ «D» := (mem_restrictTotalDegree _).1
+  have dY : Y.totalDegree ≤ «D» := (mem_restrictTotalDegree _ «D» _).1
     (finiteDiagonalCurlInverse «D» m eigen ⟨_, hd⟩).prop
   have hdiag (i j : «ι») : polynomialCurlMatrix (W.col 0) (W.col 1) i j =
       if i = j then eigen i else 0 := by
@@ -907,13 +907,14 @@ theorem exists_placed_material_forcing_covector
   obtain ⟨regular,measured⟩ := material_forcing_covector_metric j met positive nonzero G C₀ T
     frame strength op geo (hχ.smul hc) hT
   let f := Ω.indicator V
-  have germ {x : X} (hx : x ∈ Ω) : f =ᶠ[𝓝 x] V :=
-    (op.mem_nhds hx).mono fun y hy ↦ indicator_of_mem hy _
+  have germ {x : X} (hx : x ∈ Ω) : f =ᶠ[𝓝 x] V := by
+    filter_upwards [op.mem_nhds hx] with y hy
+    exact indicator_of_mem hy _
   have vanishes {x : X} (out : x ∉ K) : f x = 0 := by
     by_cases hx : x ∈ Ω
     · have nearχ := notMem_tsupport_iff_eventuallyEq.mp (fun h ↦ out (cutoff h))
       have «near» : C₀ =ᶠ[𝓝 x] (fun _ ↦ (0 : X)) :=
-        nearχ.mono (fun y hy ↦ by simp only [C₀,hy,zero_smul])
+        nearχ.mono (fun y hy ↦ by change χ y = 0 at hy; simp only [C₀,hy,zero_smul])
       have form : packetLeviCivitaForm G C₀ x = 0 := by
         ext u v
         change inner ℝ (fderiv ℝ C₀ x u) v + inner ℝ (fderiv ℝ C₀ x v) u -
@@ -932,8 +933,9 @@ theorem exists_placed_material_forcing_covector
     by_cases hx : x ∈ Ω
     · exact (regular.contDiffAt (op.mem_nhds hx)).congr_of_eventuallyEq (germ hx)
     · have outer : x ∉ K := fun h ↦ hx (buffer h)
-      have zero : f =ᶠ[𝓝 x] (fun _ ↦ (0 : Y)) :=
-        (compact.isClosed.compl_mem_nhds outer).mono (fun y hy ↦ vanishes hy)
+      have zero : f =ᶠ[𝓝 x] (fun _ ↦ (0 : Y)) := by
+        filter_upwards [compact.isClosed.compl_mem_nhds outer] with y hy
+        exact vanishes hy
       exact (contDiffAt_const (c := (0 : Y))).congr_of_eventuallyEq zero
   have supp : tsupport f ⊆ K := closure_minimal (fun _ h ↦ by
     by_contra out
@@ -955,9 +957,13 @@ theorem exists_placed_material_forcing_covector
     ((regular.contDiffAt (op.mem_nhds hx)).differentiableAt (by simp))
   have read := speed.unique (measured x hx u v)
   have cross := metricCrossTerm_chart_eqOn e chart F U smooth regU u v (inside hx)
-  rw [(localU x hx).fderiv_eq] at cross
+  change _ = inner ℝ (fderiv ℝ G x u) (fderiv ℝ (U ∘ (e.symm : X → M)) x v) +
+    inner ℝ (fderiv ℝ (U ∘ (e.symm : X → M)) x u) (fderiv ℝ G x v) at cross
+  rw [(localU x hx).fderiv_eq (𝕜 := ℝ)] at cross
   change μ⁻¹ * chartBilinCoefficient e (metricCrossTerm (I := 𝓘(ℝ,X)) F U) u v x = _
   rw [cross,read,← mul_assoc,inv_mul_cancel₀ nonzero,one_mul]
+
+open GaussianPrimary
 
 /-- At every point of an actual Gaussian footprint the placed reference
 projection equals the stress reading left after normal reconstruction.
@@ -986,18 +992,39 @@ theorem placed_source_projection_eq_kernel {M : Type*} [TopologicalSpace M] [Cha
   obtain ⟨hV, measure⟩ := original_primary_metric_projection j μ α nonzero G C frame strength
     op source imm hc hf hs normal
   filter_upwards [op.mem_nhds (buffer hx)] with z hz
-  have same : (site.realPosition ∘ (site.chart.symm : X → M)) =ᶠ[𝓝 z] V :=
-    (site.real_placement.2.2 z (inside hz)).trans ((op.mem_nhds hz).mono fun y hy => placed hy)
+  have same : site.localReal =ᶠ[𝓝 z] V := by
+    filter_upwards [op.mem_nhds hz] with y hy
+    exact placed hy
+  have amplitude (w : X) : fderiv ℝ V z w = site.sourceOscillation z w := by
+    let y := offset site.center site.width z
+    have back : site.center + (site.width:ℝ) • y = z := by
+      dsimp only [y,offset]
+      rw [smul_smul,mul_inv_cancel₀ site.width.property.ne',one_smul]
+      abel
+    have raw := (GaussianPrimary.position_derivatives site.covector site.realProfile site.imagProfile
+      site.width.property.ne' site.center y w
+      ((site.smoothCutoff.smul site.smoothReal).differentiable (by simp) y)
+      ((site.smoothCutoff.smul site.smoothImag).differentiable (by simp) y)).1
+    rw [back] at raw
+    rw [← same.fderiv_eq (𝕜 := ℝ)]
+    exact raw
+  have reference (w : X) : weightChartVelocity site.chart F z w = fderiv ℝ G z w := by
+    unfold weightChartVelocity
+    erw [← fderiv_chart_repr_apply F site.chart site.maximal (inside hz)
+      (smooth.contMDiffAt.mdifferentiableAt (by simp)) w] <;> rfl
   have full := increments_inducedMetric_hasDerivAt G V z u v
     ((source.regular z hz).differentiableAt (by simp))
     ((hV.contDiffAt (op.mem_nhds hz)).differentiableAt (by simp))
   have scale := full.unique (measure z hz u v).2
-  have cross := metricCrossTerm_chart_eqOn site.chart site.maximal F site.realPosition
-    smooth site.real_placement.1 u v (inside hz)
-  rw [same.fderiv_eq] at cross
-  rw [← site.sourceProjection_eqOn F μ u v (inside hz)]
-  change μ⁻¹ * chartBilinCoefficient site.chart (metricCrossTerm (I:=𝓘(ℝ,X)) F site.realPosition) u v z = _
-  rw [cross, scale]
+  have projected : site.sourceProjection F μ u v z =
+      μ⁻¹ * (inner ℝ (fderiv ℝ G z u) (fderiv ℝ V z v) +
+        inner ℝ (fderiv ℝ V z u) (fderiv ℝ G z v)) := by
+    rw [amplitude v,amplitude u,← reference u,← reference v]
+    simp only [FixedGaussianSite.sourceOscillation,FixedGaussianSite.sourceProjection,
+      FixedGaussianSite.projectedQuadrature,Bool.false_eq_true,if_false,if_true,
+      real_inner_smul_left,real_inner_smul_right,inner_sub_left,inner_sub_right]
+    ring
+  rw [projected,scale]
   field_simp [nonzero] <;> ring
 
 end OriginalProjection
