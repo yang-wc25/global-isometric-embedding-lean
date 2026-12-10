@@ -1,5 +1,6 @@
-import CriticalEmbedding.Coefficients.NativeFundedPayerRows
-import CriticalEmbedding.Coefficients.NativeElectedWholeWindow
+import CriticalEmbedding.Coefficients.NativeFundedPostFrame
+import CriticalEmbedding.Coefficients.NativeFundedShapeDomains
+import CriticalEmbedding.Coefficients.NativeFundedShapePrices
 
 /-! The geometry and numerical fields of the terminal shape input
 are evaluated on the same realized post-pulse map. The shape price
@@ -7,6 +8,9 @@ uses the original seven component bounds and the prices that precede
 the late choice of widths. -/
 
 noncomputable section
+set_option maxHeartbeats 1400000
+set_option synthInstance.maxHeartbeats 180000
+set_option backward.isDefEq.respectTransparency false
 
 open Set Filter Function Manifold GlobalEmbedding.Paper
 open scoped Classical ContDiff Topology BigOperators NNReal InnerProductSpace
@@ -76,7 +80,7 @@ theorem funded_shape_material_valid {d : ℕ} {Reg Lab Donor Copy : Type*}
 section Prefix
 
 variable (data : Recipe M m k) (bank : InitialColumns M N m k) (initial : M → Y)
-  (e : OpenPartialHomeomorph M X) (Ω : Set X) (width : Fin m → Scale) (p : Scale)
+  (e : OpenPartialHomeomorph M X) (Ω : Set X) (width : Fin m → FiniteInstallationFamily.Scale) (p : FiniteInstallationFamily.Scale)
   (height : Fin m → ℝ) (u L B a column cap : ℝ)
 local notation "state" => realize (n:=n) data bank initial width height p u
 local notation "physical" => ((state (m+1)).F ∘ (e.symm : X → M))
@@ -139,7 +143,7 @@ def funded_recipe_shape_inputs
     (subset : Ω ⊆ Ω₀) (within : MapsTo w₀.point V Ω) (withinK : MapsTo w₀.point V K)
     (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Rest)) (recipe : Recipe M m k) (χ : Fin m→M→ℝ)
     (initial : M→Y) (S : ∀ x,CriticalEmbedding.E q →ₗᵢ[ℝ] normalSpace (I:=IM) initial x)
-    (weak : Fin k→M→Y) (width : Fin m→Scale) (p : Scale) (L B a : ℝ)
+    (weak : Fin k→M→Y) (width : Fin m→FiniteInstallationFamily.Scale) (p : FiniteInstallationFamily.Scale) (L B a : ℝ)
     (ha : 0<a) (column divided axes cut : ℝ≥0)
     (e : OpenPartialHomeomorph M X) (he : e∈IsManifold.maximalAtlas IM ∞ M)
     (op : IsOpen Ω) (target : Ω ⊆ e.target) (rle : (p:ℝ)≤1)
@@ -200,7 +204,7 @@ def funded_recipe_shape_inputs
   have sameReader : ((q:ℝ)*((2:ℝ)^J*(1+(cut:ℝ))*(axes:ℝ)))=(price.reader:ℝ) := by
     simp [price,fundedShapePrices,FundedShapeCaps.prices]
   have reader : JetBudget J nativeScale w.domain w.observations (frame.reader w.C) (price.reader:ℝ) :=
-    sameReader ▸ funds.1
+    by rw [← sameReader]; exact funds.1
   have oldFee : hist.oldFirst ≤ price.firsts := le_max_left _ _
   have changeFee : divided ≤ price.firsts := le_max_right _ _
   have rawFirst : WeightedJetBound (J+1) nativeScale V (fderiv ℝ w.old) price.firsts :=
