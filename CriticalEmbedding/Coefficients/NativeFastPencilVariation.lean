@@ -145,9 +145,10 @@ theorem fastHeldRows_hasDerivAt {lo hi : ℝ} (ord : lo≤hi) (x : M) (p : Icc l
       diag-A*∑ l,C.mulVec (detector j) l*modes l t :=
     sprayHeld_natural «D» raw z m ρ θ d ds ε δ C code ord (v t) Q i
   change HasDerivAt (fun t => Hold (x,torusLine a «ω» t,sprayPulse lo hi ord s) Q j) _ 0
-  simp only [value]
-  simpa only [zero_sub,neg_mul,fastHeldRows,A,rate] using
-    (hasDerivAt_const (0:ℝ) diag).sub (sum'.const_mul A)
+  have deriv := (hasDerivAt_const (0:ℝ) diag).sub (sum'.const_mul A)
+  rw [zero_sub] at deriv
+  simp only [value,fastHeldRows,neg_mul]
+  exact deriv
 
 section Residual
 
