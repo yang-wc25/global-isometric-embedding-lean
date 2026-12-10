@@ -16,21 +16,12 @@ polynomial costs of the signed center directions have been absorbed.
 noncomputable section
 open Set Filter Metric MeasureTheory Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
 open scoped Topology ContDiff BigOperators Classical NNReal ENNReal
-namespace CriticalEmbedding.Endpoint
-open CriticalEmbedding.Phase1 Convergence Convergence.Smoothing Correction.Phase1 Installation GaussianPrimary
-
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2200000
 set_option synthInstance.maxHeartbeats 240000
-@[reducible] private local instance agsChartFormNorm (n : ℕ) : NormedAddCommGroup (ChartForm (E n)) :=
-  inferInstanceAs (NormedAddCommGroup (E n →L[ℝ] StrongDual ℝ (E n)))
-@[reducible] private local instance agsChartFormSpace (n : ℕ) : NormedSpace ℝ (ChartForm (E n)) :=
-  inferInstanceAs (NormedSpace ℝ (E n →L[ℝ] StrongDual ℝ (E n)))
-
-private local instance agsFinMetric (N : ℕ) : MetricSpace (Fin N) :=
-  (MetricSpace.induced (fun i : Fin N => (i.val : ℝ)) (Nat.cast_injective.comp Fin.val_injective) inferInstance).replaceTopology
-    (by ext s; simp [isOpen_discrete])
+namespace CriticalEmbedding.Endpoint
+open CriticalEmbedding.Phase1 Convergence Convergence.Smoothing Correction.Phase1 Installation GaussianPrimary
 
 section Pullback
 variable {E₁ E₂ B : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
@@ -146,7 +137,8 @@ theorem fullSlot_mixed_price (A : GrowingPrimaryMenu J P n) (plateau : ∀ y : X
   have exterior (p : P) (hp : p ∈ A.parameters) (y : X) (hy : y ∉ tsupport A.cutoff) (j : ℕ) (hj : j ≤ N) :
       ‖iteratedFDeriv ℝ j F (p,y)‖ ≤ C*Real.exp (-(A.dampingFloor/2)*‖y‖^2) := by
     have estimate := tail (h := 1) (ν := 0) (show (1:ℝ) ∈ Ioc 0 1 from ⟨one_pos,le_rfl⟩) le_rfl p hp y j hj
-    have raw : ‖iteratedFDeriv ℝ j outer ((1,p),y)‖ ≤ _ := by simpa [outer] using estimate
+    have raw : ‖iteratedFDeriv ℝ j outer ((1,p),y)‖ ≤ C*Real.exp (-(A.dampingFloor/2)*‖y‖^2) := by
+      simpa [outer] using estimate
     have eq := ((A.change_off plateau u v p y hy).iteratedFDeriv ℝ j).eq_of_nhds
     change iteratedFDeriv ℝ j outer ((1,p),y) = iteratedFDeriv ℝ j (-wide) ((1,p),y) at eq
     rw [eq,iteratedFDeriv_neg_apply,norm_neg] at raw
@@ -548,6 +540,12 @@ local notation "X" => E n
 local notation "Wide" => ((P × (ℝ × X)) × X)
 local notation "Narrow" => ((P × X) × X)
 
+private theorem jet_post_isometry {U A C : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup C] [NormedSpace ℝ C]
+    (L : A ≃ₗᵢ[ℝ] C) (g : U → A) (x : U) (k : ℕ) :
+    ‖iteratedFDeriv ℝ k (L ∘ g) x‖ = ‖iteratedFDeriv ℝ k g x‖ := by
+  rw [LinearIsometryEquiv.norm_iteratedFDeriv_comp_left]
+
 /-- Currying preserves the entire operator norm when reading a second
 list of derivatives of an already differentiated field. -/
 theorem material_jet_tower_norm {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -557,7 +555,8 @@ theorem material_jet_tower_norm {E : Type*} [NormedAddCommGroup E] [NormedSpace 
   | zero => rw [iteratedFDeriv_zero_eq_comp,LinearIsometryEquiv.norm_iteratedFDeriv_comp_left,Nat.add_zero]
   | succ j ih =>
     rw [iteratedFDeriv_succ_eq_comp_left]
-    erw [LinearIsometryEquiv.norm_iteratedFDeriv_comp_left]
+    refine (jet_post_isometry (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (j+1) ↦ E) B).symm
+      (fderiv ℝ (iteratedFDeriv ℝ j f)) x k).trans ?_
     rw [norm_iteratedFDeriv_fderiv,ih]
     have eq : (k+1)+j = k+(j+1) := by omega
     rw [eq]
@@ -745,7 +744,7 @@ theorem exists_material_centerAmplitude_rows [IsFiniteMeasure ν] (ck : Continuo
       ‖iteratedFDeriv ℝ k (materialWidthCoefficient j H) (p,y)‖ ≤ opPrice*C*Real.exp (-(c/2)*‖y‖^2) := by
     apply (materialWidthCoefficient_price j k H (gaussianTensorRead_smooth T M) (p,y)).trans
     have h := price (p.1,((0:ℝ),p.2)) hp y (k+j) (by omega)
-    exact (mul_le_mul_of_nonneg_left h (norm_nonneg _)).trans_eq (mul_assoc _ _ _).symm
+    exact (mul_le_mul_of_nonneg_left h opNonneg).trans_eq (mul_assoc _ _ _).symm
   let rows := angularIntegral_gaussianRows ν key ck (materialWidthCoefficient j H)
     (materialWidthCoefficient_smooth j H (gaussianTensorRead_smooth T M)) K₀ (c := c/2) (half_pos pos) hc
     data.measure (native_gaussian_integrable _ mass native (half_pos pos)) N paid v hv window openW
@@ -841,7 +840,7 @@ theorem weightedHaar_material_jet_rows (A : GrowingPrimaryMenu J (P × (ℝ × X
   have point (θ : K₀) : ‖iteratedFDeriv ℝ k H ((θ.val,x),y)‖ ≤ (D₀*C)*Real.exp (-(A.dampingFloor/2)*‖y‖^2) := by
     apply (materialWidthCoefficient_price j k _ smooth _).trans
     have h := paid (θ.val,((0:ℝ),x)) (hx θ.val θ.property) y (k+j) (by omega)
-    exact (mul_le_mul_of_nonneg_left h (norm_nonneg _)).trans_eq (mul_assoc _ _ _).symm
+    exact (mul_le_mul_of_nonneg_left h hd).trans_eq (mul_assoc _ _ _).symm
   have result := angularIntegral_jet_price ν ((↑) : K₀ → P) continuous_subtype_val H
     (materialWidthCoefficient_smooth j _ smooth) (x,y) k (ae_of_all _ point)
   simpa only [mul_right_comm] using result
@@ -883,10 +882,14 @@ theorem GaussianSourcePlan.nativeTerm_integrable_of_angular_material
     let L := plan.materialFromEnergy data polar order vanish
     Integrable (L.nativeTerm t j r) L.nativeMeasure := by
   intro L
-  obtain ⟨_,_,a,ha,all⟩ := GaussianSourcePlan.exists_material_centerAmplitude_rows
+  have bought := GaussianSourcePlan.exists_material_centerAmplitude_rows
     (plan := plan) (data := data) (polar := polar) (order := order) (vanish := vanish) (t := t) (ν := ν)
-    ck sm sd menu compact c pos floor mass native j r
-  obtain ⟨rows,_,envelope⟩ := all ⟨1,one_pos⟩ le_rfl O op R reached read
+    (m := m) (density := density) (key := key) ck sm sd menu compact c pos floor mass native j r
+  refine Exists.elim bought fun _ fees ↦ ?_
+  refine Exists.elim fees.2 fun a pay ↦ ?_
+  have ha := pay.1
+  refine Exists.elim (pay.2 ⟨1,one_pos⟩ le_rfl O op R reached read) fun rows spec ↦ ?_
+  have envelope := spec.2
   have result := rows.signed_offset_integrable r le_rfl data.center center (half_pos pos) ha (envelope r) mass native
   exact L.transport.toContinuousLinearMap.integrable_comp (result.smul ((r.factorial:ℝ)⁻¹))
 
