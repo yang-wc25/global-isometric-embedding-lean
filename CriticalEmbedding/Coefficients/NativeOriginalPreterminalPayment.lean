@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativePreterminalGramElection
+import CriticalEmbedding.Coefficients.NativeCappedHorizontalResponse
 import CriticalEmbedding.Coefficients.NativeOriginalPrefixStarts
 
 /-! Pay the complete physical prefix in the original H2 response. The
