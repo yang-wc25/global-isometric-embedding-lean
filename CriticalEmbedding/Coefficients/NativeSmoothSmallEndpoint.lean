@@ -175,7 +175,7 @@ local notation "G" => Probe D.atlas → ℝ
 local notation "Nrm" => normalSpace (I := IM) f
 local notation "Hold" => originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
-local notation "Proj" => heldProjection (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+local notation "Proj" => FrozenNormal.heldProjection (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε g
 local notation "KP" => kernelProbe (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε g
@@ -213,7 +213,7 @@ theorem continuous_probeRow (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) 
 /-- The actual Fourier compression of a slow ambient coefficient array.
 The target projection is the original normal projection at this material point. -/
 def weak (a : Array) (k : Marks) : (Hold k).ker →L[ℝ] Nrm k.1 :=
-  ((originalFourierResidual D raw z sf ds k.1 (fun i => ((Nrm k.1).orthogonalProjectionOnto.comp
+  (originalFourierResidual D raw z sf ds k.1 (fun i => ((Nrm k.1).orthogonalProjectionOnto.comp
     (energyColumnOperator (a i))).toLinearMap) k.2.1).toContinuousLinearMap.comp (Hold k).ker.subtypeL
 
 def ambientRead (a : Array) (k : Marks) : G →L[ℝ] Amb :=
@@ -225,7 +225,8 @@ theorem ambientRead_continuous (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j
     Continuous (fun t : Array × Marks => ambientRead D raw z sf ds t.1 t.2) := by
   apply continuous_finset_sum
   intro i _
-  have hrow := (continuous_probeRow b D raw z sf ds hf hflag hsite (lo := lo) (hi := hi) i).comp continuous_snd
+  have hrow : Continuous (fun t : Array × Marks => probeRow D raw z sf ds i t.2) :=
+    (continuous_probeRow b D raw z sf ds hf hflag hsite (lo := lo) (hi := hi) i).comp continuous_snd
   have col : Continuous (fun t : Array × Marks => energyColumnOperator (t.1 i)) :=
     energyColumnOperator.continuous.comp ((continuous_apply i).comp continuous_fst)
   have phase : Continuous (fun t : Array × Marks => integerEnergyValue z.oldRows t.2.2.1 i) :=
@@ -357,7 +358,8 @@ theorem bare_uniform_window (hA : BareAt R A)
     exact (normalizeColumns_smoothAt _ _ _ (nz y i)).continuousAt.comp (hr.prodMk (cp i)).continuousAt
   have rank : ∀ᶠ u in 𝓝 (0:Array),∀ y : Slo,
       (∀ i,projectColumns (P y) (A y i+u i)≠0) ∧ allFourRankThree (N u y) := by
-    apply compact_mark_eventually (0:Array)
+    apply compact_mark_eventually (0 : Array) (fun t : Array × Slo =>
+      (∀ i,projectColumns (P t.2) (A t.2 i+t.1 i) ≠ 0) ∧ allFourRankThree (N t.1 t.2))
     intro y
     have current : allFourRankThree (N 0 y) := (fixed y).symm ▸ hA.rank y
     exact (Filter.eventually_all.mpr (live y)).and ((ca y) ((isOpen_allFourRankThree n).mem_nhds current))
@@ -391,7 +393,7 @@ theorem bare_uniform_window (hA : BareAt R A)
   intro k v
   obtain ⟨t,hit,bound⟩ := ok.2 k (v:Amb)
   let q := Proj k (ProbeRetraction.original D k.1 t.1)
-  let Q : (Hold k).ker := ⟨q,(heldProjection_spec D raw z m ρ θ d ds δ C code ε g k (paid k) _).1⟩
+  let Q : (Hold k).ker := ⟨q,(FrozenNormal.heldProjection_spec D raw z m ρ θ d ds δ C code ε g k (paid k) _).1⟩
   have pre := unstack (Nrm k.1) (Read (N u (slow k)) k) (KP k) v t hit
   exact ⟨t.1,(norm_fst_le t).trans bound,Q,rfl,(ambientRead_weak D raw z m ρ sf θ d ds ε δ C code f (N u (slow k)) k Q).symm.trans pre⟩
 
@@ -433,7 +435,7 @@ theorem smooth_small_endpoint (ord : lo≤hi) (hA : BareAt R A)
   let P (y : M×ℝ) := (Nrm y.1).starProjection
   have hP : ContMDiff IS 𝓘(ℝ,Amb →L[ℝ] Amb) ∞ P := (smooth_immersion_normal_projection (I := IM) f href imm).comp contMDiff_fst
   have near : ∀ᶠ u in 𝓝 (0:Array),∀ y : Slo,‖N u y-A y‖<η := by
-    apply compact_mark_eventually (0:Array)
+    apply compact_mark_eventually (0 : Array) (fun t : Array × Slo => ‖N t.1 t.2 - A t.2‖ < η)
     intro y
     have hnorm : ContinuousAt (fun t : Array × Slo => N t.1 t.2) (0,y) := by
       apply continuousAt_pi.mpr
