@@ -15,7 +15,7 @@ open Incidence Incidence.OldRows Incidence.FundedGraph Incidence.PhysicalRegiste
   Incidence.OldClassification Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.FundedInventory
   Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding FundedInertia Continuation
 open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
-open scoped AtlasParameterInstances
+open scoped AtlasParameterInstances Matrix.Norms.Elementwise
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relationsClosed {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
@@ -39,15 +39,14 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
 
-variable (D : NativeInventory I₀ M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  (ε : ℝ) {lo hi : ℝ} {f : M → Amb} (x : M) (s : Icc lo hi) {J : Type*} [Fintype J] (c : J → Freq →₀ ℂ)
+  (ε : ℝ) {lo hi : ℝ} {f : M → ReferenceAmbient n} (x : M) (s : Icc lo hi) {J : Type*} [Fintype J] (c : J → Frequency (n/20) →₀ ℂ)
 
 local notation "Nrm" => normalSpace (I := I₀) f
 local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "K" => (fun a : Angles => (Hold (x,a,s)).ker)
 local notation "Rows" => (fun _ : Angles => originalMaskedOptional D raw z sf ds x)
 
 local notation "Ang" => (Fin (n/20) → ℝ)
@@ -62,12 +61,12 @@ local notation "layout" => CoupledQuint.measuring pos D.name
 local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
 local notation "Sols" => solvedScalarFamily layout ds base ε
 
-variable (b : Module.Basis (Fin n) ℝ E₀)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 
 local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
-local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
-local notation "Row" => frameOptionalRow D raw z sf ds b x
+local notation "yAt" => (fun (v : Ang) => ((extChartAt I₀ x x,v,s.val) : Host))
+local notation "Row" => frameOptionalRow (I := I₀) D raw z sf ds b x
 local notation "Read" => originalNominatedRead D raw z sf ds x s b
 local notation "Offset" => originalNominatedOffset x s c b
 local notation "HostCoeffs" => FourColumnFamily n (Nrm x)
@@ -75,7 +74,8 @@ local notation "Mark" => (Ang × Nrm x)
 local notation "FullMark" => (Mark × Pol)
 
 
-local notation "root" => originalNominatedRoot D raw z m ρ sf θ d ds δ C code ε x s c
+local notation "root" => originalNominatedRoot (n := n) (M := M) (f := f) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c
 
 section Floors
 
@@ -125,15 +125,18 @@ theorem finite_spanning_floors (row : OldLine n → W →L[ℝ] ℝ) (k : ℕ)
   · simp [zero]
   let V := ‖v‖⁻¹•v
   have unit : V∈Metric.sphere (0:W) 1 := by
-    rw [Metric.mem_sphere,dist_zero_right,V,norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr (norm_pos_iff.mpr zero)),
+    rw [Metric.mem_sphere,dist_zero_right]
+    unfold V
+    rw [norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr (norm_pos_iff.mpr zero)),
       inv_mul_cancel₀ (norm_ne_zero_iff.mpr zero)]
   have pos := all t (Finset.mem_univ _) ht V unit
-  have rec (i) : row i v=‖v‖*row i V := by simp [V,map_smul,smul_eq_mul,← mul_assoc,norm_ne_zero_iff.mpr zero]
+  have rescaleRow (i) : row i v=‖v‖*row i V := by simp [V,map_smul,smul_eq_mul,← mul_assoc,norm_ne_zero_iff.mpr zero]
   calc
     κ*‖v‖^2≤f t V*‖v‖^2 := mul_le_mul_of_nonneg_right pos (sq_nonneg _)
     _ = ∑ i∈t,(row i v)^2 := by
-      rw [f,Finset.sum_mul]
-      exact Finset.sum_congr rfl fun i _ => by rw [rec]; ring
+      unfold f
+      rw [Finset.sum_mul]
+      exact Finset.sum_congr rfl fun i _ => by rw [rescaleRow]; ring
 
 theorem nonpolar_riesz_not_in_span {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     {l : E} {r : FourEnergy} {a : EnergyColumnSpace E} (hl : l≠0) (hr : r≠0) (np : a-physicalAxis l r a≠0) :
@@ -144,6 +147,7 @@ theorem nonpolar_riesz_not_in_span {E : Type*} [NormedAddCommGroup E] [InnerProd
   obtain ⟨t,eq⟩ := Submodule.mem_span_singleton.mp him
   have nt : t≠0 := fun zero => nu (by simpa only [zero,zero_smul] using eq.symm)
   have fix : lineMap u u=u := by rw [lineMap_apply,div_self (real_inner_self_pos.mpr nu).ne',one_smul]
+  change t • a = u at eq
   have aeq : a=t⁻¹•u := by rw [← eq,smul_smul,inv_mul_cancel₀ nt,one_smul]
   apply np
   change a-lineMap u a=0
@@ -160,7 +164,7 @@ theorem isOpen_nonpolar_chart {X E : Type*} [TopologicalSpace X] [NormedAddCommG
   let v x := heightRieszColumns (l x) (integerEnergyValue A (θ x) i)
   have hv : Continuous v := riesz_continuous.comp (hl.prodMk ((angular_column_continuous A i).comp hθ))
   have hp : Continuous (fun x => lineMap (v x)) := continuous_iff_continuousAt.mpr fun x =>
-    (lineMap_continuousAt _ (riesz_ne_zero _ _ (hr x) (angular_column_nonzero A _ i))).comp hv.continuousAt
+    (lineMap_continuousAt (v x) (riesz_ne_zero _ _ (hr x) (angular_column_nonzero A (θ x) i))).comp (f := v) hv.continuousAt
   have hh := (continuous_apply i).comp ha
   exact isOpen_ne_fun (hh.sub (hp.clm_apply hh)) continuous_const
 
@@ -169,7 +173,7 @@ end Floors
 section Ambient
 
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
-  (R : OldLine n → ℝ) (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x))
+  (R : OldLine n → ℝ)
 
 def originalLowRankSet : Set (HostCoeffs × P) := {a | (∀ i,‖a.1 i‖^2=(R i)^2) ∧
   ∃ i,Module.finrank ℝ ((energyColumnEquiv (V := Nrm x)).symm (a.1 i)).range≤2}
@@ -192,37 +196,57 @@ energy equations, and the other coefficients and polynomial have their
 original unrestricted coordinates. -/
 theorem original_low_rank_parameter_cover (hn : 100≤n) (hR : ∀ i,0<R i) :
     let total := Module.finrank ℝ HostCoeffs+Module.finrank ℝ P
-    smoothImagesIn (originalLowRankSet (P := P) x R) {z : HostCoeffs × P | ∀ i,‖z.1 i‖^2=(R i)^2}
+    smoothImagesIn (originalLowRankSet (P := P) (f := f) x R) {z : HostCoeffs × P | ∀ i,‖z.1 i‖^2=(R i)^2}
       (fun k => k+Fintype.card (OldLine n)+2*((n-1)-2)≤total) := by
   intro total
+  let h := Module.finrank ℝ (Nrm x)
+  let normalBasis : Module.Basis (Fin h) ℝ (Nrm x) := Module.finBasis ℝ (Nrm x)
+  have hfloor : n-1 ≤ h := by
+    let deriv := ((tangentSpaceCastModel 𝓘(ℝ,Amb) (f x)).toContinuousLinearMap.comp
+      (mfderiv I₀ 𝓘(ℝ,Amb) f x)).toLinearMap
+    have rankNull := deriv.finrank_range_add_finrank_ker
+    have domainDim : Module.finrank ℝ (TangentSpace I₀ x) = n :=
+      (tangentSpaceCastModel I₀ x).toLinearEquiv.finrank_eq.trans (by simp [CriticalEmbedding.E])
+    rw [domainDim] at rankNull
+    have split := deriv.range.finrank_add_finrank_orthogonal
+    change Module.finrank ℝ deriv.range + h =
+      Module.finrank ℝ (EuclideanSpace ℝ (Fin (2*n-1))) at split
+    rw [finrank_euclideanSpace_fin] at split
+    omega
   let row (_ : P) (_ : OldLine n) : Module.Dual ℝ (Fin 0 → ℝ) := 0
   let l (_ : P) : Nrm x := 0
   let r (_ : P) (_ : OldLine n) : FourEnergy := 0
   let add (_ : P) : Fin 0 → ℝ := 0
   let S (i : OldLine n) (j : Fin 2 ↪ Fin 4) : Set (HostCoeffs × P) :=
     {z | (∀ i,‖z.1 i‖^2=(R i)^2) ∧ ∃ T : FourKernelGraph,
-      fourKernelPlaneRead basis (completeFirstPivot j).choose T ((energyColumnEquiv (V := Nrm x)).symm (z.1 i))=0}
+      fourKernelPlaneRead normalBasis (completeFirstPivot j).choose T ((energyColumnEquiv (V := Nrm x)).symm (z.1 i))=0}
   have one (i : OldLine n) (j : Fin 2 ↪ Fin 4) :
       smoothImagesIn (S i j) {z : HostCoeffs × P | ∀ i,‖z.1 i‖^2=(R i)^2}
         (fun k => k+Fintype.card (OldLine n)+2*((n-1)-2)≤total) := by
-    let G := fourGraphEquations R row l r add i basis (completeFirstPivot j).choose
+    let G := fourGraphEquations R row l r add i normalBasis (completeFirstPivot j).choose
     let proj (t : FourGraphSource n (Nrm x) P) := (t.1,t.2.1)
-    let k := total+4-(Fintype.card (OldLine n)+0+2*(n-1))
+    let k := total+4-(Fintype.card (OldLine n)+0+2*h)
     have hrow (j : OldLine n) (a : Fin 0) : ContDiffOn ℝ ∞ (fun x => row x j (Pi.single a 1)) univ := Fin.elim0 a
     obtain ⟨t,ht,W,g,hg,inc⟩ := countable_low_rank_energy_charts R hR row l r add univ isOpen_univ hrow
-      contDiffOn_const (fun _ => contDiffOn_const) contDiffOn_const i basis j univ isOpen_univ
+      contDiffOn_const (fun _ => contDiffOn_const) contDiffOn_const i normalBasis j univ isOpen_univ
     letI : Countable t := ht.to_subtype
     by_cases empty : (S i j).Nonempty
     · obtain ⟨a,en,T,ker⟩ := empty
       have first : dualEntries 0 (scalarIncidenceVariation (row a.2) (l a.2) (r a.2)
           (fun j => (energyColumnEquiv (V := Nrm x)).symm (a.1 j)))+add a.2=0 := Subsingleton.elim _ _
       have dim := (fourKernelPlane_local_chart_at R hR row l r add univ isOpen_univ hrow contDiffOn_const
-        (fun _ => contDiffOn_const) contDiffOn_const i basis (fun j => (energyColumnEquiv (V := Nrm x)).symm (a.1 j))
+        (fun _ => contDiffOn_const) contDiffOn_const i normalBasis (fun j => (energyColumnEquiv (V := Nrm x)).symm (a.1 j))
         a.2 (mem_univ _) (fun j => by simpa only [show fourEnergyColumns ((energyColumnEquiv (V := Nrm x)).symm (a.1 j))=a.1 j
           from (energyColumnEquiv (V := Nrm x)).apply_symm_apply _] using en j) first j T ker (Or.inl rfl)).1
+      have fits : Fintype.card (OldLine n)+0+2*h ≤ total+4 := by
+        dsimp only [total]
+        omega
+      have chartDim : k + (Fintype.card (OldLine n)+0+2*h) = total+4 :=
+        Nat.sub_add_cancel fits
+      have fee : k+Fintype.card (OldLine n)+2*((n-1)-2)≤total := by omega
       refine smoothImagesIn_of_charts (fun _ : t => k) W g ?_ ?_
       · intro z
-        refine ⟨by dsimp only [k,total] at *; omega,(hg z).1,(hg z).2.1,?_⟩
+        refine ⟨fee,(hg z).1,(hg z).2.1,?_⟩
         intro y hy j'
         obtain ⟨_,t,eq,he⟩ := (hg z).2.2 hy
         subst y
@@ -244,16 +268,56 @@ theorem original_low_rank_parameter_cover (hn : 100≤n) (hR : ∀ i,0<R i) :
   apply cover.mono _ subset_rfl (fun _ h => h)
   intro y hy
   obtain ⟨en,i,low⟩ := hy
-  obtain ⟨j,T,ker⟩ := rank_two_has_fourKernelPlane basis ((energyColumnEquiv (V := Nrm x)).symm (y.1 i)) low
+  obtain ⟨j,T,ker⟩ := rank_two_has_fourKernelPlane normalBasis ((energyColumnEquiv (V := Nrm x)).symm (y.1 i)) low
   exact mem_iUnion.mpr ⟨i,mem_iUnion.mpr ⟨j,en,T,ker⟩⟩
 
 end Ambient
 
+/-- Convert a kernel chart to Euclidean coordinates after restricting
+its image to an open set. The dimension and the entire projected image
+are retained. This argument does not unfold the graph equations. -/
+private theorem projected_kernel_chart {X T : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    [NormedAddCommGroup T] [NormedSpace ℝ T]
+    (K : Submodule ℝ X) (a : X) (Z O : Set X) (hO : IsOpen O)
+    (pr : X → T) (proj : ContDiff ℝ ∞ pr) (count w h total : ℕ)
+    (charts : Module.finrank ℝ K + count + w + 2*h = total+4 ∧
+      ∃ (U : Set X) (W : Set K) (g : K → X), IsOpen U ∧ a∈U ∧
+        IsOpen W ∧ (0:K)∈W ∧ ContDiffOn ℝ ∞ g W ∧ g '' W = U ∩ Z) :
+    ∃ (U : Set X) (d : ℕ) (W : Set (Fin d → ℝ)) (g : (Fin d → ℝ) → T),
+      IsOpen U ∧ a∈U ∧ d + count + w + 2*h = total+4 ∧ IsOpen W ∧
+      ContDiffOn ℝ ∞ g W ∧ g '' W = pr '' ((U ∩ O) ∩ Z) := by
+  obtain ⟨dim,U,W,g,hU,ha,hW,_,hg,im⟩ := charts
+  let e : (Fin (Module.finrank ℝ K) → ℝ) ≃L[ℝ] K :=
+    ContinuousLinearEquiv.ofFinrankEq (Module.finrank_fin_fun ℝ)
+  let V := W ∩ g ⁻¹' O
+  have hV : IsOpen V := hg.continuousOn.isOpen_inter_preimage hW hO
+  have smooth : ContDiffOn ℝ ∞ (pr ∘ g) V :=
+    (proj.comp_contDiffOn hg).mono inter_subset_left
+  refine ⟨U,Module.finrank ℝ K,e ⁻¹' V,fun y => pr (g (e y)),hU,ha,dim,
+    hV.preimage e.continuous,smooth.comp e.contDiff.contDiffOn (mapsTo_preimage _ _),?_⟩
+  apply Set.Subset.antisymm
+  · rintro _ ⟨y,⟨hy,ho⟩,rfl⟩
+    have hz : g (e y) ∈ U ∩ Z := by rw [← im]; exact mem_image_of_mem _ hy
+    exact ⟨g (e y),⟨⟨hz.1,ho⟩,hz.2⟩,rfl⟩
+  · rintro _ ⟨t,⟨⟨ht,ho⟩,hz⟩,rfl⟩
+    have mem : t ∈ g '' W := by rw [im]; exact ⟨ht,hz⟩
+    obtain ⟨y,hy,rfl⟩ := mem
+    refine ⟨e.symm y,?_,?_⟩
+    · change e (e.symm y) ∈ V
+      rw [e.apply_symm_apply]
+      exact ⟨hy,ho⟩
+    · change pr (g (e (e.symm y))) = pr (g y)
+      rw [e.apply_symm_apply]
+
 section First
 
+set_option maxHeartbeats 2700000
+set_option synthInstance.maxHeartbeats 900000
+
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
-  (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
-  (R : OldLine n → ℝ) (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) (pol : P →L[ℝ] Pol)
+  (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n) (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+  (R : OldLine n → ℝ) (basis : Module.Basis (Fin (n-1)) ℝ (normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)) (pol : P →L[ℝ] (J → (VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x) →L[ℝ] (normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)))
 
 def nonpolarOriginal (v : Ang) (l : Nrm x) (a : HostCoeffs) : Prop :=
   ∀ i,a i-physicalAxis l (integerEnergyValue z.oldRows (AngleLift v) i) (a i)≠0
@@ -279,7 +343,8 @@ coefficient carry their complete 2(h−2) codimension. In these charts
 the low coefficient and all the other positive-energy coefficients vary;
 the nominated first root and polynomial are retained. -/
 theorem original_low_first_cover (hn : 100≤n) (hR : ∀ i,0<R i) (κ : ℝ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i)) (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols) :
     let total := Module.finrank ℝ HostCoeffs+Module.finrank ℝ P
     let cod := n+1-n/20
@@ -332,25 +397,24 @@ theorem original_low_first_cover (hn : 100≤n) (hR : ∀ i,0<R i) (κ : ℝ)
     have hr (i t) : ContDiffOn ℝ ∞ (fun y : X => row y i (Pi.single t 1)) V :=
       ((rd i).comp hy.contDiffOn (mapsTo_preimage _ _)).clm_apply contDiffOn_const
     have hv' (i) : ContDiffOn ℝ ∞ (fun a : X => reading a i) V := ((integerEnergyValue_lift_smooth z.oldRows i).comp hv).contDiffOn
+    have hp := ContinuousLinearMap.contDiff (𝕜 := ℝ) (E := P) (F := Pol) (n := ∞) pol
     have hoff : ContDiffOn ℝ ∞ add V := originalNominatedOffset_smooth x s c b V v L (fun t : X => pol t.1) fr hv.contDiffOn hl.contDiffOn
-      (pol.contDiff.comp contDiff_fst).contDiffOn (fun i => (smooth i).comp hy.contDiffOn (mapsTo_preimage _ _))
+      (hp.comp (show ContDiff ℝ ∞ (fun t : X => t.1) from contDiff_fst)).contDiffOn (fun i => (smooth i).comp hy.contDiffOn (mapsTo_preimage _ _))
+    have frameEq (t : Src) (ht : mark t ∈ V) :
+        columnFirstRead (row (mark t)) (L (mark t)) (reading (mark t)) t.1 + add (mark t) = 0 ↔
+          root (v (mark t)) (L (mark t)) (pol (mark t).1) t.1 := by
+      exact root_frame_iff (n := n) (M := M) (f := f) (pos := pos) (Nmin := Nmin)
+        (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b hf hsol fr
+        (v (mark t)) (L (mark t)) (pol (mark t).1) t.1 (span _ ht).2
     have hod (t : Src) (ht : mark t∈V) :
         (fun j => (∑ i,row (mark t) i (Pi.single j 1) * inner ℝ (L (mark t)) (energyColumnOperator (t.1 i) (reading (mark t) i)))+
           add (mark t) j) =0 ↔ root (v (mark t)) (L (mark t)) (pol (mark t).1) t.1 := by
-      let B' i := (energyColumnEquiv (V := Nrm x)).symm (t.1 i)
-      have eq : (fun i => fourEnergyColumns (B' i))=t.1 := funext fun i => (energyColumnEquiv (V := Nrm x)).apply_symm_apply (t.1 i)
-      have cmp := originalNominated_zero_iff D raw z m ρ sf θ d ds δ C code ε x s c b hf hsol fr
-        (v (mark t)) (L (mark t)) B' (pol (mark t).1) (span _ ht).2
-      rw [eq] at cmp
-      convert cmp using 2
-      funext j
-      exact congrArg (fun z => z+add (mark t) j) (columnFirstRead_eval _ _ _ _ j).symm
-    have original := (hod a₀ here).mpr hit
+      refine Iff.trans ?_ (frameEq t ht)
+      constructor <;> intro hz <;> funext j <;>
+        simpa only [Pi.add_apply, columnFirstRead_eval, Pi.zero_apply] using congrFun hz j
     have first : dualEntries _ (scalarIncidenceVariation (row (mark a₀)) (L (mark a₀)) (reading (mark a₀)) B)+add (mark a₀)=0 := by
-      funext j
-      have val := congrFun original j
-      simp only [Pi.add_apply,dualEntries_apply,scalarIncidenceVariation_apply,Pi.zero_apply]
-      simpa only [← coeff,energyColumnOperator_apply] using val
+      rw [← columnFirstRead_on_columns (row (mark a₀)) (L (mark a₀)) (reading (mark a₀)) B, coeff]
+      exact (frameEq a₀ here).mpr hit
     let cost := (31*n+9)/10
     have cap : cost≤Fintype.card (OldLine n)-1 := by
       simp only [cost,OldLine,RetainedOldLineName,Fintype.card_sum,Fintype.card_fin]
@@ -360,48 +424,52 @@ theorem original_low_first_cover (hn : 100≤n) (hR : ∀ i,0<R i) (κ : ℝ)
     have eligible (i' : OldLine n) : heightRieszColumns (L (mark a₀)) (reading (mark a₀) i')∉Submodule.span ℝ {fourEnergyColumns (B i')} := by
       rw [congrFun coeff i']
       exact nonpolar_riesz_not_in_span (hL (mark a₀)) (angular_column_nonzero z.oldRows _ i') (np i')
-    obtain ⟨dim,U,W,g,hU,inU,hW,_,hg,im⟩ := fourKernelPlane_local_chart_at R hR row L reading add V openV hr hl.contDiffOn
-      hv' hoff i basis B (mark a₀) here (fun i => by simpa only [congrFun coeff i] using energy i) first
-      k a₀.2.2 low (Or.inr ⟨cost,κ',cap,hκ',floor,fun i _ => eligible i⟩)
-    have orig : ((fun i => fourEnergyColumns (B i)),mark a₀,a₀.2.2 : Src)=a₀ := Prod.ext coeff rfl
-    let K := (fderiv ℝ G ((fun i => fourEnergyColumns (B i)),mark a₀,a₀.2.2)).ker
-    let e : (Fin (Module.finrank ℝ K) → ℝ) ≃L[ℝ] K := ContinuousLinearEquiv.ofFinrankEq (Module.finrank_fin_fun ℝ)
+    have energyB (q : OldLine n) : ‖fourEnergyColumns (B q)‖^2 = (R q)^2 := by
+      rw [show fourEnergyColumns (B q) = a₀.1 q from congrFun coeff q]
+      exact energy q
+    have orig : (((fun q => fourEnergyColumns (B q)), mark a₀, a₀.2.2) : Src) = a₀ :=
+      Prod.ext coeff rfl
+    have charts := fourKernelPlane_local_chart_at (V := Nrm x) (X := X) (n := n)
+      (w := 2*n-1) (h := n-1) R hR row L reading add V openV hr hl.contDiffOn hv' hoff
+      i basis B (mark a₀) here energyB first k a₀.2.2 low
+      (Or.inr ⟨cost, κ', cap, hκ', floor, fun q _ => eligible q⟩)
+    dsimp only at charts
+    rw [orig] at charts
     let restrict := nonpol ∩ mark ⁻¹' V
     have hRestrict : IsOpen restrict := hnp.inter (openV.preimage hmark.continuous)
-    let W' := W ∩ g ⁻¹' restrict
-    have openW : IsOpen W' := hg.continuousOn.isOpen_inter_preimage hW hRestrict
-    refine ⟨U∩restrict,hU.inter hRestrict,⟨orig ▸ inU,np,here⟩,Module.finrank ℝ K,e ⁻¹' W',fun c => pr (g (e c)),?_,openW.preimage e.continuous,
-      proj.comp_contDiffOn ((hg.mono inter_subset_left).comp e.contDiff.contDiffOn (mapsTo_preimage _ _)),?_,?_⟩
+    obtain ⟨U,d₀,W,g,hU,inU,dim,hW,hg,im⟩ :=
+      projected_kernel_chart (X := Src) (fderiv ℝ G a₀).ker a₀ (G ⁻¹' {0})
+        restrict hRestrict pr proj (Fintype.card (OldLine n)) (2*n-1) (n-1)
+        (Module.finrank ℝ HostCoeffs+Module.finrank ℝ X) charts
+    refine ⟨U∩restrict,hU.inter hRestrict,⟨inU,np,here⟩,d₀,W,g,?_,hW,hg,?_,?_⟩
     · have dx : Module.finrank ℝ X=Module.finrank ℝ P+n/20+(n-1-1) := by
         simp only [X,FirstLowSource,Module.finrank_prod,Module.finrank_fin_fun,pencilWitnessCoordinates_finrank,Nat.add_assoc]
-      change Module.finrank ℝ K + Fintype.card (OldLine n)+(2*n-1)+2*(n-1)=Module.finrank ℝ HostCoeffs+Module.finrank ℝ X+4 at dim
       dsimp only [cod,total]
       omega
-    · rintro _ ⟨c,⟨hW,hnp⟩,rfl⟩
-      let t := g (e c)
-      have inG : t∈U∩G ⁻¹' {0} := by rw [← im]; exact mem_image_of_mem _ hW
-      refine ⟨?_,hL (mark t),hnp.1,(hod t hnp.2).mp (congrArg (fun z => z.2.1) inG.2)⟩
+    · rw [im]
+      rintro _ ⟨t,⟨⟨_,hnp⟩,zeroG⟩,rfl⟩
+      change G t = 0 at zeroG
+      refine ⟨?_,hL (mark t),hnp.1,(hod t hnp.2).mp (congrArg (fun q : (OldLine n → ℝ) × FC × Matrix (Fin (n-1)) (Fin 2) ℝ => q.2.1) zeroG)⟩
       intro j
-      have en := congrFun (congrArg Prod.fst inG.2) j
+      have en := congrFun (congrArg Prod.fst zeroG) j
       change inner ℝ (t.1 j) (t.1 j)-(R j)^2=0 at en
       rwa [real_inner_self_eq_norm_sq,sub_eq_zero] at en
-    · rintro _ ⟨t,⟨good,ht⟩,rfl⟩
-      obtain ⟨energy,_,root,low⟩ := good
+    · rw [im]
+      rintro _ ⟨t,⟨good,ht⟩,rfl⟩
+      obtain ⟨energy,_,rootHit,low⟩ := good
       have zero : G t=0 := by
         apply Prod.ext
         · ext p
           change inner ℝ (t.1 p) (t.1 p)-(R p)^2=0
           rw [real_inner_self_eq_norm_sq,energy p,sub_self]
-        exact Prod.ext ((hod t ht.2.2).mpr root) low
-      have mem : t∈g '' W := by rw [im]; exact ⟨ht.1,zero⟩
-      obtain ⟨y,hy,eq⟩ := mem
-      refine ⟨e.symm y,?_,?_⟩
-      · change e (e.symm y)∈W'
-        rw [e.apply_symm_apply]
-        exact ⟨hy,eq.symm ▸ ht.2⟩
-      · rw [e.apply_symm_apply,eq]
+        exact Prod.ext ((hod t ht.2.2).mpr rootHit) low
+      exact ⟨t,⟨ht,zero⟩,rfl⟩
   choose U hU hu d W g fee hW hg hJ contains using chart
   have cover : S⊆⋃ a : S,U a := fun p hp => mem_iUnion.mpr ⟨⟨p,hp⟩,hu ⟨p,hp⟩⟩
+  let euclid : Src ≃L[ℝ] (Fin (Module.finrank ℝ Src) → ℝ) :=
+    ContinuousLinearEquiv.ofFinrankEq (by rw [Module.finrank_fin_fun])
+  letI : SecondCountableTopology (FourGraphSource n (Nrm x) (FirstLowSource P j)) :=
+    euclid.toHomeomorph.secondCountableTopology
   obtain ⟨t,ht,tcover⟩ := (HereditarilyLindelofSpace.isLindelof S).elim_countable_subcover U hU cover
   letI : Countable t := ht.to_subtype
   apply smoothImagesIn_of_charts (fun a : t => d a.val) (fun a => W a.val) (fun a => g a.val)
@@ -429,7 +497,8 @@ theorem every_low_first_root_in_cover {a : HostCoeffs} {p : P} {v : Ang} {L : Nr
       exact np h
     · change root v (projectiveLeftChart basis j u) (pol p) a
       rw [pivot]
-      exact (originalRoot_rescale D raw z m ρ sf θ d ds δ C code ε x s c hα).mpr hit
+      exact (originalRoot_rescale (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+        (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c hα).mpr hit
   refine ⟨projectiveLeftChart basis j u,mem_iUnion.mpr ⟨j,mem_iUnion.mpr ⟨i,mem_iUnion.mpr ⟨k,t,member,rfl⟩⟩⟩,?_⟩
   rw [pivot,record_scale_left x z.oldRows v α hα L hl]
 
@@ -444,8 +513,9 @@ theorem smoothImagesIn.union {T : Type*} [NormedAddCommGroup T] [NormedSpace ℝ
   · obtain ⟨e,he,mem⟩ := mem_iUnion₂.mp (lB hx)
     exact mem_iUnion₂.mpr ⟨e,Or.inr he,mem⟩
 
-local notation "direction" => originalNominatedDirection D raw z m ρ sf θ d ds δ C code ε x s c
-local notation "LoH" => originalLowRankSet (P := P) x R
+local notation "direction" => originalNominatedDirection (n := n) (M := M) (f := f) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c
+local notation "LoH" => originalLowRankSet (P := P) (f := f) x R
 local notation "LoJ" => originalLowFirstImages D raw z m ρ sf θ d ds δ C code ε x s c R basis pol
 local notation "EH" => exceptionalParameterImages D raw z m ρ sf θ d ds δ C code ε x s c basis pol R
 local notation "EJ" => exceptionalFirstMarkImages D raw z m ρ sf θ d ds δ C code ε x s c basis pol R
@@ -453,7 +523,7 @@ local notation "EJ" => exceptionalFirstMarkImages D raw z m ρ sf θ d ds δ C c
 def exceptionalOriginalSet : Set (HostCoeffs × P) := {p | (∀ i,‖p.1 i‖^2=(R i)^2) ∧
   (p∈LoH ∨ ∃ v l,l≠0 ∧ root v l (pol p.2) p.1 ∧
     ((∃ w m',m'≠0 ∧ root w m' (pol p.2) p.1 ∧ (AngleLift v≠AngleLift w ∨ Submodule.span ℝ {l}≠Submodule.span ℝ {m'})) ∨
-     ∃ ω dl,direction v ω l dl (pol p.2) p.1 ∧ (ω≠0 ∨ dl∉Submodule.span ℝ {l})))}
+     ∃ «ω» dl,direction v «ω» l dl (pol p.2) p.1 ∧ («ω»≠0 ∨ dl∉Submodule.span ℝ {l})))}
 
 local notation "Bad" => exceptionalOriginalSet D raw z m ρ sf θ d ds δ C code ε x s c R pol
 
@@ -462,7 +532,8 @@ least n+6. Over the original nonpolar incidence, every marked lift over
 that set is represented in the smooth chart images of codimension at least
 n+6−c. In particular low coefficients have been included on both sides. -/
 theorem original_exceptional_parameter_and_mark_covers (hn : 100≤n) (hR : ∀ i,0<R i) (κ : ℝ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i)) (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols) :
     let total := Module.finrank ℝ HostCoeffs+Module.finrank ℝ P
     let cod := n+1-n/20
@@ -474,7 +545,7 @@ theorem original_exceptional_parameter_and_mark_covers (hn : 100≤n) (hR : ∀ 
     ∀ p∈Bad,∀ v l,l≠0 → nonpolarOriginal z x v l p.1 → root v l (pol p.2) p.1 →
       ∃ v' l',(p,v',l')∈LoJ∪EJ ∧ record z.oldRows (AngleLift v') l'=record z.oldRows (AngleLift v) l := by
   intro total cod energy J
-  have loH := original_low_rank_parameter_cover (P := P) x R basis hn hR
+  have loH := original_low_rank_parameter_cover (P := P) (f := f) x R hn hR
   have loJ := original_low_first_cover D raw z m ρ sf θ d ds δ C code ε x s c b metric R basis pol hn hR κ frames hf hsol
   have upper := original_exceptional_chart_covers D raw z m ρ sf θ d ds δ C code ε x s c b metric basis pol R hn hR κ frames hf hsol
   have lift (p : HostCoeffs × P) (hp : p∈Bad) (nlow : p∉LoH) :
@@ -486,7 +557,8 @@ theorem original_exceptional_parameter_and_mark_covers (hn : 100≤n) (hR : ∀ 
       exact nlow ⟨hp.1,i,by omega⟩
     exact every_original_root_over_exceptional_in_cover D raw z m ρ sf θ d ds δ C code ε x s c basis pol R hp.1 rank (hp.2.resolve_left nlow)
   have h1 := loH.mono subset_rfl subset_rfl (q := fun k => k+Fintype.card (OldLine n)+(n+6)≤total) (by intro k h; omega)
-  have h2 := upper.1.mono subset_rfl (fun _ h => h.2) (fun _ h => h)
+  have h2 : smoothImagesIn EH energy (fun k => k+Fintype.card (OldLine n)+(n+6)≤total) :=
+    upper.1.mono subset_rfl (fun _ h => h.2) (fun _ h => h)
   refine ⟨(h1.union h2).mono (fun p hp => by by_cases h : p∈LoH; exact Or.inl h; exact Or.inr (lift p hp h).1) subset_rfl (fun _ h => h),?_,?_⟩
   · apply smoothImagesIn.union
     · exact loJ.mono subset_rfl subset_rfl (by intro k hk; dsimp only [cod] at hk ⊢; omega)
@@ -498,11 +570,11 @@ theorem original_exceptional_parameter_and_mark_covers (hn : 100≤n) (hR : ∀ 
       have hB : fourEnergyColumns B=a i := (energyColumnEquiv (V := Nrm x)).apply_symm_apply _
       have h := nonpolar_of_rank l hl (integerEnergyValue z.oldRows (AngleLift v) i) B (rank i)
       rwa [hB] at h
-  · intro p hp v l hl np root
+  · intro p hp v l hl np rootHit
     by_cases h : p∈LoH
-    · obtain ⟨l',mem,eq⟩ := every_low_first_root_in_cover D raw z m ρ sf θ d ds δ C code ε x s c R basis pol h.1 h.2 hl np root
+    · obtain ⟨l',mem,eq⟩ := every_low_first_root_in_cover D raw z m ρ sf θ d ds δ C code ε x s c R basis pol h.1 h.2 hl np rootHit
       exact ⟨v,l',Or.inl mem,eq⟩
-    · obtain ⟨w,l',mem,eq⟩ := (lift p hp h).2 v l hl root
+    · obtain ⟨w,l',mem,eq⟩ := (lift p hp h).2 v l hl rootHit
       exact ⟨w,l',Or.inr mem,eq⟩
 
 end First

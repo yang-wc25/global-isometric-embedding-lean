@@ -13,16 +13,18 @@ open scoped BigOperators ContDiff Topology NNReal
 namespace CriticalEmbedding.Convergence
 open Endpoint Installation Correction.Phase1 Smoothing
 
-variable {κ ι J S F M : Type*} {n q : ℕ} [DecidableEq κ] [Fintype ι] [DecidableEq ι]
+variable {κ «ι» J S F M : Type*} {n q : ℕ} [DecidableEq κ] [Fintype «ι»] [DecidableEq «ι»]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,X)
-local notation "Word" => MixedIntegerWord κ ι S F n q
+local notation "Word" => MixedIntegerWord κ «ι» S F n q
 local notation "Weight" => MixedPhysicalWeight κ n M
-local notation "Site" => MixedPhysicalSite κ ι n M
+local notation "Site" => MixedPhysicalSite κ «ι» n M
 local notation "Row" => κ →₀ ℤ
 local notation "Pos" => {t : ℝ // 0 < t}
 set_option maxHeartbeats 1400000
@@ -30,15 +32,16 @@ set_option synthInstance.maxHeartbeats 100000
 
 /-- The three coefficients refer to the fixed cube and original atlas
 partition at the actual receiving source orders. Their h-loss is zero. -/
-def NativeGridSeedCosts.withPhysicalMasks (K : NativeGridSeedCosts) (A : BufferedScalarAtlas ι n M)
+def NativeGridSeedCosts.withPhysicalMasks (K : NativeGridSeedCosts) (A : BufferedScalarAtlas «ι» n M)
     (r m : ℕ) : NativeGridSeedCosts :=
-  {K with mask := fun i ↦ ForcingSeedRate.fixed
-    (carrierObservationCutoffPrice A (quarticFeedbackSourceOrder m (nativeGridFeedbackDepth n r) i))}
+  { K with
+    mask := fun i ↦ ForcingSeedRate.fixed
+      (carrierObservationCutoffPrice A (quarticFeedbackSourceOrder m (nativeGridFeedbackDepth n r) i)) }
 
 /-- Fixed determinant buffering, observed-coordinate tariffs and physical
 cardinal masks are installed before the parameter selection reads K. -/
-def NativeGridSeedCosts.physicalAtlasPrices (K : NativeGridSeedCosts) (A : BufferedScalarAtlas ι n M)
-    (window : ι → Set M) (closed : ∀ a, IsClosed (window a)) (inside : ∀ a, window a ⊆ (A.chart a).source)
+def NativeGridSeedCosts.physicalAtlasPrices (K : NativeGridSeedCosts) (A : BufferedScalarAtlas «ι» n M)
+    (window : «ι» → Set M) (closed : ∀ a, IsClosed (window a)) (inside : ∀ a, window a ⊆ (A.chart a).source)
     (r m : ℕ) : NativeGridSeedCosts :=
   (K.buffered.withReturnedAtlas A window closed inside m (nativeGridFeedbackDepth n r)).withPhysicalMasks A r m
 
@@ -56,43 +59,43 @@ variable (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J ℝ (Str
 /-- Early parameter election from the actual installed coefficients.
 No late grid, source chart origin, determinant reading or h occurs in
 this scalar choice. -/
-def pricedGridParameters (A : BufferedScalarAtlas ι n M) (windows : MixedPriceGeometry A)
+def pricedGridParameters (A : BufferedScalarAtlas «ι» n M) (windows : MixedPriceGeometry A)
     (r m : ℕ) (rates : Fin 3 → MixedInverseRates) (raw : NativeGridSeedCosts) : PhysicalFeedbackParameters n r :=
-  nativeGridFeedbackParameters (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m
+  nativeGridFeedbackParameters (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis r m
     (fun i ↦ (rates i).buffered) (raw.physicalAtlasPrices A windows.window windows.closed windows.inside r m)
-    (nativeGridCountRate ι n)
+    (nativeGridCountRate «ι» n)
 
 /-- Buy the low geometric fraction of the grid and both unit gains
 under a single positive amplitude cap, with the newly selected rates. -/
-def pricedGridAmplitudeCap (A : BufferedScalarAtlas ι n M) (windows : MixedPriceGeometry A)
+def pricedGridAmplitudeCap (A : BufferedScalarAtlas «ι» n M) (windows : MixedPriceGeometry A)
     (r m : ℕ) (rates : Fin 3 → MixedInverseRates) (raw : NativeGridSeedCosts) (fraction : Pos) : ℝ :=
   min (physicalFeedbackEntryCap r (fraction:ℝ)⁻¹ 1)
-    (prepaidGridCap (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m (nativeGridFeedbackDepth n r)
+    (prepaidGridCap (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis r m (nativeGridFeedbackDepth n r)
       (fun i ↦ (rates i).buffered) (raw.physicalAtlasPrices A windows.window windows.closed windows.inside r m))
 
-theorem pricedGridAmplitudeCap_spec (A : BufferedScalarAtlas ι n M) (windows : MixedPriceGeometry A)
+theorem pricedGridAmplitudeCap_spec (A : BufferedScalarAtlas «ι» n M) (windows : MixedPriceGeometry A)
     (r m : ℕ) (rates : Fin 3 → MixedInverseRates) (raw : NativeGridSeedCosts) (fraction : Pos) :
     let val := pricedGridAmplitudeCap (κ := κ) (q := q) j β basis A windows r m rates raw fraction
     let d := nativeGridFeedbackDepth n r
     let Q := raw.physicalAtlasPrices A windows.window windows.closed windows.inside r m
     0 < val ∧ val < 1 ∧ val ≤ physicalFeedbackEntryCap r (fraction:ℝ)⁻¹ 1 ∧
-      val ≤ prepaidGridCap (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m d (fun i ↦ (rates i).buffered) Q := by
+      val ≤ prepaidGridCap (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis r m d (fun i ↦ (rates i).buffered) Q := by
   intro val d Q
   have grid := physicalFeedbackEntryCap_spec (r := r) (inv_pos.mpr fraction.property) (le_refl (1:ℝ))
-  have word := prepaidGridCap_spec (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m d (fun i ↦ (rates i).buffered) Q
+  have word := prepaidGridCap_spec (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis r m d (fun i ↦ (rates i).buffered) Q
   exact ⟨lt_min grid.1 word.1,(min_le_left _ _).trans_lt grid.2.1,min_le_left _ _,min_le_right _ _⟩
 
 /-- A single early cap pays the normalized fourth source of any actual
 velocity tables carrying the three rates from this same physical book.
 The cap also retains the original grid and unit-inverse entry conditions. -/
 theorem exists_priced_normalized_fourth_source_cap
-    (A : BufferedScalarAtlas ι n M) (windows : MixedPriceGeometry A)
+    (A : BufferedScalarAtlas «ι» n M) (windows : MixedPriceGeometry A)
     (r m : ℕ) (rates : Fin 3 → MixedInverseRates) (raw : NativeGridSeedCosts)
     (fraction : Pos) (N : ℕ) (target : ℝ) (htarget : 0 < target) :
     let cost := raw.physicalAtlasPrices A windows.window windows.closed windows.inside r m
     let d := nativeGridFeedbackDepth n r
-    let book := prepaidGridBook (κ := κ) (ι := ι) (q := q) (M := M) j β basis m d
-      (fun i ↦ (rates i).buffered) cost (nativeGridCountRate ι n)
+    let book := prepaidGridBook (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis m d
+      (fun i ↦ (rates i).buffered) cost (nativeGridCountRate «ι» n)
     let P := pricedGridParameters (κ := κ) (q := q) j β basis A windows r m rates raw
     ∃ cap : ℝ, 0 < cap ∧ cap < 1 ∧
       cap ≤ pricedGridAmplitudeCap (κ := κ) (q := q) j β basis A windows r m rates raw fraction ∧
@@ -117,8 +120,8 @@ theorem exists_priced_normalized_fourth_source_cap
   let fee := quarticGramSeedRate N (book.2 0) (book.2 1) (book.2 2) 2
   let gain := blockExponent r/32-(fee.loss:ℝ)*(P.β+P.η)-6*P.β
   have reserve : (fee.loss:ℝ)*(P.β+P.η)+6*P.β < blockExponent r/64 :=
-    nativeGridFeedbackParameters_fourth_reserve (κ := κ) (ι := ι) (q := q) (M := M)
-      j β basis r m (fun i ↦ (rates i).buffered) cost (nativeGridCountRate ι n) N
+    nativeGridFeedbackParameters_fourth_reserve (κ := κ) («ι» := «ι») (q := q) (M := M)
+      j β basis r m (fun i ↦ (rates i).buffered) cost (nativeGridCountRate «ι» n) N
   have positive : 0 < gain := by
     dsimp only [gain]
     linarith only [reserve, blockExponent_pos r]
@@ -150,7 +153,7 @@ theorem exists_priced_normalized_fourth_source_cap
 physical width bands. This cap keeps the original grid purchase and changes
 neither the early sampling parameters nor a subsequently selected field. -/
 theorem exists_priced_grid_radius_cap
-    (A : BufferedScalarAtlas ι n M) (windows : MixedPriceGeometry A)
+    (A : BufferedScalarAtlas «ι» n M) (windows : MixedPriceGeometry A)
     (r m : ℕ) (rates : Fin 3 → MixedInverseRates) (raw : NativeGridSeedCosts)
     (fraction : Pos) (flight : ℝ) (positive : 0 < flight) :
     let P := pricedGridParameters (κ := κ) (q := q) j β basis A windows r m rates raw
@@ -161,7 +164,9 @@ theorem exists_priced_grid_radius_cap
         Real.sqrt (h^x) / h^P.β ≤ flight := by
   intro P
   let gain := blockExponent r/2-P.β
-  have gain_pos : 0 < gain := P.growing_radius_exponent (Or.inl rfl)
+  have gain_pos : 0 < gain := by
+    dsimp only [gain]
+    linarith only [P.fine_width, blockExponent_pos r]
   let entry := fixedSourceThreshold 1 gain flight
   have numeric := fixedSourceThreshold_spec (K := (1:ℝ)) zero_le_one gain_pos positive
   have grid := pricedGridAmplitudeCap_spec (κ := κ) (q := q) j β basis
@@ -180,21 +185,22 @@ theorem exists_priced_grid_radius_cap
     · exact equal.ge
     · rw [equal]
       linarith only [P.beta_pos]
-  rw [P.growing_radius_identity hh]
+  rw [Real.sqrt_eq_rpow, ← Real.rpow_mul hh.le, ← Real.rpow_sub hh,
+    show x * (1 / 2 : ℝ) = x / 2 by ring]
   exact (Real.rpow_le_rpow_of_exponent_ge hh small
     (show gain ≤ x/2-P.β by dsimp only [gain]; linarith only [exponent])).trans paid
 
 /-- Use the same early P in the grid spacing of an attained standard
 state. The finite cardinal truncation is chosen only after that spacing,
 without changing the early prices. -/
-theorem exists_priced_grid_spacing {A : BufferedScalarAtlas ι n M} (windows : MixedPriceGeometry A)
-    {c : ι → X} {s : Pos} {hs : (s:ℝ) ≤ 1} {blocks : ℕ → TransferBlock}
+theorem exists_priced_grid_spacing {A : BufferedScalarAtlas «ι» n M} (windows : MixedPriceGeometry A)
+    {c : «ι» → X} {s : Pos} {hs : (s:ℝ) ≤ 1} {blocks : ℕ → TransferBlock}
     {metric : ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)} {Fstar : M → Y} {σ : ℝ}
     {r : ℕ} (m : ℕ) (rates : Fin 3 → MixedInverseRates) (raw : NativeGridSeedCosts)
     (fraction : Pos) (fraction1 : (fraction:ℝ) ≤ 1) (p : PhysicalIterationState (n := n) (M := M))
     (standard : PhysicalIterationStandard A c s hs blocks metric Fstar σ r p) (exp : (blocks r).ε = blockExponent r/2048)
     (cap : p.amplitude ≤ pricedGridAmplitudeCap (κ := κ) (q := q) j β basis A windows r m rates raw fraction)
-    (o : ι → X) :
+    (o : «ι» → X) :
     let P := pricedGridParameters (κ := κ) (q := q) j β basis A windows r m rates raw
     ∃ b : Pos, (b:ℝ) = physicalGridSpacing p.amplitude p.width (blocks r).ε P.detLoss fraction ∧ (b:ℝ) ≤ 1 ∧
       (∀ y, y = blockExponent r ∨ y = blockExponent r+2*P.β → Real.sqrt (p.amplitude^y) ≤ b) ∧
@@ -204,36 +210,60 @@ theorem exists_priced_grid_spacing {A : BufferedScalarAtlas ι n M} (windows : M
         gridCardinalStencil (nativeChart (A.nativeCharts c s a) (o a) b x) ⊆ box := by
   intro P
   have limits := pricedGridAmplitudeCap_spec (κ := κ) (q := q) j β basis A windows r m rates raw fraction
-  have mesh := standard.grid_spacing exp P fraction fraction1 (cap.trans limits.2.2.1)
-  let b : Pos := ⟨physicalGridSpacing p.amplitude p.width (blocks r).ε P.detLoss fraction,mesh.1⟩
-  exact ⟨b,rfl,mesh.2.1,mesh.2.2.1,mesh.2.2.2,exists_gridStencil_truncation A c s o b⟩
+  let base := p.width * p.amplitude ^ (blocks r).ε
+  let d := p.amplitude ^ P.detLoss
+  have basePos : 0 < base := mul_pos p.width_pos (Real.rpow_pos_of_pos p.positive _)
+  have dPos : 0 < d := Real.rpow_pos_of_pos p.positive _
+  have hε : 0 ≤ (blocks r).ε := by
+    rw [exp]
+    exact div_nonneg (blockExponent_pos r).le (by norm_num)
+  have baseSmall : base ≤ 1 := mul_le_one₀ p.width_le_one (Real.rpow_nonneg p.positive.le _)
+    (Real.rpow_le_one p.positive.le p.small.le hε)
+  have dSmall : d ≤ 1 := Real.rpow_le_one p.positive.le p.small.le
+    (add_nonneg P.eta_pos.le (mul_nonneg (mul_nonneg (by norm_num) (Nat.cast_nonneg n)) P.beta_pos.le))
+  let b : Pos := ⟨(fraction:ℝ) * base * d, mul_pos (mul_pos fraction.2 basePos) dPos⟩
+  have small : (b:ℝ) ≤ 1 := mul_le_one₀ (mul_le_one₀ fraction1 basePos.le baseSmall) dPos.le dSmall
+  refine ⟨b,rfl,small,?_,fun _ _ bound ↦
+    mul_le_mul_of_nonneg_left bound (mul_nonneg fraction.2.le basePos.le),
+    exists_gridStencil_truncation A c s o b⟩
+  intro y kind
+  have reserve : p.amplitude ^ P.detLoss ≤ (fraction:ℝ)⁻¹ * ((fraction:ℝ) * d) := by
+    exact le_of_eq (by rw [← mul_assoc, inv_mul_cancel₀ fraction.2.ne', one_mul])
+  have bands := PhysicalIterationStandard.feedback_windows standard exp P
+    (x := y) (inv_pos.mpr fraction.2) reserve kind
+  have paid := ((physicalFeedbackEntryCap_spec (r := r) (inv_pos.mpr fraction.2)
+    (le_refl (1:ℝ))).2.2 _ p.positive (cap.trans limits.2.2.1)).2
+  have size : Real.sqrt (p.amplitude ^ y) ≤ base * ((fraction:ℝ) * d) :=
+    (div_le_one (mul_pos basePos (mul_pos fraction.2 dPos))).mp (bands.2.2.2.2.2.2.2.1.trans paid)
+  exact size.trans_eq (by change base * ((fraction:ℝ) * d) = (fraction:ℝ) * base * d; ring)
 
 section Material
-variable (site : MixedPhysicalSite κ ι n M) (phase : κ → M → ℝ) (wave : κ → ℝ) (r m : ℕ)
+variable (site : MixedPhysicalSite κ «ι» n M) (phase : κ → M → ℝ) (wave : κ → ℝ) (r m : ℕ)
   (rawRates : Fin 3 → MixedInverseRates) (rawCost : NativeGridSeedCosts)
 local notation "Lᵖ" => site.withMaterialPhases phase wave
 local notation "dᵖ" => nativeGridFeedbackDepth n r
 local notation "Qᵖ" => rawCost.physicalAtlasPrices site.atlas site.window site.closed site.inside r m
 local notation "Rᵖ" => (fun i : Fin 3 ↦ (rawRates i).buffered)
-local notation "Pᵖ" => nativeGridFeedbackParameters (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m Rᵖ Qᵖ (nativeGridCountRate ι n)
+local notation "Pᵖ" => nativeGridFeedbackParameters (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis r m Rᵖ Qᵖ (nativeGridCountRate «ι» n)
 local notation "τᵖ" => ((Pᵖ).β+(Pᵖ).η)
-local notation "bookᵖ" => prepaidGridBook (κ := κ) (ι := ι) (q := q) (M := M) j β basis m dᵖ Rᵖ Qᵖ (nativeGridCountRate ι n)
-local notation "capᵖ" => prepaidGridCap (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m dᵖ Rᵖ Qᵖ
-variable (o : ι → E n) (b : Pos) (box : Finset (Fin n → ℤ))
+local notation "bookᵖ" => prepaidGridBook (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis m dᵖ Rᵖ Qᵖ (nativeGridCountRate «ι» n)
+local notation "capᵖ" => prepaidGridCap (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis r m dᵖ Rᵖ Qᵖ
+variable (o : «ι» → E n) (b : {t : ℝ // 0 < t}) (box : Finset (Fin n → ℤ))
   (enough : ∀ a x, x ∈ tsupport (site.atlas.part a) → gridCardinalStencil (nativeChart (site.chart a) (o a) b x) ⊆ box)
-local notation "Iᵖ" => (Finset.univ ×ˢ box : Finset (ι × (Fin n → ℤ)))
+local notation "Iᵖ" => (Finset.univ ×ˢ box : Finset («ι» × (Fin n → ℤ)))
 local notation "πᵖ" => physicalGridPartition site.atlas site.center site.scale o b box enough
 local notation "baseᵖ" => (fun a : Iᵖ ↦ a.val.1)
 local notation "bodyᵖ" => (fun a : Iᵖ ↦ physicalGridSourceBody site.atlas site.center site.scale o b a.val.1 a.val.2)
 local notation "searchᵖ" => (fun a : Iᵖ ↦ nativeGridPaletteWindow Lᵖ o b a.val.1 a.val.2)
-variable (U V Z : MixedPhysicalWeight κ n M) (i : Fin 3) (cover : MixedPrimaryCover Lᵖ U)
+variable (U V Z : MixedPhysicalWeight κ n M) (i : Fin 3) (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) U)
 local notation "gradeᵖ" => quarticFeedbackBase m dᵖ i
 local notation "Nᵖ" => quarticFeedbackSourceOrder m dᵖ i
-local notation "cᵖ" => prepaidGridRates (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m dᵖ Rᵖ Qᵖ (nativeGridCountRate ι n) Pᵖ i
-local notation "feesᵖ" => mixedUnitFees (κ := κ) (ι := ι) (q := q) (M := M) j β basis (Rᵖ i) gradeᵖ dᵖ
+local notation "cᵖ" => prepaidGridRates (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis r m dᵖ Rᵖ Qᵖ (nativeGridCountRate «ι» n) Pᵖ i
+local notation "feesᵖ" => mixedUnitFees (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis (Rᵖ i) gradeᵖ dᵖ
 local notation "paletteᵖ" => (fun a : Iᵖ ↦ fourierCellPrimaryPalette Lᵖ U cover a.val.1 (searchᵖ a))
 local notation "selectedᵖ" => (fun a : Iᵖ ↦ selectedReturnWordSet (paletteᵖ a) (i.val+2) (bodyᵖ a) ((Lᵖ).forcing U V Z i a.val.1))
 
+set_option maxHeartbeats 2800000 in
 /-- Select the material grid before asking for its two genuine mean
 errors. Then construct the full stage with the previously constructed
 primary and returned-weight windows. The selected cut/label pairs keep
@@ -253,7 +283,7 @@ theorem exists_priced_material_grid_stage_with_mean
     (width : site.exponent = blockExponent r+2*(Pᵖ).β) (amplitudeCap : site.amplitude ≤ capᵖ)
     (loss : (cover.loss:ℝ) ≤ (rawCost.primaryCount.loss:ℝ)*τᵖ)
     (carried : ∀ a, tsupport (site.atlas.part a) ⊆ site.window a)
-    (lower : ∀ (a : ι) (y : ℝ), (y = blockExponent r ∨ y = blockExponent r+2*(Pᵖ).β) →
+    (lower : ∀ (a : «ι») (y : ℝ), (y = blockExponent r ∨ y = blockExponent r+2*(Pᵖ).β) →
       ∀ z ∈ (Lᵖ).obs a,
       let ell : Pos := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
       (Lᵖ).observedVelocityWindow U a Nᵖ ell ((bookᵖ).2 0) τᵖ 0 z ∧
@@ -262,7 +292,7 @@ theorem exists_priced_material_grid_stage_with_mean
     ∃ grid : MixedFourierCells (Cut := Iᵖ) (S := S) (F := F) (q := q) Lᵖ U V Z i,
       grid.origin = baseᵖ ∧ grid.palette = paletteᵖ ∧ grid.window = bodyᵖ ∧ grid.partition = πᵖ ∧
       ∀ (nMean : ℕ) (means : Fin nMean → QuarticMeanField n M)
-        (meanValue : ι → X → ℝ) (meanError : ι → X → ℕ → ℝ),
+        (meanValue : «ι» → X → ℝ) (meanError : «ι» → X → ℕ → ℝ),
       (∀ a z, z ∈ (Lᵖ).obs a →
         meanObservationPrice ((finiteNormalMean Finset.univ means).field ∘ (((Lᵖ).chart a).symm : X → M))
           z gradeᵖ (Lᵖ).δ ≤ meanValue a z) →
@@ -274,10 +304,10 @@ theorem exists_priced_material_grid_stage_with_mean
         (rawCost.meanError i:ℝ)*site.amplitude^(2+1/8:ℝ)) →
       ∃ step : MixedStageInput (Cut := Iᵖ) (q := q) j β basis Lᵖ (Rᵖ i) cᵖ gradeᵖ dᵖ U V Z i cover,
         (finiteNormalMean Finset.univ step.summands).field = (finiteNormalMean Finset.univ means).field ∧
-        ∀ a, let D := step.words a
-        (D.exponent = blockExponent r ∨ D.exponent = blockExponent r+2*(Pᵖ).β) ∧
-        site.amplitude^(Pᵖ).detLoss ≤ ((Qᵖ).det i:ℝ)*D.determinant ∧
-        D.phase = (Lᵖ).phase D.source ∧ D.wavelength = (Lᵖ).wavelength D.source := by
+        ∀ a, let «D» := step.words a
+        («D».exponent = blockExponent r ∨ «D».exponent = blockExponent r+2*(Pᵖ).β) ∧
+        site.amplitude^(Pᵖ).detLoss ≤ ((Qᵖ).det i:ℝ)*«D».determinant ∧
+        «D».phase = (Lᵖ).phase «D».source ∧ «D».wavelength = (Lᵖ).wavelength «D».source := by
   classical
   obtain ⟨G,originEq,paletteEq,windowEq,partEq,_overlap,raw⟩ :=
     exists_materialCarrier_observation_grid Lᵖ o b box enough j β basis (rawRates i) Nᵖ U V Z i cover
@@ -288,58 +318,62 @@ theorem exists_priced_material_grid_stage_with_mean
     ((Lᵖ).forcing U V Z i (G.origin a))
   let count := Fintype.card (MixedGridEntries labels)
   let cell := mixedGridCell labels
-  let D := mixedGridWord Lᵖ labels G.origin G.geometry
-  let mask := fun (a : Fin count) ↦ G.partition (cell a) ∘ (((Lᵖ).chart (D a).source).symm : X → M)
-  have selectedEq : labels = selectedᵖ := by simp only [labels,paletteEq,windowEq,originEq]
+  let «D» := mixedGridWord Lᵖ labels G.origin G.geometry
+  let mask := fun (a : Fin count) ↦ G.partition (cell a) ∘ (((Lᵖ).chart («D» a).source).symm : X → M)
+  have selectedEq : labels = selectedᵖ := by
+    dsimp only [labels]
+    rw [paletteEq, windowEq, originEq] <;> rfl
   have facts : ∀ a : Fin count,
       let t := cell a
       let l := mixedGridLabel labels a
-      (D a).source = t.val.1 ∧ (D a).exponent = (patch t l).exponent ∧
-      (D a).determinant = (patch t l).determinant/2 ∧
-      (D a).samples = bodyᵖ t ∧ (D a).outerBody = bodyᵖ t ∧ (D a).samples ⊆ (Lᵖ).obs (D a).source ∧
-      (D a).domain ∩ tsupport (mask a) ⊆ (D a).outerBody ∧
-      ((Lᵖ).chart (D a).source).symm '' (D a).outerBody = tsupport (G.partition t) ∧
-      (∃ δ : ℝ, 0 < δ ∧ Metric.thickening δ (D a).outerBody ⊆ (D a).domain) ∧
-      (Rᵖ i).words j β basis ({(D a).blank with seed := 1} : Word)
-        ((Lᵖ).chart (D a).source) (Lᵖ).G (Lᵖ).slope (Lᵖ).amplitude Nᵖ := by
-    simpa only [cell,D,mask,count,selectedEq] using raw
+      («D» a).source = t.val.1 ∧ («D» a).exponent = (patch t l).exponent ∧
+      («D» a).determinant = (patch t l).determinant/2 ∧
+      («D» a).samples = bodyᵖ t ∧ («D» a).outerBody = bodyᵖ t ∧ («D» a).samples ⊆ (Lᵖ).obs («D» a).source ∧
+      («D» a).domain ∩ tsupport (mask a) ⊆ («D» a).outerBody ∧
+      ((Lᵖ).chart («D» a).source).symm '' («D» a).outerBody = tsupport (G.partition t) ∧
+      (∃ δ : ℝ, 0 < δ ∧ Metric.thickening δ («D» a).outerBody ⊆ («D» a).domain) ∧
+      (Rᵖ i).words j β basis ({(«D» a).blank with seed := 1} : Word)
+        ((Lᵖ).chart («D» a).source) (Lᵖ).G (Lᵖ).slope (Lᵖ).amplitude Nᵖ := by
+    dsimp only [cell, «D», mask, count]
+    rw [selectedEq]
+    exact raw
   have blank (a : Fin count) := (facts a).2.2.2.2.2.2.2.2.2
   have isKind (a : Fin count) :
-      (D a).exponent = blockExponent r ∨ (D a).exponent = blockExponent r+2*(Pᵖ).β := by
+      («D» a).exponent = blockExponent r ∨ («D» a).exponent = blockExponent r+2*(Pᵖ).β := by
     rw [(facts a).2.1]
     apply kind
     rw [← selectedEq]
     exact (mixedGridIndex labels a).2.property
-  have floor' (a : Fin count) : site.amplitude^(Pᵖ).detLoss ≤ ((Qᵖ).det i:ℝ)*(D a).determinant := by
+  have floor' (a : Fin count) : site.amplitude^(Pᵖ).detLoss ≤ ((Qᵖ).det i:ℝ)*(«D» a).determinant := by
     rw [(facts a).2.2.1]
     apply rawCost.buffered_floor
     apply floor
     rw [← selectedEq]
     exact (mixedGridIndex labels a).2.property
-  have carry (a : Fin count) : ((Lᵖ).chart (D a).source).symm '' (D a).outerBody ⊆ (Lᵖ).window (D a).source := by
+  have carry (a : Fin count) : ((Lᵖ).chart («D» a).source).symm '' («D» a).outerBody ⊆ (Lᵖ).window («D» a).source := by
     rw [(facts a).2.2.2.2.2.2.2.1,partEq,(facts a).1]
     exact (physicalGridMask_tsupport site.atlas site.center site.scale o b (cell a).val.1 (cell a).val.2).trans (carried _)
   have sub : G.partition.IsSubordinate (fun a : Iᵖ ↦ nativeGridWindow (site.chart a.val.1)
       (site.chart a.val.1).source (o a.val.1) b a.val.2) := by
     rw [partEq]
     exact (physicalGridPartition_spec site.atlas site.center site.scale o b box enough).2.1
-  have point (a : Fin count) (z : X) (hz : z ∈ (D a).samples ∩ tsupport (mask a)) :
-      Nonempty (MixedCellPointTables (D a) Lᵖ U V Z i Nᵖ (mask a) ((Qᵖ).mask i)
+  have point (a : Fin count) (z : X) (hz : z ∈ («D» a).samples ∩ tsupport (mask a)) :
+      Nonempty (MixedCellPointTables («D» a) Lᵖ U V Z i Nᵖ (mask a) ((Qᵖ).mask i)
         ((bookᵖ).2 0) ((bookᵖ).2 1) ((bookᵖ).2 2) τᵖ z) := by
     have fs := facts a
-    have same : mask a = physicalGridMask site.atlas site.center site.scale o b (D a).source (cell a).val.2 ∘
-        (((Lᵖ).chart (D a).source).symm : X → M) := by
+    have same : mask a = physicalGridMask site.atlas site.center site.scale o b («D» a).source (cell a).val.2 ∘
+        (((Lᵖ).chart («D» a).source).symm : X → M) := by
       dsimp only [mask]
       rw [partEq,fs.1]
       rfl
-    have body : z ∈ physicalGridSourceBody site.atlas site.center site.scale o b (D a).source (cell a).val.2 := by
+    have body : z ∈ physicalGridSourceBody site.atlas site.center site.scale o b («D» a).source (cell a).val.2 := by
       rw [fs.1]
       change z ∈ bodyᵖ (cell a)
       rw [← fs.2.2.2.1]
       exact hz.1
-    have old := lower (D a).source (D a).exponent (isKind a) z (fs.2.2.2.2.2.1 hz.1)
+    have old := lower («D» a).source («D» a).exponent (isKind a) z (fs.2.2.2.2.2.1 hz.1)
     rw [same]
-    exact (D a).observedGridPointTable Lᵖ o b (cell a).val.2 Nᵖ small (fits _ (isKind a))
+    exact («D» a).observedGridPointTable Lᵖ o b (cell a).val.2 Nᵖ small (fits _ (isKind a))
       (blank a).openDomain (blank a).inChart z ((blank a).sample hz.1) body
       U V Z i ((bookᵖ).2 0) ((bookᵖ).2 1) ((bookᵖ).2 2) τᵖ old.1 old.2.1 old.2.2
   let step := mixedStageInput_of_prepaid_native_grid_on_mask (base := site.chart) (window := fun a ↦ (site.chart a).source)
@@ -366,7 +400,7 @@ theorem exists_priced_material_grid_stage
     (width : site.exponent = blockExponent r+2*(Pᵖ).β) (amplitudeCap : site.amplitude ≤ capᵖ)
     (loss : (cover.loss:ℝ) ≤ (rawCost.primaryCount.loss:ℝ)*τᵖ)
     (carried : ∀ a, tsupport (site.atlas.part a) ⊆ site.window a)
-    (lower : ∀ (a : ι) (y : ℝ), (y = blockExponent r ∨ y = blockExponent r+2*(Pᵖ).β) →
+    (lower : ∀ (a : «ι») (y : ℝ), (y = blockExponent r ∨ y = blockExponent r+2*(Pᵖ).β) →
       ∀ z ∈ (Lᵖ).obs a,
       let ell : Pos := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
       (Lᵖ).observedVelocityWindow U a Nᵖ ell ((bookᵖ).2 0) τᵖ 0 z ∧
@@ -375,7 +409,7 @@ theorem exists_priced_material_grid_stage
     ∃ grid : MixedFourierCells (Cut := Iᵖ) (S := S) (F := F) (q := q) Lᵖ U V Z i,
       grid.origin = baseᵖ ∧ grid.palette = paletteᵖ ∧ grid.window = bodyᵖ ∧ grid.partition = πᵖ ∧
       ∀ (nMean : ℕ) (means : Fin nMean → QuarticMeanField n M)
-        (meanValue : ι → X → ℝ) (meanError : ι → X → ℕ → ℝ),
+        (meanValue : «ι» → X → ℝ) (meanError : «ι» → X → ℕ → ℝ),
       (∀ a z, z ∈ (Lᵖ).obs a →
         meanObservationPrice ((finiteNormalMean Finset.univ means).field ∘ (((Lᵖ).chart a).symm : X → M))
           z gradeᵖ (Lᵖ).δ ≤ meanValue a z) →
@@ -386,10 +420,10 @@ theorem exists_priced_material_grid_stage
       (∀ a z, z ∈ (Lᵖ).obs a → ∀ k ≤ gradeᵖ, (Real.sqrt site.amplitude)^(i.succ.val+1)*meanError a z k ≤
         (rawCost.meanError i:ℝ)*site.amplitude^(2+1/8:ℝ)) →
       ∃ step : MixedStageInput (Cut := Iᵖ) (q := q) j β basis Lᵖ (Rᵖ i) cᵖ gradeᵖ dᵖ U V Z i cover,
-        ∀ a, let D := step.words a
-        (D.exponent = blockExponent r ∨ D.exponent = blockExponent r+2*(Pᵖ).β) ∧
-        site.amplitude^(Pᵖ).detLoss ≤ ((Qᵖ).det i:ℝ)*D.determinant ∧
-        D.phase = (Lᵖ).phase D.source ∧ D.wavelength = (Lᵖ).wavelength D.source := by
+        ∀ a, let «D» := step.words a
+        («D».exponent = blockExponent r ∨ «D».exponent = blockExponent r+2*(Pᵖ).β) ∧
+        site.amplitude^(Pᵖ).detLoss ≤ ((Qᵖ).det i:ℝ)*«D».determinant ∧
+        «D».phase = (Lᵖ).phase «D».source ∧ «D».wavelength = (Lᵖ).wavelength «D».source := by
   obtain ⟨G,ho,hp,hw,hπ,use⟩ := exists_priced_material_grid_stage_with_mean j β basis site phase wave r m
     rawRates rawCost o b box enough U V Z i cover priorV priorZ patch material kind floor small fits width
     amplitudeCap loss carried lower
@@ -402,37 +436,46 @@ end Material
 
 section Returned
 variable {Cut : Type*} [DecidableEq Cut]
-variable (site : MixedPhysicalSite κ ι n M) (phase : κ → M → ℝ) (wave : κ → ℝ) (r m : ℕ)
+variable (site : MixedPhysicalSite κ «ι» n M) (phase : κ → M → ℝ) (wave : κ → ℝ) (r m : ℕ)
   (rawRates : Fin 3 → MixedInverseRates) (rawCost : NativeGridSeedCosts)
 local notation "Lᵥ" => site.withMaterialPhases phase wave
 local notation "dᵥ" => nativeGridFeedbackDepth n r
 local notation "Qᵥ" => rawCost.physicalAtlasPrices site.atlas site.window site.closed site.inside r m
 local notation "Rᵥ" => (fun i : Fin 3 ↦ (rawRates i).buffered)
-local notation "Pᵥ" => nativeGridFeedbackParameters (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m Rᵥ Qᵥ (nativeGridCountRate ι n)
+local notation "Pᵥ" => nativeGridFeedbackParameters (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis r m Rᵥ Qᵥ (nativeGridCountRate «ι» n)
 local notation "τᵥ" => ((Pᵥ).β+(Pᵥ).η)
-local notation "bookᵥ" => prepaidGridBook (κ := κ) (ι := ι) (q := q) (M := M) j β basis m dᵥ Rᵥ Qᵥ (nativeGridCountRate ι n)
-local notation "capᵥ" => prepaidGridCap (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m dᵥ Rᵥ Qᵥ
+local notation "bookᵥ" => prepaidGridBook (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis m dᵥ Rᵥ Qᵥ (nativeGridCountRate «ι» n)
+local notation "capᵥ" => prepaidGridCap (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis r m dᵥ Rᵥ Qᵥ
 variable (U V Z : MixedPhysicalWeight κ n M) (i : Fin 2) (k : Fin 3)
 local notation "gᵥ" => quarticFeedbackBase m dᵥ i.castSucc
 local notation "Nᵥ" => quarticFeedbackSourceOrder m dᵥ k
-local notation "cᵥ" => prepaidGridRates (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m dᵥ Rᵥ Qᵥ (nativeGridCountRate ι n) Pᵥ i.castSucc
-variable {cover : MixedPrimaryCover Lᵥ U} (previous : MixedStageInput (Cut := Cut) (q := q)
-  j β basis Lᵥ (Rᵥ i.castSucc) cᵥ gᵥ dᵥ U V Z i.castSucc cover)
+local notation "cᵥ" => prepaidGridRates (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis r m dᵥ Rᵥ Qᵥ (nativeGridCountRate «ι» n) Pᵥ i.castSucc
+variable {cover : MixedPrimaryCover (site.withMaterialPhases phase wave) U}
+  (previous :
+    let depth := nativeGridFeedbackDepth n r
+    let rates := fun k : Fin 3 ↦ (rawRates k).buffered
+    let prices := rawCost.physicalAtlasPrices site.atlas site.window site.closed site.inside r m
+    let params := nativeGridFeedbackParameters (κ := κ) («ι» := «ι») (q := q) (M := M)
+      j β basis r m rates prices (nativeGridCountRate «ι» n)
+    let chosen := prepaidGridRates (κ := κ) («ι» := «ι») (q := q) (M := M)
+      j β basis r m depth rates prices (nativeGridCountRate «ι» n) params i.castSucc
+    MixedStageInput (Cut := Cut) (q := q) j β basis (site.withMaterialPhases phase wave)
+      (rates i.castSucc) chosen (quarticFeedbackBase m depth i.castSucc) depth U V Z i.castSucc cover)
 
 /-- Read an actual lower weight produced by the preceding material
 stage at the new receiver's order and width. The common mean in this
 statement is explicitly the sum of that same stage's chosen means. -/
 theorem MixedStageInput.priced_grid_return_window
     (width : site.exponent = blockExponent r+2*(Pᵥ).β) (small : site.amplitude ≤ capᵥ) (earlier : i.castSucc < k)
-    (receipt : ∀ a, let D := previous.words a
-      (D.exponent = blockExponent r ∨ D.exponent = blockExponent r+2*(Pᵥ).β) ∧
-      site.amplitude^(Pᵥ).detLoss ≤ ((Qᵥ).det i.castSucc:ℝ)*D.determinant ∧
-      D.phase = (Lᵥ).phase D.source ∧ D.wavelength = (Lᵥ).wavelength D.source)
+    (receipt : ∀ a, let «D» := previous.words a
+      («D».exponent = blockExponent r ∨ «D».exponent = blockExponent r+2*(Pᵥ).β) ∧
+      site.amplitude^(Pᵥ).detLoss ≤ ((Qᵥ).det i.castSucc:ℝ)*«D».determinant ∧
+      «D».phase = (Lᵥ).phase «D».source ∧ «D».wavelength = (Lᵥ).wavelength «D».source)
     (history : 1 ≤ i.castSucc.val → (Lᵥ).uses V ((Lᵥ).forcing U U U 0))
     (overlap : cover.countRate ≤ rawCost.primaryCount.coefficient)
     (loss : (cover.loss:ℝ) ≤ (rawCost.primaryCount.loss:ℝ)*τᵥ)
     (y : ℝ) (kind : y = blockExponent r ∨ y = blockExponent r+2*(Pᵥ).β)
-    (a : ι) (z : X) (hz : z ∈ (Lᵥ).obs a) (meanFee : ℝ)
+    (a : «ι») (z : X) (hz : z ∈ (Lᵥ).obs a) (meanFee : ℝ)
     (meanPaid : (rawCost.mean i).Pays site.amplitude (Lᵥ).δ τᵥ (i.val+1) meanFee) :
     let ell : Pos := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
     (∀ t ≤ Nᵥ, (ell:ℝ)^t*‖iteratedFDeriv ℝ (t+1) ((finiteNormalMean Finset.univ previous.summands).field ∘
@@ -440,13 +483,13 @@ theorem MixedStageInput.priced_grid_return_window
     (Lᵥ).observedVelocityWindow (previous.output j β basis) a Nᵥ ell ((bookᵥ).2 i.succ) τᵥ (i.val+1) z := by
   intro ell meanJet
   have chartFee := (rawCost.physicalAtlasPrices_spec Lᵥ r m).2.2 i k
-  refine previous.returned_velocity_window j β basis r m dᵥ Rᵥ Qᵥ (nativeGridCountRate ι n)
+  refine previous.returned_velocity_window j β basis r m dᵥ Rᵥ Qᵥ (nativeGridCountRate «ι» n)
     Pᵥ site phase wave U V Z i k width small earlier y kind (fun a ↦ (receipt a).1)
     (fun a ↦ (receipt a).2.1) ?_ history overlap loss chartFee a z hz meanFee meanPaid meanJet
   intro l
-  let D := previous.words l
-  change materialIntegerPhase D.label ((Lᵥ).phase D.source) ((Lᵥ).wavelength D.source) =
-    materialIntegerPhase D.label D.phase D.wavelength
+  let «D» := previous.words l
+  change materialIntegerPhase «D».label ((Lᵥ).phase «D».source) ((Lᵥ).wavelength «D».source) =
+    materialIntegerPhase «D».label «D».phase «D».wavelength
   rw [(receipt l).2.2.1,(receipt l).2.2.2]
 
 end Returned
@@ -456,23 +499,23 @@ section Sampled
 /-- Install the common quadrature price before buying three returns.
 The largest order also pays the change between both spatial radii.
 The two mass roots and the Gaussian profiles are kept separate. -/
-def NativeGridSeedCosts.withSampledPrimary (K : NativeGridSeedCosts) (A : BufferedScalarAtlas ι n M)
-    (window : ι → Set M) (closed : ∀ a, IsClosed (window a)) (inside : ∀ a, window a ⊆ (A.chart a).source)
+def NativeGridSeedCosts.withSampledPrimary (K : NativeGridSeedCosts) (A : BufferedScalarAtlas «ι» n M)
+    (window : «ι» → Set M) (closed : ∀ a, IsClosed (window a)) (inside : ∀ a, window a ⊆ (A.chart a).source)
     (r m : ℕ) (mass intensity shape freq : ℝ≥0) : NativeGridSeedCosts :=
   let d := nativeGridFeedbackDepth n r
   let chart := returnedVelocityAtlasBudget A window closed inside m d
   {K with primary := sampledPrimarySeedRate K.primaryCount (mass*intensity) shape freq chart (quarticFeedbackOrder m d)}
 
-private def sampledPrimaryMaterialChartBudget (A : BufferedScalarAtlas ι n M)
-    (window : ι → Set M) (closed : ∀ a, IsClosed (window a)) (inside : ∀ a, window a ⊆ (A.chart a).source)
+private def sampledPrimaryMaterialChartBudget (A : BufferedScalarAtlas «ι» n M)
+    (window : «ι» → Set M) (closed : ∀ a, IsClosed (window a)) (inside : ∀ a, window a ⊆ (A.chart a).source)
     (order : ℕ) : ℝ≥0 :=
   ∑ k ∈ Finset.range (order+1), returnedVelocityChartPrice (A.returnedVelocityTransition window closed inside k) k
 
 /-- Reserve every requested observer order at the original material radius. The
 chart tariffs and Gaussian derivatives change the coefficient. The amplitude
 exponent comes entirely from the number of occupied source slots. -/
-def NativeGridSeedCosts.withSampledPrimaryAtMaterialWidth (K : NativeGridSeedCosts) (A : BufferedScalarAtlas ι n M)
-    (window : ι → Set M) (closed : ∀ a, IsClosed (window a)) (inside : ∀ a, window a ⊆ (A.chart a).source)
+def NativeGridSeedCosts.withSampledPrimaryAtMaterialWidth (K : NativeGridSeedCosts) (A : BufferedScalarAtlas «ι» n M)
+    (window : «ι» → Set M) (closed : ∀ a, IsClosed (window a)) (inside : ∀ a, window a ⊆ (A.chart a).source)
     (order : ℕ) (mass mark shape freq : ℝ≥0) : NativeGridSeedCosts :=
   let chart := sampledPrimaryMaterialChartBudget A window closed inside order
   {K with primary := K.primaryCount.times (ForcingSeedRate.fixed
@@ -480,7 +523,7 @@ def NativeGridSeedCosts.withSampledPrimaryAtMaterialWidth (K : NativeGridSeedCos
 
 /-- The same beta and eta serve a higher finite reserve at the material
 radius, even when its mass, profile, and frequency caps have all changed. -/
-theorem pricedGridParameters_material_width_eq (A : BufferedScalarAtlas ι n M) (windows : MixedPriceGeometry A)
+theorem pricedGridParameters_material_width_eq (A : BufferedScalarAtlas «ι» n M) (windows : MixedPriceGeometry A)
     (r m : ℕ) (R : Fin 3 → MixedInverseRates) (K : NativeGridSeedCosts) (N N' : ℕ)
     (mass mark shape freq mass' mark' shape' freq' : ℝ≥0) :
     let raw := K.withSampledPrimaryAtMaterialWidth A windows.window windows.closed windows.inside N mass mark shape freq
@@ -488,9 +531,9 @@ theorem pricedGridParameters_material_width_eq (A : BufferedScalarAtlas ι n M) 
     pricedGridParameters (κ := κ) (q := q) j β basis A windows r m R raw =
       pricedGridParameters (κ := κ) (q := q) j β basis A windows r m R other := by
   intro raw other
-  let inventory (U : NativeGridSeedCosts) := nativeGridParameterLoss (κ := κ) (ι := ι) (q := q) (M := M)
+  let inventory (U : NativeGridSeedCosts) := nativeGridParameterLoss (κ := κ) («ι» := «ι») (q := q) (M := M)
     j β basis r m (fun i ↦ (R i).buffered)
-    (U.physicalAtlasPrices A windows.window windows.closed windows.inside r m) (nativeGridCountRate ι n)
+    (U.physicalAtlasPrices A windows.window windows.closed windows.inside r m) (nativeGridCountRate «ι» n)
   have same : inventory raw = inventory other := by
     funext i
     fin_cases i <;> rfl
@@ -501,11 +544,11 @@ variable {Θ : Type*} [MetricSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [B
 local notation "Key" => (ℕ ⊕ ℕ)
 variable (cells : MeanSamplingCells Θ radius) (law : Measure Θ) [IsFiniteMeasure law]
   (pick : Fin cells.count → Θ) (G : GlobalSamplingPrimary Θ n M) (intensity : Θ → ℝ)
-  (waves : Fin cells.count → ℝ) (site : MixedPhysicalSite Key ι n M) (phase : Key → M → ℝ) (wave : Key → ℝ)
+  (waves : Fin cells.count → ℝ) (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (phase : (ℕ ⊕ ℕ) → M → ℝ) (wave : (ℕ ⊕ ℕ) → ℝ)
 local notation "Lₛ" => site.withMaterialPhases phase wave
 local notation "Gₛ" => G.reweight intensity
 variable {m₀ d₀ : ℕ} {K₀ E₀ : ℝ}
-variable (cost : SampledPrimaryCosts cells law pick Gₛ waves Lₛ m₀ d₀ K₀ E₀)
+variable (cost : SampledPrimaryCosts cells law pick (G.reweight intensity) waves (site.withMaterialPhases phase wave) m₀ d₀ K₀ E₀)
 local notation "Uₛ" => (cost.components cells law pick Gₛ waves).selected
 variable (r m : ℕ) (R : Fin 3 → MixedInverseRates) (K : NativeGridSeedCosts)
   (mass mark shape freq : ℝ≥0)
@@ -514,8 +557,8 @@ local notation "Hₛ" => quarticFeedbackOrder m dₛ
 local notation "rawₛ" => K.withSampledPrimary site.atlas site.window site.closed site.inside r m mass mark shape freq
 local notation "Qₛ" => (rawₛ).physicalAtlasPrices site.atlas site.window site.closed site.inside r m
 local notation "Rₛ" => (fun k : Fin 3 ↦ (R k).buffered)
-local notation "Pₛ" => nativeGridFeedbackParameters (κ := Key) (ι := ι) (q := q) (M := M) j β basis r m Rₛ Qₛ (nativeGridCountRate ι n)
-local notation "bookₛ" => prepaidGridBook (κ := Key) (ι := ι) (q := q) (M := M) j β basis m dₛ Rₛ Qₛ (nativeGridCountRate ι n)
+local notation "Pₛ" => nativeGridFeedbackParameters (κ := Key) («ι» := «ι») (q := q) (M := M) j β basis r m Rₛ Qₛ (nativeGridCountRate «ι» n)
+local notation "bookₛ" => prepaidGridBook (κ := Key) («ι» := «ι») (q := q) (M := M) j β basis m dₛ Rₛ Qₛ (nativeGridCountRate «ι» n)
 
 /-- Supply the first slot of the actual three-stage seed book. The
 chosen primary, its mark, its radius and its support are those of the
@@ -534,7 +577,7 @@ theorem sampledPrimary_priced_grid_window (cover : MixedPrimaryCover Lₛ Uₛ)
     (lawCap : law.real univ ≤ (mass:ℝ)^2) (markCap : ∀ a, intensity (pick a) ≤ (mark:ℝ)^2)
     (shapeCap : ∀ a, (material a).profile ≤ shape) (freqCap : ∀ a, ‖(material a).frequency‖ ≤ freq)
     (i : Fin 3) (y : ℝ) (kind : y = blockExponent r ∨ y = blockExponent r+2*(Pₛ).β)
-    (a : ι) (z : X) (hz : z ∈ (Lₛ).obs a) :
+    (a : «ι») (z : X) (hz : z ∈ (Lₛ).obs a) :
     let ell : Pos := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
     (Lₛ).observedVelocityWindow Uₛ a (quarticFeedbackSourceOrder m dₛ i) ell ((bookₛ).2 0) ((Pₛ).β+(Pₛ).η) 0 z := by
   let N := quarticFeedbackSourceOrder m dₛ i
@@ -551,10 +594,10 @@ variable (order : ℕ)
 local notation "nativeRaw" => K.withSampledPrimaryAtMaterialWidth site.atlas site.window site.closed site.inside
   order mass mark shape freq
 local notation "nativeCost" => (nativeRaw).physicalAtlasPrices site.atlas site.window site.closed site.inside r m
-local notation "nativeP" => nativeGridFeedbackParameters (κ := Key) (ι := ι) (q := q) (M := M)
-  j β basis r m Rₛ nativeCost (nativeGridCountRate ι n)
-local notation "nativeBook" => prepaidGridBook (κ := Key) (ι := ι) (q := q) (M := M)
-  j β basis m dₛ Rₛ nativeCost (nativeGridCountRate ι n)
+local notation "nativeP" => nativeGridFeedbackParameters (κ := Key) («ι» := «ι») (q := q) (M := M)
+  j β basis r m Rₛ nativeCost (nativeGridCountRate «ι» n)
+local notation "nativeBook" => prepaidGridBook (κ := Key) («ι» := «ι») (q := q) (M := M)
+  j β basis m dₛ Rₛ nativeCost (nativeGridCountRate «ι» n)
 
 theorem sampledPrimary_material_book_loss :
     ((nativeBook).2 0).loss = K.primaryCount.loss := by
@@ -571,17 +614,26 @@ theorem sampledPrimary_priced_grid_window_at_material_width (cover : MixedPrimar
     (y : ℝ) (band : y = blockExponent r ∨ y = blockExponent r+2*(nativeP).β)
     (radiusEq : ∀ a, ((material a).spatial:ℝ) = Real.sqrt (site.amplitude^y))
     (countBound : cover.countRate ≤ K.primaryCount.coefficient)
-    (lossBound : (cover.loss:ℝ) ≤ (K.primaryCount.loss:ℝ)*((nativeP).β+(nativeP).η))
+    (lossBound :
+    let params := nativeGridFeedbackParameters (κ := ℕ ⊕ ℕ) («ι» := «ι») (q := q) (M := M)
+      j β basis r m (fun k : Fin 3 ↦ (R k).buffered)
+      ((K.withSampledPrimaryAtMaterialWidth site.atlas site.window site.closed site.inside
+        order mass mark shape freq).physicalAtlasPrices site.atlas site.window site.closed site.inside r m)
+      (nativeGridCountRate «ι» n)
+    (cover.loss:ℝ) ≤ (K.primaryCount.loss:ℝ)*(params.β+params.η))
     (lawCap : law.real univ ≤ (mass:ℝ)^2) (markCap : ∀ a, intensity (pick a) ≤ (mark:ℝ)^2)
     (shapeCap : ∀ a, (material a).profile ≤ shape) (freqCap : ∀ a, ‖(material a).frequency‖ ≤ freq)
-    (N : ℕ) (grade : N ≤ order) (a : ι) (z : X) (hz : z ∈ (Lₛ).obs a) :
+    (N : ℕ) (grade : N ≤ order) (a : «ι») (z : X) (hz : z ∈ (Lₛ).obs a) :
     let ell : Pos := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
     (Lₛ).observedVelocityWindow Uₛ a N ell ((nativeBook).2 0) ((nativeP).β+(nativeP).η) 0 z := by
   intro ell
   let chart := sampledPrimaryMaterialChartBudget site.atlas site.window site.closed site.inside order
   have chartBound : returnedVelocityChartPrice
       (site.atlas.returnedVelocityTransition site.window site.closed site.inside N) N ≤ chart :=
-    Finset.single_le_sum (fun _ _ ↦ zero_le _) (Finset.mem_range.2 (Nat.lt_succ_of_le grade))
+    Finset.single_le_sum
+      (f := fun k ↦ returnedVelocityChartPrice
+        (site.atlas.returnedVelocityTransition site.window site.closed site.inside k) k)
+      (fun _ _ ↦ zero_le) (Finset.mem_range.2 (Nat.lt_succ_of_le grade))
   have y0 : 0 ≤ y := by
     rcases band with h | h
     · simpa only [h] using (blockExponent_pos r).le
@@ -596,18 +648,6 @@ theorem sampledPrimary_priced_grid_window_at_material_width (cover : MixedPrimar
     K.primaryCount (mass*mark) shape freq chart countBound lossBound massCap shapeCap freqCap chartBound a z hz
 
 section FineBand
-variable (cover : MixedPrimaryCover Lₛ Uₛ)
-  (material : ∀ a : Fin cells.count, SampledGaussianMaterial ((Lₛ).chart (cover.source a)) (cover.body a)
-    (G.realPosition (pick a)) (G.imagPosition (pick a)) ((Lₛ).phase (cover.source a) (.inl a.val))
-    (wave (.inl a.val)) order)
-  (carried : ∀ a, ((Lₛ).chart (cover.source a)).symm '' cover.body a ⊆ site.window (cover.source a))
-  (x : Fin cells.count → ℝ) (radii : ∀ a, ((material a).spatial:ℝ) = Real.sqrt (site.amplitude^(x a)))
-  (bands : ∀ a, x a = blockExponent r ∨ x a = blockExponent r+2*(nativeP).β)
-  (countBound : cover.countRate ≤ K.primaryCount.coefficient)
-  (lossBound : (cover.loss:ℝ) ≤ (K.primaryCount.loss:ℝ)*((nativeP).β+(nativeP).η))
-  (lawCap : law.real univ ≤ (mass:ℝ)^2) (markCap : ∀ a, intensity (pick a) ≤ (mark:ℝ)^2)
-  (shapeCap : ∀ a, (material a).profile ≤ shape) (freqCap : ∀ a, ‖(material a).frequency‖ ≤ freq)
-include material carried radii bands countBound lossBound lawCap markCap shapeCap freqCap
 local notation "fineExp" => (blockExponent r+2*(nativeP).β)
 local notation "fineWidth" => (⟨Real.sqrt (site.amplitude^fineExp),
   Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩ : Pos)
@@ -616,12 +656,38 @@ local notation "fineWidth" => (⟨Real.sqrt (site.amplitude^fineExp),
 entry. Its chart tariff uses the reserved derivative order, while its
 amplitude loss is exactly the loss of the observed count. -/
 theorem sampledPrimary_priced_grid_window_at_fine_band
-    (N : ℕ) (grade : N ≤ order) (a : ι) (z : X) (hz : z ∈ (Lₛ).obs a) :
+    (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) (cost.components cells law pick (G.reweight intensity) waves).selected)
+    (material : ∀ a : Fin cells.count, SampledGaussianMaterial ((site.withMaterialPhases phase wave).chart (cover.source a)) (cover.body a)
+      (G.realPosition (pick a)) (G.imagPosition (pick a)) ((site.withMaterialPhases phase wave).phase (cover.source a) (.inl a.val))
+      (wave (.inl a.val)) order)
+    (carried : ∀ a, ((site.withMaterialPhases phase wave).chart (cover.source a)).symm '' cover.body a ⊆ site.window (cover.source a))
+    (x : Fin cells.count → ℝ) (radii : ∀ a, ((material a).spatial:ℝ) = Real.sqrt (site.amplitude^(x a)))
+    (bands :
+      let params := nativeGridFeedbackParameters (κ := ℕ ⊕ ℕ) («ι» := «ι») (q := q) (M := M)
+        j β basis r m (fun k : Fin 3 ↦ (R k).buffered)
+        ((K.withSampledPrimaryAtMaterialWidth site.atlas site.window site.closed site.inside
+          order mass mark shape freq).physicalAtlasPrices site.atlas site.window site.closed site.inside r m)
+        (nativeGridCountRate «ι» n)
+      ∀ a, x a = blockExponent r ∨ x a = blockExponent r+2*params.β)
+    (countBound : cover.countRate ≤ K.primaryCount.coefficient)
+    (lossBound :
+      let params := nativeGridFeedbackParameters (κ := ℕ ⊕ ℕ) («ι» := «ι») (q := q) (M := M)
+        j β basis r m (fun k : Fin 3 ↦ (R k).buffered)
+        ((K.withSampledPrimaryAtMaterialWidth site.atlas site.window site.closed site.inside
+          order mass mark shape freq).physicalAtlasPrices site.atlas site.window site.closed site.inside r m)
+        (nativeGridCountRate «ι» n)
+      (cover.loss:ℝ) ≤ (K.primaryCount.loss:ℝ)*(params.β+params.η))
+    (lawCap : law.real univ ≤ (mass:ℝ)^2) (markCap : ∀ a, intensity (pick a) ≤ (mark:ℝ)^2)
+    (shapeCap : ∀ a, (material a).profile ≤ shape) (freqCap : ∀ a, ‖(material a).frequency‖ ≤ freq)
+    (N : ℕ) (grade : N ≤ order) (a : «ι») (z : X) (hz : z ∈ (Lₛ).obs a) :
     (Lₛ).observedVelocityWindow Uₛ a N fineWidth ((nativeBook).2 0) ((nativeP).β+(nativeP).η) 0 z := by
   let chart := sampledPrimaryMaterialChartBudget site.atlas site.window site.closed site.inside order
   have chartBound : returnedVelocityChartPrice
       (site.atlas.returnedVelocityTransition site.window site.closed site.inside N) N ≤ chart :=
-    Finset.single_le_sum (fun _ _ ↦ zero_le _) (Finset.mem_range.2 (Nat.lt_succ_of_le grade))
+    Finset.single_le_sum
+      (f := fun k ↦ returnedVelocityChartPrice
+        (site.atlas.returnedVelocityTransition site.window site.closed site.inside k) k)
+      (fun _ _ ↦ zero_le) (Finset.mem_range.2 (Nat.lt_succ_of_le grade))
   have massCap (k : Fin cells.count) : Real.sqrt (cells.weight law k)*Real.sqrt (intensity (pick k)) ≤ (mass*mark:ℝ≥0) :=
     sampledPrimary_mass_bound cells law pick intensity k mass mark lawCap (markCap k)
   exact sampledPrimary_observed_velocity_at_fine_band cells law pick G intensity waves site phase wave cost cover
@@ -632,27 +698,51 @@ theorem sampledPrimary_priced_grid_window_at_fine_band
 /-- An actual fine-band word receives its primary and grid-mask tables at
 the same sample. Its later two slots retain their original stage orders,
 observed fields and prices. -/
-theorem sampledPrimary_fine_grid_point_tables (stage : Fin 3)
+theorem sampledPrimary_fine_grid_point_tables
+    (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) (cost.components cells law pick (G.reweight intensity) waves).selected)
+    (material : ∀ a : Fin cells.count, SampledGaussianMaterial ((site.withMaterialPhases phase wave).chart (cover.source a)) (cover.body a)
+      (G.realPosition (pick a)) (G.imagPosition (pick a)) ((site.withMaterialPhases phase wave).phase (cover.source a) (.inl a.val))
+      (wave (.inl a.val)) order)
+    (carried : ∀ a, ((site.withMaterialPhases phase wave).chart (cover.source a)).symm '' cover.body a ⊆ site.window (cover.source a))
+    (x : Fin cells.count → ℝ) (radii : ∀ a, ((material a).spatial:ℝ) = Real.sqrt (site.amplitude^(x a)))
+    (bands :
+      let params := nativeGridFeedbackParameters (κ := ℕ ⊕ ℕ) («ι» := «ι») (q := q) (M := M)
+        j β basis r m (fun k : Fin 3 ↦ (R k).buffered)
+        ((K.withSampledPrimaryAtMaterialWidth site.atlas site.window site.closed site.inside
+          order mass mark shape freq).physicalAtlasPrices site.atlas site.window site.closed site.inside r m)
+        (nativeGridCountRate «ι» n)
+      ∀ a, x a = blockExponent r ∨ x a = blockExponent r+2*params.β)
+    (countBound : cover.countRate ≤ K.primaryCount.coefficient)
+    (lossBound :
+      let params := nativeGridFeedbackParameters (κ := ℕ ⊕ ℕ) («ι» := «ι») (q := q) (M := M)
+        j β basis r m (fun k : Fin 3 ↦ (R k).buffered)
+        ((K.withSampledPrimaryAtMaterialWidth site.atlas site.window site.closed site.inside
+          order mass mark shape freq).physicalAtlasPrices site.atlas site.window site.closed site.inside r m)
+        (nativeGridCountRate «ι» n)
+      (cover.loss:ℝ) ≤ (K.primaryCount.loss:ℝ)*(params.β+params.η))
+    (lawCap : law.real univ ≤ (mass:ℝ)^2) (markCap : ∀ a, intensity (pick a) ≤ (mark:ℝ)^2)
+    (shapeCap : ∀ a, (material a).profile ≤ shape) (freqCap : ∀ a, ‖(material a).frequency‖ ≤ freq)
+    (stage : Fin 3)
     (grade : quarticFeedbackSourceOrder m dₛ stage ≤ order)
-    (D : MixedIntegerWord Key ι S F n q) (fine : D.exponent = fineExp)
-    (o : ι → X) (b : Pos) (cell : Fin n → ℤ) (small : (b:ℝ) ≤ 1)
-    (fit : Real.sqrt (site.amplitude^D.exponent) ≤ b)
-    (opened : IsOpen D.domain) (inside : D.domain ⊆ ((Lₛ).chart D.source).target)
-    (z : X) (here : z ∈ D.domain)
-    (body : z ∈ physicalGridSourceBody site.atlas site.center site.scale o b D.source cell)
+    («D» : MixedIntegerWord Key «ι» S F n q) (fine : «D».exponent = fineExp)
+    (o : «ι» → X) (b : Pos) (cell : Fin n → ℤ) (small : (b:ℝ) ≤ 1)
+    (fit : Real.sqrt (site.amplitude^«D».exponent) ≤ b)
+    (opened : IsOpen «D».domain) (inside : «D».domain ⊆ ((Lₛ).chart «D».source).target)
+    (z : X) (here : z ∈ «D».domain)
+    (body : z ∈ physicalGridSourceBody site.atlas site.center site.scale o b «D».source cell)
     (V W : MixedPhysicalWeight Key n M) :
     let N := quarticFeedbackSourceOrder m dₛ stage
     let τ := (nativeP).β+(nativeP).η
     let cut := ForcingSeedRate.fixed (carrierObservationCutoffPrice site.atlas N)
-    let mask := physicalGridMask site.atlas site.center site.scale o b D.source cell ∘
-      (((Lₛ).chart D.source).symm : X → M)
-    (1 ≤ stage.val → (Lₛ).observedVelocityWindow V D.source N fineWidth ((nativeBook).2 1) τ 1 z) →
-    (2 ≤ stage.val → (Lₛ).observedVelocityWindow W D.source N fineWidth ((nativeBook).2 2) τ 2 z) →
-    Nonempty (MixedCellPointTables D Lₛ Uₛ V W stage N mask cut
+    let mask := physicalGridMask site.atlas site.center site.scale o b «D».source cell ∘
+      (((Lₛ).chart «D».source).symm : X → M)
+    (1 ≤ stage.val → (Lₛ).observedVelocityWindow V «D».source N fineWidth ((nativeBook).2 1) τ 1 z) →
+    (2 ≤ stage.val → (Lₛ).observedVelocityWindow W «D».source N fineWidth ((nativeBook).2 2) τ 2 z) →
+    Nonempty (MixedCellPointTables «D» Lₛ Uₛ V W stage N mask cut
       ((nativeBook).2 0) ((nativeBook).2 1) ((nativeBook).2 2) τ z) := by
   intro N τ cut mask second third
-  have seen : z ∈ (Lₛ).obs D.source :=
-    (physicalGridSourceBody_spec site.atlas site.center site.scale o b D.source cell site.smallScale).2.1 body
+  have seen : z ∈ (Lₛ).obs «D».source :=
+    (physicalGridSourceBody_spec site.atlas site.center site.scale o b «D».source cell site.smallScale).2.1 body
   have primary := sampledPrimary_priced_grid_window_at_fine_band (j := j) (β := β) (basis := basis)
     (cells := cells) (law := law) (pick := pick) (G := G) (intensity := intensity) (waves := waves)
     (site := site) (phase := phase) (wave := wave) (cost := cost) (r := r) (m := m) (R := R) (K := K)
@@ -660,12 +750,12 @@ theorem sampledPrimary_fine_grid_point_tables (stage : Fin 3)
     (cover := cover) (material := material) (carried := carried) (x := x) (radii := radii)
     (bands := bands) (countBound := countBound) (lossBound := lossBound) (lawCap := lawCap)
     (markCap := markCap) (shapeCap := shapeCap) (freqCap := freqCap)
-    (N := N) (grade := grade) (a := D.source) (z := z) (hz := seen)
-  apply D.observedGridPointTable Lₛ o b cell N small fit opened inside z here body
+    (N := N) (grade := grade) (a := «D».source) (z := z) (hz := seen)
+  apply «D».observedGridPointTable Lₛ o b cell N small fit opened inside z here body
     Uₛ V W stage ((nativeBook).2 0) ((nativeBook).2 1) ((nativeBook).2 2) τ
-  · simpa only [fine] using primary
-  · simpa only [fine] using second
-  · simpa only [fine] using third
+  · simpa only [fine] using! primary
+  · simpa only [fine] using! second
+  · simpa only [fine] using! third
 
 end FineBand
 end Sampled
