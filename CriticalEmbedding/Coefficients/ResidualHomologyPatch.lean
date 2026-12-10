@@ -160,17 +160,17 @@ set_option maxHeartbeats 600000 in
 theorem fullIso_hom (G : Set P) (good : ∀ p∈H.chart.source,p∈G ↔ (H.chart p).2≠0) (s r : ℝ) (hs : 0<s) (hr : 0<r)
     (box : Base (F := F) (a := a) s ×ˢ Metric.closedBall (0:Y) r⊆H.chart.target) (k : ℕ) :
     (fullIso H G good s r hs hr box k).hom=(integral k).map (read H G good s r) := by
-  let U : Set (Disk Y r) := {v | (v:Y)≠0}
+  let U : Set (TopCat.of (Disk Y r)) := {v | (v:Y)≠0}
   let B := TopCat.of (Base (F := F) (a := a) s)
   let Z := Base (F := F) (a := a) s
   let b : Z := ⟨0,Metric.mem_ball_self hs⟩
-  have readEq : ((patchEquiv H G good s r box).hom ≫ projection B U) ≫ diskInclusion Y r =
+  have readEq : ((patchEquiv H G good s r box).hom ≫ projection (X := TopCat.of (Disk Y r)) B U) ≫ diskInclusion Y r =
       read H G good s r := by
     apply MorphismProperty.Arrow.Hom.ext <;> apply TopCat.ext <;> intro x <;> rfl
-  exact composed_read (integral k) (patchEquiv H G good s r box) (projection B U)
+  exact composed_read (integral k) (patchEquiv H G good s r box) (projection (X := TopCat.of (Disk Y r)) B U)
     (diskInclusion Y r) (read H G good s r)
-    (convexTubeIso U Z (convex_ball _ _) b IntObject k) (diskInclusionIso Y r hr IntObject k)
-    (convex_projection_hom U Z (convex_ball _ _) b k) (disk_inclusion_hom (Y := Y) r hr k) readEq
+    (convexTubeIso (X := TopCat.of (Disk Y r)) U Z (convex_ball _ _) b IntObject k) (diskInclusionIso Y r hr IntObject k)
+    (convex_projection_hom (X := TopCat.of (Disk Y r)) U Z (convex_ball _ _) b k) (disk_inclusion_hom (Y := Y) r hr k) readEq
 
 def inclusion (G : Set P) {s r t u : ℝ} (small : patch H s r⊆patch H t u) :
     originalPair H G s r ⟶ originalPair H G t u :=
