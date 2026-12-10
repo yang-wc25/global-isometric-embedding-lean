@@ -1,0 +1,70 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-1796897447713",
+  "timestamp_utc": "2026-12-10T10:11:25Z",
+  "commit_sha": "b3856ddf0f53f1635895575d4102ac7a3f1a936f",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 30,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeColorCores"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.ColorCarrier.live_of_anchor",
+    "CriticalEmbedding.Coefficients.ColorCarrier.anchor_to_cone",
+    "CriticalEmbedding.Coefficients.ColorCarrier.build_anchor_cone",
+    "CriticalEmbedding.Coefficients.ColorCarrier.addCore_old",
+    "CriticalEmbedding.Coefficients.ColorCarrier.addCore_fresh",
+    "CriticalEmbedding.Coefficients.ColorCarrier.extend_cores",
+    "CriticalEmbedding.Coefficients.ColorCarrier.all_cores"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeColorCores.lean": {
+      "bytes": 13280,
+      "git_blob_sha": "c1622ba0287c2266d9dc3a88a6b579106c2454e8"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeColorCores",
+      "exit_code": 0,
+      "duration_sec": 4.14,
+      "output_bytes": 1002659
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 6.17,
+      "output_bytes": 3946
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 49.9
+}
