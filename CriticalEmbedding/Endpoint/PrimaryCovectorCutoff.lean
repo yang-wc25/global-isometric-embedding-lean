@@ -25,6 +25,10 @@ set_option maxHeartbeats 2200000
 set_option synthInstance.maxHeartbeats 240000
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+@[reducible] private local instance pccChartFormNorm (n : ℕ) : NormedAddCommGroup (ChartForm (E n)) :=
+  inferInstanceAs (NormedAddCommGroup (E n →L[ℝ] StrongDual ℝ (E n)))
+@[reducible] private local instance pccChartFormSpace (n : ℕ) : NormedSpace ℝ (ChartForm (E n)) :=
+  inferInstanceAs (NormedSpace ℝ (E n →L[ℝ] StrongDual ℝ (E n)))
 variable {n k : ℕ} {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
   [FiniteDimensional ℝ S]
 local notation "X" => E n
@@ -284,7 +288,7 @@ theorem reconstructedPosition_cutoff_support (j : S ≃ₗ[ℝ] SymmetricSquare 
   by_contra outside
   have «near» := notMem_tsupport_iff_eventuallyEq.mp outside
   have zero : (fun x => χ x • C x) =ᶠ[𝓝 z] fun _ => (0:X) :=
-    «near».mono (fun x hx => by change χ x = 0 at hx; rw [hx,zero_smul])
+    «near».mono (fun x hx => by change χ x = 0 at hx; change χ x • C x = 0; rw [hx,zero_smul])
   exact hz ((reconstructedPosition_congr_germ j μ G frame strength zero).trans
     (reconstructedPosition_zero j μ G frame strength z))
 
@@ -297,7 +301,8 @@ theorem reconstructedPosition_outer_plateau (j : S ≃ₗ[ℝ] SymmetricSquare X
   funext z
   by_cases hz : z ∈ tsupport χ
   · rw [plateau z hz,one_smul]
-  · have off := mt (reconstructedPosition_cutoff_support j μ G χ C frame strength) hz
+  · have off : z ∉ tsupport (reconstructedPosition j μ G (fun x => χ x • C x) frame strength) :=
+      fun h => hz (reconstructedPosition_cutoff_support j μ G χ C frame strength h)
     rw [image_eq_zero_of_notMem_tsupport off,smul_zero]
 
 theorem cutoffStress_constant_germ (j : S ≃ₗ[ℝ] SymmetricSquare X)
@@ -393,7 +398,7 @@ theorem cutoffNormalCorrection_growing_support (j : S ≃ₗ[ℝ] SymmetricSquar
     (plateau : ∀ y : X, ‖y‖ < 1 → χ y = 1) :
     tsupport (cutoffNormalCorrection j μ G (fun y => χ (ρ • y)) C frame strength) ⊆
       (fun y : X => ρ • y) ⁻¹' tsupport χ ∩ {y : X | 1 ≤ ‖ρ • y‖} := by
-  have cont : Continuous (fun y : X => ρ • y) := continuous_const.smul continuous_id
+  have cont : Continuous (fun y : X => ρ • y) := by fun_prop
   apply closure_minimal _ (((isClosed_tsupport χ).preimage cont).inter (isClosed_le continuous_const cont.norm))
   intro y active
   constructor
@@ -508,7 +513,7 @@ theorem gaussianCutoffRead_tail (j : S ≃ₗ[ℝ] SymmetricSquare X) (χ : X �
       filter_upwards [openInner] with s hs
       have «near» : (fun z : X => χ (s.1.1 • z)) =ᶠ[𝓝 s.2] fun _ => 1 := by
         have inside : ∀ᶠ z : X in 𝓝 s.2, ‖s.1.1 • z‖ < 1 :=
-          (continuous_const.smul continuous_id).norm.continuousAt.eventually_lt continuousAt_const hs
+          (show Continuous (fun z : X => ‖s.1.1 • z‖) by fun_prop).continuousAt.eventually_lt continuousAt_const hs
         exact inside.mono (fun z hz => plateau _ hz)
       dsimp only [field,gaussianCutoffRead]
       rw [cutoffStress_constant_germ j _ _ «near»,map_zero]
