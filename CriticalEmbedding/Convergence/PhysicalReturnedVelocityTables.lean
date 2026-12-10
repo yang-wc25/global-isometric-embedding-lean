@@ -811,7 +811,7 @@ private theorem MixedStageInput.returned_velocity_mode_window_of_native
     have hcc := S₀.cutCount b z hz
     simp only [prepaidGridRates,ForcingSeedRate.stageRates,prepaidGridBase,neg_zero,Real.rpow_zero,mul_one] at hcc
     refine le_trans (le_of_eq ?_) hcc
-    congr 1; congr 1; ext x; simp
+    congr 1
   · exact letters
   · exact S₀.unique.injOn
   · intro a _
