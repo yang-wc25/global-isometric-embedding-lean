@@ -87,7 +87,8 @@ theorem exists_physical_material_row_jet_price {T : Type*} [NormedAddCommGroup T
         G frame strength B (fun y hy ↦ geo.reading y (sub hy)) (fun i ↦ size i x+ε)
         (fun i ↦ (contDiffOn_infty.mp (geo.components i) d).mono sub)
         (fun i y hy ↦ by
-          simpa only [one_pow,one_mul] using ((interior_subset hy : y ∈ U).2 i).le)
+          simp only [one_pow,one_mul]
+          exact ((interior_subset hy : y ∈ U).2 i).le)
       simpa only [one_pow,one_mul] using bound.2 x mem
     have lim : Tendsto (fun ε : ℝ ↦ K*∑ i, (size i x+ε)) (𝓝[>] (0:ℝ)) (𝓝 (K*∑ i, size i x)) := by
       have hc : Continuous (fun ε : ℝ ↦ K*∑ i, (size i x+ε)) := by fun_prop
@@ -231,7 +232,7 @@ theorem physicalMetricMenuProjectionPrice_le_uniform {k : ℕ} {T H : Type*} [No
   let fee (l : ℕ) :=
     physicalMetricMenuProjectionPrice (k := l) j N R₀ R_B U K openU compact body met smooth positive
   change fee k ≤ ∑ l ∈ Finset.range (Module.finrank ℝ T + 1), fee l
-  exact Finset.single_le_sum (fun l _ ↦ zero_le (fee l))
+  exact Finset.single_le_sum (fun l _ ↦ zero_le)
     (Finset.mem_range.mpr (Nat.lt_succ_of_le dim))
 
 theorem uniformPhysicalMetricMenuProjectionPrice_spec {T H : Type*} [NormedAddCommGroup T]
@@ -307,7 +308,7 @@ private theorem row_component_eq (z : X) (hz : z ∈ «D».domain) (v t : X) (i 
   change normalizedNormalShapeRow σ Fc (cols i) z v t =
     (((ContinuousLinearMap.id ℝ V).adjoint) ((«D».frame z).adjoint (nativeSecondFormArray Fc z v t))) i / σ at value
   rw [«D».shape z hz v t,value]
-  simp only [ContinuousLinearMap.adjoint_id]
+  simp only [ContinuousLinearMap.adjoint_id,ContinuousLinearMap.id_apply]
   change σ⁻¹*(((«D».frame z).adjoint (nativeSecondFormArray Fc z v t)) i) = _
   rw [div_eq_mul_inv,mul_comm]
 
@@ -357,7 +358,8 @@ theorem position_eq_inImage (z : X) (hz : z ∈ «D».domain)
     rw [← map_smul,tensor]
   have member : bilinearEntries n (signedForm «D» z) ∈ (entry z).range := by
     refine ⟨(2:ℝ) • b,?_⟩
-    rw [map_smul,eq]
+    rw [map_smul]
+    exact eq
   have coef : b = inImageNormalCoefficient σ Fc cols (signedForm «D») z :=
     halfFrameCoefficient_unique (entry z) (bilinearEntries n (signedForm «D» z)) injective member eq
   change «D».frame z b = ∑ i : Fin k,(inImageNormalCoefficient σ Fc cols (signedForm «D») z i) • cols i z
@@ -411,9 +413,10 @@ theorem placed_native_velocity {J : ℕ} {v : Pos} (cost : SourcePrices «D» J 
     «D».openDomain J v cost.upper cost.lower cost.forcing cost.frame 1 cost.row cost.positive
     (normalizedShapeRow_smooth «D») (signedForm_smooth «D») cost.classBound cost.rowJets cost.forcingJets cost.frameJets
     (id_strength_budget (k := k) «D».domain (J+1) v)
-  have same (z : X) (hz : z ∈ «D».domain) : P.field ∘ (e.symm : X → M) =ᶠ[𝓝 z] N :=
-    (germ z hz).trans ((«D».openDomain.mem_nhds hz).mono fun y hy ↦
-      position_eq_inImage «D» y hy (ann y hy) (UniformPolar.injective_of_lower (entry y) cost.lower cost.positive (cost.classBound y hy).2))
+  have same (z : X) (hz : z ∈ «D».domain) : P.field ∘ (e.symm : X → M) =ᶠ[𝓝 z] N := by
+    apply (germ z hz).trans
+    filter_upwards [«D».openDomain.mem_nhds hz] with y hy
+    exact position_eq_inImage «D» y hy (ann y hy) (UniformPolar.injective_of_lower (entry y) cost.lower cost.positive (cost.classBound y hy).2)
   have place : ContDiffOn ℝ ∞ (P.field ∘ (e.symm : X → M)) «D».domain := «D».smooth_position.congr
     (fun z hz ↦ (germ z hz).eq_of_nhds)
   have old : JetBudget J v «D».domain «D».domain (fderiv ℝ N) (cost.positionPrice «D»/(v:ℝ)) := tables.2.1
@@ -434,16 +437,15 @@ private theorem sampledEntryJets {N : ℕ} {v : Pos} {Z : Set X} (inside : Z ⊆
   let L (i : Fin k) := (insertRow i).comp (bilinearEntries n)
   let f (i : Fin k) (z : X) := L i (normalizedNormalShapeRow σ Fc (cols i) z)
   have paid (i : Fin k) : ForcingJet N v «D».domain Z (f i) (‖bilinearEntries n‖ * row i) := by
-    have coordBound : ‖coord i‖ ≤ 1 := by
+    have insertBound : ‖insertRow i‖ ≤ 1 := by
       apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+      intro h
+      apply ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg zero_le_one (norm_nonneg _))
       intro u
-      simpa only [one_mul, coord, PiLp.proj_apply] using PiLp.norm_apply_le u i
-    have insertBound : ‖insertRow i‖ ≤ 1 := calc
-      _ ≤ ‖ContinuousLinearMap.smulRightL ℝ V H‖ * ‖coord i‖ :=
-        (ContinuousLinearMap.smulRightL ℝ V H).le_opNorm (coord i)
-      _ ≤ 1 * 1 := mul_le_mul ContinuousLinearMap.norm_smulRightL_le coordBound
-        (norm_nonneg _) zero_le_one
-      _ = 1 := one_mul _
+      change ‖coord i u • h‖ ≤ 1 * ‖h‖ * ‖u‖
+      rw [norm_smul, one_mul, mul_comm ‖h‖]
+      exact mul_le_mul_of_nonneg_right (by
+        simpa only [coord, PiLp.proj_apply] using PiLp.norm_apply_le u i) (norm_nonneg h)
     have normBound : ‖L i‖ ≤ ‖bilinearEntries n‖ := calc
       _ ≤ ‖insertRow i‖ * ‖bilinearEntries n‖ := ContinuousLinearMap.opNorm_comp_le _ _
       _ ≤ 1 * ‖bilinearEntries n‖ := mul_le_mul_of_nonneg_right insertBound (norm_nonneg _)
@@ -539,9 +541,10 @@ theorem placed_native_jets_on_samples {J : ℕ} {v : Pos} {Z : Set X}
     (fun z hz ↦ (germ z hz).eq_of_nhds)
   have smoothVel := ((contDiffOn_infty_iff_fderiv_of_isOpen «D».openDomain).mp place).2
   have same (z : X) (hz : z ∈ Z) :
-      P.field ∘ (e.symm : X → M) =ᶠ[𝓝 z] inImageNormalDisplacement σ Fc cols (signedForm «D») :=
-    (germ z (inside hz)).trans ((opened.mem_nhds (obs hz)).mono fun y hy ↦
-      position_eq_inImage «D» y (inDomain hy) (ann y (inDomain hy)) hy.2)
+      P.field ∘ (e.symm : X → M) =ᶠ[𝓝 z] inImageNormalDisplacement σ Fc cols (signedForm «D») := by
+    apply (germ z (inside hz)).trans
+    filter_upwards [opened.mem_nhds (obs hz)] with y hy
+    exact position_eq_inImage «D» y (inDomain hy) (ann y (inDomain hy)) hy.2
   constructor
   · refine ⟨place,place.of_le (by simp),pos.2.1,?_⟩
     intro t ht z hz
@@ -645,8 +648,8 @@ theorem rowPart_signedForm_jets {N : ℕ} {v : Pos} {A B : ℝ}
       change -(normalMeanStressReader «D».stress ((rowPartChart «D»).forcing y)) = 0
       rw [(rowPartChart «D»).vanishes y hy off,map_zero,neg_zero]
     rw [(zero.iteratedFDeriv ℝ t).eq_of_nhds]
-    exact ((ForcingJet.zero (n := n) (V := Form) (N := N) (ell := v) (U := «D».domain)
-      (Z := «D».domain)).budget.2.2 t ht z hz).trans signed.budget.2.1
+    have zjet : ForcingJet N v «D».domain «D».domain (0 : X → Form) 0 := ForcingJet.zero
+    exact (zjet.budget.2.2 t ht z hz).trans signed.budget.2.1
 
 /-- Pay the velocity of the already placed field even when its original
 forcing has a nonzero component on the true kernel. -/
@@ -671,7 +674,9 @@ theorem placed_rowPart_native_velocity {J : ℕ} {v : Pos} {upper lower frame A 
       forcingJets := rowPart_signedForm_jets «D» source projection }
   apply placed_native_velocity C cost P (fun z _ s hs ↦ rowPartChart_annihilates «D» (z := z) s hs)
   intro z hz
-  exact (germ z hz).trans ((«D».openDomain.mem_nhds hz).mono fun y hy ↦ (rowPartChart_position «D» y hy).symm)
+  apply (germ z hz).trans
+  filter_upwards [«D».openDomain.mem_nhds hz] with y hy
+  exact (rowPartChart_position «D» y hy).symm
 
 /-- Projecting the actual covector onto the row gives both position and
 velocity estimates for the same placement, with one projection fee. -/
@@ -703,7 +708,9 @@ theorem placed_rowPart_native_jets_on_samples {J : ℕ} {v : Pos} {Z : Set X}
   apply placed_native_jets_on_samples (rowPartChart «D») inside row positive guard rows signed.budget.2
     columns P (fun z _ s hs ↦ rowPartChart_annihilates «D» (z := z) s hs)
   intro z hz
-  exact (germ z hz).trans ((«D».openDomain.mem_nhds hz).mono fun y hy ↦ (rowPartChart_position «D» y hy).symm)
+  apply (germ z hz).trans
+  filter_upwards [«D».openDomain.mem_nhds hz] with y hy
+  exact (rowPartChart_position «D» y hy).symm
 
 /-- The row-space part gives the velocity of the original placed field at the
 sampled price even when the original covector sees the kernel. -/
@@ -849,7 +856,7 @@ theorem one_le_normalMeanChartPrice (L : Site) (J : ℕ) : 1 ≤ (normalMeanChar
   have term : (1 : ℝ≥0) ≤ ∑ k ∈ Finset.range (J+1), (k.factorial:ℝ≥0)*T^k := by
     simpa only [Nat.factorial_zero,Nat.cast_one,pow_zero,mul_one] using
       (Finset.single_le_sum (f := fun k : ℕ ↦ (k.factorial:ℝ≥0)*T^k)
-        (fun _ _ ↦ zero_le _) (Finset.mem_range.mpr (Nat.zero_lt_succ J)))
+        (fun _ _ ↦ zero_le) (Finset.mem_range.mpr (Nat.zero_lt_succ J)))
   have total : (1 : ℝ≥0) ≤ returnedVelocityChartPrice T J := by
     unfold returnedVelocityChartPrice
     calc
@@ -898,7 +905,7 @@ theorem placedNormalMean_observed_on_samples {J : ℕ} {v : Pos} {Z : Set X} (L 
       (nativeChart_mem_maximalAtlas (L.atlas.smoothChart owner) _ _) (nativeChart_mem_maximalAtlas (L.atlas.smoothChart b) _ _)
     let O := U ∩ R ⁻¹' «D».domain
     have openO : IsOpen O := reg.continuousOn.isOpen_inter_preimage opU «D».openDomain
-    have mem : z ∈ O := ⟨⟨target,hs⟩,rx.symm ▸ xd⟩
+    have mem : z ∈ O := ⟨⟨target,hs⟩,by change R z ∈ «D».domain; rw [rx]; exact xd⟩
     let old := V₀.field ∘ (e.symm : X → M)
     let T := L.atlas.returnedVelocityTransition L.window L.closed L.inside J
     have transition := L.atlas.integerPacketTransitionCost_spec L.window L.closed L.inside J
@@ -908,8 +915,9 @@ theorem placedNormalMean_observed_on_samples {J : ℕ} {v : Pos} {Z : Set X} (L 
     have deriv : EqOn (fderiv ℝ (V₀.field ∘ (ob.symm : X → M)))
         (fun y ↦ (fderiv ℝ old (R y)).comp (fderiv ℝ R y)) O := by
       intro y hy
-      have loc : V₀.field ∘ (ob.symm : X → M) =ᶠ[𝓝 y] old ∘ R :=
-        (openO.mem_nhds hy).mono fun u hu ↦ by simp only [old,R,Function.comp_apply,e.left_inv hu.1.2]
+      have loc : V₀.field ∘ (ob.symm : X → M) =ᶠ[𝓝 y] old ∘ R := by
+        filter_upwards [openO.mem_nhds hy] with u hu
+        simp only [old,R,Function.comp_apply,e.left_inv hu.1.2]
       have smooth := V₀.smooth.contMDiffAt.comp (R y) (contMDiffAt_symm_of_mem_maximalAtlas
         (nativeChart_mem_maximalAtlas (L.atlas.smoothChart owner) _ _) («D».inside hy.2))
       exact loc.fderiv_eq.trans (fderiv_comp y (smooth.contDiffAt.differentiableAt (by simp))
@@ -1018,7 +1026,8 @@ theorem materialGridMeanJets_of_normalSources (i : Fin 3) {count : ℕ} (means :
       have out := (le_div_iff₀ pv).1 hp
       simpa only [zero_mul] using out
     by_cases hit : x ∈ body u
-    · simpa only [p,normalMeanOccupiedPrice,if_pos hit] using mul_nonneg (normalMeanChartPrice L (grade i+2)).2 num
+    · simp only [p,normalMeanOccupiedPrice,if_pos hit]
+      exact mul_nonneg (normalMeanChartPrice L (grade i+2)).2 num
     · simp only [p,normalMeanOccupiedPrice,if_neg hit,le_rfl]
   have hd : 0 < (L).δ := Real.rpow_pos_of_pos site.positive _
   have wider : Real.sqrt (L).δ ≤ (v₀:ℝ) := by
