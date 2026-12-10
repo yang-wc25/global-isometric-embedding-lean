@@ -71,7 +71,7 @@ attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
+local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
 
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 local notation "ℓ" => sprayLabel n
@@ -86,7 +86,7 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 open NativeStress
 local notation "lowerₚ" => materialPulseLower 4
 local notation "upperₚ" => materialPulseUpper 4
-local notation "orderₚ" => (materialPulseInterval 4).2.1.le
+local notation "orderₚ" => le_of_lt (And.left (And.right (materialPulseInterval 4)))
 local notation "radius₁" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
 local notation "PhysicalSlow" => (M × Icc lowerₚ upperₚ)
 local notation "accel" B q y i => materialSpray (f := f) radius₁ B (materialRawDecode q) y i
@@ -115,12 +115,12 @@ variable (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height)
   (q : Parameter) (u : M → Amb)
 
 local notation "H₁" => Hdebit ε ratios rp rt strength
-local notation "Placed" => OriginalGraphAt g₀ g h₇ height s dist cb db lim f (H₁.family (n := n) A) A price η u
+local notation "Placed" => OriginalGraphAt g₀ g h₇ height s dist cb db lim f (SlowDebit.FourPartData.family (n := n) H₁ A) A price η u
 local notation "physical" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
 local notation "Th" t => Tread B spray q t
 local notation "priceRead" => (∀ τ : M → Time,
-  (Th τ).RowSeparation H₁ ∧ (Th τ).install H₁=H₁ ∧
-    ∀ a x (v w : TangentSpace IM x),(Th τ).meanValue H₁ a x v w=H₁.family a x v w)
+  TerminalFourierData.RowSeparation (Th τ) H₁ ∧ TerminalFourierData.install (Th τ) H₁=H₁ ∧
+    ∀ a x (v w : TangentSpace IM x),TerminalFourierData.meanValue (Th τ) H₁ a x v w=SlowDebit.FourPartData.family H₁ a x v w)
 
 variable {b «D» raw z m ρ sf θ d ds ε δ C code seed g g₀ h₇ height s dist cb db lim χ weight weak fields}
 variable {hh ratios rp rt strength A price η μ B spray q u}
@@ -145,8 +145,8 @@ local notation "criticalF" u:arg => (criticalGraphCoordinates n h₇ ∘ referen
 variable (analytic : ℕ → ℝ) (hα : ∀ j,0<analytic j) (guard : ℝ) (hg : 0<guard)
 local notation "entry" => installedQuarticAmplitude atlas blocks analytic guard hg
 local notation "entrySpec" => installedQuarticAmplitude_spec atlas blocks analytic hα guard hg
-local notation "grade" => (blocks.block 0).grade
-local notation "start₀" => PhysicalIterationState.first (n := n) (M := M) entry entrySpec.1 entrySpec.2.1
+local notation "grade" => TransferBlock.grade (PhysicalTransferBlocks.block blocks 0)
+local notation "start₀" => PhysicalIterationState.first (n := n) (M := M) entry (And.left entrySpec) (And.left (And.right entrySpec))
 variable (U : PrefixChartCollars atlas bCount)
 /-- The original chart tensor, the initial state of block zero and the
 vertical margins of the very same smooth closed embedding. -/
