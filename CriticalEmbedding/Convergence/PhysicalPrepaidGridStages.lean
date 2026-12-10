@@ -520,8 +520,9 @@ def mixedStageInput_of_prepaid_native_grid_on_mask
     have h := count b z
     change _ ≤ (nativeGridCountRate Base n:ℝ)*(Lᵍ).amplitude^(-(0:ℝ))
     rw [neg_zero,Real.rpow_zero,mul_one]
-    simpa only [nativeGridCountRate, NNReal.coe_mul, NNReal.coe_natCast, NNReal.coe_pow, NNReal.coe_ofNat,
-      MixedIntegerWord.prepaidMaterialCell, MixedIntegerWord.withFoldedSeed] using h
+    have h' : ((Finset.image cellᵍ (activeIntegerPacketModes (Lᵍ).chart (fun a ↦ (outᵍ a).source) (fun a ↦ (outᵍ a).body) b z)).card : ℝ) ≤
+        (Fintype.card Base : ℝ) * 2 ^ n := h
+    simpa only [nativeGridCountRate, NNReal.coe_mul, NNReal.coe_natCast, NNReal.coe_pow, NNReal.coe_ofNat] using h'
 
 /-- A caller with earlier fields available on the full sample set
 can use the same stage and the same output without restricting its
@@ -582,8 +583,8 @@ theorem mixedChainPrices_mono_primaryCount (L : Site) (R : MixedInverseRates) (c
   have mass : (c.cut:ℝ)*(1+2*(actual:ℝ))^degree*c.seed ≤ (c.cut:ℝ)*(1+2*(prepaid:ℝ))^degree*c.seed :=
     mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
       (pow_le_pow_left₀ (by positivity) letters degree) c.cut.property) c.seed.property
-  exact ⟨add_le_add_left (mul_le_mul_of_nonneg_left mass move) _,
-    add_le_add_left (mul_le_mul_of_nonneg_left mass err) _⟩
+  exact ⟨add_le_add le_rfl (mul_le_mul_of_nonneg_left mass move),
+    add_le_add le_rfl (mul_le_mul_of_nonneg_left mass err)⟩
 
 /-- Send the observed cover's stage to a block that has prepaid an upper
 bound on its count. The same output, character support, native prices and
