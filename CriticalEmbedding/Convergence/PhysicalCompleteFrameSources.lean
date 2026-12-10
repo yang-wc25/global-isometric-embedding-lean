@@ -66,7 +66,7 @@ theorem actualCompleteFrame_materials (w : Win) (names : Fin q ≃ Fin m ⊕ (Un
       let v := fun z ↦ (seed (e.symm z) (EuclideanSpace.basisFun (Fin q) ℝ i) : Y)
       EqOn (fun y ↦ f.frame y (EuclideanSpace.single i (1:ℝ))) ((localState.read v) ∘ w.point) w.domain := by
     intro v y hy
-    simpa only [EuclideanSpace.basisFun_apply] using
+    simpa only [EuclideanSpace.basisFun_apply] using!
       congrArg (fun G : Y →L[ℝ] Y ↦ G (v (w.point y))) (chart.operator_eq (mapped hy))
   have axis (i : Fin q) :
       ContDiffOn ℝ ∞ (fun y ↦ f.frame y (EuclideanSpace.single i 1)) w.domain ∧
@@ -305,7 +305,7 @@ theorem exists_completeFrame_gradient_price {I : Type*} [Fintype I] (phase : I �
   apply lastPhysicalBudget_native w O nativeScale small domain
   refine ⟨(regular i).of_le (by simp),pos,?_⟩
   rintro l hl _ ⟨y,hy,rfl⟩
-  simpa only [nativeScale,one_pow,one_mul,Nat.add_zero] using buy i l hl (w.point y) (marked hy)
+  simpa only [nativeScale,one_pow,one_mul,Nat.add_zero] using! buy i l hl (w.point y) (marked hy)
 
 end PulsePrice
 
@@ -331,6 +331,39 @@ theorem terminalShapeModel_read_complete (w : Win) (f : OldFrame n p q) (y : X) 
     f.reader w.C y (heldPhysicalArray w f (w.point y) a b+packetAcceleration w.main w.center w.scale y a b)
   rw [old,map_add,heldPhysicalArray,undoTerminalPoint_left]
 
+private abbrev frameMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+private abbrev frameMapSeminorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : SeminormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+private abbrev frameMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
+private abbrev frameMapOpNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : Norm (A →L[ℝ] B) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+attribute [local instance 2300] frameMapNorm frameMapSeminorm frameMapSpace frameMapOpNorm
+
+set_option synthInstance.maxHeartbeats 350000
+set_option maxHeartbeats 3400000
+
+private theorem complete_tensor_price {O Z : Set X} (opened : IsOpen O) (seen : Z ⊆ O)
+    {L : X → Y →L[ℝ] Q} {H : X → X →L[ℝ] X →L[ℝ] Y} {A B : ℝ}
+    (reader : JetBudget J nativeScale O Z L A) (table : JetBudget J nativeScale O Z H B) :
+    JetBudget J nativeScale O Z (fun y ↦ readTensor (L y) (H y)) ((2:ℝ)^J*A*B) := by
+  exact JetBudget.bilinear («X» := E n) (A := E p →L[ℝ] E q)
+    (B := E n →L[ℝ] E n →L[ℝ] E p) (G := E n →L[ℝ] E n →L[ℝ] E q)
+    opened seen (readTensorBilinear (n:=n) (p:=p) (q:=q)) readTensorBilinear_norm reader table
+
+private theorem complete_rank_price {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {O Z : Set X} (opened : IsOpen O) (seen : Z ⊆ O) {L : X → X →L[ℝ] ℝ}
+    {H : X → V} {A B : ℝ} (gradient : JetBudget J nativeScale O Z L A)
+    (table : JetBudget J nativeScale O Z H B) :
+    JetBudget J nativeScale O Z (fun y ↦ (L y).smulRight (H y)) ((2:ℝ)^J*A*B) :=
+  JetBudget.bilinear («X» := E n) (A := E n →L[ℝ] ℝ) (B := V) (G := E n →L[ℝ] V)
+    opened seen (ContinuousLinearMap.smulRightL ℝ X V) ContinuousLinearMap.norm_smulRightL_le gradient table
+
 /-- Use the same physical fitted observations and main acceleration as the
 terminal construction. Both prices refer to ambient tensors before the
 complete held-strength reader is applied. -/
@@ -344,9 +377,8 @@ theorem terminalShapeModel_complete_budget (w : Win) (f : OldFrame n p q) {Ω' :
   let V := heldPhysicalArray w f ∘ w.point + packetAcceleration w.main w.center w.scale
   have fit := lastPhysicalBudget_native w Ω' r small mapped _ _ fitted
   have total := JetBudget.add opened seen fit accel
-  have read := JetBudget.bilinear opened seen (readTensorBilinear (n:=n) (p:=p) (q:=q))
-    readTensorBilinear_norm reader total
-  apply completeFrame_jet_congr opened seen (g := fun y ↦ readTensorBilinear (f.reader w.C y) (V y)) _ read
+  have read := complete_tensor_price opened seen reader total
+  apply completeFrame_jet_congr opened seen (g := fun y ↦ readTensor (f.reader w.C y) (V y)) _ read
   exact fun y _ ↦ terminalShapeModel_read_complete w f y
 
 /-- The two terminal packet estimates give an absolute price for the
@@ -366,11 +398,11 @@ theorem completeMainAcceleration_of_hessian (w : Win) (opened : IsOpen w.domain)
   have eq : EqOn (packetAcceleration w.main w.center w.scale) (H+(-1:ℝ) • «D») w.domain := by
     intro x _
     change packetAcceleration w.main w.center w.scale x = H x+(-1:ℝ) • (H x-_)
-    rw [neg_one_smul]
+    rw [neg_smul, one_smul]
     abel
   apply (completeFrame_jet_congr opened seen eq sub).le
   rw [abs_neg,abs_one,one_mul,two_mul]
-  exact add_le_add_left (mul_le_of_le_one_right raw.2.1 small) B
+  exact add_le_add le_rfl (mul_le_of_le_one_right raw.2.1 small)
 
 /-- The complete realized graph supplies its own first-array upper and
 lower bounds. These estimates only use the zeroth order of the two
@@ -431,7 +463,7 @@ theorem terminalShapeModel_complete_squares (w : Win) (f : OldFrame n p q)
     ξ.smulRight (ξ.smulRight (oldFrameSquareScale f i y • EuclideanSpace.basisFun (Fin q) ℝ i))
   have openO := h.valid.openDomain
   have seen := h.valid.observed
-  have fixed {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (c : V) :
+  have fixed {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] (c : V) :
       JetBudget J nativeScale w.domain w.observations (fun _ ↦ c) ‖c‖ := by
     refine ⟨contDiffOn_const,norm_nonneg _,?_⟩
     intro j hj y hy
@@ -451,16 +483,21 @@ theorem terminalShapeModel_complete_squares (w : Win) (f : OldFrame n p q)
       have scalar : JetBudget J nativeScale w.domain w.observations (oldFrameSquareScale f i) (1+(pulseCost:ℝ)) := by
         cases tag : f.kind i with
         | ordinary =>
-          simpa only [oldFrameSquareScale,tag,norm_one] using
-            (fixed (1:ℝ)).le (by simpa only [norm_one] using le_add_of_nonneg_right pulseCost.2)
+          have eqn : oldFrameSquareScale f i = fun _ ↦ (1:ℝ) := by
+            funext y
+            simp [oldFrameSquareScale,tag]
+          rw [eqn]
+          exact (fixed (1:ℝ)).le (by rw [norm_one]; exact le_add_of_nonneg_right pulseCost.2)
         | pulse =>
-          simpa only [oldFrameSquareScale,tag] using (pulse i tag).le (by linarith : (pulseCost:ℝ)≤1+pulseCost)
+          have eqn : oldFrameSquareScale f i = fun y ↦ f.pulseAmplitude i y * ‖f.pulseAcceleration i y‖ := by
+            funext y
+            simp [oldFrameSquareScale,tag]
+          rw [eqn]
+          exact (pulse i tag).le (le_add_of_nonneg_left zero_le_one)
         | spare => exact (passive tag).elim
       have coef := JetBudget.smul openO seen scalar ec
-      have one := JetBudget.bilinear openO seen (ContinuousLinearMap.smulRightL ℝ X Q)
-        ContinuousLinearMap.norm_smulRightL_le (gradient i passive) coef
-      have two := JetBudget.bilinear openO seen (ContinuousLinearMap.smulRightL ℝ X (X →L[ℝ] Q))
-        ContinuousLinearMap.norm_smulRightL_le (gradient i passive) one
+      have one := complete_rank_price openO seen (gradient i passive) coef
+      have two := complete_rank_price openO seen (gradient i passive) one
       exact two.le (by dsimp [cap]; exact le_of_eq (by ring))
   have sumRows : JetBudget J nativeScale w.domain w.observations (fun y ↦ ∑ i, row i y) ((q:ℝ)*cap) := by
     have finite (s : Finset (Fin q)) : JetBudget J nativeScale w.domain w.observations
@@ -475,8 +512,7 @@ theorem terminalShapeModel_complete_squares (w : Win) (f : OldFrame n p q)
     have eq : (fun y ↦ ∑ i, row i y) = ∑ i : Fin q, row i := by funext y; simp only [Finset.sum_apply]
     rw [eq]
     simpa only [Finset.card_univ,Fintype.card_fin] using finite Finset.univ
-  have packet := JetBudget.bilinear openO seen (readTensorBilinear (n:=n) (p:=p) (q:=q))
-    readTensorBilinear_norm h.oldReading main
+  have packet := complete_tensor_price openO seen h.oldReading main
   have total := JetBudget.add openO seen sumRows packet
   have fit : (q:ℝ)*cap+(2:ℝ)^J*(hist.reader:ℝ)*accelCost =
       (q:ℝ)*((2:ℝ)^J)^3*(Φ:ℝ)^2*(1+(pulseCost:ℝ))+(2:ℝ)^J*(hist.reader:ℝ)*accelCost := by dsimp [cap]; ring
@@ -532,7 +568,7 @@ theorem realizedCompleteFrame_fitted_jets (w : Win) (names : Fin q ≃ Fin m ⊕
     rw [smul_smul,mul_inv_cancel₀ w.scale.property.ne',one_smul]
     abel
   have carry := realize_carries data cols F r height rp up valid doors m
-  have step := realize_pulse data cols F r height rp up
+  have step := realize_pulse (n:=n) data cols F r height rp up
   have finalChart : (pulseStep (n:=n) data cols (states m) rp up).InChart post e U := step ▸ after
   ext v t : 2
   have idn := realizedRecipeFrame_heldModel names base χ w.C F seed weak r height rp up e w.point chart valid doors
@@ -547,6 +583,10 @@ section Source
 variable {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
 local notation "Target" => E (criticalDim n)
 local notation "W" => Window Reg Lab Donor Copy n d (criticalDim n)
+
+attribute [local instance 2300] frameMapNorm frameMapSeminorm frameMapSpace frameMapOpNorm
+set_option synthInstance.maxHeartbeats 400000
+set_option maxHeartbeats 4800000
 
 /-- Both halves of the registered full-row price. The high part retains
 the actual word's width and determinant reserve. At first order the raw
@@ -612,7 +652,7 @@ theorem exists_completeComparison_kernel_geometry (j : S ≃ₗ[ℝ] SymmetricSq
     (fee.symm ▸ err) modelTable ops.absorbs
   rw [fee] at rows
   have cols := terminal_carrier_column_budget w f J h.valid.μ_pos openW seen ops.reader
-  have unweight {Y₀ : Type*} [NormedAddCommGroup Y₀] [NormedSpace ℝ Y₀]
+  have unweight {Y₀ : Type} [NormedAddCommGroup Y₀] [NormedSpace ℝ Y₀]
       {F : X → Y₀} {P : ℝ} (pay : JetBudget J nativeScale w.domain w.observations F P)
       (t : ℕ) (ht : t≤J) (x : X) (hx : x∈Z) : ‖iteratedFDeriv ℝ t F x‖≤P := by
     simpa only [nativeScale,one_pow,one_mul] using pay.2.2 t ht x (obs hx)
@@ -666,8 +706,8 @@ theorem exists_completeComparison_kernel_geometry (j : S ≃ₗ[ℝ] SymmetricSq
       rw [terminalShapeModel_read_complete]
       exact signed x hx
     have delta := terminal_shape_synthesis_eq w f h.valid.μ_pos x (ops.absorbs x (domain (sample hx))) t
-    have normL : ‖normalHessianPair (X:=X) t‖ ≤ ‖t‖ :=
-      ((normalHessianPair (X:=X) (H:=Q)).le_opNorm t).trans
+    have normL : ‖normalHessianPair («X»:=X) t‖ ≤ ‖t‖ :=
+      ((normalHessianPair («X»:=X) (H:=Q)).le_opNorm t).trans
         (mul_le_of_le_one_left (norm_nonneg _) norm_normalHessianPair_le_one)
     have atx := unweight err 0 (Nat.zero_le _) x hx
     have cost : ‖shapeResidual w f x‖≤residual := by simpa only [norm_iteratedFDeriv_zero] using atx
