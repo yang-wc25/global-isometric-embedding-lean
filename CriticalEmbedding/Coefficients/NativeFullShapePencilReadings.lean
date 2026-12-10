@@ -122,7 +122,7 @@ section Readings
 variable {«S» : Type*} [NormedAddCommGroup «S»] [InnerProductSpace ℝ «S»] [FiniteDimensional ℝ «S»]
 variable (j : «S» ≃ₗ[ℝ] SymmetricSquare Model) {c x : M} (hx : x∈(extChartAt IM c).source)
 
-local notation "tangent" => (chart_tangent_equiv hx).choose
+local notation "tangent" => (Exists.choose (chart_tangent_equiv hx))
 local notation "tensor" => pencilChartEquiv j hx
 
 /-- Both covectors are pulled through the actual derivative of the material
