@@ -84,8 +84,8 @@ open Endpoint Convergence Convergence.Smoothing CriticalEmbedding.Reference
 local notation "bCount" => «D».beforePulse
 local notation "hsize" => inventory_target_size «D»
 
-variable {«ι» : Type*} [Fintype «ι»] {atlas : BufferedScalarAtlas «ι» n M} (U : PrefixChartCollars atlas bCount)
-  (data : Recipe M bCount 4) (J : ℕ) (h₇ : 7≤n) (q : Raw) (up low P C₀ : ℝ)
+variable {«ι» : Type*} [Fintype «ι»] {atlas : BufferedScalarAtlas «ι» n M} (U : PrefixChartCollars atlas «D».beforePulse)
+  (data : Recipe M «D».beforePulse 4) (J : ℕ) (h₇ : 7≤n) (q : Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n) (up low P C₀ : ℝ)
 
 include h₇ in
 /-- The same reference columns are read through the responding graph

@@ -148,10 +148,13 @@ variable {«D» raw z m ρ sf θ d ds ε δ C code} {ord : lo≤hi} {radius : Ol
   {P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ}
   {q : (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)}
   {a : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))} {ha : (q,a)∈P.rawSource}
-  {imm : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)} {onto : Surjective (Cmp P q a ha imm)}
-  {τ : (Cmp P q a ha imm).ker} {plane : Submodule ℝ (CriticalEmbedding.E n →L[ℝ] ℝ)} {pivot : Fin (finrank ℝ (CriticalEmbedding.E n →L[ℝ] ℝ))} {sign : ℝ}
-  {F : RegularSignedGroupFamily (Forms P (S P q a)) (Cmp P q a ha imm) onto τ sign plane (Register P (S P q a))
-    (originalMaterialPivot pivot) (P.cubicBeta (S P q a)) (P.cubicMask (S P q a)) n}
+  {imm : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)} {onto : Surjective (MaterialKernelPatch.cubicCompression b P q (a,Prod.snd (MaterialKernelPatch.rawRead P (q,a)))
+      (MaterialKernelPatch.within_support P (materialRawDecode q,a) ha) imm)}
+  {τ : (MaterialKernelPatch.cubicCompression b P q (a,Prod.snd (MaterialKernelPatch.rawRead P (q,a)))
+      (MaterialKernelPatch.within_support P (materialRawDecode q,a) ha) imm).ker} {plane : Submodule ℝ (CriticalEmbedding.E n →L[ℝ] ℝ)} {pivot : Fin (finrank ℝ (CriticalEmbedding.E n →L[ℝ] ℝ))} {sign : ℝ}
+  {F : RegularSignedGroupFamily (materialCubicHeld (MaterialKernelPatch.cubicOperator b P (a,Prod.snd (MaterialKernelPatch.rawRead P (q,a))))) (MaterialKernelPatch.cubicCompression b P q (a,Prod.snd (MaterialKernelPatch.rawRead P (q,a)))
+      (MaterialKernelPatch.within_support P (materialRawDecode q,a) ha) imm) onto τ sign plane (Submodule.span ℝ (Set.range (MaterialKernelPatch.cubicBeta P (a,Prod.snd (MaterialKernelPatch.rawRead P (q,a))))))
+    (originalMaterialPivot pivot) (P.cubicBeta (a,Prod.snd (MaterialKernelPatch.rawRead P (q,a)))) (P.cubicMask (a,Prod.snd (MaterialKernelPatch.rawRead P (q,a)))) n}
 local notation "Z" => ((Parameter×ChartSpace) × CubicKernelCoordinates (LinearMap.ker (Cmp P q a ha imm)))
 local notation "Groups" => Fin (n/(17*96))
 local notation "Mark" w:arg => sprayMark ord (μ (w).1.2)
@@ -371,7 +374,7 @@ theorem elect_original_buffered_gaussian_rooms
           NativePhysicalSprayAt «D» raw z m ρ sf θ d ds e δ C code (f := f) width.le radius B ∧
           ∀ (extra : Parameter → Prop), (∀ᵐ p : Parameter,extra p) →
             ∀ R : Set Parameter, IsOpen R → 0∈R →
-            ∃ q∈R, ∃ σ>0, ∃ p∈R, p∈Metric.ball q σ ∧ extra p ∧
+            ∃ q∈R, ∃ σ > (0 : ℝ), ∃ p∈R, p∈Metric.ball q σ ∧ extra p ∧
               OriginalFourRotation b «D» raw z m ρ sf θ d ds δ C code e width.le radius B imm p ∧
               OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds e δ C code width.le radius B imm p ∧
               OriginalSignedComplexCharts b «D» raw z m ρ sf θ d ds δ C code e width.le radius B imm p ∧

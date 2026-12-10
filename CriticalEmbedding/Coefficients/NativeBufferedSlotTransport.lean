@@ -26,7 +26,7 @@ local notation "N" => criticalDim n
 local notation "Eₙ" => CriticalEmbedding.E N
 
 variable {atlas : BufferedScalarAtlas «ι» n M} (U : PrefixChartCollars atlas m)
-  (data : Recipe M m 4) (J : ℕ) (room : d+(m+1)=N) (f : M → Y)
+  (data : Recipe M m 4) (J : ℕ) (room : d+(m+1)=criticalDim n) (f : M → CriticalEmbedding.E d)
 
 private theorem prefix_domain_first (i : «ι») (a : ℕ) (ha : a≤m) :
     U.domain i a⊆U.domain i 0 := by
