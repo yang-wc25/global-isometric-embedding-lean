@@ -130,7 +130,7 @@ structure MaterialGridForcing (V Z : Weight) (i : Fin 3) where
 
 local notation "stageᵖ" => (fun (i : Fin 3) (V Z : Weight) ↦ MixedStageInput (Cut := Cutsᵖ) (q := q)
     j β basis Lᵖ (Rᵖ i) (ratesᵖ i) (gradeᵖ i) dᵖ U V Z i cover)
-local notation "sourceᵖ" => MaterialGridForcing j β basis site phase wave r m rawRates rawCost o b box U cover
+local notation "sourceᵖ" => MaterialGridForcing (q := q) j β basis site phase wave r m rawRates rawCost o b box U cover
 
 /-- Retain the exact phase, determinant and band of every resulting
 word, and move the chosen individual mean prices to its actual output
@@ -216,7 +216,7 @@ theorem exists_priced_material_grid_history
        receiptᵖ s → receiptᵖ t → Nonempty (sourceᵖ (s.output j β basis) (t.output j β basis) 2)) :
     ∃ s : stageᵖ 0 U U, receiptᵖ s ∧ ∃ t : stageᵖ 1 (s.output j β basis) U, receiptᵖ t ∧
       ∃ v : stageᵖ 2 (s.output j β basis) (t.output j β basis), receiptᵖ v := by
-  have build := exists_material_grid_return j β basis site phase wave r m rawRates rawCost o b box enough U cover
+  have build := exists_material_grid_return (q := q) j β basis site phase wave r m rawRates rawCost o b box enough U cover
   obtain ⟨s,hs⟩ := build U U 0 firstData (fun no ↦ by omega) (fun no ↦ by omega)
     small fits width amplitudeCap loss carry (primary 0) (fun no ↦ by omega) (fun no ↦ by omega)
   let B := s.output j β basis
@@ -263,7 +263,8 @@ theorem quarticPackets_of_priced_grid_history
   refine ⟨quarticPacketPrices_of_weightPrices ![U.weight,B.weight,C.weight,«D».weight] (Lᵖ).demand (Lᵖ).reference
     ((Lᵖ).chart a) z block m (Real.sqrt (Lᵖ).amplitude) (Lᵖ).σ (Lᵖ).amplitude (Lᵖ).δ K E positive budget.1 budget.2 ?_⟩
   intro i
-  fin_cases i
+  apply Classical.choice
+  fin_cases i <;> refine ⟨?_⟩
   · exact (primary a z hz).some
   · exact ((s.weightPrices j β basis (fun no ↦ by omega) (fun no ↦ by omega) a z hz).some.lower_order
       (quarticFeedbackBase_ge m dᵖ 0)).enlarge (Lᵖ).positive.le nonneg (fees 0).1 (fees 0).2
@@ -293,8 +294,8 @@ theorem earlyMixedPrice_monotone (A : BufferedScalarAtlas «ι» n M) (windows :
   have step : (1+2*(a:ℝ))^degree ≤ (1+2*(b:ℝ))^degree :=
     pow_le_pow_left₀ (by positivity) (by gcongr) degree
   have charge := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left step c.cut.2) c.seed.2
-  exact ⟨add_le_add_left (mul_le_mul_of_nonneg_left charge hm) _,
-    add_le_add_left (mul_le_mul_of_nonneg_left charge he) _⟩
+  exact ⟨add_le_add (le_refl (c.meanMovement:ℝ)) (mul_le_mul_of_nonneg_left charge hm),
+    add_le_add (le_refl (c.meanError:ℝ)) (mul_le_mul_of_nonneg_left charge he)⟩
 
 /-- Evaluate the finite uniform budget on the actual chosen profile.
 The bound on occupancy can be fixed before the Gaussian nodes. Both
@@ -375,7 +376,7 @@ variable (prim : SampledPrimaryCosts (fixedLabelCells N) rule.indexMass id
 local notation "componentsₘ" => prim.components cellsₘ rule.indexMass id marks wₘ
 local notation "Uₘ" => (componentsₘ).selected
 local notation "coverₘ" => fixedGaussianMaterial_primaryCover base «D» rule other oldWave prim
-local notation "sourceₘ" => MaterialGridForcing j β basis base φₘ λₘ r m rawRates rawₘ o b box Uₘ coverₘ
+local notation "sourceₘ" => MaterialGridForcing (q := q) j β basis base φₘ λₘ r m rawRates rawₘ o b box Uₘ coverₘ
 local notation "stageₘ" => (fun (i : Fin 3) (V Z : MixedPhysicalWeight Key n M) ↦ MixedStageInput
   (Cut := Cutsᵖ) (q := q) j β basis Lₘ (Rₘ i) (cₘ i) (gradeᵖ i) dᵖ Uₘ V Z i coverₘ)
 local notation "receiptₘ" => MaterialGridReturn j β basis base φₘ λₘ r m rawRates rawₘ box Uₘ coverₘ
