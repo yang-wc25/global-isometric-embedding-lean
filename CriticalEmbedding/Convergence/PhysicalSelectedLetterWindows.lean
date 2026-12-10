@@ -340,16 +340,16 @@ theorem selectedGaussian_grid_phase_tables (U₂ U₃ : Fields) (stage : Fin 3)
 
 section Geometry
 open Coefficients Coefficients.Continuation Incidence CriticalEmbedding.Phase1
-variable [DecidableEq «ι»] {S F T : Type*} {q : ℕ} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
-  [FiniteDimensional ℝ S] [NormedAddCommGroup F] [NormedSpace ℝ F] [AddCommGroup T] [Module ℝ T]
-  {H : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ)} {P₀ : PencilStressCoordinates n →ₗ[ℝ] T}
-
 /-- At an actual selected Gaussian slot, build the geometry for the original
 word directly from the coarse-frequency event at its true center. Its matrix
 contains the selected-node directions in the fixed register; its rows use
 the actual shape reading. No phase, fastest-band, norm or support table is
 supplied by the caller. -/
-theorem selectedGaussian_grid_center_source (U₂ U₃ : Fields) (stage : Fin 3)
+theorem selectedGaussian_grid_center_source
+    [DecidableEq «ι»] {S F T : Type*} {q : ℕ} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
+    [FiniteDimensional ℝ S] [NormedAddCommGroup F] [NormedSpace ℝ F] [AddCommGroup T] [Module ℝ T]
+    {H : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ)} {P₀ : PencilStressCoordinates n →ₗ[ℝ] T}
+    (U₂ U₃ : Fields) (stage : Fin 3)
     (o : «ι» → X) (b : Pos) (i : «ι») (m₀ : Fin n → ℤ)
     (atlas : 2*materialGridRadius n b ≤ base.atlas.radius) (diam : 2*materialGridRadius n b ≤ P.radius)
     {r : ℕ} (params : PhysicalFeedbackParameters n r) (grade : ℕ) (grade₁ : 1 ≤ grade) (price : ℝ≥0)
@@ -385,8 +385,12 @@ theorem selectedGaussian_grid_center_source (U₂ U₃ : Fields) (stage : Fin 3)
       Nonempty (MaterialGridCarrierSource (q := q) site j basis u R C grade i l center (materialGridRadius n b) x Δ) := by
   intro T₀ first second high angles mask search center Z Δ bandFit O op inner inChart frame strength g B d e rows slope
     l selected x ell sample geo
-  obtain ⟨kind,fast,_,smooth,prices⟩ := selectedGaussian_grid_phase_tables base «D» rule P other wOther cost
+  have tables := selectedGaussian_grid_phase_tables base «D» rule P other wOther cost
     U₂ U₃ stage o b i m₀ atlas diam params grade price freq radii l selected
+  have kind := tables.1
+  have fast := tables.2.1
+  have smooth := tables.2.2.2.1
+  have prices := tables.2.2.2.2
   have step : stage.val+2 ≤ 4 := Nat.add_le_add_right (Nat.le_of_lt_succ stage.isLt) 2
   have mass : (∑ k ∈ l.support, |(l k:ℝ)|) ≤ 4 :=
     (selectedReturnWordSet_spec selected).2.2.1.trans (by exact_mod_cast step)
