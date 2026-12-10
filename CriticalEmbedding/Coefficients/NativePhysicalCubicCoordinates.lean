@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativePaidCubicMinors
+import CriticalEmbedding.Coefficients.NativeFastPencilVariation
 import CriticalEmbedding.Coefficients.NativeSprayPhysicalRows
 
 /-! Material position and derivative matrices in a single true tangent
@@ -6,6 +6,9 @@ basis. Their product recovers the actual four contractions of each
 elected group. -/
 
 noncomputable section
+set_option maxHeartbeats 1200000
+set_option synthInstance.maxHeartbeats 100000
+set_option backward.isDefEq.respectTransparency false
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
@@ -67,7 +70,7 @@ local notation "recv" => fundedReceiver «D».name
 local notation "detector" => restoredMasterCode z «D».name recv (rowCode code)
 local notation "Brow" => sprayMasterRow z
 local notation "target₀" => upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))
-local notation "Hold" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
+local notation "Hold" => originalIntegerHeld (I:=IM) «D» raw z m ρ θ d ds δ C code ε
 
 /-- A master mode has a linear covector of material speeds, using the
 integer label of this mode on the original master map. -/
@@ -121,13 +124,13 @@ theorem physicalFastCovector_hasDerivAt (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) �
     (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] W) (e : Fin h → ℝ) :
     let speed := mvfderiv IM (masterSlowMap axis raw) x v
-    let F := fun a => completePacketOperator names basis (Hold (x,a,p)).toLinearMap
+    let F := fun a => packetStratumRows names basis (Hold (x,a,p)).toLinearMap
       (originalFourierResidual «D» raw z sf ds x (fun j => (columns j).toLinearMap) a)
     HasDerivAt (fun t => ∑ i,e i*F (torusLine a speed t) Q i)
       (physicalFastCovector «D» raw z sf d ds δ C code x Q a columns names basis e v) 0 := by
-  simpa only [physicalFastCovector,LinearMap.add_apply,LinearMap.comp_apply,LinearMap.sum_apply,
-    LinearMap.smul_apply,ContinuousLinearMap.coe_coe,smul_eq_mul,physicalHeldCovectors_apply «D» raw z d δ C code hf] using
-    (original_fast_normal_read «D» raw z m ρ sf θ d ds ε δ C code hf ord x p v a Q columns names basis e)
+  simp only [physicalFastCovector,LinearMap.add_apply,LinearMap.comp_apply,LinearMap.sum_apply,
+    LinearMap.smul_apply,ContinuousLinearMap.coe_coe,smul_eq_mul,physicalHeldCovectors_apply «D» raw z d δ C code hf]
+  exact (original_fast_normal_read «D» raw z m ρ sf θ d ds ε δ C code hf ord x p v a Q columns names basis e)
 
 section Coordinates
 
@@ -139,6 +142,7 @@ def covectorColumns (b : Basis I ℝ A) (f : κ → Module.Dual ℝ A) : Matrix 
 
 theorem position_covector_matrix (b : Basis I ℝ A) (v : κ → A) (f : κ → Module.Dual ℝ A) (i j : κ) :
     ((positionColumns b v).transpose * covectorColumns b f) i j = f j (v i) := by
+  rw [Matrix.mul_apply]
   change ∑ k,b.repr (v i) k*f j (b k)=_
   calc
     _ = f j (∑ k,b.repr (v i) k • b k) := by simp only [map_sum,map_smul,smul_eq_mul]
