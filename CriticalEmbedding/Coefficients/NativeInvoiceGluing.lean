@@ -103,8 +103,7 @@ def retainedTerminalTarget (s : RetainedSite n («D».beforePulse+1)) : Fin («D
 private def earlierSlot {m : ℕ} (i : Fin (m+1)) (h : i≠Fin.last m) : Fin m :=
   ⟨i.val,by
     have ne : i.val≠m := fun eq => h (Fin.ext eq)
-    have bounded := i.isLt
-    omega⟩
+    exact Nat.lt_of_le_of_ne (Nat.le_of_lt_succ i.isLt) ne⟩
 
 def fundedEarlierSlot (j : FullPositions n pos (Fin «D».ordinaryCount))
     (apart : j ≠ ordinaryName («D».reserve ⟨0,by positivity⟩)) : Fin «D».beforePulse :=
@@ -294,7 +293,7 @@ abbrev nativeInvoicePlan {Nmin : Fin 2 → ℕ} (z : NativeInteger n pos Nmin) (
     (data : SlowDebit.FourPartData O (OldLabel n) Ax (PublicMode n) Site (Eu n)) :=
   let G := characterPhysicalFields (Iso:=Fin «D».ordinaryCount) (z.integerRead (fundedTorusAxis n)) (fun j => raw (.inl j))
   let old := registeredResidualPairs «D» z G inv data.residual
-  let pairs := registeredMasterPairs «D» m G inv (fun bank j => ψ (bank,.inr j)) old
+  let pairs := registeredMasterPairs (four:=data) «D» m G inv (fun bank j => ψ (bank,.inr j)) old
   attachFundedReceivers «D» pairs (fundedReceiverPlan (N:=N) (four:=data) «D» G inv ε ψ)
 end ConcretePlans
 
@@ -380,6 +379,17 @@ def terminalCarriedChart (T : TerminalFourierData Reg Res Mode M W)
   fundedCarriedMainPacket (terminalFourierChartData T pull) (terminalDebitChartData «D» pull)
     (fun z => L (pull z)) receive
 
+private theorem invoice_rows_same (T : TerminalFourierData Reg Res Mode M W)
+    («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M)
+    (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N) (receive : Ax → Fin (m+1))
+    (pull pin : Eu n → M) (o : MainPacket.Event (physicalTerminalLabels «D») N) :
+    (terminalCarriedChart T «D» L receive pull).eventRow o =
+      (terminalCarriedChart T «D» L receive pin).eventRow o := by
+  have same (i : physicalTerminalLabels «D») :
+      (terminalCarriedChart T «D» L receive pull).row i =
+        (terminalCarriedChart T «D» L receive pin).row i := by cases i <;> rfl
+  cases o <;> simp only [MainPacket.eventRow,MainPacket.atomRow,same]
+
 /-- The actual global scalar amplitude of an event. It uses only
 point evaluations of the split, the four debit components and the
 receiver's strength. The constant map is used only for evaluating
@@ -418,7 +428,8 @@ theorem terminalEventAmount_chart (T : TerminalFourierData Reg Res Mode M W)
   change p.amplitude size o z=q.amplitude other o 0
   cases o with
   | inl e =>
-    have rows : p.eventRow (.inl e)=q.eventRow (.inl e) := rfl
+    have rows : p.eventRow (.inl e)=q.eventRow (.inl e) :=
+      invoice_rows_same T «D» L receive pull pin (.inl e)
     simp only [MainPacket.amplitude,rows,MainPacket.quadCoeff,MainPacket.atomCos,MainPacket.atomSin,
       mask,transport,coef]
   | inr e =>
@@ -437,7 +448,15 @@ theorem terminalEventAngle_chart (T : TerminalFourierData Reg Res Mode M W)
     (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N) (receive : Ax → Fin (m+1))
     (pull : Eu n → M) (o : MainPacket.Event (physicalTerminalLabels «D») N) :
     (terminalCarriedChart T «D» L receive pull).eventPhase o=
-      terminalEventAngle (n:=n) T «D» L receive o ∘ pull := by rfl
+      terminalEventAngle (n:=n) T «D» L receive o ∘ pull := by
+  funext z
+  let pin := fun _ : Eu n => pull z
+  let p := terminalCarriedChart T «D» L receive pull
+  let q := terminalCarriedChart T «D» L receive pin
+  change p.slow z (p.eventRow o) = q.slow 0 (q.eventRow o)
+  have rows : p.eventRow o = q.eventRow o := invoice_rows_same T «D» L receive pull pin o
+  rw [rows]
+  rfl
 
 end PhysicalPacket
 
