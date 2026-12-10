@@ -10,28 +10,29 @@ namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open Set Function Manifold Topology Bundle GlobalEmbedding.Paper CriticalEmbedding.Reference
   Installation Installation.FiniteInstallationFamily Convergence Convergence.Smoothing
 open scoped Classical ContDiff
+set_option synthInstance.maxHeartbeats 120000
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
-  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M] {ι : Type*} [Fintype ι]
+  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M] {«ι» : Type*} [Fintype «ι»]
 local notation "X" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,X)
 local notation "Amb" => ReferenceAmbient n
 local notation "Q" => ((n-2)*(n-1)/2)
 
-variable {g g₀ : Draft.Metric n M} {h₇ : 7≤n} {height : M → CriticalEmbedding.E Q}
-  {s cb db : ℝ} {dist : M → M → ℝ} {f P u : M → Amb} {A charge η μ h : ℝ}
+variable {g g₀ : Draft.Metric n M} {h₇ : 7≤n} {height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)}
+  {s cb db : ℝ} {dist : M → M → ℝ} {f P u : M → ReferenceAmbient n} {A charge η μ h : ℝ}
   {H : Phase1.CovariantTwoTensorField n M}
 local notation "physical" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
 local notation "Placed" => OriginalGraphAt g₀ g h₇ height s dist cb db f P H A charge η u
-local notation "blocks" atlas => (fun i => tsupport (BufferedScalarAtlas.cutoff atlas i))
+local notation "blocks" atlas:arg => (fun i => tsupport (BufferedScalarAtlas.cutoff atlas i))
 
 /-- Ask the H2 response for the smaller of the absolute reserve and
 the allowance for the bilinear reading in the buffered charts. -/
-theorem capped_horizontal_response (atlas : BufferedScalarAtlas ι n M)
+theorem capped_horizontal_response (atlas : BufferedScalarAtlas «ι» n M)
     (debit : ℝ → Phase1.CovariantTwoTensorField n M)
     (smooth : Phase1.IsSmoothSymmetricTensor (debit A))
-    (buy : ∀ η> (0:ℝ),RespondingGraph g₀ g h₇ height s dist cb db f P debit A η charge)
+    (buy : ∀ η> (0:ℝ),metricJetResponse g₀ g h₇ height s dist cb db f P debit A η charge)
     (hμ : 0<μ) (hh : 0<h) (cap : ℝ) (hc : 0<cap) :
     ∃ η∈Ioc 0 cap,∃ u : M → Amb,OriginalGraphAt g₀ g h₇ height s dist cb db f P (debit A) A charge η u ∧
       ∀ (J : ℕ) (bound : ℝ),0<bound → ∃ r : Installation.FiniteInstallationFamily.Scale,
@@ -46,8 +47,9 @@ theorem capped_horizontal_response (atlas : BufferedScalarAtlas ι n M)
       (mul_le_mul_of_nonneg_right (min_le_right _ _) (sq_nonneg B)) (sq_nonneg μ)
     _ = tol := by rw [div_mul_cancel₀ _ (pow_ne_zero _ hB.ne'),mul_div_cancel_right₀ _ (pow_ne_zero _ hμ.ne')]
   obtain ⟨u,place⟩ := RespondingGraph.placement (buy η pos)
-  have jets := place.metric_jets atlas.chart atlas.smoothChart (blocks atlas) atlas.compactCutoff
-    atlas.supportCutoff μ tol smooth pos.le hμ (half_pos hh) B ceil payment
+  have jets := OriginalGraphAt.metric_jets (chart := atlas.chart) (maximal := atlas.smoothChart)
+    (K := blocks atlas) (compact := atlas.compactCutoff) (within := atlas.supportCutoff)
+    (μ := μ) (tol := tol) place smooth pos.le hμ (half_pos hh) B ceil payment
   refine ⟨η,⟨pos,min_le_left _ _⟩,u,place,?_⟩
   intro J bound hbound
   obtain ⟨r,hcap,unit,raw,_⟩ := place.buffered_tables atlas jets J bound hbound
