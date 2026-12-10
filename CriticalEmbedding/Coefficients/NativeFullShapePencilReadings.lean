@@ -1,12 +1,18 @@
 import CriticalEmbedding.Coefficients.NativeFourPartStressModel
 import CriticalEmbedding.Coefficients.NativeOriginalCubicColumns
 import CriticalEmbedding.SignedPencils.P04.RegisteredStressCoordinates
+import CriticalEmbedding.SignedPencils.P04.PhysicalShapePhaseWindow
+import CriticalEmbedding.SignedPencils.P04.ReferenceLeadingCubic
+import CriticalEmbedding.Coefficients.OriginalHeldPencil
 
 /-! The tensor chart of the full terminal operator carries both P04 jet tables.
 Its position uses the contraction in the original tangent fiber. Its covector
 uses the unique coefficient of the complete output in the same chart. -/
 
 noncomputable section
+set_option maxHeartbeats 950000
+set_option synthInstance.maxHeartbeats 90000
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open NativeStress Bundle Manifold Set Function Module GlobalEmbedding.Paper
@@ -57,8 +63,8 @@ private theorem supported_square_push {U V : Type*} [AddCommGroup U] [Module ℝ
   exact DFunLike.congr_fun eqn t
 
 section Readings
-variable {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-variable (j : S ≃ₗ[ℝ] SymmetricSquare Model) {c x : M} (hx : x∈(extChartAt IM c).source)
+variable {«S» : Type*} [NormedAddCommGroup «S»] [InnerProductSpace ℝ «S»] [FiniteDimensional ℝ «S»]
+variable (j : «S» ≃ₗ[ℝ] SymmetricSquare Model) {c x : M} (hx : x∈(extChartAt IM c).source)
 
 local notation "tangent" => (chart_tangent_equiv hx).choose
 local notation "tensor" => originalChartTensorEquiv j hx
@@ -67,7 +73,7 @@ local notation "tensor" => originalChartTensorEquiv j hx
 chart. This identity is on every tensor of the original stress fiber. -/
 theorem originalChartTensorEquiv_mixed (Q : Old x) (u v : StrongDual ℝ Model) :
     mixedStressCovector j u v (tensor Q) =
-      originalPolarRow x (u.comp tangent.toContinuousLinearMap) (v.comp tangent.toContinuousLinearMap) Q := by
+      originalPolarRow x (u.comp (tangent).toContinuousLinearMap) (v.comp (tangent).toContinuousLinearMap) Q := by
   let e := tangent
   let A := materialStressForm j (tensor Q)
   let B := HeldPencil.bilinear (Stress.referenceNormalSprayStressQuadratic IM M x) Q
@@ -93,39 +99,39 @@ theorem originalChartTensorEquiv_mixed (Q : Old x) (u v : StrongDual ℝ Model) 
 /-- For an arbitrary terminal chart, push the original cotangent mark into
 that chart before reading the contraction. -/
 theorem originalChartTensorEquiv_covectors (Q : Old x) (a b : StrongDual ℝ (TangentSpace IM x)) :
-    mixedStressCovector j (a.comp tangent.symm.toContinuousLinearMap)
-      (b.comp tangent.symm.toContinuousLinearMap) (tensor Q) = originalPolarRow x a b Q := by
+    mixedStressCovector j (a.comp (tangent).symm.toContinuousLinearMap)
+      (b.comp (tangent).symm.toContinuousLinearMap) (tensor Q) = originalPolarRow x a b Q := by
   have cancel (u : StrongDual ℝ (TangentSpace IM x)) :
-      (u.comp tangent.symm.toContinuousLinearMap).comp tangent.toContinuousLinearMap=u := by
+      (u.comp (tangent).symm.toContinuousLinearMap).comp (tangent).toContinuousLinearMap=u := by
     ext t
-    change u (tangent.symm (tangent t))=u t
-    rw [tangent.symm_apply_apply]
+    change u ((tangent).symm (tangent t))=u t
+    rw [(tangent).symm_apply_apply]
   simpa only [cancel] using originalChartTensorEquiv_mixed j hx Q
-    (a.comp tangent.symm.toContinuousLinearMap) (b.comp tangent.symm.toContinuousLinearMap)
+    (a.comp (tangent).symm.toContinuousLinearMap) (b.comp (tangent).symm.toContinuousLinearMap)
 
 /-- P04's primal position contraction, tested in the nominated chart basis,
 is the actual chart image of the original tangent vector. -/
 theorem originalChartTensorEquiv_position (b : Basis (Fin n) ℝ Model)
     (Q : Old x) (v : StrongDual ℝ Model) (i : Fin n) :
     b.coord i (contractionKernelCovectorOperator j.toLinearMap v (tensor Q)) =
-      b.coord i (tangent (originalStressTangent x Q (v.comp tangent.toContinuousLinearMap))) := by
+      b.coord i (tangent (originalStressTangent x Q (v.comp (tangent).toContinuousLinearMap))) := by
   let u := (b.coord i).toContinuousLinearMap
   exact (originalChartTensorEquiv_mixed j hx Q u v).trans
-    (originalStressTangent_read x Q (v.comp tangent.toContinuousLinearMap)
-      (u.comp tangent.toContinuousLinearMap)).symm
+    (originalStressTangent_read x Q (v.comp (tangent).toContinuousLinearMap)
+      (u.comp (tangent).toContinuousLinearMap)).symm
 
 variable {h : ℕ}
 
 /-- The complete named output of the original tensor operator in the terminal
 chart. This is the operator appearing in `elected_packet_full_model_jet`. -/
-def chartNamedShape (F : Old x →ₗ[ℝ] (Fin h → ℝ)) : S →L[ℝ] CriticalEmbedding.E h :=
+def chartNamedShape (F : Old x →ₗ[ℝ] (Fin h → ℝ)) : «S» →L[ℝ] CriticalEmbedding.E h :=
   (EuclideanSpace.equiv (Fin h) ℝ).symm.toContinuousLinearMap.comp
-    ((F.comp tensor.symm.toLinearMap).toContinuousLinearMap)
+    ((F.comp (tensor).symm.toLinearMap).toContinuousLinearMap)
 
 theorem chartNamedShape_apply (F : Old x →ₗ[ℝ] (Fin h → ℝ)) (Q : Old x) (i : Fin h) :
     chartNamedShape j hx F (tensor Q) i=F Q i := by
-  change F (tensor.symm (tensor Q)) i=F Q i
-  rw [tensor.symm_apply_apply]
+  change F ((tensor).symm (tensor Q)) i=F Q i
+  rw [(tensor).symm_apply_apply]
 
 theorem chartNamedShape_onto (F : Old x →ₗ[ℝ] (Fin h → ℝ)) (onto : Surjective F) :
     Surjective (chartNamedShape j hx F) := by
@@ -143,16 +149,16 @@ def chartNamedKernelEquiv (F : Old x →ₗ[ℝ] (Fin h → ℝ)) :
     change chartNamedShape j hx F (tensor Q.val)=0
     ext i
     exact (chartNamedShape_apply j hx F Q.val i).trans (congrFun Q.property i)⟩
-  invFun Q := ⟨tensor.symm Q.val,by
-    change F (tensor.symm Q.val)=0
+  invFun Q := ⟨(tensor).symm Q.val,by
+    change F ((tensor).symm Q.val)=0
     funext i
-    have read := chartNamedShape_apply j hx F (tensor.symm Q.val) i
-    rw [tensor.apply_symm_apply] at read
+    have read := chartNamedShape_apply j hx F ((tensor).symm Q.val) i
+    rw [(tensor).apply_symm_apply] at read
     exact read.symm.trans (congrArg (fun y : CriticalEmbedding.E h => y i) Q.property)⟩
-  left_inv Q := Subtype.ext (tensor.symm_apply_apply Q.val)
-  right_inv Q := Subtype.ext (tensor.apply_symm_apply Q.val)
-  map_add' p q := Subtype.ext (tensor.map_add p.val q.val)
-  map_smul' t p := Subtype.ext (tensor.map_smul t p.val)
+  left_inv Q := Subtype.ext ((tensor).symm_apply_apply Q.val)
+  right_inv Q := Subtype.ext ((tensor).apply_symm_apply Q.val)
+  map_add' p q := Subtype.ext ((tensor).map_add p.val q.val)
+  map_smul' t p := Subtype.ext ((tensor).map_smul t p.val)
 
 /-- Coefficients in the actual ordered normal output are a covector of that
 Euclidean space, paired with each named component exactly once. -/
@@ -166,17 +172,17 @@ theorem chartOutputCovector_apply (a : Fin h → ℝ) (z : CriticalEmbedding.E h
 /-- The physical full-transpose solution equals the metric row computed
 by P04. The proof also supplies the right-kernel test on its literal shape. -/
 theorem chartNamedShape_coefficient (F : Old x →ₗ[ℝ] (Fin h → ℝ)) (onto : Surjective F)
-    (metric : S ≃L[ℝ] StrongDual ℝ S) (hm : ∀ Q : S,Q≠0 → 0<metric Q Q)
+    (metric : «S» ≃L[ℝ] StrongDual ℝ «S») (hm : ∀ Q : «S»,Q≠0 → 0<metric Q Q)
     (u v : StrongDual ℝ Model) (a : Fin h → ℝ)
     (read : ∀ Q : Old x,∑ i,a i*F Q i=
-      originalPolarRow x (u.comp tangent.toContinuousLinearMap) (v.comp tangent.toContinuousLinearMap) Q) :
+      originalPolarRow x (u.comp (tangent).toContinuousLinearMap) (v.comp (tangent).toContinuousLinearMap) Q) :
     let C := chartNamedShape j hx F
     v∈(mixedStressPencil j C u).ker ∧
       metricRowCoefficient metric C (mixedStressCovector j u v)=chartOutputCovector a := by
   intro C
   have full : (chartOutputCovector a).comp C=mixedStressCovector j u v := by
     ext T
-    obtain ⟨Q,rfl⟩ := tensor.surjective T
+    obtain ⟨Q,rfl⟩ := (tensor).surjective T
     change chartOutputCovector a (chartNamedShape j hx F (tensor Q))=_
     rw [chartOutputCovector_apply]
     simp only [chartNamedShape_apply]
@@ -194,13 +200,13 @@ theorem chartNamedShape_coefficient (F : Old x →ₗ[ℝ] (Fin h → ℝ)) (ont
 all 96 stresses or any other finite set are evaluated by the same
 complete transpose, and the first matrix is the physical position. -/
 theorem chartShape_full_table {I : Type*} (F : Old x →ₗ[ℝ] (Fin h → ℝ)) (onto : Surjective F)
-    (metric : S ≃L[ℝ] StrongDual ℝ S) (hm : ∀ Q : S,Q≠0 → 0<metric Q Q)
+    (metric : «S» ≃L[ℝ] StrongDual ℝ «S») (hm : ∀ Q : «S»,Q≠0 → 0<metric Q Q)
     (b : Basis (Fin n) ℝ Model) (u v : StrongDual ℝ Model) (a : Fin h → ℝ)
     (read : ∀ Q : Old x,∑ i,a i*F Q i=
-      originalPolarRow x (u.comp tangent.toContinuousLinearMap) (v.comp tangent.toContinuousLinearMap) Q)
-    (jet : Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E h) (Q : I → Old x) :
+      originalPolarRow x (u.comp (tangent).toContinuousLinearMap) (v.comp (tangent).toContinuousLinearMap) Q)
+    (jet : Model →L[ℝ] «S» →L[ℝ] CriticalEmbedding.E h) (Q : I → Old x) :
     let table := fullShapeJetTableFor j metric b (chartNamedShape j hx F,jet) u v (fun k => tensor (Q k))
-    (∀ i k,table.1 i k=b.coord i (tangent (originalStressTangent x (Q k) (v.comp tangent.toContinuousLinearMap)))) ∧
+    (∀ i k,table.1 i k=b.coord i (tangent (originalStressTangent x (Q k) (v.comp (tangent).toContinuousLinearMap)))) ∧
     ∀ i k,table.2 i k=∑ l,a l*(jet (b i) (tensor (Q k))) l := by
   intro table
   refine ⟨fun i k => originalChartTensorEquiv_position j hx b (Q k) v i,?_⟩

@@ -111,7 +111,9 @@ theorem inner_gain_master {lo hi : ℝ} (σ : RetainedSite n («D».beforePulse+
     paidSlotGain «D» σ strength i x * h = h := by
   intro mark L Φ h
   have paid := paidSlotGain_master «D» raw z seed m ρ θ d σ ε δ C code strength
-    (fun site y hy => physicalDonorWeight_on_mark σ target₀ strength site y (interior_subset (marked site hy)))
+    (fun site y hy => by
+      have paidAt : y ∈ {x : M | σ site x = 1} := interior_subset (marked site hy)
+      exact physicalDonorWeight_on_mark σ target₀ strength site y paidAt)
     s x pulse a i Q
   have swap := master_difference_selectors «D» raw z seed m ρ θ d ds ε δ C code σ s x pulse a i Q
   change paidSlotGain «D» σ strength i x * h = h
@@ -208,7 +210,7 @@ theorem exists_inner_complete_frame {q : ℕ} (names : Fin q ≃ Fin «D».befor
       ContMDiffOn IM 𝓘(ℝ,ReferenceAmbient n) ∞
         (fun x => (basis x (EuclideanSpace.basisFun Rest ℝ j)).val) patch := by
     let Aj := packetAdjoint (V := ReferenceAmbient n) (W := Target)
-    have h := (Aj.contDiff.comp_contMDiffOn hA).clm_apply (smoothS (names.symm (.inr (.inr j))))
+    have h := (Aj.contMDiff.comp_contMDiffOn hA).clm_apply (smoothS (names.symm (.inr (.inr j))))
     apply h.congr
     intro x hx'
     let J : old x →ₗᵢ[ℝ] Target := left.comp ((newN x).subtypeₗᵢ.comp

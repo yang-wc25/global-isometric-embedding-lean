@@ -476,7 +476,7 @@ theorem actualPacket_rank_on_window (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ 
     Surjective (originalSlowCompression seed «D» raw z m ρ sf θ d ds (materialPulseLower 4) (materialPulseUpper 4)
       ε δ C code a mark) →
     Surjective full ∧ Module.finrank ℝ full.ker=n ∧
-      ∃ lift : (Fin q → ℝ) →L[ℝ] Old x, ∃ price>0, (∀ h,full (lift h)=h) ∧ ∀ h, ‖lift h‖ ≤ price*‖h‖ := by
+      ∃ lift : (Fin q → ℝ) →L[ℝ] Old x, ∃ price : ℝ, 0<price ∧ (∀ h,full (lift h)=h) ∧ ∀ h, ‖lift h‖ ≤ price*‖h‖ := by
   intro inv point r x hx mark G P R T H L packet F full held compression
   have read := completeFrame_original_stress («D» := «D») (raw := raw) (z := z) (seed := seed) (m := m)
     (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code)
