@@ -64,11 +64,13 @@ private theorem unweighted {j : ℕ} (hj : j ≤ J) :
       one_mul]
     _ ≤ _ := mul_le_mul_of_nonneg_left (h x hx) (inv_nonneg.mpr p.le)
 
+include T in
 theorem jet_integrable {j : ℕ} (hj : j ≤ J) {x : X} (hx : x ∈ O) :
     Integrable (fun θ ↦ iteratedFDeriv ℝ j (f θ) x) μ := by
   apply ((T.integrable j hj).const_mul (((v:ℝ)^j)⁻¹)).mono' (T.measurable j hj x hx)
   filter_upwards [T.unweighted hj] with θ h using h x hx
 
+include T in
 private theorem integral_fderiv {j : ℕ} (hj : j < J) {x : X} (hx : x ∈ O) :
     HasFDerivAt (fun y ↦ ∫ θ, iteratedFDeriv ℝ j (f θ) y ∂μ)
       (∫ θ, fderiv ℝ (iteratedFDeriv ℝ j (f θ)) x ∂μ) x := by
@@ -76,7 +78,8 @@ private theorem integral_fderiv {j : ℕ} (hj : j < J) {x : X} (hx : x ∈ O) :
   have next : j+1 ≤ J := hj
   apply hasFDerivAt_integral_of_dominated_of_fderiv_le (μ := μ) (s := O)
     (bound := fun θ ↦ ((v:ℝ)^(j+1))⁻¹ * T.envelope (j+1) θ) (T.openDomain.mem_nhds hx)
-  · exact (T.openDomain.mem_nhds hx).mono fun y hy ↦ T.measurable j hj.le y hy
+  · filter_upwards [T.openDomain.mem_nhds hx] with y hy
+    exact T.measurable j hj.le y hy
   · exact T.jet_integrable hj.le hx
   · exact c.continuous.comp_aestronglyMeasurable (T.measurable (j+1) next x hx)
   · filter_upwards [T.unweighted next] with θ all
@@ -88,6 +91,7 @@ private theorem integral_fderiv {j : ℕ} (hj : j < J) {x : X} (hx : x ∈ O) :
     intro y hy
     exact ((smooth.contDiffAt (T.openDomain.mem_nhds hy)).differentiableAt_iteratedFDeriv (by simp)).hasFDerivAt
 
+include T in
 theorem integral_jet {j : ℕ} (hj : j ≤ J) {x : X} (hx : x ∈ O) :
     iteratedFDeriv ℝ j (fun y ↦ ∫ θ, f θ y ∂μ) x = ∫ θ, iteratedFDeriv ℝ j (f θ) x ∂μ := by
   induction j generalizing x with
@@ -97,8 +101,9 @@ theorem integral_jet {j : ℕ} (hj : j ≤ J) {x : X} (hx : x ∈ O) :
   | succ j ih =>
     let L := (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (j+1) ↦ X) Y).symm
     have same : iteratedFDeriv ℝ j (fun z ↦ ∫ θ, f θ z ∂μ) =ᶠ[𝓝 x]
-        (fun z ↦ ∫ θ, iteratedFDeriv ℝ j (f θ) z ∂μ) :=
-      (T.openDomain.mem_nhds hx).mono (fun z hz ↦ ih (by omega) hz)
+        (fun z ↦ ∫ θ, iteratedFDeriv ℝ j (f θ) z ∂μ) := by
+      filter_upwards [T.openDomain.mem_nhds hx] with z hz
+      exact ih (by omega) hz
     have deriv := (T.integral_fderiv (j := j) (by omega) hx).congr_of_eventuallyEq same
     change L (fderiv ℝ (iteratedFDeriv ℝ j (fun z ↦ ∫ θ, f θ z ∂μ)) x) = _
     rw [deriv.fderiv,← L.toContinuousLinearEquiv.integral_comp_comm] <;> rfl
@@ -147,7 +152,7 @@ Consequently its adjoint synthesized on all ordered tangent slot pairs
 is injective, even in rank zero. No quantitative inverse price is
 deduced from this pointwise statement. -/
 theorem NormalMeanChart.entry_injective («D» : NormalMeanChart S k F e σ) {z : X} (hz : z ∈ «D».domain) :
-    Injective (normalRowEntryMap σ Fc (fun j y ↦ «D».frame y (EuclideanSpace.single j 1)) z) := by
+    Function.Injective (normalRowEntryMap σ Fc (fun j y ↦ «D».frame y (EuclideanSpace.single j 1)) z) := by
   let col := fun (j : Fin k) (y : X) ↦ «D».frame y (EuclideanSpace.single j 1)
   intro a b slots
   have forms : normalRowSynthesis σ Fc col z a = normalRowSynthesis σ Fc col z b :=
@@ -215,9 +220,20 @@ def operatorIntegrand (t : MeanIntensityField A) (a : ℕ) (z : «D».domain) (y
 def NativeTermsIntegrable (μ : Measure X) (t : MeanIntensityField A) (a : ℕ) (z : «D».domain) : Prop :=
   ∀ i l (j : Fin (a+1)), Integrable ((table.source z i l).nativeTerm t j.val (a-j.val)) μ
 
+private theorem integrable_rows {I : Type*} [Fintype I] {μ : Measure X} (f : I → X → Cov)
+    (paid : ∀ i, Integrable (f i) μ) : Integrable (fun y ↦ ∑ i, f i y) μ := by
+  apply integrable_finsetSum
+  intro i _
+  exact paid i
+
 theorem operatorIntegrable {μ : Measure X} {t : MeanIntensityField A} {a : ℕ} {z : «D».domain}
-    (h : table.NativeTermsIntegrable μ t a z) : Integrable (table.operatorIntegrand t a z) μ :=
-  integrable_finsetSum _ fun i _ ↦ integrable_finsetSum _ fun l _ ↦ integrable_finsetSum _ fun j _ ↦ h i l j
+    (h : table.NativeTermsIntegrable μ t a z) : Integrable (table.operatorIntegrand t a z) μ := by
+  unfold operatorIntegrand
+  apply integrable_rows
+  intro i
+  apply integrable_rows
+  intro l
+  exact integrable_rows (fun j : Fin (a+1) ↦ (table.source z i l).nativeTerm t j.val (a-j.val)) (h i l)
 
 /-- Only the outer measure is common. The very same conditional law
 and tensor transport of each original patch remain in every native
@@ -228,9 +244,11 @@ theorem operator_eq_integral {μ : Measure X} (t : MeanIntensityField A) (a : �
     table.operator a t z = ∫ y, table.operatorIntegrand t a z y ∂μ := by
   have light (i) (l) : Integrable (fun y ↦ ∑ j : Fin (a+1),
       (table.source z i l).nativeTerm t j.val (a-j.val) y) μ :=
-    integrable_finsetSum _ fun j _ ↦ h i l j
+    integrable_rows (fun j : Fin (a+1) ↦ (table.source z i l).nativeTerm t j.val (a-j.val)) (h i l)
   have patch (i) : Integrable (fun y ↦ ∑ l, ∑ j : Fin (a+1),
-      (table.source z i l).nativeTerm t j.val (a-j.val) y) μ := integrable_finsetSum _ fun l _ ↦ light i l
+      (table.source z i l).nativeTerm t j.val (a-j.val) y) μ := by
+    apply integrable_rows
+    exact light i
   unfold operatorIntegrand operator
   rw [integral_finsetSum _ (fun i _ ↦ patch i)]
   apply Finset.sum_congr rfl
@@ -292,7 +310,9 @@ theorem difference_eq_nativeIntegral (μ : Measure X) (T : SymmetricTensorSectio
   have cancellations := «D».materialMeanDifference_coefficients A table T C x
   cases a with
   | zero =>
-    simp only [Fin.sum_univ_one,Fin.val_zero,Nat.sub_zero,NormalMeanChart.gradeTarget,if_true]
+    change _ = (∑ q : Fin 1, table.operator q.val (stages (0-q.val)).2 x) - «D».gradeTarget T 0 z
+    rw [Fin.sum_univ_one]
+    simp only [Fin.val_zero,Nat.sub_zero,NormalMeanChart.gradeTarget,if_true]
     have eq := cancellations.1
     change table.operator 0 (stages 0).2 x - «D».materialMeanDifference A table T C 0 z = «D».readGlobalMeanTensor T z at eq
     exact eq_sub_of_add_eq (by rw [← eq]; abel)
@@ -317,10 +337,12 @@ theorem difference_native_budget (μ : Measure X) (T : SymmetricTensorSection (I
   let w := «D».materialMeanDifference A table T C a
   let mean := fun z ↦ ∫ y, table.diagonalIntegrand T C a y z ∂μ
   let goal := «D».gradeTarget T a
-  have equal (x : X) (hx : x ∈ «D».domain) : w =ᶠ[𝓝 x] (fun z ↦ mean z-goal z) :=
-    («D».openDomain.mem_nhds hx).mono fun z hz ↦ table.difference_eq_nativeIntegral μ T C a native h z hz
+  have equal (x : X) (hx : x ∈ «D».domain) : w =ᶠ[𝓝 x] (mean - goal) := by
+    filter_upwards [«D».openDomain.mem_nhds hx] with z hz
+    exact table.difference_eq_nativeIntegral μ T C a native h z hz
   have add (x : X) (hx : x ∈ «D».domain) : mean =ᶠ[𝓝 x] (fun z ↦ w z+goal z) := by
     filter_upwards [equal x hx] with z hz
+    change w z = mean z - goal z at hz
     rw [hz,sub_add_cancel]
   refine ⟨add_nonneg rows.price_nonnegative price.1,?_⟩
   intro j hj z hz
@@ -416,7 +438,7 @@ private theorem observed_gaussian_slice_le (f : X × X → B) (smooth : ContDiff
   apply ((iteratedFDeriv ℝ j f (z,y)).norm_compContinuousLinearMap_le _).trans
   apply mul_le_of_le_one_right (norm_nonneg _)
   simpa only [Finset.prod_const,Finset.card_univ,Fintype.card_fin] using
-    pow_le_one₀ (n := j) (norm_nonneg (ContinuousLinearMap.inl ℝ X X)) ContinuousLinearMap.norm_inl_le_one
+    pow_le_one₀ (n := j) (norm_nonneg (ContinuousLinearMap.inl ℝ X X)) (ContinuousLinearMap.norm_inl_le_one ℝ X X)
 
 /-- A genuinely finite sum of Gaussian times temperate coefficients.
 The vector directions may be arbitrary fixed covectors; the scalar
@@ -431,8 +453,8 @@ offset. The fee precedes any particular radius v≤1 or observing
 point. No angular quadrature or compact offset cutoff is used. -/
 theorem exists_finiteGaussian_normal_rows {«ι» : Type*} [Fintype «ι»] (dir : «ι» → ℝ →L[ℝ] B)
     (A Q : «ι» → X × X → ℝ) (amp : ∀ i, Function.HasTemperateGrowth (A i))
-    (quad : ∀ i, Function.HasTemperateGrowth (Q i)) {λ₀ : ℝ} (hλ : 0 < λ₀)
-    (K : Set X) (hK : IsCompact K) (floor : ∀ i, ∀ z ∈ K, ∀ y, λ₀*‖y‖^2 ≤ Q i (z,y))
+    (quad : ∀ i, Function.HasTemperateGrowth (Q i)) {«λ₀» : ℝ} (hλ : 0 < «λ₀»)
+    (K : Set X) (hK : IsCompact K) (floor : ∀ i, ∀ z ∈ K, ∀ y, «λ₀»*‖y‖^2 ≤ Q i (z,y))
     (J : ℕ) :
     ∃ fee ≥ 0, ∀ (v : Pos), (v:ℝ) ≤ 1 → ∀ (O : Set X), IsOpen O → O ⊆ K →
       ∀ f : X → X → B,
@@ -447,7 +469,7 @@ theorem exists_finiteGaussian_normal_rows {«ι» : Type*} [Fintype «ι»] (dir
     GaussianPrimary.gaussian_mixed_moment (A i) (Q i) (amp i) (quad i) K hK hλ (floor i) J 0
   let coeff := ∑ i, ‖dir i‖*c i
   have nonneg : 0 ≤ coeff := Finset.sum_nonneg (fun i _ ↦ mul_nonneg (norm_nonneg _) (positive i).le)
-  let density := fun y : X ↦ coeff*Real.exp (-(λ₀/2)*‖y‖^2)
+  let density := fun y : X ↦ coeff*Real.exp (-(«λ₀»/2)*‖y‖^2)
   have integrable : Integrable density := (GaussianPrimary.integrable_floor_gaussian n (half_pos hλ)).const_mul coeff
   have point {z : X} (hz : z ∈ K) (y : X) {j : ℕ} (hj : j ≤ J) :
       ‖iteratedFDeriv ℝ j H (z,y)‖ ≤ density y := by
@@ -464,7 +486,7 @@ theorem exists_finiteGaussian_normal_rows {«ι» : Type*} [Fintype «ι»] (dir
     rw [Finset.sum_mul]
     apply Finset.sum_le_sum
     intro i _
-    have bound : ‖iteratedFDeriv ℝ j (φ i) (z,y)‖ ≤ c i*Real.exp (-(λ₀/2)*‖y‖^2) := by
+    have bound : ‖iteratedFDeriv ℝ j (φ i) (z,y)‖ ≤ c i*Real.exp (-(«λ₀»/2)*‖y‖^2) := by
       simpa only [pow_zero,one_mul] using paid i z hz y j hj
     exact ((dir i).norm_compContinuousMultilinearMap_le _).trans
       (by simpa only [mul_assoc] using mul_le_mul_of_nonneg_left bound (norm_nonneg (dir i)))
@@ -472,8 +494,9 @@ theorem exists_finiteGaussian_normal_rows {«ι» : Type*} [Fintype «ι»] (dir
   have dpos (y : X) : 0 ≤ density y := mul_nonneg nonneg (Real.exp_pos _).le
   refine ⟨fee,Finset.sum_nonneg (fun _ _ ↦ integral_nonneg dpos),?_⟩
   intro v small O op inside f actual
-  have equal (y x : X) (hx : x ∈ O) : f y =ᶠ[𝓝 x] fun z ↦ H (z,y) :=
-    (op.mem_nhds hx).mono (fun z hz ↦ actual z hz y)
+  have equal (y x : X) (hx : x ∈ O) : f y =ᶠ[𝓝 x] fun z ↦ H (z,y) := by
+    filter_upwards [op.mem_nhds hx] with z hz
+    exact actual z hz y
   have jet (j : ℕ) (x : X) (hx : x ∈ O) (y : X) :
       iteratedFDeriv ℝ j (f y) x = iteratedFDeriv ℝ j (fun z ↦ H (z,y)) x :=
     ((equal y x hx).iteratedFDeriv ℝ j).eq_of_nhds
