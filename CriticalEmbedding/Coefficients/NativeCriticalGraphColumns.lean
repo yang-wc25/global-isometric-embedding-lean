@@ -100,8 +100,8 @@ def inventoryNormalSplit (x : M) :
         f height₀ s hf (inventoryHeight_smooth «D» hh) inj x
     exact (congrArg (fun U : Submodule ℝ Graph => S v ∈ U) space).mpr
       (graphSplitReader_mem (slope x) (polar x) v)
-  let restricted := S.toLinearMap.codRestrict (targetNormal x) mem
-  let A := restricted.isometryOfInner (fun v w => S.inner_map_map v w)
+  let A : WithLp 2 (Paid × sourceNormal x) →ₗᵢ[ℝ] (targetNormal x) :=
+    ⟨S.toLinearMap.codRestrict (targetNormal x) mem,fun v => S.norm_map v⟩
   have graphInj := injective_mfderiv_referenceGraph (hf.mdifferentiableAt (by simp))
     ((inventoryHeight_smooth «D» hh).mdifferentiableAt (by simp)) (inj x) s
   have source := actual_normal_dimension (n := n) f x (inj x)
