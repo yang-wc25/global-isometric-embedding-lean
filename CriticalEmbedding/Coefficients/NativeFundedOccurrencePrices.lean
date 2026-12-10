@@ -1,10 +1,15 @@
 import CriticalEmbedding.Coefficients.NativeElectedEventJets
+import CriticalEmbedding.Coefficients.NativeElectedInitialCharge
+import CriticalEmbedding.Coefficients.NativeInvoiceGluing
 
 /-! The full normalized derivative fee of every individual occurrence
 in the installed copy plan. All chart, event, copy and payer indices
 share a bound before the graph and terminal ratio are chosen. -/
 
 noncomputable section
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxHeartbeats 100000
+set_option backward.isDefEq.respectTransparency false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -12,15 +17,17 @@ open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorPro
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
-open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
-  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
-  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+open SmallEndpoint Stress NativeStress Equatorial Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
   Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
   Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open Installation.TerminalShapeBudget Installation.TerminalMetricBudget
 open scoped AtlasParameterInstances
+
+
+open CriticalEmbedding.NewBatch09 CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+  Installation.TerminalMetricBudget.InstalledPacket
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -39,31 +46,31 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
-local notation "Angles" => Torus (n/20)
+local notation "Angles" => (Fin (n/20) → Real.Angle)
 local notation "Arr" => FourColumnFamily n Amb
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
-  {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeInventory (𝓘(ℝ,(CriticalEmbedding.E n))) M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
-  (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+  {lo hi : ℝ} {f : M → (ReferenceAmbient n)} (seed : UnitReferenceSeed (E := (CriticalEmbedding.E n)) f)
+  (g : ContMDiffRiemannianMetric (𝓘(ℝ,(CriticalEmbedding.E n))) ∞ (CriticalEmbedding.E n) (TangentSpace (𝓘(ℝ,(CriticalEmbedding.E n))) : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
-open Installation.FiniteInstallationFamily
-open Endpoint CriticalEmbedding.SignedPencils.P04
+open Installation.FiniteInstallationFamily Endpoint CriticalEmbedding.SignedPencils.P04
+
 
 local notation "Pulse" => Icc (0 : ℝ) 1
 local notation "Raw" => (Fin (4*n) → FourEnergy →L[ℝ] Amb)
 local notation "lo₄" => materialPulseLower 4
 local notation "hi₄" => materialPulseUpper 4
 
-variable (σ : RetainedSite n (D.beforePulse+1) → M → ℝ)
-  (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb)
+variable (σ : RetainedSite n («D».beforePulse+1) → M → ℝ)
+  (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → (ReferenceAmbient n))
   (fields : ReferencePulseFields (f := f) weight weak)
 
 open Convergence Convergence.Smoothing Installation.NativeAccelerationJets Installation.DonorGramJets
@@ -71,15 +78,15 @@ open Installation.TerminalMetricBudget.InstalledPacket
 
 private local instance normalComplete (x : M) : CompleteSpace (Nrm x) := FiniteDimensional.complete ℝ _
 
-local notation "Ax" => Fin (D.beforePulse+1)
+local notation "Ax" => Fin («D».beforePulse+1)
 local notation "Radius" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
-local notation "ord₄" => (materialPulseInterval 4).2.1.le
+local notation "ord₄" => le_of_lt (And.left (And.right (materialPulseInterval 4)))
 local notation "zeroTime" => (fun _ : M => (⟨0,by simp⟩ : Pulse))
 
-variable (B : M×ℝ → Arr)
-  (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord₄ Radius B) (q : Raw)
-local notation "Table" t => electedFourierTable D raw z m ρ sf θ d ds ε δ C code seed ord₄ Radius B spray q t
-local notation "Debit" o p t s => electedInnerDebit D raw z m ρ sf θ d ds ε δ C code σ weight weak fields
+variable (B : M×ℝ → (FourColumnFamily n (ReferenceAmbient n)))
+  (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) (le_of_lt (And.left (And.right (materialPulseInterval 4)))) ((fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))) B) (q : ((Fin (4*n) → FourEnergy →L[ℝ] (ReferenceAmbient n))))
+local notation "Table" t:arg => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord₄ Radius B spray q t
+local notation "Debit" o:arg p:arg t:arg s:arg => electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C code σ weight weak fields
   (fun _ _ => 1) o p t s
 local notation "anchor" => Table zeroTime
 local notation "reference" => Debit (fun _ => 1) 1 1 1
@@ -87,22 +94,24 @@ local notation "reference" => Debit (fun _ => 1) 1 1 1
 
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 local notation "Group" => DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))
-local notation "Site" => RetainedSite n (D.beforePulse+1)
-local notation "Split" => (∀ x : M,WithLp 2 (CriticalEmbedding.E (D.beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target)
+local notation "Site" => RetainedSite n («D».beforePulse+1)
+
 local notation "Point" => Icc (materialPulseLower 4) (materialPulseUpper 4)
-local notation "Ev" => MainPacket.Event (physicalTerminalLabels reference) (criticalDim n)
-local notation "Scheme" => nativeFundedScheme (N := criticalDim n) D reference z m ε
+local notation "Ev" => MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label reference) (criticalDim n)
+local notation "Scheme" => nativeFundedScheme (N := criticalDim n) «D» reference z m ε
 
 private local instance (j : ℕ) : Fintype (RetainedPlanePoint j) := Fintype.ofFinite _
 private local instance (j : ℕ) (pj : 0<j) : Fintype (RetainedFlag (RetainedPlanePoint j) (oldRetainedLines j pj)) :=
   Fintype.ofFinite _
 
-variable {D raw z m ρ sf θ d ds ε δ C code seed σ weight weak fields B spray q}
-variable {ι : Type*} [Finite ι]
+variable {«D» raw z m ρ sf θ d ds ε δ C code seed σ weight weak fields B spray q}
+variable {«ι» : Type*} [Finite «ι»]
 
-variable (core : Site → Set M) (copies : ClosedCopyPrograms D.name core d ds)
-local notation "pieces" => originalPaidCopyWeight core copies
-local notation "Share" => nativeFundedPartition (N := criticalDim n) D reference pieces
+variable (core : Site → Set M) (copies : ClosedCopyPrograms «D».name core d ds)
+private abbrev occurrenceCopyShare (g : Group) (c : Fin 2) (x : M) : ℝ :=
+  ((ClosedCopyPrograms.partitions (I := IM) «D».name core d ds copies).choose g c) x
+local notation "pieces" => occurrenceCopyShare core copies
+local notation "Share" => nativeFundedPartition (N := criticalDim n) «D» reference pieces
 local notation "Occ" => (Σ o : Ev,Σ c : Fin 2,Fin ((Scheme) o c).count)
 
 /-- A positive ceiling for a finite family, including an empty family. -/
@@ -118,51 +127,51 @@ private theorem abs_le_finiteFee {A : Type*} [Fintype A] (f : A → ℝ) (i : A)
 /-- One strictly positive derivative fee for all the actual copies on
 the selected numerical and material data. Its zero-order analogue is
 the separate pre-held initial charge. -/
-theorem elected_occurrence_jet_prices (J : ℕ) (e : ι → OpenPartialHomeomorph M Model)
+theorem elected_occurrence_jet_prices (J : ℕ) (e : «ι» → OpenPartialHomeomorph M Model)
     (he : ∀ l,e l∈IsManifold.maximalAtlas IM ∞ M)
-    (K U : ι → Set Model) (hc : ∀ l,IsCompact (K l)) (ho : ∀ l,IsOpen (U l))
+    (K U : «ι» → Set Model) (hc : ∀ l,IsCompact (K l)) (ho : ∀ l,IsOpen (U l))
     (sub : ∀ l,K l⊆U l) (chart : ∀ l,U l⊆(e l).target)
     (φ : M → ℝ) (hφ : ContMDiff IM 𝓘(ℝ,ℝ) ∞ φ)
     (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (marked : ∀ j,tsupport (d j)⊆interior {x | σ j x=1}) :
     ∃ fund>(0:ℝ),∃ limit>(0:ℝ),limit≤1 ∧
-    ∀ (base rp : Scale),(base:ℝ)≤limit → (rp:ℝ)≤base →
+    ∀ (base rp : FiniteInstallationFamily.Scale),(base:ℝ)≤limit → (rp:ℝ)≤base →
     ∀ {N m' : ℕ} (data : Recipe M m' 4),data.weight=weight → data.pulsePhase=φ →
     ∀ (cols : InitialColumns M N m' 4) (F : M → CriticalEmbedding.E N) (st : State M N)
       (valid : cols.Valid (n:=n) data F) (carry : Carries (n:=n) F st)
-      (o : Fin D.beforePulse → ℝ) (up rt strength : ℝ) (L : Split) (l : ι),
+      (o : Fin «D».beforePulse → ℝ) (up rt strength : ℝ) (L : ∀ x : M, WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target) (l : «ι»),
     let p := incomingPulseMark data cols F st valid carry rp
     let pull := ((e l).symm : Model → M)
     let T := terminalFourierChartData (Table (fun x => physicalPulseCoordinate (materialPulseInterval 4).2.1 (p x))) pull
     let H := terminalDebitChartData (Debit o up rt strength) pull
-    let axes := fun a y => terminalNamedAxis (L (pull y)) a
-    let size := fun a y => paidHistoryStrength D σ strength (fun x => (p x).val) a (pull y)
-    let packet₀ := carriedMainPacket T H (fun y => L (pull y)) id
-    let plan := nativeInvoicePlan (N:=criticalDim n) D z m raw pull ε pieces H
+    let axes := fun a y => fundedTerminalNamedAxis (L (pull y)) a
+    let size := fun a y => paidHistoryStrength «D» σ strength (fun x => (p x).val) a (pull y)
+    let packet₀ := fundedCarriedMainPacket T H (fun y => L (pull y)) id
+    let plan := nativeInvoicePlan (N:=criticalDim n) «D» z m raw pull ε pieces H
     ∀ i : plan.Entry,JetBudget J rp (U l) (K l)
       (plan.slowCharge (packet₀.amplitude (receivingScale H axes size)) i) fund := by
   classical
-  letI := Fintype.ofFinite ι
+  letI := Fintype.ofFinite «ι»
   obtain ⟨A,posA,limit,hlim,hlim₁,events⟩ := elected_event_jet_prices (seed:=seed) (B:=B) (spray:=spray) (q:=q)
     (weight:=weight) (weak:=weak) (fields:=fields) J e he K U hc ho sub chart φ hφ hsf hds hd marked
   let share := fun (j : Ev × Fin 2) (x : M) => (Share) j.1 j.2 x
-  let read (l : ι) (j : Ev × Fin 2) := share j ∘ ((e l).symm : Model → M)
+  let read (l : «ι») (j : Ev × Fin 2) := share j ∘ ((e l).symm : Model → M)
   have smooth (j : Ev × Fin 2) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (share j) := by
-    let program := ClosedCopyPrograms.partitions (I:=IM) D.name core d ds copies
-    exact native_funded_partition_smooth (N:=criticalDim n) D reference _ program.choose j.1 j.2
-  have reg (l : ι) (j : Ev × Fin 2) : ContDiffOn ℝ ∞ (read l j) (U l) :=
+    let program := ClosedCopyPrograms.partitions (I:=IM) «D».name core d ds copies
+    exact native_funded_partition_smooth (N:=criticalDim n) «D» reference _ program.choose j.1 j.2
+  have reg (l : «ι») (j : Ev × Fin 2) : ContDiffOn ℝ ∞ (read l j) (U l) :=
     ((smooth j).comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas (he l))).contDiffOn.mono (chart l)
   choose price nn paid using fun l => fixed_packet_field_prices (read l) (K l) (U l) (hc l) (ho l) (sub l) (reg l) J
-  let part (l : ι) := finiteFee (price l)
+  let part (l : «ι») := finiteFee (price l)
   let coeff (j : Occ) := ((Scheme) j.1 j.2.1).weight j.2.2
   let V := finiteFee coeff
-  let fees (l : ι) := V*((2:ℝ)^J*part l*A l)
+  let fees (l : «ι») := V*((2:ℝ)^J*part l*A l)
   refine ⟨finiteFee fees,finiteFee_pos _,limit,hlim,hlim₁,?_⟩
   intro base rp narrow below N m' data hw ph cols F st valid carry o up rt strength L l
     p foot T H axes size packet₀ plan i
-  have agree := native_invoice_global_entries (N:=criticalDim n) D (Debit o up rt strength) z m raw ε pieces foot
+  have agree := native_invoice_global_entries (N:=criticalDim n) «D» (Debit o up rt strength) z m raw ε pieces foot
   have scheme : plan.scheme i.1 i.2.1=(Scheme) i.1 i.2.1 := congrFun (congrFun agree.1 i.1) i.2.1
-  have walk (Z : Funding (Fin D.beforePulse)) (h : Z=(Scheme) i.1 i.2.1) :
+  have walk (Z : Funding (Fin «D».beforePulse)) (h : Z=(Scheme) i.1 i.2.1) :
       ∀ k : Fin Z.count, |Z.weight k|≤V := by
     subst Z
     intro k
