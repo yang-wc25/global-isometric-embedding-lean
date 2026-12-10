@@ -95,7 +95,8 @@ private theorem integer_cos_line (r : Fin (n/20) → ℤ) (a : Angles) («ω» :
     change (markedIntegerAngle r (fun j => a j+((t*«ω» j:ℝ):Real.Angle))).cos=_
     rw [markedIntegerAngle_line,← Real.Angle.cos_coe,Real.Angle.coe_add,Real.Angle.coe_toReal]
   simp only [act]
-  simpa only [zero_mul,add_zero,Real.Angle.sin_toReal,b,c] using line.cos
+  change HasDerivAt (fun t : ℝ => Real.cos (b.toReal+t*c)) (-b.sin*c) 0
+  simpa only [zero_mul,add_zero,Real.Angle.sin_toReal] using line.cos
 
 /-- The derivative of one actual cosine mode retains its own slow
 potential and original quadratic reading. -/
@@ -123,7 +124,8 @@ theorem fastHeldRows_hasDerivAt {lo hi : ℝ} (ord : lo≤hi) (x : M) (p : Icc l
   let v (t : ℝ) := ((x,s),torusLine a «ω» t)
   let F (r : Fin (n/20) → ℤ) (t : ℝ) := sprayMode «D» raw (v t) r Q
   have mode (r : Fin (n/20) → ℤ) : HasDerivAt (F r) (fastMasterMode «D» raw x Q a «ω» r) 0 :=
-    (integer_cos_line r a «ω»).mul_const _
+    (integer_cos_line r a «ω»).mul_const
+      (sourceSquare x (fun y => dotProduct (fun j => (r j : ℝ)) (masterSlowMap axis raw y)) Q)
   let modes (l : Fin (count n)) (t : ℝ) :=
     F (Brow (recv j) l 0) t+F (Brow (recv j) l 1) t+F (Brow (recv j) l 0+Brow (recv j) l 1) t
   let rate (l : Fin (count n)) :=
@@ -171,8 +173,8 @@ theorem fastFourierResidual_hasDerivAt (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) �
   let c := installedOptionalMask «D» sf ds l x * originalSquare (I := IM) x (terminalCovector «D» raw z x l) Q
   have h := ((columns l).hasFDerivAt.comp_hasDerivAt 0
     (integerEnergyValue_hasDerivAt z.oldRows a speed l)).const_smul c
-  simpa only [integerEnergyVelocity,map_smul,smul_smul,old_rate_on_material «D» raw z hf x v l,
-    fastFourierColumn,speed,c] using h
+  simp only [integerEnergyVelocity,map_smul,smul_smul,speed,old_rate_on_material «D» raw z hf x v l] at h
+  exact h
 
 /-- On the original measured and weak row list, the fast variation is
 expressed in the two parts of the same normal coefficient vector. -/
@@ -194,14 +196,18 @@ theorem original_fast_normal_read (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ra
   have weak := (weakNormalCovector names basis e).toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt 0
     (fastFourierResidual_hasDerivAt «D» raw z sf ds hf x v a Q columns)
   simp only [F,completeNormalCoefficient_split]
-  convert paid.add weak using 1
-  change _ = _ + weakNormalCovector names basis e _
-  rw [map_sum]
-  congr 1
-  apply Finset.sum_congr rfl
-  intro i _
-  rw [map_smul,smul_eq_mul]
-  ring
+  have split : weakNormalCovector names basis e
+      (∑ l,(installedOptionalMask «D» sf ds l x * originalSquare (I := IM) x (terminalCovector «D» raw z x l) Q *
+        terminalCovector «D» raw z x l v) • fastFourierColumn z columns a l) =
+      ∑ l,installedOptionalMask «D» sf ds l x * weakNormalCovector names basis e (fastFourierColumn z columns a l) *
+        originalSquare (I := IM) x (terminalCovector «D» raw z x l) Q * terminalCovector «D» raw z x l v := by
+    rw [map_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [map_smul,smul_eq_mul]
+    ring
+  rw [← split]
+  exact paid.add weak
 
 end Residual
 
