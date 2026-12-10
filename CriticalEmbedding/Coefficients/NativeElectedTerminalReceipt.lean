@@ -231,7 +231,7 @@ theorem elected_terminal_chart_receipt (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) �
   have ang (e) : ContDiffOn ℝ ∞ (materialEventPhase (atTable a zeroTime) (base a) e) U := by
     unfold materialEventPhase
     exact chart_reading_smooth hf a _ U chart
-  obtain ⟨K₀,hK,buy⟩ := exists_four_part_terminal_metric_budget_uniform_ratios (κ := Fin «D».beforePulse) (G := Fin 2)
+  obtain ⟨K₀,hK,buy⟩ := exists_four_part_terminal_metric_budget_uniform_ratios.{_, _, _, _, _, _, _, _, _, 0} (κ := Fin «D».beforePulse) (G := Fin 2)
     J (atTable a zeroTime) (base a) sep initial (tsupport (atlas.cutoff a)) U
     (atlas.compactCutoff a) opened inside ph ang nn
   refine ⟨K₀,hK,?_⟩
@@ -319,15 +319,15 @@ theorem elected_carried_terminal_receipt {a : «ι»} {J : ℕ} {U : Set Model}
 strength has been fixed. There are no later choices in the bound on
 the leading strength. -/
 theorem terminal_receipt_error_allowance (K₀ h : ℝ) (hh : 0<h) :
-    ∃ C₀≥(1:ℝ),∀ C ≥ C₀, ∀ KC > (0:ℝ), ∃ error > (0:ℝ), ∀ e ≤ error, K₀/C^2+KC*e ≤ h/4 := by
+    ∃ C₀≥(1:ℝ),∀ C ≥ C₀, ∀ KC > (0:ℝ), ∃ error > (0:ℝ), ∀ e ≤ error, K₀/C ^ 2+KC*e ≤ h/4 := by
   let C₀ := max (1:ℝ) (8*K₀/h)
   refine ⟨C₀,le_max_left _ _,?_⟩
   intro C ge KC hp
   have unit : 1≤C := (le_max_left _ _).trans ge
   have cpos : 0<C := zero_lt_one.trans_le unit
   have budget : 8*K₀≤C*h := (div_le_iff₀ hh).mp ((le_max_right _ _).trans ge)
-  have square : C≤C^2 := by nlinarith only [mul_nonneg cpos.le (sub_nonneg.mpr unit)]
-  have lead : K₀/C^2≤ h/8 := by
+  have square : C≤C ^ 2 := by nlinarith only [mul_nonneg cpos.le (sub_nonneg.mpr unit)]
+  have lead : K₀/C ^ 2≤ h/8 := by
     apply (div_le_iff₀ (pow_pos cpos 2)).mpr
     nlinarith only [budget,mul_le_mul_of_nonneg_right square hh.le]
   refine ⟨(h/8)/KC,div_pos (by positivity) hp,?_⟩
