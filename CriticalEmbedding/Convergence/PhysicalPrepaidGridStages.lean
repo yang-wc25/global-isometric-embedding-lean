@@ -41,11 +41,13 @@ private local instance ppgsChartFormSpace {n : ℕ} : NormedSpace ℝ (ChartForm
 mixed returned-mode costs are supplied by the unit inverse itself. -/
 structure NativeGridSeedCosts where
   mask : Fin 3 → ForcingSeedRate
-  primary primaryCount : ForcingSeedRate
+  primary : ForcingSeedRate
+  primaryCount : ForcingSeedRate
   mean : Fin 2 → ForcingSeedRate
   chart : Fin 2 → ℝ≥0
   determinant : Fin 3 → {v : ℝ // 0 < v}
-  meanMovement meanError : Fin 3 → ℝ≥0
+  meanMovement : Fin 3 → ℝ≥0
+  meanError : Fin 3 → ℝ≥0
 
 def NativeGridSeedCosts.det (K : NativeGridSeedCosts) (i : Fin 3) : ℝ≥0 :=
   ⟨K.determinant i,(K.determinant i).property.le⟩
@@ -575,7 +577,7 @@ theorem mixedChainPrices_mono_primaryCount (L : Site) (R : MixedInverseRates) (c
     dsimp [mixedLastPrice,packetTransportPrice]
     positivity
   have letters : 1+2*(actual:ℝ) ≤ 1+2*(prepaid:ℝ) :=
-    add_le_add_left (mul_le_mul_of_nonneg_left (show (actual:ℝ) ≤ prepaid from many) (by norm_num)) _
+    add_le_add_left (mul_le_mul_of_nonneg_left (show (actual:ℝ) ≤ prepaid from NNReal.coe_le_coe.mpr many) (by norm_num)) _
   have mass : (c.cut:ℝ)*(1+2*(actual:ℝ))^degree*c.seed ≤ (c.cut:ℝ)*(1+2*(prepaid:ℝ))^degree*c.seed :=
     mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
       (pow_le_pow_left₀ (by positivity) letters degree) c.cut.property) c.seed.property
@@ -679,11 +681,11 @@ theorem quarticPacketPrices_of_reserved_components (L : Site) (m N d : ℕ) (blo
     refine ⟨quarticPacketPrices_of_weightPrices ws L.demand L.reference (L.chart b) z block m
       (Real.sqrt L.amplitude) L.σ L.amplitude L.δ K E₁ pos budget.1 budget.2 ?_⟩
     intro i
-    fin_cases i
-    · exact (primary b z hz).some.enlarge L.positive.le hv baseK baseE
-    · exact ((stage 0).lower_order (lower 0)).enlarge L.positive.le hv (caps 0).1 (caps 0).2
-    · exact ((stage 1).lower_order (lower 1)).enlarge L.positive.le hv (caps 1).1 (caps 1).2
-    · exact ((stage 2).lower_order (lower 2)).enlarge L.positive.le hv (caps 2).1 (caps 2).2
+    match i with
+    | ⟨0, _⟩ => exact (primary b z hz).some.enlarge L.positive.le hv baseK baseE
+    | ⟨1, _⟩ => exact ((stage 0).lower_order (lower 0)).enlarge L.positive.le hv (caps 0).1 (caps 0).2
+    | ⟨2, _⟩ => exact ((stage 1).lower_order (lower 1)).enlarge L.positive.le hv (caps 1).1 (caps 1).2
+    | ⟨3, _⟩ => exact ((stage 2).lower_order (lower 2)).enlarge L.positive.le hv (caps 2).1 (caps 2).2
 
 section ReservedOrder
 
@@ -713,8 +715,7 @@ theorem quarticPacketPrices_of_reserved_grid_stages (block : TransferBlock)
         (Real.sqrt L.amplitude) L.σ L.amplitude L.δ K₀ E₀))
     (K E₁ : ℝ) (pos : 0 ≤ K) (baseK : K₀ ≤ K) (baseE : E₀ ≤ E₁)
     (budget : 4*K ≤ block.velocityPrice ∧ 4*E₁+2^m*(10*K^2) ≤ block.comparisonPrice)
-    (caps : ∀ i : Fin 3, let price := mixedChainPrices (q := q) j β basis L (R i) (ratesₕ i)
-      (gradeₕ i) depthₕ (i.val+2) cover.countRate
+    (caps : ∀ i : Fin 3, let price := mixedChainPrices (q := q) j β basis L (R i) (ratesₕ i) (gradeₕ i) depthₕ (i.val+2) cover.countRate
       price.1 ≤ K ∧ price.2 ≤ E₁) :
     let ws : Fin 4 → QuarticWeight n M :=
       ![U.weight,(s.output j β basis).weight,(t.output j β basis).weight,(u.output j β basis).weight]
@@ -784,8 +785,8 @@ theorem exists_reserved_prepaid_grid_block_of_count_bound
   obtain ⟨block,grade,exponent,error,speed,observe⟩ :=
     exists_correctionOrder_block A r (quarticFeedbackOrder top d) comparison velocity
   have budget : 4*total.1 ≤ block.velocityPrice ∧ 4*total.2+2^m*(10*total.1^2) ≤ block.comparisonPrice :=
-    ⟨by simpa only [speed] using (le_refl (4*total.1)),
-      by simpa only [error] using (le_refl (4*total.2+2^m*(10*total.1^2)))⟩
+    ⟨by rw [speed]; exact le_rfl,
+      by rw [error]; exact le_rfl⟩
   refine ⟨block,grade,exponent,budget.1,budget.2,observe,?_⟩
   intro Cuts _ L U cover atlas window population stage s t u primary
   apply quarticPacketPrices_of_reserved_grid_stages (Cuts := Cuts) j β basis r m N R cost count L U cover
@@ -1022,20 +1023,20 @@ theorem exists_reserved_prepaid_grid_packets_and_steps_with_first
       positivity⟩
   obtain ⟨blocks,sameFirst,numerical,sourceObservation⟩ := exists_correctionOrder_blockFamily_with_first
     A (fun r ↦ quarticFeedbackOrder (top r) (depth r)) first error speed firstGrade firstExp
-    (by simp only [error,if_pos rfl]) (by simp only [speed,if_pos rfl]) firstObs
+    (by dsimp only [error]; simp) (by dsimp only [speed]; simp) firstObs
   have moveBudget (r : ℕ) : 4*(total r).1 ≤ (blocks r).velocityPrice := by
     rw [(numerical r).2.2.2]
     by_cases hz : r = 0
     · subst r
-      simpa only [speed,if_pos rfl] using firstMove
-    · simp only [speed,if_neg hz] <;> exact le_rfl
+      dsimp only [speed]; rw [if_pos rfl]; exact firstMove
+    · dsimp only [speed]; rw [if_neg hz]; exact le_rfl
   have errorBudget (r : ℕ) : 4*(total r).2+2^(output r)*(10*(total r).1^2) ≤
       (blocks r).comparisonPrice := by
     rw [(numerical r).2.2.1]
     by_cases hz : r = 0
     · subst r
-      simpa only [error,if_pos rfl] using firstError
-    · simp only [error,if_neg hz] <;> exact le_rfl
+      dsimp only [error]; rw [if_pos rfl]; exact firstError
+    · dsimp only [error]; rw [if_neg hz]; exact le_rfl
   refine ⟨blocks,sameFirst,?_⟩
   exact reserved_prepaid_grid_packets_and_steps_on_blocks (κ := κ) (q := q) j β basis A windows
     blocks demand inverse cost count primaryCount primaryMove primaryError
@@ -1086,9 +1087,10 @@ theorem exists_reserved_prepaid_grid_packets_and_steps
         ∃ next, PhysicalFiniteStep A c s hs blocks g Fstar ((s:ℝ)*μ) (fun i ↦ (params i).β) cap ρ r p next ∧
           p.move next = (QuarticPacketFamily.ofWeights W).displacement (Real.sqrt p.amplitude) := by
   intro output top depth params rates
-  obtain ⟨first,grade,exponent,move,error,observation,_⟩ := exists_reserved_prepaid_grid_block
+  obtain ⟨first,grade,exponent,move,error,observation,hcuts⟩ := exists_reserved_prepaid_grid_block
     (κ := κ) (q := q) j β basis A windows 0 (output 0) (demand 0) (inverse 0) (cost 0)
     (count 0) (primaryCount 0) (primaryMove 0) (primaryError 0)
+  have _ := hcuts PUnit
   obtain ⟨blocks,_,paid⟩ := exists_reserved_prepaid_grid_packets_and_steps_with_first (κ := κ) (q := q)
     j β basis A windows first demand inverse cost count primaryCount primaryMove primaryError
     grade exponent move error observation
