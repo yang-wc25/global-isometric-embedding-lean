@@ -126,8 +126,8 @@ theorem workingShapeWindow_displacement_smooth (w : Window Reg Label Donor Copy 
 
 section Atlas
 
-variable {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace X M] [T2Space M]
-  [CompactSpace M] [IsManifold 𝓘(ℝ,X) ∞ M] [BoundarylessManifold 𝓘(ℝ,X) M]
+variable {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M] [T2Space M]
+  [CompactSpace M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [Fintype «ι»]
 
 /-- A positive original partition term supplies an entire native open
