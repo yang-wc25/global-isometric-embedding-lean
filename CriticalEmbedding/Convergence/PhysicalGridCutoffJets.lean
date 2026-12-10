@@ -431,7 +431,8 @@ theorem exists_physicalGridMask_prices (A : BufferedScalarAtlas «ι» n M) (N :
   have htot : (total : ℝ) = (2 : ℝ) ^ N * P * (C : ℝ) := by
     dsimp only [total]
     rw [NNReal.coe_mul, NNReal.coe_mul, NNReal.coe_pow]
-    simp only [NNReal.coe_ofNat, pNN, NNReal.coe_mk]
+    simp only [NNReal.coe_ofNat, pNN]
+    rfl
   rw [htot]
   exact moved
 
