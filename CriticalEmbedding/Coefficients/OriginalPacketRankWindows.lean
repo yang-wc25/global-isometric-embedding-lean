@@ -216,9 +216,9 @@ local notation "Angles" => Fin (n/20) → ℝ
 local notation "liftAngles" v:max => (fun j : Fin (n/20) => ((v j : ℝ) : Real.Angle))
 local notation "StressCoord" => StressCoordinateModel n
 
-variable (a : Par) (c x : M) (hx : x ∈ (extChartAt IM c).source) (pulse : Icc lo hi)
-  {q : ℕ} (names : Fin q ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Rest))
-  (frame : CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x)
+variable (a : NormalCoefficientParameters n) (c x : M) (hx : x ∈ (extChartAt 𝓘(ℝ,CriticalEmbedding.E n) c).source) (pulse : Icc lo hi)
+  {q : ℕ} (names : Fin q ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)))
+  (frame : CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)
 
 private def paidProjection (i : Fin («D».beforePulse+1)) : CriticalEmbedding.E («D».beforePulse+1) →L[ℝ] ℝ :=
   innerSL ℝ ((EuclideanSpace.basisFun (Fin («D».beforePulse+1)) ℝ) i)
@@ -227,6 +227,7 @@ local notation "atLift" v:max => (extChartAt IM c x,v,pulse.val)
 local notation "chartG" => nativeIntegerHeldChart (I := IM) b c «D» raw z m ρ θ d ds δ C code ε
 local notation "eOld" => originalStressFrame (I := IM) b c x hx
 
+set_option maxHeartbeats 1000000 in
 /-- All paid rows and every residual coordinate, in the actual source
 stress chart and a fixed frame of this reference normal. The angular
 lift varies freely on the entire real parameter space. -/
@@ -234,14 +235,16 @@ def fixedAnglePacketChart (v : Angles) : StressCoord →L[ℝ] CriticalEmbedding
   stackEuclidean fun j => match names j with
     | .inl i => (paidProjection «D» i.castSucc).comp (chartG (atLift v))
     | .inr (.inl _) => (paidProjection «D» (Fin.last «D».beforePulse)).comp (chartG (atLift v))
-    | .inr (.inr i) => ∑ l,
-        inner ℝ (frame ((EuclideanSpace.basisFun Rest ℝ) i))
-          (seed.parameterNormal x (a l) (integerEnergyValue z.oldRows (liftAngles v) l)) •
+    | .inr (.inr i) => ∑ l : OldLine n,
+        (inner ℝ (frame ((EuclideanSpace.basisFun Rest ℝ) i))
+          (seed.parameterNormal x (a l) (integerEnergyValue z.oldRows (liftAngles v) l) : Nrm x) : ℝ) •
           (originalMaskedOptional (I := IM) «D» raw z sf ds x l).comp (eOld).toContinuousLinearMap
 
 local notation "Hangle" => fixedAnglePacketChart «D» raw z seed m ρ sf θ d ds ε δ C code b
   lo hi a c x hx pulse names frame
 
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1000000
 theorem fixedAnglePacketChart_read
     (hf : ∀ j, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j))
     (hs : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ (terminalSolvedScalars «D» raw z m ρ θ ds ε))
