@@ -1,5 +1,5 @@
 import CriticalEmbedding.Coefficients.NativePreterminalGramElection
-import CriticalEmbedding.Coefficients.NativePrefixChartTransport
+import CriticalEmbedding.Coefficients.NativePrefixChartMaterials
 
 /-! Prices of the carried coordinate columns on the actual preterminal
 history. Every stage, both fitted differentials, and the finite graph
@@ -36,7 +36,7 @@ private theorem prefix_domain_first (i : «ι») (a : ℕ) (ha : a≤m) :
     let t : Fin m := ⟨a,by omega⟩
     exact ((U.next_inside i t).trans (U.stage_inside i t)).trans (ih (by omega))
 
-private theorem prefix_previous_le (base : Scale) (r : Fin m → Scale)
+private theorem prefix_previous_le (base : FiniteInstallationFamily.Scale) (r : Fin m → FiniteInstallationFamily.Scale)
     (down : ∀ i,(r i:ℝ)≤previousWidth base r i.val) (j : ℕ) (hj : j≤m) :
     (previousWidth base r j:ℝ)≤base := by
   induction j with
@@ -66,7 +66,7 @@ theorem paid_prefix_slot_transport
       let init := initialHeightGraph room δ u height
       let bank := actualHeightColumns room data f u height δ iu door weak mem
       ContMDiff IM 𝓘(ℝ,Eₙ) ∞ init → ∃ cutoff> (0:ℝ),cutoff≤1 ∧
-      ∀ (base : Scale),(base:ℝ)≤cutoff → ∀ (r : Fin m → Scale) (p tEnd : Scale)
+      ∀ (base : FiniteInstallationFamily.Scale),(base:ℝ)≤cutoff → ∀ (r : Fin m → FiniteInstallationFamily.Scale) (p tEnd : FiniteInstallationFamily.Scale)
         (t : Fin (m+1) → ℝ) (τ target A err : ℝ),
         NativePrefixPayment U data bank init J t τ target A base r p tEnd →
         FixedPrefixChartPrices U data bank init J t τ target A base r p upper lower P C err →
@@ -112,7 +112,7 @@ theorem paid_prefix_slot_transport
   have cancel (a : ℝ) : L*((base:ℝ)*a)=A*a := by
     dsimp only [L]
     rw [←mul_assoc,div_mul_cancel₀ _ base.property.ne']
-  have ord : μ=(fun i : Fin m => A*prefixRatio t i.castSucc) := funext fun i => by
+  have ord : μ=(fun i : Fin m => A*prefixRatio t (Fin.castSucc i)) := funext fun i => by
     change L*(r i:ℝ)=_
     rw [payment.ordinary_width i,cancel]
   have pulse : L*(p:ℝ)=A*prefixRatio t (Fin.last m) := by rw [payment.pulse_width,cancel]
