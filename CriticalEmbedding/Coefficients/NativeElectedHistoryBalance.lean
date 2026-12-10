@@ -211,88 +211,6 @@ local notation "zeroValue" x:arg v:arg w:arg => (formalTrigMean (TerminalFourier
 local notation "moves" => (fun j : ℕ => inventoryGraphCoordinates «D» h₇ ∘ State.F (st j))
 local notation "errs" => ActualMetricHistory.stageError moves rows slope
 
-private theorem ordinary_paid (x : M) (v w : TangentSpace IM x) (i : Fin «D».beforePulse) :
-    rows i.val x v w=A^2*(ratios i ^ 2 * ((H₁).ordinaryWeight i x)^2 *
-      (mvfderiv IM ((H₁).ordinaryPhase i) x v * mvfderiv IM ((H₁).ordinaryPhase i) x w)) := by
-  rw [(history_ordinary (n := n) innerData columns initial width α pulseWidth αp i).2.2]
-  change ((A*ratios i)^2 * ((H₁).ordinaryWeight i x)^2) *
-    (mvfderiv IM ((H₁).ordinaryPhase i) x v * mvfderiv IM ((H₁).ordinaryPhase i) x w) = _
-  ring
-
-include hh doors in
-private theorem pulse_paid (x : M) (v w : TangentSpace IM x) :
-    rows bCount x v w=A^2 * (rp^2 * ((H₁).pulseAmplitude x)^2 * (H₁).pulseEnergy x *
-      (mvfderiv IM (H₁).pulsePhase x v * mvfderiv IM (H₁).pulsePhase x w)) := by
-  rw [(history_pulse (n := n) innerData columns initial width α pulseWidth αp).2.2]
-  have he : PulseCompanion.energy (2*Real.pi)
-      (fun t => pulseK innerData columns prior (x,t)) = (H₁).pulseEnergy x := by
-    rw [electedInnerDebit_pulse]
-    exact (pulseEnergy_from_initial innerData columns initial prior valid carry x (2*Real.pi)).trans
-      (actualGraph_pulse_energy innerData f u physicalHeight s place.immersive place.door weak member₄ x (2*Real.pi))
-  change ((A*rp)^2 * (((H₁).pulseAmplitude x)^2 *
-    PulseCompanion.energy (2*Real.pi) (fun t => pulseK innerData columns prior (x,t)))) *
-    (mvfderiv IM (H₁).pulsePhase x v * mvfderiv IM (H₁).pulsePhase x w) = _
-  rw [he]
-  ring
-
-/-- At any scalar rotation, with exactly the installed speed and slopes,
-subtracting the complete true history from H5 leaves the residual zero
-character and the master zero character on every axis. -/
-theorem original_elected_terminal_means (hn : 100≤n)
-    (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
-    (x : M) (v w : TangentSpace IM x) :
-    (H₁).family A x v w-(∑ j∈Finset.range (bCount+1),rows j x v w)=zeroValue x v w := by
-  let coeff (i : Fin bCount) := ratios i ^ 2 * ((H₁).ordinaryWeight i x)^2 *
-    (mvfderiv IM ((H₁).ordinaryPhase i) x v * mvfderiv IM ((H₁).ordinaryPhase i) x w)
-  have prefixValue : (∑ j∈Finset.range bCount,rows j x v w)=A^2*∑ i,coeff i := by
-    rw [←Fin.sum_univ_eq_sum_range (fun j => rows j x v w) bCount,Finset.mul_sum]
-    exact Finset.sum_congr rfl (fun i _ => ordinary_paid (place := place) width pulseWidth x v w i)
-  have endValue := pulse_paid (hh := hh) (place := place) width pulseWidth doors x v w
-  have mean := (electedInnerDebit_mean «D» raw z m ρ sf θ d ds ε δ C code seed χ weight weak fields
-    (fun _ _ => 1) ratios rp rt strength orderₚ B spray (materialRawDecode (n := n) q) time hn hz).2.2 A x v w
-  rw [←mean,Finset.sum_range_succ,prefixValue,endValue]
-  have full : (H₁).ordinary=Finset.univ := rfl
-  simp only [TerminalFourierData.meanValue,full,coeff]
-  change A^2*((∑ i : Fin bCount,ratios i ^ 2 * ((H₁).ordinaryWeight i x)^2 *
-    (mvfderiv IM ((H₁).ordinaryPhase i) x v * mvfderiv IM ((H₁).ordinaryPhase i) x w)) +
-    rp^2 * ((H₁).pulseAmplitude x)^2 * (H₁).pulseEnergy x *
-    (mvfderiv IM (H₁).pulsePhase x v * mvfderiv IM (H₁).pulsePhase x w)) + _ + _ - _ = _
-  ring
-
-private theorem moves_zero : moves 0=physical := by
-  funext x
-  change inventoryGraphCoordinates «D» h₇ ((st 0).F x)=_
-  rw [realize_zero]
-  exact inventoryGraphCoordinates_graph «D» h₇ u height s x
-
-/-- This exact identity is on the original manifold, for each pair of
-tangent vectors. The terminal sum uses the two zero characters of this
-same rotation, and each earlier Gram error uses its own positive slope. -/
-theorem original_elected_prefix_balance (hn : 100≤n)
-    (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
-    (hA : 0<A) (hord : ∀ i,0<ratios i) (hp : 0<rp) (ht : 0<rt)
-    (x : M) (v w : TangentSpace IM x) :
-    (originalResidual g (moves (bCount+1)) x v w-zeroValue x v w)/αt^2 =
-      (g₀.inner x v w-inducedMetric (I := IM) u x v w-(H₁).family A x v w)/αt^2 -
-        ∑ i∈Finset.range (bCount+1),(slope i/αt)^2*errs i x v w := by
-  have hs (i : ℕ) (hi : i<bCount+1) : 0<slope i := by
-    by_cases h : i<bCount
-    · simpa only [historySlope,dif_pos h] using mul_pos hA (hord ⟨i,h⟩)
-    · have e : i=bCount := by omega
-      subst i
-      simpa [historySlope] using mul_pos hA hp
-  have balance := ActualMetricHistory.normalized_original_residual g moves rows slope (bCount+1) αt
-    (mul_pos hA ht) hs x v w
-  have remaining := original_elected_terminal_means (hh := hh) (place := place)
-    (seed := seed) (spray := spray) (q := q) width pulseWidth doors hn hz x v w
-  have initialValue : originalResidual g (moves 0) x v w=g₀.inner x v w-inducedMetric (I := IM) u x v w := by
-    rw [moves_zero (place := place) width pulseWidth]
-    exact place.tensor x v w
-  rw [initialValue] at balance
-  calc
-    _ = originalResidual g (moves (bCount+1)) x v w/αt^2-(zeroValue x v w)/αt^2 := sub_div _ _ _
-    _ = _ := by rw [balance,←remaining]; ring
-
 local notation "lastLift" => (fun x : M => LinearIsometry.comp
   (LinearIsometryEquiv.toLinearIsometry (inventoryGraphCoordinates «D» h₇))
   (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
@@ -347,7 +265,5 @@ theorem original_funded_terminal_balance (hn : 100≤n)
       (inducedMetric (I := IM) last x v w-inducedMetric (I := IM) (moves (bCount+1)) x v w-_) / αt^2
   ring
 
-#print axioms original_elected_terminal_means
-#print axioms original_elected_prefix_balance
 #print axioms original_funded_terminal_balance
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
