@@ -163,6 +163,20 @@ abbrev electedFourierTable (q : Raw) (pulse : M → Pulse) :
    cosAccel := fun i x => pairCos (cols q pulse i x)
    sinAccel := fun i x => pairSin (cols q pulse i x)}
 
+variable (ordinaryRatio : Fin «D».beforePulse → ℝ) (pulseRatio terminalRatio strength : ℝ)
+  (pulseAmp pulseEnergy : M → ℝ)
+
+local notation "baseDebit" => nativeSlowDebit «D» raw z m ρ sf θ d ds ε δ C code ordinaryRatio pulseRatio
+  terminalRatio (fun i => physicalDonorWeight ds upperSiteLabel strength (Fin.castSucc i)) pulseAmp pulseEnergy
+
+/-- Every ordinary row carries its reciprocal interpolated strength.
+The debit of label i is the prescribed energy of its four actual
+columns at the same pulse where the terminal modes are evaluated. -/
+abbrev electedSlowDebit (pulse : M → Pulse) :
+    SlowDebit.FourPartData (Fin «D».beforePulse) (OldLabel n) (Fin («D».beforePulse+1)) (PublicMode n)
+      (RetainedSite n («D».beforePulse+1)) M :=
+  {baseDebit with residualEnergy := fun i x => radius i (Time ord (x,pulse x))^2}
+
 end SliceCoordinates
 
 local notation "IUnit" => ModelWithCorners.prod IM (𝓡∂ 1)
