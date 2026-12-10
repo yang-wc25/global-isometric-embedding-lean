@@ -401,7 +401,7 @@ def BufferedEmbeddedPencilProgram (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Am
               (lo:=lowerₚ) (hi:=upperₚ) radius₁ B', y.val.1=p → y.val.2.1.snd≠0 →
               ∀ sign : ℝ,sign=1 ∨ sign= -1 →
               SignedGaussianDirection (b:=b) (imm:=imm) (radius:=radius₁) (B:=B') (q:=q)
-                (sign:=sign) (ord:=orderₚ) y) ∧
+                (sign:=sign) («ord»:=orderₚ) y) ∧
             (∀ order : ℕ,∃ r κ cap : ℝ,0<r ∧ 0<κ ∧ 0<cap ∧ ∀ sign : ℝ,sign=1 ∨ sign= -1 →
               FiniteGaussianRooms b «D» raw z m ρ sf θ d ds ε δ C code g orderₚ radius₁ B' imm q p sign order r κ cap) ∧
             OriginalSignedComplexCharts b «D» raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B' imm p ∧
