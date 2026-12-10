@@ -75,7 +75,14 @@ theorem heightGraph_incoming_eq {d m k N : ℕ} (room : d+(m+1)=N)
       (h' : cols'.Valid (n:=n) data F') (c' : Carries (n:=n) F' st'),
     incomingPulseMark data cols' F' st' h' c' p=incomingPulseMark data cols F st h c p := by
   subst N
-  simp only [initialHeightGraph_eq_reference] <;> intros <;> rfl
+  intro F F' cols cols' st st' h c h' c'
+  funext x
+  apply Subtype.ext
+  let t := (p:ℝ)⁻¹ * data.pulsePhase x
+  let read := fun g : M → CriticalEmbedding.E (d+(m+1)) =>
+    ‖pulseK data cols (realize (n := n) data cols g r slopes p μp m) (x,t)‖
+  have hF : F' = F := initialHeightGraph_eq_reference (N := d+(m+1)) rfl δ u v
+  exact congrArg read hF
 
 #print axioms critical_heightGraph_original
 #print axioms original_slot_budget_iff
