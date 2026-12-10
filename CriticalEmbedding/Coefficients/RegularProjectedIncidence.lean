@@ -85,7 +85,7 @@ theorem regularProjectionGerm (S : P×Z → Y) (a : P) (u : Z) (zero : S (a,u)=0
       refine ⟨(p,t-T (A p)),?_⟩
       rw [expr]
       exact Prod.ext rfl (by dsimp; abel)
-  let e : P×Z ≃L[ℝ] P×Z := (LinearEquiv.ofBijective L.toLinearMap bij).toContinuousLinearEquiv
+  let e : (P×Z) ≃L[ℝ] (P×Z) := (LinearEquiv.ofBijective L.toLinearMap bij).toContinuousLinearEquiv
   have de : HasFDerivAt H (e : P×Z →L[ℝ] P×Z) (a,u) := dH
   have sH : ContDiffAt ℝ ∞ H (a,u) := contDiff_fst.contDiffAt.prodMk (T.contDiff.contDiffAt.comp _ sm)
   let chart : OpenPartialHomeomorph (P×Z) (P×Z) := sH.toOpenPartialHomeomorph H (f' := e) de (by simp)
@@ -175,7 +175,7 @@ theorem regularProjectionGerm (S : P×Z → Y) (a : P) (u : Z) (zero : S (a,u)=0
       ∃ O : Set P,IsOpen O ∧ a∈O ∧ ContDiffOn ℝ ∞ m O ∧ ContDiffOn ℝ ∞ G O ∧
         ∀ p∈O,Surjective (fderiv ℝ G p) := by
     have invert : ∀ᶠ q in 𝓝 (a,u), fderiv ℝ H q ∈
-        range ((↑) : (P×Z ≃L[ℝ] P×Z) → (P×Z →L[ℝ] P×Z)) :=
+        range ((↑) : ((P×Z) ≃L[ℝ] (P×Z)) → (P×Z →L[ℝ] P×Z)) :=
       (sH.continuousAt_fderiv (by simp)).tendsto (de.fderiv.symm ▸ e.nhds)
     have hits : Tendsto inv (𝓝 a) (𝓝 (a,u)) := m0 ▸ invSm.continuousAt.tendsto
     have graphs : Tendsto (fun p => (p,m p)) (𝓝 a) (𝓝 (a,u)) := by
@@ -258,7 +258,7 @@ theorem normalizedMarkLift_of_ker_le_radial {Y : Type*} [NormedAddCommGroup Y] [
   have left := dRead.unique dId
   have dPivot : HasFDerivAt (pivot ∘ f) (pivot.comp (fderiv ℝ f k)) k :=
     pivot.hasFDerivAt.comp k sm.hasFDerivAt
-  have dConst : HasFDerivAt (pivot ∘ f) 0 k := by
+  have dConst : HasFDerivAt (pivot ∘ f) (0 : ProjectorModel n h →L[ℝ] ℝ) k := by
     rw [exactPivot]
     exact hasFDerivAt_const (1:ℝ) k
   have kill := dPivot.unique dConst
@@ -391,14 +391,14 @@ theorem NativeOptionalFramesOn.regular_projected_root_with_frame (hn : 100≤n) 
   let S (p : Par×Model) : Frm := H (insertMark p)
   have liftSm : ContDiff ℝ ∞ lift := Equatorial.normalizedMarkLift_smooth basis j
   have smoothInsert : ContDiff ℝ ∞ insertMark := contDiff_fst.prodMk (liftSm.comp contDiff_snd)
-  have hS : ContDiffAt ℝ ∞ S (a,k) := hH.comp (a,k) smoothInsert.contDiffAt
+  have hS : ContDiffAt ℝ ∞ S (a,k) := ContDiffAt.comp (f := insertMark) (g := H) (a,k) hH smoothInsert.contDiffAt
   have para : Surjective (fderiv ℝ (fun q => S (q,k)) a) :=
     originalParameterDerivative_onto (n := n) (M := M) (pos := pos) (Nmin := Nmin) seed x D raw z sf ds b lo hi pulse a fr u live rank detect
   let B : Ang×Nrm x →L[ℝ] Frm := fderiv ℝ (fun v => H (a,v)) u
   have dH : DifferentiableAt ℝ (fun v : Ang×Nrm x => H (a,v)) u := (hH.differentiableAt (by simp)).comp u
     (hasFDerivAt_prodMk_right (𝕜 := ℝ) a u).differentiableAt
   have dMark : fderiv ℝ (fun v => S (a,v)) k=B.comp (fderiv ℝ lift k) :=
-    (dH.hasFDerivAt.comp k ((liftSm.differentiable (by simp) k).hasFDerivAt)).fderiv
+    (HasFDerivAt.comp (f := lift) (g := fun v => H (a,v)) k dH.hasFDerivAt ((liftSm.differentiable (by simp) k).hasFDerivAt)).fderiv
   have hB : B.toLinearMap.ker=Submodule.span ℝ {(0,u.2)} :=
     originalMarkDerivative_ker (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
       seed x D raw z m ρ sf θ d ds b lo hi ε δ C pulse
