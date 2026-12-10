@@ -46,11 +46,11 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
-  {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (b : Module.Basis (Fin n) ℝ Model) («D» : NativeInventory IM M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
   {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
   (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
 
@@ -63,7 +63,7 @@ local notation "Raw" => (Fin (4*n) → FourEnergy →L[ℝ] Amb)
 local notation "lo₄" => materialPulseLower 4
 local notation "hi₄" => materialPulseUpper 4
 
-variable (σ : RetainedSite n (D.beforePulse+1) → M → ℝ)
+variable (σ : RetainedSite n («D».beforePulse+1) → M → ℝ)
   (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb)
   (fields : ReferencePulseFields (f := f) weight weak)
 
@@ -72,31 +72,31 @@ open Installation.TerminalMetricBudget.InstalledPacket
 
 private local instance normalComplete (x : M) : CompleteSpace (Nrm x) := FiniteDimensional.complete ℝ _
 
-local notation "Ax" => Fin (D.beforePulse+1)
+local notation "Ax" => Fin («D».beforePulse+1)
 local notation "Radius" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
 local notation "ord₄" => (materialPulseInterval 4).2.1.le
 local notation "zeroTime" => (fun _ : M => (⟨0,by simp⟩ : Pulse))
 
 variable (B : M×ℝ → Arr)
-  (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord₄ Radius B) (q : Raw)
-local notation "Table" t => electedFourierTable D raw z m ρ sf θ d ds ε δ C code seed ord₄ Radius B spray q t
-local notation "Debit" o p t s => electedInnerDebit D raw z m ρ sf θ d ds ε δ C code σ weight weak fields
+  (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord₄ Radius B) (q : Raw)
+local notation "Table" t:arg => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord₄ Radius B spray q t
+local notation "Debit" o:arg p:arg t:arg s:arg => electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C code σ weight weak fields
   (fun _ _ => 1) o p t s
 local notation "anchor" => Table zeroTime
 local notation "reference" => Debit (fun _ => 1) 1 1 1
 
 variable {ι : Type*} [Fintype ι] (atlas : BufferedScalarAtlas ι n M)
-local notation "invAt" a => ((atlas.chart a).symm : Model → M)
-local notation "atTable" a t => terminalFourierChartData (Table t) (invAt a)
-local notation "atDebit" a o p t s => terminalDebitChartData (Debit o p t s) (invAt a)
-local notation "base" a => terminalDebitChartData reference (invAt a)
+local notation "invAt" a:arg => ((atlas.chart a).symm : Model → M)
+local notation "atTable" a:arg t:arg => terminalFourierChartData (Table t) (invAt a)
+local notation "atDebit" a:arg o:arg p:arg t:arg s:arg => terminalDebitChartData (Debit o p t s) (invAt a)
+local notation "base" a:arg => terminalDebitChartData reference (invAt a)
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
-local notation "WindowAt" a => Window (Register n) (Installation.TerminalMetricBudget.InstalledPacket.Label (base a))
-  (Fin D.beforePulse) (Fin 2) n (criticalDim n) (criticalDim n)
-local notation "EventAt" a => MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label (base a)) (criticalDim n)
-local notation "Split" => (∀ x : M, WithLp 2 (CriticalEmbedding.E (D.beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target)
+local notation "WindowAt" a:arg => Window (Register n) (Installation.TerminalMetricBudget.InstalledPacket.Label (base a))
+  (Fin «D».beforePulse) (Fin 2) n (criticalDim n) (criticalDim n)
+local notation "EventAt" a:arg => MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label (base a)) (criticalDim n)
+local notation "Split" => (∀ x : M, WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target)
 
-variable {D raw z m ρ sf θ d ds ε δ C code seed σ weight weak fields B spray q atlas}
+variable {«D» raw z m ρ sf θ d ds ε δ C code seed σ weight weak fields B spray q atlas}
 
 /-- The actual two Fourier coefficients in each harmonic have the same
 weighted energy at any two times. Both sides use the identical material
@@ -109,20 +109,20 @@ theorem elected_chart_preserves_energy (a : ι) (t t' : M → Pulse) :
     (‖(Table τ).cosAccel i x j‖^2+‖(Table τ).sinAccel i x j‖^2)/
       (TerminalFourierData.harmonicOrder j : ℝ)^2
   have unit (τ : M → Pulse) : (1/2:ℝ)*energy τ=(1:ℝ)^2 :=
-    electedSliceColumn_energy D raw z m ρ sf θ d ds ε δ C code ord₄ Radius B spray q τ i x
+    electedSliceColumn_energy «D» raw z m ρ sf θ d ds ε δ C code ord₄ Radius B spray q τ i x
   change energy t'=energy t
   linarith only [unit t',unit t]
 
-private theorem chart_rows (a : ι) (t : M → Pulse) (o : Fin D.beforePulse → ℝ) (p r s : ℝ)
+private theorem chart_rows (a : ι) (t : M → Pulse) (o : Fin «D».beforePulse → ℝ) (p r s : ℝ)
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn) :
     (atTable a t).RowSeparation (atDebit a o p r s) := by
-  have sep := (electedInnerDebit_mean D raw z m ρ sf θ d ds ε δ C code seed σ weight weak fields
+  have sep := (electedInnerDebit_mean «D» raw z m ρ sf θ d ds ε δ C code seed σ weight weak fields
     (fun _ _ => 1) o p r s ord₄ B spray q t hn hz).1
   exact ⟨sep.master,sep.masterOpp,sep.residual,sep.residualOpp⟩
 
 /-- The weighted four-slot identity gives equality of the actual
 two-slot chart debits, including at points outside the residual mask. -/
-theorem elected_chart_terminal_debit (a : ι) (t t' : M → Pulse) (o : Fin D.beforePulse → ℝ) (p r s : ℝ)
+theorem elected_chart_terminal_debit (a : ι) (t t' : M → Pulse) (o : Fin «D».beforePulse → ℝ) (p r s : ℝ)
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
     (A : ℝ) (y v w : Model) :
     terminalDebit (atTable a t') (atDebit a o p r s) A y v w=
@@ -156,7 +156,7 @@ working window, including its inverse tangent lift. The scope of all
 quantified history inputs is after both stages of pricing. -/
 def ElectedTerminalReceiptAt (a : ι) (J : ℕ) (U : Set Model)
     (initial : EventAt a → ℝ) (history : HistoryPrices) (lead tail held : ℝ) : Prop :=
-  ∀ (o : Fin D.beforePulse → ℝ) (up rt strength : ℝ) (t : M → Pulse) (A : ℝ)
+  ∀ (o : Fin «D».beforePulse → ℝ) (up rt strength : ℝ) (t : M → Pulse) (A : ℝ)
     (L : Split) (phase size : Ax → M → ℝ) (w : WindowAt a),
     let T := atTable a t
     let H := atDebit a o up rt strength
@@ -169,8 +169,8 @@ def ElectedTerminalReceiptAt (a : ι) (J : ℕ) (U : Set Model)
     JetBudget J nativeScale w.domain w.observations w.residual (lead/held^2+tail*(w.eOld+w.t+w.μ)) ∧
       ∀ y∈w.domain,∀ v v',w.μ^2*w.main.mean (w.point y) v v'=terminalDebit T H A (w.point y) v v'
 
-local notation "Receipt" a J U initial history lead tail held =>
-  ElectedTerminalReceiptAt (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ)
+local notation "Receipt" a:arg J:arg U:arg initial:arg history:arg lead:arg tail:arg held:arg =>
+  ElectedTerminalReceiptAt («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ)
     (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code) (seed := seed) (σ := σ)
     (weight := weight) (weak := weak) (fields := fields) (B := B) (spray := spray) (q := q)
     (atlas := atlas) a J U initial history lead tail held
@@ -189,7 +189,7 @@ theorem elected_terminal_chart_receipt (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) �
   have ang (e) : ContDiffOn ℝ ∞ (materialEventPhase (atTable a zeroTime) (base a) e) U := by
     unfold materialEventPhase
     exact chart_reading_smooth hf a _ U chart
-  obtain ⟨K₀,hK,buy⟩ := native_four_part_entry_receipt (Donor := Fin D.beforePulse) (Copy := Fin 2)
+  obtain ⟨K₀,hK,buy⟩ := native_four_part_entry_receipt (Donor := Fin «D».beforePulse) (Copy := Fin 2)
     J (atTable a zeroTime) (base a) sep initial (tsupport (atlas.cutoff a)) U
     (atlas.compactCutoff a) opened inside ph ang nn
   refine ⟨K₀,hK,?_⟩
@@ -257,7 +257,7 @@ identity on the entire native chart domain. -/
 theorem elected_carried_terminal_receipt {a : ι} {J : ℕ} {U : Set Model}
     {initial : EventAt a → ℝ} {history : HistoryPrices} {lead tail held : ℝ}
     (paid : Receipt a J U initial history lead tail held)
-    (o : Fin D.beforePulse → ℝ) (up rt strength : ℝ) (t : M → Pulse) (A : ℝ)
+    (o : Fin «D».beforePulse → ℝ) (up rt strength : ℝ) (t : M → Pulse) (A : ℝ)
     (L : Split) (phase size : Ax → M → ℝ) (old : M → Target) (starting : WindowAt a) :
     let T := atTable a t
     let H := atDebit a o up rt strength
