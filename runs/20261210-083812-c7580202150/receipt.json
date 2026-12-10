@@ -1,0 +1,76 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-1796891892442",
+  "timestamp_utc": "2026-12-10T08:38:44Z",
+  "commit_sha": "d33df87a69dda63527ead3cb6f4ed1724ef9941c",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 3,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeMaterialMarkSections"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.LocalMarkSectionAt.comp",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.LocalMarkSectionAt.image_mem_nhds",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.LocalMarkSectionAt.prod",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.compact_section_cover",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.compact_section_predicate_cover",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.finite_marked_floor",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.chartPulseLift_continuous",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.chartPulseLift_center",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.chartPulseAt_lift",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.chartPulseAt_has_section",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.inverse_charts_pulse_section",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.sprayPulse_section",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_pulse_mark_section"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeMaterialMarkSections.lean": {
+      "bytes": 12925,
+      "git_blob_sha": "dfa0a8b280df39c75c6a70a014987c521aa21d7f"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeMaterialMarkSections",
+      "exit_code": 0,
+      "duration_sec": 7.29,
+      "output_bytes": 2446
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.72,
+      "output_bytes": 7441
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 40.41
+}

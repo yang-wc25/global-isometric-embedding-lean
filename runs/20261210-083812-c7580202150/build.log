@@ -1,0 +1,143 @@
+$ lake build CriticalEmbedding.Coefficients.NativeMaterialMarkSections
+[exit=0 duration=7.29s]
+⚠ [2616/2616] Built CriticalEmbedding.Coefficients.NativeMaterialMarkSections (4.2s)
+warning: CriticalEmbedding/Coefficients/NativeMaterialMarkSections.lean: imports `Mathlib.Geometry.Manifold.Instances.Icc` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/NativeMaterialMarkSections.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/NativeMaterialMarkSections.lean:158:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/Coefficients/NativeMaterialMarkSections.lean:162:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CriticalEmbedding/Coefficients/NativeMaterialMarkSections.lean:224:42: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Coefficients/NativeMaterialMarkSections.lean:228:40: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Coefficients/NativeMaterialMarkSections.lean:224:42: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/Coefficients/NativeMaterialMarkSections.lean:228:40: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: CriticalEmbedding/Coefficients/NativeMaterialMarkSections.lean:250:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.inverse_charts_pulse_section' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/NativeMaterialMarkSections.lean:251:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_pulse_mark_section' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2616 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=4.72s]
+@CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.LocalMarkSectionAt.comp : ∀ {X : Type u_1} {Y : Type u_2}
+  {Z : Type u_3} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] [inst_2 : TopologicalSpace Z] {p : X → Y}
+  {q : Y → Z} {a : X},
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.LocalMarkSectionAt q (p a) →
+    CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.LocalMarkSectionAt p a →
+      CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.LocalMarkSectionAt (q ∘ p) a
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.LocalMarkSectionAt.comp' depends on axioms: [propext,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.LocalMarkSectionAt.image_mem_nhds : ∀ {X : Type u_1}
+  {Y : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] {p : X → Y} {a : X},
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.LocalMarkSectionAt p a →
+    ∀ {V : Set X}, V ∈ nhds a → p '' V ∈ nhds (p a)
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.LocalMarkSectionAt.image_mem_nhds' depends on axioms: [propext,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.LocalMarkSectionAt.prod : ∀ {X : Type u_1} {Y : Type u_2}
+  [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] {X' : Type u_3} {Y' : Type u_4}
+  [inst_2 : TopologicalSpace X'] [inst_3 : TopologicalSpace Y'] {p : X → Y} {q : X' → Y'} {a : X} {a' : X'},
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.LocalMarkSectionAt p a →
+    CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.LocalMarkSectionAt q a' →
+      CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.LocalMarkSectionAt (Prod.map p q) (a, a')
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.LocalMarkSectionAt.prod' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.compact_section_cover : ∀ {Y : Type u_1}
+  [inst : TopologicalSpace Y] {ι : Type u_2} {Z : ι → Type u_3} [inst_1 : (i : ι) → TopologicalSpace (Z i)]
+  (p : (i : ι) → Z i → Y) (center : (i : ι) → Z i) (U : (i : ι) → Set (Z i)),
+  (∀ (i : ι), CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.LocalMarkSectionAt (p i) (center i)) →
+    (∀ (i : ι), U i ∈ nhds (center i)) →
+      ∀ (K : Set Y),
+        IsCompact K →
+          (∀ y ∈ K, ∃ i, p i (center i) = y) →
+            ∃ s V, (∀ (i : ι), IsOpen (V i) ∧ p i (center i) ∈ V i ∧ V i ⊆ p i '' U i) ∧ K ⊆ ⋃ i ∈ s, V i
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.compact_section_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.compact_section_predicate_cover : ∀ {Y : Type u_1}
+  [inst : TopologicalSpace Y] {ι : Type u_2} {Z : ι → Type u_3} [inst_1 : (i : ι) → TopologicalSpace (Z i)]
+  (p : (i : ι) → Z i → Y) (center : (i : ι) → Z i) (U : (i : ι) → Set (Z i)),
+  (∀ (i : ι), CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.LocalMarkSectionAt (p i) (center i)) →
+    (∀ (i : ι), U i ∈ nhds (center i)) →
+      ∀ (K : Set Y),
+        IsCompact K →
+          (∀ y ∈ K, ∃ i, p i (center i) = y) →
+            ∀ (test : ι → Y → Prop),
+              (∀ (i : ι), ∀ x ∈ U i, test i (p i x)) →
+                ∃ s V,
+                  (∀ (i : ι), IsOpen (V i) ∧ p i (center i) ∈ V i ∧ V i ⊆ p i '' U i) ∧
+                    (∀ (i : ι), ∀ y ∈ V i, test i y) ∧ K ⊆ ⋃ i ∈ s, V i
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.compact_section_predicate_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.finite_marked_floor : ∀ {ι : Type u_1} (s : Finset ι)
+  (price : ι → ℝ), (∀ i ∈ s, 0 < price i) → ∃ κ, 0 < κ ∧ ∀ i ∈ s, κ ≤ price i
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.finite_marked_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.chartPulseLift_continuous : ∀ (t : ℝ),
+  Continuous (CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.chartPulseLift t)
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.chartPulseLift_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.chartPulseLift_center : ∀ (t : ℝ),
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.chartPulseLift t
+      (CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.chartPulseAt t) =
+    t
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.chartPulseLift_center' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.chartPulseAt_lift : ∀ (t : ℝ) (p : ↑(Set.Icc 0 1)),
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.chartPulseAt
+      (CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.chartPulseLift t p) =
+    p
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.chartPulseAt_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.chartPulseAt_has_section : ∀ (t : ℝ),
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.LocalMarkSectionAt
+    CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.chartPulseAt t
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.chartPulseAt_has_section' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.inverse_charts_pulse_section : ∀ {M : Type u_1} {T : Type u_2}
+  {E : Type u_3} {H : Type u_4} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace T] [inst_2 : TopologicalSpace E]
+  [inst_3 : TopologicalSpace H] (e : OpenPartialHomeomorph M E) (g : OpenPartialHomeomorph T H) (x : E × ℝ × H),
+  x.1 ∈ e.target →
+    x.2.2 ∈ g.target →
+      CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.LocalMarkSectionAt
+        (fun v =>
+          ((↑e.symm v.1, CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.chartPulseAt v.2.1), ↑g.symm v.2.2))
+        x
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.inverse_charts_pulse_section' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.sprayPulse_section : ∀ {lo hi : ℝ} (ord : lo ≤ hi)
+  (t : ↑(Set.Icc 0 1)),
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.LocalMarkSectionAt
+    (CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.affineMarkPulse lo hi ord) t
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.sprayPulse_section' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_pulse_mark_section : ∀ {M : Type u_1} {A : Type u_2}
+  [inst : TopologicalSpace M] [inst_1 : TopologicalSpace A] {lo hi : ℝ} (ord : lo ≤ hi) (v : (M × ↑(Set.Icc 0 1)) × A),
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.LocalMarkSectionAt
+    (fun y => (y.1.1, y.2, CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.affineMarkPulse lo hi ord y.1.2)) v
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_pulse_mark_section' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
