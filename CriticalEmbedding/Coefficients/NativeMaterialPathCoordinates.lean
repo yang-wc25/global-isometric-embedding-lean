@@ -12,6 +12,9 @@ coordinates preserves every Fourier equation and every individual
 radius, including the distinguished zero-polynomial subspace. -/
 
 noncomputable section
+set_option maxHeartbeats 1600000
+set_option synthInstance.maxHeartbeats 100000
+set_option backward.isDefEq.respectTransparency false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -64,7 +67,8 @@ theorem changeColumns_entry (T : F →L[ℝ] V) (a : EnergyColumnSpace F) (i : F
 theorem normal_column_norm (N : Submodule ℝ V) (a : EnergyColumnSpace N) :
     ‖changeColumns N.subtypeL a‖=‖a‖ := by
   have sq : ‖changeColumns N.subtypeL a‖^2=‖a‖^2 := by
-    rw [PiLp.norm_sq_eq_of_L2,PiLp.norm_sq_eq_of_L2]
+    rw [PiLp.norm_sq_eq_of_L2 _ (changeColumns N.subtypeL a),
+      PiLp.norm_sq_eq_of_L2 _ a]
     apply Finset.sum_congr rfl
     intro i _
     rw [changeColumns_entry]
@@ -75,7 +79,8 @@ theorem normal_column_rank (N : Submodule ℝ V) (a : EnergyColumnSpace N) :
     Module.finrank ℝ ((energyColumnEquiv (V := V)).symm (changeColumns N.subtypeL a)).range =
       Module.finrank ℝ ((energyColumnEquiv (V := N)).symm a).range := by
   rw [changeColumns_linear,LinearMap.range_comp]
-  exact (((energyColumnEquiv (V := N)).symm a).range.equivMapOfInjective N.subtype Subtype.val_injective).finrank_eq.symm
+  exact (Submodule.equivMapOfInjective N.subtype Subtype.val_injective
+    ((energyColumnEquiv (V := N)).symm a).range).finrank_eq.symm
 
 theorem normal_columns_read_back (N : Submodule ℝ V) (a : EnergyColumnSpace N) :
     changeColumns N.orthogonalProjectionOnto (changeColumns N.subtypeL a)=a := by
@@ -112,7 +117,7 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
-local notation "Angles" => Torus (n/20)
+local notation "Angles" => (Fin (n/20) → Real.Angle)
 local notation "Freq" => Frequency (n/20)
 local notation "Arr" => FourColumnFamily n Amb
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
@@ -171,14 +176,14 @@ local notation "Pair" y:max => nativeGoodPairArrow (n := n) (M := M) (pos := pos
 variable {b «D» raw z m ρ sf θ d ds ε δ C code seed g e «λ₀» R hR}
 
 private def liftState (y : Slo) : C(Intr y, Arr × Pol) where
-  toFun p := (fun i => changeColumns (Nrm y.1).subtypeL (p.1 i),fun j => liftPoly «D» y.1 (p.2 j))
+  toFun p := (fun i => changeColumns (Nrm y.1).subtypeL (p.1 i),fun j => liftPoly «D» (f := f) y.1 (p.2 j))
   continuous_toFun := (continuous_pi (fun i => (changeColumns (Nrm y.1).subtypeL).continuous.comp
     ((continuous_apply i).comp continuous_fst))).prodMk (continuous_pi (fun j => by
       change Continuous (fun p : Intr y => (Nrm y.1).subtypeL.comp ((p.2 j).comp (ProbeRetraction.original «D» y.1)))
       exact continuous_const.clm_comp (((continuous_apply j).comp continuous_snd).clm_comp continuous_const)))
 
 private def readState (y : Slo) : C(Arr × Pol, Intr y) where
-  toFun p := (fun i => changeColumns (Nrm y.1).orthogonalProjectionOnto (p.1 i),fun j => compressPoly «D» y.1 (p.2 j))
+  toFun p := (fun i => changeColumns (Nrm y.1).orthogonalProjectionOnto (p.1 i),fun j => compressPoly «D» (f := f) y.1 (p.2 j))
   continuous_toFun := (continuous_pi (fun i => (changeColumns (Nrm y.1).orthogonalProjectionOnto).continuous.comp
     ((continuous_apply i).comp continuous_fst))).prodMk (continuous_pi (fun j => by
       change Continuous (fun p : Arr × Pol => (Nrm y.1).orthogonalProjectionOnto.comp
@@ -193,7 +198,7 @@ private theorem read_lift (y : Slo) (p : Intr y) : readY y (liftY y p)=p := by
   · funext i
     exact normal_columns_read_back (Nrm y.1) (p.1 i)
   · funext j
-    exact compress_liftPoly «D» y.1 (p.2 j)
+    exact compress_liftPoly «D» (f := f) y.1 (p.2 j)
 
 private theorem lift_read (y : Slo) (p : Sect y) : liftY y (readY y p.val)=p.val := by
   apply Prod.ext
@@ -211,12 +216,12 @@ private theorem liftedGood_iff (y : Slo) (p : Intr y) :
       (normal_columns_read_back (Nrm y.1) (p.1 i))
     rw [changeColumns_operator] at eq
     exact eq
-  have U : (fun j => compressPoly «D» y.1 ((liftY y p).2 j))=p.2 := funext fun j => compress_liftPoly «D» y.1 (p.2 j)
+  have U : (fun j => compressPoly «D» (f := f) y.1 ((liftY y p).2 j))=p.2 := funext fun j => compress_liftPoly «D» (f := f) y.1 (p.2 j)
   change ((∀ i,3≤Module.finrank ℝ ((energyColumnEquiv (V := Amb)).symm (changeColumns (Nrm y.1).subtypeL (p.1 i))).range) ∧
     ∀ k,Surjective (indexedOperator (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (f := f)
       (code := code) «D» raw z sf ds m ρ θ d δ C ε e.fourier y.1 y.2
       (fun i => ((Nrm y.1).orthogonalProjectionOnto.comp (energyColumnOperator ((liftY y p).1 i))).toLinearMap)
-      (fun j => compressPoly «D» y.1 ((liftY y p).2 j)) k)) ↔ _
+      (fun j => compressPoly «D» (f := f) y.1 ((liftY y p).2 j)) k)) ↔ _
   simp_rw [normal_column_rank,B,U]
   rfl
 
@@ -237,7 +242,7 @@ def materialGoodCoordinates (y : Slo) : Sect y ≃ₜ IntGood y := by
     · change projectColumns (Nrm y.1).starProjection (changeColumns (Nrm y.1).subtypeL (u.1 i))=_
       rw [←ambient_columns_read_back,normal_columns_read_back]
     · funext j
-      change liftPoly «D» y.1 (compressPoly «D» y.1 (liftPoly «D» y.1 (u.2 j)))=_
+      change liftPoly «D» (f := f) y.1 (compressPoly «D» (f := f) y.1 (liftPoly «D» (f := f) y.1 (u.2 j)))=_
       rw [compress_liftPoly]
     · exact (liftedGood_iff (e := e) y u).mpr q.property
   · intro p
@@ -261,11 +266,11 @@ theorem materialGoodCoordinates_zero (y : Slo) (p : Sect y) :
   constructor
   · intro small
     have restore := congrArg Prod.snd (lift_read (e := e) («λ₀» := «λ₀») (R := R) (hR := hR) y p)
-    change (fun j => liftPoly «D» y.1 ((Ecoord y p).val.2 j))=p.val.2 at restore
+    change (fun j => liftPoly «D» (f := f) y.1 ((Ecoord y p).val.2 j))=p.val.2 at restore
     rw [small] at restore
     exact restore.symm.trans (by funext j; ext v; simp [liftPoly])
   · intro small
-    change (fun j => compressPoly «D» y.1 (p.val.2 j))=0
+    change (fun j => compressPoly «D» (f := f) y.1 (p.val.2 j))=0
     rw [small]
     funext j
     ext v
