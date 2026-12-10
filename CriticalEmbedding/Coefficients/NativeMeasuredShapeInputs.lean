@@ -342,7 +342,7 @@ theorem funded_measured_shape_in_room (a : M) (center : Model) (start : Local) (
   have phasePaid := contMDiff_pi_module_iff.mp solve.2.1
   have φ (r : Fin bCount) : ContDiffOn ℝ ∞ (cd.phase r) Ω :=
     ((phasePaid r.castSucc).comp_contMDiffOn smoothC).contDiffOn
-  have ψ : ContDiffOn ℝ ∞ cd.pulsePhase Ω :=
+  have pulsePhaseSmooth : ContDiffOn ℝ ∞ cd.pulsePhase Ω :=
     ((phasePaid (Fin.last bCount)).comp_contMDiffOn smoothC).contDiffOn
   have cost := rec.2.2.2.1
   have cost₀ : JetBudget (j+2) nativeScale w₀.domain w₀.observations (w₀.μ⁻¹ • w₀.Z) divided :=
@@ -393,7 +393,7 @@ theorem funded_measured_shape_in_room (a : M) (center : Model) (start : Local) (
     exact critDoors
   have after := use ok doorAt
   unfold measuredPolarFrame at fixed ⊢
-  refine ⟨after ?_ ?_ ?_ ?_ cut φ ψ (nativePosition (Fout ∘ (pull i)) center terminalWidth)
+  refine ⟨after ?_ ?_ ?_ ?_ cut φ pulsePhaseSmooth (nativePosition (Fout ∘ (pull i)) center terminalWidth)
     ((w₀.scale:ℝ)⁻¹ • (Fout-pre) ((pull i) center)) rec.2.2.2.2.2.2.1 nativeSm⟩
   · simpa only [same] using lowerReads
   · simpa only [same] using fixed
