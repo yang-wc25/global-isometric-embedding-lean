@@ -73,7 +73,7 @@ private local instance normalComplete (x : M) : CompleteSpace (Nrm x) := FiniteD
 
 local notation "Ax" => Fin («D».beforePulse+1)
 local notation "Radius" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
-local notation "ord₄" => (materialPulseInterval 4).2.1.le
+local notation "ord₄" => le_of_lt (And.left (And.right (materialPulseInterval 4)))
 local notation "zeroTime" => (fun _ : M => (⟨0,by simp⟩ : Pulse))
 
 variable (B : M×ℝ → Arr)

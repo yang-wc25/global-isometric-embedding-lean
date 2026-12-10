@@ -139,7 +139,7 @@ local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
 local notation "chart" c:max => nativeIntegerHeldChart b c «D» raw z m ρ θ d ds δ C code ε
 local notation "hold" => nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε
 local notation "Bop" => originalSlowCompression seed «D» raw z m ρ sf θ d ds lo hi ε δ C code
-local notation "angle" y:max => (fun j : Fin (n/20) => ((y.2.1 j : ℝ) : Real.Angle))
+local notation "angle" y:max => (fun j : Fin (n/20) => ((Prod.fst (Prod.snd y) j : ℝ) : Real.Angle))
 
 /-- Matrix on an unrestricted chart coordinate for the pulse and the
 lifted angles, with the moving normal outputs projected onto the anchor

@@ -132,7 +132,7 @@ local notation "Moving" radius B => MovingOriginalStressMarks «D» raw z m ρ s
   (lo := lo) (hi := hi) radius B
 local notation "UnitAt" radius B => movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
   (lo := lo) (hi := hi) g radius B
-local notation "S" P p a => (a,((P).rawRead (p,a)).2)
+local notation "S" P p a => (a,Prod.snd ((P).rawRead (p,a)))
 local notation "Cmp" P p a ha imm => (P).cubicCompression b p (S P p a) ((P).within_support (materialRawDecode p,a) ha) imm
 local notation "Register" P s => Submodule.span ℝ (Set.range ((P).cubicBeta s))
 local notation "Forms" P s => materialCubicHeld ((P).cubicOperator b s)
@@ -140,8 +140,8 @@ private local instance formGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
 local notation "Names" => completeOutputOrder «D».beforePulse (n-1)
-local notation "NB" imm μ => (fun x => originalGaussianBasis (f := f) imm (μ x).1.1)
-local notation "TC" μ => (fun x => originalGaussianTangent b (μ x).1.1)
+local notation "NB" imm μ => (fun x => originalGaussianBasis (f := f) imm (Prod.fst (Prod.fst (μ x))))
+local notation "TC" μ => (fun x => originalGaussianTangent b (Prod.fst (Prod.fst (μ x))))
 
 
 section Program
@@ -153,9 +153,9 @@ variable {«D» raw z m ρ sf θ d ds ε δ C code} {ord : lo≤hi} {radius : Ol
     (originalMaterialPivot pivot) (P.cubicBeta (S P q a)) (P.cubicMask (S P q a)) n}
 local notation "Z" => ((Parameter×ChartSpace) × CubicKernelCoordinates (Cmp P q a ha imm).ker)
 local notation "Groups" => Fin (n/(17*96))
-local notation "Mark" w:arg => sprayMark ord (μ (w).1.2)
-local notation "At" w:arg => S P (w).1.1 (w).1.2
-local notation "CmpAt" w:arg hx:arg => Cmp P (w).1.1 (w).1.2 hx imm
+local notation "Mark" w:arg => sprayMark ord (μ (Prod.snd (Prod.fst w)))
+local notation "At" w:arg => S P (Prod.fst (Prod.fst w)) (Prod.snd (Prod.fst w))
+local notation "CmpAt" w:arg hx:arg => Cmp P (Prod.fst (Prod.fst w)) (Prod.snd (Prod.fst w)) hx imm
 local notation "Target" L:arg => P.continuedGaussianTarget b q a ha imm Names (NB imm μ) (TC μ) (L).u (L).right (L).left
 
 
