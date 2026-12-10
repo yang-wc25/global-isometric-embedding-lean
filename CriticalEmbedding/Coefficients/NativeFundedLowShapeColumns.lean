@@ -1,5 +1,5 @@
-import CriticalEmbedding.Coefficients.NativeFundedShapeJetWindow
-import CriticalEmbedding.Endpoint.CompleteFramePrices
+import CriticalEmbedding.Convergence.PhysicalShapeRowInverse
+import CriticalEmbedding.Endpoint.RealizedShapeHistory
 
 /-! The low comparison radius is fixed at two. The original column is
 the gained transported unit axis of the old frame. The change to the
@@ -75,10 +75,10 @@ private theorem project_one_jet {A B : Type*} [NormedAddCommGroup A] [NormedSpac
     (unit : ‖L‖≤1) {x : X} (hx : x∈S) :
     DifferentiableAt ℝ (L ∘ H) x ∧ ‖L (H x)‖≤cap ∧ ‖fderiv ℝ (L ∘ H) x‖≤cap := by
   have dh : DifferentiableAt ℝ H x := (paid.1.contDiffAt (opened.mem_nhds (sub hx))).differentiableAt_one
-  have z : ‖H x‖≤cap := by simpa only [nativeScale,one_pow,one_mul,norm_iteratedFDeriv_zero]
-    using paid.2.2 0 (Nat.zero_le _) x hx
-  have d : ‖fderiv ℝ H x‖≤cap := by simpa only [nativeScale,one_pow,one_mul,norm_iteratedFDeriv_one]
-    using paid.2.2 1 le_rfl x hx
+  have z : ‖H x‖≤cap := by
+    simpa only [nativeScale,one_pow,one_mul,norm_iteratedFDeriv_zero] using (paid.2.2 0 (Nat.zero_le _) x hx)
+  have d : ‖fderiv ℝ H x‖≤cap := by
+    simpa only [nativeScale,one_pow,one_mul,norm_iteratedFDeriv_one] using (paid.2.2 1 le_rfl x hx)
   have comp := L.hasFDerivAt.comp x dh.hasFDerivAt
   refine ⟨comp.differentiableAt,
     (L.le_opNorm _).trans ((mul_le_of_le_one_left (norm_nonneg _) unit).trans z),?_⟩
@@ -131,29 +131,37 @@ theorem exists_funded_low_shape_columns (hist : ShapePrices) :
     abel
   obtain ⟨smold,limit⟩ := prev i y hy
   have hd := smold.hasFDerivAt.add (smooth.hasFDerivAt.const_smul w.μ)
+  have actual : HasFDerivAt ν
+      (fderiv ℝ (gainedOldColumn frame w.C i) y + w.μ • fderiv ℝ (A ∘ E) y) y := by
+    rw [eq]
+    exact hd
   have normOld := old_column_norm H i (v.observed hy)
   have value : ‖ν y‖≤2 := by
     rw [eq]
     exact (norm_add_le _ _).trans (by
       rw [norm_smul,Real.norm_eq_abs,abs_of_pos v.μ_pos]
-      linarith only [normOld,mul_le_mul_of_nonneg_left z v.μ_pos.le,tiny])
+      exact (add_le_add normOld ((mul_le_mul_of_nonneg_left z v.μ_pos.le).trans tiny)).trans
+        (by norm_num))
   have derivative : ‖fderiv ℝ ν y‖≤2 := by
-    rw [eq,hd.fderiv]
+    rw [actual.fderiv]
     exact (norm_add_le _ _).trans (by
       rw [norm_smul,Real.norm_eq_abs,abs_of_pos v.μ_pos]
-      linarith only [limit,mul_le_mul_of_nonneg_left one v.μ_pos.le,tiny])
+      exact (add_le_add limit ((mul_le_mul_of_nonneg_left one v.μ_pos.le).trans tiny)).trans
+        (by norm_num))
   have update : w.old+w.μ • (w.μ⁻¹ • w.Z)=w.old+w.Z := by
     rw [smul_smul,mul_inv_cancel₀ v.μ_pos.ne',one_smul]
   have absorb := absorbs y (v.observed hy)
   rw [update] at absorb
-  have same := (ReachedShape.translated_first_second F (w.old+w.Z) shift w.domain v.openDomain centered).1
-  refine ⟨eq.symm ▸ hd.differentiableAt,?_,value,derivative⟩
-  rw [same (v.observed hy)]
+  have same : fderiv ℝ F y = fderiv ℝ (w.old+w.Z) y :=
+    (centered.eventuallyEq_of_mem (v.openDomain.mem_nhds (v.observed hy))).fderiv_eq.trans
+      (fderiv_sub_const shift)
+  refine ⟨actual.differentiableAt,?_,value,derivative⟩
+  rw [same]
   exact terminal_carrier_column_normal w frame v.μ_pos y absorb i
 
 section Material
 
-private theorem affine_pull_first {r : Scale} {O S : Set X} {B : ℝ} {P : X→Y}
+private theorem affine_pull_first {r : Installation.TerminalMetricBudget.Scale} {O S : Set X} {B : ℝ} {P : X→Y}
     (w : Win) (opened : IsOpen O) (sub : MapsTo w.point S O)
     (paid : JetBudget 1 r O (w.point '' S) P B) (ratio : w.t=(w.scale:ℝ)/(r:ℝ))
     {y : X} (hy : y∈S) :
@@ -175,7 +183,7 @@ private theorem affine_pull_first {r : Scale} {O S : Set X} {B : ℝ} {P : X→Y
     _ = w.t*((r:ℝ)*‖fderiv ℝ P (w.point y)‖) := by rw [ratio]; field_simp [r.property.ne']
     _ ≤ w.t*B := mul_le_mul_of_nonneg_left mat nonneg
 
-private theorem gain_material_price {r : Scale} {O S : Set X} (opened : IsOpen O) (inside : S⊆O)
+private theorem gain_material_price {r : Installation.TerminalMetricBudget.Scale} {O S : Set X} (opened : IsOpen O) (inside : S⊆O)
     {C B : ℝ} (large : 1≤C) {cut : X→ℝ} (paid : JetBudget 1 r O S cut B) :
     JetBudget 1 r O S (fun y => 1-cut y+cut y/C) (1+B) := by
   have one : JetBudget 1 r O S (fun _ : X => (1:ℝ)) 1 := by
@@ -184,17 +192,53 @@ private theorem gain_material_price {r : Scale} {O S : Set X} (opened : IsOpen O
     interval_cases l <;> simp [norm_iteratedFDeriv_zero,norm_iteratedFDeriv_one]
   have cp := zero_lt_one.trans_le large
   have invbound : C⁻¹≤1 := (inv_le_one₀ cp).2 large
-  have coeff : |C⁻¹-1|≤1 := by rw [abs_of_nonpos (by linarith)]; linarith [inv_pos.mpr cp]
+  have coeff : |C⁻¹-1|≤1 := by
+    rw [abs_of_nonpos (sub_nonpos.mpr invbound)]
+    linarith [inv_pos.mpr cp]
   have eq : (fun y => 1-cut y+cut y/C)=(fun _ : X => (1:ℝ))+(C⁻¹-1) • cut := by
     funext y
     simp only [Pi.add_apply,Pi.smul_apply,smul_eq_mul,div_eq_mul_inv]
     ring
   rw [eq]
   exact (JetBudget.add opened inside one (JetBudget.const_smul opened inside _ paid)).le
-    (add_le_add_left (mul_le_of_le_one_left paid.2.1 coeff) _)
+    (add_le_add (le_refl (1:ℝ)) (mul_le_of_le_one_left paid.2.1 coeff))
 
-variable {M Rest : Type*} {m k : ℕ} [Fintype Rest] [TopologicalSpace M] [ChartedSpace X M]
-  [IsManifold 𝓘(ℝ,X) ∞ M]
+/-- Pulling a gained axis into the observation window costs exactly one
+width ratio. The two nonordinary kinds retain their unit gain. -/
+theorem funded_material_column_price {m : ℕ} {Rest : Type*}
+    (w : Win) (label : Fin m ⊕ (Unit ⊕ Rest)) (axis : X → Y) (χ : Fin m → X → ℝ)
+    {r : Installation.TerminalMetricBudget.Scale} {U : Set X}
+    (ratio : w.t = (w.scale:ℝ)/(r:ℝ)) (large : 1 ≤ w.C) (ho : IsOpen U)
+    (sub : MapsTo w.point w.observations U) {axes cut : ℝ} (cutNN : 0 ≤ cut)
+    (raw : JetBudget 1 r U (w.point '' w.observations) axis axes)
+    (cuts : ∀ j, JetBudget 1 r U (w.point '' w.observations) (χ j) cut)
+    (small : w.t * (2 * (1+cut) * axes) ≤ 1) :
+    let gain : X → ℝ := match label with
+      | .inl j => fun x => 1 - χ j x + χ j x / w.C
+      | .inr _ => fun _ => 1
+    let mat := fun x => gain x • axis x
+    ∀ y ∈ w.observations, DifferentiableAt ℝ (mat ∘ w.point) y ∧
+      ‖fderiv ℝ (mat ∘ w.point) y‖ ≤ 1 := by
+  intro gain mat y hy
+  have obs : w.point '' w.observations ⊆ U := by
+    rintro z ⟨x,hx,rfl⟩
+    exact sub hx
+  have gPrice : JetBudget 1 r U (w.point '' w.observations) gain (1+cut) := by
+    cases tag : label with
+    | inl j => simpa only [gain, tag] using gain_material_price ho obs large (cuts j)
+    | inr j =>
+      have one : JetBudget 1 r U (w.point '' w.observations) (fun _ : X => (1:ℝ)) 1 := by
+        refine ⟨contDiffOn_const,zero_le_one,?_⟩
+        intro l hl x hx
+        interval_cases l <;> simp [norm_iteratedFDeriv_zero,norm_iteratedFDeriv_one]
+      simpa only [gain, tag] using one.le (show (1:ℝ) ≤ 1+cut by linarith)
+  have full : JetBudget 1 r U (w.point '' w.observations) mat (2*(1+cut)*axes) := by
+    simpa only [mat,pow_one] using JetBudget.smul ho obs gPrice raw
+  have pull := affine_pull_first w ho sub full ratio hy
+  exact ⟨pull.1,pull.2.trans small⟩
+
+variable {M Rest : Type*} {m k : ℕ} [Fintype Rest] [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
+  [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M]
 
 /-- The actual post-pulse trajectory and the actual ordinary cutoff pay
 the derivative of the old gained axis with one full width ratio. The
@@ -204,7 +248,7 @@ theorem funded_recipe_old_columns (w : Win) (names : Fin q≃Fin m⊕(Unit⊕Res
     (seed : ∀ x,Q →ₗᵢ[ℝ] normalSpace (I:=𝓘(ℝ,X)) F x)
     (st : State M p) (carry : Carries (n:=n) F st) (loc : State X p)
     (e : OpenPartialHomeomorph M X) (U : Set X) (chart : st.InChart loc e U)
-    (r : Scale) (ratio : w.t=(w.scale:ℝ)/(r:ℝ)) (large : 1≤w.C)
+    (r : Installation.TerminalMetricBudget.Scale) (ratio : w.t=(w.scale:ℝ)/(r:ℝ)) (large : 1≤w.C)
     (ho : IsOpen U) (mapped : MapsTo w.point w.domain U)
     (op : IsOpen w.domain) (observed : w.observations⊆w.domain)
     (axes cut : ℝ) (cutNN : 0≤cut)
@@ -222,18 +266,10 @@ theorem funded_recipe_old_columns (w : Win) (names : Fin q≃Fin m⊕(Unit⊕Res
     | .inl j => fun x => 1-χ j (e.symm x)+χ j (e.symm x)/w.C
     | .inr _ => fun _ => 1
   have sub : MapsTo w.point w.observations U := fun _ h => mapped (observed h)
-  have obs : w.point '' w.observations ⊆ U := by rintro z ⟨x,hx,rfl⟩; exact sub hx
-  have gPrice : JetBudget 1 r U (w.point '' w.observations) gain (1+cut) := by
-    rcases tag : names i with j|j
-    · simpa only [gain,tag,Function.comp_apply] using gain_material_price ho obs large (cuts j)
-    · refine ⟨?_,by linarith,?_⟩
-      · simp only [gain,tag]; exact contDiffOn_const
-      · intro l hl x hx
-        interval_cases l <;> simp [gain,tag,norm_iteratedFDeriv_zero,norm_iteratedFDeriv_one,cutNN]
   let mat := fun x => gain x • axis x
-  have full : JetBudget 1 r U (w.point '' w.observations) mat (2*(1+cut)*axes) := by
-    simpa only [mat,pow_one] using JetBudget.smul ho obs gPrice (raw i)
-  have pull := affine_pull_first w ho sub full ratio hy
+  have pull : DifferentiableAt ℝ (mat ∘ w.point) y ∧ ‖fderiv ℝ (mat ∘ w.point) y‖ ≤ 1 :=
+    funded_material_column_price w (names i) axis (fun j => χ j ∘ e.symm)
+      ratio large ho sub cutNN (raw i) cuts small y hy
   have eq : EqOn (gainedOldColumn frame w.C i) (mat ∘ w.point) w.domain := by
     intro x hx
     have col : frame.frame x (basis i)=axis (w.point x) :=
@@ -249,7 +285,7 @@ theorem funded_recipe_old_columns (w : Win) (names : Fin q≃Fin m⊕(Unit⊕Res
   have germ := eq.eventuallyEq_of_mem (op.mem_nhds (observed hy))
   refine ⟨pull.1.congr_of_eventuallyEq germ,?_⟩
   rw [germ.fderiv_eq]
-  exact pull.2.trans small
+  exact pull.2
 
 end Material
 
