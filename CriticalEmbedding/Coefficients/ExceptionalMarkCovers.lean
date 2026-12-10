@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.OriginalProjectiveMarks
+import CriticalEmbedding.Coefficients.NativeSmoothSmallEndpoint
 
 /-! Projecting the nominated root covers to the actual energy product, or
 retaining their original first mark, gives the two absolute codimension
@@ -61,14 +62,14 @@ local notation "FC" => (Fin (2*n-1) → ℝ)
 local notation "axis" => fundedTorusAxis n
 local notation "layout" => CoupledQuint.measuring pos D.name
   (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
-local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
-local notation "Sols" => solvedScalarFamily layout ds base ε
+local notation "restoredBase₀" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
+local notation "Sols" => solvedScalarFamily layout ds restoredBase₀ ε
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 
 local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
-local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
+local notation "yAt" => (fun (v : Ang) => ((extChartAt I₀ x x,v,s.val) : Host))
 local notation "Row" => frameOptionalRow D raw z sf ds b x
 local notation "Read" => originalNominatedRead D raw z sf ds x s b
 local notation "Offset" => originalNominatedOffset x s c b
@@ -129,8 +130,6 @@ private theorem project_chart_family {T Z A : Type*} [NormedAddCommGroup T] [Nor
 section Open
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
-
-def allFourRankThree (a : FourColumnFamily n V) : Prop := ∀ i,3≤Module.finrank ℝ ((energyColumnEquiv (V := V)).symm (a i)).range
 
 theorem isOpen_allFourRankThree (n : ℕ) : IsOpen {a : FourColumnFamily n V | allFourRankThree a} := by
   let D := EuclideanSpace.basisFun (Fin 4) ℝ
