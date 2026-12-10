@@ -26,6 +26,18 @@ local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "Pos" => {d : ℝ // 0 < d}
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+set_option backward.isDefEq.respectTransparency false
+set_option quotPrecheck false
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxHeartbeats 180000
+@[reducible] private local instance spatialChartFormNorm (n : ℕ) : NormedAddCommGroup (ChartForm (E n)) :=
+  inferInstanceAs (NormedAddCommGroup (E n →L[ℝ] StrongDual ℝ (E n)))
+@[reducible] private local instance spatialChartFormSpace (n : ℕ) : NormedSpace ℝ (ChartForm (E n)) :=
+  inferInstanceAs (NormedSpace ℝ (E n →L[ℝ] StrongDual ℝ (E n)))
+
+private local instance spatialFinMetric (N : ℕ) : MetricSpace (Fin N) :=
+  (MetricSpace.induced (fun i : Fin N => (i.val : ℝ)) (Nat.cast_injective.comp Fin.val_injective) inferInstance).replaceTopology
+    (by ext s; simp [isOpen_discrete])
 
 /-- A finite positive atomic law need not have total mass one. -/
 def primaryAtomicLaw {K : ℕ} (mass : Fin K → ℝ) : Measure (Fin K) :=
@@ -297,18 +309,19 @@ theorem spatialPrimary_lattice_mass {h δ : ℝ} (hh : 0 < h)
 
 section Supports
 
-variable {ι : Type*} [Fintype ι]
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
+variable {«ι» : Type*} [Fintype «ι»]
 
 variable (space : C → ℝ) (nonneg : ∀ c, 0 ≤ space c)
   (G : C → GlobalSamplingPrimary Θ n M) (wave : C → Fin N → ℝ)
-  (site : Site) (m depth : ℕ) (K fee : ℝ)
+  (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (m depth : ℕ) (K fee : ℝ)
 local notation "cells" => fixedLabelCells (Fintype.card (C × Fin N))
 local notation "raw" => spatialPrimaryRaw R G
 local notation "law" => spatialPrimaryLaw R space
 local notation "waves" => fun i ↦ wave (spatialPrimaryIndex C N i).1 (spatialPrimaryIndex C N i).2
 
-variable (cost : SampledPrimaryCosts cells law id raw waves site m depth K fee)
+variable (cost : SampledPrimaryCosts (fixedLabelCells (Fintype.card (C × Fin N)))
+    (spatialPrimaryLaw R space) id (spatialPrimaryRaw R G)
+    (fun i ↦ wave (spatialPrimaryIndex C N i).1 (spatialPrimaryIndex C N i).2) site m depth K fee)
 
 theorem spatialPrimary_selected_weight :
     (cost.components cells law id raw waves).selected.weight = spatialPrimaryWeight R space G wave := rfl
@@ -316,7 +329,7 @@ theorem spatialPrimary_selected_weight :
 /-- Construct the global support cover from the actual source supports.
 The count comes from the geometric halo on the fixed tag inventory. -/
 def spatialPrimary_gridCover {J : Type*} [Fintype J]
-    (source : C → ι) (body : C → Set X) (tag : C → J) (chartOf : J → ι)
+    (source : C → «ι») (body : C → Set X) (tag : C → J) (chartOf : J → «ι»)
     (sourceEq : ∀ c, source c = chartOf (tag c))
     (origin : J → X) (mesh : J → Pos) (index : C → Fin n → ℤ)
     (unique : Injective (fun c ↦ (tag c, index c)))
@@ -373,47 +386,47 @@ end AngularRules
 
 section OriginalGaussianFamily
 
-variable {C Θ ι : Type*} [Fintype C] [Fintype ι] [T2Space M]
-variable {site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M}
+variable {C Θ «ι» : Type*} [Fintype C] [Fintype «ι»] [T2Space M]
+variable {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M}
 
 /-- The multicenter raw family can be made from the existing literal
 chart indicators; the extension and the Gaussian are not rebuilt. -/
-def spatialGaussianOriginal (D : C → Θ → FixedGaussianMaterial site) :
-    C → GlobalSamplingPrimary Θ n M := fun c ↦ FixedGaussianMaterial.family (D c)
+def spatialGaussianOriginal («D» : C → Θ → FixedGaussianMaterial site) :
+    C → GlobalSamplingPrimary Θ n M := fun c ↦ FixedGaussianMaterial.family («D» c)
 
-theorem spatialGaussianOriginal_fields (D : C → Θ → FixedGaussianMaterial site)
+theorem spatialGaussianOriginal_fields («D» : C → Θ → FixedGaussianMaterial site)
     (c : C) (θ : Θ) :
-    (spatialGaussianOriginal D c).realPosition θ = (D c θ).onManifold (D c θ).nativeReal ∧
-    (spatialGaussianOriginal D c).imagPosition θ = (D c θ).onManifold (D c θ).nativeImag :=
+    (spatialGaussianOriginal «D» c).realPosition θ = («D» c θ).onManifold («D» c θ).nativeReal ∧
+    (spatialGaussianOriginal «D» c).imagPosition θ = («D» c θ).onManifold («D» c θ).nativeImag :=
   ⟨rfl, rfl⟩
 
-theorem spatialGaussianOriginal_supports (D : C → Θ → FixedGaussianMaterial site)
+theorem spatialGaussianOriginal_supports («D» : C → Θ → FixedGaussianMaterial site)
     (c : C) (θ : Θ) :
-    tsupport ((spatialGaussianOriginal D c).realPosition θ) ⊆
-        (D c θ).chart.symm '' (D c θ).body ∧
-    tsupport ((spatialGaussianOriginal D c).imagPosition θ) ⊆
-        (D c θ).chart.symm '' (D c θ).body :=
-  ⟨(D c θ).real_spec.2.1, (D c θ).imag_spec.2.1⟩
+    tsupport ((spatialGaussianOriginal «D» c).realPosition θ) ⊆
+        («D» c θ).chart.symm '' («D» c θ).body ∧
+    tsupport ((spatialGaussianOriginal «D» c).imagPosition θ) ⊆
+        («D» c θ).chart.symm '' («D» c θ).body :=
+  ⟨(«D» c θ).real_spec.2.1, («D» c θ).imag_spec.2.1⟩
 
 /-- A common spatial body may contain the angle-dependent original
 cutoff bodies. Exterior zero follows from those actual placements. -/
-theorem spatialGaussianOriginal_off (D : C → Θ → FixedGaussianMaterial site)
-    (source : C → ι) (body : C → Set X)
-    (same : ∀ c θ, (D c θ).source = source c)
-    (inside : ∀ c θ, (D c θ).body ⊆ body c)
+theorem spatialGaussianOriginal_off («D» : C → Θ → FixedGaussianMaterial site)
+    (source : C → «ι») (body : C → Set X)
+    (same : ∀ c θ, («D» c θ).source = source c)
+    (inside : ∀ c θ, («D» c θ).body ⊆ body c)
     (c : C) (θ : Θ) (x : M)
     (outside : x ∉ (site.chart (source c)).symm '' body c) :
-    (spatialGaussianOriginal D c).realPosition θ x = 0 ∧
-      (spatialGaussianOriginal D c).imagPosition θ x = 0 := by
-  have original : x ∉ (D c θ).chart.symm '' (D c θ).body := by
+    (spatialGaussianOriginal «D» c).realPosition θ x = 0 ∧
+      (spatialGaussianOriginal «D» c).imagPosition θ x = 0 := by
+  have original : x ∉ («D» c θ).chart.symm '' («D» c θ).body := by
     intro hit
     apply outside
     obtain ⟨y, hy, equal⟩ := hit
     refine ⟨y, inside c θ hy, ?_⟩
-    change (site.chart (D c θ).source).symm y = x at equal
+    change (site.chart («D» c θ).source).symm y = x at equal
     simpa only [same c θ] using equal
-  exact ⟨image_eq_zero_of_notMem_tsupport (fun seen ↦ original ((D c θ).real_spec.2.1 seen)),
-    image_eq_zero_of_notMem_tsupport (fun seen ↦ original ((D c θ).imag_spec.2.1 seen))⟩
+  exact ⟨image_eq_zero_of_notMem_tsupport (fun seen ↦ original ((«D» c θ).real_spec.2.1 seen)),
+    image_eq_zero_of_notMem_tsupport (fun seen ↦ original ((«D» c θ).imag_spec.2.1 seen))⟩
 
 end OriginalGaussianFamily
 
