@@ -140,6 +140,7 @@ def fullIso (G : Set P) (good : ∀ p∈H.chart.source,p∈G ↔ (H.chart p).2�
     (integral k).obj (originalPair H G s r) ≅ (integral k).obj (normalPair Y) :=
   originalDiskIso H G good s r hs box k ≪≫ diskInclusionIso Y r hr IntObject k
 
+set_option maxHeartbeats 1400000 in
 theorem fullIso_hom (G : Set P) (good : ∀ p∈H.chart.source,p∈G ↔ (H.chart p).2≠0) (s r : ℝ) (hs : 0<s) (hr : 0<r)
     (box : Base (F := F) (a := a) s ×ˢ Metric.closedBall (0:Y) r⊆H.chart.target) (k : ℕ) :
     (fullIso H G good s r hs hr box k).hom=(integral k).map (read H G good s r) := by
@@ -147,8 +148,10 @@ theorem fullIso_hom (G : Set P) (good : ∀ p∈H.chart.source,p∈G ↔ (H.char
   let B := TopCat.of (Base (F := F) (a := a) s)
   change ((integral k).map (patchEquiv H G good s r box).hom ≫ (integral k).map (projection B U)) ≫
     (integral k).map (diskInclusion Y r)=_
-  rw [← (integral k).map_comp,← (integral k).map_comp]
-  rfl
+  have readEq : ((patchEquiv H G good s r box).hom ≫ projection B U) ≫ diskInclusion Y r =
+      read H G good s r := by
+    apply MorphismProperty.Arrow.Hom.ext <;> apply TopCat.ext <;> intro x <;> rfl
+  rw [← (integral k).map_comp,← (integral k).map_comp,readEq]
 
 def inclusion (G : Set P) {s r t u : ℝ} (small : patch H s r⊆patch H t u) :
     originalPair H G s r ⟶ originalPair H G t u :=
