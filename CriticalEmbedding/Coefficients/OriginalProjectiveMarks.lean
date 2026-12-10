@@ -67,7 +67,7 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 
 local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
-local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
+local notation "yAt" => (fun (v : Ang) => ((extChartAt I₀ x x,v,s.val) : Host))
 local notation "Row" => frameOptionalRow D raw z sf ds b x
 local notation "Read" => originalNominatedRead D raw z sf ds x s b
 local notation "Offset" => originalNominatedOffset x s c b
@@ -90,12 +90,12 @@ private theorem originalValue_differentiable (a : HostCoeffs) (u : Pol) (v «ω�
   intro B
   let p (t : ℝ) := v+t•«ω»
   have hp : ContDiff ℝ ∞ p := by dsimp [p]; fun_prop
-  have poly : ContDiff ℝ ∞ (fun t => angularPolynomialValue c u (AngleLift (p t))) := by
-    change ContDiff ℝ ∞ (fun t : ℝ => ∑ j,realPolynomial (c j) (AngleLift (p t)) • u j)
-    apply ContDiff.sum
+  have poly : DifferentiableAt ℝ (fun t : ℝ => angularPolynomialValue c u (AngleLift (p t)) (q t)) 0 := by
+    simp only [angularPolynomialValue, ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply]
+    apply DifferentiableAt.fun_sum
     intro j _
-    exact ((realPolynomial_lift_smooth (c j)).comp hp).smul contDiff_const
-  apply DifferentiableAt.add _ ((poly.differentiable (by simp) 0).clm_apply hq)
+    exact (((realPolynomial_lift_smooth (c j)).comp hp).differentiable (by simp) 0).smul ((u j).differentiableAt.comp 0 hq)
+  apply DifferentiableAt.add _ poly
   simp only [originalFourierResidual,LinearMap.sum_apply,LinearMap.smulRight_apply]
   apply DifferentiableAt.fun_sum
   intro i _
@@ -136,16 +136,23 @@ theorem originalDirection_scale_velocity {v «ω» : Ang} {l dl : Nrm x} {a : Ho
   let p₁ (t : ℝ) := r*t
   have zp : p₀ 0=0 := mul_zero _
   have zq : p₁ 0=0 := mul_zero _
-  have dp : HasDerivAt p₀ r⁻¹ 0 := by simpa only [mul_one] using (hasDerivAt_id (0:ℝ)).const_mul r⁻¹
-  have dq : HasDerivAt p₁ r 0 := by simpa only [mul_one] using (hasDerivAt_id (0:ℝ)).const_mul r
+  have scaleD (s₀ : ℝ) : HasDerivAt (fun t : ℝ => s₀*t) s₀ 0 := by
+    rw [hasDerivAt_iff_hasFDerivAt,hasFDerivAt_iff_isLittleOTVS]
+    refine (Asymptotics.IsLittleOTVS.zero _ _).congr_left fun t => ?_
+    change (0 : ℝ) = s₀*t-s₀*0-(t-0)*s₀
+    ring
+  have dp : HasDerivAt p₀ r⁻¹ 0 := scaleD _
+  have dq : HasDerivAt p₁ r 0 := scaleD _
   have hq' : DifferentiableAt ℝ (q ∘ p₀) 0 := (show DifferentiableAt ℝ q (p₀ 0) by rw [zp]; exact hq).comp 0 dp.differentiableAt
   have old : ∀ᶠ t in 𝓝 (0:ℝ),(q ∘ p₀) t∈K (AngleLift (v+t•«ω»)) := by
     have near : Tendsto p₀ (𝓝 0) (𝓝 0) := by simpa only [zp] using dp.continuousAt.tendsto
     filter_upwards [near live] with t ht
-    simpa only [Function.comp_apply,p₀,smul_smul,show r⁻¹*t*r=t by field_simp [hr] <;> ring] using ht
+    change q (p₀ t) ∈ K (AngleLift (v + (p₀ t) • (r • «ω»))) at ht
+    have scaleEq : p₀ t * r = t := by dsimp only [p₀]; field_simp [hr] <;> ring
+    have vecEq : p₀ t • (r • «ω») = t • «ω» := by rw [smul_smul,scaleEq]
+    exact (congrArg (fun w : Ang => q (p₀ t) ∈ K (AngleLift (v+w))) vecEq).mp ht
   have zero := h (q ∘ p₀) hq' old
-  have zero' : HasDerivAt _ (0:ℝ) (p₁ 0) := zq.symm ▸ zero
-  have obs := zero'.comp 0 dq
+  have obs := zero.comp_of_eq (0 : ℝ) dq zq.symm
   convert obs using 1
   · funext t
     dsimp only [Function.comp_def,p₀,p₁]
@@ -165,10 +172,12 @@ theorem originalDirection_add_radial {v «ω» : Ang} {l dl : Nrm x} {a : HostCo
     (pos := pos) (Nmin := Nmin) (f := f) D raw z sf ds x c a u v «ω» q hq
   let H t := inner ℝ l (V t)
   have dH : DifferentiableAt ℝ H 0 := (differentiableAt_const l).inner ℝ dv
-  have q0 : q 0∈K (AngleLift v) := by simpa only [zero_smul,add_zero] using live.self_of_nhds
-  have z₀ : H 0=0 := by simpa only [H,V,zero_smul,add_zero] using hit (q 0) q0
+  have angle0 : v + (0:ℝ) • «ω» = v := by rw [zero_smul,add_zero]
+  have q0 : q 0∈K (AngleLift v) :=
+    (congrArg (fun w : Ang => q 0∈K (AngleLift w)) angle0).mp live.self_of_nhds
+  have z₀ : H 0=0 := by simpa only [H,V,B,angle0,zero_smul,add_zero] using! (hit (q 0) q0)
   have extra : HasDerivAt (fun t : ℝ => (t*r)*H t) 0 0 := by
-    simpa only [z₀,zero_mul,mul_zero,add_zero] using (((hasDerivAt_id (0:ℝ)).mul_const r).mul dH.hasDerivAt)
+    simpa only [id_eq,z₀,zero_mul,mul_zero,add_zero,zero_add,one_mul] using! (((hasDerivAt_id (0:ℝ)).mul_const r).mul dH.hasDerivAt)
   have sum := (h q hq live).add extra
   convert sum using 1
   · funext t
@@ -183,14 +192,19 @@ theorem originalDirection_pure_left {v : Ang} {l dl : Nrm x} {a : HostCoeffs} {u
   intro Q hQ
   let B i := (energyColumnEquiv (V := Nrm x)).symm (a i)
   let V := output B (AngleLift v) Q+angularPolynomialValue c u (AngleLift v) Q
+  have angleFixed (t : ℝ) : v+t • (0:Ang)=v := by rw [smul_zero,add_zero]
   have live : ∀ᶠ t in 𝓝 (0:ℝ),Q∈K (AngleLift (v+t•(0:Ang))) :=
-    Filter.Eventually.of_forall fun _ => by simpa only [smul_zero,add_zero] using hQ
-  have zero := dir (fun _ => Q) differentiableAt_const live
+    Filter.Eventually.of_forall fun t =>
+      (congrArg (fun w : Ang => Q∈K (AngleLift w)) (angleFixed t)).mpr hQ
+  have zero := dir (fun _ => Q) (differentiableAt_const Q) live
   have dl' : HasDerivAt (fun t : ℝ => l+t•dl) dl 0 := by
-    simpa only [one_smul] using ((hasDerivAt_id (0:ℝ)).smul_const dl).const_add l
+    rw [hasDerivAt_iff_hasFDerivAt,hasFDerivAt_iff_isLittleOTVS]
+    refine (Asymptotics.IsLittleOTVS.zero _ _).congr_left fun t => ?_
+    change (0 : Nrm x) = (l+t•dl) - (l+(0:ℝ)•dl) - (t-0)•dl
+    simp
   have hd := dl'.inner ℝ (hasDerivAt_const (0:ℝ) V)
-  have he : HasDerivAt (fun t : ℝ => inner ℝ (l+t•dl) V) 0 0 := by simpa only [V,smul_zero,add_zero] using zero
-  simpa only [zero_smul,add_zero,inner_zero_right,zero_add] using hd.unique he
+  have he : HasDerivAt (fun t : ℝ => inner ℝ (l+t•dl) V) 0 0 := by simpa only [V,B,angleFixed,smul_zero,add_zero] using! zero
+  simpa only [V,B,zero_smul,add_zero,inner_zero_right,zero_add] using! (hd.unique he)
 
 section Pivot
 
@@ -214,15 +228,17 @@ theorem projectiveLeftVelocity_smooth (b : Module.Basis (Fin h) ℝ V) (j : Fin 
     intro k
     by_cases eq : k=j
     · simpa only [coords,dif_pos eq] using (contDiff_const : ContDiff ℝ ∞ (fun _ : PencilWitnessCoordinates j => (0 : ℝ)))
-    · simpa only [coords,dif_neg eq] using (contDiff_apply ℝ _ ⟨k,eq⟩ : ContDiff ℝ ∞ (fun u : PencilWitnessCoordinates j => u ⟨k,eq⟩))
+    · simp only [coords,dif_neg eq]
+      exact contDiff_apply ℝ (fun _ : {i : Fin h // i ≠ j} => ℝ) ⟨k,eq⟩
   exact b.equivFun.symm.toLinearMap.toContinuousLinearMap.contDiff.comp smooth
 
 theorem projectiveLeftChart_coeff (b : Module.Basis (Fin h) ℝ V) (j : Fin h) (u : PencilWitnessCoordinates j) :
     b.equivFun (projectiveLeftChart b j u) j=1 := by
-  simp [projectiveLeftChart,normalizedPencilCoefficients]
+  rw [projectiveLeftChart,b.equivFun.apply_symm_apply,normalizedPencilCoefficients,dif_pos (rfl : j = j)]
 
 theorem projectiveLeftVelocity_coeff (b : Module.Basis (Fin h) ℝ V) (j : Fin h) (u : PencilWitnessCoordinates j) :
-    b.equivFun (projectiveLeftVelocity b j u) j=0 := by simp [projectiveLeftVelocity]
+    b.equivFun (projectiveLeftVelocity b j u) j=0 := by
+  rw [projectiveLeftVelocity,b.equivFun.apply_symm_apply,dif_pos (rfl : j = j)]
 
 theorem exists_projectiveLeftChart (b : Module.Basis (Fin h) ℝ V) {l : V} (hl : l≠0) :
     ∃ (j : Fin h) (u : PencilWitnessCoordinates j) (c : ℝ),c≠0 ∧ projectiveLeftChart b j u=c•l := by
@@ -232,7 +248,10 @@ theorem exists_projectiveLeftChart (b : Module.Basis (Fin h) ℝ V) {l : V} (hl 
   obtain ⟨j,hj⟩ := live
   let c := (b.equivFun l j)⁻¹
   let t := b.equivFun (c•l)
-  have hon : t j=1 := by simp [t,c,hj]
+  have hon : t j=1 := by
+    change b.equivFun (c • l) j = 1
+    rw [map_smul,Pi.smul_apply,smul_eq_mul]
+    exact inv_mul_cancel₀ hj
   exact ⟨j,fun i => t i,c,inv_ne_zero hj,
     (congrArg b.equivFun.symm (normalizedPencilCoefficients_represents j t hon)).trans (b.equivFun.symm_apply_apply _)⟩
 
@@ -241,7 +260,9 @@ theorem exists_projectiveLeftVelocity (b : Module.Basis (Fin h) ℝ V) (j : Fin 
   let c := -b.equivFun dl j
   let v := dl+c•projectiveLeftChart b j u
   have hz : b.equivFun v j=0 := by
-    simp [v,c,projectiveLeftChart_coeff]
+    change b.equivFun (dl + c • projectiveLeftChart b j u) j = 0
+    rw [map_add,Pi.add_apply,map_smul,Pi.smul_apply,smul_eq_mul,projectiveLeftChart_coeff,mul_one]
+    exact add_neg_cancel _
   refine ⟨fun i => b.equivFun v i,c,?_⟩
   apply b.equivFun.injective
   funext i
@@ -249,7 +270,8 @@ theorem exists_projectiveLeftVelocity (b : Module.Basis (Fin h) ℝ V) (j : Fin 
   · subst i
     rw [projectiveLeftVelocity_coeff]
     exact hz.symm
-  · simp [projectiveLeftVelocity,hi,v]
+  · change b.equivFun (projectiveLeftVelocity b j (fun r => b.equivFun v r)) i = b.equivFun v i
+    simp only [projectiveLeftVelocity,b.equivFun.apply_symm_apply,dif_neg hi]
 
 end Pivot
 

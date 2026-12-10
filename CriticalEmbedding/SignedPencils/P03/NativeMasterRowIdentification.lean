@@ -34,35 +34,46 @@ open CriticalEmbedding.Installation CriticalEmbedding.Installation.ElectedHarmon
 open CriticalEmbedding.Installation.MasterSeparationWindow
 open scoped BigOperators Classical ContDiff Topology TensorProduct AtlasParameterInstances
 
+set_option quotPrecheck false
+set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 100000
+
 section Actual
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 
-private local instance {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] :
+private local instance nmri_inst1 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] :
     IsClosed (symmetricSquareRelations E : Set (E ⊗[ℝ] E)) := Submodule.closed_of_finiteDimensional _
 
-private local instance {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] :
+private local instance nmri_inst2 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] :
     NormedAddCommGroup (SymmetricSquare E) := Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations E)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] {n : ℕ} {pos : 0<n}
 
+private local instance nmriTangentNorm (x : M) : NormedAddCommGroup (TangentSpace I x) :=
+  inferInstanceAs (NormedAddCommGroup E)
+private local instance nmriTangentSpace (x : M) : NormedSpace ℝ (TangentSpace I x) :=
+  inferInstanceAs (NormedSpace ℝ E)
+private local instance nmriTangentFinDim (x : M) : FiniteDimensional ℝ (TangentSpace I x) :=
+  inferInstanceAs (FiniteDimensional ℝ E)
+
 local notation "Vold" => (stressBundleCore I M).Fiber
-private local instance (x : M) : NormedAddCommGroup (Vold x) :=
+private local instance nmri_inst3 (x : M) : NormedAddCommGroup (Vold x) :=
   inferInstanceAs (NormedAddCommGroup (SymmetricSquare E))
-private local instance (x : M) : NormedSpace ℝ (Vold x) :=
+private local instance nmri_inst4 (x : M) : NormedSpace ℝ (Vold x) :=
   inferInstanceAs (NormedSpace ℝ (SymmetricSquare E))
-private local instance (x : M) : FiniteDimensional ℝ (Vold x) :=
+private local instance nmri_inst5 (x : M) : FiniteDimensional ℝ (Vold x) :=
   Module.Finite.equiv (stressFiberEquiv I M x).symm
 
-local instance : CompactSpace Real.Angle := by
+private local instance nmri_inst6 : CompactSpace Real.Angle := by
   letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
-local instance (k : ℕ) : Fintype (RetainedPlanePoint k) := Fintype.ofFinite _
-local instance (k : ℕ) (hk : 0<k) : Fintype (RetainedFlag (RetainedPlanePoint k) (oldRetainedLines k hk)) :=
+private local instance nmri_inst7 (k : ℕ) : Fintype (RetainedPlanePoint k) := Fintype.ofFinite _
+private local instance nmri_inst8 (k : ℕ) (hk : 0<k) : Fintype (RetainedFlag (RetainedPlanePoint k) (oldRetainedLines k hk)) :=
   Fintype.ofFinite _
 
 
@@ -91,12 +102,13 @@ def originalMeasuredFormEquiv {q : ℕ} (x : M) (b : Basis (Fin n) ℝ (TangentS
 theorem originalMeasuredFormEquiv_diagonal {q : ℕ} (x : M) (b : Basis (Fin n) ℝ (TangentSpace I x))
     (e : Fin (verticalSlotCount n) ≃ Fin q) (L : Vold x →ₗ[ℝ] (Fin q → ℝ)) (v : L.ker)
     (ξ : StrongDual ℝ (TangentSpace I x)) :
-    (originalMeasuredFormEquiv x b e L v : LinearMap.BilinForm ℝ _) ξ ξ=
+    (originalMeasuredFormEquiv x b e L v).val ξ ξ=
       NativeStress.originalSquare (I := I) x ξ v := by
   let j := stressFiberEquiv I M x
   let t := physicalStressCoordinates b j v.val
-  change pencilStressReading (physicalCovectorBasis b) t ξ ξ=_
-  rw [pencilStressReading_apply,physicalCovectorBasis_read,NativeStress.originalSquare_apply]
+  change materialStress n t ((physicalCovectorBasis b).equivFun ξ) ((physicalCovectorBasis b).equivFun ξ)=_
+  erw [physicalCovectorBasis_read]
+  rw [NativeStress.originalSquare_apply]
   have h := physical_square_coordinate_row b ξ t
   rw [materialSquareRow_apply] at h
   have ht : physicalCoefficientTensor b t=j v.val :=
@@ -108,24 +120,33 @@ theorem originalMeasuredFormEquiv_diagonal {q : ℕ} (x : M) (b : Basis (Fin n) 
 Mixed values follow by polarization on the same cotangent fiber. -/
 theorem originalMeasuredFormEquiv_val {q : ℕ} (x : M) (b : Basis (Fin n) ℝ (TangentSpace I x))
     (e : Fin (verticalSlotCount n) ≃ Fin q) (L : Vold x →ₗ[ℝ] (Fin q → ℝ)) (v : L.ker) :
-    (originalMeasuredFormEquiv x b e L v : LinearMap.BilinForm ℝ _)=
-      (NativeStress.originalHeldFormsEquiv x L v : LinearMap.BilinForm ℝ _) := by
-  let A : LinearMap.BilinForm ℝ (StrongDual ℝ (TangentSpace I x)) := originalMeasuredFormEquiv x b e L v
-  let B : LinearMap.BilinForm ℝ (StrongDual ℝ (TangentSpace I x)) := NativeStress.originalHeldFormsEquiv x L v
+    (originalMeasuredFormEquiv x b e L v).val=
+      (NativeStress.originalHeldFormsEquiv x L v).val := by
+  let A : LinearMap.BilinForm ℝ (StrongDual ℝ (TangentSpace I x)) := (originalMeasuredFormEquiv x b e L v).val
+  let B : LinearMap.BilinForm ℝ (StrongDual ℝ (TangentSpace I x)) := (NativeStress.originalHeldFormsEquiv x L v).val
   have hd (ξ) : A ξ ξ=B ξ ξ :=
     (originalMeasuredFormEquiv_diagonal x b e L v ξ).trans (NativeStress.originalHeldForms_diagonal x L v ξ).symm
   apply LinearMap.ext
   intro ξ
   apply LinearMap.ext
   intro η
-  have ha : A η ξ=A ξ η :=
-    materialStress_symm (physicalStressCoordinates b (stressFiberEquiv I M x) v.val) _ _
+  have ha : A η ξ=A ξ η := by
+    change materialStress n (physicalStressCoordinates b (stressFiberEquiv I M x) v.val) ((physicalCovectorBasis b).equivFun η) ((physicalCovectorBasis b).equivFun ξ) =
+      materialStress n (physicalStressCoordinates b (stressFiberEquiv I M x) v.val) ((physicalCovectorBasis b).equivFun ξ) ((physicalCovectorBasis b).equivFun η)
+    exact materialStress_symm _ _ _
   have hb : B η ξ=B ξ η := NativeStress.originalHeldForms_symm x L
     (NativeStress.originalHeldFormsEquiv x L v) η ξ
   have hp := hd (ξ+η)
-  simp only [map_add,LinearMap.add_apply,ha,hb,hd ξ,hd η] at hp
-  change A ξ η=B ξ η
-  linarith
+  have hA1 : A (ξ+η) = A ξ + A η := map_add A ξ η
+  have hA : A (ξ+η) (ξ+η) = A ξ ξ + A ξ η + A η ξ + A η η := by
+    erw [hA1, LinearMap.add_apply, map_add, map_add]
+    ring
+  have hB1 : B (ξ+η) = B ξ + B η := map_add B ξ η
+  have hB : B (ξ+η) (ξ+η) = B ξ ξ + B ξ η + B η ξ + B η η := by
+    erw [hB1, LinearMap.add_apply, map_add, map_add]
+    ring
+  change A ξ η = B ξ η
+  linarith [hp, hA, hB, ha, hb, hd ξ, hd η]
 
 /-- Equality of submodules in the same real bilinear space. This allows
 all residual operators, kernels and directions to use the D-window pencil
@@ -141,12 +162,12 @@ theorem measuredHeldForms_eq_nativeOriginal {q : ℕ} (x : M)
   apply le_antisymm
   · intro Q hQ
     obtain ⟨v,hv⟩ := A.surjective ⟨Q,hQ⟩
-    have he : (A v : LinearMap.BilinForm ℝ _)=Q := congrArg Subtype.val hv
+    have he : (A v).val=Q := congrArg Subtype.val hv
     rw [← he,originalMeasuredFormEquiv_val]
     exact (B v).property
   · intro Q hQ
     obtain ⟨v,hv⟩ := B.surjective ⟨Q,hQ⟩
-    have he : (B v : LinearMap.BilinForm ℝ _)=Q := congrArg Subtype.val hv
+    have he : (B v).val=Q := congrArg Subtype.val hv
     rw [← he,← originalMeasuredFormEquiv_val x b e L v]
     exact (A v).property
 
@@ -229,7 +250,7 @@ theorem nativeMeasuredTable_complex_held (hr : ∀ j, ContMDiff I 𝓘(ℝ,ℝ) 
 
 variable (b₀ : Basis (Fin n) ℝ E) (g : ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
 
-local instance {X : Type*} [AddCommGroup X] [Module ℝ X] (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) :
+private local instance nmri_inst9 {X : Type*} [AddCommGroup X] [Module ℝ X] (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) :
     AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
 /-- The measured form, its direction subspaces and its full and
