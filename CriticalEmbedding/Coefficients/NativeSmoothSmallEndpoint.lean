@@ -98,8 +98,17 @@ def projectColumns (P : V →L[ℝ] V) (a : EnergyColumnSpace V) :=
 def normalizeColumns (r : ℝ) (P : V →L[ℝ] V) (a : EnergyColumnSpace V) :=
   (r/‖projectColumns P a‖) • projectColumns P a
 
-theorem projectColumns_smooth : ContDiff ℝ ∞ (fun z : (V →L[ℝ] V) × EnergyColumnSpace V => projectColumns z.1 z.2) :=
-  columnCoordinates.contDiff.comp (contDiff_fst.clm_comp (energyColumnOperator.contDiff.comp contDiff_snd))
+theorem projectColumns_smooth : ContDiff ℝ ∞ (fun z : (V →L[ℝ] V) × EnergyColumnSpace V => projectColumns z.1 z.2) := by
+    have op : ContDiff ℝ ∞ (fun a : EnergyColumnSpace V => energyColumnOperator a) :=
+      ContinuousLinearMap.contDiff (𝕜 := ℝ) (E := EnergyColumnSpace V)
+        (F := FourEnergy →L[ℝ] V) (n := ∞) energyColumnOperator
+    have coords : ContDiff ℝ ∞ (fun B : FourEnergy →L[ℝ] V => columnCoordinates B) :=
+      ContinuousLinearMap.contDiff (𝕜 := ℝ) (E := FourEnergy →L[ℝ] V)
+        (F := EnergyColumnSpace V) (n := ∞) columnCoordinates
+    have proj : ContDiff ℝ ∞ (fun z : (V →L[ℝ] V) × EnergyColumnSpace V =>
+        z.1.comp (energyColumnOperator z.2)) :=
+      contDiff_fst.clm_comp (op.comp contDiff_snd)
+    exact coords.comp proj
 
 theorem normalizeColumns_smoothAt (r : ℝ) (P : V →L[ℝ] V) (a : EnergyColumnSpace V) (h : projectColumns P a ≠ 0) :
     ContDiffAt ℝ ∞ (fun z : ℝ × ((V →L[ℝ] V) × EnergyColumnSpace V) => normalizeColumns z.1 z.2.1 z.2.2) (r,P,a) := by
