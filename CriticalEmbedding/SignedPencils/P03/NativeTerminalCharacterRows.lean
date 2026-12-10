@@ -30,35 +30,51 @@ open CriticalEmbedding.Installation CriticalEmbedding.Installation.ElectedHarmon
 open CriticalEmbedding.Installation.MasterSeparationWindow
 open scoped BigOperators Classical ContDiff Topology TensorProduct AtlasParameterInstances
 
+set_option quotPrecheck false
+set_option synthInstance.maxHeartbeats 100000
+
 section Actual
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 
-private local instance {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] :
+private local instance ntcr_inst1 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] :
     IsClosed (symmetricSquareRelations E : Set (E ⊗[ℝ] E)) := Submodule.closed_of_finiteDimensional _
 
-private local instance {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] :
+private local instance ntcr_inst2 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] :
     NormedAddCommGroup (SymmetricSquare E) := Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations E)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] {n : ℕ} {pos : 0<n}
 
+private local instance ntcrTangentNorm (x : M) : NormedAddCommGroup (TangentSpace I x) :=
+  inferInstanceAs (NormedAddCommGroup E)
+private local instance ntcrTangentSpace (x : M) : NormedSpace ℝ (TangentSpace I x) :=
+  inferInstanceAs (NormedSpace ℝ E)
+private local instance ntcrTangentFinDim (x : M) : FiniteDimensional ℝ (TangentSpace I x) :=
+  inferInstanceAs (FiniteDimensional ℝ E)
+private local instance ntcrDualNorm (x : M) : NormedAddCommGroup (StrongDual ℝ (TangentSpace I x)) :=
+  inferInstanceAs (NormedAddCommGroup (StrongDual ℝ E))
+private local instance ntcrDualSpace (x : M) : NormedSpace ℝ (StrongDual ℝ (TangentSpace I x)) :=
+  inferInstanceAs (NormedSpace ℝ (StrongDual ℝ E))
+private local instance ntcrDualFinDim (x : M) : FiniteDimensional ℝ (StrongDual ℝ (TangentSpace I x)) :=
+  inferInstanceAs (FiniteDimensional ℝ (StrongDual ℝ E))
+
 local notation "Vold" => (stressBundleCore I M).Fiber
-private local instance (x : M) : NormedAddCommGroup (Vold x) :=
+private local instance ntcr_inst3 (x : M) : NormedAddCommGroup (Vold x) :=
   inferInstanceAs (NormedAddCommGroup (SymmetricSquare E))
-private local instance (x : M) : NormedSpace ℝ (Vold x) :=
+private local instance ntcr_inst4 (x : M) : NormedSpace ℝ (Vold x) :=
   inferInstanceAs (NormedSpace ℝ (SymmetricSquare E))
-private local instance (x : M) : FiniteDimensional ℝ (Vold x) :=
+private local instance ntcr_inst5 (x : M) : FiniteDimensional ℝ (Vold x) :=
   Module.Finite.equiv (stressFiberEquiv I M x).symm
 
-local instance : CompactSpace Real.Angle := by
+private local instance ntcr_inst6 : CompactSpace Real.Angle := by
   letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
-local instance (k : ℕ) : Fintype (RetainedPlanePoint k) := Fintype.ofFinite _
-local instance (k : ℕ) (hk : 0<k) : Fintype (RetainedFlag (RetainedPlanePoint k) (oldRetainedLines k hk)) :=
+private local instance ntcr_inst7 (k : ℕ) : Fintype (RetainedPlanePoint k) := Fintype.ofFinite _
+private local instance ntcr_inst8 (k : ℕ) (hk : 0<k) : Fintype (RetainedFlag (RetainedPlanePoint k) (oldRetainedLines k hk)) :=
   Fintype.ofFinite _
 
 
@@ -86,8 +102,9 @@ measurements. The same integer array occurs in every character. -/
 theorem native_oldRows_real_full_minor (s : Fin (n/20) ↪ OldLine n) :
     ((z.oldRows.submatrix s id).map (Int.cast : ℤ → ℝ)).det≠0 := by
   change (((z.oldRows.submatrix s id).map (Int.castRingHom ℝ)).det)≠0
-  rw [← (Int.castRingHom ℝ).map_det]
-  exact_mod_cast z.primeTests.fullMinor s
+  rw [← RingHom.mapMatrix_apply, ← (Int.castRingHom ℝ).map_det]
+  change ((z.oldRows.submatrix s id).det : ℝ) ≠ 0
+  exact Int.cast_ne_zero.mpr (z.primeTests.fullMinor s)
 
 theorem native_oldLine_card : Fintype.card (OldLine n)=4*n := by
   change Fintype.card (Fin (2*n) ⊕ Fin (2*n))=_
@@ -106,6 +123,7 @@ theorem native_terminal_character_register (hraw : ∀ i, ContMDiff I 𝓘(ℝ,�
     (fun i => (hraw _).mdifferentiableAt (by simp)) idCot z.oldRows j]
   change mvfderiv I (installedOptionalScalar D raw z j) x=_
   rw [native_optional_scalar_integer D raw z j]
+  rfl
 
 /-- Full-register matrix rank is exactly the dimension of the actual
 image of all basic covectors. Its columns are coordinate vectors on
@@ -126,7 +144,9 @@ theorem nativeBasicFirst_full_rank (x : M) (b : Basis (Fin n) ℝ (TangentSpace 
       (LinearEquiv.refl ℝ (StrongDual ℝ (TangentSpace I x)))).range=span ℝ (range f) := by
     change (basicRegisterMap f).range=_
     exact basicRegisterMap_range f
-  rw [Matrix.rank_eq_finrank_span_cols,he,Set.range_comp,← Submodule.map_span,hR]
+  have hrc : range (e.toLinearMap ∘ f) = e.toLinearMap '' range f := Set.range_comp e.toLinearMap f
+  rw [Matrix.rank_eq_finrank_span_cols,he]
+  erw [hrc,← Submodule.map_span,hR]
   exact e.finrank_map_eq _
 
 /-- The positive window's full-basic rank and the original integer
@@ -186,7 +206,7 @@ theorem native_installed_zero_mask_count
     (Finset.univ.filter fun i => maj i≠1) from ?_)).trans (h.layout.changed x)
   intro i hi
   have hi0 := (Finset.mem_filter.mp hi).2
-  have hle : maj i≤installedOptionalMask D sf ds i x :=
+  have hle : maj i ≤ installedOptionalMask D sf ds i x :=
     oldOptionalMask_le_actual (retainedPointStar pos) fallback ren upperSiteLabel sf ds
       h.layout.flag_selector_range h.layout.selector_range i x
   apply Finset.mem_filter.mpr
@@ -202,10 +222,11 @@ theorem native_masked_optional_coefficient (x : M) (b : Basis (Fin n) ℝ (Tange
         measuredSquareRow (physicalCovectorBasis b) (nativeTerminalCharacter D raw z x j) (F Q) := by
   intro F
   let ξ := nativeTerminalCharacter D raw z x j
-  change installedOptionalMask D sf ds j x*NativeStress.originalSquare (I := I) x ξ Q=_
+  change installedOptionalMask D sf ds j x*NativeStress.originalSquare (I := I) x ξ Q=
+    installedOptionalMask D sf ds j x * measuredSquareRow (physicalCovectorBasis b) ξ (F Q)
   congr 1
-  rw [NativeStress.originalSquare_apply,measuredSquareRow_apply,pencilStressReading_apply,
-    physicalCovectorBasis_read]
+  rw [NativeStress.originalSquare_apply]
+  erw [measuredSquareRow_apply,pencilStressReading_apply,physicalCovectorBasis_read]
   have h := physical_square_coordinate_row b ξ (F Q)
   have hQ : physicalCoefficientTensor b (F Q)=stressFiberEquiv I M x Q :=
     (physicalCoefficientTensorEquiv b).apply_symm_apply _
@@ -226,7 +247,12 @@ theorem native_optional_register_score (hraw : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) 
     (fun i => (hraw _).mdifferentiableAt (by simp)) idCot z.oldRows (physicalCovectorBasis b) j t
   change measuredSquareRow (physicalCovectorBasis b) (mvfderiv I (installedOptionalScalar D raw z j) x) t=_
   rw [native_optional_scalar_integer D raw z j]
-  simpa only [LinearEquiv.refl_apply,physicalCovectorBasis_read,idCot] using h
+  dsimp only [idCot] at h
+  simp only [LinearEquiv.refl_apply] at h
+  have hjet : (fun i => (raw (nativeBasicLabels D i) x, (physicalCovectorBasis b).equivFun (mvfderiv I (raw (nativeBasicLabels D i)) x))) = jet :=
+    funext fun i => Prod.ext rfl (physicalCovectorBasis_read b _)
+  erw [hjet] at h
+  exact h
 
 
 /-- The score-floor conclusion on the actual native fiber. The norm
@@ -243,7 +269,7 @@ def nativeTerminalScoreFloor (ε κ : ℝ) : Prop :=
 
 theorem nativeTerminalScoreFloor_of_original (ε κ : ℝ)
     (h : OriginalOptionalFloor D raw z sf ds m ρ θ d metric lo hi δ C code ε κ) :
-    nativeTerminalScoreFloor D raw z m ρ sf θ d ds b₀ metric δ C code ε κ := by
+    nativeTerminalScoreFloor D raw z m ρ sf θ d ds b₀ metric (lo := lo) (hi := hi) δ C code ε κ := by
   letI : RiemannianBundle Ncore := ⟨(NativeStress.continuousMetric metric b₀ Nfoot continuous_fst).toRiemannianMetric⟩
   intro p b B F s hs t ht
   let t₀ := NativeStress.fiberEquiv (I := I) b₀ Nfoot continuous_fst (ε,p) t
@@ -266,7 +292,7 @@ theorem nativeTerminalScoreFloor_of_original (ε κ : ℝ)
 the dual of the held pencil. All lists are restricted to the same
 kernel and the same physical character plane. -/
 theorem nativeTerminalScoreFloor_erasure (ε κ : ℝ) (hκ : 0<κ)
-    (h : nativeTerminalScoreFloor D raw z m ρ sf θ d ds b₀ metric δ C code ε κ)
+    (h : nativeTerminalScoreFloor D raw z m ρ sf θ d ds b₀ metric (lo := lo) (hi := hi) δ C code ε κ)
     (p : Paid) (b : Basis (Fin n) ℝ (TangentSpace I p.1)) :
     let B := nativeMeasuredTable D raw z m ρ θ d ds δ C code ε p b (nativeMeasuredSlotOrder D)
     let β := nativeTerminalCharacter D raw z p.1
@@ -287,7 +313,7 @@ theorem nativeTerminalScoreFloor_erasure (ε κ : ℝ) (hκ : 0<κ)
 the registered signed patch. The covector tuple comes directly from
 the corresponding installed integer functions. -/
 theorem nativeTerminalScoreFloor_integer_jets (hraw : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i))
-    (ε κ : ℝ) (h : nativeTerminalScoreFloor D raw z m ρ sf θ d ds b₀ metric δ C code ε κ) :
+    (ε κ : ℝ) (h : nativeTerminalScoreFloor D raw z m ρ sf θ d ds b₀ metric (lo := lo) (hi := hi) δ C code ε κ) :
     letI : RiemannianBundle Ncore := ⟨(NativeStress.continuousMetric metric b₀ Nfoot continuous_fst).toRiemannianMetric⟩
     ∀ (p : Paid) (b : Basis (Fin n) ℝ (TangentSpace I p.1)),
       let jet := fun i => (raw (nativeBasicLabels D i) p.1,physicalCovectorCoordinates b
@@ -344,7 +370,7 @@ theorem nativeBasicRankWindow_signed_terminal_inputs (hn : 6400*(2048+1)≤n)
     (hsites : InstalledRewrittenSites (I := I) pos D.name raw v ρ sf θ sw K O d ds η)
     (hw : NativeBasicRankWindow D raw z m ρ sf θ d ds b₀ metric lo hi δ C code) :
     ∃ a κ : ℝ, 0<a ∧ 0<κ ∧ ∀ ε∈Ioc 0 a,
-      nativeTerminalScoreFloor D raw z m ρ sf θ d ds b₀ metric δ C code ε κ ∧
+      nativeTerminalScoreFloor D raw z m ρ sf θ d ds b₀ metric (lo := lo) (hi := hi) δ C code ε κ ∧
       ∀ p : Paid, ∃ c : D.atlas.centers, D.atlas.bump c p.1=1 ∧ ∃ hx : p.1∈(extChartAt I (c : M)).source,
         nativeTerminalSignedInputs D raw z m ρ sf θ d ds b₀ δ C code ε p c hx := by
   obtain ⟨a,ha,hA⟩ := nativeBasicRankWindow_measured_pencil D raw z m ρ sf θ d ds δ C code b₀ metric hraw
@@ -391,7 +417,7 @@ theorem nativeBasicRankFiber_signed_terminal_inputs
         NativeFourierCandidate D 35 f₀ t b₀ metric ρ sf θ sw d ds lo hi C code z m ∧
         NativeBasicRankWindow D raw z m ρ sf θ d ds b₀ metric lo hi δ C code ∧
         ∃ a κ : ℝ, 0<a ∧ 0<κ ∧ ∀ ε∈Ioc 0 a,
-          nativeTerminalScoreFloor D raw z m ρ sf θ d ds b₀ metric δ C code ε κ ∧
+          nativeTerminalScoreFloor D raw z m ρ sf θ d ds b₀ metric (lo := lo) (hi := hi) δ C code ε κ ∧
           ∀ p : PaidMark n M lo hi, ∃ c : D.atlas.centers, D.atlas.bump c p.1=1 ∧
             ∃ hx : p.1∈(extChartAt I (c : M)).source,
               nativeTerminalSignedInputs D raw z m ρ sf θ d ds b₀ δ C code ε p c hx := by
