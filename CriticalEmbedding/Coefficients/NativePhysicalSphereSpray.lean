@@ -91,16 +91,24 @@ local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 local notation "ℓ" => sprayLabel n
 local notation "wk" => SmallEndpoint.weak «D» raw z m ρ sf θ d ds ε δ C code f
 
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1100000
+
 theorem sprayTwoReads_independent (v : UnitMark) (i : Label) : LinearIndependent ℝ (sprayTwoReads z v i) :=
   (fourHarmonic_energy_coordinates accelerationEnergyCoordinates).2.2.1 _
 
 theorem sprayTwoReads_continuous (i : Label) (j : Fin 2) : Continuous (fun v : UnitMark => sprayTwoReads z v i j) := by
   let angle (v : UnitMark) := markedIntegerAngle (z.oldRows (ℓ i)) v.2
-  have char : Continuous angle := continuous_finsetSum _ fun l _ => ((continuous_apply l).comp continuous_snd).const_smul _
+  have hrow : Continuous (fun t : Fin (n/20) → AddCircle (2*Real.pi) =>
+      ∑ l, z.oldRows (ℓ i) l • t l) :=
+    continuous_finsetSum _ fun l _ => (continuous_zsmul (z.oldRows (ℓ i) l)).comp (continuous_apply l)
+  have char : Continuous angle := hrow.comp continuous_snd
+  have htwo : Continuous (fun v : UnitMark => (2:ℕ) • angle v) := by
+    simpa only [two_nsmul] using char.add char
   have c := Real.Angle.continuous_cos.comp char
   have s := Real.Angle.continuous_sin.comp char
-  have c₂ := Real.Angle.continuous_cos.comp (char.const_smul (2:ℕ))
-  have s₂ := Real.Angle.continuous_sin.comp (char.const_smul (2:ℕ))
+  have c₂ := Real.Angle.continuous_cos.comp htwo
+  have s₂ := Real.Angle.continuous_sin.comp htwo
   let u (v : UnitMark) := (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 4 => ℝ)).symm
     ![(angle v).cos,(angle v).sin,((2:ℕ) • angle v).cos,((2:ℕ) • angle v).sin]
   let w (v : UnitMark) := (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 4 => ℝ)).symm
@@ -137,7 +145,7 @@ theorem spray_compression_eq (ord : lo≤hi) (v : UnitMark) (B : Raw)
       rw [ContinuousLinearMap.sum_apply]
       apply Finset.sum_congr rfl
       intro i _
-      change _ • ((B i).codRestrict (Nrm v.1.1) (normal i) _) = _ • _
+      change (Row v i Q.val) • ((B i).codRestrict (Nrm v.1.1) (normal i) (sprayTwoReads z v i 0)) = a (ℓ i)
       simp only [a,Equiv.symm_apply_apply]
       apply congrArg (fun w : Nrm v.1.1 => (Row v i Q.val) • w)
       apply Subtype.ext
@@ -145,15 +153,21 @@ theorem spray_compression_eq (ord : lo≤hi) (v : UnitMark) (B : Raw)
       exact ((Nrm v.1.1).starProjection_eq_self_iff.mpr (normal i _)).symm
     _ = ∑ l,a l := (sprayLabel n).sum_comp a
     _ = _ := by
-      change _=originalFourierResidual (I := IM) «D» raw z sf ds v.1.1 _ v.2 Q.val
-      rw [originalFourierResidual_apply]
-      simp only [terminalFourierVector,operator_coordinates,ContinuousLinearMap.comp_apply,a,integerEnergyValue,
-        originalMaskedOptional,terminalCovector,ContinuousLinearMap.smul_apply,smul_eq_mul]
+      let cols₀ (l : OldLine n) : FourEnergy →ₗ[ℝ] Nrm v.1.1 :=
+        ((Nrm v.1.1).orthogonalProjectionOnto.comp
+          (energyColumnOperator (columnCoordinates (B ((sprayLabel n).symm l))))).toLinearMap
+      change (∑ l, a l) = originalFourierResidual (I := IM) (Y := Nrm v.1.1)
+        «D» raw z sf ds v.1.1 cols₀ v.2 Q.val
+      refine Eq.trans ?_ (originalFourierResidual_apply (I := IM) (Y := Nrm v.1.1)
+        «D» raw z sf ds v.1.1 cols₀ v.2 Q.val).symm
+      simp only [a,cols₀,terminalFourierVector,operator_coordinates,ContinuousLinearMap.coe_coe,
+        ContinuousLinearMap.comp_apply,integerEnergyValue,originalMaskedOptional,terminalCovector,
+        ContinuousLinearMap.smul_apply,smul_eq_mul]
 
-theorem spray_compression_surjective_iff (ord : lo≤hi) (v : UnitMark) (B : Raw)
+private theorem spray_compression_clm_iff (ord : lo≤hi) (v : UnitMark) (B : Raw)
     (normal : ∀ i t,B i t∈Nrm v.1.1) :
-    Surjective (∑ i : Label,((Row v i).comp (Held ord v).ker.subtypeL).smulRight
-      ((B i).codRestrict (Nrm v.1.1) (normal i) (sprayTwoReads z v i 0))) ↔
+    Surjective ((∑ i : Label,((Row v i).comp (Held ord v).ker.subtypeL).smulRight
+      ((B i).codRestrict (Nrm v.1.1) (normal i) (sprayTwoReads z v i 0))) : (Held ord v).ker →L[ℝ] Nrm v.1.1) ↔
       Surjective (wk (fun l => columnCoordinates (B ((sprayLabel n).symm l))) (sprayMark ord v)) := by
   have same := sprayHeld_ker «D» raw z m ρ θ d ds ε δ C code ord v
   constructor
@@ -164,6 +178,14 @@ theorem spray_compression_surjective_iff (ord : lo≤hi) (v : UnitMark) (B : Raw
     obtain ⟨Q,eq⟩ := h b
     let q : (Held ord v).ker := ⟨Q.val,same.symm ▸ Q.property⟩
     exact ⟨q,(spray_compression_eq «D» raw z m ρ sf θ d ds ε δ C code ord v B normal q).trans eq⟩
+
+theorem spray_compression_surjective_iff (ord : lo≤hi) (v : UnitMark) (B : Raw)
+    (normal : ∀ i t,B i t∈Nrm v.1.1) :
+    Surjective (∑ i : Label,((Row v i).comp (Held ord v).ker.subtypeL).smulRight
+      ((B i).codRestrict (Nrm v.1.1) (normal i) (sprayTwoReads z v i 0))) ↔
+      Surjective (wk (fun l => columnCoordinates (B ((sprayLabel n).symm l))) (sprayMark ord v)) := by
+  simpa only [Surjective, Pi.sum_apply, ContinuousLinearMap.sum_apply] using
+    (spray_compression_clm_iff «D» raw z m ρ sf θ d ds ε δ C code ord v B normal)
 
 local notation "Time" ord:arg y:arg => ((Prod.fst (y : UnitSlow),Subtype.val (sprayPulse lo hi ord (Prod.snd (y : UnitSlow)))) : M×ℝ)
 local notation "Coeffs" B:arg ord:arg => (fun (i : Label) (y : UnitSlow) => energyColumnOperator (B (Time ord y) (ℓ i)))
@@ -187,6 +209,7 @@ theorem physical_ball_of_elected_field (ord : lo≤hi)
     (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol)
     (hheld : ∀ k : Marks,Surjective (Hold k)) :
     NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B := by
+  unfold NativePhysicalSprayAt
   intro Ω
   let A := Coeffs B ord
   let r := Rads radius ord
@@ -220,9 +243,9 @@ theorem physical_ball_of_elected_field (ord : lo≤hi)
   have ca (i) : ContMDiff MarkModel 𝓘(ℝ,ℝ) ∞ (amp i) := (siteAmplitude_contMDiff upperSiteLabel d hinner _).comp cm
   have cq (i) : ContMDiff MarkModel 𝓘(ℝ,ℝ) ∞ (mask i) :=
     (installedOptionalMask_smooth «D» sf ds hflag hsite _).comp cm
-  have initial (v : UnitMark) : Surjective (∑ i : Label,((Row v i).comp (Held ord v).ker.subtypeL).smulRight
-      ((A i v.1).codRestrict (Nrm v.1.1) (oldNormal i v.1) (sprayTwoReads z v i 0))) := by
-    apply (spray_compression_surjective_iff «D» raw z m ρ sf θ d ds ε δ C code ord v _ _).mpr
+  have initial (v : UnitMark) : Surjective ((∑ i : Label,((Row v i).comp (Held ord v).ker.subtypeL).smulRight
+      ((A i v.1).codRestrict (Nrm v.1.1) (oldNormal i v.1) (sprayTwoReads z v i 0))) : (Held ord v).ker →L[ℝ] Nrm v.1.1) := by
+    apply (spray_compression_clm_iff «D» raw z m ρ sf θ d ds ε δ C code ord v _ _).mpr
     have old : (fun l => columnCoordinates (A ((sprayLabel n).symm l) v.1))=B (Time ord v.1) := by
       funext l
       simp only [A,Equiv.apply_symm_apply,coordinates_operator]
@@ -253,7 +276,7 @@ theorem physical_ball_of_elected_field (ord : lo≤hi)
     exact allEnergy q y i
   · intro q hq v
     obtain ⟨hRank,hOnto,hd,hD⟩ := all q hq v
-    exact ⟨hRank,(spray_compression_surjective_iff «D» raw z m ρ sf θ d ds ε δ C code ord v _ _).mp hOnto,hd,hD⟩
+    exact ⟨hRank,(spray_compression_clm_iff «D» raw z m ρ sf θ d ds ε δ C code ord v _ _).mp hOnto,hd,hD⟩
 
 #print axioms spray_compression_eq
 #print axioms spray_compression_surjective_iff
