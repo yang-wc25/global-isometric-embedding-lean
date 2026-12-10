@@ -18,7 +18,10 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbed
   [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
 local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 
-section InventoryCoordinates
+/- The transport below only needs the finite coordinate change. Keep these
+definitions independent of the horizontal payment and election theorems.
+The graph-facing names can use the same terms by definitional equality. -/
+namespace HistoryCoordinates
 variable {pos : 0<n}
 local notation "Amb" => ReferenceAmbient n
 local notation "Q" => ((n-2)*(n-1)/2)
@@ -58,7 +61,9 @@ theorem inventoryGraphCoordinates_graph (h₇ : 7≤n) (f : M → Amb) (height :
   apply congrArg (criticalGraphCoordinates n h₇)
   exact cast_graph (inventory_height_count (M := M) (n := n) (pos := pos) «D»).symm f height s x
 
-end InventoryCoordinates
+end HistoryCoordinates
+
+open HistoryCoordinates
 
 private theorem finiteIndexIsometry {a b : ℕ} (h : a=b) :
     LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (finCongr h)=blockIndexIsometry h := by

@@ -22,9 +22,30 @@ local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Amb" => ReferenceAmbient n
 local notation "Q" => ((n-2)*(n-1)/2)
 
+theorem inventory_height_count («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) : «D».beforePulse+1=Q :=
+  HistoryCoordinates.inventory_height_count (M := M) (n := n) (pos := pos) «D»
+
+/-- Reindexing by equality makes both block embeddings commute with
+the stored finite name, including the last pulse. -/
+abbrev blockIndexIsometry {a b : ℕ} (h : a=b) : CriticalEmbedding.E a ≃ₗᵢ[ℝ] CriticalEmbedding.E b :=
+  HistoryCoordinates.blockIndexIsometry h
+
 variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
 local notation "Paid" => CriticalEmbedding.E («D».beforePulse+1)
 local notation "Graph" => CriticalEmbedding.E ((2*n-1)+(«D».beforePulse+1))
+
+abbrev inventoryHeight («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+    (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) : M → CriticalEmbedding.E («D».beforePulse+1) :=
+  HistoryCoordinates.inventoryHeight «D» height
+
+abbrev inventoryGraphCoordinates («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) (h₇ : 7≤n) :
+    CriticalEmbedding.E ((2*n-1)+(«D».beforePulse+1)) ≃ₗᵢ[ℝ] CriticalEmbedding.E (criticalDim n) :=
+  HistoryCoordinates.inventoryGraphCoordinates «D» h₇
+
+theorem inventoryGraphCoordinates_graph (h₇ : 7≤n) (f : M → Amb) (height : M → CriticalEmbedding.E Q)
+    (s : ℝ) (x : M) : inventoryGraphCoordinates «D» h₇ (referenceGraph f (inventoryHeight «D» height) s x)=
+      criticalGraphCoordinates n h₇ (referenceGraph f height s x) :=
+  HistoryCoordinates.inventoryGraphCoordinates_graph «D» h₇ f height s x
 
 theorem inventoryHeight_smooth {height : M → CriticalEmbedding.E Q}
     (h : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height) : ContMDiff IM 𝓘(ℝ,Paid) ∞ (inventoryHeight «D» height) :=
