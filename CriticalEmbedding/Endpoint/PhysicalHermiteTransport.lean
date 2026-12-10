@@ -18,30 +18,35 @@ open scoped Matrix BigOperators ComplexOrder ComplexConjugate Topology ContDiff
 namespace CriticalEmbedding.Endpoint.PrimaryGaussianTransport
 open CriticalEmbedding.Correction.Phase1 CriticalEmbedding.NewBatch06 CriticalEmbedding.SignedPencils.P04
 
-variable {ι : Type*} [Fintype ι] [DecidableEq ι]
-private abbrev P (ι : Type*) := MvPolynomial ι ℂ
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2200000
+set_option synthInstance.maxHeartbeats 240000
+
+variable {«ι» : Type*} [Fintype «ι»] [DecidableEq «ι»]
+private abbrev P («ι» : Type*) := MvPolynomial «ι» ℂ
 
 /-- One Cartesian creation operator, on the original polynomial variables. -/
-def cartesianCreator (j : ι) : Module.End ℂ (P ι) where
+def cartesianCreator (j : «ι») : Module.End ℂ (P «ι») where
   toFun := polynomialCreation j
   map_add' f g := by simp only [polynomialCreation, map_add, mul_add]; ring
   map_smul' r f := by simp only [polynomialCreation, smul_eq_C_mul, pderiv_C_mul]; ring
 
 /-- The unitary creation direction has its coefficients on the operators,
 with no change of the polynomial argument. -/
-def creationRow (v : ι → ℂ) : Module.End ℂ (P ι) :=
+def creationRow (v : «ι» → ℂ) : Module.End ℂ (P «ι») :=
   ∑ j, v j • cartesianCreator j
 
-theorem creationRow_apply (v : ι → ℂ) (f : P ι) :
+theorem creationRow_apply (v : «ι» → ℂ) (f : P «ι») :
     creationRow v f = ∑ j, v j • polynomialCreation j f := by
   simp only [creationRow, LinearMap.sum_apply, LinearMap.smul_apply] <;> rfl
 
-private theorem coordinate_commutator (i j : ι) (f : P ι) :
+private theorem coordinate_commutator (i j : «ι») (f : P «ι») :
     pderiv i (polynomialCreation j f) =
       polynomialCreation j (pderiv i f) + (if i = j then f else 0) := by
   rw [pderiv_polynomialCreation, add_comm]
 
-private theorem creators_commute (i j : ι) (f : P ι) :
+private theorem creators_commute (i j : «ι») (f : P «ι») :
     polynomialCreation i (polynomialCreation j f) =
     polynomialCreation j (polynomialCreation i f) := by
   by_cases eq : i=j
@@ -50,7 +55,7 @@ private theorem creators_commute (i j : ι) (f : P ι) :
       pderiv_X_of_ne (Ne.symm eq), zero_mul, add_zero, zero_add, pderiv_comm i j]
     ring
 
-private theorem normal_order_commutator (i j t : ι) (f : P ι) :
+private theorem normal_order_commutator (i j t : «ι») (f : P «ι») :
     polynomialCreation j (pderiv i (polynomialCreation t f)) =
       polynomialCreation t (polynomialCreation j (pderiv i f)) +
         (if i=t then polynomialCreation j f else 0) := by
@@ -64,15 +69,15 @@ private theorem normal_order_commutator (i j t : ι) (f : P ι) :
 /-- Number operator with its vacuum trace and full non-diagonal matrix.
 All partial derivatives here are still the ambient real-coordinate
 polynomial derivatives, complexified. -/
-def shiftedNumber (K : Matrix ι ι ℂ) : Module.End ℂ (P ι) :=
+def shiftedNumber (K : Matrix «ι» «ι» ℂ) : Module.End ℂ (P «ι») :=
   K.trace • LinearMap.id + ∑ i, ∑ j, K i j • ((cartesianCreator j).comp (pderiv i).toLinearMap)
 
-theorem shiftedNumber_apply (K : Matrix ι ι ℂ) (f : P ι) :
+theorem shiftedNumber_apply (K : Matrix «ι» «ι» ℂ) (f : P «ι») :
     shiftedNumber K f = K.trace • f + ∑ i, ∑ j, K i j • polynomialCreation j (pderiv i f) := by
   simp only [shiftedNumber, LinearMap.add_apply, LinearMap.smul_apply, LinearMap.id_apply,
     LinearMap.sum_apply, LinearMap.comp_apply] <;> rfl
 
-private theorem creator_distributes (t : ι) (K : Matrix ι ι ℂ) (f : P ι) :
+private theorem creator_distributes (t : «ι») (K : Matrix «ι» «ι» ℂ) (f : P «ι») :
     polynomialCreation t (shiftedNumber K f) =
       K.trace • polynomialCreation t f +
         ∑ i, ∑ j, K i j • polynomialCreation t (polynomialCreation j (pderiv i f)) := by
@@ -80,7 +85,7 @@ private theorem creator_distributes (t : ι) (K : Matrix ι ι ℂ) (f : P ι) :
   rw [shiftedNumber_apply]
   simp only [map_add, map_smul, map_sum] <;> rfl
 
-theorem shiftedNumber_create (K : Matrix ι ι ℂ) (t : ι) (f : P ι) :
+theorem shiftedNumber_create (K : Matrix «ι» «ι» ℂ) (t : «ι») (f : P «ι») :
     shiftedNumber K (polynomialCreation t f) =
       polynomialCreation t (shiftedNumber K f) + ∑ j, K t j • polynomialCreation j f := by
   have diagonal : (∑ i, ∑ j, K i j • (if i=t then polynomialCreation j f else 0)) =
@@ -92,7 +97,7 @@ theorem shiftedNumber_create (K : Matrix ι ι ℂ) (t : ι) (f : P ι) :
   rw [shiftedNumber_apply, creator_distributes]
   simp only [normal_order_commutator, smul_add, Finset.sum_add_distrib, diagonal, add_assoc]
 
-theorem shiftedNumber_create_row (K : Matrix ι ι ℂ) (v : ι → ℂ) (f : P ι) :
+theorem shiftedNumber_create_row (K : Matrix «ι» «ι» ℂ) (v : «ι» → ℂ) (f : P «ι») :
     shiftedNumber K (creationRow v f) =
       creationRow v (shiftedNumber K f) + creationRow (v ᵥ* K) f := by
   rw [creationRow_apply, map_sum]
@@ -107,17 +112,17 @@ theorem shiftedNumber_create_row (K : Matrix ι ι ℂ) (v : ι → ℂ) (f : P 
     (∑ t, v t * K t j) • polynomialCreation j f
   rw [Finset.sum_smul]
 
-theorem shiftedNumber_vacuum (K : Matrix ι ι ℂ) :
-    shiftedNumber K (1 : P ι) = K.trace • 1 := by
+theorem shiftedNumber_vacuum (K : Matrix «ι» «ι» ℂ) :
+    shiftedNumber K (1 : P «ι») = K.trace • 1 := by
   simp [shiftedNumber_apply, pderiv_one, polynomialCreation]
 
 /-- The actual non-diagonal Gaussian differential operator, with its
 complex scalar and its sign inherited from the two physical rows. -/
-def physicalRowCurl (m : ℝ) (U : Matrix ι (Fin 2) ℂ) : Module.End ℂ (P ι) :=
+def physicalRowCurl (m : ℝ) (U : Matrix «ι» (Fin 2) ℂ) : Module.End ℂ (P «ι») :=
   (gaussianPolynomialDerivative m (U.col 1)).comp (gaussianPolynomialAdjoint m (U.col 0)) -
     (gaussianPolynomialDerivative m (U.col 0)).comp (gaussianPolynomialAdjoint m (U.col 1))
 
-theorem physicalRowCurl_shiftedNumber (m : ℝ) (hm : 0 ≤ m) (U : Matrix ι (Fin 2) ℂ) (f : P ι) :
+theorem physicalRowCurl_shiftedNumber (m : ℝ) (hm : 0 ≤ m) (U : Matrix «ι» (Fin 2) ℂ) (f : P «ι») :
     physicalRowCurl m U f = (Complex.I*(m:ℂ)) • shiftedNumber (twoColumnOperator U) f := by
   change gaussianPolynomialDerivative m (U.col 1) (gaussianPolynomialAdjoint m (U.col 0) f) -
     gaussianPolynomialDerivative m (U.col 0) (gaussianPolynomialAdjoint m (U.col 1) f) = _
@@ -126,110 +131,110 @@ theorem physicalRowCurl_shiftedNumber (m : ℝ) (hm : 0 ≤ m) (U : Matrix ι (F
   simp only [smul_eq_C_mul, Matrix.trace] <;> rfl
 
 /-- The list records successive creations in the supplied unitary row basis. -/
-def creationWord (rows : Matrix ι ι ℂ) : List ι → P ι
+def creationWord (rows : Matrix «ι» «ι» ℂ) : List «ι» → P «ι»
   | [] => 1
   | t::w => creationRow (rows t) (creationWord rows w)
 
-def wordEnergy (e : ι → ℂ) : List ι → ℂ
+def wordEnergy (e : «ι» → ℂ) : List «ι» → ℂ
   | [] => ∑ i, e i
   | t::w => e t + wordEnergy e w
 
-private def wordOccupations : List ι → ι → ℕ
+private def wordOccupations : List «ι» → «ι» → ℕ
   | [] => 0
   | t::w => Pi.single t 1 + wordOccupations w
 
-private theorem occupations_size (w : List ι) : (∑ i, wordOccupations w i) = w.length := by
+private theorem occupations_size (w : List «ι») : (∑ i, wordOccupations w i) = w.length := by
   induction w with
   | nil => simp [wordOccupations]
   | cons t w ih =>
     simp [wordOccupations, Pi.single_apply, Finset.sum_add_distrib, ih, Nat.add_comm]
 
-private theorem wordEnergy_eq (e : ι → ℂ) (w : List ι) :
+private theorem wordEnergy_eq (e : «ι» → ℂ) (w : List «ι») :
     wordEnergy e w = ∑ i, e i*((wordOccupations w i : ℂ)+1) := by
   induction w with
   | nil => simp [wordEnergy, wordOccupations]
   | cons t w ih =>
     rw [wordEnergy,ih]
-    have term (i : ι) : e i*((wordOccupations (t::w) i : ℂ)+1) =
+    have term (i : «ι») : e i*((wordOccupations (t::w) i : ℂ)+1) =
         (if i=t then e i else 0)+e i*((wordOccupations w i : ℂ)+1) := by
       by_cases h : i=t
       · subst i; simp [wordOccupations,Pi.single_apply,mul_add] <;> ring
       · simp [wordOccupations,Pi.single_apply,h,Ne.symm h]
     simp only [term,Finset.sum_add_distrib,Finset.sum_ite_eq',Finset.mem_univ,ite_true]
 
-theorem creationWord_eigen (K rows : Matrix ι ι ℂ) (e : ι → ℂ)
-    (traceEq : K.trace = ∑ i,e i) (eig : ∀ t, rows t ᵥ* K = e t • rows t) (w : List ι) :
+theorem creationWord_eigen (K rows : Matrix «ι» «ι» ℂ) (e : «ι» → ℂ)
+    (traceEq : K.trace = ∑ i,e i) (eig : ∀ t, rows t ᵥ* K = e t • rows t) (w : List «ι») :
     shiftedNumber K (creationWord rows w) = wordEnergy e w • creationWord rows w := by
   induction w with
   | nil => rw [creationWord,wordEnergy,shiftedNumber_vacuum,traceEq]
   | cons t w ih =>
     rw [creationWord,shiftedNumber_create_row,ih,map_smul,eig]
-    have hrow (p : P ι) : creationRow (e t • rows t) p = e t • creationRow (rows t) p := by
+    have hrow (p : P «ι») : creationRow (e t • rows t) p = e t • creationRow (rows t) p := by
       simp only [creationRow_apply,Pi.smul_apply,smul_eq_mul,Finset.smul_sum,smul_smul]
     rw [hrow,wordEnergy,add_smul,add_comm]
 
 /-- Span of real-coordinate polynomials that can be reached by words
 in the designated creation system, with their total length cut off. -/
-def wordSpan (rows : Matrix ι ι ℂ) (D : ℕ) : Submodule ℂ (P ι) :=
-  Submodule.span ℂ {f | ∃ w : List ι, w.length ≤ D ∧ creationWord rows w = f}
+def wordSpan (rows : Matrix «ι» «ι» ℂ) («D» : ℕ) : Submodule ℂ (P «ι») :=
+  Submodule.span ℂ {f | ∃ w : List «ι», w.length ≤ «D» ∧ creationWord rows w = f}
 
-private theorem word_mem (rows : Matrix ι ι ℂ) (D : ℕ) (w : List ι) (hw : w.length ≤ D) :
-    creationWord rows w ∈ wordSpan rows D := Submodule.subset_span ⟨w,hw,rfl⟩
+private theorem word_mem (rows : Matrix «ι» «ι» ℂ) («D» : ℕ) (w : List «ι») (hw : w.length ≤ «D») :
+    creationWord rows w ∈ wordSpan rows «D» := Submodule.subset_span ⟨w,hw,rfl⟩
 
-private theorem wordSpan_mono (rows : Matrix ι ι ℂ) {d e : ℕ} (h : d ≤ e) :
+private theorem wordSpan_mono (rows : Matrix «ι» «ι» ℂ) {d e : ℕ} (h : d ≤ e) :
     wordSpan rows d ≤ wordSpan rows e := by
   apply Submodule.span_mono
   rintro _ ⟨w, hw, rfl⟩
   exact ⟨w,hw.trans h,rfl⟩
 
-theorem creationRow_mem_wordSpan (rows : Matrix ι ι ℂ) (d : ℕ) (t : ι) {f : P ι}
+theorem creationRow_mem_wordSpan (rows : Matrix «ι» «ι» ℂ) (d : ℕ) (t : «ι») {f : P «ι»}
     (hf : f ∈ wordSpan rows d) : creationRow (rows t) f ∈ wordSpan rows (d+1) := by
   apply (show wordSpan rows d ≤ (wordSpan rows (d+1)).comap (creationRow (rows t)) from ?_) hf
   apply Submodule.span_le.mpr
   rintro _ ⟨w, hw, rfl⟩
   exact word_mem rows (d+1) (t::w) (by simp; omega)
 
-private theorem recombine_row (back rows : Matrix ι ι ℂ) (h : back*rows=1) (i : ι) (f : P ι) :
+private theorem recombine_row (back rows : Matrix «ι» «ι» ℂ) (h : back*rows=1) (i : «ι») (f : P «ι») :
     polynomialCreation i f = ∑ t, back i t • creationRow (rows t) f := by
   simp only [creationRow_apply, Finset.smul_sum, smul_smul]
   rw [Finset.sum_comm]
   simp_rw [← Finset.sum_smul]
-  have hsum (j : ι) : (∑ t,back i t*rows t j) = if i=j then 1 else 0 := by
+  have hsum (j : «ι») : (∑ t,back i t*rows t j) = if i=j then 1 else 0 := by
     change (back*rows) i j = _
     simp [h,Matrix.one_apply]
   simp [hsum,ite_smul]
 
-theorem cartesian_mem_wordSpan (back rows : Matrix ι ι ℂ) (h : back*rows=1) (d : ℕ) (i : ι)
-    {f : P ι} (hf : f ∈ wordSpan rows d) :
+theorem cartesian_mem_wordSpan (back rows : Matrix «ι» «ι» ℂ) (h : back*rows=1) (d : ℕ) (i : «ι»)
+    {f : P «ι»} (hf : f ∈ wordSpan rows d) :
     polynomialCreation i f ∈ wordSpan rows (d+1) := by
   rw [recombine_row back rows h]
   exact Submodule.sum_mem _ fun t _ => Submodule.smul_mem _ _
     (creationRow_mem_wordSpan rows d t hf)
 
-private theorem sum_update_succ (a : ι → ℕ) (i : ι) (n : ℕ) :
+private theorem sum_update_succ (a : «ι» → ℕ) (i : «ι») (n : ℕ) :
     (∑ j, Function.update a i (n+1) j) = (∑ j, Function.update a i n j)+1 := by
   classical
-  have h (j : ι) : Function.update a i (n+1) j =
+  have h (j : «ι») : Function.update a i (n+1) j =
       Function.update a i n j + (if j=i then 1 else 0) := by
     by_cases hji : j=i
     · subst j; simp
     · simp [Function.update_apply,hji,Ne.symm hji]
   simp only [h,Finset.sum_add_distrib,Finset.sum_ite_eq',Finset.mem_univ,ite_true]
 
-private theorem use_tensor_mode (d : ℕ) (a : ι → ℕ) (ha : (∑ i, a i) ≤ d) :
-    tensorHermiteMode a ∈ restrictTotalDegree ι ℂ d := by
+private theorem use_tensor_mode (d : ℕ) (a : «ι» → ℕ) (ha : (∑ i, a i) ≤ d) :
+    tensorHermiteMode a ∈ restrictTotalDegree «ι» ℂ d := by
   rw [← tensorHermiteMode_span_totalDegree]
   exact Submodule.subset_span ⟨a,ha,rfl⟩
 
-private theorem tensor_vacuum : tensorHermiteMode (fun _ : ι => 0) = 1 := by
+private theorem tensor_vacuum : tensorHermiteMode (fun _ : «ι» => 0) = 1 := by
   simp [tensorHermiteMode,normalizedHermite,hermiteFactorialNormalizer,hermiteMode_zero]
 
-theorem tensorMode_mem_wordSpan (back rows : Matrix ι ι ℂ) (invert : back*rows=1)
-    (d : ℕ) (a : ι → ℕ) (ha : (∑ i, a i) ≤ d) : tensorHermiteMode a ∈ wordSpan rows d := by
+theorem tensorMode_mem_wordSpan (back rows : Matrix «ι» «ι» ℂ) (invert : back*rows=1)
+    (d : ℕ) (a : «ι» → ℕ) (ha : (∑ i, a i) ≤ d) : tensorHermiteMode a ∈ wordSpan rows d := by
   classical
   induction d generalizing a with
   | zero =>
-    have all (i : ι) : a i = 0 := by
+    have all (i : «ι») : a i = 0 := by
       have pos := Finset.single_le_sum (f:=a) (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)
       omega
     rw [show a = (fun _ => 0) from funext all,tensor_vacuum]
@@ -252,10 +257,10 @@ theorem tensorMode_mem_wordSpan (back rows : Matrix ι ι ℂ) (invert : back*ro
     have unit : hermiteStepCoeff n ≠ 0 := Complex.ofReal_ne_zero.mpr (Real.sqrt_pos.2 (by positivity)).ne'
     exact ((wordSpan rows (d+1)).smul_mem_iff unit).1 raised
 
-theorem cartesian_mem_higher_degree (d : ℕ) (i : ι) {f : P ι} (hf : f ∈ restrictTotalDegree ι ℂ d) :
-    polynomialCreation i f ∈ restrictTotalDegree ι ℂ (d+1) := by
-  apply (show restrictTotalDegree ι ℂ d ≤
-    (restrictTotalDegree ι ℂ (d+1)).comap (cartesianCreator i) from ?_) hf
+theorem cartesian_mem_higher_degree (d : ℕ) (i : «ι») {f : P «ι»} (hf : f ∈ restrictTotalDegree «ι» ℂ d) :
+    polynomialCreation i f ∈ restrictTotalDegree «ι» ℂ (d+1) := by
+  apply (show restrictTotalDegree «ι» ℂ d ≤
+    (restrictTotalDegree «ι» ℂ (d+1)).comap (cartesianCreator i) from ?_) hf
   rw [← tensorHermiteMode_span_totalDegree]
   apply Submodule.span_le.mpr
   rintro _ ⟨a, ha, rfl⟩
@@ -270,22 +275,22 @@ theorem cartesian_mem_higher_degree (d : ℕ) (i : ι) {f : P ι} (hf : f ∈ re
   rw [h]
   exact Nat.add_le_add_right ha 1
 
-private theorem word_degree (rows : Matrix ι ι ℂ) (w : List ι) :
-    creationWord rows w ∈ restrictTotalDegree ι ℂ w.length := by
+private theorem word_degree (rows : Matrix «ι» «ι» ℂ) (w : List «ι») :
+    creationWord rows w ∈ restrictTotalDegree «ι» ℂ w.length := by
   induction w with
-  | nil => exact (mem_restrictTotalDegree _).2 (by simp [creationWord])
+  | nil => exact (mem_restrictTotalDegree _ _ _).2 (by simp [creationWord])
   | cons t w ih =>
     rw [creationWord,creationRow_apply,List.length_cons]
     exact Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _ (cartesian_mem_higher_degree _ j ih)
 
 /-- A unitary change of creators spans exactly the same finite
 polynomial space. The ring variables in this equality never change. -/
-theorem wordSpan_eq_degree (back rows : Matrix ι ι ℂ) (invert : back*rows=1) (d : ℕ) :
-    wordSpan rows d = restrictTotalDegree ι ℂ d := by
+theorem wordSpan_eq_degree (back rows : Matrix «ι» «ι» ℂ) (invert : back*rows=1) (d : ℕ) :
+    wordSpan rows d = restrictTotalDegree «ι» ℂ d := by
   apply le_antisymm
   · apply Submodule.span_le.mpr
     rintro _ ⟨w,hw,rfl⟩
-    exact (mem_restrictTotalDegree _).2 (((mem_restrictTotalDegree _).1 (word_degree rows w)).trans hw)
+    exact (mem_restrictTotalDegree _ _ _).2 (((mem_restrictTotalDegree _ _ _).1 (word_degree rows w)).trans hw)
   · rw [← tensorHermiteMode_span_totalDegree]
     apply Submodule.span_le.mpr
     rintro _ ⟨a,ha,rfl⟩
@@ -343,10 +348,10 @@ theorem inverseAtPoles_preserves (T : Module.End ℂ A) (U : Submodule ℂ A)
 
 end FilterPolynomial
 
-private theorem physicalEigenframe (U : Matrix ι (Fin 2) ℂ) :
+private theorem physicalEigenframe (U : Matrix «ι» (Fin 2) ℂ) :
     let K := twoColumnOperator U
     let hK := twoColumnOperator_isHermitian U
-    let V : Matrix ι ι ℂ := hK.eigenvectorUnitary
+    let V : Matrix «ι» «ι» ℂ := hK.eigenvectorUnitary
     let e := fun i => (hK.eigenvalues i : ℂ)
     V*Vᴴ=1 ∧ K.trace=∑ i,e i ∧ ∀ t, Vᴴ t ᵥ* K=e t • Vᴴ t := by
   intro K hK V e
@@ -364,26 +369,26 @@ private theorem physicalEigenframe (U : Matrix ι (Fin 2) ℂ) :
   refine ⟨back,traceEq,?_⟩
   intro t
   ext j
-  have hj := congrArg (fun A : Matrix ι ι ℂ => A t j) rows
+  have hj := congrArg (fun A : Matrix «ι» «ι» ℂ => A t j) rows
   simpa only [Matrix.mul_apply,Matrix.diagonal_apply,ite_mul,zero_mul,
     Finset.sum_ite_eq,Finset.mem_univ,ite_true,Matrix.vecMul,dotProduct,Pi.smul_apply,smul_eq_mul] using hj
 
 /-- The entire finite cutoff is invariant under the original, generally
 non-diagonal, physical curl. It acts diagonally on the words even though
 those are polynomials in the original whitened coordinates. -/
-theorem physicalRowCurl_cut (m : ℝ) (hm : 0 ≤ m) (U : Matrix ι (Fin 2) ℂ) (D : ℕ) :
-    ∀ f ∈ restrictTotalDegree ι ℂ D, physicalRowCurl m U f ∈ restrictTotalDegree ι ℂ D := by
+theorem physicalRowCurl_cut (m : ℝ) (hm : 0 ≤ m) (U : Matrix «ι» (Fin 2) ℂ) («D» : ℕ) :
+    ∀ f ∈ restrictTotalDegree «ι» ℂ «D», physicalRowCurl m U f ∈ restrictTotalDegree «ι» ℂ «D» := by
   intro f hf
-  let V : Matrix ι ι ℂ := (twoColumnOperator_isHermitian U).eigenvectorUnitary
+  let V : Matrix «ι» «ι» ℂ := (twoColumnOperator_isHermitian U).eigenvectorUnitary
   obtain ⟨back,htrace,eig⟩ := physicalEigenframe U
-  have hspace := wordSpan_eq_degree V Vᴴ back D
+  have hspace := wordSpan_eq_degree V Vᴴ back «D»
   rw [← hspace] at hf ⊢
-  apply (show wordSpan Vᴴ D ≤ (wordSpan Vᴴ D).comap (physicalRowCurl m U) from ?_) hf
+  apply (show wordSpan Vᴴ «D» ≤ (wordSpan Vᴴ «D»).comap (physicalRowCurl m U) from ?_) hf
   apply Submodule.span_le.mpr
   rintro _ ⟨w,hw,rfl⟩
   change physicalRowCurl m U (creationWord Vᴴ w) ∈ _
   rw [physicalRowCurl_shiftedNumber _ hm,creationWord_eigen _ _ _ htrace eig,smul_smul]
-  exact Submodule.smul_mem _ _ (word_mem Vᴴ D w hw)
+  exact Submodule.smul_mem _ _ (word_mem Vᴴ «D» w hw)
 
 /-- List all pairs of finite shifted branch counts in a parameter-independent
 order. Repeated values are harmless to the polynomial inverse. -/
@@ -398,30 +403,30 @@ private theorem branchPole_mem (N : ℕ) (m p q : ℝ) (u v : ℕ) (hu : u ≤ N
 
 /-- The finite inverse is expressed entirely in the original columns U.
 In particular, the formula contains no choice of eigenvectors. -/
-def originalCurlInverse (D : ℕ) (m : ℝ) (U : Matrix ι (Fin 2) ℂ) : Module.End ℂ (P ι) :=
-  inverseAtPoles (physicalRowCurl m U) (branchPoles (D+Fintype.card ι) m
+def originalCurlInverse («D» : ℕ) (m : ℝ) (U : Matrix «ι» (Fin 2) ℂ) : Module.End ℂ (P «ι») :=
+  inverseAtPoles (physicalRowCurl m U) (branchPoles («D»+Fintype.card «ι») m
     (spectralPlus (gramCross U) (gramDet U)) (spectralMinus (gramCross U) (gramDet U)))
 
-theorem originalCurlInverse_spec (D : ℕ) (m : ℝ) (hm : 0 < m) (U : Matrix ι (Fin 2) ℂ)
+theorem originalCurlInverse_spec («D» : ℕ) (m : ℝ) (hm : 0 < m) (U : Matrix «ι» (Fin 2) ℂ)
     (hG : (twoColumnGram U).PosDef) :
     let p := spectralPlus (gramCross U) (gramDet U)
     let q := spectralMinus (gramCross U) (gramDet U)
-    (∀ u ≤ D+Fintype.card ι, ∀ v ≤ D+Fintype.card ι, ((u : ℝ)+1)*p+((v : ℝ)+1)*q ≠ 0) →
-    ∀ f ∈ restrictTotalDegree ι ℂ D,
-      originalCurlInverse D m U f ∈ restrictTotalDegree ι ℂ D ∧
-        physicalRowCurl m U (originalCurlInverse D m U f) = f := by
+    (∀ u ≤ «D»+Fintype.card «ι», ∀ v ≤ «D»+Fintype.card «ι», ((u : ℝ)+1)*p+((v : ℝ)+1)*q ≠ 0) →
+    ∀ f ∈ restrictTotalDegree «ι» ℂ «D»,
+      originalCurlInverse «D» m U f ∈ restrictTotalDegree «ι» ℂ «D» ∧
+        physicalRowCurl m U (originalCurlInverse «D» m U f) = f := by
   intro p q floor f hf
-  let V : Matrix ι ι ℂ := (twoColumnOperator_isHermitian U).eigenvectorUnitary
+  let V : Matrix «ι» «ι» ℂ := (twoColumnOperator_isHermitian U).eigenvectorUnitary
   let eigen := fun i => ((twoColumnOperator_isHermitian U).eigenvalues i : ℂ)
   let T := physicalRowCurl m U
-  let poles := branchPoles (D+Fintype.card ι) m p q
+  let poles := branchPoles («D»+Fintype.card «ι») m p q
   obtain ⟨back,htrace,eig⟩ := physicalEigenframe U
-  refine ⟨inverseAtPoles_preserves T _ (physicalRowCurl_cut m hm.le U D) poles hf, ?_⟩
-  have vanish : restrictTotalDegree ι ℂ D ≤ (afterPoles T poles).ker := by
-    rw [← wordSpan_eq_degree V Vᴴ back D]
+  refine ⟨inverseAtPoles_preserves T _ (physicalRowCurl_cut m hm.le U «D») poles hf, ?_⟩
+  have vanish : restrictTotalDegree «ι» ℂ «D» ≤ (afterPoles T poles).ker := by
+    rw [← wordSpan_eq_degree V Vᴴ back «D»]
     apply Submodule.span_le.mpr
     rintro _ ⟨w,hw,rfl⟩
-    obtain ⟨u,hu,v,hv,values⟩ := shifted_occupation_eq U hG D (wordOccupations w)
+    obtain ⟨u,hu,v,hv,values⟩ := shifted_occupation_eq U hG «D» (wordOccupations w)
       ((occupations_size w).trans_le hw)
     let c : ℂ := Complex.I*(m:ℂ)*((((u:ℝ)+1)*p+((v:ℝ)+1)*q : ℝ):ℂ)
     have energy : wordEnergy eigen w = ((((u:ℝ)+1)*p+((v:ℝ)+1)*q : ℝ):ℂ) := by
@@ -438,21 +443,21 @@ theorem originalCurlInverse_spec (D : ℕ) (m : ℝ) (hm : 0 < m) (U : Matrix ι
   have hzero : afterPoles T poles f = 0 := vanish hf
   simpa only [hzero, add_zero] using inverseAtPoles_add_error T poles f
 
-theorem gaussian_adjoint_mem (D : ℕ) (m : ℝ) (a : ι → ℂ)
-    {f : P ι} (hf : f ∈ restrictTotalDegree ι ℂ D) :
-    gaussianPolynomialAdjoint m a f ∈ restrictTotalDegree ι ℂ (D+1) := by
+theorem gaussian_adjoint_mem («D» : ℕ) (m : ℝ) (a : «ι» → ℂ)
+    {f : P «ι»} (hf : f ∈ restrictTotalDegree «ι» ℂ «D») :
+    gaussianPolynomialAdjoint m a f ∈ restrictTotalDegree «ι» ℂ («D»+1) := by
   change (Real.sqrt (2*m):ℂ) • (∑ i,C (conj (a i))*polynomialCreation i f) ∈ _
   apply Submodule.smul_mem
   apply Submodule.sum_mem
   intro i _
   rw [← smul_eq_C_mul]
-  exact Submodule.smul_mem _ _ (cartesian_mem_higher_degree D i hf)
+  exact Submodule.smul_mem _ _ (cartesian_mem_higher_degree «D» i hf)
 
-theorem gaussian_derivative_mem (D : ℕ) (m : ℝ) (a : ι → ℂ)
-    {f : P ι} (hf : f ∈ restrictTotalDegree ι ℂ (D+1)) :
-    gaussianPolynomialDerivative m a f ∈ restrictTotalDegree ι ℂ D := by
+theorem gaussian_derivative_mem («D» : ℕ) (m : ℝ) (a : «ι» → ℂ)
+    {f : P «ι»} (hf : f ∈ restrictTotalDegree «ι» ℂ («D»+1)) :
+    gaussianPolynomialDerivative m a f ∈ restrictTotalDegree «ι» ℂ «D» := by
   let T := gaussianPolynomialDerivative m a
-  apply (show restrictTotalDegree ι ℂ (D+1) ≤ (restrictTotalDegree ι ℂ D).comap T from ?_) hf
+  apply (show restrictTotalDegree «ι» ℂ («D»+1) ≤ (restrictTotalDegree «ι» ℂ «D»).comap T from ?_) hf
   rw [← tensorHermiteMode_span_totalDegree]
   apply Submodule.span_le.mpr
   rintro _ ⟨b,hb,rfl⟩
@@ -476,7 +481,7 @@ theorem gaussian_derivative_mem (D : ℕ) (m : ℝ) (a : ι → ℂ)
     apply use_tensor_mode
     have hs := sum_update_succ b i k
     rw [← eq,Function.update_eq_self] at hs
-    change (∑ i,b i) ≤ D+1 at hb
+    change (∑ i,b i) ≤ «D»+1 at hb
     omega
 
 section Parameters
@@ -485,13 +490,13 @@ open scoped ContDiff
 
 /-- Coefficientwise differentiability in the fixed Cartesian monomials;
 the parameter may include the center, the angular chart, and shape data. -/
-def SmoothCoefficientsOn (Ω : Set Z) (f : Z → P ι) : Prop :=
+def SmoothCoefficientsOn (Ω : Set Z) (f : Z → P «ι») : Prop :=
   ∀ e, ContDiffOn ℝ ∞ (fun z => (f z).coeff e) Ω
 
 namespace SmoothCoefficientsOn
-variable {f g : Z → P ι}
+variable {f g : Z → P «ι»}
 
-theorem const (p : P ι) : SmoothCoefficientsOn Ω (fun _ => p) :=
+theorem const (p : P «ι») : SmoothCoefficientsOn Ω (fun _ => p) :=
   fun _ => contDiffOn_const
 
 theorem add (hf : SmoothCoefficientsOn Ω f) (hg : SmoothCoefficientsOn Ω g) :
@@ -509,7 +514,7 @@ theorem scale {c : Z → ℂ} (hc : ContDiffOn ℝ ∞ c Ω) (hf : SmoothCoeffic
   intro e
   simpa only [smul_eq_C_mul,coeff_C_mul] using hc.mul (hf e)
 
-theorem sum {κ : Type*} (s : Finset κ) (p : κ → Z → P ι) (h : ∀ i ∈ s, SmoothCoefficientsOn Ω (p i)) :
+theorem sum {κ : Type*} (s : Finset κ) (p : κ → Z → P «ι») (h : ∀ i ∈ s, SmoothCoefficientsOn Ω (p i)) :
     SmoothCoefficientsOn Ω (fun z => ∑ i ∈ s, p i z) := by
   intro e
   simp only [coeff_sum]
@@ -523,20 +528,20 @@ theorem mul (hf : SmoothCoefficientsOn Ω f) (hg : SmoothCoefficientsOn Ω g) :
 
 theorem pow (hf : SmoothCoefficientsOn Ω f) (j : ℕ) : SmoothCoefficientsOn Ω (fun z => (f z)^j) := by
   induction j with
-  | zero => simpa only [pow_zero] using (const (Ω:=Ω) (1:P ι))
+  | zero => simpa only [pow_zero] using (const (Ω:=Ω) (1:P «ι»))
   | succ j ih => simpa only [pow_succ] using ih.mul hf
 
-theorem partialDerivative (hf : SmoothCoefficientsOn Ω f) (i : ι) :
+theorem partialDerivative (hf : SmoothCoefficientsOn Ω f) (i : «ι») :
     SmoothCoefficientsOn Ω (fun z => pderiv i (f z)) := by
   intro e
   simpa only [coeff_pderiv] using (hf (e+Finsupp.single i 1)).mul
     (contDiffOn_const (c:=((e i:ℂ)+1)))
 
-theorem creation (hf : SmoothCoefficientsOn Ω f) (i : ι) :
+theorem creation (hf : SmoothCoefficientsOn Ω f) (i : «ι») :
     SmoothCoefficientsOn Ω (fun z => polynomialCreation i (f z)) :=
-  ((const (X i : P ι)).mul hf).sub (hf.partialDerivative i)
+  ((const (X i : P «ι»)).mul hf).sub (hf.partialDerivative i)
 
-theorem gaussianDerivative (m : ℝ) {a : Z → ι → ℂ} (ha : ∀ i,ContDiffOn ℝ ∞ (fun z => a z i) Ω)
+theorem gaussianDerivative (m : ℝ) {a : Z → «ι» → ℂ} (ha : ∀ i,ContDiffOn ℝ ∞ (fun z => a z i) Ω)
     (hf : SmoothCoefficientsOn Ω f) :
     SmoothCoefficientsOn Ω (fun z => gaussianPolynomialDerivative m (a z) (f z)) := by
   apply scale (contDiffOn_const (c:=(Real.sqrt (2*m):ℂ)))
@@ -545,7 +550,7 @@ theorem gaussianDerivative (m : ℝ) {a : Z → ι → ℂ} (ha : ∀ i,ContDiff
   intro i _
   simpa only [smul_eq_C_mul] using scale (ha i) (hf.partialDerivative i)
 
-theorem gaussianAdjoint (m : ℝ) {a : Z → ι → ℂ} (ha : ∀ i,ContDiffOn ℝ ∞ (fun z => a z i) Ω)
+theorem gaussianAdjoint (m : ℝ) {a : Z → «ι» → ℂ} (ha : ∀ i,ContDiffOn ℝ ∞ (fun z => a z i) Ω)
     (hf : SmoothCoefficientsOn Ω f) :
     SmoothCoefficientsOn Ω (fun z => gaussianPolynomialAdjoint m (a z) (f z)) := by
   apply scale (contDiffOn_const (c:=(Real.sqrt (2*m):ℂ)))
@@ -554,13 +559,13 @@ theorem gaussianAdjoint (m : ℝ) {a : Z → ι → ℂ} (ha : ∀ i,ContDiffOn 
   intro i _
   simpa only [smul_eq_C_mul] using scale (Complex.conjCLE.contDiff.comp_contDiffOn (ha i)) (hf.creation i)
 
-theorem physicalCurl (m : ℝ) {U : Z → Matrix ι (Fin 2) ℂ}
+theorem physicalCurl (m : ℝ) {U : Z → Matrix «ι» (Fin 2) ℂ}
     (matrix : ∀ i j,ContDiffOn ℝ ∞ (fun z => U z i j) Ω) (hf : SmoothCoefficientsOn Ω f) :
     SmoothCoefficientsOn Ω (fun z => physicalRowCurl m (U z) (f z)) :=
   (gaussianDerivative m (fun i => matrix i 1) (gaussianAdjoint m (fun i => matrix i 0) hf)).sub
     (gaussianDerivative m (fun i => matrix i 0) (gaussianAdjoint m (fun i => matrix i 1) hf))
 
-theorem inverseOnList {T : Z → Module.End ℂ (P ι)}
+theorem inverseOnList {T : Z → Module.End ℂ (P «ι»)}
     (acts : ∀ f, SmoothCoefficientsOn Ω f → SmoothCoefficientsOn Ω (fun z => T z (f z)))
     {κ : Type*} (labels : List κ) (pole : κ → Z → ℂ)
     (coef : ∀ j ∈ labels, ContDiffOn ℝ ∞ (pole j) Ω)
@@ -574,7 +579,7 @@ theorem inverseOnList {T : Z → Module.End ℂ (P ι)}
     exact (scale inv hf).add (ih (fun i hi => coef i (List.mem_cons_of_mem _ hi))
       (fun i hi => unit i (List.mem_cons_of_mem _ hi)) residual)
 
-theorem primitive {T : Z → Module.End ℂ (P ι)} {u : Z → P ι}
+theorem primitive {T : Z → Module.End ℂ (P «ι»)} {u : Z → P «ι»}
     (acts : ∀ f, SmoothCoefficientsOn Ω f → SmoothCoefficientsOn Ω (fun z => T z (f z)))
     (hu : SmoothCoefficientsOn Ω u) (hf : SmoothCoefficientsOn Ω f) (N k : ℕ) :
     SmoothCoefficientsOn Ω (fun z => slicePrimitive (T z) (u z) N k (f z)) := by
@@ -585,13 +590,13 @@ theorem primitive {T : Z → Module.End ℂ (P ι)} {u : Z → P ι}
 
 end SmoothCoefficientsOn
 
-private theorem gram_entry_smooth {U : Z → Matrix ι (Fin 2) ℂ}
+private theorem gram_entry_smooth {U : Z → Matrix «ι» (Fin 2) ℂ}
     (matrix : ∀ i j, ContDiffOn ℝ ∞ (fun z => U z i j) Ω) (j k : Fin 2) :
     ContDiffOn ℝ ∞ (fun z => twoColumnGram (U z) j k) Ω := by
   change ContDiffOn ℝ ∞ (fun z => ∑ i,conj (U z i j)*U z i k) Ω
   exact ContDiffOn.sum (fun i _ => (Complex.conjCLE.contDiff.comp_contDiffOn (matrix i j)).mul (matrix i k))
 
-theorem physical_branches_smooth {U : Z → Matrix ι (Fin 2) ℂ}
+theorem physical_branches_smooth {U : Z → Matrix «ι» (Fin 2) ℂ}
     (matrix : ∀ i j, ContDiffOn ℝ ∞ (fun z => U z i j) Ω)
     (positive : ∀ z ∈ Ω,(twoColumnGram (U z)).PosDef) :
     ContDiffOn ℝ ∞ (fun z => spectralPlus (gramCross (U z)) (gramDet (U z))) Ω ∧
@@ -610,14 +615,14 @@ theorem physical_branches_smooth {U : Z → Matrix ι (Fin 2) ℂ}
 /-- The very inverse used on the full physical polynomial space varies
 smoothly through crossings within the zero eigenspace. Only the two
 signed branches and the Cartesian material columns are differentiated. -/
-theorem originalCurlInverse_smooth (D : ℕ) (m : ℝ) (hm : 0 < m)
-    {U : Z → Matrix ι (Fin 2) ℂ} (matrix : ∀ i j, ContDiffOn ℝ ∞ (fun z => U z i j) Ω)
+theorem originalCurlInverse_smooth («D» : ℕ) (m : ℝ) (hm : 0 < m)
+    {U : Z → Matrix «ι» (Fin 2) ℂ} (matrix : ∀ i j, ContDiffOn ℝ ∞ (fun z => U z i j) Ω)
     (positive : ∀ z ∈ Ω,(twoColumnGram (U z)).PosDef) :
     let p := fun z => spectralPlus (gramCross (U z)) (gramDet (U z))
     let q := fun z => spectralMinus (gramCross (U z)) (gramDet (U z))
-    let K := D+Fintype.card ι
+    let K := «D»+Fintype.card «ι»
     (∀ z ∈ Ω,∀ u ≤ K,∀ v ≤ K,((u:ℝ)+1)*p z+((v:ℝ)+1)*q z ≠ 0) →
-    ∀ f, SmoothCoefficientsOn Ω f → SmoothCoefficientsOn Ω (fun z => originalCurlInverse D m (U z) (f z)) := by
+    ∀ f, SmoothCoefficientsOn Ω f → SmoothCoefficientsOn Ω (fun z => originalCurlInverse «D» m (U z) (f z)) := by
   intro p q K avoid f hf
   obtain ⟨hp,hq⟩ := physical_branches_smooth matrix positive
   let pole (j : Fin (K+1) × Fin (K+1)) (z : Z) : ℂ :=
@@ -636,20 +641,20 @@ end Parameters
 
 /-- The actual finite primitive on the two original columns. The second
 integration corrects the first one in its transverse direction. -/
-def cartesianPrimitive (D : ℕ) (m : ℝ) (U : Matrix ι (Fin 2) ℂ)
-    (L : Matrix (Fin 2) ι ℂ) (f g : P ι) : P ι :=
+def cartesianPrimitive («D» : ℕ) (m : ℝ) (U : Matrix «ι» (Fin 2) ℂ)
+    (L : Matrix (Fin 2) «ι» ℂ) (f g : P «ι») : P «ι» :=
   let r := gaussianPolynomialDerivative m (U.col 0)
   let s := gaussianPolynomialDerivative m (U.col 1)
-  let A := slicePrimitive r (sliceCoordinate m L 0) (D+1) 0 f
-  A+slicePrimitive s (sliceCoordinate m L 1) (D+1) 0 (g-s A)
+  let A := slicePrimitive r (sliceCoordinate m L 0) («D»+1) 0 f
+  A+slicePrimitive s (sliceCoordinate m L 1) («D»+1) 0 (g-s A)
 
-theorem cartesianPrimitive_spec (D : ℕ) (m : ℝ) (hm : 0 < m) (U : Matrix ι (Fin 2) ℂ)
-    (L : Matrix (Fin 2) ι ℂ) (dual : L*U=1) (f g : P ι)
-    (df : f.totalDegree ≤ D) (dg : g.totalDegree ≤ D)
+theorem cartesianPrimitive_spec («D» : ℕ) (m : ℝ) (hm : 0 < m) (U : Matrix «ι» (Fin 2) ℂ)
+    (L : Matrix (Fin 2) «ι» ℂ) (dual : L*U=1) (f g : P «ι»)
+    (df : f.totalDegree ≤ «D») (dg : g.totalDegree ≤ «D»)
     (closed : gaussianPolynomialDerivative m (U.col 0) g =
       gaussianPolynomialDerivative m (U.col 1) f) :
-    let A := cartesianPrimitive D m U L f g
-    A.totalDegree ≤ D+1 ∧ gaussianPolynomialDerivative m (U.col 0) A = f ∧
+    let A := cartesianPrimitive «D» m U L f g
+    A.totalDegree ≤ «D»+1 ∧ gaussianPolynomialDerivative m (U.col 0) A = f ∧
       gaussianPolynomialDerivative m (U.col 1) A = g := by
   let r := U.col 0
   let s := U.col 1
@@ -661,26 +666,26 @@ theorem cartesianPrimitive_spec (D : ℕ) (m : ℝ) (hm : 0 < m) (U : Matrix ι 
     simpa [s,v] using directional_sliceCoordinate m hm U L dual 1 1
   have ht : gaussianPolynomialDerivative m r v = 0 := by
     simpa [r,v] using directional_sliceCoordinate m hm U L dual 1 0
-  let A := slicePrimitive (gaussianPolynomialDerivative m r) u (D+1) 0 f
+  let A := slicePrimitive (gaussianPolynomialDerivative m r) u («D»+1) 0 f
   have hA : gaussianPolynomialDerivative m r A = f := by
-    simpa [A] using directional_slice m r hr D 0 f df
-  have dA : A.totalDegree ≤ D+1 := by
-    simpa [A,Nat.add_comm] using slice_degree m r u (sliceCoordinate_degree m L 0) (D+1) 0 f D df
+    simpa [A] using directional_slice m r hr «D» 0 f df
+  have dA : A.totalDegree ≤ «D»+1 := by
+    simpa [A,Nat.add_comm] using slice_degree m r u (sliceCoordinate_degree m L 0) («D»+1) 0 f «D» df
   let b := g-gaussianPolynomialDerivative m s A
   have zero : gaussianPolynomialDerivative m r b = 0 := by
     dsimp only [b]
     rw [map_sub,gaussianPolynomialDerivative_commute m r s A,hA,closed,sub_self]
-  have db : b.totalDegree ≤ D := (mem_restrictTotalDegree _).1 (Submodule.sub_mem _
-    ((mem_restrictTotalDegree _).2 dg) (gaussian_derivative_mem D m s ((mem_restrictTotalDegree _).2 dA)))
-  let B := slicePrimitive (gaussianPolynomialDerivative m s) v (D+1) 0 b
+  have db : b.totalDegree ≤ «D» := (mem_restrictTotalDegree _ _ _).1 (Submodule.sub_mem _
+    ((mem_restrictTotalDegree _ _ _).2 dg) (gaussian_derivative_mem «D» m s ((mem_restrictTotalDegree _ _ _).2 dA)))
+  let B := slicePrimitive (gaussianPolynomialDerivative m s) v («D»+1) 0 b
   have hB : gaussianPolynomialDerivative m s B=b := by
-    simpa [B] using directional_slice m s hs D 0 b db
+    simpa [B] using directional_slice m s hs «D» 0 b db
   have hBr : gaussianPolynomialDerivative m r B=0 := by
     change gaussianPolynomialDerivative m r (slicePrimitive _ v _ _ b)=0
     rw [directional_slice_commute m s r ht,zero,slice_zero]
-  have dB : B.totalDegree ≤ D+1 := by
-    simpa [B,Nat.add_comm] using slice_degree m s v (sliceCoordinate_degree m L 1) (D+1) 0 b D db
-  change (A+B).totalDegree ≤ D+1 ∧ gaussianPolynomialDerivative m r (A+B) = _ ∧
+  have dB : B.totalDegree ≤ «D»+1 := by
+    simpa [B,Nat.add_comm] using slice_degree m s v (sliceCoordinate_degree m L 1) («D»+1) 0 b «D» db
+  change (A+B).totalDegree ≤ «D»+1 ∧ gaussianPolynomialDerivative m r (A+B) = _ ∧
     gaussianPolynomialDerivative m s (A+B) = _
   refine ⟨(totalDegree_add _ _).trans (max_le dA dB),by rw [map_add,hA,hBr,add_zero],?_⟩
   rw [map_add,hB]
@@ -689,34 +694,34 @@ theorem cartesianPrimitive_spec (D : ℕ) (m : ℝ) (hm : 0 < m) (U : Matrix ι 
 
 /-- A fixed linear solution recipe on the two physical source
 polynomials, usable as a coefficient operator in the Taylor recursion. -/
-def transportPair (D : ℕ) (m : ℝ) (U : Matrix ι (Fin 2) ℂ) (g₁ g₂ : P ι) : P ι × P ι :=
+def transportPair («D» : ℕ) (m : ℝ) (U : Matrix «ι» (Fin 2) ℂ) (g₁ g₂ : P «ι») : P «ι» × P «ι» :=
   let r := U.col 0
   let s := U.col 1
-  let Y := originalCurlInverse D m U (gaussianPolynomialDerivative m r g₂-gaussianPolynomialDerivative m s g₁)
-  (cartesianPrimitive (D+1) m U ((twoColumnGram U)⁻¹*Uᴴ)
+  let Y := originalCurlInverse «D» m U (gaussianPolynomialDerivative m r g₂-gaussianPolynomialDerivative m s g₁)
+  (cartesianPrimitive («D»+1) m U ((twoColumnGram U)⁻¹*Uᴴ)
     (g₁+gaussianPolynomialAdjoint m r Y) (g₂+gaussianPolynomialAdjoint m s Y),Y)
 
-theorem transportPair_spec (D : ℕ) (m : ℝ) (hm : 0 < m) (U : Matrix ι (Fin 2) ℂ)
+theorem transportPair_spec («D» : ℕ) (m : ℝ) (hm : 0 < m) (U : Matrix «ι» (Fin 2) ℂ)
     (hG : (twoColumnGram U).PosDef) :
     let p := spectralPlus (gramCross U) (gramDet U)
     let q := spectralMinus (gramCross U) (gramDet U)
-    (∀ u ≤ D+Fintype.card ι, ∀ v ≤ D+Fintype.card ι, ((u:ℝ)+1)*p+((v:ℝ)+1)*q ≠ 0) →
-    ∀ g₁ g₂ : P ι, g₁.totalDegree ≤ D+1 → g₂.totalDegree ≤ D+1 →
-      let pair := transportPair D m U g₁ g₂
-      pair.2.totalDegree ≤ D ∧ pair.1.totalDegree ≤ D+2 ∧
+    (∀ u ≤ «D»+Fintype.card «ι», ∀ v ≤ «D»+Fintype.card «ι», ((u:ℝ)+1)*p+((v:ℝ)+1)*q ≠ 0) →
+    ∀ g₁ g₂ : P «ι», g₁.totalDegree ≤ «D»+1 → g₂.totalDegree ≤ «D»+1 →
+      let pair := transportPair «D» m U g₁ g₂
+      pair.2.totalDegree ≤ «D» ∧ pair.1.totalDegree ≤ «D»+2 ∧
         gaussianPolynomialDerivative m (U.col 0) pair.1 - gaussianPolynomialAdjoint m (U.col 0) pair.2 = g₁ ∧
         gaussianPolynomialDerivative m (U.col 1) pair.1 - gaussianPolynomialAdjoint m (U.col 1) pair.2 = g₂ := by
   intro p q floor g₁ g₂ d₁ d₂ pair
   let rhs := gaussianPolynomialDerivative m (U.col 0) g₂ - gaussianPolynomialDerivative m (U.col 1) g₁
-  have cut : rhs ∈ restrictTotalDegree ι ℂ D := Submodule.sub_mem _
-    (gaussian_derivative_mem D m _ ((mem_restrictTotalDegree _).2 d₂))
-    (gaussian_derivative_mem D m _ ((mem_restrictTotalDegree _).2 d₁))
-  obtain ⟨dY,solved⟩ := originalCurlInverse_spec D m hm U hG floor rhs cut
+  have cut : rhs ∈ restrictTotalDegree «ι» ℂ «D» := Submodule.sub_mem _
+    (gaussian_derivative_mem «D» m _ ((mem_restrictTotalDegree _ _ _).2 d₂))
+    (gaussian_derivative_mem «D» m _ ((mem_restrictTotalDegree _ _ _).2 d₁))
+  obtain ⟨dY,solved⟩ := originalCurlInverse_spec «D» m hm U hG floor rhs cut
   have closed := gaussianPolynomial_corrected_rows_compatible m (U.col 0) (U.col 1) g₁ g₂ pair.2 solved.symm
-  have degree (g : P ι) (dg : g.totalDegree ≤ D+1) (j : Fin 2) :
-      (g+gaussianPolynomialAdjoint m (U.col j) pair.2).totalDegree ≤ D+1 :=
-    (mem_restrictTotalDegree _).1 (Submodule.add_mem _ ((mem_restrictTotalDegree _).2 dg)
-      (gaussian_adjoint_mem D m (U.col j) dY))
+  have degree (g : P «ι») (dg : g.totalDegree ≤ «D»+1) (j : Fin 2) :
+      (g+gaussianPolynomialAdjoint m (U.col j) pair.2).totalDegree ≤ «D»+1 :=
+    (mem_restrictTotalDegree _ _ _).1 (Submodule.add_mem _ ((mem_restrictTotalDegree _ _ _).2 dg)
+      (gaussian_adjoint_mem «D» m (U.col j) dY))
   have detUnit : IsUnit (twoColumnGram U).det := by
     apply isUnit_iff_ne_zero.mpr
     intro hz
@@ -724,27 +729,27 @@ theorem transportPair_spec (D : ℕ) (m : ℝ) (hm : 0 < m) (U : Matrix ι (Fin 
   have left : ((twoColumnGram U)⁻¹*Uᴴ)*U=1 := by
     rw [Matrix.mul_assoc]
     exact Matrix.nonsing_inv_mul _ detUnit
-  obtain ⟨dA,h₁,h₂⟩ := cartesianPrimitive_spec (D+1) m hm U _ left _ _ (degree g₁ d₁ 0) (degree g₂ d₂ 1) closed
+  obtain ⟨dA,h₁,h₂⟩ := cartesianPrimitive_spec («D»+1) m hm U _ left _ _ (degree g₁ d₁ 0) (degree g₂ d₂ 1) closed
   change gaussianPolynomialDerivative m (U.col 0) pair.1 = _ at h₁
   change gaussianPolynomialDerivative m (U.col 1) pair.1 = _ at h₂
-  exact ⟨(mem_restrictTotalDegree _).1 dY,dA,by rw [h₁,add_sub_cancel_right],by rw [h₂,add_sub_cancel_right]⟩
+  exact ⟨(mem_restrictTotalDegree _ _ _).1 dY,dA,by rw [h₁,add_sub_cancel_right],by rw [h₂,add_sub_cancel_right]⟩
 
 section SmoothPair
 variable {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] {Ω : Set Z}
 open scoped ContDiff
 
-private theorem sliceCoordinate_smooth (m : ℝ) {L : Z → Matrix (Fin 2) ι ℂ}
+private theorem sliceCoordinate_smooth (m : ℝ) {L : Z → Matrix (Fin 2) «ι» ℂ}
     (hl : ∀ j i,ContDiffOn ℝ ∞ (fun z => L z j i) Ω) (j : Fin 2) :
     SmoothCoefficientsOn Ω (fun z => sliceCoordinate m (L z) j) := by
   apply SmoothCoefficientsOn.scale (contDiffOn_const (c:=(Real.sqrt (2*m):ℂ)⁻¹))
   change SmoothCoefficientsOn Ω (fun z => ∑ i,C (L z j i)*X i)
   apply SmoothCoefficientsOn.sum
   intro i _
-  simpa only [smul_eq_C_mul] using SmoothCoefficientsOn.scale (hl j i) (SmoothCoefficientsOn.const (X i : P ι))
+  simpa only [smul_eq_C_mul] using SmoothCoefficientsOn.scale (hl j i) (SmoothCoefficientsOn.const (X i : P «ι»))
 
-private theorem gramDual_smooth {U : Z → Matrix ι (Fin 2) ℂ}
+private theorem gramDual_smooth {U : Z → Matrix «ι» (Fin 2) ℂ}
     (matrix : ∀ i j,ContDiffOn ℝ ∞ (fun z => U z i j) Ω)
-    (pos : ∀ z ∈ Ω,(twoColumnGram (U z)).PosDef) (j : Fin 2) (i : ι) :
+    (pos : ∀ z ∈ Ω,(twoColumnGram (U z)).PosDef) (j : Fin 2) (i : «ι») :
     ContDiffOn ℝ ∞ (fun z => ((twoColumnGram (U z))⁻¹*(U z)ᴴ) j i) Ω := by
   let G := fun z => twoColumnGram (U z)
   have entries := gram_entry_smooth matrix
@@ -769,33 +774,33 @@ private theorem gramDual_smooth {U : Z → Matrix ι (Fin 2) ℂ}
 
 /-- Both coefficients of the actual recipe are smooth in the original
 material variables and in both right hand sides. -/
-theorem transportPair_smooth (D : ℕ) (m : ℝ) (hm : 0<m)
-    {U : Z → Matrix ι (Fin 2) ℂ} (matrix : ∀ i j,ContDiffOn ℝ ∞ (fun z => U z i j) Ω)
+theorem transportPair_smooth («D» : ℕ) (m : ℝ) (hm : 0<m)
+    {U : Z → Matrix «ι» (Fin 2) ℂ} (matrix : ∀ i j,ContDiffOn ℝ ∞ (fun z => U z i j) Ω)
     (pos : ∀ z ∈ Ω,(twoColumnGram (U z)).PosDef) :
     let p := fun z => spectralPlus (gramCross (U z)) (gramDet (U z))
     let q := fun z => spectralMinus (gramCross (U z)) (gramDet (U z))
-    let K := D+Fintype.card ι
+    let K := «D»+Fintype.card «ι»
     (∀ z ∈ Ω,∀ u ≤ K,∀ v ≤ K,((u:ℝ)+1)*p z+((v:ℝ)+1)*q z ≠ 0) →
-    ∀ f g : Z → P ι, SmoothCoefficientsOn Ω f → SmoothCoefficientsOn Ω g →
-      SmoothCoefficientsOn Ω (fun z => (transportPair D m (U z) (f z) (g z)).1) ∧
-      SmoothCoefficientsOn Ω (fun z => (transportPair D m (U z) (f z) (g z)).2) := by
+    ∀ f g : Z → P «ι», SmoothCoefficientsOn Ω f → SmoothCoefficientsOn Ω g →
+      SmoothCoefficientsOn Ω (fun z => (transportPair «D» m (U z) (f z) (g z)).1) ∧
+      SmoothCoefficientsOn Ω (fun z => (transportPair «D» m (U z) (f z) (g z)).2) := by
   intro p q K avoid f g hf hg
-  have r (t : Fin 2) (H : Z → P ι) (hH : SmoothCoefficientsOn Ω H) :=
+  have r (t : Fin 2) (H : Z → P «ι») (hH : SmoothCoefficientsOn Ω H) :=
     SmoothCoefficientsOn.gaussianDerivative m (a:= fun z => (U z).col t) (fun i => matrix i t) hH
-  have s (t : Fin 2) (H : Z → P ι) (hH : SmoothCoefficientsOn Ω H) :=
+  have s (t : Fin 2) (H : Z → P «ι») (hH : SmoothCoefficientsOn Ω H) :=
     SmoothCoefficientsOn.gaussianAdjoint m (a:= fun z => (U z).col t) (fun i => matrix i t) hH
-  have Y := originalCurlInverse_smooth D m hm matrix pos avoid _ ((r 0 g hg).sub (r 1 f hf))
+  have Y := originalCurlInverse_smooth «D» m hm matrix pos avoid _ ((r 0 g hg).sub (r 1 f hf))
   have hu (t : Fin 2) := sliceCoordinate_smooth m (gramDual_smooth matrix pos) t
-  have A := SmoothCoefficientsOn.primitive (r 0) (hu 0) (hf.add (s 0 _ Y)) (D+2) 0
-  have B := SmoothCoefficientsOn.primitive (r 1) (hu 1) ((hg.add (s 1 _ Y)).sub (r 1 _ A)) (D+2) 0
+  have A := SmoothCoefficientsOn.primitive (r 0) (hu 0) (hf.add (s 0 _ Y)) («D»+2) 0
+  have B := SmoothCoefficientsOn.primitive (r 1) (hu 1) ((hg.add (s 1 _ Y)).sub (r 1 _ A)) («D»+2) 0
   exact ⟨A.add B,Y⟩
 
 /-- A fixed compact normalized material menu pays all its Cartesian
 coefficients before the physical center and buffer are installed.
 Shrinking that same buffer by b costs exactly b⁻ᵏ at material order k. -/
-theorem compact_cartesian_jet_fee {κ : Type*} [Fintype κ] (exps : κ → (ι →₀ ℕ))
+theorem compact_cartesian_jet_fee {κ : Type*} [Fintype κ] (exps : κ → («ι» →₀ ℕ))
     (K : Set Z) (compact : IsCompact K) (inside : K ⊆ Ω) (op : IsOpen Ω)
-    (f : Z → P ι) (smooth : SmoothCoefficientsOn Ω f) (J : ℕ) :
+    (f : Z → P «ι») (smooth : SmoothCoefficientsOn Ω f) (J : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ i k, k ≤ J → ∀ z ∈ K,
       ‖iteratedFDeriv ℝ k (fun x => (f x).coeff (exps i)) z‖ ≤ C ∧
       ∀ b : {r : ℝ // 0<r}, ∀ c : Z,
@@ -811,7 +816,7 @@ theorem compact_cartesian_jet_fee {κ : Type*} [Fintype κ] (exps : κ → (ι �
   refine ⟨price,?_⟩
   intro b c
   let F := fun x => (f x).coeff (exps i)
-  let L := GlobalEmbedding.Continuation.slowDilation (D:=Z) (b:ℝ)⁻¹ (inv_ne_zero b.property.ne')
+  let L := GlobalEmbedding.Continuation.slowDilation («D»:=Z) (b:ℝ)⁻¹ (inv_ne_zero b.property.ne')
   have val : ((c+(b:ℝ) • z)-c) = (b:ℝ) • z := by abel
   have raw := GlobalEmbedding.Continuation.iteratedFDeriv_slowDilation F (b:ℝ)⁻¹
     (inv_ne_zero b.property.ne') k ((c+(b:ℝ) • z)-c)
@@ -829,14 +834,14 @@ end SmoothPair
 original columns, and the dual columns used by the Cartesian primitive. Only the
 Gram needs to vary continuously on the parameter set. -/
 theorem compact_physical_gram_prices {Z : Type*} [TopologicalSpace Z]
-    (K : Set Z) (compact : IsCompact K) (U : Z → Matrix ι (Fin 2) ℂ)
+    (K : Set Z) (compact : IsCompact K) (U : Z → Matrix «ι» (Fin 2) ℂ)
     (G : Z → Matrix (Fin 2) (Fin 2) ℂ) (reg : ContinuousOn G K)
     (same : ∀ z ∈ K, twoColumnGram (U z) = G z)
     (pos : ∀ z ∈ K, (G z).PosDef) :
     ∃ floor price : ℝ, 0 < floor ∧ 1 ≤ price ∧ ∀ z ∈ K,
       floor ≤ |spectralMinus (gramCross (U z)) (gramDet (U z))| ∧
-      (∑ j : Fin 2, ∑ i : ι, ‖U z i j‖) ≤ price ∧
-      (∑ j : Fin 2, ∑ i : ι, ‖((twoColumnGram (U z))⁻¹ * (U z)ᴴ) j i‖) ≤ price := by
+      (∑ j : Fin 2, ∑ i : «ι», ‖U z i j‖) ≤ price ∧
+      (∑ j : Fin 2, ∑ i : «ι», ‖((twoColumnGram (U z))⁻¹ * (U z)ᴴ) j i‖) ≤ price := by
   classical
   by_cases ne : K.Nonempty
   · have detPos (z : Z) (hz : z ∈ K) : 0 < (G z).det.re := by
@@ -855,7 +860,7 @@ theorem compact_physical_gram_prices {Z : Type*} [TopologicalSpace Z]
       have re := (Complex.continuous_re.comp continuous_id.matrix_det).comp_continuousOn reg
       exact (continuousOn_const.mul (im.sub (((im.pow 2).add re).sqrt))).abs
     obtain ⟨u, hu, low⟩ := compact.exists_isMinOn ne negReg
-    let fee := fun z => ∑ j : Fin 2, ∑ _i : ι,
+    let fee := fun z => ∑ j : Fin 2, ∑ _i : «ι»,
       (1 + |(G z j j).re| + |((G z)⁻¹ j j).re|)
     have feeReg : ContinuousOn fee K := by
       apply continuousOn_finsetSum
@@ -872,13 +877,13 @@ theorem compact_physical_gram_prices {Z : Type*} [TopologicalSpace Z]
     intro z hz
     refine ⟨by simpa only [neg, gramCross, gramDet, same z hz] using low hz, ?_⟩
     have paid : fee z ≤ max 1 cap := (upper (mem_image_of_mem fee hz)).trans (le_max_right _ _)
-    have column (A : Matrix ι (Fin 2) ℂ) (i : ι) (j : Fin 2) :
+    have column (A : Matrix «ι» (Fin 2) ℂ) (i : «ι») (j : Fin 2) :
         ‖A i j‖ ≤ 1 + (twoColumnGram A j j).re := by
       have sq : ‖A i j‖ ^ 2 ≤ (twoColumnGram A j j).re := calc
-        _ ≤ ∑ t : ι, ‖A t j‖ ^ 2 :=
+        _ ≤ ∑ t : «ι», ‖A t j‖ ^ 2 :=
           Finset.single_le_sum (fun t _ => sq_nonneg ‖A t j‖) (Finset.mem_univ i)
         _ = (twoColumnGram A j j).re := by
-          change _ = (∑ t : ι, conj (A t j) * A t j).re
+          change _ = (∑ t : «ι», conj (A t j) * A t j).re
           rw [Complex.re_sum]
           apply Finset.sum_congr rfl
           intro t _
@@ -926,17 +931,17 @@ inverse at every site of the same angular neighborhood and at every
 lower recursion degree. The denominator list and the polynomial recipe
 are the ones used by the differentiable inverse above. -/
 theorem compact_original_transport {Z : Type*} [PseudoMetricSpace Z]
-    (K : Set Z) (compact : IsCompact K) (U : Z → Matrix ι (Fin 2) ℂ)
-    (D : ℕ) (fee : ℝ) (paid : 0 < fee) :
+    (K : Set Z) (compact : IsCompact K) (U : Z → Matrix «ι» (Fin 2) ℂ)
+    («D» : ℕ) (fee : ℝ) (paid : 0 < fee) :
     let p := fun z => spectralPlus (gramCross (U z)) (gramDet (U z))
     let q := fun z => spectralMinus (gramCross (U z)) (gramDet (U z))
     (∀ z ∈ K, ContinuousAt p z) → (∀ z ∈ K, ContinuousAt q z) →
     (∀ z ∈ K,∀ u v : ℕ,fee/((u:ℝ)+1)^2 ≤ |((u:ℝ)+1)*p z+((v:ℝ)+1)*q z|) →
     ∃ radius floor : ℝ, 0<radius ∧ 0<floor ∧
       ∀ z ∈ Metric.cthickening radius K, (twoColumnGram (U z)).PosDef →
-        (∀ u ≤ D+Fintype.card ι,∀ v ≤ D+Fintype.card ι,
+        (∀ u ≤ «D»+Fintype.card «ι»,∀ v ≤ «D»+Fintype.card «ι»,
           floor < |((u:ℝ)+1)*p z+((v:ℝ)+1)*q z|) ∧
-        ∀ d ≤ D,∀ m : ℝ,0<m → ∀ f g : P ι,f.totalDegree ≤ d+1 → g.totalDegree ≤ d+1 →
+        ∀ d ≤ «D»,∀ m : ℝ,0<m → ∀ f g : P «ι»,f.totalDegree ≤ d+1 → g.totalDegree ≤ d+1 →
           let pair := transportPair d m (U z) f g
           pair.2.totalDegree ≤ d ∧ pair.1.totalDegree ≤ d+2 ∧
           gaussianPolynomialDerivative m ((U z).col 0) pair.1 -
@@ -945,7 +950,7 @@ theorem compact_original_transport {Z : Type*} [PseudoMetricSpace Z]
             gaussianPolynomialAdjoint m ((U z).col 1) pair.2 = g := by
   intro p q hp hq center
   obtain ⟨radius,floor,hr,hf,reserve⟩ := compact_shifted_divisor_patch K compact p q hp hq fee paid center
-    (D+Fintype.card ι)
+    («D»+Fintype.card «ι»)
   refine ⟨radius,floor,hr,hf,?_⟩
   intro z hz hG
   refine ⟨reserve z hz,?_⟩
@@ -1616,7 +1621,7 @@ theorem physicalSchwartzRescaledSource_rectangle (k n : ℕ) (c : X) (d b : ℝ)
     ((Finset.Iic (k,n)).sup (schwartzSeminormFamily ℝ X ℂ)) f ≤
       (max 1 (b/d))^k*M := by
   let shifted := fun x : X => source (c+x)
-  let L := GlobalEmbedding.Continuation.slowDilation (D := X) d hd.ne'
+  let L := GlobalEmbedding.Continuation.slowDilation («D» := X) d hd.ne'
   have eqn : (f : X → ℂ) = shifted ∘ L := funext read
   have scale (j : ℕ) (y : X) :
       ‖iteratedFDeriv ℝ j (f : X → ℂ) y‖ = d^j*‖iteratedFDeriv ℝ j source (c+d • y)‖ := by
@@ -1767,13 +1772,13 @@ theorem jointPhysicalSchwartzRestore_apply (m : ℝ) (ξ : X →L[ℝ] ℝ)
 /-- The explicit numerical cost of the original joint transform, from
 the joint growth estimates of its actual phase and affine map. -/
 private theorem jointPhysicalSchwartzRestore_price_of_growth
-    (R : ℝ) (hR : 1 ≤ R) (k n u v : ℕ) (A D : ℝ) (hA : 0 ≤ A) (hD : 0 ≤ D)
+    (R : ℝ) (hR : 1 ≤ R) (k n u v : ℕ) (A «D» : ℝ) (hA : 0 ≤ A) (hD : 0 ≤ «D»)
     (phase : ∀ p : PhysicalTransportData X, ‖p‖ ≤ R → ∀ j ≤ n, ∀ x : X,
       ‖iteratedFDeriv ℝ j jointPhysicalPhase (p,x)‖ ≤ A*(1+‖x‖)^u)
     (affine : ∀ p : PhysicalTransportData X, ‖p‖ ≤ R → ∀ j ≤ n, ∀ x : X,
-      ‖iteratedFDeriv ℝ j jointPhysicalAffine (p,x)‖ ≤ D*(1+‖x‖)^v) :
+      ‖iteratedFDeriv ℝ j jointPhysicalAffine (p,x)‖ ≤ «D»*(1+‖x‖)^v) :
     let q := k+u+v*n
-    let K : ℝ := (n.choose (n/2):ℝ)*A*(n.factorial:ℝ)*(D+1)^n*2^q
+    let K : ℝ := (n.choose (n/2):ℝ)*A*(n.factorial:ℝ)*(«D»+1)^n*2^q
     let H := K*(1+R)^q
     ∀ (m : ℝ) (ξ : X →L[ℝ] ℝ) (B : X →L[ℝ] X →L[ℝ] ℝ)
       (e : X ≃L[ℝ] X) (z : X),
@@ -1804,9 +1809,9 @@ private theorem jointPhysicalSchwartzRestore_price_of_growth
   have point (i : ℕ) (hi : i ≤ n) : ‖iteratedFDeriv ℝ i f y‖ ≤ F := by
     apply (le_div_iff₀' den).mpr
     exact SchwartzMap.one_add_le_sup_seminorm_apply ℝ le_rfl hi f y
-  let J := (D+1)*(1+‖x‖)^v
+  let J := («D»+1)*(1+‖x‖)^v
   have hJ : 1 ≤ J := by
-    have first : 1 ≤ D+1 := by linarith
+    have first : 1 ≤ «D»+1 := by linarith
     have second : 1 ≤ (1+‖x‖)^v := one_le_pow₀ (by simp)
     simpa only [one_mul] using
       mul_le_mul first second zero_le_one (zero_le_one.trans first)
@@ -1816,8 +1821,8 @@ private theorem jointPhysicalSchwartzRestore_price_of_growth
     have inner (i : ℕ) (hip : 1 ≤ i) (hi : i ≤ j) :
         ‖iteratedFDeriv ℝ i jointPhysicalAffine (p,x)‖ ≤ J^i := by
       calc
-        _ ≤ D*(1+‖x‖)^v := affine p hp i (hi.trans hj) x
-        _ ≤ (D+1)*(1+‖x‖)^v :=
+        _ ≤ «D»*(1+‖x‖)^v := affine p hp i (hi.trans hj) x
+        _ ≤ («D»+1)*(1+‖x‖)^v :=
           mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) (by positivity)
         _ ≤ J^i := le_self_pow₀ hJ (by omega)
     have outer (i : ℕ) (hi : i ≤ j) :
@@ -1914,10 +1919,10 @@ theorem jointPhysicalSchwartzRestore_polynomial_prices (k n : ℕ) :
             (((m,ξ,B,z),e.toContinuousLinearMap),x)‖ ≤
           (C*R^p)*((Finset.Iic (q,n)).sup (schwartzSeminormFamily ℝ X ℂ)) f := by
   obtain ⟨u,A,hA,phase⟩ := (jointPhysicalPhase_temperate (X := X)).norm_iteratedFDeriv_le_uniform n
-  obtain ⟨v,D,hD,affine⟩ := (jointPhysicalAffine_temperate (X := X)).norm_iteratedFDeriv_le_uniform n
+  obtain ⟨v,«D»,hD,affine⟩ := (jointPhysicalAffine_temperate (X := X)).norm_iteratedFDeriv_le_uniform n
   let q := k+u+v*n
   let power := u+v*n+q
-  let base : ℝ := ((n:ℝ)+1)*(n.choose (n/2):ℝ)*A*(n.factorial:ℝ)*(D+1)^n*2^q
+  let base : ℝ := ((n:ℝ)+1)*(n.choose (n/2):ℝ)*A*(n.factorial:ℝ)*(«D»+1)^n*2^q
   have hb : 0 ≤ base := by dsimp only [base]; positivity
   refine ⟨q,power,(base+1)*2^power,by positivity,?_⟩
   intro R hR m ξ B e z hp he hei f x
@@ -1925,21 +1930,21 @@ theorem jointPhysicalSchwartzRestore_polynomial_prices (k n : ℕ) :
   have phaseR := physicalSchwartz_joint_growth_bound
     (jointPhysicalPhase (X := X)) n u A hA phase R hRp
   have affineR := physicalSchwartz_joint_growth_bound
-    (jointPhysicalAffine (X := X)) n v D hD affine R hRp
+    (jointPhysicalAffine (X := X)) n v «D» hD affine R hRp
   have paid := jointPhysicalSchwartzRestore_price_of_growth R hR k n u v
-    (A*(1+R)^u) (D*(1+R)^v) (by positivity) (by positivity) phaseR affineR
+    (A*(1+R)^u) («D»*(1+R)^v) (by positivity) (by positivity) phaseR affineR
     m ξ B e z hp he hei f x
   let fee : ℝ := ((n:ℝ)+1)*((n.choose (n/2):ℝ)*(A*(1+R)^u)*
-    (n.factorial:ℝ)*(D*(1+R)^v+1)^n*2^q*(1+R)^q)
+    (n.factorial:ℝ)*(«D»*(1+R)^v+1)^n*2^q*(1+R)^q)
   have estimate : fee ≤ ((base+1)*2^power)*R^power := by
     have unit : 1 ≤ (1+R)^v := one_le_pow₀ (by linarith)
-    have inflate : D*(1+R)^v+1 ≤ (D+1)*(1+R)^v := by nlinarith only [unit]
+    have inflate : «D»*(1+R)^v+1 ≤ («D»+1)*(1+R)^v := by nlinarith only [unit]
     have powerEq : (1+R)^power = (1+R)^u*((1+R)^v)^n*(1+R)^q := by
       simp only [power,pow_add,pow_mul,mul_assoc]
     have reduced : fee ≤ base*(1+R)^power := by
       calc
         _ ≤ ((n:ℝ)+1)*((n.choose (n/2):ℝ)*(A*(1+R)^u)*
-            (n.factorial:ℝ)*((D+1)*(1+R)^v)^n*2^q*(1+R)^q) := by
+            (n.factorial:ℝ)*((«D»+1)*(1+R)^v)^n*2^q*(1+R)^q) := by
           dsimp only [fee]
           gcongr
         _ = base*(1+R)^power := by
@@ -3085,6 +3090,15 @@ section PhysicalNormalVariation
 open GlobalEmbedding.Paper GlobalEmbedding.NormalPolar CriticalEmbedding.Phase1 CriticalEmbedding.Convergence
 open CriticalEmbedding.Convergence.Smoothing CriticalEmbedding.Installation CriticalEmbedding.NewBatch09
 open CriticalEmbedding.Installation.FirstJetClass CriticalEmbedding.Installation.NativeAccelerationJets
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+@[reducible] private local instance phtChartFormNorm (n : ℕ) : NormedAddCommGroup (ChartForm (E n)) :=
+  inferInstanceAs (NormedAddCommGroup (E n →L[ℝ] StrongDual ℝ (E n)))
+@[reducible] private local instance phtChartFormSpace (n : ℕ) : NormedSpace ℝ (ChartForm (E n)) :=
+  inferInstanceAs (NormedSpace ℝ (E n →L[ℝ] StrongDual ℝ (E n)))
+
+private local instance phtFinMetric (N : ℕ) : MetricSpace (Fin N) :=
+  (MetricSpace.induced (fun i : Fin N => (i.val : ℝ)) (Nat.cast_injective.comp Fin.val_injective) inferInstance).replaceTopology
+    (by ext s; simp [isOpen_discrete])
 
 variable {n q : ℕ} {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
 local notation "X" => E n
