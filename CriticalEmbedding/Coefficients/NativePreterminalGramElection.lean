@@ -26,7 +26,7 @@ variable {atlas : BufferedScalarAtlas «ι» n M} (U : PrefixChartCollars atlas 
   (data : Recipe M m k) (bank : InitialColumns M (criticalDim n) m k) (F : M → (CriticalEmbedding.E (criticalDim n)))
   (J : ℕ) (t : Fin (m+1) → ℝ) (τ target A : ℝ) (base : FiniteInstallationFamily.Scale)
   (width : Fin m → FiniteInstallationFamily.Scale) (pulse terminal : FiniteInstallationFamily.Scale)
-local notation "ratio" => (fun i : Fin m => prefixRatio t i.castSucc)
+local notation "ratio" => (fun i : Fin m => prefixRatio t (Fin.castSucc i))
 local notation "pRatio" => prefixRatio t (Fin.last m)
 local notation "tRatio" => totalRatio τ t
 local notation "slopes" => (fun i : Fin m => A*ratio i)
