@@ -48,6 +48,7 @@ structure RegisteredMaterialGroupData (Reg Lab Donor Copy F Y : Type*) (n q m s 
   output : Eu q →L[ℝ] F
   split : F ≃ₗ[ℝ] ((Fin (verticalSlotCount n) → ℝ) × Y)
 
+set_option quotPrecheck false
 local notation "Data" => RegisteredMaterialGroupData Reg Lab Donor Copy F Y n q m s v d p
 local notation "Cov" => StrongDual ℝ (Eu n)
 
@@ -60,10 +61,12 @@ def stack : PencilStressCoordinates n →ₗ[ℝ] ((Fin (verticalSlotCount n) �
     (registeredMaterialColumn A.window A.old A.rows A.slots A.primal A.coefficients A.first A.point))
 
 def held : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ) :=
-  (LinearMap.fst ℝ (Fin (verticalSlotCount n) → ℝ) Y).comp A.stack
+  let s : PencilStressCoordinates n →ₗ[ℝ] ((Fin (verticalSlotCount n) → ℝ) × Y) := A.stack
+  (LinearMap.fst ℝ (Fin (verticalSlotCount n) → ℝ) Y).comp s
 
 def residual : PencilStressCoordinates n →ₗ[ℝ] Y :=
-  (LinearMap.snd ℝ (Fin (verticalSlotCount n) → ℝ) Y).comp A.stack
+  let s : PencilStressCoordinates n →ₗ[ℝ] ((Fin (verticalSlotCount n) → ℝ) × Y) := A.stack
+  (LinearMap.snd ℝ (Fin (verticalSlotCount n) → ℝ) Y).comp s
 
 def full (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) : S →L[ℝ] F :=
   A.output.comp (registeredReferenceShape j A.window A.old A.rows A.slots A.primal A.coefficients A.first A.point)
