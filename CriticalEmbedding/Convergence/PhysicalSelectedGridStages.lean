@@ -683,7 +683,10 @@ theorem selectedGridInputs_of_material (inverse : MixedInverseRates) (C : Materi
   intro c l
   have row := actual c l (seen c l)
   refine ⟨W c l,row.origin,row.frequency,row.phase,row.wavelength,row.samples,row.outer.trans row.samples,?_,?_,?_,?_⟩
-  · erw [← row.samples]; exact row.solving
+  · intro z hz
+    apply row.solving
+    rw [row.samples]
+    exact hz
   · rw [row.exponent]; exact kinds c l
   · rw [row.determinant]
     apply rawCost.buffered_floor
