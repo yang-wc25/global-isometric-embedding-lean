@@ -26,7 +26,14 @@ local notation "IY" => 𝓘(ℝ,Y)
 
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1300000
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+@[reducible] private local instance fgpChartFormNorm (n : ℕ) : NormedAddCommGroup (ChartForm (E n)) :=
+  inferInstanceAs (NormedAddCommGroup (E n →L[ℝ] StrongDual ℝ (E n)))
+@[reducible] private local instance fgpChartFormSpace (n : ℕ) : NormedSpace ℝ (ChartForm (E n)) :=
+  inferInstanceAs (NormedSpace ℝ (E n →L[ℝ] StrongDual ℝ (E n)))
+
+private local instance fgpFinMetric (N : ℕ) : MetricSpace (Fin N) :=
+  (MetricSpace.induced (fun i : Fin N => (i.val : ℝ)) (Nat.cast_injective.comp Fin.val_injective) inferInstance).replaceTopology
+    (by ext s; simp [isOpen_discrete])
 
 namespace GaussianPrimary
 
@@ -101,7 +108,7 @@ variable (S : FixedGaussianSite n M)
 def footprint : Set X := (fun y ↦ S.center+(S.width:ℝ) • y) '' tsupport S.cutoff
 
 theorem compact_footprint : IsCompact S.footprint :=
-  S.compactCutoff.image (continuous_const.add (continuous_const.smul continuous_id))
+  S.compactCutoff.image (show Continuous (fun y : X ↦ S.center + (S.width:ℝ) • y) by fun_prop)
 
 def physicalBody : Set M := S.chart.symm '' S.footprint
 
@@ -179,7 +186,8 @@ theorem source_off {x : M} (off : x ∉ S.physicalBody) : S.realPosition x=0 ∧
 
 theorem source_off_germ {x : M} (off : x ∉ S.physicalBody) :
     S.realPosition =ᶠ[𝓝 x] (fun _ ↦ 0) ∧ S.imagPosition =ᶠ[𝓝 x] (fun _ ↦ 0) := by
-  have outside := S.compact_body.isClosed.isOpen_compl.mem_nhds off
+  have outside : ∀ᶠ y in 𝓝 x, y ∉ S.physicalBody :=
+    S.compact_body.isClosed.isOpen_compl.mem_nhds off
   exact ⟨outside.mono (fun _ hy ↦ (S.source_off hy).1),outside.mono (fun _ hy ↦ (S.source_off hy).2)⟩
 
 /-- The same scalar is globalized before the native carrier table is
@@ -401,9 +409,9 @@ theorem fixedGaussian_native_table (other : (ℕ ⊕ ℕ) → Option (LocalMater
     FullVelocityJetTable (sampledGaussianCarrier R material other later e) e k ell
       (fixedGaussianObservation R material e) K (Option.elim' 0 charge) := by
   intro slot slow charge paid
-  let D := fixedGaussianPlacements R material other later e (fixedGaussianObservation R material e) same
+  let placement := fixedGaussianPlacements R material other later e (fixedGaussianObservation R material e) same
     (fun i x hx ↦ mem_iInter.mp hx.2 i)
-  exact D.full_table he inter_subset_left k ell K (fixedGaussianObservation_open R material e)
+  exact placement.full_table he inter_subset_left k ell K (fixedGaussianObservation_open R material e)
     (fixedGaussianObservation_contains R material e K target marked) C hc paid
 
 /-- Direct Hermitian row of the installed source, evaluated at the actual
@@ -427,11 +435,11 @@ theorem correctedGaussian_hermitian (i : Fin N) (y u v : X) :
     (weightChartVelocity S.chart S.imagPosition x v))) = _
   have re (p : X) : weightChartVelocity S.chart S.realPosition x p = fderiv ℝ S.localReal x p := by
     unfold weightChartVelocity
-    rw [←fderiv_chart_repr_apply S.realPosition S.chart S.maximal target
+    erw [←fderiv_chart_repr_apply S.realPosition S.chart S.maximal target
       (S.real_placement.1.contMDiffAt.mdifferentiableAt (by simp)) p,(S.real_placement.2.2 x target).fderiv_eq (𝕜:=ℝ)]
   have im (p : X) : weightChartVelocity S.chart S.imagPosition x p = fderiv ℝ S.localImag x p := by
     unfold weightChartVelocity
-    rw [←fderiv_chart_repr_apply S.imagPosition S.chart S.maximal target
+    erw [←fderiv_chart_repr_apply S.imagPosition S.chart S.maximal target
       (S.imag_placement.1.contMDiffAt.mdifferentiableAt (by simp)) p,(S.imag_placement.2.2 x target).fderiv_eq (𝕜:=ℝ)]
   rw [re u,re v,im u,im v]
   exact congrArg (fun h : ℝ ↦ R.weight i*h) (GaussianPrimary.actual_hermitian S.covector S.realProfile S.imagProfile
@@ -463,8 +471,8 @@ theorem fixedWindowOperator_smooth (χ : X → ℝ) (ξ : P → X →L[ℝ] ℝ)
     have slope : ContDiff ℝ ∞ (fun t : T ↦ fderiv ℝ (fun y ↦ amp f (t.1,y)) t.2) :=
       family.fderiv contDiff_snd (by simp)
     have part : ContDiff ℝ ∞ (fun t : T ↦ (innerSL ℝ t.2).smulRight (amp f t)) :=
-      ((((ContinuousLinearMap.smulRightL ℝ X Y).comp (innerSL ℝ (E := X))).contDiff.comp
-        (contDiff_snd : ContDiff ℝ ∞ (Prod.snd : T → X))).clm_apply (smoothAmp f hf))
+      ((((ContinuousLinearMap.smulRightL ℝ X Y).comp (innerSL ℝ (E := X))).contDiff).comp
+        (contDiff_snd : ContDiff ℝ ∞ (Prod.snd : T → X))).clm_apply (smoothAmp f hf)
     exact slope.sub part
   have coeff : ContDiff ℝ ∞ (fun t : T ↦ ξ t.1.2) := hξ.comp (contDiff_snd.comp contDiff_fst)
   have rank (f : T → Y) (hf : ContDiff ℝ ∞ f) :
@@ -480,8 +488,10 @@ private theorem local_profile_off (χ : X → ℝ) (ξ : P → X →L[ℝ] ℝ) 
     (fun z ↦ fixedWindowOperator χ ξ a b (s,z)) =ᶠ[𝓝 y] (fun _ ↦ 0) := by
   have inChartNhd := (isClosed_tsupport χ).isOpen_compl.mem_nhds outside
   filter_upwards [inChartNhd] with z hz
-  have killed (f : T → Y) : (fun t ↦ χ t • f (s,t)) =ᶠ[𝓝 z] fun _ ↦ (0:Y) :=
-    ((isClosed_tsupport χ).isOpen_compl.mem_nhds hz).mono fun t ht ↦ by rw [image_eq_zero_of_notMem_tsupport ht,zero_smul]
+  have killed (f : T → Y) : (fun t ↦ χ t • f (s,t)) =ᶠ[𝓝 z] fun _ ↦ (0:Y) := by
+    filter_upwards [(isClosed_tsupport χ).isOpen_compl.mem_nhds hz] with t ht
+    change χ t • f (s,t) = (0:Y)
+    rw [image_eq_zero_of_notMem_tsupport ht,zero_smul]
   have re := (killed a).fderiv_eq (𝕜:=ℝ)
   have im := (killed b).fderiv_eq (𝕜:=ℝ)
   simp only [fderiv_fun_const,Pi.zero_apply] at re im
@@ -515,7 +525,9 @@ theorem exists_fixedWindow_native_profile_fee
     have zero (L : (Op × Op) →L[ℝ] Op) :
         iteratedFDeriv ℝ j (fun t ↦ L (f ((d,p),t))) y = 0 := by
       have eq : (fun t ↦ L (f ((d,p),t))) =ᶠ[𝓝 y] fun _ ↦ (0:Op) :=
-        van.mono fun t ht ↦ by rw [show f ((d,p),t)=0 from ht,map_zero]
+        van.mono fun t ht ↦ by
+          change L (f ((d,p),t)) = 0
+          rw [show f ((d,p),t)=0 from ht,map_zero]
       rw [(eq.iteratedFDeriv ℝ j).eq_of_nhds]
       simp only [iteratedFDeriv_fun_zero,Pi.zero_apply]
     have rv := zero (ContinuousLinearMap.fst ℝ Op Op)
@@ -687,6 +699,7 @@ theorem fixedGaussian_observed_velocity_germ (i : Fin N) (ob : OpenPartialHomeom
     have buffer := cont.eventually (extension.openBuffer.mem_nhds (extension.bodyIn (Or.inl center)))
     filter_upwards [ob.open_target.mem_nhds seen,obs.eventually (S.chart.open_source.mem_nhds source),buffer] with x hx hs hbuf
     have changeChart := fixedGaussian_velocity_transition R material other later i S.chart ob S.maximal hob x hx hs
+    dsimp only [A]
     rw [changeChart]
     let y := offset S.center S.width (T x)
     have same : S.center+(S.width:ℝ) • y = T x := by
@@ -698,7 +711,7 @@ theorem fixedGaussian_observed_velocity_germ (i : Fin N) (ob : OpenPartialHomeom
       ((S.smoothCutoff.smul S.smoothReal).differentiable (by simp) y) ((S.smoothCutoff.smul S.smoothImag).differentiable (by simp) y)
       (by rw [same]; exact sampledGaussianCarrier_source R material other later i _ hbuf)
     rw [same] at original
-    rw [original]
+    erw [original]
   · intro outside
     let W := R.weightField Gₚ waveₚ
     have gone := correctedGaussian_support R material i
@@ -708,10 +721,10 @@ theorem fixedGaussian_observed_velocity_germ (i : Fin N) (ob : OpenPartialHomeom
       have nx := (isClosed_tsupport U).isOpen_compl.mem_nhds (fun h ↦ off (carried h))
       have killed : (U ∘ (ob.symm : X → M)) =ᶠ[𝓝 x] (fun _ ↦ (0:Y)) :=
         ((ob.symm.continuousOn.continuousAt (ob.open_target.mem_nhds hx)).eventually nx).mono
-          fun _ hy ↦ image_eq_zero_of_notMem_tsupport hy
+          fun y hy ↦ (show U (ob.symm y) = 0 from image_eq_zero_of_notMem_tsupport hy)
       intro u
       have zero := killed.fderiv_eq (𝕜:=ℝ)
-      rw [fderiv_const] at zero
+      simp only [fderiv_fun_const] at zero
       exact (fderiv_chart_repr_apply U ob hob hx (smooth.contMDiffAt.mdifferentiableAt (by simp)) u).symm.trans
         (congrArg (fun L : X →L[ℝ] Y ↦ L u) zero)
     filter_upwards [ob.open_target.mem_nhds seen,obs.eventually (S.compact_body.isClosed.isOpen_compl.mem_nhds outside)] with x hx off
