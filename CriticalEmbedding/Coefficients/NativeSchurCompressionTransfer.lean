@@ -240,9 +240,14 @@ private theorem cellJetMap_smooth (Ci : Shape) (Di : Jet) (v : RawCell)
   have shape : ContDiffAt ℝ ∞ (fun w : RawCell => w.2.1) v := contDiffAt_fst.comp v contDiffAt_snd
   have jet : ContDiffAt ℝ ∞ (fun w : RawCell => w.2.2) v := contDiffAt_snd.comp v contDiffAt_snd
   have proj := (cellKernelProjection_smooth Ci v.2.1 hp).comp v shape
-  let post := (ContinuousLinearMap.compL ℝ S S N).flip
+  let post : (S →L[ℝ] S) →L[ℝ] (Shape →L[ℝ] Shape) := (ContinuousLinearMap.compL ℝ S S N).flip
+  have postSmooth : ContDiff ℝ ∞ post := post.contDiff
+  have hpj : ContDiffAt ℝ ∞ (fun w : RawCell => post (cellKernelProjection Ci w.2.1)) v :=
+    postSmooth.contDiffAt.comp v proj
+  have hd : ContDiffAt ℝ ∞ (fun _ : RawCell => Di) v := contDiffAt_const
+  have delta : ContDiffAt ℝ ∞ (fun w : RawCell => w.2.2-Di) v := jet.sub hd
   have rep : ContDiffAt ℝ ∞ (fun w : RawCell => centeredCellJet Ci Di w.2.1 w.2.2) v :=
-    contDiffAt_const.add ((post.contDiff.contDiffAt.comp v proj).clm_comp (jet.sub contDiffAt_const))
+    hd.add (hpj.clm_comp delta)
   exact contDiffAt_fst.prodMk (shape.prodMk rep)
 
 private def cellTimeMap {Z : Type*} (Ci : Shape) (Di : Jet) (w : RawCell×Z) : RawCell×Z :=
@@ -379,7 +384,7 @@ theorem native_cell_kernel_jet_reserve {r : ℕ} (c : NativeMarkedCell r A P V S
   apply Metric.mem_ball.mpr
   change max (dist p x) (max (dist C Ci) (dist (centeredCellJet Ci Di C «D») Di))<ρ
   exact max_lt (hp.trans_lt toR) (max_lt (by simpa only [dist_eq_norm] using hC.trans_lt toR)
-    (by simpa only [dist_eq_norm] using dprice))
+    ((dist_eq_norm (centeredCellJet Ci Di C «D») Di).trans_lt dprice))
 
 /-- Shrink each nominated cell before taking a finite subcover. The common tolerance
 controls the material variable, the shape, and the derivative restricted to the current
@@ -439,7 +444,8 @@ theorem compact_native_kernel_jet_sampling {r : ℕ} (hr : 4≤r)
     have loc := max_lt_iff.mp within
     have components := max_lt_iff.mp loc.2
     have shapes : ‖C₀ x-C₀ i.val‖<η i.val/2 := by simpa only [dist_eq_norm] using components.1
-    have jets : ‖D₀ x-D₀ i.val‖<η i.val/2 := by simpa only [dist_eq_norm] using components.2
+    have jets : ‖D₀ x-D₀ i.val‖<η i.val/2 :=
+      (dist_eq_norm (D₀ x) (D₀ i.val)).symm.trans_lt components.2
     apply keep i.val p C «D»
     · exact (dist_triangle p (x:A) (i.val:A)).trans (by linarith [loc.1])
     · have triangle : ‖C-C₀ i.val‖≤‖C-C₀ x‖+‖C₀ x-C₀ i.val‖ := by
