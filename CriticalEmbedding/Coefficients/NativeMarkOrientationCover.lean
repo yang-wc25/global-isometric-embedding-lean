@@ -67,7 +67,7 @@ local notation "base" => fun (y : M) (i : Fin (D.beforePulse+1)) =>
 local notation "Hold" => originalIntegerHeld (I := Iₘ) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
 local notation "K" => (fun v : AngularPolynomial.Torus (n/20) =>
-  (show Submodule ℝ (Old x) from (Hold (x,v,pulse)).ker))
+  ((Hold (x,v,pulse)).ker : Submodule ℝ (Old x)))
 
 local notation "Marks" => Equatorial.ProjectiveMark (E := Nrm x) z.oldRows
 
@@ -98,7 +98,9 @@ theorem NativeOptionalFramesOn.held_mark_frame (hiRef : Injective (mfderiv Iₘ 
   obtain ⟨U,op,atP,_,fr,smo,ker,_⟩ := frames x x hx (angle p) pulse
   let valid (k : Marks) := k∈chart.target ∧ host k∈U
   have hp : valid p := ⟨hip,atP⟩
-  have near : ∀ᶠ k in 𝓝 p,valid k := (chart.open_target.mem_nhds hip).and (smooth.preimage_mem_nhds (op.mem_nhds atP))
+  have near : ∀ᶠ k in 𝓝 p,valid k := by
+    filter_upwards [chart.open_target.mem_nhds hip, smooth.preimage_mem_nhds (op.mem_nhds atP)] with k hk hu
+    exact ⟨hk,hu⟩
   have eqn (k : Marks) (hk : valid k) (Q : StressCoordinateModel n) : Q∈(H (host k)).toLinearMap.ker ↔ e Q∈K k.val.1 := by
     rw [← angle_eq k hk.1]
     let «ω» : AngularPolynomial.Torus (n/20) := fun t => (angle k t : Real.Angle)
