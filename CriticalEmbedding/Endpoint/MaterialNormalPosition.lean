@@ -89,7 +89,9 @@ private theorem integral_fderiv {j : ℕ} (hj : j < J) {x : X} (hx : x ∈ O) :
   · exact (T.integrable _ next).const_mul _
   · filter_upwards [T.regular] with θ smooth
     intro y hy
-    exact ((smooth.contDiffAt (T.openDomain.mem_nhds hy)).differentiableAt_iteratedFDeriv (by simp)).hasFDerivAt
+    apply DifferentiableAt.hasFDerivAt
+    apply (smooth.contDiffAt (T.openDomain.mem_nhds hy)).differentiableAt_iteratedFDeriv
+    simp
 
 include T in
 theorem integral_jet {j : ℕ} (hj : j ≤ J) {x : X} (hx : x ∈ O) :
@@ -106,7 +108,9 @@ theorem integral_jet {j : ℕ} (hj : j ≤ J) {x : X} (hx : x ∈ O) :
       exact ih (by omega) hz
     have deriv := (T.integral_fderiv (j := j) (by omega) hx).congr_of_eventuallyEq same
     change L (fderiv ℝ (iteratedFDeriv ℝ j (fun z ↦ ∫ θ, f θ z ∂μ)) x) = _
-    rw [deriv.fderiv,← L.toContinuousLinearEquiv.integral_comp_comm] <;> rfl
+    rw [deriv.fderiv]
+    exact (L.toContinuousLinearEquiv.integral_comp_comm
+      (fun θ ↦ fderiv ℝ (iteratedFDeriv ℝ j (f θ)) x) (μ := μ)).symm
 
 /-- One early, explicit number for all rows through J. A sum also works
 when the native measure is infinite or supported on the empty set. -/
@@ -222,9 +226,7 @@ def NativeTermsIntegrable (μ : Measure X) (t : MeanIntensityField A) (a : ℕ) 
 
 private theorem integrable_rows {I : Type*} [Fintype I] {μ : Measure X} (f : I → X → Cov)
     (paid : ∀ i, Integrable (f i) μ) : Integrable (fun y ↦ ∑ i, f i y) μ := by
-  apply integrable_finsetSum
-  intro i _
-  exact paid i
+  exact integrable_finsetSum (μ := μ) (f := f) Finset.univ (fun i _ ↦ paid i)
 
 theorem operatorIntegrable {μ : Measure X} {t : MeanIntensityField A} {a : ℕ} {z : «D».domain}
     (h : table.NativeTermsIntegrable μ t a z) : Integrable (table.operatorIntegrand t a z) μ := by
@@ -453,7 +455,7 @@ offset. The fee precedes any particular radius v≤1 or observing
 point. No angular quadrature or compact offset cutoff is used. -/
 theorem exists_finiteGaussian_normal_rows {«ι» : Type*} [Fintype «ι»] (dir : «ι» → ℝ →L[ℝ] B)
     (A Q : «ι» → X × X → ℝ) (amp : ∀ i, Function.HasTemperateGrowth (A i))
-    (quad : ∀ i, Function.HasTemperateGrowth (Q i)) {«λ₀» : ℝ} (hλ : 0 < «λ₀»)
+    (quad : ∀ i, Function.HasTemperateGrowth (Q i)) {«λ₀» : ℝ} («hλ» : 0 < «λ₀»)
     (K : Set X) (hK : IsCompact K) (floor : ∀ i, ∀ z ∈ K, ∀ y, «λ₀»*‖y‖^2 ≤ Q i (z,y))
     (J : ℕ) :
     ∃ fee ≥ 0, ∀ (v : Pos), (v:ℝ) ≤ 1 → ∀ (O : Set X), IsOpen O → O ⊆ K →
@@ -466,11 +468,11 @@ theorem exists_finiteGaussian_normal_rows {«ι» : Type*} [Fintype «ι»] (dir
   have reg (i : «ι») : ContDiff ℝ ∞ (φ i) := (amp i).1.mul (quad i).1.neg.exp
   have sH : ContDiff ℝ ∞ H := ContDiff.sum fun i _ ↦ (dir i).contDiff.comp (reg i)
   choose c positive paid using fun i ↦
-    GaussianPrimary.gaussian_mixed_moment (A i) (Q i) (amp i) (quad i) K hK hλ (floor i) J 0
+    GaussianPrimary.gaussian_mixed_moment (A i) (Q i) (amp i) (quad i) K hK «hλ» (floor i) J 0
   let coeff := ∑ i, ‖dir i‖*c i
   have nonneg : 0 ≤ coeff := Finset.sum_nonneg (fun i _ ↦ mul_nonneg (norm_nonneg _) (positive i).le)
   let density := fun y : X ↦ coeff*Real.exp (-(«λ₀»/2)*‖y‖^2)
-  have integrable : Integrable density := (GaussianPrimary.integrable_floor_gaussian n (half_pos hλ)).const_mul coeff
+  have integrable : Integrable density := (GaussianPrimary.integrable_floor_gaussian n (half_pos «hλ»)).const_mul coeff
   have point {z : X} (hz : z ∈ K) (y : X) {j : ℕ} (hj : j ≤ J) :
       ‖iteratedFDeriv ℝ j H (z,y)‖ ≤ density y := by
     have expand : iteratedFDeriv ℝ j H (z,y) = ∑ i, (dir i).compContinuousMultilinearMap
