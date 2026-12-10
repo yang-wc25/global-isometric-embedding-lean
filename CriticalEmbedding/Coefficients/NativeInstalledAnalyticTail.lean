@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeOriginalFirstTables
+import CriticalEmbedding.Endpoint.ImmersedWeightEndpoint
 import CriticalEmbedding.Convergence.PhysicalPrepaidGridStages
 
 /-! The high and low analytic source class at the actual physical
@@ -6,13 +6,22 @@ reference. The first entrance, its radius and the incoming cap are
 preserved when the later coefficient and reference prices are joined. -/
 
 noncomputable section
+set_option maxHeartbeats 2800000
+set_option synthInstance.maxHeartbeats 100000
+set_option backward.isDefEq.respectTransparency false
 
 open Set Function Filter Manifold Bundle GlobalEmbedding.Paper
-open scoped Classical BigOperators ContDiff Topology
+open scoped Classical BigOperators ContDiff Topology NNReal Bundle Manifold
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open CriticalEmbedding.Reference Endpoint Convergence Convergence.Smoothing Installation Correction.Phase1 GlobalEmbedding.Offline
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance (priority := 2100) analyticTailFormNorm {Z : Type*}
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] : SeminormedAddCommGroup (ChartForm Z) :=
+  inferInstanceAs (SeminormedAddCommGroup (Z →L[ℝ] (Z →L[ℝ] ℝ)))
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
@@ -65,11 +74,11 @@ theorem prepaid_measured_analytic_refinement {«ι» : Type*} [Fintype «ι»] (
         (∀ i j,2≤j → j≤(B.block 1).grade → ∀ y∈atlas.observationSet c e i,
           (h^(B.block 0).ε)^(j-1)*‖iteratedFDeriv ℝ j (fderiv ℝ (nativeReferenceMap atlas c e F i)) y‖≤1/2) →
         OriginalAnalyticRefinement atlas B g F c e small μ L α room pos initial := by
-  obtain ⟨L,α,radius,hL,hα,hr,h1,quote⟩ := exists_prepaid_physicalAnalyticClass atlas hA g (1/2)
+  obtain ⟨L,α,radius,hL,hα,hr,h1,bookTail⟩ := exists_prepaid_physicalAnalyticClass atlas hA g (1/2)
   obtain ⟨mc,hm,_,metric,_⟩ := exists_prepaid_weight_geometry g atlas
   refine ⟨L,α,radius,hL,hα,hr,h1,?_⟩
   intro room pos within B graded observe
-  obtain ⟨firstCap,firstPos,applyClass⟩ := quote room pos within (B.block 0) (B.block 1).grade
+  obtain ⟨firstCap,firstPos,applyClass⟩ := bookTail room pos within (B.block 0) (B.block 1).grade
   let cap := min mc firstCap
   have hc : 0<cap := lt_min hm firstPos
   have startsMetric : WeightMetricAllowance g atlas cap := by
@@ -107,13 +116,52 @@ theorem prepaid_measured_analytic_refinement {«ι» : Type*} [Fintype «ι»] (
     exact refTable r amp u ha (entry.trans (finiteExitCap_mono atlas B joint refCap room pos below (r+1)))
       hu unit i j hj hgrade y hy
   · intro j p st smallAmp entry low
-    apply sourceClass j p st _ low
+    refine sourceClass j p st ?_ low
     by_cases h : j=0
     · subst j
       rw [sourceZero]
       exact smallAmp
     · have paySource : joint j≤sourceCap j := by simpa [joint,h] using min_le_right (refCap j) (sourceCap j)
       exact entry.trans ((finiteExitCap_le_uniform atlas B joint room pos j).trans (min_le_min paySource le_rfl))
+
+-- The two installation predicates are unfolded here so the analytic estimates
+-- can be applied before choosing a particular first-table construction.
+private abbrev analyticMetricStart {«ι» : Type*} [Fintype «ι»] {atlas : BufferedScalarAtlas «ι» n M}
+    {g : Draft.Metric n M} {h₇ : 7≤n} {blocks : PhysicalTransferBlocks atlas}
+    {analytic : ℕ → ℝ} {hα : ∀ j,0<analytic j} {guard : ℝ} {hg : 0<guard}
+    (height₀ : M → CriticalEmbedding.E Q) (cb₀ db₀ : ℝ)
+    (last : M → Target) (r₀ : Rad) (slope₀ : ℝ) : Prop :=
+  let entry := installedQuarticAmplitude atlas blocks analytic guard hg
+  let entrySpec := installedQuarticAmplitude_spec atlas blocks analytic hα guard hg
+  let start₀ := PhysicalIterationState.first (n := n) (M := M) entry entrySpec.1 entrySpec.2.1
+  ContMDiff IM 𝓘(ℝ,Target) ∞ last ∧ Topology.IsClosedEmbedding last ∧
+  (letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+   Draft.heightMargins (criticalHeightReadout n h₇ ∘ last)
+     (fun x y : M => (riemannianEDist IM x y).toReal) (cb₀/2) (db₀/2)) ∧
+  (∃ I : FiniteInstallationTo g height₀ (criticalHeightReadout n h₇) last (cb₀/2) (db₀/4),2≤I.K) ∧
+  ∀ centers : «ι» → X,∃ narrow : (r₀:ℝ)≤1,
+    (∀ i y,y∈atlas.observationSet centers r₀ i → ∀ j≤(blocks.block 0).grade,
+      ‖iteratedFDeriv ℝ j (chartHistoryTensor g ((r₀:ℝ)*slope₀) last
+        (atlas.nativeCharts centers r₀ i)) y‖≤entry) ∧
+    BlockEntrance (PhysicalIterationStandard atlas centers r₀ narrow blocks.block g last ((r₀:ℝ)*slope₀))
+      PhysicalIterationState.amplitude (PhysicalIterationState.low atlas centers r₀) 0
+      (finiteExitCap atlas blocks analytic guard hg) guard 0 start₀ ∧
+    CurrentPhysicalEllipticity g last ∧ start₀.low atlas centers r₀=0 ∧ ‖start₀.low atlas centers r₀‖<guard
+
+private abbrev analyticFirstTables {ι₀ : Type*} [Fintype ι₀] {atlas₀ : BufferedScalarAtlas ι₀ n M}
+    (B₀ : PhysicalTransferBlocks atlas₀) (g' : Draft.Metric n M)
+    (h : 7≤n) (height₀ : M → CriticalEmbedding.E Q) (cb₀ db₀ : ℝ) : Prop :=
+  ∀ cap>(0:ℝ), WeightMetricAllowance g' atlas₀ cap →
+    ∀ (request : ℕ → ℝ), (∀ j,0<request j) → ∀ (room : ℝ) (positive : 0<room),
+      let allow := weightInitialAllowance request cap
+      ∃ hp : ∀ j,0<allow j,∀ bound>(0:ℝ),∃ (F : M → Target) (r : Rad) (μ : ℝ),
+        (r:ℝ)≤bound ∧ 0<μ ∧ μ≤1 ∧
+        analyticMetricStart (g:=g') (h₇:=h) (blocks:=B₀) (analytic:=allow) (hα:=hp)
+          (guard:=room) (hg:=positive) height₀ cb₀ db₀ F r μ ∧
+        ∀ centers : ι₀ → CriticalEmbedding.E n,NativeReferenceSecondThird atlas₀ centers r (1/2) F ∧
+          ∀ i j,2≤j → j≤(B₀.block 1).grade → ∀ y∈atlas₀.observationSet centers r i,
+            ((installedQuarticAmplitude atlas₀ B₀ allow room positive)^(B₀.block 0).ε)^(j-1)*
+              ‖iteratedFDeriv ℝ j (fderiv ℝ (nativeReferenceMap atlas₀ centers r F i)) y‖≤1/2
 
 /-- This cap and the coefficient classes are selected before the
 request, the graph and its absolute installation width. The actual
@@ -129,19 +177,19 @@ theorem prepaid_analytic_first_table {«ι» : Type*} [Fintype «ι»] (atlas : 
           (B.block (j+1)).grade (atlas.nativeCharts c e i) y) →
       ∃ cap>(0:ℝ),WeightMetricAllowance g atlas cap ∧
         ∀ (h₇ : 7≤n) (height : M → CriticalEmbedding.E Q) (cb db : ℝ),
-          FirstTableBlockStarts B g h₇ height cb db →
+          analyticFirstTables B g h₇ height cb db →
           ∀ request : ℕ → ℝ,(∀ j,0<request j) →
             let initial := weightInitialAllowance request cap
             ∃ hp : ∀ j,0<initial j,∀ bound>(0:ℝ),∃ (F : M → Target) (e : Rad) (μ : ℝ),
               (e:ℝ)≤bound ∧ 0<μ ∧ μ≤1 ∧
-              EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=B) (analytic:=initial) (hα:=hp)
+              analyticMetricStart (g:=g) (h₇:=h₇) (blocks:=B) (analytic:=initial) (hα:=hp)
                 (guard:=room) (hg:=pos) height cb db F e μ ∧
               ∀ c : «ι» → X,∃ small : (e:ℝ)≤1,OriginalAnalyticRefinement atlas B g F c e small
                 μ L α room pos initial := by
-  obtain ⟨L,α,radius,hL,hα,hr,h1,quote⟩ := prepaid_measured_analytic_refinement atlas hA g
+  obtain ⟨L,α,radius,hL,hα,hr,h1,bookTail⟩ := prepaid_measured_analytic_refinement atlas hA g
   refine ⟨L,α,radius,hL,hα,hr,h1,?_⟩
   intro room pos within B graded observe
-  obtain ⟨cap,positive,metric,apply⟩ := quote room pos within B graded observe
+  obtain ⟨cap,positive,metric,buyTail⟩ := bookTail room pos within B graded observe
   refine ⟨cap,positive,metric,?_⟩
   intro h₇ height cb db starts request requestPos initial
   obtain ⟨paid,elect⟩ := starts cap positive metric request requestPos room pos
@@ -151,7 +199,7 @@ theorem prepaid_analytic_first_table {«ι» : Type*} [Fintype «ι»] (atlas : 
   refine ⟨F,e,μ,inside,μpos,μunit,metricStart,?_⟩
   intro c
   obtain ⟨small,_,entrance,_,_,_⟩ := metricStart.2.2.2.2 c
-  exact ⟨small,apply initial paid (min_le_right _ _) F c e small μ μpos μunit metricStart.1
+  exact ⟨small,buyTail initial paid (min_le_right _ _) F c e small μ μpos μunit metricStart.1
     entrance (tables c).1 (tables c).2⟩
 
 /-- Later blocks always use the quartic order selected for their original
@@ -238,7 +286,7 @@ theorem prepaid_installed_feedback_refinement {i₀ : Type*} [Fintype i₀]
           ∀ y∈atlas.observationSet c e i,
           ‖iteratedFDeriv ℝ j (fderiv ℝ (nativeReferenceMap atlas c e F i)) y‖≤1/2) →
         OriginalFeedbackRefinement atlas B g F c e small μ L α room pos initial G := by
-  obtain ⟨L,α,radius,hL,hα,hr,one,quote⟩:=prepaid_measured_analytic_refinement atlas unit g
+  obtain ⟨L,α,radius,hL,hα,hr,one,bookTail⟩:=prepaid_measured_analytic_refinement atlas unit g
   refine ⟨L,α,radius,hL,hα,hr,one,?_⟩
   intro room pos within B increasing highObs G firstGrade
   let orders:=firstMeasuredFeedbackOrder B G
@@ -256,7 +304,7 @@ theorem prepaid_installed_feedback_refinement {i₀ : Type*} [Fintype i₀]
     fun c e hs i z hz=>(highObs r c e hs i z hz).lower_grade (limit r)
   have lowObs (c:i₀→X) (e:Rad) (small:(e:ℝ)≤1) (r:ℕ) (i:i₀) (y:X)
       (hy:y∈atlas.observationSet c e i) := (obs r c e small i y hy).lower_grade (enough r)
-  obtain ⟨oldCap,oldPos,metric,buy⟩:=quote room pos within B increasing lowObs
+  obtain ⟨oldCap,oldPos,metric,buy⟩:=bookTail room pos within B increasing lowObs
   obtain ⟨_,firstCap,_,firstPos,_,perturb⟩:=exists_physicalComparisonFirstArray_perturbation_cap
     atlas (B.block 0).grade (orders 0) (B.block 0).ε_pos pos.le
   refine ⟨min oldCap firstCap,lt_min oldPos firstPos,?_,?_⟩
@@ -278,11 +326,11 @@ theorem prepaid_installed_feedback_refinement {i₀ : Type*} [Fintype i₀]
       ((finiteExitCap_le_uniform atlas B initial room pos 0).trans (min_le_left _ _)))
   choose later laterPos laterBelow laterRows using fun k:ℕ=>exists_physicalComparisonFirstArray_cap
     atlas c e small F smooth (B.block (k+1)).grade (orders (k+1)) (B.block (k+1)).ε_pos pos.le
-  let exit:=physicalUniformThreshold atlas B.block original room pos
-  have exitPos (r:ℕ):0<exit r:=(physicalUniformThreshold_spec atlas B.block original room pos originalPos r).1
+  let exitCap:=physicalUniformThreshold atlas B.block original room pos
+  have exitPos (r:ℕ):0<exitCap r:=(physicalUniformThreshold_spec atlas B.block original room pos originalPos r).1
   let tail:ℕ→ℝ
     | 0 => old 0
-    | k+1 => min (old (k+1)) (min (later k) (exit (k+1)))
+    | k+1 => min (old (k+1)) (min (later k) (exitCap (k+1)))
   have below (r:ℕ):tail r≤old r:=by cases r with
     | zero => exact le_rfl
     | succ k => exact min_le_left _ _
@@ -298,13 +346,11 @@ theorem prepaid_installed_feedback_refinement {i₀ : Type*} [Fintype i₀]
       hu hu1 i j hj hJ y hy
   · intro r p st smallAmp atSlot lowPaid
     let N:=orders r
-    let w:=p.width*p.amplitude^(B.block r).ε
     let σ:=(e:ℝ)*μ
     let demand:=originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
-    let pair:=smoothedCorrectionPair (B.block r).grade ((e:ℝ)*w) atlas.part atlas.chart atlas.cutoff p.position demand
     have slot:p.amplitude≤tail r:=(atSlot.trans (finiteExitCap_le_uniform atlas B tail room pos r)).trans
       (min_le_left _ _)
-    have atExit:p.amplitude≤exit r:=by
+    have atExit:p.amplitude≤exitCap r:=by
       cases r with
       | zero => exact smallAmp.trans hspec.2.2
       | succ k => exact slot.trans ((min_le_right _ _).trans (min_le_right _ _))
