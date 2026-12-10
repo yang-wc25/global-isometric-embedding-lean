@@ -19,16 +19,28 @@ namespace CriticalEmbedding.Convergence
 open Endpoint Installation Correction.Phase1 Correction.IntegerCarriers NewBatch09 CriticalEmbedding.Phase1 Smoothing
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
-variable {κ ι M : Type*} {n : ℕ}
-  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M] [Fintype ι]
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2200000
+set_option synthInstance.maxHeartbeats 240000
+@[reducible] private local instance pmcChartFormNorm (n : ℕ) : NormedAddCommGroup (ChartForm (E n)) :=
+  inferInstanceAs (NormedAddCommGroup (E n →L[ℝ] StrongDual ℝ (E n)))
+@[reducible] private local instance pmcChartFormSpace (n : ℕ) : NormedSpace ℝ (ChartForm (E n)) :=
+  inferInstanceAs (NormedSpace ℝ (E n →L[ℝ] StrongDual ℝ (E n)))
+
+private local instance pmcFinMetric (N : ℕ) : MetricSpace (Fin N) :=
+  (MetricSpace.induced (fun i : Fin N => (i.val : ℝ)) (Nat.cast_injective.comp Fin.val_injective) inferInstance).replaceTopology
+    (by ext s; simp [isOpen_discrete])
+variable {κ «ι» M : Type*} {n : ℕ}
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M] [Fintype «ι»]
 local notation "X" => E n
 local notation "Pos" => {v : ℝ // 0 < v}
-local notation "Site" => MixedPhysicalSite κ ι n M
+local notation "Site" => MixedPhysicalSite κ «ι» n M
 
 /-- A physical collar shared by every mode whose original support lies
 in a specified closed source window. -/
-structure MaterialPhaseCollar (A : BufferedScalarAtlas ι n M) (window : ι → Set M) where
-  body : ι → Set M
+structure MaterialPhaseCollar (A : BufferedScalarAtlas «ι» n M) (window : «ι» → Set M) where
+  body : «ι» → Set M
   compact : ∀ i, IsCompact (body i)
   protects : ∀ i, window i ⊆ interior (body i)
   inChart : ∀ i, body i ⊆ (A.chart i).source
@@ -37,31 +49,31 @@ structure MaterialPhaseCollar (A : BufferedScalarAtlas ι n M) (window : ι → 
     (A.nativeCharts c s i).symm y ∈ window a → ∀ z, dist z y ≤ radius →
       z ∈ (A.nativeCharts c s i).target ∧ (A.nativeCharts c s i).symm z ∈ interior (body a)
 
-theorem exists_materialPhaseCollar (A : BufferedScalarAtlas ι n M) (window : ι → Set M)
+theorem exists_materialPhaseCollar (A : BufferedScalarAtlas «ι» n M) (window : «ι» → Set M)
     (closed : ∀ i, IsClosed (window i)) (inside : ∀ i, window i ⊆ (A.chart i).source) :
     Nonempty (MaterialPhaseCollar A window) := by
   classical
   choose body compact pad room using fun a ↦
     exists_compact_between (closed a).isCompact (A.chart a).open_source (inside a)
-  let K (a i : ι) := (A.chart i) '' (A.observationBody i ∩ window a)
-  let U (a i : ι) := (A.chart i).target ∩ ((A.chart i).symm ⁻¹' interior (body a))
-  have ck (a i : ι) : IsCompact (K a i) :=
+  let K (a i : «ι») := (A.chart i) '' (A.observationBody i ∩ window a)
+  let U (a i : «ι») := (A.chart i).target ∩ ((A.chart i).symm ⁻¹' interior (body a))
+  have ck (a i : «ι») : IsCompact (K a i) :=
     ((A.compact_observationBody i).inter_right (closed a)).image_of_continuousOn
       ((A.chart i).continuousOn.mono (fun _ hx ↦ A.observationBody_subset_source i hx.1))
-  have ou (a i : ι) : IsOpen (U a i) := (A.chart i).isOpen_inter_preimage_symm isOpen_interior
-  have inner (a i : ι) : K a i ⊆ U a i := by
+  have ou (a i : «ι») : IsOpen (U a i) := (A.chart i).isOpen_inter_preimage_symm isOpen_interior
+  have inner (a i : «ι») : K a i ⊆ U a i := by
     rintro _ ⟨p,⟨ob,win⟩,rfl⟩
     have psrc := A.observationBody_subset_source i ob
     exact ⟨(A.chart i).map_source psrc,by
       change (A.chart i).symm ((A.chart i) p) ∈ interior (body a)
       rw [(A.chart i).left_inv psrc]
       exact pad a win⟩
-  choose d hd collar using fun p : ι × ι ↦
+  choose d hd collar using fun p : «ι» × «ι» ↦
     (ck p.1 p.2).exists_thickening_subset_open (ou p.1 p.2) (inner p.1 p.2)
-  have near : ∀ᶠ t in 𝓝[>] (0:ℝ), ∀ p, t < d p :=
+  have «near» : ∀ᶠ t in 𝓝[>] (0:ℝ), ∀ p, t < d p :=
     eventually_all.2 fun p ↦ (eventually_lt_nhds (hd p)).filter_mono nhdsWithin_le_nhds
   have pos : ∀ᶠ t in 𝓝[>] (0:ℝ), 0 < t := self_mem_nhdsWithin
-  obtain ⟨t,ht,lt⟩ := (pos.and near).exists
+  obtain ⟨t,ht,lt⟩ := (pos.and «near»).exists
   refine ⟨⟨body,compact,pad,room,⟨t,ht⟩,?_⟩⟩
   intro c s hs a i y obs hit z distZY
   let py := c i+(s:ℝ) • y
@@ -83,7 +95,7 @@ theorem exists_materialPhaseCollar (A : BufferedScalarAtlas ι n M) (window : ι
   exact safe.1
 
 namespace MaterialPhaseCollar
-variable {A : BufferedScalarAtlas ι n M} {window : ι → Set M} (P : MaterialPhaseCollar A window)
+variable {A : BufferedScalarAtlas «ι» n M} {window : «ι» → Set M} (P : MaterialPhaseCollar A window)
 
 /-- Access to positive-order transition prices on the enlarged source body
 requires membership only in that body and in the original observer window. -/
@@ -95,7 +107,7 @@ theorem exists_transition_prices (N : ℕ) :
 
 /-- The compact body on which a later scalar must agree is the entire
 preselected physical collar, written in that letter's own native chart. -/
-def localAffine (c : ι → X) (s : Pos) (a : ι) (ξ : StrongDual ℝ X) (offset : ℝ) : LocalMaterialPhase n M where
+def localAffine (c : «ι» → X) (s : Pos) (a : «ι») (ξ : StrongDual ℝ X) (offset : ℝ) : LocalMaterialPhase n M where
   chart := A.nativeCharts c s a
   smoothChart := nativeChart_mem_maximalAtlas (A.smoothChart a) (c a) s
   domain := (A.nativeCharts c s a).target
@@ -112,7 +124,7 @@ def localAffine (c : ι → X) (s : Pos) (a : ι) (ξ : StrongDual ℝ X) (offse
 /-- One smooth vector of physical chart coordinates, chosen once on the
 fixed chart. All later frequencies, origins and scales act on this same
 vector. The cutoff in its construction does not depend on a material mark. -/
-structure SharedCoordinates (a : ι) where
+structure SharedCoordinates (a : «ι») where
   map : M → X
   smooth : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E n) ∞ map
   region : Set M
@@ -121,7 +133,7 @@ structure SharedCoordinates (a : ι) where
   covers : P.body a ⊆ region
   agrees : EqOn map (A.chart a) region
 
-theorem nonempty_sharedCoordinates (a : ι) : Nonempty (P.SharedCoordinates a) := by
+theorem nonempty_sharedCoordinates (a : «ι») : Nonempty (P.SharedCoordinates a) := by
   let e := A.chart a
   let K := e '' P.body a
   have ck : IsCompact K := (P.compact a).image_of_continuousOn (e.continuousOn.mono (P.inChart a))
@@ -147,13 +159,13 @@ theorem nonempty_sharedCoordinates (a : ι) : Nonempty (P.SharedCoordinates a) :
   · intro p hp
     exact ⟨P.inChart a hp,contains ⟨p,hp,rfl⟩⟩
   · intro p hp
-    simp only [Set.indicator_of_mem hp.1,Function.comp_apply,vel,oneO hp.2,one_smul]
+    simp only [Set.indicator_of_mem hp.1,Function.comp_apply,vel,oneO hp.2,one_smul] <;> rfl
 
-def coordinates (a : ι) : P.SharedCoordinates a := Classical.choice (P.nonempty_sharedCoordinates a)
+def coordinates (a : «ι») : P.SharedCoordinates a := Classical.choice (P.nonempty_sharedCoordinates a)
 
 /-- All coefficient choices following the fixed collar use the previously
 chosen physical coordinates, even when the native scale changes. -/
-def affine (c : ι → X) (s : Pos) (a : ι) (ξ : StrongDual ℝ X) (offset : ℝ) :
+def affine (c : «ι» → X) (s : Pos) (a : «ι») (ξ : StrongDual ℝ X) (offset : ℝ) :
     MaterialPhaseExtension (P.localAffine c s a ξ offset) := by
   let R := P.coordinates a
   let e := A.nativeCharts c s a
@@ -164,14 +176,17 @@ def affine (c : ι → X) (s : Pos) (a : ι) (ξ : StrongDual ℝ X) (offset : �
     e.target ∩ e.symm ⁻¹' R.region,e.isOpen_inter_preimage_symm R.openRegion,?_,inter_subset_left,?_⟩
   · rintro _ ⟨p,hp,rfl⟩
     have hs : p ∈ e.source := P.inChart a hp
-    exact ⟨e.map_source hs,by simpa only [mem_preimage,e.left_inv hs] using R.covers hp⟩
+    refine ⟨e.map_source hs,?_⟩
+    change e.symm (e p) ∈ R.region
+    rw [e.left_inv hs]
+    exact R.covers hp
   · intro z hz
     change ξ ((s:ℝ)⁻¹ • (R.map (e.symm z)-c a))+offset = ξ z+offset
     rw [R.agrees hz.2]
     change ξ (e (e.symm z))+offset = ξ z+offset
     rw [e.right_inv hz.1]
 
-theorem affine_germ (c : ι → X) (s : Pos) (a i : ι) (ξ : StrongDual ℝ X) (offset : ℝ) (z : X)
+theorem affine_germ (c : «ι» → X) (s : Pos) (a i : «ι») (ξ : StrongDual ℝ X) (offset : ℝ) (z : X)
     (hz : z ∈ (A.nativeCharts c s i).target) (hit : (A.nativeCharts c s i).symm z ∈ P.body a) :
     (P.affine c s a ξ offset).phase ∘ ((A.nativeCharts c s i).symm : X → M) =ᶠ[𝓝 z]
       materialAffinePhase A c s a ξ offset ∘ ((A.nativeCharts c s i).symm : X → M) :=
@@ -181,9 +196,9 @@ theorem affine_germ (c : ι → X) (s : Pos) (a i : ι) (ξ : StrongDual ℝ X) 
 /-- Each selected letter can have its own witness inside the same receiver
 cell. A single purchased diameter then gives all its phase germs on the
 whole closed receiver ball. -/
-theorem affine_germs_on_ball (c : ι → X) (s : Pos) (hs : (s:ℝ) ≤ 1)
-    (i : ι) (label : κ →₀ ℤ) (o : X) (r : ℝ) (diam : 2*r ≤ P.radius)
-    (src : κ → ι) (ξ : κ → StrongDual ℝ X) (offset : κ → ℝ)
+theorem affine_germs_on_ball (c : «ι» → X) (s : Pos) (hs : (s:ℝ) ≤ 1)
+    (i : «ι») (label : κ →₀ ℤ) (o : X) (r : ℝ) (diam : 2*r ≤ P.radius)
+    (src : κ → «ι») (ξ : κ → StrongDual ℝ X) (offset : κ → ℝ)
     (witness : ∀ k ∈ label.support, ∃ y ∈ closedBall o r, y ∈ A.observationSet c s i ∧
       (A.nativeCharts c s i).symm y ∈ window (src k)) :
     ∀ z ∈ closedBall o r, ∀ k ∈ label.support,
@@ -197,13 +212,13 @@ theorem affine_germs_on_ball (c : ι → X) (s : Pos) (hs : (s:ℝ) ≤ 1)
     _ = dist z o+dist y o := by rw [dist_comm o y]
     _ ≤ r+r := add_le_add (Metric.mem_closedBall.mp hz) (Metric.mem_closedBall.mp hy)
     _ ≤ _ := by linarith only [diam]
-  have near := P.reach c s hs (src k) i y obs hit z dzy
-  exact ⟨interior_subset near.2,P.affine_germ c s (src k) i (ξ k) (offset k) z near.1 (interior_subset near.2)⟩
+  have «near» := P.reach c s hs (src k) i y obs hit z dzy
+  exact ⟨interior_subset «near».2,P.affine_germ c s (src k) i (ξ k) (offset k) z «near».1 (interior_subset «near».2)⟩
 
 end MaterialPhaseCollar
 
 section Derivatives
-variable {A : BufferedScalarAtlas ι n M} {window : ι → Set M} (P : MaterialPhaseCollar A window)
+variable {A : BufferedScalarAtlas «ι» n M} {window : «ι» → Set M} (P : MaterialPhaseCollar A window)
 
 /-- Pay the complete affine phase tables at the already acquired finite
 transition price on P.body. The closed inner partition supports play no
@@ -247,10 +262,10 @@ theorem MaterialPhaseCollar.affine_phase_tables (N : ℕ) :
 funded native diameter. The estimates give the exact first, Hessian and
 weighted higher rows consumed by the grid word producer. -/
 theorem MaterialPhaseCollar.exists_word_phase_tables (N : ℕ) (N₁ : 1 ≤ N) :
-    ∃ T : ℝ, 1 ≤ T ∧ ∀ (c : ι → X) (s : Pos), (s:ℝ) ≤ 1 →
-      ∀ (i : ι) (label : κ →₀ ℤ) (o : X) (r : ℝ), 2*r ≤ P.radius →
+    ∃ T : ℝ, 1 ≤ T ∧ ∀ (c : «ι» → X) (s : Pos), (s:ℝ) ≤ 1 →
+      ∀ (i : «ι») (label : κ →₀ ℤ) (o : X) (r : ℝ), 2*r ≤ P.radius →
       closedBall o r ⊆ A.observationSet c s i →
-      ∀ (src : κ → ι) (letter : κ → StrongDual ℝ X) (offset : κ → ℝ) (price : ℝ≥0),
+      ∀ (src : κ → «ι») (letter : κ → StrongDual ℝ X) (offset : κ → ℝ) (price : ℝ≥0),
       (∀ k ∈ label.support, ‖letter k‖ ≤ price) →
       (∀ k ∈ label.support, ∃ y ∈ closedBall o r, y ∈ A.observationSet c s i ∧
         (A.nativeCharts c s i).symm y ∈ window (src k)) →
@@ -281,44 +296,45 @@ end Derivatives
 
 section Gaussian
 local notation "Key" => (ℕ ⊕ ℕ)
-variable {base : MixedPhysicalSite Key ι n M} (P : MaterialPhaseCollar base.atlas base.window)
-  (D : FixedGaussianMaterial base)
+variable {base : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M} (P : MaterialPhaseCollar base.atlas base.window)
+  («D» : FixedGaussianMaterial base)
 
 /-- The mark's frequency and placement center give the physical affine
 constant. Only the scalar extension body is enlarged. -/
 abbrev FixedGaussianMaterial.collaredPhase :=
-  (P.affine base.center base.scale D.source D.frequency (-(D.frequency D.center))).phase
+  (P.affine base.center base.scale «D».source «D».frequency (-(«D».frequency «D».center))).phase
 
 /-- On the original compact body the old phase and the collared phase
 give exactly the same global scalar germ in the original native chart. -/
-theorem FixedGaussianMaterial.collared_phase_germ (z : X) (hz : z ∈ D.body) :
-    D.extension.phase ∘ (D.chart.symm : X → M) =ᶠ[𝓝 z]
-      D.collaredPhase P ∘ (D.chart.symm : X → M) := by
-  have target := D.target hz
-  have mem : D.chart.symm z ∈ P.body D.source := interior_subset
-    (P.protects D.source (D.window ⟨z,hz,rfl⟩))
-  have same := P.affine_germ base.center base.scale D.source D.source D.frequency (-(D.frequency D.center)) z target mem
-  apply (D.extension.body_germ hz).symm.trans
+theorem FixedGaussianMaterial.collared_phase_germ (z : X) (hz : z ∈ «D».body) :
+    «D».extension.phase ∘ («D».chart.symm : X → M) =ᶠ[𝓝 z]
+      «D».collaredPhase P ∘ («D».chart.symm : X → M) := by
+  have target := «D».target hz
+  have mem : «D».chart.symm z ∈ P.body «D».source := interior_subset
+    (P.protects «D».source («D».window ⟨z,hz,rfl⟩))
+  have same := P.affine_germ base.center base.scale «D».source «D».source «D».frequency (-(«D».frequency «D».center)) z target mem
+  apply («D».extension.body_germ hz).symm.trans
   apply EventuallyEq.trans _ same.symm
-  filter_upwards [D.chart.open_target.mem_nhds target] with y hy
-  change D.frequency (y-D.center) = D.frequency (D.chart (D.chart.symm y)) + -D.frequency D.center
-  rw [D.chart.right_inv hy,map_sub,sub_eq_add_neg]
+  filter_upwards [«D».chart.open_target.mem_nhds target] with y hy
+  change «D».frequency (y-«D».center) = «D».frequency («D».chart («D».chart.symm y)) + -«D».frequency «D».center
+  rw [«D».chart.right_inv hy,map_sub,sub_eq_add_neg]
 
-theorem FixedGaussianMaterial.collared_phase_jets (z : X) (hz : z ∈ D.body) (k : ℕ) :
-    iteratedFDeriv ℝ k (D.extension.phase ∘ (D.chart.symm : X → M)) z =
-      iteratedFDeriv ℝ k (D.collaredPhase P ∘ (D.chart.symm : X → M)) z :=
-  ((D.collared_phase_germ P z hz).iteratedFDeriv ℝ k).eq_of_nhds
+theorem FixedGaussianMaterial.collared_phase_jets (z : X) (hz : z ∈ «D».body) (k : ℕ) :
+    iteratedFDeriv ℝ k («D».extension.phase ∘ («D».chart.symm : X → M)) z =
+      iteratedFDeriv ℝ k («D».collaredPhase P ∘ («D».chart.symm : X → M)) z :=
+  ((«D».collared_phase_germ P z hz).iteratedFDeriv ℝ k).eq_of_nhds
 
 /-- Both original Gaussian fields and the exact wavelength are read through
 the same replacement phase at every physical support point. -/
 theorem FixedGaussianMaterial.collared_carrier_on_support (x : M)
-    (hx : x ∈ tsupport (D.onManifold D.nativeReal) ∪ tsupport (D.onManifold D.nativeImag)) :
-    Complex.exp (Complex.I*((D.extension.phase x/(D.width:ℝ)^2:ℝ):ℂ)) =
-      Complex.exp (Complex.I*((D.collaredPhase P x/(D.width:ℝ)^2:ℝ):ℂ)) := by
-  have point : x ∈ D.chart.symm '' D.body := hx.elim D.real_spec.2.1 D.imag_spec.2.1
+    (hx : x ∈ tsupport («D».onManifold «D».nativeReal) ∪ tsupport («D».onManifold «D».nativeImag)) :
+    Complex.exp (Complex.I*((«D».extension.phase x/(«D».width:ℝ)^2:ℝ):ℂ)) =
+      Complex.exp (Complex.I*((«D».collaredPhase P x/(«D».width:ℝ)^2:ℝ):ℂ)) := by
+  have point : x ∈ «D».chart.symm '' «D».body :=
+    hx.elim (fun h ↦ «D».real_spec.2.1 h) (fun h ↦ «D».imag_spec.2.1 h)
   obtain ⟨z,hz,rfl⟩ := point
-  exact congrArg (fun t : ℝ ↦ Complex.exp (Complex.I*((t/(D.width:ℝ)^2:ℝ):ℂ)))
-    ((D.collared_phase_germ P z hz).eq_of_nhds)
+  exact congrArg (fun t : ℝ ↦ Complex.exp (Complex.I*((t/(«D».width:ℝ)^2:ℝ):ℂ)))
+    ((«D».collared_phase_germ P z hz).eq_of_nhds)
 
 /-- Use the chart and the original two position germs of C's chosen positive
 width, center and angular mark. The same Gaussian source-tube test places
@@ -326,7 +342,7 @@ the physical sample in the preselected source window. Thus any receiving
 chart whose actual observation represents this sample obtains a whole
 fixed-radius neighborhood of the true affine scalar phase. -/
 theorem gaussianSourcePlan_collared_observation {Ω : Type*} {G : CenteredGaussianMenu Ω n}
-    {a : ι} {K W : Set X} {ρ : ℝ → ℝ} (plan : GaussianSourcePlan G base a K W ρ)
+    {a : «ι»} {K W : Set X} {ρ : ℝ → ℝ} (plan : GaussianSourcePlan G base a K W ρ)
     {d : ℝ} (hd : d ∈ Ioc 0 plan.cap) {x : X} (hx : x ∈ plan.tube.centerWindow)
     (θ : Ω) {y : X} (hy : y ∈ W) :
     let B := plan.selected d hd x hx θ
@@ -339,7 +355,7 @@ theorem gaussianSourcePlan_collared_observation {Ω : Type*} {G : CenteredGaussi
       GaussianPrimary.realPosition m.frequency (c false (ρ d)) (c true (ρ d)) x d ∧
     (((plan.family d x).imagPosition θ) ∘ ((base.chart a).symm : X → M)) =ᶠ[𝓝 z₀]
       GaussianPrimary.imagPosition m.frequency (c false (ρ d)) (c true (ρ d)) x d ∧
-    ∀ (i : ι) (v : X), v ∈ base.obs i → (base.chart i).symm v = p →
+    ∀ (i : «ι») (v : X), v ∈ base.obs i → (base.chart i).symm v = p →
     ∀ z, dist z v ≤ P.radius →
       B.collaredPhase P ∘ ((base.chart i).symm : X → M) =ᶠ[𝓝 z]
         (fun t ↦ m.frequency (base.chart a ((base.chart i).symm t)-x)) := by
@@ -351,8 +367,8 @@ theorem gaussianSourcePlan_collared_observation {Ω : Type*} {G : CenteredGaussi
   have inWindow : p ∈ base.window a := original.2
   have fields := plan.family_chart_germs hd hx θ (plan.observed hx hy hd)
   refine ⟨inWindow,fields.1,fields.2,?_⟩
-  intro i v obs origin z near
-  have body := P.reach base.center base.scale base.smallScale a i v obs (by rw [origin]; exact inWindow) z near
+  intro i v obs origin z «near»
+  have body := P.reach base.center base.scale base.smallScale a i v obs (by rw [origin]; exact inWindow) z «near»
   have agree := P.affine_germ base.center base.scale a i m.frequency (-m.frequency x) z body.1 (interior_subset body.2)
   apply agree.trans
   exact Eventually.of_forall fun t ↦ by
@@ -364,7 +380,7 @@ theorem gaussianSourcePlan_collared_observation {Ω : Type*} {G : CenteredGaussi
 old scalar carrier on their joint support. This applies even when the
 selected real or imaginary field is identically zero. -/
 theorem gaussianSourcePlan_original_carrier {Ω : Type*} {G : CenteredGaussianMenu Ω n}
-    {a : ι} {K W : Set X} {ρ : ℝ → ℝ} (plan : GaussianSourcePlan G base a K W ρ)
+    {a : «ι»} {K W : Set X} {ρ : ℝ → ℝ} (plan : GaussianSourcePlan G base a K W ρ)
     {d : ℝ} (hd : d ∈ Ioc 0 plan.cap) {x : X} (hx : x ∈ plan.tube.centerWindow)
     (θ : Ω) :
     let B := plan.selected d hd x hx θ
@@ -379,7 +395,7 @@ end Gaussian
 
 section Selection
 open Coefficients Coefficients.Continuation Incidence
-variable [DecidableEq κ] [DecidableEq ι] {S F T : Type*} {q : ℕ}
+variable [DecidableEq κ] [DecidableEq «ι»] {S F T : Type*} {q : ℕ}
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [AddCommGroup T] [Module ℝ T]
   {H : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ)} {P₀ : PencilStressCoordinates n →ₗ[ℝ] T}
@@ -388,13 +404,13 @@ variable [DecidableEq κ] [DecidableEq ι] {S F T : Type*} {q : ℕ}
 transition fee is fixed before the late marks and their data. Membership of
 each letter anywhere in the receiving ball follows from a single old support
 witness. No source-partition nonzero test is required on that ball. -/
-theorem MaterialPhaseCollar.exists_measured_grid_source (base : MixedPhysicalSite κ ι n M)
+theorem MaterialPhaseCollar.exists_measured_grid_source (base : MixedPhysicalSite κ «ι» n M)
     (P : MaterialPhaseCollar base.atlas base.window) (N : ℕ) (N₁ : 1 ≤ N) :
-    ∃ T₀ : ℝ, 1 ≤ T₀ ∧ ∀ (src : κ → ι) (letter : κ → StrongDual ℝ X) (offset wave : κ → ℝ),
+    ∃ T₀ : ℝ, 1 ≤ T₀ ∧ ∀ (src : κ → «ι») (letter : κ → StrongDual ℝ X) (offset wave : κ → ℝ),
       let L := base.withMaterialPhases (fun k ↦ (P.affine base.center base.scale (src k) (letter k) (offset k)).phase) wave
       ∀ (j : S ≃ₗ[ℝ] SymmetricSquare X) (basis : Module.Basis (Fin n) ℝ (StrongDual ℝ X))
         (u : Module.Basis (Fin n) ℝ F) (R : MixedInverseRates) (C : MaterialGridKernelCosts)
-        {r : ℕ} (params : PhysicalFeedbackParameters n r) (i : ι) (l : κ →₀ ℤ) (o : X)
+        {r : ℕ} (params : PhysicalFeedbackParameters n r) (i : «ι») (l : κ →₀ ℤ) (o : X)
         (radius x fee : ℝ) (price : ℝ≥0),
       0 ≤ radius → 2*radius ≤ P.radius → 1 ≤ fee →
       (x = blockExponent r ∨ x = blockExponent r+2*params.β) → (∑ k ∈ l.support, |(l k:ℝ)|) ≤ 4 →
@@ -419,7 +435,7 @@ theorem MaterialPhaseCollar.exists_measured_grid_source (base : MixedPhysicalSit
         (physicalShapeColumns frame strength k)) z‖) ≤ C.rowSlope) →
       PhysicalSourceRowGeometry j L.slope G frame strength O Z ell (Δ/2) N
         R.immersion R.position (2*(R.shapeJet:ℝ)) R.rightInverse R.frame R.strength →
-      Nonempty (MaterialGridCarrierSource L j basis u R C N i l o radius x Δ) := by
+      Nonempty (MaterialGridCarrierSource (q := q) L j basis u R C N i l o radius x Δ) := by
   obtain ⟨T₀,hT,table⟩ := P.exists_word_phase_tables (κ := κ) N N₁
   refine ⟨T₀,hT,?_⟩
   intro src letter offset wave L j basis u R C r params i l o radius x fee price rad diam hfee band mass
@@ -428,11 +444,13 @@ theorem MaterialPhaseCollar.exists_measured_grid_source (base : MixedPhysicalSit
   have points := table base.center base.scale base.smallScale i l o radius diam seen src letter offset price cov
     (fun k hk ↦ by obtain ⟨y,hy,hit⟩ := old k hk; exact ⟨y,hy,seen hy,hit⟩)
     ell Δ (Real.sqrt_nonneg w) small fits
+  have atCenter (k : κ) (hk : k ∈ l.support) : fderiv ℝ (L.phase i k) o = d k :=
+    (points o z₀ k hk).1
   have centerFee := material_selected_center_from_measured_rows L i l o params x band mass fast j basis u B e rows d
     R.phase 0 fee R.phase.2 le_rfl hfee (fun k hk ↦ by
-      rw [← (points o z₀ k hk).1]
+      rw [← atCenter k hk]
       exact (points o z₀ k hk).2.1.trans low)
-    (fun k hk ↦ by rw [(points o z₀ k hk).1,dist_self]) sample
+    (fun k hk ↦ by rw [atCenter k hk,dist_self]) sample
   let ξ := materialSignedReading l w wave d
   have pSmooth (k : κ) : ContDiffOn ℝ ∞ (L.phase i k) O :=
     ((P.affine base.center base.scale (src k) (letter k) (offset k)).smooth.comp_contMDiffOn
@@ -458,8 +476,8 @@ theorem MaterialPhaseCollar.exists_measured_grid_source (base : MixedPhysicalSit
 end Selection
 
 section Spacing
-variable {A : BufferedScalarAtlas ι n M} {c : ι → X} {s : Pos} {hs : (s:ℝ) ≤ 1} {win : ι → Set M}
-  {blocks : ℕ → TransferBlock} {metric : ContMDiffRiemannianMetric 𝓘(ℝ,X) ∞ X (TangentSpace 𝓘(ℝ,X) : M → Type _)}
+variable {A : BufferedScalarAtlas «ι» n M} {c : «ι» → E n} {s : {v : ℝ // 0 < v}} {hs : (s:ℝ) ≤ 1} {win : «ι» → Set M}
+  {blocks : ℕ → TransferBlock} {metric : ContMDiffRiemannianMetric 𝓘(ℝ,E n) ∞ (E n) (TangentSpace 𝓘(ℝ,E n) : M → Type _)}
   {Fstar : M → E (criticalDim n)} {σ : ℝ} {r : ℕ} {p : PhysicalIterationState (n := n) (M := M)}
 
 /-- Register the phase collar in the spectral mesh fraction before
@@ -476,6 +494,7 @@ theorem PhysicalIterationStandard.collared_grid_spacing
       (b:ℝ) ≤ 1 ∧ 2*materialGridRadius n b ≤ A.radius ∧ 2*materialGridRadius n b ≤ P.radius ∧
       (∀ x : ℝ, x = blockExponent r ∨ x = blockExponent r+2*params.β → Real.sqrt (p.amplitude^x) ≤ b) ∧
       ∀ Δ : ℝ, p.amplitude^params.detLoss ≤ (detPrice:ℝ)*Δ → materialGridRadius n b ≤ (spectral:ℝ)*Δ := by
+  classical
   intro fraction κ₀ entry
   obtain ⟨pos,one,atlas,bands,each⟩ := std.material_grid_spacing exp params fraction detPrice entry
   let b : Pos := ⟨physicalGridSpacing p.amplitude p.width (blocks r).ε params.detLoss κ₀,pos⟩
