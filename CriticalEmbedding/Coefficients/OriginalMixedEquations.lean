@@ -1,9 +1,11 @@
 import CriticalEmbedding.Coefficients.OriginalNominatedEquations
+import CriticalEmbedding.Coefficients.RootDirectionFrames
 
 /-! Mixed root directions with arbitrary fixed sphere coefficients and the
 actual added trigonometric polynomial. The held stress curve is allowed
 to vary throughout the original moving kernel. -/
 noncomputable section
+set_option backward.isDefEq.respectTransparency false
 open Set Bundle Function Filter Manifold GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
 open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
@@ -67,7 +69,7 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 
 local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
-local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
+local notation "yAt" => (fun (v : Ang) => ((extChartAt I₀ x x,v,s.val) : Host))
 local notation "Row" => frameOptionalRow (I := I₀) (M := M) (n := n) D raw z sf ds b x
 local notation "Read" => originalNominatedRead (n := n) (M := M) (f := f) (lo := lo) (hi := hi) D raw z sf ds x s b
 local notation "Offset" => originalNominatedOffset (n := n) (M := M) (f := f) (lo := lo) (hi := hi) x s c b
@@ -102,26 +104,41 @@ private theorem mixedCoefficient_ray (A : Matrix (OldLine n) (Fin (n/20)) ℤ)
       (columnMixedRead A (row 0) dr l dl (AngleLift v) «ω» (fun i => fourEnergyColumns (B i))) 0 := by
   have lift (t : ℝ) : AngleLift (v+t•«ω»)=torusLine (AngleLift v) «ω» t := funext fun j => Real.Angle.coe_add _ _
   have hl : HasDerivAt (fun t : ℝ => l+t•dl) dl 0 := by
-    simpa only [one_smul] using ((hasDerivAt_id (0:ℝ)).smul_const dl).const_add l
+    rw [hasDerivAt_iff_hasFDerivAt,hasFDerivAt_iff_isLittleOTVS]
+    refine (Asymptotics.IsLittleOTVS.zero _ _).congr_left fun t => ?_
+    change (0 : Nrm x) = (l+t•dl) - (l+(0:ℝ)•dl) - (t-0)•dl
+    simp
   apply hasDerivAt_pi.mpr
   intro k
   let w := (Pi.single k 1 : FC)
-  have hb i := (B i).toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt 0 (integerEnergyValue_hasDerivAt A (AngleLift v) «ω» i)
-  have h i := (hr i w).mul (hl.inner ℝ (hb i))
-  simp_rw [columnFirstRead_eval,lift,energyColumnOperator_apply]
-  convert HasDerivAt.fun_sum (u := Finset.univ) (fun i _ => h i) using 1
-  simp only [columnMixedRead,ContinuousLinearMap.add_apply,Pi.add_apply,columnFirstRead_eval,energyColumnOperator_apply,
-    zero_smul,add_zero,torusLine_zero,Finset.sum_add_distrib,mul_add,w]
-  ring_nf <;> abel
+  have hb (i : OldLine n) :
+      HasDerivAt (fun t : ℝ => B i (integerEnergyValue A (AngleLift (v+t•«ω»)) i))
+        (B i (integerEnergyVelocity A (AngleLift v) «ω» i)) 0 := by
+    have straight := (B i).toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt 0
+      (integerEnergyValue_hasDerivAt A (AngleLift v) «ω» i)
+    apply straight.congr_of_eventuallyEq
+    exact Filter.Eventually.of_forall fun t =>
+      congrArg (fun α => B i (integerEnergyValue A α i)) (lift t)
+  simp only [columnMixedRead,ContinuousLinearMap.add_apply,Pi.add_apply,columnFirstRead_eval,
+    energyColumnOperator_apply]
+  rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+  apply HasDerivAt.fun_sum
+  intro i _
+  apply ((hr i w).mul (hl.inner ℝ (hb i))).congr_deriv
+  simp only [zero_smul,add_zero,torusLine_zero,w]
+  ring
 
 private theorem originalOffset_mark_smooth (fr : Fr) (U : Set Host) (hfr : ∀ k,ContDiffOn ℝ ∞ (fr k) U) :
     let m (p : FullMark) := yAt p.1.1
     ContDiffOn ℝ ∞ (fun p : FullMark => Offset fr p.1.1 p.1.2 p.2) (m ⁻¹' U) := by
   intro m
   have hm : ContDiff ℝ ∞ m := contDiff_const.prodMk ((contDiff_fst.comp contDiff_fst).prodMk contDiff_const)
-  exact originalNominatedOffset_smooth x s c b _ _ _ _ fr (contDiff_fst.comp contDiff_fst).contDiffOn
-    (contDiff_snd.comp contDiff_fst).contDiffOn contDiff_snd.contDiffOn (fun k => (hfr k).comp hm.contDiffOn (mapsTo_preimage _ _))
+  exact originalNominatedOffset_smooth (n := n) (M := M) (f := f) (X := FullMark)
+    x s c b (m ⁻¹' U) (fun p : FullMark => p.1.1) (fun p : FullMark => p.1.2) (fun p : FullMark => p.2) fr
+    (contDiff_fst.comp contDiff_fst).contDiffOn (contDiff_snd.comp contDiff_fst).contDiffOn contDiff_snd.contDiffOn
+    (fun k => (hfr k).comp hm.contDiffOn (mapsTo_preimage _ _))
 
+set_option maxHeartbeats 2000000 in
 /-- The derivative in one actual material frame contains the polynomial
 angle derivative and its action on the moving frame and moving left line.
 The polynomial parameter itself is frozen in this mark derivative. -/
@@ -138,7 +155,7 @@ theorem original_frame_mixed_ray (fr : Fr) (U : Set Host) (hU : IsOpen U) (sm : 
     refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> simp [line,kernelFrameAngleLine,y]
   let row (t : ℝ) (i : OldLine n) : Module.Dual ℝ FC := (Row fr i (line t)).toLinearMap
   let drow (i : OldLine n) : Module.Dual ℝ FC := (fderiv ℝ (Row fr i) y (0,«ω»,0)).toLinearMap
-  have obs := mixedCoefficient_ray x z.oldRows B row drow l dl v «ω»
+  have obs := mixedCoefficient_ray (n := n) (M := M) (f := f) x z.oldRows B row drow l dl v «ω»
     (kernelFrameAngleLine_optional_derivative hU y mem «ω» (Row fr) sr)
   have read : HasDerivAt (fun t : ℝ => Read fr (v+t•«ω») (l+t•dl) a)
       (originalMixedRead D raw z sf ds x s b fr v «ω» l dl a) 0 := by
@@ -146,17 +163,37 @@ theorem original_frame_mixed_ray (fr : Fr) (U : Set Host) (hU : IsOpen U) (sm : 
   let mark (m : FullMark) := yAt m.1.1
   have hm : ContDiff ℝ ∞ mark := contDiff_const.prodMk ((contDiff_fst.comp contDiff_fst).prodMk contDiff_const)
   have openM : IsOpen (mark ⁻¹' U) := hU.preimage hm.continuous
-  have smooth := originalOffset_mark_smooth x s c b fr U sm
+  have smooth := originalOffset_mark_smooth (f := f) x s c b fr U sm
   let σ (t : ℝ) : FullMark := ((v+t•«ω»,l+t•dl),u)
-  have line' {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] (z v : Z) :
-      HasDerivAt (fun t : ℝ => z+t•v) v 0 := by
-    simpa only [one_smul] using ((hasDerivAt_id (0:ℝ)).smul_const v).const_add z
-  have dσ : HasDerivAt σ ((«ω»,dl),0) 0 := ((line' v «ω»).prodMk (line' l dl)).prodMk (hasDerivAt_const _ u)
+  have ray_of_residual {Z : Type _} [AddCommGroup Z] [Module ℝ Z] [TopologicalSpace Z]
+      [ContinuousSMul ℝ Z] (γ : ℝ → Z) (w : Z)
+      (h : ∀ t : ℝ, (0 : Z) = γ t - γ 0 - (t-0) • w) : HasDerivAt γ w 0 := by
+    rw [hasDerivAt_iff_hasFDerivAt,hasFDerivAt_iff_isLittleOTVS]
+    exact (Asymptotics.IsLittleOTVS.zero (𝕜 := ℝ) (E := Z)
+      (fun t : ℝ => t-0) (𝓝 (0 : ℝ))).congr_left h
   have offsetDeriv := ((smooth.contDiffAt (openM.mem_nhds (show ((v,l),u)∈mark ⁻¹' U from mem))).differentiableAt (by simp)).hasFDerivAt
   have d0 : σ 0=((v,l),u) := by simp [σ]
   have at0 : HasFDerivAt (fun p : FullMark => Offset fr p.1.1 p.1.2 p.2)
       (fderiv ℝ (fun p : FullMark => Offset fr p.1.1 p.1.2 p.2) ((v,l),u)) (σ 0) := by rw [d0]; exact offsetDeriv
-  exact read.add (at0.comp_hasDerivAt 0 dσ)
+  have composed := HasFDerivAt.comp_hasDerivAt (𝕜 := ℝ) (F := FullMark) (E := FC)
+    (l := fun p : FullMark => Offset fr p.1.1 p.1.2 p.2)
+    (f := σ) (f' := (((«ω»,dl),0) : FullMark)) (0 : ℝ) at0 (by
+      apply ray_of_residual
+      intro t
+      change (0 : FullMark) = σ t - σ 0 - (t-0) • (((«ω»,dl),0) : FullMark)
+      apply Prod.ext
+      · apply Prod.ext
+        · change (0 : Ang) = (v+t•«ω») - (v+(0:ℝ)•«ω») - (t-0)•«ω»
+          simp
+        · change (0 : Nrm x) = (l+t•dl) - (l+(0:ℝ)•dl) - (t-0)•dl
+          simp
+      · apply funext
+        intro j
+        apply ContinuousLinearMap.ext
+        intro Q
+        change (0 : Nrm x) = u j Q-u j Q-(t-0)•(0 : Nrm x)
+        rw [sub_self,smul_zero,sub_self])
+  exact read.add (by simpa only [Function.comp_def,σ,originalMixedOffset] using composed)
 
 /-- At an original first root, vanishing of the full mixed equation is
 equivalent to vanishing along all differentiable original held stresses.
@@ -185,12 +222,25 @@ theorem originalNominatedDirection_iff (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) 
   have mem0 : path 0∈U := h0.symm ▸ mem
   have dp : DifferentiableAt ℝ path 0 := by dsimp [path,p]; fun_prop
   have nh : ∀ᶠ t in 𝓝 (0:ℝ),path t∈U := dp.continuousAt (hU.mem_nhds mem0)
-  have held (t : ℝ) (Q : Y₀) : H (path t) Q=Hold (x,AngleLift (p t),s) (e Q) := by
-    apply PiLp.ext
-    intro j
-    exact nativeIntegerHeldChart_original (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-      (code := code) b x D raw z m ρ θ d ds δ C ε hf hsol x
-      (mem_extChartAt_source (I := I₀) x) (p t) s Q j
+  have kernel_iff (t : ℝ) (Q : Y₀) :
+      Q ∈ (H (path t)).toLinearMap.ker ↔ e Q ∈ K (AngleLift (p t)) := by
+    have entry (j : Fin (D.beforePulse+1)) :
+        H (path t) Q j = Hold (x,AngleLift (p t),s) (e Q) j :=
+      nativeIntegerHeldChart_original (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+        (code := code) b x D raw z m ρ θ d ds δ C ε hf hsol x
+        (mem_extChartAt_source (I := I₀) x) (p t) s Q j
+    constructor
+    · intro h
+      change H (path t) Q = 0 at h
+      change Hold (x,AngleLift (p t),s) (e Q) = 0
+      funext j
+      simpa only [h, PiLp.zero_apply, Pi.zero_apply] using (entry j).symm
+    · intro h
+      change Hold (x,AngleLift (p t),s) (e Q) = 0 at h
+      change H (path t) Q = 0
+      apply PiLp.ext
+      intro j
+      simpa only [h, Pi.zero_apply, PiLp.zero_apply] using entry j
   let B i := (energyColumnEquiv (V := Nrm x)).symm (a i)
   have hB : (fun i => fourEnergyColumns (B i))=a := funext fun i => (energyColumnEquiv (V := Nrm x)).apply_symm_apply (a i)
   let Φ (t : ℝ) : Old x →ₗ[ℝ] ℝ := ((innerSL ℝ (l' t)).toLinearMap.comp
@@ -210,18 +260,15 @@ theorem originalNominatedDirection_iff (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) 
       exact e.differentiableAt.comp 0 (sm'.comp 0 dp)
     have live : ∀ᶠ t in 𝓝 (0:ℝ),Q t∈K (AngleLift (p t)) := by
       filter_upwards [nh] with t ht
-      change Hold _ (e (fr k (path t)))=0
-      rw [← held t (fr k (path t))]
-      change fr k (path t)∈(H (path t)).ker
+      apply (kernel_iff t (fr k (path t))).mp
       rw [← (ker (path t) ht).2]
       exact Submodule.subset_span (mem_range_self k)
     have zero := dir Q dQ live
     exact (hasDerivAt_pi.mp ray k).unique (zero.congr_of_eventuallyEq (Filter.Eventually.of_forall fun t => heq t k))
   · intro zero Q dQ live
     have van : S 0=0 := by
-      have firstEq := originalNominated_zero_iff (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-        (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b hf hsol fr v l B u (ker _ mem).2
-      rw [hB] at firstEq
+      have firstEq := root_frame_iff (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+        (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b hf hsol fr v l u a (ker _ mem).2
       simpa only [S,p,l',zero_smul,add_zero] using firstEq.mpr root
     have hcol : HasDerivAt S 0 0 := zero ▸ ray
     let q (t : ℝ) : Y₀ := e.symm (Q t)
@@ -229,14 +276,13 @@ theorem originalNominatedDirection_iff (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) 
     have member : ∀ᶠ t in 𝓝 (0:ℝ),q t∈Submodule.span ℝ (range fun k => fr k (path t)) := by
       filter_upwards [nh,live] with t ht hq
       rw [(ker _ ht).2]
-      change H (path t) (e.symm (Q t))=0
-      rw [held t (e.symm (Q t)),e.apply_symm_apply]
-      exact hq
+      apply (kernel_iff t (e.symm (Q t))).mpr
+      simpa only [e.apply_symm_apply] using hq
     obtain ⟨m,dm,synth⟩ := differentiable_frame_curve_coordinates fr hU sm (fun y hy => (ker y hy).1)
       path dp mem0 q dq member
-    have hterm k := (hasDerivAt_pi.mp dm.hasDerivAt k).mul (hasDerivAt_pi.mp hcol k)
+    have hterm (k : Fin (2*n-1)) := (hasDerivAt_pi.mp dm.hasDerivAt k).mul (hasDerivAt_pi.mp hcol k)
     have sum : HasDerivAt (fun t => ∑ k,m t k*S t k) 0 0 := by
-      simpa only [van,Pi.zero_apply,mul_zero,add_zero,Finset.sum_const_zero] using
+      simpa only [Pi.mul_apply,van,Pi.zero_apply,mul_zero,add_zero,Finset.sum_const_zero] using!
         HasDerivAt.fun_sum (u := Finset.univ) (fun k _ => hterm k)
     apply sum.congr_of_eventuallyEq
     filter_upwards [synth] with t ht
@@ -261,7 +307,7 @@ theorem originalMixed_smooth {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ
   have smoothY : ContDiffOn ℝ ∞ y D₀ := contDiffOn_const.prodMk (hv.prodMk contDiffOn_const)
   have smoothV : ContDiffOn ℝ ∞ V D₀ := contDiffOn_const.prodMk (hω.prodMk contDiffOn_const)
   have hrow i := (sr i).comp smoothY hm
-  have hdr i := (((sr i).fderiv_of_isOpen hU (by simp)).comp smoothY hm).clm_apply smoothV
+  have hdr i := (((sr i).fderiv_of_isOpen (m := ∞) hU (by simp)).comp smoothY hm).clm_apply smoothV
   have hval i := (integerEnergyValue_lift_smooth z.oldRows i).comp_contDiffOn hv
   have hvel i := (integerEnergyVelocity_lift_smooth z.oldRows i).comp_contDiffOn (hv.prodMk hω)
   have hr₀ := smooth_columnFirstRead a _ l _ ha hdr hl hval
@@ -269,8 +315,8 @@ theorem originalMixed_smooth {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ
   have hr₂ := smooth_columnFirstRead a _ l _ ha hrow hl hvel
   let mk (t : FullMark) := yAt t.1.1
   have hmk : ContDiff ℝ ∞ mk := contDiff_const.prodMk ((contDiff_fst.comp contDiff_fst).prodMk contDiff_const)
-  have hOff := originalOffset_mark_smooth x s c b fr U sm
-  have dOff := hOff.fderiv_of_isOpen (hU.preimage hmk.continuous) (by simp)
+  have hOff := originalOffset_mark_smooth (f := f) x s c b fr U sm
+  have dOff := hOff.fderiv_of_isOpen (m := ∞) (hU.preimage hmk.continuous) (by simp)
   exact ((hr₀.add hr₁).add hr₂).add ((dOff.comp ((hv.prodMk hl).prodMk hu) hm).clm_apply ((hω.prodMk hd).prodMk contDiffOn_const))
 
 section OriginalCover
@@ -279,6 +325,7 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimension
   (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
     (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
+set_option maxHeartbeats 2000000 in
 include metric in
 /-- A nonzero angular tangent costs a full second system while the first
 root stays fixed. The countable image cover lies in the original first
@@ -304,7 +351,7 @@ theorem original_mixed_root_charts (hn : 100≤n) (R : OldLine n → ℝ) (hR : 
   let mark (a : HostCoeffs × X) := yAt (v a.2)
   have mSm : ContDiff ℝ ∞ mark := contDiff_const.prodMk ((hv.comp contDiff_snd).prodMk contDiff_const)
   have count : (31*n+9)/10≤(Finset.univ : Finset (OldLine n)).card := by
-    simp only [Finset.card_univ,OldLine,RetainedOldLineName,Fintype.card_sum,Fintype.card_fin]
+    simp only [Finset.card_univ,OldLine,Fintype.card_sum,Fintype.card_fin]
     omega
   have chart (a : P) : ∃ U : Set (HostCoeffs × X),IsOpen U ∧ a.val∈U ∧ ∃ (dim : ℕ) (W : Set (Fin dim → ℝ))
       (g : (Fin dim → ℝ) → HostCoeffs × X),
@@ -330,13 +377,10 @@ theorem original_mixed_root_charts (hn : 100≤n) (R : OldLine n → ℝ) (hR : 
       originalMixed_smooth D raw z sf ds x s c b fr U o sm rd O _ _ _ _ _ _ (hv.comp contDiff_snd).contDiffOn
         (hω.comp contDiff_snd).contDiffOn (hl.comp contDiff_snd).contDiffOn (hdl.comp contDiff_snd).contDiffOn
         (hu.comp contDiff_snd).contDiffOn contDiff_fst.contDiffOn (fun _ h => h)
-    have frameEq (t : HostCoeffs × X) (ht : t∈O) : F t.2 t.1+off t.2=0 ↔ root (v t.2) (l t.2) (u t.2) t.1 := by
-      let B' i := (energyColumnEquiv (V := Nrm x)).symm (t.1 i)
-      have eq : (fun i => fourEnergyColumns (B' i))=t.1 := funext fun i => (energyColumnEquiv (V := Nrm x)).apply_symm_apply (t.1 i)
-      have h := originalNominated_zero_iff (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+    have frameEq (t : HostCoeffs × X) (ht : t∈O) : F t.2 t.1+off t.2=0 ↔ root (v t.2) (l t.2) (u t.2) t.1 :=
+      root_frame_iff (n := n) (M := M) (pos := pos) (Nmin := Nmin)
         (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b hf hsol fr
-        (v t.2) (l t.2) B' (u t.2) (ker _ ht).2
-      rwa [eq] at h
+        (v t.2) (l t.2) (u t.2) t.1 (ker _ ht).2
     have mixedEq (t : HostCoeffs × X) (ht : t∈O) (hr : root (v t.2) (l t.2) (u t.2) t.1) :=
       originalNominatedDirection_iff (n := n) (M := M) (pos := pos) (Nmin := Nmin)
         (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b hf hsol fr U o sm ker rd
@@ -344,9 +388,10 @@ theorem original_mixed_root_charts (hn : 100≤n) (R : OldLine n → ℝ) (hR : 
     have inO : a₀∈O := inU
     let row (i : OldLine n) : Module.Dual ℝ FC := (Row fr i (mark a₀)).toLinearMap
     let dr (i : OldLine n) : Module.Dual ℝ FC := (fderiv ℝ (Row fr i) (mark a₀) (0,«ω» a₀.2,0)).toLinearMap
-    have det : ∀ w : FC,(∀ i,row i w=0) → w=0 := fun w h =>
-      detect_of_span _ _ (sp Finset.univ count) w (fun i => h i.val)
-    have facts := nominated_physical_chart_ranks z.oldRows z.primeTests B rank row row det det
+    have det (w : FC) (hw : ∀ i,row i w=0) : w=0 :=
+      detect_of_span row Finset.univ (sp Finset.univ count) w (fun i => hw i.val)
+    have facts := nominated_physical_chart_ranks (n := n) (V := Nrm x) (w := 2*n-1)
+      z.oldRows z.primeTests B rank row row det det
       (2*(n/20)+9) (fun t ht => small t ht) (AngleLift (v a₀.2)) (AngleLift (v a₀.2)) (l a₀.2) hlive
     have full := facts.2.2.2 («ω» a₀.2) (var («ω» a₀.2) moving) dr (dl a₀.2)
     obtain ⟨dim,U',W,g,fee,op',inside,subset,hW,hg,contains,image⟩ := nominated_second_local_chart R hR F G off add O op hF hG
@@ -357,7 +402,8 @@ theorem original_mixed_root_charts (hn : 100≤n) (R : OldLine n → ℝ) (hR : 
     let S := (sphereSectionDerivative B (G a₀.2)).domRestrict A.ker
     change Module.finrank ℝ S.range=2*n-1 at full
     change dim+Fintype.card (OldLine n)+(2*n-1)+Module.finrank ℝ S.range=_ at fee
-    refine ⟨U',op',by rw [coeff] at inside; exact inside,dim,W,g,by omega,hW,hg,?_,?_⟩
+    refine ⟨U',op',by rw [coeff] at inside; exact inside,dim,W,g,
+      by simpa only [full,two_mul,Nat.add_assoc] using fee,hW,hg,?_,?_⟩
     · intro t ht
       obtain ⟨inD,energy,zero⟩ := image t ht
       exact ⟨energy,(frameEq t inD).mp zero⟩
@@ -371,6 +417,9 @@ theorem original_mixed_root_charts (hn : 100≤n) (R : OldLine n → ℝ) (hR : 
       rw [real_inner_self_eq_norm_sq,energy i,sub_self]
   choose U hU ha dim W g paid hW hg hroot inside using chart
   have covers : P⊆⋃ i : P,U i := fun _ h => mem_iUnion.mpr ⟨⟨_,h⟩,ha ⟨_,h⟩⟩
+  let euclid : (HostCoeffs × X) ≃L[ℝ] (Fin (Module.finrank ℝ (HostCoeffs × X)) → ℝ) :=
+    ContinuousLinearEquiv.ofFinrankEq (Module.finrank_fin_fun ℝ).symm
+  letI : SecondCountableTopology (HostCoeffs × X) := euclid.toHomeomorph.secondCountableTopology
   obtain ⟨t,ht,cover⟩ := (HereditarilyLindelofSpace.isLindelof P).elim_countable_subcover U hU covers
   refine ⟨t,ht,fun i => dim i.val,fun i => W i.val,fun i => g i.val,fun i => ⟨paid _,hW _,hg _,hroot _⟩,?_⟩
   intro y hy
