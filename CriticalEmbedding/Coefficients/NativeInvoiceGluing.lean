@@ -137,7 +137,7 @@ theorem native_funded_partition_regular (H : Debit) (pieces : Group → Fin 2 �
         by_cases lt : i<j
         · simpa only [primaryPairPartition,dif_pos lt] using
             smooth (a.2.2.1.val.1,.inr ⟨(i,j),lt⟩) c
-        by_cases gt : j<i
+        by_cases gt : j < i
         · simpa only [primaryPairPartition,dif_neg lt,dif_pos gt] using
             smooth (a.2.2.1.val.1,.inr ⟨(j,i),gt⟩) c
         · simp only [primaryPairPartition,dif_neg lt,dif_neg gt]

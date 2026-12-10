@@ -46,7 +46,7 @@ theorem exists_funded_realized_jet_room
     (init : MainPacket.Event (Label base) (criticalDim n) → ℝ) (K Ω : Set X)
     (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K⊆Ω)
     (hp : ∀ i,ContDiffOn ℝ ∞ (materialPhase T base i) Ω)
-    (he : ∀ i,ContDiffOn ℝ ∞ (materialEventPhase T base i) Ω) (hi : ∀ i,0≤init i)
+    (he : ∀ i,ContDiffOn ℝ ∞ (materialEventPhase T base i) Ω) (hi : ∀ i,0 ≤ init i)
     (radius : ℝ) (hr : 0<radius) :
     ∃ Cmin≥(1:ℝ), ∀ C≥Cmin, ∀ hist : ShapePrices, ∃ η>(0:ℝ), ∃ δ>(0:ℝ),
     ∀ (wt : Ord→X→ℝ) (amp energy : X→ℝ) (ro : Ord→ℝ) (rp rt : ℝ),

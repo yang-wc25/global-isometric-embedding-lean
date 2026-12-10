@@ -181,7 +181,7 @@ theorem elected_terminal_chart_receipt (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) �
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
     (a : «ι») (J : ℕ) (U : Set Model) (opened : IsOpen U)
     (inside : tsupport (atlas.cutoff a)⊆U) (chart : U⊆(atlas.chart a).target)
-    (initial : EventAt a → ℝ) (nn : ∀ e,0≤initial e) :
+    (initial : EventAt a → ℝ) (nn : ∀ e,0 ≤ initial e) :
     ∃ K₀>0,∀ held≥(1:ℝ),∀ history : HistoryPrices,∃ KC>0,Receipt a J U initial history K₀ KC held := by
   have sep : (atTable a zeroTime).RowSeparation (base a) := chart_rows a zeroTime (fun _ => 1) 1 1 1 hn hz
   have ph (i) : ContDiffOn ℝ ∞ (materialPhase (atTable a zeroTime) (base a) i) U :=
@@ -235,7 +235,7 @@ theorem elected_terminal_atlas_receipt (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) �
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
     (J : ℕ) (U : «ι» → Set Model) (opened : ∀ a,IsOpen (U a))
     (inside : ∀ a,tsupport (atlas.cutoff a)⊆U a) (chart : ∀ a,U a⊆(atlas.chart a).target)
-    (initial : ∀ a,EventAt a → ℝ) (nn : ∀ a e,0≤initial a e) :
+    (initial : ∀ a,EventAt a → ℝ) (nn : ∀ a e,0 ≤ initial a e) :
     ∃ K₀>0,∀ held≥(1:ℝ),∀ history : «ι» → HistoryPrices,∃ KC>0,
       ∀ a,Receipt a J (U a) (initial a) (history a) K₀ KC held := by
   classical
