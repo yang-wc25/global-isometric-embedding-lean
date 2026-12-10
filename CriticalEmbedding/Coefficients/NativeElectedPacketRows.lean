@@ -143,16 +143,6 @@ private theorem electedUnivSubtypeSum {ι V : Type*} [Fintype ι] [AddCommMonoid
   subst s
   exact Finset.sum_coe_sort Finset.univ v
 
-private theorem electedWeightedMasterSum {I S E K V : Type*}
-    [Fintype I] [Fintype E] [Fintype K] [AddCommMonoid V] [Module ℝ V]
-    (sites : I → Finset S) (m : I → S → E → K → ℝ) (a : I → V) (t : I → ℝ)
-    (h : ∀ i, (∑ j ∈ sites i, ∑ e, ∑ k, m i j e k) = t i) :
-    (∑ i, ∑ j ∈ sites i, ∑ e, ∑ k, m i j e k • a i) = ∑ i, t i • a i := by
-  apply Finset.sum_congr rfl
-  intro i _
-  rw [← h i]
-  simp only [Finset.sum_smul]
-
 private theorem electedPlacedSum {ι V W : Type*} [Fintype ι]
     [AddCommMonoid V] [Module ℝ V] [AddCommMonoid W] [Module ℝ W]
     (A : V →ₗ[ℝ] W) (c : ι → ℝ) (v : ι → V) (t : V)
@@ -160,10 +150,10 @@ private theorem electedPlacedSum {ι V W : Type*} [Fintype ι]
   rw [h, map_sum]
   simp only [map_smul]
 
-private theorem electedMasterScalar (a₁ a₂ cutoff co detectorGain : ℝ) :
-    a₁ * a₂ * cutoff * co * (-detectorGain) =
-      cutoff * detectorGain * (-co * (a₁ * a₂)) := by
-  ring
+private theorem electedMasterBalance {V : Type*} [AddCommGroup V] {a b c d : V}
+    (total : a + b = c + d) (residual : a = c) : b = d := by
+  rw [residual] at total
+  exact add_left_cancel total
 
 private def packetColumnsChart
     (W : OldLine n → (x : M) → FourEnergy →L[ℝ] Nrm x) {X : Type*} (point : X → M) :
@@ -215,19 +205,12 @@ private theorem packet_acceleration_of_columns
   classical
   intro point r x hx tangent Q T H mark L coeff R solved
   let α (l : OldLine n) := installedOptionalScalar «D» raw z l
-  let φ (e : PublicMode n) (k : Fin 3) := (chartOf W id).read ((chartOf W id).masterRow (e,k))
   have oldPhase (l : OldLine n) : T.read (T.residualRow l) = α l ∘ point :=
     funext fun t => nativeFourierTable_old_phase «D» raw z seed point l t
-  have masterPhase (e : PublicMode n) (k : Fin 3) :
-      T.read (T.masterRow (e,k))=φ e k ∘ point := rfl
   have oldRead (l : OldLine n) (u : Model) : fderiv ℝ (T.read (T.residualRow l)) r u =
       terminalCovector «D» raw z x l (tangent u) := by
     rw [oldPhase]
     exact material_chart_read c hy _ (installedOptionalScalar_smooth «D» raw z hf l) u
-  have masterRead (e : PublicMode n) (k : Fin 3) (u : Model) : fderiv ℝ (T.read (T.masterRow (e,k))) r u =
-      mvfderiv IM (φ e k) x (tangent u) := by
-    rw [masterPhase]
-    exact material_chart_read c hy _ (primitive_master_provider_smooth «D» raw z seed pulse 0 hf e k) u
   let weak (l : OldLine n) := (terminalCovector «D» raw z x l (tangent v) * terminalCovector «D» raw z x l (tangent w) *
     installedOptionalMask «D» sf ds l x) • place r (fieldWave W s x l)
   have weakSum : (∑ l, weak l) = place r (R Q) :=
@@ -236,20 +219,6 @@ private theorem packet_acceleration_of_columns
         terminalCovector «D» raw z x l (tangent w) * installedOptionalMask «D» sf ds l x)
       (fun l => fieldWave W s x l) (R Q)
       (hW s x (tangent v) (tangent w))
-  let master (i : Fin («D».beforePulse+1)) (site : RetainedSite n («D».beforePulse+1)) (e : PublicMode n) (k : Fin 3) :=
-    d site x * (δ * (if recv i=e.1 then C.mulVec (detector i) e.2 else 0)) *
-      packetMasterStress «D» raw z seed pulse 0 s x e k Q
-  have masterSum (i : Fin («D».beforePulse+1)) :
-      (∑ site ∈ Finset.univ.filter (fun t => upperSiteLabel t=i), ∑ e : PublicMode n, ∑ k, master i site e k) =
-      L Q i - pulseDiagonal (Fin.last «D».beforePulse) p.val i * originalSquare (I := IM) x (mvfderiv IM (solved i) x) Q := by
-    have hi := original_held_packet_columns «D» raw z seed ds pulse 0 m ρ θ d δ C code ε s x p i Q
-    exact (eq_sub_iff_add_eq.mpr ((add_comm _ _).trans hi.symm))
-  have regroup (F : Fin («D».beforePulse+1) → RetainedSite n («D».beforePulse+1) →
-      PublicMode n → Fin 3 → EuclideanSpace ℝ (Fin N)) :
-      (∑ e : InstalledPacket.MasterEntry H, F e.1 e.2.1 e.2.2.1 e.2.2.2) =
-        ∑ i, ∑ site ∈ Finset.univ.filter (fun t => upperSiteLabel t=i),
-          ∑ md : PublicMode n, ∑ k, F i site md k := by
-    as_aux_lemma => exact sum_master_entries H F
   unfold installedAcceleration
   apply congrArg₂ (·+·)
   · as_aux_lemma =>
@@ -264,31 +233,16 @@ private theorem packet_acceleration_of_columns
         _ = ∑ l, weak l := electedUnivSubtypeSum H.residual rfl weak
         _ = _ := weakSum
   · as_aux_lemma =>
-      calc
-        _ = ∑ e : InstalledPacket.MasterEntry H, master e.1 e.2.1 e.2.2.1 e.2.2.2 • axis e.1 r := by
-          apply Finset.sum_congr rfl
-          intro e _
-          let i : Fin («D».beforePulse+1) := e.1
-          let site : RetainedSite n («D».beforePulse+1) := e.2.1
-          let mode : PublicMode n := e.2.2.1
-          let k : Fin 3 := e.2.2.2
-          apply congrArg (fun t : ℝ => t • axis i r)
-          change fderiv ℝ (T.read (T.masterRow (mode,k))) r v * fderiv ℝ (T.read (T.masterRow (mode,k))) r w *
-            d site x * Real.cos (T.read (T.masterRow (mode,k)) r / (s:ℝ)) *
-            (-(δ*(if recv i=mode.1 then C.mulVec (detector i) mode.2 else 0))) = master i site mode k
-          rw [masterRead,masterRead,masterPhase]
-          change _ = d site x * (δ*(if recv i=mode.1 then C.mulVec (detector i) mode.2 else 0)) *
-            (-Real.cos (φ mode k x/(s:ℝ)) * originalSquare (I := IM) x (mvfderiv IM (φ mode k) x)
-              (stressProductProbe (I := IM) x (tangent v) (tangent w)))
-          rw [originalSquare_product]
-          dsimp only [Function.comp_apply]
-          exact electedMasterScalar _ _ _ _ _
-        _ = ∑ i, ∑ site ∈ Finset.univ.filter (fun t => upperSiteLabel t=i),
-            ∑ e : PublicMode n, ∑ k, master i site e k • axis i r :=
-          regroup (fun i site e k => master i site e k • axis i r)
-        _ = _ := electedWeightedMasterSum
-          (fun i => Finset.univ.filter (fun t => upperSiteLabel t=i)) master
-          (fun i => axis i r) _ masterSum
+      have master := installedAcceleration_original_products «D» raw z seed sf ds pulse
+        (0 : NormalCoefficientParameters n) m ρ θ d δ C code ε ordinaryRatio pulseRatio terminalRatio
+        (fun i => physicalDonorWeight ds upperSiteLabel strength (Fin.castSucc i))
+        pulseAmp pulseEnergy hf c center s y v w hy p place
+      have both := master axis
+      have weakOnly := master (fun _ _ => 0)
+      simp only [installedAcceleration,smul_zero,Finset.sum_const_zero,add_zero] at weakOnly
+      unfold installedAcceleration at both
+      have result := electedMasterBalance both weakOnly
+      exact result
 
 set_option maxHeartbeats 1600000 in
 set_option backward.isDefEq.respectTransparency false in
