@@ -76,9 +76,8 @@ private theorem symmetric_square_inverse {U V : Type*} [AddCommGroup U] [Module 
     intro a b
     change symmetricSquareLinearMap e.symm.toLinearMap
       (symmetricSquareLinearMap e.toLinearMap (symmetricSquareProduct U a b))=symmetricSquareProduct U a b
-    simp only [symmetricSquareLinearMap, symmetricBilinearDescend_product,
-      LinearMap.comp_apply, LinearMap.compl₂_apply, LinearEquiv.coe_toLinearMap,
-      LinearEquiv.symm_apply_apply]
+    change symmetricSquareProduct U (e.symm (e a)) (e.symm (e b)) = symmetricSquareProduct U a b
+    rw [e.symm_apply_apply, e.symm_apply_apply]
   apply LinearMap.ext
   intro z
   induction z using Submodule.Quotient.induction_on with
@@ -109,8 +108,6 @@ theorem originalChartTensorEquiv_product (j : Fibre ≃ₗ[ℝ] SymmetricSquare 
     ((stressFiberEquiv IM M x).symm (symmetricSquareProduct (TangentSpace IM x)
       (e.symm (b i)) (e.symm (b k))))))=_
   rw [LinearEquiv.apply_symm_apply]
-  simp only [symmetricSquareLinearMap, symmetricBilinearDescend_product,
-    LinearMap.comp_apply, LinearMap.compl₂_apply]
   change j.symm (symmetricSquareProduct Model (e (e.symm (b i))) (e (e.symm (b k))))=_
   rw [e.apply_symm_apply,e.apply_symm_apply]
 
@@ -148,8 +145,8 @@ theorem original_packet_symmetric {Reg Lab : Type*} [Fintype Lab]
   simp only [packetAcceleration,ContinuousLinearMap.sum_apply]
   apply Finset.sum_congr rfl
   intro a _
-  change fderiv ℝ (P.phase a.1) (c+(s:ℝ) • y) v • (fderiv ℝ (P.phase a.1) (c+(s:ℝ) • y) w • _) =
-    fderiv ℝ (P.phase a.1) (c+(s:ℝ) • y) w • (fderiv ℝ (P.phase a.1) (c+(s:ℝ) • y) v • _)
+  change fderiv ℝ (P.phase a.1) (c+(s:ℝ) • y) v • (fderiv ℝ (P.phase a.1) (c+(s:ℝ) • y) w • (_ : CriticalEmbedding.E p)) =
+    fderiv ℝ (P.phase a.1) (c+(s:ℝ) • y) w • (fderiv ℝ (P.phase a.1) (c+(s:ℝ) • y) v • (_ : CriticalEmbedding.E p))
   rw [smul_comm]
 
 theorem full_frame_tensor_symmetric {Reg Lab : Type*} [Fintype Lab]
