@@ -350,12 +350,20 @@ attribute [local instance 2300] frameMapNorm frameMapSeminorm frameMapSpace fram
 set_option synthInstance.maxHeartbeats 350000
 set_option maxHeartbeats 3400000
 
+private local instance (priority := 2400) complete_firstNorm {k : ℕ} : NormedAddCommGroup (X →L[ℝ] E k) := inferInstance
+private local instance (priority := 2400) complete_firstSpace {k : ℕ} : NormedSpace ℝ (X →L[ℝ] E k) := inferInstance
+private local instance (priority := 2400) complete_secondNorm {k : ℕ} : NormedAddCommGroup (X →L[ℝ] X →L[ℝ] E k) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance (priority := 2400) complete_secondSpace {k : ℕ} : NormedSpace ℝ (X →L[ℝ] X →L[ℝ] E k) := inferInstance
+
 private theorem complete_tensor_price {O Z : Set X} (opened : IsOpen O) (seen : Z ⊆ O)
     {L : X → Y →L[ℝ] Q} {H : X → X →L[ℝ] X →L[ℝ] Y} {A B : ℝ}
     (reader : JetBudget J nativeScale O Z L A) (table : JetBudget J nativeScale O Z H B) :
     JetBudget J nativeScale O Z (fun y ↦ readTensor (L y) (H y)) ((2:ℝ)^J*A*B) := by
+  have first := ContinuousLinearMap.contDiff (𝕜 := ℝ) (n := (J:ℕ∞ω))
+    (E := Y →L[ℝ] Q) (F := (X →L[ℝ] Y) →L[ℝ] (X →L[ℝ] Q)) (ContinuousLinearMap.compL ℝ X Y Q)
   have reg : ContDiffOn ℝ J (fun x => readTensor (L x) (H x)) O :=
-    ((ContinuousLinearMap.compL ℝ X Y Q).contDiff.comp_contDiffOn reader.1).clm_comp table.1
+    (first.comp_contDiffOn reader.1).clm_comp table.1
   refine ⟨reg, NativeRadialTensorJets.vector_tensor_jet_bound J O Z opened seen _ reg _
     (mul_nonneg (mul_nonneg (by positivity) reader.2.1) table.2.1) ?_⟩
   intro v w hv hw
@@ -623,16 +631,28 @@ attribute [local instance 2300] frameMapNorm frameMapSeminorm frameMapSpace fram
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 4800000
 
+private local instance (priority := 2400) frame_source_diffNorm : NormedAddCommGroup (E n →L[ℝ] E p) := ContinuousLinearMap.toNormedAddCommGroup
+private local instance (priority := 2400) frame_source_diffSpace : NormedSpace ℝ (E n →L[ℝ] E p) := inferInstance
+private local instance (priority := 2400) frame_source_dualNorm : NormedAddCommGroup (E n →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
+private local instance (priority := 2400) frame_source_dualSpace : NormedSpace ℝ (E n →L[ℝ] ℝ) := inferInstance
+private local instance (priority := 2400) frame_source_formNorm : NormedAddCommGroup (E n →L[ℝ] E n →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
+private local instance (priority := 2400) frame_source_formSpace : NormedSpace ℝ (E n →L[ℝ] E n →L[ℝ] ℝ) := inferInstance
+private local instance (priority := 2400) frame_source_hessNorm : NormedAddCommGroup (E n →L[ℝ] E n →L[ℝ] E p) := ContinuousLinearMap.toNormedAddCommGroup
+private local instance (priority := 2400) frame_source_hessSpace : NormedSpace ℝ (E n →L[ℝ] E n →L[ℝ] E p) := inferInstance
+
+private theorem complete_bilinear_bound {A B C : Type} [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] [NormedAddCommGroup C] [NormedSpace ℝ C]
+    (L : A →L[ℝ] B →L[ℝ] C) (unit : ‖L‖ ≤ 1) (x : A) (y : B) {e : ℝ} (hy : ‖y‖ ≤ e) :
+    ‖L x y‖ ≤ e * ‖x‖ := by
+  have normL : ‖L x‖ ≤ ‖x‖ := (L.le_opNorm x).trans (mul_le_of_le_one_left (norm_nonneg _) unit)
+  exact ((L x).le_opNorm y).trans ((mul_le_mul normL hy (norm_nonneg _) (norm_nonneg _)).trans_eq (mul_comm _ _))
+
 private theorem complete_pair_floor (v : Q) (R T : X →L[ℝ] X →L[ℝ] Q) {α ε : ℝ}
     (bound : α * ‖v‖ ≤ ‖normalHessianPair v T‖) (cost : ‖R‖ ≤ ε) (half : ε ≤ α/2) :
     α/2 * ‖v‖ ≤ ‖normalHessianPair v (R+T)‖ := by
-  have unit : ‖normalHessianPair («X» := E n) (H := E q)‖ ≤ 1 := norm_normalHessianPair_le_one
-  have normL : ‖normalHessianPair («X» := E n) v‖ ≤ ‖v‖ :=
-    ((normalHessianPair («X» := E n) (H := E q)).le_opNorm v).trans
-      (mul_le_of_le_one_left (norm_nonneg _) unit)
   have remainder : ‖normalHessianPair v R‖ ≤ ε * ‖v‖ :=
-    ((normalHessianPair v).le_opNorm R).trans
-      ((mul_le_mul normL cost (norm_nonneg _) (norm_nonneg _)).trans_eq (mul_comm _ _))
+    complete_bilinear_bound (A := E q) (B := E n →L[ℝ] E n →L[ℝ] E q)
+      (C := E n →L[ℝ] E n →L[ℝ] ℝ) normalHessianPair norm_normalHessianPair_le_one v R cost
   have tri : ‖normalHessianPair v T‖ ≤ ‖normalHessianPair v (R+T)‖ + ‖normalHessianPair v R‖ := by
     rw [map_add]
     simpa only [add_sub_cancel_left] using norm_sub_le
