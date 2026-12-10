@@ -159,7 +159,7 @@ theorem nonempty_sharedCoordinates (a : «ι») : Nonempty (P.SharedCoordinates 
   · intro p hp
     exact ⟨P.inChart a hp,contains ⟨p,hp,rfl⟩⟩
   · intro p hp
-    simp only [Set.indicator_of_mem hp.1,Function.comp_apply,vel,oneO hp.2,one_smul]
+    simp only [Set.indicator_of_mem hp.1,Function.comp_apply,vel,oneO hp.2,one_smul] <;> rfl
 
 def coordinates (a : «ι») : P.SharedCoordinates a := Classical.choice (P.nonempty_sharedCoordinates a)
 
@@ -176,7 +176,10 @@ def affine (c : «ι» → X) (s : Pos) (a : «ι») (ξ : StrongDual ℝ X) (of
     e.target ∩ e.symm ⁻¹' R.region,e.isOpen_inter_preimage_symm R.openRegion,?_,inter_subset_left,?_⟩
   · rintro _ ⟨p,hp,rfl⟩
     have hs : p ∈ e.source := P.inChart a hp
-    exact ⟨e.map_source hs,by simpa only [mem_preimage,e.left_inv hs] using R.covers hp⟩
+    refine ⟨e.map_source hs,?_⟩
+    change e.symm (e p) ∈ R.region
+    rw [e.left_inv hs]
+    exact R.covers hp
   · intro z hz
     change ξ ((s:ℝ)⁻¹ • (R.map (e.symm z)-c a))+offset = ξ z+offset
     rw [R.agrees hz.2]
@@ -327,7 +330,8 @@ theorem FixedGaussianMaterial.collared_carrier_on_support (x : M)
     (hx : x ∈ tsupport («D».onManifold «D».nativeReal) ∪ tsupport («D».onManifold «D».nativeImag)) :
     Complex.exp (Complex.I*((«D».extension.phase x/(«D».width:ℝ)^2:ℝ):ℂ)) =
       Complex.exp (Complex.I*((«D».collaredPhase P x/(«D».width:ℝ)^2:ℝ):ℂ)) := by
-  have point : x ∈ «D».chart.symm '' «D».body := hx.elim «D».real_spec.2.1 «D».imag_spec.2.1
+  have point : x ∈ «D».chart.symm '' «D».body :=
+    hx.elim (fun h ↦ «D».real_spec.2.1 h) (fun h ↦ «D».imag_spec.2.1 h)
   obtain ⟨z,hz,rfl⟩ := point
   exact congrArg (fun t : ℝ ↦ Complex.exp (Complex.I*((t/(«D».width:ℝ)^2:ℝ):ℂ)))
     ((«D».collared_phase_germ P z hz).eq_of_nhds)
@@ -431,7 +435,7 @@ theorem MaterialPhaseCollar.exists_measured_grid_source (base : MixedPhysicalSit
         (physicalShapeColumns frame strength k)) z‖) ≤ C.rowSlope) →
       PhysicalSourceRowGeometry j L.slope G frame strength O Z ell (Δ/2) N
         R.immersion R.position (2*(R.shapeJet:ℝ)) R.rightInverse R.frame R.strength →
-      Nonempty (MaterialGridCarrierSource L j basis u R C N i l o radius x Δ) := by
+      Nonempty (MaterialGridCarrierSource (q := q) L j basis u R C N i l o radius x Δ) := by
   obtain ⟨T₀,hT,table⟩ := P.exists_word_phase_tables (κ := κ) N N₁
   refine ⟨T₀,hT,?_⟩
   intro src letter offset wave L j basis u R C r params i l o radius x fee price rad diam hfee band mass
@@ -440,11 +444,13 @@ theorem MaterialPhaseCollar.exists_measured_grid_source (base : MixedPhysicalSit
   have points := table base.center base.scale base.smallScale i l o radius diam seen src letter offset price cov
     (fun k hk ↦ by obtain ⟨y,hy,hit⟩ := old k hk; exact ⟨y,hy,seen hy,hit⟩)
     ell Δ (Real.sqrt_nonneg w) small fits
+  have atCenter (k : κ) (hk : k ∈ l.support) : fderiv ℝ (L.phase i k) o = d k :=
+    (points o z₀ k hk).1
   have centerFee := material_selected_center_from_measured_rows L i l o params x band mass fast j basis u B e rows d
     R.phase 0 fee R.phase.2 le_rfl hfee (fun k hk ↦ by
-      rw [← (points o z₀ k hk).1]
+      rw [← atCenter k hk]
       exact (points o z₀ k hk).2.1.trans low)
-    (fun k hk ↦ by rw [(points o z₀ k hk).1,dist_self]) sample
+    (fun k hk ↦ by rw [atCenter k hk,dist_self]) sample
   let ξ := materialSignedReading l w wave d
   have pSmooth (k : κ) : ContDiffOn ℝ ∞ (L.phase i k) O :=
     ((P.affine base.center base.scale (src k) (letter k) (offset k)).smooth.comp_contMDiffOn
@@ -488,6 +494,7 @@ theorem PhysicalIterationStandard.collared_grid_spacing
       (b:ℝ) ≤ 1 ∧ 2*materialGridRadius n b ≤ A.radius ∧ 2*materialGridRadius n b ≤ P.radius ∧
       (∀ x : ℝ, x = blockExponent r ∨ x = blockExponent r+2*params.β → Real.sqrt (p.amplitude^x) ≤ b) ∧
       ∀ Δ : ℝ, p.amplitude^params.detLoss ≤ (detPrice:ℝ)*Δ → materialGridRadius n b ≤ (spectral:ℝ)*Δ := by
+  classical
   intro fraction κ₀ entry
   obtain ⟨pos,one,atlas,bands,each⟩ := std.material_grid_spacing exp params fraction detPrice entry
   let b : Pos := ⟨physicalGridSpacing p.amplitude p.width (blocks r).ε params.detLoss κ₀,pos⟩
