@@ -165,23 +165,31 @@ theorem original_frame_mixed_ray (fr : Fr) (U : Set Host) (hU : IsOpen U) (sm : 
   have openM : IsOpen (mark ⁻¹' U) := hU.preimage hm.continuous
   have smooth := originalOffset_mark_smooth (f := f) x s c b fr U sm
   let σ (t : ℝ) : FullMark := ((v+t•«ω»,l+t•dl),u)
-  have dσ : HasDerivAt σ ((«ω»,dl),0) 0 := by
+  have ray_of_residual {Z : Type*} [AddCommGroup Z] [Module ℝ Z] [TopologicalSpace Z]
+      [ContinuousSMul ℝ Z] (γ : ℝ → Z) (w : Z)
+      (h : ∀ t : ℝ, (0 : Z) = γ t - γ 0 - (t-0) • w) : HasDerivAt γ w 0 := by
     rw [hasDerivAt_iff_hasFDerivAt,hasFDerivAt_iff_isLittleOTVS]
-    refine (Asymptotics.IsLittleOTVS.zero _ _).congr_left fun t => ?_
-    change (0 : FullMark) = σ t - σ 0 - (t-0) • (((«ω»,dl),0) : FullMark)
-    apply Prod.ext
-    · apply Prod.ext
-      · change (0 : Ang) = (v+t•«ω») - (v+(0:ℝ)•«ω») - (t-0)•«ω»
-        simp
-      · change (0 : Nrm x) = (l+t•dl) - (l+(0:ℝ)•dl) - (t-0)•dl
-        simp
-    · change (0 : Pol) = u-u-(t-0)•(0 : Pol)
-      simp
+    exact (Asymptotics.IsLittleOTVS.zero (𝕜 := ℝ) (E := Z)
+      (fun t : ℝ => t-0) (𝓝 (0 : ℝ))).congr_left h
   have offsetDeriv := ((smooth.contDiffAt (openM.mem_nhds (show ((v,l),u)∈mark ⁻¹' U from mem))).differentiableAt (by simp)).hasFDerivAt
   have d0 : σ 0=((v,l),u) := by simp [σ]
   have at0 : HasFDerivAt (fun p : FullMark => Offset fr p.1.1 p.1.2 p.2)
       (fderiv ℝ (fun p : FullMark => Offset fr p.1.1 p.1.2 p.2) ((v,l),u)) (σ 0) := by rw [d0]; exact offsetDeriv
-  exact read.add (at0.comp_hasDerivAt 0 dσ)
+  have composed := HasFDerivAt.comp_hasDerivAt (𝕜 := ℝ) (F := FullMark) (E := FC)
+    (l := fun p : FullMark => Offset fr p.1.1 p.1.2 p.2)
+    (f := σ) (f' := (((«ω»,dl),0) : FullMark)) (0 : ℝ) at0 (by
+      apply ray_of_residual
+      intro t
+      change (0 : FullMark) = σ t - σ 0 - (t-0) • (((«ω»,dl),0) : FullMark)
+      apply Prod.ext
+      · apply Prod.ext
+        · change (0 : Ang) = (v+t•«ω») - (v+(0:ℝ)•«ω») - (t-0)•«ω»
+          simp
+        · change (0 : Nrm x) = (l+t•dl) - (l+(0:ℝ)•dl) - (t-0)•dl
+          simp
+      · change (0 : Pol) = u-u-(t-0)•(0 : Pol)
+        simp)
+  exact read.add (by simpa only [Function.comp_def,σ,originalMixedOffset] using composed)
 
 /-- At an original first root, vanishing of the full mixed equation is
 equivalent to vanishing along all differentiable original held stresses.
