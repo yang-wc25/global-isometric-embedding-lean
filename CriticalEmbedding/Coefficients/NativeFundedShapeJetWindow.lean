@@ -179,9 +179,9 @@ theorem exists_funded_packet_jet_room
   refine ⟨η,hη,δ,hδ,?_⟩
   intro wt amp energy ro rp rt data a b keep Tact w Q axis ρ phase hmain hsize hfirst hnorm
     frame A sameC sameμ small wlate inputs F offset centered oldShape model y hy
-  have evaluated := run wt amp energy ro rp rt w frame A a b Q axis ρ phase keep hmain hsize
-    hfirst sameC sameμ small hnorm inputs
-  obtain ⟨realDiff,modelDiff,paid⟩ := evaluated.2.1 y hy
+  obtain ⟨realDiff,modelDiff,paid⟩ :=
+    (run wt amp energy ro rp rt w frame A a b Q axis ρ phase keep hmain hsize
+      hfirst sameC sameμ small hnorm inputs).2.1 y hy
   have eqjet : EqOn (physicalShapeJetAt oldShape)
       (physicalShapeJetAt (terminalPhysicalShape j w frame)) w.domain :=
     ReachedShape.translated_material_shape_jet j w.μ F (w.old+w.Z) offset w.domain
