@@ -1,0 +1,124 @@
+$ lake build CriticalEmbedding.Coefficients.Continuation.FiniteOrderBounds
+[exit=0 duration=6.43s]
+ℹ [2081/2081] Built CriticalEmbedding.Coefficients.Continuation.FiniteOrderBounds (3.6s)
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:163:0: 'CriticalEmbedding.Coefficients.Continuation.compactChartFiniteOrders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:164:0: 'CriticalEmbedding.Coefficients.Continuation.compactIteratedFDerivBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:165:0: 'CriticalEmbedding.Coefficients.Continuation.compactParameterFiniteOrders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:166:0: 'CriticalEmbedding.Coefficients.Continuation.compactChartPullbackFiniteOrders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:167:0: 'CriticalEmbedding.Coefficients.Continuation.spatialIteratedFDerivOnChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:168:0: 'CriticalEmbedding.Coefficients.Continuation.continuousOn_spatialIteratedFDeriv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:169:0: 'CriticalEmbedding.Coefficients.Continuation.compactSmoothParameterFiniteOrdersOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:170:0: 'CriticalEmbedding.Coefficients.Continuation.compactSmoothParameterFiniteOrders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2081 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=4.18s]
+@CriticalEmbedding.Coefficients.Continuation.compactChartFiniteOrders : ∀ {E : Type u_1} {F : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  {I : Type u_3} [Finite I] (r : ℕ) (f : I → E → F) (K U : I → Set E),
+  (∀ (i : I), IsCompact (K i)) →
+    (∀ (i : I), IsOpen (U i)) →
+      (∀ (i : I), K i ⊆ U i) →
+        (∀ (i : I), ContDiffOn ℝ (↑r) (f i) (U i)) →
+          ∃ C, 0 < C ∧ ∀ (i : I), ∀ j ≤ r, ∀ x ∈ K i, ‖iteratedFDeriv ℝ j (f i) x‖ ≤ C
+'CriticalEmbedding.Coefficients.Continuation.compactChartFiniteOrders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.Continuation.compactIteratedFDerivBound : ∀ {E : Type u_1} {F : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  (r : ℕ) (f : E → F) (K : Set E),
+  IsCompact K → ContDiff ℝ (↑r) f → ∃ C, 0 < C ∧ ∀ j ≤ r, ∀ x ∈ K, ‖iteratedFDeriv ℝ j f x‖ ≤ C
+'CriticalEmbedding.Coefficients.Continuation.compactIteratedFDerivBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.Continuation.compactParameterFiniteOrders : ∀ {E : Type u_1} {F : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  {I : Type u_3} {P : Type u_4} [Finite I] [inst_5 : TopologicalSpace P] (r : ℕ) (f : I → P → E → F) (A : Set P)
+  (K : Set E),
+  IsCompact A →
+    IsCompact K →
+      (∀ (i : I), ∀ j ≤ r, ContinuousOn (fun z => iteratedFDeriv ℝ j (f i z.1) z.2) (A ×ˢ K)) →
+        ∃ C, 0 < C ∧ ∀ (i : I), ∀ j ≤ r, ∀ p ∈ A, ∀ x ∈ K, ‖iteratedFDeriv ℝ j (f i p) x‖ ≤ C
+'CriticalEmbedding.Coefficients.Continuation.compactParameterFiniteOrders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.Continuation.compactChartPullbackFiniteOrders : ∀ {E : Type u_1} {F : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  {I : Type u_3} {H : Type u_4} [Finite I] [inst_5 : NormedAddCommGroup H] [inst_6 : NormedSpace ℝ H] (r : ℕ)
+  (f : I → H → F) (chart : I → E → H) (K U : I → Set E) (V : I → Set H),
+  (∀ (i : I), IsCompact (K i)) →
+    (∀ (i : I), IsOpen (U i)) →
+      (∀ (i : I), K i ⊆ U i) →
+        (∀ (i : I), ContDiffOn ℝ (↑r) (chart i) (U i)) →
+          (∀ (i : I), Set.MapsTo (chart i) (U i) (V i)) →
+            (∀ (i : I), ContDiffOn ℝ (↑r) (f i) (V i)) →
+              ∃ C, 0 < C ∧ ∀ (i : I), ∀ j ≤ r, ∀ x ∈ K i, ‖iteratedFDeriv ℝ j (f i ∘ chart i) x‖ ≤ C
+'CriticalEmbedding.Coefficients.Continuation.compactChartPullbackFiniteOrders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.Continuation.spatialIteratedFDerivOnChart : ∀ {E : Type u_1} {F : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  {P : Type u_3} [inst_4 : NormedAddCommGroup P] [inst_5 : NormedSpace ℝ P] (r j : ℕ),
+  j ≤ r →
+    ∀ (f : P × E → F) (U : Set (P × E)),
+      IsOpen U →
+        ContDiffOn ℝ (↑r) f U →
+          ∀ (p : P) (x : E),
+            (p, x) ∈ U →
+              iteratedFDeriv ℝ j (fun y => f (p, y)) x =
+                (iteratedFDeriv ℝ j f (p, x)).compContinuousLinearMap fun x => ContinuousLinearMap.inr ℝ P E
+'CriticalEmbedding.Coefficients.Continuation.spatialIteratedFDerivOnChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.Continuation.continuousOn_spatialIteratedFDeriv : ∀ {E : Type u_1} {F : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  {P : Type u_3} [inst_4 : NormedAddCommGroup P] [inst_5 : NormedSpace ℝ P] (r j : ℕ),
+  j ≤ r →
+    ∀ (f : P × E → F) (U : Set (P × E)),
+      IsOpen U → ContDiffOn ℝ (↑r) f U → ContinuousOn (fun z => iteratedFDeriv ℝ j (fun y => f (z.1, y)) z.2) U
+'CriticalEmbedding.Coefficients.Continuation.continuousOn_spatialIteratedFDeriv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.Continuation.compactSmoothParameterFiniteOrdersOn : ∀ {E : Type u_1} {F : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  {P : Type u_3} [inst_4 : NormedAddCommGroup P] [inst_5 : NormedSpace ℝ P] {I : Type u_4} [Finite I] (r : ℕ)
+  (f : I → P × E → F) (U : I → Set (P × E)),
+  (∀ (i : I), IsOpen (U i)) →
+    (∀ (i : I), ContDiffOn ℝ (↑r) (f i) (U i)) →
+      ∀ (A : Set P) (K : Set E),
+        IsCompact A →
+          IsCompact K →
+            (∀ (i : I), A ×ˢ K ⊆ U i) →
+              ∃ C, 0 < C ∧ ∀ (i : I), ∀ j ≤ r, ∀ p ∈ A, ∀ x ∈ K, ‖iteratedFDeriv ℝ j (fun y => f i (p, y)) x‖ ≤ C
+'CriticalEmbedding.Coefficients.Continuation.compactSmoothParameterFiniteOrdersOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.Continuation.compactSmoothParameterFiniteOrders : ∀ {E : Type u_1} {F : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  {P : Type u_3} [inst_4 : NormedAddCommGroup P] [inst_5 : NormedSpace ℝ P] {I : Type u_4} [Finite I] (r : ℕ)
+  (f : I → P × E → F),
+  (∀ (i : I), ContDiff ℝ (↑r) (f i)) →
+    ∀ (A : Set P) (K : Set E),
+      IsCompact A →
+        IsCompact K →
+          ∃ C, 0 < C ∧ ∀ (i : I), ∀ j ≤ r, ∀ p ∈ A, ∀ x ∈ K, ‖iteratedFDeriv ℝ j (fun y => f i (p, y)) x‖ ≤ C
+'CriticalEmbedding.Coefficients.Continuation.compactSmoothParameterFiniteOrders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
