@@ -338,8 +338,9 @@ theorem exists_funded_realized_jet_room
     (radius : ℝ) (hr : 0<radius) :
     ∃ Cmin≥(1:ℝ), ∀ C≥Cmin, ∀ hist : ShapePrices, ∃ η>(0:ℝ), ∃ δ>(0:ℝ),
     ∀ (wt : Ord→X→ℝ) (amp energy : X→ℝ) (ro : Ord→ℝ) (rp rt : ℝ),
-    let data := {base with ordinaryWeight:=wt,pulseAmplitude:=amp,pulseEnergy:=energy,
-      ordinaryRatio:=ro,pulseRatio:=rp,terminalRatio:=rt}
+    let data := { base with
+      ordinaryWeight := wt, pulseAmplitude := amp, pulseEnergy := energy,
+      ordinaryRatio := ro, pulseRatio := rp, terminalRatio := rt }
     ∀ (a b : Res → (x : X) → Fin 2 → Fib x), T.PreservesEnergy a b →
     let Tact := {T with cosAccel:=a,sinAccel:=b}
     ∀ (start : Window Reg (Label data) Donor Copy n (criticalDim n) (criticalDim n))
