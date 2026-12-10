@@ -326,6 +326,11 @@ theorem priceAtCenter (g : Reference.Draft.Metric n M) (last : M → Eu (critica
 end Centered
 end RegisteredChart
 
+private theorem registeredStrictZero {X : Type*} [SeminormedAddCommGroup X] {r : ℝ}
+    (hr : 0 < r) (v : X) (hz : v = 0) : ‖v‖ < r := by
+  rw [hz, norm_zero]
+  exact hr
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
@@ -646,10 +651,7 @@ theorem registered_original_correction_entry
   rw [sameMap] at elliptic
   refine ⟨samples,⟨std,seedBound.1,seedBound.2.1,seedBound.2.2,?_⟩,elliptic,zero,?_⟩
   · rw [zero]; simp
-  · have strictZero {X : Type*} [SeminormedAddCommGroup X] (v : X) (hz : v = 0) : ‖v‖ < guard := by
-      rw [hz, norm_zero]
-      exact hg
-    exact strictZero _ zero
+  · exact registeredStrictZero hg (start.low atlas centers terminalWidth) zero
 
 #print axioms original_funded_entry_allowance
 #print axioms registered_original_correction_entry
