@@ -10,6 +10,8 @@ that very kernel, through the material chart basis. -/
 
 noncomputable section
 
+set_option quotPrecheck false
+
 namespace CriticalEmbedding.SignedPencils.P03
 
 open Module Set Submodule Bundle Manifold MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
@@ -51,29 +53,29 @@ private local instance (x : M) : NormedSpace ℝ (Vold x) :=
 private local instance (x : M) : FiniteDimensional ℝ (Vold x) :=
   Module.Finite.equiv (stressFiberEquiv I M x).symm
 
-local instance : CompactSpace Real.Angle := by
+private local instance : CompactSpace Real.Angle := by
   letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
-local instance (k : ℕ) : Fintype (RetainedPlanePoint k) := Fintype.ofFinite _
-local instance (k : ℕ) (hk : 0<k) : Fintype (RetainedFlag (RetainedPlanePoint k) (oldRetainedLines k hk)) :=
+private local instance (k : ℕ) : Fintype (RetainedPlanePoint k) := Fintype.ofFinite _
+private local instance (k : ℕ) (hk : 0<k) : Fintype (RetainedFlag (RetainedPlanePoint k) (oldRetainedLines k hk)) :=
   Fintype.ofFinite _
 
 
-variable (D : NativeInventory I M n pos) {Nmin : Fin 2 → ℕ}
-    (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable («D» : NativeInventory I M n pos) {Nmin : Fin 2 → ℕ}
+    (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
 
 
 variable (b : Basis (Fin n) ℝ E) (m : MasterChoices n) (ρ : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
 
 local notation "Marks" => HeldChartMark E (n/20)
 local notation "Native" => StressCoordinateModel n
 local notation "RawStress" => PencilStressCoordinates n
 local notation "Slots" => EuclideanSpace ℝ (Fin (2*n-1))
-local notation "HeldRows" => EuclideanSpace ℝ (Fin (D.beforePulse+1))
+local notation "HeldRows" => EuclideanSpace ℝ (Fin («D».beforePulse+1))
 
 /-- The derivative coordinate chosen for the native measured table is
 the tangent trivialization used in the symmetric-square chart. -/
@@ -81,11 +83,17 @@ theorem materialChartBasis_eq_nativeHeld (center x : M) (hx : x∈(extChartAt I 
     materialChartBasis b hx=b.map (nativeHeldTangentChart center x hx).symm.toLinearEquiv := by
   have hc : x∈(chartAt H center).source := by simpa only [extChartAt_source] using hx
   have hTr : (nativeHeldTangentChart center x hx : TangentSpace I x →L[ℝ] E)=mvfderiv I (extChartAt I center) x := by
-    change (trivializationAt E (TangentSpace I) center).continuousLinearMapAt ℝ x=_
+    have h1 : (nativeHeldTangentChart center x hx : TangentSpace I x →L[ℝ] E) =
+        (trivializationAt E (TangentSpace I) center).continuousLinearMapAt ℝ x := by
+      ext v
+      have hmem : x ∈ (trivializationAt E (TangentSpace I) center).baseSet := by simpa only [TangentBundle.trivializationAt_baseSet] using hc
+      rw [Trivialization.continuousLinearMapAt_apply, Trivialization.linearMapAt_def_of_mem _ hmem]
+      rfl
+    rw [h1]
     exact (TangentBundle.continuousLinearMapAt_trivializationAt (I := I) hc).trans (ContinuousLinearMap.ext (fun _ => rfl))
   have he : (chart_tangent_equiv hx).choose = nativeHeldTangentChart center x hx := by
     apply ContinuousLinearEquiv.ext
-    intro v
+    funext v
     exact DFunLike.congr_fun ((chart_tangent_equiv hx).choose_spec.trans hTr.symm) v
   unfold materialChartBasis
   rw [he]
@@ -96,8 +104,8 @@ It has exactly the native measured kernel on all points of that core. -/
 theorem native_window_reference_frame_for_registered_core
     (sf : OldLine n → M → ℝ) (metric : ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
     (lo hi : ℝ) (hraw : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i)) (hd : ∀ t, ContMDiff I 𝓘(ℝ,ℝ) ∞ (d t))
-    (win : NativeExactHeldWindow D raw z m ρ sf θ d ds b metric lo hi δ C code) :
-    ∃ η>0, ∀ ε∈Ioc 0 η, ∀ (center : D.atlas.centers) (x : M) (hx : x∈(extChartAt I (center : M)).source)
+    (win : NativeExactHeldWindow «D» raw z m ρ sf θ d ds b metric lo hi δ C code) :
+    ∃ η > (0 : ℝ), ∀ ε∈Ioc 0 η, ∀ (center : «D».atlas.centers) (x : M) (hx : x∈(extChartAt I (center : M)).source)
       (v : Fin (n/20) → ℝ) (s : Icc lo hi),
       let y : Marks := (extChartAt I (center : M) x,v,s.val)
       ∃ U : Set Marks, IsOpen U ∧ y∈U ∧ ∃ frame : Marks → Slots →L[ℝ] RawStress, ContDiffOn ℝ ∞ frame U ∧
@@ -106,10 +114,10 @@ theorem native_window_reference_frame_for_registered_core
           (∀ a∈K, a.1=extChartAt I (center : M) (mark a).1 ∧
             (fun i => (a.2.1 i : Real.Angle))=(mark a).2.1 ∧ a.2.2=(mark a).2.2.val) →
           ∀ a (ha : a∈K),
-            let B := nativeMeasuredTable D raw z m ρ θ d ds δ C code ε (mark a)
-              (materialChartBasis b (valid a ha)) (nativeMeasuredSlotOrder D)
+            let B := nativeMeasuredTable «D» raw z m ρ θ d ds δ C code ε (mark a)
+              (materialChartBasis b (valid a ha)) (nativeMeasuredSlotOrder «D»)
             (frame a).range=B.ker ∧ Function.Injective (frame a) ∧ Function.Surjective B := by
-  obtain ⟨η,hη,ht⟩ := native_window_same_measured_held_frame D raw z b m ρ θ d ds δ C code
+  obtain ⟨η,hη,ht⟩ := native_window_same_measured_held_frame «D» raw z b m ρ θ d ds δ C code
     sf metric lo hi hraw hd win
   refine ⟨η,hη,?_⟩
   intro ε hε center x hx v s y
