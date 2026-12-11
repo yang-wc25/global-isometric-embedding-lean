@@ -13,6 +13,7 @@ the boundary produced in the original rectangular refinement.
 
 noncomputable section
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 namespace CriticalEmbedding.Coefficients.NestedCarrierResolution.Augmented
 
@@ -60,12 +61,13 @@ theorem source_closed_iff (n : ℕ) (q : diagonal τ nodes n) :
 theorem differential_tail (x : Grid τ nodes) (s k : ℕ) :
     differential τ nodes x (s+1) k=
       -(horizontalD τ nodes s k (x (s+2) k)+((-1:ℤ)^s) • verticalD τ nodes s k (x (s+1) (k+1))) := by
-  change -_+((-1:ℤ)^(s+1)) • _= -(_+_)
+  change -(horizontalD τ nodes s k (x (s+2) k)) +
+    ((-1:ℤ)^(s+1)) • verticalD τ nodes s k (x (s+1) (k+1)) = _
   rw [pow_succ,mul_neg_one,neg_smul,neg_add_rev,add_comm]
 
 theorem differential_head (x : Grid τ nodes) (k : ℕ) :
     differential τ nodes x 0 k=forget τ nodes k (x 1 k)+SignedSingular.boundary τ k (x 0 (k+1)) := by
-  change _+((-1:ℤ)^0) • _=_
+  change forget τ nodes k (x 1 k) + ((-1:ℤ)^0) • SignedSingular.boundary τ k (x 0 (k+1)) = _
   rw [pow_zero,one_smul]
 
 theorem source_tail_zero {n : ℕ} {q : diagonal τ nodes n} (closed : SourceClosed τ nodes q) (s k : ℕ) :
@@ -76,7 +78,7 @@ theorem source_tail_zero {n : ℕ} {q : diagonal τ nodes n} (closed : SourceClo
 theorem source_head {n : ℕ} (q : diagonal τ nodes n) (k : ℕ) :
     differential τ nodes (sourceGrid τ nodes q) 0 k=forget τ nodes k (q.val 0 k) := by
   rw [differential_head]
-  change _+SignedSingular.boundary τ k 0=_
+  change forget τ nodes k (q.val 0 k) + SignedSingular.boundary τ k 0 = _
   rw [map_zero,add_zero]
 
 theorem base_tail_zero {n : ℕ} (b : ChainGroup τ n) (s k : ℕ) :
@@ -112,7 +114,7 @@ theorem representative_of_acyclic (n : ℕ) (b : ChainGroup τ n)
     ∃ q : diagonal τ nodes n,(total τ nodes).d n (n-1) q=0 ∧ ∃ y : ChainGroup τ (n+1),
       SignedSingular.boundary τ n y=b-augmentAt τ nodes n q := by
   let z := single τ nodes 0 n b
-  have dz : degree τ nodes n z := single_degree τ nodes b (Nat.zero_add n)
+  have dz : degree τ nodes n z := single_degree τ nodes (a := 0) (b := n) b (Nat.zero_add n)
   obtain ⟨w,dw,eq⟩ := acyclic n z dz (base_closed τ nodes n b closed)
   let q := readFlags τ nodes w dw
   have cl : SourceClosed τ nodes q := by
@@ -134,7 +136,7 @@ theorem filling_of_acyclic (n : ℕ) (q : diagonal τ nodes n) (closed : (total 
     (b : ChainGroup τ (n+1)) (fills : SignedSingular.boundary τ n b=augmentAt τ nodes n q) :
     ∃ t : diagonal τ nodes (n+1),totalD τ nodes n t=q := by
   let z := single τ nodes 0 (n+1) b-sourceGrid τ nodes q
-  have dz : degree τ nodes (n+1) z := degree_sub τ nodes (single_degree τ nodes b (Nat.zero_add _)) (source_degree τ nodes q)
+  have dz : degree τ nodes (n+1) z := degree_sub τ nodes (single_degree τ nodes (a := 0) (b := n+1) b (Nat.zero_add (n+1))) (source_degree τ nodes q)
   have cz : differential τ nodes z=0 := by
     funext s k
     cases s with
@@ -156,7 +158,8 @@ theorem filling_of_acyclic (n : ℕ) (q : diagonal τ nodes n) (closed : (total 
   apply Subtype.ext
   funext s k
   have e := congrFun (congrFun eq (s+1)) k
-  change differential τ nodes w (s+1) k=single τ nodes 0 (n+1) b (s+1) k-q.val s k at e
+  change differential τ nodes w (s+1) k=
+    (show Signed τ nodes s k from single τ nodes 0 (n+1) b (s+1) k) - q.val s k at e
   rw [differential_tail,single_off _ _ _ (Or.inl (by omega)),zero_sub,neg_inj] at e
   exact e
 
@@ -168,7 +171,7 @@ theorem augmentation_isIso_of_acyclic (n : ℕ) :
   · intro b
     obtain ⟨q,closed,y,hy⟩ := representative_of_acyclic τ nodes acyclic n b.val b.property
     refine ⟨⟨q,closed⟩,y,?_⟩
-    change (SignedChainComplex.complex τ).d (n+1) n y=b.val-augmentAt τ nodes n q
+    change (SignedChainComplex.complex τ).d (n+1) n y=(show ChainGroup τ n from b.val)-augmentAt τ nodes n q
     rw [SignedChainComplex.complex_d]
     exact hy
   · intro q hq
@@ -186,30 +189,47 @@ section Original
 
 variable {E Z : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
-  (π : X ⟶ TopCat.of E) (G : Set E) (same : ∀ x,π (τ x)=π x)
-  (bad : ∀ x,π x∉G) (charts : ∀ x,∃ R : OriginalRectangle E Z G,R.atPoint=π x)
-local notation "Γ" => actualNodes (Z := Z) τ G π same
+  («π» : X ⟶ TopCat.of E) («G» : Set E) (same : ∀ x,«π» (τ x)=«π» x)
+  (bad : ∀ x,«π» x∉«G») (charts : ∀ x,∃ R : OriginalRectangle E Z «G»,R.atPoint=«π» x)
+local notation "Γ" => actualNodes (Z := Z) τ «G» «π» same
 
 include bad charts in
 theorem augmentation_representative (n : ℕ) (b : ChainGroup τ n)
     (closed : (SignedChainComplex.complex τ).d n (n-1) b=0) :
     ∃ q : diagonal τ Γ n,(total τ Γ).d n (n-1) q=0 ∧ ∃ y : ChainGroup τ (n+1),
       SignedSingular.boundary τ n y=b-augmentAt τ Γ n q :=
-  representative_of_acyclic τ Γ (homogeneous_cycles_bound τ π G same bad charts) n b closed
+  representative_of_acyclic τ Γ (homogeneous_cycles_bound τ «π» «G» same bad charts) n b closed
 
 include bad charts in
 theorem augmentation_filling (n : ℕ) (q : diagonal τ Γ n) (closed : (total τ Γ).d n (n-1) q=0)
     (b : ChainGroup τ (n+1)) (fills : SignedSingular.boundary τ n b=augmentAt τ Γ n q) :
     ∃ t : diagonal τ Γ (n+1),totalD τ Γ n t=q :=
-  filling_of_acyclic τ Γ (homogeneous_cycles_bound τ π G same bad charts) n q closed b fills
+  filling_of_acyclic τ Γ (homogeneous_cycles_bound τ «π» «G» same bad charts) n q closed b fills
 
 include bad charts in
 /-- The homology map itself, in every degree including zero, of the
 actual signed carrier augmentation on the original loss locus. -/
 theorem original_augmentation_isIso (n : ℕ) :
     IsIso (homologyMap (augmentation τ Γ) n) :=
-  augmentation_isIso_of_acyclic τ Γ (homogeneous_cycles_bound τ π G same bad charts) n
+  augmentation_isIso_of_acyclic τ Γ (homogeneous_cycles_bound τ «π» «G» same bad charts) n
 
 
 end Original
+
+#print axioms source_degree
+#print axioms source_closed_iff
+#print axioms differential_tail
+#print axioms differential_head
+#print axioms source_tail_zero
+#print axioms source_head
+#print axioms base_tail_zero
+#print axioms base_head
+#print axioms base_closed
+#print axioms representative_of_acyclic
+#print axioms filling_of_acyclic
+#print axioms augmentation_isIso_of_acyclic
+#print axioms augmentation_representative
+#print axioms augmentation_filling
+#print axioms original_augmentation_isIso
+
 end CriticalEmbedding.Coefficients.NestedCarrierResolution.Augmented
