@@ -363,19 +363,16 @@ theorem nativeReceiver_position (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] Symm
     (nativeAmbientRows basis j μ G frame strength x a) = _ at stress
   rw [stress]
   simp_rw [pulledPrimary_scalar H hs hp ξ z d vs]
-  simp_rw [waveValue_fin,pow_add,← mul_assoc]
+  simp only [waveValue_fin,pow_add]
   have row (f : Col₀) :
       (∑ s : Fin 3,t^s.val*eval Y (nativeReceiverPolynomial basis j μ G frame strength H ξ x a f s)) =
         (∑ i,(tangentialReceiver μ G x a i:ℂ)*(t^2*eval Y (f i)))+
         observedStress 1 d (whitenedHessian H) (W z) (primaryNormalized 1 (W z) d (W x))
           (sourceCoordinates W T.carrier) (sourceCoordinates W T.connection)
           (directionCoordinates W (nativeRoot H) T.direction) f a := by
-    rw [receiverPolynomial_eval]
-    unfold observedStress
-    change _ = _+((Complex.I*(_ (primaryObserver 1 (W z) d _) *ᵥ _) a + _*∑ i,
-      (_ i (primaryObserver 1 (W z) d _) *ᵥ _) a) + _*(_ (primaryObserver 1 (W z) d _) *ᵥ _) a)
-    rw [obs]
-    simp only [sourceCoordinates,directionCoordinates,W.symm_apply_apply,T]
+    refine (receiverPolynomial_eval T H (tangentialReceiver μ G) x a f Y t).trans ?_
+    unfold primaryObserver at obs
+    simp only [observedStress,sourceCoordinates,directionCoordinates,obs,W.symm_apply_apply] <;> rfl
   have grouped (u : Fin vs.length) :
       (∑ s : Fin 3,t^(positiveGrade vs u)*t^s.val*
         eval Y (nativeReceiverPolynomial basis j μ G frame strength H ξ x a (vs.get u) s)) =
@@ -385,16 +382,18 @@ theorem nativeReceiver_position (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] Symm
           (directionCoordinates W (nativeRoot H) T.direction) (vs.get u) a) := by
     rw [← row]
     simp only [Finset.mul_sum,mul_assoc]
-  simp_rw [grouped]
+  refine Eq.trans ?_ (congrArg (fun v : ℂ => (d:ℂ)^2*primaryCarrier H ξ z d x*v)
+    (Finset.sum_congr (rfl : (Finset.univ : Finset (Fin vs.length)) = Finset.univ) (fun u _ => grouped u))).symm
   simp only [Finset.mul_sum,Finset.sum_mul,mul_add,Finset.sum_add_distrib]
-  congr 1
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro u _
-  apply Finset.sum_congr rfl
-  intro i _
-  dsimp [primaryAmplitude,Y,t,phase,W]
-  ring
+  apply congrArg₂ (· + ·)
+  · rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro u _
+    apply Finset.sum_congr rfl
+    intro i _
+    dsimp [primaryAmplitude,Y,t,phase,W]
+    ring
+  · rfl
 
 end AmbientReconstruction
 
@@ -683,7 +682,8 @@ theorem frozenMark_polynomial (q «D» : ℕ) (rows : I → A₀ → X₀ → Po
     calc
       _ = (row u:ℂ)*(((frozenCoefficient q «D» rows z u a).re:ℂ)+Complex.I*((frozenCoefficient q «D» rows z u a).im:ℂ)) := by ring
       _ = _ := congrArg (fun v => (row u:ℂ)*v) (reim _)
-  simp_rw [combined]
+  refine Eq.trans (b := ∑ u : FrozenSlot I n q cap,(row u:ℂ)*frozenCoefficient q «D» rows z u a)
+    (Finset.sum_congr rfl (fun u _ => combined u)) ?_
   rw [Fintype.sum_prod_type,Fintype.sum_prod_type]
   apply Finset.sum_congr rfl
   intro i _
@@ -796,7 +796,7 @@ theorem exists_native_positive_primary_menu (basis : Basis τ ℝ S) (j : S ≃�
     ⟨raw,sr,χ,compactχ,smoothχ,frozenCoordinate,frozenGrade (ambientTermGrade vs),frozenPower,
       K₀,isCompact_Icc.prod compact,lam₀,lamp,floor⟩
   have mark (z : X₀) (hz : z∈K) (d : ℝ) : T.mark (d,z)=frozenMark q «D» rows z d weight ξ Q R := by
-    simp only [T,raw,(one z hz).eq_of_nhds,one_smul]
+    simp only [T,raw,(one z hz).eq_of_nhds,one_smul] <;> rfl
   obtain ⟨F,fp,fee⟩ := exists_nativeReceiver_taylor_price basis j μ α G frame strength H ξ vs q
     O K op compact inside phys imm hf hs normal
   obtain ⟨_,_,c,hc,price⟩ := exists_primary_carrier_material_prices (Set.univ : Set Unit)
@@ -832,7 +832,8 @@ theorem exists_native_positive_primary_menu (basis : Basis τ ℝ S) (j : S ≃�
     _ ≤ (d^2*Real.exp (-c*‖Y‖^2))*(F*d^(q+1)*(1+‖Y‖)^L) :=
       mul_le_mul (mul_le_mul_of_nonneg_left expFee (sq_nonneg _)) rawFee (norm_nonneg _) (by positivity)
     _ = (F*d^(q+3))*((1+‖Y‖)^L*Real.exp (-c*‖Y‖^2)) := by ring
-    _ ≤ (F*d^(q+3))*(B*Real.exp (-(c/2)*‖Y‖^2)) := mul_le_mul_of_nonneg_left absorb (by positivity)
+    _ ≤ (F*d^(q+3))*(B*Real.exp (-(c/2)*‖Y‖^2)) :=
+      mul_le_mul_of_nonneg_left absorb (mul_nonneg fp (pow_nonneg hd.1.le _))
     _ = _ := by ring
 
 end PurchasedReceiver
