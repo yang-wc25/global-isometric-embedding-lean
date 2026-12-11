@@ -94,7 +94,7 @@ theorem registered_actual_fourier_modes (T : TerminalFourierData Reg Res Mode (E
       (Real.cos θ • P.transport (.inr a) x (if h=0 then g • axis a.1 x else 0) +
        Real.sin θ • P.transport (.inr a) x 0) = _
     by_cases h₀ : h=0
-    · simp only [h₀,if_pos rfl,map_smul,masterFix,map_zero,smul_zero,add_zero,smul_smul,registeredMasterFourierMode]
+    · simp only [h₀,ite_true,map_smul,masterFix,map_zero,smul_zero,add_zero,smul_smul,registeredMasterFourierMode]
       simp only [θ,h₀,hmaster,x,g]
     · simp only [if_neg h₀,map_zero,smul_zero,add_zero,registeredMasterFourierMode,zero_smul]
 
