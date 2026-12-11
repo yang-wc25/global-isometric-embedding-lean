@@ -104,7 +104,7 @@ local notation "Forms" s:arg => materialCubicHeld (P.cubicOperator b s)
 
 
 local notation "Kmark" s:arg => sprayMark ord (μ (Prod.fst s))
-local notation "C₀" q:arg s:arg hs:arg => P.cubicCompression b q s hs
+local notation "C₀" q:arg s:arg hs:arg inj:arg => P.cubicCompression b q s hs inj
 
 
 open scoped Matrix.Norms.Elementwise
