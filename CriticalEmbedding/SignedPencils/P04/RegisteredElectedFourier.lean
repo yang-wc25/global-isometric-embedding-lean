@@ -44,10 +44,10 @@ private local instance (h : ℕ) (hpos : 0<h) : Fintype (RetainedFlag (RetainedP
 
 private theorem extended_register_read {J P : Type*} [Fintype J] [Fintype P]
     (e : J ↪ P) (a : J → ℤ) (v : P → ℝ) :
-    dotProduct (fun p => (extendRegister e a p : ℝ)) v = ∑ j, (a j : ℝ) * v (e j) := by
+    dotProduct (fun p => ((extendRegister e a p : ℤ) : ℝ)) v = ∑ j, (a j : ℝ) * v (e j) := by
   classical
   let t := Finset.univ.image e
-  let f := fun p => (extendRegister e a p : ℝ) * v p
+  let f := fun p => ((extendRegister e a p : ℤ) : ℝ) * v p
   change ∑ p, f p = _
   calc
     _ = ∑ p ∈ t, f p := by
@@ -61,7 +61,7 @@ private theorem extended_register_read {J P : Type*} [Fintype J] [Fintype P]
       rw [Finset.sum_image (fun _ _ _ _ h => e.injective h)]
       simp only [f,extendRegister_apply]
 
-variable (D : NativeInventory I M n pos) (raw : D.Inputs → M → ℝ)
+variable («D» : NativeInventory I M n pos) (raw : «D».Inputs → M → ℝ)
   {Nmin : Fin 2 → ℕ} (z : NativeInteger n pos Nmin) {Fib : Eu n → Type*}
   (source : TerminalFourierData (Register n) (OldLabel n) (PublicMode n) (Eu n) Fib)
   (foot : Eu n → M)
@@ -83,21 +83,21 @@ def registeredElectedFourier :
 /-- The actual equality is an equality of functions on the whole chart.
 Only values in the appropriate master block survive its zero extension. -/
 theorem registered_elected_primary_scalar (a : Fin 2) (l : Fin (count n)) (h : Fin 2) :
-    let F := registeredElectedFourier D raw z source foot
+    let F := registeredElectedFourier «D» raw z source foot
     F.read (F.masterRow ((a,l),h.castSucc)) = publicScalar (fundedTorusAxis n) z raw a l h ∘ foot := by
   intro F
   funext x
   let v := masterSlowMap (fundedTorusAxis n) raw (foot x)
   let c := fun j : MasterRegister n => z.elementary a (.inr (l,h),j)
   have read : F.read (F.masterRow ((a,l),h.castSucc)) x =
-      dotProduct (fun i => (extendRegister (register a) c i : ℝ)) v := by
+      dotProduct (fun i => ((extendRegister (register a) c i : ℤ) : ℝ)) v := by
     fin_cases h <;> rfl
   rw [read,extended_register_read]
   change (∑ j, _ * v (register a j)) = publicScalar (fundedTorusAxis n) z raw a l h (foot x)
   rw [publicScalar_eq]
   apply Finset.sum_congr rfl
   intro j _
-  have label : v (register a j) = raw (.inl (basicInput n (Fin D.ordinaryCount) (RemainingRegister n) a j)) (foot x) := by
+  have label : v (register a j) = raw (.inl (basicInput n (Fin «D».ordinaryCount) (RemainingRegister n) a j)) (foot x) := by
     rw [← fundedTorusAxis_public n a j]
     fin_cases a <;> simp [v,masterSlowMap,basicInput]
   rw [label]
@@ -107,13 +107,13 @@ uses the tangent map of that chart into the very same material fiber. -/
 theorem registered_elected_primary_first (hr : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i))
     (a : Fin 2) (l : Fin (count n)) (h : Fin 2) (x : Eu n)
     (hx : MDifferentiableAt 𝓘(ℝ,Eu n) I foot x) :
-    let F := registeredElectedFourier D raw z source foot
+    let F := registeredElectedFourier «D» raw z source foot
     let g := F.read (F.masterRow ((a,l),h.castSucc))
     let pub := publicScalar (fundedTorusAxis n) z raw a l h
     DifferentiableAt ℝ g x ∧ ∀ U : Eu n, fderiv ℝ g x U =
       mvfderiv I pub (foot x) (mfderiv 𝓘(ℝ,Eu n) I foot x ((NormedSpace.fromTangentSpace (𝕜:=ℝ) x).symm U)) := by
   intro F g pub
-  have read : g = pub ∘ foot := registered_elected_primary_scalar D raw z source foot a l h
+  have read : g = pub ∘ foot := registered_elected_primary_scalar «D» raw z source foot a l h
   have hs : MDifferentiableAt I 𝓘(ℝ,ℝ) pub (foot x) :=
     (linearMaterialPotential_smooth _ _ (fun _ => hr _) : ContMDiff I 𝓘(ℝ,ℝ) ∞ pub).mdifferentiableAt (by simp)
   rw [read]
@@ -133,12 +133,12 @@ theorem registered_elected_primary_first (hr : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) 
 terminal radius and at the marked amplitude of the carried pulse. -/
 theorem registered_elected_primary_angle (a : Fin 2) (l : Fin (count n)) (h : Fin 2)
     (x : Eu n) (s : ℝ) {lo hi : ℝ} (pulse : Icc lo hi) :
-    let F := registeredElectedFourier D raw z source foot
+    let F := registeredElectedFourier «D» raw z source foot
     ((F.read (F.masterRow ((a,l),h.castSucc)) x/s : ℝ) : Real.Angle) =
-      publicAngle (fundedTorusAxis n) z.elementary a l h (registeredPhysicalPaidMark D raw (foot x) s pulse).2.1 := by
+      publicAngle (fundedTorusAxis n) z.elementary a l h (registeredPhysicalPaidMark «D» raw (foot x) s pulse).2.1 := by
   intro F
-  rw [registered_elected_primary_scalar D raw z source foot a l h]
-  exact registered_physical_mark_angle D raw z (foot x) s pulse a l h
+  rw [registered_elected_primary_scalar «D» raw z source foot a l h]
+  exact registered_physical_mark_angle «D» raw z (foot x) s pulse a l h
 
 end CriticalEmbedding.SignedPencils.P04
 

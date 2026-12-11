@@ -30,22 +30,43 @@ theorem registered_masked_square_material_jet (b : Basis (Fin n) ℝ (Eu n)) (φ
       m x * (Q (fderiv ℝ β x v) (β x) + Q (β x) (fderiv ℝ β x v)) := by
   intro Q β wt
   let X := StrongDual ℝ (Eu n)
-  let B : X →L[ℝ] X →L[ℝ] ℝ :=
-    ((LinearMap.toContinuousLinearMap : Module.Dual ℝ X ≃ₗ[ℝ] (X →L[ℝ] ℝ)).toLinearMap.comp Q).toContinuousLinearMap
-  let form := fun z => B (β z) (β z)
-  have hd := (B.hasFDerivAt.comp x dβ.hasFDerivAt).clm_apply dβ.hasFDerivAt
+  let d := terminalCovectorBasis b
+  let e : X ≃L[ℝ] (Fin n → ℝ) := d.equivFun.toContinuousLinearEquiv
+  let c (i : Fin n) : X →L[ℝ] ℝ := (ContinuousLinearMap.proj i).comp e.toContinuousLinearMap
+  have hQ (u w : X) : Q u w = ∑ i, ∑ j, Q (d i) (d j) * (c i u * c j w) := by
+    have hu : ∑ i, c i u • d i = u := d.sum_equivFun u
+    have hw : ∑ j, c j w • d j = w := d.sum_equivFun w
+    conv_lhs => rw [← hu, ← hw]
+    simp only [map_sum, LinearMap.sum_apply, map_smul, LinearMap.smul_apply, smul_eq_mul]
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl; intro i _
+    rw [Finset.mul_sum]; apply Finset.sum_congr rfl; intro j _; ring
+  let form := fun z => ∑ i, ∑ j, Q (d i) (d j) * (c i (β z) * c j (β z))
+  have hc (i : Fin n) : HasFDerivAt (fun z => c i (β z)) ((c i).comp (fderiv ℝ β x)) x :=
+    (c i).hasFDerivAt.comp x dβ.hasFDerivAt
+  have hterm (i j : Fin n) : HasFDerivAt (fun z => Q (d i) (d j) * (c i (β z) * c j (β z)))
+      (Q (d i) (d j) • (c i (β x) • ((c j).comp (fderiv ℝ β x)) + c j (β x) • ((c i).comp (fderiv ℝ β x)))) x :=
+    ((hc i).mul (hc j)).const_mul (Q (d i) (d j))
+  have hd : HasFDerivAt form
+      (∑ i, ∑ j, Q (d i) (d j) • (c i (β x) • ((c j).comp (fderiv ℝ β x)) + c j (β x) • ((c i).comp (fderiv ℝ β x)))) x := by
+    simpa only [form] using HasFDerivAt.fun_sum fun i _ => HasFDerivAt.fun_sum fun j _ => hterm i j
   have hform : DifferentiableAt ℝ form x := hd.differentiableAt
-  have hwt : wt = fun z => m z * form z := rfl
+  have hwt : wt = fun z => m z * form z := by
+    funext z; exact congrArg (m z * ·) (hQ (β z) (β z))
   rw [hwt]
-  refine ⟨dm.mul hform,?_⟩
+  refine ⟨dm.mul hform, ?_⟩
   intro v
   have prod := DFunLike.congr_fun (dm.hasFDerivAt.mul hd).fderiv v
-  change fderiv ℝ (fun z => m z * form z) x v =
-    m x * (B (β x) (fderiv ℝ β x v) + B (fderiv ℝ β x v) (β x)) +
-    form x * fderiv ℝ m x v at prod
+  have hderiv : (∑ i, ∑ j, Q (d i) (d j) • (c i (β x) • ((c j).comp (fderiv ℝ β x)) +
+      c j (β x) • ((c i).comp (fderiv ℝ β x)))) v = Q (β x) (fderiv ℝ β x v) + Q (fderiv ℝ β x v) (β x) := by
+    rw [hQ (β x) (fderiv ℝ β x v), hQ (fderiv ℝ β x v) (β x)]
+    simp only [_root_.sum_apply, _root_.smul_apply, _root_.add_apply, ContinuousLinearMap.comp_apply,
+      smul_eq_mul, ← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl; intro i _
+    apply Finset.sum_congr rfl; intro j _; ring
+  change fderiv ℝ (fun z => m z * form z) x v = _ at prod
   rw [prod]
-  change m x * (Q (β x) (fderiv ℝ β x v) + Q (fderiv ℝ β x v) (β x)) +
-    Q (β x) (β x) * fderiv ℝ m x v = _
+  simp only [_root_.add_apply, _root_.smul_apply, smul_eq_mul, hderiv, form, ← hQ]
   ring
 
 /-- A native material chart observer for the entire primitive residual
@@ -82,13 +103,15 @@ theorem registered_four_slot_material_jet (b : Basis (Fin n) ℝ (Eu n)) (φ mas
     funext z
     apply Finset.sum_congr rfl
     intro l _
-    rw [(trigWave_decoded_fourHarmonicAcceleration (B l (point z))).1]
+    have hdec := (trigWave_decoded_fourHarmonicAcceleration.{_, 0} (B l (point z))).1 (φ l (point z)/s)
+    exact congrArg (fun v => wt l (point z) • L z v) hdec.symm
   obtain ⟨hd,jet⟩ := decodedFourHarmonicAcceleration_weighted_reader_sum_native_fderiv
     B φ wt L c s hs y hB hφ (fun l => (weight l).1) hL
   rw [same]
   refine ⟨hd,?_⟩
   intro v
-  simpa only [(fun l => (weight l).2 v)] using jet v
+  have hw : ∀ l, fderiv ℝ (wt l) (c + s • y) v = dw l v := fun l => (weight l).2 v
+  simpa only [hw] using jet v
 
 end CriticalEmbedding.SignedPencils.P04
 

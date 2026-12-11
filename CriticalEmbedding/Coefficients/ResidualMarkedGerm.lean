@@ -39,7 +39,11 @@ theorem markD_continuous : ContinuousAt (markD G) a := by
     dcont.clm_comp continuousAt_const
   apply main.congr_of_eventuallyEq
   filter_upwards [regular] with p hp
-  exact (hp.hasFDerivAt.comp (G.mark p) (hasFDerivAt_prodMk_right (𝕜 := ℝ) p (G.mark p))).fderiv
+  let insert : Z → P×Z := fun z => (p,z)
+  have di : HasFDerivAt insert (ContinuousLinearMap.inr ℝ P Z) (G.mark p) :=
+    hasFDerivAt_prodMk_right (𝕜 := ℝ) p (G.mark p)
+  have ds : HasFDerivAt S (fderiv ℝ S (graph p)) (insert (G.mark p)) := hp.hasFDerivAt
+  exact (ds.comp (G.mark p) di).fderiv
 
 theorem invertible_read_near :
     ∀ᶠ p in 𝓝 a,Bijective (G.read.comp (markD G p)) := by
@@ -52,8 +56,11 @@ theorem invertible_read_near :
     change G.read (fderiv ℝ (fun t => S (a,t)) (G.mark a) v)=v
     rw [G.mark_at]
     exact G.read_mark_derivative v
+  have invertible : range ((↑) : (Z ≃L[ℝ] Z) → (Z →L[ℝ] Z)) ∈ 𝓝 (G.read.comp (markD G a)) := by
+    rw [center]
+    exact e.nhds
   have near : ∀ᶠ p in 𝓝 a,G.read.comp (markD G p)∈range ((↑) : (Z ≃L[ℝ] Z) → (Z →L[ℝ] Z)) :=
-    co (center.symm ▸ e.nhds)
+    co invertible
   filter_upwards [near] with p hp
   obtain ⟨d,h⟩ := hp
   rw [← h]
@@ -66,7 +73,8 @@ theorem derivatives_near :
   let graph := fun p : P => (p,G.mark p)
   have cont : ContinuousAt graph a := continuousAt_id.prodMk G.mark_smooth.continuousAt
   have atG : ContDiffAt ℝ ∞ S (graph a) := by change ContDiffAt ℝ ∞ S (a,G.mark a); rw [G.mark_at]; exact G.section_smooth
-  have sNear := cont ((atG.of_le (m := 1) (by simp)).eventually (by simp))
+  have sNear : ∀ᶠ p in 𝓝 a, ContDiffAt ℝ 1 S (graph p) :=
+    cont ((atG.of_le (m := 1) (by simp)).eventually (by simp))
   have mNear := (G.mark_smooth.of_le (m := 1) (by simp)).eventually (by simp)
   have fNear := (G.residual_smooth.of_le (m := 1) (by simp)).eventually (by simp)
   filter_upwards [invertible_read_near G,sNear,mNear,fNear,G.equation_on_graph.eventually_nhds] with p inv sm dm df law
