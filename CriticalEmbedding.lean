@@ -341,6 +341,50 @@ attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 set_option maxHeartbeats 1800000
 set_option synthInstance.maxHeartbeats 150000
 
+/-- Carry an attained spatial primary to the enumeration used by its charged
+site cover. The equalities compare positions after applying the cell masses.
+Both sums are transported by the same bijection. Changing the phase register
+leaves the observation charts and the reference strain unchanged. -/
+def _root_.CriticalEmbedding.Endpoint.SampledPrimaryCosts.charged_reindex
+    {ι : Type*} [Fintype ι] {site : MixedPhysicalSite Key ι n M} {m d N N' : ℕ} {K fee : ℝ}
+    (law : Measure (Fin N)) [IsFiniteMeasure law] (G : GlobalSamplingPrimary (Fin N) n M)
+    (wave : Fin N → ℝ)
+    (cost : SampledPrimaryCosts (fixedLabelCells N) law id G wave site m d K fee)
+    (flat : GlobalSamplingPrimary (Fin N') n M) (wave' : Fin N' → ℝ)
+    (e : Fin N' ≃ Fin N) (hw : ∀ a, wave' a = wave (e a))
+    (hrs : ∀ a, flat.realPosition a = ((fixedLabelCells N).positions law id G).realPosition (e a))
+    (his : ∀ a, flat.imagPosition a = ((fixedLabelCells N).positions law id G).imagPosition (e a))
+    (letters : Key → M → ℝ) (freq : Key → ℝ) :
+    SampledPrimaryCosts (fixedLabelCells N') (primaryAtomicLaw (fun _ : Fin N' ↦ (1:ℝ))) id
+      flat wave' (site.withMaterialPhases letters freq) m d K fee := by
+  let cells := fixedLabelCells N'
+  let μ := primaryAtomicLaw (fun _ : Fin N' ↦ (1:ℝ))
+  have unitMass : cells.weight μ = (fun _ ↦ 1) :=
+    funext fun j ↦ primaryAtomicLaw_cell_weight (fun _ : Fin N' ↦ (1:ℝ)) (fun _ ↦ zero_le_one) j
+  have same : cells.positions μ id flat = flat := by
+    cases flat with
+    | mk re im sre sim =>
+      simp only [MeanSamplingCells.positions,GlobalSamplingPrimary.select,
+        GlobalSamplingPrimary.reweight,unitMass,id_eq,Real.sqrt_one,one_smul]
+  refine ⟨fun b z a ↦ cost.value b z (e a),fun b z k a ↦ cost.error b z k (e a),?_,?_,?_,?_,?_⟩
+  · intro a
+    rw [hw]
+    exact cost.wave_ne (e a)
+  · intro b z hz a
+    rw [same,hrs a,his a]
+    exact cost.native b z hz (e a)
+  · intro b z hz a k hk u v
+    rw [same,hrs a]
+    exact cost.homogeneous b z hz (e a) k hk u v
+  · intro b z hz
+    rw [e.sum_comp (cost.value b z)]
+    exact cost.movement b z hz
+  · intro b z hz k hk
+    rw [e.sum_comp (cost.error b z k)]
+    exact cost.comparison b z hz k hk
+
+#print axioms CriticalEmbedding.Endpoint.SampledPrimaryCosts.charged_reindex
+
 /-- Transport the same cover, including both charged constants, across an
 identification of full labelled weights. -/
 private theorem transport_primary_cover
