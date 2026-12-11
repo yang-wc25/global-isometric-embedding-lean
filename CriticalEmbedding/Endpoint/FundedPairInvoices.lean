@@ -92,7 +92,8 @@ theorem active_diagonal_sum (p : MainPacket Reg Lab n d N) (i j : Lab) (h k : Fi
     TerminalFourierData.harmonicOrder h • p.row i + TerminalFourierData.harmonicOrder k • p.row j] ch) t = 0
   rw [same]
   fin_cases h <;> fin_cases k <;> fin_cases ch <;>
-    norm_num [leftHarmonic,rightHarmonic,rightChannelSign,TerminalFourierData.harmonicOrder] at cancel ⊢
+    norm_num [leftHarmonic,rightHarmonic,rightChannelSign,TerminalFourierData.harmonicOrder] at cancel <;>
+    norm_num [TerminalFourierData.harmonicOrder]
 
 end Events
 
@@ -114,7 +115,9 @@ private theorem master_columns
   have cols := ((Stress.installedPacket_master_phase_and_columns T data (fun x => terminalWeakReader (L x))
     (fun i x => terminalNamedAxis (L x) (receive i)) a).2 x h)
   refine ⟨cols.2.2.1,?_⟩
-  simpa only [terminalNamedAxis_norm,one_pow,mul_one,smul_smul] using cols.2.2.2
+  have sine := cols.2.2.2
+  simp only [terminalNamedAxis_norm,one_pow,mul_one,smul_smul] at sine
+  exact sine
 
 /-- Crossed transported weak and master velocities have zero signed
 invoice, for both orders, at every point and for arbitrary weak
@@ -173,7 +176,11 @@ theorem active_master_pair
   have ss : inner ℝ (p.atomSin (.inr a,h) x) (p.atomSin (.inr b,k) x) ≠ 0 := by
     intro hz
     apply nz
-    apply weight_zero <;> simp [ca.1,cb.1,hz]
+    apply weight_zero
+    · rw [ca.1,inner_zero_left]
+    · exact hz
+    · rw [ca.1,inner_zero_left]
+    · rw [cb.1,inner_zero_right]
   have h0 : h=0 := by
     by_contra hh
     exact ss (by rw [ca.2,if_neg hh]; simp)
@@ -272,7 +279,7 @@ theorem primaryPairFunding_firsts
     rw [primaryPairFunding,dif_pos lt,primaryPairShift,dif_pos lt,jet]
     exact mat j h k
   · simp only [primaryPairFunding,primaryPairShift,lt_irrefl,dif_neg,Funding.Firsts]
-    exact ⟨nonmean rfl,rfl,by rw [add_smul,jet]⟩
+    exact ⟨nonmean rfl,True.intro,by rw [add_smul,jet]⟩
   · let j : Triples n := (⟨(v,u),gt⟩,copy)
     have nlt := not_lt_of_ge gt.le
     rw [primaryPairFunding,dif_neg nlt,dif_pos gt,primaryPairShift,dif_neg nlt,dif_pos gt]
@@ -303,9 +310,17 @@ private theorem same_master_mode (a b : MasterEntry four)
     (bank : a.2.2.1.val.1 = b.2.2.1.val.1) (index : invoicePrimary «D» a=invoicePrimary «D» b) :
     (a.2.2.1.val,a.2.2.2)=(b.2.2.1.val,b.2.2.2) := by
   have ii : (a.2.2.1.val.2,a.2.2.2)=(b.2.2.1.val.2,b.2.2.2) := (primaryEquiv (count n)).injective index
-  apply Prod.ext _ (congrArg Prod.snd ii)
-  apply Sigma.ext bank
-  exact heq_of_eq (congrArg Prod.fst ii)
+  have mode (p q : PublicMode n) (h : p.1 = q.1) (k : p.2 = q.2) : p = q := by
+    rcases p with ⟨i,j⟩
+    rcases q with ⟨i',j'⟩
+    change i = i' at h
+    change j = j' at k
+    subst i'
+    subst j'
+    rfl
+  refine Prod.ext ?_ ?_
+  · exact mode _ _ bank (congrArg Prod.fst ii)
+  · exact congrArg Prod.snd ii
 
 def registeredPrivate (G : PhysicalVertices n (Fin «D».ordinaryCount) → M → ℝ) (inv : Src → M)
     (a : Fin 2) (j : Triples n) (x : Src) : StrongDual ℝ Src :=
@@ -394,10 +409,10 @@ theorem registeredMasterPair_firsts {Nmin : Fin 2 → ℕ}
   let v := invoicePrimary «D» b
   have phaseA : p.phase (.inr a)=field u ∘ inv := by
     rw [invoice_public_phase «D» T z raw inv L a]
-    simp only [field,public_equation]
+    simp only [field,public_equation] <;> rfl
   have phaseB : p.phase (.inr b)=field v ∘ inv := by
     rw [invoice_public_phase «D» T z raw inv L b]
-    simp only [field,public_equation,common]
+    simp only [field,public_equation,common] <;> rfl
   have leftDeriv : p.firstLeft first (.inl o) x = read (field u) := congrArg (fun f => fderiv ℝ f x) phaseA
   have rightDeriv : p.firstRight first (.inl o) x = read (field v) := congrArg (fun f => fderiv ℝ f x) phaseB
   have ang := fundedPair_angularFirst p (.inr a) (.inr b) h k ch x
@@ -435,7 +450,7 @@ def withNativeResidualMasks {O : Type*}
     (sf : OldLine n → M → ℝ) (η : Site → M → ℝ) (inv : Eu n → M) :=
   {base with residualMask := fun i => nativeOptionalMask «D» sf η i ∘ inv}
 
-theorem nativeOptionalMask_enabled [T2Space M] [IsManifold IM ∞ M]
+theorem nativeOptionalMask_enabled [T2Space M] [CompactSpace M] [IsManifold IM ∞ M]
     (raw : «D».Inputs → M → ℝ) (w : AllCoordinates n pos (RemainingRegister n) (MasterRegister n))
     (ρ sf : OldLine n → M → ℝ) (θ sw : Fin 2 → M → ℝ) (K O : Site → Set M)
     (cut η : Site → M → ℝ) (floor : ℝ)
@@ -676,7 +691,8 @@ theorem registeredResidualPair_firsts
     rw [residualScheme,dif_pos eqn]
     refine ⟨nonzero,by rw [eqn],?_⟩
     rw [eqn] at ang ⊢
-    simpa only [add_smul] using ang
+    rw [add_smul]
+    exact ang
   · let e : DistinctOldPair (OldLine n) := ⟨(i.val,j.val),eqn⟩
     have mask := nontrivial_mask_pair p (.inl i,h) (.inl j,k) ch x qnz
     have rows := paid e (leftHarmonic h) (rightHarmonic k ch) (eligible i.val _ mask.1) (eligible j.val _ mask.2)
@@ -791,9 +807,8 @@ theorem elected_all_terminal_payments {Nmin : Fin 2 → ℕ} (z : NativeInteger 
   intro evt copy
   cases evt with
   | inr o =>
-    apply receiverPlan_firsts_of_elected «D» T z choices raw base' cut C V L strength ε Φ inv _ x
-    intro s p c active
-    exact five s p c e chart x target active
+    exact receiverPlan_firsts_of_elected «D» T z choices raw base' cut C V L strength ε Φ inv
+      (fun g c u => ψ g c u) x (fun s p c active => five s p c e chart x target active) o copy
   | inl o =>
     rcases o with ⟨⟨⟨i,h⟩,⟨j,k⟩⟩,ch⟩
     cases i with
@@ -820,7 +835,8 @@ theorem elected_all_terminal_payments {Nmin : Fin 2 → ℕ} (z : NativeInteger 
           (fun hz => charged (by rw [hz,mul_zero]))).2
         exact (nz (mixed_pair_invoices_zero F data L id s r k h ch x).2).elim
       | inr s =>
-        apply registeredMasterPair_firsts «D» T z choices raw base' cut C V L strength Φ inv x θ zero paidPair
+        refine registeredMasterPair_firsts «D» T z choices raw base' cut C V L strength Φ inv x θ zero paidPair
+          ?_ ?_ old r s h k ch copy
         · intro a q
           exact smooth_chart_at e chart target _ (linearMaterialPotential_smooth _ _ (fun j => hg (.inr (a,j))))
         · intro a j l r activeAt
