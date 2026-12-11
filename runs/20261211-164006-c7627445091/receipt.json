@@ -1,0 +1,92 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-2-1797007206634",
+  "timestamp_utc": "2026-12-11T16:41:04Z",
+  "commit_sha": "d9946c91d5c79193740cb553c5fb114bcc098216",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 7,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.NativeMaterialReceiverJets"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.materialPoly_fst",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.materialEnvelope_regular",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.markedReceiverRow",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.markedReceiverRow_regular",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.markedReceiverRow_same_section",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.receiverVelocity",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.receiverCochannel",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.receiverCochannel_derivative",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.receiver_channel_product",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.receiverEnergyRows",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.receiver_hermitian",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.receiverAmplitude",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.receiverAmplitude_physical",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.mixedAmplitude",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.mixedSlowVelocity",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.mixedSlowEnergy",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.mixedSlowVelocity_read",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.receiverBoxExtension",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.receiverBoxExtension_growth",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.receiverBoxExtension_germ",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_receiver_energy_model",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_compact_receiver_energy_jets",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.compact_receiver_taylor_from_jets",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_receiver_hermitian_taylor",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.receiverLift",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.ratioReceiverEnergy",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_marked_receiver_taylor",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.receiver_hermitian_of_channels",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.ratioReceiverEnergy_fiber",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.material_column_physical_read",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.mixedAmplitude_smoothOn",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.same_material_receiver_hermitian",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.registered_receiver_hermitian_price",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.receiver_transport_cap",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.receiver_jet_original_measure"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/NativeMaterialReceiverJets.lean": {
+      "bytes": 65623,
+      "git_blob_sha": "cc21379f708c457b258daf1ff61cc4de6d793390"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.NativeMaterialReceiverJets",
+      "exit_code": 1,
+      "duration_sec": 31.43,
+      "output_bytes": 1999516
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 61.98
+}
