@@ -13,6 +13,7 @@ condition when passing to the homology of the topological pair.
 
 noncomputable section
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 namespace CriticalEmbedding.Coefficients.NormalProductHomology
 
@@ -25,10 +26,11 @@ variable {X : TopCat.{0}} {τ : X ⟶ X} {c : ℕ} {P : TopPair.{0}}
 
 abbrev SourceCut (τ : X ⟶ X) (k : ℕ) := (SignedChainComplex.complex τ).sc' (k+1) k (k-1)
 
-private def right (A : Operator τ c P) : (k : ℕ) →
-    (SignedChainComplex.complex τ).X (k-1) ⟶ (relative P).X (c+k-1)
-  | 0 => 0
-  | j+1 => ModuleCat.ofHom (A.value j)
+private def right (A : Operator τ c P) (k : ℕ) :
+    (SignedChainComplex.complex τ).X (k-1) ⟶ (relative P).X (c+k-1) := by
+  cases k with
+  | zero => exact 0
+  | succ j => exact ModuleCat.ofHom (A.value j)
 
 def arrow (A : Operator τ c P) (k : ℕ) : SourceCut τ k ⟶ Cut P (c+k) where
   τ₁ := ModuleCat.ofHom (A.value (k+1))
@@ -156,27 +158,33 @@ private theorem tubeBase_post {B D : TopCat.{0}} (f : B ⟶ D) (s : TubeSimplex 
     tubeBase (post (TopPair.Hom.fst (tubeArrow Y f)) s)=tubeBase s ≫ f := by
   apply TopCat.ext
   intro t
-  change ((TopCat.toSSetObjEquiv _ _ (post _ s)) t).1=_
+  change ((TopCat.toSSetObjEquiv (NormalTube Y D).fst _ (post (TopPair.Hom.fst (tubeArrow Y f)) s)) t).1=_
   rw [post_map] <;> rfl
 
 private theorem tubeNormal_post {B D : TopCat.{0}} (f : B ⟶ D) (s : TubeSimplex Y B n) :
     tubeNormal (post (TopPair.Hom.fst (tubeArrow Y f)) s)=tubeNormal s := by
   apply ContinuousMap.ext
   intro t
-  change ((TopCat.toSSetObjEquiv _ _ (post _ s)) t).2=_
+  change ((TopCat.toSSetObjEquiv (NormalTube Y D).fst _ (post (TopPair.Hom.fst (tubeArrow Y f)) s)) t).2=_
   rw [post_map] <;> rfl
 
 private theorem tubeBase_graph (η : C(Standard n,Y)) : tubeBase (tubeGraph η)=𝟙 (Standard n) := by
   apply TopCat.ext
   intro t
   change ((TopCat.toSSetObjEquiv _ _ (tubeGraph η)) t).1=t
-  simp [tubeGraph,native_read]
+  let g : C(Standard n,(NormalTube Y (Standard n)).fst) := ⟨fun t => (t,η t),continuous_id.prodMk η.continuous⟩
+  have hg : TopCat.toSSetObjEquiv (NormalTube Y (Standard n)).fst _ (tubeGraph η) = g :=
+    (TopCat.toSSetObjEquiv (NormalTube Y (Standard n)).fst _).apply_symm_apply g
+  rw [hg] <;> rfl
 
 private theorem tubeNormal_graph (η : C(Standard n,Y)) : tubeNormal (tubeGraph η)=η := by
   apply ContinuousMap.ext
   intro t
   change ((TopCat.toSSetObjEquiv _ _ (tubeGraph η)) t).2=η t
-  simp [tubeGraph,native_read]
+  let g : C(Standard n,(NormalTube Y (Standard n)).fst) := ⟨fun t => (t,η t),continuous_id.prodMk η.continuous⟩
+  have hg : TopCat.toSSetObjEquiv (NormalTube Y (Standard n)).fst _ (tubeGraph η) = g :=
+    (TopCat.toSSetObjEquiv (NormalTube Y (Standard n)).fst _).apply_symm_apply g
+  rw [hg] <;> rfl
 
 private theorem tubePost_graph {B : TopCat.{0}} (s : TubeSimplex Y B n) :
     post (TopPair.Hom.fst (tubeArrow Y (tubeBase s))) (tubeGraph (tubeNormal s))=s := by
@@ -196,7 +204,8 @@ private theorem tubeAtom_map {B D : TopCat.{0}} (f : B ⟶ D) (s : TubeSimplex Y
   have e := congrArg (fun L : (complex (NormalTube Y B).fst).X n ⟶ (relative (NormalTube Y D)).X n => L (atom s))
     (proj_map (tubeArrow Y f) n)
   change _=proj (NormalTube Y D) n (push (TopPair.Hom.fst (tubeArrow Y f)) n (atom s)) at e
-  simpa only [tubeAtom,push_atom] using e
+  rw [push_atom] at e
+  exact e
 
 private theorem tubeHom_ext {B : TopCat.{0}} {M : IntMod} (u v : (tubeDegree Y n).obj B ⟶ M)
     (h : ∀ s : TubeSimplex Y B n, u (tubeAtom s)=v (tubeAtom s)) : u=v := by
@@ -238,7 +247,9 @@ private def tubeExtendAt (G : TopCat.{0} ⥤ IntMod) (v : TubeLabel Y n → G.ob
   intro s
   have eq := congrArg (fun l : (complex P.fst).X n ⟶ G.obj B => l (atom s)) hu
   change u (tubeAtom s)=L (atom s) at eq
-  simpa [L,atom] using eq
+  refine eq.trans ?_
+  simp [L,atom]
+  exact (G.obj B).isModule.toMulAction.one_smul _
 
 private theorem tubeAtom_dead {B : TopCat.{0}} (s : TubeSimplex Y B n)
     (dead : ∀ t, tubeNormal s t ≠ 0) : tubeAtom s=0 := by
@@ -251,7 +262,8 @@ private theorem tubeAtom_dead {B : TopCat.{0}} (s : TubeSimplex Y B n)
     rw [post_map,show TopCat.toSSetObjEquiv P.snd _ w=wMap from native_read wMap] <;> rfl
   have e := congrArg (fun l : (complex P.snd).X n ⟶ (relative P).X n => l (atom w)) (proj_condition P n)
   change proj P n (push P.map n (atom w))=0 at e
-  simpa only [tubeAtom,push_atom,postw] using e
+  rw [push_atom,postw] at e
+  exact e
 
 private def tubePresentation (Y : Type) [NormedAddCommGroup Y] (n : ℕ) : ModelPresentation (tubeDegree Y n) where
   Label := TubeLabel Y n
@@ -270,10 +282,13 @@ private def tubePresentation (Y : Type) [NormedAddCommGroup Y] (n : ℕ) : Model
     intro i
     change (tubeExtendAt G v (Standard n)).val (tubeAtom (tubeGraph i.val))=v i
     rw [(tubeExtendAt G v (Standard n)).property,tubeBase_graph,tubeNormal_graph,G.map_id]
-    simp [modelVal,i.property]
+    change modelVal G v i.val = v i
+    unfold modelVal
+    rw [dif_pos i.property]
   detect := by
     intro G H K agreed
-    ext B : 1
+    apply NatTrans.ext
+    funext B
     apply tubeHom_ext
     intro s
     by_cases dead : ∀ t, tubeNormal s t ≠ 0
@@ -300,6 +315,7 @@ private def ordinaryPresentation (n : ℕ) : ModelPresentation (atDegree complex
       Finsupp.linearCombination ℤ (fun σ => G.map (simplexArrow σ) (v ()))
     have eval (D : TopCat.{0}) (σ : Simplex D n) : ℓ D (atom σ)=G.map (simplexArrow σ) (v ()) := by
       simp [ℓ,atom]
+      exact (G.obj D).isModule.toMulAction.one_smul _
     let H : atDegree complexes n ⟶ G := {
       app D := ModuleCat.ofHom (ℓ D)
       naturality := by
@@ -322,7 +338,8 @@ private def ordinaryPresentation (n : ℕ) : ModelPresentation (atDegree complex
     rw [eval,modelId,G.map_id] <;> rfl
   detect := by
     intro G H K h
-    ext D : 1
+    apply NatTrans.ext
+    funext D
     apply ModuleCat.hom_ext
     apply LinearMap.ext
     intro z
@@ -369,7 +386,9 @@ private theorem lift_model_step {A B C : Degree} (P : ModelPresentation B)
   simpa only [hz,map_zero,sub_zero] using h
 
 private def pairDegree (A B : Degree) : Degree where
-  obj D := ModuleCat.of ℤ (A.obj D × B.obj D)
+  obj D := by
+    letI : Module ℤ (A.obj D × B.obj D) := Prod.instModule
+    exact ModuleCat.of ℤ (A.obj D × B.obj D)
   map f := ModuleCat.ofHom ((A.map f).hom.prodMap (B.map f).hom)
   map_id D := by
     apply ModuleCat.hom_ext
@@ -385,23 +404,29 @@ private def pairDegree (A B : Degree) : Degree where
     rw [A.map_comp,B.map_comp] <;> rfl
 
 private def inLeft (A B : Degree) : A ⟶ pairDegree A B where
-  app _ := ModuleCat.ofHom (LinearMap.inl ℤ _ _)
-  naturality _ _ f := by
+  app D := ModuleCat.ofHom (LinearMap.inl ℤ (A.obj D) (B.obj D))
+  naturality D E f := by
     apply ModuleCat.hom_ext
-    exact LinearMap.ext (fun z => Prod.ext rfl (map_zero _).symm)
+    apply LinearMap.ext
+    intro z
+    change (A.map f z, (0 : B.obj E)) = (A.map f z,B.map f 0)
+    rw [map_zero]
 
 private def inRight (A B : Degree) : B ⟶ pairDegree A B where
-  app _ := ModuleCat.ofHom (LinearMap.inr ℤ _ _)
-  naturality _ _ f := by
+  app D := ModuleCat.ofHom (LinearMap.inr ℤ (A.obj D) (B.obj D))
+  naturality D E f := by
     apply ModuleCat.hom_ext
-    exact LinearMap.ext (fun z => Prod.ext (map_zero _).symm rfl)
+    apply LinearMap.ext
+    intro z
+    change ((0 : A.obj E),B.map f z) = (A.map f 0,B.map f z)
+    rw [map_zero]
 
 private def outLeft (A B : Degree) : pairDegree A B ⟶ A where
-  app _ := ModuleCat.ofHom (LinearMap.fst ℤ _ _)
+  app D := ModuleCat.ofHom (LinearMap.fst ℤ (A.obj D) (B.obj D))
   naturality _ _ _ := by apply ModuleCat.hom_ext; exact LinearMap.ext (fun _ => rfl)
 
 private def outRight (A B : Degree) : pairDegree A B ⟶ B where
-  app _ := ModuleCat.ofHom (LinearMap.snd ℤ _ _)
+  app D := ModuleCat.ofHom (LinearMap.snd ℤ (A.obj D) (B.obj D))
   naturality _ _ _ := by apply ModuleCat.hom_ext; exact LinearMap.ext (fun _ => rfl)
 
 private def pairMap {A B C : Degree} (l : C ⟶ A) (r : C ⟶ B) : C ⟶ pairDegree A B where
@@ -448,7 +473,8 @@ private def pairPresentation {A B : Degree} (P : ModelPresentation A) (Q : Model
     intro G H K h
     have left : inLeft A B ≫ H=inLeft A B ≫ K := P.detect _ _ (fun i => h (.inl i))
     have right : inRight A B ≫ H=inRight A B ≫ K := Q.detect _ _ (fun i => h (.inr i))
-    ext D : 1
+    apply NatTrans.ext
+    funext D
     apply ModuleCat.hom_ext
     apply LinearMap.ext
     intro z
@@ -481,14 +507,21 @@ private theorem projection_chains (D : TopCat.{0}) (h : Group (LocalRelativeHomo
     (q : SingularChain D 0) :
     (relativeMap (NormalProductPatches.projection D (deletedNormal Y))).f c
       (lift Y c 0 (firstCycle Y c h).val D q)=augment D q • (representative h).val := by
-  let «π» := relativeMap (NormalProductPatches.projection D (deletedNormal Y))
-  let scale := (LinearMap.id : ℤ →ₗ[ℤ] ℤ).smulRight (representative h).val
-  refine on_integral_atoms ((«π».f c).hom.comp (lift Y c 0 (firstCycle Y c h).val D))
-    (scale.comp (augment D)) ?_ q
-  intro σ
-  change («π».f c) (lift Y c 0 _ _ (atom σ))=augment D (atom σ) • (representative h).val
-  rw [augment_atom,one_smul]
-  exact project_first Y c h D σ
+  let P := LocalRelativeHomology.normalPair Y
+  let π₀ : NormalTube Y D ⟶ P := NormalProductPatches.projection D (deletedNormal Y)
+  let A := (relative P).X c
+  let x : A := (representative h).val
+  let S : ℤ →ₗ[ℤ] A := LinearMap.toSpanSingleton ℤ A x
+  calc
+    _ = S (augment D q) := by
+      refine on_integral_atoms (((relativeMap π₀).f c).hom.comp (lift Y c 0 (firstCycle Y c h).val D))
+        (S.comp (augment D)) ?_ q
+      intro σ
+      change (relativeMap π₀).f c (lift Y c 0 (firstCycle Y c h).val D (atom σ))=S (augment D (atom σ))
+      rw [augment_atom]
+      refine (project_first Y c h D σ).trans ?_
+      exact (A.isModule.toMulAction.one_smul x).symm
+    _ = _ := by first | rfl | exact int_smul_eq_zsmul A.isModule (augment D q) x
 
 private abbrev ordinaryProduct (D : TopCat.{0}) (k : ℕ) :=
   lift Y c k (fundamental Y c pos (by simpa using Module.finrank_eq_card_basis a)
@@ -502,18 +535,23 @@ private theorem ordinary_zero_read (D : TopCat.{0}) (q : SingularChain D 0) :
     normalRead Y pos a ((LocalRelativeHomology.integral c).map
       (NormalProductPatches.projection D (deletedNormal Y))
       (classOf _ c (ordinaryZeroCycle Y c pos a D q)))=augment D q := by
-  let «π» := NormalProductPatches.projection D (deletedNormal Y)
+  let «π» : NormalTube Y D ⟶ LocalRelativeHomology.normalPair Y :=
+    NormalProductPatches.projection D (deletedNormal Y)
   let h := (normalRead Y pos a).symm 1
   have eq : send «π» c (ordinaryZeroCycle Y c pos a D q)=augment D q • representative h := by
     apply Subtype.ext
     exact projection_chains Y c D h q
   change normalRead Y pos a ((LocalRelativeHomology.integral c).map «π» (classOf _ c _))=_
-  rw [← classOf_send,eq,signed_read,map_zsmul]
+  rw [← classOf_send]
+  change normalRead Y pos a (classOf (LocalRelativeHomology.normalPair Y) c
+    (send «π» c (ordinaryZeroCycle Y c pos a D q)))=_
+  rw [eq,signed_read,map_zsmul]
   simp only [h,AddEquiv.apply_symm_apply,zsmul_eq_mul,mul_one]
 
 private theorem model_zero_representative (m : ℕ) (y : Cycle (NormalTube Y (Standard m)) c) :
     ∃ q : SingularChain (Standard m) 0, ∃ w : (relative (NormalTube Y (Standard m))).X (c+1),
-      (relative (NormalTube Y (Standard m))).d (c+1) c w=y.val-ordinaryProduct Y c pos a (Standard m) 0 q := by
+      (relative (NormalTube Y (Standard m))).d (c+1) c w=
+        (y.val : (relative (NormalTube Y (Standard m))).X c)-ordinaryProduct Y c pos a (Standard m) 0 q := by
   let D := Standard m
   let e := standardProjectionIso Y m c
   let z := normalRead Y pos a (e.hom (classOf _ c y))
@@ -533,7 +571,8 @@ private theorem model_zero_filling (m : ℕ) (q : SingularChain (Standard m) 0)
     ∃ v, differential (Standard m) 0 v=q := by
   apply reduced_fill (Convexity.StdSimplex.single 0) (standardContraction m) q
   have hz := (classOf_eq_zero _ c (ordinaryZeroCycle Y c pos a (Standard m) q)).mpr bound
-  rw [← ordinary_zero_read Y c pos a (Standard m) q,hz,map_zero,map_zero]
+  rw [← ordinary_zero_read Y c pos a (Standard m) q,hz,map_zero]
+  exact (normalRead Y pos a).map_zero
 
 include pos a in
 private theorem model_off_filling (m j : ℕ) (hj : j ≠ c) (y : Cycle (NormalTube Y (Standard m)) j) :
@@ -554,11 +593,13 @@ private theorem model_positive_filling (m k : ℕ) (q : SingularChain (Standard 
   have exactCut := (K.exactAt_iff' (k+2) (k+1) k (ChainComplex.prev ℕ (k+1)) (ChainComplex.next_nat_succ k)).mp exactAt
   have hq : (K.sc' (k+2) (k+1) k).g q=0 := by
     change (complex D).d (k+1) k q=0
-    simpa only [complex_d] using closed
+    rw [complex_d]
+    exact closed
   obtain ⟨v,hv⟩ := (K.sc' (k+2) (k+1) k).moduleCat_exact_iff.mp exactCut q hq
   refine ⟨v,?_⟩
   change (complex D).d (k+2) (k+1) v=q at hv
-  simpa only [complex_d] using hv
+  rw [complex_d] at hv
+  exact hv
 
 private theorem model_cone_filling (m k : ℕ) (q : SingularChain (Standard m) k)
     (closed : (complex (Standard m)).d k (k-1) q=0)
@@ -574,7 +615,9 @@ private theorem model_cone_filling (m k : ℕ) (q : SingularChain (Standard m) k
     | zero => exact model_zero_filling Y c pos a m q ⟨y,boundary⟩
     | succ j =>
       apply model_positive_filling m j q
-      simpa only [Nat.add_sub_cancel,complex_d] using closed
+      change (complex (Standard m)).d (j+1) j q=0 at closed
+      rw [complex_d] at closed
+      exact closed
   obtain ⟨v,hv⟩ := source
   refine ⟨v,hv,?_⟩
   let z := y-ordinaryProduct Y c pos a (Standard m) (k+1) v
@@ -584,7 +627,7 @@ private theorem model_cone_filling (m k : ℕ) (q : SingularChain (Standard m) k
     rw [map_sub,boundary,product_chain_boundary,hv,sub_self]
   let cycle : Cycle (NormalTube Y (Standard m)) (c+k+1) := ⟨z,by
     change (relative (NormalTube Y (Standard m))).d (c+k+1) (c+k+1-1) z=0
-    simpa only [Nat.add_sub_cancel] using hz⟩
+    exact hz⟩
   exact model_off_filling Y c pos a m (c+k+1) (by omega) cycle
 
 private def ordinaryNat (k : ℕ) : atDegree complexes k ⟶ tubeDegree Y (c+k) where
@@ -603,13 +646,15 @@ private def upperBoundary (k : ℕ) : positiveDegree Y c (k+1) ⟶ positiveDegre
   pairMap ((outLeft _ _ ≫ dNat (tubeComplexes Y) (c+k+2) (c+k+1)) + (outRight _ _ ≫ ordinaryNat Y c pos a (k+1)))
     (-(outRight _ _ ≫ dNat complexes (k+1) k))
 
-private abbrev beforePositive : ℕ → Degree
+private abbrev beforePositive (k : ℕ) : Degree :=
+  match k with
   | 0 => tubeDegree Y c
-  | k+1 => positiveDegree Y c k
+  | j+1 => positiveDegree Y c j
 
-private def positiveBoundary : (k : ℕ) → positiveDegree Y c k ⟶ beforePositive Y c k
-  | 0 => middleBoundary Y c pos a
-  | k+1 => upperBoundary Y c pos a k
+private def positiveBoundary (k : ℕ) : positiveDegree Y c k ⟶ beforePositive Y c k := by
+  cases k with
+  | zero => exact middleBoundary Y c pos a
+  | succ j => exact upperBoundary Y c pos a j
 
 private theorem middle_closed (D : TopCat.{0}) (z : (positiveDegree Y c 0).obj D) :
     (relative (NormalTube Y D)).d c (c-1) ((middleBoundary Y c pos a).app D z)=0 := by
@@ -710,7 +755,8 @@ private theorem upper_lifts (k : ℕ) :
 
 private theorem ordinary_global_representative (D : TopCat.{0}) (k : ℕ) (y : Cycle (NormalTube Y D) (c+k)) :
     ∃ q : SingularChain D k, (complex D).d k (k-1) q=0 ∧ ∃ w : (relative (NormalTube Y D)).X (c+k+1),
-      (relative (NormalTube Y D)).d (c+k+1) (c+k) w=y.val-ordinaryProduct Y c pos a D k q := by
+      (relative (NormalTube Y D)).d (c+k+1) (c+k) w=
+        (y.val : (relative (NormalTube Y D)).X (c+k))-ordinaryProduct Y c pos a D k q := by
   cases k with
   | zero =>
     obtain ⟨H,hH⟩ := middle_lifts Y c pos a
@@ -722,7 +768,8 @@ private theorem ordinary_global_representative (D : TopCat.{0}) (k : ℕ) (y : C
   | succ j =>
     obtain ⟨H,hH⟩ := upper_lifts Y c pos a j
     let z : (positiveDegree Y c j).obj D := (y.val,0)
-    have hy : (relative (NormalTube Y D)).d (c+j+1) (c+j) y.val=0 := y.property
+    have hy : (relative (NormalTube Y D)).d (c+j+1) (c+j) y.val=0 := by
+      exact y.property
     have hz : (positiveBoundary Y c pos a j).app D z=0 := by
       cases j with
       | zero =>
@@ -763,7 +810,9 @@ private theorem ordinary_global_filling (D : TopCat.{0}) (k : ℕ) (q : Singular
   let x := H.app D z
   have h : -((complex D).d (k+1) k x.2)= -q := congrArg Prod.snd (hH D z hz)
   refine ⟨x.2,?_⟩
-  simpa only [complex_d] using neg_inj.mp h
+  have hx := neg_inj.mp h
+  rw [complex_d] at hx
+  exact hx
 
 def zeroOutput (q : ChainGroup (deck T i) 0) : Cycle (NormalTube Y (Patch T i)) c :=
   ⟨(product T Y i c pos a).value 0 q,(product T Y i c pos a).zero_cycle q⟩
@@ -793,13 +842,14 @@ private theorem chart_product_isIso (k : ℕ) : IsIso (induced (product T Y i c 
         change read T i (k-1) ((SignedChainComplex.complex τ).d k (k-1) (put T i k u))=read T i (k-1) 0
         rw [← chart_read_d,read_put,hu,map_zero]
       refine ⟨⟨put T i k u,closed⟩,w,?_⟩
-      change _=y.val-ordinaryProduct Y c pos a (Patch T i) k (read T i k (put T i k u))
-      simpa only [read_put] using hw
+      change _=(y.val : (relative (NormalTube Y (Patch T i))).X (c+k))-
+        ordinaryProduct Y c pos a (Patch T i) k (read T i k (put T i k u))
+      rw [read_put]
+      exact hw
     · intro x bound
       have closed : (complex (Patch T i)).d k (k-1) (read T i k x.val)=0 := by
-        rw [chart_read_d]
-        change read T i (k-1) ((SourceCut τ k).g x.val)=0
-        rw [x.property,map_zero]
+        exact (chart_read_d T i k (k-1) x.val).trans
+          ((congrArg (read T i (k-1)) x.property).trans (map_zero _))
       obtain ⟨v,hv⟩ := ordinary_global_filling Y c pos a (Patch T i) k (read T i k x.val) closed bound
       refine ⟨put T i (k+1) v,?_⟩
       apply (chartEquiv T i k).injective
