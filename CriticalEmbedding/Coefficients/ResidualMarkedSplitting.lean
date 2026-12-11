@@ -21,11 +21,10 @@ open Set Function Filter Module IncidenceOrientation FlagStarRows
 open FlagStarRows.ClosedIncidence NormalHomologyCostalk
 open scoped Classical Topology ContDiff
 
-variable {P Z Y : Type} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
-  [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
-  [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
-
 section Algebra
+
+variable {Z Y : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
+  [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
 
 variable (T : Y →L[ℝ] Z) (B : Z →L[ℝ] Y)
 
@@ -113,6 +112,10 @@ end Algebra
 
 section Graph
 
+variable {P Z Y : Type} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+  [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
+  [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
+
 variable (S : P×Z → Y) (m : P → Z) (T : Y →L[ℝ] Z) (F : P → T.ker) (a : P)
 local notation "A₀" => fderiv ℝ (fun p => S (p,m a)) a
 local notation "B₀" => fderiv ℝ (fun z => S (a,z)) (m a)
@@ -121,9 +124,21 @@ theorem equation_derivative (sm : DifferentiableAt ℝ S (a,m a)) (dm : Differen
     (df : DifferentiableAt ℝ F a) (eqn : (fun p => (F p).val) =ᶠ[𝓝 a] (fun p => S (p,m p))) (v : P) :
     (fderiv ℝ F a v).val=A₀ v+B₀ (fderiv ℝ m a v) := by
   let L := fderiv ℝ S (a,m a)
-  have partial₁ := (sm.hasFDerivAt.comp a (hasFDerivAt_prodMk_left (𝕜 := ℝ) a (m a))).fderiv
-  have partial₂ := (sm.hasFDerivAt.comp (m a) (hasFDerivAt_prodMk_right (𝕜 := ℝ) a (m a))).fderiv
-  have graph := sm.hasFDerivAt.comp a ((hasFDerivAt_id a).prodMk dm.hasFDerivAt)
+  let hor : P → P×Z := fun p => (p,m a)
+  let vert : Z → P×Z := fun z => (a,z)
+  have dh : HasFDerivAt hor (ContinuousLinearMap.inl ℝ P Z) a :=
+    hasFDerivAt_prodMk_left (𝕜 := ℝ) a (m a)
+  have dv : HasFDerivAt vert (ContinuousLinearMap.inr ℝ P Z) (m a) :=
+    hasFDerivAt_prodMk_right (𝕜 := ℝ) a (m a)
+  have sh : HasFDerivAt S L (hor a) := sm.hasFDerivAt
+  have sv : HasFDerivAt S L (vert (m a)) := sm.hasFDerivAt
+  have partial₁ : A₀ = L.comp (ContinuousLinearMap.inl ℝ P Z) := (sh.comp a dh).fderiv
+  have partial₂ : B₀ = L.comp (ContinuousLinearMap.inr ℝ P Z) := (sv.comp (m a) dv).fderiv
+  let graphMap : P → P×Z := fun p => (p,m p)
+  have atGraph : HasFDerivAt S L (graphMap a) := sm.hasFDerivAt
+  have dg : HasFDerivAt graphMap ((ContinuousLinearMap.id ℝ P).prod (fderiv ℝ m a)) a :=
+    (hasFDerivAt_id a).prodMk dm.hasFDerivAt
+  have graph := atGraph.comp a dg
   have read := T.ker.subtypeL.hasFDerivAt.comp a df.hasFDerivAt
   have same := read.unique (graph.congr_of_eventuallyEq eqn)
   have values := DFunLike.congr_fun same v
