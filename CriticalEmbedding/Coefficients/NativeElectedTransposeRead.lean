@@ -23,7 +23,8 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
-open Installation.FiniteInstallationFamily
+open Installation.FiniteInstallationFamily SliceCoordinates NativeStress.ElectedRows
+open CriticalEmbedding.Coefficients.NativeStress.ElectedRows.PacketColumns
 open scoped AtlasParameterInstances
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
@@ -109,6 +110,34 @@ variable (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
 local notation "A" => materialRawDecode (n := n) q
 local notation "Col" => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code (le_of_lt (And.left (And.right (materialPulseInterval 4)))) radius B spray A
 
+/-- For arbitrary material coordinates, without a rotation hypothesis,
+the complete row map is onto exactly when its paid part and its restriction
+to the original paid kernel are both onto. -/
+theorem complete_packet_surjective_iff {h m₀ r : ℕ} {V W : Type*}
+    [AddCommGroup V] [Module ℝ V] [NormedAddCommGroup W]
+    [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    (names : Fin h ≃ Fin m₀ ⊕ (Unit ⊕ Fin r)) (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] W)
+    (G : V →ₗ[ℝ] (Fin (m₀+1) → ℝ)) (R : V →ₗ[ℝ] W) :
+    Surjective (completePacketOperator names basis G R) ↔
+      Surjective G ∧ Surjective (R.domRestrict G.ker) := by
+  constructor
+  · intro onto
+    have solve (y : Fin (m₀+1) → ℝ) (w : W) : ∃ v, G v = y ∧ R v = w := by
+      obtain ⟨v,hv⟩ := onto (completePacketCoordinates names basis (y,w))
+      have eq : (G v,R v) = (y,w) :=
+        (completePacketCoordinates names basis).injective
+          ((completePacketCoordinates_read names basis G R v).trans hv)
+      exact ⟨v,congrArg Prod.fst eq,congrArg Prod.snd eq⟩
+    constructor
+    · intro y
+      obtain ⟨v,hv,_⟩ := solve y 0
+      exact ⟨v,hv⟩
+    · intro w
+      obtain ⟨v,hv,hw⟩ := solve 0 w
+      exact ⟨⟨v,hv⟩,hw⟩
+  · rintro ⟨paid,weak⟩
+    exact packetStratumRows_onto names basis G R paid weak
+
 /-- For the elected coupling and all physical phases, the canonical
 transpose recovery is the unique full physical coefficient vector. Its
 weak action on the held kernel is the original polar equation. -/
@@ -133,10 +162,10 @@ theorem physical_transpose_solution (weight : Fin 4 → M → ℝ) (rad : ℝ)
   have ontoR : Surjective (R.domRestrict G.ker) := by
     rw [eq]
     exact (rot.2.1 (x,a,p x)).2
-  have onto : Surjective F := completePacketOperator_onto names basis G R held.1 ontoR
+  have onto : Surjective F := (complete_packet_surjective_iff names basis G R).mpr ⟨held.1,ontoR⟩
   refine ⟨onto,?_,?_⟩
   · intro kernel
-    obtain ⟨e',rep,one⟩ := (normalCoefficient_iff F onto L).mpr kernel
+    obtain ⟨e',rep,one⟩ := (packetNormalCoefficient_iff F onto L).mpr kernel
     have same : e=e' := NativeNormalCoefficients.coefficients_unique F.toContinuousLinearMap onto
       L.toContinuousLinearMap e' rep
     rw [same]
