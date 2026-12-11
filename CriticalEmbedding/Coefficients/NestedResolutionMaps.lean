@@ -1,4 +1,5 @@
-import CriticalEmbedding.Coefficients.SignedNormalTotals
+import CriticalEmbedding.Coefficients.NestedCarrierSubdivision
+import CriticalEmbedding.Coefficients.NestedFlagTransport
 
 /-! A monotone map of carrier labels and an actual equivariant map of
 sheet spaces induce a map of the signed double complexes. Forgetting
@@ -6,6 +7,7 @@ all labels gives precisely the signed map of the original spaces. -/
 
 noncomputable section
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.NestedResolutionMaps
 
 open CategoryTheory CategoryTheory.Limits HomologicalComplex Set Function
@@ -45,7 +47,10 @@ theorem raw_horizontal (r k : ℕ) :
   apply on_generators
   intro s
   simp only [LinearMap.comp_apply,horizontal_gen,raw_atom,map_sum,map_smul]
-  rfl
+  apply Finset.sum_congr rfl
+  intro i _
+  apply congrArg (fun a : Atom υ K r k => ((-1:ℤ)^i.val) • gen υ K a)
+  exact Atom.ext rfl rfl
 
 theorem raw_vertical (r k : ℕ) :
     (raw r k).comp (vertical τ N r k)=(vertical υ K r k).comp (raw r (k+1)) := by
@@ -58,12 +63,13 @@ theorem raw_vertical (r k : ℕ) :
   exact Atom.ext rfl (post_face f s.simplex j)
 
 include eq in
-theorem raw_flip (r k : ℕ) : (raw r k).comp (flip τ N r k)=(flip υ K r k).comp (raw r k) := by
+theorem raw_flip (r k : ℕ) : (raw r k).comp (NestedCarrierResolution.flip τ N r k)=(NestedCarrierResolution.flip υ K r k).comp (raw r k) := by
   apply on_generators
   intro s
   simp only [LinearMap.comp_apply,flip_gen,raw_atom]
   apply congrArg (gen υ K)
-  apply Atom.ext rfl
+  apply Atom.ext
+  · rfl
   change post f (post τ s.simplex)=post υ (post f s.simplex)
   rw [post_comp,post_comp,eq]
 
@@ -83,7 +89,9 @@ theorem signed_vertical (r k : ℕ) (q : Signed τ N r (k+1)) :
   exact congrArg (project υ K r k) (DFunLike.congr_fun (raw_vertical τ υ N K ι f sends r k) u)
 
 def diagonalMap (n : ℕ) : diagonal τ N n →ₗ[ℤ] diagonal υ K n where
-  toFun z := ⟨fun r k => S r k (z.val r k),fun r k off => by rw [z.property r k off,map_zero]⟩
+  toFun z := ⟨fun r k => S r k (z.val r k),fun r k off => by
+    change S r k (z.val r k) = 0
+    rw [z.property r k off,map_zero]⟩
   map_add' z w := Subtype.ext (funext fun r => funext fun k => (S r k).map_add (z.val r k) (w.val r k))
   map_smul' t z := Subtype.ext (funext fun r => funext fun k => (S r k).map_smul t (z.val r k))
 
@@ -129,12 +137,15 @@ theorem raw_attach (v : Flag I r) (z : SingularChain (SheetAt τ N v) k) :
   refine on_atoms ((raw r k).comp (attach τ N v k))
     ((attach υ K (ι.comp v) k).comp (push (localF (v 0)) k)) ?_ z
   intro σ
-  simp only [LinearMap.comp_apply,attach_atom,push_atom,raw_atom]
+  let g : SheetAt τ N v ⟶ SheetAt υ K (ι.comp v) := localF (v 0)
+  change raw r k (attach τ N v k (atom σ)) = attach υ K (ι.comp v) k (push g k (atom σ))
+  rw [attach_atom,raw_atom,push_atom,attach_atom]
   apply congrArg (gen υ K)
-  apply Atom.ext rfl
-  change post f (post (SupportedSingular.embed _) σ)=post (SupportedSingular.embed _) (post (localF (v 0)) σ)
-  rw [post_comp,post_comp]
-  rfl
+  apply Atom.ext
+  · rfl
+  change post f (post (SupportedSingular.embed (N (v 0)).val.1) σ) =
+    post (SupportedSingular.embed (K ((ι.comp v) 0)).val.1) (post g σ)
+  rw [post_comp,post_comp] <;> rfl
 
 #print axioms totalMap
 #print axioms augmentation_square
