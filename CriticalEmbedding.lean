@@ -885,6 +885,65 @@ theorem _root_.CriticalEmbedding.Convergence.FixedGaussianMaterial.registered_ma
 
 end RegisteredMasks
 
+/-- A point in the observed support comes from the charged part of the
+source chart. Only the projection germs there enter the chart change. -/
+private theorem registered_occupied_projection {idx : Type*} [Fintype idx]
+    {L : MixedPhysicalSite Key idx n M} (B : FixedGaussianMaterial L)
+    (K : Set X) (subset : K ⊆ B.body)
+    (m S : ℕ) (buffer : {v : ℝ // 0 < v}) (E : ℝ≥0) (row : X → X → X → ℝ)
+    (exactRow : ∀ x ∈ K, ∀ u v, B.spatialSite.sourceProjection L.reference L.σ u v =ᶠ[𝓝 x]
+      (((B.width:ℝ)^2*((B.width:ℝ)/buffer)^S) • row u v))
+    (smooth : ∀ x ∈ K, ∀ u v, ContDiffAt ℝ m (row u v) x)
+    (jets : ∀ x ∈ K, ∀ k ≤ m, ∀ u v, L.δ^k*‖iteratedFDeriv ℝ k (row u v) x‖ ≤ (E:ℝ)*‖u‖*‖v‖)
+    (ratio : (B.width:ℝ)^2*((B.width:ℝ)/buffer)^S ≤ L.amplitude^(2:ℝ))
+    (b : idx) (z : X) (hz : z ∈ L.obs b) (activeK : (L.chart b).symm z ∈ B.chart.symm '' K)
+    (k : ℕ) (hk : k ≤ m) (u v : X) :
+    let price := gaussianProjectionFactor L.atlas L.window L.closed L.inside m*E*L.amplitude^(2:ℝ)
+    Nonempty (QuarticComponentJet (fun y ↦ quarticPacketComponent (L.chart b) u v
+      (linearStrain (I:=IM) L.σ L.reference (B.onManifold B.nativeReal)) y) z k L.δ (price*(‖u‖*‖v‖))) := by
+  intro price
+  let F := B.spatialSite
+  let T := gaussianProjectionTransition L.atlas L.window L.closed L.inside m
+  let A := gaussianProjectionFactor L.atlas L.window L.closed L.inside m
+  have early := gaussianProjectionFactor_spec L.atlas L.window L.closed L.inside m
+  have tpos : 0 ≤ T := zero_le_one.trans early.1
+  have apos : 0 ≤ A := early.2.1
+  have hob := nativeChart_mem_maximalAtlas (L.atlas.smoothChart b) (L.center b) L.scale
+  have zt := nativeOuterCutoff_support_in_chart (L.atlas.supportCutoff b) (L.center b) L.scale hz
+  have pn : 0 ≤ price := mul_nonneg (mul_nonneg apos E.2) (Real.rpow_nonneg L.positive.le _)
+  have pay := mul_nonneg pn (mul_nonneg (norm_nonneg u) (norm_nonneg v))
+  apply F.linearStrain_jet_on_support (L.chart b) hob L.reference L.σ u v z zt k L.δ _ pay
+  intro hit
+  have active : (L.chart b).symm z ∈ B.chart.symm '' B.body := image_mono subset activeK
+  have xmem : B.chart ((L.chart b).symm z) ∈ K := by
+    obtain ⟨x,hx,eq⟩ := activeK
+    rw [← eq,B.chart.right_inv (B.target (subset hx))]
+    exact hx
+  let gain := (B.width:ℝ)^2*((B.width:ℝ)/buffer)^S
+  have gain0 : 0 ≤ gain := mul_nonneg (sq_nonneg _) (pow_nonneg (div_nonneg B.width.2.le buffer.2.le) _)
+  let unit := (E:ℝ)*L.amplitude^(2:ℝ)
+  have unit0 : 0 ≤ unit := mul_nonneg E.2 (Real.rpow_nonneg L.positive.le _)
+  have read (q : ℕ) (hq : q ≤ k) (a d : X) :
+      L.δ^q*‖iteratedFDeriv ℝ q (F.sourceProjection L.reference L.σ a d) (B.chart ((L.chart b).symm z))‖ ≤ unit*‖a‖*‖d‖ := by
+    let x := B.chart ((L.chart b).symm z)
+    have reg := (smooth x xmem a d).of_le (show (q:ℕ∞ω) ≤ (m:ℕ∞ω) by exact_mod_cast hq.trans hk)
+    have germ : B.spatialSite.sourceProjection L.reference L.σ a d =ᶠ[𝓝 x] (fun t ↦ gain • row a d t) := exactRow x xmem a d
+    rw [(germ.iteratedFDeriv ℝ q).eq_of_nhds,iteratedFDeriv_const_smul_apply' reg,
+      norm_smul,Real.norm_eq_abs,abs_of_nonneg gain0]
+    calc
+      _ = gain*(L.δ^q*‖iteratedFDeriv ℝ q (row a d) x‖) := by ring
+      _ ≤ gain*((E:ℝ)*‖a‖*‖d‖) := mul_le_mul_of_nonneg_left (jets x xmem q (hq.trans hk) a d) gain0
+      _ ≤ L.amplitude^(2:ℝ)*((E:ℝ)*‖a‖*‖d‖) := mul_le_mul_of_nonneg_right ratio (by positivity)
+      _ = _ := by dsimp only [unit]; ring
+  have trans := early.2.2.2 L.center L.scale L.smallScale B.source b z hz (B.window active)
+  obtain ⟨p⟩ := F.observed_projection_bound (L.chart b) hob L.reference L.smooth L.σ z zt hit k L.δ T unit
+    (Real.rpow_pos_of_pos L.positive _) (Real.rpow_le_one L.positive.le L.small L.exponent_nonneg)
+    tpos unit0 (fun j hj hq ↦ trans j hj (by omega)) read u v
+  refine ⟨⟨p.window,p.isOpen,p.mem,p.reg,p.bound.trans ?_⟩⟩
+  rw [show price = A*unit by dsimp only [price,unit,A]; ring]
+  exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (early.2.2.1 k hk) unit0)
+    (mul_nonneg (norm_nonneg _) (norm_nonneg _))
+
 /-- Read a variable number of registered atoms without changing their
 enumeration. The determinant reserve pays the overlap exponent. The
 reconstruction depth buys two powers of the current amplitude before
@@ -911,10 +970,10 @@ theorem _root_.CriticalEmbedding.Endpoint.registered_primary_of_source_rows
     (buffer : {v : ℝ // 0 < v}) (depth : nativeGridFeedbackDepth n r+1 ≤ steps)
     (gap : ∀ a, ((src a).width:ℝ)/buffer ≤ site.amplitude^(physicalFeedbackMargin r))
     (row : Fin W.count → X → X → X → ℝ) (price : Fin W.count → ℝ≥0)
-    (identity : ∀ a, ∀ x ∈ (src a).body, ∀ u v, (src a).spatialSite.sourceProjection site.reference site.σ u v
+    (identity : ∀ a, ∀ x ∈ occupied a, ∀ u v, (src a).spatialSite.sourceProjection site.reference site.σ u v
       =ᶠ[𝓝 x] ((W.wavelength a)*(((src a).width:ℝ)/buffer)^steps) • row a u v)
-    (regular : ∀ a, ∀ x ∈ (src a).body, ∀ u v, ContDiffAt ℝ m (row a u v) x)
-    (bounds : ∀ a, ∀ x ∈ (src a).body, ∀ k ≤ m, ∀ u v,
+    (regular : ∀ a, ∀ x ∈ occupied a, ∀ u v, ContDiffAt ℝ m (row a u v) x)
+    (bounds : ∀ a, ∀ x ∈ occupied a, ∀ k ≤ m, ∀ u v,
       site.δ^k*‖iteratedFDeriv ℝ k (row a u v) x‖ ≤ (price a:ℝ)*‖u‖*‖v‖)
     (nativePrice jetPrice : ℝ≥0)
     (nativeCap : ∀ a, coeff a*(packetTransitionPrice (site.transition (m+2)) (m+2)*
@@ -971,9 +1030,9 @@ theorem _root_.CriticalEmbedding.Endpoint.registered_primary_of_source_rows
       linarith only [(nativeGridFeedbackDepth_spec n r).1,high]
     have ratio := (spatialPrimary_depth_ratio site.positive site.small (sq_nonneg ((src a).width:ℝ))
       (pow_le_one₀ (src a).width.2.le (width a)) (src a).width.2.le buffer.2 (gap a) steps gain).2
-    obtain ⟨p⟩ := spatialPrimary_projection_row (src a) m steps buffer (price a) (row a)
-      (by simpa only [wave a] using identity a) (regular a) (bounds a) ratio b z hz k hk u v
-    rw [if_pos (located a b z hit)] at p
+    obtain ⟨p⟩ := registered_occupied_projection (src a) (occupied a) (bodies a) m steps buffer (price a) (row a)
+      (by simpa only [wave a] using identity a) (regular a) (bounds a) ratio b z hz (supported a hit) k hk u v
+
     let f := fun y ↦ quarticPacketComponent (site.chart b) u v
       (linearStrain (I:=IM) site.σ site.reference ((src a).onManifold (src a).nativeReal)) y
     change Nonempty (QuarticComponentJet (fun y ↦ quarticPacketComponent (site.chart b) u v
@@ -1271,6 +1330,8 @@ theorem _root_.CriticalEmbedding.Endpoint.charged_grid_primary_from_registered_r
     let nativeFee := (cap*(packetTransitionPrice (site.transition N) N*spatialPrimaryNativePrice N value tariff)).toNNReal
     let buffer := (⟨state.width*state.amplitude^(blocks stage).ε,
       mul_pos state.width_pos (Real.rpow_pos_of_pos state.positive _)⟩ : {s : ℝ // 0 < s})
+    let occupied := fun a : Fin U.weight.count ↦ E₀.chargedGridBody R order par (x:=x) site.positive
+      (room a) (pick a).1 (center a)
     ∃ src : Fin U.weight.count → FixedGaussianMaterial site,
       (∀ a, (src a).source = owner (room a).val ∧ (src a).center = center a ∧ (src a).width = d ∧
         U.weight.realField a = magnitude a • (src a).onManifold (src a).nativeReal ∧
@@ -1281,20 +1342,20 @@ theorem _root_.CriticalEmbedding.Endpoint.charged_grid_primary_from_registered_r
         cover.loss = ((n:ℝ≥0)*2)*⟨par.β,par.beta_pos.le⟩ →
         ∀ steps : ℕ, nativeGridFeedbackDepth n stage+1 ≤ steps →
         ∀ (row : Fin U.weight.count → X → X → X → ℝ) (price : ℝ≥0),
-        (∀ a, ∀ z ∈ (src a).body, ∀ u v, (src a).spatialSite.sourceProjection site.reference site.σ u v
+        (∀ a, ∀ z ∈ occupied a, ∀ u v, (src a).spatialSite.sourceProjection site.reference site.σ u v
           =ᶠ[𝓝 z] (((d:ℝ)^2*((d:ℝ)/buffer)^steps) • row a u v)) →
-        (∀ a, ∀ z ∈ (src a).body, ∀ u v, ContDiffAt ℝ m (row a u v) z) →
-        (∀ a, ∀ z ∈ (src a).body, ∀ k ≤ m, ∀ u v,
+        (∀ a, ∀ z ∈ occupied a, ∀ u v, ContDiffAt ℝ m (row a u v) z) →
+        (∀ a, ∀ z ∈ occupied a, ∀ k ≤ m, ∀ u v,
           site.δ^k*‖iteratedFDeriv ℝ k (row a u v) z‖ ≤ (price:ℝ)*‖u‖*‖v‖) →
         let projectionFee := (cap*(gaussianProjectionFactor site.atlas site.window site.closed site.inside m*price)).toNNReal
         ∀ K fee : ℝ≥0, (cover.countRate:ℝ)*nativeFee ≤ K → (cover.countRate:ℝ)*projectionFee ≤ fee →
           ∃ paid : PrimaryFeedbackComponents (site.withMaterialPhases ph wv) m K fee, paid.selected = U := by
   classical
-  intro N d prim U layout enum room pick center jac magnitude tariff cap nativeFee buffer
+  intro N d prim U layout enum room pick center jac magnitude tariff cap nativeFee buffer occupied
   have samples := Endpoint.charged_grid_registered_samples R E₀ order p N C par band step w within bumps cut
     rate value positive early admitted atoms
-  let occupied := fun a : Fin U.weight.count ↦ E₀.chargedGridBody R order par (x:=x) site.positive
-    (room a) (pick a).1 (center a)
+
+
   choose src owners centers widths waves subsetK both nonneg re im carrier raw frequencies profiles using samples
   have lower : blockExponent stage ≤ x := by
     rcases band with eq | eq <;> rw [eq] <;> linarith only [par.beta_pos]
