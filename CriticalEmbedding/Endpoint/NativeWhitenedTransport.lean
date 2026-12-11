@@ -585,8 +585,8 @@ theorem native_physical_symbol_tables {N : Type*} [NormedAddCommGroup N] [InnerP
     simp_rw [native_symbol_mul_right,base]
     rw [nativeLeft_complex (C z) frame q left (f 0) (f 1) l,openedRead]
     exact congrArg₂ (fun v w : ℝ => (v:ℂ)+(w:ℂ)*Complex.I)
-      (EuclideanSpace.basisFun_inner (contractionKernelCovectorOperator j.toLinearMap (r 0) (q l)) i)
-      (EuclideanSpace.basisFun_inner (contractionKernelCovectorOperator j.toLinearMap (r 1) (q l)) i)
+      (EuclideanSpace.basisFun_inner (𝕜 := ℝ) («ι» := Fin n) (contractionKernelCovectorOperator j.toLinearMap (r 0) (q l)) i)
+      (EuclideanSpace.basisFun_inner (𝕜 := ℝ) («ι» := Fin n) (contractionKernelCovectorOperator j.toLinearMap (r 1) (q l)) i)
   constructor
   · ext i l
     change -(∑ a,L l a*(spatialEntries (physicalKernelSymbol j rows ξ) z i *ᵥ nativeRightColumn r) a) =
