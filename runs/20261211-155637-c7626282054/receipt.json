@@ -1,0 +1,77 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-3-1797004597945",
+  "timestamp_utc": "2026-12-11T16:17:15Z",
+  "commit_sha": "606d9215ed183b7922760168556c2334ca5a2142",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 5,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.NativeInvoiceCoefficients"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.signedInvoiceGram",
+    "CriticalEmbedding.Endpoint.weakInvoiceAtom",
+    "CriticalEmbedding.Endpoint.weakInvoiceAtom_inner",
+    "CriticalEmbedding.Endpoint.residual_pair_signed_gram",
+    "CriticalEmbedding.Endpoint.masterInvoiceScalar",
+    "CriticalEmbedding.Endpoint.master_pair_signed_gram",
+    "CriticalEmbedding.Endpoint.receiver_signed_scalar",
+    "CriticalEmbedding.Endpoint.amplitude_smooth_from_material",
+    "CriticalEmbedding.Endpoint.cutoff_times_paid_strength",
+    "CriticalEmbedding.Endpoint.native_weak_invoice_atoms_smooth",
+    "CriticalEmbedding.Endpoint.incoming_pulse_invoice_smooth",
+    "CriticalEmbedding.Endpoint.native_invoice_partitions_smooth",
+    "CriticalEmbedding.Endpoint.paid_native_invoice_regular",
+    "CriticalEmbedding.Endpoint.invoice_periodic_material_price",
+    "CriticalEmbedding.Endpoint.paid_invoice_two_readings",
+    "CriticalEmbedding.Endpoint.initial_invoice_radial_profile",
+    "CriticalEmbedding.Endpoint.native_affine_invoice_price",
+    "CriticalEmbedding.Endpoint.native_paid_occurrence_prices",
+    "CriticalEmbedding.Endpoint.native_invoice_late_debit",
+    "CriticalEmbedding.Endpoint.actual_invoice_terminal_width"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/NativeInvoiceCoefficients.lean": {
+      "bytes": 59204,
+      "git_blob_sha": "0b6c06b5453b6fb30f634bc282565bbc8f23375b"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.NativeInvoiceCoefficients",
+      "exit_code": 1,
+      "duration_sec": 1215.56,
+      "output_bytes": 2524947
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 1268.4
+}
