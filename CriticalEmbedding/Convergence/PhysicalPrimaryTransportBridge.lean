@@ -22,6 +22,43 @@ open Set Filter Function Manifold IsManifold Bundle MeasureTheory GlobalEmbeddin
 open scoped ContDiff Topology BigOperators NNReal Classical
 namespace CriticalEmbedding.Convergence
 open Endpoint Installation Correction.Phase1 CriticalEmbedding.Phase1 Smoothing
+section TransportPairBound
+open NewBatch09
+variable {X H : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+  [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1400000
+set_option synthInstance.maxHeartbeats 240000
+
+local notation "First" => X →L[ℝ] H
+local notation "Hess" => X →L[ℝ] X →L[ℝ] H
+local notation "Dual" => X →L[ℝ] ℝ
+local notation "Form" => X →L[ℝ] X →L[ℝ] ℝ
+
+private local instance firstNorm : NormedAddCommGroup First := inferInstance
+private local instance firstSpace : NormedSpace ℝ First := inferInstance
+private local instance hessNorm : NormedAddCommGroup Hess := ContinuousLinearMap.toNormedAddCommGroup
+private local instance hessSpace : NormedSpace ℝ Hess := inferInstance
+private local instance dualNorm : NormedAddCommGroup Dual := inferInstance
+private local instance dualSpace : NormedSpace ℝ Dual := inferInstance
+private local instance formNorm : NormedAddCommGroup Form := ContinuousLinearMap.toNormedAddCommGroup
+private local instance formSpace : NormedSpace ℝ Form := inferInstance
+private local instance pairedNorm : NormedAddCommGroup (Hess →L[ℝ] Form) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance pairedSpace : NormedSpace ℝ (Hess →L[ℝ] Form) := inferInstance
+private local instance operatorNorm : NormedAddCommGroup (H →L[ℝ] Hess →L[ℝ] Form) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private theorem transportPairBound (z : H) (Q : Hess) :
+    ‖normalHessianPair z Q‖ ≤ ‖z‖ * ‖Q‖ := by
+  calc
+    _ ≤ ‖normalHessianPair (X := X) (H := H)‖ * ‖z‖ * ‖Q‖ :=
+      (normalHessianPair (X := X) (H := H)).le_opNorm₂ z Q
+    _ ≤ 1 * ‖z‖ * ‖Q‖ := mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right norm_normalHessianPair_le_one (norm_nonneg _)) (norm_nonneg _)
+    _ = _ := by rw [one_mul]
+end TransportPairBound
+
 variable {n : ℕ}
 set_option quotPrecheck false
 local notation "X" => E n
@@ -5666,12 +5703,8 @@ theorem PhysicalSourceRowGeometry.material_row_norm_le (j : S ≃ₗ[ℝ] Symmet
       ((Q (col x)).map_smul μ⁻¹ (ShapeResponse.rawHessian G x)).symm
   change ‖normalizedNormalShapeRow μ G col x‖ ≤ _
   rw [read]
-  calc
-    _ ≤ ‖Q‖*‖col x‖*‖μ⁻¹ • ShapeResponse.rawHessian G x‖ := Q.le_opNorm₂ _ _
-    _ ≤ (1*(F₀*E₀))*H₀ := mul_le_mul
-      (mul_le_mul (norm_normalHessianPair_le_one («X» := X) (H := Y)) column (norm_nonneg _) zero_le_one)
-      price (norm_nonneg _) (by positivity)
-    _ = _ := by rw [one_mul]
+  exact (transportPairBound (col x) (μ⁻¹ • ShapeResponse.rawHessian G x)).trans
+    (mul_le_mul column price (norm_nonneg _) (mul_nonneg hF hE))
 
 /-- A bound for the divided raw Hessian buys the synthesis jet without
 a separate zeroth material-row price. All the input fields are retained. -/
@@ -6074,12 +6107,8 @@ theorem PhysicalSourceRowGeometry.material_row_norm_of_full_normal (j : S ≃ₗ
     (mul_le_mul values.1 held (norm_nonneg _) hF)
   change ‖μ⁻¹ • pair v (nativeSecondFormArray G x)‖ ≤ _
   rw [← (pair v).map_smul μ⁻¹ (nativeSecondFormArray G x)]
-  calc
-    _ ≤ ‖pair‖*‖v‖*‖μ⁻¹ • nativeSecondFormArray G x‖ := pair.le_opNorm₂ _ _
-    _ ≤ (1*(F₀*E₀))*H₀ := mul_le_mul
-      (mul_le_mul (norm_normalHessianPair_le_one («X» := X) (H := Y)) column (norm_nonneg _) zero_le_one)
-      price (norm_nonneg _) (by positivity)
-    _ = _ := by rw [one_mul]
+  exact (transportPairBound v (μ⁻¹ • nativeSecondFormArray G x)).trans
+    (mul_le_mul column price (norm_nonneg _) (mul_nonneg hF hE))
 
 /-- Purchase the actual normal part of a material coefficient and both
 Taylor readings from a funded full-curvature room and the same geometry.
