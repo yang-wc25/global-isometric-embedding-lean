@@ -73,7 +73,7 @@ local notation "axis" => fundedTorusAxis n
 local notation "Φ" => masterSlowMap axis raw
 
 local notation "Free" => (M×ℝ)
-local notation "IFree" => (IM.prod 𝓘(ℝ,ℝ))
+local notation "IFree" => ((IM).prod 𝓘(ℝ,ℝ))
 local notation "Host" => HeldChartMark Model (n/20)
 local notation "Y" => StressCoordinateModel n
 local notation "Paid" => EuclideanSpace ℝ (Fin («D».beforePulse+1))
@@ -124,11 +124,11 @@ local notation "col" => freePacketColumn «D» raw z m ρ sf θ d ds ε δ C cod
 
 theorem freePacketColumn_smooth (smooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (w i)) (l : OldLine n) :
     ContMDiff IFree 𝓘(ℝ,FourEnergy →L[ℝ] Amb) ∞ (fun p => col p l) := by
-  have source : ContMDiff IFree (𝓘(ℝ,Raw).prod (IM.prod (𝓡∂ 1))) ∞
+  have source : ContMDiff IFree (𝓘(ℝ,Raw).prod ((IM).prod (𝓡∂ 1))) ∞
       (fun p : Free => (decode,(p.1,τ p))) :=
     contMDiff_const.prodMk (contMDiff_fst.prodMk (freePacketTime_smooth w hw smooth))
   have all := spray.choose_spec.1.comp source
-  have one := contMDiff_pi_module_iff.mp all (ℓ.symm l)
+  have one := contMDiff_pi_module_iff.mp all ((ℓ).symm l)
   convert one using 1 <;> funext x <;> ext v <;> rfl
 
 variable (c : M)
