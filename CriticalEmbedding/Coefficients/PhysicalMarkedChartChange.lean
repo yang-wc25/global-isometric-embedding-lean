@@ -128,7 +128,8 @@ theorem heldWindow_reads (fr : Frame) (u : Ang) (valid : win fr u) :
         ((sm i).continuousOn.continuousAt (op.mem_nhds atU)) foot.continuousAt
     exact ContinuousAt.comp (f := fun v : Ang => fr i (host₀ v)) (g := ⇑ephys) (x := u)
       (ephys).continuous.continuousAt inChart
-  · exact (foot.continuousAt.preimage_mem_nhds (op.mem_nhds atU)).mono fun v hv => ker _ hv
+  · filter_upwards [foot.continuousAt.preimage_mem_nhds (op.mem_nhds atU)] with v hv
+    exact ker _ hv
 
 include hf hs in
 theorem physical_equation_at_record (fr : Frame) (bN : Basis (Fin (n-1)) ℝ (Nrm x)) (j : Fin (n-1))
@@ -174,6 +175,13 @@ local notation "S₂" => (fun v : Par×Mod => rows (Prod.fst v) fr₂ (left₂ (
 local notation "readEq" => physical_equation_at_record seed x «D» raw z m ρ sf θ d ds b lo hi ε δ C code pulse hf hs
 local notation "actualBasis" => physical_basis_at_record (f := f) x «D» raw z m ρ θ d ds b lo hi ε δ C code pulse hf hs
 local notation "windowRead" => heldWindow_reads x «D» raw z m ρ θ d ds b lo hi ε δ C code pulse
+
+theorem differentiableAt_fixed_mark {P Q Y : Type*}
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [NormedAddCommGroup Q] [NormedSpace ℝ Q]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] {F : P × Q → Y} {p : P} {q : Q}
+    (h : DifferentiableAt ℝ F (p,q)) : DifferentiableAt ℝ (fun r => F (r,q)) p := by
+  change DifferentiableAt ℝ (F ∘ fun r : P => (r,q)) p
+  exact h.comp p (hasFDerivAt_prodMk_left (𝕜 := ℝ) p q).differentiableAt
 
 include hf hs in
 /-- The same output equivalence works for the original parameter map,
@@ -232,8 +240,10 @@ theorem physical_marked_chart_change (k : Mod) (target : mark₁ k∈chartMarkTa
   · intro r
     exact (DFunLike.congr_fun atPt (S₁ (r,k))).symm.trans (fixed r)
   · intro h
-    have d1 : DifferentiableAt ℝ (fun r : Par => S₁ (r,k)) p := h₁.comp p (hasFDerivAt_prodMk_left (𝕜 := ℝ) p k).differentiableAt
-    have d2 : DifferentiableAt ℝ (fun r : Par => S₂ (r,sw k)) p := h₂.comp p (hasFDerivAt_prodMk_left (𝕜 := ℝ) p (sw k)).differentiableAt
+    have d1 : DifferentiableAt ℝ (fun r : Par => S₁ (r,k)) p :=
+      differentiableAt_fixed_mark (F := S₁) h₁
+    have d2 : DifferentiableAt ℝ (fun r : Par => S₂ (r,sw k)) p :=
+      differentiableAt_fixed_mark (F := S₂) h₂
     have cmp := (d₀.toContinuousLinearMap.hasFDerivAt.comp p d1.hasFDerivAt).unique
       (d2.hasFDerivAt.congr_of_eventuallyEq (Filter.Eventually.of_forall fun r =>
         (DFunLike.congr_fun atPt (S₁ (r,k))).symm.trans (fixed r)))
