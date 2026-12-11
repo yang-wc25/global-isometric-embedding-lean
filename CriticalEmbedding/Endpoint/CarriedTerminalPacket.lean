@@ -719,7 +719,7 @@ theorem exists_carriedTerminal_buffers [IsManifold IM ∞ M] [T2Space M] [Compac
     («on» : ∀ o g x, x ∈ V o g → ∀ h : Fin (plan.scheme o g).count,
       sw (pay ((plan.scheme o g).name h)).castSucc x=1) :
     ∃ (cut : Site → M → ℝ) (part : Ev → Copy → M → ℝ),
-      (∀ s, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (cut s) ∧ (∀ x, cut s x∈Set.Icc 0 1) ∧
+      (∀ s, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (cut s) ∧ (∀ x, cut s x∈Set.Icc (0:ℝ) 1) ∧
         (∀ x∈K s, cut s x=1) ∧ tsupport (cut s) ⊆ U s ∧ (K s=∅ → cut s=0)) ∧
       (∀ f : Finset Site, (⋂ s ∈ f, tsupport (cut s))=∅ ↔ (⋂ s ∈ f, K s)=∅) ∧
       (∀ s x, x ∈ tsupport (cut s) → sw (target s) x=0) ∧
