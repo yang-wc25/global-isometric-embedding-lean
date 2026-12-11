@@ -169,9 +169,9 @@ theorem original_high_cover_of_ordered_escape {K : Type*} [AddCommGroup K] [Modu
     exact mem_iUnion.mpr ⟨i,hy⟩
   have dim (i : A) : (b i.down.val).dim<d := by
     by_contra! large
-    obtain ⟨U,φ,op,live,sm,immersed,on⟩ := slice_radial_branch e.symm _ large i.down.property
+    obtain ⟨U,φ,op,live,sm,immersed,«on»⟩ := slice_radial_branch e.symm _ large i.down.property
     obtain ⟨r,O,lr,rc,ho,⟨z,hz⟩,bad⟩ := original_ordered_high_patch W C P (originalMaterialPivot j)
-      dimW square sym single double floor fees thin U φ op live sm immersed (fun t ht => within _ _ (on t ht))
+      dimW square sym single double floor fees thin U φ op live sm immersed (fun t ht => within _ _ («on» t ht))
     obtain ⟨y,hy,notBad⟩ := escape r lr rc O (fun v i => φ (v i)) z ho hz (bad z hz).1 (bad z hz).2.1
     exact notBad (ordered_registered_of_kernel_range W C T mono same P _ (bad y hy).2.2)
   refine ⟨A,inferInstance,fun i => (b i.down.val).dim,fun i => (b i.down.val).domain,
