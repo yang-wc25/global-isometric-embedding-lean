@@ -61,10 +61,10 @@ theorem exists_observation_cut_prices (χ : X₀ → ℝ) (compact : HasCompactS
     ∃ A : ℝ,0≤A ∧ ∀ z x : X₀,∀ v d : Pos,(v:ℝ)≤d → ∀ ρ∈Icc (0:ℝ) 1,
       ForcingJet J v univ {x} (observationCut χ z d ρ) A ∧
       ForcingJet J v univ {x} (fderiv ℝ (observationCut χ z d ρ)) ((ρ/(d:ℝ))*A) := by
-  obtain ⟨D,hD,grad⟩ := exists_native_cutoff_first_price χ compact smooth J
+  obtain ⟨«D»,hD,grad⟩ := exists_native_cutoff_first_price χ compact smooth J
   obtain ⟨B,base⟩ := growingPrimary_cutoff_price χ compact smooth 0
-  let A := max D (B:ℝ)
-  have dA : D≤A := le_max_left .. 
+  let A := max «D» (B:ℝ)
+  have dA : «D»≤A := le_max_left .. 
   have bA : (B:ℝ)≤A := le_max_right ..
   have pos : 0≤A := hD.trans dA
   refine ⟨A,pos,?_⟩
@@ -90,7 +90,7 @@ theorem exists_observation_cut_prices (χ : X₀ → ℝ) (compact : HasCompactS
     rw [norm_iteratedFDeriv_fderiv] at price
     calc
       _ = (v:ℝ)*((v:ℝ)^i*‖iteratedFDeriv ℝ (i+1) (observationCut χ z d ρ) x‖) := by rw [pow_succ]; ring
-      _ ≤ (v:ℝ)*((ρ/(d:ℝ))*D) := mul_le_mul_of_nonneg_left price v.property.le
+      _ ≤ (v:ℝ)*((ρ/(d:ℝ))*«D») := mul_le_mul_of_nonneg_left price v.property.le
       _ ≤ A := by
         rw [← mul_assoc]
         exact (mul_le_of_le_one_left hD r1).trans dA
@@ -101,13 +101,13 @@ whole compact material set before the transition or any late scale. -/
 theorem exists_physical_annular_carrier {P : Type*} [TopologicalSpace P] (K : Set P) (compact : IsCompact K)
     (H : P → Matrix I₀ I₀ ℂ) (ξ : P → StrongDual ℝ X₀) (regH : ∀ i j,ContinuousOn (fun p => H p i j) K)
     (regξ : ContinuousOn ξ K) (symm : ∀ p∈K,(H p).transpose=H p)
-    (pos : ∀ p∈K,(phaseImaginaryWeight (H p)).PosDef) (J N D : ℕ) :
+    (pos : ∀ p∈K,(phaseImaginaryWeight (H p)).PosDef) (J N «D» : ℕ) :
     ∃ c : ℝ,0<c ∧ ∃ B : ℝ,0<B ∧ ∀ p∈K,∀ z x : X₀,∀ v d : Pos,
       (d:ℝ)≤1 → (v:ℝ)≤(d:ℝ)^2 → ∀ ρ : ℝ,0≤ρ → 1≤‖ρ • primaryOffset z d x‖ →
       let Y := primaryOffset z d x
       ForcingJet J v univ {x} (primaryCarrier (H p) (ξ p) z d)
-        (ρ^N*(B*Real.exp (-c*‖Y‖^2))/(1+‖Y‖)^D) := by
-  obtain ⟨c,hc,B,hB,all⟩ := exists_compact_primaryCarrier_moments K compact H ξ regH regξ symm pos J (N+D)
+        (ρ^N*(B*Real.exp (-c*‖Y‖^2))/(1+‖Y‖)^«D») := by
+  obtain ⟨c,hc,B,hB,all⟩ := exists_compact_primaryCarrier_moments K compact H ξ regH regξ symm pos J (N+«D»)
   refine ⟨c,hc,B,hB,?_⟩
   intro p hp z x v d d1 native ρ hr outside Y
   let r := 1+‖Y‖
@@ -120,12 +120,12 @@ theorem exists_physical_annular_carrier {P : Type*} [TopologicalSpace P] (K : Se
   intro i hi
   let V := (v:ℝ)^i*‖iteratedFDeriv ℝ i (primaryCarrier (H p) (ξ p) z d) x‖
   have nonneg : 0≤V := mul_nonneg (pow_nonneg v.property.le _) (norm_nonneg _)
-  have paid : r^(N+D)*V≤B*Real.exp (-c*‖Y‖^2) :=
+  have paid : r^(N+«D»)*V≤B*Real.exp (-c*‖Y‖^2) :=
     all p hp z x d v d.property d1 v.property native i hi
-  apply (le_div_iff₀ (pow_pos positive D)).2
+  apply (le_div_iff₀ (pow_pos positive «D»)).2
   calc
-    V*r^D ≤ (ρ*r)^N*(V*r^D) := le_mul_of_one_le_left (mul_nonneg nonneg (pow_nonneg positive.le _)) (one_le_pow₀ one)
-    _ = ρ^N*(r^(N+D)*V) := by rw [mul_pow,pow_add]; ring
+    V*r^«D» ≤ (ρ*r)^N*(V*r^«D») := le_mul_of_one_le_left (mul_nonneg nonneg (pow_nonneg positive.le _)) (one_le_pow₀ one)
+    _ = ρ^N*(r^(N+«D»)*V) := by rw [mul_pow,pow_add]; ring
     _ ≤ _ := mul_le_mul_of_nonneg_left paid (pow_nonneg hr _)
 
 def coframeGrowth (W : X₀ ≃L[ℝ] X₀) : ℝ := max 1 (Real.sqrt 2*‖W.toContinuousLinearMap‖)
@@ -170,25 +170,25 @@ theorem pulledPrimary_scalar (H : Matrix I₀ I₀ ℂ) (symm : H.transpose=H) (
 
 /-- Per-channel fee after cancelling the polynomial growth with the
 reserved moments of the original anisotropic Gaussian. -/
-def physicalAnnulusPrice (W : X₀ ≃L[ℝ] X₀) (J N D length : ℕ)
+def physicalAnnulusPrice (W : X₀ ≃L[ℝ] X₀) (J N «D» length : ℕ)
     (d ρ B c A : ℝ) (Y : X₀) : ℝ :=
   d^4*((2:ℝ)^J*(ρ^N*(B*Real.exp (-c*‖Y‖^2)))*
     ((max 1 ‖W.toContinuousLinearMap‖)^J*
-      (length*((max 1 (Real.sqrt (2*(1:ℝ))))^J*(A*(coframeGrowth W)^D)))))
+      (length*((max 1 (Real.sqrt (2*(1:ℝ))))^J*(A*(coframeGrowth W)^«D»)))))
 
 theorem pulledPrimary_annular_component (H : Matrix I₀ I₀ ℂ) (symm : H.transpose=H)
     (pos : (phaseImaginaryWeight H).PosDef) (ξ : StrongDual ℝ X₀) (z x : X₀) (v d b : Pos)
-    (vd : (v:ℝ)≤d) (db : (d:ℝ)≤b) (J N D : ℕ) (ρ B c A : ℝ) (hr : 0≤ρ) (hB : 0≤B) (hA : 0≤A)
+    (vd : (v:ℝ)≤d) (db : (d:ℝ)≤b) (J N «D» : ℕ) (ρ B c A : ℝ) (hr : 0≤ρ) (hB : 0≤B) (hA : 0≤A)
     (vs : List Col₀) :
     let W := physicalCoframe H symm pos
     let Y := primaryOffset z d x
     let u := primaryNormalized 1 (W z) d (W x)
-    let F := A*(1+‖u‖)^D
+    let F := A*(1+‖u‖)^«D»
     (∀ f∈normalizeHistory ((b:ℝ):ℂ) vs,∀ i,
       SpatialObserverJet J u (fun y => eval (fun l => (y l:ℂ)) (f i)) F) →
-    ForcingJet J v univ {x} (primaryCarrier H ξ z d) (ρ^N*(B*Real.exp (-c*‖Y‖^2))/(1+‖Y‖)^D) →
+    ForcingJet J v univ {x} (primaryCarrier H ξ z d) (ρ^N*(B*Real.exp (-c*‖Y‖^2))/(1+‖Y‖)^«D») →
     ∀ i,ForcingJet J v univ {x} (fun y => pulledPrimary H symm pos ξ z d vs y i)
-      (physicalAnnulusPrice W J N D vs.length d ρ B c A Y) := by
+      (physicalAnnulusPrice W J N «D» vs.length d ρ B c A Y) := by
   intro W Y u F amp phase i
   let a := fun y => waveValue ((d:ℝ):ℂ) (fun f => primaryAmplitude 1 (W z) d (f i) y) vs
   let r := 1+‖Y‖
@@ -200,17 +200,17 @@ theorem pulledPrimary_annular_component (H : Matrix I₀ I₀ ℂ) (symm : H.tra
   have both := ForcingJet.bilinear isOpen_univ (subset_univ _) (ContinuousLinearMap.mul ℝ ℂ)
     (ContinuousLinearMap.opNorm_mul_le ℝ ℂ) phase pulled
   have scaled := ForcingJet.scale isOpen_univ (subset_univ _) ((d:ℝ)^4) both
-  have power := pow_le_pow_left₀ (show 0≤1+‖u‖ by positivity) (normalized_coframe_growth W z x d) D
-  have fg : F≤(A*(coframeGrowth W)^D)*r^D := by
+  have power := pow_le_pow_left₀ (show 0≤1+‖u‖ by positivity) (normalized_coframe_growth W z x d) «D»
+  have fg : F≤(A*(coframeGrowth W)^«D»)*r^«D» := by
     simpa only [F,mul_pow,mul_assoc,r] using mul_le_mul_of_nonneg_left power hA
   apply ForcingJet.congr isOpen_univ (subset_univ _) (scaled.increase ?_) ?_
   · rw [abs_of_nonneg (pow_nonneg d.property.le _)]
     unfold physicalAnnulusPrice
     calc
-      _ ≤ (d:ℝ)^4*((2:ℝ)^J*(ρ^N*(B*Real.exp (-c*‖Y‖^2))/r^D)*
-          ((max 1 ‖W.toContinuousLinearMap‖)^J*(vs.length*((max 1 (Real.sqrt (2*(1:ℝ))))^J*((A*(coframeGrowth W)^D)*r^D))))) := by
+      _ ≤ (d:ℝ)^4*((2:ℝ)^J*(ρ^N*(B*Real.exp (-c*‖Y‖^2))/r^«D»)*
+          ((max 1 ‖W.toContinuousLinearMap‖)^J*(vs.length*((max 1 (Real.sqrt (2*(1:ℝ))))^J*((A*(coframeGrowth W)^«D»)*r^«D»))))) := by
         gcongr <;> first | exact fg | positivity
-      _ = _ := by field_simp [pow_ne_zero D rpos.ne'] <;> ring
+      _ = _ := by field_simp [pow_ne_zero «D» rpos.ne'] <;> ring
   · intro y _
     rw [pulledPrimary_scalar]
     simp only [Function.comp_apply,Pi.smul_apply,Complex.real_smul,Complex.ofReal_pow,
@@ -256,14 +256,14 @@ space. Both channels obey this formula, using their own fixed synthesis
 operators. The second derivative scale is implicit only in the native
 width v≤d², while the cutoff gradient costs ρ/d. -/
 def whitenedCutStressPrice {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-    (j : S ≃ₗ[ℝ] SymmetricSquare X₀) (W : X₀ ≃L[ℝ] X₀) (J N D length : ℕ) (i : Bool)
+    (j : S ≃ₗ[ℝ] SymmetricSquare X₀) (W : X₀ ≃L[ℝ] X₀) (J N «D» length : ℕ) (i : Bool)
     (d ρ B c A cut : ℝ) (Y : X₀) : ℝ :=
   ‖integerFeedbackStressRead j‖*((2:ℝ)^J*((ρ/d)*cut)*
-    (channelBasisPrice n i*physicalAnnulusPrice W J N D length d ρ B c A Y))
+    (channelBasisPrice n i*physicalAnnulusPrice W J N «D» length d ρ B c A Y))
 
-private theorem physicalAnnulusPrice_nonnegative (W : X₀ ≃L[ℝ] X₀) (J N D length : ℕ)
+private theorem physicalAnnulusPrice_nonnegative (W : X₀ ≃L[ℝ] X₀) (J N «D» length : ℕ)
     (d ρ B c A : ℝ) (Y : X₀) (hr : 0≤ρ) (hB : 0≤B) (hA : 0≤A) :
-    0≤physicalAnnulusPrice W J N D length d ρ B c A Y := by
+    0≤physicalAnnulusPrice W J N «D» length d ρ B c A Y := by
   unfold physicalAnnulusPrice coframeGrowth
   positivity
 
@@ -278,7 +278,7 @@ theorem exists_whitened_cut_stress {P S : Type*} [TopologicalSpace P]
     (regH : ∀ i j,ContinuousOn (fun p => H p i j) K) (regξ : ContinuousOn ξ K)
     (symm : ∀ p∈K,(H p).transpose=H p) (pos : ∀ p∈K,(phaseImaginaryWeight (H p)).PosDef)
     (j : S ≃ₗ[ℝ] SymmetricSquare X₀) (χ : X₀ → ℝ) (compact : HasCompactSupport χ)
-    (smooth : ContDiff ℝ ∞ χ) (plateau : ∀ y : X₀,‖y‖<1 → χ y=1) (J N D : ℕ) :
+    (smooth : ContDiff ℝ ∞ χ) (plateau : ∀ y : X₀,‖y‖<1 → χ y=1) (J N «D» : ℕ) :
     ∃ c : ℝ,0<c ∧ ∃ B : ℝ,0<B ∧ ∃ cut : ℝ,0≤cut ∧ ∀ p (hp : p∈K),∀ z x : X₀,∀ v d b : Pos,
       (d:ℝ)≤1 → (d:ℝ)≤b → (v:ℝ)≤(d:ℝ)^2 → ∀ ρ∈Icc (0:ℝ) 1,∀ vs : List Col₀,∀ A : ℝ,0≤A →
       let W := physicalCoframe (H p) (symm p hp) (pos p hp)
@@ -286,11 +286,11 @@ theorem exists_whitened_cut_stress {P S : Type*} [TopologicalSpace P]
       let c₀ := pulledPrimary (H p) (symm p hp) (pos p hp) (ξ p) z d vs
       let θ := observationCut χ z d ρ
       (∀ f∈normalizeHistory ((b:ℝ):ℂ) vs,∀ a,SpatialObserverJet J Y
-        (fun y => eval (fun i => (y i:ℂ)) (f a)) (A*(1+‖Y‖)^D)) →
+        (fun y => eval (fun i => (y i:ℂ)) (f a)) (A*(1+‖Y‖)^«D»)) →
       ForcingJet J v univ {x} θ cut ∧ ∀ i : Bool,ForcingJet J v univ {x}
         (cutoffStress j θ (covectorChannel i c₀))
-        (whitenedCutStressPrice j W J N D vs.length i d ρ B c A cut (primaryOffset z d x)) := by
-  obtain ⟨c,hc,B,hB,phase⟩ := exists_physical_annular_carrier K ck H ξ regH regξ symm pos J N D
+        (whitenedCutStressPrice j W J N «D» vs.length i d ρ B c A cut (primaryOffset z d x)) := by
+  obtain ⟨c,hc,B,hB,phase⟩ := exists_physical_annular_carrier K ck H ξ regH regξ symm pos J N «D»
   obtain ⟨cut,hcut,all⟩ := exists_observation_cut_prices χ compact smooth J
   refine ⟨c,hc,B,hB,cut,hcut,?_⟩
   intro p hp z x v d b d1 db native ρ hr vs A hA W Y c₀ θ amp
@@ -298,7 +298,7 @@ theorem exists_whitened_cut_stress {P S : Type*} [TopologicalSpace P]
   have purchased := all z x v d vd ρ hr
   refine ⟨purchased.1,?_⟩
   intro i
-  let fee := whitenedCutStressPrice j W J N D vs.length i d ρ B c A cut (primaryOffset z d x)
+  let fee := whitenedCutStressPrice j W J N «D» vs.length i d ρ B c A cut (primaryOffset z d x)
   by_cases inner : ‖ρ • primaryOffset z d x‖<1
   · have cont : Continuous (fun y : X₀ => ρ • primaryOffset z d y) :=
       ((continuous_id.sub continuous_const).const_smul (d:ℝ)⁻¹).const_smul ρ
@@ -313,7 +313,7 @@ theorem exists_whitened_cut_stress {P S : Type*} [TopologicalSpace P]
     have reg : ContDiff ℝ ∞ (cutoffStress j θ (covectorChannel i c₀)) :=
       (integerFeedbackStressRead j).contDiff.comp
         ((cutoffSymmetricProduct.contDiff.comp (sc.fderiv_right (by simp))).clm_apply sh)
-    have ha := physicalAnnulusPrice_nonnegative W J N D vs.length d ρ B c A (primaryOffset z d x) hr.1 hB.le hA
+    have ha := physicalAnnulusPrice_nonnegative W J N «D» vs.length d ρ B c A (primaryOffset z d x) hr.1 hB.le hA
     have pc := channelBasisPrice_nonnegative n i
     have nonneg : 0≤fee := by dsimp only [fee,whitenedCutStressPrice]; positivity
     apply pointJet J v univ x _ fee reg.contDiffOn nonneg
@@ -321,7 +321,7 @@ theorem exists_whitened_cut_stress {P S : Type*} [TopologicalSpace P]
     rw [(vanishes.iteratedFDeriv ℝ k).eq_of_nhds,iteratedFDeriv_fun_zero,Pi.zero_apply,norm_zero,mul_zero]
     exact nonneg
   · have cap := phase p hp z x v d d1 native ρ hr.1 (le_of_not_gt inner)
-    have scalar := pulledPrimary_annular_component (H p) (symm p hp) (pos p hp) (ξ p) z x v d b vd db J N D
+    have scalar := pulledPrimary_annular_component (H p) (symm p hp) (pos p hp) (ξ p) z x v d b vd db J N «D»
       ρ B c A hr.1 hB.le hA vs amp cap
     have raw := covectorChannel_jet i c₀ J v univ isOpen_univ x (mem_univ _) _ scalar
     exact cutoffStress_jet j θ (covectorChannel i c₀) J v univ {x} isOpen_univ (subset_univ _) _ _
@@ -442,7 +442,7 @@ menu, followed by the true local Riesz geometry at the selected site. The
 coefficient menu and cancellation belong to one list. The only two
 spatial sources on the final right hand side are its uncut stress and its
 differentiated observation cutoff. -/
-theorem exists_material_cut_metric_native_price (J s N D : ℕ) (K : Set Θ) (ck : IsCompact K)
+theorem exists_material_cut_metric_native_price (J s N «D» : ℕ) (K : Set Θ) (ck : IsCompact K)
     (H : Θ → Matrix I₀ I₀ ℂ) (ξ : Θ → StrongDual ℝ X₀) (regH : ∀ i j,ContinuousOn (fun p => H p i j) K)
     (regξ : ContinuousOn ξ K) (symm : ∀ p∈K,(H p).transpose=H p)
     (pos : ∀ p∈K,(phaseImaginaryWeight (H p)).PosDef)
@@ -466,12 +466,12 @@ theorem exists_material_cut_metric_native_price (J s N D : ℕ) (K : Set Θ) (ck
         ∀ vs : List Col₀,vs.length=s+1 → CoefficientsVanish (T.operators 1 H' (W z)) vs →
         ∀ L : ℝ,0≤L →
         let Y := primaryNormalized 1 (W z) d (W x)
-        let prof := L*(1+‖Y‖)^D
+        let prof := L*(1+‖Y‖)^«D»
         PrimaryColumnJets J 1 H' Y b vs prof →
         let f := pulledPrimary (H p) (symm p hp) (pos p hp) (ξ p) z d vs
         let θ := observationCut χ z d ρ
         let M₀ := (max 1 ‖W.toContinuousLinearMap‖)^J*physicalPrimaryStressPrice J s 1 H' ξ' (W z) (W x) d v b C C₀ prof
-        ∀ i : Bool,let tail := whitenedCutStressPrice D₀.stress W J N D vs.length i d ρ B c L cut (primaryOffset z d x)
+        ∀ i : Bool,let tail := whitenedCutStressPrice D₀.stress W J N «D» vs.length i d ρ B c L cut (primaryOffset z d x)
           ForcingJet J v O {x} (cutoffStress D₀.stress θ (covectorChannel i f)) tail ∧
           ∀ u w : X₀,let t := D₀.stress.symm (symmetricSquareProduct X₀ u w)
             let base := |2*σ|*∑ _a : κ,(2:ℝ)^J*(‖t‖*P)*M₀
@@ -481,7 +481,7 @@ theorem exists_material_cut_metric_native_price (J s N D : ℕ) (K : Set Θ) (ck
   intro G str
   obtain ⟨C,hC,buy⟩ := exists_primary_array_price n J κ
   obtain ⟨c,hc,B,hB,cut,hcut,truncation⟩ := exists_whitened_cut_stress K ck H ξ regH regξ symm pos D₀.stress
-    χ compact smooth plateau J N D
+    χ compact smooth plateau J N «D»
   refine ⟨C,hC,c,hc,B,hB,cut,hcut,?_⟩
   intro p hp z hz basis W H' ξ' rows T
   obtain ⟨O,op,here,inD,geometry⟩ := material_whitened_stress_metric_price D₀ J s C buy z hz basis
