@@ -200,12 +200,9 @@ theorem MaterialKernelPatch.ordinary_fast_entry
     (basis.coord i).toContinuousLinearMap names normal e
   rw [P.ordinaryBasisSquare_tangent b basis p.2 hs i] at read
   let W : Nrm k.1.1 := ⟨val.2,P.gaussianSpeedPacket_normal b p _ _ _⟩
-  have eq : physicalWeakReader (f := f) k.1.1 names normal e val.2 =
-      weakNormalCovector names normal e W := by
-    change physicalWeakReader (f := f) k.1.1 names normal e (W:Amb)=_
-    rw [physicalWeakReader_on_normal]
-  change _=paidNormalCovector names e val.1+physicalWeakReader (f := f) k.1.1 names normal e val.2
-  rw [eq]
+  change _ = paidNormalCovector names e val.1 +
+    weakNormalCovector names normal e ((Nrm k.1.1).orthogonalProjectionOnto (W : Amb))
+  rw [(Nrm k.1.1).orthogonalProjectionOnto_mem_subspace_eq_self W]
   exact read
 
 /-- Moving rows as measured entries. A different unregulated tangent basis at
