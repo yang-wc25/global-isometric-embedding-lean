@@ -85,7 +85,10 @@ theorem registered_funded_wave_compact_budget (b : Basis (Fin n) ℝ (Eu n)) (K 
   have nbh := op.mem_nhds (inside hy)
   have hpulse : DifferentiableAt ℝ pulse x := (hp.contDiffAt nbh).differentiableAt (by simp)
   have hratio : DifferentiableAt ℝ (fun z => pulse z / r) x := by
-    simpa only [div_eq_mul_inv] using hpulse.mul (differentiableAt_const (r⁻¹))
+    rw [show (fun z => pulse z / r) = pulse * (fun _ => r⁻¹) by
+      funext z
+      exact div_eq_mul_inv (pulse z) r]
+    exact hpulse.mul (differentiableAt_const (r⁻¹))
   have arg : DifferentiableAt ℝ (fun z : Eu n => (z,pulse z/r)) x :=
     differentiableAt_id.prodMk hratio
   have oldReg : DifferentiableAt ℝ (old i h r) x :=
