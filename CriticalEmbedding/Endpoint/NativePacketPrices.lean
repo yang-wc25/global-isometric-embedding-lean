@@ -885,6 +885,35 @@ def nativeTangentPrices (r : PacketWidth) (R : MainPacket.Event Lab d → ℝ) (
   rTransport := fun _ => r
   rAccel := fun _ => r
 
+private theorem tangent_packet_price_of_lift (w : Window Reg Lab Donor Copy n d N)
+    (r : PacketWidth) (R : MainPacket.Event Lab d → ℝ) (L : ℝ) (U : Set (Eu n))
+    (opened : IsOpen U) (obs : w.point '' w.observations ⊆ U)
+    (ratio : (w.scale:ℝ)/(r:ℝ)≤w.t)
+    (lift : Eu n → Eu n →L[ℝ] Eu N)
+    (hlift : JetBudget (J+1) r U (w.point '' w.observations) lift L)
+    (cov : ∀ o, JetBudget (J+1) r U (w.point '' w.observations)
+      (w.main.paidCovector w.plan w.receiverSize w.receiverFirst o) (R o)) :
+    (nativeTangentPrices (n:=n) r R L).Valid
+      (w.main.tangent w.plan w.receiverSize w.receiverFirst lift)
+      J U w.observations w.center w.scale w.t := by
+  refine ⟨fun _ => ⟨ratio,ratio,ratio⟩,?_,fun _ => hlift,?_⟩
+  · intro o
+    change JetBudget (J+1) r U (w.point '' w.observations) (fun _ : Eu n => (1 : ℝ)) 1
+    refine ⟨contDiffOn_const,zero_le_one,?_⟩
+    intro j _ x _
+    cases j with
+    | zero => simp
+    | succ j => simp [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero j)]
+  · intro o
+    let A := tangentHalfSlot (n:=n) (MainPacket.eventSine o)
+    let ξ := w.main.paidCovector w.plan w.receiverSize w.receiverFirst o
+    have eq : (w.main.tangent w.plan w.receiverSize w.receiverFirst lift).accel o = A ∘ ξ :=
+      funext (tangentHalfSlot_reads w.main w.plan w.receiverSize w.receiverFirst lift o)
+    change JetBudget (J+1) r U (w.point '' w.observations)
+      ((w.main.tangent w.plan w.receiverSize w.receiverFirst lift).accel o) (‖A‖ * R o)
+    rw [eq]
+    exact packet_linear_price (J := J+1) (r := r) (f := ξ) opened obs A (cov o)
+
 theorem nativeTangentPrices_valid
     (w : Window Reg Lab Donor Copy n d N) (st : State M N) (loc : State (Eu n) N)
     (e : OpenPartialHomeomorph M (Eu n)) (he : e∈IsManifold.maximalAtlas (IM n) ∞ M)
@@ -901,29 +930,20 @@ theorem nativeTangentPrices_valid
     let v := withNativeTangentLift {w with old:=nativePosition physical w.center w.scale,oldPrice:=C, tangentPrices:=nativeTangentPrices (n:=n) r R L}
     v.tangentPrices.Valid v.tangent J U v.observations v.center v.scale v.t := by
   intro L physical v
+  change (nativeTangentPrices (n:=n) r R L).Valid
+    (w.main.tangent w.plan w.receiverSize w.receiverFirst v.lift)
+    J U w.observations w.center w.scale w.t
   have obs : w.point '' w.observations⊆U := by rintro x ⟨y,hy,rfl⟩; exact points (observed hy)
   have idn := (native_window_old_prices (J:=J) w st loc e he U opened inside read reg nativeOpen observed points
     r small C hC paid).2.2
   have der : WeightedJetBound (J+1) r U (fderiv ℝ loc.F) C :=
-    ⟨paid.1,fun j hj x hx => paid.2 j (by omega) x hx⟩
+    ⟨paid.1,fun j hj x hx => paid.2 j (Nat.le.step hj) x hx⟩
   have actual := actual_lift_material_price (J:=J+1) loc.F U opened reg B a C ha hC gap r der
   have lift : JetBudget (J+1) r U (w.point '' w.observations) v.lift L :=
-    packet_price_congr (g := fun x => freeGramRightInverse (fderiv ℝ loc.F x))
+    packet_price_congr (f := v.lift) (g := fun x => freeGramRightInverse (fderiv ℝ loc.F x))
       opened obs (fun x hx => idn x hx)
       ⟨actual.1.of_le (by simp),actual.2.1,fun j hj x hx => actual.2.2 j hj x (obs hx)⟩
-  refine ⟨fun _ => ⟨ratio,ratio,ratio⟩,?_,fun _ => lift,?_⟩
-  · intro o
-    change JetBudget (J+1) r U (w.point '' w.observations) (fun _ : Eu n => (1 : ℝ)) 1
-    refine ⟨contDiffOn_const,zero_le_one,?_⟩
-    intro j _ x _
-    cases j with
-    | zero => simp
-    | succ j => simp [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero j)]
-  · intro o
-    exact packet_price_congr (f := v.tangent.accel o)
-      (g := tangentHalfSlot (n:=n) (MainPacket.eventSine o) ∘ w.main.paidCovector w.plan w.receiverSize w.receiverFirst o)
-      opened obs (fun x _ => tangentHalfSlot_reads v.main v.plan v.receiverSize v.receiverFirst v.lift o x)
-      (packet_linear_price opened obs (tangentHalfSlot (MainPacket.eventSine o)) (cov o))
+  exact tangent_packet_price_of_lift (J:=J) w r R L U opened obs ratio v.lift lift cov
 
 end TangentPrice
 
