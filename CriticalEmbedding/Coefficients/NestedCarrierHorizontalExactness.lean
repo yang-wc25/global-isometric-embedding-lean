@@ -29,7 +29,7 @@ variable {E Z : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
 local notation "Rect" => OriginalRectangle E Z good
 local notation "Γ" => actualNodes (Z := Z) τ good «π» same
 
-variable (bad : ∀ x,«π» x∉good) (charts : ∀ x,∃ R : Rect,R.atPoint=«π» x)
+variable (bad : ∀ x,«π» x∉good) (charts : ∀ x,∃ R : OriginalRectangle E Z good,R.atPoint=«π» x)
 
 include bad charts in
 /-- Every generator that survives linear cancellation after subdivision
@@ -47,7 +47,7 @@ theorem supported_refinement (z : Raw τ Γ r k) :
   let pick : Simplex X k → Option Rect := fun γ => lower (trace «π» γ)
   refine ⟨pick,N,fun γ => congrArg lower (trace_flip «π» τ same γ),?_⟩
   intro m hm
-  let T := Finsupp.supported ℤ ℤ (setOf fun s : Atom τ Γ r k => Enabled τ Γ pick s)
+  let T := Finsupp.supported ℤ ℤ (Set.ofPred fun s : Atom τ Γ r k => Enabled τ Γ pick s)
   have each (s : Atom τ Γ r k) (hs : s∈z.support) :
       onSheets τ Γ (fun Y => refineChain Y m k) r (gen τ Γ s)∈T := by
     let a := liftAtom τ Γ s
@@ -139,7 +139,7 @@ theorem subdivided_augmentation_surjective (q : ChainGroup τ k) :
     simp only [startValue,pick,dif_pos hit,dif_pos inside,forgetRaw_gen] <;> rfl
   let diff := (forgetRaw τ Γ k).comp (startRaw τ Γ pick)-LinearMap.id
   have hz : w∈diff.ker :=
-    map_supported (setOf fun γ : Simplex X k => ∃ x,range (TopCat.toSSetObjEquiv X _ γ)⊆U x)
+    map_supported (Set.ofPred fun γ : Simplex X k => ∃ x,range (TopCat.toSSetObjEquiv X _ γ)⊆U x)
       diff.ker LinearMap.id (fun γ hγ => sub_eq_zero.mpr (lifts γ hγ)) w (smallN m hm)
   exact ⟨project τ Γ 0 k (startRaw τ Γ pick w),congrArg (projection τ k) (sub_eq_zero.mp hz)⟩
 #print axioms supported_refinement
