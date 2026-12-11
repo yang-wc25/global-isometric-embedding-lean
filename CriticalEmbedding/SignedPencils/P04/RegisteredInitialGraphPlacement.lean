@@ -15,7 +15,7 @@ namespace CriticalEmbedding.SignedPencils.P04
 open Bundle Manifold Module Set GlobalEmbedding.Paper GlobalEmbedding.NormalPolar
 open CriticalEmbedding.Endpoint CriticalEmbedding.Reference CriticalEmbedding.Stress CriticalEmbedding.Installation
 open CriticalEmbedding.Installation.FiniteInstallationFamily
-open scoped BigOperators Classical InnerProductSpace ContDiff MatrixOrder
+open scoped BigOperators Classical InnerProductSpace ContDiff
 
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 variable {M : Type*} {n : ℕ} [TopologicalSpace M] [ChartedSpace (Eu n) M] [IsManifold 𝓘(ℝ,Eu n) ∞ M]
@@ -23,13 +23,18 @@ local notation "IM" => 𝓘(ℝ,Eu n)
 local notation "Hdim" => 2*n-1
 local notation "Vdim" => (n-2)*(n-1)/2
 
+private local instance (priority := high) {d : ℕ} (S : Submodule ℝ (Eu d)) :
+    S.HasOrthogonalProjection :=
+  @Submodule.HasOrthogonalProjection.ofCompleteSpace ℝ (Eu d) _ _ _ S (FiniteDimensional.complete ℝ S)
+
 /-- The original horizontal injection followed by the original nearby
 normal polar used by the reference spray, at the same material point. -/
 def initialGraphReferencePlacement (hn : 7≤n) (u fRef : M → Eu Hdim)
     (hgap : ∀ x, ‖(normalSpace (I:=IM) u x).starProjection - (normalSpace (I:=IM) fRef x).starProjection‖ < 1)
     (x : M) : normalSpace (I:=IM) fRef x →ₗᵢ[ℝ] Eu (criticalDim n) :=
   ((criticalGraphCoordinates n hn).toLinearIsometry.comp (graphLeft Hdim Vdim)).comp
-    ((normalSpace (I:=IM) u x).subtypeₗᵢ.comp (actualNormalPolarEquiv _ _ (hgap x)).toLinearIsometry)
+    ((normalSpace (I:=IM) u x).subtypeₗᵢ.comp
+      (actualNormalPolarEquiv (normalSpace (I:=IM) u x) (normalSpace (I:=IM) fRef x) (hgap x)).toLinearIsometry)
 
 def initialGraphVerticalRead (hn : 7≤n) (u : M → Eu Hdim) (height : M → Eu (2*n+1)) (δ : ℝ) (x : M) :
     Eu Vdim →L[ℝ] Eu (criticalDim n) :=
@@ -51,10 +56,10 @@ theorem initialGraphReferencePlacement_range (hn : 7≤n) (u fRef : M → Eu Hdi
   let H := (criticalGraphCoordinates n hn).toLinearIsometry.comp (graphLeft Hdim Vdim)
   let L := normalSpace (I:=IM) u x
   let S := normalSpace (I:=IM) fRef x
-  let D := normalSpace (I:=IM) (initialCriticalGraph hn δ u height) x ⊓
+  let W := normalSpace (I:=IM) (initialCriticalGraph hn δ u height) x ⊓
     (initialGraphVerticalRead hn u height δ x).toLinearMap.rangeᗮ
   let polar := actualNormalPolarEquiv L S (hgap x)
-  have proj : D.starProjection =
+  have proj : W.starProjection =
       H.toContinuousLinearMap.comp (L.starProjection.comp H.toContinuousLinearMap.adjoint) :=
     (referenceNormalSpray_initialCriticalGraph_residualProjection hn u height δ hu hi hb).1 x
   have fix (v : Eu Hdim) : H.toContinuousLinearMap.adjoint (H v) = v :=
@@ -63,19 +68,22 @@ theorem initialGraphReferencePlacement_range (hn : 7≤n) (u fRef : M → Eu Hdi
   intro z
   constructor
   · rintro ⟨a,rfl⟩
-    change H (polar a).val ∈ D
-    apply D.starProjection_eq_self_iff.mp
+    change H (polar a).val ∈ W
+    apply W.starProjection_eq_self_iff.mp
     rw [proj]
     change H (L.starProjection (H.toContinuousLinearMap.adjoint (H (polar a).val))) = H (polar a).val
     rw [fix,L.starProjection_eq_self_iff.mpr (polar a).property]
   · intro hz
-    have hp : D.starProjection z = z := D.starProjection_eq_self_iff.mpr hz
+    have hp : W.starProjection z = z := W.starProjection_eq_self_iff.mpr hz
     let y : L := ⟨L.starProjection (H.toContinuousLinearMap.adjoint z),L.starProjection_apply_mem _⟩
     refine ⟨polar.symm y,?_⟩
     change H (polar (polar.symm y)).val = z
     rw [polar.apply_symm_apply]
     rw [proj] at hp
     exact hp
+
+section PolarColumn
+open scoped MatrixOrder
 
 /-- The polar column is formed from the actual projected vertical
 basis vectors. Membership of all its named columns requires no further
@@ -90,6 +98,8 @@ theorem registeredVerticalPolarColumn_mem {a b : ℕ} (V : Eu a →L[ℝ] Eu b) 
   apply Submodule.sum_mem
   intro h _
   exact V.toLinearMap.range.smul_mem _ ⟨_,rfl⟩
+
+end PolarColumn
 
 /-- Restrict the same published reference isometry to the actual C51
 residual. The finite names identify only the initial measured and pulse
@@ -111,6 +121,7 @@ def registeredInitialGraphWeakPlacement {m k : ℕ} (hn : 7≤n) (u fRef : M →
   have held : Submodule.span ℝ (Set.range (fun i => initialRegisteredAxis cols i x)) ≤ V.toLinearMap.range := by
     apply Submodule.span_le.mpr
     rintro _ ⟨i,rfl⟩
+    dsimp only
     rw [names i]
     exact registeredVerticalPolarColumn_mem V (order i)
   have mem (z) : J z ∈ initialRegisteredResidual (n:=n) F cols x := by
