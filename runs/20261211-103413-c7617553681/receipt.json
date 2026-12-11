@@ -1,0 +1,134 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-1796985253785",
+  "timestamp_utc": "2026-12-11T10:41:50Z",
+  "commit_sha": "bcadb4681ee9648044fba652d4a22aad09248217",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 5,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.PhysicalCommonMaterialPurchase"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.PhysicalIterationStandard.MaterialFactorySupply.of_fixedMomentMenu",
+    "CriticalEmbedding.Convergence.PhysicalIterationStandard.exists_fixedMoment_material_factory",
+    "CriticalEmbedding.Convergence.PhysicalIterationStandard.exists_reconstructed_fixedMoment_material_factory",
+    "CriticalEmbedding.Convergence.quarticReturnAvailable_of_terminal_material_on_blocks",
+    "CriticalEmbedding.Convergence.exists_prepaid_material_installation_run_with_metric",
+    "CriticalEmbedding.Convergence.exists_short_seed_prepaid_material_run_with_metric",
+    "CriticalEmbedding.Convergence.exists_short_seed_prepaid_material_run_of_smooth_prefix",
+    "CriticalEmbedding.Convergence.CommonGridTerminalHistory.exists_paid_stages",
+    "CriticalEmbedding.Convergence.PhysicalIterationStandard.TerminalRunSupply.paid",
+    "CriticalEmbedding.Convergence.exists_short_seed_terminal_material_run_of_smooth_prefix",
+    "CriticalEmbedding.Convergence.exists_short_seed_chart_priced_terminal_material_run_with_metric",
+    "CriticalEmbedding.Convergence.CommonGridTerminalHistory.of_fourth_source_geometry",
+    "CriticalEmbedding.Convergence.CommonGridFourthNormalMeans.materialMean",
+    "CriticalEmbedding.Convergence.CommonGridTerminalWordGeometry.with_sampled_fourth_tensor",
+    "CriticalEmbedding.Convergence.NativeGridSeedCosts.reserveFourthNormalMovement",
+    "CriticalEmbedding.Convergence.NativeGridSeedCosts.reserveFourthNormalMovementFor",
+    "CriticalEmbedding.Convergence.NativeGridSeedCosts.reserveFourthNormalMovement_install_mean_rates",
+    "CriticalEmbedding.Convergence.prepaid_fourth_normal_movement",
+    "CriticalEmbedding.Convergence.CommonGridTerminalWordGeometry.with_prepaid_exact_fourth_tensor",
+    "CriticalEmbedding.Convergence.CommonGridTerminalFourthSourceGeometry.of_fourth_normal_means",
+    "CriticalEmbedding.Convergence.PhysicalIterationStandard.TerminalRunSupply.of_fourth_source_geometry",
+    "CriticalEmbedding.Convergence.exists_short_seed_chart_priced_terminal_run_with_fourth_source",
+    "CriticalEmbedding.Convergence.exists_short_seed_fixed_height_terminal_run_with_fourth_source",
+    "CriticalEmbedding.Convergence.exists_short_seed_small_residual_terminal_run_with_fourth_source",
+    "CriticalEmbedding.Convergence.CommonGridFourthSourceStages.exists_paid_history",
+    "CriticalEmbedding.Convergence.PhysicalIterationStandard.MaterialFactorySupply.paid",
+    "CriticalEmbedding.Convergence.exists_short_seed_small_residual_terminal_run_of_material_factory",
+    "CriticalEmbedding.Convergence.exists_short_seed_terminal_material_run_with_initial_jet_bounds",
+    "CriticalEmbedding.Convergence.exists_short_seed_terminal_material_run_with_late_prices",
+    "CriticalEmbedding.Convergence.exists_raw_metricRowRightInverse_value_price",
+    "CriticalEmbedding.Convergence.MixedIntegerWord.Raw.adjoint_floor",
+    "CriticalEmbedding.Convergence.MixedIntegerWord.Raw.forcingRowJet_of_value",
+    "CriticalEmbedding.Convergence.MixedIntegerWord.Raw.positive_row_jets",
+    "CriticalEmbedding.Convergence.MixedIntegerWord.Raw.eq_materialShapeRow",
+    "CriticalEmbedding.Convergence.MixedIntegerWord.Raw.rowValue_of_dividedHessian",
+    "CriticalEmbedding.Convergence.ForcingJet.metricKernelProjection_of_rows",
+    "CriticalEmbedding.Convergence.MixedIntegerWord.RestoredGridHermiteJets.metricProjectedTests",
+    "CriticalEmbedding.Convergence.MixedIntegerWord.RestoredGridHermiteJets.metricProjectedTests_of_rows",
+    "CriticalEmbedding.Convergence.exists_raw_metricProjectedTests",
+    "CriticalEmbedding.Convergence.exists_raw_metricProjectedTests_of_row_value",
+    "CriticalEmbedding.Convergence.exists_raw_metricProjectedTests_of_rates",
+    "CriticalEmbedding.Convergence.exists_raw_metricKernelProjection_jet_price",
+    "CriticalEmbedding.Convergence.exists_prepaid_stage_projected_source_price",
+    "CriticalEmbedding.Convergence.exists_prepaid_projected_source_price_before_cuts",
+    "CriticalEmbedding.Convergence.exists_prepaid_varying_projected_source_price",
+    "CriticalEmbedding.Convergence.exists_compact_menu_stage_source_prices",
+    "CriticalEmbedding.Convergence.MixedStageInput.purchased_grid_metric_source_price",
+    "CriticalEmbedding.Convergence.CommonGridMaterialData.purchased_row_grid_metric_source_price",
+    "CriticalEmbedding.Convergence.BufferedScalarAtlas.prescribedStressMetricMenu",
+    "CriticalEmbedding.Convergence.MixedIntegerWord.purchased_prescribed_stress_source_price",
+    "CriticalEmbedding.Convergence.PhysicalIterationStandard.exists_common_material_quartic_with_projected_source_prices",
+    "CriticalEmbedding.Convergence.PhysicalIterationStandard.exists_common_material_quartic_with_metric_menu_source_prices",
+    "CriticalEmbedding.Convergence.CommonGridPrimitiveStages.exists_history_with_purchased_rows",
+    "CriticalEmbedding.Convergence.exists_stage_metricProjectedTests",
+    "CriticalEmbedding.Convergence.exists_uniform_stage_metricProjectedTests",
+    "CriticalEmbedding.Convergence.exists_grid_word_untransport_L2_price",
+    "CriticalEmbedding.Convergence.exists_grid_word_untransport_rectangle_price",
+    "CriticalEmbedding.Convergence.exists_grid_word_untransport_jet_price",
+    "CriticalEmbedding.Convergence.exists_grid_word_restored_jet_price",
+    "CriticalEmbedding.Convergence.exists_material_grid_return_restored_jets",
+    "CriticalEmbedding.Convergence.exists_common_material_stage_with_restored_jets",
+    "CriticalEmbedding.Convergence.PhysicalIterationStandard.exists_common_material_quartic_with_fixed_restored_jets",
+    "CriticalEmbedding.Convergence.PhysicalIterationStandard.exists_common_material_quartic_with_restored_jets",
+    "CriticalEmbedding.Convergence.CommonGridMaterialData.exists_stage_preserving_geometry",
+    "CriticalEmbedding.Convergence.CommonGridMaterialData.words_with_receipt",
+    "CriticalEmbedding.Convergence.CommonGridMaterialData.of_terminal_mean_geometry",
+    "CriticalEmbedding.Convergence.PhysicalIterationStandard.exists_prepaid_terminal_material_stages",
+    "CriticalEmbedding.Convergence.MaterialGridWordReceipt.row_of_composed_frame",
+    "CriticalEmbedding.Convergence.CommonGridMaterialData.exists_stage_with_material_rows",
+    "CriticalEmbedding.Convergence.commonMaterialGridCap_spec",
+    "CriticalEmbedding.Convergence.commonMaterialGridCap_fourth_price",
+    "CriticalEmbedding.Convergence.MaterialGridReturn.normalized_fourth_tensor_under_common_cap",
+    "CriticalEmbedding.Convergence.PhysicalIterationStandard.exists_common_material_grid",
+    "CriticalEmbedding.Convergence.CommonGridMaterialData.install",
+    "CriticalEmbedding.Convergence.CommonGridMaterialData.exists_stage_preserving_exponent",
+    "CriticalEmbedding.Convergence.PhysicalIterationStandard.exists_common_material_quartic_with_unit_fourth_source",
+    "CriticalEmbedding.Convergence.PhysicalIterationStandard.exists_common_material_quartic"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/PhysicalCommonMaterialPurchase.lean": {
+      "bytes": 392378,
+      "git_blob_sha": "f0d8fffc9cc621bafc865d4d69921717fe00ba21"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.PhysicalCommonMaterialPurchase",
+      "exit_code": 1,
+      "duration_sec": 439.62,
+      "output_bytes": 2094200
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 483.55
+}
