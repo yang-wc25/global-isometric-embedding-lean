@@ -47,8 +47,8 @@ theorem registered_split_jet_tolerance (e : Y ≃L[ℝ] P × R) (η : ℝ) (hη 
       _ = η := by dsimp [δ]; field_simp [hp.ne']
   refine ⟨δ,hδ,?_⟩
   intro f x a G held residual H V hh hr hv₁ hv₂ hd₁ hd₂
-  let D := (fderiv ℝ held x).prod (fderiv ℝ residual x)
-  have hf : HasFDerivAt f (back.comp D) x := by
+  let «D» := (fderiv ℝ held x).prod (fderiv ℝ residual x)
+  have hf : HasFDerivAt f (back.comp «D») x := by
     have pair := hh.hasFDerivAt.prodMk hr.hasFDerivAt
     have he : f = back ∘ (fun z => (held z,residual z)) :=
       funext fun z => (e.symm_apply_apply (f z)).symm
@@ -69,9 +69,9 @@ theorem registered_split_jet_tolerance (e : Y ≃L[ℝ] P × R) (η : ℝ) (hη 
   · rw [hf.fderiv]
     apply ContinuousLinearMap.opNorm_le_bound _ hη.le
     intro v
-    let z := (back.comp D-G) v
-    have ez : e z = D v - e (G v) := by
-      change e (e.symm (D v)-G v) = _
+    let z := (back.comp «D»-G) v
+    have ez : e z = «D» v - e (G v) := by
+      change e (e.symm («D» v)-G v) = _
       rw [map_sub,e.apply_symm_apply]
     have bound₁ : ‖(e z).1‖ ≤ δ*‖v‖ := by
       rw [ez]
