@@ -23,7 +23,7 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
-open Installation.FiniteInstallationFamily SliceCoordinates NativeStress.ElectedRows
+open Installation.FiniteInstallationFamily NativeStress.ElectedRows
 open CriticalEmbedding.Coefficients.NativeStress.ElectedRows.PacketColumns
 open scoped AtlasParameterInstances
 
@@ -59,13 +59,14 @@ variable (b : Module.Basis (Fin n) ℝ Model) («D» : NativeInventory IM M n po
   (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
+private local instance normalComplete (x : M) : CompleteSpace (Nrm x) := FiniteDimensional.complete ℝ _
 
 open scoped Manifold
 
 local notation "Pulse" => Icc (0:ℝ) 1
 local notation "Label" => Fin (4*n)
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
-local notation "ℓ" => sprayLabel n
+local notation "ℓ" => SliceCoordinates.sprayLabel n
 
 local notation "lo₄" => materialPulseLower 4
 local notation "hi₄" => materialPulseUpper 4
@@ -102,13 +103,13 @@ theorem masterSpeed_in_chart (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
     _ = _ := DFunLike.congr_fun natural (T.symm v)
 
 variable (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
-  (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) (le_of_lt (And.left (And.right (materialPulseInterval 4)))) radius B)
+  (spray : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) (le_of_lt (And.left (And.right (materialPulseInterval 4)))) radius B)
   (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
   (q : Fin (Module.finrank ℝ Raw) → ℝ)
   (rot : OriginalFourRotation b «D» raw z m ρ sf θ d ds δ C code ε (le_of_lt (And.left (And.right (materialPulseInterval 4)))) radius B imm q)
 
 local notation "A" => materialRawDecode (n := n) q
-local notation "Col" => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code (le_of_lt (And.left (And.right (materialPulseInterval 4)))) radius B spray A
+local notation "Col" => SliceCoordinates.electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code (le_of_lt (And.left (And.right (materialPulseInterval 4)))) radius B spray A
 
 /-- For arbitrary material coordinates, without a rotation hypothesis,
 the complete row map is onto exactly when its paid part and its restriction
