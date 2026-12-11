@@ -2399,15 +2399,15 @@ private theorem primaryTaylor_kernel_vector {V : Type*} [NormedAddCommGroup V] [
   refine ⟨sm,sm.of_le (by simp),by positivity,?_⟩
   intro k hk x hx
   by_cases live : ρ • offset x ∈ tsupport χ
-  · have on : ({x}:Set X) ⊆ O := singleton_subset_iff.mpr (seen hx)
+  · have pointInside : ({x}:Set X) ⊆ O := singleton_subset_iff.mpr (seen hx)
     have base := carrier x hx
     have ker : ForcingJet J v O {x} kernel (A/(1+‖offset x‖)^N) :=
       ⟨sk.contDiffOn,sk.contDiffOn.of_le (by simp),base.budget.2⟩
-    have realKer := (ForcingJet.linear op on read ker).increase
+    have realKer := (ForcingJet.linear op pointInside read ker).increase
       (mul_le_of_le_one_left ker.budget.2.1 contract)
-    have product := ForcingJet.bilinear op on (ContinuousLinearMap.lsmul ℝ ℝ)
+    have product := ForcingJet.bilinear op pointInside (ContinuousLinearMap.lsmul ℝ ℝ)
       ContinuousLinearMap.opNorm_lsmul_le realKer (original x hx live)
-    have total := ForcingJet.scale op on mass product
+    have total := ForcingJet.scale op pointInside mass product
     apply (total.budget.2.2 k hk x (mem_singleton x)).trans_eq
     rw [abs_of_nonneg hm]
     have nonzero : 1+‖offset x‖ ≠ 0 := by positivity
