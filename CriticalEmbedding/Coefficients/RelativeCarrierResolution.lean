@@ -19,6 +19,7 @@ namespace CriticalEmbedding.Coefficients.RelativeCarrierResolution
 open CategoryTheory CategoryTheory.Limits HomologicalComplex Function Set
 open SingularSubdivision.Realization SingularSubdivision.SmallChains
 open SingularChainComparison NestedNormalFlags
+open TwoOpenExcision (inside)
 open scoped Classical BigOperators
 
 variable {M : TopCat.{0}} (G : Set M) {I : Type} [Preorder I] (room : I →o Set M)
@@ -117,21 +118,24 @@ theorem commute (r k : ℕ) (q : Group G room (r+1) (k+1)) :
 def diagonal (n : ℕ) : Submodule ℤ ((r k : ℕ) → Group G room r k) where
   carrier := {z | ∀ r k,r+k≠n → z r k=0}
   zero_mem' _ _ _ := rfl
-  add_mem' ha hb r k h := by change _+_=0; rw [ha _ _ h,hb _ _ h,add_zero]
-  smul_mem' a _ ha r k h := by change a • _=0; rw [ha _ _ h,smul_zero]
+  add_mem' ha hb r k h := by
+    simp only [Pi.add_apply, ha r k h, hb r k h, add_zero]
+  smul_mem' a _ ha r k h := by
+    simp only [Pi.smul_apply, ha r k h, smul_zero]
 
 def boundary (n : ℕ) : diagonal G room (n+1) →ₗ[ℤ] diagonal G room n where
   toFun z := ⟨fun r k => horizontal G room r k (z.val (r+1) k)+
       ((-1:ℤ)^r) • vertical G room r k (z.val r (k+1)),by
     intro r k ne
+    change horizontal G room r k (z.val (r+1) k) +
+      ((-1:ℤ)^r) • vertical G room r k (z.val r (k+1)) = 0
     rw [z.property (r+1) k (by omega),z.property r (k+1) (by omega),map_zero,map_zero,smul_zero,add_zero]⟩
   map_add' z w := by
     apply Subtype.ext
     funext r k
     change horizontal G room r k (_+_)+((-1:ℤ)^r) • vertical G room r k (_+_)= _
     rw [map_add,map_add,smul_add]
-    change (_+_)+(_+_)=(_+_)+(_+_)
-    abel
+    exact add_add_add_comm _ _ _ _
   map_smul' a z := by
     apply Subtype.ext
     funext r k
@@ -155,7 +159,10 @@ def total : ChainComplex IntMod ℕ :=
     (fun n => ModuleCat.hom_ext (LinearMap.ext (boundary_squared G room n)))
 
 theorem total_d (n : ℕ) : (total G room).d (n+1) n=ModuleCat.ofHom (boundary G room n) :=
-  ChainComplex.of_d _ _ n
+  by
+    unfold total
+    exact ChainComplex.of_d (fun j : ℕ => ModuleCat.of ℤ (diagonal G room j))
+      (fun j : ℕ => ModuleCat.ofHom (boundary G room j)) n
 
 theorem forget_preserves (k : ℕ) (z : Raw room 0 k) (hz : z∈dropped G room 0 k) :
     NestedCarrierResolution.forgetRaw (𝟙 M) Γ k z∈inside M G k := by
@@ -224,6 +231,7 @@ theorem attach_preserves (v : Flag I r) (z : SingularChain (RoomAt room v) k)
   rw [NestedCarrierResolution.attach_atom]
   apply gen_good
   rintro _ ⟨u,rfl⟩
+  change TopCat.toSSetObjEquiv M _ (SignedSingular.post (SupportedSingular.embed (room (v 0))) σ) u ∈ G
   rw [SignedSingular.post_map]
   exact hσ (mem_range_self u)
 
@@ -252,15 +260,8 @@ theorem localInsert_vertical (v : Flag I r)
 theorem localPush_preserves (v : Flag I r) (z : SingularChain (RoomAt room v) k)
     (hz : z∈inside (RoomAt room v) (localGood G room v) k) :
     SignedSingular.push (SupportedSingular.embed (room (v 0))) k z∈inside M G k := by
-  refine map_supported {s : Simplex (RoomAt room v) k |
-      range (TopCat.toSSetObjEquiv (RoomAt room v) _ s)⊆localGood G room v}
-    (inside M G k) (SignedSingular.push (SupportedSingular.embed (room (v 0))) k) ?_ z hz
-  intro σ hσ
-  rw [SignedSingular.push_atom]
-  apply Finsupp.single_mem_supported ℤ 1
-  rintro _ ⟨u,rfl⟩
-  rw [SignedSingular.post_map]
-  exact hσ (mem_range_self u)
+  exact SignedCoverNaturality.ordinary_push_inside (SupportedSingular.embed (room (v 0)))
+    (localGood G room v) G (fun _ hx => hx) z hz
 
 def localPush (v : Flag I r) (k : ℕ) :
     RelativeSmallChains.FullGroup (localGood G room v) k →ₗ[ℤ] RelativeSmallChains.FullGroup G k :=
