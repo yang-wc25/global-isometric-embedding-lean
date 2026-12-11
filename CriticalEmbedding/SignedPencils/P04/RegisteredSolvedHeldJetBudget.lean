@@ -102,12 +102,12 @@ theorem registered_solved_carried_held_jet_budget {S : Type*} [NormedAddCommGrou
     apply ContDiffOn.sum
     intro j _
     by_cases h : target j=i
-    · simpa [h] using ((hc j).comp_contMDiffOn hfoot).contDiffOn
+    · simpa [h, Function.comp_def] using ((hc j).comp_contMDiffOn hfoot).contDiffOn
     · simpa [h] using (contDiffOn_const (s:=U) (c:=(0:ℝ)) : ContDiffOn ℝ ∞ (fun _ => (0:ℝ)) U)
   have hW i e : ContDiffOn ℝ ∞ (amplitude i e) U := (contDiffOn_const.mul (hsite (order i))).mul contDiffOn_const
   have hDi (i) : ContDiffOn ℝ ∞ (fun a : Eu n × ℝ => diagonal i a.1 (a.2 : Real.Angle)) (U ×ˢ univ) := by
     let b := fun (j : Fin (m+1)) => ContDiffOn ℝ ∞
-      (fun a : Eu n × ℝ => Fin.lastCases (registeredInitialPulseAngle data cols F (inv a.1) (a.2 : Real.Angle))
+      (fun a : Eu n × ℝ => Fin.lastCases (motive := fun _ => ℝ) (registeredInitialPulseAngle data cols F (inv a.1) (a.2 : Real.Angle))
         (fun _ => (1:ℝ)) j) (U ×ˢ univ)
     have all (j : Fin (m+1)) : b j := by
       refine Fin.lastCases ?_ (fun j => ?_) j

@@ -34,7 +34,7 @@ private theorem compactCenter_plateau (K : Set X) (compact : IsCompact K) :
   intro z hz
   apply (η.eventuallyEq_one_of_mem_ball _).eq_of_nhds
   rw [Metric.mem_ball,dist_zero_right]
-  change ‖z‖<|R|+1
+  change ‖z‖ < |R|+1
   linarith [all z hz,le_abs_self R]
 
 /-- All actual joint derivatives of a Gaussian multiplied by the early
@@ -89,7 +89,7 @@ theorem exists_compact_physical_gaussian_mass (K : Set X) (compact : IsCompact K
   refine ⟨1+integral₀+error,by linarith,?_⟩
   intro r d small d1 x S selected
   let sites := physicalLatticeSites L hL r
-  let z := physicalLatticeSite (r:ℝ)
+  let z := physicalLatticeSite (n:=n) (r:ℝ)
   let value := fun i : Ix => Real.exp (-c*‖siteOffset d x (z i)‖^2)
   have cover : S ⊆ sites := by
     intro i hi
@@ -167,7 +167,8 @@ theorem angularSiteJet_broad_bound (F : Wide → B) (sf : ContDiff ℝ ∞ F)
     let b : Wide := (p.1,0)
     have add (u : X) : b+Y u=(p.1,u) := by simp [b,Y]
     have h := material_affine_slice_jet F sf b Y p.2 k
-    simpa only [add,angularSiteJet,Prod.mk.eta,T,Function.comp_apply] using h
+    simp only [add,Prod.mk.eta] at h
+    exact h
   let b : Wide := ((0,z),y)
   have add (q : Ang) : b+A q=((q,z),y) := by simp [b,A]
   have h := material_affine_slice_bound (angularSiteJet F k) (angularSiteJet_smooth F sf k) b A nA a j
@@ -276,7 +277,7 @@ theorem angularSiteMean_jet (μ : Measure Θ) [IsFiniteMeasure μ] (key : Θ →
       angularSiteMean μ key χ (angularSiteJet F k) S r d x := by
   let H := angularIntegral μ key F
   have sh := angularIntegral_smooth μ key ck F sf
-  let z := physicalLatticeSite r
+  let z := physicalLatticeSite (n:=n) r
   let row := fun i : Ix => fun q : X => H (z i,siteOffset d q (z i))
   have smooth (i : Ix) : ContDiff ℝ ∞ (row i) :=
     sh.comp (contDiff_const.prodMk ((contDiff_id.sub contDiff_const).const_smul (d:ℝ)⁻¹))
@@ -326,7 +327,7 @@ private theorem sum_rule_error {V : Type*} [NormedAddCommGroup V] [InnerProductS
       ‖(∑ l,(R i).weight l • F ((key ((R i).node l),z),y))-angularIntegral μ key F (z,y)‖≤
         «D»*Real.exp (-c*‖y‖^2)) :
     ‖angularSiteSample sites r d R key χ F x-angularSiteMean μ key χ F sites r d x‖≤L*«D»*M := by
-  let z := physicalLatticeSite (r:ℝ)
+  let z := physicalLatticeSite (n:=n) (r:ℝ)
   let y := fun i : Ix => siteOffset d x (z i)
   let a := fun i : ↥sites => ∑ l,(R i).weight l • F ((key ((R i).node l),z i.val),y i.val)
   let b := fun i : Ix => angularIntegral μ key F (z i,y i)
@@ -420,7 +421,7 @@ theorem exists_joint_angular_spatial_price (μ : Measure Θ) [IsProbabilityMeasu
   have hi : 0≤I := integral_nonneg (fun _ => (Real.exp_pos _).le)
   refine ⟨A,by dsimp [A]; positivity,E,by dsimp [E]; positivity,?_⟩
   intro F sf M hM raw r sites L R ρ hr key d small d₁ x k hk
-  let z := physicalLatticeSite (r:ℝ)
+  let z := physicalLatticeSite (n:=n) (r:ℝ)
   have hit (i : Ix) (h : i∈sites) : z i∈K := (mem_physicalLatticeSites K compact r i).mp h
   have ck : Continuous key := continuous_const.add ((angularVector_continuous coords cc).const_smul ρ)
   have nodes (θ : Θ) : key θ∈contractedAngularBody coords a cap := by
@@ -531,7 +532,7 @@ theorem exists_material_angular_spatial_strata [Nonempty Θ] {I : Type*} [Fintyp
   obtain ⟨C,hC,raw⟩ := gaussianTensorRead_price T menu plateau (grade+j)
   let scale := ‖widthCoefficientMap (P:=Ang) (n:=n) (B:=B) j‖
   let M := scale*C
-  have hM : 0≤M := mul_nonneg (norm_nonneg _) hC
+  have hM : 0≤M := mul_nonneg (norm_nonneg (widthCoefficientMap (P:=Ang) (n:=n) (B:=B) j)) hC
   have sfull := gaussianTensorRead_smooth T menu
   have sf := materialWidthCoefficient_smooth j (gaussianTensorRead T menu) sfull
   have mixed (p : Ang) (hp : p∈contractedAngularBody coords a cap) (z : X) (hz : z∈tsupport χ)
