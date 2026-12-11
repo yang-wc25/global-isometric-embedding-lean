@@ -178,7 +178,8 @@ theorem atSiteObservationRow_fiber (H : X × X → ℂ) (reg : ContDiff ℝ ∞ 
   let L := ContinuousLinearMap.inr ℝ X X
   have point (t : X) : b+L t = (z,t) := by simp [b,L]
   have h := congrArg (fun M : X [×k]→L[ℝ] ℂ ↦ M v) (material_affine_slice_jet H reg b L y k)
-  simpa only [point,ContinuousMultilinearMap.compContinuousLinearMap_apply] using h.symm
+  simp only [point,ContinuousMultilinearMap.compContinuousLinearMap_apply] at h
+  exact h.symm
 
 theorem atSiteObservationRow_off (H : X × X → ℂ) (reg : ContDiff ℝ ∞ H) (k : ℕ)
     (v : Fin k → X) (K : Set X) (outside : ∀ z ∉ K, ∀ y, H (z,y) = 0) :
@@ -243,7 +244,8 @@ theorem shiftedSpatialPrimary_jet (H : X × X → ℂ) (reg : ContDiff ℝ ∞ H
   have move (t : X) : b+L t = (x-d • t,t) := by simp [b,L,sub_eq_add_neg]
   have dirs (i : Fin j) : L (v i) = ((-d) • v i,v i) := rfl
   have h := congrArg (fun T : X [×j]→L[ℝ] ℂ ↦ T v) (material_affine_slice_jet H reg b L y j)
-  simpa only [move,ContinuousMultilinearMap.compContinuousLinearMap_apply,dirs] using h
+  simp only [move,ContinuousMultilinearMap.compContinuousLinearMap_apply,dirs] at h
+  exact h
 
 end Differentiated
 
@@ -269,7 +271,9 @@ theorem native_linear_change_integral {Y : Type*} [NormedAddCommGroup Y] [Normed
   have h := (W.toHomeomorph.toMeasurableEquiv.measurableEmbedding.integral_map
     (μ := (volume : Measure X)) (fun t ↦ f (W.symm t)))
   change (∫ t, f (W.symm t) ∂Measure.map W volume) = ∫ y, f (W.symm (W y)) at h
-  simpa only [moved,integral_smul_measure,ENNReal.toReal_ofReal (abs_nonneg _),W.symm_apply_apply] using h.symm
+  have hc : 0 ≤ c := abs_nonneg _
+  simp only [moved,integral_smul_measure,ENNReal.toReal_ofReal hc,W.symm_apply_apply] at h
+  exact h.symm
 
 /-- The real Hessian is read directly from the elected complex entries. -/
 def realDampingMatrix (H : Matrix (Fin n) (Fin n) ℂ) : Mat := fun i j ↦ (H i j).im
@@ -307,8 +311,9 @@ def nativeDampingSqrt (A : Mat) (hA : A.PosDef) : X ≃L[ℝ] X :=
 
 theorem nativeDampingSqrt_matrix (A : Mat) (hA : A.PosDef) :
     (nativeDampingSqrt A hA).toLinearEquiv.toLinearMap = (CFC.sqrt A).toEuclideanLin := by
-  unfold nativeDampingSqrt LinearMap.equivOfDetNeZero
-  exact LinearEquiv.coe_ofIsUnitDet _
+  apply LinearMap.ext
+  intro x
+  rfl
 
 theorem nativeDampingSqrt_norm (A : Mat) (hA : A.PosDef) (y : X) :
     ‖nativeDampingSqrt A hA y‖^2 = (WithLp.ofLp y) ⬝ᵥ (A *ᵥ WithLp.ofLp y) := by
@@ -358,10 +363,17 @@ theorem nativeHessianWhitening_mass (H : Matrix (Fin n) (Fin n) ℂ) (symm : H.t
   have read (t : X) : Q (W.symm t) (W.symm t) = ‖t‖^2 := by
     rw [← nativeHessianWhitening_form H symm pos coord]
     exact congrArg (fun a : X ↦ ‖a‖^2) (W.apply_symm_apply t)
-  rw [nativeGaussianMass,native_linear_change_integral W]
-  simp_rw [read]
-  have gauss := GaussianFourier.integral_rexp_neg_mul_sq_norm (V := X) (b := (1:ℝ)) zero_lt_one
-  simpa [smul_eq_mul] using congrArg (fun t : ℝ ↦ |(LinearMap.det W.toLinearEquiv.toLinearMap)⁻¹| * t) gauss
+  have gaussian : (∫ t : X, Real.exp (-(‖t‖ ^ 2))) =
+      Real.pi ^ ((Module.finrank ℝ X : ℝ) / 2) := by
+    simpa only [neg_mul, one_mul, div_one] using
+      (GaussianFourier.integral_rexp_neg_mul_sq_norm (V := X) (b := (1 : ℝ)) zero_lt_one)
+  have move := native_linear_change_integral W (fun y : X ↦ Real.exp (-Q y y))
+  change (∫ y : X, Real.exp (-Q y y)) =
+    |(LinearMap.det W.toLinearEquiv.toLinearMap)⁻¹| •
+      (∫ t : X, Real.exp (-Q (W.symm t) (W.symm t))) at move
+  simp_rw [read] at move
+  rw [gaussian] at move
+  exact move
 
 /-- At each marked center the native packet positions and both tensor
 directions are evaluated at the same physical point after whitening.
@@ -375,7 +387,9 @@ theorem original_site_whitened_integral {Ω Y : Type*} [MeasurableSpace Ω]
   apply integral_congr_ae
   apply ae_of_all
   intro θ
-  rw [native_linear_change_integral (W θ) (fun y ↦ velocity θ (center+d • y) y),smul_smul]
+  exact (congrArg (fun u : Y ↦ (intensity*J) • u)
+    (native_linear_change_integral (W θ) (fun y : X ↦ velocity θ (center+d • y) y))).trans
+      (smul_smul _ _ _)
 
 /-- In the standard native Euclidean coframe the physical Gaussian
 mass is exactly π^(n/2)/√det(Im H). In a general coframe the preceding
@@ -388,9 +402,10 @@ theorem nativeHessian_standard_mass (H : Matrix (Fin n) (Fin n) ℂ) (symm : H.t
   let A := realDampingMatrix H
   have hA := realDampingMatrix_pos H symm pos
   have eq : nativeHessianWhitening H symm pos coord = nativeDampingSqrt A hA := by
-    ext y
-    change nativeDampingSqrt A hA (coord.symm (coord y)) = _
-    rw [coord.symm_apply_apply]
+    apply ContinuousLinearEquiv.ext
+    intro y
+    change nativeDampingSqrt A hA (coord.symm (coord y)) = nativeDampingSqrt A hA y
+    exact congrArg (nativeDampingSqrt A hA) (coord.symm_apply_apply y)
   have mass := nativeHessianWhitening_mass H symm pos coord
   dsimp only at mass
   rw [eq,nativeDampingSqrt_jacobian] at mass
@@ -465,7 +480,8 @@ theorem windowed_centerAmplitude_smooth (a : I) (t : MeanIntensityField A) (E : 
     have actual := GaussianSourcePlan.material_centerAmplitude_eq E.smooth E.smoothDensity K compact c hc lower
       E.openBuffer (E.realization (pol := pol)) j p.1 p.2 (E.centers p.1 hx) (Or.inl MeasurableEmbedding.id)
     exact congrArg (fun u ↦ χ p.1 • read u) actual
-  simpa only [funext eq] using (sc.comp contDiff_fst).smul (read.contDiff.comp smoothH)
+  rw [funext eq]
+  exact (sc.comp contDiff_fst).smul (read.contDiff.comp smoothH)
 
 /-- Spatial quadrature of the original physical mother's coefficient,
 after the same fixed-site observation derivative. The signed source
@@ -516,8 +532,7 @@ theorem samplingProbability_univ (μ : Measure Θ) [IsFiniteMeasure μ] (positiv
 theorem originalLaw_of_samplingProbability (μ : Measure Θ) [IsFiniteMeasure μ] :
     (μ univ) • samplingProbability μ = μ := by
   by_cases zero : μ univ = 0
-  · rw [measure_univ_eq_zero.mp zero]
-    simp [samplingProbability]
+  · simp [Measure.measure_univ_eq_zero.mp zero, samplingProbability]
   · rw [samplingProbability,smul_smul,ENNReal.mul_inv_cancel zero (measure_ne_top μ _),one_smul]
 
 theorem samplingProbability_integral {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
@@ -536,7 +551,7 @@ theorem samplingProbability_openPos [TopologicalSpace Θ] (μ : Measure Θ) [IsF
   exact mul_ne_zero (ENNReal.inv_ne_zero.mpr (measure_ne_top μ _)) (op.measure_ne_zero μ inhabited)
 
 theorem finiteLaw_zero_mass (μ : Measure Θ) [IsFiniteMeasure μ] (zero : μ.real univ = 0) : μ = 0 := by
-  apply measure_univ_eq_zero.mp
+  apply Measure.measure_univ_eq_zero.mp
   exact (ENNReal.toReal_eq_zero_iff.mp zero).resolve_right (measure_ne_top μ _)
 
 /-- Before selecting any later marks the finite original law gives the
@@ -598,7 +613,7 @@ theorem original_angular_mass_split {Y : Type*} [NormedAddCommGroup Y] [NormedSp
   by_cases zero : μ.real univ = 0
   · have eq := finiteLaw_zero_mass μ zero
     exact Or.inl ⟨eq,by simp [eq]⟩
-  · have pos : 0 < μ.real univ := lt_of_le_of_ne measureReal_nonneg zero.symm
+  · have pos : 0 < μ.real univ := lt_of_le_of_ne measureReal_nonneg (Ne.symm zero)
     have nz : μ univ ≠ 0 := by
       intro h
       exact zero (by simp [Measure.real,h])
@@ -610,6 +625,11 @@ variable {C M : Type*} {n N : ℕ} [Fintype C] [TopologicalSpace M] [ChartedSpac
   [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
 variable (law : C → Measure Θ) [∀ c, IsFiniteMeasure (law c)]
 local notation "Sites" => {c : C // 0 < (law c).real univ}
+
+private local instance quadratureFinMetric (N : ℕ) : MetricSpace (Fin N) :=
+  (MetricSpace.induced (fun i : Fin N => (i.val : ℝ))
+    (Nat.cast_injective.comp Fin.val_injective) inferInstance).replaceTopology
+    (by ext s; simp [isOpen_discrete])
 
 open Classical in
 /-- Give the existing B-position constructor the original absolute angular
@@ -654,7 +674,9 @@ def shiftedBanachSource (H : X × X → B) (d : ℝ) (x y : X) : B := H (x-d •
 
 theorem shiftedBanachSource_compact (H : X × X → B) {K : Set X} (compact : IsCompact K)
     (off : ∀ z∉K,∀ y,H (z,y)=0) {d : ℝ} (hd : d≠0) (x : X) : HasCompactSupport (shiftedBanachSource H d x) := by
-  have cont : Continuous (fun z : X => siteOffset d x z) := continuous_const.smul (continuous_const.sub continuous_id)
+  have cont : Continuous (fun z : X => siteOffset d x z) := by
+    unfold siteOffset
+    fun_prop
   apply HasCompactSupport.intro (compact.image cont)
   intro y hy
   apply off
@@ -765,7 +787,8 @@ theorem frozenSiteTensor_eq_pull (H : X × X → B) (smooth : ContDiff ℝ ∞ H
   let L := ContinuousLinearMap.inr ℝ X X
   have move (y : X) : b+L y=(p.1,y) := by simp [b,L]
   have eq := material_affine_slice_jet H smooth b L p.2 k
-  simpa only [frozenSiteTensor,move,Prod.mk.eta,Function.comp_apply,frozenTensorPull,L] using eq
+  simp only [move,Prod.mk.eta] at eq
+  exact eq
 
 /-- The native L¹ integrand is the pullback along the true radius-twisted
 diagonal (-d*u,u). In particular center derivatives are charged in the
@@ -846,8 +869,10 @@ theorem compact_center_integral_jet (K : Set X) (compact : IsCompact K) (F : X �
     exact contDiffOn_univ.mp ((centerObservation K k F smooth).mean_regular (centerVolume K))
   · intro k x
     rw [← mean k,(centerObservation K k F smooth).mean_jet (centerVolume K) k (by omega) (show x∈univ from mem_univ _)]
-    apply centerVolume_integral K compact
-    exact fun z hz => frozenSiteTensor_off F k K off z hz x
+    change (∫ z : K, frozenSiteTensor F k (z.val,x) ∂centerVolume K) =
+      ∫ z : X, frozenSiteTensor F k (z,x)
+    exact centerVolume_integral K compact (fun z : X => frozenSiteTensor F k (z,x))
+      (fun z hz => frozenSiteTensor_off F k K off z hz x)
 
 /-- The original finite lattice difference as a function of the point
 of observation. Both physical Jacobians are explicit. -/
@@ -927,7 +952,8 @@ theorem exists_physicalLattice_mixed_price (n N : ℕ) :
   have h := buy K compact r B H smooth off d small v hv k x
   apply h.trans
   rw [mul_assoc ((v/(d:ℝ))^k*(C*((r:ℝ)/(d:ℝ))^N))]
-  apply mul_le_mul_of_nonneg_left _ (by positivity)
+  apply mul_le_mul_of_nonneg_left _ (mul_nonneg (pow_nonneg (div_nonneg hv d.property.le) _)
+    (mul_nonneg hC.le (pow_nonneg (div_nonneg r.property.le d.property.le) _)))
   calc
     _ ≤ ∑ _j ∈ Finset.range (N+n+1+1),∫ y,g y := by
       apply Finset.sum_le_sum
@@ -961,7 +987,9 @@ theorem exists_center_cutoff_product_price (χ : X → ℝ) (compact : HasCompac
     simpa only [one_pow,one_mul,one_smul] using h
   let L := ContinuousLinearMap.fst ℝ X X
   have normL : ‖L‖≤1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-    (fun p => by simpa only [one_mul] using norm_fst_le p)
+    (fun p => by
+      change ‖p.1‖ ≤ (1 : ℝ) * ‖p‖
+      simpa only [one_mul] using norm_fst_le p)
   have pull (p : X × X) (i : ℕ) (hi : i≤N) : ‖iteratedFDeriv ℝ i (fun q : X × X => χ q.1) p‖≤c := by
     have h := material_affine_slice_bound χ smooth 0 L normL p i
     simp only [zero_add] at h
@@ -988,7 +1016,9 @@ theorem exists_center_cutoff_product_price (χ : X → ℝ) (compact : HasCompac
       have U := (isClosed_tsupport χ).isOpen_compl.preimage (continuous_fst : Continuous (Prod.fst : X × X → X))
       filter_upwards [U.mem_nhds (show (z,y)∈Prod.fst ⁻¹' (tsupport χ)ᶜ from hz)] with q hq
       simp [image_eq_zero_of_notMem_tsupport (show q.1∉tsupport χ from hq)]
-    rw [(«near».iteratedFDeriv ℝ j).eq_of_nhds,iteratedFDeriv_fun_zero,Pi.zero_apply,norm_zero]
+    rw [(«near».iteratedFDeriv ℝ j).eq_of_nhds]
+    change ‖iteratedFDeriv ℝ j (fun _ : X × X => (0 : B)) (z,y)‖ ≤ _
+    rw [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
     exact mul_nonneg (by positivity) (hg y)
 
 end CenterCutoff
@@ -1104,7 +1134,8 @@ theorem centerWindow_operator_off (t : MeanIntensityField A) (χ : X → ℝ)
     intro i l j
     let a := (G.labels z).symm ⟨i,l⟩
     change Integrable (fun y ↦ G.nativeReading pol a T j.val (q-j.val) y z.val)
-    simp [dead]
+    simp only [dead]
+    exact integrable_zero ..
   have vanish (y : X) : (G.table pol).operatorIntegrand T q z y = 0 := by
     rw [G.operatorIntegrand_eq pol z T q]
     simp [dead]
@@ -1285,13 +1316,13 @@ and angular weight. Its diagonal Gram tensor carries the square. -/
 def physicalPacketRoot (n : ℕ) (r d intensity weight : ℝ) : ℝ :=
   Real.sqrt ((r/d)^n*weight)*Real.sqrt intensity
 
-theorem physicalPacketRoot_sq (n : ℕ) (r d : Pos) {t ω : ℝ} (ht : 0≤t) (hω : 0≤ω) :
-    (physicalPacketRoot n r d t ω)^2=((r:ℝ)/(d:ℝ))^n*ω*t := by
+theorem physicalPacketRoot_sq (n : ℕ) (r d : Pos) {t «ω» : ℝ} (ht : 0≤t) (hω : 0≤«ω») :
+    (physicalPacketRoot n r d t «ω»)^2=((r:ℝ)/(d:ℝ))^n*«ω»*t := by
   rw [physicalPacketRoot,mul_pow,Real.sq_sqrt (mul_nonneg (pow_nonneg (div_nonneg r.property.le d.property.le) _) hω),
     Real.sq_sqrt ht]
 
-theorem physicalPacketRoot_grid (n : ℕ) (d : Pos) {h : ℝ} (hh : 0<h) (δ t ω : ℝ) :
-    physicalPacketRoot n ((d:ℝ)*h^δ) d t ω=h^((n:ℝ)*δ/2)*Real.sqrt ω*Real.sqrt t := by
+theorem physicalPacketRoot_grid (n : ℕ) (d : Pos) {h : ℝ} (hh : 0<h) (δ t «ω» : ℝ) :
+    physicalPacketRoot n ((d:ℝ)*h^δ) d t «ω»=h^((n:ℝ)*δ/2)*Real.sqrt «ω»*Real.sqrt t := by
   have land : ((d:ℝ)*h^δ)/(d:ℝ)=h^δ := by field_simp [d.property.ne']
   rw [physicalPacketRoot,land,← Real.rpow_mul_natCast hh.le, mul_comm δ (n:ℝ),
     Real.sqrt_mul (Real.rpow_nonneg hh.le _),Real.sqrt_eq_rpow (h^((n:ℝ)*δ)),
@@ -1308,21 +1339,27 @@ theorem exists_sampled_primaryCarrier_moments {P : Type*} [TopologicalSpace P] (
     (positive : ∀ p∈K,(CriticalEmbedding.NewBatch06.phaseImaginaryWeight (H p)).PosDef) (J : ℕ) :
     ∃ c > (0:ℝ),∃ M > (0:ℝ),∀ (W : Set X) (compact : IsCompact W) (r : Pos),
       let sites := physicalLatticeSites W compact r
-      ∀ (label : Ix → P),(∀ i∈sites,label i∈K) → ∀ (χ : X → ℝ) (t : X → ℝ≥0) (ω : Ix → ℝ≥0) (v d : Pos),
+      ∀ (label : Ix → P),(∀ i∈sites,label i∈K) → ∀ (χ : X → ℝ) (t : X → ℝ≥0) («ω» : Ix → ℝ≥0) (v d : Pos),
       (d:ℝ)≤1 → (v:ℝ)≤(d:ℝ)^2 → ∀ x,∀ k≤J,
       (v:ℝ)^k*‖iteratedFDeriv ℝ k (fun y => ∑ i ∈ sites,
         let z := physicalLatticeSite (r:ℝ) i
-        (χ z*physicalPacketRoot n r d (t z) (ω i)) • primaryCarrier (H (label i)) (ξ (label i)) z d y) x‖≤
+        (χ z*physicalPacketRoot n r d (t z) («ω» i)) • primaryCarrier (H (label i)) (ξ (label i)) z d y) x‖≤
         ∑ i ∈ sites,let z := physicalLatticeSite (r:ℝ) i
-          |χ z*physicalPacketRoot n r d (t z) (ω i)| * (M*Real.exp (-c*‖siteOffset d x z‖^2)) := by
+          |χ z*physicalPacketRoot n r d (t z) («ω» i)| * (M*Real.exp (-c*‖siteOffset d x z‖^2)) := by
   obtain ⟨c,hc,M,hM,paid⟩ := exists_compact_primaryCarrier_moments K hk H ξ sH sξ sym positive J 0
   refine ⟨c,hc,M,hM,?_⟩
-  intro W compact r sites label hit χ t ω v d small native x k hk'
-  apply finite_physical_site_jet (B:=ℂ) sites _ _ (v:ℝ) v.property.le x k
-    (fun i _ => (primaryCarrier_smooth ..).contDiffAt.of_le (by simp))
+  intro W compact r sites label hit χ t «ω» v d small native x k hk'
+  let z := fun i : Ix => physicalLatticeSite (r:ℝ) i
+  refine finite_physical_site_jet (B:=ℂ) sites
+    (fun i => χ (z i)*physicalPacketRoot n r d (t (z i)) («ω» i))
+    (fun i => primaryCarrier (H (label i)) (ξ (label i)) (z i) d)
+    (v:ℝ) v.property.le x k
+    (fun i _ => (primaryCarrier_smooth (H (label i)) (ξ (label i)) (z i) d).contDiffAt.of_le (by simp))
+    (fun i => M*Real.exp (-c*‖siteOffset d x (z i)‖^2)) ?_
   intro i hi
-  simpa only [pow_zero,one_mul,siteOffset,primaryOffset] using
-    paid (label i) (hit i hi) (physicalLatticeSite (r:ℝ) i) x d v d.property small v.property native k hk'
+  have bound := paid (label i) (hit i hi) (z i) x d v d.property small v.property native k hk'
+  simp only [pow_zero,one_mul] at bound
+  exact bound
 
 
 variable {κ ν : Type*} [Fintype κ] [Fintype ν]
@@ -1366,7 +1403,7 @@ theorem exists_finite_site_stress_price (J : ℕ) :
     (∀ i∈sites,∀ a j,ContDiffOn ℝ ∞ (fun y => car i y a j) O) →
     (∀ i∈sites,∀ a j,ContDiffOn ℝ ∞ (fun y => conn i y a j) O) →
     (∀ i∈sites,∀ l a j,ContDiffOn ℝ ∞ (fun y => dir i l y a j) O) →
-    ∀ (χ : X → ℝ) (t : X → ℝ≥0) (ω : Ix → ℝ≥0) (C₀ F : Ix → ℝ),(∀ i∈sites,0≤C₀ i) → (∀ i∈sites,0≤F i) →
+    ∀ (χ : X → ℝ) (t : X → ℝ≥0) («ω» : Ix → ℝ≥0) (C₀ F : Ix → ℝ),(∀ i∈sites,0≤C₀ i) → (∀ i∈sites,0≤F i) →
     ∀ (vs : Ix → List Col),(∀ i∈sites,(vs i).length=S+1) →
     (∀ i∈sites,CoefficientsVanish (stressOperators m (H i) (z i) (car i) (conn i) (dir i)) (vs i)) →
     ∀ x : X,let B₀ := fun i => primaryNormalized m (z i) d x
@@ -1380,15 +1417,19 @@ theorem exists_finite_site_stress_price (J : ℕ) :
       ∀ t,SpatialObserverJet J (B₀ i)
         (fun y => MvPolynomial.eval (fun a => (y a:ℂ)) (envelopeRow m (H i) t (p j))) (F i)) →
     ∀ a k,k≤J → (v:ℝ)^k*‖iteratedFDeriv ℝ k (fun y =>
-      ∑ i ∈ sites,(χ (z i)*physicalPacketRoot n r d (t (z i)) (ω i)) •
+      ∑ i ∈ sites,(χ (z i)*physicalPacketRoot n r d (t (z i)) («ω» i)) •
         physicalSiteStress m (H i) (ξ i) (z i) d w (car i) (conn i) (dir i) (vs i) a y) x‖≤
-      ∑ i ∈ sites,|χ (z i)*physicalPacketRoot n r d (t (z i)) (ω i)| * 
+      ∑ i ∈ sites,|χ (z i)*physicalPacketRoot n r d (t (z i)) («ω» i)| * 
         siteStressCost S J m (H i) (ξ i) (z i) x v d b w C (C₀ i) (F i) (Fintype.card ν) := by
   obtain ⟨C,hC,all⟩ := exists_modulated_stress_native_price (κ:=κ) (ν:=ν) n J
   refine ⟨C,hC,?_⟩
-  intro W compact r sites z S m hm H ξ sym v d b w small vn O op car conn dir sc sg sd χ t ω C₀ F hC₀ hF vs len cancel
+  intro W compact r sites z S m hm H ξ sym v d b w small vn O op car conn dir sc sg sd χ t «ω» C₀ F hC₀ hF vs len cancel
     x B₀ l track pcar pdir pconn amps a k hk
-  apply finite_physical_site_jet (B:=ℂ) sites _ _ (v:ℝ) v.property.le x k
+  refine finite_physical_site_jet (B:=ℂ) sites
+    (fun i => χ (z i)*physicalPacketRoot n r d (t (z i)) («ω» i))
+    (fun i => physicalSiteStress m (H i) (ξ i) (z i) d w (car i) (conn i) (dir i) (vs i) a)
+    (v:ℝ) v.property.le x k ?_
+    (fun i => siteStressCost S J m (H i) (ξ i) (z i) x v d b w C (C₀ i) (F i) (Fintype.card ν)) ?_
   · intro i hi
     have hx := track i hi 1 (by simp)
     rw [one_mul] at hx
