@@ -215,8 +215,8 @@ local notation "roomAt" a:arg => Metric.ball (atlas.chart (rooms.chart a) a) (ro
 local notation "coreAt" a:arg => Metric.closedBall (atlas.chart (rooms.chart a) a) (rooms.radius a/8)
 local notation "roomBase" a:arg => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a/8)
 local notation "fraction" => (fun j : Fin bCount => donorFraction χ (upperSiteLabel (p:=«D».beforePulse+1) (d:=siteColorBound (oldDegree n))) (Fin.castSucc j))
-local notation "actualFrame" a:arg i:arg w:arg => measuredPolarFrame «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
-  place.smooth hh place.immersive place.door rooms names seeds width α pulseWidth αp doors a (pull i) (w).point
+local notation "actualFrame" a:arg i:arg pt:arg => measuredPolarFrame «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
+  place.smooth hh place.immersive place.door rooms names seeds width α pulseWidth αp doors a (pull i) pt
 local notation "critValid" => Iff.mpr (critical_history_valid «D» h₇ innerData columns u height s) valid
 local notation "critDoors" => Iff.mpr (critical_history_doors «D» h₇ innerData columns u height s width α pulseWidth αp) doors
 
@@ -256,7 +256,7 @@ the true incoming pulse, including its pulse phase, radial strength,
 last critical map and complete transported frame. -/
 theorem funded_reference_recipe_eq (i : «ι») (a : M) (center : Model) (start : Local) (V : Set Model) :
     let w := workingShapeWindow (funded i center start) V V
-    recipeMaterialWindow w (pre ∘ (pull i)) (actualFrame a i w) (fun j => names.symm (.inl j))=w := by
+    recipeMaterialWindow w (pre ∘ (pull i)) (actualFrame a i (w.point)) (fun j => names.symm (.inl j))=w := by
   let windowStart := startAt i (prepared i center start) (fun _ => fund) (fun _ => pulseWidth)
   have fields₁ := inner_history_chart_fields («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ)
     (ε:=ε) (ds:=ds) (σ:=χ) (weight:=weight) strength (pull i) columns initial prior pulseWidth valid carry
@@ -275,7 +275,13 @@ theorem funded_reference_recipe_eq (i : «ι») (a : M) (center : Model) (start 
       (fun j : Fin (bCount+1) => Fin.lastCases (fun y => Recipe.pulseAmplitude innerData ((pull i) y) *
         ‖pulseK innerData columns prior ((pull i) y,(pulseWidth:ℝ)⁻¹ * Recipe.pulsePhase innerData ((pull i) y))‖)
         (fun k => Recipe.amplitude innerData k ∘ (pull i)) j) := fields₁.2
-  dsimp only
+  let mk (P S : Fin (bCount+1) → Model → ℝ) : Local :=
+    workingShapeWindow (jetWithNativeTangentLift
+      (receiptCarriedWindow (terminalFourierChartData table (pull i)) (terminalDebitChartData H₁ (pull i))
+        (fun y => lastLift ((pull i) y)) id id P S (pre ∘ (pull i)) windowStart)) V V
+  let agrees (v : Local) : Prop :=
+    recipeMaterialWindow v (pre ∘ (pull i)) (actualFrame a i (v.point)) (fun j => names.symm (.inl j)) = v
+  change agrees (mk (fun j => paidPhase j ∘ (pull i)) (fun j => paidStrength j ∘ (pull i)))
   rw [phase, strengthEq]
   exact h
 
@@ -290,7 +296,7 @@ private theorem localized_centered_smooth {i : «ι»} {F : M→Target} (smooth 
   exact (((material.comp aff.contDiffOn maps).sub contDiffOn_const).const_smul _)
 
 
-set_option maxHeartbeats 5000000 in
+set_option maxHeartbeats 10000000 in
 include hh in
 /-- The funded reference map supplies the shape inputs at the actual
 finite polar room. All terms on the right are evaluated at the
@@ -327,21 +333,25 @@ theorem funded_measured_shape_in_room (a : M) (center : Model) (start : Local) (
     (∀ r,ContDiffOn ℝ ∞ (post.read (axis r)) Ω ∧ WeightedJetBound J pulseWidth Ω (post.read (axis r)) axes) →
     (∀ r (S : Set Model),S⊆Ω → JetBudget J pulseWidth Ω S (fraction r ∘ (e.symm : Model→M)) 2) →
     Nonempty (ShapeInputs j K Ω (fun _ => charge)
-      (fundedShapePrices fees hist j bCount qFrame B₀ low hlow column divided axes 2) w (actualFrame a i w)) := by
+      (fundedShapePrices fees hist j bCount qFrame B₀ low hlow column divided axes 2) w (actualFrame a i (w.point))) := by
   intro i e cd cb Ω K w₀ V w axis past post receipt reads axisPrice cutPrice
+  rcases receipt with ⟨hValid, hCovered, hFees, cost, _, _, hCenter, _⟩
+  have hj : j ≤ J := (Nat.le_succ j).trans order
+  have hj₂ : j+2 ≤ J+1 := Nat.succ_le_succ order
   have rpos := rooms.positive a
-  have normRoom : K⊆Ω := Metric.closedBall_subset_ball (by linarith : rooms.radius a/8<rooms.radius a/4)
+  have shrink : rooms.radius a/4 ≤ rooms.radius a := by linarith only [rpos]
+  have normRoom : K⊆Ω := Metric.closedBall_subset_ball (by linarith only [rpos] : rooms.radius a/8<rooms.radius a/4)
   have sub : Ω⊆U.patch i := by
     intro x hx
     exact (rooms.supported a x (Metric.ball_subset_closedBall
-      (Metric.ball_subset_ball (show rooms.radius a/4≤rooms.radius a by linarith) hx))).1
+      (Metric.ball_subset_ball shrink hx))).1
   have mapsK : MapsTo w₀.point V K := fun _ hx => Metric.ball_subset_closedBall hx
   have mapsO : MapsTo w₀.point V Ω := fun _ hy => normRoom (mapsK hy)
   have seen : V⊆w₀.observations := by
     intro y hy
     have hy' := mapsO hy
     have paid₀ := rooms.supported a (w₀.point y) (Metric.ball_subset_closedBall
-      (Metric.ball_subset_ball (show rooms.radius a/4≤rooms.radius a by linarith) hy'))
+      (Metric.ball_subset_ball shrink hy'))
     exact subset_tsupport _ (paid₀.2.1.trans_ne one_ne_zero)
   have openV : IsOpen V :=
     Metric.isOpen_ball.preimage (continuous_const.add (continuous_const.smul continuous_id))
@@ -351,34 +361,33 @@ theorem funded_measured_shape_in_room (a : M) (center : Model) (start : Local) (
     ((phasePaid r.castSucc).comp_contMDiffOn smoothC).contDiffOn
   have pulseRegular : ContDiffOn ℝ ∞ cd.pulsePhase Ω :=
     ((phasePaid (Fin.last bCount)).comp_contMDiffOn smoothC).contDiffOn
-  have cost := receipt.2.2.2.1
   have cost₀ : JetBudget (j+2) nativeScale w₀.domain w₀.observations (w₀.μ⁻¹ • w₀.Z) divided :=
-    ⟨cost.1.of_le (by exact_mod_cast (show j+2≤J+1 by omega)),cost.2.1,
-      fun l hl y hy => cost.2.2 l (by omega) y hy⟩
+    ⟨cost.1.of_le (by exact_mod_cast hj₂),cost.2.1,
+      fun l hl y hy => cost.2.2 l (hl.trans hj₂) y hy⟩
   have dim := (funded_frame_dimension pos names).trans (inventory_target_size (M:=M) (n:=n) (pos:=pos) «D»)
-  have lowerReads := prefix_readings_in_room (reads.lower_order (show j≤J by omega)) sub
+  have lowerReads := prefix_readings_in_room (reads.lower_order hj) sub
   have obsRoom : w.point '' w.observations⊆Ω := by
     rintro _ ⟨y,hy,rfl⟩
     exact mapsO hy
   have cut (r : Fin bCount) : JetBudget j pulseWidth Ω (w.point '' w.observations)
       (fraction r ∘ (e.symm : Model→M)) 2 := by
     have h := cutPrice r _ obsRoom
-    exact ⟨h.1.of_le (by exact_mod_cast (show j≤J by omega)),h.2.1,fun l hl y hy => h.2.2 l (by omega) y hy⟩
+    exact ⟨h.1.of_le (by exact_mod_cast hj),h.2.1,fun l hl y hy => h.2.2 l (hl.trans hj) y hy⟩
   have ax (r : Fin qFrame) : ContDiffOn ℝ ∞ (post.read (axis r)) Ω ∧
       WeightedJetBound j pulseWidth Ω (post.read (axis r)) axes := by
     have h := axisPrice r
-    exact ⟨h.1,h.2.1,fun l hl y hy => h.2.2 l (by omega) y hy⟩
+    exact ⟨h.1,h.2.1,fun l hl y hy => h.2.2 l (hl.trans hj) y hy⟩
   have plateau := funded_reference_payer_plateau (hh:=hh) (place:=place) (seed:=seed) (spray:=spray)
     (q:=q) (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
     (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap) (τ:=τ)
-    i center start regular outer layer (fun _ hy => U.patch_target i (receipt.1.material hy))
+    i center start regular outer layer (fun _ hy => U.patch_target i (hValid.material hy))
   have fixed := funded_reference_recipe_eq (hh:=hh) (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (seeds:=seeds) (place:=place) (seed:=seed) (spray:=spray)
     (q:=q) (terminalWidth:=terminalWidth) (doors:=doors) (core:=core) (copies:=copies)
     (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) i a center start V
   have nativeSm := localized_centered_smooth (atlas:=atlas) (i:=i) smoothEnd center terminalWidth
     (fun x hx => U.patch_target i (sub (mapsO hx)))
   have assemble := funded_recipe_shape_inputs (J:=j) w₀ V (tsupport (atlas.cutoff i)) (U.patch i) K Ω
-    (fun _ => charge) fees hist (original_window_lower_order receipt.1 order) receipt.2.2.1 receipt.2.1
+    (fun _ => charge) fees hist (original_window_lower_order hValid order) hFees hCovered
     openV seen sub mapsO mapsK names (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) fraction
     physical (seeds.critical a) (paid).weak width pulseWidth L B₀ low hlow column divided axes 2
     e (atlas.smoothChart i) Metric.isOpen_ball (sub.trans (U.patch_target i)) oneP ratio hL rateT dim
@@ -386,7 +395,6 @@ theorem funded_measured_shape_in_room (a : M) (center : Model) (start : Local) (
   change Nonempty (ShapeInputs j K Ω _ _ w (measuredPolarFrame «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
   place.smooth hh place.immersive place.door rooms names seeds width α pulseWidth αp doors a (pull i) w.point))
   have same := seeds.critical_columns a
-  dsimp only at assemble
   rw [←rateO,←rateP] at assemble
   have ok : (recipeInitialColumns names physical (seeds.critical a) (paid).weak).Valid (n:=n) innerData physical := by
     rw [same]
@@ -401,11 +409,11 @@ theorem funded_measured_shape_in_room (a : M) (center : Model) (start : Local) (
   have after := assemble ok doorAt
   unfold measuredPolarFrame at fixed ⊢
   refine ⟨after ?_ ?_ ?_ ?_ cut φ pulseRegular (nativePosition (Fout ∘ (pull i)) center terminalWidth)
-    ((w₀.scale:ℝ)⁻¹ • (Fout-pre) ((pull i) center)) receipt.2.2.2.2.2.2.1 nativeSm⟩
+    ((w₀.scale:ℝ)⁻¹ • (Fout-pre) ((pull i) center)) hCenter nativeSm⟩
   · simpa only [same] using lowerReads
   · simpa only [same] using fixed
   · intro r y hy
-    exact plateau r y ⟨receipt.1.observed (seen hy.1),hy.2⟩
+    exact plateau r y ⟨hValid.observed (seen hy.1),hy.2⟩
   · simpa only [same] using ax
 
 #print axioms funded_reference_payer_plateau
