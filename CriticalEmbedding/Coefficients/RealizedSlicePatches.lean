@@ -96,7 +96,9 @@ theorem realized_map_isIso (hf : MapsTo f (realized e W U) (realized d V T))
   have value : F=I.inv ≫ m ≫ J.hom := calc
     F = I.inv ≫ I.hom ≫ F := (Iso.inv_hom_id_assoc I F).symm
     _ = I.inv ≫ m ≫ J.hom := congrArg (fun u => I.inv ≫ u) law
-  exact value.symm ▸ (inferInstance : IsIso (I.inv ≫ m ≫ J.hom))
+  change IsIso F
+  rw [value]
+  infer_instance
 
 section Cofinal
 
