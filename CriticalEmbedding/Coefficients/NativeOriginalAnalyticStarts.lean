@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeFundedPolarChartCover
 import CriticalEmbedding.Coefficients.NativeInstalledAnalyticTail
+import CriticalEmbedding.Coefficients.NativeOriginalFirstTables
 import CriticalEmbedding.Coefficients.NativeBufferedGaussianHistory
 import CriticalEmbedding.Reference.C1Realization
 
@@ -56,7 +57,7 @@ theorem original_metric_analytic_starts
               ∀ f : M → Amb,Draft.c1Realizes g₀ f → Draft.approximationContract g₀ f →
               ∀ request : ℕ → ℝ,(∀ j,0<request j) →
                 let initial := weightInitialAllowance request cap
-                ∃ hp : ∀ j,0<initial j,∀ bound>(0:ℝ),∃ (F : M → Target) (e : Rad) (μ : ℝ),
+                ∃ hp : ∀ j,0 < initial j,∀ bound>(0:ℝ),∃ (F : M → Target) (e : Rad) (μ : ℝ),
                   (e:ℝ)≤bound ∧ 0<μ ∧ μ≤1 ∧
                   EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=B) (analytic:=initial) (hα:=hp)
                     (guard:=room) (hg:=pos) (fun x => s • height x) cb db F e μ ∧
@@ -107,7 +108,7 @@ theorem original_metric_analytic_starts_preferred
               ∀ f : M → Amb,Draft.c1Realizes g₀ f → Draft.approximationContract g₀ f →
               ∀ request : ℕ → ℝ,(∀ j,0<request j) →
                 let initial := weightInitialAllowance request cap
-                ∃ hp : ∀ j,0<initial j,∀ bound>(0:ℝ),∃ (F : M → Target) (e : Rad) (μ : ℝ),
+                ∃ hp : ∀ j,0 < initial j,∀ bound>(0:ℝ),∃ (F : M → Target) (e : Rad) (μ : ℝ),
                   (e:ℝ)≤bound ∧ 0<μ ∧ μ≤1 ∧
                   EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=B) (analytic:=initial) (hα:=hp)
                     (guard:=room) (hg:=pos) (fun x => s • height x) cb db F e μ ∧
@@ -158,7 +159,7 @@ theorem original_metric_analytic_starts_of_horizontalStart
               ∃ cap>(0:ℝ),WeightMetricAllowance g atlas cap ∧
               ∀ request : ℕ → ℝ,(∀ j,0<request j) →
                 let initial := weightInitialAllowance request cap
-                ∃ hp : ∀ j,0<initial j,∀ bound>(0:ℝ),∃ (F : M → Target) (e : Rad) (μ : ℝ),
+                ∃ hp : ∀ j,0 < initial j,∀ bound>(0:ℝ),∃ (F : M → Target) (e : Rad) (μ : ℝ),
                   (e:ℝ)≤bound ∧ 0<μ ∧ μ≤1 ∧
                   EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=B) (analytic:=initial) (hα:=hp)
                     (guard:=room) (hg:=pos) (fun x => s • height x) cb db F e μ ∧
