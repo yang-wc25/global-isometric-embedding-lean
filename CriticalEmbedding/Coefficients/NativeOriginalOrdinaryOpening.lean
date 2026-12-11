@@ -246,7 +246,7 @@ open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
-section Patch
+section MaterialPatchProofs
 variable {D raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
 variable (P : Patch ord radius B μ)
@@ -451,7 +451,7 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_opening_window
   exact ⟨hx,fun j => L.ordinary_opening_of_schur w (sub hw) hx j (normals j).1⟩
 
 end Program
-end Patch
+end MaterialPatchProofs
 
 #print axioms original_pencil_opening
 #print axioms MaterialKernelPatch.RawSignedProgram.ordinary_opening_of_schur
