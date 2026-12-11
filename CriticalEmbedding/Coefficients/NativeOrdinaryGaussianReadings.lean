@@ -51,7 +51,7 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) («D» : NativeInventory IM M n pos)
+variable (b : Module.Basis (Fin n) ℝ Model) («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
@@ -125,20 +125,13 @@ section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
 variable (P : Patch ord radius B μ)
-local notation "Velocities" P:arg => (Label → Nrm (μ (P).center.2).1.1)
-local notation "Point" P:arg => (ChartSpace×Velocities P)
-local notation "BaseOp" P:arg => ((P).compression (P).center)
-local notation "ModelKer" P:arg => (BaseOp P).ker
-local notation "Split" P:arg => supportedRankKernelCoordinates (BaseOp P)
 local notation "Slots" => FourCompletionSlots 96 (n-4*96)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld ((P).cubicOperator b s)
 
 private local instance atlasTableFormGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
 
 
-local notation "Kmark" s:arg => sprayMark ord (μ (s).1)
 local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 local notation "Reg" s:arg => Submodule.span ℝ (Set.range (P.cubicBeta s))
@@ -149,13 +142,11 @@ local notation "AtCompression" q:arg x:arg hx:arg imm:arg =>
   P.cubicCompression b q (MarkAt q x) (P.within_support (materialRawDecode q,x) hx) imm
 local notation "NativeKer" => materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
-local notation "Zraw" op:arg => ((Parameter×ChartSpace)×CubicKernelCoordinates (op).ker)
 
 local notation "Table" => (Fin 2 → Fin 96 → Fin 96 → ℝ)
 
 local notation "Moving" => MovingOriginalStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
   (lo := lo) (hi := hi) radius B
-local notation "Foot" y:arg => ((y).val.1,((y).val.2.1.proj,(y).val.2.2))
 local notation "AtMark" t:arg => sprayMark ord (μ t)
 
 
@@ -273,7 +264,7 @@ theorem MaterialKernelPatch.opening_gaussian_entries
     (basis : Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1)) :
     let s := MarkAt p x
     let C' := AtCompression p x hx imm
-    let W' := Forms b P s
+    let W' := (materialCubicHeld (P.cubicOperator b s))
     let Y := CubicKernelCoordinates (Module.Dual ℝ C'.ker)
     let cot := P.cotangentReindex s (P.within_support (materialRawDecode p,x) hx)
     let native := P.nativeStressAtMark b p x hx imm
