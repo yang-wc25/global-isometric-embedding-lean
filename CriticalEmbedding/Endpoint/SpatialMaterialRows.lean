@@ -214,7 +214,7 @@ factor of the product integral. Their total masses are not changed. -/
 def spatialGaussianMeasure (labels : ∀ z : «D».domain, I ≃ Slots z) (a : I) (x : X)
     (J : X → ℝ) (positive : ∀ y ∈ «D».domain, J y ≠ 0)
     (T : Cov ≃L[ℝ] Cov) (finite : ∀ z b l, IsFiniteMeasure (((A z).menu b).law l)) :
-    GaussianSourceMeasure A where
+    GaussianSourceMeasure («D» := «D») (Ω := Ω) A where
   center := x
   assign := spatialMaterialName labels a
   jacobian := J
@@ -3165,3 +3165,5 @@ theorem bufferedGrowingMaterial_same (m : PolynomialMark J n (criticalDim n)) (b
 
 end BufferedPositions
 end CriticalEmbedding.Endpoint
+
+#print axioms CriticalEmbedding.Endpoint.SpatialGaussianFamily.law₀_finite
