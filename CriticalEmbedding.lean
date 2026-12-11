@@ -845,7 +845,7 @@ private theorem registered_zero_native (e : OpenPartialHomeomorph M X) (z : X) (
   change δ^j*‖iteratedFDerivWithin ℝ (j+1) (fun _ : X ↦ (0:Y)) e.target z‖ ≤ 0
   simp [iteratedFDerivWithin_const_of_ne (by omega : j+1 ≠ 0)]
 
-private theorem registered_zero_strain (F : M → Y) (smooth : ContMDiff IM IY ∞ F) (σ : ℝ) :
+private theorem registered_zero_strain (F : M → Y) (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ F) (σ : ℝ) :
     linearStrain (I:=IM) σ F (0 : M → Y) = 0 := by
   funext x
   ext u v
@@ -859,6 +859,81 @@ private theorem registered_zero_jet (z : X) (k : ℕ) (δ : ℝ) :
   cases k with
   | zero => simp [norm_iteratedFDerivWithin_zero]
   | succ j => simp [iteratedFDerivWithin_const_of_ne (Nat.succ_ne_zero j)]
+
+/-- A single-letter harmonic may have a singular pencil. Carry the actual
+strain left by its normal and tangential returns into the transport term,
+retaining the two real variations in the complex equation. -/
+theorem _root_.CriticalEmbedding.Endpoint.registered_harmonic_germ
+    (mode : QuarticModeField n M) (F : M → Y) (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ F)
+    (e : OpenPartialHomeomorph M X) (u v z : X) (k : ℕ)
+    (σ δ wave fee : ℝ) (hσ : σ ≠ 0) (hw : wave ≠ 0)
+    (carrier principal : X → ℂ) (unit : ∀ y, carrier y ≠ 0)
+    (residual : QuarticComponentJet (fun y ↦ quarticPacketComponent e u v
+      (linearStrain (I:=IM) σ F mode.realField) y - (carrier y * principal y).re) z k δ fee) :
+    Nonempty (QuarticModeGerm mode F e u v z k σ δ wave fee carrier principal) := by
+  let re := primaryMetricSpeed F mode.realField e u v
+  let im := primaryMetricSpeed F mode.imagField e u v
+  let diff (y : X) : ℂ := ((σ⁻¹ * re y : ℝ) : ℂ) +
+    Complex.I * ((σ⁻¹ * im y : ℝ) : ℂ) - carrier y * principal y
+  let transport (y : X) := (carrier y)⁻¹ * (((wave⁻¹ : ℝ) : ℂ) * diff y)
+  have cancels (y : X) : carrier y * transport y = ((wave⁻¹ : ℝ) : ℂ) * diff y := by
+    dsimp only [transport]
+    rw [← mul_assoc,mul_inv_cancel₀ (unit y),one_mul]
+  have actual : (fun y ↦ wave * (carrier y * transport y).re) =
+      fun y ↦ quarticPacketComponent e u v (linearStrain (I:=IM) σ F mode.realField) y -
+        (carrier y * principal y).re := by
+    funext y
+    rw [cancels,← primaryMetricSpeed_divided F mode.realField smooth mode.realSmooth]
+    simp only [diff,Complex.sub_re,Complex.add_re,Complex.mul_re,Complex.ofReal_re,
+      Complex.I_re,Complex.I_im,Complex.ofReal_im,zero_mul,one_mul,sub_zero,add_zero]
+    rw [← mul_assoc,mul_inv_cancel₀ hw,one_mul]
+  refine ⟨⟨transport,actual.symm ▸ residual,fun y _ ↦ unit y,?_⟩⟩
+  intro y _
+  change (carrier y)⁻¹ * ((re y : ℂ) + Complex.I * (im y : ℂ)) =
+    (σ : ℂ) * (principal y + (wave : ℂ) * transport y)
+  have hs : (σ:ℂ) ≠ 0 := by exact_mod_cast hσ
+  have hv : (wave:ℂ) ≠ 0 := by exact_mod_cast hw
+  dsimp only [transport,diff]
+  push_cast
+  field_simp [unit y,hs,hv] <;> ring
+
+/-- Use the integer inverse on mixed words only. For an ordinary harmonic
+the real strain defect of the placed pair pays the very same slot, with
+the same principal symbol that occurs in the mean comparison. -/
+theorem _root_.CriticalEmbedding.Endpoint.registered_return_mode
+    {idx : Type*} [Fintype idx] (site : MixedPhysicalSite Key idx n M) {N : ℕ}
+    (data : QuarticComponentData n idx N) (m : ℕ) (a : Fin N) (mode : QuarticModeField n M)
+    (word : Key →₀ ℤ) (body : Set M) (closed : IsClosed body)
+    (realSupport : tsupport mode.realField ⊆ body) (imagSupport : tsupport mode.imagField ⊆ body)
+    (off : ∀ b y, y ∈ (site.chart b).target → (site.chart b).symm y ∉ body →
+      data.carrier b a y ≠ 0 ∧ ∀ u v, data.principal b a u v y = 0)
+    (fees : ∀ b, ∀ z ∈ site.obs b, 0 ≤ data.packetValue b z a ∧ ∀ k ≤ m, 0 ≤ data.packetError b z k a)
+    (mixed : 2 ≤ word.support.card → ∀ b, ∀ z ∈ site.obs b, (site.chart b).symm z ∈ body →
+      Nonempty (IntegerModeObservation data b a (site.chart b) z site.reference site.σ site.δ m mode))
+    (ordinary : word.support.card ≤ 1 → data.wavelength a ≠ 0 ∧
+      (∀ b y, data.carrier b a y ≠ 0) ∧
+      ∀ b, ∀ z ∈ site.obs b, (site.chart b).symm z ∈ body →
+        NativePacketBound (site.chart b) z (m+2) site.δ mode.realField (data.packetValue b z a) ∧
+        ∀ k ≤ m, ∀ u v : X, Nonempty (QuarticComponentJet
+          (fun y ↦ quarticPacketComponent (site.chart b) u v
+            (linearStrain (I:=IM) site.σ site.reference mode.realField) y -
+            (data.carrier b a y * data.principal b a u v y).re)
+          z k site.δ (data.packetError b z k a * (‖u‖*‖v‖)))) :
+    data.ModeReady site.chart site.obs site.reference site.σ site.δ m a mode := by
+  have target : ∀ b, site.obs b ⊆ (site.chart b).target :=
+    fun b _ hz ↦ nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff b) (site.center b) site.scale hz
+  apply data.modeReady_of_closed_body site.chart site.obs target site.reference site.σ site.δ m
+    a mode body closed realSupport imagSupport off fees
+  intro b z hz member
+  by_cases many : 2 ≤ word.support.card
+  · exact (mixed many b z hz member).some.active (target b hz) (Real.rpow_nonneg site.positive.le _)
+  obtain ⟨wave,unit,active⟩ := ordinary (by omega)
+  obtain ⟨native,jet⟩ := active b z hz member
+  refine ⟨native,?_⟩
+  intro k hk u v
+  exact Endpoint.registered_harmonic_germ mode site.reference site.smooth (site.chart b) u v z k
+    site.σ site.δ (data.wavelength a) _ (mul_ne_zero site.scale.property.ne' site.slope_ne)
+    wave (data.carrier b a) (data.principal b a u v) (unit b) (jet k hk u v).some
 
 /-- A measured family can have different numbers of angular atoms at
 different sites. Use its existing enumeration for both the primary field
