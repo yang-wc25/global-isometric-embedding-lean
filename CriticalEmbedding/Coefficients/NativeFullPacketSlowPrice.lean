@@ -94,7 +94,7 @@ private theorem ratio_bound (F : X×A×ℝ → Y) (φ : X → A) (ψ : X → ℝ
   have dn : 0≤d := inv_nonneg.mpr rp.property.le
   have pd := ((sψ.contDiffAt (openU.mem_nhds (sub hu))).differentiableAt (by simp)).hasFDerivAt.const_smul d
   have pBound : ‖fderiv ℝ p u‖≤d*P' := by
-    change ‖fderiv ℝ (fun y => d • ψ y) u‖≤_
+    change ‖fderiv ℝ (d • ψ) u‖≤_
     rw [pd.fderiv,norm_smul,Real.norm_eq_abs,abs_of_nonneg dn]
     exact mul_le_mul_of_nonneg_left ((hP ⟨u,hu,rfl⟩).trans (le_max_right _ _)) dn
   have cap : max 1 ‖fderiv ℝ p u‖ ≤ (1+d)*P' := by
