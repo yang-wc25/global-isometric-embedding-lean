@@ -55,7 +55,7 @@ local notation "Nrm" => normalSpace (I := IM) f
 local notation "G" => (Probe D.atlas → ℝ)
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Endp" ε' => UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+local notation "Endp" ε':arg => UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
 
 
 open CategoryTheory
@@ -70,7 +70,7 @@ attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
+local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
 
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 local notation "ℓ" => sprayLabel n
@@ -88,7 +88,7 @@ local notation "upperₚ" => materialPulseUpper 4
 local notation "orderₚ" => (materialPulseInterval 4).2.1.le
 local notation "radius₁" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
 local notation "PhysicalSlow" => (M × Icc lowerₚ upperₚ)
-local notation "accel" B q y i => materialSpray (f := f) radius₁ B (materialRawDecode q) y i
+local notation "accel" B:arg q:arg y:arg i:arg => materialSpray (f := f) radius₁ B (materialRawDecode q) y i
 
 
 open Endpoint CriticalEmbedding.Reference Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
@@ -101,9 +101,9 @@ variable (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n)
   (lim : M → Amb) (χ : Site → M → ℝ) (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb)
   (fields : ReferencePulseFields (f := f) weight weak)
 
-local notation "Hdebit" e ratios p t cost => electedInnerDebit D raw z m ρ sf θ d ds e δ C code
+local notation "Hdebit" e:arg ratios:arg p:arg t:arg cost:arg => electedInnerDebit D raw z m ρ sf θ d ds e δ C code
   χ weight weak fields (fun _ _ => 1) ratios p t cost
-local notation "Tread" B spray q pulse => electedFourierTable D raw z m ρ sf θ d ds ε δ C code
+local notation "Tread" B:arg spray:arg q:arg pulse:arg => electedFourierTable D raw z m ρ sf θ d ds ε δ C code
   seed orderₚ radius₁ B spray (materialRawDecode q) pulse
 
 
@@ -131,9 +131,9 @@ local notation "Full" B:arg spray:arg imm:arg q:arg => (Regular B q imm ∧ Rota
 local notation "SignedAtlas" B:arg imm:arg q:arg sign:arg r:arg κ:arg => MovingSignedFloorAtlas b D raw z m
   ρ sf θ d ds ε δ C code g orderₚ radius₁ B imm q sign r κ
 
-local notation "Units" B => movingUnitStressMarks D raw z m ρ sf θ d ds ε δ C code
+local notation "Units" B:arg => movingUnitStressMarks D raw z m ρ sf θ d ds ε δ C code
   (f := f) (lo := lowerₚ) (hi := upperₚ) g radius₁ B
-local notation "Gaussian" B imm q sign y => OriginalGaussianUnitAt b D raw z m ρ sf θ d ds ε δ C code
+local notation "Gaussian" B:arg imm:arg q:arg sign:arg y:arg => OriginalGaussianUnitAt b D raw z m ρ sf θ d ds ε δ C code
   orderₚ radius₁ B imm q sign y
 
 include maximal compact within in
