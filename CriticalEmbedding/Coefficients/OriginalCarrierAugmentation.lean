@@ -61,12 +61,13 @@ theorem source_closed_iff (n : ℕ) (q : diagonal τ nodes n) :
 theorem differential_tail (x : Grid τ nodes) (s k : ℕ) :
     differential τ nodes x (s+1) k=
       -(horizontalD τ nodes s k (x (s+2) k)+((-1:ℤ)^s) • verticalD τ nodes s k (x (s+1) (k+1))) := by
-  change -_+((-1:ℤ)^(s+1)) • _= -(_+_)
+  change -(horizontalD τ nodes s k (x (s+2) k)) +
+    ((-1:ℤ)^(s+1)) • verticalD τ nodes s k (x (s+1) (k+1)) = _
   rw [pow_succ,mul_neg_one,neg_smul,neg_add_rev,add_comm]
 
 theorem differential_head (x : Grid τ nodes) (k : ℕ) :
     differential τ nodes x 0 k=forget τ nodes k (x 1 k)+SignedSingular.boundary τ k (x 0 (k+1)) := by
-  change _+((-1:ℤ)^0) • _=_
+  change forget τ nodes k (x 1 k) + ((-1:ℤ)^0) • SignedSingular.boundary τ k (x 0 (k+1)) = _
   rw [pow_zero,one_smul]
 
 theorem source_tail_zero {n : ℕ} {q : diagonal τ nodes n} (closed : SourceClosed τ nodes q) (s k : ℕ) :
@@ -77,7 +78,7 @@ theorem source_tail_zero {n : ℕ} {q : diagonal τ nodes n} (closed : SourceClo
 theorem source_head {n : ℕ} (q : diagonal τ nodes n) (k : ℕ) :
     differential τ nodes (sourceGrid τ nodes q) 0 k=forget τ nodes k (q.val 0 k) := by
   rw [differential_head]
-  change _+SignedSingular.boundary τ k 0=_
+  change forget τ nodes k (q.val 0 k) + SignedSingular.boundary τ k 0 = _
   rw [map_zero,add_zero]
 
 theorem base_tail_zero {n : ℕ} (b : ChainGroup τ n) (s k : ℕ) :
@@ -113,7 +114,7 @@ theorem representative_of_acyclic (n : ℕ) (b : ChainGroup τ n)
     ∃ q : diagonal τ nodes n,(total τ nodes).d n (n-1) q=0 ∧ ∃ y : ChainGroup τ (n+1),
       SignedSingular.boundary τ n y=b-augmentAt τ nodes n q := by
   let z := single τ nodes 0 n b
-  have dz : degree τ nodes n z := single_degree τ nodes b (Nat.zero_add n)
+  have dz : degree τ nodes n z := single_degree τ nodes (a := 0) (b := n) b (Nat.zero_add n)
   obtain ⟨w,dw,eq⟩ := acyclic n z dz (base_closed τ nodes n b closed)
   let q := readFlags τ nodes w dw
   have cl : SourceClosed τ nodes q := by
@@ -135,7 +136,7 @@ theorem filling_of_acyclic (n : ℕ) (q : diagonal τ nodes n) (closed : (total 
     (b : ChainGroup τ (n+1)) (fills : SignedSingular.boundary τ n b=augmentAt τ nodes n q) :
     ∃ t : diagonal τ nodes (n+1),totalD τ nodes n t=q := by
   let z := single τ nodes 0 (n+1) b-sourceGrid τ nodes q
-  have dz : degree τ nodes (n+1) z := degree_sub τ nodes (single_degree τ nodes b (Nat.zero_add _)) (source_degree τ nodes q)
+  have dz : degree τ nodes (n+1) z := degree_sub τ nodes (single_degree τ nodes (a := 0) (b := n+1) b (Nat.zero_add (n+1))) (source_degree τ nodes q)
   have cz : differential τ nodes z=0 := by
     funext s k
     cases s with
@@ -169,7 +170,7 @@ theorem augmentation_isIso_of_acyclic (n : ℕ) :
   · intro b
     obtain ⟨q,closed,y,hy⟩ := representative_of_acyclic τ nodes acyclic n b.val b.property
     refine ⟨⟨q,closed⟩,y,?_⟩
-    change (SignedChainComplex.complex τ).d (n+1) n y=b.val-augmentAt τ nodes n q
+    change (SignedChainComplex.complex τ).d (n+1) n y=(show ChainGroup τ n from b.val)-augmentAt τ nodes n q
     rw [SignedChainComplex.complex_d]
     exact hy
   · intro q hq
