@@ -160,11 +160,13 @@ def normalSlot {n : ℕ} (r k : ℕ) (sum : r+(k+1)=n) (z : RelativeCarrierResol
   · intro u j low
     exact CarrierGrid.single_off B z (Or.inr (by omega))
   · intro u
-    have e : w u c=0 := CarrierGrid.single_off B z (Or.inr (by omega))
+    have e : (show RelativeCarrierResolution.Group G R u c from w u c)=0 :=
+      CarrierGrid.single_off B z (Or.inr (by omega))
+    change RelativeCarrierResolution.VerticalCycle G R u c (w u c)
     rw [e]
     cases c with
     | zero => trivial
-    | succ c => exact map_zero _
+    | succ c => exact map_zero (Tv u c)
 
 theorem normalSlot_at {n r k : ℕ} (sum : r+(k+1)=n) (z : RelativeCarrierResolution.Group G R r (c+k+1)) :
     (normalSlot τ G N r k sum z).val.val r (c+k+1)=z := CarrierGrid.single_self B r (c+k+1) z
@@ -192,7 +194,8 @@ theorem signedD_read {n r : ℕ} (q : diagS (n+1)) (h : BelowRow (r+1) q.val) (k
 
 theorem normalD_read {n r : ℕ} (q : diagT (n+1)) (h : BelowRow (r+1) q.val.val) (k : ℕ) :
     (columnBoundary G R c n q).val.val r k=((-1:ℤ)^r) • Tv r k (q.val.val r (k+1)) := by
-  change RelativeCarrierResolution.horizontal G R r k _+_ = _
+  change RelativeCarrierResolution.horizontal G R r k (q.val.val (r+1) k)+
+    ((-1:ℤ)^r) • Tv r k (q.val.val r (k+1)) = _
   rw [h _ _ le_rfl,map_zero,zero_add]
 
 theorem double_sign {V : Type*} [AddCommGroup V] (r : ℕ) (x : V) : ((-1:ℤ)^r) • (((-1:ℤ)^r) • x)=x := by
