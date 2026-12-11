@@ -5529,6 +5529,94 @@ def _root_.CriticalEmbedding.Endpoint.SpatialGaussianFamily.energyOfTransportCar
     rw [slots,«D».ofNativeSlots_read]
 
 #print axioms CriticalEmbedding.Endpoint.SpatialGaussianFamily.energyOfTransportCarrier
+section MovingMenu
+open MeasureTheory
+
+variable {size : I → ℕ} {cores domains : I → Set (P × X)}
+  (T : ∀ a, NativeMaterialBuffer (cores a) (domains a))
+  (scale : I → P × X → ℝ)
+  (menu : ∀ a, GrowingPrimaryMenu (Fin (size a)) (ℝ × (P × X)) n)
+  (op : ∀ a, IsOpen (domains a)) (smooth : ∀ a, ContDiffOn ℝ ∞ (scale a) (domains a))
+  (pos : ∀ a, ∀ p ∈ domains a, 0 < scale a p)
+  (same : ∀ a, ∀ z ∈ «D».domain, ∀ θ : Kθ,
+    (angularNativeMark (T a) (scale a) (menu a) (θ.val,(0,z))).damping =
+      ((G.menu a).mark θ (0,z)).damping)
+
+/-- Insert the full native Taylor array in the spatial family. The cutoff
+and both width conditions come from the physical plan, independently of
+the number of Taylor slots. The angular law and spatial labels are unchanged. -/
+def _root_.CriticalEmbedding.Endpoint.SpatialGaussianFamily.withNativeTransport
+    (sameDamping : ∀ a, ∀ z ∈ «D».domain, ∀ θ : Kθ,
+      (angularNativeMark (T a) (scale a) (menu a) (θ.val,(0,z))).damping =
+        ((G.menu a).mark θ (0,z)).damping)
+    (opened : ∀ a, IsOpen (domains a)) (reg : ∀ a, ContDiffOn ℝ ∞ (scale a) (domains a))
+    (positive : ∀ a, ∀ p ∈ domains a, 0 < scale a p) :
+    SpatialGaussianFamily (site:=site) (i:=i) A I := by
+  let marks (a : I) : CenteredGaussianMenu Kθ n :=
+    { size := size a
+      coordinate := (menu a).coordinate
+      grade := (menu a).grade
+      multi := (menu a).powers
+      cutoff := (G.menu a).cutoff
+      regularCutoff := (G.menu a).regularCutoff
+      compactCutoff := (G.menu a).compactCutoff
+      plateau := (G.menu a).plateau
+      data := fun θ p ↦ angularNativeMark (T a) (scale a) (menu a) (θ.val,p)
+      smooth := by
+        intro θ
+        have sm := angularNativeMark_smooth (T a) (scale a) (menu a) (opened a) (reg a) (positive a)
+        have sub : ContDiff ℝ ∞ (fun p : ℝ × X ↦ (θ.val,p)) := contDiff_const.prodMk contDiff_id
+        exact ⟨sm.width.comp sub,sm.weight.comp sub,sm.frequency.comp sub,
+          sm.damping.comp sub,sm.chirp.comp sub,fun l ↦ (sm.realCoeff l).comp sub,
+          fun l ↦ (sm.imagCoeff l).comp sub⟩ }
+  refine { G with
+    menu := marks
+    measurableDamping := ?_
+    positiveDamping := ?_
+    plan := fun a ↦ ⟨(G.plan a).tube,(G.plan a).cap,(G.plan a).positive,
+      (G.plan a).cutoffScale,(G.plan a).observeScale⟩ }
+  · intro a x
+    have sm := angularNativeMark_smooth (T a) (scale a) (menu a) (opened a) (reg a) (positive a)
+    have raw : Continuous (fun θ : Kθ ↦
+        (angularNativeMark (T a) (scale a) (menu a) (θ.val,(0,x))).damping) :=
+      sm.damping.continuous.comp (continuous_subtype_val.prodMk continuous_const)
+    exact (((raw.comp continuous_snd).clm_apply continuous_fst).clm_apply continuous_fst).measurable
+  · intro a x hx θ y hy
+    change 0 < (angularNativeMark (T a) (scale a) (menu a) (θ.val,(0,x))).damping y y
+    rw [sameDamping a x hx θ]
+    exact G.positiveDamping a x hx θ y hy
+
+/-- The replacement has its own smooth primitive extension. Only the
+density certificate is inherited from the old table. In particular its
+positive-order operator is computed from the transported marks. -/
+def _root_.CriticalEmbedding.Endpoint.SpatialGaussianFamily.nativeTransportCoefficients
+    (a : I) {t : MeanIntensityField A} (data : G.Coefficients a t)
+    (damping : ∀ θ : P, θ ∈ Kθ → ∀ z ∈ data.compactCenters,
+      (angularNativeMark (T a) (scale a) (menu a) (θ,(0,z))).damping =
+        (data.raw (θ,(0,z))).damping) :
+    (G.withNativeTransport T scale menu same op smooth pos).Coefficients a t where
+  buffer := data.buffer
+  openBuffer := data.openBuffer
+  centers := data.centers
+  inside := data.inside
+  placed := data.placed
+  raw := angularNativeMark (T a) (scale a) (menu a)
+  smooth := angularNativeMark_smooth (T a) (scale a) (menu a) (op a) (smooth a) (pos a)
+  marks := fun _ _ _ ↦ rfl
+  density := data.density
+  smoothDensity := data.smoothDensity
+  certified := data.certified
+  compactCenters := data.compactCenters
+  compact := data.compact
+  contains := data.contains
+  definite := by
+    intro θ hθ z hz y hy
+    change 0 < (angularNativeMark (T a) (scale a) (menu a) (θ,(0,z))).damping y y
+    rw [damping θ hθ z hz]
+    exact data.definite θ hθ z hz y hy
+
+end MovingMenu
+
 end RegisteredTransportEnergy
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
