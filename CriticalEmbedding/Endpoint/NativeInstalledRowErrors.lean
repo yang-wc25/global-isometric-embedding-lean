@@ -13,6 +13,11 @@ also when the corresponding site cutoff vanishes.
 -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option maxHeartbeats 2200000
+set_option maxRecDepth 4096
+set_option synthInstance.maxHeartbeats 240000
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Endpoint
 
 open Function Set Filter Bundle Manifold GlobalEmbedding.Paper GlobalEmbedding.NormalPolar
@@ -174,7 +179,7 @@ end ShapeScale
 
 section InstalledArray
 
-variable {n d m k : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M]
+variable {n d m k : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
   [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M]
 
 private theorem oldRow_phase_inChart (ψ : M → ℝ) (e : OpenPartialHomeomorph M (Eu n))
@@ -196,7 +201,7 @@ theorem installedHeldArray_eq_pulseFitted (data : Recipe M m k)
     (hi : ∀ x, Injective (mfderiv (IM n) 𝓘(ℝ,Eu d) u x))
     (door : ProjectionDoor (n:=n) P u) (weak : Fin k → M → Eu d)
     (hn : ∀ i x, data.weight i x≠0 → weak i x∈normalSpace (I:=IM n) P x)
-    (hw : ∀ i x, |data.weight i x|≤1)
+    (hw : ∀ i x, |data.weight i x| ≤ 1)
     (unit : ∀ i x, data.weight i x≠0 → inner ℝ (weak i x) (weak i x)=1)
     (r : Fin m → OldWidth) (h : Fin m → ℝ) (rp : OldWidth) (μp : ℝ)
     (e : OpenPartialHomeomorph M (Eu n)) (he : e∈IsManifold.maximalAtlas (IM n) ∞ M)
@@ -299,7 +304,7 @@ theorem native_packet_column_prices (w : Window Reg Lab Donor Copy n N N) (U : S
     simpa only [one_mul,show ‖e‖=1 from (EuclideanSpace.basisFun (Fin N) ℝ).norm_eq_one k,mul_one] using A.le_opNorm e
   have prev : JetBudget J r U U₀ (w.main.transport i) (w.mainPrices.transport i) :=
     ⟨(main.transports i).1.of_le (by exact_mod_cast Nat.le_succ J),(main.transports i).2.1,
-      fun j hj x hx => (main.transports i).2.2 j (by omega) x hx⟩
+      fun j hj x hx => (main.transports i).2.2 j (Nat.le.step hj) x hx⟩
   have fit : (w.scale:ℝ)≤r := by
     have h := (main.widths i).2.1.trans ratio
     simpa only [one_mul] using (div_le_iff₀ r.property).mp h
@@ -323,8 +328,10 @@ theorem carriedWindow_old_shape_rows (T : TerminalFourierData Reg Res Mode (Eu n
     (axes : ∀ i : Fin m, JetBudget J r U (initial.point '' initial.observations)
       (fun x => terminalNamedAxis (L x) i.castSucc) namedPrice) :
     let v := carriedTerminalWindow T H L receive pay phase strength physical initial
-    let w := withNativeTangentLift {v with eOld:=cap,
-      mainError:=fun i => (2:ℝ)^J*v.mainPrices.transport i.1,donorError:=fun _ => (2:ℝ)^J*namedPrice}
+    let w := withNativeTangentLift {v with
+      eOld := cap
+      mainError := fun i => (2:ℝ)^J*v.mainPrices.transport i.1
+      donorError := fun _ => (2:ℝ)^J*namedPrice }
     w.mainPrices.Valid w.main J U w.observations w.center w.scale w.t →
       (∀ i, JetBudget J nativeScale w.domain w.observations
         (fun y => normalizedNormalShapeRow w.μ w.old (fun z => w.main.column i (w.point z)) y-w.model i y)
@@ -352,7 +359,7 @@ end ReadPrices
 section InstalledRows
 
 variable {n d m k J : ℕ} {M Reg Ord Res Ax Mode Site Donor Copy : Type*}
-  [TopologicalSpace M] [ChartedSpace (Eu n) M] [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M]
+  [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M]
   [Fintype Reg] [Fintype Donor] [Fintype Copy]
 
 /-- The actual Family H7 budget supplies both terminal mixed-strain
@@ -364,7 +371,7 @@ theorem realized_window_old_shape_rows (data : Recipe M m k)
     (hi : ∀ x, Injective (mfderiv (IM n) 𝓘(ℝ,Eu d) u x))
     (door : ProjectionDoor (n:=n) P u) (weak : Fin k → M → Eu d)
     (hn : ∀ i x, data.weight i x≠0 → weak i x∈normalSpace (I:=IM n) P x)
-    (hw : ∀ i x, |data.weight i x|≤1) (unit : ∀ i x, data.weight i x≠0 → inner ℝ (weak i x) (weak i x)=1)
+    (hw : ∀ i x, |data.weight i x| ≤ 1) (unit : ∀ i x, data.weight i x≠0 → inner ℝ (weak i x) (weak i x)=1)
     (r : Fin m → OldWidth) (rp : OldWidth) (slope : ℝ) (hL : 0<slope)
     (e : OpenPartialHomeomorph M (Eu n)) (he : e∈IsManifold.maximalAtlas (IM n) ∞ M)
     (U : Set (Eu n)) (opened : IsOpen U) (inside : U⊆e.target)
@@ -394,8 +401,10 @@ theorem realized_window_old_shape_rows (data : Recipe M m k)
       let L := fun x => realizedTerminalSplit data P u b δ hu hb hi door weak hn hw unit r heights rp μp doors (inv x)
       let v := carriedTerminalWindow T four L receive pay (terminalHistoryPhase data inv)
         (terminalHistoryStrength data cols (st m) rp inv) ((st (m+1)).F ∘ inv) initial
-      let w := withNativeTangentLift {v with eOld:=cap,mainError:=fun i => (2:ℝ)^J*v.mainPrices.transport i.1,
-        donorError:=fun _ => (2:ℝ)^J*C}
+      let w := withNativeTangentLift {v with
+        eOld := cap
+        mainError := fun i => (2:ℝ)^J*v.mainPrices.transport i.1
+        donorError := fun _ => (2:ℝ)^J*C }
       w.mainPrices.Valid w.main J U w.observations w.center w.scale w.t →
         (∀ i, JetBudget J nativeScale w.domain w.observations
             (fun y => normalizedNormalShapeRow w.μ w.old (fun z => w.main.column i (w.point z)) y-w.model i y)
@@ -424,7 +433,7 @@ theorem realized_window_old_shape_rows (data : Recipe M m k)
       (after.operator_eq hx))
   have row := inventory (.inl i)
   exact oldRow_eq_price opened seen (fun x hx => pair x hx)
-    ⟨row.1.of_le (by simp),row.2.1.1,fun j hj x hx => row.2.1.2 j (by omega) x (seen hx)⟩
+    ⟨row.1.of_le (by simp),row.2.1.1,fun j hj x hx => row.2.1.2 j (Nat.le.step hj) x (seen hx)⟩
 
 end InstalledRows
 
@@ -442,7 +451,8 @@ private theorem oldRow_const_budget {V : Type*} [NormedAddCommGroup V] [NormedSp
   intro j _ x _
   cases j with
   | zero => simpa using bound
-  | succ j => simpa only [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero j),norm_zero,mul_zero] using
+  | succ j =>
+    simpa only [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero j),norm_zero,mul_zero] using
       (norm_nonneg v).trans bound
 
 private theorem oldRow_priced_width (s r : OldWidth) {t : ℝ} (ratio : (s:ℝ)/(r:ℝ)≤t) (upper : t≤1) :
@@ -479,8 +489,9 @@ theorem native_terminal_coefficient_prices
   let prim := fun y => w.main.mask i (w.point y) • harmonicPrimitive Finset.univ TerminalFourierData.harmonicOrder
     (w.main.accel i (w.point y)).1 (w.main.accel i (w.point y)).2 (nativePhase (w.main.phase i) w.center w.scale y)
   let B := H i*pr.mask i*pr.accel i
+  have point_eq (y : Eu n) : w.point y = w.center + (w.scale:ℝ) • y := rfl
   have actual : JetBudget (J+1) nativeScale w.domain w.observations prim B := by
-    simpa only [prim,B,phases,I,zero_add,ContinuousLinearMap.id_apply,mul_one,Window.point,materialPoint,
+    simpa only [prim,B,phases,I,zero_add,ContinuousLinearMap.id_apply,mul_one,point_eq,
       TerminalFourierData.harmonicOrder] using buy
   let a := EuclideanSpace.basisFun (Fin d) ℝ k
   let read := innerSL ℝ a
@@ -491,7 +502,7 @@ theorem native_terminal_coefficient_prices
       one_mul] using norm_inner_le_norm a z
   have value := oldRow_linear_test domain seen nativeScale read one
     (show JetBudget J nativeScale w.domain w.observations prim B from
-      ⟨actual.1.of_le (by exact_mod_cast Nat.le_succ J),actual.2.1,fun j hj y hy => actual.2.2 j (by omega) y hy⟩)
+      ⟨actual.1.of_le (by exact_mod_cast Nat.le_succ J),actual.2.1,fun j hj y hy => actual.2.2 j (Nat.le.step hj) y hy⟩)
   apply oldRow_eq_price domain seen _ value
   intro y _
   change _=inner ℝ a (w.main.mask i (w.point y) • _)
@@ -518,7 +529,7 @@ theorem native_terminal_position_regular (w : Window Reg Lab Donor Copy n d N) (
     (oldRow_priced_width _ _ (prices.widths i).1 upper) (oldRow_priced_width _ _ (prices.widths i).2.1 upper)
     (oldRow_priced_width _ _ (prices.widths i).2.2 upper) w.domain w.observations (w.main.mask i) (w.main.transport i)
     (w.main.accel i) domain seen points obs (prices.masks i) (prices.transports i) (prices.accelerations i) 0
-  simpa only [zero_add,Window.point,materialPoint,TerminalFourierData.harmonicOrder] using height.1
+  simpa only [zero_add,TerminalFourierData.harmonicOrder] using height.1
 
 /-- Unfold the signed sum of the actual donors. Each paid occurrence
 uses its own angular row and original copy amount. Differentiability
@@ -562,7 +573,7 @@ end FinitePosition
 section PaidMaterialInputs
 
 variable {n d m k : ℕ} {M Reg Ord Res Ax Mode Site Donor Copy : Type*}
-  [TopologicalSpace M] [ChartedSpace (Eu n) M] [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M]
+  [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M]
   [Fintype Reg] [Fintype Donor] [Fintype Copy]
 
 /-- The two packet-price inputs for the full window are produced on
@@ -576,7 +587,7 @@ theorem realized_window_packet_prices (J : ℕ) (B a C : ℝ) (ha : 0<a) (hC : 0
     (hi : ∀ x, Injective (mfderiv (IM n) 𝓘(ℝ,Eu d) u x))
     (hP : ∀ x, Injective (mfderiv (IM n) 𝓘(ℝ,Eu d) P x)) (door : ProjectionDoor (n:=n) P u)
     (weak : Fin k → M → Eu d) (hn : ∀ i x, data.weight i x≠0 → weak i x∈normalSpace (I:=IM n) P x)
-    (hw : ∀ i x, |data.weight i x|≤1) (unit : ∀ i x, data.weight i x≠0 → inner ℝ (weak i x) (weak i x)=1)
+    (hw : ∀ i x, |data.weight i x| ≤ 1) (unit : ∀ i x, data.weight i x≠0 → inner ℝ (weak i x) (weak i x)=1)
     (e : OpenPartialHomeomorph M (Eu n)) (he : e∈IsManifold.maximalAtlas (IM n) ∞ M)
     (K U : Set (Eu n)) (compact : IsCompact K) (opened : IsOpen U) (inside : K⊆U) (chart : U⊆e.target)
     (T : TerminalFourierData Reg Res Mode (Eu n) (fun x => normalSpace (I:=IM n) P (e.symm x)))
@@ -612,12 +623,15 @@ theorem realized_window_packet_prices (J : ℕ) (B a C : ℝ) (ha : 0<a) (hC : 0
                 (post.read (fun x => horizontal x (if s.1 then T.sinAccel i x s.2 else T.cosAccel i x s.2))) (slots i s)) →
               (∀ o, JetBudget (J+1) rp U S (bare.main.paidCovector bare.plan bare.receiverSize bare.receiverFirst o) (cov o)) →
               let inversePrice := 2^(J+1)*C*GlobalEmbedding.Continuation.slowInverseMajorant (a^2)⁻¹ (2^(J+1)*C^2) (J+1)
-              let w := withNativeTangentLift {bare with mainPrices:=nativeMainPrices H rp mask slots C proj J N m,
-                tangentPrices:=nativeTangentPrices (n:=n) rp cov inversePrice,oldPrice:=C}
+              let w := withNativeTangentLift {bare with
+                mainPrices := nativeMainPrices H rp mask slots C proj J N m
+                tangentPrices := nativeTangentPrices (n:=n) rp cov inversePrice
+                oldPrice := C }
               w.mainPrices.Valid w.main J U w.observations w.center w.scale w.t ∧
                 w.tangentPrices.Valid w.tangent J U w.observations w.center w.scale w.t := by
   let Msk : Label H → Eu n → ℝ := Sum.elim (fun j : ↥H.residual => H.residualMask j) (fun j : MasterEntry H => H.cutoff j.2.1)
-  have smooth (j : Label H) : ContDiffOn ℝ ∞ (Msk j) U := by cases j with
+  have smooth (j : Label H) : ContDiffOn ℝ ∞ (Msk j) U := by
+    cases j with
     | inl i => exact resMask i
     | inr i => exact cut i
   obtain ⟨mask,_,maskBill⟩ := fixed_packet_field_prices Msk K U compact opened inside smooth (J+1)
@@ -675,6 +689,8 @@ end PaidMaterialInputs
 
 section FullWindow
 
+universe uOrd
+
 open Coefficients Coefficients.FlagStarRows Coefficients.Continuation Coefficients.NativeStress
 open Coefficients.DenseRewrittenFunding Coefficients.DenseFundedCharacters
 open Incidence Incidence.FundedGraph Incidence.FundedInventory Incidence.MasterGroup
@@ -683,15 +699,12 @@ open Incidence.PhysicalRegister Incidence.FundedBaseline Incidence.SharpBaseline
 open Installation.ElectedHarmonics Stress Matrix
 open scoped AtlasParameterInstances
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
-  Fintype.ofFinite _
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
-variable {n d k : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M] [T2Space M]
+variable {n d k : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [T2Space M]
   [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M] [CompactSpace M] {pos : 0<n}
-  (D : NativeInventory (IM n) M n pos) {Ord : Type*} {Nmin : Fin 2 → ℕ}
-local notation "Ax" => Fin (D.beforePulse+1)
-local notation "Site" => RetainedSite n (D.beforePulse+1)
+  («D» : NativeInventory 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) M n pos) {Ord : Type uOrd} {Nmin : Fin 2 → ℕ}
 local notation "Group" => DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))
 
 /-- Buy the actual remaining tangent one-forms before the post-pulse
@@ -700,17 +713,17 @@ the intermediate zero and unit readings. The early height includes
 the zero-length diagonal programs. -/
 theorem native_funded_covector_price {N : ℕ} {f : M → ReferenceAmbient n}
     [BoundarylessManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) M]
-    (z : NativeInteger n pos Nmin) (choices : MasterChoices n) (raw : D.Inputs → M → ℝ)
+    (z : NativeInteger n pos Nmin) (choices : MasterChoices n) (raw : «D».Inputs → M → ℝ)
     (hr : ∀ i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (raw i)) (seed : UnitReferenceSeed (E:=Eu n) f)
     (hf : ContMDiff (IM n) 𝓘(ℝ,ReferenceAmbient n) ∞ f) (hi : ∀ x, Injective (mfderiv (IM n) 𝓘(ℝ,ReferenceAmbient n) f x))
-    (a : NormalCoefficientParameters n) (sf : OldLine n → M → ℝ) (dcut ds σ : Site → M → ℝ)
+    (a : NormalCoefficientParameters n) (sf : OldLine n → M → ℝ) (dcut ds σ : (RetainedSite n («D».beforePulse+1)) → M → ℝ)
     (hsf : ∀ j, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (sf j)) (hds : ∀ s, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (ds s))
     (hd : ∀ s, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (dcut s)) (marked : ∀ s, tsupport (dcut s)⊆interior {x | σ s x=1})
-    (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (V : Ax → Fin (colors n) → ℝ)
+    (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (V : (Fin («D».beforePulse+1)) → Fin (colors n) → ℝ)
     (R : Group → Set M) (ψ : (g : Group) → SmoothPartitionOfUnity (Fin 2) (IM n) M (R g)) (ε : ℝ)
-    (debit : SlowDebit.FourPartData Ord (OldLabel n) Ax (PublicMode n) Site (Eu n))
-    (φ : Ax → M → ℝ) (ph : ∀ i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (φ i))
-    (recipe : Recipe M D.beforePulse k) (cols : InitialColumns M N D.beforePulse k) (F : M → Eu N)
+    (debit : SlowDebit.FourPartData Ord (OldLabel n) (Fin («D».beforePulse+1)) (PublicMode n) (RetainedSite n («D».beforePulse+1)) (Eu n))
+    (φ : (Fin («D».beforePulse+1)) → M → ℝ) (ph : ∀ i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (φ i))
+    (recipe : Recipe M «D».beforePulse k) (cols : InitialColumns M N «D».beforePulse k) (F : M → Eu N)
     (valid : cols.Valid (n:=n) recipe F) (spare : ContMDiff (IM n) 𝓘(ℝ,Eu N) ∞ cols.spare)
     (weights : ∀ j, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (recipe.weight j))
     (weak : ∀ j, ContMDiff (IM n) 𝓘(ℝ,Eu N) ∞ (fun x => recipe.weight j x • cols.weak j x))
@@ -718,28 +731,28 @@ theorem native_funded_covector_price {N : ℕ} {f : M → ReferenceAmbient n}
     (he : e∈IsManifold.maximalAtlas (IM n) ∞ M) (U K : Set (Eu n)) (opened : IsOpen U)
     (compact : IsCompact K) (seen : K⊆U) (chart : U⊆e.target) (J : ℕ) :
     let inv := (e.symm : Eu n → M)
-    let H := nativeSiteMenu D (withNativeResidualMasks D debit sf ds inv) dcut inv C V
-    let T := paidNativeFourier D raw z seed inv (fun _ => ()) a
-    let plan := nativeInvoicePlan (N:=N) D z choices raw inv ε (fun g c x => ψ g c x) H
+    let H := nativeSiteMenu «D» (withNativeResidualMasks «D» debit sf ds inv) dcut inv C V
+    let T := paidNativeFourier «D» raw z seed inv (fun _ => ()) a
+    let plan := nativeInvoicePlan (N:=N) «D» z choices raw inv ε (fun g c x => ψ g c x) H
     let v := receivingFirst H (fun i => fderiv ℝ (φ i ∘ inv))
     ∃ bill : MainPacket.Event (Label H) N → ℝ, (∀ o, 0<bill o) ∧
       ∀ (st : State M N), Carries (n:=n) F st → ∀ (rp : OldWidth), (rp:ℝ)≤1 →
-        ∀ (L : ∀ x : Eu n, WithLp 2 (Eu (D.beforePulse+1) × normalSpace (I:=IM n) f (inv x)) →ₗᵢ[ℝ] Eu N)
+        ∀ (L : ∀ x : Eu n, WithLp 2 (Eu («D».beforePulse+1) × normalSpace (I:=IM n) f (inv x)) →ₗᵢ[ℝ] Eu N)
           (strength : ℝ),
           let rad := fun x => ‖pulseK recipe cols st (x,(rp:ℝ)⁻¹*recipe.pulsePhase x)‖
           let size := receivingScale H (fun i x => terminalNamedAxis (L x) i)
-            (fun i => paidHistoryStrength D σ strength rad i ∘ inv)
+            (fun i => paidHistoryStrength «D» σ strength rad i ∘ inv)
           ∀ o, JetBudget (J+1) rp U K ((carriedMainPacket T H L id).paidCovector plan size v o) (bill o) := by
   classical
   intro inv H T plan v
-  let Place := ∀ x : Eu n, WithLp 2 (Eu (D.beforePulse+1) × normalSpace (I:=IM n) f (inv x)) →ₗᵢ[ℝ] Eu N
+  let Place := ∀ x : Eu n, WithLp 2 (Eu («D».beforePulse+1) × normalSpace (I:=IM n) f (inv x)) →ₗᵢ[ℝ] Eu N
   by_cases available : Nonempty Place
   · let L₀ : Place := Classical.choice available
-    let zeroOne (c : ℝ) (i : Ax) (_ : Eu n) := if i=Fin.last D.beforePulse then c else 1
+    let zeroOne (c : ℝ) (i : (Fin («D».beforePulse+1))) (_ : Eu n) := if i=Fin.last «D».beforePulse then c else 1
     let incl := fun x : Eu n => (normalSpace (I:=IM n) f (inv x)).subtypeₗᵢ
     have pull (g : M → ℝ) (h : ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ g) : ContDiffOn ℝ ∞ (g ∘ inv) U :=
       ((h.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas he)).contDiffOn).mono chart
-    have masks (i : OldLabel n) : ContDiffOn ℝ ∞ (H.residualMask i) U := pull _ (installedOptionalMask_smooth D sf ds hsf hds i)
+    have masks (i : OldLabel n) : ContDiffOn ℝ ∞ (H.residualMask i) U := pull _ (installedOptionalMask_smooth «D» sf ds hsf hds i)
     have cuts (i : MasterEntry H) : ContDiffOn ℝ ∞ (H.cutoff i.2.1) U := pull _ (hd i.2.1.val)
     have constants (c : ℝ) (i : MasterEntry H) : ContDiffOn ℝ ∞ (fun x => H.cutoff i.2.1 x*zeroOne c i.1 x) U :=
       (cuts i).mul contDiffOn_const
@@ -747,24 +760,24 @@ theorem native_funded_covector_price {N : ℕ} {f : M → ReferenceAmbient n}
       cases i with
       | inl j => exact contDiffOn_const
       | inr j => exact (pull _ (ph j.1)).fderiv_of_isOpen (m:=∞) opened (by simp)
-    have priv := native_invoice_firsts_regular (N:=N) D z choices raw hr H ε (fun g c x => ψ g c x) e he U opened chart
-    have orig := native_registered_phase_regular (N:=N) D z raw hr T H L₀ e he U chart
+    have priv := native_invoice_firsts_regular (N:=N) «D» z choices raw hr H ε (fun g c x => ψ g c x) e he U opened chart
+    have orig := native_registered_phase_regular (N:=N) «D» z raw hr T H L₀ e he U chart
     obtain ⟨bill,posBill,buy⟩ := native_tangent_covector_prices T H plan v incl L₀ (zeroOne 0) (zeroOne 1)
       recipe cols F valid spare weights weak pulse e he U K opened compact seen chart
-      (native_weak_invoice_atoms_smooth D raw z seed hf hi a (fun _ => ()) e he U chart H masks) cuts
-      (constants 0) (constants 1) (native_invoice_partitions_smooth (N:=N) D z choices raw R ψ ε H e he U chart)
+      (native_weak_invoice_atoms_smooth «D» raw z seed hf hi a (fun _ => ()) e he U chart H masks) cuts
+      (constants 0) (constants 1) (native_invoice_partitions_smooth (N:=N) «D» z choices raw R ψ ε H e he U chart)
       (fun o c => (priv o c).1) (fun o c => (priv o c).2) recv J orig
     refine ⟨bill,posBill,?_⟩
     intro st carry rp small L strength rad size
-    apply buy st carry rp small L (fun i => paidHistoryStrength D σ strength rad i ∘ inv)
+    apply buy st carry rp small L (fun i => paidHistoryStrength «D» σ strength rad i ∘ inv)
     intro i x
     let s := i.2.1.val
-    have own : retainedTerminalTarget D s=i.1 :=
-      (retained_site_of_fromCode D (withNativeResidualMasks D debit sf ds inv) (fun s => dcut s ∘ inv) C V i.1 s).mp i.2.1.property
-    change dcut s (inv x)*paidHistoryStrength D σ strength rad i.1 (inv x)=
+    have own : retainedTerminalTarget «D» s=i.1 :=
+      (retained_site_of_fromCode «D» (withNativeResidualMasks «D» debit sf ds inv) (fun s => dcut s ∘ inv) C V i.1 s).mp i.2.1.property
+    change dcut s (inv x)*paidHistoryStrength «D» σ strength rad i.1 (inv x)=
       dcut s (inv x)*zeroOne 0 i.1 x+(dcut s (inv x)*zeroOne 1 i.1 x-dcut s (inv x)*zeroOne 0 i.1 x)*rad (inv x)
-    rw [← own,cutoff_times_paid_strength D dcut σ marked]
-    by_cases last : retainedTerminalTarget D s=Fin.last D.beforePulse <;> simp [zeroOne,last]
+    rw [← own,cutoff_times_paid_strength «D» dcut σ marked]
+    by_cases last : retainedTerminalTarget «D» s=Fin.last «D».beforePulse <;> simp [zeroOne,last]
   · refine ⟨fun _ => 1,fun _ => zero_lt_one,?_⟩
     intro st carry rp small L
     exact (available ⟨L⟩).elim
@@ -775,43 +788,43 @@ terminal radius. The H7 cap comes from the raw post-pulse array.
 The input budgets are the four transported horizontal accelerations,
 the original signed tangent one-forms and the paid copy amplitudes. -/
 theorem native_installed_window_valid
-    (z : NativeInteger n pos Nmin) (choices : MasterChoices n) (raw : D.Inputs → M → ℝ)
+    (z : NativeInteger n pos Nmin) (choices : MasterChoices n) (raw : «D».Inputs → M → ℝ)
     (hr : ∀ i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (raw i))
-    (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ) (dcut ds σ : Site → M → ℝ)
+    (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ) (dcut ds σ : (RetainedSite n («D».beforePulse+1)) → M → ℝ)
     (hsf : ∀ j, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (sf j)) (hds : ∀ s, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (ds s))
     (hd : ∀ s, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (dcut s))
     (outer : ∀ s, tsupport (dcut s)⊆interior {x | ds s x=1})
     (inner : ∀ s, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (σ s) ∧ range (σ s)⊆Icc 0 1)
     (layer : ∀ s, tsupport (dcut s)⊆interior {x | σ s x=1} ∧ tsupport (σ s)⊆interior {x | ds s x=1})
     (ψ : (g : Group) → SmoothPartitionOfUnity (Fin 2) (IM n) M
-      (typeSites (fun s => tsupport (ds s)) upperSiteLabel (fundedReceiver D.name) g.1))
-    (sub : ∀ g, (ψ g).IsSubordinate (goodCopy (fun s => tsupport (ds s)) upperSiteLabel D.name g))
-    (code : Fin ((D.beforePulse+1)*colors n) → ℝ) (mix : Matrix (Fin (count n)) (Fin (colors n)) ℝ)
+      (typeSites (fun s => tsupport (ds s)) upperSiteLabel (fundedReceiver «D».name) g.1))
+    (sub : ∀ g, (ψ g).IsSubordinate (goodCopy (fun s => tsupport (ds s)) upperSiteLabel «D».name g))
+    (code : Fin ((«D».beforePulse+1)*colors n) → ℝ) (mix : Matrix (Fin (count n)) (Fin (colors n)) ℝ)
     (ε strength : ℝ) (hstrength : 1≤strength) (weights : Fin k → M → ℝ)
-    (P u : M → Eu d) (b : M → Eu (D.beforePulse+1)) (δ : ℝ)
-    (hu : ContMDiff (IM n) 𝓘(ℝ,Eu d) ∞ u) (hb : ContMDiff (IM n) 𝓘(ℝ,Eu (D.beforePulse+1)) ∞ b)
+    (P u : M → Eu d) (b : M → Eu («D».beforePulse+1)) (δ : ℝ)
+    (hu : ContMDiff (IM n) 𝓘(ℝ,Eu d) ∞ u) (hb : ContMDiff (IM n) 𝓘(ℝ,Eu («D».beforePulse+1)) ∞ b)
     (hP : ∀ x, Injective (mfderiv (IM n) 𝓘(ℝ,Eu d) P x))
     (hi : ∀ x, Injective (mfderiv (IM n) 𝓘(ℝ,Eu d) u x)) (door : ProjectionDoor (n:=n) P u)
     (weak : Fin k → M → Eu d) (hn : ∀ i x, weights i x≠0 → weak i x∈normalSpace (I:=IM n) P x)
-    (hw : ∀ i x, |weights i x|≤1) (unit : ∀ i x, weights i x≠0 → inner ℝ (weak i x) (weak i x)=1)
+    (hw : ∀ i x, |weights i x| ≤ 1) (unit : ∀ i x, weights i x≠0 → inner ℝ (weak i x) (weak i x)=1)
     (e : OpenPartialHomeomorph M (Eu n)) (he : e∈IsManifold.maximalAtlas (IM n) ∞ M)
     (K U : Set (Eu n)) (compact : IsCompact K) (opened : IsOpen U) (seen : K⊆U) (chart : U⊆e.target)
     (source : TerminalFourierData (Register n) (OldLabel n) (PublicMode n) (Eu n) (fun x => normalSpace (I:=IM n) P (e.symm x)))
-    (debit : SlowDebit.FourPartData Ord (OldLabel n) Ax (PublicMode n) Site (Eu n))
+    (debit : SlowDebit.FourPartData Ord (OldLabel n) (Fin («D».beforePulse+1)) (PublicMode n) (RetainedSite n («D».beforePulse+1)) (Eu n))
     (J : ℕ) (rp : OldWidth) (pulseWidth : (rp:ℝ)≤1) :
     let inv := (e.symm : Eu n → M)
-    let data := innerPulseRecipe D raw z choices ρ θ ds σ ε strength weights
-    let Φ := solvedScalarFamily (nativeMeasuring D) ds (fun x i =>
-      restoredScalarList pos (fundedTorusAxis n) z choices D.name ρ θ raw i x) ε
-    let four := nativeSiteMenu D (withNativeResidualMasks D debit sf ds inv) dcut inv mix
-      (restoredMasterCode z D.name (fundedReceiver D.name) (rowCode code))
-    let T := registeredTerminalFourier D source z raw inv
-    let N := d+(D.beforePulse+1)
-    let plan := nativeInvoicePlan (N:=N) D z choices raw inv ε (fun g c x => ψ g c x) four
-    WholePaymentFirsts D z choices raw sf dcut ds mix code (fun g c x => ψ g c x) ε Φ →
+    let data := innerPulseRecipe «D» raw z choices ρ θ ds σ ε strength weights
+    let Φ := solvedScalarFamily (nativeMeasuring «D») ds (fun x i =>
+      restoredScalarList pos (fundedTorusAxis n) z choices «D».name ρ θ raw i x) ε
+    let four := nativeSiteMenu «D» (withNativeResidualMasks «D» debit sf ds inv) dcut inv mix
+      (restoredMasterCode z «D».name (fundedReceiver «D».name) (rowCode code))
+    let T := registeredTerminalFourier «D» source z raw inv
+    let N := d+(«D».beforePulse+1)
+    let plan := nativeInvoicePlan (N:=N) «D» z choices raw inv ε (fun g c x => ψ g c x) four
+    WholePaymentFirsts.{_,uOrd,0} «D» z choices raw sf dcut ds mix code (fun g c x => ψ g c x) ε Φ →
     (∀ j, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (data.phase j)) → ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ data.pulsePhase →
     ∀ fund : plan.Entry → ℝ, (∀ a, 0<fund a) →
-    ∃ limit>0, ∀ (r : Fin D.beforePulse → OldWidth) (slope B a C cap : ℝ), 0<slope → 0<a →
+    ∃ limit>0, ∀ (r : Fin «D».beforePulse → OldWidth) (slope B a C cap : ℝ), 0<slope → 0<a →
       let cols := actualGraphColumns data P u b δ hi door weak hn
       let F := Reference.referenceGraph u b δ
       let heights := fun i => slope*(r i:ℝ)
@@ -819,43 +832,53 @@ theorem native_installed_window_valid
       let st := realize (n:=n) data cols F r heights rp μp
       let ctr := data.inChart e
       let bank := cols.inChart e
-      let pre := ordinaryPrefix (n:=n) ctr bank (F ∘ inv) r heights D.beforePulse
+      let pre := ordinaryPrefix (n:=n) ctr bank (F ∘ inv) r heights «D».beforePulse
       let post := pulseStep (n:=n) ctr bank pre rp μp
       let menu := ordinaryInventory bank (fun j x => ctr.weight j x • bank.weak j x)
-      ∀ doors : ∀ i≤D.beforePulse, ProjectionDoor (n:=n) (st i).F (st (i+1)).F,
-        (st D.beforePulse).InChart pre e U → (st (D.beforePulse+1)).InChart post e U →
+      ∀ doors : ∀ i≤«D».beforePulse, ProjectionDoor (n:=n) (st i).F (st (i+1)).F,
+        (st «D».beforePulse).InChart pre e U → (st («D».beforePulse+1)).InChart post e U →
         ContDiffOn ℝ ∞ pre.F U → ContDiffOn ℝ ∞ post.F U →
         JetBudget (J+1) rp U U (PulseStageMetricBudget.oldError post.F slope (pulseFittedArray ctr bank pre rp μp)) cap →
         WeightedJetBound (J+2) rp U (fderiv ℝ post.F) C →
-        (∀ x∈U, fderiv ℝ post.F x∈firstJets (ordinaryReserves B a (D.beforePulse+1)).1
-          (ordinaryReserves B a (D.beforePulse+1)).2) →
+        (∀ x∈U, fderiv ℝ post.F x∈firstJets (ordinaryReserves B a («D».beforePulse+1)).1
+          (ordinaryReserves B a («D».beforePulse+1)).2) →
         (∀ j, ContDiffOn ℝ ∞ (post.read (menu j)) U ∧ WeightedJetBound (J+1) rp U (post.read (menu j)) C ∧
           ∀ x∈U, post.read (menu j) x∈firstJetNormal (fderiv ℝ post.F x)) →
         let L := fun x => realizedTerminalSplit data P u b δ hu hb hi door weak hn hw unit r heights rp μp doors (inv x)
-        let physical := (st (D.beforePulse+1)).F ∘ inv
+        let physical := (st («D».beforePulse+1)).F ∘ inv
         let phase := terminalHistoryPhase data inv
-        let size := terminalHistoryStrength data cols (st D.beforePulse) rp inv
+        let size := terminalHistoryStrength data cols (st «D».beforePulse) rp inv
         let main := carriedMainPacket T four L id
         let charges := plan.slowCharge (main.amplitude (receivingScale four (fun i x => terminalNamedAxis (L x) i) size))
         (∀ i : plan.Entry, ContDiffOn ℝ (J+1:ℕ) (charges i) U ∧
-          (∀ x∈K, |charges i x|≤fund i) ∧ ∀ j≤J+1, ∀ x∈K, (rp:ℝ)^j*‖iteratedFDeriv ℝ j (charges i) x‖≤fund i) →
+          (∀ x∈K, |charges i x| ≤ fund i) ∧ ∀ j≤J+1, ∀ x∈K, (rp:ℝ)^j*‖iteratedFDeriv ℝ j (charges i) x‖≤fund i) →
         ∃ coef : Label four → ℝ, (∀ i, 0<coef i) ∧ ∃ proj>0, ∃ mask : Label four → ℝ,
           ∀ (slots : ↥four.residual → Bool × Fin 2 → ℝ) (cov : MainPacket.Event (Label four) N → ℝ),
-          ∀ start : Window (Register n) (Label four) (Fin D.beforePulse) (Fin 2) n N N,
+          ∀ start : Window (Register n) (Label four) (Fin «D».beforePulse) (Fin 2) n N N,
             (start.scale:ℝ)≤limit → (start.scale:ℝ)≤rp → (start.scale:ℝ)≤1 → slope*(start.scale:ℝ)≤1 →
             IsOpen start.domain → start.observations⊆start.domain → MapsTo start.point start.domain U →
             MapsTo start.point start.observations K →
-            let a' := (ordinaryReserves B a (D.beforePulse+1)).2
+            let a' := (ordinaryReserves B a («D».beforePulse+1)).2
             let inversePrice := 2^(J+1)*C*GlobalEmbedding.Continuation.slowInverseMajorant (a'^2)⁻¹ (2^(J+1)*C^2) (J+1)
-            let mprice := nativeMainPrices four rp mask slots C proj J N D.beforePulse
-            let base := {start with plan:=plan,amplitudePrice:=fund,amplitudeWidth:=fun _ => rp,
-              mainPrices:=mprice,tangentPrices:=nativeTangentPrices (n:=n) rp cov inversePrice,
-              C:=strength,t:=(start.scale:ℝ)/(rp:ℝ),μ:=slope*(start.scale:ℝ),eOld:=cap,oldPrice:=C,
-              columnPrice:=fun _ => C,coeffPrice:=fun i => coef i.1*mprice.mask i.1*mprice.accel i.1,
-              mainError:=fun i => (2:ℝ)^J*mprice.transport i.1,donorError:=fun _ => (2:ℝ)^J*C}
+            let mprice := nativeMainPrices four rp mask slots C proj J N «D».beforePulse
+            let base := {start with
+              plan := plan
+              amplitudePrice := fund
+              amplitudeWidth := fun _ => rp
+              mainPrices := mprice
+              tangentPrices := nativeTangentPrices (n:=n) rp cov inversePrice
+              C := strength
+              t := (start.scale:ℝ)/(rp:ℝ)
+              μ := slope*(start.scale:ℝ)
+              eOld := cap
+              oldPrice := C
+              columnPrice := fun _ => C
+              coeffPrice := fun i => coef i.1*mprice.mask i.1*mprice.accel i.1
+              mainError := fun i => (2:ℝ)^J*mprice.transport i.1
+              donorError := fun _ => (2:ℝ)^J*C }
             let w := withNativeTangentLift (carriedTerminalWindow T four L id id phase size physical base)
             (∀ (i : ↥four.residual) (c : Bool × Fin 2), JetBudget (J+1) rp U (w.point '' w.observations)
-              (post.read (fun x => graphHorizontalReader (D.beforePulse+1) (horizontalPolarReader P u door (inv x))
+              (post.read (fun x => graphHorizontalReader («D».beforePulse+1) (horizontalPolarReader P u door (inv x))
                 (if c.1 then T.sinAccel i x c.2 else T.cosAccel i x c.2))) (slots i c)) →
             (∀ o, JetBudget (J+1) rp U (w.point '' w.observations)
               (w.main.paidCovector w.plan w.receiverSize w.receiverFirst o) (cov o)) →
@@ -866,17 +889,21 @@ theorem native_installed_window_valid
   refine ⟨limit,hlimit,?_⟩
   intro r slope B a C cap hL ha cols F heights μp st ctr bank pre post menu doors before after preReg postReg
     old df gap inventory L physical phase size main charges paid
-  have regular := native_registered_phase_regular (N:=N) D z raw hr source four L e he U chart
-  obtain ⟨coef,coefPos,coefficients⟩ := native_terminal_coefficient_prices (Reg:=Register n) (Donor:=Fin D.beforePulse)
+  have regular := native_registered_phase_regular (N:=N) «D» z raw hr source four L e he U chart
+  obtain ⟨coef,coefPos,coefficients⟩ := native_terminal_coefficient_prices (Reg:=Register n) (Donor:=Fin «D».beforePulse)
     (Copy:=Fin 2) (d:=N) (N:=N) J main.phase K U compact opened seen regular
   have pull (g : M → ℝ) (reg : ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ g) : ContDiffOn ℝ ∞ (g ∘ inv) U :=
     ((reg.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas he)).contDiffOn).mono chart
   have cut (i : MasterEntry four) : ContDiffOn ℝ ∞ (four.cutoff i.2.1) U := pull _ (hd i.2.1.val)
   have res (i : ↥four.residual) : ContDiffOn ℝ ∞ (four.residualMask i) U :=
-    pull _ (installedOptionalMask_smooth D sf ds hsf hds i.val)
-  obtain ⟨proj,positiveProj,mask,packets⟩ := realized_window_packet_prices (Donor:=Fin D.beforePulse) (Copy:=Fin 2)
-    J (ordinaryReserves B a (D.beforePulse+1)).1 (ordinaryReserves B a (D.beforePulse+1)).2 C
-    (reserve_positive B a ha (D.beforePulse+1)) df.1 data P u b δ hu hb hi hP door weak hn hw unit
+    pull _ (installedOptionalMask_smooth «D» sf ds hsf hds i.val)
+  have reservePos (j : ℕ) : 0 < (ordinaryReserves B a j).2 := by
+    induction j with
+    | zero => exact ha
+    | succ j ih => exact half_pos ih
+  obtain ⟨proj,positiveProj,mask,packets⟩ := realized_window_packet_prices (Donor:=Fin «D».beforePulse) (Copy:=Fin 2)
+    J (ordinaryReserves B a («D».beforePulse+1)).1 (ordinaryReserves B a («D».beforePulse+1)).2 C
+    (reservePos («D».beforePulse+1)) df.1 data P u b δ hu hb hi hP door weak hn hw unit
     e he K U compact opened seen chart T four res cut id id
   refine ⟨coef,coefPos,proj,positiveProj,mask,?_⟩
   intro slots cov start terminal fit small μsmall domain obs points inK a' inversePrice mprice base w extra covBill
@@ -887,25 +914,25 @@ theorem native_installed_window_valid
     chart ordinary pulse T four id id base rfl fit domain obs points ht cap C doors before after preReg postReg old inventory mainPrice
   have geom := realizedTerminalWindow_geometry data P u b δ hu hb hi door weak hn hw unit r heights rp μp e he U opened
     chart post B a ha postReg gap T four id id base points doors after
-  have background := native_window_old_prices (J:=J) base (st (D.beforePulse+1)) post e he U opened chart after postReg
+  have background := native_window_old_prices (J:=J) base (st («D».beforePulse+1)) post e he U opened chart after postReg
     domain obs points rp fit C df.1 df
-  let radial := fun x : M => ‖pulseK data cols (st D.beforePulse) (x,(rp:ℝ)⁻¹*data.pulsePhase x)‖
+  let radial := fun x : M => ‖pulseK data cols (st «D».beforePulse) (x,(rp:ℝ)⁻¹*data.pulsePhase x)‖
   have phases : (fun i => (fun u => Φ u i) ∘ inv)=phase := by
     funext i
     refine Fin.lastCases ?_ (fun j => ?_) i
     · simp only [phase,terminalHistoryPhase,Fin.lastCases_last] <;> rfl
     · simp only [phase,terminalHistoryPhase,Fin.lastCases_castSucc] <;> rfl
-  have sizes : (fun i => paidHistoryStrength D σ strength radial i ∘ inv)=size := by
+  have sizes : (fun i => paidHistoryStrength «D» σ strength radial i ∘ inv)=size := by
     funext i x
     refine Fin.lastCases ?_ (fun j => ?_) i
     · change radial (inv x)=1*radial (inv x)
       rw [one_mul]
     · simp only [paidHistoryStrength,Function.comp_apply,size,terminalHistoryStrength,Fin.lastCases_castSucc] <;> rfl
-  have payment := native_payment_validity D z choices raw sf dcut ds σ outer (fun s => (inner s).1) layer ψ sub
-    mix code ε Φ firsts strength radial source debit e he L physical base fund (fun _ => rp) (fun y hy => chart (points hy))
+  have payment := native_payment_validity «D» z choices raw sf dcut ds σ outer (fun s => (inner s).1) layer ψ sub
+    mix code ε Φ (@firsts) strength radial source debit e he L physical base fund (fun _ => rp) (fun y hy => chart (points hy))
   rw [phases,sizes] at payment
   have seenU : w.point '' w.observations⊆U := by rintro _ ⟨y,hy,rfl⟩; exact points (obs hy)
-  have axis (i : Fin D.beforePulse) :
+  have axis (i : Fin «D».beforePulse) :
       JetBudget (J+1) rp U (w.point '' w.observations) (fun x => terminalNamedAxis (L x) i.castSucc) C := by
     let sourceAxis := post.read (bank.measured i)
     have idn : EqOn (fun x => terminalNamedAxis (L x) i.castSucc) sourceAxis U := by
@@ -916,9 +943,9 @@ theorem native_installed_window_valid
     have row := inventory (.inl i)
     exact oldRow_eq_price opened seenU idn
       ⟨row.1.of_le (by simp),row.2.1.1,fun j hj x hx => row.2.1.2 j hj x (seenU hx)⟩
-  have donor (j : Fin D.beforePulse) : JetBudget (J+1) nativeScale w.domain w.observations (w.donorColumn j) C :=
+  have donor (j : Fin «D».beforePulse) : JetBudget (J+1) nativeScale w.domain w.observations (w.donorColumn j) C :=
     lastPhysicalBudget_native w U rp fit points _ _ (axis j)
-  have slow (j : Fin D.beforePulse) : positiveJets J w.observations (w.donorColumn j) (w.t*C) := by
+  have slow (j : Fin «D».beforePulse) : positiveJets J w.observations (w.donorColumn j) (w.t*C) := by
     apply previous_width_positiveJets J w.observations (fun x => terminalNamedAxis (L x) j.castSucc) w.center w.scale rp fit C df.1
     intro i hi y hy
     exact (axis j).2.2 (i+1) (by omega) _ ⟨y,hy,rfl⟩
@@ -967,5 +994,21 @@ theorem native_installed_window_valid
     exact (paid i).2.2 j hj _ (inK hy)
 
 end FullWindow
+
+#print axioms installedHeldArray_pairings
+#print axioms carriedWindow_held_pairings
+#print axioms native_old_secondForm_read
+#print axioms native_old_shape_row_budget
+#print axioms installedHeldArray_eq_pulseFitted
+#print axioms native_packet_column_prices
+#print axioms carriedWindow_old_shape_rows
+#print axioms realized_window_old_shape_rows
+#print axioms native_terminal_coefficient_prices
+#print axioms native_terminal_position_regular
+#print axioms native_terminal_normal_regular
+#print axioms realized_window_packet_prices
+#print axioms installed_last_strength_scale_budget
+#print axioms native_funded_covector_price
+#print axioms native_installed_window_valid
 
 end CriticalEmbedding.Endpoint
