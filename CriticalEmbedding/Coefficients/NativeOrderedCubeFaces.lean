@@ -439,8 +439,8 @@ theorem ordered_fold_classes {n : ℕ} (i : Fin (n+1)) (f : C(Cubical (n+2),X)) 
   have lo := congrArg tr ends.1
   have hi := congrArg tr ends.2
   dsimp only [tr,src,ok] at left right lo hi
-  rw [transport_option_mul,folded_edge_class,transport_edge,transport_edge] at left right
-  rw [transport_option_one,folded_edge_class] at lo hi
+  rw [transport_option_mul,folded_edge_class i f h,transport_edge i f h,transport_edge i f h] at left right
+  rw [transport_option_one,folded_edge_class i f h] at lo hi
   exact ⟨left,right,lo,hi,passive_faceClass i f h⟩
 
 #print axioms transport_mul
