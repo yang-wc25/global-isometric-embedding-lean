@@ -1747,6 +1747,18 @@ variable (o : «ι» → E n) (b : Pos) (box : Finset (Fin n → ℤ))
   (enough : ∀ i z, z ∈ tsupport (site.atlas.part i) → gridCardinalStencil (nativeChart (site.chart i) (o i) b z) ⊆ box)
 variable (l : Fin 2) (count : ℕ) (means : Fin count → QuarticMeanField n M)
 local notation "J" => (quarticFeedbackBase m (nativeGridFeedbackDepth n r) l.castSucc+2)
+
+private theorem installedNormalMeanCoefficient :
+    (((raw₀).mean l).coefficient : ℝ) =
+      ((Fintype.card «ι» * 2^n : ℕ) : ℝ) *
+        ((normalMeanChartPrice L J : ℝ) *
+          (normalMeanGeometryPrice n J (prices l).reserve (prices l).rows (prices l).frame *
+            ((2:ℝ)^(J+1) * (carrierObservationCutoffPrice site.atlas (J+1) : ℝ)) *
+            ((prices l).stress : ℝ))) *
+        (((prices l).components : ℝ) * ((prices l).unit : ℝ)) := by
+  dsimp only [NativeGridSeedCosts.withGridNormalMeans, PhysicalNormalMeanPrices.rate, normalMeanChartPrice]
+  simp only [NNReal.coe_mul, NNReal.coe_pow] <;> push_cast <;> rfl
+
 variable (slot : Fin count → (Finset.univ ×ˢ box : Finset («ι» × (Fin n → ℤ)))) (rank : Fin count → ℕ)
 local notation "own" => (fun a : Fin count ↦ (slot a).val.1)
 local notation "idx" => (fun a : Fin count ↦ (slot a).val.2)
@@ -1874,9 +1886,9 @@ def SpatialNormalMeanSources.of_physicalGrid
     (prices l).reserve.property (prices l).rows.2 (prices l).frame.2 (prices l).stress.2 (normalMeanChartPrice L J).2
     floors rows frames stress (((L).chart observer).symm z) _ (mul_nonneg (Nat.cast_nonneg _) B0) (fun c _ ↦ fiber c)
   apply priced.trans_eq
-  dsimp only [NativeGridSeedCosts.withGridNormalMeans,PhysicalNormalMeanPrices.rate,normalMeanChartPrice,B]
-  simp only [NNReal.coe_mul, NNReal.coe_pow, NNReal.coe_mk, MixedPhysicalSite.withMaterialPhases]
-  push_cast
+  have loss_read : ((raw₀).mean l).loss = (prices l).loss := rfl
+  rw [installedNormalMeanCoefficient site phase wave r m raw prices l, loss_read]
+  dsimp only [B]
   ring
 
 local notation "cellSet" => (fun a : Fin count ↦ physicalGridSourceBody site.atlas site.center site.scale o b (own a) (idx a))
@@ -1954,10 +1966,11 @@ theorem materialGridMeanJets_of_physicalGrid_rowPart
       (mul_nonneg tariff0 (mul_nonneg (Nat.cast_nonneg _) single0)))
   have prepaid : ∑ a,p a ≤ (((raw₀).mean l).coefficient:ℝ)*site.amplitude^(-(((raw₀).mean l).loss:ℝ)*τ)*(L).δ^expo := by
     apply occupied.trans_eq
-    dsimp only [tariff,T,geo,cutFee,single,NativeGridSeedCosts.withGridNormalMeans,PhysicalNormalMeanPrices.rate,normalMeanChartPrice]
-    simp only [NNReal.coe_mul, NNReal.coe_pow, NNReal.coe_mk, MixedPhysicalSite.withMaterialPhases]
-    push_cast
+    have loss_read : ((raw₀).mean l).loss = (prices l).loss := rfl
+    rw [installedNormalMeanCoefficient site phase wave r m raw prices l, loss_read]
+    dsimp only [tariff,T,geo,cutFee,single]
     ring
+
   have p0 (a) : 0 ≤ p a := by
     by_cases hit : x ∈ body a
     · simpa only [p,normalMeanOccupiedPrice,if_pos hit] using mul_nonneg tariff0 (debit0 a)
@@ -1980,7 +1993,7 @@ theorem materialGridMeanJets_of_physicalGrid_rowPart
       normalMeanGeometryPrice_mono (prices l).reserve.property le_rfl
         (Finset.sum_nonneg (fun t _ ↦ (rows a t).1)) (rowCap a) (prices l).frame.2 le_rfl
     have rateCap := mul_le_mul_of_nonneg_left
-      (mul_le_mul (mul_le_mul_of_nonneg_right geoCap cut0) (stress a) (norm_nonneg _) (mul_nonneg geo0 cut0))
+      (mul_le_mul (mul_le_mul_of_nonneg_right geoCap cut0) (stress a) (norm_nonneg (normalMeanStressReader («D» a).stress)) (mul_nonneg geo0 cut0))
       (normalMeanChartPrice L J).2
     refine observed.trans ?_
     rw [show p a = tariff*debit a by simp only [p,normalMeanOccupiedPrice,if_pos hit]]
@@ -2057,7 +2070,7 @@ theorem physicalGridNormalMean_rowPart_value_sum
       normalMeanGeometryPrice_mono (prices l).reserve.property le_rfl
         (Finset.sum_nonneg (fun t _ ↦ (rows a t).1)) (rowCap a) (prices l).frame.2 le_rfl
     have rateCap := mul_le_mul_of_nonneg_left
-      (mul_le_mul (mul_le_mul_of_nonneg_right geoCap cut0) (stress a) (norm_nonneg _) (mul_nonneg geo0 cut0))
+      (mul_le_mul (mul_le_mul_of_nonneg_right geoCap cut0) (stress a) (norm_nonneg (normalMeanStressReader («D» a).stress)) (mul_nonneg geo0 cut0))
       (normalMeanChartPrice L J).2
     exact mul_le_mul_of_nonneg_right rateCap (debit0 a)
   have localValues (a : Fin count) : ‖(means a).field x‖ ≤ normalMeanOccupiedPrice (body a) x (localFee a) :=
@@ -2074,10 +2087,9 @@ theorem physicalGridNormalMean_rowPart_value_sum
       mul_le_mul_of_nonneg_right (by exact_mod_cast card)
         (mul_nonneg tariff0 (mul_nonneg (Nat.cast_nonneg _) single0))
     _ = _ := by
-      dsimp only [tariff,T,geo,cutFee,single,NativeGridSeedCosts.withGridNormalMeans,PhysicalNormalMeanPrices.rate,
-        normalMeanChartPrice]
-      simp only [NNReal.coe_mul, NNReal.coe_pow, NNReal.coe_mk, MixedPhysicalSite.withMaterialPhases]
-      push_cast
+      have loss_read : ((raw₀).mean l).loss = (prices l).loss := rfl
+      rw [installedNormalMeanCoefficient site phase wave r m raw prices l, loss_read]
+      dsimp only [tariff,T,geo,cutFee,single]
       ring
 
 include enough in
@@ -2394,7 +2406,10 @@ theorem exists_placed_menuSourceRow_meanJets_with_position_on_samples
   refine ⟨means,?_,paid,position⟩
   intro a
   refine ⟨((placed a).1).trans (image_mono Set.inter_subset_left),(placed a).2.1,?_⟩
-  simpa only [read,metric_eq a] using (placed a).2.2
+  have domain_read : (charts a).domain = Ω a := rfl
+  have stress_read : (charts a).stress = j := rfl
+  have row_read : (charts a).row = physicalMaterialShapeRow j (L).slope (gridFc a) (frame a) (strength a) := rfl
+  simpa only [read,metric_eq a,domain_read,stress_read,row_read] using (placed a).2.2
 
 include enough in
 /-- Place and pay the grid means for one atlas menu. Each projection
