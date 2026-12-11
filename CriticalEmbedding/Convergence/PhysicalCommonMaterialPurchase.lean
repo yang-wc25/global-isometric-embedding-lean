@@ -47,9 +47,10 @@ def NativeGridSeedCosts.reserveFourthNormalMovementFor (K : NativeGridSeedCosts)
     (firstNormalRate : ForcingSeedRate) :
     NativeGridSeedCosts :=
   let grade := quarticFeedbackBase m (nativeGridFeedbackDepth n r) 0
-  { K with meanMovement := fun i ↦ if i = 2 then
-      max (K.meanMovement 2) (((grade+3 : ℕ) : ℝ≥0)*firstNormalRate.coefficient)
-    else K.meanMovement i }
+  { K with
+    meanMovement := fun i ↦
+      if i = 2 then max (K.meanMovement 2) (((grade+3 : ℕ) : ℝ≥0)*firstNormalRate.coefficient)
+      else K.meanMovement i }
 
 /-- Reserve the fourth movement before choosing the block and its mesh.
 The coefficient comes from the first normal rate of this same book. -/
@@ -221,7 +222,7 @@ structure CommonGridMaterialData where
   determinantBudget : ∀ c (l : ↥(labelsₐ c)), determinant c l ≤ 1 ∧
     site.amplitude^(Pₐ).detLoss ≤ (cost.det i:ℝ)*determinant c l
   material : ∀ c (l : ↥(labelsₐ c)), closedBall (centerₐ c) (materialGridRadius n b) ⊆ (siteₐ).obs c.val.1 →
-    MaterialGridCarrierSource siteₐ j β u (inverse i) (kernel i) Nₐ c.val.1 l (centerₐ c) (materialGridRadius n b)
+    MaterialGridCarrierSource (q := q) siteₐ j β u (inverse i) (kernel i) Nₐ c.val.1 l (centerₐ c) (materialGridRadius n b)
       (exponent c l) (determinant c l)
   mean : MaterialGridMeanData (q := q) j β u site phase wave r m kernelRates₀ cost U V Z i
 
@@ -840,7 +841,8 @@ def CommonGridFourthNormalMeans.materialMean (V Z : Weight)
   have smoothG : ContMDiff IM 𝓘(ℝ,Y) ∞ (L₃).G :=
     (show ContDiff ℝ ∞ (fun w : Y ↦ ((L₃).scale : ℝ)⁻¹ • w) from
       contDiff_id.const_smul (((L₃).scale : ℝ)⁻¹)).contMDiff.comp (L₃).smooth
-  refine { count := H.count, summands := H.means,
+  refine {
+    count := H.count, summands := H.means,
     value := fun _ _ ↦ (cost.meanMovement 2:ℝ)*site.amplitude^(-(1/40:ℝ))*(L₃).δ^(-9/2:ℝ),
     error := fun _ _ _ ↦ (cost.meanError 2:ℝ)*site.amplitude^(1/8:ℝ),
     movement := H.movement, remaining := ?_, paidPosition := ?_, paidError := ?_, jets := ?_ }
@@ -944,7 +946,7 @@ private theorem firstNormalRate_loss_paid :
   have first : (K.mean 0).loss ≤ (B.2 1).loss := le_max_left _ _
   have product : (B.2 1).loss ≤ g.loss := by
     change _ ≤ max (0+(B.2 0).loss+(B.2 1).loss) (0+(B.2 1).loss+(B.2 0).loss)
-    exact (le_add_of_nonneg_left (zero_le _)).trans (le_max_left _ _)
+    exact (le_add_of_nonneg_left zero_le).trans (le_max_left _ _)
   have stage : B.1 1 = foldedPhysicalSeedRate j (quarticFeedbackSourceOrder m d₃ 1) 1
       (K.mask 1) (B.2 0) (B.2 1) (B.2 2) 1 :=
     prepaidGridBook_stage (κ := κ) («ι» := «ι») (q := q) (M := M) j β u m d₃ buffered K cuts 1
@@ -952,7 +954,7 @@ private theorem firstNormalRate_loss_paid :
     rw [stage]
     change g.loss ≤ (0+(K.mask 1).loss)+max g.loss g.loss
     rw [max_self]
-    exact le_add_of_nonneg_left (zero_le _)
+    exact le_add_of_nonneg_left zero_le
   have included : ((K.mean 0).loss:ℝ) ≤ 3*(K.primaryCount.loss:ℝ)+((B.1 1).loss:ℝ) :=
     (show ((K.mean 0).loss:ℝ) ≤ ((B.1 1).loss:ℝ) from first.trans (product.trans folded)).trans
       (le_add_of_nonneg_left (mul_nonneg (by norm_num) K.primaryCount.loss.property))
@@ -1041,6 +1043,7 @@ theorem prepaid_fourth_normal_movement {count : ℕ} (means : Fin count → Quar
     _ ≤ _ := mul_le_mul (mul_le_mul reserve hg gainPos ((K₄).meanMovement 2).property) scale
       (Real.rpow_nonneg δpos.le _) (mul_nonneg ((K₄).meanMovement 2).property (Real.rpow_nonneg site.positive.le _))
 
+set_option synthInstance.maxHeartbeats 240000 in
 /-- The exact strain and the paid broad normal fields determine the fourth
 mean on the words selected with the reserved book. -/
 def CommonGridTerminalWordGeometry.with_prepaid_exact_fourth_tensor (V Z : Weight) (rowPrice : ℝ≥0)
@@ -1267,9 +1270,10 @@ theorem CommonGridPrimitiveStages.exists_history_with_purchased_rows
   have readB (i : Fin 3) (before : (0 : Fin 3) < i) : vel₃ B i 1 :=
     MaterialGridReturn.observed j β u site phase wave r m kernelRates₀ cost box U cover (0 : Fin 2) i s hs
       width cap before (fun h ↦ by omega) many loss
-  let second : raw₃ B U 1 := {(data.second s hs).some with mean :=
-    actualSecondReturn_cubicMeanData j β u site phase wave r m kernelRates₀ cost (buffered 0) (c₃ 0)
-      (quarticFeedbackBase m d₃ 0) d₃ U U cover primaryZero s}
+  let second : raw₃ B U 1 :=
+    { (data.second s hs).some with
+      mean := actualSecondReturn_cubicMeanData j β u site phase wave r m kernelRates₀ cost (buffered 0) (c₃ 0)
+        (quarticFeedbackBase m d₃ 0) d₃ U U cover primaryZero s}
   obtain ⟨t,sameMean,ht,_,gt,rt,_⟩ := build 1 B U second (fun _ ↦ useB) (fun h ↦ by omega)
     small fits width cap loss carry (primary 1) (fun _ ↦ readB 1 (by decide)) (fun h ↦ by omega)
   let C := t.output j β u
@@ -1979,7 +1983,7 @@ theorem exists_grid_word_untransport_rectangle_price
     exact bound.trans (mul_le_mul unit (Seminorm.le_def.1 (Finset.sup_mono subset) v)
       (apply_nonneg _ _) ho)
   choose loss cost hc inversePrice using fun i : ℕ × ℕ ↦
-    physicalSchwartzUntransport_centered_uniform_prices (X := X) R hR i.1 i.2
+    physicalSchwartzUntransport_centered_uniform_prices («X» := X) R hR i.1 i.2
   let K := slots.sup (fun i ↦ loss i+i.1)
   let N := slots.sup Prod.snd
   let invFee := ∑ i ∈ slots, cost i
@@ -2004,7 +2008,7 @@ theorem exists_grid_word_untransport_rectangle_price
   have onInverse : (slots.sup seminorms) v ≤ invFee*sourceBox := by
     apply Seminorm.finset_sup_apply_le (mul_nonneg hiFee hbox)
     intro i hi
-    have weight : loss i+i.1 ≤ K := Finset.le_sup hi
+    have weight : loss i+i.1 ≤ K := Finset.le_sup (f := fun i => loss i+i.1) hi
     have order : i.2 ≤ N := Finset.le_sup hi
     have rectangle : Finset.Iic (loss i+i.1,i.2) ⊆ Finset.Iic (K,N) := by
       intro a ha
@@ -2086,7 +2090,7 @@ theorem exists_grid_word_untransport_jet_price
   have slot : ((0 : ℕ),j) ∈ Finset.Iic (0,outOrder) := Finset.mem_Iic.mpr ⟨le_rfl,hj⟩
   have below : SchwartzMap.seminorm ℝ 0 j g ≤
       ((Finset.Iic (0,outOrder)).sup (schwartzSeminormFamily ℝ X ℂ)) g :=
-    Seminorm.le_def.1 (Finset.le_sup slot) g
+    Seminorm.le_def.1 (Finset.le_sup (f := schwartzSeminormFamily ℝ X ℂ) slot) g
   exact below.trans rectangle
 
 /-- The fixed operator acts between the two physical coordinate changes.
@@ -2114,7 +2118,7 @@ theorem exists_grid_word_restored_jet_price
         (C*(max 1 (radius/(d:ℝ)))^K*(max 1 ((d:ℝ)/(ell:ℝ)))^N*price) := by
   classical
   choose loss fee positive restore using fun j : Fin (outOrder+1) ↦
-    physicalSchwartzTransport_uniform_prices (X := X) R hR 0 j.val
+    physicalSchwartzTransport_uniform_prices («X» := X) R hR 0 j.val
   let weight := Finset.univ.sup loss
   let restoreFee := ∑ j, fee j
   have nonnegative : 0 ≤ restoreFee := Finset.sum_nonneg fun j _ ↦ positive j
@@ -2132,7 +2136,7 @@ theorem exists_grid_word_restored_jet_price
   apply grid_forcingJet_of_schwartz_seminorms (physicalSchwartzTransport m ξ B e 0 g) outOrder
   intro j hj
   let index : Fin (outOrder+1) := ⟨j,Nat.lt_succ_of_le hj⟩
-  have weightBound : loss index ≤ weight := Finset.le_sup (Finset.mem_univ index)
+  have weightBound : loss index ≤ weight := Finset.le_sup (f := loss) (Finset.mem_univ index)
   have sub : Finset.Iic (loss index+0,index.val) ⊆ Finset.Iic (weight,outOrder) := by
     intro p hp
     obtain ⟨h₁,h₂⟩ := Finset.mem_Iic.mp hp
@@ -2305,6 +2309,7 @@ def MixedIntegerWord.RestoredFixedGridHermiteJets («D» : MixedIntegerWord κ �
 
 
 section SampledRowFloor
+set_option synthInstance.maxHeartbeats 240000
 open CriticalEmbedding.Phase1
 
 /-- The paid metric right inverse bounds the adjoint of this word's actual
@@ -2359,7 +2364,10 @@ theorem MixedIntegerWord.Raw.eq_materialShapeRow {«D» : MixedIntegerWord κ «
         row i x a b = _ := normalizedNormalShapeRow_frame_apply μ g «D».frame «D».strength i x a b
         _ = _ := by
           rw [raw.shape x hx a b,ContinuousLinearMap.adjoint_comp]
-          change _ / μ = μ⁻¹ * _
+          change (((«D».strength x).adjoint ((«D».frame x).adjoint
+            (nativeSecondFormArray g x a b))) i) / μ =
+            μ⁻¹ * (((«D».strength x).adjoint ((«D».frame x).adjoint
+              (nativeSecondFormArray g x a b))) i)
           rw [div_eq_mul_inv,mul_comm]
     let left := («D».B x).toLinearMap.comp j₀.symm.toLinearMap
     let right := (A (H x)).toLinearMap.comp j₀.symm.toLinearMap
@@ -2495,6 +2503,7 @@ theorem MixedIntegerWord.Raw.forcingRowJet_of_value {«D» : MixedIntegerWord κ
 end SampledRowFloor
 
 section ProjectedTests
+set_option synthInstance.maxHeartbeats 240000
 open CriticalEmbedding.Phase1
 variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
 
