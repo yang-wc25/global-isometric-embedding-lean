@@ -193,6 +193,7 @@ theorem NamedSignedGraphFiber.to_installed_blocks (href : ContMDiff IM 𝓘(ℝ,
     NamedInstalledBlockFiber «D» seed r Nmin f₀ t b g old bank w region C weight weak fields
       g₀ h₇ height s dist cb db lim imm hh blocks := by
   classical
+  delta NamedInstalledBlockFiber
   intro raw base
   obtain ⟨ρ,hr,sf,hsf,θ,hθ,sw,hsw,prog,tubes,good,K,O,d,ds,η,sites,copies,χ,inner,layer,nerve,
     code,inCode,detect,pick⟩ := fiber
