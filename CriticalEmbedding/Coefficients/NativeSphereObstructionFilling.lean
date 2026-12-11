@@ -28,17 +28,17 @@ theorem fills_homotopic {k : ℕ} {f g : C(Rim (k+2),X)} (h : f.Homotopic g) (fi
     intro t p i j hi hj
     apply congrArg (fun w : Rim (k+2) => H (t,w))
     apply Subtype.ext
-    exact (faceMap_omit _ _ _).trans (faceMap_omit _ _ _).symm)
+    exact (faceMap_omit i p hi).trans (faceMap_omit j p hj).symm)
   refine ⟨⟨fun z => W (1,z),W.continuous.comp (continuous_const.prodMk continuous_id)⟩,?_⟩
   intro p
   obtain ⟨i,hi⟩ := p.property
   let v := omitZero i p.val hi
-  have eq : faceMap i v=p.val := faceMap_omit _ _ _
+  have eq : faceMap i v=p.val := faceMap_omit i p.val hi
   exact ((congrArg (fun x => W (1,x)) eq).symm.trans (onFace 1 i v)).trans
     ((H.apply_one (rimFace i v)).trans (congrArg g (Subtype.ext eq)))
 
 def HoldsBased {k : ℕ} (U : Assignment Y (k+1)) (b : Y) :=
-  ∀ f : C(Dom (k+1),Y), (∀ p, (∃ i,p.weights i=0) → f p=b) → ∀ t p,U f (t,p)=f p
+  ∀ f : C(Dom (k+1),Y), (∀ p : Dom (k+1), (∃ i : Fin (k+1),p.weights i=0) → f p=b) → ∀ t p,U f (t,p)=f p
 
 private theorem agreement {k : ℕ} (P : AdjacentTracks ({b} : Set Y) k) (f : C(Rim (k+2),Y))
     (t : unitInterval) (p : Rim (k+2)) (i j : Fin (k+2)) (hi : p.val.weights i=0) (hj : p.val.weights j=0) :
@@ -71,11 +71,13 @@ theorem normalize_sphere {k : ℕ} (P : AdjacentTracks ({b} : Set Y) k) (based :
     ((StdSimplex.continuous_weights_apply ℝ i).comp (continuous_subtype_val.comp continuous_snd)) continuous_const
   let del (i : Fin (k+2)) (p : U i) := omitZero i p.val.2.val p.property
   have cd (i) : Continuous (del i) := by
-    apply (StdSimplex.isEmbedding_toFun_comp_weights ℝ _).isInducing.continuous_iff.mpr
+    let incl : U i → Dom (k+2) := fun z => z.val.2.val
+    have ci : Continuous incl := continuous_subtype_val.comp (continuous_snd.comp continuous_subtype_val)
+    apply (StdSimplex.isEmbedding_toFun_comp_weights ℝ (Fin (k+1))).isInducing.continuous_iff.mpr
     apply continuous_pi
     intro j
-    simpa only [Function.comp_apply,del,omitZero_apply] using (StdSimplex.continuous_weights_apply ℝ (i.succAbove j)).comp
-      (continuous_subtype_val.comp (continuous_snd.comp continuous_subtype_val))
+    simp only [Function.comp_apply,del,omitZero_apply]
+    exact (StdSimplex.continuous_weights_apply ℝ (i.succAbove j)).comp ci
   let part (i : Fin (k+2)) : C(U i,Y) := (P.upper (f.comp (rimFace i))).comp
     ⟨fun p => (p.val.1,del i p),(continuous_fst.comp continuous_subtype_val).prodMk (cd i)⟩
   obtain ⟨H,keep⟩ := paste_closed U cl (fun p => p.2.property) part (fun p i j hi hj => agreement P f p.1 p.2 i j hi hj)
@@ -87,7 +89,7 @@ theorem normalize_sphere {k : ℕ} (P : AdjacentTracks ({b} : Set Y) k) (based :
   refine ⟨g,⟨{toContinuousMap := H,map_zero_left := endpoint,map_one_left := fun _ => rfl}⟩,?_⟩
   intro p i j ne hi hj
   obtain ⟨l,hl⟩ := Fin.exists_succAbove_eq (Ne.symm ne)
-  have zero : (omitZero i p.val hi).weights l=0 := (omitZero_apply _ _ _ _).trans (hl.symm ▸ hj)
+  have zero : (omitZero i p.val hi).weights l=0 := by rw [omitZero_apply,hl]; exact hj
   exact (keep (1,p) i hi).trans (based _ _ ⟨l,zero⟩)
 
 theorem obstruction_based {n : ℕ} (P : AdjacentTracks ({b} : Set Y) (n+2)) (based : Normalizes P.upper b)
@@ -117,5 +119,8 @@ theorem obstruction_zero_iff_fills {n : ℕ} (P : AdjacentTracks ({b} : Set Y) (
 
 #print axioms normalize_sphere
 #print axioms obstruction_zero_iff_fills
+
+#print axioms fills_homotopic
+#print axioms obstruction_based
 
 end CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces
