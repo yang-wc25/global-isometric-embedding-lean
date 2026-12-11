@@ -113,7 +113,8 @@ variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin
 
 local notation "Mark" => HeldChartMark Model (n/20)
 local notation "Φ" => masterSlowMap (fundedTorusAxis n) raw
-local notation "H₀" => nativeIntegerHeldChart b c «D» raw z m ρ θ d ds δ C code ε
+local notation "H₀" => nativeIntegerHeldChart (I := IM) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+    («D» := «D») (code := code) b c raw z m ρ θ d ds δ C ε
 local notation "sol" => nativeWindowSolution «D» raw z m ρ θ ds ε
 
 /-- Every coordinate is lifted into the closed interval from `-π`
@@ -167,7 +168,8 @@ theorem incoming_held_slow_bound {N k : ℕ} (data : Recipe M «D».beforePulse 
   have hΩ : IsOpen Ω := ho.prod isOpen_univ
   have sc : IsCompact S := nativeMarkBox_compact (I := IM) (n := n) c K hK hc Real.pi (materialPulseLower k) (materialPulseUpper k)
   have incl : S⊆Ω := fun y hy => ⟨(nativeMarkBox_inside (I := IM) (n := n) c K hc Real.pi (materialPulseLower k) (materialPulseUpper k) y hy).1,mem_univ _⟩
-  have hh := nativeIntegerHeldChart_smooth b c «D» raw z m ρ θ d ds δ C code ε hf hd hs
+  have hh := nativeIntegerHeldChart_smooth (I := IM) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+    («D» := «D») (code := code) b c raw z m ρ θ d ds δ C ε hf hd hs
   have hp₀ := incomingPulseMark_smooth data cols F st valid carry hw hp rp
   have psm : ContDiffOn ℝ ∞ p chart.target := (hp₀.comp_contMDiffOn (contMDiffOn_extChartAt_symm c)).contDiffOn
   have phism : ContDiffOn ℝ ∞ φ chart.target :=
@@ -209,11 +211,12 @@ theorem materialTrace_original (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i
     let e := extChartAt IM c
     scaledMaterialTrace H₀ (Φ ∘ e.symm) (fun u => (p (e.symm u)).val) s (e x)
       (centeredMaterialAngle Φ s x) (e y) Q j =
-      originalIntegerHeld (I := IM) «D» raw z m ρ θ d ds δ C code ε (y,physicalTorusPhase Φ s y,p y)
+      originalIntegerHeld (I := IM) («D» := «D») (code := code) raw z m ρ θ d ds δ C ε (y,physicalTorusPhase Φ s y,p y)
         (originalStressFrame (I := IM) b c y hy Q) j := by
   intro e
   let a := centeredMaterialAngle Φ s x+s⁻¹ • (Φ y-Φ x)
-  have val := nativeIntegerHeldChart_original b c «D» raw z m ρ θ d ds δ C code ε hf hs y hy a (p y) Q j
+  have val := nativeIntegerHeldChart_original (I := IM) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+    («D» := «D») (code := code) b c raw z m ρ θ d ds δ C ε hf hs y hy a (p y) Q j
   have lift : (fun i => ((a i:ℝ):Real.Angle))=physicalTorusPhase Φ s y := centeredMaterialAngle_reduces Φ s x y
   rw [lift] at val
   simpa only [scaledMaterialTrace,Function.comp_apply,e.left_inv hx,e.left_inv hy,a] using val
@@ -238,7 +241,8 @@ theorem held_chart_angular_read (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw 
   have dline : HasDerivAt line v 0 :=
     (hasDerivAt_const (0:ℝ) u).prodMk (dang.prodMk (hasDerivAt_const (0:ℝ) p.val))
   have zero : line 0=(u,a,p.val) := by simp [line]
-  have sm := nativeIntegerHeldChart_smooth b c «D» raw z m ρ θ d ds δ C code ε hf hd hs
+  have sm := nativeIntegerHeldChart_smooth (I := IM) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+    («D» := «D») (code := code) b c raw z m ρ θ d ds δ C ε hf hd hs
   have mem : (u,a,p.val)∈(extChartAt IM c).target ×ˢ (univ : Set ((Fin (n/20) → ℝ)×ℝ)) :=
     ⟨(extChartAt IM c).map_source hx,mem_univ _⟩
   have differentiable := (sm.contDiffAt (((isOpen_extChartAt_target (I := IM) c).prod
@@ -249,10 +253,11 @@ theorem held_chart_angular_read (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw 
   let observe := ((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin («D».beforePulse+1) => ℝ) j).comp readings).comp
     (ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin («D».beforePulse+1))) Q)
   have observed := observe.hasFDerivAt.comp_hasDerivAt 0 (mapAt.comp_hasDerivAt 0 dline)
-  let actual (t : ℝ) := originalIntegerHeld (I := IM) «D» raw z m ρ θ d ds δ C code ε
+  let actual (t : ℝ) := originalIntegerHeld (I := IM) («D» := «D») (code := code) raw z m ρ θ d ds δ C ε
     (x,torusLine (fun i => (a i : Real.Angle)) w t,p) (originalStressFrame (I := IM) b c x hx Q) j
   have val (t : ℝ) : observe (H₀ (line t)) = actual t := by
-    have ident := nativeIntegerHeldChart_original b c «D» raw z m ρ θ d ds δ C code ε
+    have ident := nativeIntegerHeldChart_original (I := IM) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      («D» := «D») (code := code) b c raw z m ρ θ d ds δ C ε
       hf hs x hx (a+t • w) p Q j
     have torus : (fun i => (((a+t • w) i:ℝ):Real.Angle))=torusLine (fun i => (a i:Real.Angle)) w t :=
       funext fun i => Real.Angle.coe_add _ _
