@@ -486,7 +486,7 @@ theorem elect_original_measured_shape_history_observed_for {keepNormals : Bool} 
           ∃ stages>0,∃ column : ℝ,∃ cp : 0<column,∃ fund>0,∃ hist : «ι» → HistoryPrices,
           ∃ fees : «ι» → FundedShapeCaps,∃ bill : ℝ,∃ bp : 0≤bill,
           ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
-          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
+          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
           ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
             ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
             OriginalMeasuredShapeHistoryFor (keepNormals:=keepNormals) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
@@ -550,7 +550,7 @@ theorem elect_original_measured_shape_history_observed (tolerance : ℝ) (hToler
           ∃ stages>0,∃ column : ℝ,∃ cp : 0<column,∃ fund>0,∃ hist : «ι» → HistoryPrices,
           ∃ fees : «ι» → FundedShapeCaps,∃ bill : ℝ,∃ bp : 0≤bill,
           ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
-          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
+          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
           ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
             ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
             OriginalMeasuredShapeHistory (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
@@ -590,7 +590,7 @@ theorem elect_original_measured_shape_history (tolerance : ℝ) (hTolerance : 0<
           ∃ stages>0,∃ column : ℝ,∃ cp : 0<column,∃ fund>0,∃ hist : «ι» → HistoryPrices,
           ∃ fees : «ι» → FundedShapeCaps,∃ bill : ℝ,∃ bp : 0≤bill,
           ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
-          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
+          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
           ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
             ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
             OriginalMeasuredShapeHistory (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
@@ -649,7 +649,7 @@ def MeasuredShapePurchaseFor {keepNormals : Bool} (tolerance : ℝ) (shapeOrder 
           ∃ stages>0,∃ column : ℝ,∃ cp : 0<column,∃ fund>0,∃ hist : «ι» → HistoryPrices,
           ∃ fees : «ι» → FundedShapeCaps,∃ bill : ℝ,∃ bp : 0≤bill,
           ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
-          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
+          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
           ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
             ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
             OriginalMeasuredShapeHistoryFor (keepNormals:=keepNormals) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
@@ -1809,7 +1809,7 @@ theorem MeasuredShapePurchaseFor.purchase_terminal_widths_observed {keepNormals 
           ∃ stages>0,∃ column : ℝ,∃ cp : 0<column,∃ fund>0,∃ hist : «ι» → HistoryPrices,
           ∃ fees : «ι» → FundedShapeCaps,∃ bill : ℝ,∃ bp : 0≤bill,
           ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧ τ<early.choose ∧
-          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
+          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
           ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
             ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
             PricedMeasuredTerminalHistoryFor (keepNormals:=keepNormals) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
@@ -2078,7 +2078,7 @@ def OriginalQuarticShapePurchase
           ∃ stages>0,∃ column : ℝ,∃ cp : 0<column,∃ fund>0,∃ hist : «ι» → HistoryPrices,
           ∃ fees : «ι» → FundedShapeCaps,∃ bill : ℝ,∃ bp : 0≤bill,
           ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧ τ<early.choose ∧
-          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
+          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
           ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
             ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
             PricedQuarticTerminalHistory (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
@@ -2135,7 +2135,7 @@ theorem elect_full_quartic_measured_terminal
           ∃ stages>0,∃ column : ℝ,∃ cp : 0<column,∃ fund>0,∃ hist : «ι» → HistoryPrices,
           ∃ fees : «ι» → FundedShapeCaps,∃ bill : ℝ,∃ bp : 0≤bill,
           ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧ τ<early.choose ∧
-          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
+          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
           ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
             ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
             PricedQuarticTerminalHistory (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
@@ -2218,7 +2218,7 @@ theorem MeasuredShapePurchase.purchase_terminal_widths_observed
           ∃ stages>0,∃ column : ℝ,∃ cp : 0<column,∃ fund>0,∃ hist : «ι» → HistoryPrices,
           ∃ fees : «ι» → FundedShapeCaps,∃ bill : ℝ,∃ bp : 0≤bill,
           ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧ τ<early.choose ∧
-          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
+          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
           ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
             ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
             PricedMeasuredTerminalHistory (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
@@ -2272,7 +2272,7 @@ theorem MeasuredShapePurchase.purchase_terminal_widths
           ∃ stages>0,∃ column : ℝ,∃ cp : 0<column,∃ fund>0,∃ hist : «ι» → HistoryPrices,
           ∃ fees : «ι» → FundedShapeCaps,∃ bill : ℝ,∃ bp : 0≤bill,
           ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧ τ<early.choose ∧
-          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
+          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
           ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
             ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
             PricedMeasuredTerminalHistory (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
@@ -2309,10 +2309,10 @@ theorem original_measured_reference_curvature_purchase_before_request (J:ℕ) (c
     (hd:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (solved:SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε) :
     ∃ early>0,∀ (blocks₁:PhysicalTransferBlocks atlas) (analytic₁:ℕ→ℝ)
       (hα₁:∀ j,0<analytic₁ j) (guard₁:ℝ) (hg₁:0<guard₁),
-      ∀ (held upper lower initPrice stages:ℝ),0<lower → 0≤initPrice → 0≤stages →
+      ∀ (held upper lower initPrice stages:ℝ),0<lower → 0≤ initPrice → 0≤stages →
       ∀ hist:«ι»→HistoryPrices,∃ H>0,∃ rmax>0,∃ amax>0,
-      ∀ (τ:ℝ) (t:Fin (bCount+1)→ℝ),τ∈Ioc 0 1 → τ≤rmax → (∀ j,t j∈Ioc 0 1) →
-      ∀ (A fee η:ℝ),A∈Ioc 0 1 → A*termR τ t≤amax → ∀ (u:M→Amb)
+      ∀ (τ:ℝ) (t:Fin (bCount+1)→ℝ),τ∈Ioc (0:ℝ) 1 → τ≤rmax → (∀ j,t j∈Ioc (0:ℝ) 1) →
+      ∀ (A fee η:ℝ),A∈Ioc (0:ℝ) 1 → A*termR τ t≤amax → ∀ (u:M→Amb)
         (pl:OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u),
       ∃ bmax>0,∀ (seeds:seedBank held u pl) (base:Scale) (width:Fin bCount→Scale)
         (p e:Scale), (base:ℝ)≤bmax → (base:ℝ)≤1 →
@@ -2372,10 +2372,10 @@ version quantified before all blocks and requests. -/
 theorem original_measured_reference_curvature_purchase (J:ℕ) (charge:ℝ) (cost:0≤charge)
     (hflag:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hsite:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
     (hd:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (solved:SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε) :
-    ∃ early>0,∀ (held upper lower initPrice stages:ℝ),0<lower → 0≤initPrice → 0≤stages →
+    ∃ early>0,∀ (held upper lower initPrice stages:ℝ),0<lower → 0≤ initPrice → 0≤stages →
       ∀ hist:«ι»→HistoryPrices,∃ H>0,∃ rmax>0,∃ amax>0,
-      ∀ (τ:ℝ) (t:Fin (bCount+1)→ℝ),τ∈Ioc 0 1 → τ≤rmax → (∀ j,t j∈Ioc 0 1) →
-      ∀ (A fee η:ℝ),A∈Ioc 0 1 → A*termR τ t≤amax → ∀ (u:M→Amb)
+      ∀ (τ:ℝ) (t:Fin (bCount+1)→ℝ),τ∈Ioc (0:ℝ) 1 → τ≤rmax → (∀ j,t j∈Ioc (0:ℝ) 1) →
+      ∀ (A fee η:ℝ),A∈Ioc (0:ℝ) 1 → A*termR τ t≤amax → ∀ (u:M→Amb)
         (pl:OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u),
       ∃ bmax>0,∀ (seeds:seedBank held u pl) (base:Scale) (width:Fin bCount→Scale)
         (p e:Scale), (base:ℝ)≤bmax → (base:ℝ)≤1 →
@@ -2511,10 +2511,10 @@ theorem original_measured_reference_curvature_history_before_request
     (packetRadius:ℝ) (J:ℕ) (charge:ℝ) (cost:0≤charge) :
     ∃ early>0,∀ (blocks₁:PhysicalTransferBlocks atlas) (analytic₁:ℕ→ℝ)
       (hα₁:∀ j,0<analytic₁ j) (guard₁:ℝ) (hg₁:0<guard₁),
-      ∀ (held upper lower initialPrice stages:ℝ),0<lower → 0≤initialPrice → 0≤stages →
+      ∀ (held upper lower initialPrice stages:ℝ),0<lower → 0≤ initialPrice → 0≤stages →
       ∀ hist:«ι»→HistoryPrices,∃ H>0,∃ rmax>0,∃ amax>0,
-      ∀ (τ:ℝ) (t:Fin (bCount+1)→ℝ),τ∈Ioc 0 1 → τ≤rmax → (∀ j,t j∈Ioc 0 1) →
-      ∀ (A fee η:ℝ),A∈Ioc 0 1 → A*termR τ t≤amax → ∀ (u:M→Amb)
+      ∀ (τ:ℝ) (t:Fin (bCount+1)→ℝ),τ∈Ioc (0:ℝ) 1 → τ≤rmax → (∀ j,t j∈Ioc (0:ℝ) 1) →
+      ∀ (A fee η:ℝ),A∈Ioc (0:ℝ) 1 → A*termR τ t≤amax → ∀ (u:M→Amb)
         (pl:OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u),
       ∀ (radius L₀ α₀ axisPrice:ℝ) (shapeOrder G:ℕ) (fund column bill:ℝ)
         (fees:«ι»→FundedShapeCaps),J+1≤G →
@@ -2582,7 +2582,7 @@ theorem original_fixed_collar_terminal_purchase
       ∀ (hist:«ι»→HistoryPrices) (fees:«ι»→FundedShapeCaps),
       (∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),
         ∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
-        ∃ t:Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc 0 1) ∧
+        ∃ t:Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧
         ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
         ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u:M→Amb,
           ∃ pl:OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
@@ -2593,7 +2593,7 @@ theorem original_fixed_collar_terminal_purchase
           hist fees held τ t A fee η u pl) →
       ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),
         ∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
-        ∃ t:Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc 0 1) ∧
+        ∃ t:Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧
         ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
         ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u:M→Amb,
           ∃ pl:OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
@@ -2695,11 +2695,11 @@ theorem original_fixed_collar_curvature_purchase
       (hα₁:∀ j,0<analytic₁ j) (guard₁:ℝ) (hg₁:0<guard₁),
       ∀ (G:ℕ),shapeOrder+1≤G → J+1≤G → ∀ held≥minimum,
       ∀ (L₀ α₀ axisPrice initialPrice upper lower stages column bill fund:ℝ),
-      0≤axisPrice → 0≤initialPrice → 0<lower → 0≤stages → 0≤column → 0≤bill →
+      0≤axisPrice → 0≤ initialPrice → 0<lower → 0≤stages → 0≤column → 0≤bill →
       ∀ (hist:«ι»→HistoryPrices) (fees:«ι»→FundedShapeCaps),
       (∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),
         ∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
-        ∃ t:Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc 0 1) ∧
+        ∃ t:Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧
         ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
         ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u:M→Amb,
           ∃ pl:OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
@@ -2711,7 +2711,7 @@ theorem original_fixed_collar_curvature_purchase
       ∃ H>0,
       ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),
         ∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
-        ∃ t:Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc 0 1) ∧
+        ∃ t:Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧
         ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
         ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u:M→Amb,
           ∃ pl:OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
@@ -4660,7 +4660,7 @@ theorem weighted_jet_fderiv {X₀ Y₀ : Type*}
   calc
     ((v:ℝ)^k*‖iteratedFDeriv ℝ (k+1) field x‖)*(v:ℝ) =
         (v:ℝ)^(k+1)*‖iteratedFDeriv ℝ (k+1) field x‖ := by rw [pow_succ]; ring
-    _≤R:=price.2 (k+1) (Nat.add_le_add_right hk 1) x hx
+    _≤R:=price.2 (k+1) (add_le_add hk le_rfl) x hx
 
 
 /-- The actual changing reader acts on the actual changing complete
@@ -8770,7 +8770,7 @@ theorem physical_menu_coordinate_floor
       let Q:=(originalChartTensorEquiv tensor hx).symm q
       stressMetricForm g₀ x Q Q=1 → ∃ j,margin≤P₀.column j q) :
     ∀ u:CriticalEmbedding.E P₀.dim,‖u‖=1 →
-      ∃ j,margin/(K₀*G₀*U₀)≤inner ℝ (P₀.vector j) u := by
+      ∃ j,margin/(K₀*G₀*U₀)≤ inner ℝ (P₀.vector j) u := by
   intro u unitU
   have nu : u≠0 := by intro zero; simp only [zero,norm_zero] at unitU; norm_num at unitU
   obtain ⟨v,nv,dual⟩ := physical_right_kernel_read (hy:=hy) P₀.coordinates u nu
@@ -8826,7 +8826,7 @@ theorem original_cutoff_coordinate_margin_all
         (∀ q:Fibre,q∈(N₁.row z).ker →
           let Q:=(originalChartTensorEquiv tensor (inside i hx)).symm q
           stressMetricForm g₀ x Q Q=1 → ∃ j,physicalMargin≤P₁.column j q) →
-          ∀ u:CriticalEmbedding.E P₁.dim,‖u‖=1→∃ j,γ≤inner ℝ (P₁.vector j) u := by
+          ∀ u:CriticalEmbedding.E P₁.dim,‖u‖=1→∃ j,γ≤ inner ℝ (P₁.vector j) u := by
   intro cut inside
   obtain ⟨S,kS,_,_,_,unit⟩ := original_cutoff_unit_stress_compact (atlas:=atlas)
     (g:=g₀) b₀ tensor chart charts
@@ -8861,7 +8861,7 @@ theorem original_cutoff_coordinate_margin
         (∀ q:Fibre,q∈(N₁.row z).ker →
           let Q:=(originalChartTensorEquiv tensor (inside i hx)).symm q
           stressMetricForm g₀ x Q Q=1 → ∃ j,physicalMargin≤P₁.column j q) →
-          ∀ u:CriticalEmbedding.E P₁.dim,‖u‖=1→∃ j,γ≤inner ℝ (P₁.vector j) u := by
+          ∀ u:CriticalEmbedding.E P₁.dim,‖u‖=1→∃ j,γ≤ inner ℝ (P₁.vector j) u := by
   intro cut inside
   obtain ⟨γ,hγ,works⟩ := original_cutoff_coordinate_margin_all (atlas:=atlas) b₀ tensor g₀
     chart charts metric physicalMargin hp
@@ -8891,9 +8891,9 @@ theorem near_identity_equiv_with_inverse_bound (a : Y₀ →L[ℝ] Y₀)
       calc
         ‖v‖ = ‖a v - (a - ContinuousLinearMap.id ℝ Y₀) v‖ := congrArg norm split
         _ ≤ ‖a v‖ + ‖(a - ContinuousLinearMap.id ℝ Y₀) v‖ := norm_sub_le _ _
-        _ ≤ ‖a v‖ + ((1:ℝ)/2) * ‖v‖ := add_le_add_left
+        _ ≤ ‖a v‖ + ((1:ℝ)/2) * ‖v‖ := add_le_add le_rfl
           (((a - ContinuousLinearMap.id ℝ Y₀).le_opNorm v).trans
-            (mul_le_mul_of_nonneg_right «near» (norm_nonneg v))) _
+            (mul_le_mul_of_nonneg_right «near» (norm_nonneg v)))
     linarith
   have injective : Injective a := by
     intro u v same
@@ -8947,7 +8947,7 @@ theorem nativeKernelRowCost_le_of_rightInverse
     apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
     intro w
     exact (b₀.kerᗮ.norm_orthogonalProjectionOnto_apply_le (R₀ w)).trans (R₀.le_opNorm w)
-  exact add_le_add_left (invPrice.trans price) 1
+  exact add_le_add le_rfl (invPrice.trans price)
 
 /-- The actual left and right blocks have the same center inverse fee;
 the product-coordinate norm introduces no extra dimension factor. -/
@@ -9027,9 +9027,9 @@ theorem kernel_parametrization_normalized_of_row
   change ‖(u:S₀)+(supportedRankKernelGraph b₀ onto c₀ u:S₀)‖ ≤ 2*‖u‖
   calc
     _ ≤ ‖u‖+‖supportedRankKernelGraph b₀ onto c₀ u‖ := norm_add_le _ _
-    _ ≤ ‖u‖+((1:ℝ)/2)*‖u‖ := add_le_add_left
+    _ ≤ ‖u‖+((1:ℝ)/2)*‖u‖ := add_le_add le_rfl
       (((supportedRankKernelGraph b₀ onto c₀).le_opNorm u).trans
-        (mul_le_mul_of_nonneg_right graphPrice (norm_nonneg _))) _
+        (mul_le_mul_of_nonneg_right graphPrice (norm_nonneg _)))
     _ ≤ _ := by nlinarith [norm_nonneg u]
 
 /-- The domain of this normalized graph is the displayed numerical
@@ -9284,7 +9284,7 @@ theorem normal_mean_frame_oscillation
   calc
     ‖N₀.frame z‖=‖(N₀.frame z-N₀.frame y₀)+N₀.frame y₀‖:=by rw [sub_add_cancel]
     _≤‖N₀.frame z-N₀.frame y₀‖+‖N₀.frame y₀‖:=norm_add_le _ _
-    _≤R₀*s₀+‖N₀.frame y₀‖:=add_le_add_right changePrice _
+    _≤R₀*s₀+‖N₀.frame y₀‖:=add_le_add changePrice le_rfl
     _=‖N₀.frame y₀‖+R₀*s₀:=add_comm _ _
 
 theorem normal_mean_frame_small_on_ball
@@ -11291,16 +11291,16 @@ theorem weighted_jet_fixed_scalar {X₀ Y₀:Type*}
     (smooth:ContDiffOn ℝ ∞ field Ω) (inside:B⊆Ω)
     (scale:{s:ℝ // 0<s}) (J:ℕ) {R:ℝ} (price:WeightedJetBound J scale B field R)
     (factor:ℝ) :
-    WeightedJetBound J scale B (fun x=>factor • field x) (|factor|*R) := by
+    WeightedJetBound J scale B (fun x=>factor • field x) (|factor| *R) := by
   refine ⟨mul_nonneg (abs_nonneg _) price.1,?_⟩
   intro k hk x hx
   have regular:ContDiffAt ℝ k field x :=
     (smooth.contDiffAt (opened.mem_nhds (inside hx))).of_le (by simp)
   rw [iteratedFDeriv_const_smul_apply' regular,norm_smul,Real.norm_eq_abs]
   calc
-    (scale:ℝ)^k*(|factor|*‖iteratedFDeriv ℝ k field x‖)=
-        |factor|*((scale:ℝ)^k*‖iteratedFDeriv ℝ k field x‖) := by ring
-    _≤|factor|*R := mul_le_mul_of_nonneg_left (price.2 k hk x hx) (abs_nonneg _)
+    (scale:ℝ)^k*(|factor| *‖iteratedFDeriv ℝ k field x‖)=
+        |factor| *((scale:ℝ)^k*‖iteratedFDeriv ℝ k field x‖) := by ring
+    _≤|factor| *R := mul_le_mul_of_nonneg_left (price.2 k hk x hx) (abs_nonneg _)
 
 /-- Paying one further derivative of the amplitude pays its full
 differential multiplied by the actual source radius. -/
@@ -11322,7 +11322,7 @@ theorem weighted_jet_scaled_differential {X₀:Type*}
   calc
     (scale:ℝ)^k*((scale:ℝ)*‖iteratedFDeriv ℝ (k+1) amplitude x‖)=
         (scale:ℝ)^(k+1)*‖iteratedFDeriv ℝ (k+1) amplitude x‖ := by rw [pow_succ]; ring
-    _≤R := price.2 (k+1) (Nat.add_le_add_right hk 1) x hx
+    _≤R := price.2 (k+1) (add_le_add hk le_rfl) x hx
 
 /-- Evaluation on a vector of norm at most one preserves the entire
 jet budget of a differential field. -/
@@ -11393,7 +11393,7 @@ theorem scaledMaterialMaskWeights_price {X₀:Type*}
     have estimate:=half.2 k hk x hx
     have positive:0≤2^J*R*R:=product.1
     simpa only [smul_eq_mul,mul_assoc] using estimate.trans
-      (by norm_num; linarith : |(1/2:ℝ)|*(2^J*R*R)≤2^J*R*R)
+      (by norm_num; linarith : |(1/2:ℝ)| *(2^J*R*R)≤2^J*R*R)
   have final:WeightedJetBound J scale B (fun x=>du x*dv x) (2^J*R*R) := by
     simpa only [smul_eq_mul] using weighted_jet_scalar_product du dv opened su sv inside scale J pu pv
   have regular (j:Fin 4) :
