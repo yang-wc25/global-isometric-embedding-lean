@@ -203,7 +203,7 @@ theorem same_patch_metric_jet (j : S ≃ₗ[ℝ] SymmetricSquare X) (σ α : ℝ
       (primaryMetricVariation G (reconstructedPosition j σ G (f i) frame strength) u w) (price i)) :
     let Z := R.field r d χ t (fun i a => f (i,a))
     ForcingJet J v O {x} (primaryMetricVariation G (reconstructedPosition j σ G Z frame strength) u w)
-      (∑ i : ↥sites,∑ a,|R.amplitude r d χ t i a|*price (i,a)) := by
+      (∑ i : ↥sites,∑ a,|R.amplitude r d χ t i a| * price (i,a)) := by
   intro Z
   have g : ContDiffOn ℝ ∞ G O := fun z hz => (phys.regular z hz).contDiffWithinAt
   let p := fun i => primaryMetricVariation G (reconstructedPosition j σ G (f i) frame strength) u w
@@ -256,9 +256,9 @@ def cutSiteMetricFee (J s L D len : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare X)
   let M := (max 1 ‖W.toContinuousLinearMap‖)^J * physicalPrimaryStressPrice J s 1 H' ξ' (W z) (W x)
     d v b C C₀ (A*(1+‖Y₀‖)^D)
   let t := j.symm (symmetricSquareProduct X u w)
-  let base := |2*σ|*(number:ℝ)*((2:ℝ)^J*(‖t‖*P)*M)
+  let base := |2*σ| * (number:ℝ)*((2:ℝ)^J*(‖t‖*P)*M)
   let tail := whitenedCutStressPrice j W J L D len i d ρ B c A cut (primaryOffset z d x)
-  (2:ℝ)^J*cut*base+|2*σ|*((2:ℝ)^J*tail*(‖t‖*Q))
+  (2:ℝ)^J*cut*base+|2*σ| * ((2:ℝ)^J*tail*(‖t‖*Q))
 
 /-- Extract the dimensional powers of the differentiated observation
 cutoff exactly. This includes the normal correction on its whole annulus. -/
@@ -297,8 +297,8 @@ theorem exists_uniform_cutSiteMetricFee_gaussian (J s L : ℕ) (j : S ≃ₗ[ℝ
     (by norm_num) hC h₀ hA
   let axis := fun i => ‖integerFeedbackStressRead j‖*(2:ℝ)^J*cut*channelBasisPrice n i*(2:ℝ)^J*B*
     (max 1 wCap)^J*((s+1:ℕ):ℝ)*(max 1 (Real.sqrt (2*(1:ℝ))))^J*A*(max 1 (Real.sqrt 2*wCap))^(3*s+1)
-  let β := (2:ℝ)^J*cut*|2*σ|*(number:ℝ)*(2:ℝ)^J*P*(max 1 wCap)^J*Z
-  let τ := fun i => |2*σ|*(2:ℝ)^J*axis i*Q
+  let β := (2:ℝ)^J*cut*|2*σ| * (number:ℝ)*(2:ℝ)^J*P*(max 1 wCap)^J*Z
+  let τ := fun i => |2*σ| * (2:ℝ)^J*axis i*Q
   have wm : 0≤max 1 wCap := zero_le_one.trans (le_max_left _ _)
   have hβ : 0≤β := by dsimp only [β]; positivity
   let U := 1+β+|τ false|+|τ true|
@@ -351,12 +351,12 @@ theorem exists_uniform_cutSiteMetricFee_gaussian (J s L : ℕ) (j : S ≃ₗ[ℝ
     dsimp only [axis,q,coframeGrowth]
     gcongr <;> first | exact cutDecay | exact wj | exact wD | exact wBound | positivity
   unfold cutSiteMetricFee
-  change (2:ℝ)^J*cut*(|2*σ|*(number:ℝ)*((2:ℝ)^J*(‖t‖*P)*((max 1 ‖W.toContinuousLinearMap‖)^J*base)))+
-      |2*σ|*((2:ℝ)^J*whitenedCutStressPrice j W J L (3*s+1) (s+1) i d ρ B c A cut y*(‖t‖*Q))≤_
+  change (2:ℝ)^J*cut*(|2*σ| * (number:ℝ)*((2:ℝ)^J*(‖t‖*P)*((max 1 ‖W.toContinuousLinearMap‖)^J*base)))+
+      |2*σ| * ((2:ℝ)^J*whitenedCutStressPrice j W J L (3*s+1) (s+1) i d ρ B c A cut y*(‖t‖*Q))≤_
   calc
-    _ ≤ (2:ℝ)^J*cut*(|2*σ|*(number:ℝ)*((2:ℝ)^J*(‖t‖*P)*
+    _ ≤ (2:ℝ)^J*cut*(|2*σ| * (number:ℝ)*((2:ℝ)^J*(‖t‖*P)*
           ((max 1 wCap)^J*((d:ℝ)^3*p*Z*e))))+
-          |2*σ|*((2:ℝ)^J*(axis i*((d:ℝ)^3*q)*e)*(‖t‖*Q)) := by
+          |2*σ| * ((2:ℝ)^J*(axis i*((d:ℝ)^3*q)*e)*(‖t‖*Q)) := by
       gcongr <;> first | exact baseBound | exact cb | exact wj | exact wBound | positivity
     _ = β*(‖t‖*((d:ℝ)^3*p)*e)+τ i*(‖t‖*((d:ℝ)^3*q)*e) := by dsimp only [β,τ]; ring
     _ ≤ U*(‖t‖*((d:ℝ)^3*p)*e)+U*(‖t‖*((d:ℝ)^3*q)*e) :=
