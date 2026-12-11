@@ -357,7 +357,7 @@ theorem nativeHessianWhitening_mass (H : Matrix (Fin n) (Fin n) ℂ) (symm : H.t
   rw [nativeGaussianMass,native_linear_change_integral W]
   simp_rw [read]
   have gauss := GaussianFourier.integral_rexp_neg_mul_sq_norm (V := X) (b := (1:ℝ)) zero_lt_one
-  simpa [smul_eq_mul] using congrArg (fun t : ℝ ↦ |(LinearMap.det W.toLinearEquiv.toLinearMap)⁻¹|*t) gauss
+  simpa [smul_eq_mul] using congrArg (fun t : ℝ ↦ |(LinearMap.det W.toLinearEquiv.toLinearMap)⁻¹| * t) gauss
 
 /-- At each marked center the native packet positions and both tensor
 directions are evaluated at the same physical point after whitening.
@@ -1170,7 +1170,7 @@ with the sites fixed as in the reference-side estimates. -/
 theorem finite_physical_site_jet {ι : Type*} (S : Finset ι) (A : ι → ℝ) (g : ι → X → B)
     (v : ℝ) (hv : 0≤v) (x : X) (k : ℕ) (reg : ∀ i∈S,ContDiffAt ℝ k (g i) x)
     (C : ι → ℝ) (paid : ∀ i∈S,v^k*‖iteratedFDeriv ℝ k (g i) x‖≤C i) :
-    v^k*‖iteratedFDeriv ℝ k (fun q => ∑ i ∈ S,A i • g i q) x‖≤∑ i ∈ S,|A i|*C i := by
+    v^k*‖iteratedFDeriv ℝ k (fun q => ∑ i ∈ S,A i • g i q) x‖≤∑ i ∈ S,|A i| * C i := by
   rw [iteratedFDeriv_fun_sum_apply (fun i hi => (reg i hi).const_smul _)]
   calc
     _ ≤ v^k*∑ i ∈ S,‖iteratedFDeriv ℝ k (fun y => A i • g i y) x‖ :=
@@ -1216,7 +1216,7 @@ theorem exists_sampled_primaryCarrier_moments {P : Type*} [TopologicalSpace P] (
         let z := physicalLatticeSite (r:ℝ) i
         (χ z*physicalPacketRoot n r d (t z) (ω i)) • primaryCarrier (H (label i)) (ξ (label i)) z d y) x‖≤
         ∑ i ∈ sites,let z := physicalLatticeSite (r:ℝ) i
-          |χ z*physicalPacketRoot n r d (t z) (ω i)|*(M*Real.exp (-c*‖siteOffset d x z‖^2)) := by
+          |χ z*physicalPacketRoot n r d (t z) (ω i)| * (M*Real.exp (-c*‖siteOffset d x z‖^2)) := by
   obtain ⟨c,hc,M,hM,paid⟩ := exists_compact_primaryCarrier_moments K hk H ξ sH sξ sym positive J 0
   refine ⟨c,hc,M,hM,?_⟩
   intro W compact r sites label hit χ t ω v d small native x k hk'
@@ -1284,7 +1284,7 @@ theorem exists_finite_site_stress_price (J : ℕ) :
     ∀ a k,k≤J → (v:ℝ)^k*‖iteratedFDeriv ℝ k (fun y =>
       ∑ i ∈ sites,(χ (z i)*physicalPacketRoot n r d (t (z i)) (ω i)) •
         physicalSiteStress m (H i) (ξ i) (z i) d w (car i) (conn i) (dir i) (vs i) a y) x‖≤
-      ∑ i ∈ sites,|χ (z i)*physicalPacketRoot n r d (t (z i)) (ω i)|*
+      ∑ i ∈ sites,|χ (z i)*physicalPacketRoot n r d (t (z i)) (ω i)| * 
         siteStressCost S J m (H i) (ξ i) (z i) x v d b w C (C₀ i) (F i) (Fintype.card ν) := by
   obtain ⟨C,hC,all⟩ := exists_modulated_stress_native_price (κ:=κ) (ν:=ν) n J
   refine ⟨C,hC,?_⟩
