@@ -25,7 +25,7 @@ def clamp (x : ℝ) : Ivl := Set.projIcc 0 1 zero_le_one x
 theorem clamp_low {x : ℝ} (h : x≤0) : clamp x=0 := Set.projIcc_of_le_left zero_le_one h
 theorem clamp_high {x : ℝ} (h : 1≤x) : clamp x=1 := Set.projIcc_of_right_le zero_le_one h
 @[simp] theorem clamp_coe (v : Ivl) : clamp (v:ℝ)=v := Set.projIcc_val zero_le_one v
-theorem continuous_clamp : Continuous clamp := continuous_projIcc
+theorem continuous_clamp : Continuous clamp := continuous_projIcc (h := (zero_le_one : (0 : ℝ) ≤ 1))
 
 def mix (u a b : Ivl) : Ivl :=
   ⟨(1-(u:ℝ))*(a:ℝ)+(u:ℝ)*(b:ℝ),by
@@ -66,7 +66,7 @@ theorem continuous_square : Continuous (fun z : Ivl × Sq => square z.1 z.2) := 
   have L : leftRun 0 v=(v:ℝ) := by simp [leftRun]
   have R : rightRun 0 v=1+(v:ℝ) := by simp [rightRun,L]
   have R' : rightRun 0 v-1=(v:ℝ) := by rw [R]; ring
-  simp only [square,R',L,R,clamp_low (show (v:ℝ)-1≤0 by linarith [v.property.2]),
+  simp only [square,R',L,R,show 1+(v:ℝ)-1=(v:ℝ) by ring,clamp_low (show (v:ℝ)-1≤0 by linarith [v.property.2]),
     clamp_high (show 1≤1+(v:ℝ) by linarith [v.property.1]),clamp_coe,mix_axis,mix_self]
 
 def EndOf (t : Ivl) : Prop := t=0 ∨ t=1
@@ -170,24 +170,25 @@ private theorem cut_word (f : Cell R X) (h : Foldable f b) (s a c : Side)
     edgeClass (folded f) (folded_ok f h) s=edgeClass f h c * edgeClass f h a := by
   classical
   change (⟦edgeLoop (folded f) (folded_ok f h) s⟧ : HomotopyGroup (Option R) X b) =
-    ⟦edgeLoop f h c⟧ * ⟦edgeLoop f h a⟧
+    (⟦edgeLoop f h c⟧ : HomotopyGroup (Option R) X b) * (⟦edgeLoop f h a⟧ : HomotopyGroup (Option R) X b)
   rw [HomotopyGroup.mul_spec (i := (none : Option R))]
   apply congrArg (fun q : GenLoop (Option R) X b => (⟦q⟧ : HomotopyGroup (Option R) X b))
   apply GenLoop.ext
   intro u
   change f (square 1 (point s (u none)),fun j => u (some j)) =
     if (u none:ℝ)≤1/2 then
-      edgeLoop f h a (Function.update u none (clamp (2*(u none:ℝ))))
-    else edgeLoop f h c (Function.update u none (clamp (2*(u none:ℝ)-1)))
-  have unchanged (v : Ivl) (i : R) : Function.update u none v (some i)=u (some i) := by
-    simp [Function.update]
+      f (point a (Function.update u none (clamp (2*(u none:ℝ))) none),
+        fun i => Function.update u none (clamp (2*(u none:ℝ))) (some i))
+    else
+      f (point c (Function.update u none (clamp (2*(u none:ℝ)-1)) none),
+        fun i => Function.update u none (clamp (2*(u none:ℝ)-1)) (some i))
+  have unchanged (v : Ivl) (i : R) : Function.update u none v (some i)=u (some i) :=
+    Function.update_of_ne (by simp) _ _
   split_ifs with early
   · rw [start _ early]
-    simp only [edgeLoop,GenLoop.mk_apply,ContinuousMap.coe_mk,Function.update_self,
-      unchanged]
+    simp only [Function.update_self,unchanged]
   · rw [finish _ (lt_of_not_ge early)]
-    simp only [edgeLoop,GenLoop.mk_apply,ContinuousMap.coe_mk,Function.update_self,
-      unchanged]
+    simp only [Function.update_self,unchanged]
 
 theorem folded_left_class (f : Cell R X) (h : Foldable f b) :
     edgeClass (folded f) (folded_ok f h) .left=edgeClass f h .top * edgeClass f h .left := by
@@ -311,7 +312,7 @@ theorem surviving_faces_equal (f : Cell R X) (h : Foldable f b)
     map_one_left := fun _ => rfl
     prop' := ?_ }⟩
   intro t u rim
-  have endValue := (edgeLoop (folded f) (folded_ok f h) .left).boundary u rim
+  have endValue := (edgeLoop (folded f) (folded_ok f h) .left).property u rim
   refine Eq.trans ?_ endValue.symm
   obtain ⟨i,hi⟩ := rim
   cases i with
