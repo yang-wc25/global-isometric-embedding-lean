@@ -55,8 +55,8 @@ theorem carrier_bounds (j : RadiusPair J) (N : Neighborhood a) :
   (fit H ⟨N.val∩(f.pre (neighborhood J j)).val,inter_mem N.property (f.pre (neighborhood J j)).property⟩).property
 
 local notation "src" => carrier H J f
-local notation "dom₀" i => TopCat.of (Base (F := F) (a := a) (i : RadiusPair H).s)
-local notation "tgt₀" j => TopCat.of (Base (F := F') (a := b) (j : RadiusPair J).s)
+local notation:max "dom₀" i:arg => TopCat.of (Base (F := F) (a := a) (RadiusPair.s (i : RadiusPair H)))
+local notation:max "tgt₀" j:arg => TopCat.of (Base (F := F') (a := b) (RadiusPair.s (j : RadiusPair J)))
 
 def actualMap (j : RadiusPair J) (N : Neighborhood a) :
     originalPair H U (src j N).s (src j N).r ⟶ originalPair J V j.s j.r :=
@@ -72,64 +72,69 @@ variable {X : TopCat.{0}} (τ : X ⟶ X) (sq : τ ≫ τ=𝟙 X) (free : ∀ x :
   (χ ψ : C(X,Sheet)) (anti : ∀ x,χ (τ x)=flip (χ x)) (anti' : ∀ x,ψ (τ x)=flip (ψ x))
   (c : ℕ) (pos : 0<c) (dim : Module.finrank ℝ Y=c) (dim' : Module.finrank ℝ Z=c)
 
-def fromClass (i : RadiusPair H) (π : X ⟶ dom₀ i) (fix : ∀ x,π (τ x)=π x) (ξ : costalk U a c) :
+def fromClass (i : RadiusPair H) («π» : X ⟶ dom₀ i) (fix : ∀ x,«π» (τ x)=«π» x) (ξ : costalk U a c) :
     Operator τ c (originalPair H U i.s i.r) :=
-  original H U good τ π χ fix anti c pos dim (costalkIso H U good c ξ) i.hr i.box
+  original H U good τ «π» χ fix anti c pos dim (costalkIso H U good c ξ) i.hr i.box
 
-theorem vertex (i : RadiusPair H) (π : X ⟶ dom₀ i) (fix : ∀ x,π (τ x)=π x) (ξ : costalk U a c)
+theorem vertex (i : RadiusPair H) («π» : X ⟶ dom₀ i) (fix : ∀ x,«π» (τ x)=«π» x) (ξ : costalk U a c)
     (σ : Simplex X 0) :
-    classOf _ c (atVertex (fromClass H good τ χ anti c pos dim i π fix ξ) σ)=
+    classOf _ c (atVertex (fromClass H good τ χ anti c pos dim i «π» fix ξ) σ)=
       LocalSignedNormalProduct.weight χ σ • ξ.val (neighborhood H i) := by
   let e := model H U good i c
   have inject : Injective e.hom := (ModuleCat.mono_iff_injective _).mp inferInstance
   apply inject
   have eval : e.hom (ξ.val (neighborhood H i))=costalkIso H U good c ξ :=
     (costalkIso_read H U good i c ξ).symm
-  rw [map_smul,eval]
+  rw [map_zsmul,eval]
   change (fullIso H U good i.s i.r i.hs i.hr i.box c).hom _=_
   rw [fullIso_hom]
-  exact read_vertex H U good τ π χ fix anti c pos dim (costalkIso H U good c ξ) i.hr i.box σ
+  exact read_vertex H U good τ «π» χ fix anti c pos dim (costalkIso H U good c ξ) i.hr i.box σ
 
 /-- The signed comparison applies on the same rectangle to every
 simplex, with all its faces, and to arbitrary integer sums. The source
 and target may have different parameter dimensions. -/
 def compare (j : RadiusPair J) (N : Neighborhood a)
-    (π : X ⟶ dom₀ (src j N)) (π' : X ⟶ tgt₀ j)
-    (fix : ∀ x,π (τ x)=π x) (fix' : ∀ x,π' (τ x)=π' x)
+    («π» : X ⟶ dom₀ (src j N)) (π' : X ⟶ tgt₀ j)
+    (fix : ∀ x,«π» (τ x)=«π» x) (fix' : ∀ x,π' (τ x)=π' x)
     (ξ : costalk U a c) (ξ' : costalk V b c)
     (sheets : ∀ x : X,(χ x).val • f.push c ξ=(ψ x).val • ξ') :
     Comparison (move (actualMap H J f j N)
-      (fromClass H good τ χ anti c pos dim (src j N) π fix ξ))
+      (fromClass H good τ χ anti c pos dim (src j N) «π» fix ξ))
       (fromClass J other τ ψ anti' c pos dim' j π' fix' ξ') := by
   apply on_rectangle J V other c pos dim' j.s j.r j.hs j.hr j.box sq free
   intro σ
   apply congrArg (fullIso J V other j.s j.r j.hs j.hr j.box c).hom
-  rw [move_vertex,vertex,vertex,map_smul,actualMap_on_class]
+  rw [move_vertex, vertex, vertex]
   let x := TopCat.toSSetObjEquiv X _ σ (.single (0 : Fin 1))
-  exact congrArg (fun u : costalk V b c => u.val (neighborhood J j)) (sheets x)
+  let g := ((integral c).map (actualMap H J f j N)).hom.toAddMonoidHom
+  refine (map_zsmul g (LocalSignedNormalProduct.weight χ σ)
+    (ξ.val (neighborhood H (src j N)))).trans ?_
+  exact (congrArg (fun v ↦ LocalSignedNormalProduct.weight χ σ • v)
+    (actualMap_on_class H J f j N c ξ)).trans
+      (congrArg (fun u : costalk V b c => u.val (neighborhood J j)) (sheets x))
 
 /-- In a shared sheet coordinate, all differences of parameter charts
 have already been absorbed by the genuine map of pairs on costalks. -/
 def compare_push (j : RadiusPair J) (N : Neighborhood a)
-    (π : X ⟶ dom₀ (src j N)) (π' : X ⟶ tgt₀ j)
-    (fix : ∀ x,π (τ x)=π x) (fix' : ∀ x,π' (τ x)=π' x) (ξ : costalk U a c) :
+    («π» : X ⟶ dom₀ (src j N)) (π' : X ⟶ tgt₀ j)
+    (fix : ∀ x,«π» (τ x)=«π» x) (fix' : ∀ x,π' (τ x)=π' x) (ξ : costalk U a c) :
     Comparison (move (actualMap H J f j N)
-      (fromClass H good τ χ anti c pos dim (src j N) π fix ξ))
+      (fromClass H good τ χ anti c pos dim (src j N) «π» fix ξ))
       (fromClass J other τ χ anti c pos dim' j π' fix' (f.push c ξ)) :=
-  compare H J good other f τ sq free χ χ anti anti c pos dim dim' j N π π' fix fix' ξ (f.push c ξ) (fun _ => rfl)
+  compare H J good other f τ sq free χ χ anti anti c pos dim dim' j N «π» π' fix fix' ξ (f.push c ξ) (fun _ => rfl)
 
 def oppositeSheet : C(X,Sheet) := ⟨fun x => flip (χ x),
   (show Continuous flip from continuous_of_discreteTopology).comp χ.continuous⟩
 
 include anti in
 theorem opposite_anti (x : X) : oppositeSheet χ (τ x)=flip (oppositeSheet χ x) :=
-  congrArg flip (anti x)
+  congrArg IntegralOrientationCover.flip (anti x)
 
 def compare_opposite (j : RadiusPair J) (N : Neighborhood a)
-    (π : X ⟶ dom₀ (src j N)) (π' : X ⟶ tgt₀ j)
-    (fix : ∀ x,π (τ x)=π x) (fix' : ∀ x,π' (τ x)=π' x) (ξ : costalk U a c) :
+    («π» : X ⟶ dom₀ (src j N)) (π' : X ⟶ tgt₀ j)
+    (fix : ∀ x,«π» (τ x)=«π» x) (fix' : ∀ x,π' (τ x)=π' x) (ξ : costalk U a c) :
     Comparison (move (actualMap H J f j N)
-      (fromClass H good τ χ anti c pos dim (src j N) π fix ξ))
+      (fromClass H good τ χ anti c pos dim (src j N) «π» fix ξ))
       (fromClass J other τ (oppositeSheet χ) (opposite_anti τ χ anti) c pos dim' j π' fix' (-(f.push c ξ))) := by
   apply compare H J good other f τ sq free χ (oppositeSheet χ) anti (opposite_anti τ χ anti) c pos dim dim'
   intro x
