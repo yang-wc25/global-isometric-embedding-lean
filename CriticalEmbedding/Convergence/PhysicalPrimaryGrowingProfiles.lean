@@ -697,6 +697,84 @@ theorem window_of_cover
 end FiniteLaw
 end GrowingPrimaryMenu
 
+
+/-- Every point of the growing body lies within the purchased outer
+window. The radius price is paid in physical rather than offset coordinates. -/
+theorem growingPrimary_body_in_ball (χ : X → ℝ) {R ρ r w : ℝ} (hρ : 0 < ρ)
+    (bounded : ∀ y ∈ tsupport χ, ‖y‖ ≤ R) (c p : X) (d : Pos)
+    (nearCenter : dist c p ≤ r) (fits : (d:ℝ)*R ≤ ρ*(w-r)) :
+    primaryCutoffBody (fun y ↦ χ (ρ • y)) c d ⊆ Metric.closedBall p w := by
+  have sub : tsupport (fun y : X ↦ χ (ρ • y)) ⊆ (fun y : X ↦ ρ • y) ⁻¹' tsupport χ := by
+    have hc : Continuous (fun y : X ↦ ρ • y) := continuous_id.const_smul ρ
+    refine closure_minimal ?_ ((isClosed_tsupport χ).preimage hc)
+    intro y hy
+    change ρ • y ∈ tsupport χ
+    apply subset_tsupport
+    exact hy
+  intro z hz
+  have small := bounded (ρ • GaussianPrimary.offset c d z)
+    (sub ((primaryCutoffBody_offset _ c d z).mp hz))
+  have coord : (d:ℝ) • (ρ • GaussianPrimary.offset c d z) = ρ • (z-c) := by
+    rw [smul_comm (d:ℝ) ρ]
+    apply congrArg (fun z : X ↦ ρ • z)
+    rw [GaussianPrimary.offset,smul_smul,mul_inv_cancel₀ d.property.ne',one_smul]
+  have radius : dist z c ≤ w-r := by
+    apply le_of_mul_le_mul_left _ hρ
+    calc
+      ρ * dist z c = ‖ρ • (z-c)‖ := by rw [norm_smul,Real.norm_eq_abs,abs_of_pos hρ,dist_eq_norm]
+      _ = (d:ℝ) * ‖ρ • GaussianPrimary.offset c d z‖ := by
+        rw [← coord,norm_smul,Real.norm_eq_abs,abs_of_pos d.property]
+      _ ≤ (d:ℝ)*R := mul_le_mul_of_nonneg_left small d.property.le
+      _ ≤ ρ*(w-r) := fits
+  exact Metric.mem_closedBall.mpr ((dist_triangle z c p).trans
+    ((add_le_add radius nearCenter).trans_eq (sub_add_cancel _ _)))
+
+section OuterPlatform
+variable {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [Fintype «ι»]
+  {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M}
+
+private theorem sameMaterialOfComponents (a b : FixedGaussianMaterial site)
+    (src : a.source = b.source) (center : a.center = b.center)
+    (width : a.width = b.width) (freq : a.frequency = b.frequency)
+    (cut : a.cutoff = b.cutoff) (re : a.cosine = b.cosine) (im : a.sine = b.sine) :
+    a = b := by
+  cases a
+  cases b
+  dsimp only at src center width freq cut re im
+  subst_vars
+  rfl
+
+/-- A genuine outer plateau preserves the complete data, including the
+cutoff, its support, and the two fields used by the projection. -/
+theorem FixedGaussianMaterial.masked_eq_of_plateau (B : FixedGaussianMaterial site)
+    (θ : X → ℝ) (reg : ContDiff ℝ ∞ θ) (one : ∀ z ∈ B.body, θ z = 1) :
+    B.masked θ reg = B := by
+  refine sameMaterialOfComponents _ _ rfl rfl rfl rfl ?_ rfl rfl
+  funext y
+  change θ (B.center+(B.width:ℝ) • y) * B.cutoff y = B.cutoff y
+  by_cases hy : B.cutoff y = 0
+  · rw [hy,mul_zero]
+  have body : B.center + (B.width:ℝ) • y ∈ B.body := by
+    apply (primaryCutoffBody_offset B.cutoff B.center B.width _).mpr
+    rw [GaussianPrimary.offset,add_sub_cancel_left,smul_smul,inv_mul_cancel₀ B.width.property.ne',one_smul]
+    exact subset_tsupport B.cutoff hy
+  rw [one _ body,one_mul]
+
+theorem FixedGaussianMaterial.masked_eq_of_growing_window (B : FixedGaussianMaterial site)
+    (θ : X → ℝ) (reg : ContDiff ℝ ∞ θ) (χ : X → ℝ) {R ρ r w : ℝ} (hρ : 0 < ρ)
+    (bounded : ∀ y ∈ tsupport χ, ‖y‖ ≤ R) (p : X) (nearCenter : dist B.center p ≤ r)
+    (fits : (B.width:ℝ)*R ≤ ρ*(w-r)) (cut : B.cutoff = fun y ↦ χ (ρ • y))
+    (one : ∀ z ∈ Metric.closedBall p w, θ z = 1) : B.masked θ reg = B := by
+  apply B.masked_eq_of_plateau θ reg
+  intro z hz
+  have member : z ∈ primaryCutoffBody (fun y ↦ χ (ρ • y)) B.center B.width := by
+    rw [← cut]
+    exact hz
+  exact one _ (growingPrimary_body_in_ball χ hρ bounded B.center p B.width nearCenter fits member)
+
+end OuterPlatform
+
 #print axioms growingPrimary_position_moments
 #print axioms growingPrimary_position_tail
 #print axioms polynomialMark_buffer_reading
