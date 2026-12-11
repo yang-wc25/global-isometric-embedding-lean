@@ -1,0 +1,107 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-1797015434491",
+  "timestamp_utc": "2026-12-11T18:57:39Z",
+  "commit_sha": "f3d709e16bd17f36ddf077ab7d1f05b0095e5fe2",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 6,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeCubicalFolding"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.Ivl",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.Sq",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.clamp",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.clamp_low",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.clamp_high",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.clamp_coe",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.continuous_clamp",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.mix",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.mix_zero",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.mix_one",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.mix_self",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.mix_axis",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.continuous_mix",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.leftRun",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.rightRun",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.square",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.continuous_square",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.square_zero",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.EndOf",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.OnEdge",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.square_edge",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.square_one_left",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.square_one_right",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.square_one_bottom",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.square_one_top",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.point",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.continuous_point",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.point_edge",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.point_corner",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.Body",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.Cell",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.Foldable",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.folded",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.folded_ok",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.edgeLoop",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.edgeClass",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.folded_left_class",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.folded_right_class",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.folded_bottom_top",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.BodyBoundary",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.unpack",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.continuous_unpack",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.unpack_boundary",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.packedLoop",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.folded_boundary",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.passive_class",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.passiveSlice",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.passiveSlice_folded",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.surviving_faces_equal",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.SquareFold.four_face_relation"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeCubicalFolding.lean": {
+      "bytes": 15864,
+      "git_blob_sha": "febd8ac4457d9ba61c76c925c662fdb7efda535a"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeCubicalFolding",
+      "exit_code": 1,
+      "duration_sec": 11.16,
+      "output_bytes": 1250961
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 32.07
+}
