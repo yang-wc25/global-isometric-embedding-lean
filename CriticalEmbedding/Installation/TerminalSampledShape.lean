@@ -9119,7 +9119,7 @@ private theorem native_funded_rooms_from_tight_history
     let qRad := radialTicket.choose
     let rRad := radialTicket.choose_spec.2.choose
     let limitTau := limitE/(qRad+1)
-    ∃ ax : ℝ,0<ax ∧ ∃ initialPrice : ℝ,2≤initialPrice ∧ ∃ B₀ low : ℝ,∃ hl : 0<low,
+    ∃ ax : ℝ,0<ax ∧ ∃ initialPrice : ℝ,2≤ initialPrice ∧ ∃ B₀ low : ℝ,∃ hl : 0<low,
     ∃ stages : ℝ,0<stages ∧ ∃ col : ℝ,0<col ∧ ∃ fund : ℝ,0<fund ∧
     ∃ hist : Tg.ids→HistoryPrices,∃ fees : Tg.ids→FundedShapeCaps,∃ bill : ℝ,0≤bill ∧
     ∃ τ : ℝ,τ∈Ioc 0 1 ∧ τ≤limitTau ∧ ∃ t : Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc 0 1) ∧
@@ -9934,7 +9934,7 @@ private theorem native_tagged_menu_of_signed_columns {T : Type*} [Fintype T] [No
     {dim:ℕ} (coordinates:(N.row y).ker≃L[ℝ]CriticalEmbedding.E dim)
     (menu:∀ t,PhysicalMeanMenu N y hy (B t)) (slot:∀ t,Fin (menu t).count)
     (signed:∀ x:CriticalEmbedding.E dim,x≠0 → ∃ t,
-      0<inner ℝ x (coordinates (N.projectMean y hy ((menu t).column (slot t))))) :
+      0< inner ℝ x (coordinates (N.projectMean y hy ((menu t).column (slot t))))) :
     NativeTaggedMeanMenu N hy coordinates menu slot := by
   classical
   let index := (Fintype.equivFin T).symm
@@ -9958,7 +9958,7 @@ private theorem native_tagged_menu_of_signed_columns {T : Type*} [Fintype T] [No
     intro x nx
     obtain ⟨t,hit⟩ := signed x nx
     refine ⟨index.symm t,?_⟩
-    change 0<inner ℝ (coordinates (N.projectMean y hy (Q.column (index.symm t)))) x
+    change 0< inner ℝ (coordinates (N.projectMean y hy (Q.column (index.symm t)))) x
     rw [same,index.apply_symm_apply,real_inner_comm]
     exact hit
   exact ⟨Q,rfl,rfl,HEq.rfl,index,fun _=>rfl,measureRead,fun _ _=>rfl,same,sign,
@@ -10062,7 +10062,7 @@ private theorem native_named_intensity {T : Type*} [Fintype T] [Nonempty T] {Θ 
     funext j
     change Q.coordinates (N.projectMean x hx (Q.column j))=_
     rw [coord,columns]
-  have signs (p:CriticalEmbedding.E Q.dim) (nz:p≠0) : ∃ t,0<inner ℝ (v t) p := by
+  have signs (p:CriticalEmbedding.E Q.dim) (nz:p≠0) : ∃ t,0< inner ℝ (v t) p := by
     obtain ⟨j,hit⟩ := signed p nz
     exact ⟨index j,by simpa only [vectors] using hit⟩
   letI : Nonempty (Fin Q.count) := ⟨⟨0,Q.count_pos⟩⟩
@@ -10126,7 +10126,7 @@ private theorem native_angular_columns_positive_span {T : Type*} [Fintype T] [No
       (menu t).mark (z t) θ=N.complexColumnMark y (ξ t p) ((G t).right p 0) ((G t).right p 1)
         (nativeGaussianMass (markHessianForm ((G t).hessian p) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM))) ∧
     (∃ ε r : ℝ,0<ε ∧ 0<r ∧ ∀ V : T→CriticalEmbedding.E dim,(∀ t,‖V t-column t‖≤ε) →
-      (∀ x : CriticalEmbedding.E dim,‖x‖=1 → ∃ t,r≤inner ℝ x (V t)) ∧
+      (∀ x : CriticalEmbedding.E dim,‖x‖=1 → ∃ t,r≤ inner ℝ x (V t)) ∧
       closedBall 0 r⊆convexHull ℝ (range V)) ∧ NativeTaggedMeanMenu N hy coords menu z := by
   classical
   intro menu z column
@@ -10138,7 +10138,7 @@ private theorem native_angular_columns_positive_span {T : Type*} [Fintype T] [No
   have sameMark (t:T) (θ:body t) := (reading t).2.1 θ
   simp only [one_mul,mul_one] at sameMark
   refine ⟨sameLaw,sameMark,?_⟩
-  have signs (x:CriticalEmbedding.E dim) (nx:x≠0) : ∃ t,0<inner ℝ x (column t) := by
+  have signs (x:CriticalEmbedding.E dim) (nx:x≠0) : ∃ t,0< inner ℝ x (column t) := by
     obtain ⟨v,nv,eval⟩ := native_kernel_metric_test N hy coords x nx
     obtain ⟨t,observed⟩ := signed v nv
     let P := menu t
@@ -10175,7 +10175,7 @@ private theorem native_angular_columns_positive_span {T : Type*} [Fintype T] [No
     change N.metric y ((N.metric y).symm H-(N.projectMean y hy H : Fibre)) v=0 at orth
     rw [map_sub,ContinuousLinearMap.sub_apply,ContinuousLinearEquiv.apply_symm_apply] at orth
     refine ⟨t,?_⟩
-    change 0<inner ℝ x (coords (N.projectMean y hy H))
+    change 0< inner ℝ x (coords (N.projectMean y hy H))
     rw [←eval,←sub_eq_zero.mp orth]
     exact actual
   exact ⟨finite_positive_span_stable column signs,native_tagged_menu_of_signed_columns N hy coords menu z signs⟩
@@ -10400,7 +10400,7 @@ private abbrev native_selected_ground_velocity {m:ℕ} (G:GlobalSamplingPrimary 
     (same:∀ i,G.realPosition i=(sites i).realPosition ∧ G.imagPosition i=(sites i).imagPosition)
     (Ω:Fin m→Type*) [∀ i,MeasurableSpace (Ω i)] (marginal:∀ i,Measure (Ω i))
     (mass intensity:Fin m→ℝ) (total:∀ i,marginal i univ=ENNReal.ofReal (mass i))
-    (positive:∀ i,0<mass i) (bright:∀ i,0<intensity i) (J:ℕ)
+    (positive:∀ i,0<mass i) (bright:∀ i,0< intensity i) (J:ℕ)
     (raw:∀ i,SampledGaussianMaterial (sites i).chart (sites i).footprint (sites i).realPosition (sites i).imagPosition
       ((sites i).materialPhase ∘ ((sites i).chart.symm:Model→M)) (((sites i).width:ℝ)^2) J)
     (small:∀ i,((raw i).spatial:ℝ)≤1) (upper:Fin m→ℝ)
@@ -10715,7 +10715,7 @@ structure NativeSiteForcing (T:Type*) [Fintype T] (y:Model) (mask:Model→ℝ) w
   reading : ∀ x∈window,∀ C,∀ v∈(N.row x).ker,
     (∑ t,intensity C x t • column x t) v=(mask x)^2*N.forcing x v
   positive : ∃ C₀>0,∃ W:Set Model,IsOpen W ∧ y∈W ∧ W⊆window ∧ ∀ C≥C₀,
-    (∀ x∈W,∀ t,1<intensity C x t) ∧ ∀ K:Set Model,IsCompact K → K⊆W → ∀ J:ℕ,∃ P≥0,
+    (∀ x∈W,∀ t,1< intensity C x t) ∧ ∀ K:Set Model,IsCompact K → K⊆W → ∀ J:ℕ,∃ P≥0,
       ∀ t k,k≤J → ∀ x∈K,‖iteratedFDeriv ℝ k (fun z=>intensity C z t) x‖≤P
 
 private abbrev native_angular_menu_on_room {T : Type*} [Fintype T] [Nonempty T]
@@ -10752,7 +10752,7 @@ private abbrev native_angular_menu_on_room {T : Type*} [Fintype T] [Nonempty T]
   let slot := fun x (hx:x∈U) (t:T) => (⟨0,one_pos⟩ : Fin (localMenu x hx t).count)
   let spatial : ∃ W:Set Model,IsOpen W ∧ y∈W ∧ W⊆U ∧ ∃ r>0,
       (∀ t,ContDiffOn ℝ ∞ (fun x=>H x t) W ∧ ContDiffOn ℝ ∞ (fun x=>vector x t) W) ∧
-      (∀ x∈W,∀ v:CriticalEmbedding.E dim,‖v‖=1 → ∃ t,r≤inner ℝ (vector x t) v) ∧
+      (∀ x∈W,∀ v:CriticalEmbedding.E dim,‖v‖=1 → ∃ t,r≤ inner ℝ (vector x t) v) ∧
       (∀ x∈W,closedBall 0 r⊆convexHull ℝ (range (vector x))) ∧
       (∀ K:Set Model,IsCompact K → K⊆W → ∀ J:ℕ,∃ C≥0,∀ t,∀ k≤J,∀ x∈K,
         ‖iteratedFDeriv ℝ k (fun p=>H p t) x‖≤C*(compactMaterialHaar (body t) (law t)).real univ) ∧
@@ -10770,7 +10770,7 @@ private abbrev native_angular_menu_on_room {T : Type*} [Fintype T] [Nonempty T]
     have unitMargin := (stable (vector y) (fun t=>by
       rw [center t,(source t).2.1 y hy frame,sub_self,norm_zero]
       exact hε.le)).1
-    have atCenter (v:CriticalEmbedding.E dim) (nv:v≠0) : ∃ t,0<inner ℝ (vector y t) v := by
+    have atCenter (v:CriticalEmbedding.E dim) (nv:v≠0) : ∃ t,0< inner ℝ (vector y t) v := by
       have normPos := norm_pos_iff.mpr nv
       let u := ‖v‖⁻¹ • v
       have unit : ‖u‖=1 := by
@@ -10826,7 +10826,7 @@ private abbrev native_angular_menu_on_room {T : Type*} [Fintype T] [Nonempty T]
         (∀ j,Q.intensity C (mask x) (N.forcing x) j=intensity C x (index j)) ∧
         ∀ v∈(N.row x).ker,(∑ t,intensity C x t • H x t) v=(mask x)^2*N.forcing x v := by
     have subO : patch⊆O := subPatch.trans inter_subset_left
-    have sign (x:Model) (hx:x∈patch) (u:CriticalEmbedding.E dim) (nu:u≠0) : ∃ t,0<inner ℝ (vector x t) u := by
+    have sign (x:Model) (hx:x∈patch) (u:CriticalEmbedding.E dim) (nu:u≠0) : ∃ t,0< inner ℝ (vector x t) u := by
       have hn := norm_pos_iff.mpr nu
       let v := ‖u‖⁻¹ • u
       have unit : ‖v‖=1 := by simp [v,norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr hn),hn.ne']
@@ -11701,7 +11701,7 @@ private abbrev native_prepaid_template_columns
         (profileCost J (name i).1 (name i).2:ℝ)*(1+(2:ℝ)^J*max 0 (frequency (name i)).choose)
     let withWeights := fun (x:Model) (hx:x∈K₀) (d:{b:ℝ // 0<b}) (short:(d:ℝ)≤1)
         (ρ:ℝ) (positive:0<ρ) (unit:ρ≤1) (small:|(d:ℝ)/ρ|≤tube.cap) (J:ℕ)
-        (intensity upper:Fin m→ℝ) (bright:∀ i,0<intensity i) (capped:∀ i,intensity i≤upper i) =>
+        (intensity upper:Fin m→ℝ) (bright:∀ i,0< intensity i) (capped:∀ i,intensity i≤upper i) =>
       let Ω := Σ s:↥participants,Σ t:↥(tags s.val),↥(srcBody s t)
       let atTag := fun i:Fin m => nodes x hx (name i).1 (name i).2
       let pick : Fin m→Ω := fun i=>⟨(name i).1,(name i).2,(atTag i).2.1.choose⟩
@@ -11740,7 +11740,7 @@ private abbrev native_prepaid_template_columns
         (ρ:ℝ) (positive:0<ρ) (unit:ρ≤1) (small:|(d:ℝ)/ρ|≤tube.cap) (J:ℕ)
         (C:ℝ) (enough:commonPositive.choose≤C) =>
       let intensity := fun i:Fin m=>(rows (name i).1).intensity C x (name i).2
-      let bright (i:Fin m) : 0<intensity i :=
+      let bright (i:Fin m) : 0< intensity i :=
         zero_lt_one.trans ((commonPositive.choose_spec.2.choose_spec.2.2.2 C enough).1
           (name i).1 (name i).2 x (buffered hx))
       let upper := fun i:Fin m=>max 0 (magnitude C (name i)).choose
@@ -11825,7 +11825,7 @@ private abbrev native_prepaid_template_columns
       let hit : par x∈tsupport (part primary) := subset_tsupport _ (inW hx).1.2.ne'
       let cover := (elected primarySlot).2.2.2 x (subWindow primarySlot (inW hx))
         (interior_subset belongs.2.2) hit
-      let signs (u) (nu:u≠0) := show ∃ i,0<inner ℝ (vector i) u from by
+      let signs (u) (nu:u≠0) := show ∃ i,0< inner ℝ (vector i) u from by
         obtain ⟨v,nonzero,tested⟩ := native_kernel_metric_test upd hxD coord u nu
         obtain ⟨t,observed⟩ := cover v nonzero
         let k : Active := ⟨primarySlot,t⟩
@@ -12847,7 +12847,7 @@ theorem native_grouped_cell_book_and_funded_history_with_entrance
             let qRad := radialTicket.choose
             let rRad := radialTicket.choose_spec.2.choose
             let limitTau := limitE/(qRad+1)
-            ∃ ax : ℝ,0<ax ∧ ∃ initialPrice : ℝ,2≤initialPrice ∧ ∃ B₀ low : ℝ,∃ hl : 0<low,
+            ∃ ax : ℝ,0<ax ∧ ∃ initialPrice : ℝ,2≤ initialPrice ∧ ∃ B₀ low : ℝ,∃ hl : 0<low,
             ∃ stages : ℝ,0<stages ∧ ∃ col : ℝ,0<col ∧ ∃ fund : ℝ,0<fund ∧
             ∃ hist : Tg.ids→HistoryPrices,∃ fees : Tg.ids→FundedShapeCaps,∃ bill : ℝ,0≤bill ∧
             ∃ τ : ℝ,τ∈Ioc 0 1 ∧ τ≤limitTau ∧ ∃ t : Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc 0 1) ∧
@@ -12900,7 +12900,7 @@ theorem native_grouped_cell_book_and_funded_history_with_entrance
   classical
   intro gm coords μ L
   have gmPos (v : Fibre) (hv : v≠0) : 0<gm v v := by
-    change 0<inner ℝ v v
+    change 0< inner ℝ v v
     exact real_inner_self_pos.mpr hv
   have fiberCount : Module.finrank ℝ Fibre=qFrame+n :=
     (jg.trans (NativeStress.coordinateEquiv coords).toLinearEquiv).finrank_eq.trans
@@ -13222,7 +13222,7 @@ theorem native_grouped_cell_book_and_funded_history
             let qRad := radialTicket.choose
             let rRad := radialTicket.choose_spec.2.choose
             let limitTau := limitE/(qRad+1)
-            ∃ ax : ℝ,0<ax ∧ ∃ initialPrice : ℝ,2≤initialPrice ∧ ∃ B₀ low : ℝ,∃ hl : 0<low,
+            ∃ ax : ℝ,0<ax ∧ ∃ initialPrice : ℝ,2≤ initialPrice ∧ ∃ B₀ low : ℝ,∃ hl : 0<low,
             ∃ stages : ℝ,0<stages ∧ ∃ col : ℝ,0<col ∧ ∃ fund : ℝ,0<fund ∧
             ∃ hist : Tg.ids→HistoryPrices,∃ fees : Tg.ids→FundedShapeCaps,∃ bill : ℝ,0≤bill ∧
             ∃ τ : ℝ,τ∈Ioc 0 1 ∧ τ≤limitTau ∧ ∃ t : Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc 0 1) ∧
