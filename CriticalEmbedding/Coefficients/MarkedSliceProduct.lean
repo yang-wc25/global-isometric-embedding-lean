@@ -9,6 +9,8 @@ prescribed target normal rectangle. -/
 
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.MarkedSliceProduct
 
 open CategoryTheory Set Function Filter SignedSingular NormalChains IntegralOrientationCover
@@ -27,9 +29,11 @@ def base : Domain S i μ ⟶ X := TopCat.ofHom
   ⟨fun w => w.val.val.1,continuous_fst.comp (continuous_subtype_val.comp continuous_subtype_val)⟩
 
 def flipAt : Domain S i μ ⟶ Domain S i μ := TopCat.ofHom
-  ⟨fun w => ⟨Atlas.pullbackNeg S μ w.val,w.property⟩,
-    (((continuous_fst.comp (continuous_subtype_val.comp continuous_subtype_val)).prodMk
-      (S.continuous_deck.comp (continuous_snd.comp (continuous_subtype_val.comp continuous_subtype_val)))).subtype_mk _).subtype_mk _⟩
+  ⟨fun w => ⟨Atlas.pullbackNeg S μ w.val,w.property⟩,by
+    apply Continuous.subtype_mk
+    apply Continuous.subtype_mk
+    exact (continuous_fst.comp' (continuous_subtype_val.comp' continuous_subtype_val)).prodMk
+      (S.continuous_deck.comp' (continuous_snd.comp' (continuous_subtype_val.comp' continuous_subtype_val)))⟩
 
 theorem twice : flipAt S i μ ≫ flipAt S i μ=𝟙 _ :=
   TopCat.ext fun w => Subtype.ext (Atlas.pullback_deck_square S μ w.val)
@@ -52,9 +56,12 @@ theorem anti (w : Domain S i μ) : sign S i μ (flipAt S i μ w)=flip (sign S i 
   S.chart_deck i w.val.val.2
 
 def lift : Domain S i μ ⟶ Domain S i ν := TopCat.ofHom
-  ⟨fun w => ⟨⟨(h w.val.val.1,w.val.val.2),(eq _).symm.trans w.val.property⟩,(eq _) ▸ w.property⟩,
-    ((((h.hom.continuous.comp (base S i μ).hom.continuous).prodMk
-      (continuous_snd.comp (continuous_subtype_val.comp continuous_subtype_val))).subtype_mk _)).subtype_mk _⟩
+  ⟨fun w => ⟨⟨(h w.val.val.1,w.val.val.2),(eq _).symm.trans w.val.property⟩,
+    (show ν (h w.val.val.1) ∈ S.domain i from (eq w.val.val.1) ▸ w.property)⟩,by
+    apply Continuous.subtype_mk
+    apply Continuous.subtype_mk
+    exact (h.hom.continuous.comp' (base S i μ).hom.continuous).prodMk
+      (continuous_snd.comp' (continuous_subtype_val.comp' continuous_subtype_val))⟩
 
 theorem lifted_deck : flipAt S i μ ≫ lift S i μ ν h eq=lift S i μ ν h eq ≫ flipAt S i ν := rfl
 
@@ -79,15 +86,16 @@ local notation "tarBox" => (neighborhood J target).val
 local notation "Ds" => TopCat.of {v : srcBox // v.val∉U}
 local notation "Dt" => TopCat.of {v : tarBox // v.val∉V}
 
-variable (reflects : ∀ x∈srcBox,x∉U → f.f x∉V)
+variable (reflects : ∀ x∈(neighborhood H (carrier H J f target N)).val,x∉U → f.f x∉V)
 
 def locusArrow : Ds ⟶ Dt := by
   let g := f.subsetMap (fun _ h => (carrier_bounds H J f target N h).2.1)
     (show MapsTo f.f srcBox tarBox from fun _ h => (carrier_bounds H J f target N h).2.2)
   exact TopCat.ofHom ⟨fun x => ⟨g x.val,reflects x.val.val x.val.property x.property⟩,
-    (g.continuous.comp continuous_subtype_val).subtype_mk _⟩
+    (g.continuous.comp continuous_subtype_val).subtype_mk
+      (fun x : Ds => reflects x.val.val x.val.property x.property)⟩
 
-variable (mark : C(Dt,B)) (c : ℕ) (pos : 0<c)
+variable (mark : C(TopCat.of {v : (neighborhood J target).val // v.val∉V},B)) (c : ℕ) (pos : 0<c)
   (dim : Module.finrank ℝ E=c) (dim' : Module.finrank ℝ F=c)
 
 local notation "fD" => locusArrow H J f target N reflects
@@ -100,13 +108,12 @@ local notation "cΦ" => lifted_deck S i srcM mark fD (fun _ => rfl)
 def tangentProjection (j : RadiusPair J) :
     TopCat.of {v : (neighborhood J j).val // v.val∉V} ⟶ TopCat.of (Base (F := D) (a := b) j.s) :=
   let e := productCoordinates J j.s j.r j.box
-  let m : C(_,_) := ⟨e,e.continuous⟩
-  TopCat.ofHom ((ContinuousMap.fst _ _).comp (m.comp ⟨Subtype.val,continuous_subtype_val⟩))
+  TopCat.ofHom ⟨fun x => (e x.val).1, continuous_fst.comp (e.continuous.comp continuous_subtype_val)⟩
 
 local notation "π₁" => base S i srcM ≫ tangentProjection (V := U) H src
 local notation "π₂" => base S i mark ≫ tangentProjection (V := V) J target
-local notation "sOp" ξ => fromClass H good srcτ (sign S i srcM) (anti S i srcM) c pos dim src π₁ (fun _ => rfl) ξ
-local notation "tOp" ξ => fromClass J other tarτ (sign S i mark) (anti S i mark) c pos dim' target π₂ (fun _ => rfl) ξ
+local notation:max "sOp" ξ:arg => fromClass H good srcτ (sign S i srcM) (anti S i srcM) c pos dim src π₁ (fun _ => rfl) ξ
+local notation:max "tOp" ξ:arg => fromClass J other tarτ (sign S i mark) (anti S i mark) c pos dim' target π₂ (fun _ => rfl) ξ
 
 /-- The horizontal map is a genuine map of the two domains of signed
 simplices. In each degree the two orders of applying the Thom product
@@ -117,7 +124,7 @@ def compare_arrows (ξ : costalk U a c) :
     (twice S i srcM) (free S i srcM)
   intro σ
   apply congrArg (fullIso J V other target.s target.r target.hs target.hr target.box c).hom
-  rw [move_vertex,NormalThomCoverCone.pull_vertex,vertex,vertex,map_smul,actualMap_on_class]
+  rw [move_vertex,NormalThomCoverCone.pull_vertex,vertex,vertex,map_zsmul,actualMap_on_class]
   unfold LocalSignedNormalProduct.weight
   rw [post_map]
   rfl
