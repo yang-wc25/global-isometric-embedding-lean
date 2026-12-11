@@ -51,7 +51,7 @@ theorem registered_four_slot_value (T : TerminalFourierData Reg Res Mode (Eu n) 
   have sum : (∑ h : Fin 2, registeredWeakFourierMode U four w y l h) =
       four.residualMask l x • decodedFourHarmonicAcceleration (B l x) θ := by
     simp only [registeredWeakFourierMode,decodedFourHarmonicAcceleration,trigWave,Finset.smul_sum] <;> rfl
-  exact sum.trans (congrArg (fun v => four.residualMask l x • v) ((trigWave_decoded_fourHarmonicAcceleration (B l x)).1 θ))
+  exact sum.trans (congrArg (fun v => four.residualMask l x • v) ((trigWave_decoded_fourHarmonicAcceleration.{_, 0} (B l x)).1 θ))
 
 /-- The primitive matrix entry of the square contraction has precisely
 the unordered coordinate scaling used in the signed election. -/

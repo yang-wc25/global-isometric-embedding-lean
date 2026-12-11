@@ -493,7 +493,7 @@ theorem native_installed_four_part_debit {f : M → ReferenceAmbient n} (seed : 
     let H := nativeSlowDebit «D» raw z m ρ sf θ d ds ε δ C code (fun _ => 1) 1 1
       (fun _ _ => 1) (fun _ => 1) (fun _ => 1)
     ContMDiff (IM n) 𝓘(ℝ,Ax → ℝ) ∞ Φ →
-    ∃ Dmax>0, ∃ (weight : Fin 4 → M → ℝ) (v : Fin 4 → M → ReferenceAmbient n),
+    ∃ Dmax > (0 : ℝ), ∃ (weight : Fin 4 → M → ℝ) (v : Fin 4 → M → ReferenceAmbient n),
       let recipe := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
       ∃ hv : ∀ j x, recipe.weight j x≠0 → v j x∈normalSpace (I:=IM n) f x,
       ∀ (ratios : Ax → ℝ) (τ : ℝ), (∀ i, 0<ratios i ∧ ratios i≤1) → 0<τ → τ≤1 →
@@ -537,23 +537,25 @@ theorem native_installed_four_part_debit {f : M → ReferenceAmbient n} (seed : 
   obtain ⟨full,sep,_,hH⟩ := native_four_part_family_entry «D» seed z m f₀ hf t b g ρ sf θ sw d ds
     regular lo hi δ ε C code cand solved
   obtain ⟨Dmax,hmax,fit⟩ := exists_installed_four_part_debit 4 T H g full sep hH strength (zero_le_one.trans hs)
-  obtain ⟨weight,v,ph,pp,_,_,cost,pulse,ampReg,wReg,wvReg,hv,wb,unit,_⟩ :=
+  obtain ⟨weight,v,inputs⟩ :=
     native_four_part_recipe_inputs «D» seed raw z m ρ sf θ d ds σ regσ ε δ strength hs C code
-  refine ⟨Dmax,hmax,weight,v,hv,?_⟩
+  refine ⟨Dmax,hmax,weight,v,?_⟩
+  intro recipe
+  obtain ⟨ph,pp,_,_,cost,pulse,ampReg,wReg,wvReg,hv,wb,unit,_⟩ := inputs
+  refine ⟨hv,?_⟩
   intro ratios τ ht hτ small energy actual A
-  let recipe := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
-  obtain ⟨hrs,quad,all⟩ := fit ratios τ ht hτ small recipe f v hv ph pp smoothF injF wReg wvReg wb unit ampReg
+  have budget := fit ratios τ ht hτ small recipe f v hv ph pp smoothF injF wReg wvReg wb unit ampReg
     contMDiff_const cost (fun x => by rw [pulse x,abs_one]; exact hs) A
-  refine ⟨hrs,quad,?_⟩
+  refine ⟨budget.1,budget.2.1,?_⟩
   intro r₀ r s sTerm ordR pulseR termR L μ up
-  obtain ⟨ordSize,pulseSize,termSize,physical⟩ := all r₀ r s sTerm ordR pulseR termR
-  refine ⟨ordSize,pulseSize,termSize,?_⟩
+  have sizes := budget.2.2 r₀ r s sTerm ordR pulseR termR
+  refine ⟨sizes.1,sizes.2.1,sizes.2.2.1,?_⟩
   intro bank F valid doors energyRead maps hd slope μTerm x u w terminal
-  have payment := physical bank F valid doors energyRead x u w
+  have payment := sizes.2.2.2 bank F valid doors energyRead x u w
   refine ⟨payment,?_⟩
   intro positive
   have hL : 0<L := div_pos positive r₀.property
-  have startEq : maps 0=F := congrArg State.F (realize_zero recipe bank F r μ s up)
+  have startEq : maps 0=F := congrArg State.F (realize_zero (n:=n) recipe bank F r μ s up)
   have balance := history_original_balance (n:=n) recipe bank F r μ s up g μTerm (mul_pos hL sTerm.property)
     (fun i => mul_pos hL (r i).property) (mul_pos hL s.property) x u w
   change originalResidual g (maps («D».beforePulse+1)) x u w/μTerm^2 =
@@ -561,8 +563,7 @@ theorem native_installed_four_part_debit {f : M → ReferenceAmbient n} (seed : 
       ∑ j∈Finset.range («D».beforePulse+1), (slope j/μTerm)^2 * ActualMetricHistory.stageError maps hd slope j x u w at balance
   change (T.install actual).family A x u w - (∑ j∈Finset.range («D».beforePulse+1), hd j x u w)=terminal at payment
   rw [startEq] at balance
-  rw [balance,← payment]
-  ring
+  rw [balance, ← payment, sub_add_sub_cancel]
 
 end OriginalData
 
