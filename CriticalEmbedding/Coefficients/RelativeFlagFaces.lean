@@ -40,7 +40,8 @@ theorem localInsert_horizontal (v : Flag I (r+1)) (z : RelativeSmallChains.FullG
   obtain ⟨q,rfl⟩ := (inside (RoomAt room v) (localGood G room v) k).mkQ_surjective z
   change horizontal G room r k (localInsert G room v k
     (RelativeSmallChains.fullProjection (localGood G room v) k q))=_
-  rw [localInsert_project,horizontal_project,NestedCarrierResolution.attach_horizontal]
+  refine (congrArg (project G room r k)
+    (NestedCarrierResolution.attach_horizontal (𝟙 M) (nodes room) v q)).trans ?_
   simp only [NestedCarrierResolution.sideSum,LinearMap.sum_apply,LinearMap.smul_apply,
     LinearMap.comp_apply,map_sum,map_smul]
   apply Finset.sum_congr rfl
