@@ -1,0 +1,78 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-2-1797012599151",
+  "timestamp_utc": "2026-12-11T18:10:38Z",
+  "commit_sha": "bc26984d5099bb58f3cab4d362afeb3e99d7009e",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 12,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.NativeMeanGraphSelection"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.exists_nativeMean_signed_window",
+    "CriticalEmbedding.Endpoint.exists_nativeMean_signed_ball",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.restrictDomain",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.restrictDomain_position",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.restrictDomain_kernelPart",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.restrictDomain_projectMean",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.restrictDomain_primaryIntegrand",
+    "CriticalEmbedding.Endpoint.PhysicalMeanMenu.restrictDomain",
+    "CriticalEmbedding.Endpoint.PhysicalMeanMenu.restrictDomain_column",
+    "CriticalEmbedding.Endpoint.PhysicalMeanMenu.restrictDomain_intensity",
+    "CriticalEmbedding.Endpoint.PhysicalMeanCover.restrictDomain",
+    "CriticalEmbedding.Endpoint.PhysicalMeanCover.restrictDomain_selected",
+    "CriticalEmbedding.Endpoint.exists_selectedLabelGeometry_of_native_graph",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.SelectedLabelGeometry.nativeWeight",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.SelectedLabelGeometry.nativeWeight_positive",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.SelectedLabelGeometry.nativeWeight_smooth",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.SelectedLabelGeometry.exists_compact_native_reserve",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.SelectedLabelGeometry.exists_native_positive_intensity",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.SelectedLabelGeometry.exists_compact_native_selection_prices",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.SelectedLabelGeometry.exists_native_selection_control",
+    "CriticalEmbedding.Endpoint.offset_projection_jets"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/NativeMeanGraphSelection.lean": {
+      "bytes": 24032,
+      "git_blob_sha": "d8e301dcc061b9c6f12d3ba156505943144ba577"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.NativeMeanGraphSelection",
+      "exit_code": 1,
+      "duration_sec": 26.08,
+      "output_bytes": 2460197
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 48.29
+}
