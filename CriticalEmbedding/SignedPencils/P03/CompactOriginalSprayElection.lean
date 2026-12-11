@@ -22,7 +22,7 @@ open scoped ContDiff MeasureTheory InnerProductSpace BigOperators Classical
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 local notation "Col" N:arg => Eu 4 →L[ℝ] Eu N
 
-variable {ι E H M EY HY Y Mark : Type*} [Fintype ι] {N : ℕ}
+variable {«ι» E H M EY HY Y Mark : Type*} [Fintype «ι»] {N : ℕ}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H]
     {IM : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold IM ∞ M]
     [BoundarylessManifold IM M] [NormedAddCommGroup EY] [NormedSpace ℝ EY] [TopologicalSpace HY]
@@ -37,12 +37,12 @@ variable {n q m s v d p : ℕ} {S F V Reg Lab Donor Copy Z : Type*}
     [Fintype Lab] [Fintype Donor] [Fintype Copy]
 
 local notation "Data" => RegisteredMaterialGroupData Reg Lab Donor Copy F V n q m s v d p
-local notation "Idx" => Fin ((n+1).choose 2)
+local notation "Idx" => Fin (Nat.choose (n+1) 2)
 local notation "Cov" => StrongDual ℝ (Eu n)
-local notation "Raw" => RealChartSpace (finrank ℝ (ι → Col N))
+local notation "Raw" => RealChartSpace (finrank ℝ («ι» → Col N))
 
 theorem measured_reference_columns (b : Basis (Fin n) ℝ Cov)
-    (J₀ : Z →L[ℝ] PencilStressCoordinates n) (β₀ : ι → Cov) (mask₀ : ι → ℝ) (g : ι → V) :
+    (J₀ : Z →L[ℝ] PencilStressCoordinates n) (β₀ : «ι» → Cov) (mask₀ : «ι» → ℝ) (g : «ι» → V) :
     registeredColumnCompression J₀ (fun h => ∑ i, originalMaskedSquareEntry b β₀ mask₀ i h • g i)
       = ∑ i, (originalMaskedSquareRow b J₀ β₀ mask₀ i).smulRight (g i) := by
   classical
@@ -73,14 +73,14 @@ Its continuity follows from the joint primitive measurements and their
 true zero-scale identities. No single anchor is required to work over K. -/
 theorem compact_original_spray_registered_groups_ae {J b e l : ℕ}
     (c : ℝ) (hc : 0≤c) (hn : measuredSignedGroupThreshold c hc≤n) (hJ : (J : ℝ)≤c*Real.sqrt (n : ℝ))
-    (K : Set Mark) (hK : IsCompact K) (f : M → Eu N) (π : Y → M) (R χ : ι → Y → ℝ)
-    (A : ι → Y → Col N) (hf : ContMDiff IM 𝓘(ℝ,Eu N) ∞ f)
+    (K : Set Mark) (hK : IsCompact K) (f : M → Eu N) (π : Y → M) (R χ : «ι» → Y → ℝ)
+    (A : «ι» → Y → Col N) (hf : ContMDiff IM 𝓘(ℝ,Eu N) ∞ f)
     (hinj : ∀ x, Function.Injective (mfderiv IM 𝓘(ℝ,Eu N) f x)) (hπ : ContMDiff IY IM ∞ π)
     (hR : ∀ i y, 0<R i y) (hRs : ∀ i, ContMDiff IY 𝓘(ℝ) ∞ (R i))
     (hχ : ∀ i, ContMDiff IY 𝓘(ℝ) ∞ (χ i)) (hA : ∀ i, ContMDiff IY 𝓘(ℝ,Col N) ∞ (A i))
     (hnA : ∀ y i u, A i y u∈normalSpace (I := IM) f (π y))
     (henergy : ∀ y i, (∑ k : Fin 4, ‖A i y (EuclideanSpace.single k 1)‖^2)=R i y^2)
-    (slow : Mark → Y) (r : Mark → ι → Fin 2 → Eu 4)
+    (slow : Mark → Y) (r : Mark → «ι» → Fin 2 → Eu 4)
     (hslow : ContinuousOn slow K) (hr : ∀ i k, ContinuousOn (fun z => r z i k) K)
     (hlin : ∀ z∈K, ∀ i, LinearIndependent ℝ (r z i)) (hplateau : ∀ z∈K, ∀ i, χ i (slow z)=1)
     (hrank : ∀ z∈K, ∀ i, 3≤finrank ℝ (((A i (slow z)).codRestrict (normalSpace (I := IM) f (π (slow z)))
@@ -91,23 +91,23 @@ theorem compact_original_spray_registered_groups_ae {J b e l : ℕ}
     (held : Mark → PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ))
     (Jref : Mark → Z →L[ℝ] PencilStressCoordinates n) (href : ∀ a∈K, (Jref a).range=(held a).ker)
     (hinjref : ∀ a∈K, Function.Injective (Jref a))
-    (βref : Mark → ι → Cov) (maskref : Mark → ι → ℝ) (hb : 1≤b)
+    (βref : Mark → «ι» → Cov) (maskref : Mark → «ι» → ℝ) (hb : 1≤b)
     (hfee : ∀ a∈K, e+b≤(Finset.univ.filter fun i => maskref a i≠0).card+1)
-    (herase : ∀ a∈K, ∀ L : Finset ι, L.card=e → (∀ i∈L, maskref a i≠0) →
+    (herase : ∀ a∈K, ∀ L : Finset «ι», L.card=e → (∀ i∈L, maskref a i≠0) →
       span ℝ (heldCubicSquare (measuredHeldForms (basis a) (held a)) (span ℝ (range (βref a)))
-        (measuredTerminalLabel (βref a)) (maskref a) '' (L : Set ι))=⊤)
+        (measuredTerminalLabel (βref a)) (maskref a) '' (L : Set «ι»))=⊤)
     (hZ : finrank ℝ Z=n+(n-1)) (hV : finrank ℝ V=n-1) (hdm : finrank ℝ Mark≤n+1+n/20) (hl : l≤n/20) :
     let Ω := referenceNormalSprayGlobalFamily (I := IM) f π R χ A
     ∃ hΩ : ∀ q y i x, Ω q y i x∈normalSpace (I := IM) f (π y),
       let G := fun z : Raw × Mark => fun i k => (coord z.2)
-        ⟨Ω (originalSprayRawDecode ι N z.1) (slow z.2) i (r z.2 i k),hΩ _ _ _ _⟩
+        ⟨Ω (originalSprayRawDecode «ι» N z.1) (slow z.2) i (r z.2 i k),hΩ _ _ _ _⟩
       ∀ (O : Set (ℝ × (Raw × Mark))), IsOpen O →
         (∀ a∈K, ((0 : ℝ),(0 : Raw),a)∈O) →
-      ∀ (data : ℝ × (Raw × Mark) → Data) (vel : ℝ × (Raw × Mark) → ι → V), ContDiffOn ℝ ∞ vel O →
-      ∀ (frame : ℝ × (Mark × (ι → V)) → Z →L[ℝ] PencilStressCoordinates n)
-        (read : ℝ → Mark × (ι → V) → Cov →L[ℝ] (Fin n → ℝ))
-        (β : ℝ → Mark × (ι → V) → ι → Cov) (mask : ℝ → Mark × (ι → V) → ι → ℝ)
-        (U : Set (Mark × (ι → V))), IsOpen U → (∀ w∈O, (w.2.2,vel w)∈U) →
+      ∀ (data : ℝ × (Raw × Mark) → Data) (vel : ℝ × (Raw × Mark) → «ι» → V), ContDiffOn ℝ ∞ vel O →
+      ∀ (frame : ℝ × (Mark × («ι» → V)) → Z →L[ℝ] PencilStressCoordinates n)
+        (read : ℝ → Mark × («ι» → V) → Cov →L[ℝ] (Fin n → ℝ))
+        (β : ℝ → Mark × («ι» → V) → «ι» → Cov) (mask : ℝ → Mark × («ι» → V) → «ι» → ℝ)
+        (U : Set (Mark × («ι» → V))), IsOpen U → (∀ w∈O, (w.2.2,vel w)∈U) →
         ContDiffOn ℝ ∞ frame ((univ : Set ℝ) ×ˢ U) → (∀ t, ContDiffOn ℝ ∞ (read t) U) →
         (∀ t i, ContDiffOn ℝ ∞ (fun z => β t z i) U) → (∀ t i, ContDiffOn ℝ ∞ (fun z => mask t z i) U) →
         (∀ h : Idx, ContDiffOn ℝ ∞ (fun w => registeredPrimitiveResidual (data w) h) O) →
@@ -127,10 +127,10 @@ theorem compact_original_spray_registered_groups_ae {J b e l : ℕ}
           read t z=(terminalCovectorBasis (data w).primal).equivFun.toContinuousLinearEquiv.toContinuousLinearMap →
           (frame (t,z)).range=(data w).held.ker → Function.Injective (frame (t,z)) →
           RegisteredMaterialGroupConclusion (data w) j (β t z) (mask t z) J b e l
-        ∀ᵐ u : Raw, u∈Metric.closedBall 0 δ → good u := by
+        ∀ᵐ u : Raw, u∈Metric.closedBall (0 : Raw) δ → good u := by
   classical
   intro Ω
-  obtain ⟨hΩ,_,_,_⟩ := original_spray_graph_closed_ball (V := V) K hK f π R χ A
+  obtain ⟨hΩ,_,_,_⟩ := original_spray_graph_closed_ball.{_, _, _, _, _, _, _, _, _, 0} (V := V) K hK f π R χ A
     hf hinj hπ hR hRs hχ hA hnA henergy slow r hslow hr hlin hplateau hrank
   refine ⟨hΩ,?_⟩
   intro G O hO hbase data vel hvel frame read β mask U hU himage hF hread hβ hmask hcol hzero honto
@@ -158,8 +158,16 @@ theorem compact_original_spray_registered_groups_ae {J b e l : ℕ}
     (hCw.continuousOn.comp (continuous_const.prodMk continuous_id).continuousOn (fun _ hz => hz)).congr
       (fun z hz => (he z hz).symm)
   obtain ⟨γ,hγ,hdom⟩ := compact_zero_raw_radius K hK O₀ hO₀ hbase
+  have honto' : ∀ a∈K, Function.Surjective (C₀ (0,a)) := by
+    intro a ha
+    have hfun : (C₀ (0,a) : Z → V) = ∑ i, ⇑((originalMaskedSquareRow (basis a) (Jref a)
+        (βref a) (maskref a) i).smulRight (G (0,a) i 0)) := by
+      funext x
+      simp [C₀]
+    rw [hfun]
+    exact honto a ha
   obtain ⟨anchors,rad,ρ,hρ,hcover,hcompact,hpivot⟩ := compact_reference_pivot_cover C₀ (0 : Raw) K hK
-    (fun a ha => (hc₀ (0,a) (hbase a ha)).continuousAt (hO₀.mem_nhds (hbase a ha))) honto
+    (fun a ha => (hc₀ (0,a) (hbase a ha)).continuousAt (hO₀.mem_nhds (hbase a ha))) honto'
   let part (i : ↥anchors) : Set Mark := K∩Metric.closedBall (i.val : Mark) (rad i.val)
   let good := fun i : ↥anchors => fun t : ℝ => fun u : Raw => ∀ a∈part i,
     let w := (t,u,a)
@@ -168,10 +176,10 @@ theorem compact_original_spray_registered_groups_ae {J b e l : ℕ}
     (frame (t,z)).range=(data w).held.ker → Function.Injective (frame (t,z)) →
     RegisteredMaterialGroupConclusion (data w) j (β t z) (mask t z) J b e l
   have localElection (i : ↥anchors) : ∃ r₀>0, ∃ δ>0, ∀ t : ℝ, 0<t → t<δ →
-      ∀ᵐ u : Raw, u∈Metric.closedBall 0 r₀ → good i t u := by
+      ∀ᵐ u : Raw, u∈Metric.closedBall (0 : Raw) r₀ → good i t u := by
     have hk : part i⊆K := inter_subset_left
     let B := C₀ (0,(i.val : Mark))
-    have hB : Function.Surjective B := honto i.val i.val.property
+    have hB : Function.Surjective B := honto' i.val i.val.property
     obtain ⟨_,r₁,hr₁,hspray⟩ := original_measured_spray_elects_registered_groups
       (Reg := Reg) (Lab := Lab) (Donor := Donor) (Copy := Copy) (F := F)
       (q := q) (m := m) (s := s) (v := v) (d := d) (p := p)
@@ -184,7 +192,7 @@ theorem compact_original_spray_registered_groups_ae {J b e l : ℕ}
     have hpos : 0<r₀ := lt_min hr₁ (lt_min hγ hρ)
     have hγ₀ : r₀≤γ := (min_le_right _ _).trans (min_le_left _ _)
     have hρ₀ : r₀≤ρ := (min_le_right _ _).trans (min_le_right _ _)
-    have hcore (u : Raw) (hu : u∈Metric.closedBall 0 r₀) (a : Mark) (ha : a∈part i) : (0,u,a)∈O :=
+    have hcore (u : Raw) (hu : u∈Metric.closedBall (0 : Raw) r₀) (a : Mark) (ha : a∈part i) : (0,u,a)∈O :=
       hdom u (Metric.mem_closedBall.mpr ((Metric.mem_closedBall.mp hu).trans hγ₀)) a (hk ha)
     obtain ⟨δ,hδ,hlocal⟩ := hspray r₀ hpos (min_le_left _ _) O hO hcore data vel hvel frame read β mask U hU
       himage hF hread hβ hmask hcol hzero (fun u hu a ha =>
@@ -204,14 +212,14 @@ Its continuity follows from the joint primitive measurements and their
 true zero-scale identities. No single anchor is required to work over K. -/
 theorem compact_original_spray_elects_registered_groups {J b e l : ℕ}
     (c : ℝ) (hc : 0≤c) (hn : measuredSignedGroupThreshold c hc≤n) (hJ : (J : ℝ)≤c*Real.sqrt (n : ℝ))
-    (K : Set Mark) (hK : IsCompact K) (f : M → Eu N) (π : Y → M) (R χ : ι → Y → ℝ)
-    (A : ι → Y → Col N) (hf : ContMDiff IM 𝓘(ℝ,Eu N) ∞ f)
+    (K : Set Mark) (hK : IsCompact K) (f : M → Eu N) (π : Y → M) (R χ : «ι» → Y → ℝ)
+    (A : «ι» → Y → Col N) (hf : ContMDiff IM 𝓘(ℝ,Eu N) ∞ f)
     (hinj : ∀ x, Function.Injective (mfderiv IM 𝓘(ℝ,Eu N) f x)) (hπ : ContMDiff IY IM ∞ π)
     (hR : ∀ i y, 0<R i y) (hRs : ∀ i, ContMDiff IY 𝓘(ℝ) ∞ (R i))
     (hχ : ∀ i, ContMDiff IY 𝓘(ℝ) ∞ (χ i)) (hA : ∀ i, ContMDiff IY 𝓘(ℝ,Col N) ∞ (A i))
     (hnA : ∀ y i u, A i y u∈normalSpace (I := IM) f (π y))
     (henergy : ∀ y i, (∑ k : Fin 4, ‖A i y (EuclideanSpace.single k 1)‖^2)=R i y^2)
-    (slow : Mark → Y) (r : Mark → ι → Fin 2 → Eu 4)
+    (slow : Mark → Y) (r : Mark → «ι» → Fin 2 → Eu 4)
     (hslow : ContinuousOn slow K) (hr : ∀ i k, ContinuousOn (fun z => r z i k) K)
     (hlin : ∀ z∈K, ∀ i, LinearIndependent ℝ (r z i)) (hplateau : ∀ z∈K, ∀ i, χ i (slow z)=1)
     (hrank : ∀ z∈K, ∀ i, 3≤finrank ℝ (((A i (slow z)).codRestrict (normalSpace (I := IM) f (π (slow z)))
@@ -222,23 +230,23 @@ theorem compact_original_spray_elects_registered_groups {J b e l : ℕ}
     (held : Mark → PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ))
     (Jref : Mark → Z →L[ℝ] PencilStressCoordinates n) (href : ∀ a∈K, (Jref a).range=(held a).ker)
     (hinjref : ∀ a∈K, Function.Injective (Jref a))
-    (βref : Mark → ι → Cov) (maskref : Mark → ι → ℝ) (hb : 1≤b)
+    (βref : Mark → «ι» → Cov) (maskref : Mark → «ι» → ℝ) (hb : 1≤b)
     (hfee : ∀ a∈K, e+b≤(Finset.univ.filter fun i => maskref a i≠0).card+1)
-    (herase : ∀ a∈K, ∀ L : Finset ι, L.card=e → (∀ i∈L, maskref a i≠0) →
+    (herase : ∀ a∈K, ∀ L : Finset «ι», L.card=e → (∀ i∈L, maskref a i≠0) →
       span ℝ (heldCubicSquare (measuredHeldForms (basis a) (held a)) (span ℝ (range (βref a)))
-        (measuredTerminalLabel (βref a)) (maskref a) '' (L : Set ι))=⊤)
+        (measuredTerminalLabel (βref a)) (maskref a) '' (L : Set «ι»))=⊤)
     (hZ : finrank ℝ Z=n+(n-1)) (hV : finrank ℝ V=n-1) (hdm : finrank ℝ Mark≤n+1+n/20) (hl : l≤n/20) :
     let Ω := referenceNormalSprayGlobalFamily (I := IM) f π R χ A
     ∃ hΩ : ∀ q y i x, Ω q y i x∈normalSpace (I := IM) f (π y),
       let G := fun z : Raw × Mark => fun i k => (coord z.2)
-        ⟨Ω (originalSprayRawDecode ι N z.1) (slow z.2) i (r z.2 i k),hΩ _ _ _ _⟩
+        ⟨Ω (originalSprayRawDecode «ι» N z.1) (slow z.2) i (r z.2 i k),hΩ _ _ _ _⟩
       ∀ (O : Set (ℝ × (Raw × Mark))), IsOpen O →
         (∀ a∈K, ((0 : ℝ),(0 : Raw),a)∈O) →
-      ∀ (data : ℝ × (Raw × Mark) → Data) (vel : ℝ × (Raw × Mark) → ι → V), ContDiffOn ℝ ∞ vel O →
-      ∀ (frame : ℝ × (Mark × (ι → V)) → Z →L[ℝ] PencilStressCoordinates n)
-        (read : ℝ → Mark × (ι → V) → Cov →L[ℝ] (Fin n → ℝ))
-        (β : ℝ → Mark × (ι → V) → ι → Cov) (mask : ℝ → Mark × (ι → V) → ι → ℝ)
-        (U : Set (Mark × (ι → V))), IsOpen U → (∀ w∈O, (w.2.2,vel w)∈U) →
+      ∀ (data : ℝ × (Raw × Mark) → Data) (vel : ℝ × (Raw × Mark) → «ι» → V), ContDiffOn ℝ ∞ vel O →
+      ∀ (frame : ℝ × (Mark × («ι» → V)) → Z →L[ℝ] PencilStressCoordinates n)
+        (read : ℝ → Mark × («ι» → V) → Cov →L[ℝ] (Fin n → ℝ))
+        (β : ℝ → Mark × («ι» → V) → «ι» → Cov) (mask : ℝ → Mark × («ι» → V) → «ι» → ℝ)
+        (U : Set (Mark × («ι» → V))), IsOpen U → (∀ w∈O, (w.2.2,vel w)∈U) →
         ContDiffOn ℝ ∞ frame ((univ : Set ℝ) ×ˢ U) → (∀ t, ContDiffOn ℝ ∞ (read t) U) →
         (∀ t i, ContDiffOn ℝ ∞ (fun z => β t z i) U) → (∀ t i, ContDiffOn ℝ ∞ (fun z => mask t z i) U) →
         (∀ h : Idx, ContDiffOn ℝ ∞ (fun w => registeredPrimitiveResidual (data w) h) O) →
@@ -258,8 +266,8 @@ theorem compact_original_spray_elects_registered_groups {J b e l : ℕ}
           read t z=(terminalCovectorBasis (data w).primal).equivFun.toContinuousLinearEquiv.toContinuousLinearMap →
           (frame (t,z)).range=(data w).held.ker → Function.Injective (frame (t,z)) →
           RegisteredMaterialGroupConclusion (data w) j (β t z) (mask t z) J b e l
-        ∀ r'>0, ∀ prior : (ι → Col N) → Prop, (∀ᵐ u : Raw, prior (originalSprayRawDecode ι N u)) →
-          ∃ u ∈ Metric.ball (0 : Raw) (min r' δ), prior (originalSprayRawDecode ι N u) ∧ good u := by
+        ∀ r'>0, ∀ prior : («ι» → Col N) → Prop, (∀ᵐ u : Raw, prior (originalSprayRawDecode «ι» N u)) →
+          ∃ u ∈ Metric.ball (0 : Raw) (min r' δ), prior (originalSprayRawDecode «ι» N u) ∧ good u := by
   intro Ω
   obtain ⟨hΩ,he⟩ := compact_original_spray_registered_groups_ae
     (Reg := Reg) (Lab := Lab) (Donor := Donor) (Copy := Copy) (F := F)
@@ -271,7 +279,7 @@ theorem compact_original_spray_elects_registered_groups {J b e l : ℕ}
   obtain ⟨δ,hδ,hh⟩ := he O hO hbase data vel hvel frame read β mask U hU himage hF hread hβ hmask hcol hzero honto
   refine ⟨δ,hδ,?_⟩
   intro t ht htδ good
-  exact choose_registered_raw_from_full_measure (originalSprayRawDecode ι N) good hδ (hh t ht htδ)
+  exact choose_registered_raw_from_full_measure (originalSprayRawDecode «ι» N) good hδ (hh t ht htδ)
 
 end CriticalEmbedding.SignedPencils.P03
 
