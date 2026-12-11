@@ -4,6 +4,10 @@ import CriticalEmbedding.Coefficients.PhysicalSpherePolynomialSlice
 the prescribed product of energy spheres and finite real polynomials. -/
 
 noncomputable section
+set_option backward.isDefEq.respectTransparency false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 5000000
+set_option synthInstance.maxHeartbeats 160000
 namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 open Set Function Filter Manifold Module
 open scoped Topology Classical ContDiff
@@ -68,7 +72,7 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 
 local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
-local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
+local notation "yAt" => (fun (v : Ang) => ((extChartAt I₀ x x, v, s.val) : Host))
 local notation "Row" => frameOptionalRow D raw z sf ds b x
 local notation "Read" => originalNominatedRead D raw z sf ds x s b
 local notation "Offset" => originalNominatedOffset x s c b
@@ -111,8 +115,12 @@ theorem fullEnergyMarkedRoot_left (B : HostCoeffs) (u : Pol) (v : Ang) (l : Nrm 
     rw [eq,inner_zero_right] at same
     exact same.symm
   · intro h Q hQ
-    change lineMap l _=0
-    rw [lineMap_apply,h Q hQ,zero_div,zero_smul]
+    let S : Nrm x := originalFourierResidual (I := I₀) (M := M) (n := n) D raw z sf ds x
+      (fun i => (energyColumnEquiv (V := Nrm x)).symm (B i)) (AngleLift v) Q+
+      angularPolynomialValue c u (AngleLift v) Q
+    have van : inner ℝ l S = 0 := h Q hQ
+    change lineMap l S = 0
+    rw [lineMap_apply,van,zero_div,zero_smul]
 
 def fullEnergyRootGraph : Set (Par×Marks) :=
   {y | AtMark (energyHemisphereFamily R a.val y.1.1) y.1.2 y.2}
@@ -152,10 +160,19 @@ theorem fullEnergyRootGraph_closed (metric : ContMDiffRiemannianMetric 𝓘(ℝ,
     (fullEnergy_graph_chart D raw z m ρ sf θ d ds δ C code ε x s c R a basis idx.pivot _ _).trans
       (root_frame_iff (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b
         hf hsol fr _ _ _ _ (ker _ hq).2).symm
-  have nz : S (p,k)≠0 := fun hz => outside (here ▸ (eq (p,k) mem).mpr hz)
-  have near : ∀ᶠ q in 𝓝 (p,k),foot q∈U ∧ S q≠0 :=
-    (openFoot.mem_nhds mem).and ((sm.contDiffAt (openFoot.mem_nhds mem)).continuousAt
-      (isClosed_singleton.isOpen_compl.mem_nhds nz))
+  have nz : S (p,k)≠0 := by
+    intro hz
+    have pre : (p,e k) ∈ Graph := (eq (p,k) mem).mpr hz
+    rw [here] at pre
+    exact outside pre
+  have «near» : ∀ᶠ q in 𝓝 (p,k),foot q∈U ∧ S q≠0 :=
+    by
+      have atFoot : (p,k) ∈ foot ⁻¹' U := mem
+      have withinFoot : ∀ᶠ q in 𝓝 (p,k), foot q ∈ U := openFoot.mem_nhds atFoot
+      have stays : ∀ᶠ q in 𝓝 (p,k), S q ≠ 0 :=
+        (sm.contDiffAt (openFoot.mem_nhds atFoot)).continuousAt
+          (isClosed_singleton.isOpen_compl.mem_nhds (show S (p,k) ∈ ({0} : Set FC)ᶜ from nz))
+      exact withinFoot.and stays
   have inverseChart : ContinuousAt (fun q : Par×Marks => e.symm q.2) (p,mark) :=
     ContinuousAt.comp (f := fun q : Par×Marks => q.2) (g := fun m : Marks => e.symm m) (x := (p,mark))
       (e.symm.continuousAt his) continuous_snd.continuousAt
@@ -163,7 +180,7 @@ theorem fullEnergyRootGraph_closed (metric : ContMDiffRiemannianMetric 𝓘(ℝ,
     continuous_fst.continuousAt.prodMk inverseChart
   have inside : ∀ᶠ q : Par×Marks in 𝓝 (p,mark),q.2∈e.target :=
     continuous_snd.continuousAt (e.open_target.mem_nhds his)
-  filter_upwards [lift.tendsto near,inside] with q hq he
+  filter_upwards [lift.tendsto «near»,inside] with q hq he
   intro hit
   apply hq.2
   exact (eq (q.1,e.symm q.2) hq.1).mp (by rw [e.right_inv he]; exact hit)
@@ -184,7 +201,9 @@ theorem not_exceptional_energy (u : Pol) (remaining : (a.val,u)∉Exceptional) :
   constructor
   · intro i
     by_contra! low
-    exact remaining ⟨energy,Or.inl ⟨energy,i,by omega⟩⟩
+    have deficient : Module.finrank ℝ ((energyColumnEquiv (V := Nrm x)).symm (a.val i)).range ≤ 2 := by
+      omega
+    exact remaining ⟨energy,Or.inl ⟨energy,i,deficient⟩⟩
   · intro v l hl root
     constructor
     · intro w l' h' second
@@ -214,7 +233,9 @@ theorem fullEnergy_failure_iff (B : HostCoeffs) (u : Pol) :
     obtain ⟨idx,hidx⟩ := originalProjectorChart_covers z.oldRows basis m'
     let e := originalProjectorChart z.oldRows basis idx
     let k := e.symm m'
-    have hk : AtMark B u (chartMark z.oldRows basis idx.pivot k) := (e.right_inv hidx).symm ▸ hm
+    have hk : AtMark B u (e k) := by
+      rw [show e k = m' from e.right_inv hidx]
+      exact hm
     let l := chartLeft basis idx.pivot k.2
     have hl : l≠0 := chartLeft_ne basis idx.pivot k.2
     have hit := (fullEnergyMarkedRoot_left D raw z m ρ sf θ d ds δ C code ε x s c B u k.1 l hl).mp hk
@@ -262,7 +283,9 @@ theorem fullEnergy_root_singleton (u : Pol) (remaining : (a.val,u)∉Exceptional
   let l := chartLeft basis d₀.pivot k.2
   have hl : l≠0 := chartLeft_ne basis d₀.pivot k.2
   have at₀ := (fullEnergyMarkedRoot_left D raw z m ρ sf θ d ds δ C code ε x s c a.val u k.1 l hl).mp
-    (show AtMark a.val u (e k) from (e.right_inv h₀).symm ▸ hit)
+    (show AtMark a.val u (e k) by
+      rw [show e k = mark from e.right_inv h₀]
+      exact hit)
   have uni := ((not_exceptional_energy D raw z m ρ sf θ d ds δ C code ε x s c R a u remaining).2 k.1 l hl at₀).1
   intro mark' hit'
   obtain ⟨d₁,h₁⟩ := originalProjectorChart_covers z.oldRows basis mark'
@@ -271,7 +294,9 @@ theorem fullEnergy_root_singleton (u : Pol) (remaining : (a.val,u)∉Exceptional
   let l' := chartLeft basis d₁.pivot k'.2
   have hl' : l'≠0 := chartLeft_ne basis d₁.pivot k'.2
   have at₁ := (fullEnergyMarkedRoot_left D raw z m ρ sf θ d ds δ C code ε x s c a.val u k'.1 l' hl').mp
-    (show AtMark a.val u (e' k') from (e'.right_inv h₁).symm ▸ hit')
+    (show AtMark a.val u (e' k') by
+      rw [show e' k' = mark' from e'.right_inv h₁]
+      exact hit')
   obtain ⟨angles,lines⟩ := uni k'.1 l' hl' at₁
   exact (e'.right_inv h₁).symm.trans ((normalized_same_record z x k.1 k'.1 l l' hl hl' angles lines).symm.trans (e.right_inv h₀))
 
@@ -290,7 +315,7 @@ theorem full_energy_discriminant_slice_with_frame (metric : ContMDiffRiemannianM
     (mark : Marks) (hit : AtMark a.val u mark) :
     ∃ (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) (idx : ProjectorChartIndex n (n-1) (Nrm x))
         (k : Model) (fr : Fr)
-        (G : RegularProjectionGerm (spherePolynomialEquation D raw z sf ds x s c b R a basis idx.pivot fr) (0,u) k)
+        (G : RegularProjectionGerm (spherePolynomialEquation (f := f) D raw z sf ds x s c b R a basis idx.pivot fr) (0,u) k)
         (O : Set Par) (big : ClosedIncidence.ResidualCoordinates G.residual (0,u) O)
         (small : ClosedIncidence.ResidualCoordinates (fun t : Tg => G.residual (t,u)) 0 ((fun t => (t,u)) ⁻¹' O)),
       k∈(originalProjectorChart z.oldRows basis idx).source ∧
@@ -309,20 +334,40 @@ theorem full_energy_discriminant_slice_with_frame (metric : ContMDiffRiemannianM
       (∀ t∈small.chart.source,((∃ angle : Angles,¬Surjective (compAt (energyHemisphereFamily R a.val t) u angle)) ↔
         (small.chart t).2=0)) := by
   have dim := referenceHorizontalNormal_finrank (I := I₀) f (by simp [CriticalEmbedding.E]) x hiRef
-  let basis := Module.finBasisOfFinrankEq ℝ (Nrm x) dim
-  obtain ⟨idx,hidx⟩ := originalProjectorChart_covers z.oldRows basis mark
+  let basis : Module.Basis (Fin (n-1)) ℝ (Nrm x) := Module.finBasisOfFinrankEq ℝ (Nrm x) dim
+  have chartCover := originalProjectorChart_covers z.oldRows basis mark
+  let idx := chartCover.choose
+  have hidx : mark ∈ (originalProjectorChart z.oldRows basis idx).target := chartCover.choose_spec
   let e := originalProjectorChart z.oldRows basis idx
   let k := e.symm mark
   let l := chartLeft basis idx.pivot k.2
   have hl : l≠0 := chartLeft_ne basis idx.pivot k.2
   have root := (fullEnergyMarkedRoot_left D raw z m ρ sf θ d ds δ C code ε x s c a.val u k.1 l hl).mp
-    (show AtMark a.val u (e k) from (e.right_inv hidx).symm ▸ hit)
-  obtain ⟨rank,reg⟩ := not_exceptional_energy (f := f) (code := code)
+    (show AtMark a.val u (e k) by
+      rw [show e k = mark from e.right_inv hidx]
+      exact hit)
+  have regular := not_exceptional_energy (f := f) (code := code)
     D raw z m ρ sf θ d ds δ C ε x s c R a u remaining
-  obtain ⟨fr,G,Ω,frameData,openΩ,memΩ,sM,sF,size,epi,graph,sec,smallOnto,_⟩ :=
-    physical_sphere_polynomial_normal_with_frame (f := f) (code := code)
-      D raw z m ρ sf θ d ds δ C ε x s c b R a basis idx.pivot metric
-      hn κ frames hR hf hsol rank u k root (reg k.1 l hl root).2
+  have framed := physical_sphere_polynomial_normal_with_frame (f := f) (code := code)
+    D raw z m ρ sf θ d ds δ C ε x s c b R a basis idx.pivot metric
+    hn κ frames hR hf hsol regular.1 u k root (regular.2 k.1 l hl root).2
+  let fr : Fr := framed.choose
+  have germs := framed.choose_spec
+  let G := germs.choose
+  have domains := germs.choose_spec
+  let Ω : Set Par := domains.choose
+  have data := domains.choose_spec
+  have frameData := data.1
+  have openΩ : IsOpen Ω := data.2.1
+  have memΩ : (0,u) ∈ Ω := data.2.2.1
+  have sM : ContDiffOn ℝ ∞ G.mark Ω := data.2.2.2.1
+  have sF : ContDiffOn ℝ ∞ G.residual Ω := data.2.2.2.2.1
+  have tailData := data.2.2.2.2.2
+  have size := tailData.1
+  have epi := tailData.2.1
+  have graph := tailData.2.2.1
+  have sec := tailData.2.2.2.1
+  have smallOnto := tailData.2.2.2.2.1
   have chartEq := fullEnergy_graph_chart D raw z m ρ sf θ d ds δ C code ε x s c R a basis idx.pivot
   have only (mark' : Marks) (h : ((0,u),mark')∈Graph) : mark'=mark := by
     apply fullEnergy_root_singleton D raw z m ρ sf θ d ds δ C code ε x s c R a basis u remaining mark hit
@@ -331,7 +376,11 @@ theorem full_energy_discriminant_slice_with_frame (metric : ContMDiffRiemannianM
     (fullEnergyRootGraph_closed D raw z m ρ sf θ d ds δ C code ε x s c b R a basis metric κ frames hR hf hsol)
     (0,u) mark only e hidx G.mark G.residual (graph.mono fun q h => (chartEq q.1 q.2).trans h)
     (sec.mono fun p h => (chartEq p _).trans h)
-  obtain ⟨U,good,openU,memU⟩ := mem_nhds_iff.mp descent
+  have localData := mem_nhds_iff.mp descent
+  let U : Set Par := localData.choose
+  have good := localData.choose_spec.1
+  have openU : IsOpen U := localData.choose_spec.2.1
+  have memU : (0,u) ∈ U := localData.choose_spec.2.2
   let O : Set Par := Ω∩U
   have op : IsOpen O := openΩ.inter openU
   have inO : (0,u)∈O := ⟨memΩ,memU⟩
@@ -341,9 +390,9 @@ theorem full_energy_discriminant_slice_with_frame (metric : ContMDiffRiemannianM
   have fs : ContDiffOn ℝ ∞ G.residual O := sF.mono inter_subset_left
   have ss : ContDiffOn ℝ ∞ (fun t : Tg => G.residual (t,u)) (incl ⁻¹' O) :=
     fs.comp incSm.contDiffOn (mapsTo_preimage _ _)
-  obtain ⟨big⟩ := ClosedIncidence.residualCoordinates G.residual (0,u) O op inO fs G.residual_at (epi _ memΩ)
-  obtain ⟨small⟩ := ClosedIncidence.residualCoordinates (fun t : Tg => G.residual (t,u)) 0 (incl ⁻¹' O) nearSmall
-    inO ss G.residual_at smallOnto
+  let big := (ClosedIncidence.residualCoordinates G.residual (0,u) O op inO fs G.residual_at (epi _ memΩ)).some
+  let small := (ClosedIncidence.residualCoordinates (fun t : Tg => G.residual (t,u)) 0 (incl ⁻¹' O) nearSmall
+    inO ss G.residual_at smallOnto).some
   have bad (p : Par) (hp : p∈O) :
       (∃ angle : Angles,¬Surjective (compAt (energyHemisphereFamily R a.val p.1) p.2 angle)) ↔ G.residual p=0 :=
     (fullEnergy_failure_iff D raw z m ρ sf θ d ds δ C code ε x s c basis _ _).symm.trans (good hp.2).1
@@ -382,10 +431,20 @@ theorem full_energy_discriminant_slice (metric : ContMDiffRiemannianMetric 𝓘(
         (big.chart p).2=0)) ∧
       (∀ t∈small.chart.source,((∃ angle : Angles,¬Surjective (compAt (energyHemisphereFamily R a.val t) u angle)) ↔
         (small.chart t).2=0)) := by
-  obtain ⟨basis,idx,k,fr,G,O,big,small,_,_,verified⟩ :=
-    full_energy_discriminant_slice_with_frame (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R a metric
-      hn hiRef κ frames hR hf hsol u remaining mark hit
-  exact ⟨basis,idx,G.read,G.mark,G.residual,O,big,small,verified⟩
+  have framed := full_energy_discriminant_slice_with_frame (f := f) (code := code)
+    D raw z m ρ sf θ d ds δ C ε x s c b R a metric hn hiRef κ frames hR hf hsol u remaining mark hit
+  let basis := framed.choose
+  have indices := framed.choose_spec
+  let idx := indices.choose
+  have marks := indices.choose_spec
+  have framesAt := marks.choose_spec
+  have germs := framesAt.choose_spec
+  let G := germs.choose
+  have domains := germs.choose_spec
+  have ambient := domains.choose_spec
+  have slices := ambient.choose_spec
+  exact ⟨basis,idx,G.read,G.mark,G.residual,domains.choose,ambient.choose,slices.choose,
+    slices.choose_spec.2.2⟩
 
 #print axioms fullEnergyMarkedRoot
 #print axioms fullEnergyMarkedRoot_left
