@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeOriginalOpenedReserve
+import CriticalEmbedding.Coefficients.NativeOrdinaryGaussianReadings
 
 /-! Ordinary Gaussian spectra at an elected physical high group. The two
 position and velocity matrices are evaluated in the original tangent
@@ -348,13 +349,11 @@ private theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
           (materialMarkColumn (f := f) ord radius B k w.1.1) names (normal w.1.2)
           (P.gaussianNormalRead w.1.1 w.1.2 hx names (normal w.1.2) u (v₀ ν)) (basis w.1.2 i)) (original t))
   let e₂ := fun ν : Fin 2 => Pi.single ν (1:ℝ)
-  have high : (let T := physicalRightColumns T₀ e₂
-                let A := physicalRightColumns V₀ e₂
+  have high : (let T := columnsOfRealImag (T₀ (e₂ 0)) (T₀ (e₂ 1))
+                let A := columnsOfRealImag (V₀ (e₂ 0)) (V₀ (e₂ 1))
                 9≤((phaseRowGram T A).map Complex.re).rank ∧
                   ∃ v : Fin 96 → ℝ,LinearIndependent ℝ (fun i => physicalReadingForms T A i v)) := by
-    change 9≤((phaseRowGram (columnsOfRealImag (T₀ (e₂ 0)) (T₀ (e₂ 1)))
-      (columnsOfRealImag (V₀ (e₂ 0)) (V₀ (e₂ 1)))).map Complex.re).rank ∧ _
-    simpa only [physicalRightColumns,e₂,(basisRead 0).1,(basisRead 1).1,(basisRead 0).2,(basisRead 1).2] using good
+    simpa only [e₂,(basisRead 0).1,(basisRead 1).1,(basisRead 0).2,(basisRead 1).2] using good
   obtain ⟨d₂,hd₂,a₀,c₀,c₁,ind,cross⟩ := elect_original_crossing_rows T₀ V₀ high
   let oriented := ![Pi.single 0 (1:ℝ),d₂]
   obtain ⟨ψ,r,l,center,centralL,opened⟩ := openRows a₀ c₀ c₁ ind
@@ -399,7 +398,7 @@ private theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
   have peq : T=fun y => (rawTables y).1 := funext fun y => (matrices y).1
   have veq : Vel=fun y => (rawTables y).2 := funext fun y => (matrices y).2
   obtain ⟨radius,gain,pr,pg,low⟩ := crossing_coefficient_gain a₀ c₀ c₁ ind
-  let right (y : ℝ×ℝ) := (rightAt W' C' (ξ y)).map cot.toLinearMap
+  let right (y : ℝ×ℝ) := (rightAt (W_at w) (C_at w hx) (ξ y)).map cot.toLinearMap
   let left (y : ℝ×ℝ) (i : Fin 2) := nat (riesz.symm (l y i))
   have smoothFrames : ∀ᶠ y in 𝓝 ((0,0):ℝ×ℝ),ContDiffAt ℝ ∞ ψ y ∧
       (∀ i,ContDiffAt ℝ ∞ (fun v => r v i) y) ∧ (∀ i,ContDiffAt ℝ ∞ (fun v => l v i) y) ∧
@@ -419,7 +418,9 @@ private theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
   intro α hα
   change OriginalOpeningReserve (fun y => (rawTables y).1) (fun y => (rawTables y).2) oriented _ (min α rr)
   rw [←peq,←veq]
-  refine buy_original_opening_reserve T Vel oriented (physicalRightColumns T₀ oriented) (physicalRightColumns V₀ oriented)
+  refine buy_original_opening_reserve T Vel oriented
+    (columnsOfRealImag (T₀ (oriented 0)) (T₀ (oriented 1)))
+    (columnsOfRealImag (V₀ (oriented 0)) (V₀ (oriented 1)))
     a₀ c₀ c₁ (min α rr) (lt_min hα hrr) _ ?_ cross pSmooth vSmooth (.of_forall matched)
   have zero : ψ ((0,0):ℝ×ℝ)=0 := by
     apply Subtype.ext
