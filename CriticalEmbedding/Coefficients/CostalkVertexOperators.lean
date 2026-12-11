@@ -88,7 +88,12 @@ private def cycleValue : ChainGroup τ 0 →ₗ[ℤ] Cycle P c :=
   (signed τ χ anti).smulRight (representative z)
 
 private def atZero : ChainGroup τ 0 →ₗ[ℤ] (relative P).X c :=
-  (Cut P c).g.hom.ker.subtype.comp (cycleValue τ χ anti z)
+  let f : ChainGroup τ 0 →+ (relative P).X c :=
+    (Cut P c).g.hom.ker.subtype.toAddMonoidHom.comp (cycleValue τ χ anti z).toAddMonoidHom
+  { toFun := f
+    map_add' := f.map_add
+    map_smul' := fun s x => by
+      simpa only [Int.cast_id, RingHom.id_apply] using (map_intCast_smul f ℤ ℤ s x) }
 
 def operator : Operator τ c P where
   value
