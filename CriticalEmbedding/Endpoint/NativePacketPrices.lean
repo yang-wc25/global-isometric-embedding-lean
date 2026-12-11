@@ -40,6 +40,15 @@ def packetDyad : Eu N →L[ℝ] Eu N →L[ℝ] (Eu N →L[ℝ] Eu N) :=
 
 theorem packetDyad_apply (u v w : Eu N) : packetDyad u v w=inner ℝ u w • v := rfl
 
+set_option synthInstance.maxSize 2048 in
+private local instance packetBiSemi (j : ℕ) :
+    SeminormedAddCommGroup (Eu j →L[ℝ] Eu j →L[ℝ] Eu j) := inferInstance
+
+set_option synthInstance.maxSize 2048 in
+private local instance packetBiSpace (j : ℕ) :
+    NormedSpace ℝ (Eu j →L[ℝ] Eu j →L[ℝ] Eu j) := inferInstance
+
+set_option synthInstance.maxSize 2048 in
 theorem packetDyad_norm : ‖packetDyad (N:=N)‖≤1 := by
   apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
   intro u
@@ -100,6 +109,7 @@ theorem packetWeakProjection_from_normal
   have memP : S.starProjection y∈S := (S.orthogonalProjectionOnto y).property
   have image : S.starProjection y∈LinearMap.range L.toLinearMap := by rw [onto]; exact memP
   obtain ⟨z,hit⟩ := image
+  change L z = S.starProjection y at hit
   let a := z.ofLp.1
   let b := z.ofLp.2
   have test (u : WithLp 2 (Eu q × W)) : inner ℝ y (L u)=inner ℝ (L z) (L u) := by
@@ -125,7 +135,9 @@ theorem packetWeakProjection_from_normal
     rw [ContinuousLinearMap.sum_apply]
     simp only [packetDyad_apply,coord]
     have expansion := congrArg V (e.sum_repr a)
-    simpa only [map_sum,map_smul,OrthonormalBasis.repr_apply_apply] using expansion
+    have unpack (i : Fin q) : V (e i) = axis i := rfl
+    simp only [map_sum,map_smul,OrthonormalBasis.repr_apply_apply,unpack] at expansion
+    exact expansion
   have all : L z=V a+Q b := by
     change L z=L (WithLp.toLp 2 (a,(0:W)))+L (WithLp.toLp 2 ((0:Eu q),b))
     rw [← map_add]
@@ -173,7 +185,7 @@ theorem exists_native_normal_projection_price (J n p : ℕ) (B a R : ℝ) (ha : 
     fun x hx => (regular x hx).comp_contDiffWithinAt x (smooth x hx)).of_le (by simp),hC.le,?_⟩
   intro j hj x hx
   let pull (z : Eu n) := x+(r:ℝ) • z
-  have pullSm : ContDiff ℝ ∞ pull := contDiff_const.add (contDiff_const.smul contDiff_id)
+  have pullSm : ContDiff ℝ ∞ pull := contDiff_const.add (contDiff_id.const_smul (r : ℝ))
   have origin : pull 0=x := by simp [pull]
   have source := smooth.contDiffAt (opened.mem_nhds (inside hx))
   have shifted {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (g : Eu n → V) (i : ℕ) :
@@ -251,8 +263,12 @@ theorem realizedPacket_material_readings (recipe : Recipe M m k)
     intro x hx
     have old := (realizedTerminalSplit_registeredWeak recipe P u b δ hu hb imm door weak normal weights unit r μ rp up doors (inv x)).2
     refine Fin.lastCases ?_ (fun j => ?_) i
-    · exact (old none).trans (by simpa only [packetNamedSeed,Fin.lastCases_last] using moved cols.spare x hx)
-    · exact (old (some j)).trans (by simpa only [packetNamedSeed,Fin.lastCases_castSucc] using moved (cols.measured j) x hx)
+    · refine (old none).trans ?_
+      change (st (m+1)).read cols.spare (inv x) = loc.read (packetNamedSeed cols (Fin.last m) ∘ inv) x
+      simpa only [packetNamedSeed,Fin.lastCases_last] using moved cols.spare x hx
+    · refine (old (some j)).trans ?_
+      change (st (m+1)).read (cols.measured j) (inv x) = loc.read (packetNamedSeed cols j.castSucc ∘ inv) x
+      simpa only [packetNamedSeed,Fin.lastCases_castSucc] using moved (cols.measured j) x hx
   have onto (x : Eu n) (hx : x∈U) : LinearMap.range (L x).toLinearMap=firstJetNormal (fderiv ℝ loc.F x) := by
     have placed (v) : L x v∈firstJetNormal (fderiv ℝ loc.F x) := by
       rw [← (inChart_final_differential (st (m+1)) loc e he U opened inside chart smooth x hx).2.2]
@@ -349,8 +365,8 @@ theorem native_named_inventory_price {I : Type*}
     ⟨(rows i).1.of_le (by simp),(rows i).2.1.1,fun j hj x hx => (rows i).2.1.2 j hj x (inside hx)⟩
   intro i
   refine Fin.lastCases ?_ (fun j => ?_) i
-  · simpa only [packetNamedSeed,Fin.lastCases_last] using buy (.inr (.inl ()))
-  · simpa only [packetNamedSeed,Fin.lastCases_castSucc] using buy (.inl j)
+  · simpa only [packetNamedSeed,Fin.lastCases_last,ordinaryInventory] using buy (.inr (.inl ()))
+  · simpa only [packetNamedSeed,Fin.lastCases_castSucc,ordinaryInventory] using buy (.inl j)
 
 /-- The complete main transport table is paid by one final differential
 and all of the actual named columns. A weak label reads a single
@@ -389,7 +405,7 @@ theorem native_main_transport_price
     apply packet_price_congr opened inside _ (priced (receive i.1))
     intro x hx
     change packetDyad (terminalNamedAxis (L x) (receive i.1)) (terminalNamedAxis (L x) (receive i.1))=_
-    rw [same _ hx]
+    exact congrArg (fun v : Eu N => packetDyad v v) (same (receive i.1) hx)
 
 /-- Buy a finite family of fixed chart masks once, before any physical
 width or observation set. The zeroth order is included. -/
@@ -556,7 +572,9 @@ theorem nativeMainPrices_valid (J : ℕ) (B a C : ℝ) (ha : 0<a) (hC : 0≤C) :
   have whole := project r U S opened inside (fderiv ℝ loc.F) regular gap lower
   refine ⟨fun _ => ⟨ratio,ratio,ratio⟩,?_,?_,?_⟩
   · intro i
-    cases i <;> exact maskPaid _
+    cases i with
+    | inl j => exact maskPaid (.inl j)
+    | inr j => exact maskPaid (.inr j)
   · exact native_main_transport_price T H L receive (fderiv ℝ loc.F) r U S opened inside onto rows
       named C P hC hP.le axes whole
   · exact native_main_acceleration_price T H L receive r U S opened inside loc horizontal weak rows
@@ -608,17 +626,20 @@ theorem packet_event_two_readings
       | inl i =>
         cases j with
         | inl j => rw [residual_pair_signed_gram T H L id ref,residual_pair_signed_gram T H base id ref]
-        | inr j => exact (mixed_pair_invoices_zero T H L id i j h k c x).1.trans
+        | inr j =>
+          exact (mixed_pair_invoices_zero T H L id i j h k c x).1.trans
             (mixed_pair_invoices_zero T H base id i j h k c x).1.symm
       | inr i =>
         cases j with
         | inr j => rw [master_pair_signed_gram,master_pair_signed_gram]
-        | inl j => exact (mixed_pair_invoices_zero T H L id j i k h c x).2.trans
+        | inl j =>
+          exact (mixed_pair_invoices_zero T H L id j i k h c x).2.trans
             (mixed_pair_invoices_zero T H base id j i k h c x).2.symm
     have row : (carriedMainPacket T H L id).eventRow (.inl e)=(carriedMainPacket T H base id).eventRow (.inl e) := rfl
+    simp only [amp,MainPacket.amplitude,row,eqn,sub_self,zero_mul,add_zero]
     by_cases hz : (carriedMainPacket T H base id).eventRow (.inl e)=0
-    · simp only [amp,MainPacket.amplitude,row,eqn,if_pos hz,sub_self,zero_mul,add_zero]
-    · simp only [amp,MainPacket.amplitude,row,eqn,if_neg hz,sub_self,zero_mul,add_zero]
+    · simp only [if_pos hz]
+    · simp only [if_neg hz]
 
 /-- Each remainder is a fixed linear combination of the actual first
 rows. The measuring branch retains its full inverse coupling and its
@@ -660,7 +681,13 @@ theorem packet_tangent_covector_two_readings
     intro c _
     change (plan.partition o c x*_) • shift c=_ • plan.partition o c x • shift c
     rw [smul_smul,mul_comm]
-  rw [linear L,linear base,linear base,packet_event_two_readings T H ref base L strength zero one radial onSite o x]
+  have amount :
+      (carriedMainPacket T H L id).amplitude (size L strength) o x =
+        (carriedMainPacket T H base id).amplitude (size base zero) o x +
+        ((carriedMainPacket T H base id).amplitude (size base one) o x -
+          (carriedMainPacket T H base id).amplitude (size base zero) o x) * radial x :=
+    packet_event_two_readings T H ref base L strength zero one radial onSite o x
+  rw [linear L strength,linear base zero,linear base one,amount]
   rw [add_smul,← sub_smul,smul_smul,mul_comm (radial x)]
 
 end TangentMaterial
@@ -721,6 +748,10 @@ local notation "Cov" => StrongDual ℝ (Eu n)
 
 theorem packet_event_phase_regular (p : MainPacket Reg Lab n d N) (U : Set (Eu n))
     (phase : ∀ i, ContDiffOn ℝ ∞ (p.phase i) U) : ∀ o, ContDiffOn ℝ ∞ (p.eventPhase o) U := by
+  have slowMul (y : Eu n) (z : ℤ) (i : Lab) :
+      p.slow y ((z : Reg → ℤ) * p.row i) = (z : ℝ) * p.slow y (p.row i) := by
+    simpa only [zsmul_eq_mul] using
+      (show p.slow y (z • p.row i) = z • p.slow y (p.row i) by rw [map_zsmul])
   rintro (⟨⟨⟨i,h⟩,⟨j,k⟩⟩,ch⟩|⟨⟨i,h⟩,side⟩)
   · let a : ℝ := TerminalFourierData.harmonicOrder h
     let b : ℝ := (rightChannelSign ch * TerminalFourierData.harmonicOrder k : ℤ)
@@ -730,15 +761,17 @@ theorem packet_event_phase_regular (p : MainPacket Reg Lab n d N) (U : Set (Eu n
         TerminalFourierData.harmonicOrder h • p.row i+TerminalFourierData.harmonicOrder k • p.row j,
         TerminalFourierData.harmonicOrder h • p.row i-TerminalFourierData.harmonicOrder k • p.row j,
         TerminalFourierData.harmonicOrder h • p.row i+TerminalFourierData.harmonicOrder k • p.row j] ch)=_
-      fin_cases ch <;> simp [MainPacket.phase,a,b,rightChannelSign,Pi.smul_apply,zsmul_eq_mul,sub_eq_add_neg]
+      fin_cases ch <;> simp [MainPacket.phase,a,b,rightChannelSign,Pi.smul_apply,zsmul_eq_mul,sub_eq_add_neg,slowMul]
     rw [eqn]
     exact ((phase i).const_smul a).add ((phase j).const_smul b)
   · have eqn : p.eventPhase (.inr ((i,h),side))=(TerminalFourierData.harmonicOrder h : ℝ) • p.phase i := by
       funext x
       change p.slow x (TerminalFourierData.harmonicOrder h • p.row i)=_
-      simp [MainPacket.phase,zsmul_eq_mul]
+      rw [map_zsmul]
+      simp only [MainPacket.phase,zsmul_eq_mul,Pi.smul_apply,smul_eq_mul]
     rw [eqn]
-    exact (phase i).const_smul _
+    change ContDiffOn ℝ ∞ (fun y => (TerminalFourierData.harmonicOrder h : ℝ) • p.phase i y) U
+    exact (phase i).const_smul (TerminalFourierData.harmonicOrder h : ℝ)
 
 theorem packet_paidCovector_regular (p : MainPacket Reg Lab n d N)
     (plan : CopyPlan (MainPacket.Event Lab d) Donor Copy n) (size : Lab × Fin d → Eu n → ℝ)
@@ -860,7 +893,7 @@ theorem nativeTangentPrices_valid
     (paid : WeightedJetBound (J+2) r U (fderiv ℝ loc.F) C) (R : MainPacket.Event Lab d → ℝ)
     (cov : ∀ o, JetBudget (J+1) r U (w.point '' w.observations)
       (w.main.paidCovector w.plan w.receiverSize w.receiverFirst o) (R o)) :
-    let L := 2^(J+1)*C*GlobalEmbedding.Continuation.slowInverseMajorant (a^2)⁻¹ (2^(J+1)*C^2) (J+1)
+    let L := 2^(J+1)*C*GlobalEmbedding.Continuation.slowInverseMajorant (a^2)⁻¹ (2 ^ (J+1) * (C : ℝ) ^ 2) (J+1)
     let physical := st.F ∘ (e.symm : Eu n → M)
     let v := withNativeTangentLift {w with old:=nativePosition physical w.center w.scale,oldPrice:=C,
       tangentPrices:=nativeTangentPrices (n:=n) r R L}
@@ -873,7 +906,8 @@ theorem nativeTangentPrices_valid
     ⟨paid.1,fun j hj x hx => paid.2 j (by omega) x hx⟩
   have actual := actual_lift_material_price (J:=J+1) loc.F U opened reg B a C ha hC gap r der
   have lift : JetBudget (J+1) r U (w.point '' w.observations) v.lift L :=
-    packet_price_congr opened obs (fun x hx => idn x hx)
+    packet_price_congr (g := fun x => freeGramRightInverse (fderiv ℝ loc.F x))
+      opened obs (fun x hx => idn x hx)
       ⟨actual.1.of_le (by simp),actual.2.1,fun j hj x hx => actual.2.2 j hj x (obs hx)⟩
   refine ⟨fun _ => ⟨ratio,ratio,ratio⟩,?_,fun _ => lift,?_⟩
   · intro o
@@ -945,10 +979,19 @@ theorem native_invoice_firsts_regular (z : NativeInteger n pos Nmin) (choices : 
         refine ⟨?_,contDiffOn_const⟩
         change ContDiffOn ℝ ∞ (residualShift «D» G inv i.val j.val) U
         by_cases eqn : i.val=j.val
-        · simpa only [residualShift,dif_pos eqn] using
-            (contDiffOn_const : ContDiffOn ℝ ∞ (fun _ : Eu n => (0:StrongDual ℝ (Eu n))) U)
-        · simp only [residualShift,dif_neg eqn]
-          exact df _ (hg _)
+        · have hzero : residualShift «D» G inv i.val j.val = (fun _ : Eu n => (0 : StrongDual ℝ (Eu n))) := by
+            funext x
+            simp only [residualShift,dif_pos eqn]
+          rw [hzero]
+          exact contDiffOn_const
+        · let pair : DistinctOldPair (OldLine n) := ⟨(i.val,j.val),eqn⟩
+          let vertex : PhysicalVertices n (Fin «D».ordinaryCount) :=
+            .inl (.inr (.inl (retainedPairPoint (oldRetainedLines n pos) pair)))
+          have hshift : residualShift «D» G inv i.val j.val = fderiv ℝ (G vertex ∘ inv) := by
+            funext x
+            simp only [residualShift,dif_neg eqn,vertex,pair]
+          rw [hshift]
+          exact df (G vertex) (hg vertex)
       | inr j => exact ⟨contDiffOn_const,contDiffOn_const⟩
     | inr a =>
       cases b with
