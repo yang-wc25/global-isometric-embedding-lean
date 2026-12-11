@@ -259,7 +259,7 @@ open SignedPencilScratch MeasureTheory
 open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
-section Patch
+section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
@@ -310,7 +310,7 @@ theorem MaterialKernelPatch.ae_original_slice_bad_charts
     analytic immersed (fun t ht => (regular t ht).1) (fun t ht => (regular t ht).2.1)
     (fun t ht => (regular t ht).2.2)
 
-end Patch
+end MaterialPatchProofs
 
 #print axioms translatedMaterialPlane_finrank
 #print axioms ambient_regular_cubic_image_cover
