@@ -325,10 +325,11 @@ private theorem fullFrame_paid_coefficients (inv : Model → M) (point : Model �
     · have nz := (physicalLeftMultiplier_pos σ rangeσ target₀ (by linarith : 0<strength) a.castSucc x).ne'
       change F.gain strength (names.symm (.inl a)) y*F.modelWeight strength (names.symm (.inl a)) y = _
       change F.gain strength (names.symm (.inl a)) y = physicalLeftMultiplier σ target₀ strength a.castSucc x at gain
-      rw [gain,form.2.2]
-      change physicalLeftMultiplier σ target₀ strength a.castSucc x * (physicalLeftMultiplier σ target₀ strength a.castSucc x)⁻¹ =
-        pulseDiagonal (Fin.last «D».beforePulse) (pulse₁ x).val a.castSucc
-      rw [mul_inv_cancel₀ nz,pulseDiagonal,if_neg fresh]
+      have model : F.modelWeight strength (names.symm (.inl a)) y =
+          (physicalLeftMultiplier σ target₀ strength a.castSucc x)⁻¹ := form.2.2
+      change _ = pulseDiagonal (Fin.last «D».beforePulse) (pulse₁ x).val a.castSucc
+      exact (congrArg₂ (fun s t : ℝ => s*t) gain model).trans
+        ((mul_inv_cancel₀ nz).trans (by simp only [pulseDiagonal, if_neg fresh]))
 
 private theorem fullFrame_horizontal_coefficients (inv : Model → M) (point : Model → Model) (y : Model) (j : Rest) :
     let F := fullFrame inv point
