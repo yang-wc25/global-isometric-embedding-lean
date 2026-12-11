@@ -1,0 +1,69 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-1796992072054",
+  "timestamp_utc": "2026-12-11T12:28:23Z",
+  "commit_sha": "7d01a14b66f1ffdb3d594ef7bc77ffb6c9f5f0a9",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 28,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.ResidualSliceCostalk"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.ResidualSliceCostalk.patch_square",
+    "CriticalEmbedding.Coefficients.ResidualSliceCostalk.push_read",
+    "CriticalEmbedding.Coefficients.ResidualSliceCostalk.sliceIso",
+    "CriticalEmbedding.Coefficients.ResidualSliceCostalk.sliceIso_apply",
+    "CriticalEmbedding.Coefficients.ResidualSliceCostalk.push_orientation",
+    "CriticalEmbedding.Coefficients.ResidualSliceCostalk.germ_square",
+    "CriticalEmbedding.Coefficients.ResidualSliceCostalk.conjugate_bijective",
+    "CriticalEmbedding.Coefficients.ResidualSliceCostalk.reflect_bijective",
+    "CriticalEmbedding.Coefficients.ResidualSliceCostalk.ofEventually",
+    "CriticalEmbedding.Coefficients.ResidualSliceCostalk.chart_germs",
+    "CriticalEmbedding.Coefficients.ResidualSliceCostalk.retainedInclusion",
+    "CriticalEmbedding.Coefficients.ResidualSliceCostalk.retained_bijective"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/ResidualSliceCostalk.lean": {
+      "bytes": 9806,
+      "git_blob_sha": "cb3f305a455e2938156dc550fa73acf59153a8ec"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.ResidualSliceCostalk",
+      "exit_code": 1,
+      "duration_sec": 10.55,
+      "output_bytes": 1186062
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 39.4
+}
