@@ -158,6 +158,35 @@ def RegisteredMaterialGroupConclusion (A : Data) (j : S ≃ₗ[ℝ] SymmetricSqu
         (groups : InstalledGroupFrames a hC τ sign patch.carrier β mask),
         finrank ℝ plane=n/9 ∧ AnalyticOnNhd ℝ patch.φ patch.U ∧ ∀ g, (groups.mark g).u∈patch.carrier
 
+set_option maxHeartbeats 800000 in
+/-- Transport the entire elected sheet while the three linear maps are
+still arbitrary. This avoids unfolding the material column formula while
+changing the carrier of a dependent family of installed frames. -/
+private theorem registered_frames_on_elected_sheet
+    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    {j : S ≃ₗ[ℝ] SymmetricSquare X} {C : S →L[ℝ] F}
+    {basis : Basis (Fin n) ℝ (StrongDual ℝ X)}
+    {B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ)}
+    {R : PencilStressCoordinates n →ₗ[ℝ] Y}
+    (a : InstalledPencilRows j C basis B R) (hC : Function.Surjective C) (hrows : a.heldTensorEntries)
+    {τ : C.ker} {sign : ℝ} {bad : Set (StrongDual ℝ X)}
+    {β : I → StrongDual ℝ X} {mask : I → ℝ}
+    (H : MaterialSignedGroupPatch (measuredHeldForms basis B)
+      (measuredHeldResidual basis B (R.domRestrict B.ker)) (a.group_surjective hC)
+      (a.groupKernel τ) sign bad β mask 96 (installedGroupCount n) (n/9)) :
+    ∃ (plane : Submodule ℝ (StrongDual ℝ X)) (ell : StrongDual ℝ (StrongDual ℝ X)) (pole : StrongDual ℝ X)
+      (patch : InstalledGroupChart j C τ sign plane ell pole)
+      (groups : InstalledGroupFrames a hC τ sign patch.carrier β mask),
+      finrank ℝ plane=n/9 ∧ AnalyticOnNhd ℝ patch.φ patch.U ∧ ∀ g, (groups.mark g).u∈patch.carrier := by
+  classical
+  obtain ⟨y,hy,patch,f,hon,heq,han,hmarks⟩ := material_installed_group_patch a hC hrows H
+  have groups : Nonempty (InstalledGroupFrames a hC τ sign patch.carrier β mask) := by
+    rw [heq]
+    exact ⟨f⟩
+  obtain ⟨g⟩ := groups
+  exact ⟨H.plane,H.chart.ell.toContinuousLinearMap,H.chart.φ y,patch,g,H.planeDimension,han,
+    fun i => (g.mark i).onSheet⟩
+set_option maxHeartbeats 800000 in
 /-- Install the original measured signed-patch election on the full
 registered table. There is no separate full-rank or tensor-entry test. -/
 theorem registered_groups_of_measured_patch (A : Data) (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
@@ -182,15 +211,11 @@ theorem registered_groups_of_measured_patch (A : Data) (j : S ≃ₗ[ℝ] Symmet
   refine ⟨a,hsource,htarget,hrows,hC,?_⟩
   intro τ sign hinertia
   have hactual : n/9≤signedInertiaIndex (materialStressQuadratic W residualMap (a.groupKernel τ)) sign := by
-    simpa only [materialStressQuadratic,a.groupForm] using hinertia
+    rw [materialStressQuadratic,a.groupForm]
+    exact hinertia
   obtain ⟨H⟩ := hm (a.groupKernel τ) sign hactual
-  obtain ⟨y,hy,patch,f,hon,heq,han,hmarks⟩ := material_installed_group_patch a hC hrows H
-  have groups : Nonempty (InstalledGroupFrames a hC τ sign patch.carrier β mask) := by
-    rw [heq]
-    exact ⟨f⟩
-  obtain ⟨g⟩ := groups
-  exact ⟨H.plane,H.chart.ell.toContinuousLinearMap,H.chart.φ y,patch,g,H.planeDimension,han,
-    fun i => (g.mark i).onSheet⟩
+  exact registered_frames_on_elected_sheet a hC hrows (τ := τ) (sign := sign)
+    (β := β) (mask := mask) H
 
 section Election
 
