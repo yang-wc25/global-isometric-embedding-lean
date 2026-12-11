@@ -2831,6 +2831,106 @@ theorem ReachedGaussianPartition.center_weight_cover [DecidableEq L]
         Real.rpow_zero,mul_one,neg_mul,neg_zero] using! paid.bound }
   exact ⟨cover,rfl,rfl,rfl,rfl⟩
 
+private theorem center_slot_injective {Room : Type*} (Grid : Room → Type*)
+    [∀ i, Fintype (Grid i)] (arity : ∀ i, Fin (Fintype.card (Grid i)) → ℕ)
+    (slots : ℕ) (bound : ∀ i l, arity i l ≤ slots) :
+    let layout := Σ j : (Σ i : Room, Fin (Fintype.card (Grid i))), Fin 1 × Fin (arity j.1 j.2)
+    Function.Injective (fun a : layout ↦
+      (⟨a.1.1,(Fintype.equivFin (Grid a.1.1)).symm a.1.2,
+        ⟨a.2.2.val,a.2.2.isLt.trans_le (bound _ _)⟩⟩ : Σ i : Room, Grid i × Fin slots)) := by
+  intro layout
+  rintro ⟨⟨i,l⟩,u,j⟩ ⟨⟨i',l'⟩,u',j'⟩ eq
+  have hi : i = i' := congrArg Sigma.fst eq
+  subst i'
+  have hl : (Fintype.equivFin (Grid i)).symm l = (Fintype.equivFin (Grid i)).symm l' :=
+    congrArg Prod.fst (eq_of_heq (Sigma.mk.inj eq).2)
+  have index := (Fintype.equivFin (Grid i)).symm.injective hl
+  subst l'
+  have hj : j.val = j'.val := congrArg (fun p : Σ a : Room, Grid a × Fin slots ↦ p.2.2.val) eq
+  have angle : j = j' := Fin.ext hj
+  have singleton : u = u' := Subsingleton.elim _ _
+  subst j'
+  subst u'
+  rfl
+
+/-- The center multiplier is applied once, inside the intensity. The two
+quadratures are identical up to the same square-root factor. Their Hermitian
+diagonal uses the square of the original chart amplitude at that center. -/
+theorem ReachedGaussianPartition.center_grid_packet [DecidableEq L]
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage) (d step w : {s : ℝ // 0 < s})
+    (spacing : (step:ℝ) = (d:ℝ)*site.amplitude^par.β)
+    (flight : (d:ℝ)*(2/site.amplitude^par.β) ≤ (w:ℝ))
+    (bumps : Eᵣ.PhysicalBumps Rᵣ w) (widths : ∀ x, Eᵣ.width x ≤ 16*(w:ℝ))
+    (order sheets slots : ℕ) (sheetBound : ∀ i : ↥Eᵣ.labels, (Rᵣ i.val).packet.count ≤ sheets)
+    (atoms : ∀ i : ↥Eᵣ.labels, Fin (Fintype.card (Eᵣ.chargedGridIndex Rᵣ i step)) →
+      OriginalAngularAtoms (Eᵣ.gaussian Rᵣ order i).law₀)
+    (slotBound : ∀ i l, (atoms i l).count ≤ slots)
+    (source : ∀ i : ↥Eᵣ.labels, Eᵣ.chargedGridIndex Rᵣ i step →
+      (Rᵣ i.val).packet.commonBody → FixedGaussianMaterial site)
+    (ownerEq : ∀ i b θ, (source i b θ).source = owner i.val)
+    (centerEq : ∀ i b θ, (source i b θ).center = physicalLatticeSite (step:ℝ) b.2.val)
+    (widthEq : ∀ i b θ, (source i b θ).width = d)
+    (cut : ∀ i b θ, ∃ χ : X → ℝ, tsupport χ ⊆ Metric.closedBall 0 2 ∧
+      (source i b θ).cutoff = fun y : X ↦ χ (site.amplitude^par.β • y))
+    (strength : ∀ i : ↥Eᵣ.labels, Fin (Rᵣ i.val).packet.count → X → ℝ) :
+    let Grid := fun i : ↥Eᵣ.labels ↦ Eᵣ.chargedGridIndex Rᵣ i step
+    let pick := fun i ↦ (Fintype.equivFin (Grid i)).symm
+    let ctr := fun i l ↦ physicalLatticeSite (step:ℝ) (pick i l).2.val
+    let amp := fun (i : ↥Eᵣ.labels) l ↦ materialChartPart (site.chart (owner i.val)) (Eᵣ.amplitude Rᵣ i) (ctr i l)
+    let mass := fun (i : ↥Eᵣ.labels) l ↦ ((step:ℝ)/(d:ℝ))^n*((Rᵣ i.val).packet.density (pick i l).1:ℝ)*
+      max 0 (strength i (pick i l).1 (ctr i l))*(amp i l)^2
+    let family := fun i l ↦ FixedGaussianMaterial.family (source i (pick i l))
+    let prim := fun i l ↦ (family i l).reweight (fun _ ↦ mass i l)
+    let W := originalSiteLatticeWeight atoms prim (fun _ ↦ (d:ℝ)^2)
+    let layout := Σ j : (Σ i : ↥Eᵣ.labels, Fin (Fintype.card (Grid i))), Fin 1 × Fin (atoms j.1 j.2).count
+    let enum : Fin W.count ≃ layout := (Fintype.equivFin layout).symm
+    let src := fun a : Fin W.count ↦ source (enum a).1.1 (pick (enum a).1.1 (enum a).1.2)
+      ((atoms (enum a).1.1 (enum a).1.2).point (enum a).2.2)
+    let mag := fun a : Fin W.count ↦ Real.sqrt ((atoms (enum a).1.1 (enum a).1.2).weight (enum a).2.2) *
+      Real.sqrt (mass (enum a).1.1 (enum a).1.2)
+    let rate := primaryGridCountRate n (materialClusterRoomPrice (n:=n) M L * sheets * slots) 2 2
+    W.mean = 0 ∧
+    (∀ i l θ (e : OpenPartialHomeomorph M X) z u v,
+      (prim i l).chartMean e θ z u v = mass i l * (family i l).chartMean e θ z u v) ∧
+    (∀ a, 0 ≤ mag a ∧ W.wavelength a = ((src a).width:ℝ)^2 ∧
+      W.realField a = mag a • (src a).onManifold (src a).nativeReal ∧
+      W.imagField a = mag a • (src a).onManifold (src a).nativeImag) ∧
+    ∀ (ph : Key → M → ℝ) (wv : Key → ℝ),
+    ∃ cover : MixedPrimaryCover (site.withMaterialPhases ph wv)
+        (⟨W,sampledPrimaryLabel⟩ : MixedPhysicalWeight Key n M),
+      cover.countRate = rate.coefficient ∧ cover.loss = rate.loss*⟨par.β,par.beta_pos.le⟩ ∧
+      cover.source = (fun a ↦ (src a).source) ∧ cover.body = (fun a ↦ (src a).body) := by
+  classical
+  intro Grid pick ctr amp mass family prim W layout enum src mag rate
+  have nn (i : ↥Eᵣ.labels) (l : Fin (Fintype.card (Grid i))) : 0 ≤ mass i l :=
+    mul_nonneg (mul_nonneg (mul_nonneg (pow_nonneg (div_nonneg step.2.le d.2.le) _)
+      ((Rᵣ i.val).packet.density (pick i l).1).2) (le_max_left _ _)) (sq_nonneg _)
+  have fields (a : Fin W.count) : 0 ≤ mag a ∧ W.wavelength a = ((src a).width:ℝ)^2 ∧
+      W.realField a = mag a • (src a).onManifold (src a).nativeReal ∧
+      W.imagField a = mag a • (src a).onManifold (src a).nativeImag := by
+    refine ⟨mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _),?_,?_,?_⟩
+    · dsimp only [src]
+      rw [widthEq] <;> rfl
+    · funext y
+      change _ • (_ • _) = (_*_) • _
+      rw [smul_smul]
+    · funext y
+      change _ • (_ • _) = (_*_) • _
+      rw [smul_smul]
+  refine ⟨rfl,?_,fields,?_⟩
+  · intro i l θ e z u v
+    change ((family i l).reweight (fun _ ↦ mass i l)).chartMean e θ z u v = _
+    rw [(family i l).chartMean_reweight (fun _ ↦ mass i l) (fun _ ↦ nn i l) e θ z] <;> rfl
+  intro ph wv
+  let addr : Fin W.count → Σ i : ↥Eᵣ.labels, Grid i × Fin slots :=
+    fun a ↦ ⟨(enum a).1.1,pick (enum a).1.1 (enum a).1.2,
+      ⟨(enum a).2.2.val,(enum a).2.2.isLt.trans_le (slotBound _ _)⟩⟩
+  have unique : Function.Injective addr :=
+    (center_slot_injective Grid (fun i l ↦ (atoms i l).count) slots slotBound).comp enum.injective
+  exact Eᵣ.center_weight_cover Rᵣ par d step w spacing flight bumps widths sheets slots sheetBound W
+    addr unique src (fun _ ↦ ownerEq _ _ _) (fun _ ↦ centerEq _ _ _) (fun _ ↦ widthEq _ _ _)
+    (fun _ ↦ cut _ _ _) mag (fun a ↦ (fields a).2.2.1) (fun a ↦ (fields a).2.2.2) ph wv
+
 end CenterTube
 
 /-- The two positive Gaussian moment tables serve every occupied solving cell.
