@@ -52,11 +52,13 @@ theorem readSheet_flip (x : X) : χ (τ x)=flip (χ x) := by
   exact (congrArg num (odd x)).trans ((num).map_neg (v x))
 
 local notation "anti" => readSheet_flip H G good i R τ c pos b v prim co odd
-local notation "fix" => (fun x => congrArg Prod.fst (de x))
+local notation "fix" => (fun x : X => by
+  change (e (τ x)).1 = (e x).1
+  rw [de])
 local notation "dim" => (show Module.finrank ℝ Y=c by simpa using Module.finrank_eq_card_basis b)
 local notation "prod₀" => original H G good τ π χ fix anti c pos dim ((AddEquiv.symm ν) 1) i.hr i.box
 
-include round free in
+include round free de in
 /-- Compare the given operator, with its actual values in the original
 pair, to the true normal product after realizing the coordinate chart. -/
 def compare (A : Operator τ c P)
