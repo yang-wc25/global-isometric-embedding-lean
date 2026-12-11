@@ -66,8 +66,16 @@ theorem realized_recipe_packet_jet (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Rest))
   refine registered_split_packet_jet j actual frame b F cols old valid post carries point y weak coeff test ?_ ?_ t i
   · exact Filter.Eventually.of_forall fun z l => realized_recipe_frame_split names F seed initialWeak base χ w.C
       r height s μ inv w.point valid doors z l
-  · exact Filter.Eventually.of_forall fun z a => registered_common_packet_modes F cols old valid post carries inv
-      includeWeak receive T data actual hp z a
+  · refine Filter.Eventually.of_forall ?_
+    intro z a
+    rcases a with ⟨label,h⟩
+    cases label with
+    | inl l =>
+      exact registered_common_packet_modes F cols old valid post carries inv
+        includeWeak receive T data actual hp z (.inl l,h)
+    | inr u =>
+      exact registered_common_packet_modes F cols old valid post carries inv
+        includeWeak receive T data actual hp z (.inr u,h)
 
 end CriticalEmbedding.SignedPencils.P04
 
