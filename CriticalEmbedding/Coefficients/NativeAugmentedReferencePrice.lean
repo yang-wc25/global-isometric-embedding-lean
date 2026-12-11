@@ -117,7 +117,7 @@ local notation "mat" => frameSpray (f := f) (lo := lo₄) (hi := hi₄) radius B
 /-- The elected material family at every free pulse, before evaluating
 a pulse phase or a terminal angle. -/
 def rotatedReferenceField (p : Slow) (i : OldLine n) : EnergyColumnSpace Amb :=
-  SliceCoordinates.columnCoordinates (mat p (ℓ.symm i))
+  SliceCoordinates.columnCoordinates (mat p ((ℓ).symm i))
 
 local notation "field" => rotatedReferenceField (f := f) radius B q
 local notation "weak" => slowResidual «D» raw z sf ds (f := f) field
@@ -134,13 +134,13 @@ theorem rotatedReferenceField_continuous : Continuous field := by
   have hΩ := spray.choose_spec.1.continuous.comp ((continuous_const (y := decode)).prodMk hback)
   apply continuous_pi
   intro i
-  have one := (SliceCoordinates.columnCoordinates (V:=Amb)).continuous.comp ((continuous_apply (ℓ.symm i)).comp hΩ)
+  have one := (SliceCoordinates.columnCoordinates (V:=Amb)).continuous.comp ((continuous_apply ((ℓ).symm i)).comp hΩ)
   apply one.congr
   intro p
   have move : SliceCoordinates.sprayPulse lo₄ hi₄ (le_of_lt width) (physicalPulseCoordinate width p.2)=p.2 :=
     sprayPulse_physicalPulseCoordinate width p.2
   exact congrArg (fun t : Icc lo₄ hi₄ =>
-    SliceCoordinates.columnCoordinates (mat (p.1,t) (ℓ.symm i))) move
+    SliceCoordinates.columnCoordinates (mat (p.1,t) ((ℓ).symm i))) move
 
 local notation "Aug" => (ProbeSpace×Amb →L[ℝ] Rows×Amb)
 
@@ -244,15 +244,15 @@ private theorem physicalFreeColumns (p : M → Icc lo₄ hi₄) (x : M) (i : Old
     (Nrm x).orthogonalProjectionOnto.comp (energyColumnOperator (field (x,p x) i)) =
       SliceCoordinates.electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code (le_of_lt width) radius B spray decode
         (fun y => physicalPulseCoordinate width (p y)) i x := by
-  have same : mat (x,p x) (ℓ.symm i) =
-      mat (x,SliceCoordinates.sprayPulse lo₄ hi₄ (le_of_lt width) (physicalPulseCoordinate width (p x))) (ℓ.symm i) := by
+  have same : mat (x,p x) ((ℓ).symm i) =
+      mat (x,SliceCoordinates.sprayPulse lo₄ hi₄ (le_of_lt width) (physicalPulseCoordinate width (p x))) ((ℓ).symm i) := by
     rw [sprayPulse_physicalPulseCoordinate]
   let A := SliceCoordinates.electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code (le_of_lt width) radius B spray decode
     (fun y => physicalPulseCoordinate width (p y)) i x
   apply ContinuousLinearMap.ext
   intro v
   change (Nrm x).orthogonalProjectionOnto (energyColumnOperator
-    (SliceCoordinates.columnCoordinates (mat (x,p x) (ℓ.symm i))) v)=A v
+    (SliceCoordinates.columnCoordinates (mat (x,p x) ((ℓ).symm i))) v)=A v
   rw [referenceColumnCoordinates, same]
   exact (Nrm x).orthogonalProjectionOnto_mem_subspace_eq_self (A v)
 
