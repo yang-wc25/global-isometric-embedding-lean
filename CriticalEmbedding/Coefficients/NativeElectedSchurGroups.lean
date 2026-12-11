@@ -126,7 +126,7 @@ open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
-section Patch
+section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
@@ -182,7 +182,7 @@ theorem MaterialKernelPatch.signed_groups_of_regular
   obtain ⟨A,j,dimA,⟨family⟩⟩ := all τ hτ sign hs
   exact ⟨A,j,dimA,family.to_signed⟩
 
-end Patch
+end MaterialPatchProofs
 
 section Elected
 
