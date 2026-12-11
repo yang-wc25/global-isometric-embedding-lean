@@ -45,14 +45,14 @@ private def openClampSlide {r t : ℝ} (inside : t<r) (pos : 0<t) :
       (𝟙 (openDiskPair E r)) where
   fst := {
     toFun p := ⟨clampHomotopy t p.1 p.2.val,clamp_stays inside pos p.1 p.2⟩
-    continuous_toFun := ((clampHomotopy_continuous (E := E) pos).comp
+    continuous_toFun := ((clampHomotopy_continuous (E := E) t pos).comp
       (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))).subtype_mk _
     map_zero_left v := Subtype.ext (clampHomotopy_zero t v.val)
     map_one_left v := Subtype.ext (clampHomotopy_one t v.val) }
   snd := {
     toFun p := ⟨⟨clampHomotopy t p.1 p.2.val.val,clamp_stays inside pos p.1 p.2.val⟩,
       clampHomotopy_nonzero pos p.1 p.2.property⟩
-    continuous_toFun := (((clampHomotopy_continuous (E := E) pos).comp
+    continuous_toFun := (((clampHomotopy_continuous (E := E) t pos).comp
       (continuous_fst.prodMk (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_snd)))).subtype_mk _).subtype_mk _
     map_zero_left v := Subtype.ext (Subtype.ext (clampHomotopy_zero t v.val.val))
     map_one_left v := Subtype.ext (Subtype.ext (clampHomotopy_one t v.val.val)) }
@@ -76,8 +76,7 @@ theorem openDiskInclusion_isIso (r : ℝ) (hr : 0<r) (k : ℕ) : IsIso ((integra
   have inv : S.inv=(integral k).map j := pairIso_inv p j left (openClampSlide ht pos) IntObject k
   have eq : (integral k).map f=(S ≪≫ T).hom := by
     apply (cancel_epi S.inv).mp
-    rw [Iso.trans_hom,Iso.inv_hom_id_assoc,inv,← (integral k).map_comp,factor]
-    rfl
+    rw [Iso.trans_hom,Iso.inv_hom_id_assoc,inv,← (integral k).map_comp,factor] <;> rfl
   rw [eq]
   infer_instance
 
@@ -99,8 +98,9 @@ theorem openPatch_open (i : RadiusPair A) : IsOpen (openPatch A i) :=
   A.chart.continuousOn.isOpen_inter_preimage A.chart.open_source (Metric.isOpen_ball.prod Metric.isOpen_ball)
 
 theorem openPatch_center (i : RadiusPair A) : a∈openPatch A i :=
-  ⟨A.center,A.at_center.symm ▸ (show ((0:Tangent F a),(0:Y))∈Base (F := F) (a := a) i.s ×ˢ Metric.ball (0:Y) i.r
-    from ⟨Metric.mem_ball_self i.hs,Metric.mem_ball_self i.hr⟩)⟩
+  ⟨A.center,by
+    rw [mem_preimage,A.at_center]
+    exact ⟨Metric.mem_ball_self i.hs,Metric.mem_ball_self i.hr⟩⟩
 
 theorem openPatch_subset (i : RadiusPair A) : openPatch A i ⊆ (neighborhood A i).val :=
   fun _ h => ⟨h.1,h.2.1,Metric.ball_subset_closedBall h.2.2⟩
@@ -133,17 +133,17 @@ def openRead (i : RadiusPair A) : neighborhoodPair G (openPatch A i) ⟶ normalP
   let N : Set (OpenDisk Y i.r) := {y | (y:Y)≠0}
   let e := subsetEquiv (openCoordinates A i) {p : openPatch A i | p.val∈G}
     {p : X × OpenDisk Y i.r | p.2∈N} (fun p => ga p.val p.property.1)
-  exact e.hom ≫ projection X N ≫ openDiskInclusion i.r
+  exact e.hom ≫ projection (X := TopCat.of (OpenDisk Y i.r)) X N ≫ openDiskInclusion i.r
 
 theorem openRead_isIso (i : RadiusPair A) (k : ℕ) : IsIso ((integral k).map (openRead A ga i)) := by
   let X := TopCat.of (Base (F := F) (a := a) i.s)
   let N : Set (OpenDisk Y i.r) := {y | (y:Y)≠0}
   let e := subsetEquiv (openCoordinates A i) {p : openPatch A i | p.val∈G}
     {p : X × OpenDisk Y i.r | p.2∈N} (fun p => ga p.val p.property.1)
-  let j := convexTubeIso N (Base (F := F) (a := a) i.s) (convex_ball _ _) (⟨0,Metric.mem_ball_self i.hs⟩ : X) IntObject k
-  letI : IsIso ((integral k).map (projection X N)) := (show IsIso j.hom from inferInstance)
+  let j := convexTubeIso (X := TopCat.of (OpenDisk Y i.r)) N (Base (F := F) (a := a) i.s) (convex_ball _ _) (⟨0,Metric.mem_ball_self i.hs⟩ : X) IntObject k
+  letI : IsIso ((integral k).map (projection (X := TopCat.of (OpenDisk Y i.r)) X N)) := (show IsIso j.hom from inferInstance)
   letI : IsIso ((integral k).map (openDiskInclusion (E := Y) i.r)) := openDiskInclusion_isIso i.r i.hr k
-  change IsIso ((integral k).map (e.hom ≫ projection X N ≫ openDiskInclusion i.r))
+  change IsIso ((integral k).map (e.hom ≫ projection (X := TopCat.of (OpenDisk Y i.r)) X N ≫ openDiskInclusion i.r))
   rw [Functor.map_comp,Functor.map_comp]
   infer_instance
 
