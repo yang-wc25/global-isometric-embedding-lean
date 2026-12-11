@@ -318,10 +318,10 @@ theorem native_buffered_rotation_geometry_ball (R χ : OldLine n → Slow → �
       nativeBufferedRotationAt seed z R χ a q (nativeFiniteSlowPoint D T i y) y := by
   obtain ⟨_,_,hΩ,_,_,energy,r,hr,regular⟩ := pay
   let e := Decode
-  have near : e ⁻¹' Metric.ball (0 : Par) r ∈ 𝓝 (0 : Raw) :=
+  have zeroBall : e ⁻¹' Metric.ball (0 : Par) r ∈ 𝓝 (0 : Raw) :=
     e.continuous.continuousAt.preimage_mem_nhds (by
       simpa only [map_zero] using Metric.ball_mem_nhds (0 : Par) hr)
-  obtain ⟨δ',hδ',inside⟩ := Metric.mem_nhds_iff.mp near
+  obtain ⟨δ',hδ',inside⟩ := Metric.mem_nhds_iff.mp zeroBall
   refine ⟨δ'/2,half_pos hδ',?_⟩
   intro q hq y hy
   have hq' : e q∈Metric.ball (0 : Par) r := inside
