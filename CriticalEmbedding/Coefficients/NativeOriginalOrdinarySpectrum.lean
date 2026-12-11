@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeOriginalOpenedReserve
 import CriticalEmbedding.Coefficients.NativeOrdinaryGaussianReadings
+import CriticalEmbedding.Coefficients.NativeGaussianUnitElection
 
 /-! Ordinary Gaussian spectra at an elected physical high group. The two
 position and velocity matrices are evaluated in the original tangent
