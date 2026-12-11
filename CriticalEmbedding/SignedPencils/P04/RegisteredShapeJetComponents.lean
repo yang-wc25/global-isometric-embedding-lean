@@ -77,6 +77,24 @@ theorem registeredReferenceShape_spatial_jet_components
   · change fderiv ℝ actual y = R.comp (fderiv ℝ ordinary y + fderiv ℝ old y + fderiv ℝ packet y)
     rw [heq,(R.hasFDerivAt.comp y hdiff).fderiv]
 
+private local instance (priority := 2500) {E A₁ A₂ B : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup A₁] [NormedSpace ℝ A₁]
+    [NormedAddCommGroup A₂] [NormedSpace ℝ A₂]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] :
+    NormedAddCommGroup (E →L[ℝ] ((A₁ →L[ℝ] A₂) × B)) :=
+  ContinuousLinearMap.toNormedAddCommGroup (𝕜 := ℝ) (𝕜₂ := ℝ) (σ₁₂ := RingHom.id ℝ) (E := E) (F := (A₁ →L[ℝ] A₂) × B)
+
+private theorem read_three_tensor_dist {X Y : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (R : X →L[ℝ] Y) (o d g a b c : X) :
+    dist (R (o+d+g)) (R (a+b+c)) ≤ ‖R‖ * (dist o a + dist d b + dist g c) := by
+  have rearrange : (o+d+g)-(a+b+c) = (o-a)+(d-b)+(g-c) := by abel
+  rw [dist_eq_norm, ← map_sub, rearrange]
+  refine (R.le_opNorm _).trans (mul_le_mul_of_nonneg_left ?_ (norm_nonneg R))
+  simp only [dist_eq_norm]
+  exact (norm_add_le _ _).trans (add_le_add (norm_add_le _ _) le_rfl)
+
 /-- Pay the complete shape and stress derivative discrepancy by the
 three actual material summands. The constant is the norm of the fixed
 registered stress and target reading in those same operator norms. -/
@@ -102,16 +120,7 @@ theorem registeredReferenceShape_jet_discrepancy
   have he := registeredReferenceShape_spatial_jet_components j T w f rows slots b P first y hO hF hP
   change physicalShapeJetAt actual y = R (o+d+g) at he
   rw [he]
-  have hd : dist (R (o+d+g)) (R (O+B+G)) = ‖R (o+d+g) - R (O+B+G)‖ :=
-    dist_eq_norm _ _
-  refine hd.trans_le ?_
-  rw [← map_sub]
-  have rearrange : (o+d+g)-(O+B+G) = (o-O)+(d-B)+(g-G) := by abel
-  rw [rearrange]
-  refine (R.le_opNorm _).trans (mul_le_mul_of_nonneg_left ?_ (norm_nonneg R))
-  have hdist (x y : NativeHeldTensorJet n q) : ‖x - y‖ ≤ dist x y := (dist_eq_norm x y).symm.le
-  exact (norm_add_le _ _).trans (add_le_add
-    ((norm_add_le _ _).trans (add_le_add (hdist o O) (hdist d B))) (hdist g G))
+  exact read_three_tensor_dist R o d g O B G
 
 end CriticalEmbedding.SignedPencils.P04
 
