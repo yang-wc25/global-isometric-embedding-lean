@@ -102,10 +102,10 @@ variable (b : Module.Basis (Fin n) ℝ E₀)
 
 
 local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
-local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
-local notation "Row" => frameOptionalRow D raw z sf ds b x
+local notation "yAt" => (fun (v : Ang) => ((extChartAt I₀ x x, v, s.val) : Host))
+local notation "Row" => frameOptionalRow (I := I₀) (M := M) (n := n) D raw z sf ds b x
 local notation "Read" => originalNominatedRead D raw z sf ds x s b
-local notation "Offset" => originalNominatedOffset x s c b
+local notation "Offset" => originalNominatedOffset (n := n) (M := M) (f := f) (lo := lo) (hi := hi) x s c b
 local notation "HostCoeffs" => FourColumnFamily n (Nrm x)
 local notation "Mark" => (Ang × Nrm x)
 local notation "FullMark" => (Mark × Pol)
@@ -134,7 +134,7 @@ local notation "Joint" => ((Tg×P)×Model)
 chart. The cases of the zero map and identity map give the small and large
 incidence, respectively. -/
 def nonpolarChartEquations (fr : Fr) (q : Joint) : FC :=
-  spherePolynomialEquation D raw z sf ds x s c b R a basis idx.pivot fr ((q.1.1,pol q.1.2),q.2)
+  spherePolynomialEquation (f := f) D raw z sf ds x s c b R a basis idx.pivot fr ((q.1.1,pol q.1.2),q.2)
 
 local notation "Eqn" => nonpolarChartEquations D raw z sf ds x s c b R a basis pol idx
 
@@ -173,12 +173,12 @@ theorem nonpolar_incidence_coordinates (metric : ContMDiffRiemannianMetric I₀ 
   have hpin : ContDiff ℝ ∞ pin := ((contDiff_fst.comp contDiff_fst).prodMk
     (pol.contDiff.comp (contDiff_snd.comp contDiff_fst))).prodMk contDiff_snd
   let active : Set Joint := {q | ∀ i,Rep q.1.1 i-(Chart q.2).val.2.2 i (Rep q.1.1 i)≠0}
-  let O : Set Joint := (foot ⁻¹' U) ∩ (Prod.snd ⁻¹' Chart.source) ∩ active
+  let O : Set Joint := (foot ⁻¹' U) ∩ (Prod.snd ⁻¹' (Chart).source) ∩ active
   have openO : IsOpen O := ((openU.preimage (continuous_const.prodMk
-    ((continuous_fst.comp continuous_snd).prodMk continuous_const))).inter (Chart.open_source.preimage continuous_snd)).inter
+    ((continuous_fst.comp continuous_snd).prodMk continuous_const))).inter ((Chart).open_source.preimage continuous_snd)).inter
       (nonpolar_chart_open z x R a basis idx hR)
   have center : q₀∈O := ⟨⟨atU,mem.1⟩,mem.2.1⟩
-  have sm : ContDiffOn ℝ ∞ S O := (spherePolynomialEquation_smooth D raw z sf ds x s c b R a basis
+  have sm : ContDiffOn ℝ ∞ S O := (spherePolynomialEquation_smooth (f := f) D raw z sf ds x s c b R a basis
     idx.pivot hR fr U smooth read).comp hpin.contDiffOn (fun _ h => h.1.1)
   have rootEq (q : Joint) (hq : q∈O) : S q=0 ↔ q∈InChart := by
     have eq := root_frame_iff D raw z m ρ sf θ d ds δ C code ε x s c b hf hsol fr
@@ -199,15 +199,18 @@ theorem nonpolar_incidence_coordinates (metric : ContMDiffRiemannianMetric I₀ 
     have h := mem.2.1 i
     change Rep 0 i-physicalAxis left (r i) (Rep 0 i)≠0 at h
     simpa only [energyHemisphere_zero R hR] using h
-  have partial : Surjective (fderiv ℝ (fun v : Tg => S ((v,p),k)) 0) :=
+  have verticalOnto : Surjective (fderiv ℝ (fun v : Tg => S ((v,p),k)) 0) :=
     energyProduct_nonpolar_read_onto R hR a row left (chartLeft_ne basis idx.pivot k.2) r
       (angular_column_nonzero z.oldRows _) (Offset fr k.1 left (pol p)) j cost cap κ' hk' floor (fun i _ => nonpolar i)
-  have insert := (hasFDerivAt_prodMk_left (𝕜 := ℝ) (0:Tg,p) k).comp 0 (hasFDerivAt_prodMk_left (𝕜 := ℝ) (0:Tg) p)
+  have insert : HasFDerivAt (fun v : Tg => ((v,p),k))
+      ((ContinuousLinearMap.inl ℝ (Tg×P) Model).comp (ContinuousLinearMap.inl ℝ Tg P)) 0 :=
+    (hasFDerivAt_prodMk_left (𝕜 := ℝ) ((0,p) : Tg×P) k).comp (0 : Tg)
+      (hasFDerivAt_prodMk_left (𝕜 := ℝ) (0:Tg) p)
   have joint := ((sm.contDiffAt (openO.mem_nhds center)).differentiableAt (by simp)).hasFDerivAt
   have cmp := (joint.comp (0:Tg) insert).fderiv
   have onto : Surjective (fderiv ℝ S q₀) := by
     intro y
-    obtain ⟨v,hv⟩ := partial y
+    obtain ⟨v,hv⟩ := verticalOnto y
     exact ⟨((v,0),0),(DFunLike.congr_fun cmp v).symm.trans hv⟩
   obtain ⟨H⟩ := residualCoordinates S q₀ O openO center sm ((rootEq _ center).mpr mem) onto
   have dimension := (fderiv ℝ S q₀).toLinearMap.finrank_range_add_finrank_ker
@@ -217,7 +220,7 @@ theorem nonpolar_incidence_coordinates (metric : ContMDiffRiemannianMetric I₀ 
   have inChart (q : Joint) (hq : q∈H.chart.source) : q∈InChart ↔ (H.chart q).2=0 := by
     rw [H.normal_coordinate]
     exact (rootEq q (H.source_le hq)).symm
-  refine ⟨fr,O,H,openO,partial,?_,inChart,?_⟩
+  refine ⟨fr,O,H,openO,verticalOnto,?_,inChart,?_⟩
   · change Module.finrank ℝ (fderiv ℝ S q₀).toLinearMap.ker+cod=_
     dsimp [cod]
     omega
@@ -252,7 +255,10 @@ theorem nonpolar_exceptional_chart_cover (metric : ContMDiffRiemannianMetric I�
   let project (q : Joint) : L := (H.chart q).1
   let V : Set L := {t | (t,0)∈H.chart.target}
   have openV : IsOpen V := H.chart.open_target.preimage (continuous_id.prodMk continuous_const)
-  have atV : (0:L)∈V := H.at_center ▸ H.chart.map_source H.center
+  have atV : (0:L)∈V := by
+    have target := H.chart.map_source H.center
+    rw [H.at_center] at target
+    exact target
   have smoothProject : ContDiffOn ℝ ∞ project H.chart.source := by
     exact contDiff_fst.contDiffOn.comp H.to_smooth (mapsTo_univ _ _)
   have covered := cover.local_image H.chart.open_source project smoothProject

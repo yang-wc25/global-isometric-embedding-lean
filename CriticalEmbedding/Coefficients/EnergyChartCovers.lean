@@ -233,7 +233,7 @@ theorem exceptional_in_real_coordinates (metric : ContMDiffRiemannianMetric 𝓘
     ((energyProductCoordinates_smooth R a.val).comp contDiff_fst.contDiffOn (mapsTo_preimage _ _)).prodMk contDiff_snd.contDiffOn
   let chartH := energyProductHemisphere R hR a
   have inU (t : Tg) : Rep t∈hemispherePositive a.val := chartH.map_source (mem_univ t)
-  have rec (t : Tg) : energyProductCoordinates R a.val (Rep t)=t := chartH.left_inv (mem_univ t)
+  have recoverTangent (t : Tg) : energyProductCoordinates R a.val (Rep t)=t := chartH.left_inv (mem_univ t)
   have reverse (A : HostCoeffs) (good : A∈hemispherePositive a.val) (en : ∀ i,‖A i‖^2=(R i)^2) :
       Rep (energyProductCoordinates R a.val A)=A := by
     let A' : EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R := ⟨A,fun i => by
@@ -253,7 +253,7 @@ theorem exceptional_in_real_coordinates (metric : ContMDiffRiemannianMetric 𝓘
   constructor
   · refine (ambient.local_image oU energyCoord energySmooth).mono ?_ (subset_univ _) (fun k hk => by omega)
     rintro ⟨t,p⟩ hp
-    exact ⟨(Rep t,p),⟨hp,inU t⟩,Prod.ext (rec t) rfl⟩
+    exact ⟨(Rep t,p),⟨hp,inU t⟩,Prod.ext (recoverTangent t) rfl⟩
   · refine (marked.local_image oV g sg).mono ?_ ?_ (fun k hk => by omega)
     · rintro ⟨⟨t,p⟩,k⟩ ⟨⟨hk,nonpolar,hit⟩,bad⟩
       let l := chartLeft basis idx.pivot k.2
@@ -269,7 +269,7 @@ theorem exceptional_in_real_coordinates (metric : ContMDiffRiemannianMetric 𝓘
         rw [markEq]
         exact (Chart).map_source hk
       have mU := (rawProjectorDomain_iff z.oldRows basis idx (v,L) hL).mpr target
-      refine ⟨q,⟨where',inU t,mU⟩,Prod.ext (Prod.ext (rec t) rfl) ?_⟩
+      refine ⟨q,⟨where',inU t,mU⟩,Prod.ext (Prod.ext (recoverTangent t) rfl) ?_⟩
       exact (rawProjector_coordinates_record z.oldRows basis idx (v,L) hL).trans
         ((congrArg (Chart).symm markEq).trans ((Chart).left_inv hk))
     · rintro y ⟨⟨⟨A,p⟩,v,L⟩,⟨⟨en,hL,nonpolar,hit⟩,positive,markOpen⟩,rfl⟩
