@@ -3356,7 +3356,7 @@ attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
+local notation "IS" => (IM).prod 𝓘(ℝ,ℝ)
 
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 local notation "ℓ" => sprayLabel n
@@ -3833,7 +3833,7 @@ private theorem funded_room_old_frame_strength_smooth
     let i := rooms.chart a
     let e := atlas.chart i
     let cd := (innerData).inChart e
-    let cb := samplePaidColumns.inChart e
+    let cb := (samplePaidColumns).inChart e
     let Ω := roomAt a
     let K := sampleRoomCore a
     let w₀ := sampleFundedWindow i center start
@@ -3864,7 +3864,7 @@ private theorem funded_room_old_frame_strength_smooth
     width sampleSlopes pulseWidth αp).mpr doors
   have frameId := realizedRecipeFrame_withColumns names
     (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight)
-    fraction strength samplePhysicalGraph (seeds.critical a) samplePaidColumns.weak samplePaidColumns (seeds.critical_columns a)
+    fraction strength samplePhysicalGraph (seeds.critical a) (samplePaidColumns).weak samplePaidColumns (seeds.critical_columns a)
     width sampleSlopes pulseWidth αp (pull i) w.point carriedValid carriedDoors
   change fr = _ at frameId
   have axisEq (r : Fin qFrame) : EqOn
@@ -3961,7 +3961,7 @@ private theorem funded_applied_last_waveform_at_room (a : M) (center : Model) (s
     let i := rooms.chart a
     let e := atlas.chart i
     let cd := (innerData).inChart e
-    let cb := samplePaidColumns.inChart e
+    let cb := (samplePaidColumns).inChart e
     let Ω := roomAt a
     let K := sampleRoomCore a
     let w₀ := sampleFundedWindow i center start
@@ -4176,7 +4176,7 @@ private theorem funded_applied_last_waveform_at_room (a : M) (center : Model) (s
     ax₁ cut₁ limit
   have frameId := realizedRecipeFrame_withColumns names
     (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) fraction strength samplePhysicalGraph
-    (seeds.critical a) samplePaidColumns.weak samplePaidColumns (seeds.critical_columns a) width sampleSlopes pulseWidth αp (pull i) w.point cv cdor
+    (seeds.critical a) (samplePaidColumns).weak samplePaidColumns (seeds.critical_columns a) width sampleSlopes pulseWidth αp (pull i) w.point cv cdor
   change actualFrame a i w=_ at frameId
   have old : ∀ k z,z∈w.observations →
       DifferentiableAt ℝ (gainedOldColumn (actualFrame a i w) w.C k) z ∧
@@ -4267,7 +4267,7 @@ private theorem native_room_prescribed_stress_metric
       sec u x = inFiber x hx u := by
     exact (originalStressFrame_apply b c x hx (Jc u)).symm.trans (hJc x hx u)
   have smoothSection (x : M) (hx : x∈(extChartAt IM c).source) (u : Str) :
-      ContMDiffAt IM (IM.prod 𝓘(ℝ,SymmetricSquare Model)) ∞
+      ContMDiffAt IM ((IM).prod 𝓘(ℝ,SymmetricSquare Model)) ∞
         (fun p => TotalSpace.mk' (SymmetricSquare Model) p (sec u p)) x := by
     have mem : x∈tr.baseSet := by
       change x∈(chartAt Model c).source
@@ -4280,7 +4280,7 @@ private theorem native_room_prescribed_stress_metric
     apply contDiffWithinAt_clm_apply.mpr
     intro v
     apply ContDiffAt.contDiffWithinAt
-    have reg₀ : ContMDiffAt IM (IM.prod 𝓘(ℝ)) ∞
+    have reg₀ : ContMDiffAt IM ((IM).prod 𝓘(ℝ)) ∞
         (fun p => TotalSpace.mk' ℝ (E:=Bundle.Trivial M ℝ) p
           (stressMetricCLM g p (sec u p) (sec v p))) (foot y) :=
       ((contMDiff_stressMetricCLM g).contMDiffAt (x:=foot y)).clm_bundle_apply₂
@@ -8591,7 +8591,7 @@ private theorem native_funded_grouped_mean_rooms
       let axis := fun (k : Fin qFrame) x => (sg.critical l.val (e.symm x)
         (EuclideanSpace.basisFun (Fin qFrame) ℝ k)).val
       let cd := (innerData).inChart e
-      let cb := samplePaidColumns.inChart e
+      let cb := (samplePaidColumns).inChart e
       let past := ordinaryPrefix (n:=n) cd cb (samplePhysicalGraph ∘ (e.symm : Model→M)) width sampleSlopes bCount
       let post := pulseStep (n:=n) cd cb past pulseWidth αp
       (∀ k,ContDiffOn ℝ ∞ (post.read (axis k)) Ω ∧ WeightedJetBound J pulseWidth Ω (post.read (axis k)) axes) ∧
