@@ -347,8 +347,8 @@ theorem exists_modulated_stress_native_price (n J : ℕ) :
       let B := primaryNormalized m z d x
       let l := (Real.sqrt (2*m))⁻¹
       let U := C₀*(max 1 |l|)^J*(observerGrowth m J B)^(S+1)
-      let D := ((n:ℝ)+2)*((Fintype.card ν:ℝ)*((2:ℝ)^J*U*F))
-      let M := (max 1 (Real.sqrt (2*m)))^J*(((w:ℝ)*((d:ℝ)/(b:ℝ))^S)*((d:ℝ)*(S+1)*D))
+      let «D» := ((n:ℝ)+2)*((Fintype.card ν:ℝ)*((2:ℝ)^J*U*F))
+      let M := (max 1 (Real.sqrt (2*m)))^J*(((w:ℝ)*((d:ℝ)/(b:ℝ))^S)*((d:ℝ)*(S+1)*«D»))
       let R := carrierJetRadius (carrierLinearIncrement H ξ z d v x) (carrierQuadraticIncrement H d v)
       (∀ t ∈ Icc (0:ℝ) 1,z+(t*(d:ℝ)*l) • B∈O) →
       (∀ s≤S,SegmentRawRows m (fun y => Complex.I • car y) z B d b J (s+1) s C₀) →
@@ -363,7 +363,7 @@ theorem exists_modulated_stress_native_price (n J : ℕ) :
         (2:ℝ)^J*(C*R^J*Real.exp (-primaryDamping H (primaryOffset z d x)))*M := by
   obtain ⟨C,hC,raw⟩ := exists_primaryCarrier_native_price n J
   refine ⟨C,hC,?_⟩
-  intro S m H ξ z x v d b w hm symmetry small vn O op car conn dir sc sg sd C₀ F hC₀ hF vs len cancel B l U D M R track ca di ga amp a
+  intro S m H ξ z x v d b w hm symmetry small vn O op car conn dir sc sg sd C₀ F hC₀ hF vs len cancel B l U «D» M R track ca di ga amp a
   let A := (Real.sqrt (2*m)/(d:ℝ)) • ContinuousLinearMap.id ℝ (Xn n)
   let q₀ := -(A z)
   have coord (y : Xn n) : q₀+A y=primaryNormalized m z d y := by
@@ -382,8 +382,8 @@ theorem exists_modulated_stress_native_price (n J : ℕ) :
   let g := fun y => ((w:ℝ):ℂ)*waveValue ((d:ℝ):ℂ)
     (fun f => observedStress m d H z (primaryNormalized m z d y) car conn dir f a) vs
   have growth : 0≤observerGrowth m J B := by unfold observerGrowth; positivity
-  have hD : 0≤D := by dsimp only [D,U]; positivity
-  have tailpos : 0≤((w:ℝ)*((d:ℝ)/(b:ℝ))^S)*((d:ℝ)*(S+1)*D) :=
+  have hD : 0≤«D» := by dsimp only [«D»,U]; positivity
+  have tailpos : 0≤((w:ℝ)*((d:ℝ)/(b:ℝ))^S)*((d:ℝ)*(S+1)*«D») :=
     mul_nonneg (mul_nonneg w.property (pow_nonneg (div_nonneg d.property.le b.property.le) _))
       (mul_nonneg (mul_nonneg d.property.le (by positivity)) hD)
   have hM : 0≤M := mul_nonneg (pow_nonneg (zero_le_one.trans (le_max_left ..)) _) tailpos
