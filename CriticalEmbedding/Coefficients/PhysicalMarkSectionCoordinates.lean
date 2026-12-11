@@ -21,6 +21,7 @@ open Set Function Filter MeasureTheory Matrix Bundle Manifold Stress GlobalEmbed
   Incidence.FundedGraph Incidence.FundedInventory Incidence.PhysicalRegister Incidence.BaselineBlocks
   Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding
   IncidenceOrientation Module
+open NativeStress
 open GlobalEmbedding.Paper.SymmetricSquareNorms CriticalEmbedding.Phase1
 open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
 open scoped Topology ContDiff InnerProductSpace TensorProduct BigOperators Classical AtlasParameterInstances
@@ -93,7 +94,7 @@ local notation:max "ω₀" α:arg => (fun i => (α i : Real.Angle))
 local notation:max "host₀" α:arg => ((extChartAt Iₘ x x,α,Subtype.val pulse) : Host)
 
 def physicalMarkSection (a : Par) (k : Marks) : Equatorial.equationFiber (SparseIntegerCharacters.oldRows z) K k :=
-  let F := originalFourierResidual «D» raw z sf ds x (fun i => seed.parameterNormal x (a i)) k.val.1
+  let F : Old x →ₗ[ℝ] Nrm x := originalFourierResidual (I := Iₘ) (M := M) (n := n) «D» raw z sf ds x (fun i => seed.parameterNormal x (a i)) k.val.1
   { toFun := fun l =>
       { toFun := fun Q => inner ℝ (l:Nrm x) (F Q.val)
         map_add' := by intro Q R; simp only [Submodule.coe_add,map_add,inner_add_right]
@@ -155,7 +156,7 @@ theorem original_marked_section_coordinates (bN : Basis (Fin (n-1)) ℝ (Nrm x))
   funext j
   rw [Equatorial.chartEquation_value]
   change inner ℝ (Equatorial.chartLeft bN pivot v.2)
-    (originalFourierResidual «D» raw z sf ds x (fun i => seed.parameterNormal x (a i)) (ω₀ v.1) (wb j : Old x))=
+    (originalFourierResidual (I := Iₘ) (M := M) (n := n) «D» raw z sf ds x (fun i => seed.parameterNormal x (a i)) (ω₀ v.1) (wb j : Old x))=
       fixedMarkProfile seed x a (fun i => (frameOptionalRow (I := Iₘ) (n := n) (M := M) (pos := pos) (Nmin := Nmin) «D» raw z sf ds b x fr i (host₀ v.1)).toLinearMap)
         (Equatorial.chartLeft bN pivot v.2) (integerEnergyValue (SparseIntegerCharacters.oldRows z) (ω₀ v.1)) j
   simp only [fixedMarkProfile,dualEntries_apply,scalarIncidenceVariation_apply,originalFourierResidual,
