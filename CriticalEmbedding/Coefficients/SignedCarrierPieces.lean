@@ -6,6 +6,7 @@ the original first-room chain after inserting it. -/
 
 noncomputable section
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.NestedCarrierResolution
 open CategoryTheory Function Set NestedNormalFlags SignedSingular SupportedSingular
 open SingularSubdivision.Realization SingularSubdivision.SmallChains
@@ -13,6 +14,14 @@ open NestedThomEvaluation
 open scoped Classical Simplicial BigOperators
 
 variable {X M : TopCat.{0}} (τ : X ⟶ X) {I : Type} [Preorder I] (N : I →o Carrier τ M) {r k : ℕ}
+
+private theorem mapsAgreeOnLabels {B : Type*} [AddCommGroup B] [Module ℤ B] (f g : Raw τ N r k →ₗ[ℤ] B)
+    (h : ∀ (v : Flag I r) (z : SingularChain (SheetAt τ N v) k),
+      f (attach τ N v k z)=g (attach τ N v k z)) : f=g := by
+  apply Finsupp.lhom_ext
+  intro s a
+  have ha : Finsupp.single s a=a • gen τ N s := by simp [gen,Finsupp.smul_single]
+  rw [ha,map_zsmul,map_zsmul,← attach_lift τ N s,h]
 
 private def rawReadValue (v : Flag I r) (s : Atom τ N r k) : SingularChain (SheetAt τ N v) k :=
   if e : s.labels=v then atom (liftSimplex _ s.simplex (show
@@ -44,7 +53,7 @@ theorem rawRead_flip (v : Flag I r) (z : Raw τ N r k) :
   let f := (rawRead τ N v k).comp (NestedCarrierResolution.flip τ N r k)
   let g := (push (sideDeck τ N v) k).comp (rawRead τ N v k)
   have eq : f=g := by
-    apply equal_on_labels
+    apply mapsAgreeOnLabels
     intro u q
     simp only [f,g,LinearMap.comp_apply,attach_flip]
     by_cases e : u=v
@@ -91,15 +100,21 @@ theorem signed_finite_pieces (q : Signed τ N r k) :
 
 theorem signedRead_vertical (v : Flag I r) (q : Signed τ N r (k+1)) :
     signedRead τ N v k (verticalD τ N r k q)=SignedSingular.boundary (sideDeck τ N v) k (signedRead τ N v (k+1) q) := by
-  obtain ⟨S,h⟩ := signed_finite_pieces τ N q
-  conv_lhs => rw [←h]
-  conv_rhs => rw [←h]
-  simp only [map_sum,signedAttach_boundary]
-  apply Finset.sum_congr rfl
-  intro u _
-  by_cases e : u=v
-  · subst u
-    rw [signedRead_self,signedRead_self]
-  · rw [signedRead_other τ N e,signedRead_other τ N e,map_zero]
+  obtain ⟨a,rfl⟩ := SignedCoinvariant.project_surjective _ q
+  let p := project τ N r (k+1)
+  let A := ((signedRead τ N v k).comp (verticalD τ N r k)).comp p
+  let B := ((SignedSingular.boundary (sideDeck τ N v) k).comp (signedRead τ N v (k+1))).comp p
+  have e : A = B := by
+    apply mapsAgreeOnLabels
+    intro u z
+    let w := projection (sideDeck τ N u) (k+1) z
+    change signedRead τ N v k (verticalD τ N r k (signedAttach τ N u (k+1) w)) =
+      SignedSingular.boundary (sideDeck τ N v) k (signedRead τ N v (k+1) (signedAttach τ N u (k+1) w))
+    rw [signedAttach_boundary]
+    by_cases h : u=v
+    · subst u
+      rw [signedRead_self,signedRead_self]
+    · rw [signedRead_other τ N h,signedRead_other τ N h,map_zero]
+  exact DFunLike.congr_fun e a
 
 end CriticalEmbedding.Coefficients.NestedCarrierResolution
