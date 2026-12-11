@@ -169,10 +169,14 @@ private theorem cut_word (f : Cell R X) (h : Foldable f b) (s a c : Side)
     (finish : ∀ t : Ivl,1/2<(t:ℝ) → square 1 (point s t)=point c (clamp (2*(t:ℝ)-1))) :
     edgeClass (folded f) (folded_ok f h) s=edgeClass f h c * edgeClass f h a := by
   classical
-  unfold edgeClass
-  rw [HomotopyGroup.mul_spec (i := (none : Option R))]
-  apply congrArg (fun q : GenLoop (Option R) X b => (⟦q⟧ : HomotopyGroup (Option R) X b))
-  apply GenLoop.ext
+  have word : edgeClass f h c * edgeClass f h a =
+      (⟦GenLoop.transAt (none : Option R) (edgeLoop f h a) (edgeLoop f h c)⟧ :
+        HomotopyGroup (Option R) X b) :=
+    HomotopyGroup.mul_spec (i := (none : Option R)) (p := edgeLoop f h c) (q := edgeLoop f h a)
+  refine Eq.trans ?_ word.symm
+  refine congrArg (fun q : GenLoop (Option R) X b => (⟦q⟧ : HomotopyGroup (Option R) X b))
+    (GenLoop.ext (edgeLoop (folded f) (folded_ok f h) s)
+      (GenLoop.transAt (none : Option R) (edgeLoop f h a) (edgeLoop f h c)) ?_)
   intro u
   change f (square 1 (point s (u none)),fun j => u (some j)) =
     if (u none:ℝ)≤1/2 then
