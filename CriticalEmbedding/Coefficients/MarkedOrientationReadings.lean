@@ -36,24 +36,26 @@ theorem tangent_probe_record (k : Mod) (m : Mk) (eq : chartMark A b j k=m) (v : 
     tangentProbe A b m (tangentAtRecord A b j k m eq v)=
       tangentProbe A b (chartMark A b j k) (chartTangentEquiv A b j k v) := by subst m; rfl
 
-variable (held : ∀ p : Mk,HeldFrameAt A K p w) (size : n/20+(h-1)+c=w)
-  (mark : X → Mk) (k : X → Mod) (equal : ∀ x,chartMark A b j (k x)=mark x)
+variable (held : ∀ p : (ProjectiveMark (E := E) A),HeldFrameAt A K p w) (size : n/20+(h-1)+c=w)
+  (mark : X → (ProjectiveMark (E := E) A)) (k : X → (ProjectorModel n h)) (equal : ∀ x,chartMark A b j (k x)=mark x)
   (wb : ∀ x,Basis (Fin w) ℝ (K (mark x).val.1))
-  (T : Out →L[ℝ] Mod) (B : X → Mod →L[ℝ] Out) (inv : ∀ x,Bijective (T.comp (B x)))
-  (z : Basis ι ℝ Mod) (r : Basis κ ℝ T.ker) (p : X)
+  (T : (Fin w → ℝ) →L[ℝ] (ProjectorModel n h)) (B : X → (ProjectorModel n h) →L[ℝ] (Fin w → ℝ)) (inv : ∀ x,Bijective (T.comp (B x)))
+  (z : Basis (Fin (n/20+(h-1))) ℝ (ProjectorModel n h)) (r : Basis (Fin c) ℝ T.ker) (p : X)
 
 local notation "A₀" => markOrientationAtlas A K b₀ held c size
-local notation "t" u => tangentAtRecord A b j (k u) (mark u) (equal u)
-local notation "e" u => equationAtRecord A K b j (k u) (mark u) (equal u) (wb u)
-local notation "ν" u => visible T (B u) (inv u) z r
+local notation:max "t" u:arg => tangentAtRecord A b j (k u) (mark u) (equal u)
+local notation:max "e" u:arg => equationAtRecord A K b j (k u) (mark u) (equal u) (wb u)
+local notation:max "ν" u:arg => visible T (B u) (inv u) z r
 
 def chartSignedRead (index : Mk) (u : X) (m : ℤ) : ℤ :=
   (determinant T (B u) (inv u) z r
-    (relativeTransport (t u).symm (e u) ((A₀.read index (mark u)).symm m))).val r
+    (relativeTransport («ι» := Fin (n/20+(h-1))) («κ» := Fin c)
+      (U := tangentFiber A (mark u)) (V := equationFiber A K (mark u))
+      (t u).symm (e u) (((A₀).read index (mark u)).symm m))).val r
 
 theorem read_locally_constant (cm : ContinuousAt mark p) (ck : ContinuousAt k p)
     (cb : ContinuousAt B p) (cw : ∀ i,ContinuousAt (fun u => (wb u i : V)) p)
-    (index : Mk) (dom : mark p∈A₀.domain index) :
+    (index : Mk) (dom : mark p∈(A₀).domain index) :
     ∀ᶠ u in 𝓝 p,∀ m : ℤ,chartSignedRead A K b b₀ j held size mark k equal wb T B inv z r index u m=
       chartSignedRead A K b b₀ j held size mark k equal wb T B inv z r index p m := by
   let ft := tangentGenerators A b₀
@@ -62,11 +64,11 @@ theorem read_locally_constant (cm : ContinuousAt mark p) (ck : ContinuousAt k p)
   let toT (u : X) := z.map (t u)
   let fromY (u : X) := (fe.basis index (mark u)).map (e u)
   let toY (u : X) := ν u
-  have near := cm.preimage_mem_nhds ((A₀.opens index).mem_nhds dom)
+  have hnear := cm.preimage_mem_nhds (((A₀).opens index).mem_nhds dom)
   let probe := fun u => tangentProbe A b (mark u)
   have tc (i : ι) : ContinuousAt (fun u => probe u (fromT u i)) p := by
     apply ((tangentProbe_continuous A b (ft.ambient index i)).continuousAt.comp cm).congr_of_eventuallyEq
-    filter_upwards [near] with u hu
+    filter_upwards [hnear] with u hu
     exact congrArg (probe u) (ft.basis_on index (mark u) hu.1 i)
   have td (i : ι) : ContinuousAt (fun u => probe u (toT u i)) p := by
     apply ((tangentFrame_continuous A b j (z i)).continuousAt.comp ck).congr_of_eventuallyEq
@@ -78,7 +80,7 @@ theorem read_locally_constant (cm : ContinuousAt mark p) (ck : ContinuousAt k p)
     intro l
     have left := (chartLeft_smooth b j).continuous.continuousAt.comp ck.snd
     apply ((Q.continuous.continuousAt.comp left).clm_apply (cw l)).congr_of_eventuallyEq
-    filter_upwards [near] with u hu
+    filter_upwards [hnear] with u hu
     change e u (fe.basis index (mark u) i) l=_
     rw [fe.basis_on index (mark u) hu.2 i]
     exact equationAtRecord_probe A K b j (k u) (mark u) (equal u) (wb u) Q l
