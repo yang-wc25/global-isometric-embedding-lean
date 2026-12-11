@@ -1,0 +1,103 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-2-1797011917112",
+  "timestamp_utc": "2026-12-11T18:08:20Z",
+  "commit_sha": "6d2549d271501c3c08db6ff58769b65399db6b49",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 4,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.NativeMeanColumnMaterial"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.nativeHessian_standard_mass_smoothOn",
+    "CriticalEmbedding.Endpoint.MaterialForcingJet",
+    "CriticalEmbedding.Endpoint.materialForcingJet_iff_chart",
+    "CriticalEmbedding.Endpoint.compactParameterObservation",
+    "CriticalEmbedding.Endpoint.compact_parameter_integral_smoothOn",
+    "CriticalEmbedding.Endpoint.compact_parameter_integral_jet",
+    "CriticalEmbedding.Endpoint.exists_compact_parameter_integral_price",
+    "CriticalEmbedding.Endpoint.exists_compact_parameter_forcingJet",
+    "CriticalEmbedding.Endpoint.NativeAngularField.gaussianMass",
+    "CriticalEmbedding.Endpoint.NativeAngularField.gaussianMass_smooth",
+    "CriticalEmbedding.Endpoint.NativeAngularField.groundEnergy_smooth",
+    "CriticalEmbedding.Endpoint.NativeAngularField.unitColumn",
+    "CriticalEmbedding.Endpoint.NativeAngularField.unitColumn_smooth",
+    "CriticalEmbedding.Endpoint.nativeAffineGroundPoint",
+    "CriticalEmbedding.Endpoint.nativeAffineGroundPoint_smooth",
+    "CriticalEmbedding.Endpoint.NativeAngularField.affineColumnDomain",
+    "CriticalEmbedding.Endpoint.NativeAngularField.affineColumnDomain_open",
+    "CriticalEmbedding.Endpoint.NativeAngularField.affineColumnRaw",
+    "CriticalEmbedding.Endpoint.NativeAngularField.affineColumnRaw_smooth",
+    "CriticalEmbedding.Endpoint.NativeAngularField.affineColumnMean",
+    "CriticalEmbedding.Endpoint.NativeAngularField.affineColumnMean_smooth",
+    "CriticalEmbedding.Endpoint.NativeAngularField.affineColumnMean_jet",
+    "CriticalEmbedding.Endpoint.NativeAngularField.exists_affineColumnMean_price",
+    "CriticalEmbedding.Endpoint.NativeAngularField.unitColumn_same",
+    "CriticalEmbedding.Endpoint.NativeAngularField.affineColumnMean_original",
+    "CriticalEmbedding.Endpoint.nativeMeanMetricInverse_smooth",
+    "CriticalEmbedding.Endpoint.nativeMeanMetricProjection_smooth",
+    "CriticalEmbedding.Endpoint.nativeMeanGraphRead",
+    "CriticalEmbedding.Endpoint.nativeMeanGraphRead_smooth",
+    "CriticalEmbedding.Endpoint.nativeMeanGraphColumn_smooth",
+    "CriticalEmbedding.Endpoint.nativeMeanGraphColumns_smooth",
+    "CriticalEmbedding.Endpoint.nativeMeanGraphAngularColumn_smooth",
+    "CriticalEmbedding.Endpoint.nativeMeanGraphRead_same",
+    "CriticalEmbedding.Endpoint.nativeMeanGraphRead_menu",
+    "CriticalEmbedding.Endpoint.centered_variation_jet",
+    "CriticalEmbedding.Endpoint.moving_kernel_drift_eq_neg_square",
+    "CriticalEmbedding.Endpoint.moving_kernel_drift_jet",
+    "CriticalEmbedding.Endpoint.doubleReturnResidualFee",
+    "CriticalEmbedding.Endpoint.double_return_residual_jet",
+    "CriticalEmbedding.Endpoint.double_return_offset_bound"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/NativeMeanColumnMaterial.lean": {
+      "bytes": 39911,
+      "git_blob_sha": "a429f87a746b44730ee8f5d4746d60cce7c3a179"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.NativeMeanColumnMaterial",
+      "exit_code": 0,
+      "duration_sec": 562.7,
+      "output_bytes": 2417242
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 7.12,
+      "output_bytes": 52420
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 606.47
+}
