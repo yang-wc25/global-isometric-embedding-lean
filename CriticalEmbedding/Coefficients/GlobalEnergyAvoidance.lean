@@ -127,7 +127,10 @@ theorem energy_compact_hemisphere_cover :
     exact hit
   obtain ⟨t,cover⟩ := (isCompact_univ : IsCompact (univ : Set Sphere)).elim_finite_subcover U
     (fun a => (energyProductHemisphere R hR a).open_target) (fun a _ => mem_iUnion.mpr ⟨a,center a⟩)
-  exact ⟨t,fun a => mem_iUnion₂.mp (cover (mem_univ a))⟩
+  refine ⟨t,?_⟩
+  intro a
+  obtain ⟨i,hi,ha⟩ := mem_iUnion₂.mp (cover (mem_univ a))
+  exact ⟨i,hi,ha⟩
 
 include hR in
 theorem energy_projection_dimension (a : Sphere) :
