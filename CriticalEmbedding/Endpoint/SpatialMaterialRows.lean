@@ -1381,6 +1381,13 @@ theorem exists_physicalAmplitude_jet_remainder (centers : Set X) (compact : IsCo
     ((integrable_floor_gaussian n hc).const_mul ((B+C)*gain)) (ae_of_all _ bound)
   simpa only [integral_const_mul] using integral
 
+private theorem measurable_masked_jet {W : Type*} [NormedAddCommGroup W]
+    (mask : Set X) [DecidablePred (· ∈ mask)] (hm : MeasurableSet mask)
+    (u v : X → W) (hu : Continuous u) (hv : Continuous v) :
+    AEStronglyMeasurable (fun y ↦ if y ∈ mask then u y else v y) (volume : Measure X) :=
+  (StronglyMeasurable.ite (p := fun y ↦ y ∈ mask) hm
+    hu.stronglyMeasurable hv.stronglyMeasurable).aestronglyMeasurable
+
 include E in
 /-- The true observing-center derivative of the original native integral.
 The same cutoff regions work on a neighborhood of every observing
@@ -1504,9 +1511,8 @@ private theorem exists_physicalAmplitude_integral_rows (centers : Set X) (compac
           · simp only [if_neg active] at germ ⊢
             exact ((germ.iteratedFDeriv ℝ j).eq_of_nhds).trans (nativeFreeze (-frozen) sf.neg x y j)
         rw [funext jets]
-        exact (StronglyMeasurable.ite (p := fun y ↦ y ∈ mask) maskMeas
-          (continuousRead run sr).stronglyMeasurable
-          (continuousRead (-frozen) sf.neg).stronglyMeasurable).aestronglyMeasurable }⟩
+        exact measurable_masked_jet (W := X [×j]→L[ℝ] Cov) mask maskMeas (read run) (read (-frozen))
+          (continuousRead run sr) (continuousRead (-frozen) sf.neg) }⟩
   obtain ⟨R⟩ := rows m
   have intBase (x : X) (hx : x ∈ O) : Integrable (fun y : X ↦ F₀ ((0,x),y)) := by
     have eq : (fun y : X ↦ F₀ ((0,x),y)) = fun y ↦ frozen (x,y) := funext (base x hx)
