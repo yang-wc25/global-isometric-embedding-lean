@@ -7,6 +7,7 @@ with the normal product on a contractible product chart. -/
 
 noncomputable section
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 namespace CriticalEmbedding.Coefficients.SplitRoomHomology
 
@@ -38,7 +39,7 @@ def zeroBase : {p : (neighborhood H i).val // p.val∉G} ≃ₜ Base (F := F) (a
     exact nz (congrArg (fun v : Base (F := F) (a := a) i.s × NormalDisk.Disk Y i.r => v.2.val)
       (e.apply_symm_apply (t,z)))
   refine ⟨⟨fun p => (e p.val).1,fun t => ⟨s t,loss t⟩,?_,?_⟩,
-    continuous_fst.comp (e.continuous.comp continuous_subtype_val),cs.subtype_mk _⟩
+    continuous_fst.comp (e.continuous.comp continuous_subtype_val),cs.subtype_mk loss⟩
   · intro p
     apply Subtype.ext
     apply e.injective
