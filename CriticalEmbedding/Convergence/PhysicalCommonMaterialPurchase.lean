@@ -3234,7 +3234,7 @@ section PurchasedGridMetric
 set_option Elab.async false
 
 variable (site : MixedPhysicalSite κ «ι» n M) (phase : κ → M → ℝ) (wave : κ → ℝ)
-  (r m : ℕ) (o : «ι» → X) (b : Pos) (box : Finset (Fin n → ℤ))
+  (r m : ℕ)
 local notation "Lᵣ" => site.withMaterialPhases phase wave
 local notation "winᵣ" => (⟨site.window,site.closed,site.inside⟩ : MixedPriceGeometry site.atlas)
 local notation "paramᵣ" => pricedGridParameters (κ := κ) (q := q) j β u site.atlas winᵣ r m kernelRates₀ cost
@@ -3244,18 +3244,19 @@ local notation "countᵣ" => nativeGridCountRate «ι» n
 local notation "bookᵣ" => prepaidGridBook (κ := κ) («ι» := «ι») (q := q) (M := M) j β u m depthᵣ buffered atlasᵣ countᵣ
 local notation "ratesᵣ" => prepaidGridRates (κ := κ) («ι» := «ι») (q := q) (M := M)
   j β u r m depthᵣ buffered atlasᵣ countᵣ paramᵣ
-local notation "cutsᵣ" => (Finset.univ ×ˢ box : Finset («ι» × (Fin n → ℤ)))
+
 
 /-- Each of the three primitive suppliers has already paid for its word on
 the physical grid cell. The receipt identifies precisely the samples on which
 the menu tariff for its chart applies. -/
 theorem CommonGridMaterialData.purchased_row_grid_metric_source_price
+    (o : «ι» → E n) (b : Pos) (box : Finset (Fin n → ℤ))
     (menu : {models : CompactSourceMetricMenu «ι» S n //
       models.domain = (fun h ↦ (site.atlas.chart h).target) ∧
       models.samples = (fun h ↦ tsupport (site.atlas.cutoff h))})
     (U V Z : Weight) (i : Fin 3) (cover : MixedPrimaryCover Lᵣ U)
     (data : CommonGridMaterialData (q := q) j β u inverse kernel cost site phase wave r m o b box U cover V Z i)
-    (stage : MixedStageInput (Cut := cutsᵣ) (q := q) j β u Lᵣ (buffered i) (ratesᵣ i)
+    (stage : MixedStageInput (Cut := (Finset.univ ×ˢ box : Finset («ι» × (Fin n → ℤ)))) (q := q) j β u Lᵣ (buffered i) (ratesᵣ i)
       (quarticFeedbackBase m depthᵣ i) depthᵣ U V Z i cover)
     (a : Fin stage.count) (located : (stage.words a).source = (stage.cut a).val.1)
     (purchased : data.PurchasedRow j β u inverse kernel cost site phase wave r m o b box U cover V Z i
@@ -3274,7 +3275,7 @@ theorem CommonGridMaterialData.purchased_row_grid_metric_source_price
     rw [located]
     exact (samples.trans receipt.samples).le
   exact MixedStageInput.purchased_grid_metric_source_price (κ := κ) (ι₀ := «ι») (q := q)
-    (Cut := cutsᵣ) j β u Lᵣ menu buffered N ((bookᵣ).1 i)
+    (Cut := (Finset.univ ×ˢ box : Finset («ι» × (Fin n → ℤ)))) j β u Lᵣ menu buffered N ((bookᵣ).1 i)
     (prepaidGridBase r atlasᵣ countᵣ i) ((paramᵣ).β+(paramᵣ).η) (quarticFeedbackBase m depthᵣ i)
     depthᵣ U V Z i cover stage reserve a o b (stage.cut a).val.2 inCell
 
@@ -4472,6 +4473,11 @@ theorem exists_short_seed_chart_priced_terminal_run_with_fourth_source (hn : 7 �
     (exp := (shape r).2.1) (cap := smallGrid) (width := rfl) (carry := carry)
     (supply r p std entry smallGrid low rawGuard smoothed rawHeight smoothedHeight)
 
+private def purchasedFixedHeightPath (hn : 7 ≤ n) (seed : M → Y)
+    (horizontal : ℕ → M → E (2*n-1)) : ℕ → M → Y :=
+  purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn
+    (Reference.referenceGraph (horizontal k) (Reference.criticalHeightReadout n hn ∘ seed) 1 x))
+
 /-- Start at the original short seed and move its horizontal graph coordinates
 while keeping the vertical height fixed. The same prepaid blocks receive the
 terminal source factory and solve the guarded steps from this installation. -/
@@ -4500,33 +4506,30 @@ theorem exists_short_seed_fixed_height_terminal_run_with_fourth_source (hn : 7 �
           ∃ η : ℝ, 0 < η ∧ ∀ (horizontal : ℕ → M → E (2*n-1))
               (debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M)
               (slope : ℕ → ℝ) (m : ℕ) (μ : ℝ),
-              let vertical := project ∘ seed
-
-
               (0 < m → ContMDiff IM 𝓘(ℝ,E (2*n-1)) ∞ (horizontal (m-1))) →
               ∀ (hμ : 0 < μ) (hμ1 : μ ≤ 1), (∀ i < m, 0 < slope i) →
-              (∀ x v, |(originalResidual g ((purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x))) 0) x v v - ∑ i ∈ Finset.range m, debit i x v v)/μ^2| ≤
+              (∀ x v, |(originalResidual g ((purchasedFixedHeightPath hn seed horizontal) 0) x v v - ∑ i ∈ Finset.range m, debit i x v v)/μ^2| ≤
                 η*g.inner x v v) →
-              (∀ i < m, ∀ x v, |ActualMetricHistory.stageError (purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x))) debit slope i x v v| ≤
+              (∀ i < m, ∀ x v, |ActualMetricHistory.stageError (purchasedFixedHeightPath hn seed horizontal) debit slope i x v v| ≤
                 initialStageTolerance μ slope m η i*g.inner x v v) →
-              ∃ I : Endpoint.FiniteInstallationTo auxiliary vertical project ((purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x))) m) (cb/2) (db/4),
-                I.K = m ∧ I.F = (purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x))) ∧ I.U = (fun i ↦ (purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x))) (i+1) - (purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x))) i) ∧ I.lip = 0 ∧ I.value = 0 ∧
-                ∃ smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ ((purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x))) m),
+              ∃ I : Endpoint.FiniteInstallationTo auxiliary (project ∘ seed) project ((purchasedFixedHeightPath hn seed horizontal) m) (cb/2) (db/4),
+                I.K = m ∧ I.F = (purchasedFixedHeightPath hn seed horizontal) ∧ I.U = (fun i ↦ (purchasedFixedHeightPath hn seed horizontal) (i+1) - (purchasedFixedHeightPath hn seed horizontal) i) ∧ I.lip = 0 ∧ I.value = 0 ∧
+                ∃ smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ ((purchasedFixedHeightPath hn seed horizontal) m),
                 ∀ cap : ℝ, 0 < cap → ∃ s : Pos, (s : ℝ) ≤ cap ∧ ∃ hs : (s : ℝ) ≤ 1,
                 ∀ c : «ι» → X,
                 let σ := (s : ℝ)*μ
                 (∀ r (p : PhysicalIterationState (n := n) (M := M)),
-                  ∀ std : PhysicalIterationStandard A c s hs B g ((purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x))) m) σ r p,
+                  ∀ std : PhysicalIterationStandard A c s hs B g ((purchasedFixedHeightPath hn seed horizontal) m) σ r p,
                   p.amplitude ≤ threshold r → ∀ small : p.amplitude ≤ analytic r, ‖p.low A c s‖ < ρ →
-                  let «D» := originalTransferDemand g (installedPosition ((purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x))) m) p.position σ) σ p.amplitude
+                  let «D» := originalTransferDemand g (installedPosition ((purchasedFixedHeightPath hn seed horizontal) m) p.position σ) σ p.amplitude
                   let G := TransferAtlas.ofBufferedScalarAtlas A c s hs
                   let pair := smoothedCorrectionPair (B r).grade (p.width*p.amplitude^(B r).ε)
                     G.part G.chart G.cutoff p.position «D»
-                  PhysicalImmersionGuard A c s μ upper floor ((purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x))) m) p.position →
-                  PhysicalImmersionGuard A c s μ upper floor ((purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x))) m) pair.1 →
-                  Reference.Draft.heightMargins (project ∘ installedPosition ((purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x))) m) p.position σ) d ((cb/2)/2) ((db/2)/2) →
-                  Reference.Draft.heightMargins (project ∘ installedPosition ((purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x))) m) pair.1 σ) d ((cb/2)/2) ((db/2)/2) →
-                  let base := physicalMixedSite A windows c s hs (B r) g ((purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x))) m) smooth μ hμ hμ1
+                  PhysicalImmersionGuard A c s μ upper floor ((purchasedFixedHeightPath hn seed horizontal) m) p.position →
+                  PhysicalImmersionGuard A c s μ upper floor ((purchasedFixedHeightPath hn seed horizontal) m) pair.1 →
+                  Reference.Draft.heightMargins (project ∘ installedPosition ((purchasedFixedHeightPath hn seed horizontal) m) p.position σ) d ((cb/2)/2) ((db/2)/2) →
+                  Reference.Draft.heightMargins (project ∘ installedPosition ((purchasedFixedHeightPath hn seed horizontal) m) pair.1 σ) d ((cb/2)/2) ((db/2)/2) →
+                  let base := physicalMixedSite A windows c s hs (B r) g ((purchasedFixedHeightPath hn seed horizontal) m) smooth μ hμ hμ1
                     r (params r).β (params r).beta_pos.le (params r).fine_width p
                     (fun (_ : «ι») (_ : κ) (_ : X) ↦ 0) (fun _ _ ↦ 1)
                   PhysicalIterationStandard.TerminalFourthSourceSupply (κ := κ) (q := q) (j := j) (β := β) (u := u)
@@ -4535,10 +4538,10 @@ theorem exists_short_seed_fixed_height_terminal_run_with_fourth_source (hn : 7 �
                     (nextGradeₜ r) ((plan r).primaryMove) ((plan r).primaryError)) →
                 ∃ (entry : ℕ → ℕ) (state : ℕ → PhysicalIterationState (n := n) (M := M)),
                   entry 0 = 0 ∧ StrictMono entry ∧ state 0 = PhysicalIterationState.first h hp hsmall ∧
-                  (∀ i, PhysicalFiniteStep A c s hs B g ((purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x))) m) σ (fun r ↦ (params r).β) threshold ρ
+                  (∀ i, PhysicalFiniteStep A c s hs B g ((purchasedFixedHeightPath hn seed horizontal) m) σ (fun r ↦ (params r).β) threshold ρ
                     (stageIndex entry i) (state i) (state (i+1))) ∧
                   (∀ i, ‖(state i).low A c s‖ < ρ/4) ∧
-                  let maps := fun i ↦ installedPosition ((purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x))) m) (state i).position σ
+                  let maps := fun i ↦ installedPosition ((purchasedFixedHeightPath hn seed horizontal) m) (state i).position σ
                   let moves := fun i ↦ σ • PhysicalIterationState.move (state i) (state (i+1))
                   let P := fun x ↦ maps 0 x + ∑' i, moves i x
                   let t := fun i ↦ ((B (stageIndex entry i)).velocityPrice : ℝ)*(state i).amplitude^(1/3 : ℝ)
@@ -4568,8 +4571,9 @@ theorem exists_short_seed_fixed_height_terminal_run_with_fourth_source (hn : 7 �
   obtain ⟨η,hη,install⟩ := run B (fun r ↦ (shape r).1) (fun r ↦ (shape r).2.1)
     (fun r ↦ (params r).β) analytic ha (fun r ↦ (params r).beta_pos.le) (fun r ↦ (params r).fine_width)
   refine ⟨η,hη,?_⟩
-  intro horizontal debit slope m μ vertical regular hμ hμ1 slopes source errors
-  let F₀ : ℕ → M → Y := (purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x)))
+  intro horizontal debit slope m μ regular hμ hμ1 slopes source errors
+  let vertical := project ∘ seed
+  let F₀ : ℕ → M → Y := (purchasedFixedHeightPath hn seed horizontal)
   have held (k : ℕ) (_ : k ≤ m) : project ∘ F₀ k = vertical := by
     cases k with
     | zero => rfl
