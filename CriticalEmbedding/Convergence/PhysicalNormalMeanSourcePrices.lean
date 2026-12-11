@@ -72,9 +72,9 @@ theorem physicalMixedSite_sourceComparison [DecidableEq κ] (A : BufferedScalarA
   intro L
   let b := p.width*p.amplitude^block.ε
   let σ := (s:ℝ)*μ
-  let D := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
+  let «D» := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
   have hb : 0 < b := mul_pos p.width_pos (Real.rpow_pos_of_pos p.positive _)
-  have pair := smoothedCorrectionPair_eq_physical A c s block.grade hb p.position D
+  have pair := smoothedCorrectionPair_eq_physical A c s block.grade hb p.position «D»
   have same : L.reference = physicalSourceComparison A s block g F μ p :=
     congrArg (fun W : M → Y ↦ installedPosition F W σ) (congrArg Prod.fst pair)
   refine ⟨same, fun i ↦ ?_⟩
@@ -335,10 +335,10 @@ theorem exists_uniformLastWave_mixedSite_sourceRowGeometry_with_values [Decidabl
     ∀ (B : ℕ → TransferBlock) (initial : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ) (hi : ∀ r, 0 < initial r)
       (returns : ℕ → ℕ) (aux : Mt) (R : Y →L[ℝ] E d) (cb db C δ shapeTol gainPrice gainTol a err oldWidth : ℝ)
       (fee : Labels → ℝ≥0) (c : «ι» → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
-      (F P : ℕ → M → Y) (D : ℕ → Debit) (sl : ℕ → ℝ),
+      (F P : ℕ → M → Y) («D» : ℕ → Debit) (sl : ℕ → ℝ),
       UniformInstalledWaveform (W := «W») (T := T₁) (base := base) (S := mat) (Donor := Donor) (Copy := Copy)
         A B initial ρ hρ hi g aux R cb db J q m C δ shapeTol gainPrice gainTol history sh bg rFinal a err oldWidth fee
-        c s hs F P D sl →
+        c s hs F P «D» sl →
       ∀ entrance : QuarticSourceEntrance A B initial ρ hρ hi returns g (F (m+1)) (a*rFinal) L γ c s hs,
       shapeTol ≤ U.conorm/2 → a*rFinal ≤ μCap →
       let orders := fun r ↦ quarticFeedbackOrder (B (r+1)).grade (returns r)
@@ -346,7 +346,7 @@ theorem exists_uniformLastWave_mixedSite_sourceRowGeometry_with_values [Decidabl
       ∃ cap : ℕ → ℝ, cap 0 = h₀ ∧ (∀ r, 0 < cap r) ∧
       ∀ (i : «ι») (z : X) (w : AppliedLastWaveform (W := «W») (Donor := Donor) (Copy := Copy) (T₁ l)
         ((bg l).install (base l) rFinal) (terminalMaterialWithBackground (mat l) (bg l) rFinal)
-        (history l) (sh l) J q m C a (fee l) err oldWidth F D sl (A.chart i) (c i) z s),
+        (history l) (sh l) J q m C a (fee l) err oldWidth F «D» sl (A.chart i) (c i) z s),
       AppliedLastMaterialGerms U w → ∀ τ : ℝ, (s : ℝ) = τ*oldWidth →
       w.window.eOld ≤ min err δ ∧ (w.shape.previousWidth : ℝ) = oldWidth ∧ w.window.t = τ ∧
       sl m = a*rFinal ∧ w.window.scale = s ∧
@@ -384,10 +384,10 @@ theorem exists_uniformLastWave_mixedSite_sourceRowGeometry_with_values [Decidabl
     exists_uniformLastWave_sourceRowGeometry_with_values (W := «W») (Donor := Donor) (Copy := Copy) (d := d)
       T₁ base mat A g U J N grade m hN hNJ L γ hγ history sh bg rFinal l
   refine ⟨μCap,radius,R₀,F₀,E₀,Czero,hμ,hr,hr₁,hR,hF,hE,hC,?_⟩
-  intro B initial ρ hρ hi returns aux R cb db C δ shapeTol gainPrice gainTol a err oldWidth fee c s hs F P D sl
+  intro B initial ρ hρ hi returns aux R cb db C δ shapeTol gainPrice gainTol a err oldWidth fee c s hs F P «D» sl
     run entrance half small orders h₀
   obtain ⟨cap,zero,positive,applyRoom⟩ :=
-    buy B initial ρ hρ hi returns aux R cb db C δ shapeTol gainPrice gainTol a err oldWidth fee c s hs F P D sl
+    buy B initial ρ hρ hi returns aux R cb db C δ shapeTol gainPrice gainTol a err oldWidth fee c s hs F P «D» sl
       run entrance half small
   refine ⟨cap,zero,positive,?_⟩
   intro i z w material τ elected
@@ -418,10 +418,10 @@ theorem exists_uniformLastWave_mixedSite_sourceRowGeometry_of_old_model_sheets [
     ∀ (B : ℕ → TransferBlock) (initial : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ) (hi : ∀ r, 0 < initial r)
       (returns : ℕ → ℕ) (aux : Mt) (R : Y →L[ℝ] E d) (cb db C δ shapeTol gainPrice gainTol a err oldWidth : ℝ)
       (fee : Labels → ℝ≥0) (c : «ι» → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
-      (F P : ℕ → M → Y) (D : ℕ → Debit) (sl : ℕ → ℝ),
+      (F P : ℕ → M → Y) («D» : ℕ → Debit) (sl : ℕ → ℝ),
       UniformInstalledWaveform (W := «W») (T := T₁) (base := base) (S := mat) (Donor := Donor) (Copy := Copy)
         A B initial ρ hρ hi g aux R cb db J q m C δ shapeTol gainPrice gainTol history sh bg rFinal a err oldWidth fee
-        c s hs F P D sl →
+        c s hs F P «D» sl →
       ∀ entrance : QuarticSourceEntrance A B initial ρ hρ hi returns g (F (m+1)) (a*rFinal) L γ c s hs,
       shapeTol ≤ α/2 → a*rFinal ≤ μCap →
       let orders := fun r ↦ quarticFeedbackOrder (B (r+1)).grade (returns r)
@@ -429,7 +429,7 @@ theorem exists_uniformLastWave_mixedSite_sourceRowGeometry_of_old_model_sheets [
       ∃ cap : ℕ → ℝ, cap 0 = h₀ ∧ (∀ r, 0 < cap r) ∧
       ∀ (i : «ι») (z : X) (w : AppliedLastWaveform (W := «W») (Donor := Donor) (Copy := Copy) (T₁ l)
         ((bg l).install (base l) rFinal) (terminalMaterialWithBackground (mat l) (bg l) rFinal)
-        (history l) (sh l) J q m C a (fee l) err oldWidth F D sl (A.chart i) (c i) z s),
+        (history l) (sh l) J q m C a (fee l) err oldWidth F «D» sl (A.chart i) (c i) z s),
       AppliedLastOldMaterialGerms U models w → ∀ τ : ℝ, (s : ℝ) = τ*oldWidth →
       w.window.eOld ≤ min err δ ∧ (w.shape.previousWidth : ℝ) = oldWidth ∧ w.window.t = τ ∧
       sl m = a*rFinal ∧ w.window.scale = s ∧
@@ -467,10 +467,10 @@ theorem exists_uniformLastWave_mixedSite_sourceRowGeometry_of_old_model_sheets [
     exists_uniformLastWave_sourceRowGeometry_of_old_model_sheets (W := «W») (Donor := Donor) (Copy := Copy) (d := d)
       T₁ base mat A g U models compact span J N grade m hN hNJ L γ hγ history sh bg rFinal l
   refine ⟨α,hα,μCap,radius,R₀,F₀,E₀,Czero,hμ,hr,hr₁,hR,hF,hE,hC,?_⟩
-  intro B initial ρ hρ hi returns aux R cb db C δ shapeTol gainPrice gainTol a err oldWidth fee c s hs F P D sl
+  intro B initial ρ hρ hi returns aux R cb db C δ shapeTol gainPrice gainTol a err oldWidth fee c s hs F P «D» sl
     run entrance half small orders h₀
   obtain ⟨cap,zero,positive,applyRoom⟩ :=
-    buy B initial ρ hρ hi returns aux R cb db C δ shapeTol gainPrice gainTol a err oldWidth fee c s hs F P D sl
+    buy B initial ρ hρ hi returns aux R cb db C δ shapeTol gainPrice gainTol a err oldWidth fee c s hs F P «D» sl
       run entrance half small
   refine ⟨cap,zero,positive,?_⟩
   intro i z w material τ elected
@@ -646,45 +646,45 @@ theorem normalMean_physical_mask_jets (J : ℕ) (v : Pos) (small : (b:ℝ) ≤ 1
     exact (carrierObservationCutoffPrice L.atlas J).2
 
 variable {S : Type} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
-variable (D : NormalMeanChart S k L.G (L.chart i) L.slope) (w : E n → StrongDual ℝ S)
-  (hw : ContDiffOn ℝ ∞ w D.domain)
-  (hc : ContDiffOn ℝ ∞ (physicalGridMask L.atlas L.center L.scale o b i m ∘ ((L.chart i).symm : E n → M)) D.domain)
-  (off : ∀ z ∈ D.domain, z ∉ D.support →
+variable («D» : NormalMeanChart S k L.G (L.chart i) L.slope) (w : E n → StrongDual ℝ S)
+  (hw : ContDiffOn ℝ ∞ w «D».domain)
+  (hc : ContDiffOn ℝ ∞ (physicalGridMask L.atlas L.center L.scale o b i m ∘ ((L.chart i).symm : E n → M)) «D».domain)
+  (off : ∀ z ∈ «D».domain, z ∉ «D».support →
     (physicalGridMask L.atlas L.center L.scale o b i m ∘ ((L.chart i).symm : E n → M)) z = 0)
-local notation "N" => D.withPrimaryDifference w cut hw hc off
+local notation "N" => «D».withPrimaryDifference w cut hw hc off
 
 /-- Restrict the support carrier of a genuine localized mean while
 keeping its row, forcing, metric, strengthened frame and position. -/
 def physicalGridNormalMean : NormalMeanChart S k L.G e L.slope :=
   { N with
-    support := D.support ∩ K
-    compact := D.compact.inter_right
+    support := «D».support ∩ K
+    compact := «D».compact.inter_right
       (physicalGridSourceBody_spec L.atlas L.center L.scale o b i m L.smallScale).1.isClosed
-    buffered := fun _ h ↦ D.buffered h.1
+    buffered := fun _ h ↦ «D».buffered h.1
     vanishes := by
       intro y hy out
-      by_cases present : y ∈ D.support
+      by_cases present : y ∈ «D».support
       · have absent : y ∉ K := fun h ↦ out ⟨present,h⟩
-        have zero := (physicalGridMask_native_germ_off L o b i m (D.inside hy) absent).eq_of_nhds
+        have zero := (physicalGridMask_native_germ_off L o b i m («D».inside hy) absent).eq_of_nhds
         change -(cut y • w y) = 0
         rw [zero,zero_smul,neg_zero]
       · exact (N).vanishes y hy present }
 
-local notation "N₀" => physicalGridNormalMean L o b i m D w hw hc off
+local notation "N₀" => physicalGridNormalMean L o b i m «D» w hw hc off
 
 /-- A single observable zero extension works for both support
 descriptions. This sharpens the actual witness delivered by the
 normal mean solver, including for an empty grid body. -/
 theorem placedNormalMean_grid_support (V : QuarticMeanField n M)
-    (supp : tsupport V.field ⊆ (e).symm '' D.support)
-    (germ : ∀ z ∈ D.domain, V.field ∘ ((e).symm : X → M) =ᶠ[𝓝 z] (N).position) :
+    (supp : tsupport V.field ⊆ (e).symm '' «D».support)
+    (germ : ∀ z ∈ «D».domain, V.field ∘ ((e).symm : X → M) =ᶠ[𝓝 z] (N).position) :
     tsupport V.field ⊆ (e).symm '' (N₀).support ∧
       (e).symm '' (N₀).support ⊆ tsupport π ∧
-      ∀ z ∈ D.domain, V.field ∘ ((e).symm : X → M) =ᶠ[𝓝 z] (N₀).position := by
+      ∀ z ∈ «D».domain, V.field ∘ ((e).symm : X → M) =ᶠ[𝓝 z] (N₀).position := by
   have inner : (e).symm '' (N₀).support ⊆ tsupport π := by
     rw [← physicalGridSourceBody_inverse_image L o b i m]
     exact image_mono Set.inter_subset_right
-  have into : (N₀).support ⊆ (e).target := (N₀).buffered.trans D.inside
+  have into : (N₀).support ⊆ (e).target := (N₀).buffered.trans «D».inside
   have closed := ((N₀).compact.image_of_continuousOn ((e).symm.continuousOn.mono into)).isClosed
   refine ⟨closure_minimal ?_ closed,inner,germ⟩
   intro x hx
@@ -692,8 +692,8 @@ theorem placedNormalMean_grid_support (V : QuarticMeanField n M)
   refine ⟨y,⟨hy,?_⟩,eq⟩
   by_contra absent
   have outside : y ∉ (N₀).support := fun h ↦ absent h.2
-  have dead := (N₀).position_zero (D.buffered hy) outside
-  have same := (germ y (D.buffered hy)).eq_of_nhds
+  have dead := (N₀).position_zero («D».buffered hy) outside
+  have same := (germ y («D».buffered hy)).eq_of_nhds
   apply hx
   rw [← eq]
   exact same.trans dead
@@ -1036,11 +1036,11 @@ theorem physicalSourceRowMenu_material_read {Θ : Type*} [MeasurableSpace Θ]
     {ell Δ cG G₀ R₀ R_B F₀ E₀ : ℝ} {N : ℕ}
     (geom : PhysicalSourceRowGeometry j L.slope Fc frame strength
       Ω K ell Δ N cG G₀ R₀ R_B F₀ E₀) :
-    let D := (physicalSourceRowMenuMeanChart L o b i m menu j
+    let «D» := (physicalSourceRowMenuMeanChart L o b i m menu j
       Ω openDomain inside buffered frame strength geom).1
-    ∀ (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Θ) (primary : MaterialPrimaryTable A)
+    ∀ (A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Θ) (primary : MaterialPrimaryTable A)
       (T : SymmetricTensorSection (I := IM) (M := M)) (scalar : ℝ) (grade : ℕ),
-      let w := D.materialMeanDifference A primary T scalar grade
+      let w := «D».materialMeanDifference A primary T scalar grade
       let cut := physicalGridMask L.atlas L.center L.scale o b i m ∘ ((L.chart i).symm : X → M)
       (fun (u t y : X) ↦
         let ξ := j.symm (symmetricSquareProduct X u t)
@@ -1048,14 +1048,14 @@ theorem physicalSourceRowMenu_material_read {Θ : Type*} [MeasurableSpace Θ]
           (menu.1.metric i (L.center i + (L.scale : ℝ) • y))
           (physicalMaterialShapeRow j L.slope Fc frame strength y) ξ)))) =
       fun (u t y : X) ↦ -(cut y * w y (j.symm (symmetricSquareProduct X u t))) := by
-  intro D A primary T scalar grade w cut
+  intro «D» A primary T scalar grade w cut
   have zero (y : X) (ξ : S) : w y (metricKernelProjection
       (menu.1.metric i (L.center i + (L.scale : ℝ) • y))
       (physicalMaterialShapeRow j L.slope Fc frame strength y) ξ) = 0 := by
-    change w y (metricKernelProjection (D.metric y) (D.row y) ξ) = 0
-    by_cases hy : y ∈ D.domain
-    · exact D.materialMeanDifference_kills_kernel A primary T scalar grade y hy _
-        (metricKernelProjection_mem (D.metric y) (D.positive y hy) (D.row y) (D.onto y hy) ξ)
+    change w y (metricKernelProjection («D».metric y) («D».row y) ξ) = 0
+    by_cases hy : y ∈ «D».domain
+    · exact «D».materialMeanDifference_kills_kernel A primary T scalar grade y hy _
+        (metricKernelProjection_mem («D».metric y) («D».positive y hy) («D».row y) («D».onto y hy) ξ)
     · simp [w, CriticalEmbedding.Endpoint.NormalMeanChart.materialMeanDifference, hy]
   funext u t y
   simp only [zero, sub_zero]
@@ -1071,12 +1071,12 @@ theorem physicalSourceRowPrescribed_material_read {Θ : Type*} [MeasurableSpace 
     {ell Δ cG G₀ R₀ R_B F₀ E₀ : ℝ} {N : ℕ}
     (geom : PhysicalSourceRowGeometry (material i) L.slope Fc frame strength
       Ω K ell Δ N cG G₀ R₀ R_B F₀ E₀) :
-    let D := (physicalSourceRowPrescribedMeanChart L o b i m g material anchor parent
+    let «D» := (physicalSourceRowPrescribedMeanChart L o b i m g material anchor parent
       Ω openDomain inside buffered frame strength geom).1
     let menu := (BufferedScalarAtlas.prescribedStressMetricMenu L.atlas g material anchor parent).1
-    ∀ (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Θ) (primary : MaterialPrimaryTable A)
+    ∀ (A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Θ) (primary : MaterialPrimaryTable A)
       (T : SymmetricTensorSection (I := IM) (M := M)) (scalar : ℝ) (grade : ℕ),
-      let w := D.materialMeanDifference A primary T scalar grade
+      let w := «D».materialMeanDifference A primary T scalar grade
       let cut := physicalGridMask L.atlas L.center L.scale o b i m ∘ ((L.chart i).symm : X → M)
       (fun (u t y : X) ↦
         let ξ := (material i).symm (symmetricSquareProduct X u t)
@@ -1098,12 +1098,12 @@ theorem physicalSourceRowActual_material_read {Θ : Type*} [MeasurableSpace Θ]
     {ell Δ cG G₀ R₀ R_B F₀ E₀ : ℝ} {N : ℕ}
     (geom : PhysicalSourceRowGeometry (material i) L.slope Fc frame strength
       Ω K ell Δ N cG G₀ R₀ R_B F₀ E₀) :
-    let D := (physicalSourceRowActualMeanChart L o b i m g material
+    let «D» := (physicalSourceRowActualMeanChart L o b i m g material
       Ω openDomain inside buffered frame strength geom).1
     let menu := (BufferedScalarAtlas.actualChartStressMetricMenu L.atlas g material).1
-    ∀ (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Θ) (primary : MaterialPrimaryTable A)
+    ∀ (A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Θ) (primary : MaterialPrimaryTable A)
       (T : SymmetricTensorSection (I := IM) (M := M)) (scalar : ℝ) (grade : ℕ),
-      let w := D.materialMeanDifference A primary T scalar grade
+      let w := «D».materialMeanDifference A primary T scalar grade
       let cut := physicalGridMask L.atlas L.center L.scale o b i m ∘ ((L.chart i).symm : X → M)
       (fun (u t y : X) ↦
         let ξ := (material i).symm (symmetricSquareProduct X u t)
@@ -1191,18 +1191,18 @@ theorem normalMeanGeometryPrice_mono {J : ℕ} {a b R T f g : ℝ}
 
 variable {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
 variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
-variable (D : NormalMeanChart S k F e σ) {J : ℕ} {v : Pos}
+variable («D» : NormalMeanChart S k F e σ) {J : ℕ} {v : Pos}
 
 /-- Factor the actual NB09 price. In particular a vanishing uncut
 difference is charged zero even if the coordinate inverse is large. -/
-theorem normalMean_positionPrice_eq (cost : RealizedNormalMean.SourcePrices D J v) :
-    cost.positionPrice D = normalMeanGeometryPrice n J cost.lower (∑ i,cost.row i) cost.frame*cost.forcing := by
+theorem normalMean_positionPrice_eq (cost : RealizedNormalMean.SourcePrices «D» J v) :
+    cost.positionPrice «D» = normalMeanGeometryPrice n J cost.lower (∑ i,cost.row i) cost.frame*cost.forcing := by
   unfold RealizedNormalMean.SourcePrices.positionPrice normalMeanGeometryPrice halfCoefficientJetBudget
   ring
 
-theorem normalMean_positionPrice_le (cost : RealizedNormalMean.SourcePrices D J v) {a R g : ℝ}
+theorem normalMean_positionPrice_le (cost : RealizedNormalMean.SourcePrices «D» J v) {a R g : ℝ}
     (a0 : 0 < a) (ab : a ≤ cost.lower) (rows : ∑ i,cost.row i ≤ R) (frame : cost.frame ≤ g) :
-    cost.positionPrice D ≤ normalMeanGeometryPrice n J a R g*cost.forcing := by
+    cost.positionPrice «D» ≤ normalMeanGeometryPrice n J a R g*cost.forcing := by
   rw [normalMean_positionPrice_eq]
   exact mul_le_mul_of_nonneg_right (normalMeanGeometryPrice_mono a0 ab
     (Finset.sum_nonneg (fun i _ ↦ (cost.rowJets i).1)) rows cost.frameJets.2.1 frame) cost.forcingJets.1
@@ -1216,83 +1216,83 @@ local notation "K" => physicalGridSourceBody L.atlas L.center L.scale o b i m
 local notation "π" => physicalGridMask L.atlas L.center L.scale o b i m
 local notation "cut" => (π ∘ ((e).symm : X → M))
 variable {S : Type} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
-variable (D : NormalMeanChart S k L.G (L.chart i) L.slope)
+variable («D» : NormalMeanChart S k L.G (L.chart i) L.slope)
 local notation "Fc" => (L.G ∘ ((e).symm : X → M))
-local notation "cols" => (fun (i : Fin k) (x : X) ↦ D.frame x (EuclideanSpace.single i 1))
+local notation "cols" => (fun (i : Fin k) (x : X) ↦ «D».frame x (EuclideanSpace.single i 1))
 
 /-- The material difference is differentiated only where the original
 physical mask is supported. The full signed forcing remains smooth
 and has the given weighted price on the entire original open domain. -/
 theorem physicalGridNormalMean_forcing (J : ℕ) (v : Pos) (small : (b:ℝ) ≤ 1) (fit : (v:ℝ) ≤ b)
-    (w : X → StrongDual ℝ S) (hw : ContDiffOn ℝ ∞ w D.domain) {B : ℝ}
-    (source : WeightedJetBound J v (D.domain ∩ K) w B)
-    (off : ∀ y ∈ D.domain, y ∉ D.support → cut y = 0) :
-    let mask := normalMean_physical_mask_jets L o b i m J v small fit D.domain D.openDomain D.inside
-    let raw := physicalGridNormalMean L o b i m D w hw mask.smooth off
-    WeightedJetBound J v D.domain (RealizedNormalMean.signedForm raw)
-      ((2:ℝ)^J*(carrierObservationCutoffPrice L.atlas J:ℝ)*(‖normalMeanStressReader D.stress‖*B)) := by
+    (w : X → StrongDual ℝ S) (hw : ContDiffOn ℝ ∞ w «D».domain) {B : ℝ}
+    (source : WeightedJetBound J v («D».domain ∩ K) w B)
+    (off : ∀ y ∈ «D».domain, y ∉ «D».support → cut y = 0) :
+    let mask := normalMean_physical_mask_jets L o b i m J v small fit «D».domain «D».openDomain «D».inside
+    let raw := physicalGridNormalMean L o b i m «D» w hw mask.smooth off
+    WeightedJetBound J v «D».domain (RealizedNormalMean.signedForm raw)
+      ((2:ℝ)^J*(carrierObservationCutoffPrice L.atlas J:ℝ)*(‖normalMeanStressReader «D».stress‖*B)) := by
   intro mask raw
-  let reader := normalMeanStressReader D.stress
+  let reader := normalMeanStressReader «D».stress
   have id : RealizedNormalMean.signedForm raw = fun y ↦ cut y • reader (w y) := by
     funext y
     apply ContinuousLinearMap.ext
     intro a
     apply ContinuousLinearMap.ext
     intro t
-    exact RealizedNormalMean.signedForm_primaryDifference D w cut hw mask.smooth off y a t
-  let Z := D.domain ∩ K
-  have wtable : ForcingJet J v D.domain Z w B := ⟨hw,hw.of_le (by simp),source⟩
-  have maskTable : ForcingJet J v D.domain Z cut (carrierObservationCutoffPrice L.atlas J) :=
+    exact RealizedNormalMean.signedForm_primaryDifference «D» w cut hw mask.smooth off y a t
+  let Z := «D».domain ∩ K
+  have wtable : ForcingJet J v «D».domain Z w B := ⟨hw,hw.of_le (by simp),source⟩
+  have maskTable : ForcingJet J v «D».domain Z cut (carrierObservationCutoffPrice L.atlas J) :=
     ⟨mask.smooth,mask.budget.1,mask.budget.2.1,fun t ht y hy ↦ mask.budget.2.2 t ht y hy.1⟩
-  have fee := ForcingJet.product D.openDomain (show Z ⊆ D.domain from Set.inter_subset_left) maskTable
-    (ForcingJet.linear D.openDomain (show Z ⊆ D.domain from Set.inter_subset_left) reader wtable)
+  have fee := ForcingJet.product «D».openDomain (show Z ⊆ «D».domain from Set.inter_subset_left) maskTable
+    (ForcingJet.linear «D».openDomain (show Z ⊆ «D».domain from Set.inter_subset_left) reader wtable)
   rw [id]
   refine ⟨fee.budget.2.1,?_⟩
   intro t ht z hz
   by_cases hit : z ∈ K
   · exact fee.budget.2.2 t ht z ⟨hz,hit⟩
   · have zero : (fun y ↦ cut y • reader (w y)) =ᶠ[𝓝 z] (0 : X → ChartForm X) := by
-      filter_upwards [physicalGridMask_native_germ_off L o b i m (D.inside hz) hit] with y hy
+      filter_upwards [physicalGridMask_native_germ_off L o b i m («D».inside hz) hit] with y hy
       change cut y = 0 at hy
       rw [hy,zero_smul,Pi.zero_apply]
     rw [(zero.iteratedFDeriv ℝ t).eq_of_nhds]
-    exact ((ForcingJet.zero (n := n) (V := ChartForm X) (N := J) (ell := v) (U := D.domain) (Z := D.domain)).budget.2.2 t ht z hz).trans fee.budget.2.1
+    exact ((ForcingJet.zero (n := n) (V := ChartForm X) (N := J) (ell := v) (U := «D».domain) (Z := «D».domain)).budget.2.2 t ht z hz).trans fee.budget.2.1
 
 private theorem normalGridMean_shape_smooth (a : Fin k) :
-    ContDiffOn ℝ ∞ (normalizedNormalShapeRow L.slope Fc (cols a)) D.domain :=
-  RealizedNormalMean.normalizedShapeRow_smooth D a
+    ContDiffOn ℝ ∞ (normalizedNormalShapeRow L.slope Fc (cols a)) «D».domain :=
+  RealizedNormalMean.normalizedShapeRow_smooth «D» a
 
 /-- Observe the original placed position of an arbitrary cut covector.
 The mask, covector, kernel projection and geometry are charged on the
 original chart support intersected with this grid cell. -/
 theorem physicalGridNormalMean_rowPart_observed (J : ℕ) (v : Pos) (small : (b:ℝ) ≤ 1)
-    (fit : (v:ℝ) ≤ b) (w : X → StrongDual ℝ S) (hw : ContDiffOn ℝ ∞ w D.domain)
-    (off : ∀ y ∈ D.domain, y ∉ D.support → cut y = 0)
+    (fit : (v:ℝ) ≤ b) (w : X → StrongDual ℝ S) (hw : ContDiffOn ℝ ∞ w «D».domain)
+    (off : ∀ y ∈ «D».domain, y ∉ «D».support → cut y = 0)
     {upper lower frame A B : ℝ} (row : Fin k → ℝ) (positive : 0 < lower)
-    (guard : ∀ z ∈ D.support ∩ K, normalRowEntryMap L.slope Fc cols z ∈ FirstJetClass.firstJets upper lower)
-    (rows : ∀ a, WeightedJetBound (J+1) v (D.support ∩ K) (normalizedNormalShapeRow L.slope Fc (cols a)) (row a))
-    (columns : JetBudget (J+1) v D.domain (D.support ∩ K) D.frame frame)
-    (source : WeightedJetBound (J+1) v (D.support ∩ K) w A)
-    (projection : WeightedJetBound (J+1) v (D.support ∩ K)
-      (fun z ↦ metricKernelProjection (D.metric z) (D.row z)) B)
-    (P : QuarticMeanField n M) (support : tsupport P.field ⊆ (e).symm '' D.support)
-    (germ : let mask := normalMean_physical_mask_jets L o b i m (J+1) v small fit D.domain D.openDomain D.inside
-      ∀ z ∈ D.domain, P.field ∘ ((e).symm : X → M) =ᶠ[𝓝 z] (D.withPrimaryDifference w cut hw mask.smooth off).position)
+    (guard : ∀ z ∈ «D».support ∩ K, normalRowEntryMap L.slope Fc cols z ∈ FirstJetClass.firstJets upper lower)
+    (rows : ∀ a, WeightedJetBound (J+1) v («D».support ∩ K) (normalizedNormalShapeRow L.slope Fc (cols a)) (row a))
+    (columns : JetBudget (J+1) v «D».domain («D».support ∩ K) «D».frame frame)
+    (source : WeightedJetBound (J+1) v («D».support ∩ K) w A)
+    (projection : WeightedJetBound (J+1) v («D».support ∩ K)
+      (fun z ↦ metricKernelProjection («D».metric z) («D».row z)) B)
+    (P : QuarticMeanField n M) (support : tsupport P.field ⊆ (e).symm '' «D».support)
+    (germ : let mask := normalMean_physical_mask_jets L o b i m (J+1) v small fit «D».domain «D».openDomain «D».inside
+      ∀ z ∈ «D».domain, P.field ∘ ((e).symm : X → M) =ᶠ[𝓝 z] («D».withPrimaryDifference w cut hw mask.smooth off).position)
     (carry : tsupport (L.atlas.part i) ⊆ L.window i) (observer : «ι») (z : X) (hz : z ∈ L.obs observer)
     (t : ℕ) (ht : t ≤ J) :
     (v:ℝ)^t*‖iteratedFDeriv ℝ (t+1) (P.field ∘ ((L.chart observer).symm : X → M)) z‖ ≤
       (normalMeanChartPrice L J:ℝ)*((normalMeanGeometryPrice n J lower (∑ a,row a) frame*
-        ((2:ℝ)^(J+1)*(carrierObservationCutoffPrice L.atlas (J+1):ℝ))*‖normalMeanStressReader D.stress‖)*
+        ((2:ℝ)^(J+1)*(carrierObservationCutoffPrice L.atlas (J+1):ℝ))*‖normalMeanStressReader «D».stress‖)*
         (A+2^(J+1)*A*B)/(v:ℝ)) := by
-  let Z := D.support ∩ K
-  have inside : Z ⊆ D.domain := Set.inter_subset_left.trans D.buffered
-  let mask := normalMean_physical_mask_jets L o b i m (J+1) v small fit D.domain D.openDomain D.inside
-  let C := physicalGridNormalMean L o b i m D w hw mask.smooth off
-  have placed := placedNormalMean_grid_support L o b i m D w hw mask.smooth off P support germ
-  have maskJet : ForcingJet (J+1) v D.domain Z cut (carrierObservationCutoffPrice L.atlas (J+1)) :=
+  let Z := «D».support ∩ K
+  have inside : Z ⊆ «D».domain := Set.inter_subset_left.trans «D».buffered
+  let mask := normalMean_physical_mask_jets L o b i m (J+1) v small fit «D».domain «D».openDomain «D».inside
+  let C := physicalGridNormalMean L o b i m «D» w hw mask.smooth off
+  have placed := placedNormalMean_grid_support L o b i m «D» w hw mask.smooth off P support germ
+  have maskJet : ForcingJet (J+1) v «D».domain Z cut (carrierObservationCutoffPrice L.atlas (J+1)) :=
     ⟨mask.smooth,mask.budget.1,mask.budget.2.1,fun j hj y hy ↦ mask.budget.2.2 j hj y (inside hy)⟩
-  have difference : ForcingJet (J+1) v D.domain Z w A := ⟨hw,hw.of_le (by simp),source⟩
-  have forcing := ForcingJet.neg D.openDomain inside (ForcingJet.product D.openDomain inside maskJet difference)
+  have difference : ForcingJet (J+1) v «D».domain Z w A := ⟨hw,hw.of_le (by simp),source⟩
+  have forcing := ForcingJet.neg «D».openDomain inside (ForcingJet.product «D».openDomain inside maskJet difference)
   have native := RealizedNormalMean.placed_rowPart_native_velocity_on_samples C inside row positive
     guard rows columns forcing.budget.2 projection P placed.2.2
   have full := RealizedNormalMean.placed_native_velocity_of_support_subset C P (Z := Z)
@@ -1304,7 +1304,7 @@ theorem physicalGridNormalMean_rowPart_observed (J : ℕ) (v : Pos) (small : (b:
     let K₀ : ℝ := (2:ℝ)^(J+1)*(carrierObservationCutoffPrice L.atlas (J+1):ℝ)*A
     change (normalMeanChartPrice L J:ℝ) * ((2^(J+1)*(2^(J+1)*frame*1)*
       halfCoefficientJetBudget (J+1) lower (‖bilinearEntries n‖*∑ a,row a)
-        (‖bilinearEntries n‖*(‖normalMeanStressReader D.stress‖*(K₀+2^(J+1)*K₀*B))))/(v:ℝ)) = _
+        (‖bilinearEntries n‖*(‖normalMeanStressReader «D».stress‖*(K₀+2^(J+1)*K₀*B))))/(v:ℝ)) = _
     unfold normalMeanGeometryPrice halfCoefficientJetBudget
     dsimp only [K₀]
     ring)
@@ -1312,40 +1312,40 @@ theorem physicalGridNormalMean_rowPart_observed (J : ℕ) (v : Pos) (small : (b:
 /-- The same compactly placed field has the undifferentiated cell price at
 every physical point. Outside the actual grid body its value vanishes. -/
 theorem physicalGridNormalMean_rowPart_value (J : ℕ) (v : Pos) (small : (b:ℝ) ≤ 1)
-    (fit : (v:ℝ) ≤ b) (w : X → StrongDual ℝ S) (hw : ContDiffOn ℝ ∞ w D.domain)
-    (off : ∀ y ∈ D.domain, y ∉ D.support → cut y = 0)
+    (fit : (v:ℝ) ≤ b) (w : X → StrongDual ℝ S) (hw : ContDiffOn ℝ ∞ w «D».domain)
+    (off : ∀ y ∈ «D».domain, y ∉ «D».support → cut y = 0)
     {upper lower frame A B : ℝ} (row : Fin k → ℝ) (positive : 0 < lower)
-    (guard : ∀ z ∈ D.support ∩ K, normalRowEntryMap L.slope Fc cols z ∈ FirstJetClass.firstJets upper lower)
-    (rows : ∀ a, WeightedJetBound (J+1) v (D.support ∩ K) (normalizedNormalShapeRow L.slope Fc (cols a)) (row a))
-    (columns : JetBudget (J+1) v D.domain (D.support ∩ K) D.frame frame)
-    (source : WeightedJetBound (J+1) v (D.support ∩ K) w A)
-    (projection : WeightedJetBound (J+1) v (D.support ∩ K)
-      (fun z ↦ metricKernelProjection (D.metric z) (D.row z)) B)
-    (P : QuarticMeanField n M) (support : tsupport P.field ⊆ (e).symm '' D.support)
-    (germ : let mask := normalMean_physical_mask_jets L o b i m (J+1) v small fit D.domain D.openDomain D.inside
-      ∀ z ∈ D.domain, P.field ∘ ((e).symm : X → M) =ᶠ[𝓝 z] (D.withPrimaryDifference w cut hw mask.smooth off).position)
+    (guard : ∀ z ∈ «D».support ∩ K, normalRowEntryMap L.slope Fc cols z ∈ FirstJetClass.firstJets upper lower)
+    (rows : ∀ a, WeightedJetBound (J+1) v («D».support ∩ K) (normalizedNormalShapeRow L.slope Fc (cols a)) (row a))
+    (columns : JetBudget (J+1) v «D».domain («D».support ∩ K) «D».frame frame)
+    (source : WeightedJetBound (J+1) v («D».support ∩ K) w A)
+    (projection : WeightedJetBound (J+1) v («D».support ∩ K)
+      (fun z ↦ metricKernelProjection («D».metric z) («D».row z)) B)
+    (P : QuarticMeanField n M) (support : tsupport P.field ⊆ (e).symm '' «D».support)
+    (germ : let mask := normalMean_physical_mask_jets L o b i m (J+1) v small fit «D».domain «D».openDomain «D».inside
+      ∀ z ∈ «D».domain, P.field ∘ ((e).symm : X → M) =ᶠ[𝓝 z] («D».withPrimaryDifference w cut hw mask.smooth off).position)
     (x : M) :
-    ‖P.field x‖ ≤ normalMeanOccupiedPrice ((e).symm '' (D.support ∩ K)) x
+    ‖P.field x‖ ≤ normalMeanOccupiedPrice ((e).symm '' («D».support ∩ K)) x
       ((normalMeanChartPrice L J:ℝ)*(normalMeanGeometryPrice n J lower (∑ a,row a) frame*
-        ((2:ℝ)^(J+1)*(carrierObservationCutoffPrice L.atlas (J+1):ℝ))*‖normalMeanStressReader D.stress‖)*
+        ((2:ℝ)^(J+1)*(carrierObservationCutoffPrice L.atlas (J+1):ℝ))*‖normalMeanStressReader «D».stress‖)*
         (A+2^(J+1)*A*B)) := by
   classical
-  let Z := D.support ∩ K
-  have inside : Z ⊆ D.domain := Set.inter_subset_left.trans D.buffered
-  let mask := normalMean_physical_mask_jets L o b i m (J+1) v small fit D.domain D.openDomain D.inside
-  let C := physicalGridNormalMean L o b i m D w hw mask.smooth off
-  have placed := placedNormalMean_grid_support L o b i m D w hw mask.smooth off P support germ
-  by_cases hit : x ∈ (e).symm '' (D.support ∩ K)
+  let Z := «D».support ∩ K
+  have inside : Z ⊆ «D».domain := Set.inter_subset_left.trans «D».buffered
+  let mask := normalMean_physical_mask_jets L o b i m (J+1) v small fit «D».domain «D».openDomain «D».inside
+  let C := physicalGridNormalMean L o b i m «D» w hw mask.smooth off
+  have placed := placedNormalMean_grid_support L o b i m «D» w hw mask.smooth off P support germ
+  by_cases hit : x ∈ (e).symm '' («D».support ∩ K)
   · simp only [normalMeanOccupiedPrice,if_pos hit]
     obtain ⟨y,hy,rfl⟩ := hit
-    have maskJet : ForcingJet (J+1) v D.domain Z cut (carrierObservationCutoffPrice L.atlas (J+1)) :=
+    have maskJet : ForcingJet (J+1) v «D».domain Z cut (carrierObservationCutoffPrice L.atlas (J+1)) :=
       ⟨mask.smooth,mask.budget.1,mask.budget.2.1,fun j hj z hz ↦ mask.budget.2.2 j hj z (inside hz)⟩
-    have difference : ForcingJet (J+1) v D.domain Z w A := ⟨hw,hw.of_le (by simp),source⟩
-    have forcing := ForcingJet.neg D.openDomain inside (ForcingJet.product D.openDomain inside maskJet difference)
+    have difference : ForcingJet (J+1) v «D».domain Z w A := ⟨hw,hw.of_le (by simp),source⟩
+    have forcing := ForcingJet.neg «D».openDomain inside (ForcingJet.product «D».openDomain inside maskJet difference)
     have jets := RealizedNormalMean.placed_rowPart_native_jets_on_samples C inside row positive
       guard rows columns forcing.budget.2 projection P placed.2.2
     let cutFee : ℝ := (2:ℝ)^(J+1)*(carrierObservationCutoffPrice L.atlas (J+1):ℝ)
-    let fee : ℝ := (normalMeanGeometryPrice n J lower (∑ a,row a) frame*cutFee*‖normalMeanStressReader D.stress‖)*
+    let fee : ℝ := (normalMeanGeometryPrice n J lower (∑ a,row a) frame*cutFee*‖normalMeanStressReader «D».stress‖)*
       (A+2^(J+1)*A*B)
     have value : ‖P.field ((e).symm y)‖ ≤ fee := by
       have bound := jets.1.budget.2.2 0 (Nat.zero_le _) y hy
@@ -1354,7 +1354,7 @@ theorem physicalGridNormalMean_rowPart_value (J : ℕ) (v : Pos) (small : (b:ℝ
       let K₀ : ℝ := cutFee*A
       change 2^(J+1)*(2^(J+1)*frame*1)*halfCoefficientJetBudget (J+1) lower
         (‖bilinearEntries n‖*∑ a,row a)
-        (‖bilinearEntries n‖*(‖normalMeanStressReader D.stress‖*(K₀+2^(J+1)*K₀*B))) = fee
+        (‖bilinearEntries n‖*(‖normalMeanStressReader «D».stress‖*(K₀+2^(J+1)*K₀*B))) = fee
       dsimp only [K₀,fee,cutFee]
       unfold normalMeanGeometryPrice halfCoefficientJetBudget
       ring
@@ -1374,40 +1374,40 @@ mean. Geometry and the uncut stress covector are priced separately.
 The full derivative table of the cut product is produced below. -/
 structure NormalGridMeanMaterial (J : ℕ) (v : Pos) where
   difference : X → StrongDual ℝ S
-  smooth : ContDiffOn ℝ ∞ difference D.domain
-  supported : ∀ z ∈ D.domain, z ∉ D.support → cut z = 0
-  compatible : ∀ z ∈ D.domain, ∀ s ∈ (D.row z).ker, difference z s = 0
+  smooth : ContDiffOn ℝ ∞ difference «D».domain
+  supported : ∀ z ∈ «D».domain, z ∉ «D».support → cut z = 0
+  compatible : ∀ z ∈ «D».domain, ∀ s ∈ («D».row z).ker, difference z s = 0
   upper : ℝ
   lower : ℝ
   framePrice : ℝ
   differencePrice : ℝ
   rowPrice : Fin k → ℝ
   lower_pos : 0 < lower
-  frame : JetBudget (J+1) v D.domain D.domain D.frame framePrice
-  shape : ∀ a, ContDiffOn ℝ ∞ (normalizedNormalShapeRow L.slope Fc (cols a)) D.domain :=
-    normalGridMean_shape_smooth (L := L) (i := i) (D := D)
-  classBound : ∀ z ∈ D.domain, normalRowEntryMap L.slope Fc cols z ∈ FirstJetClass.firstJets upper lower
-  rows : ∀ a, WeightedJetBound (J+1) v D.domain (normalizedNormalShapeRow L.slope Fc (cols a)) (rowPrice a)
-  differenceJets : WeightedJetBound (J+1) v (D.domain ∩ K) difference differencePrice
+  frame : JetBudget (J+1) v «D».domain «D».domain «D».frame framePrice
+  shape : ∀ a, ContDiffOn ℝ ∞ (normalizedNormalShapeRow L.slope Fc (cols a)) «D».domain :=
+    normalGridMean_shape_smooth (L := L) (i := i) («D» := «D»)
+  classBound : ∀ z ∈ «D».domain, normalRowEntryMap L.slope Fc cols z ∈ FirstJetClass.firstJets upper lower
+  rows : ∀ a, WeightedJetBound (J+1) v «D».domain (normalizedNormalShapeRow L.slope Fc (cols a)) (rowPrice a)
+  differenceJets : WeightedJetBound (J+1) v («D».domain ∩ K) difference differencePrice
 
 variable {J : ℕ} {v : Pos}
-variable (M₀ : NormalGridMeanMaterial L o b i m D J v) (small : (b:ℝ) ≤ 1) (fit : (v:ℝ) ≤ b)
-local notation "maskTable" => normalMean_physical_mask_jets L o b i m (J+1) v small fit D.domain D.openDomain D.inside
-local notation "chart₀" => physicalGridNormalMean L o b i m D M₀.difference M₀.smooth (maskTable).smooth M₀.supported
+variable (M₀ : NormalGridMeanMaterial L o b i m «D» J v) (small : (b:ℝ) ≤ 1) (fit : (v:ℝ) ≤ b)
+local notation "maskTable" => normalMean_physical_mask_jets L o b i m (J+1) v small fit «D».domain «D».openDomain «D».inside
+local notation "chart₀" => physicalGridNormalMean L o b i m «D» M₀.difference M₀.smooth (maskTable).smooth M₀.supported
 local notation "cutPrice" => carrierObservationCutoffPrice L.atlas (J+1)
 
 /-- Exact NB09 input for the support-sharpened C chart. -/
 def NormalGridMeanMaterial.sourcePrices : RealizedNormalMean.SourcePrices chart₀ J v where
   upper := M₀.upper
   lower := M₀.lower
-  forcing := 2^(J+1)*(cutPrice:ℝ)*(‖normalMeanStressReader D.stress‖*M₀.differencePrice)
+  forcing := 2^(J+1)*(cutPrice:ℝ)*(‖normalMeanStressReader «D».stress‖*M₀.differencePrice)
   frame := M₀.framePrice
   row := M₀.rowPrice
   positive := M₀.lower_pos
-  shape := normalGridMean_shape_smooth (L := L) (i := i) (D := D)
+  shape := normalGridMean_shape_smooth (L := L) (i := i) («D» := «D»)
   classBound := M₀.classBound
   rowJets := M₀.rows
-  forcingJets := physicalGridNormalMean_forcing L o b i m D (J+1) v small fit M₀.difference M₀.smooth
+  forcingJets := physicalGridNormalMean_forcing L o b i m «D» (J+1) v small fit M₀.difference M₀.smooth
     M₀.differenceJets M₀.supported
   frameJets := M₀.frame
 
@@ -1422,8 +1422,8 @@ summand. All constants other than differencePrice can be fixed for
 the original class of material frames and observing charts. -/
 theorem NormalGridMeanMaterial.position_bound (floor rows frame reader : ℝ)
     (hfloor : 0 < floor) (reserve : floor ≤ M₀.lower) (size : ∑ a,M₀.rowPrice a ≤ rows)
-    (frameCap : M₀.framePrice ≤ frame) (readerCap : ‖normalMeanStressReader D.stress‖ ≤ reader) :
-    let H := M₀.sourcePrices L o b i m D small fit
+    (frameCap : M₀.framePrice ≤ frame) (readerCap : ‖normalMeanStressReader «D».stress‖ ≤ reader) :
+    let H := M₀.sourcePrices L o b i m «D» small fit
     H.positionPrice chart₀ ≤
       (normalMeanGeometryPrice n J floor rows frame*((2:ℝ)^(J+1)*(cutPrice:ℝ))*reader)*M₀.differencePrice := by
   intro H
@@ -1443,22 +1443,22 @@ physical cover. Its row-kernel compatibility follows from the same
 source table. Its spatial derivatives are needed only on the
 intersection of that solving domain with this physical mask. -/
 def NormalGridMeanMaterial.of_continuousPrimary {Ω : Type*} [MeasurableSpace Ω]
-    (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω) (primary : MaterialPrimaryTable A)
+    (A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Ω) (primary : MaterialPrimaryTable A)
     (T : SymmetricTensorSection (I := IM) (M := M)) (scalar : ℝ) (grade : ℕ)
-    (smooth : ContDiffOn ℝ ∞ (D.materialMeanDifference A primary T scalar grade) D.domain)
-    (supported : ∀ z ∈ D.domain, z ∉ D.support → cut z = 0)
+    (smooth : ContDiffOn ℝ ∞ («D».materialMeanDifference A primary T scalar grade) «D».domain)
+    (supported : ∀ z ∈ «D».domain, z ∉ «D».support → cut z = 0)
     (upper lower frame difference : ℝ) (row : Fin k → ℝ) (positive : 0 < lower)
-    (columns : JetBudget (J+1) v D.domain D.domain D.frame frame)
-    (shape : ∀ a, ContDiffOn ℝ ∞ (normalizedNormalShapeRow L.slope Fc (cols a)) D.domain :=
-      normalGridMean_shape_smooth (L := L) (i := i) (D := D))
-    (bounds : ∀ z ∈ D.domain, normalRowEntryMap L.slope Fc cols z ∈ FirstJetClass.firstJets upper lower)
-    (rows : ∀ a, WeightedJetBound (J+1) v D.domain (normalizedNormalShapeRow L.slope Fc (cols a)) (row a))
-    (forcing : WeightedJetBound (J+1) v (D.domain ∩ K) (D.materialMeanDifference A primary T scalar grade) difference) :
-    NormalGridMeanMaterial L o b i m D J v where
-  difference := D.materialMeanDifference A primary T scalar grade
+    (columns : JetBudget (J+1) v «D».domain «D».domain «D».frame frame)
+    (shape : ∀ a, ContDiffOn ℝ ∞ (normalizedNormalShapeRow L.slope Fc (cols a)) «D».domain :=
+      normalGridMean_shape_smooth (L := L) (i := i) («D» := «D»))
+    (bounds : ∀ z ∈ «D».domain, normalRowEntryMap L.slope Fc cols z ∈ FirstJetClass.firstJets upper lower)
+    (rows : ∀ a, WeightedJetBound (J+1) v «D».domain (normalizedNormalShapeRow L.slope Fc (cols a)) (row a))
+    (forcing : WeightedJetBound (J+1) v («D».domain ∩ K) («D».materialMeanDifference A primary T scalar grade) difference) :
+    NormalGridMeanMaterial L o b i m «D» J v where
+  difference := «D».materialMeanDifference A primary T scalar grade
   smooth := smooth
   supported := supported
-  compatible := D.materialMeanDifference_kills_kernel A primary T scalar grade
+  compatible := «D».materialMeanDifference_kills_kernel A primary T scalar grade
   upper := upper
   lower := lower
   framePrice := frame
@@ -1466,7 +1466,7 @@ def NormalGridMeanMaterial.of_continuousPrimary {Ω : Type*} [MeasurableSpace Ω
   rowPrice := row
   lower_pos := positive
   frame := columns
-  shape := normalGridMean_shape_smooth (L := L) (i := i) (D := D)
+  shape := normalGridMean_shape_smooth (L := L) (i := i) («D» := «D»)
   classBound := bounds
   rows := rows
   differenceJets := forcing
@@ -1474,13 +1474,13 @@ def NormalGridMeanMaterial.of_continuousPrimary {Ω : Type*} [MeasurableSpace Ω
 /-- The observed degree-zero material receipt supplies the original smooth covector
 and its coarse jet price on this buffered physical cell. -/
 theorem physicalGrid_zeroMean_material_source {Θ : Type*} [MeasurableSpace Θ]
-    (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Θ) (primary : MaterialPrimaryTable A)
+    (A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Θ) (primary : MaterialPrimaryTable A)
     (T : SymmetricTensorSection (I := IM) (M := M)) (scalar : ℝ) (order : ℕ) (width : Pos)
-    (unit : ℝ≥0) (buffered : K ⊆ D.domain)
-    (paid : ForcingJet order width D.domain (D.domain ∩ L.obs i)
-      (D.materialMeanDifference A primary T scalar 0) (unit : ℝ)) :
-    ContDiffOn ℝ ∞ (D.materialMeanDifference A primary T scalar 0) D.domain ∧
-    WeightedJetBound order width K (D.materialMeanDifference A primary T scalar 0)
+    (unit : ℝ≥0) (buffered : K ⊆ «D».domain)
+    (paid : ForcingJet order width «D».domain («D».domain ∩ L.obs i)
+      («D».materialMeanDifference A primary T scalar 0) (unit : ℝ)) :
+    ContDiffOn ℝ ∞ («D».materialMeanDifference A primary T scalar 0) «D».domain ∧
+    WeightedJetBound order width K («D».materialMeanDifference A primary T scalar 0)
       ((unit : ℝ) * L.δ ^ (-1 : ℝ)) := by
   have hδ : 0 < L.δ := Real.rpow_pos_of_pos L.positive _
   have hδ₁ : L.δ ≤ 1 := Real.rpow_le_one L.positive.le L.small L.exponent_nonneg
@@ -1621,14 +1621,14 @@ local notation "π" => physicalGridPartition L.atlas L.center L.scale o b box en
 variable (slot : Fin count → (Finset.univ ×ˢ box : Finset («ι» × (Fin n → ℤ)))) (rank : Fin count → ℕ)
 local notation "own" => (fun a : Fin count ↦ (slot a).val.1)
 local notation "idx" => (fun a : Fin count ↦ (slot a).val.2)
-variable (D : ∀ a, NormalMeanChart S (rank a) L.G (L.chart (slot a).val.1) L.slope)
-  (H : ∀ a, NormalGridMeanMaterial L o b (slot a).val.1 (slot a).val.2 (D a) J v)
+variable («D» : ∀ a, NormalMeanChart S (rank a) L.G (L.chart (slot a).val.1) L.slope)
+  (H : ∀ a, NormalGridMeanMaterial L o b (slot a).val.1 (slot a).val.2 («D» a) J v)
   (small : (b:ℝ) ≤ 1) (fit : (v:ℝ) ≤ b)
 local notation "mask" => (fun a : Fin count ↦ normalMean_physical_mask_jets L o b (own a) (idx a) (J+1) v small fit
-  (D a).domain (D a).openDomain (D a).inside)
-local notation "Ns" => (fun a : Fin count ↦ physicalGridNormalMean L o b (own a) (idx a) (D a) (H a).difference
+  («D» a).domain («D» a).openDomain («D» a).inside)
+local notation "Ns" => (fun a : Fin count ↦ physicalGridNormalMean L o b (own a) (idx a) («D» a) (H a).difference
   (H a).smooth (mask a).smooth (H a).supported)
-local notation "cost" => (fun a : Fin count ↦ (H a).sourcePrices L o b (own a) (idx a) (D a) small fit)
+local notation "cost" => (fun a : Fin count ↦ (H a).sourcePrices L o b (own a) (idx a) («D» a) small fit)
 local notation "phys" => (fun a : Fin count ↦ (L.chart (own a)).symm '' (Ns a).support)
 local notation "cutC" => (carrierObservationCutoffPrice L.atlas (J+1):ℝ)
 
@@ -1639,7 +1639,7 @@ supply every remaining multiplier. -/
 theorem physicalGridNormalMean_local_prices (a₀ R f read T : ℝ) (ha : 0 < a₀) (hR : 0 ≤ R)
     (hf : 0 ≤ f) (hr : 0 ≤ read) (hT : 0 ≤ T)
     (reserve : ∀ a, a₀ ≤ (H a).lower) (rows : ∀ a, ∑ l,(H a).rowPrice l ≤ R)
-    (frames : ∀ a, (H a).framePrice ≤ f) (stress : ∀ a, ‖normalMeanStressReader (D a).stress‖ ≤ read)
+    (frames : ∀ a, (H a).framePrice ≤ f) (stress : ∀ a, ‖normalMeanStressReader («D» a).stress‖ ≤ read)
     (x : M) (B : ℝ) (hB : 0 ≤ B)
     (fiber : ∀ c ∈ (π).fintsupport x, ∑ a ∈ Finset.univ.filter (fun a ↦ slot a = c),(H a).differencePrice ≤ B) :
     ∑ a,normalMeanOccupiedPrice (phys a) x (T*(cost a).positionPrice (Ns a)) ≤
@@ -1656,7 +1656,7 @@ theorem physicalGridNormalMean_local_prices (a₀ R f read T : ℝ) (ha : 0 < a�
       exact image_mono Set.inter_subset_right
     exact sub hx
   have each a : T*(cost a).positionPrice (Ns a) ≤ tariff*(H a).differencePrice := by
-    have paid := (H a).position_bound L o b (own a) (idx a) (D a) small fit
+    have paid := (H a).position_bound L o b (own a) (idx a) («D» a) small fit
       a₀ R f read ha (reserve a) (rows a) (frames a) (stress a)
     exact (mul_le_mul_of_nonneg_left paid hT).trans_eq (by dsimp only [tariff]; ring)
   have sum := normalMean_sum_by_cells slot ((π).fintsupport x) phys x carried
@@ -1737,18 +1737,18 @@ local notation "J" => (quarticFeedbackBase m (nativeGridFeedbackDepth n r) l.cas
 variable (slot : Fin count → (Finset.univ ×ˢ box : Finset («ι» × (Fin n → ℤ)))) (rank : Fin count → ℕ)
 local notation "own" => (fun a : Fin count ↦ (slot a).val.1)
 local notation "idx" => (fun a : Fin count ↦ (slot a).val.2)
-variable (D : let material := site.withMaterialPhases phase wave
+variable («D» : let material := site.withMaterialPhases phase wave
     ∀ a, NormalMeanChart S (rank a) material.G (material.chart (slot a).val.1) material.slope)
   (H : ∀ a, NormalGridMeanMaterial (site.withMaterialPhases phase wave) o b (slot a).val.1 (slot a).val.2
-    (D a) (quarticFeedbackBase m (nativeGridFeedbackDepth n r) l.castSucc+2)
+    («D» a) (quarticFeedbackBase m (nativeGridFeedbackDepth n r) l.castSucc+2)
     ⟨Real.sqrt (site.amplitude^(blockExponent r)),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩)
   (small : (b:ℝ) ≤ 1) (fit : Real.sqrt (site.amplitude^(blockExponent r)) ≤ b)
 local notation "mask" => (fun a : Fin count ↦ normalMean_physical_mask_jets L o b (own a) (idx a) (J+1) v small fit
-  (D a).domain (D a).openDomain (D a).inside)
-local notation "old" => (fun a : Fin count ↦ (D a).withPrimaryDifference (H a).difference
+  («D» a).domain («D» a).openDomain («D» a).inside)
+local notation "old" => (fun a : Fin count ↦ («D» a).withPrimaryDifference (H a).difference
   ((physicalGridMask site.atlas site.center site.scale o b (own a) (idx a)) ∘ (((L).chart (own a)).symm : X → M))
   (H a).smooth (mask a).smooth (H a).supported)
-local notation "Cs" => (fun a : Fin count ↦ physicalGridNormalMean L o b (own a) (idx a) (D a) (H a).difference
+local notation "Cs" => (fun a : Fin count ↦ physicalGridNormalMean L o b (own a) (idx a) («D» a) (H a).difference
   (H a).smooth (mask a).smooth (H a).supported)
 local notation "unit" => (prices l).unit
 local notation "expo" => ((1-3*((l.val+1:ℕ):ℝ))/2)
@@ -1826,18 +1826,18 @@ support and original position germ suffice. The output uses their
 true mask support, with the preinstalled raw fee and the same means. -/
 def SpatialNormalMeanSources.of_physicalGrid
     (carry : ∀ i, tsupport (site.atlas.part i) ⊆ site.window i)
-    (supports : ∀ a, tsupport (means a).field ⊆ ((L).chart (own a)).symm '' (D a).support)
-    (germs : ∀ a z, z ∈ (D a).domain → (means a).field ∘ (((L).chart (own a)).symm : X → M) =ᶠ[𝓝 z] (old a).position)
+    (supports : ∀ a, tsupport (means a).field ⊆ ((L).chart (own a)).symm '' («D» a).support)
+    (germs : ∀ a z, z ∈ («D» a).domain → (means a).field ∘ (((L).chart (own a)).symm : X → M) =ᶠ[𝓝 z] (old a).position)
     (floors : ∀ a, ((prices l).reserve:ℝ) ≤ (H a).lower)
     (rows : ∀ a, ∑ t,(H a).rowPrice t ≤ (prices l).rows)
     (frames : ∀ a, (H a).framePrice ≤ (prices l).frame)
-    (stress : ∀ a, ‖normalMeanStressReader (D a).stress‖ ≤ (prices l).stress)
+    (stress : ∀ a, ‖normalMeanStressReader («D» a).stress‖ ≤ (prices l).stress)
     (many : ∀ c, (Finset.univ.filter (fun a ↦ slot a = c)).card ≤ (prices l).components)
     (primitive : ∀ a, (H a).differencePrice ≤
       (unit:ℝ)*site.amplitude^(-((prices l).loss:ℝ)*τ)*(L).δ^expo) :
     SpatialNormalMeanSources (q := q) j β basis site phase wave r m rates raw₀ l.castSucc count means l := by
   classical
-  have placed a := placedNormalMean_grid_support L o b (own a) (idx a) (D a) (H a).difference (H a).smooth
+  have placed a := placedNormalMean_grid_support L o b (own a) (idx a) («D» a) (H a).difference (H a).smooth
     (mask a).smooth (H a).supported (means a) (supports a) (germs a)
   refine { owner := own
            rank := rank
@@ -1845,9 +1845,9 @@ def SpatialNormalMeanSources.of_physicalGrid
            body := fun a ↦ (placed a).2.1.trans ((physicalGridMask_tsupport site.atlas site.center site.scale
              o b (own a) (idx a)).trans (carry (own a)))
            support := fun a ↦ (placed a).1
-           kernel := fun a ↦ (H a).annihilates L o b (own a) (idx a) (D a) small fit
+           kernel := fun a ↦ (H a).annihilates L o b (own a) (idx a) («D» a) small fit
            germ := fun a ↦ (placed a).2.2
-           source := fun a ↦ (H a).sourcePrices L o b (own a) (idx a) (D a) small fit
+           source := fun a ↦ (H a).sourcePrices L o b (own a) (idx a) («D» a) small fit
            price := ?_ }
   intro observer z _
   let B := (unit:ℝ)*site.amplitude^(-((prices l).loss:ℝ)*τ)*(L).δ^expo
@@ -1856,7 +1856,7 @@ def SpatialNormalMeanSources.of_physicalGrid
   have fiber c : ∑ a ∈ Finset.univ.filter (fun a ↦ slot a = c),(H a).differencePrice ≤
       ((prices l).components:ℝ)*B :=
     normalMean_source_fiber_bound slot c (fun a ↦ (H a).differencePrice) B B0 _ (many c) (fun a _ ↦ primitive a)
-  have priced := physicalGridNormalMean_local_prices L o b box enough slot rank D H small fit
+  have priced := physicalGridNormalMean_local_prices L o b box enough slot rank «D» H small fit
     (prices l).reserve (prices l).rows (prices l).frame (prices l).stress (normalMeanChartPrice L J)
     (prices l).reserve.property (prices l).rows.2 (prices l).frame.2 (prices l).stress.2 (normalMeanChartPrice L J).2
     floors rows frames stress (((L).chart observer).symm z) _ (mul_nonneg (Nat.cast_nonneg _) B0) (fun c _ ↦ fiber c)
@@ -1866,11 +1866,11 @@ def SpatialNormalMeanSources.of_physicalGrid
   ring
 
 local notation "cellSet" => (fun a : Fin count ↦ physicalGridSourceBody site.atlas site.center site.scale o b (own a) (idx a))
-local notation "sampleSet" => (fun a : Fin count ↦ (D a).support ∩ cellSet a)
+local notation "sampleSet" => (fun a : Fin count ↦ («D» a).support ∩ cellSet a)
 local notation "ownerCut" => (fun a : Fin count ↦ physicalGridMask site.atlas site.center site.scale o b (own a) (idx a) ∘
   (((L).chart (own a)).symm : X → M))
 local notation "gridFc" => (fun a : Fin count ↦ (L).G ∘ (((L).chart (own a)).symm : X → M))
-local notation "gridCols" => (fun (a : Fin count) (t : Fin (rank a)) (z : X) ↦ (D a).frame z (EuclideanSpace.single t 1))
+local notation "gridCols" => (fun (a : Fin count) (t : Fin (rank a)) (z : X) ↦ («D» a).frame z (EuclideanSpace.single t 1))
 
 include enough in
 /-- Assemble the observed velocities on the existing material means. The old
@@ -1879,22 +1879,22 @@ kernel term in each component. Only the occupied cells enter the sum. -/
 theorem materialGridMeanJets_of_physicalGrid_rowPart
     (width : site.exponent = blockExponent r+2*(P₀).β)
     (carry : ∀ i, tsupport (site.atlas.part i) ⊆ site.window i)
-    (w : Fin count → X → StrongDual ℝ S) (hw : ∀ a, ContDiffOn ℝ ∞ (w a) (D a).domain)
-    (off : ∀ a z, z ∈ (D a).domain → z ∉ (D a).support → ownerCut a z = 0)
-    (supports : ∀ a, tsupport (means a).field ⊆ ((L).chart (own a)).symm '' (D a).support)
-    (germs : ∀ a z, z ∈ (D a).domain → (means a).field ∘ (((L).chart (own a)).symm : X → M) =ᶠ[𝓝 z]
-      ((D a).withPrimaryDifference (w a) (ownerCut a) (hw a) (mask a).smooth (off a)).position)
+    (w : Fin count → X → StrongDual ℝ S) (hw : ∀ a, ContDiffOn ℝ ∞ (w a) («D» a).domain)
+    (off : ∀ a z, z ∈ («D» a).domain → z ∉ («D» a).support → ownerCut a z = 0)
+    (supports : ∀ a, tsupport (means a).field ⊆ ((L).chart (own a)).symm '' («D» a).support)
+    (germs : ∀ a z, z ∈ («D» a).domain → (means a).field ∘ (((L).chart (own a)).symm : X → M) =ᶠ[𝓝 z]
+      ((«D» a).withPrimaryDifference (w a) (ownerCut a) (hw a) (mask a).smooth (off a)).position)
     (upper A B : Fin count → ℝ) (row : (a : Fin count) → Fin (rank a) → ℝ)
     (guards : ∀ a z, z ∈ sampleSet a → normalRowEntryMap (L).slope (gridFc a) (gridCols a) z ∈
       FirstJetClass.firstJets (upper a) (prices l).reserve)
     (rows : ∀ a t, WeightedJetBound (J+1) v (sampleSet a)
       (normalizedNormalShapeRow (L).slope (gridFc a) (gridCols a t)) (row a t))
-    (columns : ∀ a, JetBudget (J+1) v (D a).domain (sampleSet a) (D a).frame (prices l).frame)
+    (columns : ∀ a, JetBudget (J+1) v («D» a).domain (sampleSet a) («D» a).frame (prices l).frame)
     (source : ∀ a, WeightedJetBound (J+1) v (sampleSet a) (w a) (A a))
     (projection : ∀ a, WeightedJetBound (J+1) v (sampleSet a)
-      (fun z ↦ metricKernelProjection ((D a).metric z) ((D a).row z)) (B a))
+      (fun z ↦ metricKernelProjection ((«D» a).metric z) ((«D» a).row z)) (B a))
     (rowCap : ∀ a, ∑ t,row a t ≤ (prices l).rows)
-    (stress : ∀ a, ‖normalMeanStressReader (D a).stress‖ ≤ (prices l).stress)
+    (stress : ∀ a, ‖normalMeanStressReader («D» a).stress‖ ≤ (prices l).stress)
     (many : ∀ c, (Finset.univ.filter (fun a ↦ slot a = c)).card ≤ (prices l).components)
     (primitive : ∀ a, A a+2^(J+1)*A a*B a ≤
       (unit:ℝ)*site.amplitude^(-((prices l).loss:ℝ)*τ)*(L).δ^expo) :
@@ -1957,7 +1957,7 @@ theorem materialGridMeanJets_of_physicalGrid_rowPart
     wider p p0 prepaid,?_⟩
   intro a t ht
   by_cases hit : x ∈ body a
-  · have observed := physicalGridNormalMean_rowPart_observed L o b (own a) (idx a) (D a) J v small fit
+  · have observed := physicalGridNormalMean_rowPart_observed L o b (own a) (idx a) («D» a) J v small fit
       (w a) (hw a) (off a) (row a) (prices l).reserve.property (guards a) (rows a) (columns a)
       (source a) (projection a) (means a) (supports a) (germs a) (carry (own a)) observer z hz t ht
     have geoCap : normalMeanGeometryPrice n J (prices l).reserve (∑ t,row a t) (prices l).frame ≤ geo :=
@@ -1970,11 +1970,11 @@ theorem materialGridMeanJets_of_physicalGrid_rowPart
     rw [show p a = tariff*debit a by simp only [p,normalMeanOccupiedPrice,if_pos hit]]
     calc
       _ = (T*(normalMeanGeometryPrice n J (prices l).reserve (∑ t,row a t) (prices l).frame*
-          cutFee*‖normalMeanStressReader (D a).stress‖))*debit a/(v:ℝ) := by
+          cutFee*‖normalMeanStressReader («D» a).stress‖))*debit a/(v:ℝ) := by
         dsimp only [T,cutFee,debit]
         ring
       _ ≤ _ := div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right rateCap (debit0 a)) (v).property.le
-  · have placed := placedNormalMean_grid_support L o b (own a) (idx a) (D a) (w a) (hw a)
+  · have placed := placedNormalMean_grid_support L o b (own a) (idx a) («D» a) (w a) (hw a)
       (mask a).smooth (off a) (means a) (supports a) (germs a)
     have outside : x ∉ tsupport (means a).field := fun h ↦ hit (placed.1 h)
     rw [placedNormalMean_zero_off L (means a) observer z hz outside t,norm_zero,mul_zero]
@@ -1986,22 +1986,22 @@ every physical point. The sum counts the occupied cells and the source
 multiplicity of each cell. -/
 theorem physicalGridNormalMean_rowPart_value_sum
     (carry : ∀ i, tsupport (site.atlas.part i) ⊆ site.window i)
-    (w : Fin count → X → StrongDual ℝ S) (hw : ∀ a, ContDiffOn ℝ ∞ (w a) (D a).domain)
-    (off : ∀ a z, z ∈ (D a).domain → z ∉ (D a).support → ownerCut a z = 0)
-    (supports : ∀ a, tsupport (means a).field ⊆ ((L).chart (own a)).symm '' (D a).support)
-    (germs : ∀ a z, z ∈ (D a).domain → (means a).field ∘ (((L).chart (own a)).symm : X → M) =ᶠ[𝓝 z]
-      ((D a).withPrimaryDifference (w a) (ownerCut a) (hw a) (mask a).smooth (off a)).position)
+    (w : Fin count → X → StrongDual ℝ S) (hw : ∀ a, ContDiffOn ℝ ∞ (w a) («D» a).domain)
+    (off : ∀ a z, z ∈ («D» a).domain → z ∉ («D» a).support → ownerCut a z = 0)
+    (supports : ∀ a, tsupport (means a).field ⊆ ((L).chart (own a)).symm '' («D» a).support)
+    (germs : ∀ a z, z ∈ («D» a).domain → (means a).field ∘ (((L).chart (own a)).symm : X → M) =ᶠ[𝓝 z]
+      ((«D» a).withPrimaryDifference (w a) (ownerCut a) (hw a) (mask a).smooth (off a)).position)
     (upper A B : Fin count → ℝ) (row : (a : Fin count) → Fin (rank a) → ℝ)
     (guards : ∀ a z, z ∈ sampleSet a → normalRowEntryMap (L).slope (gridFc a) (gridCols a) z ∈
       FirstJetClass.firstJets (upper a) (prices l).reserve)
     (rows : ∀ a t, WeightedJetBound (J+1) v (sampleSet a)
       (normalizedNormalShapeRow (L).slope (gridFc a) (gridCols a t)) (row a t))
-    (columns : ∀ a, JetBudget (J+1) v (D a).domain (sampleSet a) (D a).frame (prices l).frame)
+    (columns : ∀ a, JetBudget (J+1) v («D» a).domain (sampleSet a) («D» a).frame (prices l).frame)
     (source : ∀ a, WeightedJetBound (J+1) v (sampleSet a) (w a) (A a))
     (projection : ∀ a, WeightedJetBound (J+1) v (sampleSet a)
-      (fun z ↦ metricKernelProjection ((D a).metric z) ((D a).row z)) (B a))
+      (fun z ↦ metricKernelProjection ((«D» a).metric z) ((«D» a).row z)) (B a))
     (rowCap : ∀ a, ∑ t,row a t ≤ (prices l).rows)
-    (stress : ∀ a, ‖normalMeanStressReader (D a).stress‖ ≤ (prices l).stress)
+    (stress : ∀ a, ‖normalMeanStressReader («D» a).stress‖ ≤ (prices l).stress)
     (many : ∀ c, (Finset.univ.filter (fun a ↦ slot a = c)).card ≤ (prices l).components)
     (primitive : ∀ a, A a+2^(J+1)*A a*B a ≤
       (unit:ℝ)*site.amplitude^(-((prices l).loss:ℝ)*τ)*(L).δ^expo) :
@@ -2034,7 +2034,7 @@ theorem physicalGridNormalMean_rowPart_value_sum
   have fiber c : ∑ a ∈ Finset.univ.filter (fun a ↦ slot a = c),debit a ≤ ((prices l).components:ℝ)*single :=
     normalMean_source_fiber_bound slot c debit single single0 _ (many c) (fun a _ ↦ primitive a)
   let localFee := fun a ↦ T*(normalMeanGeometryPrice n J (prices l).reserve (∑ t,row a t)
-    (prices l).frame*cutFee*‖normalMeanStressReader (D a).stress‖)*debit a
+    (prices l).frame*cutFee*‖normalMeanStressReader («D» a).stress‖)*debit a
   have each (a : Fin count) : localFee a ≤ tariff*debit a := by
     have geoCap : normalMeanGeometryPrice n J (prices l).reserve (∑ t,row a t) (prices l).frame ≤ geo :=
       normalMeanGeometryPrice_mono (prices l).reserve.property le_rfl
@@ -2044,7 +2044,7 @@ theorem physicalGridNormalMean_rowPart_value_sum
       (normalMeanChartPrice L J).2
     exact mul_le_mul_of_nonneg_right rateCap (debit0 a)
   have localValues (a : Fin count) : ‖(means a).field x‖ ≤ normalMeanOccupiedPrice (body a) x (localFee a) :=
-    physicalGridNormalMean_rowPart_value L o b (own a) (idx a) (D a) J v small fit
+    physicalGridNormalMean_rowPart_value L o b (own a) (idx a) («D» a) J v small fit
       (w a) (hw a) (off a) (row a) (prices l).reserve.property (guards a) (rows a) (columns a)
       (source a) (projection a) (means a) (supports a) (germs a) x
   have sum := normalMean_sum_by_cells slot (partition.fintsupport x) body x carried
@@ -2069,32 +2069,32 @@ the covectors after subtracting their values on the metric row kernels. -/
 theorem exists_placed_physicalGrid_rowPart_meanJets
     (width : site.exponent = blockExponent r+2*(P₀).β)
     (carry : ∀ i, tsupport (site.atlas.part i) ⊆ site.window i)
-    (w : Fin count → X → StrongDual ℝ S) (hw : ∀ a, ContDiffOn ℝ ∞ (w a) (D a).domain)
-    (off : ∀ a z, z ∈ (D a).domain → z ∉ (D a).support → ownerCut a z = 0)
+    (w : Fin count → X → StrongDual ℝ S) (hw : ∀ a, ContDiffOn ℝ ∞ (w a) («D» a).domain)
+    (off : ∀ a z, z ∈ («D» a).domain → z ∉ («D» a).support → ownerCut a z = 0)
     (upper A B : Fin count → ℝ) (row : (a : Fin count) → Fin (rank a) → ℝ)
     (guards : ∀ a z, z ∈ sampleSet a → normalRowEntryMap (L).slope (gridFc a) (gridCols a) z ∈
       FirstJetClass.firstJets (upper a) (prices l).reserve)
     (rows : ∀ a t, WeightedJetBound (J+1) v (sampleSet a)
       (normalizedNormalShapeRow (L).slope (gridFc a) (gridCols a t)) (row a t))
-    (columns : ∀ a, JetBudget (J+1) v (D a).domain (sampleSet a) (D a).frame (prices l).frame)
+    (columns : ∀ a, JetBudget (J+1) v («D» a).domain (sampleSet a) («D» a).frame (prices l).frame)
     (source : ∀ a, WeightedJetBound (J+1) v (sampleSet a) (w a) (A a))
     (projection : ∀ a, WeightedJetBound (J+1) v (sampleSet a)
-      (fun z ↦ metricKernelProjection ((D a).metric z) ((D a).row z)) (B a))
+      (fun z ↦ metricKernelProjection ((«D» a).metric z) ((«D» a).row z)) (B a))
     (rowCap : ∀ a, ∑ t,row a t ≤ (prices l).rows)
-    (stress : ∀ a, ‖normalMeanStressReader (D a).stress‖ ≤ (prices l).stress)
+    (stress : ∀ a, ‖normalMeanStressReader («D» a).stress‖ ≤ (prices l).stress)
     (many : ∀ c, (Finset.univ.filter (fun a ↦ slot a = c)).card ≤ (prices l).components)
     (primitive : ∀ a, A a+2^(J+1)*A a*B a ≤
       (unit:ℝ)*site.amplitude^(-((prices l).loss:ℝ)*τ)*(L).δ^expo) :
-    let C := fun a : Fin count ↦ physicalGridNormalMean L o b (own a) (idx a) (D a)
+    let C := fun a : Fin count ↦ physicalGridNormalMean L o b (own a) (idx a) («D» a)
       (w a) (hw a) (mask a).smooth (off a)
     let read := fun (a : Fin count) (u t y : X) ↦
-      let ξ := (D a).stress.symm (symmetricSquareProduct X u t)
-      -(ownerCut a y*(w a y ξ-w a y (metricKernelProjection ((D a).metric y) ((D a).row y) ξ)))
+      let ξ := («D» a).stress.symm (symmetricSquareProduct X u t)
+      -(ownerCut a y*(w a y ξ-w a y (metricKernelProjection ((«D» a).metric y) ((«D» a).row y) ξ)))
     ∃ means : Fin count → QuarticMeanField n M,
       (∀ a, tsupport (means a).field ⊆ ((L).chart (own a)).symm '' sampleSet a ∧
-        (∀ y ∈ (D a).domain, (means a).field ∘ (((L).chart (own a)).symm : X → M) =ᶠ[𝓝 y] (C a).position) ∧
-        NormalMeanReading (L).G ((L).chart (own a)) (L).slope (means a) (D a).domain (read a) ∧
-        ∀ y ∈ (D a).domain, ∀ u t : X, quarticPacketComponent ((L).chart (own a)) u t
+        (∀ y ∈ («D» a).domain, (means a).field ∘ (((L).chart (own a)).symm : X → M) =ᶠ[𝓝 y] (C a).position) ∧
+        NormalMeanReading (L).G ((L).chart (own a)) (L).slope (means a) («D» a).domain (read a) ∧
+        ∀ y ∈ («D» a).domain, ∀ u t : X, quarticPacketComponent ((L).chart (own a)) u t
           (linearStrain (I := IM) (L).slope (L).G (means a).field) y = read a u t y) ∧
       MaterialGridMeanJets (q := q) j β basis site phase wave r m rates raw₀ l.castSucc means := by
   classical
@@ -2107,24 +2107,24 @@ theorem exists_placed_physicalGrid_rowPart_meanJets
   refine ⟨means,?_,?_⟩
   · intro a
     let R := RealizedNormalMean.rowPartChart (C a)
-    have reading : NormalMeanReading (L).G ((L).chart (own a)) (L).slope (means a) (D a).domain
+    have reading : NormalMeanReading (L).G ((L).chart (own a)) (L).slope (means a) («D» a).domain
         (fun u t y ↦ R.forcing y (R.stress.symm (symmetricSquareProduct X u t))) :=
       NormalMeanReading.active R Subset.rfl (fun y hy ↦ ((germs a y hy).eq_of_nhds).trans
         (RealizedNormalMean.rowPartChart_position (C a) y hy).symm)
         (fun y _ q hq ↦ RealizedNormalMean.rowPartChart_annihilates (C a) (z := y) q hq)
     have rowEq : (fun u t y ↦ R.forcing y (R.stress.symm (symmetricSquareProduct X u t))) = read a := by
       funext u t y
-      let ξ := (D a).stress.symm (symmetricSquareProduct X u t)
-      let proj := metricKernelProjection ((D a).metric y) ((D a).row y)
+      let ξ := («D» a).stress.symm (symmetricSquareProduct X u t)
+      let proj := metricKernelProjection ((«D» a).metric y) ((«D» a).row y)
       change -(ownerCut a y*w a y ξ) - -(ownerCut a y*w a y (proj ξ)) =
         -(ownerCut a y*(w a y ξ-w a y (proj ξ)))
       ring
     rw [rowEq] at reading
-    exact ⟨supports a,germs a,reading,reading.eq_strain smooth (atlas a) (L).slope_ne (D a).openDomain⟩
+    exact ⟨supports a,germs a,reading,reading.eq_strain smooth (atlas a) (L).slope_ne («D» a).openDomain⟩
   · exact materialGridMeanJets_of_physicalGrid_rowPart (q := q) (j := j) (β := β) (basis := basis)
       (site := site) (phase := phase) (wave := wave) (r := r) (m := m) (rates := rates) (raw := raw)
       (prices := prices) (o := o) (b := b) (box := box) (enough := enough) (l := l) (count := count)
-      (means := means) (slot := slot) (rank := rank) (D := D) (small := small) (fit := fit) width carry w hw off
+      (means := means) (slot := slot) (rank := rank) («D» := «D») (small := small) (fit := fit) width carry w hw off
       (fun a ↦ (supports a).trans (image_mono Set.inter_subset_left)) germs
       upper A B row guards rows columns source projection rowCap stress many primitive
 
@@ -2134,32 +2134,32 @@ purchased velocity jets and the global sum of their position norms. -/
 theorem exists_placed_physicalGrid_rowPart_meanJets_with_position
     (width : site.exponent = blockExponent r+2*(P₀).β)
     (carry : ∀ i, tsupport (site.atlas.part i) ⊆ site.window i)
-    (w : Fin count → X → StrongDual ℝ S) (hw : ∀ a, ContDiffOn ℝ ∞ (w a) (D a).domain)
-    (off : ∀ a z, z ∈ (D a).domain → z ∉ (D a).support → ownerCut a z = 0)
+    (w : Fin count → X → StrongDual ℝ S) (hw : ∀ a, ContDiffOn ℝ ∞ (w a) («D» a).domain)
+    (off : ∀ a z, z ∈ («D» a).domain → z ∉ («D» a).support → ownerCut a z = 0)
     (upper A B : Fin count → ℝ) (row : (a : Fin count) → Fin (rank a) → ℝ)
     (guards : ∀ a z, z ∈ sampleSet a → normalRowEntryMap (L).slope (gridFc a) (gridCols a) z ∈
       FirstJetClass.firstJets (upper a) (prices l).reserve)
     (rows : ∀ a t, WeightedJetBound (J+1) v (sampleSet a)
       (normalizedNormalShapeRow (L).slope (gridFc a) (gridCols a t)) (row a t))
-    (columns : ∀ a, JetBudget (J+1) v (D a).domain (sampleSet a) (D a).frame (prices l).frame)
+    (columns : ∀ a, JetBudget (J+1) v («D» a).domain (sampleSet a) («D» a).frame (prices l).frame)
     (source : ∀ a, WeightedJetBound (J+1) v (sampleSet a) (w a) (A a))
     (projection : ∀ a, WeightedJetBound (J+1) v (sampleSet a)
-      (fun z ↦ metricKernelProjection ((D a).metric z) ((D a).row z)) (B a))
+      (fun z ↦ metricKernelProjection ((«D» a).metric z) ((«D» a).row z)) (B a))
     (rowCap : ∀ a, ∑ t,row a t ≤ (prices l).rows)
-    (stress : ∀ a, ‖normalMeanStressReader (D a).stress‖ ≤ (prices l).stress)
+    (stress : ∀ a, ‖normalMeanStressReader («D» a).stress‖ ≤ (prices l).stress)
     (many : ∀ c, (Finset.univ.filter (fun a ↦ slot a = c)).card ≤ (prices l).components)
     (primitive : ∀ a, A a+2^(J+1)*A a*B a ≤
       (unit:ℝ)*site.amplitude^(-((prices l).loss:ℝ)*τ)*(L).δ^expo) :
-    let C := fun a : Fin count ↦ physicalGridNormalMean L o b (own a) (idx a) (D a)
+    let C := fun a : Fin count ↦ physicalGridNormalMean L o b (own a) (idx a) («D» a)
       (w a) (hw a) (mask a).smooth (off a)
     let read := fun (a : Fin count) (u t y : X) ↦
-      let ξ := (D a).stress.symm (symmetricSquareProduct X u t)
-      -(ownerCut a y*(w a y ξ-w a y (metricKernelProjection ((D a).metric y) ((D a).row y) ξ)))
+      let ξ := («D» a).stress.symm (symmetricSquareProduct X u t)
+      -(ownerCut a y*(w a y ξ-w a y (metricKernelProjection ((«D» a).metric y) ((«D» a).row y) ξ)))
     ∃ means : Fin count → QuarticMeanField n M,
       (∀ a, tsupport (means a).field ⊆ ((L).chart (own a)).symm '' sampleSet a ∧
-        (∀ y ∈ (D a).domain, (means a).field ∘ (((L).chart (own a)).symm : X → M) =ᶠ[𝓝 y] (C a).position) ∧
-        NormalMeanReading (L).G ((L).chart (own a)) (L).slope (means a) (D a).domain (read a) ∧
-        ∀ y ∈ (D a).domain, ∀ u t : X, quarticPacketComponent ((L).chart (own a)) u t
+        (∀ y ∈ («D» a).domain, (means a).field ∘ (((L).chart (own a)).symm : X → M) =ᶠ[𝓝 y] (C a).position) ∧
+        NormalMeanReading (L).G ((L).chart (own a)) (L).slope (means a) («D» a).domain (read a) ∧
+        ∀ y ∈ («D» a).domain, ∀ u t : X, quarticPacketComponent ((L).chart (own a)) u t
           (linearStrain (I := IM) (L).slope (L).G (means a).field) y = read a u t y) ∧
       MaterialGridMeanJets (q := q) j β basis site phase wave r m rates raw₀ l.castSucc means ∧
       ∀ x : M, (∑ a, ‖(means a).field x‖) ≤
@@ -2170,13 +2170,13 @@ theorem exists_placed_physicalGrid_rowPart_meanJets_with_position
     (j := j) (β := β) (basis := basis) (site := site) (phase := phase) (wave := wave)
     (r := r) (m := m) (rates := rates) (raw := raw) (prices := prices) (o := o) (b := b)
     (box := box) (enough := enough) (l := l) (count := count) (slot := slot) (rank := rank)
-    (D := D) (small := small) (fit := fit) width carry w hw off upper A B row
+    («D» := «D») (small := small) (fit := fit) width carry w hw off upper A B row
     guards rows columns source projection rowCap stress many primitive
   refine ⟨means,placed,velocity,?_⟩
   exact physicalGridNormalMean_rowPart_value_sum (q := q) (j := j) (β := β) (basis := basis)
     (site := site) (phase := phase) (wave := wave) (r := r) (m := m) (rates := rates) (raw := raw)
     (prices := prices) (o := o) (b := b) (box := box) (enough := enough) (l := l) (count := count)
-    (means := means) (slot := slot) (rank := rank) (D := D) (small := small) (fit := fit)
+    (means := means) (slot := slot) (rank := rank) («D» := «D») (small := small) (fit := fit)
     carry w hw off (fun a ↦ (placed a).1.trans (image_mono Set.inter_subset_left))
     (fun a ↦ (placed a).2.1) upper A B row guards rows columns source projection rowCap stress many primitive
 
@@ -2263,7 +2263,7 @@ theorem exists_placed_physicalSourceRow_meanJets
     (q := q) (j := j) (β := β) (basis := basis) (site := site) (phase := phase) (wave := wave)
     (r := r) (m := m) (rates := rates) (raw := raw) (prices := prices) (o := o) (b := b)
     (box := box) (enough := enough) (l := l) (count := count) (slot := slot) (rank := rank)
-    (D := charts) (small := small) (fit := fit) width carry w hw outside upper A B row
+    («D» := charts) (small := small) (fit := fit) width carry w hw outside upper A B row
     (fun a z hz ↦ guards a z hz.1)
     (fun a t ↦ ⟨(rows a t).1,fun d hd z hz ↦ (rows a t).2 d hd z hz.1⟩) columns
     (fun a ↦ ⟨(source a).1,fun d hd z hz ↦ (source a).2 d hd z hz.1⟩)
@@ -2367,7 +2367,7 @@ theorem exists_placed_menuSourceRow_meanJets_with_position_on_samples
     (q := q) (j := j) (β := β) (basis := basis) (site := site) (phase := phase) (wave := wave)
     (r := r) (m := m) (rates := rates) (raw := raw) (prices := prices) (o := o) (b := b)
     (box := box) (enough := enough) (l := l) (count := count) (slot := slot) (rank := rank)
-    (D := charts) (small := small) (fit := fit) width carry w hw outside upper A B row
+    («D» := charts) (small := small) (fit := fit) width carry w hw outside upper A B row
     (fun a z hz ↦ guards a z hz.1)
     (fun a t ↦ ⟨(rows a t).1,fun d hd z hz ↦ (rows a t).2 d hd z hz.1⟩) columns
     (fun a ↦ ⟨(source a).1,fun d hd z hz ↦ (source a).2 d hd z hz.1⟩)
@@ -3161,7 +3161,7 @@ theorem PhysicalIterationStandard.exists_spatial_quartic_of_finite_law_with_zero
   intro o
   obtain ⟨box,stencil,purchase⟩ := chooseBox o
   refine ⟨box,stencil,(physicalGridPartition_spec site.atlas site.center site.scale o b box stencil).2.2.1,purchase,?_⟩
-  intro D
+  intro «D»
   have first (i : Fin 3) (y : ℝ) (hy : y = blockExponent r ∨ y = blockExponent r+2*(P₀).β)
       (a : «ι») (z : X) (hz : z ∈ (L₀).obs a) :
       let v : Pos := ⟨Real.sqrt (site.amplitude^y), Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
@@ -3180,14 +3180,14 @@ theorem PhysicalIterationStandard.exists_spatial_quartic_of_finite_law_with_zero
   obtain ⟨s,hs,t,ht,cubicZero,v,hv,gs,gt,gv⟩ :=
     exists_selected_history_with_zero_cubic_mean_and_geometry j β u site phase wave r m rates₀ raw₀
       o b box stencil U cover small fit width smallCap many loss carried first
-      (build _ _ _ D.first) rfl D.secondWords (fun s t hs ht zero ↦ by
+      (build _ _ _ «D».first) rfl «D».secondWords (fun s t hs ht zero ↦ by
         have priced := MaterialGridReturn.normalized_fourth_tensor_of_modes
           j β u site phase wave r m rates₀ raw₀ box U cover s t hs ht.1
           width smallCap many loss rfl (first 2)
         have regular := MaterialGridReturn.normalized_fourth_tensor_regular_of_modes
           j β u site phase wave r m rates₀ raw₀ box U cover s t hs ht.1
           width smallCap many loss rfl (first 2)
-        refine (D.third s t hs ht zero (fun a z hz ↦ ?_) regular).map (build _ _ _)
+        refine («D».third s t hs ht zero (fun a z hz ↦ ?_) regular).map (build _ _ _)
         obtain ⟨O,opened,hit,targetO,jet⟩ := priced a z hz
         exact ⟨O,opened,hit,targetO,jet.increase fourth⟩)
   let H : SpatialQuarticHistory (q := q) j β u site phase wave r m inverse raw₀ box U cover := ⟨s,hs,t,ht,v,hv⟩
