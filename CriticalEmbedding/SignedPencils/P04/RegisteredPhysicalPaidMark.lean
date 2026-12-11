@@ -66,7 +66,7 @@ theorem registered_physical_mark_pulse {X : Type*} {m k q p rest : ℕ}
     (pulseRange : data.pulseAmplitude (inv (point y))*‖accel (inv (point y))‖ ∈ Icc lo hi) :
     let f := recipeTerminalFrame names data χ inv point axes accel
     let x := inv (point y)
-    let mark := registeredPhysicalPaidMark D raw (material x) s
+    let mark := registeredPhysicalPaidMark D raw (material x) s (lo := lo) (hi := hi)
       ⟨data.pulseAmplitude x*‖accel x‖,pulseRange⟩
     mark.1 = material x ∧ ∀ i : Fin (m+1), let g := registeredFundedPosition names i
       (if f.kind g = .ordinary then (1:ℝ) else f.gain C g y * f.modelWeight C g y) =
@@ -77,6 +77,7 @@ theorem registered_physical_mark_pulse {X : Type*} {m k q p rest : ℕ}
   refine Fin.lastCases ?_ (fun a => ?_) i
   · have h := recipeTerminalFrame_pulse names data χ C inv point axes accel y
     dsimp only at h
+    simp only [registeredFundedPosition, Fin.lastCases_last]
     change (if f.kind (recipePulseIndex names)=.ordinary then (1:ℝ) else
       f.gain C (recipePulseIndex names) y * f.modelWeight C (recipePulseIndex names) y) = _
     rw [h.1,h.2.2]
