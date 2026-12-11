@@ -9,6 +9,10 @@ allows the original kernel, its four right planes, and the material mark
 to vary after a single choice of the rotation. -/
 
 noncomputable section
+set_option maxHeartbeats 3600000
+set_option synthInstance.maxHeartbeats 120000
+set_option maxRecDepth 4096
+set_option backward.isDefEq.respectTransparency false
 open Set Function Filter MeasureTheory Module GlobalEmbedding.Paper
 open scoped Classical ContDiff Topology MeasureTheory
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -122,7 +126,7 @@ open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
-section Patch
+section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
@@ -141,10 +145,10 @@ private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
 
 
 local notation "Axes" P:arg p:arg U:arg => MarkedMaterialCubicAxes p U ChartSpace (Velocities P)
-local notation "«D»₄" => (n-1-96*96)
+local notation "D₄" => (n-1-96*96)
 local notation "Directions" => (Fin 4 → RealRowCoordinates Cov)
 local notation "RawDim" => Module.finrank ℝ Raw
-local notation "Fee" k:arg => (k<RawDim+4*«D»₄)
+local notation "Fee" k:arg => (k<RawDim+4*D₄)
 
 local notation "RegSpace" P:arg s:arg => Submodule.span ℝ (Set.range (MaterialKernelPatch.cubicBeta P s))
 local notation "RightAxes" piv:arg => AmbientRightFrameAxes piv 96
@@ -266,12 +270,12 @@ theorem MaterialKernelPatch.all_original_frame_charts
   P.variable_right_frame_charts b imm piv (fun planes R => P.all_four_projection b g tail imm hf hflag hsite
     hκ geom floor numeric sw K O η installed piv planes R pick)
 
-end Patch
+end MaterialPatchProofs
 
 section Elected
 
 local notation "Directions" => (Fin 4 → RealRowCoordinates Cov)
-local notation "«D»₄" => (n-1-96*96)
+local notation "D₄" => (n-1-96*96)
 local notation "RawDim" => Module.finrank ℝ Raw
 local notation "Ωold" => materialSpray (f := f)
 local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
@@ -302,22 +306,22 @@ theorem elect_material_four_frame_fiber {F : Type*} [Countable F]
         (∀ j,IsOpen (U j) ∧ ContMDiffOn 𝓘(ℝ,ChartSpace) MarkModel ∞ (μ j) (U j)) ∧
         (∀ k : Marks,∃ j : ↥centers,∃ x∈U j,∃ l : L j,sprayMark ord (μ j x)=k ∧
           (q,x)∈(charts j l).rawSource) ∧
-        ∀ (T : Set (Fin 4 → RealChartSpace «D»₄)) (φ : (Fin 4 → RealChartSpace «D»₄) → Directions)
-          (x : Fin 4 → RealChartSpace «D»₄),IsOpen T → x∈T → ContDiffAt ℝ ∞ φ x →
+        ∀ (T : Set (Fin 4 → RealChartSpace D₄)) (φ : (Fin 4 → RealChartSpace D₄) → Directions)
+          (x : Fin 4 → RealChartSpace D₄),IsOpen T → x∈T → ContDiffAt ℝ ∞ φ x →
           Injective (fderiv ℝ φ x) → ∃ w∈T,∀ j l e,(q,φ w)∉(charts j l).ambientFailures b (piv e) univ imm := by
   obtain ⟨a,ha,physical,centers,U,μ,chartSmooth,_,represented,patches⟩ := atlas
   choose L count charts source using patches
   letI : ∀ j,Countable (L j) := count
   let Index := (j : ↥centers) × (L j × F)
   let S := fun i : Index => (charts i.1 i.2.1).ambientFailures b (piv i.2.2) univ imm
-  have covers (i : Index) : smoothImagesIn (S i) univ (fun k => k<RawDim+4*«D»₄) :=
+  have covers (i : Index) : smoothImagesIn (S i) univ (fun k => k<RawDim+4*D₄) :=
     (charts i.1 i.2.1).all_original_frame_charts b g tail imm hf hflag hsite hκ geom floor
       numeric sw K O η installed (piv i.2.2) pick
   have fibers := ae_direction_outside_union S covers
   let e := materialRawDecode (n := n)
-  let near : Set Parameter := V ∩ e ⁻¹' Metric.ball (0:Raw) a
-  have hnear : IsOpen near := openV.inter (Metric.isOpen_ball.preimage e.continuous)
-  have h₀ : (0:Parameter)∈near := ⟨origin,by simpa only [mem_preimage,map_zero,Metric.mem_ball,dist_self] using ha⟩
+  let rawNeighborhood : Set Parameter := V ∩ e ⁻¹' Metric.ball (0:Raw) a
+  have hnear : IsOpen rawNeighborhood := openV.inter (Metric.isOpen_ball.preimage e.continuous)
+  have h₀ : (0:Parameter)∈rawNeighborhood := ⟨origin,by simpa only [mem_preimage,map_zero,Metric.mem_ball,dist_self] using ha⟩
   obtain ⟨q,hq,hext,hfiber⟩ := ((frequently_ae_mem_iff.mpr ((hnear.measure_pos volume ⟨0,h₀⟩).ne')).and_eventually
     (regular.and fibers)).exists
   refine ⟨q,a,ha,hq.1,hext,hq.2,physical _ hq.2,centers,U,μ,L,charts,chartSmooth,?_,?_⟩
