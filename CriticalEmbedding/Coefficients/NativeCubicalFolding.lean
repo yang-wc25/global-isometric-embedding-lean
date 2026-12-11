@@ -41,9 +41,8 @@ def mix (u a b : Ivl) : Ivl :=
 
 theorem continuous_mix : Continuous (fun p : Ivl × Sq => mix p.1 p.2.1 p.2.2) := by
   apply Continuous.subtype_mk
-  exact ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
-    (continuous_subtype_val.comp (continuous_fst.comp continuous_snd))).add
-    ((continuous_subtype_val.comp continuous_fst).mul (continuous_subtype_val.comp (continuous_snd.comp continuous_snd)))
+  change Continuous (fun p : Ivl × Sq => (1-(p.1:ℝ))*(p.2.1:ℝ)+(p.1:ℝ)*(p.2.2:ℝ))
+  fun_prop
 
 def leftRun (s v : Ivl) : ℝ := (1+(s:ℝ))*(v:ℝ)
 def rightRun (s v : Ivl) : ℝ := (1-(s:ℝ))+leftRun s v
@@ -53,14 +52,14 @@ def square (s : Ivl) (p : Sq) : Sq :=
    mix p.1 (clamp (leftRun s p.2)) (clamp (rightRun s p.2-1)))
 
 theorem continuous_square : Continuous (fun z : Ivl × Sq => square z.1 z.2) := by
-  have s : Continuous (fun z : Ivl × Sq => (z.1:ℝ)) := continuous_subtype_val.comp continuous_fst
-  have v : Continuous (fun z : Ivl × Sq => (z.2.2:ℝ)) := continuous_subtype_val.comp (continuous_snd.comp continuous_snd)
-  have l : Continuous (fun z : Ivl × Sq => leftRun z.1 z.2.2) := (continuous_const.add s).mul v
-  have r : Continuous (fun z : Ivl × Sq => rightRun z.1 z.2.2) := (continuous_const.sub s).add l
-  have u : Continuous (fun z : Ivl × Sq => z.2.1) := continuous_fst.comp continuous_snd
-  exact (continuous_mix.comp (u.prodMk ((continuous_clamp.comp (l.sub continuous_const)).prodMk
-    (continuous_clamp.comp r)))).prodMk
-    (continuous_mix.comp (u.prodMk ((continuous_clamp.comp l).prodMk (continuous_clamp.comp (r.sub continuous_const)))))
+  have first : Continuous (fun z : Ivl × Sq => z.2.1) := by fun_prop
+  have mixed (a b : Ivl × Sq → ℝ) (ha : Continuous a) (hb : Continuous b) :
+      Continuous (fun z : Ivl × Sq => mix z.2.1 (clamp (a z)) (clamp (b z))) :=
+    continuous_mix.comp' (first.prodMk ((continuous_clamp.comp' ha).prodMk (continuous_clamp.comp' hb)))
+  unfold square
+  apply Continuous.prodMk
+  · apply mixed <;> dsimp only [rightRun,leftRun] <;> fun_prop
+  · apply mixed <;> dsimp only [rightRun,leftRun] <;> fun_prop
 
 @[simp] theorem square_zero (p : Sq) : square 0 p=p := by
   rcases p with ⟨u,v⟩
@@ -262,11 +261,14 @@ theorem passive_class (f : Cell R X) (h : ∀ p,BodyBoundary p → f p=b) :
   apply Quotient.sound
   let move (z : Ivl × (Option (Option R) → Ivl)) : Body R :=
     (square z.1 (unpack z.2).1,(unpack z.2).2)
-  have cm : Continuous move :=
-    (continuous_square.comp (continuous_fst.prodMk (continuous_fst.comp (continuous_unpack.comp continuous_snd)))).prodMk
-      (continuous_snd.comp (continuous_unpack.comp continuous_snd))
-  refine ⟨{toContinuousMap := f.comp ⟨move,cm⟩,map_zero_left := ?_,map_one_left := fun _ => rfl,
-    prop' := ?_}⟩
+  have hu : Continuous (fun z : Ivl × (Option (Option R) → Ivl) => unpack z.2) :=
+    continuous_unpack.comp' continuous_snd
+  have cm : Continuous move := (continuous_square.comp' (continuous_fst.prodMk hu.fst)).prodMk hu.snd
+  refine ⟨{
+    toContinuousMap := f.comp ⟨move,cm⟩
+    map_zero_left := ?_
+    map_one_left := fun _ => rfl
+    prop' := ?_ }⟩
   · intro u
     change f (square 0 (unpack u).1,(unpack u).2)=f (unpack u)
     rw [square_zero,Prod.mk.eta]
@@ -281,8 +283,13 @@ theorem passive_class (f : Cell R X) (h : ∀ p,BodyBoundary p → f p=b) :
 /-- For instance, fixing any passive coordinate gives this literal
 restriction of the same full cubical map, before and after folding. -/
 def passiveSlice (f : Cell (Option R) X) (v : Ivl) : Cell R X :=
-  f.comp ⟨fun p => (p.1,fun i => i.elim v p.2),continuous_fst.prodMk (continuous_pi fun i =>
-    Option.rec continuous_const (fun j => (continuous_apply j).comp continuous_snd) i)⟩
+  f.comp ⟨fun p : Body R => (p.1,fun i : Option R => i.elim v p.2),by
+    apply Continuous.prodMk continuous_fst
+    apply continuous_pi
+    intro i
+    cases i with
+    | none => exact continuous_const
+    | some j => exact (continuous_apply j).comp' continuous_snd⟩
 
 theorem passiveSlice_folded (f : Cell (Option R) X) (v : Ivl) :
     passiveSlice (folded f) v=folded (passiveSlice f v) := rfl
@@ -294,10 +301,15 @@ theorem surviving_faces_equal (f : Cell R X) (h : Foldable f b)
     edgeClass (folded f) (folded_ok f h) .left=edgeClass (folded f) (folded_ok f h) .right := by
   apply Quotient.sound
   let move (z : Ivl × (Option R → Ivl)) : Body R := ((z.1,z.2 none),fun i => z.2 (some i))
-  have cm : Continuous move := (continuous_fst.prodMk ((continuous_apply none).comp continuous_snd)).prodMk
-    (continuous_pi fun i => (continuous_apply (some i)).comp continuous_snd)
-  refine ⟨{toContinuousMap := (folded f).comp ⟨move,cm⟩,map_zero_left := fun _ => rfl,
-    map_one_left := fun _ => rfl,prop' := ?_}⟩
+  have cm : Continuous move := by
+    dsimp only [move]
+    exact (continuous_fst.prodMk ((continuous_apply none).comp' continuous_snd)).prodMk
+      (continuous_pi fun i => (continuous_apply (some i)).comp' continuous_snd)
+  refine ⟨{
+    toContinuousMap := (folded f).comp ⟨move,cm⟩
+    map_zero_left := fun _ => rfl
+    map_one_left := fun _ => rfl
+    prop' := ?_ }⟩
   intro t u rim
   have endValue := (edgeLoop (folded f) (folded_ok f h) .left).boundary u rim
   refine Eq.trans ?_ endValue.symm
@@ -311,7 +323,9 @@ theorem surviving_faces_equal (f : Cell R X) (h : Foldable f b)
     · change f (square 1 (t,u none),_)=b
       rw [one,square_one_top]
       exact h.1 _ (Or.inr rfl) (Or.inr rfl) _
-  | some i => exact passive _ _ ⟨i,hi⟩
+  | some i =>
+    change f (square 1 (t,u none),fun j => u (some j))=b
+    exact passive _ _ ⟨i,hi⟩
 
 /-- The oriented boundary relation for the last two axes left by the
 folding induction. Multiplication uses Mathlib's composition order. -/
