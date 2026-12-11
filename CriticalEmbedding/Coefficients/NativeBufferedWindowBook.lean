@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeElectedWholeWindow
 import CriticalEmbedding.Coefficients.NativeCarriedHarmonicElection
+import CriticalEmbedding.Coefficients.NativeHarmonicIndexTransport
 import CriticalEmbedding.Coefficients.NativeFundedCovectorPrices
 import CriticalEmbedding.Coefficients.NativeElectedInitialCharge
 import CriticalEmbedding.Coefficients.NativeFundedPrefixElection
@@ -122,9 +123,11 @@ local notation "Φ" => solvedScalarFamily (CoupledQuint.measuring pos «D».name
   restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x) ε
 
 variable (held : ℝ)
-local notation "data" =>
-  ({ (originalPulseRecipe «D» raw z m ρ θ ds ε held weight) with
-      amplitude := fun i => physicalDonorWeight σ siteTarget held i.castSucc } : Recipe M «D».beforePulse 4)
+private abbrev bufferedPaymentRecipe (c : ℝ) : Recipe M «D».beforePulse 4 := ({ (originalPulseRecipe «D» raw z m ρ θ ds ε c weight) with
+  amplitude := fun i => physicalDonorWeight σ siteTarget c i.castSucc } : Recipe M «D».beforePulse 4)
+
+local notation "data" => bufferedPaymentRecipe («D»:=«D») (raw:=raw) (z:=z) (m:=m)
+  (ρ:=ρ) (θ:=θ) (ds:=ds) (ε:=ε) (weight:=weight) (σ:=σ) held
 local notation "memWeak" => (fun (j : Fin 4) (x : M) _ => fields.2.2.2.1 j x)
 local notation "bounded" => (fun i x => (fields.2.1 i x).2)
 local notation "unitWeak" => fields.2.2.2.2.1
@@ -132,16 +135,16 @@ local notation "unitWeak" => fields.2.2.2.2.1
 variable (h₇ : 7≤n) (chart : OpenPartialHomeomorph M Model) (U K : Set Model)
   (J : ℕ) (upper lower price fund : ℝ)
 local notation "pull" => (chart.symm : Model → M)
-local notation "room" => inventory_target_size «D» h₇
+local notation "room" => inventory_target_size «D»
 local notation "H₀" => terminalDebitChartData (Debit (fun _ => 1) 1 1 held) pull
-local notation "fundPlan" => nativeInvoicePlan (N:=N) «D» z m raw pull ε ψ H₀
+local notation "fundPlan" => nativeInvoicePlan («N»:=N) «D» z m raw pull ε ψ H₀
 local notation "invRate" => (2^(J+1)*price*GlobalEmbedding.Continuation.slowInverseMajorant
   ((ordinaryReserves upper lower («D».beforePulse+1)).2^2)⁻¹ (2^(J+1)*price^2) (J+1))
 
 variable (u : M → Amb) (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (s : ℝ)
   (hu : ContMDiff IM 𝓘(ℝ,Amb) ∞ u) (hv : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
   (hi : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) u x)) (door : ProjectionDoor (n:=n) f u)
-  (width : Fin «D».beforePulse → Scale) (p e : Scale) (slope cap : ℝ)
+  (width : Fin «D».beforePulse → Installation.FiniteInstallationFamily.Scale) (p e : Installation.FiniteInstallationFamily.Scale) (slope cap : ℝ)
 local notation "v" => inventoryHeight «D» height
 local notation "cols" => actualGraphColumns data f u v s hi door weak memWeak
 local notation "F" => referenceGraph u v s
@@ -162,9 +165,9 @@ local notation "size" => paidHistoryStrength «D» σ held (fun x => (speed x).v
 local notation "physical" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
 local notation "paid" => criticalHistoryColumns «D» h₇ cols
 local notation "lastMap" => historyMap (n:=n) data paid physical width α p up («D».beforePulse+1)
-local notation "preChart" => ordinaryPrefix (n:=n) (data.inChart chart) (cols.inChart chart)
+local notation "preChart" => ordinaryPrefix (n:=n) ((data).inChart chart) ((cols).inChart chart)
   (F ∘ pull) width α «D».beforePulse
-local notation "post" => pulseStep (n:=n) (data.inChart chart) (cols.inChart chart) preChart p up
+local notation "post" => pulseStep (n:=n) ((data).inChart chart) ((cols).inChart chart) preChart p up
 
 
 variable {h₇ chart U K J upper lower price fund core copies held}
@@ -173,16 +176,16 @@ variable {«ι» : Type*} [Fintype «ι»] {atlas : BufferedScalarAtlas «ι» n
 local notation "collar" => PrefixChartCollars atlas «D».beforePulse
 local notation "K₀" i:arg => tsupport (atlas.cutoff i)
 
-private theorem indexed_jet_budget {a b : ℕ} (h : a=b) {J : ℕ} {p : Scale} {U K : Set Model}
-    {F : Model → CriticalEmbedding.E a} {A : ℝ} (bound : JetBudget J p U K F A) :
-    JetBudget J p U K (fun y => blockIndexIsometry h (F y)) A := by
+private theorem indexed_jet_budget {a b : ℕ} (h : a=b) {J : ℕ} {p : Installation.FiniteInstallationFamily.Scale} {U K : Set Model}
+    {fieldMap : Model → CriticalEmbedding.E a} {A : ℝ} (bound : JetBudget J p U K fieldMap A) :
+    JetBudget J p U K (fun y => blockIndexIsometry h (fieldMap y)) A := by
   subst b
   exact bound
 
 private theorem actual_pulse_below_base {m k : ℕ} (U : PrefixChartCollars atlas m)
-    (data : Recipe M m k) (bank : InitialColumns M (criticalDim n) m k) (F : M → Target)
-    (J : ℕ) (t : Fin (m+1) → ℝ) (τ target A : ℝ) (base : Scale) (width : Fin m → Scale) (p e : Scale)
-    (h : NativePrefixPayment U data bank F J t τ target A base width p e) : (p:ℝ)≤base := by
+    (recipe₀ : Recipe M m k) (bank : InitialColumns M (criticalDim n) m k) (fieldMap : M → Target)
+    (J : ℕ) (t : Fin (m+1) → ℝ) (τ target A : ℝ) (base : Installation.FiniteInstallationFamily.Scale) (width : Fin m → Installation.FiniteInstallationFamily.Scale) (p e : Installation.FiniteInstallationFamily.Scale)
+    (h : NativePrefixPayment U recipe₀ bank fieldMap J t τ target A base width p e) : (p:ℝ)≤base := by
   have narrow (j : ℕ) (hj : j≤m) : (previousWidth base width j:ℝ)≤base := by
     induction j with
     | zero => exact le_rfl
@@ -220,8 +223,8 @@ theorem elected_buffered_component_book (h₇ : 7≤n) (U : collar) (J : ℕ)
     ∀ (u : M → Amb) (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (s : ℝ)
       (hu : ContMDiff IM 𝓘(ℝ,Amb) ∞ u) (hv : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
       (hi : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) u x)) (door : ProjectionDoor (n:=n) f u),
-      ContMDiff IM 𝓘(ℝ,Target) ∞ physical → ∃ limit>(0:ℝ),∀ (base : Scale),(base:ℝ)≤limit →
-      ∀ (width : Fin «D».beforePulse → Scale) (p e : Scale) (t : Fin («D».beforePulse+1) → ℝ)
+      ContMDiff IM 𝓘(ℝ,Target) ∞ physical → ∃ limit>(0:ℝ),∀ (base : Installation.FiniteInstallationFamily.Scale),(base:ℝ)≤limit →
+      ∀ (width : Fin «D».beforePulse → Installation.FiniteInstallationFamily.Scale) (p e : Installation.FiniteInstallationFamily.Scale) (t : Fin («D».beforePulse+1) → ℝ)
         (τ target A err : ℝ), NativePrefixPayment U data paid physical J t τ target A base width p e →
         FixedPrefixChartPrices U data paid physical J t τ target A base width p upper lower stages price err →
         let slope := A/(base:ℝ)
@@ -310,8 +313,8 @@ theorem elected_buffered_window_book (h₇ : 7≤n) (U : collar) (J : ℕ)
     ∀ (u : M → Amb) (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (s : ℝ)
       (hu : ContMDiff IM 𝓘(ℝ,Amb) ∞ u) (hv : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
       (hi : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) u x)) (door : ProjectionDoor (n:=n) f u),
-      ContMDiff IM 𝓘(ℝ,Target) ∞ physical → ∃ limit>(0:ℝ),∀ (base : Scale),(base:ℝ)≤limit →
-      ∀ (width : Fin «D».beforePulse → Scale) (p e : Scale) (t : Fin («D».beforePulse+1) → ℝ)
+      ContMDiff IM 𝓘(ℝ,Target) ∞ physical → ∃ limit>(0:ℝ),∀ (base : Installation.FiniteInstallationFamily.Scale),(base:ℝ)≤limit →
+      ∀ (width : Fin «D».beforePulse → Installation.FiniteInstallationFamily.Scale) (p e : Installation.FiniteInstallationFamily.Scale) (t : Fin («D».beforePulse+1) → ℝ)
         (τ target A err : ℝ), NativePrefixPayment U data paid physical J t τ target A base width p e →
         FixedPrefixChartPrices U data paid physical J t τ target A base width p upper lower stages price err →
         let slope := A/(base:ℝ)
