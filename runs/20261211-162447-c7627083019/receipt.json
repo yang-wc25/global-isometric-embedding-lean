@@ -1,0 +1,65 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-2-1797006287078",
+  "timestamp_utc": "2026-12-11T16:25:25Z",
+  "commit_sha": "091735a7409e6219208a7551d3b1ddd8e6a04727",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 4,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.SignedNormalChainComparison"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.SignedNormalChainComparison.atVertex",
+    "CriticalEmbedding.Coefficients.SignedNormalChainComparison.start",
+    "CriticalEmbedding.Coefficients.SignedNormalChainComparison.step",
+    "CriticalEmbedding.Coefficients.SignedNormalChainComparison.stages",
+    "CriticalEmbedding.Coefficients.SignedNormalChainComparison.of_classes",
+    "CriticalEmbedding.Coefficients.SignedNormalChainComparison.comparison_deck",
+    "CriticalEmbedding.Coefficients.SignedNormalChainComparison.compare_cycle",
+    "CriticalEmbedding.Coefficients.SignedNormalChainComparison.on_rectangle"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/SignedNormalChainComparison.lean": {
+      "bytes": 7946,
+      "git_blob_sha": "79226b6a5cca1f02c94be75ba17c640d1a8e189f"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.SignedNormalChainComparison",
+      "exit_code": 1,
+      "duration_sec": 17.46,
+      "output_bytes": 1193131
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 50.78
+}
