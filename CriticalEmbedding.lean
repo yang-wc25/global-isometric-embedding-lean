@@ -2022,6 +2022,37 @@ theorem registered_cell_pencil_rows (hn : fixedDimensionThreshold ≤ n)
 
 #print axioms registered_cell_pencil_rows
 
+open Module GlobalEmbedding.Upgrade CriticalEmbedding.Phase1 CriticalEmbedding.NewBatch01
+  CriticalEmbedding.NewBatch06 in
+/-- At a live grid center the purchased row is onto. It has exactly the
+nullity of the source row, so only the source coordinates need to be
+given. Both the receiving basis and the held maps can be chosen here. -/
+theorem registered_cell_pencil_from_donor (hn : fixedDimensionThreshold ≤ n)
+    (b : Module.Basis (Fin n) ℝ X) (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (donor C : S →L[ℝ] CriticalEmbedding.E h)
+    (paid : Function.Surjective donor) (old : donor.ker ≃ₗᵢ[ℝ] X)
+    (onto : Function.Surjective C) :
+    ∃ (coordinates : C.ker ≃ₗᵢ[ℝ] X)
+      (held : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ))
+      (residual : PencilStressCoordinates n →ₗ[ℝ] CriticalEmbedding.E (n-1)),
+      ∃ rows : InstalledPencilRows j C (terminalCovectorBasis b) held residual,
+        rows.source = registeredStressCoordinates b j ∧ rows.heldTensorEntries := by
+  classical
+  have first := donor.toLinearMap.finrank_range_add_finrank_ker
+  have second := C.toLinearMap.finrank_range_add_finrank_ker
+  rw [LinearMap.range_eq_top.mpr paid,finrank_top] at first
+  rw [LinearMap.range_eq_top.mpr onto,finrank_top] at second
+  have dim : finrank ℝ C.ker = n := by
+    have same : finrank ℝ (LinearMap.ker C.toLinearMap) =
+        finrank ℝ (LinearMap.ker donor.toLinearMap) :=
+      Nat.add_left_cancel (second.trans first.symm)
+    exact same.trans (old.toLinearEquiv.finrank_eq.trans finrank_euclideanSpace_fin)
+  let coordinates : C.ker ≃ₗᵢ[ℝ] X :=
+    ((stdOrthonormalBasis ℝ C.ker).reindex (finCongr dim)).repr
+  exact ⟨coordinates,registered_cell_pencil_rows hn b j C onto coordinates⟩
+
+#print axioms registered_cell_pencil_from_donor
+
 /-- The two purchases use the same first room. Its buffered layout puts
 the grid center inside the chart, so the comparison is with the measured
 receiver matrix itself, for any installed coordinates and stress rows. -/
