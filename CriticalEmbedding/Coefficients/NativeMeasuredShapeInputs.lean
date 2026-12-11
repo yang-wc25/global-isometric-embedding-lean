@@ -18,6 +18,80 @@ open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorPro
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
+section MeasuredRecipeTransport
+
+open Endpoint Installation Installation.PolarGap Installation.FiniteInstallationFamily
+  Installation.TerminalShapeBudget Installation.TerminalMetricBudget Installation.NativeAccelerationJets
+  Installation.DonorGramJets Installation.PulseStageMetricBudget Convergence Convergence.Smoothing
+
+variable {n m k N J q : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
+local notation "X" => CriticalEmbedding.E n
+local notation "Y" => CriticalEmbedding.E N
+local notation "IM" => 𝓘(ℝ,X)
+
+variable {Reg Lab Copy Rest : Type*} [Fintype Lab] [Fintype Copy] [Fintype Rest] {d : ℕ}
+
+set_option maxHeartbeats 2400000 in
+/-- Transport the realized columns and rates while the window and chart are still arbitrary. -/
+private def measuredShapeAtActualRates
+    (w₀ : Window Reg Lab (Fin m) Copy n d N) (V : Set X)
+    (K₀ Ω₀ K Ω : Set X) (init : MainPacket.Event Lab d → ℝ)
+    (fees : FundedShapeCaps) (hist : HistoryPrices)
+    (wvalid : w₀.Valid (J+1) K₀ Ω₀ init) (wfees : fees.Holds w₀) (wcovers : hist.Covers w₀)
+    (openV : IsOpen V) (vobs : V ⊆ w₀.observations)
+    (subset : Ω ⊆ Ω₀) (within : MapsTo w₀.point V Ω) (withinK : MapsTo w₀.point V K)
+    (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Rest)) (recipe : Recipe M m k) (χ : Fin m→M→ℝ)
+    (initial : M→Y) (S : ∀ x,CriticalEmbedding.E q →ₗᵢ[ℝ] normalSpace (I:=IM) initial x)
+    (weak : Fin k→M→Y) (width : Fin m→FiniteInstallationFamily.Scale) (p : FiniteInstallationFamily.Scale) (L B a : ℝ)
+    (ha : 0<a) (column divided axes cut : ℝ≥0)
+    (e : OpenPartialHomeomorph M X) (he : e∈IsManifold.maximalAtlas IM ∞ M)
+    (op : IsOpen Ω) (target : Ω ⊆ e.target) (rle : (p:ℝ)≤1)
+    (ratio : w₀.t=(w₀.scale:ℝ)/(p:ℝ)) (hL : 0<L) (amp : w₀.μ=L*(w₀.scale:ℝ))
+    (dim : q+n=N) (bounded : ∀ i x, χ i x∈Icc (0:ℝ) 1)
+    (position : JetBudget (J+2) nativeScale w₀.domain w₀.observations (w₀.μ⁻¹ • w₀.Z) divided)
+    (bank : InitialColumns M N m k) (height : Fin m → ℝ) (u : ℝ)
+    (bankEq : recipeInitialColumns names initial S weak = bank)
+    (ordinaryEq : height = fun i => L*(width i:ℝ)) (pulseEq : u=L*(p:ℝ)) :
+    let w := workingShapeWindow w₀ V V
+    let data := strengthRecipe recipe χ w.C
+    let st := realize (n:=n) data bank initial width height p u
+    let physical := (st (m+1)).F ∘ (e.symm : X → M)
+    let cd := data.inChart e
+    let cb := bank.inChart e
+    let prior := ordinaryPrefix (n:=n) cd cb (initial ∘ (e.symm : X → M)) width height m
+    let post := pulseStep (n:=n) cd cb prior p u
+    let seedAxis := fun (i : Fin q) x => (S (e.symm x) ((EuclideanSpace.basisFun (Fin q) ℝ) i)).val
+    ∀ (ok : bank.Valid (n:=n) data initial)
+      (doors : ∀ j≤m,ProjectionDoor (n:=n) (st j).F (st (j+1)).F),
+    let frame := realizedRecipeFrame names recipe χ w.C initial S weak width height p u e.symm w.point
+      (by change (recipeInitialColumns names initial S weak).Valid (n:=n) data initial
+          rw [bankEq]; exact ok)
+      (by change ∀ j≤m, ProjectionDoor (n:=n)
+            (realize data (recipeInitialColumns names initial S weak) initial width height p u j).F
+            (realize data (recipeInitialColumns names initial S weak) initial width height p u (j+1)).F
+          rw [bankEq]; exact doors)
+    let payer : Fin m → Fin q := fun j => names.symm (.inl j)
+    PrefixChartReadings data bank initial e Ω J width p height u L B a column w.eOld →
+    recipeMaterialWindow w physical frame payer = w →
+    (∀ j y, y∈V ∩ tsupport (w.b j) → χ j (e.symm (w.point y))=1) →
+    (∀ i,ContDiffOn ℝ ∞ (post.read (seedAxis i)) Ω ∧
+      WeightedJetBound J p Ω (post.read (seedAxis i)) axes) →
+    (∀ i,JetBudget J p Ω (w.point '' w.observations) (χ i ∘ (e.symm : X→M)) cut) →
+    (∀ i,ContDiffOn ℝ ∞ (cd.phase i) Ω) → ContDiffOn ℝ ∞ cd.pulsePhase Ω →
+    ∀ (reached : X→Y) (offset : Y),
+    EqOn reached (fun y => (w₀.old+w₀.Z) y-offset) w₀.domain →
+    ContDiffOn ℝ ∞ reached V →
+    ShapeInputs J K Ω init (fundedShapePrices fees hist J m q B a ha column divided axes cut) w frame := by
+  subst bank
+  subst height
+  subst u
+  exact funded_recipe_shape_inputs (J:=J) w₀ V K₀ Ω₀ K Ω init fees hist wvalid wfees wcovers
+    openV vobs subset within withinK names recipe χ initial S weak width p L B a ha column divided
+    axes cut e he op target rle ratio hL amp dim bounded position
+
+end MeasuredRecipeTransport
+
 open SliceCoordinates Stress NativeStress Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
   Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
   Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
@@ -347,14 +421,18 @@ theorem funded_measured_shape_in_room (a : M) (center : Model) (start : Local) (
       (Metric.ball_subset_ball shrink hx))).1
   have mapsK : MapsTo w₀.point V K := fun _ hx => Metric.ball_subset_closedBall hx
   have mapsO : MapsTo w₀.point V Ω := fun _ hy => normRoom (mapsK hy)
-  have seen : V⊆w₀.observations := by
-    intro y hy
-    have hy' := mapsO hy
-    have paid₀ := rooms.supported a (w₀.point y) (Metric.ball_subset_closedBall
-      (Metric.ball_subset_ball shrink hy'))
-    exact subset_tsupport _ (paid₀.2.1.trans_ne one_ne_zero)
-  have openV : IsOpen V :=
-    Metric.isOpen_ball.preimage (continuous_const.add (continuous_const.smul continuous_id))
+  have cutRoom : Ω ⊆ tsupport (atlas.cutoff i) := by
+    intro x hx
+    have h := rooms.supported a x
+      (Metric.ball_subset_closedBall (Metric.ball_subset_ball shrink hx))
+    exact subset_tsupport _ (h.2.1.trans_ne one_ne_zero)
+  have seen : V ⊆ w₀.observations := by
+    change V ⊆ w₀.point ⁻¹' tsupport (atlas.cutoff i)
+    exact fun _ hy => cutRoom (mapsO hy)
+  have pointCont : Continuous w₀.point := by
+    change Continuous (fun y : Model => w₀.center + (w₀.scale:ℝ) • y)
+    exact continuous_const.add (continuous_const.smul continuous_id)
+  have openV : IsOpen V := Metric.isOpen_ball.preimage pointCont
   have smoothC := (contMDiffOn_symm_of_mem_maximalAtlas (atlas.smoothChart i)).mono (sub.trans (U.patch_target i))
   have phasePaid := contMDiff_pi_module_iff.mp solve.2.1
   have φ (r : Fin bCount) : ContDiffOn ℝ ∞ (cd.phase r) Ω :=
@@ -386,35 +464,17 @@ theorem funded_measured_shape_in_room (a : M) (center : Model) (start : Local) (
     (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) i a center start V
   have nativeSm := localized_centered_smooth (atlas:=atlas) (i:=i) smoothEnd center terminalWidth
     (fun x hx => U.patch_target i (sub (mapsO hx)))
-  have assemble := funded_recipe_shape_inputs (J:=j) w₀ V (tsupport (atlas.cutoff i)) (U.patch i) K Ω
+  refine ⟨measuredShapeAtActualRates (J:=j) w₀ V (tsupport (atlas.cutoff i)) (U.patch i) K Ω
     (fun _ => charge) fees hist (original_window_lower_order hValid order) hFees hCovered
     openV seen sub mapsO mapsK names (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) fraction
     physical (seeds.critical a) (paid).weak width pulseWidth L B₀ low hlow column divided axes 2
     e (atlas.smoothChart i) Metric.isOpen_ball (sub.trans (U.patch_target i)) oneP ratio hL rateT dim
     (fun r x => donorFraction_range χ ranged upperSiteLabel r.castSucc x) cost₀
-  change Nonempty (ShapeInputs j K Ω _ _ w (measuredPolarFrame «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
-  place.smooth hh place.immersive place.door rooms names seeds width α pulseWidth αp doors a (pull i) w.point))
-  have same := seeds.critical_columns a
-  rw [←rateO,←rateP] at assemble
-  have ok : (recipeInitialColumns names physical (seeds.critical a) (paid).weak).Valid (n:=n) innerData physical := by
-    rw [same]
-    exact critValid
-  have doorAt : ∀ l≤bCount,ProjectionDoor (n:=n)
-      (realize innerData (recipeInitialColumns names physical (seeds.critical a) (paid).weak)
-        physical width α pulseWidth αp l).F
-      (realize innerData (recipeInitialColumns names physical (seeds.critical a) (paid).weak)
-        physical width α pulseWidth αp (l+1)).F := by
-    rw [same]
-    exact critDoors
-  have after := assemble ok doorAt
-  unfold measuredPolarFrame at fixed ⊢
-  refine ⟨after ?_ ?_ ?_ ?_ cut φ pulseRegular (nativePosition (Fout ∘ (pull i)) center terminalWidth)
+    paid α αp (seeds.critical_columns a) rateO rateP critValid critDoors
+    lowerReads fixed ?_ ax cut φ pulseRegular (nativePosition (Fout ∘ (pull i)) center terminalWidth)
     ((w₀.scale:ℝ)⁻¹ • (Fout-pre) ((pull i) center)) hCenter nativeSm⟩
-  · simpa only [same] using lowerReads
-  · simpa only [same] using fixed
-  · intro r y hy
-    exact plateau r y ⟨hValid.observed (seen hy.1),hy.2⟩
-  · simpa only [same] using ax
+  intro r y hy
+  exact plateau r y ⟨hValid.observed (seen hy.1),hy.2⟩
 
 #print axioms funded_reference_payer_plateau
 #print axioms funded_reference_recipe_eq
