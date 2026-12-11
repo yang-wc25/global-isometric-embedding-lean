@@ -91,15 +91,17 @@ def relativeCochain (n : ℕ) (P : AdjacentTracks ({q} : Set (Fiber A base)) (n+
 theorem relativeCochain_atom (n : ℕ) (P : AdjacentTracks ({q} : Set (Fiber A base)) (n+2)) (based : Normalizes P.upper q)
     (f : C(Dom (n+4),Z)) (clean : ∀ w : Rim (n+4),f w.val∈A) :
     relativeCochain q n P based (atom (native f))=sphereObstruction n P based (faceRoute A base f clean) := by
-  simp [relativeCochain,relativeValue,atom,native_read,clean]
+  simp only [relativeCochain,atom,Finsupp.linearCombination_single,one_smul,native_read]
+  rw [relativeValue,dif_pos clean]
 
 theorem relativeCochain_inside (n : ℕ) (P : AdjacentTracks ({q} : Set (Fiber A base)) (n+2))
     (based : Normalizes P.upper q) (fixed : HoldsBased P.upper q) (c : SingularChain Z (n+3)) (inside : c∈TwoOpenExcision.inside Z A (n+3)) :
     relativeCochain q n P based c=0 := by
   apply (Submodule.mem_bot ℤ).mp
-  refine map_supported {σ : Simplex Z (n+3) | range (TopCat.toSSetObjEquiv Z _ σ) ⊆ A} ⊥
+  refine map_supported (Set.ofPred fun σ : Simplex Z (n+3) => range (TopCat.toSSetObjEquiv Z _ σ) ⊆ A) ⊥
     (relativeCochain q n P based) ?_ c inside
   intro σ hσ
+  change range (TopCat.toSSetObjEquiv Z _ σ) ⊆ A at hσ
   let f := TopCat.toSSetObjEquiv Z _ σ
   have clean (v : Dom (n+4)) : f v∈A := hσ ⟨v,rfl⟩
   let w := vertex (n+3)
@@ -118,7 +120,8 @@ theorem relativeCochain_facet_sum (n : ℕ) (P : AdjacentTracks ({q} : Set (Fibe
   let f := TopCat.toSSetObjEquiv Z _ σ
   have faces (i : Fin (n+5)) (j : Fin (n+4)) v : f (faceMap i (faceMap j v))∈A := by
     have c := clean i j v
-    simpa only [singular_coface] using c
+    simp only [singular_coface] at c
+    exact c
   let ctr := vertex (n+4)
   obtain ⟨F,common⟩ := common_ridge_routes f faces ctr (chosenTail base (f ctr))
   have eq (i : Fin (n+5)) : relativeCochain q n P based (atom ((TopCat.toSSet.obj Z).δ i σ))=
@@ -158,5 +161,9 @@ theorem relative_bounds_zero (n : ℕ) (P : AdjacentTracks ({q} : Set (Fiber A b
 #print axioms ridge_obstruction_cancel
 #print axioms relativeCochain_facet_sum
 #print axioms relative_bounds_zero
+
+#print axioms faceRoute_change_center
+#print axioms relativeCochain_atom
+#print axioms relativeCochain_inside
 
 end CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces
