@@ -72,6 +72,7 @@ private theorem integral_move {Y : TopCat.{0}} (A : Set Y) {k : ℕ}
   | succ k =>
     have h := assignedPrism_succ P y
     have closed : differential Y k y=0 := by
+      change (complex Y).d (k+1) k y=0 at hy
       rw [complex_d] at hy
       exact hy
     simpa only [closed,map_zero,zero_add] using h
@@ -99,7 +100,7 @@ theorem integral_deletion_isIso {Y : TopCat.{0}} {B : ℕ} (A : Set Y) (remove :
     obtain ⟨a,ha⟩ := kept
     refine ⟨a,?_⟩
     change differential Y k (push (embed A) (k+1) a)=push (embed A) k x
-    rw [ha,lastChain_differential,eq]
+    rw [ha,lastChain_differential P b,eq]
     apply lastChain_inside P.lower P.lower_fixed
     rw [←range_push]
     exact ⟨x,rfl⟩
@@ -130,8 +131,8 @@ private theorem signedTrackPrism_project {Y : TopCat.{0}} {k : ℕ} (τ : Y ⟶ 
 
 private theorem signed_track_identity {Y : TopCat.{0}} {A : Set Y} {k : ℕ} (τ : Y ⟶ Y)
     (P : DeckTracks τ A (k+1)) (a : ChainGroup τ (k+1)) :
-    a=signedTrackPrism τ P.tracks.lower P.lower_commute (boundary τ k a)+
-      boundary τ (k+1) (signedTrackPrism τ P.tracks.upper P.upper_commute a)+
+    a=signedTrackPrism τ P.tracks.lower P.lower_commute (SignedSingular.boundary τ k a)+
+      SignedSingular.boundary τ (k+1) (signedTrackPrism τ P.tracks.upper P.upper_commute a)+
         signedLast τ P.tracks.upper P.upper_commute a := by
   obtain ⟨c,rfl⟩ := projection_surjective τ (k+1) a
   rw [boundary_project,signedTrackPrism_project,signedTrackPrism_project,boundary_project,signedLast_project,
@@ -140,7 +141,7 @@ private theorem signed_track_identity {Y : TopCat.{0}} {A : Set Y} {k : ℕ} (τ
 
 private theorem signed_track_identity_zero {Y : TopCat.{0}} {A : Set Y} (τ : Y ⟶ Y)
     (P : DeckTracks τ A 0) (a : ChainGroup τ 0) :
-    a=boundary τ 0 (signedTrackPrism τ P.tracks.upper P.upper_commute a)+
+    a=SignedSingular.boundary τ 0 (signedTrackPrism τ P.tracks.upper P.upper_commute a)+
       signedLast τ P.tracks.upper P.upper_commute a := by
   obtain ⟨c,rfl⟩ := projection_surjective τ 0 a
   rw [signedTrackPrism_project,boundary_project,signedLast_project,←map_add]
@@ -148,10 +149,10 @@ private theorem signed_track_identity_zero {Y : TopCat.{0}} {A : Set Y} (τ : Y 
 
 private theorem signed_last_boundary {Y : TopCat.{0}} {A : Set Y} {k : ℕ} (τ : Y ⟶ Y)
     (P : DeckTracks τ A (k+1)) (a : ChainGroup τ (k+1)) :
-    boundary τ k (signedLast τ P.tracks.upper P.upper_commute a)=
-      signedLast τ P.tracks.lower P.lower_commute (boundary τ k a) := by
+    SignedSingular.boundary τ k (signedLast τ P.tracks.upper P.upper_commute a)=
+      signedLast τ P.tracks.lower P.lower_commute (SignedSingular.boundary τ k a) := by
   obtain ⟨c,rfl⟩ := projection_surjective τ (k+1) a
-  rw [signedLast_project,boundary_project,lastChain_differential,boundary_project,signedLast_project]
+  rw [signedLast_project,boundary_project,lastChain_differential P.tracks c,boundary_project,signedLast_project]
 
 private theorem signed_last_supported {Y : TopCat.{0}} {k : ℕ} {A : Set Y} (τ : Y ⟶ Y)
     (P : DeckTracks τ A k) (y : ChainGroup τ k) :
@@ -168,12 +169,15 @@ private theorem signed_last_fixed {Y : TopCat.{0}} {k : ℕ} (τ : Y ⟶ Y) (A :
 
 private theorem signed_move {Y : TopCat.{0}} {k : ℕ} {A : Set Y} (τ : Y ⟶ Y)
     (P : DeckTracks τ A k) (y : ChainGroup τ k) (hy : (SignedChainComplex.complex τ).d k (k-1) y=0) :
-    y=boundary τ k (signedTrackPrism τ P.tracks.upper P.upper_commute y)+
+    y=SignedSingular.boundary τ k (signedTrackPrism τ P.tracks.upper P.upper_commute y)+
       signedLast τ P.tracks.upper P.upper_commute y := by
   cases k with
   | zero => exact signed_track_identity_zero τ P y
   | succ k =>
-    have closed : boundary τ k y=0 := by rw [SignedChainComplex.complex_d] at hy; exact hy
+    have closed : SignedSingular.boundary τ k y=0 := by
+      change (SignedChainComplex.complex τ).d (k+1) k y=0 at hy
+      rw [SignedChainComplex.complex_d] at hy
+      exact hy
     simpa only [closed,map_zero,zero_add] using signed_track_identity τ P y
 
 /-- The induced inclusion on original signed homology. Signed cycles
@@ -193,17 +197,17 @@ theorem signed_deletion_isIso_of_tracks {Y : TopCat.{0}} (τ : Y ⟶ Y) (A : Set
     obtain ⟨x,hx⟩ := kept
     refine ⟨signedTrackPrism τ Pk.tracks.upper Pk.upper_commute y,x,?_⟩
     rw [SignedChainComplex.complex_d]
-    change y=boundary τ k _+SignedSubspaceChains.extension τ A iA k x
+    change y=SignedSingular.boundary τ k (signedTrackPrism τ Pk.tracks.upper Pk.upper_commute y)+SignedSubspaceChains.extension τ A iA k x
     rw [hx]
     exact signed_move τ Pk y hy
   · intro b x eq
     rw [SignedChainComplex.complex_d] at eq ⊢
-    change boundary τ k b=SignedSubspaceChains.extension τ A iA k x at eq
+    change SignedSingular.boundary τ k b=SignedSubspaceChains.extension τ A iA k x at eq
     have kept := signed_last_supported τ Pk₁ b
     rw [←SignedSubspaceChains.range_extension τ A iA] at kept
     obtain ⟨a,ha⟩ := kept
     refine ⟨a,?_⟩
-    change boundary τ k (SignedSubspaceChains.extension τ A iA (k+1) a)=SignedSubspaceChains.extension τ A iA k x
+    change SignedSingular.boundary τ k (SignedSubspaceChains.extension τ A iA (k+1) a)=SignedSubspaceChains.extension τ A iA k x
     rw [ha,signed_last_boundary,eq]
     apply signed_last_fixed τ A Pk₁.tracks.lower Pk₁.lower_commute Pk₁.tracks.lower_fixed
     rw [←SignedSubspaceChains.range_extension τ A iA]
