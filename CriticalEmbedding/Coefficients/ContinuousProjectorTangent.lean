@@ -21,7 +21,7 @@ variable {n h : ℕ} {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (A : Matrix (OldLine n) (Fin (n/20)) ℤ) (b : Basis (Fin h) ℝ E) (j : Fin h) (k : ProjectorModel n h)
 local notation "M₀" => chartMark A b j k
 local notation "L₀" => markLine A M₀
-local notation "left₀" => chartLeft b j k.2
+local notation "left₀" => chartLeft b j (Prod.snd k)
 local notation "Ang" => (Fin (n/20) → ℝ)
 local notation "Dl" => fderiv ℝ (normalizedMarkLift (n := n) b j) k
 
@@ -39,11 +39,11 @@ theorem line_with_pivot (r : L₀) : r=b.repr r.val j • chartLeftElement A b j
   exact hs.symm.trans (congrArg (fun t : ℝ => t • left₀) who)
 
 theorem tangentFrame_left (v : ProjectorModel n h) :
-    (chartTangentEquiv A b j k v).2 (chartLeftElement A b j k)=L₀.mkQ (Dl v).2 := by
+    (chartTangentEquiv A b j k v).2 (chartLeftElement A b j k)=(L₀).mkQ (Dl v).2 := by
   have read := congrArg Prod.snd (chartTangent_coordinates A b j k v)
   let e := lineCoordinate L₀ left₀ (chartLeft_ne b j k.2) (chartMark_line A b j k)
   have unit : e.symm 1=chartLeftElement A b j k := Subtype.ext (lineCoordinate_unit L₀ left₀ _ _)
-  change (chartTangentEquiv A b j k v).2 (e.symm 1)=L₀.mkQ (Dl v).2 at read
+  change (chartTangentEquiv A b j k v).2 (e.symm 1)=(L₀).mkQ (Dl v).2 at read
   rwa [unit] at read
 
 theorem tangentFrame_angle (v : ProjectorModel n h) :
@@ -57,8 +57,7 @@ theorem tangentFrame_read (v : ProjectorModel n h) (i t : Fin h) :
   let tangent := chartTangentEquiv A b j k v
   change b.repr (quotientLift A M₀ (tangent.2 (projectedLine A M₀ (b i)))) t=_
   rw [line_with_pivot A b j k (projectedLine A M₀ (b i)),map_smul,tangentFrame_left,
-    map_smul,quotientLift_mk,map_smul,Finsupp.smul_apply,smul_eq_mul]
-  rfl
+    map_smul,quotientLift_mk,map_smul,Finsupp.smul_apply,smul_eq_mul] <;> rfl
 
 theorem tangentFrame_continuous (v : ProjectorModel n h) :
     Continuous (fun u : ProjectorModel n h => tangentProbe A b (chartMark A b j u) (chartTangentEquiv A b j u v)) := by
