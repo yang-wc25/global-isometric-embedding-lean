@@ -1,0 +1,143 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-2-1796977623799",
+  "timestamp_utc": "2026-12-11T08:29:37Z",
+  "commit_sha": "ca3b608d6693588cd8ab8df39a7ffc9685ef0b11",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 9,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.PrimaryGaussianRecursion"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.entryTaylor_eval",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.entryTaylor_degree",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.polyApply_add",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.polyApply_neg",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.polyApply_mul",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.constMatrix_coeff",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.rowDegree_zero",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.rowDegree_mono",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.rowDegree_add",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.rowDegree_neg",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.polyApply_degree",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.constMatrix_degree",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.complementaryMatrix_spec",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.complementary_polynomial",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.linearPhaseRow_degree",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.envelopeRow_add",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.envelopeRow_degree",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.matrixTaylor_degree",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.higherStress_degree",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.apply_rankOne",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.rankOne_degree",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.drift_column",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.firstStress_add",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.firstStress_degree",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.firstStress_rankOne",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.firstStress_null",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.firstStress_conjugate",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.conjugate_drift_of_interpolation",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.stressOperators_degree",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.coefficientRow_degree",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.finite_forcing_degrees",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.transportCoefficients_length",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.actual_stress_transport_coefficients",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.waveValue_eq_surviving_tails",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.observedTail_step",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.observedStress_factor",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.physicalKernelSymbol_fderiv_real",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.physical_kernel_transport_factor",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.frechetTaylor_eq_ray",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.divided_ray_entry_price",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.matrixTaylor_eval",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.divided_matrix_entry_price",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.pivotComplement_spec",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.pivotComplement_smooth",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.slicePrimitive_scale",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.cartesianPrimitive_scale",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.transportPair_scale",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.rankOne_scale",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.polyApply_scale",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.normalizeHistory_length",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.normalized_coefficientRow",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.normalizedParts_eq_raw",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.normalizedCoefficients_length",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.normalizedCoefficients_eq_raw",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.stressOperators_scale",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.materialCoefficients_length",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.materialCoefficients_eval",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.materialCoefficients_smooth",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.matrixTail_price",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.observedTail_three_matrices",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.matrixTail_of_segment",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.observedTail_native_bound",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.polynomial_box_price",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.compact_polynomial_column_price",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.finite_observer_stress_price",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.materialStressOperator_physical",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.materialStressOperator_smooth",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_compact_transport_amplitude",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.normalizedCoefficients_congr",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.prepaid_chirped_stress_price",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.spatial_diagonal_jet",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.affine_source_tensor_jet",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.segment_average_spatial_jet",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.spatialRayIntegrand_smooth",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.matrixTail_eq_spatial_integral",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.matrixTail_spatial_jet",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.observedTail_spatial_jet",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.polynomial_box_spatial_jet",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.compact_column_spatial_jet",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.finite_stress_spatial_jet",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.spatial_jet_in_physical_coordinates",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_segment_matrix_extension",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.local_wave_physical_jet",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_compact_transport_spatial_jet",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.prepaid_chirped_spatial_stress",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.native_spatial_dilation_price"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/PrimaryGaussianRecursion.lean": {
+      "bytes": 169648,
+      "git_blob_sha": "2c637ae7e86c107c318c3c4fdde7769c36baf866"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.PrimaryGaussianRecursion",
+      "exit_code": 1,
+      "duration_sec": 118.03,
+      "output_bytes": 1508553
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 168.78
+}
