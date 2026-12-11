@@ -753,9 +753,11 @@ theorem exists_original_cell_growing_ground (hr : 4 ≤ r) (basis : Module.Basis
   have sectionCont := atBase.2.1.continuousAt.comp rawCont
   have «near» : ∀ᶠ x in 𝓝 x₀, x ∈ «D».domain ∧ raw x ∈ ball (raw x₀) budget ∧
       x ∈ ball x₀ (r₀/4) ∧ c.sectionPoint (raw x) ∈ ball o.2 (r₀/4) := by
-    filter_upwards [«D».openDomain.mem_nhds hx, rawCont.preimage_mem_nhds (ball_mem_nhds _ hb),
+    have rawBall := ball_mem_nhds (raw x₀) hb
+    have sectionBall := ball_mem_nhds o.2 (show 0 < r₀/4 by positivity)
+    filter_upwards [«D».openDomain.mem_nhds hx, rawCont.preimage_mem_nhds rawBall,
       ball_mem_nhds x₀ (show 0 < r₀/4 by positivity),
-      sectionCont.preimage_mem_nhds (ball_mem_nhds _ (show 0 < r₀/4 by positivity))] with x h₁ h₂ h₃ h₄
+      sectionCont.preimage_mem_nhds sectionBall] with x h₁ h₂ h₃ h₄
     exact ⟨h₁,h₂,h₃,h₄⟩
   obtain ⟨ε,ep,window⟩ := Metric.mem_nhds_iff.mp «near»
   refine ⟨c,smooth,cost,T,ε,ep,min h c.scale,lt_min hpos cap,min_le_right _ _,cut,degree,?_⟩
