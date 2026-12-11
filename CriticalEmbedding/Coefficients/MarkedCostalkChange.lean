@@ -66,14 +66,14 @@ theorem overlap_orientation (q : DiscriminantOrientationTransitions.Common H J)
     (c : ℕ) (pos : 0<c) (dim : Module.finrank ℝ V=c) (dim' : Module.finrank ℝ V'=c)
     (x : costalk G q.val c) :
     orientation J G hJ c pos dim' (DiscriminantOrientationTransitions.second H J q) x=
-      transport D.toLinearEquiv (orientation H G hH c pos dim (DiscriminantOrientationTransitions.first H J q) x) := by
+      IncidenceOrientation.transport D.toLinearEquiv (orientation H G hH c pos dim (DiscriminantOrientationTransitions.first H J q) x) := by
   let first := DiscriminantOrientationTransitions.first H J q
   let second := DiscriminantOrientationTransitions.second H J q
   let W := H.chart.source∩J.chart.source
   have op : IsOpen W := H.chart.open_source.inter J.chart.open_source
-  have near : q.val∈W := ⟨q.property.1.1,q.property.2.1⟩
-  obtain ⟨H₀⟩ := recenter H first W op inter_subset_left near
-  obtain ⟨J₀⟩ := recenter J second W op inter_subset_right near
+  have hnear : q.val∈W := ⟨q.property.1.1,q.property.2.1⟩
+  obtain ⟨H₀⟩ := recenter H first W op inter_subset_left hnear
+  obtain ⟨J₀⟩ := recenter J second W op inter_subset_right hnear
   have readH (v) (hv : v∈H₀.chart.source) : v∈G ↔ (H₀.chart v).2≠0 := by
     rw [H₀.normal_coordinate,← H.normal_coordinate]
     exact hH v (H₀.source_le hv).1
@@ -83,7 +83,7 @@ theorem overlap_orientation (q : DiscriminantOrientationTransitions.Common H J)
   have eq := orientation_natural H₀ G readH J₀ readJ c pos dim dim' x
   rw [normalEquiv_eq H₀ J₀ _ D der] at eq
   exact (recentered_orientation J G hJ second J₀ readJ c pos dim' x).trans
-    (eq.trans (congrArg (transport D.toLinearEquiv)
+    (eq.trans (congrArg (IncidenceOrientation.transport D.toLinearEquiv)
       (recentered_orientation H G hH first H₀ readH c pos dim x).symm))
 
 section Mark
@@ -102,6 +102,7 @@ variable {Z Y Z' Y' : Type}
   (mGood : ∀ p∈M.chart.source,p∈G ↔ (M.chart p).2≠0)
   (nGood : ∀ p∈N.chart.source,p∈G ↔ (N.chart p).2≠0)
 
+include comm in
 /-- Comparison of two costalk elements, both constructed from a
 marked coefficient. Neither chart needs to be centered at the point
 of comparison. The two splittings are allowed arbitrary complements. -/
@@ -125,7 +126,7 @@ theorem marked_costalk_same (q : DiscriminantOrientationTransitions.Common M N)
   rw [two.apply_symm_apply]
   have derivatives := parameter_residual_change T B inv T' B' inv' t d comm R R' q.val A A' aComm r1 r2
   have h := overlap_orientation M N G mGood nGood q D derivatives c pos dim dim' (one.symm v)
-  change two (one.symm v)=transport D.toLinearEquiv (one (one.symm v)) at h
+  change two (one.symm v)=IncidenceOrientation.transport D.toLinearEquiv (one (one.symm v)) at h
   rw [one.apply_symm_apply] at h
   exact h.trans (determinant_natural T B inv T' B' inv' t d comm z z' r r' f)
 
