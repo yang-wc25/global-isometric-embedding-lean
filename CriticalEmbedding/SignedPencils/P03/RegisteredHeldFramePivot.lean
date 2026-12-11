@@ -18,6 +18,8 @@ open scoped ContDiff
 
 section Pivot
 
+set_option backward.isDefEq.respectTransparency false
+
 variable {S Z F X : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -34,18 +36,15 @@ def registeredHeldFrame (L : S →L[ℝ] Z) (B : S →L[ℝ] F) (J : Z →L[ℝ]
 private theorem heldFramePivot_coordinates (L : S →L[ℝ] Z) (B : S →L[ℝ] F)
     (J : Z →L[ℝ] S) (h : heldFramePivot L B J) (v : Z) :
     (L.prod B) (registeredHeldFrame L B J v) = (L (J v),0) := by
-  obtain ⟨e,he⟩ := h.1
-  change (L.prod B) ((L.prod B).inverse (L (J v),0))=_
-  rw [← he,ContinuousLinearMap.inverse_equiv]
-  exact e.apply_symm_apply _
+  exact h.1.self_apply_inverse (L (J v),0)
 
 theorem registeredHeldFrame_range_inj (L : S →L[ℝ] Z) (B : S →L[ℝ] F) (J : Z →L[ℝ] S)
     (h : heldFramePivot L B J) :
     (registeredHeldFrame L B J).range=B.ker ∧ Function.Injective (registeredHeldFrame L B J) := by
   obtain ⟨e,he⟩ := h.1
   obtain ⟨g,hg⟩ := h.2
-  have hA : Function.Injective (L.prod B) := he ▸ e.injective
-  have hG : Function.Bijective (L.comp J) := hg ▸ g.bijective
+  have hA : Function.Injective (L.prod B) := by rw [← he]; exact e.injective
+  have hG : Function.Bijective (L.comp J) := by rw [← hg]; exact g.bijective
   have hc := heldFramePivot_coordinates L B J h
   refine ⟨le_antisymm ?_ ?_,?_⟩
   · rintro _ ⟨v,rfl⟩
@@ -53,8 +52,8 @@ theorem registeredHeldFrame_range_inj (L : S →L[ℝ] Z) (B : S →L[ℝ] F) (J
   · intro w hw
     obtain ⟨v,hv⟩ := hG.2 (L w)
     refine ⟨v,hA ?_⟩
-    rw [hc v]
-    exact Prod.ext hv (show (0 : F)=B w from hw.symm)
+    have hw₀ : B w = 0 := hw
+    exact (hc v).trans (Prod.ext hv hw₀.symm)
   · intro v w hvw
     apply hG.1
     exact congrArg Prod.fst ((hc v).symm.trans ((congrArg (L.prod B) hvw).trans (hc w)))
@@ -62,11 +61,12 @@ theorem registeredHeldFrame_range_inj (L : S →L[ℝ] Z) (B : S →L[ℝ] F) (J
 theorem registeredHeldFrame_eq_reference (L : S →L[ℝ] Z) (B : S →L[ℝ] F) (J : Z →L[ℝ] S)
     (h : heldFramePivot L B J) (hJ : J.range≤B.ker) : registeredHeldFrame L B J=J := by
   obtain ⟨e,he⟩ := h.1
-  have hA : Function.Injective (L.prod B) := he ▸ e.injective
+  have hA : Function.Injective (L.prod B) := by rw [← he]; exact e.injective
   ext v : 1
   apply hA
   rw [heldFramePivot_coordinates L B J h v]
-  exact Prod.ext rfl (show (0 : F)=B (J v) from (hJ ⟨v,rfl⟩).symm)
+  have hv : B (J v) = 0 := hJ ⟨v,rfl⟩
+  exact Prod.ext rfl hv.symm
 
 /-- Every onto held operator and genuine center frame determine a fixed
 left coordinate of the required kind. -/
@@ -82,7 +82,8 @@ theorem exists_registered_held_frame_pivot (B : S →L[ℝ] F) (J : Z →L[ℝ] 
     · intro x y hxy
       have hb : B (x-y)=0 := by
         rw [map_sub]; exact sub_eq_zero.mpr (congrArg Prod.snd hxy)
-      obtain ⟨v,hv⟩ := hJ.ge hb
+      obtain ⟨v,hv⟩ := hJ.ge (show x-y ∈ B.ker from hb)
+      change J v = x - y at hv
       have hv₀ : v=0 := by
         rw [← hL v,hv,map_sub]; exact sub_eq_zero.mpr (congrArg Prod.fst hxy)
       exact sub_eq_zero.mp (hv.symm.trans (by rw [hv₀,map_zero]))
@@ -109,25 +110,33 @@ theorem local_registered_held_frame (B : X → S →L[ℝ] F) (J : X → Z →L[
         Function.Injective (registeredHeldFrame L (B x) (J x)) ∧
         ((J x).range≤(B x).ker → registeredHeldFrame L (B x) (J x)=J x) := by
   obtain ⟨L,hbase⟩ := exists_registered_held_frame_pivot (B x₀) (J x₀) hb hr hi
+  letI : CompleteSpace S := FiniteDimensional.complete ℝ S
+  letI : CompleteSpace Z := FiniteDimensional.complete ℝ Z
   let T := fun x => L.prod (B x)
   let R := fun x => L.comp (J x)
-  have hT : ContDiffOn ℝ ∞ T O := (ContinuousLinearMap.prodL (𝕜 := ℝ) ℝ).contDiff.comp_contDiffOn
-    (contDiffOn_const.prodMk hB)
+  let pair : ((S →L[ℝ] Z) × (S →L[ℝ] F)) ≃L[ℝ] (S →L[ℝ] Z × F) :=
+    ContinuousLinearMap.prodL (𝕜 := ℝ) ℝ
+  have hT : ContDiffOn ℝ ∞ T O :=
+    pair.contDiff.comp_contDiffOn ((contDiffOn_const (c := L)).prodMk hB)
   have hR : ContDiffOn ℝ ∞ R O := contDiffOn_const.clm_comp hJ
   let U := O∩{x | heldFramePivot L (B x) (J x)}
   have ho : IsOpen U := by
-    apply isOpen_iff_mem_nhds.mpr
-    intro x hx
-    have ht := ((hT.continuousOn x hx.1).continuousAt (hO.mem_nhds hx.1)).preimage_mem_nhds
-      (ContinuousLinearMap.isOpen_setOfPred_isInvertible.mem_nhds hx.2.1)
-    have hr' := ((hR.continuousOn x hx.1).continuousAt (hO.mem_nhds hx.1)).preimage_mem_nhds
-      (ContinuousLinearMap.isOpen_setOfPred_isInvertible.mem_nhds hx.2.2)
-    exact Filter.inter_mem (hO.mem_nhds hx.1) (Filter.inter_mem ht hr')
+    have hT' := hT.continuousOn.isOpen_inter_preimage hO ContinuousLinearMap.isOpen_setOfPred_isInvertible
+    have hR' := hR.continuousOn.isOpen_inter_preimage hO ContinuousLinearMap.isOpen_setOfPred_isInvertible
+    have eq : U = (O ∩ T ⁻¹' {A : S →L[ℝ] Z × F | A.IsInvertible}) ∩
+        (O ∩ R ⁻¹' {A : Z →L[ℝ] Z | A.IsInvertible}) := by
+      ext x
+      exact ⟨fun h => ⟨⟨h.1,h.2.1⟩,h.1,h.2.2⟩,fun h => ⟨h.1.1,h.1.2,h.2.2⟩⟩
+    rw [eq]
+    exact hT'.inter hR'
   refine ⟨U,L,ho,⟨hx,hbase⟩,inter_subset_left,?_,?_⟩
   · intro x hx
     have hstack : (T x).IsInvertible := hx.2.1
-    have hInv := hstack.contDiffAt_map_inverse.comp x ((hT x hx.1).contDiffAt (hO.mem_nhds hx.1))
-    exact (hInv.clm_comp (contDiffAt_const.clm_comp ((hR x hx.1).contDiffAt (hO.mem_nhds hx.1)))).contDiffWithinAt
+    have hInv : ContDiffAt ℝ ∞ (fun y => (T y).inverse) x :=
+      hstack.contDiffAt_map_inverse.comp x ((hT x hx.1).contDiffAt (hO.mem_nhds hx.1))
+    have hIn : ContDiffAt ℝ ∞ (fun y => (ContinuousLinearMap.inl ℝ Z F).comp (R y)) x :=
+      contDiffAt_const.clm_comp ((hR x hx.1).contDiffAt (hO.mem_nhds hx.1))
+    exact (hInv.clm_comp hIn).contDiffWithinAt
   · intro x hx
     have hf := registeredHeldFrame_range_inj L (B x) (J x) hx.2
     exact ⟨hf.1,hf.2,registeredHeldFrame_eq_reference L (B x) (J x) hx.2⟩
@@ -149,6 +158,7 @@ private theorem held_scale_cutoff (r : ℝ) (hr : 0<r) :
     have h : cutoff t=1 := cutoff.one_of_mem_closedBall (by
       change dist t 0≤r/4
       simpa only [Real.dist_eq,sub_zero] using ht)
+    change cutoff t * t = t
     rw [h,one_mul]
 
 /-- The frame is smooth on the full cylinder used by the registered
@@ -177,9 +187,8 @@ theorem registered_held_frame_scale_chart (B : ℝ × X → S →L[ℝ] F) (J : 
   · exact hF.comp (((hclock.comp contDiff_fst).prodMk contDiff_snd).contDiffOn) (fun w hw => hmem w hw.2)
   · intro t ht x hxU
     have hp : pull (t,x)=(t,x) := Prod.ext (hid t ht) rfl
-    have hd : (t,x)∈D := hp ▸ hmem (t,x) hxU
-    rw [hp]
-    exact ⟨hDO hd,hchart (t,x) hd⟩
+    have hd : (t,x)∈D := by rw [← hp]; exact hmem (t,x) hxU
+    simpa only [hp] using And.intro (hDO hd) (hchart (t,x) hd)
 
 end Pivot
 
