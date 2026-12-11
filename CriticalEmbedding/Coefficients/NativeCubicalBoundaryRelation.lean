@@ -124,13 +124,16 @@ private theorem first_faces_equal {n : ℕ} (f : C(Cubical (n+2),X)) (h : Ordere
     faceClass f h 0 0 (Or.inl rfl)=faceClass f h 0 1 (Or.inr rfl) := by
   apply Quotient.sound
   let run (p : Ivl × Cubical (n+1)) := faceVector 0 p.1 p.2
-  refine ⟨{toContinuousMap := f.comp ⟨run,continuous_faceVector 0⟩,map_zero_left := fun _ => rfl,
-    map_one_left := fun _ => rfl,prop' := ?_}⟩
+  refine ⟨{
+    toContinuousMap := f.comp ⟨run,continuous_faceVector 0⟩
+    map_zero_left := fun _ => rfl
+    map_one_left := fun _ => rfl
+    prop' := ?_ }⟩
   intro t u rim
-  refine Eq.trans ?_ ((faceLoop f h 0 0 (Or.inl rfl)).boundary u rim).symm
+  refine Eq.trans ?_ ((faceLoop f h 0 0 (Or.inl rfl)).property u rim).symm
   obtain ⟨j,ej⟩ := rim
   apply tail (run (t,u)) j.succ (by omega)
-  simpa only [run,faceVector,Fin.insertNth_zero',Fin.cons_succ] using ej
+  simpa only [run,faceVector,Fin.insertNth_zero',Fin.cons_succ,EndOf] using ej
 
 /-- In every degree at least two, the unsigned cubical boundary maps to
 the alternating product of its based face classes, which is the identity
@@ -150,7 +153,7 @@ theorem signed_cube_boundary (n : ℕ) (f : C(Cubical (n+3),X)) (h : OrderedRidg
     exact (one 0 (Or.inl rfl)).trans (one 1 (Or.inr rfl)).symm
 
 def SimplexRidges {m : ℕ} (f : C(Dom m,X)) (b : X) : Prop :=
-  ∀ x, ∀ i j,i≠j → x.weights i=0 → x.weights j=0 → f x=b
+  ∀ (x : Dom m) (i j : Fin m),i≠j → x.weights i=0 → x.weights j=0 → f x=b
 
 theorem cube_two_zero {k : ℕ} (u : Cubical (k+1)) (i j : Fin (k+1)) (ne : i≠j)
     (hi : EndOf (u i)) (hj : EndOf (u j)) :
@@ -179,7 +182,7 @@ theorem cubical_ridges {k : ℕ} (f : C(Dom (k+2),X)) (h : SimplexRidges f b) :
   exact h _ p q pq hp hq
 
 private theorem based_face {k : ℕ} (f : C(Dom (k+2),X)) (h : SimplexRidges f b) (i : Fin (k+2)) :
-    ∀ x, (∃ j,x.weights j=0) → (f.comp (faceMap i)) x=b := by
+    ∀ x : Dom (k+1), (∃ j : Fin (k+1),x.weights j=0) → (f.comp (faceMap i)) x=b := by
   rintro x ⟨j,hj⟩
   exact h _ i (i.succAbove j) (Fin.ne_succAbove _ _) (faceMap_zero _ _) ((faceMap_kept i x j).trans hj)
 
@@ -237,22 +240,20 @@ theorem signed_simplex_boundary (n : ℕ) (f : C(Dom (n+4),X)) (h : SimplexRidge
   have eq (j : Fin (k+1)) : factor g hg j=
       v j.castSucc * (if j=Fin.last k then v (Fin.last (k+1)) else 1) := by
     change signFactor j.val _ _=_
-    rw [factor_split,lower_class]
+    rw [factor_split,lower_class f h j]
     by_cases last : j=Fin.last k
     · subst j
-      rw [if_pos rfl,upper_last_class]
+      rw [if_pos rfl,upper_last_class f h]
       rfl
     · have early : j.val<k := by have d := j.isLt; have ne : j.val≠k := fun h => last (Fin.ext h); omega
-      rw [if_neg last,upper_early_class _ _ _ early]
-      simp only [oriented,inv_one,ite_self,mul_one]
-      rfl
+      rw [if_neg last,upper_early_class f h j early]
+      simp only [oriented,inv_one,ite_self,mul_one] <;> rfl
   have total : faceProduct g hg=(∏ i : Fin (k+1),v i.castSucc)*v (Fin.last (k+1)) := by
     change ∏ j,factor g hg j=_
     simp_rw [eq]
     rw [Finset.prod_mul_distrib]
     simp
-  rw [Fin.prod_univ_castSucc]
-  exact total.symm.trans (signed_cube_boundary n g hg)
+  exact (Fin.prod_univ_castSucc v).trans (total.symm.trans (signed_cube_boundary n g hg))
 
 #print axioms fold_preserves_product
 #print axioms signed_cube_boundary
