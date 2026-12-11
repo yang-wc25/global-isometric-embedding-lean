@@ -5029,8 +5029,7 @@ theorem _root_.CriticalEmbedding.Endpoint.registered_carrier_ground
     rw [ambientStressRow_read]
     change frame x (strength x ((InnerProductSpace.toDual ℝ (CriticalEmbedding.E q)).symm (T.comp inv))) a =
       «D».frame x ((InnerProductSpace.toDual ℝ (CriticalEmbedding.E q)).symm coeff) a
-    rw [lift,same]
-    rfl
+    rw [lift,same] <;> rfl
   have read : (∑ i, A.carrier x a i * nativeRightColumn b i) =
       (mixedStressCovector «D».stress ξ (b 0) (rows x a):ℂ) +
       (mixedStressCovector «D».stress ξ (b 1) (rows x a):ℂ)*Complex.I :=
@@ -5164,8 +5163,7 @@ def _root_.CriticalEmbedding.Endpoint.SpatialGaussianFamily.energyOfTransportCar
         m.polynomial T.coordinate T.grade T.multi (if j then m.imagCoeff else m.realCoeff) =
           fun _ ↦ (if j then R else -B) := by
       funext t
-      apply PiLp.ext
-      intro l
+      ext l
       have val : (m.polynomial T.coordinate T.grade T.multi m.realCoeff t l:ℂ) +
           Complex.I*(m.polynomial T.coordinate T.grade T.multi m.imagCoeff t l:ℂ) =
           ((-B) l:ℂ) + Complex.I*(R l:ℂ) := coeff z θ t l
