@@ -2057,6 +2057,15 @@ private theorem atJet_linear {V W : Type*} [NormedAddCommGroup V] [NormedSpace �
     (L : V →L[ℝ] W) (one : ‖L‖≤1) (h : SpatialObserverJet J x f C) : SpatialObserverJet J x (L ∘ f) C :=
   (ForcingJet.linear isOpen_univ (subset_univ _) L h).increase
     (mul_le_of_le_one_left h.budget.2.1 one)
+private theorem atJet_isometry {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] {J : ℕ} {x : X₀} {f : X₀ → V} {C : ℝ}
+    (e : V ≃ₗᵢ[ℝ] W) (h : SpatialObserverJet J x f C) :
+    SpatialObserverJet J x (e ∘ f) C := by
+  obtain ⟨reg,hC,price⟩ := (atJet_iff ..).1 h
+  apply (atJet_iff ..).2
+  refine ⟨e.contDiff.comp reg,hC,?_⟩
+  intro k hk
+  exact (e.norm_iteratedFDeriv_comp_left f x k).le.trans (price k hk)
 
 set_option maxHeartbeats 1000000 in
 private theorem atJet_operator {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -2086,12 +2095,8 @@ theorem spatial_diagonal_jet {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ
     exact congrArg (T y) (Subsingleton.elim _ _)
   | succ s ih =>
     let curry := continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (s+1) => X₀) V
-    obtain ⟨tReg,tC,tBound⟩ := (atJet_iff ..).1 tp
-    have transformed : SpatialObserverJet J x (curry ∘ T) C := by
-      apply (atJet_iff ..).2
-      refine ⟨(LinearIsometryEquiv.contDiff curry).comp tReg,tC,?_⟩
-      intro k hk
-      exact (curry.norm_iteratedFDeriv_comp_left T x k).le.trans (tBound k hk)
+    have transformed := atJet_isometry (V := X₀ [×(s+1)]→L[ℝ] V)
+      (W := X₀ →L[ℝ] X₀ [×s]→L[ℝ] V) (f := T) curry tp
     have curried := atJet_operator transformed vp
     have evaluated := ih (fun y => curry (T y) (v y)) curried
     apply ForcingJet.congr isOpen_univ (subset_univ _) (evaluated.increase (le_of_eq (by rw [pow_succ]; ring)))
@@ -2139,7 +2144,8 @@ theorem affine_source_tensor_jet {V : Type*} [NormedAddCommGroup V] [NormedSpace
       mul_le_mul_of_nonneg_left (op.trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) hL _) (norm_nonneg _))) (pow_nonneg b.property.le _)
     _ = ((b:ℝ)^(beta+k)*‖iteratedFDeriv ℝ (s+k) q (z+(t*(d:ℝ)*l) • x)‖)*θ^k := by
       simp only [F,material_jet_tower_norm,L,ContinuousLinearMap.smul_apply,ContinuousLinearMap.id_apply,
-        pow_add,mul_pow,Nat.add_comm k s]
+        pow_add,mul_pow]
+      rw [Nat.add_comm k s]
       ring
     _ ≤ C*θ^J := mul_le_mul (raw k hk) (pow_le_pow_right₀ hθ hk) (pow_nonneg (zero_le_one.trans hθ) _) hC
 
