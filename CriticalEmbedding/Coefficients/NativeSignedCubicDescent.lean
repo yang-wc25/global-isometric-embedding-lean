@@ -9,6 +9,10 @@ nonzero point, together with the sign of the nominated original stress.
 -/
 
 noncomputable section
+set_option maxHeartbeats 3600000
+set_option synthInstance.maxHeartbeats 120000
+set_option maxRecDepth 4096
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Function Filter Module MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
@@ -77,7 +81,7 @@ theorem original_signed_descent_in_plane (square : finrank ℝ C.ker=finrank ℝ
   intro H
   let B := op u
   let shift (h : H) := u+(h:X)
-  let «D»₀ := (originalDirectionOperator W C).comp H.subtypeL
+  let planeDerivative := (originalDirectionOperator W C).comp H.subtypeL
   let P₀ := (originalDirectionOperator W C).comp P.subtypeL
   let value (x : X) := sign*kernelForm W C τ x x
   have hs : Continuous shift := continuous_const.add H.subtypeL.continuous
@@ -93,13 +97,13 @@ theorem original_signed_descent_in_plane (square : finrank ℝ C.ker=finrank ℝ
     ((isOpen_surjective_angular_normal P₀).preimage ((originalDirectionOperator W C).continuous.comp hs)).mem_nhds
       (by change Surjective ((rankQNormalBlock (op (shift 0))).comp P₀); rw [hs0]; exact hnormal)
   have hr : finrank ℝ B.ker=k := by rw [show B.ker=rightAt W C u from originalDirectionOperator_ker W C u,rank]
-  have ht : Surjective ((rankQNormalBlock B).comp «D»₀) := original_plane_tangent_onto W C «D» pivot u inside normed
+  have ht : Surjective ((rankQNormalBlock B).comp planeDerivative) := original_plane_tangent_onto W C «D» pivot u inside normed
     ((original_schur_normal_onto_iff W C square «D» u).mpr onD)
-  obtain ⟨γ,start,analytic,near⟩ := guarded_transverse_exact_corank_arc fee B (square_operator W C square) hr
-    «D»₀ ht guard (first.and (signnear.and normnear))
-  refine ⟨γ,start,analytic,near.mono ?_⟩
+  obtain ⟨γ,start,analytic,alongArc⟩ := guarded_transverse_exact_corank_arc fee B (square_operator W C square) hr
+    planeDerivative ht guard (first.and (signnear.and normnear))
+  refine ⟨γ,start,analytic,alongArc.mono ?_⟩
   rintro t ⟨rank',⟨hG',positive',hP⟩,hD⟩
-  have he : op (shift (γ t))=B+«D»₀ (γ t) := map_add op u ((γ t):X)
+  have he : op (shift (γ t))=B+planeDerivative (γ t) := map_add op u ((γ t):X)
   rw [←he,originalDirectionOperator_ker] at rank'
   rw [←he] at hD
   have normalized : pivot.read (shift (γ t))=1 := by
@@ -187,9 +191,9 @@ theorem original_plane_signed_projective_sheet (square : finrank ℝ C.ker=finra
       ∀ y∈Q.U,Surjective (intrinsicTerminalSchur W P C (Q.φ y)) := by
   intro sheet
   let H := «D»⊓pivot.read.ker
-  obtain ⟨γ,_,_,near⟩ :=
+  obtain ⟨γ,_,_,alongArc⟩ :=
     original_signed_descent_in_plane W C square «D» P pivot u inside normed τ sign positive fee rank onD onP G (openG.mem_nhds base)
-  obtain ⟨t,hg,hd,hn,hpos,hr,hH,hP⟩ := near.exists
+  obtain ⟨t,hg,hd,hn,hpos,hr,hH,hP⟩ := alongArc.exists
   let v := u+(γ t:X)
   obtain ⟨d,dim,ψ,read,U,O,openU,zu,_,_,ψ0,an,bij,inv,guard⟩ :=
     original_signed_exact_plane_sheet W C square «D» P pivot v hd hn τ sign hpos hr hH hP
@@ -301,7 +305,7 @@ open SignedPencilScratch MeasureTheory
 open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
-section Patch
+section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
@@ -347,7 +351,7 @@ theorem MaterialKernelPatch.original_signed_plane_descent (hn : 2≤n)
     (square.trans dimX.symm) A (RegSpace P s) pivot u inside hu τ sign positive hk rank onA onP G openG base
   exact ⟨Q,by omega,analytic,tangent,registered⟩
 
-end Patch
+end MaterialPatchProofs
 end Physical
 
 #print axioms original_plane_tangent_onto
