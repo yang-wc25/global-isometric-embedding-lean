@@ -312,7 +312,7 @@ abbrev InstalledCollaredTaylorProjectionRows {q r : ℕ}
     (mat : ∀ l, FourPartEntryMaterial (W:=Wf) (T₁ l) (base l))
     (history : Labels → HistoryPrices) (sh : Labels → ShapePrices) (bg : Labels → TerminalBackground Ord X)
     (rFinal : ℝ) (l : Labels) (J grade m₀ m : ℕ) (L γ radius added : ℝ)
-    (blocks : PhysicalTransferBlocks atlas) (initial : ℕ → ℝ) (ρ : ℝ) (hρ : 0<ρ) (hi : ∀ k,0<initial k)
+    (blocks : PhysicalTransferBlocks atlas) (initial : ℕ → ℝ) (ρ : ℝ) (hρ : 0<ρ) (hi : ∀ k,0 < initial k)
     (ret : ℕ → ℕ) (C a err oldWidth : ℝ) (fee : Labels → ℝ≥0) (c : ι → X) (s : Pos) (hs : (s:ℝ)≤1)
     (F : ℕ → M → Y) (debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M) (sl : ℕ → ℝ)
     (entrance : QuarticSourceEntrance atlas blocks.block initial ρ hρ hi ret g (F (m₀+1)) (a*rFinal) L γ c s hs) : Prop :=
@@ -404,7 +404,7 @@ theorem exists_installed_collared_nativeTaylor_projections {q m r d₀ : ℕ}
     let depth := nativeGridFeedbackDepth n r
     let Q := spatialCollaredNativeTaylorOrder n r m
     ∃ μCap radius added : ℝ, 0<μCap ∧ 0<radius ∧ 0≤added ∧
-    ∀ (blocks : PhysicalTransferBlocks atlas) (initial : ℕ → ℝ) (ρ : ℝ) (hρ : 0<ρ) (hi : ∀ k,0<initial k)
+    ∀ (blocks : PhysicalTransferBlocks atlas) (initial : ℕ → ℝ) (ρ : ℝ) (hρ : 0<ρ) (hi : ∀ k,0 < initial k)
       (ret : ℕ → ℕ) (aux : Reference.Draft.Metric n M) (R : Y →L[ℝ] E d₀)
       (cb db C δ shapeTol gainPrice gainTol a err oldWidth : ℝ) (fee : Labels → ℝ≥0)
       (c : ι → X) (s : Pos) (hs : (s:ℝ)≤1) (F V : ℕ → M → Y)
@@ -628,7 +628,7 @@ theorem exists_installed_collared_nativeTaylor_projection {q m r d₀ : ℕ}
     let depth := nativeGridFeedbackDepth n r
     let Q := spatialCollaredNativeTaylorOrder n r m
     ∃ μCap radius added : ℝ, 0<μCap ∧ 0<radius ∧ 0≤added ∧
-    ∀ (blocks : PhysicalTransferBlocks atlas) (initial : ℕ → ℝ) (ρ : ℝ) (hρ : 0<ρ) (hi : ∀ k,0<initial k)
+    ∀ (blocks : PhysicalTransferBlocks atlas) (initial : ℕ → ℝ) (ρ : ℝ) (hρ : 0<ρ) (hi : ∀ k,0 < initial k)
       (ret : ℕ → ℕ) (aux : Reference.Draft.Metric n M) (R : Y →L[ℝ] E d₀)
       (cb db C δ shapeTol gainPrice gainTol a err oldWidth : ℝ) (fee : Labels → ℝ≥0)
       (c : ι → X) (s : Pos) (hs : (s:ℝ)≤1) (F V : ℕ → M → Y)
@@ -1351,8 +1351,8 @@ theorem PhysicalIterationStandard.exists_selected_spatial_collared_components
   intro o
   obtain ⟨box,stencil,count,build⟩ := chooseBox o
   refine ⟨box,stencil,count,?_⟩
-  intro sources
-  obtain ⟨H,zero,first,_⟩ := build sources
+  intro selectedData
+  obtain ⟨H,zero,first,_⟩ := build selectedData
   let sampled := paid₁.components cells₁ law₁ id rawField₁ chosenWave₁
   let paid : PrimaryFeedbackComponents Lᴾ m K₀.toNNReal E₀.toNNReal :=
     { sampled with
@@ -1611,7 +1611,7 @@ theorem exists_spatial_reference_velocity_price :
   have reg (i : ι) : ContDiffOn ℝ ∞ (G i) (site.chart i).target :=
     (site.smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas
       (nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale))).contDiffOn
-  obtain ⟨A₀,hA,cap⟩ := exists_compact_coefficient_jet_price K compact G
+  obtain ⟨A₀,hA,jetCap⟩ := exists_compact_coefficient_jet_price K compact G
     (fun i x hx ↦ (reg i).contDiffAt ((site.chart i).open_target.mem_nhds (inside i hx))) 1 m
   refine ⟨A₀,hA,?_⟩
   intro i x hx O fit
@@ -1621,7 +1621,7 @@ theorem exists_spatial_reference_velocity_price :
   have small : site.δ ≤ 1 := Real.rpow_le_one site.positive.le site.small site.exponent_nonneg
   rw [mem_singleton_iff.mp hy,norm_iteratedFDeriv_fderiv]
   exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ (Real.rpow_nonneg site.positive.le _) small)).trans
-    (cap i k hk x hx)
+    (jetCap i k hk x hx)
 
 /-- The two local position and projection prices on the same material
 node. The slope and reference cap specify the cost of differentiating
@@ -1633,7 +1633,7 @@ abbrev SpatialPrimaryPositionRemainders (steps : ℕ) (buffer : Pos) (slope A₀
     ∀ a : slot, ∀ z ∈ (Bnode a).body, ∃ O : Set X, ∃ ell : Pos, ∃ E : ℝ,
       IsOpen O ∧ z ∈ O ∧ O ⊆ (Bnode a).spatialSite.chart.target ∧ site.δ ≤ ell ∧
       ForcingJet (m+1) ell O {z} ((Bnode a).spatialSite.localReal-(T a).localReal) E ∧
-      |slope⁻¹|*((2:ℝ)^(m+1)*A₀*(E/(ell:ℝ))) ≤ gain a*(error:ℝ) ∧
+      |slope⁻¹| *((2:ℝ)^(m+1)*A₀*(E/(ell:ℝ))) ≤ gain a*(error:ℝ) ∧
       ∀ v w : X, ForcingJet m scale O {z} ((T a).sourceProjection site.reference site.σ v w)
         (gain a*((forward:ℝ)*‖v‖*‖w‖))
 
@@ -1663,9 +1663,9 @@ private theorem spatialPrimaryReconstruction_of_reference_velocity (steps : ℕ)
   rw [NNReal.coe_add]
   calc
     _ = gain a*((forward:ℝ)*‖v‖*‖w‖)+
-        (|site.σ⁻¹|*((2:ℝ)^(m+1)*A₀*(E/(ell:ℝ))))*‖v‖*‖w‖ := by ring
+        (|site.σ⁻¹| *((2:ℝ)^(m+1)*A₀*(E/(ell:ℝ))))*‖v‖*‖w‖ := by ring
     _ ≤ gain a*((forward:ℝ)*‖v‖*‖w‖)+(gain a*(error:ℝ))*‖v‖*‖w‖ :=
-      add_le_add_left pair _
+      add_le_add le_rfl pair
     _ = _ := by ring
 
 /-- Add the paid profile remainder to the forward projection at the same
@@ -1696,10 +1696,10 @@ collared assembly. -/
 theorem spatialObservedPriceGeometry_carries (atlas : BufferedScalarAtlas ι n M) (i : ι) :
     tsupport (atlas.part i) ⊆ (spatialObservedPriceGeometry atlas).window i := by
   intro x hx
-  have src := atlas.subordinate i hx
+  have chartMem := atlas.subordinate i hx
   have one : atlas.cutoff i (atlas.chart i x) = 1 :=
     atlas.plateau i x hx (Metric.mem_ball_self atlas.radius_pos)
-  exact ⟨atlas.chart i x,subset_tsupport _ (one.trans_ne one_ne_zero),(atlas.chart i).left_inv src⟩
+  exact ⟨atlas.chart i x,subset_tsupport _ (one.trans_ne one_ne_zero),(atlas.chart i).left_inv chartMem⟩
 
 /-- On the original observation bodies, the comparison table of the
 reached state pays the velocity of its actual smoothed reference. In
@@ -1738,10 +1738,10 @@ theorem PhysicalCorrectionOrderAt.spatialPrimaryReconstruction_of_position_remai
     let i := D.source
     have obs : z ∈ site.obs i := by
       obtain ⟨x,hx,eq⟩ := observed i (D.window ⟨z,hz,rfl⟩)
-      have src : c i+(s:ℝ) • z ∈ (atlas.chart i).target := D.target hz
+      have chartMem : c i+(s:ℝ) • z ∈ (atlas.chart i).target := D.target hz
       change (atlas.chart i).symm x = (atlas.chart i).symm (c i+(s:ℝ) • z) at eq
       have pt := congrArg (atlas.chart i) eq
-      rw [(atlas.chart i).right_inv (atlas.supportCutoff i hx),(atlas.chart i).right_inv src] at pt
+      rw [(atlas.chart i).right_inv (atlas.supportCutoff i hx),(atlas.chart i).right_inv chartMem] at pt
       change z ∈ tsupport (nativeOuterCutoff (atlas.cutoff i) (c i) s)
       rw [nativeOuterCutoff_tsupport]
       exact pt ▸ hx
@@ -1784,8 +1784,8 @@ theorem PhysicalCorrectionOrderAt.spatialPrimaryReconstruction_of_position_remai
     obtain ⟨O,ell,E,op,mem,fit,small,positions,fee,base⟩ := leaf a z hz
     refine ⟨O,ell,E,op,mem,fit,small,positions,?_,base⟩
     apply le_trans (le_of_eq ?_) fee
-    change |((s:ℝ)*μ)⁻¹|*((2:ℝ)^(m+1)*((s:ℝ)*max 1 L)*(E/(ell:ℝ))) =
-      |μ⁻¹|*((2:ℝ)^(m+1)*max 1 L*(E/(ell:ℝ)))
+    change |((s:ℝ)*μ)⁻¹| *((2:ℝ)^(m+1)*((s:ℝ)*max 1 L)*(E/(ell:ℝ))) =
+      |μ⁻¹| *((2:ℝ)^(m+1)*max 1 L*(E/(ell:ℝ)))
     simp only [mul_inv_rev,abs_mul,abs_inv,abs_of_pos s.property,abs_of_pos hμ]
     field_simp [s.property.ne',hμ.ne',ell.property.ne'] <;> ring
 
@@ -1899,13 +1899,13 @@ def spatialPrimaryReconstruction_of_kernel_covectors {k : ℕ}
     (∀ a l, steps ≤ l.val → ForcingJet m scale (Ω a) (Bnode a).body (coeff a l) (price l)) →
     (∀ a v w, ForcingJet m scale (Ω a) (Bnode a).body (arg a v w) ((K : ℝ)*(‖v‖*‖w‖))) →
     rebuild steps buffer fee := by
-  intro D t G B arg coeff scale fee narrow body chart physical imm hf hs normal same smooth poly low high kernel
+  intro D t G B arg coeff scale fee narrow bodyInside chart physical imm hf hs normal same smooth poly low high kernel
   have nonzero : site.σ ≠ 0 := mul_ne_zero site.scale.property.ne' site.slope_ne
   have hc (a : slot) : ContDiffOn ℝ ∞ (C₀ a) (Ω a) := by
     refine ContDiffOn.congr ?_ (poly a)
     exact ContDiffOn.sum (fun l _ ↦ (smooth a l).const_smul _)
   have rows (a : slot) := placed_primary_projection_of_kernel_coefficients (D a) site.reference site.smooth j
-    site.σ α nonzero (C₀ a) (frame a) (strength a) (Ω a) (op a) (body a) (chart a)
+    site.σ α nonzero (C₀ a) (frame a) (strength a) (Ω a) (op a) (bodyInside a) (chart a)
     length steps m buffer scale (narrow a) (coeff a) price K (physical a) (imm a) (hc a) (hf a) (hs a)
     (normal a) (same a) (fun _ hx ↦ primaryStress_of_finite_covector j (G a) (C₀ a) length
       ((dₛ a : ℝ)^2) (t a) (terms a) (Ω a) (op a) (smooth a) (poly a) hx) (low a) (high a) (kernel a)
