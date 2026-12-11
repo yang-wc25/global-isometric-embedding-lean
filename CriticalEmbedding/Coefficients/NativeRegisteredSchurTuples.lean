@@ -169,9 +169,9 @@ theorem original_high_cover_of_ordered_escape {K : Type*} [AddCommGroup K] [Modu
     exact mem_iUnion.mpr ⟨i,hy⟩
   have dim (i : A) : (b i.down.val).dim<d := by
     by_contra! large
-    obtain ⟨U,φ,op,live,sm,immersed,on⟩ := slice_radial_branch e.symm _ large i.down.property
+    obtain ⟨U,φ,op,live,sm,immersed,«on»⟩ := slice_radial_branch e.symm _ large i.down.property
     obtain ⟨r,O,lr,rc,ho,⟨z,hz⟩,bad⟩ := original_ordered_high_patch W C P (originalMaterialPivot j)
-      dimW square sym single double floor fees thin U φ op live sm immersed (fun t ht => within _ _ (on t ht))
+      dimW square sym single double floor fees thin U φ op live sm immersed (fun t ht => within _ _ («on» t ht))
     obtain ⟨y,hy,notBad⟩ := escape r lr rc O (fun v i => φ (v i)) z ho hz (bad z hz).1 (bad z hz).2.1
     exact notBad (ordered_registered_of_kernel_range W C T mono same P _ (bad y hy).2.2)
   refine ⟨A,inferInstance,fun i => (b i.down.val).dim,fun i => (b i.down.val).domain,
@@ -307,7 +307,7 @@ open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
-section Patch
+section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
@@ -388,7 +388,7 @@ theorem MaterialKernelPatch.ae_registered_high_cover_of_ordered_escape
     (by rwa [dimX]) (square.trans dimX.symm) sym (by simpa only [dimX] using single) double floor
     (fun r _ cap => by simpa only [dimX] using original_64_ordered_fees tail topology r cap) small avoid
 
-end Patch
+end MaterialPatchProofs
 
 #print axioms original_ordered_high_patch
 #print axioms original_high_cover_of_ordered_escape

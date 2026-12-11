@@ -408,7 +408,7 @@ open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
-section Patch
+section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
@@ -510,7 +510,7 @@ theorem MaterialKernelPatch.registered_schur_axes (s₀ : Point P)
   obtain ⟨_,_,sm,_,_⟩ := P.cubic_inputs b hf hflag hsite
   exact ⟨materialSchurAxes_center _ _,materialSchurAxes_mem _ _,materialSchurAxes_smooth _ _ sm⟩
 
-end Patch
+end MaterialPatchProofs
 
 #print axioms original_moving_schur_witness
 #print axioms markedFrameSchurEquations_rank
