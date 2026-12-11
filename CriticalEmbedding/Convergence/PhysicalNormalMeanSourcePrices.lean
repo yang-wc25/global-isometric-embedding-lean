@@ -2580,7 +2580,7 @@ theorem exists_placed_menuSourceRow_meanJets_with_uniform_price_on_samples
         exact_mod_cast physicalMetricMenuProjectionPrice_le_uniform (k := rank a) j (J+1) R₀ R_B
           menu.domain menu.samples menu.openDomain menu.compact menu.inside menu.metric menu.smooth menu.positive dim
       simp only [charge,if_pos (show (cellSet a).Nonempty from ⟨z,hz⟩)]
-      exact (add_le_add_left (mul_le_mul_of_nonneg_left cap (mul_nonneg (by positivity) (source a).1)) _).trans
+      exact (add_le_add le_rfl (mul_le_mul_of_nonneg_left cap (mul_nonneg (by positivity) (source a).1))).trans
         (primitive a ⟨z,hz⟩)
     · simp only [charge,if_neg hit,mul_zero,zero_mul,add_zero]
       exact mul_nonneg (mul_nonneg unit.2 (Real.rpow_nonneg site.positive.le _))
