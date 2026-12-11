@@ -38,6 +38,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] {n : ℕ} {pos : 0<n}
 
+set_option quotPrecheck false
+
 local notation "Vold" => (stressBundleCore I M).Fiber
 private local instance (x : M) : NormedAddCommGroup (Vold x) :=
   inferInstanceAs (NormedAddCommGroup (SymmetricSquare E))
@@ -114,8 +116,8 @@ def nativeRegisteredNormalChartOfColumns
     (frame : ∀ x : M, Eu L ≃ₗᵢ[ℝ] normalSpace (I := I) f x)
     (W : Set M) (hframe : ∀ j, ContMDiffOn I 𝓘(ℝ,Eu N) ∞
       (fun x => (frame x (EuclideanSpace.basisFun (Fin L) ℝ j)).val) W)
-    (hchart : T.U i⊆nativeOpenMarkDomain (I := I) (T.center i:M))
-    (hfoot : ∀ a∈T.U i, (nativeOpenSlowPoint (I := I) (T.center i:M) a).1∈W)
+    (hchart : T.U i⊆nativeOpenMarkDomain (I := I) (n := n) (T.center i:M))
+    (hfoot : ∀ a∈T.U i, (nativeOpenSlowPoint (I := I) (n := n) (T.center i:M) a).1∈W)
     (plateau : ∀ a∈T.K i, ∀ j, χ j (nativeFiniteSlowPoint D T i a)=1)
     (hrank : ∀ a∈T.K i, ∀ j, let y := nativeFiniteSlowPoint D T i a
      
@@ -137,11 +139,11 @@ def nativeRegisteredNormalChartOfColumns
       primal (Rows T i) f Prod.fst R χ A hnA hΩ := by
   let U := T.U i
   let Dom := O∩(univ ×ˢ (univ ×ˢ U))
-  let slow := nativeOpenSlowPoint (I := I) (n := n) (T.center i:M)
+  let slow := nativeOpenSlowPoint (I := I) (n := n) (n := n) (T.center i:M)
   let coord := fun a : Marks => (frame (slow a).1).symm.toContinuousLinearEquiv
   let vel := nativeFrameFourierRead z f R χ A hΩ (T.center i:M) frame 1
   have hs : ContinuousOn slow (T.K i) :=
-    (nativeOpenSlowPoint_smooth (T.center i:M)).continuousOn.mono ((T.K_subset_U i).trans hchart)
+    (nativeOpenSlowPoint_smooth (I := I) (n := n) (T.center i:M)).continuousOn.mono ((T.K_subset_U i).trans hchart)
   have same (a : Marks) (ha : a∈T.K i) : slow a=nativeFiniteSlowPoint D T i a :=
     nativeOpenSlowPoint_on_core D T i a ha
   have ho : IsOpen Dom := hO.inter (isOpen_univ.prod (isOpen_univ.prod (T.openU i)))
