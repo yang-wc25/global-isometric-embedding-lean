@@ -25,7 +25,7 @@ theorem barycentricAffineCoordinates_recovers {d : ℕ} (x : Domain d) :
     barycentricAffineCoordinates d (fun i => x.weights i.succ)=coordinates x := by
   funext i
   refine Fin.cases ?_ (fun _ => rfl) i
-  change 1-∑ j,x.weights j.succ=x.weights 0
+  change 1 - ∑ j : Fin d, x.weights j.succ = x.weights 0
   have h := x.total_of_fintype
   rw [Fin.sum_univ_succ] at h
   linarith
@@ -48,6 +48,7 @@ def simplexCoordinateHomeomorph (d : ℕ) : Domain d ≃ₜ range (coordinates (
     continuous_invFun := ?_ }
   apply coordinates_embedding.isInducing.continuous_iff.mpr
   have eq : coordinates ∘ e.symm=Subtype.val := funext fun t => congrArg Subtype.val (e.apply_symm_apply t)
+  change Continuous (coordinates ∘ e.symm)
   rw [eq]
   exact continuous_subtype_val
 
@@ -78,10 +79,13 @@ theorem smoothImagesIn.relative_singular_simplex {S T V : Set Y} {b : ℕ}
   refine ⟨⟨H ∘ back,cont.comp (continuous_fst.prodMk (e.continuous.comp continuous_snd))⟩,e ⁻¹' W,
     openW.preimage e.continuous,fun x hx => inc ⟨x,hx,rfl⟩,?_,?_,?_,?_⟩
   · intro x
+    change H (0,e x) = f x
     simpa only [comp_apply,e.symm_apply_apply] using start (e x)
   · intro t x hx
+    change H (t,e x) = f x
     simpa only [comp_apply,e.symm_apply_apply] using fixed t (e x) hx
   · intro t x
+    change H (t,e x) ∈ V ∧ ‖H (t,e x) - f x‖ < tol
     simpa only [comp_apply,e.symm_apply_apply] using small t (e x)
   · exact fun x => avoid (e x)
 
@@ -127,6 +131,7 @@ theorem extend_chart_face_tracks {d : ℕ} (B : Set (Domain d)) (closed : IsClos
   let diff (p : side) := F (face p)-f p.val.2
   let displacement : C(side,Fin k → ℝ) := ⟨coord.symm ∘ diff,coord.symm.continuous.comp
     ((F.continuous.comp cface).sub (f.continuous.comp (continuous_snd.comp continuous_subtype_val)))⟩
+  letI : T2Space (Domain d) := (coordinates_embedding (d := d)).t2Space
   obtain ⟨extension,same⟩ := ContinuousMap.exists_restrict_eq hSide displacement
   let A (p : unitInterval×Domain d) := clipVector r (coord (extension p))
   have cA : Continuous A := (clipVector_continuous pos).comp (coord.continuous.comp extension.continuous)
@@ -156,7 +161,9 @@ private theorem compact_simplex_chart_margin {d : ℕ} (f : C(Domain d,Y)) (V : 
     (isCompact_univ : IsCompact (univ : Set (Domain d))) op (by
       rintro ⟨v,x⟩ ⟨hv,_⟩
       have eq : v=0 := hv
-      simpa only [mem_preimage,eq,add_zero] using inside x)
+      change f x + v ∈ V
+      rw [eq,add_zero]
+      exact inside x)
   obtain ⟨δ,pos,safe⟩ := Metric.mem_nhds_iff.mp (openU.mem_nhds (here (mem_singleton _)))
   refine ⟨δ,pos,?_⟩
   intro x v hv
