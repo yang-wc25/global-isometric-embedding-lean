@@ -87,7 +87,7 @@ theorem piece_other {v u : Flag I r} (ne : u≠v) (q : (RelativeSmallChains.Full
   refine (congrArg (rawPiece G room v k)
     (NestedCarrierResolution.attach_atom (𝟙 M) Γ u σ)).trans ?_
   refine (rawPiece_gen G room v (β u σ)).trans ?_
-  simp only [rawPieceAt,dif_neg (show (β u σ).labels≠v from ne), LinearMap.zero_apply]
+  simp only [rawPieceAt,dif_neg (show (β u σ).labels≠v from ne)] <;> rfl
 
 /-- The labels can be read from any raw representative, and only
 finitely many labels of that representative enter the expansion. -/
@@ -104,8 +104,8 @@ theorem finite_pieces (q : Group G room r k) :
     let b := NestedCarrierResolution.liftAtom (𝟙 M) Γ s
     let z₀ := (RelativeSmallChains.fullProjection (localGood G room s.labels) k) (atom b)
     have e : localInsert G room s.labels k z₀=project G room r k (gen₀ s) := by
-      dsimp only [z₀, b]
-      rw [localInsert_project,NestedCarrierResolution.attach_lift]
+      exact (localInsert_project G room s.labels k (atom b)).trans
+        (congrArg (project G room r k) (NestedCarrierResolution.attach_lift (𝟙 M) Γ s))
     rw [←e]
     simp only [L,LinearMap.sum_apply,LinearMap.comp_apply]
     rw [Finset.sum_eq_single_of_mem s.labels (Finset.mem_image.mpr ⟨s,hs,rfl⟩)]
@@ -170,14 +170,15 @@ theorem fill_room_of_zero (v : Flag I r) (k : ℕ)
     | succ k => exact (RelativeSmallChains.full_d_apply _ k z).trans cycle
   have invClosed : (relative P).d k (k-1) (E.inv.f k z)=0 := by
     have eq := congrArg (fun f : C.X k ⟶ (relative P).X (k-1) => f z) (E.inv.comm k (k-1))
-    change _=E.inv.f (k-1) (C.d k (k-1) z) at eq
-    rw [eq,closed,map_zero]
+    exact eq.trans ((congrArg (fun u : C.X (k-1) => E.inv.f (k-1) u) closed).trans
+      (map_zero (E.inv.f (k-1)).hom))
   obtain ⟨y,hy⟩ := NormalChains.fill_of_vanishing P k van ⟨E.inv.f k z,invClosed⟩
   refine ⟨E.hom.f (k+1) y,?_⟩
-  rw [←RelativeSmallChains.full_d_apply]
+  refine (RelativeSmallChains.full_d_apply (localGood G room v) k (E.hom.f (k+1) y)).symm.trans ?_
   have eq := congrArg (fun f : (relative P).X (k+1) ⟶ C.X k => f y) (E.hom.comm (k+1) k)
-  change _=E.hom.f k ((relative P).d (k+1) k y) at eq
-  rw [eq,hy]
+  refine eq.trans ?_
+  have fill : (relative P).d (k+1) k y = E.inv.f k z := hy
+  refine (congrArg (fun u : (relative P).X k => E.hom.f k u) fill).trans ?_
   exact congrArg (fun f : C.X k ⟶ C.X k => f z) ((HomologicalComplex.eval _ _ k).mapIso E).inv_hom_id
 
 theorem column_off (r k : ℕ)
