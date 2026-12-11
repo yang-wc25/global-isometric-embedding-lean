@@ -178,7 +178,7 @@ private theorem span_internal {X J : Type*} [AddCommGroup X] [Module ℝ X]
   have h : a=w := Subtype.ext eq
   exact h ▸ ha
 
-section Patch
+section MaterialPatchProofs
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
@@ -300,7 +300,7 @@ def MaterialKernelPatch.registerData (p : ChartSpace×Velocities P) : Prop :=
         ((fun i => maskedFormSquare (P.materialForm b p).range (u i : Cov) (P.cubicMask p i)) '' (A : Set Label))=⊤
 
 
-end Patch
+end MaterialPatchProofs
 
 /-- The original paid window supplies every label, size and erasure
 input on one interval of positive couplings. The common interval is
