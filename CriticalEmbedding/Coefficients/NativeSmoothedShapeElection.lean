@@ -39739,24 +39739,26 @@ private theorem ordinary_difference_fderiv {F:Type*} [NormedAddCommGroup F] [Nor
 
 private theorem ordinary_mean_lipschitz {F:Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (g:Model→F) (regular:ContDiff ℝ ∞ g) (atZero:g 0=0) (Y:Model) (M₀:ℝ)
-    (bound:∀z∈closedBall (0:Model) ‖Y‖,‖fderiv ℝ g z‖≤M₀):
-    ‖g Y‖≤M₀*‖Y‖:=by
-  have ha:= (convex_closedBall (0:Model) ‖Y‖).norm_image_sub_le_of_norm_fderiv_le
-    (fun x _↦regular.differentiable (by simp) x) bound
-    (mem_closedBall_self (norm_nonneg Y)) (show Y∈closedBall (0:Model) ‖Y‖ by simp)
+    {Z : Set Model} (cv : Convex ℝ Z) (base : 0 ∈ Z) (atY : Y ∈ Z)
+    (bound : ∀ z ∈ Z, ‖z‖ ≤ ‖Y‖ → ‖fderiv ℝ g z‖ ≤ M₀) :
+    ‖g Y‖ ≤ M₀ * ‖Y‖ := by
+  have ha := (cv.inter (convex_closedBall (0:Model) ‖Y‖)).norm_image_sub_le_of_norm_fderiv_le
+    (fun x _ ↦ regular.differentiable (by simp) x)
+    (fun z hz ↦ bound z hz.1 (by simpa only [mem_closedBall, dist_zero_right] using hz.2))
+    (show (0:Model) ∈ Z ∩ closedBall (0:Model) ‖Y‖ from ⟨base,mem_closedBall_self (norm_nonneg Y)⟩)
+    (show Y ∈ Z ∩ closedBall (0:Model) ‖Y‖ from ⟨atY,by simp⟩)
   simpa only [atZero,sub_zero] using ha
 
-/-- A global chart coefficient and its first and second divided differences
-at the physical envelope scale. The cost includes exactly the original order
-of subtraction and the resulting polynomial growth in the offset. -/
-theorem material_divided_difference_prices {F:Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+/-- The derivative bounds are needed only at offsets inside the convex
+observation set. No derivative of an exterior extension is charged. -/
+theorem material_divided_difference_prices_on {F:Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (g:Model→F) (regular:ContDiff ℝ ∞ g) (c:Model) (b d:ℝ) (hd:0<d) (hb:d≤b)
-    (J:ℕ) (K:ℝ) (nn:0≤K) :
-    let price:=fun (shift:ℕ) (fee:ℝ)↦∀k≤J,∀x:Model,
-      b^k*‖iteratedFDeriv ℝ (k+shift) g x‖≤fee
-    (price 0 K→∀k≤J,∀Y,‖iteratedFDeriv ℝ k (fun y↦g (c+d • y)) Y‖≤K) ∧
-    (price 1 K→∀k≤J,∀Y,‖iteratedFDeriv ℝ k (materialFirstDifference d c g) Y‖≤K*(1+‖Y‖)) ∧
-    (price 2 (K/b)→∀k≤J,∀Y,‖iteratedFDeriv ℝ k (materialSecondDifference d c g) Y‖≤
+    (J:ℕ) (K:ℝ) (nn:0≤K) {Z : Set Model} (cv : Convex ℝ Z) (base : 0 ∈ Z) :
+    let price:=fun (shift:ℕ) (fee:ℝ)↦∀k≤J,∀z∈Z,
+      b^k*‖iteratedFDeriv ℝ (k+shift) g (c+d • z)‖≤fee
+    (price 0 K→∀k≤J,∀Y∈Z,‖iteratedFDeriv ℝ k (fun y↦g (c+d • y)) Y‖≤K) ∧
+    (price 1 K→∀k≤J,∀Y∈Z,‖iteratedFDeriv ℝ k (materialFirstDifference d c g) Y‖≤K*(1+‖Y‖)) ∧
+    (price 2 (K/b)→∀k≤J,∀Y∈Z,‖iteratedFDeriv ℝ k (materialSecondDifference d c g) Y‖≤
       (K/b)*(1+‖Y‖)^2) := by
   intro price
   have bp:0<b:=hd.trans_le hb
@@ -39772,45 +39774,68 @@ theorem material_divided_difference_prices {F:Type*} [NormedAddCommGroup F] [Nor
   have smoothGrad:ContDiff ℝ ∞ (materialFirstDifference d c (fderiv ℝ g)):=by
     dsimp only [materialFirstDifference];fun_prop
   refine ⟨?_,?_,?_⟩
-  · intro pay k hk Y
+  · intro pay k hk Y atY
     rw [ordinary_dilatedJet g regular c d hd.le]
-    exact (dclip k _ (norm_nonneg _)).trans (by simpa using pay k hk (c+d • Y))
-  · intro pay k hk Y
+    exact (dclip k _ (norm_nonneg _)).trans (by simpa using pay k hk Y atY)
+  · intro pay k hk Y atY
     rcases k with _|k
     · rw [norm_iteratedFDeriv_zero]
-      have grad z:‖fderiv ℝ diff z‖≤K:=by
+      have grad (z : Model) (hz : z ∈ Z) : ‖fderiv ℝ diff z‖≤K:=by
         rw [show fderiv ℝ diff=fderiv ℝ (materialFirstDifference d c g) from rfl,dr.1]
-        simpa only [zero_add,pow_zero,one_mul,norm_iteratedFDeriv_one] using pay 0 (Nat.zero_le _) (c+d • z)
-      have m:=ordinary_mean_lipschitz diff (first g regular) (by simp [diff,materialFirstDifference]) Y K
-        (fun z _↦grad z)
+        simpa only [zero_add,pow_zero,one_mul,norm_iteratedFDeriv_one] using pay 0 (Nat.zero_le _) z hz
+      have m:=ordinary_mean_lipschitz diff (first g regular) (by simp [diff,materialFirstDifference]) Y K cv base atY
+        (fun z hz _ ↦ grad z hz)
       exact m.trans (by nlinarith only [nn])
     · rw [←norm_iteratedFDeriv_fderiv,dr.1,ordinary_dilatedJet (fderiv ℝ g) dgSmooth c d hd.le,
           norm_iteratedFDeriv_fderiv]
-      exact ((dclip k _ (norm_nonneg _)).trans (pay k (by omega) _)).trans
+      exact ((dclip k _ (norm_nonneg _)).trans (pay k (by omega) Y atY)).trans
         (by nlinarith only [mul_nonneg nn (norm_nonneg Y)])
-  · intro pay k hk Y
+  · intro pay k hk Y atY
     let R:=K/b
     have nr:0≤R:=div_nonneg nn bp.le
-    have hess z:‖fderiv ℝ (fderiv ℝ g) z‖≤R:=by
+    have hess (z : Model) (hz : z ∈ Z) : ‖fderiv ℝ (fderiv ℝ g) (c+d • z)‖≤R:=by
       rw [←norm_iteratedFDeriv_one, norm_iteratedFDeriv_fderiv]
-      simpa only [zero_add,pow_zero,one_mul] using pay 0 (Nat.zero_le _) z
-    have grad (z:Model):‖fderiv ℝ diff₂ z‖≤R*‖z‖:=by
+      simpa only [zero_add,pow_zero,one_mul] using pay 0 (Nat.zero_le _) z hz
+    have grad (z : Model) (hz : z ∈ Z) : ‖fderiv ℝ diff₂ z‖≤R*‖z‖:=by
       rw [show fderiv ℝ diff₂=fderiv ℝ (materialSecondDifference d c g) from rfl,dr.2]
       exact ordinary_mean_lipschitz _ smoothGrad (by simp [materialFirstDifference])
-        z R (fun u _↦by rw [ddr.1];exact hess _)
+        z R cv base hz (fun u hu _ ↦ by rw [ddr.1]; exact hess u hu)
     rcases k with _|k
     · rw [norm_iteratedFDeriv_zero]
       have bound:=ordinary_mean_lipschitz diff₂ s₂ (by simp [diff₂,materialSecondDifference]) Y
-        (R*‖Y‖) (fun z hz↦(grad z).trans (mul_le_mul_of_nonneg_left (by simpa using hz) nr))
+        (R*‖Y‖) cv base atY (fun z hz hnorm ↦ (grad z hz).trans (mul_le_mul_of_nonneg_left hnorm nr))
       exact bound.trans (by nlinarith only [nr,mul_nonneg nr (norm_nonneg Y)])
     · rcases k with _|k
       · rw [norm_iteratedFDeriv_one]
-        exact (grad Y).trans (by nlinarith only [nr,mul_nonneg nr (norm_nonneg Y),mul_nonneg nr (sq_nonneg ‖Y‖)])
+        exact (grad Y atY).trans (by nlinarith only [nr,mul_nonneg nr (norm_nonneg Y),mul_nonneg nr (sq_nonneg ‖Y‖)])
       · rw [←norm_iteratedFDeriv_fderiv,dr.2,←norm_iteratedFDeriv_fderiv,ddr.1,
           ordinary_dilatedJet (fderiv ℝ (fderiv ℝ g)) (dgSmooth.fderiv_right (by simp)) c d hd.le,
           norm_iteratedFDeriv_fderiv,norm_iteratedFDeriv_fderiv]
-        exact ((dclip k _ (norm_nonneg _)).trans (pay k (by omega) _)).trans
+        exact ((dclip k _ (norm_nonneg _)).trans (pay k (by omega) Y atY)).trans
           (by nlinarith only [mul_nonneg nr (norm_nonneg Y),mul_nonneg nr (sq_nonneg ‖Y‖)])
+
+/-- A global chart coefficient and its first and second divided differences
+at the physical envelope scale. The cost includes exactly the original order
+of subtraction and the resulting polynomial growth in the offset. -/
+theorem material_divided_difference_prices {F:Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (g:Model→F) (regular:ContDiff ℝ ∞ g) (c:Model) (b d:ℝ) (hd:0<d) (hb:d≤b)
+    (J:ℕ) (K:ℝ) (nn:0≤K) :
+    let price:=fun (shift:ℕ) (fee:ℝ)↦∀k≤J,∀x:Model,
+      b^k*‖iteratedFDeriv ℝ (k+shift) g x‖≤fee
+    (price 0 K→∀k≤J,∀Y,‖iteratedFDeriv ℝ k (fun y↦g (c+d • y)) Y‖≤K) ∧
+    (price 1 K→∀k≤J,∀Y,‖iteratedFDeriv ℝ k (materialFirstDifference d c g) Y‖≤K*(1+‖Y‖)) ∧
+    (price 2 (K/b)→∀k≤J,∀Y,‖iteratedFDeriv ℝ k (materialSecondDifference d c g) Y‖≤
+      (K/b)*(1+‖Y‖)^2) := by
+  intro price
+  have localPrice := material_divided_difference_prices_on g regular c b d hd hb J K nn
+    (convex_univ : Convex ℝ (univ : Set Model)) (mem_univ 0)
+  refine ⟨?_,?_,?_⟩
+  · intro h k hk Y
+    exact localPrice.1 (fun a ha z _ ↦ h a ha _) k hk Y (mem_univ Y)
+  · intro h k hk Y
+    exact localPrice.2.1 (fun a ha z _ ↦ h a ha _) k hk Y (mem_univ Y)
+  · intro h k hk Y
+    exact localPrice.2.2 (fun a ha z _ ↦ h a ha _) k hk Y (mem_univ Y)
 
 
 /-- The finite Schwartz rectangle used by one application of the offset
@@ -39869,13 +39894,20 @@ def OrdinaryOffsetCoefficientPrice (b:ℝ) (J:ℕ) (K:ℝ)
   (∀i,∀k≤J,∀x:Model,b^k*‖iteratedFDeriv ℝ (k+1) (dir i) x‖≤K) ∧
   (∀k≤J,∀x:Model,b^k*‖iteratedFDeriv ℝ k Γ x‖≤K/b)
 
-/-- A full finite rectangle for the exact remainder, with the small factor
-d/b outside its price and no derivatives of an inverse oscillator. -/
-theorem ordinaryOffsetRemainder_rectangle (c:Model) (d b m:ℝ) (hd:0<d) (hb:d≤b) (h₁:b≤1)
+/-- Bounds on the actual affine image of the offset domain. -/
+def OrdinaryOffsetCoefficientPriceOn (c:Model) (d:ℝ) (Z:Set Model) (b:ℝ) (J:ℕ) (K:ℝ)
+    (A:Model→ℂ) (dir:Fin n→Model→ℂ) (Γ:Model→ℂ) : Prop :=
+  (∀k≤J,∀z∈Z,b^k*‖iteratedFDeriv ℝ (k+2) A (c+d • z)‖≤K/b) ∧
+  (∀i,∀k≤J,∀z∈Z,b^k*‖iteratedFDeriv ℝ (k+1) (dir i) (c+d • z)‖≤K) ∧
+  (∀k≤J,∀z∈Z,b^k*‖iteratedFDeriv ℝ k Γ (c+d • z)‖≤K/b)
+
+/-- The finite Hermite bound on a convex offset domain. -/
+theorem ordinaryOffsetRemainder_rectangle_on (c:Model) (d b m:ℝ) (hd:0<d) (hb:d≤b) (h₁:b≤1)
     (J:ℕ) (K:ℝ) (hK:0≤K) (A:Model→ℂ) (dir:Fin n→Model→ℂ) (Γ:Model→ℂ)
     (sa:ContDiff ℝ ∞ A) (sd:∀i,ContDiff ℝ ∞ (dir i)) (sg:ContDiff ℝ ∞ Γ)
-    (price:OrdinaryOffsetCoefficientPrice b J K A dir Γ) (f:SchwartzMap Model ℂ)
-    {k j:ℕ} (hk:k≤J) (hj:j≤J) (Y:Model):
+    {Z : Set Model} (cv : Convex ℝ Z) (base : 0 ∈ Z)
+    (price:OrdinaryOffsetCoefficientPriceOn c d Z b J K A dir Γ) (f:SchwartzMap Model ℂ)
+    {k j:ℕ} (hk:k≤J) (hj:j≤J) (Y:Model) (atY : Y ∈ Z) :
     (1+‖Y‖)^k*‖iteratedFDeriv ℝ j (ordinaryOffsetRemainder d m c A dir Γ f) Y‖≤
       (d/b)*((n+2:ℕ):ℝ)*(1+|m|)*(2:ℝ)^j*K*ordinarySchwartzRectangle n J f := by
   classical
@@ -39911,17 +39943,17 @@ theorem ordinaryOffsetRemainder_rectangle (c:Model) (d b m:ℝ) (hd:0<d) (hb:d�
       rw [iteratedFDeriv_const_smul_apply' (ls.contDiffAt.of_le (by simp)),norm_smul,norm_mul,
         Complex.norm_I,one_mul,Complex.norm_real,Real.norm_eq_abs]
       have raw:‖iteratedFDeriv ℝ i L Y‖≤(K/b)*W^2:=
-        (material_divided_difference_prices A sa c b d hd hb J K hK).2.2 price.1 i ij Y
+        (material_divided_difference_prices_on A sa c b d hd hb J K hK cv base).2.2 price.1 i ij Y atY
       calc
         _ ≤ |m|*((K/b)*W^2):=mul_le_mul_of_nonneg_left raw (abs_nonneg _)
         _ ≤ C*W^2:=by dsimp [C];nlinarith only [mul_nonneg nkb (sq_nonneg W)]
     · rcases s with a|u
-      · have first:=(material_divided_difference_prices (dir a) (sd a) c b d hd hb J K hK).2.1
-          (price.2.1 a) i ij Y
+      · have first:=(material_divided_difference_prices_on (dir a) (sd a) c b d hd hb J K hK cv base).2.1
+          (price.2.1 a) i ij Y atY
         exact first.trans (mul_le_mul kc w₂ wn (nkb.trans kbc))
-      · have base:=(material_divided_difference_prices Γ sg c b d hd hb J (K/b) nkb).1
-          (by simpa using price.2.2) i ij Y
-        exact base.trans (kbc.trans (le_mul_of_one_le_right (nkb.trans kbc) (wone.trans w₂)))
+      · have transport:=(material_divided_difference_prices_on Γ sg c b d hd hb J (K/b) nkb cv base).1
+          (by simpa using price.2.2) i ij Y atY
+        exact transport.trans (kbc.trans (le_mul_of_one_le_right (nkb.trans kbc) (wone.trans w₂)))
   have hp (a:Index) (s:ℕ) (hs:s≤j): W^(k+2)*‖iteratedFDeriv ℝ s (h a) Y‖≤ordinarySchwartzRectangle n J f := by
     have both:=ordinary_rectangle_read J f Y hk (hs.trans hj)
     rcases a with u|(i|u)
@@ -39947,6 +39979,80 @@ theorem ordinaryOffsetRemainder_rectangle (c:Model) (d b m:ℝ) (hd:0<d) (hb:d�
     _ ≤ d*∑a:Index,(2:ℝ)^j*C*ordinarySchwartzRectangle n J f := by
       rw [Finset.mul_sum];exact mul_le_mul_of_nonneg_left (Finset.sum_le_sum (fun a _↦terms a)) hd.le
     _ = _ := by simp [Index,C,Fintype.card_sum] <;> ring
+
+/-- A full finite rectangle for the exact remainder, with the small factor
+d/b outside its price and no derivatives of an inverse oscillator. -/
+theorem ordinaryOffsetRemainder_rectangle (c:Model) (d b m:ℝ) (hd:0<d) (hb:d≤b) (h₁:b≤1)
+    (J:ℕ) (K:ℝ) (hK:0≤K) (A:Model→ℂ) (dir:Fin n→Model→ℂ) (Γ:Model→ℂ)
+    (sa:ContDiff ℝ ∞ A) (sd:∀i,ContDiff ℝ ∞ (dir i)) (sg:ContDiff ℝ ∞ Γ)
+    (price:OrdinaryOffsetCoefficientPrice b J K A dir Γ) (f:SchwartzMap Model ℂ)
+    {k j:ℕ} (hk:k≤J) (hj:j≤J) (Y:Model):
+    (1+‖Y‖)^k*‖iteratedFDeriv ℝ j (ordinaryOffsetRemainder d m c A dir Γ f) Y‖≤
+      (d/b)*((n+2:ℕ):ℝ)*(1+|m|)*(2:ℝ)^j*K*ordinarySchwartzRectangle n J f := by
+  refine ordinaryOffsetRemainder_rectangle_on c d b m hd hb h₁ J K hK A dir Γ sa sd sg
+    (convex_univ : Convex ℝ (univ : Set Model)) (mem_univ 0) ?_ f hk hj Y (mem_univ Y)
+  exact ⟨fun k h z _ ↦ price.1 k h _, fun i k h z _ ↦ price.2.1 i k h _,
+    fun k h z _ ↦ price.2.2 k h _⟩
+
+/-- Only the germ on the material window is used. A smooth cutoff can be
+chosen outside the compact image without changing any derivative in the bill. -/
+theorem ordinaryOffsetRemainder_local_rectangle (c : Model) (d b m : ℝ) (hd : 0<d) (hb : d≤b)
+    (h₁ : b≤1) (J : ℕ) (K : ℝ) (hK : 0≤K) (A : Model → ℂ)
+    (dir : Fin n → Model → ℂ) (Γ : Model → ℂ)
+    {Ω Z : Set Model} (op : IsOpen Ω) (cv : Convex ℝ Z) (compact : IsCompact Z)
+    (base : 0 ∈ Z) (inside : MapsTo (fun z ↦ c+d • z) Z Ω)
+    (sa : ContDiffOn ℝ ∞ A Ω) (sd : ∀ i, ContDiffOn ℝ ∞ (dir i) Ω) (sg : ContDiffOn ℝ ∞ Γ Ω)
+    (price : OrdinaryOffsetCoefficientPriceOn c d Z b J K A dir Γ) (f : SchwartzMap Model ℂ)
+    {k j : ℕ} (hk : k≤J) (hj : j≤J) (Y : Model) (atY : Y ∈ Z) :
+    (1+‖Y‖)^k*‖iteratedFDeriv ℝ j (ordinaryOffsetRemainder d m c A dir Γ f) Y‖ ≤
+      (d/b)*((n+2:ℕ):ℝ)*(1+|m|)*(2:ℝ)^j*K*ordinarySchwartzRectangle n J f := by
+  let x := fun z : Model ↦ c+d • z
+  have cx : Continuous x := by unfold x; fun_prop
+  obtain ⟨χ,Eχ,regularχ,_,insideχ,_,openχ,includeχ,oneχ⟩ :=
+    CriticalEmbedding.Convergence.Smoothing.exists_buffer_cutoff
+      (compact.image cx) op (show x '' Z ⊆ Ω from image_subset_iff.mpr inside)
+  let extend := fun (g : Model → ℂ) (u : Model) ↦ χ u • g u
+  have smooth (g : Model → ℂ) (hg : ContDiffOn ℝ ∞ g Ω) : ContDiff ℝ ∞ (extend g) := by
+    rw [contDiff_iff_contDiffAt]
+    intro u
+    by_cases hit : u ∈ tsupport χ
+    · exact regularχ.contDiffAt.smul (hg.contDiffAt (op.mem_nhds (insideχ hit)))
+    · apply (contDiffAt_const (c := (0:ℂ))).congr_of_eventuallyEq
+      filter_upwards [(isClosed_tsupport χ).isOpen_compl.mem_nhds hit] with z hz
+      simp only [extend, image_eq_zero_of_notMem_tsupport hz, zero_smul]
+  have same (g : Model → ℂ) (z : Model) (hz : z ∈ Z) : extend g =ᶠ[𝓝 (x z)] g := by
+    filter_upwards [openχ.mem_nhds (includeχ (mem_image_of_mem x hz))] with u hu
+    simp only [extend,oneχ hu,one_smul]
+  have derivative (g : Model → ℂ) (z : Model) (hz : z ∈ Z) (a : ℕ) :
+      iteratedFDeriv ℝ a (extend g) (c+d • z) = iteratedFDeriv ℝ a g (c+d • z) :=
+    ((same g z hz).iteratedFDeriv ℝ a).eq_of_nhds
+  have paid : OrdinaryOffsetCoefficientPriceOn c d Z b J K (extend A) (fun i ↦ extend (dir i)) (extend Γ) := by
+    refine ⟨?_,?_,?_⟩
+    · intro a ha z hz
+      rw [derivative A z hz]
+      exact price.1 a ha z hz
+    · intro i a ha z hz
+      rw [derivative (dir i) z hz]
+      exact price.2.1 i a ha z hz
+    · intro a ha z hz
+      rw [derivative Γ z hz]
+      exact price.2.2 a ha z hz
+  have center (g : Model → ℂ) : extend g =ᶠ[𝓝 c] g := by
+    simpa only [x, smul_zero, add_zero] using same g 0 base
+  have germ : ordinaryOffsetRemainder d m c (extend A) (fun i ↦ extend (dir i)) (extend Γ) f =ᶠ[𝓝 Y]
+      ordinaryOffsetRemainder d m c A dir Γ f := by
+    filter_upwards [cx.continuousAt (openχ.mem_nhds (includeχ (mem_image_of_mem x atY)))] with z hz
+    have val (g : Model → ℂ) : extend g (c+d • z) = g (c+d • z) := by
+      change χ (x z) • g (x z) = g (x z)
+      rw [oneχ hz,one_smul]
+    simp only [ordinaryOffsetRemainder,materialFirstDifference,materialSecondDifference,
+      val,(center A).eq_of_nhds,(center A).fderiv_eq,fun i ↦ (center (dir i)).eq_of_nhds]
+  rw [← (germ.iteratedFDeriv ℝ j).eq_of_nhds]
+  exact ordinaryOffsetRemainder_rectangle_on c d b m hd hb h₁ J K hK _ _ _
+    (smooth A sa) (fun i ↦ smooth (dir i) (sd i)) (smooth Γ sg) cv base paid f hk hj Y atY
+
+#print axioms ordinaryOffsetRemainder_local_rectangle
+
 
 end PureOrdinarySchwartzPrice
 
