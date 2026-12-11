@@ -208,7 +208,7 @@ theorem signed_deletion_isIso_of_tracks {Y : TopCat.{0}} (τ : Y ⟶ Y) (A : Set
     obtain ⟨a,ha⟩ := kept
     refine ⟨a,?_⟩
     change SignedSingular.boundary τ k (SignedSubspaceChains.extension τ A iA (k+1) a)=SignedSubspaceChains.extension τ A iA k x
-    rw [ha,signed_last_boundary,eq]
+    rw [ha,signed_last_boundary τ Pk₁ b,eq]
     apply signed_last_fixed τ A Pk₁.tracks.lower Pk₁.lower_commute Pk₁.tracks.lower_fixed
     rw [←SignedSubspaceChains.range_extension τ A iA]
     exact ⟨x,rfl⟩
