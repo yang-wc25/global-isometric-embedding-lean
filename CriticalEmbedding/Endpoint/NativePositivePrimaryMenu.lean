@@ -450,7 +450,7 @@ theorem exists_frozenRead_error {I : Type*} [Fintype I]
     rw [norm_prod]
     calc
       _ ≤ ∏ _l : I₀,A^«D» := by
-        apply Finset.prod_le_prod (fun _ _ => norm_nonneg _)
+        apply Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _)
         intro l _
         rw [norm_pow,Complex.norm_real]
         exact (pow_le_pow_left₀ (norm_nonneg _) ((PiLp.norm_apply_le Y l).trans
