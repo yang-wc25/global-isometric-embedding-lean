@@ -1825,6 +1825,119 @@ theorem _root_.CriticalEmbedding.Endpoint.charged_grid_ordinary_address
 
 #print axioms CriticalEmbedding.Endpoint.charged_grid_ordinary_address
 
+/-- The actual ordinary double return, read in the source chart.
+Only the explicit kernel remainder and the two changes of projection
+need further differentiation. The same fields supply every order. -/
+theorem MaterialHaarRoom.placed_double_mode_germs
+    {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteDimensional ℝ Vg] {qFrame : ℕ}
+    {Host : Type*} {law : Host → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : Host → ∀ k, Set (NativeMarkSource 96 k)} {F₁ : M → Y}
+    {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart Vg qFrame F₁ chart σ₁}
+    {yc : X} (P : MaterialHaarRoom law body N₁ yc) (j : Fin P.count)
+    (std : P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+    (c : X) (hc : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
+    {ε : ℝ} (pos : 0 < ε) (sel : Endpoint.SpectralSeparated (P.fieldRatio j c t) ε)
+    {floor cap : ℝ} (lower : 0 < floor) (upper : 0 ≤ cap)
+    (paid : P.PolynomialGaussianBounds P.samplingRadius floor cap)
+    (he : chart ∈ IsManifold.maximalAtlas IM ∞ M)
+    (sF : ContMDiff IM 𝓘(ℝ,Y) ∞ F₁) (nonzero : σ₁ ≠ 0)
+    {κ : Type*} [DecidableEq κ] {A₀ B₀ C₀ : QuarticWeight n M}
+    {pa : WeightCarrierTable A₀} {pb : WeightCarrierTable B₀} {pc : WeightCarrierTable C₀}
+    (ka : LiftedWeightCarriers pa (κ →₀ ℤ)) (kb : LiftedWeightCarriers pb (κ →₀ ℤ))
+    (kc : LiftedWeightCarriers pc (κ →₀ ℤ))
+    (ia : ∀ i, ContMDiff IM 𝓘(ℝ,Y) ∞ (A₀.imagField i))
+    (ib : ∀ i, ContMDiff IM 𝓘(ℝ,Y) ∞ (B₀.imagField i))
+    (ic : ∀ i, ContMDiff IM 𝓘(ℝ,Y) ∞ (C₀.imagField i))
+    (sa : ∀ i, ContDiffOn ℝ ∞ (pa.phase i) (P.window ∩ chart.target))
+    (sb : ∀ i, ContDiffOn ℝ ∞ (pb.phase i) (P.window ∩ chart.target))
+    (sc : ∀ i, ContDiffOn ℝ ∞ (pc.phase i) (P.window ∩ chart.target))
+    (source : X → ℝ) (ss : ContDiff ℝ ∞ source) (cs : HasCompactSupport source)
+    (sub : tsupport source ⊆ P.window ∩ chart.target)
+    (l : κ) (grade : Fin 3) (d : ℝ) (hd : 0 < d) (φ : κ → X → ℝ) (wave : κ → ℝ)
+    (regφ : ContDiffOn ℝ ∞ (φ l) (P.window ∩ chart.target))
+    {Z : Set X} {ℓ Δ cG G₀ R₀ R_B F₀ E₀ : ℝ} {ord : ℕ} :
+    let Ω := P.window ∩ chart.target
+    let field := P.original j
+    let addr := (c,field.offset c + P.samplingRadius • t.val)
+    let ξ := field.frequency addr
+    let β := field.angular.right addr
+    let sym := mixedStressPencil N₁.stress (N₁.row c) ξ
+    let label := Finsupp.single l (2 : ℤ)
+    let rows := quarticFoldedSourceRows N₁.stress ka kb kc chart chart label grade source
+    let carrier := materialIntegerPhase label φ wave
+    let G := F₁ ∘ (chart.symm : X → M)
+    let str := fun _ : X ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E qFrame)
+    Module.finrank ℝ sym.ker = 2 →
+    (∀ z ∈ Ω, N₁.metric z = N₁.metric c) →
+    PhysicalSourceRowGeometry N₁.stress σ₁ G N₁.frame str Ω Z ℓ Δ ord cG G₀ R₀ R_B F₀ E₀ →
+    ∃ (A B : SchwartzMap X ℂ) (a b : SchwartzMap X (StrongDual ℝ X))
+      (χ : X → ℝ) (U V : M → Y),
+      ContDiff ℝ ∞ χ ∧ HasCompactSupport χ ∧ tsupport χ ⊆ Ω ∧
+      (∀ z ∈ tsupport source, χ =ᶠ[𝓝 z] fun _ ↦ 1) ∧
+      ∃ sU : ContMDiff IM 𝓘(ℝ,Y) ∞ U, ContMDiff IM 𝓘(ℝ,Y) ∞ V ∧
+      tsupport U ⊆ chart.symm '' tsupport χ ∧ tsupport V ⊆ chart.symm '' tsupport χ ∧
+      let mode : QuarticModeField n M := ⟨U,V,sU⟩
+      let row := fun u w x ↦
+        let v := N₁.stress.symm (symmetricSquareProduct X u w)
+        (rows.1 x v : ℂ)+Complex.I*(rows.2 x v : ℂ)
+      let defect := fun (u w x : X) ↦
+          let y := d⁻¹ • (x-c)
+          let v := N₁.stress.symm (symmetricSquareProduct X u w)
+          let proj := fun z ↦ metricKernelProjection (N₁.metric z) (N₁.row z)
+          let k := proj x v
+          let q : (N₁.row c).ker := ⟨proj c k,metricKernelProjection_mem (N₁.metric c)
+            (N₁.positive c (P.inDomain hc)) (N₁.row c) (N₁.onto c (P.inDomain hc)) k⟩
+          let R₀ := metricRowRightInverse (N₁.metric c) (N₁.row c)
+          let drift := (proj x-proj c) (R₀ ((N₁.row x-N₁.row c) k))
+          let row := fun v : Vg ↦ (rows.1 x v : ℂ)+Complex.I*(rows.2 x v : ℂ)
+          let cov := ordinaryReturnCovectors c d β carrier A B a b
+          let hom := fun v : Vg ↦ (homogeneousStress N₁.stress G (fun z ↦ χ z • (cov z).1) x v : ℂ) +
+            Complex.I*(homogeneousStress N₁.stress G (fun z ↦ χ z • (cov z).2) x v : ℂ)
+          (2*carrier x*P.ordinaryDoubleKernelRemainder j c y t q d A B a b χ +
+            carrier x*row drift - 2*hom drift).re
+      ∀ (u w z center : X), z ∈ Ω → wave l = d^2 → (φ l =ᶠ[𝓝 z] fun x ↦ ξ (x-center)) →
+        ∀ (k : ℕ) (δ fee : ℝ), Nonempty (QuarticComponentJet (defect u w) z k δ fee) →
+          Nonempty (QuarticModeGerm mode F₁ chart u w z k σ₁ δ (d^2) fee carrier (row u w)) := by
+  intro Ω field addr ξ β sym label rows carrier G str rank metric geo
+  obtain ⟨A,B,a,b,χ,U,V,sχ,cχ,kχ,buffer,sU,sV,kU,kV,read⟩ :=
+    P.exists_placed_quartic_double_residual j std c hc t pos sel lower upper paid he sF nonzero
+      ka kb kc ia ib ic sa sb sc source ss cs sub l grade d hd φ wave regφ rank metric geo
+  refine ⟨A,B,a,b,χ,U,V,sχ,cχ,kχ,buffer,sU,sV,kU,kV,?_⟩
+  intro mode row defect u w z center hz hWave phase k δ fee jet
+  obtain ⟨J⟩ := jet
+  have unit (x : X) : carrier x ≠ 0 :=
+    norm_ne_zero_iff.mp (by rw [show ‖carrier x‖ = 1 from materialIntegerPhase_unit _ _ _ _]; norm_num)
+  let actual := fun x ↦ quarticPacketComponent chart u w (linearStrain (I:=IM) σ₁ F₁ U) x -
+    (carrier x * row u w x).re
+  have same : actual =ᶠ[𝓝 z] defect u w := by
+    obtain ⟨O,subO,openO,memO⟩ := mem_nhds_iff.mp (show {x | φ l x = ξ (x-center)} ∈ 𝓝 z from phase)
+    have op : IsOpen Ω := P.openWindow.inter chart.open_target
+    filter_upwards [op.mem_nhds hz,openO.mem_nhds memO] with x hx hO
+    have affine : φ l =ᶠ[𝓝 x] fun v ↦ ξ (v-center) :=
+      Filter.eventually_of_mem (openO.mem_nhds hO) fun _ h ↦ subO h
+    let y := d⁻¹ • (x-c)
+    have atX : c+d • y = x := by
+      dsimp only [y]
+      rw [smul_smul,mul_inv_cancel₀ hd.ne',one_smul]
+      abel
+    have result := read y u w center
+    dsimp only at result
+    rw [atX] at result
+    have realPart {r s : ℝ} {u v : ℂ}
+        (h : (r:ℂ) + Complex.I * (s:ℂ) - u = v) : r - u.re = v.re := by
+      rw [← h]
+      simp only [Complex.sub_re,Complex.add_re,Complex.ofReal_re,Complex.mul_re,Complex.I_re,
+        Complex.I_im,Complex.ofReal_im,zero_mul,one_mul,sub_zero,add_zero]
+    exact realPart (result hx hWave affine)
+  apply Endpoint.registered_harmonic_germ mode F₁ sF chart u w z k σ₁ δ (d^2) fee
+    nonzero (pow_ne_zero _ hd.ne') carrier (row u w) unit
+  change QuarticComponentJet actual z k δ fee
+  refine ⟨J.window,J.isOpen,J.mem,?_,?_⟩
+  · exact ((J.reg.contDiffAt (J.isOpen.mem_nhds J.mem)).congr_of_eventuallyEq same).contDiffWithinAt
+  · rw [iteratedFDerivWithin_of_isOpen k J.isOpen J.mem,(same.iteratedFDeriv ℝ k).eq_of_nhds,
+      ← iteratedFDerivWithin_of_isOpen k J.isOpen J.mem]
+    exact J.bound
+
 /-- The positive doubled letter of the selected first weight is sent through the
 ordinary inverse on its own room. The projected inhomogeneous source and both
 remainder operators use the same four Schwartz fields at the sampled wavelength. -/
