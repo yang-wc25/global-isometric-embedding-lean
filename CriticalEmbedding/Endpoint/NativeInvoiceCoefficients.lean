@@ -433,7 +433,7 @@ theorem native_invoice_partitions_smooth (z : NativeInteger n pos Nmin) (choices
           (fun b s t => ψ (b,.inr s) t (inv x))) Ω
         by_cases lt : i<j
         · simpa only [primaryPairPartition,dif_pos lt] using copy (bank,.inr ⟨(i,j),lt⟩)
-        by_cases gt : j<i
+        by_cases gt : j < i
         · simpa only [primaryPairPartition,dif_neg lt,dif_pos gt] using copy (bank,.inr ⟨(j,i),gt⟩)
         simp only [primaryPairPartition,dif_neg lt,dif_neg gt]
         exact contDiffOn_const
@@ -570,7 +570,7 @@ theorem invoice_periodic_material_price (A : X × ℝ → Y) (φ : X → ℝ) (�
   let raw (y : X) := (y,(rp:ℝ)⁻¹*φ y)
   have rawφ := phase.contDiffAt (opened.mem_nhds (inside hx))
   have ang : ContDiffAt ℝ ∞ (fun y => (rp:ℝ)⁻¹*φ y) x := contDiffAt_const.mul rawφ
-  have rows (i : ℕ) (hi : 1≤i) (hij : i≤j) : ‖iteratedFDeriv ℝ i raw x‖≤d^i := by
+  have rows (i : ℕ) (hi : 1 ≤ i) (hij : i≤j) : ‖iteratedFDeriv ℝ i raw x‖≤d^i := by
     have bound := subs i (hij.trans hj)
     have hpow : d≤d^i := le_self_pow₀ d1 (by omega)
     have dFirst : ‖iteratedFDeriv ℝ i (id : X → X) x‖≤d^i :=
