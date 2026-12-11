@@ -74,43 +74,43 @@ theorem signed_boundary (y : ChainGroup τ 1) : signed τ χ anti (boundary τ 0
     refine on_atoms ((ordinary χ).comp (differential X 0)) 0 ?_ a
     intro σ
     change ordinary χ (differential X 0 (atom σ))=0
-    simp only [differential_atom,map_sum,map_zsmul,ordinary_atom,integer_face,Fin.sum_univ_two,
-      Fin.val_zero,Fin.val_one,pow_zero,pow_one,one_smul,neg_one_smul,add_neg_cancel]
+    simp only [differential_atom,map_sum,map_zsmul,ordinary_atom,integer_face]
+    change (∑ i : Fin 2, ((-1 : ℤ)^i.val) • integerAt χ σ) = 0
+    rw [Fin.sum_univ_two]
+    simp
   obtain ⟨a,rfl⟩ := projection_surjective τ 1 y
   rw [boundary_project]
   exact DFunLike.congr_fun vanish a
 
 variable {P : TopPair.{0}} {c : ℕ} (z : Group P c)
 
-private def atZero : ChainGroup τ 0 →ₗ[ℤ] (relative P).X c where
-  toFun a := signed τ χ anti a • (representative z).val
-  map_add' a b := by rw [map_add,add_smul]
-  map_smul' a b := by
-    change signed τ χ anti (a • b) • (representative z).val =
-      a • (signed τ χ anti b • (representative z).val)
-    rw [map_smul, smul_assoc]
+private def cycleValue : ChainGroup τ 0 →ₗ[ℤ] Cycle P c :=
+  (signed τ χ anti).smulRight (representative z)
+
+private def atZero : ChainGroup τ 0 →ₗ[ℤ] (relative P).X c :=
+  (Cut P c).g.hom.ker.subtype.comp (cycleValue τ χ anti z)
 
 def operator : Operator τ c P where
   value
     | 0 => atZero τ χ anti z
     | _+1 => 0
-  zero_cycle a := by
-    change (relative P).d c (c-1) (signed τ χ anti a • (representative z).val)=0
-    have hz : (relative P).d c (c-1) (representative z).val = 0 := (representative z).property
-    rw [map_zsmul,hz,smul_zero]
+  zero_cycle a := (cycleValue τ χ anti z a).property
   boundary k y := by
     cases k with
     | zero =>
-      change (relative P).d (c+1) c 0=signed τ χ anti (boundary τ 0 y) • (representative z).val
-      rw [map_zero,signed_boundary,zero_smul]
+      change (relative P).d (c+1) c 0=(cycleValue τ χ anti z (boundary τ 0 y)).val
+      have vanish : cycleValue τ χ anti z (boundary τ 0 y) = 0 := by
+        change signed τ χ anti (boundary τ 0 y) • representative z = 0
+        rw [signed_boundary,zero_smul]
+      rw [map_zero,vanish] <;> rfl
     | succ j => exact map_zero _
 
 theorem reads (σ : Simplex X 0) :
     classOf P c (atVertex (operator τ χ anti z) σ)=χ (vertexPoint σ) • z := by
   have eq : atVertex (operator τ χ anti z) σ=χ (vertexPoint σ) • representative z := by
-    apply Subtype.ext
-    change signed τ χ anti (projection τ 0 (atom σ)) • (representative z).val=_
-    rw [signed_vertex] <;> rfl
+    change signed τ χ anti (projection τ 0 (atom σ)) • representative z =
+      χ (vertexPoint σ) • representative z
+    rw [signed_vertex]
   rw [eq,signed_read]
 
 /-- Converting the locally constant actual class to integers and
@@ -127,7 +127,7 @@ theorem fromValues_read (e : Group P c ≃+ ℤ) (v : X → Group P c) (co : Con
   rw [reads]
   apply e.injective
   change e (e (v (vertexPoint σ)) • e.symm 1)=e (v (vertexPoint σ))
-  rw [map_zsmul,AddEquiv.apply_symm_apply,zsmul_eq_mul,mul_one]
+  rw [map_zsmul,AddEquiv.apply_symm_apply,zsmul_eq_mul,mul_one,Int.cast_id]
 
 /-- Reading a locally constant family of true classes in any fixed
 integer coordinate is continuous. -/
