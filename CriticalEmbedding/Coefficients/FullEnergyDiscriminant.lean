@@ -4,6 +4,10 @@ import CriticalEmbedding.Coefficients.PhysicalSpherePolynomialSlice
 the prescribed product of energy spheres and finite real polynomials. -/
 
 noncomputable section
+set_option backward.isDefEq.respectTransparency false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 5000000
+set_option synthInstance.maxHeartbeats 160000
 namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 open Set Function Filter Manifold Module
 open scoped Topology Classical ContDiff
@@ -68,7 +72,7 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 
 local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
-local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
+local notation "yAt" => (fun (v : Ang) => ((extChartAt I₀ x x, v, s.val) : Host))
 local notation "Row" => frameOptionalRow D raw z sf ds b x
 local notation "Read" => originalNominatedRead D raw z sf ds x s b
 local notation "Offset" => originalNominatedOffset x s c b
@@ -111,8 +115,12 @@ theorem fullEnergyMarkedRoot_left (B : HostCoeffs) (u : Pol) (v : Ang) (l : Nrm 
     rw [eq,inner_zero_right] at same
     exact same.symm
   · intro h Q hQ
-    change lineMap l _=0
-    rw [lineMap_apply,h Q hQ,zero_div,zero_smul]
+    let S : Nrm x := originalFourierResidual (I := I₀) (M := M) (n := n) D raw z sf ds x
+      (fun i => (energyColumnEquiv (V := Nrm x)).symm (B i)) (AngleLift v) Q+
+      angularPolynomialValue c u (AngleLift v) Q
+    have van : inner ℝ l S = 0 := h Q hQ
+    change lineMap l S = 0
+    rw [lineMap_apply,van,zero_div,zero_smul]
 
 def fullEnergyRootGraph : Set (Par×Marks) :=
   {y | AtMark (energyHemisphereFamily R a.val y.1.1) y.1.2 y.2}
@@ -152,8 +160,12 @@ theorem fullEnergyRootGraph_closed (metric : ContMDiffRiemannianMetric 𝓘(ℝ,
     (fullEnergy_graph_chart D raw z m ρ sf θ d ds δ C code ε x s c R a basis idx.pivot _ _).trans
       (root_frame_iff (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b
         hf hsol fr _ _ _ _ (ker _ hq).2).symm
-  have nz : S (p,k)≠0 := fun hz => outside (here ▸ (eq (p,k) mem).mpr hz)
-  have near : ∀ᶠ q in 𝓝 (p,k),foot q∈U ∧ S q≠0 :=
+  have nz : S (p,k)≠0 := by
+    intro hz
+    have pre : (p,e k) ∈ Graph := (eq (p,k) mem).mpr hz
+    rw [here] at pre
+    exact outside pre
+  have «near» : ∀ᶠ q in 𝓝 (p,k),foot q∈U ∧ S q≠0 :=
     (openFoot.mem_nhds mem).and ((sm.contDiffAt (openFoot.mem_nhds mem)).continuousAt
       (isClosed_singleton.isOpen_compl.mem_nhds nz))
   have inverseChart : ContinuousAt (fun q : Par×Marks => e.symm q.2) (p,mark) :=
@@ -163,7 +175,7 @@ theorem fullEnergyRootGraph_closed (metric : ContMDiffRiemannianMetric 𝓘(ℝ,
     continuous_fst.continuousAt.prodMk inverseChart
   have inside : ∀ᶠ q : Par×Marks in 𝓝 (p,mark),q.2∈e.target :=
     continuous_snd.continuousAt (e.open_target.mem_nhds his)
-  filter_upwards [lift.tendsto near,inside] with q hq he
+  filter_upwards [lift.tendsto «near»,inside] with q hq he
   intro hit
   apply hq.2
   exact (eq (q.1,e.symm q.2) hq.1).mp (by rw [e.right_inv he]; exact hit)
@@ -184,7 +196,9 @@ theorem not_exceptional_energy (u : Pol) (remaining : (a.val,u)∉Exceptional) :
   constructor
   · intro i
     by_contra! low
-    exact remaining ⟨energy,Or.inl ⟨energy,i,by omega⟩⟩
+    have deficient : Module.finrank ℝ ((energyColumnEquiv (V := Nrm x)).symm (a.val i)).range ≤ 2 := by
+      omega
+    exact remaining ⟨energy,Or.inl ⟨energy,i,deficient⟩⟩
   · intro v l hl root
     constructor
     · intro w l' h' second
@@ -214,7 +228,9 @@ theorem fullEnergy_failure_iff (B : HostCoeffs) (u : Pol) :
     obtain ⟨idx,hidx⟩ := originalProjectorChart_covers z.oldRows basis m'
     let e := originalProjectorChart z.oldRows basis idx
     let k := e.symm m'
-    have hk : AtMark B u (chartMark z.oldRows basis idx.pivot k) := (e.right_inv hidx).symm ▸ hm
+    have hk : AtMark B u (e k) := by
+      rw [show e k = m' from e.right_inv hidx]
+      exact hm
     let l := chartLeft basis idx.pivot k.2
     have hl : l≠0 := chartLeft_ne basis idx.pivot k.2
     have hit := (fullEnergyMarkedRoot_left D raw z m ρ sf θ d ds δ C code ε x s c B u k.1 l hl).mp hk
@@ -262,7 +278,9 @@ theorem fullEnergy_root_singleton (u : Pol) (remaining : (a.val,u)∉Exceptional
   let l := chartLeft basis d₀.pivot k.2
   have hl : l≠0 := chartLeft_ne basis d₀.pivot k.2
   have at₀ := (fullEnergyMarkedRoot_left D raw z m ρ sf θ d ds δ C code ε x s c a.val u k.1 l hl).mp
-    (show AtMark a.val u (e k) from (e.right_inv h₀).symm ▸ hit)
+    (show AtMark a.val u (e k) by
+      rw [show e k = mark from e.right_inv h₀]
+      exact hit)
   have uni := ((not_exceptional_energy D raw z m ρ sf θ d ds δ C code ε x s c R a u remaining).2 k.1 l hl at₀).1
   intro mark' hit'
   obtain ⟨d₁,h₁⟩ := originalProjectorChart_covers z.oldRows basis mark'
@@ -271,7 +289,9 @@ theorem fullEnergy_root_singleton (u : Pol) (remaining : (a.val,u)∉Exceptional
   let l' := chartLeft basis d₁.pivot k'.2
   have hl' : l'≠0 := chartLeft_ne basis d₁.pivot k'.2
   have at₁ := (fullEnergyMarkedRoot_left D raw z m ρ sf θ d ds δ C code ε x s c a.val u k'.1 l' hl').mp
-    (show AtMark a.val u (e' k') from (e'.right_inv h₁).symm ▸ hit')
+    (show AtMark a.val u (e' k') by
+      rw [show e' k' = mark' from e'.right_inv h₁]
+      exact hit')
   obtain ⟨angles,lines⟩ := uni k'.1 l' hl' at₁
   exact (e'.right_inv h₁).symm.trans ((normalized_same_record z x k.1 k'.1 l l' hl hl' angles lines).symm.trans (e.right_inv h₀))
 
@@ -316,7 +336,9 @@ theorem full_energy_discriminant_slice_with_frame (metric : ContMDiffRiemannianM
   let l := chartLeft basis idx.pivot k.2
   have hl : l≠0 := chartLeft_ne basis idx.pivot k.2
   have root := (fullEnergyMarkedRoot_left D raw z m ρ sf θ d ds δ C code ε x s c a.val u k.1 l hl).mp
-    (show AtMark a.val u (e k) from (e.right_inv hidx).symm ▸ hit)
+    (show AtMark a.val u (e k) by
+      rw [show e k = mark from e.right_inv hidx]
+      exact hit)
   obtain ⟨rank,reg⟩ := not_exceptional_energy (f := f) (code := code)
     D raw z m ρ sf θ d ds δ C ε x s c R a u remaining
   obtain ⟨fr,G,Ω,frameData,openΩ,memΩ,sM,sF,size,epi,graph,sec,smallOnto,_⟩ :=
