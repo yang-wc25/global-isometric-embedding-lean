@@ -38,6 +38,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] {n : ℕ} {pos : 0<n}
 
+set_option quotPrecheck false
+
 local notation "Vold" => (stressBundleCore I M).Fiber
 private local instance (x : M) : NormedAddCommGroup (Vold x) :=
   inferInstanceAs (NormedAddCommGroup (SymmetricSquare E))
@@ -84,12 +86,12 @@ structure NativeHeldNormalAtlas (T : Atlas) where
   full_kernel : ∀ i a, a∈T.K i →
     let B := nativeAtlasHeld D raw z b m ρ θ d ds δ C code lo hi ε T i a
     (frame i a).range=B.ker ∧ Function.Injective (frame i a) ∧ Function.Surjective B
-  contained : ∀ i, T.U i⊆nativeOpenMarkDomain (I := I) (T.center i:M)
+  contained : ∀ i, T.U i⊆nativeOpenMarkDomain (I := I) (n := n) (T.center i:M)
   anchor : T.ids → M
   foot_polar : ∀ (i : T.ids) a, a∈T.U i →
-    (nativeOpenSlowPoint (I := I) (T.center i:M) a).1∈nativePhysicalFrameWindow (I := I) f (anchor i)
+    (nativeOpenSlowPoint (I := I) (n := n) (T.center i:M) a).1∈nativePhysicalFrameWindow (I := I) f (anchor i)
   reader : T.ids → Eu N →L[ℝ] V
-  coord : ∀ (i : T.ids) (a : Marks), normalSpace (I := I) f (nativeOpenSlowPoint (I := I) (T.center i:M) a).1 ≃L[ℝ] V
+  coord : ∀ (i : T.ids) (a : Marks), normalSpace (I := I) f (nativeOpenSlowPoint (I := I) (n := n) (T.center i:M) a).1 ≃L[ℝ] V
   coord_eq : ∀ (i : T.ids) a, a∈T.U i → ∀ v, coord i a v=reader i v.val
 
 /-- The native full-kernel frame and the immersion's normal reader are
@@ -108,10 +110,10 @@ theorem native_window_finite_held_normal_atlas
   refine ⟨η,hη,?_⟩
   intro ε hε
   let P (c : D.atlas.centers) (U : Set Marks) :=
-    U⊆nativeOpenMarkDomain (I := I) (c:M) ∧ ∃ x₀ : M,
-    (∀ a∈U, (nativeOpenSlowPoint (I := I) (c:M) a).1∈nativePhysicalFrameWindow (I := I) f x₀) ∧
+    U⊆nativeOpenMarkDomain (I := I) (n := n) (c:M) ∧ ∃ x₀ : M,
+    (∀ a∈U, (nativeOpenSlowPoint (I := I) (n := n) (c:M) a).1∈nativePhysicalFrameWindow (I := I) f x₀) ∧
     ∃ ν : Eu N →L[ℝ] V,
-    ∃ coord : ∀ a : Marks, normalSpace (I := I) f (nativeOpenSlowPoint (I := I) (c:M) a).1 ≃L[ℝ] V,
+    ∃ coord : ∀ a : Marks, normalSpace (I := I) f (nativeOpenSlowPoint (I := I) (n := n) (c:M) a).1 ≃L[ℝ] V,
     (∀ a∈U, ∀ v, coord a v=ν v.val) ∧
     ∃ J : Marks → Slots →L[ℝ] RawStress, ContDiffOn ℝ ∞ J U ∧
     ∀ (x : M) (hx : x∈(extChartAt I (c:M)).source) (v : Fin (n/20) → ℝ) (s : Icc lo hi),
@@ -123,12 +125,12 @@ theorem native_window_finite_held_normal_atlas
   obtain ⟨T,hT⟩ := native_compact_mark_atlas_of_local D.atlas n lo hi P (by
     intro a c hx _
     let y := nativeLiftCoordinates (I := I) (c:M) a
-    have hy : y∈nativeOpenMarkDomain (I := I) (c:M) := (extChartAt I (c:M)).map_source hx
+    have hy : y∈nativeOpenMarkDomain (I := I) (n := n) (c:M) := (extChartAt I (c:M)).map_source hx
     obtain ⟨U,hU,hyU,J,hJ,hrows⟩ := frame ε hε (c:M) a.1 hx (fun j => (a.2.1 j : ℝ)) a.2.2
     obtain ⟨W,hW,hyW,hwsub,ν,coord,hcoord⟩ := native_local_normal_reader (V := V) f hf hinj hV (c:M) y hy
-    let foot := fun a' : Marks => (nativeOpenSlowPoint (I := I) (c:M) a').1
+    let foot := fun a' : Marks => (nativeOpenSlowPoint (I := I) (n := n) (c:M) a').1
     let x₀ := foot y
-    let P₀ := nativeOpenMarkDomain (I := I) (c:M) ∩ foot ⁻¹' nativePhysicalFrameWindow (I := I) f x₀
+    let P₀ := nativeOpenMarkDomain (I := I) (n := n) (c:M) ∩ foot ⁻¹' nativePhysicalFrameWindow (I := I) f x₀
     obtain ⟨hP₀,hy₀,hpolar⟩ := native_physical_frame_mark_patch f hf hinj (c:M) y hy
     refine ⟨(U∩W)∩P₀,(hU.inter hW).inter hP₀,⟨⟨hyU,hyW⟩,hy₀⟩,
       (fun _ h => hwsub h.1.2),x₀,(fun a' h => hpolar a' h.2),
@@ -172,7 +174,7 @@ theorem native_basic_window_normal_registered_rotation
     (henergy : ∀ y i, (∑ k : Fin 4, ‖A i y (EuclideanSpace.single k 1)‖^2)=R i y^2)
     (hN : N=n+(n-1)) (hb : 1≤b₁) (hV : finrank ℝ V=n-1) (hl : l≤n/20) :
     ∃ r κ : ℝ, 0<r ∧ 0<κ ∧ ∀ ε∈Ioc 0 r,
-      nativeTerminalScoreFloor D raw z m ρ sf θ d ds b metric δ C code ε κ ∧
+      nativeTerminalScoreFloor D raw z m ρ sf θ d ds b metric (lo := lo) (hi := hi) δ C code ε κ ∧
       ∃ T : Atlas, Nonempty (NativeHeldNormalAtlas (V := V) D raw z b m ρ θ d ds δ C code lo hi ε f T) ∧
         (∀ (i : T.ids) y (hy : y∈T.K i) primal,
           nativeFiniteTerminalInputsAt D raw z m ρ sf θ d ds b δ C code ε T i y hy primal) ∧
