@@ -187,7 +187,7 @@ theorem MaterialKernelPatch.paid_fast_cubic_minors (hf : ∀ j,ContMDiff IM 𝓘
     let v := μ s.1
     let x := v.1.1
     let A := materialMarkColumn (f := f) ord radius B v
-    let F := fun p a => completePacketOperator names basis (Hold (x,a,(Kmark s).2.2)).toLinearMap
+    let F := fun p a => packetStratumRows names basis (Hold (x,a,(Kmark s).2.2)).toLinearMap
       (originalFourierResidual «D» raw z sf ds x (fun l => (A p l).toLinearMap) a)
     let Y := fun i k => P.heldTensor b s hs ((group i).leftVector k).val
     let ξ := fun i => P.cotangentReindex s hs (group i).u
@@ -218,7 +218,7 @@ theorem MaterialKernelPatch.paid_fast_cubic_minors (hf : ∀ j,ContMDiff IM 𝓘
     (fun k => kernelForm (Forms s) (C₀ q s hs imm) ((group i).leftVector k))
     (fun a => ((group i).rightPair a : Cov)) (P.cubicBeta s j)
   obtain ⟨p,hp,_,same,tests⟩ := P.fixed_value_cubic_minors b imm q s hs regular spray onto τ sign S group free offset U hU
-  have full : F p v.2=F q v.2 := congrArg (completePacketOperator names basis (Hold (Kmark s)).toLinearMap) same
+  have full : F p v.2=F q v.2 := congrArg (packetStratumRows names basis (Hold (Kmark s)).toLinearMap) same
   let V' := fun j => materialPairRead z (f := f) ord radius B v p j 1
   let J := offset + maskedCubicReadings Λ col V'
   refine ⟨p,hp,full,e,J,?_,weak,?_,tests⟩
