@@ -152,8 +152,12 @@ theorem fullEnergyRootGraph_closed (metric : ContMDiffRiemannianMetric 𝓘(ℝ,
     (fullEnergy_graph_chart D raw z m ρ sf θ d ds δ C code ε x s c R a basis idx.pivot _ _).trans
       (root_frame_iff (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b
         hf hsol fr _ _ _ _ (ker _ hq).2).symm
-  have nz : S (p,k)≠0 := fun hz => outside (here ▸ (eq (p,k) mem).mpr hz)
-  have near : ∀ᶠ q in 𝓝 (p,k),foot q∈U ∧ S q≠0 :=
+  have nz : S (p,k)≠0 := by
+    intro hz
+    have pre : (p,e k) ∈ Graph := (eq (p,k) mem).mpr hz
+    rw [here] at pre
+    exact outside pre
+  have «near» : ∀ᶠ q in 𝓝 (p,k),foot q∈U ∧ S q≠0 :=
     (openFoot.mem_nhds mem).and ((sm.contDiffAt (openFoot.mem_nhds mem)).continuousAt
       (isClosed_singleton.isOpen_compl.mem_nhds nz))
   have inverseChart : ContinuousAt (fun q : Par×Marks => e.symm q.2) (p,mark) :=
@@ -163,7 +167,7 @@ theorem fullEnergyRootGraph_closed (metric : ContMDiffRiemannianMetric 𝓘(ℝ,
     continuous_fst.continuousAt.prodMk inverseChart
   have inside : ∀ᶠ q : Par×Marks in 𝓝 (p,mark),q.2∈e.target :=
     continuous_snd.continuousAt (e.open_target.mem_nhds his)
-  filter_upwards [lift.tendsto near,inside] with q hq he
+  filter_upwards [lift.tendsto «near»,inside] with q hq he
   intro hit
   apply hq.2
   exact (eq (q.1,e.symm q.2) hq.1).mp (by rw [e.right_inv he]; exact hit)
@@ -214,7 +218,9 @@ theorem fullEnergy_failure_iff (B : HostCoeffs) (u : Pol) :
     obtain ⟨idx,hidx⟩ := originalProjectorChart_covers z.oldRows basis m'
     let e := originalProjectorChart z.oldRows basis idx
     let k := e.symm m'
-    have hk : AtMark B u (chartMark z.oldRows basis idx.pivot k) := (e.right_inv hidx).symm ▸ hm
+    have hk : AtMark B u (e k) := by
+      rw [show e k = m' from e.right_inv hidx]
+      exact hm
     let l := chartLeft basis idx.pivot k.2
     have hl : l≠0 := chartLeft_ne basis idx.pivot k.2
     have hit := (fullEnergyMarkedRoot_left D raw z m ρ sf θ d ds δ C code ε x s c B u k.1 l hl).mp hk
@@ -262,7 +268,9 @@ theorem fullEnergy_root_singleton (u : Pol) (remaining : (a.val,u)∉Exceptional
   let l := chartLeft basis d₀.pivot k.2
   have hl : l≠0 := chartLeft_ne basis d₀.pivot k.2
   have at₀ := (fullEnergyMarkedRoot_left D raw z m ρ sf θ d ds δ C code ε x s c a.val u k.1 l hl).mp
-    (show AtMark a.val u (e k) from (e.right_inv h₀).symm ▸ hit)
+    (show AtMark a.val u (e k) by
+      rw [show e k = mark from e.right_inv h₀]
+      exact hit)
   have uni := ((not_exceptional_energy D raw z m ρ sf θ d ds δ C code ε x s c R a u remaining).2 k.1 l hl at₀).1
   intro mark' hit'
   obtain ⟨d₁,h₁⟩ := originalProjectorChart_covers z.oldRows basis mark'
@@ -271,7 +279,9 @@ theorem fullEnergy_root_singleton (u : Pol) (remaining : (a.val,u)∉Exceptional
   let l' := chartLeft basis d₁.pivot k'.2
   have hl' : l'≠0 := chartLeft_ne basis d₁.pivot k'.2
   have at₁ := (fullEnergyMarkedRoot_left D raw z m ρ sf θ d ds δ C code ε x s c a.val u k'.1 l' hl').mp
-    (show AtMark a.val u (e' k') from (e'.right_inv h₁).symm ▸ hit')
+    (show AtMark a.val u (e' k') by
+      rw [show e' k' = mark' from e'.right_inv h₁]
+      exact hit')
   obtain ⟨angles,lines⟩ := uni k'.1 l' hl' at₁
   exact (e'.right_inv h₁).symm.trans ((normalized_same_record z x k.1 k'.1 l l' hl hl' angles lines).symm.trans (e.right_inv h₀))
 
@@ -316,7 +326,9 @@ theorem full_energy_discriminant_slice_with_frame (metric : ContMDiffRiemannianM
   let l := chartLeft basis idx.pivot k.2
   have hl : l≠0 := chartLeft_ne basis idx.pivot k.2
   have root := (fullEnergyMarkedRoot_left D raw z m ρ sf θ d ds δ C code ε x s c a.val u k.1 l hl).mp
-    (show AtMark a.val u (e k) from (e.right_inv hidx).symm ▸ hit)
+    (show AtMark a.val u (e k) by
+      rw [show e k = mark from e.right_inv hidx]
+      exact hit)
   obtain ⟨rank,reg⟩ := not_exceptional_energy (f := f) (code := code)
     D raw z m ρ sf θ d ds δ C ε x s c R a u remaining
   obtain ⟨fr,G,Ω,frameData,openΩ,memΩ,sM,sF,size,epi,graph,sec,smallOnto,_⟩ :=
