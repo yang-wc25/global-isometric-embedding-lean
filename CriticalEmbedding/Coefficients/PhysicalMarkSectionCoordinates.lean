@@ -93,14 +93,31 @@ local notation "Hchart" => nativeIntegerHeldChart (I := Iₘ) (M := M) (n := n) 
 local notation:max "ω₀" α:arg => (fun i => (α i : Real.Angle))
 local notation:max "host₀" α:arg => ((extChartAt Iₘ x x,α,Subtype.val pulse) : Host)
 
+private def physicalLineReading {V W : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [AddCommGroup W] [Module ℝ W]
+    (L : Submodule ℝ V) (S : Submodule ℝ W) (F : W →ₗ[ℝ] V) :
+    L →ₗ[ℝ] S →ₗ[ℝ] ℝ where
+  toFun l :=
+    { toFun := fun Q => inner ℝ (l : V) (F Q.val)
+      map_add' := by intro Q R; simp only [Submodule.coe_add, map_add, inner_add_right]
+      map_smul' := by
+        intro t Q
+        simp only [Submodule.coe_smul_of_tower, map_smul, real_inner_smul_right, smul_eq_mul, RingHom.id_apply] }
+  map_add' l m := by
+    apply LinearMap.ext
+    intro Q
+    change inner ℝ ((l : V) + (m : V)) (F Q.val) =
+      inner ℝ (l : V) (F Q.val) + inner ℝ (m : V) (F Q.val)
+    rw [inner_add_left]
+  map_smul' t l := by
+    apply LinearMap.ext
+    intro Q
+    change inner ℝ (t • (l : V)) (F Q.val) = t * inner ℝ (l : V) (F Q.val)
+    rw [real_inner_smul_left]
+
 def physicalMarkSection (a : Par) (k : Marks) : Equatorial.equationFiber (SparseIntegerCharacters.oldRows z) K k :=
   let F : Old x →ₗ[ℝ] Nrm x := originalFourierResidual (I := Iₘ) (M := M) (n := n) «D» raw z sf ds x (fun i => seed.parameterNormal x (a i)) k.val.1
-  { toFun := fun l =>
-      { toFun := fun Q => inner ℝ (l:Nrm x) (F Q.val)
-        map_add' := by intro Q R; simp only [Submodule.coe_add,map_add,inner_add_right]
-        map_smul' := by intro t Q; simp only [Submodule.coe_smul_of_tower,map_smul,real_inner_smul_right,smul_eq_mul,RingHom.id_apply] }
-    map_add' := by intro l l'; ext Q; exact inner_add_left _ _ _
-    map_smul' := by intro t l; ext Q; exact real_inner_smul_left _ _ _ }
+  physicalLineReading (Equatorial.markLine (SparseIntegerCharacters.oldRows z) k) (K k.val.1) F
 
 theorem physical_held_iff
     (hf : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i))
@@ -165,7 +182,7 @@ theorem original_marked_section_coordinates (bN : Basis (Fin (n-1)) ℝ (Nrm x))
   intro i _
   have h := frameOptionalRow_original (I := Iₘ) (n := n) (M := M) (pos := pos) (Nmin := Nmin) «D» raw z sf ds b x hf fr i x (mem_extChartAt_source (I := Iₘ) x)
     v.1 pulse.val (Pi.single j 1)
-  have sum : (∑ t : Fin (2*n-1), (Pi.single j (1:ℝ) t) • fr t (host₀ v.1))=fr j (host₀ v.1) := by
+  have sum : (∑ t : Fin (2*n-1), ((Pi.single j 1 : Fin (2*n-1) → ℝ) t) • fr t (host₀ v.1))=fr j (host₀ v.1) := by
     classical
     rw [Finset.sum_eq_single j]
     · simp
