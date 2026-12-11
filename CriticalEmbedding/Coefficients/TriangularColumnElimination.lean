@@ -17,9 +17,9 @@ open scoped Classical BigOperators
 variable {X M : TopCat.{0}} (τ : X ⟶ X) (G : Set M) {I : Type} [Preorder I] (N : I →o Carrier τ M) {c : ℕ}
 local notation "R" => rooms τ N
 local notation "S" => diagonal τ N
-local notation "T" => RelativeCarrierResolution.cutAt G R c
+local notation "T" => columnAt G R c
 local notation "dS" => totalD τ N
-local notation "dT" => RelativeCarrierResolution.cutBoundary G R c
+local notation "dT" => columnBoundary G R c
 
 private theorem cyclic_slot {n r k : ℕ} (deg : r+k=n+1) (p : Signed τ N r k) (cl : SignedColumnCycle τ N r k p) :
     BelowRow r (dS n (signedSlot τ N r k deg p)).val := by
