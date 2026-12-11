@@ -771,6 +771,7 @@ theorem elected_all_terminal_payments {Nmin : Fin 2 → ℕ} (z : NativeInteger 
   have ok₂ : ε∈Ioc 0 bnd := ⟨interval.1,interval.2.trans (min_le_right _ _)⟩
   obtain ⟨five,three⟩ := rows ε ok₁
   obtain ⟨smooth,solve,_⟩ := equations ε ok₂
+  delta WholePaymentFirsts
   intro G V N Ord W nw iw cw T debit L strength e chart inv data F old pairs recvs physical initial price width v y _ target
   let x := v.point y
   have hs (j : D.Inputs) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j) :=
