@@ -1,4 +1,4 @@
-import CriticalEmbedding.SignedPencils.P04.RegisteredFundedHeldWaves
+import CriticalEmbedding.Stress.ReferenceNormalSprayFourierEnergy
 
 /-! # Price of the earlier pulse in a held-row derivative
 
@@ -76,8 +76,8 @@ theorem registered_earlier_pulse_scale_budget (P : I → X → Real.Angle → V)
       DifferentiableAt ℝ W x ∧ s*‖fderiv ℝ W x‖≤s*C₀+(s/r)*C₁ ∧ s*C₀+(s/r)*C₁<η := by
   obtain ⟨B,hB,bound⟩ := registered_pulse_lift_compact_bound P K U compact inside op smooth
   have hβ : ContDiffOn ℝ ∞ (fderiv ℝ ψ) U := hψ.fderiv_of_isOpen op (by simp)
-  obtain ⟨D,hD⟩ := compact.exists_bound_of_continuousOn (hβ.continuousOn.mono inside)
-  let M := max 1 D
+  obtain ⟨phaseBound,hD⟩ := compact.exists_bound_of_continuousOn (hβ.continuousOn.mono inside)
+  let M := max 1 phaseBound
   have hM : 0<M := zero_lt_one.trans_le (le_max_left _ _)
   have hC : 0<B + B*M := add_pos hB (mul_pos hB hM)
   refine ⟨B,B*M,hB,mul_pos hB hM,?_⟩
