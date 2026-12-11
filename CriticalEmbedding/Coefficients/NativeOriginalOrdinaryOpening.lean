@@ -229,9 +229,9 @@ local notation "HomTo" T:arg => (fun x : M => Old x →L[ℝ] (Bundle.Trivial M 
 
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
 local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
-local notation "Primitives" => (Fin ((n+1).choose 2) → ℝ)
+local notation "Primitives" => (Fin (Nat.choose (n+1) 2) → ℝ)
 local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Pressed" ord:arg v:arg => (Hold (sprayMark ord v)).ker
+local notation "Pressed" ord:arg v:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (sprayMark ord v)))
 local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 
@@ -271,7 +271,7 @@ local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C c
 local notation "Reg" s:arg => Submodule.span ℝ (Set.range (P.cubicBeta s))
 local notation "Dim" => (n-(pencilTestDim 96 n+1))
 
-local notation "MarkAt" q:arg x:arg => (x,(P.rawRead (q,x)).2)
+local notation "MarkAt" q:arg x:arg => (x,Prod.snd (P.rawRead (q,x)))
 local notation "AtCompression" q:arg x:arg hx:arg imm:arg =>
   P.cubicCompression b q (MarkAt q x) (P.within_support (materialRawDecode q,x) hx) imm
 local notation "G" => Fin (n/(17*96))
@@ -305,7 +305,7 @@ local notation "C_at" w:arg h:arg => AtCompression (Prod.fst (Prod.fst w)) (Prod
 variable {b P}
 
 
-local notation "Y_at" w:arg h:arg => CubicKernelCoordinates (Module.Dual ℝ (C_at w h).ker)
+local notation "Y_at" w:arg h:arg => CubicKernelCoordinates (Module.Dual ℝ (LinearMap.ker (C_at w h)))
 local notation "Tang" => (plane⊓pivot.read.ker)
 local notation "AtStress" w:arg hx:arg => P.varyingStressEquiv b q a ha (Prod.fst (Prod.fst w)) (Prod.snd (Prod.fst w)) hx imm
 local notation "Native" w:arg hx:arg => P.nativeStressAtMark b (Prod.fst (Prod.fst w)) (Prod.snd (Prod.fst w)) hx imm
