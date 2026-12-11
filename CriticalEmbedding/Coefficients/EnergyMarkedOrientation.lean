@@ -242,11 +242,13 @@ theorem energy_normal_derivatives (v : Par) (w : Tg) :
     differentiableAt_fixed_mark (F := Eqn fr) (p := ((0,u) : Par)) (q := k)
       («G».section_smooth.differentiableAt (by simp))
   have hs₁ : fderiv ℝ (fun t : Tg => Eqn fr ((t,u),k)) 0 =
-      (fderiv ℝ (fun p : Par => Eqn fr (p,k)) (0,u)).comp inc :=
-    (dsect.hasFDerivAt.comp 0 incl).fderiv
+      (fderiv ℝ (fun p : Par => Eqn fr (p,k)) (0,u)).comp inc := by
+    have hcomp := dsect.hasFDerivAt.comp (0 : Tg) incl
+    exact hcomp.fderiv
   have hs₂ : fderiv ℝ (fun t : Tg => «G».residual (t,u)) 0 =
-      (fderiv ℝ «G».residual (0,u)).comp inc :=
-    ((«G».residual_smooth.differentiableAt (by simp)).hasFDerivAt.comp 0 incl).fderiv
+      (fderiv ℝ «G».residual (0,u)).comp inc := by
+    have hcomp := («G».residual_smooth.differentiableAt (by simp)).hasFDerivAt.comp (0 : Tg) incl
+    exact hcomp.fderiv
   rw [hs₁,hs₂]
   exact all (w,0)
 
