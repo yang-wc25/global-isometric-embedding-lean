@@ -341,6 +341,8 @@ theorem NamedGaussianInstalledFiber.with_complex_charts
     g₀ h₇ height s dist cb db lim imm hh blocks) :
     NamedGaussianComplexInstalledFiber «D» seed r Nmin f₀ t b g old bank w region C weight weak fields
     g₀ h₇ height s dist cb db lim imm hh blocks := by
+  delta NamedGaussianComplexInstalledFiber
+  delta installedFiberWithCharts
   intro raw base
   obtain ⟨hs,ρ,hρ,sf,hsf,θ,hθ,sw,hsw,flag,tubes,good,K,O,d,ds,η,sites,copies,χ,inner,layer,nerve,
     code,inCode,detect,select⟩ := paid
@@ -370,6 +372,8 @@ theorem NamedGaussianGraphFiber.to_installed_blocks (href : ContMDiff IM 𝓘(�
     NamedGaussianInstalledFiber «D» seed r Nmin f₀ t b g old bank w region C weight weak fields
       g₀ h₇ height s dist cb db lim imm hh blocks := by
   classical
+  delta NamedGaussianInstalledFiber
+  delta installedFiberWithCharts
   intro raw base
   obtain ⟨ρ,hr,sf,hsf,θ,hθ,sw,hsw,prog,tubes,good,K,O,d,ds,η,sites,copies,χ,inner,layer,nerve,
     code,inCode,detect,pick⟩ := fiber
