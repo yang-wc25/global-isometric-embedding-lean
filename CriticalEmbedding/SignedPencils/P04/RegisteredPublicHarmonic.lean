@@ -1,4 +1,5 @@
 import CriticalEmbedding.SignedPencils.P04.RegisteredNamedMaterial
+import CriticalEmbedding.Coefficients.NativeGammaKernel
 
 /-! # The three native packet positions on the original public harmonic
 
@@ -13,7 +14,7 @@ namespace CriticalEmbedding.SignedPencils.P04
 open Module Manifold Bundle Matrix Set GlobalEmbedding.Paper GlobalEmbedding.Upgrade
 open GlobalEmbedding.Paper.SymmetricSquareNorms CriticalEmbedding.Phase1
 open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.FlagStarRows
-open CriticalEmbedding.Incidence CriticalEmbedding.Incidence.MasterGroup
+open CriticalEmbedding.Incidence CriticalEmbedding.Incidence.FundedBaseline CriticalEmbedding.Incidence.FundedGraph CriticalEmbedding.Incidence.MasterGroup
 open CriticalEmbedding.Installation CriticalEmbedding.Installation.TerminalMetricBudget
 open scoped BigOperators Classical ContDiff InnerProductSpace TensorProduct
 
@@ -58,20 +59,26 @@ theorem registered_public_harmonic_product (foot : Mark → M)
     funext y
     change T.read (T.primaryU (a,l)+T.primaryV (a,l)) y = _
     simp [φ,TerminalFourierData.read,TerminalFourierData.masterRow,dotProduct,add_mul,Finset.sum_add_distrib]
+  have h0u : fderiv ℝ (φ 0) x u = first 0 U := (hit 0).1
+  have h0v : fderiv ℝ (φ 0) x v = first 0 V := (hit 0).2
+  have h1u : fderiv ℝ (φ 1) x u = first 1 U := (hit 1).1
+  have h1v : fderiv ℝ (φ 1) x v = first 1 V := (hit 1).2
+  have ha0 : ((φ 0 x / scale : ℝ) : Real.Angle) = angles a l 0 z.2 := hang 0
+  have ha1 : ((φ 1 x / scale : ℝ) : Real.Angle) = angles a l 1 z.2 := hang 1
   have h2u : fderiv ℝ (φ 2) x u = first 0 U + first 1 U := by
-    rw [sum,fderiv_fun_add h0 h1,ContinuousLinearMap.add_apply,(hit 0).1,(hit 1).1]
+    rw [sum,fderiv_fun_add h0 h1,_root_.add_apply,h0u,h1u]
   have h2v : fderiv ℝ (φ 2) x v = first 0 V + first 1 V := by
-    rw [sum,fderiv_fun_add h0 h1,ContinuousLinearMap.add_apply,(hit 0).2,(hit 1).2]
+    rw [sum,fderiv_fun_add h0 h1,_root_.add_apply,h0v,h1v]
   have hsum : ((φ 2 x/scale : ℝ) : Real.Angle) = angles a l 0 z.2 + angles a l 1 z.2 := by
     rw [sum,add_div,Real.Angle.coe_add]
-    exact congrArg₂ (·+·) (hang 0) (hang 1)
-  have angles0 : Real.cos (φ 0 x/scale) = (angles a l 0 z.2).cos := by simpa only [Real.Angle.cos_coe] using congrArg Real.Angle.cos (hang 0)
-  have angles1 : Real.cos (φ 1 x/scale) = (angles a l 1 z.2).cos := by simpa only [Real.Angle.cos_coe] using congrArg Real.Angle.cos (hang 1)
+    exact congrArg₂ (·+·) ha0 ha1
+  have angles0 : Real.cos (φ 0 x/scale) = (angles a l 0 z.2).cos := by simpa only [Real.Angle.cos_coe] using congrArg Real.Angle.cos ha0
+  have angles1 : Real.cos (φ 1 x/scale) = (angles a l 1 z.2).cos := by simpa only [Real.Angle.cos_coe] using congrArg Real.Angle.cos ha1
   have angles2 : Real.cos (φ 2 x/scale) = (angles a l 0 z.2 + angles a l 1 z.2).cos := by simpa only [Real.Angle.cos_coe] using congrArg Real.Angle.cos hsum
   rw [Fin.sum_univ_three]
-  simp only [originalPublicHarmonic,ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,
-    smul_eq_mul,originalSquare_product,mvfderiv_add (hF 0) (hF 1),ContinuousLinearMap.add_apply]
-  rw [angles0,angles1,angles2,(hit 0).1,(hit 0).2,(hit 1).1,(hit 1).2,h2u,h2v]
+  simp only [originalPublicHarmonic,_root_.add_apply,_root_.smul_apply,
+    smul_eq_mul,originalSquare_product,mvfderiv_add (hF 0) (hF 1)]
+  rw [angles0,angles1,angles2,h0u,h0v,h1u,h1v,h2u,h2v]
   dsimp only [first]
   ring
 

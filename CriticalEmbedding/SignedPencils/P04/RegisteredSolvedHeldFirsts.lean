@@ -96,28 +96,30 @@ theorem registered_solved_recipe_first {X : Type*} {m k q p rest : ℕ}
       change names a = Sum.inl (rows ⟨a,ordinary⟩) at slot
       rw [show names a = Sum.inl i from names.apply_symm_apply _] at slot
       exact (Sum.inl.inj slot).symm
-    change (if hk : f.kind a=.ordinary then _ else _) = _
+    dsimp only
+    have ha : registeredFundedPosition names i.castSucc = a := by simp [registeredFundedPosition, a]
+    rw [ha]
     rw [dif_pos ordinary,index]
     exact registered_solved_column_first b g (point y) i.castSucc
 
 /-- The same positive D window gives the smoothness of all the actual
 coupled fields up to and including its two closed endpoints. -/
-theorem native_solved_slot_window (D : NativeInventory I M n pos) (raw : D.Inputs → M → ℝ)
+theorem native_solved_slot_window («D» : NativeInventory I M n pos) (raw : «D».Inputs → M → ℝ)
     {Nmin : Fin 2 → ℕ} (z : NativeInteger n pos Nmin) (mc : MasterChoices n)
-    (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ) (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ)
+    (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ) (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ)
     (b : Basis (Fin n) ℝ E) (metric : ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
     (lo hi δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ)
-    (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-    (win : NativeExactHeldWindow D raw z mc ρ sf θ d ds b metric lo hi δ C code) :
-    let A := CoupledQuint.measuring pos D.name (upperSiteLabel (p:=D.beforePulse+1) (d:=siteColorBound (oldDegree n)))
+    (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+    (win : NativeExactHeldWindow «D» raw z mc ρ sf θ d ds b metric lo hi δ C code) :
+    let A := CoupledQuint.measuring pos «D».name (upperSiteLabel (p:=«D».beforePulse+1) (d:=siteColorBound (oldDegree n)))
       (paidSiteColor (n:=n))
-    let old := fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos (fundedTorusAxis n) z mc D.name ρ θ raw i x
+    let old := fun (x : M) (i : Fin («D».beforePulse+1)) => restoredScalarList pos (fundedTorusAxis n) z mc «D».name ρ θ raw i x
     ∃ a>0, ∀ ε : ℝ, |ε|≤a → ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (fun x => solvedScalarFamily A ds old ε x i) := by
   intro A old
   obtain ⟨_,_,a,_,ha,_,_,_,_,_,hs,_⟩ := win
   refine ⟨a,ha,?_⟩
   intro ε hε i
-  exact (ContinuousLinearMap.proj i : (Fin (D.beforePulse+1) → ℝ) →L[ℝ] ℝ).contDiff.contMDiff.comp (hs ε hε).1
+  exact (ContinuousLinearMap.proj i : (Fin («D».beforePulse+1) → ℝ) →L[ℝ] ℝ).contDiff.contMDiff.comp (hs ε hε).1
 
 end CriticalEmbedding.SignedPencils.P04
 

@@ -37,7 +37,7 @@ theorem recipe_gain_site_amplitude {p : ℕ} (names : Fin q ≃ Fin m ⊕ (Unit 
     let x := inv (point y)
     f.gain C (registeredFundedPosition names i) y * siteAmplitude target cut i x = siteAmplitude target cut i x := by
   intro f x
-  change f.gain C (registeredFundedPosition names i) y * (∑ s, if target s=i then cut s x else 0) = _
+  simp only [siteAmplitude]
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro s _
