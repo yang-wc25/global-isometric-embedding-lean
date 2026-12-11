@@ -275,9 +275,9 @@ theorem MaterialKernelPatch.signed_material_time_of_reserve
         P.originalMovingOrdinaryAt b c hc imm pivot (ξ t) σ sign ∧ P.originalMovingRows b c hc imm t ξ r₀ l₀) α) :
     P.OriginalSignedMaterialTime b c hc imm σ sign pivot basis names normal ξ r₀ l₀ β α seedWhere := by
   classical
-  obtain ⟨p,L,t,R,slope,gap,low,upper,price,q,s₀,H₀,hp,pα,hL,lt,tr,Rα,hslope,_,_,_,_,_,_,hit,_,_,_,on,_⟩ := reserve
+  obtain ⟨p,L,t,R,slope,gap,low,upper,price,q,s₀,H₀,hp,pα,hL,lt,tr,Rα,hslope,_,_,_,_,_,_,hit,_,_,_,«on»,_⟩ := reserve
   let old (w : AngularTime) := P.openedReadTables b c.1 c.2 hc imm names (normal c.2) basis (ξ w) (r₀ w) (l₀ w)
-  have center := on t ⟨lt.le,tr.le⟩
+  have center := «on» t ⟨lt.le,tr.le⟩
   let model := basis.map (chart_tangent_equiv (P.material_source c.2 (P.within_support _ hc))).choose.toLinearEquiv
   obtain ⟨ua,va,la,ta,fixed,physical⟩ := P.ordinary_moving_read_germ_with_frames b c hc imm (p,t) ξ r₀ l₀
     center.1.2.2.2 onto basis names normal href width spray hf hflag hsite hinner hsol gonto
@@ -328,7 +328,7 @@ theorem MaterialKernelPatch.signed_material_time_of_reserve
     filter_upwards [atPoint,signed,readPositive,inTime] with w hw hs hproj htime
     obtain ⟨hx,hrow,dim,hr,left,_⟩ := hw
     obtain ⟨_,hpos⟩ := hs
-    exact ⟨hx,hrow,hproj,hpos,dim.trans (on w.2 htime).1.2.1,hr,left⟩
+    exact ⟨hx,hrow,hproj,hpos,dim.trans («on» w.2 htime).1.2.1,hr,left⟩
   let saved (s : ℝ) := rightChartColumns (physicalRightColumns (old (p,s)).1 β) (s₀ (p,s))
   let savedV (s : ℝ) := rightChartColumns (physicalRightColumns (old (p,s)).2 β) (s₀ (p,s))
   let seedZ (s : ℝ) := sqrtWeightedColumns (phaseImaginaryWeight (H₀ (p,s))) (saved s)
@@ -343,14 +343,14 @@ theorem MaterialKernelPatch.signed_material_time_of_reserve
   obtain ⟨root,H,_,room⟩ := original_phase_material_time_price X F (fun s => s₀ (p,s)) (fun s => H₀ (p,s)) base t
     good eligible joint (by
       filter_upwards [timeMem] with s hs
-      exact ((on s hs).2.2.2.1.comp s (contDiffAt_const.prodMk contDiffAt_id)))
+      exact ((«on» s hs).2.2.2.1.comp s (contDiffAt_const.prodMk contDiffAt_id)))
     center.2.2.2.2.1 (by
       filter_upwards [atRef,timeMem] with s hh hs
       have eq := trace s hh.2.2.2
       dsimp only
       rw [eq.1,eq.2]
-      obtain ⟨_,_,_,_,_,_,_,compat,_,_,_,_,_,gpos,gEq,_⟩ := on s hs
-      exact ⟨compat,gpos,gEq⟩) q lt tr hslope f₀ (fun s hs => (on s hs).2.1.le) hit (by
+      obtain ⟨_,_,_,_,_,_,_,compat,_,_,_,_,_,gpos,gEq,_⟩ := «on» s hs
+      exact ⟨compat,gpos,gEq⟩) q lt tr hslope f₀ (fun s hs => («on» s hs).2.1.le) hit (by
       filter_upwards [atRef] with s hh
       simpa only [f₀,seedZ,(trace s hh.2.2.2).1])
   exact ⟨p,L,t,R,q,u,v,l,table,root,H,hp,pα,hL,lt,tr,Rα,center.1.1,atRef,room⟩
@@ -3072,11 +3072,11 @@ theorem fullMetricRow_output_change_derivative {X N₂ : Type*}
   have rg : DifferentiableAt ℝ R₂ x :=
     ((metricRowRightInverse_smooth metric positive (G x) fullG).differentiableAt (by simp)).comp x
       hG.differentiableAt
-  have on : ∀ᶠ z in 𝓝 x,Surjective (F z) :=
+  have «on» : ∀ᶠ z in 𝓝 x,Surjective (F z) :=
     hf.continuousAt.eventually (CriticalEmbedding.Stress.isOpen_surjective_finite_target.mem_nhds onto)
   have same : ∀ᶠ z in 𝓝 x,(R₂ z).comp (L z)=R z ∧
       metricKernelProjection metric (G z)=metricKernelProjection metric (F z) := by
-    filter_upwards [on,align] with z hz eq
+    filter_upwards [«on»,align] with z hz eq
     change (metricRowRightInverse metric (G z)).comp (output z).toContinuousLinearMap=metricRowRightInverse metric (F z) ∧ _
     rw [eq]
     exact fullMetricRow_output_change metric positive (F z) hz (output z)
