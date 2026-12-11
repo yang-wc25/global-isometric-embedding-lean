@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NestedNormalFlagFiltration
+import CriticalEmbedding.Coefficients.NestedNormalFlags
 import CriticalEmbedding.Coefficients.SingularSmallChains
 
 /-!
@@ -48,7 +48,7 @@ private theorem on_gen {B : Type*} [AddCommGroup B] (f g : Raw τ nodes r k →�
   rw [eq,map_smul,map_smul,h]
 
 def drop (s : Atom τ nodes (r+1) k) (i : Fin (r+2)) : Atom τ nodes r k :=
-  ⟨omit s.labels i,s.simplex,fun x hx => (nodes.monotone (first_le_omit s.labels i)).1 (s.fits hx)⟩
+  ⟨«omit» s.labels i,s.simplex,fun x hx => (nodes.monotone (first_le_omit s.labels i)).1 (s.fits hx)⟩
 
 def facet (s : Atom τ nodes r (k+1)) (j : Fin (k+2)) : Atom τ nodes r k :=
   ⟨s.labels,(TopCat.toSSet.obj X).δ j s.simplex,by
@@ -86,7 +86,7 @@ theorem horizontal_squared (r k : ℕ) :
   intro s
   let read (v : Flag I r) : Raw τ nodes r k :=
     if h : Fits τ nodes v s.simplex then gen τ nodes ⟨v,s.simplex,h⟩ else 0
-  have term (i : Fin (r+3)) (j : Fin (r+2)) : read (omit (omit s.labels i) j)=
+  have term (i : Fin (r+3)) (j : Fin (r+2)) : read («omit» («omit» s.labels i) j)=
       gen τ nodes (drop τ nodes (drop τ nodes s i) j) := dif_pos (drop τ nodes (drop τ nodes s i) j).fits
   have eq := alternating_square read s.labels
   simpa only [LinearMap.comp_apply,horizontal_gen,map_sum,map_smul,LinearMap.zero_apply,alternation,term] using eq
@@ -115,13 +115,18 @@ theorem commute (r k : ℕ) :
   intro i _
   apply Finset.sum_congr rfl
   intro j _
-  exact smul_comm _ _ _
+  exact smul_comm ((-1 : ℤ) ^ j.val) ((-1 : ℤ) ^ i.val)
+    (gen τ nodes (drop τ nodes (facet τ nodes s j) i))
 
 theorem flip_horizontal (r k : ℕ) :
     (horizontal τ nodes r k).comp (flip τ nodes (r+1) k)=(flip τ nodes r k).comp (horizontal τ nodes r k) := by
   apply on_gen
   intro s
-  simp only [LinearMap.comp_apply,flip_gen,horizontal_gen,map_sum,map_smul] <;> rfl
+  simp only [LinearMap.comp_apply,flip_gen,horizontal_gen,map_sum,map_smul]
+  apply Finset.sum_congr rfl
+  intro i _
+  apply congrArg (fun u : Atom τ nodes r k => ((-1 : ℤ) ^ i.val) • gen τ nodes u)
+  exact Atom.ext rfl rfl
 
 theorem flip_vertical (r k : ℕ) :
     (vertical τ nodes r k).comp (flip τ nodes r (k+1))=(flip τ nodes r k).comp (vertical τ nodes r k) := by
@@ -165,20 +170,23 @@ cast is needed to read any component of the total chain or its boundary. -/
 def diagonal (n : ℕ) : Submodule ℤ ((r k : ℕ) → Signed τ nodes r k) where
   carrier := {z | ∀ r k,r+k≠n → z r k=0}
   zero_mem' _ _ _ := rfl
-  add_mem' ha hb r k h := by change _+_=0; rw [ha _ _ h,hb _ _ h,add_zero]
-  smul_mem' z _ h r k e := by change z • _=0; rw [h r k e,smul_zero]
+  add_mem' ha hb r k h := by
+    simp only [Pi.add_apply, ha r k h, hb r k h, add_zero]
+  smul_mem' z _ h r k e := by
+    simp only [Pi.smul_apply, h r k e, smul_zero]
 
 def totalD (n : ℕ) : diagonal τ nodes (n+1) →ₗ[ℤ] diagonal τ nodes n where
   toFun z := ⟨fun r k => horizontalD τ nodes r k (z.val (r+1) k)+((-1:ℤ)^r) • verticalD τ nodes r k (z.val r (k+1)),by
     intro r k off
+    change horizontalD τ nodes r k (z.val (r+1) k) +
+      ((-1:ℤ)^r) • verticalD τ nodes r k (z.val r (k+1)) = 0
     rw [z.property (r+1) k (by omega),z.property r (k+1) (by omega),map_zero,map_zero,smul_zero,add_zero]⟩
   map_add' z w := by
     apply Subtype.ext
     funext r k
     change horizontalD τ nodes r k (_+_)+((-1:ℤ)^r) • verticalD τ nodes r k (_+_)=_
     rw [map_add,map_add,smul_add]
-    change (_+_)+(_+_)=(_+_)+(_+_)
-    abel
+    exact add_add_add_comm _ _ _ _
   map_smul' t z := by
     apply Subtype.ext
     funext r k
@@ -202,7 +210,10 @@ def total : ChainComplex SingularChainComparison.IntMod ℕ :=
     (fun n => ModuleCat.hom_ext (LinearMap.ext (totalD_squared τ nodes n)))
 
 theorem total_d (n : ℕ) : (total τ nodes).d (n+1) n=ModuleCat.ofHom (totalD τ nodes n) :=
-  ChainComplex.of_d _ _ n
+  by
+    unfold total
+    exact ChainComplex.of_d (fun j : ℕ => ModuleCat.of ℤ (diagonal τ nodes j))
+      (fun j : ℕ => ModuleCat.ofHom (totalD τ nodes j)) n
 
 def forgetRaw (k : ℕ) : Raw τ nodes 0 k →ₗ[ℤ] SingularChain X k := linear τ nodes fun s => atom s.simplex
 
@@ -224,9 +235,11 @@ theorem forgetRaw_vertical (k : ℕ) : (forgetRaw τ nodes k).comp (vertical τ 
 theorem forgetRaw_horizontal (k : ℕ) : (forgetRaw τ nodes k).comp (horizontal τ nodes 0 k)=0 := by
   apply on_gen
   intro s
-  simp only [LinearMap.comp_apply,horizontal_gen,map_sum,map_smul,forgetRaw_gen,LinearMap.zero_apply,Fin.sum_univ_two]
-  change ((-1:ℤ)^0) • atom s.simplex+((-1:ℤ)^1) • atom s.simplex=0
-  simp
+  simp only [LinearMap.comp_apply,horizontal_gen,map_sum,map_smul,forgetRaw_gen,LinearMap.zero_apply]
+  calc
+    _ = ∑ i : Fin 2, ((-1 : ℤ) ^ i.val) • atom s.simplex := rfl
+    _ = _ := Fin.sum_univ_two _
+    _ = 0 := by simp
 
 def forget (k : ℕ) : Signed τ nodes 0 k →ₗ[ℤ] ChainGroup τ k :=
   SignedCoinvariant.descend _ _ (forgetRaw τ nodes k) (DFunLike.congr_fun (forgetRaw_flip τ nodes k))
@@ -254,5 +267,25 @@ def augmentation : total τ nodes ⟶ SignedChainComplex.complex τ :=
     change SignedSingular.boundary τ k (forget τ nodes (k+1) (z.val 0 (k+1)))=
       forget τ nodes k (horizontalD τ nodes 0 k (z.val 1 k)+((-1:ℤ)^0) • verticalD τ nodes 0 k (z.val 0 (k+1)))
     rw [pow_zero,one_smul,map_add,forget_horizontal,zero_add,forget_vertical])
+
+#print axioms horizontal_gen
+#print axioms vertical_gen
+#print axioms flip_gen
+#print axioms horizontal_squared
+#print axioms vertical_squared
+#print axioms commute
+#print axioms flip_horizontal
+#print axioms flip_vertical
+#print axioms horizontalD_squared
+#print axioms verticalD_squared
+#print axioms signed_commute
+#print axioms totalD_squared
+#print axioms total_d
+#print axioms forgetRaw_gen
+#print axioms forgetRaw_flip
+#print axioms forgetRaw_vertical
+#print axioms forgetRaw_horizontal
+#print axioms forget_horizontal
+#print axioms forget_vertical
 
 end CriticalEmbedding.Coefficients.NestedCarrierResolution
