@@ -638,14 +638,16 @@ theorem packet_event_two_readings
       cases i with
       | inl i =>
         cases j with
-        | inl j => exact (residual_pair_signed_gram T H L id ref i j h k c x).trans
+        | inl j =>
+          exact (residual_pair_signed_gram T H L id ref i j h k c x).trans
             (residual_pair_signed_gram T H base id ref i j h k c x).symm
         | inr j =>
           exact (mixed_pair_invoices_zero T H L id i j h k c x).1.trans
             (mixed_pair_invoices_zero T H base id i j h k c x).1.symm
       | inr i =>
         cases j with
-        | inr j => exact (master_pair_signed_gram T H L id i j h k c x).trans
+        | inr j =>
+          exact (master_pair_signed_gram T H L id i j h k c x).trans
             (master_pair_signed_gram T H base id i j h k c x).symm
         | inl j =>
           exact (mixed_pair_invoices_zero T H L id j i k h c x).2.trans
@@ -669,6 +671,65 @@ theorem packet_funding_remainder_smooth (s : Funding Donor) (a b k shift step : 
   | ordinary l j v w name => exact (((ha.const_smul w).add (hb.const_smul v)).sub (hs.const_smul _)).const_smul _
   | measuring t name => exact (((ht.const_smul (2:ℝ)).add (ha.const_smul _)).add (hk.const_smul (65:ℝ))).const_smul _
 
+private theorem packet_plan_affine {Ev : Type*}
+    (plan : CopyPlan Ev Donor Copy n) (u v k : Ev → Eu n → Cov)
+    (a b c : Ev → Eu n → ℝ) (o : Ev) (x : Eu n) (r : ℝ)
+    (amount : a o x = b o x + (c o x - b o x) * r) :
+    plan.tangentCovector a u v k o x =
+      plan.tangentCovector b u v k o x +
+        r • (plan.tangentCovector c u v k o x - plan.tangentCovector b u v k o x) := by
+  let shift (i : Copy) := (plan.scheme o i).remainder (u o x) (v o x) (k o x)
+    (plan.shiftFirst o i x) (plan.stepFirst o i x)
+  let factor := ∑ i : Copy, plan.partition o i x • shift i
+  have lin (g : Ev → Eu n → ℝ) : plan.tangentCovector g u v k o x = g o x • factor := by
+    rw [Finset.smul_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    change (plan.partition o i x * g o x) • shift i = g o x • plan.partition o i x • shift i
+    rw [smul_smul,mul_comm]
+  rw [lin a, lin b, lin c, amount]
+  exact packet_affine_smul _ _ _ factor
+
+private theorem packet_readings_from_rows {Lab : Type*} {d : ℕ}
+    (p q : MainPacket Reg Lab n d N) (hp : p.slow = q.slow) (hr : p.row = q.row)
+    (plan : CopyPlan (MainPacket.Event Lab d) Donor Copy n)
+    (v : Lab → Eu n → Cov) (a b c : Lab × Fin d → Eu n → ℝ)
+    (o : MainPacket.Event Lab d) (x : Eu n) (r : ℝ)
+    (amount : p.amplitude a o x = q.amplitude b o x +
+       (q.amplitude c o x - q.amplitude b o x) * r) :
+    p.paidCovector plan a v o x = q.paidCovector plan b v o x +
+      r • (q.paidCovector plan c v o x - q.paidCovector plan b v o x) := by
+  have phase : p.phase = q.phase := by
+    funext i y
+    exact congrArg₂ (fun (s : Eu n → (Reg → ℤ) →+ ℝ) (l : Lab → Reg → ℤ) => s y (l i)) hp hr
+  have atom : p.atomFirst = q.atomFirst := by
+    funext i y
+    exact congrArg (fun f : Lab → Eu n → ℝ => fderiv ℝ (f i.1) y) phase
+  have left : p.firstLeft v = q.firstLeft v := by
+    funext e
+    cases e with
+    | inl z => exact congrFun atom z.1.1
+    | inr _ => rfl
+  have right : p.firstRight v = q.firstRight v := by
+    funext e
+    cases e with
+    | inl z => exact congrFun atom z.1.2
+    | inr _ => rfl
+  have rows : p.eventRow = q.eventRow := by
+    funext e
+    cases e <;> simp only [MainPacket.eventRow,MainPacket.atomRow,hr]
+  have angular : p.angularFirst = q.angularFirst := by
+    funext e y
+    unfold MainPacket.angularFirst
+    have ev : p.eventPhase e = q.eventPhase e := by
+      funext t
+      simp only [MainPacket.eventPhase,hp,rows]
+    rw [ev]
+  unfold MainPacket.paidCovector
+  rw [left, right, angular]
+  exact packet_plan_affine plan (q.firstLeft v) (q.firstRight v) q.angularFirst
+    (p.amplitude a) (q.amplitude b) (q.amplitude c) o x r amount
+
 set_option diagnostics true in
 set_option maxHeartbeats 900000 in
 /-- On the original site-coded recipe the zero and unit scalar samples
@@ -686,29 +747,11 @@ theorem packet_tangent_covector_two_readings
       (carriedMainPacket T H L id).paidCovector plan (receivingScale H (fun i x => terminalNamedAxis (L x) i) u) v
     ∀ o x, cov L strength o x=cov base zero o x+radial x • (cov base one o x-cov base zero o x) := by
   intro cov o x
-  let p := carriedMainPacket T H base id
-  let size (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N) := receivingScale H (fun i x => terminalNamedAxis (L x) i)
-  let shift (c : Copy) := (plan.scheme o c).remainder (p.firstLeft v o x) (p.firstRight v o x)
-    (p.angularFirst o x) (plan.shiftFirst o c x) (plan.stepFirst o c x)
-  let factor := ∑ c : Copy, plan.partition o c x • shift c
-  have linear (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N) (u) :
-      cov L u o x=(carriedMainPacket T H L id).amplitude (size L u) o x • factor := by
-    rw [Finset.smul_sum]
-    apply Finset.sum_congr rfl
-    intro c _
-    change (plan.partition o c x*_) • shift c=_ • plan.partition o c x • shift c
-    rw [smul_smul,mul_comm]
-  have amount :
-      (carriedMainPacket T H L id).amplitude (size L strength) o x =
-        (carriedMainPacket T H base id).amplitude (size base zero) o x +
-        ((carriedMainPacket T H base id).amplitude (size base one) o x -
-          (carriedMainPacket T H base id).amplitude (size base zero) o x) * radial x :=
-    packet_event_two_readings T H ref base L strength zero one radial onSite o x
-  exact (linear L strength).trans
-    ((congrArg (fun c : ℝ => c • factor) amount).trans
-      ((packet_affine_smul _ _ _ factor).trans
-        (congrArg₂ (fun a b : Cov => a + radial x • (b-a))
-          (linear base zero).symm (linear base one).symm)))
+  let size (F : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N) :=
+    receivingScale H (fun i x => terminalNamedAxis (F x) i)
+  exact packet_readings_from_rows (carriedMainPacket T H L id) (carriedMainPacket T H base id)
+    rfl rfl plan v (size L strength) (size base zero) (size base one) o x (radial x)
+    (packet_event_two_readings T H ref base L strength zero one radial onSite o x)
 
 end TangentMaterial
 
