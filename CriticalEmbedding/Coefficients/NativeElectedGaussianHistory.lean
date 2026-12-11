@@ -108,8 +108,8 @@ local notation "Tread" B:arg spray:arg q:arg pulse:arg => SliceCoordinates.elect
 
 
 variable (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height)
-  {ι : Type*} [Finite ι] (chart : ι → OpenPartialHomeomorph M Model)
-  (maximal : ∀ i,chart i∈IsManifold.maximalAtlas IM ∞ M) (K : ι → Set Model)
+  {«ι» : Type*} [Finite «ι»] (chart : «ι» → OpenPartialHomeomorph M Model)
+  (maximal : ∀ i,chart i∈IsManifold.maximalAtlas IM ∞ M) (K : «ι» → Set Model)
   (compact : ∀ i,IsCompact (K i)) (within : ∀ i,K i⊆(chart i).target)
 
 local notation "History" spray:arg q:arg => FixedRotationGraphProgram
