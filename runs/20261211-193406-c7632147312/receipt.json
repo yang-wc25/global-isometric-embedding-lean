@@ -1,0 +1,79 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-48858603012",
+  "timestamp_utc": "2026-12-11T19:35:18Z",
+  "commit_sha": "d10b0ff4aad9bddcc04fe59396ef873ce481f0ab",
+  "worker_session": "gh-actions-48858603012",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=2 ram=7.7Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 1,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NestedNormalFlagFiltration"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.NestedNormalFlags.filledTerm",
+    "CriticalEmbedding.Coefficients.NestedNormalFlags.filled_zero",
+    "CriticalEmbedding.Coefficients.NestedNormalFlags.filled_succ",
+    "CriticalEmbedding.Coefficients.NestedNormalFlags.advance",
+    "CriticalEmbedding.Coefficients.NestedNormalFlags.advanceAbove",
+    "CriticalEmbedding.Coefficients.NestedNormalFlags.vertexStage",
+    "CriticalEmbedding.Coefficients.NestedNormalFlags.upperEdge",
+    "CriticalEmbedding.Coefficients.NestedNormalFlags.lowerEdge",
+    "CriticalEmbedding.Coefficients.NestedNormalFlags.edge_boundary",
+    "CriticalEmbedding.Coefficients.NestedNormalFlags.edgeFilling",
+    "CriticalEmbedding.Coefficients.NestedNormalFlags.edgeStage",
+    "CriticalEmbedding.Coefficients.NestedNormalFlags.parity",
+    "CriticalEmbedding.Coefficients.NestedNormalFlags.filtration",
+    "CriticalEmbedding.Coefficients.NestedNormalFlags.filtration_boundary",
+    "CriticalEmbedding.Coefficients.NestedNormalFlags.OriginalRectangle",
+    "CriticalEmbedding.Coefficients.NestedNormalFlags.room",
+    "CriticalEmbedding.Coefficients.NestedNormalFlags.actualNodes",
+    "CriticalEmbedding.Coefficients.NestedNormalFlags.tangentBase",
+    "CriticalEmbedding.Coefficients.NestedNormalFlags.tangent_over",
+    "CriticalEmbedding.Coefficients.NestedNormalFlags.originalEntry",
+    "CriticalEmbedding.Coefficients.NestedNormalFlags.rectangle_off",
+    "CriticalEmbedding.Coefficients.NestedNormalFlags.originalFiltration"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NestedNormalFlagFiltration.lean": {
+      "bytes": 13752,
+      "git_blob_sha": "9e181def6ab28787a2f3cf2684355ec33fba6a28"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 72.29,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NestedNormalFlagFiltration",
+      "exit_code": 1,
+      "duration_sec": 70.46,
+      "output_bytes": 1310179
+    }
+  ]
+}
