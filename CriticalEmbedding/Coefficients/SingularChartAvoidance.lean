@@ -18,14 +18,14 @@ theorem barycentricAffineCoordinates_smooth (d : ℕ) : ContDiff ℝ ∞ (baryce
   apply contDiff_pi.mpr
   intro i
   refine Fin.cases ?_ (fun j => ?_) i
-  · exact contDiff_const.sub (ContDiff.sum (fun j _ => contDiff_apply ℝ _ j))
+  · exact contDiff_const.sub (ContDiff.sum (s := Finset.univ) (fun j _ => contDiff_apply ℝ _ j))
   · exact contDiff_apply ℝ _ j
 
 theorem barycentricAffineCoordinates_recovers {d : ℕ} (x : Domain d) :
     barycentricAffineCoordinates d (fun i => x.weights i.succ)=coordinates x := by
   funext i
   refine Fin.cases ?_ (fun _ => rfl) i
-  change 1-∑ j,x.weights j.succ=x.weights 0
+  change 1 - ∑ j : Fin d, x.weights j.succ = x.weights 0
   have h := x.total_of_fintype
   rw [Fin.sum_univ_succ] at h
   linarith
@@ -48,6 +48,7 @@ def simplexCoordinateHomeomorph (d : ℕ) : Domain d ≃ₜ range (coordinates (
     continuous_invFun := ?_ }
   apply coordinates_embedding.isInducing.continuous_iff.mpr
   have eq : coordinates ∘ e.symm=Subtype.val := funext fun t => congrArg Subtype.val (e.apply_symm_apply t)
+  change Continuous (coordinates ∘ e.symm)
   rw [eq]
   exact continuous_subtype_val
 
@@ -78,10 +79,13 @@ theorem smoothImagesIn.relative_singular_simplex {S T V : Set Y} {b : ℕ}
   refine ⟨⟨H ∘ back,cont.comp (continuous_fst.prodMk (e.continuous.comp continuous_snd))⟩,e ⁻¹' W,
     openW.preimage e.continuous,fun x hx => inc ⟨x,hx,rfl⟩,?_,?_,?_,?_⟩
   · intro x
+    change H (0,e x) = f x
     simpa only [comp_apply,e.symm_apply_apply] using start (e x)
   · intro t x hx
+    change H (t,e x) = f x
     simpa only [comp_apply,e.symm_apply_apply] using fixed t (e x) hx
   · intro t x
+    change H (t,e x) ∈ V ∧ ‖H (t,e x) - f x‖ < tol
     simpa only [comp_apply,e.symm_apply_apply] using small t (e x)
   · exact fun x => avoid (e x)
 
@@ -125,9 +129,10 @@ theorem extend_chart_face_tracks {d : ℕ} (B : Set (Domain d)) (closed : IsClos
   let k := Module.finrank ℝ Y
   let coord : (Fin k → ℝ) ≃L[ℝ] Y := ContinuousLinearEquiv.ofFinrankEq (Module.finrank_fin_fun ℝ)
   let diff (p : side) := F (face p)-f p.val.2
-  let D : C(side,Fin k → ℝ) := ⟨coord.symm ∘ diff,coord.symm.continuous.comp
+  let displacement : C(side,Fin k → ℝ) := ⟨coord.symm ∘ diff,coord.symm.continuous.comp
     ((F.continuous.comp cface).sub (f.continuous.comp (continuous_snd.comp continuous_subtype_val)))⟩
-  obtain ⟨extension,same⟩ := ContinuousMap.exists_restrict_eq hSide D
+  letI : T2Space (Domain d) := (coordinates_embedding (d := d)).t2Space
+  obtain ⟨extension,same⟩ := ContinuousMap.exists_restrict_eq hSide displacement
   let A (p : unitInterval×Domain d) := clipVector r (coord (extension p))
   have cA : Continuous A := (clipVector_continuous pos).comp (coord.continuous.comp extension.continuous)
   have bound (p) : ‖A p‖≤r := clipVector_bound pos _
@@ -156,9 +161,15 @@ private theorem compact_simplex_chart_margin {d : ℕ} (f : C(Domain d,Y)) (V : 
     (isCompact_univ : IsCompact (univ : Set (Domain d))) op (by
       rintro ⟨v,x⟩ ⟨hv,_⟩
       have eq : v=0 := hv
-      simpa only [mem_preimage,eq,add_zero] using inside x)
+      change f x + v ∈ V
+      rw [eq,add_zero]
+      exact inside x)
   obtain ⟨δ,pos,safe⟩ := Metric.mem_nhds_iff.mp (openU.mem_nhds (here (mem_singleton _)))
-  exact ⟨δ,pos,fun x v hv => works ⟨safe (by simpa only [Metric.mem_ball,dist_zero_right] using hv),all (mem_univ x)⟩⟩
+  refine ⟨δ,pos,?_⟩
+  intro x v hv
+  have mem : v ∈ U := safe (show v ∈ Metric.ball (0 : Y) δ by
+    simpa only [Metric.mem_ball,dist_zero_right] using hv)
+  exact works (show (v,x) ∈ U ×ˢ W from ⟨mem,all (mem_univ x)⟩)
 
 /-- The trace can already be moving on every identified face. It is
 extended without changing its parametrization in time. The relative
@@ -206,8 +217,9 @@ theorem relativeSimplexAvoidance.extend_moving_faces {S V : Set Y} {b d : ℕ}
       rw [eq]
       linarith [norm_add_le (E (t,x)-f x) (G (t,x)-g x),move t x,(fee t x).2]
     have land := vMargin x _ (bound.trans safeV)
-    have rec : f x+(out (t,x)-f x)=out (t,x) := by abel
-    exact ⟨rec ▸ land,bound.trans safeTol⟩
+    have recover : f x+(out (t,x)-f x)=out (t,x) := by abel
+    rw [recover] at land
+    exact ⟨land,bound.trans safeTol⟩
   · intro x
     have eq : out (1,x)=G (1,x) := by change g x+(G (1,x)-g x)=_; abel
     change out (1,x)∉S
