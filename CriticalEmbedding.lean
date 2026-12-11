@@ -750,6 +750,100 @@ theorem _root_.CriticalEmbedding.Endpoint.exists_registered_primary_components
 #print axioms CriticalEmbedding.Endpoint.exists_registered_primary_components
 open Filter
 
+section RegisteredMasks
+open Endpoint.GaussianPrimary
+
+private theorem registered_mask_positions (ξ : StrongDual ℝ X) (f g : X → Y)
+    (c : X) (d : {s : ℝ // 0<s}) (mask : X → ℝ) (z : X) :
+    let m := fun y : X => mask (c+(d:ℝ) • y)
+    GaussianPrimary.realPosition ξ (m • f) (m • g) c d z =
+      mask z • GaussianPrimary.realPosition ξ f g c d z ∧
+    GaussianPrimary.imagPosition ξ (m • f) (m • g) c d z =
+      mask z • GaussianPrimary.imagPosition ξ f g c d z := by
+  intro m
+  have same : c+(d:ℝ) • GaussianPrimary.offset c d z=z := by
+    rw [GaussianPrimary.offset,smul_smul,mul_inv_cancel₀ d.property.ne',one_smul]
+    abel
+  have amp (a : X → Y) : GaussianPrimary.positionAmplitude (m • a) c d z =
+      mask z • GaussianPrimary.positionAmplitude a c d z := by
+    simp only [GaussianPrimary.positionAmplitude,Pi.smul_apply,m,same,smul_smul]
+    congr 1
+    ring
+  let phase := Complex.exp (((GaussianPrimary.phase ξ c z/(d:ℝ)^2:ℝ):ℂ)*Complex.I)
+  have carry (j : Fin (criticalDim n)) :
+      phase*((GaussianPrimary.positionAmplitude (m • f) c d z j:ℂ)+
+        Complex.I*(GaussianPrimary.positionAmplitude (m • g) c d z j:ℂ)) =
+      (mask z:ℂ)*(phase*((GaussianPrimary.positionAmplitude f c d z j:ℂ)+
+        Complex.I*(GaussianPrimary.positionAmplitude g c d z j:ℂ))) := by
+    rw [amp f,amp g]
+    change phase*(((mask z*(GaussianPrimary.positionAmplitude f c d z) j:ℝ):ℂ)+
+      Complex.I*((mask z*(GaussianPrimary.positionAmplitude g c d z) j:ℝ):ℂ))=_
+    push_cast
+    ring
+  constructor
+  · ext j
+    change (phase*_).re=mask z*(phase*_).re
+    simpa only [Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero]
+      using congrArg Complex.re (carry j)
+  · ext j
+    change (phase*_).im=mask z*(phase*_).im
+    simpa only [Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,zero_mul,add_zero]
+      using congrArg Complex.im (carry j)
+
+/-- Apply the room amplitude to the two spatial profiles without
+changing the center, chart, cutoff or carrier frequency. -/
+def _root_.CriticalEmbedding.Convergence.FixedGaussianMaterial.withRegisteredMask
+    {idx : Type*} [Fintype idx] {site : MixedPhysicalSite Key idx n M}
+    («D» : FixedGaussianMaterial site) (mask : X → ℝ) (smooth : ContDiff ℝ ∞ mask) :
+    FixedGaussianMaterial site :=
+  let frozen := fun y ↦ mask («D».center+(«D».width:ℝ) • y)
+  have reg : ContDiff ℝ ∞ frozen := smooth.comp (contDiff_const.add (contDiff_id.const_smul _))
+  { «D» with
+    cosine := frozen • «D».cosine
+    sine := frozen • «D».sine
+    cosine_regular := reg.smul «D».cosine_regular
+    sine_regular := reg.smul «D».sine_regular }
+
+theorem _root_.CriticalEmbedding.Convergence.FixedGaussianMaterial.registered_mask_fields
+    {idx : Type*} [Fintype idx] {site : MixedPhysicalSite Key idx n M}
+    («D» : FixedGaussianMaterial site) (mask : X → ℝ) (smooth : ContDiff ℝ ∞ mask)
+    (amp : M → ℝ) (onChart : ∀ x ∈ «D».chart.source, mask («D».chart x) = amp x) :
+    let B := «D».withRegisteredMask mask smooth
+    B.onManifold B.nativeReal = amp • «D».onManifold «D».nativeReal ∧
+    B.onManifold B.nativeImag = amp • «D».onManifold «D».nativeImag := by
+  intro B
+  let frozen := fun y ↦ mask («D».center+(«D».width:ℝ) • y)
+  have re : B.realShape = frozen • «D».realShape := by
+    funext y
+    change «D».cutoff y • (frozen y • «D».cosine y) = frozen y • («D».cutoff y • «D».cosine y)
+    rw [smul_smul,smul_smul,mul_comm]
+  have im : B.imagShape = frozen • «D».imagShape := by
+    funext y
+    change «D».cutoff y • (frozen y • «D».sine y) = frozen y • («D».cutoff y • «D».sine y)
+    rw [smul_smul,smul_smul,mul_comm]
+  have eq (z : X) : B.nativeReal z = mask z • «D».nativeReal z ∧
+      B.nativeImag z = mask z • «D».nativeImag z := by
+    unfold FixedGaussianMaterial.nativeReal FixedGaussianMaterial.nativeImag
+    rw [re,im]
+    exact registered_mask_positions «D».frequency «D».realShape «D».imagShape «D».center «D».width mask z
+  have same : B.chart = «D».chart := rfl
+  constructor
+  · funext x
+    simp only [FixedGaussianMaterial.onManifold,same,Pi.smul_apply]
+    by_cases hx : x ∈ «D».chart.source
+    · rw [Set.indicator_of_mem hx,Set.indicator_of_mem hx,Function.comp_apply,Function.comp_apply,
+        (eq («D».chart x)).1,onChart x hx]
+    · rw [Set.indicator_of_notMem hx,Set.indicator_of_notMem hx,smul_zero]
+  · funext x
+    simp only [FixedGaussianMaterial.onManifold,same,Pi.smul_apply]
+    by_cases hx : x ∈ «D».chart.source
+    · rw [Set.indicator_of_mem hx,Set.indicator_of_mem hx,Function.comp_apply,Function.comp_apply,
+        (eq («D».chart x)).2,onChart x hx]
+    · rw [Set.indicator_of_notMem hx,Set.indicator_of_notMem hx,smul_zero]
+
+#print axioms CriticalEmbedding.Convergence.FixedGaussianMaterial.registered_mask_fields
+end RegisteredMasks
+
 /-- Read a variable number of registered atoms without changing their
 enumeration. The determinant reserve pays the overlap exponent. The
 reconstruction depth buys two powers of the current amplitude before
@@ -767,9 +861,10 @@ theorem _root_.CriticalEmbedding.Endpoint.registered_primary_of_source_rows
     (real : ∀ a, W.realField a = coeff a • (src a).onManifold (src a).nativeReal)
     (wave : ∀ a, W.wavelength a = ((src a).width:ℝ)^2)
     (width : ∀ a, ((src a).width:ℝ) ≤ 1) (band : ∀ a, site.δ ≤ W.wavelength a)
-    (raw : ∀ a, SampledGaussianMaterial (src a).chart (src a).body
+    (carrier : Fin W.count → X → ℝ)
+    (raw : ∀ a, SampledGaussianMaterial (src a).chart (cover.body a)
       ((src a).onManifold (src a).nativeReal) ((src a).onManifold (src a).nativeImag)
-      ((src a).extension.phase ∘ ((src a).chart.symm : X → M)) (W.wavelength a) (m+2))
+      (carrier a) (W.wavelength a) (m+2))
     (buffer : {v : ℝ // 0 < v}) (depth : nativeGridFeedbackDepth n r+1 ≤ steps)
     (gap : ∀ a, ((src a).width:ℝ)/buffer ≤ site.amplitude^(physicalFeedbackMargin r))
     (row : Fin W.count → X → X → X → ℝ) (price : Fin W.count → ℝ≥0)
@@ -806,10 +901,27 @@ theorem _root_.CriticalEmbedding.Endpoint.registered_primary_of_source_rows
     have small : ((raw a).spatial:ℝ) ≤ 1 := by
       have sq : ((raw a).spatial:ℝ)^2 = ((src a).width:ℝ)^2 := (raw a).width.symm.trans (wave a)
       exact ((sq_eq_sq₀ (raw a).spatial.2.le (src a).width.2.le).1 sq).le.trans (width a)
-    have observed := (spatialPrimary_observed_native site (src a) (raw a) small (band a) b z hz).1
-    rw [if_pos (located a b z hit)] at observed
     have he := nativeChart_mem_maximalAtlas (site.atlas.smoothChart b) (site.center b) site.scale
     have ht := nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff b) (site.center b) site.scale hz
+    have hs := nativeChart_mem_maximalAtlas (site.atlas.smoothChart (src a).source) (site.center (src a).source) site.scale
+    have member := (src a).window (located a b z hit)
+    have localHit : (site.chart b).symm z ∈ (src a).chart.symm '' cover.body a := by
+      change _ ∈ (site.chart (src a).source).symm '' _
+      rw [owners a]
+      exact hit
+    obtain ⟨y,hy,eq⟩ := localHit
+    have ty := (src a).target (bodies a hy)
+    have source := eq ▸ (src a).chart.map_target ty
+    have atY : (src a).chart ((site.chart b).symm z) = y := by rw [← eq,(src a).chart.right_inv ty]
+    have hδ : 0 ≤ site.δ := (Real.rpow_pos_of_pos site.positive _).le
+    have smallWave : W.wavelength a ≤ 1 := by rw [wave a]; exact pow_le_one₀ (src a).width.2.le (width a)
+    have here := ((raw a).native_pair small hδ (band a) y hy).1
+    have tr := site.atlas.integerPacketTransitionCost_spec site.window site.closed site.inside (m+2)
+    have observed := nativePacketBound_chart_transition (src a).chart (site.chart b) hs he _
+      (src a).real_spec.1 z ht source (m+2) site.δ hδ ((band a).trans smallWave)
+      (site.transition (m+2)) (spatialPrimaryNativePrice (m+2) ‖(raw a).frequency‖ (raw a).profile) tr.1
+      (fun j hj hjm ↦ tr.2 site.center site.scale site.smallScale (src a).source b z hz member j hj (by omega))
+      (atY.symm ▸ here)
     have bought := nativePacketBound_nonnegative_smul (src a).real_spec.1 he ht (hcoeff a) observed
     rw [real a]
     exact ⟨bought.1.trans (nativeCap a),fun k hk ↦ (bought.2 k hk).trans (nativeCap a)⟩
