@@ -23,6 +23,43 @@ private local instance commonMaterialFinMetric (N : ℕ) : MetricSpace (Fin N) :
 
 set_option backward.isDefEq.respectTransparency false
 
+section MaterialPairBound
+open NewBatch09
+variable {X H : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+  [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1400000
+set_option synthInstance.maxHeartbeats 240000
+
+local notation "First" => X →L[ℝ] H
+local notation "Hess" => X →L[ℝ] X →L[ℝ] H
+local notation "Dual" => X →L[ℝ] ℝ
+local notation "Form" => X →L[ℝ] X →L[ℝ] ℝ
+
+private local instance firstNorm : NormedAddCommGroup First := inferInstance
+private local instance firstSpace : NormedSpace ℝ First := inferInstance
+private local instance hessNorm : NormedAddCommGroup Hess := ContinuousLinearMap.toNormedAddCommGroup
+private local instance hessSpace : NormedSpace ℝ Hess := inferInstance
+private local instance dualNorm : NormedAddCommGroup Dual := inferInstance
+private local instance dualSpace : NormedSpace ℝ Dual := inferInstance
+private local instance formNorm : NormedAddCommGroup Form := ContinuousLinearMap.toNormedAddCommGroup
+private local instance formSpace : NormedSpace ℝ Form := inferInstance
+private local instance pairedNorm : NormedAddCommGroup (Hess →L[ℝ] Form) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance pairedSpace : NormedSpace ℝ (Hess →L[ℝ] Form) := inferInstance
+private local instance operatorNorm : NormedAddCommGroup (H →L[ℝ] Hess →L[ℝ] Form) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private theorem materialPairBound (z : H) (Q : Hess) :
+    ‖normalHessianPair z Q‖ ≤ ‖z‖ * ‖Q‖ := by
+  calc
+    _ ≤ ‖normalHessianPair (X := X) (H := H)‖ * ‖z‖ * ‖Q‖ :=
+      (normalHessianPair (X := X) (H := H)).le_opNorm₂ z Q
+    _ ≤ 1 * ‖z‖ * ‖Q‖ := mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right norm_normalHessianPair_le_one (norm_nonneg _)) (norm_nonneg _)
+    _ = _ := by rw [one_mul]
+end MaterialPairBound
+
 variable {κ «ι» J S F M : Type*} {n q : ℕ} [DecidableEq κ] [Fintype «ι»] [DecidableEq «ι»]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
@@ -1297,7 +1334,7 @@ theorem CommonGridPrimitiveStages.exists_history_with_purchased_rows
   obtain ⟨v,_,hv,_,gv,rv,_⟩ := build 2 B C (data.third s t hs ht).some (fun _ ↦ useB)
     (fun _ ↦ t.uses_source j β u) small fits width cap loss carry (primary 2)
     (fun _ ↦ readB 2 (by decide)) (fun _ ↦ readC)
-  have supports := CommonGridMaterialData.purchased_stage_support j β u inverse kernel cost site phase wave r m
+  have supports := CommonGridMaterialData.purchased_stage_support (q := q) j β u inverse kernel cost site phase wave r m
     o b box U cover
   exact ⟨s,hs,t,ht,v,hv,zero,⟨gs,rs,supports 0 U U data.first s gs rs⟩,
     ⟨gt,rt,supports 1 B U second t gt rt⟩,⟨gv,rv,supports 2 B C (data.third s t hs ht).some v gv rv⟩⟩
@@ -1632,9 +1669,15 @@ local notation "cₘ" => prepaidGridRates (κ := Key) («ι» := «ι») (q := q
 local notation "fₘ" => commonMaterialMeshFraction j β u inverse kernel rawₘ site.atlas
 local notation "tₘ" => commonMaterialGridCap (κ := Key) (q := q) j β u inverse kernel rawₘ site.atlas winₘ r m
 variable {K₀ E₀ : ℝ}
-variable (primary : SampledPrimaryCosts cellsₘ rule.indexMass id marksₘ wₘ Lₘ m dₘ K₀ E₀)
-local notation "chosenₘ" => (primary.components cellsₘ rule.indexMass id marksₘ wₘ).selected
-local notation "coverₘ" => fixedGaussianMaterial_primaryCover site materialₘ rule other oldWave primary
+variable (primary :
+  let material := fun θ : Θ ↦ menu.material site (origin θ) (center θ) (ξ θ) (spatial θ)
+    (target θ) (windows θ) (coordinate θ) (factor θ)
+  SampledPrimaryCosts (fixedLabelCells N) rule.indexMass id ((FixedGaussianMaterial.family material).select rule.node)
+    (fun t : Fin N ↦ ((material (rule.node t)).width:ℝ)^2)
+    (site.withMaterialPhases (fixedGaussianMaterial_phases site material rule other)
+      (fixedGaussianMaterial_waves site material rule oldWave)) m (nativeGridFeedbackDepth n r) K₀ E₀)
+
+
 
 section FixedMomentFactory
 local notation "rowsₜ" => (fun i : Fin 3 ↦ (terminalMaterialRowBooks (inverse i) (kernel i) (terminalRow i)).1)
@@ -1662,8 +1705,8 @@ theorem PhysicalIterationStandard.MaterialFactorySupply.of_fixedMomentMenu
     (membership : ∀ t, coordinate (rule.node t) ∈ menu.parameters)
     (sizes : ∀ t, (spatial (rule.node t):ℝ) ∈ menu.kernelWidth)
     (factors : ∀ t, |factor (rule.node t)| ≤ 1) (frequency : ∀ t, ‖ξ (rule.node t)‖ ≤ freq)
-    («D» : factoryₜ o b box chosenₘ coverₘ) : supplyₜ std out K₀ E₀ := by
-  refine ⟨φₘ,λₘ,o,b,box,spacing,stencil,purchase,chosenₘ,coverₘ,le_rfl,?_,?_,rfl,⟨«D»⟩,?_⟩
+    («D» : factoryₜ o b box ((primary.components cellsₘ rule.indexMass id marksₘ wₘ).selected) (fixedGaussianMaterial_primaryCover site materialₘ rule other oldWave primary)) : supplyₜ std out K₀ E₀ := by
+  refine ⟨φₘ,λₘ,o,b,box,spacing,stencil,purchase,((primary.components cellsₘ rule.indexMass id marksₘ wₘ).selected),(fixedGaussianMaterial_primaryCover site materialₘ rule other oldWave primary),le_rfl,?_,?_,rfl,⟨«D»⟩,?_⟩
   · change (0:ℝ) ≤ 0*_
     simp
   · intro i y hy a z hz
@@ -1679,7 +1722,7 @@ theorem PhysicalIterationStandard.MaterialFactorySupply.of_fixedMomentMenu
       frequency (returnedVelocityAtlasBudget_covers Lₘ m dₘ i) a z hz).2.2
   · obtain ⟨W,chosen,price⟩ := QuarticComponentSolve.exists_weight
       (primary.components cellsₘ rule.indexMass id marksₘ wₘ).componentSolve
-    have same : W = (chosenₘ).weight := chosen
+    have same : W = (((primary.components cellsₘ rule.indexMass id marksₘ wₘ).selected)).weight := chosen
     subst W
     exact fun a z hz ↦ ⟨(price a z hz).some.lower_order order⟩
 
@@ -1702,7 +1745,7 @@ theorem PhysicalIterationStandard.exists_fixedMoment_material_factory
         gridCardinalStencil (nativeChart (site.chart a) (o a) b z) ⊆ box,
       (∀ i : Fin 3, PhysicalGridSelectedPurchase (q := q) Lₘ o b box j β u (rowsₜ i) (kernelsₜ i)
         (quarticFeedbackSourceOrder m dₘ i) (site.amplitude^(paramsₜ).detLoss) ((rawₘ).det i) stencil) ∧
-      (factoryₜ o b box chosenₘ coverₘ → supplyₜ std out K₀ E₀) := by
+      (factoryₜ o b box ((primary.components cellsₘ rule.indexMass id marksₘ wₘ).selected) (fixedGaussianMaterial_primaryCover site materialₘ rule other oldWave primary) → supplyₜ std out K₀ E₀) := by
   obtain ⟨b,spacing,small,fit,chooseBox⟩ :=
     std.exists_common_material_grid j β u rowsₜ kernelsₜ rawₘ Lₘ m same exp cap
   refine ⟨b,spacing,small,fit,?_⟩
@@ -1808,7 +1851,7 @@ theorem PhysicalIterationStandard.exists_common_material_quartic_with_unit_fourt
       (∀ z, ((physicalGridPartition site.atlas site.center site.scale o b box stencil).fintsupport z).card ≤ Fintype.card «ι»*2^n) ∧
       (∀ i : Fin 3, PhysicalGridSelectedPurchase (q := q) Lₘ o b box j β u (inverse i) (kernel i)
         (quarticFeedbackSourceOrder m dₘ i) (site.amplitude^(Pₘ).detLoss) ((rawₘ).det i) stencil) ∧
-      (CommonGridFourthSourceStages (q := q) j β u inverse kernel rawₘ site φₘ λₘ r m o b box chosenₘ coverₘ →
+      (CommonGridFourthSourceStages (q := q) j β u inverse kernel rawₘ site φₘ λₘ r m o b box ((primary.components cellsₘ rule.indexMass id marksₘ wₘ).selected) (fixedGaussianMaterial_primaryCover site materialₘ rule other oldWave primary) →
         ∃ pack : QuarticPacketFamily n M, pack.field 0 = (rule.weightField (FixedGaussianMaterial.family materialₘ) wₘ).field ∧
           pack.mean 2 = 0 ∧ ∀ a z, z ∈ (Lₘ).obs a → Nonempty (QuarticPacketPrices pack (Lₘ).demand (Lₘ).reference ((Lₘ).chart a) z block m
             (Real.sqrt site.amplitude) (Lₘ).σ site.amplitude (Lₘ).δ)) := by
@@ -1823,8 +1866,8 @@ theorem PhysicalIterationStandard.exists_common_material_quartic_with_unit_fourt
   refine ⟨box,stencil,(physicalGridPartition_spec site.atlas site.center site.scale o b box stencil).2.2.1,purchase,?_⟩
   intro «D»
   have build (V Z : MixedPhysicalWeight Key n M) (i : Fin 3)
-      (M₀ : CommonGridMaterialData (q := q) j β u inverse kernel rawₘ site φₘ λₘ r m o b box chosenₘ coverₘ V Z i) :=
-    CommonGridMaterialData.install j β u inverse kernel rawₘ site φₘ λₘ r m o b box chosenₘ coverₘ V Z i M₀ stencil (purchase i)
+      (M₀ : CommonGridMaterialData (q := q) j β u inverse kernel rawₘ site φₘ λₘ r m o b box ((primary.components cellsₘ rule.indexMass id marksₘ wₘ).selected) (fixedGaussianMaterial_primaryCover site materialₘ rule other oldWave primary) V Z i) :=
+    CommonGridMaterialData.install j β u inverse kernel rawₘ site φₘ λₘ r m o b box ((primary.components cellsₘ rule.indexMass id marksₘ wₘ).selected) (fixedGaussianMaterial_primaryCover site materialₘ rule other oldWave primary) V Z i M₀ stencil (purchase i)
   refine PrimaryChirpedMenu.exists_selected_quartic_with_zero_cubic_mean (q := q)
     (j := j) (β := β) (basis := u) (r := r) (m := m) (rawRates := kernelRates₀)
     (o := o) (b := b) (box := box) (menu := menu) (base := site) (origin := origin) (center := center) (ξ := ξ)
@@ -1855,7 +1898,7 @@ theorem PhysicalIterationStandard.exists_common_material_quartic
       ∀ o : «ι» → X, ∃ box : Finset (Fin n → ℤ), ∃ stencil : ∀ a z, z ∈ tsupport (site.atlas.part a) →
         gridCardinalStencil (nativeChart (site.chart a) (o a) b z) ⊆ box,
       (∀ z, ((physicalGridPartition site.atlas site.center site.scale o b box stencil).fintsupport z).card ≤ Fintype.card «ι»*2^n) ∧
-      (CommonGridPrimitiveStages (q := q) j β u inverse kernel rawₘ site φₘ λₘ r m o b box chosenₘ coverₘ →
+      (CommonGridPrimitiveStages (q := q) j β u inverse kernel rawₘ site φₘ λₘ r m o b box ((primary.components cellsₘ rule.indexMass id marksₘ wₘ).selected) (fixedGaussianMaterial_primaryCover site materialₘ rule other oldWave primary) →
         ∃ pack : QuarticPacketFamily n M, pack.field 0 = (rule.weightField (FixedGaussianMaterial.family materialₘ) wₘ).field ∧
           ∀ a z, z ∈ (Lₘ).obs a → Nonempty (QuarticPacketPrices pack (Lₘ).demand (Lₘ).reference ((Lₘ).chart a) z block m
             (Real.sqrt site.amplitude) (Lₘ).σ site.amplitude (Lₘ).δ)) := by
@@ -1873,8 +1916,8 @@ theorem PhysicalIterationStandard.exists_common_material_quartic
   refine ⟨box,stencil,count,?_⟩
   intro «D»
   obtain ⟨pack,first,_,prices⟩ := assemble ⟨«D».first,fun s hs ↦
-    (CommonGridMaterialData.install j β u inverse kernel rawₘ site φₘ λₘ r m o b box chosenₘ coverₘ
-      (s.output j β u) chosenₘ 1 («D».second s hs).some stencil (purchase 1)).word,
+    (CommonGridMaterialData.install j β u inverse kernel rawₘ site φₘ λₘ r m o b box ((primary.components cellsₘ rule.indexMass id marksₘ wₘ).selected) (fixedGaussianMaterial_primaryCover site materialₘ rule other oldWave primary)
+      (s.output j β u) ((primary.components cellsₘ rule.indexMass id marksₘ wₘ).selected) 1 («D».second s hs).some stencil (purchase 1)).word,
     fun s t hs ht _ _ _ ↦ «D».third s t hs ht⟩
   exact ⟨pack,first,prices⟩
 
@@ -2468,12 +2511,12 @@ theorem MixedIntegerWord.Raw.rowValue_of_dividedHessian {«D» : MixedIntegerWor
       ((pair (col x)).map_smul μ⁻¹ (ShapeResponse.rawHessian g x)).symm
   change ‖normalizedNormalShapeRow μ g col x‖ ≤ _
   rw [read]
-  calc
-    _ ≤ ‖pair‖*‖col x‖*‖μ⁻¹ • ShapeResponse.rawHessian g x‖ := pair.le_opNorm₂ _ _
-    _ ≤ (1*(F₀*E₀))*Hcap := mul_le_mul
-      (mul_le_mul (norm_normalHessianPair_le_one («X» := X) (H := Y)) column (norm_nonneg _) zero_le_one)
-      hessian (norm_nonneg _) (mul_nonneg (by norm_num) (mul_nonneg hF hE))
-    _ = _ := by rw [one_mul]
+  exact (materialPairBound (col x) (μ⁻¹ • ShapeResponse.rawHessian g x)).trans
+    (mul_le_mul column hessian (norm_nonneg _) (mul_nonneg hF hE))
+
+
+
+
 
 /-- Assembly of the paid shape components gives smoothness of the original
 row and pays every positive order independently of its value. -/
@@ -3815,6 +3858,10 @@ theorem exists_prepaid_material_installation_run_with_metric {a : ℕ}
   exact (produce c s hs g (F₀ m) smooth μ hμ hμ1 threshold ρ r p phase wave
     U second third fourth primary standard entry low).1
 
+private def purchasedSeedPath {V : Type*} (seed : M → V) (later : ℕ → M → V) : ℕ → M → V
+  | 0 => seed
+  | i + 1 => later i
+
 /-- Start the installation at a constructed short embedding in the critical
 dimension. Its fixed vertical readout is the same height throughout the
 installation. A later history supplies only its maps after this first one. -/
@@ -3849,38 +3896,38 @@ theorem exists_short_seed_prepaid_material_run_with_metric (hn : 7 ≤ n)
           let threshold := physicalUniformThreshold A B analytic ρ hρ
           let h := physicalInitialAmplitude A B analytic ρ hρ
           let hp : 0 < h := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).1
-          let hsmall : h < 1 := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).2.1.trans_lt (by norm_num)
+          let hsmall : h < 1 := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).2.1.trans_lt (half_lt_self (zero_lt_one : (0 : ℝ) < 1))
           ∃ η allowance : ℝ, 0 < η ∧ 0 < allowance ∧
             ∀ (later : ℕ → M → Y) (debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M)
               (width : ℕ → Pos) (slope cost : ℕ → ℝ) (m J₀ : ℕ) (μ : ℝ),
-              let F₀ : ℕ → M → Y := fun | 0 => seed | k+1 => later k
+
               (B 0).grade ≤ J₀ →
               ∀ (hμ : 0 < μ) (hμ1 : μ ≤ 1), (∀ i < m, 0 < slope i) → (∀ i < m, (width i : ℝ) ≤ 1) →
-              Endpoint.FiniteInstallationNativeSteps A F₀ m width slope cost →
+              Endpoint.FiniteInstallationNativeSteps A (purchasedSeedPath seed later) m width slope cost →
               Endpoint.installationDerivativeCost slope cost m ≤ allowance →
-              (∀ x v, |(originalResidual g (F₀ 0) x v v - ∑ i ∈ Finset.range m, debit i x v v)/μ^2| ≤
+              (∀ x v, |(originalResidual g ((purchasedSeedPath seed later) 0) x v v - ∑ i ∈ Finset.range m, debit i x v v)/μ^2| ≤
                 η*g.inner x v v) →
-              (∀ i < m, ∀ x v, |ActualMetricHistory.stageError F₀ debit slope i x v v| ≤
+              (∀ i < m, ∀ x v, |ActualMetricHistory.stageError (purchasedSeedPath seed later) debit slope i x v v| ≤
                 initialStageTolerance μ slope m η i*g.inner x v v) →
-              ∃ I : Endpoint.FiniteInstallationTo auxiliary (project ∘ F₀ 0) project (F₀ m) (cb/2) (db/4),
-                I.K = m ∧ I.F = F₀ ∧ I.U = (fun i ↦ F₀ (i+1) - F₀ i) ∧
-                ∃ smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ (F₀ m),
+              ∃ I : Endpoint.FiniteInstallationTo auxiliary (project ∘ (purchasedSeedPath seed later) 0) project ((purchasedSeedPath seed later) m) (cb/2) (db/4),
+                I.K = m ∧ I.F = (purchasedSeedPath seed later) ∧ I.U = (fun i ↦ (purchasedSeedPath seed later) (i+1) - (purchasedSeedPath seed later) i) ∧
+                ∃ smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ ((purchasedSeedPath seed later) m),
                 ∀ cap : ℝ, 0 < cap → ∃ s : Pos, (s : ℝ) ≤ cap ∧ ∃ hs : (s : ℝ) ≤ 1,
                 ∀ c : «ι» → X,
                 let σ := (s : ℝ)*μ
                 (∀ r (p : PhysicalIterationState (n := n) (M := M)),
-                  PhysicalIterationStandard A c s hs B g (F₀ m) σ r p →
+                  PhysicalIterationStandard A c s hs B g ((purchasedSeedPath seed later) m) σ r p →
                   p.amplitude ≤ threshold r → p.amplitude ≤ analytic r → ‖p.low A c s‖ < ρ →
-                  let «D» := originalTransferDemand g (installedPosition (F₀ m) p.position σ) σ p.amplitude
+                  let «D» := originalTransferDemand g (installedPosition ((purchasedSeedPath seed later) m) p.position σ) σ p.amplitude
                   let G := TransferAtlas.ofBufferedScalarAtlas A c s hs
                   let pair := smoothedCorrectionPair (B r).grade (p.width*p.amplitude^(B r).ε)
                     G.part G.chart G.cutoff p.position «D»
-                  PhysicalImmersionGuard A c s μ upper floor (F₀ m) p.position →
-                  PhysicalImmersionGuard A c s μ upper floor (F₀ m) pair.1 →
-                  Reference.Draft.heightMargins (project ∘ installedPosition (F₀ m) p.position σ) d ((cb/2)/2) ((db/2)/2) →
-                  Reference.Draft.heightMargins (project ∘ installedPosition (F₀ m) pair.1 σ) d ((cb/2)/2) ((db/2)/2) →
+                  PhysicalImmersionGuard A c s μ upper floor ((purchasedSeedPath seed later) m) p.position →
+                  PhysicalImmersionGuard A c s μ upper floor ((purchasedSeedPath seed later) m) pair.1 →
+                  Reference.Draft.heightMargins (project ∘ installedPosition ((purchasedSeedPath seed later) m) p.position σ) d ((cb/2)/2) ((db/2)/2) →
+                  Reference.Draft.heightMargins (project ∘ installedPosition ((purchasedSeedPath seed later) m) pair.1 σ) d ((cb/2)/2) ((db/2)/2) →
                   ∃ (phase : «ι» → κ → X → ℝ) (wave : «ι» → κ → ℝ),
-                    let L := physicalMixedSite A windows c s hs (B r) g (F₀ m) smooth μ hμ hμ1
+                    let L := physicalMixedSite A windows c s hs (B r) g ((purchasedSeedPath seed later) m) smooth μ hμ hμ1
                       r (params r).β (params r).beta_pos.le (params r).fine_width p phase wave
                     let grade := quarticFeedbackBase (top r) (depth r)
                     let fee := fun i : Fin 3 ↦ mixedChainPrices (q := q) j β u L (rows r i) (rates r i)
@@ -3892,10 +3939,10 @@ theorem exists_short_seed_prepaid_material_run_with_metric (hn : 7 ≤ n)
                         (output r) (Real.sqrt p.amplitude) L.σ p.amplitude L.δ (primaryMove r) (primaryError r))) →
                 ∃ (entry : ℕ → ℕ) (state : ℕ → PhysicalIterationState (n := n) (M := M)),
                   entry 0 = 0 ∧ StrictMono entry ∧ state 0 = PhysicalIterationState.first h hp hsmall ∧
-                  (∀ i, PhysicalFiniteStep A c s hs B g (F₀ m) σ (fun r ↦ (params r).β) threshold ρ
+                  (∀ i, PhysicalFiniteStep A c s hs B g ((purchasedSeedPath seed later) m) σ (fun r ↦ (params r).β) threshold ρ
                     (stageIndex entry i) (state i) (state (i+1))) ∧
                   (∀ i, ‖(state i).low A c s‖ < ρ/4) ∧
-                  let maps := fun i ↦ installedPosition (F₀ m) (state i).position σ
+                  let maps := fun i ↦ installedPosition ((purchasedSeedPath seed later) m) (state i).position σ
                   let moves := fun i ↦ σ • PhysicalIterationState.move (state i) (state (i+1))
                   let P := fun x ↦ maps 0 x + ∑' i, moves i x
                   let t := fun i ↦ ((B (stageIndex entry i)).velocityPrice : ℝ)*(state i).amplitude^(1/3 : ℝ)
@@ -3921,7 +3968,8 @@ theorem exists_short_seed_prepaid_material_run_with_metric (hn : 7 ≤ n)
   intro threshold h hp hsmall
   obtain ⟨η,allowance,hη,positive,continueRun⟩ := install
   refine ⟨η,allowance,hη,positive,?_⟩
-  intro later debit width slope cost m J₀ μ F₀
+  intro later debit width slope cost m J₀ μ
+  let F₀ : ℕ → M → Y := (purchasedSeedPath seed later)
   exact continueRun F₀ debit width slope cost m J₀ μ read smoothSeed
 
 /-- Measure each smooth finite-prefix displacement on the actual atlas and
@@ -3959,38 +4007,38 @@ theorem exists_short_seed_prepaid_material_run_of_smooth_prefix (hn : 7 ≤ n)
           let threshold := physicalUniformThreshold A B analytic ρ hρ
           let h := physicalInitialAmplitude A B analytic ρ hρ
           let hp : 0 < h := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).1
-          let hsmall : h < 1 := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).2.1.trans_lt (by norm_num)
+          let hsmall : h < 1 := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).2.1.trans_lt (half_lt_self (zero_lt_one : (0 : ℝ) < 1))
           ∃ η allowance : ℝ, 0 < η ∧ 0 < allowance ∧
             ∀ (later : ℕ → M → Y) (debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M)
               (width : ℕ → Pos) (slope : ℕ → ℝ) (m J₀ : ℕ) (μ : ℝ),
-              let F₀ : ℕ → M → Y := fun | 0 => seed | k+1 => later k
-              let cost := fun i ↦ physicalInstallationNativeCost A (F₀ (i+1)-F₀ i) (width i) (slope i)
+
+
               (∀ i < m, ContMDiff IM 𝓘(ℝ,Y) ∞ (later i)) → (B 0).grade ≤ J₀ →
               ∀ (hμ : 0 < μ) (hμ1 : μ ≤ 1), (∀ i < m, 0 < slope i) → (∀ i < m, (width i : ℝ) ≤ 1) →
-              Endpoint.installationDerivativeCost slope cost m ≤ allowance →
-              (∀ x v, |(originalResidual g (F₀ 0) x v v - ∑ i ∈ Finset.range m, debit i x v v)/μ^2| ≤
+              Endpoint.installationDerivativeCost slope (fun i ↦ physicalInstallationNativeCost A ((purchasedSeedPath seed later) (i+1)-(purchasedSeedPath seed later) i) (width i) (slope i)) m ≤ allowance →
+              (∀ x v, |(originalResidual g ((purchasedSeedPath seed later) 0) x v v - ∑ i ∈ Finset.range m, debit i x v v)/μ^2| ≤
                 η*g.inner x v v) →
-              (∀ i < m, ∀ x v, |ActualMetricHistory.stageError F₀ debit slope i x v v| ≤
+              (∀ i < m, ∀ x v, |ActualMetricHistory.stageError (purchasedSeedPath seed later) debit slope i x v v| ≤
                 initialStageTolerance μ slope m η i*g.inner x v v) →
-              ∃ I : Endpoint.FiniteInstallationTo auxiliary (project ∘ F₀ 0) project (F₀ m) (cb/2) (db/4),
-                I.K = m ∧ I.F = F₀ ∧ I.U = (fun i ↦ F₀ (i+1) - F₀ i) ∧
-                ∃ smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ (F₀ m),
+              ∃ I : Endpoint.FiniteInstallationTo auxiliary (project ∘ (purchasedSeedPath seed later) 0) project ((purchasedSeedPath seed later) m) (cb/2) (db/4),
+                I.K = m ∧ I.F = (purchasedSeedPath seed later) ∧ I.U = (fun i ↦ (purchasedSeedPath seed later) (i+1) - (purchasedSeedPath seed later) i) ∧
+                ∃ smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ ((purchasedSeedPath seed later) m),
                 ∀ cap : ℝ, 0 < cap → ∃ s : Pos, (s : ℝ) ≤ cap ∧ ∃ hs : (s : ℝ) ≤ 1,
                 ∀ c : «ι» → X,
                 let σ := (s : ℝ)*μ
                 (∀ r (p : PhysicalIterationState (n := n) (M := M)),
-                  PhysicalIterationStandard A c s hs B g (F₀ m) σ r p →
+                  PhysicalIterationStandard A c s hs B g ((purchasedSeedPath seed later) m) σ r p →
                   p.amplitude ≤ threshold r → p.amplitude ≤ analytic r → ‖p.low A c s‖ < ρ →
-                  let «D» := originalTransferDemand g (installedPosition (F₀ m) p.position σ) σ p.amplitude
+                  let «D» := originalTransferDemand g (installedPosition ((purchasedSeedPath seed later) m) p.position σ) σ p.amplitude
                   let G := TransferAtlas.ofBufferedScalarAtlas A c s hs
                   let pair := smoothedCorrectionPair (B r).grade (p.width*p.amplitude^(B r).ε)
                     G.part G.chart G.cutoff p.position «D»
-                  PhysicalImmersionGuard A c s μ upper floor (F₀ m) p.position →
-                  PhysicalImmersionGuard A c s μ upper floor (F₀ m) pair.1 →
-                  Reference.Draft.heightMargins (project ∘ installedPosition (F₀ m) p.position σ) d ((cb/2)/2) ((db/2)/2) →
-                  Reference.Draft.heightMargins (project ∘ installedPosition (F₀ m) pair.1 σ) d ((cb/2)/2) ((db/2)/2) →
+                  PhysicalImmersionGuard A c s μ upper floor ((purchasedSeedPath seed later) m) p.position →
+                  PhysicalImmersionGuard A c s μ upper floor ((purchasedSeedPath seed later) m) pair.1 →
+                  Reference.Draft.heightMargins (project ∘ installedPosition ((purchasedSeedPath seed later) m) p.position σ) d ((cb/2)/2) ((db/2)/2) →
+                  Reference.Draft.heightMargins (project ∘ installedPosition ((purchasedSeedPath seed later) m) pair.1 σ) d ((cb/2)/2) ((db/2)/2) →
                   ∃ (phase : «ι» → κ → X → ℝ) (wave : «ι» → κ → ℝ),
-                    let L := physicalMixedSite A windows c s hs (B r) g (F₀ m) smooth μ hμ hμ1
+                    let L := physicalMixedSite A windows c s hs (B r) g ((purchasedSeedPath seed later) m) smooth μ hμ hμ1
                       r (params r).β (params r).beta_pos.le (params r).fine_width p phase wave
                     let grade := quarticFeedbackBase (top r) (depth r)
                     let fee := fun i : Fin 3 ↦ mixedChainPrices (q := q) j β u L (rows r i) (rates r i)
@@ -4002,10 +4050,10 @@ theorem exists_short_seed_prepaid_material_run_of_smooth_prefix (hn : 7 ≤ n)
                         (output r) (Real.sqrt p.amplitude) L.σ p.amplitude L.δ (primaryMove r) (primaryError r))) →
                 ∃ (entry : ℕ → ℕ) (state : ℕ → PhysicalIterationState (n := n) (M := M)),
                   entry 0 = 0 ∧ StrictMono entry ∧ state 0 = PhysicalIterationState.first h hp hsmall ∧
-                  (∀ i, PhysicalFiniteStep A c s hs B g (F₀ m) σ (fun r ↦ (params r).β) threshold ρ
+                  (∀ i, PhysicalFiniteStep A c s hs B g ((purchasedSeedPath seed later) m) σ (fun r ↦ (params r).β) threshold ρ
                     (stageIndex entry i) (state i) (state (i+1))) ∧
                   (∀ i, ‖(state i).low A c s‖ < ρ/4) ∧
-                  let maps := fun i ↦ installedPosition (F₀ m) (state i).position σ
+                  let maps := fun i ↦ installedPosition ((purchasedSeedPath seed later) m) (state i).position σ
                   let moves := fun i ↦ σ • PhysicalIterationState.move (state i) (state (i+1))
                   let P := fun x ↦ maps 0 x + ∑' i, moves i x
                   let t := fun i ↦ ((B (stageIndex entry i)).velocityPrice : ℝ)*(state i).amplitude^(1/3 : ℝ)
@@ -4024,7 +4072,9 @@ theorem exists_short_seed_prepaid_material_run_of_smooth_prefix (hn : 7 ≤ n)
   intro threshold h hp hsmall
   obtain ⟨η,allowance,hη,positive,continueRun⟩ := install
   refine ⟨η,allowance,hη,positive,?_⟩
-  intro later debit width slope m J₀ μ F₀ cost regular grade hμ hμ1 slopes widths
+  intro later debit width slope m J₀ μ regular grade hμ hμ1 slopes widths
+  let F₀ : ℕ → M → Y := (purchasedSeedPath seed later)
+  let cost := fun i ↦ physicalInstallationNativeCost A (F₀ (i+1)-F₀ i) (width i) (slope i)
   have prefixSmooth (j : ℕ) (hj : j ≤ m) : ContMDiff IM 𝓘(ℝ,Y) ∞ (F₀ j) := by
     cases j with
     | zero => exact smoothSeed
@@ -4068,37 +4118,37 @@ theorem exists_short_seed_terminal_material_run_of_smooth_prefix (hn : 7 ≤ n)
           let threshold := physicalUniformThreshold A B analytic ρ hρ
           let h := physicalInitialAmplitude A B analytic ρ hρ
           let hp : 0 < h := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).1
-          let hsmall : h < 1 := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).2.1.trans_lt (by norm_num)
+          let hsmall : h < 1 := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).2.1.trans_lt (half_lt_self (zero_lt_one : (0 : ℝ) < 1))
           ∃ η allowance : ℝ, 0 < η ∧ 0 < allowance ∧
             ∀ (later : ℕ → M → Y) (debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M)
               (width : ℕ → Pos) (slope : ℕ → ℝ) (m J₀ : ℕ) (μ : ℝ),
-              let F₀ : ℕ → M → Y := fun | 0 => seed | k+1 => later k
-              let cost := fun i ↦ physicalInstallationNativeCost A (F₀ (i+1)-F₀ i) (width i) (slope i)
+
+
               (∀ i < m, ContMDiff IM 𝓘(ℝ,Y) ∞ (later i)) → (B 0).grade ≤ J₀ →
               ∀ (hμ : 0 < μ) (hμ1 : μ ≤ 1), (∀ i < m, 0 < slope i) → (∀ i < m, (width i : ℝ) ≤ 1) →
-              Endpoint.installationDerivativeCost slope cost m ≤ allowance →
-              (∀ x v, |(originalResidual g (F₀ 0) x v v - ∑ i ∈ Finset.range m, debit i x v v)/μ^2| ≤
+              Endpoint.installationDerivativeCost slope (fun i ↦ physicalInstallationNativeCost A ((purchasedSeedPath seed later) (i+1)-(purchasedSeedPath seed later) i) (width i) (slope i)) m ≤ allowance →
+              (∀ x v, |(originalResidual g ((purchasedSeedPath seed later) 0) x v v - ∑ i ∈ Finset.range m, debit i x v v)/μ^2| ≤
                 η*g.inner x v v) →
-              (∀ i < m, ∀ x v, |ActualMetricHistory.stageError F₀ debit slope i x v v| ≤
+              (∀ i < m, ∀ x v, |ActualMetricHistory.stageError (purchasedSeedPath seed later) debit slope i x v v| ≤
                 initialStageTolerance μ slope m η i*g.inner x v v) →
-              ∃ I : Endpoint.FiniteInstallationTo auxiliary (project ∘ F₀ 0) project (F₀ m) (cb/2) (db/4),
-                I.K = m ∧ I.F = F₀ ∧ I.U = (fun i ↦ F₀ (i+1) - F₀ i) ∧
-                ∃ smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ (F₀ m),
+              ∃ I : Endpoint.FiniteInstallationTo auxiliary (project ∘ (purchasedSeedPath seed later) 0) project ((purchasedSeedPath seed later) m) (cb/2) (db/4),
+                I.K = m ∧ I.F = (purchasedSeedPath seed later) ∧ I.U = (fun i ↦ (purchasedSeedPath seed later) (i+1) - (purchasedSeedPath seed later) i) ∧
+                ∃ smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ ((purchasedSeedPath seed later) m),
                 ∀ cap : ℝ, 0 < cap → ∃ s : Pos, (s : ℝ) ≤ cap ∧ ∃ hs : (s : ℝ) ≤ 1,
                 ∀ c : «ι» → X,
                 let σ := (s : ℝ)*μ
                 (∀ r (p : PhysicalIterationState (n := n) (M := M)),
-                  ∀ std : PhysicalIterationStandard A c s hs B g (F₀ m) σ r p,
+                  ∀ std : PhysicalIterationStandard A c s hs B g ((purchasedSeedPath seed later) m) σ r p,
                   p.amplitude ≤ threshold r → ∀ small : p.amplitude ≤ analytic r, ‖p.low A c s‖ < ρ →
-                  let «D» := originalTransferDemand g (installedPosition (F₀ m) p.position σ) σ p.amplitude
+                  let «D» := originalTransferDemand g (installedPosition ((purchasedSeedPath seed later) m) p.position σ) σ p.amplitude
                   let G := TransferAtlas.ofBufferedScalarAtlas A c s hs
                   let pair := smoothedCorrectionPair (B r).grade (p.width*p.amplitude^(B r).ε)
                     G.part G.chart G.cutoff p.position «D»
-                  PhysicalImmersionGuard A c s μ upper floor (F₀ m) p.position →
-                  PhysicalImmersionGuard A c s μ upper floor (F₀ m) pair.1 →
-                  Reference.Draft.heightMargins (project ∘ installedPosition (F₀ m) p.position σ) d ((cb/2)/2) ((db/2)/2) →
-                  Reference.Draft.heightMargins (project ∘ installedPosition (F₀ m) pair.1 σ) d ((cb/2)/2) ((db/2)/2) →
-                  let base := physicalMixedSite A windows c s hs (B r) g (F₀ m) smooth μ hμ hμ1
+                  PhysicalImmersionGuard A c s μ upper floor ((purchasedSeedPath seed later) m) p.position →
+                  PhysicalImmersionGuard A c s μ upper floor ((purchasedSeedPath seed later) m) pair.1 →
+                  Reference.Draft.heightMargins (project ∘ installedPosition ((purchasedSeedPath seed later) m) p.position σ) d ((cb/2)/2) ((db/2)/2) →
+                  Reference.Draft.heightMargins (project ∘ installedPosition ((purchasedSeedPath seed later) m) pair.1 σ) d ((cb/2)/2) ((db/2)/2) →
+                  let base := physicalMixedSite A windows c s hs (B r) g ((purchasedSeedPath seed later) m) smooth μ hμ hμ1
                     r (params r).β (params r).beta_pos.le (params r).fine_width p
                     (fun (_ : «ι») (_ : κ) (_ : X) ↦ 0) (fun _ _ ↦ 1)
                   PhysicalIterationStandard.TerminalRunSupply (κ := κ) (q := q) (j := j) (β := β) (u := u)
@@ -4107,10 +4157,10 @@ theorem exists_short_seed_terminal_material_run_of_smooth_prefix (hn : 7 ≤ n)
                     (output r) (primaryMove r) (primaryError r)) →
                 ∃ (entry : ℕ → ℕ) (state : ℕ → PhysicalIterationState (n := n) (M := M)),
                   entry 0 = 0 ∧ StrictMono entry ∧ state 0 = PhysicalIterationState.first h hp hsmall ∧
-                  (∀ i, PhysicalFiniteStep A c s hs B g (F₀ m) σ (fun r ↦ (params r).β) threshold ρ
+                  (∀ i, PhysicalFiniteStep A c s hs B g ((purchasedSeedPath seed later) m) σ (fun r ↦ (params r).β) threshold ρ
                     (stageIndex entry i) (state i) (state (i+1))) ∧
                   (∀ i, ‖(state i).low A c s‖ < ρ/4) ∧
-                  let maps := fun i ↦ installedPosition (F₀ m) (state i).position σ
+                  let maps := fun i ↦ installedPosition ((purchasedSeedPath seed later) m) (state i).position σ
                   let moves := fun i ↦ σ • PhysicalIterationState.move (state i) (state (i+1))
                   let P := fun x ↦ maps 0 x + ∑' i, moves i x
                   let t := fun i ↦ ((B (stageIndex entry i)).velocityPrice : ℝ)*(state i).amplitude^(1/3 : ℝ)
@@ -4141,7 +4191,9 @@ theorem exists_short_seed_terminal_material_run_of_smooth_prefix (hn : 7 ≤ n)
   obtain ⟨η,allowance,hη,positive,install⟩ := run B (fun r ↦ (shape r).1) (fun r ↦ (shape r).2.1)
     (fun r ↦ (params r).β) analytic ha (fun r ↦ (params r).beta_pos.le) (fun r ↦ (params r).fine_width)
   refine ⟨η,allowance,hη,positive,?_⟩
-  intro later debit width slope m J₀ μ F₀ cost regular grade hμ hμ1 slopes widths paid source errors
+  intro later debit width slope m J₀ μ regular grade hμ hμ1 slopes widths paid source errors
+  let F₀ : ℕ → M → Y := (purchasedSeedPath seed later)
+  let cost := fun i ↦ physicalInstallationNativeCost A (F₀ (i+1)-F₀ i) (width i) (slope i)
   have prefixSmooth (i : ℕ) (hi : i ≤ m) : ContMDiff IM 𝓘(ℝ,Y) ∞ (F₀ i) := by
     cases i with
     | zero => exact smoothSeed
@@ -4208,39 +4260,39 @@ theorem exists_short_seed_chart_priced_terminal_material_run_with_metric (hn : 7
           let threshold := physicalUniformThreshold A B analytic ρ hρ
           let h := physicalInitialAmplitude A B analytic ρ hρ
           let hp : 0 < h := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).1
-          let hsmall : h < 1 := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).2.1.trans_lt (by norm_num)
+          let hsmall : h < 1 := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).2.1.trans_lt (half_lt_self (zero_lt_one : (0 : ℝ) < 1))
           ∃ η : ℝ, 0 < η ∧ ∀ (m : ℕ) (rate : ℕ → ℝ≥0), ∃ ampCap : ℝ, 0 < ampCap ∧
             ∀ a : ℝ≥0, (a:ℝ) ≤ ampCap → ∀ (later : ℕ → M → Y)
               (debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M)
               (width : ℕ → Pos) (slope : ℕ → ℝ) (J₀ : ℕ) (μ : ℝ),
-              let F₀ : ℕ → M → Y := fun | 0 => seed | k+1 => later k
+
               (∀ i < m, ContMDiff IM 𝓘(ℝ,Y) ∞ (later i)) → (B 0).grade ≤ J₀ →
               ∀ (hμ : 0 < μ) (hμ1 : μ ≤ 1), (∀ i < m, 0 < slope i) → (∀ i < m, (width i : ℝ) ≤ 1) →
               (∀ j < m, ∀ i z, z ∈ tsupport (A.cutoff i) →
-                ‖(F₀ (j+1)-F₀ j) ((A.chart i).symm z)‖ ≤ (width j:ℝ)*((a:ℝ)*rate j) ∧
-                ‖fderiv ℝ ((F₀ (j+1)-F₀ j) ∘ ((A.chart i).symm : X → M)) z‖ ≤ (a:ℝ)*rate j) →
-              (∀ x v, |(originalResidual g (F₀ 0) x v v - ∑ i ∈ Finset.range m, debit i x v v)/μ^2| ≤
+                ‖((purchasedSeedPath seed later) (j+1)-(purchasedSeedPath seed later) j) ((A.chart i).symm z)‖ ≤ (width j:ℝ)*((a:ℝ)*rate j) ∧
+                ‖fderiv ℝ (((purchasedSeedPath seed later) (j+1)-(purchasedSeedPath seed later) j) ∘ ((A.chart i).symm : X → M)) z‖ ≤ (a:ℝ)*rate j) →
+              (∀ x v, |(originalResidual g ((purchasedSeedPath seed later) 0) x v v - ∑ i ∈ Finset.range m, debit i x v v)/μ^2| ≤
                 η*g.inner x v v) →
-              (∀ i < m, ∀ x v, |ActualMetricHistory.stageError F₀ debit slope i x v v| ≤
+              (∀ i < m, ∀ x v, |ActualMetricHistory.stageError (purchasedSeedPath seed later) debit slope i x v v| ≤
                 initialStageTolerance μ slope m η i*g.inner x v v) →
-              ∃ I : Endpoint.FiniteInstallationTo auxiliary (project ∘ F₀ 0) project (F₀ m) (cb/2) (db/4),
-                I.K = m ∧ I.F = F₀ ∧ I.U = (fun i ↦ F₀ (i+1) - F₀ i) ∧
-                ∃ smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ (F₀ m),
+              ∃ I : Endpoint.FiniteInstallationTo auxiliary (project ∘ (purchasedSeedPath seed later) 0) project ((purchasedSeedPath seed later) m) (cb/2) (db/4),
+                I.K = m ∧ I.F = (purchasedSeedPath seed later) ∧ I.U = (fun i ↦ (purchasedSeedPath seed later) (i+1) - (purchasedSeedPath seed later) i) ∧
+                ∃ smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ ((purchasedSeedPath seed later) m),
                 ∀ cap : ℝ, 0 < cap → ∃ s : Pos, (s : ℝ) ≤ cap ∧ ∃ hs : (s : ℝ) ≤ 1,
                 ∀ c : «ι» → X,
                 let σ := (s : ℝ)*μ
                 (∀ r (p : PhysicalIterationState (n := n) (M := M)),
-                  ∀ std : PhysicalIterationStandard A c s hs B g (F₀ m) σ r p,
+                  ∀ std : PhysicalIterationStandard A c s hs B g ((purchasedSeedPath seed later) m) σ r p,
                   p.amplitude ≤ threshold r → ∀ small : p.amplitude ≤ analytic r, ‖p.low A c s‖ < ρ →
-                  let «D» := originalTransferDemand g (installedPosition (F₀ m) p.position σ) σ p.amplitude
+                  let «D» := originalTransferDemand g (installedPosition ((purchasedSeedPath seed later) m) p.position σ) σ p.amplitude
                   let G := TransferAtlas.ofBufferedScalarAtlas A c s hs
                   let pair := smoothedCorrectionPair (B r).grade (p.width*p.amplitude^(B r).ε)
                     G.part G.chart G.cutoff p.position «D»
-                  PhysicalImmersionGuard A c s μ upper floor (F₀ m) p.position →
-                  PhysicalImmersionGuard A c s μ upper floor (F₀ m) pair.1 →
-                  Reference.Draft.heightMargins (project ∘ installedPosition (F₀ m) p.position σ) d ((cb/2)/2) ((db/2)/2) →
-                  Reference.Draft.heightMargins (project ∘ installedPosition (F₀ m) pair.1 σ) d ((cb/2)/2) ((db/2)/2) →
-                  let base := physicalMixedSite A windows c s hs (B r) g (F₀ m) smooth μ hμ hμ1
+                  PhysicalImmersionGuard A c s μ upper floor ((purchasedSeedPath seed later) m) p.position →
+                  PhysicalImmersionGuard A c s μ upper floor ((purchasedSeedPath seed later) m) pair.1 →
+                  Reference.Draft.heightMargins (project ∘ installedPosition ((purchasedSeedPath seed later) m) p.position σ) d ((cb/2)/2) ((db/2)/2) →
+                  Reference.Draft.heightMargins (project ∘ installedPosition ((purchasedSeedPath seed later) m) pair.1 σ) d ((cb/2)/2) ((db/2)/2) →
+                  let base := physicalMixedSite A windows c s hs (B r) g ((purchasedSeedPath seed later) m) smooth μ hμ hμ1
                     r (params r).β (params r).beta_pos.le (params r).fine_width p
                     (fun (_ : «ι») (_ : κ) (_ : X) ↦ 0) (fun _ _ ↦ 1)
                   PhysicalIterationStandard.TerminalRunSupply (κ := κ) (q := q) (j := j) (β := β) (u := u)
@@ -4249,10 +4301,10 @@ theorem exists_short_seed_chart_priced_terminal_material_run_with_metric (hn : 7
                     (output r) (primaryMove r) (primaryError r)) →
                 ∃ (entry : ℕ → ℕ) (state : ℕ → PhysicalIterationState (n := n) (M := M)),
                   entry 0 = 0 ∧ StrictMono entry ∧ state 0 = PhysicalIterationState.first h hp hsmall ∧
-                  (∀ i, PhysicalFiniteStep A c s hs B g (F₀ m) σ (fun r ↦ (params r).β) threshold ρ
+                  (∀ i, PhysicalFiniteStep A c s hs B g ((purchasedSeedPath seed later) m) σ (fun r ↦ (params r).β) threshold ρ
                     (stageIndex entry i) (state i) (state (i+1))) ∧
                   (∀ i, ‖(state i).low A c s‖ < ρ/4) ∧
-                  let maps := fun i ↦ installedPosition (F₀ m) (state i).position σ
+                  let maps := fun i ↦ installedPosition ((purchasedSeedPath seed later) m) (state i).position σ
                   let moves := fun i ↦ σ • PhysicalIterationState.move (state i) (state (i+1))
                   let P := fun x ↦ maps 0 x + ∑' i, moves i x
                   let t := fun i ↦ ((B (stageIndex entry i)).velocityPrice : ℝ)*(state i).amplitude^(1/3 : ℝ)
@@ -4275,7 +4327,8 @@ theorem exists_short_seed_chart_priced_terminal_material_run_with_metric (hn : 7
   intro m rate
   obtain ⟨ampCap,hcap,buy⟩ := exists_physicalInstallation_chart_amplitude A m rate positive
   refine ⟨ampCap,hcap,?_⟩
-  intro a small later debit width slope J₀ μ F₀ regular grade hμ hμ1 slopes widths measured
+  intro a small later debit width slope J₀ μ regular grade hμ hμ1 slopes widths measured
+  let F₀ : ℕ → M → Y := (purchasedSeedPath seed later)
   have prefixSmooth (i : ℕ) (hi : i ≤ m) : ContMDiff IM 𝓘(ℝ,Y) ∞ (F₀ i) := by
     cases i with
     | zero => exact smoothSeed
@@ -4317,39 +4370,39 @@ theorem exists_short_seed_chart_priced_terminal_run_with_fourth_source (hn : 7 �
           let threshold := physicalUniformThreshold A B analytic ρ hρ
           let h := physicalInitialAmplitude A B analytic ρ hρ
           let hp : 0 < h := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).1
-          let hsmall : h < 1 := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).2.1.trans_lt (by norm_num)
+          let hsmall : h < 1 := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).2.1.trans_lt (half_lt_self (zero_lt_one : (0 : ℝ) < 1))
           ∃ η : ℝ, 0 < η ∧ ∀ (m : ℕ) (rate : ℕ → ℝ≥0), ∃ ampCap : ℝ, 0 < ampCap ∧
             ∀ a : ℝ≥0, (a:ℝ) ≤ ampCap → ∀ (later : ℕ → M → Y)
               (debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M)
               (width : ℕ → Pos) (slope : ℕ → ℝ) (J₀ : ℕ) (μ : ℝ),
-              let F₀ : ℕ → M → Y := fun | 0 => seed | k+1 => later k
+
               (∀ i < m, ContMDiff IM 𝓘(ℝ,Y) ∞ (later i)) → (B 0).grade ≤ J₀ →
               ∀ (hμ : 0 < μ) (hμ1 : μ ≤ 1), (∀ i < m, 0 < slope i) → (∀ i < m, (width i : ℝ) ≤ 1) →
               (∀ j < m, ∀ i z, z ∈ tsupport (A.cutoff i) →
-                ‖(F₀ (j+1)-F₀ j) ((A.chart i).symm z)‖ ≤ (width j:ℝ)*((a:ℝ)*rate j) ∧
-                ‖fderiv ℝ ((F₀ (j+1)-F₀ j) ∘ ((A.chart i).symm : X → M)) z‖ ≤ (a:ℝ)*rate j) →
-              (∀ x v, |(originalResidual g (F₀ 0) x v v - ∑ i ∈ Finset.range m, debit i x v v)/μ^2| ≤
+                ‖((purchasedSeedPath seed later) (j+1)-(purchasedSeedPath seed later) j) ((A.chart i).symm z)‖ ≤ (width j:ℝ)*((a:ℝ)*rate j) ∧
+                ‖fderiv ℝ (((purchasedSeedPath seed later) (j+1)-(purchasedSeedPath seed later) j) ∘ ((A.chart i).symm : X → M)) z‖ ≤ (a:ℝ)*rate j) →
+              (∀ x v, |(originalResidual g ((purchasedSeedPath seed later) 0) x v v - ∑ i ∈ Finset.range m, debit i x v v)/μ^2| ≤
                 η*g.inner x v v) →
-              (∀ i < m, ∀ x v, |ActualMetricHistory.stageError F₀ debit slope i x v v| ≤
+              (∀ i < m, ∀ x v, |ActualMetricHistory.stageError (purchasedSeedPath seed later) debit slope i x v v| ≤
                 initialStageTolerance μ slope m η i*g.inner x v v) →
-              ∃ I : Endpoint.FiniteInstallationTo auxiliary (project ∘ F₀ 0) project (F₀ m) (cb/2) (db/4),
-                I.K = m ∧ I.F = F₀ ∧ I.U = (fun i ↦ F₀ (i+1) - F₀ i) ∧
-                ∃ smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ (F₀ m),
+              ∃ I : Endpoint.FiniteInstallationTo auxiliary (project ∘ (purchasedSeedPath seed later) 0) project ((purchasedSeedPath seed later) m) (cb/2) (db/4),
+                I.K = m ∧ I.F = (purchasedSeedPath seed later) ∧ I.U = (fun i ↦ (purchasedSeedPath seed later) (i+1) - (purchasedSeedPath seed later) i) ∧
+                ∃ smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ ((purchasedSeedPath seed later) m),
                 ∀ cap : ℝ, 0 < cap → ∃ s : Pos, (s : ℝ) ≤ cap ∧ ∃ hs : (s : ℝ) ≤ 1,
                 ∀ c : «ι» → X,
                 let σ := (s : ℝ)*μ
                 (∀ r (p : PhysicalIterationState (n := n) (M := M)),
-                  ∀ std : PhysicalIterationStandard A c s hs B g (F₀ m) σ r p,
+                  ∀ std : PhysicalIterationStandard A c s hs B g ((purchasedSeedPath seed later) m) σ r p,
                   p.amplitude ≤ threshold r → ∀ small : p.amplitude ≤ analytic r, ‖p.low A c s‖ < ρ →
-                  let «D» := originalTransferDemand g (installedPosition (F₀ m) p.position σ) σ p.amplitude
+                  let «D» := originalTransferDemand g (installedPosition ((purchasedSeedPath seed later) m) p.position σ) σ p.amplitude
                   let G := TransferAtlas.ofBufferedScalarAtlas A c s hs
                   let pair := smoothedCorrectionPair (B r).grade (p.width*p.amplitude^(B r).ε)
                     G.part G.chart G.cutoff p.position «D»
-                  PhysicalImmersionGuard A c s μ upper floor (F₀ m) p.position →
-                  PhysicalImmersionGuard A c s μ upper floor (F₀ m) pair.1 →
-                  Reference.Draft.heightMargins (project ∘ installedPosition (F₀ m) p.position σ) d ((cb/2)/2) ((db/2)/2) →
-                  Reference.Draft.heightMargins (project ∘ installedPosition (F₀ m) pair.1 σ) d ((cb/2)/2) ((db/2)/2) →
-                  let base := physicalMixedSite A windows c s hs (B r) g (F₀ m) smooth μ hμ hμ1
+                  PhysicalImmersionGuard A c s μ upper floor ((purchasedSeedPath seed later) m) p.position →
+                  PhysicalImmersionGuard A c s μ upper floor ((purchasedSeedPath seed later) m) pair.1 →
+                  Reference.Draft.heightMargins (project ∘ installedPosition ((purchasedSeedPath seed later) m) p.position σ) d ((cb/2)/2) ((db/2)/2) →
+                  Reference.Draft.heightMargins (project ∘ installedPosition ((purchasedSeedPath seed later) m) pair.1 σ) d ((cb/2)/2) ((db/2)/2) →
+                  let base := physicalMixedSite A windows c s hs (B r) g ((purchasedSeedPath seed later) m) smooth μ hμ hμ1
                     r (params r).β (params r).beta_pos.le (params r).fine_width p
                     (fun (_ : «ι») (_ : κ) (_ : X) ↦ 0) (fun _ _ ↦ 1)
                   PhysicalIterationStandard.TerminalFourthSourceSupply (κ := κ) (q := q) (j := j) (β := β) (u := u)
@@ -4358,10 +4411,10 @@ theorem exists_short_seed_chart_priced_terminal_run_with_fourth_source (hn : 7 �
                     (output r) (primaryMove r) (primaryError r)) →
                 ∃ (entry : ℕ → ℕ) (state : ℕ → PhysicalIterationState (n := n) (M := M)),
                   entry 0 = 0 ∧ StrictMono entry ∧ state 0 = PhysicalIterationState.first h hp hsmall ∧
-                  (∀ i, PhysicalFiniteStep A c s hs B g (F₀ m) σ (fun r ↦ (params r).β) threshold ρ
+                  (∀ i, PhysicalFiniteStep A c s hs B g ((purchasedSeedPath seed later) m) σ (fun r ↦ (params r).β) threshold ρ
                     (stageIndex entry i) (state i) (state (i+1))) ∧
                   (∀ i, ‖(state i).low A c s‖ < ρ/4) ∧
-                  let maps := fun i ↦ installedPosition (F₀ m) (state i).position σ
+                  let maps := fun i ↦ installedPosition ((purchasedSeedPath seed later) m) (state i).position σ
                   let moves := fun i ↦ σ • PhysicalIterationState.move (state i) (state (i+1))
                   let P := fun x ↦ maps 0 x + ∑' i, moves i x
                   let t := fun i ↦ ((B (stageIndex entry i)).velocityPrice : ℝ)*(state i).amplitude^(1/3 : ℝ)
@@ -4384,7 +4437,8 @@ theorem exists_short_seed_chart_priced_terminal_run_with_fourth_source (hn : 7 �
   intro m rate
   obtain ⟨ampCap,hcap,bounded⟩ := buy m rate
   refine ⟨ampCap,hcap,?_⟩
-  intro a small later debit width slope J₀ μ F₀ regular grade hμ hμ1 slopes widths measured source errors
+  intro a small later debit width slope J₀ μ regular grade hμ hμ1 slopes widths measured source errors
+  let F₀ : ℕ → M → Y := (purchasedSeedPath seed later)
   obtain ⟨I,length,path,moves,smooth,scales⟩ :=
     bounded a small later debit width slope J₀ μ regular grade hμ hμ1 slopes widths measured source errors
   refine ⟨I,length,path,moves,smooth,?_⟩
@@ -4438,37 +4492,37 @@ theorem exists_short_seed_fixed_height_terminal_run_with_fourth_source (hn : 7 �
           let threshold := physicalUniformThreshold A B analytic ρ hρ
           let h := physicalInitialAmplitude A B analytic ρ hρ
           let hp : 0 < h := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).1
-          let hsmall : h < 1 := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).2.1.trans_lt (by norm_num)
+          let hsmall : h < 1 := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).2.1.trans_lt (half_lt_self (zero_lt_one : (0 : ℝ) < 1))
           ∃ η : ℝ, 0 < η ∧ ∀ (horizontal : ℕ → M → E (2*n-1))
               (debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M)
               (slope : ℕ → ℝ) (m : ℕ) (μ : ℝ),
               let vertical := project ∘ seed
-              let F₀ : ℕ → M → Y := fun | 0 => seed | k+1 => fun x ↦
-                Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x)
+
+
               (0 < m → ContMDiff IM 𝓘(ℝ,E (2*n-1)) ∞ (horizontal (m-1))) →
               ∀ (hμ : 0 < μ) (hμ1 : μ ≤ 1), (∀ i < m, 0 < slope i) →
-              (∀ x v, |(originalResidual g (F₀ 0) x v v - ∑ i ∈ Finset.range m, debit i x v v)/μ^2| ≤
+              (∀ x v, |(originalResidual g ((purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x))) 0) x v v - ∑ i ∈ Finset.range m, debit i x v v)/μ^2| ≤
                 η*g.inner x v v) →
-              (∀ i < m, ∀ x v, |ActualMetricHistory.stageError F₀ debit slope i x v v| ≤
+              (∀ i < m, ∀ x v, |ActualMetricHistory.stageError (purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x))) debit slope i x v v| ≤
                 initialStageTolerance μ slope m η i*g.inner x v v) →
-              ∃ I : Endpoint.FiniteInstallationTo auxiliary vertical project (F₀ m) (cb/2) (db/4),
-                I.K = m ∧ I.F = F₀ ∧ I.U = (fun i ↦ F₀ (i+1) - F₀ i) ∧ I.lip = 0 ∧ I.value = 0 ∧
-                ∃ smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ (F₀ m),
+              ∃ I : Endpoint.FiniteInstallationTo auxiliary vertical project ((purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x))) m) (cb/2) (db/4),
+                I.K = m ∧ I.F = (purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x))) ∧ I.U = (fun i ↦ (purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x))) (i+1) - (purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x))) i) ∧ I.lip = 0 ∧ I.value = 0 ∧
+                ∃ smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ ((purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x))) m),
                 ∀ cap : ℝ, 0 < cap → ∃ s : Pos, (s : ℝ) ≤ cap ∧ ∃ hs : (s : ℝ) ≤ 1,
                 ∀ c : «ι» → X,
                 let σ := (s : ℝ)*μ
                 (∀ r (p : PhysicalIterationState (n := n) (M := M)),
-                  ∀ std : PhysicalIterationStandard A c s hs B g (F₀ m) σ r p,
+                  ∀ std : PhysicalIterationStandard A c s hs B g ((purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x))) m) σ r p,
                   p.amplitude ≤ threshold r → ∀ small : p.amplitude ≤ analytic r, ‖p.low A c s‖ < ρ →
-                  let «D» := originalTransferDemand g (installedPosition (F₀ m) p.position σ) σ p.amplitude
+                  let «D» := originalTransferDemand g (installedPosition ((purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x))) m) p.position σ) σ p.amplitude
                   let G := TransferAtlas.ofBufferedScalarAtlas A c s hs
                   let pair := smoothedCorrectionPair (B r).grade (p.width*p.amplitude^(B r).ε)
                     G.part G.chart G.cutoff p.position «D»
-                  PhysicalImmersionGuard A c s μ upper floor (F₀ m) p.position →
-                  PhysicalImmersionGuard A c s μ upper floor (F₀ m) pair.1 →
-                  Reference.Draft.heightMargins (project ∘ installedPosition (F₀ m) p.position σ) d ((cb/2)/2) ((db/2)/2) →
-                  Reference.Draft.heightMargins (project ∘ installedPosition (F₀ m) pair.1 σ) d ((cb/2)/2) ((db/2)/2) →
-                  let base := physicalMixedSite A windows c s hs (B r) g (F₀ m) smooth μ hμ hμ1
+                  PhysicalImmersionGuard A c s μ upper floor ((purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x))) m) p.position →
+                  PhysicalImmersionGuard A c s μ upper floor ((purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x))) m) pair.1 →
+                  Reference.Draft.heightMargins (project ∘ installedPosition ((purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x))) m) p.position σ) d ((cb/2)/2) ((db/2)/2) →
+                  Reference.Draft.heightMargins (project ∘ installedPosition ((purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x))) m) pair.1 σ) d ((cb/2)/2) ((db/2)/2) →
+                  let base := physicalMixedSite A windows c s hs (B r) g ((purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x))) m) smooth μ hμ hμ1
                     r (params r).β (params r).beta_pos.le (params r).fine_width p
                     (fun (_ : «ι») (_ : κ) (_ : X) ↦ 0) (fun _ _ ↦ 1)
                   PhysicalIterationStandard.TerminalFourthSourceSupply (κ := κ) (q := q) (j := j) (β := β) (u := u)
@@ -4477,10 +4531,10 @@ theorem exists_short_seed_fixed_height_terminal_run_with_fourth_source (hn : 7 �
                     (output r) (primaryMove r) (primaryError r)) →
                 ∃ (entry : ℕ → ℕ) (state : ℕ → PhysicalIterationState (n := n) (M := M)),
                   entry 0 = 0 ∧ StrictMono entry ∧ state 0 = PhysicalIterationState.first h hp hsmall ∧
-                  (∀ i, PhysicalFiniteStep A c s hs B g (F₀ m) σ (fun r ↦ (params r).β) threshold ρ
+                  (∀ i, PhysicalFiniteStep A c s hs B g ((purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x))) m) σ (fun r ↦ (params r).β) threshold ρ
                     (stageIndex entry i) (state i) (state (i+1))) ∧
                   (∀ i, ‖(state i).low A c s‖ < ρ/4) ∧
-                  let maps := fun i ↦ installedPosition (F₀ m) (state i).position σ
+                  let maps := fun i ↦ installedPosition ((purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x))) m) (state i).position σ
                   let moves := fun i ↦ σ • PhysicalIterationState.move (state i) (state (i+1))
                   let P := fun x ↦ maps 0 x + ∑' i, moves i x
                   let t := fun i ↦ ((B (stageIndex entry i)).velocityPrice : ℝ)*(state i).amplitude^(1/3 : ℝ)
@@ -4510,7 +4564,8 @@ theorem exists_short_seed_fixed_height_terminal_run_with_fourth_source (hn : 7 �
   obtain ⟨η,hη,install⟩ := run B (fun r ↦ (shape r).1) (fun r ↦ (shape r).2.1)
     (fun r ↦ (params r).β) analytic ha (fun r ↦ (params r).beta_pos.le) (fun r ↦ (params r).fine_width)
   refine ⟨η,hη,?_⟩
-  intro horizontal debit slope m μ vertical F₀ regular hμ hμ1 slopes source errors
+  intro horizontal debit slope m μ vertical regular hμ hμ1 slopes source errors
+  let F₀ : ℕ → M → Y := (purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x)))
   have held (k : ℕ) (_ : k ≤ m) : project ∘ F₀ k = vertical := by
     cases k with
     | zero => rfl
@@ -4600,7 +4655,7 @@ theorem exists_short_seed_terminal_material_run_with_initial_jet_bounds (hn : 7 
           let threshold := physicalUniformThreshold A B analytic ρ hρ
           let h := physicalInitialAmplitude A B analytic ρ hρ
           let hp : 0 < h := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).1
-          let hsmall : h < 1 := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).2.1.trans_lt (by norm_num)
+          let hsmall : h < 1 := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).2.1.trans_lt (half_lt_self (zero_lt_one : (0 : ℝ) < 1))
           ∃ η : ℝ, 0 < η ∧ ∃ (Fstar : M → Y) (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ Fstar),
             project ∘ Fstar = project ∘ seed ∧
             (∀ x v, |originalResidual g Fstar x v v| ≤ η*g.inner x v v) ∧
@@ -4634,11 +4689,11 @@ theorem exists_short_seed_terminal_material_run_with_initial_jet_bounds (hn : 7 
                     (fun (_ : «ι») (_ : κ) (_ : X) ↦ 0) (fun _ _ ↦ 1)
                   PhysicalIterationStandard.TerminalFourthSourceSupply (κ := κ) (q := q) (j := j) (β := β) (u := u)
                     (inverse := baseRows r) (kernel := baseKernel r) (cost := bills r) (terminalRow := row r)
-                    (base := base) (m := top r) std rfl (shape r).2.1 small rfl carry
+                    (base := base) (m := top r) (B := B) (metric := g) (Fstar := Fstar) (σ := σ) (r := r) (p := p) std rfl (shape r).2.1 small rfl carry
                     (output r) (primaryMove r) (primaryError r) ∨
                   PhysicalIterationStandard.MaterialFactorySupply (κ := κ) (q := q) (j := j) (β := β) (u := u)
                     (inverse := baseRows r) (kernel := baseKernel r) (cost := bills r) (terminalRow := row r)
-                    (base := base) (m := top r) std (output r) (primaryMove r) (primaryError r)) →
+                    (base := base) (m := top r) (B := B) (metric := g) (Fstar := Fstar) (σ := σ) (r := r) (p := p) std (output r) (primaryMove r) (primaryError r)) →
                 ∃ (entry : ℕ → ℕ) (state : ℕ → PhysicalIterationState (n := n) (M := M)),
                   entry 0 = 0 ∧ StrictMono entry ∧ state 0 = PhysicalIterationState.first h hp hsmall ∧
                   (∀ i, PhysicalFiniteStep A c s hs B g Fstar σ (fun r ↦ (params r).β) threshold ρ
@@ -4890,7 +4945,7 @@ theorem exists_short_seed_terminal_material_run_with_late_prices (hn : 7 ≤ n)
           let hp : 0 < h := (physicalInitialAmplitude_spec A (fun _ ↦ firstBlock) (fun _ ↦ firstCap)
             ρ hρ (fun _ ↦ positive)).1
           let hsmall : h < 1 := (physicalInitialAmplitude_spec A (fun _ ↦ firstBlock) (fun _ ↦ firstCap)
-            ρ hρ (fun _ ↦ positive)).2.1.trans_lt (by norm_num)
+            ρ hρ (fun _ ↦ positive)).2.1.trans_lt (half_lt_self (zero_lt_one : (0 : ℝ) < 1))
           ∃ η : ℝ, 0 < η ∧ ∃ (Fstar : M → Y) (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ Fstar),
             project ∘ Fstar = project ∘ seed ∧
             (∀ x v, |originalResidual g Fstar x v v| ≤ η*g.inner x v v) ∧
@@ -4908,7 +4963,7 @@ theorem exists_short_seed_terminal_material_run_with_late_prices (hn : 7 ≤ n)
                       ‖iteratedFDeriv ℝ k (fun z ↦ chartTensorField (A.chart i) (originalResidual g Fstar)
                         (c i + (s:ℝ) • z)) y‖ ≤ h
                 initial ∧ ∀ tail : ℕ → TerminalMaterialBlockPrices,
-                let plan : ℕ → TerminalMaterialBlockPrices := Nat.cons first tail
+                let plan : ℕ → TerminalMaterialBlockPrices := fun k ↦ Nat.casesOn (motive := fun _ ↦ TerminalMaterialBlockPrices) k first tail
                 let params := fun r ↦ parametersₜ A windows r (plan r)
                 let analytic := fun r ↦ analyticCapₜ A windows r (plan r)
                 ∃ B : ℕ → TransferBlock, B 0 = firstBlock ∧
@@ -5059,7 +5114,7 @@ theorem exists_short_seed_small_residual_terminal_run_of_material_factory (hn : 
           let threshold := physicalUniformThreshold A B analytic ρ hρ
           let h := physicalInitialAmplitude A B analytic ρ hρ
           let hp : 0 < h := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).1
-          let hsmall : h < 1 := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).2.1.trans_lt (by norm_num)
+          let hsmall : h < 1 := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).2.1.trans_lt (half_lt_self (zero_lt_one : (0 : ℝ) < 1))
           ∃ η : ℝ, 0 < η ∧ ∃ (Fstar : M → Y) (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ Fstar),
             project ∘ Fstar = project ∘ seed ∧
             (∀ x v, |originalResidual g Fstar x v v| ≤ η*g.inner x v v) ∧
@@ -5084,11 +5139,11 @@ theorem exists_short_seed_small_residual_terminal_run_of_material_factory (hn : 
                     (fun (_ : «ι») (_ : κ) (_ : X) ↦ 0) (fun _ _ ↦ 1)
                   PhysicalIterationStandard.TerminalFourthSourceSupply (κ := κ) (q := q) (j := j) (β := β) (u := u)
                     (inverse := baseRows r) (kernel := baseKernel r) (cost := bills r) (terminalRow := row r)
-                    (base := base) (m := top r) std rfl (shape r).2.1 small rfl carry
+                    (base := base) (m := top r) (B := B) (metric := g) (Fstar := Fstar) (σ := σ) (r := r) (p := p) std rfl (shape r).2.1 small rfl carry
                     (output r) (primaryMove r) (primaryError r) ∨
                   PhysicalIterationStandard.MaterialFactorySupply (κ := κ) (q := q) (j := j) (β := β) (u := u)
                     (inverse := baseRows r) (kernel := baseKernel r) (cost := bills r) (terminalRow := row r)
-                    (base := base) (m := top r) std (output r) (primaryMove r) (primaryError r)) →
+                    (base := base) (m := top r) (B := B) (metric := g) (Fstar := Fstar) (σ := σ) (r := r) (p := p) std (output r) (primaryMove r) (primaryError r)) →
                 ∃ (entry : ℕ → ℕ) (state : ℕ → PhysicalIterationState (n := n) (M := M)),
                   entry 0 = 0 ∧ StrictMono entry ∧ state 0 = PhysicalIterationState.first h hp hsmall ∧
                   (∀ i, PhysicalFiniteStep A c s hs B g Fstar σ (fun r ↦ (params r).β) threshold ρ
@@ -5154,7 +5209,7 @@ theorem exists_short_seed_small_residual_terminal_run_with_fourth_source (hn : 7
           let threshold := physicalUniformThreshold A B analytic ρ hρ
           let h := physicalInitialAmplitude A B analytic ρ hρ
           let hp : 0 < h := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).1
-          let hsmall : h < 1 := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).2.1.trans_lt (by norm_num)
+          let hsmall : h < 1 := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).2.1.trans_lt (half_lt_self (zero_lt_one : (0 : ℝ) < 1))
           ∃ η : ℝ, 0 < η ∧ ∃ (Fstar : M → Y) (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ Fstar),
             project ∘ Fstar = project ∘ seed ∧
             (∀ x v, |originalResidual g Fstar x v v| ≤ η*g.inner x v v) ∧
@@ -5179,7 +5234,7 @@ theorem exists_short_seed_small_residual_terminal_run_with_fourth_source (hn : 7
                     (fun (_ : «ι») (_ : κ) (_ : X) ↦ 0) (fun _ _ ↦ 1)
                   PhysicalIterationStandard.TerminalFourthSourceSupply (κ := κ) (q := q) (j := j) (β := β) (u := u)
                     (inverse := baseRows r) (kernel := baseKernel r) (cost := bills r) (terminalRow := row r)
-                    (base := base) (m := top r) std rfl (shape r).2.1 small rfl carry
+                    (base := base) (m := top r) (B := B) (metric := g) (Fstar := Fstar) (σ := σ) (r := r) (p := p) std rfl (shape r).2.1 small rfl carry
                     (output r) (primaryMove r) (primaryError r)) →
                 ∃ (entry : ℕ → ℕ) (state : ℕ → PhysicalIterationState (n := n) (M := M)),
                   entry 0 = 0 ∧ StrictMono entry ∧ state 0 = PhysicalIterationState.first h hp hsmall ∧
