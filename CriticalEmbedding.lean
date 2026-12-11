@@ -842,6 +842,37 @@ theorem _root_.CriticalEmbedding.Convergence.FixedGaussianMaterial.registered_ma
     · rw [Set.indicator_of_notMem hx,Set.indicator_of_notMem hx,smul_zero]
 
 #print axioms CriticalEmbedding.Convergence.FixedGaussianMaterial.registered_mask_fields
+/-- The charged amplitude localizes both positions to the intersection
+of the original cutoff body with the support of the room amplitude. -/
+theorem _root_.CriticalEmbedding.Convergence.FixedGaussianMaterial.registered_mask_support
+    {idx : Type*} [Fintype idx] {site : MixedPhysicalSite Key idx n M}
+    («D» : FixedGaussianMaterial site) (mask : X → ℝ) (smooth : ContDiff ℝ ∞ mask)
+    (amp : M → ℝ) (onChart : ∀ x ∈ «D».chart.source, mask («D».chart x) = amp x) (a : ℝ) :
+    let B := «D».withRegisteredMask mask smooth
+    tsupport (a • B.onManifold B.nativeReal) ∪ tsupport (a • B.onManifold B.nativeImag) ⊆
+      «D».chart.symm '' («D».body ∩ «D».chart.symm ⁻¹' tsupport amp) := by
+  intro B
+  have keep (f : M → Y) (held : tsupport f ⊆ «D».chart.symm '' «D».body) :
+      tsupport (a • (amp • f)) ⊆ «D».chart.symm '' («D».body ∩ «D».chart.symm ⁻¹' tsupport amp) := by
+    have both : tsupport (a • (amp • f)) ⊆ tsupport f ∩ tsupport amp := by
+      apply closure_minimal _ ((isClosed_tsupport _).inter (isClosed_tsupport _))
+      intro x hx
+      change a • (amp x • f x) ≠ 0 at hx
+      exact ⟨subset_tsupport _ (show f x ≠ 0 from fun h ↦ hx (by rw [h,smul_zero,smul_zero])),
+        subset_tsupport _ (show amp x ≠ 0 from fun h ↦ hx (by rw [h,zero_smul,smul_zero]))⟩
+    intro x hx
+    obtain ⟨y,hy,eq⟩ := held (both hx).1
+    exact ⟨y,⟨hy,show «D».chart.symm y ∈ tsupport amp by rw [eq]; exact (both hx).2⟩,eq⟩
+  obtain ⟨re,im⟩ := «D».registered_mask_fields mask smooth amp onChart
+  change tsupport (a • («D».withRegisteredMask mask smooth).onManifold
+      («D».withRegisteredMask mask smooth).nativeReal) ∪
+    tsupport (a • («D».withRegisteredMask mask smooth).onManifold
+      («D».withRegisteredMask mask smooth).nativeImag) ⊆ _
+  rw [re,im]
+  exact union_subset (keep _ «D».real_spec.2.1) (keep _ «D».imag_spec.2.1)
+
+#print axioms CriticalEmbedding.Convergence.FixedGaussianMaterial.registered_mask_support
+
 end RegisteredMasks
 
 /-- Read a variable number of registered atoms without changing their
@@ -856,13 +887,15 @@ theorem _root_.CriticalEmbedding.Endpoint.registered_primary_of_source_rows
     (cover : MixedPrimaryCover (site.withMaterialPhases ph wv)
       (⟨W,sampledPrimaryLabel⟩ : MixedPhysicalWeight Key n M))
     (loss : cover.loss = ((n:ℝ≥0)*2)*⟨par.β,par.beta_pos.le⟩)
-    (owners : ∀ a, (src a).source = cover.source a) (bodies : ∀ a, cover.body a ⊆ (src a).body)
+    (occupied : Fin W.count → Set X) (bodies : ∀ a, occupied a ⊆ (src a).body)
+    (supported : ∀ a, tsupport (W.realField a) ∪ tsupport (W.imagField a) ⊆
+      (src a).chart.symm '' occupied a)
     (coeff : Fin W.count → ℝ) (hcoeff : ∀ a, 0 ≤ coeff a)
     (real : ∀ a, W.realField a = coeff a • (src a).onManifold (src a).nativeReal)
     (wave : ∀ a, W.wavelength a = ((src a).width:ℝ)^2)
     (width : ∀ a, ((src a).width:ℝ) ≤ 1) (band : ∀ a, site.δ ≤ W.wavelength a)
     (carrier : Fin W.count → X → ℝ)
-    (raw : ∀ a, SampledGaussianMaterial (src a).chart (cover.body a)
+    (raw : ∀ a, SampledGaussianMaterial (src a).chart (occupied a)
       ((src a).onManifold (src a).nativeReal) ((src a).onManifold (src a).nativeImag)
       (carrier a) (W.wavelength a) (m+2))
     (buffer : {v : ℝ // 0 < v}) (depth : nativeGridFeedbackDepth n r+1 ≤ steps)
@@ -890,11 +923,9 @@ theorem _root_.CriticalEmbedding.Endpoint.registered_primary_of_source_rows
     rw [wave a]
     exact pow_ne_zero 2 (src a).width.2.ne'
   have located (a : Fin W.count) (b : idx) (z : X)
-      (hit : (site.chart b).symm z ∈ (site.chart (cover.source a)).symm '' cover.body a) :
-      (site.chart b).symm z ∈ (src a).chart.symm '' (src a).body := by
-    change _ ∈ (site.chart (src a).source).symm '' (src a).body
-    rw [owners a]
-    exact image_mono (bodies a) hit
+      (hit : (site.chart b).symm z ∈ tsupport (W.realField a) ∪ tsupport (W.imagField a)) :
+      (site.chart b).symm z ∈ (src a).chart.symm '' (src a).body :=
+    image_mono (bodies a) (supported a hit)
   refine Endpoint.exists_registered_primary_components (site.withMaterialPhases ph wv) W m K fee
     zero positive cover nativePrice jetPrice reserve budget errorBudget ?_ ?_
   · intro b z hz a hit
@@ -905,10 +936,7 @@ theorem _root_.CriticalEmbedding.Endpoint.registered_primary_of_source_rows
     have ht := nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff b) (site.center b) site.scale hz
     have hs := nativeChart_mem_maximalAtlas (site.atlas.smoothChart (src a).source) (site.center (src a).source) site.scale
     have member := (src a).window (located a b z hit)
-    have localHit : (site.chart b).symm z ∈ (src a).chart.symm '' cover.body a := by
-      change _ ∈ (site.chart (src a).source).symm '' _
-      rw [owners a]
-      exact hit
+    have localHit := supported a hit
     obtain ⟨y,hy,eq⟩ := localHit
     have ty := (src a).target (bodies a hy)
     have source := eq ▸ (src a).chart.map_target ty
