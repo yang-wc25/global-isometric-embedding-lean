@@ -127,10 +127,9 @@ theorem exists_primary_carrier_material_prices {P : Type*} [TopologicalSpace P] 
     ∃ C : ℝ,1≤C ∧ ∃ c : ℝ,0<c ∧ ∀ p∈K,
       1+‖ξ p‖+2*‖primaryHessian (H p)‖≤C ∧ ∀ Y : Xn n,c*‖Y‖^2 ≤ primaryDamping (H p) Y := by
   have HB := primaryHessian_continuousOn K H hH
-  have normHB : ContinuousOn (fun p => ‖primaryHessian (H p)‖) K := by
-    have hd : ContinuousOn (fun p => dist (primaryHessian (H p)) (0 : Hess n)) K :=
-      HB.dist continuousOn_const
-    simpa only [dist_eq_norm, sub_zero] using hd
+  have normOn (V : Type) [NormedAddCommGroup V] (f : P → V) (hf : ContinuousOn f K) :
+      ContinuousOn (fun p => ‖f p‖) K := hf.norm
+  have normHB := normOn (Hess n) (fun p => primaryHessian (H p)) HB
   obtain ⟨B,cap⟩ := hk.bddAbove_image ((continuousOn_const.add hξ.norm).add (continuousOn_const.mul normHB) :
     ContinuousOn (fun p => 1+‖ξ p‖+2*‖primaryHessian (H p)‖) K)
   let U := K ×ˢ sphere (0:Xn n) 1

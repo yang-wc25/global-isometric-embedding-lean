@@ -79,11 +79,13 @@ theorem realized_funded_master_tensor (data : Recipe M m k) (P u : M → Eu d)
   intro e _
   by_cases he : i=e.1.val
   · have hs := congrArg registeredMasterSlot he
-    simp only [hs,he,if_pos rfl]
-    dsimp only [mode,φ]
+    simp only [hs,he,ite_true]
+    dsimp only [mode,φ,x,four]
+    rw [div_eq_mul_inv]
+    try rw [mul_comm ((s : ℝ)⁻¹)]
     ring
   · have hs : registeredMasterSlot i ≠ registeredMasterSlot e.1.val := fun eq => he (registeredMasterSlot_injective eq)
-    simp only [hs,if_false,Ne.symm he]
+    simp only [hs,ite_false,Ne.symm he]
 
 end CriticalEmbedding.SignedPencils.P04
 
