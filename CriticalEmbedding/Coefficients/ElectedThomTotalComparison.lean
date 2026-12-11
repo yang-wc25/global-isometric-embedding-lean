@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.RelativeVerticalTruncation
 import CriticalEmbedding.Coefficients.TriangularColumnElimination
 import CriticalEmbedding.Coefficients.NestedThomLiftBoundary
 
@@ -29,6 +30,24 @@ local notation "dT" => RelativeCarrierResolution.cutBoundary G R c
 local notation "E" => NestedFlagTransport.elected τ G N sq fr entry edge off
 local notation "F" => cutValue τ G N E
 local notation "φ" => NestedThomLiftBoundary.liftChain τ G N E
+
+theorem columnAt_eq_cutAt (c n : ℕ) :
+    columnAt G (rooms τ N) c n = RelativeCarrierResolution.cutAt G (rooms τ N) c n := rfl
+
+theorem columnBoundary_eq_cutBoundary (c n : ℕ) :
+    columnBoundary G (rooms τ N) c n = RelativeCarrierResolution.cutBoundary G (rooms τ N) c n := rfl
+
+section Comparison
+variable (A : NestedFlagHomotopies.System τ G N c)
+
+/-- The lift constructed just from the floor condition is exactly the
+map into the canonical truncated column, including its module structure. -/
+theorem cutValue_eq_codRestrict (n : ℕ) :
+    (cutValue τ G N A n : diagonal τ N n →ₗ[ℤ] RelativeCarrierResolution.cutAt G (rooms τ N) c n) =
+      (targetValue τ G N A n).codRestrict (RelativeCarrierResolution.cutAt G (rooms τ N) c n)
+        (targetValue_above τ G N A n) := rfl
+
+end Comparison
 
 private theorem elected_law : ChainLaw τ G N E := by
   intro n a
