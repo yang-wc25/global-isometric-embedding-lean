@@ -169,8 +169,7 @@ private theorem cut_word (f : Cell R X) (h : Foldable f b) (s a c : Side)
     (finish : ∀ t : Ivl,1/2<(t:ℝ) → square 1 (point s t)=point c (clamp (2*(t:ℝ)-1))) :
     edgeClass (folded f) (folded_ok f h) s=edgeClass f h c * edgeClass f h a := by
   classical
-  change (⟦edgeLoop (folded f) (folded_ok f h) s⟧ : HomotopyGroup (Option R) X b) =
-    (⟦edgeLoop f h c⟧ : HomotopyGroup (Option R) X b) * (⟦edgeLoop f h a⟧ : HomotopyGroup (Option R) X b)
+  unfold edgeClass
   rw [HomotopyGroup.mul_spec (i := (none : Option R))]
   apply congrArg (fun q : GenLoop (Option R) X b => (⟦q⟧ : HomotopyGroup (Option R) X b))
   apply GenLoop.ext
