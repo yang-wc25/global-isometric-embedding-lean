@@ -1,3 +1,5 @@
+import CriticalEmbedding.Coefficients.NativeAmbientSphereConnectivity
+import CriticalEmbedding.Coefficients.NativeRelativeHurewiczDisks
 import CriticalEmbedding.Coefficients.NativeDeletedMarkComparison
 import CriticalEmbedding.Coefficients.ComplementHomologyComparison
 
@@ -6,6 +8,8 @@ parameters removed. The disk and its boundary use the same exceptional set
 as the small and enlarged incidence calculations. -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks
 
 open Set Metric SingularCone CategoryTheory CategoryTheory.Limits SingularChainComparison
@@ -19,7 +23,7 @@ theorem retained_disk_extensions {Y : Type*} [TopologicalSpace Y] {S : Set Y} {d
   let ambient : C(Sphere k,Y) := ⟨fun x => (f x).val,continuous_subtype_val.comp f.continuous⟩
   obtain ⟨F,boundary⟩ := fill k hk ambient
   obtain ⟨e,edge⟩ := disk_simplex_coordinates k
-  let p : C(Dom (k+1),Y) := F.comp e.toContinuousMap
+  let p : C(Dom (k+1),Y) := F.comp (_root_.toContinuousMap e)
   have face (z : Dom (k+1)) (hz : z∈boundarySet k) : p z∉S := by
     let v : Sphere k := ⟨(e z).val,(edge z).mpr hz⟩
     change F (diskPoint v)∉S
@@ -75,6 +79,9 @@ open Incidence Incidence.OldRows Incidence.FundedGraph Incidence.PhysicalRegiste
 open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
 open scoped AtlasParameterInstances
 
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relationsClosed {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
     [FiniteDimensional ℝ U] : IsClosed (symmetricSquareRelations U : Set (U ⊗[ℝ] U)) :=
@@ -96,24 +103,24 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
 
-variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
   (ε : ℝ) {lo hi : ℝ} {f : M → ReferenceAmbient n} (x : M) (s : Icc lo hi)
   {J : Type} [Fintype J] (c : J → Frequency (n/20) →₀ ℂ)
 
 local notation "Nrm" => normalSpace (I := I₀) f
 local notation "Hold" => originalIntegerHeld (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-  (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
+  (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
 local notation "K" => (fun α : Torus (n/20) => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,α,s))))
-local notation "Rows" => (fun _ : Torus (n/20) => originalMaskedOptional (I := I₀) D raw z sf ds x)
+local notation "Rows" => (fun _ : Torus (n/20) => originalMaskedOptional (I := I₀) «D» raw z sf ds x)
 
 local notation "Pol" => (J → Old x →L[ℝ] Nrm x)
 local notation "axis" => fundedTorusAxis n
-local notation "layout" => CoupledQuint.measuring pos D.name
-  (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
-local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
+local notation "layout" => CoupledQuint.measuring pos «D».name
+  (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
+local notation "base" => fun (x : M) (i : Fin («D».beforePulse+1)) => restoredScalarList pos axis z m «D».name ρ θ raw i x
 local notation "Sols" => solvedScalarFamily layout ds base ε
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
@@ -124,7 +131,7 @@ local notation "Marks" => ProjectiveMark (E := Nrm x) z.oldRows
 local notation "EnergyInc" => NonpolarIncidence (E := Nrm x) z.oldRows K Rows c R
 local notation "SmallInc" => {y : EnergyInc // Prod.snd (Prod.snd (Subtype.val y))=0}
 local notation "Bad" => exceptionalOriginalSet (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-  (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
+  (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
 
 local notation "IdP" => (ContinuousLinearMap.id ℝ Pol)
 
@@ -139,16 +146,18 @@ theorem original_deleted_ambient_extensions
       (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
     (hn : 100≤n) (inj : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (κ : ℝ)
     (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-      (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
+      (code := code) «D» raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
-    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols) :
+    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sols) :
     DiskExtensions (n+5) SmallBadᶜ ∧ DiskExtensions (n+5) LargeBadᶜ := by
   have dim : n+5<Module.finrank ℝ (EnergyColumnSpace (Nrm x)) := by
     rw [fourColumnNormal_dimension (n := n) (M := M) (f := f) x inj]
     omega
-  obtain ⟨small,large⟩ := ambient_energy_product_extensions (F := EnergyColumnSpace (Nrm x)) (P := Pol) (d := n+5) R hR dim
+  letI : InnerProductSpace ℝ (EnergyColumnSpace (Nrm x)) :=
+    inferInstanceAs (InnerProductSpace ℝ (PiLp 2 (fun _ : Fin 4 => Nrm x)))
+  obtain ⟨small,large⟩ := ambient_energy_product_extensions (L := OldLine n) (F := EnergyColumnSpace (Nrm x)) (P := Pol) (d := n+5) R hR dim
   have removals := original_four_simplex_removals (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-    (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
+    (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
     metric hn inj κ frames hR hf hsol
   have smallRemoval : SimplexRemoval SmallBad (n+6) := removals.1
   have largeRemoval : SimplexRemoval LargeBad (n+6) := removals.2.1
@@ -168,20 +177,20 @@ theorem original_deleted_ambient_homology
       (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
     (hn : 100≤n) (inj : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (κ : ℝ)
     (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-      (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
+      (code := code) «D» raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
-    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols) :
+    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sols) :
     let S := TopCat.of SmallBadᶜ
     let L := TopCat.of LargeBadᶜ
     let F : S ⟶ L := deletedAmbientInclusion (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-      (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
+      (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
     ((differential S 0).range=(augment S).ker ∧ (differential L 0).range=(augment L).ker) ∧
       (∀ k,1≤k → k≤n+2 → IsZero ((TopCat.toSSet.obj S).homology IntObject k) ∧
         IsZero ((TopCat.toSSet.obj L).homology IntObject k)) ∧
       ∀ k,k+1<n+6 → IsIso (SSet.homologyMap (TopCat.toSSet.map F) IntObject k) := by
   intro S L F
   obtain ⟨hs,hl⟩ := original_deleted_ambient_extensions (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-    (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
+    (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
     metric hn inj κ frames hR hf hsol
   refine ⟨⟨augmentation_exact S hs (by omega),augmentation_exact L hl (by omega)⟩,?_,
     fun k hk => map_isIso_of_disk_extensions F hs hl k (by omega)⟩
