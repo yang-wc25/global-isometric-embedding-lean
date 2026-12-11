@@ -102,7 +102,9 @@ theorem _root_.CriticalEmbedding.Endpoint.spatialGrid_first_nativeTaylor_orders
 #print axioms CriticalEmbedding.Endpoint.spatialGrid_first_nativeTaylor_orders
 
 /-- The component continuation of a grid installed with the width and caps
-computed from its own atlas, material collar and three inverse prices. -/
+computed from its own atlas, material collar and three inverse prices.
+The sampling and fourth-source bounds hold for the same amplitude. The
+observations and reference rows belong to this installation at each center. -/
 def _root_.CriticalEmbedding.Endpoint.NativeSpatialGridInstallation
     {idx S F J : Type*} [Fintype idx] [DecidableEq idx] [NormedAddCommGroup S] [InnerProductSpace ℝ S]
     [FiniteDimensional ℝ S] [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
@@ -125,14 +127,24 @@ def _root_.CriticalEmbedding.Endpoint.NativeSpatialGridInstallation
     materialGridFraction n ⟨ag.radius,ag.radius_pos⟩ collared (commonMaterialDeterminantPrice (seed r).determinant)
   let cap := fun r ↦ pricedGridAmplitudeCap (κ:=Key) (q:=q) j dual basis ag geometry r (grade r)
     (rates r) (seed r) (fraction r)
+  let commonCap := fun r ↦ commonMaterialGridCap (κ:=Key) (q:=q) j dual basis
+    (inverse r) (kernel r) (seed r) ag geometry r (grade r)
   ∃ blocks : PhysicalTransferBlocks ag,
     ObservedQuarticBlockPrices blocks (fun r ↦ quarticBlockComparisonPrice (grade r) (K r) (fee r))
       (fun r ↦ quarticBlockVelocityPrice (K r)) ∧
+    (∀ r, CorrectionSourceObservation ag (blocks.block r)
+      (quarticFeedbackOrder (blocks.block (r+1)).grade (nativeGridFeedbackDepth n r))) ∧
     ∃ (h : ℝ) (hp : 0 < h) (hsmall : h < 1) (Fstar : M → Y) (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ Fstar)
       (s : {v : ℝ // 0 < v}) (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
       (I : FiniteInstallationTo g heightMap (criticalHeightReadout n h7) Fstar (chord/2) (gap/4)),
       2 ≤ I.K ∧ ∀ c : idx → X, ∃ (hs : (s:ℝ) ≤ 1) (budget : ℕ → ℝ) (rowPrice : ℝ),
         (∀ r, 0 < budget r ∧ finiteExitCap ag blocks budget guard hg r ≤ cap r) ∧
+        (∀ r, finiteExitCap ag blocks budget guard hg r ≤ commonCap r) ∧
+        installedQuarticAmplitude ag blocks budget guard hg = h ∧ 0 ≤ rowPrice ∧
+        EndpointReferenceTable ag blocks c s Fstar budget guard hg ∧
+        InstalledReferenceRows ag blocks.block c s Fstar h (fun _ _ ↦ rowPrice) (fun _ _ ↦ rowPrice) ∧
+        FeedbackReferenceTables ag c s Fstar h (blocks.block 0).ε
+          (allQuarticOrders blocks (nativeGridFeedbackDepth n) 0) ∧
         EndpointCorrectionOrderReader ag blocks (allQuarticOrders blocks (nativeGridFeedbackDepth n)) c s hs
           g Fstar μ L α h budget guard hg ∧
         (ReachedFeedbackComponents (κ:=Key) ag blocks (nativeGridFeedbackDepth n) g Fstar smooth μ hμ hμ₁ c s hs
@@ -173,19 +185,26 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_spatial_grid_installa
   intro geometry
   obtain ⟨collar⟩ := exists_materialPhaseCollar ag geometry.window geometry.closed geometry.inside
   refine ⟨collar,?_⟩
-  intro primaryK primaryFee inverse kernel seed grade rates sampling book K fee fraction cap
-  have positive (r : ℕ) : 0 < cap r :=
-    (pricedGridAmplitudeCap_spec (κ:=Key) (q:=q) j dual basis ag geometry r (grade r) (rates r) (seed r) (fraction r)).1
+  intro primaryK primaryFee inverse kernel seed grade rates sampling book K fee fraction cap commonCap
+  let request := fun r ↦ min (cap r) (commonCap r)
+  have positive (r : ℕ) : 0 < request r :=
+    lt_min
+      (pricedGridAmplitudeCap_spec (κ:=Key) (q:=q) j dual basis ag geometry r (grade r) (rates r) (seed r) (fraction r)).1
+      (commonMaterialGridCap_spec (κ:=Key) (q:=q) j dual basis
+        (inverse r) (kernel r) (seed r) ag geometry r (grade r)).1
   obtain ⟨blocks,ticket,mc,mcPos,_,install⟩ := buy K fee sampling
-  obtain ⟨Fstar,smooth,s,μ,hμ,hμ₁,I,length,atCenter⟩ := install cap positive
-  let initial := weightInitialAllowance cap mc
+  obtain ⟨Fstar,smooth,s,μ,hμ,hμ₁,I,length,atCenter⟩ := install request positive
+  let initial := weightInitialAllowance request mc
   let h := installedQuarticAmplitude ag blocks initial guard hg
   have spec := installedQuarticAmplitude_spec ag blocks initial (weightInitialAllowance_pos positive mcPos) guard hg
-  refine ⟨blocks,ticket.1,h,spec.1,spec.2.1,Fstar,smooth,s,μ,hμ,hμ₁,I,length,?_⟩
+  refine ⟨blocks,ticket.1,ticket.2,h,spec.1,spec.2.1,Fstar,smooth,s,μ,hμ,hμ₁,I,length,?_⟩
   intro c
-  obtain ⟨hs,budget,rowPrice,bounded,_,_,_,_,_,reader,_,run⟩ := atCenter c
-  refine ⟨hs,budget,rowPrice,fun r ↦ ⟨(bounded r).1,?_⟩,reader,fun parts ↦ (run parts).exists_prescribed_metric⟩
-  exact (finiteExitCap_le_weight_allowance ag blocks budget guard hg r).trans ((bounded r).2.trans (min_le_left _ _))
+  obtain ⟨hs,budget,rowPrice,bounded,_,sameAmplitude,nonnegative,table,rows,reader,first,run⟩ := atCenter c
+  have fits (r : ℕ) : finiteExitCap ag blocks budget guard hg r ≤ request r :=
+    (finiteExitCap_le_weight_allowance ag blocks budget guard hg r).trans ((bounded r).2.trans (min_le_left _ _))
+  exact ⟨hs,budget,rowPrice,fun r ↦ ⟨(bounded r).1,(fits r).trans (min_le_left _ _)⟩,
+    fun r ↦ (fits r).trans (min_le_right _ _),sameAmplitude,nonnegative,table,rows,first,reader,
+    fun parts ↦ (run parts).exists_prescribed_metric⟩
 
 /-- Buy the primary velocity and comparison slots from the fixed growing
 menu, its physical overlap count and the single-node reconstruction price.
@@ -1234,8 +1253,8 @@ theorem _root_.CriticalEmbedding.Endpoint.exists_physical_projection_positive_je
     apply ContinuousLinearMap.ext
     exact metricRowRightInverse_rightInverse h (fun v hv ↦ real_inner_self_pos.mpr hv) (row x) (onto x (inside hx))
   obtain ⟨regular,outer⟩ := operator (row x) R right (inverse x hx)
-  obtain ⟨nbhd,near,reg⟩ := regular.contDiffOn (m := (k : ℕ∞ω)) (by simp) (by simp)
-  obtain ⟨O,hO,openO,pointO⟩ := mem_nhds_iff.mp near
+  obtain ⟨nbhd,nearPoint,reg⟩ := regular.contDiffOn (m := (k : ℕ∞ω)) (by simp) (by simp)
+  obtain ⟨O,hO,openO,pointO⟩ := mem_nhds_iff.mp nearPoint
   have nearU : Ω ∩ row ⁻¹' O ∈ 𝓝 x := inter_mem (op.mem_nhds (inside hx))
     ((regRow.continuousOn.continuousAt (op.mem_nhds (inside hx))).preimage_mem_nhds (openO.mem_nhds pointO))
   obtain ⟨U,hU,openU,pointU⟩ := mem_nhds_iff.mp nearU
@@ -1954,7 +1973,7 @@ theorem OriginalTerminalTemplates.Anchors.registered_material_moment_word_cost
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ m dᵥ : ℕ, 0 < m ∧ 0 < dᵥ ∧
     let exponent := min (1/(2*(m:ℝ))) (1/(4*(n:ℝ)))
     0 < exponent ∧
-      ∀inverseBound gain:ℝ,0≤inverseBound→0≤gain→∃ fee>0,
+      ∀inverseBound gain:ℝ,0≤ inverseBound→0≤gain→∃ fee>0,
       ∀stage:ℕ,∀par:PhysicalFeedbackParameters n stage,∀h:ℝ,0<h→h≤1→h^(par.η/2)<ε₀→
       let radius:=(r/2)*h^par.β
       ∀{site:MixedPhysicalSite (ℕ⊕ℕ) L n M} {i₁ i₂:L} {xm₁ xm₂:M}
@@ -1967,7 +1986,7 @@ theorem OriginalTerminalTemplates.Anchors.registered_material_moment_word_cost
       let A:=tr₁.registered_sheet (anchors:=bank) j
       let B₂:=tr₂.registered_sheet (anchors:=bank) k
       ∀z₁∈R₁.packet.window,∀z₂∈R₂.packet.window,
-      ∀(transport:StrongDual ℝ X≃L[ℝ]StrongDual ℝ X),‖transport.symm.toContinuousLinearMap‖≤inverseBound→
+      ∀(transport:StrongDual ℝ X≃L[ℝ]StrongDual ℝ X),‖transport.symm.toContinuousLinearMap‖≤ inverseBound→
       ∀(arity₁:Fin R₁.packet.count→ℕ) (arity₂:Fin R₂.packet.count→ℕ)
         (shape₁:R₁.packet.arity=fun j=>arity₁ j+1) (shape₂:R₂.packet.arity=fun j=>arity₂ j+1),
       ∀{Letter:Type*} [DecidableEq Letter] (word:Letter→₀ℤ) (fine:Letter→Bool),
