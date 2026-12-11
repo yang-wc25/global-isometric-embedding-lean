@@ -42,7 +42,7 @@ theorem original_metric_first_tables
         (∀ x v,(1/2:ℝ)*g.inner x v v≤g₀.inner x v v) ∧
         Draft.heightMargins (fun x => s • height x) dist cb db ∧
         ∀ f : M → Amb,Draft.c1Realizes g₀ f → Draft.approximationContract g₀ f →
-          ∀ {ι : Type*} [Fintype ι] {atlas : BufferedScalarAtlas ι n M} (blocks : PhysicalTransferBlocks atlas),
+          ∀ {«ι» : Type*} [Fintype «ι»] {atlas : BufferedScalarAtlas «ι» n M} (blocks : PhysicalTransferBlocks atlas),
             FirstTableBlockStarts blocks g h₇ (fun x => s • height x) cb db := by
   intro h₇
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
@@ -52,8 +52,8 @@ theorem original_metric_first_tables
   let H := J ∘ b₀
   have hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ H := J.toContinuousLinearMap.contMDiff.comp hb
   refine ⟨b₀,hb,embed,s,hs,g₀,cb,db,reserve,half,margin,?_⟩
-  intro f exactGram contract ι inst atlas blocks
-  obtain ⟨P,a,ha,small,smooth,inj,near,diff,material⟩ := choose f exactGram contract
+  intro f exactGram contract «ι» inst atlas blocks
+  obtain ⟨P,a,ha,small,smooth,inj,«near»,diff,material⟩ := choose f exactGram contract
   exact GaussianGraphMaterialData.first_table_starts (hh:=hh) (blocks:=blocks) smooth material rfl
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
