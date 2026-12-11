@@ -537,8 +537,8 @@ theorem _root_.CriticalEmbedding.Endpoint.sampled_primary_double_placed_residual
         (∀ z ∈ tsupport mask, χ =ᶠ[𝓝 z] fun _ ↦ 1) ∧
         ContMDiff IM 𝓘(ℝ,Y) ∞ U₁ ∧ ContMDiff IM 𝓘(ℝ,Y) ∞ V₁ ∧
         tsupport U₁ ⊆ e.symm '' tsupport χ ∧ tsupport V₁ ⊆ e.symm '' tsupport χ ∧
-        ∀ (y u w : X), let x₀ := c+d • y
-          x₀ ∈ Ω → x₀ ∈ (src slot).body →
+        ∀ (z u w : X), z ∈ Ω → z ∈ (src slot).body → ∀ᶠ x₀ in 𝓝 z,
+          let y := d⁻¹ • (x₀-c)
           let v := N.stress.symm (symmetricSquareProduct X u w)
           let proj := fun z ↦ metricKernelProjection (N.metric z) (N.row z)
           let k := proj x₀ v
@@ -607,15 +607,29 @@ theorem _root_.CriticalEmbedding.Endpoint.sampled_primary_double_placed_residual
       mask reg compact supported (.inl slot.val : Key) 0 d hd
       (L.phase (owner i.val)) (L.wavelength (owner i.val)) angleReg dim metric geo
   refine ⟨A,B,a,b,χ,U₁,V₁,hχ,cχ,kχ,buffer,sU,sV,kU,kV,?_⟩
-  intro y u w x₀ hx live
+  intro z u w hz live
   have ownerSlot : owner i.val = (src slot).source :=
     ownerEq.symm.trans (actual.trans (receipt.1 slot).2.1.symm)
   have germ := Endpoint.charged_phase_on_material_body src other slot ownerSlot live
   rw [sameFreq] at germ
   have wave : L.wavelength (owner i.val) (.inl slot.val) = d^2 := by
     simp [L,MixedPhysicalSite.withMaterialPhases,chargedWaveRegister,slot.isLt]
+  let freq := (P.original j).frequency (c,(P.original j).offset c+P.samplingRadius • t.val)
+  let φ := L.phase (owner i.val) (.inl slot.val)
+  have atZ : {x : X | φ x = freq (x-(src slot).center)} ∈ 𝓝 z := germ
+  obtain ⟨O,sub,op,mem⟩ := mem_nhds_iff.mp atZ
+  have affine : Set.EqOn φ (fun x ↦ freq (x-(src slot).center)) O :=
+    fun _ h ↦ sub h
+  have openΩ : IsOpen Ω := P.openWindow.inter e.open_target
+  filter_upwards [openΩ.mem_nhds hz, op.mem_nhds mem] with x₀ hx hO
+  let y := d⁻¹ • (x₀-c)
+  have located : c+d • y = x₀ := by
+    dsimp only [y]
+    rw [smul_inv_smul₀ hd.ne', add_comm, sub_add_cancel]
+  have placed := solve y u w (src slot).center
+  rw [located] at placed
   simp only [sameRows]
-  exact solve y u w (src slot).center hx wave germ
+  exact placed hx wave (affine.eventuallyEq_of_mem (op.mem_nhds hO))
 
 #print axioms CriticalEmbedding.Endpoint.sampled_primary_double_placed_residual
 
@@ -1329,6 +1343,38 @@ theorem _root_.CriticalEmbedding.Endpoint.folded_primary_body_in_registered_supp
   exact nonzero.elim (fun h ↦ h zero.1) (fun h ↦ h zero.2)
 
 #print axioms CriticalEmbedding.Endpoint.folded_primary_body_in_registered_support
+
+/-- A word on its registered source chart takes values in the original
+material body at every point of its folded support. -/
+theorem _root_.CriticalEmbedding.Endpoint.folded_primary_body_in_material
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {F ι : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype ι]
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare X) (site : MixedPhysicalSite Key ι n M)
+    («D» : MixedIntegerWord Key ι S F n q) (U : MixedPhysicalWeight Key n M)
+    (src : Fin U.weight.count → FixedGaussianMaterial site) (other : Key → M → ℝ) (wave : Key → ℝ)
+    (mask : X → ℝ) (named : ∀ a, U.label a=Finsupp.single (Sum.inl a.val) 1)
+    (inside : «D».domain ⊆ (site.chart «D».source).target) :
+    let L := site.withMaterialPhases (chargedPhaseRegister src other) wave
+    let W := «D».withFoldedSource tensor L U U U 0 mask
+    ∀ (cover : MixedPrimaryCover L U) (geometry : Fin U.weight.count → ι × X × StrongDual ℝ X),
+      ChargedPhaseLayout cover src geometry → ∀ a : Fin U.weight.count,
+      «D».source = cover.source a → Sum.inl a.val ∈ «D».label.support →
+      ∀ x ∈ W.body, x ∈ (site.chart «D».source).target → x ∈ (src a).body := by
+  intro L W cover geometry layout a owner letter x used target
+  have support := Endpoint.folded_primary_body_in_registered_support tensor site «D»
+    (chargedPhaseRegister src other) wave U mask named inside cover x used target a letter
+  obtain ⟨y,hy,back⟩ := support
+  have live : y ∈ (src a).body := (layout a).2.2.2.2 hy
+  have same : «D».source = (src a).source := owner.trans (layout a).2.1.symm
+  have ty : y ∈ (site.chart «D».source).target := by
+    rw [same]
+    exact (src a).target live
+  have inv : (site.chart «D».source).symm y = (site.chart «D».source).symm x := by
+    simpa only [owner] using back
+  have eq : y = x := (site.chart «D».source).symm.injOn ty target inv
+  exact eq ▸ live
+
+#print axioms CriticalEmbedding.Endpoint.folded_primary_body_in_material
 
 /-- The registered chart and the true body of the primary return determine
 its complete axial jet at the sample. The held atlas price is measured at
