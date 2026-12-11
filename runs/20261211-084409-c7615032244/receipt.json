@@ -1,0 +1,91 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-3-1796978649593",
+  "timestamp_utc": "2026-12-11T08:44:48Z",
+  "commit_sha": "4f2131fa0efbc54512900d17787eaa1d3ced477d",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 1,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.PhysicalPrimaryCovector"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.primaryNormalized_eq",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.primaryNormalized_observer",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.primaryObserver_normalized",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.primaryPolynomial_smooth",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.primaryPolynomial_fderiv_basis",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.linearPhaseRow_eval",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.primaryQuadratic_eval",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.primaryQuadratic_pderiv",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.primaryCarrier_eq_exp",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.primaryPhase_smooth",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.primaryCarrier_smooth",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.primaryPhase_fderiv_basis",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.primaryCarrier_fderiv_basis",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.primaryAmplitude_eq_polynomial",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.primaryAmplitude_smooth",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.primaryAmplitude_fderiv_basis",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.primaryAmplitude_envelope",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.singlePrimaryCovector_apply",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.singlePrimaryCovector_smooth_component",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.singlePrimaryCovector_smooth",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.singlePrimaryCovector_fderiv_basis",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.singlePrimaryCovector_at_observer",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.finitePrimaryCovector_smooth_component",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.finitePrimaryCovector_smooth",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.finitePrimaryCovector_apply",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.finitePrimaryCovector_fderiv_basis",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.finitePrimaryCovector_at_observer",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.finitePrimaryCovector_fderiv_at_observer"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/PhysicalPrimaryCovector.lean": {
+      "bytes": 25594,
+      "git_blob_sha": "91b03492a6e48d2a815b808c99deafdb807a4cdb"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.PhysicalPrimaryCovector",
+      "exit_code": 0,
+      "duration_sec": 15.27,
+      "output_bytes": 1513312
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 5.71,
+      "output_bytes": 23279
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 69.86
+}
