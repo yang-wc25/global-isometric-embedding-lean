@@ -587,7 +587,7 @@ private theorem reserve_map_in_ball {k : ℕ}
     (keep : ∀ y∈Metric.ball ((0,0):ℝ×ℝ) δ₀,condition y → result y) :
     OriginalOpeningReserve R S v result δ₀ := by
   obtain ⟨p,l,t,r,slope,gap,c,cap,price,rat,root,H,hp,pb,hl,lt',tr,rb,ps,pg,pc,cc,pp,
-    low,high,hit,irr,unique,inverse,on,tail⟩ := res
+    low,high,hit,irr,unique,inverse,«on»,tail⟩ := res
   refine ⟨p,l,t,r,slope,gap,c,cap,price,rat,root,H,hp,pb,hl,lt',tr,rb,ps,pg,pc,cc,pp,
     low,high,hit,irr,unique,inverse,?_,tail⟩
   intro t' ht'
@@ -595,7 +595,7 @@ private theorem reserve_map_in_ball {k : ℕ}
   have «near» : (p,t')∈Metric.ball ((0,0):ℝ×ℝ) δ₀ := by
     simpa [Metric.mem_ball,Prod.dist_eq,Real.dist_eq,abs_of_pos hp,abs_of_pos pos'] using
       max_lt pb (ht'.2.trans_lt rb)
-  exact ⟨keep (p,t') «near» (on t' ht').1,(on t' ht').2⟩
+  exact ⟨keep (p,t') «near» («on» t' ht').1,(«on» t' ht').2⟩
 
 /-- At the first choice of ordinary centers the two weak readings of the
 winning group separate the complete physical right space all along the
