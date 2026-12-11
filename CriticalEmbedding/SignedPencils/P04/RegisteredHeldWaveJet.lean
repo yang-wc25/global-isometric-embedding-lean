@@ -1,5 +1,7 @@
-import CriticalEmbedding.SignedPencils.P04.CarriedNamedHeldRows
-import CriticalEmbedding.SignedPencils.P04.RegisteredResidualScaleError
+import Mathlib.Analysis.Calculus.ContDiff.Operations
+import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+import Mathlib.Analysis.Calculus.FDeriv.Prod
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /-! # Angular derivative of the funded held rows
 
