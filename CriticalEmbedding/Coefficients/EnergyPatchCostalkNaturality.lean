@@ -164,6 +164,48 @@ local notation "Vals" => (Fin w → ℝ)
 local notation "changeTo" => switchChart A b₀ i b' idx
 local notation "firstMark" => chartMark A b₀ i
 
+
+set_option diagnostics true in
+private theorem same_mark_tangent (k k' : Coord)
+    (μ : ProjectiveMark (E := E) A) (eq₁ : firstMark k = μ)
+    (eq₂ : chartMark A b' idx.pivot k' = μ)
+    (target : firstMark k ∈ chartMarkTarget A b' idx) (rev : changeTo k = k') :
+    (tangentAtRecord A b₀ i k μ eq₁).symm.trans
+      (switchChartDerivative A b₀ i b' idx k target).toLinearEquiv =
+      (tangentAtRecord A b' idx.pivot k' μ eq₂).symm := by
+  subst eq₁
+  subst rev
+  let tz := chartTangentEquiv A b₀ i k
+  let tz' := tangentAtRecord A b' idx.pivot (changeTo k) (firstMark k) eq₂
+  apply LinearEquiv.ext
+  intro u
+  change tz'.symm (tz (tz.symm u)) = tz'.symm u
+  exact congrArg tz'.symm (tz.apply_symm_apply u)
+
+set_option diagnostics true in
+private theorem same_mark_equations (k k' : Coord)
+    (μ : ProjectiveMark (E := E) A) (eq₁ : firstMark k = μ)
+    (eq₂ : chartMark A b' idx.pivot k' = μ)
+    (target : firstMark k ∈ chartMarkTarget A b' idx) (rev : changeTo k = k')
+    (B₁ B₂ : Basis (Fin w) ℝ (L (firstMark k).val.1))
+    (a a' : Basis (Fin w) ℝ (L μ.val.1))
+    (old : ∀ j, (B₁ j : V) = (a j : V)) (other : ∀ j, (B₂ j : V) = (a' j : V))
+    (D₀ : Vals ≃L[ℝ] Vals)
+    (equations : ∀ v, D₀ (chartEquationEquiv A b₀ i k L B₁ v) =
+      equationAtRecord A L b' idx.pivot (changeTo k) (firstMark k)
+        (switchChart_records A b₀ i b' idx k target) B₂ v) :
+    (equationAtRecord A L b₀ i k μ eq₁ a).trans D₀.toLinearEquiv =
+      equationAtRecord A L b' idx.pivot k' μ eq₂ a' := by
+  subst eq₁
+  subst rev
+  have one : B₁ = a := DFunLike.ext _ _ fun j => Subtype.ext (old j)
+  have two : B₂ = a' := DFunLike.ext _ _ fun j => Subtype.ext (other j)
+  subst a
+  subst a'
+  apply LinearEquiv.ext
+  exact equations
+
+set_option diagnostics true in
 private theorem relative_at_same_mark {l e : ℕ} (k k' : Coord)
     (μ : ProjectiveMark (E := E) A) (eq₁ : firstMark k = μ)
     (eq₂ : chartMark A b' idx.pivot k' = μ)
@@ -184,29 +226,25 @@ private theorem relative_at_same_mark {l e : ℕ} (k k' : Coord)
     relativeTransport (ι := Fin l) (κ := Fin e) (U := tangentFiber A μ) (V := equationFiber A L μ)
       (X := Coord) (Y := Vals) (tangentAtRecord A b' idx.pivot k' μ eq₂).symm
       (equationAtRecord A L b' idx.pivot k' μ eq₂ a') f₀ := by
-  cases eq₁
-  cases rev
-  have one : B₁ = a := DFunLike.ext _ _ fun j => Subtype.ext (old j)
-  have two : B₂ = a' := DFunLike.ext _ _ fun j => Subtype.ext (other j)
-  subst a
-  subst a'
-  let t := switchChartDerivative A b₀ i b' idx k target
-  let tz := chartTangentEquiv A b₀ i k
-  let tz' := tangentAtRecord A b' idx.pivot (changeTo k) (firstMark k) eq₂
-  let ed := chartEquationEquiv A b₀ i k L B₁
-  let ed' := equationAtRecord A L b' idx.pivot (changeTo k) (firstMark k) eq₂ B₂
-  have tangents : tz.symm.trans t.toLinearEquiv = tz'.symm := by
-    apply LinearEquiv.ext
-    intro u
-    exact congrArg tz'.symm (tz.apply_symm_apply u)
-  have measured : ed.trans D₀.toLinearEquiv = ed' := DFunLike.ext _ _ equations
   intro f₀
   exact relative_transport_of_composite (I := Fin l) (J := Fin e)
-    (U := tangentFiber A (firstMark k)) (V := equationFiber A L (firstMark k))
+    (U := tangentFiber A μ) (V := equationFiber A L μ)
     (X := Coord) (Y := Vals) (Z := Coord) (W := Vals)
-    tz.symm ed t.toLinearEquiv D₀.toLinearEquiv tz'.symm ed' tangents measured f₀
+    (tangentAtRecord A b₀ i k μ eq₁).symm (equationAtRecord A L b₀ i k μ eq₁ a)
+    (switchChartDerivative A b₀ i b' idx k target).toLinearEquiv D₀.toLinearEquiv
+    (tangentAtRecord A b' idx.pivot k' μ eq₂).symm (equationAtRecord A L b' idx.pivot k' μ eq₂ a')
+    (same_mark_tangent A b₀ i b' idx k k' μ eq₁ eq₂ target rev)
+    (same_mark_equations A L b₀ i b' idx k k' μ eq₁ eq₂ target rev B₁ B₂ a a' old other D₀ equations)
+    f₀
 
 end RecordTransport
+
+private theorem derivative_composite_at {U W Z : Type*}
+    [NormedAddCommGroup U] [NormedSpace ℝ U] [NormedAddCommGroup W] [NormedSpace ℝ W]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] (f : U → W) (g : W → Z) (p : U)
+    (dg : DifferentiableAt ℝ g (f p)) (df : DifferentiableAt ℝ f p) :
+    fderiv ℝ (g ∘ f) p = (fderiv ℝ g (f p)).comp (fderiv ℝ f p) :=
+  fderiv_comp p dg df
 
 set_option diagnostics true in
 include hR hf hs in
@@ -354,7 +392,7 @@ theorem energy_patch_costalk_change (u₁ u₂ : Pol) (H : patch a₁ u₁) (J�
     ((TransverseResidualCostalk.residual_smooth J₀.coord).contDiffAt
       (J₀.coord.chart.open_source.mem_nhds (J₀.inside h₂))).differentiableAt (by simp)
   have dφ : DifferentiableAt ℝ φ p := (sm.contDiffAt (op.mem_nhds hp)).differentiableAt (by simp)
-  have chain := (df.hasFDerivAt.comp p dφ.hasFDerivAt).fderiv
+  have chain := derivative_composite_at (U := P₁) (W := P₂) (Z := T₂.toLinearMap.ker) φ J₀.germ.residual p df dφ
   have der (v : P₁) : q (fderiv ℝ H.germ.residual p v)=fderiv ℝ (J₀.germ.residual ∘ φ) p v := by
     exact parameter_residual_change T₁ M₁ (H.reg p h₁) T₂ M₂ (J₀.reg (φ p) h₂) t T markComm
       H.germ.residual (J₀.germ.residual ∘ φ) p (parameterD H.germ p)
