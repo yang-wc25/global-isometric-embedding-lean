@@ -5,10 +5,15 @@ actual independent spheres and the original projector mark. The domain
 dimensions do not change when an open coordinate patch is imposed. -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 5000000
+set_option synthInstance.maxHeartbeats 160000
 namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 
-open Function Set Filter Module Manifold Stress Incidence Incidence.OldRows
-open scoped ContDiff Topology BigOperators Classical
+open Function Set Filter Module Manifold Stress Incidence Incidence.OldRows Incidence.FundedGraph AngularPolynomial
+open scoped ContDiff Topology BigOperators Classical InnerProductSpace
 
 theorem smoothImagesIn.local_image {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y] {S T U : Set X} {fee : ℕ → Prop}
@@ -27,7 +32,8 @@ theorem smoothImagesIn.local_image {X Y : Type*} [NormedAddCommGroup X] [NormedS
     exact ⟨e.2.2 z,⟨inT ⟨z,hz.1,rfl⟩,hz.2⟩,rfl⟩
   · rintro y ⟨x,⟨inS,inU⟩,rfl⟩
     obtain ⟨e,he,z,hz,eq⟩ := mem_iUnion₂.mp (hits inS)
-    exact mem_iUnion₂.mpr ⟨pack e,⟨e,he,rfl⟩,z,⟨hz,eq.symm ▸ inU⟩,congrArg f eq⟩
+    have imageIn : e.2.2 z ∈ U := by rw [eq]; exact inU
+    exact mem_iUnion₂.mpr ⟨pack e,⟨e,he,rfl⟩,z,⟨hz,imageIn⟩,congrArg f eq⟩
 
 theorem smoothImagesIn.source_le_target {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     {S T : Set X} {fee : ℕ → Prop} (h : smoothImagesIn S T fee) : S⊆T := by
@@ -85,10 +91,14 @@ theorem rawProjectorCoordinates_smooth : ContDiffOn ℝ ∞ (rawProjectorCoordin
     intro i
     have coord : ContDiffAt ℝ ∞ (fun q : Ang×V => q.1 i) p :=
       ((contDiff_apply ℝ (fun _ : Fin (n/20) => ℝ) i).comp contDiff_fst).contDiffAt
-    exact (angleWindow_transition_smoothAt (d.cut i) (p.1 i) (hp.2.1 i)).comp p coord
+    have angular := angleWindow_transition_smoothAt (d.cut i) (p.1 i) (hp.2.1 i)
+    have composed := angular.comp p coord
+    exact composed
   · have proj : ContDiffAt ℝ ∞ (fun q : Ang×V => lineMap q.2) p :=
       (lineMap_smoothAt p.2 hp.1).comp p contDiff_snd.contDiffAt
-    exact (projectorInverseSlots_smoothAt basis d.pivot d.probe (lineMap p.2) hp.2.2).comp p proj
+    have slots := projectorInverseSlots_smoothAt basis d.pivot d.probe (lineMap p.2) hp.2.2
+    have composed := slots.comp p proj
+    exact composed
 
 theorem rawProjector_coordinates_record (p : Ang×V) (hl : p.2≠0) :
     rawProjectorCoordinates basis d p=(originalProjectorChart A basis d).symm (leftRecord A (theta p.1) p.2 hl) := rfl
@@ -127,17 +137,20 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
 
-variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
   (ε : ℝ) {lo hi : ℝ} {f : M → ReferenceAmbient n} (x : M) (s : Icc lo hi) {J : Type*} [Fintype J] (c : J → Frequency (n/20) →₀ ℂ)
 
 local notation "Nrm" => normalSpace (I := I₀) f
 local notation "Hold" => originalIntegerHeld (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-  (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
+  (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
 local notation "K" => (fun a : Torus (n/20) => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,a,s))))
-local notation "Rows" => (fun _ : Torus (n/20) => originalMaskedOptional (I := I₀) D raw z sf ds x)
+local notation "Rows" => (fun _ : Torus (n/20) => originalMaskedOptional (I := I₀) «D» raw z sf ds x)
 
 local notation "Ang" => (Fin (n/20) → ℝ)
 local notation "Host" => HeldChartMark E₀ (n/20)
@@ -146,18 +159,18 @@ local notation "Fr" => (Fin (2*n-1) → Host → Y₀)
 local notation "Pol" => (J → Old x →L[ℝ] Nrm x)
 local notation "FC" => (Fin (2*n-1) → ℝ)
 local notation "axis" => fundedTorusAxis n
-local notation "layout" => CoupledQuint.measuring pos D.name
-  (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
-local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
+local notation "layout" => CoupledQuint.measuring pos «D».name
+  (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
+local notation "base" => fun (x : M) (i : Fin («D».beforePulse+1)) => restoredScalarList pos axis z m «D».name ρ θ raw i x
 local notation "Sols" => solvedScalarFamily layout ds base ε
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 
 local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
-local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
-local notation "Row" => frameOptionalRow D raw z sf ds b x
-local notation "Read" => originalNominatedRead D raw z sf ds x s b
+local notation "yAt" => (fun (v : Ang) => ((extChartAt I₀ x x,v,s.val) : Host))
+local notation "Row" => frameOptionalRow «D» raw z sf ds b x
+local notation "Read" => originalNominatedRead «D» raw z sf ds x s b
 local notation "Offset" => originalNominatedOffset x s c b
 local notation "HostCoeffs" => FourColumnFamily n (Nrm x)
 local notation "Mark" => (Ang × Nrm x)
@@ -165,9 +178,9 @@ local notation "FullMark" => (Mark × Pol)
 
 local notation "Model" => ProjectorModel n (n-1)
 local notation "Root" => originalNominatedRoot (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-    (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c
+    (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c
 local notation "Dir" => originalNominatedDirection (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-    (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c
+    (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c
 
 variable (R : OldLine n → ℝ) (a : EnergySphereProduct (V := EnergyColumnSpace (normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)) R)
 local notation "Tg" => EnergyTangentProduct a.val
@@ -180,9 +193,9 @@ variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimension
     normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x))
   (idx : ProjectorChartIndex n (n-1) (normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x))
 local notation "Bad" => exceptionalOriginalSet (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-    (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R pol
+    (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R pol
 local notation "AtMark" => fullEnergyMarkedRoot (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-    (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c
+    (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c
 local notation "Chart" => originalProjectorChart z.oldRows basis idx
 local notation "Rep" => energyHemisphereFamily R a.val
 
@@ -190,7 +203,7 @@ def chartNonpolarIncidence : Set ((Tg×P)×Model) := {q | q.2∈(Chart).source �
   (∀ i,Rep q.1.1 i-(Chart q.2).val.2.2 i (Rep q.1.1 i)≠0) ∧ AtMark (Rep q.1.1) (pol q.1.2) (Chart q.2)}
 
 local notation "InChart" => chartNonpolarIncidence (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-    (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R a basis pol idx
+    (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R a basis pol idx
 
 private theorem size_energy_coordinates (hn : 100≤n) (hR : ∀ i,0<R i) :
     Module.finrank ℝ Tg+Fintype.card (OldLine n)=Module.finrank ℝ HostCoeffs := by
@@ -215,17 +228,21 @@ left-line constraints, with the numerator unchanged. -/
 theorem exceptional_in_real_coordinates (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
     (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
     (hn : 100≤n) (hR : ∀ i,0<R i) (κ : ℝ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
-    (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i)) (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols) :
+    (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) «D» raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
+    (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i)) (hsol : ContMDiff I₀ 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sols) :
     let dimH := Module.finrank ℝ (Tg×P)
     let cod := n+1-n/20
     let exception : Set (Tg×P) := {p | (Rep p.1,p.2)∈Bad}
     smoothImagesIn exception univ (fun k => k+(n+6)≤dimH) ∧
     smoothImagesIn (InChart ∩ Prod.fst ⁻¹' exception) InChart (fun k => k+(n+6-cod)+cod≤dimH) := by
   intro dimH cod exception
-  obtain ⟨ambient,marked,every⟩ := original_exceptional_parameter_and_mark_covers (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-    (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c
+  have covers := original_exceptional_parameter_and_mark_covers (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c
     b metric R basis pol hn hR κ frames hf hsol
+  have ambient := covers.1
+  have marked := covers.2.1
+  have every := covers.2.2
   let U : Set (HostCoeffs×P) := Prod.fst ⁻¹' hemispherePositive a.val
   let energyCoord (p : HostCoeffs×P) : Tg×P := (energyProductCoordinates R a.val p.1,p.2)
   have oU : IsOpen U := (isOpen_hemispherePositive a.val).preimage continuous_fst
@@ -233,7 +250,7 @@ theorem exceptional_in_real_coordinates (metric : ContMDiffRiemannianMetric 𝓘
     ((energyProductCoordinates_smooth R a.val).comp contDiff_fst.contDiffOn (mapsTo_preimage _ _)).prodMk contDiff_snd.contDiffOn
   let chartH := energyProductHemisphere R hR a
   have inU (t : Tg) : Rep t∈hemispherePositive a.val := chartH.map_source (mem_univ t)
-  have rec (t : Tg) : energyProductCoordinates R a.val (Rep t)=t := chartH.left_inv (mem_univ t)
+  have recoverTangent (t : Tg) : energyProductCoordinates R a.val (Rep t)=t := chartH.left_inv (mem_univ t)
   have reverse (A : HostCoeffs) (good : A∈hemispherePositive a.val) (en : ∀ i,‖A i‖^2=(R i)^2) :
       Rep (energyProductCoordinates R a.val A)=A := by
     let A' : EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R := ⟨A,fun i => by
@@ -253,13 +270,13 @@ theorem exceptional_in_real_coordinates (metric : ContMDiffRiemannianMetric 𝓘
   constructor
   · refine (ambient.local_image oU energyCoord energySmooth).mono ?_ (subset_univ _) (fun k hk => by omega)
     rintro ⟨t,p⟩ hp
-    exact ⟨(Rep t,p),⟨hp,inU t⟩,Prod.ext (rec t) rfl⟩
+    exact ⟨(Rep t,p),⟨hp,inU t⟩,Prod.ext (recoverTangent t) rfl⟩
   · refine (marked.local_image oV g sg).mono ?_ ?_ (fun k hk => by omega)
     · rintro ⟨⟨t,p⟩,k⟩ ⟨⟨hk,nonpolar,hit⟩,bad⟩
       let l := chartLeft basis idx.pivot k.2
       have hl : l≠0 := chartLeft_ne basis idx.pivot k.2
       have root := (fullEnergyMarkedRoot_left (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-        (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c (Rep t) (pol p) k.1 l hl).mp hit
+        (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c (Rep t) (pol p) k.1 l hl).mp hit
       obtain ⟨v,L,where',same⟩ := every (Rep t,p) bad k.1 l hl nonpolar root
       let q : (HostCoeffs×P)×Mark := ((Rep t,p),(v,L))
       have inTarget := smoothImagesIn.source_le_target marked where'
@@ -269,7 +286,7 @@ theorem exceptional_in_real_coordinates (metric : ContMDiffRiemannianMetric 𝓘
         rw [markEq]
         exact (Chart).map_source hk
       have mU := (rawProjectorDomain_iff z.oldRows basis idx (v,L) hL).mpr target
-      refine ⟨q,⟨where',inU t,mU⟩,Prod.ext (Prod.ext (rec t) rfl) ?_⟩
+      refine ⟨q,⟨where',inU t,mU⟩,Prod.ext (Prod.ext (recoverTangent t) rfl) ?_⟩
       exact (rawProjector_coordinates_record z.oldRows basis idx (v,L) hL).trans
         ((congrArg (Chart).symm markEq).trans ((Chart).left_inv hk))
     · rintro y ⟨⟨⟨A,p⟩,v,L⟩,⟨⟨en,hL,nonpolar,hit⟩,positive,markOpen⟩,rfl⟩
@@ -291,7 +308,7 @@ theorem exceptional_in_real_coordinates (metric : ContMDiffRiemannianMetric 𝓘
       · change AtMark (Rep (energyProductCoordinates R a.val A)) (pol p) (Chart (rawProjectorCoordinates basis idx (v,L)))
         rw [eq,restore]
         exact (fullEnergyMarkedRoot_left (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-          (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c A (pol p) v L hL).mpr hit
+          (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c A (pol p) v L hL).mpr hit
 
 #print axioms rawProjectorCoordinates_smooth
 #print axioms exceptional_in_real_coordinates

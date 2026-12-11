@@ -95,10 +95,10 @@ theorem angular_read_derivative (cut x : ℝ) (ok : (x:Real.Angle)∈(projectorA
   let c := z-x
   have zx : (z:Real.Angle)=(x:Real.Angle) := w.right_inv ok
   have moved : x+c=z := by dsimp [c]; ring
-  have near : ∀ᶠ u in 𝓝 x,u+c∈w.source := (continuous_id.add continuous_const).continuousAt
+  have hnear : ∀ᶠ u in 𝓝 x,u+c∈w.source := (continuous_id.add continuous_const).continuousAt
     (show w.source∈𝓝 (x+c) by rw [moved]; exact w.open_source.mem_nhds (w.map_target ok))
   have eq : (fun u : ℝ => w.symm (u:Real.Angle))=ᶠ[𝓝 x] (fun u => u+c) := by
-    filter_upwards [near] with u hu
+    filter_upwards [hnear] with u hu
     have proj : ((u+c:ℝ):Real.Angle)=(u:Real.Angle) := by
       dsimp only [c]
       rw [Real.Angle.coe_add,Real.Angle.coe_sub,zx,sub_self,add_zero]
@@ -111,31 +111,38 @@ variable (b' : Basis (Fin h) ℝ E) (d' : ProjectorChartIndex n h E)
 def switchChart (u : Mod) : Mod := chartMarkInverse A b' d' (chartMark A b j u)
 
 local notation "switch" => switchChart A b j b' d'
-local notation "record₁" u => chartMark A b j u
-local notation "record₂" u => chartMark A b' d'.pivot u
+local notation:max "record₁" u:arg => chartMark A b j u
+local notation:max "record₂" u:arg => chartMark A b' (ProjectorChartIndex.pivot d') u
 
 theorem switchChart_records (k : Mod) (valid : record₁ k∈chartMarkTarget A b' d') :
     record₂ (switch k)=record₁ k := chartMark_right_inv A b' d' _ valid
 
 theorem switchChart_records_near (k : Mod) (valid : record₁ k∈chartMarkTarget A b' d') :
     ∀ᶠ u in 𝓝 k,record₂ (switch u)=record₁ u := by
-  have near := (chartMark_continuous A b j).continuousAt.preimage_mem_nhds
-    ((originalProjectorChart A b' d').open_target.mem_nhds valid)
-  exact near.mono fun u hu => switchChart_records A b j b' d' u hu
+  have hnear : ∀ᶠ u in 𝓝 k, record₁ u ∈ chartMarkTarget A b' d' :=
+    (chartMark_continuous A b j).continuousAt.preimage_mem_nhds
+      ((originalProjectorChart A b' d').open_target.mem_nhds valid)
+  exact hnear.mono fun u hu => switchChart_records A b j b' d' u hu
 
 theorem switchChart_smoothAt (k : Mod) (valid : record₁ k∈chartMarkTarget A b' d') :
     ContDiffAt ℝ ∞ switch k := by
   apply ContDiffAt.prodMk
   · apply contDiffAt_pi.mpr
     intro i
-    exact (angleWindow_transition_smoothAt (d'.cut i) (k.1 i) (valid.1 i)).comp k
-      ((contDiff_apply ℝ _ i).comp contDiff_fst).contDiffAt
-  · have sm := contDiff_fst.comp (contDiff_snd.comp (liftedMarkRecord_smooth A b j))
-    exact (projectorInverseSlots_smoothAt b' d'.pivot d'.probe _ valid.2).comp k sm.contDiffAt
+    have hc : ContDiff ℝ ∞ (fun p : ProjectorModel n h => p.1 i) :=
+      (contDiff_apply ℝ (fun _ : Fin (n/20) => ℝ) i).comp contDiff_fst
+    have composed := (angleWindow_transition_smoothAt (d'.cut i) (k.1 i) (valid.1 i)).comp
+      (f := fun p : ProjectorModel n h => p.1 i) k hc.contDiffAt
+    exact composed
+  · have sm : ContDiff ℝ ∞ (fun p : ProjectorModel n h => (liftedMarkRecord A b j p).2.1) :=
+      contDiff_fst.comp (contDiff_snd.comp (liftedMarkRecord_smooth A b j))
+    have composed := (projectorInverseSlots_smoothAt b' d'.pivot d'.probe
+      (liftedMarkRecord A b j k).2.1 valid.2).comp
+      (f := fun p : ProjectorModel n h => (liftedMarkRecord A b j p).2.1) k sm.contDiffAt
+    exact composed
 
 theorem switchChart_angle (k : Mod) (valid : record₁ k∈chartMarkTarget A b' d') (v : Mod) :
     (fderiv ℝ switch k v).1=v.1 := by
-  let D := fderiv ℝ switch k
   have ds := ((switchChart_smoothAt A b j b' d' k valid).differentiableAt (by simp)).hasFDerivAt
   funext i
   let read : Mod →L[ℝ] ℝ := (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin (n/20) => ℝ) i).comp
@@ -150,7 +157,7 @@ theorem switchChart_tangent (k : Mod) (valid : record₁ k∈chartMarkTarget A b
   let k' := switch k
   let m := record₁ k
   let eq := switchChart_records A b j b' d' k valid
-  let D := fderiv ℝ switch k
+  let «D» := fderiv ℝ switch k
   refine Prod.ext ?_ ?_
   · rw [tangentAtRecord_angle,tangentFrame_angle,lift_angle_derivative,switchChart_angle A b j b' d' k valid]
   · apply LinearMap.ext
@@ -160,12 +167,12 @@ theorem switchChart_tangent (k : Mod) (valid : record₁ k∈chartMarkTarget A b
     apply congrArg (markLine A m).mkQ
     let F := projectorEvaluation A b j x
     let G := projectorEvaluation A b' d'.pivot x
-    have near : (G ∘ switch)=ᶠ[𝓝 k] F := (switchChart_records_near A b j b' d' k valid).mono
+    have hnear : (G ∘ switch)=ᶠ[𝓝 k] F := (switchChart_records_near A b j b' d' k valid).mono
       fun u eq' => congrArg (fun r : Marks => markProjector A r x) eq'
     have dS := ((switchChart_smoothAt A b j b' d' k valid).differentiableAt (by simp)).hasFDerivAt
     have dG := ((projectorEvaluation_smooth A b' d'.pivot x).differentiable (by simp) k').hasFDerivAt
     have dF := ((projectorEvaluation_smooth A b j x).differentiable (by simp) k).hasFDerivAt
-    exact DFunLike.congr_fun ((dG.comp k dS).unique (dF.congr_of_eventuallyEq near)) v
+    exact DFunLike.congr_fun ((dG.comp k dS).unique (dF.congr_of_eventuallyEq hnear)) v
 
 /-- The computed tangent change is bijective, with both genuine chart
 tangent isomorphisms as factors. -/

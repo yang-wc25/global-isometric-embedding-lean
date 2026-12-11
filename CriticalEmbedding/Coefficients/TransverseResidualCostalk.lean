@@ -33,6 +33,7 @@ variable {P Q V W : Type}
   (hb : ∀ q∈B.chart.source,q∈H ↔ (B.chart q).2≠0)
   (f : Germ G H a b)
 
+include A in
 theorem residual_derivative_onto : Surjective (fderiv ℝ F a) := by
   intro v
   let t : ResidualChartTransition.Product F a := (0,v)
@@ -51,6 +52,7 @@ variable (D : V ≃L[ℝ] W)
   {O : Set P} (op : IsOpen O) (here : a∈O)
   (smooth : ContDiffOn ℝ ∞ f.f O)
 
+include A B hb D intertwines reflects op here smooth in
 /-- The extra chart uses the pulled-back physical residual. Its construction
 requires neither the same number of ambient variables nor invertibility on
 the ambient variables. -/
@@ -60,9 +62,9 @@ theorem exists_pulled_chart : ∃ (N : Set P) (C : ResidualCoordinates (K ∘ f.
     intro w
     obtain ⟨v,hv⟩ := residual_derivative_onto A (D.symm w)
     exact ⟨v,(intertwines v).symm.trans ((congrArg D hv).trans (D.apply_symm_apply w))⟩
-  have near := f.tendsto (B.chart.open_source.mem_nhds B.center)
+  have hnear := f.tendsto (B.chart.open_source.mem_nhds B.center)
   obtain ⟨N,sub,openN,centerN⟩ := mem_nhds_iff.mp
-    (inter_mem (op.mem_nhds here) (inter_mem near reflects))
+    (inter_mem (op.mem_nhds here) (inter_mem hnear reflects))
   have into : MapsTo f.f N B.chart.source := fun p hp => (sub hp).2.1
   have sm := (residual_smooth B).comp (smooth.mono (fun p hp => (sub hp).1)) into
   have zero : (K ∘ f.f) a=0 := by
@@ -77,6 +79,7 @@ theorem exists_pulled_chart : ∃ (N : Set P) (C : ResidualCoordinates (K ∘ f.
   rw [← B.normal_coordinate]
   exact (sub hn).2.2.symm.trans (hb (f.f p) (into hn))
 
+include intertwines reflects op here smooth in
 /-- The map in every degree is induced by the linear normal map on the
 actual normal pairs after the true ambient map has acted on costalks. -/
 theorem push_read (k : ℕ) (v : costalk G a k) :
@@ -90,6 +93,7 @@ theorem push_read (k : ℕ) (v : costalk G a k) :
       (Filter.EventuallyEq.rfl) k v
     _ = _ := by rw [change_chart A G ga C hC,normal]
 
+include intertwines reflects op here smooth in
 /-- The signed normal generator transforms by the determinant of the genuine
 normal derivative on changing the entire ambient parameter chart. -/
 theorem push_orientation (c : ℕ) (pos : 0<c)
@@ -104,6 +108,8 @@ theorem push_orientation (c : ℕ) (pos : 0<c)
       Filter.EventuallyEq.rfl c pos dW v
     _ = _ := by rw [orientation_natural A G ga C hC,normal]
 
+#print axioms residual_derivative_onto
+#print axioms residual_smooth
 #print axioms exists_pulled_chart
 #print axioms push_read
 #print axioms push_orientation

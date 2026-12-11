@@ -1,5 +1,5 @@
 import CriticalEmbedding.Coefficients.NormalCycleRepresentatives
-import CriticalEmbedding.Coefficients.NativeRelativeDiskClasses
+import CriticalEmbedding.Coefficients.SingularSubdivisionRealization
 
 /-!
 # Integral normal chains over the genuine standard simplex
@@ -16,10 +16,10 @@ namespace CriticalEmbedding.Coefficients.NormalChains
 
 open CategoryTheory CategoryTheory.Limits Function Set Convexity
 open SingularSubdivision SingularSubdivision.Realization SignedSingular SingularChainComparison
-open NormalProductPatches ColorCarrier.SingularCone ColorCarrier.RelativeDisks
+open NormalProductPatches
 open scoped Classical BigOperators Topology Simplicial
 
-abbrev Standard (k : ℕ) : TopCat.{0} := TopCat.of (Dom (k+1))
+abbrev Standard (k : ℕ) : TopCat.{0} := TopCat.of (StdSimplex ℝ (Fin (k+1)))
 
 def modelSimplex (k : ℕ) : Simplex (Standard k) k :=
   (TopCat.toSSetObjEquiv (Standard k) _).symm (ContinuousMap.id _)
@@ -42,13 +42,64 @@ theorem post_model {B : TopCat.{0}} {k : ℕ} (σ : Simplex B k) :
   simp only [modelSimplex,Equiv.apply_symm_apply]
   rfl
 
+private def standardPoint (k : ℕ) (w : Fin (k+1) → ℝ)
+    (nn : ∀ i,0 ≤ w i) (total : ∑ i,w i = 1) : StdSimplex ℝ (Fin (k+1)) where
+  weights := Finsupp.equivFunOnFinite.symm w
+  nonneg i := by simpa using nn i
+  total := by simpa [Finsupp.sum_fintype] using total
+
+private theorem standardPoint_weights (k : ℕ) (w : Fin (k+1) → ℝ)
+    (nn : ∀ i,0 ≤ w i) (total : ∑ i,w i = 1) (i : Fin (k+1)) :
+    (standardPoint k w nn total).weights i=w i := by
+  simp [standardPoint]
+
+/-- The affine segment from the zeroth vertex to each point of the simplex. -/
+private def vertexSegment (k : ℕ) :
+    C(unitInterval × StdSimplex ℝ (Fin (k+1)), StdSimplex ℝ (Fin (k+1))) := by
+  let v : StdSimplex ℝ (Fin (k+1)) := StdSimplex.single 0
+  let w (p : unitInterval × StdSimplex ℝ (Fin (k+1))) (i : Fin (k+1)) :=
+    (1-(p.1:ℝ))*v.weights i+(p.1:ℝ)*p.2.weights i
+  have nn (p) (i) : 0 ≤ w p i :=
+    add_nonneg (mul_nonneg (sub_nonneg.mpr p.1.property.2) (v.weights_nonneg i))
+      (mul_nonneg p.1.property.1 (p.2.weights_nonneg i))
+  have total (p) : ∑ i,w p i = 1 := by
+    simp only [w,Finset.sum_add_distrib,← Finset.mul_sum,v.total_of_fintype,p.2.total_of_fintype,mul_one]
+    ring
+  refine ⟨fun p => standardPoint k (w p) (nn p) (total p),?_⟩
+  apply (StdSimplex.isEmbedding_toFun_comp_weights ℝ (Fin (k+1))).isInducing.continuous_iff.mpr
+  apply continuous_pi
+  intro i
+  have t : Continuous (fun p : unitInterval × StdSimplex ℝ (Fin (k+1)) => (p.1:ℝ)) :=
+    continuous_subtype_val.comp continuous_fst
+  have one : Continuous (fun _ : unitInterval × StdSimplex ℝ (Fin (k+1)) => (1:ℝ)) := continuous_const
+  have fixed : Continuous (fun _ : unitInterval × StdSimplex ℝ (Fin (k+1)) => v.weights i) := continuous_const
+  simp only [Function.comp_apply,standardPoint_weights,w]
+  exact ((one.sub t).mul fixed).add
+      (t.mul ((StdSimplex.continuous_weights_apply ℝ i).comp continuous_snd))
+
+private theorem vertexSegment_weights (k : ℕ) (t : unitInterval)
+    (x : StdSimplex ℝ (Fin (k+1))) (i : Fin (k+1)) :
+    (vertexSegment k (t,x)).weights i=
+      (1-(t:ℝ))*(StdSimplex.single (0 : Fin (k+1)) : StdSimplex ℝ (Fin (k+1))).weights i+
+        (t:ℝ)*x.weights i := by
+  simp [vertexSegment,standardPoint_weights]
+
 def standardContraction (k : ℕ) : TopCat.Homotopy
     (TopCat.ofHom (ContinuousMap.const (Standard k) (StdSimplex.single 0))) (𝟙 (Standard k)) where
-  toFun p := joinSimplex (k+1) ((StdSimplex.single 0,p.2),p.1)
-  continuous_toFun := (joinSimplex (k+1)).continuous.comp
-    ((continuous_const.prodMk continuous_snd).prodMk continuous_fst)
-  map_zero_left x := join_zero _ x
-  map_one_left x := join_one _ x
+  toFun := vertexSegment k
+  continuous_toFun := (vertexSegment k).continuous
+  map_zero_left x := by
+    change vertexSegment k (0,x) = (StdSimplex.single 0 : StdSimplex ℝ (Fin (k+1)))
+    apply StdSimplex.ext
+    ext i
+    rw [vertexSegment_weights]
+    norm_num
+  map_one_left x := by
+    change vertexSegment k (1,x) = x
+    apply StdSimplex.ext
+    ext i
+    rw [vertexSegment_weights]
+    norm_num
 
 variable (Y : Type) [NormedAddCommGroup Y]
 
@@ -78,6 +129,7 @@ def lift (c k : ℕ) (t : ModelChain Y c k) (B : TopCat.{0}) :
 theorem lift_atom (c k : ℕ) (t : ModelChain Y c k) (B : TopCat.{0}) (σ : Simplex B k) :
     lift Y c k t B (atom σ)=(relativeMap (tubeArrow Y (simplexArrow σ))).f (c+k) t := by
   simp [lift,atom]
+  exact ((relative (NormalTube Y B)).X (c+k)).isModule.toMulAction.one_smul _
 
 theorem lift_natural (c k : ℕ) (t : ModelChain Y c k) {B D : TopCat.{0}} (f : B ⟶ D)
     (z : SingularChain B k) : lift Y c k t D (push f k z)=
@@ -98,7 +150,7 @@ theorem modelBoundary_faces (c k : ℕ) (t : ModelChain Y c k) :
     modelBoundary Y c k t=∑ i : Fin (k+2),((-1:ℤ)^i.val) •
       (relativeMap (tubeArrow Y (simplexArrow
         ((TopCat.toSSet.obj (Standard (k+1))).δ i (modelSimplex (k+1)))))).f (c+k) t := by
-  simp only [modelBoundary,differential_atom,map_sum,map_smul,lift_atom]
+  simp only [modelBoundary,differential_atom,map_sum,map_zsmul,lift_atom]
 
 /-- The boundary on the single standard model determines the boundary
 of its image on every singular simplex, and hence on every chain. -/
@@ -113,7 +165,9 @@ theorem lift_boundary (c k : ℕ) (lower : ModelChain Y c k) (upper : ModelChain
   let f := simplexArrow σ
   change (relative (NormalTube Y B)).d (c+k+1) (c+k) (lift Y c (k+1) upper B (atom σ))=
     lift Y c k lower B (differential B k (atom σ))
-  rw [lift_atom,relative_boundary,faces]
+  rw [lift_atom]
+  refine (relative_boundary (tubeArrow Y f) (c+k) upper).trans ?_
+  rw [faces]
   change (relativeMap (tubeArrow Y f)).f (c+k) (lift Y c k lower _
     (differential _ k (atom (modelSimplex (k+1)))))=_
   rw [← lift_natural,push_differential,push_atom,post_model]
@@ -126,10 +180,15 @@ theorem project_first (c : ℕ) (h : Group (LocalRelativeHomology.normalPair Y) 
     (B : TopCat.{0}) (σ : Simplex B 0) :
     (relativeMap (projection B (deletedNormal Y))).f c (lift Y c 0 (firstCycle Y c h).val B (atom σ))=
       (representative h).val := by
-  rw [lift_atom,← relative_comp_apply,tubeArrow_project]
+  rw [lift_atom]
+  refine (relative_comp_apply (tubeArrow Y (simplexArrow σ))
+    (projection B (deletedNormal Y)) c (firstCycle Y c h).val).symm.trans ?_
+  rw [tubeArrow_project]
   change (relativeMap (projection (Standard 0) (deletedNormal Y))).f c
     ((relativeMap (insertion (Standard 0) (deletedNormal Y) (StdSimplex.single 0))).f c (representative h).val)=_
-  rw [← relative_comp_apply,insert_project,relativeMap_id]
+  refine (relative_comp_apply (insertion (Standard 0) (deletedNormal Y) (StdSimplex.single 0))
+    (projection (Standard 0) (deletedNormal Y)) c (representative h).val).symm.trans ?_
+  rw [insert_project,relativeMap_id]
   rfl
 
 theorem first_closed (c : ℕ) (h : Group (LocalRelativeHomology.normalPair Y) c)
@@ -148,6 +207,10 @@ theorem first_closed (c : ℕ) (h : Group (LocalRelativeHomology.normalPair Y) c
     (firstCycle Y c h).property
   exact sq.trans ((congrArg (f.f (c-1)) hz).trans (map_zero _))
 
+private theorem opposite_coefficients {A : Type*} [AddCommGroup A] (x : A) :
+    (1 : ℤ) • x + (-1 : ℤ) • x = 0 := by
+  rw [one_zsmul,neg_one_zsmul,add_neg_cancel]
+
 /-- The two endpoint inclusions have the same projected chain. -/
 theorem first_filling (c : ℕ) (h : Group (LocalRelativeHomology.normalPair Y) c) :
     ∃ t : ModelChain Y c 1,(relative (NormalTube Y (Standard 1))).d (c+1) c t=
@@ -159,8 +222,10 @@ theorem first_filling (c : ℕ) (h : Group (LocalRelativeHomology.normalPair Y) 
   have proj : (relativeMap p).f c z.val=0 := by
     change (relativeMap p).f c (lift Y c 0 (firstCycle Y c h).val B (differential B 0 (atom (modelSimplex 1))))=0
     rw [differential_atom,Fin.sum_univ_two]
-    simp only [map_add,map_smul,p,project_first]
+    simp only [map_add,map_zsmul,p,project_first]
     norm_num
+    change (1 : ℤ) • (representative h).val + (-1 : ℤ) • (representative h).val = 0
+    exact opposite_coefficients (representative h).val
   have killed : send p c z=0 := Subtype.ext proj
   have inj : Injective ((LocalRelativeHomology.integral c).map p) :=
     (ModuleCat.mono_iff_injective (standardProjectionIso Y 1 c).hom).mp inferInstance
@@ -189,9 +254,7 @@ theorem higher_filling (c : ℕ) (pos : 0<c) (dim : Module.finrank ℝ Y=c) (k :
     change (relative (NormalTube Y B)).d (c+k+1) (c+k)
       (lift Y c (k+1) a.upper B (differential B (k+1) (atom (modelSimplex (k+2)))))=0
     rw [lift_boundary Y c k a.lower a.upper a.faces,differential_squared,map_zero]
-  let z : Cycle (NormalTube Y B) (c+k+1) := ⟨w,by
-    change (relative (NormalTube Y B)).d (c+k+1) (c+k+1-1) w=0
-    simpa only [Nat.add_sub_cancel] using closed⟩
+  let z : Cycle (NormalTube Y B) (c+k+1) := ⟨w,closed⟩
   have vanish := NormalHomologyDegrees.original_off Y c pos dim (c+k+1) (by omega)
   exact fill_of_vanishing _ _ (IsZero.of_iso vanish (standardProjectionIso Y (k+2) (c+k+1))) z
 
@@ -202,9 +265,8 @@ def advance (c : ℕ) (pos : 0<c) (dim : Module.finrank ℝ Y=c) (k : ℕ) (a : 
   faces := (higher_filling Y c pos dim k a).choose_spec
 
 def sequence (c : ℕ) (pos : 0<c) (dim : Module.finrank ℝ Y=c)
-    (h : Group (LocalRelativeHomology.normalPair Y) c) : (k : ℕ) → Neighbors Y c k
-  | 0 => initial Y c h
-  | k+1 => advance Y c pos dim k (sequence c pos dim h k)
+    (h : Group (LocalRelativeHomology.normalPair Y) c) : (k : ℕ) → Neighbors Y c k :=
+  Nat.rec (motive := fun k => Neighbors Y c k) (initial Y c h) (advance Y c pos dim)
 
 def fundamental (c : ℕ) (pos : 0<c) (dim : Module.finrank ℝ Y=c)
     (h : Group (LocalRelativeHomology.normalPair Y) c) (k : ℕ) : ModelChain Y c k :=
@@ -221,7 +283,9 @@ theorem fundamental_read (c : ℕ) (pos : 0<c) (dim : Module.finrank ℝ Y=c)
     classOf (NormalTube Y (Standard 0)) c (firstCycle Y c h)=
       (LocalRelativeHomology.integral c).map
         (insertion (Standard 0) (deletedNormal Y) (StdSimplex.single 0)) h := by
-  rw [firstCycle,classOf_send,representative_read]
+  rw [firstCycle,classOf_send]
+  exact congrArg ((LocalRelativeHomology.integral c).map
+    (insertion (Standard 0) (deletedNormal Y) (StdSimplex.single 0))) (representative_read h)
 
 theorem fundamental_zero (c : ℕ) (pos : 0<c) (dim : Module.finrank ℝ Y=c)
     (h : Group (LocalRelativeHomology.normalPair Y) c) : fundamental Y c pos dim h 0=(firstCycle Y c h).val := rfl

@@ -43,11 +43,13 @@ theorem sphereNullhomotopies_of_diskExtensions {X : Type*} [TopologicalSpace X] 
     SphereNullhomotopies d X := by
   intro m dm f
   obtain ⟨F,eq⟩ := fill m dm f
-  have h : Continuous (diskPoint (m := m)) := continuous_subtype_val.subtype_mk _
+  have h : Continuous (diskPoint (m := m)) :=
+    (show Continuous (fun s : Sphere m => s.val) from continuous_subtype_val).subtype_mk _
   refine ⟨F (origin m),⟨fun p => F (ray p.2 p.1),F.continuous.comp (scalarDisk_continuous.comp
     ((revI_cont.comp continuous_fst).prodMk (h.comp continuous_snd)))⟩,?_,?_⟩
   · intro s
-    simpa only [ray,revI_zero,scalarDisk_one] using eq s
+    change F (scalarDisk (revI 0) (diskPoint s)) = f s
+    rw [revI_zero,scalarDisk_one,eq]
   · intro s
     change F (scalarDisk (revI 1) (diskPoint s))=F (origin m)
     rw [revI_one,scalarDisk_zero]
@@ -76,7 +78,8 @@ theorem remove_zero_on_disk {m : ℕ} (dim : m<Module.finrank ℝ V) (F : C(Disk
   let B : Set (Disk m) := {u | u.val∈Metric.sphere 0 1}
   have hK : IsCompact K := isCompact_closedBall _ _
   letI : CompactSpace (Disk m) := isCompact_iff_compactSpace.mp hK
-  have hB : IsCompact B := (isClosed_sphere.preimage continuous_subtype_val).isCompact
+  have coeDisk : Continuous (Subtype.val : Disk m → CriticalEmbedding.E m) := continuous_subtype_val
+  have hB : IsCompact B := (isClosed_sphere.preimage coeDisk).isCompact
   have fit : MapsTo F B (univ \ ({0}:Set V)) := fun u hu =>
     ⟨mem_univ _,fun eq => edge ⟨u.val,hu⟩ eq⟩
   have src : smoothImagesIn K univ (fun i => i<Module.finrank ℝ V) :=
@@ -85,8 +88,11 @@ theorem remove_zero_on_disk {m : ℕ} (dim : m<Module.finrank ℝ V) (F : C(Disk
     (X := CriticalEmbedding.E m) (Y := V) (S := ({0} : Set V)) (T := univ) (V := univ)
     (b := Module.finrank ℝ V) (zeroImageCover (V := V)) isOpen_univ (isOpen_univ.sdiff isClosed_singleton)
     K hK src B hB F F.continuous (fun _ => mem_univ _) fit 1 zero_lt_one
-  exact ⟨⟨fun u => H (1,u),ch.comp (continuous_const.prodMk continuous_id)⟩,fun u => apart u,
-    fun z => fixed 1 _ (all z.property)⟩
+  have finalCont : Continuous (fun u : Disk m => H (1,u)) :=
+    ch.comp (continuous_const.prodMk continuous_id)
+  refine ⟨⟨fun u => H (1,u),finalCont⟩,fun u => apart u,?_⟩
+  intro z
+  exact fixed 1 (diskPoint z) (all (show diskPoint z ∈ B from z.property))
 
 abbrev NormLevel (V : Type*) [NormedAddCommGroup V] (r : ℝ) := {v : V // ‖v‖=r}
 
@@ -106,7 +112,8 @@ theorem normLevel_diskExtensions {d : ℕ} (fee : d<Module.finrank ℝ V) {r : �
   let v (u : Disk m) := (r/‖T u‖) • T u
   have cv : Continuous v := (continuous_const.div T.continuous.norm (fun u => norm_ne_zero_iff.mpr (hT u))).smul T.continuous
   have energy (u : Disk m) : ‖v u‖=r := by
-    rw [v,norm_smul,Real.norm_eq_abs,abs_of_nonneg (div_nonneg positive.le (norm_nonneg _)),div_mul_cancel₀ _ (norm_ne_zero_iff.mpr (hT u))]
+    change ‖(r / ‖T u‖) • T u‖ = r
+    rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg (div_nonneg positive.le (norm_nonneg _)),div_mul_cancel₀ _ (norm_ne_zero_iff.mpr (hT u))]
   refine ⟨⟨fun u => ⟨v u,energy u⟩,cv.subtype_mk _⟩,fun s => Subtype.ext ?_⟩
   change (r/‖T (diskPoint s)‖) • T (diskPoint s)=(f s).val
   rw [side,bound]
@@ -128,8 +135,11 @@ theorem ambient_energy_product_extensions (R : L → ℝ) (positive : ∀ i,0<R 
     DiskExtensions d (EnergySphereProduct (V := F) R) ∧ DiskExtensions d ((EnergySphereProduct (V := F) R) × P) := by
   have small : DiskExtensions d (EnergySphereProduct (V := F) R) := by
     intro m dm f
+    have familyCont : Continuous (fun z : Sphere m => (f z).val) :=
+      continuous_subtype_val.comp f.continuous
+    have evalCont (i : L) : Continuous (fun v : L → F => v i) := continuous_apply i
     let read (i : L) : C(Sphere m,NormLevel F (R i)) :=
-      ⟨fun z => ⟨(f z).val i,(f z).property i⟩,((continuous_apply i).comp (continuous_subtype_val.comp f.continuous)).subtype_mk _⟩
+      ⟨fun z => ⟨(f z).val i,(f z).property i⟩,((evalCont i).comp familyCont).subtype_mk _⟩
     choose G fixed using fun i => normLevel_diskExtensions (V := F) (d := d) (r := R i)
       dim (positive i) m dm (read i)
     let T : C(Disk m,EnergySphereProduct (V := F) R) :=
@@ -146,6 +156,8 @@ theorem ambient_energy_product_extensions (R : L → ℝ) (positive : ∀ i,0<R 
 end Families
 end CriticalEmbedding.Coefficients.ColorCarrier
 
+set_option synthInstance.maxHeartbeats 120000
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 open Bundle GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -198,7 +210,7 @@ theorem fourColumnNormal_dimension (hiRef : Injective (mfderiv I₀ 𝓘(ℝ,Amb
       (WithLp.linearEquiv 2 ℝ (Fin 4 → Nrm x)).finrank_eq
     _ = ∑ _i : Fin 4, Module.finrank ℝ (Nrm x) :=
       Module.finrank_pi_fintype ℝ (M := fun _ : Fin 4 => Nrm x)
-    _ = 4*(n-1) := by simp [normalRank]
+    _ = 4*(n-1) := by simp [normalRank,nsmul_eq_mul]
 
 /-- Both uncut energy spaces extend all true sphere maps of dimension at
 most `n+2`. The chosen polynomial labels act on the same old stress fiber.
@@ -212,6 +224,8 @@ theorem original_ambient_extensions (hn : 3≤n) (hiRef : Injective (mfderiv I�
   have fee : n+3<Module.finrank ℝ (EnergyColumnSpace (Nrm x)) := by
     rw [fourColumnNormal_dimension x hiRef]
     omega
+  letI : InnerProductSpace ℝ (EnergyColumnSpace (Nrm x)) :=
+    inferInstanceAs (InnerProductSpace ℝ (PiLp 2 (fun _ : Fin 4 => Nrm x)))
   obtain ⟨small,large⟩ := ambient_energy_product_extensions (L := OldLine n)
     (F := EnergyColumnSpace (Nrm x)) (P := Pol) (d := n+3) R positive fee
   refine ⟨small,large,?_⟩
@@ -232,4 +246,5 @@ theorem original_ambient_spheres (hn : 3≤n) (hiRef : Injective (mfderiv I₀ �
 #print axioms original_ambient_extensions
 #print axioms original_ambient_spheres
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
+
 
