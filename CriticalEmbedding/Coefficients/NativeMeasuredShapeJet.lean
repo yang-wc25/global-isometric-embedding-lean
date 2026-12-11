@@ -270,7 +270,8 @@ theorem funded_measured_jet_in_room {i : «ι»} (a : M) (center : Model) (start
     · simpa only [Fin.lastCases_last] using parts (Fin.last bCount)
     · simpa only [Fin.lastCases_castSucc] using parts j.castSucc
   have affine : Continuous (fun z : Model => center+(terminalWidth:ℝ) • z) :=
-    continuous_const.add (continuous_const.smul continuous_id)
+    (show ContDiff ℝ ∞ (fun z : Model => center+(terminalWidth:ℝ) • z) from
+      contDiff_const.add (contDiff_id.const_smul (terminalWidth:ℝ))).continuous
   have os : IsOpen (prepared i center start).domain := (U.patch_open i).preimage affine
   have maps : MapsTo (prepared i center start).point (prepared i center start).domain (atlas.chart i).target :=
     fun _ hz => U.patch_target i hz
