@@ -7566,10 +7566,10 @@ theorem nominalPacketShape_named_kernel (x : M) (hx : x∈(chart₀).source) (a 
   let Q := (originalChartTensorEquiv j hx).symm v
   let G := (Hold mark).toLinearMap
   let R := originalFourierResidual «D» raw z sf ds x (fun l => ((cols₀ t x) l).toLinearMap) φ
-  let old := completePacketOperator labels frame G R
+  let old := packetStratumRows labels frame G R
   have kg : old.ker=materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code materialRad baseField
       (materialRawDecode parameter) mark := by
-    rw [completePacketOperator_ker]
+    rw [packetStratumRows_ker]
     exact electedSlice_ambient_kernel «D» raw z m ρ sf θ d ds ε δ C code materialRad baseField
       (materialPulseInterval 4).2.1 spray (materialRawDecode parameter) (fun z₀ => pulseMark z₀ t) x φ
   change completeObservationMap labels (Nrm x) frame (nominalC₀ (chart₀ x,a,t) v)=0 ↔ _
