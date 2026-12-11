@@ -142,6 +142,12 @@ theorem paidPhaseRecipe_read {k : ℕ} (old : Recipe M D.beforePulse k) (Φ : M 
 
 end Named
 
+/-- The five measured firsts, in the order used by the measuring branch of
+`Funding.Firsts` in TerminalMetricBudget. -/
+private abbrev fundedFiveCovector {n : ℕ} (B h u k : Eu n →L[ℝ] ℝ) (ε : ℝ)
+    (i : Fin 5) : Eu n →L[ℝ] ℝ :=
+  B + (i.val:ℝ) • h + ((i.val:ℝ)^2*ε) • u + (i.val:ℝ)^3 • k
+
 section Pullback
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M] [IsManifold 𝓘(ℝ,Eu n) ∞ M]
@@ -173,11 +179,11 @@ private theorem pullFive (e : OpenPartialHomeomorph M (Eu n)) (chart : e∈IsMan
       mvfderiv IM B (e.symm x) + (t.val:ℝ) • mvfderiv IM D (e.symm x) +
       ((t.val:ℝ)^2*ε) • mvfderiv IM recv (e.symm x) + (t.val:ℝ)^3 • mvfderiv IM β (e.symm x)) :
     let read (f : M → ℝ) := fderiv ℝ (f ∘ (e.symm : Eu n → M)) x
-    ∀ t, read (row t) = Funding.measured (read B) (read D) (read recv) (read β) ε t := by
+    ∀ t, read (row t) = fundedFiveCovector (read B) (read D) (read recv) (read β) ε t := by
   intro read t
   ext v
   have first := congrArg (fun f : TangentSpace IM (e.symm x) →L[ℝ] ℝ => f (inverseChartTangent e x v)) (eqn t)
-  simpa only [read,Funding.measured,chartFirst _ e chart x inside (hrow t),chartFirst _ e chart x inside hD,
+  simpa only [read,fundedFiveCovector,chartFirst _ e chart x inside (hrow t),chartFirst _ e chart x inside hD,
     chartFirst _ e chart x inside hB,chartFirst _ e chart x inside hr,chartFirst _ e chart x inside hb,
     ContinuousLinearMap.comp_apply,ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply] using first
 
@@ -223,7 +229,7 @@ theorem actualFive_firsts (choices : MasterChoices n) (shift : Edge (oldIncidenc
     let H := read (b (CoupledQuint.privateCoefficient j 1))
     let β := read (b (CoupledQuint.publicCoefficient ((layout choices a).quint j)))
     let paid := receiverFiveNames D s p copy
-    (∀ t, read (fun y => Φ y (paid t).castSucc) = Funding.measured B H receiving β ε t) ∧
+    (∀ t, read (fun y => Φ y (paid t).castSucc) = fundedFiveCovector B H receiving β ε t) ∧
     (Funding.measuring ε paid).Firsts (fun i => read (fun y => Φ y i.castSucc)) receiving receiving β 0 B H := by
   intro a j b read receiving B H β paid
   let A := nativeMeasuring D
@@ -252,12 +258,12 @@ theorem actualFive_firsts (choices : MasterChoices n) (shift : Edge (oldIncidenc
   have rows := pullFive e chart x inside (b (CoupledQuint.privateCoefficient j 1)) (b (CoupledQuint.privateCoefficient j 0))
     (fun y => Φ y (retainedTerminalTarget D s)) (b (CoupledQuint.publicCoefficient ((layout choices a).quint j)))
     (fun t y => Φ y (r t)) ε positive.ne' (smooth _) (smooth _) (sq _) (smooth _) (fun _ => sq _) mat
-  have named (t : Fin 5) : read (fun y => Φ y (paid t).castSucc) = Funding.measured B H receiving β ε t := by
+  have named (t : Fin 5) : read (fun y => Φ y (paid t).castSucc) = fundedFiveCovector B H receiving β ε t := by
     rw [show (paid t).castSucc = r t from receiverFiveNames_cast D s p copy t]
     exact rows t
   refine ⟨named,positive.ne',rfl,?_⟩
   intro t v w
-  rw [named t]
+  rw [named t] <;> rfl
 
 /-- The unsigned integer master, all changed old supplies, all changed
 bank supplies, and the solved scalar on the positive interval come from
