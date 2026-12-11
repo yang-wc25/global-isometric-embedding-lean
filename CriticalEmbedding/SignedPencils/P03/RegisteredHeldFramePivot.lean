@@ -200,7 +200,7 @@ open CriticalEmbedding.Coefficients.Continuation CriticalEmbedding.Incidence
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 local notation "Col" N:arg => Eu 4 →L[ℝ] Eu N
 
-variable {ι E H M EY HY Y : Type*} [Fintype ι] {N : ℕ}
+variable {«ι» E H M EY HY Y : Type*} [Fintype «ι»] {N : ℕ}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H]
     {IM : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold IM ∞ M]
     [BoundarylessManifold IM M] [NormedAddCommGroup EY] [NormedSpace ℝ EY] [TopologicalSpace HY]
@@ -214,7 +214,7 @@ variable {n q m s v d p : ℕ} {S F V Reg Lab Donor Copy Z : Type*}
     [Fintype Lab] [Fintype Donor] [Fintype Copy]
 
 
-variable {f : M → Eu N} {π : Y → M} {R χ : ι → Y → ℝ} {A : ι → Y → Col N}
+variable {f : M → Eu N} {π : Y → M} {R χ : «ι» → Y → ℝ} {A : «ι» → Y → Col N}
     {hnA : ∀ y i x, A i y x∈normalSpace (I := IM) f (π y)}
     {hΩ : ∀ q y i x, CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily (I := IM) f π R χ A q y i x∈
       normalSpace (I := IM) f (π y)} {b e : ℕ}
@@ -225,7 +225,7 @@ same mark and second reading. The invertible chart supplies the entire
 kernel and frame injectivity; both follow from the defining frame formula. -/
 theorem RegisteredEnergyMarkChart.apply_groups_of_held_frame
     («D» : RegisteredEnergyMarkChart Reg Lab Donor Copy S F V Z Mark n q m s v d p b e f π R χ A hnA hΩ)
-    (J l : ℕ) (t : ℝ) (u : RealChartSpace (finrank ℝ (ι → Col N))) (a : Mark)
+    (J l : ℕ) (t : ℝ) (u : RealChartSpace (finrank ℝ («ι» → Col N))) (a : Mark)
     (hg : «D».groupsAt J l t u a) (L : PencilStressCoordinates n →L[ℝ] Z)
     (H : PencilStressCoordinates n →L[ℝ] (Fin (verticalSlotCount n) → ℝ))
     (J₀ : Z →L[ℝ] PencilStressCoordinates n) :
