@@ -6121,11 +6121,11 @@ private theorem native_grouped_raw_mark_test :
         originalSprayRawDecode (OldLine n) (2*n-1) (e p) l =
           materialRawDecode (n:=n) p ((sprayLabel n).symm l)) ∧
       (∀ (Good : GroupedRawChart → Prop) (r : ℝ),
-        (∀ᵐ x : GroupedRawChart, x ∈ Metric.closedBall 0 r → Good x) →
-        ∀ᵐ p : Parameter, e p ∈ Metric.closedBall 0 r → Good (e p)) ∧
+        (∀ᵐ x : GroupedRawChart, x ∈ Metric.closedBall (0 : GroupedRawChart) r → Good x) →
+        ∀ᵐ p : Parameter, e p ∈ Metric.closedBall (0 : GroupedRawChart) r → Good (e p)) ∧
       ∀ (r : ℝ), 0 < r → ∀ U : Set Parameter, IsOpen U → (0 : Parameter) ∈ U →
         ∃ W : Set Parameter, IsOpen W ∧ (0 : Parameter) ∈ W ∧
-          ∀ p ∈ W, p ∈ U ∧ e p ∈ Metric.ball 0 r := by
+          ∀ p ∈ W, p ∈ U ∧ e p ∈ Metric.ball (0 : GroupedRawChart) r := by
   classical
   let re := (LinearEquiv.piCongrLeft' ℝ
     (fun _ : Fin (4*n) => FourEnergy →L[ℝ] Amb) (sprayLabel n)).toContinuousLinearEquiv
@@ -6145,9 +6145,9 @@ private theorem native_grouped_raw_mark_test :
       ⟨e.continuous.measurable, Measure.absolutelyContinuous_isAddHaarMeasure _ _⟩
     exact nonsing.ae hGood
   · intro r hr U hU h0
-    refine ⟨U ∩ e ⁻¹' Metric.ball 0 r, hU.inter (Metric.isOpen_ball.preimage e.continuous),
+    refine ⟨U ∩ e ⁻¹' Metric.ball (0 : GroupedRawChart) r, hU.inter (Metric.isOpen_ball.preimage e.continuous),
       ⟨h0, ?_⟩, fun _ hp => hp⟩
-    change e 0 ∈ Metric.ball 0 r
+    change e 0 ∈ Metric.ball (0 : GroupedRawChart) r
     rw [map_zero]
     exact Metric.mem_ball_self hr
 
@@ -6649,7 +6649,7 @@ theorem BufferedGaussianProgram.exists_grouped_nominal_open
           materialRawDecode (n:=n) p ((sprayLabel n).symm l)) ∧
       ∃ r>0,∀ extra : Parameter → Prop,(∀ᵐ p : Parameter,extra p) →
         ∀ W : Set Parameter,IsOpen W → (0:Parameter)∈W →
-        ∃ q₀∈W,∃ p∈W,extra p ∧ e p∈Metric.ball 0 r ∧
+        ∃ q₀∈W,∃ p∈W,extra p ∧ e p∈Metric.ball (0 : GBChart) r ∧
           let groupRead := fun (i : T.ids) (a : CoreMark) => nativeFrameFourierRead z f
             radius₁ radius₁ (coreCols Bg) hΩ (T.center i:M) (frame i) 0 (0,e p,a)
           (∀ i a,a∈T.K i → GBaccepted T i (primal i) (groupRead i a) a) ∧
@@ -6751,7 +6751,7 @@ theorem BufferedGaussianProgram.exists_grouped_nominal
           materialRawDecode (n:=n) p ((sprayLabel n).symm l)) ∧
       ∃ r>0,∀ extra : Parameter → Prop,(∀ᵐ p : Parameter,extra p) →
         ∀ W : Set Parameter,IsOpen W → (0:Parameter)∈W →
-        ∃ q₀∈W,∃ p∈W,extra p ∧ e p∈Metric.ball 0 r ∧
+        ∃ q₀∈W,∃ p∈W,extra p ∧ e p∈Metric.ball (0 : GBChart) r ∧
           let groupRead := fun (i : T.ids) (a : CoreMark) => nativeFrameFourierRead z f
             radius₁ radius₁ (coreCols Bg) hΩ (T.center i:M) (frame i) 0 (0,e p,a)
           (∀ i a,a∈T.K i → GBaccepted T i (primal i) (groupRead i a) a) ∧
@@ -7299,7 +7299,7 @@ private theorem native_grouped_nominal_with_frozen_success
           materialRawDecode (n:=n) p ((sprayLabel n).symm l)) ∧
       ∃ r>0,∀ extra : Parameter → Prop,(∀ᵐ p : Parameter,extra p) →
         ∀ W : Set Parameter,IsOpen W → (0:Parameter)∈W →
-        ∃ q₀∈W,∃ p∈W,extra p ∧ e p∈Metric.ball 0 r ∧
+        ∃ q₀∈W,∃ p∈W,extra p ∧ e p∈Metric.ball (0 : GBChart) r ∧
           let groupRead := fun (i : T.ids) (a : CoreMark) => nativeFrameFourierRead z f
             radius₁ radius₁ (coreCols Bg) hΩ (T.center i:M) (frame i) 0 (0,e p,a)
           (∀ i a,a∈T.K i → GBaccepted T i (primal i) (groupRead i a) a) ∧
@@ -10136,7 +10136,7 @@ private theorem native_angular_columns_positive_span {T : Type*} [Fintype T] [No
         (nativeGaussianMass (markHessianForm ((G t).hessian p) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM))) ∧
     (∃ ε r : ℝ,0<ε ∧ 0<r ∧ ∀ V : T→CriticalEmbedding.E dim,(∀ t,‖V t-column t‖≤ε) →
       (∀ x : CriticalEmbedding.E dim,‖x‖=1 → ∃ t,r≤ inner ℝ x (V t)) ∧
-      closedBall 0 r⊆convexHull ℝ (range V)) ∧ NativeTaggedMeanMenu N hy coords menu z := by
+      closedBall (0 : CriticalEmbedding.E dim) r⊆convexHull ℝ (range V)) ∧ NativeTaggedMeanMenu N hy coords menu z := by
   classical
   intro menu z column
   have reading (t:T) := (G t).fiberMenu_column (μ:=law t) (body t) (compact t) y hy (offset t) a
@@ -10762,7 +10762,7 @@ private abbrev native_angular_menu_on_room {T : Type*} [Fintype T] [Nonempty T]
   let spatial : ∃ W:Set Model,IsOpen W ∧ y∈W ∧ W⊆U ∧ ∃ r>0,
       (∀ t,ContDiffOn ℝ ∞ (fun x=>H x t) W ∧ ContDiffOn ℝ ∞ (fun x=>vector x t) W) ∧
       (∀ x∈W,∀ v:CriticalEmbedding.E dim,‖v‖=1 → ∃ t,r≤ inner ℝ (vector x t) v) ∧
-      (∀ x∈W,closedBall 0 r⊆convexHull ℝ (range (vector x))) ∧
+      (∀ x∈W,closedBall (0 : CriticalEmbedding.E dim) r⊆convexHull ℝ (range (vector x))) ∧
       (∀ K:Set Model,IsCompact K → K⊆W → ∀ J:ℕ,∃ C≥0,∀ t,∀ k≤J,∀ x∈K,
         ‖iteratedFDeriv ℝ k (fun p=>H p t) x‖≤C*(compactMaterialHaar (body t) (law t)).real univ) ∧
       ∀ x∈W,∃ hx:x∈U,
@@ -11526,7 +11526,7 @@ private abbrev native_prepaid_template_columns
     (closedBall_subset_ball (half_lt_self radial.choose_spec.1)).trans radial.choose_spec.2
   let inW : K₀⊆neighborhood := buffered.trans coreRoom.choose_spec.2.2.1
   let cutoff := Classical.choice (PrimaryGaussianTransport.exists_nativeMaterialBuffer
-    (closedBall (0:Model) 1) (ball 0 2) (isCompact_closedBall _ _) isOpen_ball
+    (closedBall (0:Model) 1) (ball (0:Model) 2) (isCompact_closedBall _ _) isOpen_ball
     (closedBall_subset_ball (by norm_num : (1:ℝ)<2)))
   let materials := fun (s:↥participants) (t:↥(tags s.val)) =>
     (elected s).1.1.2 K₀ (isCompact_closedBall _ _) (inW.trans (subWindow s))
@@ -12748,7 +12748,7 @@ theorem native_grouped_cell_book_and_funded_history_with_entrance
           materialRawDecode (n:=n) p ((sprayLabel n).symm l)) ∧
       ∃ r>0,∀ extra : Parameter → Prop,(∀ᵐ p : Parameter,extra p) →
         ∀ W : Set Parameter,IsOpen W → (0:Parameter)∈W →
-        ∃ q₀∈W,∃ p∈W,extra p ∧ e p∈Metric.ball 0 r ∧
+        ∃ q₀∈W,∃ p∈W,extra p ∧ e p∈Metric.ball (0 : GBChart) r ∧
           let groupRead := fun (i : Tg.ids) (a : CoreMark) => nativeFrameFourierRead z f
             radius₁ radius₁ (coreCols Bg) hΩ (Tg.center i:M) (frame i) 0 (0,e p,a)
           (∀ i a,a∈Tg.K i → GBaccepted Tg i (primal i) (groupRead i a) a) ∧
@@ -13126,7 +13126,7 @@ theorem native_grouped_cell_book_and_funded_history
           materialRawDecode (n:=n) p ((sprayLabel n).symm l)) ∧
       ∃ r>0,∀ extra : Parameter → Prop,(∀ᵐ p : Parameter,extra p) →
         ∀ W : Set Parameter,IsOpen W → (0:Parameter)∈W →
-        ∃ q₀∈W,∃ p∈W,extra p ∧ e p∈Metric.ball 0 r ∧
+        ∃ q₀∈W,∃ p∈W,extra p ∧ e p∈Metric.ball (0 : GBChart) r ∧
           let groupRead := fun (i : Tg.ids) (a : CoreMark) => nativeFrameFourierRead z f
             radius₁ radius₁ (coreCols Bg) hΩ (Tg.center i:M) (frame i) 0 (0,e p,a)
           (∀ i a,a∈Tg.K i → GBaccepted Tg i (primal i) (groupRead i a) a) ∧
