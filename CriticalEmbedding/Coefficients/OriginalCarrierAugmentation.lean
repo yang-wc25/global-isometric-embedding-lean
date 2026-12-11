@@ -13,6 +13,7 @@ the boundary produced in the original rectangular refinement.
 
 noncomputable section
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 namespace CriticalEmbedding.Coefficients.NestedCarrierResolution.Augmented
 
@@ -186,30 +187,47 @@ section Original
 
 variable {E Z : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
-  (π : X ⟶ TopCat.of E) (G : Set E) (same : ∀ x,π (τ x)=π x)
-  (bad : ∀ x,π x∉G) (charts : ∀ x,∃ R : OriginalRectangle E Z G,R.atPoint=π x)
-local notation "Γ" => actualNodes (Z := Z) τ G π same
+  («π» : X ⟶ TopCat.of E) («G» : Set E) (same : ∀ x,«π» (τ x)=«π» x)
+  (bad : ∀ x,«π» x∉«G») (charts : ∀ x,∃ R : OriginalRectangle E Z «G»,R.atPoint=«π» x)
+local notation "Γ" => actualNodes (Z := Z) τ «G» «π» same
 
 include bad charts in
 theorem augmentation_representative (n : ℕ) (b : ChainGroup τ n)
     (closed : (SignedChainComplex.complex τ).d n (n-1) b=0) :
     ∃ q : diagonal τ Γ n,(total τ Γ).d n (n-1) q=0 ∧ ∃ y : ChainGroup τ (n+1),
       SignedSingular.boundary τ n y=b-augmentAt τ Γ n q :=
-  representative_of_acyclic τ Γ (homogeneous_cycles_bound τ π G same bad charts) n b closed
+  representative_of_acyclic τ Γ (homogeneous_cycles_bound τ «π» «G» same bad charts) n b closed
 
 include bad charts in
 theorem augmentation_filling (n : ℕ) (q : diagonal τ Γ n) (closed : (total τ Γ).d n (n-1) q=0)
     (b : ChainGroup τ (n+1)) (fills : SignedSingular.boundary τ n b=augmentAt τ Γ n q) :
     ∃ t : diagonal τ Γ (n+1),totalD τ Γ n t=q :=
-  filling_of_acyclic τ Γ (homogeneous_cycles_bound τ π G same bad charts) n q closed b fills
+  filling_of_acyclic τ Γ (homogeneous_cycles_bound τ «π» «G» same bad charts) n q closed b fills
 
 include bad charts in
 /-- The homology map itself, in every degree including zero, of the
 actual signed carrier augmentation on the original loss locus. -/
 theorem original_augmentation_isIso (n : ℕ) :
     IsIso (homologyMap (augmentation τ Γ) n) :=
-  augmentation_isIso_of_acyclic τ Γ (homogeneous_cycles_bound τ π G same bad charts) n
+  augmentation_isIso_of_acyclic τ Γ (homogeneous_cycles_bound τ «π» «G» same bad charts) n
 
 
 end Original
+
+#print axioms source_degree
+#print axioms source_closed_iff
+#print axioms differential_tail
+#print axioms differential_head
+#print axioms source_tail_zero
+#print axioms source_head
+#print axioms base_tail_zero
+#print axioms base_head
+#print axioms base_closed
+#print axioms representative_of_acyclic
+#print axioms filling_of_acyclic
+#print axioms augmentation_isIso_of_acyclic
+#print axioms augmentation_representative
+#print axioms augmentation_filling
+#print axioms original_augmentation_isIso
+
 end CriticalEmbedding.Coefficients.NestedCarrierResolution.Augmented
