@@ -2554,6 +2554,7 @@ theorem MixedIntegerWord.RestoredGridHermiteJets.metricProjectedTests
       «D».domain «D».samples (fun x ↦ metricKernelProjection met (row x)) projectionFee) :
     «D».RestoredProjectedGridHermiteJets T R outOrder K demand C L o b cell met row projectionFee := by
   classical
+  delta MixedIntegerWord.RestoredProjectedGridHermiteJets
   intro ell shift ξ H e hm he hei c d v test testFee re im radius price
   let eval : (S →L[ℝ] S) →L[ℝ] S := ContinuousLinearMap.apply ℝ S (v : S)
   have evalBound : ‖eval‖ ≤ ‖(v : S)‖ := by
@@ -3314,12 +3315,14 @@ theorem PhysicalIterationStandard.exists_common_material_quartic_with_metric_men
       omega
     let rawWord := MixedIntegerWord.Raw.forcingOrder (s.geometry a) reserved
     refine ⟨?_,?_,?_⟩
-    · intro ell shift ξ' B' e hm he hei c d p' q' Lre Lim P Q jp jq radius' price'
+    · delta MixedIntegerWord.RestoredGridHermiteJets
+      intro ell shift ξ' B' e hm he hei c d p' q' Lre Lim P Q jp jq radius' price'
       let f := integerReturnInput_rescaledSchwartz rawWord.openDomain rawWord.sample rawWord.compact rawWord.sampledBody
         rawWord.seed_pos.le rawWord.input Lre Lim jp jq c d
       exact ⟨f.1,f.2,restore shift ξ' B' e hm he hei Lₘ U V Z cover i top dₘ (buffered i) (rates i)
         box s o b geometry a reserved c d p' q' Lre Lim P Q jp jq⟩
-    · intro ell shift ξ' B' e hm he hei c d u₀ v₀ Lre Lim radius' price'
+    · delta MixedIntegerWord.RestoredFixedGridHermiteJets
+      intro ell shift ξ' B' e hm he hei c d u₀ v₀ Lre Lim radius' price'
       let f := integerReturnInput_fixed_rescaledSchwartz rawWord.openDomain rawWord.sample rawWord.compact
         rawWord.sampledBody rawWord.seed_pos.le rawWord.input u₀ v₀ Lre Lim c d
       exact ⟨f.1,f.2,restore shift ξ' B' e hm he hei Lₘ U V Z cover i top dₘ (buffered i) (rates i)
