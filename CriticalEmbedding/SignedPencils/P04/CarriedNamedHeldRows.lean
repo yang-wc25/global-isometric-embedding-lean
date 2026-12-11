@@ -18,7 +18,10 @@ open CriticalEmbedding.Installation.TerminalMetricBudget CriticalEmbedding.Insta
 open CriticalEmbedding.Installation.SlowDebit CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.Continuation
 open CriticalEmbedding.Installation.NativeAccelerationJets CriticalEmbedding.Installation.DonorGramJets
 open CriticalEmbedding.Convergence CriticalEmbedding.SignedPencils.P03
+open CriticalEmbedding.NewBatch09 CriticalEmbedding.Phase1 CriticalEmbedding.Convergence.Smoothing
 open scoped BigOperators Classical ContDiff InnerProductSpace
+
+set_option maxHeartbeats 1000000
 
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 variable {n d m k a l q t v depth rest : ℕ} {M Ord Res Reg Site Donor Copy : Type*}
@@ -37,7 +40,7 @@ theorem recipe_gain_site_amplitude {p : ℕ} (names : Fin q ≃ Fin m ⊕ (Unit 
     let x := inv (point y)
     f.gain C (registeredFundedPosition names i) y * siteAmplitude target cut i x = siteAmplitude target cut i x := by
   intro f x
-  change f.gain C (registeredFundedPosition names i) y * (∑ s, if target s=i then cut s x else 0) = _
+  unfold siteAmplitude
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro s _
@@ -146,7 +149,7 @@ theorem carried_named_held_product {S : Type*} [NormedAddCommGroup S] [InnerProd
     ring
   have gain : f.gain w.C g y * p = p :=
     recipe_gain_site_amplitude names data χ inv w.point axes accel w.C y idx target cut off
-  rw [registered_named_held_product j names order w f rows slots b₀ H first y U V i,cash,cash,sym]
+  rw [registered_named_held_product j names order w f rows slots b₀ H first y U V i,cash U V,cash V U,sym]
   change diag * (ξ U * ξ V) + f.gain w.C g y * (δ * p * master U V + δ * p * master U V) / 2 =
     diag * (ξ U * ξ V) + δ * p * master U V
   linear_combination (δ * master U V) * gain
