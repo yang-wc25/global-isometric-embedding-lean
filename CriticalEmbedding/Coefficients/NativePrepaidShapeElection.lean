@@ -1,3 +1,5 @@
+import CriticalEmbedding.Coefficients.NativePolarAxisInstallation
+import CriticalEmbedding.Coefficients.NativePolarTerminalBudgets
 import CriticalEmbedding.Coefficients.NativeTwoColumnSchedule
 import CriticalEmbedding.Coefficients.NativeMeasuredShapeJet
 
@@ -284,7 +286,7 @@ theorem elect_original_prepaid_shape_history_observed (tolerance : ℝ) (hTolera
             (∀ a,shapeRoom rooms a.1 shapeOrder charge tolerance held (costs a) tiny late) ∧
             (∀ a,columnRoom (costs a) (threshold a) (reader a)) ∧
           ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
-          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
+          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
           ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
             ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
             τ*(2*(1+(2:ℝ))*axisPrice)≤1 ∧
@@ -394,7 +396,7 @@ theorem elect_full_quartic_prepaid_shape_history (tolerance : ℝ) (hTolerance :
             (∀ a,shapeRoom rooms a.1 fullOrder charge tolerance held (costs a) tiny late) ∧
             (∀ a,columnRoom (costs a) (threshold a) (reader a)) ∧
           ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
-          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
+          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
           ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
             ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
             τ*(2*(1+(2:ℝ))*axisPrice)≤1 ∧
@@ -500,7 +502,7 @@ theorem elect_original_prepaid_shape_history (tolerance : ℝ) (hTolerance : 0<t
             (∀ a,shapeRoom rooms a.1 shapeOrder charge tolerance held (costs a) tiny late) ∧
             (∀ a,columnRoom (costs a) (threshold a) (reader a)) ∧
           ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
-          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
+          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
           ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
             ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
             τ*(2*(1+(2:ℝ))*axisPrice)≤1 ∧
