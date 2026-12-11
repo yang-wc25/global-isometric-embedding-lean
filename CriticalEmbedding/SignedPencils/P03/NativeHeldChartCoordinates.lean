@@ -9,6 +9,8 @@ smooth local frame with the entire original measured kernel. -/
 
 noncomputable section
 
+set_option quotPrecheck false
+
 namespace CriticalEmbedding.SignedPencils.P03
 
 open Module Set Submodule Bundle Manifold MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
@@ -60,19 +62,19 @@ local instance (k : ℕ) (hk : 0<k) : Fintype (RetainedFlag (RetainedPlanePoint 
   Fintype.ofFinite _
 
 
-variable (D : NativeInventory I M n pos) {Nmin : Fin 2 → ℕ}
-    (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable («D» : NativeInventory I M n pos) {Nmin : Fin 2 → ℕ}
+    (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
 
 
 variable (b : Basis (Fin n) ℝ E) (m : MasterChoices n) (ρ : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
 
 local notation "Marks" => HeldChartMark E (n/20)
 local notation "Native" => StressCoordinateModel n
 local notation "RawStress" => PencilStressCoordinates n
 local notation "Slots" => EuclideanSpace ℝ (Fin (2*n-1))
-local notation "HeldRows" => EuclideanSpace ℝ (Fin (D.beforePulse+1))
+local notation "HeldRows" => EuclideanSpace ℝ (Fin («D».beforePulse+1))
 
 private theorem native_tangent_chart_mem (center x : M) (hx : x∈(extChartAt I center).source) :
     x∈(trivializationAt E (TangentSpace I) center).baseSet := by
@@ -91,7 +93,7 @@ the standard coordinates to the symmetric products of the primal basis. -/
 theorem native_chart_stress_coordinates_constant (center x : M)
     (hx : x∈(extChartAt I center).source) (w : Native) :
     let t := nativeHeldTangentChart center x hx
-    physicalStressCoordinates (b.map t.symm.toLinearEquiv) (stressFiberEquiv I M x)
+    physicalStressCoordinates (X := E) (b.map t.symm.toLinearEquiv) (stressFiberEquiv I M x)
       (originalStressFrame b center x hx w) = nativeHeldModelCoordinates b w := by
   intro t
   let f := originalStressFrame b center x hx
@@ -99,7 +101,7 @@ theorem native_chart_stress_coordinates_constant (center x : M)
   let g := stressFiberEquiv I M x
   have hbase := native_tangent_chart_mem center x hx
   have hback (v : TangentSpace I x) : (trivializationAt E (TangentSpace I) center).symmL ℝ x (t v)=v := by
-    have hh := (trivializationAt E (TangentSpace I) center).symm_continuousLinearEquivAt_eq' hbase
+    have hh := (trivializationAt E (TangentSpace I) center).symm_continuousLinearEquivAt_eq' (R := ℝ) hbase
     calc
       _ = t.symm (t v) := (DFunLike.congr_fun hh (t v)).symm
       _ = v := t.symm_apply_apply _
@@ -110,7 +112,7 @@ theorem native_chart_stress_coordinates_constant (center x : M)
     change _ = originalStressFrame b center x hx (L _)
     rw [originalStressFrame_apply,L.symm_apply_apply,stressBundleCore_trivializationAt_symmL_product center x hbase,
       hback,hback]
-  have h := chart_markedStressFrame_eq_model b t g f.symm L hs (ContinuousLinearMap.id ℝ Native)
+  have h := chart_markedStressFrame_eq_model (X := E) b t g f.symm L hs (ContinuousLinearMap.id ℝ Native)
   exact DFunLike.congr_fun h w
 
 /-- Rank, smoothness, and the exact measured kernel on all points of
@@ -119,8 +121,8 @@ The coefficient conversion is constant on the chart. -/
 theorem native_window_same_measured_held_frame (sf : OldLine n → M → ℝ)
     (metric : ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _)) (lo hi : ℝ)
     (hraw : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i)) (hd : ∀ t, ContMDiff I 𝓘(ℝ,ℝ) ∞ (d t))
-    (win : NativeExactHeldWindow D raw z m ρ sf θ d ds b metric lo hi δ C code) :
-    ∃ η>0, ∀ ε∈Ioc 0 η, ∀ (center x : M) (hx : x∈(extChartAt I center).source)
+    (win : NativeExactHeldWindow «D» raw z m ρ sf θ d ds b metric lo hi δ C code) :
+    ∃ η>(0 : ℝ), ∀ ε∈Ioc 0 η, ∀ (center x : M) (hx : x∈(extChartAt I center).source)
       (v : Fin (n/20) → ℝ) (s : Icc lo hi),
       let y : Marks := (extChartAt I center x,v,s.val)
       ∃ U : Set Marks, IsOpen U ∧ y∈U ∧ ∃ J : Marks → Slots →L[ℝ] RawStress, ContDiffOn ℝ ∞ J U ∧
@@ -128,10 +130,10 @@ theorem native_window_same_measured_held_frame (sf : OldLine n → M → ℝ)
           let y' : Marks := (extChartAt I center x',v',s'.val)
           let a : PaidMark n M lo hi := (x',(fun i => (v' i : Real.Angle)),s')
           let t := nativeHeldTangentChart center x' hx'
-          let B := nativeMeasuredTable D raw z m ρ θ d ds δ C code ε a (b.map t.symm.toLinearEquiv)
-            (nativeMeasuredSlotOrder D)
+          let B := nativeMeasuredTable «D» raw z m ρ θ d ds δ C code ε a (b.map t.symm.toLinearEquiv)
+            (nativeMeasuredSlotOrder «D»)
           y'∈U → (J y').range=B.ker ∧ Function.Injective (J y') ∧ Function.Surjective B := by
-  obtain ⟨η,hη,he⟩ := NativeExactHeldWindow.kernel_charts b D raw z m ρ θ d ds δ C code
+  obtain ⟨η,hη,he⟩ := NativeExactHeldWindow.kernel_charts b «D» raw z m ρ θ d ds δ C code
     sf metric lo hi hraw hd win
   refine ⟨η,hη,?_⟩
   intro ε hε center x hx v s y
@@ -142,14 +144,14 @@ theorem native_window_same_measured_held_frame (sf : OldLine n → M → ℝ)
   let J := fun z : Marks => θ₀.toContinuousLinearMap.comp (V z)
   refine ⟨U,hU,hy,J,contDiffOn_const.clm_comp (measuredVectorFrame_smooth vectors U hvec),?_⟩
   intro x' hx' v' s' y' a t B hU'
-  let H := nativeIntegerHeldChart b center D raw z m ρ θ d ds δ C code ε y'
+  let H := nativeIntegerHeldChart b center «D» raw z m ρ θ d ds δ C code ε y'
   obtain ⟨hvi,hvs⟩ := hspan y' hU'
   obtain ⟨hvr,hvj⟩ := measuredVectorFrame_span_inj _ hvi
   have hsub : (V y').range=H.ker := hvr.trans hvs
   have hker (w : Native) : w∈H.ker ↔ θ₀ w∈B.ker := by
-    have hh := native_chart_kernel_iff_measured D raw z b m ρ θ d ds δ C code ε charts center x' hx' v' s'
-      (b.map t.symm.toLinearEquiv) (nativeMeasuredSlotOrder D) w
-    change w∈H.ker ↔ physicalStressCoordinates (b.map t.symm.toLinearEquiv) (stressFiberEquiv I M x')
+    have hh := native_chart_kernel_iff_measured «D» raw z b m ρ θ d ds δ C code ε charts center x' hx' v' s'
+      (b.map t.symm.toLinearEquiv) (nativeMeasuredSlotOrder «D») w
+    change w∈H.ker ↔ physicalStressCoordinates (X := E) (b.map t.symm.toLinearEquiv) (stressFiberEquiv I M x')
       (originalStressFrame b center x' hx' w)∈B.ker at hh
     rwa [native_chart_stress_coordinates_constant b center x' hx' w] at hh
   have exactRange : (J y').range=B.ker := by
@@ -179,7 +181,7 @@ theorem native_window_same_measured_held_frame (sf : OldLine n → M → ℝ)
   have sourceDim : finrank ℝ Native=finrank ℝ RawStress := θ₀.toLinearEquiv.finrank_eq
   have targetDim : finrank ℝ HeldRows=finrank ℝ (Fin (verticalSlotCount n) → ℝ) := by
     rw [finrank_euclideanSpace_fin,Module.finrank_fin_fun]
-    simpa only [Fintype.card_fin] using Fintype.card_congr (nativeMeasuredSlotOrder D).symm
+    simpa only [Fintype.card_fin] using Fintype.card_congr (nativeMeasuredSlotOrder «D»).symm
   apply LinearMap.range_eq_top.mp
   apply Submodule.eq_top_of_finrank_eq
   omega
