@@ -137,6 +137,15 @@ variable (hf : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞
   (H : EnergyOrientationPatch (f := f) (lo := lo) (hi := hi) (code := code)
     «D» raw z m ρ sf θ d ds δ C ε x s c b R a u)
 
+private theorem continuousAt_restrict_second
+    {P Z F : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (L : P → (P × Z) →L[ℝ] F) (p : P) (hc : ContinuousAt L p) :
+    ContinuousAt (fun v : P => (L v).comp (ContinuousLinearMap.inr ℝ P Z)) p := by
+  let restrict : ((P × Z) →L[ℝ] F) →L[ℝ] Z →L[ℝ] F :=
+    (ContinuousLinearMap.compL ℝ Z (P × Z) F).flip (ContinuousLinearMap.inr ℝ P Z)
+  exact restrict.continuous.continuousAt.comp hc
+
 theorem graph_mark_derivative_continuous (p : Par) (hp : p∈H.domain) :
     ContinuousAt (markD H.germ) p := by
   let S := Eqs H.basis H.idx.pivot H.fr
@@ -146,10 +155,8 @@ theorem graph_mark_derivative_continuous (p : Par) (hp : p∈H.domain) :
   have cs : ContinuousAt (fderiv ℝ S) (gr p) :=
     (H.section_C1 p hp).continuousAt_fderiv (by simp)
   have c : ContinuousAt (fun v : Par => fderiv ℝ S (gr v)) p := cs.comp g
-  let restrict : ((Par × Mod) →L[ℝ] FC) →L[ℝ] Mod →L[ℝ] FC :=
-    (ContinuousLinearMap.compL ℝ Mod (Par × Mod) FC).flip (ContinuousLinearMap.inr ℝ Par Mod)
-  have joint : ContinuousAt (fun v : Par => (fderiv ℝ S (gr v)).comp (ContinuousLinearMap.inr ℝ Par Mod)) p :=
-    restrict.continuous.continuousAt.comp c
+  have joint := continuousAt_restrict_second (P := Par) (Z := Mod) (F := FC)
+    (fun v : Par => fderiv ℝ S (gr v)) p c
   apply joint.congr_of_eventuallyEq
   filter_upwards [H.opens.mem_nhds hp] with v hv
   exact ((H.sm v hv).hasFDerivAt.comp (H.germ.mark v)
