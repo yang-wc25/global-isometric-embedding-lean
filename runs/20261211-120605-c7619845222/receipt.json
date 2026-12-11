@@ -1,0 +1,132 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-2-1796990765009",
+  "timestamp_utc": "2026-12-11T12:16:29Z",
+  "commit_sha": "83454f338df32d896fff49cdea7b0e382290fdd1",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 3,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.PhysicalNormalMeanSourcePrices"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.Smoothing.exists_bufferedScalarAtlas_with_parents",
+    "CriticalEmbedding.Convergence.physicalMixedSite_sourceComparison",
+    "CriticalEmbedding.Convergence.exists_terminal_sourceRowGeometry_at_mean_scale",
+    "CriticalEmbedding.Convergence.exists_physicalMixedSite_terminal_sourceRowGeometry",
+    "CriticalEmbedding.Convergence.exists_physicalMixedSite_terminal_sourceRowGeometry_of_history",
+    "CriticalEmbedding.Convergence.exists_uniformLastWave_mixedSite_sourceRowGeometry_with_values",
+    "CriticalEmbedding.Convergence.exists_uniformLastWave_mixedSite_sourceRowGeometry_of_old_model_sheets",
+    "CriticalEmbedding.Convergence.PhysicalIterationStandard.exists_common_material_grid_of_terminal_rows",
+    "CriticalEmbedding.Convergence.PhysicalIterationStandard.common_material_mesh_bounds",
+    "CriticalEmbedding.Convergence.CommonGridFourthSourceStages.of_prepaid_terminal_geometry",
+    "CriticalEmbedding.Convergence.normalMean_physical_mask_jets",
+    "CriticalEmbedding.Convergence.physicalGridNormalMean",
+    "CriticalEmbedding.Convergence.placedNormalMean_grid_support",
+    "CriticalEmbedding.Convergence.physicalSourceRowNormalMeanChartWithMetric",
+    "CriticalEmbedding.Convergence.AtlasSourceMetricMenu",
+    "CriticalEmbedding.Convergence.physicalSourceRowMenuMeanChart",
+    "CriticalEmbedding.Convergence.physicalSourceRowPrescribedMeanChart",
+    "CriticalEmbedding.Convergence.BufferedScalarAtlas.actualChartStressMetricMenu",
+    "CriticalEmbedding.Convergence.physicalSourceRowActualMeanChart",
+    "CriticalEmbedding.Convergence.physicalSourceRowPrescribedMeanChart_read",
+    "CriticalEmbedding.Convergence.Smoothing.exists_bufferedScalarAtlas_with_prescribedStressMetricMenu",
+    "CriticalEmbedding.Convergence.physicalSourceRowMenu_material_read",
+    "CriticalEmbedding.Convergence.physicalSourceRowPrescribed_material_read",
+    "CriticalEmbedding.Convergence.physicalSourceRowActual_material_read",
+    "CriticalEmbedding.Convergence.physicalSourceRowNormalMeanChart",
+    "CriticalEmbedding.Convergence.normalMean_inverseMajorant_mono",
+    "CriticalEmbedding.Convergence.normalMean_half_price",
+    "CriticalEmbedding.Convergence.normalMeanGeometryPrice",
+    "CriticalEmbedding.Convergence.normalMeanGeometryPrice_nonneg",
+    "CriticalEmbedding.Convergence.normalMeanGeometryPrice_mono",
+    "CriticalEmbedding.Convergence.normalMean_positionPrice_eq",
+    "CriticalEmbedding.Convergence.normalMean_positionPrice_le",
+    "CriticalEmbedding.Convergence.physicalGridNormalMean_forcing",
+    "CriticalEmbedding.Convergence.physicalGridNormalMean_rowPart_observed",
+    "CriticalEmbedding.Convergence.physicalGridNormalMean_rowPart_value",
+    "CriticalEmbedding.Convergence.NormalGridMeanMaterial",
+    "CriticalEmbedding.Convergence.NormalGridMeanMaterial.sourcePrices",
+    "CriticalEmbedding.Convergence.NormalGridMeanMaterial.annihilates",
+    "CriticalEmbedding.Convergence.NormalGridMeanMaterial.position_bound",
+    "CriticalEmbedding.Convergence.NormalGridMeanMaterial.of_continuousPrimary",
+    "CriticalEmbedding.Convergence.physicalGrid_zeroMean_material_source",
+    "CriticalEmbedding.Convergence.normalMean_sum_by_cells",
+    "CriticalEmbedding.Convergence.normalMean_source_fiber_bound",
+    "CriticalEmbedding.Convergence.physicalGrid_effective_mask_read",
+    "CriticalEmbedding.Convergence.physicalGridNormalMean_local_prices",
+    "CriticalEmbedding.Convergence.PhysicalNormalMeanPrices",
+    "CriticalEmbedding.Convergence.PhysicalNormalMeanPrices.rate",
+    "CriticalEmbedding.Convergence.NativeGridSeedCosts.withGridNormalMeans",
+    "CriticalEmbedding.Convergence.NativeGridSeedCosts.withGridNormalMeans_movement0",
+    "CriticalEmbedding.Convergence.NativeGridSeedCosts.withGridNormalMeans_movement_mono",
+    "CriticalEmbedding.Convergence.pricedGridParameters_mean0_loss",
+    "CriticalEmbedding.Convergence.physicalGridNormalMean_position_movement",
+    "CriticalEmbedding.Convergence.SpatialNormalMeanSources.of_physicalGrid",
+    "CriticalEmbedding.Convergence.materialGridMeanJets_of_physicalGrid_rowPart",
+    "CriticalEmbedding.Convergence.physicalGridNormalMean_rowPart_value_sum",
+    "CriticalEmbedding.Convergence.exists_placed_physicalGrid_rowPart_meanJets",
+    "CriticalEmbedding.Convergence.exists_placed_physicalGrid_rowPart_meanJets_with_position",
+    "CriticalEmbedding.Convergence.exists_placed_physicalSourceRow_meanJets",
+    "CriticalEmbedding.Convergence.exists_placed_menuSourceRow_meanJets_with_position_on_samples",
+    "CriticalEmbedding.Convergence.exists_placed_menuSourceRow_meanJets_with_position",
+    "CriticalEmbedding.Convergence.exists_placed_prescribedSourceRow_meanJets_with_position",
+    "CriticalEmbedding.Convergence.exists_placed_menuSourceRow_meanJets_with_uniform_price_on_samples",
+    "CriticalEmbedding.Convergence.exists_placed_menuSourceRow_meanJets_with_uniform_price",
+    "CriticalEmbedding.Convergence.exists_placed_prescribedSourceRow_meanJets_with_uniform_price",
+    "CriticalEmbedding.Convergence.PhysicalNormalMeanPrices.of_menuSourceRows",
+    "CriticalEmbedding.Convergence.PhysicalNormalMeanPrices.of_prescribedSourceRows",
+    "CriticalEmbedding.Convergence.PhysicalNormalMeanPrices.of_actualSourceRows",
+    "CriticalEmbedding.Convergence.exists_placed_prepaid_menuSourceRow_meanJets_on_samples",
+    "CriticalEmbedding.Convergence.exists_placed_prepaid_menuSourceRow_meanJets",
+    "CriticalEmbedding.Convergence.exists_placed_prepaid_prescribedSourceRow_meanJets",
+    "CriticalEmbedding.Convergence.exists_placed_prepaid_actualSourceRow_meanJets",
+    "CriticalEmbedding.Convergence.PhysicalIterationStandard.exists_spatial_quartic_of_finite_law_with_zero_cubic_mean_and_locations",
+    "CriticalEmbedding.Convergence.PhysicalIterationStandard.exists_spatial_quartic_of_finite_law_with_zero_cubic_mean",
+    "CriticalEmbedding.Convergence.PhysicalIterationStandard.exists_spatial_lattice_quartic_with_zero_cubic_mean_and_locations",
+    "CriticalEmbedding.Convergence.PhysicalIterationStandard.exists_spatial_lattice_quartic_with_zero_cubic_mean"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/PhysicalNormalMeanSourcePrices.lean": {
+      "bytes": 247263,
+      "git_blob_sha": "a46bf0e9234bb5da09693edd145a8fbc915df0b7"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.PhysicalNormalMeanSourcePrices",
+      "exit_code": 1,
+      "duration_sec": 607.31,
+      "output_bytes": 2307297
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 637.56
+}
