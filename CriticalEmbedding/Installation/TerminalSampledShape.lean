@@ -2143,7 +2143,7 @@ private theorem native_main_acceleration_jet_price
     simp only [neg_one_smul]
     abel
   change JetBudget J nativeScale w.domain w.observations (H+(-1:ℝ) • (H-acc))
-    (paid.choose+|(-1:ℝ)|*(paid.choose*w.t)) at total
+    (paid.choose+|(-1:ℝ)| * (paid.choose*w.t)) at total
   rw [eq] at total
   apply total.le
   have le := mul_le_of_le_one_right paid.choose_spec.1.le h.valid.t_le
@@ -3115,7 +3115,7 @@ private theorem native_changed_row_test_jet
       _ ≤ ‖(change x).comp (d1 t)‖+‖(fderiv ℝ change x t).comp d0‖ := norm_add_le _ _
       _ ≤ ‖d1 t‖+‖t‖*‖d0‖ := add_le_add (ct _) (((fderiv ℝ change x t).opNorm_comp_le d0).trans
         (mul_le_mul_of_nonneg_right dUnit (norm_nonneg d0)))
-      _ ≤ ‖d1‖*‖t‖+‖t‖*‖d0‖ := add_le_add_right (d1.le_opNorm t) _
+      _ ≤ ‖d1‖*‖t‖+‖t‖*‖d0‖ := add_le_add (d1.le_opNorm t) le_rfl
       _ = (‖d1‖+‖d0‖)*‖t‖ := by ring
   change max (_root_.dist (current x) (model x)) (_root_.dist (fderiv ℝ current x) (fderiv ℝ model x))<2*η at gap
   simp only [dist_eq_norm] at gap
@@ -3328,6 +3328,7 @@ variable (b : Module.Basis (Fin n) ℝ Model) («D» : NativeInventory IM M n po
   (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
+set_option quotPrecheck false
 local notation "G" => (Probe «D».atlas → ℝ)
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
@@ -5792,7 +5793,7 @@ private theorem native_paired_owner_stress_floor
     _ = ‖m • v‖ := by rw [norm_smul,Real.norm_eq_abs,abs_of_pos hm]
     _ = ‖(m • v-prototype t b)+prototype t b‖ := by rw [sub_add_cancel]
     _ ≤ ‖m • v-prototype t b‖+‖prototype t b‖ := norm_add_le _ _
-    _ ≤ radius b+‖prototype t b‖ := add_le_add_right (inside b).le _
+    _ ≤ radius b+‖prototype t b‖ := add_le_add (inside b).le le_rfl
     _ ≤ C := bound t b
   have valuePos : 0<value := pos_of_mul_pos_right ((positive b).trans measured) hm.le
   have total : min (radius false) (radius true)*‖v‖<C*value := calc
@@ -10434,7 +10435,7 @@ private abbrev native_selected_ground_velocity {m:ℕ} (G:GlobalSamplingPrimary 
   let table := fun e:OpenPartialHomeomorph M Model=>WeightCarrierTable.integer W sampledPrimaryLabel
     (fun k y=>register k (e.symm y)) wavelengths
   let scalar := fun i:Fin m=>Real.sqrt (cells.weight law i)*Real.sqrt (intensity i)
-  let fee := fun i:Fin m=>|scalar i|*((raw i).profile:ℝ)*(1+(2:ℝ)^J*‖(raw i).frequency‖)
+  let fee := fun i:Fin m => |scalar i| * ((raw i).profile:ℝ)*(1+(2:ℝ)^J*‖(raw i).frequency‖)
   let receipts := fun i:Fin m=>
     let B := raw i
     let S := sites i
