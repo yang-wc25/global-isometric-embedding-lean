@@ -146,6 +146,18 @@ private theorem continuousAt_restrict_second
     (ContinuousLinearMap.compL ℝ Z (P × Z) F).flip (ContinuousLinearMap.inr ℝ P Z)
   exact restrict.continuous.continuousAt.comp hc
 
+private theorem derivative_second_at
+    {P Z F : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (S : P × Z → F) (v : P) (z : Z) (h : DifferentiableAt ℝ S (v,z)) :
+    fderiv ℝ (fun w => S (v,w)) z =
+      (fderiv ℝ S (v,z)).comp (ContinuousLinearMap.inr ℝ P Z) := by
+  let insert : Z → P × Z := fun w => (v,w)
+  have di : HasFDerivAt insert (ContinuousLinearMap.inr ℝ P Z) z :=
+    hasFDerivAt_prodMk_right (𝕜 := ℝ) v z
+  have ds : HasFDerivAt S (fderiv ℝ S (v,z)) (insert z) := h.hasFDerivAt
+  exact (ds.comp z di).fderiv
+
 theorem graph_mark_derivative_continuous (p : Par) (hp : p∈H.domain) :
     ContinuousAt (markD H.germ) p := by
   let S := Eqs H.basis H.idx.pivot H.fr
@@ -159,8 +171,7 @@ theorem graph_mark_derivative_continuous (p : Par) (hp : p∈H.domain) :
     (fun v : Par => fderiv ℝ S (gr v)) p c
   apply joint.congr_of_eventuallyEq
   filter_upwards [H.opens.mem_nhds hp] with v hv
-  exact ((H.sm v hv).hasFDerivAt.comp (H.germ.mark v)
-    (hasFDerivAt_prodMk_right (𝕜 := ℝ) v (H.germ.mark v))).fderiv
+  exact derivative_second_at (P := Par) (Z := Mod) (F := FC) S v (H.germ.mark v) (H.sm v hv)
 
 variable {X : Type} [TopologicalSpace X]
   (y : X → EnergyTangentProduct a.val ×
