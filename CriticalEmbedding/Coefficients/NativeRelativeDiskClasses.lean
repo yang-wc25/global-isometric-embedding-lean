@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeRelativeSimplexStraightening
+import CriticalEmbedding.Coefficients.NativeRelativeHurewiczDisks
 
 /-! # Radial representatives in the genuine mapping-path fiber
 
@@ -18,7 +18,8 @@ variable {m d : ℕ} {A : Set X} {b : X}
 
 theorem ray_continuous : Continuous (fun p : Sphere m × unitInterval => ray p.1 p.2) :=
   scalarDisk_continuous.comp ((revI_cont.comp continuous_snd).prodMk
-    ((continuous_subtype_val.subtype_mk _ : Continuous (diskPoint (m := m))).comp continuous_fst))
+    ((continuous_subtype_val.subtype_mk (fun s : Sphere m => (diskPoint s).property) :
+        Continuous (diskPoint (m := m))).comp continuous_fst))
 
 /-- The old disk itself is recovered from the radial evaluation of this
 specific path sphere. Its common endpoint is its actual center value. -/
@@ -42,9 +43,9 @@ theorem joint_cones (p : C(T × Sphere m,PathFiber A b)) :
       apply ContinuousMap.ext
       intro z
       exact (p (z,s)).property.2)
-  obtain ⟨D,center,radii⟩ := cone_of_paths h
-  let F : C(T × Disk m,X) := ⟨fun z => D z.2 z.1,continuous_eval.comp
-    ((D.continuous.comp continuous_snd).prodMk continuous_fst)⟩
+  obtain ⟨«D»,center,radii⟩ := cone_of_paths h
+  let F : C(T × Disk m,X) := ⟨fun z => «D» z.2 z.1,continuous_eval.comp
+    ((«D».continuous.comp continuous_snd).prodMk continuous_fst)⟩
   exact ⟨F,fun z => congrArg (fun g : C(T,X) => g z) center,
     fun z s t => congrArg (fun g : C(T,X) => g z) (radii s t)⟩
 
@@ -53,7 +54,7 @@ private def radiusTime (v : Disk m) : unitInterval := ⟨1-‖v.val‖,by
   constructor <;> linarith [norm_nonneg v.val]⟩
 
 private theorem radiusTime_cont : Continuous (radiusTime (m := m)) :=
-  (continuous_const.sub continuous_subtype_val.norm).subtype_mk _
+  (continuous_const.sub continuous_subtype_val.norm).subtype_mk (fun v : Disk m => (radiusTime v).property)
 
 private theorem radiusTime_ray (s : Sphere m) (t : unitInterval) : radiusTime (ray s t)=t := by
   apply Subtype.ext
@@ -84,17 +85,18 @@ theorem disk_contraction_of_radial_null (f : C(Disk m,X)) (rim : ∀ s,f (diskPo
       change F (1,origin m)=p.val (radiusTime (origin m))
       rw [center,show radiusTime (origin m)=1 from Subtype.ext (by simp [radiusTime,origin]),p.property.2]
     | inr z =>
-      change F (1,ray z.1 z.2)=_
-      rw [rad,H.map_one_left,radiusTime_ray]
-      rfl
+      change F (1,ray z.1 z.2)=p.val (radiusTime (ray z.1 z.2))
+      rw [radiusTime_ray]
+      exact (rad 1 z.1 z.2).trans
+        (congrArg (fun q : PathFiber A (f (origin m)) => q.val z.2) (H.apply_one z.1))
   have bottom (v : Disk m) : F (0,v)=f v := by
     obtain ⟨a,rfl⟩ := parameterize_onto m v
     cases a with
     | inl _ => exact center _
     | inr z =>
       change F (0,ray z.1 z.2)=_
-      rw [rad,H.map_zero_left]
-      rfl
+      exact (rad 0 z.1 z.2).trans
+        (congrArg (fun q : PathFiber A (f (origin m)) => q.val z.2) (H.apply_zero z.1))
   have edge (t : unitInterval) (s : Sphere m) : F (t,diskPoint s)∈A := by
     have r := rad t s 0
     rw [show ray s 0=diskPoint s by simp [ray]] at r
@@ -132,8 +134,8 @@ theorem relative_disks_iff_path_spheres (A : Set X) (d : ℕ) :
   refine ⟨fun h b => pathFiber_of_relative_disks b h,?_⟩
   intro fibers m fee f rim
   obtain ⟨p,hp⟩ := sphereNullhomotopies_iff_homotopic.mp (fibers (f (origin m))) m fee (diskPaths f rim)
-  obtain ⟨H,start,done,edge⟩ := disk_contraction_of_radial_null f rim p hp
-  exact ⟨H,start,done,fun t s => by rw [edge]; exact rim s⟩
+  obtain ⟨H,start,stop,edge⟩ := disk_contraction_of_radial_null f rim p hp
+  exact ⟨H,start,stop,fun t s => by rw [edge]; exact rim s⟩
 
 section ChangeCenter
 
@@ -146,12 +148,12 @@ variable (seg : C((Y×Y)×unitInterval,Y))
 to its nominated center, and follow the indicated tail to the common
 endpoint. Every path in the family has that same endpoint. -/
 def routeFamily {U : Type*} [TopologicalSpace U] (v c : C(U,Y)) (enters : ∀ u,σ (v u)∈A)
-    (tail : C(U×unitInterval,X)) (begin : ∀ u,tail (u,0)=σ (c u)) (stop : ∀ u,tail (u,1)=b) :
+    (tail : C(U×unitInterval,X)) («begin» : ∀ u,tail (u,0)=σ (c u)) (stop : ∀ u,tail (u,1)=b) :
     C(U,PathFiber A b) :=
   let first : C(U×unitInterval,X) :=
     σ.comp (seg.comp ⟨fun p => ((v p.1,c p.1),p.2),
       ((v.continuous.comp continuous_fst).prodMk (c.continuous.comp continuous_fst)).prodMk continuous_snd⟩)
-  let same (u : U) : first (u,1)=tail (u,0) := (congrArg σ (one _ _)).trans (begin u).symm
+  let same (u : U) : first (u,1)=tail (u,0) := (congrArg σ (one _ _)).trans («begin» u).symm
   pathFamily (stitch first tail same)
     (fun u => by rw [stitch_zero]; change σ (seg ((v u,c u),0))∈A; rw [zero]; exact enters u)
     (fun u => (stitch_one first tail same u).trans (stop u))
@@ -160,13 +162,14 @@ def routeFamily {U : Type*} [TopologicalSpace U] (v c : C(U,Y)) (enters : ∀ u,
 path from its image to the common endpoint. -/
 def cellRoute (v : C(Z,Y)) (enters : ∀ z,σ (v z)∈A) (c : Y) (p : Path (σ c) b) :
     C(Z,PathFiber A b) :=
-  routeFamily seg zero one σ v (ContinuousMap.const _ c) enters (p.toContinuousMap.comp (ContinuousMap.snd _ _))
+  routeFamily seg zero one σ v (ContinuousMap.const _ c) enters
+    (p.toContinuousMap.comp (ContinuousMap.snd : C(Z × unitInterval,unitInterval)))
     (fun _ => p.source) (fun _ => p.target)
 
 theorem routeFamily_value {U : Type*} [TopologicalSpace U] (v c : C(U,Y)) (enters : ∀ u,σ (v u)∈A)
-    (tail : C(U×unitInterval,X)) (begin : ∀ u,tail (u,0)=σ (c u)) (stop : ∀ u,tail (u,1)=b)
+    (tail : C(U×unitInterval,X)) («begin» : ∀ u,tail (u,0)=σ (c u)) (stop : ∀ u,tail (u,1)=b)
     (u : U) (t : unitInterval) :
-    ((routeFamily seg zero one σ v c enters tail begin stop u).val t)=
+    ((routeFamily seg zero one σ v c enters tail «begin» stop u).val t)=
       if (t:ℝ)≤1/2 then σ (seg ((v u,c u),firstTime t)) else tail (u,lastTime t) := rfl
 
 /-- A homotopy with fixed endpoints of the tail gives a homotopy of
@@ -177,7 +180,8 @@ theorem change_tail (v : C(Z,Y)) (enters : ∀ z,σ (v z)∈A) (c : Y) (p q : Pa
   obtain ⟨K⟩ := paths
   let tail : C((unitInterval×Z)×unitInterval,X) :=
     K.toContinuousMap.comp ⟨fun u => (u.1.1,u.2),(continuous_fst.comp continuous_fst).prodMk continuous_snd⟩
-  let H := routeFamily seg zero one σ (v.comp (ContinuousMap.snd _ _)) (ContinuousMap.const _ c)
+  let H := routeFamily seg zero one σ (v.comp (ContinuousMap.snd : C(unitInterval × Z,Z)))
+    (ContinuousMap.const _ c)
     (fun u => enters u.2) tail (fun u => K.source u.1) (fun u => K.target u.1)
   refine ⟨{toContinuousMap := H,map_zero_left := ?_,map_one_left := ?_}⟩
   · intro z
@@ -185,13 +189,15 @@ theorem change_tail (v : C(Z,Y)) (enters : ∀ z,σ (v z)∈A) (c : Y) (p q : Pa
     apply ContinuousMap.ext
     intro t
     change (if (t:ℝ)≤1/2 then _ else K (0,lastTime t))=(if (t:ℝ)≤1/2 then _ else p (lastTime t))
-    rw [K.map_zero_left]
+    have h0 : K (0,lastTime t)=p (lastTime t) := K.map_zero_left _
+    rw [h0] <;> rfl
   · intro z
     apply Subtype.ext
     apply ContinuousMap.ext
     intro t
     change (if (t:ℝ)≤1/2 then _ else K (1,lastTime t))=(if (t:ℝ)≤1/2 then _ else q (lastTime t))
-    rw [K.map_one_left]
+    have h1 : K (1,lastTime t)=q (lastTime t) := K.map_one_left _
+    rw [h1] <;> rfl
 
 /-- In a simply connected large space the chosen center and its tail may
 both change. This is one homotopy on the entire set of boundary points,
@@ -202,7 +208,7 @@ theorem change_center [SimplyConnectedSpace X] (v : C(Z,Y)) (enters : ∀ z,σ (
   let center : C(unitInterval,Y) := seg.comp ⟨fun t => ((a,c),t),continuous_const.prodMk continuous_id⟩
   let leg : C(unitInterval×unitInterval,X) := σ.comp (seg.comp ⟨fun u => ((center u.1,c),u.2),
     ((center.continuous.comp continuous_fst).prodMk continuous_const).prodMk continuous_snd⟩)
-  let last := q.toContinuousMap.comp (ContinuousMap.snd unitInterval unitInterval)
+  let last := q.toContinuousMap.comp (ContinuousMap.snd : C(unitInterval × unitInterval,unitInterval))
   have meet (t : unitInterval) : leg (t,1)=last (t,0) := (congrArg σ (one _ _)).trans q.source.symm
   let tail := stitch leg last meet
   have initial (t : unitInterval) : tail (t,0)=σ (center t) :=
@@ -212,7 +218,8 @@ theorem change_center [SimplyConnectedSpace X] (v : C(Z,Y)) (enters : ∀ z,σ (
     (initial 0).trans (congrArg σ (zero _ _)),final 0⟩
   let w : Path (σ c) b := ⟨tail.comp ⟨fun t => (1,t),continuous_const.prodMk continuous_id⟩,
     (initial 1).trans (congrArg σ (one _ _)),final 1⟩
-  let run := routeFamily seg zero one σ (v.comp (ContinuousMap.snd _ _)) (center.comp (ContinuousMap.fst _ _))
+  let run := routeFamily seg zero one σ (v.comp (ContinuousMap.snd : C(unitInterval × Z,Z)))
+    (center.comp (ContinuousMap.fst : C(unitInterval × Z,unitInterval)))
     (fun z => enters z.2) (tail.comp ⟨fun z : (unitInterval×Z)×unitInterval => (z.1.1,z.2),
       (continuous_fst.comp continuous_fst).prodMk continuous_snd⟩) (fun z => initial z.1) (fun z => final z.1)
   have mid : (cellRoute seg zero one σ v enters a u).Homotopic (cellRoute seg zero one σ v enters c w) := by
@@ -253,13 +260,13 @@ def joinSimplex (m : ℕ) : C((Dom m×Dom m)×unitInterval,Dom m) := by
   apply continuous_pi
   intro i
   have t : Continuous (fun z : (Dom m×Dom m)×unitInterval => (z.2:ℝ)) := continuous_subtype_val.comp continuous_snd
-  simpa only [Function.comp_apply,simplexOf_apply,a] using
-    ((continuous_const.sub t).mul ((StdSimplex.continuous_weights_apply ℝ i).comp (continuous_fst.comp continuous_fst))).add
+  simp only [Function.comp_apply,simplexOf_apply,a]
+  exact ((continuous_const.sub t).mul ((StdSimplex.continuous_weights_apply ℝ i).comp (continuous_fst.comp continuous_fst))).add
       (t.mul ((StdSimplex.continuous_weights_apply ℝ i).comp (continuous_snd.comp continuous_fst)))
 
 theorem join_weight {m : ℕ} (a c : Dom m) (t : unitInterval) (i : Fin m) :
     (joinSimplex m ((a,c),t)).weights i=(1-(t:ℝ))*a.weights i+(t:ℝ)*c.weights i :=
-  simplexOf_apply _ _ _ _
+  by simp [joinSimplex,simplexOf_apply]
 
 theorem join_zero {m : ℕ} (a c : Dom m) : joinSimplex m ((a,c),0)=a := by
   apply StdSimplex.ext
@@ -291,7 +298,7 @@ def faceRidge (i : Fin (m+1)) : C(Rim m,ridges (m+1)) :=
   ⟨fun v => ⟨faceMap i v.val,by
     obtain ⟨j,hj⟩ := v.property
     exact ⟨i,i.succAbove j,(Fin.succAbove_ne _ _).symm,faceMap_zero i v.val,(faceMap_kept i v.val j).trans hj⟩⟩,
-    ((faceMap i).continuous.comp continuous_subtype_val).subtype_mk _⟩
+    continuous_induced_rng.2 ((faceMap i).continuous.comp continuous_subtype_val)⟩
 
 theorem belongs_on_ridges (σ : C(Dom (m+2),X))
     (faces : ∀ i j v,σ (faceMap i (faceMap j v))∈A) (v : ridges (m+2)) : σ v.val∈A := by
