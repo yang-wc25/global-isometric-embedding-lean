@@ -65,12 +65,12 @@ theorem registered_signed_groups_from_local_residual
     (htwo : ∀ u v : X, LinearIndependent ℝ ![u,v] →
       finrank ℝ (doubleStressKernel (measuredHeldForms basis B) u v)≤J)
     (hrank : let W := measuredHeldForms basis B
-      let D := measuredHeldResidual basis B (A.residual.domRestrict B.ker)
-      ∀ w : D.ker, w ≠ 0 → 97*n/100 ≤ finrank ℝ (kernelForm W D w).range)
+      let residualMap := measuredHeldResidual basis B (A.residual.domRestrict B.ker)
+      ∀ w : residualMap.ker, w ≠ 0 → 97*n/100 ≤ finrank ℝ (kernelForm W residualMap w).range)
     (hindices : let W := measuredHeldForms basis B
-      let D := measuredHeldResidual basis B (A.residual.domRestrict B.ker)
-      ∀ w : D.ker, w ≠ 0 → n/9 ≤ signedInertiaIndex (materialStressQuadratic W D w) 1 ∧
-        n/9 ≤ signedInertiaIndex (materialStressQuadratic W D w) (-1)) :
+      let residualMap := measuredHeldResidual basis B (A.residual.domRestrict B.ker)
+      ∀ w : residualMap.ker, w ≠ 0 → n/9 ≤ signedInertiaIndex (materialStressQuadratic W residualMap w) 1 ∧
+        n/9 ≤ signedInertiaIndex (materialStressQuadratic W residualMap w) (-1)) :
     let γ := fun i => pencilBasisCoordinates basis (terminalCovectorBasis A.primal) (β i)
     RegisteredMaterialGroupConclusion A j γ mask J b e l →
     ∃ a : InstalledPencilRows j (A.full j) (terminalCovectorBasis A.primal) A.held A.residual,
@@ -81,7 +81,7 @@ theorem registered_signed_groups_from_local_residual
   intro γ hselected
   let c := terminalCovectorBasis A.primal
   let W := measuredHeldForms c A.held
-  let D := measuredHeldResidual c A.held (A.residual.domRestrict A.held.ker)
+  let residualMap := measuredHeldResidual c A.held (A.residual.domRestrict A.held.ker)
   obtain ⟨hlo,hup,hgen,hcard,herase⟩ := measured_signed_label_inputs_change_basis
     basis c A.held β mask b e l hlow hupp hlabels hcount hsquares
   let e := pencilBasisCoordinates basis c
@@ -93,12 +93,14 @@ theorem registered_signed_groups_from_local_residual
       fin_cases i <;> rfl
     have hd : finrank ℝ (doubleStressKernel W u v) =
         finrank ℝ (doubleStressKernel (measuredHeldForms basis A.held) (e.symm u) (e.symm v)) := by
-      simpa only [e.apply_symm_apply] using
-        measuredDoubleKernelBasis_finrank basis c A.held (e.symm u) (e.symm v)
+      have hd' := measuredDoubleKernelBasis_finrank basis c A.held (e.symm u) (e.symm v)
+      rw [show pencilBasisCoordinates basis c (e.symm u) = u from e.apply_symm_apply u,
+          show pencilBasisCoordinates basis c (e.symm v) = v from e.apply_symm_apply v] at hd'
+      exact hd'
     exact hd.trans_le (htwo _ _ hi)
   have h₁ := measured_single_stress_kernel_bound_of_double_all_dimensions c A.held h₂
   let K := measuredResidualBasisEquiv basis c A.held (A.residual.domRestrict A.held.ker)
-  have h₃ (q : D.ker) (hq : q ≠ 0) : 97*n/100 ≤ finrank ℝ (kernelForm W D q).range := by
+  have h₃ (q : residualMap.ker) (hq : q ≠ 0) : 97*n/100 ≤ finrank ℝ (kernelForm W residualMap q).range := by
     obtain ⟨w,rfl⟩ := K.surjective q
     have hw : w ≠ 0 := fun hz => hq (hz ▸ K.map_zero)
     exact (hrank w hw).trans_eq
@@ -124,7 +126,7 @@ theorem registered_signed_groups_from_local_residual
     have h := measuredHeldBasisEquiv_signedIndex basis c A.held w.val sign
     change signedInertiaIndex (T w.val : LinearMap.BilinForm ℝ Cov).toQuadraticMap sign = _ at h
     rw [he] at h
-    change signedInertiaIndex (kernelForm W D (a.groupKernel τ)).toQuadraticMap sign = _ at h
+    change signedInertiaIndex (kernelForm W residualMap (a.groupKernel τ)).toQuadraticMap sign = _ at h
     rwa [a.groupForm] at h
   exact ⟨hgroups τ 1 (by rw [hindex]; exact hp),hgroups τ (-1) (by rw [hindex]; exact hn)⟩
 
@@ -157,7 +159,7 @@ theorem ae_registered_signed_groups_from_local_residual {raw J b e l : ℕ} {Z V
       let row := A z
       let basis := terminalCovectorBasis row.primal
       let W := measuredHeldForms basis row.held
-      let D := measuredHeldResidual basis row.held (row.residual.domRestrict row.held.ker)
+      let residualMap := measuredHeldResidual basis row.held (row.residual.domRestrict row.held.ker)
       let H := span ℝ (range (β s₀))
       s₀ ∈ O → read s₀ = basis.equivFun.toContinuousLinearEquiv.toContinuousLinearMap →
       (frame s₀).range = row.held.ker →
@@ -167,9 +169,9 @@ theorem ae_registered_signed_groups_from_local_residual {raw J b e l : ℕ} {Z V
       (∀ L : Finset Label, L.card=e → (∀ i ∈ L, mask s₀ i ≠ 0) →
         span ℝ (heldCubicSquare W H (measuredTerminalLabel (β s₀)) (mask s₀) '' (L : Set Label))=⊤) →
       (∀ x y : Cov, LinearIndependent ℝ ![x,y] → finrank ℝ (doubleStressKernel W x y) ≤ J) →
-      (∀ w : D.ker, w ≠ 0 → 97*n/100 ≤ finrank ℝ (kernelForm W D w).range) →
-      (∀ w : D.ker, w ≠ 0 → n/9 ≤ signedInertiaIndex (materialStressQuadratic W D w) 1 ∧
-        n/9 ≤ signedInertiaIndex (materialStressQuadratic W D w) (-1)) →
+      (∀ w : residualMap.ker, w ≠ 0 → 97*n/100 ≤ finrank ℝ (kernelForm W residualMap w).range) →
+      (∀ w : residualMap.ker, w ≠ 0 → n/9 ≤ signedInertiaIndex (materialStressQuadratic W residualMap w) 1 ∧
+        n/9 ≤ signedInertiaIndex (materialStressQuadratic W residualMap w) (-1)) →
       ∃ a : InstalledPencilRows j (row.full j) basis row.held row.residual,
         a.source=registeredStressCoordinates row.primal j ∧ a.target=row.split ∧ a.heldTensorEntries ∧
         ∃ hC : Function.Surjective (row.full j), ∀ τ : (row.full j).ker, τ ≠ 0 →
@@ -266,7 +268,7 @@ whole-rank bound. -/
 theorem registered_signed_groups_of_original_material
     (A : Data) (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
     (hmaterial : MaterialRankInertia IM g joint basic color count live active name)
-    (x : M) (omit : Deletion) (hg : ∀ i, MDifferentiableAt IM 𝓘(ℝ,ℝ) (g (basic i)) x)
+    (x : M) («omit» : Deletion) (hg : ∀ i, MDifferentiableAt IM 𝓘(ℝ,ℝ) (g (basic i)) x)
     (σ : StrongDual ℝ (TangentSpace IM x) ≃ₗ[ℝ] Cov) (chars : Matrix Label (Fin (n/20)) ℤ)
     (hdet : ∀ e : Fin (n/20) ↪ Label, ((chars.submatrix e id).map (Int.cast : ℤ → ℝ)).det≠0)
     (hcard : Fintype.card Label=4*n)
@@ -288,10 +290,10 @@ theorem registered_signed_groups_of_original_material
       let C := measuredHeldResidual basis A.held (A.residual.domRestrict A.held.ker)
       ∀ v : C.ker, v≠0 → 97*n/100≤finrank ℝ (kernelForm W C v).range)
     (hord : ∀ i, IsMeasuredSquare (terminalCovectorBasis A.primal) A.held
-      (σ (mvfderiv IM (g (live omit i)) x)))
-    (hsingle : ∀ i, ({i} : Finset _)∉(active omit).image name →
+      (σ (mvfderiv IM (g (live «omit» i)) x)))
+    (hsingle : ∀ i, ({i} : Finset _)∉(active «omit»).image name →
       IsMeasuredSquare (terminalCovectorBasis A.primal) A.held (σ (mvfderiv IM (g (joint i)) x)))
-    (hpair : ∀ i k, i≠k → color i=color k → ({i,k} : Finset _)∉(active omit).image name →
+    (hpair : ∀ i k, i≠k → color i=color k → ({i,k} : Finset _)∉(active «omit»).image name →
       IsMeasuredSquare (terminalCovectorBasis A.primal) A.held
         (σ (mvfderiv IM (g (joint i)) x)+σ (mvfderiv IM (g (joint k)) x))) :
     let β := fun i => σ (mvfderiv IM
@@ -314,7 +316,7 @@ theorem registered_signed_groups_of_original_material
   have hτ' : a.groupKernel τ≠0 := by
     intro hz
     exact hτ (a.groupKernel.injective (hz.trans a.groupKernel.map_zero.symm))
-  obtain ⟨hp,hn⟩ := measured_material_stress_inertia hmaterial x omit σ basis A.held C
+  obtain ⟨hp,hn⟩ := measured_material_stress_inertia hmaterial x «omit» σ basis A.held C
     hord hsingle hpair (a.groupKernel τ) hτ'
   rw [materialStressQuadratic,a.groupForm] at hp hn
   have hsize : n/9≤n/8 := by omega
@@ -325,7 +327,7 @@ bound. The one-direction estimate follows from symmetry of its held table. -/
 theorem registered_signed_groups_of_original_material_of_double
     (A : Data) (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
     (hmaterial : MaterialRankInertia IM g joint basic color count live active name)
-    (x : M) (omit : Deletion) (hg : ∀ i, MDifferentiableAt IM 𝓘(ℝ,ℝ) (g (basic i)) x)
+    (x : M) («omit» : Deletion) (hg : ∀ i, MDifferentiableAt IM 𝓘(ℝ,ℝ) (g (basic i)) x)
     (σ : StrongDual ℝ (TangentSpace IM x) ≃ₗ[ℝ] Cov) (chars : Matrix Label (Fin (n/20)) ℤ)
     (hdet : ∀ e : Fin (n/20) ↪ Label, ((chars.submatrix e id).map (Int.cast : ℤ → ℝ)).det≠0)
     (hcard : Fintype.card Label=4*n)
@@ -345,10 +347,10 @@ theorem registered_signed_groups_of_original_material_of_double
       let C := measuredHeldResidual basis A.held (A.residual.domRestrict A.held.ker)
       ∀ v : C.ker, v≠0 → 97*n/100≤finrank ℝ (kernelForm W C v).range)
     (hord : ∀ i, IsMeasuredSquare (terminalCovectorBasis A.primal) A.held
-      (σ (mvfderiv IM (g (live omit i)) x)))
-    (hsingle : ∀ i, ({i} : Finset _)∉(active omit).image name →
+      (σ (mvfderiv IM (g (live «omit» i)) x)))
+    (hsingle : ∀ i, ({i} : Finset _)∉(active «omit»).image name →
       IsMeasuredSquare (terminalCovectorBasis A.primal) A.held (σ (mvfderiv IM (g (joint i)) x)))
-    (hpair : ∀ i k, i≠k → color i=color k → ({i,k} : Finset _)∉(active omit).image name →
+    (hpair : ∀ i k, i≠k → color i=color k → ({i,k} : Finset _)∉(active «omit»).image name →
       IsMeasuredSquare (terminalCovectorBasis A.primal) A.held
         (σ (mvfderiv IM (g (joint i)) x)+σ (mvfderiv IM (g (joint k)) x))) :
     let β := fun i => σ (mvfderiv IM
@@ -360,7 +362,7 @@ theorem registered_signed_groups_of_original_material_of_double
         RegisteredSignedSheet A j a hC τ 1 β mask ∧ RegisteredSignedSheet A j a hC τ (-1) β mask := by
   have hone := measured_single_stress_kernel_bound_of_double
     (terminalCovectorBasis A.primal) A.held (by omega) htwo
-  exact registered_signed_groups_of_original_material A j hmaterial x omit hg σ chars hdet hcard
+  exact registered_signed_groups_of_original_material A j hmaterial x «omit» hg σ chars hdet hcard
     E₀ mask loss cost hn hcost hmask κ hκ hfloor hone htwo hrank hord hsingle hpair
 
 open scoped MeasureTheory in
@@ -404,20 +406,20 @@ theorem ae_registered_signed_groups_of_original_material {raw : ℕ} {Z V Slow V
       let basis := terminalCovectorBasis row.primal
       let x := point s₀
       let W := measuredHeldForms basis row.held
-      let D := measuredHeldResidual basis row.held (row.residual.domRestrict row.held.ker)
+      let residualMap := measuredHeldResidual basis row.held (row.residual.domRestrict row.held.ker)
       s₀ ∈ O → read s₀ = basis.equivFun.toContinuousLinearEquiv.toContinuousLinearMap →
-      (frame s₀).range = row.held.ker → ∀ omit : Deletion,
+      (frame s₀).range = row.held.ker → ∀ «omit» : Deletion,
       (∀ i, MDifferentiableAt IM 𝓘(ℝ,ℝ) (g (basic i)) x) →
       (Finset.univ.filter (fun i => mask s₀ i = 0)).card ≤ loss →
       (let jet := fun i => (g (basic i) x, basis.equivFun (σ s₀ (mvfderiv IM (g (basic i)) x)))
        ∀ L : Finset Label, L.card=(31*n+9)/10 → ∀ v : V₀, row.held (E₀ v)=0 →
          κ*‖v‖^2 ≤ ∑ i∈L, (mask s₀ i*dotProduct (optionalCharacterRows chars id jet i) (E₀ v))^2) →
       (∀ u v : Cov, LinearIndependent ℝ ![u,v] → finrank ℝ (doubleStressKernel W u v) ≤ J) →
-      (∀ w : D.ker, w ≠ 0 → 97*n/100 ≤ finrank ℝ (kernelForm W D w).range) →
-      (∀ i, IsMeasuredSquare basis row.held (σ s₀ (mvfderiv IM (g (live omit i)) x))) →
-      (∀ i, ({i} : Finset _) ∉ (active omit).image name →
+      (∀ w : residualMap.ker, w ≠ 0 → 97*n/100 ≤ finrank ℝ (kernelForm W residualMap w).range) →
+      (∀ i, IsMeasuredSquare basis row.held (σ s₀ (mvfderiv IM (g (live «omit» i)) x))) →
+      (∀ i, ({i} : Finset _) ∉ (active «omit»).image name →
         IsMeasuredSquare basis row.held (σ s₀ (mvfderiv IM (g (joint i)) x))) →
-      (∀ i k, i ≠ k → color i=color k → ({i,k} : Finset _) ∉ (active omit).image name →
+      (∀ i k, i ≠ k → color i=color k → ({i,k} : Finset _) ∉ (active «omit»).image name →
         IsMeasuredSquare basis row.held
           (σ s₀ (mvfderiv IM (g (joint i)) x) + σ s₀ (mvfderiv IM (g (joint k)) x))) →
       ∃ a : InstalledPencilRows j (row.full j) basis row.held row.residual,
@@ -436,15 +438,15 @@ theorem ae_registered_signed_groups_of_original_material {raw : ℕ} {Z V Slow V
   let s₀ := (m₀,second z)
   let row := A z
   let basis := terminalCovectorBasis row.primal
-  let D := measuredHeldResidual basis row.held (row.residual.domRestrict row.held.ker)
+  let residualMap := measuredHeldResidual basis row.held (row.residual.domRestrict row.held.ker)
   change s₀ ∈ O → _
-  intro hs hread hframe omit hg hloss hfloor htwo hrank hord hsingle hpair
+  intro hs hread hframe «omit» hg hloss hfloor htwo hrank hord hsingle hpair
   obtain ⟨hlo,hup,hgen,hcount,herase⟩ := physical_register_signed_inputs hmaterial (point s₀) hg
     (σ s₀) chars hdet hcard E₀ basis row.held (mask s₀) loss cost hsize hcost hloss κ hκ hfloor
   refine hchosen m₀ hm hs hread hframe hlo hup hgen hcount (fun L hL _ => herase L hL) htwo hrank ?_
   intro w hw
-  obtain ⟨hp,hm⟩ := measured_material_stress_inertia hmaterial (point s₀) omit (σ s₀) basis
-    row.held D hord hsingle hpair w hw
+  obtain ⟨hp,hm⟩ := measured_material_stress_inertia hmaterial (point s₀) «omit» (σ s₀) basis
+    row.held residualMap hord hsingle hpair w hw
   have hk : n/9 ≤ n/8 := by omega
   exact ⟨hk.trans hp,hk.trans hm⟩
 
