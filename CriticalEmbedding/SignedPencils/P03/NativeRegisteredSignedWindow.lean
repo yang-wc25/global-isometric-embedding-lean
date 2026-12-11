@@ -35,6 +35,10 @@ open scoped BigOperators Classical ContDiff Topology TensorProduct AtlasParamete
 
 section Actual
 
+set_option quotPrecheck false
+set_option synthInstance.maxHeartbeats 100000
+set_option maxHeartbeats 1200000
+
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 
 private local instance {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDimensional ℝ X] :
@@ -46,6 +50,19 @@ private local instance {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] {n : ℕ} {pos : 0<n}
+
+private local instance nrswTangentNorm (x : M) : NormedAddCommGroup (TangentSpace I x) :=
+  inferInstanceAs (NormedAddCommGroup E)
+private local instance nrswTangentSpace (x : M) : NormedSpace ℝ (TangentSpace I x) :=
+  inferInstanceAs (NormedSpace ℝ E)
+private local instance nrswTangentFinDim (x : M) : FiniteDimensional ℝ (TangentSpace I x) :=
+  inferInstanceAs (FiniteDimensional ℝ E)
+private local instance nrswDualNorm (x : M) : NormedAddCommGroup (StrongDual ℝ (TangentSpace I x)) :=
+  inferInstanceAs (NormedAddCommGroup (StrongDual ℝ E))
+private local instance nrswDualSpace (x : M) : NormedSpace ℝ (StrongDual ℝ (TangentSpace I x)) :=
+  inferInstanceAs (NormedSpace ℝ (StrongDual ℝ E))
+private local instance nrswDualFinDim (x : M) : FiniteDimensional ℝ (StrongDual ℝ (TangentSpace I x)) :=
+  inferInstanceAs (FiniteDimensional ℝ (StrongDual ℝ E))
 
 private local instance : CompactSpace Real.Angle := by
   letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
@@ -134,7 +151,7 @@ theorem nativeBasicRankWindow_signed_every_plateau (hn : 6400*(2048+1)≤n)
     (hsites : InstalledRewrittenSites (I := I) pos D.name raw choices ρ sf θ sw K O donor ds η)
     (hw : NativeBasicRankWindow D raw z mc ρ sf θ donor ds b₀ metric lo hi δ C code) :
     ∃ a κ : ℝ, 0<a ∧ 0<κ ∧ ∀ ε∈Ioc 0 a,
-      nativeTerminalScoreFloor D raw z mc ρ sf θ donor ds b₀ metric δ C code ε κ ∧
+      nativeTerminalScoreFloor D raw z mc ρ sf θ donor ds b₀ metric (lo := lo) (hi := hi) δ C code ε κ ∧
       ∀ (p : Paid) (c : D.atlas.centers), D.atlas.bump c p.1=1 →
         ∀ hx : p.1∈(extChartAt I (c : M)).source,
           nativeTerminalSignedInputs D raw z mc ρ sf θ donor ds b₀ δ C code ε p c hx ∧
@@ -179,7 +196,7 @@ theorem nativeBasicRankWindow_registered_signed_groups (hn : 6400*(2048+1)≤n)
     (hsites : InstalledRewrittenSites (I := I) pos D.name raw choices ρ sf θ sw K O donor ds η)
     (hw : NativeBasicRankWindow D raw z mc ρ sf θ donor ds b₀ metric lo hi δ C code) :
     ∃ a κ : ℝ, 0<a ∧ 0<κ ∧ ∀ ε∈Ioc 0 a,
-      nativeTerminalScoreFloor D raw z mc ρ sf θ donor ds b₀ metric δ C code ε κ ∧
+      nativeTerminalScoreFloor D raw z mc ρ sf θ donor ds b₀ metric (lo := lo) (hi := hi) δ C code ε κ ∧
       ∀ (p : Paid) (c : D.atlas.centers), D.atlas.bump c p.1=1 →
         ∀ (hx : p.1∈(extChartAt I (c : M)).source) (A : Data) (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)),
           A.held=nativeMeasuredTable D raw z mc ρ θ donor ds δ C code ε p
@@ -232,7 +249,7 @@ theorem nativeBasicRankWindow_registered_atlas_ae {T Ω : Type*} [MeasurableSpac
     (hsites : InstalledRewrittenSites (I := I) pos D.name raw choices ρ sf θ sw K O donor ds η)
     (hw : NativeBasicRankWindow D raw z mc ρ sf θ donor ds b₀ metric lo hi δ C code) :
     ∃ a κ : ℝ, 0<a ∧ 0<κ ∧ ∀ ε∈Ioc 0 a,
-      nativeTerminalScoreFloor D raw z mc ρ sf θ donor ds b₀ metric δ C code ε κ ∧
+      nativeTerminalScoreFloor D raw z mc ρ sf θ donor ds b₀ metric (lo := lo) (hi := hi) δ C code ε κ ∧
       ∀ (L : Set T) (mark : T → Paid) (center : T → D.atlas.centers)
         (chart : ∀ t, (mark t).1∈(extChartAt I (center t : M)).source),
         (∀ t∈L, D.atlas.bump (center t) (mark t).1=1) →
