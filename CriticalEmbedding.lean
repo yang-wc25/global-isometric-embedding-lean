@@ -534,6 +534,69 @@ theorem _root_.CriticalEmbedding.Endpoint.charged_grid_measured_positions
 
 #print axioms CriticalEmbedding.Endpoint.charged_grid_measured_positions
 
+private theorem primary_positions_ext {Θ : Type*} {P Q : GlobalSamplingPrimary Θ n M}
+    (re : P.realPosition = Q.realPosition) (im : P.imagPosition = Q.imagPosition) : P = Q := by
+  cases P with
+  | mk a b sa sb =>
+    cases Q with
+    | mk c d sc sd =>
+      change a = c at re
+      change b = d at im
+      subst c
+      subst d
+      rfl
+
+/-- Read the original angular labels with their actual site-dependent
+types. Moving the spatial mass into the atomic law preserves the two
+position fields, including all cutoffs and the order of repeated nodes. -/
+theorem _root_.CriticalEmbedding.Endpoint.charged_site_product_positions
+    {I₁ : Type*} [Fintype I₁] {angle : I₁ → Type*}
+    [∀ i, MeasurableSpace (angle i)] {law₁ : ∀ i, Measure (angle i)} {points : I₁ → ℕ}
+    (atoms : ∀ i, Fin (points i) → OriginalAngularAtoms (law₁ i))
+    (G : ∀ i, Fin (points i) → GlobalSamplingPrimary (angle i) n M)
+    (space : ∀ i, Fin (points i) → ℝ) (nn : ∀ i l, 0 ≤ space i l) :
+    let layout := Σ j : (Σ i : I₁, Fin (points i)), Fin 1 × Fin (atoms j.1 j.2).count
+    let num := Fintype.card layout
+    let enum : Fin num ≃ layout := (Fintype.equivFin layout).symm
+    let rawAt := fun a : layout ↦ (G a.1.1 a.1.2).select (atoms a.1.1 a.1.2).point
+    let mass := fun j : Fin num ↦
+      space (enum j).1.1 (enum j).1.2 * (atoms (enum j).1.1 (enum j).1.2).weight (enum j).2.2
+    let chosen := fun a : layout ↦ (atoms a.1.1 a.1.2).positions
+      ((G a.1.1 a.1.2).reweight (fun _ ↦ space a.1.1 a.1.2))
+    let raw : GlobalSamplingPrimary (Fin num) n M :=
+      ⟨fun j ↦ (rawAt (enum j)).realPosition (enum j).2.2,
+       fun j ↦ (rawAt (enum j)).imagPosition (enum j).2.2,
+       fun j ↦ (rawAt (enum j)).realSmooth (enum j).2.2,
+       fun j ↦ (rawAt (enum j)).imagSmooth (enum j).2.2⟩
+    let flat : GlobalSamplingPrimary (Fin num) n M :=
+      ⟨fun j ↦ (chosen (enum j)).realPosition (enum j).2.2,
+       fun j ↦ (chosen (enum j)).imagPosition (enum j).2.2,
+       fun j ↦ (chosen (enum j)).realSmooth (enum j).2.2,
+       fun j ↦ (chosen (enum j)).imagSmooth (enum j).2.2⟩
+    (fixedLabelCells num).positions (primaryAtomicLaw mass) id raw = flat := by
+  intro layout num enum rawAt mass chosen raw flat
+  have nonneg : ∀ a, 0 ≤ mass a := fun j ↦
+    mul_nonneg (nn _ _) ((atoms (enum j).1.1 (enum j).1.2).positive (enum j).2.2).le
+  have weights : (fixedLabelCells num).weight (primaryAtomicLaw mass) = mass :=
+    funext (primaryAtomicLaw_cell_weight mass nonneg)
+  unfold MeanSamplingCells.positions
+  rw [weights]
+  apply primary_positions_ext
+  · funext j
+    let a := enum j
+    let w := (atoms a.1.1 a.1.2).weight a.2.2
+    let v := (rawAt a).realPosition a.2.2
+    change Real.sqrt (space a.1.1 a.1.2*w) • v = Real.sqrt w • (Real.sqrt (space a.1.1 a.1.2) • v)
+    rw [Real.sqrt_mul (nn _ _),mul_smul,smul_comm]
+  · funext j
+    let a := enum j
+    let w := (atoms a.1.1 a.1.2).weight a.2.2
+    let v := (rawAt a).imagPosition a.2.2
+    change Real.sqrt (space a.1.1 a.1.2*w) • v = Real.sqrt w • (Real.sqrt (space a.1.1 a.1.2) • v)
+    rw [Real.sqrt_mul (nn _ _),mul_smul,smul_comm]
+
+#print axioms CriticalEmbedding.Endpoint.charged_site_product_positions
+
 /-- Transport the same cover, including both charged constants, across an
 identification of full labelled weights. -/
 private theorem transport_primary_cover
