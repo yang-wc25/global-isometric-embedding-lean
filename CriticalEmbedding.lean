@@ -465,6 +465,42 @@ def _root_.CriticalEmbedding.Endpoint.SampledPrimaryCosts.charged_spatial_moment
 
 #print axioms CriticalEmbedding.Endpoint.SampledPrimaryCosts.charged_spatial_moments
 
+private theorem split_primary_mass {Θ : Type*} (G : GlobalSamplingPrimary Θ n M)
+    (space density strength : ℝ) (hs : 0 ≤ space) :
+    G.reweight (fun _ ↦ space*density*strength) =
+      (G.reweight (fun _ ↦ 1*density*strength)).reweight (fun _ ↦ space) := by
+  cases G with
+  | mk re im sre sim =>
+    simp only [GlobalSamplingPrimary.reweight,one_mul,mul_assoc,Real.sqrt_mul hs,mul_smul]
+
+/-- Separate the lattice mass from a charged Gaussian at its original
+center. Keeping the unit-space primary leaves the sheet density, material
+amplitude and solved intensity in the sampled field. -/
+theorem _root_.CriticalEmbedding.Endpoint.charged_grid_spatial_mass
+    {ι : Type*} [Fintype ι] {h : ℕ}
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {site : MixedPhysicalSite Key ι n M} {owner : M → ι}
+    {tensor : S ≃ₗ[ℝ] SymmetricSquare X} {metric : S ≃L[ℝ] StrongDual ℝ S} {H : ι → Type*}
+    {law : ∀ i, H i → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : ∀ i, H i → ∀ k, Set (NativeMarkSource 96 k)} {r : ℝ}
+    (R : ∀ x : M, OriginalSpatialSiteRoom (h:=h) site (owner x) tensor metric (law (owner x)) (body (owner x)) r x)
+    (E₀ : ReachedGaussianPartition R) (order p : ℕ) (C : ℝ) {stage : ℕ}
+    (par : PhysicalFeedbackParameters n stage) {x : ℝ}
+    (band : x = blockExponent stage ∨ x = blockExponent stage+2*par.β)
+    (i : ↥E₀.labels) (d : ℝ) (hd : 0 < d) (step : {s : ℝ // 0 < s})
+    (l : Fin (Fintype.card (E₀.chargedGridIndex R i step))) :
+    let a := (Fintype.equivFin (E₀.chargedGridIndex R i step)).symm l
+    let c := physicalLatticeSite (step:ℝ) a.2.val
+    E₀.chargedGridPrimary R order p C par band i d step l =
+      (E₀.chargedBandPrimary R order p C par band i a.1 d 1 c).reweight
+        (fun _ ↦ ((step:ℝ)/d)^n) := by
+  intro a c
+  exact split_primary_mass _ (((step:ℝ)/d)^n) ((R i.val).packet.density a.1 : ℝ)
+    (max 0 (E₀.actualStrength R order p C i a.1 d c))
+    (pow_nonneg (div_nonneg step.property.le hd.le) n)
+
+#print axioms CriticalEmbedding.Endpoint.charged_grid_spatial_mass
+
 /-- Transport the same cover, including both charged constants, across an
 identification of full labelled weights. -/
 private theorem transport_primary_cover
