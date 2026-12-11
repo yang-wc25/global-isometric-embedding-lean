@@ -14,6 +14,9 @@ strictly on chains.
 
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 750000
 
 namespace CriticalEmbedding.Coefficients.FiniteNormalChainCarriers
 
@@ -34,19 +37,18 @@ def between (i j : I) : Comparison (A i) (A j) where
   hom k := (legs i).hom k-(legs j).hom k
   at_zero := by
     intro x
-    change _ ((legs i).hom 0 x-(legs j).hom 0 x)=_
+    simp only [LinearMap.sub_apply]
     rw [map_sub,(legs i).at_zero,(legs j).at_zero]
     abel
   at_succ := by
     intro k x
-    change _ ((legs i).hom (k+1) x-(legs j).hom (k+1) x)=
-      _-_-((legs i).hom k (SignedSingular.boundary τ k x)-(legs j).hom k (SignedSingular.boundary τ k x))
+    simp only [LinearMap.sub_apply]
     rw [map_sub,(legs i).at_succ,(legs j).at_succ]
     abel
 
 theorem triangle (i j l : I) (k : ℕ) (u : ChainGroup τ k) :
     (between legs i j).hom k u+(between legs j l).hom k u=(between legs i l).hom k u := by
-  change (_-_)+(_-_)=_-_
+  simp only [between, LinearMap.sub_apply]
   abel
 
 end Signs
@@ -55,7 +57,7 @@ section RestrictedCover
 
 open SignedNormalCharts
 variable {B : TopCat.{0}} {J₀ : Type} {L : B → Type} [∀ b,AddCommGroup (L b)]
-  (T : IntegralOrientationCover.Atlas (ι := J₀) L) (j₀ : J₀)
+  (T : IntegralOrientationCover.Atlas («ι» := J₀) L) (j₀ : J₀)
 
 private def coverProjection : Sheets T j₀ ⟶ B :=
   base T j₀ ≫ TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩
@@ -84,7 +86,7 @@ variable {P Z : Type} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensio
 
 local notation "Target" => originalPair J U t u
 local notation "TargetBase" => TopCat.of (Base (F := K) (a := a) t)
-local notation "D" i => normalEquiv (H i) J (same_actual (H i) J U (good i) other)
+local notation:max "D" i:arg => normalEquiv (H i) J (same_actual (H i) J U (good i) other)
 
 def sourceClass (i : I) : Group (normalPair (Y i)) c :=
   ((integral c).mapIso (normalLinearIso (D i))).inv h
@@ -94,7 +96,7 @@ theorem sourceClass_read (i : I) :
   congrArg (fun m : Group (normalPair Z) c ⟶ Group (normalPair Z) c => m h)
     (((integral c).mapIso (normalLinearIso (D i))).inv_hom_id)
 
-local notation "h₀" i => sourceClass Y H J U good other c h i
+local notation:max "h₀" i:arg => sourceClass Y H J U good other c h i
 
 structure Rectangle (i : I) where
   s : ℝ
@@ -111,6 +113,7 @@ structure Rectangle (i : I) where
       (original (H i) U (good i) τ p χ pfix opp c pos (dims i) (h₀ i) r_pos box))
       (original J U other τ q χ qfix opp c pos dim h hu targetBox))
 
+include ht in
 theorem rectangles (N : Set P) (atN : N∈𝓝 a) (i : I) :
     ∃ b : Rectangle Y H J U good other c pos dims dim hu targetBox h i,patch (H i) b.s b.r⊆N := by
   obtain ⟨s,r,hs,hr,box,sub,inside,all⟩ :=
@@ -128,12 +131,12 @@ theorem rectangles (N : Set P) (atN : N∈𝓝 a) (i : I) :
   change (fullIso J U other t u ht hu targetBox c).hom ((integral c).map j (classOf _ c (atVertex A σ)))=
     (integral c).map (normalLinear (D i)) ((fullIso (H i) U (good i) s r hs hr box c).hom (classOf _ c (atVertex A σ))) at equal
   rw [equal,fullIso_hom,fullIso_hom,read_vertex (H i) U (good i) τ p χ pf opp c pos (dims i) (h₀ i) hr box,
-    map_smul,sourceClass_read Y H J U good other c h i]
+    map_zsmul,sourceClass_read Y H J U good other c h i]
   exact (read_vertex J U other τ q χ qf opp c pos dim h hu targetBox σ).symm
 
 variable (N : Set P) (atN : N∈𝓝 a)
 
-local notation "chooseRect" i => (rectangles Y H J U good other c pos dims dim ht hu targetBox h N atN i).choose
+local notation:max "chooseRect" i:arg => Exists.choose (rectangles Y H J U good other c pos dims dim ht hu targetBox h N atN i)
 
 /-- A single open original neighborhood lies in every actual carrier,
 also for the empty family of input charts. -/
@@ -157,36 +160,39 @@ theorem common_target : W⊆patch J t u := fun _ hw => interior_subset hw.2.1
 
 local notation "BaseDisc" => TopCat.of {p : P // p∈W ∧ p∉U}
 
+private def firstCoordinate {A B C₁ E₁ : Type} [TopologicalSpace A] [TopologicalSpace B]
+    [TopologicalSpace C₁] [TopologicalSpace E₁] (e : A ≃ₜ B × C₁) (f : C(E₁,A)) :
+    C(E₁,B) :=
+  ⟨fun x ↦ (e (f x)).1, continuous_fst.comp (e.continuous.comp f.continuous)⟩
+
 def sourceBase (i : I) : BaseDisc ⟶ TopCat.of (Base (F := F i) (a := a) (chooseRect i).s) := by
   let b := chooseRect i
   have small := common_into Y H J U good other c pos dims dim ht hu targetBox h N atN i
   let incl : C(BaseDisc,patch (H i) b.s b.r) :=
-    ⟨fun p => ⟨p.val,small p.property.1⟩,continuous_subtype_val.subtype_mk _⟩
-  exact TopCat.ofHom ((ContinuousMap.fst _ _).comp
-    ((productCoordinates (H i) b.s b.r b.box).toContinuousMap.comp incl))
+    ⟨fun p => ⟨p.val,small p.property.1⟩,continuous_subtype_val.subtype_mk (fun p₀ : BaseDisc => small p₀.property.1)⟩
+  exact TopCat.ofHom (firstCoordinate (productCoordinates (H i) b.s b.r b.box) incl)
 
 def targetBase : BaseDisc ⟶ TargetBase := by
   have small := common_target Y H J U good other c pos dims dim ht hu targetBox h N atN
   let incl : C(BaseDisc,patch J t u) :=
-    ⟨fun p => ⟨p.val,small p.property.1⟩,continuous_subtype_val.subtype_mk _⟩
-  exact TopCat.ofHom ((ContinuousMap.fst _ _).comp
-    ((productCoordinates J t u targetBox).toContinuousMap.comp incl))
+    ⟨fun p => ⟨p.val,small p.property.1⟩,continuous_subtype_val.subtype_mk (fun p₀ : BaseDisc => small p₀.property.1)⟩
+  exact TopCat.ofHom (firstCoordinate (productCoordinates J t u targetBox) incl)
 
-local notation "p" i => sourceBase Y H J U good other c pos dims dim ht hu targetBox h N atN i
+local notation:max "p" i:arg => sourceBase Y H J U good other c pos dims dim ht hu targetBox h N atN i
 local notation "q" => targetBase Y H J U good other c pos dims dim ht hu targetBox h N atN
 
 variable {X : TopCat.{0}} (τ : X ⟶ X) (sq : τ ≫ τ=𝟙 X) (free : ∀ x : X,τ x≠x)
   (χ : C(X,Sheet)) (opp : ∀ x,χ (τ x)=flip (χ x))
-  (π : X ⟶ BaseDisc) (fix : ∀ x,π (τ x)=π x)
+  («π» : X ⟶ (TopCat.of {p₀ : P // p₀∈(common Y H J U good other c pos dims dim ht hu targetBox h N atN) ∧ p₀∉U})) (fix : ∀ x,«π» (τ x)=«π» x)
 
-def actualLeg (i : I) := (chooseRect i).agreement X τ sq free χ opp (π ≫ p i) (π ≫ q)
+def actualLeg (i : I) := (chooseRect i).agreement X τ sq free χ opp («π» ≫ p i) («π» ≫ q)
   (fun x => congrArg (p i) (fix x)) (fun x => congrArg (q) (fix x)) |>.some
 
 /-- The local operators use the original coordinates of the same
 discriminant point. The face comparison is integer linear, strictly
 transitive on triples and antisymmetric on the two orientation lifts. -/
 theorem actual_triangle (i j l : I) (k : ℕ) (z : ChainGroup τ k) :
-    let legs := actualLeg Y H J U good other c pos dims dim ht hu targetBox h N atN τ sq free χ opp π fix
+    let legs := actualLeg Y H J U good other c pos dims dim ht hu targetBox h N atN τ sq free χ opp «π» fix
     (between legs i j).hom k z+(between legs j l).hom k z=(between legs i l).hom k z := by
   intro legs
   exact triangle legs i j l k z
@@ -195,8 +201,8 @@ section Cover
 
 open SignedNormalCharts
 
-variable {J₀ : Type} {L : BaseDisc → Type} [∀ b,AddCommGroup (L b)]
-  (T : IntegralOrientationCover.Atlas (ι := J₀) L) (j₀ : J₀)
+variable {J₀ : Type} {L : (TopCat.of {p₀ : P // p₀∈(common Y H J U good other c pos dims dim ht hu targetBox h N atN) ∧ p₀∉U}) → Type} [∀ b,AddCommGroup (L b)]
+  (T : IntegralOrientationCover.Atlas («ι» := J₀) L) (j₀ : J₀)
 
 def chartLegs := actualLeg Y H J U good other c pos dims dim ht hu targetBox h N atN
   (deck T j₀) (cover_square T j₀) (cover_free T j₀) (sign T j₀) (flip_chart T j₀)
