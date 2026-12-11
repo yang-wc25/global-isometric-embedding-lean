@@ -1,0 +1,170 @@
+name: Lean 4.35 Native Build Worker (Issue #217)
+
+on:
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "Commit SHA or ref (default: origin/main)"
+        required: false
+        default: "origin/main"
+      targets:
+        description: "Comma/space separated Lean targets (max 2)"
+        required: true
+      axioms:
+        description: "Optional declaration names for #print axioms"
+        required: false
+        default: ""
+      allow_top:
+        description: "Allow top-level guarded targets"
+        required: false
+        default: "false"
+      comment_id:
+        description: "Optional Issue #217 comment id to reply to"
+        required: false
+        default: "0"
+
+permissions:
+  contents: write
+  issues: write
+  actions: read
+
+jobs:
+  route:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.issue.number == 217 &&
+       !contains(github.event.comment.body, 'Native Build Receipt') &&
+       (contains(github.event.comment.body, '/gh-build') ||
+        contains(github.event.comment.body, '/colab-build')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      run: ${{ steps.decide.outputs.run }}
+      reason: ${{ steps.decide.outputs.reason }}
+      commit_sha: ${{ steps.decide.outputs.commit_sha }}
+      comment_id: ${{ steps.decide.outputs.comment_id }}
+    steps:
+      - name: Shallow checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Route request
+        id: decide
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python3 scripts/gh_lean_worker.py route --mode dispatch --spec-out /tmp/spec.json \
+              --commit "${{ inputs.commit }}" \
+              --targets "${{ inputs.targets }}" \
+              --axioms "${{ inputs.axioms }}" \
+              --allow-top "${{ inputs.allow_top }}" \
+              --comment-id "${{ inputs.comment_id }}"
+          else
+            python3 scripts/gh_lean_worker.py route --mode comment --spec-out /tmp/spec.json
+          fi
+      - name: Upload spec
+        if: steps.decide.outputs.run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-spec-${{ github.run_id }}
+          path: /tmp/spec.json
+          retention-days: 1
+
+  verify:
+    needs: route
+    if: needs.route.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - name: Free runner disk space (~25 GB)
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/local/.ghcup /usr/share/swift || true
+          df -h /
+
+      - name: Checkout main (for scripts and lake config)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Bind-mount workspace at /content/repo for Colab-compatible Lake traces
+        run: |
+          sudo mkdir -p /content/repo
+          sudo mount --bind "$GITHUB_WORKSPACE" /content/repo
+          git config --global --add safe.directory /content/repo
+          ls -la /content/repo/lakefile.lean
+
+      - name: Download build spec
+        uses: actions/download-artifact@v4
+        with:
+          name: build-spec-${{ github.run_id }}
+          path: /tmp
+
+      - name: Cache elan Lean 4.35.0 toolchain
+        id: cache-elan
+        uses: actions/cache@v4
+        with:
+          path: ~/.elan
+          key: elan-v4.35.0-${{ hashFiles('lean-toolchain') }}
+
+      - name: Install elan & Lean 4.35.0 if cache miss
+        if: steps.cache-elan.outputs.cache-hit != 'true'
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain "$(cat lean-toolchain | tr -d '[:space:]')"
+
+      - name: Ensure elan on PATH
+        run: echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Cache .lake/packages (Mathlib + globalEmbedding)
+        id: cache-pkgs
+        uses: actions/cache@v4
+        with:
+          path: .lake/packages
+          key: lake-pkgs-v1-${{ hashFiles('lake-manifest.json') }}
+
+      - name: Fetch Mathlib cache & build globalEmbedding if packages cache miss
+        if: steps.cache-pkgs.outputs.cache-hit != 'true'
+        working-directory: /content/repo
+        run: |
+          lake exe cache get || true
+          lake build GlobalEmbedding MainTheorem || true
+
+      - name: Restore CriticalEmbedding .lake/build cache (Actions Cache -> Release fallback)
+        id: cache-ce
+        uses: actions/cache/restore@v4
+        with:
+          path: .lake/build
+          key: ce-build-v1-${{ github.sha }}
+          restore-keys: |
+            ce-build-v1-
+
+      - name: Seed from unified Draft Release if .lake/build cold
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        working-directory: /content/repo
+        run: |
+          CNT=$(find .lake/build/lib/lean/CriticalEmbedding -name '*.olean' 2>/dev/null | wc -l || echo 0)
+          echo "Existing CriticalEmbedding .olean count: $CNT"
+          if [ "$CNT" -lt 1000 ]; then
+            sudo apt-get -qq update && sudo apt-get -qq install -y zstd
+            python3 scripts/gh_lean_worker.py download-release --tag olean-cache-unified --asset ce_build_unified.tar.zst --out /tmp/ce_build_unified.tar.zst
+            tar -I 'zstd -d -T0' -xf /tmp/ce_build_unified.tar.zst -C /content/repo
+            rm -f /tmp/ce_build_unified.tar.zst
+            echo "After release restore .olean count: $(find .lake/build/lib/lean/CriticalEmbedding -name '*.olean' 2>/dev/null | wc -l)"
+          fi
+
+      - name: Fetch target commit and execute native Lean 4.35 build + publish receipt
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_BUDGET_SEC: "2700"
+        working-directory: /content/repo
+        run: |
+          SHA="${{ needs.route.outputs.commit_sha }}"
+          git fetch --depth=1 origin "$SHA" || git fetch origin "+refs/heads/*:refs/remotes/origin/*" "+refs/pull/*/head:refs/remotes/origin/pr/*"
+          python3 scripts/gh_lean_worker.py build --repo /content/repo --spec /tmp/spec.json
+
+      - name: Unmount /content/repo cleanly
+        if: always()
+        run: sudo umount /content/repo || true
