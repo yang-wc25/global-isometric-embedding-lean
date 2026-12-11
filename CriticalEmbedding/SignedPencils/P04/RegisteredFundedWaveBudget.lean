@@ -1,4 +1,6 @@
 import CriticalEmbedding.SignedPencils.P04.RegisteredCarriedPulseBudget
+import CriticalEmbedding.SignedPencils.P04.RegisteredFundedHeldWaves
+import CriticalEmbedding.SignedPencils.P04.RegisteredPulseRange
 
 /-! # A common derivative tolerance for all funded primitive waves
 
@@ -13,12 +15,12 @@ namespace CriticalEmbedding.SignedPencils.P04
 
 open Module Set Filter Topology GlobalEmbedding.Paper GlobalEmbedding.Upgrade
 open CriticalEmbedding.Endpoint CriticalEmbedding.Incidence CriticalEmbedding.Coefficients.Continuation
-open CriticalEmbedding.SignedPencils.P03
+open CriticalEmbedding.Coefficients CriticalEmbedding.SignedPencils.P03
 open scoped BigOperators Classical ContDiff
 
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 variable {n : ℕ} {I J : Type*} [Fintype I] [Fintype J]
-local notation "Idx" => Fin ((n+1).choose 2)
+local notation "Idx" => Fin (Nat.choose (n+1) 2)
 local notation "Cov" => StrongDual ℝ (Eu n)
 
 /-- Contraction of a scaled covector square with the actual ordered
@@ -27,9 +29,11 @@ def registeredWeightedPrimitiveSquare (b : Basis (Fin n) ℝ (Eu n)) (h : Idx) (
   registeredPrimitiveMatrixRead (Pi.single h 1) (fun i j => g*(ξ (b i)*ξ (b j)))
 
 private theorem weighted_square_smooth {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
-    (b : Basis (Fin n) ℝ (Eu n)) (h : Idx) (D : Set Z) (g : Z → ℝ) (ξ : Z → Cov)
-    (hg : ContDiffOn ℝ ∞ g D) (hξ : ContDiffOn ℝ ∞ ξ D) :
-    ContDiffOn ℝ ∞ (fun z => registeredWeightedPrimitiveSquare b h (g z) (ξ z)) D := by
+    (b : Basis (Fin n) ℝ (Eu n)) (h : Idx) («D» : Set Z) (g : Z → ℝ) (ξ : Z → Cov)
+    (hg : ContDiffOn ℝ ∞ g «D») (hξ : ContDiffOn ℝ ∞ ξ «D») :
+    ContDiffOn ℝ ∞ (fun z => registeredWeightedPrimitiveSquare b h (g z) (ξ z)) «D» := by
+  change ContDiffOn ℝ ∞ (fun z => ∑ i, ∑ j, g z * (ξ z (b i) * ξ z (b j)) *
+    materialStressEntries n (Pi.single h 1) i j) «D»
   apply ContDiffOn.sum
   intro i _
   apply ContDiffOn.sum
@@ -79,8 +83,14 @@ theorem registered_funded_wave_compact_budget (b : Basis (Fin n) ℝ (Eu n)) (K 
   intro r s hpos hs narrow ratio c y hy i h p x W jet row
   have use := good r s hpos hs narrow ratio (i,h) x hy
   have nbh := op.mem_nhds (inside hy)
+  have hpulse : DifferentiableAt ℝ pulse x := (hp.contDiffAt nbh).differentiableAt (by simp)
+  have hratio : DifferentiableAt ℝ (fun z => pulse z / r) x := by
+    rw [show (fun z => pulse z / r) = pulse * (fun _ => r⁻¹) by
+      funext z
+      exact div_eq_mul_inv (pulse z) r]
+    exact hpulse.mul (differentiableAt_const (r⁻¹))
   have arg : DifferentiableAt ℝ (fun z : Eu n => (z,pulse z/r)) x :=
-    differentiableAt_id.prodMk (((hp.contDiffAt nbh).differentiableAt (by simp)).div_const r)
+    differentiableAt_id.prodMk hratio
   have oldReg : DifferentiableAt ℝ (old i h r) x :=
     (((hd (i,h)).contDiffAt ((op.prod isOpen_univ).mem_nhds ⟨inside hy,mem_univ _⟩)).differentiableAt
       (by simp)).comp x arg

@@ -1,4 +1,5 @@
 import CriticalEmbedding.SignedPencils.P04.RegisteredHeldWaveJet
+import CriticalEmbedding.SignedPencils.P04.CarriedNamedHeldRows
 import CriticalEmbedding.SignedPencils.P03.PhysicalMasterTensorRows
 
 /-! # Every funded primitive held column in the physical chart
@@ -47,10 +48,12 @@ private theorem held_diagonal_material (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Fi
     f.gain C (registeredFundedPosition names i) y*f.modelWeight C (registeredFundedPosition names i) y)=_
   refine Fin.lastCases ?_ (fun a => ?_) i
   · have h := recipeTerminalFrame_pulse names data χ C inv point axes accel y
+    simp only [registeredFundedPosition, Fin.lastCases_last]
     change (if f.kind (recipePulseIndex names)=.ordinary then 1 else
       f.gain C (recipePulseIndex names) y*f.modelWeight C (recipePulseIndex names) y)=_
-    rw [h.1,h.2.2]
-    simp [OldFrame.gain,h.1]
+    have hk : f.kind (recipePulseIndex names) = .pulse := h.1
+    rw [hk,h.2.2]
+    simp [OldFrame.gain,hk]
   · simp [f,registeredFundedPosition,recipeTerminalFrame,recipeKind]
 
 theorem carried_held_primitive_waves {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
@@ -122,8 +125,8 @@ theorem carried_held_primitive_waves {S : Type*} [NormedAddCommGroup S] [InnerPr
     let mat := physicalRowMatrix b₀ j row
     let M₀ : Matrix (Fin n) (Fin n) ℝ := fun a b => diag i x * (cov i x (b₀ a)*cov i x (b₀ b))
     let wave := fun (e : Fin l × Fin 3) => -Real.cos (φ i e x/(w.scale:ℝ))
-    let CM := fun (e : Fin l × Fin 3) => (fun a b => weight i e x *
-      (fderiv ℝ (φ i e) x (b₀ a)*fderiv ℝ (φ i e) x (b₀ b)) : Matrix (Fin n) (Fin n) ℝ)
+    let CM : Fin l × Fin 3 → Matrix (Fin n) (Fin n) ℝ := fun e a b => weight i e x *
+      (fderiv ℝ (φ i e) x (b₀ a)*fderiv ℝ (φ i e) x (b₀ b))
     have hdiag := held_diagonal_material names data χ inv w.point axes accel w.C y (order i)
     have eqM : mat=M₀+∑ e, wave e • CM e := by
       ext a b
