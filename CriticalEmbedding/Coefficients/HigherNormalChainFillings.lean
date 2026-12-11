@@ -47,16 +47,29 @@ private structure Stage (k : ℕ) where
 variable (square : τ ≫ τ=𝟙 X) (free : ∀ x : X,τ x≠x)
   (off : ∀ k,IsZero (Group P (d+k)))
 
+/-- Apply the signed filling to the chosen integer actions on its two chain groups. -/
+private def liftFilling {M N : Type*} [AddCommGroup M] [AddCommGroup N]
+    [mM : Module ℤ M] [mN : Module ℤ N] {k : ℕ}
+    (d : M →ₗ[ℤ] N) (z : ChainGroup τ k →ₗ[ℤ] N)
+    (fill : ∀ σ : Simplex X k, ∃ a : M, d a = z (projection τ k (atom σ))) :
+    {t : ChainGroup τ k →ₗ[ℤ] M // ∀ x, d (t x) = z x} := by
+  have hm : mM = AddCommGroup.toIntModule M := Subsingleton.elim _ _
+  have hn : mN = AddCommGroup.toIntModule N := Subsingleton.elim _ _
+  subst mM
+  subst mN
+  exact ⟨SignedSimplexFillings.lifted τ square free d z fill,
+    SignedSimplexFillings.lifted_boundary τ square free d z fill⟩
+
 private def start : Stage A 0 := by
-  let D := ((relative P).d (d+1) d).hom
-  have fill (σ : Simplex X 0) : ∃ w,D w=A.value 0 (projection τ 0 (atom σ)) :=
+  let «D» := ((relative P).d (d+1) d).hom
+  have fill (σ : Simplex X 0) : ∃ w,«D» w=A.value 0 (projection τ 0 (atom σ)) :=
     fill_of_vanishing P d (off 0) ⟨_,A.at_zero _⟩
-  let h := SignedSimplexFillings.lifted τ square free D (A.value 0) fill
-  refine ⟨h,0,?_,fun _ => rfl⟩
+  let h := liftFilling (τ := τ) (square := square) (free := free) «D» (A.value 0) fill
+  refine ⟨h.val,0,?_,fun _ => rfl⟩
   intro x
-  change D (h x)=A.value 0 x-sign • (0 : (relative P).X d)
+  change «D» (h.val x)=A.value 0 x-sign • (0 : (relative P).X d)
   rw [smul_zero,sub_zero]
-  exact SignedSimplexFillings.lifted_boundary τ square free D _ fill x
+  exact h.property x
 
 private def next (k : ℕ) (s : Stage A k) : Stage A (k+1) := by
   let prev := s.term.comp (SignedSingular.boundary τ k)
@@ -64,16 +77,16 @@ private def next (k : ℕ) (s : Stage A k) : Stage A (k+1) := by
   have closed (x : ChainGroup τ (k+1)) : (relative P).d (d+k+1) (d+k) (z x)=0 := by
     change (relative P).d (d+k+1) (d+k)
       (A.value (k+1) x-sign • s.term (SignedSingular.boundary τ k x))=0
-    rw [map_sub,map_smul,A.at_succ,s.formula,s.on_boundaries,smul_zero,sub_zero,sub_self]
-  let D := ((relative P).d (d+k+2) (d+k+1)).hom
-  have fill (σ : Simplex X (k+1)) : ∃ w,D w=z (projection τ (k+1) (atom σ)) := by
+    rw [map_sub,map_zsmul,A.at_succ,s.formula,s.on_boundaries,smul_zero,sub_zero,sub_self]
+  let «D» := ((relative P).d (d+k+2) (d+k+1)).hom
+  have fill (σ : Simplex X (k+1)) : ∃ w,«D» w=z (projection τ (k+1) (atom σ)) := by
     let x := projection τ (k+1) (atom σ)
     let cycle : Cycle P (d+k+1) := ⟨z x,by
       change (relative P).d (d+k+1) (d+k+1-1) (z x)=0
       simpa only [Nat.add_sub_cancel] using closed x⟩
     exact fill_of_vanishing P (d+k+1) (off (k+1)) cycle
-  let h := SignedSimplexFillings.lifted τ square free D z fill
-  refine ⟨h,prev,fun x => SignedSimplexFillings.lifted_boundary τ square free D z fill x,?_⟩
+  let h := liftFilling (τ := τ) (square := square) (free := free) «D» z fill
+  refine ⟨h.val,prev,h.property,?_⟩
   intro x
   change s.term (SignedSingular.boundary τ k (SignedSingular.boundary τ (k+1) x))=0
   rw [SignedSingular.boundary_squared,map_zero]
@@ -92,16 +105,16 @@ def fill : Filling A where
 
 variable {V Y : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
-  {F : V → Y} {a : V} {O : Set V} (H : ResidualCoordinates F a O) (G : Set V)
-  (good : ∀ v∈H.chart.source,v∈G ↔ (H.chart v).2≠0)
+  {F : V → Y} {a : V} {O : Set V} (H : ResidualCoordinates F a O) («G» : Set V)
+  (good : ∀ v∈H.chart.source,v∈«G» ↔ (H.chart v).2≠0)
   {s r : ℝ} (hs : 0<s) (hr : 0<r) (box : Box H s r)
   (c : ℕ) (pos : 0<c) (dim : Module.finrank ℝ Y=c)
 
 /-- All higher degrees are filled in the same original carrier. -/
-def in_rectangle (above : c<d) (A : ClosedFamily τ (originalPair H G s r) d sign) : Filling A :=
+def in_rectangle (above : c<d) (A : ClosedFamily τ (originalPair H «G» s r) d sign) : Filling A :=
   fill A square free fun k =>
     IsZero.of_iso (NormalHomologyDegrees.original_off Y c pos dim (d+k) (by omega))
-      (fullIso H G good s r hs hr box (d+k))
+      (fullIso H «G» good s r hs hr box (d+k))
 
 section TwoComparisons
 
@@ -137,9 +150,9 @@ def discrepancy (h g : Comparison L R) : ClosedFamily τ P (c+1) (-1) where
 /-- In particular an independently chosen comparison on a triple
 overlap is homotopic, through signed chains of one higher degree, to
 the strictly additive comparison in the common original rectangle. -/
-def compare_comparisons (L R : Operator τ c (originalPair H G s r)) (h g : Comparison L R)
+def compare_comparisons (L R : Operator τ c (originalPair H «G» s r)) (h g : Comparison L R)
     (pos : 0<c) (dim : Module.finrank ℝ Y=c) : Filling (discrepancy h g) :=
-  in_rectangle square free H G good hs hr box c pos dim (by omega) (discrepancy h g)
+  in_rectangle square free H «G» good hs hr box c pos dim (by omega) (discrepancy h g)
 
 end TwoComparisons
 
