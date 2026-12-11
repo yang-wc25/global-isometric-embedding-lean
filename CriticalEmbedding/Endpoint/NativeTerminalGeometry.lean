@@ -466,6 +466,51 @@ theorem native_four_part_recipe_inputs {f : M → ReferenceAmbient n} (seed : Un
       (zero_lt_one.trans_le hs) i.castSucc,weightSmooth,weighted,fun j x _ => normal j x,
     fun j x => (bounds j x).2,unit,total⟩
 
+private abbrev fittedHistoryBalance {steps : ℕ} {Reg Res Axis Mode Label₀ : Type*}
+    {W : M → Type*} [Fintype Reg] [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)]
+    (T : TerminalFourierData Reg Res Mode M W)
+    (H : SlowDebit.FourPartData (Fin steps) Res Axis Mode Label₀ M)
+    (g : Reference.Draft.Metric n M) (Dmax : ℝ) (recipe : Recipe M steps 4)
+    (f : M → ReferenceAmbient n) (v : Fin 4 → M → ReferenceAmbient n)
+    (hv : ∀ j x, recipe.weight j x≠0 → v j x∈normalSpace (I:=IM n) f x) : Prop :=
+  ∀ (ratios : Fin (steps+1) → ℝ) (τ : ℝ), (∀ i, 0<ratios i ∧ ratios i≤1) → 0<τ → τ≤1 →
+  let energy := fun x => referencePulseEnergy (n:=n) recipe f v hv x (2*Real.pi)
+  let actual : SlowDebit.FourPartData (Fin steps) Res Axis Mode Label₀ M := {H with
+    ordinaryWeight := recipe.amplitude
+    pulseAmplitude := recipe.pulseAmplitude
+    pulseEnergy := energy
+    ordinaryRatio := fun i => prefixRatio ratios i.castSucc
+    pulseRatio := prefixRatio ratios (Fin.last steps)
+    terminalRatio := totalRatio τ ratios}
+  ∀ A : ℝ, Phase1.IsSmoothSymmetricTensor ((T.install actual).family (n:=n) A) ∧
+    (∀ x u, |(T.install actual).family A x u u|≤Dmax*A^2*g.inner x u u) ∧
+    ∀ (r₀ : FiniteInstallationFamily.Scale) (r : Fin steps → FiniteInstallationFamily.Scale)
+      (s sTerm : FiniteInstallationFamily.Scale),
+      (∀ i, (r i:ℝ)=(r₀:ℝ)*prefixRatio ratios i.castSucc) →
+      (s:ℝ)=(r₀:ℝ)*prefixRatio ratios (Fin.last steps) →
+      (sTerm:ℝ)=(r₀:ℝ)*totalRatio τ ratios →
+      let L := A/(r₀:ℝ)
+      let μ (i : Fin steps) := L*(r i:ℝ)
+      let up := L*(s:ℝ)
+      (∀ i, μ i=A*actual.ordinaryRatio i) ∧ up=A*actual.pulseRatio ∧ L*(sTerm:ℝ)=A*actual.terminalRatio ∧
+      ∀ (bank : InitialColumns M (criticalDim n) steps 4) (F : M → Eu (criticalDim n)),
+        bank.Valid (n:=n) recipe F →
+        (∀ j ≤ steps, ProjectionDoor (n:=n) (historyMap (n:=n) recipe bank F r μ s up j)
+          (historyMap (n:=n) recipe bank F r μ s up (j+1))) →
+        (∀ x, PulseCompanion.energy (2*Real.pi) (fun t => pulseK recipe bank (start F) (x,t))=energy x) →
+        let maps := historyMap (n:=n) recipe bank F r μ s up
+        let hd := historyDebit (n:=n) recipe bank F r μ s up
+        let slope := historySlope μ up
+        let μTerm := L*(sTerm:ℝ)
+        ∀ x (u w : TangentSpace (IM n) x),
+          let terminal := formalTrigMean (T.residualGram actual A x u w) +
+            ∑ i∈actual.axes, formalTrigMean (T.masterGram actual A i x u w)
+          (T.install actual).family A x u w - (∑ j∈Finset.range (steps+1), hd j x u w)=terminal ∧
+          (0<A → originalResidual g (maps (steps+1)) x u w/μTerm^2 =
+            (originalResidual g F x u w-(T.install actual).family A x u w+terminal)/μTerm^2 -
+              ∑ j∈Finset.range (steps+1), (slope j/μTerm)^2 *
+                ActualMetricHistory.stageError maps hd slope j x u w)
+
 /-- Apply the actual fitted four-part estimate to the source data of
 the election. The single positive cost is chosen before all later
 ratios and histories. The terminal contribution keeps both tangent
@@ -496,43 +541,7 @@ theorem native_installed_four_part_debit {f : M → ReferenceAmbient n} (seed : 
     ∃ Dmax > (0 : ℝ), ∃ (weight : Fin 4 → M → ℝ) (v : Fin 4 → M → ReferenceAmbient n),
       let recipe := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
       ∃ hv : ∀ j x, recipe.weight j x≠0 → v j x∈normalSpace (I:=IM n) f x,
-      ∀ (ratios : Ax → ℝ) (τ : ℝ), (∀ i, 0<ratios i ∧ ratios i≤1) → 0<τ → τ≤1 →
-      let energy := fun x => referencePulseEnergy recipe f v hv x (2*Real.pi)
-      let actual := {H with
-        ordinaryWeight := recipe.amplitude
-        pulseAmplitude := recipe.pulseAmplitude
-        pulseEnergy := energy
-        ordinaryRatio := fun i => prefixRatio ratios i.castSucc
-        pulseRatio := prefixRatio ratios (Fin.last «D».beforePulse)
-        terminalRatio := totalRatio τ ratios}
-      ∀ A : ℝ, Phase1.IsSmoothSymmetricTensor ((T.install actual).family (n:=n) A) ∧
-        (∀ x u, |(T.install actual).family A x u u|≤Dmax*A^2*g.inner x u u) ∧
-        ∀ (r₀ : FiniteInstallationFamily.Scale) (r : Fin «D».beforePulse → FiniteInstallationFamily.Scale)
-          (s sTerm : FiniteInstallationFamily.Scale),
-          (∀ i, (r i:ℝ)=(r₀:ℝ)*prefixRatio ratios i.castSucc) →
-          (s:ℝ)=(r₀:ℝ)*prefixRatio ratios (Fin.last «D».beforePulse) →
-          (sTerm:ℝ)=(r₀:ℝ)*totalRatio τ ratios →
-          let L := A/(r₀:ℝ)
-          let μ (i : Fin «D».beforePulse) := L*(r i:ℝ)
-          let up := L*(s:ℝ)
-          (∀ i, μ i=A*actual.ordinaryRatio i) ∧ up=A*actual.pulseRatio ∧ L*(sTerm:ℝ)=A*actual.terminalRatio ∧
-          ∀ (bank : InitialColumns M (criticalDim n) «D».beforePulse 4) (F : M → Eu (criticalDim n)),
-            bank.Valid (n:=n) recipe F →
-            (∀ j ≤ «D».beforePulse, ProjectionDoor (n:=n) (historyMap (n:=n) recipe bank F r μ s up j)
-              (historyMap (n:=n) recipe bank F r μ s up (j+1))) →
-            (∀ x, PulseCompanion.energy (2*Real.pi) (fun t => pulseK recipe bank (start F) (x,t))=energy x) →
-            let maps := historyMap (n:=n) recipe bank F r μ s up
-            let hd := historyDebit (n:=n) recipe bank F r μ s up
-            let slope := historySlope μ up
-            let μTerm := L*(sTerm:ℝ)
-            ∀ x (u w : TangentSpace (IM n) x),
-              let terminal := formalTrigMean (T.residualGram actual A x u w) +
-                ∑ i∈actual.axes, formalTrigMean (T.masterGram actual A i x u w)
-              (T.install actual).family A x u w - (∑ j∈Finset.range («D».beforePulse+1), hd j x u w)=terminal ∧
-              (0<A → originalResidual g (maps («D».beforePulse+1)) x u w/μTerm^2 =
-                (originalResidual g F x u w-(T.install actual).family A x u w+terminal)/μTerm^2 -
-                  ∑ j∈Finset.range («D».beforePulse+1), (slope j/μTerm)^2 *
-                    ActualMetricHistory.stageError maps hd slope j x u w) := by
+        fittedHistoryBalance T H g Dmax recipe f v hv := by
   intro raw row Φ T H solved
   obtain ⟨full,sep,_,hH⟩ := native_four_part_family_entry «D» seed z m f₀ hf t b g ρ sf θ sw d ds
     regular lo hi δ ε C code cand solved
@@ -543,6 +552,7 @@ theorem native_installed_four_part_debit {f : M → ReferenceAmbient n} (seed : 
   intro recipe
   obtain ⟨ph,pp,_,_,cost,pulse,ampReg,wReg,wvReg,hv,wb,unit,_⟩ := inputs
   refine ⟨hv,?_⟩
+  unfold fittedHistoryBalance
   intro ratios τ ht hτ small energy actual A
   have budget := fit ratios τ ht hτ small recipe f v hv ph pp smoothF injF wReg wvReg wb unit ampReg
     contMDiff_const cost (fun x => by rw [pulse x,abs_one]; exact hs) A
