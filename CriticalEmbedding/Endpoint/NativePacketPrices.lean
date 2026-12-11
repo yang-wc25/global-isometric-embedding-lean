@@ -914,7 +914,11 @@ theorem native_tangent_covector_prices
   choose R pos bound using buy
   refine ⟨R,pos,?_⟩
   intro st carry r small inv radial L strength band actual actualSize o
-  apply packet_price_congr opened inside _ (bound o st carry r small)
+  let sample₀ := p.paidCovector plan (size zero) v o
+  let sample₁ := p.paidCovector plan (size one) v o
+  refine packet_price_congr (f := actual.paidCovector plan actualSize v o)
+    (g := fun x => sample₀ x + radial x • (sample₁ x - sample₀ x))
+    opened inside ?_ (bound o st carry r small)
   intro x _
   exact packet_tangent_covector_two_readings T H plan v ref base L strength zero one radial band o x
 
