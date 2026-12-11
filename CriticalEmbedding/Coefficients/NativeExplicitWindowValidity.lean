@@ -171,7 +171,7 @@ theorem explicit_ratio_installed_window
   have rpos : 0<rr.2 := price_reserve_positive B a ha (D.beforePulse+1)
   obtain ⟨proj,positiveProj,packets⟩ := nativeMainPrices_valid (n:=n) (N:=N) (m:=D.beforePulse)
     (W:=fun x => normalSpace (I:=IM n) P (e.symm x)) (Reg:=Register n) (Ord:=Ord) (Res:=OldLabel n)
-    (Ax:=Fin (D.beforePulse+1)) (Mode:=PublicMode n) (Site:=Site) J rr.1 rr.2 C rpos hC
+    («Ax»:=Fin (D.beforePulse+1)) (Mode:=PublicMode n) («Site»:=Site) J rr.1 rr.2 C rpos hC
   refine ⟨coef,coefPos,proj,positiveProj,mask,?_⟩
   intro slots cov initial u b δ hu hb hi door source r rp slope cap pulseWidth hL T cols F heights μp st ctr bank
     pre post menu doors before after preReg postReg old df gap inventory L physical phase size main charges paid height
