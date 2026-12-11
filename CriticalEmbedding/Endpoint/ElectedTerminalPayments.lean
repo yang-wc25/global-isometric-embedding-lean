@@ -192,9 +192,9 @@ theorem ElectedPaymentWindow.choose {Nmin : Fin 2 → ℕ} (seed : UnitReference
 /-- Read a material four-part debit through the specified chart. The chart
 changes the arguments of scalar fields. Names, masks, ratios, group
 codes and finite index sets keep their original values. -/
-def chartTerminalDebit {O R Ax Mode Site X Y : Type*}
-    (H : SlowDebit.FourPartData O R Ax Mode Site X) (inv : Y → X) :
-    SlowDebit.FourPartData O R Ax Mode Site Y where
+def chartTerminalDebit {O R Axis₁ Mode Site₁ X Y : Type*}
+    (H : SlowDebit.FourPartData O R Axis₁ Mode Site₁ X) (inv : Y → X) :
+    SlowDebit.FourPartData O R Axis₁ Mode Site₁ Y where
   ordinary := H.ordinary
   residual := H.residual
   axes := H.axes
@@ -331,7 +331,7 @@ def ElectedTerminalFiber (seed : UnitReferenceSeed (E:=Src n) f) (r : ℝ) (Nmin
           NativeMainlineWindow D raw z m ρ sf θ cut ds b g lo hi δ C code ∧
           TerminalMixedWindow D raw z m ρ sf θ cut ds b g lo hi δ C code seed r ∧
           let held := restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw
-          plateauInitialBound pos D.name D.reserve D.atlas b held ∧ RestoredPrefixPass 35 pos D.name D.reserve D.atlas b held
+          RewrittenPrefix.plateauInitialBound pos D.name D.reserve D.atlas b held ∧ RewrittenPrefix.RestoredPrefixPass 35 pos D.name D.reserve D.atlas b held
 
 theorem electedTerminalFiber_of_native (seed : UnitReferenceSeed (E:=Src n) f) (r : ℝ) (Nmin : Fin 2 → ℕ)
     (f₀ : D.Inputs → M → ℝ) (hf : ∀ i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (f₀ i))
