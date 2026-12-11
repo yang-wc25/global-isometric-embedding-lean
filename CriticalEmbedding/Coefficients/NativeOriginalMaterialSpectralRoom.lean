@@ -5613,7 +5613,8 @@ theorem FundedPolarChartCover.native_interpolation_collars {n₁ m₁:ℕ} {X₁
     (fun a=>div_pos (rooms.positive a) (by norm_num)) rooms.centers
   refine ⟨gap,hgap,?_⟩
   intro a ha centers s small i point outer inner native
-  have continuous : Continuous point := continuous_const.add (continuous_const.smul continuous_id)
+  have continuous : Continuous point :=
+    (show ContDiff ℝ ∞ point from contDiff_const.add (contDiff_id.const_smul (s:ℝ))).continuous
   refine ⟨Metric.isOpen_ball.preimage continuous,Metric.isOpen_ball.preimage continuous,?_,?_⟩
   · intro z hz
     have rpos := rooms.positive a
