@@ -24719,6 +24719,30 @@ private theorem ReachedGaussianPartition.charged_grid_magnitude_bound (order p J
     (Real.sqrt_le_sqrt (mul_le_mul sheet (max_le nonneg strength) (le_max_left _ _) sheetCap.property))
     (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
 
+/-- The intensity paid for one already selected angular label, before
+multiplication by the spatial mass. The comparison uses the original
+strength at the same center and allows the sheet density to vanish. -/
+theorem ReachedGaussianPartition.charged_grid_atomic_intensity_le (order p J:ℕ) (C:ℝ)
+    (i:↥E₀.labels) (a:Fin (R i.val).packet.count)
+    (d w:{t:ℝ//0<t}) (small:(d:ℝ)≤w)
+    (c:Model) (hc:c∈(E₀.equation R i).domain) (fees:ℕ→ℝ×ℝ)
+    (source:∀j≤p,WeightedJetBound (J-j) w (E₀.equation R i).domain
+      (fun z=>(w:ℝ)^j • (E₀.sharedTargets R order C j).densityRead R E₀ order j C i a z) (fees j).2)
+    (μcap sheetCap:ℝ≥0) (hm:(E₀.gaussian R order i).law₀.real univ≤μcap)
+    (hs:((R i.val).packet.density a:ℝ)≤sheetCap)
+    (atoms:OriginalAngularAtoms (E₀.gaussian R order i).law₀) (l:Fin atoms.count) :
+    atoms.weight l * (((R i.val).packet.density a:ℝ) *
+      max 0 (E₀.actualStrength R order p C i a d c)) ≤
+      (Real.sqrt μcap * Real.sqrt ((sheetCap:ℝ)*physicalDensityPolynomialFee p 0 fees))^2 := by
+  have estimate := E₀.charged_grid_magnitude_bound R order p J C i a d w d small le_rfl c hc fees
+    source μcap sheetCap hm hs atoms l
+  dsimp only at estimate
+  rw [div_self d.property.ne',one_pow,one_mul] at estimate
+  have sq := pow_le_pow_left₀ (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)) estimate 2
+  rw [mul_pow,Real.sq_sqrt (atoms.positive l).le,
+    Real.sq_sqrt (mul_nonneg ((R i.val).packet.density a).property (le_max_left _ _))] at sq
+  exact sq
+
 /-- All observations of the actual primary fields, at their coarse and fine return
 widths. The count and the velocity prices use the same finite register. Only active
 supports contribute, and the zero Fourier mean carries zero velocity. -/
