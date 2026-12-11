@@ -189,20 +189,20 @@ section Patch
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
 variable (P : Patch ord radius B μ)
-local notation "Velocities" P:arg => (Label → Nrm (μ P.center.2).1.1)
+local notation "Velocities" P:arg => (Label → Nrm (μ (P).center.2).1.1)
 local notation "Point" P:arg => (ChartSpace×Velocities P)
-local notation "BaseOp" P:arg => (P.compression P.center)
+local notation "BaseOp" P:arg => ((P).compression (P).center)
 local notation "ModelKer" P:arg => (BaseOp P).ker
 local notation "Split" P:arg => supportedRankKernelCoordinates (BaseOp P)
 local notation "Slots" => FourCompletionSlots 96 (n-4*96)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (P.cubicOperator b s)
+local notation "Forms" b:arg P:arg s:arg => materialCubicHeld ((P).cubicOperator b s)
 
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
 
 
-local notation "Kmark" s:arg => sprayMark ord (μ s.1)
+local notation "Kmark" s:arg => sprayMark ord (μ (s).1)
 local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 local notation "Reg" s:arg => Submodule.span ℝ (Set.range (P.cubicBeta s))
@@ -217,11 +217,11 @@ local notation "NativeKer" => materialAmbientKernel «D» raw z m ρ sf θ d ds 
 
 
 local notation "ChartParam" => (Parameter × ChartSpace)
-local notation "MarkCompression" c:arg hc:arg im:arg => AtCompression c.1 c.2 hc im
-local notation "MarkTensor" c:arg hc:arg im:arg => P.nativeStressAtMark b c.1 c.2 hc im
+local notation "MarkCompression" c:arg hc:arg im:arg => AtCompression (c).1 (c).2 hc im
+local notation "MarkTensor" c:arg hc:arg im:arg => P.nativeStressAtMark b (c).1 (c).2 hc im
 local notation "MarkCotangent" c:arg hc:arg =>
-  P.cotangentReindex (MarkAt c.1 c.2) (P.within_support (materialRawDecode c.1,c.2) hc)
-local notation "CmpForms" c:arg => Forms b P (MarkAt c.1 c.2)
+  P.cotangentReindex (MarkAt (c).1 (c).2) (P.within_support (materialRawDecode (c).1,(c).2) hc)
+local notation "CmpForms" c:arg => Forms b P (MarkAt (c).1 (c).2)
 
 /-- One local angular correction compares the actual right kernels.
 It is anchored on the entire angular slice. The strict sign holds for
