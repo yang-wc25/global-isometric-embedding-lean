@@ -101,6 +101,17 @@ theorem transport_one_with [dM : DecidableEq M] [dN : DecidableEq N] [Nonempty M
   subst dN
   exact transport_one e
 
+/-- The square uses a passive type without a chosen equality test.
+Only the destination has an externally specified equality test. -/
+theorem transport_option_mul {R : Type*} [DecidableEq N] [Nonempty N]
+    (e : Option R ≃ N) (p q : HomotopyGroup (Option R) X b) :
+    transportClass e (p*q)=transportClass e p*transportClass e q :=
+  transport_mul_with e p q
+
+theorem transport_option_one {R : Type*} [DecidableEq N] [Nonempty N]
+    (e : Option R ≃ N) : transportClass (b := b) e 1=1 :=
+  transport_one_with e
+
 abbrev faceVector {n : ℕ} (i : Fin (n+1)) (s : Ivl) (v : Cubical n) : Cubical (n+1) :=
   Fin.insertNth (α := fun _ => Ivl) i s v
 
@@ -334,28 +345,39 @@ private theorem track_class {N : Type*} (p q : GenLoop N X b)
     map_one_left := one
     prop' := fun t u hu => (fixed t u hu).trans (p.property u hu).symm }⟩
 
+private theorem face_track {k : ℕ} (f g : C(Cubical (k+1),X))
+    (hf : OrderedRidges f b) (hg : OrderedRidges g b)
+    (a : Fin (k+1)) (v : Ivl) (hv : EndOf v)
+    (H : Ivl → Cubical (k+1) → Cubical (k+1))
+    (hc : Continuous (fun p : Ivl × Cubical (k+1) => H p.1 p.2))
+    (hz : ∀ w, H 0 w = w) (ho : ∀ w, f (H 1 w) = g w)
+    (hr : ∀ t w j, a ≠ j → EndOf (w a) → EndOf (w j) → f (H t w) = b) :
+    faceClass g hg a v hv = faceClass f hf a v hv := by
+  have ci : Continuous (faceVector a v) :=
+    (continuous_faceVector a).comp (continuous_const.prodMk continuous_id)
+  let run : C(Ivl × Cubical k, Cubical (k+1)) :=
+    ⟨fun z => H z.1 (faceVector a v z.2),
+      hc.comp (continuous_fst.prodMk (ci.comp continuous_snd))⟩
+  symm
+  refine track_class (faceLoop f hf a v hv) (faceLoop g hg a v hv) (f.comp run)
+    (fun u => congrArg f (hz (faceVector a v u))) (fun u => ho (faceVector a v u)) ?_
+  rintro t u ⟨j,hj⟩
+  exact hr t (faceVector a v u) (a.succAbove j) (Fin.ne_succAbove _ _)
+    (by simpa only [faceVector,Fin.insertNth_apply_same] using hv)
+    (by simpa only [faceVector,Fin.insertNth_apply_succAbove,EndOf] using hj)
+
+private theorem moveAxes_zero {n : ℕ} (i : Fin (n+1)) (u : Cubical (n+2)) :
+    moveAxes i 0 u = u := by
+  rw [moveAxes,square_zero,Prod.mk.eta,assemble_separate]
+
+set_option maxHeartbeats 600000 in
 theorem passive_faceClass {n : ℕ} (i : Fin (n+1)) (f : C(Cubical (n+2),X))
     (h : OrderedRidges f b) (j : Fin n) (v : Ivl) (hv : EndOf v) :
     faceClass (foldAxes i f) (foldAxes_ridges i f h) (passiveIndex i j) v hv=
       faceClass f h (passiveIndex i j) v hv := by
-  symm
-  let idx := passiveIndex i j
-  let inc := faceVector idx v
-  have ci : Continuous inc := (continuous_faceVector _).comp (continuous_const.prodMk continuous_id)
-  let run (p : Ivl × Cubical (n+1)) := moveAxes i p.1 (inc p.2)
-  have cr : Continuous run := (continuous_moveAxes i).comp (continuous_fst.prodMk (ci.comp continuous_snd))
-  refine track_class (faceLoop f h idx v hv)
-    (faceLoop (foldAxes i f) (foldAxes_ridges i f h) idx v hv) (f.comp ⟨run,cr⟩)
-    ?_ (fun _ => rfl) ?_
-  · intro u
-    change f (assemble i (square 0 (separate i (inc u)).1,(separate i (inc u)).2))=f (inc u)
-    rw [square_zero,Prod.mk.eta,assemble_separate]
-  · intro t u rim
-    change f (moveAxes i t (inc u))=b
-    obtain ⟨l,hl⟩ := rim
-    exact passive_track_fixed i f h t (inc u) j (idx.succAbove l) (Fin.ne_succAbove _ _)
-      (by simpa only [inc,idx,faceVector,Fin.insertNth_apply_same] using hv)
-      (by simpa only [inc,faceVector,Fin.insertNth_apply_succAbove,EndOf] using hl)
+  exact face_track f (foldAxes i f) h (foldAxes_ridges i f h) (passiveIndex i j) v hv
+    (moveAxes i) (continuous_moveAxes i) (moveAxes_zero i) (fun _ => rfl)
+    (fun t w => passive_track_fixed i f h t w j)
 
 def axis {n : ℕ} (i : Fin (n+1)) : Side → Fin (n+2)
   | .left | .right => i.castSucc
@@ -417,8 +439,8 @@ theorem ordered_fold_classes {n : ℕ} (i : Fin (n+1)) (f : C(Cubical (n+2),X)) 
   have lo := congrArg tr ends.1
   have hi := congrArg tr ends.2
   dsimp only [tr,src,ok] at left right lo hi
-  rw [transport_mul_with,folded_edge_class,transport_edge,transport_edge] at left right
-  rw [transport_one_with,folded_edge_class] at lo hi
+  rw [transport_option_mul,folded_edge_class,transport_edge,transport_edge] at left right
+  rw [transport_option_one,folded_edge_class] at lo hi
   exact ⟨left,right,lo,hi,passive_faceClass i f h⟩
 
 #print axioms transport_mul
