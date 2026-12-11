@@ -83,7 +83,7 @@ open SignedPencilScratch MeasureTheory
 open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
-section Patch
+section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
 variable (P : Patch ord radius B μ)
@@ -504,7 +504,7 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_nearby_compression
   obtain ⟨read,_,_,_,_,full,_,_⟩ := L.physical (insert p) hp
   exact ⟨read,full⟩
 
-end Patch
+end MaterialPatchProofs
 
 #print axioms ordinaryBasisSquare_read
 #print axioms MaterialKernelPatch.ordinaryBasisSquare_tangent
