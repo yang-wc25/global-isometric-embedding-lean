@@ -92,10 +92,10 @@ abbrev leftOnMeet :=
 abbrev rightOnMeet :=
   restricted τ (show U∩V⊆V from inter_subset_right) (invariantMeet τ iU iV) iV (move l D)
 
-/-- The overlap comparison is made on the original restricted deck space
-and in the same original target pair. -/
 variable (H : Comparison (leftOnMeet τ iU iV j A) (rightOnMeet τ iU iV l D))
 
+/-- The overlap comparison is made on the original restricted deck space
+and in the same original target pair. -/
 def supportHomotopy :
     _root_.Homotopy (SignedCoverCone.restrictLeft τ U V (supported τ iU (move j A)))
       (SignedCoverCone.restrictRight τ U V (supported τ iV (move l D))) := by
