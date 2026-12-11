@@ -1,0 +1,81 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-1796977777532",
+  "timestamp_utc": "2026-12-11T08:31:12Z",
+  "commit_sha": "b78d09899375457d635777fd40ff9f1f57d10640",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 2,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.SpatialPrimaryPolarization"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.NormalMeanChart.groundVector",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.groundVector_recovered",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.groundVector_normal",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.groundVector_smul",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.groundEnergy",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.columnPolarization",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.columnPolarization_null",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.columnPolarization_energy",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.complexColumnMark",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.complexColumnMark_value",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.complexColumnMark_slot",
+    "CriticalEmbedding.Endpoint.markHessianForm",
+    "CriticalEmbedding.Endpoint.markHessianForm_apply",
+    "CriticalEmbedding.Endpoint.markHessianForm_definite",
+    "CriticalEmbedding.Endpoint.native_marked_ground",
+    "CriticalEmbedding.Endpoint.native_marked_signed_column",
+    "CriticalEmbedding.Endpoint.withGaussianGround",
+    "CriticalEmbedding.Endpoint.withGaussianGround_polynomial",
+    "CriticalEmbedding.Endpoint.polynomialGround_zero_slot",
+    "CriticalEmbedding.Endpoint.withGaussianGround_zero_slot",
+    "CriticalEmbedding.Endpoint.nativeGaussianMass_continuous",
+    "CriticalEmbedding.Endpoint.nativeComplexMenu",
+    "CriticalEmbedding.Endpoint.singleGroundCoefficient",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.energyOfNativeGround"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/SpatialPrimaryPolarization.lean": {
+      "bytes": 29562,
+      "git_blob_sha": "b99088b2d25cdd056f08e7d52b7b05627e1ea7a4"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.SpatialPrimaryPolarization",
+      "exit_code": 1,
+      "duration_sec": 72.15,
+      "output_bytes": 1812676
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 124.49
+}
