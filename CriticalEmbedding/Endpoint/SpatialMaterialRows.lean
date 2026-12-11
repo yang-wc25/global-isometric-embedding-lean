@@ -17,8 +17,21 @@ name the same labels vary from point to point.
 noncomputable section
 open Set Filter Metric MeasureTheory Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
 open scoped ContDiff Topology BigOperators Classical NNReal ENNReal
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2200000
+set_option synthInstance.maxHeartbeats 240000
 namespace CriticalEmbedding.Endpoint
 open CriticalEmbedding.Phase1 Convergence Convergence.Smoothing Correction.Phase1 Installation GaussianPrimary
+
+@[reducible] private local instance spmChartFormNorm (n : ℕ) : NormedAddCommGroup (ChartForm (E n)) :=
+  inferInstanceAs (NormedAddCommGroup (E n →L[ℝ] StrongDual ℝ (E n)))
+@[reducible] private local instance spmChartFormSpace (n : ℕ) : NormedSpace ℝ (ChartForm (E n)) :=
+  inferInstanceAs (NormedSpace ℝ (E n →L[ℝ] StrongDual ℝ (E n)))
+
+private local instance spmFinMetric (N : ℕ) : MetricSpace (Fin N) :=
+  (MetricSpace.induced (fun i : Fin N => (i.val : ℝ)) (Nat.cast_injective.comp Fin.val_injective) inferInstance).replaceTopology
+    (by ext s; simp [isOpen_discrete])
 
 section Floor
 variable {n : ℕ} {P J : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
@@ -130,7 +143,8 @@ theorem nativeGaussianProfile_tensor_integrable {Ω Y : Type*} [MeasurableSpace 
   constructor
   · apply ae_of_all
     intro θ
-    exact ((nativeGaussian_integrable _ (definite θ)).const_mul _).smul_const _
+    exact ((nativeGaussian_integrable (Q θ) (definite θ)).const_mul
+      ((J * nativeGaussianMass (Q θ))⁻¹)).smul_const (f θ)
   · have eval (θ : Ω) : (∫ y : X, ‖nativeGaussianProfile J (Q θ) y • f θ‖) =
         ‖J⁻¹‖ * ‖f θ‖ := by
       have pos := nativeGaussianMass_pos _ (definite θ)
@@ -141,7 +155,9 @@ theorem nativeGaussianProfile_tensor_integrable {Ω Y : Type*} [MeasurableSpace 
       rw [mul_inv_rev,norm_mul,Real.norm_eq_abs (nativeGaussianMass (Q θ))⁻¹,
         abs_of_pos (inv_pos.mpr pos)]
       field_simp [pos.ne'] <;> ring
-    simpa only [eval] using fi.norm.const_mul ‖J⁻¹‖
+    change Integrable (fun θ ↦ ∫ y : X, ‖nativeGaussianProfile J (Q θ) y • f θ‖) law
+    simp_rw [eval]
+    exact fi.norm.const_mul ‖J⁻¹‖
 
 end Offset
 
@@ -153,9 +169,9 @@ local notation "X" => E n
 local notation "V" => E (criticalDim n)
 local notation "Cov" => StrongDual ℝ S
 variable {e : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {σ : ℝ}
-  {F : M → CriticalEmbedding.E (criticalDim n)} {D : NormalMeanChart S k F e σ}
-variable {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω}
-local notation "Slots" => (fun z : D.domain ↦ (a : Fin (A z).count) × Fin ((A z).menu a).count)
+  {F : M → CriticalEmbedding.E (criticalDim n)} {«D» : NormalMeanChart S k F e σ}
+variable {A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Ω}
+local notation "Slots" => (fun z : «D».domain ↦ (a : Fin (A z).count) × Fin ((A z).menu a).count)
 
 /-- The same primitive slot is named on each active fiber. Updating
 the evaluation center leaves the complete global positions untouched. -/
@@ -164,11 +180,11 @@ def MaterialPrimarySource.atNativeCenter (L : MaterialPrimarySource A) (x : X) :
 
 /-- The site name comes from the original active cover on its open
 domain. Thus the resulting table proves its own election identity. -/
-def spatialMaterialName (labels : ∀ z : D.domain, I ≃ Slots z) (a : I) (x : X) :
-    Option ((z : D.domain) × (b : Fin (A z).count) × Fin ((A z).menu b).count) :=
-  if h : x ∈ D.domain then some ⟨⟨x,h⟩,labels ⟨x,h⟩ a⟩ else none
+def spatialMaterialName (labels : ∀ z : «D».domain, I ≃ Slots z) (a : I) (x : X) :
+    Option ((z : «D».domain) × (b : Fin (A z).count) × Fin ((A z).menu b).count) :=
+  if h : x ∈ «D».domain then some ⟨⟨x,h⟩,labels ⟨x,h⟩ a⟩ else none
 
-theorem spatialMaterialName_center (labels : ∀ z : D.domain, I ≃ Slots z) (z : D.domain) (a : I) :
+theorem spatialMaterialName_center (labels : ∀ z : «D».domain, I ≃ Slots z) (z : «D».domain) (a : I) :
     spatialMaterialName labels a z.1 = some ⟨z,labels z a⟩ := dif_pos z.property
 
 /-- The radial density is normalized against the actual native volume.
@@ -195,10 +211,10 @@ theorem spatialGaussianProfile_integrable (J : X → ℝ) (x : X) :
 /-- Choose Lebesgue measure as the native offset measure. The original
 angular fibers and their true leading tensors supply the second
 factor of the product integral. Their total masses are not changed. -/
-def spatialGaussianMeasure (labels : ∀ z : D.domain, I ≃ Slots z) (a : I) (x : X)
-    (J : X → ℝ) (positive : ∀ y ∈ D.domain, J y ≠ 0)
+def spatialGaussianMeasure (labels : ∀ z : «D».domain, I ≃ Slots z) (a : I) (x : X)
+    (J : X → ℝ) (positive : ∀ y ∈ «D».domain, J y ≠ 0)
     (T : Cov ≃L[ℝ] Cov) (finite : ∀ z b l, IsFiniteMeasure (((A z).menu b).law l)) :
-    GaussianSourceMeasure A where
+    GaussianSourceMeasure («D» := «D») (Ω := Ω) A where
   center := x
   assign := spatialMaterialName labels a
   jacobian := J
@@ -206,7 +222,7 @@ def spatialGaussianMeasure (labels : ∀ z : D.domain, I ≃ Slots z) (a : I) (x
   transport := T
   profile y u _ := spatialGaussianProfile J y u
   mass y z b l read θ := by
-    have h : y ∈ D.domain := by
+    have h : y ∈ «D».domain := by
       by_contra off
       simp [spatialMaterialName,off] at read
     exact spatialGaussianProfile_mass J (positive y h)
@@ -229,16 +245,16 @@ theorem spatialMaterial_menu_finite {P : Type*} [NormedAddCommGroup P] [NormedSp
 /-- Evaluate a fixed finite family of sources at each observation. The
 dependence on z is genuine even in a single chart. Both position germs
 and every angular coefficient still come from the same mother source. -/
-def centeredSpatialTable (labels : ∀ z : D.domain, I ≃ Slots z) (source : I → MaterialPrimarySource A)
+def centeredSpatialTable (labels : ∀ z : «D».domain, I ≃ Slots z) (source : I → MaterialPrimarySource A)
     (named : ∀ a, (source a).site = spatialMaterialName labels a) : MaterialPrimaryTable A where
   source z b l := (source ((labels z).symm ⟨b,l⟩)).atNativeCenter z.1
   elected z b l := by
     change (source _).site z.1 = _
     rw [named,spatialMaterialName_center,(labels z).apply_symm_apply]
 
-theorem centeredSpatialTable_nativeTerm (labels : ∀ z : D.domain, I ≃ Slots z)
+theorem centeredSpatialTable_nativeTerm (labels : ∀ z : «D».domain, I ≃ Slots z)
     (source : I → MaterialPrimarySource A) (named : ∀ a, (source a).site = spatialMaterialName labels a)
-    (z : D.domain) (a : I) (t : MeanIntensityField A) (j r : ℕ) (y : X) :
+    (z : «D».domain) (a : I) (t : MeanIntensityField A) (j r : ℕ) (y : X) :
     ((centeredSpatialTable labels source named).source z (labels z a).1 (labels z a).2).nativeTerm t j r y =
       (source a).transport (((r.factorial:ℝ)⁻¹) • iteratedFDeriv ℝ r
         ((source a).toTaylor.centerAmplitude t j y) z.1 (fun _ ↦ -y)) := by
@@ -303,13 +319,15 @@ theorem signedSpatialMoment_price (T : B →L[ℝ] B) (r k : ℕ) (H : X × X �
   have sg : ContDiff ℝ ∞ G := sh.iteratedFDeriv_right (m := ∞) (i := r) (by simp)
   let L := offsetEval T r y
   change ‖iteratedFDeriv ℝ k (L ∘ (fun z ↦ G (z,y))) x‖ ≤ _
-  rw [L.iteratedFDeriv_comp_left (sg.comp (contDiff_id.prodMk contDiff_const)).contDiffAt (by simp)]
+  have slice : ContDiff ℝ ∞ (fun z : X ↦ G (z,y)) :=
+    sg.comp (contDiff_id.prodMk contDiff_const)
+  rw [L.iteratedFDeriv_comp_left slice.contDiffAt (by simp)]
   apply (L.norm_compContinuousMultilinearMap_le _).trans
   apply mul_le_mul (offsetEval_norm T r y) _ (norm_nonneg _) (by positivity)
   rw [nativeFreeze G sg]
   apply ((iteratedFDeriv ℝ k G (x,y)).norm_compContinuousLinearMap_le _).trans
   rw [Finset.prod_const,Finset.card_univ,Fintype.card_fin]
-  apply (mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) ContinuousLinearMap.norm_inl_le_one)).trans
+  apply (mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) (ContinuousLinearMap.norm_inl_le_one ℝ X X))).trans
   exact (material_jet_tower_norm H (x,y) r k).le
 
 /-- Form observation rows from the joint width coefficient. The native
@@ -328,7 +346,9 @@ def signedSpatialMoment_rows (T : B →L[ℝ] B) (N r : ℕ) (H : X × X → B) 
   let G := signedSpatialMoment T r H
   have sg := signedSpatialMoment_smooth T r H smooth
   have germs (x : X) (hx : x ∈ O) (y : X) : f y =ᶠ[𝓝 x] fun u ↦ G (u,y) :=
-    (op.mem_nhds hx).mono fun z hz ↦ actual z hz y
+    by
+      filter_upwards [op.mem_nhds hx] with z hz
+      exact actual z hz y
   refine {
     openDomain := op
     regular := ae_of_all _ fun y ↦ (sg.comp (contDiff_id.prodMk contDiff_const)).contDiffOn.congr
@@ -382,19 +402,26 @@ theorem materialIntegral_smooth (op : IsOpen O)
   let c := continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (k+1) ↦ Z) B
   have diff : HasFDerivAt g (∫ θ, fderiv ℝ (iteratedFDeriv ℝ k (f θ)) z ∂μ) z := by
     apply hasFDerivAt_integral_of_dominated_of_fderiv_le (μ := μ) (s := O) (bound := R.envelope (k+1)) (op.mem_nhds hz)
-    · exact (op.mem_nhds hz).mono (fun x hx ↦ R.measurable k (by omega) x hx)
-    · exact R.jet_integrable (by omega) hz
+    · filter_upwards [op.mem_nhds hz] with x hx
+      exact R.measurable k (Nat.le_succ k) x hx
+    · exact R.jet_integrable (Nat.le_succ k) hz
     · exact c.continuous.comp_aestronglyMeasurable (R.measurable (k+1) le_rfl z hz)
     · filter_upwards [R.bound (k+1) le_rfl] with θ bd
       intro x hx
-      simpa only [norm_fderiv_iteratedFDeriv,one_pow,one_mul] using bd x hx
+      rw [norm_fderiv_iteratedFDeriv]
+      have Bx := bd x hx
+      change (1:ℝ)^(k+1) * _ ≤ _ at Bx
+      rw [one_pow,one_mul] at Bx
+      exact Bx
     · exact R.integrable _ le_rfl
     · filter_upwards [R.regular] with θ sθ
       intro x hx
-      exact ((sθ.contDiffAt (op.mem_nhds hx)).differentiableAt_iteratedFDeriv (by simp)).hasFDerivAt
-  have same : iteratedFDerivWithin ℝ k (fun x ↦ ∫ θ, f θ x ∂μ) O =ᶠ[𝓝 z] g :=
-    (op.mem_nhds hz).mono fun x hx ↦ ((iteratedFDerivWithin_of_isOpen k op) hx).trans
-      (R.integral_jet (by omega) hx)
+      apply DifferentiableAt.hasFDerivAt
+      apply (sθ.contDiffAt (op.mem_nhds hx)).differentiableAt_iteratedFDeriv
+      exact lt_of_lt_of_le (show (k : ℕ∞ω) < ↑(k+1) by exact_mod_cast Nat.lt_succ_self k) (by simp)
+  have same : iteratedFDerivWithin ℝ k (fun x ↦ ∫ θ, f θ x ∂μ) O =ᶠ[𝓝 z] g := by
+    filter_upwards [op.mem_nhds hz] with x hx
+    exact ((iteratedFDerivWithin_of_isOpen k op) hx).trans (R.integral_jet (Nat.le_succ k) hx)
   exact (diff.congr_of_eventuallyEq same).differentiableAt.differentiableWithinAt
 
 end Regularity
@@ -415,7 +442,9 @@ private theorem interval_center_jet {m : ℕ} {Z B : Type*} [NormedAddCommGroup 
   have sectionJet (k : ℕ) (s : ℝ) (x : Z) :
       iteratedFDeriv ℝ k (fun y ↦ H (s,y)) x = pull k (iteratedFDeriv ℝ k H (s,x)) := by
     have point (y : Z) : (s,0)+I y = (s,y) := by simp [I]
-    simpa only [point] using material_affine_slice_jet H smooth (s,0) I x k
+    have h := material_affine_slice_jet H smooth (s,0) I x k
+    simp only [point] at h
+    exact h
   have joint (k : ℕ) : Continuous (fun w : ℝ × Z ↦ iteratedFDeriv ℝ k (fun y ↦ H (w.1,y)) w.2) := by
     simp only [sectionJet]
     exact (pull k).continuous.comp ((smooth.iteratedFDeriv_right (i := k) (m := ∞) (by simp)).continuous)
@@ -489,6 +518,7 @@ private theorem affine_taylor_center_jet {m q : ℕ} {Z U B : Type*} [NormedAddC
     apply intervalIntegral.integral_congr
     intro s hs
     rw [uIcc_of_le hd.le] at hs
+    dsimp only
     rw [jets _ s hs]
     rfl
   have normEv : ‖ev‖ ≤ ‖v‖^(q+1) := by
@@ -503,7 +533,9 @@ private theorem affine_taylor_center_jet {m q : ℕ} {Z U B : Type*} [NormedAddC
     have field : (fun x ↦ ker (s,x)) = ((d-s)^q/(q.factorial:ℝ)) • (fun x ↦ row (base+J x)) := by
       funext x
       simp only [ker,Pi.smul_apply,point]
-    rw [field,iteratedFDeriv_const_smul_apply ((sr.comp (contDiff_const.add J.contDiff)).contDiffAt.of_le (by simp)),
+    have along : ContDiff ℝ ∞ (fun x ↦ row (base+J x)) :=
+      sr.comp (contDiff_const.add J.contDiff)
+    rw [field,iteratedFDeriv_const_smul_apply (along.contDiffAt.of_le (by simp)),
       norm_smul,Real.norm_eq_abs,abs_of_nonneg (div_nonneg (pow_nonneg (sub_nonneg.mpr hs.2) _) (by positivity)),
       material_affine_slice_jet row sr base J z m]
     apply mul_le_mul (div_le_div_of_nonneg_right (pow_le_pow_left₀ (sub_nonneg.mpr hs.2) (sub_le_self _ hs.1) _)
@@ -520,14 +552,14 @@ private theorem affine_taylor_center_jet {m q : ℕ} {Z U B : Type*} [NormedAddC
   exact (interval_center_jet ker sk hd z _ bound).trans_eq (by rw [pow_succ]; ring)
 
 section Mothers
-variable {n k : ℕ} {ι M I P : Type*} {S : Type} [Fintype ι] [Fintype I]
+variable {n k : ℕ} {«ι» M I P : Type*} {S : Type} [Fintype «ι»] [Fintype I]
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
   [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P] [MeasurableSpace P] [BorelSpace P]
 local notation "X" => E n
 local notation "V" => E (criticalDim n)
 local notation "Cov" => StrongDual ℝ S
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M
 local notation "Phase" => ℝ × X
 local notation "Par" => P × Phase
 local notation "Pos" => {s : ℝ // 0 < s}
@@ -544,7 +576,7 @@ theorem compactMaterialHaar_spec (haar : Measure P) [haar.IsAddHaarMeasure] (com
     IsFiniteMeasure (compactMaterialHaar Kθ haar) ∧
       (compactMaterialHaar Kθ haar).map ((↑) : Kθ → P) = haar.restrict Kθ := by
   obtain ⟨_,finite,push⟩ := weightedHaar_compact_source haar compact compact.measurableSet (Subset.rfl)
-    (fun _ ↦ (1:ℝ≥0∞)) (1 : ℝ≥0) (by simp)
+    (fun _ ↦ (1:ℝ≥0∞)) (1 : ℝ≥0) (ae_of_all _ fun _ ↦ by simp)
   simpa [compactMaterialHaar,withDensity_const] using And.intro finite push
 
 variable {Kθ}
@@ -562,37 +594,40 @@ theorem compactMaterialHaar_weight_finite (ν : Measure Kθ) [IsFiniteMeasure ν
     apply ENNReal.coe_le_coe.mpr
     change (w θ:ℝ) ≤ (C:ℝ)
     rw [Real.coe_toNNReal _ (abs_nonneg a)]
-    have bound : |(w θ : ℝ)| ≤ a := by simpa only [Real.norm_eq_abs] using bd θ (mem_univ θ)
+    have bound : |(w θ : ℝ)| ≤ a := by
+      rw [← Real.norm_eq_abs]
+      exact bd θ (mem_univ θ)
     exact (le_abs_self _).trans (bound.trans (le_abs_self a))
-  have dom : ν.withDensity (fun θ ↦ (w θ : ℝ≥0∞)) ≤ (C:ℝ≥0∞) • ν := by
+  have dom : ν.withDensity (fun θ ↦ (w θ : ℝ≥0∞)) ≤ C • ν := by
+    rw [← show (C : ℝ≥0∞) • ν = C • ν from rfl]
     simpa only [withDensity_const] using withDensity_mono cap
   exact isFiniteMeasure_of_le _ dom
 
-variable {site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M} {i : ι} {σ : ℝ}
-  {F : M → CriticalEmbedding.E (criticalDim n)} {D : NormalMeanChart S k F (site.chart i) σ}
-variable {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ}
-local notation "Slots" => (fun z : D.domain ↦ (b : Fin (A z).count) × Fin ((A z).menu b).count)
+variable {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M} {i : «ι»} {σ : ℝ}
+  {F : M → CriticalEmbedding.E (criticalDim n)} {«D» : NormalMeanChart S k F (site.chart i) σ}
+variable {A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Kθ}
+local notation "Slots" => (fun z : «D».domain ↦ (b : Fin (A z).count) × Fin ((A z).menu b).count)
 
 /-- A fixed physical list may be read at every observation, with the
 locally active menu naming the same fixed label. The input laws are
 identities of measures at these labels. Each original Jacobian and
 transport belongs to its own source chart. -/
-structure SpatialGaussianFamily (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ) (I : Type*) [Fintype I] where
-  labels : ∀ z : D.domain, I ≃ ((b : Fin (A z).count) × Fin ((A z).menu b).count)
+structure SpatialGaussianFamily (A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Kθ) (I : Type*) [Fintype I] where
+  labels : ∀ z : «D».domain, I ≃ ((b : Fin (A z).count) × Fin ((A z).menu b).count)
   haar : Measure P
   additiveHaar : haar.IsAddHaarMeasure
   compactAngle : IsCompact Kθ
   weights : I → X → Kθ → ℝ≥0
   weightsContinuous : ∀ a x, Continuous (weights a x)
-  law : ∀ z : D.domain, ∀ a : I,
+  law : ∀ z : «D».domain, ∀ a : I,
     ((A z).menu (labels z a).1).law (labels z a).2 = (compactMaterialHaar Kθ haar).withDensity
       (fun θ ↦ (weights a z.1 θ : ℝ≥0∞))
   jacobian : I → X → ℝ
-  nonzeroJacobian : ∀ a x, x ∈ D.domain → jacobian a x ≠ 0
+  nonzeroJacobian : ∀ a x, x ∈ «D».domain → jacobian a x ≠ 0
   transport : I → Cov ≃L[ℝ] Cov
   menu : I → CenteredGaussianMenu Kθ n
   measurableDamping : ∀ a x, Measurable (fun p : X × Kθ ↦ ((menu a).mark p.2 (0,x)).damping p.1 p.1)
-  positiveDamping : ∀ a x, x ∈ D.domain → ∀ θ (y : X), y ≠ 0 → 0 < ((menu a).mark θ (0,x)).damping y y
+  positiveDamping : ∀ a x, x ∈ «D».domain → ∀ θ (y : X), y ≠ 0 → 0 < ((menu a).mark θ (0,x)).damping y y
   centers : I → Set X
   offsets : I → Set X
   radius : I → ℝ → ℝ
@@ -609,14 +644,15 @@ theorem law₀_finite : IsFiniteMeasure G.law₀ := by
   letI := G.additiveHaar
   exact (compactMaterialHaar_spec _ G.haar G.compactAngle).1
 
-theorem allLawsFinite (z : D.domain) (b : Fin (A z).count) (l : Fin ((A z).menu b).count) :
+include G in
+theorem allLawsFinite (z : «D».domain) (b : Fin (A z).count) (l : Fin ((A z).menu b).count) :
     IsFiniteMeasure (((A z).menu b).law l) := by
   letI := G.law₀_finite
   letI : CompactSpace Kθ := isCompact_iff_compactSpace.mp G.compactAngle
-  let a := (G.labels z).symm ⟨b,l⟩
-  have eq := G.law z a
-  simp only [a,Equiv.apply_symm_apply] at eq
-  rw [eq]
+  suffices h : ∀ u : Slots z, IsFiniteMeasure (((A z).menu u.1).law u.2) by exact h ⟨b,l⟩
+  intro u
+  obtain ⟨a,rfl⟩ := (G.labels z).surjective u
+  rw [G.law z a]
   exact compactMaterialHaar_weight_finite G.law₀ _ (G.weightsContinuous a z.1)
 
 /-- The normalized offset profile is built from the actual Hessian at the
@@ -629,12 +665,12 @@ def measureData (a : I) : GaussianSourceMeasure A where
   transport := G.transport a
   profile x y θ := nativeGaussianProfile (G.jacobian a x) ((G.menu a).mark θ (0,x)).damping y
   mass x z b l named θ := by
-    have hx : x ∈ D.domain := by
+    have hx : x ∈ «D».domain := by
       by_contra off
       simp [spatialMaterialName,off] at named
     exact nativeGaussianProfile_normalized (G.nonzeroJacobian a x hx) _ (G.positiveDamping a x hx θ)
   integrableProfile x z b l named := by
-    have hx : x ∈ D.domain := by
+    have hx : x ∈ «D».domain := by
       by_contra off
       simp [spatialMaterialName,off] at named
     letI := G.allLawsFinite z b l
@@ -651,20 +687,23 @@ def mother (a : I) : MaterialPrimarySource A :=
 def table : MaterialPrimaryTable A :=
   centeredSpatialTable G.labels (G.mother pol) (fun _ ↦ rfl)
 
-theorem table_native (z : D.domain) (b : Fin (A z).count) (l : Fin ((A z).menu b).count) :
+theorem table_native (z : «D».domain) (b : Fin (A z).count) (l : Fin ((A z).menu b).count) :
     ((G.table pol).source z b l).nativeMeasure = volume := rfl
 
-theorem mother_law (a : I) (z : D.domain) : (G.mother pol a).siteLaw z.1 =
+theorem mother_law (a : I) (z : «D».domain) : (G.mother pol a).siteLaw z.1 =
     G.law₀.withDensity (fun θ ↦ (G.weights a z.1 θ : ℝ≥0∞)) := by
-  change (match spatialMaterialName G.labels a z.1 with
-    | none => 0 | some ⟨w,b,l⟩ => ((A w).menu b).law l) = _
-  rw [spatialMaterialName_center]
+  have name : (G.mother pol a).site z.1 = some ⟨z,G.labels z a⟩ :=
+    spatialMaterialName_center G.labels z a
+  unfold MaterialPrimarySource.siteLaw
+  rw [name]
   exact G.law z a
 
-theorem mother_intensity (a : I) (z : D.domain) (t : MeanIntensityField A) :
+theorem mother_intensity (a : I) (z : «D».domain) (t : MeanIntensityField A) :
     (G.mother pol a).siteIntensity t z.1 = t z (G.labels z a).1 (G.labels z a).2 := by
-  change (match spatialMaterialName G.labels a z.1 with | none => 0 | some ⟨w,b,l⟩ => t w b l) = _
-  rw [spatialMaterialName_center]
+  have name : (G.mother pol a).site z.1 = some ⟨z,G.labels z a⟩ :=
+    spatialMaterialName_center G.labels z a
+  unfold MaterialPrimarySource.siteIntensity
+  rw [name]
 
 /-- Primitive extensions through a common center buffer. The mark is
 identified before the Hermitian tensor is formed. The factor identifies
@@ -673,8 +712,8 @@ either the angular expectation or the native integrand. -/
 structure Coefficients (a : I) (t : MeanIntensityField A) where
   buffer : Set Phase
   openBuffer : IsOpen buffer
-  centers : ∀ z ∈ D.domain, ((0:ℝ),z) ∈ buffer
-  inside : ∀ z ∈ buffer, z.2 ∈ D.domain
+  centers : ∀ z ∈ «D».domain, ((0:ℝ),z) ∈ buffer
+  inside : ∀ z ∈ buffer, z.2 ∈ «D».domain
   placed : ∀ z ∈ buffer, z.2 ∈ (G.plan a).tube.centerWindow
   raw : Par → PolynomialMark (Fin (G.menu a).size) n (criticalDim n)
   smooth : PolynomialMarkSmooth raw
@@ -686,7 +725,7 @@ structure Coefficients (a : I) (t : MeanIntensityField A) where
       G.jacobian a z.2) * (G.weights a z.2 θ : ℝ)
   compactCenters : Set X
   compact : IsCompact compactCenters
-  contains : D.domain ⊆ compactCenters
+  contains : «D».domain ⊆ compactCenters
   definite : ∀ p ∈ Kθ, ∀ x ∈ compactCenters, ∀ y : X, y ≠ 0 → 0 < (raw (p,(0,x))).damping y y
 
 namespace Coefficients
@@ -711,7 +750,7 @@ def realization : GaussianSourcePlan.AngularMaterialRealization (G.plan a) (G.me
     change _ = ((G.mother pol a).siteIntensity t x * G.jacobian a x) * _
     rw [G.mother_intensity pol a ⟨x,E.inside _ hit⟩ t]
   measurableSlot z hz y := by
-    let T := (G.transport a).symm.toContinuousLinearMap.comp D.ofNativeSlots
+    let T := (G.transport a).symm.toContinuousLinearMap.comp «D».ofNativeSlots
     let g := G.menu a
     let value := fun p : P ↦ T (fun j : Fin n × Fin n ↦ (E.raw (p,z)).cutSlot g.cutoff g.coordinate
       g.grade g.multi 0 y (nativeSlotBasis n j.1) (nativeSlotBasis n j.2))
@@ -749,7 +788,7 @@ theorem floor : ∃ c > 0, ∀ p ∈ Kθ ×ˢ ({(0:ℝ)} ×ˢ E.compactCenters),
 the actual angular marks in their placement buffer and their damping
 uniformly coercive on a compact neighborhood of those centers. -/
 theorem exists_buffered_angular_menu (centers : Set X) (compact : IsCompact centers)
-    (inside : centers ⊆ D.domain) :
+    (inside : centers ⊆ «D».domain) :
     ∃ r > 0, r ≤ (G.plan a).cap ∧ ∃ K : Set X, IsCompact K ∧ centers ⊆ interior K ∧
       Icc (-r) r ×ˢ K ⊆ E.buffer ∧ ∃ c > 0, ∀ p ∈ Kθ ×ˢ (Icc (-r) r ×ˢ K), ∀ y : X,
         c * ‖y‖^2 ≤ (E.raw p).damping y y := by
@@ -767,7 +806,7 @@ theorem exists_buffered_angular_menu (centers : Set X) (compact : IsCompact cent
     simpa [U,diff] using half_pos hc
   obtain ⟨angles,W,_,openW,anglesIn,centersIn,uniform⟩ :=
     generalized_tube_lemma G.compactAngle (isCompact_singleton.prod compact) openU atZero
-  obtain ⟨s,hs,V,openV,memV,tube⟩ :=
+  obtain ⟨s,hs,region,openV,memV,tube⟩ :=
     exists_material_width_tube centers compact (W ∩ E.buffer) (openW.inter E.openBuffer)
       (fun x hx ↦ ⟨centersIn ⟨rfl,hx⟩, E.centers x (inside hx)⟩)
   obtain ⟨K,hK,memK,inV⟩ := exists_compact_between compact openV memV
@@ -777,9 +816,10 @@ theorem exists_buffered_angular_menu (centers : Set X) (compact : IsCompact cent
   refine ⟨r,lt_min hs (G.plan a).positive,min_le_right _ _,K,hK,memK,
     fun p hp ↦ (fit p.1 hp.1 p.2 hp.2).2,c/2,half_pos hc,?_⟩
   rintro ⟨θ,d,x⟩ ⟨hθ,hd,hx⟩ y
-  have near := fit d hd x hx
-  have perturb : ‖diff (θ,(d,x))‖ < c/2 := uniform ⟨anglesIn hθ,near.1⟩
-  have lower := base (θ,(0,x)) ⟨hθ,rfl,E.contains (E.inside _ near.2)⟩ y
+  have «near» := fit d hd x hx
+  have perturb : ‖diff (θ,(d,x))‖ < c/2 := uniform ⟨anglesIn hθ,«near».1⟩
+  have hxD : x ∈ «D».domain := E.inside (d,x) «near».2
+  have lower := base (θ,(0,x)) ⟨hθ,rfl,E.contains hxD⟩ y
   let L := diff (θ,(d,x))
   have bound : |L y y| ≤ (c/2) * ‖y‖^2 := calc
     |L y y| = ‖L y y‖ := (Real.norm_eq_abs _).symm
@@ -796,7 +836,7 @@ bound for every joint width, center and offset derivative on the same
 positive-width slab. The integral retains the source's center-dependent
 law and intensity. The growing spatial cutoff is priced separately. -/
 theorem exists_buffered_angular_jet_price (centers : Set X) (compact : IsCompact centers)
-    (inside : centers ⊆ D.domain) :
+    (inside : centers ⊆ «D».domain) :
     let F₀ := fun w : Phase × X ↦ GaussianSourcePlan.materialAngularIntegrand
       (G.plan a) (G.measureData a) (pol a) G.order (G.shrink a) t w.2 w.1
     ∃ r > 0, r ≤ (G.plan a).cap ∧ ∃ K : Set X, IsCompact K ∧ centers ⊆ interior K ∧
@@ -815,14 +855,17 @@ theorem exists_buffered_angular_jet_price (centers : Set X) (compact : IsCompact
   have closedBody : IsCompact body := G.compactAngle.prod (isCompact_Icc.prod hK)
   let menu := GaussianSourcePlan.angularMenu (G.menu a) E.raw E.smooth E.density E.smoothDensity
     body closedBody c hc floor
-  let T := (G.transport a).symm.toContinuousLinearMap.comp D.ofNativeSlots
+  let T := (G.transport a).symm.toContinuousLinearMap.comp «D».ofNativeSlots
   let F := gaussianTensorRead T menu
   let H := angularIntegral G.law₀ ((↑) : Kθ → P) F
   have read (w : Phase × X) (hw : w.1 ∈ E.buffer) : F₀ w = H w :=
     GaussianSourcePlan.materialAngularIntegrand_eq E.smooth E.smoothDensity body closedBody c hc floor
       (E.realization (pol := pol)) w.1 hw w.2
   have germ (z : Phase) (hz : z ∈ Icc (-r) r ×ˢ K) (y : X) : F₀ =ᶠ[𝓝 (z,y)] H :=
-    (continuous_fst.continuousAt.preimage_mem_nhds (E.openBuffer.mem_nhds (buffer hz))).mono read
+    by
+      filter_upwards [(show ∀ᶠ w : Phase × X in 𝓝 (z,y), w.1 ∈ E.buffer from
+        continuous_fst.continuousAt.preimage_mem_nhds (E.openBuffer.mem_nhds (buffer hz)))] with w hw
+      exact read w hw
   have smoothH := angularIntegral_smooth G.law₀ ((↑) : Kθ → P) continuous_subtype_val F
     (gaussianTensorRead_smooth T menu)
   refine ⟨r,hr,cap,K,hK,cover,buffer,c,hc,
@@ -839,12 +882,13 @@ theorem exists_buffered_angular_jet_price (centers : Set X) (compact : IsCompact
     (gaussianTensorRead_smooth T menu) (z,y) j (ae_of_all _ allAngles)
   simpa only [H,mul_right_comm] using estimate
 
+include E in
 /-- Freeze the offset region before moving the observing center. On this
 region the full positive-width angular kernel can be compared with its
 zero-width value along the whole physical center segment. Outside it
 only the Gaussian tail of the zero-width kernel enters this comparison. -/
 theorem exists_shifted_angular_remainder (centers : Set X) (compact : IsCompact centers)
-    (inside : centers ⊆ D.domain) :
+    (inside : centers ⊆ «D».domain) :
     let F₀ := fun w : Phase × X ↦ GaussianSourcePlan.materialAngularIntegrand
       (G.plan a) (G.measureData a) (pol a) G.order (G.shrink a) t w.2 w.1
     let W := tsupport (G.menu a).cutoff ∪ closedBall (0:X) 1
@@ -898,7 +942,9 @@ theorem exists_shifted_angular_remainder (centers : Set X) (compact : IsCompact 
           w.1 ∈ Icc (-r) r ×ˢ K ∧ w.2 = y := by
         rw [segment_eq_image'] at hw
         obtain ⟨s,hs,rfl⟩ := hw
-        rw [add_sub_cancel_left,smul_smul,move]
+        rw [add_sub_cancel_left]
+        change (start+s • d • v).1 ∈ Icc (-r) r ×ˢ K ∧ (start+s • d • v).2 = y
+        rw [smul_smul,move]
         exact ⟨path s hs,rfl⟩
       have gradient (w : Phase × X) (hw : w ∈ segment ℝ start (start+d • v)) :
           ‖fderiv ℝ row w‖ ≤ price*Real.exp (-b*‖y‖^2) := by
@@ -959,7 +1005,7 @@ theorem exists_shifted_angular_remainder (centers : Set X) (compact : IsCompact 
 
 private def cutTensor (ρ : ℝ) (w : Par × X) : Cov :=
   let M := G.menu a
-  let T := (G.transport a).symm.toContinuousLinearMap.comp D.ofNativeSlots
+  let T := (G.transport a).symm.toContinuousLinearMap.comp «D».ofNativeSlots
   let mark := weightedGaussianMark (E.density w.1) (E.raw w.1)
   T (fun j : Fin n × Fin n ↦ mark.cutSlot M.cutoff M.coordinate M.grade M.multi ρ w.2
     (nativeSlotBasis n j.1) (nativeSlotBasis n j.2))
@@ -971,7 +1017,7 @@ def cutAngularMean (ρ : ℝ) : Phase × X → Cov :=
 
 private theorem cutTensor_smooth (ρ : ℝ) : ContDiff ℝ ∞ (E.cutTensor ρ) := by
   let M := G.menu a
-  let T := (G.transport a).symm.toContinuousLinearMap.comp D.ofNativeSlots
+  let T := (G.transport a).symm.toContinuousLinearMap.comp «D».ofNativeSlots
   apply T.contDiff.comp
   apply contDiff_pi.mpr
   intro j
@@ -990,7 +1036,7 @@ theorem physicalAmplitude_eq_cut_slots {d : ℝ} (hd : d ∈ Ioc 0 (G.plan a).ca
     (L.atNativeCenter z).physicalAmplitude t y d = E.cutAngularMean (G.radius a d) ((d,x),y) := by
   intro L x
   let M := G.menu a
-  let T := (G.transport a).symm.toContinuousLinearMap.comp D.ofNativeSlots
+  let T := (G.transport a).symm.toContinuousLinearMap.comp «D».ofNativeSlots
   have hx := E.placed (d,x) buffered
   have inD := E.inside (d,x) buffered
   have hit : x+d • y ∈ (site.chart i).target := by simpa only [x,sub_add_cancel] using seen
@@ -1001,15 +1047,15 @@ theorem physicalAmplitude_eq_cut_slots {d : ℝ} (hd : d ∈ Ioc 0 (G.plan a).ca
     let B := (G.plan a).family d x
     let H := physicalHermitianMeanTensor (B.realPosition θ) (B.imagPosition θ)
     let m := M.mark θ (d,x)
-    let tensor := m.weight • D.readGlobalMeanTensor H (x+d • y)
-    have eq : D.nativeSlotMap tensor = slots θ := by
+    let tensor := m.weight • «D».readGlobalMeanTensor H (x+d • y)
+    have eq : «D».nativeSlotMap tensor = slots θ := by
       funext j
       dsimp only [slots]
       rw [E.marks (d,x) buffered θ]
-      exact (G.plan a).actual_slot (D := D) hd hx y _ _ θ hit
+      exact (G.plan a).actual_slot («D» := «D») hd hx y _ _ θ hit
     change (G.transport a).symm ((if x ∈ (G.plan a).tube.centerWindow then m.weight else 0) •
-      D.readGlobalMeanTensor H (x+d • y)) = (G.transport a).symm (D.ofNativeSlots (slots θ))
-    rw [if_pos hx,← eq,D.ofNativeSlots_read]
+      «D».readGlobalMeanTensor H (x+d • y)) = (G.transport a).symm («D».ofNativeSlots (slots θ))
+    rw [if_pos hx,← eq,«D».ofNativeSlots_read]
   change (L.siteIntensity t (z+d • (-y)) * G.jacobian a (z+d • (-y))) •
     (∫ θ, L.physicalKernel (z+d • (-y)) y θ d ∂L.siteLaw (z+d • (-y))) =
     ∫ θ : Kθ, E.cutTensor (G.radius a d) ((θ.val,(d,x)),y) ∂G.law₀
@@ -1037,7 +1083,7 @@ private theorem cutTensor_price (body : Set Par) (compact : IsCompact body) {c :
   classical
   let M := G.menu a
   let A₀ := GaussianSourcePlan.angularMenu M E.raw E.smooth E.density E.smoothDensity body compact c hc floor
-  let T := (G.transport a).symm.toContinuousLinearMap.comp D.ofNativeSlots
+  let T := (G.transport a).symm.toContinuousLinearMap.comp «D».ofNativeSlots
   let slot := fun (ρ : ℝ) (i : Fin n × Fin n) (w : Par × X) ↦ (A₀.mark w.1).cutSlot
     M.cutoff M.coordinate M.grade M.multi ρ w.2 (nativeSlotBasis n i.1) (nativeSlotBasis n i.2)
   have smooth (ρ : ℝ) (i) : ContDiff ℝ ∞ (slot ρ i) :=
@@ -1059,13 +1105,15 @@ private theorem cutTensor_price (body : Set Par) (compact : IsCompact body) {c :
     intro ρ hρ p hp y j hj
     let b : (ℝ × Par) × X := ((ρ,0),0)
     have key (w : Par × X) : b+L w = ((ρ,w.1),w.2) := by simp [b,L]
-    have near := (germ ρ p hp y).comp_tendsto (show Tendsto (fun w : Par × X ↦ b+L w)
+    have «near» := (germ ρ p hp y).comp_tendsto (show Tendsto (fun w : Par × X ↦ b+L w)
       (𝓝 (p,y)) (𝓝 ((ρ,p),y)) by rw [← key (p,y)]; exact (continuous_const.add L.continuous).continuousAt)
     have eq : slot ρ i - slot 0 i =ᶠ[𝓝 (p,y)] fun w ↦ f (b+L w) := by
-      filter_upwards [near] with w hw
+      filter_upwards [«near»] with w hw
+      simp only [Function.comp_apply] at hw
       rw [← hw]
-      simp [key,slot,PolynomialMark.windowDifference,PolynomialMark.cutSlot,PolynomialMark.chartAmplitude,
-        M.plateau 0 (by simp),mul_sub,Function.comp_def]
+      simp only [Pi.sub_apply,key,slot]
+      unfold PolynomialMark.cutSlot PolynomialMark.chartAmplitude
+      simp [PolynomialMark.windowDifference,M.plateau 0 (by simp),mul_sub,Function.comp_def]
     have est := material_affine_slice_bound f sf b L normL (p,y) j
     rw [((eq.iteratedFDeriv ℝ j).eq_of_nhds)]
     apply est.trans
@@ -1074,23 +1122,25 @@ private theorem cutTensor_price (body : Set Par) (compact : IsCompact body) {c :
       paid (h := ρ) (ν := 1) hρ zero_le_one p hp y j hj
   choose C pos paid using scalar
   let read := fun i : Fin n × Fin n ↦ (ContinuousLinearMap.id ℝ ℝ).smulRight (T (Pi.single i 1))
-  refine ⟨∑ i, ‖read i‖*C i,Finset.sum_nonneg (fun i _ ↦ mul_nonneg (norm_nonneg _) (pos i).le),?_⟩
+  refine ⟨∑ i, ‖read i‖*C i,Finset.sum_nonneg (fun i _ ↦ mul_nonneg (norm_nonneg (read i)) (pos i).le),?_⟩
   intro ρ hρ p hp y j hj
-  have eq : E.cutTensor ρ - E.cutTensor 0 = fun w ↦ ∑ i, read i ((slot ρ i - slot 0 i) w) := by
+  have sd (i) : ContDiff ℝ ∞ (slot ρ i - slot 0 i) := (smooth ρ i).sub (smooth 0 i)
+  have eq : E.cutTensor ρ - E.cutTensor 0 = fun w ↦ ∑ i, ((read i) ∘ (slot ρ i - slot 0 i)) w := by
     funext w
     change T (fun i ↦ slot ρ i w) - T (fun i ↦ slot 0 i w) = _
     rw [← map_sub]
-    simpa [read,map_sum,map_smul,ContinuousLinearMap.smulRight_apply] using
-      congrArg T (pi_eq_sum_univ' (fun i ↦ slot ρ i w - slot 0 i w))
+    have expand := congrArg T (pi_eq_sum_univ' (fun i ↦ slot ρ i w - slot 0 i w))
+    simp only [map_sum,map_smul] at expand
+    exact expand
   rw [eq,iteratedFDeriv_fun_sum_apply (fun i _ ↦
-    ((read i).contDiff.comp ((smooth ρ i).sub (smooth 0 i))).contDiffAt.of_le (by simp))]
+    ((read i).contDiff.comp (sd i)).contDiffAt.of_le (by simp))]
   apply (norm_sum_le _ _).trans
   rw [Finset.sum_mul,Finset.sum_mul]
   apply Finset.sum_le_sum
   intro i _
-  rw [(read i).iteratedFDeriv_comp_left ((smooth ρ i).sub (smooth 0 i)).contDiffAt (by simp)]
+  rw [(read i).iteratedFDeriv_comp_left (sd i).contDiffAt (by simp)]
   apply ((read i).norm_compContinuousMultilinearMap_le _).trans
-  exact (mul_le_mul_of_nonneg_left (paid i ρ hρ p hp y j hj) (norm_nonneg _)).trans_eq (by ring)
+  exact (mul_le_mul_of_nonneg_left (paid i ρ hρ p hp y j hj) (norm_nonneg (read i))).trans_eq (by ring)
 
 private theorem cutAngularMean_sub (ρ : ℝ) :
     E.cutAngularMean ρ - E.cutAngularMean 0 =
@@ -1140,7 +1190,7 @@ private theorem physicalAmplitude_off {d : ℝ} (hd : d ∈ Ioc 0 (G.plan a).cap
       m.cutSlot M.cutoff M.coordinate M.grade M.multi ρ y u v = 0 := by
     let amp := m.chartAmplitude M.cutoff M.coordinate M.grade M.multi true
     have gone : ∀ᶠ x in 𝓝 y, ρ • x ∉ tsupport M.cutoff :=
-      ((continuous_const.smul continuous_id : Continuous (fun x : X ↦ ρ • x)).continuousAt.preimage_mem_nhds
+      ((show Continuous (fun x : X ↦ ρ • x) from continuous_id.const_smul ρ).continuousAt.preimage_mem_nhds
         ((isClosed_tsupport M.cutoff).isOpen_compl.mem_nhds off))
     have zero (b : Bool) : amp b ρ =ᶠ[𝓝 y] (fun _ : X ↦ (0:V)) := by
       filter_upwards [gone] with x hx
@@ -1158,14 +1208,14 @@ private theorem physicalAmplitude_off {d : ℝ} (hd : d ∈ Ioc 0 (G.plan a).cap
     let H := physicalHermitianMeanTensor (B.realPosition θ) (B.imagPosition θ)
     let m := M.mark θ (d,x)
     change (G.transport a).symm ((if x ∈ (G.plan a).tube.centerWindow then m.weight else 0) •
-      D.readGlobalMeanTensor H (x+d • y)) = 0
+      «D».readGlobalMeanTensor H (x+d • y)) = 0
     by_cases hx : x ∈ (G.plan a).tube.centerWindow
-    · have slots : D.nativeSlotMap (m.weight • D.readGlobalMeanTensor H (x+d • y)) = 0 := by
+    · have slots : «D».nativeSlotMap (m.weight • «D».readGlobalMeanTensor H (x+d • y)) = 0 := by
         funext j
-        exact ((G.plan a).actual_slot (D := D) hd hx y (nativeSlotBasis n j.1) (nativeSlotBasis n j.2) θ hit).trans
+        exact ((G.plan a).actual_slot («D» := «D») hd hx y (nativeSlotBasis n j.1) (nativeSlotBasis n j.2) θ hit).trans
           (kill m _ _)
-      have eq := congrArg (fun f ↦ D.ofNativeSlots f) slots
-      rw [D.ofNativeSlots_read,map_zero] at eq
+      have eq := congrArg (fun f ↦ «D».ofNativeSlots f) slots
+      rw [«D».ofNativeSlots_read,map_zero] at eq
       rw [if_pos hx,eq,map_zero]
     · rw [if_neg hx,zero_smul,map_zero]
   change (L.siteIntensity t (z+d • (-y)) * G.jacobian a (z+d • (-y))) •
@@ -1173,12 +1223,13 @@ private theorem physicalAmplitude_off {d : ℝ} (hd : d ∈ Ioc 0 (G.plan a).cap
   rw [show z+d • (-y) = x by simp [x,sub_eq_add_neg]]
   simp only [zero,integral_zero,smul_zero]
 
+include E in
 /-- The physical mother uses the same original angular and native laws
 throughout the center shift. Every derivative below is in the observing
 center at fixed width and offset. The cutoff radius is the one in the
 source plan, including its contribution to the error. -/
 theorem exists_physicalAmplitude_jet_remainder (centers : Set X) (compact : IsCompact centers)
-    (inside : centers ⊆ D.domain) :
+    (inside : centers ⊆ «D».domain) :
     let L := G.mother pol a
     let F₀ := fun w : Phase × X ↦ GaussianSourcePlan.materialAngularIntegrand
       (G.plan a) (G.measureData a) (pol a) G.order (G.shrink a) t w.2 w.1
@@ -1217,7 +1268,7 @@ theorem exists_physicalAmplitude_jet_remainder (centers : Set X) (compact : IsCo
   have d₂ := hd.2.trans (min_le_right r₁ r₂)
   have hplan : d ∈ Ioc 0 (G.plan a).cap := ⟨hd.1,d₂.trans cap₂⟩
   have hz₀ : ((0:ℝ),z) ∈ E.buffer := E.centers z (inside hz)
-  have observed := (site.chart i).open_target.mem_nhds (D.inside (inside hz))
+  have observed := (site.chart i).open_target.mem_nhds («D».inside (inside hz))
   have pow₀ := pow_nonneg hρ.1.le N
   have small := add_nonneg hd.1.le pow₀
   let gain := d+ρ^N
@@ -1244,16 +1295,22 @@ theorem exists_physicalAmplitude_jet_remainder (centers : Set X) (compact : IsCo
           pull (iteratedFDeriv ℝ j (E.cutAngularMean σ) ((s,z-s • y),y)) := by
       let b : Phase × X := ((s,-(s • y)),y)
       have coord (x : X) : b+J x = ((s,x-s • y),y) := by simp [b,J,sub_eq_add_neg,add_comm]
-      simpa only [coord] using material_affine_slice_jet (E.cutAngularMean σ) (smooth σ) b J z j
+      have h := material_affine_slice_jet (E.cutAngularMean σ) (smooth σ) b J z j
+      simp only [coord] at h
+      exact h
     have baseJet : iteratedFDeriv ℝ j (fun x ↦ S ((0,x),y)) z = pull (iteratedFDeriv ℝ j S zeroPoint) := by
       simpa only [zero_smul,sub_zero] using chartJet 0 0
     have zeroGerm (p : Phase × X) (hp : p.1 ∈ E.buffer) : F₀ =ᶠ[𝓝 p] S :=
-      (continuous_fst.continuousAt.preimage_mem_nhds (E.openBuffer.mem_nhds hp)).mono
-        (fun w hw ↦ (E.cutAngularMean_zero_on_buffer (pol := pol) w hw).symm)
+      by
+        filter_upwards [(show ∀ᶠ w : Phase × X in 𝓝 p, w.1 ∈ E.buffer from
+          continuous_fst.continuousAt.preimage_mem_nhds (E.openBuffer.mem_nhds hp))] with w hw
+        exact (E.cutAngularMean_zero_on_buffer (pol := pol) w hw).symm
     have frozen : (fun x ↦ F₀ ((0,x),y)) =ᶠ[𝓝 z] fun x ↦ S ((0,x),y) :=
       (zeroGerm zeroPoint hz₀).comp_tendsto
         (((continuous_const.prodMk continuous_id).prodMk continuous_const).continuousAt)
     have estimated := (uncut z hz d ⟨hd.1,d₁⟩ (flight.trans (min_le_left ..)) j hj).1 y
+    change ‖(if ρ • y ∈ W then iteratedFDeriv ℝ j F₀ atWidth else 0) -
+      iteratedFDeriv ℝ j F₀ zeroPoint‖ ≤ C*(d+|ρ|^N)*Real.exp (-c₁*‖y‖^2) at estimated
     rw [((zeroGerm zeroPoint hz₀).iteratedFDeriv ℝ j).eq_of_nhds] at estimated
     have weak (s : ℝ) (hs : c ≤ s) : Real.exp (-s*‖y‖^2) ≤ Real.exp (-c*‖y‖^2) :=
       Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right (neg_le_neg hs) (sq_nonneg _))
@@ -1267,12 +1324,12 @@ theorem exists_physicalAmplitude_jet_remainder (centers : Set X) (compact : IsCo
         exact interior_subset (by simpa only [smul_smul,eq,neg_smul,sub_eq_add_neg] using move)
       have inSlab : (d,z-d • y) ∈ Icc (-r₂) r₂ ×ˢ K := ⟨⟨by linarith [hd.1],d₂⟩,inK⟩
       have inBuf := buffer inSlab
-      have near : ∀ᶠ x : X in 𝓝 z, (d,x-d • y) ∈ E.buffer :=
+      have «near» : ∀ᶠ x : X in 𝓝 z, (d,x-d • y) ∈ E.buffer :=
         ((continuous_const.prodMk (continuous_id.sub continuous_const)).continuousAt.preimage_mem_nhds
           (E.openBuffer.mem_nhds inBuf))
       have actual : (fun x ↦ (L.atNativeCenter x).physicalAmplitude t y d) =ᶠ[𝓝 z]
           fun x ↦ U ((d,x-d • y),y) := by
-        filter_upwards [near,observed] with x hx ox
+        filter_upwards [«near»,observed] with x hx ox
         exact E.physicalAmplitude_eq_cut_slots (pol := pol) hplan x y ox hx
       have actualSmooth : ContDiff ℝ ∞ (fun x : X ↦ U ((d,x-d • y),y)) :=
         (smooth ρ).comp ((contDiff_const.prodMk (contDiff_id.sub contDiff_const)).prodMk contDiff_const)
@@ -1281,14 +1338,18 @@ theorem exists_physicalAmplitude_jet_remainder (centers : Set X) (compact : IsCo
       have eq : err y = pull ((iteratedFDeriv ℝ j U atWidth - iteratedFDeriv ℝ j S atWidth) +
             (iteratedFDeriv ℝ j S atWidth - iteratedFDeriv ℝ j S zeroPoint)) := by
         rw [sub_add_sub_cancel]
-        change iteratedFDeriv ℝ j _ z = _
-        rw [(((actual.sub frozen).iteratedFDeriv ℝ j).eq_of_nhds),iteratedFDeriv_sub_apply
+        have germ : (fun x ↦ (L.atNativeCenter x).physicalAmplitude t y d - F₀ ((0,x),y)) =ᶠ[𝓝 z]
+            (fun x ↦ E.cutAngularMean ρ ((d,x-d • y),y)) - (fun x ↦ S ((0,x),y)) := actual.sub frozen
+        change iteratedFDeriv ℝ j (fun x ↦ (L.atNativeCenter x).physicalAmplitude t y d - F₀ ((0,x),y)) z = _
+        rw [(germ.iteratedFDeriv ℝ j).eq_of_nhds,iteratedFDeriv_sub_apply
           (actualSmooth.contDiffAt.of_le (by simp)) (centerSmooth.contDiffAt.of_le (by simp)),baseJet,chartJet d ρ,map_sub]
       have activeEstimate : ‖iteratedFDeriv ℝ j S atWidth - iteratedFDeriv ℝ j S zeroPoint‖ ≤
             C*gain*Real.exp (-c₁*‖y‖^2) := by
         simpa only [if_pos active,((zeroGerm atWidth inBuf).iteratedFDeriv ℝ j).eq_of_nhds,abs_of_pos hρ.1] using estimated
       rw [eq]
-      apply (contraction _).trans (le_trans (norm_add_le _ _) _)
+      refine (contraction _).trans ?_
+      refine (norm_add_le (iteratedFDeriv ℝ j U atWidth - iteratedFDeriv ℝ j S atWidth)
+        (iteratedFDeriv ℝ j S atWidth - iteratedFDeriv ℝ j S zeroPoint)).trans ?_
       calc
         _ ≤ (B*ρ^N)*Real.exp (-(c₂/2)*‖y‖^2) + C*gain*Real.exp (-c₁*‖y‖^2) :=
           add_le_add price activeEstimate
@@ -1300,9 +1361,15 @@ theorem exists_physicalAmplitude_jet_remainder (centers : Set X) (compact : IsCo
     · have off : ρ • y ∉ tsupport (G.menu a).cutoff := fun h ↦ active (Or.inl h)
       have actual := (physicalAmplitude_off (pol := pol) (t := t) hplan y off).eventuallyEq_of_mem observed
       have eq : err y = pull (-(iteratedFDeriv ℝ j S zeroPoint)) := by
-        change iteratedFDeriv ℝ j _ z = _
-        rw [(((actual.sub frozen).iteratedFDeriv ℝ j).eq_of_nhds)]
-        simp only [Pi.zero_apply,zero_sub,iteratedFDeriv_neg_apply,baseJet,map_neg]
+        have germ : (fun x ↦ (L.atNativeCenter x).physicalAmplitude t y d - F₀ ((0,x),y)) =ᶠ[𝓝 z]
+            -(fun x ↦ S ((0,x),y)) := by
+          filter_upwards [actual,frozen] with x h₁ h₂
+          change (L.atNativeCenter x).physicalAmplitude t y d = 0 at h₁
+          change (L.atNativeCenter x).physicalAmplitude t y d - F₀ ((0,x),y) = -S ((0,x),y)
+          rw [h₁,h₂,zero_sub]
+        change iteratedFDeriv ℝ j (fun x ↦ (L.atNativeCenter x).physicalAmplitude t y d - F₀ ((0,x),y)) z = _
+        rw [(germ.iteratedFDeriv ℝ j).eq_of_nhds,iteratedFDeriv_neg_apply,baseJet]
+        exact (map_neg pull (iteratedFDeriv ℝ j S zeroPoint)).symm
       have tail : ‖-(iteratedFDeriv ℝ j S zeroPoint)‖ ≤ C*gain*Real.exp (-c₁*‖y‖^2) := by
         simpa only [if_neg active,zero_sub,abs_of_pos hρ.1] using estimated
       rw [eq]
@@ -1314,12 +1381,20 @@ theorem exists_physicalAmplitude_jet_remainder (centers : Set X) (compact : IsCo
     ((integrable_floor_gaussian n hc).const_mul ((B+C)*gain)) (ae_of_all _ bound)
   simpa only [integral_const_mul] using integral
 
+private theorem measurable_masked_jet {W : Type*} [NormedAddCommGroup W]
+    (mask : Set X) [DecidablePred (· ∈ mask)] (hm : MeasurableSet mask)
+    (u v : X → W) (hu : Continuous u) (hv : Continuous v) :
+    AEStronglyMeasurable (fun y ↦ if y ∈ mask then u y else v y) (volume : Measure X) :=
+  (StronglyMeasurable.ite (p := fun y ↦ y ∈ mask) hm
+    hu.stronglyMeasurable hv.stronglyMeasurable).aestronglyMeasurable
+
+include E in
 /-- The true observing-center derivative of the original native integral.
 The same cutoff regions work on a neighborhood of every observing
 center, so differentiation under the volume integral uses one common
 Gaussian majorant through the requested order. -/
 private theorem exists_physicalAmplitude_integral_rows (centers : Set X) (compact : IsCompact centers)
-    (inside : centers ⊆ D.domain) :
+    (inside : centers ⊆ «D».domain) :
     let L := G.mother pol a
     let F₀ := fun w : Phase × X ↦ GaussianSourcePlan.materialAngularIntegrand
       (G.plan a) (G.measureData a) (pol a) G.order (G.shrink a) t w.2 w.1
@@ -1329,7 +1404,7 @@ private theorem exists_physicalAmplitude_integral_rows (centers : Set X) (compac
         ρ ∈ Ioc (0:ℝ) 1 → |d/ρ| ≤ flight → ∀ z ∈ centers,
           Integrable (fun y ↦ (L.atNativeCenter z).physicalAmplitude t y d) L.nativeMeasure ∧
           Integrable (fun y : X ↦ F₀ ((0,z),y)) L.nativeMeasure ∧
-          (∃ O : Set X, z ∈ O ∧ O ⊆ D.domain ∧ ∀ l : ℕ,
+          (∃ O : Set X, z ∈ O ∧ O ⊆ «D».domain ∧ ∀ l : ℕ,
             Nonempty (MaterialIntegralRows l ⟨1,one_pos⟩ O volume (fun y x ↦
               (L.atNativeCenter x).physicalAmplitude t y d - F₀ ((0,x),y)))) ∧
           ContDiffAt ℝ ∞ (fun x ↦ (∫ y, (L.atNativeCenter x).physicalAmplitude t y d ∂L.nativeMeasure) -
@@ -1339,13 +1414,13 @@ private theorem exists_physicalAmplitude_integral_rows (centers : Set X) (compac
             ∫ y, F₀ ((0,x),y) ∂L.nativeMeasure) z‖ ≤ C*(d+ρ^N) := by
   classical
   intro L F₀
-  obtain ⟨K,hK,cover,sub⟩ := exists_compact_between compact D.openDomain inside
+  obtain ⟨K,hK,cover,sub⟩ := exists_compact_between compact «D».openDomain inside
   obtain ⟨r₁,hr₁,cap₁,f₁,hf₁,c,hc,errPrice⟩ :=
     E.exists_physicalAmplitude_jet_remainder (pol := pol) K hK sub
-  obtain ⟨r₂,hr₂,cap₂,V,_,buffered,buffer,b,hb,_,basePrice⟩ :=
+  obtain ⟨r₂,hr₂,cap₂,zone,_,buffered,buffer,b,hb,_,basePrice⟩ :=
     E.exists_buffered_angular_jet_price (pol := pol) K hK sub
   let W := tsupport (G.menu a).cutoff ∪ closedBall (0:X) 1
-  obtain ⟨tube⟩ := exists_gaussianSourceTube K W (interior V) hK
+  obtain ⟨tube⟩ := exists_gaussianSourceTube K W (interior zone) hK
     ((G.menu a).compactCutoff.union (isCompact_closedBall _ _)) isOpen_interior buffered
   refine ⟨min r₁ r₂,lt_min hr₁ hr₂,(min_le_left ..).trans cap₁,min f₁ tube.cap,
     lt_min hf₁ tube.positive,?_⟩
@@ -1359,9 +1434,9 @@ private theorem exists_physicalAmplitude_integral_rows (centers : Set X) (compac
   let gain := d+ρ^N
   let mask : Set X := (fun y ↦ ρ • y) ⁻¹' W
   have maskMeas : MeasurableSet mask := ((isClosed_tsupport _).union isClosed_closedBall).measurableSet.preimage
-    (continuous_const.smul continuous_id : Continuous (fun y : X ↦ ρ • y)).measurable
+    (show Continuous (fun y : X ↦ ρ • y) from continuous_id.const_smul ρ).measurable
   let O := interior K
-  have inD : O ⊆ D.domain := interior_subset.trans sub
+  have inD : O ⊆ «D».domain := interior_subset.trans sub
   have d₁ := hd.2.trans (min_le_left r₁ r₂)
   have d₂ := hd.2.trans (min_le_right r₁ r₂)
   have hplan : d ∈ Ioc 0 (G.plan a).cap := ⟨hd.1,d₂.trans cap₂⟩
@@ -1386,11 +1461,13 @@ private theorem exists_physicalAmplitude_integral_rows (centers : Set X) (compac
       have moved := tube.flight (-(d/ρ)) (by rw [abs_neg]; exact fit.trans (min_le_right ..))
         x (tube.centers (interior_subset hx)) _ active
       have coef : -(d/ρ)*ρ = -d := by field_simp [hρ.1.ne']
-      have xv : x-d • y ∈ V := interior_subset (by simpa only [smul_smul,coef,neg_smul,sub_eq_add_neg] using moved)
-      rw [E.physicalAmplitude_eq_cut_slots (pol := pol) hplan x y (D.inside (inD hx))
+      have xv : x-d • y ∈ zone := interior_subset (by simpa only [smul_smul,coef,neg_smul,sub_eq_add_neg] using moved)
+      rw [E.physicalAmplitude_eq_cut_slots (pol := pol) hplan x y («D».inside (inD hx))
         (buffer ⟨⟨by linarith [hd.1],d₂⟩,xv⟩)]
     · have off : ρ • y ∉ tsupport (G.menu a).cutoff := fun h ↦ active (Or.inl h)
-      rw [if_neg active,physicalAmplitude_off (pol := pol) (t := t) hplan y off (D.inside (inD hx)),zero_sub]
+      have hx0 : (L.atNativeCenter x).physicalAmplitude t y d = 0 :=
+        physicalAmplitude_off (pol := pol) (t := t) hplan y off («D».inside (inD hx))
+      rw [if_neg active,hx0,zero_sub]
   have op : IsOpen O := isOpen_interior
   have paid (x : X) (hx : x ∈ O) (j : ℕ) (hj : j ≤ m) := price x (interior_subset hx) d
     ⟨hd.1,d₁⟩ hρ (fit.trans (min_le_left ..)) j hj
@@ -1401,11 +1478,14 @@ private theorem exists_physicalAmplitude_integral_rows (centers : Set X) (compac
     exact ⟨{
       openDomain := op
       regular := ae_of_all _ (fun y ↦ by
+        have slice : ContDiff ℝ ∞ (fun x : X ↦ (x,y)) := contDiff_id.prodMk contDiff_const
         by_cases hy : y ∈ mask
-        · exact (sr.comp (contDiff_id.prodMk contDiff_const)).contDiffOn.congr
-            (fun x hx ↦ by simpa only [if_pos hy] using sectionEq x hx y)
-        · exact (sf.neg.comp (contDiff_id.prodMk contDiff_const)).contDiffOn.congr
-            (fun x hx ↦ by simpa only [if_neg hy] using sectionEq x hx y))
+        · exact (sr.comp slice).contDiffOn.congr (fun x hx ↦ by
+            change f y x = run (x,y)
+            simpa only [if_pos hy] using sectionEq x hx y)
+        · exact (sf.neg.comp slice).contDiffOn.congr (fun x hx ↦ by
+            change f y x = -frozen (x,y)
+            simpa only [if_neg hy] using sectionEq x hx y))
       envelope := fun _ y ↦ (Q*gain)*Real.exp (-c*‖y‖^2)
       nonnegative := fun _ _ ↦ ae_of_all _ (fun _ ↦ mul_nonneg
         (mul_nonneg hQ (add_nonneg hd.1.le (pow_nonneg hρ.1.le N))) (Real.exp_pos _).le)
@@ -1422,14 +1502,17 @@ private theorem exists_physicalAmplitude_integral_rows (centers : Set X) (compac
             (continuous_const.prodMk continuous_id))
         have jets (y : X) : iteratedFDeriv ℝ j (f y) x = if y ∈ mask then read run y else read (-frozen) y := by
           have germ : f y =ᶠ[𝓝 x] fun u ↦ if y ∈ mask then run (u,y) else -frozen (u,y) :=
-            (op.mem_nhds hx).mono (fun u hu ↦ sectionEq u hu y)
+            by
+              filter_upwards [op.mem_nhds hx] with u hu
+              exact sectionEq u hu y
           by_cases active : y ∈ mask
           · simp only [if_pos active] at germ ⊢
             exact ((germ.iteratedFDeriv ℝ j).eq_of_nhds).trans (nativeFreeze run sr x y j)
           · simp only [if_neg active] at germ ⊢
             exact ((germ.iteratedFDeriv ℝ j).eq_of_nhds).trans (nativeFreeze (-frozen) sf.neg x y j)
         rw [funext jets]
-        exact (Measurable.ite maskMeas (continuousRead run sr).measurable (continuousRead (-frozen) sf.neg).measurable).aestronglyMeasurable }⟩
+        exact measurable_masked_jet (W := X [×j]→L[ℝ] Cov) mask maskMeas (read run) (read (-frozen))
+          (continuousRead run sr) (continuousRead (-frozen) sf.neg) }⟩
   obtain ⟨R⟩ := rows m
   have intBase (x : X) (hx : x ∈ O) : Integrable (fun y : X ↦ F₀ ((0,x),y)) := by
     have eq : (fun y : X ↦ F₀ ((0,x),y)) = fun y ↦ frozen (x,y) := funext (base x hx)
@@ -1437,7 +1520,7 @@ private theorem exists_physicalAmplitude_integral_rows (centers : Set X) (compac
     apply ((integrable_floor_gaussian n (half_pos hb)).const_mul (B*G.law₀.real univ)).mono' (by rw [eq]; exact cont.aestronglyMeasurable)
     apply ae_of_all
     intro y
-    have hv : ((0:ℝ),x) ∈ Icc (-r₂) r₂ ×ˢ V := ⟨⟨by linarith,hr₂.le⟩,interior_subset (buffered (interior_subset hx))⟩
+    have hv : ((0:ℝ),x) ∈ Icc (-r₂) r₂ ×ˢ zone := ⟨⟨by linarith,hr₂.le⟩,interior_subset (buffered (interior_subset hx))⟩
     simpa only [norm_iteratedFDeriv_zero] using based (0,x) hv y 0 le_rfl
   have intPhys (x : X) (hx : x ∈ O) : Integrable (fun y ↦ (L.atNativeCenter x).physicalAmplitude t y d) := by
     let curry := (continuousMultilinearCurryFin0 ℝ X Cov).toContinuousLinearEquiv.toContinuousLinearMap
@@ -1447,16 +1530,19 @@ private theorem exists_physicalAmplitude_integral_rows (centers : Set X) (compac
   have hzO := cover hz
   have germ : (fun x ↦ (∫ y, (L.atNativeCenter x).physicalAmplitude t y d ∂L.nativeMeasure) -
       ∫ y, F₀ ((0,x),y) ∂L.nativeMeasure) =ᶠ[𝓝 z] fun x ↦ ∫ y, f y x :=
-    (op.mem_nhds hzO).mono (fun x hx ↦ (integral_sub (intPhys x hx) (intBase x hx)).symm)
+    by
+      filter_upwards [op.mem_nhds hzO] with x hx
+      exact (integral_sub (intPhys x hx) (intBase x hx)).symm
   refine ⟨intPhys z hzO,intBase z hzO,⟨O,hzO,inD,rows⟩,
     ((materialIntegral_smooth op rows).contDiffAt (op.mem_nhds hzO)).congr_of_eventuallyEq germ,?_⟩
   intro j hj
   rw [((germ.iteratedFDeriv ℝ j).eq_of_nhds),R.integral_jet hj hzO]
   exact (paid z hzO j hj).2.trans_eq (by dsimp [gain,mass]; ring)
 
+include E in
 /-- Smoothness and the true integral jet estimate on the compact observing set. -/
 theorem exists_smooth_physicalAmplitude_integral_remainder (centers : Set X) (compact : IsCompact centers)
-    (inside : centers ⊆ D.domain) :
+    (inside : centers ⊆ «D».domain) :
     let L := G.mother pol a
     let F₀ := fun w : Phase × X ↦ GaussianSourcePlan.materialAngularIntegrand
       (G.plan a) (G.measureData a) (pol a) G.order (G.shrink a) t w.2 w.1
@@ -1481,10 +1567,11 @@ theorem exists_smooth_physicalAmplitude_integral_remainder (centers : Set X) (co
   obtain ⟨p,f,_,smooth,bound⟩ := paid d hd hρ flight z hz
   exact ⟨p,f,smooth,bound⟩
 
+include E in
 /-- The physical and frozen amplitude integrals are individually integrable,
 with a common bound for the observing-center jets of their difference. -/
 theorem exists_physicalAmplitude_integral_jet_remainder (centers : Set X) (compact : IsCompact centers)
-    (inside : centers ⊆ D.domain) :
+    (inside : centers ⊆ «D».domain) :
     let L := G.mother pol a
     let F₀ := fun w : Phase × X ↦ GaussianSourcePlan.materialAngularIntegrand
       (G.plan a) (G.measureData a) (pol a) G.order (G.shrink a) t w.2 w.1
@@ -1508,11 +1595,12 @@ theorem exists_physicalAmplitude_integral_jet_remainder (centers : Set X) (compa
   obtain ⟨p,f,_,estimate⟩ := paid d hd hρ fit z hz
   exact ⟨p,f,estimate⟩
 
+include E in
 /-- Full observing-center jets of the physical width Taylor remainder,
 with the transported source center as parameter. The angle, original
 law, offset and cutoff scale are fixed during this differentiation. -/
 theorem exists_buffered_physical_width_taylor_jets (centers : Set X) (compact : IsCompact centers)
-    (inside : centers ⊆ D.domain) :
+    (inside : centers ⊆ «D».domain) :
     let L := G.mother pol a
     ∃ r > 0, r ≤ (G.plan a).cap ∧ ∃ K : Set X, IsCompact K ∧ centers ⊆ interior K ∧
       ∃ c > 0, ∀ m q N : ℕ, ∃ C ≥ 0, ∀ d ∈ Ioc (0:ℝ) r, G.radius a d ∈ Ioc (0:ℝ) 1 →
@@ -1529,7 +1617,7 @@ theorem exists_buffered_physical_width_taylor_jets (centers : Set X) (compact : 
   let body := Kθ ×ˢ (Icc (-r) r ×ˢ K)
   have cb : IsCompact body := G.compactAngle.prod (isCompact_Icc.prod hK)
   let M := GaussianSourcePlan.angularMenu (G.menu a) E.raw E.smooth E.density E.smoothDensity body cb c hc floor
-  let T := (G.transport a).symm.toContinuousLinearMap.comp D.ofNativeSlots
+  let T := (G.transport a).symm.toContinuousLinearMap.comp «D».ofNativeSlots
   let F := gaussianTensorRead T M
   have sf := gaussianTensorRead_smooth T M
   let J := fun l ↦ materialWidthCoefficient l F
@@ -1570,7 +1658,7 @@ theorem exists_buffered_physical_width_taylor_jets (centers : Set X) (compact : 
   have slab {s : ℝ} (hs : s ∈ Icc 0 d) : (s,x) ∈ Icc (-r) r ×ˢ K := ⟨⟨by linarith [hs.1],hs.2.trans hd.2⟩,hx⟩
   have width := slab ⟨hd.1.le,le_rfl⟩
   have hxD := E.inside (d,x) (buffer width)
-  have row (z : X) (hz : z ∈ D.domain) : E.cutAngularMean 0 ((d,z),y) -
+  have row (z : X) (hz : z ∈ «D».domain) : E.cutAngularMean 0 ((d,z),y) -
       ∑ l ∈ Finset.range (q+1), d^l • L.toTaylor.centerAmplitude t l y z = avg (z,y) := by
     have center (l : ℕ) : L.toTaylor.centerAmplitude t l y z = ∫ θ : Kθ, J l ((θ.val,z),y) ∂G.law₀ :=
       GaussianSourcePlan.material_centerAmplitude_eq E.smooth E.smoothDensity body cb c hc floor E.openBuffer
@@ -1578,9 +1666,11 @@ theorem exists_buffered_physical_width_taylor_jets (centers : Set X) (compact : 
     have intF : Integrable (fun θ : Kθ ↦ F ((θ.val,(d,z)),y)) G.law₀ :=
       (sf.continuous.comp ((continuous_subtype_val.prodMk continuous_const).prodMk continuous_const)).integrable_of_hasCompactSupport
         (isClosed_tsupport _).isCompact
-    have intJ (l : ℕ) : Integrable (fun θ : Kθ ↦ d^l • J l ((θ.val,z),y)) G.law₀ :=
-      (((sj l).continuous.comp ((continuous_subtype_val.prodMk continuous_const).prodMk continuous_const)).const_smul _).integrable_of_hasCompactSupport
-        (isClosed_tsupport _).isCompact
+    have intJ (l : ℕ) : Integrable (fun θ : Kθ ↦ d^l • J l ((θ.val,z),y)) G.law₀ := by
+      have h : Continuous (fun θ : Kθ ↦ J l ((θ.val,z),y)) :=
+        (sj l).continuous.comp ((continuous_subtype_val.prodMk continuous_const).prodMk continuous_const)
+      have h' : Continuous (fun θ : Kθ ↦ d^l • J l ((θ.val,z),y)) := h.const_smul (d^l)
+      exact h'.integrable_of_hasCompactSupport (isClosed_tsupport _).isCompact
     change _ = ∫ θ : Kθ, F ((θ.val,(d,z)),y) - ∑ l ∈ Finset.range (q+1), d^l • J l ((θ.val,z),y) ∂G.law₀
     rw [integral_sub intF (integrable_finsetSum _ (fun l _ ↦ intJ l)),integral_finsetSum _ (fun l _ ↦ intJ l)]
     simp only [center,integral_smul] <;> rfl
@@ -1590,10 +1680,11 @@ theorem exists_buffered_physical_width_taylor_jets (centers : Set X) (compact : 
     have hit := (continuous_id.add continuous_const : Continuous (fun z : X ↦ z+d • y)).continuousAt.preimage_mem_nhds
       ((site.chart i).open_target.mem_nhds seen)
     filter_upwards [buf,hit] with z hz observed
+    change (d,z) ∈ E.buffer at hz
     have eq := E.physicalAmplitude_eq_cut_slots (pol := pol) ⟨hd.1,hd.2.trans cap⟩ (z+d • y) y observed
       (by simpa only [add_sub_cancel_right] using hz)
     simp only [add_sub_cancel_right] at eq
-    rw [←row z (E.inside _ hz)]
+    rw [←row z (E.inside (d,z) hz)]
     change (L.atNativeCenter (z+d • y)).physicalAmplitude t y d - _ =
       (E.cutAngularMean ρ ((d,z),y) - E.cutAngularMean 0 ((d,z),y)) + (_ - _)
     rw [eq,sub_add_sub_cancel]
@@ -1618,12 +1709,12 @@ theorem exists_buffered_physical_width_taylor_jets (centers : Set X) (compact : 
       congr 1
       apply Finset.sum_congr rfl
       intro l _
-      change (d^l*(l.factorial:ℝ)⁻¹) • _ = d^l • (((l.factorial:ℝ)⁻¹) • _)
-      rw [smul_smul,zero_add] <;> rfl
+      rw [← smul_smul,zero_add] <;> rfl
     rw [eq] at rem
     apply rem.trans
-    have contract := mul_le_one₀ (pow_le_one₀ (norm_nonneg v) hv) (pow_nonneg (norm_nonneg incl) j)
-      (pow_le_one₀ (norm_nonneg incl) hI)
+    have contract : ‖v‖^(q+1) * ‖incl‖^j ≤ 1 :=
+      mul_le_one₀ (pow_le_one₀ (norm_nonneg v) hv) (pow_nonneg (norm_nonneg incl) j)
+        (pow_le_one₀ (norm_nonneg incl) hI)
     calc
       _ ≤ (A₀*g)*d^(q+1)/(q.factorial:ℝ) := by
         apply div_le_div_of_nonneg_right _ (by positivity)
@@ -1644,9 +1735,11 @@ theorem exists_buffered_physical_width_taylor_jets (centers : Set X) (compact : 
   simp only [idC] at boundC
   have idA (u : X) : ((0:X),y)+ContinuousLinearMap.inl ℝ X X u = (u,y) := by simp
   have boundA := material_affine_slice_bound avg sa (0,y) (ContinuousLinearMap.inl ℝ X X)
-    ContinuousLinearMap.norm_inl_le_one x j
+    (ContinuousLinearMap.norm_inl_le_one ℝ X X) x j
   simp only [idA] at boundA
-  rw [((germ.iteratedFDeriv ℝ j).eq_of_nhds),iteratedFDeriv_add_apply
+  rw [((germ.iteratedFDeriv ℝ j).eq_of_nhds)]
+  change ‖iteratedFDeriv ℝ j ((fun z ↦ delta ((d,z),y)) + (fun z ↦ avg (z,y))) x‖ ≤ _
+  rw [iteratedFDeriv_add_apply
     (rg₁.contDiffAt.of_le (by simp)) (rg₂.contDiffAt.of_le (by simp))]
   apply (norm_add_le _ _).trans ((add_le_add (boundC.trans cutJet) (boundA.trans avgJet)).trans _)
   change (A₁*ρ^N)*g + ((A₀/(q.factorial:ℝ))*d^(q+1)*g)*G.law₀.real univ ≤ _
@@ -1656,11 +1749,12 @@ theorem exists_buffered_physical_width_taylor_jets (centers : Set X) (compact : 
       apply mul_le_mul_of_nonneg_right _ (Real.exp_pos _).le
       nlinarith [mul_nonneg hB (pow_nonneg hd.1.le (q+1)),mul_nonneg h₂ (pow_nonneg hρ.1.le N)]
 
+include E in
 /-- Expand the true cut physical kernel in width at its transported
 source center. The inverse cutoff radius is held fixed in the tail
 estimate. Only the uncut Gaussian is differentiated in width. -/
 theorem exists_buffered_physical_width_taylor (centers : Set X) (compact : IsCompact centers)
-    (inside : centers ⊆ D.domain) :
+    (inside : centers ⊆ «D».domain) :
     let L := G.mother pol a
     ∃ r > 0, r ≤ (G.plan a).cap ∧ ∃ K : Set X, IsCompact K ∧ centers ⊆ interior K ∧
       ∃ c > 0, ∀ q N : ℕ, ∃ C ≥ 0, ∀ d ∈ Ioc (0:ℝ) r, G.radius a d ∈ Ioc (0:ℝ) 1 →
@@ -1714,12 +1808,12 @@ map. Its frozen term is precisely the signed intensity times the
 original angular column at the named site. Both are read on the same
 open chart before any observing-center derivative is taken. -/
 theorem exists_mother_mean_jet_remainder (a : I) (t : MeanIntensityField A) (E : G.Coefficients a t)
-    (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ D.domain) :
+    (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ «D».domain) :
     let L := G.mother pol a
-    let stress := normalMeanStressReader D.stress
+    let stress := normalMeanStressReader «D».stress
     let read := stress.comp (G.transport a).toContinuousLinearMap
-    let leading := fun x : X ↦ if hx : x ∈ D.domain then
-      let z : D.domain := ⟨x,hx⟩
+    let leading := fun x : X ↦ if hx : x ∈ «D».domain then
+      let z : «D».domain := ⟨x,hx⟩
       let label := G.labels z a
       t z label.1 label.2 • ((A z).menu label.1).column label.2 else 0
     ∃ r > 0, r ≤ (G.plan a).cap ∧ ∃ flight > 0,
@@ -1734,9 +1828,9 @@ theorem exists_mother_mean_jet_remainder (a : I) (t : MeanIntensityField A) (E :
   intro L stress read leading
   let F₀ := fun x y : X ↦ GaussianSourcePlan.materialAngularIntegrand (G.plan a) (G.measureData a)
     (pol a) G.order (G.shrink a) t y (0,x)
-  have atSite (x : X) (hx : x ∈ D.domain) :
+  have atSite (x : X) (hx : x ∈ «D».domain) :
       (G.transport a) (∫ y, F₀ x y ∂L.nativeMeasure) = leading x := by
-    let z : D.domain := ⟨x,hx⟩
+    let z : «D».domain := ⟨x,hx⟩
     let label := G.labels z a
     let src := L.atNativeCenter x
     have named : src.site src.center = some ⟨z,label.1,label.2⟩ := by
@@ -1753,13 +1847,13 @@ theorem exists_mother_mean_jet_remainder (a : I) (t : MeanIntensityField A) (E :
   refine ⟨r,hr,cap,s,hs,?_⟩
   intro m N
   obtain ⟨B,hB,paid⟩ := buy m N
-  refine ⟨‖read‖*B,mul_nonneg (norm_nonneg _) hB,?_⟩
+  refine ⟨‖read‖*B,mul_nonneg (norm_nonneg read) hB,?_⟩
   intro d hd ρ hρ fit difference z hz
   let raw := fun x ↦ (∫ y, (L.atNativeCenter x).physicalAmplitude t y d ∂L.nativeMeasure) -
     ∫ y, F₀ x y ∂L.nativeMeasure
   obtain ⟨_,_,reg,bound⟩ := paid d hd hρ fit z hz
   have germ : difference =ᶠ[𝓝 z] read ∘ raw := by
-    filter_upwards [D.openDomain.mem_nhds (inside hz)] with x hx
+    filter_upwards [«D».openDomain.mem_nhds (inside hz)] with x hx
     change read _ - stress (leading x) = read (_ - _)
     rw [map_sub]
     change _ - stress (leading x) = _ - stress ((G.transport a) _)
@@ -1768,15 +1862,15 @@ theorem exists_mother_mean_jet_remainder (a : I) (t : MeanIntensityField A) (E :
   intro j hj
   rw [((germ.iteratedFDeriv ℝ j).eq_of_nhds),read.iteratedFDeriv_comp_left reg (by simp)]
   exact (read.norm_compContinuousMultilinearMap_le _).trans
-    ((mul_le_mul_of_nonneg_left (bound j hj) (norm_nonneg _)).trans_eq (mul_assoc _ _ _).symm)
+    ((mul_le_mul_of_nonneg_left (bound j hj) (norm_nonneg read)).trans_eq (mul_assoc _ _ _).symm)
 
 /-- The signed error on the full material table. All original sources use
 the same physical width and keep their own cutoff radii. The leading
 term is the grade-zero operator of precisely the table producing them. -/
 theorem exists_table_mean_jet_remainder (t : MeanIntensityField A) (E : ∀ a : I, G.Coefficients a t)
-    (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ D.domain) :
-    let stress := normalMeanStressReader D.stress
-    let leading := fun x : X ↦ if hx : x ∈ D.domain then (G.table pol).operator 0 t ⟨x,hx⟩ else 0
+    (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ «D».domain) :
+    let stress := normalMeanStressReader «D».stress
+    let leading := fun x : X ↦ if hx : x ∈ «D».domain then (G.table pol).operator 0 t ⟨x,hx⟩ else 0
     let physical := fun (d : ℝ) (a : I) (x : X) ↦
       let L := G.mother pol a
       (stress.comp (G.transport a).toContinuousLinearMap)
@@ -1789,12 +1883,12 @@ theorem exists_table_mean_jet_remainder (t : MeanIntensityField A) (E : ∀ a : 
           ∀ j ≤ m, ‖iteratedFDeriv ℝ j difference z‖ ≤ C*(d+∑ a, (G.radius a d)^N) := by
   classical
   intro stress leading physical
-  let column := fun (a : I) (x : X) ↦ if hx : x ∈ D.domain then
-    let z : D.domain := ⟨x,hx⟩
+  let column := fun (a : I) (x : X) ↦ if hx : x ∈ «D».domain then
+    let z : «D».domain := ⟨x,hx⟩
     let label := G.labels z a
     t z label.1 label.2 • ((A z).menu label.1).column label.2 else 0
-  have sumColumns (x : X) (hx : x ∈ D.domain) : leading x = ∑ a, column a x := by
-    let z : D.domain := ⟨x,hx⟩
+  have sumColumns (x : X) (hx : x ∈ «D».domain) : leading x = ∑ a, column a x := by
+    let z : «D».domain := ⟨x,hx⟩
     let term := fun u : Slots z ↦ t z u.1 u.2 • ((A z).menu u.1).column u.2
     calc
       _ = (G.table pol).operator 0 t z := dif_pos hx
@@ -1807,7 +1901,7 @@ theorem exists_table_mean_jet_remainder (t : MeanIntensityField A) (E : ∀ a : 
   have common (b : I → ℝ) (positive : ∀ a, 0 < b a) : ∃ s > 0, ∀ a, s ≤ b a := by
     have small : ∀ᶠ s in 𝓝[>] (0:ℝ), ∀ a, s < b a :=
       eventually_all.2 fun a ↦ (eventually_lt_nhds (positive a)).filter_mono nhdsWithin_le_nhds
-    obtain ⟨s,hs,each⟩ := ((self_mem_nhdsWithin : Ioi (0:ℝ) ∈ 𝓝[>] (0:ℝ)).and small).exists
+    obtain ⟨s,hs,each⟩ := ((show ∀ᶠ s in 𝓝[>] (0:ℝ), 0 < s from self_mem_nhdsWithin).and small).exists
     exact ⟨s,hs,fun a ↦ (each a).le⟩
   obtain ⟨r,hr₀,fit⟩ := common rad hr
   obtain ⟨s,hs,flight⟩ := common travel ht
@@ -1820,9 +1914,9 @@ theorem exists_table_mean_jet_remainder (t : MeanIntensityField A) (E : ∀ a : 
   have atAtom (a : I) : ContDiffAt ℝ ∞ (atom a) z ∧
       ∀ j ≤ m, ‖iteratedFDeriv ℝ j (atom a) z‖ ≤ fee a*(d+(G.radius a d)^N) :=
     price a d ⟨hd.1,hd.2.trans (fit a)⟩ (active a).1 ((active a).2.trans (flight a)) z hz
-  have germ : difference =ᶠ[𝓝 z] fun x ↦ -(∑ a, atom a x) := by
-    filter_upwards [D.openDomain.mem_nhds (inside hz)] with x hx
-    simp only [difference,atom,sumColumns x hx,map_sum,Finset.sum_sub_distrib,neg_sub]
+  have germ : difference =ᶠ[𝓝 z] -(fun x ↦ ∑ a, atom a x) := by
+    filter_upwards [«D».openDomain.mem_nhds (inside hz)] with x hx
+    simp only [difference,Pi.neg_apply,atom,sumColumns x hx,map_sum,Finset.sum_sub_distrib,neg_sub]
   have smooth : ContDiffAt ℝ ∞ (fun x ↦ ∑ a, atom a x) z :=
     ContDiffAt.sum (fun a _ ↦ (atAtom a).1)
   refine ⟨smooth.neg.congr_of_eventuallyEq germ,?_⟩
@@ -1835,15 +1929,15 @@ theorem exists_table_mean_jet_remainder (t : MeanIntensityField A) (E : ∀ a : 
   intro a _
   apply ((atAtom a).2 j hj).trans
   apply mul_le_mul_of_nonneg_left _ (pos a)
-  apply add_le_add_left
+  apply add_le_add le_rfl
   exact Finset.single_le_sum (fun b _ ↦ pow_nonneg (active b).1.1.le N) (Finset.mem_univ a)
 
 private theorem exists_centerAmplitude_model (a : I) (t : MeanIntensityField A) (E : G.Coefficients a t) :
     ∃ b > 0, ∀ j N : ℕ, ∃ H : X × X → Cov, ContDiff ℝ ∞ H ∧
-      (∀ z ∈ D.domain, ∀ y, (G.mother pol a).toTaylor.centerAmplitude t j y z = H (z,y)) ∧
-      (∀ r : ℕ, ∀ z ∈ D.domain, ∀ y, G.nativeReading pol a t j r y z =
+      (∀ z ∈ «D».domain, ∀ y, (G.mother pol a).toTaylor.centerAmplitude t j y z = H (z,y)) ∧
+      (∀ r : ℕ, ∀ z ∈ «D».domain, ∀ y, G.nativeReading pol a t j r y z =
         signedSpatialMoment (G.transport a).toContinuousLinearMap r H (z,y)) ∧
-      ∃ C ≥ 0, ∀ z ∈ D.domain, ∀ y k, k ≤ N →
+      ∃ C ≥ 0, ∀ z ∈ «D».domain, ∀ y k, k ≤ N →
         ‖iteratedFDeriv ℝ k H (z,y)‖ ≤ C*Real.exp (-b*‖y‖^2) := by
   letI : CompactSpace Kθ := isCompact_iff_compactSpace.mp G.compactAngle
   letI := G.law₀_finite
@@ -1851,7 +1945,7 @@ private theorem exists_centerAmplitude_model (a : I) (t : MeanIntensityField A) 
   have compact : IsCompact K := G.compactAngle.prod (isCompact_singleton.prod E.compact)
   obtain ⟨c,hc,lower⟩ := E.floor
   let A₀ := GaussianSourcePlan.angularMenu (G.menu a) E.raw E.smooth E.density E.smoothDensity K compact c hc lower
-  let T := (G.transport a).symm.toContinuousLinearMap.comp D.ofNativeSlots
+  let T := (G.transport a).symm.toContinuousLinearMap.comp «D».ofNativeSlots
   let F₀ := gaussianTensorRead T A₀
   refine ⟨c/2,half_pos hc,?_⟩
   intro j N
@@ -1863,36 +1957,40 @@ private theorem exists_centerAmplitude_model (a : I) (t : MeanIntensityField A) 
   obtain ⟨C,hC,all⟩ := gaussianTensorRead_price T A₀ (G.menu a).plateau (N+j)
   let fee₀ := ‖widthCoefficientMap (P := P) (n := n) (B := Cov) j‖*C
   let fee₁ := fee₀*G.law₀.real univ
-  have h₁ : 0 ≤ fee₁ := mul_nonneg (mul_nonneg (norm_nonneg _) hC) measureReal_nonneg
-  have paid (z : X) (hz : z ∈ D.domain) (y : X) (k : ℕ) (hk : k ≤ N) :
+  have hop : 0 ≤ ‖widthCoefficientMap (P := P) (n := n) (B := Cov) j‖ :=
+    norm_nonneg (widthCoefficientMap (P := P) (n := n) (B := Cov) j)
+  have h₁ : 0 ≤ fee₁ := mul_nonneg (mul_nonneg hop hC) measureReal_nonneg
+  have paid (z : X) (hz : z ∈ «D».domain) (y : X) (k : ℕ) (hk : k ≤ N) :
       ‖iteratedFDeriv ℝ k H (z,y)‖ ≤ fee₁*Real.exp (-(c/2)*‖y‖^2) := by
     have each (θ : Kθ) : ‖iteratedFDeriv ℝ k J₀ ((θ.val,z),y)‖ ≤ fee₀*Real.exp (-(c/2)*‖y‖^2) := by
       apply (materialWidthCoefficient_price j k F₀ smooth _).trans
       have raw := all (θ.val,((0:ℝ),z)) ⟨θ.property,by simp,E.contains hz⟩ y (k+j) (by omega)
-      exact (mul_le_mul_of_nonneg_left raw (norm_nonneg _)).trans_eq (mul_assoc _ _ _).symm
+      exact (mul_le_mul_of_nonneg_left raw hop).trans_eq (mul_assoc _ _ _).symm
     have row := angularIntegral_jet_price G.law₀ ((↑) : Kθ → P) continuous_subtype_val J₀ smoothJ
       (z,y) k (ae_of_all _ each)
     simpa only [fee₁,mul_right_comm] using row
   let L := G.mother pol a
-  have center (z : X) (hz : z ∈ D.domain) (y : X) : L.toTaylor.centerAmplitude t j y z = H (z,y) :=
+  have center (z : X) (hz : z ∈ «D».domain) (y : X) : L.toTaylor.centerAmplitude t j y z = H (z,y) :=
     GaussianSourcePlan.material_centerAmplitude_eq E.smooth E.smoothDensity K compact c hc lower E.openBuffer
       (E.realization (pol := pol)) j z y (E.centers z hz) (Or.inl (MeasurableEmbedding.id))
-  have reading (r : ℕ) (z : X) (hz : z ∈ D.domain) (y : X) :
+  have reading (r : ℕ) (z : X) (hz : z ∈ «D».domain) (y : X) :
       G.nativeReading pol a t j r y z = signedSpatialMoment (G.transport a).toContinuousLinearMap r H (z,y) := by
-    have near : L.toTaylor.centerAmplitude t j y =ᶠ[𝓝 z] fun x ↦ H (x,y) :=
-      (D.openDomain.mem_nhds hz).mono fun x hx ↦ center x hx y
+    have «near» : L.toTaylor.centerAmplitude t j y =ᶠ[𝓝 z] fun x ↦ H (x,y) :=
+      by
+        filter_upwards [«D».openDomain.mem_nhds hz] with x hx
+        exact center x hx y
     change (G.transport a) (((r.factorial:ℝ)⁻¹) • iteratedFDeriv ℝ r (L.toTaylor.centerAmplitude t j y) z
       (fun _ ↦ -y)) = _
-    rw [((near.iteratedFDeriv ℝ r).eq_of_nhds),nativeFreeze H smoothH]
+    rw [((«near».iteratedFDeriv ℝ r).eq_of_nhds),nativeFreeze H smoothH]
     rfl
   exact ⟨H,smoothH,center,reading,fee₁,h₁,paid⟩
 
 private theorem centerAmplitude_taylor_jet_bounds (a : I) (t : MeanIntensityField A) (E : G.Coefficients a t) :
     let L := G.mother pol a
-    ∃ c > 0, ∀ j k m : ℕ, ∃ C ≥ 0, ∀ z ∈ D.domain, ∀ y : X,
+    ∃ c > 0, ∀ j k m : ℕ, ∃ C ≥ 0, ∀ z ∈ «D».domain, ∀ y : X,
       (ContDiffAt ℝ ∞ (G.nativeReading pol a t j k y) z ∧ ∀ i ≤ m,
         ‖iteratedFDeriv ℝ i (G.nativeReading pol a t j k y) z‖ ≤ C*Real.exp (-c*‖y‖^2)) ∧
-      ∀ d > 0, (∀ s ∈ Icc (0:ℝ) d, z-s • y ∈ D.domain) →
+      ∀ d > 0, (∀ s ∈ Icc (0:ℝ) d, z-s • y ∈ «D».domain) →
         let err := fun x ↦ (G.transport a) (L.toTaylor.centerAmplitude t j y (x-d • y)) -
             ∑ l ∈ Finset.range (k+1), d^l • G.nativeReading pol a t j l y x
         ContDiffAt ℝ ∞ err z ∧ ∀ i ≤ m, ‖iteratedFDeriv ℝ i err z‖ ≤
@@ -1915,7 +2013,9 @@ private theorem centerAmplitude_taylor_jet_bounds (a : I) (t : MeanIntensityFiel
   let M := signedSpatialMoment T k H
   have regM := signedSpatialMoment_smooth T k H smooth
   have native : G.nativeReading pol a t j k y =ᶠ[𝓝 z] fun x ↦ M (x,y) :=
-    (D.openDomain.mem_nhds hz).mono (fun x hx ↦ reading k x hx y)
+    by
+      filter_upwards [«D».openDomain.mem_nhds hz] with x hx
+      exact reading k x hx y
   constructor
   · refine ⟨(regM.comp (contDiff_id.prodMk contDiff_const)).contDiffAt.congr_of_eventuallyEq native,?_⟩
     intro i hi
@@ -1936,18 +2036,20 @@ private theorem centerAmplitude_taylor_jet_bounds (a : I) (t : MeanIntensityFiel
     let poly := fun x : X ↦ ∑ l ∈ Finset.range (k+1), (d^l*(l.factorial:ℝ)⁻¹) •
       iteratedFDeriv ℝ l H (p+J x) (fun _ ↦ v)
     let remain := fun x ↦ H (p+J x+d • v) - poly x
-    have termReg (l : ℕ) : ContDiff ℝ ∞ (fun x : X ↦ iteratedFDeriv ℝ l H (p+J x) (fun _ ↦ v)) :=
-      (ContinuousMultilinearMap.apply ℝ (fun _ : Fin l ↦ X × X) Cov (fun _ ↦ v)).contDiff.comp
-        ((smooth.iteratedFDeriv_right (i := l) (m := ∞) (by simp)).comp (contDiff_const.add J.contDiff))
+    have termReg (l : ℕ) : ContDiff ℝ ∞ (fun x : X ↦ iteratedFDeriv ℝ l H (p+J x) (fun _ ↦ v)) := by
+      let ev := ContinuousMultilinearMap.apply ℝ (fun _ : Fin l ↦ X × X) Cov (fun _ ↦ v)
+      have curve : ContDiff ℝ ∞ (fun x ↦ p+J x) := contDiff_const.add J.contDiff
+      exact ev.contDiff.comp ((smooth.iteratedFDeriv_right (i := l) (m := ∞) (by simp)).comp curve)
     have regular : ContDiff ℝ ∞ remain :=
       (smooth.comp ((contDiff_const.add J.contDiff).add contDiff_const)).sub
         (ContDiff.sum (fun l _ ↦ (termReg l).const_smul _))
     have endNear := (continuous_id.sub continuous_const : Continuous (fun x : X ↦ x-d • y)).continuousAt.preimage_mem_nhds
-      (D.openDomain.mem_nhds (path d ⟨hd.le,le_rfl⟩))
+      («D».openDomain.mem_nhds (path d ⟨hd.le,le_rfl⟩))
     have germ : err =ᶠ[𝓝 z] T ∘ remain := by
-      filter_upwards [D.openDomain.mem_nhds hz,endNear] with x hx moved
+      filter_upwards [«D».openDomain.mem_nhds hz,endNear] with x hx moved
       change T _ - _ = T (_ - poly x)
-      rw [map_sub,center _ moved y,point]
+      change x - d • y ∈ «D».domain at moved
+      rw [map_sub,center (x-d • y) moved y,point]
       congr 1
       dsimp only [poly]
       rw [map_sum]
@@ -1964,9 +2066,9 @@ private theorem centerAmplitude_taylor_jet_bounds (a : I) (t : MeanIntensityFiel
       exact paid _ (path s hs) y _ (by omega)
     have rem := affine_taylor_center_jet H smooth p v J z hd (mul_nonneg hB (Real.exp_pos _).le) bound
     have nv : ‖v‖ = ‖y‖ := by simp [v,Prod.norm_def]
-    have contraction : ‖J‖^i ≤ 1 := pow_le_one₀ (norm_nonneg _) ContinuousLinearMap.norm_inl_le_one
+    have contraction : ‖J‖^i ≤ 1 := pow_le_one₀ (norm_nonneg _) (ContinuousLinearMap.norm_inl_le_one ℝ X X)
     rw [((germ.iteratedFDeriv ℝ i).eq_of_nhds),T.iteratedFDeriv_comp_left regular.contDiffAt (by simp)]
-    apply (T.norm_compContinuousMultilinearMap_le _).trans ((mul_le_mul_of_nonneg_left rem (norm_nonneg _)).trans _)
+    apply (T.norm_compContinuousMultilinearMap_le _).trans ((mul_le_mul_of_nonneg_left rem (norm_nonneg T)).trans _)
     rw [nv]
     have core : (‖y‖^(k+1)*‖J‖^i)*(B*Real.exp (-b*‖y‖^2)) ≤ B*(moment (k+1)*g) := calc
       _ ≤ ‖y‖^(k+1)*(B*Real.exp (-b*‖y‖^2)) :=
@@ -1976,7 +2078,7 @@ private theorem centerAmplitude_taylor_jet_bounds (a : I) (t : MeanIntensityFiel
     calc
       _ ≤ ‖T‖*((B*(moment (k+1)*g))*d^(k+1)/(k.factorial:ℝ)) :=
         mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right core (pow_nonneg hd.le _))
-          (by positivity)) (norm_nonneg _)
+          (by positivity)) (norm_nonneg T)
       _ = fee (k+1)*d^(k+1)*g := by dsimp [fee]; rw [abs_of_nonneg (by positivity : 0 ≤ (k.factorial:ℝ)⁻¹)]; ring
       _ ≤ _ := mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_right (le_add_of_nonneg_left (positive k)) (pow_nonneg hd.le _)) (Real.exp_pos _).le
@@ -1985,7 +2087,7 @@ private theorem centerAmplitude_taylor_jet_bounds (a : I) (t : MeanIntensityFiel
 actual transported physical amplitude. The source width and the cutoff
 radius have separate powers. -/
 theorem exists_physicalAmplitude_diagonal_jet_remainder (a : I) (t : MeanIntensityField A)
-    (E : G.Coefficients a t) (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ D.domain) :
+    (E : G.Coefficients a t) (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ «D».domain) :
     let L := G.mother pol a
     ∃ r > 0, r ≤ (G.plan a).cap ∧ ∃ flight > 0, ∃ b > 0,
       ∀ m q N : ℕ, ∃ C ≥ 0, ∀ z ∈ centers, ∀ d ∈ Ioc (0:ℝ) r,
@@ -2000,8 +2102,8 @@ theorem exists_physicalAmplitude_diagonal_jet_remainder (a : I) (t : MeanIntensi
   obtain ⟨r,hr,cap,K,_,cover,b,hb,width⟩ := E.exists_buffered_physical_width_taylor_jets (pol := pol) centers compact inside
   obtain ⟨c,hc,buy⟩ := G.centerAmplitude_taylor_jet_bounds pol a t E
   let W := tsupport (G.menu a).cutoff ∪ closedBall (0:X) 1
-  obtain ⟨tube⟩ := exists_gaussianSourceTube centers W (interior K ∩ D.domain) compact
-    ((G.menu a).compactCutoff.union (isCompact_closedBall _ _)) (isOpen_interior.inter D.openDomain)
+  obtain ⟨tube⟩ := exists_gaussianSourceTube centers W (interior K ∩ «D».domain) compact
+    ((G.menu a).compactCutoff.union (isCompact_closedBall _ _)) (isOpen_interior.inter «D».openDomain)
     (fun z hz ↦ ⟨cover hz,inside hz⟩)
   let γ := min b (c/2)
   refine ⟨min r 1,lt_min hr one_pos,(min_le_left ..).trans cap,tube.cap,tube.positive,
@@ -2024,7 +2126,7 @@ theorem exists_physicalAmplitude_diagonal_jet_remainder (a : I) (t : MeanIntensi
   intro z hz d hd ρ hρ flight y err
   have dr := hd.2.trans (min_le_left r 1)
   have d1 := hd.2.trans (min_le_right r 1)
-  have target := D.inside (inside hz)
+  have target := «D».inside (inside hz)
   let gain := d^(q+1)+ρ^N
   have dp := pow_nonneg hd.1.le (q+1)
   have rp := pow_nonneg hρ.1.le N
@@ -2040,7 +2142,7 @@ theorem exists_physicalAmplitude_diagonal_jet_remainder (a : I) (t : MeanIntensi
   have polyReg (j : ℕ) : ContDiffAt ℝ ∞ (poly j) z := ContDiffAt.sum (fun l _ ↦ (coeffReg j l).const_smul _)
   have allReg : ContDiffAt ℝ ∞ allPoly z := ContDiffAt.sum (fun j _ ↦ (polyReg j).const_smul _)
   by_cases active : ρ • y ∈ W
-  · have path (s : ℝ) (hs : s ∈ Icc 0 d) : z-s • y ∈ interior K ∩ D.domain := by
+  · have path (s : ℝ) (hs : s ∈ Icc 0 d) : z-s • y ∈ interior K ∩ «D».domain := by
       have ratio : |-(s/ρ)| ≤ tube.cap := by
         rw [abs_neg,abs_of_nonneg (div_nonneg hs.1 hρ.1.le)]
         exact (div_le_div_of_nonneg_right hs.2 hρ.1.le).trans ((le_abs_self _).trans flight)
@@ -2064,19 +2166,20 @@ theorem exists_physicalAmplitude_diagonal_jet_remainder (a : I) (t : MeanIntensi
     have eq : err = fun x ↦ head x + ∑ j ∈ Iq, d^j • tail j x := by
       funext x
       have moved : -(d • y)+x = x-d • y := by abel
-      simp only [err,head,tail,thin,moved,sub_add_cancel,map_sub,map_sum,map_smul,smul_sub,
-        Finset.sum_sub_distrib,poly,coeff,Iq,Lq,T]
-      abel
+      change T ((L.atNativeCenter x).physicalAmplitude t y d) - (∑ j ∈ Iq, d^j • poly j x) = _
+      simp only [head,tail,thin,moved,sub_add_cancel,map_sub,map_sum,map_smul,smul_sub,
+        Finset.sum_sub_distrib]
+      rw [sub_add_sub_cancel]
     rw [eq]
     refine ⟨rh.add (ContDiffAt.sum (fun j _ ↦ (rt j).const_smul _)),?_⟩
     intro k hk
     have front : ‖iteratedFDeriv ℝ k head z‖ ≤ (‖T‖*A₀)*gain*g := by
       change ‖iteratedFDeriv ℝ k (T ∘ (fun x ↦ thin (-(d • y)+x))) z‖ ≤ _
       rw [T.iteratedFDeriv_comp_left rs (by simp),iteratedFDeriv_comp_add_left,shift]
-      apply (T.norm_compContinuousMultilinearMap_le _).trans ((mul_le_mul_of_nonneg_left (priceW.2 k hk) (norm_nonneg _)).trans _)
+      apply (T.norm_compContinuousMultilinearMap_le _).trans ((mul_le_mul_of_nonneg_left (priceW.2 k hk) (norm_nonneg T)).trans _)
       calc
         _ ≤ ‖T‖*(A₀*gain*g) := mul_le_mul_of_nonneg_left
-          (mul_le_mul_of_nonneg_left (weak _ (min_le_left ..)) (mul_nonneg hA gp)) (norm_nonneg _)
+          (mul_le_mul_of_nonneg_left (weak _ (min_le_left ..)) (mul_nonneg hA gp)) (norm_nonneg T)
         _ = _ := by ring
     have rear : ‖iteratedFDeriv ℝ k (fun x ↦ ∑ j ∈ Iq, d^j • tail j x) z‖ ≤ H*d^(q+1)*g := by
       rw [iteratedFDeriv_fun_sum_apply (fun j _ ↦ ((rt j).const_smul _).of_le (by simp))]
@@ -2086,7 +2189,7 @@ theorem exists_physicalAmplitude_diagonal_jet_remainder (a : I) (t : MeanIntensi
       intro j hj
       have le : j ≤ q := by have := Finset.mem_range.mp hj; omega
       have price := ((rows j (q-j) z (inside hz) y).2 d hd.1 (fun s hs ↦ (path s hs).2)).2 k hk
-      rw [iteratedFDeriv_const_smul_apply ((rt j).of_le (by simp)),norm_smul,Real.norm_eq_abs,
+      rw [iteratedFDeriv_const_smul_apply' ((rt j).of_le (by simp)),norm_smul,Real.norm_eq_abs,
         abs_of_nonneg (pow_nonneg hd.1.le _)]
       have tot : d^j * d^(q-j+1) = d^(q+1) := by rw [←pow_add]; congr 1; omega
       calc
@@ -2094,12 +2197,13 @@ theorem exists_physicalAmplitude_diagonal_jet_remainder (a : I) (t : MeanIntensi
         _ = (R j (q-j)*d^(q+1))*Real.exp (-c*‖y‖^2) := by rw [←tot]; ring
         _ ≤ _ := mul_le_mul_of_nonneg_left (weak c ((min_le_right ..).trans (half_le_self hc.le)))
           (mul_nonneg (pos _ _) dp)
+    change ‖iteratedFDeriv ℝ k (head + (fun x : X ↦ ∑ j ∈ Iq, d^j • tail j x)) z‖ ≤ _
     rw [iteratedFDeriv_add_apply (rh.of_le (by simp))
       ((ContDiffAt.sum (fun j _ ↦ (rt j).const_smul (d^j))).of_le (by simp))]
     apply (norm_add_le _ _).trans ((add_le_add front rear).trans _)
     calc
-      _ ≤ (‖T‖*A₀)*gain*g + H*gain*g := add_le_add_left
-        (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right rp) hH) eg) _
+      _ ≤ (‖T‖*A₀)*gain*g + H*gain*g := add_le_add le_rfl
+        (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right rp) hH) eg)
       _ = (‖T‖*A₀+H)*gain*g := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
         (le_add_of_nonneg_right (mul_nonneg hP hM)) gp) eg
@@ -2120,7 +2224,7 @@ theorem exists_physicalAmplitude_diagonal_jet_remainder (a : I) (t : MeanIntensi
       rw [show P = ∑ j ∈ Iq, ∑ l ∈ Lq j, R j l by rfl,Finset.sum_mul]
       apply Finset.sum_le_sum
       intro j _
-      rw [iteratedFDeriv_const_smul_apply ((polyReg j).of_le (by simp)),norm_smul,Real.norm_eq_abs,
+      rw [iteratedFDeriv_const_smul_apply' ((polyReg j).of_le (by simp)),norm_smul,Real.norm_eq_abs,
         abs_of_nonneg (pow_nonneg hd.1.le _),Finset.sum_mul]
       apply (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ hd.1.le d1)).trans
       change ‖iteratedFDeriv ℝ k (fun x ↦ ∑ l ∈ Lq j, d^l • coeff j l x) z‖ ≤ _
@@ -2128,7 +2232,7 @@ theorem exists_physicalAmplitude_diagonal_jet_remainder (a : I) (t : MeanIntensi
       apply (norm_sum_le _ _).trans
       apply Finset.sum_le_sum
       intro l _
-      rw [iteratedFDeriv_const_smul_apply ((coeffReg j l).of_le (by simp)),norm_smul,Real.norm_eq_abs,
+      rw [iteratedFDeriv_const_smul_apply' ((coeffReg j l).of_le (by simp)),norm_smul,Real.norm_eq_abs,
         abs_of_nonneg (pow_nonneg hd.1.le _)]
       exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ hd.1.le d1)).trans ((rows j l z (inside hz) y).1.2 k hk)
     apply raw.trans
@@ -2151,7 +2255,7 @@ theorem exists_physicalAmplitude_diagonal_jet_remainder (a : I) (t : MeanIntensi
 
 /-- Value remainder for the original diagonal native terms. -/
 theorem exists_physicalAmplitude_diagonal_remainder (a : I) (t : MeanIntensityField A)
-    (E : G.Coefficients a t) (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ D.domain) :
+    (E : G.Coefficients a t) (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ «D».domain) :
     let L := G.mother pol a
     ∃ r > 0, r ≤ (G.plan a).cap ∧ ∃ flight > 0, ∃ b > 0,
       ∀ q N : ℕ, ∃ C ≥ 0, ∀ z ∈ centers, ∀ d ∈ Ioc (0:ℝ) r,
@@ -2171,17 +2275,17 @@ theorem exists_physicalAmplitude_diagonal_remainder (a : I) (t : MeanIntensityFi
 
 theorem exists_nativeReading_rows (a : I) (t : MeanIntensityField A) (E : G.Coefficients a t) (j r N : ℕ) :
     ∃ fee ≥ 0, ∀ v : Pos, (v:ℝ) ≤ 1 →
-      ∃ rows : MaterialIntegralRows N v D.domain volume (G.nativeReading pol a t j r), rows.price = fee := by
+      ∃ rows : MaterialIntegralRows N v «D».domain volume (G.nativeReading pol a t j r), rows.price = fee := by
   obtain ⟨b,hb,buy⟩ := G.exists_centerAmplitude_model pol a t E
   obtain ⟨H,smoothH,_,reading,fee,h₁,paid⟩ := buy j (N+r)
   let rows := fun (v : Pos) (hv : (v:ℝ) ≤ 1) ↦ signedSpatialMoment_rows (G.transport a).toContinuousLinearMap
-    N r H smoothH D.openDomain hb h₁ paid v hv (G.nativeReading pol a t j r) (reading r)
+    N r H smoothH «D».openDomain hb h₁ paid v hv (G.nativeReading pol a t j r) (reading r)
   let first := rows ⟨1,one_pos⟩ le_rfl
   exact ⟨first.price,first.price_nonnegative,fun v hv ↦ ⟨rows v hv,rfl⟩⟩
 
 /-- Reindex the actual dependent menu at the observation. No ordering
 or distinctness of the numerical values of angular marks is used. -/
-theorem operatorIntegrand_eq (z : D.domain) (t : MeanIntensityField A) (q : ℕ) (y : X) :
+theorem operatorIntegrand_eq (z : «D».domain) (t : MeanIntensityField A) (q : ℕ) (y : X) :
     (G.table pol).operatorIntegrand t q z y = ∑ b : I, ∑ j : Fin (q+1),
       G.nativeReading pol b t j.val (q-j.val) y z.1 := by
   classical
@@ -2215,8 +2319,10 @@ def MaterialIntegralRows.finiteSum {f : I → Θ → Z → Y} (rows : ∀ i, Mat
   have reg : ∀ᵐ y ∂μ, ∀ i, ContDiffOn ℝ ∞ (f i y) O := ae_all_iff.mpr (fun i ↦ (rows i).regular)
   have read (y : Θ) (sr : ∀ i, ContDiffOn ℝ ∞ (f i y) O) (k : ℕ) (z : Z) (hz : z ∈ O) :
       iteratedFDeriv ℝ k (g y) z = ∑ i, iteratedFDeriv ℝ k (f i y) z := by
-    have near : g y =ᶠ[𝓝 z] fun x ↦ ∑ i, f i y x := (op.mem_nhds hz).mono (fun x hx ↦ same x hx y)
-    rw [((near.iteratedFDeriv ℝ k).eq_of_nhds),iteratedFDeriv_fun_sum_apply
+    have «near» : g y =ᶠ[𝓝 z] fun x ↦ ∑ i, f i y x := by
+      filter_upwards [op.mem_nhds hz] with x hx
+      exact same x hx y
+    rw [((«near».iteratedFDeriv ℝ k).eq_of_nhds),iteratedFDeriv_fun_sum_apply
       (fun i _ ↦ ((sr i).contDiffAt (op.mem_nhds hz)).of_le (by simp))]
   refine {
     openDomain := op
@@ -2283,32 +2389,32 @@ theorem MaterialIntegralRows.value_integrable {f : Θ → Z → Y} (row : Materi
 end Sums
 
 section Diagonal
-variable {n k : ℕ} {ι M I P : Type*} {S : Type} [Fintype ι] [Fintype I]
+variable {n k : ℕ} {«ι» M I P : Type*} {S : Type} [Fintype «ι»] [Fintype I]
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
   [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P] [MeasurableSpace P] [BorelSpace P]
 local notation "X" => E n
 local notation "V" => E (criticalDim n)
 local notation "Cov" => StrongDual ℝ S
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "IM" => 𝓘(ℝ,X)
-variable {Kθ : Set P} {site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M} {i : ι} {σ : ℝ}
-  {F : M → CriticalEmbedding.E (criticalDim n)} {D : NormalMeanChart S k F (site.chart i) σ}
-variable {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ}
+variable {Kθ : Set P} {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M} {i : «ι»} {σ : ℝ}
+  {F : M → CriticalEmbedding.E (criticalDim n)} {«D» : NormalMeanChart S k F (site.chart i) σ}
+variable {A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Kθ}
 
 namespace SpatialGaussianFamily
 variable (G : SpatialGaussianFamily A I) (pol : ∀ a, GaussianSourcePlan.EnergyAgreement (G.plan a) (G.measureData a))
 variable (T : SymmetricTensorSection (I := 𝓘(ℝ,CriticalEmbedding.E n)) (M := M)) (C : ℝ) (degree : ℕ)
 local notation "table" => (G.table pol)
-local notation "history" => constructedMeanGrade A (fun z ↦ D.readGlobalMeanTensor T z.1) C table.operator
+local notation "history" => constructedMeanGrade A (fun z ↦ «D».readGlobalMeanTensor T z.1) C (G.table pol).operator
 local notation "Term" => (q : Fin (degree+1)) × (I × Fin (q.val+1))
 local notation "input" => (fun q : Fin (degree+1) ↦ (history (degree-q.val)).2)
 
 /-- All center jets of the integrated, diagonal Taylor remainder of one
 original mother. Differentiation is in the native volume integral. -/
 theorem exists_mother_continuum_taylor_jet_remainder (a : I) (t : MeanIntensityField A)
-    (E : G.Coefficients a t) (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ D.domain) :
+    (E : G.Coefficients a t) (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ «D».domain) :
     let L := G.mother pol a
     ∃ r > 0, r ≤ (G.plan a).cap ∧ ∃ flight > 0,
       ∀ m q N : ℕ, ∃ C ≥ 0, ∀ z ∈ centers, ∀ d ∈ Ioc (0:ℝ) r,
@@ -2352,14 +2458,24 @@ theorem exists_mother_continuum_taylor_jet_remainder (a : I) (t : MeanIntensityF
     | .inr (.inr ⟨j,l⟩) => fun y x ↦ (-(d^j.val*d^l.val)) • row j.val l.val y x
   have same (y x : X) : gap y x = ∑ u : Key, part u y x := by
     have base : T (frozen y x) = row 0 0 y x := G.transport_frozen_nativeReading pol a t x y
-    simp only [Key,Fintype.sum_sum_type,Fintype.sum_sigma,Finset.sum_const,Finset.card_univ,
-      Fintype.card_unit,one_nsmul,part,map_sub,base,sub_add_cancel,neg_smul,Finset.sum_neg_distrib]
-    simp only [gap,total,poly,Finset.smul_sum,smul_smul,Fin.sum_univ_eq_sum_range]
+    let term := fun (j l : ℕ) ↦ (d^j*d^l) • row j l y x
+    have byFin : total y x = ∑ j : Fin (q+1), ∑ l : Fin (q-j.val+1), term j.val l.val := by
+      change (∑ j ∈ Finset.range (q+1), d^j • poly j y x) = _
+      rw [Finset.sum_range (fun j ↦ d^j • poly j y x)]
+      apply Finset.sum_congr rfl
+      intro j _
+      simp only [poly,Finset.smul_sum,smul_smul]
+      exact Finset.sum_range (fun l ↦ term j.val l)
+    have negTerm (j l : ℕ) : (-(d^j*d^l)) • row j l y x = -term j l :=
+      neg_smul (d^j*d^l) (row j l y x)
+    simp only [gap,byFin,Key,Fintype.sum_sum_type,Fintype.sum_sigma,Finset.sum_const,
+      Finset.card_univ,Fintype.card_unit,one_nsmul,part,map_sub,base,negTerm,
+      Finset.sum_neg_distrib]
     abel
   have op : IsOpen O := (patch 0).some.openDomain
   have allRows (l : ℕ) : Nonempty (MaterialIntegralRows l ⟨1,one_pos⟩ O volume gap) := by
     obtain ⟨R⟩ := patch l
-    have native (i h : ℕ) : Nonempty (MaterialIntegralRows l ⟨1,one_pos⟩ D.domain volume (row i h)) := by
+    have native (i h : ℕ) : Nonempty (MaterialIntegralRows l ⟨1,one_pos⟩ «D».domain volume (row i h)) := by
       obtain ⟨_,_,buy⟩ := G.exists_nativeReading_rows pol a t E i h l
       obtain ⟨S,_⟩ := buy ⟨1,one_pos⟩ le_rfl
       exact ⟨S⟩
@@ -2395,33 +2511,38 @@ theorem exists_mother_continuum_taylor_jet_remainder (a : I) (t : MeanIntensityF
     have integralPoly : (∫ y, total y x) = ∑ l ∈ Finset.range (q+1), d^l • srcX.toTaylor.coefficient t l := by
       rw [←srcX.toTaylor.triangular_center_polynomial t q d]
       change (∫ y, ∑ j ∈ Finset.range (q+1), d^j • poly j y x) = _
-      rw [integral_finsetSum _ (fun j _ ↦ (inn j).smul (d^j))]
+      have intJ (j : ℕ) : Integrable (fun y ↦ d^j • poly j y x) volume := (inn j).smul (d^j)
+      rw [integral_finsetSum _ (fun j _ ↦ intJ j)]
       apply Finset.sum_congr rfl
       intro j _
       rw [integral_smul]
       apply congrArg (fun v : StrongDual ℝ S ↦ d^j • v)
       change (∫ y, ∑ l ∈ Finset.range (q-j+1), d^l • row j l y x) = _
-      rw [integral_finsetSum _ (fun l _ ↦ (rowI j l x hx).smul (d^l))]
+      have intL (l : ℕ) : Integrable (fun y ↦ d^l • row j l y x) volume := (rowI j l x hx).smul (d^l)
+      rw [integral_finsetSum _ (fun l _ ↦ intL l)]
       apply Finset.sum_congr rfl
       intro l _
       rw [integral_smul]
       exact congrArg (fun v : StrongDual ℝ S ↦ d^l • v) (srcX.moment_eq_integral t j l).symm
     change (G.transport a) (∫ y, phys y x) - _ = ∫ y, T (phys y x) - total y x
-    rw [←integralPoly,integral_sub (T.integrable_comp (intP x hx)) out,(G.transport a).integral_comp_comm]
+    rw [←integralPoly,integral_sub (T.integrable_comp (intP x hx)) out,
+      T.integral_comp_comm (intP x hx)] <;> rfl
   refine ⟨((materialIntegral_smooth op allRows).contDiffAt (op.mem_nhds hzO)).congr_of_eventuallyEq germ,?_⟩
   intro k hk
   obtain ⟨R⟩ := allRows m
   rw [((germ.iteratedFDeriv ℝ k).eq_of_nhds),R.integral_jet hk hzO]
   have quote := paid z hz d ⟨hd.1,hd.2.trans (min_le_left ..)⟩ hρ (flight.trans (min_le_left ..))
+  have point (y : X) : ‖iteratedFDeriv ℝ k (gap y) z‖ ≤
+      C*(d^(q+1)+ρ^N)*Real.exp (-b*‖y‖^2) := (quote y).2 k hk
   have bound := norm_integral_le_of_norm_le ((integrable_floor_gaussian n hb).const_mul (C*(d^(q+1)+ρ^N)))
-    (ae_of_all _ (fun y ↦ (quote y).2 k hk))
-  simpa only [integral_const_mul,mul_right_comm] using bound
+    (ae_of_all _ point)
+  simpa only [mass,integral_const_mul,mul_right_comm] using bound
 
 /-- The integrated positive-width mother against its original triangular
 Taylor operator, in its original native measure. All signed center
 moments of total degree at most q are retained. -/
 theorem exists_mother_continuum_taylor_remainder (a : I) (t : MeanIntensityField A)
-    (E : G.Coefficients a t) (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ D.domain) :
+    (E : G.Coefficients a t) (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ «D».domain) :
     let L := G.mother pol a
     ∃ r > 0, r ≤ (G.plan a).cap ∧ ∃ flight > 0,
       ∀ q N : ℕ, ∃ C ≥ 0, ∀ z ∈ centers, ∀ d ∈ Ioc (0:ℝ) r,
@@ -2441,16 +2562,16 @@ theorem exists_mother_continuum_taylor_remainder (a : I) (t : MeanIntensityField
   obtain ⟨integrable,_,bound⟩ := paid z hz d hd hρ flight
   exact ⟨integrable,by simpa only [norm_iteratedFDeriv_zero] using bound 0 le_rfl⟩
 
-private theorem finite_history_polynomial (d : ℝ) (z : D.domain) :
+private theorem finite_history_polynomial (d : ℝ) (z : «D».domain) :
     (∑ h ∈ Finset.range (degree+1), d^h • ∑ l ∈ Finset.range (degree-h+1),
-      d^l • table.operator l (history h).2 z) =
-    D.readGlobalMeanTensor T z.1 + ∑ l ∈ Finset.range (degree+1),
-      d^l • D.materialMeanDifference A table T C l z.1 := by
+      d^l • (G.table pol).operator l (history h).2 z) =
+    «D».readGlobalMeanTensor T z.1 + ∑ l ∈ Finset.range (degree+1),
+      d^l • «D».materialMeanDifference A table T C l z.1 := by
   classical
-  let f := fun h l : ℕ ↦ d^(h+l) • table.operator l (history h).2 z
-  let coeff := fun k ↦ ∑ l : Fin (k+1), table.operator l.val (history (k-l.val)).2 z
+  let f := fun h l : ℕ ↦ d^(h+l) • (G.table pol).operator l (history h).2 z
+  let coeff := fun k ↦ ∑ l : Fin (k+1), (G.table pol).operator l.val (history (k-l.val)).2 z
   have group : (∑ h ∈ Finset.range (degree+1), d^h • ∑ l ∈ Finset.range (degree-h+1),
-      d^l • table.operator l (history h).2 z) = ∑ k ∈ Finset.range (degree+1), d^k • coeff k := by
+      d^l • (G.table pol).operator l (history h).2 z) = ∑ k ∈ Finset.range (degree+1), d^k • coeff k := by
     calc
       _ = ∑ h ∈ Finset.range (degree+1), ∑ l ∈ Finset.range (degree+1-h), f h l := by
         apply Finset.sum_congr rfl
@@ -2462,7 +2583,7 @@ private theorem finite_history_polynomial (d : ℝ) (z : D.domain) :
       _ = _ := by
         apply Finset.sum_congr rfl
         intro k _
-        let g := fun l : ℕ ↦ d^k • table.operator l (history (k-l)).2 z
+        let g := fun l : ℕ ↦ d^k • (G.table pol).operator l (history (k-l)).2 z
         have refl : (∑ h ∈ Finset.range (k+1), f h (k-h)) =
             ∑ h ∈ Finset.range (k+1), g (k+1-1-h) := by
           apply Finset.sum_congr rfl
@@ -2470,15 +2591,18 @@ private theorem finite_history_polynomial (d : ℝ) (z : D.domain) :
           have le : h ≤ k := by have := Finset.mem_range.mp hh; omega
           simp only [f,g,Nat.add_sub_cancel,Nat.sub_sub_self le,Nat.add_sub_of_le le]
         rw [refl,Finset.sum_range_reflect]
-        simp only [coeff,Finset.smul_sum,Fin.sum_univ_eq_sum_range,g]
-  obtain ⟨base,higher⟩ := D.materialMeanDifference_coefficients A table T C z
-  have zero : coeff 0 = D.readGlobalMeanTensor T z.1 + D.materialMeanDifference A table T C 0 z.1 := by
-    simpa only [coeff,Fin.sum_univ_one,Fin.val_zero,Nat.sub_zero] using sub_eq_iff_eq_add.mp base
-  have succ (k : ℕ) : coeff (k+1) = D.materialMeanDifference A table T C (k+1) z.1 := by
-    change (∑ j : Fin ((k+1)+1), table.operator j.val (history ((k+1)-j.val)).2 z) = _
+        simp only [coeff,Finset.smul_sum]
+        exact Finset.sum_range g
+  obtain ⟨base,higher⟩ := «D».materialMeanDifference_coefficients A table T C z
+  have zero : coeff 0 = «D».readGlobalMeanTensor T z.1 + «D».materialMeanDifference A table T C 0 z.1 := by
+    change (∑ l : Fin 1, (G.table pol).operator l.val (history (0-l.val)).2 z) = _
+    rw [Fin.sum_univ_one]
+    exact sub_eq_iff_eq_add.mp base
+  have succ (k : ℕ) : coeff (k+1) = «D».materialMeanDifference A table T C (k+1) z.1 := by
+    change (∑ j : Fin ((k+1)+1), (G.table pol).operator j.val (history ((k+1)-j.val)).2 z) = _
     rw [Fin.sum_univ_succ]
     simpa only [Fin.val_zero,Fin.val_succ,Nat.sub_zero] using sub_eq_zero.mp (higher k)
-  rw [group,Finset.sum_range_succ',Finset.sum_range_succ' (f := fun l ↦ d^l • D.materialMeanDifference A table T C l z.1)]
+  rw [group,Finset.sum_range_succ',Finset.sum_range_succ' (f := fun l ↦ d^l • «D».materialMeanDifference A table T C l z.1)]
   simp only [zero,succ,pow_zero,one_smul]
   abel
 
@@ -2488,7 +2612,7 @@ one intensity on each original mother. Its Taylor polynomial is the
 original target plus the normal material differences of that history. -/
 theorem exists_constructed_history_continuum_jet_remainder
     (E : ∀ (j : Fin (degree+1)) (a : I), G.Coefficients a (input j))
-    (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ D.domain) :
+    (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ «D».domain) :
     let packet := fun (d : ℝ) ↦ fun z b l ↦ ∑ j : Fin (degree+1), d^j.val * (history j.val).2 z b l
     ∃ r > 0, (∀ a, r ≤ (G.plan a).cap) ∧ ∃ flight > 0,
       ∀ m N : ℕ, ∃ fee ≥ 0, ∀ d ∈ Ioc (0:ℝ) r,
@@ -2496,8 +2620,8 @@ theorem exists_constructed_history_continuum_jet_remainder
         let err := fun x : X ↦
           let source := fun a ↦ (G.mother pol a).atNativeCenter x
           (∑ a, (source a).transport (∫ y, (source a).physicalAmplitude (packet d) y d ∂(source a).nativeMeasure)) -
-            (D.readGlobalMeanTensor T x + ∑ l ∈ Finset.range (degree+1), d^l • D.materialMeanDifference A table T C l x)
-        ∀ z : D.domain, z.1 ∈ centers →
+            («D».readGlobalMeanTensor T x + ∑ l ∈ Finset.range (degree+1), d^l • «D».materialMeanDifference A table T C l x)
+        ∀ z : «D».domain, z.1 ∈ centers →
         let src := fun a ↦ (G.mother pol a).atNativeCenter z.1
         (∀ a, Integrable (fun y ↦ (src a).physicalAmplitude (packet d) y d) (src a).nativeMeasure) ∧
         ContDiffAt ℝ ∞ err z.1 ∧ ∀ k ≤ m, ‖iteratedFDeriv ℝ k err z.1‖ ≤ fee*(d^(degree+1)+∑ a, (G.radius a d)^N) := by
@@ -2509,12 +2633,12 @@ theorem exists_constructed_history_continuum_jet_remainder
     let v : Fin (degree+1) := ⟨degree-j.val,by omega⟩
     have eq : degree-v.val = j.val := by dsimp [v]; omega
     simpa only [hist,eq] using E v a
-  obtain ⟨K,hK,covered,domain⟩ := exists_compact_between compact D.openDomain inside
+  obtain ⟨K,hK,covered,domain⟩ := exists_compact_between compact «D».openDomain inside
   choose rad hr cap trav ht buy using fun p : J × I ↦
     G.exists_mother_continuum_taylor_jet_remainder pol p.2 (hist p.1) (data p.1 p.2) K hK domain
   have small : ∀ᶠ s in 𝓝[>] (0:ℝ), ∀ p : J × I, s < min (rad p) (trav p) :=
     eventually_all.2 (fun p ↦ (eventually_lt_nhds (lt_min (hr p) (ht p))).filter_mono nhdsWithin_le_nhds)
-  obtain ⟨s,hs,h⟩ := ((self_mem_nhdsWithin : Ioi (0:ℝ) ∈ 𝓝[>] (0:ℝ)).and small).exists
+  obtain ⟨s,hs,h⟩ := ((show ∀ᶠ s in 𝓝[>] (0:ℝ), 0 < s from self_mem_nhdsWithin).and small).exists
   have fit (p : J × I) := (h p).le.trans (min_le_left ..)
   have go (p : J × I) := (h p).le.trans (min_le_right ..)
   refine ⟨min s 1,lt_min hs one_pos,fun a ↦ (min_le_left ..).trans ((fit ((0:J),a)).trans (cap _)),s,hs,?_⟩
@@ -2526,8 +2650,8 @@ theorem exists_constructed_history_continuum_jet_remainder
   let f := fun (j : J) (a : I) (x y : X) ↦ (src a x).physicalAmplitude (hist j) y d
   let P := fun (j : J) (a : I) (x : X) ↦ ∑ l ∈ Finset.range (degree-j.val+1),
     d^l • (src a x).toTaylor.coefficient (hist j) l
-  let V := fun (j : J) (a : I) (x : X) ↦ (src a x).transport (∫ y, f j a x y ∂(src a x).nativeMeasure)
-  let diff := fun (j : J) (a : I) x ↦ V j a x - P j a x
+  let totalValue := fun (j : J) (a : I) (x : X) ↦ (src a x).transport (∫ y, f j a x y ∂(src a x).nativeMeasure)
+  let diff := fun (j : J) (a : I) x ↦ totalValue j a x - P j a x
   have paid (x : X) (hx : x ∈ K) (j : J) (a : I) :
       Integrable (f j a x) (src a x).nativeMeasure ∧ ContDiffAt ℝ ∞ (diff j a) x ∧ ∀ k ≤ m,
         ‖iteratedFDeriv ℝ k (diff j a) x‖ ≤ cost (j,a)*(d^(degree-j.val+1)+(G.radius a d)^N) :=
@@ -2549,12 +2673,14 @@ theorem exists_constructed_history_continuum_jet_remainder
     exact integrable_finsetSum _ (fun j _ ↦ (paid x hx j a).1.smul (d^j.val))
   have continuum (a : I) (x : X) (hx : x ∈ K) : (src a x).transport
       (∫ y, (src a x).physicalAmplitude (packet d) y d ∂(src a x).nativeMeasure) =
-      ∑ j : J, d^j.val • V j a x := by
-    simp_rw [amplitude,integral_finsetSum _ (fun j _ ↦ (paid x hx j a).1.smul (d^j.val)),
-      integral_smul,map_sum,map_smul] <;> rfl
-  have tableSum (z : D.domain) (t : MeanIntensityField A) (l : ℕ) :
-      table.operator l t z = ∑ a, (src a z.1).toTaylor.coefficient t l := by
-    let term := fun u : (b : Fin (A z).count) × Fin ((A z).menu b).count ↦ (table.source z u.1 u.2).toTaylor.coefficient t l
+      ∑ j : J, d^j.val • totalValue j a x := by
+    have intJ (j : J) : Integrable (fun y ↦ d^j.val • f j a x y) (src a x).nativeMeasure :=
+      (paid x hx j a).1.smul (d^j.val)
+    rw [funext (amplitude a x),integral_finsetSum _ (fun j _ ↦ intJ j)]
+    simp only [integral_smul,map_sum,map_smul,totalValue]
+  have tableSum (z : «D».domain) (t : MeanIntensityField A) (l : ℕ) :
+      (G.table pol).operator l t z = ∑ a, (src a z.1).toTaylor.coefficient t l := by
+    let term := fun u : (b : Fin (A z).count) × Fin ((A z).menu b).count ↦ ((G.table pol).source z u.1 u.2).toTaylor.coefficient t l
     calc
       _ = ∑ u, term u := (Fintype.sum_sigma term).symm
       _ = ∑ a, term (G.labels z a) := ((G.labels z).sum_comp term).symm
@@ -2563,11 +2689,12 @@ theorem exists_constructed_history_continuum_jet_remainder
         intro a _
         change ((G.mother pol ((G.labels z).symm (G.labels z a))).atNativeCenter z.1).toTaylor.coefficient t l = _
         rw [Equiv.symm_apply_apply]
-  have regroup (z : D.domain) : (∑ a : I, ∑ j : J, d^j.val • P j a z.1) =
-      D.readGlobalMeanTensor T z.1 + ∑ l ∈ Finset.range (degree+1), d^l • D.materialMeanDifference A table T C l z.1 := by
+  have regroup (z : «D».domain) : (∑ a : I, ∑ j : J, d^j.val • P j a z.1) =
+      «D».readGlobalMeanTensor T z.1 + ∑ l ∈ Finset.range (degree+1), d^l • «D».materialMeanDifference A table T C l z.1 := by
     rw [←G.finite_history_polynomial pol T C degree d z,Finset.sum_comm]
     dsimp only [P,hist,J]
-    rw [Fin.sum_univ_eq_sum_range]
+    rw [Finset.sum_range (fun j ↦ d^j • ∑ l ∈ Finset.range (degree-j+1),
+      d^l • (G.table pol).operator l (history j).2 z)]
     apply Finset.sum_congr rfl
     intro j _
     simp only [tableSum,Finset.smul_sum,smul_smul]
@@ -2595,7 +2722,7 @@ theorem exists_constructed_history_continuum_jet_remainder
   rw [Finset.sum_mul]
   apply Finset.sum_le_sum
   intro j _
-  rw [iteratedFDeriv_const_smul_apply ((paid z.1 hzK j a).2.1.of_le (by simp)),
+  rw [iteratedFDeriv_const_smul_apply' ((paid z.1 hzK j a).2.1.of_le (by simp)),
     norm_smul,Real.norm_eq_abs,abs_of_nonneg (pow_nonneg hd.1.le _)]
   have power : d^j.val*d^(degree-j.val+1) = d^(degree+1) := by rw [←pow_add]; congr 1; omega
   have unit : d^j.val ≤ 1 := pow_le_one₀ hd.1.le (hd.2.trans (min_le_right ..))
@@ -2606,7 +2733,7 @@ theorem exists_constructed_history_continuum_jet_remainder
     _ ≤ d^j.val*(cost (j,a)*(d^(degree-j.val+1)+(G.radius a d)^N)) :=
       mul_le_mul_of_nonneg_left ((paid z.1 hzK j a).2.2 k hk) (pow_nonneg hd.1.le _)
     _ = cost (j,a)*(d^(degree+1)+d^j.val*(G.radius a d)^N) := by rw [←power]; ring
-    _ ≤ _ := mul_le_mul_of_nonneg_left (add_le_add_left tail _) (pos _)
+    _ ≤ _ := mul_le_mul_of_nonneg_left (add_le_add le_rfl tail) (pos _)
 
 /-- For a family with its actual power cutoff, the complete signed history
 has the physical Taylor order on a single interval of widths. The cutoff
@@ -2614,14 +2741,14 @@ tail order is chosen before purchasing any observation derivatives. -/
 theorem exists_power_history_continuum_jet_remainder {ν : ℝ} (positive : 0 < ν) (small : ν < 1)
     (radius : ∀ a (d : ℝ), 0 < d → G.radius a d = d^ν)
     (E : ∀ (j : Fin (degree+1)) (a : I), G.Coefficients a (input j))
-    (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ D.domain) :
+    (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ «D».domain) :
     let packet := fun (d : ℝ) ↦ fun z b l ↦ ∑ j : Fin (degree+1), d^j.val * (history j.val).2 z b l
     ∃ r > 0, (∀ a, r ≤ (G.plan a).cap) ∧ ∀ m : ℕ, ∃ fee ≥ 0, ∀ d ∈ Ioc (0:ℝ) r,
       let err := fun x : X ↦
         let source := fun a ↦ (G.mother pol a).atNativeCenter x
         (∑ a, (source a).transport (∫ y, (source a).physicalAmplitude (packet d) y d ∂(source a).nativeMeasure)) -
-          (D.readGlobalMeanTensor T x + ∑ l ∈ Finset.range (degree+1), d^l • D.materialMeanDifference A table T C l x)
-      ∀ z : D.domain, z.1 ∈ centers →
+          («D».readGlobalMeanTensor T x + ∑ l ∈ Finset.range (degree+1), d^l • «D».materialMeanDifference A table T C l x)
+      ∀ z : «D».domain, z.1 ∈ centers →
       let src := fun a ↦ (G.mother pol a).atNativeCenter z.1
       (∀ a, Integrable (fun y ↦ (src a).physicalAmplitude (packet d) y d) (src a).nativeMeasure) ∧
       ContDiffAt ℝ ∞ err z.1 ∧ ∀ k ≤ m, ‖iteratedFDeriv ℝ k err z.1‖ ≤ fee*d^(degree+1) := by
@@ -2629,7 +2756,7 @@ theorem exists_power_history_continuum_jet_remainder {ν : ℝ} (positive : 0 < 
   intro packet
   obtain ⟨r,hr,cap,s,hs,buy⟩ := G.exists_constructed_history_continuum_jet_remainder pol T C degree E centers compact inside
   have nonzero : ∀ᶠ d in 𝓝[>] (0:ℝ), d^ν ≠ 0 := by
-    filter_upwards [self_mem_nhdsWithin : Ioi (0:ℝ) ∈ 𝓝[>] (0:ℝ)] with d hd
+    filter_upwards [(self_mem_nhdsWithin : Ioi (0:ℝ) ∈ 𝓝[>] (0:ℝ))] with d hd
     exact (Real.rpow_pos_of_pos hd ν).ne'
   obtain ⟨η,hη,flight⟩ := exists_gaussian_radius_width (ρ := fun d : ℝ ↦ d^ν) s hs
     (gaussian_power_effective_radius small) nonzero
@@ -2658,22 +2785,22 @@ theorem exists_power_history_continuum_jet_remainder {ν : ℝ} (positive : 0 < 
   refine ⟨integrable,smooth,fun k hk ↦ (estimate k hk).trans ?_⟩
   calc
     _ ≤ fee*(d^(degree+1)+(Fintype.card I : ℝ)*d^(degree+1)) :=
-      mul_le_mul_of_nonneg_left (add_le_add_left tail _) hfee
+      mul_le_mul_of_nonneg_left (add_le_add le_rfl tail) hfee
     _ = _ := by ring
 
 /-- Value remainder for the same full, signed intensity history. -/
 theorem exists_constructed_history_continuum_remainder
     (E : ∀ (j : Fin (degree+1)) (a : I), G.Coefficients a (input j))
-    (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ D.domain) :
+    (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ «D».domain) :
     let packet := fun (d : ℝ) ↦ fun z b l ↦ ∑ j : Fin (degree+1), d^j.val * (history j.val).2 z b l
     ∃ r > 0, (∀ a, r ≤ (G.plan a).cap) ∧ ∃ flight > 0,
       ∀ N : ℕ, ∃ fee ≥ 0, ∀ d ∈ Ioc (0:ℝ) r,
         (∀ a, G.radius a d ∈ Ioc (0:ℝ) 1 ∧ |d/G.radius a d| ≤ flight) →
-        ∀ z : D.domain, z.1 ∈ centers →
+        ∀ z : «D».domain, z.1 ∈ centers →
         let src := fun a ↦ (G.mother pol a).atNativeCenter z.1
         (∀ a, Integrable (fun y ↦ (src a).physicalAmplitude (packet d) y d) (src a).nativeMeasure) ∧
         ‖(∑ a, (src a).transport (∫ y, (src a).physicalAmplitude (packet d) y d ∂(src a).nativeMeasure)) -
-          (D.readGlobalMeanTensor T z.1 + ∑ l ∈ Finset.range (degree+1), d^l • D.materialMeanDifference A table T C l z.1)‖ ≤
+          («D».readGlobalMeanTensor T z.1 + ∑ l ∈ Finset.range (degree+1), d^l • «D».materialMeanDifference A table T C l z.1)‖ ≤
           fee*(d^(degree+1)+∑ a, (G.radius a d)^N) := by
   intro packet
   obtain ⟨r,hr,cap,s,hs,buy⟩ := G.exists_constructed_history_continuum_jet_remainder pol T C degree E centers compact inside
@@ -2690,17 +2817,17 @@ history. The finite set of physical labels is held fixed when z varies.
 The resulting table includes the true outer integrability of each
 source, and its total fee precedes the choice of observation radius. -/
 theorem exists_diagonal_rows (E : ∀ (q : Fin (degree+1)) (a : I), G.Coefficients a (input q)) (N : ℕ) :
-    table.DiagonalIntegrable volume T C degree ∧
-      ∃ fee ≥ 0, ∀ v : Pos, (v:ℝ) ≤ 1 → ∃ rows : MaterialIntegralRows N v D.domain volume
-        (table.diagonalIntegrand T C degree), rows.price = fee := by
+    (G.table pol).DiagonalIntegrable volume T C degree ∧
+      ∃ fee ≥ 0, ∀ v : Pos, (v:ℝ) ≤ 1 → ∃ rows : MaterialIntegralRows N v «D».domain volume
+        ((G.table pol).diagonalIntegrand T C degree), rows.price = fee := by
   classical
   let f := fun p : Term ↦ G.nativeReading pol p.2.1 (input p.1) p.2.2.val (p.1.val-p.2.2.val)
   have buy (p : Term) : ∃ fee ≥ 0, ∀ v : Pos, (v:ℝ) ≤ 1 →
-      ∃ rows : MaterialIntegralRows N v D.domain volume (f p), rows.price = fee :=
+      ∃ rows : MaterialIntegralRows N v «D».domain volume (f p), rows.price = fee :=
     G.exists_nativeReading_rows pol p.2.1 (input p.1) (E p.1 p.2.1) p.2.2.val (p.1.val-p.2.2.val) N
   choose fee pos paid using buy
-  have same (z : X) (hz : z ∈ D.domain) (y : X) :
-      table.diagonalIntegrand T C degree y z = ∑ p : Term, f p y z := by
+  have same (z : X) (hz : z ∈ «D».domain) (y : X) :
+      (G.table pol).diagonalIntegrand T C degree y z = ∑ p : Term, f p y z := by
     simp only [MaterialPrimaryTable.diagonalIntegrand,dif_pos hz,Fintype.sum_sigma,Fintype.sum_prod_type]
     apply Finset.sum_congr rfl
     intro q _
@@ -2711,12 +2838,12 @@ theorem exists_diagonal_rows (E : ∀ (q : Fin (degree+1)) (a : I), G.Coefficien
     let p : Term := ⟨q,a,j⟩
     obtain ⟨r,_⟩ := paid p ⟨1,one_pos⟩ le_rfl
     have h := r.value_integrable z.property
-    change Integrable (fun y ↦ (table.source z b l).nativeTerm (input q) j.val (q.val-j.val) y) volume
+    change Integrable (fun y ↦ ((G.table pol).source z b l).nativeTerm (input q) j.val (q.val-j.val) y) volume
     change Integrable (fun y ↦ ((G.mother pol a).atNativeCenter z.1).nativeTerm (input q) j.val (q.val-j.val) y) volume
     exact h
   · intro v hv
     choose rr cost using fun p ↦ paid p v hv
-    refine ⟨MaterialIntegralRows.finiteSum rr D.openDomain _ same,?_⟩
+    refine ⟨MaterialIntegralRows.finiteSum rr «D».openDomain _ same,?_⟩
     rw [MaterialIntegralRows.finiteSum_price]
     exact Finset.sum_congr rfl fun p _ ↦ cost p
 
@@ -2725,47 +2852,47 @@ difference is smooth and carries the prepaid native jet bound. All
 orders refer to the original intensity history and covectors. -/
 theorem exists_positive_difference_price (E : ∀ (q : Fin ((degree+1)+1)) (a : I),
       G.Coefficients a ((history ((degree+1)-q.val)).2)) (N : ℕ) :
-    ContDiffOn ℝ ∞ (D.materialMeanDifference A table T C (degree+1)) D.domain ∧
+    ContDiffOn ℝ ∞ («D».materialMeanDifference A table T C (degree+1)) «D».domain ∧
       ∃ fee ≥ 0, ∀ v : Pos, (v:ℝ) ≤ 1 →
-        WeightedJetBound N v D.domain (D.materialMeanDifference A table T C (degree+1)) fee := by
-  let f := table.diagonalIntegrand T C (degree+1)
+        WeightedJetBound N v «D».domain («D».materialMeanDifference A table T C (degree+1)) fee := by
+  let f := (G.table pol).diagonalIntegrand T C (degree+1)
   have purchase := fun m ↦ G.exists_diagonal_rows pol T C (degree+1) E m
-  have zero : D.gradeTarget T (degree+1) = fun _ ↦ 0 := by
+  have zero : «D».gradeTarget T (degree+1) = fun _ ↦ 0 := by
     funext x
     simp [NormalMeanChart.gradeTarget]
-  have smooth : ContDiffOn ℝ ∞ (D.materialMeanDifference A table T C (degree+1)) D.domain := by
-    have reg : ContDiffOn ℝ ∞ (fun x ↦ ∫ y, f y x) D.domain := by
-      apply materialIntegral_smooth D.openDomain
+  have smooth : ContDiffOn ℝ ∞ («D».materialMeanDifference A table T C (degree+1)) «D».domain := by
+    have reg : ContDiffOn ℝ ∞ (fun x ↦ ∫ y, f y x) «D».domain := by
+      apply materialIntegral_smooth «D».openDomain
       intro m
       obtain ⟨_,_,all⟩ := (purchase m).2
       obtain ⟨rows,_⟩ := all ⟨1,one_pos⟩ le_rfl
       exact ⟨rows⟩
     apply reg.congr
     intro z hz
-    rw [table.difference_eq_nativeIntegral volume T C _ (G.table_native pol) (purchase N).1 z hz,zero,sub_zero]
+    rw [(G.table pol).difference_eq_nativeIntegral volume T C _ (G.table_native pol) (purchase N).1 z hz,zero,sub_zero]
   obtain ⟨fee,hfee,pay⟩ := (purchase N).2
   refine ⟨smooth,fee,hfee,?_⟩
   intro v hv
   obtain ⟨rows,price⟩ := pay v hv
   rw [← price]
-  exact table.difference_positive_budget volume T C degree N v (G.table_native pol) (purchase N).1 rows smooth
+  exact (G.table pol).difference_positive_budget volume T C degree N v (G.table_native pol) (purchase N).1 rows smooth
 
 end SpatialGaussianFamily
 end Diagonal
 
 section ContinuumAndLattice
-variable {n k : ℕ} {ι M I P : Type*} {S : Type} [Fintype ι] [Fintype I]
+variable {n k : ℕ} {«ι» M I P : Type*} {S : Type} [Fintype «ι»] [Fintype I]
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
   [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P] [MeasurableSpace P] [BorelSpace P]
 local notation "X" => E n
 local notation "V" => E (criticalDim n)
 local notation "Cov" => StrongDual ℝ S
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M
 local notation "Pos" => {s : ℝ // 0 < s}
-variable {Kθ : Set P} {site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M} {i : ι} {σ : ℝ}
-  {F : M → CriticalEmbedding.E (criticalDim n)} {D : NormalMeanChart S k F (site.chart i) σ}
-variable {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ}
+variable {Kθ : Set P} {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M} {i : «ι»} {σ : ℝ}
+  {F : M → CriticalEmbedding.E (criticalDim n)} {«D» : NormalMeanChart S k F (site.chart i) σ}
+variable {A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Kθ}
 namespace SpatialGaussianFamily
 variable (G : SpatialGaussianFamily A I) (pol : ∀ a, GaussianSourcePlan.EnergyAgreement (G.plan a) (G.measureData a))
 
@@ -2776,7 +2903,7 @@ def continuumLaw (a : I) (K : Set X) : Measure (K × Kθ) :=
   ((compactMaterialHaar K volume).prod G.law₀).withDensity
     (fun p ↦ (G.weights a p.1.val p.2 : ℝ≥0∞))
 
-theorem continuum_integral (a : I) (K : Set X) (ck : IsCompact K) (inside : K ⊆ D.domain)
+theorem continuum_integral (a : I) (K : Set X) (ck : IsCompact K) (inside : K ⊆ «D».domain)
     {B : Type*} [NormedAddCommGroup B] [NormedSpace ℝ B] [CompleteSpace B]
     (weighted : Continuous (fun p : K × Kθ ↦ G.weights a p.1.val p.2))
     (f : K × Kθ → B) (cf : Continuous f) :
@@ -2797,7 +2924,10 @@ theorem continuum_integral (a : I) (K : Set X) (ck : IsCompact K) (inside : K �
   apply integral_congr_ae
   apply ae_of_all
   intro z
-  rw [G.mother_law pol a ⟨z.val,inside z.property⟩,integral_withDensity_eq_integral_smul (G.weightsContinuous a z.val).measurable]
+  dsimp only
+  have lawAt : (G.mother pol a).siteLaw z.val = G.law₀.withDensity (fun θ ↦ (G.weights a z.val θ : ℝ≥0∞)) :=
+    G.mother_law pol a ⟨z.val,inside z.property⟩
+  rw [lawAt,integral_withDensity_eq_integral_smul (G.weightsContinuous a z.val).measurable]
 
 /-- At a real positive-width sample the material placed independently
 by the B28 growing-profile constructor is the *same record* as the
@@ -2845,8 +2975,8 @@ source evaluated at the unchanged true lattice center. -/
 theorem lattice_fields (b : C) :
     (family b).realPosition = (FixedGaussianMaterial.family (placed b)).realPosition ∧
       (family b).imagPosition = (FixedGaussianMaterial.family (placed b)).imagPosition := by
-  rw [(G.plan (owner b)).family_at (width b) (fits b) (atCenter b) (centers b)]
-  exact ⟨rfl,rfl⟩
+  exact ⟨congrArg (fun T ↦ T.realPosition) ((G.plan (owner b)).family_at (width b) (fits b) (atCenter b) (centers b)),
+    congrArg (fun T ↦ T.imagPosition) ((G.plan (owner b)).family_at (width b) (fits b) (atCenter b) (centers b))⟩
 
 theorem lattice_packet_and_mass (δ : ℝ) :
     spatialPrimaryLaw R (spatial δ) univ = ENNReal.ofReal (∑ c : C, spatial δ c) ∧
@@ -2860,16 +2990,34 @@ theorem lattice_packet_and_mass (δ : ℝ) :
     funext fun b ↦ (G.plan (owner b)).family_at (width b) (fits b) (atCenter b) (centers b)
   rw [same]
 
+private theorem compact_of_site_atlas (s : Site) : CompactSpace M := by
+  let U := s.atlas
+  have covers : (⋃ i, U.observationBody i) = univ := by
+    apply eq_univ_of_forall
+    intro x
+    obtain ⟨i,hi⟩ := U.part.exists_pos_of_mem (mem_univ x)
+    have hx : x ∈ tsupport (U.part i) := subset_tsupport (U.part i) hi.ne'
+    have one : U.cutoff i (U.chart i x) = 1 := U.plateau i x hx (mem_ball_self U.radius_pos)
+    have support : U.chart i x ∈ Function.support (U.cutoff i) := by
+      change U.cutoff i (U.chart i x) ≠ 0
+      rw [one]
+      exact one_ne_zero
+    exact mem_iUnion.mpr ⟨i,U.chart i x,subset_tsupport (U.cutoff i) support,
+      (U.chart i).left_inv (U.subordinate i hx)⟩
+  exact ⟨covers ▸ isCompact_iUnion U.compact_observationBody⟩
+
 /-- The original collared phase on the physical support of each selected
 position gives exactly the same complex carrier at its squared width. -/
 theorem lattice_collared_carrier (P₀ : MaterialPhaseCollar site.atlas site.window)
     (a : Fin count) (x : M) :
+    letI : CompactSpace M := compact_of_site_atlas site
     let b := (label a).1
     let θ := (R b).node (label a).2
     let B₀ := placed b θ
     x ∈ tsupport ((family b).realPosition θ) ∪ tsupport ((family b).imagPosition θ) →
       Complex.exp (Complex.I*((B₀.extension.phase x/(width b:ℝ)^2:ℝ):ℂ)) =
         Complex.exp (Complex.I*((B₀.collaredPhase P₀ x/(width b:ℝ)^2:ℝ):ℂ)) := by
+  letI : CompactSpace M := compact_of_site_atlas site
   intro b θ B₀ hx
   exact gaussianSourcePlan_original_carrier P₀ (G.plan (owner b)) (fits b) (centers b) θ x hx
 
@@ -2878,7 +3026,7 @@ end SpatialGaussianFamily
 end ContinuumAndLattice
 
 section SharedParameters
-variable {n k : ℕ} {ι M I P Z : Type*} {S : Type} [Fintype ι] [Fintype I]
+variable {n k : ℕ} {«ι» M I P Z : Type*} {S : Type} [Fintype «ι»] [Fintype I]
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
   [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P] [MeasurableSpace P] [BorelSpace P]
@@ -2886,18 +3034,18 @@ variable {n k : ℕ} {ι M I P Z : Type*} {S : Type} [Fintype ι] [Fintype I]
 local notation "X" => E n
 local notation "V" => E (criticalDim n)
 local notation "Cov" => StrongDual ℝ S
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M
 local notation "Phase" => ℝ × X
 local notation "Par" => P × Phase
-variable {Kθ : Set P} {site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M} {i : ι} {σ : ℝ}
-  {F : M → CriticalEmbedding.E (criticalDim n)} {D : NormalMeanChart S k F (site.chart i) σ}
-variable {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ}
+variable {Kθ : Set P} {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M} {i : «ι»} {σ : ℝ}
+  {F : M → CriticalEmbedding.E (criticalDim n)} {«D» : NormalMeanChart S k F (site.chart i) σ}
+variable {A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Kθ}
 
-private theorem spatialMark_comp {J : Type*} [Fintype J] {V W : Type*}
-    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W]
-    [FiniteDimensional ℝ V] [FiniteDimensional ℝ W]
+private theorem spatialMark_comp {J : Type*} [Fintype J] {V₁ W : Type*}
+    [NormedAddCommGroup V₁] [NormedSpace ℝ V₁] [NormedAddCommGroup W] [NormedSpace ℝ W]
+    [FiniteDimensional ℝ V₁] [FiniteDimensional ℝ W]
     {raw : W → PolynomialMark J n (criticalDim n)} (s : PolynomialMarkSmooth raw)
-    {f : V → W} (sf : ContDiff ℝ ∞ f) : PolynomialMarkSmooth (fun z ↦ raw (f z)) :=
+    {f : V₁ → W} (sf : ContDiff ℝ ∞ f) : PolynomialMarkSmooth (fun z ↦ raw (f z)) :=
   ⟨s.width.comp sf,s.weight.comp sf,s.frequency.comp sf,s.damping.comp sf,s.chirp.comp sf,
     fun j ↦ (s.realCoeff j).comp sf,fun j ↦ (s.imagCoeff j).comp sf⟩
 
@@ -2929,21 +3077,21 @@ from its old all-space damping floor. Only the scalar stage intensity,
 Jacobian and angular density need their ordinary smooth extensions. -/
 def coefficientsOfGrowing (menu : GrowingPrimaryMenu (Fin (G.menu a).size) Z n)
     (param : Par → Z) (sp : ContDiff ℝ ∞ param)
-    (identity : ∀ z : Phase, z.2 ∈ D.domain → ∀ θ : Kθ, (G.menu a).data θ z = menu.mark (param (θ.val,z)))
-    (compactBody : Set X) (compact : IsCompact compactBody) (closedIn : D.domain ⊆ compactBody)
+    (identity : ∀ z : Phase, z.2 ∈ «D».domain → ∀ θ : Kθ, (G.menu a).data θ z = menu.mark (param (θ.val,z)))
+    (compactBody : Set X) (compact : IsCompact compactBody) (closedIn : «D».domain ⊆ compactBody)
     (reached : ∀ θ ∈ Kθ, ∀ x ∈ compactBody, param (θ,((0:ℝ),x)) ∈ menu.parameters)
-    (placed : D.domain ⊆ (G.plan a).tube.centerWindow)
+    (placed : «D».domain ⊆ (G.plan a).tube.centerWindow)
     (intensity : X → ℝ) (regularI : ContDiff ℝ ∞ intensity)
-    (signedInput : ∀ z : D.domain, intensity z.1 = t z (G.labels z a).1 (G.labels z a).2)
+    (signedInput : ∀ z : «D».domain, intensity z.1 = t z (G.labels z a).1 (G.labels z a).2)
     (smoothJ : ContDiff ℝ ∞ (G.jacobian a))
     (weight : P × X → ℝ) (smoothW : ContDiff ℝ ∞ weight)
-    (originalWeight : ∀ θ : Kθ, ∀ x ∈ D.domain, weight (θ.val,x) = (G.weights a x θ : ℝ)) :
+    (originalWeight : ∀ θ : Kθ, ∀ x ∈ «D».domain, weight (θ.val,x) = (G.weights a x θ : ℝ)) :
     G.Coefficients a t := by
   let raw := fun p : Par ↦ {menu.mark (param p) with width := p.2.1}
   have reg := spatialMark_comp menu.smoothMark sp
   refine {
-    buffer := univ ×ˢ D.domain
-    openBuffer := isOpen_univ.prod D.openDomain
+    buffer := univ ×ˢ «D».domain
+    openBuffer := isOpen_univ.prod «D».openDomain
     centers := fun _ hx ↦ ⟨trivial,hx⟩
     inside := fun _ h ↦ h.2
     placed := fun _ h ↦ placed h.2
@@ -2971,10 +3119,10 @@ end SpatialGaussianFamily
 end SharedParameters
 
 section BufferedPositions
-variable {n : ℕ} {ι M J : Type*} [Fintype ι] [Fintype J] [TopologicalSpace M] [ChartedSpace (E n) M]
+variable {n : ℕ} {«ι» M J : Type*} [Fintype «ι»] [Fintype J] [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
 local notation "X" => E n
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M
 local notation "Pos" => {s : ℝ // 0 < s}
 
 private theorem gaussianMaterial_ext {site : Site} (A B : FixedGaussianMaterial site)
@@ -2992,16 +3140,22 @@ including the physical Gaussian positions and scalar phase. -/
 theorem bufferedGrowingMaterial_same (m : PolynomialMark J n (criticalDim n)) (b : Pos)
     (χ : X → ℝ) (hc : HasCompactSupport χ) (hs : ContDiff ℝ ∞ χ)
     (coord : Fin n → X →L[ℝ] ℝ) (g : J → ℕ) (multi : J → Fin n → ℕ)
-    (site : Site) (i : ι) (x : X) (d ρ : Pos)
+    (site : Site) (i : «ι») (x : X) (d ρ : Pos)
     (target : primaryCutoffBody (fun y ↦ χ ((ρ:ℝ) • y)) x d ⊆ (site.chart i).target)
     (window : (site.chart i).symm '' primaryCutoffBody (fun y ↦ χ ((ρ:ℝ) • y)) x d ⊆ site.window i) :
     let normalized := {m with width := m.width/(b:ℝ)}
-    let physical := {m with realCoeff := fun j ↦ (b:ℝ)⁻¹^(g j) • m.realCoeff j,
+    let physical := {m with
+      realCoeff := fun j ↦ (b:ℝ)⁻¹^(g j) • m.realCoeff j
       imagCoeff := fun j ↦ (b:ℝ)⁻¹^(g j) • m.imagCoeff j}
     growingPrimary_material normalized χ hc hs coord g multi site i x d ρ target window =
       growingPrimary_material physical χ hc hs coord g multi site i x d ρ target window := by
   intro normalized physical
-  apply gaussianMaterial_ext _ _ rfl rfl rfl rfl rfl
+  apply gaussianMaterial_ext
+  · rfl
+  · rfl
+  · rfl
+  · rfl
+  · rfl
   · funext y
     exact congrArg (fun v ↦ relativeFactor (fun z ↦ m.damping z z) y • v)
       (polynomialMark_buffer_reading m b coord g multi false y)
@@ -3011,3 +3165,5 @@ theorem bufferedGrowingMaterial_same (m : PolynomialMark J n (criticalDim n)) (b
 
 end BufferedPositions
 end CriticalEmbedding.Endpoint
+
+#print axioms CriticalEmbedding.Endpoint.SpatialGaussianFamily.law₀_finite

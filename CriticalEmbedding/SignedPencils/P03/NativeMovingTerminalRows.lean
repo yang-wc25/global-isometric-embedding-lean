@@ -1,6 +1,5 @@
 import CriticalEmbedding.SignedPencils.P03.NativeTerminalCharacterRows
 import CriticalEmbedding.SignedPencils.P03.MeasuredPencilCoordinateChange
-import CriticalEmbedding.SignedPencils.P03.OriginalSprayMeasuredRows
 
 /-!
 # The actual moving terminal derivatives on a native material chart
@@ -9,7 +8,7 @@ The Euclidean covector is recovered by reading the derivative of the
 installed integer character in the material tangent basis. The chart
 mask uses the same switches as the original held-square floor. Both
 functions are smooth in the material coordinates, including at a loss
-of one basic covector, and admit pullback to marks with second readings.
+of one basic covector, and pull back to marks with second readings.
 -/
 
 noncomputable section
@@ -32,6 +31,12 @@ open CriticalEmbedding.Installation CriticalEmbedding.Installation.ElectedHarmon
 open CriticalEmbedding.Installation.MasterSeparationWindow
 open scoped BigOperators Classical ContDiff Topology TensorProduct AtlasParameterInstances
 
+open SignedPencilScratch
+
+set_option synthInstance.maxHeartbeats 100000
+set_option maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+
 section Actual
 
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
@@ -40,13 +45,26 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] {n : ℕ} {pos : 0<n}
 
-local instance : CompactSpace Real.Angle := by
+private local instance nmtrTangentNorm (x : M) : NormedAddCommGroup (TangentSpace I x) :=
+  inferInstanceAs (NormedAddCommGroup E)
+private local instance nmtrTangentSpace (x : M) : NormedSpace ℝ (TangentSpace I x) :=
+  inferInstanceAs (NormedSpace ℝ E)
+private local instance nmtrTangentFinDim (x : M) : FiniteDimensional ℝ (TangentSpace I x) :=
+  inferInstanceAs (FiniteDimensional ℝ E)
+private local instance nmtrDualNorm (x : M) : NormedAddCommGroup (StrongDual ℝ (TangentSpace I x)) :=
+  inferInstanceAs (NormedAddCommGroup (StrongDual ℝ E))
+private local instance nmtrDualSpace (x : M) : NormedSpace ℝ (StrongDual ℝ (TangentSpace I x)) :=
+  inferInstanceAs (NormedSpace ℝ (StrongDual ℝ E))
+private local instance nmtrDualFinDim (x : M) : FiniteDimensional ℝ (StrongDual ℝ (TangentSpace I x)) :=
+  inferInstanceAs (FiniteDimensional ℝ (StrongDual ℝ E))
+
+private local instance nmtrAngle : CompactSpace Real.Angle := by
   letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
-local instance (k : ℕ) : Fintype (RetainedPlanePoint k) := Fintype.ofFinite _
-local instance (k : ℕ) (hk : 0<k) : Fintype (RetainedFlag (RetainedPlanePoint k) (oldRetainedLines k hk)) :=
+private local instance nmtrPlane (k : ℕ) : Fintype (RetainedPlanePoint k) := Fintype.ofFinite _
+private local instance nmtrFlag (k : ℕ) (hk : 0<k) : Fintype (RetainedFlag (RetainedPlanePoint k) (oldRetainedLines k hk)) :=
   Fintype.ofFinite _
 
 
@@ -67,7 +85,7 @@ theorem nativeChartTerminalCoordinates_at_point (hr : ∀ i, ContMDiff I 𝓘(�
     (x : M) (hx : x∈(extChartAt I c).source) (j : OldLine n) :
     nativeChartTerminalCoordinates D raw z b c (extChartAt I c x) j =
       (physicalCovectorBasis (materialChartBasis b hx)).equivFun (nativeTerminalCharacter D raw z x j) := by
-  rw [physicalCovectorBasis_read]
+  erw [physicalCovectorBasis_read]
   funext i
   exact (materialChartBasis_first b hx (installedOptionalScalar D raw z j)
     (installedOptionalScalar_smooth D raw z hr j) i).symm
@@ -160,7 +178,7 @@ theorem nativeChartTerminalLabel_eq_transport (hr : ∀ i, ContMDiff I 𝓘(ℝ,
         (nativeTerminalCharacter D raw z x j) := by
   funext j
   apply db.equivFun.injective
-  rw [nativeChartTerminalLabel_coordinates,pencilBasisCoordinates_read,
+  erw [nativeChartTerminalLabel_coordinates,pencilBasisCoordinates_read,
     nativeChartTerminalCoordinates_at_point D raw z b c hr x hx j]
 
 /-- Evaluation in the registered basis reproduces every original integer
@@ -173,20 +191,22 @@ theorem nativeChartTerminalLabel_square (hr : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) �
   rw [nativeChartTerminalLabel_eq_transport D raw z b c hr db x hx,
     nativeChartBasicJets_at_point D raw b c hr x hx]
   change pencilStressReading db v _ _=_
-  rw [pencilStressReading_basis_change]
+  erw [pencilStressReading_basis_change]
   exact native_optional_register_score D raw z hr x (materialChartBasis b hx) j v
 
 /-- Every primitive squared entry equals the score of the installed
-integer row, with its original donor mask. -/
+integer row, with its original donor mask. We write out the masked entry
+so the identity is available before any spray or scale is selected. -/
 theorem nativeChartTerminalLabel_masked_entry (hr : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i))
     (db : Basis (Fin n) ℝ X) (sf : OldLine n → M → ℝ)
     (ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (x : M) (hx : x∈(extChartAt I c).source)
     (j : OldLine n) (h : Fin ((n+1).choose 2)) :
-    originalMaskedSquareEntry db (nativeChartTerminalLabel D raw z b c db (extChartAt I c x))
-      (nativeChartTerminalMask D c sf ds (extChartAt I c x)) j h=
+    nativeChartTerminalMask D c sf ds (extChartAt I c x) j *
+      measuredSquareRow db (nativeChartTerminalLabel D raw z b c db (extChartAt I c x) j)
+        (Pi.single h 1) =
       installedOptionalMask D sf ds j x *
         optionalCharacterRows z.oldRows id (nativeChartBasicJets D raw b c (extChartAt I c x)) j h := by
-  rw [originalMaskedSquareEntry,nativeChartTerminalMask_at_point D c sf ds x hx,
+  rw [nativeChartTerminalMask_at_point D c sf ds x hx,
     nativeChartTerminalLabel_square D raw z b c hr db x hx]
   simp [dotProduct,Pi.single_apply]
 
@@ -215,8 +235,10 @@ vectors are smooth. Its inverse exists because the vectors are a basis. -/
 theorem nativeRegisteredRead_smooth (primal : S → Basis (Fin n) ℝ (Eu n)) (U : Set S)
     (hs : ∀ i, ContDiffOn ℝ ∞ (fun s => primal s i) U) :
     ContDiffOn ℝ ∞ (fun s => (terminalCovectorBasis (primal s)).equivFun.toContinuousLinearEquiv.toContinuousLinearMap) U := by
-  have h := (nativePrimalFrameEvaluation (V := Eu n) n).contDiff.comp_contDiffOn
-    (contDiffOn_pi.mpr hs)
+  have he : ContDiff ℝ ∞ (nativePrimalFrameEvaluation (V := Eu n) n) := by
+    apply ContinuousLinearMap.contDiff
+  have hp : ContDiffOn ℝ ∞ (fun s i => primal s i) U := contDiffOn_pi.mpr hs
+  have h := he.comp_contDiffOn hp
   apply h.congr
   intro y _
   ext u i
@@ -276,8 +298,9 @@ theorem nativeMovingTerminalLabel_masked_entry (hr : ∀ i, ContMDiff I 𝓘(ℝ
     (sf : OldLine n → M → ℝ) (ds : RetainedSite n (D.beforePulse+1) → M → ℝ)
     (foot : S → E) (primal : S → Basis (Fin n) ℝ (Eu n)) (s : S)
     (hs : foot s∈(extChartAt I c).target) (j : OldLine n) (h : Fin ((n+1).choose 2)) :
-    originalMaskedSquareEntry (terminalCovectorBasis (primal s))
-      (nativeMovingTerminalLabel D raw z b c foot primal s) (nativeChartTerminalMask D c sf ds (foot s)) j h =
+    nativeChartTerminalMask D c sf ds (foot s) j *
+      measuredSquareRow (terminalCovectorBasis (primal s))
+        (nativeMovingTerminalLabel D raw z b c foot primal s j) (Pi.single h 1) =
       nativeChartTerminalMask D c sf ds (foot s) j *
         optionalCharacterRows z.oldRows id (nativeChartBasicJets D raw b c (foot s)) j h := by
   let e := extChartAt I c
@@ -286,8 +309,10 @@ theorem nativeMovingTerminalLabel_masked_entry (hr : ∀ i, ContMDiff I 𝓘(ℝ
   have hfoot : e x=foot s := e.right_inv hs
   have he := nativeChartTerminalLabel_masked_entry D raw z b c hr (terminalCovectorBasis (primal s)) sf ds
     x hx j h
-  change originalMaskedSquareEntry _ (nativeChartTerminalLabel D raw z b c _ (e x))
-      (nativeChartTerminalMask D c sf ds (e x)) j h=installedOptionalMask D sf ds j x *
+  change nativeChartTerminalMask D c sf ds (e x) j *
+      measuredSquareRow (terminalCovectorBasis (primal s))
+        (nativeChartTerminalLabel D raw z b c (terminalCovectorBasis (primal s)) (e x) j)
+        (Pi.single h 1) = installedOptionalMask D sf ds j x *
         optionalCharacterRows z.oldRows id (nativeChartBasicJets D raw b c (e x)) j h at he
   rw [hfoot] at he
   exact he
@@ -331,7 +356,7 @@ theorem native_terminal_mark_data_smooth (hr : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) 
     (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (η : ℝ)
     (sites : InstalledRewrittenSites (I := I) pos D.name raw v ρ sf θ sw K O d ds η)
     (primal : MarkChart × V → Basis (Fin n) ℝ (Eu n))
-    (hs : ∀ i, ContDiffOn ℝ ∞ (fun s => primal s i) (nativeTerminalMarkDomain (I := I) c)) :
+    (hs : ∀ i, ContDiffOn ℝ ∞ (fun s => primal s i) (nativeTerminalMarkDomain (I := I) (n := n) (V := V) c)) :
     let U := nativeTerminalMarkDomain (I := I) (n := n) (V := V) c
     let foot := (fun s : MarkChart × V => s.1.1)
     ContDiffOn ℝ ∞ (fun s => (terminalCovectorBasis (primal s)).equivFun.toContinuousLinearEquiv.toContinuousLinearMap) U ∧
@@ -341,7 +366,7 @@ theorem native_terminal_mark_data_smooth (hr : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) 
   have ht : ContDiffOn ℝ ∞ foot U := (contDiff_fst.comp contDiff_fst).contDiffOn
   have hc : MapsTo foot U (extChartAt I c).target := fun _ h => h
   exact ⟨nativeRegisteredRead_smooth primal U hs,
-    nativeMovingTerminalLabel_smooth D raw z b c hr foot primal U (nativeTerminalMarkDomain_open c) ht hc hs,
+    nativeMovingTerminalLabel_smooth D raw z b c hr foot primal U (nativeTerminalMarkDomain_open (I := I) (n := n) (V := V) c) ht hc hs,
     nativeMovingTerminalMask_smooth_installed D raw c v ρ sf θ sw K O d ds η sites foot U ht hc⟩
 
 /-- With a chart-fixed primal frame, scale, lifted angle, pulse and all
@@ -404,7 +429,7 @@ theorem native_chart_registered_terminal_inputs
     (n/20) ((31*n+9)/10) (n/20) hl hu hs hcard (fun s h _ => her s h)
   exact ⟨hl',hu',hs',hc',fun s h => measured_square_span_basis_change old db full β mask s (her s h)⟩
 
-end Paid
+end «Paid»
 
 end Actual
 
