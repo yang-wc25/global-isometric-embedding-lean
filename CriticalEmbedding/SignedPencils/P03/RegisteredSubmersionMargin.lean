@@ -20,8 +20,15 @@ open CriticalEmbedding.NewBatch01 CriticalEmbedding.Stress CriticalEmbedding.End
 open CriticalEmbedding.SignedPencils.P04
 open scoped ContDiff InnerProductSpace BigOperators
 
-set_option synthInstance.maxSize 4096
 set_option maxHeartbeats 1000000
+
+private abbrev rawOperatorDistance {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (A B : E →L[ℝ] F) : ℝ := dist A B
+
+private theorem rawOperatorDistance_self {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (A : E →L[ℝ] F) : rawOperatorDistance A A = 0 := dist_self A
 
 section CompactMargin
 
@@ -118,7 +125,7 @@ theorem compact_kernel_graph_second_margin
       (∀ z∈U, (t,z)∈O ∧ (supportedKernelRightBlock (supportedRankKernelChartOperator B hB (C (t,z)))).IsInvertible) ∧
       ContDiffOn ℝ ∞ (fun z => (supportedRankKernelGraph B hB (C (t,z)),g (t,z))) U ∧
       ∀ z∈U, ∀ T : Q →L[ℝ] ((B.ker →L[ℝ] B.kerᗮ) × V),
-        dist T (fderiv ℝ (fun b => (supportedRankKernelGraph B hB (C (t,(b,z.2))),g (t,(b,z.2)))) z.1) < η →
+        rawOperatorDistance (E := Q) (F := ((B.ker →L[ℝ] B.kerᗮ) × V)) T (fderiv ℝ (fun b => (supportedRankKernelGraph B hB (C (t,(b,z.2))),g (t,(b,z.2)))) z.1) < η →
           Function.Surjective T := by
   let L : (Z →L[ℝ] N) →L[ℝ] (B.kerᗮ →L[ℝ] B.kerᗮ) :=
     supportedKernelRightBlock.comp (supportedRankKernelChartOperator B hB)
@@ -224,7 +231,7 @@ theorem registered_primitive_kernel_graph_submersion
       ContDiffOn ℝ ∞ (fun z => (supportedRankKernelGraph B hB (C (t,z)),vel (t,z))) U ∧
       ∀ z∈U,
         let T := fderiv ℝ (fun b => (supportedRankKernelGraph B hB (C (t,(b,z.2))),vel (t,(b,z.2)))) z.1
-        Function.Surjective T ∧ ∀ T' : Q →L[ℝ] ((B.ker →L[ℝ] B.kerᗮ) × V), dist T' T<η → Function.Surjective T' := by
+        Function.Surjective T ∧ ∀ T' : Q →L[ℝ] ((B.ker →L[ℝ] B.kerᗮ) × V), rawOperatorDistance (E := Q) (F := ((B.ker →L[ℝ] B.kerᗮ) × V)) T' T<η → Function.Surjective T' := by
   intro C
   have hfull : ContDiffOn ℝ ∞ C O := by
     have he : C = fun w => registeredColumnCompression (J w) (registeredPrimitiveResidual (A w)) :=
@@ -249,7 +256,7 @@ theorem registered_primitive_kernel_graph_submersion
   obtain ⟨hdom,hsmooth,hnear⟩ := hall t hball
   refine ⟨hdom,hsmooth,?_⟩
   intro z hz T
-  exact ⟨hnear z hz T (by simpa only [dist_self] using hη),hnear z hz⟩
+  exact ⟨hnear z hz T (by simpa only [rawOperatorDistance_self] using hη),hnear z hz⟩
 
 end Columns
 
