@@ -75,14 +75,15 @@ theorem contract_base (hs : 0<s) (box : Box H s r) :
   let slide := convexPatch (Base (F := F) (a := a) s) (convex_ball _ _) b
   let p := projection B (X := TopCat.of (Disk Y r)) A
   let i := insertion B (X := TopCat.of (Disk Y r)) A b
-  let e := patchEquiv H U hU s r box
+  let e : originalPair H U s r ≅ tube B A := patchEquiv H U hU s r box
   let track : TopPair.Homotopy (p ≫ i) (𝟙 (tube B A)) :=
     baseSlide B (X := TopCat.of (Disk Y r)) A b slide
   have localMove : Related (p ≫ i) (𝟙 (tube B A)) :=
     ⟨RelativeNormalPrism.between (f := p ≫ i) (g := 𝟙 _) track.fst track.snd (fun _ _ => rfl)⟩
   have moved := post (pre e.hom localMove) e.inv
   change Related ((e.hom ≫ p) ≫ i ≫ e.inv) _
-  simpa only [Category.assoc,Category.id_comp,Iso.hom_inv_id] using moved
+  rw [Category.comp_id, e.hom_inv_id] at moved
+  simpa only [Category.assoc] using moved
 
 def placeDisk (ht : 0<t) (hu : 0<u) (box : Box J t u) : normalPair Z ⟶ originalPair J U t u :=
   diskRetraction Z u hu ≫ testDisk J U jU ht box
