@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.RealizedPrimitiveEvaluation
+import CriticalEmbedding.Coefficients.OrientationTotalPullback
 import CriticalEmbedding.Coefficients.SplitRoomHomology
 import CriticalEmbedding.Coefficients.MarkedRectangleRestrictions
 
@@ -9,6 +9,8 @@ continuously without a connectedness assumption on the base. -/
 
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.PrimitiveSheetCoordinates
 open Set Filter Function CategoryTheory IntegralOrientationCover
 open scoped Classical Topology
@@ -98,8 +100,7 @@ local notation "pre" => SplitRoomHomology.restrictedCover (Homeomorph.symm w₀)
 def markedCoordinates : within ≃ₜ V × Sheet := (all₀).trans ((pre).trans localE)
 
 theorem markedCoordinates_base (w : within) : ((markedCoordinates T μ i V whole w).1).val=foot w.val := by
-  exact congrArg (fun z : V × Sheet => z.1.val)
-    ((ch).preimageHomeomorph_apply (contain T μ i V whole) (pre (all₀ w)))
+  rfl
 
 local notation "τ₀" => (fun w : within => (⟨Atlas.pullbackNeg T μ (Subtype.val w),Subtype.property w⟩ : within))
 local notation "mc" => markedCoordinates T μ i V whole
@@ -110,7 +111,7 @@ theorem markedCoordinates_flip (w : within) : mc (τ₀ w)=((mc w).1,flip (mc w)
     exact (markedCoordinates_base T μ i V whole (τ₀ w)).trans
       (markedCoordinates_base T μ i V whole w).symm
   · have read (u : within) : (mc u).2=((ch) ((w₀).symm u.val)).2 :=
-      congrArg Prod.snd ((ch).preimageHomeomorph_apply (contain T μ i V whole) (pre (all₀ u)))
+      rfl
     have deckPoint : (w₀).symm (τ₀ w).val=(S).deck ((w₀).symm w.val) := rfl
     calc
       (mc (τ₀ w)).2 = ((ch) ((w₀).symm (τ₀ w).val)).2 := read _
