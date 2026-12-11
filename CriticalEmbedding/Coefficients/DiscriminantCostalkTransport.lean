@@ -80,7 +80,8 @@ theorem shift_coordinates (p q : Locus H) {v : P} (hv : v∈domain H p q) :
 theorem shift_normal (p q : Locus H) {v : P} (hv : v∈domain H p q) : F (shift H p q v)=F v := by
   calc
     _=(H.chart (shift H p q v)).2 := (H.normal_coordinate _).symm
-    _=(H.chart v).2 := congrArg Prod.snd (shift_coordinates H p q hv)
+    _=(translated H p q (H.chart v)).2 := congrArg Prod.snd (shift_coordinates H p q hv)
+    _=(H.chart v).2 := rfl
     _=F v := H.normal_coordinate v
 
 include good in

@@ -1,5 +1,7 @@
-import CriticalEmbedding.SignedPencils.P04.CarriedNamedHeldRows
-import CriticalEmbedding.SignedPencils.P04.RegisteredResidualScaleError
+import Mathlib.Analysis.Calculus.ContDiff.Operations
+import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+import Mathlib.Analysis.Calculus.FDeriv.Prod
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /-! # Angular derivative of the funded held rows
 
@@ -54,9 +56,9 @@ theorem registered_held_wave_scale_error (old : X → ℝ) (amp φ : J → X →
   let scale := s • ContinuousLinearMap.id ℝ X
   have hp : HasFDerivAt p scale y := (hasFDerivAt_const_add_iff c).2 scale.hasFDerivAt
   let proj (i : Option J) : (Option J → ℝ) →L[ℝ] ℝ := ContinuousLinearMap.proj i
-  have oldReg : DifferentiableAt ℝ (fun u => old u • proj none) x := ho.smul differentiableAt_const
+  have oldReg : DifferentiableAt ℝ (fun u => old u • proj none) x := ho.smul (differentiableAt_const (proj none))
   have ampReg (i : J) : DifferentiableAt ℝ (fun u => amp i u • proj (some i)) x :=
-    (ha i).smul differentiableAt_const
+    (ha i).smul (differentiableAt_const (proj (some i)))
   have hM : DifferentiableAt ℝ M x := oldReg.add (DifferentiableAt.fun_sum fun i _ => ampReg i)
   have hr : HasFDerivAt r jet y := by
     apply hasFDerivAt_pi.mpr
@@ -73,7 +75,8 @@ theorem registered_held_wave_scale_error (old : X → ℝ) (amp φ : J → X →
       have hd : HasFDerivAt (fun t => φ i (p t)/s) β y := by
         have h := ((hf i).hasFDerivAt.comp y hp).const_smul s⁻¹
         rw [cancel] at h
-        simpa only [Function.comp_def,smul_eq_mul,div_eq_mul_inv,mul_comm] using h
+        change HasFDerivAt (fun t => s⁻¹ * φ i (p t)) β y at h
+        simpa only [div_eq_mul_inv,mul_comm] using h
       have hc := ((Real.hasDerivAt_cos (φ i x/s)).hasFDerivAt.comp y hd).neg
       convert hc using 1 <;> first
       | rfl
@@ -92,7 +95,7 @@ theorem registered_held_wave_scale_error (old : X → ℝ) (amp φ : J → X →
     have h := DFunLike.congr_fun j.fderiv v
     change fderiv ℝ model y v=M x (jet v)+fderiv ℝ M x (s • v) (r y) at h
     change fderiv ℝ model y v-M x (jet v)=s*fderiv ℝ M x v (r y)
-    rw [h,map_smul,ContinuousLinearMap.smul_apply,smul_eq_mul,add_sub_cancel_left]
+    rw [h,map_smul,_root_.smul_apply,smul_eq_mul,add_sub_cancel_left]
   have unit : ‖r y‖≤1 := (pi_norm_le_iff_of_nonneg zero_le_one).mpr (by
     rintro (_ | i)
     · simp [r,registeredHeldWaveDirections]
@@ -101,7 +104,7 @@ theorem registered_held_wave_scale_error (old : X → ℝ) (amp φ : J → X →
   refine ⟨j.differentiableAt,err,?_⟩
   rw [err,norm_smul,Real.norm_eq_abs,abs_of_pos hs]
   apply mul_le_mul_of_nonneg_left _ hs.le
-  apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
+  refine ContinuousLinearMap.opNorm_le_bound ((fderiv ℝ M x).flip (r y)) (norm_nonneg (fderiv ℝ M x)) ?_
   intro v
   calc
     ‖fderiv ℝ M x v (r y)‖ ≤ ‖fderiv ℝ M x v‖*‖r y‖ := (fderiv ℝ M x v).le_opNorm _
