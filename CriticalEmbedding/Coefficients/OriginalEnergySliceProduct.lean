@@ -117,9 +117,9 @@ open CategoryTheory MarkedSliceProduct
 local notation "smallBad" => ({v : Sphere | (Subtype.val v,(0 : Pol))∈except} : Set Sphere)
 -- Expand the defining tests of prescribedSmallGood at the slice. The
 -- comparison uses the two tests directly, independently of disk filling.
-variable (q : (((Subtype.val : smallBadᶜ → EnergySphereProduct (V := EnergyColumnSpace (normalSpace (I := I₀) f x)) R) ⁻¹'
+variable (q : (((Subtype.val : ↥((smallBad)ᶜ : Set Sphere) → EnergySphereProduct (V := EnergyColumnSpace (normalSpace (I := I₀) f x)) R) ⁻¹'
   ({a : Sphere | (∀ i,3≤Module.finrank ℝ ((energyColumnEquiv (V := Nrm x)).symm (a.val i)).range) ∧
-    ∀ angle : Torus (n/20),Surjective (compression a.val (0:Pol) angle)} : Set Sphere))ᶜ : Set smallBadᶜ))
+    ∀ angle : Torus (n/20),Surjective (compression a.val (0:Pol) angle)} : Set Sphere))ᶜ : Set ↥((smallBad)ᶜ : Set Sphere)))
 local notation "centerEnergy" => q.val.val
 local notation "Tg" => EnergyTangentProduct (Subtype.val centerEnergy)
 local notation "zeroG" => ({v : Tg | ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (Subtype.val centerEnergy) v) 0 α)} : Set Tg)
