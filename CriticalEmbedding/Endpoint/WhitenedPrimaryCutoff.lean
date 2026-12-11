@@ -417,7 +417,7 @@ theorem cut_primary_metric_jet (j : S ≃ₗ[ℝ] SymmetricSquare X₀) (σ α :
     ForcingJet J v O {x} θ cut → ForcingJet J v O {x} (primaryMetricVariation G V u w) base →
     ForcingJet J v O {x} (cutoffStress j θ C) tail → ForcingJet J v O {x} (fun y => t-R y (B y t)) geom →
     ForcingJet J v O {x} (primaryMetricVariation G (reconstructedPosition j σ G (fun y => θ y • C y) frame strength) u w)
-      ((2:ℝ)^J*cut*base+|2*σ|*((2:ℝ)^J*tail*geom)) := by
+      ((2:ℝ)^J*cut*base+|2*σ| * ((2:ℝ)^J*tail*geom)) := by
   intro B R t V cutJet uncut raw geometry
   have sub := singleton_subset_iff.mpr hx
   have main := ForcingJet.product op sub cutJet uncut
@@ -474,10 +474,10 @@ theorem exists_material_cut_metric_native_price (J s N D : ℕ) (K : Set Θ) (ck
         ∀ i : Bool,let tail := whitenedCutStressPrice D₀.stress W J N D vs.length i d ρ B c L cut (primaryOffset z d x)
           ForcingJet J v O {x} (cutoffStress D₀.stress θ (covectorChannel i f)) tail ∧
           ∀ u w : X₀,let t := D₀.stress.symm (symmetricSquareProduct X₀ u w)
-            let base := |2*σ|*∑ _a : κ,(2:ℝ)^J*(‖t‖*P)*M₀
+            let base := |2*σ| * ∑ _a : κ,(2:ℝ)^J*(‖t‖*P)*M₀
             let V := reconstructedPosition D₀.stress σ G (fun y => θ y • covectorChannel i f y) D₀.frame str
             ForcingJet J v O {x} (primaryMetricVariation G V u w)
-              ((2:ℝ)^J*cut*base+|2*σ|*((2:ℝ)^J*tail*(‖t‖*Q))) := by
+              ((2:ℝ)^J*cut*base+|2*σ| * ((2:ℝ)^J*tail*(‖t‖*Q))) := by
   intro G str
   obtain ⟨C,hC,buy⟩ := exists_primary_array_price n J κ
   obtain ⟨c,hc,B,hB,cut,hcut,truncation⟩ := exists_whitened_cut_stress K ck H ξ regH regξ symm pos D₀.stress
@@ -564,7 +564,7 @@ theorem primaryMetricJet_center_weight (j : S ≃ₗ[ℝ] SymmetricSquare X₀) 
     (jet : ForcingJet J v O {x} (primaryMetricVariation G
       (reconstructedPosition j σ G (fun y => θ y • f y) frame strength) u w) C) :
     ForcingJet J v O {x} (primaryMetricVariation G
-      (reconstructedPosition j σ G (fun y => (a*θ y) • f y) frame strength) u w) (|a|*C) := by
+      (reconstructedPosition j σ G (fun y => (a*θ y) • f y) frame strength) u w) (|a| * C) := by
   have sub := singleton_subset_iff.mpr hx
   apply ForcingJet.congr op sub (ForcingJet.scale op sub a jet)
   intro y hy
