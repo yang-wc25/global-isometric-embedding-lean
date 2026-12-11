@@ -276,9 +276,9 @@ theorem elected_model_observation_germ (j : Fibre ≃ₗ[ℝ] SymmetricSquare Mo
 local notation "Y" => StressCoordinateModel n
 local notation "Paid" => CriticalEmbedding.E («D».beforePulse+1)
 local notation "Φ" => masterSlowMap (fundedTorusAxis n) raw
-local notation "O₀" b c => originalHistoryPacket b «D» raw z m ρ sf θ d ds ε δ C code
+local notation "O₀" b:arg c:arg => originalHistoryPacket b «D» raw z m ρ sf θ d ds ε δ C code
   materialRad baseField spray parameter c data₁ graphCols graph₀ prior graphValid preCarry rp
-local notation "join₀" j b c =>
+local notation "join₀" j:arg b:arg c:arg =>
   joinPacketOperators (P₀ := Paid) (W₀ := Amb) (chartMaterialStressFrame j b c).symm.toContinuousLinearMap
 
 /-- Exact angular read and error estimate on the kernel of the physical
@@ -1010,7 +1010,7 @@ local notation "MovingMark" => MovingOriginalStressMarks «D» raw z m ρ sf θ 
   (f:=f) (lo:=materialPulseLower 4) (hi:=materialPulseUpper 4) materialRad baseField
 local notation "CoreMark" => PaidMark n M (materialPulseLower 4) (materialPulseUpper 4)
 
-local notation "fullAt" j b c pt s y hy P A L => ElectedFullJetReadAt («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
+local notation "fullAt" j:arg b:arg c:arg pt:arg s:arg y:arg hy:arg P:arg A:arg L:arg => ElectedFullJetReadAt («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
       (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
       (σ:=σ) (strength:=strength) (weight:=weight) (u:=u) (height:=height) (h₀:=h₀)
       (hu:=hu) (hh:=hh) (hi:=hi) (door:=door) (weak:=weak) (fields:=fields)
@@ -1018,7 +1018,7 @@ local notation "fullAt" j b c pt s y hy P A L => ElectedFullJetReadAt («D»:=«
       (names:=names) (S:=S) (basis:=basis)
       (Radii:=Radii) (baseField:=baseField) (spray:=spray) (parameter:=parameter)
       (ord:=ord) (pulseRatio:=pulseRatio) (terminalRatio:=terminalRatio) j b c pt s y hy P A L
-local notation "paidAt" j b c pt s y hy e k => ElectedPricedJetReadAt («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
+local notation "paidAt" j:arg b:arg c:arg pt:arg s:arg y:arg hy:arg e:arg k:arg => ElectedPricedJetReadAt («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
       (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
       (σ:=σ) (strength:=strength) (weight:=weight) (u:=u) (height:=height) (h₀:=h₀)
       (hu:=hu) (hh:=hh) (hi:=hi) (door:=door) (weak:=weak) (fields:=fields)
