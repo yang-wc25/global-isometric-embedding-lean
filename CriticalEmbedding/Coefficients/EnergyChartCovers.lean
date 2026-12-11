@@ -5,6 +5,10 @@ actual independent spheres and the original projector mark. The domain
 dimensions do not change when an open coordinate patch is imposed. -/
 
 noncomputable section
+set_option backward.isDefEq.respectTransparency false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 5000000
+set_option synthInstance.maxHeartbeats 160000
 namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 
 open Function Set Filter Module Manifold Stress Incidence Incidence.OldRows
@@ -155,7 +159,7 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 
 local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
-local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
+local notation "yAt" => (fun (v : Ang) => ((extChartAt I₀ x x,v,s.val) : Host))
 local notation "Row" => frameOptionalRow D raw z sf ds b x
 local notation "Read" => originalNominatedRead D raw z sf ds x s b
 local notation "Offset" => originalNominatedOffset x s c b
@@ -215,7 +219,8 @@ left-line constraints, with the numerator unchanged. -/
 theorem exceptional_in_real_coordinates (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
     (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
     (hn : 100≤n) (hR : ∀ i,0<R i) (κ : ℝ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i)) (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols) :
     let dimH := Module.finrank ℝ (Tg×P)
     let cod := n+1-n/20
@@ -223,9 +228,12 @@ theorem exceptional_in_real_coordinates (metric : ContMDiffRiemannianMetric 𝓘
     smoothImagesIn exception univ (fun k => k+(n+6)≤dimH) ∧
     smoothImagesIn (InChart ∩ Prod.fst ⁻¹' exception) InChart (fun k => k+(n+6-cod)+cod≤dimH) := by
   intro dimH cod exception
-  obtain ⟨ambient,marked,every⟩ := original_exceptional_parameter_and_mark_covers (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  have covers := original_exceptional_parameter_and_mark_covers (M := M) (n := n) (pos := pos) (Nmin := Nmin)
     (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c
     b metric R basis pol hn hR κ frames hf hsol
+  have ambient := covers.1
+  have marked := covers.2.1
+  have every := covers.2.2
   let U : Set (HostCoeffs×P) := Prod.fst ⁻¹' hemispherePositive a.val
   let energyCoord (p : HostCoeffs×P) : Tg×P := (energyProductCoordinates R a.val p.1,p.2)
   have oU : IsOpen U := (isOpen_hemispherePositive a.val).preimage continuous_fst
@@ -233,7 +241,7 @@ theorem exceptional_in_real_coordinates (metric : ContMDiffRiemannianMetric 𝓘
     ((energyProductCoordinates_smooth R a.val).comp contDiff_fst.contDiffOn (mapsTo_preimage _ _)).prodMk contDiff_snd.contDiffOn
   let chartH := energyProductHemisphere R hR a
   have inU (t : Tg) : Rep t∈hemispherePositive a.val := chartH.map_source (mem_univ t)
-  have rec (t : Tg) : energyProductCoordinates R a.val (Rep t)=t := chartH.left_inv (mem_univ t)
+  have recoverTangent (t : Tg) : energyProductCoordinates R a.val (Rep t)=t := chartH.left_inv (mem_univ t)
   have reverse (A : HostCoeffs) (good : A∈hemispherePositive a.val) (en : ∀ i,‖A i‖^2=(R i)^2) :
       Rep (energyProductCoordinates R a.val A)=A := by
     let A' : EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R := ⟨A,fun i => by
@@ -253,7 +261,7 @@ theorem exceptional_in_real_coordinates (metric : ContMDiffRiemannianMetric 𝓘
   constructor
   · refine (ambient.local_image oU energyCoord energySmooth).mono ?_ (subset_univ _) (fun k hk => by omega)
     rintro ⟨t,p⟩ hp
-    exact ⟨(Rep t,p),⟨hp,inU t⟩,Prod.ext (rec t) rfl⟩
+    exact ⟨(Rep t,p),⟨hp,inU t⟩,Prod.ext (recoverTangent t) rfl⟩
   · refine (marked.local_image oV g sg).mono ?_ ?_ (fun k hk => by omega)
     · rintro ⟨⟨t,p⟩,k⟩ ⟨⟨hk,nonpolar,hit⟩,bad⟩
       let l := chartLeft basis idx.pivot k.2
@@ -269,7 +277,7 @@ theorem exceptional_in_real_coordinates (metric : ContMDiffRiemannianMetric 𝓘
         rw [markEq]
         exact (Chart).map_source hk
       have mU := (rawProjectorDomain_iff z.oldRows basis idx (v,L) hL).mpr target
-      refine ⟨q,⟨where',inU t,mU⟩,Prod.ext (Prod.ext (rec t) rfl) ?_⟩
+      refine ⟨q,⟨where',inU t,mU⟩,Prod.ext (Prod.ext (recoverTangent t) rfl) ?_⟩
       exact (rawProjector_coordinates_record z.oldRows basis idx (v,L) hL).trans
         ((congrArg (Chart).symm markEq).trans ((Chart).left_inv hk))
     · rintro y ⟨⟨⟨A,p⟩,v,L⟩,⟨⟨en,hL,nonpolar,hit⟩,positive,markOpen⟩,rfl⟩
