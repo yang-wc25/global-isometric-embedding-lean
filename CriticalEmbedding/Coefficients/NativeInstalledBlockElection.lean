@@ -245,7 +245,6 @@ theorem RespondingMaterialData.to_installed_blocks {P : M → Amb}
     {U : M → Set M} {Nmin : Fin 2 → ℕ}
     (material : RespondingMaterialData P imm g U Nmin g₀ h₇ height s dist cb db lim) :
     InstalledBlockMaterialData P imm g U Nmin g₀ h₇ height s dist cb db lim hh blocks := by
-  intro hd
   obtain ⟨seed,weight,weak,fields,r,hr,hpos,«D»,hD,C,minors,distance,old,ho,bank,hb,lib,w,t,initial,basic,every⟩ :=
     material.signed
   refine ⟨seed,weight,weak,fields,r,hr,hpos,«D»,hD,C,minors,distance,old,ho,bank,hb,lib,w,t,initial,basic,?_⟩
