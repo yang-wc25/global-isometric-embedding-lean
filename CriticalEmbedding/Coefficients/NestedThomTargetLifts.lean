@@ -1,6 +1,6 @@
 import CriticalEmbedding.Coefficients.SignedNormalTotals
 import CriticalEmbedding.Coefficients.RelativeCarrierResolution
-import CriticalEmbedding.Coefficients.RelativeVerticalTruncation
+import CriticalEmbedding.Coefficients.RelativeVerticalNormalization
 
 /-!
 # Lifting the same normal operators to the actual target resolution
@@ -367,9 +367,42 @@ theorem targetValue_above (n : ℕ) (z : diagonal τ N n) :
       exact leading_vertex_cycle τ G N c n A (z.val n 0)
     · rw [liftTotal_support τ G N A n z r (c+1) (by omega),map_zero]
 
+/-- The very same submodule as the vertical truncation in degree n.
+Its carrier and submodule operations depend only on the floor predicate,
+before any construction of the truncated differential or homology. -/
+private abbrev aboveFloorPart (room : I →o Set M) (c n : ℕ) : Submodule ℤ (RelativeCarrierResolution.diagonal G room (c+n)) where
+  carrier := {q | RelativeCarrierResolution.AboveFloor G room c q.val}
+  zero_mem' := by
+    refine ⟨fun _ _ _ => rfl,?_⟩
+    intro r
+    cases c with
+    | zero => trivial
+    | succ k => exact map_zero _
+  add_mem' {a b} ha hb := by
+    refine ⟨fun r k hk => ?_,?_⟩
+    · change a.val r k+b.val r k=0
+      rw [ha.1 r k hk,hb.1 r k hk,add_zero]
+    · intro r
+      cases c with
+      | zero => trivial
+      | succ c =>
+        change RelativeCarrierResolution.vertical G room r c (a.val r (c+1)+b.val r (c+1))=0
+        rw [map_add,show RelativeCarrierResolution.vertical G room r c (a.val r (c+1))=0 from ha.2 r,
+          show RelativeCarrierResolution.vertical G room r c (b.val r (c+1))=0 from hb.2 r,add_zero]
+  smul_mem' a q hq := by
+    refine ⟨fun r k hk => ?_,?_⟩
+    · change a • q.val r k=0
+      rw [hq.1 r k hk,smul_zero]
+    · intro r
+      cases c with
+      | zero => trivial
+      | succ c =>
+        change RelativeCarrierResolution.vertical G room r c (a • q.val r (c+1))=0
+        rw [map_zsmul,show RelativeCarrierResolution.vertical G room r c (q.val r (c+1))=0 from hq.2 r,smul_zero]
+
 /-- The original graded lift lands in the target with the exact degree-c
 cycles used by the relative truncation comparison. -/
-def cutValue (n : ℕ) : diagonal τ N n →ₗ[ℤ] RelativeCarrierResolution.cutAt G R c n :=
+def cutValue (n : ℕ) : diagonal τ N n →ₗ[ℤ] aboveFloorPart G R c n :=
   (targetValue τ G N A n).codRestrict _ (targetValue_above τ G N A n)
 
 theorem forget_liftTotal (n : ℕ) (z : diagonal τ N n) :
