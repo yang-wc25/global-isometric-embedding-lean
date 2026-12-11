@@ -66,14 +66,14 @@ theorem overlap_orientation (q : DiscriminantOrientationTransitions.Common H J)
     (c : ℕ) (pos : 0<c) (dim : Module.finrank ℝ V=c) (dim' : Module.finrank ℝ V'=c)
     (x : costalk G q.val c) :
     orientation J G hJ c pos dim' (DiscriminantOrientationTransitions.second H J q) x=
-      transport D.toLinearEquiv (orientation H G hH c pos dim (DiscriminantOrientationTransitions.first H J q) x) := by
+      IncidenceOrientation.transport D.toLinearEquiv (orientation H G hH c pos dim (DiscriminantOrientationTransitions.first H J q) x) := by
   let first := DiscriminantOrientationTransitions.first H J q
   let second := DiscriminantOrientationTransitions.second H J q
   let W := H.chart.source∩J.chart.source
   have op : IsOpen W := H.chart.open_source.inter J.chart.open_source
-  have near : q.val∈W := ⟨q.property.1.1,q.property.2.1⟩
-  obtain ⟨H₀⟩ := recenter H first W op inter_subset_left near
-  obtain ⟨J₀⟩ := recenter J second W op inter_subset_right near
+  have hnear : q.val∈W := ⟨q.property.1.1,q.property.2.1⟩
+  obtain ⟨H₀⟩ := recenter H first W op inter_subset_left hnear
+  obtain ⟨J₀⟩ := recenter J second W op inter_subset_right hnear
   have readH (v) (hv : v∈H₀.chart.source) : v∈G ↔ (H₀.chart v).2≠0 := by
     rw [H₀.normal_coordinate,← H.normal_coordinate]
     exact hH v (H₀.source_le hv).1
@@ -83,8 +83,16 @@ theorem overlap_orientation (q : DiscriminantOrientationTransitions.Common H J)
   have eq := orientation_natural H₀ G readH J₀ readJ c pos dim dim' x
   rw [normalEquiv_eq H₀ J₀ _ D der] at eq
   exact (recentered_orientation J G hJ second J₀ readJ c pos dim' x).trans
-    (eq.trans (congrArg (transport D.toLinearEquiv)
+    (eq.trans (congrArg (IncidenceOrientation.transport D.toLinearEquiv)
       (recentered_orientation H G hH first H₀ readH c pos dim x).symm))
+
+private theorem same_preimage {A₀ A₁ A₂ : Type*} [Add A₀] [Add A₁] [Add A₂]
+    (one : A₀ ≃+ A₁) (two : A₀ ≃+ A₂) (changeValue : A₁ → A₂) (v : A₁) (w : A₂)
+    (overlap : two (one.symm v) = changeValue (one (one.symm v)))
+    (natural : changeValue v = w) : one.symm v = two.symm w := by
+  apply two.injective
+  exact overlap.trans ((congrArg changeValue (one.apply_symm_apply v)).trans
+    (natural.trans (two.apply_symm_apply w).symm))
 
 section Mark
 
@@ -102,6 +110,8 @@ variable {Z Y Z' Y' : Type}
   (mGood : ∀ p∈M.chart.source,p∈G ↔ (M.chart p).2≠0)
   (nGood : ∀ p∈N.chart.source,p∈G ↔ (N.chart p).2≠0)
 
+set_option maxHeartbeats 650000 in
+include comm in
 /-- Comparison of two costalk elements, both constructed from a
 marked coefficient. Neither chart needs to be centered at the point
 of comparison. The two splittings are allowed arbitrary complements. -/
@@ -120,14 +130,11 @@ theorem marked_costalk_same (q : DiscriminantOrientationTransitions.Common M N)
   let one := orientation M G mGood c pos dim (DiscriminantOrientationTransitions.first M N q)
   let two := orientation N G nGood c pos dim' (DiscriminantOrientationTransitions.second M N q)
   let v := determinant T B inv z r f
-  apply two.injective
-  change two (one.symm v)=two (two.symm _)
-  rw [two.apply_symm_apply]
   have derivatives := parameter_residual_change T B inv T' B' inv' t d comm R R' q.val A A' aComm r1 r2
   have h := overlap_orientation M N G mGood nGood q D derivatives c pos dim dim' (one.symm v)
-  change two (one.symm v)=transport D.toLinearEquiv (one (one.symm v)) at h
-  rw [one.apply_symm_apply] at h
-  exact h.trans (determinant_natural T B inv T' B' inv' t d comm z z' r r' f)
+  exact same_preimage one two (fun x => IncidenceOrientation.transport D.toLinearEquiv x) v
+    (determinant T' B' inv' z' r' (relativeTransport t.toLinearEquiv d.toLinearEquiv f))
+    h (determinant_natural T B inv T' B' inv' t d comm z z' r r' f)
 
 end Mark
 
