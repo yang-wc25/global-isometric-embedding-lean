@@ -49,9 +49,9 @@ theorem testDisk_homology (hs : 0<s) (box : Box H s r) (k : ℕ) :
     (originalDiskIso H U hU s r hs box k).inv=(integral k).map (testDisk H U hU hs box) := by
   let B := TopCat.of (Base (F := F) (a := a) s)
   let v : B := ⟨0,Metric.mem_ball_self hs⟩
-  let D : Set (Disk Y r) := {v | (v:Y)≠0}
+  let D : Set (TopCat.of (Disk Y r)) := {v | (v:Y)≠0}
   let slide := convexPatch (Base (F := F) (a := a) s) (convex_ball _ _) v
-  change (tubeIso B D v slide IntObject k).inv ≫ (integral k).map (patchEquiv H U hU s r box).inv=_
+  change (tubeIso B (X := TopCat.of (Disk Y r)) D v slide IntObject k).inv ≫ (integral k).map (patchEquiv H U hU s r box).inv=_
   rw [tubeIso_inv,← (integral k).map_comp] <;> rfl
 
 theorem slice_continuous (hs : 0<s) (box : Box H s r) (sub : patch H s r⊆patch J t u) :
@@ -62,9 +62,12 @@ theorem slice_continuous (hs : 0<s) (box : Box H s r) (sub : patch H s r⊆patch
     apply (sub (show H.chart.symm (0,v)∈patch H s r from ⟨H.chart.map_target (hit _ hv),by
       rw [Set.mem_preimage,H.chart.right_inv (hit _ hv)]
       exact ⟨Metric.mem_ball_self hs,hv⟩⟩)).1
-  have h₁ : ContinuousOn (fun v : Y => H.chart.symm ((0:Tangent F a),v)) (Metric.closedBall 0 r) :=
-    H.chart.symm.continuousOn.comp (continuous_const.prodMk continuous_id).continuousOn hit
+  let ins : Y → Product F a := fun v => ((0:Tangent F a),v)
+  have ci : Continuous ins := continuous_const.prodMk continuous_id
+  have h₁ : ContinuousOn (H.chart.symm ∘ ins) (Metric.closedBall (0:Y) r) :=
+    H.chart.symm.continuousOn.comp ci.continuousOn hit
   have h₂ := J.chart.continuousOn.comp h₁ source
+  change ContinuousOn (Prod.snd ∘ (J.chart ∘ (H.chart.symm ∘ ins))) (Metric.closedBall (0:Y) r)
   exact continuous_snd.comp_continuousOn h₂
 
 /-- Before taking homology this is an equality of the actual pair maps
@@ -90,7 +93,8 @@ theorem overlap_square (hs : 0<s) (hr : 0<r) (box : Box H s r) (ht : 0<t) (hu : 
   let cont := slice_continuous H J hs box sub
   have named : (integral k).map (testDisk H U hU hs box) ≫ (integral k).map (overlapMap H J U sub) ≫
       (integral k).map (read J U jU t u)=(integral k).map (nonlinearMapOfDisk r g A cont bound) := by
-    rw [← (integral k).map_comp,← (integral k).map_comp,actual_nonlinear]
+    rw [← (integral k).map_comp,← (integral k).map_comp,
+      actual_nonlinear H J U hU jU hs box sub bound]
   have linear : (integral k).map (nonlinearMapOfDisk r g A cont bound)=(integral k).map (linearMapOfDisk r A) :=
     (linearized_relative_map r hr g A (normal_zero H J) (normal_derivative H J same) cont bound IntObject k).symm
   apply (cancel_epi e.inv).mp
@@ -126,7 +130,7 @@ theorem frame_action {d : ℕ} (A : Y ≃L[ℝ] Z) (v : NormalOrientationClass.F
     (NormalProductSuspension.basisGenerator Z d w).hom ((integral (d+1)).map (normalLinear A) x)=
       IncidenceOrientation.basisSign v (w.map A.toLinearEquiv.symm)*(NormalProductSuspension.basisGenerator Y d v).hom x := by
   have eq := congrArg (fun b : IncidenceOrientation.OrientationLattice (Fin (d+1)) Z => b.val w)
-    (NormalOrientationClass.class_natural A x)
+    (NormalOrientationClass.class_natural (n := d) A x)
   exact eq.trans (NormalOrientationClass.reading_transition v (w.map A.toLinearEquiv.symm) x)
 
 /-- In arbitrary frames on both residual spaces the actual inclusion
