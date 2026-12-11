@@ -121,7 +121,7 @@ theorem contractions_through_one [SimplyConnectedSpace X] (A : Set X) [PathConne
   interval_cases m
   · let a : A := Classical.choice (inferInstance : Nonempty A)
     obtain ⟨p⟩ := PathConnectedSpace.joined (f (origin 0)) a.val
-    refine ⟨p.toContinuousMap.comp (ContinuousMap.fst _ _),fun v => p.source.trans (congrArg f (Subsingleton.elim _ _)),?_,?_⟩
+    refine ⟨p.toContinuousMap.comp (ContinuousMap.fst : C(unitInterval × Disk 0, unitInterval)),fun v => p.source.trans (congrArg f (Subsingleton.elim _ _)),?_,?_⟩
     · intro v
       change p 1∈A
       rw [p.target]
@@ -303,12 +303,12 @@ theorem tail_on_rim {m : ℕ} (p : Dom (m+1)) :
 /-- A single ordinary singular simplex of the actual disk, including a
 precise identification of its full geometric boundary. -/
 theorem disk_simplex_coordinates (m : ℕ) :
-    ∃ e : Dom (m+1) ≃ₜ Disk m,∀ p,(e p).val∈Metric.sphere 0 1 ↔ ∃ i,p.weights i=0 := by
+    ∃ e : Dom (m+1) ≃ₜ Disk m,∀ p,(e p).val∈Metric.sphere (0 : CriticalEmbedding.E m) 1 ↔ ∃ i,p.weights i=0 := by
   have co : ∃ e : (Fin m → ℝ) ≃ₜ CriticalEmbedding.E m,
-      e '' simplexBody (Fin m)=Metric.closedBall 0 1 ∧ e '' frontier (simplexBody (Fin m))=Metric.sphere 0 1 := by
+      e '' simplexBody (Fin m)=Metric.closedBall (0 : CriticalEmbedding.E m) 1 ∧ e '' frontier (simplexBody (Fin m))=Metric.sphere (0 : CriticalEmbedding.E m) 1 := by
     simpa only [Fintype.card_fin] using body_disk_coordinates (Fin m)
   obtain ⟨e,db,sb⟩ := co
-  have disk (u : Fin m → ℝ) : e u∈Metric.closedBall 0 1 ↔ u∈simplexBody (Fin m) := by rw [← db,e.injective.mem_set_image]
+  have disk (u : Fin m → ℝ) : e u∈Metric.closedBall (0 : CriticalEmbedding.E m) 1 ↔ u∈simplexBody (Fin m) := by rw [← db,e.injective.mem_set_image]
   let home : simplexBody (Fin m) ≃ₜ Disk m :=
     { toFun := fun v => ⟨e v.val,(disk _).mpr v.property⟩
       invFun := fun w => ⟨e.symm w.val,(disk _).mp (by simpa only [e.apply_symm_apply] using w.property)⟩
@@ -317,7 +317,7 @@ theorem disk_simplex_coordinates (m : ℕ) :
       continuous_toFun := (e.continuous.comp continuous_subtype_val).subtype_mk _
       continuous_invFun := (e.symm.continuous.comp continuous_subtype_val).subtype_mk _ }
   refine ⟨(simplexTail m).trans home,fun p => ?_⟩
-  change e (tailBody m p).val∈Metric.sphere 0 1 ↔ ∃ i,p.weights i=0
+  change e (tailBody m p).val∈Metric.sphere (0 : CriticalEmbedding.E m) 1 ↔ ∃ i,p.weights i=0
   rw [← sb,e.injective.mem_set_image,tail_on_rim]
 
 variable {Y : TopCat.{0}}
@@ -328,11 +328,11 @@ theorem disk_bounds_mod_subspace {k : ℕ} (A : Set Y) (f : C(Disk (k+1),Y))
     (rim : ∀ s : Sphere (k+1),f (diskPoint s)∈A)
     (vanish : IsZero ((integral (k+1)).obj (TopPair.ofSubset A))) :
     ∃ e : Dom (k+2) ≃ₜ Disk (k+1),
-      (∀ v,(e v).val∈Metric.sphere 0 1 ↔ ∃ i,v.weights i=0) ∧
+      (∀ v,(e v).val∈Metric.sphere (0 : CriticalEmbedding.E (k+1)) 1 ↔ ∃ i,v.weights i=0) ∧
       ∃ B : SingularChain Y (k+2),∃ a∈inside Y A (k+1),
-        differential Y (k+1) B+a=atom (native (f.comp e.toContinuousMap)) := by
+        differential Y (k+1) B+a=atom (native (f.comp (_root_.toContinuousMap e))) := by
   obtain ⟨e,edge⟩ := disk_simplex_coordinates (k+1)
-  let σ := native (X := Y) (f.comp e.toContinuousMap)
+  let σ := native (X := Y) (f.comp (_root_.toContinuousMap e))
   have insideFace (i : Fin (k+2)) : atom ((TopCat.toSSet.obj Y).δ i σ)∈inside Y A k := by
     apply Finsupp.single_mem_supported ℤ 1
     rintro _ ⟨v,rfl⟩
