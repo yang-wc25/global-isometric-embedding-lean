@@ -63,6 +63,44 @@ It is the actual chart identity consumed by the transfer. -/
 def OriginalMixedPencilIdentity : Prop :=
   ∀ a b Q,pencilAt W C a b Q=mixedStressCovector j (l a) (l b) (r Q).val
 
+/-- At any pair of directions, the decoded operator agrees with the
+physical Riesz operator precisely when the original three-argument
+pairing agrees on every kernel vector. No compatibility of the two
+coordinate equivalences is assumed in this characterization. -/
+theorem original_mixed_operator_iff (a b : X) :
+    mixed (l a) (l b) = originalMixedOutputEquiv W C shape r (op a b) ↔
+    ∀ Q, pencilAt W C a b Q = mixedStressCovector j (l a) (l b) (r Q).val := by
+  have physical (Q : shape.ker) :
+      (InnerProductSpace.toDual ℝ shape.ker) (mixed (l a) (l b)) Q =
+        mixedStressCovector j (l a) (l b) Q.val := by
+    change (InnerProductSpace.toDual ℝ shape.ker)
+      ((InnerProductSpace.toDual ℝ shape.ker).symm (mixedStressPencil j shape (l a) (l b))) Q = _
+    rw [(InnerProductSpace.toDual ℝ shape.ker).apply_symm_apply]
+    rfl
+  have decoded (Q : C.ker) :
+      (InnerProductSpace.toDual ℝ shape.ker)
+        (originalMixedOutputEquiv W C shape r (op a b)) (r Q) = pencilAt W C a b Q := by
+    rw [originalMixedOutputEquiv_dual,originalDirectionOperator_apply]
+    change encode.symm (encode (pencilAt W C a b)) (r.symm (r Q)) = _
+    rw [encode.symm_apply_apply,r.symm_apply_apply]
+  constructor
+  · intro eq Q
+    exact (decoded Q).symm.trans ((congrArg
+      (fun v : shape.ker ↦ (InnerProductSpace.toDual ℝ shape.ker) v (r Q)) eq.symm).trans
+        (physical (r Q)))
+  · intro equal
+    apply (InnerProductSpace.toDual ℝ shape.ker).injective
+    apply ContinuousLinearMap.ext
+    intro y
+    obtain ⟨Q,rfl⟩ := r.surjective y
+    exact (physical (r Q)).trans ((equal Q).symm.trans (decoded Q).symm)
+
+theorem originalMixedPencilIdentity_iff :
+    OriginalMixedPencilIdentity W C j shape l r ↔
+      ∀ a b, mixed (l a) (l b) = originalMixedOutputEquiv W C shape r (op a b) :=
+  ⟨fun p a b ↦ (original_mixed_operator_iff W C j shape l r a b).mpr (p a b),
+   fun h a b ↦ (original_mixed_operator_iff W C j shape l r a b).mp (h a b)⟩
+
 variable (pair : OriginalMixedPencilIdentity W C j shape l r)
 
 /-- The two Riesz-valued pencils are conjugate under the decoded dual
