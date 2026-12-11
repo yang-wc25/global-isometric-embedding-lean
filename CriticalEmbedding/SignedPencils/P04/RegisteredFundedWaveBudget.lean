@@ -1,4 +1,6 @@
 import CriticalEmbedding.SignedPencils.P04.RegisteredCarriedPulseBudget
+import CriticalEmbedding.SignedPencils.P04.RegisteredFundedHeldWaves
+import CriticalEmbedding.SignedPencils.P04.RegisteredPulseRange
 
 /-! # A common derivative tolerance for all funded primitive waves
 
@@ -27,9 +29,9 @@ def registeredWeightedPrimitiveSquare (b : Basis (Fin n) ℝ (Eu n)) (h : Idx) (
   registeredPrimitiveMatrixRead (Pi.single h 1) (fun i j => g*(ξ (b i)*ξ (b j)))
 
 private theorem weighted_square_smooth {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
-    (b : Basis (Fin n) ℝ (Eu n)) (h : Idx) (D : Set Z) (g : Z → ℝ) (ξ : Z → Cov)
-    (hg : ContDiffOn ℝ ∞ g D) (hξ : ContDiffOn ℝ ∞ ξ D) :
-    ContDiffOn ℝ ∞ (fun z => registeredWeightedPrimitiveSquare b h (g z) (ξ z)) D := by
+    (b : Basis (Fin n) ℝ (Eu n)) (h : Idx) («D» : Set Z) (g : Z → ℝ) (ξ : Z → Cov)
+    (hg : ContDiffOn ℝ ∞ g «D») (hξ : ContDiffOn ℝ ∞ ξ «D») :
+    ContDiffOn ℝ ∞ (fun z => registeredWeightedPrimitiveSquare b h (g z) (ξ z)) «D» := by
   apply ContDiffOn.sum
   intro i _
   apply ContDiffOn.sum
