@@ -1311,7 +1311,7 @@ theorem _root_.CriticalEmbedding.Endpoint.sampled_primary_double_placed_residual
         tsupport U₁ ⊆ e.symm '' tsupport χ ∧ tsupport V₁ ⊆ e.symm '' tsupport χ ∧
         («D».domain ⊆ e.target → ∀ z ∈ W.body,
           z ∈ Ω ∧ z ∈ (src slot).body ∧ χ =ᶠ[𝓝 z] fun _ ↦ 1) ∧
-        ∀ (z u w : X), z ∈ Ω → z ∈ (src slot).body → ∀ᶠ x₀ in 𝓝 z,
+        ∀ z : X, z ∈ Ω → z ∈ (src slot).body → ∀ᶠ x₀ in 𝓝 z, ∀ u w : X,
           let y := d⁻¹ • (x₀-c)
           let v := N.stress.symm (symmetricSquareProduct X u w)
           let proj := fun z ↦ metricKernelProjection (N.metric z) (N.row z)
@@ -1398,7 +1398,7 @@ theorem _root_.CriticalEmbedding.Endpoint.sampled_primary_double_placed_residual
       (chargedWaveRegister U.weight.count d later) mask (fun _ ↦ rfl) inChart cover
       (E₀.chargedGridPhaseData R order step d atoms) receipt.1 slot actual letter z used target
     exact ⟨atZ,body,buffer z inMask⟩
-  intro z u w hz live
+  intro z hz live
   have ownerSlot : owner i.val = (src slot).source :=
     ownerEq.symm.trans (actual.trans (receipt.1 slot).2.1.symm)
   have germ := Endpoint.charged_phase_on_material_body src other slot ownerSlot live
@@ -1413,6 +1413,7 @@ theorem _root_.CriticalEmbedding.Endpoint.sampled_primary_double_placed_residual
     fun _ h ↦ sub h
   have openΩ : IsOpen Ω := P.openWindow.inter e.open_target
   filter_upwards [openΩ.mem_nhds hz, op.mem_nhds mem] with x₀ hx hO
+  intro u w
   let y := d⁻¹ • (x₀-c)
   have located : c+d • y = x₀ := by
     dsimp only [y]
