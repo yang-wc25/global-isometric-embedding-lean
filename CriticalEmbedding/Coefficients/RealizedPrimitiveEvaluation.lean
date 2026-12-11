@@ -8,6 +8,8 @@ an additive equivalence. -/
 
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.RealizedPrimitiveEvaluation
 open Set Function Filter CategoryTheory
 open FlagStarRows.ClosedIncidence NormalHomologyCostalk NormalSlicePatches
@@ -19,7 +21,7 @@ variable {P Y B : Type} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimens
   {F : P → Y} {a : P} {O : Set P} (H : ResidualCoordinates F a O)
   (U : Set P) (good : ∀ p∈H.chart.source,p∈U ↔ (H.chart p).2≠0)
   (e : OpenPartialHomeomorph P B) (W : Set B) (G : Set W) (i : RadiusPair H)
-local notation "A" => Subtype.val (neighborhood H i)
+local notation "A" => ((neighborhood H i).val : Set P)
 local notation "V" => realized e W A
 variable (src : (neighborhood H i).val⊆e.source) (kept : MapsTo e (neighborhood H i).val W)
   («matches» : ∀ p∈(neighborhood H i).val,∀ h : e p∈W,((⟨e p,h⟩ : W)∈G ↔ p∈U))
@@ -42,11 +44,11 @@ def outward : Germ U G p₀ q where
   domain := A
   near := here
   continuousOn := by
-    apply continuousOn_iff_continuous_restrict.mpr
-    let v : A → W := fun x => ⟨e x.val,kept x.property⟩
+    apply continuousOn_iff_continuous_domRestrict.mpr
+    let v : ↥((neighborhood H i).val : Set P) → W := fun x => ⟨e x.val,kept x.property⟩
     have co : Continuous v := (e.continuousOn.comp_continuous continuous_subtype_val
-      (fun x => src x.property)).subtype_mk _
-    have same : (A).restrict back=v := funext fun x =>
+      (fun x : ↥((neighborhood H i).val : Set P) => src x.property)).subtype_mk _
+    have same : (A).domRestrict back=v := funext fun x =>
       Subtype.ext (out_val H e W i kept q x.val x.property)
     exact same.symm ▸ co
   center := Subtype.ext ((out_val H e W i kept q p₀ hq.2).trans (e.right_inv hq.1))
