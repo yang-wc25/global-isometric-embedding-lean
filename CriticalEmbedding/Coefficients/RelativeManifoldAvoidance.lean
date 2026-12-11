@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.RelativeChartAvoidance
+import CriticalEmbedding.Coefficients.EnergyChartCovers
 import Mathlib.Topology.Homotopy.Basic
 
 /-! Compact tests in a target covered by different, possibly nonlinear
@@ -28,9 +29,15 @@ private theorem graph_chart_tube {A L : Type*} [TopologicalSpace A] [Topological
   have openU : IsOpen U := by
     apply isOpen_iff_mem_nhds.mpr
     intro q h
-    have c := (e.symm.continuousAt h.1).comp cr.continuousAt
-    exact inter_mem (cr.continuousAt (e.open_target.mem_nhds h.1))
-      (((p.continuous.comp continuous_snd).continuousAt.prodMk c) (op.mem_nhds h.2))
+    have invAt : ContinuousAt (fun z : W×L => e.symm (read z)) q :=
+      (e.symm.continuousAt h.1).comp cr.continuousAt
+    have pairAt : ContinuousAt (fun z : W×L => (p z.2,e.symm (read z))) q :=
+      (p.continuous.comp continuous_snd).continuousAt.prodMk invAt
+    have inChart : ∀ᶠ z in 𝓝 q, read z ∈ e.target :=
+      cr.continuousAt (e.open_target.mem_nhds h.1)
+    have inGraph : ∀ᶠ z in 𝓝 q, (p z.2,e.symm (read z)) ∈ T :=
+      pairAt (op.mem_nhds h.2)
+    exact inChart.and inGraph
   have all : ({0}:Set W)×ˢ(univ:Set L)⊆U := by
     rintro ⟨v,t⟩ ⟨hz,_⟩
     have z : v=0 := hz
@@ -42,15 +49,21 @@ private theorem graph_chart_tube {A L : Type*} [TopologicalSpace A] [Topological
   obtain ⟨V,G,openV,_,atZero,atAll,sub⟩ := generalized_tube_lemma
     (isCompact_singleton (x := (0:W))) isCompact_univ openU all
   obtain ⟨r,hr,ball⟩ := Metric.mem_nhds_iff.mp (openV.mem_nhds (atZero (mem_singleton _)))
-  exact ⟨r,hr,fun t v hv => sub ⟨ball (by simpa only [Metric.mem_ball,dist_zero_right] using hv),atAll (mem_univ t)⟩⟩
+  refine ⟨r,hr,?_⟩
+  intro t v hv
+  have mem : v ∈ V := ball (show v ∈ Metric.ball (0 : W) r by
+    simpa only [Metric.mem_ball,dist_zero_right] using hv)
+  exact sub (show (v,t) ∈ V ×ˢ G from ⟨mem,atAll (mem_univ t)⟩)
 
 private theorem chart_good_open (e : OpenPartialHomeomorph Y W) (S : Set Y) (closed : IsClosed S) :
     IsOpen (e.target \ {y | y∈e.target ∧ e.symm y∈S}) := by
   apply isOpen_iff_mem_nhds.mpr
   intro y hy
   have hn : e.symm y∉S := fun h => hy.2 ⟨hy.1,h⟩
-  filter_upwards [e.open_target.mem_nhds hy.1,
-    (e.symm.continuousAt hy.1) (closed.isOpen_compl.mem_nhds hn)] with v hv hs
+  have inside : ∀ᶠ v in 𝓝 y, v ∈ e.target := e.open_target.mem_nhds hy.1
+  have outside : ∀ᶠ v in 𝓝 y, e.symm v ∉ S :=
+    (e.symm.continuousAt hy.1) (closed.isOpen_compl.mem_nhds hn)
+  filter_upwards [inside,outside] with v hv hs
   exact ⟨hv,fun h => hs h.2⟩
 
 /-- A local change in a chosen chart fixes the full prescribed boundary,
@@ -76,9 +89,12 @@ theorem supported_chart_avoidance {b : ℕ} (K : Set X) (S : Set Y) (closed : Is
   have inG : MapsTo f pin (e.target \ bad) := by
     intro z hz
     refine ⟨e.map_source (hin z),fun h => clean (incl z) hz ?_⟩
-    simpa only [f,e.left_inv (hin z)] using h.2
+    have src : g (incl z) ∈ e.source := hin z
+    have hit : e.symm (e (g (incl z))) ∈ S := h.2
+    rw [e.left_inv src] at hit
+    exact hit
   obtain ⟨r,hr,allow⟩ := graph_chart_tube e incl (g.comp incl) hin T op (fun x => valid (incl x))
-  obtain ⟨H,near,cH,_,nearB,start,held,stay,done⟩ := cover.relative_compact_test e.open_target
+  obtain ⟨H,hnear,cH,_,nearB,start,held,stay,done⟩ := cover.relative_compact_test e.open_target
     (chart_good_open e S closed) L hL (source.mono sub (Subset.rfl) (fun _ h => h))
     pin hpin f cf (fun z => e.map_source (hin z)) inG r hr
   let localMove (q : unitInterval×L) := e.symm (H (q.1*χ q.2.val,q.2))
@@ -97,7 +113,9 @@ theorem supported_chart_avoidance {b : ℕ} (K : Set X) (S : Set Y) (closed : Is
     · exact (active t x hx).trans (initial t ⟨_,hx⟩ (by rw [zero,mul_zero]))
     · exact dif_neg hx
   let area : Set (unitInterval×K) := {q | q.2.val∈U}
-  have openArea : IsOpen area := hU.preimage (continuous_subtype_val.comp continuous_snd)
+  have positionCont : Continuous (fun q : unitInterval×K => q.2.val) :=
+    (continuous_subtype_val : Continuous (Subtype.val : K → X)).comp continuous_snd
+  have openArea : IsOpen area := hU.preimage positionCont
   have areaIn (q : area) : q.val.2.val∈L := inside ⟨q.val.2.property,q.property⟩
   have cIn : ContinuousOn run area := by
     apply continuousOn_iff_continuous_domRestrict.mpr
@@ -113,8 +131,8 @@ theorem supported_chart_avoidance {b : ℕ} (K : Set X) (S : Set Y) (closed : Is
     by_cases live : q.2.val∈U
     · exact cIn.continuousAt (openArea.mem_nhds live)
     have out : q.2.val∉tsupport χ := fun h => live (supp h)
-    have nearOut := ((isClosed_tsupport χ).isOpen_compl.preimage
-      (continuous_subtype_val.comp continuous_snd)).mem_nhds (a := q) out
+    have nearOut : ∀ᶠ v : unitInterval×K in 𝓝 q, v.2.val ∉ tsupport χ :=
+      positionCont.continuousAt ((isClosed_tsupport χ).isOpen_compl.mem_nhds out)
     apply (g.continuous.comp continuous_snd).continuousAt.congr_of_eventuallyEq
     filter_upwards [nearOut] with v hv
     exact unchanged v.1 v.2 (by by_contra h; exact hv (subset_tsupport χ h))
@@ -131,19 +149,26 @@ theorem supported_chart_avoidance {b : ℕ} (K : Set X) (S : Set Y) (closed : Is
       rw [held _ _ (nearB (show y∈pin from hx))]
       exact e.left_inv (hin y)
     · exact dif_neg mem
-  refine ⟨last,⟨{ toContinuousMap := ⟨run,cRun⟩,map_zero_left := atZero,
-    map_one_left := fun _ => rfl,prop' := onB }⟩,?_,?_⟩
+  refine ⟨last,⟨{
+    toContinuousMap := ⟨run,cRun⟩
+    map_zero_left := atZero
+    map_one_left := fun _ => rfl
+    prop' := onB }⟩,?_,?_⟩
   · intro x
+    change (x,run (1,x)) ∈ T
     by_cases h : x.val∈L
     · let y : L := ⟨x.val,h⟩
       let t := (1:unitInterval)*χ y.val
       have room := (allow y (H (t,y)-f y) (stay t y).2).2
       have eq : e ((g.comp incl) y)+(H (t,y)-f y)=H (t,y) := by dsimp [f]; abel
       rw [eq] at room
-      simpa only [last,ContinuousMap.coe_mk,active _ _ h,localMove] using room
-    · simpa only [last,ContinuousMap.coe_mk,run,dif_neg h] using valid x
+      rw [active 1 x h]
+      exact room
+    · rw [show run (1,x) = g x from dif_neg h]
+      exact valid x
   · intro x one
-    have inU : x.val∈U := supp (subset_tsupport χ (by rw [one]; exact one_ne_zero))
+    have nz : χ x.val ≠ 0 := one.trans_ne one_ne_zero
+    have inU : x.val∈U := supp (subset_tsupport χ nz)
     have inL := inside ⟨x.property,inU⟩
     let y : L := ⟨x.val,inL⟩
     change run (1,x)∉S
@@ -174,7 +199,10 @@ theorem local_cover_in_coordinates {S : Set Y} {b : ℕ} (y : Y) (e : OpenPartia
     have ht' : c.symm v∈e.target := ht.2
     exact ⟨c.symm v,⟨⟨ht',hs⟩,mem_univ _⟩,c.apply_symm_apply v⟩
   · rintro _ ⟨w,⟨h,_⟩,rfl⟩
-    exact ⟨mem_univ _,by simpa only [ContinuousLinearEquiv.symm_apply_apply] using h⟩
+    refine ⟨mem_univ _,?_⟩
+    change c.symm (c w) ∈ e.target
+    rw [c.symm_apply_apply]
+    exact h
 
 /-- Finite chart surgery on a compact test. The source can be a compact
 subset of a higher-dimensional vector space with its own countable
@@ -188,10 +216,10 @@ theorem relative_manifold_avoidance {b : ℕ} (K : Set X) (compact : IsCompact K
   classical
   letI : CompactSpace K := isCompact_iff_compactSpace.mp compact
   choose dim e point cover using fun x : K => charts (f x)
-  have near (x : K) : ∃ r>0,Metric.ball x (3*r)⊆f ⁻¹' (e x).source := by
+  have hnear (x : K) : ∃ r>0,Metric.ball x (3*r)⊆f ⁻¹' (e x).source := by
     obtain ⟨s,hs,sub⟩ := Metric.mem_nhds_iff.mp ((e x).open_source.preimage f.continuous |>.mem_nhds (point x))
     exact ⟨s/3,by linarith,by simpa only [show 3*(s/3)=s by ring] using sub⟩
-  choose r pos valid using near
+  choose r pos valid using hnear
   let small (x : K) := Metric.ball x.val (r x)
   let mid (x : K) := Metric.ball x.val (2*r x)
   let core (x : K) := K∩Metric.closedBall x.val (r x)
@@ -211,7 +239,7 @@ theorem relative_manifold_avoidance {b : ℕ} (K : Set X) (compact : IsCompact K
   let χ (j : menu) (x : X) : unitInterval := ⟨w j x,(cLib _ (hw j)).2.1 (mem_range_self _)⟩
   have cχ (j : menu) : Continuous (χ j) := (cLib _ (hw j)).1.continuous.subtype_mk _
   have onCore (j : menu) (x : X) (hx : x∈core j.val) : χ j x=1 :=
-    Subtype.ext (interior_subset (plateau j hx))
+    Subtype.ext (show w j x = 1 from interior_subset (s := {y : X | w j y = 1}) (plateau j hx))
   have subSupp (j : menu) : tsupport (χ j)⊆mid j.val := by
     have eq : Function.support (χ j)=Function.support (w j) := by
       ext x
@@ -219,8 +247,11 @@ theorem relative_manifold_avoidance {b : ℕ} (K : Set X) (compact : IsCompact K
       exact not_congr ⟨fun h => congrArg Subtype.val h,fun h => Subtype.ext h⟩
     exact (show closure (Function.support (χ j))⊆mid j.val by rw [eq]; exact support j)
   let allowed (j : menu) : Set (K×Y) := {q | q.1.val∉patch j.val} ∪ {q | q.2∈(e j.val).source}
-  have openA (j : menu) : IsOpen (allowed j) := (((compactPatch j.val).isClosed.isOpen_compl).preimage
-    (continuous_subtype_val.comp continuous_fst)).union ((e j.val).open_source.preimage continuous_snd)
+  have domainCont : Continuous (fun q : K×Y => q.1.val) :=
+    (continuous_subtype_val : Continuous (Subtype.val : K → X)).comp continuous_fst
+  have openA (j : menu) : IsOpen (allowed j) :=
+    ((compactPatch j.val).isClosed.isOpen_compl.preimage domainCont).union
+      ((e j.val).open_source.preimage continuous_snd)
   let area := T ∩ ⋂ j : menu,allowed j
   have openArea : IsOpen area := op.inter (isOpen_iInter_of_finite openA)
   have start (x : K) : (x,f x)∈area := by
@@ -232,8 +263,8 @@ theorem relative_manifold_avoidance {b : ℕ} (K : Set X) (compact : IsCompact K
       exact lt_of_le_of_lt (Metric.mem_closedBall.mp h.2) (by linarith [pos j.val])
     · exact Or.inl h
   let cleanSet (j : menu) : Set (K×Y) := {q | q.1.val∉core j.val} ∪ {q | q.2∉S}
-  have openC (j : menu) : IsOpen (cleanSet j) := ((closedCore j.val).isOpen_compl.preimage
-    (continuous_subtype_val.comp continuous_fst)).union (closed.isOpen_compl.preimage continuous_snd)
+  have openC (j : menu) : IsOpen (cleanSet j) :=
+    ((closedCore j.val).isOpen_compl.preimage domainCont).union (closed.isOpen_compl.preimage continuous_snd)
   have step (a : Finset menu) : ∃ g : C(K,Y),Nonempty (f.HomotopyRel g B) ∧
       (∀ x,(x,g x)∈area) ∧ ∀ j∈a,∀ x : K,x.val∈core j.val → g x∉S := by
     induction a using Finset.induction_on with
@@ -248,16 +279,23 @@ theorem relative_manifold_avoidance {b : ℕ} (K : Set X) (compact : IsCompact K
         · exact Or.inr (old i.val i.property x h)
         · exact Or.inl h
       have chartLive (x : patch j.val) : g ⟨x.val,x.property.1⟩∈(e j.val).source := by
-        exact (mem_iInter.mp (live ⟨x.val,x.property.1⟩).2 j).resolve_left (fun h => h x.property)
+        have allowedHere : x.val ∉ patch j.val ∨ g ⟨x.val,x.property.1⟩ ∈ (e j.val).source :=
+          mem_iInter.mp (live ⟨x.val,x.property.1⟩).2 j
+        exact allowedHere.resolve_left (fun h => h x.property)
+      have fixedClean (x : K) (hx : x∈B) : g x∉S := by
+        rw [← hom.fst_eq_snd hx]
+        exact clean x hx
       obtain ⟨g',⟨move⟩,stays,new⟩ := supported_chart_avoidance K S closed source (e j.val)
         (by simpa only [Module.finrank_fin_fun] using cover j.val) (patch j.val) (compactPatch _) inter_subset_left
         (mid j.val) (openMid _) (fun _ h => ⟨h.1,Metric.ball_subset_closedBall h.2⟩) (χ j) (cχ j) (subSupp j)
-        B hB g chartLive (fun x hx => (hom.fst_eq_snd hx) ▸ clean x hx) V oV inV
+        B hB g chartLive fixedClean V oV inV
       refine ⟨g',⟨hom.trans move⟩,fun x => (stays x).1,?_⟩
       intro i hi x hx
       rcases Finset.mem_insert.mp hi with rfl | previous
       · exact new x (onCore _ _ hx)
-      · exact (mem_iInter.mp (stays x).2 ⟨i,previous⟩).resolve_left (fun h => h hx)
+      · have oldCore : x.val ∉ core i.val ∨ g' x ∉ S :=
+          mem_iInter.mp (stays x).2 ⟨i,previous⟩
+        exact oldCore.resolve_left (fun h => h hx)
   obtain ⟨g,hom,live,done⟩ := step Finset.univ
   refine ⟨g,hom,fun x => (live x).1,fun x => ?_⟩
   obtain ⟨j,hj,hx⟩ := mem_iUnion₂.mp (hits x.property)
