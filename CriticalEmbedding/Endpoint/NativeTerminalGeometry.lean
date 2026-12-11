@@ -118,7 +118,7 @@ theorem inChart_final_differential (st : State M N) (loc : State (Eu n) N)
     (reg : ContDiffOn ℝ ∞ loc.F U) (x : Eu n) (hx : x∈U) :
     ContDiffAt ℝ ∞ (st.F ∘ (e.symm : Eu n → M)) x ∧
     fderiv ℝ (st.F ∘ (e.symm : Eu n → M)) x=fderiv ℝ loc.F x ∧
-    normalSpace (I:=IM n) st.F (e.symm x)=firstJetNormal (fderiv ℝ loc.F x) := by
+    normalSpace (I:=IM n) st.F (e.symm x) = Installation.PolarGap.firstJetNormal (fderiv ℝ loc.F x) := by
   have localRead := read.map_eq.eventuallyEq_of_mem (opened.mem_nhds hx)
   have coord : ContDiffAt ℝ ∞ (st.F ∘ (e.symm : Eu n → M)) x :=
     (reg.contDiffAt (opened.mem_nhds hx)).congr_of_eventuallyEq localRead
