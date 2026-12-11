@@ -1653,6 +1653,52 @@ theorem physical_row_geometry_in_original_chart
     exact ⟨price.2.2 d hd x hx,
       (RealizedNormalMean.id_strength_budget (n := n) (k := q) O N ell).2.2 d hd x (inside hx)⟩
 
+
+/-- Read the comparison at the same smoothed state in the original chart.
+No identity between the selected affine normal frame and the initial one
+is needed for these four estimates. -/
+theorem original_chart_carrier_prices {A : BufferedScalarAtlas «ι» n M} {c : «ι» → X}
+    {s : {r : ℝ // 0 < r}} (hs : (s : ℝ) ≤ 1) {B : ℕ → TransferBlock} {g : Reference.Draft.Metric n M}
+    {F : M → Y} {μ L α ρ : ℝ} {r N : ℕ} {p : PhysicalIterationState (n := n) (M := M)} (hα : 0 < α)
+    (source : PhysicalCorrectionOrderAt A c s B g F μ L α ρ r N p) (i : «ι») (Ω Z : Set X)
+    (op : IsOpen Ω) (hZ : Z ⊆ Ω) (hΩ : Ω ⊆ A.observationSet c s i) (ell : ℝ) (hell : 0 ≤ ell)
+    (window : ell ≤ p.width*p.amplitude^(B r).ε) :
+    let b := p.width*p.amplitude^(B r).ε
+    let σ := (s : ℝ)*μ
+    let «D» := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
+    let atlas := TransferAtlas.ofBufferedScalarAtlas A c s hs
+    let pair := smoothedCorrectionPair (B r).grade b atlas.part atlas.chart atlas.cutoff p.position «D»
+    let Fbar := installedPosition F pair.1 σ
+    let original := Fbar ∘ ((atlas.chart i).symm : X → M)
+    ContDiffOn ℝ ∞ original Ω ∧ (∀ z ∈ Ω, Function.Injective (fderiv ℝ original z)) ∧
+      (∀ z ∈ Z, ∀ v : X, ((s:ℝ)^2*α^2)*‖v‖^2 ≤ ‖fderiv ℝ original z v‖^2) ∧
+      ∀ j ≤ N, ∀ z ∈ Z, ell^j*‖iteratedFDeriv ℝ (j+1) original z‖ ≤ (s:ℝ)*max L 1 := by
+  intro b σ «D» atlas pair Fbar original
+  let localG := ((s:ℝ)⁻¹ • Fbar) ∘ ((atlas.chart i).symm : X → M)
+  have bought : ContDiffOn ℝ ∞ localG Ω ∧ (∀ z ∈ Ω, Function.Injective (fderiv ℝ localG z)) ∧
+      (∀ z ∈ Z, ∀ v : X, α^2*‖v‖^2 ≤ ‖fderiv ℝ localG z v‖^2) ∧
+      ∀ j ≤ N, ∀ z ∈ Z, ell^j*‖iteratedFDeriv ℝ (j+1) localG z‖ ≤ max L 1 :=
+    source.carrier_map_prices hs hα i Ω Z hZ hΩ ell hell window
+  have restore : original = (s:ℝ) • localG := by
+    funext z
+    change Fbar ((atlas.chart i).symm z) = (s:ℝ) • ((s:ℝ)⁻¹ • Fbar ((atlas.chart i).symm z))
+    exact (smul_inv_smul₀ s.property.ne' _).symm
+  rw [restore]
+  refine ⟨bought.1.const_smul _, ?_, ?_, ?_⟩
+  · intro x hx
+    rw [fderiv_const_smul_field]
+    exact (smul_right_injective Y s.property.ne').comp (bought.2.1 x hx)
+  · intro x hx v
+    simpa only [fderiv_const_smul_field, Pi.smul_apply, ContinuousLinearMap.smul_apply,
+      norm_smul, Real.norm_of_nonneg s.property.le, mul_pow, mul_assoc] using
+      mul_le_mul_of_nonneg_left (bought.2.2.1 x hx v) (sq_nonneg (s:ℝ))
+  · intro j hj x hx
+    have reg : ContDiffAt ℝ (j+1 : ℕ) localG x :=
+      (bought.1.contDiffAt (op.mem_nhds (hZ hx))).of_le (by simp)
+    rw [iteratedFDeriv_const_smul_apply (a := (s:ℝ)) reg, norm_smul,
+      Real.norm_of_nonneg s.property.le, mul_left_comm]
+    exact mul_le_mul_of_nonneg_left (bought.2.2.2 j hj x hx) s.property.le
+
 end FundedMaterialGeometry
 
 #print axioms funded_terminal_material_row_geometry
