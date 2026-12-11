@@ -3781,7 +3781,8 @@ theorem FullMeanReaderJetPrice.spatial_demand_parts {X : Type*} [NormedAddCommGr
   have bound := (FullMeanReaderJetPrice.spatial metric positive row demand opened sr sd x hx J K hR hP k hk).2.2.2
   refine ⟨eq_sub_iff_add_eq.mp identity,?_,bound⟩
   rw [identity]
-  exact (norm_sub_le _ _).trans (add_le_add le_rfl bound)
+  exact (norm_sub_le (iteratedFDeriv ℝ k demand x) (iteratedFDeriv ℝ k b x)).trans
+    (add_le_add le_rfl bound)
 
 /-- The two full demands of a spatially weighted chart are priced with
 the same previously bought K. All derivatives of its actual local weight
@@ -4004,7 +4005,7 @@ theorem weighted_affine_output_row {X E Y : Type*}
   have vL : ‖L‖*(v:ℝ) ≤ Λ := by rw [mul_comm]; exact slope
   have a0 : ‖iteratedFDeriv ℝ 0 A x‖ ≤ 1+Λ := by
     rw [norm_iteratedFDeriv_zero]
-    exact (norm_add_le _ _).trans (add_le_add ContinuousLinearMap.norm_id_le
+    exact (norm_add_le (ContinuousLinearMap.id ℝ Y) (L (x-y))).trans (add_le_add ContinuousLinearMap.norm_id_le
       ((L.le_opNorm _).trans ((mul_le_mul_of_nonneg_left dx (norm_nonneg _)).trans
         vL)))
   have a1 : (v:ℝ)^1 * ‖iteratedFDeriv ℝ 1 A x‖ ≤ Λ := by
@@ -4112,7 +4113,7 @@ theorem weighted_calibrated_row_of_measured_jet {X : Type*}
   have ds : (v:ℝ)*‖D₁‖ ≤ M+R := by
     calc
       _ ≤ (v:ℝ)*(‖fderiv ℝ measured y‖+‖fderiv ℝ ref y‖) :=
-        mul_le_mul_of_nonneg_left (norm_sub_le _ _) v.property.le
+        mul_le_mul_of_nonneg_left (norm_sub_le (fderiv ℝ measured y) (fderiv ℝ ref y)) v.property.le
       _ ≤ _ := by rw [mul_add]; exact add_le_add first refFirst
   apply weighted_affine_output_row ref y L opened smooth v J inside ball
     ⟨price.1,fun k hk => price.2 k (hk.trans (le_max_right 1 J))⟩
@@ -5116,7 +5117,7 @@ theorem normal_row_price_on_refined_ball {X S T:Type*}
     rw [pow_zero,one_mul,norm_iteratedFDeriv_zero]
     calc
       _ = ‖(row z-row y)+row y‖ := by rw [sub_add_cancel]
-      _ ≤ ‖row z-row y‖+‖row y‖ := norm_add_le _ _
+      _ ≤ ‖row z-row y‖+‖row y‖ := norm_add_le (row z-row y) (row y)
       _ ≤ A+η := by linarith only [oscillation z hz,center]
   | succ l =>
     have nonneg : 0≤(v:ℝ)/(w:ℝ) := div_nonneg v.property.le w.property.le
@@ -6724,7 +6725,8 @@ theorem exists_preterminal_pulse_increment_price {n₁ N k:ℕ} (J:ℕ) (ψ:E n�
     (buyJoint x r r₀ O O mat op Subset.rfl (toK.mono_right sub) toK hr hr₀ matReg matFee).1
   let read:(E N×E N)→L[ℝ] E N:=ContinuousLinearMap.fst ℝ _ _+pulseSlope₀ • ContinuousLinearMap.snd ℝ _ _
   have readCost:‖read‖≤2:=by
-    apply (norm_add_le _ _).trans
+    refine (norm_add_le (ContinuousLinearMap.fst ℝ (E N) (E N))
+      (pulseSlope₀ • ContinuousLinearMap.snd ℝ (E N) (E N))).trans ?_
     rw [norm_smul,Real.norm_of_nonneg (mul_pos hL r.property).le]
     linarith [ContinuousLinearMap.norm_fst_le ℝ (E N) (E N),
       mul_le_mul_of_nonneg_left (ContinuousLinearMap.norm_snd_le ℝ (E N) (E N))
@@ -7179,7 +7181,11 @@ theorem original_prefix_window_before_chart_grade {m₀ degrees:ℕ} {Idx:Type*}
       ‖jet (native pre)-jet (native F)‖+‖jet (native F)‖:=by
     calc ‖jet out‖=‖((jet out-jet (native pre))+(jet (native pre)-jet (native F)))+jet (native F)‖:=by
            apply congrArg norm;abel
-         _≤_ := (norm_add_le _ _).trans (add_le_add (norm_add_le _ _) le_rfl)
+         _≤_ := by
+           let firstGap := jet out-jet (native pre)
+           let secondGap := jet (native pre)-jet (native F)
+           exact (norm_add_le (firstGap+secondGap) (jet (native F))).trans
+             (add_le_add (norm_add_le firstGap secondGap) le_rfl)
   have final:‖jet out-jet (native pre)‖≤B:=terminal
   exact triangle.trans (by linarith only [final,prefix,start])
 
@@ -7279,7 +7285,9 @@ theorem elected_original_frozen_positive_jet_prices {Idx S:Type*} [Fintype Idx]
     rw [smul_sub]
     calc _ = ‖(μ⁻¹ • iteratedFDeriv ℝ (l+2) fn x-μ⁻¹ • iteratedFDeriv ℝ (l+2) prior x)+
                  μ⁻¹ • iteratedFDeriv ℝ (l+2) prior x‖ := by rw [sub_add_cancel]
-         _ ≤ _ := norm_add_le _ _
+         _ ≤ _ := norm_add_le
+           (μ⁻¹ • iteratedFDeriv ℝ (l+2) fn x-μ⁻¹ • iteratedFDeriv ℝ (l+2) prior x)
+           (μ⁻¹ • iteratedFDeriv ℝ (l+2) prior x)
   have zero (x:E n) (inK:x∈K) : μ⁻¹*‖iteratedFDeriv ℝ 2 fn x‖≤hess := by
     have x₁:=pay 0 (Nat.zero_le _) x inK
     have x₂:=source x inK 0 (Nat.zero_le _)
