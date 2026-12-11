@@ -103,8 +103,8 @@ theorem samplingGridCountRate_original_count {I D : Type*} [Fintype I]
   have power := Real.rpow_le_rpow_of_exponent_ge hh small exponent
   have larger : 2 * ((C : ℝ) * h ^ (-(P.β + P.β))) + 5 ≤
       2 * ((C : ℝ) * h ^ (-(2 : ℝ) * (P.β + P.η))) + 5 := by
-    exact add_le_add_right (mul_le_mul_of_nonneg_left
-      (mul_le_mul_of_nonneg_left power C.property) (by norm_num)) 5
+    exact add_le_add (mul_le_mul_of_nonneg_left
+      (mul_le_mul_of_nonneg_left power C.property) (by norm_num)) le_rfl
   exact count.trans (mul_le_mul_of_nonneg_left
     (pow_le_pow_left₀ (by positivity) larger n) (Nat.cast_nonneg tags))
 
