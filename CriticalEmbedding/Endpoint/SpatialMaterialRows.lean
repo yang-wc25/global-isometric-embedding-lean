@@ -1347,7 +1347,9 @@ theorem exists_physicalAmplitude_jet_remainder (centers : Set X) (compact : IsCo
             C*gain*Real.exp (-c₁*‖y‖^2) := by
         simpa only [if_pos active,((zeroGerm atWidth inBuf).iteratedFDeriv ℝ j).eq_of_nhds,abs_of_pos hρ.1] using estimated
       rw [eq]
-      apply (contraction _).trans (le_trans (norm_add_le _ _) _)
+      refine (contraction _).trans ?_
+      refine (norm_add_le (iteratedFDeriv ℝ j U atWidth - iteratedFDeriv ℝ j S atWidth)
+        (iteratedFDeriv ℝ j S atWidth - iteratedFDeriv ℝ j S zeroPoint)).trans ?_
       calc
         _ ≤ (B*ρ^N)*Real.exp (-(c₂/2)*‖y‖^2) + C*gain*Real.exp (-c₁*‖y‖^2) :=
           add_le_add price activeEstimate
@@ -1362,9 +1364,12 @@ theorem exists_physicalAmplitude_jet_remainder (centers : Set X) (compact : IsCo
         have germ : (fun x ↦ (L.atNativeCenter x).physicalAmplitude t y d - F₀ ((0,x),y)) =ᶠ[𝓝 z]
             -(fun x ↦ S ((0,x),y)) := by
           filter_upwards [actual,frozen] with x h₁ h₂
-          simp only [h₁,h₂,zero_sub,Pi.neg_apply,Pi.zero_apply]
+          change (L.atNativeCenter x).physicalAmplitude t y d = 0 at h₁
+          change (L.atNativeCenter x).physicalAmplitude t y d - F₀ ((0,x),y) = -S ((0,x),y)
+          rw [h₁,h₂,zero_sub]
         change iteratedFDeriv ℝ j (fun x ↦ (L.atNativeCenter x).physicalAmplitude t y d - F₀ ((0,x),y)) z = _
-        rw [(germ.iteratedFDeriv ℝ j).eq_of_nhds,iteratedFDeriv_neg_apply,baseJet,map_neg]
+        rw [(germ.iteratedFDeriv ℝ j).eq_of_nhds,iteratedFDeriv_neg_apply,baseJet]
+        exact (map_neg pull (iteratedFDeriv ℝ j S zeroPoint)).symm
       have tail : ‖-(iteratedFDeriv ℝ j S zeroPoint)‖ ≤ C*gain*Real.exp (-c₁*‖y‖^2) := by
         simpa only [if_neg active,zero_sub,abs_of_pos hρ.1] using estimated
       rw [eq]
@@ -1453,7 +1458,9 @@ private theorem exists_physicalAmplitude_integral_rows (centers : Set X) (compac
       rw [E.physicalAmplitude_eq_cut_slots (pol := pol) hplan x y («D».inside (inD hx))
         (buffer ⟨⟨by linarith [hd.1],d₂⟩,xv⟩)]
     · have off : ρ • y ∉ tsupport (G.menu a).cutoff := fun h ↦ active (Or.inl h)
-      rw [if_neg active,physicalAmplitude_off (pol := pol) (t := t) hplan y off («D».inside (inD hx)),zero_sub]
+      have hx0 : (L.atNativeCenter x).physicalAmplitude t y d = 0 :=
+        physicalAmplitude_off (pol := pol) (t := t) hplan y off («D».inside (inD hx))
+      rw [if_neg active,hx0,zero_sub]
   have op : IsOpen O := isOpen_interior
   have paid (x : X) (hx : x ∈ O) (j : ℕ) (hj : j ≤ m) := price x (interior_subset hx) d
     ⟨hd.1,d₁⟩ hρ (fit.trans (min_le_left ..)) j hj
@@ -1464,11 +1471,14 @@ private theorem exists_physicalAmplitude_integral_rows (centers : Set X) (compac
     exact ⟨{
       openDomain := op
       regular := ae_of_all _ (fun y ↦ by
+        have slice : ContDiff ℝ ∞ (fun x : X ↦ (x,y)) := contDiff_id.prodMk contDiff_const
         by_cases hy : y ∈ mask
-        · exact (sr.comp (contDiff_id.prodMk contDiff_const)).contDiffOn.congr
-            (fun x hx ↦ by simpa only [if_pos hy] using sectionEq x hx y)
-        · exact (sf.neg.comp (contDiff_id.prodMk contDiff_const)).contDiffOn.congr
-            (fun x hx ↦ by simpa only [if_neg hy] using sectionEq x hx y))
+        · exact (sr.comp slice).contDiffOn.congr (fun x hx ↦ by
+            change f y x = run (x,y)
+            simpa only [if_pos hy] using sectionEq x hx y)
+        · exact (sf.neg.comp slice).contDiffOn.congr (fun x hx ↦ by
+            change f y x = -frozen (x,y)
+            simpa only [if_neg hy] using sectionEq x hx y))
       envelope := fun _ y ↦ (Q*gain)*Real.exp (-c*‖y‖^2)
       nonnegative := fun _ _ ↦ ae_of_all _ (fun _ ↦ mul_nonneg
         (mul_nonneg hQ (add_nonneg hd.1.le (pow_nonneg hρ.1.le N))) (Real.exp_pos _).le)
@@ -1494,7 +1504,9 @@ private theorem exists_physicalAmplitude_integral_rows (centers : Set X) (compac
           · simp only [if_neg active] at germ ⊢
             exact ((germ.iteratedFDeriv ℝ j).eq_of_nhds).trans (nativeFreeze (-frozen) sf.neg x y j)
         rw [funext jets]
-        exact (Measurable.ite maskMeas (continuousRead run sr).measurable (continuousRead (-frozen) sf.neg).measurable).aestronglyMeasurable }⟩
+        exact (StronglyMeasurable.ite (p := fun y ↦ y ∈ mask) maskMeas
+          (continuousRead run sr).stronglyMeasurable
+          (continuousRead (-frozen) sf.neg).stronglyMeasurable).aestronglyMeasurable }⟩
   obtain ⟨R⟩ := rows m
   have intBase (x : X) (hx : x ∈ O) : Integrable (fun y : X ↦ F₀ ((0,x),y)) := by
     have eq : (fun y : X ↦ F₀ ((0,x),y)) = fun y ↦ frozen (x,y) := funext (base x hx)
@@ -1694,8 +1706,9 @@ theorem exists_buffered_physical_width_taylor_jets (centers : Set X) (compact : 
       rw [← smul_smul,zero_add] <;> rfl
     rw [eq] at rem
     apply rem.trans
-    have contract := mul_le_one₀ (pow_le_one₀ (norm_nonneg v) hv) (pow_nonneg (norm_nonneg incl) j)
-      (pow_le_one₀ (norm_nonneg incl) hI)
+    have contract : ‖v‖^(q+1) * ‖incl‖^j ≤ 1 :=
+      mul_le_one₀ (pow_le_one₀ (norm_nonneg v) hv) (pow_nonneg (norm_nonneg incl) j)
+        (pow_le_one₀ (norm_nonneg incl) hI)
     calc
       _ ≤ (A₀*g)*d^(q+1)/(q.factorial:ℝ) := by
         apply div_le_div_of_nonneg_right _ (by positivity)
@@ -2447,9 +2460,11 @@ theorem exists_mother_continuum_taylor_jet_remainder (a : I) (t : MeanIntensityF
       intro j _
       simp only [poly,Finset.smul_sum,smul_smul]
       exact Finset.sum_range (fun l ↦ term j.val l)
+    have negTerm (j l : ℕ) : (-(d^j*d^l)) • row j l y x = -term j l :=
+      neg_smul (d^j*d^l) (row j l y x)
     simp only [gap,byFin,Key,Fintype.sum_sum_type,Fintype.sum_sigma,Finset.sum_const,
-      Finset.card_univ,Fintype.card_unit,one_nsmul,part,map_sub,base,neg_smul,
-      Finset.sum_neg_distrib,term]
+      Finset.card_univ,Fintype.card_unit,one_nsmul,part,map_sub,base,negTerm,
+      Finset.sum_neg_distrib]
     abel
   have op : IsOpen O := (patch 0).some.openDomain
   have allRows (l : ℕ) : Nonempty (MaterialIntegralRows l ⟨1,one_pos⟩ O volume gap) := by
