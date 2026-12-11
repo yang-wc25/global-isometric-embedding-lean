@@ -262,7 +262,7 @@ theorem MaterialKernelPatch.signed_material_neighborhood
   have op : IsOpen U := P.raw_submersion.1.preimage (continuous_const.prodMk continuous_id)
   have sm : ContDiff ℝ ∞ inc := (contDiff_const.prodMk contDiff_const).prodMk (contDiff_id.prodMk contDiff_const)
   have readSmooth : ContDiffOn ℝ ∞ (A ∘ inc) U := sA.comp sm.contDiffOn (fun x hx => P.signedMarkInput_in q x hx)
-  obtain ⟨V,u,r,l,openV,mem,sub,init,smooth,on⟩ :=
+  obtain ⟨V,u,r,l,openV,mem,sub,init,smooth,«on»⟩ :=
     RegularSignedGroupFamily.signed_neighborhood (W := W₀) (C := C₀) F square (A ∘ inc) a U op ha readSmooth atA
   refine ⟨V,u,r,l,openV,mem,init,smooth,?_⟩
   intro w hw
@@ -270,7 +270,7 @@ theorem MaterialKernelPatch.signed_material_neighborhood
   refine ⟨hx,?_⟩
   intro s k C' W' e cot native
   obtain ⟨polar,_,signed⟩ := (P.compression_pencil_reads b q s hx imm).choose_spec
-  obtain ⟨ind,groups⟩ := on w hw
+  obtain ⟨ind,groups⟩ := «on» w hw
   let fwd := encode.symm.trans (e.trans native)
   have indNative := ind.map' fwd.toLinearMap (LinearMap.ker_eq_bot.mpr fwd.injective)
   refine ⟨indNative,polar,?_⟩
