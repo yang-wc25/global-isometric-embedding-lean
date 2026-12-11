@@ -51,8 +51,8 @@ theorem registered_carried_columns_contDiffOn {a N : ℕ}
 /-- When C51 has priced the entire local weak frame, a raw velocity
 family with smooth ambient coefficients is also priced for regularity.
 The coordinate coefficients are the actual fiber inner products. -/
-theorem registered_weak_velocity_contDiffOn {a D N r : ℕ}
-    (S : Eu n → Submodule ℝ (Eu D)) (U : Set (Eu n))
+theorem registered_weak_velocity_contDiffOn {a «D» N r : ℕ}
+    (S : Eu n → Submodule ℝ (Eu «D»)) (U : Set (Eu n))
     (frame : ∀ x, Eu r ≃ₗᵢ[ℝ] S x) (Q : ∀ x, S x →ₗᵢ[ℝ] Eu N)
     (B : ∀ x, Eu a →L[ℝ] S x)
     (source : ∀ j, ContDiffOn ℝ ∞ (fun x => (frame x (EuclideanSpace.basisFun (Fin r) ℝ j)).val) U)
@@ -105,9 +105,7 @@ theorem realized_graph_packet_columns_contDiffOn (data : Recipe M m k) (P u : M 
     r μ s up doors (e.symm x)).1
   apply ContinuousLinearMap.ext
   intro t
-  change terminalWeakReader (L x) (vel x t) = _
-  rw [show terminalWeakReader (L x) = _ from split]
-  rfl
+  exact DFunLike.congr_fun split (vel x t)
 
 /-- Choose the physical graph seed once, then use the full C51 price
 of this seed to carry every actual reference-normal velocity family.
@@ -152,7 +150,7 @@ theorem exists_registered_packet_frame_transport (data : Recipe M m k) (P u : M 
   refine registered_weak_velocity_contDiffOn (fun x => S (e.symm x)) O
     (fun x => frame (e.symm x)) (fun x => terminalWeakReader (L x)) vel ?_ raw ?_
   · intro j
-    exact ((hframe j).comp ((contMDiffOn_symm_of_mem_maximalAtlas he).mono htarget) mapped).contDiffOn
+    exact contMDiffOn_iff_contDiffOn.mp ((hframe j).comp ((contMDiffOn_symm_of_mem_maximalAtlas he).mono htarget) mapped)
   · intro j
     let k := names.symm (.inr (.inr j))
     apply (paid k).congr
