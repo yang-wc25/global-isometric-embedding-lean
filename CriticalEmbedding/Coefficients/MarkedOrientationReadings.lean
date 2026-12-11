@@ -21,6 +21,25 @@ open Set Filter Function Module Incidence.FundedGraph GeneratedOrientationFrames
 open IncidenceOrientation MarkedNormalFrameReading ResidualMarkedSplitting
 open scoped Classical Topology ContDiff BigOperators
 
+private theorem transportedFrameRead {U W Z Y I J : Type} [Fintype I] [Fintype J]
+    [AddCommGroup U] [Module ℝ U] [AddCommGroup W] [Module ℝ W]
+    [AddCommGroup Z] [Module ℝ Z] [AddCommGroup Y] [Module ℝ Y]
+    (a : Basis I ℝ U) (d : Basis (I ⊕ J) ℝ W)
+    (t : Z ≃ₗ[ℝ] U) (e : W ≃ₗ[ℝ] Y) (z : Basis I ℝ Z) (y : Basis (I ⊕ J) ℝ Y)
+    (m : ℤ) :
+    (relativeTransport (ι := I) (κ := J) t.symm e
+      ((evaluate relativeSign (a,d) relativeSign_self relativeSign_comp).symm m)).val (z,y) =
+        (basisSign a (z.map t) * basisSign (d.map e) y) * m := by
+  have mapped := basisSign_map e d (y.map e.symm)
+  have back : (y.map e.symm).map e = y :=
+    DFunLike.ext _ _ fun i => e.apply_symm_apply (y i)
+  rw [back] at mapped
+  rw [mapped] <;> rfl
+
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 6000
+set_option backward.isDefEq.respectTransparency false
+
 variable {n h w c : ℕ} {E V X : Type} [TopologicalSpace X]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
@@ -93,12 +112,7 @@ theorem read_locally_constant (cm : ContinuousAt mark p) (ck : ContinuousAt k p)
         (basisSign (fromT u) (toT u)*basisSign (fromY u) (toY u))*num := by
     unfold chartSignedRead
     rw [read_visible]
-    change (basisSign (fromT u) (toT u)*basisSign (fe.basis index (mark u)) ((ν u).map (e u).symm))*num=_
-    have mapped := basisSign_map (e u) (fe.basis index (mark u)) ((ν u).map (e u).symm)
-    have back : ((ν u).map (e u).symm).map (e u)=ν u :=
-      DFunLike.ext _ _ fun i => (e u).apply_symm_apply ((ν u) i)
-    rw [back] at mapped
-    rw [← mapped]
+    exact transportedFrameRead (fromT u) (fe.basis index (mark u)) (t u) (e u) z (toY u) num
   filter_upwards [tchange,ychange] with u ht hy
   intro m
   rw [matrix_read,matrix_read,ht,hy]
