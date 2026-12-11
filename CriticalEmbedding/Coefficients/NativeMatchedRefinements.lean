@@ -88,8 +88,8 @@ local notation "good" a:max => {p : EnergyTangentProduct (Subtype.val (a : Spher
 local notation "except" => exceptionalOriginalSet (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
 local notation "remaining" => ({q : Sphere×Pol | (Subtype.val (Prod.fst q),Prod.snd q)∉except} : Set (Sphere×Pol))
-local notation "ambientGood" => prescribedEnergyGood (f := f) (lo := lo) (hi := hi) (code := code)
-  D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
+local notation "ambientGood" => rectangleAmbientGood (f := f) (lo := lo) (hi := hi) (code := code)
+  D raw z m ρ sf θ d ds δ C ε x s c R
 local notation "trueGood" => ((Subtype.val : remaining → Sphere×Pol) ⁻¹' ambientGood)
 local notation "hemi" a => OpenPartialHomeomorph.prod (energyProductHemisphere R hR a) (OpenPartialHomeomorph.refl Pol)
 local notation "atMark" => fullEnergyMarkedRoot (f := f) (lo := lo) (hi := hi) (code := code)
@@ -121,13 +121,13 @@ open FlagStarRows.ClosedIncidence DiscriminantCostalkTransport NormalGermChainCa
   ResidualHomologyPatch SignedNormalChainComparison OriginalNormalProductComparison
 open CategoryTheory MarkedSliceProduct
 local notation "smallBad" => ({v : Sphere | (Subtype.val v,(0 : Pol))∈except} : Set Sphere)
-local notation "smallG" => prescribedSmallGood (f := f) (lo := lo) (hi := hi) (code := code)
+local notation "smallG" => rectangleZeroGood (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c R
 local notation "smallGood" => ((Subtype.val : smallBadᶜ → Sphere) ⁻¹' smallG)
 local notation "smallDisc" => ((smallGood)ᶜ : Set smallBadᶜ)
 open MarkedRectangleRestrictions MatchedNormalCarriers NormalSlicePatches
   CategoryTheory.Limits NormalHomologyDegrees LocalRelativeHomology NormalChains
-local notation "inclP" => deletedAmbientInclusion (f := f) (lo := lo) (hi := hi) (code := code)
+local notation "inclP" => rectangleZeroInclusion (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c R
 local notation "fDisc" => retainedDiscriminantInclusion (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c R
