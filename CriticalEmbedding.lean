@@ -529,8 +529,11 @@ theorem _root_.CriticalEmbedding.Endpoint.NativeSpatialGridInstallation.with_com
               (commonMaterialMeshFraction j dual basis (inverse r) (kernel r) (seed r) ag) →
             (b:ℝ) ≤ 1 → (∀ y, band y → Real.sqrt (site.amplitude^y) ≤ b) →
             ∃ o : idx → X, ∀ box : Finset (Fin n → ℤ),
-              (∀ a z, z ∈ tsupport (ag.part a) →
-                gridCardinalStencil (nativeChart (site.chart a) (o a) b z) ⊆ box) →
+              ∀ stencil : ∀ a z, z ∈ tsupport (ag.part a) →
+                gridCardinalStencil (nativeChart (site.chart a) (o a) b z) ⊆ box,
+              (∀ i : Fin 3, PhysicalGridSelectedPurchase (q:=q) material o b box j dual basis
+                (inverse r i) (kernel r i) (quarticFeedbackSourceOrder (grade r) depth i)
+                (site.amplitude^(sampling r).detLoss) ((seed r).det i) stencil) →
               Nonempty (CommonGridFourthSourceStages (q:=q) j dual basis (inverse r) (kernel r) (seed r)
                 site phase wave r (grade r) o b box primary.selected cover)) →
         ∃ F : M → Y, PrescribedMetricWitness g F) := by
@@ -561,7 +564,7 @@ theorem _root_.CriticalEmbedding.Endpoint.NativeSpatialGridInstallation.with_com
     (q:=q) j dual basis (inverse r) (kernel r) (seed r) material (grade r) std rfl exponent bound
   obtain ⟨o,atOrigin⟩ := provide b equal narrow fits
   obtain ⟨box,stencil,purchase⟩ := boxes o
-  obtain ⟨data⟩ := atOrigin box stencil
+  obtain ⟨data⟩ := atOrigin box stencil purchase
   obtain ⟨_,_,parts,_⟩ := CommonGridFourthSourceStages.spatial_components
     (q:=q) (K₀:=primaryK r) (E₀:=primaryFee r) j dual basis site phase wave r (grade r)
     (inverse r) (kernel r) (seed r) o b box primary.selected cover primary rfl data stencil purchase
