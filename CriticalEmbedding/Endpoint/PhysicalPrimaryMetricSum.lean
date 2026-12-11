@@ -11,6 +11,8 @@ The derivative is taken at zero along the actual sum of positions.
 -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
 open Set Filter Metric MeasureTheory Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
 open scoped BigOperators ContDiff Topology Classical InnerProductSpace NNReal Matrix ComplexOrder
 namespace CriticalEmbedding.Endpoint
@@ -19,6 +21,7 @@ open CriticalEmbedding.Installation CriticalEmbedding.SignedPencils.P04 Critical
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 set_option maxHeartbeats 1400000
+set_option synthInstance.maxHeartbeats 120000
 variable {n k : ℕ}
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
@@ -29,19 +32,19 @@ local notation "Col" => Fin n → MvPolynomial (Fin n) ℂ
 variable {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
 
 section Linearity
-variable {ι : Type*} [Fintype ι]
+variable {«ι» : Type*} [Fintype «ι»]
 
 /-- The center multiplier is constant in the Levi-Civita derivative. -/
 theorem homogeneousStress_constant_multiple (j : S ≃ₗ[ℝ] SymmetricSquare X) (G : X → Y)
     (a : ℝ) (f : X → X) (x : X) (reg : DifferentiableAt ℝ f x) :
     homogeneousStress j G (fun y => a • f y) x=a • homogeneousStress j G f x := by
-  rw [homogeneousStress_cutoff j G (fun _ => a) f differentiableAt_const reg]
+  rw [homogeneousStress_cutoff j G (fun _ => a) f (differentiableAt_const a) reg]
   simp [cutoffStress]
 
 /-- The same center amplitude multiplies the whole first-order
 covariant tensor, including its connection term. -/
 theorem homogeneousStress_weighted_sum (j : S ≃ₗ[ℝ] SymmetricSquare X) (G : X → Y)
-    (a : ι → ℝ) (f : ι → X → X) (x : X) (reg : ∀ i,DifferentiableAt ℝ (f i) x) :
+    (a : «ι» → ℝ) (f : «ι» → X → X) (x : X) (reg : ∀ i,DifferentiableAt ℝ (f i) x) :
     homogeneousStress j G (fun y => ∑ i,a i • f i y) x=
       ∑ i,a i • homogeneousStress j G (f i) x := by
   rw [homogeneousStress_finset_sum j G Finset.univ _ x (fun i _ => (reg i).const_smul (a i))]
@@ -49,7 +52,7 @@ theorem homogeneousStress_weighted_sum (j : S ≃ₗ[ℝ] SymmetricSquare X) (G 
 
 theorem reconstructedCoefficient_weighted_sum (j : S ≃ₗ[ℝ] SymmetricSquare X) (σ : ℝ) (G : X → Y)
     (frame : X → Qn →L[ℝ] Y) (strength : X → Qn →L[ℝ] Qn)
-    (a : ι → ℝ) (f : ι → X → X) (x : X) (reg : ∀ i,DifferentiableAt ℝ (f i) x) :
+    (a : «ι» → ℝ) (f : «ι» → X → X) (x : X) (reg : ∀ i,DifferentiableAt ℝ (f i) x) :
     reconstructedCoefficient j σ G (fun y => ∑ i,a i • f i y) frame strength x=
       ∑ i,a i • reconstructedCoefficient j σ G (f i) frame strength x := by
   unfold reconstructedCoefficient
@@ -63,7 +66,7 @@ frame at the observer. Independent choices of normal lift at individual
 sites would not give this identity. -/
 theorem reconstructedPosition_weighted_sum (j : S ≃ₗ[ℝ] SymmetricSquare X) (σ : ℝ) (G : X → Y)
     (frame : X → Qn →L[ℝ] Y) (strength : X → Qn →L[ℝ] Qn)
-    (a : ι → ℝ) (f : ι → X → X) (x : X) (reg : ∀ i,DifferentiableAt ℝ (f i) x) :
+    (a : «ι» → ℝ) (f : «ι» → X → X) (x : X) (reg : ∀ i,DifferentiableAt ℝ (f i) x) :
     reconstructedPosition j σ G (fun y => ∑ i,a i • f i y) frame strength x=
       ∑ i,a i • reconstructedPosition j σ G (f i) frame strength x := by
   unfold reconstructedPosition
@@ -76,14 +79,14 @@ theorem reconstructedPosition_weighted_sum (j : S ≃ₗ[ℝ] SymmetricSquare X)
 
 /-- The derivative of the induced metric at amplitude zero on a
 weighted position sum. Both differential slots come from that sum. -/
-theorem metricVariation_weighted_sum (G : X → Y) (a : ι → ℝ) (p : ι → X → Y)
+theorem metricVariation_weighted_sum (G : X → Y) (a : «ι» → ℝ) (p : «ι» → X → Y)
     (u w x : X) (g : DifferentiableAt ℝ G x) (reg : ∀ i,DifferentiableAt ℝ (p i) x) :
     primaryMetricVariation G (fun y => ∑ i,a i • p i y) u w x=
       ∑ i,a i*primaryMetricVariation G (p i) u w x := by
   let Z := fun y => ∑ i,a i • p i y
   have dZ : DifferentiableAt ℝ Z x := DifferentiableAt.fun_sum (fun i _ => (reg i).const_smul (a i))
   have derivZ := (increments_inducedMetric_hasDerivAt G Z x u w g dZ).deriv
-  have one (i : ι) : primaryMetricVariation G (p i) u w x=
+  have one (i : «ι») : primaryMetricVariation G (p i) u w x=
       inner ℝ (fderiv ℝ G x u) (fderiv ℝ (p i) x w)+inner ℝ (fderiv ℝ (p i) x u) (fderiv ℝ G x w) :=
     (increments_inducedMetric_hasDerivAt G (p i) x u w g (reg i)).deriv
   change primaryMetricVariation G Z u w x=_ at derivZ
@@ -122,7 +125,7 @@ end Linearity
 
 section Sample
 variable {Θ V : Type*} [MeasurableSpace Θ] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-  [FiniteDimensional ℝ V] {sites : Finset Ix} {N : ℕ}
+  [FiniteDimensional ℝ V] {sites : Finset (Fin n → ℤ)} {N : ℕ}
 namespace PhysicalSiteSampling
 variable (R : PhysicalSiteSampling Θ V sites N)
 
@@ -142,7 +145,7 @@ theorem field_smoothOn {B : Type*} [NormedAddCommGroup B] [NormedSpace ℝ B]
     (reg : ∀ l,ContDiffOn ℝ ∞ (p l) O) :
     ContDiffOn ℝ ∞ (R.field r d χ t (fun i a => p (i,a))) O := by
   rw [R.field_slots]
-  exact ContDiffOn.sum (fun i _ => (reg i).const_smul _)
+  exact ContDiffOn.sum (s := Finset.univ) (fun i _ => (reg i).const_smul (R.amplitude r d χ t i.1 i.2))
 
 /-- Three identities for the same field on the common chart. Smoothness
 of each original cut covector gives equality of the reconstructed germs. -/
@@ -203,7 +206,7 @@ theorem same_patch_metric_jet (j : S ≃ₗ[ℝ] SymmetricSquare X) (σ α : ℝ
       (primaryMetricVariation G (reconstructedPosition j σ G (f i) frame strength) u w) (price i)) :
     let Z := R.field r d χ t (fun i a => f (i,a))
     ForcingJet J v O {x} (primaryMetricVariation G (reconstructedPosition j σ G Z frame strength) u w)
-      (∑ i : ↥sites,∑ a,|R.amplitude r d χ t i a|*price (i,a)) := by
+      (∑ i : ↥sites,∑ a,|R.amplitude r d χ t i a| * price (i,a)) := by
   intro Z
   have g : ContDiffOn ℝ ∞ G O := fun z hz => (phys.regular z hz).contDiffWithinAt
   let p := fun i => primaryMetricVariation G (reconstructedPosition j σ G (f i) frame strength) u w
@@ -228,7 +231,7 @@ theorem physicalCoframe_damping (H : Matrix (Fin n) (Fin n) ℂ) (hs : H.transpo
     ‖physicalCoframe H hs hp y‖^2=2*primaryDamping H y := by
   rw [physicalCoframe,nativeDampingSqrt_norm,realDampingMatrix_form]
   change (materialPhaseBilinear H _ _).im=2*((materialPhaseBilinear H _ _).im/2)
-  ring
+  ring <;> rfl
 
 /-- The damping floor in physical coordinates is pulled through the same
 coframe as the phase. No new Gaussian or reference point is introduced. -/
@@ -249,25 +252,25 @@ variable {κ : Type*} [Fintype κ]
 /-- The scalar on the right is precisely the one charged by the
 material cut metric theorem. Its coframe, number of columns and
 observation cutoff are the ones in the original selected packet. -/
-def cutSiteMetricFee (J s L D len : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare X)
+def cutSiteMetricFee (J s L «D» len : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (σ : ℝ) (W : X ≃L[ℝ] X) (H' : Matrix (Fin n) (Fin n) ℂ) (ξ' : StrongDual ℝ X)
     (z x : X) (v d b : Pos) (ρ C B c cut C₀ P Q A : ℝ) (i : Bool) (u w : X) (number : ℕ) : ℝ :=
   let Y₀ := primaryNormalized 1 (W z) d (W x)
   let M := (max 1 ‖W.toContinuousLinearMap‖)^J * physicalPrimaryStressPrice J s 1 H' ξ' (W z) (W x)
-    d v b C C₀ (A*(1+‖Y₀‖)^D)
+    d v b C C₀ (A*(1+‖Y₀‖)^«D»)
   let t := j.symm (symmetricSquareProduct X u w)
-  let base := |2*σ|*(number:ℝ)*((2:ℝ)^J*(‖t‖*P)*M)
-  let tail := whitenedCutStressPrice j W J L D len i d ρ B c A cut (primaryOffset z d x)
-  (2:ℝ)^J*cut*base+|2*σ|*((2:ℝ)^J*tail*(‖t‖*Q))
+  let base := |2*σ| * (number:ℝ)*((2:ℝ)^J*(‖t‖*P)*M)
+  let tail := whitenedCutStressPrice j W J L «D» len i d ρ B c A cut (primaryOffset z d x)
+  (2:ℝ)^J*cut*base+|2*σ| * ((2:ℝ)^J*tail*(‖t‖*Q))
 
 /-- Extract the dimensional powers of the differentiated observation
 cutoff exactly. This includes the normal correction on its whole annulus. -/
 theorem whitenedCutStressPrice_factor (j : S ≃ₗ[ℝ] SymmetricSquare X)
-    (W : X ≃L[ℝ] X) (J L D len : ℕ) (i : Bool) (d : Pos) (ρ B c A cut : ℝ) (y : X) :
-    whitenedCutStressPrice j W J L D len i d ρ B c A cut y =
+    (W : X ≃L[ℝ] X) (J L «D» len : ℕ) (i : Bool) (d : Pos) (ρ B c A cut : ℝ) (y : X) :
+    whitenedCutStressPrice j W J L «D» len i d ρ B c A cut y =
       (‖integerFeedbackStressRead j‖*(2:ℝ)^J*cut*channelBasisPrice n i*(2:ℝ)^J*B*
         (max 1 ‖W.toContinuousLinearMap‖)^J*(len:ℝ)*(max 1 (Real.sqrt (2*(1:ℝ))))^J*
-          A*(coframeGrowth W)^D)*((d:ℝ)^3*ρ^(L+1))*Real.exp (-c*‖y‖^2) := by
+          A*(coframeGrowth W)^«D»)*((d:ℝ)^3*ρ^(L+1))*Real.exp (-c*‖y‖^2) := by
   unfold whitenedCutStressPrice physicalAnnulusPrice
   rw [pow_succ ρ L]
   field_simp [d.property.ne']
@@ -297,8 +300,8 @@ theorem exists_uniform_cutSiteMetricFee_gaussian (J s L : ℕ) (j : S ≃ₗ[ℝ
     (by norm_num) hC h₀ hA
   let axis := fun i => ‖integerFeedbackStressRead j‖*(2:ℝ)^J*cut*channelBasisPrice n i*(2:ℝ)^J*B*
     (max 1 wCap)^J*((s+1:ℕ):ℝ)*(max 1 (Real.sqrt (2*(1:ℝ))))^J*A*(max 1 (Real.sqrt 2*wCap))^(3*s+1)
-  let β := (2:ℝ)^J*cut*|2*σ|*(number:ℝ)*(2:ℝ)^J*P*(max 1 wCap)^J*Z
-  let τ := fun i => |2*σ|*(2:ℝ)^J*axis i*Q
+  let β := (2:ℝ)^J*cut*|2*σ| * (number:ℝ)*(2:ℝ)^J*P*(max 1 wCap)^J*Z
+  let τ := fun i => |2*σ| * (2:ℝ)^J*axis i*Q
   have wm : 0≤max 1 wCap := zero_le_one.trans (le_max_left _ _)
   have hβ : 0≤β := by dsimp only [β]; positivity
   let U := 1+β+|τ false|+|τ true|
@@ -351,12 +354,12 @@ theorem exists_uniform_cutSiteMetricFee_gaussian (J s L : ℕ) (j : S ≃ₗ[ℝ
     dsimp only [axis,q,coframeGrowth]
     gcongr <;> first | exact cutDecay | exact wj | exact wD | exact wBound | positivity
   unfold cutSiteMetricFee
-  change (2:ℝ)^J*cut*(|2*σ|*(number:ℝ)*((2:ℝ)^J*(‖t‖*P)*((max 1 ‖W.toContinuousLinearMap‖)^J*base)))+
-      |2*σ|*((2:ℝ)^J*whitenedCutStressPrice j W J L (3*s+1) (s+1) i d ρ B c A cut y*(‖t‖*Q))≤_
+  change (2:ℝ)^J*cut*(|2*σ| * (number:ℝ)*((2:ℝ)^J*(‖t‖*P)*((max 1 ‖W.toContinuousLinearMap‖)^J*base)))+
+      |2*σ| * ((2:ℝ)^J*whitenedCutStressPrice j W J L (3*s+1) (s+1) i d ρ B c A cut y*(‖t‖*Q))≤_
   calc
-    _ ≤ (2:ℝ)^J*cut*(|2*σ|*(number:ℝ)*((2:ℝ)^J*(‖t‖*P)*
+    _ ≤ (2:ℝ)^J*cut*(|2*σ| * (number:ℝ)*((2:ℝ)^J*(‖t‖*P)*
           ((max 1 wCap)^J*((d:ℝ)^3*p*Z*e))))+
-          |2*σ|*((2:ℝ)^J*(axis i*((d:ℝ)^3*q)*e)*(‖t‖*Q)) := by
+          |2*σ| * ((2:ℝ)^J*(axis i*((d:ℝ)^3*q)*e)*(‖t‖*Q)) := by
       gcongr <;> first | exact baseBound | exact cb | exact wj | exact wBound | positivity
     _ = β*(‖t‖*((d:ℝ)^3*p)*e)+τ i*(‖t‖*((d:ℝ)^3*q)*e) := by dsimp only [β,τ]; ring
     _ ≤ U*(‖t‖*((d:ℝ)^3*p)*e)+U*(‖t‖*((d:ℝ)^3*q)*e) :=
@@ -366,13 +369,13 @@ theorem exists_uniform_cutSiteMetricFee_gaussian (J s L : ℕ) (j : S ≃ₗ[ℝ
 /-- Enlarge only the four raw material prices at a selected site.
 This allows the fixed transported basis to use a preselected compact
 bound instead of the individual prices returned by a local chart. -/
-theorem cutSiteMetricFee_mono (J s L D len : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare X)
+theorem cutSiteMetricFee_mono (J s L «D» len : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (σ : ℝ) (W : X ≃L[ℝ] X) (H : Matrix (Fin n) (Fin n) ℂ) (ξ : StrongDual ℝ X)
     (z x : X) (v d b : Pos) (ρ C B c cut : ℝ) (hr : 0≤ρ) (hC : 0≤C) (hB : 0≤B) (hcut : 0≤cut)
     {C₀ P Q A C₁ P₁ Q₁ A₁ : ℝ} (h₀ : 0≤C₀) (hP : 0≤P) (hQ : 0≤Q) (hA : 0≤A)
     (c0 : C₀≤C₁) (p0 : P≤P₁) (q0 : Q≤Q₁) (a0 : A≤A₁) (im : Bool) (u w : X) (number : ℕ) :
-    cutSiteMetricFee J s L D len j σ W H ξ z x v d b ρ C B c cut C₀ P Q A im u w number≤
-      cutSiteMetricFee J s L D len j σ W H ξ z x v d b ρ C B c cut C₁ P₁ Q₁ A₁ im u w number := by
+    cutSiteMetricFee J s L «D» len j σ W H ξ z x v d b ρ C B c cut C₀ P Q A im u w number≤
+      cutSiteMetricFee J s L «D» len j σ W H ξ z x v d b ρ C B c cut C₁ P₁ Q₁ A₁ im u w number := by
   have hd := d.property
   have hb := b.property
   have h₁ := h₀.trans c0
@@ -412,9 +415,9 @@ end PhysicalPrices
 
 section MaterialAssembly
 open PhysicalSiteSampling
-variable {M κ Θ V P : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M]
+variable {M κ Θ V P : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
   [Fintype κ] [MeasurableSpace Θ] [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
-  [TopologicalSpace P] {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ}
+  [TopologicalSpace P] {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
 variable (D₀ : NormalMeanChart S k F e σ)
 
 /-- Cut the covector in its native annulus, before applying the
