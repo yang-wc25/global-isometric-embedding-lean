@@ -1639,6 +1639,139 @@ theorem ReachedGaussianPartition.exists_registered_mixed_cell_draws [DecidableEq
 
 #print axioms ReachedGaussianPartition.exists_registered_mixed_cell_draws
 
+open Filter
+private theorem registered_chart_reverse_comp
+    (ob own : OpenPartialHomeomorph M X)
+    (hb : ob ∈ IsManifold.maximalAtlas IM ∞ M) (ho : own ∈ IsManifold.maximalAtlas IM ∞ M)
+    (z : X) (hz : z ∈ ob.target) (hx : ob.symm z ∈ own.source) :
+    let f : X → X := (own : M → X) ∘ (ob.symm : X → M)
+    let g : X → X := (ob : M → X) ∘ (own.symm : X → M)
+    (fderiv ℝ f z).comp (fderiv ℝ g (f z)) = ContinuousLinearMap.id ℝ X := by
+  intro f g
+  let U := ob.target ∩ (ob.symm : X → M) ⁻¹' own.source
+  let V := own.target ∩ (own.symm : X → M) ⁻¹' ob.source
+  have hU : IsOpen U := ob.isOpen_inter_preimage_symm own.open_source
+  have hV : IsOpen V := own.isOpen_inter_preimage_symm ob.open_source
+  have inside : f z ∈ V := by
+    refine ⟨own.map_source hx,?_⟩
+    change own.symm (own (ob.symm z)) ∈ ob.source
+    rw [own.left_inv hx]
+    exact ob.map_target hz
+  have gf : g (f z) = z := by
+    change ob (own.symm (own (ob.symm z))) = z
+    rw [own.left_inv hx,ob.right_inv hz]
+  have smoothF : ContDiffOn ℝ ∞ f U := maximalTransition_contDiffOn ho hb
+  have smoothG : ContDiffOn ℝ ∞ g V := maximalTransition_contDiffOn hb ho
+  have df := (smoothF.contDiffAt (hU.mem_nhds (show z ∈ U from ⟨hz,hx⟩))).differentiableAt (by simp)
+  have dg := (smoothG.contDiffAt (hV.mem_nhds inside)).differentiableAt (by simp)
+  have pair : f ∘ g =ᶠ[𝓝 (f z)] id := by
+    filter_upwards [hV.mem_nhds inside] with b h
+    change own (ob.symm (ob (own.symm b))) = b
+    rw [ob.left_inv h.2,own.right_inv h.1]
+  have chain := fderiv_comp (f z) (show DifferentiableAt ℝ f (g (f z)) by simpa only [gf] using df) dg
+  rw [gf] at chain
+  exact chain.symm.trans (pair.fderiv_eq.trans (by simp only [fderiv_id]))
+
+/-- Choose the chart constants before the packet centers. On every actual
+overlap the bounded chart reading used by the mixed test is the full
+cotangent pullback, including on the diagonal. -/
+theorem exists_registered_mixed_chart_readings (atlas : BufferedScalarAtlas L n M)
+    (windows : MixedPriceGeometry atlas) :
+    ∃ B : ℝ, 1 ≤ B ∧ ∀ (c : L → X) (s : {v : ℝ // 0 < v}), (s:ℝ) ≤ 1 →
+      ∀ {Node : Type*} [DecidableEq Node] (label : Node → L) (center : Node → X),
+      let chart := fun a ↦ atlas.nativeCharts c s (label a)
+      ∃ coord : Node → Node → StrongDual ℝ X ≃L[ℝ] StrongDual ℝ X,
+        let idv := ContinuousLinearEquiv.refl ℝ (StrongDual ℝ X)
+        let chartRead := fun a b ↦ if a=b then idv else
+          if ‖(coord a b).symm.toContinuousLinearMap‖ ≤ B then coord a b else idv
+        ∀ a b, center a ∈ (chart a).target →
+          (chart a).symm (center a) ∈ windows.window (label b) ∩ windows.window (label a) →
+          ‖(coord a b).symm.toContinuousLinearMap‖ ≤ B ∧
+          ∀ ξ, chartRead a b ξ =
+            ξ.comp (fderiv ℝ ((chart b : M → X) ∘ ((chart a).symm : X → M)) (center a)) := by
+  classical
+  obtain ⟨B,one,jets⟩ := compact_material_native_transition_price atlas.chart atlas.smoothChart
+    windows.window (fun i ↦ (windows.closed i).isCompact) windows.inside 1
+  refine ⟨B,one,?_⟩
+  intro c s small Node dec label center chart
+  let valid := fun a b ↦ center a ∈ (chart a).target ∧
+    (chart a).symm (center a) ∈ windows.window (label b) ∩ windows.window (label a)
+  let f := fun a b ↦ (chart b : M → X) ∘ ((chart a).symm : X → M)
+  have maximal (a : Node) : chart a ∈ IsManifold.maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (atlas.smoothChart (label a)) (c (label a)) s
+  have each (a b : Node) :
+      ∃ e : StrongDual ℝ X ≃L[ℝ] StrongDual ℝ X, valid a b →
+        ‖e.symm.toContinuousLinearMap‖ ≤ B ∧ ∀ ξ, e ξ = ξ.comp (fderiv ℝ (f a b) (center a)) := by
+    by_cases ok : valid a b
+    · let z := center a
+      let D₁ := fderiv ℝ (f a b) z
+      let D₂ := fderiv ℝ (f b a) (f a b z)
+      have visit : (chart a).symm z ∈ (chart b).source := windows.inside (label b) ok.2.1
+      have target := (chart b).map_source visit
+      have rootEq : (chart b).symm (f a b z) = (chart a).symm z := (chart b).left_inv visit
+      have returnEq : f b a (f a b z) = z := by
+        change chart a ((chart b).symm (f a b z)) = z
+        rw [rootEq,(chart a).right_inv ok.1]
+      have right : D₁.comp D₂ = ContinuousLinearMap.id ℝ X :=
+        registered_chart_reverse_comp (chart a) (chart b) (maximal a) (maximal b) z ok.1 visit
+      have left : D₂.comp D₁ = ContinuousLinearMap.id ℝ X := by
+        have inside : (chart b).symm (f a b z) ∈ (chart a).source := by
+          rw [rootEq]
+          exact (chart a).map_target ok.1
+        have ret := registered_chart_reverse_comp (chart b) (chart a) (maximal b) (maximal a)
+          (f a b z) target inside
+        change D₂.comp (fderiv ℝ (f a b) (f b a (f a b z))) = _ at ret
+        rw [returnEq] at ret
+        exact ret
+      let push : StrongDual ℝ X →L[ℝ] StrongDual ℝ X := (ContinuousLinearMap.compL ℝ X X ℝ).flip D₁
+      let pull : StrongDual ℝ X →L[ℝ] StrongDual ℝ X := (ContinuousLinearMap.compL ℝ X X ℝ).flip D₂
+      let e : StrongDual ℝ X ≃L[ℝ] StrongDual ℝ X :=
+        { toLinearEquiv :=
+            { toFun := push
+              invFun := pull
+              map_add' := map_add push
+              map_smul' := map_smul push
+              left_inv := fun ξ ↦ by
+                ext v
+                change ξ ((D₁.comp D₂) v) = ξ v
+                rw [right]
+                all_goals rfl
+              right_inv := fun ξ ↦ by
+                ext v
+                change ξ ((D₂.comp D₁) v) = ξ v
+                rw [left]
+                all_goals rfl }
+          continuous_toFun := push.continuous
+          continuous_invFun := pull.continuous }
+      have reverse := jets (label a) (label b) (c (label a)) (c (label b)) s small
+        1 le_rfl le_rfl (f a b z) target
+        (show (chart b).symm (f a b z) ∈ windows.window (label a) ∩ windows.window (label b) by
+          rw [rootEq]
+          exact ⟨ok.2.2,ok.2.1⟩)
+      have hb : ‖D₂‖ ≤ B := by simpa only [norm_iteratedFDeriv_one,pow_one] using reverse
+      refine ⟨e,fun _ ↦ ⟨?_,fun _ ↦ rfl⟩⟩
+      apply ContinuousLinearMap.opNorm_le_bound _ (zero_le_one.trans one)
+      intro ξ
+      exact (ξ.opNorm_comp_le D₂).trans ((mul_le_mul_of_nonneg_left hb (norm_nonneg ξ)).trans_eq (mul_comm _ _))
+    · exact ⟨ContinuousLinearEquiv.refl ℝ _,fun h ↦ (ok h).elim⟩
+  choose coord works using each
+  refine ⟨coord,?_⟩
+  intro idv chartRead a b hz overlap
+  obtain ⟨paid,read⟩ := works a b ⟨hz,overlap⟩
+  refine ⟨paid,?_⟩
+  intro ξ
+  by_cases same : a=b
+  · subst b
+    have germ : f a a =ᶠ[𝓝 (center a)] id := by
+      filter_upwards [(chart a).open_target.mem_nhds hz] with x hx
+      exact (chart a).right_inv hx
+    change chartRead a a ξ = ξ.comp (fderiv ℝ (f a a) (center a))
+    rw [germ.fderiv_eq,fderiv_id]
+    simp [chartRead,idv] <;> rfl
+  · simpa only [chartRead,if_neg same,if_pos paid] using read ξ
+
+#print axioms exists_registered_mixed_chart_readings
+
 /-- Passing to a common wavelength scales all rows of the same installed
 matrix. No bound on the unscaled coarse covector is needed. -/
 private theorem registered_grid_det_smul
