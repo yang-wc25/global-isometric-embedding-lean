@@ -614,7 +614,7 @@ theorem native_physical_symbol_tables {N : Type*} [NormedAddCommGroup N] [InnerP
       change -(L l a*((h 0 _:ℂ)+(h 1 _:ℂ)*Complex.I)) = _
       change -(L l a*_) = L l a*((coef 0 _:ℂ)+(coef 1 _:ℂ)*Complex.I)
       simp only [Complex.ofReal_neg] at eq0 eq1
-      rw [← eq0,← eq1]
+      refine Eq.trans ?_ (congrArg₂ (fun p q : ℂ => L l a * (p + q * Complex.I)) eq0 eq1)
       ring
     simp_rw [slot]
     rw [nativeLeft_complex (C z) frame q left (f 0) (f 1) l,openedRead]
@@ -843,10 +843,11 @@ theorem real_coframe_covector_stress (j : S ≃ₗ[ℝ] SymmetricSquare X₀) (G
     change A (W (e₀ l))=_
     calc
       _ = A (∑ t,W (e₀ l) t • e₀ t) := congrArg A ((EuclideanSpace.basisFun (Fin n) ℝ).sum_repr (W (e₀ l))).symm
-      _ = _ := by simp only [map_sum, map_smul, Complex.real_smul, W, native_forward_basis]
+      _ = _ := by simp only [map_sum, map_smul, Complex.real_smul, A, W, native_forward_basis]
   rw [complexCovectorStress_matrix j G rows (fun y => f (W y)) x (fun i => (dif i).differentiableAt) a,
     physical_direction_contraction]
   simp_rw [allRows]
+  rfl
 
 /-- Both the phase and all spatial derivatives belong to the actual
 finite primary. The polynomial rows are evaluated at the new real
@@ -1052,7 +1053,9 @@ theorem nativeRealCarrier_rank (j : S ≃ₗ[ℝ] SymmetricSquare X₀) (C : S �
     constructor
     · rintro ⟨w,rfl⟩
       refine ⟨P (d.symm w),⟨d.symm w,rfl⟩,?_⟩
-      simpa only [d.apply_symm_apply] using (measure (d.symm w)).symm
+      have measured := (measure (d.symm w)).symm
+      rw [d.apply_symm_apply] at measured
+      exact measured
     · rintro ⟨_,⟨b,rfl⟩,rfl⟩
       exact ⟨d b,measure b⟩
   have rank : A.rank=Module.finrank ℝ P.range := by
@@ -1361,7 +1364,8 @@ theorem ordinary_whitened_physical_trace (order : ℕ) (z : X₀) (hz : z∈«D�
       (directionCoordinates W (nativeRoot H) dir)
     let vs := transportCoefficients P (Complex.I • car z) L B 1 (realMatrixC (nativeRoot H)*pair.1) order
     vs.length=order+1 ∧ GradedCoefficients vs ∧ CoefficientsVanish P vs ∧
-      (∃ tail,vs=tail++[fun i => C (B i)]) ∧
+      (∃ tail : List (I₀ → MvPolynomial I₀ ℂ),
+        vs = tail ++ [(fun i => C (B i) : I₀ → MvPolynomial I₀ ℂ)]) ∧
       ∀ d β : ℝ, 0<d → 0<β → ∀ x : X₀,∀ a,
         let Y := primaryNormalized 1 (W z) d (W x)
         let q := fun f => observedStress 1 d H' (W z) Y (sourceCoordinates W car) (sourceCoordinates W con)
