@@ -37,7 +37,7 @@ theorem registered_carried_columns_contDiffOn {a N : ℕ}
   have smooth : ContDiffOn ℝ ∞ (fun x => ∑ i, b.repr z i • native.read (fun y => B y (b i)) x) U := by
     apply ContDiffOn.sum
     intro i _
-    exact contDiffOn_const.smul (paid i)
+    exact (contDiffOn_const (c := b.repr z i)).smul (paid i)
   apply smooth.congr
   intro x hx
   have eqn := congrArg (fun G : Eu N →L[ℝ] Eu N => G (B x z)) (chart.operator_eq hx)
@@ -71,7 +71,9 @@ theorem registered_weak_velocity_contDiffOn {a «D» N r : ℕ}
   intro x _
   let basis := e.map (frame x)
   have exp := congrArg (Q x) (basis.sum_repr' (B x t))
-  simpa only [basis,map_sum,map_smul,OrthonormalBasis.map_apply] using exp.symm
+  simp only [basis,map_sum,map_smul,OrthonormalBasis.map_apply] at exp
+  change Q x (B x t) = ∑ j, inner ℝ (frame x (e j)) (B x t) • Q x (frame x (e j))
+  exact exp.symm
 
 /-- The actual four-column reader of the terminal split, with the same
 graph and the same material chart as the post-pulse state. The smooth
