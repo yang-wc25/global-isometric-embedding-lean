@@ -1829,6 +1829,11 @@ private abbrev jetNormOn (U V : Type*) [NormedAddCommGroup U] [NormedSpace ℝ U
     [NormedAddCommGroup V] [NormedSpace ℝ V] (j : ℕ) : Norm (U [×j]→L[ℝ] V) :=
   inferInstance
 
+private theorem jetNormOn_nonneg (U V : Type*) [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] (j : ℕ) (A : U [×j]→L[ℝ] V) :
+    0 ≤ ‖A‖ :=
+  norm_nonneg A
+
 @[reducible] private local instance transportJetNorm (j : ℕ) {V : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] :
     Norm ((PhysicalTransportData X × X) [×j]→L[ℝ] V) :=
@@ -1921,7 +1926,13 @@ private theorem jointPhysicalSchwartzRestore_price_of_growth
     calc
       _ ≤ (1+‖x‖)^k*((n.choose (n/2):ℝ)*(A*(1+‖x‖)^u)*
           ((n.factorial:ℝ)*F*J^n)) := by
-        gcongr <;> exact norm_nonneg _
+        exact mul_le_mul_of_nonneg_left (mul_le_mul
+          (mul_le_mul hchoose hp
+            (jetNormOn_nonneg (PhysicalTransportData X × X) ℂ i
+              (iteratedFDeriv ℝ i jointPhysicalPhase (p,x))) (Nat.cast_nonneg _)) hd
+          (jetNormOn_nonneg (PhysicalTransportData X × X) ℂ (n-i)
+            (iteratedFDeriv ℝ (n-i) (f ∘ jointPhysicalAffine) (p,x)))
+          (mul_nonneg (Nat.cast_nonneg _) (mul_nonneg hA (by positivity)))) (by positivity)
       _ = K*((1+‖x‖)^q/(1+‖y‖)^q)*Q := by
         rw [power]
         dsimp only [K,F,J]
