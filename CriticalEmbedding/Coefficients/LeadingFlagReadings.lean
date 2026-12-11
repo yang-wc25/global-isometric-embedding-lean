@@ -32,7 +32,7 @@ private theorem castProjection {s : ℕ} (h : r=s) (v : Flag I r) (z : SingularC
 private theorem zeroTail (v : Flag I r) :
     tailFlag 0 r (flagCast (Nat.zero_add r).symm v)=v := by
   apply OrderHom.ext
-  intro j
+  funext j
   apply congrArg (fun i : Fin (r+1) => v i)
   exact Fin.ext (Nat.zero_add j.val)
 
