@@ -122,9 +122,11 @@ local notation "Φ" => solvedScalarFamily (CoupledQuint.measuring pos «D».name
   restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x) ε
 
 variable (held : ℝ)
-local notation "data" =>
-  ({ (originalPulseRecipe «D» raw z m ρ θ ds ε held weight) with
-      amplitude := fun i => physicalDonorWeight σ siteTarget held i.castSucc } : Recipe M «D».beforePulse 4)
+private abbrev chartPaymentRecipe (c : ℝ) : Recipe M «D».beforePulse 4 := ({ (originalPulseRecipe «D» raw z m ρ θ ds ε c weight) with
+  amplitude := fun i => physicalDonorWeight σ siteTarget c i.castSucc } : Recipe M «D».beforePulse 4)
+
+local notation "data" => chartPaymentRecipe («D»:=«D») (raw:=raw) (z:=z) (m:=m)
+  (ρ:=ρ) (θ:=θ) (ds:=ds) (ε:=ε) (weight:=weight) (σ:=σ) held
 local notation "memWeak" => (fun (j : Fin 4) (x : M) _ => fields.2.2.2.1 j x)
 local notation "bounded" => (fun i x => (fields.2.1 i x).2)
 local notation "unitWeak" => fields.2.2.2.2.1
@@ -132,16 +134,16 @@ local notation "unitWeak" => fields.2.2.2.2.1
 variable (h₇ : 7≤n) (chart : OpenPartialHomeomorph M Model) (U K : Set Model)
   (J : ℕ) (upper lower price fund : ℝ)
 local notation "pull" => (chart.symm : Model → M)
-local notation "room" => inventory_target_size «D» h₇
+local notation "room" => inventory_target_size «D»
 local notation "H₀" => terminalDebitChartData (Debit (fun _ => 1) 1 1 held) pull
-local notation "fundPlan" => nativeInvoicePlan (N:=N) «D» z m raw pull ε ψ H₀
+local notation "fundPlan" => nativeInvoicePlan («N»:=N) «D» z m raw pull ε ψ H₀
 local notation "invRate" => (2^(J+1)*price*GlobalEmbedding.Continuation.slowInverseMajorant
   ((ordinaryReserves upper lower («D».beforePulse+1)).2^2)⁻¹ (2^(J+1)*price^2) (J+1))
 
 variable (u : M → Amb) (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (s : ℝ)
   (hu : ContMDiff IM 𝓘(ℝ,Amb) ∞ u) (hv : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
   (hi : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) u x)) (door : ProjectionDoor (n:=n) f u)
-  (width : Fin «D».beforePulse → Scale) (p e : Scale) (slope cap : ℝ)
+  (width : Fin «D».beforePulse → Installation.FiniteInstallationFamily.Scale) (p e : Installation.FiniteInstallationFamily.Scale) (slope cap : ℝ)
 local notation "v" => inventoryHeight «D» height
 local notation "cols" => actualGraphColumns data f u v s hi door weak memWeak
 local notation "F" => referenceGraph u v s
@@ -162,15 +164,15 @@ local notation "size" => paidHistoryStrength «D» σ held (fun x => (speed x).v
 local notation "physical" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
 local notation "paid" => criticalHistoryColumns «D» h₇ cols
 local notation "lastMap" => historyMap (n:=n) data paid physical width α p up («D».beforePulse+1)
-local notation "preChart" => ordinaryPrefix (n:=n) (data.inChart chart) (cols.inChart chart)
+local notation "preChart" => ordinaryPrefix (n:=n) ((data).inChart chart) ((cols).inChart chart)
   (F ∘ pull) width α «D».beforePulse
-local notation "post" => pulseStep (n:=n) (data.inChart chart) (cols.inChart chart) preChart p up
+local notation "post" => pulseStep (n:=n) ((data).inChart chart) ((cols).inChart chart) preChart p up
 
 variable {h₇ chart U K J upper lower price fund core copies held}
 variable {u height s hu hv hi door width p e slope cap doors}
 
 private theorem shrink_observations {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
-    {J : ℕ} {r : Scale} {U K S : Set Model} {f : Model → Y} {C : ℝ} (small : S⊆K) (h : JetBudget J r U K f C) :
+    {J : ℕ} {r : Installation.FiniteInstallationFamily.Scale} {U K S : Set Model} {f : Model → Y} {C : ℝ} (small : S⊆K) (h : JetBudget J r U K f C) :
     JetBudget J r U S f C := ⟨h.1,h.2.1,fun i hi y hy => h.2.2 i hi y (small hy)⟩
 
 /-- Test the three genuine derivative bills on the fixed chart
@@ -179,7 +181,7 @@ pulse mark as the actual graph. -/
 def ElectedChartBills (o : Fin «D».beforePulse → ℝ) (pr tr : ℝ)
     (slot : ℝ) (cov : Ev → ℝ) (initial : ℝ) : Prop :=
   let D' := terminalDebitChartData (Debit o pr tr held) pull
-  let P' := nativeInvoicePlan (N:=N) «D» z m raw pull ε ψ D'
+  let P' := nativeInvoicePlan («N»:=N) «D» z m raw pull ε ψ D'
   let packet := carriedMainPacket T D' (fun y => L (pull y)) id
   let axes := fun i y => terminalNamedAxis (L (pull y)) i
   let sizes := receivingScale D' axes (fun i => size i ∘ pull)
@@ -187,8 +189,8 @@ def ElectedChartBills (o : Fin «D».beforePulse → ℝ) (pr tr : ℝ)
   (∀ i : P'.Entry,JetBudget (J+1) p U K (P'.slowCharge (packet.amplitude sizes) i) fund) ∧
   (∀ i : P'.Entry,∀ y∈K,|P'.slowCharge (packet.amplitude sizes) i y| ≤ initial) ∧
   (∀ (i : OldLine n) (tag : Bool × Fin 2),JetBudget (J+1) p U K
-    (fun y => blockIndexIsometry room (post.read (fun x => graphHorizontalReader («D».beforePulse+1)
-      (horizontalPolarReader f u door (pull x)) (if tag.1 then T.sinAccel i x tag.2 else T.cosAccel i x tag.2)) y)) slot) ∧
+    (fun y => blockIndexIsometry room ((post).read (fun x => graphHorizontalReader («D».beforePulse+1)
+      (horizontalPolarReader f u door (pull x)) (if tag.1 then (T).sinAccel i x tag.2 else (T).cosAccel i x tag.2)) y)) slot) ∧
   ∀ i,JetBudget (J+1) p U K (packet.paidCovector P' sizes recv i) (cov i)
 
 /-- A single starting window records the price fields before alignment
@@ -199,7 +201,7 @@ def ElectedChartInstallation (o : Fin «D».beforePulse → ℝ) (pr tr : ℝ) (
   ∃ start : Win,
     let equipped := {start with t:=(e:ℝ)/(p:ℝ),eOld:=cap}
     let aligned := alignNativeWindow equipped center e (slope*(e:ℝ)) held U K
-    let register := withRegisteredNativeInvoice (N:=N) «D» (Debit o pr tr held) z m raw ε ψ pull aligned
+    let register := withRegisteredNativeInvoice («N»:=N) «D» (Debit o pr tr held) z m raw ε ψ pull aligned
       (fun _ => fund) (fun _ => p)
     let w := withNativeTangentLift (carriedTerminalWindow T (terminalDebitChartData (Debit o pr tr held) pull)
       (fun y => L (pull y)) id id (fun i => axisPhase i ∘ pull) (fun i => size i ∘ pull) (lastMap ∘ pull) register)
@@ -211,7 +213,7 @@ def ElectedShapeChartInstallation (fees : FundedShapeCaps) (o : Fin «D».before
   ∃ start : Win,
     let equipped := {start with t:=(e:ℝ)/(p:ℝ),eOld:=cap}
     let aligned := alignNativeWindow equipped center e (slope*(e:ℝ)) held U K
-    let register := withRegisteredNativeInvoice (N:=N) «D» (Debit o pr tr held) z m raw ε ψ pull aligned
+    let register := withRegisteredNativeInvoice («N»:=N) «D» (Debit o pr tr held) z m raw ε ψ pull aligned
       (fun _ => fund) (fun _ => p)
     let w := withNativeTangentLift (carriedTerminalWindow T (terminalDebitChartData (Debit o pr tr held) pull)
       (fun y => L (pull y)) id id (fun i => axisPhase i ∘ pull) (fun i => size i ∘ pull) (lastMap ∘ pull) register)
@@ -252,14 +254,14 @@ theorem elected_chart_component_book (h₇ : 7≤n) (chart : OpenPartialHomeomor
       (u : M → Amb) (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (s : ℝ)
       (hu : ContMDiff IM 𝓘(ℝ,Amb) ∞ u) (hv : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
       (hi : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) u x)) (door : ProjectionDoor (n:=n) f u)
-      (width : Fin «D».beforePulse → Scale) (p e : Scale) (slope cap : ℝ), (p:ℝ)≤1 → 0<slope →
+      (width : Fin «D».beforePulse → Installation.FiniteInstallationFamily.Scale) (p e : Installation.FiniteInstallationFamily.Scale) (slope cap : ℝ), (p:ℝ)≤1 → 0<slope →
       ∀ doors : ∀ j≤«D».beforePulse,ProjectionDoor (n:=n) (run j).F (run (j+1)).F,
         PrefixChartReadings data paid physical chart U J width p α up slope upper lower price cap →
         Bills o pr tr slot cov initial → (e:ℝ)/(p:ℝ)≤(1+fund)⁻¹ →
         (e:ℝ)≤p → (e:ℝ)≤1 → slope*(e:ℝ)≤1 → ∀ center : Model,ShapeInstalled fees o pr tr initial hist center := by
   classical
   let program := ClosedCopyPrograms.partitions (I:=IM) «D».name core d ds copies
-  have available := indexed_funded_chart_window «D» (inventory_target_size «D» h₇) z m raw hr ρ sf θ d ds σ
+  have available := indexed_funded_chart_window «D» (inventory_target_size «D») z m raw hr ρ sf θ d ds σ
     hsf hds hd outer inner layer program.choose (fun i => (program.choose_spec i).1) code C ε held hheld
     weight f inj weak memWeak bounded unitWeak chart he K U compact opened obs into H₀ J upper lower price positive priced
     firsts phase pulse (fun _ => fund) (fun _ => pf)
@@ -270,7 +272,7 @@ theorem elected_chart_component_book (h₇ : 7≤n) (chart : OpenPartialHomeomor
   refine ⟨hist,fees,?_⟩
   intro o pr tr initial u height s hu hv hi door width p e slope cap hp hs doors chartPaid bill ratio below narrow heightSmall center
   let D' := terminalDebitChartData (Debit o pr tr held) pull
-  let P' := nativeInvoicePlan (N:=N) «D» z m raw pull ε ψ H₀
+  let P' := nativeInvoicePlan («N»:=N) «D» z m raw pull ε ψ H₀
   let mainPrice := nativeMainPrices H₀ p mask slots price proj J N «D».beforePulse
   let base : Win := fundedChartWindow (Reg:=Register n) P' center e U K
     (slope*(e:ℝ)) ((e:ℝ)/(p:ℝ)) held cap price mainPrice
@@ -336,7 +338,7 @@ theorem elected_chart_installation_book (h₇ : 7≤n) (chart : OpenPartialHomeo
       (u : M → Amb) (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (s : ℝ)
       (hu : ContMDiff IM 𝓘(ℝ,Amb) ∞ u) (hv : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
       (hi : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) u x)) (door : ProjectionDoor (n:=n) f u)
-      (width : Fin «D».beforePulse → Scale) (p e : Scale) (slope cap : ℝ), (p:ℝ)≤1 → 0<slope →
+      (width : Fin «D».beforePulse → Installation.FiniteInstallationFamily.Scale) (p e : Installation.FiniteInstallationFamily.Scale) (slope cap : ℝ), (p:ℝ)≤1 → 0<slope →
       ∀ doors : ∀ j≤«D».beforePulse,ProjectionDoor (n:=n) (run j).F (run (j+1)).F,
         PrefixChartReadings data paid physical chart U J width p α up slope upper lower price cap →
         Bills o pr tr slot cov initial → (e:ℝ)/(p:ℝ)≤(1+fund)⁻¹ →
