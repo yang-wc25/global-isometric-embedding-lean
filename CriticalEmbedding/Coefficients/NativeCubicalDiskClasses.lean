@@ -77,7 +77,7 @@ theorem cube_rim_iff (k : ℕ) (u : Cubical k) :
     · rintro ⟨i,_⟩
       exact i.elim0
     · rintro ⟨i,h⟩
-      have e : i = (0 : Fin 1) := Subsingleton.elim _ _
+      have e : i = (0 : Fin 1) := by omega
       subst i
       exact (one_ne_zero ((simplex_only_weight (orderedCube 0 u)).symm.trans h)).elim
   | succ k ih =>
@@ -200,7 +200,7 @@ theorem orderedCube_lower (k : ℕ) (u : Cubical (k+1)) (j : Fin (k+1)) (zero : 
     orderedCube (k+1) u=faceMap j.castSucc (orderedCube k (fun i => u (j.succAbove i))) := by
   induction k with
   | zero =>
-    have e : j = (0 : Fin 1) := Subsingleton.elim _ _
+    have e : j = (0 : Fin 1) := by omega
     subst j
     rw [orderedCube_succ_apply 0 u,zero]
     simpa only [Fin.castSucc_zero,Fin.zero_succAbove] using prepend_on_zero (orderedCube 0 (fun i => u i.succ))
@@ -220,7 +220,7 @@ theorem orderedCube_after_one (k : ℕ) (u : Cubical (k+1)) (j : Fin (k+1)) (one
     (i : Fin (k+2)) (later : j.val < i.val) : (orderedCube (k+1) u).weights i=0 := by
   induction k with
   | zero =>
-    have hj : j=0 := Subsingleton.elim _ _
+    have hj : j=0 := by omega
     subst j
     cases i using Fin.cases with
     | zero => exact (Nat.not_lt_zero _ later).elim
@@ -327,10 +327,12 @@ theorem cellClass_eq_iff {k : ℕ} (f g : C(Dom (k+1),X))
       exact ((agrees (t,u)).trans (fixed _ _ ((cube_rim_iff k u).mpr hx))).trans (fr _ hx).symm
   · rintro ⟨H⟩
     apply Quotient.sound
-    exact ⟨{toContinuousMap := ⟨fun p => H (p.1,orderedCube k p.2),H.continuous.comp
-      (continuous_fst.prodMk ((orderedCube k).continuous.comp continuous_snd))⟩,
-      map_zero_left := fun u => H.apply_zero _,map_one_left := fun u => H.apply_one _,
-      prop' := fun t u hu => H.eq_fst t ((cube_rim_iff _ _).mp hu)}⟩
+    exact ⟨{
+      toContinuousMap := ⟨fun p => H (p.1,orderedCube k p.2), H.continuous.comp
+        (continuous_fst.prodMk ((orderedCube k).continuous.comp continuous_snd))⟩
+      map_zero_left := fun u => H.apply_zero _
+      map_one_left := fun u => H.apply_one _
+      prop' := fun t u hu => H.eq_fst t ((cube_rim_iff _ _).mp hu) }⟩
 
 theorem cellClass_one_iff {k : ℕ} (f : C(Dom (k+2),X)) (fr : ∀ x, (∃ i,x.weights i=0) → f x=b) :
     cellClass f fr=1 ↔ f.HomotopicRel (ContinuousMap.const _ b) {x | ∃ i,x.weights i=0} := by
@@ -363,8 +365,11 @@ private theorem singleton_removal {F : Type*} [TopologicalSpace F] (q : F) {k : 
     rw [faceMap_omit] at eq
     simpa [sides] using eq
   let H : C(unitInterval × Dom (m+1),F) := G.comp ⟨fun p => prependWeight p.1 p.2,continuous_prepend⟩
-  refine ⟨ContinuousMap.const _ q,⟨{toContinuousMap := H,map_zero_left := ?_,
-    map_one_left := ?_,prop' := ?_}⟩,fun _ => not_not.mpr (Set.mem_singleton q)⟩
+  refine ⟨ContinuousMap.const _ q, ⟨{
+    toContinuousMap := H
+    map_zero_left := ?_
+    map_one_left := ?_
+    prop' := ?_ }⟩, fun _ => not_not.mpr (Set.mem_singleton q)⟩
   · intro v
     change G (prependWeight 0 v)=f v
     rw [prepend_on_zero,face]
