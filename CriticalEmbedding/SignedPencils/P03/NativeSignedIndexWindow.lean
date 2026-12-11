@@ -30,35 +30,51 @@ open CriticalEmbedding.Installation CriticalEmbedding.Installation.ElectedHarmon
 open CriticalEmbedding.Installation.MasterSeparationWindow
 open scoped BigOperators Classical ContDiff Topology TensorProduct AtlasParameterInstances
 
+set_option quotPrecheck false
+set_option synthInstance.maxHeartbeats 100000
+
 section Actual
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 
-private local instance {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] :
+private local instance nsiw_inst1 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] :
     IsClosed (symmetricSquareRelations E : Set (E ⊗[ℝ] E)) := Submodule.closed_of_finiteDimensional _
 
-private local instance {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] :
+private local instance nsiw_inst2 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] :
     NormedAddCommGroup (SymmetricSquare E) := Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations E)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] {n : ℕ} {pos : 0<n}
 
+private local instance nsiwTangentNorm (x : M) : NormedAddCommGroup (TangentSpace I x) :=
+  inferInstanceAs (NormedAddCommGroup E)
+private local instance nsiwTangentSpace (x : M) : NormedSpace ℝ (TangentSpace I x) :=
+  inferInstanceAs (NormedSpace ℝ E)
+private local instance nsiwTangentFinDim (x : M) : FiniteDimensional ℝ (TangentSpace I x) :=
+  inferInstanceAs (FiniteDimensional ℝ E)
+private local instance nsiwDualNorm (x : M) : NormedAddCommGroup (StrongDual ℝ (TangentSpace I x)) :=
+  inferInstanceAs (NormedAddCommGroup (StrongDual ℝ E))
+private local instance nsiwDualSpace (x : M) : NormedSpace ℝ (StrongDual ℝ (TangentSpace I x)) :=
+  inferInstanceAs (NormedSpace ℝ (StrongDual ℝ E))
+private local instance nsiwDualFinDim (x : M) : FiniteDimensional ℝ (StrongDual ℝ (TangentSpace I x)) :=
+  inferInstanceAs (FiniteDimensional ℝ (StrongDual ℝ E))
+
 local notation "Vold" => (stressBundleCore I M).Fiber
-private local instance (x : M) : NormedAddCommGroup (Vold x) :=
+private local instance nsiw_inst3 (x : M) : NormedAddCommGroup (Vold x) :=
   inferInstanceAs (NormedAddCommGroup (SymmetricSquare E))
-private local instance (x : M) : NormedSpace ℝ (Vold x) :=
+private local instance nsiw_inst4 (x : M) : NormedSpace ℝ (Vold x) :=
   inferInstanceAs (NormedSpace ℝ (SymmetricSquare E))
-private local instance (x : M) : FiniteDimensional ℝ (Vold x) :=
+private local instance nsiw_inst5 (x : M) : FiniteDimensional ℝ (Vold x) :=
   Module.Finite.equiv (stressFiberEquiv I M x).symm
 
-local instance : CompactSpace Real.Angle := by
+private local instance nsiw_inst6 : CompactSpace Real.Angle := by
   letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
-local instance (k : ℕ) : Fintype (RetainedPlanePoint k) := Fintype.ofFinite _
-local instance (k : ℕ) (hk : 0<k) : Fintype (RetainedFlag (RetainedPlanePoint k) (oldRetainedLines k hk)) :=
+private local instance nsiw_inst7 (k : ℕ) : Fintype (RetainedPlanePoint k) := Fintype.ofFinite _
+private local instance nsiw_inst8 (k : ℕ) (hk : 0<k) : Fintype (RetainedFlag (RetainedPlanePoint k) (oldRetainedLines k hk)) :=
   Fintype.ofFinite _
 
 
@@ -79,7 +95,7 @@ local notation "maskAt" x:arg => (fun i => installedOptionalMask D sf ds i x)
 
 open SignedPencilScratch QuadraticMap CriticalEmbedding.NewBatch01
 
-local instance {X : Type*} [AddCommGroup X] [Module ℝ X]
+private local instance nsiw_inst9 {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
@@ -183,7 +199,7 @@ theorem nativeBasicRankWindow_signed_inputs_and_indices (hn : 6400*(2048+1)≤n)
     (hsites : InstalledRewrittenSites (I := I) pos D.name raw v ρ sf θ sw K O d ds η)
     (hw : NativeBasicRankWindow D raw z m ρ sf θ d ds b₀ metric lo hi δ C code) :
     ∃ a κ : ℝ, 0<a ∧ 0<κ ∧ ∀ ε∈Ioc 0 a,
-      nativeTerminalScoreFloor D raw z m ρ sf θ d ds b₀ metric δ C code ε κ ∧
+      nativeTerminalScoreFloor D raw z m ρ sf θ d ds b₀ metric (lo := lo) (hi := hi) δ C code ε κ ∧
       ∀ p : Paid, ∃ c : D.atlas.centers, D.atlas.bump c p.1=1 ∧ ∃ hx : p.1∈(extChartAt I (c : M)).source,
         nativeTerminalSignedInputs D raw z m ρ sf θ d ds b₀ δ C code ε p c hx ∧
         nativeMeasuredSignedIndices D raw z m ρ θ d ds δ C code ε p (materialChartBasis b₀ hx)
@@ -256,7 +272,7 @@ theorem nativeBasicRankFiber_signed_inputs_and_indices
         NativeFourierCandidate D 35 f₀ t b₀ metric ρ sf θ sw d ds lo hi C code z m ∧
         NativeBasicRankWindow D raw z m ρ sf θ d ds b₀ metric lo hi δ C code ∧
         ∃ a κ : ℝ, 0<a ∧ 0<κ ∧ ∀ ε∈Ioc 0 a,
-          nativeTerminalScoreFloor D raw z m ρ sf θ d ds b₀ metric δ C code ε κ ∧
+          nativeTerminalScoreFloor D raw z m ρ sf θ d ds b₀ metric (lo := lo) (hi := hi) δ C code ε κ ∧
           ∀ p : PaidMark n M lo hi, ∃ c : D.atlas.centers, D.atlas.bump c p.1=1 ∧
             ∃ hx : p.1∈(extChartAt I (c : M)).source,
               nativeTerminalSignedInputs D raw z m ρ sf θ d ds b₀ δ C code ε p c hx ∧
@@ -343,7 +359,7 @@ theorem elect_native_signed_index_window
               NativeFourierCandidate D 35 f₀ t b g ρ sf θ sw d ds lo hi C code z m ∧
               NativeBasicRankWindow D raw z m ρ sf θ d ds b g lo hi δ C code ∧
               ∃ a κ : ℝ, 0<a ∧ 0<κ ∧ ∀ ε∈Ioc 0 a,
-                nativeTerminalScoreFloor D raw z m ρ sf θ d ds b g δ C code ε κ ∧
+                nativeTerminalScoreFloor D raw z m ρ sf θ d ds b g (lo := lo) (hi := hi) δ C code ε κ ∧
                 ∀ p : PaidMark n M lo hi, ∃ c : D.atlas.centers, D.atlas.bump c p.1=1 ∧
                   ∃ hx : p.1∈(extChartAt I (c : M)).source,
                     nativeTerminalSignedInputs D raw z m ρ sf θ d ds b δ C code ε p c hx ∧
