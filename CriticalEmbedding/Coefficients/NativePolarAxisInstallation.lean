@@ -932,8 +932,8 @@ theorem elect_original_tight_polar_history_observed (shapeOrder : ℕ)
   obtain ⟨U,rooms,charge,hc,minimum,hm,atStrength⟩:=respond request req
   refine ⟨U,rooms,charge,hc,minimum,hm,?_⟩
   intro held big
-  obtain ⟨axis,ha,init,h₀,upper,lower,hl,stage,hh₁,col,cp,fund,fp,hist,fees,bill,bp,pick⟩:=atStrength held big
-  refine ⟨axis,ha,init,h₀,upper,lower,hl,stage,hh₁,col,cp,fund,fp,hist,fees,bill,bp,?_⟩
+  obtain ⟨axis,ha,init,h₀,upper,lower,hl,stage,hh₁,columnPrice,cp,fund,fp,hist,fees,bill,bp,pick⟩:=atStrength held big
+  refine ⟨axis,ha,init,h₀,upper,lower,hl,stage,hh₁,columnPrice,cp,fund,fp,hist,fees,bill,bp,?_⟩
   intro ratioCap pr ampCap pa
   obtain ⟨τ,ht,τunder,t,hts,maxA,pm,under,fee,pf,get⟩:=pick ratioCap pr ampCap pa
   refine ⟨τ,ht,τunder,t,hts,maxA,pm,under,fee,pf,?_⟩
@@ -1033,8 +1033,8 @@ theorem elect_original_measured_polar_history (shapeOrder : ℕ)
   obtain ⟨U,rooms,charge,hhit,minimum,hmin,select⟩ := atRequest requested positive
   refine ⟨U,rooms,charge,hhit,minimum,hmin,?_⟩
   intro held large
-  obtain ⟨axis,xa,R,hR,B,a,ha,P,hP,col,hc,fund,hf,hist,fees,bill,hb,pick⟩ := select held large
-  refine ⟨axis,xa,R,hR,B,a,ha,P,hP,col,hc,fund,hf,hist,fees,bill,hb,?_⟩
+  obtain ⟨axis,xa,R,hR,B,a,ha,P,hP,columnPrice,hc,fund,hf,hist,fees,bill,hb,pick⟩ := select held large
+  refine ⟨axis,xa,R,hR,B,a,ha,P,hP,columnPrice,hc,fund,hf,hist,fees,bill,hb,?_⟩
   intro ratioCap hcap amplitudeCap htop
   obtain ⟨τ,hτ,tr,t,ht,maximum,hmax,atop,fee,hfee,graph⟩ := pick ratioCap hcap amplitudeCap htop
   refine ⟨τ,hτ,tr,t,ht,maximum,hmax,atop,fee,hfee,?_⟩
