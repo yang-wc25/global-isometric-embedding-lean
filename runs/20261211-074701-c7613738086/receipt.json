@@ -1,0 +1,107 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-2-1796975221171",
+  "timestamp_utc": "2026-12-11T07:48:28Z",
+  "commit_sha": "1e6a7de22de5fcf33a150c5947c3e65e7f8c28b8",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 9,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.CarriedTerminalPacket"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.terminalGraphSeed",
+    "CriticalEmbedding.Endpoint.realizedTerminalSplit",
+    "CriticalEmbedding.Endpoint.realizedTerminalSplit_apply",
+    "CriticalEmbedding.Endpoint.terminalWeakInclusion",
+    "CriticalEmbedding.Endpoint.terminalWeakReader",
+    "CriticalEmbedding.Endpoint.terminalNamedAxis",
+    "CriticalEmbedding.Endpoint.terminalWeak_named",
+    "CriticalEmbedding.Endpoint.terminalNamedAxis_inner",
+    "CriticalEmbedding.Endpoint.terminalNamedAxis_norm",
+    "CriticalEmbedding.Endpoint.terminalNamedAxes_orthonormal",
+    "CriticalEmbedding.Endpoint.carriedMainPacket",
+    "CriticalEmbedding.Endpoint.carriedMainPacket_phase",
+    "CriticalEmbedding.Endpoint.carriedMainPacket_first",
+    "CriticalEmbedding.Endpoint.carriedMainPacket_position",
+    "CriticalEmbedding.Endpoint.carriedMainPacket_accel_fixed",
+    "CriticalEmbedding.Endpoint.carriedMainPacket_shape",
+    "CriticalEmbedding.Endpoint.carriedMainPacket_installedAcceleration",
+    "CriticalEmbedding.Endpoint.terminalCopyRegion",
+    "CriticalEmbedding.Endpoint.terminalCopyRegion_open",
+    "CriticalEmbedding.Endpoint.exists_terminal_copy_partitions",
+    "CriticalEmbedding.Endpoint.terminalPaid_copy_at",
+    "CriticalEmbedding.Endpoint.terminalPaid_switch_band",
+    "CriticalEmbedding.Endpoint.terminalSlotSwitch",
+    "CriticalEmbedding.Endpoint.terminalSlotSwitch_ordinary",
+    "CriticalEmbedding.Endpoint.terminalSlotSwitch_pulse",
+    "CriticalEmbedding.Endpoint.terminalSiteRegion",
+    "CriticalEmbedding.Endpoint.terminalSiteRegion_open",
+    "CriticalEmbedding.Endpoint.carriedTerminalWindow",
+    "CriticalEmbedding.Endpoint.carriedTerminalWindow_perpendicular",
+    "CriticalEmbedding.Endpoint.carriedTerminalWindow_displacement",
+    "CriticalEmbedding.Endpoint.terminalHistoryPhase",
+    "CriticalEmbedding.Endpoint.terminalHistoryStrength",
+    "CriticalEmbedding.Endpoint.realizedGraphTerminalWindow",
+    "CriticalEmbedding.Endpoint.carriedTerminalSpray_energy_and_reading",
+    "CriticalEmbedding.Endpoint.exists_carriedTerminal_buffers",
+    "CriticalEmbedding.Endpoint.carriedTerminalWindow_material_perpendicular",
+    "CriticalEmbedding.Endpoint.terminalOptionSlot",
+    "CriticalEmbedding.Endpoint.graphRegisteredResidual",
+    "CriticalEmbedding.Endpoint.graphRegisteredResidual_apply",
+    "CriticalEmbedding.Endpoint.realizedTerminalSplit_registeredWeak",
+    "CriticalEmbedding.Endpoint.pulseK_carried_norm",
+    "CriticalEmbedding.Endpoint.pulseK_strength_history_eq",
+    "CriticalEmbedding.Endpoint.carriedRecipeReader",
+    "CriticalEmbedding.Endpoint.realizedGraphTerminal_projections"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/CarriedTerminalPacket.lean": {
+      "bytes": 57625,
+      "git_blob_sha": "75983df55fdeb5342c53089c97329aa0ec6a103e"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.CarriedTerminalPacket",
+      "exit_code": 0,
+      "duration_sec": 62.96,
+      "output_bytes": 2181307
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 6.9,
+      "output_bytes": 66959
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 124.26
+}
