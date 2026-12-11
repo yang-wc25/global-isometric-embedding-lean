@@ -73,16 +73,16 @@ private def vertexSegment (k : ℕ) :
     continuous_subtype_val.comp continuous_fst
   have one : Continuous (fun _ : unitInterval × StdSimplex ℝ (Fin (k+1)) => (1:ℝ)) := continuous_const
   have fixed : Continuous (fun _ : unitInterval × StdSimplex ℝ (Fin (k+1)) => v.weights i) := continuous_const
-  simpa only [Function.comp_apply,standardPoint_weights,w] using
-    ((one.sub t).mul fixed).add
+  simp only [Function.comp_apply,standardPoint_weights,w]
+  exact ((one.sub t).mul fixed).add
       (t.mul ((StdSimplex.continuous_weights_apply ℝ i).comp continuous_snd))
 
 private theorem vertexSegment_weights (k : ℕ) (t : unitInterval)
     (x : StdSimplex ℝ (Fin (k+1))) (i : Fin (k+1)) :
     (vertexSegment k (t,x)).weights i=
       (1-(t:ℝ))*(StdSimplex.single (0 : Fin (k+1)) : StdSimplex ℝ (Fin (k+1))).weights i+
-        (t:ℝ)*x.weights i :=
-  standardPoint_weights _ _ _ _ _
+        (t:ℝ)*x.weights i := by
+  simp [vertexSegment,standardPoint_weights]
 
 def standardContraction (k : ℕ) : TopCat.Homotopy
     (TopCat.ofHom (ContinuousMap.const (Standard k) (StdSimplex.single 0))) (𝟙 (Standard k)) where
@@ -129,6 +129,7 @@ def lift (c k : ℕ) (t : ModelChain Y c k) (B : TopCat.{0}) :
 theorem lift_atom (c k : ℕ) (t : ModelChain Y c k) (B : TopCat.{0}) (σ : Simplex B k) :
     lift Y c k t B (atom σ)=(relativeMap (tubeArrow Y (simplexArrow σ))).f (c+k) t := by
   simp [lift,atom]
+  exact one_smul ℤ _
 
 theorem lift_natural (c k : ℕ) (t : ModelChain Y c k) {B D : TopCat.{0}} (f : B ⟶ D)
     (z : SingularChain B k) : lift Y c k t D (push f k z)=
@@ -164,7 +165,9 @@ theorem lift_boundary (c k : ℕ) (lower : ModelChain Y c k) (upper : ModelChain
   let f := simplexArrow σ
   change (relative (NormalTube Y B)).d (c+k+1) (c+k) (lift Y c (k+1) upper B (atom σ))=
     lift Y c k lower B (differential B k (atom σ))
-  rw [lift_atom,relative_boundary,faces]
+  rw [lift_atom]
+  refine (relative_boundary (tubeArrow Y f) (c+k) upper).trans ?_
+  rw [faces]
   change (relativeMap (tubeArrow Y f)).f (c+k) (lift Y c k lower _
     (differential _ k (atom (modelSimplex (k+1)))))=_
   rw [← lift_natural,push_differential,push_atom,post_model]
@@ -177,10 +180,15 @@ theorem project_first (c : ℕ) (h : Group (LocalRelativeHomology.normalPair Y) 
     (B : TopCat.{0}) (σ : Simplex B 0) :
     (relativeMap (projection B (deletedNormal Y))).f c (lift Y c 0 (firstCycle Y c h).val B (atom σ))=
       (representative h).val := by
-  rw [lift_atom,← relative_comp_apply,tubeArrow_project]
+  rw [lift_atom]
+  refine (relative_comp_apply (tubeArrow Y (simplexArrow σ))
+    (projection B (deletedNormal Y)) c (firstCycle Y c h).val).symm.trans ?_
+  rw [tubeArrow_project]
   change (relativeMap (projection (Standard 0) (deletedNormal Y))).f c
     ((relativeMap (insertion (Standard 0) (deletedNormal Y) (StdSimplex.single 0))).f c (representative h).val)=_
-  rw [← relative_comp_apply,insert_project,relativeMap_id]
+  refine (relative_comp_apply (insertion (Standard 0) (deletedNormal Y) (StdSimplex.single 0))
+    (projection (Standard 0) (deletedNormal Y)) c (representative h).val).symm.trans ?_
+  rw [insert_project,relativeMap_id]
   rfl
 
 theorem first_closed (c : ℕ) (h : Group (LocalRelativeHomology.normalPair Y) c)
@@ -212,6 +220,8 @@ theorem first_filling (c : ℕ) (h : Group (LocalRelativeHomology.normalPair Y) 
     rw [differential_atom,Fin.sum_univ_two]
     simp only [map_add,map_zsmul,p,project_first]
     norm_num
+    change (1 : ℤ) • (representative h).val + (-1 : ℤ) • (representative h).val = 0
+    rw [← add_smul,add_neg_cancel,zero_smul]
   have killed : send p c z=0 := Subtype.ext proj
   have inj : Injective ((LocalRelativeHomology.integral c).map p) :=
     (ModuleCat.mono_iff_injective (standardProjectionIso Y 1 c).hom).mp inferInstance
@@ -240,9 +250,7 @@ theorem higher_filling (c : ℕ) (pos : 0<c) (dim : Module.finrank ℝ Y=c) (k :
     change (relative (NormalTube Y B)).d (c+k+1) (c+k)
       (lift Y c (k+1) a.upper B (differential B (k+1) (atom (modelSimplex (k+2)))))=0
     rw [lift_boundary Y c k a.lower a.upper a.faces,differential_squared,map_zero]
-  let z : Cycle (NormalTube Y B) (c+k+1) := ⟨w,by
-    change (relative (NormalTube Y B)).d (c+k+1) (c+k+1-1) w=0
-    simpa only [Nat.add_sub_cancel] using closed⟩
+  let z : Cycle (NormalTube Y B) (c+k+1) := ⟨w,closed⟩
   have vanish := NormalHomologyDegrees.original_off Y c pos dim (c+k+1) (by omega)
   exact fill_of_vanishing _ _ (IsZero.of_iso vanish (standardProjectionIso Y (k+2) (c+k+1))) z
 
@@ -253,9 +261,8 @@ def advance (c : ℕ) (pos : 0<c) (dim : Module.finrank ℝ Y=c) (k : ℕ) (a : 
   faces := (higher_filling Y c pos dim k a).choose_spec
 
 def sequence (c : ℕ) (pos : 0<c) (dim : Module.finrank ℝ Y=c)
-    (h : Group (LocalRelativeHomology.normalPair Y) c) : (k : ℕ) → Neighbors Y c k
-  | 0 => initial Y c h
-  | k+1 => advance Y c pos dim k (sequence c pos dim h k)
+    (h : Group (LocalRelativeHomology.normalPair Y) c) : (k : ℕ) → Neighbors Y c k :=
+  Nat.rec (motive := fun k => Neighbors Y c k) (initial Y c h) (advance Y c pos dim)
 
 def fundamental (c : ℕ) (pos : 0<c) (dim : Module.finrank ℝ Y=c)
     (h : Group (LocalRelativeHomology.normalPair Y) c) (k : ℕ) : ModelChain Y c k :=
@@ -272,7 +279,9 @@ theorem fundamental_read (c : ℕ) (pos : 0<c) (dim : Module.finrank ℝ Y=c)
     classOf (NormalTube Y (Standard 0)) c (firstCycle Y c h)=
       (LocalRelativeHomology.integral c).map
         (insertion (Standard 0) (deletedNormal Y) (StdSimplex.single 0)) h := by
-  rw [firstCycle,classOf_send,representative_read]
+  rw [firstCycle,classOf_send]
+  exact congrArg ((LocalRelativeHomology.integral c).map
+    (insertion (Standard 0) (deletedNormal Y) (StdSimplex.single 0))) (representative_read h)
 
 theorem fundamental_zero (c : ℕ) (pos : 0<c) (dim : Module.finrank ℝ Y=c)
     (h : Group (LocalRelativeHomology.normalPair Y) c) : fundamental Y c pos dim h 0=(firstCycle Y c h).val := rfl
