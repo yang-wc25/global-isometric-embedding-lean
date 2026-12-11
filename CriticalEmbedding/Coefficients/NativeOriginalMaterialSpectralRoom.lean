@@ -3508,7 +3508,7 @@ def spatialRowJetScale {X A : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
 private theorem spatialRowJetScale_power {X A : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup A] [NormedSpace ℝ A] (row : X→A) (x : X) (order i : ℕ)
-    (pos : 1≤i) (hi : i≤order) :
+    (pos : 1 ≤ i) (hi : i≤order) :
     ‖iteratedFDeriv ℝ i row x‖≤(spatialRowJetScale row x order)^i := by
   let d := spatialRowJetScale row x order
   have one : 1≤d := le_max_left _ _
@@ -3545,7 +3545,7 @@ theorem spatial_operator_comp_price {X A B : Type*}
   have outer (i : ℕ) (hi : i≤k) : ‖iteratedFDerivWithin ℝ i op U (row x)‖≤price := by
     rw [iteratedFDerivWithin_of_isOpen i openU hr]
     exact fees i hi
-  have inner (i : ℕ) (pos : 1≤i) (hi : i≤k) :
+  have inner (i : ℕ) (pos : 1 ≤ i) (hi : i≤k) :
       ‖iteratedFDerivWithin ℝ i row V x‖≤(spatialRowJetScale row x order)^i := by
     rw [iteratedFDerivWithin_of_isOpen i ov hv]
     exact spatialRowJetScale_power row x order i pos (hi.trans hk)
@@ -3781,7 +3781,7 @@ theorem FullMeanReaderJetPrice.spatial_demand_parts {X : Type*} [NormedAddCommGr
   have bound := (FullMeanReaderJetPrice.spatial metric positive row demand opened sr sd x hx J K hR hP k hk).2.2.2
   refine ⟨eq_sub_iff_add_eq.mp identity,?_,bound⟩
   rw [identity]
-  exact (norm_sub_le _ _).trans (add_le_add_left bound _)
+  exact (norm_sub_le _ _).trans (add_le_add le_rfl bound)
 
 /-- The two full demands of a spatially weighted chart are priced with
 the same previously bought K. All derivatives of its actual local weight
@@ -4046,7 +4046,7 @@ theorem weighted_affine_output_row {X E Y : Type*}
     _ = fee0+(if 1∈Finset.range (k+1) then fee1 else 0) := by
       simp [Finset.sum_add_distrib]
     _ ≤ fee0+fee1 := by
-      apply add_le_add_left
+      refine add_le_add le_rfl ?_
       split
       · exact le_rfl
       · dsimp [fee1]; positivity
@@ -4055,7 +4055,7 @@ theorem weighted_affine_output_row {X E Y : Type*}
         mul_le_mul_of_nonneg_right (by exact_mod_cast hk) hΛ
       calc
         _ = (1+Λ+(k:ℝ)*Λ)*R := by dsimp [fee0,fee1]; ring
-        _ ≤ (1+Λ+(J:ℝ)*Λ)*R := mul_le_mul_of_nonneg_right (add_le_add_left bigger _) hR
+        _ ≤ (1+Λ+(J:ℝ)*Λ)*R := mul_le_mul_of_nonneg_right (add_le_add le_rfl bigger) hR
         _ = _ := by ring
 
 /-- A calibrated row determines the entire affine slope via the right inverse
@@ -4177,7 +4177,7 @@ theorem exists_weighted_frozen_projection_price (n₁ p₁ J : ℕ) (a P : ℝ) 
   have op (i : ℕ) (hi : i≤k) : ‖iteratedFDeriv ℝ i proj ((A ∘ φ) 0)‖≤total := by
     rw [comp_apply,center]
     exact (bound i _ atA).trans (term (hi.trans hk))
-  have jet (i : ℕ) (pos : 1≤i) (hi : i≤k) : ‖iteratedFDeriv ℝ i (A ∘ φ) 0‖≤H^i := by
+  have jet (i : ℕ) (pos : 1 ≤ i) (hi : i≤k) : ‖iteratedFDeriv ℝ i (A ∘ φ) 0‖≤H^i := by
     have paid := bounded_material_dilated_jet A hx budget i (hi.trans hk)
     have step : H≤H^i := by simpa only [pow_one] using (pow_le_pow_right₀ hH pos)
     exact paid.trans ((le_add_of_nonneg_left zero_le_one : P≤H).trans step)
@@ -4209,7 +4209,7 @@ theorem frozen_normal_shape_row_budget {n₁ p₁ J : ℕ} {Ω B : Set (E n₁)}
     (opened : IsOpen Ω) (inside : B⊆Ω) (v : {s : ℝ // 0<s}) (σ : ℝ)
     (F : E n₁ → E p₁) (sf : ContDiffOn ℝ ∞ F Ω) (u : E p₁) {C H : ℝ} (hH : 0≤H)
     (projector : JetBudget J v Ω B (fun z => (firstJetNormal (fderiv ℝ F z)).starProjection) C)
-    (curvature : ∀ k≤J,∀ z∈B,(v:ℝ)^k*(|σ⁻¹|*‖iteratedFDeriv ℝ (k+2) F z‖)≤H) :
+    (curvature : ∀ k≤J,∀ z∈B,(v:ℝ)^k*(|σ⁻¹| * ‖iteratedFDeriv ℝ (k+2) F z‖)≤H) :
     JetBudget J v Ω B (NewBatch09.normalizedNormalShapeRow σ F
       (fun z => (firstJetNormal (fderiv ℝ F z)).starProjection u)) (2^J*(‖u‖*C)*H) := by
   let ν := fun z => (firstJetNormal (fderiv ℝ F z)).starProjection u
@@ -4261,7 +4261,7 @@ theorem exists_frozen_material_row_budget {n₁ p₁ q₁ : ℕ} {S : Type*}
     ∃ C>0,∀ (v : {s:ℝ // 0<s}) (Ω B : Set (E n₁)) (op : IsOpen Ω) (inside : B⊆Ω)
       (F : E n₁ → E p₁), ContDiffOn ℝ ∞ F Ω → (∀ z∈Ω,Injective (fderiv ℝ F z)) →
       (∀ z∈B,∀ t:E n₁,a*‖t‖≤‖fderiv ℝ F z t‖) → WeightedJetBound J v B (fderiv ℝ F) P →
-      ∀ (σ H : ℝ), 0≤H → (∀ k≤J,∀ z∈B,(v:ℝ)^k*(|σ⁻¹|*‖iteratedFDeriv ℝ (k+2) F z‖)≤H) →
+      ∀ (σ H : ℝ), 0≤H → (∀ k≤J,∀ z∈B,(v:ℝ)^k*(|σ⁻¹| * ‖iteratedFDeriv ℝ (k+2) F z‖)≤H) →
       ∀ (U : E q₁ →L[ℝ] E p₁) (G : ℝ), ‖U‖ ≤ G →
       let ref := fun z => (firstJetNormal (fderiv ℝ F z)).starProjection.comp U
       let id₀ := fun _ : E n₁ => ContinuousLinearMap.id ℝ (E q₁)
@@ -4339,7 +4339,7 @@ theorem exists_calibrated_material_row_price {n₁ p₁ q₁ : ℕ} {S : Type*}
     ∃ C>0,∀ (v : {s:ℝ // 0<s}) (Ω B : Set (E n₁)) (op : IsOpen Ω) (inside : B⊆Ω)
       (F : E n₁→E p₁), ContDiffOn ℝ ∞ F Ω → (∀ z∈Ω,Injective (fderiv ℝ F z)) →
       (∀ z∈B,∀ t:E n₁,a*‖t‖≤‖fderiv ℝ F z t‖) → WeightedJetBound I v B (fderiv ℝ F) P →
-      ∀ (σ H : ℝ), 0≤H → (∀ k≤I,∀ z∈B,(v:ℝ)^k*(|σ⁻¹|*‖iteratedFDeriv ℝ (k+2) F z‖)≤H) →
+      ∀ (σ H : ℝ), 0≤H → (∀ k≤I,∀ z∈B,(v:ℝ)^k*(|σ⁻¹| * ‖iteratedFDeriv ℝ (k+2) F z‖)≤H) →
       ∀ (U : E q₁→L[ℝ]E p₁) (G : ℝ), ‖U‖≤G →
       let ref := fun z => (firstJetNormal (fderiv ℝ F z)).starProjection.comp U
       let id₀ := fun _ : E n₁ => ContinuousLinearMap.id ℝ (E q₁)
@@ -4635,7 +4635,7 @@ theorem normalized_native_shape_budget_at_source_order {n₁ : ℕ} {X₁ ι₁ 
     let T := fderiv ℝ fn
     let P := max L 1
     (∀ x∈B,T x∈firstJets L α) ∧ WeightedJetBound m v B T P ∧
-    (∀ k≤m,∀ x∈B,(v:ℝ)^k*(|μ⁻¹|*‖iteratedFDeriv ℝ (k+2) fn x‖)≤|μ⁻¹|*P) := by
+    (∀ k≤m,∀ x∈B,(v:ℝ)^k*(|μ⁻¹| * ‖iteratedFDeriv ℝ (k+2) fn x‖)≤|μ⁻¹| * P) := by
   intro w σ current demand native pair Fbar fn T P
   have tables := paid.native_source small
   have atSample (x : E n₁) (hx : x∈B) := tables.2.2 i x (observed hx)
@@ -4661,7 +4661,7 @@ theorem normalized_native_shape_budget_at_source_order {n₁ : ℕ} {X₁ ι₁ 
     have h : (v:ℝ)^k*‖iteratedFDeriv ℝ (k+2) fn x‖ ≤ P := by
       simpa only [T,norm_iteratedFDeriv_fderiv,Nat.add_sub_cancel] using fromTable
     calc
-      _ = |μ⁻¹|*((v:ℝ)^k*‖iteratedFDeriv ℝ (k+2) fn x‖) := by ring
+      _ = |μ⁻¹| * ((v:ℝ)^k*‖iteratedFDeriv ℝ (k+2) fn x‖) := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_left h (abs_nonneg _)
 
 /-- The analytic comparison already contains the correction-order table through the next
@@ -4716,7 +4716,7 @@ theorem normalized_native_shape_budget_of_low_or_width {n₁ : ℕ} {X₁ ι₁ 
     let T := fderiv ℝ fn
     let P := max L 1
     (∀ x∈B,T x∈firstJets L α) ∧ WeightedJetBound m v B T P ∧
-    (∀ k≤m,∀ x∈B,(v:ℝ)^k*(|μ⁻¹|*‖iteratedFDeriv ℝ (k+2) fn x‖)≤|μ⁻¹|*P) :=
+    (∀ k≤m,∀ x∈B,(v:ℝ)^k*(|μ⁻¹| * ‖iteratedFDeriv ℝ (k+2) fn x‖)≤|μ⁻¹| * P) :=
   normalized_native_shape_budget_at_source_order atlas c s small blocks g F μ L α low stage state
     _ (analytic_correction_order_at_exit analytic) m grade v unit fit i B observed
 
@@ -4742,7 +4742,7 @@ theorem normalized_native_shape_budget {n₁ : ℕ} {X₁ ι₁ : Type*}
     let T := fderiv ℝ fn
     let P := max L 1
     (∀ x∈B,T x∈firstJets L α) ∧ WeightedJetBound m v B T P ∧
-    (∀ k≤m,∀ x∈B,(v:ℝ)^k*(|μ⁻¹|*‖iteratedFDeriv ℝ (k+2) fn x‖)≤|μ⁻¹|*P) :=
+    (∀ k≤m,∀ x∈B,(v:ℝ)^k*(|μ⁻¹| * ‖iteratedFDeriv ℝ (k+2) fn x‖)≤|μ⁻¹| * P) :=
   normalized_native_shape_budget_of_low_or_width atlas c s small blocks g F μ L α low stage state
     analytic m grade v unit (Or.inr fit) i B observed
 
@@ -4858,7 +4858,7 @@ theorem terminalHeldStrength_norm_floor {n₁ p₁ q₁ : ℕ}
     change inner ℝ v (inner ℝ (b i) v • (frame.gain C i y • b i))=_
     rw [real_inner_smul_right,real_inner_smul_right,real_inner_comm v (b i),Real.norm_eq_abs,sq_abs]
     ring
-  have floor : C⁻¹*‖v‖^2≤inner ℝ v (G v) := by
+  have floor : C⁻¹*‖v‖^2 ≤ inner ℝ v (G v) := by
     rw [read,←b.sum_sq_norm_inner_right v,Finset.mul_sum]
     exact Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_right (gain i) (sq_nonneg _)
   have bound := floor.trans (real_inner_le_norm v (G v))
@@ -5212,20 +5212,20 @@ theorem normalized_native_shape_next_order {n₁:ℕ} {X₁ ι₁:Type*}
     let P := max L 1
     (∀ x∈S,fderiv ℝ fn x∈firstJets L α) ∧
     WeightedJetBound (J+1) w S (fderiv ℝ fn) P ∧
-    (∀ k≤J+1,∀ x∈S,(w:ℝ)^k*(|μ⁻¹|*‖iteratedFDeriv ℝ (k+2) fn x‖)≤|μ⁻¹|*P) ∧
+    (∀ k≤J+1,∀ x∈S,(w:ℝ)^k*(|μ⁻¹| * ‖iteratedFDeriv ℝ (k+2) fn x‖)≤|μ⁻¹| * P) ∧
     ∀ v:{r:ℝ // 0<r},∀ k≤J,∀ x∈S,
-      (v:ℝ)^k*(|μ⁻¹|*‖iteratedFDeriv ℝ (k+3) fn x‖)≤
-        ((v:ℝ)/(w:ℝ))^k*((|μ⁻¹|*P)/(w:ℝ)) := by
+      (v:ℝ)^k*(|μ⁻¹| * ‖iteratedFDeriv ℝ (k+3) fn x‖)≤
+        ((v:ℝ)/(w:ℝ))^k*((|μ⁻¹| * P)/(w:ℝ)) := by
   intro β σ current T₀ native pair Fbar fn P
   obtain ⟨first,slopes,curvature⟩ := normalized_native_shape_budget atlas c s small blocks g F μ L α
     low stage state analytic (J+1) grade w unit fit i S observed
   refine ⟨first,slopes,curvature,?_⟩
   intro v k hk x hx
   have price := curvature (k+1) (Nat.add_le_add_right hk 1) x hx
-  change (w:ℝ)^(k+1)*(|μ⁻¹|*‖iteratedFDeriv ℝ (k+3) fn x‖)≤|μ⁻¹|*P at price
+  change (w:ℝ)^(k+1)*(|μ⁻¹| * ‖iteratedFDeriv ℝ (k+3) fn x‖)≤|μ⁻¹| * P at price
   calc
     _ = ((v:ℝ)/(w:ℝ))^k*
-        (((w:ℝ)^(k+1)*(|μ⁻¹|*‖iteratedFDeriv ℝ (k+3) fn x‖))/(w:ℝ)) := by
+        (((w:ℝ)^(k+1)*(|μ⁻¹| * ‖iteratedFDeriv ℝ (k+3) fn x‖))/(w:ℝ)) := by
           rw [div_pow,pow_succ]
           field_simp [w.property.ne'] <;> ring
     _ ≤ _ := mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right price w.property.le)
@@ -5258,8 +5258,8 @@ theorem normalized_native_curvature_on_squared_scale {n₁:ℕ} {X₁ ι₁:Type
     (∀ x∈S,fderiv ℝ fn x∈firstJets L α) ∧
     ∀ v:{r:ℝ // 0<r},(v:ℝ)≤w^2 →
       WeightedJetBound (J+1) v S (fderiv ℝ fn) P ∧
-      (∀ k≤J+1,∀ x∈S,(v:ℝ)^k*(|μ⁻¹|*‖iteratedFDeriv ℝ (k+2) fn x‖)≤|μ⁻¹|*P) ∧
-      ∀ k≤J,∀ x∈S,(v:ℝ)^k*(|μ⁻¹|*‖iteratedFDeriv ℝ (k+3) fn x‖)≤|μ⁻¹|*P := by
+      (∀ k≤J+1,∀ x∈S,(v:ℝ)^k*(|μ⁻¹| * ‖iteratedFDeriv ℝ (k+2) fn x‖)≤|μ⁻¹| * P) ∧
+      ∀ k≤J,∀ x∈S,(v:ℝ)^k*(|μ⁻¹| * ‖iteratedFDeriv ℝ (k+3) fn x‖)≤|μ⁻¹| * P := by
   intro β σ current T₀ native pair Fbar fn P w
   have βpos : 0<β := by
     dsimp only [β]
@@ -5296,10 +5296,10 @@ theorem normalized_native_curvature_on_squared_scale {n₁:ℕ} {X₁ ι₁:Type
       (show ((v:ℝ)/w)^(l+1)≤(v:ℝ)/w by
         simpa only [pow_one] using
           pow_le_pow_of_le_one nonneg (ratio.trans wone) (Nat.succ_le_succ (Nat.zero_le l))).trans ratio
-    have Hpos : 0≤|μ⁻¹|*P := mul_nonneg (abs_nonneg _) (zero_le_one.trans (le_max_right _ _))
+    have Hpos : 0≤|μ⁻¹| * P := mul_nonneg (abs_nonneg _) (zero_le_one.trans (le_max_right _ _))
     calc
-      _ ≤ ((v:ℝ)/w)^(l+1)*((|μ⁻¹|*P)/w) := third v (l+1) hk x hx
-      _ ≤ w*((|μ⁻¹|*P)/w) := mul_le_mul_of_nonneg_right power (div_nonneg Hpos wpos.le)
+      _ ≤ ((v:ℝ)/w)^(l+1)*((|μ⁻¹| * P)/w) := third v (l+1) hk x hx
+      _ ≤ w*((|μ⁻¹| * P)/w) := mul_le_mul_of_nonneg_right power (div_nonneg Hpos wpos.le)
       _ = _ := by field_simp [wpos.ne'] <;> ring
 
 /-- A terminal length may be prescribed before this test is applied.
@@ -5321,7 +5321,7 @@ theorem spatial_row_pair_at_prescribed_scale {X S T:Type*}
   have step : R≤R/(w:ℝ) := (le_div_iff₀ w.property).mpr (by
     simpa only [mul_one] using mul_le_mul_of_nonneg_left unit hR)
   have valueFee : (t:ℝ)*(1+R)≤η*(w:ℝ) :=
-    (mul_le_mul_of_nonneg_left (add_le_add_left step 1) t.property.le).trans fee
+    (mul_le_mul_of_nonneg_left (add_le_add (le_refl (1 : ℝ)) step) t.property.le).trans fee
   have room₀ : (t:ℝ)≤min d (min (w:ℝ) (η*(w:ℝ)/(1+R))) :=
     le_min inside (le_min smaller ((le_div_iff₀ (by linarith : 0<1+R)).mpr valueFee))
   have loss : 0≤R/(w:ℝ) := div_nonneg hR w.property.le
@@ -5341,7 +5341,7 @@ theorem spatial_squared_width_fee {t w η R:ℝ} (positive:0<w) (unit:w≤1) (ht
   apply (mul_le_mul_iff_of_pos_right positive).mp
   calc
     t*(1+R/w)*w = t*(w+R) := by field_simp [positive.ne'] <;> ring
-    _ ≤ t*(1+R) := mul_le_mul_of_nonneg_left (add_le_add_right unit R) ht
+    _ ≤ t*(1+R) := mul_le_mul_of_nonneg_left (add_le_add unit (le_refl R)) ht
     _ ≤ η*w^2 := paid
     _ = η*w*w := by ring
 
@@ -5478,7 +5478,7 @@ theorem native_intermediate_material_jets {n₁:ℕ} {Y:Type*} [NormedAddCommGro
       _ ≤ _ := mul_le_mul_of_nonneg_left (kernelDerivative_L1_le_gainConstant volume K hj) hL
   have price₁ : (w:ℝ)^j*‖iteratedFDeriv ℝ j f₀ x-iteratedFDeriv ℝ j u x‖≤
       B*kernelTailConstant volume K (m+1) := by
-    let mom := ∫ y,|K y|*‖y‖^(m+1)
+    let mom := ∫ y,|K y| * ‖y‖^(m+1)
     calc
       _ ≤ (w:ℝ)^j*((B/weight*|(w:ℝ)|^(m+1)/(m.factorial:ℝ))*mom) :=
         mul_le_mul_of_nonneg_left error sj
@@ -5525,10 +5525,10 @@ theorem normalized_native_curvature_on_feedback_bands {n₁:ℕ} {X₁ ι₁:Typ
     let price := P*kernelGainConstant volume K J + kernelTailConstant volume K 512
     ∀ (U V:Set (E n₁)),IsOpen U → IsOpen V → V⊆A.observationSet c s i∩(native.chart i).target →
       (∀ y∈U,Metric.closedBall y u⊆V) →
-      (∀ k≤J,∀ y∈U,t^k*(|μ⁻¹|*‖iteratedFDeriv ℝ (k+3) fn y‖)≤|μ⁻¹|*price) ∧
+      (∀ k≤J,∀ y∈U,t^k*(|μ⁻¹| * ‖iteratedFDeriv ℝ (k+3) fn y‖)≤|μ⁻¹| * price) ∧
       ∀ η:ℝ,0<η →
-        h≤fixedSourceThreshold (|μ⁻¹|*price) (physicalFeedbackMargin stage-blockExponent stage/1024) η →
-        ∀ k≤J,0<k → ∀ y∈U,t^k*(|μ⁻¹|*‖iteratedFDeriv ℝ (k+3) fn y‖)≤η := by
+        h≤fixedSourceThreshold (|μ⁻¹| * price) (physicalFeedbackMargin stage-blockExponent stage/1024) η →
+        ∀ k≤J,0<k → ∀ y∈U,t^k*(|μ⁻¹| * ‖iteratedFDeriv ℝ (k+3) fn y‖)≤η := by
   intro h w u t σ current demand native pair Fbar fn P K price U V ou ov observed collar
   obtain ⟨hw,_,hu,_,ht,tu,hgain,fine,absorbed,threshold⟩ :=
     native_feedback_interpolation_window standard exp par x label
@@ -5563,15 +5563,15 @@ theorem normalized_native_curvature_on_feedback_bands {n₁:ℕ} {X₁ ι₁:Typ
   have bnd := native_intermediate_material_jets 511 J field U V ou ov smoothField
     ⟨u,hu⟩ collar P 1 hP zero_le_one val highest
   have paid : WeightedJetBound J ⟨u,hu⟩ U field price := by simpa only [one_mul] using bnd
-  have hf : 0≤|μ⁻¹|*price := mul_nonneg (abs_nonneg _) paid.1
+  have hf : 0≤|μ⁻¹| * price := mul_nonneg (abs_nonneg _) paid.1
   have ratio : t/u≤1 := (div_le_one hu).mpr tu
   have ratio₀ : 0≤t/u := div_nonneg ht.le hu.le
   have scaled (k:ℕ) (hk:k≤J) (y:E n₁) (hy:y∈U) :
-      t^k*(|μ⁻¹|*‖iteratedFDeriv ℝ (k+3) fn y‖)≤(t/u)^k*(|μ⁻¹|*price) := by
+      t^k*(|μ⁻¹| * ‖iteratedFDeriv ℝ (k+3) fn y‖)≤(t/u)^k*(|μ⁻¹| * price) := by
     have now : u^k*‖iteratedFDeriv ℝ (k+3) fn y‖≤price := by
       simpa only [field,norm_iteratedFDeriv_iteratedFDeriv] using paid.2 k hk y hy
     calc
-      _ = (t/u)^k*(|μ⁻¹|*(u^k*‖iteratedFDeriv ℝ (k+3) fn y‖)) := by
+      _ = (t/u)^k*(|μ⁻¹| * (u^k*‖iteratedFDeriv ℝ (k+3) fn y‖)) := by
         rw [div_pow]; field_simp [hu.ne'] <;> ring
       _ ≤ _ := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left now (abs_nonneg _)) (pow_nonneg ratio₀ _)
   refine ⟨?_,?_⟩
@@ -5582,7 +5582,7 @@ theorem normalized_native_curvature_on_feedback_bands {n₁:ℕ} {X₁ ι₁:Typ
     have pow : (t/u)^k≤t/u := by
       simpa only [pow_one] using pow_le_pow_of_le_one ratio₀ ratio positive
     exact (scaled k hk y hy).trans ((mul_le_mul_of_nonneg_right pow hf).trans
-      (by simpa only [mul_comm (|μ⁻¹|*price)] using threshold (|μ⁻¹|*price) hf η hη fit))
+      (by simpa only [mul_comm (|μ⁻¹| * price)] using threshold (|μ⁻¹| * price) hf η hη fit))
 
 
 /-- On the original finite polar cover, the gap from the one-eighth room
@@ -5657,7 +5657,7 @@ theorem FundedPolarChartCover.feedback_curvature_on_original_rooms {n₁ m₁:�
       let price := (max L 1)*kernelGainConstant volume K J+kernelTailConstant volume K 512
       let gain := physicalFeedbackMargin stage-blockExponent stage/1024
       let cap := min (fixedSourceThreshold 1 (blockExponent stage/1024) gap)
-        (fixedSourceThreshold (|μ⁻¹|*price) gain η)
+        (fixedSourceThreshold (|μ⁻¹| * price) gain η)
       0<cap ∧ ∀ (a:X₁),a∈rooms.centers → ∀ (c:ι₁→E n₁) (s:{r:ℝ // 0<r}) (small:(s:ℝ)≤1)
         (blocks:ℕ→TransferBlock) (g:Reference.Draft.Metric n₁ X₁) (F:X₁→E (criticalDim n₁))
         (α low:ℝ) (p:PhysicalIterationState (n:=n₁) (M:=X₁)),
@@ -5677,8 +5677,8 @@ theorem FundedPolarChartCover.feedback_curvature_on_original_rooms {n₁ m₁:�
           let Fbar := installedPosition F pair.1 σ
           let fn := nativePosition (Fbar ∘ ((A.chart i).symm : E n₁→X₁)) (c i) s
           let t := Real.sqrt (p.amplitude^x)
-          (∀ k≤J,∀ y∈U,t^k*(|μ⁻¹|*‖iteratedFDeriv ℝ (k+3) fn y‖)≤|μ⁻¹|*price) ∧
-          ∀ k≤J,0<k → ∀ y∈U,t^k*(|μ⁻¹|*‖iteratedFDeriv ℝ (k+3) fn y‖)≤η := by
+          (∀ k≤J,∀ y∈U,t^k*(|μ⁻¹| * ‖iteratedFDeriv ℝ (k+3) fn y‖)≤|μ⁻¹| * price) ∧
+          ∀ k≤J,0<k → ∀ y∈U,t^k*(|μ⁻¹| * ‖iteratedFDeriv ℝ (k+3) fn y‖)≤η := by
   obtain ⟨gap,hgap,room⟩ := rooms.native_interpolation_collars
   refine ⟨gap,hgap,?_⟩
   intro stage J μ L η hη K price gain cap
@@ -6407,7 +6407,7 @@ theorem exists_original_divided_terminal_price {Reg Lab₁ Donor Copy : Type*}
     rw [Finset.mul_sum]
     exact Finset.sum_congr rfl fun _ _=>by ring
   have cover : fixed.Covers aux:=by
-    refine ⟨mainSum.trans (add_le_add_left mainCap _),?_,le_rfl,
+    refine ⟨mainSum.trans (add_le_add le_rfl mainCap),?_,le_rfl,
       fun _=>le_rfl,?_,fun _=>le_rfl⟩
     · change tang.total≤1
       rwa [tangentSum]
@@ -7110,7 +7110,7 @@ theorem original_prefix_window_before_chart_grade {m₀ degrees:ℕ} {Idx:Type*}
     (data:Recipe M m₀ degrees)
     (phase:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data.phase i))
     (pulsePhase:ContMDiff IM 𝓘(ℝ,ℝ) ∞ data.pulsePhase) (J:ℕ)
-    (upper lower initPrice stagePrice:ℝ) (lowerPos:0<lower) (initNN:0≤initPrice) (stageNN:0≤stagePrice) :
+    (upper lower initPrice stagePrice:ℝ) (lowerPos:0<lower) (initNN:0 ≤ initPrice) (stageNN:0≤stagePrice) :
     ∃ H>0,∃ ratioCap>0,∀ (A τ:ℝ) (t:Fin (m₀+1)→ℝ),A∈Ioc 0 1 → τ∈Ioc 0 1 →
       τ≤ratioCap → (∀ i,t i∈Ioc 0 1) →
       ∀ (bank:InitialColumns M (criticalDim n) m₀ degrees) (F:M→E (criticalDim n)),
@@ -7179,7 +7179,7 @@ theorem original_prefix_window_before_chart_grade {m₀ degrees:ℕ} {Idx:Type*}
       ‖jet (native pre)-jet (native F)‖+‖jet (native F)‖:=by
     calc ‖jet out‖=‖((jet out-jet (native pre))+(jet (native pre)-jet (native F)))+jet (native F)‖:=by
            apply congrArg norm;abel
-         _≤_ := (norm_add_le _ _).trans (add_le_add_right (norm_add_le _ _) _)
+         _≤_ := (norm_add_le _ _).trans (add_le_add (norm_add_le _ _) le_rfl)
   have final:‖jet out-jet (native pre)‖≤B:=terminal
   exact triangle.trans (by linarith only [final,prefix,start])
 
@@ -7189,7 +7189,7 @@ theorem original_prefix_window_curvature {m₀ degrees:ℕ} {Idx:Type*} [Fintype
     (data:Recipe M m₀ degrees)
     (phase:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data.phase i))
     (pulsePhase:ContMDiff IM 𝓘(ℝ,ℝ) ∞ data.pulsePhase) (J:ℕ)
-    (upper lower initPrice stagePrice:ℝ) (lowerPos:0<lower) (initNN:0≤initPrice) (stageNN:0≤stagePrice) :
+    (upper lower initPrice stagePrice:ℝ) (lowerPos:0<lower) (initNN:0 ≤ initPrice) (stageNN:0≤stagePrice) :
     ∃ H>0,∃ ratioCap>0,∀ G:ℕ,J+1≤G →
       ∀ (A τ target err column:ℝ) (t:Fin (m₀+1)→ℝ),A∈Ioc 0 1 → τ∈Ioc 0 1 →
       τ≤ratioCap → (∀ i,t i∈Ioc 0 1) →
