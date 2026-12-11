@@ -404,7 +404,7 @@ open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
-section Patch
+section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
@@ -467,7 +467,7 @@ theorem MaterialKernelPatch.original_intrinsic_cubic_bad_charts
     (fun t ht => immersed t (inside ht)) (fun t ht => normed t (inside ht))
     (fun t ht => rank t (inside ht)) (fun t ht => schur t (inside ht))
 
-end Patch
+end MaterialPatchProofs
 
 #print axioms original_kernel_graph_analytic
 #print axioms actual_failure_iff_continued_minors

@@ -122,7 +122,7 @@ open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
-section Patch
+section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
@@ -337,7 +337,7 @@ theorem MaterialKernelPatch.ae_original_four_directions
   have bad := P.actual_bad_sample b piv planes frame coord q s hraw imm regs right indep left hSchur hbad
   exact avoid s hs (P.cubicCompression b q s.1 base imm) hraw readSecond bad
 
-end Patch
+end MaterialPatchProofs
 
 #print axioms MaterialKernelPatch.p03_kernel_graph
 #print axioms MaterialKernelPatch.actual_bad_sample

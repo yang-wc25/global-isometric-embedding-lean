@@ -188,7 +188,7 @@ open SignedPencilScratch MeasureTheory
 open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
-section Patch
+section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
@@ -245,7 +245,7 @@ theorem MaterialKernelPatch.ae_original_signed_groups_from_high_node
   exact elect_material_groups_on_plane W C₀ tail hC (RegSpace P s) pivot (P.cubicBeta s) (P.cubicMask s)
     L span a charts dimX dimW square symm double minrank τ sign G openG u base inside hu strict high onA onR
 
-end Patch
+end MaterialPatchProofs
 
 #print axioms signed_material_group_fees
 #print axioms signed_projective_sheet_immersed
