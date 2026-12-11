@@ -12,7 +12,9 @@ diagonal to obtain the actual field. Taylor expansion in the receiver
 produces a frozen finite polynomial and the separate physical remainder.
 -/
 noncomputable section
-open Set Filter Metric Matrix MvPolynomial Manifold Bundle
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+open Set Filter Metric Matrix MvPolynomial Manifold Bundle Module
 open GlobalEmbedding.Paper GlobalEmbedding.Offline
 open CriticalEmbedding.Correction.Phase1
 open scoped BigOperators ContDiff Topology Matrix ComplexOrder MatrixOrder Classical
@@ -21,6 +23,10 @@ open CriticalEmbedding.Endpoint.GaussianPrimary
 open CriticalEmbedding.Convergence CriticalEmbedding.Convergence.Smoothing CriticalEmbedding.Installation
 open CriticalEmbedding.Phase1 CriticalEmbedding.NewBatch06 CriticalEmbedding.SignedPencils.P04
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+@[reducible] private local instance nppmChartFormNorm (n : ℕ) : NormedAddCommGroup (ChartForm (E n)) :=
+  inferInstanceAs (NormedAddCommGroup (E n →L[ℝ] StrongDual ℝ (E n)))
+@[reducible] private local instance nppmChartFormSpace (n : ℕ) : NormedSpace ℝ (ChartForm (E n)) :=
+  inferInstanceAs (NormedSpace ℝ (E n →L[ℝ] StrongDual ℝ (E n)))
 set_option maxHeartbeats 1500000
 
 variable {n : ℕ}
@@ -36,23 +42,23 @@ section PhysicalPolynomial
 
 /-- Evaluate over the fixed coordinate box, including the constant
 monomial and the case of no coordinate directions. -/
-theorem eval_physical_box (D : ℕ) (f : Pol₀) (degree : f.totalDegree≤D) (y : Fin n → ℂ) :
-    eval y f=∑ b : Fin n → Fin (D+1),f.coeff (boundedMomentExponent D b)*∏ i,y i^(b i).val := by
+theorem eval_physical_box («D» : ℕ) (f : Pol₀) (degree : f.totalDegree≤«D») (y : Fin n → ℂ) :
+    eval y f=∑ b : Fin n → Fin («D»+1),f.coeff (boundedMomentExponent «D» b)*∏ i,y i^(b i).val := by
   classical
-  let e := boundedMomentExponent (σ:=Fin n) D
+  let e := boundedMomentExponent (σ:=Fin n) «D»
   let box := Finset.univ.image e
   let read (a : Fin n →₀ ℕ) := f.coeff a*∏ i,y i^a i
   have sub : f.support⊆box := by
     intro a ha
-    let b (i : Fin n) : Fin (D+1) := ⟨a i,Nat.lt_succ_of_le
+    let b (i : Fin n) : Fin («D»+1) := ⟨a i,Nat.lt_succ_of_le
       ((monomial_le_degreeOf i ha).trans ((degreeOf_le_totalDegree f i).trans degree))⟩
-    exact Finset.mem_image.mpr ⟨b,Finset.mem_univ _,Finsupp.ext fun i => boundedMomentExponent_apply D b i⟩
+    exact Finset.mem_image.mpr ⟨b,Finset.mem_univ _,Finsupp.ext fun i => boundedMomentExponent_apply «D» b i⟩
   calc
     _ = ∑ a∈f.support,read a := eval_eq' _ _
     _ = ∑ a∈box,read a := Finset.sum_subset sub (fun a _ off => by
       dsimp only [read]; rw [notMem_support_iff.mp off,zero_mul])
     _ = _ := by
-      rw [Finset.sum_image (fun a _ b _ h => boundedMomentExponent_injective D h)]
+      rw [Finset.sum_image (fun a _ b _ h => boundedMomentExponent_injective «D» h)]
       simp only [read,e,boundedMomentExponent_apply]
 
 /-- Real linear changes are substituted in the polynomial itself. Thus the
@@ -61,19 +67,19 @@ material point. -/
 def physicalVariable (A : Matrix I₀ I₀ ℝ) (i : Fin n) : Pol₀ :=
   ∑ l,C (A i l:ℂ)*X l
 
-def rebasePolynomial (D : ℕ) (A : Matrix I₀ I₀ ℝ) (f : Pol₀) : Pol₀ :=
-  ∑ b : Fin n → Fin (D+1),C (f.coeff (boundedMomentExponent D b))*
+def rebasePolynomial («D» : ℕ) (A : Matrix I₀ I₀ ℝ) (f : Pol₀) : Pol₀ :=
+  ∑ b : Fin n → Fin («D»+1),C (f.coeff (boundedMomentExponent «D» b))*
     ∏ i,(physicalVariable A i)^(b i).val
 
-theorem rebasePolynomial_eval (D : ℕ) (A : Matrix I₀ I₀ ℝ) (f : Pol₀) (degree : f.totalDegree≤D)
+theorem rebasePolynomial_eval («D» : ℕ) (A : Matrix I₀ I₀ ℝ) (f : Pol₀) (degree : f.totalDegree≤«D»)
     (x : X₀) :
-    eval (fun i => (x i:ℂ)) (rebasePolynomial D A f) =
+    eval (fun i => (x i:ℂ)) (rebasePolynomial «D» A f) =
       eval (fun i => ∑ l,(A i l:ℂ)*(x l:ℂ)) f := by
-  rw [eval_physical_box D f degree]
+  rw [eval_physical_box «D» f degree]
   simp only [rebasePolynomial,physicalVariable,map_sum,map_prod,map_pow,map_mul,eval_C,eval_X]
 
-theorem rebasePolynomial_degree (D : ℕ) (A : Matrix I₀ I₀ ℝ) (f : Pol₀) :
-    (rebasePolynomial D A f).totalDegree≤n*D := by
+theorem rebasePolynomial_degree («D» : ℕ) (A : Matrix I₀ I₀ ℝ) (f : Pol₀) :
+    (rebasePolynomial «D» A f).totalDegree≤n*«D» := by
   have lin (i : Fin n) : (physicalVariable A i).totalDegree≤1 := by
     apply totalDegree_finsetSum_le
     intro l _
@@ -84,7 +90,7 @@ theorem rebasePolynomial_degree (D : ℕ) (A : Matrix I₀ I₀ ℝ) (f : Pol₀
   rw [totalDegree_C,zero_add]
   apply (totalDegree_finsetProd Finset.univ _).trans
   calc
-    _ ≤ ∑ _i : Fin n,D := by
+    _ ≤ ∑ _i : Fin n,«D» := by
       apply Finset.sum_le_sum
       intro i _
       exact (totalDegree_pow _ _).trans ((Nat.mul_le_mul_left _ (lin i)).trans
@@ -93,7 +99,7 @@ theorem rebasePolynomial_degree (D : ℕ) (A : Matrix I₀ I₀ ℝ) (f : Pol₀
 
 private theorem smoothPolyC {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] {O : Set Z}
     {f : Z → ℂ} (reg : ContDiffOn ℝ ∞ f O) :
-    SmoothCoefficientsOn (ι:=Fin n) O (fun z => C (f z)) := by
+    SmoothCoefficientsOn («ι»:=Fin n) O (fun z => C (f z)) := by
   intro m
   by_cases zero : m=0
   · subst m
@@ -101,15 +107,15 @@ private theorem smoothPolyC {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ 
   · simpa [coeff_C,zero,Ne.symm zero] using (contDiffOn_const (s:=O) (c:=(0:ℂ)) : ContDiffOn ℝ ∞ _ O)
 
 theorem rebasePolynomial_smooth {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] (O : Set Z)
-    (D : ℕ) (A : Z → Matrix I₀ I₀ ℝ) (f : Z → Pol₀)
+    («D» : ℕ) (A : Z → Matrix I₀ I₀ ℝ) (f : Z → Pol₀)
     (reg : ∀ i l,ContDiffOn ℝ ∞ (fun z => A z i l) O) (sf : SmoothCoefficientsOn O f) :
-    SmoothCoefficientsOn O (fun z => rebasePolynomial D (A z) (f z)) := by
+    SmoothCoefficientsOn O (fun z => rebasePolynomial «D» (A z) (f z)) := by
   have variableSmooth (i : Fin n) : SmoothCoefficientsOn O (fun z => physicalVariable (A z) i) :=
     SmoothCoefficientsOn.sum Finset.univ _ (fun l _ =>
       (smoothPolyC (Complex.ofRealCLM.contDiff.comp_contDiffOn (reg i l))).mul (SmoothCoefficientsOn.const _))
   apply SmoothCoefficientsOn.sum Finset.univ
   intro b _
-  apply (smoothPolyC (sf (boundedMomentExponent D b))).mul
+  apply (smoothPolyC (sf (boundedMomentExponent «D» b))).mul
   have prod (T : Finset (Fin n)) : SmoothCoefficientsOn O (fun z => ∏ i∈T,(physicalVariable (A z) i)^(b i).val) := by
     induction T using Finset.induction_on with
     | empty => simpa using SmoothCoefficientsOn.const (Ω:=O) (1:Pol₀)
@@ -129,13 +135,13 @@ theorem normalizedPhysicalMatrix_read (H : Matrix I₀ I₀ ℂ) (hs : H.transpo
     exact Finset.sum_congr rfl fun l _ => mul_assoc _ _ _
   exact_mod_cast eq
 
-theorem eval_rebased_original_offset (D : ℕ) (H : Matrix I₀ I₀ ℂ) (hs : H.transpose=H)
-    (hp : (phaseImaginaryWeight H).PosDef) (z x : X₀) (d : ℝ) (f : Pol₀) (degree : f.totalDegree≤D) :
+theorem eval_rebased_original_offset («D» : ℕ) (H : Matrix I₀ I₀ ℂ) (hs : H.transpose=H)
+    (hp : (phaseImaginaryWeight H).PosDef) (z x : X₀) (d : ℝ) (f : Pol₀) (degree : f.totalDegree≤«D») :
     let W := physicalCoframe H hs hp
-    eval (fun i => (primaryOffset z d x i:ℂ)) (rebasePolynomial D (normalizedPhysicalMatrix H) f) =
+    eval (fun i => (primaryOffset z d x i:ℂ)) (rebasePolynomial «D» (normalizedPhysicalMatrix H) f) =
       eval (fun i => (primaryNormalized 1 (W z) d (W x) i:ℂ)) f := by
   intro W
-  rw [rebasePolynomial_eval D _ f degree]
+  rw [rebasePolynomial_eval «D» _ f degree]
   have eq : primaryNormalized 1 (W z) d (W x)=Real.sqrt 2 • W (primaryOffset z d x) := by
     simp only [primaryNormalized,primaryOffset,mul_one,map_sub,map_smul,smul_smul,div_eq_mul_inv]
   rw [eq]
@@ -150,7 +156,11 @@ theorem waveValue_fin {α : Type*} (vs : List α) (t : ℂ) (f : α → ℂ) :
   induction vs with
   | nil => simp [waveValue]
   | cons a vs ih =>
-    rw [waveValue,ih,Fin.sum_univ_succ]
+    rw [waveValue, ih, smul_eq_mul]
+    have hsum : (∑ i : Fin (a::vs).length, t^(positiveGrade (a::vs) i)*f ((a::vs).get i)) =
+        t^(positiveGrade (a::vs) 0)*f a + ∑ i : Fin vs.length, t^(positiveGrade (a::vs) i.succ)*f (vs.get i) :=
+      Fin.sum_univ_succ (fun i : Fin (a::vs).length => t^(positiveGrade (a::vs) i)*f ((a::vs).get i))
+    rw [hsum]
     have head : positiveGrade (a::vs) 0=vs.length := by simp [positiveGrade]
     rw [head]
     apply congrArg (fun tail => t^vs.length*f a+tail)
@@ -166,13 +176,13 @@ theorem normalizeHistory_get (b : ℂ) (vs : List Col₀) :
     ∀ i : Fin vs.length,(normalizeHistory b vs).get ⟨i.val,by simpa [normalizeHistory_length] using i.isLt⟩=
       b^(positiveGrade vs i) • vs.get i := by
   induction vs with
-  | nil => exact Fin.elim0
+  | nil => intro i; exact Fin.elim0 i
   | cons a vs ih =>
     intro i
     refine Fin.cases ?_ (fun q => ?_) i
     · simp [normalizeHistory,positiveGrade]
     · have grade : positiveGrade (a::vs) q.succ=positiveGrade vs q := by simp only [positiveGrade,List.length_cons,Fin.val_succ]; omega
-      simpa only [normalizeHistory,grade] using ih q
+      simpa only [normalizeHistory,List.get_cons_succ,grade] using ih q
 
 end PhysicalPolynomial
 
@@ -301,15 +311,16 @@ theorem receiverPolynomial_eval (T : PrimaryStressArrays n A₀) (H : Matrix I�
   ring_nf
 
 theorem receiverPolynomial_degree (T : PrimaryStressArrays n A₀) (H : Matrix I₀ I₀ ℂ)
-    (tan : X₀ → A₀ → I₀ → ℝ) (x : X₀) (a : A₀) (D : ℕ) (f : Col₀)
-    (degree : ∀ i,(f i).totalDegree≤D) (s : Fin 3) :
-    (receiverPolynomial T H tan x a f s).totalDegree≤D+1 := by
+    (tan : X₀ → A₀ → I₀ → ℝ) (x : X₀) (a : A₀) («D» : ℕ) (f : Col₀)
+    (degree : ∀ i,(f i).totalDegree≤«D») (s : Fin 3) :
+    (receiverPolynomial T H tan x a f s).totalDegree≤«D»+1 := by
   have row (b : I₀ → ℂ) (p : Col₀) (k : ℕ) (bound : ∀ i,(p i).totalDegree≤k) :
       (∑ i,C (b i)*p i).totalDegree≤k :=
     totalDegree_finsetSum_le fun i _ => (totalDegree_mul _ _).trans (by simpa only [totalDegree_C,zero_add] using bound i)
   fin_cases s
   · exact (totalDegree_mul _ _).trans (by rw [totalDegree_C,zero_add]; exact (row _ _ _ degree).trans (Nat.le_succ _))
-  · apply totalDegree_finsetSum_le
+  · dsimp only [receiverPolynomial]
+    apply totalDegree_finsetSum_le
     intro l _
     exact row _ _ _ (fun i => envelopeRow_degree 1 _ l (degree i))
   · exact (row _ _ _ degree).trans (Nat.le_succ _)
@@ -387,38 +398,38 @@ section FrozenTaylor
 coefficient at the native center. Its finite Cartesian box is fixed before
 the observation. Even a coefficient vanishing at the center can contribute
 a positive Taylor grade. -/
-def frozenRow (D k : ℕ) (P : X₀ → Pol₀) (z : X₀) : Pol₀ :=
-  ∑ b : I₀ → Fin (D+1),
+def frozenRow («D» k : ℕ) (P : X₀ → Pol₀) (z : X₀) : Pol₀ :=
+  ∑ b : I₀ → Fin («D»+1),
     (∏ i : I₀,(X i : Pol₀)^(b i).val)*
-      entryTaylor (fun x => (P x).coeff (boundedMomentExponent D b)) z k
+      entryTaylor (fun x => (P x).coeff (boundedMomentExponent «D» b)) z k
 
-theorem frozenRow_degree (D k : ℕ) (P : X₀ → Pol₀) (z : X₀) :
-    (frozenRow D k P z).totalDegree≤n*D+k := by
+theorem frozenRow_degree («D» k : ℕ) (P : X₀ → Pol₀) (z : X₀) :
+    (frozenRow «D» k P z).totalDegree≤n*«D»+k := by
   apply totalDegree_finsetSum_le
   intro b _
   apply (totalDegree_mul _ _).trans
   apply Nat.add_le_add _ (entryTaylor_degree ..)
   apply (totalDegree_finsetProd Finset.univ _).trans
   calc
-    _ ≤ ∑ _i : I₀,D := by
+    _ ≤ ∑ _i : I₀,«D» := by
       apply Finset.sum_le_sum
       intro i _
       exact (totalDegree_pow _ _).trans (by simpa [totalDegree_X] using Nat.le_of_lt_succ (b i).isLt)
     _ = _ := by simp [Nat.mul_comm]
 
-theorem frozenRow_eval (D k : ℕ) (P : X₀ → Pol₀) (z Y : X₀) :
-    eval (fun i => (Y i:ℂ)) (frozenRow D k P z) =
-      ∑ b : I₀ → Fin (D+1),(∏ i,(Y i:ℂ)^(b i).val)*
-        rayCoefficient (fun x => (P x).coeff (boundedMomentExponent D b)) z Y k := by
+theorem frozenRow_eval («D» k : ℕ) (P : X₀ → Pol₀) (z Y : X₀) :
+    eval (fun i => (Y i:ℂ)) (frozenRow «D» k P z) =
+      ∑ b : I₀ → Fin («D»+1),(∏ i,(Y i:ℂ)^(b i).val)*
+        rayCoefficient (fun x => (P x).coeff (boundedMomentExponent «D» b)) z Y k := by
   simp only [frozenRow,map_sum,map_mul,map_prod,map_pow,eval_X,entryTaylor_eval,rayCoefficient]
 
-def frozenRead (q D : ℕ) (P : X₀ → Pol₀) (z Y : X₀) (d : ℝ) : ℂ :=
-  ∑ k ∈ Finset.range (q+1),(d:ℂ)^k*eval (fun i => (Y i:ℂ)) (frozenRow D k P z)
+def frozenRead (q «D» : ℕ) (P : X₀ → Pol₀) (z Y : X₀) (d : ℝ) : ℂ :=
+  ∑ k ∈ Finset.range (q+1),(d:ℂ)^k*eval (fun i => (Y i:ℂ)) (frozenRow «D» k P z)
 
-theorem frozenRead_eq_taylor (q D : ℕ) (P : X₀ → Pol₀) (z Y : X₀) (d : ℝ) :
-    frozenRead q D P z Y d =
-      ∑ b : I₀ → Fin (D+1),(∏ i,(Y i:ℂ)^(b i).val)*
-        frechetTaylor (fun x => (P x).coeff (boundedMomentExponent D b)) q z (d • Y) := by
+theorem frozenRead_eq_taylor (q «D» : ℕ) (P : X₀ → Pol₀) (z Y : X₀) (d : ℝ) :
+    frozenRead q «D» P z Y d =
+      ∑ b : I₀ → Fin («D»+1),(∏ i,(Y i:ℂ)^(b i).val)*
+        frechetTaylor (fun x => (P x).coeff (boundedMomentExponent «D» b)) q z (d • Y) := by
   simp only [frozenRead,frozenRow_eval,frechetTaylor_eq_ray,Finset.mul_sum]
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
@@ -429,34 +440,34 @@ theorem frozenRead_eq_taylor (q D : ℕ) (P : X₀ → Pol₀) (z Y : X₀) (d :
 derivative comes from the actual row. The multiplier is kept in the true
 offset variable and has no upper support radius. -/
 theorem exists_frozenRead_error {I : Type*} [Fintype I]
-    (q D : ℕ) (P : I → X₀ → Pol₀) (O K : Set X₀) (op : IsOpen O) (compact : IsCompact K)
+    (q «D» : ℕ) (P : I → X₀ → Pol₀) (O K : Set X₀) (op : IsOpen O) (compact : IsCompact K)
     (inside : K⊆O) (regular : ∀ i,SmoothCoefficientsOn O (P i))
-    (degree : ∀ i x∈K,(P i x).totalDegree≤D) :
+    (degree : ∀ i, ∀ x∈K,(P i x).totalDegree≤«D») :
     ∃ C ≥ 0,∀ i z Y,∀ d : ℝ,0≤d →
       (∀ t∈Icc (0:ℝ) 1,z+t • (d • Y)∈K) →
-      ‖eval (fun l => (Y l:ℂ)) (P i (z+d • Y))-frozenRead q D (P i) z Y d‖ ≤
-        C*d^(q+1)*(1+‖Y‖)^(n*D+q+1) := by
-  let read (v : I × (I₀ → Fin (D+1))) (x : X₀) := (P v.1 x).coeff (boundedMomentExponent D v.2)
+      ‖eval (fun l => (Y l:ℂ)) (P i (z+d • Y))-frozenRead q «D» (P i) z Y d‖ ≤
+        C*d^(q+1)*(1+‖Y‖)^(n*«D»+q+1) := by
+  let read (v : I × (I₀ → Fin («D»+1))) (x : X₀) := (P v.1 x).coeff (boundedMomentExponent «D» v.2)
   have smooth (v) : ContDiffOn ℝ ∞ (read v) O := regular v.1 _
-  obtain ⟨C,nonneg,price⟩ := exists_compact_coefficient_jet_price (fun _ : I × (I₀ → Fin (D+1)) => K)
+  obtain ⟨C,nonneg,price⟩ := exists_compact_coefficient_jet_price (fun _ : I × (I₀ → Fin («D»+1)) => K)
     (fun _ => compact) read (fun v x hx => (smooth v).contDiffAt (op.mem_nhds (inside hx))) 0 (q+1)
-  let count := (Fintype.card (I₀ → Fin (D+1)):ℝ)
+  let count := (Fintype.card (I₀ → Fin («D»+1)):ℝ)
   refine ⟨count*(C/(q.factorial:ℝ)),by dsimp [count]; positivity,?_⟩
   intro i z Y d hd track
   have hit : z+d • Y∈K := by simpa only [one_smul] using track 1 ⟨zero_le_one,le_rfl⟩
   let A := 1+‖Y‖
   have big : 1≤A := by dsimp [A]; linarith [norm_nonneg Y]
-  have growth (b : I₀ → Fin (D+1)) : ‖∏ l,(Y l:ℂ)^(b l).val‖≤A^(n*D) := by
+  have growth (b : I₀ → Fin («D»+1)) : ‖∏ l,(Y l:ℂ)^(b l).val‖≤A^(n*«D») := by
     rw [norm_prod]
     calc
-      _ ≤ ∏ _l : I₀,A^D := by
+      _ ≤ ∏ _l : I₀,A^«D» := by
         apply Finset.prod_le_prod (fun _ _ => norm_nonneg _)
         intro l _
         rw [norm_pow,Complex.norm_real]
         exact (pow_le_pow_left₀ (norm_nonneg _) ((PiLp.norm_apply_le Y l).trans
           (by dsimp [A]; linarith)) _).trans (pow_le_pow_right₀ big (Nat.le_of_lt_succ (b l).isLt))
       _ = _ := by simp [← pow_mul,Nat.mul_comm]
-  have tail (b : I₀ → Fin (D+1)) :
+  have tail (b : I₀ → Fin («D»+1)) :
       ‖read (i,b) (z+d • Y)-frechetTaylor (read (i,b)) q z (d • Y)‖≤
         (C/(q.factorial:ℝ))*d^(q+1)*A^(q+1) := by
     have estimate := norm_sub_frechetTaylor_le_of_contDiffAt (n:=q) z (d • Y) C
@@ -468,10 +479,10 @@ theorem exists_frozenRead_error {I : Type*} [Fintype I]
       calc
         _ = (C/(q.factorial:ℝ))*d^(q+1)*‖Y‖^(q+1) := by ring
         _ ≤ _ := mul_le_mul_of_nonneg_left y (by positivity))
-  rw [eval_physical_box D _ (degree i _ hit),frozenRead_eq_taylor,← Finset.sum_sub_distrib]
+  rw [eval_physical_box «D» _ (degree i _ hit),frozenRead_eq_taylor,← Finset.sum_sub_distrib]
   apply (norm_sum_le _ _).trans
   calc
-    _ ≤ ∑ _b : I₀ → Fin (D+1), A^(n*D)*((C/(q.factorial:ℝ))*d^(q+1)*A^(q+1)) := by
+    _ ≤ ∑ _b : I₀ → Fin («D»+1), A^(n*«D»)*((C/(q.factorial:ℝ))*d^(q+1)*A^(q+1)) := by
       apply Finset.sum_le_sum
       intro b _
       rw [mul_comm ((P i (z+d • Y)).coeff _),← mul_sub,norm_mul]
@@ -494,7 +505,7 @@ theorem receiverPolynomial_smooth (T : PrimaryStressArrays n A₀) (H : Matrix I
     apply SmoothCoefficientsOn.sum Finset.univ
     intro i _
     apply (smoothPolyC _).mul (SmoothCoefficientsOn.const _)
-    exact ContDiffOn.sum fun t _ => contDiffOn_const.mul (reg.2.2 t a i)
+    exact ContDiffOn.sum (s := Finset.univ) fun t _ => contDiffOn_const.mul (reg.2.2 t a i)
   · exact SmoothCoefficientsOn.sum Finset.univ _ fun i _ =>
       (smoothPolyC ((reg.2.1 a i).add (Complex.ofRealCLM.contDiff.comp_contDiffOn (st a i)))).mul
         (SmoothCoefficientsOn.const _)
@@ -506,7 +517,7 @@ section ActualMaterial
 variable {S τ : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [Fintype τ] {k : ℕ}
 local notation "N₀" => E k
-local notation "Terms" vs => Fin (List.length vs) × Fin 3
+local notation:max "Terms" vs:arg => Fin (List.length vs) × Fin 3
 local notation "eY" => EuclideanSpace.basisFun A₀ ℝ
 
 /-- This early cap uses only the elected finite transport list. It also
@@ -572,24 +583,24 @@ theorem exists_nativeReceiver_taylor_price (basis : Basis τ ℝ S) (j : S ≃�
     (phys : PhysicalShapeRowSource μ α G frame strength O) (imm : ∀ x∈O,Function.Injective (fderiv ℝ G x))
     (hf : ContDiffOn ℝ ∞ frame O) (hs : ContDiffOn ℝ ∞ strength O)
     (normal : ∀ x∈O,∀ v : N₀,frame x (strength x v)∈(LinearMap.range (fderiv ℝ G x).toLinearMap)ᗮ) :
-    let D := n*(electedDegree vs+1)
+    let «D» := n*(electedDegree vs+1)
     let P := physicalReceiverRow basis j μ G frame strength H ξ vs
     ∃ C≥0,∀ a z Y,∀ d∈Icc (0:ℝ) 1,(∀ t∈Icc (0:ℝ) 1,z+t • (d • Y)∈K) →
       ‖(∑ u : Terms vs,(d:ℂ)^ambientTermGrade vs u*eval (fun l => (Y l:ℂ)) (P u a (z+d • Y)))-
-        (∑ u : Terms vs,(d:ℂ)^ambientTermGrade vs u*frozenRead q D (P u a) z Y d)‖≤
-      C*d^(q+1)*(1+‖Y‖)^(n*D+q+1) := by
-  intro D P
+        (∑ u : Terms vs,(d:ℂ)^ambientTermGrade vs u*frozenRead q «D» (P u a) z Y d)‖≤
+      C*d^(q+1)*(1+‖Y‖)^(n*«D»+q+1) := by
+  intro «D» P
   let family (v : Terms vs × A₀) := P v.1 v.2
   have smooth (v) : SmoothCoefficientsOn O (family v) :=
     physicalReceiverRow_smooth basis j μ α G frame strength H ξ vs O op phys imm hf hs normal v.1 v.2
-  obtain ⟨C,hC,paid⟩ := exists_frozenRead_error q D family O K op compact inside smooth
+  obtain ⟨C,hC,paid⟩ := exists_frozenRead_error q «D» family O K op compact inside smooth
     (fun _ _ _ => rebasePolynomial_degree ..)
   refine ⟨(Fintype.card (Terms vs):ℝ)*C,by positivity,?_⟩
   intro a z Y d hd track
   rw [← Finset.sum_sub_distrib]
   apply (norm_sum_le ..).trans
   calc
-    _ ≤ ∑ _u : Terms vs,C*d^(q+1)*(1+‖Y‖)^(n*D+q+1) := by
+    _ ≤ ∑ _u : Terms vs,C*d^(q+1)*(1+‖Y‖)^(n*«D»+q+1) := by
       apply Finset.sum_le_sum
       intro u _
       rw [← mul_sub,norm_mul,norm_pow,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg hd.1]
@@ -610,36 +621,36 @@ abbrev FrozenSlot (I : Type*) (n q E : ℕ) := (I × Fin (q+1)) × (Fin n → Fi
 def frozenGrade {q cap : ℕ} (grade : I → ℕ) (u : FrozenSlot I n q cap) : ℕ := grade u.1.1+u.1.2.val
 def frozenPower {q cap : ℕ} (u : FrozenSlot I n q cap) (l : Fin n) : ℕ := (u.2 l).val
 
-def frozenCoefficient (q D : ℕ) (rows : I → A₀ → X₀ → Pol₀) (z : X₀)
-    (u : FrozenSlot I n q (n*D+q)) (a : A₀) : ℂ :=
-  (frozenRow D u.1.2.val (rows u.1.1 a) z).coeff (boundedMomentExponent (n*D+q) u.2)
+def frozenCoefficient (q «D» : ℕ) (rows : I → A₀ → X₀ → Pol₀) (z : X₀)
+    (u : FrozenSlot I n q (n*«D»+q)) (a : A₀) : ℂ :=
+  (frozenRow «D» u.1.2.val (rows u.1.1 a) z).coeff (boundedMomentExponent (n*«D»+q) u.2)
 
-def frozenMark (q D : ℕ) (rows : I → A₀ → X₀ → Pol₀)
+def frozenMark (q «D» : ℕ) (rows : I → A₀ → X₀ → Pol₀)
     (z : X₀) (d weight : ℝ) (ξ : StrongDual ℝ X₀) (Q R : X₀ →L[ℝ] X₀ →L[ℝ] ℝ) :
-    PolynomialMark (FrozenSlot I n q (n*D+q)) n (criticalDim n) :=
-  ⟨d,weight,ξ,Q,R,fun u => WithLp.toLp 2 (fun a => (frozenCoefficient q D rows z u a).re),
-    fun u => WithLp.toLp 2 (fun a => (frozenCoefficient q D rows z u a).im)⟩
+    PolynomialMark (FrozenSlot I n q (n*«D»+q)) n (criticalDim n) :=
+  ⟨d,weight,ξ,Q,R,fun u => WithLp.toLp 2 (fun a => (frozenCoefficient q «D» rows z u a).re),
+    fun u => WithLp.toLp 2 (fun a => (frozenCoefficient q «D» rows z u a).im)⟩
 
 def frozenCoordinate (i : Fin n) : X₀ →L[ℝ] ℝ := PiLp.proj 2 (fun _ : Fin n => ℝ) i
 
 /-- Both real coefficient slots of the frozen mark exactly give the same
 Taylor polynomial. The external phase is restored after the pair has been
 formed. -/
-theorem frozenMark_polynomial (q D : ℕ) (rows : I → A₀ → X₀ → Pol₀) (grade : I → ℕ)
+theorem frozenMark_polynomial (q «D» : ℕ) (rows : I → A₀ → X₀ → Pol₀) (grade : I → ℕ)
     (z Y : X₀) (d weight : ℝ) (ξ : StrongDual ℝ X₀) (Q R : X₀ →L[ℝ] X₀ →L[ℝ] ℝ) (a : A₀) :
-    let T := frozenMark q D rows z d weight ξ Q R
+    let T := frozenMark q «D» rows z d weight ξ Q R
     let real := T.polynomial frozenCoordinate (frozenGrade grade) frozenPower T.realCoeff Y
     let imag := T.polynomial frozenCoordinate (frozenGrade grade) frozenPower T.imagCoeff Y
-    ((real a:ℝ):ℂ)+Complex.I*(imag a:ℂ)=∑ i,(d:ℂ)^grade i*frozenRead q D (rows i a) z Y d := by
+    ((real a:ℝ):ℂ)+Complex.I*(imag a:ℂ)=∑ i,(d:ℂ)^grade i*frozenRead q «D» (rows i a) z Y d := by
   intro T real imag
-  let cap := n*D+q
+  let cap := n*«D»+q
   let row (u : FrozenSlot I n q cap) : ℝ := d^(frozenGrade grade u)*∏ l,(Y l)^frozenPower u l
   have component (b : Bool) :
       (∑ u : FrozenSlot I n q cap,row u • (WithLp.toLp 2
-        (fun j : A₀ => channelRead b (frozenCoefficient q D rows z u j)) : Y₀)) a =
-      ∑ u : FrozenSlot I n q cap,row u*channelRead b (frozenCoefficient q D rows z u a) := by
-    let π := PiLp.proj 2 (fun _ : A₀ => ℝ) a
-    change π (∑ u : FrozenSlot I n q cap,_) = _
+        (fun j : A₀ => channelRead b (frozenCoefficient q «D» rows z u j)) : Y₀)) a =
+      ∑ u : FrozenSlot I n q cap,row u*channelRead b (frozenCoefficient q «D» rows z u a) := by
+    let «π» := PiLp.proj 2 (fun _ : A₀ => ℝ) a
+    change «π» (∑ u : FrozenSlot I n q cap,_) = _
     simp only [map_sum,map_smul,smul_eq_mul]
     rfl
   change ((∑ u,row u • _) a:ℂ)+Complex.I*((∑ u,row u • _) a:ℂ)=_
@@ -647,11 +658,11 @@ theorem frozenMark_polynomial (q D : ℕ) (rows : I → A₀ → X₀ → Pol₀
   push_cast
   rw [Finset.mul_sum,← Finset.sum_add_distrib]
   have reim (v : ℂ) : (v.re:ℂ)+Complex.I*(v.im:ℂ)=v := by apply Complex.ext <;> simp
-  have combined (u) : (row u:ℂ)*((frozenCoefficient q D rows z u a).re:ℂ)+
-      Complex.I*((row u:ℂ)*((frozenCoefficient q D rows z u a).im:ℂ)) =
-      (row u:ℂ)*frozenCoefficient q D rows z u a := by
+  have combined (u) : (row u:ℂ)*((frozenCoefficient q «D» rows z u a).re:ℂ)+
+      Complex.I*((row u:ℂ)*((frozenCoefficient q «D» rows z u a).im:ℂ)) =
+      (row u:ℂ)*frozenCoefficient q «D» rows z u a := by
     calc
-      _ = (row u:ℂ)*(((frozenCoefficient q D rows z u a).re:ℂ)+Complex.I*((frozenCoefficient q D rows z u a).im:ℂ)) := by ring
+      _ = (row u:ℂ)*(((frozenCoefficient q «D» rows z u a).re:ℂ)+Complex.I*((frozenCoefficient q «D» rows z u a).im:ℂ)) := by ring
       _ = _ := congrArg (fun v => (row u:ℂ)*v) (reim _)
   simp_rw [combined]
   rw [Fintype.sum_prod_type,Fintype.sum_prod_type]
@@ -661,7 +672,7 @@ theorem frozenMark_polynomial (q D : ℕ) (rows : I → A₀ → X₀ → Pol₀
   rw [Finset.mul_sum,← Fin.sum_univ_eq_sum_range]
   apply Finset.sum_congr rfl
   intro k _
-  rw [eval_physical_box cap _ ((frozenRow_degree D k.val _ z).trans (by dsimp [cap]; omega)),Finset.mul_sum,Finset.mul_sum]
+  rw [eval_physical_box cap _ ((frozenRow_degree «D» k.val _ z).trans (by dsimp [cap]; omega)),Finset.mul_sum,Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro b _
   dsimp only [row,frozenGrade,frozenPower,frozenCoefficient]
@@ -670,8 +681,8 @@ theorem frozenMark_polynomial (q D : ℕ) (rows : I → A₀ → X₀ → Pol₀
 
 /-- Smoothness of the frozen coefficients along the center, even though
 the source reconstruction was defined only on an open chart. -/
-theorem frozenRow_smooth {O : Set X₀} (op : IsOpen O) (D l : ℕ) (rows : X₀ → Pol₀)
-    (sr : SmoothCoefficientsOn O rows) : SmoothCoefficientsOn O (frozenRow D l rows) := by
+theorem frozenRow_smooth {O : Set X₀} (op : IsOpen O) («D» l : ℕ) (rows : X₀ → Pol₀)
+    (sr : SmoothCoefficientsOn O rows) : SmoothCoefficientsOn O (frozenRow «D» l rows) := by
   apply SmoothCoefficientsOn.sum Finset.univ
   intro b _
   apply (SmoothCoefficientsOn.const _).mul
@@ -680,7 +691,7 @@ theorem frozenRow_smooth {O : Set X₀} (op : IsOpen O) (D l : ℕ) (rows : X₀
   apply SmoothCoefficientsOn.sum Finset.univ
   intro word _
   apply (smoothPolyC _).mul (SmoothCoefficientsOn.const _)
-  let f := fun x => (rows x).coeff (boundedMomentExponent D b)
+  let f := fun x => (rows x).coeff (boundedMomentExponent «D» b)
   have jet : ContDiffOn ℝ ∞ (iteratedFDeriv ℝ l f) O := by
     intro x hx
     exact (((sr _).contDiffAt (op.mem_nhds hx)).iteratedFDeriv_right (m:=∞) (by simp)).contDiffWithinAt
@@ -693,7 +704,7 @@ section PurchasedReceiver
 variable {S τ : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [Fintype τ] {k : ℕ}
 local notation "N₀" => E k
-local notation "Terms" vs => Fin (List.length vs) × Fin 3
+local notation:max "Terms" vs:arg => Fin (List.length vs) × Fin 3
 local notation "coord" => (EuclideanSpace.equiv I₀ ℝ)
 
 /-- The two coefficients on a fixed physical seed, with all positive
@@ -710,14 +721,14 @@ theorem exists_native_positive_primary_menu (basis : Basis τ ℝ S) (j : S ≃�
     (phys : PhysicalShapeRowSource μ α G frame strength O) (imm : ∀ x∈O,Function.Injective (fderiv ℝ G x))
     (hf : ContDiffOn ℝ ∞ frame O) (hs : ContDiffOn ℝ ∞ strength O)
     (normal : ∀ x∈O,∀ v : N₀,frame x (strength x v)∈(LinearMap.range (fderiv ℝ G x).toLinearMap)ᗮ) :
-    let D := n*(electedDegree vs+1)
+    let «D» := n*(electedDegree vs+1)
     let rows := physicalReceiverRow basis j μ G frame strength H ξ vs
     let Q := markHessianForm H coord Complex.imCLM
     let R := markHessianForm H coord Complex.reCLM
-    ∃ r>0,∃ T : GrowingPrimaryMenu (FrozenSlot (Terms vs) n q (n*D+q)) (ℝ × X₀) n,
+    ∃ r>0,∃ T : GrowingPrimaryMenu (FrozenSlot (Terms vs) n q (n*«D»+q)) (ℝ × X₀) n,
       T.parameters=Icc (0:ℝ) 1 ×ˢ closedBall o r ∧ T.cutoff=χ ∧ T.coordinate=frozenCoordinate ∧
       T.grade=frozenGrade (ambientTermGrade vs) ∧ T.powers=frozenPower ∧
-      (∀ z∈closedBall o r,∀ d,T.mark (d,z)=frozenMark q D rows z d weight ξ Q R) ∧
+      (∀ z∈closedBall o r,∀ d,T.mark (d,z)=frozenMark q «D» rows z d weight ξ Q R) ∧
       ∃ C≥0,∃ c>0,∀ z∈closedBall o r,∀ Y : X₀,∀ d∈Ioc (0:ℝ) 1,
         (∀ t∈Icc (0:ℝ) 1,z+t • (d • Y)∈closedBall o r) →
         ∀ im a,
@@ -728,7 +739,7 @@ theorem exists_native_positive_primary_menu (basis : Basis τ ℝ S) (j : S ≃�
           |reconstructedPosition j μ G (covectorChannel im (pulledPrimary H hsym hpos ξ z d vs))
               frame strength x a-channelRead im ((d:ℂ)^2*primaryCarrier H ξ z d x*((U a:ℂ)+Complex.I*(V a:ℂ)))| ≤
             C*d^(q+3)*Real.exp (-c*‖Y‖^2) := by
-  intro D rows Q R
+  intro «D» rows Q R
   obtain ⟨r,rp,η,sη,supp,one⟩ := exists_ground_cut op ho
   let K := closedBall o r
   have inside : K⊆O := by
@@ -739,29 +750,29 @@ theorem exists_native_positive_primary_menu (basis : Basis τ ℝ S) (j : S ≃�
     exact one_ne_zero
   have smoothRow (i : Terms vs) (a : A₀) : SmoothCoefficientsOn O (rows i a) :=
     physicalReceiverRow_smooth basis j μ α G frame strength H ξ vs O op phys imm hf hs normal i a
-  let J := FrozenSlot (Terms vs) n q (n*D+q)
+  let J := FrozenSlot (Terms vs) n q (n*«D»+q)
   let raw (t : ℝ × X₀) : PolynomialMark J n (criticalDim n) :=
-    let M := frozenMark q D rows t.2 t.1 weight ξ Q R
+    let M := frozenMark q «D» rows t.2 t.1 weight ξ Q R
     {M with realCoeff := fun u => η t.2 • M.realCoeff u, imagCoeff := fun u => η t.2 • M.imagCoeff u}
   have coeffReg (u : J) (im : Bool) :
       ContDiffOn ℝ ∞ (fun z : X₀ => (WithLp.toLp 2 (fun a : A₀ =>
-        channelRead im (frozenCoefficient q D rows z u a)) : Y₀)) O := by
+        channelRead im (frozenCoefficient q «D» rows z u a)) : Y₀)) O := by
     apply (EuclideanSpace.equiv A₀ ℝ).symm.contDiff.comp_contDiffOn
     apply contDiffOn_pi.mpr
     intro a
     exact (channelRead im).contDiff.comp_contDiffOn
-      (frozenRow_smooth op D u.1.2.val (rows u.1.1 a) (smoothRow _ _) _)
+      (frozenRow_smooth op «D» u.1.2.val (rows u.1.1 a) (smoothRow _ _) _)
   have both (u : J) (im : Bool) := (ground_cut_extension O op _ (coeffReg u im) η sη supp).comp contDiff_snd
   have sr : PolynomialMarkSmooth raw := ⟨contDiff_fst,contDiff_const,contDiff_const,contDiff_const,contDiff_const,
     fun u => both u false,fun u => both u true⟩
   let K₀ := Icc (0:ℝ) 1 ×ˢ K
   have compact : IsCompact K := isCompact_closedBall _ _
-  obtain ⟨λ₀,λp,floor⟩ := exists_spatialGaussian_floor raw sr K₀ (isCompact_Icc.prod compact)
+  obtain ⟨lam₀,lamp,floor⟩ := exists_spatialGaussian_floor raw sr K₀ (isCompact_Icc.prod compact)
     (fun _ _ => markHessianForm_definite H coord hsym hpos)
   let T : GrowingPrimaryMenu J (ℝ × X₀) n :=
     ⟨raw,sr,χ,compactχ,smoothχ,frozenCoordinate,frozenGrade (ambientTermGrade vs),frozenPower,
-      K₀,isCompact_Icc.prod compact,λ₀,λp,floor⟩
-  have mark (z : X₀) (hz : z∈K) (d : ℝ) : T.mark (d,z)=frozenMark q D rows z d weight ξ Q R := by
+      K₀,isCompact_Icc.prod compact,lam₀,lamp,floor⟩
+  have mark (z : X₀) (hz : z∈K) (d : ℝ) : T.mark (d,z)=frozenMark q «D» rows z d weight ξ Q R := by
     simp only [T,raw,(one z hz).eq_of_nhds,one_smul]
   obtain ⟨F,fp,fee⟩ := exists_nativeReceiver_taylor_price basis j μ α G frame strength H ξ vs q
     O K op compact inside phys imm hf hs normal
@@ -769,7 +780,7 @@ theorem exists_native_positive_primary_menu (basis : Basis τ ℝ S) (j : S ≃�
     isCompact_univ (fun _ => H) (fun _ => ξ) (fun _ _ => continuousOn_const) continuousOn_const
     (fun _ _ => hsym) (fun _ _ => hpos)
   have damp := (price () (mem_univ ())).2
-  let L := n*D+q+1
+  let L := n*«D»+q+1
   let B := (L.factorial:ℝ)*Real.exp (1+1/(2*c))
   refine ⟨r,rp,T,rfl,rfl,rfl,rfl,rfl,mark,F*B,by dsimp [B]; positivity,c/2,by positivity,?_⟩
   intro z hz Y d hd track im a x M U V
@@ -779,10 +790,10 @@ theorem exists_native_positive_primary_menu (basis : Basis τ ℝ S) (j : S ≃�
   rw [offset] at expanded
   rw [expanded]
   have frozen : (U a:ℂ)+Complex.I*(V a:ℂ) =
-      ∑ i : Terms vs,(d:ℂ)^ambientTermGrade vs i*frozenRead q D (rows i a) z Y d := by
+      ∑ i : Terms vs,(d:ℂ)^ambientTermGrade vs i*frozenRead q «D» (rows i a) z Y d := by
     dsimp only [U,V,M]
     rw [mark z hz d]
-    exact frozenMark_polynomial q D rows _ z Y d weight ξ Q R a
+    exact frozenMark_polynomial q «D» rows _ z Y d weight ξ Q R a
   rw [frozen,← map_sub,← mul_sub]
   have channel (v : ℂ) : |channelRead im v|≤‖v‖ := by
     cases im
@@ -821,7 +832,7 @@ theorem receiverPolynomial_scale (T : PrimaryStressArrays n A₀) (H : Matrix I�
       (∑ i,C (A i)*(C b*p i))=C b*∑ i,C (A i)*p i := by
     simp only [Finset.mul_sum,mul_left_comm]
   fin_cases l
-  · change C Complex.I*(∑ i,C (T.carrier x a i)*((b • f) i))=_
+  · change C Complex.I*(∑ i,C (T.carrier x a i)*((b • f) i))=b • (C Complex.I * ∑ i, C (T.carrier x a i) * f i)
     simp only [Pi.smul_apply,smul_eq_C_mul,pull]
     ring
   · change (∑ u,∑ v,C _*envelopeRow 1 _ u ((b • f) v)) = b • (∑ u,∑ v,C _*envelopeRow 1 _ u (f v))
@@ -829,9 +840,9 @@ theorem receiverPolynomial_scale (T : PrimaryStressArrays n A₀) (H : Matrix I�
   · change (∑ i,C _*((b • f) i))=b • (∑ i,C _*f i)
     simp only [Pi.smul_apply,smul_eq_C_mul,pull]
 
-theorem rebasePolynomial_scale (D : ℕ) (A : Matrix I₀ I₀ ℝ) (b : ℂ) (f : Pol₀) :
-    rebasePolynomial D A (b • f)=b • rebasePolynomial D A f := by
-  simp only [rebasePolynomial,coeff_smul,smul_eq_mul,map_mul,smul_eq_C_mul,Finset.mul_sum,mul_assoc]
+theorem rebasePolynomial_scale («D» : ℕ) (A : Matrix I₀ I₀ ℝ) (b : ℂ) (f : Pol₀) :
+    rebasePolynomial «D» A (b • f)=b • rebasePolynomial «D» A f := by
+  simp only [rebasePolynomial,smul_eq_C_mul,coeff_C_mul,map_mul,Finset.mul_sum,mul_assoc]
 
 /-- For an arbitrary preselected section R, the actual normalized
 coefficient at every positive or zero grade yields the same ambient row
@@ -842,20 +853,20 @@ theorem normalized_receiver_with_section {κ : Type*} [Fintype κ]
     (dir : I₀ → X₀ → Matrix κ I₀ ℂ) (R : Matrix I₀ κ ℂ) (L : Matrix (Fin 2) κ ℂ)
     (B : I₀ → ℂ) (U : Matrix I₀ (Fin 2) ℂ) (b : ℂ) (s : ℕ)
     (T : PrimaryStressArrays n A₀) (actualH : Matrix I₀ I₀ ℂ) (tan : X₀ → A₀ → I₀ → ℝ)
-    (A : Matrix I₀ I₀ ℝ) (D : ℕ) (x : X₀) (a : A₀) (l : Fin 3) :
+    (A : Matrix I₀ I₀ ℝ) («D» : ℕ) (x : X₀) (a : A₀) (l : Fin 3) :
     let P := stressOperators 1 H center car conn dir
     let vs := transportCoefficients P (Complex.I • car center) L B 1 U s R
     let ws := normalizedCoefficients (normalizedOperator b P) R L B 1 U b s
     ∀ i : Fin vs.length,∀ h : i.val<ws.length,
-      rebasePolynomial D A (receiverPolynomial T actualH tan x a (ws.get ⟨i.val,h⟩) l)=
-        b^(positiveGrade vs i) • rebasePolynomial D A (receiverPolynomial T actualH tan x a (vs.get i) l) := by
+      rebasePolynomial «D» A (receiverPolynomial T actualH tan x a (ws.get ⟨i.val,h⟩) l)=
+        b^(positiveGrade vs i) • rebasePolynomial «D» A (receiverPolynomial T actualH tan x a (vs.get i) l) := by
   intro P vs ws i h
   have same : ws=normalizeHistory b vs :=
     normalizedCoefficients_eq_raw P (fun k c f => stressOperators_scale 1 H center car conn dir k c f)
       R (Complex.I • car center) L B 1 U b s
   have read : ws.get ⟨i.val,h⟩=b^positiveGrade vs i • vs.get i := by
     trans (normalizeHistory b vs).get ⟨i.val,by simpa only [normalizeHistory_length] using i.isLt⟩
-    · simp only [same]
+    · exact (by rintro _ _ rfl; rfl : ∀ (ws' : List Col₀) (h' : i.val < ws'.length), ws' = normalizeHistory b vs → ws'.get ⟨i.val, h'⟩ = (normalizeHistory b vs).get ⟨i.val, by simpa only [normalizeHistory_length] using i.isLt⟩) ws h same
     · exact normalizeHistory_get b vs i
   rw [read,receiverPolynomial_scale,rebasePolynomial_scale]
 
@@ -864,14 +875,16 @@ The derivative/connection shift retains a true power of d, independently
 of the transport grade restored with the ratio d/b. -/
 theorem native_receiver_divided_width (T : PrimaryStressArrays n A₀) (H : Matrix I₀ I₀ ℂ)
     (tan : X₀ → A₀ → I₀ → ℝ) (x : X₀) (a : A₀) (f : Col₀) (d b : ℝ) (hb : 0<b)
-    (k : ℕ) (s : Fin 3) (A : Matrix I₀ I₀ ℝ) (D : ℕ) (Y : I₀ → ℂ) :
-    (d:ℂ)^(k+s.val)*eval Y (rebasePolynomial D A (receiverPolynomial T H tan x a f s)) =
+    (k : ℕ) (s : Fin 3) (A : Matrix I₀ I₀ ℝ) («D» : ℕ) (Y : I₀ → ℂ) :
+    (d:ℂ)^(k+s.val)*eval Y (rebasePolynomial «D» A (receiverPolynomial T H tan x a f s)) =
       ((d/b:ℝ):ℂ)^k*(d:ℂ)^s.val*eval Y
-        (rebasePolynomial D A (receiverPolynomial T H tan x a ((b:ℂ)^k • f) s)) := by
+        (rebasePolynomial «D» A (receiverPolynomial T H tan x a ((b:ℂ)^k • f) s)) := by
   rw [receiverPolynomial_scale,rebasePolynomial_scale,smul_eq_C_mul,map_mul,eval_C,pow_add]
   push_cast
-  field_simp [show (b:ℂ)≠0 from by exact_mod_cast hb.ne']
-  <;> ring
+  have hbC : (b:ℂ)≠0 := by exact_mod_cast hb.ne'
+  simp only [div_eq_mul_inv, mul_pow, inv_pow]
+  field_simp [hbC]
+  ring
 
 end SameTransport
 end CriticalEmbedding.Endpoint.PrimaryGaussianTransport
