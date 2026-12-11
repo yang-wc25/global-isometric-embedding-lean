@@ -301,7 +301,7 @@ open SignedPencilScratch MeasureTheory
 open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
-section Patch
+section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
@@ -347,7 +347,7 @@ theorem MaterialKernelPatch.original_signed_plane_descent (hn : 2≤n)
     (square.trans dimX.symm) A (RegSpace P s) pivot u inside hu τ sign positive hk rank onA onP G openG base
   exact ⟨Q,by omega,analytic,tangent,registered⟩
 
-end Patch
+end MaterialPatchProofs
 end Physical
 
 #print axioms original_plane_tangent_onto
