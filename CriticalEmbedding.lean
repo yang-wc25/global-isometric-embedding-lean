@@ -1974,6 +1974,100 @@ theorem ReachedGaussianPartition.registered_coarse_grid_det [DecidableEq L]
 
 #print axioms ReachedGaussianPartition.registered_coarse_grid_det
 
+/-- The two purchases use the same first room. Its buffered layout puts
+the grid center inside the chart, so the comparison is with the measured
+receiver matrix itself, for any installed coordinates and stress rows. -/
+theorem ReachedGaussianPartition.registered_measured_grid_det [DecidableEq L]
+    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Module.Basis (Fin n) ℝ X)
+    (cap : ℝ) (hcap : 0 ≤ cap) :
+    ∃ B : ℝ, 1 ≤ B ∧ ∃ gain : ℝ, 1 ≤ gain ∧ ∀ {stage : ℕ} (par : PhysicalFeedbackParameters n stage),
+    ∀ {U:MixedPhysicalWeight (ℕ⊕ℕ) n M} (ph:(ℕ⊕ℕ)→M→ℝ) (wv:(ℕ⊕ℕ)→ℝ)
+      (cover:MixedPrimaryCover (site.withMaterialPhases ph wv) U) (src:Fin U.weight.count→FixedGaussianMaterial site)
+      (geometry:Fin U.weight.count→L×X×StrongDual ℝ X) (room:Fin U.weight.count→↥Eᵣ.labels),
+      Eᵣ.ChargedBufferedLayout Rᵣ cover src geometry room →
+    ∀ (w:{s:ℝ//0<s}), Eᵣ.PhysicalBumps Rᵣ w → (∀i:↥Eᵣ.labels,8*(w:ℝ)≤Eᵣ.width i.val) →
+    ∀ (δ A:ℝ), 1≤A → ChargedAtlasComparisonNear site.atlas ⟨site.window,site.closed,site.inside⟩ δ A →
+      (∀o:L,tsupport (site.atlas.part o)⊆site.window o) →
+    ∀ (origins:L→X) (b:{s:ℝ//0<s}) (o:L) (idx:Fin n→ℤ),
+      let diameter:=(2*(n+1:ℝ))*(b:ℝ)
+      (site.scale:ℝ)*diameter≤δ → A*diameter≤4*(w:ℝ) →
+    ∀ (a:Fin U.weight.count), (∃z∈nativeGridPaletteWindow site origins b o idx,
+      (site.chart o).symm z∈(site.chart (cover.source a)).symm '' cover.body a) →
+      (physicalGridSourceBody site.atlas site.center site.scale origins b o idx).Nonempty →
+      2*materialGridRadius n b≤site.atlas.radius →
+      let i:=room a
+      let own:=site.chart (owner i.val)
+      let obs:=site.chart o
+      let back:X→X:=(own:M→X) ∘ (obs.symm:X→M)
+      let N:=(Rᵣ i.val).normal
+      let y:=(src a).center
+      let z:=nativeGridCenter (origins o) b idx
+      let row:=physicalMaterialShapeRow tensor site.slope (site.G ∘ (obs.symm:X→M)) (N.frame ∘ back)
+        (fun _ : X ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E h)) z
+      y∈Metric.closedBall (Rᵣ i.val).center (Eᵣ.width i.val) →
+    ∀ (cut t R₀ K:ℝ) (J:ℕ), cover.body a⊆Metric.closedBall y cut → 0<t →
+      PurchasedNormalRowBounds N metric J (Rᵣ i.val).packet.window t R₀ K →
+      let motion:=K*(R₀*(A*diameter+cut))
+      motion ≤ site.amplitude^par.detLoss → ∀ (oldBasis:(N.row y).ker ≃ₗᵢ[ℝ] X) (gridBasis:row.ker ≃ₗᵢ[ℝ] X)
+        {Letter : Type*} [DecidableEq Letter] (word : Letter →₀ ℤ) (waves : Letter → ℝ)
+        (frozen actual : Letter → StrongDual ℝ X),
+      let coarse := site.amplitude^(blockExponent stage)
+      let fine := site.amplitude^(blockExponent stage+2*par.β)
+      (∑ k ∈ word.support, |(word k:ℝ)|) ≤ 4 →
+      (∀ k ∈ word.support, fine ≤ waves k) →
+      (∀ k ∈ word.support, ‖frozen k‖ ≤ cap) →
+      (∀ k ∈ word.support, ‖actual k - (frozen k).comp (fderiv ℝ back z)‖ ≤
+        (site.amplitude^par.detLoss/4)/B) →
+      gain*site.amplitude^par.η ≤ |(materialGridCenterMatrix tensor dual basis (N.row y) oldBasis
+        (materialSignedReading word coarse waves frozen)).det| →
+      ∀ {T : Type*} [AddCommGroup T] [Module ℝ T]
+        {H₀ : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ)}
+        {Q₀ : PencilStressCoordinates n →ₗ[ℝ] T}
+        (rows : InstalledPencilRows tensor row dual H₀ Q₀) (fee : ℝ), 1 ≤ fee →
+      site.amplitude^par.η ≤ fee * |(materialCenterCoefficientMatrix tensor dual basis row gridBasis rows
+        (materialSignedReading word coarse waves actual)).det| := by
+  obtain ⟨B,one,read⟩ := registered_observed_word_at_owner site.atlas
+    ⟨site.window,site.closed,site.inside⟩
+  obtain ⟨gain,hgain,transfer⟩ := Eᵣ.registered_coarse_grid_det Rᵣ dual basis (cap+1)
+    (add_nonneg hcap zero_le_one)
+  refine ⟨B,one,gain,hgain,?_⟩
+  intro stage par U ph wv cover src geometry room layout w bumps wide δ A hA compare carried
+    origins b o idx diameter collar mesh a hit occupied seen i own obs back N y z row start cut t R₀ K J
+    body ht prices motion move oldBasis gridBasis Letter dec word waves frozen actual coarse fine mass
+    fastest bounded error old T instAdd instModule H₀ Q₀ rows fee hfee
+  have resident : z ∈ Metric.closedBall z (materialGridRadius n b) :=
+    Metric.mem_closedBall_self (materialGridRadius_pos n b).le
+  obtain ⟨source,srcBody,_⟩ := Eᵣ.charged_buffered_closed_ball_letter Rᵣ ph wv cover src geometry room layout
+    w bumps wide δ A hA compare carried origins b o idx collar mesh a hit occupied seen z resident
+  obtain ⟨sourceEq,bodyEq,_⟩ := layout.2 a
+  have inChart : obs.symm z ∈ own.source := by
+    simpa only [FixedGaussianMaterial.chart,sourceEq,own,i] using source
+  have finish : back z ∈ Metric.closedBall (Rᵣ i.val).center (Eᵣ.width i.val) := by
+    simpa only [bodyEq,FixedGaussianMaterial.chart,sourceEq,back,own,i,Function.comp_apply] using srcBody
+  have visit : obs.symm z ∈ site.window (owner i.val) := by
+    have temp := (interior_subset ((Rᵣ i.val).source (subset_closure (((Eᵣ.buffer i.val).2 finish).1)))).2
+    simpa only [back,own,Function.comp_apply,own.left_inv inChart] using temp
+  have visible : z ∈ site.obs o :=
+    physicalGrid_closedBall_observed site origins b o idx occupied seen resident
+  have small : site.amplitude^par.detLoss ≤ 1 :=
+    Real.rpow_le_one site.positive.le site.small
+      (add_nonneg par.eta_pos.le (mul_nonneg (by positivity) par.beta_pos.le))
+  obtain ⟨nearby,budget,drift,same⟩ :=
+    read site.center site.scale site.smallScale o (owner i.val) z visible visit word waves frozen actual
+      (site.amplitude^par.detLoss/4) cap (by linarith only [small]) bounded error
+  have paid := transfer par ph wv cover src geometry room layout w bumps wide δ A hA compare carried
+    origins b o idx collar mesh a hit occupied seen start cut t R₀ K J body ht prices move
+    oldBasis gridBasis word waves frozen nearby mass fastest
+    (fun k hk ↦ (bounded k hk).trans (le_add_of_nonneg_right zero_le_one)) budget drift old
+  have measured : site.amplitude^par.η ≤ |(materialGridCenterMatrix tensor dual basis row gridBasis
+      ((materialSignedReading word coarse waves nearby).comp (fderiv ℝ back z))).det| := paid
+  have tested : (materialSignedReading word coarse waves nearby).comp (fderiv ℝ back z) =
+      materialSignedReading word coarse waves actual := same coarse
+  rw [tested,materialGridCenterMatrix_eq_measured tensor dual basis row gridBasis rows] at measured
+  exact measured.trans (le_mul_of_one_le_left (abs_nonneg _) hfee)
+
+#print axioms ReachedGaussianPartition.registered_measured_grid_det
+
 /-- A carrier returned by the registered-band purchase gives the two physical
 positions on the grid cutoff. The lower weights enter through their measured
 velocity windows. The scalar inverse fees are fixed before the cell is chosen. -/
