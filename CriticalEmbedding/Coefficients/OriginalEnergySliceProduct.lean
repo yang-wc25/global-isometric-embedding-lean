@@ -117,9 +117,13 @@ open CategoryTheory MarkedSliceProduct
 local notation "smallBad" => ({v : Sphere | (Subtype.val v,(0 : Pol))∈except} : Set Sphere)
 -- Expand the defining tests of prescribedSmallGood at the slice. The
 -- comparison uses the two tests directly, independently of disk filling.
-variable (q : (((Subtype.val : ↥((smallBad)ᶜ : Set Sphere) → EnergySphereProduct (V := EnergyColumnSpace (normalSpace (I := I₀) f x)) R) ⁻¹'
-  ({a : Sphere | (∀ i,3≤Module.finrank ℝ ((energyColumnEquiv (V := Nrm x)).symm (a.val i)).range) ∧
-    ∀ angle : Torus (n/20),Surjective (compression a.val (0:Pol) angle)} : Set Sphere))ᶜ : Set ↥((smallBad)ᶜ : Set Sphere)))
+abbrev energySliceDiscriminant : Set ↥((smallBad)ᶜ : Set Sphere) :=
+  ((Subtype.val : ↥((smallBad)ᶜ : Set Sphere) → Sphere) ⁻¹'
+    ({a : Sphere | (∀ i,3≤Module.finrank ℝ ((energyColumnEquiv (V := Nrm x)).symm (a.val i)).range) ∧
+      ∀ angle : Torus (n/20),Surjective (compression a.val (0:Pol) angle)} : Set Sphere))ᶜ
+
+variable (q : ↥(energySliceDiscriminant (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R))
 local notation "centerEnergy" => q.val.val
 local notation "Tg" => EnergyTangentProduct (Subtype.val centerEnergy)
 local notation "zeroG" => ({v : Tg | ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (Subtype.val centerEnergy) v) 0 α)} : Set Tg)
@@ -188,7 +192,7 @@ variable (H : EnergySliceProductCharts (f := f) (lo := lo) (hi := hi) (code := c
 local notation "J₀" => H.big
 local notation "A₀'" => H.small
 
-def inclusionGerm : Germ zeroG largeG 0 (0,0) :=
+def inclusionGerm : CostalkMapGerms.Germ zeroG largeG 0 (0,0) :=
   { f := fun p : Tg => (p,(0 : Pol))
     domain := univ
     near := univ_mem
@@ -255,7 +259,7 @@ local notation "ref" => (fun (v : Tg) (_ : v∈Subtype.val (neighborhood A₀' (
 local notation "arr" => locusArrow A₀' J₀ f₀ target N ref
 local notation "μ" => ContinuousMap.comp ν (TopCat.Hom.hom arr)
 local notation "S₀" => full
-variable (j : ProjectiveMark (E := normalSpace (I := I₀) f x) z.oldRows)
+variable (j : ProjectiveMark (E := normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x) z.oldRows)
 local notation "weight" => (AddEquiv.symm (IntegralOrientationCover.Atlas.read S₀ j H.mark)) 1
 
 include hf hs frames hn inj in
@@ -272,6 +276,7 @@ def signed_product_square :=
 
 end EnergySliceProductCharts
 
+#print axioms energySliceDiscriminant
 #print axioms EnergySliceProductCharts
 #print axioms exists_energy_slice_product_charts
 #print axioms EnergySliceProductCharts.inclusionGerm
