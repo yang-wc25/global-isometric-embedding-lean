@@ -93,7 +93,15 @@ private theorem read_three_tensor_dist {X Y : Type*}
   simp only [dist_eq_norm]
   exact (norm_add_le _ _).trans (add_le_add (norm_add_le _ _) le_rfl)
 
-set_option maxHeartbeats 5000000 in
+private theorem read_jet_dist {X Y U : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    [NormedAddCommGroup U] [NormedSpace ℝ U]
+    (R : (X × (U →L[ℝ] X)) →L[ℝ] (Y × (U →L[ℝ] Y)))
+    (o d g a b c : X × (U →L[ℝ] X)) (y : Y × (U →L[ℝ] Y)) (hy : y = R (o+d+g)) :
+    dist y (R (a+b+c)) ≤ ‖R‖ * (dist o a + dist d b + dist g c) := by
+  subst y
+  exact read_three_tensor_dist (X := X × (U →L[ℝ] X)) (Y := Y × (U →L[ℝ] Y)) R o d g a b c
+
 /-- Pay the complete shape and stress derivative discrepancy by the
 three actual material summands. The constant is the norm of the fixed
 registered stress and target reading in those same operator norms. -/
@@ -117,10 +125,8 @@ theorem registeredReferenceShape_jet_discrepancy
   let d := physicalShapeJetAt old y
   let g := physicalShapeJetAt packet y
   have he := registeredReferenceShape_spatial_jet_components j T w f rows slots b P first y hO hF hP
-  change physicalShapeJetAt actual y = R (o+d+g) at he
-  rw [he]
-  exact read_three_tensor_dist (X := NativeHeldTensorJet n q)
-    (Y := (S →L[ℝ] F) × (Eu n →L[ℝ] S →L[ℝ] F)) R o d g O B G
+  exact read_jet_dist (X := HeldShapeTensor n q) (Y := S →L[ℝ] F) (U := Eu n)
+    R o d g O B G (physicalShapeJetAt actual y) he
 
 end CriticalEmbedding.SignedPencils.P04
 
