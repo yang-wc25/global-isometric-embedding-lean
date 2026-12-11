@@ -8,12 +8,25 @@ noncomputable section
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 3000
-set_option maxHeartbeats 1050000
+set_option maxHeartbeats 2050000
 set_option synthInstance.maxHeartbeats 50000
 namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 
 open Function Set Filter Module Manifold Stress Incidence Incidence.OldRows Incidence.FundedGraph AngularPolynomial ClosedIncidence
 open scoped ContDiff Topology BigOperators Classical InnerProductSpace
+
+private theorem smooth_parameter_insertion {E P K Q : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup P] [NormedSpace ℝ P]
+    [NormedAddCommGroup K] [NormedSpace ℝ K]
+    [NormedAddCommGroup Q] [NormedSpace ℝ Q]
+    (A : P →L[ℝ] Q) :
+    ContDiff ℝ ∞ (fun q : (E × P) × K => ((q.1.1,A q.1.2),q.2)) := by
+  have ef : ContDiff ℝ ∞ (fun q : (E × P) × K => q.1) := contDiff_fst
+  have e : ContDiff ℝ ∞ (fun q : (E × P) × K => q.1.1) := contDiff_fst.comp ef
+  have p : ContDiff ℝ ∞ (fun q : (E × P) × K => q.1.2) := contDiff_snd.comp ef
+  have a : ContDiff ℝ ∞ (fun q : (E × P) × K => A q.1.2) := A.contDiff.comp p
+  exact (e.prodMk a).prodMk contDiff_snd
 
 private theorem onto_product_of_first {E P K Y : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -49,7 +62,7 @@ private theorem nonpolar_projection_cover {X L Y : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup L] [NormedSpace ℝ L]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     (e : OpenPartialHomeomorph X (L × Y)) (sm : ContDiffOn ℝ ∞ e e.source)
-    (center : ((0 : L),(0 : Y)) ∈ e.target) (I B : Set X)
+    (atZero : ∃ q, q∈e.source ∧ e q = ((0 : L),(0 : Y))) (I B : Set X)
     (eq : ∀ q∈e.source,q∈I ↔ (e q).2=0)
     (inc : ∀ t,(t,0)∈e.target → e.symm (t,0)∈I)
     (fee cod dim : ℕ) (hdim : Module.finrank ℝ L + cod = dim)
@@ -58,6 +71,8 @@ private theorem nonpolar_projection_cover {X L Y : Type*}
     IsOpen V ∧ 0∈V ∧ smoothImagesIn {t : L | t∈V ∧ e.symm (t,0)∈B} V
       (fun d => d+fee≤Module.finrank ℝ L) := by
   intro V
+  obtain ⟨q₀,hq₀,hzero⟩ := atZero
+  have center : ((0 : L),(0 : Y))∈e.target := hzero ▸ e.map_source hq₀
   let project (q : X) : L := (e q).1
   have sp : ContDiffOn ℝ ∞ project e.source :=
     contDiff_fst.contDiffOn.comp sm (mapsTo_univ _ _)
@@ -103,7 +118,8 @@ theorem energyProduct_nonpolar_read_onto {n w : ℕ} {V : Type*}
     change inner ℝ (a.val i) (fourEnergyColumns (H i))=0
     rw [← columns i]
     exact tan i⟩
-  have hH : scalarIncidenceVariation row l r H=(dualEntries w).symm y := LinearMap.ext hit
+  have hH : scalarIncidenceVariation row l r H=(dualEntries w).symm y :=
+    LinearMap.ext fun u => (scalarIncidenceVariation_apply row l r H u).trans (hit u)
   refine ⟨v,?_⟩
   calc
     _ = read (energyProductInclusion a.val v) := DFunLike.congr_fun deriv v
@@ -262,8 +278,7 @@ theorem nonpolar_incidence_coordinates (metric : ContMDiffRiemannianMetric 𝓘(
   let S := Eqn fr
   let foot (q : Joint) := yAt q.2.1
   let pin (q : Joint) : Par×Model := ((q.1.1,pol q.1.2),q.2)
-  have hpin : ContDiff ℝ ∞ pin := ((contDiff_fst.comp contDiff_fst).prodMk
-    (pol.contDiff.comp (contDiff_snd.comp contDiff_fst))).prodMk contDiff_snd
+  have hpin : ContDiff ℝ ∞ pin := smooth_parameter_insertion (E := Tg) (K := Model) pol
   let active : Set Joint := {q | ∀ i,Rep q.1.1 i-(Chart q.2).val.2.2 i (Rep q.1.1 i)≠0}
   let O : Set Joint := (foot ⁻¹' U) ∩ (Prod.snd ⁻¹' (Chart).source) ∩ active
   have openO : IsOpen O := ((openU.preimage (continuous_const.prodMk
@@ -335,13 +350,8 @@ theorem nonpolar_exceptional_chart_cover (metric : ContMDiffRiemannianMetric �
   have cover := (exceptional_in_real_coordinates (M := M) (n := n) (pos := pos) (Nmin := Nmin)
       (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε
     x s c b R a basis pol idx metric hn hR κ frames hf hsol).2
-  let L := (fderiv ℝ (Eqn fr) q₀).toLinearMap.ker
-  have center : ((0 : L),(0 : FC))∈H.chart.target := by
-    have target := H.chart.map_source H.center
-    rw [H.at_center] at target
-    exact target
-  obtain ⟨op,zero,images⟩ := nonpolar_projection_cover H.chart H.to_smooth center
-    InChart exceptional eq inc (n+6-cod) cod (Module.finrank ℝ (Tg×P)) dim cover
+  obtain ⟨op,zero,images⟩ := nonpolar_projection_cover H.chart H.to_smooth
+    ⟨q₀,H.center,H.at_center⟩ InChart exceptional eq inc (n+6-cod) cod (Module.finrank ℝ (Tg×P)) dim cover
   exact ⟨fr,O,H,op,zero,dim,eq,images⟩
 
 #print axioms energyProduct_nonpolar_read_onto
