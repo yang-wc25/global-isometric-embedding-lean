@@ -20,6 +20,18 @@ open CriticalEmbedding.NewBatch01 CriticalEmbedding.Stress CriticalEmbedding.End
 open CriticalEmbedding.SignedPencils.P04
 open scoped ContDiff InnerProductSpace BigOperators
 
+set_option synthInstance.maxSize 4096
+set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 100000
+
+private local instance (priority := 2500) {E A₁ A₂ B : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup A₁] [NormedSpace ℝ A₁]
+    [NormedAddCommGroup A₂] [NormedSpace ℝ A₂]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] :
+    NormedAddCommGroup (E →L[ℝ] ((A₁ →L[ℝ] A₂) × B)) :=
+  ContinuousLinearMap.toNormedAddCommGroup (𝕜 := ℝ) (𝕜₂ := ℝ) (σ₁₂ := RingHom.id ℝ) (E := E) (F := (A₁ →L[ℝ] A₂) × B)
+
 section CompactMargin
 
 variable {Q M Y : Type*} [NormedAddCommGroup Q] [NormedSpace ℝ Q]
@@ -33,8 +45,10 @@ private theorem raw_partial_derivative
     fderiv ℝ (fun b => G (w.1,(b,w.2.2))) w.2.1 =
       (fderiv ℝ G w).comp ((ContinuousLinearMap.inr ℝ ℝ (Q × M)).comp (ContinuousLinearMap.inl ℝ Q M)) := by
   let L := (ContinuousLinearMap.inr ℝ ℝ (Q × M)).comp (ContinuousLinearMap.inl ℝ Q M)
-  have hs : HasFDerivAt (fun b : Q => (w.1,(b,w.2.2))) L w.2.1 :=
-    (hasFDerivAt_const w.1 w.2.1).prodMk ((hasFDerivAt_id w.2.1).prodMk (hasFDerivAt_const w.2.2 w.2.1))
+  have hs : HasFDerivAt (fun b : Q => (w.1,(b,w.2.2))) L w.2.1 := by
+    convert (hasFDerivAt_const (𝕜 := ℝ) w.1 w.2.1).prodMk
+      ((hasFDerivAt_id (𝕜 := ℝ) w.2.1).prodMk (hasFDerivAt_const (𝕜 := ℝ) w.2.2 w.2.1)) using 1
+    all_goals first | rfl | exact ContinuousLinearMap.ext fun b => rfl
   exact (hg.hasFDerivAt.comp w.2.1 hs).fderiv
 
 /-- Positive uniform tolerances for both the scale and the raw derivative.
@@ -47,8 +61,8 @@ theorem compact_raw_submersion_margin
     (hsub : ∀ z∈K, Function.Surjective (fderiv ℝ (fun b => G (0,(b,z.2))) z.1)) :
     ∃ δ>0, ∃ η>0, ∃ U : Set (Q × M), IsOpen U ∧ K⊆U ∧
       ∀ t ∈ Metric.ball (0 : ℝ) δ, (∀ z∈U, (t,z)∈O) ∧ ContDiffOn ℝ ∞ (fun z => G (t,z)) U ∧
-        ∀ z∈U, ∀ D : Q →L[ℝ] Y, dist D (fderiv ℝ (fun b => G (t,(b,z.2))) z.1) < η →
-          Function.Surjective D := by
+        ∀ z∈U, ∀ T : Q →L[ℝ] Y, dist T (fderiv ℝ (fun b => G (t,(b,z.2))) z.1) < η →
+          Function.Surjective T := by
   let iQ := (ContinuousLinearMap.inr ℝ ℝ (Q × M)).comp (ContinuousLinearMap.inl ℝ Q M)
   let P := fun w : ℝ × (Q × M) => (fderiv ℝ G w).comp iQ
   have hP : ContinuousOn P O := (hG.continuousOn_fderiv_of_isOpen hO (by simp)).clm_comp continuousOn_const
@@ -62,7 +76,7 @@ theorem compact_raw_submersion_margin
   have hder (w : ℝ × (Q × M)) (hw : w∈O) :
       fderiv ℝ (fun b => G (w.1,(b,w.2.2))) w.2.1=P w :=
     raw_partial_derivative G w ((hG.contDiffAt (hO.mem_nhds hw)).differentiableAt (by simp))
-  have honto : MapsTo P K₀ {D : Q →L[ℝ] Y | Function.Surjective D} := by
+  have honto : MapsTo P K₀ {T : Q →L[ℝ] Y | Function.Surjective T} := by
     rintro ⟨t,z⟩ ⟨ht,hz⟩
     have ht0 : t=0 := ht
     subst t
@@ -80,7 +94,7 @@ theorem compact_raw_submersion_margin
   have hc (z : Q × M) (hz : z∈U) : (t,z)∈O∩V₀ := hAU ⟨hδA ht,hz⟩
   refine ⟨fun z hz => (hc z hz).1,hG.comp (contDiff_const.prodMk contDiff_id).contDiffOn
     (fun z hz => (hc z hz).1),?_⟩
-  intro z hz D hd
+  intro z hz T hd
   apply hthick
   apply Metric.mem_thickening_iff.mpr
   exact ⟨P (t,z),⟨(t,z),hVV (hc z hz).2,rfl⟩,(hder (t,z) (hc z hz).1) ▸ hd⟩
@@ -112,9 +126,9 @@ theorem compact_kernel_graph_second_margin
     ∃ δ>0, ∃ η>0, ∃ U : Set (Q × M), IsOpen U ∧ K⊆U ∧ ∀ t∈Metric.ball (0 : ℝ) δ,
       (∀ z∈U, (t,z)∈O ∧ (supportedKernelRightBlock (supportedRankKernelChartOperator B hB (C (t,z)))).IsInvertible) ∧
       ContDiffOn ℝ ∞ (fun z => (supportedRankKernelGraph B hB (C (t,z)),g (t,z))) U ∧
-      ∀ z∈U, ∀ D : Q →L[ℝ] ((B.ker →L[ℝ] B.kerᗮ) × V),
-        dist D (fderiv ℝ (fun b => (supportedRankKernelGraph B hB (C (t,(b,z.2))),g (t,(b,z.2)))) z.1) < η →
-          Function.Surjective D := by
+      ∀ z∈U, ∀ T : Q →L[ℝ] ((B.ker →L[ℝ] B.kerᗮ) × V),
+        dist T (fderiv ℝ (fun b => (supportedRankKernelGraph B hB (C (t,(b,z.2))),g (t,(b,z.2)))) z.1) < η →
+          Function.Surjective T := by
   let L : (Z →L[ℝ] N) →L[ℝ] (B.kerᗮ →L[ℝ] B.kerᗮ) :=
     supportedKernelRightBlock.comp (supportedRankKernelChartOperator B hB)
   let W := O ∩ (fun w => L (C w)) ⁻¹' {A | A.IsInvertible}
@@ -155,7 +169,7 @@ variable {n q m s v d p : ℕ} {F Y Reg Lab Donor Copy Z : Type*}
     [NormedAddCommGroup Z] [InnerProductSpace ℝ Z] [FiniteDimensional ℝ Z]
 
 local notation "Data" => RegisteredMaterialGroupData Reg Lab Donor Copy F Y n q m s v d p
-local notation "Col" => Fin ((n+1).choose 2)
+local notation "Col" => Fin (Nat.choose (n + 1) 2)
 
 /-- The residual coordinate of the original material/Fourier column. -/
 def registeredPrimitiveResidual (A : Data) (h : Col) : Y :=
@@ -218,8 +232,8 @@ theorem registered_primitive_kernel_graph_submersion
       (∀ z∈U, (t,z)∈O ∧ (supportedKernelRightBlock (supportedRankKernelChartOperator B hB (C (t,z)))).IsInvertible) ∧
       ContDiffOn ℝ ∞ (fun z => (supportedRankKernelGraph B hB (C (t,z)),vel (t,z))) U ∧
       ∀ z∈U,
-        let D := fderiv ℝ (fun b => (supportedRankKernelGraph B hB (C (t,(b,z.2))),vel (t,(b,z.2)))) z.1
-        Function.Surjective D ∧ ∀ D' : Q →L[ℝ] ((B.ker →L[ℝ] B.kerᗮ) × V), dist D' D<η → Function.Surjective D' := by
+        let T := fderiv ℝ (fun b => (supportedRankKernelGraph B hB (C (t,(b,z.2))),vel (t,(b,z.2)))) z.1
+        Function.Surjective T ∧ ∀ T' : Q →L[ℝ] ((B.ker →L[ℝ] B.kerᗮ) × V), dist T' T<η → Function.Surjective T' := by
   intro C
   have hfull : ContDiffOn ℝ ∞ C O := by
     have he : C = fun w => registeredColumnCompression (J w) (registeredPrimitiveResidual (A w)) :=
@@ -243,8 +257,8 @@ theorem registered_primitive_kernel_graph_submersion
   have hball : t ∈ Metric.ball (0 : ℝ) δ := by simpa only [Metric.mem_ball,Real.dist_eq,sub_zero,abs_of_pos ht] using hlt
   obtain ⟨hdom,hsmooth,hnear⟩ := hall t hball
   refine ⟨hdom,hsmooth,?_⟩
-  intro z hz D
-  exact ⟨hnear z hz D (by simpa only [dist_self] using hη),hnear z hz⟩
+  intro z hz T
+  exact ⟨hnear z hz T (by simpa only [T, dist_self] using hη),hnear z hz⟩
 
 end Columns
 

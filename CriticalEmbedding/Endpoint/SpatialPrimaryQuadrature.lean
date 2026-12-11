@@ -403,7 +403,7 @@ theorem nativeHessian_standard_mass (H : Matrix (Fin n) (Fin n) ℂ) (symm : H.t
   have hA := realDampingMatrix_pos H symm pos
   have eq : nativeHessianWhitening H symm pos coord = nativeDampingSqrt A hA := by
     apply ContinuousLinearEquiv.ext
-    intro y
+    funext y
     change nativeDampingSqrt A hA (coord.symm (coord y)) = nativeDampingSqrt A hA y
     exact congrArg (nativeDampingSqrt A hA) (coord.symm_apply_apply y)
   have mass := nativeHessianWhitening_mass H symm pos coord
@@ -552,7 +552,8 @@ theorem samplingProbability_openPos [TopologicalSpace Θ] (μ : Measure Θ) [IsF
 
 theorem finiteLaw_zero_mass (μ : Measure Θ) [IsFiniteMeasure μ] (zero : μ.real univ = 0) : μ = 0 := by
   apply Measure.measure_univ_eq_zero.mp
-  exact (ENNReal.toReal_eq_zero_iff.mp zero).resolve_right (measure_ne_top μ _)
+  change (μ univ).toReal = 0 at zero
+  rw [← ENNReal.ofReal_toReal (measure_ne_top μ univ), zero, ENNReal.ofReal_zero]
 
 /-- Before selecting any later marks the finite original law gives the
 same open moment strata as its normalization. The restored finite
@@ -1135,7 +1136,7 @@ theorem centerWindow_operator_off (t : MeanIntensityField A) (χ : X → ℝ)
     let a := (G.labels z).symm ⟨i,l⟩
     change Integrable (fun y ↦ G.nativeReading pol a T j.val (q-j.val) y z.val)
     simp only [dead]
-    exact integrable_zero ..
+    exact integrable_zero X Cov volume
   have vanish (y : X) : (G.table pol).operatorIntegrand T q z y = 0 := by
     rw [G.operatorIntegrand_eq pol z T q]
     simp [dead]
