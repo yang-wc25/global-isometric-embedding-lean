@@ -40054,6 +40054,47 @@ theorem ordinaryOffsetRemainder_local_rectangle (c : Model) (d b m : ℝ) (hd : 
 #print axioms ordinaryOffsetRemainder_local_rectangle
 
 
+open CriticalEmbedding.Convergence in
+/-- A fixed stress row of the offset remainder at every derivative order
+needed by the product with the cutoff and the moving stress coordinate. -/
+theorem ordinaryOffsetRemainder_local_jet (c : Model) (d b m : ℝ) (hd : 0 < d)
+    (hb : d ≤ b) (h₁ : b ≤ 1) (J : ℕ) (K : ℝ) (hK : 0 ≤ K) (A : Model → ℂ)
+    (dir : Fin n → Model → ℂ) (Γ : Model → ℂ) {Ω U Z : Set Model} (op : IsOpen Ω)
+    (cv : Convex ℝ Z) (compact : IsCompact Z) (base : 0 ∈ Z) (inside : Z ⊆ U)
+    (maps : MapsTo (fun z ↦ c+d • z) U Ω)
+    (sa : ContDiffOn ℝ ∞ A Ω) (sd : ∀ i, ContDiffOn ℝ ∞ (dir i) Ω) (sg : ContDiffOn ℝ ∞ Γ Ω)
+    (price : OrdinaryOffsetCoefficientPriceOn c d Z b J K A dir Γ) (f : SchwartzMap Model ℂ)
+    (width : {v : ℝ // 0 < v}) (small : (width:ℝ) ≤ 1) :
+    ForcingJet J width U Z (ordinaryOffsetRemainder d m c A dir Γ f)
+      ((d/b)*((n+2:ℕ):ℝ)*(1+|m|)*(2:ℝ)^J*K*ordinarySchwartzRectangle n J f) := by
+  have diff : ContDiffOn ℝ ∞ (fun z : Model ↦ c+d • z) U :=
+    (contDiff_const.add (contDiff_const.smul contDiff_id)).contDiffOn
+  have first (i : Fin n) : ContDiffOn ℝ ∞ (materialFirstDifference d c (dir i)) U :=
+    contDiffOn_const.smul (((sd i).comp diff maps).sub contDiffOn_const)
+  have second : ContDiffOn ℝ ∞ (materialSecondDifference d c A) U :=
+    contDiffOn_const.smul (((sa.comp diff maps).sub contDiffOn_const).sub
+      (contDiffOn_const.smul (fderiv ℝ A c).contDiff.contDiffOn))
+  have reg : ContDiffOn ℝ ∞ (ordinaryOffsetRemainder d m c A dir Γ f) U := by
+    unfold ordinaryOffsetRemainder
+    refine contDiffOn_const.mul (((((contDiffOn_const.mul second).mul f.smooth'.contDiffOn).add
+      ?_)).add ((sg.comp diff maps).mul f.smooth'.contDiffOn))
+    exact ContDiffOn.sum (s:=Finset.univ) fun i _ ↦ (first i).mul
+      (((f.smooth'.fderiv_right (by simp)).clm_apply contDiff_const).contDiffOn)
+  have bp := hd.trans_le hb
+  have nn : 0 ≤ ordinarySchwartzRectangle n J f :=
+    le_trans (by positivity) (ordinary_rectangle_read J f (0:Model) (Nat.zero_le J) (Nat.zero_le J)).1
+  refine ⟨reg, reg.of_le (by simp), by positivity, ?_⟩
+  intro j hj Y hY
+  have raw := ordinaryOffsetRemainder_local_rectangle c d b m hd hb h₁ J K hK A dir Γ
+    op cv compact base (fun _ hz ↦ maps (inside hz)) sa sd sg price f (Nat.zero_le J) hj Y hY
+  rw [pow_zero,one_mul] at raw
+  apply (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ width.property.le small)).trans
+  exact raw.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) hj)
+      (by positivity)) hK) nn)
+
+#print axioms ordinaryOffsetRemainder_local_jet
+
 end PureOrdinarySchwartzPrice
 
 #print axioms material_divided_difference_prices
