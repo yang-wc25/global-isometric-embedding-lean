@@ -14,11 +14,12 @@ chart into the original relative pair.
 
 noncomputable section
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 namespace CriticalEmbedding.Coefficients.OriginalRectangleThom
 
 open CategoryTheory CategoryTheory.Limits Set Function Filter
-open SignedSingular SingularSubdivision.Realization SingularChainComparison NormalChains
+open SignedSingular SingularSubdivision SingularSubdivision.Realization SingularChainComparison NormalChains
 open IntegralHomologyComparison SignedNormalChainComparison NormalProductHomology
 open NormalProductPatches LocalRelativeHomology NormalDisk FlagStarRows.ClosedIncidence ResidualHomologyPatch ResidualPatchOrientation
 open OriginalNormalProductComparison IntegralOrientationCover
@@ -54,10 +55,11 @@ theorem forget_base (τ : X ⟶ X) (p : X ⟶ B) (g : B ⟶ D) (χ : C(X,Sheet))
       push g k (LocalSignedNormalProduct.forget τ p χ overBase opposite k q) := by
   obtain ⟨z,rfl⟩ := projection_surjective τ k q
   change LocalSignedNormalProduct.weighted (p ≫ g) χ k z=push g k (LocalSignedNormalProduct.weighted p χ k z)
-  refine on_atoms _ ((push g k).comp (LocalSignedNormalProduct.weighted p χ k)) ?_ z
+  refine on_atoms (LocalSignedNormalProduct.weighted (p ≫ g) χ k)
+    ((push g k).comp (LocalSignedNormalProduct.weighted p χ k)) ?_ z
   intro σ
   change LocalSignedNormalProduct.weighted (p ≫ g) χ k (atom σ)=push g k (LocalSignedNormalProduct.weighted p χ k (atom σ))
-  rw [LocalSignedNormalProduct.weighted_atom,LocalSignedNormalProduct.weighted_atom,map_smul,push_atom,post_comp]
+  rw [LocalSignedNormalProduct.weighted_atom,LocalSignedNormalProduct.weighted_atom,map_zsmul,push_atom,post_comp]
 
 variable (Y : Type) [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
 
@@ -123,8 +125,16 @@ theorem intoRectangle_isIso (hs : 0<s) (hr : 0<r) (box : Box H s r) (k : ℕ) :
   let g := ResidualHomologyPatch.read H U good s r
   let p := NormalProductPatches.projection TBase (deletedNormal Y)
   have square : G.map f ≫ G.map g=G.map p := by
-    rw [← G.map_comp,read_after_clamp H U good hr box,G.map_comp,
-      LocalRelativeHomology.normal_homotopy_eq (normal_roundtrip r hr) IntObject k,G.map_id,Category.comp_id]
+    have rt : G.map (diskRetraction Y r hr ≫ diskInclusion Y r) =
+        𝟙 (G.obj (LocalRelativeHomology.normalPair Y)) :=
+      (G.map_comp (diskRetraction Y r hr) (diskInclusion Y r)).trans
+        (diskInclusionIso Y r hr IntObject k).inv_hom_id
+    rw [← G.map_comp]
+    dsimp only [f,g]
+    rw [read_after_clamp H U good hr box]
+    exact (G.map_comp p (diskRetraction Y r hr ≫ diskInclusion Y r)).trans
+      ((congrArg (fun m : G.obj (LocalRelativeHomology.normalPair Y) ⟶
+        G.obj (LocalRelativeHomology.normalPair Y) => G.map p ≫ m) rt).trans (Category.comp_id _))
   have readIso : IsIso (G.map g) := by
     change IsIso ((LocalRelativeHomology.integral k).map (ResidualHomologyPatch.read H U good s r))
     rw [← fullIso_hom H U good s r hs hr box k]
@@ -142,11 +152,12 @@ def stratumSection (hr : 0<r) (box : Box H s r) : C(TBase,(Uᶜ : Set V)) := by
   let zero : Disk Y r := ⟨0,Metric.mem_closedBall_self hr.le⟩
   let v (t : TBase) := e.symm (t,zero)
   have hc : Continuous v := e.symm.continuous.comp (continuous_id.prodMk continuous_const)
-  refine ⟨fun t => ⟨(v t).val,?_⟩,(continuous_subtype_val.comp hc).subtype_mk _⟩
-  intro ht
-  have nz := (good _ (v t).property.1).mp ht
-  have eq := congrArg (fun p : TBase × Disk Y r => p.2.val) (e.apply_symm_apply (t,zero))
-  exact nz eq
+  have mem (t : TBase) : (v t).val ∈ (Uᶜ : Set V) := by
+    intro ht
+    have nz := (good _ (v t).property.1).mp ht
+    have eq := congrArg (fun p : TBase × Disk Y r => p.2.val) (e.apply_symm_apply (t,zero))
+    exact nz eq
+  exact ⟨fun t => ⟨(v t).val,mem t⟩,(continuous_subtype_val.comp hc).subtype_mk mem⟩
 
 theorem section_in_patch (hr : 0<r) (box : Box H s r) (t : TBase) :
     (stratumSection H U good hr box t).val∈patch H s r :=
@@ -155,7 +166,7 @@ theorem section_in_patch (hr : 0<r) (box : Box H s r) (t : TBase) :
 variable {ι : Type} {L : (Uᶜ : Set V) → Type} [∀ b,AddCommGroup (L b)]
   (T : Atlas (ι := ι) L)
 
-theorem cofinal_chart (W : Set V) (near : W∈𝓝 a) :
+theorem cofinal_chart (W : Set V) (hnear : W∈𝓝 a) :
     ∃ (i : ι) (s r : ℝ) (hs : 0<s) (hr : 0<r) (box : Box H s r),
       patch H s r⊆W ∧ ∀ t,stratumSection H U good hr box t∈T.domain i := by
   have miss : a∉U := by
@@ -166,7 +177,7 @@ theorem cofinal_chart (W : Set V) (near : W∈𝓝 a) :
   let o : (Uᶜ : Set V) := ⟨a,miss⟩
   let i := T.atPoint o
   obtain ⟨δ,hδ,ball⟩ := Metric.isOpen_iff.mp (T.opens i) o (T.contains o)
-  obtain ⟨s,r,hs,hr,box,sub⟩ := cofinal H (inter_mem near (Metric.ball_mem_nhds a hδ))
+  obtain ⟨s,r,hs,hr,box,sub⟩ := cofinal H (inter_mem hnear (Metric.ball_mem_nhds a hδ))
   refine ⟨i,s,r,hs,hr,box,fun _ hp => (sub hp).1,?_⟩
   intro t
   apply ball
@@ -212,9 +223,7 @@ theorem original_isIso (i : ι) (hs : 0<s) (hr : 0<r) (box : Box H s r)
     rfl
   change IsIso (induced _ k)
   rw [op,induced_move,induced_move]
-  let z := centerPoint (F := F) (a := a) hs
-  let h := slide (F := F) (a := a) hs
-  letI : IsIso (induced S k) := product_isIso A i Y c pos b (e.symm z) (conjugateContraction e z h) k
+  letI : IsIso (induced S k) := product_isIso A i Y c pos b k
   letI : IsIso ((LocalRelativeHomology.integral (c+k)).map (tubeArrow Y g)) :=
     (show IsIso ((LocalRelativeHomology.integral (c+k)).mapIso (productBaseIso Y e)).hom from inferInstance)
   letI : IsIso ((LocalRelativeHomology.integral (c+k)).map R) := intoRectangle_isIso H U good hs hr box (c+k)
