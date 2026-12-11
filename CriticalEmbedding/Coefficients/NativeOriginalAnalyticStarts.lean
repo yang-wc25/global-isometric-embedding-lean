@@ -79,7 +79,10 @@ theorem original_metric_analytic_starts
   obtain ⟨cap,pay,metric,install⟩ := buy room pos within B monoGrade observations
   refine ⟨B,priced,cap,pay,metric,?_⟩
   intro f gram contract
-  exact install h₇ _ cb db (choose f gram contract (atlas:=atlas) B)
+  let height := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1 ∘ b₀
+  have firsts : FirstTableBlockStarts B g h₇ (fun x => s • height x) cb db :=
+    choose f gram contract (atlas:=atlas) B
+  exact install h₇ (fun x => s • height x) cb db firsts
 
 /-- The installed analytic atlas is selected from the same preferred
 charts used by the original cutoff price menu. The chart identity is
@@ -130,7 +133,10 @@ theorem original_metric_analytic_starts_preferred
   obtain ⟨cap,pay,metric,install⟩ := buy room pos within B monoGrade observations
   refine ⟨B,priced,cap,pay,metric,?_⟩
   intro f gram contract
-  exact install h₇ _ cb db (choose f gram contract (atlas:=atlas) B)
+  let height := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1 ∘ b₀
+  have firsts : FirstTableBlockStarts B g h₇ (fun x => s • height x) cb db :=
+    choose f gram contract (atlas:=atlas) B
+  exact install h₇ (fun x => s • height x) cb db firsts
 
 /-- The compact manifold supplies a single C¹ realization of the reserved
 metric and its approximation contract. All block families and initial requests use
