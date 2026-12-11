@@ -15,9 +15,25 @@ open CriticalEmbedding.Endpoint CriticalEmbedding.Installation CriticalEmbedding
 open CriticalEmbedding.Installation.TerminalMetricBudget CriticalEmbedding.Installation.FiniteInstallationFamily
 open CriticalEmbedding.Installation.NativeAccelerationJets CriticalEmbedding.Installation.DonorGramJets
 open CriticalEmbedding.Convergence CriticalEmbedding.Correction.IntegerCarriers CriticalEmbedding.Phase1
-open scoped ContDiff Matrix.Norms.Elementwise BigOperators
+open scoped ContDiff Matrix.Norms.Elementwise BigOperators Classical
+
+set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 100000
+set_option synthInstance.maxSize 4096
+
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
+
+private local instance tensorLineNorm {n q : ℕ} : NormedAddCommGroup (Eu n →L[ℝ] Eu q) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance tensorLineSpace {n q : ℕ} : NormedSpace ℝ (Eu n →L[ℝ] Eu q) := inferInstance
+private local instance heldTensorNorm {n q : ℕ} : NormedAddCommGroup (HeldShapeTensor n q) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance heldTensorSpace {n q : ℕ} : NormedSpace ℝ (HeldShapeTensor n q) := inferInstance
+private local instance heldDerivativeNorm {n q : ℕ} :
+    NormedAddCommGroup (Eu n →L[ℝ] HeldShapeTensor n q) := ContinuousLinearMap.toNormedAddCommGroup
+private local instance heldDerivativeSpace {n q : ℕ} :
+    NormedSpace ℝ (Eu n →L[ℝ] HeldShapeTensor n q) := inferInstance
 
 variable {n q m s d p v : ℕ} {S F Reg Lab Donor Copy : Type*}
     [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S] [NormedAddCommGroup F] [NormedSpace ℝ F]
