@@ -331,9 +331,12 @@ theorem actual_lift_material_price (physical : Eu n → Eu N) (U : Set (Eu n)) (
   have reserve (x : Eu n) (hx : x∈U) (v : Eu n) : a^2*‖v‖^2≤‖fderiv ℝ physical x v‖^2 := by
     rw [← mul_pow]
     exact pow_le_pow_left₀ (mul_nonneg ha.le (norm_nonneg _)) ((lower x hx).2 v) _
-  exact GlobalEmbedding.Continuation.actual_freeGramRightInverse_slow_jets (fderiv ℝ physical) U opened
-    (smooth.fderiv_of_isOpen opened (by simp)) J prev (a^2) bill prev.property (sq_pos_of_pos ha)
-    hb reserve jets
+  obtain ⟨regular,bounds⟩ := GlobalEmbedding.Continuation.actual_freeGramRightInverse_slow_jets
+    (fderiv ℝ physical) U opened (smooth.fderiv_of_isOpen opened (by simp))
+    J prev (a^2) bill prev.property (sq_pos_of_pos ha) hb reserve jets.2
+  have positive : 0 ≤ price := mul_nonneg (mul_nonneg (by positivity) hb)
+    (GlobalEmbedding.Continuation.slowInverseMajorant_nonneg (by positivity) (by positivity) J)
+  exact ⟨regular,positive,bounds⟩
 
 end Prices
 
