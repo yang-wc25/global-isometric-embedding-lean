@@ -19,20 +19,20 @@ open scoped Classical Topology Simplicial
 
 variable {M : TopCat.{0}} (G : Set M) {I : Type} [Preorder I] (room : I →o Set M)
 local notation "badM" => TopCat.of (Gᶜ : Set M)
-local notation "π" => (TopCat.ofHom (⟨Subtype.val,continuous_subtype_val⟩ : C(badM,M)))
+private def badInclusion : badM ⟶ M :=
+  TopCat.ofHom (⟨Subtype.val,continuous_subtype_val⟩ : C(badM,M))
 local notation "Γ" => nodes room
 local notation "gen₀" => NestedCarrierResolution.gen (𝟙 M) Γ
 local notation "labels" => NestedCarrierResolution.labelAtom (𝟙 M) Γ
 local notation "α" => NestedCarrierResolution.attach (𝟙 M) Γ
 local notation "ready" => NestedCarrierResolution.Enabled (𝟙 M) Γ
 
-abbrev BadLower := NestedCarrierResolution.AmbientBasis.FiniteLower π room
+abbrev BadLower := NestedCarrierResolution.AmbientBasis.FiniteLower (badInclusion G) room
 
 variable (oG : IsOpen G) (lower : BadLower G room)
 
-private def opensFor (R : badM → I) : Option badM → Set M
-  | none => G
-  | some x => interior (room (R x))
+private def opensFor (R : badM → I) (j : Option badM) : Set M :=
+  j.elim G (fun x => interior (room (R x)))
 
 include oG in
 private theorem opensFor_open (R : badM → I) (j : Option badM) : IsOpen (opensFor G room R j) := by
@@ -59,7 +59,7 @@ theorem refined_ready [T2Space M] {r k : ℕ} (z : Raw room r k) :
   let old (j : L) := j.val.labels 0
   have closed (j : L) : IsClosed (F j) := (isCompact_range (TopCat.toSSetObjEquiv M _ j.val.simplex).continuous).isClosed
   have sub (j : L) : F j⊆room (old j) := j.val.fits
-  choose R hit below using NestedCarrierResolution.AmbientBasis.finite_room_cut π room lower F closed old sub
+  choose R hit below using NestedCarrierResolution.AmbientBasis.finite_room_cut (badInclusion G) room lower F closed old sub
   let U := opensFor G room R
   have op := opensFor_open G room oG R
   have all := opensFor_cover G room R hit
