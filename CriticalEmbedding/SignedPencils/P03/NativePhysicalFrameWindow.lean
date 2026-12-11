@@ -51,17 +51,22 @@ pulse left free. The smooth projection of the immersion makes this a
 genuine open set through the original marked point. -/
 theorem native_physical_frame_mark_patch
     (hf : ContMDiff I 𝓘(ℝ,Eu N) ∞ f) (hi : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ,Eu N) f x))
-    (c : M) (a₀ : Marks) (ha₀ : a₀∈nativeOpenMarkDomain (I := I) c) :
-    let foot := fun a : Marks => (nativeOpenSlowPoint (I := I) c a).1
+    (c : M) (a₀ : Marks) (ha₀ : a₀∈nativeOpenMarkDomain (I := I) (n := n) c) :
+    let foot := fun a : Marks => (nativeOpenSlowPoint (I := I) (n := n) c a).1
     let W := nativePhysicalFrameWindow (I := I) f (foot a₀)
-    let U := nativeOpenMarkDomain (I := I) c∩foot ⁻¹' W
+    let U := nativeOpenMarkDomain (I := I) (n := n) c∩foot ⁻¹' W
     IsOpen U ∧ a₀∈U ∧ ∀ a∈U, foot a∈W := by
   intro foot W U
-  have hproj := (smooth_immersion_normal_projection (I := I) f hf hi).continuous
-  have hW : IsOpen W := isOpen_lt ((hproj.sub continuous_const).norm) continuous_const
-  have hfoot : ContinuousOn foot (nativeOpenMarkDomain (I := I) c) :=
-    continuous_fst.comp_continuousOn (nativeOpenSlowPoint_smooth c).continuousOn
-  refine ⟨hfoot.isOpen_inter_preimage (nativeOpenMarkDomain_open c) hW,⟨ha₀,?_⟩,fun _ h => h.2⟩
+  let P := fun x : M => (normalSpace (I := I) f x).starProjection
+  have hproj : Continuous P :=
+    (smooth_immersion_normal_projection (I := I) f hf hi).continuous
+  have hW : IsOpen W := by
+    change IsOpen {x : M | ‖P x - P (foot a₀)‖ < 1}
+    exact isOpen_lt (hproj.sub continuous_const).norm continuous_const
+  have hfoot : ContMDiffOn IMark I ∞ foot (nativeOpenMarkDomain (I := I) (n := n) c) :=
+    contMDiff_fst.comp_contMDiffOn (nativeOpenSlowPoint_smooth (I := I) (n := n) c)
+  refine ⟨hfoot.continuousOn.isOpen_inter_preimage
+    (nativeOpenMarkDomain_open (I := I) (n := n) c) hW, ⟨ha₀, ?_⟩, fun _ h => h.2⟩
   change ‖(normalSpace (I := I) f (foot a₀)).starProjection -
     (normalSpace (I := I) f (foot a₀)).starProjection‖<1
   simp
