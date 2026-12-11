@@ -51,6 +51,7 @@ def weighted (k : ℕ) : SingularChain X k →ₗ[ℤ] SingularChain B k :=
 theorem weighted_atom {k : ℕ} (σ : Simplex X k) :
     weighted p χ k (atom σ)=weight χ σ • atom (post p σ) := by simp [weighted,atom]
 
+include overBase opposite in
 theorem weighted_odd {k : ℕ} (x : SingularChain X k) :
     weighted p χ k (push τ k x)= -weighted p χ k x := by
   refine on_atoms ((weighted p χ k).comp (push τ k)) (-(weighted p χ k)) ?_ x
@@ -80,10 +81,10 @@ theorem weighted_boundary (k : ℕ) (x : SingularChain X (k+1)) :
     ((weighted p χ k).comp (differential X k)) ?_ x
   intro σ
   change differential B k (weighted p χ (k+1) (atom σ))=weighted p χ k (differential X k (atom σ))
-  rw [weighted_atom,map_smul,differential_atom,differential_atom,map_sum,Finset.smul_sum]
+  rw [weighted_atom,map_zsmul,differential_atom,differential_atom,map_sum,Finset.smul_sum]
   apply Finset.sum_congr rfl
   intro i _
-  rw [map_smul,weighted_atom,weight_face,post_face]
+  rw [map_zsmul,weighted_atom,weight_face,post_face]
   exact smul_comm _ _ _
 
 theorem forget_boundary (k : ℕ) (v : ChainGroup τ (k+1)) :
@@ -116,8 +117,11 @@ theorem product_vertex_read (σ : Simplex X 0) :
   have rep : send m c z=weight χ σ • representative h := by
     apply Subtype.ext
     change (relativeMap m).f c (lift Y c 0 (firstCycle Y c h).val B (weighted p χ 0 (atom σ)))=_
-    rw [weighted_atom,map_smul,map_smul,project_first]
-    rfl
+    rw [weighted_atom,map_zsmul,map_zsmul,project_first]
+    first
+    | rfl
+    | exact (int_smul_eq_zsmul ((SingularChainComparison.relative (normalPair Y)).X c).isModule
+        (weight χ σ) (representative h).val).symm
   rw [← classOf_send]
   change classOf (normalPair Y) c (send m c z)=_
   rw [rep,signed_read]
