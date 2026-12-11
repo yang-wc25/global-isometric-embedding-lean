@@ -64,7 +64,7 @@ theorem chain_boundary_cone (P : ConePair X (k+1)) (c : SingularChain X (k+1)) :
   intro σ
   change differential X (k+1) (geometricCone P.next (atom σ))+geometricCone P.previous (differential X k (atom σ))=atom σ
   rw [geometricCone_atom,differential_atom,differential_atom,map_sum]
-  simp only [map_smul,geometricCone_atom]
+  simp only [map_zsmul,geometricCone_atom]
   rw [Fin.sum_univ_succ]
   simp only [Fin.val_zero,pow_zero,one_smul,first_native_face,Fin.val_succ,pow_succ,mul_neg_one,neg_smul,
     next_native_face,Finset.sum_neg_distrib]
@@ -152,7 +152,7 @@ theorem augmentation_exact (X : TopCat.{u}) (fill : DiskExtensions d X) (pos : 0
     refine on_atoms ((augment X).comp (differential X 0)) 0 ?_ v
     intro σ
     change augment X (differential X 0 (atom σ))=0
-    rw [differential_atom,Fin.sum_univ_two,map_add,map_smul,map_smul,augment_atom,augment_atom]
+    rw [differential_atom,Fin.sum_univ_two,map_add,map_zsmul,map_zsmul,augment_atom,augment_atom]
     norm_num
   · intro h
     exact (fill_reduced_chains fill pos).1 c h
@@ -160,8 +160,13 @@ theorem augmentation_exact (X : TopCat.{u}) (fill : DiskExtensions d X) (pos : 0
 theorem transport_extensions {A B : Type*} [TopologicalSpace A] [TopologicalSpace B] (h : A ≃ₜ B)
     (fill : DiskExtensions d A) : DiskExtensions d B := by
   intro m fee f
-  obtain ⟨F,side⟩ := fill m fee (h.symm.toContinuousMap.comp f)
-  exact ⟨h.toContinuousMap.comp F,fun s => (congrArg h (side s)).trans (h.apply_symm_apply _)⟩
+  let back : C(B,A) := ⟨h.symm,h.symm.continuous⟩
+  let forward : C(A,B) := ⟨h,h.continuous⟩
+  obtain ⟨F,side⟩ := fill m fee (back.comp f)
+  refine ⟨forward.comp F,?_⟩
+  intro s
+  change h (F (diskPoint s)) = f s
+  exact (congrArg h (side s)).trans (h.apply_symm_apply (f s))
 
 /-- The construction respects an arbitrary small presentation of the real
 space. Its zero-degree assertion is the augmented chain exactness, and its
@@ -211,7 +216,7 @@ private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := infe
 
 open ColorCarrier
 
-variable {f : M → Amb} (x : M) {J : Type*} [Fintype J]
+variable {f : M → ReferenceAmbient n} (x : M) {J : Type*} [Fintype J]
 local notation "Nrm" => normalSpace (I := I₀) f
 local notation "Small" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x))
 local notation "Pol" => (J → Old x →L[ℝ] Nrm x)
