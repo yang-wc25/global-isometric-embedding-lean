@@ -112,8 +112,8 @@ def physicalPrimaryStressPrice (J s : ℕ) (m : ℝ) (H : Matrix I₀ I₀ ℂ)
   let B := primaryNormalized m z d x
   let l := (Real.sqrt (2*m))⁻¹
   let U := C₀*(max 1 |l|)^J*(observerGrowth m J B)^(s+1)
-  let D := ((n:ℝ)+2)*((n:ℝ)*((2:ℝ)^J*U*F))
-  let M := (max 1 (Real.sqrt (2*m)))^J*((d^2*(d/b)^s)*(d*(s+1)*D))
+  let «D» := ((n:ℝ)+2)*((n:ℝ)*((2:ℝ)^J*U*F))
+  let M := (max 1 (Real.sqrt (2*m)))^J*((d^2*(d/b)^s)*(d*(s+1)*«D»))
   let R := carrierJetRadius (carrierLinearIncrement H ξ z d v x) (carrierQuadraticIncrement H d v)
   (2:ℝ)^J*(C*R^J*Real.exp (-primaryDamping H (primaryOffset z d x)))*M
 
@@ -199,7 +199,7 @@ theorem primaryColumnJets_of_material {Z : Type*} [NormedAddCommGroup Z] [Normed
   rw [normalizedCoefficients_eq_raw P (fun k a g => stressOperators_scale m (H p) z
     T.carrier T.connection T.direction k a g) (R p) M] at eq
   have degree := primary_normalized_degree vs grade (width:ℂ) f mem
-  have len : vs.length=s+1 := transportCoefficients_length ..
+  have len : vs.length=s+1 := transportCoefficients_length P M (L p) (B p) m (U p) s (R p)
   rw [len,Nat.add_sub_cancel] at degree
   apply full p hp f _ degree Y j
   rw [same,eq]
@@ -520,7 +520,7 @@ theorem metricVariation_of_stress_coordinates
         2*μ*(complexCovectorStress j G c y q).re ∧
       primaryMetricVariation G (reconstructedPosition j μ G (primaryImagPart c) frame strength) u w y =
         2*μ*(complexCovectorStress j G c y q).im) :
-    let fee := |2*μ|*∑ a,(2:ℝ)^J*P a*C a
+    let fee := |2*μ| * ∑ a,(2:ℝ)^J*P a*C a
     ForcingJet J v O {x} (primaryMetricVariation G
       (reconstructedPosition j μ G (primaryRealPart c) frame strength) u w) fee ∧
     ForcingJet J v O {x} (primaryMetricVariation G
@@ -572,7 +572,7 @@ theorem finite_primary_metric_native_jet (j : S ≃ₗ[ℝ] SymmetricSquare X₀
     let rows := rieszTestRows j μ G frame strength basis
     (∀ a,PhysicalStressRowJets j G c (fun y => rows y a) J v O x (C a)) → ∀ u w : X₀,
     let t := j.symm (symmetricSquareProduct X₀ u w)
-    let fee := |2*μ|*∑ a,(2:ℝ)^J*|basis.repr t a|*C a
+    let fee := |2*μ| * ∑ a,(2:ℝ)^J*|basis.repr t a| * C a
     ForcingJet J v O {x} (primaryMetricVariation G
       (reconstructedPosition j μ G (primaryRealPart c) frame strength) u w) fee ∧
     ForcingJet J v O {x} (primaryMetricVariation G
@@ -605,7 +605,7 @@ theorem whitened_primary_metric_native_jet (j : S ≃ₗ[ℝ] SymmetricSquare X�
     let rows := rieszTestRows j μ G frame strength basis
     (∀ a,PhysicalStressRowJets j G c (fun y => rows y a) J v O x (C a)) → ∀ u w : X₀,
     let t := j.symm (symmetricSquareProduct X₀ u w)
-    let fee := |2*μ|*∑ a,(2:ℝ)^J*|basis.repr t a|*C a
+    let fee := |2*μ| * ∑ a,(2:ℝ)^J*|basis.repr t a| * C a
     ForcingJet J v O {x} (primaryMetricVariation G
       (reconstructedPosition j μ G (primaryRealPart c) frame strength) u w) fee ∧
     ForcingJet J v O {x} (primaryMetricVariation G
@@ -633,74 +633,74 @@ section MovingBasis
 variable {k : ℕ} {S M : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [TopologicalSpace M] [ChartedSpace X₀ M] [IsManifold 𝓘(ℝ,X₀) ∞ M]
 variable {F : M → Y₀} {e : OpenPartialHomeomorph M X₀} {σ : ℝ}
-variable (D : NormalMeanChart S k F e σ)
+variable («D» : NormalMeanChart S k F e σ)
 
 private def materialProj (y : X₀) : S →L[ℝ] S :=
-  ContinuousLinearMap.id ℝ S-(metricRowRightInverse (D.metric y) (D.row y)).comp (D.row y)
+  ContinuousLinearMap.id ℝ S-(metricRowRightInverse («D».metric y) («D».row y)).comp («D».row y)
 
 private def rieszProj (y : X₀) : S →L[ℝ] S :=
   ContinuousLinearMap.id ℝ S-
-    (metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv (D.row y)).comp (D.row y)
+    (metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv («D».row y)).comp («D».row y)
 
-private theorem materialProj_fix (y : X₀) (q : S) (hq : q∈(D.row y).ker) : materialProj D y q=q := by
-  change q-metricRowRightInverse (D.metric y) (D.row y) (D.row y q)=q
-  rw [show D.row y q=0 from hq,map_zero,sub_zero]
+private theorem materialProj_fix (y : X₀) (q : S) (hq : q∈(«D».row y).ker) : materialProj «D» y q=q := by
+  change q-metricRowRightInverse («D».metric y) («D».row y) («D».row y q)=q
+  rw [show «D».row y q=0 from hq,map_zero,sub_zero]
 
-private theorem rieszProj_mem {y : X₀} (hy : y∈D.domain) (t : S) : rieszProj D y t∈(D.row y).ker := by
-  let R := metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv (D.row y)
-  change D.row y (t-R (D.row y t))=0
+private theorem rieszProj_mem {y : X₀} (hy : y∈«D».domain) (t : S) : rieszProj «D» y t∈(«D».row y).ker := by
+  let R := metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv («D».row y)
+  change «D».row y (t-R («D».row y t))=0
   rw [map_sub,metricRowRightInverse_rightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv
-    (fun t ht => real_inner_self_pos.mpr ht) _ (D.onto y hy),sub_self]
+    (fun t ht => real_inner_self_pos.mpr ht) _ («D».onto y hy),sub_self]
 
 /-- A single local dual frame reads every Riesz-projected test tensor in the
 continued rows of the *central kernel basis* used by ordinary transport.
 The material projector may be oblique. Inverting the map between its two
 complementary summands supplies the genuine varying coordinate functions. -/
-theorem exists_material_kernel_coordinates (z : X₀) (hz : z∈D.domain) (basis : Module.Basis κ ℝ (D.row z).ker) :
-    ∃ (O : Set X₀) (dual : κ → X₀ → StrongDual ℝ S),IsOpen O ∧ z∈O ∧ O⊆D.domain ∧
+theorem exists_material_kernel_coordinates (z : X₀) (hz : z∈«D».domain) (basis : Module.Basis κ ℝ («D».row z).ker) :
+    ∃ (O : Set X₀) (dual : κ → X₀ → StrongDual ℝ S),IsOpen O ∧ z∈O ∧ O⊆«D».domain ∧
       (∀ a,ContDiffOn ℝ ∞ (dual a) O) ∧
       ∀ y∈O,∀ t : S,
-        t-metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv (D.row y) (D.row y t)=
-        ∑ a,dual a y t • materialKernelRows D z basis y a := by
+        t-metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv («D».row y) («D».row y t)=
+        ∑ a,dual a y t • materialKernelRows «D» z basis y a := by
   classical
-  let P := materialProj D
-  let Q := rieszProj D
+  let P := materialProj «D»
+  let Q := rieszProj «D»
   let one : S →L[ℝ] S := ContinuousLinearMap.id ℝ S
   let A (y : X₀) := (P y).comp (P z)+(one-P y).comp (one-P z)
-  have regP : ContDiffOn ℝ ∞ P D.domain := by
-    have inv := (contMDiffOn_metricRowRightInverse D.metric D.row D.metricSmooth.contMDiffOn D.rowSmooth.contMDiffOn
-      D.positive D.onto).contDiffOn
-    exact contDiffOn_const.sub (inv.clm_comp D.rowSmooth)
-  have regQ : ContDiffOn ℝ ∞ Q D.domain := by
+  have regP : ContDiffOn ℝ ∞ P «D».domain := by
+    have inv := (contMDiffOn_metricRowRightInverse «D».metric «D».row «D».metricSmooth.contMDiffOn «D».rowSmooth.contMDiffOn
+      «D».positive «D».onto).contDiffOn
+    exact contDiffOn_const.sub (inv.clm_comp «D».rowSmooth)
+  have regQ : ContDiffOn ℝ ∞ Q «D».domain := by
     have inv := (contMDiffOn_metricRowRightInverse
-      (fun _ : X₀ => (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv) D.row contMDiffOn_const
-      D.rowSmooth.contMDiffOn (fun _ _ q hq => real_inner_self_pos.mpr hq) D.onto).contDiffOn
-    exact contDiffOn_const.sub (inv.clm_comp D.rowSmooth)
-  have regular : ContDiffOn ℝ ∞ A D.domain :=
+      (fun _ : X₀ => (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv) «D».row contMDiffOn_const
+      «D».rowSmooth.contMDiffOn (fun _ _ q hq => real_inner_self_pos.mpr hq) «D».onto).contDiffOn
+    exact contDiffOn_const.sub (inv.clm_comp «D».rowSmooth)
+  have regular : ContDiffOn ℝ ∞ A «D».domain :=
     (regP.clm_comp contDiffOn_const).add ((contDiffOn_const.sub regP).clm_comp contDiffOn_const)
-  have idem (y : X₀) (hy : y∈D.domain) (q : S) : P y (P y q)=P y q :=
-    materialProj_fix D y _ (D.kernelPart_mem hy q)
+  have idem (y : X₀) (hy : y∈«D».domain) (q : S) : P y (P y q)=P y q :=
+    materialProj_fix «D» y _ («D».kernelPart_mem hy q)
   have atSite : A z=one := by
     ext q
     change P z (P z q)+((q-P z q)-P z (q-P z q))=q
     rw [map_sub,idem z hz q]
     abel
-  let O := D.domain ∩ A ⁻¹' {u : S →L[ℝ] S | u.IsInvertible}
-  have openO : IsOpen O := regular.continuousOn.isOpen_inter_preimage D.openDomain
+  let O := «D».domain ∩ A ⁻¹' {u : S →L[ℝ] S | u.IsInvertible}
+  have openO : IsOpen O := regular.continuousOn.isOpen_inter_preimage «D».openDomain
     ContinuousLinearMap.isOpen_setOfPred_isInvertible
   have here : z∈O := by
     refine ⟨hz,?_⟩
     change (A z).IsInvertible
     rw [atSite]
     exact ⟨ContinuousLinearEquiv.refl ℝ S,rfl⟩
-  have subset : O⊆D.domain := inter_subset_left
-  let atKer := (P z).codRestrict (D.row z).ker (fun q => D.kernelPart_mem hz q)
+  have subset : O⊆«D».domain := inter_subset_left
+  let atKer := (P z).codRestrict («D».row z).ker (fun q => «D».kernelPart_mem hz q)
   let dual (a : κ) (y : X₀) : StrongDual ℝ S :=
     ((basis.coord a).toContinuousLinearMap.comp atKer).comp ((A y).inverse.comp (Q y))
   have inverse : ContDiffOn ℝ ∞ (fun y => (A y).inverse) O := by
     intro y hy
     have inv : (A y).IsInvertible := hy.2
-    exact (inv.contDiffAt_map_inverse.comp y (regular.contDiffAt (D.openDomain.mem_nhds hy.1))).contDiffWithinAt
+    exact (inv.contDiffAt_map_inverse.comp y (regular.contDiffAt («D».openDomain.mem_nhds hy.1))).contDiffWithinAt
   refine ⟨O,dual,openO,here,subset,fun a => contDiffOn_const.clm_comp (inverse.clm_comp (regQ.mono subset)),?_⟩
   intro y hy t
   let h := (A y).inverse (Q y t)
@@ -708,12 +708,12 @@ theorem exists_material_kernel_coordinates (z : X₀) (hz : z∈D.domain) (basis
   have split : P y (A y h)=P y (P z h) := by
     change P y (P y (P z h)+((h-P z h)-P y (h-P z h)))=P y (P z h)
     rw [map_add,map_sub,idem y hy.1 (P z h),idem y hy.1 (h-P z h),sub_self,add_zero]
-  have repr := congrArg ((P y).comp (D.row z).ker.subtypeL) (basis.sum_repr (atKer h))
-  have expands : P y (P z h)=∑ a,dual a y t • materialKernelRows D z basis y a := by
+  have repr := congrArg ((P y).comp («D».row z).ker.subtypeL) (basis.sum_repr (atKer h))
+  have expands : P y (P z h)=∑ a,dual a y t • materialKernelRows «D» z basis y a := by
     simpa only [map_sum,map_smul,ContinuousLinearMap.comp_apply,Submodule.subtypeL_apply] using repr.symm
   change Q y t=_
   calc
-    Q y t=P y (Q y t) := (materialProj_fix D y _ (rieszProj_mem D hy.1 t)).symm
+    Q y t=P y (Q y t) := (materialProj_fix «D» y _ (rieszProj_mem «D» hy.1 t)).symm
     _ = P y (A y h) := congrArg (P y) (inv.self_apply_inverse (Q y t)).symm
     _ = _ := split.trans expands
 
@@ -745,53 +745,53 @@ theorem compact_material_coordinate_jet (J : ℕ) (O K : Set X₀) (op : IsOpen 
 
 /-- The shape of the normal chart already contains its strength. Reading
 that frame with the identity strength recovers the literal terminal row. -/
-theorem normalChart_physical_shape (y : X₀) (hy : y∈D.domain)
+theorem normalChart_physical_shape (y : X₀) (hy : y∈«D».domain)
     (regular : ContDiffAt ℝ ∞ (F ∘ (e.symm : X₀ → M)) y) :
-    D.row y=physicalMaterialShapeRow D.stress σ (F ∘ (e.symm : X₀ → M)) D.frame
+    «D».row y=physicalMaterialShapeRow «D».stress σ (F ∘ (e.symm : X₀ → M)) «D».frame
       (fun _ => ContinuousLinearMap.id ℝ (E k)) y := by
   apply PhysicalRowReading.eq_material _ regular
   intro a b
-  simpa only [ContinuousLinearMap.comp_id] using D.shape y hy a b
+  simpa only [ContinuousLinearMap.comp_id] using «D».shape y hy a b
 
 /-- Feed ordinary transport's exact central kernel frame to the original
 metric reconstruction. The neighborhood and the coordinate prices precede
 the covector, tensor pair, observation and native width. The same theorem
 therefore applies to finite waves in physical and whitened coordinates. -/
-theorem ordinary_kernel_metric_native_price (z : X₀) (hz : z∈D.domain) (basis : Module.Basis κ ℝ (D.row z).ker)
+theorem ordinary_kernel_metric_native_price (z : X₀) (hz : z∈«D».domain) (basis : Module.Basis κ ℝ («D».row z).ker)
     (α : ℝ) (nonzero : σ≠0) (J : ℕ)
-    (source : PhysicalShapeRowSource σ α (F ∘ (e.symm : X₀ → M)) D.frame
-      (fun _ => ContinuousLinearMap.id ℝ (E k)) D.domain)
-    (imm : ∀ y∈D.domain,Function.Injective (fderiv ℝ (F ∘ (e.symm : X₀ → M)) y)) :
+    (source : PhysicalShapeRowSource σ α (F ∘ (e.symm : X₀ → M)) «D».frame
+      (fun _ => ContinuousLinearMap.id ℝ (E k)) «D».domain)
+    (imm : ∀ y∈«D».domain,Function.Injective (fderiv ℝ (F ∘ (e.symm : X₀ → M)) y)) :
     let G := F ∘ (e.symm : X₀ → M)
     let str := fun _ : X₀ => ContinuousLinearMap.id ℝ (E k)
-    let rows := materialKernelRows D z basis
-    ∃ O : Set X₀,IsOpen O ∧ z∈O ∧ O⊆D.domain ∧ ∀ K⊆O,IsCompact K →
+    let rows := materialKernelRows «D» z basis
+    ∃ O : Set X₀,IsOpen O ∧ z∈O ∧ O⊆«D».domain ∧ ∀ K⊆O,IsCompact K →
     ∃ P : ℝ,0≤P ∧ ∀ c : X₀ → Fin n → ℂ,(∀ i,ContDiff ℝ ∞ (fun y => c y i)) →
       ∀ x∈K,∀ v : Pos,(v:ℝ)≤1 → ∀ C : κ → ℝ,
-      (∀ a,PhysicalStressRowJets D.stress G c (fun y => rows y a) J v O x (C a)) →
+      (∀ a,PhysicalStressRowJets «D».stress G c (fun y => rows y a) J v O x (C a)) →
       ∀ u w : X₀,
-        let t := D.stress.symm (symmetricSquareProduct X₀ u w)
-        let fee := |2*σ|*∑ a,(2:ℝ)^J*(‖t‖*P)*C a
+        let t := «D».stress.symm (symmetricSquareProduct X₀ u w)
+        let fee := |2*σ| * ∑ a,(2:ℝ)^J*(‖t‖*P)*C a
         ForcingJet J v O {x} (primaryMetricVariation G
-          (reconstructedPosition D.stress σ G (primaryRealPart c) D.frame str) u w) fee ∧
+          (reconstructedPosition «D».stress σ G (primaryRealPart c) «D».frame str) u w) fee ∧
         ForcingJet J v O {x} (primaryMetricVariation G
-          (reconstructedPosition D.stress σ G (primaryImagPart c) D.frame str) u w) fee := by
+          (reconstructedPosition «D».stress σ G (primaryImagPart c) «D».frame str) u w) fee := by
   intro G str rows
-  obtain ⟨O,dual,op,here,inD,reg,expands⟩ := exists_material_kernel_coordinates D z hz basis
+  obtain ⟨O,dual,op,here,inD,reg,expands⟩ := exists_material_kernel_coordinates «D» z hz basis
   refine ⟨O,op,here,inD,?_⟩
   intro K sub ck
   obtain ⟨P,nonneg,priced⟩ := compact_material_coordinate_jet J O K op ck sub dual reg
   refine ⟨P,nonneg,?_⟩
   intro c sm x hx v small C stress u w t fee
-  have normal (y : X₀) (hy : y∈D.domain) (q : E k) := D.normal y hy q
-  have realPart := (original_primary_metric_projection D.stress σ α nonzero G (primaryRealPart c) D.frame str
-    D.openDomain source imm (primaryRealPart_smooth c sm).contDiffOn D.frameSmooth contDiffOn_const normal).2
-  have imagPart := (original_primary_metric_projection D.stress σ α nonzero G (primaryImagPart c) D.frame str
-    D.openDomain source imm (primaryImagPart_smooth c sm).contDiffOn D.frameSmooth contDiffOn_const normal).2
-  apply metricVariation_of_stress_coordinates D.stress σ G D.frame str c rows (fun a y => dual a y t)
+  have normal (y : X₀) (hy : y∈«D».domain) (q : E k) := «D».normal y hy q
+  have realPart := (original_primary_metric_projection «D».stress σ α nonzero G (primaryRealPart c) «D».frame str
+    «D».openDomain source imm (primaryRealPart_smooth c sm).contDiffOn «D».frameSmooth contDiffOn_const normal).2
+  have imagPart := (original_primary_metric_projection «D».stress σ α nonzero G (primaryImagPart c) «D».frame str
+    «D».openDomain source imm (primaryImagPart_smooth c sm).contDiffOn «D».frameSmooth contDiffOn_const normal).2
+  apply metricVariation_of_stress_coordinates «D».stress σ G «D».frame str c rows (fun a y => dual a y t)
     u w x J v O op (sub hx) C (fun _ => ‖t‖*P) (fun a => priced a x hx v small t) stress
   · intro y hy
-    have row := normalChart_physical_shape D y (inD hy) (source.regular y (inD hy))
+    have row := normalChart_physical_shape «D» y (inD hy) (source.regular y (inD hy))
     simpa only [row] using expands y hy t
   · intro y hy
     simpa only [complexCovectorStress_re,complexCovectorStress_im] using
@@ -803,41 +803,41 @@ actual finite cancellations has three covariant row budgets and both
 original metric variation budgets on that same window. In particular
 the late list may be the one constructed with a fixed material pivot. -/
 theorem material_whitened_stress_metric_price (J s : ℕ) (C : ℝ) (price : PrimaryArrayPrice n J κ C)
-    (z : X₀) (hz : z∈D.domain) (basis : Module.Basis κ ℝ (D.row z).ker)
+    (z : X₀) (hz : z∈«D».domain) (basis : Module.Basis κ ℝ («D».row z).ker)
     (H : Matrix I₀ I₀ ℂ) (symm : H.transpose=H) (pos : (phaseImaginaryWeight H).PosDef)
     (ξ : StrongDual ℝ X₀) (α : ℝ) (nonzero : σ≠0)
-    (source : PhysicalShapeRowSource σ α (F ∘ (e.symm : X₀ → M)) D.frame
-      (fun _ => ContinuousLinearMap.id ℝ (E k)) D.domain)
-    (imm : ∀ y∈D.domain,Function.Injective (fderiv ℝ (F ∘ (e.symm : X₀ → M)) y)) :
+    (source : PhysicalShapeRowSource σ α (F ∘ (e.symm : X₀ → M)) «D».frame
+      (fun _ => ContinuousLinearMap.id ℝ (E k)) «D».domain)
+    (imm : ∀ y∈«D».domain,Function.Injective (fderiv ℝ (F ∘ (e.symm : X₀ → M)) y)) :
     let G := F ∘ (e.symm : X₀ → M)
     let str := fun _ : X₀ => ContinuousLinearMap.id ℝ (E k)
-    let rows := materialKernelRows D z basis
+    let rows := materialKernelRows «D» z basis
     let W := physicalCoframe H symm pos
     let H' := whitenedHessian H
     let ξ' := ξ.comp W.symm.toContinuousLinearMap
-    let T := (physicalStressArrays D.stress G rows ξ).inCoframe W (nativeRoot H)
-    ∃ O : Set X₀,IsOpen O ∧ z∈O ∧ O⊆D.domain ∧ ∀ K⊆O,IsCompact K →
+    let T := (physicalStressArrays «D».stress G rows ξ).inCoframe W (nativeRoot H)
+    ∃ O : Set X₀,IsOpen O ∧ z∈O ∧ O⊆«D».domain ∧ ∀ K⊆O,IsCompact K →
     ∃ C₀ P : ℝ,0≤C₀ ∧ 0≤P ∧ ∀ (x : X₀) (v d b : Pos),(b:ℝ)≤1 → (d:ℝ)≤b → (v:ℝ)≤(d:ℝ)^2 →
       (∀ t∈Icc (0:ℝ) 1,z+t • (x-z)∈K) →
       ∀ vs : List Col₀,vs.length=s+1 → CoefficientsVanish (T.operators 1 H' (W z)) vs →
       ∀ F₀ : ℝ,0≤F₀ → PrimaryColumnJets J 1 H' (primaryNormalized 1 (W z) d (W x)) b vs F₀ →
       let c := fun y => finitePrimaryCovector 1 H' ξ' (W z) d vs (W y)
       let cost := (max 1 ‖W.toContinuousLinearMap‖)^J*physicalPrimaryStressPrice J s 1 H' ξ' (W z) (W x) d v b C C₀ F₀
-      (∀ a,PhysicalStressRowJets D.stress G c (fun y => rows y a) J v O x cost) ∧
-      ∀ u w : X₀,let t := D.stress.symm (symmetricSquareProduct X₀ u w)
-        let fee := |2*σ|*∑ _a : κ,(2:ℝ)^J*(‖t‖*P)*cost
+      (∀ a,PhysicalStressRowJets «D».stress G c (fun y => rows y a) J v O x cost) ∧
+      ∀ u w : X₀,let t := «D».stress.symm (symmetricSquareProduct X₀ u w)
+        let fee := |2*σ| * ∑ _a : κ,(2:ℝ)^J*(‖t‖*P)*cost
         ForcingJet J v O {x} (primaryMetricVariation G
-          (reconstructedPosition D.stress σ G (primaryRealPart c) D.frame str) u w) fee ∧
+          (reconstructedPosition «D».stress σ G (primaryRealPart c) «D».frame str) u w) fee ∧
         ForcingJet J v O {x} (primaryMetricVariation G
-          (reconstructedPosition D.stress σ G (primaryImagPart c) D.frame str) u w) fee := by
+          (reconstructedPosition «D».stress σ G (primaryImagPart c) «D».frame str) u w) fee := by
   intro G str rows W H' ξ' T
-  obtain ⟨O,op,here,inD,buy⟩ := ordinary_kernel_metric_native_price D z hz basis α nonzero J source imm
+  obtain ⟨O,op,here,inD,buy⟩ := ordinary_kernel_metric_native_price «D» z hz basis α nonzero J source imm
   refine ⟨O,op,here,inD,?_⟩
   intro K sub ck
   obtain ⟨P,hP,reconstruct⟩ := buy K sub ck
   have regular : ContDiffOn ℝ ∞ G O := fun y hy => (source.regular y (inD hy)).contDiffWithinAt
-  have rr := (materialKernelRows_spec D z hz basis).2.1
-  obtain ⟨C₀,h₀,physical⟩ := compact_whitened_physical_stress J s C price D.stress G rows H symm pos ξ
+  have rr := (materialKernelRows_spec «D» z hz basis).2.1
+  obtain ⟨C₀,h₀,physical⟩ := compact_whitened_physical_stress J s C price «D».stress G rows H symm pos ξ
     O K op ck sub regular (fun y hy => imm y (inD hy)) (fun a => (rr a).mono inD)
   refine ⟨C₀,P,h₀,hP,?_⟩
   intro x v d b small db native segment vs len cancel F₀ hF amp c cost
