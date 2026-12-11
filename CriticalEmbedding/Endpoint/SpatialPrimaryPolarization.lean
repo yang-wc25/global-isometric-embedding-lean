@@ -96,10 +96,25 @@ theorem columnPolarization_energy (z : X) (ξ bR bI : StrongDual ℝ X) :
 def complexColumnMark (z : X) (ξ bR bI : StrongDual ℝ X) (mass : ℝ) : MeanAngularMark n :=
   ⟨ξ,«D».columnPolarization z ξ bR bI,mass⟩
 
+end NormalMeanChart
+end Normal
+
+section Normal
+variable {n k : ℕ} {M : Type*} {S : Type} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ,E n) ∞ M] [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+local notation "X" => E n
+local notation "V" => E (criticalDim n)
+local notation "Cov" => StrongDual ℝ S
+variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
+  («D» : NormalMeanChart S k F e σ)
+
+namespace NormalMeanChart
+
 theorem complexColumnMark_value (z : X) (ξ bR bI : StrongDual ℝ X) (mass : ℝ) :
     «D».primaryIntegrand z («D».complexColumnMark z ξ bR bI mass) =
       (mass * (1/2:ℝ) * «D».groundEnergy z ξ bR bI) • mixedStressCovector «D».stress ξ ξ := by
-  change (_ * _ * ‖«D».groundVector z ξ («D».columnPolarization z ξ bR bI)‖^2) • _ = _
+  change (mass * (1/2:ℝ) * ‖«D».groundVector z ξ («D».columnPolarization z ξ bR bI)‖^2) •
+    mixedStressCovector «D».stress ξ ξ = _
   rw [«D».columnPolarization_energy]
 
 theorem complexColumnMark_slot (z : X) (ξ bR bI : StrongDual ℝ X) (mass : ℝ) (u v : X) :
@@ -107,7 +122,7 @@ theorem complexColumnMark_slot (z : X) (ξ bR bI : StrongDual ℝ X) (mass : ℝ
         («D».stress.symm (symmetricSquareProduct X u v)) =
       mass * (1/2:ℝ) * «D».groundEnergy z ξ bR bI * (ξ u*ξ v) := by
   rw [«D».primaryIntegrand_slot]
-  change _ * _ * ‖«D».groundVector z ξ («D».columnPolarization z ξ bR bI)‖^2 * _ = _
+  change mass * (1/2:ℝ) * ‖«D».groundVector z ξ («D».columnPolarization z ξ bR bI)‖^2 * (ξ u*ξ v) = _
   rw [«D».columnPolarization_energy]
 
 end NormalMeanChart
@@ -184,6 +199,22 @@ theorem native_marked_ground {z : X} (hz : z ∈ «D».domain) (basis : Module.B
     (mem_normedMixedStressPencil_ker_iff _ _ _ _).mpr
       ((mem_mixedStressPencil_ker_iff _ _ _ _).mp (right j))
   exact ⟨hj,«D».groundVector_recovered hz _ _ hj,«D».groundVector_normal hz _ _⟩
+
+end Native
+
+section Native
+variable {n k r : ℕ} {M : Type*} {S : Type} {P K T κ : Type*}
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+  [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]
+  [NormedAddCommGroup T] [NormedSpace ℝ T] [CompleteSpace T] [Fintype κ] [DecidableEq κ]
+local notation "X" => E n
+local notation "V" => E (criticalDim n)
+local notation "Raw" => T × ((S →L[ℝ] E k) × (X →L[ℝ] S →L[ℝ] E k))
+local notation "Form" => X →L[ℝ] X →L[ℝ] ℝ
+variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
+  («D» : NormalMeanChart S k F e σ)
 
 /-- Integrate the two physical native quadratures in this order: first
 the same Gaussian over its full native offset, then the original signed
@@ -306,7 +337,7 @@ theorem polynomialGround_zero_slot (G : CenteredGaussianMenu Ω n) (θ : Ω) (x 
       ring
     change relativeFactor _ t • m.chirped G.coordinate G.grade G.multi j t = _
     rw [ea]
-    simp only [PolynomialMark.chirped,rr,ii,chirpedPiece]
+    simp only [PolynomialMark.chirped,m,rr,ii,chirpedPiece]
   change m.weight*kernel m.frequency
     (m.chartAmplitude G.cutoff G.coordinate G.grade G.multi true false 0)
     (m.chartAmplitude G.cutoff G.coordinate G.grade G.multi true true 0) 0 y u v = _
@@ -334,7 +365,7 @@ end GroundPolynomial
 
 section Menu
 
-variable {n k : ℕ} {M S Ω : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+variable {n k : ℕ} {M : Type*} {S : Type} {Ω : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M] [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
   [MetricSpace Ω] [CompactSpace Ω] [MeasurableSpace Ω] [BorelSpace Ω]
 local notation "X" => E n
