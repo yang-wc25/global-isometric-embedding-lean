@@ -233,12 +233,12 @@ theorem MaterialKernelPatch.full_group_neighborhood
   intro C₀ encode W₀ onto τ sign plane pivot F
   let E := ChartSpace × CubicKernelCoordinates C₀.ker
   let c : E := (a,encode τ)
-  obtain ⟨U,u,r,l,op,zU,init,smooth,on⟩ :=
+  obtain ⟨U,u,r,l,op,zU,init,smooth,«on»⟩ :=
     P.signed_material_neighborhood b room q a ha imm hf hflag hsite onto τ sign plane pivot F
-  let admitted (w : E) (hw : w∈U) := (on w hw).choose
+  let admitted (w : E) (hw : w∈U) := («on» w hw).choose
   have rr (w : E) (hw : w∈U) (j : G) (i : Fin 2) :
       r j w i∈rightAt (Forms b P (MarkAt q w.1)) (AtCompression q w.1 (admitted w hw) imm) (u j w) :=
-    (((on w hw).choose_spec.2.2 j).2.2.2.2.1 i)
+    (((«on» w hw).choose_spec.2.2 j).2.2.2.2.1 i)
   have leftCenter (j : G) (i : Fin 96) :
       P.stress_between_marks b q a ha a ha imm (encode.symm (l j c i))=(F.mark j).leftVector i := by
     rw [(init j).2.2 i,encode.symm_apply_apply,P.stress_between_marks_refl]
@@ -277,7 +277,7 @@ theorem MaterialKernelPatch.full_group_neighborhood
   intro w hw
   let hx := admitted w (sub hw)
   refine ⟨hx,?_⟩
-  obtain ⟨ind,polar,groups⟩ := (on w (sub hw)).choose_spec
+  obtain ⟨ind,polar,groups⟩ := («on» w (sub hw)).choose_spec
   obtain ⟨hwU,onto',indWeak,basisValues⟩ := validWeak w (subA hw)
   obtain ⟨hwV,same⟩ := validCubic w hw
   refine ⟨ind,polar,?_,onto',rr w (sub hw),indWeak,basisValues,?_,?_⟩
