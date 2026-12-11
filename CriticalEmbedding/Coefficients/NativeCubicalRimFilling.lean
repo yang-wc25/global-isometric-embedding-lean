@@ -24,9 +24,13 @@ private def mid : Ivl := ⟨1/2,by norm_num⟩
 
 private def cubeRay {n : ℕ} (p : Ivl × CubeRim n) : Cubical n := fun i => mix p.1 (p.2.val i) mid
 
-private theorem ray_cont {n : ℕ} : Continuous (cubeRay (n := n)) := continuous_pi fun i =>
-  continuous_mix.comp (continuous_fst.prodMk
-    (((continuous_apply i).comp (continuous_subtype_val.comp continuous_snd)).prodMk continuous_const))
+private theorem ray_cont {n : ℕ} : Continuous (cubeRay (n := n)) := by
+  apply continuous_pi
+  intro i
+  have ev : Continuous (fun p : Ivl × CubeRim n => p.2.val i) :=
+    (continuous_apply i).comp (continuous_subtype_val.comp continuous_snd)
+  have ctr : Continuous (fun _ : Ivl × CubeRim n => mid) := continuous_const
+  exact continuous_mix.comp' (continuous_fst.prodMk (ev.prodMk ctr))
 
 private theorem rim_closed (n : ℕ) : IsClosed (Cube.boundary (Fin n)) := by
   have eq : Cube.boundary (Fin n)=⋃ i : Fin n, {u : Cubical n | u i=0} ∪ {u : Cubical n | u i=1} := by
@@ -44,7 +48,7 @@ private theorem size_le {n : ℕ} [Nonempty (Fin n)] (u : Cubical n) : size u≤
   exact abs_le.mpr ⟨by linarith [(u i).property.1],by linarith [(u i).property.2]⟩
 
 private theorem mag_le {n : ℕ} [Nonempty (Fin n)] (u : Cubical n) (i : Fin n) : |2*(u i:ℝ)-1|≤size u :=
-  Finset.le_sup' _ (Finset.mem_univ i)
+  Finset.le_sup' (fun j => |2*(u j:ℝ)-1|) (Finset.mem_univ i)
 
 private theorem size_attained {n : ℕ} [Nonempty (Fin n)] (u : Cubical n) :
     ∃ i : Fin n, size u=|2*(u i:ℝ)-1| := by
@@ -153,8 +157,7 @@ theorem fill_cube_of_null {n : ℕ} (f : RimMap (n+1) X) (q : X) (H : f.Homotopi
 theorem null_of_filling {n : ℕ} (f : RimMap (n+1) X) (fill : ExtendsRim f) :
     ∃ q : X, f.Homotopic (ContinuousMap.const _ q) := by
   obtain ⟨g,hg⟩ := fill
-  refine ⟨g (fun _ => mid),⟨{toContinuousMap := g.comp ⟨cubeRay,ray_cont⟩,
-    map_zero_left := ?_,map_one_left := ?_}⟩⟩
+  refine ⟨g (fun _ => mid),⟨{toContinuousMap := g.comp ⟨cubeRay,ray_cont⟩, map_zero_left := ?_, map_one_left := ?_}⟩⟩
   · intro w
     exact (congrArg g (funext fun j => mix_zero (w.val j) mid)).trans (hg w)
   · intro w
@@ -183,10 +186,14 @@ private theorem fold_invariant {n : ℕ} [Nontrivial (Fin (n+1))] (i : Fin (n+1)
     rim_constant_face g hg i.succ v hv (fun p ep => quiet_fold_terminal i f h p (ep.symm ▸ hv))
   change ∏ j,rimFactor g hg j=∏ j,rimFactor f h j
   rw [split_prod i (rimFactor g hg),split_prod i (rimFactor f h)]
-  apply congrArg₂ (·*·)
-  · unfold rimFactor
-    rw [left,right,collapsed 0 (Or.inl rfl),collapsed 1 (Or.inr rfl)]
-    exact factor_pair i.val _ _ _ _
+  congr 1
+  · exact (congrArg₂ (· * ·)
+      (congrArg₂ (signFactor i.val) left right)
+      (congrArg₂ (signFactor (i.val+1)) (collapsed 0 (Or.inl rfl)) (collapsed 1 (Or.inr rfl)))).trans
+        (factor_pair i.val (rimClass f h i.castSucc 0 (Or.inl rfl))
+          (rimClass f h i.castSucc 1 (Or.inr rfl))
+          (rimClass f h i.succ 0 (Or.inl rfl))
+          (rimClass f h i.succ 1 (Or.inr rfl)))
   · exact Finset.prod_congr rfl (fun j _ => congrArg₂ (signFactor (passiveIndex i j).val)
       (rim_fold_passive i f h j _ (Or.inl rfl)) (rim_fold_passive i f h j _ (Or.inr rfl)))
 
@@ -197,7 +204,7 @@ private theorem quiet_retreat {n : ℕ} (i : Fin (n+1)) (f : RimMap (n+2) X) (h 
     (old : quietRim (i.val+2) f b) : quietRim (i.val+1) (foldRim i f) b := by
   intro p a high ep
   rcases axis_cases i a with rfl|rfl|⟨j,rfl⟩
-  · change i.val+1≤i.val at high
+  · change i.val + 1 ≤ i.val at high
     omega
   · exact quiet_fold_terminal i f h p ep
   · have diff : (passiveIndex i j).val≠i.val+1 := by
@@ -209,7 +216,7 @@ private theorem quiet_retreat {n : ℕ} (i : Fin (n+1)) (f : RimMap (n+2) X) (h 
 private theorem quiet_fills {n : ℕ} [Nontrivial (Fin (n+1))] (f : RimMap (n+2) X) (h : RimRidges f b)
     (quiet : quietRim 1 f b) (one : rimProduct f h=1) : ExtendsRim f := by
   have same (i : Fin (n+1)) (v : Ivl) (hv : EndOf v) : rimClass f h i.succ v hv=1 :=
-    rim_constant_face f h i.succ v hv (fun p ep => quiet p i.succ (by omega) (ep.symm ▸ hv))
+    rim_constant_face f h i.succ v hv (fun p ep => quiet p i.succ (Nat.succ_pos i.val) (ep.symm ▸ hv))
   have factors : ∏ i : Fin (n+1),rimFactor f h i.succ=1 := by
     apply Finset.prod_eq_one
     exact fun i _ => factors_same _ _ _ ((same i 0 (Or.inl rfl)).trans (same i 1 (Or.inr rfl)).symm)
@@ -228,7 +235,9 @@ private theorem quiet_fills {n : ℕ} [Nontrivial (Fin (n+1))] (f : RimMap (n+2)
     apply Subtype.ext
     change faceVector 0 v u=p.val
     rw [← atv]
-    simpa only [Fin.removeNth,Fin.zero_succAbove,u] using Fin.insertNth_self_removeNth 0 p.val
+    have rest : faceVector 0 (p.val 0) (fun j => p.val ((0 : Fin (n+2)).succAbove j)) = p.val :=
+      Fin.insertNth_self_removeNth _ _
+    simpa only [Fin.zero_succAbove,u] using rest
   obtain ⟨i,ei⟩ := p.property
   refine Fin.cases (motive := fun i => EndOf (p.val i) → _) ?_ (fun j hj => ?_) i ei
   · rintro (zero|unit)
@@ -239,8 +248,8 @@ private theorem quiet_fills {n : ℕ} [Nontrivial (Fin (n+1))] (f : RimMap (n+2)
       rw [unit,H.apply_one]
       exact congrArg f (eqFace _ _ unit)
   · have ru : u∈Cube.boundary (Fin (n+1)) := ⟨j,hj⟩
-    exact ((H.eq_fst (p.val 0) ru).trans ((rimLoop f h 0 0 (Or.inl rfl)).boundary u ru)).trans
-      (quiet p j.succ (by omega) hj).symm
+    exact ((H.eq_fst (p.val 0) ru).trans ((rimLoop f h 0 0 (Or.inl rfl)).property u ru)).trans
+      (quiet p j.succ (Nat.succ_pos j.val) hj).symm
 
 private theorem fold_fill_induction {n : ℕ} [Nontrivial (Fin (n+1))] (j : ℕ) (room : j≤n+1)
     (f : RimMap (n+2) X) (h : RimRidges f b) (old : quietRim (j+1) f b) (one : rimProduct f h=1) :
@@ -259,6 +268,7 @@ theorem fill_of_rimProduct_one (n : ℕ) (f : RimMap (n+3) X) (h : RimRidges f b
     ExtendsRim f := fold_fill_induction (n+2) le_rfl f h (by intro p a high; omega) one
 
 #print axioms fill_cube_of_null
+#print axioms null_of_filling
 #print axioms unfold_filling
 #print axioms fill_of_rimProduct_one
 
