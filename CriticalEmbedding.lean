@@ -562,7 +562,7 @@ theorem _root_.CriticalEmbedding.Endpoint.NativeSpatialGridInstallationWith.with
     (installed : Endpoint.NativeSpatialGridInstallationWith (q := q) j dual basis ag geometry collar g h7
       heightMap chord gap L α guard hg primaryK primaryFee inverse kernel seed (fun f e μ run ↦ paid f e μ ∧ run))
     (carry : ∀ a, tsupport (ag.part a) ⊆ geometry.window a)
-    (extra : ℕ → {t : ℝ // 0 < t}) (c : idx → X) :
+    (extra : ℕ → {t : ℝ // 0 < t}) (c : idx → X) (coarseGrid : Bool) :
   let grade := fun r : ℕ ↦ Convergence.Checks.outputGrade (blockExponent (r+1))
   let rates := fun r (i : Fin 3) ↦ MaterialGridKernelCosts.rates basis (inverse r i)
   let sampling := fun r ↦ pricedGridParameters (κ:=Key) (q:=q) j dual basis ag geometry r (grade r) (rates r) (seed r)
@@ -615,8 +615,8 @@ theorem _root_.CriticalEmbedding.Endpoint.NativeSpatialGridInstallationWith.with
             material.observedVelocityWindow primary.selected a (quarticFeedbackSourceOrder (grade r) depth i)
               w (paid.2 0) ((sampling r).β+(sampling r).η) 0 z) ∧
           ∀ b : {t : ℝ // 0 < t},
-            (b:ℝ) = physicalGridSpacing site.amplitude p.width (blocks.block r).ε (sampling r).detLoss
-              (fraction r) →
+            (b:ℝ) = (if coarseGrid then Real.sqrt (site.amplitude^(blockExponent r))
+              else physicalGridSpacing site.amplitude p.width (blocks.block r).ε (sampling r).detLoss (fraction r)) →
             (b:ℝ) ≤ 1 → (∀ y, band y → Real.sqrt (site.amplitude^y) ≤ b) →
             2*materialGridRadius n b ≤ ag.radius →
             (∀ (i : Fin 3) (Δ : ℝ), 0 < Δ → Δ ≤ 1 →
@@ -664,15 +664,38 @@ theorem _root_.CriticalEmbedding.Endpoint.NativeSpatialGridInstallationWith.with
     (small.trans (limits r).2).trans (pricedGridAmplitudeCap_spec (κ:=Key) (q:=q)
       j dual basis ag geometry r (grade r) (rates r) (seed r) (fraction r)).2.2.1
   have standard : PhysicalIterationStandard ag c s hs blocks.block g Fstar ((s:ℝ)*μ) r p := std
-  obtain ⟨pos,narrow,atlas,fits,span⟩ :=
+  obtain ⟨pos,wideSmall,wideAtlas,wideFits,span⟩ :=
     standard.material_grid_spacing exponent (sampling r) scale price entry
-  let b : {v : ℝ // 0 < v} :=
+  let wide : {v : ℝ // 0 < v} :=
     ⟨physicalGridSpacing p.amplitude p.width (blocks.block r).ε (sampling r).detLoss (fraction r),pos⟩
+  have chooseMesh : ∃ b : {v : ℝ // 0 < v},
+      (b:ℝ) = (if coarseGrid then Real.sqrt (site.amplitude^(blockExponent r))
+        else physicalGridSpacing site.amplitude p.width (blocks.block r).ε (sampling r).detLoss (fraction r)) ∧
+      (b:ℝ) ≤ wide ∧ ∀ y : ℝ, y = blockExponent r ∨ y = blockExponent r+2*(sampling r).β →
+        Real.sqrt (site.amplitude^y) ≤ b := by
+    cases coarseGrid
+    · exact ⟨wide,rfl,le_rfl,wideFits⟩
+    · let a : {v : ℝ // 0 < v} := ⟨Real.sqrt (site.amplitude^(blockExponent r)),
+        Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
+      refine ⟨a,rfl,wideFits _ (Or.inl rfl),?_⟩
+      intro y band
+      apply Real.sqrt_le_sqrt
+      apply Real.rpow_le_rpow_of_exponent_ge site.positive site.small
+      rcases band with eq | eq
+      · exact eq.ge
+      · rw [eq]
+        exact le_add_of_nonneg_right (mul_nonneg (by norm_num) (sampling r).beta_pos.le)
+  obtain ⟨b,beq,sub,fits⟩ := chooseMesh
+  have narrow : (b:ℝ) ≤ 1 := sub.trans wideSmall
+  have shrink : materialGridRadius n b ≤ materialGridRadius n wide :=
+    mul_le_mul_of_nonneg_left sub (add_nonneg (Real.sqrt_nonneg _) zero_le_one)
+  have atlas : 2*materialGridRadius n b ≤ ag.radius :=
+    (mul_le_mul_of_nonneg_left shrink (by norm_num : (0:ℝ) ≤ 2)).trans wideAtlas
   have localize (i : Fin 3) (Δ : ℝ) (hd : 0 < Δ)
       (paid : site.amplitude^(sampling r).detLoss ≤ ((seed r).det i:ℝ)*Δ) :
       materialGridRadius n b ≤ (scale:ℝ)*Δ :=
-    span Δ (paid.trans (mul_le_mul_of_nonneg_right
-      (le_commonMaterialDeterminantPrice (seed r).determinant i) hd.le))
+    shrink.trans (span Δ (paid.trans (mul_le_mul_of_nonneg_right
+      (le_commonMaterialDeterminantPrice (seed r).determinant i) hd.le)))
   have size (i : Fin 3) (Δ : ℝ) (hd : 0 < Δ) (upper : Δ ≤ 1)
       (paid : site.amplitude^(sampling r).detLoss ≤ ((seed r).det i:ℝ)*Δ) :
       (b:ℝ) ≤ Δ ∧ 2*materialGridRadius n b ≤ collar.radius := by
@@ -684,7 +707,7 @@ theorem _root_.CriticalEmbedding.Endpoint.NativeSpatialGridInstallationWith.with
     refine ⟨inside.trans (here.trans (mul_le_of_le_one_left hd.le unitScale)),?_⟩
     have half := here.trans ((mul_le_of_le_one_right scale.2.le upper).trans radius)
     linarith only [half]
-  obtain ⟨o,atOrigin⟩ := provide b rfl narrow fits atlas size
+  obtain ⟨o,atOrigin⟩ := provide b beq narrow fits atlas size
   obtain ⟨box,stencil⟩ := exists_gridStencil_truncation ag c s o b
   have purchase (i : Fin 3) : PhysicalGridSelectedPurchase (q:=q) material o b box j dual basis
       (inverse r i) (kernel r i) (quarticFeedbackSourceOrder (grade r) (nativeGridFeedbackDepth n r) i)
@@ -803,7 +826,7 @@ theorem _root_.CriticalEmbedding.Endpoint.NativeSpatialGridInstallation.with_com
   obtain ⟨blocks,ticket,h,hp,hsmall,Fstar,smooth,s,hs,μ,hμ,unit,I,length,_,rest⟩ :=
     Endpoint.NativeSpatialGridInstallationWith.with_common_grid_sources (q:=q) j dual basis ag geometry collar g h7
       heightMap chord gap L α guard hg primaryK primaryFee inverse kernel seed
-      (fun _ _ _ ↦ True) keep carry extra c
+      (fun _ _ _ ↦ True) keep carry extra c false
   exact ⟨blocks,ticket,h,hp,hsmall,Fstar,smooth,s,hs,μ,hμ,unit,I,length,rest⟩
 
 #print axioms CriticalEmbedding.Endpoint.NativeSpatialGridInstallation.with_common_grid_sources
