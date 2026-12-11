@@ -87,8 +87,15 @@ theorem centerWeightedPrimary_chartMean (G : GlobalSamplingPrimary Θ n M)
       jac*density*(α^2*max 0 strength)*G.chartMean e θ z u v := by
   have price : 0 ≤ jac*density*max 0 (α^2*strength) :=
     mul_nonneg (mul_nonneg hj hd) (le_max_left _ _)
-  unfold centerWeightedPrimary
-  rw [G.chartMean_reweight _ (fun _ ↦ price),centerWeightedPrimary_nonneg_part]
+  let T : GlobalSamplingPrimary (Fin 1) n M :=
+    { realPosition := fun _ ↦ G.realPosition θ
+      imagPosition := fun _ ↦ G.imagPosition θ
+      realSmooth := fun _ ↦ G.realSmooth θ
+      imagSmooth := fun _ ↦ G.imagSmooth θ }
+  have read : (centerWeightedPrimary G α density jac strength).chartMean e θ z =
+      (jac*density*max 0 (α^2*strength)) • G.chartMean e θ z :=
+    T.chartMean_reweight (fun _ ↦ jac*density*max 0 (α^2*strength)) (fun _ ↦ price) e 0 z
+  rw [read,centerWeightedPrimary_nonneg_part]
   rfl
 
 /-- All grades are evaluated at the same moving centre. This identity
