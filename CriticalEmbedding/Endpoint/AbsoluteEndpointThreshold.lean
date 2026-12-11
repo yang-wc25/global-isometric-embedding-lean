@@ -1420,7 +1420,8 @@ theorem funded_terminal_frame_strength_jets (n k q J : ℕ) (C cut read : ℝ)
         exact smul_comm _ _ _
   have held : JetBudget J nativeScale w.domain w.observations (terminalHeldStrength fr w.C) E₀ := by
     rw [diag]
-    refine ⟨ContDiffOn.sum (fun i _ ↦ (parts i).1),hE,?_⟩
+    refine ⟨ContDiffOn.sum (s := Finset.univ) (f := fun i y ↦ ins i (fr.gain w.C i y))
+      (fun i _ ↦ (parts i).1),hE,?_⟩
     intro l hl y hy
     rw [iteratedFDeriv_fun_sum_apply (fun i _ ↦ ((parts i).1.contDiffAt (op.mem_nhds (sub hy))).of_le
       (by exact_mod_cast hl : (l:ℕ∞ω) ≤ J))]
@@ -1567,6 +1568,90 @@ theorem funded_terminal_material_row_geometry (j : S ≃ₗ[ℝ] SymmetricSquare
     simp only [nativeScale,one_pow,one_mul] at a e
     exact ⟨(mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ b.property.le hb)).trans a,
       (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ b.property.le hb)).trans e⟩
+
+
+private theorem endpoint_scaled_normal (Gref : X → Y) {s : ℝ} (hs : 0 < s) (x : X) :
+    firstJetNormal (fderiv ℝ (s • Gref) x) = firstJetNormal (fderiv ℝ Gref x) := by
+  rw [fderiv_const_smul_field]
+  change (LinearMap.range (s • (fderiv ℝ Gref x).toLinearMap))ᗮ =
+    (LinearMap.range (fderiv ℝ Gref x).toLinearMap)ᗮ
+  rw [LinearMap.range_smul _ s hs.ne']
+
+private theorem endpoint_scaled_component (Gref U : X → Y) (μ : ℝ) {s : ℝ} (hs : 0 < s) :
+    normalizedNormalShapeRow (s*μ) (s • Gref) U = normalizedNormalShapeRow μ Gref U := by
+  funext x
+  apply ContinuousLinearMap.ext
+  intro a
+  apply ContinuousLinearMap.ext
+  intro b
+  change (s*μ)⁻¹ * inner ℝ (U x) ((firstJetNormal (fderiv ℝ (s • Gref) x)).starProjection
+    (fderiv ℝ (fderiv ℝ (s • Gref)) x a b)) =
+    μ⁻¹ * inner ℝ (U x) ((firstJetNormal (fderiv ℝ Gref x)).starProjection
+    (fderiv ℝ (fderiv ℝ Gref) x a b))
+  rw [endpoint_scaled_normal Gref hs x, fderiv_const_smul_field, fderiv_const_smul_field]
+  simp only [Pi.smul_apply, ContinuousLinearMap.smul_apply, map_smul, real_inner_smul_right]
+  rw [mul_inv_rev, mul_assoc, ← mul_assoc s⁻¹ s, inv_mul_cancel₀ hs.ne', one_mul]
+
+/-- Restore the unscaled chart and put the held strength inside the normal
+frame. Both changes preserve the actual normalized row at every point. -/
+theorem physical_row_geometry_in_original_chart
+    {j : S ≃ₗ[ℝ] SymmetricSquare X} {μ : ℝ} {Gref : X → Y}
+    {frame : X → Q →L[ℝ] Y} {strength : X → Q →L[ℝ] Q} {O Z : Set X}
+    {ell : Pos} {Δ cG G₀ R₀ R_B F₀ E₀ : ℝ} {N : ℕ}
+    (geo : PhysicalSourceRowGeometry j μ Gref frame strength O Z ell Δ N cG G₀ R₀ R_B F₀ E₀)
+    (op : IsOpen O) (inside : Z ⊆ O) (hf : 0 ≤ F₀) (he : 0 ≤ E₀) (s : ℝ) (hs : 0 < s) :
+    let actual := fun x ↦ (frame x).comp (strength x)
+    let unit := fun _ : X ↦ ContinuousLinearMap.id ℝ Q
+    physicalMaterialShapeRow j (s*μ) (s • Gref) actual unit =
+      physicalMaterialShapeRow j μ Gref frame strength ∧
+    PhysicalSourceRowGeometry j (s*μ) (s • Gref) actual unit O Z ell Δ N
+      (s^2*cG) (s*G₀) R₀ R_B (2^N*F₀*E₀) 1 := by
+  intro actual unit
+  have rows (i : Fin q) :
+      normalizedNormalShapeRow (s*μ) (s • Gref) (physicalShapeColumns actual unit i) =
+      normalizedNormalShapeRow μ Gref (physicalShapeColumns frame strength i) :=
+    endpoint_scaled_component Gref (physicalShapeColumns frame strength i) μ hs
+  have same : physicalMaterialShapeRow j (s*μ) (s • Gref) actual unit =
+      physicalMaterialShapeRow j μ Gref frame strength := by
+    funext x
+    unfold physicalMaterialShapeRow
+    simp_rw [rows]
+  obtain ⟨smooth, price⟩ := geo.strengthenedFrame_jets op inside hf he
+  have scaled : ContDiffOn ℝ ∞ (s • Gref) O := geo.smooth.const_smul s
+  refine ⟨same, scaled, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, smooth, contDiffOn_const, ?_, ?_⟩
+  · intro x hx
+    rw [fderiv_const_smul_field]
+    exact (smul_right_injective Y hs.ne').comp (geo.immersion x hx)
+  · intro x hx v
+    rw [fderiv_const_smul_field]
+    change s^2*cG*‖v‖^2 ≤ ‖s • fderiv ℝ Gref x v‖^2
+    rw [norm_smul, Real.norm_of_nonneg hs.le, mul_pow, mul_assoc]
+    exact mul_le_mul_of_nonneg_left (geo.gram x hx v) (sq_nonneg s)
+  · intro i hi x hx
+    have reg : ContDiffAt ℝ (i+1 : ℕ) Gref x :=
+      (geo.smooth.contDiffAt (op.mem_nhds (inside hx))).of_le (by simp)
+    rw [iteratedFDeriv_const_smul_apply (a := s) reg, norm_smul, Real.norm_of_nonneg hs.le, mul_left_comm]
+    exact mul_le_mul_of_nonneg_left (geo.position i hi x hx) hs.le
+  · rw [same]
+    exact geo.rowSmooth
+  · rw [same]
+    exact geo.onto
+  · intro x hx
+    exact physicalMaterialShapeRow_read j (s*μ) (s • Gref) actual unit (scaled.contDiffAt (op.mem_nhds hx))
+  · intro x hx v
+    rw [endpoint_scaled_normal Gref hs x]
+    exact geo.normal x hx v
+  · intro i
+    rw [rows]
+    exact geo.components i
+  · intro d hd hn x hx
+    simp_rw [rows]
+    exact geo.rows d hd hn x hx
+  · rw [same]
+    exact geo.inverse
+  · intro d hd x hx
+    exact ⟨price.2.2 d hd x hx,
+      (RealizedNormalMean.id_strength_budget (n := n) (k := q) O N ell).2.2 d hd x (inside hx)⟩
 
 end FundedMaterialGeometry
 
