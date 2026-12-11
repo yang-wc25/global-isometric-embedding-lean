@@ -171,6 +171,7 @@ theorem energy_orientation_patches
       «D» raw z m ρ sf θ d ds δ C ε x s c b R a
       metric hn inj η frames hR hf hs u retained μ hit
   have good (p : Par) (hp : p∈H.chart.source) : p∈Good ↔ (H.chart p).2≠0 := by
+    rw [Set.mem_setOf_eq, ne_eq]
     simpa only [not_exists,not_not] using not_congr (big p hp)
   let foot (p : Par) : Host := yAt («G».mark p).1
   have fCont : ContinuousAt foot cent := continuousAt_const.prodMk («G».mark_smooth.continuousAt.fst.prodMk continuousAt_const)
