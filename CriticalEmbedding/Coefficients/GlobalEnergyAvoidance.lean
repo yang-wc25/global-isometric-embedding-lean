@@ -40,7 +40,7 @@ private theorem imagesWithExtraVariables {X E Y : Type*} [NormedAddCommGroup X] 
     obtain ⟨e,he,u,hu,eq⟩ := mem_iUnion₂.mp (hits hx)
     let i : A := ⟨e,he⟩
     refine mem_iUnion₂.mpr ⟨entry i,mem_range_self _,(coord i).symm (u,t),?_,?_⟩
-    · change coord i ((coord i).symm (u,t))∈_
+    · change coord i ((coord i).symm (u,t))∈e.2.1 ×ˢ (univ : Set E)
       rw [(coord i).apply_symm_apply]
       exact ⟨hu,mem_univ _⟩
     · change f (e.2.2 (coord i ((coord i).symm (u,t))).1,(coord i ((coord i).symm (u,t))).2)=_
@@ -184,7 +184,7 @@ theorem radialBad_counted_cover (S : Set (Sphere×P)) (b : ℕ)
     rw [back]
     exact bad
   · funext i
-    have eq := congrFun (congrArg Subtype.val back) i
+    have eq := congrArg (fun c : Sphere => c.val i) back
     change energyHemisphereFamily R a.val v i=(R i/‖q.1 i‖) • q.1 i at eq
     change (‖q.1 i‖/R i) • energyHemisphereFamily R a.val v i=q.1 i
     have invScale : ‖q.1 i‖/R i*(R i/‖q.1 i‖)=1 := by
