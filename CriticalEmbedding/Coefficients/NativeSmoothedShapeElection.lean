@@ -21891,6 +21891,126 @@ theorem ReachedGaussianPartition.charged_site_sampled_material_with_buffer (orde
     change _ • (_ • _) = (_*_) • _
     rw [smul_smul]
 
+/-- Charge a single angular atom on its actual cutoff. The cutoff body may
+be strictly smaller than the intersection of the two closed supports. The
+receiver phase is local to this body, while both position identities are global. -/
+theorem ReachedGaussianPartition.charged_site_priced_atom (order p N : ℕ) (C : ℝ)
+    (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
+    (cut : (R i.val).ground.cut=physicalGroundCutoff n) (rate value : ℝ)
+    (positive : 0<rate) (early : (R i.val).packet.PolynomialGaussianBounds r rate value)
+    {stage:ℕ} (par:PhysicalFeedbackParameters n stage) {x h₀ : ℝ}
+    (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β) (hp:0<h₀) (small:h₀≤1)
+    (admitted:E₀.admitsBand R order par x h₀ i a) (w:{t:ℝ//0<t})
+    (within:Real.sqrt (h₀^x)≤(w:ℝ)) (bumps:E₀.PhysicalBumps R w) (siteSmall:(site.scale:ℝ)≤1)
+    (c : Model) (hc : c∈(E₀.equation R i).domain) (jac : ℝ) (hj : 0 ≤ jac)
+    (atoms : OriginalAngularAtoms (E₀.gaussian R order i).law₀) (j : Fin atoms.count) :
+    let G := E₀.gaussian R order i
+    let Q := powerGaussianFamily G (2*par.β/x) (physical_band_radius par band).1
+      (physical_band_radius par band).2.1
+    let d : {v:ℝ//0<v} := ⟨Real.sqrt (h₀^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)⟩
+    let e := site.chart (owner i.val)
+    let K := E₀.chargedGridBody R order par (x:=x) hp i a c
+    let U := atoms.positions (E₀.chargedBandPrimary R order p C par band i a d jac c)
+    let field := materialAmplitudePrimary ((Q.plan a).family d c)
+      (E₀.amplitude R i) ((E₀.amplitude_data R).1 i).1
+    let intensity := atoms.weight j * (((R i.val).packet.density a:ℝ) *
+      max 0 (E₀.actualStrength R order p C i a d c))
+    let base := materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (N+1)
+    let fee := (2:ℝ)^(N+1)*base*((groundParameterMenu n rate value positive).positionPrice (N+1):ℝ)
+    ∃ src : FixedGaussianMaterial site,src.source=owner i.val ∧ src.center=c ∧ src.width=d ∧
+      src.frequency=((G.menu a).mark (atoms.point j) ((d:ℝ),c)).frequency ∧ src.body⊆K ∧
+      src.onManifold src.nativeReal=field.realPosition (atoms.point j) ∧
+      src.onManifold src.nativeImag=field.imagPosition (atoms.point j) ∧
+      ∃ data : SampledGaussianMaterial src.chart src.body (src.onManifold src.nativeReal)
+          (src.onManifold src.nativeImag) (src.extension.phase ∘ (src.chart.symm : Model → M))
+          ((src.width:ℝ)^2) N,
+        data.center=c ∧ data.spatial=d ∧ data.frequency=src.frequency ∧ ‖data.frequency‖≤value ∧
+        (data.profile:ℝ)=fee ∧
+        U.realPosition j=Real.sqrt jac • (Real.sqrt intensity • src.onManifold src.nativeReal) ∧
+        U.imagPosition j=Real.sqrt jac • (Real.sqrt intensity • src.onManifold src.nativeImag) := by
+  classical
+  intro G Q d e K U field intensity base fee
+  let θ := atoms.point j
+  let plan := Q.plan a
+  have good : (d:ℝ)∈Ioc (0:ℝ) plan.cap :=
+    ⟨d.property, ((E₀.admitsBand_iff R order par band hp i a).mp admitted).2⟩
+  have active : c∈plan.tube.centerWindow := plan.tube.centers (subset_closure hc)
+  let orig := plan.selected (d:ℝ) good c active θ
+  have rad : Q.radius a d = h₀^par.β := ((physical_band_radius par band).2.2 h₀ hp).1
+  let mask := materialChartPart e (E₀.amplitude R i)
+  let frozen := fun y : Model => mask (c+(d:ℝ) • y)
+  have reg : ContDiff ℝ ∞ mask := ((E₀.amplitude_data R).2.2.1 i).1
+  let src := orig.masked mask reg
+  have marked : src.body ⊆ K := by
+    have support : tsupport (E₀.amplitude R i) ⊆ e.source := by
+      rw [((E₀.amplitude_data R).1 i).2.2.1]
+      exact (E₀.subordinate i).trans inter_subset_left
+    intro z hz
+    obtain ⟨old,member⟩ := orig.masked_body_subset mask reg hz
+    refine ⟨?_,?_⟩
+    · change z ∈ primaryCutoffBody (fun y => (G.menu a).cutoff ((h₀^par.β) • y)) c d
+      rw [←rad]
+      exact old
+    · rw [show tsupport mask=e '' tsupport (E₀.amplitude R i) from
+        materialChartPart_tsupport e _ support] at member
+      obtain ⟨y,hy,rfl⟩ := member
+      change e.symm (e y) ∈ tsupport (E₀.amplitude R i)
+      rwa [e.left_inv (support hy)]
+  have agree : ∀ y ∈ orig.chart.source, mask (orig.chart y) = E₀.amplitude R i y := by
+    intro y hy
+    change y ∈ e.source at hy
+    change mask (e y) = _
+    simpa only [e.left_inv hy] using materialChartPart_on_target e (E₀.amplitude R i) (e.map_source hy)
+  have native := orig.masked_onManifold mask reg (E₀.amplitude R i) agree
+  have placed := plan.family_at (d:ℝ) good c active
+  have br : src.onManifold src.nativeReal = field.realPosition θ := by
+    change _ = fun y => E₀.amplitude R i y • (plan.family (d:ℝ) c).realPosition θ y
+    rw [placed]
+    exact native.1
+  have bi : src.onManifold src.nativeImag = field.imagPosition θ := by
+    change _ = fun y => E₀.amplitude R i y • (plan.family (d:ℝ) c).imagPosition θ y
+    rw [placed]
+    exact native.2
+  let Z := GaussianPrimary.offset c d '' src.body
+  have legal : (d:ℝ)≤1 := admitted.1
+  have hScale : h₀^par.β ∈ Icc (0:ℝ) 1 :=
+    ⟨Real.rpow_nonneg hp.le _,Real.rpow_le_one hp.le small par.beta_pos.le⟩
+  have raw := E₀.charged_position_profile_price R order (N+1) i a cut rate value positive early
+    d w legal within bumps siteSmall (h₀^par.β) hScale c hc θ Z
+  have jets (im : Bool) : ForcingJet (N+1) (⟨1,one_pos⟩:{s:ℝ//0<s}) univ Z
+      (fun y => GaussianPrimary.envelope y • (frozen y •
+        ((G.menu a).cutoff (Q.radius a d • y) • (G.menu a).amplitude θ ((d:ℝ),c) im y))) fee := by
+    rw [rad]
+    exact raw.2 im
+  have re : src.realShape = frozen • orig.realShape := (orig.masked_shapes mask reg).1
+  have im : src.imagShape = frozen • orig.imagShape := (orig.masked_shapes mask reg).2
+  let data : SampledGaussianMaterial src.chart src.body (src.onManifold src.nativeReal)
+      (src.onManifold src.nativeImag) (src.extension.phase ∘ (src.chart.symm:Model→M)) ((src.width:ℝ)^2) N :=
+    ⟨c,src.frequency,d,rfl,src.realShape,src.imagShape,src.extension.buffer,univ,
+      src.extension.openBuffer,isOpen_univ,src.extension.bodyIn,src.extension.domainIn,
+      (fun _ _ => mem_univ _),src.extension.agrees,
+      (fun z hz => (src.real_spec.2.2 z (src.extension.domainIn hz)).eq_of_nhds),
+      (fun z hz => (src.imag_spec.2.2 z (src.extension.domainIn hz)).eq_of_nhds),
+      ⟨fee,(jets false).budget.2.1⟩,by rw [re]; exact jets false,by rw [im]; exact jets true⟩
+  have eq : Real.sqrt (atoms.weight j) *
+      Real.sqrt (jac*((R i.val).packet.density a:ℝ)*max 0 (E₀.actualStrength R order p C i a d c)) =
+      Real.sqrt jac * Real.sqrt intensity := by
+    rw [← Real.sqrt_mul (atoms.positive j).le,← Real.sqrt_mul hj]
+    unfold intensity
+    congr 1
+    ring
+  refine ⟨src,rfl,rfl,rfl,rfl,marked,br,bi,data,rfl,rfl,rfl,raw.1,rfl,?_,?_⟩
+  · rw [br]
+    change Real.sqrt (atoms.weight j) • (Real.sqrt (jac*((R i.val).packet.density a:ℝ)*
+      max 0 (E₀.actualStrength R order p C i a d c)) • field.realPosition θ) =
+      Real.sqrt jac • (Real.sqrt intensity • field.realPosition θ)
+    rw [smul_smul,smul_smul,eq]
+  · rw [bi]
+    change Real.sqrt (atoms.weight j) • (Real.sqrt (jac*((R i.val).packet.density a:ℝ)*
+      max 0 (E₀.actualStrength R order p C i a d c)) • field.imagPosition θ) =
+      Real.sqrt jac • (Real.sqrt intensity • field.imagPosition θ)
+    rw [smul_smul,smul_smul,eq]
+
 theorem ReachedGaussianPartition.charged_site_sampled_material_with_mark (order p N : ℕ) (C : ℝ)
     (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
     (cut : (R i.val).ground.cut=physicalGroundCutoff n) (rate value : ℝ)
