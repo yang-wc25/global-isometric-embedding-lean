@@ -185,7 +185,9 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_spatial_grid_installa
   intro geometry
   obtain ⟨collar⟩ := exists_materialPhaseCollar ag geometry.window geometry.closed geometry.inside
   refine ⟨collar,?_⟩
-  intro primaryK primaryFee inverse kernel seed grade rates sampling book K fee fraction cap commonCap
+  intro primaryK primaryFee inverse kernel seed
+  delta Endpoint.NativeSpatialGridInstallation
+  intro grade rates sampling book K fee fraction cap commonCap
   let request := fun r ↦ min (cap r) (commonCap r)
   have positive (r : ℕ) : 0 < request r :=
     lt_min
