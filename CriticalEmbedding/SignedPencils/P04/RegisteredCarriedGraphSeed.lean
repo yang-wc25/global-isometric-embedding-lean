@@ -58,13 +58,21 @@ theorem exists_registered_carried_graph_seed (data : Recipe M m k) (P u : M → 
     cases i with
     | none =>
       cases j with
-      | none => simpa using valid.spare_inner x
+      | none =>
+        simp only [initialRegisteredAxis, ite_true]
+        exact valid.spare_inner x
       | some j =>
-        simpa [initialRegisteredAxis,real_inner_comm (cols.spare x) (cols.measured j x)] using valid.measured_spare j x
+        simp only [initialRegisteredAxis, reduceCtorEq, ite_false]
+        rw [real_inner_comm]
+        exact valid.measured_spare j x
     | some i =>
       cases j with
-      | none => simpa using valid.measured_spare i x
-      | some j => simpa using valid.measured_inner i j x
+      | none =>
+        simp only [initialRegisteredAxis, reduceCtorEq, ite_false]
+        exact valid.measured_spare i x
+      | some j =>
+        simp only [initialRegisteredAxis, Option.some.injEq]
+        exact valid.measured_inner i j x
   have mem (x h) : initialRegisteredAxis cols h x ∈ normalSpace (I:=IM) F x := by
     cases h with
     | none => exact valid.spare_mem x
@@ -93,6 +101,7 @@ theorem exists_registered_carried_graph_seed (data : Recipe M m k) (P u : M → 
           (smooth_immersion_normal_projection (I:=IM) P hP hiP).contMDiffOn (fun x _ => door x)
       apply (inc.contMDiff.comp_contMDiffOn ((hp.clm_comp hA).clm_apply (contMDiffOn_const (c:=ej)))).congr
       intro x hx
+      dsimp only [Function.comp_apply, ContinuousLinearMap.comp_apply]
       rw [rest,hfixed x hx]
       change (graphRegisteredResidual data P u b δ hu hb hi door v hv x (frame x ej)).val = _
       rw [graphRegisteredResidual_apply]

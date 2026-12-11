@@ -156,7 +156,7 @@ theorem registered_named_held_product {S : Type*} [NormedAddCommGroup S] [InnerP
   rw [terminalTensorStressRead_coordinate,integerFeedbackStressRead_product]
   let e := EuclideanSpace.basisFun (Fin q) ℝ
   have pair (v : Eu p) : inner ℝ (e g) (f.reader w.C y v) = f.gain w.C g y * inner ℝ axis v := by
-    rw [← ContinuousLinearMap.adjoint_inner_left,terminal_old_reader_column,terminalHeldStrength_basis,real_inner_smul_left]
+    rw [← ContinuousLinearMap.adjoint_inner_left,terminal_old_reader_column,terminalHeldStrength_basis,map_smul,real_inner_smul_left]
   change (inner ℝ (e g) (f.reader w.C y (pack u z)) + inner ℝ (e g) (f.reader w.C y (pack z u))) / 2 = _
   rw [pair,pair]
   ring
