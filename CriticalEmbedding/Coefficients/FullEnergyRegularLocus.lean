@@ -4,6 +4,10 @@ import CriticalEmbedding.Coefficients.FullEnergyDiscriminant
 the polynomial space, including changes of angular lift and left pivot. -/
 
 noncomputable section
+set_option backward.isDefEq.respectTransparency false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 5000000
+set_option synthInstance.maxHeartbeats 160000
 namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 
 open Set Function Filter Module Manifold Stress Incidence Incidence.OldRows
@@ -120,7 +124,7 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 
 local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
-local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
+local notation "yAt" => (fun (v : Ang) => ((extChartAt I₀ x x, v, s.val) : Host))
 local notation "Row" => frameOptionalRow (I := I₀) D raw z sf ds b x
 local notation "Read" => originalNominatedRead (f := f) D raw z sf ds x s b
 local notation "Offset" => originalNominatedOffset (f := f) x s c b
@@ -245,7 +249,8 @@ private theorem outside_of_unique_simple (A : HostCoeffs) (u : Pol) (rank : allF
     (A,u)∉Exceptional := by
   rintro ⟨_,lo|⟨v,l,hl,first,⟨w,l',hl',second,different⟩|⟨«ω»,dl,dir,bad⟩⟩⟩
   · obtain ⟨_,i,hi⟩ := lo
-    have := rank i
+    have enough : 3 ≤ Module.finrank ℝ ((energyColumnEquiv (V := Nrm x)).symm (A i)).range := rank i
+    have deficient : Module.finrank ℝ ((energyColumnEquiv (V := Nrm x)).symm (A i)).range ≤ 2 := hi
     omega
   · have eq := unique (leftRecord z.oldRows (AngleLift v) l hl) (leftRecord z.oldRows (AngleLift w) l' hl')
       ((fullEnergyMarkedRoot_left (M := M) (n := n) (pos := pos) (Nmin := Nmin)
@@ -266,15 +271,24 @@ private theorem smooth_vertical_injection {P Z Y : Type*}
   let R : (P×Z →L[ℝ] Y) →L[ℝ] (Z →L[ℝ] Y) :=
     (ContinuousLinearMap.compL ℝ Z (P×Z) Y).flip (ContinuousLinearMap.inr ℝ P Z)
   have eq (p : P×Z) (hp : p∈O) : fderiv ℝ (fun v => S (p.1,v)) p.2=R (fderiv ℝ S p) :=
-    (((smooth.contDiffAt (op.mem_nhds hp)).differentiableAt (by simp)).hasFDerivAt.comp p.2
-      (hasFDerivAt_prodMk_right (𝕜 := ℝ) p.1 p.2)).fderiv
+    by
+      let sliceP (v : Z) := (p.1,v)
+      have ins : HasFDerivAt sliceP (ContinuousLinearMap.inr ℝ P Z) p.2 :=
+        hasFDerivAt_prodMk_right (𝕜 := ℝ) p.1 p.2
+      have dS : HasFDerivAt S (fderiv ℝ S p) (sliceP p.2) :=
+        ((smooth.contDiffAt (op.mem_nhds hp)).differentiableAt (by simp)).hasFDerivAt
+      exact (dS.comp (f := sliceP) p.2 ins).fderiv
   have derivAt : ContinuousAt (fderiv ℝ S) q :=
     (smooth.contDiffAt (op.mem_nhds inside)).continuousAt_fderiv (by simp)
   have h : ContinuousAt (fun p => R (fderiv ℝ S p)) q :=
     ContinuousAt.comp (f := fderiv ℝ S) (g := ⇑R) (x := q) R.continuous.continuousAt derivAt
-  have ini : Injective (R (fderiv ℝ S q)) := eq q inside ▸ inject
+  have ini : Injective (R (fderiv ℝ S q)) := by
+    rw [← eq q inside]
+    exact inject
   filter_upwards [op.mem_nhds inside,h (ContinuousLinearMap.isOpen_injective.mem_nhds ini)] with p hp hi
-  exact ⟨hp,(eq p hp).symm ▸ hi⟩
+  refine ⟨hp,?_⟩
+  rw [eq p hp]
+  exact hi
 
 /-- Remaining parameters in one actual product-of-spheres chart form
 a neighborhood, including when the center has no original marked root. -/
@@ -300,16 +314,48 @@ theorem remaining_energy_neighborhood (metric : ContMDiffRiemannianMetric 𝓘(�
   let B₀ : Module.Basis (Fin (n-1)) ℝ (Nrm x) := Module.finBasisOfFinrankEq ℝ (Nrm x) dim
   by_cases marked : ∃ m' : Marks,AtMark a.val u m'
   · obtain ⟨mark,hit⟩ := marked
-    obtain ⟨basis,idx,_,readMark,F,O,big,small,hO,ctr,sm,_,_,atCenter,live,_,_,_⟩ :=
+    have charted :=
       full_energy_discriminant_slice (M := M) (n := n) (pos := pos) (Nmin := Nmin)
         (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R a metric
         hn hiRef κ frames hR hf hsol u remaining mark hit
+    refine Exists.elim charted ?_
+    intro basis indices
+    refine Exists.elim indices ?_
+    intro idx readings
+    refine Exists.elim readings ?_
+    intro read marks
+    refine Exists.elim marks ?_
+    intro readMark residuals
+    refine Exists.elim residuals ?_
+    intro residual domains
+    refine Exists.elim domains ?_
+    intro O ambient
+    refine Exists.elim ambient ?_
+    intro big slices
+    refine Exists.elim slices ?_
+    intro small data
+    have hO : IsOpen O := data.1
+    have ctr : (0,u) ∈ O := data.2.1
+    have sm : ContDiffOn ℝ ∞ readMark O := data.2.2.1
+    have atCenter := data.2.2.2.2.2.1
+    have live := data.2.2.2.2.2.2.1
     let k := readMark (0,u)
     let l := chartLeft basis idx.pivot k.2
+    have markedAt : AtMark a.val u (chartMark z.oldRows basis idx.pivot (readMark (0,u))) := by
+      rw [atCenter]
+      exact hit
     have root := (fullEnergyMarkedRoot_left (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-      (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c _ _ _ l
-      (chartLeft_ne basis idx.pivot k.2)).mp (atCenter.symm ▸ hit)
-    obtain ⟨U,hU,mem,_,fr,hs,ker,sr,_,_,_,_,_⟩ := frames x x (mem_extChartAt_source (I := I₀) x) k.1 s
+      (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c a.val u k.1 l
+      (chartLeft_ne basis idx.pivot k.2)).mp markedAt
+    have localFrame := frames x x (mem_extChartAt_source (I := I₀) x) k.1 s
+    let U : Set Host := localFrame.choose
+    have hU : IsOpen U := localFrame.choose_spec.1
+    have mem : yAt k.1 ∈ U := localFrame.choose_spec.2.1
+    have atU := localFrame.choose_spec.2.2.2
+    let fr : Fr := atU.choose
+    have hs : ∀ j,ContDiffOn ℝ ∞ (fr j) U := atU.choose_spec.1
+    have ker := atU.choose_spec.2.1
+    have sr : ∀ i,ContDiffOn ℝ ∞ (Row fr i) U := atU.choose_spec.2.2.1
     let S' := spherePolynomialEquation (M := M) (n := n) (pos := pos) (Nmin := Nmin)
       (lo := lo) (hi := hi) (f := f) D raw z sf ds x s c b R a basis idx.pivot fr
     let foot (p : Par×Model) := yAt p.2.1
@@ -336,10 +382,13 @@ theorem remaining_energy_neighborhood (metric : ContMDiffRiemannianMetric 𝓘(�
       have lne := chartLeft_ne basis idx.pivot k'.2
       have original := (fullEnergyMarkedRoot_left (M := M) (n := n) (pos := pos) (Nmin := Nmin)
         (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c _ _ v L hl).mpr first
-      have eq := (live p good).2 _ original
+      have eq := (live p good).2 (leftRecord z.oldRows (AngleLift v) L hl) original
+      have markedAt' : AtMark (family p.1) p.2 (chartMark z.oldRows basis idx.pivot (readMark p)) := by
+        rw [← eq]
+        exact original
       have normalized : Root k'.1 l' p.2 (family p.1) :=
         (fullEnergyMarkedRoot_left (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-          (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c _ _ k'.1 l' lne).mp (eq ▸ original)
+          (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c (family p.1) p.2 k'.1 l' lne).mp markedAt'
       have vertical := original_simple_of_chart (M := M) (n := n) (pos := pos) (Nmin := Nmin)
         (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b basis idx.pivot hf hsol
         fr U hU hs ker sr (family p.1) p.2 k' test.1 normalized test.2
