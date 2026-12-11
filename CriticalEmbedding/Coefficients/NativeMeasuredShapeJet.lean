@@ -302,7 +302,7 @@ private theorem carried_recipe_model_index
     (T : TerminalFourierData Reg Res Mode (CriticalEmbedding.E n₁) W)
     (H : SlowDebit.FourPartData Ord Res (Fin (m₁+1)) Mode Site₁ (CriticalEmbedding.E n₁))
     (L : ∀ x,WithLp 2 (CriticalEmbedding.E (m₁+1)×W x)→ₗᵢ[ℝ] CriticalEmbedding.E a₁)
-    (strength₁ : ℝ) (center : CriticalEmbedding.E n₁) (scale : Scale) :
+    (strength₁ : ℝ) (center : CriticalEmbedding.E n₁) (scale : Installation.FiniteInstallationFamily.Scale) :
     let J₀ := blockIndexIsometry h
     let F := recipeTerminalFrame names₁ data₁ cutoff inv point axes pulse
     let F' := recipeTerminalFrame names₁ data₁ cutoff inv point
