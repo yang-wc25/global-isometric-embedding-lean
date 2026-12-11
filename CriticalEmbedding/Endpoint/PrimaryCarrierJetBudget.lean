@@ -22,9 +22,16 @@ open CriticalEmbedding.Endpoint CriticalEmbedding.Phase1 CriticalEmbedding.Conve
 open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06
 open CriticalEmbedding.Correction.Phase1 CriticalEmbedding.Convergence.Smoothing
 open GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
-set_option maxHeartbeats 1600000
+set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2200000
+set_option synthInstance.maxHeartbeats 240000
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+@[reducible] private local instance jetChartFormNorm (n : ℕ) : NormedAddCommGroup (ChartForm (E n)) :=
+  inferInstanceAs (NormedAddCommGroup (E n →L[ℝ] StrongDual ℝ (E n)))
+@[reducible] private local instance jetChartFormSpace (n : ℕ) : NormedSpace ℝ (ChartForm (E n)) :=
+  inferInstanceAs (NormedSpace ℝ (E n →L[ℝ] StrongDual ℝ (E n)))
 
 variable {n : ℕ}
 private abbrev Xn (n : ℕ) := EuclideanSpace ℝ (Fin n)
@@ -51,22 +58,27 @@ theorem primaryHessian_symm (H : Matrix (Fin n) (Fin n) ℂ) (hH : H.transpose=H
 theorem primaryHessian_continuousOn {P : Type*} [TopologicalSpace P] (K : Set P)
     (H : P → Matrix (Fin n) (Fin n) ℂ) (hH : ∀ i j,ContinuousOn (fun p => H p i j) K) :
     ContinuousOn (fun p => primaryHessian (H p)) K := by
-  let e := (EuclideanSpace.equiv (Fin n) ℝ).toContinuousLinearMap
-  let E := Fin n → ℝ
-  have sm (i : Fin n) : ContinuousOn
-      (fun p => ∑ j : Fin n,(ContinuousLinearMap.proj j : E →L[ℝ] ℝ).smulRight (H p i j)) K := by
-    apply continuousOn_finsetSum
-    intro j _
-    exact ((ContinuousLinearMap.smulRightL ℝ E ℂ) (ContinuousLinearMap.proj j)).continuous.comp_continuousOn (hH i j)
-  have smooth : ContinuousOn (fun p => materialPhaseBilinear (H p)) K := by
-    unfold materialPhaseBilinear
-    apply continuousOn_finsetSum
-    intro i _
-    exact ((ContinuousLinearMap.smulRightL ℝ E (E →L[ℝ] ℂ)) (ContinuousLinearMap.proj i)).continuous.comp_continuousOn (sm i)
-  let prep := (ContinuousLinearMap.compL ℝ (Xn n) E (E →L[ℝ] ℂ)).flip e
-  let row := (ContinuousLinearMap.compL ℝ (Xn n) E ℂ).flip e
-  exact ((ContinuousLinearMap.compL ℝ (Xn n) (E →L[ℝ] ℂ) (Row n)) row).continuous.comp_continuousOn
-    (prep.continuous.comp_continuousOn smooth)
+  let T : (Fin n → Fin n → ℂ) →ₗ[ℝ] Hess n :=
+    { toFun := fun A => primaryHessian (Matrix.of A)
+      map_add' := by
+        intro A B
+        apply ContinuousLinearMap.ext
+        intro x
+        apply ContinuousLinearMap.ext
+        intro y
+        simp only [ContinuousLinearMap.add_apply, primaryHessian_apply, Matrix.of_apply,
+          Pi.add_apply, add_mul, Finset.sum_add_distrib]
+      map_smul' := by
+        intro r A
+        apply ContinuousLinearMap.ext
+        intro x
+        apply ContinuousLinearMap.ext
+        intro y
+        simp only [RingHom.id_apply, ContinuousLinearMap.smul_apply, primaryHessian_apply,
+          Matrix.of_apply, Pi.smul_apply, Complex.real_smul, Finset.mul_sum, mul_assoc] }
+  have entrywise : ContinuousOn (fun p i j => H p i j) K :=
+    continuousOn_pi.mpr fun i => continuousOn_pi.mpr fun j => hH i j
+  exact T.continuous_of_finiteDimensional.comp_continuousOn entrywise
 
 def primaryDamping (H : Matrix (Fin n) (Fin n) ℂ) (Y : Xn n) : ℝ :=
   (primaryHessian H Y Y).im/2
@@ -88,6 +100,7 @@ theorem primaryCarrier_norm (H : Matrix (Fin n) (Fin n) ℂ) (ξ : StrongDual �
   change (Complex.I*((ξ (x-z):ℂ)/(d:ℂ)^2 + primaryHessian H Y Y/2)).re=_
   rw [show (ξ (x-z):ℂ)/(d:ℂ)^2=((ξ (x-z)/d^2:ℝ):ℂ) by push_cast <;> rfl]
   simp [primaryDamping,Complex.mul_re,div_eq_mul_inv,Y]
+  exact Or.inr (Or.inl (by rw [← Complex.ofReal_pow, Complex.ofReal_im]))
 
 /-- The smallest damping on the compact material support times its unit sphere
 provides one positive floor. The statement includes the zero-dimensional
@@ -99,7 +112,9 @@ theorem exists_primary_carrier_material_prices {P : Type*} [TopologicalSpace P] 
     ∃ C : ℝ,1≤C ∧ ∃ c : ℝ,0<c ∧ ∀ p∈K,
       1+‖ξ p‖+2*‖primaryHessian (H p)‖≤C ∧ ∀ Y : Xn n,c*‖Y‖^2 ≤ primaryDamping (H p) Y := by
   have HB := primaryHessian_continuousOn K H hH
-  obtain ⟨B,cap⟩ := hk.bddAbove_image ((continuousOn_const.add hξ.norm).add (continuousOn_const.mul HB.norm) :
+  have normHB : ContinuousOn (fun p => ‖primaryHessian (H p)‖) K :=
+    (continuous_norm : Continuous (fun A : Hess n => ‖A‖)).comp_continuousOn HB
+  obtain ⟨B,cap⟩ := hk.bddAbove_image ((continuousOn_const.add hξ.norm).add (continuousOn_const.mul normHB) :
     ContinuousOn (fun p => 1+‖ξ p‖+2*‖primaryHessian (H p)‖) K)
   let U := K ×ˢ sphere (0:Xn n) 1
   have compact : IsCompact U := hk.prod (isCompact_sphere _ _)
@@ -150,6 +165,7 @@ observation point is selected. -/
 theorem exists_unit_quadratic_carrier_price (n J : ℕ) :
     ∃ C : ℝ,0<C ∧ ∀ (L : Row n) (Q : Hess n),‖L‖≤1 → ‖Q‖≤1 → ∀ k≤J,
       ‖iteratedFDeriv ℝ k (fun u : Xn n => Complex.exp (Complex.I*(L u+Q u u/2))) 0‖≤C := by
+  letI : ProperSpace (Row n × Hess n) := FiniteDimensional.proper ℝ _
   let K := closedBall (0:Row n × Hess n) 1
   have compact : IsCompact K := isCompact_closedBall _ _
   have raw (k : Fin (J+1)) : ∃ C : ℝ,∀ q∈K,‖iteratedFDeriv ℝ k.val
@@ -165,9 +181,10 @@ theorem exists_unit_quadratic_carrier_price (n J : ℕ) :
   intro L Q hL hQ k hk
   let i : Fin (J+1) := ⟨k,by omega⟩
   have mem : (L,Q)∈K := by
-    change dist (L,Q) 0 ≤ 1
-    rw [dist_zero_right,Prod.norm_def]
-    exact max_le hL hQ
+    change max (dist L (0 : Row n)) (dist Q (0 : Hess n)) ≤ (1 : ℝ)
+    apply max_le
+    · simpa only [dist_eq_norm, sub_zero] using hL
+    · simpa only [dist_eq_norm, sub_zero] using hQ
   exact (hC i _ mem).trans ((le_max_right _ _).trans
     ((Finset.single_le_sum (f:=fun i => max 0 (C i)) (fun _ _ => le_max_left ..) (Finset.mem_univ i)).trans (by linarith)))
 
@@ -187,7 +204,7 @@ theorem primaryCarrier_translate (H : Matrix (Fin n) (Fin n) ℂ) (ξ : StrongDu
   let Y := primaryOffset z d x
   let B := primaryHessian H
   have dy : primaryOffset z d (x+v • u)=Y+(v/d) • u := by
-    change d⁻¹ • (x+v • u-z)=_
+    change d⁻¹ • (x+v • u-z)=d⁻¹ • (x-z)+(v/d) • u
     rw [show x+v • u-z=(x-z)+v • u by abel,smul_add,smul_smul,div_eq_mul_inv,mul_comm d⁻¹ v]
   have cross := primaryHessian_symm H symm u Y
   have shift : ξ (x+v • u-z)=ξ (x-z)+v*ξ u := by
@@ -258,7 +275,9 @@ theorem exists_primaryCarrier_native_price (n J : ℕ) :
     rw [← div_eq_inv_mul]
     exact (div_le_one hR).mpr (by dsimp [R,carrierJetRadius]; linarith [norm_nonneg Q])
   have qsmall : ‖q‖≤1 := by
-    rw [show ‖q‖=R⁻¹^2*‖Q‖ by simp only [q,norm_smul,Real.norm_eq_abs,abs_of_nonneg (sq_nonneg _)]]
+    have hsq : (0 : ℝ) ≤ (R⁻¹)^2 := sq_nonneg (R⁻¹)
+    rw [show ‖q‖ = (R⁻¹)^2 * ‖Q‖ from by
+      exact (norm_smul ((R⁻¹)^2) Q).trans (by rw [Real.norm_eq_abs, abs_of_nonneg hsq])]
     rw [show R⁻¹^2=(R^2)⁻¹ by simp,← div_eq_inv_mul]
     apply (div_le_one (pow_pos hR _)).mpr
     have qR : ‖Q‖≤R := by dsimp [R,carrierJetRadius]; linarith [norm_nonneg L]
@@ -422,7 +441,7 @@ theorem carrierJetRadius_source (H : Matrix (Fin n) (Fin n) ℂ) (ξ : StrongDua
   have a := norm_add_le ((v/d^2) • (Complex.ofRealCLM.comp ξ)) ((v/d) • B Y)
   simp only [norm_smul,Real.norm_eq_abs,abs_of_nonneg r,abs_of_nonneg r'] at a
   have e : ‖carrierQuadraticIncrement H d v‖=(v/d)^2*‖B‖ := by
-    simp only [carrierQuadraticIncrement,norm_smul,Real.norm_eq_abs,abs_of_nonneg (sq_nonneg _),B]
+    exact (norm_smul ((v/d)^2) B).trans (by rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg (v/d))])
   have v1 := mul_le_mul_of_nonneg_left cξ r'
   have v2 := mul_le_mul_of_nonneg_left (B.le_opNorm Y) r
   dsimp only [carrierJetRadius]
@@ -442,8 +461,8 @@ theorem carrierJetRadius_of_native_width (H : Matrix (Fin n) (Fin n) ℂ) (ξ : 
   have r1 : v/d≤1 := (div_le_one hd).2 (native.trans (by nlinarith [mul_nonneg hd.le (sub_nonneg.mpr small)]))
   have r0 : 0≤v/d := div_nonneg hv hd.le
   have r3 : (v/d)^2≤1 := pow_le_one₀ r0 r1
-  have b0 : 0≤b := norm_nonneg _
-  have y0 : 0≤y := norm_nonneg _
+  have b0 : 0≤b := norm_nonneg (primaryHessian H)
+  have y0 : 0≤y := norm_nonneg (primaryOffset z d x)
   have ba : b≤A := by dsimp only [b] at *; linarith [norm_nonneg ξ]
   apply (carrierJetRadius_source H ξ z d v hd hv x).trans
   calc
@@ -510,8 +529,10 @@ theorem finite_covector_amplitude_jet (m : ℝ) (z x : Xn n) (v d b : {r:ℝ // 
     change -((Real.sqrt (2*m)/(d:ℝ)) • z)+(Real.sqrt (2*m)/(d:ℝ)) • y=_
     abel
   induction vs with
-  | nil => simpa only [waveValue,List.length_nil,Nat.cast_zero,zero_mul] using
-      (ForcingJet.zero (n:=n) (N:=J) (ell:=v) (U:=univ) (Z:={x}) (V:=ℂ))
+  | nil =>
+    simp only [waveValue,List.length_nil,Nat.cast_zero,zero_mul]
+    change ForcingJet J v univ {x} (0 : Xn n → ℂ) 0
+    exact ForcingJet.zero
   | cons f rest ih =>
     let r := ((b:ℝ):ℂ)^rest.length
     have head := amp (r • f) (List.mem_cons_self ..)
@@ -559,6 +580,7 @@ theorem exists_native_cutoff_first_price (χ : Xn n → ℝ) (compact : HasCompa
   by_cases zero : ρ=0
   · subst ρ
     simp only [zero_smul,iteratedFDeriv_const_of_ne (Nat.succ_ne_zero k) _,Pi.zero_apply,norm_zero,mul_zero,zero_div,zero_mul]
+    exact mul_nonneg a C.property
   have hα : α≠0 := div_ne_zero zero d.property.ne'
   let y := x-z
   have eq : (fun p => χ (ρ • primaryOffset z d p)) = fun p => (χ ∘ slowDilation α hα) (p-z) := by
@@ -571,7 +593,8 @@ theorem exists_native_cutoff_first_price (χ : Xn n → ℝ) (compact : HasCompa
     simpa only [one_pow,one_mul,one_smul] using known
   change (v:ℝ)^k*(α^(k+1)*‖iteratedFDeriv ℝ (k+1) χ (α • y)‖)≤_
   calc
-    _ ≤ (v:ℝ)^k*(α^(k+1)*C) := by gcongr
+    _ ≤ (v:ℝ)^k*(α^(k+1)*C) := mul_le_mul_of_nonneg_left
+      (mul_le_mul_of_nonneg_left cap (pow_nonneg a _)) (pow_nonneg v.property.le _)
     _ = ((v:ℝ)*α)^k*(α*C) := by rw [mul_pow,pow_succ]; ring
     _ ≤ α*C := mul_le_of_le_one_left (mul_nonneg a C.property) (pow_le_one₀ (mul_nonneg v.property.le a) small)
 
@@ -643,9 +666,10 @@ theorem exists_finite_covector_cutoff_tail {P S : Type*} [TopologicalSpace P]
         (ContinuousLinearMap.opNorm_mul_le ℝ ℂ) phase actual
       have scale := ForcingJet.scale isOpen_univ (subset_univ _) ((d:ℝ)^4) product
       apply ForcingJet.congr isOpen_univ (subset_univ _)
-        (scale.increase (le_of_eq (by rw [abs_of_nonneg (pow_nonneg d.property.le _)]; rfl)))
+        (scale.increase (le_of_eq (by rw [abs_of_nonneg (pow_nonneg d.property.le _)])))
       intro y _
-      rw [show cov y i=finitePrimaryCovector m (H p) (ξ p) z d vs y i from rfl,finitePrimaryCovector_apply]
+      change finitePrimaryCovector m (H p) (ξ p) z d vs y i = _
+      rw [finitePrimaryCovector_apply]
       simp only [Pi.smul_apply,Complex.real_smul,Complex.ofReal_pow,ContinuousLinearMap.mul_apply',primaryAmplitude,mul_assoc]
     let L := fun i : Fin n => ((ContinuousLinearMap.id ℝ ℝ).smulRight (EuclideanSpace.basisFun (Fin n) ℝ i)).comp part
     have real := ForcingJet.sum isOpen_univ (subset_univ _) Finset.univ (fun i y => L i (cov y i))
