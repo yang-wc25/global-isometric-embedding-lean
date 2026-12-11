@@ -632,6 +632,99 @@ theorem _root_.CriticalEmbedding.Endpoint.NativeSpatialGridInstallation.with_com
 
 end PurchasedGridExit
 
+section RegisteredPrimary
+open CriticalEmbedding.Phase1 Correction.Phase1 IsManifold
+open scoped BigOperators Classical
+set_option maxHeartbeats 1800000
+
+private theorem registered_zero_native (e : OpenPartialHomeomorph M X) (z : X) (m : ℕ) (δ : ℝ) :
+    NativePacketBound e z m δ (0 : M → Y) 0 := by
+  refine ⟨by simp,?_⟩
+  intro j _
+  change δ^j*‖iteratedFDerivWithin ℝ (j+1) (fun _ : X ↦ (0:Y)) e.target z‖ ≤ 0
+  simp [iteratedFDerivWithin_const_of_ne (by omega : j+1 ≠ 0)]
+
+private theorem registered_zero_strain (F : M → Y) (smooth : ContMDiff IM IY ∞ F) (σ : ℝ) :
+    linearStrain (I:=IM) σ F (0 : M → Y) = 0 := by
+  funext x
+  ext u v
+  change σ⁻¹*metricCrossTerm (I:=IM) F (fun _ : M ↦ (0 : Y)) x u v = 0
+  rw [←deriv_actual_metric_path F _ smooth contMDiff_const]
+  simp
+
+private theorem registered_zero_jet (z : X) (k : ℕ) (δ : ℝ) :
+    Nonempty (QuarticComponentJet (fun _ : X ↦ (0:ℝ)) z k δ 0) := by
+  refine ⟨⟨univ,isOpen_univ,mem_univ _,contDiffWithinAt_const,?_⟩⟩
+  cases k with
+  | zero => simp [norm_iteratedFDerivWithin_zero]
+  | succ j => simp [iteratedFDerivWithin_const_of_ne (Nat.succ_ne_zero j)]
+
+/-- A measured family can have different numbers of angular atoms at
+different sites. Use its existing enumeration for both the primary field
+and its Fourier labels. A single mass estimate pays both block prices. -/
+theorem _root_.CriticalEmbedding.Endpoint.exists_registered_primary_components
+    {idx : Type*} [Fintype idx] (site : MixedPhysicalSite Key idx n M)
+    (W : QuarticWeight n M) (m : ℕ) (K fee : ℝ≥0)
+    (zero : W.mean = 0) (wave : ∀ a, W.wavelength a ≠ 0)
+    (mass : idx → X → Fin W.count → ℝ)
+    (total nativePrice jetPrice : ℝ≥0) (loss : ℝ) (reserve : loss ≤ 1/40)
+    (budget : (total:ℝ)*nativePrice ≤ K) (errorBudget : (total:ℝ)*jetPrice ≤ fee)
+    (localMass : ∀ b z, z ∈ site.obs b → ∑ a, mass b z a ≤ (total:ℝ)*site.amplitude^(-loss))
+    (native : ∀ b z, z ∈ site.obs b → ∀ a,
+      NativePacketBound (site.chart b) z (m+2) site.δ (W.realField a) (mass b z a*nativePrice))
+    (jets : ∀ b z, z ∈ site.obs b → ∀ a k, k ≤ m → ∀ u v : X,
+      Nonempty (QuarticComponentJet (fun y ↦ quarticPacketComponent (site.chart b) u v
+        (linearStrain (I:=IM) site.σ site.reference (W.realField a)) y)
+        z k site.δ (mass b z a*((jetPrice:ℝ)*site.amplitude^(2:ℝ))*(‖u‖*‖v‖)))) :
+    ∃ paid : PrimaryFeedbackComponents site m K fee, paid.selected =
+      (⟨W,sampledPrimaryLabel⟩ : MixedPhysicalWeight Key n M) := by
+  let mode (i : Fin W.count) : QuarticModeField n M := ⟨W.realField i,W.imagField i,W.realSmooth i⟩
+  let base : QuarticMeanField n M := ⟨W.mean,W.meanSmooth⟩
+  let data : QuarticComponentData n idx W.count :=
+    { wavelength := W.wavelength
+      carrier := fun b a ↦ materialIntegerPhase (sampledPrimaryLabel a) (site.phase b) (site.wavelength b)
+      principal := fun _ _ _ _ _ ↦ 0
+      meanValue := fun _ _ ↦ 0
+      packetValue := fun b z a ↦ mass b z a*nativePrice
+      meanError := fun _ _ _ ↦ 0
+      packetError := fun b z _ a ↦ mass b z a*((jetPrice:ℝ)*site.amplitude^(2:ℝ)) }
+  have charge (b : idx) (z : X) (hz : z ∈ site.obs b) (p : ℝ) (hp : 0 ≤ p) :
+      ∑ a, mass b z a*p ≤ (total:ℝ)*p*site.amplitude^(-loss) := by
+    rw [← Finset.sum_mul,mul_right_comm (total:ℝ) p]
+    exact mul_le_mul_of_nonneg_right (localMass b z hz) hp
+  have totals (b : idx) (z : X) (hz : z ∈ site.obs b) :=
+    spatialPrimary_two_charges site.positive site.small total.property nativePrice.property jetPrice.property reserve
+      (charge b z hz _ nativePrice.property)
+      (charge b z hz _ (mul_nonneg jetPrice.property (Real.rpow_nonneg site.positive.le (2:ℝ))))
+  refine ⟨⟨W.count,data,base,mode,sampledPrimaryLabel,?_,?_,?_,?_⟩,rfl⟩
+  · intro b z hz
+    refine ⟨?_,?_⟩
+    · simpa only [base,zero,data] using registered_zero_native (site.chart b) z (m+2) site.δ
+    intro k hk u v
+    have eq : (fun y ↦ quarticPacketComponent (site.chart b) u v (0:TensorSection (I:=IM) (M:=M)) y -
+        quarticPacketComponent (site.chart b) u v (linearStrain (I:=IM) site.σ site.reference base.field) y -
+        ∑ a, (data.carrier b a y*data.principal b a u v y).re) = fun _ : X ↦ (0:ℝ) := by
+      funext y
+      simp [base,zero,data,registered_zero_strain site.reference site.smooth site.σ,quarticPacketComponent,chartBilinCoefficient]
+    rw [eq]
+    simpa only [data,zero_mul] using registered_zero_jet z k site.δ
+  · intro a b z hz
+    refine ⟨native b z hz a,?_⟩
+    intro k hk u v
+    exact primaryModeGerm_of_homogeneous_strain (mode a) site.reference site.smooth (site.chart b) u v z k
+      site.σ site.δ (W.wavelength a) _ (mul_ne_zero site.scale.property.ne' site.slope_ne) (wave a) (data.carrier b a)
+      (fun y ↦ norm_ne_zero_iff.mp (by rw [show ‖data.carrier b a y‖ = 1 from materialIntegerPhase_unit _ _ _ _]; norm_num))
+      (jets b z hz a k hk u v).some
+  · intro b z hz
+    simp only [data,pow_one,zero_add,mul_zero,zero_mul,zero_div,Real.rpow_zero,mul_one]
+    exact (totals b z hz).1.trans (mul_le_mul_of_nonneg_right budget (Real.rpow_nonneg site.positive.le _))
+  · intro b z hz k hk
+    simp only [data,pow_one,zero_add]
+    exact (totals b z hz).2.trans (mul_le_mul_of_nonneg_right errorBudget (Real.rpow_nonneg site.positive.le _))
+
+#print axioms CriticalEmbedding.Endpoint.exists_registered_primary_components
+end RegisteredPrimary
+
 section SampledPureReturn
 
 open Module MeasureTheory Metric Filter IsManifold GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06
