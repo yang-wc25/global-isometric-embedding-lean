@@ -62,13 +62,13 @@ namespace GrowingPrimaryMenu
 variable {J P : Type*} [Fintype J] [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
 variable (A : GrowingPrimaryMenu J P n)
 section FiniteLaw
-variable {M ι Θ : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M]
-    [T2Space M] [Fintype ι] [MetricSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [BorelSpace Θ]
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
+variable {M «ι» Θ : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M]
+    [T2Space M] [Fintype «ι»] [MetricSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [BorelSpace Θ]
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M
 variable (site : Site) (ν : ℝ) (hν : 0 ≤ ν)
 local notation "ρₛ" => (⟨site.amplitude^ν,Real.rpow_pos_of_pos site.positive _⟩ : Pos)
 local notation "χₛ" => (fun y : X ↦ A.cutoff (site.amplitude^ν • y))
-variable (source : Θ → ι) (center : Θ → X) (spatial : Θ → Pos) (parameter : Θ → P)
+variable (source : Θ → «ι») (center : Θ → X) (spatial : Θ → Pos) (parameter : Θ → P)
   (target : ∀ θ, primaryCutoffBody χₛ (center θ) (spatial θ) ⊆ (site.chart (source θ)).target)
   (window : ∀ θ, (site.chart (source θ)).symm '' primaryCutoffBody χₛ (center θ) (spatial θ) ⊆ site.window (source θ))
 local notation "Dₛ" => (fun θ ↦ A.material site (source θ) (parameter θ) (center θ) (spatial θ) ρₛ (target θ) (window θ))
@@ -77,7 +77,7 @@ variable {radius : ℝ} (cells : MeanSamplingCells Θ radius) (law : Measure Θ)
 local notation "Lₛ" => site.withMaterialPhases phase wave
 local notation "wₛ" => (fun i : Fin cells.count ↦ ((spatial (pick i)):ℝ)^2)
 local notation "Gₛ" => FixedGaussianMaterial.family Dₛ
-local notation "Wₛ" => Gₛ.reweight intensity
+local notation "Wₛ" => (Gₛ).reweight intensity
 variable {m depth : ℕ} {K fee : ℝ}
 variable (cost : SampledPrimaryCosts cells law pick Wₛ wₛ Lₛ m depth K fee)
 
@@ -104,16 +104,16 @@ theorem window_of_cover_germs
     (mass : ∀ i, cells.weight law i * intensity (pick i) ≤ (atom:ℝ)^2)
     (frequency : ∀ i, ‖(A.mark (parameter (pick i))).frequency‖ ≤ freq)
     (charts : returnedVelocityChartPrice (site.atlas.returnedVelocityTransition site.window site.closed site.inside k) k ≤ chart)
-    (b : ι) (z : X) (hz : z ∈ Lₛ.obs b) :
+    (b : «ι») (z : X) (hz : z ∈ (Lₛ).obs b) :
     let U := (cost.components cells law pick Wₛ wₛ).selected
     let v : Pos := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
     let rate := sampledPrimarySeedRate count atom (A.positionPrice (order+1)) freq chart order
-    Lₛ.observedVelocityWindow U b k v rate (β+η) 0 z := by
+    (Lₛ).observedVelocityWindow U b k v rate (β+η) 0 z := by
   intro U v rate
   have small : site.amplitude^ν ≤ 1 := Real.rpow_le_one site.positive.le site.small hν
   have produce (i : Fin cells.count) :
-      ∃ raw : SampledGaussianMaterial (Lₛ.chart (cover.source i)) (cover.body i)
-          (Gₛ.realPosition (pick i)) (Gₛ.imagPosition (pick i)) (Lₛ.phase (cover.source i) (.inl i.val)) (wave (.inl i.val)) order,
+      ∃ raw : SampledGaussianMaterial ((Lₛ).chart (cover.source i)) (cover.body i)
+          ((Gₛ).realPosition (pick i)) ((Gₛ).imagPosition (pick i)) ((Lₛ).phase (cover.source i) (.inl i.val)) (wave (.inl i.val)) order,
         raw.spatial = spatial (pick i) ∧ raw.profile = A.positionPrice (order+1) ∧
           raw.frequency = (A.mark (parameter (pick i))).frequency := by
     rw [src i,body i,waves i]
@@ -135,11 +135,11 @@ end FiniteLaw
 end GrowingPrimaryMenu
 
 section Spatial
-variable {C Θ V ι M : Type*} {N : ℕ} [Fintype C] [MeasurableSpace Θ]
+variable {C Θ V «ι» M : Type*} {N : ℕ} [Fintype C] [MeasurableSpace Θ]
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
-  [TopologicalSpace M] [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M] [T2Space M] [CompactSpace M] [Fintype ι]
+  [TopologicalSpace M] [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M] [T2Space M] [CompactSpace M] [Fintype «ι»]
   {μ : C → Measure Θ} {φ : C → Θ → V}
-local notation "Base" => MixedPhysicalSite Key ι n M
+local notation "Base" => MixedPhysicalSite Key «ι» n M
 local notation "Fields" => MixedPhysicalWeight Key n M
 local notation "countₛ" => Fintype.card (C × Fin N)
 variable (base : Base) («D» : C → Θ → FixedGaussianMaterial base) (Rₛ : ∀ c, PositiveMomentRule (μ c) (φ c) N)
@@ -181,7 +181,7 @@ def spatialCollaredGaussianCosts : SampledPrimaryCosts cells law id raw wave sit
   ⟨cost.value,cost.error,cost.wave_ne,cost.native,cost.homogeneous,cost.movement,cost.comparison⟩
 
 local notation "paid" => spatialCollaredGaussianCosts base «D» Rₛ P other wOther space intensity cost
-local notation "U" => (paid.components cells law id raw wave).selected
+local notation "U" => ((paid).components cells law id raw wave).selected
 local notation "oldU" => (cost.components cells law id raw wave).selected
 
 variable (oldCover : MixedPrimaryCover oldSite oldU)
@@ -201,7 +201,7 @@ variable (owners : ∀ a : Fin countₛ, oldCover.source a = (node a).source)
 /-- The mass identity is unchanged, including when there are no spatial
 centers. Squaring one coefficient uses its own center's spatial mass. -/
 theorem spatialCollaredGaussian_field (nonneg : ∀ c, 0 ≤ space c) :
-    U.weight.field = ∑ c, Real.sqrt (space c) •
+    (U).weight.field = ∑ c, Real.sqrt (space c) •
       ((Rₛ c).weightField (original c) (fun i ↦ ((«D» c ((Rₛ c).node i)).width:ℝ)^2)).field :=
   spatialPrimaryWeight_field Rₛ space nonneg original _
 
@@ -209,7 +209,7 @@ include owners bodies names in
 /-- Identify every contributing label with its original spatial center and angular sample.
 The spatial frequency, square wavelength and body in this statement all
 belong to that one sample. This event can be empty at every cell. -/
-theorem spatialGaussian_grid_nodes (U₂ U₃ : Fields) (stage : Fin 3) (o : ι → X) (b : Pos) (i : ι) (m₀ : Fin n → ℤ)
+theorem spatialGaussian_grid_nodes (U₂ U₃ : Fields) (stage : Fin 3) (o : «ι» → X) (b : Pos) (i : «ι») (m₀ : Fin n → ℤ)
     (atlas : 2*materialGridRadius n b ≤ base.atlas.radius) :
     let mask := physicalGridSourceBody base.atlas base.center base.scale o b i m₀
     let O := nativeGridPaletteWindow site o b i m₀
@@ -238,7 +238,7 @@ include owners bodies names in
 covector on the whole purchased ball in the receiver, including points
 where all original primary amplitudes vanish. -/
 theorem spatialGaussian_grid_germs_and_wavelength (U₂ U₃ : Fields) (stage : Fin 3)
-    (o : ι → X) (b : Pos) (i : ι) (m₀ : Fin n → ℤ)
+    (o : «ι» → X) (b : Pos) (i : «ι») (m₀ : Fin n → ℤ)
     (atlas : 2*materialGridRadius n b ≤ base.atlas.radius) (diam : 2*materialGridRadius n b ≤ P.radius)
     {r : ℕ} (params : PhysicalFeedbackParameters n r)
     (radii : ∀ a : Fin countₛ, ((node a).width:ℝ)^2 = base.amplitude^(blockExponent r) ∨
@@ -289,14 +289,14 @@ theorem spatialGaussian_grid_germs_and_wavelength (U₂ U₃ : Fields) (stage : 
 
 /-- The deterministic slot lookup used in the signed determinant. An
 unregistered index need not be supplied a dummy angle or source chart. -/
-def spatialGaussianReceiverReading (i : ι) (z : X) : Key → StrongDual ℝ X
+def spatialGaussianReceiverReading (i : «ι») (z : X) : Key → StrongDual ℝ X
   | .inl k => if h : k < countₛ then
       let B := node ⟨k,h⟩
       B.frequency.comp (fderiv ℝ ((base.chart B.source : M → X) ∘ ((base.chart i).symm : X → M)) z)
     else 0
   | .inr _ => 0
 
-theorem spatialGaussianReceiverReading_node (i : ι) (z : X) (a : Fin countₛ) :
+theorem spatialGaussianReceiverReading_node (i : «ι») (z : X) (a : Fin countₛ) :
     spatialGaussianReceiverReading base «D» Rₛ i z (.inl a.val) = (node a).frequency.comp
       (fderiv ℝ ((base.chart (node a).source : M → X) ∘ ((base.chart i).symm : X → M)) z) := by
   simp only [spatialGaussianReceiverReading,dif_pos a.isLt]
@@ -306,7 +306,7 @@ include owners bodies names in
 orders. This same register produces both the scalar determinant at the
 lattice center and the price on the whole closed receiving ball. -/
 theorem spatialGaussian_grid_phase_tables (U₂ U₃ : Fields) (stage : Fin 3)
-    (o : ι → X) (b : Pos) (i : ι) (m₀ : Fin n → ℤ)
+    (o : «ι» → X) (b : Pos) (i : «ι») (m₀ : Fin n → ℤ)
     (atlas : 2*materialGridRadius n b ≤ base.atlas.radius) (diam : 2*materialGridRadius n b ≤ P.radius)
     {r : ℕ} (params : PhysicalFeedbackParameters n r) (grade : ℕ) (price : ℝ≥0)
     (freq : ∀ a : Fin countₛ, ‖(node a).frequency‖ ≤ price)
@@ -352,7 +352,7 @@ theorem spatialGaussian_grid_phase_tables (U₂ U₃ : Fields) (stage : Fin 3)
 
 section Geometry
 open Coefficients Coefficients.Continuation Incidence CriticalEmbedding.Phase1
-variable [DecidableEq ι] {S F T : Type*} {q : ℕ} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
+variable [DecidableEq «ι»] {S F T : Type*} {q : ℕ} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
   [FiniteDimensional ℝ S] [NormedAddCommGroup F] [NormedSpace ℝ F] [AddCommGroup T] [Module ℝ T]
   {H : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ)} {P₀ : PencilStressCoordinates n →ₗ[ℝ] T}
 
@@ -363,7 +363,7 @@ contains the selected-node directions in the fixed register; its rows use
 the actual shape reading. No phase, fastest-band, norm or support table is
 supplied by the caller. -/
 theorem spatialGaussian_grid_center_source (U₂ U₃ : Fields) (stage : Fin 3)
-    (o : ι → X) (b : Pos) (i : ι) (m₀ : Fin n → ℤ)
+    (o : «ι» → X) (b : Pos) (i : «ι») (m₀ : Fin n → ℤ)
     (atlas : 2*materialGridRadius n b ≤ base.atlas.radius) (diam : 2*materialGridRadius n b ≤ P.radius)
     {r : ℕ} (params : PhysicalFeedbackParameters n r) (grade : ℕ) (grade₁ : 1 ≤ grade) (price : ℝ≥0)
     (freq : ∀ a : Fin countₛ, ‖(node a).frequency‖ ≤ price)
@@ -447,11 +447,11 @@ theorem spatialGaussian_grid_center_source (U₂ U₃ : Fields) (stage : Fin 3)
 end Geometry
 end Spatial
 section GrowingLattice
-variable {ι S F M : Type*} {q : ℕ} [Fintype ι] [DecidableEq ι]
+variable {«ι» S F M : Type*} {q : ℕ} [Fintype «ι»] [DecidableEq «ι»]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   [TopologicalSpace M] [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M] [T2Space M] [CompactSpace M]
-local notation "Site" => MixedPhysicalSite Key ι n M
+local notation "Site" => MixedPhysicalSite Key «ι» n M
 local notation "Fields" => MixedPhysicalWeight Key n M
 variable {C Tag Θ V₁ I₁ Param : Type*} {N : ℕ} [Fintype C] [Fintype Tag] [Fintype I₁]
   [MeasurableSpace Θ] [NormedAddCommGroup V₁] [InnerProductSpace ℝ V₁] [FiniteDimensional ℝ V₁]
@@ -465,7 +465,7 @@ variable (A : GrowingPrimaryMenu I₁ Param n) (site : Site) (ν δ : ℝ)
 local notation "ρ₁" => (⟨site.amplitude^ν, Real.rpow_pos_of_pos site.positive _⟩ : Pos)
 local notation "space₁" => (fun _ : C ↦ site.amplitude^((n:ℝ)*δ))
 local notation "χ₁" => (fun y : X ↦ A.cutoff (site.amplitude^ν • y))
-variable (source : C → ι) (center : C → X) (radius : C → Pos) (param : C → Θ → Param)
+variable (source : C → «ι») (center : C → X) (radius : C → Pos) (param : C → Θ → Param)
 local notation "body₁" => (fun c : C ↦ primaryCutoffBody χ₁ (center c) (radius c))
 variable (target : ∀ c, body₁ c ⊆ (site.chart (source c)).target)
   (window : ∀ c, (site.chart (source c)).symm '' body₁ c ⊆ site.window (source c))
@@ -492,7 +492,7 @@ local notation "rates₁" => (fun i : Fin 3 ↦ MaterialGridKernelCosts.rates u 
 local notation "P₁" => pricedGridParameters (κ := Key) (q := q) j β u site.atlas win₁ r m rates₁ raw₁
 local notation "τ₁" => (⟨(P₁).β+(P₁).η,add_nonneg (P₁).beta_pos.le (P₁).eta_pos.le⟩ : ℝ≥0)
 variable {K₀ E₀ : ℝ} (primary : SampledPrimaryCosts cells₁ law₁ id rawField₁ chosenWave₁ L₁ m d₁ K₀ E₀)
-variable (tag : C → Tag) (owner : Tag → ι) (owners : ∀ c, source c = owner (tag c))
+variable (tag : C → Tag) (owner : Tag → «ι») (owners : ∀ c, source c = owner (tag c))
   (gridOrigin : Tag → X) (mesh : Tag → Pos) (latticeIndex : C → Fin n → ℤ)
   (unique : Injective fun c ↦ (tag c,latticeIndex c))
   (halo : ∀ c, ∀ y ∈ body₁ c, ∀ i, |(y-nativeGridCenter (gridOrigin (tag c)) (mesh (tag c)) (latticeIndex c)) i| ≤
@@ -506,7 +506,7 @@ local notation "nodes₁" => spatialMaterialSlot site D₁ R
 local notation "phases₁" => spatialPrimaryRegister (fun a ↦ (nodes₁ a).collaredPhase P) other
 local notation "Lᴾ" => site.withMaterialPhases phases₁ waves₁
 local notation "paid₁" => spatialCollaredGaussianCosts site D₁ R P other oldWave space₁ intensity primary
-local notation "Uᴾ" => (paid₁.components cells₁ law₁ id rawField₁ chosenWave₁).selected
+local notation "Uᴾ" => ((paid₁).components cells₁ law₁ id rawField₁ chosenWave₁).selected
 local notation "coverᴾ" => spatialCollaredGaussianCover site D₁ R P other oldWave space₁ intensity primary cover₁
 
 /-- The original growing Gaussian lattice cover implements the same
@@ -514,7 +514,7 @@ slot enumeration, chart ownership and support after scalar rephasing. -/
 theorem spatialGrowingCollared_slots (a : Fin K₁) :
     (coverᴾ).primary a = Sum.inl a.val ∧ (coverᴾ).source a = (nodes₁ a).source ∧
       (coverᴾ).body a = (nodes₁ a).body ∧
-      (coverᴾ).countRate = count₁.coefficient ∧ (coverᴾ).loss = count₁.loss*τ₁ :=
+      (coverᴾ).countRate = (count₁).coefficient ∧ (coverᴾ).loss = (count₁).loss*τ₁ :=
   ⟨rfl,rfl,rfl,rfl,rfl⟩
 
 include owners unique halo in
@@ -531,7 +531,7 @@ theorem spatialGrowingCollared_window (hν : 0 ≤ ν) (hδ : 0 ≤ δ) (k : ℕ
     (directions : ∀ c l, ‖(A.mark (param c ((R c).node l))).frequency‖ ≤ freq)
     (chart : ℝ≥0) (chartPrice :
       returnedVelocityChartPrice (site.atlas.returnedVelocityTransition site.window site.closed site.inside k) k ≤ chart)
-    (i : ι) (z : X) (hz : z ∈ site.obs i) :
+    (i : «ι») (z : X) (hz : z ∈ site.obs i) :
     let v : Pos := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
     let rate := sampledPrimarySeedRate count₁ atom (A.positionPrice (quarticFeedbackOrder m d₁+1))
       freq chart (quarticFeedbackOrder m d₁)
@@ -559,7 +559,7 @@ angular frequency inventory, the measured shape rows and the coarse
 spectral event to build the selected carrier geometry. The two installed
 bases and the source-indexed reading in the center matrix are retained. -/
 theorem spatialGrowingCollared_grid_source (U₂ U₃ : Fields) (stage : Fin 3)
-    (o : ι → X) (b : Pos) (i : ι) (m₀ : Fin n → ℤ)
+    (o : «ι» → X) (b : Pos) (i : «ι») (m₀ : Fin n → ℤ)
     (atlas : 2*materialGridRadius n b ≤ site.atlas.radius) (diam : 2*materialGridRadius n b ≤ P.radius)
     (grade : ℕ) (grade₁ : 1 ≤ grade)
     (x₀ : C → ℝ) (radii : ∀ c, (radius c:ℝ) = Real.sqrt (site.amplitude^(x₀ c)))
