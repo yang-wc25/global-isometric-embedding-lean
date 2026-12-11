@@ -209,7 +209,7 @@ theorem MaterialKernelPatch.fixed_mark_physical_gaussians (hf : ∀ j,ContMDiff 
     let v := μ s.1
     let x := v.1.1
     let A := materialMarkColumn (f := f) ord radius B v
-    let F := fun p a => completePacketOperator names basis (Hold (x,a,(Kmark s).2.2)).toLinearMap
+    let F := fun p a => packetStratumRows names basis (Hold (x,a,(Kmark s).2.2)).toLinearMap
       (originalFourierResidual «D» raw z sf ds x (fun l => (A p l).toLinearMap) a)
     let Y := fun i k => P.heldTensor b s hs ((group i).leftVector k).val
     let ξ := fun i => P.cotangentReindex s hs (group i).u
