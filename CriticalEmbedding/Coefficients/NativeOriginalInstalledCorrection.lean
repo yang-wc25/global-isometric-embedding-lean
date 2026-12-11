@@ -497,7 +497,7 @@ def OriginalTightSeedHistoryWithAllRows (initialPrice : ℝ) (shapeOrder G : ℕ
 
 private theorem installedResponseAmplitude (count : ℕ) (a K cb db : ℝ) (ha : 0<a)
     (nn : 0≤K) (hc : 0<cb) (hd : 0<db) :
-    ∃ α>0, α≤1 ∧ ∀ A : ℝ, 0<A → A<α →
+    ∃ embeddingRadius>0, embeddingRadius≤1 ∧ ∀ A : ℝ, 0<A → A<embeddingRadius →
       (count:ℝ)*(2*((2/a)*(K*A)))≤cb/2 ∧ (count:ℝ)*(2*(K*A))≤db/4 := by
   let horizontalCost := (count:ℝ)*(2*((2/a)*K))
   let V := (count:ℝ)*(2*K)
@@ -505,8 +505,8 @@ private theorem installedResponseAmplitude (count : ℕ) (a K cb db : ℝ) (ha :
   have v : 0≤V := by dsimp only [V]; positivity
   have denD : 0<1+horizontalCost := by linarith
   have denV : 0<1+V := by linarith
-  let α := min 1 (min ((cb/2)/(1+horizontalCost)) ((db/4)/(1+V)))
-  refine ⟨α,lt_min zero_lt_one (lt_min (div_pos (half_pos hc) denD) (div_pos (by linarith) denV)),
+  let embeddingRadius := min 1 (min ((cb/2)/(1+horizontalCost)) ((db/4)/(1+V)))
+  refine ⟨embeddingRadius,lt_min zero_lt_one (lt_min (div_pos (half_pos hc) denD) (div_pos (by linarith) denV)),
     min_le_left _ _,?_⟩
   intro A hp small
   have inner := small.trans_le (min_le_right _ _)
@@ -845,8 +845,8 @@ theorem elect_original_installed_component_history (shapeOrder : ℕ)
     regular ranged hsf hds hd outer layer firsts hn hz solved prices metricCap geom first
   refine ⟨U,charge,hcharge,minimum,hmin,?_⟩
   intro held big
-  obtain ⟨initialPrice,_,upper,lower,low,stages,st,column,co,fund,hf,hist,fees,bill,hb,atRates⟩ := buy held big
-  refine ⟨upper,lower,low,stages,st,column,co,fund,hf,hist,fees,bill,hb,?_⟩
+  obtain ⟨initialPrice,_,upper,lower,low,stages,stagePos,column,co,fund,hf,hist,fees,bill,hb,atRates⟩ := buy held big
+  refine ⟨upper,lower,low,stages,stagePos,column,co,fund,hf,hist,fees,bill,hb,?_⟩
   intro ratioCap hr amplitudeCap ha
   obtain ⟨τ,hτ,tc,t,ht,top,htop,within,fee,hfee,graph⟩ := atRates ratioCap hr amplitudeCap ha
   refine ⟨τ,hτ,tc,t,ht,top,htop,within,fee,hfee,?_⟩
