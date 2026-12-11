@@ -7,6 +7,7 @@ endpoint filtrations are evaluated there. -/
 
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.MatchedNormalCarriers
 
@@ -67,8 +68,8 @@ theorem enter_commutes (i : I) :
       enterLarge τ υ φ f rooms i ≫ deck υ (B i).val.1 (B i).property :=
   onCover_deck τ N υ B hI φ equiv (fun i => (rooms i).cover_maps) i
 
-variable (E : (i : I) → Operator (deck τ (A i).val.1 (A i).property) c (region τ «G» (A i)))
-  (F : (i : I) → Operator (deck υ (B i).val.1 (B i).property) c (region υ U (B i)))
+variable (E : (i : I) → Operator (deck τ ((smallNodes τ υ φ f rooms) i).val.1 ((smallNodes τ υ φ f rooms) i).property) c (region τ «G» ((smallNodes τ υ φ f rooms) i)))
+  (F : (i : I) → Operator (deck υ ((largeNodes τ υ φ f rooms) i).val.1 ((largeNodes τ υ φ f rooms) i).property) c (region υ U ((largeNodes τ υ φ f rooms) i)))
 
 local notation "e₁" => enterSmall τ υ φ f rooms «G» U good
 local notation "e₂" => enterLarge τ υ φ f rooms
@@ -76,9 +77,9 @@ local notation "ed" => enter_commutes τ υ φ f rooms equiv
 local notation "leftOp" => (fun i => move (e₁ i) (E i))
 local notation "rightOp" => (fun i => pull (e₂ i) (ed i) (F i))
 
-variable (smallSystem : NestedFlagHomotopies.System τ «G» A c) (largeSystem : NestedFlagHomotopies.System υ U B c)
-  (sread : ∀ k (v : Flag K 0),smallSystem.value 0 k (c+k) rfl v=ModuleCat.ofHom ((E (v 0)).value k))
-  (lread : ∀ k (v : Flag K 0),largeSystem.value 0 k (c+k) rfl v=ModuleCat.ofHom ((F (v 0)).value k))
+variable (smallSystem : NestedFlagHomotopies.System τ «G» (smallNodes τ υ φ f rooms) c) (largeSystem : NestedFlagHomotopies.System υ U (largeNodes τ υ φ f rooms) c)
+  (sread : ∀ k (v : Flag (Index τ υ φ f rooms) 0),smallSystem.value 0 k (c+k) rfl v=ModuleCat.ofHom ((E (v 0)).value k))
+  (lread : ∀ k (v : Flag (Index τ υ φ f rooms) 0),largeSystem.value 0 k (c+k) rfl v=ModuleCat.ofHom ((F (v 0)).value k))
 
 include sread in
 theorem source_read (k : ℕ) (v : Flag K 0) :
@@ -103,8 +104,8 @@ theorem target_read (k : ℕ) (v : Flag K 0) :
   rw [NormalChains.relativeMap_id,HomologicalComplex.id_f,Category.comp_id] <;> rfl
 
 variable (round : ∀ x,τ (τ x)=x) (free : ∀ x,τ x≠x)
-  (off : ∀ (i : K) (t : ℕ),c<t → IsZero (Group (region υ U (B i)) t))
-  (vertex : ∀ i : K,Comparison (leftOp i) (rightOp i))
+  (off : ∀ (i : (Index τ υ φ f rooms)) (t : ℕ),c<t → IsZero (Group (region υ U ((largeNodes τ υ φ f rooms) i)) t))
+  (vertex : ∀ i : (Index τ υ φ f rooms),Comparison (move (enterSmall τ υ φ f rooms «G» U good i) (E i)) (pull (enterLarge τ υ φ f rooms i) (enter_commutes τ υ φ f rooms equiv i) (F i)))
 
 /-- This comparison retains every simplex operator of the two given
 parameter filtrations. Only the mixed fillings are new. Each is paid
