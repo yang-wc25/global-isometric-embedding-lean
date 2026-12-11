@@ -44,13 +44,15 @@ theorem canonical_marked_inactive_output (b : Basis (Fin n) ℝ (Eu n))
   let u := d₀.equivFun.symm (P.mulVec (first k))
   have matrix : fundedOuter (P.mulVec (first k)) (P.mulVec (first k)) = materialProductRow d₀ u u := by
     ext i l
-    simp [materialProductRow,u]
+    simp only [materialProductRow,Matrix.of_apply,LinearEquiv.apply_symm_apply,fundedOuter_apply,u]
   calc
     _ = mark.pulse k * pencilStressReading d₀ t u u := by
       rw [matrixStressOutput_reads,markedMaterialMatrix_inactive ord mark banks P k inactive,
         matrix,← materialProductRow_read d₀ u u]
       simp [materialRowReading,Finset.mul_sum,mul_assoc]
-    _ = _ := by simp [materialSquareRow_apply,pencilStressReading_apply,u]
+    _ = _ := by
+      rw [materialSquareRow_apply,pencilStressReading_apply]
+      simp only [u,LinearEquiv.apply_symm_apply]
 
 /-- At all the undeleted ordinary positions used by the original held
 election, the discrepancy with that very table is the packet in the
