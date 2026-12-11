@@ -1,0 +1,92 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-2-1797011348697",
+  "timestamp_utc": "2026-12-11T17:56:54Z",
+  "commit_sha": "f8d65e88daf1f92d5759b48dfb4972c7f8c43cbf",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 4,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.PhysicalPrimaryTransportBridge"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.exists_marked_cell_transport_window",
+    "CriticalEmbedding.Convergence.exists_marked_cell_native_taylor_menu",
+    "CriticalEmbedding.Convergence.PhysicalIterationStandard.exists_native_cutoff_segment_room",
+    "CriticalEmbedding.Convergence.primary_metric_lc_normal",
+    "CriticalEmbedding.Convergence.primaryGaussianProjection_transport",
+    "CriticalEmbedding.Convergence.primaryTransport_taylor_price",
+    "CriticalEmbedding.Convergence.primaryTransport_normalized_jets",
+    "CriticalEmbedding.Convergence.primaryStress_of_finite_covector",
+    "CriticalEmbedding.Convergence.primaryFiniteKernelRow_jet",
+    "CriticalEmbedding.Convergence.placed_primary_projection_of_kernel_coefficients",
+    "CriticalEmbedding.Convergence.primaryTransportFinalRow_spec",
+    "CriticalEmbedding.Convergence.primary_material_row_jet",
+    "CriticalEmbedding.Convergence.metricRowRightInverse_scalar",
+    "CriticalEmbedding.Convergence.FeedbackReferenceTables.rawHessian_jet",
+    "CriticalEmbedding.Convergence.normalSynthesisMap_physical_slope",
+    "CriticalEmbedding.Convergence.markedReceiverRow_physical_slope",
+    "CriticalEmbedding.Convergence.norm_markedReceiverRow_coeff_jet_physical_slope",
+    "CriticalEmbedding.Convergence.native_receiver_minus_frozen_scalar",
+    "CriticalEmbedding.Convergence.PhysicalShapeRowSource.unit_slope",
+    "CriticalEmbedding.Convergence.normalSynthesisMap_divided_strain",
+    "CriticalEmbedding.Convergence.native_normal_projection_derivative_tangent",
+    "CriticalEmbedding.Convergence.native_normal_projection_derivative_eq",
+    "CriticalEmbedding.Convergence.norm_divided_native_normal_projection_derivative_le",
+    "CriticalEmbedding.Convergence.divided_native_normal_projection_sub_le",
+    "CriticalEmbedding.Convergence.metricRowRightInverse_riesz_eq_freeGram",
+    "CriticalEmbedding.Convergence.PhysicalSourceRowGeometry.normalSynthesisMap_jet",
+    "CriticalEmbedding.Convergence.PhysicalSourceRowGeometry.material_row_norm_le",
+    "CriticalEmbedding.Convergence.PhysicalSourceRowGeometry.normalSynthesisMap_jet_of_divided_hessian",
+    "CriticalEmbedding.Convergence.exists_smoothed_terminal_normalSynthesisMap_jet",
+    "CriticalEmbedding.Convergence.exists_smoothed_terminal_normalSynthesisMap_jet_of_first_slope",
+    "CriticalEmbedding.Convergence.exists_funded_normal_projection_derivative_jet",
+    "CriticalEmbedding.Convergence.exists_first_installed_projection_derivative_jet",
+    "CriticalEmbedding.Convergence.funded_normal_coefficient_lowered_taylor_jets",
+    "CriticalEmbedding.Convergence.PhysicalSourceRowGeometry.material_row_norm_of_full_normal",
+    "CriticalEmbedding.Convergence.exists_funded_normalSynthesis_lowered_taylor_jets"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/PhysicalPrimaryTransportBridge.lean": {
+      "bytes": 421231,
+      "git_blob_sha": "3250d41941aea196df89996aa54070144137178b"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.PhysicalPrimaryTransportBridge",
+      "exit_code": 1,
+      "duration_sec": 450.55,
+      "output_bytes": 2436888
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 475.4
+}
