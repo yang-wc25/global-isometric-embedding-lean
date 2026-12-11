@@ -112,7 +112,7 @@ theorem assignedPrism_succ {Y : TopCat.{0}} {k : ℕ} {A : Set Y} (P : AdjacentT
     push (TopCat.ofHom (atTime (U (TopCat.toSSetObjEquiv Y _ σ)) 1)) (k+1) idc at h
   have lower : (integralHomotopy H).hom k (k+1) (differential (Δtop (k+1)) k idc)=
       assignedPrism P.lower (differential Y k (atom σ)) := by
-    simp only [idc,differential_atom,map_sum,map_smul]
+    simp only [idc,differential_atom,map_sum,map_zsmul]
     exact Finset.sum_congr rfl fun i _ => congrArg (fun c => ((-1:ℤ)^i.val) • c) (assigned_face P σ i)
   rw [lower] at h
   rw [show idc=atom (identitySimplex (k+1)) from rfl,initial_push U P.upper_start,final_push,
