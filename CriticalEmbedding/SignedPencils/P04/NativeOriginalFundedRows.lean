@@ -54,30 +54,30 @@ local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 local notation "Modes" => Fin 2 × Fin (count n)
 
 theorem native_original_held_at_packet {Reg Res : Type*} [Fintype Reg] {Nmin : Fin 2 → ℕ}
-    (D : NativeInventory I M n pos) (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+    («D» : NativeInventory I M n pos) (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
     (mc : MasterChoices n) (ρ : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-    (donor sw : RetainedSite n (D.beforePulse+1) → M → ℝ) {lo hi : ℝ} (δ : ℝ)
-    (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-    (ε : ℝ) (mark : PaidMark n M lo hi) (i : Fin (D.beforePulse+1))
+    (donor sw : RetainedSite n («D».beforePulse+1) → M → ℝ) {lo hi : ℝ} (δ : ℝ)
+    (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+    (ε : ℝ) (mark : PaidMark n M lo hi) (i : Fin («D».beforePulse+1))
     {Fib : Eu n → Type*} (T : TerminalFourierData Reg Res Modes (Eu n) Fib)
     (scale : ℝ) (x U V : Eu n) (u v : TangentSpace I mark.1)
     (hr : ∀ j, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw j)) :
     let axis := fundedTorusAxis n
-    let recv := fundedReceiver D.name
-    let det := restoredMasterCode z D.name recv (rowCode code)
-    let A := CoupledQuint.measuring pos D.name
-      (upperSiteLabel (p:=D.beforePulse+1) (d:=siteColorBound (oldDegree n))) (paidSiteColor (n:=n))
-    let base := fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z mc D.name ρ θ raw i x
+    let recv := fundedReceiver «D».name
+    let det := restoredMasterCode z «D».name recv (rowCode code)
+    let A := CoupledQuint.measuring pos «D».name
+      (upperSiteLabel (p:=«D».beforePulse+1) (d:=siteColorBound (oldDegree n))) (paidSiteColor (n:=n))
+    let base := fun (x : M) (i : Fin («D».beforePulse+1)) => restoredScalarList pos axis z mc «D».name ρ θ raw i x
     let pub := publicScalar axis z raw
     let read := fun (l : Fin (count n)) (h : Fin 3) => T.read (T.masterRow ((recv i,l),h))
-    let diag := paidPulse (Fin.last D.beforePulse) (ε,mark) i
+    let diag := paidPulse (Fin.last «D».beforePulse) (ε,mark) i
     let ξ := mvfderiv I (fun y => solvedScalarFamily A sw base ε y i) mark.1
     (∀ l (h : Fin 2), DifferentiableAt ℝ (read l h.castSucc) x) →
     (∀ l (h : Fin 2), ((read l h.castSucc x / scale : ℝ) : Real.Angle) =
       publicAngle axis z.elementary (recv i) l h mark.2.1) →
     (∀ l (h : Fin 2), fderiv ℝ (read l h.castSucc) x U = mvfderiv I (pub (recv i) l h) mark.1 u ∧
       fderiv ℝ (read l h.castSucc) x V = mvfderiv I (pub (recv i) l h) mark.1 v) →
-    NativeStress.nativeOriginalHeldOperator D raw z mc ρ θ donor sw δ C code ε mark (stressProductProbe _ u v) i =
+    NativeStress.nativeOriginalHeldOperator «D» raw z mc ρ θ donor sw δ C code ε mark (stressProductProbe _ u v) i =
       diag * (ξ u * ξ v) + δ * siteAmplitude A.target donor i mark.1 *
         ∑ l, C.mulVec (det i) l * ∑ h : Fin 3,
           -Real.cos (read l h x/scale) * fderiv ℝ (read l h) x U * fderiv ℝ (read l h) x V := by
@@ -89,7 +89,7 @@ theorem native_original_held_at_packet {Reg Res : Type*} [Fintype Reg] {Nmin : F
     ang pub (ε,mark) T (recv i) l x scale U V u v
     (fun h => (smooth _ _ h).mdifferentiableAt (by simp)) (primary l 0) (primary l 1) (angles l) (firsts l)
   change NativeStress.originalHeld (Prod.fst : PaidMark n M lo hi → M) A sw donor base recv
-    (paidPulse (Fin.last D.beforePulse)) δ C det (originalPublicHarmonic (I:=I) (Prod.fst : PaidMark n M lo hi → M) ang pub)
+    (paidPulse (Fin.last «D».beforePulse)) δ C det (originalPublicHarmonic (I:=I) (Prod.fst : PaidMark n M lo hi → M) ang pub)
     (ε,mark) (stressProductProbe _ u v) i = _
   simp only [NativeStress.originalHeld,ContinuousLinearMap.pi_apply,ContinuousLinearMap.add_apply,
     ContinuousLinearMap.smul_apply,ContinuousLinearMap.sum_apply,originalSquare_product,smul_eq_mul]

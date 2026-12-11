@@ -15,7 +15,7 @@ open CriticalEmbedding.Endpoint CriticalEmbedding.Reference CriticalEmbedding.In
 open CriticalEmbedding.Installation.FiniteInstallationFamily CriticalEmbedding.Installation.TerminalMetricBudget
 open CriticalEmbedding.Installation.TerminalMetricBudget.InstalledPacket CriticalEmbedding.Installation.SlowDebit
 open CriticalEmbedding.Installation.TerminalShapeBudget CriticalEmbedding.Endpoint CriticalEmbedding.Incidence
-open CriticalEmbedding.Coefficients.Continuation CriticalEmbedding.SignedPencils.P03
+open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.Continuation CriticalEmbedding.SignedPencils.P03
 open scoped Classical InnerProductSpace ContDiff BigOperators
 
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
