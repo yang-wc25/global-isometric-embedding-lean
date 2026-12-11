@@ -105,10 +105,14 @@ theorem cochain_homotopic_cycle (n : ℕ) (P : AdjacentTracks ({b} : Set Y) (n+2
     (SingularChainComparison.complex Y).X (n+2) => B c) square
   let L : SingularChain X (n+1) →ₗ[ℤ] SingularChain Y (n+2) :=
     (W.hom (n+1) (n+2)).hom
+  let R : SingularChain X (n+2) →ₗ[ℤ] SingularChain Y (n+3) :=
+    (W.hom (n+2) (n+3)).hom
   change push (TopCat.ofHom f) (n+2) c=L (differential X (n+1) c)+
-    differential Y (n+2) (W.hom (n+2) (n+3) c)+push (TopCat.ofHom g) (n+2) c at eq
+    differential Y (n+2) (R c)+push (TopCat.ofHom g) (n+2) c at eq
   rw [closed,map_zero,zero_add] at eq
-  rw [eq,map_add,classCochain_boundary,zero_add]
+  rw [eq,map_add]
+  exact (congrArg (fun x => x + classCochain (n+2) P.upper based (push (TopCat.ofHom g) (n+2) c))
+    (classCochain_boundary (Y := Y) n P based (R c))).trans (zero_add _)
 
 /-- The concrete oriented sphere cycle, with every simplex mapped
 to its original facet as a point of the full simplex boundary. -/
