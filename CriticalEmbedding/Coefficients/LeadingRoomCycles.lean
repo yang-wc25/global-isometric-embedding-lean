@@ -33,7 +33,8 @@ private theorem arrow_isIso : IsIso (ShortComplex.homologyMap (arrow A k)) := by
 include iso in
 theorem original_representative (q : Cycle P (c+k)) :
     ∃ p : (SourceCut τ k).g.hom.ker,∃ w : (relative P).X (c+k+1),
-      (relative P).d (c+k+1) (c+k) w=q.val-A.value k p.val := by
+      (relative P).d (c+k+1) (c+k) w=
+        (show (relative P).X (c+k) from q.val) - A.value k p.val := by
   let f := arrow A k
   letI := arrow_isIso A k iso
   have onto := (ModuleCat.epi_iff_surjective (ShortComplex.homologyMap f)).mp inferInstance
