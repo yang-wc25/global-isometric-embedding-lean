@@ -72,7 +72,7 @@ local notation "axis" => fundedTorusAxis n
 local notation "Φ" => masterSlowMap axis raw
 
 local notation "Free" => (M×ℝ)
-local notation "IFree" => (IM.prod 𝓘(ℝ,ℝ))
+local notation "IFree" => ((IM).prod 𝓘(ℝ,ℝ))
 local notation "Host" => HeldChartMark Model (n/20)
 local notation "Y" => StressCoordinateModel n
 local notation "Paid" => EuclideanSpace ℝ (Fin («D».beforePulse+1))
@@ -182,7 +182,7 @@ theorem normalizedObservation_ratio_price
   have sm : ContDiffOn ℝ ∞ trace (extChartAt IM c).target :=
     pairedHistoryTrace_smooth b «D» raw z m ρ sf θ d ds ε δ C code radius B spray q c
       history axes initial prior ok reached incoming s x weights phase hf hd hflag hsite hs
-  have uIn : u∈(extChartAt IM c).target := chart.map_source (sub hx)
+  have uIn : u∈(extChartAt IM c).target := (chart).map_source (sub hx)
   have dtr := (sm.contDiffAt ((isOpen_extChartAt_target (I := IM) c).mem_nhds uIn)).differentiableAt (by simp)
   have move : HasFDerivAt (fun y' : Model => center+s • y') (s • ContinuousLinearMap.id ℝ Model) y :=
     ((hasFDerivAt_id (𝕜 := ℝ) y).const_smul s).const_add center
@@ -228,7 +228,7 @@ theorem normalizedObservation_value_price
     ((continuousOn_extChartAt (I:=IM) c).mono sub)).prod ((isCompact_closedBall _ _).prod isCompact_Icc)
   have inside : box⊆(extChartAt IM c).target ×ˢ univ := by
     rintro _ ⟨⟨x,hx,rfl⟩,_⟩
-    exact ⟨chart.map_source (sub hx),mem_univ _⟩
+    exact ⟨(chart).map_source (sub hx),mem_univ _⟩
   have sm := freeMaterialPacket_smooth b «D» raw z m ρ sf θ d ds ε δ C code w hw radius B spray q c
     smooth hf hd hflag hsite hs
   obtain ⟨P,hP⟩ := hc.bddAbove_image (sm.continuousOn.norm.mono inside)
@@ -238,12 +238,12 @@ theorem normalizedObservation_value_price
   let u := chart x
   let a := centeredMaterialAngle Φ s x
   let t := (incoming:ℝ)⁻¹*history.pulsePhase ((extChartAt IM c).symm u)
-  let t₀ := (t:Real.Angle).toReal
+  let t₀ := Real.Angle.toReal (t:Real.Angle)
   have same : (t:Real.Angle)=(t₀:Real.Angle) := (Real.Angle.coe_toReal _).symm
   obtain ⟨k,hk⟩ := Real.Angle.angle_eq_iff_two_pi_dvd_sub.mp same
   have repr : t=t₀+(k:ℝ)*(2*Real.pi) := by rw [mul_comm (k:ℝ) (2*Real.pi)]; linarith only [hk]
   have member : (u,a,t₀)∈box := by
-    refine ⟨⟨x,hx,rfl⟩,?_,(Real.Angle.neg_pi_lt_toReal _).le,Real.Angle.toReal_le_pi _⟩
+    refine ⟨⟨x,hx,rfl⟩,?_,(Real.Angle.neg_pi_lt_toReal (t:Real.Angle)).le,Real.Angle.toReal_le_pi (t:Real.Angle)⟩
     simpa only [Metric.mem_closedBall,dist_zero_right] using centeredMaterialAngle_bound Φ s x
   have bound : ‖packet (u,a,t)‖≤max 1 P := by
     rw [repr,(freeMaterialPacket_periodic b «D» raw z m ρ sf θ d ds ε δ C code w hw radius B spray q c
@@ -368,7 +368,7 @@ theorem originalHistoryPacket_frozen_smooth (x : M) (hx : x∈(extChartAt IM c).
   have arg : ContDiff ℝ ∞ (fun a : Vel => (chart x,a,t₀)) :=
     contDiff_const.prodMk (contDiff_id.prodMk contDiff_const)
   have comp : ContDiffOn ℝ ∞ (fun a : Vel => free (chart x,a,t₀)) univ :=
-    smooth.comp arg.contDiffOn (fun _ _ => ⟨chart.map_source hx,mem_univ _⟩)
+    smooth.comp arg.contDiffOn (fun _ _ => ⟨(chart).map_source hx,mem_univ _⟩)
   have same : (fun a : Vel => free (chart x,a,t₀))=O₀ (chart x) := funext read
   rw [←same]
   exact contDiffOn_univ.mp comp
