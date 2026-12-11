@@ -49,8 +49,8 @@ theorem registeredReferenceShape_reconstruction (j : S ≃ₗ[ℝ] SymmetricSqua
   let src := registeredStressCoordinates b j
   let C := T.comp (registeredReferenceShape j w f rows slots b P first y)
   let col := registeredMaterialColumn w f rows slots b P first y
-  let D := registeredColumnReconstruction b j T col
-  have single (h : Fin ((n+1).choose 2)) : C (src.symm (Pi.single h 1)) = D (src.symm (Pi.single h 1)) := by
+  let «D» := registeredColumnReconstruction b j T col
+  have single (h : Fin ((n+1).choose 2)) : C (src.symm (Pi.single h 1)) = «D» (src.symm (Pi.single h 1)) := by
     change T (registeredReferenceShape j w f rows slots b P first y _) = _
     rw [registeredReferenceShape_material_column]
     exact (registeredColumnReconstruction_single b j T col h).symm
@@ -60,7 +60,7 @@ theorem registeredReferenceShape_reconstruction (j : S ≃ₗ[ℝ] SymmetricSqua
   have expand : (∑ i, t i • Pi.single i (1 : ℝ)) = t := by
     funext i
     simp [Finset.sum_apply,Pi.single_apply]
-  change C (src.symm t) = D (src.symm t)
+  change C (src.symm t) = «D» (src.symm t)
   rw [← expand]
   simp only [map_sum,map_smul,single]
 
@@ -70,12 +70,12 @@ theorem registeredReferenceShape_hasFDerivAt_columns (j : S ≃ₗ[ℝ] Symmetri
     (w : Window Reg Lab Donor Copy n d p) (f : OldFrame n p q)
     (rows : OrdinaryFramePosition f → Fin m) (slots : Fin m → Fin s) (b : Basis (Fin n) ℝ (Eu n))
     (P : Eu n → Matrix (Fin n) (Fin v) ℝ) (first : Fin s → Fin v → ℝ) (y : Eu n) (T : Eu q →L[ℝ] F)
-    (D : Fin ((n+1).choose 2) → Eu n →L[ℝ] Eu q)
-    (diff : ∀ h, HasFDerivAt (fun z => registeredMaterialColumn w f rows slots b P first z h) (D h) y) :
+    («D» : Fin ((n+1).choose 2) → Eu n →L[ℝ] Eu q)
+    (diff : ∀ h, HasFDerivAt (fun z => registeredMaterialColumn w f rows slots b P first z h) («D» h) y) :
     HasFDerivAt (fun z => T.comp (registeredReferenceShape j w f rows slots b P first z))
-      ((registeredColumnReconstruction b j T).comp (ContinuousLinearMap.pi D)) y := by
+      ((registeredColumnReconstruction b j T).comp (ContinuousLinearMap.pi «D»)) y := by
   let col := registeredMaterialColumn w f rows slots b P first
-  have full : HasFDerivAt col (ContinuousLinearMap.pi D) y := hasFDerivAt_pi.mpr diff
+  have full : HasFDerivAt col (ContinuousLinearMap.pi «D») y := hasFDerivAt_pi.mpr diff
   have same : (fun z => T.comp (registeredReferenceShape j w f rows slots b P first z)) =
       (registeredColumnReconstruction b j T) ∘ col :=
     funext fun z => registeredReferenceShape_reconstruction j w f rows slots b P first z T
@@ -89,36 +89,36 @@ theorem registeredReferenceShape_column_jet_error (j : S ≃ₗ[ℝ] SymmetricSq
     (w : Window Reg Lab Donor Copy n d p) (f : OldFrame n p q)
     (rows : OrdinaryFramePosition f → Fin m) (slots : Fin m → Fin s) (b : Basis (Fin n) ℝ (Eu n))
     (P : Eu n → Matrix (Fin n) (Fin v) ℝ) (first : Fin s → Fin v → ℝ) (y : Eu n) (T : Eu q →L[ℝ] F)
-    (D : Fin ((n+1).choose 2) → Eu n →L[ℝ] Eu q)
-    (diff : ∀ h, HasFDerivAt (fun z => registeredMaterialColumn w f rows slots b P first z h) (D h) y)
+    («D» : Fin ((n+1).choose 2) → Eu n →L[ℝ] Eu q)
+    (diff : ∀ h, HasFDerivAt (fun z => registeredMaterialColumn w f rows slots b P first z h) («D» h) y)
     (a : Fin ((n+1).choose 2) → Eu q) (G : Fin ((n+1).choose 2) → Eu n →L[ℝ] Eu q)
     (ε : ℝ) (hε : 0 ≤ ε)
     (zeroth : ∀ h, ‖registeredMaterialColumn w f rows slots b P first y h - a h‖ ≤ ε)
-    (firstOrder : ∀ h, ‖D h - G h‖ ≤ ε) :
+    (firstOrder : ∀ h, ‖«D» h - G h‖ ≤ ε) :
     let L := registeredColumnReconstruction b j T
     dist (physicalShapeJetAt (fun z => T.comp (registeredReferenceShape j w f rows slots b P first z)) y)
       (L a,L.comp (ContinuousLinearMap.pi G)) ≤ ‖L‖*ε := by
   intro L
   let col := registeredMaterialColumn w f rows slots b P first y
   have value : ‖col-a‖ ≤ ε := (pi_norm_le_iff_of_nonneg hε).mpr zeroth
-  have derivative : ‖(ContinuousLinearMap.pi D)-(ContinuousLinearMap.pi G)‖ ≤ ε := by
+  have derivative : ‖(ContinuousLinearMap.pi «D»)-(ContinuousLinearMap.pi G)‖ ≤ ε := by
     apply ContinuousLinearMap.opNorm_le_bound _ hε
     intro u
     apply (pi_norm_le_iff_of_nonneg (mul_nonneg hε (norm_nonneg u))).mpr
     intro h
-    exact ((D h-G h).le_opNorm u).trans (mul_le_mul_of_nonneg_right (firstOrder h) (norm_nonneg u))
+    exact ((«D» h-G h).le_opNorm u).trans (mul_le_mul_of_nonneg_right (firstOrder h) (norm_nonneg u))
   rw [dist_eq_norm]
   change max ‖T.comp (registeredReferenceShape j w f rows slots b P first y)-L a‖
     ‖fderiv ℝ (fun z => T.comp (registeredReferenceShape j w f rows slots b P first z)) y -
       L.comp (ContinuousLinearMap.pi G)‖ ≤ ‖L‖*ε
   rw [registeredReferenceShape_reconstruction j w f rows slots b P first y T,
-    (registeredReferenceShape_hasFDerivAt_columns j w f rows slots b P first y T D diff).fderiv]
-  change max ‖L col-L a‖ ‖L.comp (ContinuousLinearMap.pi D)-L.comp (ContinuousLinearMap.pi G)‖ ≤ ‖L‖*ε
+    (registeredReferenceShape_hasFDerivAt_columns j w f rows slots b P first y T «D» diff).fderiv]
+  change max ‖L col-L a‖ ‖L.comp (ContinuousLinearMap.pi «D»)-L.comp (ContinuousLinearMap.pi G)‖ ≤ ‖L‖*ε
   apply max_le
   · rw [← map_sub]
     exact (L.le_opNorm _).trans (mul_le_mul_of_nonneg_left value (norm_nonneg L))
-  · have eqn : L.comp (ContinuousLinearMap.pi D)-L.comp (ContinuousLinearMap.pi G) =
-        L.comp (ContinuousLinearMap.pi D-ContinuousLinearMap.pi G) := by
+  · have eqn : L.comp (ContinuousLinearMap.pi «D»)-L.comp (ContinuousLinearMap.pi G) =
+        L.comp (ContinuousLinearMap.pi «D»-ContinuousLinearMap.pi G) := by
       apply ContinuousLinearMap.ext
       intro u
       exact (map_sub L _ _).symm
