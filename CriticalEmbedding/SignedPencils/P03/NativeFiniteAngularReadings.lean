@@ -15,6 +15,8 @@ angle agree at the cut as well as in the interiors of the angle intervals.
 
 noncomputable section
 
+set_option quotPrecheck false
+
 namespace CriticalEmbedding.SignedPencils.P03
 
 open Module Set Submodule Bundle Manifold MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
@@ -35,8 +37,8 @@ open scoped BigOperators Classical ContDiff Topology TensorProduct AtlasParamete
 
 open CriticalEmbedding.Stress SignedPencilScratch
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (h : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n h)) :=
+private local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
+private local instance (n : ℕ) (h : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n h)) :=
   Fintype.ofFinite _
 
 section Angular
@@ -82,28 +84,28 @@ theorem nativeFiniteAccelerationRows_two_angles {E' : Type*}
 
 /-- For a lifted path it is the full integer rate, including its sign,
 which multiplies the second column. This includes the vanishing-rate case. -/
-theorem nativeFiniteAccelerationRows_deriv (y : Mark) (j : OldLine n) (ω : Lift) :
+theorem nativeFiniteAccelerationRows_deriv (y : Mark) (j : OldLine n) («ω» : Lift) :
     HasDerivAt (fun t : ℝ => fourHarmonicAccelerationColumn
       (markedIntegerAngle (z.oldRows j) (fun k =>
-        nativeFiniteTorusAngles y k + ((t * ω k : ℝ) : Real.Angle))))
-      (markedIntegerRate (z.oldRows j) ω • nativeFiniteAccelerationRows z y j 1) 0 :=
+        nativeFiniteTorusAngles y k + ((t * «ω» k : ℝ) : Real.Angle))))
+      (markedIntegerRate (z.oldRows j) «ω» • nativeFiniteAccelerationRows z y j 1) 0 :=
   character_fourHarmonic_hasDerivAt accelerationEnergyCoordinates (z.oldRows j)
-    (nativeFiniteTorusAngles y) ω
+    (nativeFiniteTorusAngles y) «ω»
 
 /-- Every nonzero torus direction has the promised many actual moving
 readings. Independence ensures that a nonzero rate really moves its column. -/
-theorem nativeFiniteAccelerationRows_varying (y : Mark) (ω : Lift) (hω : ω≠0) :
+theorem nativeFiniteAccelerationRows_varying (y : Mark) («ω» : Lift) (hω : «ω»≠0) :
     ∃ L : Finset (OldLine n), L.card=(31*n+9)/10 ∧ ∀ j∈L,
-      markedIntegerRate (z.oldRows j) ω • nativeFiniteAccelerationRows z y j 1 ≠ 0 ∧
+      markedIntegerRate (z.oldRows j) «ω» • nativeFiniteAccelerationRows z y j 1 ≠ 0 ∧
       HasDerivAt (fun t : ℝ => fourHarmonicAccelerationColumn (markedIntegerAngle (z.oldRows j)
-        (fun k => nativeFiniteTorusAngles y k + ((t * ω k : ℝ) : Real.Angle))))
-        (markedIntegerRate (z.oldRows j) ω • nativeFiniteAccelerationRows z y j 1) 0 := by
-  obtain ⟨L,hL,hcard⟩ := Finset.exists_subset_card_eq (varying_torus_count z.oldRows z.primeTests ω hω)
+        (fun k => nativeFiniteTorusAngles y k + ((t * «ω» k : ℝ) : Real.Angle))))
+        (markedIntegerRate (z.oldRows j) «ω» • nativeFiniteAccelerationRows z y j 1) 0 := by
+  obtain ⟨L,hL,hcard⟩ := Finset.exists_subset_card_eq (varying_torus_count z.oldRows z.primeTests «ω» hω)
   refine ⟨L,hcard,?_⟩
   intro j hj
-  have hr : markedIntegerRate (z.oldRows j) ω ≠ 0 := (Finset.mem_filter.mp (hL hj)).2
+  have hr : markedIntegerRate (z.oldRows j) «ω» ≠ 0 := (Finset.mem_filter.mp (hL hj)).2
   exact ⟨smul_ne_zero hr ((nativeFiniteAccelerationRows_independent z y j).ne_zero 1),
-    nativeFiniteAccelerationRows_deriv z y j ω⟩
+    nativeFiniteAccelerationRows_deriv z y j «ω»⟩
 
 variable [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -126,8 +128,11 @@ private theorem native_velocity_real_smooth :
   have ht (s : ℝ) : (2 : ℕ) • (s : Real.Angle)=((2*s : ℝ) : Real.Angle) := by
     rw [← Real.Angle.coe_nsmul,two_nsmul,two_mul]
   have hraw : ContDiff ℝ ∞ (fun t : ℝ => fourHarmonicVelocity (t : Real.Angle)) := by
-    simpa only [fourHarmonicVelocity,ht,Real.Angle.cos_coe,Real.Angle.sin_coe,v,Function.comp_def] using
-      (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 4 => ℝ)).symm.contDiff.comp hv
+    have heq : (fun t : ℝ => fourHarmonicVelocity (t : Real.Angle)) =
+        (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 4 => ℝ)).symm ∘ v := by
+      funext t; ext i; fin_cases i <;> simp [fourHarmonicVelocity, ht, Real.Angle.cos_coe, Real.Angle.sin_coe, v]
+    rw [heq]
+    exact (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 4 => ℝ)).symm.contDiff.comp hv
   exact accelerationEnergyCoordinates.toContinuousLinearEquiv.contDiff.comp hraw
 
 theorem nativeFiniteAccelerationRows_smooth (j : OldLine n) (k : Fin 2) :
@@ -166,11 +171,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] {n : ℕ} {pos : 0<n}
 
-variable (D : NativeInventory I M n pos) {Nmin : Fin 2 → ℕ} (z : NativeInteger n pos Nmin)
+variable («D» : NativeInventory I M n pos) {Nmin : Fin 2 → ℕ} (z : NativeInteger n pos Nmin)
     {lo hi : ℝ}
 
 local notation "Mark" => HeldChartMark E (n/20)
-local notation "Atlas" => NativeCompactMarkAtlas D.atlas n lo hi
+local notation "Atlas" => NativeCompactMarkAtlas «D».atlas n lo hi
 local notation "Paid" => PaidMark n M lo hi
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 
@@ -198,7 +203,7 @@ theorem native_finite_terminalFourierVector {Y : Type*} [AddCommGroup Y] [Module
     C j (nativeFiniteAccelerationRows z y j 0)=
       NativeStress.terminalFourierVector z C (T.decode i y).2.1 j := by
   change C j (fourHarmonicAccelerationColumn (nativeFiniteMarkedAngle z y j))=_
-  rw [(native_finite_acceleration_chart D z T i).2.2.2.2 y hy j] <;> rfl
+  rw [(native_finite_acceleration_chart «D» z T i).2.2.2.2 y hy j] <;> rfl
 
 /-- Equality of both readings on overlaps follows from the paid torus
 mark, including pairs of representatives at opposite angle endpoints. -/
@@ -208,34 +213,34 @@ theorem native_finite_acceleration_overlap (T : Atlas) (i i' : T.ids)
       nativeFiniteAccelerationRows z y j=nativeFiniteAccelerationRows z v j := by
   intro j
   have he : nativeFiniteMarkedAngle z y j=nativeFiniteMarkedAngle z v j := by
-    rw [(native_finite_acceleration_chart D z T i).2.2.2.2 y hy j,
-      (native_finite_acceleration_chart D z T i').2.2.2.2 v hv j,hp]
+    rw [(native_finite_acceleration_chart «D» z T i).2.2.2.2 y hy j,
+      (native_finite_acceleration_chart «D» z T i').2.2.2.2 v hv j,hp]
   exact ⟨he,by unfold nativeFiniteAccelerationRows; rw [he]⟩
 
 /-- For a material mark the phase in a core is the installed optional
 scalar divided by its actual phase scale. -/
-theorem native_finite_acceleration_material_angle (raw : D.Inputs → M → ℝ)
+theorem native_finite_acceleration_material_angle (raw : «D».Inputs → M → ℝ)
     (T : Atlas) (i : T.ids) (y : Mark) (hy : y∈T.K i) (s : ℝ)
     (hp : (T.decode i y).2.1=physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s (T.decode i y).1)
     (j : OldLine n) :
-    nativeFiniteMarkedAngle z y j=((installedOptionalScalar D raw z j (T.decode i y).1 / s : ℝ) : Real.Angle) := by
-  rw [(native_finite_acceleration_chart D z T i).2.2.2.2 y hy j,hp]
+    nativeFiniteMarkedAngle z y j=((installedOptionalScalar «D» raw z j (T.decode i y).1 / s : ℝ) : Real.Angle) := by
+  rw [(native_finite_acceleration_chart «D» z T i).2.2.2.2 y hy j,hp]
   exact oldAngle_on_material (fundedTorusAxis n) z raw j s _
 
 /-- Every material mark, at the original pulse and phase scale,
 has a representative carrying all its actual scalar phases at once. -/
-theorem native_finite_acceleration_material_cover (raw : D.Inputs → M → ℝ) (T : Atlas)
+theorem native_finite_acceleration_material_cover (raw : «D».Inputs → M → ℝ) (T : Atlas)
     (x : M) (s : ℝ) (pulse : Icc lo hi) :
     ∃ (i : T.ids) (y : Mark), y∈T.K i ∧
       T.decode i y=(x,physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s x,pulse) ∧
-      ∀ j, nativeFiniteMarkedAngle z y j=((installedOptionalScalar D raw z j x / s : ℝ) : Real.Angle) := by
+      ∀ j, nativeFiniteMarkedAngle z y j=((installedOptionalScalar «D» raw z j x / s : ℝ) : Real.Angle) := by
   let p : Paid := (x,physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s x,pulse)
   obtain ⟨i,y,hy,hp⟩ := T.cover p
   refine ⟨i,y,hy,hp,?_⟩
   intro j
   have phase : (T.decode i y).2.1=physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s
       (T.decode i y).1 := by rw [hp]
-  have ha := native_finite_acceleration_material_angle D z raw T i y hy s phase j
+  have ha := native_finite_acceleration_material_angle «D» z raw T i y hy s phase j
   simpa only [hp,p] using ha
 
 /-- Forget the torus mark when evaluating an actual coefficient field
@@ -244,18 +249,18 @@ def nativeFiniteSlowPoint (T : Atlas) (i : T.ids) (y : Mark) : M × ℝ :=
   ((T.decode i y).1,((T.decode i y).2.2 : ℝ))
 
 theorem nativeFiniteSlowPoint_continuousOn (T : Atlas) (i : T.ids) :
-    ContinuousOn (nativeFiniteSlowPoint D T i) (T.K i) := by
+    ContinuousOn (nativeFiniteSlowPoint «D» T i) (T.K i) := by
   have h := T.decode_continuousOn i
   exact h.fst.prodMk (continuous_subtype_val.comp_continuousOn h.snd.snd)
 
 theorem nativeFiniteSlowPoint_on_core (T : Atlas) (i : T.ids) (y : Mark) (hy : y∈T.K i) :
-    nativeFiniteSlowPoint D T i y=((extChartAt I (T.center i : M)).symm y.1,y.2.2) :=
+    nativeFiniteSlowPoint «D» T i y=((extChartAt I (T.center i : M)).symm y.1,y.2.2) :=
   Prod.ext (T.decode_values i y hy).1 (T.decode_values i y hy).2.2
 
 /-- Projecting the same finite compact atlas to slow inputs covers
 precisely the paid material-pulse slab, including both pulse endpoints. -/
 theorem nativeFiniteSlowPoint_cover (T : Atlas) :
-    (⋃ i : T.ids, nativeFiniteSlowPoint D T i '' T.K i) =
+    (⋃ i : T.ids, nativeFiniteSlowPoint «D» T i '' T.K i) =
       (univ : Set M) ×ˢ Icc lo hi := by
   ext w
   constructor
@@ -273,8 +278,8 @@ theorem nativeFiniteSlowPoint_cover (T : Atlas) :
 /-- All original masks and diagonal contractions can be tested on an
 arbitrary genuine stress. Each diagonal uses the dual of the original
 material chart basis, even when the registered reading basis differs. -/
-theorem native_finite_original_square_read (raw : D.Inputs → M → ℝ)
-    (sf : OldLine n → M → ℝ) (ds : RetainedSite n (D.beforePulse+1) → M → ℝ)
+theorem native_finite_original_square_read (raw : «D».Inputs → M → ℝ)
+    (sf : OldLine n → M → ℝ) (ds : RetainedSite n («D».beforePulse+1) → M → ℝ)
     (b : Basis (Fin n) ℝ E) (hr : ∀ l, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw l))
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
     (db : Basis (Fin n) ℝ X) (T : Atlas) (i : T.ids) (y : Mark) (hy : y∈T.K i)
@@ -282,32 +287,33 @@ theorem native_finite_original_square_read (raw : D.Inputs → M → ℝ)
     let c := T.center i
     let p := T.decode i y
     let hx := (T.K_point i y hy).1
-    let β := nativeChartTerminalLabel D raw z b (c : M) db y.1
-    let mask := nativeChartTerminalMask D (c : M) sf ds y.1
+    let β := nativeChartTerminalLabel «D» raw z b (c : M) db y.1
+    let mask := nativeChartTerminalMask «D» (c : M) sf ds y.1
     mask j * measuredSquareRow db (β j) q=
-      installedOptionalMask D sf ds j p.1 * NativeStress.originalSquare (I := I) p.1
-        (NativeStress.terminalCovector D raw z p.1 j) ((NativeStress.originalStressCoordinates b hx).symm q) := by
+      installedOptionalMask «D» sf ds j p.1 * NativeStress.originalSquare (I := I) p.1
+        (NativeStress.terminalCovector «D» raw z p.1 j) ((NativeStress.originalStressCoordinates b hx).symm q) := by
   intro c p hx β mask
   have hxy : extChartAt I (c : M) p.1=y.1 := (T.K_point i y hy).2.1
-  have hm := nativeChartTerminalMask_at_point D (c : M) sf ds p.1 hx
+  have hm := nativeChartTerminalMask_at_point «D» (c : M) sf ds p.1 hx
   rw [hxy] at hm
-  have hc := nativeChartTerminalCoordinates_at_point D raw z b (c : M) hr p.1 hx j
-  rw [physicalCovectorBasis_read,hxy] at hc
-  let η := NativeStress.terminalCovector D raw z p.1 j
+  have hc := nativeChartTerminalCoordinates_at_point «D» raw z b (c : M) hr p.1 hx j
+  erw [physicalCovectorBasis_read (X := E)] at hc
+  rw [hxy] at hc
+  let η := NativeStress.terminalCovector «D» raw z p.1 j
   have hd : db.equivFun (β j)=(NativeStress.materialCoframe b hx).equivFun η := by
-    rw [show db.equivFun (β j)=nativeChartTerminalCoordinates D raw z b (c : M) y.1 j from
-      nativeChartTerminalLabel_coordinates D raw z b (c : M) db y.1 j,hc]
+    rw [show db.equivFun (β j)=nativeChartTerminalCoordinates «D» raw z b (c : M) y.1 j from
+      nativeChartTerminalLabel_coordinates «D» raw z b (c : M) db y.1 j,hc]
     funext k
     exact (NativeStress.materialCoframe_repr b hx η k).symm
-  change nativeChartTerminalMask D (c : M) sf ds y.1 j * measuredSquareRow db (β j) q=_
+  change nativeChartTerminalMask «D» (c : M) sf ds y.1 j * measuredSquareRow db (β j) q=_
   rw [hm,NativeStress.originalStressCoordinates_square,materialSquareRow_apply,
     measuredSquareRow_apply,pencilStressReading_apply,hd]
 
 /-- The finite chart expression gives the complete original linear
 Fourier residual. Every term uses the actual installed mask, its
 original stress diagonal, and the first of the same two angular rows. -/
-theorem native_finite_original_fourier_residual (raw : D.Inputs → M → ℝ)
-    (sf : OldLine n → M → ℝ) (ds : RetainedSite n (D.beforePulse+1) → M → ℝ)
+theorem native_finite_original_fourier_residual (raw : «D».Inputs → M → ℝ)
+    (sf : OldLine n → M → ℝ) (ds : RetainedSite n («D».beforePulse+1) → M → ℝ)
     (b : Basis (Fin n) ℝ E) (hr : ∀ l, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw l))
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
     {Y : Type*} [AddCommGroup Y] [Module ℝ Y]
@@ -316,23 +322,23 @@ theorem native_finite_original_fourier_residual (raw : D.Inputs → M → ℝ)
     let c := T.center i
     let p := T.decode i y
     let hx := (T.K_point i y hy).1
-    let β := nativeChartTerminalLabel D raw z b (c : M) db y.1
-    let mask := nativeChartTerminalMask D (c : M) sf ds y.1
+    let β := nativeChartTerminalLabel «D» raw z b (c : M) db y.1
+    let mask := nativeChartTerminalMask «D» (c : M) sf ds y.1
     (∑ j, (mask j * measuredSquareRow db (β j) q) • C j (nativeFiniteAccelerationRows z y j 0))=
-      NativeStress.originalFourierResidual D raw z sf ds p.1 C p.2.1
+      NativeStress.originalFourierResidual «D» raw z sf ds p.1 C p.2.1
         ((NativeStress.originalStressCoordinates b hx).symm q) := by
   intro c p hx β mask
   rw [NativeStress.originalFourierResidual_apply]
   apply Finset.sum_congr rfl
   intro j _
-  have hs := native_finite_original_square_read D z raw sf ds b hr db T i y hy j q
-  have hv := native_finite_terminalFourierVector D z T i y hy C j
+  have hs := native_finite_original_square_read «D» z raw sf ds b hr db T i y hy j q
+  have hv := native_finite_terminalFourierVector «D» z T i y hy C j
   exact congrArg₂ (fun (t : ℝ) (v : Y) => t • v) hs hv
 
 /-- On a primitive symmetric tensor this is exactly the original
 residual matrix column. No division by its mask or by its score occurs. -/
-theorem native_finite_original_residual_primitive (raw : D.Inputs → M → ℝ)
-    (sf : OldLine n → M → ℝ) (ds : RetainedSite n (D.beforePulse+1) → M → ℝ)
+theorem native_finite_original_residual_primitive (raw : «D».Inputs → M → ℝ)
+    (sf : OldLine n → M → ℝ) (ds : RetainedSite n («D».beforePulse+1) → M → ℝ)
     (b : Basis (Fin n) ℝ E) (hr : ∀ l, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw l))
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
     {Y : Type*} [AddCommGroup Y] [Module ℝ Y]
@@ -341,13 +347,13 @@ theorem native_finite_original_residual_primitive (raw : D.Inputs → M → ℝ)
     let c := T.center i
     let p := T.decode i y
     let hx := (T.K_point i y hy).1
-    let β := nativeChartTerminalLabel D raw z b (c : M) db y.1
-    let mask := nativeChartTerminalMask D (c : M) sf ds y.1
+    let β := nativeChartTerminalLabel «D» raw z b (c : M) db y.1
+    let mask := nativeChartTerminalMask «D» (c : M) sf ds y.1
     (∑ j, originalMaskedSquareEntry db β mask j h • C j (nativeFiniteAccelerationRows z y j 0))=
-      NativeStress.residualPrimitiveColumn D raw z sf ds b hx C p.2.1 h := by
+      NativeStress.residualPrimitiveColumn «D» raw z sf ds b hx C p.2.1 h := by
   intro c p hx β mask
-  exact (native_finite_original_fourier_residual D z raw sf ds b hr db T i y hy C (Pi.single h 1)).trans
-    (NativeStress.originalPrimitive_residual D raw z sf ds b hx C p.2.1 h)
+  exact (native_finite_original_fourier_residual «D» z raw sf ds b hr db T i y hy C (Pi.single h 1)).trans
+    (NativeStress.originalPrimitive_residual «D» raw z sf ds b hx C p.2.1 h)
 
 /-- Reading after any actual angular displacement uses the derivative
 of the original coefficient vector. This records the physical velocity
@@ -355,15 +361,17 @@ along the torus even where that particular character has zero rate. -/
 theorem native_finite_terminalFourierVector_deriv {Y : Type*}
     [NormedAddCommGroup Y] [NormedSpace ℝ Y] (T : Atlas) (i : T.ids)
     (y : Mark) (hy : y∈T.K i) (C : OldLine n → FourEnergy →L[ℝ] Y)
-    (j : OldLine n) (ω : Fin (n/20) → ℝ) :
+    (j : OldLine n) («ω» : Fin (n/20) → ℝ) :
     let p := T.decode i y
     HasDerivAt (fun t : ℝ => NativeStress.terminalFourierVector z (fun l => (C l).toLinearMap)
-      (fun k => p.2.1 k + ((t * ω k : ℝ) : Real.Angle)) j)
-      (markedIntegerRate (z.oldRows j) ω • C j (nativeFiniteAccelerationRows z y j 1)) 0 := by
+      (fun k => p.2.1 k + ((t * «ω» k : ℝ) : Real.Angle)) j)
+      (markedIntegerRate (z.oldRows j) «ω» • C j (nativeFiniteAccelerationRows z y j 1)) 0 := by
   intro p
   have ha : p.2.1=nativeFiniteTorusAngles y := (T.decode_values i y hy).2.1
   rw [ha]
-  have h := (C j).hasFDerivAt.comp_hasDerivAt 0 (nativeFiniteAccelerationRows_deriv z y j ω)
+  have h := (C j).hasFDerivAt.comp_hasDerivAt 0 (nativeFiniteAccelerationRows_deriv z y j «ω»)
+  change HasDerivAt (fun t : ℝ => C j (fourHarmonicAccelerationColumn
+    (markedIntegerAngle (z.oldRows j) (fun k => nativeFiniteTorusAngles y k + ((t * «ω» k : ℝ) : Real.Angle))))) _ 0
   simpa only [Function.comp_def,map_smul] using h
 
 /-- The actual harmonic cosine and sine coefficients form precisely
@@ -384,22 +392,22 @@ theorem native_finite_original_trigWave {Y : Type*} [NormedAddCommGroup Y] [Inne
     let p := T.decode i y
     wave α.toReal=B (nativeFiniteAccelerationRows z y j 0) ∧
       HasDerivAt wave (B (nativeFiniteAccelerationRows z y j 1)) α.toReal ∧
-      ∀ ω : Fin (n/20) → ℝ, HasDerivAt (fun s : ℝ => wave
-        (markedIntegerAngle (z.oldRows j) (fun k => p.2.1 k + ((s*ω k : ℝ) : Real.Angle))).toReal)
-        (markedIntegerRate (z.oldRows j) ω • B (nativeFiniteAccelerationRows z y j 1)) 0 := by
+      ∀ «ω» : Fin (n/20) → ℝ, HasDerivAt (fun s : ℝ => wave
+        (markedIntegerAngle (z.oldRows j) (fun k => p.2.1 k + ((s*«ω» k : ℝ) : Real.Angle))).toReal)
+        (markedIntegerRate (z.oldRows j) «ω» • B (nativeFiniteAccelerationRows z y j 1)) 0 := by
   intro B cosCols sinCols wave α p
   obtain ⟨hv,hd,hline⟩ := trigWave_decoded_fourHarmonicAcceleration B
   have he : α=markedIntegerAngle (z.oldRows j) p.2.1 :=
-    (native_finite_acceleration_chart D z T i).2.2.2.2 y hy j
+    (native_finite_acceleration_chart «D» z T i).2.2.2.2 y hy j
   have h₀ : wave α.toReal=B (fourHarmonicAccelerationColumn α) := by
     simpa only [Real.Angle.coe_toReal] using hv α.toReal
   have h₁ : HasDerivAt wave (B (fourHarmonicAccelerationVelocity α)) α.toReal := by
     simpa only [Real.Angle.coe_toReal] using hd α.toReal
   refine ⟨h₀,h₁,?_⟩
-  intro ω
-  change HasDerivAt _ (markedIntegerRate (z.oldRows j) ω • B (fourHarmonicAccelerationVelocity α)) 0
+  intro «ω»
+  change HasDerivAt _ (markedIntegerRate (z.oldRows j) «ω» • B (fourHarmonicAccelerationVelocity α)) 0
   rw [he]
-  exact hline (z.oldRows j) p.2.1 ω
+  exact hline (z.oldRows j) p.2.1 «ω»
 
 end NativeChart
 
