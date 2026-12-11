@@ -167,14 +167,14 @@ theorem read_faces {r k t : ℕ} (A : Brr r k t) :
 theorem read_target {r k t : ℕ} (j : ℕ) (A : Brr r k t) :
     targetBoundary τ «G» N j (lifted A)=lifted (targetBoundary υ U K j A) := by
   funext v
-  simp only [targetBoundary,read,Category.assoc,HomologicalComplex.Hom.comm]
+  simp only [targetBoundary,read,Category.assoc,HomologicalComplex.Hom.comm] <;> rfl
 
 theorem read_source {r k t : ℕ} (j : ℕ) (A : Brr r k t) :
     sourceBoundary τ «G» N j (lifted A)=lifted (sourceBoundary υ U K j A) := by
   funext v
   change _ ≫ _ ≫ _ ≫ _=_ ≫ (_ ≫ _) ≫ _
   simp only [Category.assoc]
-  rw [← Category.assoc,← (s₀ (v 0)).comm j k,Category.assoc]
+  rw [← Category.assoc,← (s₀ (v 0)).comm j k,Category.assoc] <;> rfl
 
 theorem read_add {r k t : ℕ} (A B : Brr r k t) :
     lifted (A+B)=lifted A+lifted B := by
