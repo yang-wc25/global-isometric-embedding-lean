@@ -1,0 +1,89 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-1797008625066",
+  "timestamp_utc": "2026-12-11T17:04:23Z",
+  "commit_sha": "f6dbfd3dc54cce6c0b13705f4f5b51ed9bb5f117",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 12,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NormalSimplexChains"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.NormalChains.Standard",
+    "CriticalEmbedding.Coefficients.NormalChains.modelSimplex",
+    "CriticalEmbedding.Coefficients.NormalChains.simplexArrow",
+    "CriticalEmbedding.Coefficients.NormalChains.simplexArrow_post",
+    "CriticalEmbedding.Coefficients.NormalChains.post_model",
+    "CriticalEmbedding.Coefficients.NormalChains.standardContraction",
+    "CriticalEmbedding.Coefficients.NormalChains.deletedNormal",
+    "CriticalEmbedding.Coefficients.NormalChains.NormalTube",
+    "CriticalEmbedding.Coefficients.NormalChains.ModelChain",
+    "CriticalEmbedding.Coefficients.NormalChains.tubeArrow",
+    "CriticalEmbedding.Coefficients.NormalChains.tubeArrow_comp",
+    "CriticalEmbedding.Coefficients.NormalChains.tubeArrow_project",
+    "CriticalEmbedding.Coefficients.NormalChains.standardProjectionIso",
+    "CriticalEmbedding.Coefficients.NormalChains.lift",
+    "CriticalEmbedding.Coefficients.NormalChains.lift_atom",
+    "CriticalEmbedding.Coefficients.NormalChains.lift_natural",
+    "CriticalEmbedding.Coefficients.NormalChains.modelBoundary",
+    "CriticalEmbedding.Coefficients.NormalChains.modelBoundary_faces",
+    "CriticalEmbedding.Coefficients.NormalChains.lift_boundary",
+    "CriticalEmbedding.Coefficients.NormalChains.firstCycle",
+    "CriticalEmbedding.Coefficients.NormalChains.project_first",
+    "CriticalEmbedding.Coefficients.NormalChains.first_closed",
+    "CriticalEmbedding.Coefficients.NormalChains.first_filling",
+    "CriticalEmbedding.Coefficients.NormalChains.initial",
+    "CriticalEmbedding.Coefficients.NormalChains.higher_filling",
+    "CriticalEmbedding.Coefficients.NormalChains.advance",
+    "CriticalEmbedding.Coefficients.NormalChains.sequence",
+    "CriticalEmbedding.Coefficients.NormalChains.fundamental",
+    "CriticalEmbedding.Coefficients.NormalChains.fundamental_boundary",
+    "CriticalEmbedding.Coefficients.NormalChains.fundamental_read",
+    "CriticalEmbedding.Coefficients.NormalChains.fundamental_zero",
+    "CriticalEmbedding.Coefficients.NormalChains.product_chain_boundary"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NormalSimplexChains.lean": {
+      "bytes": 15037,
+      "git_blob_sha": "5c34f21e028125753a83d4444b7ed59f82f7b111"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NormalSimplexChains",
+      "exit_code": 1,
+      "duration_sec": 11.96,
+      "output_bytes": 1068918
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 48.43
+}
