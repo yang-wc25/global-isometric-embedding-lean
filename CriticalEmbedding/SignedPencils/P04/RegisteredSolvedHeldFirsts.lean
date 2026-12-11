@@ -96,6 +96,7 @@ theorem registered_solved_recipe_first {X : Type*} {m k q p rest : ℕ}
       change names a = Sum.inl (rows ⟨a,ordinary⟩) at slot
       rw [show names a = Sum.inl i from names.apply_symm_apply _] at slot
       exact (Sum.inl.inj slot).symm
+    simp only [registeredFundedPosition, Fin.lastCases_castSucc]
     change (if hk : f.kind a=.ordinary then _ else _) = _
     rw [dif_pos ordinary,index]
     exact registered_solved_column_first b g (point y) i.castSucc
