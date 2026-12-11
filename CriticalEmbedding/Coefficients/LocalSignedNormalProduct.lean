@@ -36,7 +36,11 @@ theorem weight_at {k : ℕ} (σ : Simplex X k) (v : Domain k) :
     ((TopCat.toSSetObjEquiv X _ σ).continuous.comp (slide.continuous.comp (continuous_id.prodMk continuous_const))))
   have h := ((IsLocallyConstant.iff_continuous z).mpr co).apply_eq_of_preconnectedSpace 0 1
   change (χ (TopCat.toSSetObjEquiv X _ σ (slide (0,v)))).val=(χ (TopCat.toSSetObjEquiv X _ σ (slide (1,v)))).val at h
-  simpa only [slide.map_zero_left,slide.map_one_left] using h
+  let readAt (u : Domain k) := (χ (TopCat.toSSetObjEquiv X _ σ u)).val
+  have atZero : slide (0,v) = (Convexity.StdSimplex.single (0 : Fin (k+1)) : Domain k) :=
+    slide.map_zero_left v
+  have atOne : slide (1,v) = v := slide.map_one_left v
+  exact (congrArg readAt atZero).symm.trans (h.trans (congrArg readAt atOne))
 
 theorem weight_face {k : ℕ} (σ : Simplex X (k+1)) (i : Fin (k+2)) :
     weight χ ((TopCat.toSSet.obj X).δ i σ)=weight χ σ := by
