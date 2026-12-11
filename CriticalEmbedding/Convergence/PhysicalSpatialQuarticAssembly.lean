@@ -142,7 +142,9 @@ theorem SpatialQuarticHistory.componentWeights (history : History) {K₀ E₀ : 
   let W : Fin 4 → QuarticWeight n M :=
     ![U.weight,B.weight,C.weight,(history.fourth.output j β u).weight]
   let paid := history.feedbackHistory j β u site phase wave r m inverse rawCost box U cover primary rfl many
-  have narrow (i : Fin 3) (V Z : Weight) (st : stage i V Z)
+  have narrow (i : Fin 3) (V Z : Weight)
+      (st : MixedStageInput (Cut := I) (q := q) j β u L (buf i) (c i)
+        (quarticFeedbackBase m d i) d U V Z i cover)
       (priorB : 1 ≤ i.val → (L).uses V ((L).forcing U U U 0))
       (priorC : 2 ≤ i.val → (L).uses Z ((L).forcing U V U 1)) :
       QuarticComponentSolve (L).chart (L).obs i.succ (mixedLowerForcing (L).demand U.weight V.weight Z.weight i)
