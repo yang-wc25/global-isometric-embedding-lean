@@ -86,6 +86,25 @@ private theorem incidence_coordinates_of_vertical
   apply (inChart _ (H.chart.map_target ht)).mpr
   rw [H.chart.right_inv ht]
 
+private theorem assemble_incidence_chart
+    {E P F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    {n : ℕ} (hn : 100≤n) (p : P) (k : ProjectorModel n (n-1))
+    (S : F → (E×P)×ProjectorModel n (n-1) → (Fin (2*n-1) → ℝ))
+    (I : Set ((E×P)×ProjectorModel n (n-1))) (inc : ((0,p),k)∈I)
+    (data : ∃ fr O, IsOpen O ∧ ((0,p),k)∈O ∧ ContDiffOn ℝ ∞ (S fr) O ∧
+      (∀ q∈O,S fr q=0 ↔ q∈I) ∧
+      Surjective (fderiv ℝ (fun v : E => S fr ((v,p),k)) 0)) :
+    let q₀ : (E×P)×ProjectorModel n (n-1) := ((0,p),k)
+    ∃ fr O, ∃ H : ResidualCoordinates (S fr) q₀ O,
+      IsOpen O ∧ Surjective (fderiv ℝ (fun v : E => S fr ((v,p),k)) 0) ∧
+      Module.finrank ℝ (fderiv ℝ (S fr) q₀).toLinearMap.ker+(n+1-n/20)=Module.finrank ℝ (E×P) ∧
+      (∀ q∈H.chart.source,q∈I ↔ (H.chart q).2=0) ∧
+      (∀ t,(t,0)∈H.chart.target → H.chart.symm (t,0)∈I) := by
+  obtain ⟨fr,O,op,hq,sm,he,hv⟩ := data
+  exact ⟨fr,O,incidence_coordinates_of_vertical (E := E) (P := P)
+    hn p k (S fr) O I op hq inc sm he hv⟩
+
 private theorem nonpolar_projection_cover {X L Y : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup L] [NormedSpace ℝ L]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y]
@@ -297,7 +316,6 @@ private theorem nonpolar_chart_open (hR : ∀ i,0<R i) :
   exact isOpen_nonpolar_chart z.oldRows l angle (fun q : Joint => Rep q.1.1) hl
     (fun q => chartLeft_ne basis idx.pivot q.2.2) hr ha
 
-set_option diagnostics true in
 private theorem nonpolar_chart_smooth
     (hR : ∀ i,0<R i) (fr : Fr) (U : Set Host)
     (smooth : ∀ j,ContDiffOn ℝ ∞ (fr j) U)
@@ -311,7 +329,6 @@ private theorem nonpolar_chart_smooth
     idx.pivot hR fr U smooth read
   exact sm.comp hpin.contDiffOn (fun _ h => h)
 
-set_option diagnostics true in
 private theorem nonpolar_chart_vertical_onto
     (hn : 100≤n) (hR : ∀ i,0<R i) (fr : Fr) (p : P) (k : Model)
     (sp : ∀ t : Finset (OldLine n),t.card=(31*n+9)/10 →
@@ -341,27 +358,29 @@ private theorem nonpolar_chart_vertical_onto
       (angular_column_nonzero z.oldRows _) (Offset fr k.1 left (pol p)) j cost cap κ' hk' floor (fun i _ => nonpolar i)
 
 set_option diagnostics true in
-set_option maxHeartbeats 4600000 in
-/-- At every nonpolar marked point, all of the original first equations
-are independent on the sphere variables. The zero set in the genuine
-marked incidence is precisely the tangent-coordinate slice. -/
-theorem nonpolar_incidence_coordinates (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+set_option maxHeartbeats 3200000 in
+private theorem nonpolar_regular_data (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
       (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
     (hn : 100≤n) (hR : ∀ i,0<R i) (κ : ℝ)
     (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
       (code := code) «D» raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i)) (hsol : ContMDiff I₀ 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sols)
     (p : P) (k : Model) (mem : ((0,p),k)∈InChart) :
-    let q₀ : Joint := ((0,p),k)
-    let cod := n+1-n/20
-    ∃ (fr : Fr) (O : Set Joint) (H : ResidualCoordinates (Eqn fr) q₀ O),
-      IsOpen O ∧ Surjective (fderiv ℝ (fun v : Tg => Eqn fr ((v,p),k)) 0) ∧
-      Module.finrank ℝ (fderiv ℝ (Eqn fr) q₀).toLinearMap.ker+cod=Module.finrank ℝ (Tg×P) ∧
-      (∀ q∈H.chart.source,q∈InChart ↔ (H.chart q).2=0) ∧
-      (∀ t,(t,0)∈H.chart.target → H.chart.symm (t,0)∈InChart) := by
-  intro q₀ cod
-  obtain ⟨U,openU,atU,_,fr,smooth,ker,read,_,spans,_⟩ :=
-    frames x x (mem_extChartAt_source (I := I₀) x) k.1 s
+    ∃ (fr : Fr) (O : Set Joint),
+      IsOpen O ∧ ((0,p),k)∈O ∧ ContDiffOn ℝ ∞ (Eqn fr) O ∧
+      (∀ q∈O,Eqn fr q=0 ↔ q∈InChart) ∧
+      Surjective (fderiv ℝ (fun v : Tg => Eqn fr ((v,p),k)) 0) := by
+  let q₀ : Joint := ((0,p),k)
+  have localFrame := frames x x (mem_extChartAt_source (I := I₀) x) k.1 s
+  let U : Set Host := localFrame.choose
+  have openU : IsOpen U := localFrame.choose_spec.1
+  have atU : yAt k.1 ∈ U := localFrame.choose_spec.2.1
+  have here := localFrame.choose_spec.2.2.2
+  let fr : Fr := here.choose
+  have smooth : ∀ j,ContDiffOn ℝ ∞ (fr j) U := here.choose_spec.1
+  have ker := here.choose_spec.2.1
+  have read : ∀ i,ContDiffOn ℝ ∞ (Row fr i) U := here.choose_spec.2.2.1
+  have spans := here.choose_spec.2.2.2.2.1
   let S := Eqn fr
   let foot (q : Joint) := yAt q.2.1
   let active : Set Joint := {q | ∀ i,Rep q.1.1 i-(Chart q.2).val.2.2 i (Rep q.1.1 i)≠0}
@@ -384,8 +403,31 @@ theorem nonpolar_incidence_coordinates (metric : ContMDiffRiemannianMetric 𝓘(
     nonpolar_chart_vertical_onto (M := M) (n := n) (f := f)
       «D» raw z sf ds x s c b R a basis pol idx hn hR fr p k
       (fun t ht => spans t ht.ge) mem.2.1
-  exact ⟨fr,O,incidence_coordinates_of_vertical (E := Tg) (P := P) hn p k S O InChart
-    openO center mem sm rootEq verticalOnto⟩
+  exact ⟨fr,O,openO,center,sm,rootEq,verticalOnto⟩
+
+set_option diagnostics true in
+set_option maxHeartbeats 4600000 in
+/-- At every nonpolar marked point, all of the original first equations
+are independent on the sphere variables. The zero set in the genuine
+marked incidence is precisely the tangent-coordinate slice. -/
+theorem nonpolar_incidence_coordinates (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+    (hn : 100≤n) (hR : ∀ i,0<R i) (κ : ℝ)
+    (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) «D» raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
+    (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i)) (hsol : ContMDiff I₀ 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sols)
+    (p : P) (k : Model) (mem : ((0,p),k)∈InChart) :
+    let q₀ : Joint := ((0,p),k)
+    let cod := n+1-n/20
+    ∃ (fr : Fr) (O : Set Joint) (H : ResidualCoordinates (Eqn fr) q₀ O),
+      IsOpen O ∧ Surjective (fderiv ℝ (fun v : Tg => Eqn fr ((v,p),k)) 0) ∧
+      Module.finrank ℝ (fderiv ℝ (Eqn fr) q₀).toLinearMap.ker+cod=Module.finrank ℝ (Tg×P) ∧
+      (∀ q∈H.chart.source,q∈InChart ↔ (H.chart q).2=0) ∧
+      (∀ t,(t,0)∈H.chart.target → H.chart.symm (t,0)∈InChart) := by
+  exact assemble_incidence_chart (E := Tg) (P := P) (F := Fr) hn p k Eqn InChart mem
+    (nonpolar_regular_data (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε
+      x s c b R a basis pol idx metric hn hR κ frames hf hsol p k mem)
 
 /-- In coordinates of the actual incidence each exceptional image costs
 at least n+6-c dimensions, for both the small and enlarged polynomial
