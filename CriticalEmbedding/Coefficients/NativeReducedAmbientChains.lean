@@ -160,8 +160,13 @@ theorem augmentation_exact (X : TopCat.{u}) (fill : DiskExtensions d X) (pos : 0
 theorem transport_extensions {A B : Type*} [TopologicalSpace A] [TopologicalSpace B] (h : A ≃ₜ B)
     (fill : DiskExtensions d A) : DiskExtensions d B := by
   intro m fee f
-  obtain ⟨F,side⟩ := fill m fee (h.symm.toContinuousMap.comp f)
-  exact ⟨h.toContinuousMap.comp F,fun s => (congrArg h (side s)).trans (h.apply_symm_apply _)⟩
+  let back : C(B,A) := ⟨h.symm,h.symm.continuous⟩
+  let forward : C(A,B) := ⟨h,h.continuous⟩
+  obtain ⟨F,side⟩ := fill m fee (back.comp f)
+  refine ⟨forward.comp F,?_⟩
+  intro s
+  change h (F (diskPoint s)) = f s
+  exact (congrArg h (side s)).trans (h.apply_symm_apply (f s))
 
 /-- The construction respects an arbitrary small presentation of the real
 space. Its zero-degree assertion is the augmented chain exactness, and its
