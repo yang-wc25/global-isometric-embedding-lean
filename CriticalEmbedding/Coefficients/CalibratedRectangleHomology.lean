@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.PrimitiveSheetCoordinates
 import CriticalEmbedding.Coefficients.CostalkVertexOperators
+import CriticalEmbedding.Coefficients.NormalSlicePatches
 
 /-! The pointwise costalk-calibrated operator on a complete split
 normal rectangle has the same induced map as its geometrically
@@ -7,11 +8,13 @@ oriented integral normal product. -/
 
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.CalibratedRectangleHomology
 
 open Set Filter Function CategoryTheory CategoryTheory.Limits HomologicalComplex
 open FlagStarRows.ClosedIncidence NormalHomologyCostalk NormalSlicePatches
-  ResidualHomologyPatch IntegralOrientationCover OriginalNormalProductComparison
+  ResidualHomologyPatch ResidualPatchOrientation IntegralOrientationCover OriginalNormalProductComparison
   SignedNormalChainComparison SingularSubdivision.Realization SignedSingular NormalChains
   LocalRelativeHomology SingularChainComparison NormalProductHomology NormalCycleTruncation
 
@@ -49,11 +52,13 @@ theorem readSheet_flip (x : X) : χ (τ x)=flip (χ x) := by
   exact (congrArg num (odd x)).trans ((num).map_neg (v x))
 
 local notation "anti" => readSheet_flip H G good i R τ c pos b v prim co odd
-local notation "fix" => (fun x => congrArg Prod.fst (de x))
+local notation "fix" => (fun x : X => by
+  change (e (τ x)).1 = (e x).1
+  rw [de])
 local notation "dim" => (show Module.finrank ℝ Y=c by simpa using Module.finrank_eq_card_basis b)
 local notation "prod₀" => original H G good τ π χ fix anti c pos dim ((AddEquiv.symm ν) 1) i.hr i.box
 
-include round free in
+include round free de in
 /-- Compare the given operator, with its actual values in the original
 pair, to the true normal product after realizing the coordinate chart. -/
 def compare (A : Operator τ c P)
@@ -73,7 +78,7 @@ def compare (A : Operator τ c P)
       exact read_vertex H G good τ π χ fix anti c pos dim ((ν).symm 1) i.hr i.box σ
     change num (v w)=ν ((fullIso H G good i.s i.r i.hs i.hr i.box c).hom
       ((integral c).map R.inv ((integral c).map R.hom z)))
-    rw [cancel,normal,map_zsmul,AddEquiv.apply_symm_apply,zsmul_eq_mul,mul_one] <;> rfl
+    rw [cancel,normal,map_zsmul,AddEquiv.apply_symm_apply,zsmul_eq_mul,mul_one,Int.cast_id] <;> rfl
   · intro k
     exact IsZero.of_iso (NormalHomologyDegrees.original_off Y c pos dim _ (by omega))
       ((integral (c+k+1)).mapIso R.symm ≪≫ fullIso H G good i.s i.r i.hs i.hr i.box (c+k+1))
