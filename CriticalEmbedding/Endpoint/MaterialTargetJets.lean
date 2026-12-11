@@ -34,6 +34,8 @@ through originalTransferDemand.
 noncomputable section
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2200000
+set_option synthInstance.maxHeartbeats 240000
 
 open Set Filter Function MeasureTheory Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
 open scoped ContDiff Topology BigOperators Classical
@@ -76,8 +78,12 @@ theorem deriv_kernel_zero_neg_offset_of_even (ξ : E n →L[ℝ] ℝ) (a b : E n
     funext d
     simpa only [g, neg_neg] using kernel_neg_width_neg_offset_of_even ξ a b ha hb da db (-d) y u v
   have reg : DifferentiableAt ℝ g (-(0:ℝ)) := by
-    dsimp only [g, kernel, realRow, imagRow]
-    fun_prop
+    have rr (w : E n) : DifferentiableAt ℝ (fun d : ℝ => d • envelopeRow a y w - ξ w • b y) (-(0:ℝ)) := by
+      fun_prop
+    have ii (w : E n) : DifferentiableAt ℝ (fun d : ℝ => d • envelopeRow b y w + ξ w • a y) (-(0:ℝ)) := by
+      fun_prop
+    exact (differentiableAt_const (1 / 2 * Real.exp (-‖y‖^2))).mul
+      (((rr u).inner ℝ (rr v)).add ((ii u).inner ℝ (ii v)))
   have reflected : HasDerivAt (fun d : ℝ ↦ g (-d)) (deriv g (-(0:ℝ)) * (-1)) 0 :=
     reg.hasDerivAt.comp (0:ℝ) (hasDerivAt_id (0:ℝ)).neg
   rw [same]
@@ -94,6 +100,10 @@ open CriticalEmbedding.Phase1 Convergence Convergence.Smoothing Correction.Phase
 open CriticalEmbedding.NewBatch09 Installation.NativeAccelerationJets
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+@[reducible] private local instance mtjChartFormNorm (n : ℕ) : NormedAddCommGroup (ChartForm (E n)) :=
+  inferInstanceAs (NormedAddCommGroup (E n →L[ℝ] StrongDual ℝ (E n)))
+@[reducible] private local instance mtjChartFormSpace (n : ℕ) : NormedSpace ℝ (ChartForm (E n)) :=
+  inferInstanceAs (NormedSpace ℝ (E n →L[ℝ] StrongDual ℝ (E n)))
 
 section FixedTargetReading
 
@@ -205,6 +215,17 @@ theorem exists_zeroMean_pullback_source_entry_of_tariff (room grid : S ≃ₗ[�
     v small U K O Z openU openO inside back smooth maps observed transition w
     (by simpa only [mul_one] using paid)
 
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped TensorProduct
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance mtjRelationsClosed {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) :=
+  Submodule.closed_of_finiteDimensional _
+private local instance mtjSquareNorm {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] : NormedAddCommGroup (SymmetricSquare V) :=
+  Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations V)
+
 /-- The pulled degree-zero material difference is the original full covector on
 the two transported slots. The actual sampled row then kills its metric-kernel
 correction, also when the two chart metrics are different. -/
@@ -283,7 +304,8 @@ theorem NormalMeanChart.material_pullback_owner_strain
     let lead := (normalMeanStressForm «D».stress
       («D».primaryMeanLeadingOnChart cover table target scalar (back z))).bilinearComp J J
     (cut ≠ 0 → e'.symm z ∈ e.source ∧ back z ∈ «D».domain ∧ C.row z = («D».row (back z)).comp transfer) →
-      ∀ u t : E n, let ξ := C.stress.symm (symmetricSquareProduct (E n) u t)
+      ∀ u t : E n,
+        let ξ := C.stress.symm (symmetricSquareProduct (E n) u t)
         -(cut * (source ξ - source (metricKernelProjection (C.metric z) (C.row z) ξ))) =
           cut * (chartTensorField e' target.val z u t - lead u t) := by
   intro back J transfer H source lead overlap u t ξ
@@ -335,14 +357,15 @@ private def packedFieldStrain (σ : ℝ) (F : M → E (criticalDim n)) (W : Quar
   let b := actualVelocity (I := 𝓘(ℝ,E n)) W.field x
   change σ⁻¹ * (inner ℝ (a u) (b v) + inner ℝ (b u) (a v)) =
     σ⁻¹ * (inner ℝ (a v) (b u) + inner ℝ (b v) (a u))
-  rw [real_inner_comm (a v) (b u), real_inner_comm (b v) (a u), add_comm (inner ℝ (b u) (a v))]
+  rw [real_inner_comm (a v) (b u), real_inner_comm (b v) (a u)]
+  ring
 
 private theorem meanFrame_range_of_codimension («D» : NormalMeanChart S k F e σ) {z : E n}
     (hz : z ∈ «D».domain) (imm : Function.Injective (fderiv ℝ (F ∘ (e.symm : E n → M)) z))
     (dim : Module.finrank ℝ (E (criticalDim n)) = Module.finrank ℝ (E n) + Module.finrank ℝ (E k)) :
-    («D».frame z).range = firstJetNormal (fderiv ℝ (F ∘ (e.symm : E n → M)) z) := by
+    («D».frame z).range = PolarGap.firstJetNormal (fderiv ℝ (F ∘ (e.symm : E n → M)) z) := by
   let A := fderiv ℝ (F ∘ (e.symm : E n → M)) z
-  let N := firstJetNormal A
+  let N := PolarGap.firstJetNormal A
   have injectiveFrame : Function.Injective («D».frame z) := by
     apply (injective_iff_map_eq_zero _).mpr
     intro b hb
@@ -375,13 +398,13 @@ theorem NormalMeanChart.normal_strain_kills_row_kernel («D» : NormalMeanChart 
     (smooth : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ F) {z : E n} (hz : z ∈ «D».domain)
     (imm : Function.Injective (fderiv ℝ (F ∘ (e.symm : E n → M)) z))
     (dim : Module.finrank ℝ (E (criticalDim n)) = Module.finrank ℝ (E n) + Module.finrank ℝ (E k))
-    (normal : ∀ᶠ y in 𝓝 z, W.field (e.symm y) ∈ firstJetNormal (fderiv ℝ (F ∘ (e.symm : E n → M)) y))
+    (normal : ∀ᶠ y in 𝓝 z, W.field (e.symm y) ∈ PolarGap.firstJetNormal (fderiv ℝ (F ∘ (e.symm : E n → M)) y))
     (Q : S) (inKernel : Q ∈ («D».row z).ker) :
     integerFeedbackStressRead «D».stress
       (chartTensorField e (linearStrain (I := 𝓘(ℝ,E n)) σ F W.field) z) Q = 0 := by
   let Fc := F ∘ (e.symm : E n → M)
   let Wc := W.field ∘ (e.symm : E n → M)
-  let N := firstJetNormal (fderiv ℝ Fc z)
+  let N := PolarGap.firstJetNormal (fderiv ℝ Fc z)
   have inFrame : Wc z ∈ («D».frame z).range := by
     rw [meanFrame_range_of_codimension «D» hz imm dim]
     exact normal.self_of_nhds
@@ -559,8 +582,14 @@ private theorem scaled_chart_strain (F : M → E (criticalDim n)) (σ c : ℝ) (
   have vel : actualVelocity (I := 𝓘(ℝ,E n)) (c • P.field) x = c • actualVelocity (I := 𝓘(ℝ,E n)) P.field x :=
     const_smul_mfderiv (P.smooth.mdifferentiable (by simp) x) c
   ext u t
-  change σ⁻¹ * (inner ℝ _ (actualVelocity (I := 𝓘(ℝ,E n)) (c • P.field) x (inverseChartTangent e z t)) +
-    inner ℝ (actualVelocity (I := 𝓘(ℝ,E n)) (c • P.field) x (inverseChartTangent e z u)) _) = c * (_ * (_ + _))
+  change σ⁻¹ * (inner ℝ (actualVelocity (I := 𝓘(ℝ,E n)) F x (inverseChartTangent e z u))
+    (actualVelocity (I := 𝓘(ℝ,E n)) (c • P.field) x (inverseChartTangent e z t)) +
+    inner ℝ (actualVelocity (I := 𝓘(ℝ,E n)) (c • P.field) x (inverseChartTangent e z u))
+    (actualVelocity (I := 𝓘(ℝ,E n)) F x (inverseChartTangent e z t))) =
+    c * (σ⁻¹ * (inner ℝ (actualVelocity (I := 𝓘(ℝ,E n)) F x (inverseChartTangent e z u))
+      (actualVelocity (I := 𝓘(ℝ,E n)) P.field x (inverseChartTangent e z t)) +
+      inner ℝ (actualVelocity (I := 𝓘(ℝ,E n)) P.field x (inverseChartTangent e z u))
+      (actualVelocity (I := 𝓘(ℝ,E n)) F x (inverseChartTangent e z t))))
   rw [vel]
   simp only [ContinuousLinearMap.smul_apply, real_inner_smul_left, real_inner_smul_right]
   ring
@@ -594,7 +623,7 @@ theorem placed_grade_strain_forcingJet {Room : Type*} [Fintype Room] {p N : ℕ}
       (fee j)) :
     let W := finiteNormalMean Finset.univ (fun j : Fin (p+1) ↦
       let stage := finiteNormalMean Finset.univ (fields j)
-      (⟨d^j.val • stage.field, stage.smooth.const_smul (d^j.val)⟩ : QuarticMeanField n M))
+      (⟨d^j.val • stage.field, ((d^j.val) • ContinuousLinearMap.id ℝ (E (criticalDim n))).contMDiff.comp stage.smooth⟩ : QuarticMeanField n M))
     ForcingJet N v U Z (chartTensorField e (linearStrain (I := 𝓘(ℝ,E n)) σ F W.field))
       (∑ j, (K:ℝ)*(fee j:ℝ)) := by
   classical
@@ -643,7 +672,7 @@ theorem placed_grade_strain_forcingJet {Room : Type*} [Fintype Room] {p N : ℕ}
   intro y _
   let stages := fun j : Fin (p+1) ↦ finiteNormalMean Finset.univ (fields j)
   let weighted := fun j : Fin (p+1) ↦ (⟨d^j.val • (stages j).field,
-    (stages j).smooth.const_smul (d^j.val)⟩ : QuarticMeanField n M)
+    ((d^j.val) • ContinuousLinearMap.id ℝ (E (criticalDim n))).contMDiff.comp (stages j).smooth⟩ : QuarticMeanField n M)
   change chartTensorField e (linearStrain (I := 𝓘(ℝ,E n)) σ F
     (finiteNormalMean Finset.univ weighted).field) y = ∑ j, ratio^j.val • grade j y
   rw [finite_chart_strain_sum]
@@ -930,12 +959,16 @@ theorem NormalMeanChart.materialMeanDifference_one_eq_response («D» : NormalMe
   intro stages
   let target := fun x : «D».domain ↦ «D».readGlobalMeanTensor T x.1
   have first : (stages 1).1 z = -(table.operator 1 (stages 0).2 z) := by
-    simpa only [Fin.sum_univ_one, Fin.val_zero, Nat.zero_add, Nat.sub_self] using
-      constructedMeanGrade_higher A target C table.operator 0 z
+    have h := constructedMeanGrade_higher A target C table.operator 0 z
+    change (stages 1).1 z = -(∑ j : Fin 1, table.operator (j.val+1) (stages (1-(j.val+1))).2 z) at h
+    rw [Fin.sum_univ_one] at h
+    exact h
   have intensity : (stages 1).2 z = (A z).selected 1 0 ((stages 1).1 z) := by
-    change (constructedMeanGrade A target C table.operator 1).2 z = _
-    rw [constructedMeanGrade_intensity] <;>
-      simp only [fitMeanField, PhysicalMeanCover.selected, if_neg Nat.one_ne_zero]
+    have h := congrFun (constructedMeanGrade_intensity A target C table.operator 1) z
+    change (stages 1).2 z = (A z).selected 1 C ((stages 1).1 z) at h
+    rw [h]
+    funext i j
+    simp only [PhysicalMeanCover.selected, if_neg Nat.one_ne_zero]
   rw [NormalMeanChart.materialMeanDifference, dif_pos z.property]
   change table.operator 0 (stages 1).2 z - (stages 1).1 z = _
   rw [table.operator_zero]
@@ -1321,7 +1354,7 @@ theorem SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_finite_tests
         mul_le_mul_of_nonneg_right ContinuousLinearMap.norm_smulRightL_le (norm_nonneg _)
       _ = _ := one_mul _
   refine ⟨C₀, ∑ j, q j, hC₀,
-    Finset.sum_nonneg (fun j _ ↦ mul_nonneg (norm_nonneg _) (add_nonneg (hp j) (norm_nonneg _))), ?_⟩
+    Finset.sum_nonneg (fun j _ ↦ mul_nonneg (norm_nonneg (c j)) (add_nonneg (hp j) (norm_nonneg (b j)))), ?_⟩
   intro v hv
   refine ⟨off v hv, ?_⟩
   have col (j : κ) : ForcingJet N v «D».domain «D».domain (fun z ↦ U z (b j)) (p j + ‖b j‖) := by
@@ -2019,6 +2052,8 @@ private theorem exists_injective_original_kernel_tests
     refine ⟨θ, ?_⟩
     rw [read]
     exact hit
+  letI : TopologicalSpace Θ := ⊥
+  letI : MeasurableSpace Θ := ⊥
   obtain ⟨m, hm, node, hits⟩ := exists_finite_centered_moment_menu v sign
   let nodes : Finset Θ := Finset.univ.image node
   have mem (i : Fin m) : node i ∈ nodes :=
@@ -2107,16 +2142,22 @@ theorem NormalMeanChart.exists_signed_menu_of_original_angular_candidates
       ((continuous_apply i).comp continuous_subtype_val).subtype_mk
         (fun θ : rect ↦ θ.2 i (Set.mem_univ i))
     have adjusted : Continuous (fun θ : rect ↦ w (pick i) (proj i θ) / otherMass i) := by
-      simpa only [div_eq_mul_inv] using
-        (((cw (pick i)).comp cp).mul
-          (continuous_const : Continuous (fun _ : rect ↦ (otherMass i)⁻¹)))
+      simp only [div_eq_mul_inv]
+      exact ((cw (pick i)).comp cp).mul
+        (continuous_const : Continuous (fun _ : rect ↦ (otherMass i)⁻¹))
     have hf : IsFiniteMeasure (common i) :=
       compactMaterialHaar_weight_finite β _ adjusted
-    obtain ⟨marginal, paid, full⟩ := returned i
-    change (common i).map (proj i) = srcLaw i at marginal
-    change Integrable (fun θ ↦ «D».primaryIntegrand z (mark i θ)) (common i) at paid
-    change «D».primaryColumn z (common i) (mark i) =
-      «D».primaryColumn z (srcLaw i) (srcMark i) at full
+    let rest (j : Fin N) := Finset.univ.filter (fun t => t ≠ j)
+    have canon (dec : DecidableEq (Fin N)) (j : Fin N) :
+        @Finset.erase _ dec Finset.univ j = rest j := by
+      letI : DecidableEq (Fin N) := dec
+      ext t
+      simp [rest]
+    have bundle : (common i).map (proj i) = srcLaw i ∧
+        Integrable (fun θ ↦ «D».primaryIntegrand z (mark i θ)) (common i) ∧
+        «D».primaryColumn z (common i) (mark i) = «D».primaryColumn z (srcLaw i) (srcMark i) := by
+      simpa only [common, proj, rect, β, otherMass, srcLaw, mark, Function.comp_apply, canon] using returned i
+    obtain ⟨marginal, paid, full⟩ := bundle
     refine ⟨hf, marginal.trans (srcEq i), paid, full.trans ?_⟩
     change «D».primaryColumn z (srcLaw i) (srcMark i) =
       «D».primaryColumn z ((P₀ (pick i)).law (old (pick i))) (srcMark i)
@@ -2271,8 +2312,8 @@ theorem NormalMeanChart.exists_growing_primary_of_sliced_marked_cell
       ((«D».rowSmooth.fderiv_of_isOpen «D».openDomain (m := ∞) (by simp)).mono inDomain))
   have rawCont : ContinuousAt raw x₀ :=
     (rawSmooth.contDiffAt (hO.mem_nhds hx₀)).continuousAt
-  have sectionCont : ContinuousAt (fun x ↦ c.sectionPoint (raw x)) x₀ :=
-    (works x₀ hx₀).2.1.continuousAt.comp rawCont
+  have secAt : ContinuousAt c.sectionPoint (raw x₀) := (works x₀ hx₀).2.1.continuousAt
+  have sectionCont : ContinuousAt (fun x ↦ c.sectionPoint (raw x)) x₀ := secAt.comp rawCont
   have quarter : 0 < r₀ / 4 := by positivity
   have «near» : ∀ᶠ x in 𝓝 x₀, x ∈ O ∧ x ∈ Metric.ball x₀ (r₀/4) ∧
       c.sectionPoint (raw x) ∈ Metric.ball o.2 (r₀/4) :=
@@ -2405,9 +2446,8 @@ theorem SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_named_columns
     apply ContinuousLinearMap.ext
     intro H
     change (A z).leading ((A z).selected 1 0 H) - H =
-      (ContinuousLinearMap.apply ℝ (StrongDual ℝ S) H)
-        (∑ a : I, (response a z.1).smulRight (column a z.1)) - H
-    rw [map_sum, namedLeading]
+        (∑ a : I, (response a z.1).smulRight (column a z.1)) H - H
+    rw [ContinuousLinearMap.sum_apply, namedLeading]
     apply congrArg (fun y : StrongDual ℝ S ↦ y - H)
     apply Finset.sum_congr rfl
     intro a _
@@ -2585,7 +2625,7 @@ private theorem response_smooth (count dim : I → ℕ) (label : (a : I) → Fin
       (fun κ : Cfg V count dim ↦ (matrixExponentialHessian (vec κ a) 0).inverse) W := by
     intro κ hk
     have reg := gram.contDiffAt ((signedSet_open (V := V) count dim label).mem_nhds hk)
-    have inv := (matrixExponentialHessian_isInvertible (vec κ a) (hk a) 0).contDiffAt_map_inverse
+    have inv := (matrixExponentialHessian_isInvertible (vec κ a) (hk a) 0).contDiffAt_map_inverse (n := ∞)
     exact (inv.comp κ reg).contDiffWithinAt
   have rd : ContDiffOn ℝ ∞ (fun κ : Cfg V count dim ↦ (κ a).2.1) W := by fun_prop
   have mask : ContDiffOn ℝ ∞ (fun κ : Cfg V count dim ↦ (κ a).2.2.1) W := by fun_prop
@@ -2831,7 +2871,7 @@ private theorem exists_native_geometry_control_over_material_fibers_with_floor
     apply Finset.sum_congr rfl
     intro a _
     rw [readSelected]
-    simp only [if_pos rfl, one_mul, map_zero, add_zero]
+    simp only [if_true, if_pos rfl, one_mul, map_zero, add_zero]
   have respSame : EqOn («D».zeroMeanResponse A) (MTJUniform.fullResponse label ∘ raw) «D».domain := by
     intro x hx
     let z : «D».domain := ⟨x,hx⟩
@@ -2839,23 +2879,22 @@ private theorem exists_native_geometry_control_over_material_fibers_with_floor
     apply ContinuousLinearMap.ext
     intro H
     change (A z).leading ((A z).selected 1 0 H) - H =
-      (ContinuousLinearMap.apply ℝ (StrongDual ℝ S) H)
-        (∑ a : I, (MTJUniform.response label a (raw z.1)).smulRight ((raw z.1 a).1 (label a))) - H
-    rw [map_sum, namedLeading]
+        (∑ a : I, (MTJUniform.response label a (raw z.1)).smulRight ((raw z.1 a).1 (label a))) H - H
+    rw [ContinuousLinearMap.sum_apply, namedLeading]
     apply congrArg (fun y : StrongDual ℝ S ↦ y - H)
     apply Finset.sum_congr rfl
     intro a _
     change (A z).selected 1 0 H (G.labels z (names a)).1 (G.labels z (names a)).2 • (raw z.1 a).1 (label a) =
       MTJUniform.response label a (raw z.1) H • (raw z.1 a).1 (label a)
     rw [readSelected]
-    simp only [if_neg (by decide : (1 : ℕ) ≠ 0), zero_mul, zero_add]
+    simp only [if_false, if_neg (by decide : (1 : ℕ) ≠ 0), zero_mul, zero_add]
   have positive (bound C : ℝ) (hb : 0 ≤ bound) (hC : reserve * (1 + bound) ≤ C)
       (z : «D».domain) (a : I) (plateau : (A z).guard (G.labels z (names a)).1 = 1)
       (H : StrongDual ℝ S) (hH : ‖H‖ ≤ bound) :
       1 ≤ (A z).selected 0 C H (G.labels z (names a)).1 (G.labels z (names a)).2 := by
     have one : (raw z.1 a).2.2.2 = 1 := (sameGuard z a).trans plateau
     rw [readSelected]
-    simpa only [if_pos rfl, one, one_pow, mul_one] using
+    simpa only [if_true, if_pos rfl, one, one_pow, mul_one] using
       (reservePaid (raw z.1) (inK z.2) a bound C hb hC H hH)
   exact ⟨ForcingJet.congr «D».openDomain Set.Subset.rfl
       (pay₀ «D».domain «D».openDomain bslow v fit raw smooth inK slow) offSame,
@@ -3769,20 +3808,20 @@ private theorem placedNormalMean_value_le_occupied
     have sumOne : (1 : NNReal) ≤
         ∑ p ∈ Finset.range (J+1), (p.factorial : NNReal) * T^p := by
       have h := Finset.single_le_sum (s := Finset.range (J+1))
-        (f := fun p : ℕ ↦ (p.factorial : NNReal) * T^p) (fun _ _ ↦ zero_le _)
+        (f := fun p : ℕ ↦ (p.factorial : NNReal) * T^p) (fun _ _ ↦ zero_le)
         (Finset.mem_range.mpr (Nat.zero_lt_succ J))
       simpa only [Nat.factorial_zero, Nat.cast_one, pow_zero, one_mul] using h
     have twoOne : (1 : NNReal) ≤ 2^J := by
-      simpa only [one_pow] using pow_le_pow_left₀ (zero_le (1 : NNReal))
+      simpa only [one_pow] using pow_le_pow_left₀ (zero_le)
         (show (1 : NNReal) ≤ 2 by norm_num) J
     have powOne : (1 : NNReal) ≤ T^(J+1) := by
-      simpa only [one_pow] using pow_le_pow_left₀ (zero_le (1 : NNReal)) transOne (J+1)
+      simpa only [one_pow] using pow_le_pow_left₀ (zero_le) transOne (J+1)
     have chartOne : (1 : NNReal) ≤ normalMeanChartPrice L J := by
       change 1 ≤ (2 : NNReal)^J *
         (∑ p ∈ Finset.range (J+1), (p.factorial : NNReal) * T^p) * T^(J+1)
       simpa only [one_mul] using
-        (mul_le_mul (mul_le_mul twoOne sumOne (zero_le _) (zero_le _)) powOne
-          (zero_le _) (zero_le _))
+        (mul_le_mul (mul_le_mul twoOne sumOne (zero_le) (zero_le)) powOne
+          (zero_le) (zero_le))
     have chartOneReal : (1 : ℝ) ≤ (normalMeanChartPrice L J : ℝ) := by exact_mod_cast chartOne
     rw [same]
     exact atZero.trans ((one_mul (cost.positionPrice «D»)).symm.le.trans
@@ -3880,7 +3919,7 @@ private theorem broad_movement_of_position_and_jets
       exact_mod_cast (by omega : 1 ≤ grade+3)
     change max ‖f z‖ (∑ j : Fin (grade+3),
       L.δ^j.val * ‖iteratedFDeriv ℝ j.val (fderiv ℝ f) z‖) ≤ value a z
-    rw [value_eq]
+    rw [value_eq a z]
     apply max_le
     · exact actual.trans (by simpa only [one_mul] using mul_le_mul_of_nonneg_right count1 order0)
     · calc
@@ -3940,7 +3979,7 @@ theorem _root_.CriticalEmbedding.Convergence.SpatialNormalMeanSources.broad_move
     r m rates raw (0 : Fin 2).castSucc means source.owner source.rank source.chart width
     source.body source.support source.kernel source.germ (fun _ _ ↦ source.source)
     (fun l hl a z hz ↦ by
-      have eq : l = (0 : Fin 2) := Fin.ext (congrArg Fin.val hl)
+      have eq : l = (0 : Fin 2) := Fin.ext (congrArg (fun i : Fin 3 => i.val) hl)
       subst l
       exact source.price a z hz)
   have position (a : «ι») (z : E n) (hz : z ∈ L.obs a) :
@@ -4211,6 +4250,9 @@ private theorem occupied_grid_global_residual {n cnt : ℕ} {«ι» κ M : Type*
   intro own mask x R mass lead y hy
   have grid := physicalGrid_effective_mask_read L o b box enough slot covered Ω body
   have total : (∑ a, mass a y) = 1 := grid.2.1 (x y)
+  change (1 - ∑ a, mass a y) • chartTensorField (L.chart i) L.demand.val y +
+      ∑ a, mass a y • lead a y = chartTensorField (L.chart i) L.demand.val y -
+        chartTensorField (L.chart i) T y
   rw [total, sub_self, zero_smul, zero_add]
   apply ContinuousLinearMap.ext
   intro u
@@ -4288,7 +4330,10 @@ theorem broad_material_target_sub_placed_strain_eqOn_grid
       small fit means support germs i O hO inside
   have eq : EqOn lhs rhs O := by
     intro y hy
-    simpa only [maskEq, maskSum (x y), sub_self, zero_smul, zero_add, rhs] using general hy
+    have hzero : (0 : ℝ) • chartTensorField (L.chart i) L.demand.val y = 0 := by
+      ext u t
+      simp [ContinuousLinearMap.smul_apply]
+    simpa only [maskEq, maskSum (x y), sub_self, hzero, zero_add, rhs] using general hy
   exact ⟨eq, fun k ↦ eq.iteratedFDerivWithin k⟩
 
 section ObserverRechart
@@ -4341,6 +4386,11 @@ private theorem normalMean_observer_shape
       ((hF (e.symm (R y))).mdifferentiableAt (by norm_num))
     rw [back] at own
     exact obs.trans own.symm
+  have projCongr (K K' : Submodule ℝ (E (criticalDim n))) [K.HasOrthogonalProjection]
+      [K'.HasOrthogonalProjection] (h : K = K') : K.starProjection = K'.starProjection := by
+    subst K'
+    rfl
+  have projEq := projCongr N Ne ne
   refine ⟨?_, ?_⟩
   · intro b
     rw [ne]
@@ -4356,7 +4406,7 @@ private theorem normalMean_observer_shape
     have smoothR : ContDiffAt ℝ 2 R y :=
       ((maximalTransition_contDiffOn he hd).contDiffAt (hU.mem_nhds hu)).of_le (by simp)
     have kill (t : E n) : N.starProjection (fderiv ℝ Fe (R y) t) = 0 := by
-      rw [ne]
+      rw [projEq]
       exact Submodule.starProjection_orthogonal_apply_eq_zero
         (show fderiv ℝ Fe (R y) t ∈ LinearMap.range (fderiv ℝ Fe (R y)).toLinearMap from
           ⟨t, rfl⟩)
@@ -4368,7 +4418,7 @@ private theorem normalMean_observer_shape
         _ = N.starProjection
             (fderiv ℝ (fderiv ℝ Fe) (R y) (fderiv ℝ R y u) (fderiv ℝ R y v)) :=
           GlobalEmbedding.Paper.projected_hessian_chain Fe R N.starProjection y smoothFe smoothR kill u v
-        _ = _ := by rw [ne]
+        _ = _ := by rw [projEq]
     rw [projected]
     exact «D».shape (R y) active (fderiv ℝ R y u) (fderiv ℝ R y v)
 
@@ -4447,9 +4497,10 @@ theorem NormalMeanChart.exists_observer_active_reading
     have rev : back (R y) = y := by
       simp only [back,R,Function.comp_apply,e.left_inv hy.1.2,d.right_inv hy.1.1]
     have revReg : ContDiffOn ℝ ∞ back U₁ := maximalTransition_contDiffOn hd he
-    have localId : R ∘ back =ᶠ[𝓝 (R y)] (id : E n → E n) :=
-      Filter.mem_of_superset (open₁.mem_nhds h₁) (fun p hp ↦ by
-        simp only [R,back,Function.comp_apply,d.left_inv hp.2,e.right_inv hp.1,id_eq])
+    have localId : R ∘ back =ᶠ[𝓝 (R y)] (id : E n → E n) := by
+      filter_upwards [open₁.mem_nhds h₁] with p hp
+      change e (d.symm (d (e.symm p))) = p
+      rw [d.left_inv hp.2, e.right_inv hp.1]
     have hr : DifferentiableAt ℝ R (back (R y)) := by
       rw [rev]
       exact (reg.contDiffAt (openU.mem_nhds hy)).differentiableAt (by simp)
@@ -4610,8 +4661,9 @@ private theorem placed_right_jet_in_observer
   let projected (j : Fin cnt) := RealizedNormalMean.rowPartChart («D» j)
   have placed (j : Fin cnt) (y : E n) (hy : y ∈ («D» j).domain) :
       (means j).field ∘ ((L.chart (owner j)).symm : E n → M) =ᶠ[𝓝 y] (projected j).position :=
-    (germ j y hy).trans (((«D» j).openDomain.mem_nhds hy).mono fun x hx ↦
-      (RealizedNormalMean.rowPartChart_position («D» j) x hx).symm)
+    (germ j y hy).trans (by
+      filter_upwards [(«D» j).openDomain.mem_nhds hy] with x hx
+      exact (RealizedNormalMean.rowPartChart_position («D» j) x hx).symm)
   have maximal (b : «ι») : L.chart b ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M :=
     nativeChart_mem_maximalAtlas (L.atlas.smoothChart b) (L.center b) L.scale
   have smoothG : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ L.G :=
@@ -4642,9 +4694,9 @@ private theorem placed_right_jet_in_observer
   · rw [same.iteratedFDerivWithin (𝕜 := ℝ) k memW]
     exact jet.restrict_bound openW memW
 
+open scoped NNReal in
 /-- The original broad normal sources and the two actual physical error jets
 fill the existing material mean record with the same fields and purchased prices. -/
-open scoped NNReal in
 def _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_physical_error_jets
     {n q cnt : ℕ} {κ «ι» M BIdx F : Type*} {S : Type}
     [DecidableEq κ] [Fintype «ι»] [DecidableEq «ι»] [Fintype BIdx] [DecidableEq BIdx]
@@ -4687,7 +4739,7 @@ def _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_physical_
   have sources (l : Fin 2) (hl : l.castSucc = (0 : Fin 2).castSucc) :
       Nonempty (SpatialNormalMeanSources (q := q) stress βbasis basis site phase wave
         r m rates raw (0 : Fin 2).castSucc cnt means l) := by
-    have h : l = 0 := Fin.ext (congrArg Fin.val hl)
+    have h : l = 0 := Fin.ext (congrArg (fun i : Fin 3 => i.val) hl)
     subst l
     exact ⟨source⟩
   have comparison (a : «ι») (z : E n) (_ : z ∈ L.obs a) (k : ℕ) (_ : k ≤ grade) :
@@ -4722,7 +4774,7 @@ def _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_physical_
     r m rates raw U V Z (0 : Fin 2).castSucc cnt means width sources value error paid.1
     remaining ?_ comparison
   intro a z hz
-  convert paid.2 reserve a z hz using 1 <;> norm_num
+  convert paid.2 reserve a z hz using 1 <;> norm_num [value, C, grade, L]
 
 
 
@@ -4809,7 +4861,10 @@ theorem broad_material_target_sub_placed_strain_eqOn_active_grid
       small fit means support germs i O hO inside
   have eq : EqOn lhs rhs O := by
     intro y hy
-    simpa only [maskEq, maskSum (x y), sub_self, zero_smul, zero_add, rhs] using general hy
+    have hzero : (0 : ℝ) • chartTensorField (L.chart i) L.demand.val y = 0 := by
+      ext u t
+      simp [ContinuousLinearMap.smul_apply]
+    simpa only [maskEq, maskSum (x y), sub_self, hzero, zero_add, rhs] using general hy
   exact ⟨eq, fun k ↦ eq.iteratedFDerivWithin k⟩
 
 
@@ -4947,9 +5002,9 @@ theorem exists_early_grid_material_support_assignment
   exact ⟨t, (Metric.ball_subset_ball (small.trans (sub i).le)).trans room⟩
 
 
+open scoped NNReal in
 /-- Buy the original uniform material prices, then choose the actual global
 means once for both the same purchased sources and the complete grid target. -/
-open scoped NNReal in
 theorem SpatialGaussianFamily.exists_uniform_placed_physical_grid_zeroMean_sources
     {n : ℕ} {«ι» M T : Type*} {S : Type} [Fintype «ι»] [DecidableEq «ι»] [Fintype T]
     [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
@@ -5130,7 +5185,7 @@ theorem SpatialGaussianFamily.exists_uniform_placed_physical_grid_zeroMean_sourc
     flat coordinates enumeration named sameColumn sameRead sameMask sameGuard
     w cut mask Fc cols upper lower frame row supported lowerPos frameJets shape classBound
     rowJets floors rowTotals frames stressCap many
-  obtain ⟨H, meta, strict, pack⟩ := purchased A G pol bslow fitSlow raw rawSmooth
+  obtain ⟨H, «meta», strict, pack⟩ := purchased A G pol bslow fitSlow raw rawSmooth
     rawNorm rawJets margin coordinates enumeration named sameColumn sameRead sameMask sameGuard
     upper lower frame row supported lowerPos frameJets shape classBound rowJets floors rowTotals
     frames stressCap many
@@ -5143,8 +5198,8 @@ theorem SpatialGaussianFamily.exists_uniform_placed_physical_grid_zeroMean_sourc
   have sourcePaid := pack means supports germs
   have target := broad_material_target_sub_placed_strain_eqOn_active_grid L o b v box enough
     slot covered rank «D» body (fun a : Fin cnt ↦ ↥(Kθ a)) A (fun a ↦ (G a).table (pol a))
-    scalar H (fun a ↦ (meta a).1) small fit means supports germs
-  exact ⟨H, meta, strict, means, sourcePaid, target.2.1, target.2.2⟩
+    scalar H (fun a ↦ («meta» a).1) small fit means supports germs
+  exact ⟨H, «meta», strict, means, sourcePaid, target.2.1, target.2.2⟩
 
 /-- A physical cover gives a single positive material-scale cap before any
 native origin or mesh. The selected fields retain their actual chart supports. -/
@@ -5238,9 +5293,9 @@ theorem exists_physical_cover_grid_material_support_assignment
   exact ⟨size, choose_grid_material_support_assignment (κ := κ) (S := S) A c s o b box
     (fun i t ↦ (pull i) ⁻¹' U i t) window⟩
 
+open scoped NNReal in
 /-- An early physical cover selects the actual occupied templates at the installed
 scale for one family of globally placed means and its full tensor target. -/
-open scoped NNReal in
 theorem SpatialGaussianFamily.exists_uniform_covered_placed_physical_grid_zeroMean_sources
     {n : ℕ} {«ι» M T : Type*} {S : Type} [Fintype «ι»] [DecidableEq «ι»] [Fintype T]
     [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
@@ -5443,9 +5498,9 @@ theorem SpatialGaussianFamily.exists_uniform_covered_placed_physical_grid_zeroMe
     upper lower frame row (fun a ↦ (geom a).2.2) lowerPos frameJets shape classBound
     rowJets floors rowTotals frames stressCap many
 
+open scoped NNReal in
 /-- The actual mass, positive moment rule and pair of positions at each cell determine
 the registered broad mean. Both error jets refer to the same intermediate tensor. -/
-open scoped NNReal in
 def _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_registered_cell_error_jets
     {n q cnt N : ℕ} {«ι» M BIdx F C Θ V₀ : Type*} {S : Type}
     [Fintype «ι»] [DecidableEq «ι»] [Fintype BIdx] [DecidableEq BIdx] [Fintype C]
@@ -5592,11 +5647,11 @@ private theorem registered_sample_eq_mean_off
   filter_upwards [B.chartMean_eventually_zero_off ob hob body closed supported hz off] with y hy
   simp only [hy,smul_zero,Finset.sum_const_zero,integral_zero]
 
+open scoped NNReal in
 /-- Affine approximation of the actual angular observation jets pays the angular
 part of the broad registered mean. The same positive rule supplies the original
 positions and their moment identity at each active center of positive spatial mass.
 Their common closed physical support supplies one exterior observation germ for all angles. -/
-open scoped NNReal in
 def _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_registered_moment_approximations
     {n q cnt N J : ℕ} {«ι» M BIdx F C Γ Θ V₀ : Type*} {S : Type}
     [Fintype «ι»] [DecidableEq «ι»] [Fintype BIdx] [DecidableEq BIdx] [Fintype C]
@@ -5692,10 +5747,10 @@ def _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_registere
   rw [diagonal] at bound
   exact bound
 
+open scoped NNReal in
 /-- Fix a smooth material model and compact sets before the number of nodes, the
 cell laws and the registered primary are chosen. Its Taylor price is used only on
 cells where the actual primary fields have the stated local model. -/
-open scoped NNReal in
 theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_broad_registered_angular_taylor
     {n q cnt P J : ℕ} {«ι» M BIdx F C Γ Θ Axis Par : Type*} {S : Type}
     [Fintype «ι»] [DecidableEq «ι»] [Fintype BIdx] [DecidableEq BIdx] [Fintype C] [Fintype Axis]
@@ -5794,9 +5849,9 @@ theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_broad_r
     rw [sameChart]
     exact angular
 
+open scoped NNReal in
 /-- The registered spatial primary and the placed broad mean use the same observed
 Hermitian integral in both quadrature errors. -/
-open scoped NNReal in
 def _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_registered_primary_error_jets
     {n q cnt N : ℕ} {«ι» M BIdx F C Ξ Θ V₀ : Type*} {S : Type}
     [Fintype «ι»] [DecidableEq «ι»] [Fintype BIdx] [DecidableEq BIdx] [Fintype C]
@@ -7321,7 +7376,7 @@ theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_prepaid
   have chart : e ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M :=
     nativeChart_mem_maximalAtlas (site.atlas.smoothChart (own a)) (site.center (own a)) site.scale
   have active := buffered a hz
-  have germ : ∀ᶠ y in 𝓝 z, W.field (e.symm y) ∈ firstJetNormal (fderiv ℝ (gridFc a) y) := by
+  have germ : ∀ᶠ y in 𝓝 z, W.field (e.symm y) ∈ PolarGap.firstJetNormal (fderiv ℝ (gridFc a) y) := by
     filter_upwards [e.open_target.mem_nhds (inside a active), normal a z hz] with y hy orthogonal
     rw [Installation.chart_firstJetNormal_eq (L).G e chart y hy
       ((smoothG (e.symm y)).mdifferentiableAt (by simp))]
@@ -7670,9 +7725,9 @@ end ActualPlacedGrid
 
 end RegisteredPlacedGrid
 
+open scoped Classical in
 /-- The same positive-width primary gives its full cutoff tensor in every observer,
 including the zero germ outside its source chart and the original angular integral. -/
-open scoped Classical in
 theorem SpatialGaussianFamily.fixedWidth_chartMean_eqOn_cutSlots
     {n k : ℕ} {«ι» M I P : Type*} {S : Type} [Fintype «ι»] [Fintype I]
     [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [T2Space M]
