@@ -50,10 +50,21 @@ theorem same_normal_coordinates (y : Y) (i : κ) : (libraryFrame T B inv z q).re
   rw [Basis.sumQuot_repr_inr]
   rfl
 
+/-- The sum type has a structural equality decision, while basisSign
+uses the classical decision for its abstract index type. -/
+theorem basisSign_sum_matrix (a b : Basis (ι ⊕ κ) ℝ Y) :
+    basisSign a b = IncidenceOrientation.sign (a.toMatrix b).det := by
+  let matrixSign (dec : DecidableEq (ι ⊕ κ)) : ℤ := by
+    letI : DecidableEq (ι ⊕ κ) := dec
+    exact IncidenceOrientation.sign (a.toMatrix b).det
+  exact congrArg matrixSign (Subsingleton.elim
+    (fun i j => Classical.propDecidable (i = j))
+    (inferInstance : DecidableEq (ι ⊕ κ)))
+
 theorem adapted_transition : basisSign (libraryFrame T B inv z q) (visible T B inv z q)=1 := by
   let a := libraryFrame T B inv z q
   let b := visible T B inv z q
-  let C : Matrix ι κ ℝ := fun i j => a.repr (b (Sum.inr j)) (Sum.inl i)
+  let C : Matrix ι κ ℝ := Matrix.of fun i j => a.repr (b (Sum.inr j)) (Sum.inl i)
   have eq : a.toMatrix b=Matrix.fromBlocks 1 C 0 1 := by
     ext i j
     rcases i with i|i <;> rcases j with j|j
@@ -67,8 +78,9 @@ theorem adapted_transition : basisSign (libraryFrame T B inv z q) (visible T B i
     · change (libraryFrame T B inv z q).repr (visible T B inv z q (Sum.inr j)) (Sum.inr i)=_
       rw [visible_inr,same_normal_coordinates,normalComponent_kernel]
       simp [Basis.repr_self,Finsupp.single_apply,Matrix.fromBlocks_apply₂₂,Matrix.one_apply,eq_comm]
-  change sign (a.det b)=1
-  rw [Basis.det_apply,eq,Matrix.det_fromBlocks_zero₂₁,Matrix.det_one,Matrix.det_one,one_mul,sign_one]
+  change basisSign a b = 1
+  rw [basisSign_sum_matrix,eq,Matrix.det_fromBlocks_zero₂₁,Matrix.det_one,Matrix.det_one,one_mul,
+    IncidenceOrientation.sign_one]
 
 /-- Evaluating the coefficient using the true normal basis agrees with
 evaluation of the relative determinant on the explicit adapted frame. -/
@@ -80,7 +92,10 @@ theorem read_visible (f : RelativeLattice ι κ Z Y) :
   rw [quotientCoefficientEquiv_apply]
   change f.val (z,libraryFrame T B inv z q)=f.val (z,visible T B inv z q)
   have transition := f.property (z,libraryFrame T B inv z q) (z,visible T B inv z q)
-  simpa only [relativeSign,basisSign_self,adapted_transition,one_mul] using transition.symm
+  have unit : relativeSign (z,libraryFrame T B inv z q) (z,visible T B inv z q) = 1 := by
+    simp only [relativeSign,basisSign_self,adapted_transition,one_mul]
+  rw [unit,one_mul] at transition
+  exact transition.symm
 
 /-- On a parameter family only the marked columns move in the actual
 equation coordinates. The normal columns are constant. -/
