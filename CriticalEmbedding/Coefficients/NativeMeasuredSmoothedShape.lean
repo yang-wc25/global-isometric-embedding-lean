@@ -575,7 +575,7 @@ theorem original_smoothed_target_width
 section OriginalReferenceSampling
 
 open Module CriticalEmbedding.NewBatch06 CriticalEmbedding.SignedPencils.P04 MeasureTheory.Measure
-open scoped Matrix.Norms.Elementwise ENNReal
+open scoped Matrix.Norms.Elementwise
 
 local notation "ObsHost" => HeldChartMark Model (n/20) × Fibre
 local notation "ObsRaw" => (CriticalEmbedding.E («D».beforePulse+1) × Amb)
@@ -10861,7 +10861,7 @@ end RealizedRowPart
 section FundedMeanColumns
 
 open Endpoint GaussianPrimary GlobalEmbedding.Offline GlobalEmbedding.Upgrade Correction.Phase1
-open scoped NNReal ENNReal
+open scoped NNReal
 
 variable {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteDimensional ℝ Vg]
   (j₀ : Vg ≃ₗ[ℝ] SymmetricSquare Model)
@@ -13196,7 +13196,7 @@ theorem MaterialHaarRoom.unit_spatial_coefficients
 section BufferedTaylorCoefficients
 
 open GaussianPrimary Convergence.Smoothing Correction.Phase1
-open scoped ENNReal
+
 
 variable {Θ L : Type*} [Fintype L] [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]
   [FiniteDimensional ℝ Θ] [MeasurableSpace Θ] [BorelSpace Θ]
@@ -14775,7 +14775,7 @@ end TraceHaarRoom
 section NativeAngularMomentLayouts
 
 open MeasureTheory Endpoint Metric
-open scoped ENNReal
+
 
 /-- The finite labels for angular moments live on the product of the original
 unit bodies. The product includes the one-point source of an empty layout. -/
