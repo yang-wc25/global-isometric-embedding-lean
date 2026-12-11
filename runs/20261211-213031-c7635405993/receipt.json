@@ -1,0 +1,78 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-48878847649",
+  "timestamp_utc": "2026-12-11T21:31:45Z",
+  "commit_sha": "39376d92dd562a64e6a0fcec401d87cfd0f04723",
+  "worker_session": "gh-actions-48878847649",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=2 ram=7.7Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 8,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NestedFlagTransport"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.NestedFlagTransport.elected",
+    "CriticalEmbedding.Coefficients.NestedFlagTransport.elected_vertex",
+    "CriticalEmbedding.Coefficients.NestedFlagTransport.onCover",
+    "CriticalEmbedding.Coefficients.NestedFlagTransport.onCover_deck",
+    "CriticalEmbedding.Coefficients.NestedFlagTransport.sourceArrow",
+    "CriticalEmbedding.Coefficients.NestedFlagTransport.parameterArrow",
+    "CriticalEmbedding.Coefficients.NestedFlagTransport.source_natural",
+    "CriticalEmbedding.Coefficients.NestedFlagTransport.parameter_natural",
+    "CriticalEmbedding.Coefficients.NestedFlagTransport.read",
+    "CriticalEmbedding.Coefficients.NestedFlagTransport.read_faces",
+    "CriticalEmbedding.Coefficients.NestedFlagTransport.read_target",
+    "CriticalEmbedding.Coefficients.NestedFlagTransport.read_source",
+    "CriticalEmbedding.Coefficients.NestedFlagTransport.read_add",
+    "CriticalEmbedding.Coefficients.NestedFlagTransport.read_smul",
+    "CriticalEmbedding.Coefficients.NestedFlagTransport.along"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NestedFlagTransport.lean": {
+      "bytes": 10051,
+      "git_blob_sha": "519224dbbd06ab3be52a1e34bed9c2f1b6568555"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 73.68,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NestedFlagTransport",
+      "exit_code": 0,
+      "duration_sec": 63.71,
+      "output_bytes": 1307272
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 3.32,
+      "output_bytes": 21004
+    }
+  ]
+}
