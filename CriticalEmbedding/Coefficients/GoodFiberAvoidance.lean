@@ -6,6 +6,10 @@ before the mark is forgotten. The remaining polar cases belong to the
 already counted low coefficient ranks. -/
 
 noncomputable section
+set_option backward.isDefEq.respectTransparency false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 5000000
+set_option synthInstance.maxHeartbeats 160000
 namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 open Function Set Filter Module Manifold Stress Incidence Incidence.OldRows ClosedIncidence
 open scoped ContDiff Topology BigOperators Classical InnerProductSpace
@@ -60,16 +64,17 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
 
-variable (D : NativeInventory I₀ M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  (ε : ℝ) {lo hi : ℝ} {f : M → Amb} (x : M) (s : Icc lo hi) {J : Type*} [Fintype J] (c : J → Freq →₀ ℂ)
+  (ε : ℝ) {lo hi : ℝ} {f : M → ReferenceAmbient n} (x : M) (s : Icc lo hi) {J : Type*} [Fintype J] (c : J → Frequency (n/20) →₀ ℂ)
 
 local notation "Nrm" => normalSpace (I := I₀) f
-local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "K" => (fun a : Angles => (Hold (x,a,s)).ker)
-local notation "Rows" => (fun _ : Angles => originalMaskedOptional D raw z sf ds x)
+local notation "Hold" => originalIntegerHeld (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
+local notation "K" => (fun a : Torus (n/20) => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,a,s))))
+local notation "Rows" => (fun _ : Torus (n/20) => originalMaskedOptional (I := I₀) D raw z sf ds x)
 
 local notation "Ang" => (Fin (n/20) → ℝ)
 local notation "Host" => HeldChartMark E₀ (n/20)
@@ -83,58 +88,70 @@ local notation "layout" => CoupledQuint.measuring pos D.name
 local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
 local notation "Sols" => solvedScalarFamily layout ds base ε
 
-variable (b : Module.Basis (Fin n) ℝ E₀)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 
 local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
-local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
-local notation "Row" => frameOptionalRow D raw z sf ds b x
+local notation "yAt" => (fun (v : Ang) => ((extChartAt I₀ x x,v,s.val) : Host))
+local notation "Row" => frameOptionalRow (I := I₀) (M := M) (n := n) D raw z sf ds b x
 local notation "Read" => originalNominatedRead D raw z sf ds x s b
-local notation "Offset" => originalNominatedOffset x s c b
+local notation "Offset" => originalNominatedOffset (n := n) (M := M) (f := f) (lo := lo) (hi := hi) x s c b
 local notation "HostCoeffs" => FourColumnFamily n (Nrm x)
 local notation "Mark" => (Ang × Nrm x)
 local notation "FullMark" => (Mark × Pol)
 
 local notation "Model" => ProjectorModel n (n-1)
-local notation "Root" => originalNominatedRoot D raw z m ρ sf θ d ds δ C code ε x s c
-local notation "Dir" => originalNominatedDirection D raw z m ρ sf θ d ds δ C code ε x s c
+local notation "Root" => originalNominatedRoot (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c
+local notation "Dir" => originalNominatedDirection (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c
 
-variable (R : OldLine n → ℝ) (a : EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R)
+variable (R : OldLine n → ℝ) (a : EnergySphereProduct (V := EnergyColumnSpace (normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)) R)
 local notation "Tg" => EnergyTangentProduct a.val
 local notation "Par" => (Tg × Pol)
-variable (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x))
+variable (basis : Module.Basis (Fin (n-1)) ℝ (normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x))
 
 local notation "Marks" => ProjectiveMark (E := Nrm x) z.oldRows
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
-  (pol : P →L[ℝ] Pol) (idx : ProjectorChartIndex n (n-1) (Nrm x))
-local notation "Bad" => exceptionalOriginalSet D raw z m ρ sf θ d ds δ C code ε x s c R pol
-local notation "AtMark" => fullEnergyMarkedRoot D raw z m ρ sf θ d ds δ C code ε x s c
+  (pol : P →L[ℝ] (J → VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x →L[ℝ]
+    normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x))
+  (idx : ProjectorChartIndex n (n-1) (normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x))
+local notation "Bad" => exceptionalOriginalSet (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R pol
+local notation "AtMark" => fullEnergyMarkedRoot (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c
 local notation "Chart" => originalProjectorChart z.oldRows basis idx
 local notation "Rep" => energyHemisphereFamily R a.val
 
-local notation "InChart" => chartNonpolarIncidence D raw z m ρ sf θ d ds δ C code ε x s c R a basis pol idx
+local notation "InChart" => chartNonpolarIncidence (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R a basis pol idx
+
 local notation "Joint" => ((Tg×P)×Model)
 
 
-local notation "Eqn" => nonpolarChartEquations D raw z sf ds x s c b R a basis pol idx
+local notation "Eqn" => nonpolarChartEquations (f := f) D raw z sf ds x s c b R a basis pol idx
 local notation "Exc" => ({p : Tg×P | (Rep p.1,p.2)∈Bad} : Set (Tg×P))
 
 local notation "P₀" => (Tg×P)
 local notation "Z₀" => (P₀×Marks)
 local notation "Miss" => (fun q : P₀ => ∃ angle : Angles,¬Surjective
-  (fullEnergyCompression D raw z m ρ sf θ d ds δ C code ε x s c (Rep q.1) (pol q.2) angle))
+  (fullEnergyCompression (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c (Rep q.1) (pol q.2) angle))
 
 def markedNonpolarParameters : Set Z₀ := {q | (∀ i,Rep q.1.1 i-q.2.val.2.2 i (Rep q.1.1 i)≠0) ∧
   AtMark (Rep q.1.1) (pol q.1.2) q.2}
 
-local notation "NRoots" => markedNonpolarParameters D raw z m ρ sf θ d ds δ C code ε x s c R a pol
+local notation "NRoots" => markedNonpolarParameters (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R a pol
 
 include basis in
 /-- Project the underlying manifold of nonpolar first roots, including
 nonsimple and multiple roots. The original record belongs to the
 second-countable marked space throughout the countable reduction. -/
-theorem nonpolar_root_projection_cover (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
-    (hn : 100≤n) (κ : ℝ) (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+theorem nonpolar_root_projection_cover (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+    (hn : 100≤n) (κ : ℝ) (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols) :
     smoothImagesIn (Prod.fst '' NRoots) univ (fun d => d+(n+1-n/20)≤Module.finrank ℝ P₀) := by
@@ -150,13 +167,16 @@ theorem nonpolar_root_projection_cover (metric : ContMDiffRiemannianMetric I₀ 
   let T' := EnergyTangentProduct a'.val
   let P' := T'×P
   let marks := originalProjectorChart z.oldRows basis
-  obtain ⟨idx,hidx⟩ := originalProjectorChart_covers z.oldRows basis μ
+  have cover := originalProjectorChart_covers z.oldRows basis μ
+  let idx := cover.choose
+  have hidx : μ ∈ (originalProjectorChart z.oldRows basis idx).target := cover.choose_spec
   let e := marks idx
   let k := e.symm μ
   have kb : k∈e.source := e.map_target hidx
   have recover : e k=μ := e.right_inv hidx
   let Rep' := energyHemisphereFamily R a'.val
-  have hit : ((0,p₀),k)∈chartNonpolarIncidence D raw z m ρ sf θ d ds δ C code ε x s c R a' basis pol idx := by
+  have hit : ((0,p₀),k)∈chartNonpolarIncidence (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R a' basis pol idx := by
     refine ⟨kb,?_,?_⟩
     · change ∀ i,Rep' 0 i-(e k).val.2.2 i (Rep' 0 i)≠0
       rw [recover,energyHemisphere_zero R hR]
@@ -164,9 +184,16 @@ theorem nonpolar_root_projection_cover (metric : ContMDiffRiemannianMetric I₀ 
     · change AtMark (Rep' 0) (pol p₀) (e k)
       rw [recover,energyHemisphere_zero R hR]
       exact q₀.property.2
-  obtain ⟨fr,O,H,_,_,dim,zero,_⟩ := nonpolar_incidence_coordinates D raw z m ρ sf θ d ds δ C code ε
+  have atlas := nonpolar_incidence_coordinates (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε
     x s c b R a' basis pol idx metric hn hR κ frames hf hsol p₀ k hit
-  let L := (fderiv ℝ (nonpolarChartEquations D raw z sf ds x s c b R a' basis pol idx fr) ((0,p₀),k)).ker
+  let fr := atlas.choose
+  have domains := atlas.choose_spec
+  have charts := domains.choose_spec
+  let H := charts.choose
+  have dim := charts.choose_spec.2.2.1
+  have zero := charts.choose_spec.2.2.2.1
+  let L := (fderiv ℝ (nonpolarChartEquations (f := f) D raw z sf ds x s c b R a' basis pol idx fr) ((0,p₀),k)).ker
   let back (w : L) := H.chart.symm (w,0)
   let positive (t : T') := Rep' t∈hemispherePositive a.val
   let V : Set L := {w | (w,0)∈H.chart.target}
@@ -192,7 +219,8 @@ theorem nonpolar_root_projection_cover (metric : ContMDiffRiemannianMetric I₀ 
   have oPatch : IsOpen patch := cd.isOpen_inter_preimage od H.chart.open_source
   have baseAt : eB (0:T')=a' := energyChart_center R hR a'
   have inB : a'∈eB.target := baseAt ▸ eB.map_source (show (0:T')∈eB.source from mem_univ _)
-  have inv0 : eB.symm a'=0 := by rw [←baseAt]; exact eB.left_inv (mem_univ _)
+  have inv0 : eB.symm a'=0 :=
+    (congrArg eB.symm baseAt.symm).trans (eB.left_inv (mem_univ _))
   have patchAt : q₀.val∈patch := by
     refine ⟨⟨inB,hidx⟩,?_⟩
     change ((eB.symm a',p₀),k)∈H.chart.source
@@ -201,7 +229,7 @@ theorem nonpolar_root_projection_cover (metric : ContMDiffRiemannianMetric I₀ 
   let coord : (Fin (Module.finrank ℝ L) → ℝ) ≃L[ℝ] L := ContinuousLinearEquiv.ofFinrankEq (Module.finrank_fin_fun ℝ)
   have dimT : Module.finrank ℝ T'=Module.finrank ℝ Tg := by
     have live (b' : EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R) (i : OldLine n) : b'.val i≠0 :=
-      norm_ne_zero_iff.mp ((b'.property i).symm ▸ (hR i).ne')
+      norm_ne_zero_iff.mp ((b'.property i).trans_ne (hR i).ne')
     exact (energyTangentProduct_finrank a'.val (live a')).trans (energyTangentProduct_finrank a.val (live a)).symm
   refine ⟨patch,oPatch,patchAt,Module.finrank ℝ L,coord ⁻¹' W,encode ∘ coord,?_,
     oW.preimage coord.continuous,sg.comp coord.contDiff.contDiffOn (mapsTo_preimage _ _),?_⟩
@@ -213,7 +241,8 @@ theorem nonpolar_root_projection_cover (metric : ContMDiffRiemannianMetric I₀ 
     let z₁ := recenter q
     have restoreA : Rep' z₁.1.1=Rep q.1.1 := congrArg Subtype.val (eB.right_inv dom.1)
     have restoreM : e z₁.2=q.2 := e.right_inv dom.2
-    have live : z₁∈chartNonpolarIncidence D raw z m ρ sf θ d ds δ C code ε x s c R a' basis pol idx := by
+    have live : z₁∈chartNonpolarIncidence (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R a' basis pol idx := by
       refine ⟨e.map_target dom.2,?_,?_⟩
       · change ∀ i,Rep' z₁.1.1 i-(e z₁.2).val.2.2 i (Rep' z₁.1.1 i)≠0
         rw [restoreA,restoreM]
@@ -224,10 +253,10 @@ theorem nonpolar_root_projection_cover (metric : ContMDiffRiemannianMetric I₀ 
     let w := (H.chart z₁).1
     have onAxis : (w,0)=H.chart z₁ := Prod.ext rfl ((zero z₁ here).mp live).symm
     have dw : w∈V := onAxis.symm ▸ H.chart.map_source here
-    have rec : back w=z₁ := by change H.chart.symm (w,0)=_; rw [onAxis,H.chart.left_inv here]
+    have recovers : back w=z₁ := by change H.chart.symm (w,0)=_; rw [onAxis,H.chart.left_inv here]
     have posW : positive (back w).1.1 := by
       change Rep' (back w).1.1∈hemispherePositive a.val
-      rw [rec,restoreA]
+      rw [recovers,restoreA]
       exact eA.map_source (mem_univ _)
     refine ⟨coord.symm w,?_,?_⟩
     · change coord (coord.symm w)∈W
@@ -236,7 +265,7 @@ theorem nonpolar_root_projection_cover (metric : ContMDiffRiemannianMetric I₀ 
     · change encode (coord (coord.symm w))=q.1
       rw [coord.apply_symm_apply]
       change (energyProductCoordinates R a.val (Rep' (back w).1.1),(back w).1.2)=q.1
-      rw [rec,restoreA]
+      rw [recovers,restoreA]
       exact Prod.ext (eA.left_inv (mem_univ _)) rfl
 
 /-- The complete failure condition for the original rank and epimorphism
@@ -244,11 +273,13 @@ tests. At a point of high coefficient rank every missing image gives a
 nonpolar marked root, including singular or multiple roots. -/
 def badEnergyFiber : Set P₀ := {q | (∃ i, Module.finrank ℝ ((energyColumnEquiv (V := Nrm x)).symm (Rep q.1 i)).range≤2) ∨ Miss q}
 
-local notation "Fail" => badEnergyFiber D raw z m ρ sf θ d ds δ C code ε x s c R a pol
+local notation "Fail" => badEnergyFiber (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R a pol
 
 theorem true_bad_fiber_iff {q : P₀} :
     q∈Fail ↔ ¬ ((∀ i,3≤Module.finrank ℝ ((energyColumnEquiv (V := Nrm x)).symm (Rep q.1 i)).range) ∧
-      ∀ angle,Surjective (fullEnergyCompression D raw z m ρ sf θ d ds δ C code ε x s c (Rep q.1) (pol q.2) angle)) := by
+      ∀ angle,Surjective (fullEnergyCompression (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c (Rep q.1) (pol q.2) angle)) := by
   constructor
   · intro h good
     rcases h with ⟨i,low⟩ | ⟨angle,miss⟩
@@ -269,14 +300,19 @@ include basis idx in
 /-- All failures, including the deleted exceptional parameters, are
 covered in this whole physical parameter chart at the codimension
 of the original discriminant. -/
-theorem actual_bad_energy_cover (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
-    (hn : 100≤n) (κ : ℝ) (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+theorem actual_bad_energy_cover (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+    (hn : 100≤n) (κ : ℝ) (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols) :
     smoothImagesIn Fail univ (fun k => k+(n+1-n/20)≤Module.finrank ℝ P₀) := by
-  let miss := fullEnergy_failure_iff D raw z m ρ sf θ d ds δ C code ε x s c basis
-  have h := nonpolar_root_projection_cover D raw z m ρ sf θ d ds δ C code ε x s c b R a basis pol metric hn κ frames hR hf hsol
-  have low := (exceptional_in_real_coordinates D raw z m ρ sf θ d ds δ C code ε x s c b R a basis pol idx
+  let miss := fullEnergy_failure_iff (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c basis
+  have h := nonpolar_root_projection_cover (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R a basis pol metric hn κ frames hR hf hsol
+  have low := (exceptional_in_real_coordinates (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R a basis pol idx
     metric hn hR κ frames hf hsol).1
   have paid : smoothImagesIn Exc univ (fun k => k+(n+1-n/20)≤Module.finrank ℝ P₀) :=
     low.mono subset_rfl subset_rfl (fun k hk => by omega)
@@ -298,22 +334,30 @@ theorem actual_bad_energy_cover (metric : ContMDiffRiemannianMetric I₀ ∞ E�
     have col : fourEnergyColumns B=Rep q.1 i := (energyColumnEquiv (V := Nrm x)).apply_symm_apply _
     rw [←restore]
     change Rep q.1 i-physicalAxis l (integerEnergyValue z.oldRows (AngleLift k.1) i) (Rep q.1 i)≠0
-    exact col ▸ nonpolar_of_rank l (chartLeft_ne basis j.pivot k.2) _ B (rank i)
+    have offAxis := nonpolar_of_rank l (chartLeft_ne basis j.pivot k.2)
+      (integerEnergyValue z.oldRows (AngleLift k.1) i) B (rank i)
+    rw [col] at offAxis
+    exact offAxis
   · push_neg at rank
     obtain ⟨i,hi⟩ := rank
-    exact Or.inl ⟨en,Or.inl ⟨en,i,by omega⟩⟩
+    have deficient : Module.finrank ℝ ((energyColumnEquiv (V := Nrm x)).symm (Rep q.1 i)).range ≤ 2 := by
+      omega
+    exact Or.inl ⟨en,Or.inl ⟨en,i,deficient⟩⟩
 
 include basis in
 /-- Actual all-angle good parameters form an open subset throughout
 the coefficient hemisphere; projection uses the compact original record. -/
-theorem isClosed_badEnergyFiber (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
-    (κ : ℝ) (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+theorem isClosed_badEnergyFiber (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+    (κ : ℝ) (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols) : IsClosed Fail := by
   let low : Set P₀ := {q | ¬allFourRankThree (Rep q.1)}
   have cl : IsClosed low := ((isOpen_allFourRankThree n).preimage
     ((energyHemisphere_smooth R hR a.val).continuous.comp continuous_fst)).isClosed_compl
-  have gClosed := isClosedMap_fst_of_compactSpace _ (fullEnergyRootGraph_closed D raw z m ρ sf θ d ds δ C code ε
+  have gClosed := isClosedMap_fst_of_compactSpace _ (fullEnergyRootGraph_closed (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε
     x s c b R a basis metric κ frames hR hf hsol)
   let pull (q : P₀) : Par := (q.1,pol q.2)
   have cp : Continuous pull := continuous_fst.prodMk (pol.continuous.comp continuous_snd)
@@ -321,7 +365,8 @@ theorem isClosed_badEnergyFiber (metric : ContMDiffRiemannianMetric I₀ ∞ E�
     convert gClosed.preimage cp using 1
     ext q
     change Miss q ↔ ∃ t,t∈_ ∧ t.1=pull q
-    rw [← fullEnergy_failure_iff D raw z m ρ sf θ d ds δ C code ε x s c basis (Rep q.1) (pol q.2)]
+    rw [← fullEnergy_failure_iff (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c basis (Rep q.1) (pol q.2)]
     constructor
     · rintro ⟨μ,h⟩
       exact ⟨(pull q,μ),h,rfl⟩
@@ -346,14 +391,18 @@ include basis idx in
 /-- Relative path and disk deformations use the same actual prescribed
 rank-three and all-angle surjectivity tests. In particular every domain
 simplex of dimension at most two is eligible throughout this chart. -/
-theorem actual_good_energy_simplex (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
-    (hn : 100≤n) (κ : ℝ) (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+theorem actual_good_energy_simplex (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+    (hn : 100≤n) (κ : ℝ) (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols) :
     2<n+1-n/20 ∧ relativeSimplexAvoidance Fail univ (n+1-n/20) := by
   refine ⟨by omega,?_⟩
-  have cov := actual_bad_energy_cover D raw z m ρ sf θ d ds δ C code ε x s c b R a basis pol idx metric hn κ frames hR hf hsol
-  have closed := isClosed_badEnergyFiber D raw z m ρ sf θ d ds δ C code ε x s c b R a basis pol metric κ frames hR hf hsol
+  have cov := actual_bad_energy_cover (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R a basis pol idx metric hn κ frames hR hf hsol
+  have closed := isClosed_badEnergyFiber (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R a basis pol metric κ frames hR hf hsol
   exact cov.relative_singular_simplex isOpen_univ (by simpa only [univ_diff] using closed.isOpen_compl)
 
 #print axioms nonpolar_root_projection_cover
