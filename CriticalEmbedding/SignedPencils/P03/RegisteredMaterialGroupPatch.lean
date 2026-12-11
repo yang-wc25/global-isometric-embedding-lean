@@ -53,17 +53,19 @@ local notation "Cov" => StrongDual ℝ (Eu n)
 
 namespace RegisteredMaterialGroupData
 
-variable (A : Data)
+variable (A : RegisteredMaterialGroupData Reg Lab Donor Copy F Y n q m s v d p)
 
 def stack : PencilStressCoordinates n →ₗ[ℝ] ((Fin (verticalSlotCount n) → ℝ) × Y) :=
   A.split.toLinearMap.comp (registeredMaterialStack A.output
     (registeredMaterialColumn A.window A.old A.rows A.slots A.primal A.coefficients A.first A.point))
 
 def held : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ) :=
-  (LinearMap.fst ℝ (Fin (verticalSlotCount n) → ℝ) Y).comp A.stack
+  let s : PencilStressCoordinates n →ₗ[ℝ] ((Fin (verticalSlotCount n) → ℝ) × Y) := A.stack
+  (LinearMap.fst ℝ (Fin (verticalSlotCount n) → ℝ) Y).comp s
 
 def residual : PencilStressCoordinates n →ₗ[ℝ] Y :=
-  (LinearMap.snd ℝ (Fin (verticalSlotCount n) → ℝ) Y).comp A.stack
+  let s : PencilStressCoordinates n →ₗ[ℝ] ((Fin (verticalSlotCount n) → ℝ) × Y) := A.stack
+  (LinearMap.snd ℝ (Fin (verticalSlotCount n) → ℝ) Y).comp s
 
 def full (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) : S →L[ℝ] F :=
   A.output.comp (registeredReferenceShape j A.window A.old A.rows A.slots A.primal A.coefficients A.first A.point)
@@ -137,7 +139,7 @@ def RegisteredMaterialGroupConclusion (A : Data) (j : S ≃ₗ[ℝ] SymmetricSqu
     (β : I → Cov) (mask : I → ℝ) (J b e l : ℕ) : Prop :=
   let basis := terminalCovectorBasis A.primal
   let W := measuredHeldForms basis A.held
-  let D := measuredHeldResidual basis A.held (A.residual.domRestrict A.held.ker)
+  let residualMap := measuredHeldResidual basis A.held (A.residual.domRestrict A.held.ker)
   let V := span ℝ (range β)
   n/20-1≤finrank ℝ V → finrank ℝ V≤l →
   (∀ L : Finset I, L.card=b → span ℝ (measuredTerminalLabel β '' (L : Set I))=⊤) →
@@ -146,7 +148,7 @@ def RegisteredMaterialGroupConclusion (A : Data) (j : S ≃ₗ[ℝ] SymmetricSqu
     span ℝ (heldCubicSquare W V (measuredTerminalLabel β) mask '' (L : Set I))=⊤) →
   (∀ x : Cov, x≠0 → finrank ℝ (W.subtype.flip x).ker≤n-1+J) →
   (∀ x y : Cov, LinearIndependent ℝ ![x,y] → finrank ℝ (doubleStressKernel W x y)≤J) →
-  (∀ τ : D.ker, τ≠0 → 97*n/100≤finrank ℝ (kernelForm W D τ).range) →
+  (∀ τ : residualMap.ker, τ≠0 → 97*n/100≤finrank ℝ (kernelForm W residualMap τ).range) →
   ∃ a : InstalledPencilRows j (A.full j) basis A.held A.residual,
     a.source=registeredStressCoordinates A.primal j ∧ a.target=A.split ∧ a.heldTensorEntries ∧
     ∃ hC : Function.Surjective (A.full j), ∀ (τ : (A.full j).ker) (sign : ℝ),
@@ -166,7 +168,7 @@ theorem registered_groups_of_measured_patch (A : Data) (j : S ≃ₗ[ℝ] Symmet
   classical
   let basis := terminalCovectorBasis A.primal
   let W := measuredHeldForms basis A.held
-  let D := measuredHeldResidual basis A.held (A.residual.domRestrict A.held.ker)
+  let residualMap := measuredHeldResidual basis A.held (A.residual.domRestrict A.held.ker)
   intro hlow hu hgen hcard herase hone htwo hrank
   obtain ⟨hD,hm⟩ := h hlow hu hgen hcard herase hone htwo hrank
   obtain ⟨a,hsource,htarget,hrows⟩ := A.installed j
@@ -179,7 +181,7 @@ theorem registered_groups_of_measured_patch (A : Data) (j : S ≃ₗ[ℝ] Symmet
   let hC := a.surjective_iff.mpr ⟨hB,hR⟩
   refine ⟨a,hsource,htarget,hrows,hC,?_⟩
   intro τ sign hinertia
-  have hactual : n/9≤signedInertiaIndex (materialStressQuadratic W D (a.groupKernel τ)) sign := by
+  have hactual : n/9≤signedInertiaIndex (materialStressQuadratic W residualMap (a.groupKernel τ)) sign := by
     simpa only [materialStressQuadratic,a.groupForm] using hinertia
   obtain ⟨H⟩ := hm (a.groupKernel τ) sign hactual
   obtain ⟨y,hy,patch,f,hon,heq,han,hmarks⟩ := material_installed_group_patch a hC hrows H
