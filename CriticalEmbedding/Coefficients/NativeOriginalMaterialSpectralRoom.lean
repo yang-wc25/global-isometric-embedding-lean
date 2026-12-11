@@ -99,7 +99,7 @@ open SignedPencilScratch MeasureTheory
 open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
-section Patch
+section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
 variable (P : Patch ord radius B μ)
@@ -434,7 +434,7 @@ def MaterialKernelPatch.RawSignedProgram.originalTimeBracket
             x∈U∩ordinary ∧ OriginalOrdinaryJetAt 96 chart ordinary U x)
 
 end ElectedGroup
-end Patch
+end MaterialPatchProofs
 
 section UnitMarkTime
 
