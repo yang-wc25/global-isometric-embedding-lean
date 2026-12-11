@@ -46,6 +46,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] {n : ℕ} {pos : 0<n}
 
+set_option quotPrecheck false
+
 local notation "Vold" => (stressBundleCore I M).Fiber
 private local instance (x : M) : NormedAddCommGroup (Vold x) :=
   inferInstanceAs (NormedAddCommGroup (SymmetricSquare E))
@@ -154,7 +156,7 @@ theorem native_every_finite_terminal_atlas (hn : 6400*(2048+1)≤n)
     (hs : InstalledRewrittenSites (I := I) pos D.name raw v ρ sf θ sw K O d ds η)
     (hw : NativeBasicRankWindow D raw z m ρ sf θ d ds b₀ metric lo hi δ C code) :
     ∃ a κ : ℝ, 0<a ∧ 0<κ ∧ ∀ ε∈Ioc 0 a,
-      nativeTerminalScoreFloor D raw z m ρ sf θ d ds b₀ metric δ C code ε κ ∧
+      nativeTerminalScoreFloor D raw z m ρ sf θ d ds b₀ metric (lo := lo) (hi := hi) δ C code ε κ ∧
       ∀ (T : Atlas) (i : T.ids) (y : Mark) (hy : y∈T.K i) (primal : Basis (Fin n) ℝ (Eu n)),
         nativeFiniteTerminalInputsAt D raw z m ρ sf θ d ds b₀ δ C code ε T i y hy primal := by
   obtain ⟨a,κ,ha,hκ,pay⟩ := nativeBasicRankWindow_signed_every_plateau D raw z m ρ sf θ sw d ds
@@ -316,7 +318,7 @@ theorem native_window_finite_frames_and_terminal_inputs (hn : 6400*(2048+1)≤n)
     (hsite : InstalledRewrittenSites (I := I) pos D.name raw v ρ sf θ sw K O d ds η)
     (hw : NativeBasicRankWindow D raw z m ρ sf θ d ds b₀ metric lo hi δ C code) :
     ∃ a κ : ℝ, 0<a ∧ 0<κ ∧ ∀ ε∈Ioc 0 a,
-      nativeTerminalScoreFloor D raw z m ρ sf θ d ds b₀ metric δ C code ε κ ∧
+      nativeTerminalScoreFloor D raw z m ρ sf θ d ds b₀ metric (lo := lo) (hi := hi) δ C code ε κ ∧
       ∃ (T : Atlas) (J : T.ids → Mark → Eu (2*n-1) →L[ℝ] PencilStressCoordinates n),
       (∀ i, ContDiffOn ℝ ∞ (J i) (T.U i)) ∧
       (∀ (i : T.ids) (y : Mark) (hy : y∈T.K i),
@@ -341,7 +343,7 @@ theorem native_window_finite_frames_and_terminal_inputs (hn : 6400*(2048+1)≤n)
 covectors actually passed to the registered primitive column formula.
 Each summand is evaluated on the same stress coefficient vector. -/
 theorem native_finite_terminal_score_floor (hr : ∀ j, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw j))
-    (ε κ : ℝ) (hf : nativeTerminalScoreFloor D raw z m ρ sf θ d ds b₀ metric δ C code ε κ)
+    (ε κ : ℝ) (hf : nativeTerminalScoreFloor D raw z m ρ sf θ d ds b₀ metric (lo := lo) (hi := hi) δ C code ε κ)
     (T : Atlas) (i : T.ids) (y : Mark) (hy : y∈T.K i) (primal : Basis (Fin n) ℝ (Eu n)) :
     letI : RiemannianBundle Ncore := ⟨(NativeStress.continuousMetric metric b₀ Nfoot continuous_fst).toRiemannianMetric⟩
     let c := T.center i
