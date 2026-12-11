@@ -18,7 +18,7 @@ read by the material kernel coordinates.
 
 noncomputable section
 open Set Filter MeasureTheory Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
-open scoped BigOperators ContDiff Topology Classical NNReal ENNReal MatrixOrder
+open scoped BigOperators ContDiff Topology Classical NNReal MatrixOrder
 
 namespace CriticalEmbedding.Endpoint
 open CriticalEmbedding.Phase1 Correction.Phase1 Convergence Convergence.Smoothing
@@ -107,7 +107,7 @@ theorem exists_compact_parameter_integral_price (ν : Measure Θ) [IsFiniteMeasu
     (key : Θ → P) (continuousKey : Continuous key)
     (inside : ∀ z∈O,∀ θ,(key θ,z)∈W)
     (K : Set Z) (compact : IsCompact K) (inK : K⊆O) (N : ℕ) :
-    ∃ C≥0, ∀ q≤N,∀ z∈K,
+    ∃ C≥0, ∀ q≤ N,∀ z∈K,
       ‖iteratedFDeriv ℝ q (fun x ↦ ∫ θ,f (key θ,x) ∂ν) z‖ ≤ C*ν.real univ := by
   classical
   let obs := compactParameterObservation W openW O openO f smooth key continuousKey inside N
@@ -118,8 +118,8 @@ theorem exists_compact_parameter_integral_price (ν : Measure Θ) [IsFiniteMeasu
     (obs.joint q.val (by have := q.isLt; omega)).mono (fun p hp ↦ ⟨inK hp.1,hp.2⟩)
   choose bound bounded using fun q : Fin (N+1) ↦ product.exists_bound_of_continuousOn (regular q)
   let C := ∑ q : Fin (N+1), |bound q|
-  have nonneg : 0≤C := Finset.sum_nonneg fun q _ ↦ abs_nonneg (bound q)
-  have leC (q : Fin (N+1)) : bound q≤C := (le_abs_self _).trans
+  have nonneg : 0≤ C := Finset.sum_nonneg fun q _ ↦ abs_nonneg (bound q)
+  have leC (q : Fin (N+1)) : bound q≤ C := (le_abs_self _).trans
     (Finset.single_le_sum (fun j _ ↦ abs_nonneg (bound j)) (Finset.mem_univ q))
   refine ⟨C,nonneg,?_⟩
   intro q hq z hz
@@ -133,7 +133,7 @@ theorem exists_compact_parameter_forcingJet (ν : Measure Θ) [IsFiniteMeasure �
     (key : Θ → P) (continuousKey : Continuous key)
     (inside : ∀ z∈O,∀ θ,(key θ,z)∈W)
     (K : Set Z) (compact : IsCompact K) (inK : K⊆O) (N : ℕ) :
-    ∃ C≥0,∀ v : {r : ℝ // 0<r},(v:ℝ)≤1 →
+    ∃ C≥0,∀ v : {r : ℝ // 0< r},(v:ℝ)≤1 →
       ForcingJet N v O K (fun z ↦ ∫ θ,f (key θ,z) ∂ν) (C*ν.real univ) := by
   obtain ⟨C,hC,paid⟩ := exists_compact_parameter_integral_price ν W openW O openO f smooth
     key continuousKey inside K compact inK N
@@ -153,6 +153,7 @@ variable {n k : ℕ} {M S Z : Type*}
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
   [MeasurableSpace Z] [BorelSpace Z]
+set_option quotPrecheck false
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "Cov" => StrongDual ℝ S
@@ -342,7 +343,7 @@ theorem exists_affineColumnMean_price {Θ : Type*} [MetricSpace Θ] [CompactSpac
     (sw : ContDiffOn ℝ ∞ density (G.affineColumnDomain O))
     (inside : ∀ p∈O,∀ θ,nativeAffineGroundPoint (key θ,p)∈G.guard)
     (K : Set Material) (compact : IsCompact K) (inK : K⊆O) (N : ℕ) :
-    ∃ C≥0,∀ v : {r : ℝ // 0<r},(v:ℝ)≤1 →
+    ∃ C≥0,∀ v : {r : ℝ // 0< r},(v:ℝ)≤1 →
       ForcingJet N v O K (G.affineColumnMean ν key J scalar density) (C*ν.real univ) :=
   exists_compact_parameter_forcingJet ν (G.affineColumnDomain O) (G.affineColumnDomain_open O op) O op
     (G.affineColumnRaw J scalar density) (G.affineColumnRaw_smooth O J scalar density sJ ss sw)
@@ -422,9 +423,9 @@ theorem nativeMeanGraphColumn_smooth (O : Set P) (center : P → X)
 /-- A finite family of genuine columns is read in the same fixed
 model. These are the primitive columns used by the exponential moment
 solver; no regularity of the selected intensity is an input here. -/
-theorem nativeMeanGraphColumns_smooth {ι : Type*} (O : Set P) (center : P → X)
+theorem nativeMeanGraphColumns_smooth {«ι» : Type*} (O : Set P) (center : P → X)
     (sc : ContDiffOn ℝ ∞ center O) (inside : MapsTo center O D.domain)
-    (column : P → ι → Cov) (smooth : ∀ j,ContDiffOn ℝ ∞ (fun p ↦ column p j) O) :
+    (column : P → «ι» → Cov) (smooth : ∀ j,ContDiffOn ℝ ∞ (fun p ↦ column p j) O) :
     ∀ j,ContDiffOn ℝ ∞ (fun p ↦ nativeMeanGraphRead D c coordinates (center p) (column p j)) O :=
   fun j ↦ nativeMeanGraphColumn_smooth D c coordinates O center sc inside (fun p ↦ column p j) (smooth j)
 
