@@ -2670,6 +2670,169 @@ variable {L : Type*} [Fintype L] {h : ℕ}
     (nativeRadialBodies (fun _ k ↦ nativeSamplingUnitBall k)) r x)
   (Eᵣ : ReachedGaussianPartition Rᵣ)
 
+section CenterTube
+open CriticalEmbedding.Phase1 Correction.IntegerCarriers Endpoint.PrimaryGaussianTransport
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxHeartbeats 200000
+
+/-- Both physical bands fit in one material flight once the sampling
+parameters have been chosen. The bound includes the growing cutoff. -/
+theorem registered_center_tube_cap {stage : ℕ} (par : PhysicalFeedbackParameters n stage) :
+    ∃ cap > (0 : ℝ), cap ≤ 1 ∧ ∀ a : ℝ, 0 < a → a ≤ cap →
+      ∀ x : ℝ, x = blockExponent stage ∨ x = blockExponent stage + 2*par.β →
+        Real.sqrt (a^x)*(2/a^par.β) ≤ 33*a^(blockExponent stage/2-blockExponent stage/640)/128 := by
+  let e := blockExponent stage
+  have gain : 0 < e/640-par.β := by
+    dsimp only [e]
+    linarith only [par.fine_width,blockExponent_pos stage]
+  have paid := fixedSourceThreshold_spec (by norm_num : (0:ℝ) ≤ 256) gain (by norm_num : (0:ℝ) < 33)
+  refine ⟨min 1 (fixedSourceThreshold 256 (e/640-par.β) 33),
+    lt_min zero_lt_one paid.1,min_le_left _ _,?_⟩
+  intro a ha small x band
+  have one := small.trans (min_le_left _ _)
+  have first := paid.2.2 a 1 ha (small.trans (min_le_right _ _)) one_pos le_rfl 1 le_rfl
+    256 (by norm_num) le_rfl
+  have absorb : a^(e/640-par.β)*256 ≤ 33 := by
+    simpa only [mul_one,one_mul,pow_one] using first
+  have split : a^(e/2-par.β) = a^(e/640-par.β)*a^(e/2-e/640) := by
+    rw [← Real.rpow_add ha]
+    congr 1
+    ring
+  have lower : e ≤ x := by
+    rcases band with eq | eq <;> rw [eq] <;> dsimp only [e] <;> linarith only [par.beta_pos]
+  calc
+    _ ≤ Real.sqrt (a^e)*(2/a^par.β) := mul_le_mul_of_nonneg_right
+      (Real.sqrt_le_sqrt (Real.rpow_le_rpow_of_exponent_ge ha one lower)) (by positivity)
+    _ = 2*a^(e/2-par.β) := by
+      rw [Real.sqrt_eq_rpow,←Real.rpow_mul ha.le,Real.rpow_sub ha]
+      ring
+    _ ≤ 33*a^(e/2-e/640)/128 := by
+      rw [split]
+      nlinarith only [mul_le_mul_of_nonneg_right absorb (Real.rpow_nonneg ha.le (e/2-e/640))]
+
+/-- With a constant sampled at the center the physical tube is the whole
+cutoff body, including the part outside the original amplitude support. -/
+theorem registered_center_tube (χ : X → ℝ) (c : X) (d : {t : ℝ // 0 < t}) {t : ℝ}
+    (ht : 0 < t) (cut : tsupport χ ⊆ Metric.closedBall 0 2) :
+    primaryCutoffBody (fun y : X ↦ χ (t • y)) c d ⊆ Metric.closedBall c ((d:ℝ)*(2/t)) := by
+  have sub : tsupport (fun y : X ↦ χ (t • y)) ⊆ (fun y : X ↦ t • y) ⁻¹' Metric.closedBall 0 2 := by
+    apply closure_minimal _ (Metric.isClosed_closedBall.preimage (continuous_const.smul continuous_id))
+    intro y hy
+    exact cut (subset_tsupport χ (show χ (t • y) ≠ 0 from hy))
+  rintro z ⟨y,hy,rfl⟩
+  have raw : t*‖y‖ ≤ 2 := by
+    have here : t • y ∈ Metric.closedBall (0:X) 2 := sub hy
+    simpa only [Metric.mem_closedBall,dist_zero_right,norm_smul,Real.norm_of_nonneg ht.le] using here
+  rw [Metric.mem_closedBall,dist_eq_norm,add_sub_cancel_left,norm_smul,Real.norm_of_nonneg d.2.le]
+  exact mul_le_mul_of_nonneg_left ((le_div_iff₀ ht).2 ((mul_comm _ _).le.trans raw)) d.2.le
+
+/-- Multiplication by a constant preserves the cutoff bound for both fields. -/
+theorem _root_.CriticalEmbedding.Convergence.FixedGaussianMaterial.center_weight_support
+    {idx : Type*} [Fintype idx] {site : MixedPhysicalSite Key idx n M}
+    (D₀ : FixedGaussianMaterial site) (c : ℝ) :
+    tsupport (c • D₀.onManifold D₀.nativeReal) ∪ tsupport (c • D₀.onManifold D₀.nativeImag) ⊆
+      D₀.chart.symm '' D₀.body := by
+  have keep (f : M → Y) : tsupport (c • f) ⊆ tsupport f := by
+    apply closure_minimal _ (isClosed_tsupport _)
+    intro x hx
+    change c • f x ≠ 0 at hx
+    exact subset_tsupport _ (show f x ≠ 0 from fun eq ↦ hx (by rw [eq,smul_zero]))
+  exact union_subset ((keep _).trans D₀.real_spec.2.1) ((keep _).trans D₀.imag_spec.2.1)
+
+/-- The source label of each active mode is a distinct member of the
+enlarged cluster around the actual observation. This also counts waves
+whose center is in a live room but whose value is outside its support. -/
+theorem ReachedGaussianPartition.center_weight_cover [DecidableEq L]
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage) (d step w : {s : ℝ // 0 < s})
+    (spacing : (step:ℝ) = (d:ℝ)*site.amplitude^par.β)
+    (flight : (d:ℝ)*(2/site.amplitude^par.β) ≤ (w:ℝ))
+    (bumps : Eᵣ.PhysicalBumps Rᵣ w) (widths : ∀ x, Eᵣ.width x ≤ 16*(w:ℝ))
+    (sheets slots : ℕ) (sheetBound : ∀ i : ↥Eᵣ.labels, (Rᵣ i.val).packet.count ≤ sheets)
+    (W : QuarticWeight n M)
+    (addr : Fin W.count → Σ i : ↥Eᵣ.labels, Eᵣ.chargedGridIndex Rᵣ i step × Fin slots)
+    (unique : Function.Injective addr)
+    (src : Fin W.count → FixedGaussianMaterial site)
+    (same : ∀ a, (src a).source = owner (addr a).1.val)
+    (center : ∀ a, (src a).center = physicalLatticeSite (step:ℝ) (addr a).2.1.2.val)
+    (width : ∀ a, (src a).width = d)
+    (cut : ∀ a, ∃ χ : X → ℝ, tsupport χ ⊆ Metric.closedBall 0 2 ∧
+      (src a).cutoff = fun y : X ↦ χ (site.amplitude^par.β • y))
+    (coeff : Fin W.count → ℝ)
+    (real : ∀ a, W.realField a = coeff a • (src a).onManifold (src a).nativeReal)
+    (imag : ∀ a, W.imagField a = coeff a • (src a).onManifold (src a).nativeImag)
+    (ph : Key → M → ℝ) (wv : Key → ℝ) :
+    let rate := primaryGridCountRate n (materialClusterRoomPrice (n:=n) M L * sheets * slots) 2 2
+    ∃ cover : MixedPrimaryCover (site.withMaterialPhases ph wv)
+        (⟨W,sampledPrimaryLabel⟩ : MixedPhysicalWeight Key n M),
+      cover.countRate = rate.coefficient ∧ cover.loss = rate.loss*⟨par.β,par.beta_pos.le⟩ ∧
+      cover.source = (fun a ↦ (src a).source) ∧ cover.body = (fun a ↦ (src a).body) := by
+  classical
+  intro rate
+  let source := fun a ↦ (src a).source
+  let body := fun a ↦ (src a).body
+  let tags := materialClusterRoomPrice (n:=n) M L * sheets * slots
+  let tau : ℝ≥0 := ⟨par.β,par.beta_pos.le⟩
+  let halo := (d:ℝ)*(2/site.amplitude^par.β)
+  have hp := Real.rpow_pos_of_pos site.positive par.β
+  have positive : 0 ≤ halo := mul_nonneg d.2.le (div_nonneg (by norm_num) hp.le)
+  have small (a : Fin W.count) : body a ⊆ Metric.closedBall (src a).center halo := by
+    obtain ⟨χ,supp,eq⟩ := cut a
+    change primaryCutoffBody (src a).cutoff (src a).center (src a).width ⊆ _
+    rw [eq,width a]
+    exact registered_center_tube χ _ d hp supp
+  have held (a : Fin W.count) : tsupport (W.realField a) ∪ tsupport (W.imagField a) ⊆
+      (site.chart (source a)).symm '' body a := by
+    rw [real a,imag a]
+    exact (src a).center_weight_support (coeff a)
+  have ratio : halo/(step:ℝ) = 2*site.amplitude^(-(2:ℝ)*par.β) := by
+    dsimp only [halo]
+    rw [spacing,show -(2:ℝ)*par.β=(-par.β)+(-par.β) by ring,
+      Real.rpow_add site.positive,Real.rpow_neg site.positive.le]
+    field_simp [hp.ne',d.2.ne'] <;> ring
+  let cover : MixedPrimaryCover (site.withMaterialPhases ph wv)
+      (⟨W,sampledPrimaryLabel⟩ : MixedPhysicalWeight Key n M) := {
+    source := source, body := body, primary := fun a ↦ Sum.inl a.val
+    closed := fun a ↦ (src a).closedBody
+    realBody := fun a ↦ subset_union_left.trans (held a)
+    imagBody := fun a ↦ subset_union_right.trans (held a)
+    label := fun a ↦ Or.inl rfl
+    countRate := rate.coefficient, loss := rate.loss*tau
+    count := by
+      intro o z _
+      let p := (site.chart o).symm z
+      let origin := fun i ↦ (site.chart i) p
+      let modes := activeIntegerPacketModes site.chart source body o z
+      let layout := Σ i : ↥Eᵣ.labels, Eᵣ.chargedGridIndex Rᵣ i step × Fin slots
+      let cluster : Finset layout := Finset.univ.filter (fun a ↦
+        dist (physicalLatticeSite (step:ℝ) a.2.1.2.val) (origin (owner a.1.val)) ≤ halo)
+      have included : modes.image addr ⊆ cluster := by
+        intro v hv
+        obtain ⟨a,ha,rfl⟩ := Finset.mem_image.mp hv
+        obtain ⟨y,hy,back⟩ : p ∈ (site.chart (source a)).symm '' body a := (Finset.mem_filter.mp ha).2
+        have atY : origin (owner (addr a).1.val) = y := by
+          change (site.chart (owner (addr a).1.val)) p = y
+          rw [←same a,←back]
+          exact (src a).chart.right_inv ((src a).target hy)
+        apply Finset.mem_filter.mpr
+        refine ⟨Finset.mem_univ _,?_⟩
+        rw [←center a,atY,dist_comm]
+        exact Metric.mem_closedBall.mp (small a hy)
+      have card : modes.card ≤ cluster.card := by
+        rw [← Finset.card_image_of_injective modes unique]
+        exact Finset.card_le_card included
+      have grid : (cluster.card:ℝ) ≤ (tags:ℝ)*(2*(halo/(step:ℝ))+5)^n :=
+        Eᵣ.enlarged_cluster_grid_count Rᵣ w bumps widths sheets slots sheetBound step origin halo positive flight
+      rw [ratio] at grid
+      have raw := (Nat.cast_le.mpr card : (modes.card:ℝ) ≤ cluster.card).trans grid
+      have paid := primaryGridCountRate_pays modes tags (2:ℝ≥0) 2 (δ:=site.δ)
+        site.positive site.small par.beta_pos.le raw
+      change (modes.card:ℝ) ≤ (rate.coefficient:ℝ)*site.amplitude^(-((rate.loss*tau:ℝ≥0):ℝ))
+      simpa only [ForcingSeedRate.value,NNReal.coe_mul,Nat.cast_zero,mul_zero,zero_div,
+        Real.rpow_zero,mul_one,neg_mul,neg_zero] using! paid.bound }
+  exact ⟨cover,rfl,rfl,rfl,rfl⟩
+
+end CenterTube
+
 /-- The two positive Gaussian moment tables serve every occupied solving cell.
 Each mixed word reads its determinant on the same nodes that built the two
 charged phase registers and their buffered covers. -/
