@@ -223,7 +223,7 @@ incoming speed and graph. Fixed ratios and the graph are absent from
 the two reference phase hypotheses and the equal-energy argument. -/
 theorem exists_elected_shape_chart_room (he : e∈IsManifold.maximalAtlas IM ∞ M)
     (J : ℕ) (hJ : 1≤J) (K U : Set Model) (compact : IsCompact K) (opened : IsOpen U)
-    (sub : K⊆U) (target : U⊆e.target) (init radius : ℝ) (hi : 0≤init) (hr : 0<radius) :
+    (sub : K⊆U) (target : U⊆e.target) (init radius : ℝ) (hi : 0 ≤ init) (hr : 0<radius) :
     ∃ cmin≥(1:ℝ), ∀ held≥cmin, ∀ hist : ShapePrices, ∃ η>(0:ℝ), ∃ δlate>(0:ℝ),
       Room J K U init radius held hist η δlate := by
   have reg := funded_shape_reference_phases (seed:=seed) (spray:=spray) (q:=q) (σ:=σ)
@@ -282,7 +282,7 @@ theorem exists_elected_shape_atlas_room {«ι» : Type*} [Fintype «ι»]
     (chart : «ι»→OpenPartialHomeomorph M Model) (he : ∀ i,chart i∈IsManifold.maximalAtlas IM ∞ M)
     (J : ℕ) (hJ : 1≤J) (K U : «ι»→Set Model) (compact : ∀ i,IsCompact (K i))
     (opened : ∀ i,IsOpen (U i)) (sub : ∀ i,K i⊆U i) (target : ∀ i,U i⊆(chart i).target)
-    (init radius : «ι»→ℝ) (hi : ∀ i,0≤init i) (hr : ∀ i,0<radius i) :
+    (init radius : «ι»→ℝ) (hi : ∀ i, 0 ≤ init i) (hr : ∀ i,0<radius i) :
     ∃ Cmin≥(1:ℝ), ∀ held≥Cmin, ∀ hist : «ι»→ShapePrices, ∃ η>(0:ℝ), ∃ δlate>(0:ℝ),
       ∀ i,atlasRoom (chart i) J (K i) (U i) (init i) (radius i) held (hist i) η δlate := by
   classical
