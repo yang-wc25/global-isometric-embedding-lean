@@ -1774,6 +1774,81 @@ theorem exists_registered_mixed_chart_readings (atlas : BufferedScalarAtlas L n 
 
 #print axioms exists_registered_mixed_chart_readings
 
+/-- At an observed grid center the actual signed word can be read in the
+first letter's chart.  Only individual covector errors are pulled back.
+The equality holds at *every* wavelength, including the coarse one. -/
+theorem registered_observed_word_at_owner (atlas : BufferedScalarAtlas L n M)
+    (windows : MixedPriceGeometry atlas) :
+    ∃ B : ℝ, 1 ≤ B ∧ ∀ (c : L → X) (s : {v : ℝ // 0 < v}), (s:ℝ) ≤ 1 →
+      ∀ (o i : L) (z : X), z ∈ atlas.observationSet c s o →
+      let obs := atlas.nativeCharts c s o
+      let own := atlas.nativeCharts c s i
+      let J := fderiv ℝ ((own : M → X) ∘ (obs.symm : X → M)) z
+      obs.symm z ∈ windows.window i →
+      ∀ {Letter : Type*} [DecidableEq Letter] (word : Letter →₀ ℤ) (waves : Letter → ℝ)
+        (frozen actual : Letter → StrongDual ℝ X) (ε cap : ℝ), ε ≤ 1 →
+        (∀ k ∈ word.support, ‖frozen k‖ ≤ cap) →
+        (∀ k ∈ word.support, ‖actual k - (frozen k).comp J‖ ≤ ε/B) →
+        ∃ nearby : Letter → StrongDual ℝ X,
+          (∀ k ∈ word.support, ‖nearby k‖ ≤ cap+1) ∧
+          (∀ k ∈ word.support, dist (frozen k) (nearby k) ≤ ε) ∧
+          ∀ v : ℝ, (materialSignedReading word v waves nearby).comp J =
+            materialSignedReading word v waves actual := by
+  classical
+  let cores : MixedPriceGeometry atlas :=
+    ⟨fun i ↦ atlas.observationBody i ∪ windows.window i,
+      fun i ↦ (atlas.compact_observationBody i).isClosed.union (windows.closed i),
+      fun i ↦ union_subset (atlas.observationBody_subset_source i) (windows.inside i)⟩
+  obtain ⟨B,one,ready⟩ := exists_registered_mixed_chart_readings atlas cores
+  refine ⟨B,one,?_⟩
+  intro c s small o i z seen obs own J visit Letter dec word waves frozen actual ε cap tiny bounded error
+  have pos : 0 < B := zero_lt_one.trans_le one
+  have target : z ∈ obs.target :=
+    nativeOuterCutoff_support_in_chart (atlas.supportCutoff o) _ _ seen
+  have nativeCut : c o+(s:ℝ) • z ∈ tsupport (atlas.cutoff o) := by
+    change z ∈ tsupport (atlas.nativeCutoffs c s o) at seen
+    rwa [nativeOuterCutoff_tsupport] at seen
+  have observed : obs.symm z ∈ atlas.observationBody o := ⟨_,nativeCut,rfl⟩
+  obtain ⟨coord,agree⟩ := ready c s small (fun a : L ↦ a) (fun _ ↦ z)
+  obtain ⟨paid,reads⟩ := agree o i target ⟨Or.inr visit,Or.inl observed⟩
+  let T := if o=i then ContinuousLinearEquiv.refl ℝ (StrongDual ℝ X) else coord o i
+  have read (ξ : StrongDual ℝ X) : T ξ = ξ.comp J := by
+    have readsξ := reads ξ
+    change (if o=i then ContinuousLinearEquiv.refl ℝ (StrongDual ℝ X) else
+      if ‖(coord o i).symm.toContinuousLinearMap‖ ≤ B then coord o i else
+        ContinuousLinearEquiv.refl ℝ (StrongDual ℝ X)) ξ = ξ.comp J at readsξ
+    rw [if_pos paid] at readsξ
+    exact readsξ
+  have inverse : ‖T.symm.toContinuousLinearMap‖ ≤ B := by
+    dsimp only [T]
+    split
+    · exact (ContinuousLinearMap.norm_id_le (𝕜:=ℝ) (E:=StrongDual ℝ X)).trans one
+    · exact paid
+  let nearby := fun k ↦ T.symm (actual k)
+  have drift (k) (hk : k ∈ word.support) : dist (frozen k) (nearby k) ≤ ε := by
+    rw [dist_comm,dist_eq_norm]
+    have paidError : ‖actual k - T (frozen k)‖ ≤ ε/B := by
+      rw [read]
+      exact error k hk
+    have difference : T.symm (actual k - T (frozen k)) = nearby k - frozen k := by
+      rw [map_sub,T.symm_apply_apply]
+    rw [← difference]
+    apply (T.symm.toContinuousLinearMap.le_opNorm _).trans
+    exact (mul_le_mul inverse paidError (norm_nonneg _) pos.le).trans_eq (by field_simp)
+  refine ⟨nearby,?_,drift,?_⟩
+  · intro k hk
+    calc
+      ‖nearby k‖ = ‖frozen k + (nearby k - frozen k)‖ := by rw [add_comm,sub_add_cancel]
+      _ ≤ ‖frozen k‖ + ‖nearby k - frozen k‖ := norm_add_le (frozen k) (nearby k - frozen k)
+      _ ≤ cap+1 := add_le_add (bounded k hk) (by
+        rw [← dist_eq_norm,dist_comm]
+        exact (drift k hk).trans tiny)
+  · intro v
+    rw [← read]
+    simp only [materialSignedReading,map_sum,map_smul,nearby,T.apply_symm_apply]
+
+#print axioms registered_observed_word_at_owner
+
 /-- Passing to a common wavelength scales all rows of the same installed
 matrix. No bound on the unscaled coarse covector is needed. -/
 private theorem registered_grid_det_smul
