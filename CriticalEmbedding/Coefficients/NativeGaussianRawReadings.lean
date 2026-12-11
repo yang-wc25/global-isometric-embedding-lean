@@ -57,7 +57,6 @@ variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
   (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
-local notation "G" => (Probe D.atlas → ℝ)
 local notation "EC" => EnergyColumnSpace Amb
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
@@ -66,7 +65,7 @@ local notation "KP" => kernelProbe D raw z m ρ θ d ds δ C code ε g
 local notation "Proj" => heldProjection D raw z m ρ θ d ds δ C code ε g
 local notation "sol" => terminalSolvedScalars D raw z m ρ θ ds ε
 local notation "Read" => ambientRead D raw z sf ds
-local notation "Endp" ε' => UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+local notation "Endp" ε':arg => UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
 
 
 open CategoryTheory
@@ -75,7 +74,7 @@ open scoped Manifold
 local notation "Pulse" => Icc (0:ℝ) 1
 local notation "UnitSlow" => M × Pulse
 local notation "UnitMark" => UnitSlow × Angles
-local notation "UnitModel" => IM.prod (𝓡∂ 1)
+local notation "UnitModel" => ModelWithCorners.prod IM (𝓡∂ 1)
 local notation "HeldIndex" => Fin ((n-2)*(n-1)/2)
 local notation "Label" => Fin (4*n)
 local notation "axis" => fundedTorusAxis n
@@ -87,8 +86,8 @@ attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-local notation "MarkModel" => UnitModel.prod 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
-local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
+local notation "MarkModel" => ModelWithCorners.prod UnitModel 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
+local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
 local notation "Held" => sprayHeld D raw z m ρ θ d ds ε δ C code
 local notation "Row" => sprayRow D raw z sf ds
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
@@ -102,7 +101,7 @@ local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace 
 local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
 local notation "Primitives" => (Fin ((n+1).choose 2) → ℝ)
 local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Pressed" ord v => (Hold (sprayMark ord v)).ker
+local notation "Pressed" ord:arg v:arg => (Hold (sprayMark ord v)).ker
 local notation "Patch" => MaterialKernelPatch D raw z m ρ sf θ d ds ε δ C code (f := f)
 
 
@@ -152,7 +151,7 @@ theorem materialMarkColumn_smooth (l : OldLine n) :
   let Ω := referenceNormalSprayGlobalFamily (I := IM) f (Prod.fst : UnitSlow → M) R (fun _ _ => (1:ℝ)) C₀
   have sm : ContDiff ℝ ∞ (fun p : Parameter => Ω (materialRawDecode p) v.1) :=
     (all.comp ((materialRawDecode (n := n)).contDiff.contMDiff.prodMk contMDiff_const)).contDiff
-  exact contDiff_const.clm_comp ((contDiff_apply ℝ _ (ℓ.symm l)).comp sm)
+  exact contDiff_const.clm_comp ((contDiff_apply ℝ _ ((ℓ).symm l)).comp sm)
 
 include spray in
 theorem gaussianValuePacket_smooth :
@@ -165,13 +164,13 @@ theorem gaussianValuePacket_smooth :
   intro j
   let col := materialMarkColumn (f := f) ord radius B v
   let R (p : Parameter) := originalFourierResidual D raw z sf ds v.1.1 (fun l => (col p l).toLinearMap) v.2
-  change ContDiffAt ℝ ∞ (fun t => completePacketOperator names basis (Hold (sprayMark ord v)).toLinearMap (R t) Q j) p
+  change ContDiffAt ℝ ∞ (fun t => packetStratumRows names basis (Hold (sprayMark ord v)).toLinearMap (R t) Q j) p
   obtain ⟨i,rfl⟩ := names.symm.surjective j
   rcases i with i | (i | i)
-  · simpa only [completePacketOperator,
+  · simpa only [packetStratumRows,
       LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,LinearMap.proj_apply] using
         (contDiffAt_const (c := Hold (sprayMark ord v) Q i.castSucc) (x := p) (n := ∞) (𝕜 := ℝ))
-  · simpa only [completePacketOperator,
+  · simpa only [packetStratumRows,
       LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,LinearMap.proj_apply] using
         (contDiffAt_const (c := Hold (sprayMark ord v) Q (Fin.last D.beforePulse)) (x := p) (n := ∞) (𝕜 := ℝ))
   · have res : ContDiffAt ℝ ∞ (fun p : Parameter => originalFourierResidual D raw z sf ds v.1.1
@@ -181,12 +180,12 @@ theorem gaussianValuePacket_smooth :
       intro l _
       exact contDiffAt_const.smul (((materialMarkColumn_smooth D raw z m ρ sf θ d ds ε δ C code radius B spray v l).contDiffAt).clm_apply contDiffAt_const)
     have sm := (innerSL ℝ (basis ((EuclideanSpace.basisFun (Fin r) ℝ) i))).contDiffAt.comp p res
-    simpa only [completePacketOperator,
+    simpa only [packetStratumRows,
       LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,ContinuousLinearMap.coe_coe,R] using sm
 
 end Packet
 
-section Patch
+section MaterialPatchProofs
 variable {D raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
 variable (P : Patch ord radius B μ)
@@ -219,5 +218,5 @@ theorem MaterialKernelPatch.gaussianNormalRead_raw_smoothAt
   exact ⟨fun p => NativeNormalCoefficients.coefficients (F p) (L p),
     (NativeNormalCoefficients.coefficients_smoothAt F q sF epi).clm_apply sL,fun p hp => rfl⟩
 
-end Patch
+end MaterialPatchProofs
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
