@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.LeadingColumnComparison
+import CriticalEmbedding.Coefficients.RelativeVerticalTruncation
 
 /-! The map on a chain supported through horizontal column r has its
 highest component in that same column. The concrete source and target
@@ -38,6 +39,13 @@ local notation "B" => RelativeCarrierResolution.columnGrid G R
 local notation "diagS" => diagonal τ N
 local notation "diagT" => RelativeCarrierResolution.cutAt G R c
 variable (A : NestedFlagHomotopies.System τ G N c)
+
+/-- The lift constructed just from the floor condition is exactly the
+map into the canonical truncated column, including its module structure. -/
+theorem cutValue_eq_codRestrict (n : ℕ) :
+    (cutValue τ G N A n : diagonal τ N n →ₗ[ℤ] RelativeCarrierResolution.cutAt G (rooms τ N) c n) =
+      (targetValue τ G N A n).codRestrict (RelativeCarrierResolution.cutAt G (rooms τ N) c n)
+        (targetValue_above τ G N A n) := rfl
 
 theorem cutValue_below {n b : ℕ} {z : diagS n} (h : BelowRow b z.val) :
     BelowRow b (cutValue τ G N A n z).val.val := by
