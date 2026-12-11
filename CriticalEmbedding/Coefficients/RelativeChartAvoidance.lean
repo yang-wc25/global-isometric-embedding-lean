@@ -49,6 +49,7 @@ theorem smoothImagesIn.ae_translate_on {S T : Set Y} {b k : ℕ}
   apply hv
   apply mem_iUnion.mpr
   refine ⟨⟨e,he⟩,(t,x),⟨ht,hx⟩,?_⟩
+  change coord.symm (e.2.2 t - test x) = v
   rw [eq,add_sub_cancel_right,coord.symm_apply_apply]
 
 /-- Each source chart has its own dimension. Shared faces and points
@@ -100,7 +101,12 @@ theorem approximate_compact_chart_test (K : Set X) (hK : IsCompact K) (f : K →
   obtain ⟨χ,subord⟩ := SmoothPartitionOfUnity.exists_isSubordinate 𝓘(ℝ,X) hK.isClosed
     (fun i : s => U i.val) (fun _ => Metric.isOpen_ball) small
   let g (x : X) := ∑ i : s,χ i x • f i.val
-  have sm : ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,Y) ∞ g := ContMDiff.sum (s := Finset.univ) (fun i _ => (χ i).contMDiff.smul contMDiff_const)
+  have term_smooth (i : s) :
+      ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,Y) ∞ (fun x : X => χ i x • f i.val) :=
+    (χ i).contMDiff.smul
+      (contMDiff_const : ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,Y) ∞ (fun _ : X => f i.val))
+  have sm : ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,Y) ∞ g :=
+    ContMDiff.sum (t := (Finset.univ : Finset s)) (fun i _ => term_smooth i)
   refine ⟨g,contMDiff_iff_contDiff.mp sm,?_⟩
   intro x
   have total : ∑ i : s,χ i x.val=1 := by simpa only [finsum_eq_sum_of_fintype] using χ.sum_eq_one x.property
@@ -131,7 +137,11 @@ private theorem compact_chart_tube {K : Set X} (B : Set K) (hB : IsCompact B) (f
       have hz : v=0 := hv
       simpa only [mem_preimage,hz,add_zero] using inside hx)
   obtain ⟨r,hr,all⟩ := Metric.mem_nhds_iff.mp (openU.mem_nhds (zero (mem_singleton _)))
-  exact ⟨r,hr,W,openW,loc,fun x hx v hv => works ⟨all (by simpa only [Metric.mem_ball,dist_zero_right] using hv),hx⟩⟩
+  exact ⟨r,hr,W,openW,loc,?_⟩
+  intro x hx v hv
+  have mem : v ∈ U := all (show v ∈ Metric.ball (0 : Y) r by
+    simpa only [Metric.mem_ball,dist_zero_right] using hv)
+  exact works (show (v,x) ∈ U ×ˢ W from ⟨mem,hx⟩)
 
 /-- A continuous test on an arbitrary compact subset of a Euclidean
 domain deforms off the actual bad set, preserving every point in a
@@ -160,7 +170,7 @@ theorem smoothImagesIn.relative_compact_test {S T V : Set Y} {b : ℕ}
   have good := cover.ae_translate_covered source coord g smooth
   let ball := coord ⁻¹' Metric.ball 0 (r/2)
   have zero : (0:Fin k → ℝ)∈ball := by
-    change coord 0∈_
+    change coord 0 ∈ Metric.ball (0 : Y) (r/2)
     rw [map_zero]
     exact Metric.mem_ball_self (half_pos pos)
   have posMeasure : 0<volume ball := (Metric.isOpen_ball.preimage coord.continuous).measure_pos volume ⟨0,zero⟩
@@ -193,7 +203,8 @@ theorem smoothImagesIn.relative_compact_test {S T V : Set Y} {b : ℕ}
     ((continuous_subtype_val.comp continuous_fst).mul (cχ.comp continuous_snd)).smul
       (((continuous_const.add (smooth.continuous.comp continuous_subtype_val)).sub cont).comp continuous_snd)
   have sz (t : unitInterval) (x : K) : ‖move t x‖<r := by
-    rw [move,norm_smul,Real.norm_eq_abs,abs_of_nonneg (mul_nonneg t.property.1 (hχ x).1)]
+    change ‖(t.val*χ x) • displacement x‖ < r
+    rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg (mul_nonneg t.property.1 (hχ x).1)]
     have le : t.val*χ x≤1 := (mul_le_of_le_one_right t.property.1 (hχ x).2).trans t.property.2
     exact (mul_le_of_le_one_left (norm_nonneg _) le).trans_lt (sd x)
   refine ⟨H,W,(cont.comp continuous_snd).add cmove,isOpen_interior.preimage continuous_subtype_val,
@@ -201,7 +212,7 @@ theorem smoothImagesIn.relative_compact_test {S T V : Set Y} {b : ℕ}
   · intro x
     simp [H,move]
   · intro t x hx
-    have eq : β x.val=1 := interior_subset hx
+    have eq : β x.val=1 := interior_subset (s := {y : X | β y = 1}) (show x.val ∈ interior {y : X | β y = 1} from hx)
     simp [H,move,χ,eq]
   · intro t x
     refine ⟨keep x (all (mem_univ _)) _ ((sz t x).trans_le toV),?_⟩
