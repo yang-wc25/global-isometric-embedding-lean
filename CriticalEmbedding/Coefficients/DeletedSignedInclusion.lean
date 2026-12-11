@@ -1,5 +1,4 @@
-import CriticalEmbedding.Coefficients.MarkedDeletionTracks
-import CriticalEmbedding.Coefficients.EquatorialSignedHomology
+import CriticalEmbedding.Coefficients.SignedSubspaceChains
 
 /-! Naturality of deletion on signed chains for the given inclusion of
 topological spaces. The undeleted homotopy is used only in the bottom
@@ -18,6 +17,7 @@ variable {X Y : TopCat.{0}} (σ : X ⟶ X) (τ : Y ⟶ Y) (f : X ⟶ Y) (hf : σ
 def retainedMap : TopCat.of A ⟶ TopCat.of B :=
   TopCat.ofHom ⟨fun x => ⟨f x.val,keep x.property⟩,(f.hom.continuous.comp continuous_subtype_val).subtype_mk _⟩
 
+include hf in
 theorem retainedMap_deck :
     deck σ A iA ≫ retainedMap f A B keep = retainedMap f A B keep ≫ deck τ B iB := by
   ext x
@@ -41,9 +41,12 @@ theorem retainedSigned_natural (k : ℕ) :
   calc
     _ = SignedChainComplex.mapComplex (deck σ A iA) τ (retainedMap f A B keep ≫ embed B)
         (show deck σ A iA ≫ (retainedMap f A B keep ≫ embed B)=(retainedMap f A B keep ≫ embed B) ≫ τ from half) :=
-      (SignedChainComplex.mapComplex_comp _ _ _ _ _ _ _ _).symm
+      (SignedChainComplex.mapComplex_comp (deck σ A iA) (deck τ B iB) τ
+        (retainedMap f A B keep) (embed B) (retainedMap_deck σ τ f hf A B iA iB keep)
+        (deck_embed τ B iB) half).symm
     _ = SignedChainComplex.mapComplex (deck σ A iA) τ (embed A ≫ f) half := rfl
-    _ = _ := SignedChainComplex.mapComplex_comp _ _ _ _ _ _ _ _
+    _ = _ := SignedChainComplex.mapComplex_comp (deck σ A iA) σ τ
+      (embed A) f (deck_embed σ A iA) hf half
 
 /-- An isomorphism of the original homology groups and the two actual
 deletion inclusions give an isomorphism induced by the restricted map. -/
@@ -58,7 +61,9 @@ theorem retainedSigned_isIso (k : ℕ) (small : IsIso (signedEmbedding σ A iA k
   have eqn : homologyMap (retainedSignedMap σ τ f hf A B iA iB keep) k=
       signedEmbedding σ A iA k ≫ homologyMap (SignedChainComplex.mapComplex σ τ f hf) k ≫ e.inv := by
     apply (cancel_mono e.hom).mp
-    simpa only [Category.assoc,Iso.inv_hom_id,Category.comp_id] using retainedSigned_natural σ τ f hf A B iA iB keep k
+    simp only [Category.assoc, Iso.inv_hom_id, Category.comp_id]
+    rw [show e.hom = signedEmbedding τ B iB k from asIso_hom _]
+    exact retainedSigned_natural σ τ f hf A B iA iB keep k
   rw [eqn]
   infer_instance
 
