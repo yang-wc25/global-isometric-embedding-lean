@@ -1,0 +1,96 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-48858585239",
+  "timestamp_utc": "2026-12-11T19:33:07Z",
+  "commit_sha": "d2517b93c1c4423175f023b978c21d3cd02ac9ca",
+  "worker_session": "gh-actions-48858585239",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=2 ram=7.7Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 1,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.Fits",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.Raw",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.gen",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.drop",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.facet",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.opposite",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.horizontal",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.vertical",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.flip",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.horizontal_gen",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.vertical_gen",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.flip_gen",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.horizontal_squared",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.vertical_squared",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.commute",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.flip_horizontal",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.flip_vertical",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.Signed",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.project",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.horizontalD",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.verticalD",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.horizontalD_squared",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.verticalD_squared",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.signed_commute",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.diagonal",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.totalD",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.totalD_squared",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.total",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.total_d",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.forgetRaw",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.forgetRaw_gen",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.forgetRaw_flip",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.forgetRaw_vertical",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.forgetRaw_horizontal",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.forget",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.forget_horizontal",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.forget_vertical",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.augmentAt",
+    "CriticalEmbedding.Coefficients.NestedCarrierResolution.augmentation"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NestedCarrierResolution.lean": {
+      "bytes": 13341,
+      "git_blob_sha": "db1efd59f0fbd75295af074f0ddbab48a1c53ec6"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 79.81,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NestedCarrierResolution",
+      "exit_code": 1,
+      "duration_sec": 77.57,
+      "output_bytes": 1206819
+    }
+  ]
+}
