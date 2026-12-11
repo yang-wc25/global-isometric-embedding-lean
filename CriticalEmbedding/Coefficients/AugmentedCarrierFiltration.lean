@@ -13,6 +13,7 @@ bounded by the total degree plus one.
 
 noncomputable section
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 namespace CriticalEmbedding.Coefficients.NestedCarrierResolution.Augmented
 
@@ -114,7 +115,7 @@ variable (rows : ∀ s k (x : Cell τ nodes s k),RowCycle τ nodes s k x →
 include rows in
 theorem fill_below_of_rows (n j : ℕ) (x : Grid τ nodes) (deg : degree τ nodes n x) (closed : differential τ nodes x=0)
     (band : Below τ nodes j x) : ∃ y : Grid τ nodes,degree τ nodes (n+1) y ∧ differential τ nodes y=x := by
-  apply CarrierGrid.fill_below_of_rows (signedGrid τ nodes) _ n j x deg closed band
+  refine CarrierGrid.fill_below_of_rows (signedGrid τ nodes) ?_ n j x deg closed band
   intro a b q hq
   apply rows a b q
   cases a <;> exact hq
@@ -129,14 +130,14 @@ section Original
 
 variable {E Z : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
-  (π : X ⟶ TopCat.of E) (G : Set E) (same : ∀ x,π (τ x)=π x)
-  (bad : ∀ x,π x∉G) (charts : ∀ x,∃ R : OriginalRectangle E Z G,R.atPoint=π x)
-local notation "Γ" => actualNodes (Z := Z) τ G π same
+  («π» : X ⟶ TopCat.of E) («G» : Set E) (same : ∀ x,«π» (τ x)=«π» x)
+  (bad : ∀ x,«π» x∉«G») (charts : ∀ x,∃ R : OriginalRectangle E Z «G»,R.atPoint=«π» x)
+local notation "Γ" => actualNodes (Z := Z) τ «G» «π» same
 
 include bad charts in
 theorem fill_below (n j : ℕ) (x : Grid τ Γ) (deg : degree τ Γ n x) (closed : differential τ Γ x=0)
     (band : Below τ Γ j x) : ∃ y : Grid τ Γ,degree τ Γ (n+1) y ∧ differential τ Γ y=x :=
-  fill_below_of_rows τ Γ (row_fills τ π G same bad charts) n j x deg closed band
+  fill_below_of_rows τ Γ (row_fills τ «π» «G» same bad charts) n j x deg closed band
 
 include bad charts in
 /-- All homogeneous cycles of the augmented total complex bound,
@@ -144,7 +145,27 @@ including total degree zero. -/
 theorem homogeneous_cycles_bound (n : ℕ) (x : Grid τ Γ) (deg : degree τ Γ n x)
     (closed : differential τ Γ x=0) :
     ∃ y : Grid τ Γ,degree τ Γ (n+1) y ∧ differential τ Γ y=x :=
-  fill_below τ π G same bad charts n (n+1) x deg closed (fun s k hk => deg s k (by omega))
+  fill_below τ «π» «G» same bad charts n (n+1) x deg closed (fun s k hk => deg s k (by omega))
 
 end Original
+
+#print axioms degree_add
+#print axioms degree_sub
+#print axioms differential_degree
+#print axioms differential_squared
+#print axioms refine_degree
+#print axioms prism_degree
+#print axioms refine_closed
+#print axioms prism_identity
+#print axioms prism_of_closed
+#print axioms single_self
+#print axioms single_off
+#print axioms single_degree
+#print axioms single_boundary_top
+#print axioms single_boundary_above
+#print axioms fill_below_of_rows
+#print axioms cycles_bound_of_rows
+#print axioms fill_below
+#print axioms homogeneous_cycles_bound
+
 end CriticalEmbedding.Coefficients.NestedCarrierResolution.Augmented
