@@ -135,12 +135,14 @@ def _root_.CriticalEmbedding.Endpoint.NativeSpatialGridInstallation
       (fun r ↦ quarticBlockVelocityPrice (K r)) ∧
     (∀ r, CorrectionSourceObservation ag (blocks.block r)
       (quarticFeedbackOrder (blocks.block (r+1)).grade (nativeGridFeedbackDepth n r))) ∧
+    ∀ extra : ℕ → {v : ℝ // 0 < v},
     ∃ (h : ℝ) (hp : 0 < h) (hsmall : h < 1) (Fstar : M → Y) (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ Fstar)
       (s : {v : ℝ // 0 < v}) (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
       (I : FiniteInstallationTo g heightMap (criticalHeightReadout n h7) Fstar (chord/2) (gap/4)),
       2 ≤ I.K ∧ ∀ c : idx → X, ∃ (hs : (s:ℝ) ≤ 1) (budget : ℕ → ℝ) (rowPrice : ℝ),
         (∀ r, 0 < budget r ∧ finiteExitCap ag blocks budget guard hg r ≤ cap r) ∧
         (∀ r, finiteExitCap ag blocks budget guard hg r ≤ commonCap r) ∧
+        (∀ r, finiteExitCap ag blocks budget guard hg r ≤ (extra r:ℝ)) ∧
         installedQuarticAmplitude ag blocks budget guard hg = h ∧ 0 ≤ rowPrice ∧
         EndpointReferenceTable ag blocks c s Fstar budget guard hg ∧
         InstalledReferenceRows ag blocks.block c s Fstar h (fun _ _ ↦ rowPrice) (fun _ _ ↦ rowPrice) ∧
@@ -189,24 +191,28 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_spatial_grid_installa
   intro primaryK primaryFee inverse kernel seed
   delta Endpoint.NativeSpatialGridInstallation
   intro grade rates sampling book K fee fraction cap commonCap
-  let request := fun r ↦ min (cap r) (commonCap r)
+  obtain ⟨blocks,ticket,mc,mcPos,_,install⟩ := buy K fee sampling
+  refine ⟨blocks,ticket.1,ticket.2,?_⟩
+  intro extra
+  let request := fun r ↦ min (cap r) (min (commonCap r) (extra r:ℝ))
   have positive (r : ℕ) : 0 < request r :=
     lt_min
       (pricedGridAmplitudeCap_spec (κ:=Key) (q:=q) j dual basis ag geometry r (grade r) (rates r) (seed r) (fraction r)).1
-      (commonMaterialGridCap_spec (κ:=Key) (q:=q) j dual basis
-        (inverse r) (kernel r) (seed r) ag geometry r (grade r)).1
-  obtain ⟨blocks,ticket,mc,mcPos,_,install⟩ := buy K fee sampling
+      (lt_min (commonMaterialGridCap_spec (κ:=Key) (q:=q) j dual basis
+        (inverse r) (kernel r) (seed r) ag geometry r (grade r)).1 (extra r).property)
   obtain ⟨Fstar,smooth,s,μ,hμ,hμ₁,I,length,atCenter⟩ := install request positive
   let initial := weightInitialAllowance request mc
   let h := installedQuarticAmplitude ag blocks initial guard hg
   have spec := installedQuarticAmplitude_spec ag blocks initial (weightInitialAllowance_pos positive mcPos) guard hg
-  refine ⟨blocks,ticket.1,ticket.2,h,spec.1,spec.2.1,Fstar,smooth,s,μ,hμ,hμ₁,I,length,?_⟩
+  refine ⟨h,spec.1,spec.2.1,Fstar,smooth,s,μ,hμ,hμ₁,I,length,?_⟩
   intro c
   obtain ⟨hs,budget,rowPrice,bounded,_,sameAmplitude,nonnegative,table,rows,reader,first,run⟩ := atCenter c
   have fits (r : ℕ) : finiteExitCap ag blocks budget guard hg r ≤ request r :=
     (finiteExitCap_le_weight_allowance ag blocks budget guard hg r).trans ((bounded r).2.trans (min_le_left _ _))
   exact ⟨hs,budget,rowPrice,fun r ↦ ⟨(bounded r).1,(fits r).trans (min_le_left _ _)⟩,
-    fun r ↦ (fits r).trans (min_le_right _ _),sameAmplitude,nonnegative,table,rows,first,reader,
+    fun r ↦ ((fits r).trans (min_le_right _ _)).trans (min_le_left _ _),
+    fun r ↦ ((fits r).trans (min_le_right _ _)).trans (min_le_right _ _),
+    sameAmplitude,nonnegative,table,rows,first,reader,
     fun parts ↦ (run parts).exists_prescribed_metric⟩
 
 /-- Buy the primary velocity and comparison slots from the fixed growing
