@@ -30,6 +30,8 @@ open CriticalEmbedding.Installation.MasterSeparationWindow
 open scoped BigOperators Classical ContDiff Topology TensorProduct AtlasParameterInstances
 
 
+set_option backward.isDefEq.respectTransparency false
+
 section Coordinates
 
 variable {T V : Type*} [NormedAddCommGroup T] [NormedSpace ℝ T] [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -43,16 +45,16 @@ theorem measuredVectorFrame_smooth {k : ℕ} (v : Fin k → T → V) (U : Set T)
   have e (x : T) : measuredVectorFrame (fun i => v i x) =
       ∑ i, (EuclideanSpace.proj i).smulRight (v i x) := by
     ext t : 1
-    simp only [measuredVectorFrame,ContinuousLinearMap.comp_apply,LinearMap.coe_toContinuousLinearMap',
-      Fintype.linearCombination_apply,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smulRight_apply] <;> rfl
+    rw [ContinuousLinearMap.sum_apply]
+    rfl
   simp_rw [e]
   apply ContDiffOn.sum
   intro i _
-  exact ((ContinuousLinearMap.smulRightL ℝ (EuclideanSpace ℝ (Fin k)) V).contDiff.comp_contDiffOn
-    (contDiffOn_const (c := EuclideanSpace.proj i))).clm_apply (hv i)
+  exact (ContinuousLinearMap.smulRightL ℝ (EuclideanSpace ℝ (Fin k)) V
+    (EuclideanSpace.proj i)).contDiff.comp_contDiffOn (hv i)
 
 theorem measuredVectorFrame_span_inj {k : ℕ} (v : Fin k → V) (hi : LinearIndependent ℝ v) :
-    (measuredVectorFrame v).range=span ℝ (range v) ∧ Function.Injective (measuredVectorFrame v) := by
+    (measuredVectorFrame v).range=Submodule.span ℝ (Set.range v) ∧ Function.Injective (measuredVectorFrame v) := by
   let e := PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin k => ℝ)
   let F := Fintype.linearCombination ℝ v
   have hr : (measuredVectorFrame v).range=F.range := by
@@ -67,35 +69,46 @@ theorem measuredVectorFrame_span_inj {k : ℕ} (v : Fin k → V) (hi : LinearInd
 
 end Coordinates
 
+set_option quotPrecheck false
+set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 100000
+
 section Actual
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 
-private local instance {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] :
+private local instance nrhf_inst1 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] :
     IsClosed (symmetricSquareRelations E : Set (E ⊗[ℝ] E)) := Submodule.closed_of_finiteDimensional _
 
-private local instance {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] :
+private local instance nrhf_inst2 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] :
     NormedAddCommGroup (SymmetricSquare E) := Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations E)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] {n : ℕ} {pos : 0<n}
 
+private local instance nrhfTangentNorm (x : M) : NormedAddCommGroup (TangentSpace I x) :=
+  inferInstanceAs (NormedAddCommGroup E)
+private local instance nrhfTangentSpace (x : M) : NormedSpace ℝ (TangentSpace I x) :=
+  inferInstanceAs (NormedSpace ℝ E)
+private local instance nrhfTangentFinDim (x : M) : FiniteDimensional ℝ (TangentSpace I x) :=
+  inferInstanceAs (FiniteDimensional ℝ E)
+
 local notation "Vold" => (stressBundleCore I M).Fiber
-private local instance (x : M) : NormedAddCommGroup (Vold x) :=
+private local instance nrhf_inst3 (x : M) : NormedAddCommGroup (Vold x) :=
   inferInstanceAs (NormedAddCommGroup (SymmetricSquare E))
-private local instance (x : M) : NormedSpace ℝ (Vold x) :=
+private local instance nrhf_inst4 (x : M) : NormedSpace ℝ (Vold x) :=
   inferInstanceAs (NormedSpace ℝ (SymmetricSquare E))
-private local instance (x : M) : FiniteDimensional ℝ (Vold x) :=
+private local instance nrhf_inst5 (x : M) : FiniteDimensional ℝ (Vold x) :=
   Module.Finite.equiv (stressFiberEquiv I M x).symm
 
-local instance : CompactSpace Real.Angle := by
+private local instance nrhf_inst6 : CompactSpace Real.Angle := by
   letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
-local instance (k : ℕ) : Fintype (RetainedPlanePoint k) := Fintype.ofFinite _
-local instance (k : ℕ) (hk : 0<k) : Fintype (RetainedFlag (RetainedPlanePoint k) (oldRetainedLines k hk)) :=
+private local instance nrhf_inst7 (k : ℕ) : Fintype (RetainedPlanePoint k) := Fintype.ofFinite _
+private local instance nrhf_inst8 (k : ℕ) (hk : 0<k) : Fintype (RetainedFlag (RetainedPlanePoint k) (oldRetainedLines k hk)) :=
   Fintype.ofFinite _
 
 
@@ -124,7 +137,7 @@ theorem native_window_registered_held_frames (sf : OldLine n → M → ℝ)
     ∃ η>0, ∀ ε∈Ioc 0 η, ∀ (center x : M) (hx : x∈(extChartAt I center).source)
       (v : Fin (n/20) → ℝ) (s : Icc lo hi),
       let y : Marks := (extChartAt I center x,v,s.val)
-      let native := nativeIntegerHeldChart b center D raw z m ρ θ d ds δ C code ε
+      let native := nativeIntegerHeldChart (I := I) b center D raw z m ρ θ d ds δ C code ε
       let stress := PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin ((n+1).choose 2) => ℝ)
       let H := fun z : Marks => (native z).comp stress.symm.toContinuousLinearMap
       ∃ U : Set Marks, IsOpen U ∧ y∈U ∧ ∃ Jref : Marks → Slots →L[ℝ] RawStress,
@@ -142,12 +155,12 @@ theorem native_window_registered_held_frames (sf : OldLine n → M → ℝ)
     ((measuredVectorFrame_smooth f U hf).mono inter_subset_left),?_⟩
   intro a ha
   obtain ⟨hi,hgen⟩ := hspan a ha.1
-  obtain ⟨hs,hj⟩ := measuredVectorFrame_span_inj _ hi
+  obtain ⟨hs,hj⟩ := measuredVectorFrame_span_inj (fun i => f i a) hi
   have hkernel := hs.trans hgen
   refine ⟨le_antisymm ?_ ?_,stress.injective.comp hj,?_⟩
   · rintro _ ⟨v,rfl⟩
     have hzero : native a (measuredVectorFrame (fun i => f i a) v)=0 := hkernel.le ⟨v,rfl⟩
-    change native a (stress.symm (stress _))=0
+    change native a (stress.symm (stress (measuredVectorFrame (fun i => f i a) v)))=0
     simpa only [stress.symm_apply_apply] using hzero
   · intro Q hQ
     have hq : stress.symm Q∈(native a).ker := hQ
@@ -155,7 +168,7 @@ theorem native_window_registered_held_frames (sf : OldLine n → M → ℝ)
     exact ⟨v,(congrArg stress hv).trans (stress.apply_symm_apply Q)⟩
   · intro target
     refine ⟨stress (R a target),?_⟩
-    change native a (stress.symm (stress _))=target
+    change native a (stress.symm (stress (R a target)))=target
     rw [stress.symm_apply_apply]
     exact DFunLike.congr_fun (hR a ha.2) target
 
@@ -170,21 +183,23 @@ theorem native_chart_kernel_iff_measured {lo hi : ℝ} (ε : ℝ)
     (order : Fin (verticalSlotCount n) ≃ Fin (D.beforePulse+1)) :
     let y : Marks := (extChartAt I center x,v,s.val)
     let a : PaidMark n M lo hi := (x,(fun i => (v i : Real.Angle)),s)
-    let ξ := (originalStressFrame b center x hx).toLinearEquiv.trans
+    let ξ := (originalStressFrame (I := I) b center x hx).toLinearEquiv.trans
       (physicalStressCoordinates tangent (stressFiberEquiv I M x))
-    ∀ w : Native, w∈(nativeIntegerHeldChart b center D raw z m ρ θ d ds δ C code ε y).ker ↔
-      ξ w∈(nativeMeasuredTable D raw z m ρ θ d ds δ C code ε a tangent order).ker := by
+    ∀ w : Native, w∈(nativeIntegerHeldChart (I := I) b center D raw z m ρ θ d ds δ C code ε y).ker ↔
+      ξ w∈(nativeMeasuredTable D raw z m ρ θ d ds (lo := lo) (hi := hi) δ C code ε a tangent order).ker := by
   intro y a ξ w
   obtain ⟨_,_,_,_,_,_,_,_,_,hker⟩ := charts center x hx v s
-  let H := nativeIntegerHeldChart b center D raw z m ρ θ d ds δ C code ε y
-  let e := originalStressFrame b center x hx
-  let B := (originalIntegerHeld D raw z m ρ θ d ds δ C code ε a).toLinearMap
-  have hmap : H.ker.map e.toLinearMap=B.ker := hker
+  let H := nativeIntegerHeldChart (I := I) b center D raw z m ρ θ d ds δ C code ε y
+  let e := originalStressFrame (I := I) b center x hx
+  let B := (originalIntegerHeld D raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε a).toLinearMap
+  have hmap : H.ker.map e.toLinearEquiv.toLinearMap=B.ker := hker
   have hw : w∈H.ker ↔ e w∈B.ker := by
     rw [← hmap]
     constructor
     · intro h; exact ⟨w,h,rfl⟩
-    · rintro ⟨w',hw',h⟩; exact e.injective h ▸ hw'
+    · rintro ⟨w',hw',h⟩
+      have eq : w' = w := e.injective h
+      exact eq ▸ hw'
   let c := physicalStressCoordinates tangent (stressFiberEquiv I M x)
   change w∈H.ker ↔ reindexedPhysicalHeld order B (c.symm (c (e w)))=0
   rw [c.symm_apply_apply,reindexedPhysicalHeld_eq_zero_iff]
@@ -202,7 +217,7 @@ theorem native_registered_positive_scale_frames {Reading : Type*}
     ∃ η>0, ∀ ε∈Ioc 0 η, ∀ (center x : M) (hx : x∈(extChartAt I center).source)
       (v : Fin (n/20) → ℝ) (s : Icc lo hi),
       let y : Marks := (extChartAt I center x,v,s.val)
-      let native := nativeIntegerHeldChart b center D raw z m ρ θ d ds δ C code ε
+      let native := nativeIntegerHeldChart (I := I) b center D raw z m ρ θ d ds δ C code ε
       let stress := PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin ((n+1).choose 2) => ℝ)
       let H := fun z : Marks => (native z).comp stress.symm.toContinuousLinearMap
       ∃ U : Set Marks, IsOpen U ∧ y∈U ∧ ∃ Jref : Marks → Slots →L[ℝ] RawStress,
@@ -228,7 +243,7 @@ theorem native_registered_positive_scale_frames {Reading : Type*}
   have hseed := hchart y hy
   obtain ⟨W,κ,frame,hW,hyW,hκ,hframe,ht⟩ := registered_held_frame_scale_chart B
     (fun w => Jref (readMark w)) O' hop (hB.mono inter_subset_left) hJ' (y,second) ⟨hc,hy⟩
-    (hsame.symm ▸ hseed.2.2) (hsame.symm ▸ hseed.1) hseed.2.1
+    (by rw [hsame]; exact hseed.2.2) (by rw [hsame]; exact hseed.1) hseed.2.1
   refine ⟨W,κ,frame,hW,hyW,hκ,hframe,?_⟩
   intro t htκ w hw
   obtain ⟨hwO,hr,hi,hback⟩ := ht t htκ w hw
