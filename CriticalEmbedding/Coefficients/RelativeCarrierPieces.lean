@@ -12,21 +12,20 @@ namespace CriticalEmbedding.Coefficients.RelativeCarrierResolution
 open CategoryTheory CategoryTheory.Limits Set Function
 open SingularChainComparison
 open SingularSubdivision.Realization SingularSubdivision.SmallChains NestedNormalFlags SignedSingular SupportedSingular
-open scoped Classical Simplicial BigOperators
+open TwoOpenExcision (inside)
+open scoped Classical BigOperators
 
 variable {M : TopCat.{0}} (G : Set M) {I : Type} [Preorder I] (room : I →o Set M) {r k : ℕ}
 local notation "Γ" => nodes room
 local notation "gen₀" => NestedCarrierResolution.gen (𝟙 M) Γ
 local notation "α" => NestedCarrierResolution.attach (𝟙 M) Γ
 local notation "β" => NestedCarrierResolution.labelAtom (𝟙 M) Γ
-local notation "full" v k => RelativeSmallChains.FullGroup (localGood G room v) k
-local notation "pr" v k => RelativeSmallChains.fullProjection (localGood G room v) k
 
-private def rawPieceAt (v : Flag I r) (s : Atom room r k) : full v k :=
-  if e : s.labels=v then pr v k (atom (liftSimplex _ s.simplex (show
+private def rawPieceAt (v : Flag I r) (s : Atom room r k) : (RelativeSmallChains.FullGroup (localGood G room v) k) :=
+  if e : s.labels=v then (RelativeSmallChains.fullProjection (localGood G room v) k) (atom (liftSimplex _ s.simplex (show
     range (TopCat.toSSetObjEquiv M _ s.simplex)⊆room (v 0) from e ▸ s.fits))) else 0
 
-private def rawPiece (v : Flag I r) (k : ℕ) : Raw room r k →ₗ[ℤ] full v k :=
+private def rawPiece (v : Flag I r) (k : ℕ) : Raw room r k →ₗ[ℤ] (RelativeSmallChains.FullGroup (localGood G room v) k) :=
   Finsupp.linearCombination ℤ (rawPieceAt G room v)
 
 private theorem rawPiece_gen (v : Flag I r) (s : Atom room r k) :
@@ -46,10 +45,10 @@ private theorem good_lift {v : Flag I r} (s : Atom room r k) (eq : s.labels=v) (
   rw [←orig,post_map] at h
   exact h
 
-def piece (v : Flag I r) (k : ℕ) : Group G room r k →ₗ[ℤ] full v k :=
+def piece (v : Flag I r) (k : ℕ) : Group G room r k →ₗ[ℤ] (RelativeSmallChains.FullGroup (localGood G room v) k) :=
   (dropped G room r k).liftQ (rawPiece G room v k) (by
     intro z hz
-    refine map_supported {s : Atom room r k | Good G room s} (rawPiece G room v k).ker LinearMap.id ?_ z hz
+    refine map_supported (setOf (fun s : Atom room r k => Good G room s)) (rawPiece G room v k).ker LinearMap.id ?_ z hz
     intro s hs
     change rawPiece G room v k (gen₀ s)=0
     rw [rawPiece_gen]
@@ -57,25 +56,38 @@ def piece (v : Flag I r) (k : ℕ) : Group G room r k →ₗ[ℤ] full v k :=
     · exact good_lift G room s h hs
     · simp [rawPieceAt,h])
 
-theorem piece_self (v : Flag I r) (q : full v k) :
+private theorem piece_on_atoms {X : TopCat.{0}} {B : Type*} [AddCommGroup B] [Module ℤ B]
+    (f g : SingularChain X k →ₗ[ℤ] B) (h : ∀ σ,f (atom σ)=g (atom σ)) (c : SingularChain X k) : f c=g c := by
+  have e : f=g := by
+    apply Finsupp.lhom_ext
+    intro σ a
+    have ha : Finsupp.single σ a=a • atom σ := by simp [atom,Finsupp.smul_single]
+    rw [ha,map_zsmul,map_zsmul,h]
+  exact DFunLike.congr_fun e c
+
+theorem piece_self (v : Flag I r) (q : (RelativeSmallChains.FullGroup (localGood G room v) k)) :
     piece G room v k (localInsert G room v k q)=q := by
   obtain ⟨z,rfl⟩ := (inside (RoomAt room v) (localGood G room v) k).mkQ_surjective q
-  change ((rawPiece G room v k).comp (α v k)) z=pr v k z
-  apply on_atoms
+  change ((rawPiece G room v k).comp (α v k)) z=(RelativeSmallChains.fullProjection (localGood G room v) k) z
+  refine piece_on_atoms ((rawPiece G room v k).comp (α v k)) ((RelativeSmallChains.fullProjection (localGood G room v) k)) ?_ z
   intro σ
-  rw [LinearMap.comp_apply,NestedCarrierResolution.attach_atom,rawPiece_gen]
+  refine (congrArg (rawPiece G room v k)
+    (NestedCarrierResolution.attach_atom (𝟙 M) Γ v σ)).trans ?_
+  refine (rawPiece_gen G room v (β v σ)).trans ?_
   have hit : (β v σ).labels=v := rfl
   simp only [rawPieceAt,dif_pos hit]
-  exact congrArg (fun γ => pr v k (atom γ)) (NestedCarrierResolution.lift_label (𝟙 M) Γ v σ)
+  exact congrArg (fun γ => (RelativeSmallChains.fullProjection (localGood G room v) k) (atom γ)) (NestedCarrierResolution.lift_label (𝟙 M) Γ v σ)
 
-theorem piece_other {v u : Flag I r} (ne : u≠v) (q : full u k) :
+theorem piece_other {v u : Flag I r} (ne : u≠v) (q : (RelativeSmallChains.FullGroup (localGood G room u) k)) :
     piece G room v k (localInsert G room u k q)=0 := by
   obtain ⟨z,rfl⟩ := (inside (RoomAt room u) (localGood G room u) k).mkQ_surjective q
-  change ((rawPiece G room v k).comp (α u k)) z=(0 : SingularChain (RoomAt room u) k →ₗ[ℤ] full v k) z
-  apply on_atoms
+  change ((rawPiece G room v k).comp (α u k)) z=(0 : SingularChain (RoomAt room u) k →ₗ[ℤ] (RelativeSmallChains.FullGroup (localGood G room v) k)) z
+  refine piece_on_atoms ((rawPiece G room v k).comp (α u k)) (0 : SingularChain (RoomAt room u) k →ₗ[ℤ] (RelativeSmallChains.FullGroup (localGood G room v) k)) ?_ z
   intro σ
-  rw [LinearMap.comp_apply,NestedCarrierResolution.attach_atom,rawPiece_gen]
-  exact dif_neg (show (β u σ).labels≠v from ne)
+  refine (congrArg (rawPiece G room v k)
+    (NestedCarrierResolution.attach_atom (𝟙 M) Γ u σ)).trans ?_
+  refine (rawPiece_gen G room v (β u σ)).trans ?_
+  simp only [rawPieceAt,dif_neg (show (β u σ).labels≠v from ne)] <;> rfl
 
 /-- The labels can be read from any raw representative, and only
 finitely many labels of that representative enter the expansion. -/
@@ -90,9 +102,10 @@ theorem finite_pieces (q : Group G room r k) :
     change L (project G room r k (gen₀ s))-project G room r k (gen₀ s)=0
     apply sub_eq_zero.mpr
     let b := NestedCarrierResolution.liftAtom (𝟙 M) Γ s
-    let z₀ := pr s.labels k (atom b)
+    let z₀ := (RelativeSmallChains.fullProjection (localGood G room s.labels) k) (atom b)
     have e : localInsert G room s.labels k z₀=project G room r k (gen₀ s) := by
-      rw [localInsert_project,NestedCarrierResolution.attach_lift]
+      exact (localInsert_project G room s.labels (k := k) (atom b)).trans
+        (congrArg (project G room r k) (NestedCarrierResolution.attach_lift (𝟙 M) Γ s))
     rw [←e]
     simp only [L,LinearMap.sum_apply,LinearMap.comp_apply]
     rw [Finset.sum_eq_single_of_mem s.labels (Finset.mem_image.mpr ⟨s,hs,rfl⟩)]
@@ -117,23 +130,24 @@ theorem piece_vertical (v : Flag I r) (q : Group G room r (k+1)) :
   · rw [piece_other G room eq,piece_other G room eq,map_zero]
 
 def VerticalCycle (r : ℕ) : (k : ℕ) → Group G room r k → Prop
-  | 0,_ => True
-  | k+1,q => vertical G room r k q=0
+  | 0 => fun _ => True
+  | k+1 => fun q => vertical G room r k q=0
 
-def RoomCycle (v : Flag I r) : (k : ℕ) → full v k → Prop
-  | 0,_ => True
-  | k+1,q => RelativeSmallChains.fullBoundary (localGood G room v) k q=0
+def RoomCycle (v : Flag I r) : (k : ℕ) → (RelativeSmallChains.FullGroup (localGood G room v) k) → Prop
+  | 0 => fun _ => True
+  | k+1 => fun q => RelativeSmallChains.fullBoundary (localGood G room v) k q=0
 
 theorem project_cycle (v : Flag I r) (q : Group G room r k) (cycle : VerticalCycle G room r k q) :
     RoomCycle G room v k (piece G room v k q) := by
   cases k with
   | zero => trivial
   | succ k =>
-    change RelativeSmallChains.fullBoundary _ k _=0
+    change vertical G room r k q = 0 at cycle
+    change RelativeSmallChains.fullBoundary (localGood G room v) k (piece G room v (k+1) q)=0
     rw [←piece_vertical,cycle,map_zero]
 
 theorem fill_column_of_rooms (k : ℕ)
-    (fills : ∀ (v : Flag I r) (z : full v k),RoomCycle G room v k z →
+    (fills : ∀ (v : Flag I r) (z : (RelativeSmallChains.FullGroup (localGood G room v) k)),RoomCycle G room v k z →
       ∃ y,RelativeSmallChains.fullBoundary (localGood G room v) k y=z)
     (q : Group G room r k) (cycle : VerticalCycle G room r k q) :
     ∃ y,vertical G room r k y=q := by
@@ -145,7 +159,7 @@ theorem fill_column_of_rooms (k : ℕ)
 
 theorem fill_room_of_zero (v : Flag I r) (k : ℕ)
     (van : IsZero (NormalChains.Group (TopPair.ofSubset (localGood G room v)) k))
-    (z : full v k) (cycle : RoomCycle G room v k z) :
+    (z : (RelativeSmallChains.FullGroup (localGood G room v) k)) (cycle : RoomCycle G room v k z) :
     ∃ y,RelativeSmallChains.fullBoundary (localGood G room v) k y=z := by
   let E := localRelativeIso G room v
   let P := TopPair.ofSubset (localGood G room v)
@@ -156,14 +170,15 @@ theorem fill_room_of_zero (v : Flag I r) (k : ℕ)
     | succ k => exact (RelativeSmallChains.full_d_apply _ k z).trans cycle
   have invClosed : (relative P).d k (k-1) (E.inv.f k z)=0 := by
     have eq := congrArg (fun f : C.X k ⟶ (relative P).X (k-1) => f z) (E.inv.comm k (k-1))
-    change _=E.inv.f (k-1) (C.d k (k-1) z) at eq
-    rw [eq,closed,map_zero]
+    exact eq.trans ((congrArg (fun u : C.X (k-1) => E.inv.f (k-1) u) closed).trans
+      (map_zero (E.inv.f (k-1)).hom))
   obtain ⟨y,hy⟩ := NormalChains.fill_of_vanishing P k van ⟨E.inv.f k z,invClosed⟩
   refine ⟨E.hom.f (k+1) y,?_⟩
-  rw [←RelativeSmallChains.full_d_apply]
+  refine (RelativeSmallChains.full_d_apply (localGood G room v) k (E.hom.f (k+1) y)).symm.trans ?_
   have eq := congrArg (fun f : (relative P).X (k+1) ⟶ C.X k => f y) (E.hom.comm (k+1) k)
-  change _=E.hom.f k ((relative P).d (k+1) k y) at eq
-  rw [eq,hy]
+  refine eq.trans ?_
+  have fill : (relative P).d (k+1) k y = E.inv.f k z := hy
+  refine (congrArg (fun u : (relative P).X k => E.hom.f k u) fill).trans ?_
   exact congrArg (fun f : C.X k ⟶ C.X k => f z) ((HomologicalComplex.eval _ _ k).mapIso E).inv_hom_id
 
 theorem column_off (r k : ℕ)
