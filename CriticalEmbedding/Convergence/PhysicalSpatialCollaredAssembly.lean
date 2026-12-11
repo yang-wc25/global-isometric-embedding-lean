@@ -18,6 +18,11 @@ namespace CriticalEmbedding.Convergence
 open Endpoint Endpoint.GaussianPrimary Installation Correction.Phase1 Correction.IntegerCarriers Smoothing
 variable {n : ℕ}
 set_option quotPrecheck false
+
+private local instance spatialCollarFinMetric (N : ℕ) : MetricSpace (Fin N) :=
+  (MetricSpace.induced (fun i : Fin N => (i.val : ℝ)) (Nat.cast_injective.comp Fin.val_injective) inferInstance).replaceTopology
+    (by ext s; simp [isOpen_discrete])
+
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,X)
