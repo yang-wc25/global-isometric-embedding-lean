@@ -26,7 +26,7 @@ open Installation.FiniteInstallationFamily Installation.TerminalMetricBudget.Ins
 open Convergence Convergence.Smoothing
 open scoped Classical BigOperators ContDiff Topology AtlasParameterInstances
 
-universe u
+universe u uOrd uFiber
 
 local notation "Src" n:arg => CriticalEmbedding.E n
 local notation "IM" n:arg => 𝓘(ℝ,CriticalEmbedding.E n)
@@ -111,7 +111,7 @@ def ElectedPaymentWindow {Nmin : Fin 2 → ℕ} (seed : UnitReferenceSeed (E:=Sr
         ∀ x, couplingOperator (A.operator ds) (ε,x) (Φ x)=base x) ∧
       ∀ ε∈Ioc 0 a,
         let Φ := solvedScalarFamily A ds base ε
-        WholePaymentFirsts «D» z m raw sf d ds C code (fun j c u => ψ j c u) ε Φ ∧
+        WholePaymentFirsts.{u,uOrd,uFiber} «D» z m raw sf d ds C code (fun j c u => ψ j c u) ε Φ ∧
         NativeMainlineGeometry «D» raw z m ρ sf θ d ds b metric lo hi δ C code ε κ ∧
         (∀ mark : PaidMark n M lo hi,
           NativeExactHeldAt «D» raw z m ρ θ d ds b metric δ C code ε mark ∧
@@ -142,8 +142,8 @@ theorem electedPaymentWindow_of_native {Nmin : Fin 2 → ℕ} (seed : UnitRefere
     (copies : ClosedCopyPrograms «D».name K d ds)
     (main : NativeMainlineWindow «D» (affineGlobalField «D».atlas f₀ («D».jetCoordinates t)) z m ρ sf θ d ds b metric lo hi δ C code)
     (mix : TerminalMixedWindow «D» (affineGlobalField «D».atlas f₀ («D».jetCoordinates t)) z m ρ sf θ d ds b metric lo hi δ C code seed r) :
-    ElectedPaymentWindow «D» seed r (affineGlobalField «D».atlas f₀ («D».jetCoordinates t)) z m ρ sf θ d ds b metric lo hi δ C code := by
-  obtain ⟨ψ,sub,e₁,h₁,payment⟩ := elected_all_terminal_payments «D» z m 35 f₀ hf t b metric ρ sf θ sw K O d ds w
+    ElectedPaymentWindow.{u,uOrd,uFiber} «D» seed r (affineGlobalField «D».atlas f₀ («D».jetCoordinates t)) z m ρ sf θ d ds b metric lo hi δ C code := by
+  obtain ⟨ψ,sub,e₁,h₁,payment⟩ := elected_all_terminal_payments.{u,uOrd,uFiber} «D» z m 35 f₀ hf t b metric ρ sf θ sw K O d ds w
     floor lo hi δ sites tubes hθ code C cand copies
   obtain ⟨κ,hκ,primary⟩ := main
   obtain ⟨c,Kc,e₂,_,h₂,_,compact,inside,cover,jet,solve,shell⟩ := primary
@@ -175,13 +175,13 @@ theorem ElectedPaymentWindow.choose {Nmin : Fin 2 → ℕ} (seed : UnitReference
     (metric : ContMDiffRiemannianMetric (IM n) ∞ (Src n) (TangentSpace (IM n) : M → Type _))
     (lo hi δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ)
     (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
-    (full : ElectedPaymentWindow «D» seed r raw z m ρ sf θ d ds b metric lo hi δ C code)
+    (full : ElectedPaymentWindow.{u,uOrd,uFiber} «D» seed r raw z m ρ sf θ d ds b metric lo hi δ C code)
     (upper : ℝ) (hu : 0<upper) :
     let base (x : M) (i : Ax) := restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x
     let R := typeSites (fun j => tsupport (ds j)) upperSiteLabel (fundedReceiver «D».name)
     ∃ ε∈Ioo 0 upper, ∃ κ>0, ∃ ψ : (j : Groups) → SmoothPartitionOfUnity (Fin 2) (IM n) M (R j.1),
       (∀ j, (ψ j).IsSubordinate (goodCopy (fun s => tsupport (ds s)) upperSiteLabel «D».name j)) ∧
-      WholePaymentFirsts «D» z m raw sf d ds C code (fun j c u => ψ j c u) ε (solvedScalarFamily (nativeMeasuring «D») ds base ε) ∧
+      WholePaymentFirsts.{u,uOrd,uFiber} «D» z m raw sf d ds C code (fun j c u => ψ j c u) ε (solvedScalarFamily (nativeMeasuring «D») ds base ε) ∧
       NativeMainlineGeometry «D» raw z m ρ sf θ d ds b metric lo hi δ C code ε κ ∧
       (∀ a∈Metric.closedBall (0 : NormalCoefficientParameters n) r,
         TerminalFieldsAt «D» raw z m ρ sf θ d ds lo hi δ C code seed a ε) ∧
@@ -192,7 +192,7 @@ theorem ElectedPaymentWindow.choose {Nmin : Fin 2 → ℕ} (seed : UnitReference
   have posE : 0<ε := half_pos (lt_min ha hu)
   have less : ε<min a upper := half_lt_self (lt_min ha hu)
   obtain ⟨all,geo,_,fields,frame⟩ := paid ε ⟨posE,less.le.trans (min_le_left _ _)⟩
-  exact ⟨ε,⟨posE,less.trans_le (min_le_right _ _)⟩,κ,hκ,ψ,sub,all,geo,fields,frame⟩
+  exact ⟨ε,⟨posE,less.trans_le (min_le_right _ _)⟩,κ,hκ,ψ,sub,@all,geo,fields,frame⟩
 
 
 /-- Read a material four-part debit through the specified chart. The chart
@@ -278,7 +278,7 @@ theorem WholePaymentFirsts.native_window {N : ℕ} {Nmin' : Fin 2 → ℕ} {f : 
     let old := registeredResidualPairs «D» z G inv H'.residual
     let pairs := registeredMasterPairs (four:=H') «D» m G inv (fun i j => ψ (i,.inr j)) old
     let recvs := fundedReceiverPlan (N:=N) (four:=H') «D» G inv ε ψ
-    WholePaymentFirsts «D» z m raw sf d ds C code ψ ε Φ →
+    WholePaymentFirsts.{u,0,0} «D» z m raw sf d ds C code ψ ε Φ →
     ∀ (initial : Window (Register n) (InstalledPacket.Label H') (Fin «D».beforePulse) (Fin 2) n N N)
       (price : (attachFundedReceivers «D» pairs recvs).Entry → ℝ)
       (width : (attachFundedReceivers «D» pairs recvs).Entry → Installation.TerminalMetricBudget.Scale),
@@ -332,7 +332,7 @@ def ElectedTerminalFiber (seed : UnitReferenceSeed (E:=Src n) f) (r : ℝ) (Nmin
       ∀ δ : ℝ, 0<δ → ∀ J : Set (AllCoordinates n pos (RemainingRegister n) (MasterRegister n)), IsOpen J → base∈J →
         ∃ (z : NativeInteger n pos Nmin) (m : MasterChoices n),
           ((z.normalized (fundedTorusAxis n),z.normalizedShift),m)∈J ∧
-          ElectedPaymentWindow «D» seed r raw z m ρ sf θ cut ds b g lo hi δ C code ∧
+          ElectedPaymentWindow.{u,uOrd,uFiber} «D» seed r raw z m ρ sf θ cut ds b g lo hi δ C code ∧
           NativeFourierCandidate «D» 35 f₀ t b g ρ sf θ sw cut ds lo hi C code z m ∧
           NativeMainlineWindow «D» raw z m ρ sf θ cut ds b g lo hi δ C code ∧
           TerminalMixedWindow «D» raw z m ρ sf θ cut ds b g lo hi δ C code seed r ∧
@@ -350,14 +350,14 @@ theorem electedTerminalFiber_of_native (seed : UnitReferenceSeed (E:=Src n) f) (
     (region : Set (Fin ((«D».beforePulse+1)*colors n) → ℝ)) (lo hi : ℝ)
     (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ)
     (full : NativeTerminalFiber «D» seed r Nmin f₀ t b g old bank w region lo hi C) :
-    ElectedTerminalFiber «D» seed r Nmin f₀ t b g old bank w region lo hi C := by
+    ElectedTerminalFiber.{u,uOrd,uFiber} «D» seed r Nmin f₀ t b g old bank w region lo hi C := by
   obtain ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,flags,tubes,good,K,O,d,ds,floor,sites,copies,code,hcode,detect,ints⟩ := full
   unfold ElectedTerminalFiber
   intro raw base
   refine ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,flags,tubes,good,K,O,d,ds,floor,sites,copies,code,hcode,detect,?_⟩
   intro δ hδ J openJ has
   obtain ⟨z,m,mem,cand,main,mixed,initial,prefixOK⟩ := ints δ hδ J openJ has
-  have all := electedPaymentWindow_of_native «D» seed r z m f₀ hf t b g ρ sf θ sw K O d ds base floor lo hi δ
+  have all := electedPaymentWindow_of_native.{u,uOrd,uFiber} «D» seed r z m f₀ hf t b g ρ sf θ sw K O d ds base floor lo hi δ
     sites tubes (library.1 θ hθ) code C cand copies main mixed
   exact ⟨z,m,mem,all,cand,main,mixed,initial,prefixOK⟩
 
@@ -383,14 +383,14 @@ def HasPaidTerminalElection (f : M → ReferenceAmbient n)
       NativeRewrittenSeed inv 35 Nmin f₀ t b old bank w ∧
       NativeBasicSeed inv (affineGlobalField inv.atlas f₀ (inv.jetCoordinates t)) b ∧
       ∀ region : Set (Fin ((inv.beforePulse+1)*colors n) → ℝ), 0<volume region →
-        ElectedTerminalFiber inv seed r Nmin f₀ t b g old bank w region lo hi C
+        ElectedTerminalFiber.{u,uOrd,uFiber} inv seed r Nmin f₀ t b g old bank w region lo hi C
 
 theorem absolute_elected_terminal_payments (hn : absoluteTerminalPaymentThreshold≤n)
     (f : M → ReferenceAmbient n) (hf : ContMDiff (IM n) 𝓘(ℝ,ReferenceAmbient n) ∞ f)
     (hiF : ∀ x, Injective (mfderiv (IM n) 𝓘(ℝ,ReferenceAmbient n) f x))
     (g : ContMDiffRiemannianMetric (IM n) ∞ (Src n) (TangentSpace (IM n) : M → Type _))
     (U : M → Set M) (hU : ∀ x, U x∈𝓝 x) (Nmin : Fin 2 → ℕ) (lo hi : ℝ) (hl : 0<lo) :
-    HasPaidTerminalElection f g U Nmin lo hi := by
+    HasPaidTerminalElection.{u,uOrd,uFiber} f g U Nmin lo hi := by
   obtain ⟨seed,r,hr,hpos,inv,cover,C,hC,dist,old,ho,bank,hb,library,w,t,rewritten,basic,fibers⟩ :=
     exists_native_terminal (absoluteTerminalPayment_tails hn).2 f hf hiF g U hU Nmin lo hi hl
   unfold HasPaidTerminalElection
@@ -408,7 +408,7 @@ theorem absolute_horizontal_terminal_payments (hn : absoluteTerminalPaymentThres
     (g : ContMDiffRiemannianMetric (IM n) ∞ (Src n) (TangentSpace (IM n) : M → Type _))
     (U : M → Set M) (hU : ∀ x,U x∈𝓝 x) (Nmin : Fin 2 → ℕ) (lo hi : ℝ) (hl : 0<lo) :
     EndpointDimensionData n ∧ ∃ f : M → ReferenceAmbient n, ContMDiff (IM n) 𝓘(ℝ,ReferenceAmbient n) ∞ f ∧
-      (∀ x, Injective (mfderiv (IM n) 𝓘(ℝ,ReferenceAmbient n) f x)) ∧ HasPaidTerminalElection f g U Nmin lo hi := by
+      (∀ x, Injective (mfderiv (IM n) 𝓘(ℝ,ReferenceAmbient n) f x)) ∧ HasPaidTerminalElection.{u,uOrd,uFiber} f g U Nmin lo hi := by
   obtain ⟨f,hf,inj⟩ := hstart
   exact ⟨absoluteTerminalPayment_dimensions hn,f,hf,inj,absolute_elected_terminal_payments hn f hf inj g U hU Nmin lo hi hl⟩
 
