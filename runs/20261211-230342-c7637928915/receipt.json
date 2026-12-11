@@ -1,0 +1,108 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-48893998840",
+  "timestamp_utc": "2026-12-11T23:04:50Z",
+  "commit_sha": "d887679741957dbd3b6bbeaf8a3a07b0ede27210",
+  "worker_session": "gh-actions-48893998840",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=2 ram=7.7Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 1,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.front",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.tailFlag",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.front_first",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.cut_point",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.tail_last",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.front_all",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.rooms",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.splitAt",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.splitRaw",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.splitRaw_attach",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.splitRaw_flip",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.splitSigned",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.splitSigned_project",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.splitSigned_flag",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.Grid",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.put",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.put_same",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.put_row_ne",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.put_degree_ne",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.put_support",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.splitGraded",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.splitGraded_support",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.splitGraded_degree_ne",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.splitGraded_row_ne",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.fullIso",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.fullIso_inv_hom",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.forgetGrid",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.forgetGrid_put_zero",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.forgetGrid_put_succ",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.forget_splitSigned",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.forget_splitGraded_zero",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.forget_splitGraded_succ",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.castSource",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.castSource_refl",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.leading",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.liftAt",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.liftAt_support",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.liftAt_below",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.liftAt_above",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.liftAt_top",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.leading_vertex_cycle",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.forget_liftAt",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.liftTotal",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.liftTotal_support",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.liftTotal_below",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.liftTotal_top",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.targetValue",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.targetValue_above",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.cutValue",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.forget_liftTotal",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.targetValue_augmentation"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NestedThomTargetLifts.lean": {
+      "bytes": 20567,
+      "git_blob_sha": "3349d556a792170c59bedc22f1bb9c07d476ce58"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 68.16,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NestedThomTargetLifts",
+      "exit_code": 1,
+      "duration_sec": 65.85,
+      "output_bytes": 1356802
+    }
+  ]
+}
