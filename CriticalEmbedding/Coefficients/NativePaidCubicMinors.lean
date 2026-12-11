@@ -154,7 +154,7 @@ theorem materialMarkColumn_velocity (ord : lo≤hi) (radius : OldLine n → M×�
       materialPairRead z (f := f) ord radius B v q j 1 := by
   simp only [fastFourierColumn,materialMarkColumn,materialPairRead,sprayTwoReads,Equiv.symm_apply_apply] <;> rfl
 
-section Patch
+section MaterialPatchProofs
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
@@ -164,7 +164,7 @@ variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f :=
 local notation "Vel" => (Label → Nrm (Prod.fst (Prod.fst (μ (Prod.snd P.center)))))
 local notation "Forms" s:arg => materialCubicHeld (P.cubicOperator b s)
 local notation "Table" => (Fin 2 → Matrix (Fin 96) (Fin 96) ℝ)
-local notation "C₀" q:arg s:arg hs:arg => P.cubicCompression b q s hs
+local notation "C₀" q:arg s:arg hs:arg inj:arg => P.cubicCompression b q s hs inj
 local notation "Kmark" s:arg => sprayMark ord (μ (Prod.fst s))
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
@@ -240,5 +240,5 @@ theorem MaterialKernelPatch.paid_fast_cubic_minors (hf : ∀ j,ContMDiff IM 𝓘
     rw [sum]
     exact obs
 
-end Patch
+end MaterialPatchProofs
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
