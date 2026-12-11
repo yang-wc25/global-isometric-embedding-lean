@@ -42,6 +42,15 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] {n : ℕ} {pos : 0<n}
 
+set_option quotPrecheck false
+
+private local instance nhccTangentNorm (x : M) : NormedAddCommGroup (TangentSpace I x) :=
+  inferInstanceAs (NormedAddCommGroup E)
+private local instance nhccTangentSpace (x : M) : NormedSpace ℝ (TangentSpace I x) :=
+  inferInstanceAs (NormedSpace ℝ E)
+private local instance nhccTangentFinDim (x : M) : FiniteDimensional ℝ (TangentSpace I x) :=
+  inferInstanceAs (FiniteDimensional ℝ E)
+
 local notation "Vold" => (stressBundleCore I M).Fiber
 private local instance (x : M) : NormedAddCommGroup (Vold x) :=
   inferInstanceAs (NormedAddCommGroup (SymmetricSquare E))
@@ -92,9 +101,9 @@ theorem native_chart_stress_coordinates_constant (center x : M)
     (hx : x∈(extChartAt I center).source) (w : Native) :
     let t := nativeHeldTangentChart center x hx
     physicalStressCoordinates (b.map t.symm.toLinearEquiv) (stressFiberEquiv I M x)
-      (originalStressFrame b center x hx w) = nativeHeldModelCoordinates b w := by
+      (originalStressFrame (I := I) b center x hx w) = nativeHeldModelCoordinates b w := by
   intro t
-  let f := originalStressFrame b center x hx
+  let f := originalStressFrame (I := I) b center x hx
   let L := NativeStress.coordinateEquiv b
   let g := stressFiberEquiv I M x
   have hbase := native_tangent_chart_mem center x hx
@@ -107,7 +116,7 @@ theorem native_chart_stress_coordinates_constant (center x : M)
       L (symmetricSquareProduct E (t u) (t v)) := by
     apply f.injective
     rw [f.apply_symm_apply]
-    change _ = originalStressFrame b center x hx (L _)
+    change _ = originalStressFrame (I := I) b center x hx (L (symmetricSquareProduct E (t u) (t v)))
     rw [originalStressFrame_apply,L.symm_apply_apply,stressBundleCore_trivializationAt_symmL_product center x hbase,
       hback,hback]
   have h := chart_markedStressFrame_eq_model b t g f.symm L hs (ContinuousLinearMap.id ℝ Native)
@@ -128,7 +137,7 @@ theorem native_window_same_measured_held_frame (sf : OldLine n → M → ℝ)
           let y' : Marks := (extChartAt I center x',v',s'.val)
           let a : PaidMark n M lo hi := (x',(fun i => (v' i : Real.Angle)),s')
           let t := nativeHeldTangentChart center x' hx'
-          let B := nativeMeasuredTable D raw z m ρ θ d ds δ C code ε a (b.map t.symm.toLinearEquiv)
+          let B := nativeMeasuredTable D raw z m ρ θ d ds (lo := lo) (hi := hi) δ C code ε a (b.map t.symm.toLinearEquiv)
             (nativeMeasuredSlotOrder D)
           y'∈U → (J y').range=B.ker ∧ Function.Injective (J y') ∧ Function.Surjective B := by
   obtain ⟨η,hη,he⟩ := NativeExactHeldWindow.kernel_charts b D raw z m ρ θ d ds δ C code
@@ -142,15 +151,15 @@ theorem native_window_same_measured_held_frame (sf : OldLine n → M → ℝ)
   let J := fun z : Marks => θ₀.toContinuousLinearMap.comp (V z)
   refine ⟨U,hU,hy,J,contDiffOn_const.clm_comp (measuredVectorFrame_smooth vectors U hvec),?_⟩
   intro x' hx' v' s' y' a t B hU'
-  let H := nativeIntegerHeldChart b center D raw z m ρ θ d ds δ C code ε y'
+  let H := nativeIntegerHeldChart (I := I) b center D raw z m ρ θ d ds δ C code ε y'
   obtain ⟨hvi,hvs⟩ := hspan y' hU'
-  obtain ⟨hvr,hvj⟩ := measuredVectorFrame_span_inj _ hvi
+  obtain ⟨hvr,hvj⟩ := measuredVectorFrame_span_inj (fun i => vectors i y') hvi
   have hsub : (V y').range=H.ker := hvr.trans hvs
   have hker (w : Native) : w∈H.ker ↔ θ₀ w∈B.ker := by
     have hh := native_chart_kernel_iff_measured D raw z b m ρ θ d ds δ C code ε charts center x' hx' v' s'
       (b.map t.symm.toLinearEquiv) (nativeMeasuredSlotOrder D) w
     change w∈H.ker ↔ physicalStressCoordinates (b.map t.symm.toLinearEquiv) (stressFiberEquiv I M x')
-      (originalStressFrame b center x' hx' w)∈B.ker at hh
+      (originalStressFrame (I := I) b center x' hx' w)∈B.ker at hh
     rwa [native_chart_stress_coordinates_constant b center x' hx' w] at hh
   have exactRange : (J y').range=B.ker := by
     apply le_antisymm
