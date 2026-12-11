@@ -58,8 +58,8 @@ theorem registered_carried_pulse_scale_budget
     ∃ C₀ C₁ : ℝ, 0<C₀ ∧ 0<C₁ ∧ ∀ η : ℝ, 0<η → ∃ reserve : ℝ, 0<reserve ∧
     ∀ (state : State M N), Carries (n:=n) F state →
     ∀ (r s : ℝ), 0<r → 0<s → s<reserve → s/r<reserve → ∀ x∈K,
-      let D := fun a => data.pulseAmplitude (foot a)*‖pulseK data cols state (foot a,data.pulsePhase (foot a)/r)‖
-      DifferentiableAt ℝ D x ∧ s*‖fderiv ℝ D x‖≤s*C₀+(s/r)*C₁ ∧ s*C₀+(s/r)*C₁<η := by
+      let pulseValue := fun a => data.pulseAmplitude (foot a)*‖pulseK data cols state (foot a,data.pulsePhase (foot a)/r)‖
+      DifferentiableAt ℝ pulseValue x ∧ s*‖fderiv ℝ pulseValue x‖≤s*C₀+(s/r)*C₁ ∧ s*C₀+(s/r)*C₁<η := by
   let K₀ := fun (a : Eu n) (θ : ℝ) => pulseK data cols (start F) (foot a,θ)
   have periodic (a : Eu n) : Function.Periodic (K₀ a) (2*Real.pi) :=
     PulseWindowAcceleration.acceleration_periodic _ _ _
@@ -84,8 +84,8 @@ theorem registered_carried_pulse_scale_budget
   intro η hη
   obtain ⟨reserve,hres,choose⟩ := price η hη
   refine ⟨reserve,hres,?_⟩
-  intro state carry r s hr hs' narrow ratio x hx D
-  have same : D=fun a => P () a ((ψ a/r : ℝ) : Real.Angle) := by
+  intro state carry r s hr hs' narrow ratio x hx pulseValue
+  have same : pulseValue=fun a => P () a ((ψ a/r : ℝ) : Real.Angle) := by
     funext a
     change data.pulseAmplitude (foot a)*‖pulseK data cols state (foot a,ψ a/r)‖=_
     rw [registered_carried_pulse_norm data cols F state valid carry] <;> rfl
