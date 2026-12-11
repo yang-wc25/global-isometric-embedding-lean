@@ -712,7 +712,7 @@ private theorem native_comparison_row_sampling_radius
 
 section Physical
 
-variable {ι M : Type*} [Fintype ι] [TopologicalSpace M]
+variable {«ι» M : Type*} [Fintype «ι»] [TopologicalSpace M]
   [ChartedSpace ((CriticalEmbedding.E n)) M] [IsManifold 𝓘(ℝ,(CriticalEmbedding.E n)) ∞ M]
 local notation "X" => Eu n
 local notation "Y" => Eu (criticalDim n)
@@ -720,7 +720,7 @@ local notation "IM" => 𝓘(ℝ,X)
 local notation "IY" => 𝓘(ℝ,Y)
 
 private theorem native_raw_stage_width_cap
-    {A : BufferedScalarAtlas ι n M} {c : ι → X} {s : {v : ℝ // 0<v}} {hs : (s:ℝ)≤1}
+    {A : BufferedScalarAtlas «ι» n M} {c : «ι» → X} {s : {v : ℝ // 0<v}} {hs : (s:ℝ)≤1}
     {B : ℕ → TransferBlock} {metric : CriticalEmbedding.Reference.Draft.Metric n M}
     {Fstar : M→Y} {σ : ℝ} (r : ℕ) (mult K η : ℝ) (hm : 0<mult) (hK : 0≤K) (hη : 0<η) :
     let cap := fixedSourceThreshold (mult*(1+K)) (physicalFeedbackMargin r) (min 1 η)
@@ -767,7 +767,7 @@ private theorem native_raw_stage_width_cap
 /-- A single finite-order price for the actual placed mean, purchased after
 that mean and before the observing width. -/
 private theorem native_placed_mean_observation_prices
-    (A : BufferedScalarAtlas ι n M) (center : ι → X) (scale : {r : ℝ // 0 < r})
+    (A : BufferedScalarAtlas «ι» n M) (center : «ι» → X) (scale : {r : ℝ // 0 < r})
     (Pglobal : Convergence.QuarticMeanField n M) (m : ℕ) :
     ∃ p : ℝ, 0 ≤ p ∧ ∀ δ : ℝ, 0 ≤ δ →
       let cap := max p (∑ j : Fin (m+3), δ^j.val * p)
@@ -779,11 +779,11 @@ private theorem native_placed_mean_observation_prices
   let obs := A.nativeCharts center scale
   let body := A.observationSet center scale
   let fieldAt := fun i => Pglobal.field ∘ ((obs i).symm : X → M)
-  have compact (i : ι) : IsCompact (body i) :=
+  have compact (i : «ι») : IsCompact (body i) :=
     nativeOuterCutoff_hasCompactSupport (A.compactCutoff i) (center i) scale
-  have inside (i : ι) : body i ⊆ (obs i).target :=
+  have inside (i : «ι») : body i ⊆ (obs i).target :=
     nativeOuterCutoff_support_in_chart (A.supportCutoff i) (center i) scale
-  have smoothAt (i : ι) (z : X) (hz : z ∈ body i) : ContDiffAt ℝ ∞ (fieldAt i) z :=
+  have smoothAt (i : «ι») (z : X) (hz : z ∈ body i) : ContDiffAt ℝ ∞ (fieldAt i) z :=
     (Pglobal.smooth.contMDiffAt.comp z (contMDiffAt_symm_of_mem_maximalAtlas
       (nativeChart_mem_maximalAtlas (A.smoothChart i) (center i) scale) (inside i hz))).contDiffAt
   obtain ⟨p,hp,jet⟩ := Convergence.exists_compact_coefficient_jet_price body compact fieldAt smoothAt 0 (m+3)
@@ -803,12 +803,12 @@ private theorem native_placed_mean_observation_prices
 
 #print axioms native_placed_mean_observation_prices
 
-private theorem sampled_displacement_all_orders (A : BufferedScalarAtlas ι n M)
+private theorem sampled_displacement_all_orders (A : BufferedScalarAtlas «ι» n M)
     (t : ℝ) (ht : 0 < t) :
-    ∃ ρ : ℝ, 0 < ρ ∧ ρ ≤ 1 ∧ ∀ m N : ℕ, ∃ Hu : ℝ, 0 ≤ Hu ∧ ∀ (c : ι → X) (s : {r : ℝ // 0 < r}), (s : ℝ) ≤ 1 →
+    ∃ ρ : ℝ, 0 < ρ ∧ ρ ≤ 1 ∧ ∀ m N : ℕ, ∃ Hu : ℝ, 0 ≤ Hu ∧ ∀ (c : «ι» → X) (s : {r : ℝ // 0 < r}), (s : ℝ) ≤ 1 →
       ∀ (μ b : ℝ), 0 < μ → 0 < b → b ≤ 1 → 2*b ≤ A.radius → ∀ (F W : M → Y)
       (hW : ContMDiff IM IY ∞ W), ‖A.lowPosition c s W hW‖ ≤ ρ →
-      ∀ («D» : SymmetricTensorSection (I := IM) (M := M)) (i : ι),
+      ∀ («D» : SymmetricTensorSection (I := IM) (M := M)) (i : «ι»),
       let pair := smoothedCorrectionPair m ((s : ℝ)*b) A.part A.chart A.cutoff W «D»
       let Fbar := installedPosition F pair.1 ((s : ℝ)*μ)
       let f := nativePosition (F ∘ ((A.chart i).symm : X → M)) (c i) s
@@ -873,8 +873,8 @@ private theorem sampled_displacement_all_orders (A : BufferedScalarAtlas ι n M)
 -- This identity holds on the whole chart-coordinate type, so every
 -- derivative field below is transported as a function, not at one point.
 private theorem native_centered_position_eq
-    (A : BufferedScalarAtlas ι n M) (c : ι → Eu n) (s : {r : ℝ // 0<r})
-    (F : M → Eu (criticalDim n)) (i : ι) :
+    (A : BufferedScalarAtlas «ι» n M) (c : «ι» → Eu n) (s : {r : ℝ // 0<r})
+    (F : M → Eu (criticalDim n)) (i : «ι») :
     nativePosition (F ∘ ((A.chart i).symm : Eu n → M)) (c i) s =
       nativeReferenceMap A c s F i - fun _ => (s:ℝ)⁻¹ • F ((A.chart i).symm (c i)) := by
   funext y
@@ -895,9 +895,9 @@ private theorem native_divided_displacement_first_eq
   rw [centered,fderiv_sub_const]
 
 private theorem native_reference_smooth_on_chart
-    (A : BufferedScalarAtlas ι n M) (c : ι → Eu n) (s : {r : ℝ // 0<r})
+    (A : BufferedScalarAtlas «ι» n M) (c : «ι» → Eu n) (s : {r : ℝ // 0<r})
     (F : M → Eu (criticalDim n)) (hF : ContMDiff 𝓘(ℝ,Eu n) 𝓘(ℝ,Eu (criticalDim n)) ∞ F)
-    (i : ι) (O : Set (Eu n)) (inside : O⊆(A.nativeCharts c s i).target) :
+    (i : «ι») (O : Set (Eu n)) (inside : O⊆(A.nativeCharts c s i).target) :
     ContDiffOn ℝ ∞ (nativeReferenceMap A c s F i) O := by
   intro y hy
   have coordinate := contMDiffAt_symm_of_mem_maximalAtlas
@@ -910,15 +910,15 @@ private theorem native_reference_smooth_on_chart
 -- R remains an honest early material price: its old-map/column entries
 -- below must be paid by that same material, not by a later compactness choice.
 private theorem native_actual_state_row_sampling_radius
-    (A : BufferedScalarAtlas ι n M) (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
+    (A : BufferedScalarAtlas «ι» n M) (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
     (B a R η : ℝ) (ha : 0<a) (hη : 0<η) :
     ∃ ρ : ℝ, 0<ρ ∧ ρ≤1 ∧ ∀ m N : ℕ, ∃ Hu : ℝ, 0≤Hu ∧
-      ∀ (c : ι → Eu n) (s : {r : ℝ // 0<r}), (s:ℝ)≤1 →
+      ∀ (c : «ι» → Eu n) (s : {r : ℝ // 0<r}), (s:ℝ)≤1 →
       ∀ (μ b : ℝ), 0<μ → μ≤1 → 0<b → b≤1 → 2*b≤A.radius →
       ∀ (F : M → Eu (criticalDim n)),
       ContMDiff 𝓘(ℝ,Eu n) 𝓘(ℝ,Eu (criticalDim n)) ∞ F →
       ∀ (p : PhysicalIterationState (n:=n) (M:=M)), ‖p.low A c s‖≤ρ →
-      ∀ («D» : SymmetricTensorSection (I:=𝓘(ℝ,Eu n)) (M:=M)) (i : ι),
+      ∀ («D» : SymmetricTensorSection (I:=𝓘(ℝ,Eu n)) (M:=M)) (i : «ι»),
       let pair := smoothedCorrectionPair m ((s:ℝ)*b) A.part A.chart A.cutoff p.position «D»
       let Fbar := installedPosition F pair.1 ((s:ℝ)*μ)
       let f := nativeReferenceMap A c s F i
@@ -984,14 +984,14 @@ select one positive low radius before every smoothing and derivative order.
 The same state and demand give the comparison class, the complete physical
 row and its true first derivative, at every original observed point. -/
 theorem exists_same_low_class_shape_sampling
-    (g : CriticalEmbedding.Reference.Draft.Metric n M) (A : BufferedScalarAtlas ι n M)
+    (g : CriticalEmbedding.Reference.Draft.Metric n M) (A : BufferedScalarAtlas «ι» n M)
     (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
     (L α ρ₀ R η : ℝ) (hα : 0<α) (hρ₀ : 0<ρ₀) (hρ₀One : ρ₀≤1)
     (book : UniformPhysicalComparisonLowJets g A (1/2) L α ρ₀)
     (oneR : 1≤R) (hη : 0<η) :
     ∃ ρ : ℝ, 0<ρ ∧ ρ≤ρ₀ ∧ ρ≤1 ∧
       ∀ m N : ℕ, ∃ Hu : ℝ, 0≤Hu ∧
-      ∀ (c : ι → Eu n) (s : {r : ℝ // 0<r}), (s:ℝ)≤1 →
+      ∀ (c : «ι» → Eu n) (s : {r : ℝ // 0<r}), (s:ℝ)≤1 →
       ∀ (μ b : ℝ), 0<μ → μ≤1 → 0<b → b≤1 → 2*b≤A.radius →
       ∀ (F : M → Eu (criticalDim n)),
       ContMDiff 𝓘(ℝ,Eu n) 𝓘(ℝ,Eu (criticalDim n)) ∞ F →
@@ -1000,7 +1000,7 @@ theorem exists_same_low_class_shape_sampling
       ∀ (p : PhysicalIterationState (n:=n) (M:=M)), ‖p.low A c s‖≤ρ →
       ∀ («D» : SymmetricTensorSection (I:=𝓘(ℝ,Eu n)) (M:=M)),
       PhysicalComparisonLowJets A c s m b μ L α F p.position «D» ∧
-      ∀ (i : ι),
+      ∀ (i : «ι»),
       let pair := smoothedCorrectionPair m ((s:ℝ)*b) A.part A.chart A.cutoff p.position «D»
       let Fbar := installedPosition F pair.1 ((s:ℝ)*μ)
       let f := nativeReferenceMap A c s F i
@@ -1063,8 +1063,8 @@ end Physical
 section PerformedReferenceMaterials
 
 universe vMat uMat
-variable {J m : ℕ} {M : Type uMat} {ι : Type vMat}
-  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype ι]
+variable {J m : ℕ} {M : Type uMat} {«ι» : Type vMat}
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype «ι»]
 variable {Ord Res Ax Mode Site Reg Donor Copy : Type*} [Fintype Reg] [Fintype Donor] [Fintype Copy]
 variable {W : E n → Type*} [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)]
   [∀ x, CompleteSpace (W x)]
@@ -1073,8 +1073,8 @@ variable {W : E n → Type*} [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProd
 pay the old map and all physical columns on the original samples. The
 reference's absolute second and third rows are those of the performed history. -/
 theorem performed_reference_material_rows
-    (A : BufferedScalarAtlas ι n M) (c : ι → E n) (s : {v : ℝ // 0 < v})
-    (F : ℕ → M → E (criticalDim n)) (i : ι) {z : E n}
+    (A : BufferedScalarAtlas «ι» n M) (c : «ι» → E n) (s : {v : ℝ // 0 < v})
+    (F : ℕ → M → E (criticalDim n)) (i : «ι») {z : E n}
     {debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M} {sl : ℕ → ℝ}
     {T : TerminalFourierData Reg Res Mode (E n) W}
     {data : SlowDebit.FourPartData Ord Res Ax Mode Site (E n)}
@@ -1287,20 +1287,20 @@ private theorem native_transported_mean_domain
     shape := fun x hx ↦ physicalMaterialShapeRow_read old.stress μ fbar updated strength (source.regular x hx) }
   exact ⟨newChart,keep,inside,rfl,rfl,rfl,rfl,rfl,rfl⟩
 
-variable {ι : Type*} [Fintype ι] {J steps : ℕ}
+variable {«ι» : Type*} [Fintype «ι»] {J steps : ℕ}
 variable {Ord Res Ax Mode Site Reg Donor Copy : Type*} [Fintype Reg] [Fintype Donor] [Fintype Copy]
 variable {W : E n → Type*} [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
 
 private abbrev nativeComparisonFirstAtRadius
-    (g : CriticalEmbedding.Reference.Draft.Metric n M) (A : BufferedScalarAtlas ι n M)
+    (g : CriticalEmbedding.Reference.Draft.Metric n M) (A : BufferedScalarAtlas «ι» n M)
     (L a r : ℝ) : Prop :=
-  ∀ (m : ℕ) (c : ι → Eu n) (s : {t : ℝ // 0<t}), (s:ℝ)≤1 →
+  ∀ (m : ℕ) (c : «ι» → Eu n) (s : {t : ℝ // 0<t}), (s:ℝ)≤1 →
   ∀ (μ b : ℝ), 0<μ → μ≤1 → 0<b → b≤1 → 2*b≤A.radius →
   ∀ (F : M → Eu (criticalDim n)), ContMDiff 𝓘(ℝ,Eu n) 𝓘(ℝ,Eu (criticalDim n)) ∞ F →
   (∀ x v, |originalResidual g F x v v| ≤ (1/2:ℝ)*g.inner x v v) →
   NativeReferenceSecondThird A c s (1/2) F →
   ∀ (p : PhysicalIterationState (n:=n) (M:=M)), ‖p.low A c s‖≤r →
-  ∀ («D» : SymmetricTensorSection (I:=𝓘(ℝ,Eu n)) (M:=M)) (i : ι),
+  ∀ («D» : SymmetricTensorSection (I:=𝓘(ℝ,Eu n)) (M:=M)) (i : «ι»),
   let pair := smoothedCorrectionPair m ((s:ℝ)*b) A.part A.chart A.cutoff p.position «D»
   let Fbar := installedPosition F pair.1 ((s:ℝ)*μ)
   let f := nativeReferenceMap A c s F i
@@ -1311,7 +1311,7 @@ private abbrev nativeComparisonFirstAtRadius
 #print axioms nativeComparisonFirstAtRadius
 
 private theorem native_performed_comparison_mean_chart_at_column_bounds
-    (g : CriticalEmbedding.Reference.Draft.Metric n M) (A : BufferedScalarAtlas ι n M)
+    (g : CriticalEmbedding.Reference.Draft.Metric n M) (A : BufferedScalarAtlas «ι» n M)
     (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) (L a rBase R κ η : ℝ)
     (ha : 0<a) (hr : 0<rBase) (hr1 : rBase≤1) (book : UniformPhysicalComparisonLowJets g A (1/2) L a rBase)
     (oneR : 1≤R) (hk : 0<κ) (hη : 0<η) :
@@ -1320,8 +1320,8 @@ private theorem native_performed_comparison_mean_chart_at_column_bounds
       [Fintype Reg] [Fintype Donor] [Fintype Copy]
       {W : E n → Type*} [∀ x, NormedAddCommGroup (W x)]
       [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)],
-    ∀ (c : ι → Eu n) (s : {r : ℝ // 0<r}), (s:ℝ)≤1 →
-    ∀ (F : ℕ → M → Eu (criticalDim n)) (i : ι) (z : Eu n)
+    ∀ (c : «ι» → Eu n) (s : {r : ℝ // 0<r}), (s:ℝ)≤1 →
+    ∀ (F : ℕ → M → Eu (criticalDim n)) (i : «ι») (z : Eu n)
       (debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M) (sl : ℕ → ℝ)
       (T : TerminalFourierData Reg Res Mode (Eu n) W)
       (data : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n))
@@ -1490,13 +1490,13 @@ one radius before all smoothing orders. The resulting mean chart belongs
 to the actual comparison map at physical amplitude s*μ. Its metric,
 forcing and compact support are retained from the original chart. -/
 theorem exists_performed_comparison_normal_mean_chart
-    (g : CriticalEmbedding.Reference.Draft.Metric n M) (A : BufferedScalarAtlas ι n M)
+    (g : CriticalEmbedding.Reference.Draft.Metric n M) (A : BufferedScalarAtlas «ι» n M)
     (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) (L a rBase R κ η : ℝ)
     (ha : 0<a) (hr : 0<rBase) (hr1 : rBase≤1) (book : UniformPhysicalComparisonLowJets g A (1/2) L a rBase)
     (oneR : 1≤R) (hk : 0<κ) (hη : 0<η) :
     ∃ r : ℝ, 0<r ∧ r≤rBase ∧ ∀ m N : ℕ, ∃ Hu : ℝ, 0≤Hu ∧
-    ∀ (c : ι → Eu n) (s : {r : ℝ // 0<r}), (s:ℝ)≤1 →
-    ∀ (F : ℕ → M → Eu (criticalDim n)) (i : ι) (z : Eu n)
+    ∀ (c : «ι» → Eu n) (s : {r : ℝ // 0<r}), (s:ℝ)≤1 →
+    ∀ (F : ℕ → M → Eu (criticalDim n)) (i : «ι») (z : Eu n)
       (debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M) (sl : ℕ → ℝ)
       (T : TerminalFourierData Reg Res Mode (Eu n) W)
       (data : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n))
@@ -1794,8 +1794,8 @@ private theorem selected_nominal_tensor_floor
 /-- The row of the performed reference map is the physical row of the same
 applied waveform when both use the same center. -/
 private theorem native_same_center_performed_physical_row
-    (A : BufferedScalarAtlas ι n M) (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
-    (c : ι → Eu n) (s : {r : ℝ // 0 < r}) (F : ℕ → M → Eu (criticalDim n)) (i : ι)
+    (A : BufferedScalarAtlas «ι» n M) (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
+    (c : «ι» → Eu n) (s : {r : ℝ // 0 < r}) (F : ℕ → M → Eu (criticalDim n)) (i : «ι»)
     {z : Eu n} {debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M}
     {sl : ℕ → ℝ} {T : TerminalFourierData Reg Res Mode (Eu n) W}
     {data : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n)}
@@ -1953,8 +1953,8 @@ theorem native_terminal_full_normal_shape_reading
 /-- Recover the ambient second fundamental form of the map actually performed by
 this history from the full model plus residual, on its original centered room. -/
 theorem native_performed_full_normal_shape_recovery
-    (A : BufferedScalarAtlas ι n M) (c : ι → Eu n) (s : {r : ℝ // 0 < r})
-    (F : ℕ → M → Eu (criticalDim n)) (i : ι)
+    (A : BufferedScalarAtlas «ι» n M) (c : «ι» → Eu n) (s : {r : ℝ // 0 < r})
+    (F : ℕ → M → Eu (criticalDim n)) (i : «ι»)
     {z : Eu n} {debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M}
     {sl : ℕ → ℝ} {T : TerminalFourierData Reg Res Mode (Eu n) W}
     {data : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n)}
@@ -2277,8 +2277,8 @@ def NativeFundedFullNormalRoomJet {n : ℕ} (J : ℕ) (V : Set (Eu n))
 reader pay the normalized ambient tensor of the performed reference. Its
 leading packet, reciprocal gains and transported columns are paid internally. -/
 theorem native_performed_full_normal_shape_jet_budget
-    (A : BufferedScalarAtlas ι n M) (c : ι → Eu n) (s : {r : ℝ // 0 < r})
-    (F : ℕ → M → Eu (criticalDim n)) (i : ι)
+    (A : BufferedScalarAtlas «ι» n M) (c : «ι» → Eu n) (s : {r : ℝ // 0 < r})
+    (F : ℕ → M → Eu (criticalDim n)) (i : «ι»)
     {z : Eu n} {debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M}
     {sl : ℕ → ℝ} {T : TerminalFourierData Reg Res Mode (Eu n) W}
     {data : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n)}
@@ -2360,8 +2360,8 @@ theorem native_performed_full_normal_shape_jet_budget
 
 
 private theorem native_performed_reference_mean_chart_at_regular_fields
-    (A : BufferedScalarAtlas ι n M) (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
-    (c : ι → Eu n) (s : {r : ℝ // 0 < r}) (F : ℕ → M → Eu (criticalDim n)) (i : ι)
+    (A : BufferedScalarAtlas «ι» n M) (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
+    (c : «ι» → Eu n) (s : {r : ℝ // 0 < r}) (F : ℕ → M → Eu (criticalDim n)) (i : «ι»)
     {z : Eu n} {debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M}
     {sl : ℕ → ℝ} {T : TerminalFourierData Reg Res Mode (Eu n) W}
     {data : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n)}
@@ -2463,8 +2463,8 @@ private theorem native_performed_reference_mean_chart_at_regular_fields
 The metric and forcing are the supplied physical fields, and the support is
 their original compact body. The model floor supplies the actual row rank. -/
 theorem exists_performed_reference_normal_mean_chart
-    (A : BufferedScalarAtlas ι n M) (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
-    (c : ι → Eu n) (s : {r : ℝ // 0 < r}) (F : ℕ → M → Eu (criticalDim n)) (i : ι)
+    (A : BufferedScalarAtlas «ι» n M) (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
+    (c : «ι» → Eu n) (s : {r : ℝ // 0 < r}) (F : ℕ → M → Eu (criticalDim n)) (i : «ι»)
     {z : Eu n} {debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M}
     {sl : ℕ → ℝ} {T : TerminalFourierData Reg Res Mode (Eu n) W}
     {data : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n)}
@@ -2510,12 +2510,12 @@ theorem exists_performed_comparison_normal_mean_chart_of_nominal_cores
     (pivot : Piece → S →L[ℝ] Eu q) (pivotOnto : ∀ l, Surjective (pivot l))
     (selected : ∀ l x, x∈core l → (GlobalEmbedding.Upgrade.rankQBlockA (pivot l) (nominal l x)).IsInvertible) :
     ∃ α : ℝ, 0<α ∧ ∃ κ : ℝ, 0<κ ∧
-    ∀ (g : CriticalEmbedding.Reference.Draft.Metric n M) (A : BufferedScalarAtlas ι n M)
+    ∀ (g : CriticalEmbedding.Reference.Draft.Metric n M) (A : BufferedScalarAtlas «ι» n M)
       (L a rBase R η : ℝ), 0<a → 0<rBase → rBase≤1 →
       UniformPhysicalComparisonLowJets g A (1/2) L a rBase → 1≤R → 0<η →
     ∃ r : ℝ, 0<r ∧ r≤rBase ∧ ∀ m N : ℕ, ∃ Hu : ℝ, 0≤Hu ∧
-    ∀ (c : ι → Eu n) (s : {r : ℝ // 0<r}), (s:ℝ)≤1 →
-    ∀ (F : ℕ → M → Eu (criticalDim n)) (i : ι) (z : Eu n)
+    ∀ (c : «ι» → Eu n) (s : {r : ℝ // 0<r}), (s:ℝ)≤1 →
+    ∀ (F : ℕ → M → Eu (criticalDim n)) (i : «ι») (z : Eu n)
       (debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M) (sl : ℕ → ℝ)
       (T : TerminalFourierData Reg Res Mode (Eu n) W)
       (data : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n))
@@ -2574,7 +2574,7 @@ private theorem native_performed_normal_mean_charts_of_full_nominal
     (nominal : ∀ l, Mark l → S →L[ℝ] Eu q) (regular : ∀ l, ContinuousOn (nominal l) (core l))
     (onto : ∀ l x, x∈core l → Function.Surjective (nominal l x)) :
     ∃ α : ℝ, 0<α ∧ ∃ κ : ℝ, 0<κ ∧
-    ∀ (g : CriticalEmbedding.Reference.Draft.Metric n M) (A : BufferedScalarAtlas ι n M)
+    ∀ (g : CriticalEmbedding.Reference.Draft.Metric n M) (A : BufferedScalarAtlas «ι» n M)
       (L a rBase R η : ℝ), 0<a → 0<rBase → rBase≤1 →
       UniformPhysicalComparisonLowJets g A (1/2) L a rBase → 1≤R → 0<η →
     ∃ r : ℝ, 0<r ∧ (r≤rBase ∧ nativeComparisonFirstAtRadius g A L a r) ∧ ∀ m N : ℕ, ∃ Hu : ℝ, 0≤Hu ∧
@@ -2582,8 +2582,8 @@ private theorem native_performed_normal_mean_charts_of_full_nominal
       [Fintype Reg] [Fintype Donor] [Fintype Copy]
       {W : E n → Type*} [∀ x, NormedAddCommGroup (W x)]
       [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)],
-    ∀ (c : ι → Eu n) (s : {r : ℝ // 0<r}), (s:ℝ)≤1 →
-    ∀ (F : ℕ → M → Eu (criticalDim n)) (i : ι) (z : Eu n)
+    ∀ (c : «ι» → Eu n) (s : {r : ℝ // 0<r}), (s:ℝ)≤1 →
+    ∀ (F : ℕ → M → Eu (criticalDim n)) (i : «ι») (z : Eu n)
       (debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M) (sl : ℕ → ℝ)
       (T : TerminalFourierData Reg Res Mode (Eu n) W)
       (data : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n))
@@ -2674,12 +2674,12 @@ theorem exists_performed_normal_mean_charts_of_nominal_cores
     (pivot : Piece → S →L[ℝ] Eu q) (pivotOnto : ∀ l, Surjective (pivot l))
     (selected : ∀ l x, x∈core l → (GlobalEmbedding.Upgrade.rankQBlockA (pivot l) (nominal l x)).IsInvertible) :
     ∃ α : ℝ, 0<α ∧ ∃ κ : ℝ, 0<κ ∧
-    ∀ (g : CriticalEmbedding.Reference.Draft.Metric n M) (A : BufferedScalarAtlas ι n M)
+    ∀ (g : CriticalEmbedding.Reference.Draft.Metric n M) (A : BufferedScalarAtlas «ι» n M)
       (L a rBase R η : ℝ), 0<a → 0<rBase → rBase≤1 →
       UniformPhysicalComparisonLowJets g A (1/2) L a rBase → 1≤R → 0<η →
     ∃ r : ℝ, 0<r ∧ r≤rBase ∧ ∀ m N : ℕ, ∃ Hu : ℝ, 0≤Hu ∧
-    ∀ (c : ι → Eu n) (s : {r : ℝ // 0<r}), (s:ℝ)≤1 →
-    ∀ (F : ℕ → M → Eu (criticalDim n)) (i : ι) (z : Eu n)
+    ∀ (c : «ι» → Eu n) (s : {r : ℝ // 0<r}), (s:ℝ)≤1 →
+    ∀ (F : ℕ → M → Eu (criticalDim n)) (i : «ι») (z : Eu n)
       (debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M) (sl : ℕ → ℝ)
       (T : TerminalFourierData Reg Res Mode (Eu n) W)
       (data : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n))
@@ -2729,7 +2729,7 @@ theorem exists_performed_normal_mean_charts_of_nominal_cores
     apply Submodule.eq_top_of_finrank_eq
     exact (Submodule.finrank_le _).antisymm (by omega)
   obtain ⟨α,hα,κ,hκ,all⟩ := native_performed_normal_mean_charts_of_full_nominal
-    (M:=M) (ι:=ι) (q:=q) j core compact nominal regular onto
+    (M:=M) («ι»:=«ι») (q:=q) j core compact nominal regular onto
   refine ⟨α,hα,κ,hκ,?_⟩
   intro g A L a rBase R η ha hr hr1 book oneR hη
   obtain ⟨r,hradius,within,buy⟩ := all g A L a rBase R η ha hr hr1 book oneR hη
@@ -2784,21 +2784,21 @@ open scoped Topology ContDiff InnerProductSpace ComplexOrder Matrix.Norms.Elemen
 
 section SampleGauge
 
-variable {V : Type*} {S : Type*} {N : Type*} {ι : Type*}
+variable {V : Type*} {S : Type*} {N : Type*} {«ι» : Type*}
   [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N]
-  [Fintype ι] [DecidableEq ι]
+  [Fintype «ι»] [DecidableEq «ι»]
 
 /-- An output change preserves the physical sample when the derivative
 agrees on the true kernel of the same row. -/
 private theorem native_sample_output_change
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (g : S ≃L[ℝ] StrongDual ℝ S)
-    (positive : ∀ v:S, v≠0 → 0<g v v) (e : Basis ι ℝ V)
+    (positive : ∀ v:S, v≠0 → 0<g v v) (e : Basis «ι» ℝ V)
     (C C' : S →L[ℝ] N) («D» D' : V →L[ℝ] S →L[ℝ] N)
     (L : N ≃L[ℝ] N) (onto : Function.Surjective C) (rows : ∀ v, C' v=L (C v))
     (kerJet : ∀ t v, v∈C.ker → D' t v=L («D» t v))
-    (ξ : StrongDual ℝ V) (b : Fin 2 → StrongDual ℝ V) (Q : Fin 2 → S) (H : Matrix ι ι ℂ)
+    (ξ : StrongDual ℝ V) (b : Fin 2 → StrongDual ℝ V) (Q : Fin 2 → S) (H : Matrix «ι» «ι» ℂ)
     (h : NativePhysicalSampleAt j g e C «D» ξ b Q H) :
     nativePhysicalPair j g e C' D' ξ b Q = nativePhysicalPair j g e C «D» ξ b Q ∧
       nativePhysicalRatio j g e C' D' ξ b Q H = nativePhysicalRatio j g e C «D» ξ b Q H ∧
@@ -2833,7 +2833,7 @@ private theorem native_sample_output_change
         mixedStressCovector j ξ (b k) (metricRowRightInverse g C («D» (e i) (Q a)))
       rw [kerJet (e i) (Q a) (h.2.1 a).1,ri]
   have pair : nativePhysicalPair j g e C' D' ξ b Q = nativePhysicalPair j g e C «D» ξ b Q :=
-    congrArg (fun t : Fin 2 → Matrix ι (Fin 2) ℝ × Matrix ι (Fin 2) ℝ =>
+    congrArg (fun t : Fin 2 → Matrix «ι» (Fin 2) ℝ × Matrix «ι» (Fin 2) ℝ =>
       (openedRightTable (fun k => (t k).1),openedRightTable (fun k => (t k).2))) (funext tbl)
   refine ⟨pair,rfl,?_⟩
   unfold NativePhysicalSampleAt
@@ -2849,9 +2849,9 @@ positive auxiliary metric, on the same surjective row and full jet. -/
 private theorem native_sample_from_cell_in_chart_metric
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (g₀ g₁ : S ≃L[ℝ] StrongDual ℝ S)
     (pos₀ : ∀ v:S, v≠0 → 0<g₀ v v) (pos₁ : ∀ v:S, v≠0 → 0<g₁ v v)
-    (e : Basis ι ℝ V) (C : S →L[ℝ] N) («D» : V →L[ℝ] S →L[ℝ] N)
+    (e : Basis «ι» ℝ V) (C : S →L[ℝ] N) («D» : V →L[ℝ] S →L[ℝ] N)
     (sur : Function.Surjective C) (ξ : StrongDual ℝ V)
-    (b : Fin 2 → StrongDual ℝ V) (Q : Fin 2 → S) (H : Matrix ι ι ℂ)
+    (b : Fin 2 → StrongDual ℝ V) (Q : Fin 2 → S) (H : Matrix «ι» «ι» ℂ)
     (sample : NativePhysicalSampleAt j g₀ e C «D» ξ b Q H) :
     NativePhysicalSampleAt j g₁ e C «D» ξ b Q H := by
   have table (k : Fin 2) : fullShapeJetTable j g₁ e (C,«D») ξ (b k) Q=fullShapeJetTable j g₀ e (C,«D») ξ (b k) Q := by
@@ -2860,7 +2860,7 @@ private theorem native_sample_from_cell_in_chart_metric
     unfold fullShapeJetTable fullShapeJetTableFor
     rw [eq]
   have tables : nativePhysicalPair j g₁ e C «D» ξ b Q = nativePhysicalPair j g₀ e C «D» ξ b Q :=
-    congrArg (fun T : Fin 2 → Matrix ι (Fin 2) ℝ × Matrix ι (Fin 2) ℝ =>
+    congrArg (fun T : Fin 2 → Matrix «ι» (Fin 2) ℝ × Matrix «ι» (Fin 2) ℝ =>
       (openedRightTable (fun k => (T k).1),openedRightTable (fun k => (T k).2))) (funext table)
   unfold NativePhysicalSampleAt
   rw [tables]
@@ -2873,10 +2873,10 @@ private theorem native_purchased_cell_on_current_jet
     {P : Type*} {B : Type*} {κ : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [NormedAddCommGroup B] [NormedSpace ℝ B]
     [Fintype κ] [DecidableEq κ] {r : ℕ}
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (g₀ : S ≃L[ℝ] StrongDual ℝ S)
-    (pos₀ : ∀ v:S, v≠0 → 0<g₀ v v) (e : Basis ι ℝ V)
+    (pos₀ : ∀ v:S, v≠0 → 0<g₀ v v) (e : Basis «ι» ℝ V)
     {C₀ : S →L[ℝ] N} {D₀ : V →L[ℝ] S →L[ℝ] N}
     (s : NativeCubicCenter r j g₀ e C₀ D₀ P B κ)
-    (c : NativeMarkedCell r A P V S N ι) (opened : IsOpen c.guard)
+    (c : NativeMarkedCell r A P V S N «ι») (opened : IsOpen c.guard)
     (μ : MeasureTheory.Measure (NativeMarkSource r c.d)) (K : Set (NativeMarkSource r c.d))
     (O : Set X) (op : IsOpen O) (x : X) (hx : x∈O)
     (raw : X → A × ((S →L[ℝ] N) × (V →L[ℝ] S →L[ℝ] N))) (cont : ContinuousOn raw O)
@@ -2914,10 +2914,10 @@ private theorem native_purchased_cell_on_current_jet
 
 private theorem native_fiber_sampling_change_output
     {X Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [MeasurableSpace Z]
-    (j : S ≃ₗ[ℝ] SymmetricSquare V) (g : X → S ≃L[ℝ] StrongDual ℝ S) (e : Basis ι ℝ V)
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (g : X → S ≃L[ℝ] StrongDual ℝ S) (e : Basis «ι» ℝ V)
     (paid actual : X → S →L[ℝ] N) (dPaid dActual : X → V →L[ℝ] S →L[ℝ] N)
     (ξ : X×Z → StrongDual ℝ V) (b : X×Z → Fin 2 → StrongDual ℝ V)
-    (Q : X×Z → Fin 2 → S) (H : X×Z → Matrix ι ι ℂ)
+    (Q : X×Z → Fin 2 → S) (H : X×Z → Matrix «ι» «ι» ℂ)
     (μ : MeasureTheory.Measure Z) (K : Set Z) (G : Set (X×Z))
     (x : X) (o : Z) (scale fee : ℝ) (cutoff : ℕ)
     (changeAt : ∀ t∈G, (∀ v:S,v≠0 → 0<g t.1 v v) ∧ Function.Surjective (paid t.1) ∧
@@ -2956,10 +2956,10 @@ private theorem native_purchased_cell_on_physical_jet
     {P : Type*} {B : Type*} {κ : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [NormedAddCommGroup B] [NormedSpace ℝ B]
     [Fintype κ] [DecidableEq κ] {r : ℕ}
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (g₀ : S ≃L[ℝ] StrongDual ℝ S)
-    (pos₀ : ∀ v:S, v≠0 → 0<g₀ v v) (e : Basis ι ℝ V)
+    (pos₀ : ∀ v:S, v≠0 → 0<g₀ v v) (e : Basis «ι» ℝ V)
     {C₀ : S →L[ℝ] N} {D₀ : V →L[ℝ] S →L[ℝ] N}
     (s : NativeCubicCenter r j g₀ e C₀ D₀ P B κ)
-    (c : NativeMarkedCell r A P V S N ι) (opened : IsOpen c.guard)
+    (c : NativeMarkedCell r A P V S N «ι») (opened : IsOpen c.guard)
     (μ : MeasureTheory.Measure (NativeMarkSource r c.d)) (K : Set (NativeMarkSource r c.d))
     (O : Set X) (op : IsOpen O) (x : X) (hx : x∈O)
     (raw : X → A × ((S →L[ℝ] N) × (V →L[ℝ] S →L[ℝ] N))) (cont : ContinuousOn raw O)
@@ -4862,21 +4862,21 @@ private theorem native_actual_unit_kernel_nonempty
 #print axioms native_actual_unit_kernel_nonempty
 
 private theorem native_common_menu_window_of_compact_tests
-    {X S ι : Type*} [TopologicalSpace X] [T2Space X] [TopologicalSpace S]
+    {X S «ι» : Type*} [TopologicalSpace X] [T2Space X] [TopologicalSpace S]
     {B : Set (X×S)} (compact : IsCompact B) (x : X)
-    (V : ι → Set X) (openV : ∀ i, IsOpen (V i))
-    (U : ι → Set (X×S)) (openU : ∀ i, IsOpen (U i))
+    (V : «ι» → Set X) (openV : ∀ i, IsOpen (V i))
+    (U : «ι» → Set (X×S)) (openU : ∀ i, IsOpen (U i))
     (hit : ∀ z∈B,z.1=x → ∃ i,x∈V i ∧ z∈U i) :
-    ∃ (I : Finset {i : ι // x∈V i}) (O : Set X),IsOpen O ∧ x∈O ∧
+    ∃ (I : Finset {i : «ι» // x∈V i}) (O : Set X),IsOpen O ∧ x∈O ∧
       (∀ l : ↥I,O⊆V l.val.val) ∧ ∀ z∈B,z.1∈O → ∃ l : ↥I,z∈U l.val.val := by
   classical
   let fiber := B ∩ Prod.fst ⁻¹' ({x} : Set X)
   have cf : IsCompact fiber := compact.inter_right (isClosed_singleton.preimage continuous_fst)
-  have covered : fiber⊆⋃ i : {i : ι // x∈V i},U i.val := by
+  have covered : fiber⊆⋃ i : {i : «ι» // x∈V i},U i.val := by
     intro z hz
     obtain ⟨i,hx,hz'⟩ := hit z hz.1 hz.2
     exact mem_iUnion.mpr ⟨⟨i,hx⟩,hz'⟩
-  obtain ⟨I,covI⟩ := cf.elim_finite_subcover (fun i : {i : ι // x∈V i} => U i.val)
+  obtain ⟨I,covI⟩ := cf.elim_finite_subcover (fun i : {i : «ι» // x∈V i} => U i.val)
     (fun i => openU i.val) covered
   let W := ⋃ l : ↥I,U l.val.val
   have ow : IsOpen W := isOpen_iUnion (fun l : ↥I => openU l.val.val)
@@ -8578,7 +8578,7 @@ private theorem native_funded_grouped_mean_rooms
     (oneP : (pulseWidth:ℝ)≤1) (small : (terminalWidth:ℝ)≤1) (posCharge : 0<charge)
     (gain gainTol : ℝ) (hGain : 0<gainTol) (starts : Tg.ids → Model → Local)
     (components : ∀ i ctr,
-      FundedReferenceWindowAt (ι:=Tg.ids) (atlas:=ag) (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+      FundedReferenceWindowAt («ι»:=Tg.ids) (atlas:=ag) (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
         (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=ug) (J:=J)
         (charge:=charge) (fund:=fund) (cap:=cap) (τ:=τ) i ctr (starts i ctr) j (hist i) (fees i) divided)
@@ -8607,7 +8607,7 @@ private theorem native_funded_grouped_mean_rooms
     let capU := native_named_room_output_radius (Tg:=Tg) (ag:=ag) (ug:=ug) (rg:=rg)
       (sg:=sg) (names:=names) chartDesc ord frame frameOn refSmooth refImm
     let purchased := CriticalEmbedding.Installation.TerminalSampledShape.native_performed_normal_mean_charts_of_full_nominal
-      (M:=M) (ι:=Tg.ids) (q:=qFrame) material Tg.K Tg.compactK nom
+      (M:=M) («ι»:=Tg.ids) (q:=qFrame) material Tg.K Tg.compactK nom
       (fun i => (regNom i).continuousOn) ontoNom
     let αCore := purchased.choose
     let kp := purchased.choose_spec.2
@@ -9090,7 +9090,7 @@ private theorem native_funded_rooms_from_tight_history
     let limitE := ζ/(8*(Kname+1))
     let hηRow : 0<ηRow := div_pos (lt_min hρ hδ) (by norm_num)
     let purchased := CriticalEmbedding.Installation.TerminalSampledShape.native_performed_normal_mean_charts_of_full_nominal
-      (M:=M) (ι:=Tg.ids) (q:=qFrame) material Tg.K Tg.compactK nom
+      (M:=M) («ι»:=Tg.ids) (q:=qFrame) material Tg.K Tg.compactK nom
       (fun i => (regNom i).continuousOn) ontoNom
     let αCore := purchased.choose
     let kp := purchased.choose_spec.2
@@ -12818,7 +12818,7 @@ theorem native_grouped_cell_book_and_funded_history_with_entrance
             let limitE := ζ/(8*(Kname+1))
             let hηRow : 0<ηRow := div_pos (lt_min hρ hδ) (by norm_num)
             let purchased := CriticalEmbedding.Installation.TerminalSampledShape.native_performed_normal_mean_charts_of_full_nominal
-              (M:=M) (ι:=Tg.ids) (q:=qFrame) jg Tg.K Tg.compactK nom
+              (M:=M) («ι»:=Tg.ids) (q:=qFrame) jg Tg.K Tg.compactK nom
               (fun i => (regNom i).continuousOn) ontoNom
             let αCore := purchased.choose
             let kp := purchased.choose_spec.2
@@ -13196,7 +13196,7 @@ theorem native_grouped_cell_book_and_funded_history
             let limitE := ζ/(8*(Kname+1))
             let hηRow : 0<ηRow := div_pos (lt_min hρ hδ) (by norm_num)
             let purchased := CriticalEmbedding.Installation.TerminalSampledShape.native_performed_normal_mean_charts_of_full_nominal
-              (M:=M) (ι:=Tg.ids) (q:=qFrame) jg Tg.K Tg.compactK nom
+              (M:=M) («ι»:=Tg.ids) (q:=qFrame) jg Tg.K Tg.compactK nom
               (fun i => (regNom i).continuousOn) ontoNom
             let αCore := purchased.choose
             let kp := purchased.choose_spec.2
