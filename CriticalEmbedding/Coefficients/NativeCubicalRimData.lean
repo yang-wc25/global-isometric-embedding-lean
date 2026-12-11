@@ -87,7 +87,7 @@ private theorem passive_stays_on_ridge {n : ℕ} (i : Fin (n+1)) (u : Cubical (n
 
 private theorem last_stays_on_ridge {n : ℕ} (i : Fin (n+1)) (u : Cubical (n+2)) (h : EndOf (u i.succ)) :
     TwoEnds (moveAxes i 1 u) := by
-  change TwoEnds (assemble i (square 1 (u i.castSucc,u i.succ),_))
+  change TwoEnds (assemble i (square 1 (u i.castSucc,u i.succ),(separate i u).2))
   rcases h with l|r
   · rw [l,square_one_bottom]
     exact assembled_corner i _ _ (Or.inl rfl) (Or.inl rfl)
@@ -212,8 +212,8 @@ private theorem ret_edge {n : ℕ} (i : Fin (n+1)) (f : RimMap (n+2) X) (h : Rim
   apply congrArg f
   apply Subtype.ext
   change assemble i (R (point s (u i)),fun j => u (i.succAbove j))=_
-  rw [fix,numbered_edge]
-  rfl
+  rw [fix]
+  exact numbered_edge i s u
 
 private theorem ret_folded_edge {n : ℕ} (i : Fin (n+1)) (f : RimMap (n+2) X) (h : RimRidges f b)
     (R : C(Sq,Sq)) (he : ∀ p,OnEdge (R p)) (ok : Foldable (squareAt i f R he) b) (s : Side)
@@ -229,7 +229,7 @@ private theorem ret_folded_edge {n : ℕ} (i : Fin (n+1)) (f : RimMap (n+2) X) (
   let w := fun j => u (i.succAbove j)
   let p := (point s (u i),w)
   have atSide := numbered_edge i s u
-  change assemble i (R (square 1 p.1),w)=moveAxes i 1 (faceVector _ _ u)
+  change assemble i (R (square 1 p.1),w)=moveAxes i 1 (faceVector (axis i s) (sideValue s) u)
   rw [← atSide]
   change assemble i (R (square 1 p.1),w)=assemble i (square 1 (separate i (assemble i p)).1,(separate i (assemble i p)).2)
   rw [separate_assemble,fix]
@@ -245,16 +245,16 @@ theorem rim_fold_active {n : ℕ} (i : Fin (n+1)) (f : RimMap (n+2) X) (h : RimR
   let H : C(Sq,Sq) := ⟨leftRet,leftRet_cont⟩
   let J : C(Sq,Sq) := ⟨rightRet,rightRet_cont⟩
   let L := squareAt i f H leftRet_edge
-  let D := squareAt i f J rightRet_edge
+  let rightSquare := squareAt i f J rightRet_edge
   have okL := squareAt_ok i f h H leftRet_edge leftRet_corner
   have okD := squareAt_ok i f h J rightRet_edge rightRet_corner
   let tr := transportClass (X := X) (b := b) (slot i)
   have l := congrArg tr (folded_left_class L okL)
-  have r := congrArg tr (folded_right_class D okD)
-  change transportClass _ _=transportClass _ (_*_) at l r
-  rw [transport_mul,ret_folded_edge i f h H leftRet_edge okL .left leftRet_fold,
+  have r := congrArg tr (folded_right_class rightSquare okD)
+  dsimp only [tr,L,rightSquare] at l r
+  rw [transport_option_mul,ret_folded_edge i f h H leftRet_edge okL .left leftRet_fold,
     ret_edge i f h H leftRet_edge okL .top leftRet_fix_top,ret_edge i f h H leftRet_edge okL .left leftRet_fix_left] at l
-  rw [transport_mul,ret_folded_edge i f h J rightRet_edge okD .right rightRet_fold,
+  rw [transport_option_mul,ret_folded_edge i f h J rightRet_edge okD .right rightRet_fold,
     ret_edge i f h J rightRet_edge okD .right rightRet_fix_right,ret_edge i f h J rightRet_edge okD .bottom rightRet_fix_bottom] at r
   exact ⟨l,r⟩
 
@@ -266,15 +266,17 @@ theorem rim_fold_passive {n : ℕ} (i : Fin (n+1)) (f : RimMap (n+2) X) (h : Rim
   apply Quotient.sound
   let idx := passiveIndex i j
   let face := facePoint idx v hv
-  let run := (rimTrack i).comp (ContinuousMap.prodMk (ContinuousMap.fst _ _) (face.comp (ContinuousMap.snd _ _)))
+  let run : C(Ivl × Cubical (n+1),CubeRim (n+2)) :=
+    (rimTrack i).comp ⟨fun z => (z.1, face z.2),continuous_fst.prodMk (face.continuous.comp continuous_snd)⟩
   refine ⟨{toContinuousMap := f.comp run,map_zero_left := ?_,map_one_left := fun _ => rfl,prop' := ?_}⟩
   · intro u
     exact congrArg f (rimTrack_zero i (face u))
   · intro t u rim
-    refine Eq.trans ?_ ((rimLoop f h idx v hv).boundary u rim).symm
+    refine Eq.trans ?_ ((rimLoop f h idx v hv).property u rim).symm
     obtain ⟨l,hl⟩ := rim
     exact h _ (passive_stays_on_ridge i (face u).val t j (idx.succAbove l) (Fin.ne_succAbove _ _)
-      ((Fin.insertNth_apply_same _ _ _).symm ▸ hv) ((Fin.insertNth_apply_succAbove _ _ _ _).symm ▸ hl))
+      (by simpa only [face,facePoint,ContinuousMap.coe_mk,faceVector,Fin.insertNth_apply_same] using hv)
+      (by simpa only [face,facePoint,ContinuousMap.coe_mk,faceVector,Fin.insertNth_apply_succAbove] using hl))
 
 theorem quiet_fold_terminal {n : ℕ} (i : Fin (n+1)) (f : RimMap (n+2) X) (h : RimRidges f b)
     (p : CubeRim (n+2)) (atEnd : EndOf (p.val i.succ)) : foldRim i f p=b :=
@@ -293,5 +295,16 @@ theorem rim_constant_face {n : ℕ} [Nonempty (Fin n)] (f : RimMap (n+1) X) (h :
 #print axioms foldedRim_ok
 #print axioms rim_fold_active
 #print axioms rim_fold_passive
+
+#print axioms split_left
+#print axioms split_right
+#print axioms split_passive
+#print axioms assembled_edge
+#print axioms assembled_corner
+#print axioms assembled_rim_edge
+#print axioms leftRet_cont
+#print axioms rightRet_cont
+#print axioms quiet_fold_terminal
+#print axioms rim_constant_face
 
 end CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces
