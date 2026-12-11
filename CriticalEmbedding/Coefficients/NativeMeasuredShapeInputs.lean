@@ -431,7 +431,9 @@ theorem funded_measured_shape_in_room (a : M) (center : Model) (start : Local) (
     exact fun _ hy => cutRoom (mapsO hy)
   have pointCont : Continuous w₀.point := by
     change Continuous (fun y : Model => w₀.center + (w₀.scale:ℝ) • y)
-    exact continuous_const.add (continuous_const.smul continuous_id)
+    have aff : ContDiff ℝ ∞ (fun y : Model => w₀.center + (w₀.scale:ℝ) • y) :=
+      contDiff_const.add (contDiff_id.const_smul _)
+    exact aff.continuous
   have openV : IsOpen V := Metric.isOpen_ball.preimage pointCont
   have smoothC := (contMDiffOn_symm_of_mem_maximalAtlas (atlas.smoothChart i)).mono (sub.trans (U.patch_target i))
   have phasePaid := contMDiff_pi_module_iff.mp solve.2.1
