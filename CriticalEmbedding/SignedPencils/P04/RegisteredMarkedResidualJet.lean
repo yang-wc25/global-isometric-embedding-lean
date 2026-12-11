@@ -50,30 +50,30 @@ private local instance {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ
 private local instance {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDimensional ℝ X] :
     NormedAddCommGroup (SymmetricSquare X) := Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations X)
 
-variable (D : NativeInventory I M n pos) (raw : D.Inputs → M → ℝ)
+variable («D» : NativeInventory I M n pos) (raw : «D».Inputs → M → ℝ)
   {Nmin : Fin 2 → ℕ} (z : NativeInteger n pos Nmin)
 
 variable {N : ℕ} {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 local notation "Col" => (Eu 4 →L[ℝ] Eu N)
 
 theorem registered_marked_original_residual_jet (sf : OldLine n → M → ℝ)
-    (ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (b : Basis (Fin n) ℝ E)
+    (ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (b : Basis (Fin n) ℝ E)
     (hr : ∀ i, ContMDiff I 𝓘(ℝ) ∞ (raw i)) {lo hi : ℝ}
-    (T : NativeCompactMarkAtlas D.atlas n lo hi) (i : T.ids) (a : HeldChartMark E (n/20)) (ha : a∈T.K i)
+    (T : NativeCompactMarkAtlas «D».atlas n lo hi) (i : T.ids) (a : HeldChartMark E (n/20)) (ha : a∈T.K i)
     (f : M → Eu N) (R χ : OldLine n → M × ℝ → ℝ) (A : OldLine n → M × ℝ → Col)
     (ν : Eu N →L[ℝ] V) (primal : Basis (Fin n) ℝ (Eu n)) (h : Fin ((n+1).choose 2)) :
     let Ω := referenceNormalSprayGlobalFamily (I:=I) f (Prod.fst : M × ℝ → M) R χ A
     let p := T.decode i a
     let hx := (T.K_point i a ha).1
-    let slow := nativeFiniteSlowPoint D T i a
+    let slow := nativeFiniteSlowPoint «D» T i a
     let db := terminalCovectorBasis primal
-    let β := nativeChartTerminalLabel D raw z b (T.center i:M) db a.1
-    let mask := nativeChartTerminalMask D (T.center i:M) sf ds a.1
+    let β := nativeChartTerminalLabel «D» raw z b (T.center i:M) db a.1
+    let mask := nativeChartTerminalMask «D» (T.center i:M) sf ds a.1
     let dir := fun j => nativeFiniteAccelerationRows z a j 0
     let score := fun j => originalMaskedSquareEntry db β mask j h
     let read := registeredRawResidualRead ν dir score
     let field := fun q : OldLine n → Col => Ω q slow
-    let col := fun q : OldLine n → Col => NativeStress.residualPrimitiveColumn D raw z sf ds b hx
+    let col := fun q : OldLine n → Col => NativeStress.residualPrimitiveColumn «D» raw z sf ds b hx
       (fun j => (ν.comp (Ω q slow j)).toLinearMap) p.2.1 h
     col = read ∘ field ∧
       (((∀ j, 0 < R j slow) ∧ (∀ j, χ j slow = 1)) →
@@ -85,7 +85,7 @@ theorem registered_marked_original_residual_jet (sf : OldLine n → M → ℝ)
   have same : col = read ∘ field := by
     funext q
     rw [Function.comp_apply,show read (field q) = _ from registeredRawResidualRead_apply ν dir score (field q)]
-    exact (native_finite_original_residual_primitive D z raw sf ds b hr db T i a ha
+    exact (native_finite_original_residual_primitive «D» z raw sf ds b hr db T i a ha
       (fun j => (ν.comp (Ω q slow j)).toLinearMap) h).symm
   refine ⟨same,?_⟩
   rintro ⟨positive,plateau⟩
@@ -107,11 +107,11 @@ variable {M₀ : Type*} [TopologicalSpace M₀] [ChartedSpace (Eu n) M₀] [IsMa
 /-- Restriction of the independent-angle model to the actual terminal
 torus. Its left-hand side is the first-column expression obtained from
 the carried registered packet, evaluated in the supplied normal reader. -/
-theorem registered_original_residual_on_material_core (D : NativeInventory 𝓘(ℝ,Eu n) M₀ n pos)
-    (raw : D.Inputs → M₀ → ℝ) {Nmin : Fin 2 → ℕ} (z : NativeInteger n pos Nmin)
-    (sf : OldLine n → M₀ → ℝ) (ds : RetainedSite n (D.beforePulse+1) → M₀ → ℝ)
+theorem registered_original_residual_on_material_core («D» : NativeInventory 𝓘(ℝ,Eu n) M₀ n pos)
+    (raw : «D».Inputs → M₀ → ℝ) {Nmin : Fin 2 → ℕ} (z : NativeInteger n pos Nmin)
+    (sf : OldLine n → M₀ → ℝ) (ds : RetainedSite n («D».beforePulse+1) → M₀ → ℝ)
     (b : Basis (Fin n) ℝ (Eu n)) (hr : ∀ i, ContMDiff 𝓘(ℝ,Eu n) 𝓘(ℝ) ∞ (raw i))
-    {lo hi : ℝ} (atlas : NativeCompactMarkAtlas D.atlas n lo hi) (i : atlas.ids)
+    {lo hi : ℝ} (atlas : NativeCompactMarkAtlas «D».atlas n lo hi) (i : atlas.ids)
     (a : HeldChartMark (Eu n) (n/20)) (ha : a∈atlas.K i) (scale : ℝ)
     (physical : (atlas.decode i a).2.1 = physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw)
       scale (atlas.decode i a).1)
@@ -120,27 +120,27 @@ theorem registered_original_residual_on_material_core (D : NativeInventory 𝓘(
     let p := atlas.decode i a
     let hx := (atlas.K_point i a ha).1
     let foot := (extChartAt 𝓘(ℝ,Eu n) (atlas.center i:M₀)).symm
-    let F := registeredElectedFourier D raw z src foot
+    let F := registeredElectedFourier «D» raw z src foot
     let φ := fun j => F.read (F.residualRow j)
     let β := fun j => fderiv ℝ (φ j) a.1
-    let mask := fun j => installedOptionalMask D sf ds j (foot a.1)
+    let mask := fun j => installedOptionalMask «D» sf ds j (foot a.1)
     let r := fun j => fourHarmonicAccelerationColumn ((φ j a.1 / scale : ℝ) : Real.Angle)
     (∑ j : OldLine n, originalMaskedSquareEntry (terminalCovectorBasis b) β mask j h • C j (r j)) =
-      NativeStress.residualPrimitiveColumn D raw z sf ds b hx (fun j => (C j).toLinearMap) p.2.1 h := by
+      NativeStress.residualPrimitiveColumn «D» raw z sf ds b hx (fun j => (C j).toLinearMap) p.2.1 h := by
   intro p hx foot F φ β mask r
   let e := extChartAt 𝓘(ℝ,Eu n) (atlas.center i:M₀)
   have hxcoord : e p.1 = a.1 := (atlas.K_point i a ha).2.1
   have point : foot a.1 = p.1 := hxcoord ▸ e.left_inv hx
-  have cov : β = nativeChartTerminalLabel D raw z b (atlas.center i:M₀) (terminalCovectorBasis b) a.1 :=
-    funext fun j => registered_optional_chart_covector D raw z src b (atlas.center i:M₀) a.1 j
+  have cov : β = nativeChartTerminalLabel «D» raw z b (atlas.center i:M₀) (terminalCovectorBasis b) a.1 :=
+    funext fun j => registered_optional_chart_covector «D» raw z src b (atlas.center i:M₀) a.1 j
   have angular (j : OldLine n) : r j = nativeFiniteAccelerationRows z a j 0 := by
-    have hj := native_finite_acceleration_material_angle D z raw atlas i a ha scale physical j
+    have hj := native_finite_acceleration_material_angle «D» z raw atlas i a ha scale physical j
     change fourHarmonicAccelerationColumn ((F.read (F.residualRow j) a.1/scale : ℝ) : Real.Angle) =
       fourHarmonicAccelerationColumn (nativeFiniteMarkedAngle z a j)
-    rw [registered_elected_residual_scalar D raw z src foot j,Function.comp_apply,point,hj]
+    rw [registered_elected_residual_scalar «D» raw z src foot j,Function.comp_apply,point,hj]
   rw [cov]
   simp_rw [angular]
-  exact native_finite_original_residual_primitive D z raw sf ds b hr (terminalCovectorBasis b)
+  exact native_finite_original_residual_primitive «D» z raw sf ds b hr (terminalCovectorBasis b)
     atlas i a ha (fun j => (C j).toLinearMap) h
 
 end PhysicalRestriction
