@@ -122,7 +122,7 @@ open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
-section Patch
+section MaterialPatchProofs
 variable {D raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
 variable (P : Patch ord radius B μ)
@@ -332,7 +332,7 @@ theorem smooth_ordinary_gaussian_tables {A Y T : Type*} [NormedAddCommGroup A] [
     exact contDiffAt_pi.mpr fun i => contDiffAt_pi.mpr fun j =>
       ((((V i).contDiffAt.comp at₀ smoothU).clm_apply (smoothV ν)).clm_apply (smoothL j))
 
-end Patch
+end MaterialPatchProofs
 
 #print axioms MaterialKernelPatch.opening_gaussian_entries
 #print axioms smooth_ordinary_gaussian_tables
