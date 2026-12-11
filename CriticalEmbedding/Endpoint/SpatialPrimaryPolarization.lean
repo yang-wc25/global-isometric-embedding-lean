@@ -19,10 +19,12 @@ positions below retain their original, possibly independent, quadratures.
 noncomputable section
 
 open Set Filter Metric MeasureTheory Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
-open scoped ContDiff Topology BigOperators Classical NNReal ENNReal InnerProductSpace
+open scoped ContDiff Topology BigOperators Classical NNReal InnerProductSpace
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Endpoint
 open CriticalEmbedding.Phase1 Convergence Convergence.Smoothing Correction.Phase1 Installation GaussianPrimary
-open CriticalEmbedding.NewBatch06 CriticalEmbedding.SignedPencils.P04
+open GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06 CriticalEmbedding.SignedPencils.P04
 open scoped ComplexOrder MatrixOrder
 
 section Normal
@@ -32,14 +34,16 @@ variable {n k : ℕ} {M S : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
 local notation "X" => E n
 local notation "V" => E (criticalDim n)
 local notation "Cov" => StrongDual ℝ S
-variable {F : M → V} {e : OpenPartialHomeomorph M X} {σ : ℝ} (D : NormalMeanChart S k F e σ)
+variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
+  (D : NormalMeanChart S k F e σ)
 
 namespace NormalMeanChart
 
 /-- Lift one component of the original ground coefficient. The supplied
 frame already contains the physical strength. -/
 def groundVector (z : X) (ξ b : StrongDual ℝ X) : V :=
-  D.primaryVector z ⟨ξ,b,1⟩
+  D.frame z ((InnerProductSpace.toDual ℝ (E k)).symm
+    (metricRowCoefficient (D.metric z) (D.row z) (mixedStressCovector D.stress ξ b)))
 
 theorem groundVector_recovered {z : X} (hz : z ∈ D.domain) (ξ b : StrongDual ℝ X)
     (null : b ∈ (normedMixedStressPencil D.stress (D.row z) ξ).ker) :
@@ -57,7 +61,7 @@ theorem groundVector_smul (z : X) (ξ b : StrongDual ℝ X) (t : ℝ) :
   have eq : mixedStressCovector D.stress ξ (t • b) = t • mixedStressCovector D.stress ξ b := by
     ext q
     simp [mixedStressCovector_apply]
-  simp only [groundVector,primaryVector,eq,metricRowCoefficient,
+  simp only [groundVector,eq,metricRowCoefficient,
     ContinuousLinearMap.smul_comp,map_smul]
 
 def groundEnergy (z : X) (ξ bR bI : StrongDual ℝ X) : ℝ :=
@@ -121,7 +125,8 @@ local notation "X" => E n
 local notation "V" => E (criticalDim n)
 local notation "Raw" => T × ((S →L[ℝ] E k) × (X →L[ℝ] S →L[ℝ] E k))
 local notation "Form" => X →L[ℝ] X →L[ℝ] ℝ
-variable {F : M → V} {e : OpenPartialHomeomorph M X} {σ : ℝ} (D : NormalMeanChart S k F e σ)
+variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
+  (D : NormalMeanChart S k F e σ)
 
 /-- Use the original material basis in both arguments of the actual
 complex Hessian. Its imaginary part is the Gaussian damping in the
@@ -149,7 +154,7 @@ theorem markHessianForm_definite (H : Matrix (Fin n) (Fin n) ℂ) (coord : X ≃
 /-- A full Haar fiber is read before cubature. Both right components,
 their coefficient recovery and the positive quadratic form are evaluated
 at the continued center plus the *same* scaled angular parameter. -/
-theorem native_marked_ground {z : X} (hz : z ∈ D.domain) (basis : Basis (Fin n) ℝ X)
+theorem native_marked_ground {z : X} (hz : z ∈ D.domain) (basis : Module.Basis (Fin n) ℝ X)
     (coord : X ≃L[ℝ] (Fin n → ℝ)) {C₀ : S →L[ℝ] E k} {dC₀ : X →L[ℝ] S →L[ℝ] E k}
     (s : NativeCubicCenter r D.stress (D.metric z) basis C₀ dC₀ P K κ)
     (c : NativeMarkedCell r T P X S (E k) (Fin n)) (p : T) (dC : X →L[ℝ] S →L[ℝ] E k)
@@ -175,13 +180,15 @@ theorem native_marked_ground {z : X} (hz : z ∈ D.domain) (basis : Basis (Fin n
   obtain ⟨right,_,symm,_,pd,_,_,_⟩ := (samples u hu).1
   have floor := markHessianForm_definite (c.hessian u) coord symm pd
   refine ⟨hu,fun j ↦ ?_,floor,nativeGaussianMass_pos _ floor⟩
-  have hj : c.right u j ∈ (normedMixedStressPencil D.stress (D.row z) (s.chart (1,c.angle u))).ker := right j
+  have hj : c.right u j ∈ (normedMixedStressPencil D.stress (D.row z) (s.chart (1,c.angle u))).ker :=
+    (mem_normedMixedStressPencil_ker_iff _ _ _ _).mpr
+      ((mem_mixedStressPencil_ker_iff _ _ _ _).mp (right j))
   exact ⟨hj,D.groundVector_recovered hz _ _ hj,D.groundVector_normal hz _ _⟩
 
 /-- Integrate the two physical native quadratures in this order: first
 the same Gaussian over its full native offset, then the original signed
 angular law. The weight and chart Jacobian occur exactly once. -/
-theorem native_marked_signed_column {z : X} (basis : Basis (Fin n) ℝ X)
+theorem native_marked_signed_column {z : X} (basis : Module.Basis (Fin n) ℝ X)
     (coord : X ≃L[ℝ] (Fin n → ℝ)) {C₀ : S →L[ℝ] E k} {dC₀ : X →L[ℝ] S →L[ℝ] E k}
     (s : NativeCubicCenter r D.stress (D.metric z) basis C₀ dC₀ P K κ)
     (c : NativeMarkedCell r T P X S (E k) (Fin n)) (p : T) (dC : X →L[ℝ] S →L[ℝ] E k)
@@ -196,7 +203,7 @@ theorem native_marked_signed_column {z : X} (basis : Basis (Fin n) ℝ X)
     let R := fun θ ↦ markHessianForm (c.hessian (pt θ)) coord Complex.reCLM
     let r₀ := fun θ ↦ D.groundVector z (ξ θ) (b θ 0)
     let i₀ := fun θ ↦ D.groundVector z (ξ θ) (b θ 1)
-    let ν := (compactMaterialHaar body μ).withDensity (fun θ ↦ (weight θ : ℝ≥0∞))
+    let ν := (compactMaterialHaar body μ).withDensity (fun θ ↦ (weight θ : ENNReal))
     let mark := fun θ ↦ D.complexColumnMark z (ξ θ) (b θ 0) (b θ 1) (J*nativeGaussianMass (Q θ)*packetWeight θ)
     (∫ θ, signed*J*(∫ y : X, packetWeight θ * kernel (ξ θ)
       (fun t ↦ chirpedPiece false (Q θ) (R θ) (r₀ θ) (i₀ θ) t)
@@ -334,7 +341,8 @@ local notation "X" => E n
 local notation "V" => E (criticalDim n)
 local notation "Form" => X →L[ℝ] X →L[ℝ] ℝ
 local notation "Cov" => StrongDual ℝ S
-variable {F : M → V} {e : OpenPartialHomeomorph M X} {σ : ℝ} (D : NormalMeanChart S k F e σ)
+variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
+  (D : NormalMeanChart S k F e σ)
 
 theorem nativeGaussianMass_continuous (Q : Ω → Form) (cont : Continuous Q)
     (pd : ∀ θ (y : X), y ≠ 0 → 0 < Q θ y y) :
@@ -354,7 +362,7 @@ theorem nativeGaussianMass_continuous (Q : Ω → Form) (cont : Continuous Q)
     let u := ‖y‖⁻¹ • y
     have pos := norm_pos_iff.mpr hy
     have hu : ‖u‖ = 1 := by simp [u,norm_smul,Real.norm_eq_abs,abs_of_nonneg (inv_nonneg.mpr pos.le),pos.ne']
-    have val := bound (θ,u) ⟨mem_univ _,by simpa [mem_sphere,dist_zero_right] using hu⟩
+    have val := bound (θ,u) ⟨mem_univ _,by simpa [Metric.mem_sphere,dist_zero_right] using hu⟩
     have scale : ‖y‖ • u = y := by simp [u,smul_smul,pos.ne']
     calc
       c*‖y‖^2 ≤ Q θ u u*‖y‖^2 := mul_le_mul_of_nonneg_right val (sq_nonneg _)
@@ -398,8 +406,7 @@ def nativeComplexMenu (z : X) (hz : z ∈ D.domain) {N d : ℕ} (hN : 0 < N)
     have vector (f : Ω → StrongDual ℝ X) (hf : Continuous f) :
         Continuous (fun θ ↦ D.groundVector z (ξ j θ) (f θ)) := by
       have co := mixed (ξ j) f (cξ j) hf
-      unfold NormalMeanChart.groundVector NormalMeanChart.primaryVector metricRowCoefficient
-      dsimp only
+      unfold NormalMeanChart.groundVector metricRowCoefficient
       fun_prop
     have en : Continuous (fun θ ↦ D.groundEnergy z (ξ j θ) (r j θ) (b j θ)) :=
       ((vector (r j) (cr j)).norm.pow 2).add ((vector (b j) (cb j)).norm.pow 2)
@@ -423,7 +430,8 @@ local notation "X" => E n
 local notation "V" => E (criticalDim n)
 local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
-variable {Kθ : Set P} {site : Site} {i : ι} {σ : ℝ} {F : M → V} {D : NormalMeanChart S k F (site.chart i) σ}
+variable {Kθ : Set P} {site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M} {i : ι} {σ : ℝ}
+  {F : M → E (criticalDim n)} {D : NormalMeanChart S k F (site.chart i) σ}
   {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ} (G : SpatialGaussianFamily A I)
 
 /-- There is exactly one constant monomial at grade zero. Its two
@@ -468,7 +476,8 @@ def energyOfNativeGround (a : I) (h : Fin (G.menu a).size)
         (q : D.domain) × (t : Fin (A q).count) × Fin ((A q).menu t).count) = ⟨z,s,l⟩ := by
     change spatialMaterialName G.labels a x = _ at eq
     by_cases hx : x ∈ D.domain
-    · exact ⟨hx,Option.some.inj ((dif_pos hx).symm.trans eq)⟩
+    · have atName := spatialMaterialName_center G.labels ⟨x,hx⟩ a
+      exact ⟨hx,Option.some.inj (atName.symm.trans eq)⟩
     · simp [spatialMaterialName,hx] at eq
   constructor
   · intro x z s l eq
@@ -476,8 +485,11 @@ def energyOfNativeGround (a : I) (h : Fin (G.menu a).size)
     exact placed ⟨x,hx⟩
   · intro x z s l eq y θ
     obtain ⟨hx,read⟩ := names eq
-    cases read
+    have zEq : (⟨x,hx⟩ : D.domain) = z := congrArg Sigma.fst read
+    subst z
     let z : D.domain := ⟨x,hx⟩
+    have pairEq : G.labels z a = ⟨s,l⟩ := by
+      exact eq_of_heq (Sigma.mk.inj_iff.mp read).2
     let T := G.menu a
     let m := T.mark θ (0,x)
     let R := D.groundVector x m.frequency (r z θ)
@@ -505,11 +517,20 @@ def energyOfNativeGround (a : I) (h : Fin (G.menu a).size)
       let v := nativeSlotBasis n j.2
       change m.cutSlot T.cutoff T.coordinate T.grade T.multi 0 y u v =
         p*D.primaryIntegrand x M₀ (D.stress.symm (symmetricSquareProduct X u v))
+      change (T.mark θ (0,x)).cutSlot T.cutoff T.coordinate T.grade T.multi 0 y u v =
+        p*D.primaryIntegrand x (D.complexColumnMark x m.frequency (r z θ) (b z θ)
+          (G.jacobian a x*nativeGaussianMass m.damping*m.weight))
+          (D.stress.symm (symmetricSquareProduct X u v))
       rw [polynomialGround_zero_slot T θ x y u v R B first,D.complexColumnMark_slot]
       change _ = p*((G.jacobian a x*nativeGaussianMass m.damping*m.weight)*(1/2:ℝ)*
         (‖R‖^2+‖B‖^2)*(m.frequency u*m.frequency v))
       linear_combination (norm := ring_nf) -(1/2:ℝ)*(‖R‖^2+‖B‖^2)*(m.frequency u*m.frequency v)*normalization
-    rw [named z θ]
+    let markAt := fun u : (q : Fin (A z).count) × Fin ((A z).menu q).count ↦
+      ((A z).menu u.1).mark u.2 θ
+    have eqMark : ((A z).menu s).mark l θ = M₀ :=
+      (congrArg markAt pairEq).symm.trans (named z θ)
+    change D.ofNativeSlots _ = p • D.primaryIntegrand x (((A z).menu s).mark l θ)
+    rw [eqMark]
     change D.ofNativeSlots _ = H
     rw [slots,D.ofNativeSlots_read]
 
