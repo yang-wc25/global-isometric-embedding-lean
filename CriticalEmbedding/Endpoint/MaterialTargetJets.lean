@@ -305,7 +305,7 @@ theorem NormalMeanChart.material_pullback_owner_strain
       («D».primaryMeanLeadingOnChart cover table target scalar (back z))).bilinearComp J J
     (cut ≠ 0 → e'.symm z ∈ e.source ∧ back z ∈ «D».domain ∧ C.row z = («D».row (back z)).comp transfer) →
       ∀ u t : E n,
-        let ξ := C.stress.symm (symmetricSquareProduct (E n) u t)
+        let ξ := C.stress.symm (symmetricSquareProduct (E n) u t);
         -(cut * (source ξ - source (metricKernelProjection (C.metric z) (C.row z) ξ))) =
           cut * (chartTensorField e' target.val z u t - lead u t) := by
   intro back J transfer H source lead overlap u t ξ
@@ -5631,7 +5631,7 @@ theorem GlobalSamplingPrimary.chartMean_eventually_zero_off
   filter_upwards [chart,exterior] with y hy outside
   intro θ
   apply chartMean_zero_of_position_germs B ob hob θ hy
-  have room := closed.isOpen_compl.mem_nhds outside
+  have room : ∀ᶠ p in 𝓝 (ob.symm y), p ∉ body := closed.isOpen_compl.mem_nhds outside
   exact ⟨room.mono fun p hp ↦ image_eq_zero_of_notMem_tsupport (fun h ↦ hp ((supported θ).1 h)),
     room.mono fun p hp ↦ image_eq_zero_of_notMem_tsupport (fun h ↦ hp ((supported θ).2 h))⟩
 
@@ -5996,7 +5996,7 @@ def _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_placed_je
       pay, leftJet, observed⟩
   · intro i z hz
     have reserve := NativeGridSeedCosts.withGridNormalMeans_movement0 raw site.atlas win r m prices
-    convert movement.2 reserve i z hz using 1 <;> norm_num
+    convert movement.2 reserve i z hz using 1 <;> norm_num [value]
   · intro i z hz k hk
     change (Real.sqrt site.amplitude)^2 * (((raw₀).meanError 0 : ℝ)*site.amplitude^(1+1/8:ℝ)) ≤ _
     rw [Real.sq_sqrt site.positive.le]
@@ -6068,6 +6068,7 @@ def _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_placed_ow
     intro y hy
     have point := congrArg (fun Q : ChartForm X ↦ Q u t) (same i hy.2)
     change quarticPacketComponent ((L).chart i) u t (L).demand.val y - strain y = residual i y u t at point
+    change continuum y - strain y = continuum y - quarticPacketComponent ((L).chart i) u t (L).demand.val y + residual i y u t
     rw [← point]
     ring
   change Nonempty (QuarticComponentJet (fun y ↦ continuum y - strain y) z k (L).δ right)
@@ -6102,7 +6103,7 @@ theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_broad_p
     let charts := fun a : Fin count ↦ physicalGridNormalMean L o b (own a) (idx a) («D» a)
       (w a) (hw a) (mask a).smooth (off a)
     let ownerRead := fun (a : Fin count) (u t y : X) ↦
-      let ξ := («D» a).stress.symm (symmetricSquareProduct X u t)
+      let ξ := («D» a).stress.symm (symmetricSquareProduct X u t);
       -(ownerCut a y*(w a y ξ-w a y (metricKernelProjection ((«D» a).metric y) ((«D» a).row y) ξ)))
     let error := ((raw₀).meanError 0 : ℝ) * site.amplitude^(1+1/8:ℝ)
     ∃ means : Fin count → QuarticMeanField n M,
@@ -6172,7 +6173,7 @@ theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_broad_r
     let charts := fun a : Fin count ↦ physicalGridNormalMean L o b (own a) (idx a) («D» a)
       (w a) (hw a) (mask a).smooth (off a)
     let ownerRead := fun (a : Fin count) (u t y : X) ↦
-      let ξ := («D» a).stress.symm (symmetricSquareProduct X u t)
+      let ξ := («D» a).stress.symm (symmetricSquareProduct X u t);
       -(ownerCut a y*(w a y ξ-w a y (metricKernelProjection ((«D» a).metric y) ((«D» a).row y) ξ)))
     let space := fun c : Cell ↦ spatialMass c * (law (nodeX c)).real Set.univ
     let U : MixedPhysicalWeight (ℕ ⊕ ℕ) n M :=
@@ -6278,7 +6279,7 @@ private theorem prepaid_menu_placed_owner_rows
     (∀ a, WeightedJetBound (J+1) v (cellSet a) (w a) (sourceTariff * (L).δ^(-1:ℝ))) →
     ∀ ownerLead : Fin count → X → ChartForm X,
     let rawRead := fun (a : Fin count) (u t y : X) ↦
-      let ξ := j.symm (symmetricSquareProduct X u t)
+      let ξ := j.symm (symmetricSquareProduct X u t);
       -(ownerCut a y * (w a y ξ - w a y (metricKernelProjection
         (sourceMenu.1.metric (own a) ((L).center (own a) + ((L).scale:ℝ) • y))
         (physicalMaterialShapeRow j (L).slope (gridFc a) (frame a) (strength a) y) ξ)))
@@ -6696,7 +6697,7 @@ private theorem prepaid_pulled_room_rowPart
         ((roomD a).primaryMeanLeadingOnChart (cover a) (table a) (L).demand scalar (back a y))).bilinearComp
           (jac a y) (jac a y)
     let read := fun (a : Fin count) (u t y : X) ↦
-      let ξ := j.symm (symmetricSquareProduct X u t)
+      let ξ := j.symm (symmetricSquareProduct X u t);
       -(ownerCut a y * (w a y ξ - w a y (metricKernelProjection
         ((charts a).metric y)
         ((charts a).row y) ξ)))
@@ -6865,7 +6866,7 @@ theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_prepaid
         ((roomD a).primaryMeanLeadingOnChart (cover a) (table a) (L).demand scalar (back a y))).bilinearComp
           (jac a y) (jac a y)
     let read := fun (a : Fin count) (u t y : X) ↦
-      let ξ := j.symm (symmetricSquareProduct X u t)
+      let ξ := j.symm (symmetricSquareProduct X u t);
       -(ownerCut a y * (w a y ξ - w a y (metricKernelProjection
         ((charts a).metric y)
         ((charts a).row y) ξ)))
@@ -6969,7 +6970,7 @@ theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_prepaid
         ((roomD a).primaryMeanLeadingOnChart (cover a) (table a) (L).demand scalar (back a y))).bilinearComp
           (jac a y) (jac a y)
     let read := fun (a : Fin count) (u t y : X) ↦
-      let ξ := j.symm (symmetricSquareProduct X u t)
+      let ξ := j.symm (symmetricSquareProduct X u t);
       -(ownerCut a y * (w a y ξ - w a y (metricKernelProjection
         ((charts a).metric y)
         ((charts a).row y) ξ)))
@@ -7059,7 +7060,7 @@ theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_prepaid
     let w := fun a : Fin count ↦ (-(integerFeedbackStressRead j)) ∘ chartTensorField ((L).chart (own a)) T.val
     let smooth := fun a : Fin count ↦ (-(integerFeedbackStressRead j)).contDiff.comp_contDiffOn (tensor a).smooth
     let read := fun (a : Fin count) (u t y : X) ↦
-      let ξ := j.symm (symmetricSquareProduct X u t)
+      let ξ := j.symm (symmetricSquareProduct X u t);
       -(ownerCut a y * (w a y ξ - w a y (metricKernelProjection ((charts a).metric y) ((charts a).row y) ξ)))
     let cuts := fun a ↦ normalMean_physical_mask_jets L o b (own a) (idx a) (J+1) v small fit
       (Ω a) (openDomain a) (inside a)
@@ -7251,7 +7252,7 @@ theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_prepaid
     let w := fun a : Fin count ↦ (-(integerFeedbackStressRead j)) ∘ chartTensorField ((L).chart (own a)) T.val
     let smooth := fun a : Fin count ↦ (-(integerFeedbackStressRead j)).contDiff.comp_contDiffOn (tensor a).smooth
     let read := fun (a : Fin count) (u t y : X) ↦
-      let ξ := j.symm (symmetricSquareProduct X u t)
+      let ξ := j.symm (symmetricSquareProduct X u t);
       -(ownerCut a y * (w a y ξ - w a y (metricKernelProjection ((charts a).metric y) ((charts a).row y) ξ)))
     let cuts := fun a ↦ normalMean_physical_mask_jets L o b (own a) (idx a) (J+1) v small fit
       (Ω a) (openDomain a) (inside a)
@@ -7328,7 +7329,7 @@ theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_prepaid
     let w := fun a : Fin count ↦ (-(integerFeedbackStressRead j)) ∘ chartTensorField ((L).chart (own a)) strain
     let smooth := fun a : Fin count ↦ (-(integerFeedbackStressRead j)).contDiff.comp_contDiffOn (tensor a).smooth
     let read := fun (a : Fin count) (u t y : X) ↦
-      let ξ := j.symm (symmetricSquareProduct X u t)
+      let ξ := j.symm (symmetricSquareProduct X u t);
       -(ownerCut a y * (w a y ξ - w a y (metricKernelProjection ((charts a).metric y) ((charts a).row y) ξ)))
     let cuts := fun a ↦ normalMean_physical_mask_jets L o b (own a) (idx a) (J+1) v small fit
       (Ω a) (openDomain a) (inside a)
@@ -7422,7 +7423,7 @@ theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_prepaid
         fun y ↦ (D₀ i).frame y (coeff j i y)) :
     let W := finiteNormalMean Finset.univ (fun j : Fin (p+1) ↦
       let stage := finiteNormalMean Finset.univ (fields j)
-      (⟨d^j.val • stage.field, stage.smooth.const_smul (d^j.val)⟩ : QuarticMeanField n M))
+      (⟨d^j.val • stage.field, ((d^j.val) • ContinuousLinearMap.id ℝ (E (criticalDim n))).contMDiff.comp stage.smooth⟩ : QuarticMeanField n M))
     ∀ (tensor : ∀ a, ForcingJet (J+1) v (Ω a) (cellSet a)
       (chartTensorField ((L).chart (own a)) (linearStrain (I := 𝓘(ℝ,E n)) (L).slope (L).G W.field)) tensorUnit),
     let strain := linearStrain (I := 𝓘(ℝ,E n)) (L).slope (L).G W.field
@@ -7432,7 +7433,7 @@ theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_prepaid
     let w := fun a : Fin count ↦ (-(integerFeedbackStressRead j)) ∘ chartTensorField ((L).chart (own a)) strain
     let smooth := fun a : Fin count ↦ (-(integerFeedbackStressRead j)).contDiff.comp_contDiffOn (tensor a).smooth
     let read := fun (a : Fin count) (u t y : X) ↦
-      let ξ := j.symm (symmetricSquareProduct X u t)
+      let ξ := j.symm (symmetricSquareProduct X u t);
       -(ownerCut a y * (w a y ξ - w a y (metricKernelProjection ((charts a).metric y) ((charts a).row y) ξ)))
     let cuts := fun a ↦ normalMean_physical_mask_jets L o b (own a) (idx a) (J+1) v small fit
       (Ω a) (openDomain a) (inside a)
@@ -7526,7 +7527,7 @@ theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_prepaid
         (linearStrain (I := 𝓘(ℝ,E n)) (L).slope (L).G (fields j i).field) y) (fee j)) :
     let W := finiteNormalMean Finset.univ (fun j : Fin (p+1) ↦
       let stage := finiteNormalMean Finset.univ (fields j)
-      (⟨d^j.val • stage.field, stage.smooth.const_smul (d^j.val)⟩ : QuarticMeanField n M))
+      (⟨d^j.val • stage.field, ((d^j.val) • ContinuousLinearMap.id ℝ (E (criticalDim n))).contMDiff.comp stage.smooth⟩ : QuarticMeanField n M))
     let strain := linearStrain (I := 𝓘(ℝ,E n)) (L).slope (L).G W.field
     let charts := fun a : Fin count ↦ (physicalSourceRowActualMeanChart L o b (own a) (idx a)
       g (fun _ : «ι» ↦ j) (Ω a) (openDomain a) (inside a) (buffered a)
@@ -7539,7 +7540,7 @@ theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_prepaid
       ((CriticalEmbedding.Endpoint.chart_strain_contDiffOn (L).G hG (L).slope W ((L).chart (own a))
         (nativeChart_mem_maximalAtlas (site.atlas.smoothChart (own a)) (site.center (own a)) site.scale)).mono (inside a))
     let read := fun (a : Fin count) (u t y : X) ↦
-      let ξ := j.symm (symmetricSquareProduct X u t)
+      let ξ := j.symm (symmetricSquareProduct X u t);
       -(ownerCut a y * (w a y ξ - w a y (metricKernelProjection ((charts a).metric y) ((charts a).row y) ξ)))
     let cuts := fun a ↦ normalMean_physical_mask_jets L o b (own a) (idx a) (J+1) v small fit
       (Ω a) (openDomain a) (inside a)
@@ -7633,7 +7634,7 @@ theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_prepaid
       (fun y ↦ (roomWidth:ℝ)^k.val • H k i y) (roomFee k)) :
     let W := finiteNormalMean Finset.univ (fun j : Fin (p+1) ↦
       let stage := finiteNormalMean Finset.univ (fields j)
-      (⟨d^j.val • stage.field, stage.smooth.const_smul (d^j.val)⟩ : QuarticMeanField n M))
+      (⟨d^j.val • stage.field, ((d^j.val) • ContinuousLinearMap.id ℝ (E (criticalDim n))).contMDiff.comp stage.smooth⟩ : QuarticMeanField n M))
     let strain := linearStrain (I := 𝓘(ℝ,E n)) (L).slope (L).G W.field
     let charts := fun a : Fin count ↦ (physicalSourceRowActualMeanChart L o b (own a) (idx a)
       g (fun _ : «ι» ↦ j) (Ω a) (openDomain a) (inside a) (buffered a)
@@ -7646,7 +7647,7 @@ theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_prepaid
       ((CriticalEmbedding.Endpoint.chart_strain_contDiffOn (L).G hG (L).slope W ((L).chart (own a))
         (nativeChart_mem_maximalAtlas (site.atlas.smoothChart (own a)) (site.center (own a)) site.scale)).mono (inside a))
     let read := fun (a : Fin count) (u t y : X) ↦
-      let ξ := j.symm (symmetricSquareProduct X u t)
+      let ξ := j.symm (symmetricSquareProduct X u t);
       -(ownerCut a y * (w a y ξ - w a y (metricKernelProjection ((charts a).metric y) ((charts a).row y) ξ)))
     let cuts := fun a ↦ normalMean_physical_mask_jets L o b (own a) (idx a) (J+1) v small fit
       (Ω a) (openDomain a) (inside a)
@@ -7805,9 +7806,9 @@ theorem SpatialGaussianFamily.fixedWidth_chartMean_eqOn_cutSlots
           m.cutSlot menu.cutoff menu.coordinate menu.grade menu.multi (G.radius a d) off
             (nativeSlotBasis n j.1) (nativeSlotBasis n j.2)) = _
         rw [← slots, «D».ofNativeSlots_read]
-      have on : kernel θ y = τ • ((normalMeanStressForm «D».stress (cov θ y)).bilinearComp
+      have kernelOn : kernel θ y = τ • ((normalMeanStressForm «D».stress (cov θ y)).bilinearComp
           (fderiv ℝ R y) (fderiv ℝ R y)) := if_pos hit
-      rw [on, covEq]
+      rw [kernelOn, covEq]
       ext u v
       change (τ * m.weight) * quarticPacketComponent ob u v T.val y =
         τ * (m.weight * «D».readGlobalMeanTensor T (R y)
@@ -8280,11 +8281,12 @@ theorem SpatialGaussianFamily.exists_placed_history_normal_reading
     let tab := G.table pol
     let stages := constructedMeanGrade A (fun z ↦ «D».readGlobalMeanTensor T z.1) scalar tab.operator
     (∀ (j : Fin (degree+1)) (a : I), G.Coefficients a (stages (degree-j.val)).2) →
-    ∀ d : ℝ, let w := fun x : X ↦ ∑ l ∈ Finset.range (degree+1),
-      d^l • «D».materialMeanDifference A tab T scalar l x
-    ContDiffOn ℝ ∞ w «D».domain ∧ ∃ V : QuarticMeanField n M, tsupport V.field ⊆ (site.chart i).symm '' «D».support ∧
-      NormalMeanReading F (site.chart i) σ V «D».domain
-        (fun u v x ↦ -(cut x * w x («D».stress.symm (symmetricSquareProduct X u v)))) := by
+    ∀ d : ℝ,
+      let w := fun x : X ↦ ∑ l ∈ Finset.range (degree+1),
+        d^l • «D».materialMeanDifference A tab T scalar l x
+      ContDiffOn ℝ ∞ w «D».domain ∧ ∃ V : QuarticMeanField n M, tsupport V.field ⊆ (site.chart i).symm '' «D».support ∧
+        NormalMeanReading F (site.chart i) σ V «D».domain
+          (fun u v x ↦ -(cut x * w x («D».stress.symm (symmetricSquareProduct X u v)))) := by
   classical
   intro tab stages coeff d w
   have data (l : ℕ) (hl : l ≤ degree) (a : I) : G.Coefficients a (stages l).2 := by
@@ -8298,7 +8300,7 @@ theorem SpatialGaussianFamily.exists_placed_history_normal_reading
     | succ l =>
       exact (G.exists_positive_difference_price pol T scalar l
         (fun j a ↦ data (l+1-j.val) ((Nat.sub_le _ _).trans hl) a) 0).1
-  have hw : ContDiffOn ℝ ∞ w «D».domain := ContDiffOn.sum (s := Finset.univ) fun l hl ↦
+  have hw : ContDiffOn ℝ ∞ w «D».domain := ContDiffOn.sum (s := Finset.range (degree+1)) fun l hl ↦
     (smooth l (Nat.lt_succ_iff.mp (Finset.mem_range.mp hl))).const_smul (d^l)
   let placed := «D».withPrimaryDifference w cut hw hc outside
   obtain ⟨V,support,germ⟩ := placed.exists_placed chart
