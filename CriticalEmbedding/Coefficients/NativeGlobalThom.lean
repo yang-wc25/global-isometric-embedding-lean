@@ -10,6 +10,10 @@ therefore proves the original pair comparison, including all degrees
 needed for the path-space contraction. -/
 
 noncomputable section
+set_option maxHeartbeats 5000000
+set_option synthInstance.maxHeartbeats 160000
+set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 open Set Function Filter Manifold Module
 open scoped Topology Classical ContDiff
@@ -73,7 +77,7 @@ local notation "Sols" => solvedScalarFamily layout ds base ε
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 
-local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
+local notation "yAt" => (fun (v : Ang) => ((extChartAt I₀ x x,v,s.val) : Host))
 local notation "Mark" => (Ang × Nrm x)
 
 
@@ -277,9 +281,11 @@ theorem original_retained_shifted_thom
     (k : ℕ) (bound : k≤n/20+1) :
     IsIso ((integral (cDim+k)).map (retainedSubsetPairArrow (M := M) (n := n) (pos := pos) (Nmin := Nmin)
       (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R)) := by
-  obtain ⟨P₀,⟨S⟩⟩ := exists_fullRoomOrientation (f := f) (lo := lo) (hi := hi) (code := code)
+  have oriented := exists_fullRoomOrientation (f := f) (lo := lo) (hi := hi) (code := code)
     D raw z m ρ sf θ d ds δ C ε x s c b R
     hR hf hsol metric hn inj κ frames
+  let P₀ := oriented.choose
+  let S := oriented.choose_spec.some
   exact MatchedEnergyRoom.retained_from_total_evaluations (f := f) (lo := lo) (hi := hi) (code := code)
     D raw z m ρ sf θ d ds δ C ε x s c b R
     hR hf hsol metric hn inj κ frames P₀ S k bound
