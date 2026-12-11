@@ -138,8 +138,8 @@ def namedInitialGraphWeakEquiv {m k : ℕ} (hn : 7≤n) (u fRef : M → Eu Hdim)
       (namedInitialGraphColumns hn u height δ order weak) x := by
   let J := initialGraphReferencePlacement hn u fRef hgap x
   let cols := namedInitialGraphColumns hn u height δ order weak
-  let ι := registeredInitialGraphWeakPlacement hn u fRef height δ hu hi hb hgap cols order x (fun i => by cases i <;> rfl)
-  apply LinearIsometryEquiv.ofSurjective ι
+  let emb := registeredInitialGraphWeakPlacement hn u fRef height δ hu hi hb hgap cols order x (fun i => by cases i <;> rfl)
+  apply LinearIsometryEquiv.ofSurjective emb
   intro z
   have member : z.val ∈ J.toLinearMap.range := by
     rw [(namedInitialGraphColumns_residual hn u fRef height δ hu hi hb hgap order weak x).2]

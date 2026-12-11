@@ -220,8 +220,10 @@ theorem change_chart (k : ℕ) (x : costalk G a k) :
     f (x.val p)) (all k)
   change (model J G other j k).hom (inclusionMap G h k (x.val p))=
     (integral k).map (normalLinear _) ((model H G good i k).hom (x.val p)) at equal
-  rw [x.property p q h] at equal
-  exact equal
+  have sub : p.val ⊆ q.val := h
+  have carried := congrArg (fun v : localGroup G q.val k => (model J G other j k).hom v)
+    (x.property p q sub)
+  exact carried.symm.trans equal
 
 def orientationIso (c : ℕ) (pos : 0<c) (dim : Module.finrank ℝ Y=c) :
     costalk G a c ≃+ IncidenceOrientation.OrientationLattice (Fin c) Y :=
@@ -248,7 +250,8 @@ include H good in
 theorem off_degree (c : ℕ) (pos : 0<c) (dim : Module.finrank ℝ Y=c) (k : ℕ) (hk : k≠c) :
     Subsingleton (costalk G a k) := by
   let W := (integral k).obj (normalPair Y)
-  have h : 𝟙 W=0 := IsZero.iff_id_eq_zero.mp (NormalHomologyDegrees.original_off Y c pos dim k hk)
+  have h : 𝟙 W=0 :=
+    (NormalHomologyDegrees.original_off Y c pos dim k hk).eq_of_src (𝟙 W) 0
   have trivial (z : W) : z=0 := congrArg (fun f : W ⟶ W => f z) h
   let e := costalkIso H G good k
   exact ⟨fun x y => e.injective ((trivial _).trans (trivial _).symm)⟩
