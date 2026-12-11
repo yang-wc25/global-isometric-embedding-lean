@@ -1,0 +1,117 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-2-1796970925754",
+  "timestamp_utc": "2026-12-11T07:02:41Z",
+  "commit_sha": "f54ccbc963d53c4e82665e141ff6c728db578f66",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 3,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.SpatialMaterialRows"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.exists_spatialGaussian_floor",
+    "CriticalEmbedding.Endpoint.nativeGaussian_integrable",
+    "CriticalEmbedding.Endpoint.nativeGaussianMass_pos",
+    "CriticalEmbedding.Endpoint.nativeGaussianProfile_normalized",
+    "CriticalEmbedding.Endpoint.nativeGaussianProfile_cancel",
+    "CriticalEmbedding.Endpoint.nativeGaussianProfile_tensor_integrable",
+    "CriticalEmbedding.Endpoint.spatialMaterialName_center",
+    "CriticalEmbedding.Endpoint.spatialGaussianProfile_mass",
+    "CriticalEmbedding.Endpoint.spatialGaussianProfile_integrable",
+    "CriticalEmbedding.Endpoint.spatialMaterial_menu_finite",
+    "CriticalEmbedding.Endpoint.centeredSpatialTable_nativeTerm",
+    "CriticalEmbedding.Endpoint.signedSpatialMoment_smooth",
+    "CriticalEmbedding.Endpoint.signedSpatialMoment_price",
+    "CriticalEmbedding.Endpoint.materialIntegral_smooth",
+    "CriticalEmbedding.Endpoint.compactMaterialHaar_spec",
+    "CriticalEmbedding.Endpoint.compactMaterialHaar_weight_finite",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.law\u2080_finite",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.allLawsFinite",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.table_native",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.mother_law",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.mother_intensity",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.Coefficients.floor",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.Coefficients.exists_buffered_angular_menu",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.Coefficients.exists_buffered_angular_jet_price",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.Coefficients.exists_shifted_angular_remainder",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.Coefficients.physicalAmplitude_eq_cut_slots",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.Coefficients.exists_physicalAmplitude_jet_remainder",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.Coefficients.exists_smooth_physicalAmplitude_integral_remainder",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.Coefficients.exists_physicalAmplitude_integral_jet_remainder",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.Coefficients.exists_buffered_physical_width_taylor_jets",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.Coefficients.exists_buffered_physical_width_taylor",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.transport_frozen_nativeReading",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.transport_frozen_integral",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_mother_mean_jet_remainder",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_table_mean_jet_remainder",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_physicalAmplitude_diagonal_jet_remainder",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_physicalAmplitude_diagonal_remainder",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_nativeReading_rows",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.operatorIntegrand_eq",
+    "CriticalEmbedding.Endpoint.MaterialIntegralRows.finiteSum_price",
+    "CriticalEmbedding.Endpoint.MaterialIntegralRows.value_integrable",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_mother_continuum_taylor_jet_remainder",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_mother_continuum_taylor_remainder",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_constructed_history_continuum_jet_remainder",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_power_history_continuum_jet_remainder",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_constructed_history_continuum_remainder",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_diagonal_rows",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_positive_difference_price",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.continuum_integral",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.growingMaterial_eq_selected",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.lattice_fields",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.lattice_packet_and_mass",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.lattice_collared_carrier",
+    "CriticalEmbedding.Endpoint.bufferedGrowingMaterial_same"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/SpatialMaterialRows.lean": {
+      "bytes": 188075,
+      "git_blob_sha": "43ef681181c4ab5b28beb62e219a6d93e18fd14e"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.SpatialMaterialRows",
+      "exit_code": 0,
+      "duration_sec": 1607.01,
+      "output_bytes": 1726733
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 7.95,
+      "output_bytes": 79154
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 1731.35
+}
