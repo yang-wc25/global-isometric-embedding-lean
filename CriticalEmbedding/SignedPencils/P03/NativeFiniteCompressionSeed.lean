@@ -47,6 +47,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
     [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [CompactSpace M] [IsManifold I ∞ M]
     {n : ℕ} {A : FiniteJetAtlas I M} {lo hi : ℝ}
 
+set_option quotPrecheck false
+
 local notation "Mark" => HeldChartMark E (n/20)
 local notation "Slow" => (M × Icc lo hi)
 local notation "Atlas" => NativeCompactMarkAtlas A n lo hi
@@ -381,7 +383,7 @@ theorem native_window_finite_buffered_terminal_atlas
     (installed : InstalledRewrittenSites (I := Iₘ) pos D.name raw w ρ sf θ sw K O d ds η)
     (paid : NativeBasicRankWindow D raw z m ρ sf θ d ds b g lo hi δ C code) :
     ∃ seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f, ∃ e κ : ℝ, 0<e ∧ 0<κ ∧ ∀ ε∈Ioc 0 e,
-      nativeTerminalScoreFloor D raw z m ρ sf θ d ds b g δ C code ε κ ∧
+      nativeTerminalScoreFloor D raw z m ρ sf θ d ds b g (lo := lo) (hi := hi) δ C code ε κ ∧
       ∃ (T : Atlas) (J : T.ids → Marks → Eu (2*n-1) →L[ℝ] PencilStressCoordinates n),
         (∀ i, ContDiffOn ℝ ∞ (J i) (T.U i)) ∧
         (∀ (i : T.ids) (y : Marks) (hy : y∈T.K i),
