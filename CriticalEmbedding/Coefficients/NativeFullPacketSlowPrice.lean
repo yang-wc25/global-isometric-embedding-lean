@@ -158,7 +158,7 @@ local notation "axis" => fundedTorusAxis n
 local notation "Φ" => masterSlowMap axis raw
 
 local notation "Free" => (M×ℝ)
-local notation "IFree" => (IM.prod 𝓘(ℝ,ℝ))
+local notation "IFree" => ((IM).prod 𝓘(ℝ,ℝ))
 local notation "Host" => HeldChartMark Model (n/20)
 local notation "Y" => StressCoordinateModel n
 local notation "Paid" => EuclideanSpace ℝ (Fin («D».beforePulse+1))
