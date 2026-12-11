@@ -34,13 +34,13 @@ open neighborhood. The choice involves no differentiation order. -/
 theorem exists_nativeMean_signed_window (O : Set Z) (op : IsOpen O)
     (v : Z → ι → V) (smooth : ∀ i,ContDiffOn ℝ ∞ (fun z ↦ v z i) O)
     (o : Z) (here : o∈O)
-    (signed : ∀ x : V,x≠0 → ∃ i,0<inner ℝ (v o i) x) :
+    (signed : ∀ x : V,x≠0 → ∃ i,0< inner ℝ (v o i) x) :
     ∃ W : Set Z,IsOpen W ∧ o∈W ∧ W⊆O ∧
-      ∃ r>0,(∀ z∈W,∀ x : V,‖x‖=1 → ∃ i,r≤inner ℝ (v z i) x) ∧
+      ∃ r>0,(∀ z∈W,∀ x : V,‖x‖=1 → ∃ i,r≤ inner ℝ (v z i) x) ∧
         (∀ z∈W,closedBall (0:V) r⊆convexHull ℝ (range (v z))) ∧
-        ∀ z∈W,∀ x : V,x≠0 → ∃ i,0<inner ℝ (v z i) x := by
+        ∀ z∈W,∀ x : V,x≠0 → ∃ i,0< inner ℝ (v z i) x := by
   classical
-  have sign : ∀ x : V,x≠0 → ∃ i,0<inner ℝ x (v o i) := by
+  have sign : ∀ x : V,x≠0 → ∃ i,0< inner ℝ x (v o i) := by
     intro x hx
     simpa only [real_inner_comm] using signed x hx
   obtain ⟨ε,r,hε,hr,stable⟩ := finite_positive_span_stable (v o) sign
@@ -53,7 +53,7 @@ theorem exists_nativeMean_signed_window (O : Set Z) (op : IsOpen O)
     have h : ‖v z-v o‖<ε := by simpa only [mem_ball,dist_zero_right] using hz.2
     exact (norm_le_pi_norm (v z-v o) i).trans h.le
   have margin (z : Z) (hz : z∈W) :
-      ∀ x : V,‖x‖=1 → ∃ i,r≤inner ℝ (v z i) x := by
+      ∀ x : V,‖x‖=1 → ∃ i,r≤ inner ℝ (v z i) x := by
     intro x hx
     simpa only [real_inner_comm] using (stable (v z) (inside z hz)).1 x hx
   refine ⟨W,openW,⟨here,by simpa [W] using hε⟩,inter_subset_left,r,hr,margin,
@@ -74,9 +74,9 @@ Neither its radius nor the graph depends on a later finite jet order. -/
 theorem exists_nativeMean_signed_ball [FiniteDimensional ℝ Z]
     (O : Set Z) (op : IsOpen O) (v : Z → ι → V)
     (smooth : ∀ i,ContDiffOn ℝ ∞ (fun z ↦ v z i) O) (o : Z) (here : o∈O)
-    (signed : ∀ x : V,x≠0 → ∃ i,0<inner ℝ (v o i) x) :
+    (signed : ∀ x : V,x≠0 → ∃ i,0< inner ℝ (v o i) x) :
     ∃ ε>0,∃ W : Set Z,IsOpen W ∧ closedBall o ε⊆W ∧ W⊆O ∧
-      ∀ z∈W,∀ x : V,x≠0 → ∃ i,0<inner ℝ (v z i) x := by
+      ∀ z∈W,∀ x : V,x≠0 → ∃ i,0< inner ℝ (v z i) x := by
   obtain ⟨W,opened,center,sub,r,hr,margin,hull,sign⟩ :=
     exists_nativeMean_signed_window O op v smooth o here signed
   obtain ⟨ε,hε,ballIn⟩ := Metric.isOpen_iff.mp opened o center
@@ -213,7 +213,7 @@ theorem exists_selectedLabelGeometry_of_native_graph (a : L)
     (column : X → Fin count → Cov)
     (smoothColumn : ∀ j,ContDiffOn ℝ ∞ (fun x ↦ column x j) O)
     (signed : ∀ x∈O,∀ v : E dim,v≠0 → ∃ j,
-      0<inner ℝ (nativeMeanGraphRead D c coordinates x (column x j)) v)
+      0< inner ℝ (nativeMeanGraphRead D c coordinates x (column x j)) v)
     (enumeration : ∀ z : D₀.domain,Fin count≃Fin (G.namedMeanMenu a z).count)
     (named : ∀ z : D₀.domain,enumeration z label=(G.labels z a).2)
     (sameColumn : ∀ z : D₀.domain,∀ j,column z.1 j=(G.namedMeanMenu a z).column (enumeration z j))
