@@ -1,4 +1,5 @@
 import CriticalEmbedding.SignedPencils.P04.RegisteredCarriedPulseBudget
+import CriticalEmbedding.SignedPencils.P04.RegisteredFundedHeldWaves
 
 /-! # A common derivative tolerance for all funded primitive waves
 
