@@ -996,6 +996,20 @@ variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ :
 variable {Ω : Type*} [MeasurableSpace Ω]
   {A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Ω}
 
+private theorem mtj_affine_read_jet {B₀ W : Type*}
+    [NormedAddCommGroup B₀] [NormedSpace ℝ B₀] [NormedAddCommGroup W] [NormedSpace ℝ W]
+    {N : ℕ} {w : Pos} {O Z : Set (E n)} (ho : IsOpen O) (hz : Z ⊆ O)
+    (c : ℝ) (R : B₀ →L[ℝ] W) {o : E n → W} {a : E n → W →L[ℝ] W} {s : E n → B₀}
+    {p q r : ℝ} (oh : ForcingJet N w O Z o p) (ah : ForcingJet N w O Z a q)
+    (sh : ForcingJet N w O Z s r) :
+    ForcingJet N w O Z (fun x ↦ c • o x + a x (R (s x)))
+      (|c| * p + (2 : ℝ)^N * q * (‖R‖ * r)) := by
+  exact ForcingJet.add ho hz (ForcingJet.scale ho hz c oh)
+    (ForcingJet.bilinear (V := W →L[ℝ] W) (P := W) (Q := W) ho hz
+      (ContinuousLinearMap.id ℝ (W →L[ℝ] W))
+      (ContinuousLinearMap.norm_id_le (𝕜 := ℝ) (E := W →L[ℝ] W)) ah
+      (ForcingJet.linear ho hz R sh))
+
 /-- The original degree-zero difference is purchased from two target-independent
 material fields and the actual tensor table on the same observation body. -/
 theorem MaterialPrimaryTable.zeroDifference_forcingJet_of_offset_response
@@ -1009,19 +1023,9 @@ theorem MaterialPrimaryTable.zeroDifference_forcingJet_of_offset_response
     ForcingJet N v «D».domain Z («D».materialMeanDifference A table T C 0)
       (|C| * C_Z + (2:ℝ)^N * C_U *
         (‖integerFeedbackStressRead «D».stress‖ * C_T)) := by
-  have readJet : ForcingJet N v «D».domain Z («D».readGlobalMeanTensor T)
-      (‖integerFeedbackStressRead «D».stress‖ * C_T) := by
-    rw [«D».readGlobalMeanTensor_eq_fixedStressRead T]
-    exact ForcingJet.linear «D».openDomain inside (integerFeedbackStressRead «D».stress) tensor
-  let ev : (Cov →L[ℝ] Cov) →L[ℝ] Cov →L[ℝ] Cov :=
-    ContinuousLinearMap.id ℝ (Cov →L[ℝ] Cov)
-  have ev_le := ContinuousLinearMap.norm_id_le (𝕜 := ℝ) (E := Cov →L[ℝ] Cov)
-  have responseJet : ForcingJet N v «D».domain Z
-      (fun z ↦ «D».zeroMeanResponse A z («D».readGlobalMeanTensor T z))
-      ((2:ℝ)^N * C_U * (‖integerFeedbackStressRead «D».stress‖ * C_T)) :=
-    ForcingJet.bilinear «D».openDomain inside ev ev_le resp readJet
-  rw [«D».materialMeanDifference_zero_eq_affine A table T C]
-  exact ForcingJet.add «D».openDomain inside (ForcingJet.scale «D».openDomain inside C off) responseJet
+  rw [«D».materialMeanDifference_zero_eq_affine A table T C, «D».readGlobalMeanTensor_eq_fixedStressRead T]
+  exact mtj_affine_read_jet (W := Cov) (B₀ := ChartForm X) «D».openDomain inside C
+    (integerFeedbackStressRead «D».stress) off resp tensor
 
 end AffineZeroDifferencePrice
 
@@ -1311,6 +1315,45 @@ private theorem exists_zero_leading_forcingJet
 
 end SpatialGaussianFamily
 
+private theorem mtj_basis_response {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
+    [FiniteDimensional ℝ W] {κ : Type*} [Fintype κ] (b : Module.Basis κ ℝ W)
+    {N : ℕ} {O : Set (E n)} (ho : IsOpen O) (U : E n → W →L[ℝ] W)
+    (p : κ → ℝ) (hp : ∀ j, 0 ≤ p j)
+    (cols : ∀ (j : κ) (v : Pos), (v : ℝ) ≤ 1 →
+      ForcingJet N v O O (fun z ↦ U z (b j) + b j) (p j)) :
+    ∃ Cᵤ ≥ 0, ∀ v : Pos, (v : ℝ) ≤ 1 → ForcingJet N v O O U Cᵤ := by
+  classical
+  have inside : O ⊆ O := Set.Subset.rfl
+  let c (j : κ) : StrongDual ℝ W := (b.coord j).toContinuousLinearMap
+  let L (j : κ) := ContinuousLinearMap.smulRightL ℝ W W (c j)
+  let q (j : κ) := ‖c j‖ * (p j + ‖b j‖)
+  have hL (j : κ) := ContinuousLinearMap.opNorm_le_bound (σ₁₂ := RingHom.id ℝ)
+    (E := W) (F := W →L[ℝ] W)
+    (L j) (c j).opNorm_nonneg (fun u ↦ ((c j).norm_smulRight_apply u).le)
+  refine ⟨∑ j, q j,
+    Finset.sum_nonneg (fun j _ ↦ mul_nonneg (norm_nonneg (c j)) (add_nonneg (hp j) (norm_nonneg (b j)))), ?_⟩
+  intro v hv
+  have col (j : κ) : ForcingJet N v O O (fun z ↦ U z (b j)) (p j + ‖b j‖) := by
+    have hconst : ForcingJet N v O O (fun _ : E n ↦ b j) ‖b j‖ := ForcingJet.const (b j)
+    apply ForcingJet.congr ho inside
+      (ForcingJet.sub ho inside (cols j v hv) hconst)
+    intro z _
+    change U z (b j) = (U z (b j) + b j) - b j
+    simp
+  let part (j : κ) (z : X) := L j (U z (b j))
+  have paid (j : κ) : ForcingJet N v O O (part j) (q j) := by
+    exact (ForcingJet.linear ho inside (L j) (col j)).increase
+      (mul_le_mul_of_nonneg_right (hL j) (add_nonneg (hp j) (norm_nonneg _)))
+  have joined := ForcingJet.sum ho inside Finset.univ part q (fun j _ ↦ paid j)
+  apply ForcingJet.congr ho inside joined
+  intro z _
+  apply ContinuousLinearMap.ext
+  intro H
+  change U z H = (ContinuousLinearMap.apply ℝ W H) (∑ j, part j z)
+  rw [map_sum]
+  change U z H = ∑ j, b.repr H j • U z (b j)
+  simpa only [map_sum, map_smul] using (congrArg (U z) (b.sum_repr H)).symm
+
 /-- One offset test and finitely many fixed basis tests purchase the actual
 geometry before every later target tensor, amplitude and observation width. -/
 theorem SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_finite_tests
@@ -1328,7 +1371,7 @@ theorem SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_finite_tests
         ForcingJet N v «D».domain «D».domain («D».zeroMeanResponse A) Cᵤ := by
   classical
   let U := «D».zeroMeanResponse A
-  have inside : «D».domain ⊆ «D».domain := fun _ hz ↦ hz
+
   obtain ⟨C₀, hC₀, off⟩ := G.exists_zero_leading_forcingJet pol
     (fun z ↦ (A z).selected 0 1 (0 : StrongDual ℝ S)) offsetData N
     («D».zeroMeanOffset A) (by
@@ -1345,44 +1388,8 @@ theorem SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_finite_tests
     change (A ⟨z,hz⟩).leading ((A ⟨z,hz⟩).selected 1 0 (b j)) - b j + b j = _
     exact sub_add_cancel _ _
   choose p hp cols using getColumn
-  let c (j : κ) : StrongDual ℝ (StrongDual ℝ S) := (b.coord j).toContinuousLinearMap
-  let L (j : κ) := ContinuousLinearMap.smulRightL ℝ (StrongDual ℝ S) (StrongDual ℝ S) (c j)
-  let q (j : κ) := ‖c j‖ * (p j + ‖b j‖)
-  have hL (j : κ) := ContinuousLinearMap.opNorm_le_bound (σ₁₂ := RingHom.id ℝ)
-    (E := StrongDual ℝ S) (F := StrongDual ℝ S →L[ℝ] StrongDual ℝ S)
-    (L j) (c j).opNorm_nonneg (fun u ↦ ((c j).norm_smulRight_apply u).le)
-  refine ⟨C₀, ∑ j, q j, hC₀,
-    Finset.sum_nonneg (fun j _ ↦ mul_nonneg (norm_nonneg (c j)) (add_nonneg (hp j) (norm_nonneg (b j)))), ?_⟩
-  intro v hv
-  refine ⟨off v hv, ?_⟩
-  have col (j : κ) : ForcingJet N v «D».domain «D».domain (fun z ↦ U z (b j)) (p j + ‖b j‖) := by
-    have hconst : ForcingJet N v «D».domain «D».domain (fun _ : X ↦ b j) ‖b j‖ := by
-      refine ⟨contDiffOn_const, contDiffOn_const, norm_nonneg _, ?_⟩
-      intro m _ z _
-      cases m with
-      | zero => simp only [pow_zero, one_mul, norm_iteratedFDeriv_zero, le_refl]
-      | succ m =>
-        rw [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero m) (b j), Pi.zero_apply, norm_zero,
-          mul_zero]
-        exact norm_nonneg _
-    apply ForcingJet.congr «D».openDomain inside
-      (ForcingJet.sub «D».openDomain inside (cols j v hv) hconst)
-    intro z _
-    change U z (b j) = (U z (b j) + b j) - b j
-    simp
-  let part (j : κ) (z : X) := L j (U z (b j))
-  have paid (j : κ) : ForcingJet N v «D».domain «D».domain (part j) (q j) := by
-    exact (ForcingJet.linear «D».openDomain inside (L j) (col j)).increase
-      (mul_le_mul_of_nonneg_right (hL j) (add_nonneg (hp j) (norm_nonneg _)))
-  have joined := ForcingJet.sum «D».openDomain inside Finset.univ part q (fun j _ ↦ paid j)
-  apply ForcingJet.congr «D».openDomain inside joined
-  intro z _
-  apply ContinuousLinearMap.ext
-  intro H
-  change U z H = (ContinuousLinearMap.apply ℝ (StrongDual ℝ S) H) (∑ j, part j z)
-  rw [map_sum]
-  change U z H = ∑ j, b.repr H j • U z (b j)
-  simpa only [map_sum, map_smul] using (congrArg (U z) (b.sum_repr H)).symm
+  obtain ⟨Cᵤ,hCᵤ,hjet⟩ := mtj_basis_response (W := StrongDual ℝ S) (N := N) b «D».openDomain U p hp cols
+  exact ⟨C₀, Cᵤ, hC₀, hCᵤ, fun v hv ↦ ⟨off v hv, hjet v hv⟩⟩
 
 end FiniteTestGeometry
 
@@ -3851,6 +3858,51 @@ private theorem material_mean_loss (a ell τ : ℝ) (ha : 0 < a) (small : a ≤ 
       rw [Real.rpow_add ha, Real.rpow_one]
     _ ≤ _ := Real.rpow_le_rpow_of_exponent_ge ha small (by linarith only [paid])
 
+open GlobalEmbedding.Continuation in
+open scoped NNReal in
+private theorem material_grid_mean_loss
+    {n q : ℕ} {κ «ι» M S BIdx F : Type*}
+    [DecidableEq κ] [Fintype «ι»] [DecidableEq «ι»] [Fintype BIdx] [DecidableEq BIdx]
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    [T2Space M] [CompactSpace M]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (E n))
+    (β : Module.Basis BIdx ℝ (StrongDual ℝ (E n))) (basis : Module.Basis BIdx ℝ F)
+    (r m : ℕ) (rates : Fin 3 → MixedInverseRates)
+    (A : BufferedScalarAtlas «ι» n M)
+    (windows : MixedPriceGeometry A) (book : NativeGridSeedCosts) :
+    let params := pricedGridParameters (κ := κ) (q := q) j β basis A windows r m rates book
+    ((book.mean 0).loss : ℝ) * (params.β + params.η) ≤ 1/160 := by
+  intro params
+  let cost := book.physicalAtlasPrices A windows.window windows.closed windows.inside r m
+  let buffered := fun i : Fin 3 ↦ (rates i).buffered
+  let cuts := nativeGridCountRate «ι» n
+  let d := nativeGridFeedbackDepth n r
+  let seeds := prepaidGridBook (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis m d buffered cost cuts
+  let gram := quarticGramSeedRate (quarticFeedbackSourceOrder m d 1)
+    (seeds.2 0) (seeds.2 1) (seeds.2 2) 1
+  have meanVel : (cost.mean 0).loss ≤ (seeds.2 1).loss := le_max_left _ _
+  have velGram : (seeds.2 1).loss ≤ gram.loss := by
+    change _ ≤ max (0 + (seeds.2 0).loss + (seeds.2 1).loss)
+      (0 + (seeds.2 1).loss + (seeds.2 0).loss)
+    exact (le_add_of_nonneg_left (zero_le (0 + (seeds.2 0).loss))).trans (le_max_left _ _)
+  have stage : seeds.1 1 = foldedPhysicalSeedRate j (quarticFeedbackSourceOrder m d 1) 1
+      (cost.mask 1) (seeds.2 0) (seeds.2 1) (seeds.2 2) 1 :=
+    prepaidGridBook_stage (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis m d buffered cost cuts 1
+  have gramFold : gram.loss ≤ (seeds.1 1).loss := by
+    rw [stage]
+    change gram.loss ≤ (0 + (cost.mask 1).loss) + max gram.loss gram.loss
+    rw [max_self]
+    exact le_add_of_nonneg_left (zero_le _)
+  have included : ((cost.mean 0).loss : ℝ) ≤ 3 * (cost.primaryCount.loss : ℝ) + ((seeds.1 1).loss : ℝ) := by
+    have folded : ((cost.mean 0).loss : ℝ) ≤ ((seeds.1 1).loss : ℝ) := meanVel.trans (velGram.trans gramFold)
+    linarith only [folded, cost.primaryCount.loss.property]
+  let inventory := nativeGridParameterLoss (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis r m buffered cost cuts
+  have fee := physicalSamplingParameters_fee n r Finset.univ inventory (Finset.mem_univ (1 : Fin 3))
+  change (3 * (cost.primaryCount.loss : ℝ) + ((seeds.1 1).loss : ℝ)) * (params.β + params.η) ≤ 1/160 at fee
+  exact (mul_le_mul_of_nonneg_right included (add_nonneg params.beta_pos.le params.eta_pos.le)).trans fee
+
 open scoped NNReal in
 private theorem broad_movement_of_position_and_jets
     {n q cnt : ℕ} {κ «ι» M S BIdx F : Type*}
@@ -3944,7 +3996,7 @@ private theorem broad_movement_of_position_and_jets
       actual order0 (by omega) observed
   · intro prepaid a z _
     have cap : (C : ℝ) ≤ (raw.meanMovement 0 : ℝ) := by exact_mod_cast prepaid
-    have lossPaid := pricedGridParameters_mean0_loss (κ := κ) (q := q) (j := stress) (β := βbasis)
+    have lossPaid := material_grid_mean_loss (κ := κ) (q := q) (j := stress) (β := βbasis)
       (basis := basis) (r := r) (m := m) (rates := rates) site.atlas win raw
     have hbase : site.amplitude * height ≤ site.amplitude ^ (1 - 1 / 40 : ℝ) :=
       material_mean_loss site.amplitude ((raw.mean 0).loss : ℝ) (params.β + params.η)
@@ -8062,7 +8114,7 @@ private theorem cutSlot_zero_off {J : Type*} [Fintype J] (m : PolynomialMark J n
     (ρ : ℝ) (y u v : X) (off : ρ • y ∉ tsupport χ) :
     m.cutSlot χ coord grade multi ρ y u v = 0 := by
   let amp := m.chartAmplitude χ coord grade multi true
-  have scaleCont : Continuous (fun w : X ↦ ρ • w) := continuous_const.smul continuous_id
+  have scaleCont : Continuous (fun w : X ↦ ρ • w) := continuous_const_smul ρ
   have outside : ∀ᶠ w in 𝓝 y, ρ • w ∉ tsupport χ :=
     (scaleCont.continuousAt (x := y)).preimage_mem_nhds
       ((isClosed_tsupport χ).isOpen_compl.mem_nhds off)
@@ -8155,7 +8207,8 @@ theorem SpatialGaussianFamily.Coefficients.physicalAmplitude_cutSlot
       congrArg (fun b : ℝ ↦ b * G.jacobian a x) (G.mother_intensity pol a z₀ t)
     change τ * ((G.weights a x θ : ℝ) * W θ q) =
       ((t z₀ (G.labels z₀ a).1 (G.labels z₀ a).2 * G.jacobian a x) * (G.weights a x θ : ℝ)) * slot θ.val u v
-    rw [← val,← read θ u v,mul_assoc]
+    rw [← val, ← read θ u v]
+    exact (mul_assoc τ (G.weights a x θ : ℝ) (W θ q)).symm
   · have zero (θ : ↥Kθ) : W θ = 0 := by
       by_cases active : x ∈ (G.plan a).tube.centerWindow
       · apply «D».nativeSlotMap_injective
@@ -8375,7 +8428,10 @@ private theorem placed_mean_component_jet
   have smoothError : ContDiffAt ℝ ∞ error z :=
     (read.contDiff.comp_contDiffAt z regResidual.neg).congr_of_eventuallyEq germ
   have transported : ‖iteratedFDeriv ℝ j error z‖ ≤ ‖read‖*fee := by
-    rw [(germ.iteratedFDeriv ℝ j).eq_of_nhds,read.iteratedFDeriv_comp_left regResidual.neg (by simp)]
+    rw [(germ.iteratedFDeriv ℝ j).eq_of_nhds]
+    change ‖iteratedFDeriv ℝ j (read ∘ (-residual)) z‖ ≤ ‖read‖ * fee
+    have negReg : ContDiffAt ℝ ∞ (-residual) z := regResidual.neg
+    rw [read.iteratedFDeriv_comp_left (f := -residual) negReg (i := j) (by simp)]
     apply (read.norm_compContinuousMultilinearMap_le _).trans
     rw [iteratedFDeriv_neg_apply,norm_neg]
     exact mul_le_mul_of_nonneg_left bound (ContinuousLinearMap.opNorm_nonneg read)
