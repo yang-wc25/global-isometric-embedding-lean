@@ -393,7 +393,7 @@ theorem OriginalOpeningReserve.map_in_ball {«ι» : Type*} [Fintype «ι»] [De
     {g h : ℝ×ℝ → Prop} {δ : ℝ} (bought : OriginalOpeningReserve P V b g δ)
     (keep : ∀ y∈Metric.ball ((0,0):ℝ×ℝ) δ,g y → h y) : OriginalOpeningReserve P V b h δ := by
   obtain ⟨p,L,t,R,slope,gap,c,cap,price,d,root,H,hp,pb,hL,Lt,tR,Rb,ps,pg,pc,cc,pprice,
-    lo,hi,hit,irr,unique,inverse,on,tail⟩ := bought
+    lo,hi,hit,irr,unique,inverse,«on»,tail⟩ := bought
   refine ⟨p,L,t,R,slope,gap,c,cap,price,d,root,H,hp,pb,hL,Lt,tR,Rb,ps,pg,pc,cc,pprice,
     lo,hi,hit,irr,unique,inverse,?_,tail⟩
   intro s hs
@@ -401,7 +401,7 @@ theorem OriginalOpeningReserve.map_in_ball {«ι» : Type*} [Fintype «ι»] [De
     have hpos : 0<s := hL.trans_le hs.1
     simpa [Metric.mem_ball,Prod.dist_eq,Real.dist_eq,abs_of_pos hp,abs_of_pos hpos] using
       max_lt pb (hs.2.trans_lt Rb)
-  exact ⟨keep _ small (on s hs).1,(on s hs).2⟩
+  exact ⟨keep _ small («on» s hs).1,(«on» s hs).2⟩
 
 local notation "Zraw" op:arg => ((Parameter×ChartSpace)×CubicKernelCoordinates (op).ker)
 
