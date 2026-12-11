@@ -1639,6 +1639,131 @@ theorem ReachedGaussianPartition.exists_registered_mixed_cell_draws [DecidableEq
 
 #print axioms ReachedGaussianPartition.exists_registered_mixed_cell_draws
 
+/-- Passing to a common wavelength scales all rows of the same installed
+matrix. No bound on the unscaled coarse covector is needed. -/
+private theorem registered_grid_det_smul
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ X))
+    (basis : Module.Basis (Fin n) ℝ X) (B : S →L[ℝ] CriticalEmbedding.E h)
+    (frame : B.ker ≃ₗᵢ[ℝ] X) (ξ : StrongDual ℝ X) {t : ℝ} (ht : 0 < t) :
+    |(materialGridCenterMatrix j dual basis B frame (t • ξ)).det| =
+      t^n * |(materialGridCenterMatrix j dual basis B frame ξ).det| := by
+  have scale : materialGridCenterMatrix j dual basis B frame (t • ξ) =
+      t • materialGridCenterMatrix j dual basis B frame ξ := by
+    rw [materialGridCenterMatrix_registered,materialGridCenterMatrix_registered]
+    ext i k
+    rfl
+  rw [scale,Matrix.det_smul,Fintype.card_fin,smul_eq_mul,abs_mul,abs_of_pos (pow_pos ht n)]
+
+/-- Choose the gain before the cells and draws. Compare both signed sums
+at the fine wavelength, even when this particular word has no fine letter.
+The exact determinant factor then cancels on the receiving chart. -/
+theorem ReachedGaussianPartition.registered_coarse_grid_det [DecidableEq L]
+    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Module.Basis (Fin n) ℝ X)
+    (cap : ℝ) (hcap : 0 ≤ cap) :
+    ∃ gain : ℝ, 1 ≤ gain ∧ ∀ {stage : ℕ} (par : PhysicalFeedbackParameters n stage),
+    ∀ {U:MixedPhysicalWeight (ℕ⊕ℕ) n M} (ph:(ℕ⊕ℕ)→M→ℝ) (wv:(ℕ⊕ℕ)→ℝ)
+      (cover:MixedPrimaryCover (site.withMaterialPhases ph wv) U) (src:Fin U.weight.count→FixedGaussianMaterial site)
+      (geometry:Fin U.weight.count→L×X×StrongDual ℝ X) (room:Fin U.weight.count→↥Eᵣ.labels),
+      Eᵣ.ChargedBufferedLayout Rᵣ cover src geometry room →
+    ∀ (w:{s:ℝ//0<s}), Eᵣ.PhysicalBumps Rᵣ w → (∀i:↥Eᵣ.labels,8*(w:ℝ)≤Eᵣ.width i.val) →
+    ∀ (δ A:ℝ), 1≤A → ChargedAtlasComparisonNear site.atlas ⟨site.window,site.closed,site.inside⟩ δ A →
+      (∀o:L,tsupport (site.atlas.part o)⊆site.window o) →
+    ∀ (origins:L→X) (b:{s:ℝ//0<s}) (o:L) (idx:Fin n→ℤ),
+      let diameter:=(2*(n+1:ℝ))*(b:ℝ)
+      (site.scale:ℝ)*diameter≤δ → A*diameter≤4*(w:ℝ) →
+    ∀ (a:Fin U.weight.count), (∃z∈nativeGridPaletteWindow site origins b o idx,
+      (site.chart o).symm z∈(site.chart (cover.source a)).symm '' cover.body a) →
+      (physicalGridSourceBody site.atlas site.center site.scale origins b o idx).Nonempty →
+      2*materialGridRadius n b≤site.atlas.radius →
+      let i:=room a
+      let own:=site.chart (owner i.val)
+      let obs:=site.chart o
+      let back:X→X:=(own:M→X) ∘ (obs.symm:X→M)
+      let N:=(Rᵣ i.val).normal
+      let y:=(src a).center
+      let z:=nativeGridCenter (origins o) b idx
+      let row:=physicalMaterialShapeRow tensor site.slope (site.G ∘ (obs.symm:X→M)) (N.frame ∘ back)
+        (fun _ : X ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E h)) z
+      y∈Metric.closedBall (Rᵣ i.val).center (Eᵣ.width i.val) →
+    ∀ (cut t R₀ K:ℝ) (J:ℕ), cover.body a⊆Metric.closedBall y cut → 0<t →
+      PurchasedNormalRowBounds N metric J (Rᵣ i.val).packet.window t R₀ K →
+      let motion:=K*(R₀*(A*diameter+cut))
+      motion ≤ site.amplitude^par.detLoss → ∀ (oldBasis:(N.row y).ker ≃ₗᵢ[ℝ] X) (gridBasis:row.ker ≃ₗᵢ[ℝ] X)
+        {Letter : Type*} [DecidableEq Letter] (word : Letter →₀ ℤ) (waves : Letter → ℝ)
+        (frozen nearby : Letter → StrongDual ℝ X),
+      let coarse := site.amplitude^(blockExponent stage)
+      let fine := site.amplitude^(blockExponent stage+2*par.β)
+      (∑ k ∈ word.support, |(word k:ℝ)|) ≤ 4 →
+      (∀ k ∈ word.support, fine ≤ waves k) →
+      (∀ k ∈ word.support, ‖frozen k‖ ≤ cap) →
+      (∀ k ∈ word.support, ‖nearby k‖ ≤ cap) →
+      (∀ k ∈ word.support, dist (frozen k) (nearby k) ≤ site.amplitude^par.detLoss/4) →
+      gain*site.amplitude^par.η ≤ |(materialGridCenterMatrix tensor dual basis (N.row y) oldBasis
+        (materialSignedReading word coarse waves frozen)).det| →
+      site.amplitude^par.η ≤ |(materialGridCenterMatrix tensor dual basis row gridBasis
+        ((materialSignedReading word coarse waves nearby).comp (fderiv ℝ back z))).det| := by
+  obtain ⟨chartFee,hc,rowFee,hr,transfer⟩ :=
+    Eᵣ.charged_grid_det_from_first_center Rᵣ dual basis (4*cap)
+  have hr₀ := zero_le_one.trans hr
+  refine ⟨rowFee*(chartFee+2),hr.trans (le_mul_of_one_le_right hr₀ (by linarith only [hc])),?_⟩
+  intro stage par U ph wv cover src geometry room layout w bumps wide δ A hA compare carried
+    origins b o idx diameter collar mesh a hit occupied seen i own obs back N y z row start cut t R₀ K J
+    body ht prices motion move oldBasis gridBasis Letter dec word waves frozen nearby coarse fine mass
+    fastest cap₁ cap₂ variation old
+  let reserve := site.amplitude^par.detLoss
+  let ratio := site.amplitude^(2*par.β)
+  have cp : 0 < coarse := Real.rpow_pos_of_pos site.positive _
+  have fp : 0 < fine := Real.rpow_pos_of_pos site.positive _
+  have rp : 0 < ratio := Real.rpow_pos_of_pos site.positive _
+  have pos : 0 < reserve := Real.rpow_pos_of_pos site.positive _
+  have small : reserve ≤ 1 :=
+    Real.rpow_le_one site.positive.le site.small
+      (add_nonneg par.eta_pos.le (mul_nonneg (by positivity) par.beta_pos.le))
+  have scale : fine/coarse = ratio := by
+    dsimp only [fine,coarse,ratio]
+    rw [Real.rpow_add site.positive]
+    field_simp [(Real.rpow_pos_of_pos site.positive (blockExponent stage)).ne']
+  have power : reserve = ratio^n*site.amplitude^par.η := by
+    dsimp only [reserve,ratio,PhysicalFeedbackParameters.detLoss]
+    rw [← Real.rpow_mul_natCast site.positive.le,← Real.rpow_add site.positive]
+    congr 1 <;> ring
+  let ξ := materialSignedReading word fine waves frozen
+  let η := materialSignedReading word fine waves nearby
+  have drift : ‖ξ-η‖ ≤ reserve := by
+    rw [← dist_eq_norm]
+    exact (materialSignedReading_dist word fine fp waves frozen nearby (ε:=reserve/4) (div_nonneg pos.le (by norm_num))
+      variation fastest mass).trans_eq (by change 4*(reserve/4) = reserve; ring)
+  have source : rowFee*(chartFee*(2*(reserve/2))+motion+‖ξ-η‖) ≤
+      |(materialGridCenterMatrix tensor dual basis (N.row y) oldBasis ξ).det| := by
+    have changeUnit : ξ = ratio • materialSignedReading word coarse waves frozen := by
+      rw [← scale]
+      exact materialSignedReading_change_units word cp.ne' fine waves frozen
+    calc
+      _ ≤ rowFee*(chartFee*(2*(reserve/2))+reserve+reserve) :=
+        mul_le_mul_of_nonneg_left (add_le_add (add_le_add le_rfl move) drift) hr₀
+      _ = ratio^n * (rowFee*(chartFee+2)*site.amplitude^par.η) := by rw [power]; ring
+      _ ≤ ratio^n * |(materialGridCenterMatrix tensor dual basis (N.row y) oldBasis
+          (materialSignedReading word coarse waves frozen)).det| :=
+        mul_le_mul_of_nonneg_left old (pow_nonneg rp.le _)
+      _ = _ := by rw [changeUnit,registered_grid_det_smul _ _ _ _ _ _ rp]
+  have result := transfer ph wv cover src geometry room layout w bumps wide δ A hA compare carried
+    origins b o idx collar mesh a hit occupied seen start cut t R₀ K J body ht prices (move.trans small)
+    oldBasis gridBasis ξ η
+    (materialSignedReading_norm word fine fp waves frozen hcap cap₁ fastest mass)
+    (materialSignedReading_norm word fine fp waves nearby hcap cap₂ fastest mass) (reserve/2) source
+  have pull : η.comp (fderiv ℝ back z) =
+      ratio • ((materialSignedReading word coarse waves nearby).comp (fderiv ℝ back z)) := by
+    dsimp only [η]
+    rw [materialSignedReading_change_units word cp.ne' fine waves nearby,scale]
+    all_goals rfl
+  have finalBound : reserve ≤ |(materialGridCenterMatrix tensor dual basis row gridBasis
+      (η.comp (fderiv ℝ back z))).det| := by
+    exact (show reserve = 2*(reserve/2) by ring).le.trans result
+  rw [power,pull,registered_grid_det_smul _ _ _ _ _ _ rp] at finalBound
+  exact le_of_not_gt fun bad ↦ (not_lt_of_ge finalBound) (mul_lt_mul_of_pos_left bad (pow_pos rp n))
+
+#print axioms ReachedGaussianPartition.registered_coarse_grid_det
+
 /-- A carrier returned by the registered-band purchase gives the two physical
 positions on the grid cutoff. The lower weights enter through their measured
 velocity windows. The scalar inverse fees are fixed before the cell is chosen. -/
