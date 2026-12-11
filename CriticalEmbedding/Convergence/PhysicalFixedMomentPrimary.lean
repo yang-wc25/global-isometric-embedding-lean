@@ -151,7 +151,7 @@ private theorem maskedCutoff_support (θ : X → ℝ) :
     tsupport ((fun y : X ↦ θ («D».center + («D».width : ℝ) • y)) * «D».cutoff) ⊆
       tsupport «D».cutoff ∩ (fun y : X ↦ «D».center + («D».width : ℝ) • y) ⁻¹' tsupport θ := by
   have cont : Continuous (fun y : X ↦ «D».center + («D».width : ℝ) • y) :=
-    continuous_const.add (continuous_const.smul continuous_id)
+    continuous_const.add (continuous_id.const_smul («D».width : ℝ))
   refine closure_minimal ?_ ((isClosed_tsupport _).inter ((isClosed_tsupport θ).preimage cont))
   intro y hy
   change θ («D».center + («D».width : ℝ) • y) * «D».cutoff y ≠ 0 at hy
@@ -231,7 +231,8 @@ private theorem maskedGaussianPositions (ξ : StrongDual ℝ X) (f g : X → Y)
     abel
   have amp (a : X → Y) : GaussianPrimary.positionAmplitude (m • a) c d z =
       mask z • GaussianPrimary.positionAmplitude a c d z := by
-    simp only [GaussianPrimary.positionAmplitude,Pi.smul_apply,m,same,smul_smul]
+    have evalMask (y : X) : (m • a) y = mask (c+(d:ℝ) • y) • a y := rfl
+    simp only [GaussianPrimary.positionAmplitude,evalMask,same,smul_smul]
     congr 1
     ring
   let phase := Complex.exp (((GaussianPrimary.phase ξ c z/(d:ℝ)^2:ℝ):ℂ)*Complex.I)
@@ -274,6 +275,7 @@ theorem masked_onManifold (θ : X → ℝ) (hθ : ContDiff ℝ ∞ θ) (α : M �
       B.onManifold u = α • «D».onManifold v := by
     change «D».onManifold u = _
     funext y
+    change «D».onManifold u y = α y • «D».onManifold v y
     by_cases hy : y ∈ «D».chart.source
     · simp only [onManifold,Pi.smul_apply,Set.indicator_of_mem hy,Function.comp_apply,h,agree y hy]
     · simp only [onManifold,Pi.smul_apply,Set.indicator_of_notMem hy,smul_zero]
