@@ -249,7 +249,7 @@ open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
-section Patch
+section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
 variable (P : Patch ord radius B μ)
@@ -503,7 +503,7 @@ theorem MaterialKernelPatch.RawSignedProgram.original_row_reserve_of_winning_gro
 
 end Program
 
-end Patch
+end MaterialPatchProofs
 
 #print axioms original_cokernel_graph_recovers
 #print axioms transport_original_ordinary_rows
