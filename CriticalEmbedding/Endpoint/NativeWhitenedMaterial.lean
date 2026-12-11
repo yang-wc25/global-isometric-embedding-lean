@@ -16,11 +16,13 @@ list, including at zero normalization width.
 -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
 open Set Filter Matrix MvPolynomial Manifold Bundle
 open scoped ContDiff Topology BigOperators Classical ComplexOrder MatrixOrder ComplexConjugate
 namespace CriticalEmbedding.Endpoint.PrimaryGaussianTransport
 open CriticalEmbedding.Phase1 CriticalEmbedding.NewBatch06 CriticalEmbedding.Correction.Phase1
-open CriticalEmbedding.SignedPencils.P04 GlobalEmbedding.Paper
+open CriticalEmbedding.SignedPencils.P04 GlobalEmbedding.Paper CriticalEmbedding.Convergence
 
 variable {n : ℕ}
 local notation "I₀" => Fin n
@@ -70,7 +72,7 @@ private theorem matrixPoint_smoothOn (Ω : Set Z) (A : Z → MatR) (x : Z → X�
   have coord (j : I₀) : ContDiffOn ℝ ∞ (fun p => x p j) Ω :=
     ((ContinuousLinearMap.proj j).comp (EuclideanSpace.equiv I₀ ℝ).toContinuousLinearMap).contDiff.comp_contDiffOn hx
   have whole : ContDiffOn ℝ ∞ (fun p => A p *ᵥ WithLp.ofLp (x p)) Ω :=
-    contDiffOn_pi.mpr fun i => ContDiffOn.sum fun j _ => (hA i j).mul (coord j)
+    contDiffOn_pi.mpr fun i => ContDiffOn.sum (s := Finset.univ) fun j _ => (hA i j).mul (coord j)
   exact (EuclideanSpace.equiv I₀ ℝ).symm.contDiff.comp_contDiffOn whole
 
 /-- The material derivatives of the coframe and the point being acted
@@ -92,6 +94,7 @@ theorem nativeCoordinatePoint_joint (Ω : Set Z) (H : Z → MatC)
     (fun i j => (hH i j).comp contDiffOn_fst (fun p hp => hp.1)) contDiffOn_snd
     (fun p hp => symm p.1 hp.1) (fun p hp => pos p.1 hp.1)
 
+set_option maxHeartbeats 800000 in
 /-- A genuine product observation window works for every nearby
 material point and contains all their moving whitened centers. The
 window is selected before any numerical derivative or transport order. -/
@@ -114,7 +117,7 @@ theorem exists_native_whitened_window (Ω : Set Z) (opΩ : IsOpen Ω) (O : Set X
     change nativeBackPoint (H p₀) (nativeForwardPoint (H p₀) (center p₀))∈O
     rwa [nativeBackPoint_forward (H p₀) (symm p₀ here) (pos p₀ here)]
   obtain ⟨A,V,oa,ov,ha,hv,product⟩ := isOpen_prod_iff.mp openT p₀ (forward p₀) hit
-  have aΩ : A⊆Ω := fun p hp => (product ⟨hp,hv⟩).1.1
+  have aΩ : A⊆Ω := fun p hp => (product (⟨hp,hv⟩ : (p, forward p₀) ∈ A ×ˢ V)).1.1
   let U := A ∩ forward ⁻¹' V
   have ou : IsOpen U := (sf.continuousOn.mono aΩ).isOpen_inter_preimage oa ov
   refine ⟨U,V,ou,ov,⟨ha,hv⟩,fun p hp => aΩ hp.1,fun p hp => hp.2,?_⟩
@@ -164,7 +167,7 @@ theorem nativeSource_joint (Ω : Set Z) (O V : Set X₀) (H : Z → MatC)
     (inside : ∀ p∈Ω,∀ y∈V,nativeBackPoint (H p) y∈O) (a : κ) (i : ν) :
     ContDiffOn ℝ ∞ (fun p : Z × X₀ => nativeSource (H p.1) (q p.1) p.2 a i) (Ω ×ˢ V) := by
   have back := (nativeCoordinatePoint_joint Ω H hH symm pos).2.mono
-    (fun p hp => ⟨hp.1,mem_univ _⟩)
+    (fun (p : Z × X₀) (hp : p ∈ Ω ×ˢ V) => ⟨hp.1,mem_univ _⟩)
   exact (sq a i).comp (contDiffOn_fst.prodMk back) (fun p hp => ⟨hp.1,inside p.1 hp.1 p.2 hp.2⟩)
 
 theorem nativeDirections_joint (Ω : Set Z) (O V : Set X₀) (H : Z → MatC)
@@ -175,8 +178,8 @@ theorem nativeDirections_joint (Ω : Set Z) (O V : Set X₀) (H : Z → MatC)
     (inside : ∀ p∈Ω,∀ y∈V,nativeBackPoint (H p) y∈O) (l : I₀) (a : κ) (i : ν) :
     ContDiffOn ℝ ∞ (fun p : Z × X₀ => nativeDirections (H p.1) (q p.1) l p.2 a i) (Ω ×ˢ V) := by
   have root := (nativeRoot_material_entries H Ω hH symm pos).1
-  exact ContDiffOn.sum fun t _ =>
-    (Complex.ofRealCLM.contDiff.comp_contDiffOn ((root l t).comp contDiffOn_fst (fun p hp => hp.1))).mul
+  exact ContDiffOn.sum (s := Finset.univ) fun t _ =>
+    (Complex.ofRealCLM.contDiff.comp_contDiffOn ((root l t).comp contDiffOn_fst (fun (p : Z × X₀) (hp : p ∈ Ω ×ˢ V) => hp.1))).mul
       (nativeSource_joint Ω O V H (fun p => q p t) hH symm pos (sq t) inside a i)
 
 end Arrays
@@ -203,10 +206,10 @@ theorem nativeProjectedColumn_smoothOn (Ω : Set Z) (O : Set X₀) (H : Z → Ma
   have root := (nativeRoot_material_entries H Ω hH symm pos).1
   have directions (l t j) : ContDiffOn ℝ ∞ (fun p => dir p l (center p) t j) Ω :=
     (sd l t j).comp (contDiffOn_id.prodMk hc) (fun p hp => ⟨hp,inside hp⟩)
-  exact ContDiffOn.sum fun l _ =>
+  exact ContDiffOn.sum (s := Finset.univ) fun l _ =>
     (Complex.ofRealCLM.contDiff.comp_contDiffOn (root i l)).mul
-      (ContDiffOn.sum fun t _ => (hL a t).mul
-        (ContDiffOn.sum fun j _ => (directions l t j).mul (hB j)))
+      (ContDiffOn.sum (s := Finset.univ) fun t _ => (hL a t).mul
+        (ContDiffOn.sum (s := Finset.univ) fun j _ => (directions l t j).mul (hB j)))
 
 theorem nativeRightColumn_smoothOn (Ω : Set Z) (b : Z → Fin 2 → StrongDual ℝ X₀)
     (hb : ∀ a,ContDiffOn ℝ ∞ (fun p => b p a) Ω) (i : I₀) :
@@ -310,40 +313,40 @@ end SameRecursion
 
 section NativeProjectedPair
 variable {k : ℕ} {S M κ : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
-  [FiniteDimensional ℝ S] [TopologicalSpace M] [ChartedSpace X₀ M] [IsManifold 𝓘(ℝ,X₀) ∞ M]
+  [FiniteDimensional ℝ S] [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
   [Fintype κ] [DecidableEq κ]
-variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M X₀} {σ : ℝ}
-variable (D : NormalMeanChart S k F e σ) {z₀ : X₀}
-variable (c : KernelAtlasChart D.row (D.row z₀).ker z₀) (basis : Module.Basis κ ℝ (D.row z₀).ker)
+variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
+variable («D» : NormalMeanChart S k F e σ) {z₀ : E n}
+variable (c : KernelAtlasChart «D».row («D».row z₀).ker z₀) (basis : Module.Basis κ ℝ («D».row z₀).ker)
 local notation "e₀" => EuclideanSpace.basisFun I₀ ℝ
 
 /-- The projected pair of the varying graph frame is the pair already
 paid by the actual native sample. Positivity and the two spectral scalars
 therefore come from that sample, not from separate material assumptions. -/
-theorem nativeGraph_projected_pair (sub : c.domain⊆D.domain) (z : X₀) (hz : z∈c.domain)
+theorem nativeGraph_projected_pair (sub : c.domain⊆«D».domain) (z : X₀) (hz : z∈c.domain)
     (ξ : StrongDual ℝ X₀) (b : Fin 2 → StrongDual ℝ X₀) (l : Fin 2 → S) (H : MatC)
-    (sample : NativePhysicalSampleAt D.stress (D.metric z) e₀.toBasis (D.row z) (fderiv ℝ D.row z) ξ b l H) :
-    let rows := nativeGraphRows D c basis z
-    let L : Matrix (Fin 2) κ ℂ := fun i a => (nativeGraphLeft D c basis l i a:ℂ)
-    let dir := fun i => physicalKernelSymbol D.stress rows (InnerProductSpace.toDual ℝ X₀ (e₀ i))
-    let pair := nativePhysicalPair D.stress (D.metric z) e₀.toBasis (D.row z) (fderiv ℝ D.row z) ξ b l
+    (sample : NativePhysicalSampleAt «D».stress («D».metric z) (e₀).toBasis («D».row z) (fderiv ℝ «D».row z) ξ b l H) :
+    let rows := nativeGraphRows «D» c basis z
+    let L : Matrix (Fin 2) κ ℂ := fun i a => (nativeGraphLeft «D» c basis l i a:ℂ)
+    let dir := fun i => physicalKernelSymbol «D».stress rows (InnerProductSpace.toDual ℝ X₀ (e₀ i))
+    let pair := nativePhysicalPair «D».stress («D».metric z) (e₀).toBasis («D».row z) (fderiv ℝ «D».row z) ξ b l
     let U := nativeProjectedColumn H z dir L (nativeRightColumn b)
     let Z := sqrtWeightedColumns (phaseImaginaryWeight H) pair.1
     U=realMatrixC (nativeRoot H)*pair.1 ∧ (twoColumnGram U).PosDef ∧
       gramCross U=gramCross Z ∧ gramDet U=gramDet Z := by
   intro rows L dir pair U Z
-  let β := nativeGraphFrame D c basis z hz
+  let β := nativeGraphFrame «D» c basis z hz
   have hD := sub hz
-  have rowEq : rows=materialKernelRows D z β := nativeGraphRows_same D c basis z hz
-  have leftEq : L=fun i a => (actualLeftCoordinates (D.row z) β l (fun i => (sample.2.1 i).1) i a:ℂ) := by
+  have rowEq : rows=materialKernelRows «D» z β := nativeGraphRows_same «D» c basis z hz
+  have leftEq : L=fun i a => (actualLeftCoordinates («D».row z) β l (fun i => (sample.2.1 i).1) i a:ℂ) := by
     ext i a
     exact congrArg Complex.ofReal (congrFun (congrFun
-      (nativeGraphLeft_same D c basis z hz l (fun i => (sample.2.1 i).1)) i) a)
-  have ⟨base,sm,within⟩ := materialKernelRows_spec D z hD β
-  have table := (native_physical_symbol_tables D.stress (D.metric z) (D.positive z hD) D.row z
-    (D.onto z hD) ((D.rowSmooth.contDiffAt (D.openDomain.mem_nhds hD)).differentiableAt (by simp)) β
-    (materialKernelRows D z β) base
-    (fun a => ((sm a).contDiffAt (D.openDomain.mem_nhds hD)).differentiableAt (by simp)) within
+      (nativeGraphLeft_same «D» c basis z hz l (fun i => (sample.2.1 i).1)) i) a)
+  have ⟨base,sm,within⟩ := materialKernelRows_spec «D» z hD β
+  have table := (native_physical_symbol_tables «D».stress («D».metric z) («D».positive z hD) «D».row z
+    («D».onto z hD) ((«D».rowSmooth.contDiffAt («D».openDomain.mem_nhds hD)).differentiableAt (by simp)) β
+    (materialKernelRows «D» z β) base
+    (fun a => ((sm a).contDiffAt («D».openDomain.mem_nhds hD)).differentiableAt (by simp)) within
     ξ b l sample.1 (fun i => (sample.2.1 i).1)).1
   have same : U=realMatrixC (nativeRoot H)*pair.1 := by
     change realMatrixC (nativeRoot H)*(L*symbolColumns (fun i => dir i z) (nativeRightColumn b)).transpose=_
