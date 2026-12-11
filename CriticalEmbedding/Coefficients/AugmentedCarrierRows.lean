@@ -11,6 +11,7 @@ horizontal differentials gives the mapping cone convention.
 
 noncomputable section
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 namespace CriticalEmbedding.Coefficients.NestedCarrierResolution.Augmented
 
@@ -80,8 +81,8 @@ private theorem forget_refine (m k : ℕ) (z : Signed τ nodes 0 k) :
 private theorem forget_deform (m k : ℕ) (z : Signed τ nodes 0 k) :
     forget τ nodes (k+1) (NestedCarrierResolution.prism τ nodes m 0 k z)=
       SignedSingular.deformation τ m k (forget τ nodes k z) := by
-  let f := (forgetRaw τ nodes (k+1)).comp (onSheets τ nodes (fun Y => deformation Y m k) 0)
-  let g := (deformation X m k).comp (forgetRaw τ nodes k)
+  let f := (forgetRaw τ nodes (k+1)).comp (onSheets τ nodes (fun Y => SingularSubdivision.SmallChains.deformation Y m k) 0)
+  let g := (SingularSubdivision.SmallChains.deformation X m k).comp (forgetRaw τ nodes k)
   have eq : f=g := by
     apply equal_on_labels
     intro v c
@@ -135,9 +136,9 @@ section Original
 
 variable {E Z : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
-  (π : X ⟶ TopCat.of E) (G : Set E) (same : ∀ x,π (τ x)=π x)
-  (bad : ∀ x,π x∉G) (charts : ∀ x,∃ R : OriginalRectangle E Z G,R.atPoint=π x)
-local notation "Γ" => actualNodes (Z := Z) τ G π same
+  («π» : X ⟶ TopCat.of E) («G» : Set E) (same : ∀ x,«π» (τ x)=«π» x)
+  (bad : ∀ x,«π» x∉«G») (charts : ∀ x,∃ R : OriginalRectangle E Z «G»,R.atPoint=«π» x)
+local notation "Γ" => actualNodes (Z := Z) τ «G» «π» same
 
 include bad charts in
 /-- The exactness needed by the degree filtration, for all columns
@@ -145,22 +146,33 @@ including the original unlabelled singular chains. -/
 theorem row_fills (s k : ℕ) (x : Cell τ Γ s k) (cycle : RowCycle τ Γ s k x) :
     ∃ N : ℕ,∀ m≥N,∃ y,h τ Γ s k y=refine τ Γ m s k x := by
   cases s with
-  | zero => exact subdivided_augmentation_surjective π G τ same charts x
+  | zero => exact subdivided_augmentation_surjective «π» «G» τ same charts x
   | succ s =>
     cases s with
     | zero =>
-      obtain ⟨N,fill⟩ := subdivided_augmentation_kernel π G τ same bad charts x cycle
+      obtain ⟨N,fill⟩ := subdivided_augmentation_kernel «π» «G» τ same bad charts x cycle
       refine ⟨N,?_⟩
       intro m hm
       obtain ⟨y,hy⟩ := fill m hm
       exact ⟨-y,by change -(horizontalD τ Γ 0 k (-y))=_; rw [map_neg,neg_neg]; exact hy⟩
     | succ s =>
       have killed : horizontalD τ Γ s k x=0 := neg_eq_zero.mp cycle
-      obtain ⟨N,fill⟩ := subdivided_horizontal_cycle π G τ same bad charts x killed
+      obtain ⟨N,fill⟩ := subdivided_horizontal_cycle «π» «G» τ same bad charts x killed
       refine ⟨N,?_⟩
       intro m hm
       obtain ⟨y,hy⟩ := fill m hm
       exact ⟨-y,by change -(horizontalD τ Γ (s+1) k (-y))=_; rw [map_neg,neg_neg]; exact hy⟩
 
 end Original
+
+#print axioms hh
+#print axioms vv
+#print axioms hv
+#print axioms h_refine
+#print axioms v_refine
+#print axioms h_deform
+#print axioms v_deform_zero
+#print axioms v_deform_succ
+#print axioms row_fills
+
 end CriticalEmbedding.Coefficients.NestedCarrierResolution.Augmented
