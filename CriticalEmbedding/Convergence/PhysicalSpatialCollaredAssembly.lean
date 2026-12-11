@@ -263,8 +263,9 @@ theorem PhysicalIterationStandard.spatialCollared_nativeTaylor_material_jets
     (Real.rpow_nonneg state.positive.le _) state.width_le_one).trans
     (Real.rpow_le_one state.positive.le state.small.le (blocks r).ε_pos.le)
   have small := db.trans b1
-  have vd : (v:ℝ) ≤ d := fast.trans (by simpa only [pow_two,mul_one] using
-    mul_le_mul_of_nonneg_left small d.property.le)
+  have vd : (v:ℝ) ≤ d := fast.trans (by
+    rw [pow_two]
+    exact mul_le_of_le_one_right d.property.le small)
   have rowGeo := geo.lower orders.2.2.2
   have paid := nativeTaylor_material_error_jets basis j μ hm «G» frame strength H ξ fs «D» Q T z buf weight
     p hp (symm p hp) (pd p hp) b d ρ v wb db b1 vd vs same degree site i (m+1) orders.1 O Z₀ op inside
@@ -277,7 +278,8 @@ theorem PhysicalIterationStandard.spatialCollared_nativeTaylor_material_jets
     exact (std.spatialCollared_taylor_square exp sampling (depth+1) Q orders.2.2.1 band).1
   let sum := ∑ u : U, ∑ t : Bx, 2*mass u*((2:ℝ)^(m+1)*A₀ t*W u t)
   have hsum : 0 ≤ sum := by
-    have h0 : 0 ≤ h := div_nonneg d.property.le (wb ▸ b.property.le)
+    have bp : 0 ≤ buf p := by rw [wb]; exact b.property.le
+    have h0 : 0 ≤ h := div_nonneg d.property.le bp
     have hm₀ (u : U) : 0 ≤ mass u := mul_nonneg (sq_nonneg _)
       (mul_nonneg (pow_nonneg h0 _) (pow_nonneg d.property.le _))
     exact Finset.sum_nonneg (fun u _ ↦ Finset.sum_nonneg (fun t _ ↦
@@ -316,7 +318,7 @@ abbrev InstalledCollaredTaylorProjectionRows {q r : ℕ}
     (mat : ∀ l, FourPartEntryMaterial (W:=Wf) (T₁ l) (base l))
     (history : Labels → HistoryPrices) (sh : Labels → ShapePrices) (bg : Labels → TerminalBackground Ord X)
     (rFinal : ℝ) (l : Labels) (J grade m₀ m : ℕ) (L γ radius added : ℝ)
-    (blocks : PhysicalTransferBlocks atlas) (initial : ℕ → ℝ) (ρ : ℝ) (hρ : 0<ρ) (hi : ∀ k,0<initial k)
+    (blocks : PhysicalTransferBlocks atlas) (initial : ℕ → ℝ) (ρ : ℝ) (hρ : 0<ρ) (hi : ∀ k,0 < initial k)
     (ret : ℕ → ℕ) (C a err oldWidth : ℝ) (fee : Labels → ℝ≥0) (c : «ι» → X) (s : Pos) (hs : (s:ℝ)≤1)
     (F : ℕ → M → Y) (debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M) (sl : ℕ → ℝ)
     (entrance : QuarticSourceEntrance atlas blocks.block initial ρ hρ hi ret g (F (m₀+1)) (a*rFinal) L γ c s hs) : Prop :=
@@ -338,8 +340,8 @@ abbrev InstalledCollaredTaylorProjectionRows {q r : ℕ}
     (O : Set X), IsOpen O → O⊆atlas.observationSet c s i →
   let shift := fun x => lastWaveOffset w.window.center (c i) s+x
   MapsTo shift O w.window.observations →
-  let hm : 0<μ := w.geometry.amplitude ▸ w.shape.valid.μ_pos
-  let h1 : μ≤1 := w.geometry.amplitude ▸ w.shape.valid.μ_le
+  let hm : 0<μ := lt_of_lt_of_eq w.shape.valid.μ_pos w.geometry.amplitude
+  let h1 : μ≤1 := le_trans (le_of_eq w.geometry.amplitude.symm) w.shape.valid.μ_le
   let sf := entrance.reference_regular.2
   let site := reachedMixedPhysicalSite atlas blocks c s hs g (F (m₀+1)) sf μ hm h1 r sampling state windows
   let «G» := site.«G» ∘ ((site.chart i).symm : X → M)
@@ -408,7 +410,7 @@ theorem exists_installed_collared_nativeTaylor_projections {q m r d₀ : ℕ}
     let depth := nativeGridFeedbackDepth n r
     let Q := spatialCollaredNativeTaylorOrder n r m
     ∃ μCap radius added : ℝ, 0<μCap ∧ 0<radius ∧ 0≤added ∧
-    ∀ (blocks : PhysicalTransferBlocks atlas) (initial : ℕ → ℝ) (ρ : ℝ) (hρ : 0<ρ) (hi : ∀ k,0<initial k)
+    ∀ (blocks : PhysicalTransferBlocks atlas) (initial : ℕ → ℝ) (ρ : ℝ) (hρ : 0<ρ) (hi : ∀ k,0 < initial k)
       (ret : ℕ → ℕ) (aux : Reference.Draft.Metric n M) (R : Y →L[ℝ] E d₀)
       (cb db C δ shapeTol gainPrice gainTol a err oldWidth : ℝ) (fee : Labels → ℝ≥0)
       (c : «ι» → X) (s : Pos) (hs : (s:ℝ)≤1) (F V : ℕ → M → Y)
@@ -632,7 +634,7 @@ theorem exists_installed_collared_nativeTaylor_projection {q m r d₀ : ℕ}
     let depth := nativeGridFeedbackDepth n r
     let Q := spatialCollaredNativeTaylorOrder n r m
     ∃ μCap radius added : ℝ, 0<μCap ∧ 0<radius ∧ 0≤added ∧
-    ∀ (blocks : PhysicalTransferBlocks atlas) (initial : ℕ → ℝ) (ρ : ℝ) (hρ : 0<ρ) (hi : ∀ k,0<initial k)
+    ∀ (blocks : PhysicalTransferBlocks atlas) (initial : ℕ → ℝ) (ρ : ℝ) (hρ : 0<ρ) (hi : ∀ k,0 < initial k)
       (ret : ℕ → ℕ) (aux : Reference.Draft.Metric n M) (R : Y →L[ℝ] E d₀)
       (cb db C δ shapeTol gainPrice gainTol a err oldWidth : ℝ) (fee : Labels → ℝ≥0)
       (c : «ι» → X) (s : Pos) (hs : (s:ℝ)≤1) (F V : ℕ → M → Y)
@@ -659,8 +661,8 @@ theorem exists_installed_collared_nativeTaylor_projection {q m r d₀ : ℕ}
         (O : Set X), IsOpen O → O⊆atlas.observationSet c s i →
       let shift := fun x => lastWaveOffset w.window.center (c i) s+x
       MapsTo shift O w.window.observations →
-      let hm : 0<μ := w.geometry.amplitude ▸ w.shape.valid.μ_pos
-      let h1 : μ≤1 := w.geometry.amplitude ▸ w.shape.valid.μ_le
+      let hm : 0<μ := lt_of_lt_of_eq w.shape.valid.μ_pos w.geometry.amplitude
+      let h1 : μ≤1 := le_trans (le_of_eq w.geometry.amplitude.symm) w.shape.valid.μ_le
       let sf := entrance.reference_regular.2
       let site := reachedMixedPhysicalSite atlas blocks c s hs g (F (m₀+1)) sf μ hm h1 r sampling state windows
       let «G» := site.«G» ∘ ((site.chart i).symm : X → M)
@@ -1031,7 +1033,7 @@ structure CollaredSpatialPencil where
   strength : X → E q →L[ℝ] E q
   coordinates : (physicalMaterialShapeRow j site.slope map₀ frame strength z₀).ker ≃ₗᵢ[ℝ] F
   rows : InstalledPencilRows j (physicalMaterialShapeRow j site.slope map₀ frame strength z₀) β H₀ Q₀
-  oscillation : ∀ y ∈ ball₀ c, (∑ k : Fin q, ‖iteratedFDeriv ℝ 1 (normalizedNormalShapeRow site.slope map₀
+  oscillation : ∀ y ∈ ball₀ c, (∑ k : Fin q, ‖iteratedFDeriv ℝ 1 (CriticalEmbedding.NewBatch09.normalizedNormalShapeRow site.slope map₀
     (physicalShapeColumns frame strength k)) y‖) ≤ (kernels i).rowSlope
   determinant : site.amplitude^(P₁).η ≤ (det i:ℝ)*|(materialCenterCoefficientMatrix j β u
     (physicalMaterialShapeRow j site.slope map₀ frame strength z₀) coordinates rows
@@ -1144,7 +1146,7 @@ private theorem collaredFourthMean_of_tensor_sampling (V Z : Fields) (sample : f
       fun l _ ↦ normal l,(zero_add _).le,?_,err⟩
     refine ⟨⟨((Lᴾ).chart a).target,((Lᴾ).chart a).open_target,target,?_,?_⟩⟩
     · exact (show ContDiffOn ℝ k (0 : X → ℝ) ((Lᴾ).chart a).target from contDiffOn_const).congr eq z target
-    · rw [eq.iteratedFDerivWithin (𝕜 := ℝ) k target,iteratedFDerivWithin_zero,norm_zero,mul_zero]
+    · rw [eq.iteratedFDerivWithin (𝕜 := ℝ) k target,iteratedFDerivWithin_zero,Pi.zero_apply,norm_zero,mul_zero]
   · intro l hl
     have bad := congrArg Fin.val hl
     change l.val = 2 at bad
@@ -1190,6 +1192,53 @@ def CollaredSpatialSelectedSources.of_fourth_tensor_sampling
     apply collaredFourthMean_of_tensor_sampling
     exact sampled
 
+/-- Supply the fourth sampler with the normalized tensor from the actual
+first two returns.  In particular, the third weight contributes no mean. -/
+def CollaredSpatialSelectedSources.of_normalized_fourth
+    (small : site.amplitude ≤ cap) (width : site.exponent = blockExponent r+2*(P₁).β)
+    (hν : 0 ≤ ν) (hδ : 0 ≤ δ) (x : C → ℝ) (radii : ∀ c, (radius c:ℝ) = Real.sqrt (site.amplitude^(x c)))
+    (bands : ∀ c, x c = blockExponent r ∨ x c = blockExponent r+2*(P₁).β)
+    (members : ∀ c l, param c ((R c).node l) ∈ A.parameters)
+    (intensities : ∀ c l, intensity c ((R c).node l) ≤ (atom:ℝ)^2)
+    (directions : ∀ c l, ‖(A.mark (param c ((R c).node l))).frequency‖ ≤ freq)
+    (first : centers Uᴾ Uᴾ 0) (meanFirst : mean Uᴾ Uᴾ 0)
+    (second : ∀ s : stage 0 Uᴾ Uᴾ, receipt s → centers (s.output j β u) Uᴾ 1)
+    (fourth : ∀ (s : stage 0 Uᴾ Uᴾ) (t : stage 1 (s.output j β u) Uᴾ), receipt s → receipt t →
+      (t.output j β u).weight.mean = 0 →
+      let V := s.output j β u
+      let Z := t.output j β u
+      let T := mixedFourthZeroTensor Lᴾ Uᴾ V Z
+      let A₀ := (site.amplitude^(blockExponent r))^(-3:ℝ)*site.amplitude^(-(blockExponent r/32))
+      let v : Pos := ⟨Real.sqrt (site.amplitude^(blockExponent r)),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
+      let rate := quarticGramSeedRate (ord 2) ((book).2 0) ((book).2 1) ((book).2 2) 2
+      (∀ a z, z ∈ (Lᴾ).obs a → ∃ O : Set X, IsOpen O ∧ z ∈ O ∧ O ⊆ ((Lᴾ).chart a).target ∧
+        ForcingJet (ord 2) v O {z} (A₀⁻¹ • chartTensorField ((Lᴾ).chart a) T.val)
+          ((rate.coefficient:ℝ)*site.amplitude^(blockExponent r/64))) →
+      (∀ ob : OpenPartialHomeomorph M X, ob ∈ maximalAtlas 𝓘(ℝ,X) ∞ M →
+        ContDiffOn ℝ ∞ (A₀⁻¹ • chartTensorField ob T.val) ob.target) →
+      centers V Z 2 ∧ fourthSample V Z) : selectedSrc := by
+  have early := (pricedGridAmplitudeCap_spec (κ := Key) (q := q) j β u site.atlas win₁ r m rates₁ raw₁ fraction).2.2.2
+  have init (t : Fin 3) (y : ℝ) (hy : y = blockExponent r ∨ y = blockExponent r+2*(P₁).β)
+      (a : «ι») (z : X) (hz : z ∈ site.obs a) :
+      let v : Pos := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
+      (Lᴾ).observedVelocityWindow Uᴾ a (ord t) v ((book).2 0) ((P₁).β+(P₁).η) 0 z :=
+    spatialGrowingCollared_window (q := q) R A site ν δ source center radius param target window intensity other oldWave
+      j β u r m inverse cost haloPrice overlapLoss atom freq primary tag owner owners gridOrigin mesh latticeIndex unique halo P
+      hν hδ (ord t) (quarticFeedbackSourceOrder_le m d₁ t) x radii bands y hy members intensities directions _
+      (returnedVelocityAtlasBudget_covers Lᴾ m d₁ t) a z hz
+  refine ⟨first,meanFirst,second,?_⟩
+  intro s t hs ht zero
+  have priced := MaterialGridReturn.normalized_fourth_tensor_of_modes
+    j β u site phases₁ waves₁ r m rates₁ raw₁ box Uᴾ coverᴾ s t hs ht.1
+    width (small.trans early) le_rfl le_rfl rfl (init 2)
+  have regular := MaterialGridReturn.normalized_fourth_tensor_regular_of_modes
+    j β u site phases₁ waves₁ r m rates₁ raw₁ box Uᴾ coverᴾ s t hs ht.1
+    width (small.trans early) le_rfl le_rfl rfl (init 2)
+  obtain ⟨observations,sampled⟩ := fourth s t hs ht zero priced regular
+  refine ⟨observations,?_⟩
+  apply collaredFourthMean_of_tensor_sampling
+  exact sampled
+
 local notation "tr₀" => (fun s : Fin 3 ↦ P.phaseOrderPrice (ord s))
 
 /-- Convert raw center observations into a material stage on this
@@ -1212,7 +1261,7 @@ def collaredSpatialMaterialData (V Z : Fields) (s : Fin 3)
            band := ?_
            determinantBudget := fun _ _ ↦ ⟨(sizes s).1,(sizes s).2.1⟩
            material := ?_
-           mean := zeroMode }
+           «mean» := zeroMode }
   · intro c l
     unfold materialFastestExponent
     split_ifs <;> simp
@@ -1353,12 +1402,12 @@ theorem PhysicalIterationStandard.exists_selected_spatial_collared_components
   let total := earlyMixedTotals (κ := Key) (q := q) j β u site.atlas win₁ m d₁ buf stageRates (count₁).coefficient K₀ E₀
   have movementBound : total.1 ≤ ∑ i, (K i:ℝ) := by
     rw [Fin.sum_univ_succ]
-    change max 0 K₀ + ∑ i, (prices i).1 ≤ (K 0:ℝ) + ∑ i, (K i.succ:ℝ)
+    change max 0 K₀ + ∑ i : Fin 3, (prices i).1 ≤ (K 0:ℝ) + ∑ i : Fin 3, (K i.succ:ℝ)
     exact add_le_add (max_le (K 0).property (Real.le_coe_toNNReal _))
       (Finset.sum_le_sum (fun i _ ↦ Real.le_coe_toNNReal _))
   have errorBound : total.2 ≤ ∑ i, (fee i:ℝ) := by
     rw [Fin.sum_univ_succ]
-    change max 0 E₀ + ∑ i, (prices i).2 ≤ (fee 0:ℝ) + ∑ i, (fee i.succ:ℝ)
+    change max 0 E₀ + ∑ i : Fin 3, (prices i).2 ≤ (fee 0:ℝ) + ∑ i : Fin 3, (fee i.succ:ℝ)
     exact add_le_add (max_le (fee 0).property (Real.le_coe_toNNReal _))
       (Finset.sum_le_sum (fun i _ ↦ Real.le_coe_toNNReal _))
   have paidTotals := earlyMixedTotals_spec (κ := Key) (q := q) j β u site.atlas win₁ m d₁ buf stageRates
@@ -1366,7 +1415,7 @@ theorem PhysicalIterationStandard.exists_selected_spatial_collared_components
   have move : 4*total.1 ≤ (quarticBlockVelocityPrice K:ℝ) := by
     simpa [quarticBlockVelocityPrice] using (mul_le_mul_of_nonneg_left movementBound (by norm_num : (0:ℝ) ≤ 4))
   have comp : 4*total.2+2^m*(10*total.1^2) ≤ (quarticBlockComparisonPrice m K fee:ℝ) := by
-    have squared := pow_le_pow_left₀ paidTotals.1 movementBound 2
+    have squared : total.1^2 ≤ (∑ i, (K i:ℝ))^2 := pow_le_pow_left₀ paidTotals.1 movementBound 2
     simpa [quarticBlockComparisonPrice] using add_le_add
       (mul_le_mul_of_nonneg_left errorBound (by norm_num : (0:ℝ) ≤ 4))
       (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left squared (by norm_num : (0:ℝ) ≤ 10))
@@ -1693,7 +1742,7 @@ theorem exists_spatial_reference_velocity_price :
   have reg (i : «ι») : ContDiffOn ℝ ∞ («G» i) (site.chart i).target :=
     (site.smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas
       (nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale))).contDiffOn
-  obtain ⟨A₀,hA,cap⟩ := exists_compact_coefficient_jet_price K compact «G»
+  obtain ⟨A₀,hA,velocityBound⟩ := exists_compact_coefficient_jet_price K compact «G»
     (fun i x hx ↦ (reg i).contDiffAt ((site.chart i).open_target.mem_nhds (inside i hx))) 1 m
   refine ⟨A₀,hA,?_⟩
   intro i x hx O fit
@@ -1703,7 +1752,7 @@ theorem exists_spatial_reference_velocity_price :
   have small : site.δ ≤ 1 := Real.rpow_le_one site.positive.le site.small site.exponent_nonneg
   rw [mem_singleton_iff.mp hy,norm_iteratedFDeriv_fderiv]
   exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ (Real.rpow_nonneg site.positive.le _) small)).trans
-    (cap i k hk x hx)
+    (velocityBound i k hk x hx)
 
 /-- The two local position and projection prices on the same material
 node. The slope and reference cap specify the cost of differentiating
@@ -1747,7 +1796,7 @@ private theorem spatialPrimaryReconstruction_of_reference_velocity (steps : ℕ)
     _ = gain a*((forward:ℝ)*‖v‖*‖w‖)+
         (|site.σ⁻¹| * ((2:ℝ)^(m+1)*A₀*(E/(ell:ℝ))))*‖v‖*‖w‖ := by ring
     _ ≤ gain a*((forward:ℝ)*‖v‖*‖w‖)+(gain a*(error:ℝ))*‖v‖*‖w‖ :=
-      add_le_add_left pair _
+      add_le_add le_rfl pair
     _ = _ := by ring
 
 /-- Add the paid profile remainder to the forward projection at the same
@@ -1778,10 +1827,10 @@ collared assembly. -/
 theorem spatialObservedPriceGeometry_carries (atlas : BufferedScalarAtlas «ι» n M) (i : «ι») :
     tsupport (atlas.part i) ⊆ (spatialObservedPriceGeometry atlas).window i := by
   intro x hx
-  have src := atlas.subordinate i hx
+  have insideChart := atlas.subordinate i hx
   have one : atlas.cutoff i (atlas.chart i x) = 1 :=
     atlas.plateau i x hx (Metric.mem_ball_self atlas.radius_pos)
-  exact ⟨atlas.chart i x,subset_tsupport _ (one.trans_ne one_ne_zero),(atlas.chart i).left_inv src⟩
+  exact ⟨atlas.chart i x,subset_tsupport _ (one.trans_ne one_ne_zero),(atlas.chart i).left_inv insideChart⟩
 
 /-- On the original observation bodies, the comparison table of the
 reached state pays the velocity of its actual smoothed reference. In
@@ -1816,14 +1865,18 @@ theorem PhysicalCorrectionOrderAt.spatialPrimaryReconstruction_of_position_remai
   refine spatialPrimaryReconstruction_of_reference_velocity R A site ν source center radius param target window m
     steps buffer ((s:ℝ)*max 1 L) ?_ forward error T chart ?_
   · intro a z hz O op mem fit
-    let «D» := Bnode a
+    let ownerCell := (index₁ a).1
+    let «D» := A.material site (source ownerCell) (param ownerCell (node₁ a))
+      (center ownerCell) (radius ownerCell)
+      (⟨site.amplitude^ν, Real.rpow_pos_of_pos site.positive _⟩ : Pos)
+      (target ownerCell) (window ownerCell)
     let i := «D».source
     have obs : z ∈ site.obs i := by
       obtain ⟨x,hx,eq⟩ := observed i («D».window ⟨z,hz,rfl⟩)
-      have src : c i+(s:ℝ) • z ∈ (atlas.chart i).target := «D».target hz
+      have insideChart : c i+(s:ℝ) • z ∈ (atlas.chart i).target := «D».target hz
       change (atlas.chart i).symm x = (atlas.chart i).symm (c i+(s:ℝ) • z) at eq
       have pt := congrArg (atlas.chart i) eq
-      rw [(atlas.chart i).right_inv (atlas.supportCutoff i hx),(atlas.chart i).right_inv src] at pt
+      rw [(atlas.chart i).right_inv (atlas.supportCutoff i hx),(atlas.chart i).right_inv insideChart] at pt
       change z ∈ tsupport (nativeOuterCutoff (atlas.cutoff i) (c i) s)
       rw [nativeOuterCutoff_tsupport]
       exact pt ▸ hx
@@ -1981,13 +2034,13 @@ def spatialPrimaryReconstruction_of_kernel_covectors {k : ℕ}
     (∀ a l, steps ≤ l.val → ForcingJet m scale (Ω a) (Bnode a).body (coeff a l) (price l)) →
     (∀ a v w, ForcingJet m scale (Ω a) (Bnode a).body (arg a v w) ((K : ℝ)*(‖v‖*‖w‖))) →
     rebuild steps buffer fee := by
-  intro «D» t «G» B arg coeff scale fee narrow body chart physical imm hf hs normal same smooth poly low high kernel
+  intro «D» t «G» B arg coeff scale fee narrow containsBody chart physical imm hf hs normal same smooth poly low high kernel
   have nonzero : site.σ ≠ 0 := mul_ne_zero site.scale.property.ne' site.slope_ne
   have hc (a : slot) : ContDiffOn ℝ ∞ (C₀ a) (Ω a) := by
     refine ContDiffOn.congr ?_ (poly a)
     exact ContDiffOn.sum (s := Finset.univ) (fun l _ ↦ (smooth a l).const_smul _)
   have rows (a : slot) := placed_primary_projection_of_kernel_coefficients («D» a) site.reference site.smooth j
-    site.σ α nonzero (C₀ a) (frame a) (strength a) (Ω a) (op a) (body a) (chart a)
+    site.σ α nonzero (C₀ a) (frame a) (strength a) (Ω a) (op a) (containsBody a) (chart a)
     length steps m buffer scale (narrow a) (coeff a) price K (physical a) (imm a) (hc a) (hf a) (hs a)
     (normal a) (same a) (fun _ hx ↦ primaryStress_of_finite_covector j («G» a) (C₀ a) length
       ((dₛ a : ℝ)^2) (t a) (terms a) (Ω a) (op a) (smooth a) (poly a) hx) (low a) (high a) (kernel a)
@@ -2041,6 +2094,7 @@ def PhysicalIterationStandard.spatialCollaredPrimaryCosts
     (meshEq : ∀ c, (mesh (tag c):ℝ) = (radius c:ℝ)*site.amplitude^δ)
     (S₀ : ℕ) (depth : d₁+1 ≤ S₀) (E : ℝ≥0) (rows : rebuild S₀ buffer E) :
     SampledPrimaryCosts cells₁ law₁ id rawField₁ chosenWave₁ L₁ m d₁ (Gains*nativeFee) (Gains*(errorFee*E)) := by
+  classical
   let tr (b : «ι») (z : X) (w : Tag) : Fin n → ℝ :=
     (mesh w:ℝ)⁻¹ • (site.chart (owner w) ((site.chart b).symm z)-gridOrigin w)
   have sharp := spatialCollared_lattice_halo (n := n) A site ν δ center radius haloPrice tag gridOrigin mesh latticeIndex
@@ -2389,7 +2443,7 @@ theorem QuarticModeGerm.of_observed_double_return
     unfold doubleReturnResidualFee
     positivity
   have pos : 0 ≤ C := mul_nonneg (mul_nonneg (ContinuousLinearMap.opNorm_nonneg Complex.reCLM) nn)
-    (norm_nonneg _)
+    (ContinuousLinearMap.opNorm_nonneg (normalMeanStressReader j))
   obtain ⟨jet⟩ := observed_placed_residual_jet j e he F hF V σ Ω window op ow inside R
     (smooth.mono inter_subset_left) (fun _ hy ↦ hy.2) carrier p r res wave sr si z c y₀ mem k δ d T C
     hδ small d.property hT pos center actual transition (fun q hq ↦ bound q (hq.trans hk)) a b
