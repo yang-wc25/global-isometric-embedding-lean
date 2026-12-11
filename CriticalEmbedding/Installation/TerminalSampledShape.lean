@@ -2894,9 +2894,9 @@ private theorem native_purchased_cell_on_current_jet
   refine ⟨?_,⟨hx,paid.1⟩,?_,?_⟩
   · apply isOpen_iff_mem_nhds.mpr
     intro t ht
-    have on : ContinuousAt inc t :=
+    have incContinuous : ContinuousAt inc t :=
       ((cont.continuousAt (op.mem_nhds ht.1)).comp continuousAt_fst).prodMk continuousAt_snd
-    exact inter_mem ((op.preimage continuous_fst).mem_nhds ht.1) (on (opened.mem_nhds ht.2))
+    exact inter_mem ((op.preimage continuous_fst).mem_nhds ht.1) (incContinuous (opened.mem_nhds ht.2))
   · intro t ht
     exact native_sample_from_cell_in_chart_metric j g₀ (g t.1) pos₀ (pos t.1 ht.1) e
       (raw t.1).2.1 (raw t.1).2.2 (onto t.1 ht.1) (ξ t)
@@ -3044,10 +3044,10 @@ private theorem native_kernel_jet_of_local_output_maps
   have smoothR := native_metric_row_right_inverse_smooth g pos (C x) onto
   have dR : DifferentiableAt ℝ R x := (smoothR.differentiableAt (by simp)).comp x hC
   have dA : DifferentiableAt ℝ A x := (hG.hasFDerivAt.clm_comp dR.hasFDerivAt).differentiableAt
-  have on : ∀ᶠ y in 𝓝 x, Function.Surjective (C y) :=
+  have ontoNearby : ∀ᶠ y in 𝓝 x, Function.Surjective (C y) :=
     hC.continuousAt.eventually (CriticalEmbedding.Stress.isOpen_surjective_finite_target.mem_nhds onto)
   have agree : G =ᶠ[𝓝 x] fun y => (A y).comp (C y) := by
-    filter_upwards [on,maps] with y hy m
+    filter_upwards [ontoNearby,maps] with y hy m
     obtain ⟨U,read⟩ := m
     have right : Function.RightInverse (R y) (C y) := metricRowRightInverse_rightInverse g pos (C y) hy
     apply ContinuousLinearMap.ext
