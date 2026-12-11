@@ -638,11 +638,11 @@ theorem reconstructed_tangent_pairing_jet
     (normal : ∀ x ∈ O, ∀ a : Qn, frame x (str x a) ∈ (LinearMap.range (fderiv ℝ G x).toLinearMap)ᗮ)
     (same : EqOn V (reconstructedPosition j σ G C frame str) O)
     (price : ForcingJet m δ O Z C B) (u : X) :
-    ForcingJet m δ O Z (fun x ↦ inner ℝ (fderiv ℝ G x u) (V x)) (|σ|*B*‖u‖) ∧
-    ForcingJet m δ O Z (fun x ↦ inner ℝ (V x) (fderiv ℝ G x u)) (|σ|*B*‖u‖) := by
+    ForcingJet m δ O Z (fun x ↦ inner ℝ (fderiv ℝ G x u) (V x)) (|σ| * B * ‖u‖) ∧
+    ForcingJet m δ O Z (fun x ↦ inner ℝ (V x) (fderiv ℝ G x u)) (|σ| * B * ‖u‖) := by
   let L : X →L[ℝ] ℝ := (InnerProductSpace.toDual ℝ X) u
   have normL : ‖L‖ = ‖u‖ := (InnerProductSpace.toDual ℝ X).norm_map u
-  have jet : ForcingJet m δ O Z (σ • (L ∘ C)) (|σ|*B*‖u‖) :=
+  have jet : ForcingJet m δ O Z (σ • (L ∘ C)) (|σ| * B * ‖u‖) :=
     (ForcingJet.scale op seen σ (ForcingJet.linear op seen L price)).increase
       (le_of_eq (by rw [normL]; ring))
   have pair (x : X) (hx : x ∈ O) :
