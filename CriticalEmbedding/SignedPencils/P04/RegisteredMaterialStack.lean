@@ -41,7 +41,7 @@ def registeredMaterialColumn (w : Window Reg Lab Donor Copy n d p) (f : OldFrame
       ∑ a : Lab × Fin 2, inner ℝ (f.frame y (e i)) (registeredPacketMode w y a) *
         materialSquareRow (d₀.equivFun (β a.1)) h)
 
-private theorem dot_single_stress {D : ℕ} (v : Fin D → ℝ) (h : Fin D) :
+private theorem dot_single_stress {«D» : ℕ} (v : Fin «D» → ℝ) (h : Fin «D») :
     dotProduct v (Pi.single h 1) = v h := by
   simp [dotProduct,Pi.single_apply]
 
@@ -58,11 +58,11 @@ theorem registeredReferenceShape_material_column (j : S ≃ₗ[ℝ] SymmetricSqu
 
 /-- The actual shared output column is evaluated once in the given
 target frame, before projecting to the held and residual components. -/
-def registeredMaterialStack {D : ℕ} (T : Eu q →L[ℝ] F) (column : Fin D → Eu q) :
-    (Fin D → ℝ) →ₗ[ℝ] F :=
-  ∑ h : Fin D, (LinearMap.proj h : (Fin D → ℝ) →ₗ[ℝ] ℝ).smulRight (T (column h))
+def registeredMaterialStack {«D» : ℕ} (T : Eu q →L[ℝ] F) (column : Fin «D» → Eu q) :
+    (Fin «D» → ℝ) →ₗ[ℝ] F :=
+  ∑ h : Fin «D», (LinearMap.proj h : (Fin «D» → ℝ) →ₗ[ℝ] ℝ).smulRight (T (column h))
 
-private theorem registeredMaterialStack_column {D : ℕ} (T : Eu q →L[ℝ] F) (column : Fin D → Eu q) (h : Fin D) :
+private theorem registeredMaterialStack_column {«D» : ℕ} (T : Eu q →L[ℝ] F) (column : Fin «D» → Eu q) (h : Fin «D») :
     registeredMaterialStack T column (Pi.single h 1) = T (column h) := by
   simp [registeredMaterialStack,LinearMap.sum_apply,Pi.single_apply]
 
@@ -113,7 +113,7 @@ theorem registered_nominated_stack_iff (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)
       rw [registeredReferenceShape_material_column]
       exact cols h)
     intro z
-    simpa only [hs,ht] using a.stack z
+    simpa only [hs,ht,C,ContinuousLinearMap.comp_apply] using a.stack z
 
 end CriticalEmbedding.SignedPencils.P04
 
