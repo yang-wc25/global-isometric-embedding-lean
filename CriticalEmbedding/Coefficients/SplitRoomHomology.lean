@@ -47,7 +47,8 @@ def zeroBase : {p : (neighborhood H i).val // p.val∉G} ≃ₜ Base (F := F) (a
     apply e.injective
     change e (e.symm ((e p.val).1,z))=e p.val
     rw [e.apply_symm_apply]
-    apply Prod.ext rfl
+    apply Prod.ext
+    · rfl
     apply Subtype.ext
     have normalZero : (H.chart p.val.val).2=0 := by
       by_contra nz
@@ -167,7 +168,7 @@ theorem split_rectangle_isIso (e : X ≃ₜ B₀ × Sheet) (reads : ∀ x,e x=(p
       _ = (p x,flip (χ x)) := Prod.ext (same x) (opposite x)
       _ = (κbase (κ (φ x)),κsign (κ (φ x))) :=
         Prod.ext ((deckBase _).trans (baseRead x)).symm
-          ((deckSign _).trans (congrArg flip (sheetRead x))).symm
+          ((deckSign _).trans (congrArg IntegralOrientationCover.flip (sheetRead x))).symm
       _ = E (κ (φ x)) := (val _).symm
   let dim : Module.finrank ℝ Y=c := by simpa using Module.finrank_eq_card_basis b
   let unit : (integral c).obj (normalPair Y) := (SignedNormalCharts.normalRead Y pos b).symm 1
@@ -182,7 +183,7 @@ theorem split_rectangle_isIso (e : X ≃ₜ B₀ × Sheet) (reads : ∀ x,e x=(p
   have sq : τ ≫ τ=𝟙 X := TopCat.ext fun x => e.injective (calc
     e (τ (τ x)) = (p (τ (τ x)),χ (τ (τ x))) := reads _
     _ = (p x,χ x) := Prod.ext ((same (τ x)).trans (same x))
-      ((opposite (τ x)).trans ((congrArg flip (opposite x)).trans (flip_flip _)))
+      ((opposite (τ x)).trans ((congrArg IntegralOrientationCover.flip (opposite x)).trans (flip_flip _)))
     _ = e x := (reads x).symm)
   have free (x : X) : τ x≠x := fun h => flip_ne (χ x) ((opposite x).symm.trans (congrArg χ h))
   let cmp : Comparison A L := by
