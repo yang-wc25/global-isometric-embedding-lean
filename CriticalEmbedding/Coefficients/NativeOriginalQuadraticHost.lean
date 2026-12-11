@@ -286,7 +286,7 @@ open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
-section Patch
+section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
 variable (P : Patch ord radius B μ)
@@ -451,7 +451,7 @@ theorem MaterialKernelPatch.RawSignedProgram.original_host_of_schur
     exact mem.trans ((P.compression_pencil_reads b w.1.1 (mark₀ w) hx imm).choose_spec.2.1 (shift x) v)
 
 end Program
-end Patch
+end MaterialPatchProofs
 
 #print axioms original_quadratic_host
 #print axioms MaterialKernelPatch.RawSignedProgram.original_host_of_schur
