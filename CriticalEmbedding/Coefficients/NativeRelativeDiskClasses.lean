@@ -190,14 +190,14 @@ theorem change_tail (v : C(Z,Y)) (enters : ∀ z,σ (v z)∈A) (c : Y) (p q : Pa
     intro t
     change (if (t:ℝ)≤1/2 then _ else K (0,lastTime t))=(if (t:ℝ)≤1/2 then _ else p (lastTime t))
     have h0 : K (0,lastTime t)=p (lastTime t) := K.map_zero_left _
-    rw [h0]
+    rw [h0] <;> rfl
   · intro z
     apply Subtype.ext
     apply ContinuousMap.ext
     intro t
     change (if (t:ℝ)≤1/2 then _ else K (1,lastTime t))=(if (t:ℝ)≤1/2 then _ else q (lastTime t))
     have h1 : K (1,lastTime t)=q (lastTime t) := K.map_one_left _
-    rw [h1]
+    rw [h1] <;> rfl
 
 /-- In a simply connected large space the chosen center and its tail may
 both change. This is one homotopy on the entire set of boundary points,
@@ -266,7 +266,7 @@ def joinSimplex (m : ℕ) : C((Dom m×Dom m)×unitInterval,Dom m) := by
 
 theorem join_weight {m : ℕ} (a c : Dom m) (t : unitInterval) (i : Fin m) :
     (joinSimplex m ((a,c),t)).weights i=(1-(t:ℝ))*a.weights i+(t:ℝ)*c.weights i :=
-  simplexOf_apply _ _ _ _
+  by simp [joinSimplex,simplexOf_apply]
 
 theorem join_zero {m : ℕ} (a c : Dom m) : joinSimplex m ((a,c),0)=a := by
   apply StdSimplex.ext
