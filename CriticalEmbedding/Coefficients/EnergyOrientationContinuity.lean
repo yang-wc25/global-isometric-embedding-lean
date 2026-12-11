@@ -146,8 +146,10 @@ theorem graph_mark_derivative_continuous (p : Par) (hp : p∈H.domain) :
   have cs : ContinuousAt (fderiv ℝ S) (gr p) :=
     (H.section_C1 p hp).continuousAt_fderiv (by simp)
   have c : ContinuousAt (fun v : Par => fderiv ℝ S (gr v)) p := cs.comp g
+  let restrict : ((Par × Mod) →L[ℝ] FC) →L[ℝ] Mod →L[ℝ] FC :=
+    (ContinuousLinearMap.compL ℝ Mod (Par × Mod) FC).flip (ContinuousLinearMap.inr ℝ Par Mod)
   have joint : ContinuousAt (fun v : Par => (fderiv ℝ S (gr v)).comp (ContinuousLinearMap.inr ℝ Par Mod)) p :=
-    c.clm_comp continuousAt_const
+    restrict.continuous.continuousAt.comp c
   apply joint.congr_of_eventuallyEq
   filter_upwards [H.opens.mem_nhds hp] with v hv
   exact ((H.sm v hv).hasFDerivAt.comp (H.germ.mark v)
@@ -201,8 +203,14 @@ theorem sign_locally_constant (i : Mk) (loc : μ p∈(full).domain i) :
     H (y p) (inside p)).comp cy
   have cr := (heldWindow_reads (n := n) (M := M) (pos := pos) (Nmin := Nmin)
     (lo := lo) (hi := hi) (code := code) x «D» raw z m ρ θ d ds b ε δ C s H.fr (k p).1 (H.material _ (inside p))).1
-  have cw (j : Fin (2*n-1)) : ContinuousAt (fun v => (W v j : Old x)) p :=
-    ((cr j).comp ck.fst).congr_of_eventuallyEq (Eventually.of_forall fun v => (chosen _ (inside v) _ (hits v)).choose_spec j)
+  have cw (j : Fin (2*n-1)) : ContinuousAt (fun v => (W v j : Old x)) p := by
+    let u : X → Ang := fun v => (k v).1
+    let field : Ang → Old x := fun q => atRow H.fr q j
+    have cu : ContinuousAt u p := ck.fst
+    have fieldAt : ContinuousAt field (u p) := cr j
+    have readAt : ContinuousAt (field ∘ u) p := fieldAt.comp cu
+    apply readAt.congr_of_eventuallyEq
+    exact Eventually.of_forall fun v : X => (chosen (y v) (inside v) (μ v) (hits v)).choose_spec j
   have stable := read_locally_constant (SparseIntegerCharacters.oldRows z) K H.basis b₀ H.idx.pivot localFrames size
     μ k eq W T B ok zT qT p cm ck cb cw i loc
   have identify (v : X) (r : ℤ) : read v r=
