@@ -446,7 +446,7 @@ theorem carrierJetRadius_of_native_width (H : Matrix (Fin n) (Fin n) ℂ) (ξ : 
   calc
     _ ≤ 1+‖ξ‖+b*y+b := by
       change 1+(v/d^2)*‖ξ‖+(v/d)*b*y+(v/d)^2*b≤_
-      exact add_le_add (add_le_add (add_le_add_left (mul_le_of_le_one_left (norm_nonneg _) r2) 1)
+      exact add_le_add (add_le_add (add_le_add le_rfl (mul_le_of_le_one_left (norm_nonneg ξ) r2))
         (mul_le_mul_of_nonneg_right (mul_le_of_le_one_left b0 r1) y0)) (mul_le_of_le_one_left b0 r3)
     _ ≤ A*(1+y) := by
       change 1+‖ξ‖+2*b≤A at budget
