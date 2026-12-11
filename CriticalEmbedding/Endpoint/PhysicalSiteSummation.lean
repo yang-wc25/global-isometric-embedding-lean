@@ -82,7 +82,7 @@ theorem diagonal_original_moment (r d : Pos) (χ : X → ℝ) (t : X → ℝ≥0
 theorem abs_amplitude (r d : Pos) (χ : X → ℝ) (t : X → ℝ≥0) (i : ↥S) (a : Fin N) :
     |D.amplitude r d χ t i a| =
       Real.sqrt (((r:ℝ)/(d:ℝ))^n)*
-        (|χ (center r i)|*Real.sqrt ((D.law i).real univ)*Real.sqrt (t (center r i):ℝ))*
+        (|χ (center r i)| * Real.sqrt ((D.law i).real univ)*Real.sqrt (t (center r i):ℝ))*
         Real.sqrt ((D.rule i).weight a) := by
   rw [amplitude,abs_mul,abs_of_nonneg (show 0≤physicalPacketRoot n r d _ _ from
     mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)),physicalPacketRoot,
@@ -93,7 +93,7 @@ theorem abs_amplitude (r d : Pos) (χ : X → ℝ) (t : X → ℝ≥0) (i : ↥S
 /-- Width-independent budget for the cutoff, original angular mass and
 intensity evaluated at a physical center. -/
 def centerPrice (r : Pos) (χ : X → ℝ) (t : X → ℝ≥0) (i : ↥S) : ℝ :=
-  |χ (center r i)|*Real.sqrt ((D.law i).real univ)*Real.sqrt (t (center r i):ℝ)
+  |χ (center r i)| * Real.sqrt ((D.law i).real univ)*Real.sqrt (t (center r i):ℝ)
 
 theorem centerPrice_le (r : Pos) (χ : X → ℝ) (t : X → ℝ≥0) (i : ↥S)
     (A M T : ℝ) (cut : |χ (center r i)|≤A) (mass : (D.law i).real univ≤M)
@@ -132,7 +132,7 @@ def field (r d : Pos) (χ : X → ℝ) (t : X → ℝ≥0) (f : ↥S → Fin N �
 theorem field_jet (J : ℕ) (v r d : Pos) (χ : X → ℝ) (t : X → ℝ≥0)
     (f : ↥S → Fin N → X → B) (O : Set X) (op : IsOpen O) (x : X) (hx : x∈O)
     (p : ↥S → Fin N → ℝ) (paid : ∀ i a,ForcingJet J v O {x} (f i a) (p i a)) :
-    ForcingJet J v O {x} (D.field r d χ t f) (∑ i : ↥S,∑ a,|D.amplitude r d χ t i a|*p i a) := by
+    ForcingJet J v O {x} (D.field r d χ t f) (∑ i : ↥S,∑ a,|D.amplitude r d χ t i a| * p i a) := by
   have sub : ({x}:Set X)⊆O := singleton_subset_iff.mpr hx
   exact ForcingJet.sum op sub Finset.univ _ _ (fun i _ =>
     ForcingJet.sum op sub Finset.univ _ _ (fun a _ =>
@@ -147,13 +147,13 @@ theorem gaussian_sum_price (r d : Pos) (χ : X → ℝ) (t : X → ℝ≥0) (x :
       (∑ i ∈ S,Real.exp (-c*‖siteOffset d x (physicalLatticeSite (r:ℝ) i)‖^2))≤M)
     (p : ↥S → Fin N → ℝ)
     (cap : ∀ i a,p i a≤B*Real.exp (-c*‖siteOffset d x (center r i)‖^2)) :
-    (∑ i : ↥S,∑ a,|D.amplitude r d χ t i a|*p i a)≤
+    (∑ i : ↥S,∑ a,|D.amplitude r d χ t i a| * p i a)≤
       (A*Real.sqrt N*B*M)*((d:ℝ)/(r:ℝ))^((n:ℝ)/2) := by
   let mesh := ((r:ℝ)/(d:ℝ))^n
   let loss := ((d:ℝ)/(r:ℝ))^((n:ℝ)/2)
   let g := fun i : Ix => Real.exp (-c*‖siteOffset d x (physicalLatticeSite (r:ℝ) i)‖^2)
   have hl : 0≤loss := Real.rpow_nonneg (div_nonneg d.property.le r.property.le) _
-  have atCenter (i : ↥S) : (∑ a,|D.amplitude r d χ t i a|*p i a) ≤
+  have atCenter (i : ↥S) : (∑ a,|D.amplitude r d χ t i a| * p i a) ≤
       (Real.sqrt mesh*A*Real.sqrt N*B)*g i.val := by
     have nn : 0≤D.centerPrice r χ t i := by dsimp [centerPrice]; positivity
     calc
