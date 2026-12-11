@@ -44,6 +44,8 @@ section Angular
 variable {n : ℕ} {pos : 0<n} {Nmin : Fin 2 → ℕ} {E : Type*}
     (z : NativeInteger n pos Nmin)
 
+set_option quotPrecheck false
+
 local notation "Ang" => (Fin (n/20) → Real.Angle)
 local notation "Lift" => (Fin (n/20) → ℝ)
 local notation "Mark" => HeldChartMark E (n/20)
