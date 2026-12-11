@@ -72,7 +72,7 @@ local notation "axis" => fundedTorusAxis n
 local notation "Φ" => masterSlowMap axis raw
 
 local notation "Free" => (M×ℝ)
-local notation "IFree" => (IM.prod 𝓘(ℝ,ℝ))
+local notation "IFree" => ((IM).prod 𝓘(ℝ,ℝ))
 local notation "Host" => HeldChartMark Model (n/20)
 local notation "Y" => StressCoordinateModel n
 local notation "Paid" => EuclideanSpace ℝ (Fin («D».beforePulse+1))
@@ -163,7 +163,7 @@ theorem centeredShapeObservation_smooth (s : ℝ) (anchor : M)
     radius B spray q c hw hf hd hflag hsite hs
   have good : ContDiffOn ℝ ∞ (fun u : Model => free (u,angle u,t u)) (extChartAt IM c).target :=
     smooth.comp arg (fun _ h => ⟨h,mem_univ _⟩)
-  refine (join₀.contDiff.comp_contDiffOn good).congr ?_
+  refine ((join₀).contDiff.comp_contDiffOn good).congr ?_
   intro u hu
   have read := freeMaterialPacket_on_history b «D» raw z m ρ sf θ d ds ε δ C code data.weight valid.weight_abs
     radius B spray q c data cols F₀ st valid carry rp rfl u (angle u)
