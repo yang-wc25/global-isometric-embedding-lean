@@ -54,7 +54,10 @@ theorem registered_pulse_lift_compact_bound (P : I → X → Real.Angle → V)
   have h₀ : HasFDerivAt (f i) (fderiv ℝ (f i) (x,t₀)) ((x,t)+Δ) := by rw [shift]; exact hd.hasFDerivAt
   have h₁ := h₀.comp (x,t) ((hasFDerivAt_id (x,t)).add_const Δ)
   have eqn : fderiv ℝ (f i) (x,t)=fderiv ℝ (f i) (x,t₀) := by
-    simpa only [Function.comp_def,same,ContinuousLinearMap.comp_id] using h₁.fderiv
+    have shifted : fderiv ℝ (fun a : X × ℝ => f i (a+Δ)) (x,t) = fderiv ℝ (f i) (x,t₀) := by
+      simpa only [Function.comp_def,id_eq,ContinuousLinearMap.comp_id] using h₁.fderiv
+    rw [same] at shifted
+    exact shifted
   change ‖fderiv ℝ (f i) (x,t)‖≤B
   rw [eqn]
   calc
@@ -90,7 +93,11 @@ theorem registered_earlier_pulse_scale_budget (P : I → X → Real.Angle → V)
   let g := fun t : X => (t,ψ t/r)
   have hβ₀ := ((hψ.contDiffAt (op.mem_nhds (inside hx))).differentiableAt (by simp)).hasFDerivAt.const_smul r⁻¹
   have hφ : HasFDerivAt (fun t => ψ t/r) β x := by
-    simpa only [β,smul_eq_mul,div_eq_mul_inv,mul_comm] using hβ₀
+    have scaled : (fun t : X => ψ t / r) = r⁻¹ • ψ := by
+      funext t
+      rw [Pi.smul_apply,smul_eq_mul,div_eq_mul_inv,mul_comm]
+    rw [scaled]
+    exact hβ₀
   have hg : HasFDerivAt g ((ContinuousLinearMap.id ℝ X).prod β) x := (hasFDerivAt_id x).prodMk hφ
   have hG : DifferentiableAt ℝ G (g x) :=
     ((smooth i).contDiffAt ((op.prod isOpen_univ).mem_nhds ⟨inside hx,mem_univ _⟩)).differentiableAt (by simp)
