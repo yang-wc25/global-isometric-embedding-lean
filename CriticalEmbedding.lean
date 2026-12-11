@@ -5619,5 +5619,71 @@ end MovingMenu
 
 end RegisteredTransportEnergy
 
+section PlacedTransport
+open MeasureTheory Endpoint.GaussianPrimary Endpoint.PrimaryGaussianTransport CriticalEmbedding.Phase1
+open scoped Classical
+set_option maxHeartbeats 2500000
+set_option backward.isDefEq.respectTransparency false
+
+variable {L : Type*} [Fintype L] {h : ℕ}
+  {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  {site : MixedPhysicalSite Key L n M} {idx : L} {point : M}
+  {tensor : S ≃ₗ[ℝ] SymmetricSquare X} {met : S ≃L[ℝ] StrongDual ℝ S} {H : Type*}
+  {law : H → ∀ k, Measure (NativeMarkSource 96 k)} {body : H → ∀ k, Set (NativeMarkSource 96 k)}
+  {r : ℝ} (room : OriginalSpatialSiteRoom (h:=h) site idx tensor met law body r point)
+  (part : X → ℝ) (regular : ContDiff ℝ ∞ part) (cc : HasCompactSupport part)
+  (inside : tsupport part ⊆ room.active)
+
+local notation "allocatedₜ" => room.allocatedNormal part regular cc inside
+local notation "coverₜ" => room.allocatedCover part regular cc inside
+
+/-- The original Haar sheet determines the name and both right columns.
+The transported receiver supplies a polynomial identity, without a new
+polarization or a choice of angle-dependent weights. -/
+theorem OriginalSpatialSiteRoom.energy_of_native_array (order : ℕ)
+    (B : SpatialGaussianFamily (site:=site) (i:=idx) coverₜ (Fin room.packet.count))
+    (a : Fin room.packet.count)
+    (labels : B.labels = (room.gaussian part regular cc inside order).labels)
+    (jac : ∀ z, B.jacobian a z = 1)
+    (centers : B.centers a = closure room.active)
+    (array : ∀ z : (allocatedₜ).domain, ∀ θ : room.packet.commonBody,
+      let sheet := room.packet.original a
+      let p := (z.val,sheet.offset z.val+room.packet.samplingRadius • (room.packet.key a θ).val)
+      let T := B.menu a
+      let m := T.mark θ (0,z.val)
+      let read := m.polynomial T.coordinate T.grade T.multi
+      m.frequency = sheet.frequency p ∧
+      m.damping = markHessianForm (sheet.angular.hessian p) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM ∧
+      m.weight = 1 ∧
+      ∀ y : X, ∀ l : Fin (criticalDim n),
+        (read m.realCoeff y l:ℂ) + Complex.I*(read m.imagCoeff y l:ℂ) =
+        ((-(allocatedₜ).groundVector z.val m.frequency (sheet.angular.right p 1)) l:ℂ) +
+          Complex.I*((allocatedₜ).groundVector z.val m.frequency (sheet.angular.right p 0) l:ℂ)) :
+    GaussianSourcePlan.EnergyAgreement (B.plan a) (B.measureData a) := by
+  let sheet := room.packet.original a
+  let key := fun (z : (allocatedₜ).domain) (θ : room.packet.commonBody) ↦
+    (z.val,sheet.offset z.val+room.packet.samplingRadius • (room.packet.key a θ).val)
+  apply B.energyOfTransportCarrier a (fun z θ ↦ sheet.angular.right (key z θ) 0)
+    (fun z θ ↦ sheet.angular.right (key z θ) 1)
+  · intro z
+    apply (B.plan a).tube.centers
+    rw [centers]
+    exact subset_closure z.property
+  · exact fun z θ ↦ (array z θ).2.2.2
+  · intro z θ
+    have old := room.packet.ground_packet_at a room.ground.smoothGate room.ground.gateSupport
+      room.ground.smoothCut room.ground.compactCut room.ground.unitCut z.val (room.subset z.property)
+      (room.ground.plateau z.val (subset_closure z.property)).eq_of_nhds θ
+    have name := old.2.2.2.2.2.2.2
+    have freq := (array z θ).1
+    have decay := (array z θ).2.1
+    have mass := (array z θ).2.2.1
+    rw [old.1,old.2.1,old.2.2.1] at name
+    dsimp only [key]
+    rw [labels,jac,freq,decay,mass]
+    exact name
+
+end PlacedTransport
+
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
