@@ -46,6 +46,7 @@ theorem smooth_at : ContDiffAt ℝ ∞ (transition H J) 0 := by
   have dt : ContDiffAt ℝ ∞ J.chart (H.chart.symm 0) := by
     rw [inverse_origin]
     exact J.to_smooth.contDiffAt (J.chart.open_source.mem_nhds J.center)
+  change ContDiffAt ℝ ∞ (J.chart ∘ H.chart.symm) (0 : Product F a)
   exact dt.comp 0 ds
 
 theorem inverse_germ : (transition J H) ∘ (transition H J) =ᶠ[𝓝 0] id := by
@@ -93,7 +94,8 @@ theorem zero_horizontal (same : SameZero F G a) :
   have hx : Tendsto (fun t : Tangent F a => H.chart.symm (t,0)) (𝓝 0) (𝓝 a) := by
     have h : Tendsto H.chart.symm (𝓝 (0 : Product F a)) (𝓝 a) := by
       simpa only [inverse_origin] using (H.chart.symm.continuousAt (target_origin H)).tendsto
-    exact h.comp hT.tendsto
+    have hcomp := h.comp hT.tendsto
+    exact hcomp
   have inside : ∀ᶠ t : Tangent F a in 𝓝 0,(t,(0:Y))∈H.chart.target :=
     hT.tendsto (H.chart.open_target.mem_nhds (target_origin H))
   filter_upwards [inside,hx same] with t ht hz
@@ -154,7 +156,13 @@ theorem normal_derivative (same : SameZero F G a) :
     HasFDerivAt (normalTransition H J) (normalEquiv H J same).toContinuousLinearMap 0 := by
   let R := normalRead (G := G) (a := a)
   let L := normalLift (F := F) (a := a)
-  exact R.hasFDerivAt.comp 0 ((derivative H J).comp 0 L.hasFDerivAt)
+  have atLift : HasFDerivAt (transition H J) (totalD H J) (L 0) := by
+    rw [map_zero]
+    exact derivative H J
+  have lifted : HasFDerivAt (transition H J ∘ L) ((totalD H J).comp L) 0 :=
+    atLift.comp 0 L.hasFDerivAt
+  change HasFDerivAt (R ∘ (transition H J ∘ L)) (R.comp ((totalD H J).comp L)) (0 : Y)
+  exact R.hasFDerivAt.comp 0 lifted
 
 theorem nonzero_germ (same : SameZero F G a) :
     ∃ r : ℝ,0<r ∧ ∀ y∈Metric.closedBall (0:Y) r,
