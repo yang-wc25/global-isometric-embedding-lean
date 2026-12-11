@@ -40097,6 +40097,123 @@ theorem ordinaryOffsetRemainder_local_jet (c : Model) (d b m : ℝ) (hd : 0 < d)
 
 end PureOrdinarySchwartzPrice
 
+section DoubleKernelEstimates
+
+open CriticalEmbedding.Convergence CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06
+open CriticalEmbedding.Endpoint CriticalEmbedding.Endpoint.PrimaryGaussianTransport
+
+private theorem ordinary_complex_factor_jet {J : ℕ} {width : {s : ℝ // 0 < s}}
+    {U Z : Set Model} (op : IsOpen U) (inside : Z ⊆ U)
+    (z : ℂ) {f : Model → ℂ} {C : ℝ} (paid : ForcingJet J width U Z f C) :
+    ForcingJet J width U Z (fun y ↦ z * f y) (‖z‖ * C) := by
+  let L := ContinuousLinearMap.mul ℝ ℂ z
+  have bound : ‖L‖ ≤ ‖z‖ :=
+    ((ContinuousLinearMap.mul ℝ ℂ).le_opNorm z).trans
+      (mul_le_of_le_one_left (norm_nonneg _) (ContinuousLinearMap.opNorm_mul_le ℝ ℂ))
+  exact (ForcingJet.linear op inside L paid).increase (mul_le_mul_of_nonneg_right bound paid.budget.2.1)
+
+private theorem ordinary_complex_product_jet {J : ℕ} {width : {s : ℝ // 0 < s}}
+    {U Z : Set Model} (op : IsOpen U) (inside : Z ⊆ U)
+    {f g : Model → ℂ} {C D₀ : ℝ} (hf : ForcingJet J width U Z f C) (hg : ForcingJet J width U Z g D₀) :
+    ForcingJet J width U Z (fun y ↦ f y * g y) ((2:ℝ)^J * C * D₀) :=
+  ForcingJet.bilinear op inside (ContinuousLinearMap.mul ℝ ℂ)
+    (ContinuousLinearMap.opNorm_mul_le ℝ ℂ) hf hg
+
+private theorem ordinary_complex_schwartz_jet (J : ℕ) (width : {s : ℝ // 0 < s})
+    (small : (width:ℝ) ≤ 1) (U Z : Set Model) (f : SchwartzMap Model ℂ) :
+    ForcingJet J width U Z f (ordinarySchwartzRectangle n J f) := by
+  have each (j : ℕ) (hj : j ≤ J) (y : Model) :
+      ‖iteratedFDeriv ℝ j (f : Model → ℂ) y‖ ≤ ordinarySchwartzRectangle n J f := by
+    have one : 1 ≤ 1 + ‖y‖ := le_add_of_nonneg_right (norm_nonneg y)
+    exact (le_mul_of_one_le_left (norm_nonneg _) (one_le_pow₀ one)).trans
+      (ordinary_rectangle_read J f y (Nat.zero_le J) hj).1
+  refine ⟨f.smooth'.contDiffOn,f.smooth'.contDiffOn.of_le (by simp),
+    (norm_nonneg _).trans (each 0 (Nat.zero_le J) 0),?_⟩
+  intro j hj y _
+  exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ width.property.le small)).trans (each j hj y)
+
+/-- Price all four profiles on a fixed test. The directional coefficient
+bounds are taken only on the selected convex offset set. The complementary
+projection term uses the cut drift directly and carries no inverse width. -/
+theorem MaterialHaarRoom.ordinaryDoubleKernelRemainder_fixed_jet
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Target}
+    {chart : OpenPartialHomeomorph M Model} {σ₁ : ℝ} {N₁ : NormalMeanChart Vg qFrame F₁ chart σ₁}
+    {yc : Model} (P : MaterialHaarRoom law body N₁ yc) (j : Fin P.count) (c : Model)
+    (t : body (P.sheet j) (P.arity j)) (q : (N₁.row c).ker) (d scale : ℝ)
+    (hd : 0 < d) (fit : d ≤ scale) (narrow : scale ≤ 1)
+    (A B : SchwartzMap Model ℂ) (a b : SchwartzMap Model (StrongDual ℝ Model)) (χ : Model → ℝ)
+    (J : ℕ) (width : {s : ℝ // 0 < s}) (small : (width:ℝ) ≤ 1)
+    {Ω U Z : Set Model} (op : IsOpen Ω) (ou : IsOpen U) (cv : Convex ℝ Z)
+    (compact : IsCompact Z) (base : 0 ∈ Z) (inside : Z ⊆ U) (maps : MapsTo (fun z ↦ c+d • z) U Ω)
+    (K Cχ Ccut Cdrift Chom Cgrad : ℝ) (hK : 0 ≤ K) :
+    let x := fun y : Model ↦ c+d • y
+    let field := P.original j
+    let pt := (c,field.offset c+P.samplingRadius • t.val)
+    let ξ := field.frequency pt
+    let β := field.angular.right pt
+    let test := fun y ↦ metricKernelProjection (N₁.metric (x y)) (N₁.row (x y)) q.val
+    let mask := fun y ↦ (χ (x y) : ℂ)
+    let cut := fun (s : ℝ) y ↦ (mixedStressCovector N₁.stress (fderiv ℝ χ (x y)) (β 0) (test y) : ℂ) +
+      Complex.I*(s : ℂ)*(mixedStressCovector N₁.stress (fderiv ℝ χ (x y)) (β 1) (test y) : ℂ)
+    let drift := fun (h : SchwartzMap Model (StrongDual ℝ Model)) y ↦
+      mask y * (mixedStressCovector N₁.stress ξ (h y) (test y-q.val) : ℂ)
+    let hom := fun (h : SchwartzMap Model (StrongDual ℝ Model)) y ↦
+      let e := fun u ↦ (InnerProductSpace.toDual ℝ Model).symm (h (d⁻¹ • (u-c)))
+      (homogeneousStress N₁.stress (F₁ ∘ (chart.symm : Model → M)) e (x y) (test y) : ℂ)
+    let grad := fun (h : SchwartzMap Model (StrongDual ℝ Model)) y ↦
+      (mixedStressCovector N₁.stress (fderiv ℝ χ (x y)) (h y) (test y) : ℂ)
+    let err := fun f ↦ (d/scale)*((n+2:ℕ):ℝ)*(1+|(2:ℝ)|)*(2:ℝ)^J*K*ordinarySchwartzRectangle n J f
+    let comm := fun f ↦ (2:ℝ)^J*ordinarySchwartzRectangle n J f*Ccut
+    let extra := ‖Complex.I*2‖ * Cdrift + ‖(d:ℂ)^2‖ * ((2:ℝ)^J*Cχ*Chom+Cgrad)
+    (∀ s : ℝ, s = 1 ∨ s = -1 →
+      let sy := P.ordinaryOffsetSymbols j c t q s
+      ContDiffOn ℝ ∞ sy.1 Ω ∧ (∀ i, ContDiffOn ℝ ∞ (sy.2.1 i) Ω) ∧ ContDiffOn ℝ ∞ sy.2.2 Ω ∧
+      OrdinaryOffsetCoefficientPriceOn c d Z scale J K sy.1 sy.2.1 sy.2.2) →
+    ForcingJet J width U Z mask Cχ →
+    (∀ s : ℝ, s = 1 ∨ s = -1 → ForcingJet J width U Z (cut s) Ccut) →
+    (∀ h, h = a ∨ h = b →
+      ForcingJet J width U Z (drift h) Cdrift ∧
+      ForcingJet J width U Z (hom h) Chom ∧ ForcingJet J width U Z (grad h) Cgrad) →
+    ForcingJet J width U Z (fun y ↦ P.ordinaryDoubleKernelRemainder j c y t q d A B a b χ)
+      ((2:ℝ)^J*Cχ*(err A+err B) + ‖(d:ℂ)‖*(comm A+comm B) + extra + ‖Complex.I‖*extra) := by
+  intro x field pt ξ β test mask cut drift hom grad err comm extra coefficients maskJet cutJet complement
+  let rem := fun (s : ℝ) (f : SchwartzMap Model ℂ) ↦
+    let sy := P.ordinaryOffsetSymbols j c t q s
+    ordinaryOffsetRemainder d 2 c sy.1 sy.2.1 sy.2.2 f
+  have priced (s : ℝ) (hs : s = 1 ∨ s = -1) (f : SchwartzMap Model ℂ) :
+      ForcingJet J width U Z (rem s f) (err f) := by
+    obtain ⟨smooth,dirs,conn,paid⟩ := coefficients s hs
+    exact ordinaryOffsetRemainder_local_jet c d scale 2 hd fit narrow J K hK _ _ _ op cv compact
+      base inside maps smooth dirs conn paid f width small
+  have cutPrice (s : ℝ) (hs : s = 1 ∨ s = -1) (f : SchwartzMap Model ℂ) :
+      ForcingJet J width U Z (fun y ↦ f y * cut s y) (comm f) :=
+    ordinary_complex_product_jet ou inside (ordinary_complex_schwartz_jet J width small U Z f) (cutJet s hs)
+  let aux := fun h y ↦ (Complex.I*2)*drift h y + (d:ℂ)^2*(mask y*hom h y+grad h y)
+  have auxPrice (h) (hh : h = a ∨ h = b) : ForcingJet J width U Z (aux h) extra := by
+    obtain ⟨ds,hs,gs⟩ := complement h hh
+    exact ForcingJet.add ou inside (ordinary_complex_factor_jet ou inside (Complex.I*2) ds)
+      (ordinary_complex_factor_jet ou inside ((d:ℂ)^2)
+        (ForcingJet.add ou inside (ordinary_complex_product_jet ou inside maskJet hs) gs))
+  have lead := ordinary_complex_product_jet ou inside maskJet
+    (ForcingJet.add ou inside (priced 1 (.inl rfl) A) (priced (-1) (.inr rfl) B))
+  have mid := ordinary_complex_factor_jet ou inside (d:ℂ)
+    (ForcingJet.add ou inside (cutPrice 1 (.inl rfl) A) (cutPrice (-1) (.inr rfl) B))
+  have whole := ForcingJet.add ou inside (ForcingJet.add ou inside
+    (ForcingJet.add ou inside lead mid) (auxPrice a (.inl rfl)))
+    (ordinary_complex_factor_jet ou inside Complex.I (auxPrice b (.inr rfl)))
+  apply ForcingJet.congr ou inside whole
+  intro y _
+  change P.ordinaryDoubleKernelRemainder j c y t q d A B a b χ =
+    mask y*(rem 1 A y+rem (-1) B y) + (d:ℂ)*(A y*cut 1 y+B y*cut (-1) y) + aux a y + Complex.I*aux b y
+  dsimp only [MaterialHaarRoom.ordinaryDoubleKernelRemainder,aux,mask,rem,cut,drift,hom,grad,test,x,field,pt,ξ,β]
+  ring
+
+#print axioms MaterialHaarRoom.ordinaryDoubleKernelRemainder_fixed_jet
+
+end DoubleKernelEstimates
+
+
 #print axioms material_divided_difference_prices
 #print axioms ordinaryOffsetRemainder_rectangle
 
