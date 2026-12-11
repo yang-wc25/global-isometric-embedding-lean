@@ -53,7 +53,7 @@ variable (c : M) (frame : ∀ x : M, Eu L ≃ₗᵢ[ℝ] normalSpace (I := I) f 
 
 def nativeFrameFourierRead (k : Fin 2) (w : Domain) : OldLine n → Eu L :=
   let a := w.2.2
-  let y := nativeOpenSlowPoint (I := I) c a
+  let y := nativeOpenSlowPoint (I := I) (n := n) c a
   fun j => (frame y.1).symm
     ⟨Spray (originalSprayRawDecode (OldLine n) N w.2.1) y j (nativeFiniteAccelerationRows z a j k),hn _ _ _ _⟩
 
@@ -74,8 +74,8 @@ private theorem nativeFrameExpansion {X : Type*} [NormedAddCommGroup X] [InnerPr
 /-- The physical axes need only be smooth on the material neighborhood
 where the carried frame was constructed. The codomain is the exact
 coordinate fiber in its registered residual columns. -/
-theorem nativeFrameFourierRead_smooth (k : Fin 2) (U : Set Marks) (hU : U⊆nativeOpenMarkDomain (I := I) c)
-    (W : Set M) (hW : ∀ a∈U, (nativeOpenSlowPoint (I := I) c a).1∈W)
+theorem nativeFrameFourierRead_smooth (k : Fin 2) (U : Set Marks) (hU : U⊆nativeOpenMarkDomain (I := I) (n := n) c)
+    (W : Set M) (hW : ∀ a∈U, (nativeOpenSlowPoint (I := I) (n := n) c a).1∈W)
     (hframe : ∀ i, ContMDiffOn I 𝓘(ℝ,Eu N) ∞
       (fun x => (frame x (EuclideanSpace.basisFun (Fin L) ℝ i)).val) W)
     (hf : ContMDiff I 𝓘(ℝ,Eu N) ∞ f) (hi : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ,Eu N) f x))
@@ -83,11 +83,11 @@ theorem nativeFrameFourierRead_smooth (k : Fin 2) (U : Set Marks) (hU : U⊆nati
     (hχ : ∀ i, ContMDiff ISlow 𝓘(ℝ) ∞ (χ i)) (hA : ∀ i, ContMDiff ISlow 𝓘(ℝ,Col) ∞ (A i)) :
     ContDiffOn ℝ ∞ (nativeFrameFourierRead z f R χ A hn c frame k) (univ ×ˢ (univ ×ˢ U)) := by
   let O : Set Domain := univ ×ˢ (univ ×ˢ U)
-  let y := fun w : Domain => nativeOpenSlowPoint (I := I) c w.2.2
+  let y := fun w : Domain => nativeOpenSlowPoint (I := I) (n := n) c w.2.2
   let raw := fun w : Domain => originalSprayRawDecode (OldLine n) N w.2.1
   let F := fun (w : Domain) (j : OldLine n) => Spray (raw w) (y w) j (nativeFiniteAccelerationRows z w.2.2 j k)
   have hy : ContMDiffOn 𝓘(ℝ,Domain) ISlow ∞ y O :=
-    (nativeOpenSlowPoint_smooth c).comp (contDiff_snd.comp contDiff_snd).contMDiff.contMDiffOn (fun _ hw => hU hw.2.2)
+    (nativeOpenSlowPoint_smooth (I := I) (n := n) c).comp (contDiff_snd.comp contDiff_snd).contMDiff.contMDiffOn (fun _ hw => hU hw.2.2)
   have hv : ContDiffOn ℝ ∞ F O :=
     (native_projected_spray_readings_smooth z c U hU Spray
       (native_reference_spray_contMDiff f R χ A hf hi hR hRs hχ hA) (ContinuousLinearMap.id ℝ (Eu N)) k).comp
@@ -108,8 +108,8 @@ theorem nativeFrameFourierRead_smooth (k : Fin 2) (U : Set Marks) (hU : U⊆nati
 moving weak coordinates as the primitive residual of the carried chart. -/
 theorem nativeFrameFourierRead_reference (u : Raw) (a : Marks) (k : Fin 2) (j : OldLine n) :
     nativeFrameFourierRead z f R χ A hn c frame k (0,u,a) j =
-      (frame (nativeOpenSlowPoint (I := I) c a).1).symm
-        ⟨Spray (originalSprayRawDecode (OldLine n) N u) (nativeOpenSlowPoint (I := I) c a) j
+      (frame (nativeOpenSlowPoint (I := I) (n := n) c a).1).symm
+        ⟨Spray (originalSprayRawDecode (OldLine n) N u) (nativeOpenSlowPoint (I := I) (n := n) c a) j
           (nativeFiniteAccelerationRows z a j k),hn _ _ _ _⟩ := rfl
 
 end CriticalEmbedding.SignedPencils.P03
