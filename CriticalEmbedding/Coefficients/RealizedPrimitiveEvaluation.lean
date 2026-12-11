@@ -21,7 +21,7 @@ variable {P Y B : Type} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimens
   {F : P → Y} {a : P} {O : Set P} (H : ResidualCoordinates F a O)
   (U : Set P) (good : ∀ p∈H.chart.source,p∈U ↔ (H.chart p).2≠0)
   (e : OpenPartialHomeomorph P B) (W : Set B) (G : Set W) (i : RadiusPair H)
-local notation "A" => Subtype.val (neighborhood H i)
+local notation "A" => ((neighborhood H i).val : Set P)
 local notation "V" => realized e W A
 variable (src : (neighborhood H i).val⊆e.source) (kept : MapsTo e (neighborhood H i).val W)
   («matches» : ∀ p∈(neighborhood H i).val,∀ h : e p∈W,((⟨e p,h⟩ : W)∈G ↔ p∈U))
@@ -45,9 +45,9 @@ def outward : Germ U G p₀ q where
   near := here
   continuousOn := by
     apply continuousOn_iff_continuous_domRestrict.mpr
-    let v : A → W := fun x => ⟨e x.val,kept x.property⟩
+    let v : ↥((neighborhood H i).val : Set P) → W := fun x => ⟨e x.val,kept x.property⟩
     have co : Continuous v := (e.continuousOn.comp_continuous continuous_subtype_val
-      (fun x => src x.property)).subtype_mk _
+      (fun x : ↥((neighborhood H i).val : Set P) => src x.property)).subtype_mk _
     have same : (A).domRestrict back=v := funext fun x =>
       Subtype.ext (out_val H e W i kept q x.val x.property)
     exact same.symm ▸ co
