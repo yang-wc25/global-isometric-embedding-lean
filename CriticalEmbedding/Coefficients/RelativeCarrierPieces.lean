@@ -104,7 +104,7 @@ theorem finite_pieces (q : Group G room r k) :
     let b := NestedCarrierResolution.liftAtom (𝟙 M) Γ s
     let z₀ := (RelativeSmallChains.fullProjection (localGood G room s.labels) k) (atom b)
     have e : localInsert G room s.labels k z₀=project G room r k (gen₀ s) := by
-      exact (localInsert_project G room s.labels k (atom b)).trans
+      exact (localInsert_project G room s.labels (k := k) (atom b)).trans
         (congrArg (project G room r k) (NestedCarrierResolution.attach_lift (𝟙 M) Γ s))
     rw [←e]
     simp only [L,LinearMap.sum_apply,LinearMap.comp_apply]
