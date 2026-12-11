@@ -39,7 +39,11 @@ theorem readingChange_continuousAt (cm : ContinuousAt M p) (cn : ContinuousAt N 
     ContinuousAt (readingChange M N) p := by
   have hi : ContinuousAt Ring.inverse (M p).det := by
     rw [unit,Matrix.det_one]
-    simpa only [Ring.inverse_eq_inv] using (continuousAt_inv₀ (one_ne_zero : (1:ℝ)≠0))
+    have hinv : (Ring.inverse : ℝ → ℝ) = Inv.inv := by
+      funext x
+      simp only [Ring.inverse_eq_inv]
+    rw [hinv]
+    exact continuousAt_inv₀ (one_ne_zero : (1:ℝ)≠0)
   exact matrixCLM.continuous.continuousAt.comp (cn.mul ((continuousAt_matrix_inv _ hi).comp cm))
 
 theorem eventually_invertible (cm : ContinuousAt M p) (unit : M p=1) : ∀ᶠ x in 𝓝 p,IsUnit (M x).det := by
@@ -145,6 +149,7 @@ theorem exists_equation_change (k : Mod) (valid : rec₁ k∈chartMarkTarget A b
     have test := congrFun (hp col) row
     change chartEquationEquiv A b j k K a₀ (equationSection A K (rec₁ k) (probes col)) row=_ at test
     rw [chartEquation_value] at test
+    change probes col (chartLeft b j k.2) (a₀ row : V) = _ at test
     change probes col (chartLeft b j k.2) (u k row)=_
     rw [← h₀ row]
     simpa only [Pi.single_apply,Matrix.one_apply,eq_comm] using test
@@ -159,7 +164,7 @@ theorem exists_equation_change (k : Mod) (valid : rec₁ k∈chartMarkTarget A b
   · intro i k'
     change probes i (chartLeft b j z.2) (u z k')=_
     rw [← hu k']
-    exact (chartEquation_value A b j z K a _ _).symm
+    exact (chartEquation_value A b j z K a (equationSection A K (rec₁ z) (probes i)) k').symm
   · intro i k'
     change probes i (chartLeft b' d'.pivot (sw z).2) (v z k')=_
     rw [← hv k']
