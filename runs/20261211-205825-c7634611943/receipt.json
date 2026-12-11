@@ -1,0 +1,65 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-48873820483",
+  "timestamp_utc": "2026-12-11T21:04:54Z",
+  "commit_sha": "12f1d15dc5ebfcf0eb5ff94e71e391628326ff92",
+  "worker_session": "gh-actions-48873820483",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=2 ram=7.7Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 1,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.EnergyPatchCostalkNaturality"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.energy_marked_determinant_change",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.energy_patch_costalk_change"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/EnergyPatchCostalkNaturality.lean": {
+      "bytes": 28198,
+      "git_blob_sha": "51e5d08e535dcc6b3b8c15af1664229a75da0626"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 388.46,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.EnergyPatchCostalkNaturality",
+      "exit_code": 0,
+      "duration_sec": 381.67,
+      "output_bytes": 1262558
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.64,
+      "output_bytes": 9872
+    }
+  ]
+}
