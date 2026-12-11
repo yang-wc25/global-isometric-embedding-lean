@@ -47,7 +47,7 @@ theorem entryTaylor_degree (a : EuclideanSpace ℝ «ι» → ℂ) (z : Euclidea
   intro word _
   apply (totalDegree_mul _ _).trans
   rw [totalDegree_C,zero_add]
-  simpa only [totalDegree_X,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,mul_one]
+  simpa [totalDegree_X]
     using totalDegree_finsetProd Finset.univ (fun l : Fin k => (X (word l) : Pol «ι»))
 
 /-- Multiplication by a matrix of polynomial coefficients. -/
@@ -212,14 +212,17 @@ theorem higherStress_degree (m : ℝ) (H : Matrix «ι» «ι» ℂ) (z : Euclid
     (direction : «ι» → EuclideanSpace ℝ «ι» → Matrix κ ν ℂ) (k : ℕ) (f : Col «ι» ν)
     {d : ℕ} (hf : RowDegree d f) :
     RowDegree (k+2+d) (higherStress m H z carrier connection direction k f) := by
-  apply rowDegree_add (rowDegree_add (polyApply_degree _ (matrixTaylor_degree ..) hf) _) _
+  unfold higherStress
+  refine rowDegree_add (rowDegree_add
+    (polyApply_degree _ (matrixTaylor_degree m (fun y => Complex.I • carrier y) z (k+2)) hf) ?_) ?_
   · intro a
     simp only [Finset.sum_apply]
     apply totalDegree_finsetSum_le
     intro i _
-    exact (polyApply_degree _ (matrixTaylor_degree ..) (fun j => envelopeRow_degree m H i (hf j)) a).trans
+    exact (polyApply_degree _ (matrixTaylor_degree m (direction i) z (k+1))
+      (f:=fun j => envelopeRow m H i (f j)) (fun j => envelopeRow_degree m H i (hf j)) a).trans
       (by omega)
-  · exact rowDegree_mono (polyApply_degree _ (matrixTaylor_degree ..) hf) (by omega)
+  · exact rowDegree_mono (polyApply_degree _ (matrixTaylor_degree m connection z k) hf) (by omega)
 
 /-- A scalar polynomial multiplying a fixed cotangent or output column. -/
 def rankOne {a : Type*} (v : a → ℂ) (r : Pol «ι») : Col «ι» a := fun j => C (v j)*r
@@ -231,7 +234,7 @@ theorem apply_rankOne (M : Matrix κ ν ℂ) (v : ν → ℂ) (r : Pol «ι») :
 
 theorem rankOne_degree {a : Type*} (v : a → ℂ) (r : Pol «ι») : RowDegree r.totalDegree (rankOne v r) := by
   intro j
-  simpa only [totalDegree_C,zero_add] using totalDegree_mul (C (v j) : Pol «ι») r
+  simpa only [rankOne,totalDegree_C,zero_add] using totalDegree_mul (C (v j) : Pol «ι») r
 
 private theorem rankOne_zero {a : Type*} (r : Pol «ι») : rankOne (0:a → ℂ) r = 0 := by
   funext i
@@ -256,7 +259,7 @@ def firstStress (m : ℝ) (spatial direction : «ι» → Matrix κ ν ℂ) (H :
     (f : Col «ι» ν) : Col «ι» κ :=
   let t : ℂ := Real.sqrt (2*m)
   (∑ i, (C (Complex.I*t⁻¹)*X i) • polyApply (constMatrix (drift spatial direction H i)) f) +
-    ∑ i, C t • polyApply (constMatrix (direction i)) (fun j => pderiv i (f j))
+    ∑ i, (C t : Pol «ι») • polyApply (constMatrix (direction i)) (fun j => pderiv i (f j))
 
 theorem firstStress_add (m : ℝ) (spatial direction : «ι» → Matrix κ ν ℂ) (H : Matrix «ι» «ι» ℂ)
     (f g : Col «ι» ν) :
@@ -271,6 +274,7 @@ theorem firstStress_add (m : ℝ) (spatial direction : «ι» → Matrix κ ν �
 theorem firstStress_degree (m : ℝ) (spatial direction : «ι» → Matrix κ ν ℂ) (H : Matrix «ι» «ι» ℂ)
     {f : Col «ι» ν} {d : ℕ} (hf : RowDegree d f) :
     RowDegree (1+d) (firstStress m spatial direction H f) := by
+  unfold firstStress
   apply rowDegree_add
   · intro a
     simp only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul]
@@ -286,7 +290,8 @@ theorem firstStress_degree (m : ℝ) (spatial direction : «ι» → Matrix κ �
     intro i _
     apply (totalDegree_mul _ _).trans
     rw [totalDegree_C,zero_add]
-    exact (constMatrix_degree _ (fun j => (derivative_degree i (f j)).trans (hf j)) a).trans (by omega)
+    exact (constMatrix_degree (direction i) (f:=fun j => pderiv i (f j))
+      (fun j => (derivative_degree i (f j)).trans (hf j)) a).trans (by omega)
 
 /-- Project the first operator on a rank-one polynomial covector.
 The order-zero-in-derivatives and order-one-in-derivatives coefficients
@@ -333,12 +338,13 @@ theorem firstStress_null (m : ℝ) (spatial direction : «ι» → Matrix κ ν 
       gaussianPolynomialDerivative m ((L*symbolColumns direction B) a) r := by
   rw [firstStress_rankOne,firstCoefficient_left spatial direction B L H sym interp]
   simp only [Matrix.zero_apply,map_zero,zero_mul,Finset.sum_const_zero,zero_add]
-  change _ = C (Real.sqrt (2*m):ℂ)*(∑ i, C ((L*symbolColumns direction B) a i)*pderiv i r)
-  rw [Finset.mul_sum]
+  change _ = (Real.sqrt (2*m):ℂ) • (∑ i, C ((L*symbolColumns direction B) a i)*pderiv i r)
+  rw [MvPolynomial.smul_eq_C_mul,Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i _
   ring
 
+set_option maxHeartbeats 900000 in
 /-- In a whitened real chart the conjugate polarization has the opposite
 Gaussian creation operator. The order-zero coefficient is the difference
 H−conj H = 2mi I. -/
@@ -354,21 +360,24 @@ theorem firstStress_conjugate (m : ℝ) (hm : 0<m) (spatial direction : «ι» �
   let t : ℂ := Real.sqrt (2*m)
   have tne : t ≠ 0 := Complex.ofReal_ne_zero.mpr (Real.sqrt_pos.mpr (by positivity)).ne'
   have sq : t*t=2*(m:ℂ) := by
-    exact_mod_cast Real.mul_self_sqrt (show 0≤2*m by positivity)
+    dsimp only [t]
+    rw [← Complex.ofReal_mul, Real.mul_self_sqrt (show 0 ≤ 2*m by positivity)]
+    push_cast <;> rfl
   have scalar (z : ℂ) : (2*(m:ℂ)*Complex.I*z)*(Complex.I*t⁻¹) = -(t*z) := by
     calc
       _ = (t*t)*(Complex.I*Complex.I)*z*t⁻¹ := by rw [sq]; ring
       _ = _ := by rw [Complex.I_mul_I]; field_simp [tne] <;> ring
   rw [firstStress_rankOne]
   simp only [slope,chirp]
-  change _ = -(C t * ∑ i,C (conj (U i a))*polynomialCreation i r)
+  change _ = -(t • ∑ i,C (conj (U i a))*polynomialCreation i r)
+  rw [MvPolynomial.smul_eq_C_mul]
   rw [Finset.mul_sum,← Finset.sum_neg_distrib,← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
   intro i _
-  have rec := congrArg (fun z : ℂ => (C z : Pol «ι»)) (scalar (conj (U i a)))
-  simp only [map_mul,map_neg] at rec
+  have hscalar := congrArg (fun z : ℂ => (C z : Pol «ι»)) (scalar (conj (U i a)))
+  simp only [map_mul,map_neg] at hscalar
   unfold polynomialCreation
-  linear_combination (X i*r)*rec
+  linear_combination (X i*r)*hscalar
 
 def conjugateMatrix {a b : Type*} (A : Matrix a b ℂ) : Matrix a b ℂ := fun i j => conj (A i j)
 
@@ -448,7 +457,7 @@ theorem stressOperators_degree (m : ℝ) (H : Matrix «ι» «ι» ℂ) (z : Euc
     {d : ℕ} {f : Col «ι» ν} (hf : RowDegree d f) :
     RowDegree (k+d) (stressOperators m H z carrier connection direction k f) := by
   match k with
-  | 0 => simpa only [Nat.zero_add] using constMatrix_degree (Complex.I • carrier z) hf
+  | 0 => simpa only [stressOperators,Nat.zero_add] using constMatrix_degree (Complex.I • carrier z) hf
   | 1 => exact firstStress_degree _ _ _ _ hf
   | k+2 => exact higherStress_degree _ _ _ _ _ _ _ _ hf
 
@@ -592,6 +601,7 @@ private theorem advance_transport (P : ℕ → Col «ι» ν → Col «ι» κ) 
 imaginary Hessian is expressed in a real whitened chart. All spectral
 denominators are bought up to one finite degree before running the
 recursion. None of its equations is an input. -/
+set_option maxHeartbeats 1000000 in
 theorem actual_stress_transport_coefficients [DecidableEq «ι»] (S : ℕ) (m : ℝ) (hm : 0<m)
     (H : Matrix «ι» «ι» ℂ) (z : EuclideanSpace ℝ «ι»)
     (carrier connection : EuclideanSpace ℝ «ι» → Matrix κ ν ℂ)
@@ -615,7 +625,14 @@ theorem actual_stress_transport_coefficients [DecidableEq «ι»] (S : ℕ) (m :
       coeffs.length=j+1 ∧ GradedCoefficients coeffs ∧ CoefficientsVanish P coeffs ∧
         polyApply (constMatrix L) (coefficientRow P 1 coeffs)=0 := by
   intro T A M U P rL rT rA rM sym imag interp null completeRows pos reserve
-  have conjug := conjugate_drift_of_interpolation m T A L H B rL rT rA sym imag interp
+  let dec₀ := (inferInstance : DecidableEq «ι»)
+  have imagAll : ∀ inst : DecidableEq «ι», letI := inst; H-conjugateMatrix H=(2*(m:ℂ)*Complex.I) • (1:Matrix «ι» «ι» ℂ) := by
+    intro inst
+    have ei : inst = dec₀ := Subsingleton.elim _ _
+    subst inst
+    exact imag
+  have conjug := conjugate_drift_of_interpolation m T A L H B rL rT rA sym
+    (imagAll (fun a b => Classical.propDecidable (a = b))) interp
   have barNull : carrier z *ᵥ (fun i => conj (B i))=0 := by
     funext a
     have e := congrArg conj (congrFun null a)
@@ -647,7 +664,7 @@ theorem actual_stress_transport_coefficients [DecidableEq «ι»] (S : ℕ) (m :
   | succ j ih =>
     intro small
     obtain ⟨len,grade,old,paid⟩ := ih (by omega)
-    refine ⟨transportCoefficients_length ..,?_⟩
+    refine ⟨transportCoefficients_length P M L B m U (j+1) R,?_⟩
     apply advance_transport P M L B m hm U
       (fun k d f hf => stressOperators_degree _ _ _ _ _ _ k hf) rfl linearFirst completeRows
       zeroB zeroBar pos read _ (by rw [len]; omega) _ R sectionEq grade old paid
@@ -789,9 +806,11 @@ theorem physicalKernelSymbol_fderiv_real (j : W ≃ₗ[ℝ] SymmetricSquare X₀
       (InnerProductSpace.toDual ℝ X₀ (EuclideanSpace.basisFun (Fin n) ℝ i)) (rows y a)) z) :
     conj (fderiv ℝ (fun y => physicalKernelSymbol j rows ξ y a i) z v) =
       fderiv ℝ (fun y => physicalKernelSymbol j rows ξ y a i) z v := by
-  have h := Complex.ofRealCLM.hasFDerivAt.comp z reg.hasFDerivAt
-  change conj (fderiv ℝ (Complex.ofRealCLM ∘ _) z v) = fderiv ℝ (Complex.ofRealCLM ∘ _) z v
-  rw [h.fderiv]
+  let r : X₀ → ℝ := fun y => mixedStressCovector j ξ
+    (InnerProductSpace.toDual ℝ X₀ (EuclideanSpace.basisFun (Fin n) ℝ i)) (rows y a)
+  have hr : DifferentiableAt ℝ r z := reg
+  have eqf : (fun y => physicalKernelSymbol j rows ξ y a i) = Complex.ofRealCLM ∘ r := rfl
+  rw [eqf, (Complex.ofRealCLM.hasFDerivAt.comp z hr.hasFDerivAt).fderiv]
   exact Complex.conj_ofReal _
 
 /-- Finite transport on the actual stress pencil. The equations are
@@ -860,7 +879,7 @@ theorem frechetTaylor_eq_ray {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
   simp only [Finset.prod_const,Finset.card_univ,Fintype.card_fin] at scale
   rw [scale]
   simp only [rayCoefficient,Complex.real_smul,Complex.ofReal_pow]
-  ring
+  ring_nf <;> rfl
 
 /-- A width-independent upper bound for the *divided* difference of an
 actual stress-matrix entry, requiring its last raw derivative only on
@@ -902,7 +921,7 @@ theorem matrixTaylor_eval (m : ℝ) (q : EuclideanSpace ℝ «ι» → Matrix κ
   change _ = (k.factorial:ℝ)⁻¹ • L (fun _ => (Real.sqrt (2*m))⁻¹ • x)
   rw [scale]
   simp only [Complex.real_smul,Complex.ofReal_inv,Complex.ofReal_pow,Complex.ofReal_natCast]
-  ring
+  ring_nf <;> rfl
 
 /-- Physical matrix entries inherit the native buffer price at every
 nonconstant order. Both the derivative segment and all subtracted terms
@@ -950,13 +969,12 @@ theorem pivotComplement_spec (probe : Matrix τ κ ℂ) (cols : Matrix ν τ ℂ
   let A := M*cols
   let H := probe*M*cols
   have hinj : Function.Injective H.mulVec := Matrix.mulVec_injective_iff_isUnit.mpr
-    (Matrix.isUnit_iff_isUnit_det.mpr unit)
+    ((Matrix.isUnit_iff_isUnit_det H).mpr unit)
   have inj : Function.Injective A.mulVecLin := by
     intro u v huv
     apply hinj
-    change (probe*M*cols)*ᵥu=(probe*M*cols)*ᵥv
-    rw [Matrix.mul_assoc,← Matrix.mulVec_mulVec,← Matrix.mulVec_mulVec]
-    exact congrArg (probe *ᵥ ·) huv
+    have e : probe *ᵥ ((M*cols) *ᵥ u) = probe *ᵥ ((M*cols) *ᵥ v) := congrArg (probe *ᵥ ·) huv
+    simpa only [H, Matrix.mul_assoc, ← Matrix.mulVec_mulVec] using e
   have subset : A.mulVecLin.range ≤ M.mulVecLin.range := by
     rintro y ⟨v,rfl⟩
     exact ⟨cols*ᵥv,Matrix.mulVec_mulVec ..⟩
@@ -966,9 +984,12 @@ theorem pivotComplement_spec (probe : Matrix τ κ ℂ) (cols : Matrix ν τ ℂ
   rw [← eqRange] at hy
   obtain ⟨v,rfl⟩ := hy
   have h : H⁻¹ *ᵥ (probe *ᵥ (A *ᵥ v))=v := by
-    change (probe*M*cols)⁻¹ *ᵥ (probe *ᵥ ((M*cols)*ᵥv))=v
-    rw [Matrix.mulVec_mulVec,← Matrix.mul_assoc,Matrix.mulVec_mulVec,
-      Matrix.nonsing_inv_mul _ unit,Matrix.one_mulVec]
+    have hp : probe * A = H := (Matrix.mul_assoc probe M cols).symm
+    calc
+      H⁻¹ *ᵥ (probe *ᵥ (A *ᵥ v)) = H⁻¹ *ᵥ ((probe*A) *ᵥ v) :=
+        congrArg (H⁻¹ *ᵥ ·) (Matrix.mulVec_mulVec ..)
+      _ = (H⁻¹ * H) *ᵥ v := by rw [hp, Matrix.mulVec_mulVec]
+      _ = v := by rw [Matrix.nonsing_inv_mul H unit, Matrix.one_mulVec]
   change M *ᵥ ((cols*H⁻¹*probe)*ᵥ (A*ᵥv))=A*ᵥv
   rw [← Matrix.mulVec_mulVec,← Matrix.mulVec_mulVec,h]
   exact Matrix.mulVec_mulVec .. 
@@ -988,6 +1009,7 @@ private theorem pivot_det_smooth {A : Z → Matrix τ τ ℂ}
   simp only [Matrix.det_apply']
   fun_prop
 
+set_option maxHeartbeats 900000 in
 /-- The right inverse used by the coefficient recursion is differentiable
 on the whole nonvanishing pivot, including where different singular values
 of the rectangular symbol happen to coincide. -/
@@ -997,20 +1019,23 @@ theorem pivotComplement_smooth (probe : Matrix τ κ ℂ) (cols : Matrix ν τ �
     ContDiffOn ℝ ∞ (fun z => pivotComplement probe cols (M z) i a) Ω := by
   let A := fun z => probe*M z*cols
   have mat (r s : τ) : ContDiffOn ℝ ∞ (fun z => A z r s) Ω :=
-    matrix_entry_product (matrix_entry_product (fun _ _ => contDiffOn_const) smooth)
+    matrix_entry_product (A := fun z => probe * M z) (B := fun _ : Z => cols)
+      (matrix_entry_product (A := fun _ : Z => probe) (B := M) (fun _ _ => contDiffOn_const) smooth)
       (fun _ _ => contDiffOn_const) r s
   have inv (r s : τ) : ContDiffOn ℝ ∞ (fun z => (A z)⁻¹ r s) Ω := by
     have adj : ContDiffOn ℝ ∞ (fun z => (A z).adjugate r s) Ω := by
       simp only [Matrix.adjugate_apply]
-      apply pivot_det_smooth
+      apply pivot_det_smooth (A := fun z => (A z).updateRow s (Pi.single r 1))
       intro t u
       by_cases h : t=s
       · subst t; simp only [Matrix.updateRow_self]; fun_prop
       · simp only [Matrix.updateRow_ne h]; exact mat t u
     simp only [Matrix.inv_def,Ring.inverse_eq_inv',Matrix.smul_apply,smul_eq_mul]
     exact ((pivot_det_smooth mat).inv unit).mul adj
-  exact matrix_entry_product (matrix_entry_product (fun _ _ => contDiffOn_const) inv)
-    (fun _ _ => contDiffOn_const) i a
+  change ContDiffOn ℝ ∞ (fun z => (cols * (A z)⁻¹ * probe) i a) Ω
+  exact matrix_entry_product (A := fun z => cols * (A z)⁻¹) (B := fun _ : Z => probe)
+    (matrix_entry_product (A := fun _ : Z => cols) (B := fun z => (A z)⁻¹)
+      (fun _ _ => contDiffOn_const) inv) (fun _ _ => contDiffOn_const) i a
 
 end FixedMinor
 
@@ -1048,7 +1073,7 @@ def normalizeHistory (b : ℂ) : List (Col «ι» ν) → List (Col «ι» ν)
   | v::vs => (b^vs.length • v)::normalizeHistory b vs
 
 @[simp] theorem normalizeHistory_length (b : ℂ) (vs : List (Col «ι» ν)) :
-    (normalizeHistory b vs).length=vs.length := by induction vs <;> simp [normalizeHistory,*]
+    (normalizeHistory b vs).length=vs.length := by induction vs <;> simp [normalizeHistory, *]
 
 /-- The positive-order operators acting on normalized data carry bᵏ⁻¹.
 In particular P₁ has no buffer denominator. -/
@@ -1058,7 +1083,7 @@ def normalizedOperator (b : ℂ) (P : ℕ → Col «ι» ν → Col «ι» κ) (
 /-- The common power of a complete Cauchy diagonal, before either
 inverse is applied. Only nonnegative powers occur, even for empty lists. -/
 theorem normalized_coefficientRow (P : ℕ → Col «ι» ν → Col «ι» κ)
-    (scale : ∀ k a f,P k (a • f)=a • P k f) (b : ℂ)
+    (scale : ∀ (k : ℕ) (a : ℂ) (f : Col «ι» ν), P k (a • f) = a • P k f) (b : ℂ)
     (s : ℕ) (hs : 0<s) (vs : List (Col «ι» ν)) :
     coefficientRow (normalizedOperator b P) s (normalizeHistory b vs) =
       b^(s+vs.length-2) • coefficientRow P s vs := by
@@ -1083,7 +1108,7 @@ def normalizedParts (Q : ℕ → Col «ι» ν → Col «ι» κ) (R : Matrix ν
   (image,b • image+(rankOne B pair.1+rankOne (fun i => conj (B i)) pair.2))
 
 theorem normalizedParts_eq_raw (P : ℕ → Col «ι» ν → Col «ι» κ)
-    (scale : ∀ k a f,P k (a • f)=a • P k f) (R : Matrix ν κ ℂ)
+    (scale : ∀ (k : ℕ) (a : ℂ) (f : Col «ι» ν), P k (a • f) = a • P k f) (R : Matrix ν κ ℂ)
     (M : Matrix κ ν ℂ) (L : Matrix (Fin 2) κ ℂ) (B : ν → ℂ)
     (m : ℝ) (U : Matrix «ι» (Fin 2) ℂ) (b : ℂ) (vs : List (Col «ι» ν)) (nonempty : 0<vs.length) :
     let paid := normalizedParts (normalizedOperator b P) R L B m U b (normalizeHistory b vs)
@@ -1125,10 +1150,10 @@ def normalizedCoefficients (Q : ℕ → Col «ι» ν → Col «ι» κ) (R : Ma
 
 @[simp] theorem normalizedCoefficients_length (Q : ℕ → Col «ι» ν → Col «ι» κ) (R : Matrix ν κ ℂ)
     (L : Matrix (Fin 2) κ ℂ) (B : ν → ℂ) (m : ℝ) (U : Matrix «ι» (Fin 2) ℂ) (b : ℂ) (j : ℕ) :
-    (normalizedCoefficients Q R L B m U b j).length=j+1 := by induction j <;> simp [normalizedCoefficients,*]
+    (normalizedCoefficients Q R L B m U b j).length=j+1 := by induction j <;> simp [normalizedCoefficients, *]
 
 theorem normalizedCoefficients_eq_raw (P : ℕ → Col «ι» ν → Col «ι» κ)
-    (scale : ∀ k a f,P k (a • f)=a • P k f) (R : Matrix ν κ ℂ) (M : Matrix κ ν ℂ)
+    (scale : ∀ (k : ℕ) (a : ℂ) (f : Col «ι» ν), P k (a • f) = a • P k f) (R : Matrix ν κ ℂ) (M : Matrix κ ν ℂ)
     (L : Matrix (Fin 2) κ ℂ) (B : ν → ℂ) (m : ℝ) (U : Matrix «ι» (Fin 2) ℂ) (b : ℂ) (j : ℕ) :
     normalizedCoefficients (normalizedOperator b P) R L B m U b j =
       normalizeHistory b (transportCoefficients P M L B m U j R) := by
@@ -1194,7 +1219,7 @@ private theorem smoothCol_matrix {M : Z → Matrix κ ν ℂ} (hm : ∀ r i,Cont
   intro a
   apply SmoothCoefficientsOn.sum
   intro i hi
-  simpa only [smul_eq_C_mul] using SmoothCoefficientsOn.scale (hm a i) (hf i)
+  simpa only [constMatrix,smul_eq_C_mul] using SmoothCoefficientsOn.scale (hm a i) (hf i)
 
 private theorem smoothCol_rankOne {v : Z → ν → ℂ} (hv : ∀ i,ContDiffOn ℝ ∞ (fun z => v z i) Ω)
     {r : Z → Pol «ι»} (hr : SmoothCoefficientsOn Ω r) :
@@ -1226,7 +1251,7 @@ def materialCoefficients (Q : Z → ℕ → Col «ι» ν → Col «ι» κ) (R 
 
 @[simp] theorem materialCoefficients_length (Q : Z → ℕ → Col «ι» ν → Col «ι» κ) (R : Z → Matrix ν κ ℂ)
     (L : Z → Matrix (Fin 2) κ ℂ) (B : Z → ν → ℂ) (m : ℝ) (U : Z → Matrix «ι» (Fin 2) ℂ) (b : Z → ℂ) (j : ℕ) :
-    (materialCoefficients Q R L B m U b j).length=j+1 := by induction j <;> simp [materialCoefficients,*]
+    (materialCoefficients Q R L B m U b j).length=j+1 := by induction j <;> simp [materialCoefficients, *]
 
 theorem materialCoefficients_eval (Q : Z → ℕ → Col «ι» ν → Col «ι» κ) (R : Z → Matrix ν κ ℂ)
     (L : Z → Matrix (Fin 2) κ ℂ) (B : Z → ν → ℂ) (m : ℝ) (U : Z → Matrix «ι» (Fin 2) ℂ) (b : Z → ℂ)
@@ -1455,8 +1480,13 @@ theorem observedTail_three_matrices (m : ℝ) (d : {r:ℝ // 0<r}) (H : Matrix �
   have hg k : G k=cg k+delta*G (k+1) := matrixTail_mulVec m d d.property.ne' conn z x k f a
   have coeff (k : ℕ) : eval y (P k f a)=shiftedCoefficient ca cv cg k := by
     match k with
-    | 0 => simp only [P,stressOperators,shiftedCoefficient,ca,polyApply,constMatrix,Matrix.mulVec,dotProduct,
-        map_sum,map_mul,eval_C,zeroTaylor_eval]
+    | 0 =>
+      simp only [P,stressOperators,shiftedCoefficient,ca,polyApply,constMatrix,Matrix.mulVec,dotProduct,
+        map_sum,map_mul,eval_C]
+      apply Finset.sum_congr rfl
+      intro j _
+      dsimp only [y]
+      rw [zeroTaylor_eval m (fun p => Complex.I • car p) z x a j]
     | 1 => exact firstStress_observer m H z x car dir reg f a
     | k+2 => simp only [P,stressOperators,higherStress,shiftedCoefficient,ca,cv,cg,e,
         Pi.add_apply,Finset.sum_apply,map_add,map_sum]
@@ -1489,7 +1519,7 @@ theorem matrixTail_of_segment (m : ℝ) (q : X₀ → Matrix κ ν ℂ) (z x : X
   cases k with
   | zero =>
     have atx := (raw a j 1 (by simp)).2
-    simpa only [one_smul,norm_iteratedFDeriv_zero,matrixTail_zero,pow_zero,mul_one,smul_smul,v] using atx
+    simpa only [one_mul,one_smul,norm_iteratedFDeriv_zero,matrixTail_zero,pow_zero,mul_one,smul_smul,v] using atx
   | succ k =>
     have bound := matrixTail_price m q z x a j d b k beta cost
       (fun t ht => (raw a j t ht).1) (fun t ht => (raw a j t ht).2)
@@ -1571,7 +1601,8 @@ theorem observedTail_native_bound (m : ℝ) (d b : {r:ℝ // 0<r}) (small : (d:�
         abs_of_pos d.property]
       simp only [max_eq_left (Nat.zero_le 1),Nat.zero_sub,pow_add,pow_one] at hG
       calc
-        _ ≤ (b:ℝ)^j*((b:ℝ)*‖G 0‖) := by gcongr
+        _ ≤ (b:ℝ)^j*((b:ℝ)*‖G 0‖) := mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_right small (norm_nonneg _)) (pow_nonneg b.property.le _)
         _ = ((b:ℝ)*(b:ℝ)^j)*‖G 0‖ := by ring
         _ ≤ _ := hG
     · simpa only [g,if_neg h,max_eq_right (Nat.one_le_iff_ne_zero.mpr h)] using hG
@@ -1616,7 +1647,7 @@ theorem polynomial_box_price («D» : ℕ) (f : Pol «ι») (degree : f.totalDeg
       have bound := (le_totalDegree he).trans degree
       rwa [Finsupp.sum_fintype _ _ (fun _ => rfl)] at bound
     calc
-      _ ≤ ∏ i,(1+‖x‖)^e i := Finset.prod_le_prod (fun _ _ => norm_nonneg _) (fun i _ => by
+      _ ≤ ∏ i,(1+‖x‖)^e i := Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) (fun i _ => by
         rw [norm_pow,Complex.norm_real]
         exact pow_le_pow_left₀ (norm_nonneg _) ((PiLp.norm_apply_le x i).trans (by linarith)) _)
       _ = (1+‖x‖)^(∑ i,e i) := (Finset.prod_pow_eq_pow_sum ..)
@@ -1629,7 +1660,6 @@ theorem polynomial_box_price («D» : ℕ) (f : Pol «ι») (degree : f.totalDeg
       simp only [Finset.sum_const,nsmul_eq_mul]
       rw [← mul_assoc]
       gcongr
-      exact_mod_cast card
 
 variable {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] {Ω : Set Z}
 
@@ -1677,7 +1707,9 @@ theorem compact_polynomial_column_price (K : Set Z) (compact : IsCompact K)
   let p : Fin data.length := ⟨i,hi⟩
   have h (a : Option «ι») (hd : (raw f a j z).totalDegree≤«D»+1) :=
     polynomial_box_price («D»+1) (raw f a j z) hd A pos (fun v => by
-      simpa only [p,eq,fee] using cap (p,a,j,v) z hz) x
+      have hget : data[p] = f := eq
+      rw [← hget]
+      exact cap (p,a,j,v) z hz) x
   exact ⟨h none ((degree j).trans (Nat.le_succ _)),
     fun t => h (some t) (envelopeRow_degree m (H z) t (degree j))⟩
 
@@ -1749,7 +1781,7 @@ theorem finite_observer_stress_price (S : ℕ) (m : ℝ) (H : Matrix «ι» «ι
   rw [exactRow]
   simp only [norm_mul,norm_pow,norm_div,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg w.property,
     abs_of_pos d.property,abs_of_pos b.property]
-  have pos : 0≤(w:ℝ)*((d:ℝ)/(b:ℝ))^S := by positivity
+  have pos : 0≤(w:ℝ)*((d:ℝ)/(b:ℝ))^S := mul_nonneg w.property (pow_nonneg (div_nonneg d.property.le b.property.le) _)
   apply mul_le_mul_of_nonneg_left _ pos
   change (b:ℝ)^S*(d:ℝ)*‖tailValue tails 1 vs‖ ≤ _
   calc
@@ -1773,7 +1805,7 @@ def materialStressOperator (m : ℝ) (H : Matrix «ι» «ι» ℂ) (drift₁ di
   | 1 => fun f =>
     let t : ℂ := Real.sqrt (2*m)
     (∑ i,(C (Complex.I*t⁻¹)*X i) • polyApply (constMatrix (drift₁ i)) f)+
-      ∑ i,C t • polyApply (constMatrix (dir₁ i)) (fun j => pderiv i (f j))
+      ∑ i,(C t : Pol «ι») • polyApply (constMatrix (dir₁ i)) (fun j => pderiv i (f j))
   | s+2 => fun f => polyApply (a s) f+(∑ i,polyApply (v s i) (fun j => envelopeRow m H i (f j)))+polyApply (g s) f
 
 /-- On every physical member of the table, the material operator is
@@ -1794,7 +1826,7 @@ theorem materialStressOperator_physical (m : ℝ) (H : Matrix «ι» «ι» ℂ)
   | 1 => simp only [normalizedOperator,Nat.sub_self,pow_zero,one_smul]; rfl
   | s+2 =>
     simp only [materialStressOperator,normalizedOperator,stressOperators,higherStress,
-      Nat.add_sub_cancel,polyApply,Matrix.smul_mulVec,Finset.smul_sum,smul_add]
+      show s+2-1=s+1 by omega,polyApply,Matrix.smul_mulVec,Finset.smul_sum,smul_add]
 
 private theorem smoothCol_polyApply {A : Z → Matrix κ ν (Pol «ι»)}
     (hA : ∀ a i,SmoothCoefficientsOn K (fun z => A z a i))
@@ -1815,8 +1847,9 @@ theorem materialStressOperator_smooth (m : ℝ) (H : Z → Matrix «ι» «ι» 
     (k : ℕ) (hk : k≤N) (f : Z → Col «ι» ν) (hf : SmoothColumnOn K f) :
     SmoothColumnOn K (fun z => materialStressOperator m (H z) («D» z) (V z) (A z) (G z) (T z) k (f z)) := by
   match k with
-  | 0 => exact smoothCol_zero
+  | 0 => exact smoothCol_zero (Ω := K) («ι» := «ι») (ν := κ)
   | 1 =>
+    simp only [materialStressOperator]
     apply smoothCol_add
     · intro a
       simp only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul]
@@ -1829,6 +1862,7 @@ theorem materialStressOperator_smooth (m : ℝ) (H : Z → Matrix «ι» «ι» 
       intro i _
       exact (SmoothCoefficientsOn.const _).mul (smoothCol_matrix (hV i) (fun j => (hf j).partialDerivative i) a)
   | s+2 =>
+    simp only [materialStressOperator]
     apply smoothCol_add (smoothCol_add (smoothCol_polyApply (hA s hk) hf) _) (smoothCol_polyApply (hG s hk) hf)
     intro a
     simp only [Finset.sum_apply]
@@ -1939,7 +1973,7 @@ theorem prepaid_chirped_stress_price (S : ℕ) (m : ℝ) (H : Matrix «ι» «ι
       ((w:ℝ)*((d:ℝ)/(b:ℝ))^S)*((d:ℝ)*(S+1)*
         (((Fintype.card «ι»:ℝ)+2)*(Fintype.card ν:ℝ))*(C₀*(1+‖Y‖)^(S+1)*F)) := by
   intro P M vs Y y F material amplitude grade canceled ca di ga
-  have length : vs.length=S+1 := transportCoefficients_length ..
+  have length : vs.length=S+1 := transportCoefficients_length P M L B m U S R
   have eq := normalizedCoefficients_congr Q (normalizedOperator ((b:ℝ):ℂ) P) R L B m U ((b:ℝ):ℂ) S material
   rw [normalizedCoefficients_eq_raw P (fun k a f => stressOperators_scale m H z car conn dir k a f) R M] at eq
   have waves f (mem : f ∈ normalizeHistory ((b:ℝ):ℂ) vs) :
@@ -1994,7 +2028,7 @@ private theorem atJet_identity (J : ℕ) (x : X₀) :
   match k with
   | 0 => simp only [norm_iteratedFDeriv_zero]; linarith
   | 1 =>
-    rw [norm_iteratedFDeriv_one,fderiv_id]
+    rw [norm_iteratedFDeriv_one,fderiv_fun_id]
     exact ContinuousLinearMap.norm_id_le.trans (by linarith [norm_nonneg x])
   | k+2 =>
     have constant : fderiv ℝ (id : X₀ → X₀) = fun _ => ContinuousLinearMap.id ℝ X₀ :=
@@ -2013,11 +2047,14 @@ private theorem atJet_linear {V W : Type*} [NormedAddCommGroup V] [NormedSpace �
   (ForcingJet.linear isOpen_univ (subset_univ _) L h).increase
     (mul_le_of_le_one_left h.budget.2.1 one)
 
+set_option maxHeartbeats 1000000 in
 private theorem atJet_operator {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [NormedAddCommGroup W] [NormedSpace ℝ W] {J : ℕ} {x : X₀} {A : X₀ → V →L[ℝ] W}
     {f : X₀ → V} {C F : ℝ} (a : SpatialObserverJet J x A C) (v : SpatialObserverJet J x f F) :
     SpatialObserverJet J x (fun y => A y (f y)) ((2:ℝ)^J*C*F) :=
-  ForcingJet.bilinear isOpen_univ (subset_univ _) (ContinuousLinearMap.id ℝ _) ContinuousLinearMap.norm_id_le a v
+  ForcingJet.bilinear (V := V →L[ℝ] W) (P := V) (Q := W) (f := A) (v := f)
+    isOpen_univ (subset_univ _) (ContinuousLinearMap.id ℝ (V →L[ℝ] W))
+    ContinuousLinearMap.norm_id_le a v
 
 /-- Successively apply the tensor to its k actual arguments. This proves
 the polynomial-in-direction loss for all J spatial derivatives with
@@ -2037,10 +2074,14 @@ theorem spatial_diagonal_jet {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ
     change T y _ = T y 0
     exact congrArg (T y) (Subsingleton.elim _ _)
   | succ s ih =>
-    let curry := (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (s+1) => X₀) V).toContinuousLinearEquiv.toContinuousLinearMap
-    have one : ‖curry‖≤1 :=
-      (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (s+1) => X₀) V).toLinearIsometry.norm_toContinuousLinearMap_le
-    have curried := atJet_operator (atJet_linear curry one tp) vp
+    let curry := continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (s+1) => X₀) V
+    obtain ⟨tReg,tC,tBound⟩ := (atJet_iff ..).1 tp
+    have transformed : SpatialObserverJet J x (curry ∘ T) C := by
+      apply (atJet_iff ..).2
+      refine ⟨curry.toContinuousLinearEquiv.contDiff.comp tReg,tC,?_⟩
+      intro k hk
+      exact (curry.norm_iteratedFDeriv_comp_left T x k).le.trans (tBound k hk)
+    have curried := atJet_operator transformed vp
     have evaluated := ih (fun y => curry (T y) (v y)) curried
     apply ForcingJet.congr isOpen_univ (subset_univ _) (evaluated.increase (le_of_eq (by rw [pow_succ]; ring)))
     intro y _
@@ -2054,7 +2095,7 @@ actual affine dilation t*d*l. Their only raw demand is order s+k at
 z+t*d*l*x. -/
 theorem affine_source_tensor_jet {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (J s beta : ℕ) (q : X₀ → V) (sq : ContDiff ℝ ∞ q) (z x : X₀)
-    (d b : Pos) (small : (d:ℝ)≤b) (l t : ℝ) (ht : t ∈ Icc 0 1) (C : ℝ) (hC : 0≤C)
+    (d b : Pos) (small : (d:ℝ)≤b) (l t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) (C : ℝ) (hC : 0≤C)
     (raw : ∀ k≤J,(b:ℝ)^(beta+k)*‖iteratedFDeriv ℝ (s+k) q (z+(t*(d:ℝ)*l) • x)‖≤C) :
     SpatialObserverJet J x (fun y => (b:ℝ)^beta • iteratedFDeriv ℝ s q (z+(t*(d:ℝ)*l) • y))
       (C*(max 1 |l|)^J) := by
@@ -2096,7 +2137,7 @@ private abbrev RayParameter := Icc (0:ℝ) 1
 private def segmentLaw : Measure RayParameter := Measure.comap Subtype.val volume
 
 private theorem segmentLaw_mass : segmentLaw univ=1 := by
-  rw [segmentLaw,Measure.comap_subtype_coe_apply measurableSet_Icc,Set.image_univ,Subtype.range_coe,
+  rw [segmentLaw,comap_subtype_coe_apply measurableSet_Icc,Set.image_univ,Subtype.range_coe,
     Real.volume_Icc]
   norm_num
 
@@ -2201,7 +2242,7 @@ theorem matrixTail_eq_spatial_integral (m : ℝ) (q : X₀ → Matrix κ ν ℂ)
     change (1-t)^k • T (fun _ => (d:ℝ) • v)=_
     rw [e,smul_comm]
     dsimp only [T,F,spatialRayIntegrand,v]
-    simp only [smul_smul,mul_assoc]
+    simp only [smul_smul,mul_assoc] <;> rfl
   simp_rw [scale] at line
   rw [intervalIntegral.integral_smul,frechetTaylor_eq_ray] at line
   simp only [matrixTail,observedTail,matrixTaylor_eval]
@@ -2209,6 +2250,7 @@ theorem matrixTail_eq_spatial_integral (m : ℝ) (q : X₀ → Matrix κ ν ℂ)
   change (((d:ℝ):ℂ)^(k+1))⁻¹ * (g (z+(d:ℝ) • v) -
     ∑ i ∈ Finset.range (k+1),((d:ℝ):ℂ)^i*rayCoefficient g z v i) = _
   rw [line,add_sub_cancel_left]
+  change _ = (k.factorial:ℝ)⁻¹ • ∫ t in (0:ℝ)..1, F (t,x)
   simp only [Complex.real_smul,Complex.ofReal_pow]
   field_simp [Complex.ofReal_ne_zero.mpr d.property.ne'] <;> ring
 
@@ -2271,10 +2313,13 @@ theorem matrixTail_spatial_jet (m : ℝ) (q : X₀ → Matrix κ ν ℂ) (z x : 
     have fee := (atJet_realScale (k.factorial:ℝ)⁻¹ mean).increase (mul_le_of_le_one_left nonneg one)
     apply ForcingJet.congr isOpen_univ (subset_univ _) fee
     intro y _
-    rw [matrixTail_eq_spatial_integral m q z y d k a j (fun _ _ => sq.contDiffAt.of_le (by simp))]
-    change (b:ℝ)^beta • ((k.factorial:ℝ)⁻¹ • _) =
-      (k.factorial:ℝ)⁻¹ • (∫ t in (0:ℝ)..1,(b:ℝ)^beta • spatialRayIntegrand k g z d l (t,y))
-    rw [intervalIntegral.integral_smul,smul_comm]
+    calc
+      _ = (b:ℝ)^beta • ((k.factorial:ℝ)⁻¹ • ∫ t in (0:ℝ)..1, spatialRayIntegrand k g z d l (t,y)) :=
+        congrArg (fun w : ℂ => (b:ℝ)^beta • w)
+          (matrixTail_eq_spatial_integral m q z y d k a j (fun _ _ => sq.contDiffAt.of_le (by simp)))
+      _ = _ := by
+        change _ = (k.factorial:ℝ)⁻¹ • (∫ t in (0:ℝ)..1, (b:ℝ)^beta • spatialRayIntegrand k g z d l (t,y))
+        rw [intervalIntegral.integral_smul,smul_comm]
 
 private theorem atJet_mul {J : ℕ} {x : X₀} {f g : X₀ → ℂ} {C «D» : ℝ}
     (a : SpatialObserverJet J x f C) (b : SpatialObserverJet J x g «D») :
@@ -2298,7 +2343,7 @@ private theorem atJet_mulVec {J : ℕ} {x : X₀} (a : κ) (M : X₀ → Matrix 
   apply ForcingJet.congr isOpen_univ (subset_univ _) sum
   intro y _
   simp only [Matrix.mulVec,dotProduct,Complex.real_smul,Complex.ofReal_pow,pow_add,Finset.mul_sum]
-  exact Finset.sum_congr rfl fun t _ => by ring
+  exact Finset.sum_congr rfl fun t _ => by simp only [Complex.ofReal_mul,Complex.ofReal_pow] <;> ring
 
 /-- The segment seminorm of one physical matrix. The free differential
 order h is a spatial observation order, independent of the order k that
@@ -2380,7 +2425,7 @@ theorem observedTail_spatial_jet (m : ℝ) (d b : Pos) (small : (d:ℝ)≤b)
       intro y _
       simp only [g,if_pos rfl,Nat.zero_add,Nat.zero_sub,max_eq_left (Nat.zero_le 1),pow_add,pow_one,
         Complex.real_smul,Complex.ofReal_mul,Complex.ofReal_div,Complex.ofReal_pow]
-      field_simp [Complex.ofReal_ne_zero.mpr b.property.ne'] <;> ring
+      field_simp [Complex.ofReal_ne_zero.mpr b.property.ne'] <;> ring <;> simp
     · simpa only [g,if_neg h,max_eq_right (Nat.one_le_iff_ne_zero.mpr h)] using pg
   have sum := ForcingJet.add isOpen_univ (subset_univ _)
     (ForcingJet.add isOpen_univ (subset_univ _) pa pd) paidG
@@ -2407,8 +2452,9 @@ private theorem spatial_coordinate (J : ℕ) (x : X₀) (i : Fin n) :
   have one : ‖L‖≤1 := by
     apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
     intro y
-    simpa only [L,ContinuousLinearMap.comp_apply,Complex.ofRealCLM_apply,Complex.norm_real,one_mul]
-      using (PiLp.norm_apply_le y i)
+    change ‖(y i:ℂ)‖ ≤ 1 * ‖y‖
+    rw [Complex.norm_real, one_mul]
+    exact PiLp.norm_apply_le y i
   exact atJet_linear L one (atJet_identity J x)
 
 /-- Every spatial derivative of a polynomial is estimated using the original
@@ -2471,17 +2517,18 @@ theorem polynomial_box_spatial_jet (J «D» : ℕ) (x : X₀) (f : Pol (Fin n)) 
       (mul_nonneg (zero_le_one.trans aone) hc)
   have h := ForcingJet.sum isOpen_univ (subset_univ _) f.support
     (fun e (y : X₀) => f.coeff e*∏ i,(y i:ℂ)^e i) (fun _ => U) each
-  apply ForcingJet.congr isOpen_univ (subset_univ _) (h.increase ?_)
-  · simp only [Finset.sum_const,nsmul_eq_mul]
+  have price : (∑ _e ∈ f.support,U) ≤
+      (Fintype.card (Fin n → Fin («D»+1)):ℝ)*(2:ℝ)^(J*(n+1+«D»))*fee*(1+‖x‖)^«D» := by
+    rw [Finset.sum_const,nsmul_eq_mul]
     calc
-      _ ≤ (Fintype.card (Fin n → Fin («D»+1)):ℝ)*U :=
+      (f.support.card:ℝ)*U ≤ (Fintype.card (Fin n → Fin («D»+1)):ℝ)*U :=
         mul_le_mul_of_nonneg_right (by exact_mod_cast size) pu
       _ = _ := by
-        dsimp [U,B,W,A]
-        simp only [Nat.mul_add,Nat.mul_one,pow_add,pow_mul,mul_pow]
-        ring
-  · intro y _
-    exact eval_eq' _ _
+        dsimp only [U,B,W,A]
+        simp only [Nat.mul_add,Nat.mul_one,pow_add,pow_mul,mul_pow] <;> ring
+  apply ForcingJet.congr isOpen_univ (subset_univ _) (h.increase price)
+  intro y _
+  exact eval_eq' _ _
 
 /-- The list consists of the actual material polynomials. A single compact
 coefficient price buys the spatial jet of each scaled covector and its
@@ -2528,7 +2575,9 @@ theorem compact_column_spatial_jet {Z : Type*} [NormedAddCommGroup Z] [NormedSpa
   let p : Fin data.length := ⟨i,hi⟩
   have cap (a : Option (Fin n)) (hd : (row f a j z).totalDegree≤«D»+1) :=
     polynomial_box_spatial_jet J («D»+1) x (row f a j z) hd A ha (fun v => by
-      simpa only [p,e,cost] using each (p,a,j,v) z hz)
+      have hget : data[p] = f := e
+      rw [← hget]
+      exact each (p,a,j,v) z hz)
   exact ⟨cap none ((grade j).trans (Nat.le_succ _)),fun i => cap (some i) (envelopeRow_degree m (H z) i (grade j))⟩
 
 /-- Assemble every Cauchy diagonal on its own b power before returning
@@ -2576,7 +2625,8 @@ theorem finite_stress_spatial_jet (J S : ℕ) (m : ℝ) (H : Matrix (Fin n) (Fin
           (fun y => (b:ℝ)^rest.length • eval (fun t => (y t:ℂ)) (envelopeRow m H i (f j))) F := by
         apply ForcingJet.congr isOpen_univ (subset_univ _) ((p j).2 i)
         intro y _
-        simp only [Pi.smul_apply,envelopeRow_scale,smul_eq_C_mul,map_mul,eval_C,r,Complex.real_smul,Complex.ofReal_pow]
+        simp only [Pi.smul_apply,envelopeRow_scale]
+        simp only [smul_eq_C_mul,map_mul,eval_C,r,Complex.real_smul,Complex.ofReal_pow]
       have h := observedTail_spatial_jet m d b small H z x car conn dir reg J S s rest.length hs C F hc hf f
         (ca s hs) (di s hs) (ga s hs) ap ep a
       change SpatialObserverJet J x (fun y => (b:ℝ)^(s+rest.length) • tails y (s+1) f) «D» at h
@@ -2592,6 +2642,8 @@ theorem finite_stress_spatial_jet (J S : ℕ) (m : ℝ) (H : Matrix (Fin n) (Fin
   apply ForcingJet.congr isOpen_univ (subset_univ _) (h.increase (le_of_eq (by
     rw [abs_of_nonneg ps,len,Nat.cast_add,Nat.cast_one]; dsimp only [scalar]; ring)))
   intro y _
+  change ((w:ℝ):ℂ)*waveValue ((d:ℝ):ℂ) (fun f => observedStress m d H z y car conn dir f a) vs =
+    scalar • ((b:ℝ)^S • tailValue (tails y) 1 vs)
   rw [observedStress_factor S m d.property b.property w H z y car conn dir vs len cancel a]
   simp only [scalar,Complex.real_smul,Complex.ofReal_mul,Complex.ofReal_div,Complex.ofReal_pow]
   change _ = _ * (_ * tailValue (tails y) 1 vs)
@@ -2626,7 +2678,8 @@ private theorem spatial_raw_switch (m : ℝ) (z x : X₀) (d b : Pos) (J k beta 
   intro a j
   refine ⟨sB a j,?_⟩
   intro t ht h hh
-  have eq := (same t ht).fun_comp (fun M => M a j)
+  have eq : (fun y => B y a j) =ᶠ[𝓝 (z+(t*(d:ℝ)*(Real.sqrt (2*m))⁻¹) • x)] (fun y => A y a j) :=
+    (same t ht).fun_comp (fun M => M a j)
   rw [(eq.iteratedFDeriv ℝ (k+h)).eq_of_nhds]
   exact raw a j t ht h hh
 
@@ -2649,7 +2702,9 @@ private theorem stressOperators_germ (m : ℝ) (H : Matrix (Fin n) (Fin n) ℂ) 
     funext i a j
     rw [show fderiv ℝ (fun y => C y a j) z=fderiv ℝ (fun y => C' y a j) z from
       (c.fun_comp (fun M => M a j)).fderiv_eq]
-  have car := fun k => matrixTaylor_germ m z k _ _ (c.fun_comp (fun M => Complex.I • M))
+  have car (k : ℕ) : matrixTaylor m (fun y => Complex.I • C y) z k =
+      matrixTaylor m (fun y => Complex.I • C' y) z k :=
+    matrixTaylor_germ m z k _ _ (c.fun_comp (fun M => Complex.I • M))
   have dir := fun k i => matrixTaylor_germ m z k _ _ (ds i)
   have gamma := fun k => matrixTaylor_germ m z k _ _ g
   funext k
@@ -2680,7 +2735,7 @@ theorem exists_segment_matrix_extension (m : ℝ) (z x : X₀) (d : Pos) (O : Se
   intro y
   by_cases active : y ∈ tsupport θ
   · exact regular.contDiffAt.smul (sq.contDiffAt (op.mem_nhds (supported active)))
-  · apply contDiffAt_const.congr_of_eventuallyEq
+  · apply (contDiffAt_const (c := (0:ℂ))).congr_of_eventuallyEq
     filter_upwards [notMem_tsupport_iff_eventuallyEq.mp active] with u hu
     simp only [show θ u=0 from hu,zero_smul,Pi.zero_apply]
 
@@ -2743,7 +2798,8 @@ theorem local_wave_physical_jet (J S : ℕ) (m : ℝ) (H : Matrix (Fin n) (Fin n
   have physical := spatial_jet_in_physical_coordinates q₀ u L v _ _ h k hk
   have atx : z+((d:ℝ)*l) • x ∈ V := by simpa only [one_mul] using spine 1 (by simp)
   have t : Tendsto (fun y : X₀ => z+((d:ℝ)*l) • (q₀+L y)) (𝓝 u) (𝓝 (z+((d:ℝ)*l) • x)) :=
-    (continuous_const.add ((continuous_const.add L.continuous).const_smul _)).continuousAt
+    (show Continuous (fun y : X₀ => z+((d:ℝ)*l) • (q₀+L y)) from
+      continuous_const.add ((continuous_const.add L.continuous).const_smul ((d:ℝ)*l))).continuousAt
   have same : (fun y => ((w:ℝ):ℂ)*waveValue ((d:ℝ):ℂ) (fun f => observedStress m d H z (q₀+L y) car conn dir f a) vs) =ᶠ[𝓝 u]
       (fun y => ((w:ℝ):ℂ)*waveValue ((d:ℝ):ℂ) (fun f => observedStress m d H z (q₀+L y)
         (cutM car) (cutM conn) (fun i => cutM (dir i)) f a) vs) := by
@@ -2816,7 +2872,7 @@ theorem prepaid_chirped_spatial_stress (J S : ℕ) (m : ℝ) (H : Matrix (Fin n)
       (fun f => observedStress m d H z (q₀+A y) car conn dir f a) vs) u‖ ≤
       (max 1 ((v:ℝ)*‖A‖))^J*(((w:ℝ)*((d:ℝ)/(b:ℝ))^S)*((d:ℝ)*(S+1)*fee)) := by
   intro P M vs x l F V fee material amplitude grade cancel track ca di ga
-  have len : vs.length=S+1 := transportCoefficients_length ..
+  have len : vs.length=S+1 := transportCoefficients_length P M L B m U S R
   have eq := normalizedCoefficients_congr Q (normalizedOperator ((b:ℝ):ℂ) P) R L B m U ((b:ℝ):ℂ) S material
   rw [normalizedCoefficients_eq_raw P (fun k a f => stressOperators_scale m H z car conn dir k a f) R M] at eq
   apply local_wave_physical_jet J S m H z u q₀ A v d b small w O op car conn dir sc sg sd C₀ F hc
