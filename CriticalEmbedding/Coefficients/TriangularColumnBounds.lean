@@ -1,5 +1,5 @@
-import CriticalEmbedding.Coefficients.LeadingColumnComparison
-import CriticalEmbedding.Coefficients.RelativeVerticalTruncation
+import CriticalEmbedding.Coefficients.NestedThomTargetLifts
+import CriticalEmbedding.Coefficients.RelativeVerticalNormalization
 
 /-! The map on a chain supported through horizontal column r has its
 highest component in that same column. The concrete source and target
@@ -11,6 +11,75 @@ set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.NestedThomTargetLifts
 open CategoryTheory Function NestedCarrierResolution NestedNormalFlags NestedFlagHomotopies
 open scoped Classical BigOperators
+
+section Columns
+
+open RelativeCarrierResolution
+variable {M : TopCat.{0}} (G : Set M) {I : Type} [Preorder I] (room : I →o Set M)
+local notation "gridD" => CarrierGrid.differential (columnGrid G room)
+
+/-- A chain belongs to the vertical truncation precisely when neither
+the chain nor its actual boundary has an entry in the deleted rows. -/
+theorem aboveFloor_iff_clear_boundary (c : ℕ) (z : CarrierGrid.Grid (columnGrid G room)) :
+    AboveFloor G room c z ↔ Clear G room c z ∧ Clear G room c (gridD z) := by
+  constructor
+  · rintro ⟨below,cycles⟩
+    refine ⟨below,?_⟩
+    intro r k hk
+    change RelativeCarrierResolution.horizontal G room r k (z (r+1) k)+((-1:ℤ)^r) • RelativeCarrierResolution.vertical G room r k (z r (k+1))=0
+    rw [below (r+1) k hk,map_zero,zero_add]
+    rcases Nat.eq_or_lt_of_le (show k+1≤c from hk) with eq|lt
+    · subst c
+      rw [show RelativeCarrierResolution.vertical G room r k (z r (k+1))=0 from cycles r,smul_zero]
+    · rw [below r (k+1) lt,map_zero,smul_zero]
+  · exact fun h => ⟨h.1,cycle_at_floor G room c z h.1 h.2⟩
+
+private def clearRows (c : ℕ) : Submodule ℤ (CarrierGrid.Grid (columnGrid G room)) where
+  carrier := {z | Clear G room c z}
+  zero_mem' := fun _ _ _ => rfl
+  add_mem' {x y} hx hy := by
+    intro r k h
+    change x r k + y r k = 0
+    rw [hx r k h,hy r k h,add_zero]
+  smul_mem' m x hx := by
+    intro r k h
+    change m • x r k = 0
+    rw [hx r k h,smul_zero]
+
+/-- Restrict the original diagonal to the largest subcomplex supported
+in vertical degrees at least c. Keep the floor-cycle predicate as the
+carrier so that both projections of an element remain literal. -/
+abbrev columnAt (c n : ℕ) : Submodule ℤ (RelativeCarrierResolution.diagonal G room (c+n)) where
+  carrier := {z | AboveFloor G room c z.val}
+  zero_mem' := by
+    apply (aboveFloor_iff_clear_boundary G room c 0).mpr
+    rw [map_zero]
+    exact ⟨(clearRows G room c).zero_mem,(clearRows G room c).zero_mem⟩
+  add_mem' {x y} hx hy := by
+    let U := clearRows G room c
+    have a := (aboveFloor_iff_clear_boundary G room c x.val).mp hx
+    have b := (aboveFloor_iff_clear_boundary G room c y.val).mp hy
+    apply (aboveFloor_iff_clear_boundary G room c (x.val+y.val)).mpr
+    rw [map_add]
+    exact ⟨U.add_mem a.1 b.1,U.add_mem a.2 b.2⟩
+  smul_mem' m x hx := by
+    let U := clearRows G room c
+    have a := (aboveFloor_iff_clear_boundary G room c x.val).mp hx
+    apply (aboveFloor_iff_clear_boundary G room c (m • x.val)).mpr
+    rw [map_smul]
+    exact ⟨U.smul_mem m a.1,U.smul_mem m a.2⟩
+
+/-- The unmodified differential restricts because its square vanishes. -/
+abbrev columnBoundary (c n : ℕ) : columnAt G room c (n+1) →ₗ[ℤ] columnAt G room c n :=
+  ((RelativeCarrierResolution.boundary G room (c+n)).comp
+    (columnAt G room c (n+1)).subtype).codRestrict _ (by
+      intro z
+      have h := (aboveFloor_iff_clear_boundary G room c z.val.val).mp z.property
+      apply (aboveFloor_iff_clear_boundary G room c (gridD z.val.val)).mpr
+      rw [CarrierGrid.differential_squared]
+      exact ⟨h.2,fun _ _ _ => rfl⟩)
+
+end Columns
 
 def BelowRow {C : ℕ → ℕ → Type*} [∀ r k,Zero (C r k)] (b : ℕ) (z : ∀ r k,C r k) : Prop :=
   ∀ r k,b≤r → z r k=0
@@ -37,15 +106,8 @@ local notation "Sv" => verticalD τ N
 local notation "Tv" => RelativeCarrierResolution.vertical G R
 local notation "B" => RelativeCarrierResolution.columnGrid G R
 local notation "diagS" => diagonal τ N
-local notation "diagT" => RelativeCarrierResolution.cutAt G R c
+local notation "diagT" => columnAt G R c
 variable (A : NestedFlagHomotopies.System τ G N c)
-
-/-- The lift constructed just from the floor condition is exactly the
-map into the canonical truncated column, including its module structure. -/
-theorem cutValue_eq_codRestrict (n : ℕ) :
-    (cutValue τ G N A n : diagonal τ N n →ₗ[ℤ] RelativeCarrierResolution.cutAt G (rooms τ N) c n) =
-      (targetValue τ G N A n).codRestrict (RelativeCarrierResolution.cutAt G (rooms τ N) c n)
-        (targetValue_above τ G N A n) := rfl
 
 theorem cutValue_below {n b : ℕ} {z : diagS n} (h : BelowRow b z.val) :
     BelowRow b (cutValue τ G N A n z).val.val := by
@@ -118,7 +180,7 @@ theorem signedD_below {n b : ℕ} (q : diagS (n+1)) (h : BelowRow b q.val) :
   rw [h _ _ (by omega),h _ _ high,map_zero,map_zero,smul_zero,add_zero]
 
 theorem normalD_below {n b : ℕ} (q : diagT (n+1)) (h : BelowRow b q.val.val) :
-    BelowRow b (RelativeCarrierResolution.cutBoundary G R c n q).val.val := by
+    BelowRow b (columnBoundary G R c n q).val.val := by
   intro r j high
   change RelativeCarrierResolution.horizontal G R r j (q.val.val (r+1) j)+_ • Tv r j (q.val.val r (j+1))=0
   rw [h _ _ (by omega),h _ _ high,map_zero,map_zero,smul_zero,add_zero]
@@ -129,7 +191,7 @@ theorem signedD_read {n r : ℕ} (q : diagS (n+1)) (h : BelowRow (r+1) q.val) (k
   rw [h _ _ le_rfl,map_zero,zero_add]
 
 theorem normalD_read {n r : ℕ} (q : diagT (n+1)) (h : BelowRow (r+1) q.val.val) (k : ℕ) :
-    (RelativeCarrierResolution.cutBoundary G R c n q).val.val r k=((-1:ℤ)^r) • Tv r k (q.val.val r (k+1)) := by
+    (columnBoundary G R c n q).val.val r k=((-1:ℤ)^r) • Tv r k (q.val.val r (k+1)) := by
   change RelativeCarrierResolution.horizontal G R r k _+_ = _
   rw [h _ _ le_rfl,map_zero,zero_add]
 
