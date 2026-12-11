@@ -47,6 +47,7 @@ private theorem held_diagonal_material (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Fi
     f.gain C (registeredFundedPosition names i) y*f.modelWeight C (registeredFundedPosition names i) y)=_
   refine Fin.lastCases ?_ (fun a => ?_) i
   · have h := recipeTerminalFrame_pulse names data χ C inv point axes accel y
+    simp only [registeredFundedPosition, Fin.lastCases_last]
     change (if f.kind (recipePulseIndex names)=.ordinary then 1 else
       f.gain C (recipePulseIndex names) y*f.modelWeight C (recipePulseIndex names) y)=_
     rw [h.1,h.2.2]
