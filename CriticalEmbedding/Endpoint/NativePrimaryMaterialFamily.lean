@@ -250,12 +250,13 @@ theorem nativeTaylorMark_forward (q «D» : ℕ) {K Ω : Set Z} (T : NativeMater
         (if im then M.imagCoeff else M.realCoeff) y) =
       ∑ u : E,scale u*h^grade u.1.1*channelRead im (c u) := by
     unfold PolynomialMark.polynomial
-    rw [map_sum,← (Fintype.equivFin E).sum_comp]
+    rw [map_sum,← (Fintype.equivFin (NativeFrozenSlot J n «D» q)).sum_comp]
     apply Finset.sum_congr rfl
     intro u _
+    have off : ¬ (false = true) := by decide
     cases im <;>
-      simp only [M,globalNativeTaylorMark,nativeSlotGrade,nativeSlotPowers,Equiv.symm_apply_apply,atP,
-        map_smul,smul_eq_mul,ite_false,ite_true,channelRead,scale,frozenCoordinate,«π»,c,d,mul_assoc]
+      simp only [off,M,globalNativeTaylorMark,nativeSlotGrade,nativeSlotPowers,Equiv.symm_apply_apply,atP,
+        map_smul,smul_eq_mul,ite_false,ite_true,channelRead,scale,frozenCoordinate,«π»,c,d,mul_assoc] <;> rfl
   change ((«π» U:ℝ):ℂ)+Complex.I*((«π» V:ℝ):ℂ)=_
   rw [show «π» U=_ from channel false,show «π» V=_ from channel true]
   push_cast
