@@ -133,6 +133,16 @@ local notation "Eqs" basis:max pivot:max fr:max => spherePolynomialEquation (n :
   (lo := lo) (hi := hi) «D» raw z sf ds x s c b R centerEnergy basis pivot fr
 local notation "atRow" => originalReadAt x b lo hi s
 
+-- Resolve the product instances on a free sphere point before the
+-- residual charts and their dependent discriminant proofs enter the goal.
+set_option maxHeartbeats 5000000
+set_option synthInstance.maxHeartbeats 160000
+
+private abbrev sliceMarkSmooth (a : Sphere)
+    (g : (EnergyTangentProduct a.val × Pol) → Mod)
+    (U : Set (EnergyTangentProduct a.val × Pol)) : Prop :=
+  ContDiffOn ℝ ∞ g U
+
 /-- Both charts use the single common residual of the full sphere
 equation. All discriminant marks throughout the large chart are read
 by its one continuous projective-graph section. -/
@@ -151,7 +161,7 @@ structure EnergySliceProductCharts where
   source_good : ∀ p∈small.chart.source,p∈zeroG ↔ (small.chart p).2≠0
   target_good : ∀ p∈big.chart.source,p∈largeG ↔ (big.chart p).2≠0
   record : chartMark z.oldRows basis idx.pivot k=mark
-  mark_smooth : ContDiffOn ℝ ∞ germ.mark O
+  mark_smooth : sliceMarkSmooth (f := f) (x := x) (R := R) centerEnergy germ.mark O
   reads : ∀ p∈O,∀ otherMark : Mk,atMark (energyHemisphereFamily R (centerEnergy).val p.1) p.2 otherMark →
     otherMark=chartMark z.oldRows basis idx.pivot (germ.mark p)
   frame : Module.Basis (Fin (2*n-1)) ℝ (K mark.val.1)
