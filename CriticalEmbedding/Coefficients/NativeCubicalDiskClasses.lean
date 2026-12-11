@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeRelativeDiskClasses
+import CriticalEmbedding.Coefficients.NativeRelativeSimplexStraightening
 import Mathlib.Topology.Homotopy.HomotopyGroup
 
 /-! # Based homotopy classes of the original normalized singular cells
@@ -38,24 +39,32 @@ theorem continuous_prepend {k : ℕ} :
   apply continuous_pi
   intro i
   refine Fin.cases ?_ (fun j => ?_) i
-  · simpa only [Function.comp_apply,prepend_zero] using (continuous_subtype_val.comp
-      (continuous_fst : Continuous (Prod.fst : unitInterval × Dom (k+1) → _)))
-  · simpa only [Function.comp_apply,prepend_succ] using
-      (continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
-        ((StdSimplex.continuous_weights_apply ℝ j).comp continuous_snd)
+  · simp only [Function.comp_apply,prepend_zero]
+    exact continuous_subtype_val.comp continuous_fst
+  · simp only [Function.comp_apply,prepend_succ]
+    exact (continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
+      ((StdSimplex.continuous_weights_apply ℝ j).comp continuous_snd)
 
 def orderedCube : (k : ℕ) → C(Cubical k,Dom (k+1))
   | 0 => ContinuousMap.const _ (simplexOf (fun _ => (1:ℝ)) (by intros; norm_num) (by simp))
-  | k+1 => ⟨fun u => prependWeight (u 0) (orderedCube k (fun i => u i.succ)),
-      continuous_prepend.comp ((continuous_apply 0).prodMk ((orderedCube k).continuous.comp
-        (continuous_pi fun i => continuous_apply i.succ)))⟩
+  | k+1 =>
+    let hd : C(Cubical (k+1),unitInterval) := ⟨fun u => u 0,continuous_apply 0⟩
+    let tl : C(Cubical (k+1),Cubical k) :=
+      ⟨fun u i => u i.succ,continuous_pi fun i => continuous_apply i.succ⟩
+    let ins : C(unitInterval × Dom (k+1),Dom (k+2)) :=
+      ⟨fun p => prependWeight p.1 p.2,continuous_prepend⟩
+    ins.comp (hd.prodMk ((orderedCube k).comp tl))
+
+private theorem orderedCube_succ_apply (k : ℕ) (u : Cubical (k+1)) :
+    orderedCube (k+1) u=prependWeight (u 0) (orderedCube k (fun i => u i.succ)) := by
+  rw [orderedCube] <;> rfl
 
 theorem orderedCube_zero_head (k : ℕ) (u : Cubical (k+1)) :
-    (orderedCube (k+1) u).weights 0=(u 0:ℝ) := prepend_zero _ _
+    (orderedCube (k+1) u).weights 0=(u 0:ℝ) := by rw [orderedCube_succ_apply,prepend_zero]
 
 theorem orderedCube_succ_weight (k : ℕ) (u : Cubical (k+1)) (i : Fin (k+1)) :
     (orderedCube (k+1) u).weights i.succ=(1-(u 0:ℝ))*(orderedCube k (fun j => u j.succ)).weights i :=
-  prepend_succ _ _ _
+  by rw [orderedCube_succ_apply,prepend_succ]
 
 theorem simplex_only_weight (x : Dom 1) : x.weights 0=1 := by
   simpa only [Fin.sum_univ_one] using x.total_of_fintype
@@ -68,9 +77,9 @@ theorem cube_rim_iff (k : ℕ) (u : Cubical k) :
     · rintro ⟨i,_⟩
       exact i.elim0
     · rintro ⟨i,h⟩
-      fin_cases i
-      rw [simplex_only_weight] at h
-      exact (one_ne_zero h).elim
+      have e : i = (0 : Fin 1) := Subsingleton.elim _ _
+      subst i
+      exact (one_ne_zero ((simplex_only_weight (orderedCube 0 u)).symm.trans h)).elim
   | succ k ih =>
     constructor
     · rintro ⟨i,hi⟩
@@ -168,8 +177,8 @@ theorem prepend_on_zero {k : ℕ} (v : Dom (k+1)) : prependWeight 0 v=faceMap 0 
   ext i
   refine Fin.cases ?_ (fun j => ?_) i
   · exact (prepend_zero _ _).trans (faceMap_zero 0 v).symm
-  · simpa only [prepend_succ,unitInterval.coe_zero,sub_zero,one_mul,Fin.zero_succAbove] using
-      (faceMap_kept 0 v j).symm
+  · rw [prepend_succ,show ((0 : unitInterval) : ℝ)=0 from rfl,sub_zero,one_mul]
+    simpa only [Fin.zero_succAbove] using (faceMap_kept 0 v j).symm
 
 theorem prepend_through_face {k : ℕ} (j : Fin (k+2)) (u : Dom (k+1)) (t : unitInterval) :
     prependWeight t (faceMap j u)=faceMap j.succ (prependWeight t u) := by
@@ -191,51 +200,55 @@ theorem orderedCube_lower (k : ℕ) (u : Cubical (k+1)) (j : Fin (k+1)) (zero : 
     orderedCube (k+1) u=faceMap j.castSucc (orderedCube k (fun i => u (j.succAbove i))) := by
   induction k with
   | zero =>
-    fin_cases j
-    change prependWeight (u 0) _=_
-    rw [zero]
-    simpa only [Fin.zero_succAbove] using prepend_on_zero (orderedCube 0 (fun i => u i.succ))
+    have e : j = (0 : Fin 1) := Subsingleton.elim _ _
+    subst j
+    rw [orderedCube_succ_apply 0 u,zero]
+    simpa only [Fin.castSucc_zero,Fin.zero_succAbove] using prepend_on_zero (orderedCube 0 (fun i => u i.succ))
   | succ k ih =>
-    refine Fin.cases (motive := fun j => u j=0 → _) ?_ (fun j hz => ?_) j zero
+    refine Fin.cases (motive := fun j : Fin (k+2) => u j=0 →
+      orderedCube (k+2) u=faceMap j.castSucc (orderedCube (k+1) (fun i => u (j.succAbove i)))) ?_ (fun j hz => ?_) j zero
     · intro hz
-      change prependWeight (u 0) _=_
-      rw [hz]
-      simpa only [Fin.zero_succAbove] using prepend_on_zero (orderedCube (k+1) (fun i => u i.succ))
+      rw [orderedCube_succ_apply (k+1) u,hz]
+      simpa only [Fin.castSucc_zero,Fin.zero_succAbove] using prepend_on_zero (orderedCube (k+1) (fun i => u i.succ))
     · have rest := ih (fun i => u i.succ) j hz
-      change prependWeight (u 0) (orderedCube (k+1) (fun i => u i.succ))=_
-      rw [rest,prepend_through_face]
-      congr 1
-      change prependWeight (u 0) _=prependWeight (u (j.succ.succAbove 0)) _
-      simp only [Fin.succ_succAbove_zero,Fin.succ_succAbove_succ]
+      rw [orderedCube_succ_apply (k+1) u,rest,prepend_through_face,
+        orderedCube_succ_apply k (fun i => u (j.succ.succAbove i))] <;>
+        simp only [Fin.castSucc_succ,Fin.succ_succAbove_zero,Fin.succ_succAbove_succ]
 
 /-- If a unit coordinate is encountered, every later barycentric weight vanishes. -/
 theorem orderedCube_after_one (k : ℕ) (u : Cubical (k+1)) (j : Fin (k+1)) (one : u j=1)
-    (i : Fin (k+2)) (later : j.val<i.val) : (orderedCube (k+1) u).weights i=0 := by
+    (i : Fin (k+2)) (later : j.val < i.val) : (orderedCube (k+1) u).weights i=0 := by
   induction k with
   | zero =>
-    fin_cases j
-    fin_cases i
-    · omega
-    · rw [orderedCube_succ_weight,one]
-      simp
+    have hj : j=0 := Subsingleton.elim _ _
+    subst j
+    cases i using Fin.cases with
+    | zero => exact (Nat.not_lt_zero _ later).elim
+    | succ l =>
+      have hone : (u 0 : ℝ)=1 := congrArg Subtype.val one
+      rw [orderedCube_succ_weight,hone,sub_self,zero_mul]
   | succ k ih =>
-    refine Fin.cases (motive := fun j => u j=1 → j.val<i.val → _) ?_ (fun j hj hji => ?_) j one later
-    · intro hu hpos
-      refine Fin.cases (motive := fun i => 0<i.val → _) (by omega) (fun l _ => ?_) i hpos
-      rw [orderedCube_succ_weight,hu]
-      simp
-    · refine Fin.cases (motive := fun i => j.succ.val<i.val → _) (by omega) (fun l hlt => ?_) i hji
-      rw [orderedCube_succ_weight,ih (fun i => u i.succ) j hj l (by omega),mul_zero]
+    cases i using Fin.cases with
+    | zero => exact (Nat.not_lt_zero _ later).elim
+    | succ l =>
+      rw [orderedCube_succ_weight]
+      cases j using Fin.cases with
+      | zero =>
+        have hone : (u 0 : ℝ)=1 := congrArg Subtype.val one
+        rw [hone,sub_self,zero_mul]
+      | succ j =>
+        have hlt : j.val < l.val := Nat.lt_of_succ_lt_succ later
+        rw [ih (fun a => u a.succ) j one l hlt,mul_zero]
 
 /-- An upper face other than the last is genuinely in the codimension-two
 skeleton. Its based class therefore drops out after ridge straightening. -/
 theorem orderedCube_early_upper (k : ℕ) (u : Cubical (k+1)) (j : Fin (k+1))
-    (one : u j=1) (early : j.val<k) :
+    (one : u j=1) (early : j.val < k) :
     ∃ i l : Fin (k+2),i≠l ∧ (orderedCube (k+1) u).weights i=0 ∧ (orderedCube (k+1) u).weights l=0 := by
   let i : Fin (k+2) := ⟨k,by omega⟩
   let l : Fin (k+2) := ⟨k+1,by omega⟩
   exact ⟨i,l,fun eq => (show k≠k+1 by omega) (congrArg Fin.val eq),
-    orderedCube_after_one k u j one i early,orderedCube_after_one k u j one l (by dsimp [l]; omega)⟩
+    orderedCube_after_one k u j one i early,orderedCube_after_one k u j one l (Nat.lt_trans early (Nat.lt_succ_self k))⟩
 
 theorem orderedCube_last_upper (k : ℕ) (u : Cubical (k+1)) (one : u (Fin.last k)=1) :
     orderedCube (k+1) u=faceMap (Fin.last (k+1)) (orderedCube k (fun i => u i.castSucc)) := by
@@ -252,9 +265,8 @@ theorem orderedCube_last_upper (k : ℕ) (u : Cubical (k+1)) (one : u (Fin.last 
       exact (orderedCube_after_one 0 u (Fin.last 0) one _ (by decide)).trans (faceMap_zero _ _).symm
   | succ k ih =>
     have tail := ih (fun i => u i.succ) one
-    change prependWeight (u 0) (orderedCube (k+1) (fun i => u i.succ))=_
-    rw [tail,prepend_through_face]
-    rfl
+    rw [orderedCube_succ_apply (k+1) u,tail,prepend_through_face,
+      orderedCube_succ_apply k (fun i => u i.castSucc)] <;> rfl
 
 variable {X : Type*} [TopologicalSpace X] {b : X}
 
@@ -274,32 +286,34 @@ theorem cellClass_eq_iff {k : ℕ} (f g : C(Dom (k+1),X))
   constructor
   · intro eq
     obtain ⟨H⟩ : GenLoop.Homotopic (cellLoop f fr) (cellLoop g gr) := Quotient.exact eq
-    let π : unitInterval × Cubical k → unitInterval × Dom (k+1) := fun p => (p.1,orderedCube k p.2)
-    have onto : Surjective π := by
+    let «π» : unitInterval × Cubical k → unitInterval × Dom (k+1) := fun p => (p.1,orderedCube k p.2)
+    have onto : Surjective «π» := by
       rintro ⟨t,x⟩
       obtain ⟨u,hu⟩ := orderedCube_onto k x
       exact ⟨(t,u),Prod.ext rfl hu⟩
-    have quot : Topology.IsQuotientMap π := Topology.IsQuotientMap.of_surjective_continuous onto
+    letI : T2Space (Dom (k+1)) :=
+      (StdSimplex.isEmbedding_toFun_comp_weights ℝ (Fin (k+1))).t2Space
+    have quot : Topology.IsQuotientMap «π» := Topology.IsQuotientMap.of_surjective_continuous onto
       (continuous_fst.prodMk ((orderedCube k).continuous.comp continuous_snd))
     have fixed (t : unitInterval) (u : Cubical k) (hu : u∈Cube.boundary (Fin k)) :
         H (t,u)=b := (H.eq_fst t hu).trans (fr _ ((cube_rim_iff _ _).mp hu))
-    have descend (p q : unitInterval × Cubical k) (he : π p=π q) : H p=H q := by
+    have descend (p q : unitInterval × Cubical k) (he : «π» p=«π» q) : H p=H q := by
       rcases p with ⟨t,u⟩
       rcases q with ⟨s,v⟩
       have time : t=s := congrArg Prod.fst he
       subst s
       have same : orderedCube k u=orderedCube k v := congrArg Prod.snd he
-      by_cases on : u∈Cube.boundary (Fin k)
-      · have h := (cube_rim_iff k u).mp on
-        rw [same] at h
-        exact (fixed _ _ on).trans (fixed _ _ ((cube_rim_iff k v).mpr h)).symm
-      · rw [orderedCube_unique_interior k on same]
+      by_cases hbd : u∈Cube.boundary (Fin k)
+      · have hzero := (cube_rim_iff k u).mp hbd
+        rw [same] at hzero
+        exact (fixed t u hbd).trans (fixed t v ((cube_rim_iff k v).mpr hzero)).symm
+      · exact congrArg (fun y : Cubical k => H (t,y)) (orderedCube_unique_interior k hbd same)
     let track (p : unitInterval × Dom (k+1)) := H (onto p).choose
-    have agrees (p : unitInterval × Cubical k) : track (π p)=H p :=
-      descend _ _ (onto (π p)).choose_spec
+    have agrees (p : unitInterval × Cubical k) : track («π» p)=H p :=
+      descend _ _ (onto («π» p)).choose_spec
     have continuous : Continuous track := quot.continuous_iff.mpr (by
-      change Continuous (track ∘ π)
-      have eqn : track ∘ π = H.toContinuousMap := funext agrees
+      change Continuous (track ∘ «π»)
+      have eqn : track ∘ «π» = H.toContinuousMap := funext agrees
       exact eqn.symm ▸ H.continuous)
     refine ⟨{toContinuousMap := ⟨track,continuous⟩,map_zero_left := ?_,map_one_left := ?_,prop' := ?_}⟩
     · intro x
@@ -329,6 +343,39 @@ theorem cellClass_one_iff {k : ℕ} (f : C(Dom (k+2),X)) (fr : ∀ x, (∃ i,x.w
   rw [← eq]
   exact cellClass_eq_iff f g fr gr
 
+/-- Cone a simplex over its prescribed constant boundary. Every side
+other than face zero stays at the base point throughout the homotopy. -/
+private theorem singleton_removal {F : Type*} [TopologicalSpace F] (q : F) {k : ℕ}
+    (large : DiskExtensions (k+1) F) : SimplexRemoval ({q} : Set F)ᶜ (k+1) := by
+  intro m hm f clean
+  have rim (v : Dom (m+1)) (h : ∃ i,v.weights i=0) : f v=q :=
+    Set.mem_singleton_iff.mp (not_not.mp (clean v h))
+  let sides (i : Fin (m+2)) : C(Dom (m+1),F) := if i=0 then f else ContinuousMap.const _ q
+  have each (i : Fin (m+2)) (j : Fin (m+1)) (v : Dom m) : sides i (faceMap j v)=q := by
+    by_cases h : i=0
+    · simp only [sides,if_pos h]
+      exact rim _ ⟨j,faceMap_zero j v⟩
+    · simp [sides,h]
+  obtain ⟨G,face⟩ := fill_prescribed_faces large (by omega : m+1≤k+1) sides
+    (fun i j v => (each i j v).trans (each (i.succAbove j) (j.predAbove i) v).symm)
+  have side (v : Dom (m+2)) (j : Fin (m+1)) (h : v.weights j.succ=0) : G v=q := by
+    have eq := face j.succ (omitZero j.succ v h)
+    rw [faceMap_omit] at eq
+    simpa [sides] using eq
+  let H : C(unitInterval × Dom (m+1),F) := G.comp ⟨fun p => prependWeight p.1 p.2,continuous_prepend⟩
+  refine ⟨ContinuousMap.const _ q,⟨{toContinuousMap := H,map_zero_left := ?_,
+    map_one_left := ?_,prop' := ?_}⟩,fun _ => not_not.mpr (Set.mem_singleton q)⟩
+  · intro v
+    change G (prependWeight 0 v)=f v
+    rw [prepend_on_zero,face]
+    simp [sides]
+  · intro v
+    exact side (prependWeight 1 v) 0 (by simp)
+  · intro t v hv
+    obtain ⟨j,hj⟩ := hv
+    exact (side (prependWeight t v) j (by rw [prepend_succ,hj,mul_zero])).trans
+      (rim _ ⟨j,hj⟩).symm
+
 /-- The preceding relative disk range gives one normalization on *all*
 singular cells of the next dimension in the same actual path fiber.
 Faces shared by two cells use the same track. An already based cell
@@ -342,12 +389,8 @@ theorem pathFiber_based_cells {A : Set X} {x : X} (q : PathFiber A x) (k : ℕ)
   let F := PathFiber A x
   have large : DiskExtensions (k+1) F :=
     diskExtensions_of_nullhomotopies ((relative_disks_iff_path_spheres A (k+1)).mp previous x)
-  have small : DiskExtensions k ({q} : Set F) := by
-    intro m room f
-    let o : ({q} : Set F) := ⟨q,mem_singleton _⟩
-    exact ⟨ContinuousMap.const _ o,fun _ => Subsingleton.elim _ _⟩
-  obtain ⟨P,ends⟩ := coherent_relative_skeleton ({q} : Set F)
-    (relative_of_disk_extensions ({q} : Set F) small large) k le_rfl
+  obtain ⟨P,ends⟩ := coherent_skeleton_of_simplexRemoval ({q} : Set F)
+    (singleton_removal q large) k le_rfl
   obtain ⟨Q,lower,held⟩ := extend_free P
   refine ⟨Q,?_,?_⟩
   · intro f z rim
