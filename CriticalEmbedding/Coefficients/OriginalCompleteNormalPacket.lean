@@ -108,7 +108,9 @@ theorem inner_gain_master {lo hi : ℝ} (σ : RetainedSite n («D».beforePulse+
     paidSlotGain «D» σ strength i x * h = h := by
   intro mark L Φ h
   have paid := paidSlotGain_master «D» raw z seed m ρ θ d σ ε δ C code strength
-    (fun site y hy => physicalDonorWeight_on_mark σ target₀ strength site y (interior_subset (marked site hy)))
+    (fun site y hy => by
+      have paidAt : y ∈ {x : M | σ site x = 1} := interior_subset (marked site hy)
+      exact physicalDonorWeight_on_mark σ target₀ strength site y paidAt)
     s x pulse a i Q
   have swap := master_difference_selectors «D» raw z seed m ρ θ d ds ε δ C code σ s x pulse a i Q
   change paidSlotGain «D» σ strength i x * h = h
@@ -298,11 +300,14 @@ private theorem fullFrame_paid_coefficients (inv : Model → M) (point : Model �
     have form := recipeTerminalFrame_pulse names data₁ fraction strength inv point
       (fun y => carried (inv (point y))) pulseVector y
     have gain : F.gain strength i y=1 := by
-      change OldFrame.gain _ _ (recipePulseIndex names) _ = _
-      simp [OldFrame.gain,recipeTerminalFrame,recipeKind,recipePulseIndex]
+      change F.gain strength (recipePulseIndex names) y = 1
+      simp [F,OldFrame.gain,recipeTerminalFrame,recipeKind,recipePulseIndex]
     refine ⟨form.2.1,?_,?_⟩
-    · simpa only [terminalOptionSlot,paidSlotGain,if_pos rfl] using gain
+    · change F.gain strength i y = paidSlotGain «D» σ strength (Fin.last «D».beforePulse) x
+      rw [paidSlotGain,if_pos rfl]
+      exact gain
     · change F.gain strength (recipePulseIndex names) y*F.modelWeight strength (recipePulseIndex names) y = _
+      change F.gain strength (recipePulseIndex names) y = 1 at gain
       rw [gain,form.2.2]
       change 1 * (1 * ‖pulseVector x‖) = pulseDiagonal (Fin.last «D».beforePulse) (pulse₁ x).val (Fin.last «D».beforePulse)
       simp only [one_mul,pulseDiagonal,if_pos rfl]
@@ -316,12 +321,13 @@ private theorem fullFrame_paid_coefficients (inv : Model → M) (point : Model �
       change (fullFrame inv point).gain strength (names.symm (.inl a)) y = _
       simp [OldFrame.gain,recipeTerminalFrame,recipeKind,physicalLeftMultiplier,x]
     refine ⟨form.2.1,?_,?_⟩
-    · simpa only [terminalOptionSlot,paidSlotGain,if_neg fresh] using gain
+    · simpa only [j,terminalOptionSlot,paidSlotGain,if_neg fresh] using gain
     · have nz := (physicalLeftMultiplier_pos σ rangeσ target₀ (by linarith : 0<strength) a.castSucc x).ne'
       change F.gain strength (names.symm (.inl a)) y*F.modelWeight strength (names.symm (.inl a)) y = _
+      change F.gain strength (names.symm (.inl a)) y = physicalLeftMultiplier σ target₀ strength a.castSucc x at gain
       rw [gain,form.2.2]
-      change _ * (physicalLeftMultiplier σ target₀ strength a.castSucc x)⁻¹ =
-        pulseDiagonal (Fin.last «D».beforePulse) _ a.castSucc
+      change physicalLeftMultiplier σ target₀ strength a.castSucc x * (physicalLeftMultiplier σ target₀ strength a.castSucc x)⁻¹ =
+        pulseDiagonal (Fin.last «D».beforePulse) (pulse₁ x).val a.castSucc
       rw [mul_inv_cancel₀ nz,pulseDiagonal,if_neg fresh]
 
 private theorem fullFrame_horizontal_coefficients (inv : Model → M) (point : Model → Model) (y : Model) (j : Rest) :
@@ -439,6 +445,7 @@ theorem completeFrame_reader_of_decomposition (hf : ∀ i, ContMDiff IM 𝓘(ℝ
     rw [axes.2 j]
     exact split_weak_read L acc residual ξ diag g decomp
 
+set_option maxRecDepth 8192 in
 include same horizontal in
 /-- Pointwise equality of the complete TB07 old-frame tensor with the
 original paid rows and all horizontal coordinates of the original
@@ -482,19 +489,12 @@ theorem completeFrame_model_reader (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (
     originalSquare (I := IM) x (mvfderiv IM (solved i) x) Q
   let g (i : Rows) := Γ i (tangent v) (tangent w)
   have decomp : acc + ∑ i, diag i • axis i r = place r (R Q) + ∑ i, g i • axis i r := by
-    have read := innerPulse_installedAcceleration_gamma «D» raw hf z m seed ρ sf θ d ds σ ε δ strength C code
-      weight graph₀ graphCols radii slopes rp up ord pulseRatio terminalRatio a c center s y v w hy
-      place axis graphValid gap
-    let p := (data₁).pulseAmplitude x * ‖pulseVector x‖
-    let diagonalAt (t : ℝ) (i : Rows) := pulseDiagonal (Fin.last «D».beforePulse) t i *
-      originalSquare (I := IM) x (mvfderiv IM (solved i) x) Q
-    change installedAcceleration T H place axis center s y v w + (∑ i, diagonalAt p i • axis i r) =
-      place r (R Q) + ∑ i, g i • axis i r at read
-    have pEq : p = (pulse₁ x).val := one_mul _
-    rw [pEq] at read
     change packetAcceleration (carriedMainPacket T H L id) center s y v w + _ = _
     rw [carriedMainPacket_installedAcceleration]
-    exact read
+    exact installedAcceleration_gamma «D» raw z seed sf ds pulse₁ a m ρ θ d δ C code ε
+      ord pulseRatio terminalRatio (data₁).amplitude (data₁).pulseAmplitude
+      (fun x => PulseCompanion.energy (2 * Real.pi) (fun t => pulseK data₁ graphCols (start graph₀) (x,t)))
+      hf c center s y v w hy (pulse₁ x) place axis
   exact completeFrame_reader_of_decomposition («D» := «D») (raw := raw) (z := z) (seed := seed)
     (m := m) (ρ := ρ) (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code)
     (σ := σ) (strength := strength) (weight := weight) (u := u) (height := height) (h₀ := h₀)
@@ -544,6 +544,7 @@ theorem completePacketOperator_ker {q m r : ℕ} {V W : Type*} [AddCommGroup V] 
     obtain ⟨j,rfl⟩ := names.symm.surjective i
     rcases j with j | (j | j) <;> simp [completePacketOperator,hΓ,hR]
 
+set_option maxRecDepth 8192 in
 include same horizontal in
 /-- Contract the actual old-frame model and actual packet acceleration
 on an arbitrary original stress. The complete row operator has kernel
@@ -588,12 +589,15 @@ theorem completeFrame_original_stress (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) �
     (materialChartBasis b hx j) (materialChartBasis b hx k) i
   obtain ⟨h,rfl⟩ := names.symm.surjective i
   rcases h with h | (⟨⟩ | h)
-  · simpa only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
-      LinearMap.proj_apply] using (entry.1 (some h)).trans (paid h.castSucc).symm
-  · simpa only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
-      LinearMap.proj_apply] using (entry.1 none).trans (paid (Fin.last «D».beforePulse)).symm
-  · simpa only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
-      ContinuousLinearMap.coe_coe,innerSL_apply_apply] using entry.2 h
+  · simp only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
+      LinearMap.proj_apply]
+    exact (entry.1 (some h)).trans (paid h.castSucc).symm
+  · simp only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
+      LinearMap.proj_apply]
+    exact (entry.1 none).trans (paid (Fin.last «D».beforePulse)).symm
+  · simp only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
+      ContinuousLinearMap.coe_coe,innerSL_apply_apply]
+    exact entry.2 h
 
 end Complete
 
@@ -614,7 +618,7 @@ theorem completePacket_elected_materials
     (sites : InstalledRewrittenSites (I := IM) pos «D».name (affineGlobalField «D».atlas f₀ («D».jetCoordinates t))
       w ρ sf θ sw K O d ds floor)
     (cand : NativeFourierCandidate «D» 35 f₀ t b g ρ sf θ sw d ds (materialPulseLower 4) (materialPulseUpper 4) C code z m)
-    (window : ElectedPaymentWindow «D» seed rad (affineGlobalField «D».atlas f₀ («D».jetCoordinates t)) z m
+    (window : ElectedPaymentWindow.{_,0,0} «D» seed rad (affineGlobalField «D».atlas f₀ («D».jetCoordinates t)) z m
       ρ sf θ d ds b g (materialPulseLower 4) (materialPulseUpper 4) δ C code) :
     let raw := affineGlobalField «D».atlas f₀ («D».jetCoordinates t)
     let base := fun (x : M) (i : Fin («D».beforePulse+1)) => restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x
