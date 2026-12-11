@@ -53,17 +53,19 @@ local notation "Cov" => StrongDual ℝ (Eu n)
 
 namespace RegisteredMaterialGroupData
 
-variable (A : Data)
+variable (A : RegisteredMaterialGroupData Reg Lab Donor Copy F Y n q m s v d p)
 
 def stack : PencilStressCoordinates n →ₗ[ℝ] ((Fin (verticalSlotCount n) → ℝ) × Y) :=
   A.split.toLinearMap.comp (registeredMaterialStack A.output
     (registeredMaterialColumn A.window A.old A.rows A.slots A.primal A.coefficients A.first A.point))
 
 def held : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ) :=
-  (LinearMap.fst ℝ (Fin (verticalSlotCount n) → ℝ) Y).comp A.stack
+  let s : PencilStressCoordinates n →ₗ[ℝ] ((Fin (verticalSlotCount n) → ℝ) × Y) := A.stack
+  (LinearMap.fst ℝ (Fin (verticalSlotCount n) → ℝ) Y).comp s
 
 def residual : PencilStressCoordinates n →ₗ[ℝ] Y :=
-  (LinearMap.snd ℝ (Fin (verticalSlotCount n) → ℝ) Y).comp A.stack
+  let s : PencilStressCoordinates n →ₗ[ℝ] ((Fin (verticalSlotCount n) → ℝ) × Y) := A.stack
+  (LinearMap.snd ℝ (Fin (verticalSlotCount n) → ℝ) Y).comp s
 
 def full (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) : S →L[ℝ] F :=
   A.output.comp (registeredReferenceShape j A.window A.old A.rows A.slots A.primal A.coefficients A.first A.point)
@@ -137,7 +139,7 @@ def RegisteredMaterialGroupConclusion (A : Data) (j : S ≃ₗ[ℝ] SymmetricSqu
     (β : I → Cov) (mask : I → ℝ) (J b e l : ℕ) : Prop :=
   let basis := terminalCovectorBasis A.primal
   let W := measuredHeldForms basis A.held
-  let D := measuredHeldResidual basis A.held (A.residual.domRestrict A.held.ker)
+  let residualMap := measuredHeldResidual basis A.held (A.residual.domRestrict A.held.ker)
   let V := span ℝ (range β)
   n/20-1≤finrank ℝ V → finrank ℝ V≤l →
   (∀ L : Finset I, L.card=b → span ℝ (measuredTerminalLabel β '' (L : Set I))=⊤) →
@@ -146,7 +148,7 @@ def RegisteredMaterialGroupConclusion (A : Data) (j : S ≃ₗ[ℝ] SymmetricSqu
     span ℝ (heldCubicSquare W V (measuredTerminalLabel β) mask '' (L : Set I))=⊤) →
   (∀ x : Cov, x≠0 → finrank ℝ (W.subtype.flip x).ker≤n-1+J) →
   (∀ x y : Cov, LinearIndependent ℝ ![x,y] → finrank ℝ (doubleStressKernel W x y)≤J) →
-  (∀ τ : D.ker, τ≠0 → 97*n/100≤finrank ℝ (kernelForm W D τ).range) →
+  (∀ τ : residualMap.ker, τ≠0 → 97*n/100≤finrank ℝ (kernelForm W residualMap τ).range) →
   ∃ a : InstalledPencilRows j (A.full j) basis A.held A.residual,
     a.source=registeredStressCoordinates A.primal j ∧ a.target=A.split ∧ a.heldTensorEntries ∧
     ∃ hC : Function.Surjective (A.full j), ∀ (τ : (A.full j).ker) (sign : ℝ),
@@ -156,6 +158,35 @@ def RegisteredMaterialGroupConclusion (A : Data) (j : S ≃ₗ[ℝ] SymmetricSqu
         (groups : InstalledGroupFrames a hC τ sign patch.carrier β mask),
         finrank ℝ plane=n/9 ∧ AnalyticOnNhd ℝ patch.φ patch.U ∧ ∀ g, (groups.mark g).u∈patch.carrier
 
+set_option maxHeartbeats 800000 in
+/-- Transport the entire elected sheet while the three linear maps are
+still arbitrary. This avoids unfolding the material column formula while
+changing the carrier of a dependent family of installed frames. -/
+private theorem registered_frames_on_elected_sheet
+    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    {j : S ≃ₗ[ℝ] SymmetricSquare X} {C : S →L[ℝ] F}
+    {basis : Basis (Fin n) ℝ (StrongDual ℝ X)}
+    {B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ)}
+    {R : PencilStressCoordinates n →ₗ[ℝ] Y}
+    (a : InstalledPencilRows j C basis B R) (hC : Function.Surjective C) (hrows : a.heldTensorEntries)
+    {τ : C.ker} {sign : ℝ} {bad : Set (StrongDual ℝ X)}
+    {β : I → StrongDual ℝ X} {mask : I → ℝ}
+    (H : MaterialSignedGroupPatch (measuredHeldForms basis B)
+      (measuredHeldResidual basis B (R.domRestrict B.ker)) (a.group_surjective hC)
+      (a.groupKernel τ) sign bad β mask 96 (installedGroupCount n) (n/9)) :
+    ∃ (plane : Submodule ℝ (StrongDual ℝ X)) (ell : StrongDual ℝ (StrongDual ℝ X)) (pole : StrongDual ℝ X)
+      (patch : InstalledGroupChart j C τ sign plane ell pole)
+      (groups : InstalledGroupFrames a hC τ sign patch.carrier β mask),
+      finrank ℝ plane=n/9 ∧ AnalyticOnNhd ℝ patch.φ patch.U ∧ ∀ g, (groups.mark g).u∈patch.carrier := by
+  classical
+  obtain ⟨y,hy,patch,f,hon,heq,han,hmarks⟩ := material_installed_group_patch a hC hrows H
+  have groups : Nonempty (InstalledGroupFrames a hC τ sign patch.carrier β mask) := by
+    rw [heq]
+    exact ⟨f⟩
+  obtain ⟨g⟩ := groups
+  exact ⟨H.plane,H.chart.ell.toContinuousLinearMap,H.chart.φ y,patch,g,H.planeDimension,han,
+    fun i => (g.mark i).onSheet⟩
+set_option maxHeartbeats 800000 in
 /-- Install the original measured signed-patch election on the full
 registered table. There is no separate full-rank or tensor-entry test. -/
 theorem registered_groups_of_measured_patch (A : Data) (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
@@ -166,7 +197,7 @@ theorem registered_groups_of_measured_patch (A : Data) (j : S ≃ₗ[ℝ] Symmet
   classical
   let basis := terminalCovectorBasis A.primal
   let W := measuredHeldForms basis A.held
-  let D := measuredHeldResidual basis A.held (A.residual.domRestrict A.held.ker)
+  let residualMap := measuredHeldResidual basis A.held (A.residual.domRestrict A.held.ker)
   intro hlow hu hgen hcard herase hone htwo hrank
   obtain ⟨hD,hm⟩ := h hlow hu hgen hcard herase hone htwo hrank
   obtain ⟨a,hsource,htarget,hrows⟩ := A.installed j
@@ -179,16 +210,12 @@ theorem registered_groups_of_measured_patch (A : Data) (j : S ≃ₗ[ℝ] Symmet
   let hC := a.surjective_iff.mpr ⟨hB,hR⟩
   refine ⟨a,hsource,htarget,hrows,hC,?_⟩
   intro τ sign hinertia
-  have hactual : n/9≤signedInertiaIndex (materialStressQuadratic W D (a.groupKernel τ)) sign := by
-    simpa only [materialStressQuadratic,a.groupForm] using hinertia
+  have hactual : n/9≤signedInertiaIndex (materialStressQuadratic W residualMap (a.groupKernel τ)) sign := by
+    rw [materialStressQuadratic,a.groupForm]
+    exact hinertia
   obtain ⟨H⟩ := hm (a.groupKernel τ) sign hactual
-  obtain ⟨y,hy,patch,f,hon,heq,han,hmarks⟩ := material_installed_group_patch a hC hrows H
-  have groups : Nonempty (InstalledGroupFrames a hC τ sign patch.carrier β mask) := by
-    rw [heq]
-    exact ⟨f⟩
-  obtain ⟨g⟩ := groups
-  exact ⟨H.plane,H.chart.ell.toContinuousLinearMap,H.chart.φ y,patch,g,H.planeDimension,han,
-    fun i => (g.mark i).onSheet⟩
+  exact registered_frames_on_elected_sheet a hC hrows (τ := τ) (sign := sign)
+    (β := β) (mask := mask) H
 
 section Election
 
