@@ -178,7 +178,8 @@ variable (w : Fin 4 → M → ℝ) (hw : ∀ i x,|w i x|≤1)
 local notation "chart" => extChartAt IM c
 local notation "decode" => frameRawDecode (n := n) q
 local notation "packet" => freeMaterialPacket b «D» raw z m ρ sf θ d ds ε δ C code w hw radius B spray q c
-local notation "H" => nativeIntegerHeldChart b c «D» raw z m ρ θ d ds δ C code ε
+local notation "H" => nativeIntegerHeldChart (I := IM) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      («D» := «D») (code := code) b c raw z m ρ θ d ds δ C ε
 local notation "Res" => rotatedChartResidual «D» raw z m ρ sf θ d ds ε δ C code (le_of_lt width) radius B spray decode
 local notation "Rows" => (Fin («D».beforePulse+1) → ℝ)
 local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
