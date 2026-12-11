@@ -19,7 +19,8 @@ namespace CriticalEmbedding.Endpoint.PrimaryGaussianTransport
 open CriticalEmbedding.Convergence CriticalEmbedding.Convergence.Smoothing CriticalEmbedding.Installation CriticalEmbedding.Phase1
 open CriticalEmbedding.NewBatch06 CriticalEmbedding.SignedPencils.P04
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
-set_option maxHeartbeats 1000000
+set_option maxHeartbeats 2200000
+set_option synthInstance.maxHeartbeats 240000
 
 variable {n : ℕ}
 local notation "X₀" => E n
@@ -212,6 +213,7 @@ theorem pulledPrimary_annular_component (H : Matrix I₀ I₀ ℂ) (symm : H.tra
         gcongr <;> first | exact fg | positivity
       _ = _ := by field_simp [pow_ne_zero «D» rpos.ne'] <;> ring
   · intro y _
+    change pulledPrimary H symm pos ξ z d vs y i = _
     rw [pulledPrimary_scalar]
     simp only [Function.comp_apply,Pi.smul_apply,Complex.real_smul,Complex.ofReal_pow,
       ContinuousLinearMap.mul_apply',a,mul_assoc]
@@ -249,7 +251,8 @@ theorem covectorChannel_jet (i : Bool) (f : X₀ → Fin n → ℂ) (J : ℕ) (v
   have sum := ForcingJet.sum op (singleton_subset_iff.mpr hx) Finset.univ
     (fun a y => L a (f y a)) (fun a => ‖L a‖*C)
     (fun a _ => ForcingJet.linear op (singleton_subset_iff.mpr hx) (L a) (entries a))
-  simpa only [channelBasisPrice,Finset.sum_mul,L] using sum
+  rw [channelBasisPrice, Finset.sum_mul]
+  exact sum
 
 /-- Fee of the physical commutator as a functional on the original stress
 space. Both channels obey this formula, using their own fixed synthesis
@@ -315,7 +318,10 @@ theorem exists_whitened_cut_stress {P S : Type*} [TopologicalSpace P]
         ((cutoffSymmetricProduct.contDiff.comp (sc.fderiv_right (by simp))).clm_apply sh)
     have ha := physicalAnnulusPrice_nonnegative W J N «D» vs.length d ρ B c A (primaryOffset z d x) hr.1 hB.le hA
     have pc := channelBasisPrice_nonnegative n i
-    have nonneg : 0≤fee := by dsimp only [fee,whitenedCutStressPrice]; positivity
+    have nonneg : 0 ≤ fee :=
+      mul_nonneg (norm_nonneg (integerFeedbackStressRead j))
+        (mul_nonneg (mul_nonneg (by positivity) (mul_nonneg (div_nonneg hr.1 d.property.le) hcut))
+          (mul_nonneg pc ha))
     apply pointJet J v univ x _ fee reg.contDiffOn nonneg
     intro k _
     rw [(vanishes.iteratedFDeriv ℝ k).eq_of_nhds,iteratedFDeriv_fun_zero,Pi.zero_apply,norm_zero,mul_zero]
@@ -417,7 +423,7 @@ theorem cut_primary_metric_jet (j : S ≃ₗ[ℝ] SymmetricSquare X₀) (σ α :
     ForcingJet J v O {x} θ cut → ForcingJet J v O {x} (primaryMetricVariation G V u w) base →
     ForcingJet J v O {x} (cutoffStress j θ C) tail → ForcingJet J v O {x} (fun y => t-R y (B y t)) geom →
     ForcingJet J v O {x} (primaryMetricVariation G (reconstructedPosition j σ G (fun y => θ y • C y) frame strength) u w)
-      ((2:ℝ)^J*cut*base+|2*σ|*((2:ℝ)^J*tail*geom)) := by
+      ((2:ℝ)^J*cut*base+|2*σ| * ((2:ℝ)^J*tail*geom)) := by
   intro B R t V cutJet uncut raw geometry
   have sub := singleton_subset_iff.mpr hx
   have main := ForcingJet.product op sub cutJet uncut
@@ -474,10 +480,10 @@ theorem exists_material_cut_metric_native_price (J s N «D» : ℕ) (K : Set Θ)
         ∀ i : Bool,let tail := whitenedCutStressPrice D₀.stress W J N «D» vs.length i d ρ B c L cut (primaryOffset z d x)
           ForcingJet J v O {x} (cutoffStress D₀.stress θ (covectorChannel i f)) tail ∧
           ∀ u w : X₀,let t := D₀.stress.symm (symmetricSquareProduct X₀ u w)
-            let base := |2*σ|*∑ _a : κ,(2:ℝ)^J*(‖t‖*P)*M₀
+            let base := |2*σ| * ∑ _a : κ,(2:ℝ)^J*(‖t‖*P)*M₀
             let V := reconstructedPosition D₀.stress σ G (fun y => θ y • covectorChannel i f y) D₀.frame str
             ForcingJet J v O {x} (primaryMetricVariation G V u w)
-              ((2:ℝ)^J*cut*base+|2*σ|*((2:ℝ)^J*tail*(‖t‖*Q))) := by
+              ((2:ℝ)^J*cut*base+|2*σ| * ((2:ℝ)^J*tail*(‖t‖*Q))) := by
   intro G str
   obtain ⟨C,hC,buy⟩ := exists_primary_array_price n J κ
   obtain ⟨c,hc,B,hB,cut,hcut,truncation⟩ := exists_whitened_cut_stress K ck H ξ regH regξ symm pos D₀.stress
@@ -564,7 +570,7 @@ theorem primaryMetricJet_center_weight (j : S ≃ₗ[ℝ] SymmetricSquare X₀) 
     (jet : ForcingJet J v O {x} (primaryMetricVariation G
       (reconstructedPosition j σ G (fun y => θ y • f y) frame strength) u w) C) :
     ForcingJet J v O {x} (primaryMetricVariation G
-      (reconstructedPosition j σ G (fun y => (a*θ y) • f y) frame strength) u w) (|a|*C) := by
+      (reconstructedPosition j σ G (fun y => (a*θ y) • f y) frame strength) u w) (|a| * C) := by
   have sub := singleton_subset_iff.mpr hx
   apply ForcingJet.congr op sub (ForcingJet.scale op sub a jet)
   intro y hy
