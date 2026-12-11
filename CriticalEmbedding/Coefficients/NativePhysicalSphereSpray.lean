@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeSprayPhysicalRows
+import CriticalEmbedding.Coefficients.NativeMaterialPathCoordinates
 
 /-! # One true normal-coefficient spray on the entire material slab
 
@@ -10,6 +11,10 @@ at the same original integer character, and the tested compression is
 the original masked Fourier measurement on its original held kernel. -/
 
 noncomputable section
+set_option maxHeartbeats 5000000
+set_option synthInstance.maxHeartbeats 160000
+set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -65,12 +70,15 @@ local notation "G" => (Probe «D».atlas → ℝ)
 local notation "EC" => EnergyColumnSpace Amb
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Hold" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
+local notation "Hold" => originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
 local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
-local notation "Proj" => heldProjection «D» raw z m ρ θ d ds δ C code ε g
+local notation "Proj" => heldProjection (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε g
 local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
 local notation "Read" => ambientRead «D» raw z sf ds
-local notation "Endp" ε':arg => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+local notation "Endp" ε':max => UniformEndpoint (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) (f := f) b «D» raw z sf ds seed m ρ θ d δ C ε'
 
 
 open CategoryTheory
@@ -191,8 +199,8 @@ def NativePhysicalSprayAt (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ
       let «G» := fun (v : UnitMark) (q : Raw) i j =>
         (Ω q v.1 i).codRestrict (Nrm v.1.1) (hnΩ q v.1 i) (sprayTwoReads z v i j)
       ContMDiff (𝓘(ℝ,Raw).prod UnitModel) 𝓘(ℝ,Raw) ∞ (fun t : Raw×UnitSlow => Ω t.1 t.2) ∧
-      (∀ y i,Ω 0 y i=Coeffs B ord i y) ∧
-      (∀ q y i,seedColumnEnergy (Ω q y i)=Rads radius ord i y ^ 2) ∧
+      (∀ y i,Ω 0 y i=(Coeffs B ord) i y) ∧
+      (∀ q y i,seedColumnEnergy (Ω q y i)=(Rads radius ord) i y ^ 2) ∧
       ∃ a : ℝ,0<a ∧ ∀ q∈Metric.ball (0:Raw) a,∀ v : UnitMark,
         (∀ i,3≤Module.finrank ℝ ((Ω q v.1 i).codRestrict (Nrm v.1.1) (hnΩ q v.1 i)).toLinearMap.range) ∧
         Surjective (wk (fun i => columnCoordinates (Ω q v.1 ((sprayLabel n).symm i))) (sprayMark ord v)) ∧
@@ -295,14 +303,16 @@ theorem elect_physical_spray_from_original_comparison (ord : lo≤hi) (hn : 100�
       ∀ radius : OldLine n → M×ℝ → ℝ,(∀ i,ContMDiff IS 𝓘(ℝ,ℝ) ∞ (radius i)) →
         (∀ i (y : Slo),0<radius i (y.1,y.2.val)) →
         (∀ (y : Slo) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-          (nativeGoodPairArrow (f := f) «D» raw z m ρ sf θ d ds δ C code ε' y.1 y.2 E.fourier (fun i => radius i (y.1,y.2.val))))) →
+          (nativeGoodPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) «D» raw z m ρ sf θ d ds δ C code ε' y.1 y.2 E.fourier (fun i => radius i (y.1,y.2.val))))) →
         ∃ (V : Set (M×ℝ)) (B : M×ℝ → Arr) (L : ℝ),IsOpen V ∧ (univ : Set M) ×ˢ Icc lo hi ⊆ V ∧
           0<L ∧ ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V ∧
           (∀ y∈V,∀ i,(∀ v,energyColumnOperator (B y i) v∈Nrm y.1) ∧ ‖B y i‖=radius i y) ∧
           (∀ y : Slo,allFourRankThree (B (y.1,y.2.val))) ∧
           (∀ (k : Marks) (v : Nrm k.1),∃ t : G,‖t‖≤L*‖v‖ ∧
-            ∃ Q : (originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε' k).ker,
-            (Q : Old k.1)=heldProjection «D» raw z m ρ θ d ds δ C code ε' g k (ProbeRetraction.original «D» k.1 t) ∧
+            ∃ Q : (originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+              (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε' k).ker,
+            (Q : Old k.1)=heldProjection (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+              (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε' g k (ProbeRetraction.original «D» k.1 t) ∧
             SmallEndpoint.weak «D» raw z m ρ sf θ d ds ε' δ C code f (B (k.1,k.2.2.val)) k Q=v) ∧
           NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε' δ C code (f := f) ord radius B := by
   obtain ⟨a,ha,all⟩ := elect_smooth_from_original_comparison (b := b) («D» := «D»)
