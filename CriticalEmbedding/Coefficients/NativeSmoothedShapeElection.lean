@@ -24920,6 +24920,13 @@ theorem ReachedGaussianPartition.charged_grid_priced_atoms [DecidableEq L]
     let room := fun a:Fin U.weight.count=>(enum a).1.1
     let pick := fun a:Fin U.weight.count=>(Fintype.equivFin (E₀.chargedGridIndex R (room a) step)).symm (enum a).1.2
     let center := fun a:Fin U.weight.count=>physicalLatticeSite (step:ℝ) (pick a).2.val
+    let field := fun a : Fin U.weight.count =>
+      let i := room a
+      let Q := powerGaussianFamily (E₀.gaussian R order i) (2*par.β/x)
+        (physical_band_radius par band).1 (physical_band_radius par band).2.1
+      materialAmplitudePrimary ((Q.plan (pick a).1).family (d:ℝ) (center a))
+        (E₀.amplitude R i) ((E₀.amplitude_data R).1 i).1
+    let node := fun a : Fin U.weight.count => (atoms (room a) (enum a).1.2).point (enum a).2.2
     let intensity := fun a : Fin U.weight.count => (atoms (room a) (enum a).1.2).weight (enum a).2.2 *
       (((R (room a).val).packet.density (pick a).1:ℝ) *
         max 0 (E₀.actualStrength R order p C (room a) (pick a).1 d (center a)))
@@ -24934,7 +24941,9 @@ theorem ReachedGaussianPartition.charged_grid_priced_atoms [DecidableEq L]
       (∀ a, (src a).source=owner (room a).val ∧ (src a).center=center a ∧ (src a).width=d ∧
         (src a).frequency=(((E₀.gaussian R order (room a)).menu (pick a).1).mark
           ((atoms (room a) (enum a).1.2).point (enum a).2.2) ((d:ℝ),center a)).frequency ∧
-        (src a).body⊆E₀.chargedGridBody R order par (x:=x) site.positive (room a) (pick a).1 (center a)) ∧
+        (src a).body⊆E₀.chargedGridBody R order par (x:=x) site.positive (room a) (pick a).1 (center a) ∧
+        (src a).onManifold (src a).nativeReal = (field a).realPosition (node a) ∧
+        (src a).onManifold (src a).nativeImag = (field a).imagPosition (node a)) ∧
       (∀ a, 0 ≤ intensity a ∧ intensity a ≤ radius^2) ∧
       (∀ a, ((data a).profile:ℝ)=tariff ∧ ‖(data a).frequency‖≤value) ∧
       (∀ b z, ((activeIntegerPacketModes site.chart (fun a => (src a).source)
@@ -24945,7 +24954,7 @@ theorem ReachedGaussianPartition.charged_grid_priced_atoms [DecidableEq L]
       (∀ a, U.weight.imagField a = Real.sqrt (site.amplitude^((n:ℝ)*par.β)) •
         (Real.sqrt (intensity a) • (src a).onManifold (src a).nativeImag)) := by
   classical
-  intro d prim U layout enum room pick center intensity radius tariff tags
+  intro d prim U layout enum room pick center field node intensity radius tariff tags
   let jac := ((step:ℝ)/(d:ℝ))^n
   have ratio : (step:ℝ)/(d:ℝ) = site.amplitude^par.β := by
     apply (div_eq_iff d.property.ne').2
@@ -24965,7 +24974,7 @@ theorem ReachedGaussianPartition.charged_grid_priced_atoms [DecidableEq L]
   have receipt (a:Fin U.weight.count) := E₀.charged_site_priced_atom R order p N C
     (room a) (pick a).1 (cut _) rate value positive (early _) par band site.positive small (admitted _ _)
     w within bumps siteSmall (center a) (hc a) jac nonnegative (atoms (room a) (enum a).1.2) (angle a)
-  choose src sourceEq centerEq widthEq frequencies inOriginal _br _bi data dataCenter dataWidth dataFreq
+  choose src sourceEq centerEq widthEq frequencies inOriginal rpos ipos data dataCenter dataWidth dataFreq
     freqCap profileEq realEq imagEq using receipt
   have bodies (a:Fin U.weight.count) := E₀.charged_grid_position_body R order p C par band site.positive
     (room a) (pick a).1 (admitted _ _) (center a) (hc a) jac (atoms (room a) (enum a).1.2) (angle a)
@@ -24975,7 +24984,7 @@ theorem ReachedGaussianPartition.charged_grid_priced_atoms [DecidableEq L]
   have bound := E₀.charged_grid_active_count R order par (x:=x) step spacing w bumps sheets angles
     sheetBound U room pick (fun a=>(angle a).val) (fun a=>(angle a).isLt.trans_le (angleBound _ _))
     inj bodies
-  refine ⟨src,data,fun a => ⟨sourceEq a,centerEq a,widthEq a,frequencies a,inOriginal a⟩,?_,
+  refine ⟨src,data,fun a => ⟨sourceEq a,centerEq a,widthEq a,frequencies a,inOriginal a,rpos a,ipos a⟩,?_,
     fun a => ⟨profileEq a,freqCap a⟩,?_,?_,?_⟩
   · intro a
     refine ⟨mul_nonneg ((atoms (room a) (enum a).1.2).positive (angle a)).le
