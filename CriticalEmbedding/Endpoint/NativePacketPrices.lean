@@ -10,6 +10,11 @@ a smooth basis for the original reference normal bundle.
 -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option maxHeartbeats 4200000
+set_option maxRecDepth 6000
+set_option synthInstance.maxHeartbeats 240000
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Endpoint
 
 open Function Set Metric Manifold Module GlobalEmbedding.Paper
@@ -152,14 +157,14 @@ theorem exists_native_normal_projection_price (J n p : ℕ) (B a R : ℝ) (ha : 
     have reg : ContinuousOn (iteratedFDeriv ℝ j proj) (firstJets B a) := by
       intro A hA
       exact ((UniformPolar.contDiffAt_normalProjection A a ha hA.2).continuousAt_iteratedFDeriv (by simp)).continuousWithinAt
-    obtain ⟨D,hd⟩ := (isCompact_firstJets B a).exists_bound_of_continuousOn reg
-    exact ⟨max 1 D,zero_lt_one.trans_le (le_max_left _ _),fun A hA => (hd A hA).trans (le_max_right _ _)⟩
+    obtain ⟨«D»,hd⟩ := (isCompact_firstJets B a).exists_bound_of_continuousOn reg
+    exact ⟨max 1 «D»,zero_lt_one.trans_le (le_max_left _ _),fun A hA => (hd A hA).trans (le_max_right _ _)⟩
   choose c hc price using each
   let K := ∑ j∈Finset.range (J+1), c j
-  let D := 1+R
+  let «D» := 1+R
   have hK : 0≤K := Finset.sum_nonneg fun j _ => (hc j).le
-  have hD : 1≤D := by dsimp [D]; linarith
-  let C := 1+(J.factorial:ℝ)*K*D^J
+  have hD : 1≤«D» := by dsimp [«D»]; linarith
+  let C := 1+(J.factorial:ℝ)*K*«D»^J
   have hC : 0<C := by dsimp [C]; positivity
   refine ⟨C,hC,?_⟩
   intro r U S opened inside A smooth gap paid
@@ -178,7 +183,7 @@ theorem exists_native_normal_projection_price (J n p : ℕ) (B a R : ℝ) (ha : 
     rw [show iteratedFDeriv ℝ i (g ∘ pull) 0=(r:ℝ)^i • iteratedFDeriv ℝ i g x from h,
       norm_smul,Real.norm_of_nonneg (pow_nonneg r.property.le _)]
   have pulledSm : ContDiffAt ℝ ∞ (A ∘ pull) 0 := (origin.symm ▸ source).comp _ pullSm.contDiffAt
-  have composite := local_comp_bound j proj (A ∘ pull) 0 K D
+  have composite := local_comp_bound j proj (A ∘ pull) 0 K «D»
     ((show ContDiffAt ℝ ∞ proj ((A ∘ pull) 0) by simpa only [Function.comp_apply,origin] using regular x (inside hx)).of_le (by simp))
     (pulledSm.of_le (by simp))
     (fun i hi => by
@@ -188,7 +193,7 @@ theorem exists_native_normal_projection_price (J n p : ℕ) (B a R : ℝ) (ha : 
     (fun i hi hij => by
       rw [shifted]
       exact (paid.2 i (hij.trans hj) x hx).trans
-        ((show R≤D by dsimp [D]; linarith).trans (le_self_pow₀ hD (by omega))))
+        ((show R≤«D» by dsimp [«D»]; linarith).trans (le_self_pow₀ hD (by omega))))
   rw [← shifted (proj ∘ A) j]
   have fac : (j.factorial:ℝ)≤J.factorial := by exact_mod_cast Nat.factorial_le hj
   exact composite.trans ((mul_le_mul (mul_le_mul_of_nonneg_right fac hK) (pow_le_pow_right₀ hD hj)
@@ -475,7 +480,7 @@ theorem native_main_acceleration_price
       (loc.read (fun x => horizontal x (if c.1 then T.sinAccel i x c.2 else T.cosAccel i x c.2))) (P i c)) :
     let p := carriedMainPacket T H L receive
     let slot : Label H → Bool × Fin 2 → ℝ := Sum.elim P (fun i c =>
-      if c.1=false ∧ c.2=0 then |-(H.masterAmplitude*H.code i.1 i.2.2.1)|*C else 0)
+      if c.1=false ∧ c.2=0 then |-(H.masterAmplitude*H.code i.1 i.2.2.1)| *C else 0)
     ∀ i, JetBudget J r U S (p.accel i)
       (∑ c : Bool × Fin 2, ‖packetSlotInsertion (N:=N) c.1 c.2‖*slot i c) := by
   intro p slot i
@@ -493,7 +498,7 @@ theorem native_main_acceleration_price
     · by_cases zero : h=0
       · have b := JetBudget.const_smul opened inside (-(H.masterAmplitude*H.code i.1 i.2.2.1)) (axis (receive i.1))
         have mat : JetBudget J r U S (fun x => (-(H.masterAmplitude*H.code i.1 i.2.2.1)) •
-            terminalNamedAxis (L x) (receive i.1)) (|-(H.masterAmplitude*H.code i.1 i.2.2.1)|*C) :=
+            terminalNamedAxis (L x) (receive i.1)) (|-(H.masterAmplitude*H.code i.1 i.2.2.1)| *C) :=
           packet_price_congr opened inside (fun x hx => congrArg
             (fun v => (-(H.masterAmplitude*H.code i.1 i.2.2.1)) • v) (named (receive i.1) hx)) b
         simpa only [p,slot,Sum.elim_inr,carriedMainPacket,packet,packetSlot,if_pos zero,if_true,
@@ -508,11 +513,11 @@ def nativeMainPrices (H : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n)) (r
     (mask : Label H → ℝ) (weakSlot : ↥H.residual → Bool × Fin 2 → ℝ) (C P : ℝ) (J N m : ℕ) :
     PacketPrices (Label H) where
   mask := mask
-  transport := let D := (2:ℝ)^(J+1)*C*C
-    Sum.elim (fun _ => P+((m+1:ℕ):ℝ)*D) (fun _ => D)
+  transport := let «D» := (2:ℝ)^(J+1)*C*C
+    Sum.elim (fun _ => P+((m+1:ℕ):ℝ)*«D») (fun _ => «D»)
   accel := fun i => ∑ c : Bool × Fin 2, ‖packetSlotInsertion (N:=N) c.1 c.2‖*
     Sum.elim weakSlot (fun j c => if c.1=false ∧ c.2=0 then
-      |-(H.masterAmplitude*H.code j.1 j.2.2.1)|*C else 0) i c
+      |-(H.masterAmplitude*H.code j.1 j.2.2.1)| *C else 0) i c
   rMask := fun _ => r
   rTransport := fun _ => r
   rAccel := fun _ => r
@@ -587,7 +592,12 @@ theorem packet_event_two_readings
     cases i with
     | inl i => simp [amp,MainPacket.amplitude,MainPacket.receiverCoeff,MainPacket.receiverPart,receivingScale]
     | inr i =>
-      simp only [amp,MainPacket.amplitude,receiver_signed_scalar]
+      have val (F : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N) (u : Fin (m+1) → Eu n → ℝ) :
+          (carriedMainPacket T H F id).receiverCoeff
+            (receivingScale H (fun a x => terminalNamedAxis (F x) a) u) ((.inr i,h),side) x =
+          (if h=0 ∧ side=false then -2*H.masterAmplitude*H.code i.1 i.2.2.1*H.cutoff i.2.1 x*u i.1 x else 0) :=
+        receiver_signed_scalar T H F id u i h side x
+      simp only [amp,MainPacket.amplitude,val]
       split_ifs
       · linear_combination (-2*H.masterAmplitude*H.code i.1 i.2.2.1)*(onSite i x)
       · ring
@@ -606,7 +616,9 @@ theorem packet_event_two_readings
         | inl j => exact (mixed_pair_invoices_zero T H L id j i k h c x).2.trans
             (mixed_pair_invoices_zero T H base id j i k h c x).2.symm
     have row : (carriedMainPacket T H L id).eventRow (.inl e)=(carriedMainPacket T H base id).eventRow (.inl e) := rfl
-    simp only [amp,MainPacket.amplitude,row,eqn,sub_self,zero_mul,add_zero]
+    by_cases hz : (carriedMainPacket T H base id).eventRow (.inl e)=0
+    · simp only [amp,MainPacket.amplitude,row,eqn,if_pos hz,sub_self,zero_mul,add_zero]
+    · simp only [amp,MainPacket.amplitude,row,eqn,if_neg hz,sub_self,zero_mul,add_zero]
 
 /-- Each remainder is a fixed linear combination of the actual first
 rows. The measuring branch retains its full inverse coupling and its
@@ -694,7 +706,7 @@ theorem native_affine_oneform_price (recipe : Recipe M m k) (cols : InitialColum
   have read : (fun x => A x+radial x • (B x-A x))=fun x => field (x,(r:ℝ)⁻¹*recipe.pulsePhase (inv x)) := by
     funext x
     dsimp only [field,pulse,radial,inv']
-    rw [pulseK_carried_norm recipe cols F valid st carry]
+    rw [pulseK_carried_norm recipe cols F valid st carry] <;> rfl
   rw [read]
   exact ⟨(smooth.comp (contDiffOn_id.prodMk (contDiffOn_const.mul phi)) (fun _ h => ⟨h,mem_univ _⟩)).of_le (by simp),
     hR.le,bill r small⟩
@@ -744,7 +756,7 @@ theorem packet_paidCovector_regular (p : MainPacket Reg Lab n d N)
     cases o with
     | inl e => exact ⟨(phase e.1.1.1).fderiv_of_isOpen (m:=∞) opened (by simp),
         (phase e.1.2.1).fderiv_of_isOpen (m:=∞) opened (by simp)⟩
-    | inr e => exact ⟨received e.1.1,(phase e.1.1).fderiv_of_isOpen (m:=∞) opened (by simp)⟩
+    | inr e => exact ⟨received e.1.1,received e.1.1⟩
   intro o
   apply ContDiffOn.sum
   intro c _
@@ -886,15 +898,14 @@ open Incidence.PhysicalRegister Incidence.FundedBaseline Incidence.SharpBaseline
 open Installation.ElectedHarmonics Stress
 open scoped AtlasParameterInstances
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
-  Fintype.ofFinite _
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 variable {n N : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M] [T2Space M]
   [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M] [CompactSpace M] {pos : 0<n}
-  (D : NativeInventory (IM n) M n pos) {Ord : Type*} {Nmin : Fin 2 → ℕ}
-local notation "Ax" => Fin (D.beforePulse+1)
-local notation "Site" => RetainedSite n (D.beforePulse+1)
+  («D» : NativeInventory 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) M n pos) {Ord : Type*} {Nmin : Fin 2 → ℕ}
+local notation "Ax" => Fin («D».beforePulse+1)
+local notation "Site" => RetainedSite n («D».beforePulse+1)
 local notation "Group" => DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))
 
 /-- The private shifts and steps belong to the original physical banks.
@@ -902,16 +913,16 @@ Coincident old lines, mixed pairs and diagonal primary pairs read zero.
 The two directed orientations of a private triple read its one common
 donor. The fifth receiver invoice reads the original private step. -/
 theorem native_invoice_firsts_regular (z : NativeInteger n pos Nmin) (choices : MasterChoices n)
-    (raw : D.Inputs → M → ℝ) (smooth : ∀ i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (raw i))
+    (raw : «D».Inputs → M → ℝ) (smooth : ∀ i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (raw i))
     (H : SlowDebit.FourPartData Ord (OldLabel n) Ax (PublicMode n) Site (Eu n))
     (ε : ℝ) (ψ : Group → Fin 2 → M → ℝ) (e : OpenPartialHomeomorph M (Eu n))
     (he : e∈IsManifold.maximalAtlas (IM n) ∞ M) (U : Set (Eu n)) (opened : IsOpen U) (inside : U⊆e.target) :
     let inv := (e.symm : Eu n → M)
-    let plan := nativeInvoicePlan (N:=N) D z choices raw inv ε ψ H
+    let plan := nativeInvoicePlan (N:=N) «D» z choices raw inv ε ψ H
     ∀ o c, ContDiffOn ℝ ∞ (plan.shiftFirst o c) U ∧ ContDiffOn ℝ ∞ (plan.stepFirst o c) U := by
   intro inv plan o c
-  let G := characterPhysicalFields (Iso:=Fin D.ordinaryCount) (z.integerRead (fundedTorusAxis n)) (fun j => raw (.inl j))
-  have hg (i : PhysicalVertices n (Fin D.ordinaryCount)) : ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (G i) :=
+  let G := characterPhysicalFields (Iso:=Fin «D».ordinaryCount) (z.integerRead (fundedTorusAxis n)) (fun j => raw (.inl j))
+  have hg (i : PhysicalVertices n (Fin «D».ordinaryCount)) : ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (G i) :=
     linearMaterialPotential_smooth _ _ (fun j => smooth (.inl j))
   have df (g : M → ℝ) (h : ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ g) :
       ContDiffOn ℝ ∞ (fderiv ℝ (g ∘ inv)) U :=
@@ -923,8 +934,8 @@ theorem native_invoice_firsts_regular (z : NativeInteger n pos Nmin) (choices : 
     cases a with
     | inl a => exact ⟨contDiffOn_const,contDiffOn_const⟩
     | inr a =>
-      refine ⟨contDiffOn_const,df (invoicePrivate D G a c 1) ?_⟩
-      exact linearMaterialPotential_smooth _ _ (fun j => hg (.inr ((invoiceCopyGroup D a).1,j)))
+      refine ⟨contDiffOn_const,df (invoicePrivate «D» G a c 1) ?_⟩
+      exact linearMaterialPotential_smooth _ _ (fun j => hg (.inr ((invoiceCopyGroup «D» a).1,j)))
   | inl o =>
     rcases o with ⟨⟨⟨a,h⟩,⟨b,k⟩⟩,ch⟩
     cases a with
@@ -932,7 +943,7 @@ theorem native_invoice_firsts_regular (z : NativeInteger n pos Nmin) (choices : 
       cases b with
       | inl j =>
         refine ⟨?_,contDiffOn_const⟩
-        change ContDiffOn ℝ ∞ (residualShift D G inv i.val j.val) U
+        change ContDiffOn ℝ ∞ (residualShift «D» G inv i.val j.val) U
         by_cases eqn : i.val=j.val
         · simpa only [residualShift,dif_pos eqn] using
             (contDiffOn_const : ContDiffOn ℝ ∞ (fun _ : Eu n => (0:StrongDual ℝ (Eu n))) U)
@@ -945,14 +956,14 @@ theorem native_invoice_firsts_regular (z : NativeInteger n pos Nmin) (choices : 
       | inr b =>
         refine ⟨?_,contDiffOn_const⟩
         let bank := a.2.2.1.val.1
-        let i := invoicePrimary D a
-        let j := invoicePrimary D b
-        have priv (t : Triples n) : ContDiffOn ℝ ∞ (registeredPrivate D G inv bank t) U :=
+        let i := invoicePrimary «D» a
+        let j := invoicePrimary «D» b
+        have priv (t : Triples n) : ContDiffOn ℝ ∞ (registeredPrivate «D» G inv bank t) U :=
           df _ (linearMaterialPotential_smooth _ _ (fun k => hg (.inr (bank,k))))
-        change ContDiffOn ℝ ∞ (fun x => primaryPairShift bank i j c (fun s t => registeredPrivate D G inv s t x)) U
-        by_cases lt : i<j
+        change ContDiffOn ℝ ∞ (fun x => primaryPairShift bank i j c (fun s t => registeredPrivate «D» G inv s t x)) U
+        by_cases lt : i < j
         · simpa only [primaryPairShift,dif_pos lt] using priv (⟨(i,j),lt⟩,c)
-        by_cases gt : j<i
+        by_cases gt : j < i
         · simpa only [primaryPairShift,dif_neg lt,dif_pos gt] using priv (⟨(j,i),gt⟩,c)
         simp only [primaryPairShift,dif_neg lt,dif_neg gt]
         exact contDiffOn_const
@@ -961,19 +972,19 @@ theorem native_invoice_firsts_regular (z : NativeInteger n pos Nmin) (choices : 
 old scalar or the public bank scalar of the original raw field. -/
 theorem native_registered_phase_regular {W : EuclideanSpace ℝ (Fin n) → Type*}
     [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
-    (z : NativeInteger n pos Nmin) (raw : D.Inputs → M → ℝ)
+    (z : NativeInteger n pos Nmin) (raw : «D».Inputs → M → ℝ)
     (smooth : ∀ i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (raw i))
     (T : TerminalFourierData (Register n) (OldLabel n) (PublicMode n) (Eu n) W)
     (H : SlowDebit.FourPartData Ord (OldLabel n) Ax (PublicMode n) Site (Eu n))
-    (L : ∀ x, WithLp 2 (Eu (D.beforePulse+1) × W x) →ₗᵢ[ℝ] Eu N)
+    (L : ∀ x, WithLp 2 (Eu («D».beforePulse+1) × W x) →ₗᵢ[ℝ] Eu N)
     (e : OpenPartialHomeomorph M (Eu n)) (he : e∈IsManifold.maximalAtlas (IM n) ∞ M)
     (U : Set (Eu n)) (inside : U⊆e.target) :
     let inv := (e.symm : Eu n → M)
-    let F := registeredTerminalFourier D T z raw inv
+    let F := registeredTerminalFourier «D» T z raw inv
     ∀ i, ContDiffOn ℝ ∞ ((carriedMainPacket F H L id).phase i) U := by
   intro inv F i
-  let G := characterPhysicalFields (Iso:=Fin D.ordinaryCount) (z.integerRead (fundedTorusAxis n)) (fun j => raw (.inl j))
-  have hg (i : PhysicalVertices n (Fin D.ordinaryCount)) : ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (G i) :=
+  let G := characterPhysicalFields (Iso:=Fin «D».ordinaryCount) (z.integerRead (fundedTorusAxis n)) (fun j => raw (.inl j))
+  have hg (i : PhysicalVertices n (Fin «D».ordinaryCount)) : ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (G i) :=
     linearMaterialPotential_smooth _ _ (fun j => smooth (.inl j))
   have pull (g : M → ℝ) (reg : ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ g) : ContDiffOn ℝ ∞ (g ∘ inv) U :=
     ((reg.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas he)).contDiffOn).mono inside
@@ -986,15 +997,40 @@ theorem native_registered_phase_regular {W : EuclideanSpace ℝ (Fin n) → Type
   cases i with
   | inl j =>
     change ContDiffOn ℝ ∞ (F.read (F.residualRow j.val)) U
-    rw [registeredTerminalFourier_old D T z raw inv j.val]
+    rw [registeredTerminalFourier_old «D» T z raw inv j.val]
     exact pull _ (hg _)
   | inr j =>
     let bank := j.2.2.1.val.1
     let label := (j.2.2.1.val.2,j.2.2.2)
     change ContDiffOn ℝ ∞ (F.read (F.masterRow (⟨bank,label.1⟩,label.2))) U
-    rw [registeredTerminalFourier_public D T z raw inv bank label]
+    rw [registeredTerminalFourier_public «D» T z raw inv bank label]
     exact pull _ (linearMaterialPotential_smooth _ _ (fun k => hg (.inr (bank,k))))
 
 end FundedSource
+
+#print axioms packetDyad_apply
+#print axioms packetDyad_norm
+#print axioms packetSplit_range
+#print axioms packetWeakProjection_from_normal
+#print axioms exists_native_normal_projection_price
+#print axioms realizedPacket_material_readings
+#print axioms native_named_inventory_price
+#print axioms native_main_transport_price
+#print axioms fixed_packet_field_prices
+#print axioms packetSlot_reconstruct
+#print axioms packet_slot_budget
+#print axioms native_main_acceleration_price
+#print axioms nativeMainPrices_valid
+#print axioms packet_event_two_readings
+#print axioms packet_funding_remainder_smooth
+#print axioms packet_tangent_covector_two_readings
+#print axioms native_affine_oneform_price
+#print axioms packet_event_phase_regular
+#print axioms packet_paidCovector_regular
+#print axioms native_tangent_covector_prices
+#print axioms tangentHalfSlot_reads
+#print axioms nativeTangentPrices_valid
+#print axioms native_invoice_firsts_regular
+#print axioms native_registered_phase_regular
 
 end CriticalEmbedding.Endpoint
