@@ -3,6 +3,10 @@ import CriticalEmbedding.Coefficients.NativeGaussianRawReadings
 /-! The original scalar, harmonic, and stress coordinates throughout a marked parameter chart. -/
 
 noncomputable section
+set_option maxHeartbeats 3600000
+set_option synthInstance.maxHeartbeats 120000
+set_option maxRecDepth 4096
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Module Function Filter MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
@@ -47,25 +51,24 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
-  {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (b : Module.Basis (Fin n) ℝ Model) («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
   {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
   (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
-local notation "G" => (Probe D.atlas → ℝ)
 local notation "EC" => EnergyColumnSpace Amb
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "KP" => kernelProbe D raw z m ρ θ d ds δ C code ε g
-local notation "Proj" => heldProjection D raw z m ρ θ d ds δ C code ε g
-local notation "sol" => terminalSolvedScalars D raw z m ρ θ ds ε
-local notation "Read" => ambientRead D raw z sf ds
-local notation "Endp" ε' => UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+local notation "Hold" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
+local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
+local notation "Proj" => heldProjection «D» raw z m ρ θ d ds δ C code ε g
+local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
+local notation "Read" => ambientRead «D» raw z sf ds
+local notation "Endp" ε':arg => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
 
 
 open CategoryTheory
@@ -74,41 +77,41 @@ open scoped Manifold
 local notation "Pulse" => Icc (0:ℝ) 1
 local notation "UnitSlow" => M × Pulse
 local notation "UnitMark" => UnitSlow × Angles
-local notation "UnitModel" => IM.prod (𝓡∂ 1)
+local notation "UnitModel" => ModelWithCorners.prod IM (𝓡∂ 1)
 local notation "HeldIndex" => Fin ((n-2)*(n-1)/2)
 local notation "Label" => Fin (4*n)
 local notation "axis" => fundedTorusAxis n
-local notation "recv" => fundedReceiver D.name
-local notation "Sol" => terminalSolvedScalars D raw z m ρ θ ds ε
-local notation "Detector" => restoredMasterCode z D.name recv (rowCode code)
+local notation "recv" => fundedReceiver «D».name
+local notation "Sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
+local notation "Detector" => restoredMasterCode z «D».name recv (rowCode code)
 
 attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-local notation "MarkModel" => UnitModel.prod 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
-local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
-local notation "Held" => sprayHeld D raw z m ρ θ d ds ε δ C code
-local notation "Row" => sprayRow D raw z sf ds
+local notation "MarkModel" => ModelWithCorners.prod UnitModel 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
+local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
+local notation "Held" => sprayHeld «D» raw z m ρ θ d ds ε δ C code
+local notation "Row" => sprayRow «D» raw z sf ds
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 local notation "ℓ" => sprayLabel n
-local notation "wk" => SmallEndpoint.weak D raw z m ρ sf θ d ds ε δ C code f
+local notation "wk" => SmallEndpoint.weak «D» raw z m ρ sf θ d ds ε δ C code f
 
 local notation "SF" => SymmetricSquare Model
 local notation "HomTo" T:arg => (fun x : M => Old x →L[ℝ] (Bundle.Trivial M T) x)
 
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
 local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
-local notation "Primitives" => (Fin ((n+1).choose 2) → ℝ)
+local notation "Primitives" => (Fin (Nat.choose (n+1) 2) → ℝ)
 local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Pressed" ord v => (Hold (sprayMark ord v)).ker
-local notation "Patch" => MaterialKernelPatch D raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "Pressed" ord:arg v:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (sprayMark ord v)))
+local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 
 local notation "Numerical" => AllCoordinates n pos (RemainingRegister n) (MasterRegister n)
-local notation "Site" => RetainedSite n (D.beforePulse+1)
-local notation "Runtime" => NativeMainlineGeometry D raw z m ρ sf θ d ds b g lo hi δ C code ε
-local notation "C05" => OriginalOptionalFloor D raw z sf ds m ρ θ d g lo hi δ C code ε
+local notation "Site" => RetainedSite n («D».beforePulse+1)
+local notation "Runtime" => NativeMainlineGeometry «D» raw z m ρ sf θ d ds b g lo hi δ C code ε
+local notation "C05" => OriginalOptionalFloor «D» raw z sf ds m ρ θ d g lo hi δ C code ε
 
 
 open CriticalEmbedding.SignedPencils
@@ -119,8 +122,8 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
 
-section Patch
-variable {D raw z m ρ sf θ d ds ε δ C code}
+section MaterialPatchProofs
+variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
 variable (P : Patch ord radius B μ)
 
@@ -184,7 +187,7 @@ def MaterialKernelPatch.gaussianReadInAmbient (_P : Patch ord radius B μ) (p : 
 
 /-- Both position and velocity use the true normal vector in the fixed physical ambient space. -/
 theorem MaterialKernelPatch.gaussianReadInAmbient_smooth
-    (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (i : Label) (j : Fin 2) : ContDiffOn ℝ ∞ (fun p => P.gaussianReadInAmbient p i j) P.rawSource := by
   obtain ⟨normal,smooth,_⟩ := spray
   let R (i : Label) (y : UnitSlow) := radius (ℓ i) (y.1,(sprayPulse lo hi ord y.2).val)
@@ -207,29 +210,29 @@ theorem MaterialKernelPatch.gaussianReadInAmbient_smooth
   let c : N := ⟨w,normal _ _ _ _⟩
   exact congrArg Subtype.val (N.orthogonalProjectionOnto_mem_subspace_eq_self c)
 
-local notation "Slow" r => (fun x => dotProduct (fun j => ((r j : ℤ) : ℝ)) (masterSlowMap axis raw x))
+local notation "Slow" r:arg => (fun x => dotProduct (fun j => ((r j : ℤ) : ℝ)) (masterSlowMap axis raw x))
 local notation "Master" => sprayMasterRow z
-local notation "Target" => upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n))
+local notation "Target" => upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))
 
-def MaterialKernelPatch.gaussianHeldRow (x : ChartSpace) (Q : Primitives) (i : Fin (D.beforePulse+1)) : ℝ :=
+def MaterialKernelPatch.gaussianHeldRow (x : ChartSpace) (Q : Primitives) (i : Fin («D».beforePulse+1)) : ℝ :=
   let form := materialPencilRead b Q
   let sq (φ : M → ℝ) := form (P.gaussianScalarFirst φ x) (P.gaussianScalarFirst φ x)
   let mode (r : Fin (n/20) → ℤ) := (integerRowCharacter r (μ x).2).cos * sq (Slow r)
   let row := fun l t => Master (recv i) l t
-  pulseDiagonal (Fin.last D.beforePulse) (sprayPulse lo hi ord (μ x).1.2).val i * sq (fun y => Sol y i) -
+  pulseDiagonal (Fin.last «D».beforePulse) (sprayPulse lo hi ord (μ x).1.2).val i * sq (fun y => Sol y i) -
     δ*siteAmplitude Target d i (μ x).1.1 * ∑ l,C.mulVec (Detector i) l *
       (mode (row l 0)+mode (row l 1)+mode (row l 0+row l 1))
 
 theorem MaterialKernelPatch.gaussianHeldRow_spec
-    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hsol : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sol)
-    (x : ChartSpace) (hx : x∈P.support) (Q : Primitives) (i : Fin (D.beforePulse+1)) :
+    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol)
+    (x : ChartSpace) (hx : x∈P.support) (Q : Primitives) (i : Fin («D».beforePulse+1)) :
     P.gaussianHeldRow b x Q i=Hold (sprayMark ord (μ x)) ((originalStressCoordinates b (P.material_source x hx)).symm Q) i := by
   let sq (r : Fin (n/20) → ℤ) := (materialCharacterFunctional r).contDiff.contMDiff.comp (masterSlowMap_smooth axis raw hf)
   have sφ (r : Fin (n/20) → ℤ) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (Slow r) := by
     simpa only [materialCharacterFunctional_apply] using sq r
-  have h := sprayHeld_natural D raw z m ρ θ d ds ε δ C code ord (μ x)
-    ((originalStressCoordinates b (P.material_source x hx)).symm Q) ((sprayHeldIndex D).symm i)
-  change Hold _ _ ((sprayHeldIndex D) ((sprayHeldIndex D).symm i))=_ at h
+  have h := sprayHeld_natural «D» raw z m ρ θ d ds ε δ C code ord (μ x)
+    ((originalStressCoordinates b (P.material_source x hx)).symm Q) ((sprayHeldIndex «D»).symm i)
+  change Hold _ _ ((sprayHeldIndex «D») ((sprayHeldIndex «D»).symm i))=_ at h
   simp only [Equiv.apply_symm_apply] at h
   unfold MaterialKernelPatch.gaussianHeldRow
   simpa only [sprayMode,P.gaussianScalarSquare b _ ((contMDiff_pi_module_iff.mp hsol) i),
@@ -237,7 +240,7 @@ theorem MaterialKernelPatch.gaussianHeldRow_spec
 
 theorem MaterialKernelPatch.gaussianHeldRow_smooth
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sol) (Q : Primitives) (i : Fin (D.beforePulse+1)) :
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (Q : Primitives) (i : Fin («D».beforePulse+1)) :
     ContDiffOn ℝ ∞ (fun x => P.gaussianHeldRow b x Q i) P.support := by
   have sq (φ : M → ℝ) (hφ : ContMDiff IM 𝓘(ℝ,ℝ) ∞ φ) :
       ContDiffOn ℝ ∞ (fun x => materialPencilRead b Q (P.gaussianScalarFirst φ x) (P.gaussianScalarFirst φ x)) P.support :=
@@ -248,8 +251,8 @@ theorem MaterialKernelPatch.gaussianHeldRow_smooth
     have sc := (materialCharacterFunctional r).contDiff.contMDiff.comp (masterSlowMap_smooth axis raw hf)
     exact ((chr.comp_contMDiffOn (contMDiff_snd.comp_contMDiffOn P.mark_smooth)).contDiffOn).mul
       (sq _ (by simpa only [materialCharacterFunctional_apply] using sc))
-  have diag : ContDiffOn ℝ ∞ (fun x => pulseDiagonal (Fin.last D.beforePulse) (sprayPulse lo hi ord (μ x).1.2).val i) P.support := by
-    by_cases eq : i=Fin.last D.beforePulse
+  have diag : ContDiffOn ℝ ∞ (fun x => pulseDiagonal (Fin.last «D».beforePulse) (sprayPulse lo hi ord (μ x).1.2).val i) P.support := by
+    by_cases eq : i=Fin.last «D».beforePulse
     · simp only [pulseDiagonal,if_pos eq]
       exact (((spraySlow_smooth (M := M) ord).snd.comp contMDiff_fst).comp_contMDiffOn P.mark_smooth).contDiffOn
     · simp only [pulseDiagonal,if_neg eq]
@@ -260,5 +263,5 @@ theorem MaterialKernelPatch.gaussianHeldRow_smooth
     ((contDiffOn_const.mul amp.contDiffOn).mul (ContDiffOn.sum fun l _ =>
       contDiffOn_const.mul (((mode _).add (mode _)).add (mode _))))
 
-end Patch
+end MaterialPatchProofs
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
