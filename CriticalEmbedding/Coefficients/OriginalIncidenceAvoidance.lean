@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NonpolarIncidenceCharts
 import CriticalEmbedding.Coefficients.RelativeManifoldAvoidance
 import CriticalEmbedding.Coefficients.FullEnergyRegularLocus
 import CriticalEmbedding.Coefficients.NativeEquatorialFibers
@@ -7,6 +8,11 @@ the original nonpolar marked incidence, with the polynomial value on
 the prescribed small or enlarged slice. -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 3600000
+set_option synthInstance.maxHeartbeats 120000
+set_option maxRecDepth 4096
 namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 
 open Function Set Filter Module Manifold Stress Incidence Incidence.OldRows ClosedIncidence
@@ -22,7 +28,7 @@ private def zeroSliceChart {Z L N : Type*} [TopologicalSpace Z] [TopologicalSpac
   let V : Set L := {l | (l,0)∈e.target}
   let back (l : L) : S := if h : l∈V then ⟨e.symm (l,0),(read _ (e.map_target h)).mpr
     (congrArg Prod.snd (e.right_inv h))⟩ else p
-  have rec (l : L) (hl : l∈V) : (back l).val=e.symm (l,0) := by simp only [back,dif_pos hl]
+  have recover (l : L) (hl : l∈V) : (back l).val=e.symm (l,0) := by simp only [back,dif_pos hl]
   have decode (z : S) (hz : z.val∈e.source) : ((e z.val).1,0)=e z.val :=
     Prod.ext rfl ((read z.val hz).mp z.property).symm
   refine {toFun := fun z => (e z.val).1,invFun := back,source := Subtype.val ⁻¹' e.source,target := V,
@@ -36,13 +42,13 @@ private def zeroSliceChart {Z L N : Type*} [TopologicalSpace Z] [TopologicalSpac
     exact e.map_source hz
   · intro l hl
     change (back l).val∈e.source
-    rw [rec _ hl]
+    rw [recover _ hl]
     exact e.map_target hl
   · intro z hz
     have inside : (e z.val).1∈V := (decode z hz).symm ▸ e.map_source hz
-    exact Subtype.ext ((rec _ inside).trans (by rw [decode z hz,e.left_inv hz]))
+    exact Subtype.ext ((recover _ inside).trans (by rw [decode z hz,e.left_inv hz]))
   · intro l hl
-    rw [rec _ hl]
+    rw [recover _ hl]
     exact congrArg Prod.fst (e.right_inv hl)
   · exact continuous_fst.continuousOn.comp (e.continuousOn.comp continuous_subtype_val.continuousOn
       (mapsTo_preimage _ _)) (mapsTo_univ _ _)
@@ -50,7 +56,7 @@ private def zeroSliceChart {Z L N : Type*} [TopologicalSpace Z] [TopologicalSpac
     apply Continuous.subtype_mk
     let coord (l : V) := (l.val,(0:N))
     have cc : Continuous coord := continuous_subtype_val.prodMk continuous_const
-    have eq : (fun l : V => (back l.val).val)=e.symm ∘ coord := funext fun l => rec _ l.property
+    have eq : (fun l : V => (back l.val).val)=e.symm ∘ coord := funext fun l => recover _ l.property
     rw [eq]
     exact e.symm.continuousOn.comp_continuous cc (fun l => l.property)
 
@@ -97,16 +103,19 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
 
-variable (D : NativeInventory I₀ M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  (ε : ℝ) {lo hi : ℝ} {f : M → Amb} (x : M) (s : Icc lo hi) {J : Type*} [Fintype J] (c : J → Freq →₀ ℂ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+  (ε : ℝ) {lo hi : ℝ} {f : M → (ReferenceAmbient n)} (x : M) (s : Icc lo hi) {J : Type*} [Fintype J] (c : J → Frequency (n/20) →₀ ℂ)
 
 local notation "Nrm" => normalSpace (I := I₀) f
-local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
+local notation "Hold" => originalIntegerHeld (I := I₀) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
 local notation "K" => (fun a : Angles => (Hold (x,a,s)).ker)
-local notation "Rows" => (fun _ : Angles => originalMaskedOptional D raw z sf ds x)
+local notation "Rows" => (fun _ : Angles => originalMaskedOptional «D» raw z sf ds x)
 
 local notation "Ang" => (Fin (n/20) → ℝ)
 local notation "Host" => HeldChartMark E₀ (n/20)
@@ -115,43 +124,43 @@ local notation "Fr" => (Fin (2*n-1) → Host → Y₀)
 local notation "Pol" => (J → Old x →L[ℝ] Nrm x)
 local notation "FC" => (Fin (2*n-1) → ℝ)
 local notation "axis" => fundedTorusAxis n
-local notation "layout" => CoupledQuint.measuring pos D.name
-  (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
-local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
+local notation "layout" => CoupledQuint.measuring pos «D».name
+  (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
+local notation "base" => fun (x : M) (i : Fin («D».beforePulse+1)) => restoredScalarList pos axis z m «D».name ρ θ raw i x
 local notation "Sols" => solvedScalarFamily layout ds base ε
 
-variable (b : Module.Basis (Fin n) ℝ E₀)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 
 local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
 local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
-local notation "Row" => frameOptionalRow D raw z sf ds b x
-local notation "Read" => originalNominatedRead D raw z sf ds x s b
+local notation "Row" => frameOptionalRow «D» raw z sf ds b x
+local notation "Read" => originalNominatedRead «D» raw z sf ds x s b
 local notation "Offset" => originalNominatedOffset x s c b
 local notation "HostCoeffs" => FourColumnFamily n (Nrm x)
 local notation "Mark" => (Ang × Nrm x)
 local notation "FullMark" => (Mark × Pol)
 
 local notation "Model" => ProjectorModel n (n-1)
-local notation "Root" => originalNominatedRoot D raw z m ρ sf θ d ds δ C code ε x s c
-local notation "Dir" => originalNominatedDirection D raw z m ρ sf θ d ds δ C code ε x s c
+local notation "Root" => originalNominatedRoot (n := n) (M := M) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c
+local notation "Dir" => originalNominatedDirection (n := n) (M := M) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c
 
 variable (R : OldLine n → ℝ)
 local notation "SphereFam" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R
 local notation "Marks" => ProjectiveMark (E := Nrm x) z.oldRows
-local notation "RootAt" => fullEnergyMarkedRoot D raw z m ρ sf θ d ds δ C code ε x s c
+local notation "RootAt" => fullEnergyMarkedRoot (n := n) (M := M) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c
 local notation "EnergyInc" => NonpolarIncidence (E := Nrm x) z.oldRows K Rows c R
 local notation "SmallInc" => {y : EnergyInc // y.val.2.2=0}
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
-variable (pol : P →L[ℝ] Pol)
-local notation "Bad" => exceptionalOriginalSet D raw z m ρ sf θ d ds δ C code ε x s c R
+variable (pol : P →L[ℝ] (J → VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x →L[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x))
+local notation "Bad" => exceptionalOriginalSet (n := n) (M := M) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
 
 /-- The exact marked equations with a specified linear polynomial
 parameter. Norm constraints are carried by the sphere subtype. -/
 def originalMarkedSlice : Set ((SphereFam×P)×Marks) :=
   {q | (∀ i,q.1.1.val i-q.2.val.2.2 i (q.1.1.val i)≠0) ∧ RootAt q.1.1.val (pol q.1.2) q.2}
 
-local notation "Slice" => originalMarkedSlice D raw z m ρ sf θ d ds δ C code ε x s c R
+local notation "Slice" => originalMarkedSlice (n := n) (M := M) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
 
 /-- Counted charts for the exceptional subset of the *whole* marked
 incidence. The hemisphere, projector and implicit-function changes are
@@ -159,9 +168,10 @@ composed before restricting the normal coordinate to zero. -/
 theorem original_marked_slice_chart_cover
     (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
     (hn : 100≤n) (inj : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (κ : ℝ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) «D» raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
-    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols) :
+    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sols) :
     locallyCoveredBad (Slice pol) {q | (q.val.1.1.val,q.val.1.2)∈Bad pol} (n+6-(n+1-n/20)) := by
   classical
   intro p
@@ -183,9 +193,9 @@ theorem original_marked_slice_chart_cover
   have inA : a∈A.target := (energyChart_center R hR a) ▸ A.map_source (mem_univ (0:Tg))
   have atP : p.val∈coords.source := ⟨⟨inA,mem_univ _⟩,hm⟩
   have valP : coords p.val=((0,u),k) := Prod.ext (Prod.ext aZero rfl) rfl
-  let InChart := chartNonpolarIncidence D raw z m ρ sf θ d ds δ C code ε x s c R a basis pol idx
+  let InChart := chartNonpolarIncidence (n := n) (M := M) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R a basis pol idx
   have read (v : (SphereFam×P)×Marks) (hv : v∈coords.source) : v∈Slice pol ↔ coords v∈InChart := by
-    have va : energyHemisphereFamily R a.val (A.symm v.1.1)=v.1.1.val := congrArg Subtype.val (A.right_inv hv.1.1)
+    have va : energyHemisphereFamily R a.val (A.symm v.1.1)=v.1.1.val := congrArg (fun a₀ : SphereFam => a₀.val) (A.right_inv hv.1.1)
     have vk := M₀.right_inv hv.2
     change _ ↔ M₀.symm v.2∈M₀.source ∧
       (∀ i,energyHemisphereFamily R a.val (A.symm v.1.1) i-(M₀ (M₀.symm v.2)).val.2.2 i
@@ -194,9 +204,8 @@ theorem original_marked_slice_chart_cover
     rw [va,vk]
     exact ⟨fun h => ⟨M₀.map_target hv.2,h⟩,fun h => h.2⟩
   have hit : ((0,u),k)∈InChart := valP ▸ (read _ atP).mp p.property
-  obtain ⟨fr,O,H,openV,zeroV,_,ident,cover⟩ := nonpolar_exceptional_chart_cover D raw z m ρ sf θ d ds
-    δ C code ε x s c b R a basis pol idx metric hn hR κ frames hf hsol u k hit
-  let L := (fderiv ℝ (nonpolarChartEquations D raw z sf ds x s c b R a basis pol idx fr) ((0,u),k)).ker
+  obtain ⟨fr,O,H,openV,zeroV,_,ident,cover⟩ := nonpolar_exceptional_chart_cover (n := n) (M := M) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R a basis pol idx metric hn hR κ frames hf hsol u k hit
+  let L := (fderiv ℝ (nonpolarChartEquations (f := f) «D» raw z sf ds x s c b R a basis pol idx fr) ((0,u),k)).toLinearMap.ker
   let e := coords.trans H.chart
   have eq (v) (hv : v∈e.source) : v∈Slice pol ↔ (e v).2=0 :=
     (read v hv.1).trans (ident _ hv.2)
@@ -233,22 +242,22 @@ private theorem locallyCoveredBad.homeomorph {Y Z : Type*} [TopologicalSpace Y] 
 private theorem physical_marked_eq (A : OldLine n → EnergyColumnSpace (Nrm x)) (u : Pol) (μ : Marks) :
     RootAt A u μ ↔ ∀ Q∈K μ.val.1,μ.val.2.1 (sectionValue z.oldRows Rows c μ.val.1 A u Q)=0 := by
   let B (i : OldLine n) := (energyColumnEquiv (V := Nrm x)).symm (A i)
-  have rec : (fun i => fourEnergyColumns (B i))=A := funext fun i => (energyColumnEquiv (V := Nrm x)).apply_symm_apply _
-  have eq (Q : Old x) := original_sectionValue D raw z sf ds x c μ.val.1 B u Q
+  have recover : (fun i => fourEnergyColumns (B i))=A := funext fun i => (energyColumnEquiv (V := Nrm x)).apply_symm_apply _
+  have eq (Q : Old x) := original_sectionValue «D» raw z sf ds x c μ.val.1 B u Q
   constructor
   · intro h Q hQ
-    rw [←rec,eq]
+    rw [←recover,eq]
     exact h Q hQ
   · intro h Q hQ
     have value := h Q hQ
-    rw [←rec,eq] at value
+    rw [←recover,eq] at value
     exact value
 
 private def toOriginalIncidence (p : Slice pol) : EnergyInc := by
   refine ⟨(p.val.2,p.val.1.1.val,pol p.val.1.2),fun i => ⟨p.val.1.1.property i,p.property.1 i⟩,?_⟩
-  exact (physical_marked_eq D raw z m ρ sf θ d ds δ C code ε x s c _ _ _).mp p.property.2
+  exact (physical_marked_eq (n := n) (M := M) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c _ _ _).mp p.property.2
 
-local notation "ToInc" => toOriginalIncidence D raw z m ρ sf θ d ds δ C code ε x s c R
+local notation "ToInc" => toOriginalIncidence (n := n) (M := M) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
 
 private theorem continuous_toOriginalIncidence : Continuous (ToInc pol) := by
   apply Continuous.subtype_mk
@@ -259,11 +268,11 @@ private theorem continuous_toOriginalIncidence : Continuous (ToInc pol) := by
 private def fromOriginalIncidence (p : EnergyInc) (u : P) (eq : pol u=p.val.2.2) : Slice pol := by
   let v : SphereFam := ⟨p.val.2.1,fun i => (p.property.1 i).1⟩
   refine ⟨((v,u),p.val.1),fun i => (p.property.1 i).2,?_⟩
-  apply (physical_marked_eq D raw z m ρ sf θ d ds δ C code ε x s c v.val (pol u) p.val.1).mpr
+  apply (physical_marked_eq (n := n) (M := M) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c v.val (pol u) p.val.1).mpr
   rw [eq]
   exact p.property.2
 
-local notation "FromInc" => fromOriginalIncidence D raw z m ρ sf θ d ds δ C code ε x s c R
+local notation "FromInc" => fromOriginalIncidence (n := n) (M := M) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
 local notation "IdP" => (ContinuousLinearMap.id ℝ Pol)
 local notation "Pzero" => (Fin 0 → ℝ)
 local notation "Zer" => (0 : Pzero →L[ℝ] Pol)
@@ -276,9 +285,9 @@ def markedLargeHomeomorph : EnergyInc ≃ₜ Slice IdP where
   right_inv _ := rfl
   continuous_toFun := by
     apply Continuous.subtype_mk
-    refine (incidenceEnergyParameter_continuous D raw z m ρ sf θ d ds δ C code ε x s c R).prodMk
+    refine (incidenceEnergyParameter_continuous (n := n) (M := M) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R).prodMk
       (continuous_fst.comp continuous_subtype_val)
-  continuous_invFun := continuous_toOriginalIncidence D raw z m ρ sf θ d ds δ C code ε x s c R IdP
+  continuous_invFun := continuous_toOriginalIncidence (n := n) (M := M) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R IdP
 
 /-- The true zero-polynomial subspace corresponds to a zero-dimensional
 linear parameter. The inclusion of that subspace retains its mark. -/
@@ -294,10 +303,10 @@ def markedSmallHomeomorph : SmallInc ≃ₜ Slice Zer where
     exact Prod.ext (Prod.ext rfl (Subsingleton.elim _ _)) rfl
   continuous_toFun := by
     apply Continuous.subtype_mk
-    have h := (incidenceEnergyParameter_continuous D raw z m ρ sf θ d ds δ C code ε x s c R).comp continuous_subtype_val
+    have h := (incidenceEnergyParameter_continuous (n := n) (M := M) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R).comp continuous_subtype_val
     exact ((continuous_fst.comp h).prodMk continuous_const).prodMk
       (continuous_fst.comp (continuous_subtype_val.comp continuous_subtype_val))
-  continuous_invFun := (continuous_toOriginalIncidence D raw z m ρ sf θ d ds δ C code ε x s c R Zer).subtype_mk _
+  continuous_invFun := (continuous_toOriginalIncidence (n := n) (M := M) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R Zer).subtype_mk _
 
 /-- Uniform relative removal of the actual exceptional inverse images
 on both sides of the zero-polynomial inclusion. The source compactum
@@ -305,9 +314,10 @@ and its arbitrary incoming continuous trace are unchanged. -/
 theorem original_nonpolar_relative_avoidance
     (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
     (hn : 100≤n) (inj : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (κ : ℝ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) «D» raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
-    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
+    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sols)
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
     (L : Set X) (compact : IsCompact L) (src : smoothImagesIn L univ (fun d => d<n+6-(n+1-n/20)))
     (B : Set L) (hB : IsClosed B) :
@@ -318,13 +328,13 @@ theorem original_nonpolar_relative_avoidance
     (∀ F : C(L,EnergyInc),(∀ t∈B,F t∉large) →
       ∃ G : C(L,EnergyInc),Nonempty (F.HomotopyRel G B) ∧ ∀ t,G t∉large) := by
   intro large small
-  obtain ⟨_,cl,cs⟩ := energy_exceptional_closed_on_small_and_marked D raw z m ρ sf θ d ds δ C code ε x s c b R
+  obtain ⟨_,cl,cs⟩ := energy_exceptional_closed_on_small_and_marked (n := n) (M := M) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
     metric hn inj κ frames hR hf hsol
-  let smallChart := markedSmallHomeomorph D raw z m ρ sf θ d ds δ C code ε x s c R
-  let largeChart := markedLargeHomeomorph D raw z m ρ sf θ d ds δ C code ε x s c R
-  have hs := original_marked_slice_chart_cover D raw z m ρ sf θ d ds δ C code ε x s c b R Zer
+  let smallChart := markedSmallHomeomorph (n := n) (M := M) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
+  let largeChart := markedLargeHomeomorph (n := n) (M := M) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
+  have hs := original_marked_slice_chart_cover (n := n) (M := M) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R Zer
     metric hn inj κ frames hR hf hsol
-  have hl := original_marked_slice_chart_cover D raw z m ρ sf θ d ds δ C code ε x s c b R IdP
+  have hl := original_marked_slice_chart_cover (n := n) (M := M) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R IdP
     metric hn inj κ frames hR hf hsol
   have same (t : SmallInc) : t∈small ↔ ((smallChart t).val.1.1.val,(smallChart t).val.1.2)∈Bad Zer := by
     change (t.val.val.2.1,t.val.val.2.2)∈Bad IdP ↔ (t.val.val.2.1,(0:Pzero))∈Bad Zer
