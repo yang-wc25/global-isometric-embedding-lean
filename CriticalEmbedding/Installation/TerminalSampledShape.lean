@@ -1,3 +1,5 @@
+import CriticalEmbedding.Coefficients.NativeTransportedTerminalReaders
+import CriticalEmbedding.Coefficients.NativeElectedHistoryBalance
 import CriticalEmbedding.Coefficients.NativeBufferedGaussianHistory
 import CriticalEmbedding.Coefficients.NativeEmbeddedMetricStart
 import CriticalEmbedding.Coefficients.NativeGaussianFullShapeGroup
@@ -3960,7 +3962,7 @@ private theorem funded_applied_last_waveform_at_room (a : M) (center : Model) (s
     (regular : ∀ s,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ s)) (ranged : ∀ s,range (χ s)⊆Icc 0 1)
     (outer : ∀ s,tsupport (d s)⊆interior {x | ds s x=1})
     (layer : ∀ s,tsupport (d s)⊆interior {x | χ s x=1} ∧ tsupport (χ s)⊆interior {x | ds s x=1})
-    (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (solve : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
     (smoothPre : ContMDiff IM 𝓘(ℝ,Target) ∞ pre)
     (smoothEnd : ContMDiff IM 𝓘(ℝ,Target) ∞ Fout)
@@ -6441,7 +6443,7 @@ changes only its complete order and normal basis, for every stress input. -/
 private theorem native_funded_model_on_material_mark
     (a c : M) (center : Model) (start : Local)
     (invEq : (pull (rooms.chart a)) = ((extChartAt IM c).symm : Model→M))
-    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε) (hs : 1 ≤ strength)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε) (hs : 1 ≤ strength)
     (ranged : ∀ h,Set.range (χ h) ⊆ Icc 0 1)
     (marked : ∀ h,tsupport (d h) ⊆ interior {x | χ h x=1}) :
     let i := rooms.chart a
@@ -6526,7 +6528,7 @@ private theorem native_room_nominal_packet_family
     (hf : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (hi : ∀ x, Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (hd : ∀ l, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d l)) (hsf : ∀ l, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf l))
     (hds : ∀ l, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds l))
-    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (qG : Fin (Module.finrank ℝ (OldLine n → FourEnergy →L[ℝ] Amb)) → ℝ)
     (decode : ∀ l, originalSprayRawDecode (OldLine n) (2*n-1) qG l =
       materialRawDecode (n:=n) q ((sprayLabel n).symm l))
@@ -6639,7 +6641,7 @@ theorem BufferedGaussianProgram.exists_grouped_nominal_open
       (nativePhysicalFrameWindow (I:=IM) f (H₀.anchor i)))
     (hf : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (hsf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf l)) (hds : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds l))
-    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (program : BufferedGaussianProgram b «D» raw z m ρ sf θ d ds ε δ C code seed g χ weight weak fields imm) :
     ∃ E : UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε (lo:=lowerₚ) (hi:=upperₚ),
     ∃ (V : Set (M×ℝ)) (B₁ : M×ℝ → Arr), IsOpen V ∧ (univ:Set M) ×ˢ Icc lowerₚ upperₚ ⊆ V ∧
@@ -6741,7 +6743,7 @@ theorem BufferedGaussianProgram.exists_grouped_nominal
       (nativePhysicalFrameWindow (I:=IM) f (H₀.anchor i)))
     (hf : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (hsf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf l)) (hds : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds l))
-    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (program : BufferedGaussianProgram b «D» raw z m ρ sf θ d ds ε δ C code seed g χ weight weak fields imm) :
     ∃ E : UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε (lo:=lowerₚ) (hi:=upperₚ),
     ∃ (V : Set (M×ℝ)) (B₁ : M×ℝ → Arr), IsOpen V ∧ (univ:Set M) ×ˢ Icc lowerₚ upperₚ ⊆ V ∧
@@ -7289,7 +7291,7 @@ private theorem native_grouped_nominal_with_frozen_success
       (nativePhysicalFrameWindow (I:=IM) f (H₀.anchor i)))
     (hf : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (hsf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf l)) (hds : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds l))
-    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (program : BufferedGaussianProgram b «D» raw z m ρ sf θ d ds ε δ C code seed g χ weight weak fields imm) :
     ∃ E : UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε (lo:=lowerₚ) (hi:=upperₚ),
     ∃ (V : Set (M×ℝ)) (B₁ : M×ℝ → Arr), IsOpen V ∧ (univ:Set M) ×ˢ Icc lowerₚ upperₚ ⊆ V ∧
@@ -7549,7 +7551,7 @@ private theorem native_funded_grouped_point_fit
     (nominal : Tg.ids → HeldChartMark Model (n/20) → Shape)
     (full : ∀ j key (hk : key∈Tg.K j), nominal j key =
       fullMarkRead (Tg.decode j key) (ord j) (frame j (Tg.decode j key).1) (Tg.K_point j key hk).1)
-    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε) (strong : 1≤strength)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε) (strong : 1≤strength)
     (ranged : ∀ h, Set.range (χ h) ⊆ Icc 0 1)
     (marked : ∀ h, tsupport (d h) ⊆ interior {x | χ h x=1})
     (a : M) (center : Model) (start : Local) (bound : ℝ) (hbound : 0≤bound) :
@@ -7829,7 +7831,7 @@ private theorem native_funded_grouped_point_germ
     (readOpen : ∀ j key (hk : key∈Tg.smoothDomain j) (_hpulse : key.2.2∈Icc lowerₚ upperₚ),
       nominal j key = fullMarkRead (Tg.decode j key) (ord j) (frame j (Tg.decode j key).1)
         ((extChartAt IM (Tg.center j:M)).map_target hk.2))
-    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε) (strong : 1≤strength)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε) (strong : 1≤strength)
     (ranged : ∀ h, Set.range (χ h) ⊆ Icc 0 1)
     (marked : ∀ h, tsupport (d h) ⊆ interior {x | χ h x=1})
     (a : M) (center : Model) (start : Local) :
@@ -8042,7 +8044,7 @@ private theorem native_funded_grouped_kernel_jet
     (readOpen : ∀ j key (hk : key∈Tg.smoothDomain j) (_hpulse : key.2.2∈Icc lowerₚ upperₚ),
       nominal j key = fullMarkRead (Tg.decode j key) (ord j) (frame j (Tg.decode j key).1)
         ((extChartAt IM (Tg.center j:M)).map_target hk.2))
-    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε) (strong : 1≤strength)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε) (strong : 1≤strength)
     (ranged : ∀ h, Set.range (χ h) ⊆ Icc 0 1)
     (marked : ∀ h, tsupport (d h) ⊆ interior {x | χ h x=1})
     (a : M) (center : Model) (start : Local) (metric : Model → Str ≃L[ℝ] StrongDual ℝ Str) :
@@ -8135,7 +8137,7 @@ private theorem native_funded_grouped_paid_jet
       nominal j key=fullMarkRead (Tg.decode j key) (ord j) (frame j (Tg.decode j key).1)
         ((extChartAt IM (Tg.center j:M)).map_target hk.2))
     (Kname qRad : ℝ) (nomPrice : ∀ j key,key∈Tg.K j → ‖fderiv ℝ (nominal j) key‖≤Kname)
-    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε) (strong : 1≤strength)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε) (strong : 1≤strength)
     (ranged : ∀ h, Set.range (χ h)⊆Icc 0 1)
     (marked : ∀ h, tsupport (d h)⊆interior {x | χ h x=1})
     (a : M) (ha : a∈(rg).centers) (center : Model) (start : Local)
@@ -8577,7 +8579,7 @@ private theorem native_funded_grouped_mean_rooms
     (regular : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ h)) (ranged : ∀ h,range (χ h)⊆Icc 0 1)
     (outer : ∀ h,tsupport (d h)⊆interior {x | ds h x=1})
     (layer : ∀ h,tsupport (d h)⊆interior {x | χ h x=1} ∧ tsupport (χ h)⊆interior {x | ds h x=1})
-    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
     (smoothPre : ContMDiff IM 𝓘(ℝ,Target) ∞ pre) (smoothEnd : ContMDiff IM 𝓘(ℝ,Target) ∞ Fout)
     (relative : ∀ x v, |originalResidual g Fout x v v|≤(1/2:ℝ)*g.inner x v v)
@@ -9088,8 +9090,8 @@ private theorem native_funded_rooms_from_tight_history
       (solvedScalarFamily (nativeMeasuring «D») ds
         (fun x i => restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x) ε))
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
-    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
-    (debits : GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
+    (debits : HistoryCoordinates.GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code
       g g₀ h₇ height s dist cb db lim χ weight weak fields) (saveNormal : Bool := false) :
     let j := max 1 requestedJ
     let nomTicket := native_grouped_nominal_derivative_price (Tg:=Tg) nom regOpen
@@ -12772,8 +12774,8 @@ theorem native_grouped_cell_book_and_funded_history_with_entrance
       (solvedScalarFamily (nativeMeasuring «D») ds
         (fun x i => restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x) ε))
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
-    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
-    (debits : GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
+    (debits : HistoryCoordinates.GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code
       g g₀ h₇ height s dist cb db lim χ weight weak fields)
     (program : BufferedGaussianProgram b «D» raw z m ρ sf θ d ds ε δ C code seed g χ weight weak fields refImm) (saveNormal : Bool := false) :
     let gm : Fibre ≃L[ℝ] StrongDual ℝ Fibre := by
@@ -13084,8 +13086,8 @@ abbrev native_grouped_cell_book_and_funded_history_for_quartic
       (solvedScalarFamily (nativeMeasuring «D») ds
         (fun x i => restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x) ε))
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
-    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
-    (debits : GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
+    (debits : HistoryCoordinates.GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code
       g g₀ h₇ height s dist cb db lim χ weight weak fields)
     (program : BufferedGaussianProgram b «D» raw z m ρ sf θ d ds ε δ C code seed g χ weight weak fields refImm) (saveNormal : Bool := false) :=
   native_grouped_cell_book_and_funded_history_with_entrance
@@ -13150,8 +13152,8 @@ theorem native_grouped_cell_book_and_funded_history
       (solvedScalarFamily (nativeMeasuring «D») ds
         (fun x i => restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x) ε))
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
-    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
-    (debits : GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
+    (debits : HistoryCoordinates.GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code
       g g₀ h₇ height s dist cb db lim χ weight weak fields)
     (program : BufferedGaussianProgram b «D» raw z m ρ sf θ d ds ε δ C code seed g χ weight weak fields refImm) :
     let gm : Fibre ≃L[ℝ] StrongDual ℝ Fibre := by
