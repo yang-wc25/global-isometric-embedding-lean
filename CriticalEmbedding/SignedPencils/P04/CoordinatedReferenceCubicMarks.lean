@@ -21,13 +21,13 @@ open scoped Matrix.Norms.Elementwise ContDiff InnerProductSpace BigOperators
 
 namespace CriticalEmbedding.SignedPencils.P04
 
-variable {E H M T I X S F Y Z ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
+variable {E H M T I X S F Y Z «ι» : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
     {IM : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] {n N : ℕ} [Fintype I]
     [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [FiniteDimensional ℝ Y]
-    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z] [Fintype ι] [DecidableEq ι]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z] [Fintype «ι»] [DecidableEq «ι»]
 
 local notation "Amb" => EuclideanSpace ℝ (Fin N)
 local notation "D₄" => EuclideanSpace ℝ (Fin 4)
@@ -82,7 +82,7 @@ theorem globalSpray_coordinate_installed_cubic_submersive
     {hC : Function.Surjective C} {σ : C.ker} {sign : ℝ} {sheet : Set (StrongDual ℝ X)}
     {β : I → StrongDual ℝ X} {mask : I → ℝ} (groups : InstalledGroupFrames a hC σ sign sheet β mask)
     (metric : S ≃L[ℝ] StrongDual ℝ S) (hm : ∀ q : S, q≠0 → 0 < metric q q)
-    (e : Basis ι ℝ X) (hrows : a.heldTensorEntries) (held : X →L[ℝ] S →L[ℝ] F) :
+    (e : Basis «ι» ℝ X) (hrows : a.heldTensorEntries) (held : X →L[ℝ] S →L[ℝ] F) :
     let axis := fun i => ![basisChange i (fourHarmonicColumn (θ i)),basisChange i (fourHarmonicVelocity (θ i))]
     let sample := globalSprayCoordinatePair (IM:=IM) ref π rad χ cols y hn coord axis
     ∀ read : (I → Y) × (I → Y) → Grp → CubicStructuredTarget,
@@ -149,7 +149,7 @@ markings. Submersivity at the central mark uses ambient four-column
 variations at fixed harmonic values. -/
 theorem CoordinatedReferenceCubicMarkRows.exists_submersive_patch
     (a : CoordinatedReferenceCubicMarkRows (Y := Y) (IM := IM) n ref π rad χ cols j C dC x)
-    (metric : S ≃L[ℝ] StrongDual ℝ S) (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ X)
+    (metric : S ≃L[ℝ] StrongDual ℝ S) (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis «ι» ℝ X)
     (hs : ∀ᶠ z in 𝓝 (0,x), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ dC z)
     (stress : Raw × Z → S) (sign : Z → ℝ) (ht : ContinuousAt stress (0,x)) (hsg : ContinuousAt sign x)
     (ht₀ : stress (0,x) = (a.stress : S)) (hs₀ : sign x = a.sign) :
@@ -229,7 +229,7 @@ theorem CoordinatedReferenceCubicMarkRows.exists_submersive_patch
 marked family, even when each center uses its own normal coordinates. -/
 theorem elect_compact_coordinated_reference_cubic_marks
     (K : Set Z) (hK : IsCompact K) (metric : S ≃L[ℝ] StrongDual ℝ S)
-    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ X)
+    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis «ι» ℝ X)
     (center : ∀ x : K, CoordinatedReferenceCubicMarkRows (Y := Y) (IM := IM) n ref π rad χ cols j C dC x)
     (hs : ∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ dC z)
     (stress : Raw × Z → S) (sign : Z → ℝ)
