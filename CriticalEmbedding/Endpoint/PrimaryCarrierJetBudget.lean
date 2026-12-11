@@ -38,11 +38,6 @@ private abbrev Xn (n : ℕ) := EuclideanSpace ℝ (Fin n)
 private abbrev Row (n : ℕ) := Xn n →L[ℝ] ℂ
 private abbrev Hess (n : ℕ) := Xn n →L[ℝ] Row n
 
-private theorem carrier_linear_continuous (U V : Type*)
-    [NormedAddCommGroup U] [NormedSpace ℝ U] [FiniteDimensional ℝ U]
-    [NormedAddCommGroup V] [NormedSpace ℝ V] (T : U →ₗ[ℝ] V) :
-    Continuous T := T.continuous_of_finiteDimensional
-
 private theorem carrier_unit_compact (V : Type*) [NormedAddCommGroup V]
     [NormedSpace ℝ V] [FiniteDimensional ℝ V] :
     IsCompact {u : V | ‖u‖ ≤ (1 : ℝ)} := by
@@ -77,8 +72,9 @@ theorem primaryHessian_symm (H : Matrix (Fin n) (Fin n) ℂ) (hH : H.transpose=H
 theorem primaryHessian_continuousOn {P : Type*} [TopologicalSpace P] (K : Set P)
     (H : P → Matrix (Fin n) (Fin n) ℂ) (hH : ∀ i j,ContinuousOn (fun p => H p i j) K) :
     ContinuousOn (fun p => primaryHessian (H p)) K := by
-  let T : (Fin n → Fin n → ℂ) →ₗ[ℝ] Hess n :=
-    { toFun := fun A => primaryHessian (Matrix.of A)
+  let T : (Fin n → Fin n → ℂ) →L[ℝ] Hess n :=
+    LinearMap.toContinuousLinearMap {
+      toFun := fun A => primaryHessian (Matrix.of A)
       map_add' := by
         intro A B
         apply ContinuousLinearMap.ext
@@ -97,8 +93,7 @@ theorem primaryHessian_continuousOn {P : Type*} [TopologicalSpace P] (K : Set P)
           Matrix.of_apply, Pi.smul_apply, Complex.real_smul, Finset.mul_sum, mul_assoc] }
   have entrywise : ContinuousOn (fun p i j => H p i j) K :=
     continuousOn_pi.mpr fun i => continuousOn_pi.mpr fun j => hH i j
-  have linear := carrier_linear_continuous (Fin n → Fin n → ℂ) (Hess n) T
-  exact linear.comp_continuousOn entrywise
+  exact T.continuous.comp_continuousOn entrywise
 
 def primaryDamping (H : Matrix (Fin n) (Fin n) ℂ) (Y : Xn n) : ℝ :=
   (primaryHessian H Y Y).im/2
