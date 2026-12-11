@@ -27,6 +27,27 @@ variable {«ι» E H M EY HY Y Z : Type*} [Fintype «ι»] {N : ℕ}
 
 local notation "Raw" => RealChartSpace (finrank ℝ («ι» → Col N))
 
+private abbrev recenteredSprayAt
+    (f : M → Eu N) (π : Y → M) (R χ : «ι» → Y → ℝ)
+    (p : Z → Y) (v : Z → «ι» → Fin 2 → Eu 4) (A' : «ι» → Y → Col N) : Prop :=
+  let S := fun y => normalSpace (I:=IM) f (π y)
+  ∃ hn' : ∀ y j u, A' j y u∈S y,
+    (∀ j, ContMDiff IY 𝓘(ℝ,Col N) ∞ (A' j)) ∧
+    (∀ y j, (∑ k : Fin 4, ‖A' j y (EuclideanSpace.single k 1)‖^2)=R j y^2) ∧
+    (∀ z j, 3≤finrank ℝ (((A' j (p z)).codRestrict (S (p z)) (hn' (p z) j)).toLinearMap.range)) ∧
+    let Ψ := referenceNormalSprayGlobalFamily (I:=IM) f π R χ A'
+    ∃ hΨ : ∀ q y j u, Ψ q y j u∈S y,
+      ContMDiff (𝓘(ℝ,«ι» → Col N).prod IY) 𝓘(ℝ,«ι» → Col N) ∞
+        (fun w : («ι» → Col N) × Y => Ψ w.1 w.2) ∧
+      (∀ y j, Ψ 0 y j=A' j y) ∧
+      (∀ z j k, Ψ 0 (p z) j (v z j k)=A' j (p z) (v z j k)) ∧
+      (∀ q y j, (∑ k : Fin 4, ‖Ψ q y j (EuclideanSpace.single k 1)‖^2)=R j y^2) ∧
+      ∃ δ>0, ∀ q∈Metric.ball (0 : «ι» → Col N) δ, ∀ z,
+        (∀ j, 3≤finrank ℝ (((Ψ q (p z) j).codRestrict (S (p z)) (hΨ q (p z) j)).toLinearMap.range)) ∧
+        let readings := fun (b : «ι» → Col N) j k =>
+          (⟨Ψ b (p z) j (v z j k),hΨ b (p z) j (v z j k)⟩ : S (p z))
+        HasFDerivAt readings (fderiv ℝ readings q) q ∧ Function.Surjective (fderiv ℝ readings q)
+
 /-- Choose the first rotation and produce the actual submersive second
 rotation through it. Its value and velocity columns at parameter zero
 are the same two columns of the first elected material field. -/
@@ -50,23 +71,7 @@ theorem exists_elected_recentered_normal_spray
     let e := originalSprayRawDecode «ι» N
     ∃ θ∈elected, θ∈Metric.ball (0 : Raw) ρ ∧
       let A' := fun j y => Ω (e θ) y j
-      let S := fun y => normalSpace (I:=IM) f (π y)
-      ∃ hn' : ∀ y j u, A' j y u∈S y,
-        (∀ j, ContMDiff IY 𝓘(ℝ,Col N) ∞ (A' j)) ∧
-        (∀ y j, (∑ k : Fin 4, ‖A' j y (EuclideanSpace.single k 1)‖^2)=R j y^2) ∧
-        (∀ z j, 3≤finrank ℝ (((A' j (p z)).codRestrict (S (p z)) (hn' (p z) j)).toLinearMap.range)) ∧
-        let Ψ := referenceNormalSprayGlobalFamily (I:=IM) f π R χ A'
-        ∃ hΨ : ∀ q y j u, Ψ q y j u∈S y,
-          ContMDiff (𝓘(ℝ,«ι» → Col N).prod IY) 𝓘(ℝ,«ι» → Col N) ∞
-            (fun w : («ι» → Col N) × Y => Ψ w.1 w.2) ∧
-          (∀ y j, Ψ 0 y j=Ω (e θ) y j) ∧
-          (∀ z j k, Ψ 0 (p z) j (v z j k)=Ω (e θ) (p z) j (v z j k)) ∧
-          (∀ q y j, (∑ k : Fin 4, ‖Ψ q y j (EuclideanSpace.single k 1)‖^2)=R j y^2) ∧
-          ∃ δ>0, ∀ q∈Metric.ball (0 : «ι» → Col N) δ, ∀ z,
-            (∀ j, 3≤finrank ℝ (((Ψ q (p z) j).codRestrict (S (p z)) (hΨ q (p z) j)).toLinearMap.range)) ∧
-            let readings := fun (b : «ι» → Col N) j k =>
-              (⟨Ψ b (p z) j (v z j k),hΨ b (p z) j _⟩ : S (p z))
-            HasFDerivAt readings (fderiv ℝ readings q) q ∧ Function.Surjective (fderiv ℝ readings q) := by
+      recenteredSprayAt (IM:=IM) (IY:=IY) f π R χ p v A' := by
   classical
   intro Ω e
   obtain ⟨smooth,zero,energy,normal,_⟩ := referenceNormalSprayGlobalFamily_spec (I:=IM) (IY:=IY)
@@ -83,7 +88,9 @@ theorem exists_elected_recentered_normal_spray
     (hU.measure_pos volume ⟨0,h₀⟩).ne' (ae_restrict_of_ae hae)
   have chosen : θ∈elected := chooseθ (Metric.ball_subset_closedBall hθ.1)
   refine ⟨θ,chosen,hθ.1,?_⟩
-  intro A' S
+  intro A'
+  unfold recenteredSprayAt
+  intro S
   let hn' := normal (e θ)
   have sm : ∀ j, ContMDiff IY 𝓘(ℝ,Col N) ∞ (A' j) :=
     fun j => contMDiff_pi_module_iff.1 (smooth.comp (contMDiff_const.prodMk contMDiff_id :
@@ -96,7 +103,7 @@ theorem exists_elected_recentered_normal_spray
   intro Ψ
   obtain ⟨hΨ,hs,hz,he,δ,hδ,all⟩ := referenceNormalSprayGlobalFamily_exists_admissible_ball
     (I:=IM) (IY:=IY) f π R χ A' hf hi hπ hR hRs hχ sm hn' en p v hp hv hlin hcut rk
-  refine ⟨hΨ,hs,hz,fun z j k => DFunLike.congr_fun (hz (p z) j) _,he,δ,hδ,?_⟩
+  refine ⟨hΨ,hs,hz,fun z j k => DFunLike.congr_fun (hz (p z) j) (v z j k),he,δ,hδ,?_⟩
   intro q hq z
   exact ⟨(all q hq).1 (p z) ⟨z,rfl⟩,(all q hq).2 z⟩
 
