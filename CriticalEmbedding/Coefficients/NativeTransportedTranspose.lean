@@ -210,7 +210,8 @@ include same horizontal in
 /-- The full installed frame (including the transported height and
 weak columns) reads the same original stress as the early packet. Its
 unique normal coefficients consequently obey the inverse-transpose
-law in every other system of output coordinates. As for electedFrame_rank, the rotation enters only\nthrough its surjectivity on each held kernel. -/
+law in every other system of output coordinates. As for electedFrame_rank, the rotation enters only
+through its surjectivity on each held kernel. -/
 theorem electedFrame_reference_transpose (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
     (hsolved : ContMDiff IM 𝓘(ℝ,Rows → ℝ) ∞ (solvedScalarFamily layout₀ ds base₀ ε))
     (hs : 1≤strength) (rangeσ : ∀ j, Set.range (σ j) ⊆ Icc 0 1)
@@ -269,7 +270,8 @@ theorem electedFrame_reference_transpose (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ)
       (nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε (x,angles₀ s x,p x))
       (originalFourierResidual (I := IM) «D» raw z sf ds x (fun l => (field l x).toLinearMap) (angles₀ s x))
   have realised : full=referenceAt pulse₁ := shape
-  have mapEq : full=completePacketOperator names (basis x) G R := realised.trans (congrArg referenceAt pulseEq)
+  rw [pulseEq] at realised
+  have mapEq : full=completePacketOperator names (basis x) G R := realised
   have sameRead : late=early := by
     apply ContinuousLinearMap.ext
     intro Q
