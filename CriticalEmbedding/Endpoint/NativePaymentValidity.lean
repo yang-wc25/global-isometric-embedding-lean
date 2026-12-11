@@ -346,15 +346,17 @@ private theorem on_closed_support {X : Type*} [TopologicalSpace X] (f a : X → 
 
 end ClosedPayment
 
+universe uPay uOrd uFiber
+
 section ChartPayment
 
-variable {n N : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M] [T2Space M]
+variable {n N : ℕ} {M : Type uPay} [TopologicalSpace M] [ChartedSpace (Eu n) M] [T2Space M]
   [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M] [CompactSpace M] {pos : 0<n}
   («D» : NativeInventory 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) M n pos)
 local notation "Site" => RetainedSite n («D».beforePulse+1)
 local notation "Ax" => Fin («D».beforePulse+1)
 local notation "Group" => DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))
-variable {Ord : Type*} {W : EuclideanSpace ℝ (Fin n) → Type*}
+variable {Ord : Type uOrd} {W : EuclideanSpace ℝ (Fin n) → Type uFiber}
   [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
 
 /-- The old pulse keeps its actual radial amplitude. Only earlier
@@ -389,7 +391,7 @@ theorem native_payment_validity {Nmin : Fin 2 → ℕ} (z : NativeInteger n pos 
     (sub : ∀ g, (ψ g).IsSubordinate (goodCopy (fun s => tsupport (ds s)) upperSiteLabel «D».name g))
     (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
     (ε : ℝ) (Φ : M → Ax → ℝ)
-    (firsts : WholePaymentFirsts «D» z choices raw sf d ds C code (fun g c x => ψ g c x) ε Φ)
+    (firsts : WholePaymentFirsts.{uPay,uOrd,uFiber} «D» z choices raw sf d ds C code (fun g c x => ψ g c x) ε Φ)
     (strength : ℝ) (pulseStrength : M → ℝ)
     (T : TerminalFourierData (Register n) (OldLabel n) (PublicMode n) (Eu n) W)
     (base : SlowDebit.FourPartData Ord (OldLabel n) Ax (PublicMode n) Site (Eu n))
@@ -475,7 +477,7 @@ end ChartPayment
 
 section PhysicalFields
 
-variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M] [T2Space M]
+variable {n : ℕ} {M : Type uPay} [TopologicalSpace M] [ChartedSpace (Eu n) M] [T2Space M]
   [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M]
   [BoundarylessManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) M] [CompactSpace M] {pos : 0<n}
   («D» : NativeInventory 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) M n pos) {Nmin : Fin 2 → ℕ} {f : M → ReferenceAmbient n}
@@ -616,7 +618,7 @@ theorem elected_inner_physical_payment (z : NativeInteger n pos Nmin) (m : Maste
     (sites : InstalledRewrittenSites (I:=IM n) pos «D».name (affineGlobalField «D».atlas f₀ («D».jetCoordinates t))
       w ρ sf θ sw K O d ds floor)
     (cand : NativeFourierCandidate «D» 35 f₀ t b g ρ sf θ sw d ds lo hi C code z m)
-    (window : ElectedPaymentWindow «D» seed r (affineGlobalField «D».atlas f₀ («D».jetCoordinates t)) z m
+    (window : ElectedPaymentWindow.{uPay,0,0} «D» seed r (affineGlobalField «D».atlas f₀ («D».jetCoordinates t)) z m
       ρ sf θ d ds b g lo hi δ C code) :
     let raw := affineGlobalField «D».atlas f₀ («D».jetCoordinates t)
     ∃ σ : Site → M → ℝ, (∀ s, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (σ s) ∧ range (σ s) ⊆ Icc 0 1) ∧
@@ -642,7 +644,7 @@ theorem elected_inner_physical_payment (z : NativeInteger n pos Nmin) (m : Maste
     lo hi ε δ C code seed a cand (previous a ha),?_⟩
   intro strength pulse ord rp rt pulseAmp pulseEnergy pulseStrength e he inv row Φ H H' T plan L physical initial price width
   exact native_payment_validity «D» z m raw sf d ds σ sites.layout.selector_plateau (fun s => (reg s).1)
-    nested ψ sub C code ε Φ firsts strength pulseStrength T H' e he L physical initial price width
+    nested ψ sub C code ε Φ (@firsts) strength pulseStrength T H' e he L physical initial price width
 
 end PhysicalFields
 
