@@ -6,6 +6,7 @@ insertions used to remove it preserve every higher-column bound. -/
 
 noncomputable section
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.NestedThomTargetLifts
 open CategoryTheory Function NestedCarrierResolution NestedNormalFlags NestedFlagHomotopies
 open scoped Classical BigOperators
@@ -36,7 +37,7 @@ local notation "Tv" => RelativeCarrierResolution.vertical G R
 local notation "B" => RelativeCarrierResolution.columnGrid G R
 local notation "diagS" => diagonal τ N
 local notation "diagT" => RelativeCarrierResolution.cutAt G R c
-variable (A : System τ G N c)
+variable (A : NestedFlagHomotopies.System τ G N c)
 
 theorem cutValue_below {n b : ℕ} {z : diagS n} (h : BelowRow b z.val) :
     BelowRow b (cutValue τ G N A n z).val.val := by
@@ -55,10 +56,10 @@ theorem cutValue_top {n r k : ℕ} (sum : r+k=n) (z : diagS n) (h : BelowRow (r+
   change liftTotal τ G N A n z r (c+k)=_
   simp only [liftTotal,LinearMap.sum_apply,LinearMap.comp_apply,LinearMap.proj_apply,
     Submodule.subtype_apply,Finset.sum_apply]
-  rw [Finset.sum_eq_single_of_mem (r,k) (Finset.Nat.mem_antidiagonal.mpr sum)]
+  rw [Finset.sum_eq_single_of_mem (r,k) (Finset.mem_antidiagonal.mpr sum)]
   · exact liftAt_top τ G N A r k _
   · intro p hp ne
-    have deg := Finset.Nat.mem_antidiagonal.mp hp
+    have deg : p.1+p.2=n := Finset.mem_antidiagonal.mp hp
     by_cases high : r+1≤p.1
     · rw [h _ _ high,map_zero] <;> rfl
     · apply liftAt_above
