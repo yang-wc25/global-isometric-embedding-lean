@@ -62,30 +62,30 @@ theorem cutoffStress_eq_mixed (j : S ≃ₗ[ℝ] SymmetricSquare X)
   simp only [map_smul,map_add,smul_eq_mul]
   ring
 
-private theorem packetLeviCivita_add (G : X → Y) (C D : X → X) {x : X}
-    (hc : DifferentiableAt ℝ C x) (hd : DifferentiableAt ℝ D x) :
-    packetLeviCivitaForm G (fun y => C y+D y) x =
-      packetLeviCivitaForm G C x+packetLeviCivitaForm G D x := by
+private theorem packetLeviCivita_add (G : X → Y) (C «D» : X → X) {x : X}
+    (hc : DifferentiableAt ℝ C x) (hd : DifferentiableAt ℝ «D» x) :
+    packetLeviCivitaForm G (fun y => C y+«D» y) x =
+      packetLeviCivitaForm G C x+packetLeviCivitaForm G «D» x := by
   ext u v
   let A := fderiv ℝ G x
   let H := fderiv ℝ (fderiv ℝ G) x
-  change inner ℝ (fderiv ℝ (fun y => C y+D y) x u) v+
-      inner ℝ (fderiv ℝ (fun y => C y+D y) x v) u-
-      2*inner ℝ ((A.adjoint.comp A).inverse (A.adjoint (H u v))) (C x+D x) =
+  change inner ℝ (fderiv ℝ (fun y => C y+«D» y) x u) v+
+      inner ℝ (fderiv ℝ (fun y => C y+«D» y) x v) u-
+      2*inner ℝ ((A.adjoint.comp A).inverse (A.adjoint (H u v))) (C x+«D» x) =
     (inner ℝ (fderiv ℝ C x u) v+inner ℝ (fderiv ℝ C x v) u-
       2*inner ℝ ((A.adjoint.comp A).inverse (A.adjoint (H u v))) (C x))+
-    (inner ℝ (fderiv ℝ D x u) v+inner ℝ (fderiv ℝ D x v) u-
-      2*inner ℝ ((A.adjoint.comp A).inverse (A.adjoint (H u v))) (D x))
+    (inner ℝ (fderiv ℝ «D» x u) v+inner ℝ (fderiv ℝ «D» x v) u-
+      2*inner ℝ ((A.adjoint.comp A).inverse (A.adjoint (H u v))) («D» x))
   rw [fderiv_fun_add hc hd]
   simp only [ContinuousLinearMap.add_apply,inner_add_left,inner_add_right]
   ring
 
 theorem homogeneousStress_add (j : S ≃ₗ[ℝ] SymmetricSquare X)
-    (G : X → Y) (C D : X → X) {x : X}
-    (hc : DifferentiableAt ℝ C x) (hd : DifferentiableAt ℝ D x) :
-    homogeneousStress j G (fun y => C y+D y) x =
-      homogeneousStress j G C x+homogeneousStress j G D x := by
-  simp only [homogeneousStress,packetLeviCivita_add G C D hc hd,map_add,smul_add]
+    (G : X → Y) (C «D» : X → X) {x : X}
+    (hc : DifferentiableAt ℝ C x) (hd : DifferentiableAt ℝ «D» x) :
+    homogeneousStress j G (fun y => C y+«D» y) x =
+      homogeneousStress j G C x+homogeneousStress j G «D» x := by
+  simp only [homogeneousStress,packetLeviCivita_add G C «D» hc hd,map_add,smul_add]
 
 @[simp] theorem homogeneousStress_zero (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (G : X → Y) (x : X) : homogeneousStress j G (fun _ => 0) x = 0 := by
@@ -327,23 +327,23 @@ theorem physical_stress_algebra {κ : Type*}
         t*(∑ l, (physicalKernelSymbol j rows
           (InnerProductSpace.toDual ℝ X (EuclideanSpace.basisFun (Fin n) ℝ l)) x *ᵥ u l) a)+
         t^2*(physicalConnectionMatrix j G rows x *ᵥ v) a) := by
-  let D := fun l => physicalKernelSymbol j rows
+  let «D» := fun l => physicalKernelSymbol j rows
     (InnerProductSpace.toDual ℝ X (EuclideanSpace.basisFun (Fin n) ℝ l)) x
   have connection : (physicalConnectionMatrix j G rows x *ᵥ (fun i => t^4*phase*v i)) a =
       t^2*phase*(t^2*(physicalConnectionMatrix j G rows x *ᵥ v) a) := by
     simp only [Matrix.mulVec,dotProduct,Finset.mul_sum]
     exact Finset.sum_congr rfl fun i _ => by ring
   have direction (l : Fin n) :
-      (D l *ᵥ (fun i => t^2*phase*(Complex.I*(ξ (EuclideanSpace.basisFun (Fin n) ℝ l):ℂ)*v i+t*u l i))) a =
-        t^2*phase*(Complex.I*(ξ (EuclideanSpace.basisFun (Fin n) ℝ l):ℂ)*(D l *ᵥ v) a+
-          t*(D l *ᵥ u l) a) := by
+      («D» l *ᵥ (fun i => t^2*phase*(Complex.I*(ξ (EuclideanSpace.basisFun (Fin n) ℝ l):ℂ)*v i+t*u l i))) a =
+        t^2*phase*(Complex.I*(ξ (EuclideanSpace.basisFun (Fin n) ℝ l):ℂ)*(«D» l *ᵥ v) a+
+          t*(«D» l *ᵥ u l) a) := by
     simp only [Matrix.mulVec,dotProduct,Finset.mul_sum,Finset.sum_add_distrib,mul_add]
     congr 1 <;> apply Finset.sum_congr rfl <;> intro i _ <;> ring
-  change _+(∑ l, (D l *ᵥ _) a) = _
+  change _+(∑ l, («D» l *ᵥ _) a) = _
   rw [connection]
   simp_rw [direction]
   rw [← Finset.mul_sum,Finset.sum_add_distrib]
-  have carrier : (∑ l, Complex.I*(ξ (EuclideanSpace.basisFun (Fin n) ℝ l):ℂ)*(D l *ᵥ v) a) =
+  have carrier : (∑ l, Complex.I*(ξ (EuclideanSpace.basisFun (Fin n) ℝ l):ℂ)*(«D» l *ᵥ v) a) =
       Complex.I*(physicalKernelSymbol j rows ξ x *ᵥ v) a := by
     rw [physicalKernelSymbol_mulVec,Finset.mul_sum]
     exact Finset.sum_congr rfl fun l _ => mul_assoc _ _ _
