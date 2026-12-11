@@ -9,6 +9,7 @@ the highest horizontal column. -/
 
 noncomputable section
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.NestedThomTargetLifts
 open CategoryTheory Function NestedCarrierResolution NestedNormalFlags NestedFlagHomotopies
 open SignedNormalChainComparison NormalProductHomology SignedSubspaceChains
@@ -21,7 +22,7 @@ local notation "S" => diagonal τ N
 local notation "T" => RelativeCarrierResolution.cutAt G R c
 local notation "dS" => totalD τ N
 local notation "dT" => RelativeCarrierResolution.cutBoundary G R c
-variable (A : System τ G N c)
+variable (A : NestedFlagHomotopies.System τ G N c)
 local notation "F" => cutValue τ G N A
 
 def ChainLaw : Prop := ∀ n (a : S (n+1)),dT n (F (n+1) a)=F n (dS n a)
@@ -32,7 +33,7 @@ def ChainLaw : Prop := ∀ n (a : S (n+1)),dT n (F (n+1) a)=F n (dS n a)
   closed : (total τ N).d n (n-1) source=0
   bound : dT n target=F n source
 
-local notation "Pair" n => CyclePair τ G N A n
+local notation:max "Pair" n:arg => CyclePair τ G N A n
 
 theorem two_cut_boundaries (n : ℕ) (w : T (n+2)) : dT n (dT (n+1) w)=0 :=
   Subtype.ext (RelativeCarrierResolution.boundary_squared G R (c+n) w.val)
@@ -71,13 +72,13 @@ theorem remove_below {n r : ℕ} {x : Pair n} (law : ChainLaw τ G N A) (bound :
     (bound.2.sub (cutValue_below τ G N A ha)).sub (normalD_below τ G N b hb)⟩
 
 variable (sq : ∀ x,τ (τ x)=x) (fr : ∀ x,τ x≠x)
-  (entry : ∀ i,Operator (deck τ (N i).val.1 (N i).property) c (region τ G (N i)))
+  (entry : ∀ i : I,Operator (deck τ (N i).val.1 (N i).property) c (region τ G (N i)))
   (edge : ∀ (i j : I) (ij : i≤j),Comparison (upperEdge τ G N entry ij) (lowerEdge τ G N entry ij))
-  (off : ∀ i k,c<k → IsZero (NormalChains.Group (region τ G (N i)) k))
+  (off : ∀ i : I, ∀ k : ℕ,c<k → IsZero (NormalChains.Group (region τ G (N i)) k))
 local notation "E" => NestedFlagTransport.elected τ G N sq fr entry edge off
 local notation "L" => leading τ G N E
 local notation "rem" => CyclePair.remove τ G N E
-variable (iso : ∀ i k,IsIso (homologyMap (NormalCycleTruncation.chainMap (entry i)) k))
+variable (iso : ∀ i : I, ∀ k : ℕ,IsIso (homologyMap (NormalCycleTruncation.chainMap (entry i)) k))
 
 include iso in
 theorem clear_source_column {n r : ℕ} (law : ChainLaw τ G N E) (x : CyclePair τ G N E n)
@@ -99,7 +100,7 @@ theorem clear_source_column {n r : ℕ} (law : ChainLaw τ G N E) (x : CyclePair
       have h := congrArg (fun q : T n => q.val.val r (c+k)) x.bound
       rw [normalD_read τ G N x.target bound.2,cutValue_top τ G N E deg x.source bound.1] at h
       change RelativeCarrierResolution.vertical G R r (c+k) (((-1:ℤ)^r) • _)=_
-      rw [map_smul]
+      rw [map_zsmul]
       exact h
     obtain ⟨u,hu⟩ := leading_fillings τ G N sq fr entry edge off r k (fun i => iso i k) _ cl w pay
     let a := signedSlot τ N r (k+1) (show r+(k+1)=n+1 by omega) (((-1:ℤ)^r) • u)
@@ -109,7 +110,7 @@ theorem clear_source_column {n r : ℕ} (law : ChainLaw τ G N E) (x : CyclePair
     by_cases eq : j=k
     · subst j
       change x.source.val r k-(dS n a).val r k=0
-      rw [signedD_read τ N a ha,signedSlot_at,map_smul,double_sign,hu,sub_self]
+      rw [signedD_read τ N a ha,signedSlot_at,map_zsmul,double_sign,hu,sub_self]
     · exact (rem law x a 0).source.property r j (by omega)
   · refine ⟨0,fun _ _ _ => rfl,?_⟩
     apply (bound.1.sub (signedD_below τ N (0 : S (n+1)) (fun _ _ _ => rfl))).tighten
