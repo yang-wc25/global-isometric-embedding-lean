@@ -9,7 +9,7 @@ set_option autoImplicit false
 namespace CriticalEmbedding.Coefficients.RelativeCarrierResolution
 
 open CategoryTheory HomologicalComplex Set Function
-open NestedNormalFlags SingularChainComparison SingularSubdivision.Realization
+open NestedNormalFlags SingularChainComparison SingularSubdivision.Realization SingularSubdivision.SmallChains
 open TwoOpenExcision (inside)
 open SignedSingular
 open scoped Classical BigOperators
@@ -33,6 +33,16 @@ def facetPairMap (v : Flag I (r+1)) (i : Fin (r+2)) :
     TopPair.ofSubset (localGood G room v) ⟶ TopPair.ofSubset (localGood G room («omit» v i)) :=
   RelativeMapNaturality.pairMap (facetInclusion room v i) _ _ (facet_good_image G room v i)
 
+set_option backward.isDefEq.respectTransparency false in
+private theorem project_side_sum (v : Flag I (r+1))
+    (q : SingularChain (NestedCarrierResolution.SheetAt (𝟙 M) (nodes room) v) k) :
+    project G room r k (NestedCarrierResolution.sideSum (𝟙 M) (nodes room) v k q) =
+      ∑ i : Fin (r+2), ((-1:ℤ)^i.val) •
+        project G room r k (NestedCarrierResolution.attach (𝟙 M) (nodes room) («omit» v i) k
+          (push (NestedCarrierResolution.facetMap (𝟙 M) (nodes room) v i) k q)) := by
+  simp only [NestedCarrierResolution.sideSum, LinearMap.sum_apply, LinearMap.smul_apply,
+    LinearMap.comp_apply, map_sum, map_smul]
+
 theorem localInsert_horizontal (v : Flag I (r+1)) (z : RelativeSmallChains.FullGroup (localGood G room v) k) :
     horizontal G room r k (localInsert G room v k z)=
       ∑ i : Fin (r+2),((-1:ℤ)^i.val) •
@@ -42,11 +52,7 @@ theorem localInsert_horizontal (v : Flag I (r+1)) (z : RelativeSmallChains.FullG
     (RelativeSmallChains.fullProjection (localGood G room v) k q))=_
   refine (congrArg (project G room r k)
     (NestedCarrierResolution.attach_horizontal (𝟙 M) (nodes room) v q)).trans ?_
-  simp only [NestedCarrierResolution.sideSum,LinearMap.sum_apply,LinearMap.smul_apply,
-    LinearMap.comp_apply,map_sum,map_smul]
-  apply Finset.sum_congr rfl
-  intro i _
-  rfl
+  exact project_side_sum G room v q
 
 theorem localRelative_facet (v : Flag I (r+1)) (i : Fin (r+2)) :
     relativeMap (facetPairMap G room v i) ≫ (localRelativeIso G room («omit» v i)).hom=
