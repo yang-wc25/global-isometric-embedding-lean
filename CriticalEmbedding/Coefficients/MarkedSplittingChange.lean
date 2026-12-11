@@ -31,10 +31,12 @@ variable {Z Y Z' Y' : Type}
   (t : Z ≃L[ℝ] Z') (d : Y ≃L[ℝ] Y')
   (comm : ∀ z,d (B z)=B' (t z))
 
+include comm in
 theorem inverse_commutes (z : Z') : d.symm (B' z)=B (t.symm z) := by
   apply d.injective
   rw [d.apply_symm_apply,comm,t.apply_symm_apply]
 
+include comm in
 /-- Both sides are defined for every vector of the equation space,
 independently of its choice of representative modulo marked columns. -/
 theorem same_projection (y : Y) :
@@ -118,10 +120,10 @@ theorem read_lifted (z : Basis ι ℝ Z) (q : Basis κ ℝ T.ker) (u : Basis (ι
 complements, both mark frames and both normal frames. -/
 theorem determinant_natural (z : Basis ι ℝ Z) (z' : Basis ι ℝ Z')
     (q : Basis κ ℝ T.ker) (q' : Basis κ ℝ T'.ker) (f : RelativeLattice ι κ Z Y) :
-    transport Dq.toLinearEquiv (determinant T B inv z q f)=
+    transport (Dq).toLinearEquiv (determinant T B inv z q f)=
       determinant T' B' inv' z' q' (relativeTransport t.toLinearEquiv d.toLinearEquiv f) := by
   let zr := z.map t.toLinearEquiv
-  let qr := q.map Dq.toLinearEquiv
+  let qr := q.map (Dq).toLinearEquiv
   let u := visible T B inv z q
   let ur := u.map d.toLinearEquiv
   have left (i : ι) : ur (.inl i)=B' (zr i) := by
@@ -134,10 +136,10 @@ theorem determinant_natural (z : Basis ι ℝ Z) (z' : Basis ι ℝ Z')
     DFunLike.ext _ _ fun j => t.symm_apply_apply (z j)
   have identY : ur.map d.symm.toLinearEquiv=u :=
     DFunLike.ext _ _ fun j => d.symm_apply_apply (u j)
-  have identQ : qr.map Dq.symm.toLinearEquiv=q :=
-    DFunLike.ext _ _ fun j => Dq.symm_apply_apply (q j)
+  have identQ : qr.map (Dq).symm.toLinearEquiv=q :=
+    DFunLike.ext _ _ fun j => (Dq).symm_apply_apply (q j)
   apply (evaluate basisSign qr basisSign_self basisSign_comp).injective
-  change (determinant T B inv z q f).val (qr.map Dq.symm.toLinearEquiv)=_
+  change (determinant T B inv z q f).val (qr.map (Dq).symm.toLinearEquiv)=_
   rw [identQ,read_visible,determinant_independent T' B' inv' z' zr q' qr]
   change f.val (z,u)=(determinant T' B' inv' zr qr _).val qr
   rw [read_lifted T' B' inv' zr qr ur left right]
