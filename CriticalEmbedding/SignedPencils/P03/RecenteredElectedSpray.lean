@@ -80,10 +80,13 @@ theorem exists_elected_recentered_normal_spray
     f π R χ A smooth.continuous zero normal (Set.range p) (isCompact_range hp) (by
       rintro _ ⟨z,rfl⟩ j
       exact hrank z j)
-  let U : Set Raw := Metric.ball (0 : Raw) ρ ∩ e ⁻¹' Metric.ball 0 r
+  let U : Set Raw := Metric.ball (0 : Raw) ρ ∩ e ⁻¹' Metric.ball (0 : «ι» → Col N) r
   have hU : IsOpen U := Metric.isOpen_ball.inter (Metric.isOpen_ball.preimage e.continuous)
   have h₀ : (0 : Raw)∈U := ⟨Metric.mem_ball_self hρ,
-    by simpa only [Set.mem_preimage,map_zero] using (Metric.mem_ball_self hr : (0 : «ι» → Col N)∈Metric.ball 0 r)⟩
+    by
+      change e 0 ∈ Metric.ball (0 : «ι» → Col N) r
+      rw [map_zero]
+      exact Metric.mem_ball_self hr⟩
   obtain ⟨θ,hθ,chooseθ⟩ := MeasureTheory.Measure.exists_mem_of_measure_ne_zero_of_ae
     (hU.measure_pos volume ⟨0,h₀⟩).ne' (ae_restrict_of_ae hae)
   have chosen : θ∈elected := chooseθ (Metric.ball_subset_closedBall hθ.1)
@@ -97,7 +100,9 @@ theorem exists_elected_recentered_normal_spray
       ContMDiff IY (𝓘(ℝ,«ι» → Col N).prod IY) ∞ (fun y : Y => (e θ,y)))) j
   have en := energy (e θ)
   have rk (z : Z) (j : «ι») : 3≤finrank ℝ (((A' j (p z)).codRestrict (S (p z)) (hn' (p z) j)).toLinearMap.range) :=
-    rank (e θ) (by simpa only [Metric.mem_ball,dist_zero_right] using hθ.2)
+    rank (e θ) (by
+      have ht : e θ ∈ Metric.ball (0 : «ι» → Col N) r := hθ.2
+      simpa only [Metric.mem_ball,dist_zero_right] using ht)
       (p z) ⟨z,rfl⟩ j
   refine ⟨hn',sm,en,rk,?_⟩
   intro Ψ
