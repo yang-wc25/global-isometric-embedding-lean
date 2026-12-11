@@ -73,8 +73,13 @@ local notation "base" => fun (y : M) (i : Fin («D».beforePulse+1)) =>
   restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i y
 local notation "Hold" => originalIntegerHeld (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
-local notation "K" => (fun v : AngularPolynomial.Torus (n/20) =>
-  LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,v,pulse))))
+abbrev physicalHeldKernelAt (v : AngularPolynomial.Torus (n/20)) : Submodule ℝ (Old x) :=
+  let L : Old x →L[ℝ] (Fin («D».beforePulse+1) → ℝ) := Hold (x,v,pulse)
+  L.toLinearMap.ker
+
+local notation "K" => physicalHeldKernelAt (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (x := x) («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (θ := θ) (d := d) (ds := ds)
+  (lo := lo) (hi := hi) (ε := ε) (δ := δ) (C := C) (code := code) (pulse := pulse)
 
 local notation "Marks" => Equatorial.ProjectiveMark (E := Nrm x) (SparseIntegerCharacters.oldRows z)
 
@@ -174,6 +179,7 @@ theorem original_marked_section_coordinates (bN : Basis (Fin (n-1)) ℝ (Nrm x))
   exact congrArg (fun scalar : ℝ => scalar * inner ℝ (Equatorial.chartLeft bN pivot v.2)
     (seed.parameterNormal x (a i) (integerEnergyValue (SparseIntegerCharacters.oldRows z) (ω₀ v.1) i))) h.symm
 
+#print axioms physicalHeldKernelAt
 #print axioms physicalHeldBasis
 #print axioms original_marked_section_coordinates
 
