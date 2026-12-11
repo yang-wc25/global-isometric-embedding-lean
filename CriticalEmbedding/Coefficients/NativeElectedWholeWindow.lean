@@ -351,9 +351,9 @@ theorem elected_chart_installation_book (h₇ : 7≤n) (chart : OpenPartialHomeo
     positive priced pf cov
   refine ⟨hist,?_⟩
   intro o pr tr initial u height s hu hv hi door width p e slope cap hp hs doors chartPaid bill ratio below narrow small center
-  obtain ⟨start,valid,covered,_⟩ := buy o pr tr initial u height s hu hv hi door width p e slope cap hp hs
+  obtain ⟨start,startValid,covered,_⟩ := buy o pr tr initial u height s hu hv hi door width p e slope cap hp hs
     doors chartPaid bill ratio below narrow small center
-  exact ⟨start,valid,covered⟩
+  exact ⟨start,startValid,covered⟩
 
 #print axioms elected_chart_installation_book
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
