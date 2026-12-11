@@ -56,6 +56,7 @@ theorem drop_good (s : Atom room (r+1) k) (good : Good G room s) (i : Fin (r+2))
 theorem facet_good (s : Atom room r (k+1)) (good : Good G room s) (i : Fin (k+2)) :
     Good G room (NestedCarrierResolution.facet (𝟙 M) Γ s i) := by
   rintro _ ⟨u,rfl⟩
+  change TopCat.toSSetObjEquiv M _ ((TopCat.toSSet.obj M).δ i s.simplex) u ∈ G
   rw [singular_coface]
   exact good (mem_range_self _)
 
@@ -64,6 +65,7 @@ theorem horizontal_preserves (r k : ℕ) (z : Raw room (r+1) k) (hz : z∈droppe
   refine map_supported {s : Atom room (r+1) k | Good G room s} (dropped G room r k)
     (NestedCarrierResolution.horizontal (𝟙 M) Γ r k) ?_ z hz
   intro s hs
+  change NestedCarrierResolution.horizontal (𝟙 M) Γ r k (NestedCarrierResolution.gen (𝟙 M) Γ s) ∈ dropped G room r k
   rw [NestedCarrierResolution.horizontal_gen]
   apply (dropped G room r k).sum_mem
   intro i _
@@ -74,6 +76,7 @@ theorem vertical_preserves (r k : ℕ) (z : Raw room r (k+1)) (hz : z∈dropped 
   refine map_supported {s : Atom room r (k+1) | Good G room s} (dropped G room r k)
     (NestedCarrierResolution.vertical (𝟙 M) Γ r k) ?_ z hz
   intro s hs
+  change NestedCarrierResolution.vertical (𝟙 M) Γ r k (NestedCarrierResolution.gen (𝟙 M) Γ s) ∈ dropped G room r k
   rw [NestedCarrierResolution.vertical_gen]
   apply (dropped G room r k).sum_mem
   intro i _
@@ -169,6 +172,7 @@ theorem forget_preserves (k : ℕ) (z : Raw room 0 k) (hz : z∈dropped G room 0
   refine map_supported {s : Atom room 0 k | Good G room s} (inside M G k)
     (NestedCarrierResolution.forgetRaw (𝟙 M) Γ k) ?_ z hz
   intro s hs
+  change NestedCarrierResolution.forgetRaw (𝟙 M) Γ k (NestedCarrierResolution.gen (𝟙 M) Γ s) ∈ inside M G k
   rw [NestedCarrierResolution.forgetRaw_gen]
   exact Finsupp.single_mem_supported ℤ 1 hs
 
@@ -228,6 +232,7 @@ theorem attach_preserves (v : Flag I r) (z : SingularChain (RoomAt room v) k)
       range (TopCat.toSSetObjEquiv (RoomAt room v) _ s)⊆localGood G room v}
     (dropped G room r k) (NestedCarrierResolution.attach (𝟙 M) Γ v k) ?_ z hz
   intro σ hσ
+  change NestedCarrierResolution.attach (𝟙 M) Γ v k (atom σ) ∈ dropped G room r k
   rw [NestedCarrierResolution.attach_atom]
   apply gen_good
   rintro _ ⟨u,rfl⟩
