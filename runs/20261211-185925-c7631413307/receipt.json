@@ -1,0 +1,72 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-1797015565519",
+  "timestamp_utc": "2026-12-11T19:00:01Z",
+  "commit_sha": "2a756a599f3b357a9b74b84ee6c799f94649e03d",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 7,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.MarkedSliceProduct"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.MarkedSliceProduct.Domain",
+    "CriticalEmbedding.Coefficients.MarkedSliceProduct.base",
+    "CriticalEmbedding.Coefficients.MarkedSliceProduct.flipAt",
+    "CriticalEmbedding.Coefficients.MarkedSliceProduct.twice",
+    "CriticalEmbedding.Coefficients.MarkedSliceProduct.free",
+    "CriticalEmbedding.Coefficients.MarkedSliceProduct.sign",
+    "CriticalEmbedding.Coefficients.MarkedSliceProduct.anti",
+    "CriticalEmbedding.Coefficients.MarkedSliceProduct.lift",
+    "CriticalEmbedding.Coefficients.MarkedSliceProduct.lifted_deck",
+    "CriticalEmbedding.Coefficients.MarkedSliceProduct.lifted_sign",
+    "CriticalEmbedding.Coefficients.MarkedSliceProduct.locusArrow",
+    "CriticalEmbedding.Coefficients.MarkedSliceProduct.tangentProjection",
+    "CriticalEmbedding.Coefficients.MarkedSliceProduct.compare_arrows",
+    "CriticalEmbedding.Coefficients.MarkedSliceProduct.compare_chosen_arrows",
+    "CriticalEmbedding.Coefficients.MarkedSliceProduct.ambient_square"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/MarkedSliceProduct.lean": {
+      "bytes": 8374,
+      "git_blob_sha": "ea24f68ea8ada994b4f80b98e59be42cc29edd76"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.MarkedSliceProduct",
+      "exit_code": 1,
+      "duration_sec": 23.36,
+      "output_bytes": 1331240
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 47.08
+}
