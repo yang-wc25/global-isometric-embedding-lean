@@ -146,7 +146,7 @@ theorem primaryLCPair_eq_covariant (G P : X → Y) (u v x : X)
 end Euclidean
 
 section Physical
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M] [T2Space M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
 
 def primaryGaussianEnvelope (S : FixedGaussianSite n M) (im : Bool) : X → Y :=
   GaussianPrimary.positionAmplitude (if im then S.imagProfile else S.realProfile) S.center S.width
@@ -1851,7 +1851,7 @@ section TerminalSlopeTaylor
 
 open Installation.NativeAccelerationJets Installation.DonorGramJets
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
   {«ι» : Type*} [Fintype «ι»]
 
 /-- The installed reference receipt controls the difference of its actual
@@ -2172,7 +2172,7 @@ end MarkedReceiverSplit
 
 section SmoothedReferenceSlope
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
   {«ι» : Type*} [Fintype «ι»]
 
 /-- Transport the installed slope receipt to the smoothed comparison
@@ -4530,7 +4530,7 @@ theorem primaryTransport_taylor_price (S : ℕ) {t : ℝ} (ht : 0 < t)
 end Coefficients
 
 section Remainder
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M] [T2Space M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
 
 /-- The two finite sums are unmodulated stress residuals. Rotation is
 performed exactly once with the affine carrier of the original field. -/
@@ -4647,7 +4647,7 @@ theorem primaryTransport_projection_germ (S : FixedGaussianSite n M) (F : M → 
 end Remainder
 
 section Purchase
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M] [T2Space M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
 
 /-- The row actually passed to both reconstruction consumers. The
 normalization uses the same positive buffer as the nominal expansion;
@@ -4706,7 +4706,7 @@ end Purchase
 
 section KernelCoefficients
 open PrimaryGaussianTransport
-variable {M H : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M] [T2Space M]
+variable {M H : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
     [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H] {k : ℕ}
 local notation "Nrm" => E k
 
@@ -4870,12 +4870,12 @@ theorem placed_primary_projection_of_kernel_coefficients («D» : FixedGaussianS
 end KernelCoefficients
 
 section Atlas
-variable {M Θ V P «ι» : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M] [T2Space M]
+variable {M Θ V P «ι» : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
     [NormedAddCommGroup P] [NormedSpace ℝ P] [Fintype «ι»] [MeasurableSpace Θ]
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
     {μ : Measure Θ} {φ : Θ → V} {N : ℕ}
 local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M
-variable {model : GaussianPacketModel n P} {L : Site}
+variable {model : GaussianPacketModel n P} {L : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M}
 
 /-- Fill the C endpoint structure itself for the sampled marks. The
 angular measure and its nodes are exactly those selected by the caller. -/
@@ -5781,7 +5781,7 @@ theorem PhysicalSourceRowGeometry.normalSynthesisMap_jet_of_divided_hessian (j :
 
 section SmoothedSynthesis
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
   {«ι» : Type*} [Fintype «ι»]
 
 /-- Read the installed slope ticket on the smoothed comparison that supplied
@@ -5921,7 +5921,7 @@ theorem exists_funded_normal_projection_derivative_jet (n N : ℕ) (a L P : ℝ)
   change μ⁻¹ • fderiv ℝ proj x u = -(S₁ x u)-dual (S₁ x u)
   rw [deriv,smul_sub,smul_neg,← dual.map_smul,← scale]
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
   {«ι» : Type*} [Fintype «ι»]
 
 /-- At the initial state the smoothed displacement vanishes identically.
