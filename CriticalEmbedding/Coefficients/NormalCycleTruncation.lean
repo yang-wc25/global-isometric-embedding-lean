@@ -192,8 +192,9 @@ def chainHomotopy {A D : Operator τ c P} (H : Comparison A D) : _root_.Homotopy
       intro q
       apply inclusion_injective P c 0
       change A.value 0 q=inclusion P c 0 (boundary P c 0 (H.hom 0 q)+(value D 0 q))
-      rw [map_add,boundary_read,value_read,H.at_zero]
-      abel
+      rw [map_add,boundary_read,value_read]
+      exact ((congrArg (fun z : (relative P).X c => z + D.value 0 q) (H.at_zero q)).trans
+        (sub_add_cancel _ _)).symm
     | succ j =>
       rw [_root_.Homotopy.dNext_succ_chainComplex,_root_.Homotopy.prevD_chainComplex,
         homComponent_next,homComponent_next,SignedChainComplex.complex_d,complex_d]
