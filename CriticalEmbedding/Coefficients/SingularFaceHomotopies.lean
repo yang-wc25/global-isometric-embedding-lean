@@ -70,6 +70,10 @@ private def pointEnd (p : Prism d) : «D» d :=
     have h : (d+1:ℝ)≠0 := by positivity
     field_simp [h,(den_pos p).ne'] <;> ring)
 
+private theorem pointEnd_weight (p : Prism d) (i : Fin (d+1)) :
+    (pointEnd p).weights i = weightsEnd p i := by
+  simp [pointEnd,simplexOf]
+
 private theorem timeEnd_cont : Continuous (timeEnd (d := d)) :=
   ((((continuous_const.mul den_cont).sub continuous_const).add (continuous_subtype_val.comp continuous_fst)).div
     den_cont (fun p => (den_pos p).ne')).subtype_mk (fun p : Prism d => (timeEnd p).property)
@@ -94,7 +98,8 @@ private theorem ends_in_shell (p : Prism d) : (timeEnd p,pointEnd p)∈prismShel
   · right
     obtain ⟨i,hi⟩ := minWt_at p.2
     refine ⟨i,?_⟩
-    rw [pointEnd,simplexOf_apply,weightsEnd,den,max_eq_right (le_of_not_ge first),hi]
+    change (pointEnd p).weights i=0
+    rw [pointEnd_weight,weightsEnd,den,max_eq_right (le_of_not_ge first),hi]
     have h : (d+1:ℝ)≠0 := by positivity
     have hzero : p.2.weights i+(1-(d+1:ℝ)*p.2.weights i-1)/(d+1:ℝ)=0 := by field_simp [h] <;> ring
     rw [hzero,zero_div]
@@ -125,7 +130,8 @@ theorem prismRetraction_fixed (p : prismShell d) : prismRetraction d p.val=p := 
   · apply StdSimplex.ext
     ext i
     change (pointEnd p.val).weights i=p.val.2.weights i
-    simp [pointEnd,weightsEnd,h]
+    rw [pointEnd_weight]
+    simp [weightsEnd,h]
 
 variable {Y : Type*} [TopologicalSpace Y]
 
