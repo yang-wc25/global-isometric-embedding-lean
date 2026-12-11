@@ -44,7 +44,7 @@ theorem registered_carried_material_residual_jet (P : M → Eu N) (foot : Eu n �
       (basis : ∀ x, Eu rest ≃ₗᵢ[ℝ] S x)
       (w : Window Reg (Label four) Donor Copy n p p),
       let G := fun (l : ↥four.residual) (x : Eu n) => Ω raw (foot x,pulse x) l
-      let B := fun (l : Res) (x : Eu n) => (Ω raw (foot x,pulse x) l).codRestrict (S x) (hn _ _)
+      let B := fun (l : Res) (x : Eu n) => (Ω raw (foot x,pulse x) l).codRestrict (S x) (hn (foot x, pulse x) l)
       let F := registeredFourSlotData T B
       w.main = carriedMainPacket F four transport recv →
       (∀ᶠ z in 𝓝 y, ∀ i, axes z (EuclideanSpace.basisFun (Fin q) ℝ (names.symm (.inr (.inr i)))) =
@@ -80,8 +80,8 @@ theorem registered_carried_material_residual_jet (P : M → Eu N) (foot : Eu n �
     (G l (w.point z) (fourHarmonicAccelerationColumn ((nativePhase (φ l) w.center w.scale z : ℝ) : Real.Angle)))
   have same : col =ᶠ[𝓝 y] curve := by
     filter_upwards [nearby] with z hz
-    let D := registeredNamedGroupData names order w f rows slots b H first z
-    change registeredPrimitiveResidual D h = _
+    let «D» := registeredNamedGroupData names order w f rows slots b H first z
+    change registeredPrimitiveResidual «D» h = _
     rw [← registeredPrimitiveResidual_single]
     have val := registered_carried_weak_vector names order data χ foot axes accel F four transport recv w actual basis z hz
       rows slots b H first h
@@ -96,10 +96,23 @@ theorem registered_carried_material_residual_jet (P : M → Eu N) (foot : Eu n �
     change wt l a • (basis a).symm (B l a u) = wt l a • (basis a).symm ((S a).orthogonalProjectionOnto (G l a u))
     rw [proj]
   have hj := registered_four_slot_material_jet b φ mask G read w.center (w.scale : ℝ) w.scale.property y h hG hread hφ hβ hm
-  refine ⟨(show DifferentiableAt ℝ curve y from hj.1).congr_of_eventuallyEq same,?_⟩
+  have hphase (l : ↥four.residual) (z : Eu n) :
+      nativePhase (φ l) w.center w.scale z = φ l (w.center + (w.scale : ℝ) • z) / (w.scale : ℝ) := by
+    simp [nativePhase, div_eq_inv_mul]
+  have hpt (z : Eu n) : w.point z = w.center + (w.scale : ℝ) • z := rfl
+  have hcurve_eq : curve = fun z => ∑ l : ↥four.residual, wt l (w.center + (w.scale : ℝ) • z) • read z
+      (G l (w.center + (w.scale : ℝ) • z)
+        (fourHarmonicAccelerationColumn ((φ l (w.center + (w.scale : ℝ) • z) / (w.scale : ℝ) : ℝ) : Real.Angle))) := by
+    funext z; simp only [curve, hpt, hphase]
+  have hcurve : DifferentiableAt ℝ curve y := by
+    rw [hcurve_eq]; exact hj.1
+  refine ⟨hcurve.congr_of_eventuallyEq same,?_⟩
   intro v
-  rw [same.fderiv_eq]
-  exact hj.2 v
+  rw [same.fderiv_eq, hcurve_eq]
+  have h2 := hj.2 v
+  dsimp only [x, r, r₁, θ, wt, β, dw, Q]
+  simp only [hpt, hphase]
+  exact h2
 
 end CriticalEmbedding.SignedPencils.P04
 #print axioms CriticalEmbedding.SignedPencils.P04.registered_carried_material_residual_jet
