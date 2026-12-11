@@ -2985,6 +2985,46 @@ theorem ReachedGaussianPartition.center_grid_sources
     rw [rad,cut]
   · exact fun i b ↦ ((Q i).plan b.1).family_at (d:ℝ) (good i b.1) (ctr i b) (placed i b)
 
+/-- One old signed row controls the center Hessian both on its closed
+extension and at every point of the original chart. The angle supplied
+to the transport is the whole material key. Only its own sheet is read. -/
+theorem ReachedGaussianTarget.transport_damping
+    (H₁ : ReachedGaussianTarget Rᵣ Eᵣ) (order j : ℕ) (C : ℝ)
+    (i : ↥Eᵣ.labels) (a : Fin (Rᵣ i.val).packet.count) :
+    let pack := (Rᵣ i.val).packet
+    let row := H₁.coefficient Rᵣ Eᵣ order j C i a
+    let Param := (v : Fin pack.count) → NativeMarkSource 96 (pack.arity v)
+    let hess := fun p : Param × X ↦ (pack.original a).angular.hessian
+      (p.2,(pack.original a).offset p.2 + pack.samplingRadius • p.1 a)
+    ∀ {J : Type} [Fintype J] {K Ω : Set (Param × X)}
+      (T : NativeMaterialBuffer K Ω) (_ : pack.commonBody ×ˢ row.compactCenters ⊆ K)
+      (degree depth : ℕ)
+      (table : J → Fin (criticalDim n) → (Param × X) × X → MvPolynomial (Fin n) ℂ)
+      (grade : J → ℕ) (b weight : Param × X → ℝ) (ξ : Param × X → StrongDual ℝ X)
+      (A : GrowingPrimaryMenu (Fin (Fintype.card (NativeFrozenSlot J n degree depth))) (ℝ × (Param × X)) n),
+      A.mark = globalNativeTaylorMark depth degree T table Prod.snd grade b weight ξ hess →
+      (∀ θ : Param, θ ∈ pack.commonBody → ∀ z ∈ row.compactCenters,
+        (angularNativeMark T b A (θ,(0,z))).damping = (row.raw (θ,(0,z))).damping) ∧
+      (∀ z ∈ (Eᵣ.equation Rᵣ i).domain, ∀ θ : pack.commonBody,
+        (angularNativeMark T b A (θ.val,(0,z))).damping =
+          (((Eᵣ.gaussian Rᵣ order i).menu a).mark θ (0,z)).damping) := by
+  intro pack row Param hess J inst K Ω T within degree depth table grade b weight ξ A mark
+  have read (θ : Param) (hθ : θ ∈ pack.commonBody) (z : X) (hz : z ∈ row.compactCenters) :
+      (angularNativeMark T b A (θ,(0,z))).damping = (row.raw (θ,(0,z))).damping := by
+    have hp : (θ,z) ∈ T.body := T.includes (within ⟨hθ,hz⟩)
+    have raw := ((H₁.coefficient_original_parameters Rᵣ Eᵣ order j C i a).1 ⟨θ,hθ⟩ z hz 0).self_of_nhds
+    change (A.mark (physicalMaterialKey T b (θ,(0,z)))).damping = _
+    have eq := congrArg PolynomialMark.damping raw
+    refine Eq.trans ?_ eq.symm
+    rw [mark]
+    simpa only [globalNativeTaylorMark,physicalMaterialKey,repeatGroundCoefficient,
+      MaterialHaarRoom.sheetPolynomial,one_smul,materialHessianPart,hess,pack]
+      using (T.extend_germ (materialHessianPart hess Complex.imCLM) hp).self_of_nhds
+  refine ⟨read,?_⟩
+  intro z hz θ
+  exact (read θ.val θ.property z (row.contains hz)).trans
+    (congrArg PolynomialMark.damping (row.marks (0,z) (row.centers z hz) θ))
+
 end CenterTube
 
 /-- The two positive Gaussian moment tables serve every occupied solving cell.
