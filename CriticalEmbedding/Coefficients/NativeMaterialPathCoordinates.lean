@@ -12,6 +12,7 @@ coordinates preserves every Fourier equation and every individual
 radius, including the distinguished zero-polynomial subspace. -/
 
 noncomputable section
+set_option backward.isDefEq.respectTransparency false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -27,6 +28,8 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -164,9 +167,9 @@ local notation "NF" y:max => EnergyColumnSpace (Nrm (Prod.fst (y : Slo)))
 local notation "NP" y:max => (e.samples → Old (Prod.fst (y : Slo)) →L[ℝ] Nrm (Prod.fst y))
 local notation "Intr" y:max => ((OldLine n → NF y) × NP y)
 local notation "Sect" y:max => Endpoint.goodSpace (Ept y) (Good y)
-local notation "IntGood" y:max => prescribedEnergyGood (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) «D» raw z m ρ sf θ d ds δ C code ε (Prod.fst (y : Slo)) (Prod.snd y)
+local notation "IntGood" y:max => prescribedEnergyGood (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε (Prod.fst (y : Slo)) (Prod.snd y)
   e.fourier (fun i => R i y) (ContinuousLinearMap.id ℝ (NP y))
-local notation "Pair" y:max => nativeGoodPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) «D» raw z m ρ sf θ d ds δ C code ε (Prod.fst (y : Slo)) (Prod.snd y) e.fourier (fun i => R i y)
+local notation "Pair" y:max => nativeGoodPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε (Prod.fst (y : Slo)) (Prod.snd y) e.fourier (fun i => R i y)
 
 variable {b «D» raw z m ρ sf θ d ds ε δ C code seed g e «λ₀» R hR}
 
@@ -204,7 +207,7 @@ private theorem lift_read (y : Slo) (p : Sect y) : liftY y (readY y p.val)=p.val
 private theorem liftedGood_iff (y : Slo) (p : Intr y) :
     liftY y p ∈ Good y ↔
       (∀ i,3≤Module.finrank ℝ ((energyColumnEquiv (V := Nrm y.1)).symm (p.1 i)).range) ∧
-      ∀ k,Surjective (fullEnergyCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) «D» raw z m ρ sf θ d ds δ C code ε y.1 y.2 e.fourier p.1 p.2 k) := by
+      ∀ k,Surjective (fullEnergyCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε y.1 y.2 e.fourier p.1 p.2 k) := by
   have B (i) : ((Nrm y.1).orthogonalProjectionOnto.comp (energyColumnOperator ((liftY y p).1 i))).toLinearMap =
       energyColumnEquiv.symm (p.1 i) := by
     have eq := congrArg (fun a : EnergyColumnSpace (Nrm y.1) => (energyColumnOperator a).toLinearMap)
@@ -276,16 +279,16 @@ coordinates gives the required genuine-path spheres in the material
 coordinates, at the chosen enlarged endpoint in the same fiber. -/
 theorem material_genuine_spheres_of_comparison (y : Slo) (paid : ((Ept y).value,(Ept y).poly)∈Good y)
     (hn : 100≤n) (inj : Injective (mfderiv IM 𝓘(ℝ,Amb) f y.1)) (κ : ℝ)
-    (frames : NativeOptionalFramesOn «D» raw z sf ds b m ρ θ d g lo hi δ C code ε κ)
+    (frames : NativeOptionalFramesOn (I := IM) (code := code) «D» raw z sf ds b m ρ θ d g lo hi δ C ε κ)
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ sol)
     (compare : ∀ k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map (Pair y))) :
     SphereNullhomotopies (n+1) (TruePath y) := by
   have rel := (original_good_path_spheres_of_comparison (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-    (lo := lo) (hi := hi) (f := f) «D» raw z m ρ sf θ d ds δ C code ε y.1 y.2 e.fourier b
+    (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε y.1 y.2 e.fourier b
     (fun i => R i y) g hn inj κ frames (fun i => hR i y) hf hsol compare).1
   let iso := Ecoord y
   apply Endpoint.genuine_spheres_of_relative_disks (Ept y) (Good y) paid
-  exact relative_via_coordinates iso.toContinuousMap iso.symm.toContinuousMap iso.symm_apply_apply
+  exact relative_via_coordinates (_root_.toContinuousMap iso) (_root_.toContinuousMap iso.symm) iso.symm_apply_apply
     ((Ept y).smallSpace (Good y)) {w : IntGood y | w.val.2=0}
     (fun p hp => (materialGoodCoordinates_zero (e := e) («λ₀» := «λ₀») (R := R) (hR := hR) y p).mpr hp)
     (fun w hw => (materialGoodCoordinates_zero (e := e) («λ₀» := «λ₀») (R := R) (hR := hR) y (iso.symm w)).mp (by
@@ -306,7 +309,7 @@ theorem elect_smooth_from_original_comparison (ord : lo≤hi) (hn : 100≤n)
       ∀ radius : OldLine n → M×ℝ → ℝ,(∀ i,ContMDiff IS 𝓘(ℝ,ℝ) ∞ (radius i)) →
         (∀ i (y : Slo),0<radius i (y.1,y.2.val)) →
         (∀ (y : Slo) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-          (nativeGoodPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) «D» raw z m ρ sf θ d ds δ C code ε' y.1 y.2 E.fourier (fun i => radius i (y.1,y.2.val))))) →
+          (nativeGoodPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε' y.1 y.2 E.fourier (fun i => radius i (y.1,y.2.val))))) →
         ∃ (V : Set (M×ℝ)) (B : M×ℝ → Arr) (L : ℝ),IsOpen V ∧ (univ : Set M) ×ˢ Icc lo hi ⊆ V ∧
           0<L ∧ ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V ∧
           (∀ y∈V,∀ i,(∀ v,energyColumnOperator (B y i) v∈Nrm y.1) ∧ ‖B y i‖=radius i y) ∧
@@ -377,7 +380,7 @@ theorem choose_prescribed_radii_smooth_endpoint_of_original_comparison
               (∀ y : Slo, ((atPoint y).value,(atPoint y).poly) ∈ good y) ∧
               ((∀ (y : Slo) (k : ℕ), 2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
                   (nativeGoodPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi)
-                    (f := f) «D» raw z m ρ sf θ d ds δ C code ε y.1 y.2 endpoint.fourier
+                    (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε y.1 y.2 endpoint.fourier
                     (fun i => radius i (y.1,y.2.val))))) →
               ∃ H : C(Slo,Variables (OldLine n) EC (endpoint.samples → G →L[ℝ] Amb)),
                 (∀ y, (atPoint y).Admissible (good y) (H y)) ∧
@@ -483,7 +486,7 @@ theorem choose_prescribed_radii_smooth_endpoint
   refine ⟨endpointGood,afterComparison ?_⟩
   intro y k low high
   exact Equatorial.original_native_good_pair_isIso (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-    (lo := lo) (hi := hi) (f := f) «D» raw z m ρ sf θ d ds δ C code ε y.1 y.2 endpoint.fourier b
+    (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε y.1 y.2 endpoint.fourier b
     (fun i => radius i (y.1,y.2.val)) g hn (imm y.1) κ geometry.2.1 (fun i => positive i y)
     hf hs k low high
 
@@ -547,8 +550,7 @@ theorem choose_seed_and_prescribed_radii_smooth_endpoint
 
 section FiberElection
 
-attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
-  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
 
 /-- The original terminal fiber with smooth endpoints on its own coupling,
 normal ball and frame window for every positive upper bound. -/
