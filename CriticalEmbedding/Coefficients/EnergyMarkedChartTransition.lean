@@ -29,6 +29,13 @@ private local instance squareNorm {U : Type*} [NormedAddCommGroup U] [InnerProdu
     [FiniteDimensional ℝ U] : NormedAddCommGroup (SymmetricSquare U) :=
   Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations U)
 
+private theorem energy_fixed_parameter_differentiableAt {P Q Y : Type*}
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [NormedAddCommGroup Q] [NormedSpace ℝ Q]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] {F : P × Q → Y} {p : P} {k : Q}
+    (h : DifferentiableAt ℝ F (p,k)) : DifferentiableAt ℝ (fun u => F (p,u)) k := by
+  change DifferentiableAt ℝ (F ∘ fun u : Q => (p,u)) k
+  exact h.comp k (hasFDerivAt_prodMk_right (𝕜 := ℝ) p k).differentiableAt
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
@@ -217,9 +224,9 @@ theorem energy_marked_change (k : Mod) (target : mk₁ k∈chartMarkTarget A₀ 
     exact (congrArg (fun T : P₁ →L[ℝ] FC => T v) h).symm
   · intro v
     have d₁ : DifferentiableAt ℝ (fun u : Mod => S₁ (p,u)) k :=
-      diff₁.comp k (hasFDerivAt_prodMk_right (𝕜 := ℝ) p k).differentiableAt
+      energy_fixed_parameter_differentiableAt (F := S₁) diff₁
     have d₂ : DifferentiableAt ℝ (fun u : Mod => S₂ (φ p,u)) (sw k) :=
-      diff₂.comp (sw k) (hasFDerivAt_prodMk_right (𝕜 := ℝ) (φ p) (sw k)).differentiableAt
+      energy_fixed_parameter_differentiableAt (F := S₂) diff₂
     have h := chart_change (fun u => S₁ (p,u)) (fun u => S₂ (φ p,u)) sw k d₁ d₂
       (sm.differentiableAt (by simp)) zero matrix cont (actual.mono fun u hu => (hu p whereP).symm)
     have hv := (congrArg (fun T : Mod →L[ℝ] FC => T v) h).symm
