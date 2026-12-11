@@ -4976,5 +4976,169 @@ theorem PreferredMeasuredGaussianProgram.installed_half_radius_budgets
 
 end BufferedRadialInstallation
 
+section RegisteredTransportEnergy
+open Endpoint.PrimaryGaussianTransport Endpoint.GaussianPrimary CriticalEmbedding.Phase1
+  CriticalEmbedding.NewBatch06 GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01
+open scoped BigOperators Classical
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2100000
+
+/-- Read the carrier of the physical receiver through the metric used by
+the original angular mark. The kernel condition makes the choice of right
+inverse immaterial. Multiplication by I rotates the two real quadratures. -/
+theorem _root_.CriticalEmbedding.Endpoint.registered_carrier_ground
+    {S τ : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [Fintype τ]
+    {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ}
+    («D» : NormalMeanChart S q F e σ) (basis : Module.Basis τ ℝ S)
+    (μ : ℝ) (G : X → Y) (frame : X → CriticalEmbedding.E q →L[ℝ] Y)
+    (strength : X → CriticalEmbedding.E q →L[ℝ] CriticalEmbedding.E q) (x : X) (hx : x ∈ «D».domain)
+    (row : «D».row x = physicalMaterialShapeRow «D».stress μ G frame strength x)
+    (same : «D».frame x = (frame x).comp (strength x))
+    (ξ : StrongDual ℝ X) (b : Fin 2 → StrongDual ℝ X)
+    (null : ∀ t, b t ∈ (normedMixedStressPencil «D».stress («D».row x) ξ).ker)
+    (a : Fin (criticalDim n)) :
+    let rows := nativeAmbientRows basis «D».stress μ G frame strength
+    let A := physicalStressArrays «D».stress G rows ξ
+    Complex.I * (∑ i, A.carrier x a i * nativeRightColumn b i) =
+      ((-«D».groundVector x ξ (b 1)) a:ℂ) + Complex.I*(«D».groundVector x ξ (b 0) a:ℂ) := by
+  intro rows A
+  let N := normalSynthesisMap «D».stress μ G frame strength x
+  let B := physicalMaterialShapeRow «D».stress μ G frame strength x
+  let h := (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv
+  let inv := metricRowRightInverse h B
+  have onto : Function.Surjective B := by
+    change Function.Surjective (physicalMaterialShapeRow «D».stress μ G frame strength x)
+    rw [← row]
+    exact «D».onto x hx
+  have own (w : CriticalEmbedding.E q) : B (inv w) = w :=
+    metricRowRightInverse_rightInverse h (fun t ht ↦ real_inner_self_pos.mpr ht) B onto w
+  have component (t : Fin 2) :
+      mixedStressCovector «D».stress ξ (b t) (rows x a) = «D».groundVector x ξ (b t) a := by
+    let T := mixedStressCovector «D».stress ξ (b t)
+    let coeff := metricRowCoefficient («D».metric x) («D».row x) T
+    have back : coeff.comp («D».row x) = T := «D».groundVector_recovered hx ξ (b t) (null t)
+    have lift : T.comp inv = coeff := by
+      apply ContinuousLinearMap.ext
+      intro w
+      have read := congrArg (fun f : StrongDual ℝ S ↦ f (inv w)) back
+      change coeff («D».row x (inv w)) = T (inv w) at read
+      rw [row,own] at read
+      exact read.symm
+    change T (ambientStressRow basis N a) = _
+    rw [ambientStressRow_read]
+    change frame x (strength x ((InnerProductSpace.toDual ℝ (CriticalEmbedding.E q)).symm (T.comp inv))) a =
+      «D».frame x ((InnerProductSpace.toDual ℝ (CriticalEmbedding.E q)).symm coeff) a
+    rw [lift,same]
+    rfl
+  have read : (∑ i, A.carrier x a i * nativeRightColumn b i) =
+      (mixedStressCovector «D».stress ξ (b 0) (rows x a):ℂ) +
+      (mixedStressCovector «D».stress ξ (b 1) (rows x a):ℂ)*Complex.I :=
+    native_complex_symbol «D».stress ξ b (rows x a)
+  rw [read,component 0,component 1]
+  change _ = ((-(«D».groundVector x ξ (b 1) a):ℝ):ℂ) + _
+  rw [Complex.ofReal_neg]
+  apply Complex.ext <;> simp [Complex.mul_re,Complex.mul_im,Complex.add_re,Complex.add_im]
+
+#print axioms CriticalEmbedding.Endpoint.registered_carrier_ground
+
+variable {«ι» P I S : Type*} [Fintype «ι»] [Fintype I]
+  [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P] [MeasurableSpace P] [BorelSpace P]
+  {Kθ : Set P} {site : MixedPhysicalSite Key «ι» n M} {i : «ι»} {σ : ℝ}
+  {F : M → Y} {«D» : NormalMeanChart S q F (site.chart i) σ}
+  {A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Kθ} (G : SpatialGaussianFamily A I)
+
+/-- Use the entire zero-width polynomial. Transport and Taylor tables may
+have several formal slots of grade zero. The physical carrier has the
+quadratures (-B,R), with exactly the original Hermitian energy. -/
+def _root_.CriticalEmbedding.Endpoint.SpatialGaussianFamily.energyOfTransportCarrier (a : I)
+    (r b : «D».domain → Kθ → StrongDual ℝ X)
+    (placed : ∀ z : «D».domain, z.val ∈ (G.plan a).tube.centerWindow)
+    (coeff : ∀ z : «D».domain, ∀ θ : Kθ, let T := G.menu a
+      let m := T.mark θ (0,z.1)
+      let read := m.polynomial T.coordinate T.grade T.multi
+      ∀ y : X, ∀ l : Fin (criticalDim n),
+        (read m.realCoeff y l:ℂ) + Complex.I*(read m.imagCoeff y l:ℂ) =
+        ((-«D».groundVector z.1 m.frequency (b z θ)) l:ℂ) +
+          Complex.I*(«D».groundVector z.1 m.frequency (r z θ) l:ℂ))
+    (named : ∀ z : «D».domain, ∀ θ : Kθ, let m := (G.menu a).mark θ (0,z.1)
+      ((A z).menu (G.labels z a).1).mark (G.labels z a).2 θ =
+        «D».complexColumnMark z.1 m.frequency (r z θ) (b z θ)
+          (G.jacobian a z.1*nativeGaussianMass m.damping*m.weight)) :
+    GaussianSourcePlan.EnergyAgreement (G.plan a) (G.measureData a) := by
+  have names {x : X} {z : «D».domain} {s : Fin (A z).count} {l : Fin ((A z).menu s).count}
+      (eq : (G.measureData a).assign x = some ⟨z,s,l⟩) :
+      ∃ hx : x ∈ «D».domain, (⟨⟨x,hx⟩,G.labels ⟨x,hx⟩ a⟩ :
+        (q : «D».domain) × (t : Fin (A q).count) × Fin ((A q).menu t).count) = ⟨z,s,l⟩ := by
+    change spatialMaterialName G.labels a x = _ at eq
+    by_cases hx : x ∈ «D».domain
+    · have atName := spatialMaterialName_center G.labels ⟨x,hx⟩ a
+      exact ⟨hx,Option.some.inj (atName.symm.trans eq)⟩
+    · simp [spatialMaterialName,hx] at eq
+  constructor
+  · intro x z s l eq
+    obtain ⟨hx,_⟩ := names eq
+    exact placed ⟨x,hx⟩
+  · intro x z s l eq y θ
+    obtain ⟨hx,read⟩ := names eq
+    have zEq : (⟨x,hx⟩ : «D».domain) = z := congrArg Sigma.fst read
+    subst z
+    let z : «D».domain := ⟨x,hx⟩
+    have pairEq : G.labels z a = ⟨s,l⟩ := by
+      exact eq_of_heq (Sigma.mk.inj_iff.mp read).2
+    let T := G.menu a
+    let m := T.mark θ (0,x)
+    let R := «D».groundVector x m.frequency (r z θ)
+    let B := «D».groundVector x m.frequency (b z θ)
+    have first (j : Bool) :
+        m.polynomial T.coordinate T.grade T.multi (if j then m.imagCoeff else m.realCoeff) =
+          fun _ ↦ (if j then R else -B) := by
+      funext t
+      apply PiLp.ext
+      intro l
+      have val : (m.polynomial T.coordinate T.grade T.multi m.realCoeff t l:ℂ) +
+          Complex.I*(m.polynomial T.coordinate T.grade T.multi m.imagCoeff t l:ℂ) =
+          ((-B) l:ℂ) + Complex.I*(R l:ℂ) := coeff z θ t l
+      cases j
+      · change m.polynomial T.coordinate T.grade T.multi m.realCoeff t l = (-B) l
+        simpa [Complex.mul_re,Complex.add_re] using congrArg Complex.re val
+      · change m.polynomial T.coordinate T.grade T.multi m.imagCoeff t l = R l
+        simpa [Complex.mul_im,Complex.add_im] using congrArg Complex.im val
+    let p := nativeGaussianProfile (G.jacobian a x) m.damping y
+    let M₀ := «D».complexColumnMark x m.frequency (r z θ) (b z θ) (G.jacobian a x*nativeGaussianMass m.damping*m.weight)
+    let H := p • «D».primaryIntegrand x M₀
+    have normalization := nativeGaussianProfile_cancel (G.nonzeroJacobian a x hx) m.damping
+      (G.positiveDamping a x hx θ) m.weight y
+    change p * _ = _ at normalization
+    have slots : (fun j : Fin n × Fin n ↦ m.cutSlot T.cutoff T.coordinate T.grade T.multi 0 y
+        (nativeSlotBasis n j.1) (nativeSlotBasis n j.2)) = «D».nativeSlotMap H := by
+      funext j
+      let u := nativeSlotBasis n j.1
+      let v := nativeSlotBasis n j.2
+      change m.cutSlot T.cutoff T.coordinate T.grade T.multi 0 y u v =
+        p*«D».primaryIntegrand x M₀ («D».stress.symm (symmetricSquareProduct X u v))
+      change (T.mark θ (0,x)).cutSlot T.cutoff T.coordinate T.grade T.multi 0 y u v =
+        p*«D».primaryIntegrand x («D».complexColumnMark x m.frequency (r z θ) (b z θ)
+          (G.jacobian a x*nativeGaussianMass m.damping*m.weight))
+          («D».stress.symm (symmetricSquareProduct X u v))
+      rw [polynomialGround_zero_slot T θ x y u v (-B) R first,«D».complexColumnMark_slot,
+        norm_neg,add_comm (‖B‖^2) (‖R‖^2)]
+      change m.weight*((1/2:ℝ)*Real.exp (-m.damping y y)*(‖R‖^2+‖B‖^2)*m.frequency u*m.frequency v) =
+        p*((G.jacobian a x*nativeGaussianMass m.damping*m.weight)*(1/2:ℝ)*
+        (‖R‖^2+‖B‖^2)*(m.frequency u*m.frequency v))
+      linear_combination (norm := ring_nf) -(1/2:ℝ)*(‖R‖^2+‖B‖^2)*(m.frequency u*m.frequency v)*normalization
+    let markAt := fun u : (q : Fin (A z).count) × Fin ((A z).menu q).count ↦
+      ((A z).menu u.1).mark u.2 θ
+    have eqMark : ((A z).menu s).mark l θ = M₀ :=
+      (congrArg markAt pairEq).symm.trans (named z θ)
+    change «D».ofNativeSlots _ = p • «D».primaryIntegrand x (((A z).menu s).mark l θ)
+    rw [eqMark]
+    change «D».ofNativeSlots _ = H
+    rw [slots,«D».ofNativeSlots_read]
+
+#print axioms CriticalEmbedding.Endpoint.SpatialGaussianFamily.energyOfTransportCarrier
+end RegisteredTransportEnergy
+
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
