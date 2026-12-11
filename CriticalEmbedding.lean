@@ -806,13 +806,12 @@ def _root_.CriticalEmbedding.Convergence.FixedGaussianMaterial.withRegisteredMas
     cosine_regular := reg.smul «D».cosine_regular
     sine_regular := reg.smul «D».sine_regular }
 
-theorem _root_.CriticalEmbedding.Convergence.FixedGaussianMaterial.registered_mask_fields
+theorem _root_.CriticalEmbedding.Convergence.FixedGaussianMaterial.registered_mask_native
     {idx : Type*} [Fintype idx] {site : MixedPhysicalSite Key idx n M}
-    («D» : FixedGaussianMaterial site) (mask : X → ℝ) (smooth : ContDiff ℝ ∞ mask)
-    (amp : M → ℝ) (onChart : ∀ x ∈ «D».chart.source, mask («D».chart x) = amp x) :
+    («D» : FixedGaussianMaterial site) (mask : X → ℝ) (smooth : ContDiff ℝ ∞ mask) :
     let B := «D».withRegisteredMask mask smooth
-    B.onManifold B.nativeReal = amp • «D».onManifold «D».nativeReal ∧
-    B.onManifold B.nativeImag = amp • «D».onManifold «D».nativeImag := by
+    ∀ z : X, B.nativeReal z = mask z • «D».nativeReal z ∧
+      B.nativeImag z = mask z • «D».nativeImag z := by
   intro B
   let frozen := fun y ↦ mask («D».center+(«D».width:ℝ) • y)
   have re : B.realShape = frozen • «D».realShape := by
@@ -823,11 +822,20 @@ theorem _root_.CriticalEmbedding.Convergence.FixedGaussianMaterial.registered_ma
     funext y
     change «D».cutoff y • (frozen y • «D».sine y) = frozen y • («D».cutoff y • «D».sine y)
     rw [smul_smul,smul_smul,mul_comm]
-  have eq (z : X) : B.nativeReal z = mask z • «D».nativeReal z ∧
-      B.nativeImag z = mask z • «D».nativeImag z := by
-    unfold FixedGaussianMaterial.nativeReal FixedGaussianMaterial.nativeImag
-    rw [re,im]
-    exact registered_mask_positions «D».frequency «D».realShape «D».imagShape «D».center «D».width mask z
+  intro z
+  unfold FixedGaussianMaterial.nativeReal FixedGaussianMaterial.nativeImag
+  rw [re,im]
+  exact registered_mask_positions «D».frequency «D».realShape «D».imagShape «D».center «D».width mask z
+
+theorem _root_.CriticalEmbedding.Convergence.FixedGaussianMaterial.registered_mask_fields
+    {idx : Type*} [Fintype idx] {site : MixedPhysicalSite Key idx n M}
+    («D» : FixedGaussianMaterial site) (mask : X → ℝ) (smooth : ContDiff ℝ ∞ mask)
+    (amp : M → ℝ) (onChart : ∀ x ∈ «D».chart.source, mask («D».chart x) = amp x) :
+    let B := «D».withRegisteredMask mask smooth
+    B.onManifold B.nativeReal = amp • «D».onManifold «D».nativeReal ∧
+    B.onManifold B.nativeImag = amp • «D».onManifold «D».nativeImag := by
+  intro B
+  have eq := «D».registered_mask_native mask smooth
   have same : B.chart = «D».chart := rfl
   constructor
   · funext x
@@ -994,6 +1002,69 @@ open scoped BigOperators Classical
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 set_option maxHeartbeats 1800000
 set_option synthInstance.maxHeartbeats 150000
+
+/-- The extra buffer in the lowered position pays exactly for the
+derivative of the registered room mask. Neither the resulting quoted
+price nor its two inputs require division by the stage gain. -/
+theorem _root_.CriticalEmbedding.Convergence.FixedGaussianMaterial.registered_mask_projection
+    {idx : Type*} [Fintype idx] {site : MixedPhysicalSite Key idx n M}
+    («D» : FixedGaussianMaterial site) (mask : X → ℝ) (smooth : ContDiff ℝ ∞ mask)
+    (m steps : ℕ) (δ b : {s : ℝ // 0 < s}) (fine : (δ:ℝ) ≤ b)
+    (Ω Z : Set X) (op : IsOpen Ω) (seen : Z ⊆ Ω) (inside : Ω ⊆ «D».chart.target)
+    (A C L : ℝ) (amp : ForcingJet (m+1) b Ω Z mask A) :
+    let S := («D».withRegisteredMask mask smooth).spatialSite
+    let T := «D».spatialSite
+    let G := site.reference ∘ («D».chart.symm : X → M)
+    let gain := («D».width:ℝ)^2 * ((«D».width:ℝ)/b)^steps
+    (∀ u v : X, ForcingJet m δ Ω Z (T.sourceProjection site.reference site.σ u v)
+      (gain*(C*‖u‖*‖v‖))) →
+    ForcingJet m δ Ω Z (site.σ⁻¹ • primaryLowered G T.localReal) (gain*(b:ℝ)*L) →
+    ∀ u v : X,
+      let row := gain⁻¹ • S.sourceProjection site.reference site.σ u v
+      S.sourceProjection site.reference site.σ u v = gain • row ∧
+      ForcingJet m δ Ω Z row (((2:ℝ)^m*A*C+(2:ℝ)^(m+1)*A*L)*‖u‖*‖v‖) := by
+  intro S T G gain source lowered u v row
+  have gainPos : 0 < gain := mul_pos (pow_pos «D».width.2 _)
+    (pow_pos (div_pos «D».width.2 b.2) _)
+  have place : S.localReal = fun z ↦ mask z • T.localReal z := by
+    funext z
+    exact («D».registered_mask_native mask smooth z).1
+  have derivative : ForcingJet m b Ω Z (fderiv ℝ mask) (A/(b:ℝ)) := by
+    apply ForcingJet.derivative op amp.smooth (div_nonneg amp.budget.2.1 b.2.le)
+    intro k hk x hx
+    apply (le_div_iff₀ b.2).mpr
+    calc
+      _ = (b:ℝ)^(k+1)*‖iteratedFDeriv ℝ (k+1) mask x‖ := by rw [pow_succ]; ring
+      _ ≤ A := amp.budget.2.2 (k+1) (Nat.succ_le_succ hk) x hx
+  have atScale : ForcingJet m δ Ω Z (fderiv ℝ mask) (A/(b:ℝ)) := by
+    simpa only [max_eq_left ((div_le_one b.2).2 fine),one_pow,one_mul] using
+      derivative.change_width (v := δ) (U' := Ω) (Z' := Z) (le_refl m) Subset.rfl Subset.rfl
+  have value : ForcingJet m δ Ω Z mask A := by
+    simpa only [max_eq_left ((div_le_one b.2).2 fine),one_pow,one_mul] using
+      amp.change_width (v := δ) (U' := Ω) (Z' := Z) (Nat.le_succ m) Subset.rfl Subset.rfl
+  have tangent (w : X) : ForcingJet m δ Ω Z
+      (fun x ↦ site.σ⁻¹ * inner ℝ (fderiv ℝ G x w) (T.localReal x)) (gain*(b:ℝ)*L*‖w‖) := by
+    let read : X →L[ℝ] ℝ := innerSL ℝ w
+    have norm : ‖read‖ ≤ ‖w‖ := ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
+      (fun a ↦ norm_inner_le_norm w a)
+    have paid := (ForcingJet.linear op seen read lowered).increase
+      ((mul_le_mul_of_nonneg_right norm lowered.budget.2.1).trans_eq (mul_comm _ _))
+    apply ForcingJet.congr op seen paid
+    intro x _
+    change site.σ⁻¹ * inner ℝ (fderiv ℝ G x w) (T.localReal x) =
+      inner ℝ w (site.σ⁻¹ • primaryLowered G T.localReal x)
+    rw [real_inner_smul_right,real_inner_comm w]
+    exact congrArg (site.σ⁻¹ * ·) ((real_inner_comm _ _).trans
+      ((fderiv ℝ G x).adjoint_inner_left w (T.localReal x)).symm)
+  have masked := primary_projection_of_spatial_mask S T rfl site.reference site.smooth site.σ u v m δ
+    Ω Z op seen inside mask place A (A/(b:ℝ)) (gain*(C*‖u‖*‖v‖)) (gain*(b:ℝ)*L)
+    value atScale (source u v) tangent
+  refine ⟨by simp [row,smul_smul,gainPos.ne'],?_⟩
+  apply (ForcingJet.scale op seen gain⁻¹ masked).increase (le_of_eq ?_)
+  rw [abs_of_pos (inv_pos.mpr gainPos)]
+  field_simp [gainPos.ne',b.2.ne'] <;> ring
+
+#print axioms CriticalEmbedding.Convergence.FixedGaussianMaterial.registered_mask_projection
 
 /-- Recover the actual Gaussian carrying an angular atom, including its
 partition amplitude. The phase may be extended further, while the profile
@@ -1254,7 +1325,7 @@ theorem _root_.CriticalEmbedding.Endpoint.charged_grid_primary_from_registered_r
     occupied subsetK both magnitude nonneg re waves width bandPaid carrier raw buffer depth ratio row (fun _ ↦ price)
     ?_ regular bound nativeFee projectionFee ?_ ?_ budget errorBudget
   · intro a
-    rw [widths a]
+    rw [waves a, widths a]
     exact identity a
   · intro a
     have tr := site.atlas.integerPacketTransitionCost_spec site.window site.closed site.inside N
