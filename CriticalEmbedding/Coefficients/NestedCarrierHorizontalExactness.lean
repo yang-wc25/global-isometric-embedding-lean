@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NestedCarrierSubdivision
+import CriticalEmbedding.Coefficients.NestedCarrierRefinements
 
 /-!
 # Horizontal exactness after vertical subdivision on the original rectangles
@@ -12,6 +13,7 @@ quotient, before selecting a raw representative.
 
 noncomputable section
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 namespace CriticalEmbedding.Coefficients.NestedCarrierResolution
 
@@ -21,13 +23,13 @@ open scoped Classical Simplicial BigOperators
 
 variable {E Z : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
-  {X : TopCat.{0}} (π : X ⟶ TopCat.of E) (good : Set E)
-  (τ : X ⟶ X) (same : ∀ x,π (τ x)=π x) {r k : ℕ}
+  {X : TopCat.{0}} («π» : X ⟶ TopCat.of E) (good : Set E)
+  (τ : X ⟶ X) (same : ∀ x,«π» (τ x)=«π» x) {r k : ℕ}
 
 local notation "Rect" => OriginalRectangle E Z good
-local notation "Γ" => actualNodes (Z := Z) τ good π same
+local notation "Γ" => actualNodes (Z := Z) τ good «π» same
 
-variable (bad : ∀ x,π x∉good) (charts : ∀ x,∃ R : Rect,R.atPoint=π x)
+variable (bad : ∀ x,«π» x∉good) (charts : ∀ x,∃ R : Rect,R.atPoint=«π» x)
 
 include bad charts in
 /-- Every generator that survives linear cancellation after subdivision
@@ -39,11 +41,11 @@ theorem supported_refinement (z : Raw τ Γ r k) :
   let d : L → ℕ := fun _ => k
   let σ : (i : L) → Simplex X (d i) := fun i => i.val.simplex
   let old : L → Rect := fun j => j.val.labels 0
-  have fits (i : L) : trace π (σ i)⊆room good (old i) :=
-    (trace_sub π (σ i)).mpr i.val.fits
-  obtain ⟨lower,N,sub⟩ := common_lower_of_original_rectangles π good d σ old bad charts fits
-  let pick : Simplex X k → Option Rect := fun γ => lower (trace π γ)
-  refine ⟨pick,N,fun γ => congrArg lower (trace_flip π τ same γ),?_⟩
+  have fits (i : L) : trace «π» (σ i)⊆room good (old i) :=
+    (trace_sub «π» (σ i)).mpr i.val.fits
+  obtain ⟨lower,N,sub⟩ := common_lower_of_original_rectangles «π» good d σ old bad charts fits
+  let pick : Simplex X k → Option Rect := fun γ => lower (trace «π» γ)
+  refine ⟨pick,N,fun γ => congrArg lower (trace_flip «π» τ same γ),?_⟩
   intro m hm
   let T := Finsupp.supported ℤ ℤ {s : Atom τ Γ r k | Enabled τ Γ pick s}
   have each (s : Atom τ Γ r k) (hs : s∈z.support) :
@@ -59,7 +61,7 @@ theorem supported_refinement (z : Raw τ Γ r k) :
       obtain ⟨R,picked,inside,below,_⟩ := sub m hm ⟨s,hs⟩ v hv
       have ok : Enabled τ Γ pick b := by
         refine ⟨R,(congrArg pick eb).trans picked,below,?_⟩
-        exact (trace_sub π b.simplex).mp ((congrArg (trace π) eb).symm ▸ inside)
+        exact (trace_sub «π» b.simplex).mp ((congrArg (trace «π») eb).symm ▸ inside)
       change attach τ Γ s.labels k (read V a k (AffineChains.generator v))∈T
       rw [read_generator,attach_atom]
       exact Finsupp.single_mem_supported ℤ 1 ok
@@ -76,7 +78,7 @@ include bad charts in
 theorem subdivided_horizontal_cycle (q : Signed τ Γ (r+1) k) (cycle : horizontalD τ Γ r k q=0) :
     ∃ N : ℕ,∀ m≥N,∃ h,horizontalD τ Γ (r+1) k h=subdivide τ Γ m (r+1) k q := by
   obtain ⟨z,rfl⟩ := SignedCoinvariant.project_surjective _ q
-  obtain ⟨pick,N,sym,ready⟩ := supported_refinement π good τ same bad charts z
+  obtain ⟨pick,N,sym,ready⟩ := supported_refinement «π» good τ same bad charts z
   refine ⟨N,?_⟩
   intro m hm
   have newCycle : horizontalD τ Γ r k (subdivide τ Γ m (r+1) k (project τ Γ (r+1) k z))=0 := by
@@ -98,7 +100,7 @@ include bad charts in
 theorem subdivided_augmentation_kernel (q : Signed τ Γ 0 k) (cycle : forget τ Γ k q=0) :
     ∃ N : ℕ,∀ m≥N,∃ h,horizontalD τ Γ 0 k h=subdivide τ Γ m 0 k q := by
   obtain ⟨z,rfl⟩ := SignedCoinvariant.project_surjective _ q
-  obtain ⟨pick,N,sym,ready⟩ := supported_refinement π good τ same bad charts z
+  obtain ⟨pick,N,sym,ready⟩ := supported_refinement «π» good τ same bad charts z
   refine ⟨N,?_⟩
   intro m hm
   have newCycle : forget τ Γ k (subdivide τ Γ m 0 k (project τ Γ 0 k z))=0 := by
@@ -113,8 +115,8 @@ theorem subdivided_augmentation_surjective (q : ChainGroup τ k) :
     ∃ N : ℕ,∀ m≥N,∃ h,forget τ Γ k h=SignedSingular.refine τ m k q := by
   obtain ⟨z,rfl⟩ := SignedCoinvariant.project_surjective _ q
   choose R center using charts
-  let U (x : X) : Set X := π ⁻¹' interior (room good (R x))
-  have op (x : X) : IsOpen (U x) := isOpen_interior.preimage π.hom.continuous
+  let U (x : X) : Set X := «π» ⁻¹' interior (room good (R x))
+  have op (x : X) : IsOpen (U x) := isOpen_interior.preimage «π».hom.continuous
   have cover (x : X) : ∃ y,x∈U y :=
     ⟨x,center x ▸ mem_interior_iff_mem_nhds.mpr (ResidualHomologyPatch.patch_nhds (R x).coordinates (R x).hs (R x).hr)⟩
   obtain ⟨N,smallN⟩ := small_at_common_depth X U op cover z
@@ -133,5 +135,10 @@ theorem subdivided_augmentation_surjective (q : ChainGroup τ k) :
     map_supported {γ : Simplex X k | ∃ x,range (TopCat.toSSetObjEquiv X _ γ)⊆U x}
       diff.ker LinearMap.id (fun γ hγ => sub_eq_zero.mpr (lifts γ hγ)) w (smallN m hm)
   exact ⟨project τ Γ 0 k (startRaw τ Γ pick w),congrArg (projection τ k) (sub_eq_zero.mp hz)⟩
+#print axioms supported_refinement
+#print axioms subdivided_horizontal_cycle
+#print axioms subdivision_forget
+#print axioms subdivided_augmentation_kernel
+#print axioms subdivided_augmentation_surjective
 
 end CriticalEmbedding.Coefficients.NestedCarrierResolution
