@@ -779,5 +779,268 @@ theorem exists_original_hermitian_sampling [Nonempty Θ] [IsFiniteMeasure μ] [�
   exact estimate ρ hr d rd d1 x k hk
 
 end NativeSource
+
+section CenterHistory
+
+open CriticalEmbedding.Phase1 Correction.Phase1 Installation
+open scoped ENNReal
+variable {k : ℕ} {«ι» M I P : Type*} {S : Type} [Fintype «ι»] [Fintype I]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
+  [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P] [MeasurableSpace P] [BorelSpace P]
+variable {Kθ : Set P} {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M} {i : «ι»} {σ : ℝ}
+  {F : M → CriticalEmbedding.E (criticalDim n)} {«D» : NormalMeanChart S k F (site.chart i) σ}
+variable {A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Kθ}
+
+namespace SpatialGaussianFamily
+variable (G : SpatialGaussianFamily A I) (pol : ∀ a, GaussianSourcePlan.EnergyAgreement (G.plan a) (G.measureData a))
+
+/-- At positive width the multiplier is read at the true sampling
+center. This identity also holds for a center outside the active menu. -/
+theorem centerWindow_physicalAmplitude (a : I) (t : MeanIntensityField A) (χ : X → ℝ)
+    (x y : X) (d : ℝ) :
+    let L := (G.mother pol a).atNativeCenter x
+    L.physicalAmplitude (centerWindowIntensity χ t) y d =
+      χ (x - d • y) • L.physicalAmplitude t y d := by
+  intro L
+  let z := x - d • y
+  have shift : L.shiftedCenter y d = z := by
+    change x + d • (-y) = x - d • y
+    rw [smul_neg, sub_eq_add_neg]
+  have factor : L.siteIntensity (centerWindowIntensity χ t) z = χ z * L.siteIntensity t z := by
+    by_cases hz : z ∈ «D».domain
+    · exact (G.mother_intensity pol a ⟨z,hz⟩ (centerWindowIntensity χ t)).trans
+        (congrArg (fun b ↦ χ z * b) (G.mother_intensity pol a ⟨z,hz⟩ t).symm)
+    · have inactive : L.site z = none := by
+        change spatialMaterialName G.labels a z = none
+        rw [spatialMaterialName, dif_neg hz]
+      simp only [MaterialPrimarySource.siteIntensity, inactive, mul_zero]
+  change L.physicalAmplitude (centerWindowIntensity χ t) y d = χ z • L.physicalAmplitude t y d
+  simp only [MaterialPrimarySource.physicalAmplitude, shift, factor, smul_smul, mul_assoc]
+
+/-- Collect the translated center coefficients for an arbitrary signed
+history. The chart partition is already in the intensity, so the
+inhomogeneous targets may come from the shared global recurrence. -/
+def centerHistoryPolynomial (degree : ℕ) (hist : Fin (degree+1) → MeanIntensityField A)
+    (d : ℝ) (x : X) : StrongDual ℝ S :=
+  if hx : x ∈ «D».domain then
+    ∑ j : Fin (degree+1), d^j.val • ∑ l ∈ Finset.range (degree-j.val+1),
+      d^l • (G.table pol).operator l (hist j) ⟨x,hx⟩
+  else 0
+
+/-- Read the same finite polynomial by total degree. At each grade the
+term with l = 0 is the only one using the current density. -/
+theorem centerHistoryPolynomial_at (degree : ℕ) (hist : ℕ → MeanIntensityField A)
+    (d : ℝ) (z : «D».domain) :
+    G.centerHistoryPolynomial pol degree (fun j ↦ hist j.val) d z.val =
+      ∑ q ∈ Finset.range (degree+1), d^q • ∑ l : Fin (q+1),
+        (G.table pol).operator l.val (hist (q-l.val)) z := by
+  classical
+  let f := fun h l : ℕ ↦ d^(h+l) • (G.table pol).operator l (hist h) z
+  let coeff := fun k ↦ ∑ l : Fin (k+1), (G.table pol).operator l.val (hist (k-l.val)) z
+  have group : (∑ h ∈ Finset.range (degree+1), d^h • ∑ l ∈ Finset.range (degree-h+1),
+      d^l • (G.table pol).operator l (hist h) z) = ∑ k ∈ Finset.range (degree+1), d^k • coeff k := by
+    calc
+      _ = ∑ h ∈ Finset.range (degree+1), ∑ l ∈ Finset.range (degree+1-h), f h l := by
+        apply Finset.sum_congr rfl
+        intro h hh
+        have eq : degree+1-h = degree-h+1 := by have := Finset.mem_range.mp hh; omega
+        simp only [eq,f,Finset.smul_sum,smul_smul,pow_add]
+      _ = ∑ k ∈ Finset.range (degree+1), ∑ h ∈ Finset.range (k+1), f h (k-h) :=
+        (Finset.sum_range_diag_flip (degree+1) f).symm
+      _ = _ := by
+        apply Finset.sum_congr rfl
+        intro k _
+        let g := fun l : ℕ ↦ d^k • (G.table pol).operator l (hist (k-l)) z
+        have refl : (∑ h ∈ Finset.range (k+1), f h (k-h)) =
+            ∑ h ∈ Finset.range (k+1), g (k+1-1-h) := by
+          apply Finset.sum_congr rfl
+          intro h hh
+          have le : h ≤ k := by have := Finset.mem_range.mp hh; omega
+          simp only [f,g,Nat.add_sub_cancel,Nat.sub_sub_self le,Nat.add_sub_of_le le]
+        rw [refl,Finset.sum_range_reflect]
+        simp only [coeff,Finset.smul_sum]
+        exact Finset.sum_range g
+  rw [centerHistoryPolynomial, dif_pos z.property]
+  rw [Finset.sum_range (fun h ↦ d^h • ∑ l ∈ Finset.range (degree-h+1),
+    d^l • (G.table pol).operator l (hist h) z)] at group
+  exact group
+
+/-- One cutoff scale and one compact center neighborhood work for every
+derivative order of the sum. Neither the signed inputs nor their products
+with the center window have to be divided by the window. -/
+theorem exists_center_history_jet_remainder (degree : ℕ) (hist : Fin (degree+1) → MeanIntensityField A)
+    (data : ∀ (j : Fin (degree+1)) (a : I), G.Coefficients a (hist j))
+    (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ «D».domain) :
+    let packet := fun (d : ℝ) ↦ fun (z : «D».domain) b l ↦ ∑ j : Fin (degree+1), d^j.val * hist j z b l
+    ∃ r > 0, (∀ a, r ≤ (G.plan a).cap) ∧ ∃ flight > 0,
+      ∀ m N : ℕ, ∃ fee ≥ 0, ∀ d ∈ Ioc (0:ℝ) r,
+        (∀ a, G.radius a d ∈ Ioc (0:ℝ) 1 ∧ |d/G.radius a d| ≤ flight) →
+        let err := fun x : X ↦
+          let source := fun a ↦ (G.mother pol a).atNativeCenter x
+          (∑ a, (source a).transport (∫ y, (source a).physicalAmplitude (packet d) y d ∂(source a).nativeMeasure)) -
+            (G.centerHistoryPolynomial pol degree hist d x)
+        ∀ z : «D».domain, z.1 ∈ centers →
+        let src := fun a ↦ (G.mother pol a).atNativeCenter z.1
+        (∀ a, Integrable (fun y ↦ (src a).physicalAmplitude (packet d) y d) (src a).nativeMeasure) ∧
+        ContDiffAt ℝ ∞ err z.1 ∧ ∀ k ≤ m, ‖iteratedFDeriv ℝ k err z.1‖ ≤ fee*(d^(degree+1)+∑ a, (G.radius a d)^N) := by
+  classical
+  intro packet
+  let J := Fin (degree+1)
+  obtain ⟨K,hK,covered,domain⟩ := exists_compact_between compact «D».openDomain inside
+  choose rad hr cap trav ht buy using fun p : J × I ↦
+    G.exists_mother_continuum_taylor_jet_remainder pol p.2 (hist p.1) (data p.1 p.2) K hK domain
+  have small : ∀ᶠ s in 𝓝[>] (0:ℝ), ∀ p : J × I, s < min (rad p) (trav p) :=
+    eventually_all.2 (fun p ↦ (eventually_lt_nhds (lt_min (hr p) (ht p))).filter_mono nhdsWithin_le_nhds)
+  obtain ⟨s,hs,h⟩ := ((show ∀ᶠ s in 𝓝[>] (0:ℝ), 0 < s from self_mem_nhdsWithin).and small).exists
+  have fit (p : J × I) := (h p).le.trans (min_le_left ..)
+  have go (p : J × I) := (h p).le.trans (min_le_right ..)
+  refine ⟨min s 1,lt_min hs one_pos,fun a ↦ (min_le_left ..).trans ((fit ((0:J),a)).trans (cap _)),s,hs,?_⟩
+  intro m N
+  choose cost pos price using fun p : J × I ↦ buy p m (degree-p.1.val) N
+  refine ⟨∑ a : I, ∑ j : J, cost (j,a),Finset.sum_nonneg (fun _ _ ↦ Finset.sum_nonneg (fun _ _ ↦ pos _)),?_⟩
+  intro d hd bounds err
+  let src := fun (a : I) (x : X) ↦ (G.mother pol a).atNativeCenter x
+  let f := fun (j : J) (a : I) (x y : X) ↦ (src a x).physicalAmplitude (hist j) y d
+  let P := fun (j : J) (a : I) (x : X) ↦ ∑ l ∈ Finset.range (degree-j.val+1),
+    d^l • (src a x).toTaylor.coefficient (hist j) l
+  let totalValue := fun (j : J) (a : I) (x : X) ↦ (src a x).transport (∫ y, f j a x y ∂(src a x).nativeMeasure)
+  let diff := fun (j : J) (a : I) x ↦ totalValue j a x - P j a x
+  have paid (x : X) (hx : x ∈ K) (j : J) (a : I) :
+      Integrable (f j a x) (src a x).nativeMeasure ∧ ContDiffAt ℝ ∞ (diff j a) x ∧ ∀ k ≤ m,
+        ‖iteratedFDeriv ℝ k (diff j a) x‖ ≤ cost (j,a)*(d^(degree-j.val+1)+(G.radius a d)^N) :=
+    price (j,a) x hx d ⟨hd.1,hd.2.trans ((min_le_left ..).trans (fit _))⟩
+      (bounds a).1 ((bounds a).2.trans (go _))
+  have intensity (L : MaterialPrimarySource A) (x : X) :
+      L.siteIntensity (packet d) x = ∑ j : J, d^j.val * L.siteIntensity (hist j) x := by
+    cases hsite : L.site x with
+    | none => simp [MaterialPrimarySource.siteIntensity,hsite]
+    | some label =>
+      rcases label with ⟨w,b,l⟩
+      simp [MaterialPrimarySource.siteIntensity,hsite,packet,J]
+  have amplitude (a : I) (x y : X) :
+      (src a x).physicalAmplitude (packet d) y d = ∑ j : J, d^j.val • f j a x y := by
+    simp only [f,MaterialPrimarySource.physicalAmplitude,intensity,Finset.sum_mul,Finset.sum_smul,smul_smul,mul_assoc]
+  have int (a : I) (x : X) (hx : x ∈ K) : Integrable (fun y ↦ (src a x).physicalAmplitude (packet d) y d)
+      (src a x).nativeMeasure := by
+    rw [funext (amplitude a x)]
+    exact integrable_finsetSum _ (fun j _ ↦ (paid x hx j a).1.smul (d^j.val))
+  have continuum (a : I) (x : X) (hx : x ∈ K) : (src a x).transport
+      (∫ y, (src a x).physicalAmplitude (packet d) y d ∂(src a x).nativeMeasure) =
+      ∑ j : J, d^j.val • totalValue j a x := by
+    have intJ (j : J) : Integrable (fun y ↦ d^j.val • f j a x y) (src a x).nativeMeasure :=
+      (paid x hx j a).1.smul (d^j.val)
+    rw [funext (amplitude a x),integral_finsetSum _ (fun j _ ↦ intJ j)]
+    simp only [integral_smul,map_sum,map_smul,totalValue]
+  have tableSum (z : «D».domain) (t : MeanIntensityField A) (l : ℕ) :
+      (G.table pol).operator l t z = ∑ a, (src a z.1).toTaylor.coefficient t l := by
+    let term := fun u : (b : Fin (A z).count) × Fin ((A z).menu b).count ↦ ((G.table pol).source z u.1 u.2).toTaylor.coefficient t l
+    calc
+      _ = ∑ u, term u := (Fintype.sum_sigma term).symm
+      _ = ∑ a, term (G.labels z a) := ((G.labels z).sum_comp term).symm
+      _ = _ := by
+        apply Finset.sum_congr rfl
+        intro a _
+        change ((G.mother pol ((G.labels z).symm (G.labels z a))).atNativeCenter z.1).toTaylor.coefficient t l = _
+        rw [Equiv.symm_apply_apply]
+  have regroup (z : «D».domain) : (∑ a : I, ∑ j : J, d^j.val • P j a z.1) =
+      G.centerHistoryPolynomial pol degree hist d z.1 := by
+    rw [centerHistoryPolynomial,dif_pos z.property,Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro j _
+    simp only [P,tableSum,Finset.smul_sum,smul_smul]
+    rw [Finset.sum_comm]
+  intro z hz source
+  have hzK := interior_subset (covered hz)
+  have germ : err =ᶠ[𝓝 z.1] fun x ↦ ∑ a, ∑ j : J, d^j.val • diff j a x := by
+    filter_upwards [isOpen_interior.mem_nhds (covered hz)] with x hx
+    have hKx := interior_subset hx
+    change (∑ a : I, (src a x).transport (∫ y, (src a x).physicalAmplitude (packet d) y d ∂(src a x).nativeMeasure)) -
+      _ = ∑ a : I, ∑ j : J, d^j.val • diff j a x
+    rw [←regroup ⟨x,domain hKx⟩]
+    simp only [fun a ↦ continuum a x hKx,diff,smul_sub,Finset.sum_sub_distrib]
+  have stage (a : I) : ContDiffAt ℝ ∞ (fun x ↦ ∑ j : J, d^j.val • diff j a x) z.1 :=
+    ContDiffAt.sum (fun j _ ↦ (paid z.1 hzK j a).2.1.const_smul _)
+  refine ⟨fun a ↦ int a z.1 hzK,(ContDiffAt.sum (fun a _ ↦ stage a)).congr_of_eventuallyEq germ,?_⟩
+  intro k hk
+  rw [((germ.iteratedFDeriv ℝ k).eq_of_nhds),iteratedFDeriv_fun_sum_apply (fun a _ ↦ (stage a).of_le (by simp))]
+  apply (norm_sum_le _ _).trans
+  rw [Finset.sum_mul]
+  apply Finset.sum_le_sum
+  intro a _
+  rw [iteratedFDeriv_fun_sum_apply (fun j _ ↦ ((paid z.1 hzK j a).2.1.const_smul _).of_le (by simp))]
+  apply (norm_sum_le _ _).trans
+  rw [Finset.sum_mul]
+  apply Finset.sum_le_sum
+  intro j _
+  rw [iteratedFDeriv_const_smul_apply' ((paid z.1 hzK j a).2.1.of_le (by simp)),
+    norm_smul,Real.norm_eq_abs,abs_of_nonneg (pow_nonneg hd.1.le _)]
+  have power : d^j.val*d^(degree-j.val+1) = d^(degree+1) := by rw [←pow_add]; congr 1; omega
+  have unit : d^j.val ≤ 1 := pow_le_one₀ hd.1.le (hd.2.trans (min_le_right ..))
+  have tail : d^j.val*(G.radius a d)^N ≤ ∑ b, (G.radius b d)^N :=
+    (mul_le_of_le_one_left (pow_nonneg (bounds a).1.1.le _) unit).trans
+      (Finset.single_le_sum (fun b _ ↦ pow_nonneg (bounds b).1.1.le _) (Finset.mem_univ a))
+  calc
+    _ ≤ d^j.val*(cost (j,a)*(d^(degree-j.val+1)+(G.radius a d)^N)) :=
+      mul_le_mul_of_nonneg_left ((paid z.1 hzK j a).2.2 k hk) (pow_nonneg hd.1.le _)
+    _ = cost (j,a)*(d^(degree+1)+d^j.val*(G.radius a d)^N) := by rw [←power]; ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left (add_le_add le_rfl tail) (pos _)
+
+/-- The order of the cutoff tail can be chosen uniformly in the
+observation derivatives once the power of the cutoff has been fixed. -/
+theorem exists_power_center_history_jet_remainder (degree : ℕ)
+    (hist : Fin (degree+1) → MeanIntensityField A) {ν : ℝ} (positive : 0 < ν) (small : ν < 1)
+    (radius : ∀ a (d : ℝ), 0 < d → G.radius a d = d^ν)
+    (data : ∀ (j : Fin (degree+1)) (a : I), G.Coefficients a (hist j))
+    (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ «D».domain) :
+    let packet := fun (d : ℝ) ↦ fun (z : «D».domain) b l ↦ ∑ j : Fin (degree+1), d^j.val * hist j z b l
+    ∃ r > 0, (∀ a, r ≤ (G.plan a).cap) ∧ ∀ m : ℕ, ∃ fee ≥ 0, ∀ d ∈ Ioc (0:ℝ) r,
+      let err := fun x : X ↦
+        let source := fun a ↦ (G.mother pol a).atNativeCenter x
+        (∑ a, (source a).transport (∫ y, (source a).physicalAmplitude (packet d) y d ∂(source a).nativeMeasure)) -
+          (G.centerHistoryPolynomial pol degree hist d x)
+      ∀ z : «D».domain, z.1 ∈ centers →
+      let src := fun a ↦ (G.mother pol a).atNativeCenter z.1
+      (∀ a, Integrable (fun y ↦ (src a).physicalAmplitude (packet d) y d) (src a).nativeMeasure) ∧
+      ContDiffAt ℝ ∞ err z.1 ∧ ∀ k ≤ m, ‖iteratedFDeriv ℝ k err z.1‖ ≤ fee*d^(degree+1) := by
+  classical
+  intro packet
+  obtain ⟨r,hr,cap,s,hs,buy⟩ := G.exists_center_history_jet_remainder pol degree hist data centers compact inside
+  have nonzero : ∀ᶠ d in 𝓝[>] (0:ℝ), d^ν ≠ 0 := by
+    filter_upwards [(self_mem_nhdsWithin : Ioi (0:ℝ) ∈ 𝓝[>] (0:ℝ))] with d hd
+    exact (Real.rpow_pos_of_pos hd ν).ne'
+  obtain ⟨η,hη,flight⟩ := exists_gaussian_radius_width (ρ := fun d : ℝ ↦ d^ν) s hs
+    (gaussian_power_effective_radius small) nonzero
+  obtain ⟨N,hN⟩ := exists_nat_gt (((degree+1:ℕ):ℝ)/ν)
+  have order : ((degree+1:ℕ):ℝ) ≤ ν*(N:ℝ) := by
+    simpa only [mul_comm ν] using ((div_lt_iff₀ positive).mp hN).le
+  refine ⟨min r (min η 1),lt_min hr (lt_min hη one_pos),fun a ↦ (min_le_left ..).trans (cap a),?_⟩
+  intro m
+  obtain ⟨fee,hfee,paid⟩ := buy m N
+  refine ⟨fee*(1+(Fintype.card I : ℝ)),by positivity,?_⟩
+  intro d hd err z hz src
+  have limit := hd.2.trans (min_le_right ..)
+  have unit : d ≤ 1 := limit.trans (min_le_right ..)
+  have reach (a : I) : G.radius a d ∈ Ioc (0:ℝ) 1 ∧ |d/G.radius a d| ≤ s := by
+    rw [radius a d hd.1]
+    exact ⟨⟨Real.rpow_pos_of_pos hd.1 ν,Real.rpow_le_one hd.1.le unit positive.le⟩,
+      (flight d ⟨hd.1,limit.trans (min_le_left ..)⟩).2⟩
+  have term (a : I) : (G.radius a d)^N ≤ d^(degree+1) := by
+    rw [radius a d hd.1]
+    simpa only [Real.rpow_mul hd.1.le,Real.rpow_natCast] using
+      (Real.rpow_le_rpow_of_exponent_ge hd.1 unit order)
+  have tail : (∑ a, (G.radius a d)^N) ≤ (Fintype.card I : ℝ)*d^(degree+1) := calc
+    _ ≤ ∑ _a : I, d^(degree+1) := Finset.sum_le_sum (fun a _ ↦ term a)
+    _ = _ := by simp only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
+  obtain ⟨integrable,smooth,estimate⟩ := paid d ⟨hd.1,hd.2.trans (min_le_left ..)⟩ reach z hz
+  refine ⟨integrable,smooth,fun k hk ↦ (estimate k hk).trans ?_⟩
+  calc
+    _ ≤ fee*(d^(degree+1)+(Fintype.card I : ℝ)*d^(degree+1)) :=
+      mul_le_mul_of_nonneg_left (add_le_add le_rfl tail) hfee
+    _ = _ := by ring
+
+end SpatialGaussianFamily
+end CenterHistory
+
 end CriticalEmbedding.Endpoint
 end
