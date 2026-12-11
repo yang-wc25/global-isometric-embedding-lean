@@ -2,7 +2,8 @@ import CriticalEmbedding.Coefficients.NativeBufferedGaussianHistory
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import CriticalEmbedding.Coefficients.NativeGaussianGroupRegularity
 import CriticalEmbedding.Coefficients.NativeMovingGaussianPrices
-import CriticalEmbedding.Coefficients.NativeElectedTransposeRead
+import CriticalEmbedding.Coefficients.NativeAugmentedReferencePrice
+import CriticalEmbedding.Coefficients.NativeOriginalFourDirectionSelection
 
 /-! The full physical normal covector, extended to the fixed ambient packet by the actual normal projection. Arbitrary normal coordinates cancel before differentiating. -/
 
@@ -146,7 +147,7 @@ def MaterialKernelPatch.gaussianAmbientReader (p : Parameter×ChartSpace) (hp : 
     (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ p.2).1.1) (u v : Cov) : Obs →L[ℝ] ℝ :=
   let e := P.gaussianNormalRead p.1 p.2 hp names basis u v
   (paidNormalCovector names e).toContinuousLinearMap.comp (ContinuousLinearMap.fst ℝ Paid Amb) +
-    (physicalWeakReader (f := f) (μ p.2).1.1 names basis e).comp (ContinuousLinearMap.snd ℝ Paid Amb)
+    (referenceWeakReader (f := f) (μ p.2).1.1 names basis e).comp (ContinuousLinearMap.snd ℝ Paid Amb)
 
 /-- Normal projection changes neither the paid reading nor the
 physical weak reading of this fixed packet covector. -/
@@ -196,9 +197,10 @@ theorem MaterialKernelPatch.gaussianAmbientReader_lift
     rw [dif_pos hs]
     rfl
   change paidNormalCovector names e (P.gaussianJointPacket b p Q).1+
-    physicalWeakReader (f := f) mark.1.1 names basis e (P.gaussianJointPacket b p Q).2=_
-  rw [packet,physicalWeakReader_on_normal,←completeNormalCoefficient_split,same,exactRow]
-  exact (P.gaussianPrimitivePolar b p.2 hs Q u v).symm
+    referenceWeakReader (f := f) mark.1.1 names basis e (P.gaussianJointPacket b p Q).2=_
+  rw [packet,referenceWeakReader_on_normal,same]
+  exact (completeNormalCoefficient_split names basis (Hold k).toLinearMap R e' (co.symm Q)).symm.trans
+    ((exactRow (co.symm Q)).trans (P.gaussianPrimitivePolar b p.2 hs Q u v).symm)
 
 
 /-- The same coefficient reads the original stress tensor itself.
@@ -469,7 +471,7 @@ theorem MaterialKernelPatch.gaussianAmbientFamily_derivative
       ((materialPencilRead b Q).comp (fderiv ℝ u y)) y :=
     (materialPencilRead b Q).hasFDerivAt.comp y du
   have bilinear := first.clm_apply dv
-  have evaluated := (sl.differentiableAt (by simp)).hasFDerivAt.clm_apply (hasFDerivAt_const y Q)
+  have evaluated := (sl.differentiableAt (by simp)).hasFDerivAt.clm_apply (hasFDerivAt_const Q y)
   have dpolar := congrArg (fun L : X →L[ℝ] ℝ => L ξ) (evaluated.unique bilinear)
   change polar y 0+(fderiv ℝ polar y ξ) Q=
     materialPencilRead b Q (u y) (fderiv ℝ v y ξ)+
