@@ -17,7 +17,7 @@ open CriticalEmbedding.Stress CriticalEmbedding.SignedPencils.P03 CriticalEmbedd
 open CriticalEmbedding.Installation CriticalEmbedding.Installation.TerminalMetricBudget
 open CriticalEmbedding.Installation.TerminalShapeBudget CriticalEmbedding.Installation.NativeAccelerationJets
 open CriticalEmbedding.Convergence CriticalEmbedding.Convergence.Smoothing
-open scoped BigOperators InnerProductSpace Classical
+open scoped BigOperators InnerProductSpace Classical ContDiff
 
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 variable {n p d q m s v : ℕ} {Reg Lab Donor Copy F Y : Type*}
