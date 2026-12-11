@@ -87,7 +87,7 @@ theorem registered_packet_output_of_orthogonal (j : S ≃ₗ[ℝ] SymmetricSquar
     terminalTensorStressRead j (readTensor (f.reader w.C y) (packetAcceleration w.main w.center w.scale y))
       ((registeredStressCoordinates b j).symm t) i = 0 := by
   rw [registered_packet_output]
-  simp [orth]
+  simp only [← EuclideanSpace.basisFun_apply, orth, zero_mul, Finset.sum_const_zero, mul_zero]
 
 end CriticalEmbedding.SignedPencils.P04
 
