@@ -57,8 +57,8 @@ theorem push_read (same : K ∘ f.f =ᶠ[𝓝 a] F) (k : ℕ) (v : costalk G a k
   have hit : MapsTo f.f U.val V.val := fun _ h => (sub h).1.2
   have eq : ∀ p∈U.val,K (f.f p)=F p := fun _ h => (sub h).2
   have sq := patch_square A B ga hb f i j inside hit eq
-  have maps := (integral k).congr_map sq
-  rw [(integral k).map_comp] at maps
+  have maps := ((integral k).map_comp (f.pairMap inside hit)
+    (ResidualHomologyPatch.read B H hb j.s j.r)).symm.trans ((integral k).congr_map sq)
   have eval := congrArg (fun m : localGroup G U.val k ⟶ (integral k).obj (normalPair Y) =>
     m (v.val U)) maps
   rw [costalkIso_read B H hb j, costalkIso_read A G ga i]
@@ -160,19 +160,23 @@ theorem chart_germs (e : OpenPartialHomeomorph X Z) (src : x∈e.source) (ctr : 
   subst z
   have tgt := e.map_source src
   have inv := e.left_inv src
-  have back : Tendsto e.symm (𝓝 (e x)) (𝓝 x) := inv ▸ (e.symm.continuousAt tgt).tendsto
+  have back : Tendsto e.symm (𝓝 (e x)) (𝓝 x) := by
+    simpa only [inv] using (e.symm.continuousAt tgt).tendsto
   have other : ∀ᶠ q in 𝓝 (e x),q∈V → e.symm q∈U := by
     filter_upwards [back near,e.open_target.mem_nhds tgt] with q hq ht
+    change e.symm q ∈ U ↔ e (e.symm q) ∈ V at hq
     rw [e.right_inv ht] at hq
     exact hq.mpr
   let l : Germ U V x (e x) := ofEventually e rfl
     (near.mono fun _ hp => hp.mp) e.source (e.open_source.mem_nhds src) e.continuousOn
   let r : Germ V U (e x) x := ofEventually e.symm inv other
     e.target (e.open_target.mem_nhds tgt) e.symm.continuousOn
-  have left : r.f ∘ l.f =ᶠ[𝓝 x] id :=
-    (e.open_source.mem_nhds src).mono fun _ hp => e.left_inv hp
-  have right : l.f ∘ r.f =ᶠ[𝓝 (e x)] id :=
-    (e.open_target.mem_nhds tgt).mono fun _ hp => e.right_inv hp
+  have left : r.f ∘ l.f =ᶠ[𝓝 x] id := by
+    filter_upwards [e.open_source.mem_nhds src] with p hp
+    exact e.left_inv hp
+  have right : l.f ∘ r.f =ᶠ[𝓝 (e x)] id := by
+    filter_upwards [e.open_target.mem_nhds tgt] with p hp
+    exact e.right_inv hp
   exact ⟨l,r,rfl,rfl,fun k => (germIso l r left right k).bijective,
     fun k => (germIso r l right left k).bijective⟩
 
@@ -195,7 +199,7 @@ theorem retained_bijective (W G : Set X) (w : W) (ne : W∈𝓝 w.val) (k : ℕ)
   have eq (p : X) (hp : p∈W) : (g p).val=p := by simp [g,hp]
   have continuous : ContinuousOn g W := by
     rw [continuousOn_iff_continuous_restrict]
-    have id' : W.restrict g=id := by
+    have id' : W.domRestrict g=id := by
       funext v
       exact Subtype.ext (eq v.val v.property)
     rw [id']
@@ -205,7 +209,9 @@ theorem retained_bijective (W G : Set X) (w : W) (ne : W∈𝓝 w.val) (k : ℕ)
       change (g p).val∈G
       rwa [eq p hp]⟩
   have left : j.f ∘ f.f =ᶠ[𝓝 w] id := Eventually.of_forall fun p => Subtype.ext (eq p.val p.property)
-  have right : f.f ∘ j.f =ᶠ[𝓝 w.val] id := ne.mono fun p hp => eq p hp
+  have right : f.f ∘ j.f =ᶠ[𝓝 w.val] id := by
+    filter_upwards [ne] with p hp
+    exact eq p hp
   exact (germIso f j left right k).bijective
 
 end GermTransfers

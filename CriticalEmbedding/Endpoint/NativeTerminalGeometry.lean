@@ -284,7 +284,7 @@ theorem native_window_old_prices (w : Window Reg Lab Donor Copy n d N) (st : Sta
     let physical := st.F ∘ (e.symm : Eu n → M)
     let v := withNativeTangentLift {w with old:=nativePosition physical w.center w.scale,oldPrice:=C}
     ContDiffOn ℝ 2 v.old v.domain ∧
-      JetBudget J nativeScale v.domain v.observations (fderiv ℝ v.old) v.oldPrice ∧
+      JetBudget J Installation.DonorGramJets.nativeScale v.domain v.observations (fderiv ℝ v.old) v.oldPrice ∧
       ∀ x∈U, v.lift x=freeGramRightInverse (fderiv ℝ loc.F x) := by
   intro physical v
   have fSmooth : ContDiffOn ℝ ∞ physical U := reg.congr (fun _ hx => read.map_eq hx)
@@ -356,9 +356,9 @@ open scoped AtlasParameterInstances
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace (Eu n) M]
   [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M]
   [BoundarylessManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) M] [CompactSpace M]
-  {pos : 0<n} (D : NativeInventory 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) M n pos) {Nmin : Fin 2 → ℕ}
-local notation "Site" => RetainedSite n (D.beforePulse+1)
-local notation "Ax" => Fin (D.beforePulse+1)
+  {pos : 0<n} («D» : NativeInventory 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) M n pos) {Nmin : Fin 2 → ℕ}
+local notation "Site" => RetainedSite n («D».beforePulse+1)
+local notation "Ax" => Fin («D».beforePulse+1)
 
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
@@ -367,12 +367,12 @@ attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewritten
 H2 preterminal theorem and determines its critical ambient dimension.
 No choice of material scale or number of charts occurs here. -/
 theorem absolute_native_family_room (hn : absoluteTerminalPaymentThreshold≤n) :
-    7≤n ∧ D.beforePulse+1=(n-2)*(n-1)/2 ∧ (2*n-1)+(D.beforePulse+1)=criticalDim n := by
+    7≤n ∧ «D».beforePulse+1=(n-2)*(n-1)/2 ∧ (2*n-1)+(«D».beforePulse+1)=criticalDim n := by
   have dim := absoluteTerminalPayment_dimensions hn
   have large := dim.source
   refine ⟨by omega,?_,?_⟩
-  · exact D.heldCount.trans (by simpa [Nat.sub_sub,Nat.mul_comm] using Nat.choose_two_right (n-1))
-  · rw [D.heldCount,fundedSlots_eq_vertical]
+  · exact «D».heldCount.trans (by simpa [Nat.sub_sub,Nat.mul_comm] using Nat.choose_two_right (n-1))
+  · rw [«D».heldCount,fundedSlots_eq_vertical]
     exact dim.exactTarget
 
 /-- The four-part datum preceding the fit of the ordinary and pulse
@@ -381,36 +381,36 @@ entry. Its unit amplitudes and ratios are precisely the fields
 overwritten by the fitted family. The phases, masks, cuts and code
 are the real material data of the fixed integer election. -/
 theorem native_four_part_family_entry {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E:=Eu n) f)
-    (z : NativeInteger n pos Nmin) (m : MasterChoices n) (f₀ : D.Inputs → M → ℝ)
+    (z : NativeInteger n pos Nmin) (m : MasterChoices n) (f₀ : «D».Inputs → M → ℝ)
     (hf : ∀ i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (f₀ i))
-    (t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ)
+    (t : Fin (Module.finrank ℝ (FiniteJetParameters «D».atlas «D».Inputs)) → ℝ)
     (b : Module.Basis (Fin n) ℝ (Eu n))
     (g : ContMDiffRiemannianMetric (IM n) ∞ (Eu n) (TangentSpace (IM n) : M → Type _))
     (ρ sf : OldLine n → M → ℝ) (θ sw : Fin 2 → M → ℝ) (d ds : Site → M → ℝ)
     (regular : (∀ i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (sf i)) ∧ (∀ i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (ds i)) ∧
       ∀ s, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (d s))
-    (lo hi δ ε : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-    (cand : NativeFourierCandidate D 35 f₀ t b g ρ sf θ sw d ds lo hi C code z m) :
-    let raw := affineGlobalField D.atlas f₀ (D.jetCoordinates t)
-    let row (x : M) (i : Ax) := restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw i x
-    let Φ := solvedScalarFamily (nativeMeasuring D) ds row ε
-    let T := nativeFourierTable D raw z seed (id : M → M)
-    let H := nativeSlowDebit D raw z m ρ sf θ d ds ε δ C code (fun _ => 1) 1 1
+    (lo hi δ ε : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+    (cand : NativeFourierCandidate «D» 35 f₀ t b g ρ sf θ sw d ds lo hi C code z m) :
+    let raw := affineGlobalField «D».atlas f₀ («D».jetCoordinates t)
+    let row (x : M) (i : Ax) := restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x
+    let Φ := solvedScalarFamily (nativeMeasuring «D») ds row ε
+    let T := nativeFourierTable «D» raw z seed (id : M → M)
+    let H := nativeSlowDebit «D» raw z m ρ sf θ d ds ε δ C code (fun _ => 1) 1 1
       (fun _ _ => 1) (fun _ => 1) (fun _ => 1)
     ContMDiff (IM n) 𝓘(ℝ,Ax → ℝ) ∞ Φ →
       H.ordinary=Finset.univ ∧ T.RowSeparation H ∧ T.install H=H ∧ (T.install H).Smooth (n:=n) := by
   intro raw row Φ T H smooth
-  obtain ⟨sep,fixed,_⟩ := NativeFourierCandidate.reference_fourier_mean D z seed 35 f₀ t b g ρ sf θ sw d ds lo hi
+  obtain ⟨sep,fixed,_⟩ := NativeFourierCandidate.reference_fourier_mean «D» z seed 35 f₀ t b g ρ sf θ sw d ds lo hi
     C code m cand ε δ (fun _ => 1) 1 1 (fun _ _ => 1) (fun _ => 1) (fun _ => 1)
-  have hr (j : D.Inputs) : ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (raw j) :=
-    (hf j).add (finiteJetField_contMDiff D.atlas (D.jetCoordinates t) j)
+  have hr (j : «D».Inputs) : ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (raw j) :=
+    (hf j).add (finiteJetField_contMDiff «D».atlas («D».jetCoordinates t) j)
   have phase (i : Ax) : ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (fun x => Φ x i) :=
     (ContinuousLinearMap.proj i : (Ax → ℝ) →L[ℝ] ℝ).contMDiff.comp smooth
   refine ⟨rfl,sep,fixed,?_⟩
   rw [fixed]
   exact ⟨fun _ _ => contMDiff_const,fun i _ => phase i.castSucc,contMDiff_const,contMDiff_const,
-    phase (Fin.last D.beforePulse),fun j _ => installedOptionalMask_smooth D sf ds regular.1 regular.2.1 j,
-    fun _ _ => contMDiff_const,fun j _ => installedOptionalScalar_smooth D raw z hr j,
+    phase (Fin.last «D».beforePulse),fun j _ => installedOptionalMask_smooth «D» sf ds regular.1 regular.2.1 j,
+    fun _ _ => contMDiff_const,fun j _ => installedOptionalScalar_smooth «D» raw z hr j,
     fun _ _ s _ => regular.2.2 s,fun _ _ => linearMaterialPotential_smooth _ _ (fun _ => hr _),
     fun _ _ => linearMaterialPotential_smooth _ _ (fun _ => hr _)⟩
 
@@ -434,16 +434,16 @@ ones read from that reference's normal seed. The physically fitted
 ordinary amplitude is bounded even when several inner sites share a
 target. This supplies the input before the ordinary widths are bought. -/
 theorem native_four_part_recipe_inputs {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E:=Eu n) f)
-    (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin) (m : MasterChoices n)
+    (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin) (m : MasterChoices n)
     (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ) (d ds σ : Site → M → ℝ)
     (reg : ∀ s, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (σ s) ∧ range (σ s)⊆Icc 0 1)
     (ε δ strength : ℝ) (hs : 1≤strength)
-    (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ) :
-    let H := nativeSlowDebit D raw z m ρ sf θ d ds ε δ C code (fun _ => 1) 1 1
+    (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ) :
+    let H := nativeSlowDebit «D» raw z m ρ sf θ d ds ε δ C code (fun _ => 1) 1 1
       (fun _ _ => 1) (fun _ => 1) (fun _ => 1)
     ∃ (weight : Fin 4 → M → ℝ) (v : Fin 4 → M → ReferenceAmbient n),
-      let recipe := innerPulseRecipe D raw z m ρ θ ds σ ε strength weight
-      let ell (i : Fin D.beforePulse) := donorFraction σ upperSiteLabel i.castSucc
+      let recipe := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
+      let ell (i : Fin «D».beforePulse) := donorFraction σ upperSiteLabel i.castSucc
       recipe.phase=H.ordinaryPhase ∧ recipe.pulsePhase=H.pulsePhase ∧
       (∀ i x, ell i x∈Icc 0 1) ∧ (∀ i x, recipe.amplitude i x=(1-ell i x+ell i x/strength)⁻¹) ∧
       (∀ i x, |recipe.amplitude i x|≤strength) ∧ (∀ x, recipe.pulseAmplitude x=1) ∧
@@ -457,7 +457,7 @@ theorem native_four_part_recipe_inputs {f : M → ReferenceAmbient n} (seed : Un
   obtain ⟨weight,v,weightSmooth,bounds,total,normal,unit,weighted⟩ := referencePulse_materials seed
   refine ⟨weight,v,?_⟩
   intro recipe ell
-  have rangeEll (i : Fin D.beforePulse) (x : M) : ell i x∈Icc 0 1 :=
+  have rangeEll (i : Fin «D».beforePulse) (x : M) : ell i x∈Icc 0 1 :=
     donorFraction_range σ (fun s => (reg s).2) upperSiteLabel i.castSucc x
   exact ⟨rfl,rfl,rangeEll,fun _ _ => rfl,
     fun i x => reciprocal_recipe_bound _ strength (rangeEll i x).1 (rangeEll i x).2 hs,fun _ => rfl,
@@ -473,9 +473,9 @@ same carried recursion. -/
 theorem native_installed_four_part_debit {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E:=Eu n) f)
     (smoothF : ContMDiff (IM n) 𝓘(ℝ,ReferenceAmbient n) ∞ f)
     (injF : ∀ x, Injective (mfderiv (IM n) 𝓘(ℝ,ReferenceAmbient n) f x))
-    (z : NativeInteger n pos Nmin) (m : MasterChoices n) (f₀ : D.Inputs → M → ℝ)
+    (z : NativeInteger n pos Nmin) (m : MasterChoices n) (f₀ : «D».Inputs → M → ℝ)
     (hf : ∀ i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (f₀ i))
-    (t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ)
+    (t : Fin (Module.finrank ℝ (FiniteJetParameters «D».atlas «D».Inputs)) → ℝ)
     (b : Module.Basis (Fin n) ℝ (Eu n))
     (g : ContMDiffRiemannianMetric (IM n) ∞ (Eu n) (TangentSpace (IM n) : M → Type _))
     (ρ sf : OldLine n → M → ℝ) (θ sw : Fin 2 → M → ℝ) (d ds σ : Site → M → ℝ)
@@ -483,37 +483,41 @@ theorem native_installed_four_part_debit {f : M → ReferenceAmbient n} (seed : 
       ∀ s, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (d s))
     (regσ : ∀ s, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (σ s) ∧ range (σ s)⊆Icc 0 1)
     (lo hi δ ε strength : ℝ) (hs : 1≤strength)
-    (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-    (cand : NativeFourierCandidate D 35 f₀ t b g ρ sf θ sw d ds lo hi C code z m) :
-    let raw := affineGlobalField D.atlas f₀ (D.jetCoordinates t)
-    let row (x : M) (i : Ax) := restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw i x
-    let Φ := solvedScalarFamily (nativeMeasuring D) ds row ε
-    let T := nativeFourierTable D raw z seed (id : M → M)
-    let H := nativeSlowDebit D raw z m ρ sf θ d ds ε δ C code (fun _ => 1) 1 1
+    (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+    (cand : NativeFourierCandidate «D» 35 f₀ t b g ρ sf θ sw d ds lo hi C code z m) :
+    let raw := affineGlobalField «D».atlas f₀ («D».jetCoordinates t)
+    let row (x : M) (i : Ax) := restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x
+    let Φ := solvedScalarFamily (nativeMeasuring «D») ds row ε
+    let T := nativeFourierTable «D» raw z seed (id : M → M)
+    let H := nativeSlowDebit «D» raw z m ρ sf θ d ds ε δ C code (fun _ => 1) 1 1
       (fun _ _ => 1) (fun _ => 1) (fun _ => 1)
     ContMDiff (IM n) 𝓘(ℝ,Ax → ℝ) ∞ Φ →
     ∃ Dmax>0, ∃ (weight : Fin 4 → M → ℝ) (v : Fin 4 → M → ReferenceAmbient n),
-      let recipe := innerPulseRecipe D raw z m ρ θ ds σ ε strength weight
+      let recipe := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
       ∃ hv : ∀ j x, recipe.weight j x≠0 → v j x∈normalSpace (I:=IM n) f x,
       ∀ (ratios : Ax → ℝ) (τ : ℝ), (∀ i, 0<ratios i ∧ ratios i≤1) → 0<τ → τ≤1 →
       let energy := fun x => referencePulseEnergy recipe f v hv x (2*Real.pi)
-      let actual := {H with ordinaryWeight:=recipe.amplitude,pulseAmplitude:=recipe.pulseAmplitude,
-        pulseEnergy:=energy,ordinaryRatio:=fun i => prefixRatio ratios i.castSucc,
-        pulseRatio:=prefixRatio ratios (Fin.last D.beforePulse),terminalRatio:=totalRatio τ ratios}
+      let actual := {H with
+        ordinaryWeight := recipe.amplitude
+        pulseAmplitude := recipe.pulseAmplitude
+        pulseEnergy := energy
+        ordinaryRatio := fun i => prefixRatio ratios i.castSucc
+        pulseRatio := prefixRatio ratios (Fin.last «D».beforePulse)
+        terminalRatio := totalRatio τ ratios}
       ∀ A : ℝ, Phase1.IsSmoothSymmetricTensor ((T.install actual).family (n:=n) A) ∧
         (∀ x u, |(T.install actual).family A x u u|≤Dmax*A^2*g.inner x u u) ∧
-        ∀ (r₀ : FiniteInstallationFamily.Scale) (r : Fin D.beforePulse → FiniteInstallationFamily.Scale)
+        ∀ (r₀ : FiniteInstallationFamily.Scale) (r : Fin «D».beforePulse → FiniteInstallationFamily.Scale)
           (s sTerm : FiniteInstallationFamily.Scale),
           (∀ i, (r i:ℝ)=(r₀:ℝ)*prefixRatio ratios i.castSucc) →
-          (s:ℝ)=(r₀:ℝ)*prefixRatio ratios (Fin.last D.beforePulse) →
+          (s:ℝ)=(r₀:ℝ)*prefixRatio ratios (Fin.last «D».beforePulse) →
           (sTerm:ℝ)=(r₀:ℝ)*totalRatio τ ratios →
           let L := A/(r₀:ℝ)
-          let μ (i : Fin D.beforePulse) := L*(r i:ℝ)
+          let μ (i : Fin «D».beforePulse) := L*(r i:ℝ)
           let up := L*(s:ℝ)
           (∀ i, μ i=A*actual.ordinaryRatio i) ∧ up=A*actual.pulseRatio ∧ L*(sTerm:ℝ)=A*actual.terminalRatio ∧
-          ∀ (bank : InitialColumns M (criticalDim n) D.beforePulse 4) (F : M → Eu (criticalDim n)),
+          ∀ (bank : InitialColumns M (criticalDim n) «D».beforePulse 4) (F : M → Eu (criticalDim n)),
             bank.Valid (n:=n) recipe F →
-            (∀ j ≤ D.beforePulse, ProjectionDoor (n:=n) (historyMap (n:=n) recipe bank F r μ s up j)
+            (∀ j ≤ «D».beforePulse, ProjectionDoor (n:=n) (historyMap (n:=n) recipe bank F r μ s up j)
               (historyMap (n:=n) recipe bank F r μ s up (j+1))) →
             (∀ x, PulseCompanion.energy (2*Real.pi) (fun t => pulseK recipe bank (start F) (x,t))=energy x) →
             let maps := historyMap (n:=n) recipe bank F r μ s up
@@ -523,20 +527,20 @@ theorem native_installed_four_part_debit {f : M → ReferenceAmbient n} (seed : 
             ∀ x (u w : TangentSpace (IM n) x),
               let terminal := formalTrigMean (T.residualGram actual A x u w) +
                 ∑ i∈actual.axes, formalTrigMean (T.masterGram actual A i x u w)
-              (T.install actual).family A x u w - (∑ j∈Finset.range (D.beforePulse+1), hd j x u w)=terminal ∧
-              (0<A → originalResidual g (maps (D.beforePulse+1)) x u w/μTerm^2 =
+              (T.install actual).family A x u w - (∑ j∈Finset.range («D».beforePulse+1), hd j x u w)=terminal ∧
+              (0<A → originalResidual g (maps («D».beforePulse+1)) x u w/μTerm^2 =
                 (originalResidual g F x u w-(T.install actual).family A x u w+terminal)/μTerm^2 -
-                  ∑ j∈Finset.range (D.beforePulse+1), (slope j/μTerm)^2 *
+                  ∑ j∈Finset.range («D».beforePulse+1), (slope j/μTerm)^2 *
                     ActualMetricHistory.stageError maps hd slope j x u w) := by
   intro raw row Φ T H solved
-  obtain ⟨full,sep,_,hH⟩ := native_four_part_family_entry D seed z m f₀ hf t b g ρ sf θ sw d ds
+  obtain ⟨full,sep,_,hH⟩ := native_four_part_family_entry «D» seed z m f₀ hf t b g ρ sf θ sw d ds
     regular lo hi δ ε C code cand solved
   obtain ⟨Dmax,hmax,fit⟩ := exists_installed_four_part_debit 4 T H g full sep hH strength (zero_le_one.trans hs)
   obtain ⟨weight,v,ph,pp,_,_,cost,pulse,ampReg,wReg,wvReg,hv,wb,unit,_⟩ :=
-    native_four_part_recipe_inputs D seed raw z m ρ sf θ d ds σ regσ ε δ strength hs C code
+    native_four_part_recipe_inputs «D» seed raw z m ρ sf θ d ds σ regσ ε δ strength hs C code
   refine ⟨Dmax,hmax,weight,v,hv,?_⟩
   intro ratios τ ht hτ small energy actual A
-  let recipe := innerPulseRecipe D raw z m ρ θ ds σ ε strength weight
+  let recipe := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
   obtain ⟨hrs,quad,all⟩ := fit ratios τ ht hτ small recipe f v hv ph pp smoothF injF wReg wvReg wb unit ampReg
     contMDiff_const cost (fun x => by rw [pulse x,abs_one]; exact hs) A
   refine ⟨hrs,quad,?_⟩
@@ -551,10 +555,10 @@ theorem native_installed_four_part_debit {f : M → ReferenceAmbient n} (seed : 
   have startEq : maps 0=F := congrArg State.F (realize_zero recipe bank F r μ s up)
   have balance := history_original_balance (n:=n) recipe bank F r μ s up g μTerm (mul_pos hL sTerm.property)
     (fun i => mul_pos hL (r i).property) (mul_pos hL s.property) x u w
-  change originalResidual g (maps (D.beforePulse+1)) x u w/μTerm^2 =
-    (originalResidual g (maps 0) x u w-∑ j∈Finset.range (D.beforePulse+1), hd j x u w)/μTerm^2 -
-      ∑ j∈Finset.range (D.beforePulse+1), (slope j/μTerm)^2 * ActualMetricHistory.stageError maps hd slope j x u w at balance
-  change (T.install actual).family A x u w - (∑ j∈Finset.range (D.beforePulse+1), hd j x u w)=terminal at payment
+  change originalResidual g (maps («D».beforePulse+1)) x u w/μTerm^2 =
+    (originalResidual g (maps 0) x u w-∑ j∈Finset.range («D».beforePulse+1), hd j x u w)/μTerm^2 -
+      ∑ j∈Finset.range («D».beforePulse+1), (slope j/μTerm)^2 * ActualMetricHistory.stageError maps hd slope j x u w at balance
+  change (T.install actual).family A x u w - (∑ j∈Finset.range («D».beforePulse+1), hd j x u w)=terminal at payment
   rw [startEq] at balance
   rw [balance,← payment]
   ring

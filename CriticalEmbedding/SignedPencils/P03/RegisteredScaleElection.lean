@@ -29,7 +29,7 @@ variable {n q m s v d p raw : ℕ} {S F Y Reg Lab Donor Copy Z V M I : Type*}
     [NormedAddCommGroup M] [NormedSpace ℝ M] [FiniteDimensional ℝ M]
 
 local notation "Data" => RegisteredMaterialGroupData Reg Lab Donor Copy F Y n q m s v d p
-local notation "Col" => Fin ((n+1).choose 2)
+local notation "Col" => Fin (Nat.choose (n+1) 2)
 local notation "Cov" => StrongDual ℝ (EuclideanSpace ℝ (Fin n))
 local notation "Raw" => RealChartSpace raw
 
@@ -77,7 +77,7 @@ theorem registered_scale_elects_original_groups {J b e l : ℕ}
     (fun w hw => ⟨mem_univ _,himage w hw⟩)
   have sliced (t : ℝ) : ContDiffOn ℝ ∞ (fun z => frame (t,z)) U :=
     hf.comp (contDiff_const.prodMk contDiff_id).contDiffOn (fun z hz => ⟨mem_univ _,hz⟩)
-  obtain ⟨δ,hδ,η,hη,D,hD,hKD,hm⟩ := registered_primitive_kernel_graph_submersion B hB K hK O hO
+  obtain ⟨δ,hδ,η,hη,«D»,hD,hKD,hm⟩ := registered_primitive_kernel_graph_submersion B hB K hK O hO
     (fun z hz => hcore z.1 hz.1 z.2 hz.2) A F vel hF hvel hcol J₀ col₀ v₀ hzero
     (fun z hz => hpiv z.1 hz.1 z.2 hz.2) (fun z hz => hsub z.1 hz.1 z.2 hz.2)
   refine ⟨δ,hδ,?_⟩
@@ -85,7 +85,7 @@ theorem registered_scale_elects_original_groups {J b e l : ℕ}
   obtain ⟨hdom,hΨ,honto⟩ := hm t ht htδ
   have hall := ae_registered_material_group_patches (J := J) (b := b) (e := e) c hc hn hJ j B hB
     (fun z => A (t,z)) (fun z => frame (t,z)) (read t) (β t) (mask t) (fun z => vel (t,z))
-    hZ hY hdm U hU (sliced t) (hr t) (hβ t) (hmask t) D hD hl (fun z hz => (hdom z hz).2)
+    hZ hY hdm U hU (sliced t) (hr t) (hβ t) (hmask t) «D» hD hl (fun z hz => (hdom z hz).2)
     hΨ (fun z hz => (honto z hz).1)
   have hne : (Metric.ball q₀ (min r radius)).Nonempty := ⟨q₀,Metric.mem_ball_self (lt_min hradius hRadius)⟩
   obtain ⟨u,hu,huprior,huall⟩ := MeasureTheory.Measure.exists_mem_of_measure_ne_zero_of_ae
@@ -94,7 +94,7 @@ theorem registered_scale_elects_original_groups {J b e l : ℕ}
   intro a ha
   have hball : u ∈ Metric.closedBall q₀ radius :=
     Metric.mem_closedBall.mpr ((Metric.mem_ball.mp hu).le.trans (min_le_right _ _))
-  have hza : (u,a)∈D := hKD ⟨hball,ha⟩
+  have hza : (u,a)∈«D» := hKD ⟨hball,ha⟩
   exact huall a hza (himage _ (hdom (u,a) hza).1)
 
 end CriticalEmbedding.SignedPencils.P03
