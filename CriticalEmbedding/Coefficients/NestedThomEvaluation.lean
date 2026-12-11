@@ -453,7 +453,10 @@ def totalGraded (n : ℕ) : diagonal τ nodes n →ₗ[ℤ] Graded P where
     simp only [map_add,Finset.sum_add_distrib]
   map_smul' a z := by
     change (∑ p∈Finset.antidiagonal n,ev p.1 p.2 (a • z.val p.1 p.2))= _
-    simp only [map_zsmul,Finset.smul_sum,RingHom.id_apply]
+    simp only [Finset.smul_sum,RingHom.id_apply]
+    apply Finset.sum_congr rfl
+    intro p _
+    exact (ev p.1 p.2).map_smul a (z.val p.1 p.2)
 
 local notation "E" => totalGraded τ «G» nodes square free entry edge off
 
