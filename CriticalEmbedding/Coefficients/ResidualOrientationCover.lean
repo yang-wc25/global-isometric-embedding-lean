@@ -105,10 +105,10 @@ def atlas : Atlas (ι := B) (fun b => costalk G (parameter b) c) where
     intro i j b hb
     obtain ⟨U,op,has,fixed⟩ := (charts i).constant_near (charts j) pos (parameter b) hb.1 hb.2 (bad b)
     refine ⟨parameter ⁻¹' U,op.preimage continuous_parameter,has,?_⟩
-    intro q hq near
-    rw [read_on parameter bad pos charts i q near.1,read_on parameter bad pos charts j q near.2,
+    intro q hq hnear
+    rw [read_on parameter bad pos charts i q hnear.1,read_on parameter bad pos charts j q hnear.2,
       read_on parameter bad pos charts i b hb.1,read_on parameter bad pos charts j b hb.2]
-    exact fixed (parameter q) hq near.1 near.2 (bad q)
+    exact fixed (parameter q) hq hnear.1 hnear.2 (bad q)
 
 theorem chart_generator (i : B)
     (x : (atlas parameter continuous_parameter bad pos charts).Total)
@@ -127,7 +127,7 @@ theorem horizontal_reading (i b₁ b₂ : B) (h₁ : b₁∈domain parameter cha
     let H := charts i
     let p := H.point (parameter b₁) h₁ (bad b₁)
     let q := H.point (parameter b₂) h₂ (bad b₂)
-    read parameter bad pos charts i b₂ (transport H.coordinates G H.good p q c v)=
+    read parameter bad pos charts i b₂ (DiscriminantCostalkTransport.transport H.coordinates G H.good p q c v)=
       read parameter bad pos charts i b₁ v := by
   intro H p q
   rw [read_on parameter bad pos charts i b₂ h₂,read_on parameter bad pos charts i b₁ h₁]
