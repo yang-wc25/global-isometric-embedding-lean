@@ -169,7 +169,7 @@ theorem MaterialKernelPatch.physical_cubic_structured_submersion (hf : ∀ j,Con
     let x := v.1.1
     let A := materialMarkColumn (f := f) ord radius B v
     let H := materialPairRead z (f := f) ord radius B v
-    let F := completePacketOperator names basis (Hold (Kmark s)).toLinearMap
+    let F := packetStratumRows names basis (Hold (Kmark s)).toLinearMap
       (originalFourierResidual «D» raw z sf ds x (fun l => (A q l).toLinearMap) v.2)
     let Y := fun i j => P.heldTensor b s hs ((group i).leftVector j).val
     let ξ := fun i => P.cotangentReindex s hs (group i).u
