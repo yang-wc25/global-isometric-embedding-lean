@@ -7,6 +7,8 @@ The chain identities use the genuine TopCat singular prism in each
 standard simplex, including faces that coincide in the target. -/
 
 noncomputable section
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 750000
 namespace CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks
 
 open CategoryTheory CategoryTheory.Limits HomologicalComplex Set SingularCone
@@ -29,8 +31,8 @@ private theorem simplex_post_id {Y : TopCat.{0}} {k : ℕ} (f : C(Dom (k+1),Y)) 
 private theorem simplex_coface_id (k : ℕ) (i : Fin (k+2)) :
     (TopCat.toSSet.obj (Δtop (k+1))).δ i (identitySimplex (k+1))=
       post (TopCat.ofHom (faceMap i)) (identitySimplex k) := by
-  rw [simplex_post_id]
-  apply (TopCat.toSSetObjEquiv _ _).injective
+  refine Eq.trans ?_ (simplex_post_id (Y := Δtop (k+1)) (k := k) (faceMap i)).symm
+  apply (TopCat.toSSetObjEquiv (Δtop (k+1)) _).injective
   apply ContinuousMap.ext
   intro x
   rw [singular_coface,native_read]
@@ -52,12 +54,15 @@ identity singular generator, and its linear extension to all chains. -/
 def assignedPrism {Y : TopCat.{0}} {k : ℕ} (U : Assignment Y (k+1)) :
     SingularChain Y k →ₗ[ℤ] SingularChain Y (k+1) :=
   Finsupp.linearCombination ℤ fun σ =>
-    (integralHomotopy (trackHom (U (TopCat.toSSetObjEquiv Y _ σ)))).hom k (k+1) (atom (identitySimplex k))
+    (integralHomotopy (trackHom (Y := Y) (U (TopCat.toSSetObjEquiv Y _ σ)))).hom k (k+1) (atom (identitySimplex k))
 
 theorem assignedPrism_atom {Y : TopCat.{0}} {k : ℕ} (U : Assignment Y (k+1)) (σ : Simplex Y k) :
     assignedPrism U (atom σ)=
-      (integralHomotopy (trackHom (U (TopCat.toSSetObjEquiv Y _ σ)))).hom k (k+1) (atom (identitySimplex k)) := by
-  simp [assignedPrism,atom]
+      (integralHomotopy (trackHom (Y := Y) (U (TopCat.toSSetObjEquiv Y _ σ)))).hom k (k+1) (atom (identitySimplex k)) := by
+  let F : Simplex Y k → SingularChain Y (k+1) := fun s =>
+    (integralHomotopy (trackHom (Y := Y) (U (TopCat.toSSetObjEquiv Y _ s)))).hom k (k+1) (atom (identitySimplex k))
+  change Finsupp.linearCombination ℤ F (Finsupp.single σ 1)=F σ
+  simp
 
 private theorem initial_push {Y : TopCat.{0}} {k : ℕ} (U : Assignment Y (k+1)) (start : beginAt U)
     (σ : Simplex Y k) :
@@ -75,7 +80,7 @@ private theorem final_push {Y : TopCat.{0}} {k : ℕ} (U : Assignment Y (k+1)) (
 
 private theorem assigned_face {Y : TopCat.{0}} {k : ℕ} {A : Set Y} (P : AdjacentTracks A (k+1))
     (σ : Simplex Y (k+1)) (i : Fin (k+2)) :
-    (integralHomotopy (trackHom (P.upper (TopCat.toSSetObjEquiv Y _ σ)))).hom k (k+1)
+    (integralHomotopy (trackHom (Y := Y) (P.upper (TopCat.toSSetObjEquiv Y _ σ)))).hom k (k+1)
       (atom ((TopCat.toSSet.obj (Δtop (k+1))).δ i (identitySimplex (k+1))))=
       assignedPrism P.lower (atom ((TopCat.toSSet.obj Y).δ i σ)) := by
   let f := TopCat.toSSetObjEquiv Y _ σ
@@ -83,11 +88,11 @@ private theorem assigned_face {Y : TopCat.{0}} {k : ℕ} {A : Set Y} (P : Adjace
   have reads : sub=f.comp (faceMap i) := ContinuousMap.ext (singular_coface Y σ i)
   have same (t : unitInterval) (x : Dom (k+1)) : P.upper f (t,faceMap i x)=P.lower sub (t,x) := by
     rw [reads,P.faces]
-  have natural := integralHomotopy_natural (trackHom (P.lower sub)) (trackHom (P.upper f)) (TopCat.ofHom (faceMap i))
+  have natural := integralHomotopy_natural (trackHom (Y := Y) (P.lower sub)) (trackHom (Y := Y) (P.upper f)) (TopCat.ofHom (faceMap i))
     (𝟙 Y) same k (k+1) (atom (identitySimplex k))
-  rw [push_atom,push_id,←simplex_coface_id] at natural
+  rw [push_atom,← simplex_coface_id] at natural
   rw [assignedPrism_atom]
-  exact natural
+  exact natural.trans (push_id _)
 
 /-- Chain homotopy formula in positive degree, using the same lower
 track for every occurrence of each codimension-one singular face. -/
@@ -100,19 +105,21 @@ theorem assignedPrism_succ {Y : TopCat.{0}} {k : ℕ} {A : Set Y} (P : AdjacentT
       lastChain P.upper) ?_ a
   intro σ
   let U := P.upper
-  let H := trackHom (U (TopCat.toSSetObjEquiv Y _ σ))
+  let H := trackHom (Y := Y) (U (TopCat.toSSetObjEquiv Y _ σ))
   let idc := atom (identitySimplex (k+1))
   have hc := (integralHomotopy H).comm (k+1)
   rw [_root_.Homotopy.dNext_succ_chainComplex,_root_.Homotopy.prevD_chainComplex,complex_d,complex_d] at hc
   have h := congrArg (fun h : (SingularChainComparison.complex (Δtop (k+1))).X (k+1) ⟶
     (SingularChainComparison.complex Y).X (k+1) => h idc) hc
+  let L : SingularChain (Δtop (k+1)) k →ₗ[ℤ] SingularChain Y (k+1) :=
+    ((integralHomotopy H).hom k (k+1)).hom
   change push (TopCat.ofHom (atTime (U (TopCat.toSSetObjEquiv Y _ σ)) 0)) (k+1) idc=
-    (integralHomotopy H).hom k (k+1) (differential (Δtop (k+1)) k idc)+
+    L (differential (Δtop (k+1)) k idc)+
     differential Y (k+1) ((integralHomotopy H).hom (k+1) (k+2) idc)+
     push (TopCat.ofHom (atTime (U (TopCat.toSSetObjEquiv Y _ σ)) 1)) (k+1) idc at h
-  have lower : (integralHomotopy H).hom k (k+1) (differential (Δtop (k+1)) k idc)=
+  have lower : L (differential (Δtop (k+1)) k idc)=
       assignedPrism P.lower (differential Y k (atom σ)) := by
-    simp only [idc,differential_atom,map_sum,map_smul]
+    simp only [idc,differential_atom,map_sum,map_zsmul]
     exact Finset.sum_congr rfl fun i _ => congrArg (fun c => ((-1:ℤ)^i.val) • c) (assigned_face P σ i)
   rw [lower] at h
   rw [show idc=atom (identitySimplex (k+1)) from rfl,initial_push U P.upper_start,final_push,
@@ -126,10 +133,11 @@ theorem assignedPrism_zero {Y : TopCat.{0}} (U : Assignment Y 1) (start : beginA
     a=differential Y 0 (assignedPrism U a)+lastChain U a := by
   refine on_atoms LinearMap.id ((differential Y 0).comp (assignedPrism U)+lastChain U) ?_ a
   intro σ
-  let H := trackHom (U (TopCat.toSSetObjEquiv Y _ σ))
+  let H := trackHom (Y := Y) (U (TopCat.toSSetObjEquiv Y _ σ))
   let idc := atom (identitySimplex 0)
   have hc := (integralHomotopy H).comm 0
-  rw [_root_.Homotopy.dNext_zero_chainComplex,_root_.Homotopy.prevD_chainComplex,zero_add,complex_d] at hc
+  rw [_root_.Homotopy.dNext_zero_chainComplex,_root_.Homotopy.prevD_chainComplex] at hc
+  simp only [zero_add,complex_d] at hc
   have h := congrArg (fun h : (SingularChainComparison.complex (Δtop 0)).X 0 ⟶
     (SingularChainComparison.complex Y).X 0 => h idc) hc
   change push (TopCat.ofHom (atTime (U (TopCat.toSSetObjEquiv Y _ σ)) 0)) 0 idc=
@@ -149,8 +157,10 @@ theorem assignedPrism_inside {Y : TopCat.{0}} {k : ℕ} (A : Set Y) (U : Assignm
   let f := TopCat.toSSetObjEquiv Y _ σ
   have ok (x) : f x∈A := hσ ⟨x,rfl⟩
   let H := U f
-  let h : C(unitInterval × Dom (k+1),TopCat.of A) :=
-    ⟨fun p => ⟨H p,by rw [show H p = f p.2 from fixed f ok p.1 p.2]; exact ok _⟩,H.continuous.subtype_mk _⟩
+  have stays (p : unitInterval × Dom (k+1)) : H p ∈ A := by
+    rw [show H p = f p.2 from fixed f ok p.1 p.2]
+    exact ok _
+  let h : C(unitInterval × Dom (k+1),TopCat.of A) := ⟨fun p => ⟨H p,stays p⟩,H.continuous.subtype_mk stays⟩
   change assignedPrism U (atom σ) ∈ inside Y A (k+1)
   rw [← SupportedSingular.range_push,assignedPrism_atom]
   refine ⟨(integralHomotopy (trackHom h)).hom k (k+1) (atom (identitySimplex k)),?_⟩
@@ -164,7 +174,8 @@ theorem assignedLast_inside {Y : TopCat.{0}} {k : ℕ} (A : Set Y) (U : Assignme
   apply lastChain_supported
   intro σ y hy
   obtain ⟨x,rfl⟩ := hy
-  simpa only [lastSimplex,native_read] using finish (TopCat.toSSetObjEquiv Y _ σ) x
+  rw [lastSimplex,native_read]
+  exact finish (TopCat.toSSetObjEquiv Y _ σ) x
 
 /-- Simplices on opposite sheets use the transported base track at the
 same time and at the same point of the standard simplex. -/
@@ -179,7 +190,7 @@ theorem assignedPrism_deck {Y : TopCat.{0}} {k : ℕ} (τ : Y ⟶ Y) (U : Assign
   change assignedPrism U (push τ k (atom σ))=push τ (k+1) (assignedPrism U (atom σ))
   rw [push_atom,assignedPrism_atom,assignedPrism_atom,post_map]
   let f := TopCat.toSSetObjEquiv Y _ σ
-  have h := integralHomotopy_natural (trackHom (U f)) (trackHom (U (τ.hom.comp f))) (𝟙 (Δtop k)) τ
+  have h := integralHomotopy_natural (trackHom (Y := Y) (U f)) (trackHom (Y := Y) (U (τ.hom.comp f))) (𝟙 (Δtop k)) τ
     (eqv f) k (k+1) (atom (identitySimplex k))
   rwa [push_id] at h
 
