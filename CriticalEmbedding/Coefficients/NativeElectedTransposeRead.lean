@@ -139,6 +139,51 @@ theorem complete_packet_surjective_iff {h m₀ r : ℕ} {V W : Type*}
   · rintro ⟨paid,weak⟩
     exact packetStratumRows_onto names basis G R paid weak
 
+/-- Without fixing an elected rotation, full recovery at this mark is
+equivalent to surjectivity of the material compression at this mark. -/
+theorem physical_transpose_solution_iff (weight : Fin 4 → M → ℝ) (rad : ℝ)
+    (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code b g weight rad)
+    (p : M → Icc lo₄ hi₄) (x : M) (a : Angles) {h r : ℕ}
+    (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r)) (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm x)
+    (ξ η : TangentSpace IM x →L[ℝ] ℝ) :
+    let t := fun y => physicalPulseCoordinate width (p y)
+    let G := Hold (x,a,p x)
+    let R := originalFourierResidual «D» raw z sf ds x (fun l => (Col t l x).toLinearMap) a
+    let F := completePacketOperator names basis G R
+    let L := originalPolarRow x ξ η
+    let e := NativeNormalCoefficients.coefficients F.toContinuousLinearMap L.toContinuousLinearMap
+    (Surjective F ∧ ((∀ T : F.ker,L T.val=0) ↔
+      (∀ T,∑ j,e j*F T j=L T) ∧
+      (∀ T : G.ker,weakNormalCovector names basis e (R T.val)=L T.val) ∧
+      ∀ e' : Fin h → ℝ,(∀ T,∑ j,e' j*F T j=L T) → e'=e)) ↔
+      Surjective (materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+        radius B A (x,a,p x)) := by
+  intro t G R F L e
+  have held : ExactHeldMap n G := ((geom.choose_spec.2.2.1 (x,a,p x)).1).1
+  have eq := electedSlice_compression «D» raw z m ρ sf θ d ds ε δ C code width radius B spray A p x a
+  have criteria : Surjective (R.domRestrict G.ker) ↔
+      Surjective (materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+        radius B A (x,a,p x)) := by
+    change Surjective ((originalFourierResidual «D» raw z sf ds x
+      (fun l => (Col t l x).toLinearMap) a).domRestrict (Hold (x,a,p x)).ker) ↔ _
+    rw [eq] <;> rfl
+  constructor
+  · intro hsol
+    exact criteria.mp ((complete_packet_surjective_iff names basis G R).mp hsol.1).2
+  intro compression
+  have ontoR := criteria.mpr compression
+  have onto : Surjective F := (complete_packet_surjective_iff names basis G R).mpr ⟨held.1,ontoR⟩
+  refine ⟨onto,?_,?_⟩
+  · intro kernel
+    obtain ⟨e',rep,one⟩ := (packetNormalCoefficient_iff F onto L).mpr kernel
+    have same : e=e' := NativeNormalCoefficients.coefficients_unique F.toContinuousLinearMap onto
+      L.toContinuousLinearMap e' rep
+    rw [same]
+    exact ⟨rep,(weakNormalCovector_unique names basis G R ontoR L e' rep).1,one⟩
+  · rintro ⟨rep,-,-⟩ T
+    rw [←rep T.val,show F T.val=0 from T.property]
+    simp
+
 /-- For the elected coupling and all physical phases, the canonical
 transpose recovery is the unique full physical coefficient vector. Its
 weak action on the held kernel is the original polar equation. -/
