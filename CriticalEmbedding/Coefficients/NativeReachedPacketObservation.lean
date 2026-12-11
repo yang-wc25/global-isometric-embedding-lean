@@ -333,8 +333,8 @@ theorem elected_model_kernel_jet_price_of_frame (j : Fibre ≃ₗ[ℝ] Symmetric
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
     (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
-    (wSmooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data₁.weight i))
-    (pSmooth : ContMDiff IM 𝓘(ℝ,ℝ) ∞ data₁.pulsePhase)
+    (wSmooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ ((data₁).weight i))
+    (pSmooth : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data₁).pulsePhase)
     (c : M) (K : Set M) (compact : IsCompact K) (sub : K⊆(extChartAt IM c).source) :
     ∃ price>0,∀ (center : Model) (s : Scale) (y : Model)
       (hy : center+(s:ℝ) • y ∈ (extChartAt IM c).target),
@@ -371,8 +371,8 @@ theorem elected_model_kernel_jet_price_of_frame (j : Fibre ≃ₗ[ℝ] Symmetric
             ‖read.comp carrier‖*(price*((s:ℝ)+(s:ℝ)/(rp:ℝ))*‖v‖)*‖(Q:Fibre)‖ := by
   classical
   obtain ⟨B₀,positive,purchased⟩ := normalizedObservation_ratio_price b «D» raw z m ρ sf θ d ds ε δ C code
-    data₁.weight graphValid.weight_abs materialRad baseField spray parameter c j
-    wSmooth data₁.pulsePhase pSmooth hf hd hflag hsite hsolved K compact sub
+    (data₁).weight (graphValid).weight_abs materialRad baseField spray parameter c j
+    wSmooth (data₁).pulsePhase pSmooth hf hd hflag hsite hsolved K compact sub
   refine ⟨B₀,positive,?_⟩
   intro center s y hy inv point x T H L packet F model observed carrier u₀ a φ angular hx hregular
   have old := elected_model_observation_germ_with_frame («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
@@ -443,8 +443,8 @@ theorem elected_model_kernel_jet_price (j : Fibre ≃ₗ[ℝ] SymmetricSquare Mo
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
     (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
-    (wSmooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data₁.weight i))
-    (pSmooth : ContMDiff IM 𝓘(ℝ,ℝ) ∞ data₁.pulsePhase)
+    (wSmooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ ((data₁).weight i))
+    (pSmooth : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data₁).pulsePhase)
     (c : M) (K : Set M) (compact : IsCompact K) (sub : K⊆(extChartAt IM c).source) :
     ∃ price>0,∀ (center : Model) (s : Scale) (y : Model)
       (hy : center+(s:ℝ) • y ∈ (extChartAt IM c).target),
@@ -542,18 +542,18 @@ theorem elected_full_jet_at_purchased_frame (j : Fibre ≃ₗ[ℝ] SymmetricSqua
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
     (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
-    (wSmooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data₁.weight i))
-    (pSmooth : ContMDiff IM 𝓘(ℝ,ℝ) ∞ data₁.pulsePhase)
+    (wSmooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ ((data₁).weight i))
+    (pSmooth : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data₁).pulsePhase)
     (c : M) (K : Set M) (compact : IsCompact K) (sub : K⊆(extChartAt IM c).source)
     (Z : Set Model) (compactZ : IsCompact Z)
     (regular : ∀ y∈Z,ContDiffAt ℝ ∞ (fun v : Model =>
       let x := (extChartAt IM c).symm v
       (Nrm x).subtypeL.comp (basis x).toContinuousLinearEquiv.toContinuousLinearMap) y) :
     let slowPurchase := normalizedObservation_ratio_price b «D» raw z m ρ sf θ d ds ε δ C code
-      data₁.weight graphValid.weight_abs materialRad baseField spray parameter c j
-      wSmooth data₁.pulsePhase pSmooth hf hd hflag hsite hsolved K compact sub
+      (data₁).weight (graphValid).weight_abs materialRad baseField spray parameter c j
+      wSmooth (data₁).pulsePhase pSmooth hf hd hflag hsite hsolved K compact sub
     let valuePurchase := normalizedObservation_value_price b «D» raw z m ρ sf θ d ds ε δ C code
-      data₁.weight graphValid.weight_abs materialRad baseField spray parameter c j
+      (data₁).weight (graphValid).weight_abs materialRad baseField spray parameter c j
       wSmooth hf hd hflag hsite hsolved K compact sub
     let B := fun z : Model =>
       let x := (extChartAt IM c).symm z
@@ -652,18 +652,18 @@ theorem elected_full_jet_on_frame (j : Fibre ≃ₗ[ℝ] SymmetricSquare Model)
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
     (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
-    (wSmooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data₁.weight i))
-    (pSmooth : ContMDiff IM 𝓘(ℝ,ℝ) ∞ data₁.pulsePhase)
+    (wSmooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ ((data₁).weight i))
+    (pSmooth : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data₁).pulsePhase)
     (c : M) (K : Set M) (compact : IsCompact K) (sub : K⊆(extChartAt IM c).source)
     (Z : Set Model) (compactZ : IsCompact Z)
     (regular : ∀ y∈Z,ContDiffAt ℝ ∞ (fun v : Model =>
       let x := (extChartAt IM c).symm v
       (Nrm x).subtypeL.comp (basis x).toContinuousLinearEquiv.toContinuousLinearMap) y) :
     let slowPurchase := normalizedObservation_ratio_price b «D» raw z m ρ sf θ d ds ε δ C code
-      data₁.weight graphValid.weight_abs materialRad baseField spray parameter c j
-      wSmooth data₁.pulsePhase pSmooth hf hd hflag hsite hsolved K compact sub
+      (data₁).weight (graphValid).weight_abs materialRad baseField spray parameter c j
+      wSmooth (data₁).pulsePhase pSmooth hf hd hflag hsite hsolved K compact sub
     let valuePurchase := normalizedObservation_value_price b «D» raw z m ρ sf θ d ds ε δ C code
-      data₁.weight graphValid.weight_abs materialRad baseField spray parameter c j
+      (data₁).weight (graphValid).weight_abs materialRad baseField spray parameter c j
       wSmooth hf hd hflag hsite hsolved K compact sub
     ∃ L>0,∀ (center : Model) (s : Scale) (y : Model)
       (hy : center+(s:ℝ) • y ∈ (extChartAt IM c).target),
@@ -944,7 +944,7 @@ local notation "marked₀" => (a₀,(P.rawRead (old,a₀)).2)
 local notation "cmp₀" => P.cubicCompression b old marked₀ (P.within_support (materialRawDecode old,a₀) ha₀) imm
 local notation "forms₀" => materialCubicHeld (P.cubicOperator b marked₀)
 local notation "reg₀" => Submodule.span ℝ (range (P.cubicBeta marked₀))
-variable {onto₀ : Surjective cmp₀} {stress₀ : cmp₀.ker} {sign : ℝ}
+variable {onto₀ : Surjective cmp₀} {stress₀ : (cmp₀).ker} {sign : ℝ}
   {plane : Submodule ℝ Cov} {pivot : CubicWitnessPivot Cov ℝ}
   {F₀ : RegularSignedGroupFamily forms₀ cmp₀ onto₀ stress₀ sign plane reg₀ pivot
     (P.cubicBeta marked₀) (P.cubicMask marked₀) n}
@@ -967,7 +967,7 @@ theorem MaterialKernelPatch.RawSignedProgram.priced_reached_rows
       (names:=names) (S:=S) (basis:=basis)
       (Radii:=Radii) (baseField:=baseField) (spray:=spray) (parameter:=parameter)
       (ord:=ord) (pulseRatio:=pulseRatio) (terminalRatio:=terminalRatio) j b c center s y hy price valPrice framePrice)
-    (a : ChartSpace) (ξ : CubicKernelCoordinates cmp₀.ker) (group : Fin (n/(17*96)))
+    (a : ChartSpace) (ξ : CubicKernelCoordinates (cmp₀).ker) (group : Fin (n/(17*96)))
     (original : prog.originalReaderBoundAt ((parameter,a),ξ) group cap)
     (location : let x := (extChartAt IM c).symm (center+(s:ℝ) • y)
       sprayMark ord₄ (μ a)=(x,angles₀ s x,pulse₁ x)) :
@@ -1182,8 +1182,8 @@ theorem elected_polar_model_kernel_jet_price (j : Fibre ≃ₗ[ℝ] SymmetricSqu
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
     (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
-    (wSmooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data₁.weight i))
-    (pSmooth : ContMDiff IM 𝓘(ℝ,ℝ) ∞ data₁.pulsePhase)
+    (wSmooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ ((data₁).weight i))
+    (pSmooth : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data₁).pulsePhase)
     (c : M) (K : Set M) (compact : IsCompact K) (sub : K⊆(extChartAt IM c).source) (room : M) :
     ∃ price>0,∀ (center : Model) (s : Scale) (y : Model)
       (hy : center+(s:ℝ) • y ∈ (extChartAt IM c).target),
@@ -1230,16 +1230,16 @@ theorem elected_polar_model_full_jet_price (j : Fibre ≃ₗ[ℝ] SymmetricSquar
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
     (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
-    (wSmooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data₁.weight i))
-    (pSmooth : ContMDiff IM 𝓘(ℝ,ℝ) ∞ data₁.pulsePhase)
+    (wSmooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ ((data₁).weight i))
+    (pSmooth : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data₁).pulsePhase)
     (c : M) (K : Set M) (compact : IsCompact K) (sub : K⊆(extChartAt IM c).source) (room : M)
     (Z : Set Model) (compactZ : IsCompact Z) (inChart : Z⊆(extChartAt IM c).target)
     (inRoom : ∀ u∈Z,(extChartAt IM c).symm u∈referencePolarPatch f (rooms.frame room)) :
     let slowPurchase := normalizedObservation_ratio_price b «D» raw z m ρ sf θ d ds ε δ C code
-      data₁.weight (actualGraphColumns_valid data₁ f u materialHeight₀ h₀ hu smoothHeight₀ hi door weak mem₄ bound₄ unit₄).weight_abs materialRad baseField spray parameter c j
-      wSmooth data₁.pulsePhase pSmooth hf hd hflag hsite hsolved K compact sub
+      (data₁).weight (actualGraphColumns_valid data₁ f u materialHeight₀ h₀ hu smoothHeight₀ hi door weak mem₄ bound₄ unit₄).weight_abs materialRad baseField spray parameter c j
+      wSmooth (data₁).pulsePhase pSmooth hf hd hflag hsite hsolved K compact sub
     let valuePurchase := normalizedObservation_value_price b «D» raw z m ρ sf θ d ds ε δ C code
-      data₁.weight (actualGraphColumns_valid data₁ f u materialHeight₀ h₀ hu smoothHeight₀ hi door weak mem₄ bound₄ unit₄).weight_abs materialRad baseField spray parameter c j
+      (data₁).weight (actualGraphColumns_valid data₁ f u materialHeight₀ h₀ hu smoothHeight₀ hi door weak mem₄ bound₄ unit₄).weight_abs materialRad baseField spray parameter c j
       wSmooth hf hd hflag hsite hsolved K compact sub
     ∃ L>0,∀ (center : Model) (s : Scale) (y : Model)
       (hy : center+(s:ℝ) • y ∈ (extChartAt IM c).target),
@@ -1299,11 +1299,11 @@ theorem elected_polar_model_prepaid_jet_price (j : Fibre ≃ₗ[ℝ] SymmetricSq
           (Radii:=Radii) (baseField:=baseField) (spray:=spray) (parameter:=parameter)
           (ord:=ord) (pulseRatio:=pulseRatio) (terminalRatio:=terminalRatio) j b c center s y hy rates.1 rates.2 L := by
   have named := innerPulseRecipe_readings «D» raw z m ρ θ ds σ rangeσ ε strength weight
-  have weights : data₁.weight=weight := named.2.2.2.2.2
-  have phase : data₁.pulsePhase=fundedObservationPhase «D» raw z m ρ θ ds ε :=
+  have weights : (data₁).weight=weight := named.2.2.2.2.2
+  have phase : (data₁).pulsePhase=fundedObservationPhase «D» raw z m ρ θ ds ε :=
     funext named.2.2.2.1
-  have smoothW : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data₁.weight i) := weights.symm ▸ smoothWeight
-  have smoothP : ContMDiff IM 𝓘(ℝ,ℝ) ∞ data₁.pulsePhase :=
+  have smoothW : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ ((data₁).weight i) := weights.symm ▸ smoothWeight
+  have smoothP : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data₁).pulsePhase :=
     phase.symm ▸ fundedObservationPhase_smooth «D» raw z m ρ θ ds ε hsolved
   exact elected_polar_model_full_jet_price («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
     (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
@@ -1413,8 +1413,8 @@ theorem funded_polar_cutoff_full_jet_at_seed_price (j : Fibre ≃ₗ[ℝ] Symmet
       (Radii:=Radii) (baseField:=baseField) (spray:=spray) (parameter:=parameter)
       (ord:=ord) (pulseRatio:=pulseRatio) (terminalRatio:=terminalRatio)
       j hf hsolved hs rangeσ marked b metric imm rad geom rot hd hflag hsite
-      (show ∀ k,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data₁.weight k) from smoothWeight)
-      (show ContMDiff IM 𝓘(ℝ,ℝ) ∞ data₁.pulsePhase from fundedObservationPhase_smooth «D» raw z m ρ θ ds ε hsolved)
+      (show ∀ k,ContMDiff IM 𝓘(ℝ,ℝ) ∞ ((data₁).weight k) from smoothWeight)
+      (show ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data₁).pulsePhase from fundedObservationPhase_smooth «D» raw z m ρ θ ds ε hsolved)
       (c i) material (originalCutoffBody_compact atlas c i valid) (originalCutoffBody_source atlas c i valid)
       Z (isCompact_closedBall _ _) reg
   refine ⟨paid.1,?_⟩
