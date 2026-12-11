@@ -247,9 +247,9 @@ theorem realizedTerminalWindow_geometry (data : Recipe M m k)
   · intro j y
     exact terminalNamedAxis_norm (L (w.point y)) (pay j).castSucc
   · intro j y
-    change realizedTerminalSplit data P u b δ hu hb hi door weak hw weight unit r μ rp up doors _
+    change realizedTerminalSplit data P u b δ hu hb hi door weak hw weight unit r μ rp up doors (inv (w.point y))
       (WithLp.toLp 2 ((EuclideanSpace.basisFun (Fin (m+1)) ℝ) (pay j).castSucc,0))=_
-    rw [realizedTerminalSplit_apply,map_zero,zero_add,graphVerticalReader_basis] <;> rfl
+    rw [realizedTerminalSplit_apply,map_zero,add_zero,graphVerticalReader_basis] <;> rfl
 
 end Family
 
