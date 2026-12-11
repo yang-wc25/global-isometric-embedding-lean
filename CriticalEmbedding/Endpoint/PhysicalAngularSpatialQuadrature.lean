@@ -80,7 +80,7 @@ theorem exists_compact_physical_gaussian_mass (K : Set X) (compact : IsCompact K
   let g := fun y : X => A*Real.exp (-(c/2)*‖y‖^2)
   let integral₀ := ∫ y : X, Real.exp (-c*‖y‖^2)
   let error := C*((0+n+1+1:ℕ):ℝ)*(∫ y,g y)
-  have i0 : 0≤integral₀ := integral_nonneg (fun _ => (Real.exp_pos _).le)
+  have i0 : 0≤ integral₀ := integral_nonneg (fun _ => (Real.exp_pos _).le)
   have e0 : 0≤error := mul_nonneg (mul_nonneg hC.le (Nat.cast_nonneg _))
     (integral_nonneg (fun y => mul_nonneg hA (Real.exp_pos _).le))
   refine ⟨1+integral₀+error,by linarith,?_⟩
@@ -107,7 +107,7 @@ theorem exists_compact_physical_gaussian_mass (K : Set X) (compact : IsCompact K
     d small d1 1 zero_le_one 0 (by omega) x
   simp only [pow_zero,one_mul,mul_one,norm_iteratedFDeriv_zero] at bound
   change ‖physicalLatticeError sites r d H x‖≤error at bound
-  have total : (∫ y : X,shiftedBanachSource H d x y)≤integral₀ := by
+  have total : (∫ y : X,shiftedBanachSource H d x y)≤ integral₀ := by
     apply integral_mono_of_nonneg _ (integrable_floor_gaussian n hc)
     · exact ae_of_all _ fun _ => mul_nonneg η.nonneg (Real.exp_pos _).le
     · exact ae_of_all _ fun _ => mul_le_of_le_one_left (Real.exp_pos _).le η.le_one
@@ -115,7 +115,7 @@ theorem exists_compact_physical_gaussian_mass (K : Set X) (compact : IsCompact K
   have upper := (le_abs_self (physicalLatticeError sites r d H x)).trans (by simpa only [Real.norm_eq_abs] using bound)
   change ((r:ℝ)/(d:ℝ))^n*(∑ i ∈ sites,H (z i,siteOffset d x (z i)))-
     ((d:ℝ)^n)⁻¹*(∫ q : X,H (q,siteOffset d x q))≤error at upper
-  change ((d:ℝ)^n)⁻¹*(∫ q : X,H (q,siteOffset d x q))≤integral₀ at total
+  change ((d:ℝ)^n)⁻¹*(∫ q : X,H (q,siteOffset d x q))≤ integral₀ at total
   apply (mul_le_mul_of_nonneg_left finite (pow_nonneg (div_nonneg r.property.le d.property.le) _)).trans
   linarith
 
