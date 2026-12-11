@@ -140,7 +140,7 @@ theorem OriginalOpeningSpectrum.map {P V : AngularTime → TwoRows →ₗ[ℝ] M
 
 end Spectrum
 
-section Patch
+section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
 variable (P : Patch ord radius B μ)
@@ -340,7 +340,7 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_quadratic_spectrum_of_winn
     L.reserve_to_spectrum w hx j names (normal w.1.2) (basis w.1.2) _ branch⟩
 
 end Program
-end Patch
+end MaterialPatchProofs
 
 section PhysicalMarks
 
