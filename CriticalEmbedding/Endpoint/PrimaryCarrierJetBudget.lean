@@ -38,6 +38,25 @@ private abbrev Xn (n : ℕ) := EuclideanSpace ℝ (Fin n)
 private abbrev Row (n : ℕ) := Xn n →L[ℝ] ℂ
 private abbrev Hess (n : ℕ) := Xn n →L[ℝ] Row n
 
+private theorem carrier_linear_continuous (U V : Type*)
+    [NormedAddCommGroup U] [NormedSpace ℝ U] [FiniteDimensional ℝ U]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] (T : U →ₗ[ℝ] V) :
+    Continuous T := T.continuous_of_finiteDimensional
+
+private theorem carrier_unit_compact (V : Type*) [NormedAddCommGroup V]
+    [NormedSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsCompact {u : V | ‖u‖ ≤ (1 : ℝ)} := by
+  letI : ProperSpace V := FiniteDimensional.proper ℝ V
+  simpa only [Metric.closedBall, dist_zero_right] using (isCompact_closedBall (0 : V) (1 : ℝ))
+
+private theorem carrier_hessian_smul_bound (a : ℝ) (ha : 0 ≤ a) (Q : Hess n) :
+    ‖a • Q‖ ≤ a * ‖Q‖ := by
+  apply ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg ha (norm_nonneg Q))
+  intro u
+  change ‖a • Q u‖ ≤ a * ‖Q‖ * ‖u‖
+  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg ha, mul_assoc]
+  exact mul_le_mul_of_nonneg_left (Q.le_opNorm u) ha
+
 /-- Pull both input slots of the elected complex material tensor back to the
 same real Euclidean frame as the physical polynomial wave. -/
 def primaryHessian (H : Matrix (Fin n) (Fin n) ℂ) : Hess n :=
@@ -78,7 +97,8 @@ theorem primaryHessian_continuousOn {P : Type*} [TopologicalSpace P] (K : Set P)
           Matrix.of_apply, Pi.smul_apply, Complex.real_smul, Finset.mul_sum, mul_assoc] }
   have entrywise : ContinuousOn (fun p i j => H p i j) K :=
     continuousOn_pi.mpr fun i => continuousOn_pi.mpr fun j => hH i j
-  exact T.continuous_of_finiteDimensional.comp_continuousOn entrywise
+  have linear := carrier_linear_continuous (Fin n → Fin n → ℂ) (Hess n) T
+  exact linear.comp_continuousOn entrywise
 
 def primaryDamping (H : Matrix (Fin n) (Fin n) ℂ) (Y : Xn n) : ℝ :=
   (primaryHessian H Y Y).im/2
@@ -112,8 +132,10 @@ theorem exists_primary_carrier_material_prices {P : Type*} [TopologicalSpace P] 
     ∃ C : ℝ,1≤C ∧ ∃ c : ℝ,0<c ∧ ∀ p∈K,
       1+‖ξ p‖+2*‖primaryHessian (H p)‖≤C ∧ ∀ Y : Xn n,c*‖Y‖^2 ≤ primaryDamping (H p) Y := by
   have HB := primaryHessian_continuousOn K H hH
-  have normHB : ContinuousOn (fun p => ‖primaryHessian (H p)‖) K :=
-    (continuous_norm : Continuous (fun A : Hess n => ‖A‖)).comp_continuousOn HB
+  have normHB : ContinuousOn (fun p => ‖primaryHessian (H p)‖) K := by
+    have hd : ContinuousOn (fun p => dist (primaryHessian (H p)) (0 : Hess n)) K :=
+      HB.dist continuousOn_const
+    simpa only [dist_eq_norm, sub_zero] using hd
   obtain ⟨B,cap⟩ := hk.bddAbove_image ((continuousOn_const.add hξ.norm).add (continuousOn_const.mul normHB) :
     ContinuousOn (fun p => 1+‖ξ p‖+2*‖primaryHessian (H p)‖) K)
   let U := K ×ˢ sphere (0:Xn n) 1
@@ -165,9 +187,10 @@ observation point is selected. -/
 theorem exists_unit_quadratic_carrier_price (n J : ℕ) :
     ∃ C : ℝ,0<C ∧ ∀ (L : Row n) (Q : Hess n),‖L‖≤1 → ‖Q‖≤1 → ∀ k≤J,
       ‖iteratedFDeriv ℝ k (fun u : Xn n => Complex.exp (Complex.I*(L u+Q u u/2))) 0‖≤C := by
-  letI : ProperSpace (Row n × Hess n) := FiniteDimensional.proper ℝ _
-  let K := closedBall (0:Row n × Hess n) 1
-  have compact : IsCompact K := isCompact_closedBall _ _
+  let K : Set (Row n × Hess n) :=
+    {l : Row n | ‖l‖ ≤ (1 : ℝ)} ×ˢ {q : Hess n | ‖q‖ ≤ (1 : ℝ)}
+  have compact : IsCompact K :=
+    (carrier_unit_compact (Row n)).prod (carrier_unit_compact (Hess n))
   have raw (k : Fin (J+1)) : ∃ C : ℝ,∀ q∈K,‖iteratedFDeriv ℝ k.val
       (fun u : Xn n => quadraticRead (q,u)) 0‖≤C := by
     have cont := ((spatial_slice_jet_continuous quadraticRead quadraticRead_smooth k.val).comp
@@ -180,11 +203,7 @@ theorem exists_unit_quadratic_carrier_price (n J : ℕ) :
   refine ⟨1+B,by linarith,?_⟩
   intro L Q hL hQ k hk
   let i : Fin (J+1) := ⟨k,by omega⟩
-  have mem : (L,Q)∈K := by
-    change max (dist L (0 : Row n)) (dist Q (0 : Hess n)) ≤ (1 : ℝ)
-    apply max_le
-    · simpa only [dist_eq_norm, sub_zero] using hL
-    · simpa only [dist_eq_norm, sub_zero] using hQ
+  have mem : (L,Q) ∈ K := ⟨hL,hQ⟩
   exact (hC i _ mem).trans ((le_max_right _ _).trans
     ((Finset.single_le_sum (f:=fun i => max 0 (C i)) (fun _ _ => le_max_left ..) (Finset.mem_univ i)).trans (by linarith)))
 
@@ -276,8 +295,7 @@ theorem exists_primaryCarrier_native_price (n J : ℕ) :
     exact (div_le_one hR).mpr (by dsimp [R,carrierJetRadius]; linarith [norm_nonneg Q])
   have qsmall : ‖q‖≤1 := by
     have hsq : (0 : ℝ) ≤ (R⁻¹)^2 := sq_nonneg (R⁻¹)
-    rw [show ‖q‖ = (R⁻¹)^2 * ‖Q‖ from by
-      exact (norm_smul ((R⁻¹)^2) Q).trans (by rw [Real.norm_eq_abs, abs_of_nonneg hsq])]
+    refine (carrier_hessian_smul_bound ((R⁻¹)^2) hsq Q).trans ?_
     rw [show R⁻¹^2=(R^2)⁻¹ by simp,← div_eq_inv_mul]
     apply (div_le_one (pow_pos hR _)).mpr
     have qR : ‖Q‖≤R := by dsimp [R,carrierJetRadius]; linarith [norm_nonneg L]
@@ -440,12 +458,12 @@ theorem carrierJetRadius_source (H : Matrix (Fin n) (Fin n) ℂ) (ξ : StrongDua
   have r' : 0≤v/d^2 := div_nonneg hv (sq_nonneg _)
   have a := norm_add_le ((v/d^2) • (Complex.ofRealCLM.comp ξ)) ((v/d) • B Y)
   simp only [norm_smul,Real.norm_eq_abs,abs_of_nonneg r,abs_of_nonneg r'] at a
-  have e : ‖carrierQuadraticIncrement H d v‖=(v/d)^2*‖B‖ := by
-    exact (norm_smul ((v/d)^2) B).trans (by rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg (v/d))])
+  have e : ‖carrierQuadraticIncrement H d v‖ ≤ (v/d)^2*‖B‖ :=
+    carrier_hessian_smul_bound ((v/d)^2) (sq_nonneg (v/d)) B
   have v1 := mul_le_mul_of_nonneg_left cξ r'
   have v2 := mul_le_mul_of_nonneg_left (B.le_opNorm Y) r
   dsimp only [carrierJetRadius]
-  rw [e]
+  refine (add_le_add (le_refl (1 + ‖carrierLinearIncrement H ξ z d v x‖)) e).trans ?_
   change 1+‖(v/d^2) • (Complex.ofRealCLM.comp ξ)+(v/d) • B Y‖+_ ≤
     1+_*‖ξ‖+_*‖B‖*‖Y‖+_ 
   linarith [show (v/d)*(‖B‖*‖Y‖)=(v/d)*‖B‖*‖Y‖ by ring]
@@ -644,7 +662,8 @@ theorem exists_finite_covector_cutoff_tail {P S : Type*} [TopologicalSpace P]
     have hC : 0≤C := by
       dsimp only [C,M]; positivity
     have syn : 0≤synthesis := Finset.sum_nonneg fun _ _ => mul_nonneg (norm_nonneg _) hC
-    exact mul_nonneg (norm_nonneg _) (mul_nonneg (mul_nonneg (by positivity) (mul_nonneg (div_nonneg hρ.1 d.property.le) ha)) syn)
+    exact mul_nonneg (norm_nonneg (integerFeedbackStressRead j))
+      (mul_nonneg (mul_nonneg (by positivity) (mul_nonneg (div_nonneg hρ.1 d.property.le) ha)) syn)
   · have thick : 1≤ρ*(1+‖Y‖) := by
       have h : 1≤ρ*‖Y‖ := by simpa only [norm_smul,Real.norm_eq_abs,abs_of_nonneg hρ.1] using le_of_not_gt inner
       nlinarith [hρ.1]
