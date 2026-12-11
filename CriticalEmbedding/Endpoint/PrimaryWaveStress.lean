@@ -14,7 +14,7 @@ with the moving stress rows; neither matrix is frozen at the site.
 
 noncomputable section
 open Set Filter Function Bundle Manifold GlobalEmbedding.Paper GlobalEmbedding.Offline
-open scoped ContDiff Topology BigOperators TensorProduct
+open scoped ContDiff Topology BigOperators TensorProduct Matrix
 
 namespace CriticalEmbedding.Endpoint.PrimaryGaussianTransport
 open CriticalEmbedding.Convergence CriticalEmbedding.Phase1 CriticalEmbedding.Installation
@@ -89,13 +89,10 @@ theorem homogeneousStress_add (j : S ≃ₗ[ℝ] SymmetricSquare X)
 
 @[simp] theorem homogeneousStress_zero (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (G : X → Y) (x : X) : homogeneousStress j G (fun _ => 0) x = 0 := by
-  have form : packetLeviCivitaForm G (fun _ => 0) x = 0 := by
-    ext u v
-    change inner ℝ (fderiv ℝ (fun _ : X => (0:X)) x u) v+
-        inner ℝ (fderiv ℝ (fun _ : X => (0:X)) x v) u-
-        2*inner ℝ _ (0:X) = 0
-    simp
-  simp only [homogeneousStress,form,map_zero,smul_zero]
+  have h := homogeneousStress_add j G (fun _ => 0) (fun _ => 0) (x := x)
+    (differentiableAt_const _) (differentiableAt_const _)
+  simp only [add_zero] at h
+  exact add_left_cancel (h.symm.trans (add_zero _).symm)
 
 /-- Linearity is asserted for the actual differentiated covector fields,
 so the finite sum retains their first derivatives. -/
@@ -143,7 +140,7 @@ theorem primaryRealPart_differentiable (c : X → Fin n → ℂ) (x : X)
   unfold primaryRealPart primaryRealCovector
   apply DifferentiableAt.fun_sum
   intro i _
-  exact (Complex.reCLM.differentiableAt.comp x (regular i)).smul differentiableAt_const
+  exact (Complex.reCLM.differentiableAt.comp x (regular i)).smul (differentiableAt_const _)
 
 theorem primaryImagPart_differentiable (c : X → Fin n → ℂ) (x : X)
     (regular : ∀ i,DifferentiableAt ℝ (fun y => c y i) x) :
@@ -151,7 +148,7 @@ theorem primaryImagPart_differentiable (c : X → Fin n → ℂ) (x : X)
   unfold primaryImagPart primaryRealCovector
   apply DifferentiableAt.fun_sum
   intro i _
-  exact (Complex.imCLM.differentiableAt.comp x (regular i)).smul differentiableAt_const
+  exact (Complex.imCLM.differentiableAt.comp x (regular i)).smul (differentiableAt_const _)
 
 theorem primaryRealPart_smooth (c : X → Fin n → ℂ) (regular : ∀ i,ContDiff ℝ ∞ (fun x => c x i)) :
     ContDiff ℝ ∞ (primaryRealPart c) := by
@@ -169,7 +166,7 @@ theorem primaryImagPart_smooth (c : X → Fin n → ℂ) (regular : ∀ i,ContDi
 
 private theorem coordinate_dual_apply (i : Fin n) (v : X) :
     (InnerProductSpace.toDual ℝ X (EuclideanSpace.basisFun (Fin n) ℝ i)) v = v i :=
-  EuclideanSpace.basisFun_inner v i
+  EuclideanSpace.basisFun_inner (𝕜 := ℝ) («ι» := Fin n) v i
 
 /-- Expansion of the actual first derivative covector, rather than a
 separately selected array of derivative coordinates. -/
@@ -200,22 +197,21 @@ theorem homogeneousStress_coordinates (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (G : X → Y) (a : X → Fin n → ℝ) (x : X)
     (regular : ∀ i,DifferentiableAt ℝ (fun y => a y i) x) (q : S) :
     homogeneousStress j G (primaryRealCovector a) x q =
-      ∑ i, a x i*homogeneousStress j G (fun _ => EuclideanSpace.basisFun (Fin n) ℝ i) x q+
+      ∑ i, (a x i*homogeneousStress j G (fun _ => EuclideanSpace.basisFun (Fin n) ℝ i) x q+
         ∑ l, fderiv ℝ (fun y => a y i) x (EuclideanSpace.basisFun (Fin n) ℝ l)*
           mixedStressCovector j (InnerProductSpace.toDual ℝ X (EuclideanSpace.basisFun (Fin n) ℝ l))
-            (InnerProductSpace.toDual ℝ X (EuclideanSpace.basisFun (Fin n) ℝ i)) q := by
+            (InnerProductSpace.toDual ℝ X (EuclideanSpace.basisFun (Fin n) ℝ i)) q) := by
   have reg (i : Fin n) : DifferentiableAt ℝ (fun y => a y i • EuclideanSpace.basisFun (Fin n) ℝ i) x :=
-    (regular i).smul differentiableAt_const
+    (regular i).smul (differentiableAt_const _)
   change homogeneousStress j G (fun y => ∑ i, a y i • EuclideanSpace.basisFun (Fin n) ℝ i) x q = _
   rw [homogeneousStress_finset_sum j G Finset.univ _ x (fun i _ => reg i)]
   simp only [_root_.sum_apply]
   apply Finset.sum_congr rfl
   intro i _
   rw [homogeneousStress_cutoff j G (fun y => a y i)
-    (fun _ => EuclideanSpace.basisFun (Fin n) ℝ i) (regular i) differentiableAt_const,
+    (fun _ => EuclideanSpace.basisFun (Fin n) ℝ i) (regular i) (differentiableAt_const _),
     cutoffStress_eq_mixed,ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply]
-  rw [mixed_first_coordinates]
-  rfl
+  rw [mixed_first_coordinates] <;> rfl
 
 /-- The same formula before taking either real part. Every complex
 derivative below is the genuine real Frechet derivative of its entry. -/
@@ -223,12 +219,12 @@ theorem complexCovectorStress_coordinates (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (G : X → Y) (c : X → Fin n → ℂ) (x : X)
     (regular : ∀ i,DifferentiableAt ℝ (fun y => c y i) x) (q : S) :
     complexCovectorStress j G c x q =
-      ∑ i, c x i*(homogeneousStress j G (fun _ => EuclideanSpace.basisFun (Fin n) ℝ i) x q : ℂ)+
+      ∑ i, (c x i*(homogeneousStress j G (fun _ => EuclideanSpace.basisFun (Fin n) ℝ i) x q : ℂ)+
         ∑ l, fderiv ℝ (fun y => c y i) x (EuclideanSpace.basisFun (Fin n) ℝ l)*
           (mixedStressCovector j (InnerProductSpace.toDual ℝ X (EuclideanSpace.basisFun (Fin n) ℝ l))
-            (InnerProductSpace.toDual ℝ X (EuclideanSpace.basisFun (Fin n) ℝ i)) q : ℂ) := by
-  have regR (i : Fin n) := Complex.reCLM.differentiableAt.comp x (regular i)
-  have regI (i : Fin n) := Complex.imCLM.differentiableAt.comp x (regular i)
+            (InnerProductSpace.toDual ℝ X (EuclideanSpace.basisFun (Fin n) ℝ i)) q : ℂ)) := by
+  have regR (i : Fin n) : DifferentiableAt ℝ (fun y => (c y i).re) x := Complex.reCLM.differentiableAt.comp x (regular i)
+  have regI (i : Fin n) : DifferentiableAt ℝ (fun y => (c y i).im) x := Complex.imCLM.differentiableAt.comp x (regular i)
   have dR (i : Fin n) : fderiv ℝ (fun y => (c y i).re) x =
       Complex.reCLM.comp (fderiv ℝ (fun y => c y i) x) :=
     (Complex.reCLM.hasFDerivAt.comp x (regular i).hasFDerivAt).fderiv
