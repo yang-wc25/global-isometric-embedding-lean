@@ -763,12 +763,109 @@ theorem spatialPrimary_scheduled_charges (entry : ℕ → ℕ) (strict : StrictM
 
 end Scheduled
 
+section PlacedAtoms
+open scoped Classical
+variable {«ι» M J : Type*} [Fintype «ι»] [Fintype J] {N : ℕ}
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
+variable (L : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (B : Fin N → FixedGaussianMaterial L)
+  (t : Fin N → ℝ) (law : Measure (Fin N)) [IsFiniteMeasure law]
+  (G : GlobalSamplingPrimary (Fin N) n M)
+local notation "waveAt" => (fun a : Fin N ↦ ((B a).width:ℝ)^2)
+local notation "activeAt" => (fun b z ↦ activeIntegerPacketModes L.chart
+  (fun a : Fin N ↦ (B a).source) (fun a ↦ (B a).body) b z)
+local notation "readings" => (fixedLabelCells N).positions law id G
+
+/-- Charge the already placed atoms, allowing different angular counts at
+different sites. Each atom keeps its own material, weight, and physical
+wavelength. The extra singleton is used only for the counting estimate. -/
+def spatialPrimaryCosts_of_placed_atoms (m depth r S : ℕ)
+    (depthPaid : nativeGridFeedbackDepth n r+1 ≤ S)
+    (δ ν : ℝ) (hδ : 0 ≤ δ) (hν : 0 ≤ ν) (reserve : spatialPrimaryLoss n δ ν ≤ 1/40)
+    (tag : Fin N → J) (index : Fin N → Fin n → ℤ) (unique : Injective (fun c ↦ (tag c,index c)))
+    (coordinate : «ι» → X → J → Fin n → ℝ) (halo radius freq shape E : ℝ≥0)
+    (intensity : ∀ a : Fin N, t a ≤ (radius:ℝ)^2)
+    («near» : ∀ b z, z ∈ L.obs b → ∀ a ∈ activeAt b z, ∀ j,
+      |coordinate b z (tag a) j - (index a j:ℝ)| ≤ (halo:ℝ)*L.amplitude^(-(δ+ν)))
+    (raw : ∀ a : Fin N, SampledGaussianMaterial (B a).chart (B a).body
+      ((B a).onManifold (B a).nativeReal) ((B a).onManifold (B a).nativeImag)
+      ((B a).extension.phase ∘ ((B a).chart.symm : X → M)) (waveAt a) (quarticFeedbackOrder m depth))
+    (profile : ∀ a, (raw a).profile ≤ shape) (frequency : ∀ a, ‖(raw a).frequency‖ ≤ freq)
+    (small : ∀ a : Fin N, ((B a).width:ℝ) ≤ 1) (band : ∀ a, L.δ ≤ waveAt a)
+    (buffer : Pos) (bufferRatio : ∀ a : Fin N, ((B a).width:ℝ)/buffer ≤ L.amplitude^(physicalFeedbackMargin r))
+    (row : Fin N → X → X → X → ℝ)
+    (reconstructed : ∀ a : Fin N, ∀ x ∈ (B a).body, ∀ u v, (B a).spatialSite.sourceProjection
+      L.reference L.σ u v =ᶠ[𝓝 x] ((waveAt a)*(((B a).width:ℝ)/buffer)^S) • row a u v)
+    (regular : ∀ a : Fin N, ∀ x ∈ (B a).body, ∀ u v, ContDiffAt ℝ m (row a u v) x)
+    (jet : ∀ a : Fin N, ∀ x ∈ (B a).body, ∀ k ≤ m, ∀ u v,
+      L.δ^k*‖iteratedFDeriv ℝ k (row a u v) x‖ ≤ (E:ℝ)*‖u‖*‖v‖)
+    (realEq : ∀ a, (readings).realPosition a = Real.sqrt (L.amplitude^((n:ℝ)*δ)) •
+      (Real.sqrt (t a) • (B a).onManifold (B a).nativeReal))
+    (imagEq : ∀ a, (readings).imagPosition a = Real.sqrt (L.amplitude^((n:ℝ)*δ)) •
+      (Real.sqrt (t a) • (B a).onManifold (B a).nativeImag)) :
+    let A := spatialPrimaryTotalPrice n (Fintype.card J) 1 halo radius
+    let g := quarticFeedbackOrder m depth
+    let P := packetTransitionPrice (L.transition g) g*spatialPrimaryNativePrice g freq shape
+    let Q := gaussianProjectionFactor L.atlas L.window L.closed L.inside m*E
+    SampledPrimaryCosts (fixedLabelCells N) law id G waveAt L m depth (A*P) (A*Q) := by
+  intro A g P Q
+  let R : ∀ _ : Fin N, PositiveMomentRule (Measure.dirac ()) (fun _ : Unit ↦ (0:ℝ)) 1 :=
+    fun _ ↦ ⟨fun _ ↦ (),fun _ ↦ 1,fun _ ↦ zero_lt_one,by simp,by simp⟩
+  let ix := spatialPrimaryIndex (Fin N) 1
+  let e : Fin N ≃ Fin (Fintype.card (Fin N × Fin 1)) :=
+    (Equiv.prodUnique (Fin N) (Fin 1)).symm.trans ix.symm
+  let original := fun a : Fin N ↦ fun _ : Unit ↦ B a
+  let strength := fun a : Fin N ↦ fun _ : Unit ↦ t a
+  let U := fun a ↦ (spatialGaussianOriginal original a).reweight (strength a)
+  let space := fun _ : Fin N ↦ L.amplitude^((n:ℝ)*δ)
+  have nn (a : Fin N) : 0 ≤ space a := Real.rpow_nonneg L.positive.le _
+  let purchased := spatialPrimaryCosts_of_reconstruction L R original strength m depth r S depthPaid
+    δ ν hδ hν reserve tag index unique coordinate halo radius freq shape E
+    (fun j ↦ intensity (e.symm j)) (by
+      intro b z hz j hj
+      apply «near» b z hz (e.symm j)
+      simp only [activeIntegerPacketModes,Finset.mem_filter,Finset.mem_univ,true_and] at hj ⊢
+      exact hj)
+    (fun j ↦ raw (e.symm j)) (fun j ↦ profile (e.symm j)) (fun j ↦ frequency (e.symm j))
+    (fun j ↦ small (e.symm j)) (fun j ↦ band (e.symm j)) buffer (fun j ↦ bufferRatio (e.symm j))
+    (fun j ↦ row (e.symm j)) (fun j ↦ reconstructed (e.symm j))
+    (fun j ↦ regular (e.symm j)) (fun j ↦ jet (e.symm j))
+  let placed := (fixedLabelCells (Fintype.card (Fin N × Fin 1))).positions
+    (spatialPrimaryLaw R space) id (spatialPrimaryRaw R U)
+  have decomp (a : Fin N) :
+      (readings).realPosition a = placed.realPosition (e a) ∧
+      (readings).imagPosition a = placed.imagPosition (e a) := by
+    dsimp only [placed]
+    rw [spatialPrimary_indexed_positions R space nn U]
+    change (readings).realPosition a = Real.sqrt (space (e.symm (e a)) * 1) •
+      (Real.sqrt (t (e.symm (e a))) • (B (e.symm (e a))).onManifold (B (e.symm (e a))).nativeReal) ∧
+      (readings).imagPosition a = Real.sqrt (space (e.symm (e a)) * 1) •
+      (Real.sqrt (t (e.symm (e a))) • (B (e.symm (e a))).onManifold (B (e.symm (e a))).nativeImag)
+    rw [e.symm_apply_apply,mul_one]
+    exact ⟨realEq a,imagEq a⟩
+  refine ⟨fun b z a ↦ purchased.value b z (e a),fun b z k a ↦ purchased.error b z k (e a),
+    fun a ↦ pow_ne_zero 2 (B a).width.property.ne',?_,?_,?_,?_⟩
+  · intro b z hz a
+    rw [(decomp a).1,(decomp a).2]
+    exact purchased.native b z hz (e a)
+  · intro b z hz a k hk u v
+    rw [(decomp a).1]
+    exact purchased.homogeneous b z hz (e a) k hk u v
+  · intro b z hz
+    rw [e.sum_comp (purchased.value b z)]
+    exact purchased.movement b z hz
+  · intro b z hz k hk
+    rw [e.sum_comp (purchased.error b z k)]
+    exact purchased.comparison b z hz k hk
+
+end PlacedAtoms
+
 #print axioms SampledGaussianMaterial.native_pair
 #print axioms spatialPrimary_observed_native
 #print axioms spatialPrimary_grid_fee
 #print axioms PhysicalIterationStandard.spatialPrimary_ratio
 #print axioms spatialPrimary_projection_row
 #print axioms spatialPrimaryCosts_of_reconstruction
+#print axioms spatialPrimaryCosts_of_placed_atoms
 #print axioms GrowingPrimaryMenu.spatial_raw_prices
 #print axioms spatialPrimary_scheduled_charges
 
