@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeGoodRelativeRange
+import CriticalEmbedding.Coefficients.NativeRelativeHurewiczDisks
 import CriticalEmbedding.Coefficients.SingularFaceHomotopies
 
 /-! # Coherent deformations of original relative singular simplices
@@ -9,7 +9,7 @@ fixes their terminal boundary pointwise. Assignments are made on singular
 simplices themselves, so repeated faces retain the same tracks.
 -/
 noncomputable section
-open Set Function Filter Metric
+open Set Function Filter Metric Convexity
 open scoped Classical Topology BigOperators
 
 namespace CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks
@@ -24,7 +24,7 @@ theorem simplexRemoval_of_relative_disks {d : ℕ} (A : Set X) (rel : RelativeDi
     SimplexRemoval Aᶜ (d+1) := by
   intro n fee f clean
   obtain ⟨e,rim⟩ := disk_simplex_coordinates n
-  let u := f.comp e.symm.toContinuousMap
+  let u := f.comp (_root_.toContinuousMap e.symm)
   have side (s : Sphere n) : u (diskPoint s)∈A := by
     apply not_not.mp (clean (e.symm (diskPoint s)) _)
     exact (rim _).mp (by rw [e.apply_symm_apply]; exact s.property)
@@ -58,7 +58,7 @@ structure AdjacentTracks (A : Set X) (n : ℕ) where
 def delayed (U : Assignment X m) : Assignment X m :=
   fun f => (U f).comp ⟨fun z => (firstTime z.1,z.2),(firstTime_cont.comp continuous_fst).prodMk continuous_snd⟩
 
-private def constantTrack (f : C(Dom m,X)) : Track (X := X) m := f.comp (ContinuousMap.snd _ _)
+private def constantTrack (f : C(Dom m,X)) : Track (X := X) m := f.comp (ContinuousMap.snd : C(unitInterval×Dom m,Dom m))
 
 theorem adjacent_double_faces {A : Set X} (P : AdjacentTracks A m) (f : C(Dom (m+2),X)) :
     ∀ t (z : Dom (m+2)) i j (hi : z.weights i=0) (hj : z.weights j=0),
@@ -148,7 +148,7 @@ theorem AdjacentTracks.lower_start {A : Set X} (P : AdjacentTracks A m) : beginA
     obtain ⟨g,eq,_⟩ := as_zero_face f
     have h := P.faces g 0 0 v
     rw [eq] at h
-    exact h.symm.trans ((P.upper_start g _).trans (ContinuousMap.congr_fun eq v))
+    exact h.symm.trans ((P.upper_start g _).trans (DFunLike.congr_fun eq v))
 
 theorem AdjacentTracks.lower_fixed {A : Set X} (P : AdjacentTracks A m) : fixesIn A P.lower := by
   cases m with
@@ -159,7 +159,7 @@ theorem AdjacentTracks.lower_fixed {A : Set X} (P : AdjacentTracks A m) : fixesI
     have stays (w) : g w∈A := by obtain ⟨z,h⟩ := inside w; rw [h]; exact held z
     have h := P.faces g t 0 v
     rw [eq] at h
-    exact h.symm.trans ((P.upper_fixed g stays t _).trans (ContinuousMap.congr_fun eq v))
+    exact h.symm.trans ((P.upper_fixed g stays t _).trans (DFunLike.congr_fun eq v))
 
 theorem AdjacentTracks.lower_end {A : Set X} (P : AdjacentTracks A m) (paid : endsIn A P.upper) : endsIn A P.lower := by
   cases m with
@@ -229,7 +229,7 @@ theorem lastChain_differential {A : Set Y} (P : AdjacentTracks A (k+1)) (c : Sin
   intro σ
   change differential Y k (lastChain P.upper (atom σ))=lastChain P.lower (differential Y k (atom σ))
   rw [lastChain_atom,differential_atom,differential_atom,map_sum]
-  simp only [map_smul,lastChain_atom,lastSimplex_face]
+  simp only [map_zsmul,lastChain_atom,lastSimplex_face]
 
 theorem lastSimplex_fixed (U : Assignment Y (k+1)) (σ : Simplex Y k)
     (fixed : ∀ v,U (TopCat.toSSetObjEquiv Y _ σ) (1,v)=TopCat.toSSetObjEquiv Y _ σ v) :
@@ -267,16 +267,16 @@ theorem normalized_bounding_chain (A : Set Y) (lower : RelativeDiskContractions 
     (f : C(Disk (k+1),Y)) (rim : ∀ s : Sphere (k+1),f (diskPoint s)∈A)
     (vanish : IsZero ((integral (k+1)).obj (TopPair.ofSubset A))) :
     ∃ e : Dom (k+2) ≃ₜ Disk (k+1),
-      (∀ v,(e v).val∈sphere 0 1 ↔ ∃ i,v.weights i=0) ∧
+      (∀ v,(e v).val∈Metric.sphere (0 : CriticalEmbedding.E (k+1)) 1 ↔ ∃ i,v.weights i=0) ∧
       ∃ B : SingularChain Y (k+2),∃ a∈inside Y A (k+1),
-        differential Y (k+1) B+a=atom (native (f.comp e.toContinuousMap)) ∧
+        differential Y (k+1) B+a=atom (native (f.comp (_root_.toContinuousMap e))) ∧
         ∀ σ∈ B.support,∀ (i : Fin (k+3)) (j : Fin (k+2)) v,
           TopCat.toSSetObjEquiv Y _ ((TopCat.toSSet.obj Y).δ j ((TopCat.toSSet.obj Y).δ i σ)) v∈A := by
   obtain ⟨e,edge,B,a,ha,bounds⟩ := disk_bounds_mod_subspace A f rim vanish
   obtain ⟨P,finish⟩ := coherent_relative_skeleton A lower k le_rfl
   obtain ⟨Q,Qlo,Qfix⟩ := extend_free P
   obtain ⟨T,Tlo,_⟩ := extend_free Q
-  let u := f.comp e.toContinuousMap
+  let u := f.comp (_root_.toContinuousMap e)
   have old : lastSimplex Q.upper (native u)=native u := by
     apply lastSimplex_fixed
     rw [native_read]
@@ -295,7 +295,8 @@ theorem normalized_bounding_chain (A : Set Y) (lower : RelativeDiskContractions 
       intro i j v
       rw [lastSimplex_face,Tlo,lastSimplex_face,Qlo]
       exact finish _ v
-    exact lastChain_supported T.upper S each B
+    intro σ hσ
+    exact (Finsupp.mem_supported ℤ _).mp (lastChain_supported T.upper S each B) hσ
 
 end Chains
 
