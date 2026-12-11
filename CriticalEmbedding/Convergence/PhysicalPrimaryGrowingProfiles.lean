@@ -706,12 +706,18 @@ theorem growingPrimary_body_in_ball (χ : X → ℝ) {R ρ r w : ℝ} (hρ : 0 <
     primaryCutoffBody (fun y ↦ χ (ρ • y)) c d ⊆ Metric.closedBall p w := by
   have sub : tsupport (fun y : X ↦ χ (ρ • y)) ⊆ (fun y : X ↦ ρ • y) ⁻¹' tsupport χ := by
     have hc : Continuous (fun y : X ↦ ρ • y) := continuous_id.const_smul ρ
-    exact closure_minimal (fun y hy ↦ subset_tsupport χ hy) ((isClosed_tsupport χ).preimage hc)
+    refine closure_minimal ?_ ((isClosed_tsupport χ).preimage hc)
+    intro y hy
+    change ρ • y ∈ tsupport χ
+    apply subset_tsupport
+    exact hy
   intro z hz
   have small := bounded (ρ • GaussianPrimary.offset c d z)
     (sub ((primaryCutoffBody_offset _ c d z).mp hz))
   have coord : (d:ℝ) • (ρ • GaussianPrimary.offset c d z) = ρ • (z-c) := by
-    rw [smul_comm (d:ℝ) ρ,GaussianPrimary.offset,smul_smul,mul_inv_cancel₀ d.property.ne',one_smul]
+    rw [smul_comm (d:ℝ) ρ]
+    apply congrArg (fun z : X ↦ ρ • z)
+    rw [GaussianPrimary.offset,smul_smul,mul_inv_cancel₀ d.property.ne',one_smul]
   have radius : dist z c ≤ w-r := by
     apply le_of_mul_le_mul_left _ hρ
     calc
