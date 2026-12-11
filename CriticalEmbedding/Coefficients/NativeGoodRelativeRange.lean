@@ -11,6 +11,8 @@ requires just one more disk dimension. The construction applies to the
 actual zero-polynomial inclusion at each slow parameter.
 -/
 noncomputable section
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
 open Set Function Filter Metric
 open scoped Classical Topology BigOperators
 
@@ -103,24 +105,26 @@ theorem cylinder_coordinates (m : ℕ) :
   let L : V m ≃L[ℝ] CriticalEmbedding.E (m+1) :=
     ContinuousLinearEquiv.ofFinrankEq (by simp [V,CriticalEmbedding.E,Module.finrank_prod,Nat.add_comm])
   let h := L.toHomeomorph
-  let D := h '' S
-  have comp : IsCompact D := (isCompact_closedBall _ _).image h.continuous
-  have conv : Convex ℝ D := (convex_closedBall (𝕜 := ℝ) _ _).linear_image L.toLinearMap
+  let «D» := h '' S
+  have comp : IsCompact «D» := (isCompact_closedBall _ _).image h.continuous
+  have conv : Convex ℝ «D» := (convex_closedBall (𝕜 := ℝ) _ _).linear_image L.toLinearMap
   have inside : (interior S).Nonempty := by
     rw [show interior S=ball 0 1 from interior_closedBall 0 one_ne_zero]
     exact ⟨0,mem_ball_self zero_lt_one⟩
-  have nonempty : (interior D).Nonempty := by
-    rw [show interior D=h '' interior S from (h.image_interior S).symm]
+  have nonempty : (interior «D»).Nonempty := by
+    rw [show interior «D»=h '' interior S from (h.image_interior S).symm]
     exact inside.image h
   obtain ⟨g,_,dg,eg⟩ := exists_homeomorph_image_interior_closure_frontier_eq_unitBall conv nonempty comp.isBounded
   rw [comp.isClosed.closure_eq] at dg
   let T := h.trans g
   have disk (z : V m) : T z∈closedBall 0 1 ↔ z∈S := by
     change g (h z)∈closedBall 0 1 ↔ z∈S
-    rw [← dg,g.injective.mem_set_image,h.injective.mem_set_image]
+    rw [← dg,g.injective.mem_set_image]
+    change h z ∈ h '' S ↔ z ∈ S
+    rw [h.injective.mem_set_image]
   have rim (z : V m) : T z∈sphere 0 1 ↔ ‖z‖=1 := by
     change g (h z)∈sphere 0 1 ↔ ‖z‖=1
-    rw [← eg,g.injective.mem_set_image,show frontier D=h '' frontier S from (h.image_frontier S).symm,
+    rw [← eg,g.injective.mem_set_image,show frontier «D»=h '' frontier S from (h.image_frontier S).symm,
       h.injective.mem_set_image,show frontier S=sphere 0 1 from frontier_closedBall 0 one_ne_zero,mem_sphere_zero_iff_norm]
   let toDisk : Cell m ≃ₜ Disk (m+1) :=
     { toFun := fun v => ⟨T v.val,(disk _).mpr v.property⟩
@@ -178,12 +182,12 @@ theorem homotopy_caps {d : ℕ} (large : DiskExtensions d X) (room : m+1≤d)
   let atRim (s : Sphere (m+1)) : CylinderRim m := ⟨e.symm (diskPoint s),(edge _).mp (by
     rw [e.apply_symm_apply]; exact s.property)⟩
   have cont : Continuous atRim := (e.symm.continuous.comp (continuous_subtype_val.subtype_mk _)).subtype_mk _
-  obtain ⟨G,extends⟩ := large (m+1) room (B.comp ⟨atRim,cont⟩)
-  let H := G.comp e.toContinuousMap
+  obtain ⟨G,traceEq⟩ := large (m+1) room (B.comp ⟨atRim,cont⟩)
+  let H := G.comp (_root_.toContinuousMap e)
   have value (p : CylinderRim m) : H p.val=B p := by
     let s : Sphere (m+1) := ⟨(e p.val).val,(edge _).mpr p.property⟩
     have e' : atRim s=p := Subtype.ext (e.symm_apply_apply p.val)
-    exact (extends s).trans (congrArg B e')
+    exact (traceEq s).trans (congrArg B e')
   refine ⟨H,fun v => (value ⟨(0,v),Or.inl rfl⟩).trans (fixed _ (Or.inl rfl)),
     fun v => (value ⟨(1,v),Or.inr (Or.inr rfl)⟩).trans (top _ rfl),?_⟩
   intro t s
@@ -238,6 +242,9 @@ open Incidence Incidence.OldRows Incidence.FundedGraph Incidence.PhysicalRegiste
 open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
 open scoped AtlasParameterInstances
 
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relationsClosed {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
     [FiniteDimensional ℝ U] : IsClosed (symmetricSquareRelations U : Set (U ⊗[ℝ] U)) :=
@@ -254,62 +261,33 @@ local notation "E₀" => CriticalEmbedding.E n
 local notation "I₀" => 𝓘(ℝ,E₀)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I₀ M)
 local notation "Amb" => ReferenceAmbient n
-local notation "Angles" => Torus (n/20)
-local notation "Freq" => Frequency (n/20)
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare E₀))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
 
-variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
   (ε : ℝ) {lo hi : ℝ} {f : M → ReferenceAmbient n} (x : M) (s : Icc lo hi) {J : Type*} [Fintype J]
   (c : J → Frequency (n/20) →₀ ℂ)
 
 local notation "Nrm" => normalSpace (I := I₀) f
-local notation "Hold" => originalIntegerHeld (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-  (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
-local notation "K" => (fun a : Torus (n/20) => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,a,s))))
-local notation "Rows" => (fun _ : Torus (n/20) => originalMaskedOptional (I := I₀) D raw z sf ds x)
-
-local notation "Ang" => (Fin (n/20) → ℝ)
-local notation "Host" => HeldChartMark E₀ (n/20)
-local notation "Y₀" => StressCoordinateModel n
-local notation "Fr" => (Fin (2*n-1) → Host → Y₀)
 local notation "Pol" => (J → VectorBundleCore.Fiber (stressBundleCore I₀ M) x →L[ℝ] normalSpace (I := I₀) f x)
-local notation "FC" => (Fin (2*n-1) → ℝ)
 local notation "axis" => fundedTorusAxis n
-local notation "layout" => CoupledQuint.measuring pos D.name
-  (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
-local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
+local notation "layout" => CoupledQuint.measuring pos «D».name
+  (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
+local notation "base" => fun (x : M) (i : Fin («D».beforePulse+1)) => restoredScalarList pos axis z m «D».name ρ θ raw i x
 local notation "Sols" => solvedScalarFamily layout ds base ε
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
-
-local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
-local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
-local notation "Row" => frameOptionalRow D raw z sf ds b x
-local notation "Read" => originalNominatedRead D raw z sf ds x s b
-local notation "Offset" => originalNominatedOffset x s c b
-local notation "HostCoeffs" => FourColumnFamily n (Nrm x)
-local notation "Mark" => (Ang × Nrm x)
-local notation "FullMark" => (Mark × Pol)
-
-local notation "Model" => ProjectorModel n (n-1)
-local notation "Root" => originalNominatedRoot D raw z m ρ sf θ d ds δ C code ε x s c
-local notation "Dir" => originalNominatedDirection D raw z m ρ sf θ d ds δ C code ε x s c
-
-
 variable (R : OldLine n → ℝ)
-local notation "SphereFamily" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R
-local notation "Compression" => fullEnergyCompression D raw z m ρ sf θ d ds δ C code ε x s c
 
 local notation "Small" => prescribedSmallGood (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-  (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
+  (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
 local notation "Large" => prescribedEnergyGood (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-  (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
+  (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
 
 local notation "ZeroPol" => ({q : Large | Prod.snd (Subtype.val q)=0})
 
@@ -321,13 +299,13 @@ theorem original_good_relative_range
       (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
     (hn : 100≤n) (inj : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (κ : ℝ)
     (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-      (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
+      (code := code) «D» raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
-    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols) :
+    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sols) :
     RelativeDiskContractions (n-n/20-1) ZeroPol ∧
       ∀ endpoint : Large,SphereNullhomotopies (n-n/20-1) (PathFiber ZeroPol endpoint) := by
   obtain ⟨small,large,_,_⟩ := original_good_fiber_disk_extensions (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-    (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
+    (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
     metric hn inj κ frames hR hf hsol
   let h : Small ≃ₜ ZeroPol := RelativeDisks.zeroSlice Large
   have move : DiskExtensions (n-n/20) ZeroPol := SingularCone.transport_extensions h small
