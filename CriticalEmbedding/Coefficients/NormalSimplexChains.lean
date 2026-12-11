@@ -1,5 +1,5 @@
 import CriticalEmbedding.Coefficients.NormalCycleRepresentatives
-import CriticalEmbedding.Coefficients.NativeRelativeDiskClasses
+import CriticalEmbedding.Coefficients.SingularSubdivisionRealization
 
 /-!
 # Integral normal chains over the genuine standard simplex
@@ -16,10 +16,10 @@ namespace CriticalEmbedding.Coefficients.NormalChains
 
 open CategoryTheory CategoryTheory.Limits Function Set Convexity
 open SingularSubdivision SingularSubdivision.Realization SignedSingular SingularChainComparison
-open NormalProductPatches ColorCarrier.SingularCone ColorCarrier.RelativeDisks
+open NormalProductPatches
 open scoped Classical BigOperators Topology Simplicial
 
-abbrev Standard (k : ℕ) : TopCat.{0} := TopCat.of (Dom (k+1))
+abbrev Standard (k : ℕ) : TopCat.{0} := TopCat.of (StdSimplex ℝ (Fin (k+1)))
 
 def modelSimplex (k : ℕ) : Simplex (Standard k) k :=
   (TopCat.toSSetObjEquiv (Standard k) _).symm (ContinuousMap.id _)
@@ -42,13 +42,64 @@ theorem post_model {B : TopCat.{0}} {k : ℕ} (σ : Simplex B k) :
   simp only [modelSimplex,Equiv.apply_symm_apply]
   rfl
 
+private def standardPoint (k : ℕ) (w : Fin (k+1) → ℝ)
+    (nn : ∀ i,0 ≤ w i) (total : ∑ i,w i = 1) : StdSimplex ℝ (Fin (k+1)) where
+  weights := Finsupp.equivFunOnFinite.symm w
+  nonneg i := by simpa using nn i
+  total := by simpa [Finsupp.sum_fintype] using total
+
+private theorem standardPoint_weights (k : ℕ) (w : Fin (k+1) → ℝ)
+    (nn : ∀ i,0 ≤ w i) (total : ∑ i,w i = 1) (i : Fin (k+1)) :
+    (standardPoint k w nn total).weights i=w i := by
+  simp [standardPoint]
+
+/-- The affine segment from the zeroth vertex to each point of the simplex. -/
+private def vertexSegment (k : ℕ) :
+    C(unitInterval × StdSimplex ℝ (Fin (k+1)), StdSimplex ℝ (Fin (k+1))) := by
+  let v : StdSimplex ℝ (Fin (k+1)) := StdSimplex.single 0
+  let w (p : unitInterval × StdSimplex ℝ (Fin (k+1))) (i : Fin (k+1)) :=
+    (1-(p.1:ℝ))*v.weights i+(p.1:ℝ)*p.2.weights i
+  have nn (p) (i) : 0 ≤ w p i :=
+    add_nonneg (mul_nonneg (sub_nonneg.mpr p.1.property.2) (v.weights_nonneg i))
+      (mul_nonneg p.1.property.1 (p.2.weights_nonneg i))
+  have total (p) : ∑ i,w p i = 1 := by
+    simp only [w,Finset.sum_add_distrib,← Finset.mul_sum,v.total_of_fintype,p.2.total_of_fintype,mul_one]
+    ring
+  refine ⟨fun p => standardPoint k (w p) (nn p) (total p),?_⟩
+  apply (StdSimplex.isEmbedding_toFun_comp_weights ℝ (Fin (k+1))).isInducing.continuous_iff.mpr
+  apply continuous_pi
+  intro i
+  have t : Continuous (fun p : unitInterval × StdSimplex ℝ (Fin (k+1)) => (p.1:ℝ)) :=
+    continuous_subtype_val.comp continuous_fst
+  have one : Continuous (fun _ : unitInterval × StdSimplex ℝ (Fin (k+1)) => (1:ℝ)) := continuous_const
+  have fixed : Continuous (fun _ : unitInterval × StdSimplex ℝ (Fin (k+1)) => v.weights i) := continuous_const
+  simpa only [Function.comp_apply,standardPoint_weights,w] using
+    ((one.sub t).mul fixed).add
+      (t.mul ((StdSimplex.continuous_weights_apply ℝ i).comp continuous_snd))
+
+private theorem vertexSegment_weights (k : ℕ) (t : unitInterval)
+    (x : StdSimplex ℝ (Fin (k+1))) (i : Fin (k+1)) :
+    (vertexSegment k (t,x)).weights i=
+      (1-(t:ℝ))*(StdSimplex.single (0 : Fin (k+1)) : StdSimplex ℝ (Fin (k+1))).weights i+
+        (t:ℝ)*x.weights i :=
+  standardPoint_weights _ _ _ _ _
+
 def standardContraction (k : ℕ) : TopCat.Homotopy
     (TopCat.ofHom (ContinuousMap.const (Standard k) (StdSimplex.single 0))) (𝟙 (Standard k)) where
-  toFun p := joinSimplex (k+1) ((StdSimplex.single 0,p.2),p.1)
-  continuous_toFun := (joinSimplex (k+1)).continuous.comp
-    ((continuous_const.prodMk continuous_snd).prodMk continuous_fst)
-  map_zero_left x := join_zero _ x
-  map_one_left x := join_one _ x
+  toFun := vertexSegment k
+  continuous_toFun := (vertexSegment k).continuous
+  map_zero_left x := by
+    change vertexSegment k (0,x) = (StdSimplex.single 0 : StdSimplex ℝ (Fin (k+1)))
+    apply StdSimplex.ext
+    ext i
+    rw [vertexSegment_weights]
+    norm_num
+  map_one_left x := by
+    change vertexSegment k (1,x) = x
+    apply StdSimplex.ext
+    ext i
+    rw [vertexSegment_weights]
+    norm_num
 
 variable (Y : Type) [NormedAddCommGroup Y]
 
@@ -98,7 +149,7 @@ theorem modelBoundary_faces (c k : ℕ) (t : ModelChain Y c k) :
     modelBoundary Y c k t=∑ i : Fin (k+2),((-1:ℤ)^i.val) •
       (relativeMap (tubeArrow Y (simplexArrow
         ((TopCat.toSSet.obj (Standard (k+1))).δ i (modelSimplex (k+1)))))).f (c+k) t := by
-  simp only [modelBoundary,differential_atom,map_sum,map_smul,lift_atom]
+  simp only [modelBoundary,differential_atom,map_sum,map_zsmul,lift_atom]
 
 /-- The boundary on the single standard model determines the boundary
 of its image on every singular simplex, and hence on every chain. -/
@@ -159,7 +210,7 @@ theorem first_filling (c : ℕ) (h : Group (LocalRelativeHomology.normalPair Y) 
   have proj : (relativeMap p).f c z.val=0 := by
     change (relativeMap p).f c (lift Y c 0 (firstCycle Y c h).val B (differential B 0 (atom (modelSimplex 1))))=0
     rw [differential_atom,Fin.sum_univ_two]
-    simp only [map_add,map_smul,p,project_first]
+    simp only [map_add,map_zsmul,p,project_first]
     norm_num
   have killed : send p c z=0 := Subtype.ext proj
   have inj : Injective ((LocalRelativeHomology.integral c).map p) :=
