@@ -44,7 +44,7 @@ theorem homogeneousStress_constant_multiple (j : S ≃ₗ[ℝ] SymmetricSquare X
     homogeneousStress j G (fun y => a • f y) x=a • homogeneousStress j G f x := by
   rw [homogeneousStress_cutoff j G (fun _ => a) f (differentiableAt_const a) reg]
   simp [cutoffStress]
-  rw [map_zero,ContinuousLinearMap.zero_apply,map_zero]
+
 
 /-- The same center amplitude multiplies the whole first-order
 covariant tensor, including its connection term. -/
@@ -358,9 +358,14 @@ theorem exists_uniform_cutSiteMetricFee_gaussian (J s L : ℕ) (j : S ≃ₗ[ℝ
   have tr := whitenedCutStressPrice_factor j W J L (3*s+1) (s+1) i d ρ B c A cut y
   have cb : whitenedCutStressPrice j W J L (3*s+1) (s+1) i d ρ B c A cut y≤axis i*((d:ℝ)^3*q)*e := by
     rw [tr]
-    dsimp only [axis,q,coframeGrowth]
     apply mul_le_mul _ cutDecay (Real.exp_pos _).le (mul_nonneg a0 (mul_nonneg (by positivity) q0))
-    gcongr <;> first | exact wj | exact wD | exact wBound | positivity
+    apply mul_le_mul_of_nonneg_right _ (mul_nonneg (pow_nonneg hd.le _) q0)
+    dsimp only [axis,coframeGrowth]
+    apply mul_le_mul _ wD (by positivity) (by positivity)
+    apply mul_le_mul_of_nonneg_right _ hA
+    apply mul_le_mul_of_nonneg_right _ (by positivity)
+    apply mul_le_mul_of_nonneg_right _ (by positivity)
+    exact mul_le_mul_of_nonneg_left wj (by positivity)
   unfold cutSiteMetricFee
   change (2:ℝ)^J*cut*(|2*σ| * (number:ℝ)*((2:ℝ)^J*(‖t‖*P)*((max 1 ‖W.toContinuousLinearMap‖)^J*base)))+
       |2*σ| * ((2:ℝ)^J*whitenedCutStressPrice j W J L (3*s+1) (s+1) i d ρ B c A cut y*(‖t‖*Q))≤_
@@ -587,6 +592,7 @@ theorem exists_material_lattice_metric_variation (J s L : ℕ)
         (normalizedPrice l) (normPos l) (amps l hl) im).2 u w
       simp only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,len l hl] at raw
       rw [show fee l=exactFee l from if_pos hl]
+      rw [← mul_assoc |2*σ| (Fintype.card κ : ℝ)] at raw
       exact raw
     · have zero := inactive_cut_metric_jet D₀.stress σ α nonzero G D₀.frame str D₀.domain D₀.openDomain
         phys imm D₀.frameSmooth contDiffOn_const normal χ smoothχ (H (p l)) (symm _ (hp l)) (pos _ (hp l))
