@@ -111,7 +111,7 @@ theorem homogeneousStress_finset_sum {A : Type*} (j : S ≃ₗ[ℝ] SymmetricSqu
     simp only [Finset.sum_insert ha]
     rw [homogeneousStress_add j G (C a) (fun y => ∑ b∈s,C b y)
       (regular a (Finset.mem_insert_self _ _))
-      (DifferentiableAt.sum (fun b hb => regular b (Finset.mem_insert_of_mem hb))),
+      (DifferentiableAt.fun_sum (fun b hb => regular b (Finset.mem_insert_of_mem hb))),
       ih (fun b hb => regular b (Finset.mem_insert_of_mem hb))]
 
 /-- Riesz representative in the fixed original chart, including when
@@ -140,25 +140,29 @@ def complexCovectorStress (j : S ≃ₗ[ℝ] SymmetricSquare X) (G : X → Y)
 theorem primaryRealPart_differentiable (c : X → Fin n → ℂ) (x : X)
     (regular : ∀ i,DifferentiableAt ℝ (fun y => c y i) x) :
     DifferentiableAt ℝ (primaryRealPart c) x := by
-  apply DifferentiableAt.sum
+  unfold primaryRealPart primaryRealCovector
+  apply DifferentiableAt.fun_sum
   intro i _
   exact (Complex.reCLM.differentiableAt.comp x (regular i)).smul differentiableAt_const
 
 theorem primaryImagPart_differentiable (c : X → Fin n → ℂ) (x : X)
     (regular : ∀ i,DifferentiableAt ℝ (fun y => c y i) x) :
     DifferentiableAt ℝ (primaryImagPart c) x := by
-  apply DifferentiableAt.sum
+  unfold primaryImagPart primaryRealCovector
+  apply DifferentiableAt.fun_sum
   intro i _
   exact (Complex.imCLM.differentiableAt.comp x (regular i)).smul differentiableAt_const
 
 theorem primaryRealPart_smooth (c : X → Fin n → ℂ) (regular : ∀ i,ContDiff ℝ ∞ (fun x => c x i)) :
     ContDiff ℝ ∞ (primaryRealPart c) := by
+  unfold primaryRealPart primaryRealCovector
   apply ContDiff.sum
   intro i _
   exact (Complex.reCLM.contDiff.comp (regular i)).smul contDiff_const
 
 theorem primaryImagPart_smooth (c : X → Fin n → ℂ) (regular : ∀ i,ContDiff ℝ ∞ (fun x => c x i)) :
     ContDiff ℝ ∞ (primaryImagPart c) := by
+  unfold primaryImagPart primaryRealCovector
   apply ContDiff.sum
   intro i _
   exact (Complex.imCLM.contDiff.comp (regular i)).smul contDiff_const
@@ -173,7 +177,7 @@ theorem primaryDerivative_coordinates (l : StrongDual ℝ X) :
     l = ∑ i, l (EuclideanSpace.basisFun (Fin n) ℝ i) •
       InnerProductSpace.toDual ℝ X (EuclideanSpace.basisFun (Fin n) ℝ i) := by
   ext v
-  simp only [Finset.sum_apply,ContinuousLinearMap.smul_apply,smul_eq_mul,coordinate_dual_apply]
+  simp only [_root_.sum_apply,ContinuousLinearMap.smul_apply,smul_eq_mul,coordinate_dual_apply]
   calc
     l v = l (∑ i, v i • EuclideanSpace.basisFun (Fin n) ℝ i) :=
       congrArg l ((EuclideanSpace.basisFun (Fin n) ℝ).sum_repr v).symm
@@ -187,7 +191,7 @@ private theorem mixed_first_coordinates (j : S ≃ₗ[ℝ] SymmetricSquare X)
         (InnerProductSpace.toDual ℝ X (EuclideanSpace.basisFun (Fin n) ℝ i)) b q := by
   rw [mixedStressCovector_apply]
   nth_rw 1 [primaryDerivative_coordinates l]
-  simp only [Finset.sum_apply,ContinuousLinearMap.smul_apply,smul_eq_mul,mixedStressCovector_apply]
+  simp only [_root_.sum_apply,ContinuousLinearMap.smul_apply,smul_eq_mul,mixedStressCovector_apply]
 
 /-- Complete coordinate formula for the real covariant stress.  The
 constant coordinate fields contribute precisely the original Christoffel
@@ -204,7 +208,7 @@ theorem homogeneousStress_coordinates (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (regular i).smul differentiableAt_const
   change homogeneousStress j G (fun y => ∑ i, a y i • EuclideanSpace.basisFun (Fin n) ℝ i) x q = _
   rw [homogeneousStress_finset_sum j G Finset.univ _ x (fun i _ => reg i)]
-  simp only [Finset.sum_apply]
+  simp only [_root_.sum_apply]
   apply Finset.sum_congr rfl
   intro i _
   rw [homogeneousStress_cutoff j G (fun y => a y i)
