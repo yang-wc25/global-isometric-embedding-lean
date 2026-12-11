@@ -20,15 +20,18 @@ variable {X M N : Type*} [TopologicalSpace X] {b : X}
 def transported (e : M ≃ N) (p : GenLoop M X b) : GenLoop N X b :=
   ⟨⟨fun u => p (u ∘ e),p.val.continuous.comp (continuous_pi fun i => continuous_apply (e i))⟩,by
     rintro u ⟨j,hj⟩
-    apply p.boundary
+    apply p.property
     exact ⟨e.symm j,by simpa only [Function.comp_apply,e.apply_symm_apply] using hj⟩⟩
 
 private theorem transport_homotopy (e : M ≃ N) {p q : GenLoop M X b} (h : GenLoop.Homotopic p q) :
     GenLoop.Homotopic (transported e p) (transported e q) := by
   obtain ⟨H⟩ := h
-  refine ⟨{toContinuousMap := ⟨fun z => H (z.1,z.2 ∘ e),H.continuous.comp (continuous_fst.prodMk
-    (continuous_pi fun i => (continuous_apply (e i)).comp continuous_snd))⟩,
-    map_zero_left := fun u => H.apply_zero _,map_one_left := fun u => H.apply_one _,prop' := ?_}⟩
+  refine ⟨{
+    toContinuousMap := ⟨fun z => H (z.1,z.2 ∘ e),H.continuous.comp (continuous_fst.prodMk
+      (continuous_pi fun i => (continuous_apply (e i)).comp' continuous_snd))⟩
+    map_zero_left := fun u => H.apply_zero _
+    map_one_left := fun u => H.apply_one _
+    prop' := ?_ }⟩
   rintro t u ⟨i,hi⟩
   exact H.eq_fst t ⟨e.symm i,by simpa only [Function.comp_apply,e.apply_symm_apply] using hi⟩
 
@@ -63,15 +66,51 @@ theorem transport_mul [Nonempty M] [Nonempty N] (e : M ≃ N) (p q : HomotopyGro
     induction q using Quotient.inductionOn with
     | _ g =>
       let i : M := Classical.arbitrary M
-      change transportClass e ((⟦f⟧ : HomotopyGroup M X b)*⟦g⟧)=⟦transported e f⟧*⟦transported e g⟧
-      rw [HomotopyGroup.mul_spec (i := i),HomotopyGroup.mul_spec (i := e i)]
-      exact congrArg (fun a : GenLoop N X b => (⟦a⟧ : HomotopyGroup N X b)) (transport_trans e i g f)
+      let src (a : GenLoop M X b) : HomotopyGroup M X b := ⟦a⟧
+      let dst (a : GenLoop N X b) : HomotopyGroup N X b := ⟦a⟧
+      change transportClass e (src f * src g) = dst (transported e f) * dst (transported e g)
+      have hs : src f * src g = src (GenLoop.transAt i g f) :=
+        HomotopyGroup.mul_spec (i := i) (p := f) (q := g)
+      have hd : dst (transported e f) * dst (transported e g) =
+          dst (GenLoop.transAt (e i) (transported e g) (transported e f)) :=
+        HomotopyGroup.mul_spec (i := e i) (p := transported e f) (q := transported e g)
+      exact ((congrArg (transportClass e) hs).trans (congrArg dst (transport_trans e i g f))).trans hd.symm
 
 theorem transport_one [Nonempty M] [Nonempty N] (e : M ≃ N) :
     transportClass (b := b) e 1=1 := by
   rw [HomotopyGroup.one_def,HomotopyGroup.one_def]
   exact congrArg (fun a : GenLoop N X b => (⟦a⟧ : HomotopyGroup N X b))
     (GenLoop.ext _ _ (fun _ => rfl))
+
+private abbrev classicalEq (A : Type*) : DecidableEq A := inferInstance
+
+theorem transport_mul_with [dM : DecidableEq M] [dN : DecidableEq N] [Nonempty M] [Nonempty N]
+    (e : M ≃ N) (p q : HomotopyGroup M X b) :
+    transportClass e (p*q)=transportClass e p*transportClass e q := by
+  have hM : dM=classicalEq M := Subsingleton.elim _ _
+  have hN : dN=classicalEq N := Subsingleton.elim _ _
+  subst dM
+  subst dN
+  exact transport_mul e p q
+
+theorem transport_one_with [dM : DecidableEq M] [dN : DecidableEq N] [Nonempty M] [Nonempty N]
+    (e : M ≃ N) : transportClass (b := b) e 1=1 := by
+  have hM : dM=classicalEq M := Subsingleton.elim _ _
+  have hN : dN=classicalEq N := Subsingleton.elim _ _
+  subst dM
+  subst dN
+  exact transport_one e
+
+/-- The square uses a passive type without a chosen equality test.
+Only the destination has an externally specified equality test. -/
+theorem transport_option_mul {R : Type*} [DecidableEq N] [Nonempty N]
+    (e : Option R ≃ N) (p q : HomotopyGroup (Option R) X b) :
+    transportClass e (p*q)=transportClass e p*transportClass e q :=
+  transport_mul_with e p q
+
+theorem transport_option_one {R : Type*} [DecidableEq N] [Nonempty N]
+    (e : Option R ≃ N) : transportClass (b := b) e 1=1 :=
+  transport_one_with e
 
 abbrev faceVector {n : ℕ} (i : Fin (n+1)) (s : Ivl) (v : Cubical n) : Cubical (n+1) :=
   Fin.insertNth (α := fun _ => Ivl) i s v
@@ -84,7 +123,7 @@ theorem continuous_faceVector {n : ℕ} (i : Fin (n+1)) :
   · subst j
     simpa only [faceVector,Fin.insertNth_apply_same] using (continuous_fst : Continuous (Prod.fst : Ivl × Cubical n → _))
   · obtain ⟨j,rfl⟩ := Fin.exists_succAbove_eq eq
-    simpa only [faceVector,Fin.insertNth_apply_succAbove] using (continuous_apply j).comp
+    simpa only [faceVector,Fin.insertNth_apply_succAbove] using (continuous_apply j).comp'
       (continuous_snd : Continuous (Prod.snd : Ivl × Cubical n → _))
 
 def OrderedRidges {n : ℕ} (f : C(Cubical n,X)) (b : X) : Prop :=
@@ -96,7 +135,7 @@ def faceLoop {n : ℕ} (f : C(Cubical (n+1),X)) (h : OrderedRidges f b) (i : Fin
     (continuous_const.prodMk continuous_id))⟩,by
     rintro u ⟨j,hj⟩
     exact h _ i (i.succAbove j) (Fin.ne_succAbove _ _) (by simpa only [faceVector,Fin.insertNth_apply_same] using hv)
-      (by simpa only [faceVector,Fin.insertNth_apply_succAbove] using hj)⟩
+      (by simpa only [faceVector,Fin.insertNth_apply_succAbove,EndOf] using hj)⟩
 
 def faceClass {n : ℕ} (f : C(Cubical (n+1),X)) (h : OrderedRidges f b) (i : Fin (n+1))
     (v : Ivl) (hv : EndOf v) : HomotopyGroup (Fin n) X b := ⟦faceLoop f h i v hv⟧
@@ -140,10 +179,11 @@ theorem assemble_other_order {n : ℕ} (i : Fin (n+1)) (p : Body (Fin n)) :
     change faceVector i.castSucc _ _ i.succ=faceVector i.succ _ _ i.succ
     have entry := Fin.insertNth_apply_succAbove (α := fun _ => Ivl) i.castSucc p.1.1 (faceVector i p.1.2 p.2) i
     simp only [Fin.succAbove_castSucc_self,faceVector,Fin.insertNth_apply_same] at entry
-    exact entry.trans (Fin.insertNth_apply_same _ _ _).symm
+    exact entry.trans (Fin.insertNth_apply_same (α := fun _ => Ivl) i.succ p.1.2 (faceVector i p.1.1 p.2)).symm
   obtain ⟨k,hk⟩ := Fin.exists_succAbove_eq first
   have diff : k≠i := by
-    rintro rfl
+    intro e
+    subst k
     exact second (hk.symm.trans (Fin.succAbove_castSucc_self i))
   obtain ⟨l,rfl⟩ := Fin.exists_succAbove_eq diff
   rw [← hk]
@@ -162,17 +202,17 @@ theorem assemble_separate {n : ℕ} (i : Fin (n+1)) (u : Cubical (n+2)) : assemb
   · rfl
   · apply Fin.insertNth_eq_iff.mpr
     constructor
-    · simpa only [Fin.removeNth,Fin.succAbove_castSucc_self] using (rfl : u i.succ=u i.succ)
+    · simp only [separate,Fin.removeNth,Fin.succAbove_castSucc_self]
     · rfl
 
 theorem separate_assemble {n : ℕ} (i : Fin (n+1)) (p : Body (Fin n)) : separate i (assemble i p)=p := by
   apply Prod.ext
   · apply Prod.ext
-    · exact Fin.insertNth_apply_same _ _ _
+    · simp only [separate,assemble,faceVector,Fin.insertNth_apply_same]
     · change faceVector i.castSucc _ _ i.succ=p.1.2
       rw [← Fin.succAbove_castSucc_self i,faceVector,Fin.insertNth_apply_succAbove,faceVector,Fin.insertNth_apply_same]
   · funext j
-    exact (Fin.insertNth_apply_succAbove _ _ _ _).trans (Fin.insertNth_apply_succAbove _ _ _ _)
+    simp only [separate,assemble,faceVector,Fin.insertNth_apply_succAbove]
 
 def squareCell {n : ℕ} (i : Fin (n+1)) (f : C(Cubical (n+2),X)) : Cell (Fin n) X :=
   f.comp ⟨assemble i,continuous_assemble i⟩
@@ -182,7 +222,7 @@ theorem squareCell_ok {n : ℕ} (i : Fin (n+1)) (f : C(Cubical (n+2),X)) (h : Or
   constructor
   · intro p hp hq w
     have read := congrArg Prod.fst (separate_assemble i (p,w))
-    exact h _ i.castSucc i.succ (Fin.ne_of_lt (Fin.castSucc_lt_succ i))
+    exact h _ i.castSucc i.succ ((show i.castSucc ≠ i.succ from ne_of_lt Fin.castSucc_lt_succ))
       (by change EndOf ((separate i (assemble i (p,w))).1.1); rw [read]; exact hp)
       (by change EndOf ((separate i (assemble i (p,w))).1.2); rw [read]; exact hq)
   · intro p hp w hw
@@ -285,7 +325,7 @@ theorem foldAxes_ridges {n : ℕ} (i : Fin (n+1)) (f : C(Cubical (n+2),X)) (h : 
         exact ⟨Or.inl rfl,Or.inl rfl⟩
       · rw [eq,square_one_top]
         exact ⟨Or.inr rfl,Or.inr rfl⟩
-    exact h _ _ _ (Fin.ne_of_lt (Fin.castSucc_lt_succ i)) hd.1 hd.2
+    exact h _ _ _ ((show i.castSucc ≠ i.succ from ne_of_lt Fin.castSucc_lt_succ)) hd.1 hd.2
   rcases axis_cases i a with rfl|rfl|⟨j,rfl⟩
   · rcases axis_cases i c with rfl|rfl|⟨j,rfl⟩
     · exact (ne rfl).elim
@@ -294,28 +334,50 @@ theorem foldAxes_ridges {n : ℕ} (i : Fin (n+1)) (f : C(Cubical (n+2),X)) (h : 
   · exact corner ha
   · exact passive_track_fixed i f h 1 u j _ ne ha hc
 
+private theorem track_class {N : Type*} (p q : GenLoop N X b)
+    (H : C(Ivl × (N → Ivl),X)) (zero : ∀ u, H (0,u)=p u) (one : ∀ u, H (1,u)=q u)
+    (fixed : ∀ t u, u∈Cube.boundary N → H (t,u)=b) :
+    (⟦p⟧ : HomotopyGroup N X b)=⟦q⟧ := by
+  apply Quotient.sound
+  exact ⟨{
+    toContinuousMap := H
+    map_zero_left := zero
+    map_one_left := one
+    prop' := fun t u hu => (fixed t u hu).trans (p.property u hu).symm }⟩
+
+private theorem face_track {k : ℕ} (f g : C(Cubical (k+1),X))
+    (hf : OrderedRidges f b) (hg : OrderedRidges g b)
+    (a : Fin (k+1)) (v : Ivl) (hv : EndOf v)
+    (H : Ivl → Cubical (k+1) → Cubical (k+1))
+    (hc : Continuous (fun p : Ivl × Cubical (k+1) => H p.1 p.2))
+    (hz : ∀ w, H 0 w = w) (ho : ∀ w, f (H 1 w) = g w)
+    (hr : ∀ t w j, a ≠ j → EndOf (w a) → EndOf (w j) → f (H t w) = b) :
+    faceClass g hg a v hv = faceClass f hf a v hv := by
+  have ci : Continuous (faceVector a v) :=
+    (continuous_faceVector a).comp (continuous_const.prodMk continuous_id)
+  let run : C(Ivl × Cubical k, Cubical (k+1)) :=
+    ⟨fun z => H z.1 (faceVector a v z.2),
+      hc.comp (continuous_fst.prodMk (ci.comp continuous_snd))⟩
+  symm
+  refine track_class (faceLoop f hf a v hv) (faceLoop g hg a v hv) (f.comp run)
+    (fun u => congrArg f (hz (faceVector a v u))) (fun u => ho (faceVector a v u)) ?_
+  rintro t u ⟨j,hj⟩
+  exact hr t (faceVector a v u) (a.succAbove j) (Fin.ne_succAbove _ _)
+    (by simpa only [faceVector,Fin.insertNth_apply_same] using hv)
+    (by simpa only [faceVector,Fin.insertNth_apply_succAbove,EndOf] using hj)
+
+private theorem moveAxes_zero {n : ℕ} (i : Fin (n+1)) (u : Cubical (n+2)) :
+    moveAxes i 0 u = u := by
+  rw [moveAxes,square_zero,Prod.mk.eta,assemble_separate]
+
+set_option maxHeartbeats 600000 in
 theorem passive_faceClass {n : ℕ} (i : Fin (n+1)) (f : C(Cubical (n+2),X))
     (h : OrderedRidges f b) (j : Fin n) (v : Ivl) (hv : EndOf v) :
     faceClass (foldAxes i f) (foldAxes_ridges i f h) (passiveIndex i j) v hv=
       faceClass f h (passiveIndex i j) v hv := by
-  symm
-  apply Quotient.sound
-  let idx := passiveIndex i j
-  let inc := faceVector idx v
-  have ci : Continuous inc := (continuous_faceVector _).comp (continuous_const.prodMk continuous_id)
-  let run (p : Ivl × Cubical (n+1)) := moveAxes i p.1 (inc p.2)
-  have cr : Continuous run := (continuous_moveAxes i).comp (continuous_fst.prodMk (ci.comp continuous_snd))
-  refine ⟨{toContinuousMap := f.comp ⟨run,cr⟩,map_zero_left := ?_,map_one_left := fun _ => rfl,prop' := ?_}⟩
-  · intro u
-    change f (assemble i (square 0 (separate i (inc u)).1,(separate i (inc u)).2))=f (inc u)
-    rw [square_zero,Prod.mk.eta,assemble_separate]
-  · intro t u rim
-    have before := (faceLoop f h idx v hv).boundary u rim
-    refine Eq.trans ?_ before.symm
-    obtain ⟨l,hl⟩ := rim
-    exact passive_track_fixed i f h t (inc u) j (idx.succAbove l) (Fin.ne_succAbove _ _)
-      (by simpa only [inc,idx,faceVector,Fin.insertNth_apply_same] using hv)
-      (by simpa only [inc,faceVector,Fin.insertNth_apply_succAbove] using hl)
+  exact face_track f (foldAxes i f) h (foldAxes_ridges i f h) (passiveIndex i j) v hv
+    (moveAxes i) (continuous_moveAxes i) (moveAxes_zero i) (fun _ => rfl)
+    (fun t w => passive_track_fixed i f h t w j)
 
 def axis {n : ℕ} (i : Fin (n+1)) : Side → Fin (n+2)
   | .left | .right => i.castSucc
@@ -351,9 +413,12 @@ theorem transport_edge {n : ℕ} (i : Fin (n+1)) (f : C(Cubical (n+2),X)) (h : O
 theorem folded_edge_class {n : ℕ} (i : Fin (n+1)) (f : C(Cubical (n+2),X)) (h : OrderedRidges f b) (s : Side) :
     transportClass (slot i) (edgeClass (folded (squareCell i f)) (folded_ok _ (squareCell_ok i f h)) s)=
       faceClass (foldAxes i f) (foldAxes_ridges i f h) (axis i s) (sideValue s) (side_end s) := by
-  have eq := transport_edge i (foldAxes i f) (foldAxes_ridges i f h) s
-  rw [squareCell_foldAxes] at eq
-  exact eq
+  have edgeEq {A B : Cell (Fin n) X} (ha : Foldable A b) (hb : Foldable B b) (e : A=B) :
+      edgeClass A ha s = edgeClass B hb s := by subst B; rfl
+  exact (congrArg (transportClass (slot i))
+    (edgeEq (folded_ok _ (squareCell_ok i f h))
+      (squareCell_ok i (foldAxes i f) (foldAxes_ridges i f h)) (squareCell_foldAxes i f).symm)).trans
+    (transport_edge i (foldAxes i f) (foldAxes_ridges i f h) s)
 
 /-- One fold replaces exactly the two neighboring pairs in the common
 group indexed by the order-preserving deletion of a coordinate. -/
@@ -374,8 +439,8 @@ theorem ordered_fold_classes {n : ℕ} (i : Fin (n+1)) (f : C(Cubical (n+2),X)) 
   have lo := congrArg tr ends.1
   have hi := congrArg tr ends.2
   dsimp only [tr,src,ok] at left right lo hi
-  rw [transport_mul,folded_edge_class,transport_edge,transport_edge] at left right
-  rw [transport_one,folded_edge_class] at lo hi
+  rw [transport_option_mul,folded_edge_class i f h,transport_edge i f h,transport_edge i f h] at left right
+  rw [transport_option_one,folded_edge_class i f h] at lo hi
   exact ⟨left,right,lo,hi,passive_faceClass i f h⟩
 
 #print axioms transport_mul
