@@ -138,6 +138,91 @@ def _root_.CriticalEmbedding.Endpoint.NativeSpatialGridInstallation
         (ReachedFeedbackComponents (κ:=Key) ag blocks (nativeGridFeedbackDepth n) g Fstar smooth μ hμ hμ₁ c s hs
           K fee budget sampling guard hg h hp hsmall L α rowPrice → ∃ F : M → Y, PrescribedMetricWitness g F)
 
+set_option maxHeartbeats 2400000 in
+/-- Use the installation's own budget and the next block's recorded grade at
+every reached prefix. The primary and three returns are taken from one
+history on this site, after the amplitude bound has been transported to
+the priced grid. -/
+theorem _root_.CriticalEmbedding.Endpoint.NativeSpatialGridInstallation.exists_of_spatial_histories
+    {idx S F J : Type*} [Fintype idx] [DecidableEq idx] [NormedAddCommGroup S] [InnerProductSpace ℝ S]
+    [FiniteDimensional ℝ S] [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
+    (ag : BufferedScalarAtlas idx n M) (geometry : MixedPriceGeometry ag) (collar : MaterialPhaseCollar ag geometry.window)
+    (g : Reference.Draft.Metric n M) (h7 : 7 ≤ n) (heightMap : M → CriticalEmbedding.E ((n-2)*(n-1)/2))
+    (chord gap L α guard : ℝ) (hg : 0 < guard) (primaryK primaryFee : ℕ → ℝ≥0)
+    (inverse : ℕ → Fin 3 → MixedInverseRates) (kernel : ℕ → Fin 3 → MaterialGridKernelCosts)
+    (seed : ℕ → NativeGridSeedCosts)
+    (installed : Endpoint.NativeSpatialGridInstallation (q:=q) j dual basis ag geometry collar g h7
+      heightMap chord gap L α guard hg primaryK primaryFee inverse kernel seed)
+    (c : idx → X) :
+  let grade := fun r : ℕ ↦ Convergence.Checks.outputGrade (blockExponent (r+1))
+  let rates := fun r (i : Fin 3) ↦ MaterialGridKernelCosts.rates basis (inverse r i)
+  let sampling := fun r ↦ pricedGridParameters (κ:=Key) (q:=q) j dual basis ag geometry r (grade r) (rates r) (seed r)
+  let book := fun r ↦ spatialFeedbackPrices (q:=q) j dual basis ag geometry r (grade r) (inverse r) (seed r)
+  let K := fun r ↦ Fin.cases (primaryK r) (fun i ↦ (book r i).1.toNNReal)
+  let fee := fun r ↦ Fin.cases (primaryFee r) (fun i ↦ (book r i).2.toNNReal)
+  let fraction := fun r : ℕ ↦
+    let common := commonMaterialSpectralFraction (fun i ↦ (kernel r i).spectralFraction j dual basis (inverse r i))
+    let spectral := (⟨min 1 (common:ℝ),lt_min zero_lt_one common.2⟩ : {v : ℝ // 0 < v})
+    let collared := (⟨min (spectral:ℝ) ((collar.radius:ℝ)/2),lt_min spectral.2 (half_pos collar.radius.2)⟩ : {v : ℝ // 0 < v})
+    materialGridFraction n ⟨ag.radius,ag.radius_pos⟩ collared (commonMaterialDeterminantPrice (seed r).determinant)
+  let cap := fun r ↦ pricedGridAmplitudeCap (κ:=Key) (q:=q) j dual basis ag geometry r (grade r)
+    (rates r) (seed r) (fraction r)
+  let depth := nativeGridFeedbackDepth n
+  let windows : FeedbackMaterialWindows ag Key := ⟨geometry, fun _ _ _ ↦ 0, fun _ _ ↦ 0⟩
+  (∀ blocks : PhysicalTransferBlocks ag,
+    ObservedQuarticBlockPrices blocks (fun r ↦ quarticBlockComparisonPrice (grade r) (K r) (fee r))
+      (fun r ↦ quarticBlockVelocityPrice (K r)) →
+    ∀ (h : ℝ) (hp : 0 < h) (hsmall : h < 1) (Fstar : M → Y) (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ Fstar)
+      (s : {v : ℝ // 0 < v}) (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
+      (I : FiniteInstallationTo g heightMap (criticalHeightReadout n h7) Fstar (chord/2) (gap/4)),
+      2 ≤ I.K → ∀ (hs : (s:ℝ) ≤ 1) (budget : ℕ → ℝ) (rowPrice : ℝ),
+        (∀ r, 0 < budget r ∧ finiteExitCap ag blocks budget guard hg r ≤ cap r) →
+        EndpointCorrectionOrderReader ag blocks (allQuarticOrders blocks depth) c s hs
+          g Fstar μ L α h budget guard hg →
+        let β := fun r ↦ (sampling r).β
+        let σ := (s:ℝ)*μ
+        let limitAt := finiteExitCap ag blocks budget guard hg
+        let sys := finiteExitSystem ag c s hs blocks.block g Fstar σ β limitAt guard
+        let record := ExecutedQuarticWeights ag c s hs blocks.block g Fstar σ K fee β
+        ∀ r p, sys.Reached record (PhysicalIterationState.first h hp hsmall) r p →
+          sys.standard r p → p.amplitude ≤ limitAt r → p.amplitude ≤ cap r → ‖p.low ag c s‖ < guard →
+          PhysicalCorrectionOrderAt ag c s blocks.block g Fstar μ L α guard r (allQuarticOrders blocks depth r) p →
+          QuarticFeedbackPassRows ag blocks depth c s hs g Fstar μ guard r p →
+          IncomingReferenceRows ag blocks.block c s Fstar (fun _ _ ↦ rowPrice) (fun _ _ ↦ rowPrice) r p →
+          FirstBlockFeedbackHessianAt ag blocks (allQuarticOrders blocks depth) c s Fstar r p →
+          let site := reachedMixedPhysicalSite ag blocks c s hs g Fstar smooth μ hμ hμ₁ r (sampling r) p windows
+          let m := (blocks.block (r+1)).grade
+          ∃ (phase : Key → M → ℝ) (wave : Key → ℝ) (box : Finset (Fin n → ℤ))
+            (primary : PrimaryFeedbackComponents (site.withMaterialPhases phase wave) m (primaryK r) (primaryFee r))
+            (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) primary.selected),
+              cover.countRate ≤ (seed r).primaryCount.coefficient ∧
+              Nonempty (SpatialQuarticHistory (q:=q) j dual basis site phase wave r m (inverse r) (seed r)
+                box primary.selected cover)) →
+    ∃ F : M → Y, PrescribedMetricWitness g F := by
+  intro grade rates sampling book K fee fraction cap depth windows histories
+  obtain ⟨blocks,ticket,h,hp,hsmall,Fstar,smooth,s,μ,hμ,hμ₁,I,length,atCenter⟩ := installed
+  obtain ⟨hs,budget,rowPrice,bounded,reader,run⟩ := atCenter c
+  apply run
+  intro β σ limitAt sys record r p reached std small low correction pass incoming hess
+  obtain ⟨phase,wave,box,primary,cover,many,⟨hist⟩⟩ :=
+    histories blocks ticket h hp hsmall Fstar smooth s μ hμ hμ₁ I length hs budget rowPrice bounded reader
+      r p reached std small (small.trans (bounded r).2) low correction pass incoming hess
+  obtain ⟨actual,_,parts,_⟩ := reached_feedback_components_of_spatial_history (q:=q) j dual basis ag
+    blocks c s hs g Fstar smooth μ hμ hμ₁ r (sampling r) windows (inverse r) (seed r)
+    (primaryK r) (primaryFee r) p phase wave box primary cover many hist
+  let price := fun m ↦ spatialFeedbackPrices (q:=q) j dual basis ag geometry r m (inverse r) (seed r)
+  let kAt := fun m ↦ Fin.cases (primaryK r) (fun i ↦ (price m i).1.toNNReal)
+  let feeAt := fun m ↦ Fin.cases (primaryFee r) (fun i ↦ (price m i).2.toNNReal)
+  have gradeEq : (blocks.block (r+1)).grade = grade r := (ticket.prices (r+1)).1
+  have hk : K r = kAt (blocks.block (r+1)).grade := congrArg kAt gradeEq.symm
+  have hf : fee r = feeAt (blocks.block (r+1)).grade := congrArg feeAt gradeEq.symm
+  refine ⟨actual,?_⟩
+  rw [hk,hf]
+  exact ⟨parts⟩
+
+#print axioms CriticalEmbedding.Endpoint.NativeSpatialGridInstallation.exists_of_spatial_histories
+
 /-- Install the grouped chain with its own priced-grid sampling parameters and the
 amplitude cap of the elected material collar. The finite exit bounds apply after
 tightening the analytic budget at every reached prefix of this installation. -/
