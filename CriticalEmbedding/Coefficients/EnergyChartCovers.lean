@@ -91,10 +91,14 @@ theorem rawProjectorCoordinates_smooth : ContDiffOn ℝ ∞ (rawProjectorCoordin
     intro i
     have coord : ContDiffAt ℝ ∞ (fun q : Ang×V => q.1 i) p :=
       ((contDiff_apply ℝ (fun _ : Fin (n/20) => ℝ) i).comp contDiff_fst).contDiffAt
-    exact (angleWindow_transition_smoothAt (d.cut i) (p.1 i) (hp.2.1 i)).comp p coord
+    have angular := angleWindow_transition_smoothAt (d.cut i) (p.1 i) (hp.2.1 i)
+    have composed := angular.comp p coord
+    exact composed
   · have proj : ContDiffAt ℝ ∞ (fun q : Ang×V => lineMap q.2) p :=
       (lineMap_smoothAt p.2 hp.1).comp p contDiff_snd.contDiffAt
-    exact (projectorInverseSlots_smoothAt basis d.pivot d.probe (lineMap p.2) hp.2.2).comp p proj
+    have slots := projectorInverseSlots_smoothAt basis d.pivot d.probe (lineMap p.2) hp.2.2
+    have composed := slots.comp p proj
+    exact composed
 
 theorem rawProjector_coordinates_record (p : Ang×V) (hl : p.2≠0) :
     rawProjectorCoordinates basis d p=(originalProjectorChart A basis d).symm (leftRecord A (theta p.1) p.2 hl) := rfl
