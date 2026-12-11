@@ -1,17 +1,19 @@
-import CriticalEmbedding.Coefficients.NativeEnergySliceCostalk
+import CriticalEmbedding.Coefficients.FullEnergyRegularLocus
+import CriticalEmbedding.Coefficients.NativeEquatorialFibers
 
 /-! Identification of the retained physical discriminants with the
 nonpolar incidences used by the signed homology comparison. -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option maxHeartbeats 2200000
+set_option maxRecDepth 4096
+set_option synthInstance.maxHeartbeats 240000
+set_option backward.isDefEq.respectTransparency false
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 
-open CategoryTheory CategoryTheory.Limits HomologicalComplex ColorCarrier ColorCarrier.RelativeDisks
-  ColorCarrier.SingularCone SingularChainComparison SupportedSingular SingularSubdivision.Realization
-open Function Set Filter Module Manifold Stress Incidence Incidence.OldRows ClosedIncidence
-open ColorCarrier.SingularCone SingularSubdivision
-open NormalHomologyCostalk LocalRelativeHomology
+open Set Function Filter Module Manifold Stress Incidence Incidence.OldRows ClosedIncidence
 open scoped ContDiff Topology BigOperators Classical InnerProductSpace
 
 open Bundle GlobalEmbedding.Paper CriticalEmbedding.Phase1
@@ -46,24 +48,27 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
 
-variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
   (ε : ℝ) {lo hi : ℝ} {f : M → ReferenceAmbient n} (x : M) (s : Icc lo hi)
   {J : Type} [Fintype J] (c : J → Frequency (n/20) →₀ ℂ)
 
 local notation "Nrm" => normalSpace (I := I₀) f
 local notation "Hold" => originalIntegerHeld (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-  (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
+  (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
 local notation "K" => (fun α : Torus (n/20) => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,α,s))))
-local notation "Rows" => (fun _ : Torus (n/20) => originalMaskedOptional (I := I₀) D raw z sf ds x)
+local notation "Rows" => (fun _ : Torus (n/20) => originalMaskedOptional (I := I₀) «D» raw z sf ds x)
 
 local notation "Pol" => (J → VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x →L[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)
 local notation "axis" => fundedTorusAxis n
-local notation "layout" => CoupledQuint.measuring pos D.name
-  (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
-local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
+local notation "layout" => CoupledQuint.measuring pos «D».name
+  (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
+local notation "base" => fun (x : M) (i : Fin («D».beforePulse+1)) => restoredScalarList pos axis z m «D».name ρ θ raw i x
 local notation "Sols" => solvedScalarFamily layout ds base ε
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
@@ -74,47 +79,47 @@ local notation "Marks" => ProjectiveMark (E := Nrm x) z.oldRows
 local notation "EnergyInc" => NonpolarIncidence (E := Nrm x) z.oldRows K Rows c R
 local notation "SmallInc" => {y : EnergyInc // Prod.snd (Prod.snd (Subtype.val y))=0}
 local notation "Bad" => exceptionalOriginalSet (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-  (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
+  (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
 
 local notation "IdP" => (ContinuousLinearMap.id ℝ Pol)
 
 local notation "SmallBad" => ({a : SphereFam | (Subtype.val a,(0:Pol))∈Bad IdP})
 local notation "LargeBad" => ({p : SphereFam×Pol | (Subtype.val (Prod.fst p),Prod.snd p)∈Bad IdP})
 
-local notation "SmallG" => prescribedSmallGood (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-    (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
-local notation "LargeG" => prescribedEnergyGood (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-    (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R IdP
+local notation "Compression" => fullEnergyCompression (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c
+local notation "SmallG" => ({a : SphereFam |
+  (∀ i, 3 ≤ Module.finrank ℝ ((energyColumnEquiv (V := Nrm x)).symm (a.val i)).range) ∧
+  ∀ angle : Torus (n/20), Surjective (Compression a.val (0 : Pol) angle)} : Set SphereFam)
+local notation "LargeG" => ({q : SphereFam × Pol |
+  (∀ i, 3 ≤ Module.finrank ℝ ((energyColumnEquiv (V := Nrm x)).symm (q.1.val i)).range) ∧
+  ∀ angle : Torus (n/20), Surjective (Compression q.1.val (IdP q.2) angle)} : Set (SphereFam × Pol))
 local notation "ZeroG" => ({v : LargeG | Prod.snd (Subtype.val v)=0})
 
-local notation "SmG" => ((Subtype.val : SmallBadᶜ → SphereFam) ⁻¹' SmallG)
-local notation "LgG" => ((Subtype.val : LargeBadᶜ → SphereFam×Pol) ⁻¹' LargeG)
-local notation "smallToBig" => deletedAmbientInclusion (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-    (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
+local notation "SmG" => ((Subtype.val : ↥((SmallBad)ᶜ : Set SphereFam) → SphereFam) ⁻¹' SmallG)
+local notation "LgG" => ((Subtype.val : ↥((LargeBad)ᶜ : Set (SphereFam × Pol)) → SphereFam×Pol) ⁻¹' LargeG)
 local notation "AtMark" => fullEnergyMarkedRoot (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-    (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c
-local notation "Compression" => fullEnergyCompression (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-    (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c
+    (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c
 
 local notation "BigJ" => ({y : EnergyInc | Prod.snd (Subtype.val y)∉Bad IdP})
 local notation "SmallJ" => ({y : SmallInc | Prod.snd (Subtype.val (Subtype.val y))∉Bad IdP})
-local notation "BigΔ" => (LgGᶜ)
-local notation "SmallΔ" => (SmGᶜ)
+local notation "BigΔ" => ((LgG)ᶜ : Set ↥((LargeBad)ᶜ : Set (SphereFam × Pol)))
+local notation "SmallΔ" => ((SmG)ᶜ : Set ↥((SmallBad)ᶜ : Set SphereFam))
 
 private theorem section_full (B : FourColumnFamily n (Nrm x)) (u : Pol) (μ : Marks) (Q : Old x) :
     sectionValue z.oldRows Rows c μ.val.1 B u Q =
-      originalFourierResidual (I := I₀) (M := M) (n := n) D raw z sf ds x (fun i => (energyColumnEquiv (V := Nrm x)).symm (B i)) μ.val.1 Q+
+      originalFourierResidual (I := I₀) (M := M) (n := n) «D» raw z sf ds x (fun i => (energyColumnEquiv (V := Nrm x)).symm (B i)) μ.val.1 Q+
         angularPolynomialValue c u μ.val.1 Q := by
   let T : OldLine n → FourEnergy →ₗ[ℝ] Nrm x := fun i => (energyColumnEquiv (V := Nrm x)).symm (B i)
   have restore : (fun i => fourEnergyColumns (T i))=B := funext fun i => (energyColumnEquiv (V := Nrm x)).apply_symm_apply _
-  have eq := original_sectionValue (f := f) D raw z sf ds x c μ.val.1 T u Q
+  have eq := original_sectionValue (f := f) «D» raw z sf ds x c μ.val.1 T u Q
   rwa [restore] at eq
 
-private theorem nonpolar_iff_root (p : LargeBadᶜ) (μ : Marks) :
+private theorem nonpolar_iff_root (p : ↥((LargeBad)ᶜ : Set (SphereFam × Pol))) (μ : Marks) :
     admissible z.oldRows K Rows c R (μ,p.val.1.val,p.val.2) ↔ AtMark p.val.1.val p.val.2 μ := by
-  have rank := (not_exceptional_energy (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R p.val.1 p.val.2 p.property).1
+  have rank := (not_exceptional_energy (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R p.val.1 p.val.2 p.property).1
   have reading (Q : Old x) := congrArg (fun v : Nrm x => μ.val.2.1 v)
-    (section_full (f := f) D raw z sf ds x c p.val.1.val p.val.2 μ Q)
+    (section_full (f := f) «D» raw z sf ds x c p.val.1.val p.val.2 μ Q)
   constructor
   · intro adm Q hQ
     exact (reading Q).symm.trans (adm.2 Q hQ)
@@ -133,11 +138,11 @@ private theorem nonpolar_iff_root (p : LargeBadᶜ) (μ : Marks) :
     · intro Q hQ
       exact (reading Q).trans (hit Q hQ)
 
-private theorem in_discriminant_iff (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) (p : LargeBadᶜ) :
+private theorem in_discriminant_iff (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) (p : ↥((LargeBad)ᶜ : Set (SphereFam × Pol))) :
     p∈BigΔ ↔ ∃ μ : Marks,AtMark p.val.1.val p.val.2 μ := by
-  have rank := (not_exceptional_energy (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R p.val.1 p.val.2 p.property).1
+  have rank := (not_exceptional_energy (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R p.val.1 p.val.2 p.property).1
   rw [fullEnergy_failure_iff (f := f) (lo := lo) (hi := hi) (code := code)
-    D raw z m ρ sf θ d ds δ C ε x s c basis p.val.1.val p.val.2]
+    «D» raw z m ρ sf θ d ds δ C ε x s c basis p.val.1.val p.val.2]
   change ¬(allFourRankThree p.val.1.val ∧ ∀ ang,Surjective (Compression p.val.1.val p.val.2 ang)) ↔ _
   classical
   constructor
@@ -152,9 +157,9 @@ theorem energyMarkGraph_closed
     (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
       (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
     (κ : ℝ) (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-      (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
+      (code := code) «D» raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
-    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
+    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sols)
     (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) :
     IsClosed {q : (SphereFam×Pol)×Marks | AtMark q.1.1.val q.1.2 q.2} := by
   apply isOpen_compl_iff.mp
@@ -177,8 +182,8 @@ theorem energyMarkGraph_closed
   have cp : ContinuousAt pull ((a,u),μ) :=
     (chartAt.prodMk poly.continuousAt).prodMk continuous_snd.continuousAt
   have ce : pull ((a,u),μ)=((0,u),μ) := by simp only [pull,back]
-  have closed := fullEnergyRootGraph_closed (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R a basis metric κ frames hR hf hsol
-  have notHit : ((0,u),μ)∉fullEnergyRootGraph (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R a := by
+  have closed := fullEnergyRootGraph_closed (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R a basis metric κ frames hR hf hsol
+  have notHit : ((0,u),μ)∉fullEnergyRootGraph (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R a := by
     simpa only [fullEnergyRootGraph,mem_setOf_eq,energyHemisphere_zero R hR] using miss
   have inv : Tendsto pull (𝓝 ((a,u),μ)) (𝓝 ((0,u),μ)) := by simpa only [ce] using cp.tendsto
   have inside : ∀ᶠ q : (SphereFam×Pol)×Marks in 𝓝 ((a,u),μ), q.1.1∈e.target :=
@@ -189,21 +194,21 @@ theorem energyMarkGraph_closed
   rwa [eq] at hq
 
 def discriminantMark (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) (p : BigΔ) : Marks :=
-  ((in_discriminant_iff (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R basis p.val).mp p.property).choose
+  ((in_discriminant_iff (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R basis p.val).mp p.property).choose
 
 theorem mark_is_root (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) (p : BigΔ) :
-    AtMark p.val.val.1.val p.val.val.2 (discriminantMark (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R basis p) :=
-  ((in_discriminant_iff (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R basis p.val).mp p.property).choose_spec
+    AtMark p.val.val.1.val p.val.val.2 (discriminantMark (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R basis p) :=
+  ((in_discriminant_iff (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R basis p.val).mp p.property).choose_spec
 
 theorem mark_unique (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) (p : BigΔ) (μ : Marks)
     (root : AtMark p.val.val.1.val p.val.val.2 μ) :
-    μ=discriminantMark (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R basis p :=
-  fullEnergy_root_singleton (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R p.val.val.1 basis p.val.val.2
-    p.val.property _ (mark_is_root (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R basis p) μ root
+    μ=discriminantMark (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R basis p :=
+  fullEnergy_root_singleton (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R p.val.val.1 basis p.val.val.2
+    p.val.property _ (mark_is_root (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R basis p) μ root
 
 theorem mark_continuous (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x))
     (closed : IsClosed {q : (SphereFam×Pol)×Marks | AtMark q.1.1.val q.1.2 q.2}) :
-    Continuous (discriminantMark (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R basis) := by
+    Continuous (discriminantMark (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R basis) := by
   let graph : Set (BigΔ × Marks) := {p | AtMark p.1.val.val.1.val p.1.val.val.2 p.2}
   have params : Continuous (fun p : BigΔ => p.val.val) :=
     continuous_subtype_val.comp continuous_subtype_val
@@ -212,16 +217,16 @@ theorem mark_continuous (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x))
   have closedGraph : IsClosed graph := closed.preimage forget
   rw [continuous_iff_isClosed]
   intro Z hZ
-  have eq : discriminantMark (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R basis ⁻¹' Z =
+  have eq : discriminantMark (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R basis ⁻¹' Z =
       Prod.fst '' (graph ∩ Prod.snd ⁻¹' Z) := by
     ext p
     constructor
     · intro hp
-      exact ⟨(p,_),⟨mark_is_root (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R basis p,hp⟩,rfl⟩
+      exact ⟨(p,_),⟨mark_is_root (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R basis p,hp⟩,rfl⟩
     · rintro ⟨⟨p',μ⟩,⟨hit,hz⟩,heq⟩
       change p'=p at heq
       subst p
-      exact mark_unique (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R basis p' μ hit ▸ hz
+      exact mark_unique (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R basis p' μ hit ▸ hz
   rw [eq]
   exact isClosedMap_fst_of_compactSpace _ (closedGraph.inter (hZ.preimage continuous_snd))
 
@@ -233,19 +238,19 @@ theorem retained_discriminants_closed
       (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
     (inj : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (κ : ℝ)
     (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-      (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
+      (code := code) «D» raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
-    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols) :
+    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sols) :
     IsClosed SmallΔ ∧ IsClosed BigΔ := by
   let basis : Module.Basis (Fin (n-1)) ℝ (Nrm x) := Module.finBasisOfFinrankEq ℝ (Nrm x)
     (referenceHorizontalNormal_finrank (I := I₀) f (by simp [CriticalEmbedding.E]) x inj)
-  let graph : Set (LargeBadᶜ × Marks) := {p | AtMark p.1.val.1.val p.1.val.2 p.2}
+  let graph : Set (↥((LargeBad)ᶜ : Set (SphereFam × Pol)) × Marks) := {p | AtMark p.1.val.1.val p.1.val.2 p.2}
   have closed : IsClosed graph :=
-    (energyMarkGraph_closed (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R metric κ frames hR hf hsol basis).preimage
+    (energyMarkGraph_closed (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R metric κ frames hR hf hsol basis).preimage
       ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
   have eq : BigΔ=Prod.fst '' graph := by
     ext p
-    rw [in_discriminant_iff (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R basis]
+    rw [in_discriminant_iff (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R basis]
     constructor
     · rintro ⟨μ,root⟩
       exact ⟨(p,μ),root,rfl⟩
@@ -256,7 +261,9 @@ theorem retained_discriminants_closed
   have large : IsClosed BigΔ := by
     rw [eq]
     exact isClosedMap_fst_of_compactSpace _ closed
-  exact ⟨large.preimage (smallToBig).hom.continuous,large⟩
+  have incl : Continuous (fun a : ↥((SmallBad)ᶜ : Set SphereFam) => (⟨(a.val,0),a.property⟩ : ↥((LargeBad)ᶜ : Set (SphereFam × Pol)))) :=
+    (continuous_subtype_val.prodMk continuous_const).subtype_mk _
+  exact ⟨large.preimage incl,large⟩
 
 /-- The original projection identifies the retained nonpolar incidence
 with the entire discriminant, using the same energy and polynomial. -/
@@ -264,33 +271,33 @@ def retainedEnergyDiscriminantEquiv
     (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
       (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
     (κ : ℝ) (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-      (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
+      (code := code) «D» raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
-    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
+    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sols)
     (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) : BigJ ≃ₜ BigΔ := by
-  let pr (p : BigJ) : LargeBadᶜ := ⟨incidenceEnergyParameter (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R p.val,p.property⟩
-  have cpr : Continuous pr := ((incidenceEnergyParameter_continuous (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R).comp
+  let pr (p : BigJ) : ↥((LargeBad)ᶜ : Set (SphereFam × Pol)) := ⟨incidenceEnergyParameter (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R p.val,p.property⟩
+  have cpr : Continuous pr := ((incidenceEnergyParameter_continuous (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R).comp
     continuous_subtype_val).subtype_mk _
   have recorded (p : BigJ) : AtMark (pr p).val.1.val (pr p).val.2 p.val.val.1 :=
     (nonpolar_iff_root (f := f) (lo := lo) (hi := hi) (code := code)
-      D raw z m ρ sf θ d ds δ C ε x s c R (pr p) p.val.val.1).mp p.val.property
+      «D» raw z m ρ sf θ d ds δ C ε x s c R (pr p) p.val.val.1).mp p.val.property
   let forward (p : BigJ) : BigΔ := ⟨pr p,
     (in_discriminant_iff (f := f) (lo := lo) (hi := hi) (code := code)
-      D raw z m ρ sf θ d ds δ C ε x s c R basis (pr p)).mpr ⟨p.val.val.1,recorded p⟩⟩
-  let μ : BigΔ → Marks := discriminantMark (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R basis
+      «D» raw z m ρ sf θ d ds δ C ε x s c R basis (pr p)).mpr ⟨p.val.val.1,recorded p⟩⟩
+  let μ : BigΔ → Marks := discriminantMark (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R basis
   have mu (p : BigΔ) : AtMark p.val.val.1.val p.val.val.2 (μ p) :=
-    mark_is_root (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R basis p
+    mark_is_root (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R basis p
   let back (p : BigΔ) : BigJ :=
     ⟨⟨(μ p,p.val.val.1.val,p.val.val.2),(nonpolar_iff_root (f := f) (lo := lo) (hi := hi) (code := code)
-      D raw z m ρ sf θ d ds δ C ε x s c R p.val (μ p)).mpr (mu p)⟩,p.val.property⟩
-  have cm := mark_continuous (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R basis
-    (energyMarkGraph_closed (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R metric κ frames hR hf hsol basis)
+      «D» raw z m ρ sf θ d ds δ C ε x s c R p.val (μ p)).mpr (mu p)⟩,p.val.property⟩
+  have cm := mark_continuous (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R basis
+    (energyMarkGraph_closed (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R metric κ frames hR hf hsol basis)
   refine ⟨⟨forward,back,?_,?_⟩,cpr.subtype_mk _,?_⟩
   · intro p
     apply Subtype.ext
     apply Subtype.ext
     refine Prod.ext ?_ rfl
-    exact (mark_unique (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R basis (forward p) p.val.val.1
+    exact (mark_unique (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R basis (forward p) p.val.val.1
       (recorded p)).symm
   · intro p
     rfl
@@ -302,7 +309,7 @@ def retainedEnergyDiscriminantEquiv
 def retainedIncidenceInclusion (p : SmallJ) : BigJ := ⟨p.val.val,p.property⟩
 
 /-- Inclusion on the actual discriminants. -/
-def retainedDiscriminantInclusion (p : SmallΔ) : BigΔ := ⟨smallToBig p.val,p.property⟩
+def retainedDiscriminantInclusion (p : SmallΔ) : BigΔ := ⟨⟨(p.val.val,0),p.val.property⟩,p.property⟩
 
 private def smallJReorder : SmallJ ≃ₜ {y : BigJ // y.val.val.2.2=0} where
   toFun p := ⟨⟨p.val.val,p.property⟩,p.val.property⟩
@@ -313,7 +320,7 @@ private def smallJReorder : SmallJ ≃ₜ {y : BigJ // y.val.val.2.2=0} where
   continuous_invFun := ((continuous_subtype_val.comp continuous_subtype_val).subtype_mk _).subtype_mk _
 
 private def smallΔReorder : SmallΔ ≃ₜ {p : BigΔ // p.val.val.2=0} where
-  toFun p := ⟨retainedDiscriminantInclusion (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R p,rfl⟩
+  toFun p := ⟨retainedDiscriminantInclusion (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R p,rfl⟩
   invFun p := by
     have keep := p.val.val.property
     have miss := p.val.property
@@ -346,24 +353,35 @@ theorem retained_discriminant_square
     (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
       (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
     (κ : ℝ) (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-      (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
+      (code := code) «D» raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
-    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
+    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sols)
     (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) :
     ∃ (e : SmallJ ≃ₜ SmallΔ) (large : BigJ ≃ₜ BigΔ),
-      (∀ y,(large y).val.val=incidenceEnergyParameter (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R y.val) ∧
+      (∀ y,(large y).val.val=incidenceEnergyParameter (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R y.val) ∧
       (∀ y,(e y).val.val.val=y.val.val.val.2.1) ∧
-      ∀ y,large (retainedIncidenceInclusion (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R y)=
-        retainedDiscriminantInclusion (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R (e y) := by
-  let largeEquiv := retainedEnergyDiscriminantEquiv (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
+      ∀ y,large (retainedIncidenceInclusion (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R y)=
+        retainedDiscriminantInclusion (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R (e y) := by
+  let largeEquiv := retainedEnergyDiscriminantEquiv (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
     metric κ frames hR hf hsol basis
   have slice (y : BigJ) : y.val.val.2.2=0 ↔ (largeEquiv y).val.val.2=0 := Iff.rfl
   let f₀ := restrictHomeomorph largeEquiv {y : BigJ | y.val.val.2.2=0} {p : BigΔ | p.val.val.2=0} slice
-  let e := ((smallJReorder (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R).trans f₀).trans
-    (smallΔReorder (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R).symm
+  let e := ((smallJReorder (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R).trans f₀).trans
+    (smallΔReorder (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R).symm
   refine ⟨e,largeEquiv,fun _ => rfl,fun _ => rfl,?_⟩
   intro y
   exact Subtype.ext (Subtype.ext (Prod.ext rfl y.val.property))
+
+#print axioms energyMarkGraph_closed
+#print axioms discriminantMark
+#print axioms mark_is_root
+#print axioms mark_unique
+#print axioms mark_continuous
+#print axioms retained_discriminants_closed
+#print axioms retainedEnergyDiscriminantEquiv
+#print axioms retainedIncidenceInclusion
+#print axioms retainedDiscriminantInclusion
+#print axioms retained_discriminant_square
 
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 
