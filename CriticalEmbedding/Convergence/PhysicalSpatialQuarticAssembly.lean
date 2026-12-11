@@ -56,10 +56,10 @@ def spatialFeedbackPrices (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Bas
     cost.primaryCount.coefficient
 
 section Stages
-variable (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J ℝ (StrongDual ℝ X)) (u : Module.Basis J ℝ F)
-  (site : Site) (phase : Key → M → ℝ) (wave : Key → ℝ) (r m : ℕ)
+variable (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J ℝ (StrongDual ℝ (E n))) (u : Module.Basis J ℝ F)
+  (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (phase : Key → M → ℝ) (wave : Key → ℝ) (r m : ℕ)
   (inverse : Fin 3 → MixedInverseRates) (kernel : Fin 3 → MaterialGridKernelCosts) (rawCost : NativeGridSeedCosts)
-  (o : «ι» → X) (b : Pos) (box : Finset (Fin n → ℤ))
+  (o : «ι» → (E n)) (b : Pos) (box : Finset (Fin n → ℤ))
 local notation "L" => site.withMaterialPhases phase wave
 local notation "d" => nativeGridFeedbackDepth n r
 local notation "rates" => (fun i : Fin 3 ↦ MaterialGridKernelCosts.rates u (inverse i))
@@ -69,7 +69,7 @@ local notation "win" => (⟨site.window,site.closed,site.inside⟩ : MixedPriceG
 local notation "P" => pricedGridParameters (κ := Key) (q := q) j β u site.atlas win r m rates rawCost
 local notation "c" => prepaidGridRates (κ := Key) («ι» := «ι») (q := q) (M := M) j β u r m d buf Q (nativeGridCountRate «ι» n) P
 local notation "I" => (Finset.univ ×ˢ box : Finset («ι» × (Fin n → ℤ)))
-variable (U : Weight) (cover : MixedPrimaryCover L U)
+variable (U : MixedPhysicalWeight (ℕ ⊕ ℕ) n M) (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) U)
 local notation "stage" => (fun (i : Fin 3) (V Z : Weight) ↦ MixedStageInput (Cut := I) (q := q)
   j β u L (buf i) (c i) (quarticFeedbackBase m d i) d U V Z i cover)
 local notation "receipt" => MaterialGridReturn j β u site phase wave r m rates rawCost box U cover
@@ -286,19 +286,19 @@ theorem reached_quartic_components_of_spatial_history
 section FiniteLaw
 variable {Θ Param I₀ : Type*} [MetricSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [BorelSpace Θ]
   [NormedAddCommGroup Param] [NormedSpace ℝ Param] [FiniteDimensional ℝ Param] [Fintype I₀]
-variable (A : GrowingPrimaryMenu I₀ Param n) (site : Site) (ν : ℝ) (hν : 0 ≤ ν)
+variable (A : GrowingPrimaryMenu I₀ Param n) (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (ν : ℝ) (hν : 0 ≤ ν)
 local notation "ρ₀" => (⟨site.amplitude^ν, Real.rpow_pos_of_pos site.positive _⟩ : Pos)
-local notation "χ₀" => (fun y : X ↦ A.cutoff (site.amplitude^ν • y))
-variable (source : Θ → «ι») (center : Θ → X) (spatial : Θ → Pos) (parameter : Θ → Param)
-  (target : ∀ t, primaryCutoffBody χ₀ (center t) (spatial t) ⊆ (site.chart (source t)).target)
-  (window : ∀ t, (site.chart (source t)).symm '' primaryCutoffBody χ₀ (center t) (spatial t) ⊆ site.window (source t))
+local notation "χ₀" => (fun y : E n ↦ A.cutoff ((site.amplitude^ν : ℝ) • y))
+variable (source : Θ → «ι») (center : Θ → (E n)) (spatial : Θ → Pos) (parameter : Θ → Param)
+variable   (target : ∀ t, primaryCutoffBody (fun y : E n ↦ A.cutoff ((site.amplitude^ν : ℝ) • y)) (center t) (spatial t) ⊆ (site.chart (source t)).target)
+  (window : ∀ t, (site.chart (source t)).symm '' primaryCutoffBody (fun y : E n ↦ A.cutoff ((site.amplitude^ν : ℝ) • y)) (center t) (spatial t) ⊆ site.window (source t))
 local notation "origin₀" => (fun t ↦ A.material site (source t) (parameter t) (center t) (spatial t) ρ₀ (target t) (window t))
 variable {radius : ℝ} (cells : MeanSamplingCells Θ radius) (law : Measure Θ) [IsFiniteMeasure law]
   (pick : Fin cells.count → Θ) (intensity : Θ → ℝ) (phase : Key → M → ℝ) (wave : Key → ℝ)
 local notation "L₀" => site.withMaterialPhases phase wave
 local notation "wave₀" => (fun i : Fin cells.count ↦ ((spatial (pick i)):ℝ)^2)
 local notation "G₀" => ((FixedGaussianMaterial.family origin₀).reweight intensity)
-variable (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J ℝ (StrongDual ℝ X)) (u : Module.Basis J ℝ F)
+variable (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J ℝ (StrongDual ℝ (E n))) (u : Module.Basis J ℝ F)
 variable (r m : ℕ) (inverse : Fin 3 → MixedInverseRates) (kernel : Fin 3 → MaterialGridKernelCosts) (cost : NativeGridSeedCosts)
   (count : ForcingSeedRate) (atom freq : ℝ≥0)
 local notation "d₀" => nativeGridFeedbackDepth n r
@@ -313,12 +313,9 @@ local notation "c₀" => prepaidGridRates (κ := Key) («ι» := «ι») (q := q
 local notation "book₀" => prepaidGridBook (κ := Key) («ι» := «ι») (q := q) (M := M) j β u m d₀ buf₀ Q₀ (nativeGridCountRate «ι» n)
 local notation "f₀" => commonMaterialMeshFraction j β u inverse kernel raw₀ site.atlas
 local notation "limit₀" => commonMaterialGridCap (κ := Key) (q := q) j β u inverse kernel raw₀ site.atlas win₀ r m
-variable {K₀ E₀ : ℝ} (primary : SampledPrimaryCosts cells law pick G₀ wave₀ L₀ m d₀ K₀ E₀)
-local notation "components₀" => primary.components cells law pick G₀ wave₀
-local notation "U₀" => (components₀).selected
-variable (cover : MixedPrimaryCover L₀ U₀)
-variable {B : ℕ → TransferBlock} {metric : ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)}
-  {Fstar : M → Y} {σ : ℝ} {p : PhysicalIterationState (n := n) (M := M)}
+
+variable {B : ℕ → TransferBlock} {metric : ContMDiffRiemannianMetric 𝓘(ℝ,E n) ∞ (E n) (TangentSpace 𝓘(ℝ,E n) : M → Type _)}
+  {Fstar : M → (E (criticalDim n))} {σ : ℝ} {p : PhysicalIterationState (n := n) (M := M)}
 
 include hν in
 /-- Buy the three successive solves from one reached standard state
@@ -327,6 +324,8 @@ operator and its primary coefficient bounds are those of this law
 and its cell representatives. The actual lattice cover provides its
 count and overlap loss. No probability mass conversion is used. -/
 theorem PhysicalIterationStandard.exists_spatial_quartic_of_finite_law
+    {K₀ E₀ : ℝ} (primary : SampledPrimaryCosts cells law pick G₀ wave₀ L₀ m d₀ K₀ E₀)
+    (cover : MixedPrimaryCover L₀ ((primary.components cells law pick G₀ wave₀).selected))
     (std : PhysicalIterationStandard site.atlas site.center site.scale site.smallScale B metric Fstar σ r p)
     (same : site.amplitude = p.amplitude) (exp : (B r).ε = blockExponent r/2048)
     (cap : site.amplitude ≤ limit₀) (width : site.exponent = blockExponent r+2*(P₀).β)
@@ -347,9 +346,9 @@ theorem PhysicalIterationStandard.exists_spatial_quartic_of_finite_law
       ∀ o : «ι» → X, ∃ box : Finset (Fin n → ℤ), ∃ stencil : ∀ a z, z ∈ tsupport (site.atlas.part a) →
         gridCardinalStencil (nativeChart (site.chart a) (o a) b z) ⊆ box,
       (∀ z, ((physicalGridPartition site.atlas site.center site.scale o b box stencil).fintsupport z).card ≤ Fintype.card «ι»*2^n) ∧
-      (CommonGridPrimitiveStages (q := q) j β u inverse kernel raw₀ site phase wave r m o b box U₀ cover →
-        ∃ H : SpatialQuarticHistory (q := q) j β u site phase wave r m inverse raw₀ box U₀ cover,
-          let pack := H.family j β u site phase wave r m inverse raw₀ box U₀ cover
+      (CommonGridPrimitiveStages (q := q) j β u inverse kernel raw₀ site phase wave r m o b box ((primary.components cells law pick G₀ wave₀).selected) cover →
+        ∃ H : SpatialQuarticHistory (q := q) j β u site phase wave r m inverse raw₀ box ((primary.components cells law pick G₀ wave₀).selected) cover,
+          let pack := H.family j β u site phase wave r m inverse raw₀ box ((primary.components cells law pick G₀ wave₀).selected) cover
           pack.field 0 = (cells.weightField law pick G₀ wave₀).field ∧
           ∀ a z, z ∈ (L₀).obs a → Nonempty (QuarticPacketPrices pack (L₀).demand (L₀).reference
             ((L₀).chart a) z block m (Real.sqrt site.amplitude) (L₀).σ site.amplitude (L₀).δ)) := by
@@ -363,24 +362,24 @@ theorem PhysicalIterationStandard.exists_spatial_quartic_of_finite_law
   have first (i : Fin 3) (y : ℝ) (hy : y = blockExponent r ∨ y = blockExponent r+2*(P₀).β)
       (a : «ι») (z : X) (hz : z ∈ (L₀).obs a) :
       let v : Pos := ⟨Real.sqrt (site.amplitude^y), Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
-      (L₀).observedVelocityWindow U₀ a (quarticFeedbackSourceOrder m d₀ i) v ((book₀).2 0) ((P₀).β+(P₀).η) 0 z :=
+      (L₀).observedVelocityWindow ((primary.components cells law pick G₀ wave₀).selected) a (quarticFeedbackSourceOrder m d₀ i) v ((book₀).2 0) ((P₀).β+(P₀).η) 0 z :=
     A.window_of_cover site ν hν source center spatial parameter target window cells law pick intensity phase wave primary
       cover owner bodies letters waves ord₀ _ (quarticFeedbackSourceOrder_le m d₀ i)
       (blockExponent r) (P₀).β (P₀).η (blockExponent_pos r).le (P₀).beta_pos.le (P₀).eta_pos.le x radii bands y hy
       membership count atom freq _ many loss mass frequency (returnedVelocityAtlasBudget_covers L₀ m d₀ i) a z hz
   have limits := commonMaterialGridCap_spec (κ := Key) (q := q) j β u inverse kernel raw₀ site.atlas win₀ r m
   have build (V Z : Weight) (i : Fin 3)
-      (M₀ : CommonGridMaterialData (q := q) j β u inverse kernel raw₀ site phase wave r m o b box U₀ cover V Z i) :=
-    CommonGridMaterialData.install j β u inverse kernel raw₀ site phase wave r m o b box U₀ cover V Z i M₀ stencil (purchase i)
+      (M₀ : CommonGridMaterialData (q := q) j β u inverse kernel raw₀ site phase wave r m o b box ((primary.components cells law pick G₀ wave₀).selected) cover V Z i) :=
+    CommonGridMaterialData.install j β u inverse kernel raw₀ site phase wave r m o b box ((primary.components cells law pick G₀ wave₀).selected) cover V Z i M₀ stencil (purchase i)
   obtain ⟨s,hs,t,ht,v,hv⟩ := exists_selected_material_grid_history j β u site phase wave r m rates₀ raw₀ o b box
-    stencil U₀ cover small fit width (cap.trans limits.2.2.2) many loss carried first
+    stencil ((primary.components cells law pick G₀ wave₀).selected) cover small fit width (cap.trans limits.2.2.2) many loss carried first
     (build _ _ _ «D».first) (fun h hh ↦ («D».second h hh).map (build _ _ _))
     (fun h k hh hk ↦ («D».third h k hh hk).map (build _ _ _))
-  let H : SpatialQuarticHistory (q := q) j β u site phase wave r m inverse raw₀ box U₀ cover := ⟨s,hs,t,ht,v,hv⟩
-  obtain ⟨W,chosen,price⟩ := QuarticComponentSolve.exists_weight (components₀).componentSolve
-  have samePrimary : W = (U₀).weight := chosen
+  let H : SpatialQuarticHistory (q := q) j β u site phase wave r m inverse raw₀ box ((primary.components cells law pick G₀ wave₀).selected) cover := ⟨s,hs,t,ht,v,hv⟩
+  obtain ⟨W,chosen,price⟩ := QuarticComponentSolve.exists_weight ((primary.components cells law pick G₀ wave₀)).componentSolve
+  have samePrimary : W = (((primary.components cells law pick G₀ wave₀).selected)).weight := chosen
   subst W
-  exact ⟨H,rfl,quarticPackets_of_prepaid_grid_history j β u site phase wave r m rates₀ raw₀ box U₀ cover
+  exact ⟨H,rfl,quarticPackets_of_prepaid_grid_history j β u site phase wave r m rates₀ raw₀ box ((primary.components cells law pick G₀ wave₀).selected) cover
     s t v block K₀ E₀ price many budget⟩
 
 end FiniteLaw
@@ -423,7 +422,7 @@ theorem spatialPrimary_atom_intensity {h δ : ℝ} (positive : 0 < h) (small : h
       (atom:ℝ)^2 := by
   intro p
   have hspace : 0 ≤ h^((n:ℝ)*δ) := Real.rpow_nonneg positive.le _
-  have one := Real.rpow_le_one positive.le small (mul_nonneg (Nat.cast_nonneg _) hd)
+  have one : h ^ ((n : ℝ) * δ) ≤ 1 := Real.rpow_le_one positive.le small (mul_nonneg (Nat.cast_nonneg n) hd)
   have weight : (R p.1).weight p.2 ≤ 1 :=
     (Finset.single_le_sum (f := (R p.1).weight) (fun j _ ↦ ((R p.1).positive j).le) (Finset.mem_univ p.2)).trans_eq (R p.1).total
   rw [spatialPrimary_cell_weight R _ (fun _ ↦ hspace)]
@@ -433,14 +432,14 @@ theorem spatialPrimary_atom_intensity {h δ : ℝ} (positive : 0 < h) (small : h
   exact (mul_le_mul_of_nonneg_left (cap p.1 p.2) (mul_nonneg hspace ((R p.1).positive p.2).le)).trans
     (mul_le_of_le_one_left (sq_nonneg _) scalar)
 
-variable (A : GrowingPrimaryMenu I₁ Param n) (site : Site) (ν δ : ℝ)
+variable (A : GrowingPrimaryMenu I₁ Param n) (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (ν δ : ℝ)
 local notation "ρ₁" => (⟨site.amplitude^ν, Real.rpow_pos_of_pos site.positive _⟩ : Pos)
 local notation "space₁" => (fun _ : C ↦ site.amplitude^((n:ℝ)*δ))
-local notation "χ₁" => (fun y : X ↦ A.cutoff (site.amplitude^ν • y))
-variable (source : C → «ι») (center : C → X) (radius : C → Pos) (param : C → Θ → Param)
+local notation "χ₁" => (fun y : E n ↦ A.cutoff ((site.amplitude^ν : ℝ) • y))
+variable (source : C → «ι») (center : C → (E n)) (radius : C → Pos) (param : C → Θ → Param)
 local notation "body₁" => (fun c : C ↦ primaryCutoffBody χ₁ (center c) (radius c))
-variable (target : ∀ c, body₁ c ⊆ (site.chart (source c)).target)
-  (window : ∀ c, (site.chart (source c)).symm '' body₁ c ⊆ site.window (source c))
+variable (target : ∀ c, primaryCutoffBody (fun y : E n ↦ A.cutoff ((site.amplitude^ν : ℝ) • y)) (center c) (radius c) ⊆ (site.chart (source c)).target)
+  (window : ∀ c, (site.chart (source c)).symm '' primaryCutoffBody (fun y : E n ↦ A.cutoff ((site.amplitude^ν : ℝ) • y)) (center c) (radius c) ⊆ site.window (source c))
 local notation "D₁" => (fun (c : C) (θ : Θ) ↦ A.material site (source c) (param c θ) (center c) (radius c) ρ₁ (target c) (window c))
 variable (intensity : C → Θ → ℝ) (other : Key → M → ℝ) (oldWave : Key → ℝ)
 local notation "G₁" => (fun c : C ↦ (FixedGaussianMaterial.family (D₁ c)).reweight (intensity c))
@@ -453,7 +452,7 @@ local notation "node₁" => (fun i : Fin K₁ ↦ (R (index₁ i).1).node (index
 local notation "letters₁" => spatialPrimaryRegister (fun i : Fin K₁ ↦ (D₁ (index₁ i).1 (node₁ i)).extension.phase) other
 local notation "waves₁" => spatialPrimaryRegister chosenWave₁ oldWave
 local notation "L₁" => site.withMaterialPhases letters₁ waves₁
-variable (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J ℝ (StrongDual ℝ X)) (u : Module.Basis J ℝ F)
+variable (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J ℝ (StrongDual ℝ (E n))) (u : Module.Basis J ℝ F)
   (r m : ℕ) (inverse : Fin 3 → MixedInverseRates) (kernel : Fin 3 → MaterialGridKernelCosts) (cost : NativeGridSeedCosts)
   (haloPrice overlapLoss atom freq : ℝ≥0)
 local notation "d₁" => nativeGridFeedbackDepth n r
@@ -468,19 +467,17 @@ local notation "c₁" => prepaidGridRates (κ := Key) («ι» := «ι») (q := q
 local notation "τ₁" => (⟨(P₁).β+(P₁).η,add_nonneg (P₁).beta_pos.le (P₁).eta_pos.le⟩ : ℝ≥0)
 local notation "f₁" => commonMaterialMeshFraction j β u inverse kernel raw₁ site.atlas
 local notation "limit₁" => commonMaterialGridCap (κ := Key) (q := q) j β u inverse kernel raw₁ site.atlas win₁ r m
-variable {K₀ E₀ : ℝ} (primary : SampledPrimaryCosts cells₁ law₁ id rawField₁ chosenWave₁ L₁ m d₁ K₀ E₀)
-local notation "U₁" => (primary.components cells₁ law₁ id rawField₁ chosenWave₁).selected
-variable (tag : C → Tag) (owner : Tag → «ι») (owners : ∀ c, source c = owner (tag c))
-  (gridOrigin : Tag → X) (mesh : Tag → Pos) (latticeIndex : C → Fin n → ℤ)
-  (unique : Injective fun c ↦ (tag c,latticeIndex c))
-  (halo : ∀ c, ∀ y ∈ body₁ c, ∀ i, |(y-nativeGridCenter (gridOrigin (tag c)) (mesh (tag c)) (latticeIndex c)) i| ≤
-    (mesh (tag c):ℝ)*((haloPrice:ℝ)*site.amplitude^(-(overlapLoss:ℝ)*(τ₁:ℝ))))
 
-include owners unique halo in
 /-- The root spatial cover, specialized to the two true zero extensions
 and the same cutoff used by the growing Gaussian profiles. This does
 not require a global support assertion about a reconstructed quartic. -/
-def spatialGrowingPrimaryCover : MixedPrimaryCover L₁ U₁ := by
+def spatialGrowingPrimaryCover
+    {K₀ E₀ : ℝ} (primary : SampledPrimaryCosts cells₁ law₁ id rawField₁ chosenWave₁ L₁ m d₁ K₀ E₀)
+    (tag : C → Tag) (owner : Tag → «ι») (owners : ∀ c, source c = owner (tag c))
+    (gridOrigin : Tag → X) (mesh : Tag → Pos) (latticeIndex : C → Fin n → ℤ)
+    (unique : Injective fun c ↦ (tag c,latticeIndex c))
+    (halo : ∀ c, ∀ y ∈ body₁ c, ∀ i, |(y-nativeGridCenter (gridOrigin (tag c)) (mesh (tag c)) (latticeIndex c)) i| ≤
+        (mesh (tag c):ℝ)*((haloPrice:ℝ)*site.amplitude^(-(overlapLoss:ℝ)*(τ₁:ℝ)))) : MixedPrimaryCover L₁ ((primary.components cells₁ law₁ id rawField₁ chosenWave₁).selected) := by
   apply spatialPrimary_gridCover R space₁ (fun _ ↦ Real.rpow_nonneg site.positive.le _) G₁ width₁ L₁ m d₁ K₀ E₀ primary
     source body₁ tag owner owners gridOrigin mesh latticeIndex unique target _ _ haloPrice overlapLoss τ₁ site.positive site.small halo
   · intro c
@@ -494,16 +491,20 @@ def spatialGrowingPrimaryCover : MixedPrimaryCover L₁ U₁ := by
       Real.sqrt (intensity c ((R c).node a)) • «D».onManifold «D».nativeImag x = 0
     exact ⟨by rw [real,smul_zero],by rw [imag,smul_zero]⟩
 
-local notation "cover₁" => spatialGrowingPrimaryCover (q := q) R A site ν δ source center radius param target window
-  intensity other oldWave j β u r m inverse cost haloPrice overlapLoss atom freq primary tag owner owners gridOrigin mesh latticeIndex unique halo
-variable {B : ℕ → TransferBlock} {metric : ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)}
-  {Fstar : M → Y} {σ : ℝ} {p : PhysicalIterationState (n := n) (M := M)}
+variable {B : ℕ → TransferBlock} {metric : ContMDiffRiemannianMetric 𝓘(ℝ,E n) ∞ (E n) (TangentSpace 𝓘(ℝ,E n) : M → Type _)}
+  {Fstar : M → (E (criticalDim n))} {σ : ℝ} {p : PhysicalIterationState (n := n) (M := M)}
 
 /-- Use the actual spatial mass at each center and the actual angular
 rule at that center. The common nonlinear mesh is selected once for
 all three grades after the grid count and primary tariff. The weight
 one field is identified with the unnormalized center sum. -/
 theorem PhysicalIterationStandard.exists_spatial_lattice_quartic
+    {K₀ E₀ : ℝ} (primary : SampledPrimaryCosts cells₁ law₁ id rawField₁ chosenWave₁ L₁ m d₁ K₀ E₀)
+    (tag : C → Tag) (owner : Tag → «ι») (owners : ∀ c, source c = owner (tag c))
+    (gridOrigin : Tag → X) (mesh : Tag → Pos) (latticeIndex : C → Fin n → ℤ)
+    (unique : Injective fun c ↦ (tag c,latticeIndex c))
+    (halo : ∀ c, ∀ y ∈ body₁ c, ∀ i, |(y-nativeGridCenter (gridOrigin (tag c)) (mesh (tag c)) (latticeIndex c)) i| ≤
+        (mesh (tag c):ℝ)*((haloPrice:ℝ)*site.amplitude^(-(overlapLoss:ℝ)*(τ₁:ℝ))))
     (std : PhysicalIterationStandard site.atlas site.center site.scale site.smallScale B metric Fstar σ r p)
     (same : site.amplitude = p.amplitude) (exp : (B r).ε = blockExponent r/2048)
     (cap : site.amplitude ≤ limit₁) (width : site.exponent = blockExponent r+2*(P₁).β)
@@ -521,9 +522,12 @@ theorem PhysicalIterationStandard.exists_spatial_lattice_quartic
       ∀ o : «ι» → X, ∃ box : Finset (Fin n → ℤ), ∃ stencil : ∀ a z, z ∈ tsupport (site.atlas.part a) →
         gridCardinalStencil (nativeChart (site.chart a) (o a) b z) ⊆ box,
       (∀ z, ((physicalGridPartition site.atlas site.center site.scale o b box stencil).fintsupport z).card ≤ Fintype.card «ι»*2^n) ∧
-      (CommonGridPrimitiveStages (q := q) j β u inverse kernel raw₁ site letters₁ waves₁ r m o b box U₁ cover₁ →
-        ∃ H : SpatialQuarticHistory (q := q) j β u site letters₁ waves₁ r m inverse raw₁ box U₁ cover₁,
-          let pack := H.family j β u site letters₁ waves₁ r m inverse raw₁ box U₁ cover₁
+      (CommonGridPrimitiveStages (q := q) j β u inverse kernel raw₁ site letters₁ waves₁ r m o b box ((primary.components cells₁ law₁ id rawField₁ chosenWave₁).selected) (spatialGrowingPrimaryCover (q := q) R A site ν δ source center radius param target window
+          intensity other oldWave j β u r m inverse cost haloPrice overlapLoss atom freq primary tag owner owners gridOrigin mesh latticeIndex unique halo) →
+        ∃ H : SpatialQuarticHistory (q := q) j β u site letters₁ waves₁ r m inverse raw₁ box ((primary.components cells₁ law₁ id rawField₁ chosenWave₁).selected) (spatialGrowingPrimaryCover (q := q) R A site ν δ source center radius param target window
+          intensity other oldWave j β u r m inverse cost haloPrice overlapLoss atom freq primary tag owner owners gridOrigin mesh latticeIndex unique halo),
+          let pack := H.family j β u site letters₁ waves₁ r m inverse raw₁ box ((primary.components cells₁ law₁ id rawField₁ chosenWave₁).selected) (spatialGrowingPrimaryCover (q := q) R A site ν δ source center radius param target window
+          intensity other oldWave j β u r m inverse cost haloPrice overlapLoss atom freq primary tag owner owners gridOrigin mesh latticeIndex unique halo)
           pack.field 0 = ∑ c,Real.sqrt (space₁ c) • ((R c).weightField (G₁ c) (width₁ c)).field ∧
           ∀ a z, z ∈ (L₁).obs a → Nonempty (QuarticPacketPrices pack (L₁).demand (L₁).reference
             ((L₁).chart a) z block m (Real.sqrt site.amplitude) (L₁).σ site.amplitude (L₁).δ)) := by
@@ -533,11 +537,14 @@ theorem PhysicalIterationStandard.exists_spatial_lattice_quartic
   let rad := fun i : Fin K₁ ↦ radius (index₁ i).1
   let par := fun i : Fin K₁ ↦ param (index₁ i).1 (node₁ i)
   let strength := fun i : Fin K₁ ↦ intensity (index₁ i).1 (node₁ i)
-  have many : (cover₁).countRate ≤ (count₁).coefficient := le_rfl
-  have loss : ((cover₁).loss:ℝ) ≤ ((count₁).loss:ℝ)*((P₁).β+(P₁).η) := le_rfl
+  have many : ((spatialGrowingPrimaryCover (q := q) R A site ν δ source center radius param target window
+          intensity other oldWave j β u r m inverse cost haloPrice overlapLoss atom freq primary tag owner owners gridOrigin mesh latticeIndex unique halo)).countRate ≤ (count₁).coefficient := le_rfl
+  have loss : (((spatialGrowingPrimaryCover (q := q) R A site ν δ source center radius param target window
+          intensity other oldWave j β u r m inverse cost haloPrice overlapLoss atom freq primary tag owner owners gridOrigin mesh latticeIndex unique halo)).loss:ℝ) ≤ ((count₁).loss:ℝ)*((P₁).β+(P₁).η) := le_rfl
   obtain ⟨b,hb,all⟩ := PhysicalIterationStandard.exists_spatial_quartic_of_finite_law
     (q := q) A site ν hν s ctr rad par (fun i ↦ target (index₁ i).1) (fun i ↦ window (index₁ i).1)
-    cells₁ law₁ id strength letters₁ waves₁ j β u r m inverse kernel cost count₁ atom freq primary cover₁
+    cells₁ law₁ id strength letters₁ waves₁ j β u r m inverse kernel cost count₁ atom freq primary (spatialGrowingPrimaryCover (q := q) R A site ν δ source center radius param target window
+          intensity other oldWave j β u r m inverse cost haloPrice overlapLoss atom freq primary tag owner owners gridOrigin mesh latticeIndex unique halo)
     std same exp cap width carried (fun _ ↦ rfl) (fun _ ↦ rfl)
     (fun i ↦ spatialPrimaryRegister_hit _ _ i) (fun i ↦ spatialPrimaryRegister_hit _ _ i)
     (fun i ↦ x (index₁ i).1) (fun i ↦ radii _) (fun i ↦ bands _) (fun i ↦ members _ _)
@@ -619,7 +626,7 @@ def MaterialGridMeanData.of_spatialNormalSources
   have jets := materialGridMeanJets_of_normalSources (q := q) j β basis site phase wave r m rates raw i means
     «D».owner «D».rank «D».chart width «D».body «D».support «D».kernel «D».germ (fun _ _ ↦ «D».source)
     (fun l' hl' b z hz ↦ by
-      have eq : l' = l := Fin.ext (congrArg Fin.val (hl'.trans hl.symm))
+      have eq : l' = l := Fin.ext (congrArg (fun a : Fin 3 ↦ a.val) (hl'.trans hl.symm))
       subst l'
       exact «D».price b z hz)
   exact jets l hl
