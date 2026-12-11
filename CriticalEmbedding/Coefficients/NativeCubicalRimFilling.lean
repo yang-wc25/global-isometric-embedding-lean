@@ -183,10 +183,14 @@ private theorem fold_invariant {n : ℕ} [Nontrivial (Fin (n+1))] (i : Fin (n+1)
     rim_constant_face g hg i.succ v hv (fun p ep => quiet_fold_terminal i f h p (ep.symm ▸ hv))
   change ∏ j,rimFactor g hg j=∏ j,rimFactor f h j
   rw [split_prod i (rimFactor g hg),split_prod i (rimFactor f h)]
-  apply congrArg₂ (·*·)
-  · unfold rimFactor
-    rw [left,right,collapsed 0 (Or.inl rfl),collapsed 1 (Or.inr rfl)]
-    exact factor_pair i.val _ _ _ _
+  congr 1
+  · exact (congrArg₂ (· * ·)
+      (congrArg₂ (signFactor i.val) left right)
+      (congrArg₂ (signFactor (i.val+1)) (collapsed 0 (Or.inl rfl)) (collapsed 1 (Or.inr rfl)))).trans
+        (factor_pair i.val (rimClass f h i.castSucc 0 (Or.inl rfl))
+          (rimClass f h i.castSucc 1 (Or.inr rfl))
+          (rimClass f h i.succ 0 (Or.inl rfl))
+          (rimClass f h i.succ 1 (Or.inr rfl)))
   · exact Finset.prod_congr rfl (fun j _ => congrArg₂ (signFactor (passiveIndex i j).val)
       (rim_fold_passive i f h j _ (Or.inl rfl)) (rim_fold_passive i f h j _ (Or.inr rfl)))
 
@@ -239,7 +243,7 @@ private theorem quiet_fills {n : ℕ} [Nontrivial (Fin (n+1))] (f : RimMap (n+2)
       rw [unit,H.apply_one]
       exact congrArg f (eqFace _ _ unit)
   · have ru : u∈Cube.boundary (Fin (n+1)) := ⟨j,hj⟩
-    exact ((H.eq_fst (p.val 0) ru).trans ((rimLoop f h 0 0 (Or.inl rfl)).boundary u ru)).trans
+    exact ((H.eq_fst (p.val 0) ru).trans ((rimLoop f h 0 0 (Or.inl rfl)).property u ru)).trans
       (quiet p j.succ (by omega) hj).symm
 
 private theorem fold_fill_induction {n : ℕ} [Nontrivial (Fin (n+1))] (j : ℕ) (room : j≤n+1)
@@ -259,6 +263,7 @@ theorem fill_of_rimProduct_one (n : ℕ) (f : RimMap (n+3) X) (h : RimRidges f b
     ExtendsRim f := fold_fill_induction (n+2) le_rfl f h (by intro p a high; omega) one
 
 #print axioms fill_cube_of_null
+#print axioms null_of_filling
 #print axioms unfold_filling
 #print axioms fill_of_rimProduct_one
 
