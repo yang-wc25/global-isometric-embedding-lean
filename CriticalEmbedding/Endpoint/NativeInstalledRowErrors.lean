@@ -691,8 +691,6 @@ local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint
 variable {n d k : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M] [T2Space M]
   [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M] [CompactSpace M] {pos : 0<n}
   («D» : NativeInventory 𝓘(ℝ,Eu n) M n pos) {Ord : Type*} {Nmin : Fin 2 → ℕ}
-local notation "Ax" => Fin («D».beforePulse+1)
-local notation "Site" => RetainedSite n («D».beforePulse+1)
 local notation "Group" => DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))
 
 /-- Buy the actual remaining tangent one-forms before the post-pulse
@@ -704,13 +702,13 @@ theorem native_funded_covector_price {N : ℕ} {f : M → ReferenceAmbient n}
     (z : NativeInteger n pos Nmin) (choices : MasterChoices n) (raw : «D».Inputs → M → ℝ)
     (hr : ∀ i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (raw i)) (seed : UnitReferenceSeed (E:=Eu n) f)
     (hf : ContMDiff (IM n) 𝓘(ℝ,ReferenceAmbient n) ∞ f) (hi : ∀ x, Injective (mfderiv (IM n) 𝓘(ℝ,ReferenceAmbient n) f x))
-    (a : NormalCoefficientParameters n) (sf : OldLine n → M → ℝ) (dcut ds σ : Site → M → ℝ)
+    (a : NormalCoefficientParameters n) (sf : OldLine n → M → ℝ) (dcut ds σ : (RetainedSite n («D».beforePulse+1)) → M → ℝ)
     (hsf : ∀ j, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (sf j)) (hds : ∀ s, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (ds s))
     (hd : ∀ s, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (dcut s)) (marked : ∀ s, tsupport (dcut s)⊆interior {x | σ s x=1})
-    (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (V : Ax → Fin (colors n) → ℝ)
+    (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (V : (Fin («D».beforePulse+1)) → Fin (colors n) → ℝ)
     (R : Group → Set M) (ψ : (g : Group) → SmoothPartitionOfUnity (Fin 2) (IM n) M (R g)) (ε : ℝ)
-    (debit : SlowDebit.FourPartData Ord (OldLabel n) Ax (PublicMode n) Site (Eu n))
-    (φ : Ax → M → ℝ) (ph : ∀ i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (φ i))
+    (debit : SlowDebit.FourPartData Ord (OldLabel n) (Fin («D».beforePulse+1)) (PublicMode n) (RetainedSite n («D».beforePulse+1)) (Eu n))
+    (φ : (Fin («D».beforePulse+1)) → M → ℝ) (ph : ∀ i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (φ i))
     (recipe : Recipe M «D».beforePulse k) (cols : InitialColumns M N «D».beforePulse k) (F : M → Eu N)
     (valid : cols.Valid (n:=n) recipe F) (spare : ContMDiff (IM n) 𝓘(ℝ,Eu N) ∞ cols.spare)
     (weights : ∀ j, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (recipe.weight j))
@@ -736,7 +734,7 @@ theorem native_funded_covector_price {N : ℕ} {f : M → ReferenceAmbient n}
   let Place := ∀ x : Eu n, WithLp 2 (Eu («D».beforePulse+1) × normalSpace (I:=IM n) f (inv x)) →ₗᵢ[ℝ] Eu N
   by_cases available : Nonempty Place
   · let L₀ : Place := Classical.choice available
-    let zeroOne (c : ℝ) (i : Ax) (_ : Eu n) := if i=Fin.last «D».beforePulse then c else 1
+    let zeroOne (c : ℝ) (i : (Fin («D».beforePulse+1))) (_ : Eu n) := if i=Fin.last «D».beforePulse then c else 1
     let incl := fun x : Eu n => (normalSpace (I:=IM n) f (inv x)).subtypeₗᵢ
     have pull (g : M → ℝ) (h : ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ g) : ContDiffOn ℝ ∞ (g ∘ inv) U :=
       ((h.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas he)).contDiffOn).mono chart
@@ -778,7 +776,7 @@ the original signed tangent one-forms and the paid copy amplitudes. -/
 theorem native_installed_window_valid
     (z : NativeInteger n pos Nmin) (choices : MasterChoices n) (raw : «D».Inputs → M → ℝ)
     (hr : ∀ i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (raw i))
-    (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ) (dcut ds σ : Site → M → ℝ)
+    (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ) (dcut ds σ : (RetainedSite n («D».beforePulse+1)) → M → ℝ)
     (hsf : ∀ j, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (sf j)) (hds : ∀ s, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (ds s))
     (hd : ∀ s, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (dcut s))
     (outer : ∀ s, tsupport (dcut s)⊆interior {x | ds s x=1})
@@ -798,7 +796,7 @@ theorem native_installed_window_valid
     (e : OpenPartialHomeomorph M (Eu n)) (he : e∈IsManifold.maximalAtlas (IM n) ∞ M)
     (K U : Set (Eu n)) (compact : IsCompact K) (opened : IsOpen U) (seen : K⊆U) (chart : U⊆e.target)
     (source : TerminalFourierData (Register n) (OldLabel n) (PublicMode n) (Eu n) (fun x => normalSpace (I:=IM n) P (e.symm x)))
-    (debit : SlowDebit.FourPartData Ord (OldLabel n) Ax (PublicMode n) Site (Eu n))
+    (debit : SlowDebit.FourPartData Ord (OldLabel n) (Fin («D».beforePulse+1)) (PublicMode n) (RetainedSite n («D».beforePulse+1)) (Eu n))
     (J : ℕ) (rp : OldWidth) (pulseWidth : (rp:ℝ)≤1) :
     let inv := (e.symm : Eu n → M)
     let data := innerPulseRecipe «D» raw z choices ρ θ ds σ ε strength weights
