@@ -113,7 +113,9 @@ theorem freePacketTime_periodic (x : M) :
   intro t
   apply Subtype.ext
   change (Real.sqrt (pulseWeightSquare (fun i => w i x,t+2*Real.pi))-lo₄)/_ = _
-  rw [pulseWeightSquare_periodic _ t] <;> rfl
+  have h : pulseWeightSquare (fun i => w i x,t+2*Real.pi) =
+      pulseWeightSquare (fun i => w i x,t) := pulseWeightSquare_periodic (fun i => w i x) t
+  rw [h] <;> rfl
 
 variable (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
   (spray : SliceCoordinates.NativePhysicalSprayAt (n := n) (M := M) (pos := pos) (Nmin := Nmin)
@@ -200,7 +202,10 @@ theorem freeMaterialPacket_periodic (u : Model) (a : Fin (n/20) → ℝ) :
   have times : (fun x : M => τ (x,t+2*Real.pi))=fun x => τ (x,t) := funext fun x => freePacketTime_periodic w hw x t
   apply Prod.ext
   · change H (u,a,Real.sqrt (pulseWeightSquare (fun i => w i ((extChartAt IM c).symm u),t+2*Real.pi)))=_
-    rw [pulseWeightSquare_periodic _ t] <;> rfl
+    have h : pulseWeightSquare (fun i => w i ((extChartAt IM c).symm u),t+2*Real.pi) =
+        pulseWeightSquare (fun i => w i ((extChartAt IM c).symm u),t) :=
+      pulseWeightSquare_periodic (fun i => w i ((extChartAt IM c).symm u)) t
+    rw [h] <;> rfl
   · change (∑ l : OldLine n,(chartOptionalRow «D» raw z sf ds b c l (u,a,t+2*Real.pi)).smulRight
         (((Nrm ((extChartAt IM c).symm u)).subtypeL.comp (Col (fun x => τ (x,t+2*Real.pi)) l ((extChartAt IM c).symm u)))
           (integerEnergyValue z.oldRows (fun i => (a i:Real.Angle)) l)))=_
@@ -210,7 +215,7 @@ theorem freeMaterialPacket_periodic (u : Model) (a : Fin (n/20) → ℝ) :
 of the previous physical packet for every carrying graph. -/
 theorem freeMaterialPacket_on_history {N : ℕ} (data : Recipe M «D».beforePulse 4)
     (cols : InitialColumns M N «D».beforePulse 4) (F : M → CriticalEmbedding.E N) (st : State M N)
-    (valid : cols.Valid (n := n) data F) (carry : Carries (n := n) F st) (rp : Scale)
+    (valid : cols.Valid (n := n) data F) (carry : Carries (n := n) F st) (rp : Installation.FiniteInstallationFamily.Scale)
     (wEq : data.weight=w) (u : Model) (a : Fin (n/20) → ℝ) :
     let x := (extChartAt IM c).symm u
     let phase (y : M) := (rp:ℝ)⁻¹*data.pulsePhase y
@@ -227,14 +232,16 @@ theorem freeMaterialPacket_on_history {N : ℕ} (data : Recipe M «D».beforePul
     exact congrArg Subtype.val (congrFun (incomingPulseMark_eq_weights data cols F st valid carry rp bound) x)
   apply Prod.ext
   · exact congrArg (fun y : Icc lo₄ hi₄ => H (u,a,y.val)) eq.symm
-  · apply Finset.sum_congr rfl
+  · simp only [freeMaterialPacket, rotatedChartResidual]
+    apply Finset.sum_congr rfl
     intro l _
     have column : col (x,phase x) l = rotatedColumnAlong «D» raw z m ρ sf θ d ds ε δ C code (le_of_lt width) radius B
         spray decode t l x := by
       let mat (u : Pulse) := SliceCoordinates.electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code (le_of_lt width) radius B
         spray decode (fun _ => u) l x
       exact congrArg (fun u => (Nrm x).subtypeL.comp (mat u)) (congrArg (physicalPulseCoordinate width) eq.symm)
-    change (chartOptionalRow «D» raw z sf ds b c l (u,a,phase x)).smulRight (col (x,phase x) l _)=_
-    rw [column] <;> rfl
+    exact congrArg (fun e : FourEnergy →L[ℝ] Amb =>
+      (chartOptionalRow «D» raw z sf ds b c l (u,a,phase x)).smulRight
+        (e (integerEnergyValue z.oldRows (fun i => (a i : Real.Angle)) l))) column
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
