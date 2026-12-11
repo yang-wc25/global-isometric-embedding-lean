@@ -262,6 +262,8 @@ theorem rectangle_off (R : OriginalRectangle E Z good) (j : ℕ) (high : c<j) :
 
 local notation "E₀" => originalEntry τ good «π» same pos dim read anti h
 
+set_option diagnostics true in
+set_option maxHeartbeats 2000000 in
 /-- Only the equality of the two signed normal primitives on a nested
 edge must be checked in the coordinate atlas. All higher edges, faces
 and flags have their comparisons produced inside the original target. -/
@@ -271,8 +273,11 @@ def originalFiltration
       classOf (region τ good (Γ j)) c (atVertex (upperEdge τ good Γ E₀ ij) σ)=
         classOf (region τ good (Γ j)) c (atVertex (lowerEdge τ good Γ E₀ ij) σ)) :
     (r : ℕ) → Stage τ good Γ r (c+r) (parity r) := by
-  exact filtrationOfClasses τ good Γ square free E₀
-    (rectangle_off τ good «π» same pos dim) agree
+  have vanish (R : OriginalRectangle E Z good) (m : ℕ) (hm : c < m) :
+      IsZero (Group (region τ good (Γ R)) m) :=
+    rectangle_off (X := X) (E := E) (Z := Z) (c := c) τ good «π» same pos dim R m hm
+  exact filtrationOfClasses (X := X) (M := TopCat.of E) (I := OriginalRectangle E Z good)
+    (c := c) τ good Γ square free E₀ vanish agree
 
 end Geometry
 
