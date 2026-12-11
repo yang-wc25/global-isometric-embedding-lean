@@ -5179,13 +5179,211 @@ theorem ReachedGaussianTarget.densityRead_spec (order k:ℕ) (C:ℝ) (i:↥E₀.
   rw [geo.extendedSelected_same k C _ z,H₁.same i z.property]
   rfl
 
-/-- Positivity of the zeroth density for the already fixed scalar C
-buys a positive width for its full finite intensity history. -/
-theorem ReachedGaussianPartition.sharedTargets_positive_of_initial (order : ℕ) (C : ℝ) :
+/-- The window is evaluated at the sampling center, before differentiating
+the density in that center. -/
+def ReachedGaussianPartition.centerWeight (i : ↥E₀.labels) : Model → ℝ :=
+  fun z => (materialChartPart (chartOf i.val) (E₀.amplitude R i) z)^2
+
+theorem ReachedGaussianPartition.centerWeight_smooth (i : ↥E₀.labels) :
+    ContDiff ℝ ∞ (E₀.centerWeight R i) :=
+  ((E₀.amplitude_data R).2.2.1 i).1.pow 2
+
+theorem ReachedGaussianPartition.centerWeight_support (i : ↥E₀.labels) :
+    tsupport (E₀.centerWeight R i) ⊆
+      tsupport (materialChartPart (chartOf i.val) (E₀.amplitude R i)) := by
+  apply closure_mono
+  intro x hx
+  change materialChartPart (chartOf i.val) (E₀.amplitude R i) x ≠ 0
+  change (materialChartPart (chartOf i.val) (E₀.amplitude R i) x)^2 ≠ 0 at hx
+  intro gone
+  exact hx (by rw [gone]; norm_num)
+
+def ReachedGaussianTarget.centerIntensities (k : ℕ) (C : ℝ) (i : ↥E₀.labels) :
+    MeanIntensityField (E₀.cover R i) :=
+  SpatialGaussianFamily.centerWindowIntensity (E₀.centerWeight R i) (H₁.intensities R E₀ k C i)
+
+def ReachedGaussianTarget.centerRead (order k grade : ℕ) (C : ℝ) (i : ↥E₀.labels) (z : Model) :
+    StrongDual ℝ S :=
+  if hz : z ∈ (E₀.equation R i).domain then
+    (E₀.table R order i).operator grade (H₁.centerIntensities R E₀ k C i) ⟨z,hz⟩
+  else 0
+
+theorem ReachedGaussianTarget.centerRead_zero (order k : ℕ) (C : ℝ) (i : ↥E₀.labels)
+    (z : (E₀.equation R i).domain) :
+    H₁.centerRead R E₀ order k 0 C i z.val =
+      E₀.centerWeight R i z.val • (E₀.table R order i).operator 0 (H₁.intensities R E₀ k C i) z := by
+  rw [ReachedGaussianTarget.centerRead,dif_pos z.property]
+  exact (E₀.gaussian R order i).centerWindow_operator_zero (E₀.energy R order i)
+    (H₁.intensities R E₀ k C i) (E₀.centerWeight R i) z
+
+theorem ReachedGaussianTarget.centerRead_off (order k grade : ℕ) (C : ℝ) (i : ↥E₀.labels)
+    (z : Model) (off : z ∉ tsupport (E₀.centerWeight R i)) :
+    H₁.centerRead R E₀ order k grade C i z = 0 := by
+  unfold ReachedGaussianTarget.centerRead
+  split
+  · rename_i hz
+    exact (E₀.gaussian R order i).centerWindow_operator_off (E₀.energy R order i)
+      (H₁.intensities R E₀ k C i) (E₀.centerWeight R i) (E₀.centerWeight_smooth R i)
+      grade ⟨z,hz⟩ off
+  · rfl
+
+theorem ReachedGaussianTarget.centerRead_regular (order k grade : ℕ) (C : ℝ) (i : ↥E₀.labels) :
+    ContDiff ℝ ∞ (H₁.centerRead R E₀ order k grade C i) := by
+  let G := E₀.gaussian R order i
+  let t := H₁.intensities R E₀ k C i
+  let coeff := fun a => G.centerWindowCoefficients a t (H₁.coefficient R E₀ order k C i a)
+    (E₀.centerWeight R i) (E₀.centerWeight_smooth R i)
+  obtain ⟨F,reg,values⟩ := buffered_spatial_operator G (E₀.energy R order i)
+    (H₁.centerIntensities R E₀ k C i) grade (R i.val).ground.compactCenter coeff
+    (H₁.thick R E₀ order k C i)
+  apply contDiff_iff_contDiffAt.mpr
+  intro z
+  by_cases hz : z ∈ tsupport (E₀.centerWeight R i)
+  · have active : z ∈ (E₀.equation R i).domain :=
+      ((E₀.amplitude_data R).2.2.1 i).2.2.1 (E₀.centerWeight_support R i hz)
+    apply reg.contDiffAt.congr_of_eventuallyEq
+    filter_upwards [(E₀.equation R i).openDomain.mem_nhds active] with x hx
+    rw [ReachedGaussianTarget.centerRead,dif_pos hx]
+    exact (values ⟨x,hx⟩).symm
+  · have dead : H₁.centerRead R E₀ order k grade C i =ᶠ[𝓝 z] 0 := by
+      filter_upwards [(isClosed_tsupport (E₀.centerWeight R i)).isOpen_compl.mem_nhds hz] with x hx
+      exact H₁.centerRead_off R E₀ order k grade C i x hx
+    exact contDiffAt_const.congr_of_eventuallyEq dead
+
+private def ReachedGaussianTarget.centerLocal (order k grade : ℕ) (C : ℝ) (i : ↥E₀.labels)
+    (z : Model) : ChartForm Model :=
+  covectorChartForm (E₀.equation R i).stress (H₁.centerRead R E₀ order k grade C i z)
+
+private theorem ReachedGaussianTarget.centerLocal_symmetric (order k grade : ℕ) (C : ℝ)
+    (i : ↥E₀.labels) (z u v : Model) :
+    H₁.centerLocal R E₀ order k grade C i z u v = H₁.centerLocal R E₀ order k grade C i z v u := by
+  simp only [ReachedGaussianTarget.centerLocal,covectorChartForm_apply]
+  rw [symmetricSquareProduct_comm Model u v]
+
+private theorem ReachedGaussianTarget.centerLocal_regular (order k grade : ℕ) (C : ℝ) (i : ↥E₀.labels) :
+    ContDiff ℝ ∞ (H₁.centerLocal R E₀ order k grade C i) :=
+  (covectorChartForm (E₀.equation R i).stress).contDiff.comp
+    (H₁.centerRead_regular R E₀ order k grade C i)
+
+private theorem ReachedGaussianTarget.centerLocal_off (order k grade:ℕ) (C:ℝ) (i:↥E₀.labels)
+    (z:Model) (hz:z∈(chartOf i.val).target) (off:(chartOf i.val).symm z∉tsupport (E₀.amplitude R i)) :
+    H₁.centerLocal R E₀ order k grade C i z=0 := by
+  let e := chartOf i.val
+  let α := materialChartPart e (E₀.amplitude R i)
+  have src : tsupport (E₀.amplitude R i)⊆e.source := by
+    rw [((E₀.amplitude_data R).1 i).2.2.1]
+    exact (E₀.subordinate i).trans inter_subset_left
+  have non : z∉tsupport α := by
+    rw [show tsupport α=e '' tsupport (E₀.amplitude R i) from materialChartPart_tsupport e _ src]
+    rintro ⟨x,hx,eq⟩
+    have same : e.symm z=x := eq ▸ e.left_inv (src hx)
+    exact off (same.symm ▸ hx)
+  unfold ReachedGaussianTarget.centerLocal
+  rw [H₁.centerRead_off R E₀ order k grade C i z (fun h=>non (E₀.centerWeight_support R i h)),map_zero]
+
+def ReachedGaussianTarget.centerContribution (order k grade:ℕ) (C:ℝ) (i:↥E₀.labels) :
+    SymmetricTensorSection (I:=IM) (M:=M) :=
+  materialPatchTensor (chartOf i.val) (H₁.centerLocal R E₀ order k grade C i)
+    (H₁.centerLocal_symmetric R E₀ order k grade C i)
+
+private theorem ReachedGaussianTarget.centerContribution_regular (order k grade:ℕ) (C:ℝ) (i:↥E₀.labels)
+    (obs:OpenPartialHomeomorph M Model) (atlas:obs∈IsManifold.maximalAtlas IM ∞ M) :
+    ContDiffOn ℝ ∞ (chartTensorField obs (H₁.centerContribution R E₀ order k grade C i).val) obs.target := by
+  apply materialPatchTensor_regular (chartOf i.val) (original_mixed_chart_maximal (site:=site) _) _ _
+    (H₁.centerLocal_regular R E₀ order k grade C i).contDiffOn (tsupport (E₀.amplitude R i))
+    (isClosed_tsupport _) _ (H₁.centerLocal_off R E₀ order k grade C i) obs atlas
+  rw [((E₀.amplitude_data R).1 i).2.2.1]
+  exact (E₀.subordinate i).trans inter_subset_left
+
+/-- Matrix slots are read directly after taking the windowed center derivatives. -/
+theorem ReachedGaussianTarget.centerContribution_slot (order k grade:ℕ) (C:ℝ) (i:↥E₀.labels)
+    (z:(E₀.equation R i).domain) (a b:Fin n) :
+    let e := chartOf i.val
+    let u := nativeSlotBasis n a
+    let v := nativeSlotBasis n b
+    let h₀ := (E₀.table R order i).operator grade (H₁.centerIntensities R E₀ k C i) z
+    chartTensorField e (H₁.centerContribution R E₀ order k grade C i).val z.val u v =
+      h₀ ((E₀.equation R i).stress.symm (symmetricSquareProduct Model u v)) := by
+  intro e u v h₀
+  have target : z.val∈e.target := (E₀.equation R i).inside z.property
+  have e_reg : e∈IsManifold.maximalAtlas IM ∞ M := original_mixed_chart_maximal (site:=site) _
+  have chart := materialPatchTensor_observed e e e_reg e_reg
+    (H₁.centerLocal R E₀ order k grade C i) (H₁.centerLocal_symmetric R E₀ order k grade C i)
+    target (e.map_target target)
+  have germ : (e:M→Model) ∘ (e.symm:Model→M) =ᶠ[𝓝 z.val] id :=
+    eventuallyEq_of_mem (e.open_target.mem_nhds target) (fun y hy=>e.right_inv hy)
+  change chartTensorField e (materialPatchTensor e _ _).val z.val u v=_
+  rw [chart,germ.fderiv_eq (𝕜:=ℝ),fderiv_id,e.right_inv target]
+  change covectorChartForm (E₀.equation R i).stress
+    (H₁.centerRead R E₀ order k grade C i z.val) u v = _
+  rw [covectorChartForm_apply,ReachedGaussianTarget.centerRead,dif_pos z.property] <;> rfl
+
+def ReachedGaussianTarget.centerTotalCoefficient (order k grade:ℕ) (C:ℝ) :
+    SymmetricTensorSection (I:=IM) (M:=M) :=
+  materialTensorSum 1 (H₁.centerContribution R E₀ order k grade C)
+
+private theorem ReachedGaussianTarget.centerTotal_regular (order k grade:ℕ) (C:ℝ)
+    (ob:OpenPartialHomeomorph M Model) (atlas:ob∈IsManifold.maximalAtlas IM ∞ M) :
+    ContDiffOn ℝ ∞ (chartTensorField ob (H₁.centerTotalCoefficient R E₀ order k grade C).val) ob.target :=
+  materialTensorSum_regular 1 _ ob (fun i=>H₁.centerContribution_regular R E₀ order k grade C i ob atlas)
+
+private def centerResidualStep (order:ℕ) (C:ℝ) (k:ℕ)
+    (previous:(m:ℕ)→m<k→ReachedGaussianTarget R E₀) : ReachedGaussianTarget R E₀ :=
+  if hk:k=0 then E₀.initialTarget R else
+    let lower := fun j:Fin k=>k-(j.val+1)
+    let prev := fun j:Fin k=>previous (lower j) (by dsimp only [lower]; have := j.isLt; omega)
+    let terms := fun j:Fin k=>(prev j).centerTotalCoefficient R E₀ order (lower j) (j.val+1) C
+    E₀.readTarget R (materialTensorSum (-1) terms) (fun e atlas=>
+      materialTensorSum_regular (-1) terms e (fun j=>(prev j).centerTotal_regular R E₀ order (lower j) (j.val+1) C e atlas))
+
+/-- At order k, each index j contributes the already chosen density at
+order k-(j+1), differentiated to grade j+1 with its center window. -/
+def ReachedGaussianPartition.centerTargets (order:ℕ) (C:ℝ) (k:ℕ) : ReachedGaussianTarget R E₀ :=
+  Nat.strongRecOn k (centerResidualStep R E₀ order C)
+
+theorem ReachedGaussianPartition.centerTargets_zero (order:ℕ) (C:ℝ) :
+    (E₀.centerTargets R order C 0).tensorField = site.demand := by
+  rw [ReachedGaussianPartition.centerTargets,Nat.strongRecOn_eq]
+  simp only [centerResidualStep,dif_pos rfl,ReachedGaussianPartition.initialTarget]
+
+theorem ReachedGaussianPartition.centerTargets_succ (order k:ℕ) (C:ℝ) :
+    let stages := E₀.centerTargets R order C
+    (stages (k+1)).tensorField = materialTensorSum (-1) (fun j:Fin (k+1) =>
+      let lower := (k+1)-(j.val+1)
+      (stages lower).centerTotalCoefficient R E₀ order lower (j.val+1) C) := by
+  intro stages
+  change (Nat.strongRecOn (k+1) (centerResidualStep R E₀ order C)).tensorField=_
+  rw [Nat.strongRecOn_eq]
+  simp only [centerResidualStep,Nat.succ_ne_zero,dif_neg,ReachedGaussianPartition.readTarget] <;> rfl
+
+/-- At every global stage one actual, compactly supported normal field
+per old room pays the new tensor, and the power-series density on that
+room is exactly the one sent to its later spatial moments. -/
+theorem ReachedGaussianPartition.centerTargets_placed_with_germs (order k:ℕ) (C:ℝ) :
+    let stage := E₀.centerTargets R order C k
+    let lead := fun (i:↥E₀.labels) (z:Model) => if hz:z∈(E₀.equation R i).domain then
+      (E₀.table R order i).operator 0 (stage.intensities R E₀ k C i) ⟨z,hz⟩ else 0
+    ∃ fields:↥E₀.labels→QuarticMeanField n M,
+      (∀ i,tsupport (fields i).field⊆tsupport (E₀.amplitude R i)) ∧
+      E₀.PlacedMaterialGerms R order k C stage.tensorField fields ∧
+      ∀ (j:S≃ₗ[ℝ] SymmetricSquare Model) (obs:OpenPartialHomeomorph M Model),
+        obs∈IsManifold.maximalAtlas IM ∞ M →
+        let back:=fun i:↥E₀.labels=>(chartOf i.val:M→Model) ∘ (obs.symm:Model→M)
+        let lhs:=fun y=>integerFeedbackStressRead j (chartTensorField obs stage.tensorField.val y) -
+          integerFeedbackStressRead j (chartTensorField obs (linearStrain (I:=IM) site.σ
+            site.reference (finiteNormalMean Finset.univ fields).field) y)
+        let rhs:=fun y=>∑ i,(E₀.amplitude R i (obs.symm y))^2 •
+          ((lead i (back i y)).comp (meanObserverStressMap j (E₀.equation R i).stress (fderiv ℝ (back i) y)))
+        EqOn lhs rhs obs.target ∧ ∀ m:ℕ,EqOn (iteratedFDerivWithin ℝ m lhs obs.target)
+          (iteratedFDerivWithin ℝ m rhs obs.target) obs.target := by
+  intro stage lead
+  exact E₀.place_common_tensor_with_germs R order k C stage.tensorField (stage.chart_regular R E₀)
+
+private theorem ReachedGaussianPartition.stages_positive_of_initial (order : ℕ) (C : ℝ)
+    (stages : ℕ → ReachedGaussianTarget R E₀) :
     let N := E₀.equation R
     let G := E₀.gaussian R order
     let K := fun i : ↥E₀.labels => Metric.closedBall (coreOf i.val) (E₀.width i.val)
-    let stages := E₀.sharedTargets R order C
     (∀ (i : ↥E₀.labels) (a : Fin (R i.val).packet.count) (z : (N i).domain), z.val ∈ K i →
       0 < (stages 0).intensities R E₀ 0 C i z ((G i).labels z a).1 ((G i).labels z a).2) →
     ∀ p : ℕ,
@@ -5195,7 +5393,7 @@ theorem ReachedGaussianPartition.sharedTargets_positive_of_initial (order : ℕ)
       ∃ η > 0, η ≤ 1 ∧ (∀ i a, η ≤ ((G i).plan a).cap) ∧
         ∀ d ∈ Icc (0 : ℝ) η, ∀ i a (z : (N i).domain), z.val ∈ K i → 0 < density i a z d := by
   classical
-  intro N G K stages initial p density
+  intro N G K initial p density
   let v := fun (i : ↥E₀.labels) (a : Fin (R i.val).packet.count) (k : ℕ) =>
     (stages k).densityRead R E₀ order k C i a
   have spec (i : ↥E₀.labels) (a : Fin (R i.val).packet.count) (k : ℕ) :=
@@ -5219,15 +5417,14 @@ theorem ReachedGaussianPartition.sharedTargets_positive_of_initial (order : ℕ)
   apply (good i a d ⟨hd.1,below⟩ z.val hz).trans_eq
   exact Finset.sum_congr rfl fun k _ => congrArg (fun b : ℝ => d^k.val*b) ((spec i a k.val).2 z)
 
-/-- All labels and all rooms use one positive width cap for the density
-of the shared tensor recurrence. The broad constant is paid from the
-zeroth target and is fixed before the truncation degree. -/
-theorem ReachedGaussianPartition.sharedTargets_positive (order:ℕ) :
+private theorem ReachedGaussianPartition.stages_positive (order : ℕ)
+    (family : ℝ → ℕ → ReachedGaussianTarget R E₀)
+    (initial : ∀ C, (family C 0).tensorField = site.demand) :
     let N := E₀.equation R
     let G := E₀.gaussian R order
     let K := fun i:↥E₀.labels=>Metric.closedBall (coreOf i.val) (E₀.width i.val)
     ∃ minimum>0,∀ C:ℝ,minimum≤C→∀ p:ℕ,
-      let stages := E₀.sharedTargets R order C
+      let stages := family C
       let density := fun (i:↥E₀.labels) (a:Fin (R i.val).packet.count) (z:(N i).domain) (d:ℝ) =>
         ∑ k:Fin (p+1),d^k.val*(stages k.val).intensities R E₀ k.val C i z
           ((G i).labels z a).1 ((G i).labels z a).2
@@ -5252,15 +5449,81 @@ theorem ReachedGaussianPartition.sharedTargets_positive (order:ℕ) :
     (Finset.single_le_sum (fun j _=>(plus j).le) (Finset.mem_univ i)).trans (by dsimp [minimum]; linarith)
   refine ⟨minimum,by dsimp [minimum]; linarith,?_⟩
   intro C enough
-  refine E₀.sharedTargets_positive_of_initial R order C ?_
+  refine E₀.stages_positive_of_initial R order C (family C) ?_
   intro i a point hx
   change 0 < ((E₀.cover R i) point).selected 0 C
-    ((N i).readGlobalMeanTensor ((E₀.sharedTargets R order C 0).tensorField) point.val)
+    ((N i).readGlobalMeanTensor ((family C 0).tensorField) point.val)
       ((G i).labels point a).1 ((G i).labels point a).2
-  rw [E₀.sharedTargets_zero R order C, ← (R i.val).targetExtension_read
+  rw [initial C, ← (R i.val).targetExtension_read
     (materialChartPart (chartOf i.val) (E₀.part i)) (E₀.charts i).1
     (E₀.charts i).2.1 (E₀.charts i).2.2.1 point.property]
   exact buy i (B i) C (nonnegative i) ((compare i).trans enough) point a _ (limit i point.val hx)
+
+/-- Positivity of the zeroth density for the already fixed scalar C
+buys a positive width for its full finite intensity history. -/
+theorem ReachedGaussianPartition.sharedTargets_positive_of_initial (order : ℕ) (C : ℝ) :
+    let N := E₀.equation R
+    let G := E₀.gaussian R order
+    let K := fun i : ↥E₀.labels => Metric.closedBall (coreOf i.val) (E₀.width i.val)
+    let stages := E₀.sharedTargets R order C
+    (∀ (i : ↥E₀.labels) (a : Fin (R i.val).packet.count) (z : (N i).domain), z.val ∈ K i →
+      0 < (stages 0).intensities R E₀ 0 C i z ((G i).labels z a).1 ((G i).labels z a).2) →
+    ∀ p : ℕ,
+      let density := fun (i : ↥E₀.labels) (a : Fin (R i.val).packet.count) (z : (N i).domain) (d : ℝ) =>
+        ∑ k : Fin (p+1), d^k.val * (stages k.val).intensities R E₀ k.val C i z
+          ((G i).labels z a).1 ((G i).labels z a).2
+      ∃ η > 0, η ≤ 1 ∧ (∀ i a, η ≤ ((G i).plan a).cap) ∧
+        ∀ d ∈ Icc (0 : ℝ) η, ∀ i a (z : (N i).domain), z.val ∈ K i → 0 < density i a z d :=
+  E₀.stages_positive_of_initial R order C (E₀.sharedTargets R order C)
+
+/-- All labels and all rooms use one positive width cap for the density
+of the shared tensor recurrence. The broad constant is paid from the
+zeroth target and is fixed before the truncation degree. -/
+theorem ReachedGaussianPartition.sharedTargets_positive (order:ℕ) :
+    let N := E₀.equation R
+    let G := E₀.gaussian R order
+    let K := fun i:↥E₀.labels=>Metric.closedBall (coreOf i.val) (E₀.width i.val)
+    ∃ minimum>0,∀ C:ℝ,minimum≤C→∀ p:ℕ,
+      let stages := E₀.sharedTargets R order C
+      let density := fun (i:↥E₀.labels) (a:Fin (R i.val).packet.count) (z:(N i).domain) (d:ℝ) =>
+        ∑ k:Fin (p+1),d^k.val*(stages k.val).intensities R E₀ k.val C i z
+          ((G i).labels z a).1 ((G i).labels z a).2
+      ∃ η>0,η≤1 ∧ (∀ i a,η≤((G i).plan a).cap) ∧
+        ∀ d∈Icc (0:ℝ) η,∀ i a (z:(N i).domain),z.val∈K i→0<density i a z d :=
+  E₀.stages_positive R order (E₀.sharedTargets R order) (E₀.sharedTargets_zero R order)
+
+/-- Positivity of the zeroth density for the already fixed scalar C
+buys a positive width for its full finite intensity history. -/
+theorem ReachedGaussianPartition.centerTargets_positive_of_initial (order : ℕ) (C : ℝ) :
+    let N := E₀.equation R
+    let G := E₀.gaussian R order
+    let K := fun i : ↥E₀.labels => Metric.closedBall (coreOf i.val) (E₀.width i.val)
+    let stages := E₀.centerTargets R order C
+    (∀ (i : ↥E₀.labels) (a : Fin (R i.val).packet.count) (z : (N i).domain), z.val ∈ K i →
+      0 < (stages 0).intensities R E₀ 0 C i z ((G i).labels z a).1 ((G i).labels z a).2) →
+    ∀ p : ℕ,
+      let density := fun (i : ↥E₀.labels) (a : Fin (R i.val).packet.count) (z : (N i).domain) (d : ℝ) =>
+        ∑ k : Fin (p+1), d^k.val * (stages k.val).intensities R E₀ k.val C i z
+          ((G i).labels z a).1 ((G i).labels z a).2
+      ∃ η > 0, η ≤ 1 ∧ (∀ i a, η ≤ ((G i).plan a).cap) ∧
+        ∀ d ∈ Icc (0 : ℝ) η, ∀ i a (z : (N i).domain), z.val ∈ K i → 0 < density i a z d :=
+  E₀.stages_positive_of_initial R order C (E₀.centerTargets R order C)
+
+/-- All labels and all rooms use one positive width cap for the density
+before multiplying by the center window. The broad constant is paid from the
+zeroth target and is fixed before the truncation degree. -/
+theorem ReachedGaussianPartition.centerTargets_positive (order:ℕ) :
+    let N := E₀.equation R
+    let G := E₀.gaussian R order
+    let K := fun i:↥E₀.labels=>Metric.closedBall (coreOf i.val) (E₀.width i.val)
+    ∃ minimum>0,∀ C:ℝ,minimum≤C→∀ p:ℕ,
+      let stages := E₀.centerTargets R order C
+      let density := fun (i:↥E₀.labels) (a:Fin (R i.val).packet.count) (z:(N i).domain) (d:ℝ) =>
+        ∑ k:Fin (p+1),d^k.val*(stages k.val).intensities R E₀ k.val C i z
+          ((G i).labels z a).1 ((G i).labels z a).2
+      ∃ η>0,η≤1 ∧ (∀ i a,η≤((G i).plan a).cap) ∧
+        ∀ d∈Icc (0:ℝ) η,∀ i a (z:(N i).domain),z.val∈K i→0<density i a z d :=
+  E₀.stages_positive R order (E₀.centerTargets R order) (E₀.centerTargets_zero R order)
 
 /-- Reweight the actual masked two-position mother at an occupied center.
 The positive square root is constant in the observation variable; every
