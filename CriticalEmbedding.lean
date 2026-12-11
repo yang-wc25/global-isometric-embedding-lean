@@ -341,6 +341,61 @@ attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 set_option maxHeartbeats 1800000
 set_option synthInstance.maxHeartbeats 150000
 
+/-- Transport the same cover, including both charged constants, across an
+identification of full labelled weights. -/
+private theorem transport_primary_cover
+    {ι : Type*} [Fintype ι] {site : MixedPhysicalSite Key ι n M}
+    {U V : MixedPhysicalWeight Key n M} (eq : U = V) (C : MixedPrimaryCover site U) :
+    ∃ C' : MixedPrimaryCover site V, HEq C' C ∧ C'.countRate = C.countRate ∧ C'.loss = C.loss := by
+  cases eq
+  exact ⟨C,HEq.rfl,rfl,rfl⟩
+
+/-- Index the charged sites in their original order. The site singleton in
+the register is retained. Reading the already weighted atoms against unit
+masses gives exactly the selected labelled weight, so the original covering
+and its two prices are still available for the primary return. -/
+theorem _root_.CriticalEmbedding.Endpoint.charged_site_primary_selected
+    {ι I₁ : Type*} [Fintype ι] [Fintype I₁] {angle : I₁ → Type*}
+    [∀ i, MeasurableSpace (angle i)] {law₁ : ∀ i, Measure (angle i)} {points : I₁ → ℕ}
+    (atoms : ∀ i, Fin (points i) → OriginalAngularAtoms (law₁ i))
+    (prim : ∀ i, Fin (points i) → GlobalSamplingPrimary (angle i) n M)
+    (waves : (Σ j : (Σ i : I₁, Fin (points i)), Fin (atoms j.1 j.2).count) → ℝ)
+    (site : MixedPhysicalSite Key ι n M) (m d : ℕ) (K fee : ℝ) :
+    let layout := Σ j : (Σ i : I₁, Fin (points i)), Fin 1 × Fin (atoms j.1 j.2).count
+    let num := Fintype.card layout
+    let enum : Fin num ≃ layout := (Fintype.equivFin layout).symm
+    let chosen := fun a : layout ↦ (atoms a.1.1 a.1.2).positions (prim a.1.1 a.1.2)
+    let flat : GlobalSamplingPrimary (Fin num) n M :=
+      ⟨fun j ↦ (chosen (enum j)).realPosition (enum j).2.2,
+       fun j ↦ (chosen (enum j)).imagPosition (enum j).2.2,
+       fun j ↦ (chosen (enum j)).realSmooth (enum j).2.2,
+       fun j ↦ (chosen (enum j)).imagSmooth (enum j).2.2⟩
+    let wave := fun j : Fin num ↦ waves ⟨(enum j).1,(enum j).2.2⟩
+    let cells := fixedLabelCells num
+    let law := primaryAtomicLaw (fun _ : Fin num ↦ (1:ℝ))
+    let U : MixedPhysicalWeight Key n M :=
+      ⟨originalSiteLatticeWeight atoms prim waves,sampledPrimaryLabel⟩
+    ∀ cost : SampledPrimaryCosts cells law id flat wave site m d K fee,
+      let V := (cost.components cells law id flat wave).selected
+      U = V ∧ ∀ C : MixedPrimaryCover site U, ∃ C' : MixedPrimaryCover site V,
+        HEq C' C ∧ C'.countRate = C.countRate ∧ C'.loss = C.loss := by
+  intro layout num enum chosen flat wave cells law U cost V
+  have unitMass : cells.weight law = (fun _ ↦ 1) :=
+    funext fun j ↦ primaryAtomicLaw_cell_weight (fun _ : Fin num ↦ (1:ℝ)) (fun _ ↦ zero_le_one) j
+  have identity (P : GlobalSamplingPrimary (Fin num) n M) : cells.positions law id P = P := by
+    cases P with
+    | mk re im sre sim =>
+      simp only [MeanSamplingCells.positions,GlobalSamplingPrimary.select,
+        GlobalSamplingPrimary.reweight,unitMass,id_eq,Real.sqrt_one,one_smul]
+  let pack (P : GlobalSamplingPrimary (Fin num) n M) : MixedPhysicalWeight Key n M :=
+    ⟨⟨num,0,P.realPosition,P.imagPosition,contMDiff_const,P.realSmooth,wave⟩,sampledPrimaryLabel⟩
+  have eq : U = V := by
+    change pack flat = pack (cells.positions law id flat)
+    exact congrArg pack (identity flat).symm
+  exact ⟨eq,fun C ↦ transport_primary_cover eq C⟩
+
+#print axioms CriticalEmbedding.Endpoint.charged_site_primary_selected
+
 /-- Decode the physical address of a registered lattice letter, down to the
 original Haar sample. The normal row and its stress metric belong to the
 owner chart recorded in the register. -/
