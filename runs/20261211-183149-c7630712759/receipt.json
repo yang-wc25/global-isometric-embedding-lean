@@ -1,0 +1,61 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-1797013909544",
+  "timestamp_utc": "2026-12-11T18:36:05Z",
+  "commit_sha": "fa9c53908bd0da8dfc468e10dc26106c3fbe3eda",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 3,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeAugmentedReferencePrice",
+    "CriticalEmbedding.Coefficients.NativeOriginalAnalyticStarts"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeAugmentedReferencePrice.lean": {
+      "bytes": 18777,
+      "git_blob_sha": "2d04165258b2f44132afc76d7d60b4e5ac7e2320"
+    },
+    "CriticalEmbedding/Coefficients/NativeOriginalAnalyticStarts.lean": {
+      "bytes": 23518,
+      "git_blob_sha": "2c7f2d8d3f84dc64be4b0439e9a9a364ece23d9c"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeAugmentedReferencePrice CriticalEmbedding.Coefficients.NativeOriginalAnalyticStarts",
+      "exit_code": 1,
+      "duration_sec": 247.28,
+      "output_bytes": 3403121
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 261.45
+}
