@@ -757,7 +757,7 @@ open scoped ContDiff Topology NNReal Matrix.Norms.Elementwise
 
 variable {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] [CompleteSpace A]
 variable {N m h : ℕ} (f : M → CriticalEmbedding.E N)
-local notation "RefNormal" x => normalSpace (I:=IM) f x
+local notation "RefNormal" x:arg => normalSpace (I:=IM) f x
 local notation "Yout" => CriticalEmbedding.E h
 local notation "RawOut" => (CriticalEmbedding.E (m+1) × CriticalEmbedding.E N)
 
