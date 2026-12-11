@@ -3641,7 +3641,7 @@ theorem originalCompleteMatrixRows_kernel_frame
 end FullMatrixRows
 
 local notation "matrixNames" => inventoryMeasuredRowNames «D»
-local notation "criticalMark" x angle pulse => ((x,angle,pulse x) : PaidMark n M lowerₚ upperₚ)
+local notation "criticalMark" x:arg angle:arg pulse:arg => ((x,angle,pulse x) : PaidMark n M lowerₚ upperₚ)
 local notation "criticalColumns" pulse:arg => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code orderₚ
   radius₁ B spray (purchasedRawDecode (n:=n) q) (fun x => physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse x))
 
