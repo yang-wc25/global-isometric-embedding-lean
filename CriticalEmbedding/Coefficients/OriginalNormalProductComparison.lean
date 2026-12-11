@@ -56,7 +56,7 @@ local notation "WBase" => TopCat.of (Base (F := K) (a := a) t)
 def clampTube (B : TopCat.{0}) (r : ℝ) (hr : 0<r) :
     NormalTube Y B ⟶ tube B (X := TopCat.of (Disk Y r)) {v | (v:Y)≠0} :=
   family B (deletedNormal Y) {v : Disk Y r | (v:Y)≠0} (ContinuousMap.id _)
-    ⟨fun p => ⟨clamp r p.2,clamp_disk hr p.2⟩,((clamp_continuous hr).comp continuous_snd).subtype_mk _⟩
+    ⟨fun p => ⟨clamp r p.2,clamp_disk hr p.2⟩,((clamp_continuous hr).comp continuous_snd).subtype_mk (fun p : B × Y => clamp_disk hr p.2)⟩
     (fun _ _ h => clamp_ne_zero hr h)
 
 def intoRectangle (hr : 0<r) (box : Box H s r) : NormalTube Y TBase ⟶ originalPair H U s r :=
@@ -70,7 +70,7 @@ theorem read_after_clamp (hr : 0<r) (box : Box H s r) :
   simp only [Category.assoc,Iso.inv_hom_id_assoc]
   apply MorphismProperty.Arrow.Hom.ext <;> rfl
 
-variable (τ : X ⟶ X) (p : X ⟶ TBase) (χ : C(X,Sheet))
+variable (τ : X ⟶ X) (p : X ⟶ TopCat.of (Base (F := F) (a := a) s)) (χ : C(X,Sheet))
   (overBase : ∀ x,p (τ x)=p x) (opp : ∀ x,χ (τ x)=flip (χ x))
   (c : ℕ) (pos : 0<c) (dim : Module.finrank ℝ Y=c)
   (h : Group (normalPair Y) c)
@@ -100,21 +100,21 @@ In particular the result applies to every lifted simplex in that patch,
 with its genuine coordinates in the two base charts. The output is one
 chain homotopy before any base cycle is passed to homology. -/
 theorem signed_overlap (ht : 0<t) (hu : 0<u) (box' : Box J t u)
-    (shrink : Set V) (near : shrink∈𝓝 a) (dim' : Module.finrank ℝ Z=c)
+    (shrink : Set V) (hnear : shrink∈𝓝 a) (dim' : Module.finrank ℝ Z=c)
     (square : τ ≫ τ=𝟙 X) (free : ∀ x : X,τ x≠x) :
     ∃ s r : ℝ,∃ hs : 0<s,∃ hr : 0<r,∃ box : Box H s r,∃ sub : patch H s r⊆patch J t u,
       patch H s r⊆shrink ∧
       ∀ (p : X ⟶ TopCat.of (Base (F := F) (a := a) s)) (q : X ⟶ WBase)
         (overP : ∀ x,p (τ x)=p x) (overQ : ∀ x,q (τ x)=q x),
-        let D := normalEquiv H J (same_actual H J U good other)
-        let h' := (integral c).map (normalLinear D) h
+        let «D» := normalEquiv H J (same_actual H J U good other)
+        let h' := (integral c).map (normalLinear «D») h
         Nonempty (Comparison (move (overlapMap H J U sub)
           (original H U good τ p χ overP opp c pos dim h hr box))
           (original J U other τ q χ overQ opp c pos dim' h' hu box')) := by
   obtain ⟨s,r,hs,hr,box,sub,small,related⟩ :=
-    NormalPatchChainComparison.cofinal_carrier H J U good other ht hu box' shrink near
+    NormalPatchChainComparison.cofinal_carrier H J U good other ht hu box' shrink hnear
   refine ⟨s,r,hs,hr,box,sub,small,?_⟩
-  intro p q overP overQ D h'
+  intro p q overP overQ «D» h'
   let left := original H U good τ p χ overP opp c pos dim h hr box
   let right := original J U other τ q χ overQ opp c pos dim' h' hu box'
   let j := overlapMap H J U sub
@@ -128,7 +128,7 @@ theorem signed_overlap (ht : 0<t) (hu : 0<u) (box' : Box J t u)
     rw [← Category.assoc (testDisk J U other ht box'),one,Category.id_comp]
   have after : (integral c).map (put ≫ read J U other t u)=𝟙 _ := by
     rw [place,normal_homotopy_eq (normal_roundtrip u hu) IntObject c,(integral c).map_id]
-  let f := read H U good s r ≫ normalLinear D ≫ put
+  let f := read H U good s r ≫ normalLinear «D» ≫ put
   have hom : (integral c).map f=(integral c).map j := by
     apply (cancel_epi (relativeHomologyIso _ c).hom).mp
     rw [← relativeHomology_natural,← relativeHomology_natural]
@@ -138,11 +138,11 @@ theorem signed_overlap (ht : 0<t) (hu : 0<u) (box' : Box J t u)
   rw [fullIso_hom,move_vertex]
   change ((integral c).map j ≫ (integral c).map (read J U other t u)) (classOf _ c (atVertex left σ))=_
   rw [← hom,← (integral c).map_comp]
-  change (integral c).map ((read H U good s r ≫ normalLinear D ≫ put) ≫ read J U other t u) _=_
+  change (integral c).map ((read H U good s r ≫ normalLinear «D» ≫ put) ≫ read J U other t u) _=_
   simp only [Category.assoc,(integral c).map_comp] at after ⊢
   rw [after,Category.comp_id]
-  change (integral c).map (normalLinear D) ((integral c).map (read H U good s r) (classOf _ c (atVertex left σ)))=_
-  rw [read_vertex H U good τ p χ overP opp c pos dim h hr box,map_smul]
+  change (integral c).map (normalLinear «D») ((integral c).map (read H U good s r) (classOf _ c (atVertex left σ)))=_
+  rw [read_vertex H U good τ p χ overP opp c pos dim h hr box,map_zsmul]
   exact (read_vertex J U other τ q χ overQ opp c pos dim' h' hu box' σ).symm
 
 #print axioms read_vertex
