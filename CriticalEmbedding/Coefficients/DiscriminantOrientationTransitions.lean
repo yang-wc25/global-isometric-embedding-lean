@@ -91,8 +91,9 @@ topology. No orientation is selected in either chart. -/
 theorem locally_constant (p : Common H J) (k : ℕ) :
     ∀ᶠ q in 𝓝 p,change H J G hH hJ q k=change H J G hH hJ p k := by
   obtain ⟨N,op,atN,h⟩ := in_patches H J G hH hJ p k
-  have inside : {q : Common H J | q.val∈N}∈𝓝 p := (op.preimage continuous_subtype_val).mem_nhds atN
-  exact inside.mono fun q hq => h q hq
+  have op' : IsOpen {q : Common H J | q.val ∈ N} := op.preimage continuous_subtype_val
+  have inside : ∀ᶠ q : Common H J in 𝓝 p, q.val ∈ N := op'.mem_nhds (x := p) atN
+  exact inside.mono h
 
 def orientationChange (c : ℕ) (pos : 0<c) (dy : Module.finrank ℝ Y=c) (dz : Module.finrank ℝ Z=c)
     (p : Common H J) :
