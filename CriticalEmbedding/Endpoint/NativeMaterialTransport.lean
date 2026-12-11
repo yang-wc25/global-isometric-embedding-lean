@@ -98,13 +98,14 @@ theorem actual_whitened_transport_factor_with_section (S : ℕ) (H : MatC) (hs :
     exact reserve u (by simpa using hu) v (by simpa using hv)
   have solve := actual_stress_transport_coefficients S 1 zero_lt_one H' (W z) car' conn' dir' L B rL
     (fun i a j => by
-      change conj (spatialEntries car' (W z) i a j)=_
+      change conj (spatialEntries car' (W z) i a j) = spatialEntries car' (W z) i a j
       rw [spatial]
-      exact directionChange_real _ _ rT _ _ _)
+      exact directionChange_real (nativeBack H).transpose _ rT i a j)
     (fun i a j => by
       have eq := congrArg (fun d : I₀ → Matrix κ ν ℂ => d i a j) directions
+      change conj (dir' i (W z) a j) = dir' i (W z) a j
       rw [eq]
-      exact directionChange_real _ _ rA _ _ _)
+      exact directionChange_real (nativeRoot H) _ rA i a j)
     (fun a j => by rw [carrier]; exact rC a j)
     (whitenedHessian_symm H hs) (whitenedHessian_imaginary H hs hp) phase
     (by rwa [carrier]) (by rwa [carrier]) (by rwa [Ueq]) (by rw [Ueq]; exact paid)
@@ -124,7 +125,7 @@ end SameSection
 section NativeSection
 variable {n k : ℕ} {M S : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ} (D : NormalMeanChart S k F e σ)
+variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ} («D» : NormalMeanChart S k F e σ)
 variable {κ : Type*} [Fintype κ] [DecidableEq κ]
 local notation "I₀" => Fin n
 local notation "X₀" => E n
@@ -133,25 +134,25 @@ local notation "e₀" => EuclideanSpace.basisFun I₀ ℝ
 /-- The exact original native stress uses the section chosen before the
 order and all physical widths. Rank and left-kernel completeness follow
 from the original ordinary sample, as in the pointwise construction. -/
-theorem ordinary_whitened_physical_trace_with_section (order : ℕ) (z : X₀) (hz : z∈D.domain) (ξ : StrongDual ℝ X₀)
+theorem ordinary_whitened_physical_trace_with_section (order : ℕ) (z : X₀) (hz : z∈«D».domain) (ξ : StrongDual ℝ X₀)
     (b : Fin 2 → StrongDual ℝ X₀) (l : Fin 2 → S) (H : Matrix I₀ I₀ ℂ)
-    (sample : NativePhysicalSampleAt D.stress (D.metric z) e₀.toBasis (D.row z) (fderiv ℝ D.row z) ξ b l H)
-    (frame : Module.Basis κ ℝ (D.row z).ker) (dim : Module.finrank ℝ (D.row z).ker=n)
-    (ordinary : Module.finrank ℝ (mixedStressPencil D.stress (D.row z) ξ).ker=2)
+    (sample : NativePhysicalSampleAt «D».stress («D».metric z) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis («D».row z) (fderiv ℝ «D».row z) ξ b l H)
+    (frame : Module.Basis κ ℝ («D».row z).ker) (dim : Module.finrank ℝ («D».row z).ker=n)
+    (ordinary : Module.finrank ℝ (mixedStressPencil «D».stress («D».row z) ξ).ker=2)
     (R : Matrix I₀ κ ℂ)
-    (sectionEq : ∀ y ∈ (Complex.I • physicalKernelSymbol D.stress (materialKernelRows D z frame) ξ z).mulVecLin.range,
-      (Complex.I • physicalKernelSymbol D.stress (materialKernelRows D z frame) ξ z) *ᵥ (R *ᵥ y)=y) :
-    let pair := nativePhysicalPair D.stress (D.metric z) e₀.toBasis (D.row z) (fderiv ℝ D.row z) ξ b l
+    (sectionEq : ∀ y ∈ (Complex.I • physicalKernelSymbol «D».stress (materialKernelRows «D» z frame) ξ z).mulVecLin.range,
+      (Complex.I • physicalKernelSymbol «D».stress (materialKernelRows «D» z frame) ξ z) *ᵥ (R *ᵥ y)=y) :
+    let pair := nativePhysicalPair «D».stress («D».metric z) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis («D».row z) (fderiv ℝ «D».row z) ξ b l
     let Z := sqrtWeightedColumns (phaseImaginaryWeight H) pair.1
     (∀ u≤3*order+n,∀ v≤3*order+n, ((u:ℝ)+1)*spectralPlus (gramCross Z) (gramDet Z)+
       ((v:ℝ)+1)*spectralMinus (gramCross Z) (gramDet Z) ≠ 0) →
-    let rows := materialKernelRows D z frame
+    let rows := materialKernelRows «D» z frame
     let B := nativeRightColumn b
-    let L : Matrix (Fin 2) κ ℂ := fun i a => (actualLeftCoordinates (D.row z) frame l (fun i => (sample.2.1 i).1) i a:ℂ)
+    let L : Matrix (Fin 2) κ ℂ := fun i a => (actualLeftCoordinates («D».row z) frame l (fun i => (sample.2.1 i).1) i a:ℂ)
     let G := F ∘ (e.symm : X₀ → M)
-    let car := physicalKernelSymbol D.stress rows ξ
-    let con := physicalConnectionMatrix D.stress G rows
-    let dir := fun i => physicalKernelSymbol D.stress rows (InnerProductSpace.toDual ℝ X₀ (e₀ i))
+    let car := physicalKernelSymbol «D».stress rows ξ
+    let con := physicalConnectionMatrix «D».stress G rows
+    let dir := fun i => physicalKernelSymbol «D».stress rows (InnerProductSpace.toDual ℝ X₀ (e₀ i))
     let W := physicalCoframe H sample.2.2.1 sample.2.2.2.2.1
     let H' := whitenedHessian H
     let ξ' := ξ.comp W.symm.toContinuousLinearMap
@@ -159,38 +160,38 @@ theorem ordinary_whitened_physical_trace_with_section (order : ℕ) (z : X₀) (
       (directionCoordinates W (nativeRoot H) dir)
     let vs := transportCoefficients P (Complex.I • car z) L B 1 (realMatrixC (nativeRoot H)*pair.1) order R
     vs.length=order+1 ∧ GradedCoefficients vs ∧ CoefficientsVanish P vs ∧
-      (∃ tail,vs=tail++[fun i => C (B i)]) ∧
+      (∃ tail : List (I₀ → MvPolynomial I₀ ℂ), vs = tail ++ [(fun i => C (B i) : I₀ → MvPolynomial I₀ ℂ)]) ∧
       ∀ d β : ℝ, 0<d → 0<β → ∀ x : X₀,∀ a,
         let Y := primaryNormalized 1 (W z) d (W x)
         let q := fun f => observedStress 1 d H' (W z) Y (sourceCoordinates W car) (sourceCoordinates W con)
           (directionCoordinates W (nativeRoot H) dir) f a
         let tails := observedTail (d:ℂ) q (fun i f => eval (fun t => (Y t:ℂ)) (P i f a))
-        complexCovectorStress D.stress G
+        complexCovectorStress «D».stress G
           (fun y => finitePrimaryCovector 1 H' ξ' (W z) d vs (W y)) x (rows x a) =
           primaryCarrier H ξ z d x*((d:ℂ)^2*((d:ℂ)/(β:ℂ))^order)*
             ((β:ℂ)^order*(d:ℂ)*tailValue tails 1 vs) := by
   intro pair Z paid rows B L G car con dir W H' ξ' P vs
-  have ⟨base,sm,within⟩ := materialKernelRows_spec D z hz frame
-  have reg (a : κ) := ((sm a).contDiffAt (D.openDomain.mem_nhds hz)).differentiableAt (by simp)
-  have tables := native_physical_symbol_tables D.stress (D.metric z) (D.positive z hz) D.row z
-    (D.onto z hz) ((D.rowSmooth.contDiffAt (D.openDomain.mem_nhds hz)).differentiableAt (by simp)) frame
+  have ⟨base,sm,within⟩ := materialKernelRows_spec «D» z hz frame
+  have reg (a : κ) := ((sm a).contDiffAt («D».openDomain.mem_nhds hz)).differentiableAt (by simp)
+  have tables := native_physical_symbol_tables «D».stress («D».metric z) («D».positive z hz) «D».row z
+    («D».onto z hz) ((«D».rowSmooth.contDiffAt («D».openDomain.mem_nhds hz)).differentiableAt (by simp)) frame
     rows base reg within ξ b l sample.1 (fun i => (sample.2.1 i).1)
   have du : (L*symbolColumns (fun i => dir i z) B).transpose=pair.1 := tables.1
   have dt : -(L*symbolColumns (spatialEntries car z) B).transpose=pair.2 := tables.2.1
   have interp : H*pair.1=pair.2 := sample.2.2.2.1
   have gram : (phaseRowGram pair.1 pair.2).PosDef := sample.2.2.2.2.2.2.1
-  have rang := marked_ordinary_cokernel D z hz ξ b l H sample frame dim ordinary
-  have rc (a : κ) (i : I₀) := (mixedStressCovector D.stress ξ (InnerProductSpace.toDual ℝ X₀ (e₀ i))).differentiableAt.comp z (reg a)
+  have rang := marked_ordinary_cokernel «D» z hz ξ b l H sample frame dim ordinary
+  have rc (a : κ) (i : I₀) := (mixedStressCovector «D».stress ξ (InnerProductSpace.toDual ℝ X₀ (e₀ i))).differentiableAt.comp z (reg a)
   have canceled := actual_whitened_transport_factor_with_section order H sample.2.2.1 sample.2.2.2.2.1 z car con dir L B
     (fun a i => Complex.ofRealCLM.differentiableAt.comp z (rc a i))
     (fun _ _ => Complex.conj_ofReal _) (fun _ _ => Complex.conj_ofReal _)
-    (fun i a v => physicalKernelSymbol_fderiv_real D.stress rows ξ z _ a v (rc a v))
+    (fun i a v => physicalKernelSymbol_fderiv_real «D».stress rows ξ z _ a v (rc a v))
     (fun _ _ _ => Complex.conj_ofReal _) R sectionEq (by rwa [du,dt]) (by rwa [du,dt]) tables.2.2 rang
     (by rw [du]; exact paid)
   rw [du] at canceled
   refine ⟨canceled.1,canceled.2.1,canceled.2.2.1,whitened_seed_retained P _ L b _ order _,?_⟩
   intro d β hd hβ x a
-  exact finite_whitened_original_trace_factor D.stress G rows H sample.2.2.1 sample.2.2.2.2.1 ξ z x d β hd hβ
+  exact finite_whitened_original_trace_factor «D».stress G rows H sample.2.2.1 sample.2.2.2.2.1 ξ z x d β hd hβ
     order vs canceled.1 canceled.2.2.1 a
 
 end NativeSection
