@@ -297,7 +297,8 @@ theorem cutoff_times_paid_strength (d σ : Site → M → ℝ)
     simp only [paidHistoryStrength,Fin.lastCases_castSucc,Fin.castSucc_ne_last,if_false,mul_one]
     by_cases active : d s x=0
     · rw [active,zero_mul]
-    · have «on» : σ s x=1 := interior_subset (marked s (subset_tsupport _ active))
+    · have «on» := interior_subset (marked s (subset_tsupport _ active))
+      change σ s x = 1 at «on»
       have own : physicalDonorWeight σ upperSiteLabel C j.castSucc x=1 := by
         rw [← ord]
         exact physicalDonorWeight_on_mark σ upperSiteLabel C s x «on»
