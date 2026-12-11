@@ -50,19 +50,19 @@ def installedAngularCoordinates (l : StrongDual ℝ E) (u : E) (hu : l u = 1) : 
         change l v • u + (v - l v • u) = v
         abel }
 
-def installedMaterialSlice (D : Submodule ℝ E) (l : StrongDual ℝ E) :
-    materialChartTangent D l →L[ℝ] l.ker :=
-  (Submodule.inclusion (show materialChartTangent D l ≤ l.ker from
-    fun z hz => ((mem_materialChartTangent D l z).mp hz).2)).toContinuousLinearMap
+def installedMaterialSlice («D» : Submodule ℝ E) (l : StrongDual ℝ E) :
+    materialChartTangent «D» l →L[ℝ] l.ker :=
+  (Submodule.inclusion (show materialChartTangent «D» l ≤ l.ker from
+    fun z hz => ((mem_materialChartTangent «D» l z).mp hz).2)).toContinuousLinearMap
 
-private theorem moving_gaussian_at_radial_center {X S F ι K P : Type*}
+private theorem moving_gaussian_at_radial_center {X S F «ι» K P : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]
     [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
-    [Fintype ι] [DecidableEq ι] (j : S ≃ₗ[ℝ] SymmetricSquare X) (metric : S ≃L[ℝ] StrongDual ℝ S)
-    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ X) (C : S →L[ℝ] F)
+    [Fintype «ι»] [DecidableEq «ι»] (j : S ≃ₗ[ℝ] SymmetricSquare X) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis «ι» ℝ X) (C : S →L[ℝ] F)
     (dC : X →L[ℝ] S →L[ℝ] F) (hC : Function.Surjective C) (hdim : finrank ℝ S = finrank ℝ F + finrank ℝ X)
     (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ X) (slice : K →L[ℝ] P) (u : StrongDual ℝ X)
     (hu : u = chart (1,0)) (q : C.ker) (s : ℝ) (hs : 0 < s * mixedStressPencil j C u u q)
@@ -79,7 +79,7 @@ private theorem moving_gaussian_at_radial_center {X S F ι K P : Type*}
   exact exists_moving_gaussian_host_hit_of_rank_and_readings (by decide : 4 ≤ 96) j metric hm e C dC
     hC hdim chart slice q s hs hr hn (w 0) (w 1) L (HasPhysicalCubicMinors.election_inputs hmin)
 
-variable {n : ℕ} {X S F Y I ι : Type*}
+variable {n : ℕ} {X S F Y I «ι» : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
@@ -88,25 +88,25 @@ variable {n : ℕ} {X S F Y I ι : Type*}
     {b : Basis (Fin n) ℝ (StrongDual ℝ X)}
     {B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ)}
     {R : PencilStressCoordinates n →ₗ[ℝ] Y} (a : InstalledPencilRows j C b B R)
-    [Fintype ι] [DecidableEq ι]
+    [Fintype «ι»] [DecidableEq «ι»]
     {hC : Function.Surjective C} {stress : C.ker} {sign : ℝ} {sheet : Set (StrongDual ℝ X)}
     {β : I → StrongDual ℝ X} {mask : I → ℝ}
 
 theorem installed_cubic_minors_moving_phase (metric : S ≃L[ℝ] StrongDual ℝ S)
-    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ X)
+    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis «ι» ℝ X)
     (hdim : finrank ℝ S = finrank ℝ F + finrank ℝ X) (f : InstalledGroupFrames a hC stress sign sheet β mask)
-    {D : Submodule ℝ (StrongDual ℝ X)} {l : StrongDual ℝ (StrongDual ℝ X)} {ξ : StrongDual ℝ X}
-    (P : InstalledGroupChart j C stress sign D l ξ) (hsheet : sheet ⊆ P.carrier)
+    {«D» : Submodule ℝ (StrongDual ℝ X)} {l : StrongDual ℝ (StrongDual ℝ X)} {ξ : StrongDual ℝ X}
+    (P : InstalledGroupChart j C stress sign «D» l ξ) (hsheet : sheet ⊆ P.carrier)
     (dC : X →L[ℝ] S →L[ℝ] F) (g : Fin (installedGroupCount n)) (hmin : installedMaterialCubicMinors a metric e f dC g) :
     let pt := P.materialPoint (hsheet (f.mark g).onSheet)
     MovingGaussianHostHit 96 j metric e C dC (installedAngularCoordinates l (f.mark g).u pt.coordinate)
-      (installedMaterialSlice D l) stress sign := by
+      (installedMaterialSlice «D» l) stress sign := by
   intro pt
   let u := (f.mark g).u
   let chart := installedAngularCoordinates l u pt.coordinate
-  let slice := installedMaterialSlice D l
+  let slice := installedMaterialSlice «D» l
   have hcenter : chart (1,0) = u := by change (1:ℝ) • u + 0 = u; simp
-  have hslice : affineAngularSlice chart slice = (materialChartTangent D l).subtypeL := by
+  have hslice : affineAngularSlice chart slice = (materialChartTangent «D» l).subtypeL := by
     apply ContinuousLinearMap.ext
     intro v
     change (0:ℝ) • u + (v : StrongDual ℝ X) = v
@@ -120,10 +120,10 @@ theorem installed_cubic_minors_moving_phase (metric : S ≃L[ℝ] StrongDual ℝ
 common reserve for the entire moving marked Gaussian conclusion. -/
 theorem elect_installed_velocities_with_moving_phases [Fintype I]
     (metric : S ≃L[ℝ] StrongDual ℝ S) (hm : ∀ q : S, q ≠ 0 → 0 < metric q q)
-    (e : Basis ι ℝ X) (hn : fixedDimensionThreshold ≤ n) (hY : finrank ℝ Y = n-1)
+    (e : Basis «ι» ℝ X) (hn : fixedDimensionThreshold ≤ n) (hY : finrank ℝ Y = n-1)
     (hrows : a.heldTensorEntries) (f : InstalledGroupFrames a hC stress sign sheet β mask)
-    {D : Submodule ℝ (StrongDual ℝ X)} {l : StrongDual ℝ (StrongDual ℝ X)} {ξ : StrongDual ℝ X}
-    (P : InstalledGroupChart j C stress sign D l ξ) (hsheet : sheet ⊆ P.carrier)
+    {«D» : Submodule ℝ (StrongDual ℝ X)} {l : StrongDual ℝ (StrongDual ℝ X)} {ξ : StrongDual ℝ X}
+    (P : InstalledGroupChart j C stress sign «D» l ξ) (hsheet : sheet ⊆ P.carrier)
     (A : I → EuclideanSpace ℝ (Fin 4) →ₗ[ℝ] Y) (hrank : ∀ i, 3 ≤ finrank ℝ (A i).range)
     (T : I → EuclideanSpace ℝ (Fin 4) ≃ₗ[ℝ] EuclideanSpace ℝ (Fin 4)) (θ : I → Real.Angle)
     (radius : I → ℝ) (hR : ∀ i, 0 < radius i) (henergy : ∀ i, ‖fourEnergyColumns (A i)‖ = radius i)
@@ -138,7 +138,7 @@ theorem elect_installed_velocities_with_moving_phases [Fintype I]
       ∃ η : ℝ, 0 < η ∧ ∀ dC : X →L[ℝ] S →L[ℝ] F, ‖dC - lead p‖ < η → ∀ g,
         let pt := P.materialPoint (hsheet (f.mark g).onSheet)
         MovingGaussianHostHit 96 j metric e C dC (installedAngularCoordinates l (f.mark g).u pt.coordinate)
-          (installedMaterialSlice D l) stress sign := by
+          (installedMaterialSlice «D» l) stress sign := by
   intro x dx value velocity lead
   obtain ⟨p,hp,hv,hE,η,hη,hr⟩ := elect_installed_cubic_velocities a metric hm e hrows f A hrank T θ radius
     hR henergy dHeld hHeld hU
