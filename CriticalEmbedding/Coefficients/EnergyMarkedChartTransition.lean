@@ -43,17 +43,27 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
 
-variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 5000000
+set_option synthInstance.maxHeartbeats 160000
+set_option maxRecDepth 8192
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
   (ε : ℝ) {lo hi : ℝ} {f : M → ReferenceAmbient n} (x : M) (s : Icc lo hi) {J : Type} [Fintype J] (c : J → Frequency (n/20) →₀ ℂ)
 
 local notation "Nrm" => normalSpace (I := I₀) f
 local notation "Hold" => originalIntegerHeld (I := I₀) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-  (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
-local notation "K" => (fun a : Torus (n/20) => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,a,s))))
-local notation "Rows" => (fun _ : Torus (n/20) => originalMaskedOptional (I := I₀) D raw z sf ds x)
+  (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
+local notation "K" => physicalHeldKernelAt (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (x := x) («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (θ := θ) (d := d) (ds := ds)
+  (lo := lo) (hi := hi) (ε := ε) (δ := δ) (C := C) (code := code) (pulse := s)
+local notation "Rows" => (fun _ : Torus (n/20) => originalMaskedOptional (I := I₀) «D» raw z sf ds x)
 
 local notation "Ang" => (Fin (n/20) → ℝ)
 local notation "Host" => HeldChartMark E₀ (n/20)
@@ -62,18 +72,18 @@ local notation "Fr" => (Fin (2*n-1) → Host → Y₀)
 local notation "Pol" => (J → VectorBundleCore.Fiber (stressBundleCore I₀ M) x →L[ℝ] normalSpace (I := I₀) f x)
 local notation "FC" => (Fin (2*n-1) → ℝ)
 local notation "axis" => fundedTorusAxis n
-local notation "layout" => CoupledQuint.measuring pos D.name
-  (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
-local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
+local notation "layout" => CoupledQuint.measuring pos «D».name
+  (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
+local notation "base" => fun (x : M) (i : Fin («D».beforePulse+1)) => restoredScalarList pos axis z m «D».name ρ θ raw i x
 local notation "Sols" => solvedScalarFamily layout ds base ε
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 
 local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
-local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
-local notation "Row" => frameOptionalRow D raw z sf ds b x
-local notation "Read" => originalNominatedRead D raw z sf ds x s b
+local notation "yAt" => (fun (v : Ang) => ((extChartAt I₀ x x,v,Subtype.val s) : Host))
+local notation "Row" => frameOptionalRow «D» raw z sf ds b x
+local notation "Read" => originalNominatedRead «D» raw z sf ds x s b
 local notation "Offset" => originalNominatedOffset x s c b
 local notation "HostCoeffs" => FourColumnFamily n (Nrm x)
 local notation "Mark" => (Ang × Nrm x)
@@ -81,49 +91,49 @@ local notation "FullMark" => (Mark × Pol)
 
 local notation "Model" => ProjectorModel n (n-1)
 local notation "Root" => originalNominatedRoot (f := f) (lo := lo) (hi := hi) (code := code)
-  D raw z m ρ sf θ d ds δ C ε x s c
+  «D» raw z m ρ sf θ d ds δ C ε x s c
 local notation "Dir" => originalNominatedDirection (f := f) (lo := lo) (hi := hi) (code := code)
-  D raw z m ρ sf θ d ds δ C ε x s c
+  «D» raw z m ρ sf θ d ds δ C ε x s c
 
 open MovingEquationChange MarkedDerivativeNaturality IncidenceOrientation MarkedNormalFrameReading
 variable (R : OldLine n → ℝ) (hR : ∀ i,0<R i)
 local notation "Sphere" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R
 local notation "Mod" => ProjectorModel n (n-1)
-local notation "Mk" => ProjectiveMark (E := Nrm x) z.oldRows
+local notation "Mk" => ProjectiveMark (E := Nrm x) (SparseIntegerCharacters.oldRows z)
 variable (a₁ a₂ : EnergySphereProduct (V := EnergyColumnSpace (normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)) R)
   (b₁ b₂ : Basis (Fin (n-1)) ℝ (normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)) (i₁ : Fin (n-1))
   (i₂ : ProjectorChartIndex n (n-1) (normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x))
   (fr₁ fr₂ : Fin (2*n-1) → HeldChartMark (CriticalEmbedding.E n) (n/20) → StressCoordinateModel n)
   (hf : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw i))
-  (hs : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞
-    (solvedScalarFamily (CoupledQuint.measuring pos D.name
-      (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n)))
-      (paidSiteColor (n := n))) ds (fun (point : M) (i : Fin (D.beforePulse+1)) =>
-        restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw i point) ε))
+  (hs : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞
+    (solvedScalarFamily (CoupledQuint.measuring pos «D».name
+      (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n)))
+      (paidSiteColor (n := n))) ds (fun (point : M) (i : Fin («D».beforePulse+1)) =>
+        restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i point) ε))
 
-local notation "P₁" => (EnergyTangentProduct a₁.val × Pol)
-local notation "P₂" => (EnergyTangentProduct a₂.val × Pol)
+local notation "P₁" => (EnergyTangentProduct (Subtype.val a₁) × Pol)
+local notation "P₂" => (EnergyTangentProduct (Subtype.val a₂) × Pol)
 local notation "φ" => polynomialChartChange (Z := Pol) R a₁ a₂
 local notation "dom" => polynomialOverlap (Z := Pol) R a₁ a₂
 local notation "S₁" => spherePolynomialEquation (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-  (f := f) (lo := lo) (hi := hi) D raw z sf ds x s c b R a₁ b₁ i₁ fr₁
+  (f := f) (lo := lo) (hi := hi) «D» raw z sf ds x s c b R a₁ b₁ i₁ fr₁
 local notation "S₂" => spherePolynomialEquation (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-  (f := f) (lo := lo) (hi := hi) D raw z sf ds x s c b R a₂ b₂ i₂.pivot fr₂
-local notation "A₀" => z.oldRows
+  (f := f) (lo := lo) (hi := hi) «D» raw z sf ds x s c b R a₂ b₂ i₂.pivot fr₂
+local notation "A₀" => (SparseIntegerCharacters.oldRows z)
 local notation "sw" => switchChart A₀ b₁ i₁ b₂ i₂
-local notation "mk₁" k:max => chartMark A₀ b₁ i₁ k
-local notation "mk₂" k => chartMark A₀ b₂ i₂.pivot k
+local notation:max "mk₁" k:arg => chartMark A₀ b₁ i₁ k
+local notation:max "mk₂" k:arg => chartMark A₀ b₂ i₂.pivot k
 local notation "readEq" => energy_equation_coordinates (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-  (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
+  (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
 local notation "energy" => energyEquationFiber (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-  (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c
+  (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c
 local notation "win" => heldWindow (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-  (lo := lo) (hi := hi) (code := code) x D raw z m ρ θ d ds b ε δ C s
+  (lo := lo) (hi := hi) (code := code) x «D» raw z m ρ θ d ds b ε δ C s
 local notation "row" => originalReadAt (n := n) (M := M) (lo := lo) (hi := hi) x b s
 local notation "bases" => physical_basis_at_record (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-  (f := f) (lo := lo) (hi := hi) (code := code) x D raw z m ρ θ d ds b ε δ C s hf hs
+  (f := f) (lo := lo) (hi := hi) (code := code) x «D» raw z m ρ θ d ds b ε δ C s hf hs
 local notation "windowRead" => heldWindow_reads (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-  (lo := lo) (hi := hi) (code := code) x D raw z m ρ θ d ds b ε δ C s
+  (lo := lo) (hi := hi) (code := code) x «D» raw z m ρ θ d ds b ε δ C s
 
 include hR hf hs in
 /-- These are the actual parameter and mark Jacobians of the full
@@ -195,13 +205,15 @@ theorem energy_marked_change (k : Mod) (target : mk₁ k∈chartMarkTarget A₀ 
   refine ⟨W,W',d₀,hw,hw',fun v => congrArg L' (L.symm_apply_apply v),values,?_,?_⟩
   · intro v
     have d₁ : DifferentiableAt ℝ (fun q : P₁ => S₁ (q,k)) p :=
-      diff₁.comp p (hasFDerivAt_prodMk_left (𝕜 := ℝ) p k).differentiableAt
+      differentiableAt_fixed_mark (F := S₁) diff₁
     have d₂ : DifferentiableAt ℝ (fun q : P₂ => S₂ (q,sw k)) (φ p) :=
-      diff₂.comp (φ p) (hasFDerivAt_prodMk_left (𝕜 := ℝ) (φ p) (sw k)).differentiableAt
+      differentiableAt_fixed_mark (F := S₂) diff₂
     have op := (polynomialOverlap_open (Z := Pol) R hR a₁ a₂).mem_nhds whereP
     have diff : ContDiffAt ℝ ∞ φ p := (polynomialChange_smooth (Z := Pol) R hR a₁ a₂).contDiffAt op
     have h := parameter_change (fun q => S₁ (q,k)) (fun q => S₂ (q,sw k)) φ p d₁ d₂
-      (diff.differentiableAt (by simp)) d₀.toContinuousLinearMap (op.mono fun w hw => (values w hw).symm)
+      (diff.differentiableAt (by simp)) d₀.toContinuousLinearMap (by
+        filter_upwards [op] with w hw
+        exact (values w hw).symm)
     exact (congrArg (fun T : P₁ →L[ℝ] FC => T v) h).symm
   · intro v
     have d₁ : DifferentiableAt ℝ (fun u : Mod => S₁ (p,u)) k :=
