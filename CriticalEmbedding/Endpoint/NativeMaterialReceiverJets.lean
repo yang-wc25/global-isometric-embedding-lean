@@ -11,6 +11,8 @@ observation map. The width ratio and physical width have different roles
 in the exact differentiated field.
 -/
 noncomputable section
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
 open Set Filter Metric MeasureTheory Matrix MvPolynomial Manifold Bundle
 open GlobalEmbedding.Paper GlobalEmbedding.Offline
 open scoped BigOperators ContDiff Topology Matrix MatrixOrder ComplexOrder ComplexConjugate Classical
@@ -37,9 +39,9 @@ variable {Z S τ : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [Fintype τ] {k : ℕ}
 local notation "N₀" => E k
 
-private theorem materialC {D : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D] {O : Set D}
-    {f : D → ℂ} (h : ContDiffOn ℝ ∞ f O) :
-    SmoothCoefficientsOn (ι:=Fin n) O (fun z => C (f z)) := by
+private theorem materialC {«D» : Type*} [NormedAddCommGroup «D»] [NormedSpace ℝ «D»] {O : Set «D»}
+    {f : «D» → ℂ} (h : ContDiffOn ℝ ∞ f O) :
+    SmoothCoefficientsOn («ι»:=Fin n) O (fun z => C (f z)) := by
   simpa only [smul_eq_C_mul,mul_one] using
     SmoothCoefficientsOn.scale h (SmoothCoefficientsOn.const (1:Pol₀))
 
@@ -62,9 +64,9 @@ arguments of the elected column, Riesz lift, root and covector are kept.
 A single early cap works for all columns of the normalized history. -/
 def markedReceiverRow (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare X₀) (μ : ℝ)
     (G : X₀ → Y₀) (frame : X₀ → N₀ →L[ℝ] Y₀) (strength : X₀ → N₀ →L[ℝ] N₀)
-    (H : Z → Mat₀) (ξ : Z → StrongDual ℝ X₀) (f : Z → Col₀) (D : ℕ)
+    (H : Z → Mat₀) (ξ : Z → StrongDual ℝ X₀) (f : Z → Col₀) («D» : ℕ)
     (a : A₀) (s : Fin 3) (p : Z × X₀) : Pol₀ :=
-  rebasePolynomial (D+1) (normalizedPhysicalMatrix (H p.1))
+  rebasePolynomial («D»+1) (normalizedPhysicalMatrix (H p.1))
     (nativeReceiverPolynomial basis j μ G frame strength (H p.1) (ξ p.1) p.2 a (f p.1) s)
 
 /-- Joint smoothness follows from the normalized physical column and the
@@ -72,7 +74,7 @@ original metric geometry. No smoothness hypothesis is placed on the
 reconstructed polynomial or the resulting Hermitian tensor. -/
 theorem markedReceiverRow_regular (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare X₀)
     (μ α : ℝ) (G : X₀ → Y₀) (frame : X₀ → N₀ →L[ℝ] Y₀) (strength : X₀ → N₀ →L[ℝ] N₀)
-    (H : Z → Mat₀) (ξ : Z → StrongDual ℝ X₀) (f : Z → Col₀) (D : ℕ)
+    (H : Z → Mat₀) (ξ : Z → StrongDual ℝ X₀) (f : Z → Col₀) («D» : ℕ)
     (Ω : Set Z) (O : Set X₀) (op : IsOpen O)
     (phys : PhysicalShapeRowSource μ α G frame strength O) (imm : ∀ x∈O,Function.Injective (fderiv ℝ G x))
     (hf : ContDiffOn ℝ ∞ frame O) (ht : ContDiffOn ℝ ∞ strength O)
@@ -80,7 +82,7 @@ theorem markedReceiverRow_regular (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] Sy
     (hH : ∀ i l,ContDiffOn ℝ ∞ (fun z => H z i l) Ω) (symm : ∀ z∈Ω,(H z).transpose=H z)
     (positive : ∀ z∈Ω,(phaseImaginaryWeight (H z)).PosDef)
     (hξ : ContDiffOn ℝ ∞ ξ Ω) (sf : SmoothColumnOn Ω f) (a : A₀) (s : Fin 3) :
-    SmoothCoefficientsOn (Ω ×ˢ O) (markedReceiverRow basis j μ G frame strength H ξ f D a s) := by
+    SmoothCoefficientsOn (Ω ×ˢ O) (markedReceiverRow basis j μ G frame strength H ξ f «D» a s) := by
   let rows := nativeAmbientRows basis j μ G frame strength
   have rowReg := nativeAmbientRows_smooth basis j μ α G frame strength O op phys imm hf ht normal
   have sg : ContDiffOn ℝ ∞ G O := fun x hx => (phys.regular x hx).contDiffWithinAt
@@ -102,9 +104,11 @@ theorem markedReceiverRow_regular (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] Sy
   have derivative (l i : I₀) : ContDiffOn ℝ ∞ (fun z : Z × X₀ =>
       directionChange (nativeRoot (H z.1)) (fun v =>
         physicalKernelSymbol j rows (InnerProductSpace.toDual ℝ X₀ (e₀ v)) z.2) l a i) (Ω ×ˢ O) :=
-    ContDiffOn.sum fun v _ => (Complex.ofRealCLM.contDiff.comp_contDiffOn (fst (root l v))).mul
+    ContDiffOn.sum (s := Finset.univ) fun v _ => (Complex.ofRealCLM.contDiff.comp_contDiffOn (fst (root l v))).mul
       (snd (static.2.2 v a i))
-  apply rebasePolynomial_smooth _ _ _ _ (fun l i => contDiffOn_const.mul (fst (root l i)))
+  refine rebasePolynomial_smooth (Ω ×ˢ O) («D»+1) (fun p => normalizedPhysicalMatrix (H p.1))
+    (fun p => nativeReceiverPolynomial basis j μ G frame strength (H p.1) (ξ p.1) p.2 a (f p.1) s)
+    (fun l i => contDiffOn_const.mul (fst (root l i))) ?_
   fin_cases s
   · exact (SmoothCoefficientsOn.const _).mul (SmoothCoefficientsOn.sum Finset.univ _ fun i _ =>
       (materialC (car i)).mul (cp i))
@@ -123,15 +127,15 @@ theorem markedReceiverRow_same_section {κ : Type*} [Fintype κ]
     (H : Z → Mat₀) (ξ : Z → StrongDual ℝ X₀) (center : Z → X₀)
     (car conn : Z → X₀ → Matrix κ I₀ ℂ) (dir : Z → I₀ → X₀ → Matrix κ I₀ ℂ)
     (R : Z → Matrix I₀ κ ℂ) (L : Z → Matrix (Fin 2) κ ℂ) (B : Z → I₀ → ℂ)
-    (U : Z → Matrix I₀ (Fin 2) ℂ) (b : Z → ℂ) (order D : ℕ) (p : Z) :
+    (U : Z → Matrix I₀ (Fin 2) ℂ) (b : Z → ℂ) (order «D» : ℕ) (p : Z) :
     let wh := fun v => whitenedHessian (H v)
     let Q := fun v => nativeMaterialOperator 1 (wh v) (center v) (car v) (conn v) (dir v) (b v)
     let P := stressOperators 1 (wh p) (center p) (car p) (conn p) (dir p)
     let vs := transportCoefficients P (Complex.I • car p (center p)) (L p) (B p) 1 (U p) order (R p)
     let fs := materialCoefficients Q R L B 1 U b order
     ∀ u : Fin fs.length,∀ h : u.val<vs.length,∀ a s x,
-      markedReceiverRow basis j μ G frame strength H ξ (fs.get u) D a s (p,x) =
-      b p^(positiveGrade vs ⟨u.val,h⟩) • rebasePolynomial (D+1) (normalizedPhysicalMatrix (H p))
+      markedReceiverRow basis j μ G frame strength H ξ (fs.get u) «D» a s (p,x) =
+      b p^(positiveGrade vs ⟨u.val,h⟩) • rebasePolynomial («D»+1) (normalizedPhysicalMatrix (H p))
         (nativeReceiverPolynomial basis j μ G frame strength (H p) (ξ p) x a (vs.get ⟨u.val,h⟩) s) := by
   intro wh Q P vs fs u h a s x
   have listed := materialCoefficients_same_physical_wave 1 wh center car conn dir R L B U b order p
@@ -294,61 +298,61 @@ theorem mixedSlowVelocity_read (lift : X₀ →L[ℝ] P) (H : P → Mat₀) (ξ 
   rw [deriv]
   simp [mixedSlowVelocity,J,chart]
 
-private theorem slowDerivativeGrowth {D V : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D]
-    [NormedAddCommGroup V] [NormedSpace ℝ V] {f : D → V} (h : Function.HasTemperateGrowth f) :
+private theorem slowDerivativeGrowth {«D» V : Type*} [NormedAddCommGroup «D»] [NormedSpace ℝ «D»]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] {f : «D» → V} (h : Function.HasTemperateGrowth f) :
     Function.HasTemperateGrowth (fderiv ℝ f) := by
   refine ⟨h.1.fderiv_right (by simp),?_⟩
   intro j
   obtain ⟨k,C,b⟩ := h.2 (j+1)
   exact ⟨k,C,fun x => (norm_iteratedFDeriv_fderiv (𝕜:=ℝ)).trans_le (b x)⟩
 
-private theorem slowApplyGrowth {D A V : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D]
+private theorem slowApplyGrowth {«D» A V : Type*} [NormedAddCommGroup «D»] [NormedSpace ℝ «D»]
     [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup V] [NormedSpace ℝ V]
-    {f : D → A →L[ℝ] V} {g : D → A} (h : Function.HasTemperateGrowth f) (k : Function.HasTemperateGrowth g) :
+    {f : «D» → A →L[ℝ] V} {g : «D» → A} (h : Function.HasTemperateGrowth f) (k : Function.HasTemperateGrowth g) :
     Function.HasTemperateGrowth (fun t => f t (g t)) :=
   (ContinuousLinearMap.apply ℝ V).flip.bilinear_hasTemperateGrowth h k
 
-private theorem slowProdGrowth {D : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D]
-    {κ : Type*} (s : Finset κ) (f : κ → D → ℂ) (growth : ∀ v∈s,Function.HasTemperateGrowth (f v)) :
+private theorem slowProdGrowth {«D» : Type*} [NormedAddCommGroup «D»] [NormedSpace ℝ «D»]
+    {κ : Type*} (s : Finset κ) (f : κ → «D» → ℂ) (growth : ∀ v∈s,Function.HasTemperateGrowth (f v)) :
     Function.HasTemperateGrowth (fun q => ∏ v∈s,f v q) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using (Function.HasTemperateGrowth.const (E:=D) (1:ℂ))
+  | empty => simpa using (Function.HasTemperateGrowth.const (E:=«D») (1:ℂ))
   | insert i s off ih =>
     simp only [Finset.prod_insert off]
     exact (growth i (Finset.mem_insert_self ..)).mul (ih (fun v hv => growth v (Finset.mem_insert_of_mem hv)))
 
 /-- The coefficient-box model can be freely cut off outside the chosen
 material guard. No cutoff is put on Y, even for a growing window. -/
-def receiverBoxExtension (D : ℕ) (row : P → Pol₀) (η : P → ℝ) (q : D₀) : ℂ :=
-  ∑ b : I₀ → Fin (D+1),((η q.1:ℂ)*(row q.1).coeff (boundedMomentExponent D b))*
+def receiverBoxExtension («D» : ℕ) (row : P → Pol₀) (η : P → ℝ) (q : D₀) : ℂ :=
+  ∑ b : I₀ → Fin («D»+1),((η q.1:ℂ)*(row q.1).coeff (boundedMomentExponent «D» b))*
     ∏ i,(q.2 i:ℂ)^(b i).val
 
-theorem receiverBoxExtension_growth [FiniteDimensional ℝ P] (D : ℕ) (row : P → Pol₀)
+theorem receiverBoxExtension_growth [FiniteDimensional ℝ P] («D» : ℕ) (row : P → Pol₀)
     (O : Set P) (op : IsOpen O) (reg : SmoothCoefficientsOn O row) (η : P → ℝ)
     (sη : ContDiff ℝ ∞ η) (cη : HasCompactSupport η) (support : tsupport η⊆O) :
-    Function.HasTemperateGrowth (receiverBoxExtension D row η) := by
+    Function.HasTemperateGrowth (receiverBoxExtension «D» row η) := by
   have hp := (ContinuousLinearMap.fst ℝ P X₀).hasTemperateGrowth
   have y (i : I₀) := (Complex.ofRealCLM.comp ((PiLp.proj 2 (fun _ : I₀ => ℝ) i).comp
     (ContinuousLinearMap.snd ℝ P X₀))).hasTemperateGrowth
   apply Function.HasTemperateGrowth.sum
   intro b _
-  have compact := cη.smul_right (f':=fun z => (row z).coeff (boundedMomentExponent D b))
+  have compact := cη.smul_right (f':=fun z => (row z).coeff (boundedMomentExponent «D» b))
   have coeff := compact.hasTemperateGrowth (ground_cut_extension O op _ (reg _) η sη support)
   exact (coeff.comp hp).mul (slowProdGrowth Finset.univ _ (fun i _ => (y i).pow (b i).val))
 
-theorem receiverBoxExtension_germ (D : ℕ) (row : P → Pol₀) (O : Set P) (op : IsOpen O)
-    (degree : ∀ z∈O,(row z).totalDegree≤D) (η : P → ℝ) {p : P} (inside : p∈O)
+theorem receiverBoxExtension_germ («D» : ℕ) (row : P → Pol₀) (O : Set P) (op : IsOpen O)
+    (degree : ∀ z∈O,(row z).totalDegree≤«D») (η : P → ℝ) {p : P} (inside : p∈O)
     (one : η =ᶠ[𝓝 p] fun _ => 1) (Y : X₀) :
-    receiverBoxExtension D row η =ᶠ[𝓝 (p,Y)] fun q => eval (fun i => (q.2 i:ℂ)) (row q.1) := by
+    receiverBoxExtension «D» row η =ᶠ[𝓝 (p,Y)] fun q => eval (fun i => (q.2 i:ℂ)) (row q.1) := by
   filter_upwards [continuous_fst.continuousAt.eventually one,
     continuous_fst.continuousAt.eventually (op.mem_nhds inside)] with q h hs
-  simp only [receiverBoxExtension,h,Complex.ofReal_one,one_mul,eval_physical_box D _ (degree _ hs)]
+  simp only [receiverBoxExtension,h,Complex.ofReal_one,one_mul,eval_physical_box «D» _ (degree _ hs)]
 
 /-- Build a tempered representative over the whole offset space,
 agreeing near the purchased compact material body. The actual positive
 quadratic form is untouched on that body. -/
-theorem exists_receiver_energy_model [FiniteDimensional ℝ P] (D : ℕ)
+theorem exists_receiver_energy_model [FiniteDimensional ℝ P] («D» : ℕ)
     (O K : Set P) (op : IsOpen O) (inside : K⊆O)
     (η : P → ℝ) (sη : ContDiff ℝ ∞ η) (cη : HasCompactSupport η) (supp : tsupport η⊆O)
     (one : ∀ p∈K,η =ᶠ[𝓝 p] fun _ => 1) (grade shift : J → ℕ)
@@ -356,7 +360,7 @@ theorem exists_receiver_energy_model [FiniteDimensional ℝ P] (D : ℕ)
     (P₀ : J → A₀ → P → Pol₀) (lift : X₀ →L[ℝ] P) (i l : I₀)
     (sw : ContDiffOn ℝ ∞ width O) (sr : ContDiffOn ℝ ∞ ratio O) (swt : ContDiffOn ℝ ∞ weight O)
     (sH : ∀ a b,ContDiffOn ℝ ∞ (fun p => H p a b) O) (sξ : ContDiffOn ℝ ∞ ξ O)
-    (sp : ∀ j a,SmoothCoefficientsOn O (P₀ j a)) (degree : ∀ j a p∈O,(P₀ j a p).totalDegree≤D) :
+    (sp : ∀ j a,SmoothCoefficientsOn O (P₀ j a)) (degree : ∀ j a p∈O,(P₀ j a p).totalDegree≤«D») :
     let F := mixedAmplitude grade shift width ratio P₀
     let E := mixedSlowEnergy lift H ξ width weight F i l
     ∃ A Q : D₀ → ℝ,Function.HasTemperateGrowth A ∧ Function.HasTemperateGrowth Q ∧
@@ -380,9 +384,9 @@ theorem exists_receiver_energy_model [FiniteDimensional ℝ P] (D : ℕ)
   let r := fun t => (localized ratio t:ℂ)
   have hd := Complex.ofRealCLM.hasTemperateGrowth.comp (growth width sw)
   have hr := Complex.ofRealCLM.hasTemperateGrowth.comp (growth ratio sr)
-  let f (a : A₀) := fun t => ∑ j,r t^grade j*d t^shift j*receiverBoxExtension D (P₀ j a) η t
+  let f (a : A₀) := fun t => ∑ j,r t^grade j*d t^shift j*receiverBoxExtension «D» (P₀ j a) η t
   have sf (a) : Function.HasTemperateGrowth (f a) := Function.HasTemperateGrowth.sum fun j _ =>
-    (((hr.pow _).mul (hd.pow _)).mul (receiverBoxExtension_growth D (P₀ j a) O op (sp j a) η sη cη supp))
+    (((hr.pow _).mul (hd.pow _)).mul (receiverBoxExtension_growth «D» (P₀ j a) O op (sp j a) η sη cη supp))
   let vel (a : A₀) (i : I₀) (t : D₀) :=
     Complex.I*((u t (e₀ i):ℂ)+d t*∑ v,h i v t*Yc v t)*f a t+
       d t^2*fderiv ℝ (f a) t (lift (e₀ i),0)+d t*fderiv ℝ (f a) t (0,e₀ i)
@@ -412,9 +416,9 @@ theorem exists_receiver_energy_model [FiniteDimensional ℝ P] (D : ℕ)
   refine ⟨A,Q,ag,qg,fun p hp Y => (quad hp Y).self_of_nhds,?_⟩
   intro p hp Y
   have eqF (a : A₀) : f a =ᶠ[𝓝 (p,Y)] F a := by
-    have all : ∀ᶠ q in 𝓝 (p,Y),∀ j,receiverBoxExtension D (P₀ j a) η q =
+    have all : ∀ᶠ q in 𝓝 (p,Y),∀ j,receiverBoxExtension «D» (P₀ j a) η q =
         eval (fun l => (q.2 l:ℂ)) (P₀ j a q.1) :=
-      Filter.eventually_all.mpr (fun j => receiverBoxExtension_germ D (P₀ j a) O op (degree j a) η (inside hp) (one p hp) Y)
+      Filter.eventually_all.mpr (fun j => receiverBoxExtension_germ «D» (P₀ j a) O op (degree j a) η (inside hp) (one p hp) Y)
     filter_upwards [all,germ ratio hp Y,germ width hp Y] with q h a' b'
     simp only [f,F,mixedAmplitude,r,d,h,a',b']
   have eqV (a l) : vel a l =ᶠ[𝓝 (p,Y)] fun t => mixedSlowVelocity lift H ξ width (F a) t l := by
@@ -436,14 +440,14 @@ local notation "D₀" => P × X₀
 /-- A single fee on any compact material set inside the open physical
 guard. The finite cover is constructed before the width, selected site
 or offset is chosen. The unbounded Y variable is present in all mixed jets. -/
-theorem exists_compact_receiver_energy_jets (N D : ℕ) (O K : Set P) (op : IsOpen O)
+theorem exists_compact_receiver_energy_jets (N «D» : ℕ) (O K : Set P) (op : IsOpen O)
     (compact : IsCompact K) (inside : K⊆O) (grade shift : J → ℕ)
     (width ratio weight : P → ℝ) (H : P → Mat₀) (ξ : P → StrongDual ℝ X₀)
     (P₀ : J → A₀ → P → Pol₀) (lift : X₀ →L[ℝ] P) (i l : I₀)
     (sw : ContDiffOn ℝ ∞ width O) (sr : ContDiffOn ℝ ∞ ratio O) (swt : ContDiffOn ℝ ∞ weight O)
     (sH : ∀ a b,ContDiffOn ℝ ∞ (fun p => H p a b) O) (sξ : ContDiffOn ℝ ∞ ξ O)
     (symm : ∀ p∈K,(H p).transpose=H p) (positive : ∀ p∈K,(phaseImaginaryWeight (H p)).PosDef)
-    (sp : ∀ j a,SmoothCoefficientsOn O (P₀ j a)) (degree : ∀ j a p∈O,(P₀ j a p).totalDegree≤D) :
+    (sp : ∀ j a,SmoothCoefficientsOn O (P₀ j a)) (degree : ∀ j a p∈O,(P₀ j a p).totalDegree≤«D») :
     let F := mixedAmplitude grade shift width ratio P₀
     let E := mixedSlowEnergy lift H ξ width weight F i l
     ∃ c>0,∃ C>0,∀ p∈K,∀ Y : X₀,ContDiffAt ℝ ∞ E (p,Y) ∧
@@ -461,7 +465,7 @@ theorem exists_compact_receiver_energy_jets (N D : ℕ) (O K : Set P) (op : IsOp
         (fun _ h => ball_subset_closedBall ((supp h).2))
     let L := K∩closedBall (p:P) r
     have close : IsCompact L := compact.inter_right isClosed_closedBall
-    obtain ⟨A,Q,ag,qg,eq,near⟩ := exists_receiver_energy_model D O L op
+    obtain ⟨A,Q,ag,qg,eq,«near»⟩ := exists_receiver_energy_model «D» O L op
       (fun _ h => inside h.1) η sη compactη (fun _ h => (supp h).1)
       (fun _ h => one _ h.2) grade shift width ratio weight H ξ P₀ lift i l sw sr swt sH sξ sp degree
     have floor (z) (hz : z∈L) (Y : X₀) : (2*c)*‖Y‖^2 ≤ Q (z,Y) := by
@@ -471,7 +475,7 @@ theorem exists_compact_receiver_energy_jets (N D : ℕ) (O K : Set P) (op : IsOp
     have regular : ContDiff ℝ ∞ (fun z => A z*Real.exp (-Q z)) := ag.1.mul (Real.contDiff_exp.comp qg.1.neg)
     refine ⟨r,rp,C,hC,?_⟩
     intro z hz Y
-    have germ := near z hz Y
+    have germ := «near» z hz Y
     refine ⟨regular.contDiffAt.congr_of_eventuallyEq germ,?_⟩
     intro j hj
     rw [(germ.iteratedFDeriv ℝ j).self_of_nhds]
@@ -534,14 +538,14 @@ theorem compact_receiver_taylor_from_jets (m q : ℕ) (E : D₀ → ℝ) (K : Se
 /-- Price of the entire Taylor remainder bought from actual polynomial
 coefficients and compact P04 damping. No remainder estimate, derivative
 L¹ price or unbounded-offset regularity is assumed. -/
-theorem exists_receiver_hermitian_taylor (m q D : ℕ) (O K : Set P) (op : IsOpen O)
+theorem exists_receiver_hermitian_taylor (m q «D» : ℕ) (O K : Set P) (op : IsOpen O)
     (compact : IsCompact K) (inside : K⊆O) (grade shift : J → ℕ)
     (width ratio weight : P → ℝ) (H : P → Mat₀) (ξ : P → StrongDual ℝ X₀)
     (P₀ : J → A₀ → P → Pol₀) (lift : X₀ →L[ℝ] P) (i l : I₀)
     (sw : ContDiffOn ℝ ∞ width O) (sr : ContDiffOn ℝ ∞ ratio O) (swt : ContDiffOn ℝ ∞ weight O)
     (sH : ∀ a b,ContDiffOn ℝ ∞ (fun p => H p a b) O) (sξ : ContDiffOn ℝ ∞ ξ O)
     (symm : ∀ p∈K,(H p).transpose=H p) (positive : ∀ p∈K,(phaseImaginaryWeight (H p)).PosDef)
-    (sp : ∀ j a,SmoothCoefficientsOn O (P₀ j a)) (degree : ∀ j a p∈O,(P₀ j a p).totalDegree≤D) :
+    (sp : ∀ j a,SmoothCoefficientsOn O (P₀ j a)) (degree : ∀ j a p∈O,(P₀ j a p).totalDegree≤«D») :
     let E := mixedSlowEnergy lift H ξ width weight (mixedAmplitude grade shift width ratio P₀) i l
     ∃ c>0,∃ A≥0,(∀ p∈K,∀ Y,ContDiffAt ℝ ∞ E (p,Y)) ∧
       ∀ p v : P,∀ Y : X₀,‖v‖≤1+‖Y‖ → ∀ h : ℝ,0≤h →
@@ -549,7 +553,7 @@ theorem exists_receiver_hermitian_taylor (m q D : ℕ) (O K : Set P) (op : IsOpe
           ‖iteratedFDeriv ℝ j E (p+h • v,Y)-frechetTaylor (iteratedFDeriv ℝ j E) q (p,Y) (h • (v,0))‖ ≤
             A*h^(q+1)*Real.exp (-c*‖Y‖^2) := by
   intro E
-  obtain ⟨c,hc,C,hC,all⟩ := exists_compact_receiver_energy_jets (q+1+m) D O K op compact inside
+  obtain ⟨c,hc,C,hC,all⟩ := exists_compact_receiver_energy_jets (q+1+m) «D» O K op compact inside
     grade shift width ratio weight H ξ P₀ lift i l sw sr swt sH sξ symm positive sp degree
   obtain ⟨A,hA,paid⟩ := compact_receiver_taylor_from_jets m q E K c C hc hC.le all
   exact ⟨c/2,by positivity,A,hA,fun p hp Y => (all p hp Y).1,paid⟩
@@ -562,7 +566,7 @@ variable {Z S τ : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDime
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [Fintype τ] {k : ℕ}
 local notation "N₀" => E k
 local notation "P₀" => (ℝ × Z) × X₀
-local notation "Terms" vs => Fin (List.length vs) × Fin 3
+local notation:max "Terms" vs:arg => Fin (List.length vs) × Fin 3
 
 /-- The material marks include the independent width ratio, angular
 parameter and receiving point. Lifting a physical observation changes
@@ -572,9 +576,9 @@ def receiverLift : X₀ →L[ℝ] ((ℝ × Z) × X₀) := ContinuousLinearMap.in
 def ratioReceiverEnergy (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare X₀) (μ : ℝ)
     (G : X₀ → Y₀) (frame : X₀ → N₀ →L[ℝ] Y₀) (strength : X₀ → N₀ →L[ℝ] N₀)
     (H : Z → Mat₀) (ξ : Z → StrongDual ℝ X₀) (fs : List (Z → Col₀))
-    (b weight : Z → ℝ) (D : ℕ) (i l : I₀) : P₀ × X₀ → ℝ :=
+    (b weight : Z → ℝ) («D» : ℕ) (i l : I₀) : P₀ × X₀ → ℝ :=
   let raw := fun (u : Terms fs) (a : A₀) (v : P₀) =>
-    markedReceiverRow basis j μ G frame strength H ξ (fs.get u.1) D a u.2 (v.1.2,v.2)
+    markedReceiverRow basis j μ G frame strength H ξ (fs.get u.1) «D» a u.2 (v.1.2,v.2)
   let width := fun v : P₀ => v.1.1*b v.1.2
   let f := mixedAmplitude (fun u : Terms fs => positiveGrade fs u.1) (fun u => u.2.val) width (fun v => v.1.1) raw
   mixedSlowEnergy receiverLift (fun v => H v.1.2) (fun v => ξ v.1.2) width (fun v => weight v.1.2) f i l
@@ -585,7 +589,7 @@ keeps the original angular mark and moves the receiver to z+dY. -/
 theorem exists_marked_receiver_taylor (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare X₀)
     (μ α : ℝ) (G : X₀ → Y₀) (frame : X₀ → N₀ →L[ℝ] Y₀) (strength : X₀ → N₀ →L[ℝ] N₀)
     (H : Z → Mat₀) (ξ : Z → StrongDual ℝ X₀) (fs : List (Z → Col₀)) (b weight : Z → ℝ)
-    (m q D : ℕ) (Ω : Set Z) (O : Set X₀) (opΩ : IsOpen Ω) (op : IsOpen O)
+    (m q «D» : ℕ) (Ω : Set Z) (O : Set X₀) (opΩ : IsOpen Ω) (op : IsOpen O)
     (K : Set Z) (L : Set X₀) (ck : IsCompact K) (cl : IsCompact L) (ko : K⊆Ω) (lo : L⊆O)
     (phys : PhysicalShapeRowSource μ α G frame strength O) (imm : ∀ x∈O,Function.Injective (fderiv ℝ G x))
     (hf : ContDiffOn ℝ ∞ frame O) (ht : ContDiffOn ℝ ∞ strength O)
@@ -594,7 +598,7 @@ theorem exists_marked_receiver_taylor (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ
     (symm : ∀ p∈Ω,(H p).transpose=H p) (positive : ∀ p∈Ω,(phaseImaginaryWeight (H p)).PosDef)
     (sb : ContDiffOn ℝ ∞ b Ω) (sw : ContDiffOn ℝ ∞ weight Ω)
     (sf : ∀ f∈fs,SmoothColumnOn Ω f) (i l : I₀) :
-    let E := ratioReceiverEnergy basis j μ G frame strength H ξ fs b weight D i l
+    let E := ratioReceiverEnergy basis j μ G frame strength H ξ fs b weight «D» i l
     ∃ c>0,∃ C≥0,∀ p∈K,∀ z Y : X₀,∀ h∈Icc (0:ℝ) 1,b p∈Icc (0:ℝ) 1 →
       (∀ t∈Icc (0:ℝ) 1,z+t • ((h*b p) • Y)∈L) → ∀ k≤m,
         let base : P₀ := ((0,p),z)
@@ -615,14 +619,14 @@ theorem exists_marked_receiver_taylor (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ
   let grade := fun u : Terms fs => positiveGrade fs u.1
   let shift := fun u : Terms fs => u.2.val
   let rows := fun (u : Terms fs) (a : A₀) (p : P₀) =>
-    markedReceiverRow basis j μ G frame strength H ξ (fs.get u.1) D a u.2 (view p)
+    markedReceiverRow basis j μ G frame strength H ξ (fs.get u.1) «D» a u.2 (view p)
   have rs (u a) : SmoothCoefficientsOn U (rows u a) := by
-    have reg := markedReceiverRow_regular basis j μ α G frame strength H ξ (fs.get u.1) D Ω O op
+    have reg := markedReceiverRow_regular basis j μ α G frame strength H ξ (fs.get u.1) «D» Ω O op
       phys imm hf ht normal sH symm positive sξ (sf _ (List.get_mem _ _)) a u.2
     exact fun e => (reg e).comp view.contDiff.contDiffOn viewIn
   have mp {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {f : Z → V} (h : ContDiffOn ℝ ∞ f Ω) :
       ContDiffOn ℝ ∞ (fun p : P₀ => f (mark p)) U := h.comp mark.contDiff.contDiffOn markIn
-  obtain ⟨c,hc,C,hC,_,paid⟩ := exists_receiver_hermitian_taylor m q (n*(D+1)) U K₀
+  obtain ⟨c,hc,C,hC,_,paid⟩ := exists_receiver_hermitian_taylor m q (n*(«D»+1)) U K₀
     ((isOpen_univ.prod opΩ).prod op) cc sub grade shift (fun p => time p*b (mark p)) time
     (fun p => weight (mark p)) (fun p => H (mark p)) (fun p => ξ (mark p)) rows receiverLift i l
     (time.contDiff.contDiffOn.mul (mp sb)) time.contDiff.contDiffOn (mp sw) (fun a d => mp (sH a d)) (mp sξ)
@@ -653,7 +657,7 @@ section PointRead
 variable {Z S τ : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [Fintype τ] {k : ℕ}
 local notation "N₀" => E k
-local notation "Terms" vs => Fin (List.length vs) × Fin 3
+local notation:max "Terms" vs:arg => Fin (List.length vs) × Fin 3
 
 /-- Compute the Hermitian metric through its actual two ambient chart
 fields. Complex coordinates are only used to combine the two real
@@ -681,9 +685,9 @@ theorem receiver_hermitian_of_channels (H : Mat₀) (ξ : StrongDual ℝ X₀) (
     exact (EuclideanSpace.equiv A₀ ℝ).symm.differentiableAt.comp x
       (differentiableAt_pi.mpr (fun a => (channelRead im).differentiableAt.comp x (reg a)))
   have read (im a t) : fderiv ℝ (V im) x (e₀ t) a=channelRead im (fderiv ℝ (wave a) x (e₀ t)) := by
-    let π := PiLp.proj 2 (fun _ : A₀ => ℝ) a
-    have lin : fderiv ℝ (fun y => π (V im y)) x=π.comp (fderiv ℝ (V im) x) :=
-      (π.hasFDerivAt.comp x (regV im).hasFDerivAt).fderiv
+    let «π» : Y₀ →L[ℝ] ℝ := PiLp.proj 2 (fun _ : A₀ => ℝ) a
+    have lin : fderiv ℝ (fun y => «π» (V im y)) x=«π».comp (fderiv ℝ (V im) x) :=
+      («π».hasFDerivAt.comp x (regV im).hasFDerivAt).fderiv
     have part : fderiv ℝ (fun y => channelRead im (wave a y)) x=(channelRead im).comp (fderiv ℝ (wave a) x) :=
       ((channelRead im).hasFDerivAt.comp x (reg a).hasFDerivAt).fderiv
     exact congrArg (fun L : X₀ →L[ℝ] ℝ => L (e₀ t)) (lin.symm.trans ((same im a).fderiv_eq.trans part))
@@ -697,10 +701,10 @@ same model computed by differentiating the actual reconstructed fields. -/
 theorem ratioReceiverEnergy_fiber (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare X₀)
     (μ : ℝ) (G : X₀ → Y₀) (frame : X₀ → N₀ →L[ℝ] Y₀) (strength : X₀ → N₀ →L[ℝ] N₀)
     (H : Z → Mat₀) (ξ : Z → StrongDual ℝ X₀) (fs : List (Z → Col₀)) (b weight : Z → ℝ)
-    (D : ℕ) (h : ℝ) (p : Z) (x Y : X₀) (i l : I₀) :
+    («D» : ℕ) (h : ℝ) (p : Z) (x Y : X₀) (i l : I₀) :
     let zeta := ((h,p),x)
     let P := fun (u : Terms fs) (a : A₀) (w : (ℝ × Z) × X₀) =>
-      markedReceiverRow basis j μ G frame strength H ξ (fs.get u.1) D a u.2 (w.1.2,w.2)
+      markedReceiverRow basis j μ G frame strength H ξ (fs.get u.1) «D» a u.2 (w.1.2,w.2)
     let width := fun w : (ℝ × Z) × X₀ => w.1.1*b w.1.2
     let ratio := fun w : (ℝ × Z) × X₀ => w.1.1
     let grade := fun u : Terms fs => positiveGrade fs u.1
@@ -708,7 +712,7 @@ theorem ratioReceiverEnergy_fiber (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] Sy
     let F := mixedAmplitude grade shift width ratio P
     let localF := receiverAmplitude grade shift (h*b p) h (fun u a y => P u a ((h,p),y))
     (∀ a,DifferentiableAt ℝ (F a) (zeta,Y)) →
-      ratioReceiverEnergy basis j μ G frame strength H ξ fs b weight D i l (zeta,Y)=
+      ratioReceiverEnergy basis j μ G frame strength H ξ fs b weight «D» i l (zeta,Y)=
         weight p*receiverEnergyRows (H p) (ξ p) (h*b p) localF x Y i l*
           Real.exp (-(2*primaryDamping (H p) Y)) := by
   intro zeta P width ratio grade shift F localF hF
@@ -730,10 +734,10 @@ theorem material_column_physical_read (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ
     (μ : ℝ) (G : X₀ → Y₀) (frame : X₀ → N₀ →L[ℝ] Y₀) (strength : X₀ → N₀ →L[ℝ] N₀)
     (H : Z → Mat₀) (ξ : Z → StrongDual ℝ X₀) (fs : List (Z → Col₀)) (vs : List Col₀) (p : Z)
     (hs : (H p).transpose=H p) (hp : (phaseImaginaryWeight (H p)).PosDef)
-    (D : ℕ) (b d : ℝ) (hb : 0<b) (hd : 0<d) (z : X₀)
+    («D» : ℕ) (b d : ℝ) (hb : 0<b) (hd : 0<d) (z : X₀)
     (listEq : fs.map (fun f => f p)=normalizeHistory (b:ℂ) vs)
-    (degree : ∀ u : Fin vs.length, ∀ a,(vs.get u a).totalDegree≤D) :
-    let rows := fun (u : Terms fs) a y => markedReceiverRow basis j μ G frame strength H ξ (fs.get u.1) D a u.2 (p,y)
+    (degree : ∀ u : Fin vs.length, ∀ a,(vs.get u a).totalDegree≤«D») :
+    let rows := fun (u : Terms fs) a y => markedReceiverRow basis j μ G frame strength H ξ (fs.get u.1) «D» a u.2 (p,y)
     let F := receiverAmplitude (fun u : Terms fs => positiveGrade fs u.1) (fun u => u.2.val) d (d/b) rows
     ∀ im a x,reconstructedPosition j μ G (covectorChannel im (pulledPrimary (H p) hs hp (ξ p) z d vs))
       frame strength x a = channelRead im (receiverCochannel (H p) (ξ p) z d (F a) x) := by
@@ -758,8 +762,8 @@ theorem material_column_physical_read (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ
   apply Finset.sum_congr rfl
   intro s _
   let P := nativeReceiverPolynomial basis j μ G frame strength (H p) (ξ p) x a (vs.get (e u)) s
-  have valid : P.totalDegree≤D+1 := receiverPolynomial_degree _ _ _ _ _ _ _ (degree (e u)) s
-  have read := eval_rebased_original_offset (D+1) (H p) hs hp z x d P valid
+  have valid : P.totalDegree≤«D»+1 := receiverPolynomial_degree _ _ _ _ _ _ _ (degree (e u)) s
+  have read := eval_rebased_original_offset («D»+1) (H p) hs hp z x d P valid
   have sameGrade : positiveGrade vs (e u)=positiveGrade fs u := by simp only [positiveGrade,len,e,Fin.val_cast]
   rw [← read,sameGrade]
   dsimp only [rows,markedReceiverRow]
@@ -774,10 +778,10 @@ variable {P J : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [Fintype J]
 
 /-- No differentiation on the polynomial type is needed: the finite
 Cartesian box gives the literal evaluation on the entire source guard. -/
-theorem mixedAmplitude_smoothOn (D : ℕ) (O : Set P) (grade shift : J → ℕ)
+theorem mixedAmplitude_smoothOn («D» : ℕ) (O : Set P) (grade shift : J → ℕ)
     (width ratio : P → ℝ) (rows : J → A₀ → P → Pol₀) (sw : ContDiffOn ℝ ∞ width O)
     (sr : ContDiffOn ℝ ∞ ratio O) (sp : ∀ i a,SmoothCoefficientsOn O (rows i a))
-    (degree : ∀ i a p∈O,(rows i a p).totalDegree≤D) (a : A₀) :
+    (degree : ∀ i a p∈O,(rows i a p).totalDegree≤«D») (a : A₀) :
     ContDiffOn ℝ ∞ (mixedAmplitude grade shift width ratio rows a) (O ×ˢ univ) := by
   let U := O ×ˢ (univ : Set X₀)
   have fst {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {f : P → V}
@@ -786,26 +790,26 @@ theorem mixedAmplitude_smoothOn (D : ℕ) (O : Set P) (grade shift : J → ℕ)
   have coord (l : I₀) : ContDiffOn ℝ ∞ (fun q : P × X₀ => (q.2 l:ℂ)) U :=
     (Complex.ofRealCLM.comp ((PiLp.proj 2 (fun _ : I₀ => ℝ) l).comp
       (ContinuousLinearMap.snd ℝ P X₀))).contDiff.contDiffOn
-  apply ContDiffOn.sum
+  apply ContDiffOn.sum (s := Finset.univ)
   intro i _
   apply (((Complex.ofRealCLM.contDiff.comp_contDiffOn (fst sr)).pow _).mul
     ((Complex.ofRealCLM.contDiff.comp_contDiffOn (fst sw)).pow _)).mul
-  let model := fun q : P × X₀ => ∑ b : I₀ → Fin (D+1),
-    (rows i a q.1).coeff (boundedMomentExponent D b)*∏ l,(q.2 l:ℂ)^(b l).val
-  have mon (b : I₀ → Fin (D+1)) (s : Finset I₀) :
+  let model := fun q : P × X₀ => ∑ b : I₀ → Fin («D»+1),
+    (rows i a q.1).coeff (boundedMomentExponent «D» b)*∏ l,(q.2 l:ℂ)^(b l).val
+  have mon (b : I₀ → Fin («D»+1)) (s : Finset I₀) :
       ContDiffOn ℝ ∞ (fun q : P × X₀ => ∏ l∈s,(q.2 l:ℂ)^(b l).val) U := by
     classical
     induction s using Finset.induction_on with
     | empty => simpa using (contDiffOn_const (s:=U) (c:=(1:ℂ)) : ContDiffOn ℝ ∞ _ U)
     | insert l s off ih => simpa only [Finset.prod_insert off] using ((coord l).pow (b l).val).mul ih
-  have sm : ContDiffOn ℝ ∞ model U := ContDiffOn.sum (fun b _ => (fst (sp i a _)).mul (mon b Finset.univ))
-  exact sm.congr (fun q h => eval_physical_box D _ (degree i a q.1 h.1) _)
+  have sm : ContDiffOn ℝ ∞ model U := ContDiffOn.sum (s := Finset.univ) (fun b _ => (fst (sp i a _)).mul (mon b Finset.univ))
+  exact sm.congr (fun q h => eval_physical_box «D» _ (degree i a q.1 h.1) _)
 
 variable {Z S τ : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [Fintype τ] {k : ℕ}
 local notation "N₀" => E k
 local notation "P₀" => (ℝ × Z) × X₀
-local notation "Terms" vs => Fin (List.length vs) × Fin 3
+local notation:max "Terms" vs:arg => Fin (List.length vs) × Fin 3
 
 /-- The compact Taylor price is for the original Gram of the two
 reconstructed positions. The only reading premise at the elected site
@@ -815,7 +819,7 @@ polynomial cap from that transport. -/
 theorem same_material_receiver_hermitian (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare X₀)
     (μ α : ℝ) (G : X₀ → Y₀) (frame : X₀ → N₀ →L[ℝ] Y₀) (strength : X₀ → N₀ →L[ℝ] N₀)
     (H : Z → Mat₀) (ξ : Z → StrongDual ℝ X₀) (fs : List (Z → Col₀)) (b weight : Z → ℝ)
-    (D : ℕ) (Ω : Set Z) (O : Set X₀) (opΩ : IsOpen Ω) (op : IsOpen O)
+    («D» : ℕ) (Ω : Set Z) (O : Set X₀) (opΩ : IsOpen Ω) (op : IsOpen O)
     (phys : PhysicalShapeRowSource μ α G frame strength O) (imm : ∀ x∈O,Function.Injective (fderiv ℝ G x))
     (hf : ContDiffOn ℝ ∞ frame O) (ht : ContDiffOn ℝ ∞ strength O)
     (normal : ∀ x∈O,∀ v : N₀,frame x (strength x v)∈(LinearMap.range (fderiv ℝ G x).toLinearMap)ᗮ)
@@ -824,16 +828,16 @@ theorem same_material_receiver_hermitian (basis : Basis τ ℝ S) (j : S ≃ₗ[
     (sb : ContDiffOn ℝ ∞ b Ω) (sf : ∀ f∈fs,SmoothColumnOn Ω f)
     (p : Z) (hp : p∈Ω) (z x : X₀) (hx : x∈O) (h : ℝ) (hh : 0<h) (hb : 0<b p)
     (vs : List Col₀) (same : fs.map (fun f => f p)=normalizeHistory (b p:ℂ) vs)
-    (bound : ∀ u : Fin vs.length,∀ a,(vs.get u a).totalDegree≤D) (i l : I₀) :
+    (bound : ∀ u : Fin vs.length,∀ a,(vs.get u a).totalDegree≤«D») (i l : I₀) :
     let d := h*b p
     let f := pulledPrimary (H p) (symm p hp) (positive p hp) (ξ p) z d vs
     let V := fun im => reconstructedPosition j μ G (covectorChannel im f) frame strength
-    ratioReceiverEnergy basis j μ G frame strength H ξ fs b weight D i l (((h,p),x),primaryOffset z d x)=
+    ratioReceiverEnergy basis j μ G frame strength H ξ fs b weight «D» i l (((h,p),x),primaryOffset z d x)=
       weight p*((1/2:ℝ)*(inner ℝ (fderiv ℝ (V false) x (e₀ i)) (fderiv ℝ (V false) x (e₀ l))+
         inner ℝ (fderiv ℝ (V true) x (e₀ i)) (fderiv ℝ (V true) x (e₀ l)))) := by
   intro d f V
   let A := fun (u : Terms fs) a (w : P₀) =>
-    markedReceiverRow basis j μ G frame strength H ξ (fs.get u.1) D a u.2 (w.1.2,w.2)
+    markedReceiverRow basis j μ G frame strength H ξ (fs.get u.1) «D» a u.2 (w.1.2,w.2)
   let width := fun v : P₀ => v.1.1*b v.1.2
   let ratio := fun v : P₀ => v.1.1
   let grade := fun u : Terms fs => positiveGrade fs u.1
@@ -845,7 +849,7 @@ theorem same_material_receiver_hermitian (basis : Basis τ ℝ S) (j : S ≃ₗ[
   let v : P₀ := ((h,p),x)
   have openU : IsOpen U := (isOpen_univ.prod opΩ).prod op
   have g (u : Terms fs) (a) : SmoothCoefficientsOn U (A u a) := by
-    have reg := markedReceiverRow_regular basis j μ α G frame strength H ξ _ D Ω O op phys imm hf ht normal
+    have reg := markedReceiverRow_regular basis j μ α G frame strength H ξ _ «D» Ω O op phys imm hf ht normal
       sH symm positive sξ (sf _ (List.get_mem _ _)) a u.2
     let view : P₀ → Z × X₀ := fun t => (t.1.2,t.2)
     have hv : ContDiff ℝ ∞ view := (contDiff_snd.comp contDiff_fst).prodMk contDiff_snd
@@ -853,7 +857,7 @@ theorem same_material_receiver_hermitian (basis : Basis τ ℝ S) (j : S ≃ₗ[
   have sw : ContDiffOn ℝ ∞ width U := (contDiff_fst.comp contDiff_fst).contDiffOn.mul
     (sb.comp (contDiff_snd.comp contDiff_fst).contDiffOn (fun _ h => h.1.2))
   have hF (a) : DifferentiableAt ℝ (F a) (v,Y) :=
-    ((mixedAmplitude_smoothOn (n*(D+1)) U grade shift width ratio A sw (contDiff_fst.comp contDiff_fst).contDiffOn
+    ((mixedAmplitude_smoothOn (n*(«D»+1)) U grade shift width ratio A sw (contDiff_fst.comp contDiff_fst).contDiffOn
       g (fun _ _ _ _ => rebasePolynomial_degree ..) a).contDiffAt
       ((openU.prod isOpen_univ).mem_nhds ⟨⟨⟨mem_univ _,hp⟩,hx⟩,mem_univ _⟩)).differentiableAt (by simp)
   have hFiber (a) : DifferentiableAt ℝ (fiber a) (x,Y) := by
@@ -861,11 +865,11 @@ theorem same_material_receiver_hermitian (basis : Basis τ ℝ S) (j : S ≃ₗ[
     exact (hF a).comp (x,Y) (show DifferentiableAt ℝ chart (x,Y) by fun_prop)
   have widthEq : d/b p=h := by dsimp [d]; field_simp [hb.ne']
   have reading := material_column_physical_read basis j μ G frame strength H ξ fs vs p (symm p hp)
-    (positive p hp) D (b p) d hb (mul_pos hh hb) z same bound
+    (positive p hp) «D» (b p) d hb (mul_pos hh hb) z same bound
   rw [widthEq] at reading
   have eq := receiver_hermitian_of_channels (H p) (ξ p) z x d (mul_pos hh hb) (symm p hp) fiber hFiber V
     (fun im a => Filter.Eventually.of_forall (reading im a)) i l
-  have pull := ratioReceiverEnergy_fiber basis j μ G frame strength H ξ fs b weight D h p x Y i l hF
+  have pull := ratioReceiverEnergy_fiber basis j μ G frame strength H ξ fs b weight «D» h p x Y i l hF
   calc
     _ = weight p*receiverEnergyRows (H p) (ξ p) d fiber x Y i l*Real.exp (-(2*primaryDamping (H p) Y)) := pull
     _ = _ := by rw [eq]; ring
