@@ -6511,5 +6511,112 @@ end PhysicalSlope
 #print axioms exists_funded_normalSynthesis_lowered_taylor_jets
 
 
+section TransportGround
+open Endpoint.PrimaryGaussianTransport CriticalEmbedding.NewBatch06 SignedPencils.P04 Endpoint.GaussianPrimary
+open scoped Matrix ComplexOrder
+set_option maxHeartbeats 2200000
+
+private theorem frozenRead_at_zero (q D : ℕ) (P : X → MvPolynomial (Fin n) ℂ) (z y : X)
+    (degree : (P z).totalDegree ≤ D) :
+    frozenRead q D P z y 0 = MvPolynomial.eval (fun i ↦ (y i:ℂ)) (P z) := by
+  unfold frozenRead
+  rw [Finset.sum_eq_single (0:ℕ)]
+  · rw [pow_zero,one_mul,frozenRow_eval,eval_physical_box D (P z) degree]
+    apply Finset.sum_congr rfl
+    intro j _
+    rw [rayCoefficient,iteratedFDeriv_zero_apply]
+    simp [mul_comm]
+  · intro k _ hk
+    rw [Complex.ofReal_zero,zero_pow hk,zero_mul]
+  · simp
+
+variable {Z S τ κ : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  [Fintype τ] [Fintype κ] {k : ℕ}
+
+local notation "MaterialCol₀" => (Fin n → MvPolynomial (Fin n) ℂ)
+
+private theorem materialCoefficients_last_rank_one
+    (Q : Z → ℕ → MaterialCol₀ → κ → MvPolynomial (Fin n) ℂ)
+    (R : Z → Matrix (Fin n) κ ℂ) (L : Z → Matrix (Fin 2) κ ℂ) (B : Z → Fin n → ℂ)
+    (U : Z → Matrix (Fin n) (Fin 2) ℂ) (b : Z → ℂ) (order : ℕ) :
+    let fs := materialCoefficients Q R L B 1 U b order
+    ∃ i : Fin fs.length, i.val+1 = fs.length ∧ fs.get i = fun z ↦ rankOne (B z) 1 := by
+  induction order with
+  | zero => exact ⟨⟨0,Nat.zero_lt_succ 0⟩,rfl,rfl⟩
+  | succ l ih =>
+    obtain ⟨i,hi,last⟩ := ih
+    exact ⟨i.succ,congrArg Nat.succ hi,last⟩
+
+/-- At zero width the entire finite transport history has exactly one
+surviving receiver term. It is the original carrier on the initial column,
+independently of the transport depth, Taylor order and spatial offset. -/
+theorem native_material_carrier_at_zero
+    (basis : Module.Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (μ : ℝ) (G : X → Y) (frame : X → E k →L[ℝ] Y) (strength : X → E k →L[ℝ] E k)
+    (H : Z → Matrix (Fin n) (Fin n) ℂ) (ξ : Z → StrongDual ℝ X)
+    (Q : Z → ℕ → MaterialCol₀ → κ → MvPolynomial (Fin n) ℂ)
+    (R : Z → Matrix (Fin n) κ ℂ) (L : Z → Matrix (Fin 2) κ ℂ) (B : Z → Fin n → ℂ)
+    (U : Z → Matrix (Fin n) (Fin 2) ℂ) (b weight : Z → ℝ) (order q : ℕ)
+    {K Ω : Set Z} (T : NativeMaterialBuffer K Ω) (z : Z → X) (p : Z) (hp : p ∈ T.body)
+    (y : X) (a : Fin (criticalDim n)) :
+    let fs := materialCoefficients Q R L B 1 U (fun t ↦ (b t:ℂ)) order
+    let J := Fin fs.length × Fin 3
+    let cap := n*(3*order+1)
+    let P := fun (u : J) i ↦ markedReceiverRow basis j μ G frame strength H ξ (fs.get u.1) (3*order) i u.2
+    let grade := fun u : J ↦ positiveGrade fs u.1
+    let shift := fun u : J ↦ u.2.val
+    let mark := globalNativeTaylorMark q cap T P z grade b weight ξ H (0,p)
+    let read := mark.polynomial frozenCoordinate (nativeSlotGrade (n:=n) cap q shift) (nativeSlotPowers (J:=J) cap q)
+    let A := physicalStressArrays j G (nativeAmbientRows basis j μ G frame strength) (ξ p)
+    (read mark.realCoeff y a:ℂ) + Complex.I*(read mark.imagCoeff y a:ℂ) =
+      Complex.I * ∑ i, A.carrier (z p) a i * B p i := by
+  intro fs J cap P grade shift mark read A
+  obtain ⟨i,hi,last⟩ := materialCoefficients_last_rank_one Q R L B U (fun t ↦ (b t:ℂ)) order
+  change i.val+1 = fs.length at hi
+  change fs.get i = fun t ↦ rankOne (B t) 1 at last
+  have original := (nativeTaylorMark_forward q cap T P z grade shift b weight ξ H p hp 0 y a).2.2.2.2.2
+  refine original.trans ?_
+  rw [Finset.sum_eq_single ((i,(0:Fin 3)) : J)]
+  · have gradeZero : grade (i,0) = 0 := by
+      change fs.length - 1 - i.val = 0
+      omega
+    have shiftZero : shift (i,0) = 0 := rfl
+    rw [gradeZero,shiftZero,pow_zero,pow_zero,one_mul,one_mul,zero_mul]
+    have degree : (P (i,0) a (p,z p)).totalDegree ≤ cap := by
+      unfold P markedReceiverRow
+      exact rebasePolynomial_degree _ _ _
+    rw [frozenRead_at_zero q cap _ _ _ degree]
+    change MvPolynomial.eval (fun t ↦ (y t:ℂ)) (markedReceiverRow basis j μ G frame strength H ξ (fs.get i)
+      (3*order) a 0 (p,z p)) = _
+    rw [last,markedReceiverRow,nativeReceiverPolynomial]
+    have d : ∀ t : Fin n, ((rankOne (B p) (1 : MvPolynomial (Fin n) ℂ)) t).totalDegree ≤ 3*order := by
+      intro t
+      simp [rankOne,MvPolynomial.totalDegree_C]
+    rw [rebasePolynomial_eval _ _ _ (receiverPolynomial_degree A (H p) (tangentialReceiver μ G)
+      (z p) a (3*order) _ d 0)]
+    change MvPolynomial.eval (fun t ↦ ∑ l, ((normalizedPhysicalMatrix (H p)) t l:ℂ)*(y l:ℂ))
+      (MvPolynomial.C Complex.I *
+      ∑ t,MvPolynomial.C (A.carrier (z p) a t) * (MvPolynomial.C (B p t)*1)) = _
+    simp only [map_mul,map_sum,MvPolynomial.eval_C,mul_one]
+  · rintro ⟨l,s⟩ _ h
+    by_cases e : l = i
+    · subst l
+      have nz : shift (i,s) ≠ 0 := by
+        intro hs
+        have hs' : s = 0 := Fin.ext hs
+        exact h (by rw [hs'])
+      rw [zero_mul,Complex.ofReal_zero,zero_pow nz,mul_zero,zero_mul]
+    · have nz : grade (l,s) ≠ 0 := by
+        change fs.length - 1 - l.val ≠ 0
+        have hl : l.val < fs.length := l.isLt
+        have diff : l.val ≠ i.val := fun eq ↦ e (Fin.ext eq)
+        omega
+      rw [Complex.ofReal_zero,zero_pow nz,zero_mul,zero_mul]
+  · simp
+
+#print axioms native_material_carrier_at_zero
+end TransportGround
+
 end CriticalEmbedding.Convergence
 end
