@@ -12,6 +12,7 @@ the local operators and their overlap homotopy between these two models.
 
 noncomputable section
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 namespace CriticalEmbedding.Coefficients.NormalThomCoverCone
 
@@ -40,9 +41,9 @@ theorem pull_chainMap (f : X ⟶ Y) (equiv : τ ≫ f=f ≫ υ) (A : Operator υ
   apply LinearMap.ext
   intro z
   apply inclusion_injective P c k
-  change inclusion P c k (value (pull f equiv A) k z)=
-    inclusion P c k (value A k (SignedSingular.map τ υ f equiv k z))
-  rw [value_read,value_read] <;> rfl
+  change NormalCycleTruncation.inclusion P c k (value (pull f equiv A) k z)=
+    NormalCycleTruncation.inclusion P c k (value A k (SignedSingular.map τ υ f equiv k z))
+  erw [value_read (pull f equiv A) k z,value_read A k] <;> rfl
 
 theorem pull_move (f : X ⟶ Y) (equiv : τ ≫ f=f ≫ υ) (j : P ⟶ Q)
     (A : Operator υ c P) : pull f equiv (move j A)=move j (pull f equiv A) := rfl
@@ -115,7 +116,7 @@ theorem coneMap_restricts :
 
 variable (oU : IsOpen U) (oV : IsOpen V) (cover : U∪V=univ)
 
-def homology (k : ℕ) : (SignedChainComplex.complex τ).homology k ⟶ Group P (c+k) :=
+def homology (k : ℕ) : (SignedChainComplex.complex τ).homology k ⟶ NormalChains.Group P (c+k) :=
   (SignedCoverCone.originalIso τ U V iU oU oV cover k).inv ≫
     homologyMap (coneMap τ iU iV j l A D H) k ≫ (homologyIso P c k).hom
 
@@ -150,7 +151,7 @@ variable {M Z : Type} [NormedAddCommGroup M] [NormedSpace ℝ M] [FiniteDimensio
 
 local notation "BaseBall" => TopCat.of (Base (F := F) (a := a) s)
 
-variable (p : TopCat.of U ⟶ BaseBall) (q : TopCat.of V ⟶ BaseBall)
+variable (p : TopCat.of U ⟶ TopCat.of (Base (F := F) (a := a) s)) (q : TopCat.of V ⟶ TopCat.of (Base (F := F) (a := a) s))
   (overU : ∀ x,p (deck τ U iU x)=p x) (overV : ∀ x,q (deck τ V iV x)=q x)
   (χ : C(TopCat.of U,Sheet)) (ψ : C(TopCat.of V,Sheet))
   (signU : ∀ x,χ (deck τ U iU x)=flip (χ x)) (signV : ∀ x,ψ (deck τ V iV x)=flip (ψ x))
