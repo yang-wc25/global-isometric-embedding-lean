@@ -676,6 +676,8 @@ end PaidMaterialInputs
 
 section FullWindow
 
+universe uOrd
+
 open Coefficients Coefficients.FlagStarRows Coefficients.Continuation Coefficients.NativeStress
 open Coefficients.DenseRewrittenFunding Coefficients.DenseFundedCharacters
 open Incidence Incidence.FundedGraph Incidence.FundedInventory Incidence.MasterGroup
@@ -690,7 +692,7 @@ local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint
 
 variable {n d k : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M] [T2Space M]
   [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M] [CompactSpace M] {pos : 0<n}
-  («D» : NativeInventory 𝓘(ℝ,Eu n) M n pos) {Ord : Type*} {Nmin : Fin 2 → ℕ}
+  («D» : NativeInventory 𝓘(ℝ,Eu n) M n pos) {Ord : Type uOrd} {Nmin : Fin 2 → ℕ}
 local notation "Group" => DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))
 
 /-- Buy the actual remaining tangent one-forms before the post-pulse
@@ -807,7 +809,7 @@ theorem native_installed_window_valid
     let T := registeredTerminalFourier «D» source z raw inv
     let N := d+(«D».beforePulse+1)
     let plan := nativeInvoicePlan (N:=N) «D» z choices raw inv ε (fun g c x => ψ g c x) four
-    WholePaymentFirsts «D» z choices raw sf dcut ds mix code (fun g c x => ψ g c x) ε Φ →
+    WholePaymentFirsts.{_,uOrd,0} «D» z choices raw sf dcut ds mix code (fun g c x => ψ g c x) ε Φ →
     (∀ j, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (data.phase j)) → ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ data.pulsePhase →
     ∀ fund : plan.Entry → ℝ, (∀ a, 0<fund a) →
     ∃ limit>0, ∀ (r : Fin «D».beforePulse → OldWidth) (slope B a C cap : ℝ), 0<slope → 0<a →
@@ -905,7 +907,7 @@ theorem native_installed_window_valid
       rw [one_mul]
     · simp only [paidHistoryStrength,Function.comp_apply,size,terminalHistoryStrength,Fin.lastCases_castSucc] <;> rfl
   have payment := native_payment_validity «D» z choices raw sf dcut ds σ outer (fun s => (inner s).1) layer ψ sub
-    mix code ε Φ firsts strength radial source debit e he L physical base fund (fun _ => rp) (fun y hy => chart (points hy))
+    mix code ε Φ (@firsts) strength radial source debit e he L physical base fund (fun _ => rp) (fun y hy => chart (points hy))
   rw [phases,sizes] at payment
   have seenU : w.point '' w.observations⊆U := by rintro _ ⟨y,hy,rfl⟩; exact points (obs hy)
   have axis (i : Fin «D».beforePulse) :
