@@ -34,7 +34,7 @@ theorem ridge_sum_zero (k : ℕ) :
       push (embed S) k (push (TopCat.ofHom (faceRidge i)) k (sphereChain k))=
         differential D k (atom (native (faceMap i))) := by
     have commute : TopCat.ofHom (faceRidge i) ≫ embed S=embed E ≫ TopCat.ofHom (faceMap i) := by ext p; rfl
-    rw [push_comp,commute,←push_comp,rimChain_push,push_differential,push_atom,post_native] <;> rfl
+    rw [push_comp,commute,←push_comp,rimChain_push,push_differential,push_atom,OrderedFaces.post_native] <;> rfl
   have face (i : Fin (k+3)) : native (faceMap i) =
       (TopCat.toSSet.obj D).δ i (native (ContinuousMap.id D)) := by
     apply (TopCat.toSSetObjEquiv D _).injective
@@ -97,7 +97,8 @@ theorem relativeCochain_inside (n : ℕ) (P : AdjacentTracks ({q} : Set (Fiber A
     (based : Normalizes P.upper q) (fixed : HoldsBased P.upper q) (c : SingularChain Z (n+3)) (inside : c∈TwoOpenExcision.inside Z A (n+3)) :
     relativeCochain q n P based c=0 := by
   apply (Submodule.mem_bot ℤ).mp
-  refine map_supported _ ⊥ (relativeCochain q n P based) ?_ c inside
+  refine map_supported {σ : Simplex Z (n+3) | range (TopCat.toSSetObjEquiv Z _ σ) ⊆ A} ⊥
+    (relativeCochain q n P based) ?_ c inside
   intro σ hσ
   let f := TopCat.toSSetObjEquiv Z _ σ
   have clean (v : Dom (n+4)) : f v∈A := hσ ⟨v,rfl⟩
@@ -106,7 +107,7 @@ theorem relativeCochain_inside (n : ℕ) (P : AdjacentTracks ({q} : Set (Fiber A
   let full := cellRoute (joinSimplex _) join_zero join_one f (ContinuousMap.id _) clean w p
   have rep : native f=σ := (TopCat.toSSetObjEquiv Z _).symm_apply_apply σ
   change relativeCochain q n P based (atom σ)∈(⊥ : Submodule ℤ _)
-  rw [←rep,relativeCochain_atom _ _ _ _ _ (fun u => clean u.val)]
+  rw [←rep,relativeCochain_atom q n P based f (fun u => clean u.val)]
   exact (obstruction_zero_iff_fills P based fixed _).mpr ⟨full,fun _ => rfl⟩
 
 theorem relativeCochain_facet_sum (n : ℕ) (P : AdjacentTracks ({q} : Set (Fiber A base)) (n+2))
@@ -129,7 +130,7 @@ theorem relativeCochain_facet_sum (n : ℕ) (P : AdjacentTracks ({q} : Set (Fibe
       intro v
       rw [native_read,singular_coface]; rfl
     have good (v : Rim (n+4)) : sub v.val∈A := belongs_on_ridges f faces (faceRidge i v)
-    rw [←faceEq,relativeCochain_atom _ _ _ _ _ good]
+    rw [←faceEq,relativeCochain_atom q n P based sub good]
     exact sphereObstruction_homotopic n P based (common i (vertex _) (chosenTail base (sub (vertex _))))
   rw [differential_atom,map_sum]
   simpa only [map_smul,eq] using ridge_obstruction_cancel n P based F
