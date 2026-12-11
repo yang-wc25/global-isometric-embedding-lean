@@ -71,7 +71,7 @@ private theorem affineCoordinate_fderiv (a : ℝ) (z x : Domain n) (i l : Fin n)
   have hs : HasFDerivAt (fun y : Domain n => y-z) (ContinuousLinearMap.id ℝ _) x :=
     (hasFDerivAt_id x).sub_const z
   have h := (complexCoordinate i).hasFDerivAt.comp x (hs.const_smul a)
-  change fderiv ℝ ((complexCoordinate i) ∘ (fun y => a • (y-z))) x e = _
+  change fderiv ℝ ((complexCoordinate i) ∘ (a • (fun y : Domain n => y-z))) x e = _
   rw [h.fderiv]
   change complexCoordinate i (a • e)=_
   rw [map_smul,Complex.real_smul,coordinate_basis]
@@ -102,6 +102,7 @@ def primaryPolynomial (a : ℝ) (z : Domain n) (p : MvPolynomial (Fin n) ℂ) (x
 
 theorem primaryPolynomial_smooth (a : ℝ) (z : Domain n) (p : MvPolynomial (Fin n) ℂ) :
     ContDiff ℝ ∞ (primaryPolynomial a z p) := by
+  change ContDiff ℝ ∞ (fun x => eval (affineCoordinate a z x) p)
   induction p using MvPolynomial.induction_on with
   | C c => simpa only [primaryPolynomial,eval_C] using (contDiff_const (c:=c) : ContDiff ℝ ∞ (fun _ : Domain n => c))
   | add p q hp hq =>
@@ -114,7 +115,12 @@ theorem primaryPolynomial_fderiv_basis (a : ℝ) (z : Domain n) (p : MvPolynomia
     fderiv ℝ (primaryPolynomial a z p) x (EuclideanSpace.basisFun (Fin n) ℝ l) =
       (a:ℂ)*primaryPolynomial a z (pderiv l p) x := by
   induction p using MvPolynomial.induction_on with
-  | C c => simp only [primaryPolynomial,pderiv_C,eval_C,map_zero,fderiv_const_apply,ContinuousLinearMap.zero_apply,mul_zero]
+  | C c =>
+    have eq : primaryPolynomial a z (C c) = fun _ => c := by
+      funext y
+      simp only [primaryPolynomial,eval_C]
+    rw [eq]
+    simp only [primaryPolynomial,pderiv_C,map_zero,fderiv_const_apply,ContinuousLinearMap.zero_apply,mul_zero]
   | add p q hp hq =>
     have f : primaryPolynomial a z (p+q) = fun y => primaryPolynomial a z p y+primaryPolynomial a z q y :=
       funext fun _ => map_add _ _ _
@@ -127,7 +133,7 @@ theorem primaryPolynomial_fderiv_basis (a : ℝ) (z : Domain n) (p : MvPolynomia
     rw [f,derivative_mul (primaryPolynomial_smooth a z p) (affineCoordinate_smooth a z i),hp,affineCoordinate_fderiv,pderiv_mul]
     by_cases h : i=l
     · subst i
-      simp only [pderiv_X_self,primaryPolynomial,map_mul,map_add,map_one,eval_X,if_pos rfl,mul_one]
+      simp only [pderiv_X_self,primaryPolynomial,map_mul,map_add,map_one,eval_X,eq_self,ite_true,mul_one]
       ring
     · simp only [pderiv_X_of_ne h,primaryPolynomial,map_mul,map_add,map_zero,eval_X,if_neg h,mul_zero,add_zero]
       ring
