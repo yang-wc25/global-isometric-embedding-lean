@@ -8,8 +8,6 @@ same stress coordinates. -/
 
 noncomputable section
 set_option maxHeartbeats 4800000
-set_option synthInstance.maxHeartbeats 100000
-set_option maxRecDepth 4096
 set_option maxRecDepth 4096
 set_option synthInstance.maxHeartbeats 100000
 set_option backward.isDefEq.respectTransparency false
@@ -287,7 +285,7 @@ local notation "originalTarget" => CriticalEmbedding.E ((2*n-1)+(bCount+1))
 local notation "originalCarry" => realize_carries innerData columns initial width α pulseWidth αp valid doors (bCount+1)
 local notation "originalSplit" => HistoryCoordinates.realizedTerminalSplit innerData f u physicalHeight s place.smooth
   (inventoryHeight_smooth «D» hh) place.immersive place.door weak member₄
-  (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1 width α pulseWidth αp doors
+  (fun i x => And.right ((And.left (And.right fields)) i x)) (And.left (And.right (And.right (And.right (And.right fields))))) width α pulseWidth αp doors
 local notation "originalPulse" => fun x : M =>
   pulseK innerData columns prior (x,(pulseWidth:ℝ)⁻¹*Recipe.pulsePhase innerData x)
 
