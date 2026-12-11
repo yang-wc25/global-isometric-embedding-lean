@@ -35,7 +35,8 @@ private theorem compactCenter_plateau (K : Set X) (compact : IsCompact K) :
   apply (η.eventuallyEq_one_of_mem_ball _).eq_of_nhds
   rw [Metric.mem_ball,dist_zero_right]
   change ‖z‖ < |R|+1
-  linarith [all z hz,le_abs_self R]
+  exact ((show ‖z‖ ≤ R from all z hz).trans (le_abs_self R)).trans_lt
+    (lt_add_of_pos_right _ zero_lt_one)
 
 /-- All actual joint derivatives of a Gaussian multiplied by the early
 compact center plateau have a common integrable Gaussian envelope. -/
@@ -103,7 +104,8 @@ theorem exists_compact_physical_gaussian_mass (K : Set X) (compact : IsCompact K
       _ = ∑ i ∈ S,H (z i,siteOffset d x (z i)) := by
         apply Finset.sum_congr rfl
         intro i hi
-        simp only [H,hη _ (selected i hi),one_mul,value]
+        have plateau : η (z i) = 1 := hη (z i) (selected i hi)
+        simp only [H,plateau,one_mul,value]
       _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg cover (fun i _ _ => mul_nonneg η.nonneg (Real.exp_pos _).le)
   have off (z : X) (hz : z∉L) (y : X) : H (z,y)=0 := by simp [H,image_eq_zero_of_notMem_tsupport hz]
   have bound := all L hL r ℝ H smooth off 0 g ((integrable_floor_gaussian n (half_pos hc)).const_mul A) rows
@@ -111,7 +113,7 @@ theorem exists_compact_physical_gaussian_mass (K : Set X) (compact : IsCompact K
   simp only [pow_zero,one_mul,mul_one,norm_iteratedFDeriv_zero] at bound
   change ‖physicalLatticeError sites r d H x‖≤error at bound
   have total : (∫ y : X,shiftedBanachSource H d x y)≤ integral₀ := by
-    apply integral_mono_of_nonneg _ (integrable_floor_gaussian n hc)
+    refine integral_mono_of_nonneg ?_ (integrable_floor_gaussian n hc) ?_
     · exact ae_of_all _ fun _ => mul_nonneg η.nonneg (Real.exp_pos _).le
     · exact ae_of_all _ fun _ => mul_le_of_le_one_left (Real.exp_pos _).le η.le_one
   rw [shiftedBanachSource_original_volume H d.property] at total
@@ -344,7 +346,7 @@ private theorem sum_rule_error {V : Type*} [NormedAddCommGroup V] [InnerProductS
       rw [← smul_sub,norm_smul,Real.norm_eq_abs,mul_assoc]
       exact mul_le_mul (cut _ i.property) (each i) (norm_nonneg _) hL
     _ = (L*«D»)*(w*∑ i ∈ sites,Real.exp (-c*‖y i‖^2)) := by
-      rw [← Finset.mul_sum,Finset.sum_coe_sort]
+      rw [← Finset.mul_sum,Finset.sum_coe_sort sites (fun i => Real.exp (-c*‖y i‖^2))]
       ring
     _ ≤ _ := mul_le_mul_of_nonneg_left gauss (mul_nonneg hL hD)
 
@@ -454,7 +456,9 @@ theorem exists_joint_angular_spatial_price (μ : Measure Θ) [IsProbabilityMeasu
     ring
   have sampledBound : (d:ℝ)^k*‖iteratedFDeriv ℝ k sample x-iteratedFDeriv ℝ k mean x‖≤A*M*ρ^(P+1) := by
     let U := (2*M*size^(P+1)/(P.factorial:ℝ))*ρ^(P+1)
-    have hu : 0≤U := by dsimp [U]; positivity
+    have hu : 0 ≤ U := mul_nonneg
+      (div_nonneg (mul_nonneg (mul_nonneg (by norm_num) hM) (pow_nonneg hs _)) (Nat.cast_nonneg _))
+      (pow_nonneg hr.1 _)
     have g := gauss r d small d₁ x sites hit
     have bySite (i : ↥sites) := fixedSite_rule_error coords cc (R i) F sf k (z i.val) (siteOffset d x (z i.val))
       a ρ size M c hr.1 hM sizes (fun θ t ht => raw _ (contractedAngularBody_segment coords a hr ht θ)
@@ -540,7 +544,8 @@ theorem exists_material_angular_spatial_strata [Nonempty Θ] {I : Type*} [Fintyp
       ‖iteratedFDeriv ℝ q F ((p,z),y)‖≤M*Real.exp (-c*‖y‖^2) := by
     apply (materialWidthCoefficient_price j q (gaussianTensorRead T menu) sfull _).trans
     have h := raw (p,((0:ℝ),z)) (realized p hp z hz) y (q+j) (Nat.add_le_add_right hq j)
-    exact (mul_le_mul_of_nonneg_left h (norm_nonneg _)).trans_eq (mul_assoc scale C _).symm
+    have nonnegative : 0 ≤ scale := norm_nonneg (widthCoefficientMap (P:=Ang) (n:=n) (B:=B) j)
+    exact (mul_le_mul_of_nonneg_left h nonnegative).trans_eq (mul_assoc scale C _).symm
   obtain ⟨L,hL,center,stratum,chosen,rules⟩ := exists_fixed_polynomial_strata ν coords cc lo hi order box P
   let mass := μ.real univ
   have hm : 0≤mass := measureReal_nonneg
