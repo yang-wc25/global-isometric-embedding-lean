@@ -134,6 +134,25 @@ local notation "bases" => physical_basis_at_record (n := n) (M := M) (pos := pos
 local notation "windowRead" => heldWindow_reads (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (code := code) x «D» raw z m ρ θ d ds b ε δ C s
 
+private theorem relative_transport_of_composite
+    {U V X Y Z W I J : Type*} [Fintype I] [Fintype J]
+    [AddCommGroup U] [Module ℝ U] [AddCommGroup V] [Module ℝ V]
+    [AddCommGroup X] [Module ℝ X] [AddCommGroup Y] [Module ℝ Y]
+    [AddCommGroup Z] [Module ℝ Z] [AddCommGroup W] [Module ℝ W]
+    (s₁ : U ≃ₗ[ℝ] X) (d₁ : V ≃ₗ[ℝ] Y) (s₂ : X ≃ₗ[ℝ] Z) (d₂ : Y ≃ₗ[ℝ] W)
+    (s₃ : U ≃ₗ[ℝ] Z) (d₃ : V ≃ₗ[ℝ] W)
+    (hs₀ : s₁.trans s₂ = s₃) (hd₀ : d₁.trans d₂ = d₃)
+    (w : RelativeLattice I J U V) :
+    relativeTransport (ι := I) (κ := J) s₂ d₂ (relativeTransport (ι := I) (κ := J) s₁ d₁ w) =
+      relativeTransport (ι := I) (κ := J) s₃ d₃ w := by
+  subst s₃
+  subst d₃
+  apply Subtype.ext
+  funext u
+  apply congrArg w.val
+  exact Prod.ext (DFunLike.ext _ _ fun _ => rfl) (DFunLike.ext _ _ fun _ => rfl)
+
+set_option diagnostics true in
 include hR hf hs in
 /-- Both original charts read the same actual mark. The comparison
 retains the commutation on each parameter and mark differential and
@@ -152,7 +171,7 @@ theorem energy_marked_determinant_change {l e : ℕ} (p : P₁) (hp : p∈dom) (
            (relativeTransport (ι := Fin l) (κ := Fin e) (U := tangentFiber A₀ m₀) (V := equationFiber A₀ K m₀) (X := Mod) (Y := FC) (tangentAtRecord A₀ b₁ i₁ k m₀ eq₁).symm (equationAtRecord A₀ K b₁ i₁ k m₀ eq₁ a) f₀)=
          relativeTransport (ι := Fin l) (κ := Fin e) (U := tangentFiber A₀ m₀) (V := equationFiber A₀ K m₀) (X := Mod) (Y := FC) (tangentAtRecord A₀ b₂ i₂.pivot k' m₀ eq₂).symm
            (equationAtRecord A₀ K b₂ i₂.pivot k' m₀ eq₂ a') f₀ := by
-  cases eq₁
+  subst m₀
   have target : mk₁ k∈chartMarkTarget A₀ b₂ i₂ := by rw [← eq₂]; exact (originalProjectorChart A₀ b₂ i₂).map_source in₂
   let chart₂ := originalProjectorChart A₀ b₂ i₂
   have rev : sw k=k' := (congrArg chart₂.symm eq₂).symm.trans (chart₂.left_inv in₂)
@@ -176,16 +195,10 @@ theorem energy_marked_determinant_change {l e : ℕ} (p : P₁) (hp : p∈dom) (
     exact congrArg tz'.symm (tz.apply_symm_apply u)
   have measured : ed.trans D₀.toLinearEquiv=ed' := DFunLike.ext _ _ equations
   intro f₀
-  change relativeTransport (ι := Fin l) (κ := Fin e) (U := Mod) (V := FC) (X := Mod) (Y := FC) t.toLinearEquiv D₀.toLinearEquiv (relativeTransport (ι := Fin l) (κ := Fin e) (U := tangentFiber A₀ (mk₁ k)) (V := equationFiber A₀ K (mk₁ k)) (X := Mod) (Y := FC) tz.symm ed f₀)=
-    relativeTransport (ι := Fin l) (κ := Fin e) (U := tangentFiber A₀ (mk₁ k)) (V := equationFiber A₀ K (mk₁ k)) (X := Mod) (Y := FC) tz'.symm ed' f₀
-  calc
-    relativeTransport (ι := Fin l) (κ := Fin e) (U := Mod) (V := FC) (X := Mod) (Y := FC) t.toLinearEquiv D₀.toLinearEquiv (relativeTransport (ι := Fin l) (κ := Fin e) (U := tangentFiber A₀ (mk₁ k)) (V := equationFiber A₀ K (mk₁ k)) (X := Mod) (Y := FC) tz.symm ed f₀) =
-        relativeTransport (ι := Fin l) (κ := Fin e) (U := tangentFiber A₀ (mk₁ k)) (V := equationFiber A₀ K (mk₁ k)) (X := Mod) (Y := FC) (tz.symm.trans t.toLinearEquiv) (ed.trans D₀.toLinearEquiv) f₀ := by
-      apply Subtype.ext
-      funext h
-      apply congrArg f₀.val
-      exact Prod.ext (DFunLike.ext _ _ fun _ => rfl) (DFunLike.ext _ _ fun _ => rfl)
-    _ = relativeTransport (ι := Fin l) (κ := Fin e) (U := tangentFiber A₀ (mk₁ k)) (V := equationFiber A₀ K (mk₁ k)) (X := Mod) (Y := FC) tz'.symm ed' f₀ := by rw [tangents,measured]
+  exact relative_transport_of_composite (I := Fin l) (J := Fin e)
+    (U := tangentFiber A₀ (mk₁ k)) (V := equationFiber A₀ K (mk₁ k))
+    (X := Mod) (Y := FC) (Z := Mod) (W := FC)
+    tz.symm ed t.toLinearEquiv D₀.toLinearEquiv tz'.symm ed' tangents measured f₀
 
 open CostalkMapGerms NormalHomologyCostalk DiscriminantCostalkTransport ResidualMarkedGerm
 open MarkedSplittingChange ResidualMarkedSplitting
@@ -205,6 +218,7 @@ include hR in
 lemma hemisphere_good (p : P₁) (hp : p∈dom) : φ p∈good a₂ ↔ p∈good a₁ := by
   change (∀ α,Surjective (compAt (energyHemisphereFamily R a₂.val (hemisphereChange R a₁ a₂ p.1)) p.2 α)) ↔ _
   rw [hemisphereChange_same R hR a₁ a₂ hp]
+  exact Iff.rfl
 
 /-- The original parameter change preserves the good set throughout
 its entire open overlap. -/
@@ -225,6 +239,7 @@ lemma hemisphere_hit (p : P₁) (hp : p∈dom) (μ : Mk)
   change AtHit (energyHemisphereFamily R a₂.val (hemisphereChange R a₁ a₂ p.1)) p.2 μ
   rwa [hemisphereChange_same R hR a₁ a₂ hp]
 
+set_option diagnostics true in
 /-- Each integral marked coefficient reads the same actual local
 homology germ after a change of parameter chart and marked frame. -/
 theorem energy_patch_costalk_change (u₁ u₂ : Pol) (H : patch a₁ u₁) (J₀ : patch a₂ u₂)
@@ -267,16 +282,11 @@ theorem energy_patch_costalk_change (u₁ u₂ : Pol) (H : patch a₁ u₁) (J�
       (J₀.coord.chart.open_source.mem_nhds (J₀.inside h₂))).differentiableAt (by simp)
   have dφ : DifferentiableAt ℝ φ p := (sm.contDiffAt (op.mem_nhds hp)).differentiableAt (by simp)
   have chain := (df.hasFDerivAt.comp p dφ.hasFDerivAt).fderiv
-  let project (y : FC) := trueQuotient T₂ M₂ (J₀.reg (φ p) h₂) (M₂.toLinearMap.range.mkQ y)
-  have der (v : P₁) : q (fderiv ℝ H.germ.residual p v)=fderiv ℝ (J₀.germ.residual ∘ φ) p v := calc
-    q (fderiv ℝ H.germ.residual p v) =
-        q (trueQuotient T₁ M₁ (H.reg p h₁) (M₁.toLinearMap.range.mkQ (parameterD H.germ p v))) :=
-      congrArg q (H.quotient p h₁ v).symm
-    _ = project (T (parameterD H.germ p v)) :=
-      quotient_commutes T₁ M₁ (H.reg p h₁) T₂ M₂ (J₀.reg (φ p) h₂) t T markComm (parameterD H.germ p v)
-    _ = project (parameterD J₀.germ (φ p) (fderiv ℝ φ p v)) := congrArg project (parameterComm v)
-    _ = fderiv ℝ J₀.germ.residual (φ p) (fderiv ℝ φ p v) := J₀.quotient (φ p) h₂ _
-    _ = fderiv ℝ (J₀.germ.residual ∘ φ) p v := (DFunLike.congr_fun chain v).symm
+  have der (v : P₁) : q (fderiv ℝ H.germ.residual p v)=fderiv ℝ (J₀.germ.residual ∘ φ) p v := by
+    exact parameter_residual_change T₁ M₁ (H.reg p h₁) T₂ M₂ (J₀.reg (φ p) h₂) t T markComm
+      H.germ.residual (J₀.germ.residual ∘ φ) p (parameterD H.germ p)
+      ((parameterD J₀.germ (φ p)).comp (fderiv ℝ φ p)) parameterComm (H.quotient p h₁)
+      (fun u => (J₀.quotient (φ p) h₂ (fderiv ℝ φ p u)).trans (DFunLike.congr_fun chain u).symm) v
   let z₀ := (Module.finBasis ℝ Mod).reindex (finCongr (projector_model_dimension n (n-1)))
   let bH := (Module.finBasis ℝ T₁.toLinearMap.ker).reindex (finCongr H.dim)
   let bJ := (Module.finBasis ℝ T₂.toLinearMap.ker).reindex (finCongr J₀.dim)
@@ -285,7 +295,8 @@ theorem energy_patch_costalk_change (u₁ u₂ : Pol) (H : patch a₁ u₁) (J�
   let fH := relativeTransport (ι := Fin mDim) (κ := Fin cDim) (U := tangentFiber A₀ μ) (V := equationFiber A₀ K μ) (X := Mod) (Y := FC)
     (tangentAtRecord A₀ H.basis H.idx.pivot (H.germ.mark p) μ (H.records p h₁ μ hit)).symm
     (equationAtRecord A₀ K H.basis H.idx.pivot (H.germ.mark p) μ (H.records p h₁ μ hit) B.choose) w
-  have h := TransverseMarkedDeterminant.marked_push T₁ M₁ (H.reg p h₁) T₂ M₂ (J₀.reg (φ p) h₂)
+  have h := TransverseMarkedDeterminant.marked_push (P := P₁) (Q := P₂) (Z := Mod) (Z' := Mod)
+    (E := FC) (E' := FC) (G := good a₁) (G' := good a₂) (ι := Fin mDim) T₁ M₁ (H.reg p h₁) T₂ M₂ (J₀.reg (φ p) h₂)
     t T markComm H.coord J₀.coord H.good J₀.good pt pt' (chg p hp) cDim (by omega) H.dim J₀.dim z₀ z₀ bH bJ
     der (by filter_upwards [op.mem_nhds hp] with v hv; exact same v hv) op hp sm fH
   let fJ := relativeTransport (ι := Fin mDim) (κ := Fin cDim) (U := tangentFiber A₀ μ) (V := equationFiber A₀ K μ) (X := Mod) (Y := FC)
