@@ -1,5 +1,6 @@
 import CriticalEmbedding.SignedPencils.P04.RegisteredWeakPacketRows
 import CriticalEmbedding.SignedPencils.P04.RegisteredColumnJets
+import CriticalEmbedding.SignedPencils.P03.RegisteredSubmersionMargin
 
 /-! # The two measured parts of a full registered column
 
