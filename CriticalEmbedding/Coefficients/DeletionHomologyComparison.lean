@@ -28,7 +28,9 @@ private theorem inclusion_iso_of_actual_chains {K L : ChainComplex IntMod ℕ} (
   apply chain_isIso φ k
   apply isIso_of_representatives_and_fillings (chainArrow φ k)
   · intro y
-    obtain ⟨b,x,eq⟩ := move y.val y.property
+    let y₀ : L.X k := y.val
+    have cycle : L.d k (k-1) y₀=0 := y.property
+    obtain ⟨b,x,eq⟩ := move y₀ cycle
     have closed : K.d k (k-1) x=0 := by
       apply inj (k-1)
       have commute := congrArg (fun h : K.X k ⟶ L.X (k-1) => h x) (φ.comm k (k-1))
@@ -36,11 +38,11 @@ private theorem inclusion_iso_of_actual_chains {K L : ChainComplex IntMod ℕ} (
       have dd : L.d k (k-1) (L.d (k+1) k b)=0 :=
         congrArg (fun h : L.X (k+1) ⟶ L.X (k-1) => h b) (L.d_comp_d (k+1) k (k-1))
       change L.d k (k-1) (φ.f k x)=φ.f (k-1) (K.d k (k-1) x) at commute
-      change L.d k (k-1) y.val=L.d k (k-1) (L.d (k+1) k b+φ.f k x) at yy
-      rw [show L.d k (k-1) y.val=0 from y.property,map_add,dd,zero_add,commute] at yy
+      change L.d k (k-1) y₀=L.d k (k-1) (L.d (k+1) k b+φ.f k x) at yy
+      rw [cycle,map_add,dd,zero_add,commute] at yy
       exact yy.symm.trans (map_zero _).symm
     refine ⟨⟨x,closed⟩,b,?_⟩
-    change L.d (k+1) k b=y.val-φ.f k x
+    change L.d (k+1) k b=y₀-φ.f k x
     rw [eq,add_sub_cancel_right]
   · intro x hx
     obtain ⟨b,hb⟩ := hx
