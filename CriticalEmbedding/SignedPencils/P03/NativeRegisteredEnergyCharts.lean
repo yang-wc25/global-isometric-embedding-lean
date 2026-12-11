@@ -43,6 +43,15 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] {n : ℕ} {pos : 0<n}
 
+set_option quotPrecheck false
+
+private local instance nrecTangentNorm (x : M) : NormedAddCommGroup (TangentSpace I x) :=
+  inferInstanceAs (NormedAddCommGroup E)
+private local instance nrecTangentSpace (x : M) : NormedSpace ℝ (TangentSpace I x) :=
+  inferInstanceAs (NormedSpace ℝ E)
+private local instance nrecTangentFinDim (x : M) : FiniteDimensional ℝ (TangentSpace I x) :=
+  inferInstanceAs (FiniteDimensional ℝ E)
+
 local notation "Vold" => (stressBundleCore I M).Fiber
 private local instance (x : M) : NormedAddCommGroup (Vold x) :=
   inferInstanceAs (NormedAddCommGroup (SymmetricSquare E))
@@ -106,7 +115,7 @@ theorem native_window_reference_frame_for_registered_core
           (∀ a∈K, a.1=extChartAt I (center : M) (mark a).1 ∧
             (fun i => (a.2.1 i : Real.Angle))=(mark a).2.1 ∧ a.2.2=(mark a).2.2.val) →
           ∀ a (ha : a∈K),
-            let B := nativeMeasuredTable D raw z m ρ θ d ds δ C code ε (mark a)
+            let B := nativeMeasuredTable D raw z m ρ θ d ds (lo := lo) (hi := hi) δ C code ε (mark a)
               (materialChartBasis b (valid a ha)) (nativeMeasuredSlotOrder D)
             (frame a).range=B.ker ∧ Function.Injective (frame a) ∧ Function.Surjective B := by
   obtain ⟨η,hη,ht⟩ := native_window_same_measured_held_frame D raw z b m ρ θ d ds δ C code
