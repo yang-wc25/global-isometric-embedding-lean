@@ -16,6 +16,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -394,8 +395,16 @@ def checkout_source_preserving_lake(repo: Path, commit_sha: str, extra_paths: li
     )
     assert p.stdin and p.stdout
     queries = "".join(f"{commit_sha}:{f}\n" for f in wanted).encode("utf-8")
-    p.stdin.write(queries)
-    p.stdin.close()
+
+    def _writer():
+        try:
+            p.stdin.write(queries)
+            p.stdin.close()
+        except Exception:
+            pass
+
+    wt = threading.Thread(target=_writer, daemon=True)
+    wt.start()
 
     written = 0
     removed = 0
@@ -418,6 +427,7 @@ def checkout_source_preserving_lake(repo: Path, commit_sha: str, extra_paths: li
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(data)
         written += 1
+    wt.join(timeout=60)
     p.wait(timeout=60)
 
     ce_dir = repo / "CriticalEmbedding"
