@@ -27,6 +27,9 @@ import Mathlib.LinearAlgebra.Matrix.PosDef
 columns and the terminal jet comparison at their original polar charts. -/
 
 noncomputable section
+set_option maxHeartbeats 4800000
+set_option maxRecDepth 4096
+set_option synthInstance.maxHeartbeats 100000
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
 open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
@@ -211,7 +214,6 @@ local notation "firstEntryₚ" => installedQuarticAmplitude atlas blocks analyti
 local notation "entrySpec" => installedQuarticAmplitude_spec atlas blocks analytic hα guard hg
 private abbrev purchasedFirstOrder (b₀ : PhysicalTransferBlocks atlas) : ℕ := (b₀.block 0).grade
 local notation "firstGradeₚ" => purchasedFirstOrder atlas blocks
-local notation "start₀" => PhysicalIterationState.first (n := n) (M := M) firstEntryₚ (entrySpec).1 (entrySpec).2.1
 variable {atlas}
 variable (U : PrefixChartCollars atlas «D».beforePulse)
 local notation "axisRatioₚ" t:arg => (fun i : Fin «D».beforePulse => prefixRatio t (Fin.castSucc i))
@@ -247,7 +249,7 @@ attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 local notation "Label" => Fin (4*n)
-local notation "IS" => (IM).prod 𝓘(ℝ,ℝ)
+local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
 local notation "UnitSlow" => M × Pulse
 local notation "UnitMark" => UnitSlow × Angles
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
@@ -1238,7 +1240,7 @@ theorem groupedNominalRow_at_pulse (pulse : M → Icc lowerₚ upperₚ) (x : M)
       (originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε (sprayMark orderₚ (groupedUnitMark mark))).toLinearMap=held := by
     exact congrArg (fun v : Icc lowerₚ upperₚ =>
       nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε (x,angle,v))
-      (sprayPulse_physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse x))
+      (sprayPulse_physicalPulseCoordinate (And.left (And.right (materialPulseInterval 4))) (pulse x))
   have sameResidual :
       originalFourierResidual «D» raw z sf ds x (fun l =>
         (materialMarkColumn (f:=f) orderₚ radius₁ B (groupedUnitMark mark) q l).toLinearMap) angle=residual :=
@@ -3643,7 +3645,7 @@ end FullMatrixRows
 local notation "matrixNames" => inventoryMeasuredRowNames «D»
 local notation "criticalMark" x:arg angle:arg pulse:arg => ((x,angle,pulse x) : PaidMark n M lowerₚ upperₚ)
 local notation "criticalColumns" pulse:arg => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code orderₚ
-  radius₁ B spray (purchasedRawDecode (n:=n) q) (fun x => physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse x))
+  radius₁ B spray (purchasedRawDecode (n:=n) q) (fun x => physicalPulseCoordinate (And.left (And.right (materialPulseInterval 4))) (pulse x))
 
 /-- The explicit matrix of the full original held and Fourier packet in the
 registered coordinates of this observation. -/
@@ -4439,7 +4441,7 @@ variable {Fibre W X : Type*} [NormedAddCommGroup Fibre] [InnerProductSpace ℝ F
   [NormedAddCommGroup X] [NormedSpace ℝ X]
 
 local notation "MaterialTotal" => TotalSpace (SymmetricSquare Model) (fun x : M => Old x)
-local notation "MaterialTotalModel" => (IM).prod 𝓘(ℝ,SymmetricSquare Model)
+local notation "MaterialTotalModel" => ModelWithCorners.prod IM 𝓘(ℝ,SymmetricSquare Model)
 
 /-- The total-space lift of material chart coordinates, using the original
 bundle trivialization and the chosen material tensor coordinates. -/
