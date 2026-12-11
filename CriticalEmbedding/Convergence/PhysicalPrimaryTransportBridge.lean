@@ -5645,7 +5645,7 @@ theorem PhysicalSourceRowGeometry.material_row_norm_le (j : S ≃ₗ[ℝ] Symmet
       ‖Coefficients.ReachedShape.assembleShapeRows k j‖ * (F₀*E₀*H₀) := by
   classical
   let A := Coefficients.ReachedShape.assembleShapeRows k j
-  let Q := normalHessianPair (X := X) (H := Y)
+  let Q := normalHessianPair («X» := X) (H := Y)
   have norms : ‖frame x‖ ≤ F₀ ∧ ‖strength x‖ ≤ E₀ := by
     simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using geo.frameJets 0 (Nat.zero_le N) x hx
   rw [Coefficients.ReachedShape.assembled_material_shape]
@@ -5670,7 +5670,7 @@ theorem PhysicalSourceRowGeometry.material_row_norm_le (j : S ≃ₗ[ℝ] Symmet
   calc
     _ ≤ ‖Q‖*‖col x‖*‖μ⁻¹ • ShapeResponse.rawHessian «G» x‖ := Q.le_opNorm₂ _ _
     _ ≤ (1*(F₀*E₀))*H₀ := mul_le_mul
-      (mul_le_mul (norm_normalHessianPair_le_one (X := X) (H := Y)) column (norm_nonneg _) zero_le_one)
+      (mul_le_mul (norm_normalHessianPair_le_one («X» := X) (H := Y)) column (norm_nonneg _) zero_le_one)
       price (norm_nonneg _) (by positivity)
     _ = _ := by rw [one_mul]
 
@@ -6058,7 +6058,7 @@ theorem PhysicalSourceRowGeometry.material_row_norm_of_full_normal (j : S ≃ₗ
       ‖Coefficients.ReachedShape.assembleShapeRows k j‖*(F₀*E₀*H₀) := by
   classical
   let A := Coefficients.ReachedShape.assembleShapeRows k j
-  let pair := normalHessianPair (X := X) (H := Y)
+  let pair := normalHessianPair («X» := X) (H := Y)
   have values : ‖frame x‖ ≤ F₀ ∧ ‖strength x‖ ≤ E₀ := by
     simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using geo.frameJets 0 (Nat.zero_le N) x hx
   rw [Coefficients.ReachedShape.assembled_material_shape]
@@ -6078,7 +6078,7 @@ theorem PhysicalSourceRowGeometry.material_row_norm_of_full_normal (j : S ≃ₗ
   calc
     _ ≤ ‖pair‖*‖v‖*‖μ⁻¹ • nativeSecondFormArray «G» x‖ := pair.le_opNorm₂ _ _
     _ ≤ (1*(F₀*E₀))*H₀ := mul_le_mul
-      (mul_le_mul (norm_normalHessianPair_le_one (X := X) (H := Y)) column (norm_nonneg _) zero_le_one)
+      (mul_le_mul (norm_normalHessianPair_le_one («X» := X) (H := Y)) column (norm_nonneg _) zero_le_one)
       price (norm_nonneg _) (by positivity)
     _ = _ := by rw [one_mul]
 
