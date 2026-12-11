@@ -3007,10 +3007,10 @@ def BufferedScalarAtlas.prescribedStressMetricMenu (A : BufferedScalarAtlas «ι
     apply contDiffWithinAt_clm_apply.mpr
     intro v
     let sec (a : S) (x : M) := (tr i).symmL ℝ x (material i a)
-    have sectionAt (a : S) : ContMDiffAt IM (IM.prod 𝓘(ℝ,SymmetricSquare X)) ∞
+    have sectionAt (a : S) : ContMDiffAt IM ((IM).prod 𝓘(ℝ,SymmetricSquare X)) ∞
         (fun x ↦ TotalSpace.mk' (SymmetricSquare X) x (sec a x)) (foot i y) :=
       contMDiffAt_inverse_frame_vector (IB := IM) (tr i) (base i hy) (material i a)
-    have reg : ContMDiffAt IM (IM.prod 𝓘(ℝ)) ∞
+    have reg : ContMDiffAt IM ((IM).prod 𝓘(ℝ)) ∞
         (fun x ↦ TotalSpace.mk' ℝ (E := Bundle.Trivial M ℝ) x
           (stressMetricCLM g x (sec u x) (sec v x))) (foot i y) :=
       ((contMDiff_stressMetricCLM g).contMDiffAt (x := foot i y)).clm_bundle_apply₂
