@@ -113,7 +113,7 @@ theorem receiverFiveNames_separate (s : RetainedSite n («D».beforePulse+1)) (p
   have paid := congrArg Prod.snd h
   change (Sum.inl (((p,paidSiteColor s),t.1),t.2) : PaidName (Quints n) (Triples n)) = .inl (((p,paidSiteColor s),u.1),u.2) at paid
   exact Prod.ext (congrArg (fun j : Quints n × Fin 5 => j.1.2) (Sum.inl.inj paid))
-    (congrArg Prod.snd (Sum.inl.inj paid))
+    (congrArg (fun j : Quints n × Fin 5 => j.2) (Sum.inl.inj paid))
 
 theorem pairThreeNames_separate (a : Fin 2) :
     Injective (fun t : Triples n × Fin 3 => pairThreeNames «D» a t.1 t.2) := by
@@ -141,7 +141,7 @@ def paidPhaseRecipe {k : ℕ} (old : Recipe M «D».beforePulse k) (Φ : M → F
 theorem paidPhaseRecipe_read {k : ℕ} (old : Recipe M «D».beforePulse k) (Φ : M → Fin («D».beforePulse+1) → ℝ)
     (inv : Eu n → M) (i : Fin («D».beforePulse+1)) :
     terminalHistoryPhase (paidPhaseRecipe «D» old Φ) inv i = fun x => Φ (inv x) i := by
-  refine Fin.lastCases ?_ (fun j => ?_) i <;> simp [terminalHistoryPhase,paidPhaseRecipe]
+  refine Fin.lastCases ?_ (fun j => ?_) i <;> simp [terminalHistoryPhase,paidPhaseRecipe,Function.comp_def]
 
 end Named
 
@@ -256,10 +256,10 @@ theorem actualFive_firsts (choices : MasterChoices n) (shift : Edge (oldIncidenc
     apply A.measured_first_on_site η (cut s) (fun s u ne same => separate s u ne (congrArg Prod.snd same))
       s (r t) t (CoupledQuint.on_site_slots pos «D».name _ _ s p copy t) (plateau s) supported
       base Φ ε (Eventually.of_forall solve) _ _ _ _ _
-    · exact ((contDiff_apply ℝ (fun _ : Fin («D».beforePulse+1) => ℝ) (r t)).comp_contMDiff hbase).mdifferentiableAt (by simp)
-    · exact sq _
     · exact CoupledQuint.baseline_first pos «D».name (layout choices) shift G ρ oldExtra θ extra gReg thReg extraReg
         thNonneg a j loc enabled t
+    · exact ((contDiff_apply ℝ (fun _ : Fin («D».beforePulse+1) => ℝ) (r t)).comp_contMDiff hbase).mdifferentiableAt (by simp)
+    · exact sq _
   have rows := pullFive e chart x inside (b (CoupledQuint.privateCoefficient j 1)) (b (CoupledQuint.privateCoefficient j 0))
     (fun y => Φ y (retainedTerminalTarget «D» s)) (b (CoupledQuint.publicCoefficient ((layout choices a).quint j)))
     (fun t y => Φ y (r t)) ε positive.ne' (smooth _) (smooth _) (sq _) (smooth _) (fun _ => sq _) mat
@@ -268,7 +268,7 @@ theorem actualFive_firsts (choices : MasterChoices n) (shift : Edge (oldIncidenc
     exact rows t
   refine ⟨named,positive.ne',rfl,?_⟩
   intro t v w
-  rw [named t] <;> rfl
+  exact congrArg (fun L : Eu n →L[ℝ] ℝ => L v * L w) (named t)
 
 /-- The unsigned integer master, all changed old supplies, all changed
 bank supplies, and the solved scalar on the positive interval come from
@@ -368,10 +368,10 @@ theorem actualThree_firsts (choices : MasterChoices n) (good : DirectedMasterFun
       rfl
     have sreg := (contDiff_apply ℝ (fun _ : Fin («D».beforePulse+1) => ℝ) ix).comp_contMDiff reg
     change fderiv ℝ ((fun y => Φ y ix) ∘ (e.symm : Eu n → M)) x = _
-    rw [chartFirst _ e chart x inside (sreg.mdifferentiableAt (by simp)),
-      show read (b (fields t)) = _ from chartFirst _ e chart x inside ((breg _).mdifferentiableAt (by simp)),scalar]
-    rw [(cutoff_rewrite_first_jet_at_zero ((breg _).mdifferentiableAt (by simp))
-      ((thReg a).mdifferentiableAt (by simp)) ((extraReg a _).mdifferentiableAt (by simp))
+    rw [chartFirst (fun y : M => Φ y ix) e chart x inside (sreg.mdifferentiableAt (by simp)),
+      show read (b (fields t)) = _ from chartFirst (b (fields t)) e chart x inside ((breg (fields t)).mdifferentiableAt (by simp)),scalar]
+    rw [(cutoff_rewrite_first_jet_at_zero ((breg (fields t)).mdifferentiableAt (by simp))
+      ((thReg a).mdifferentiableAt (by simp)) ((extraReg a (.inr (j,t))).mdifferentiableAt (by simp))
       (thNonneg a) enabled).2]
   have shifted (r s : Bank n → ℝ) (k : ℝ) : read (b (fun i => r i-k*s i)) = read (b r)-k • read (b s) := by
     have idn : b (fun i => r i-k*s i) = b r-k • b s := shiftedPotential r s k _
@@ -391,7 +391,7 @@ theorem actualThree_firsts (choices : MasterChoices n) (good : DirectedMasterFun
       exact shifted _ _ _
   refine ⟨slots,good a j left right,rfl,?_⟩
   intro t z w
-  rw [slots t]
+  exact congrArg (fun L : Eu n →L[ℝ] ℝ => L z * L w) (slots t)
 
 end Pairs
 
@@ -758,7 +758,11 @@ theorem invoice_public_phase {Nmin : Fin 2 → ℕ}
   funext x
   change F.read _ x / 1 = _
   rw [div_one]
-  simpa only [invoicePrimary,Equiv.symm_apply_apply] using
+  change F.read (F.masterRow (a.2.2.1.val,a.2.2.2)) x = _
+  have modeEta (q : PublicMode n) : (⟨q.1,q.2⟩ : PublicMode n) = q := by
+    cases q
+    rfl
+  simpa only [F,G,invoicePrimary,Equiv.symm_apply_apply,modeEta] using
     congrFun (registeredTerminalFourier_public «D» T z raw inv a.2.2.1.val.1 (a.2.2.1.val.2,a.2.2.2)) x
 
 /-- The actual receiver clause of `Window.Valid.measured`. The antecedent
@@ -812,7 +816,10 @@ theorem receiverPlan_firsts_of_elected {Nmin : Fin 2 → ℕ}
   change (Funding.measuring ε (receiverFiveNames «D» a.2.1.val prim copy)).Firsts _
     (read (fun y => Φ y a.1.val)) (read (fun y => Φ y a.1.val)) _ 0
     (read (invoicePrivate «D» G a copy 0)) (read (invoicePrivate «D» G a copy 1))
-  rw [←site]
+  have recv : read (fun y => Φ y a.1.val) =
+      read (fun y => Φ y (retainedTerminalTarget «D» a.2.1.val)) :=
+    congrArg (fun t : Ax => read (fun y => Φ y t)) site.symm
+  rw [recv]
   exact out
 
 end Invoice
