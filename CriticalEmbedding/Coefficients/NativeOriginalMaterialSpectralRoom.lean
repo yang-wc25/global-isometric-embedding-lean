@@ -6576,7 +6576,8 @@ local notation "WindowDebit₁" o:arg p:arg r:arg h:arg => receiptInnerDebit «D
   σ weight weak fields (fun _ _=>1) o p r h
 local notation "WindowTable₁" t:arg => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord₄
   (fun _ _=>1) B₁ spr₁ (materialRawDecode q₁) t
-local notation "pSource₁" a:arg => (PartialEquiv.symm (atlas₁.chart a) : Model → M)
+private abbrev spectralChartPull (a : I₁) : Model → M := (atlas₁.chart a).symm
+local notation "pSource₁" a:arg => spectralChartPull atlas₁ a
 local notation "chartTable₁" a:arg t:arg => terminalFourierChartData (WindowTable₁ t) (pSource₁ a)
 local notation "chartDebit₁" a:arg o:arg p:arg r:arg h:arg => terminalDebitChartData (WindowDebit₁ o p r h) (pSource₁ a)
 local notation "originDebit₁" a:arg => chartDebit₁ a (fun _=>1) 1 1 1
