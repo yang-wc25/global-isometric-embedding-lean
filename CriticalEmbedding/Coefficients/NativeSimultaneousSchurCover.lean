@@ -200,7 +200,7 @@ private theorem MaterialKernelPatch.local_schur_failure_charts {r : ℕ} (hn : 2
   obtain ⟨axes,inside,axesSm⟩ := P.registered_schur_axes b s₀ hf hflag hsite
   have step (x : Src) (hx : x∈P.augmentedDomain 64) : (P.augmentedMark x).1∈P.support :=
     P.within_support (materialRawDecode x.1.1,x.2.1) hx.1
-  have on (x : Src) (hx : x∈P.augmentedDomain 64) (h) :
+  have «on» (x : Src) (hx : x∈P.augmentedDomain 64) (h) :
       ContDiffAt ℝ ∞ (fun s => cubicKernelCoordinatesEquiv _ (β s h)) (P.augmentedMark x) := by
     have sm := (axesSm h).contDiffAt ((P.open_support.prod isOpen_univ).mem_nhds
       (show P.augmentedMark x∈P.support ×ˢ (univ : Set (Velocities P)) from ⟨step x hx,mem_univ _⟩))
@@ -209,7 +209,7 @@ private theorem MaterialKernelPatch.local_schur_failure_charts {r : ℕ} (hn : 2
     W C₀ (Reg s₀) x₀.2.2 L R embed β χ (P.augmentedDomain 64) (P.augmentedDomain_open 64) x₀ h₀ s₀
     (P.augmentedSchurReadout_center b x₀ h₀ imm) (onto x₀ h₀) regular
     (P.movingSchurEmbedding_center b s₀ hs) axes
-    (fun x hx => P.movingSchurEmbedding_smooth b s₀ hs hf hflag hsite _ (step x hx)) on sym hL hR
+    (fun x hx => P.movingSchurEmbedding_smooth b s₀ hs hf hflag hsite _ (step x hx)) «on» sym hL hR
     (by rwa [dx]) (by omega) radial (originalSchurJ n) two
   have span := P.schurRegister_dimension b s₀ ok.2.2.2 (by omega)
   have dim : finrank ℝ Src=Kdim+Gdim+(n+1+n/20)+64*n := by
