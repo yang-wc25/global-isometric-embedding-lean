@@ -122,7 +122,7 @@ open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
-section Patch
+section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
 variable (P : Patch ord radius B μ)
@@ -651,7 +651,7 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_weak_reserve_inside
     (ξ y) (r y) rank right separated⟩
 
 end Program
-end Patch
+end MaterialPatchProofs
 
 section PhysicalMarks
 
