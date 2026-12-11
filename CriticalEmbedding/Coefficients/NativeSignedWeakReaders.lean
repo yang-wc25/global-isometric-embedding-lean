@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeFastPencilVariation
 import CriticalEmbedding.Coefficients.NativeElectedSchurGroups
+import CriticalEmbedding.Coefficients.NativeElectedPencilLifts
 
 /-! The weak covectors of the elected signed groups, read in the physical
 normal fiber of the very same compressed material packet. -/
@@ -105,7 +106,7 @@ local notation "Forms" s:arg => materialCubicHeld (P.cubicOperator b s)
 
 
 local notation "Kmark" s:arg => sprayMark ord (μ (Prod.fst s))
-local notation "C₀" q:arg s:arg hs:arg => P.cubicCompression b q s hs
+local notation "C₀" q:arg s:arg hs:arg inj:arg => P.cubicCompression b q s hs inj
 
 /-- Express the weak covector elected by the Schur calculation in the
 actual reference-normal fiber, using the patch's own normal basis. -/
@@ -124,7 +125,7 @@ theorem MaterialKernelPatch.physicalWeakReading_apply (q : Parameter) (s : Chart
   let read := (P.formEquiv b s hs).symm.trans (P.heldCoord s.1 hs)
   obtain ⟨w,rfl⟩ := read.surjective Q
   calc
-    _ = weakReading (Forms s) (C₀ q s hs imm) onto u v (C₀ q s hs imm w) := rfl
+    _ = weakReading (Forms s) (C₀ q s hs imm) onto u v ((C₀ q s hs imm) w) := rfl
     _ = w.val u v.val := weakReading_apply _ _ onto u v w
     _ = _ := P.toOriginalForm_apply b s hs w u v.val
 
@@ -145,23 +146,51 @@ theorem MaterialKernelPatch.physicalWeakReading_independent (q : Parameter) (s :
     exact DFunLike.congr_fun eq w
   exact ind.map' A (LinearMap.ker_eq_bot.mpr inj)
 
+/-- Surjectivity uses only the linear structure of the source.  First
+solve the paid coordinates, then correct the weak component in the kernel. -/
+private theorem held_packet_onto {q m r : ℕ} {V W : Type*} [AddCommGroup V] [Module ℝ V]
+    [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+    (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Fin r)) (b : CriticalEmbedding.E r ≃ₗᵢ[ℝ] W)
+    (G : V →ₗ[ℝ] (Fin (m+1) → ℝ)) (R : V →ₗ[ℝ] W)
+    (hG : Surjective G) (hR : Surjective (R.domRestrict G.ker)) :
+    Surjective (packetStratumRows names b G R) := by
+  intro y
+  let paid : Fin (m+1) → ℝ := Fin.lastCases (y (names.symm (.inr (.inl ())))) (fun i => y (names.symm (.inl i)))
+  let w : CriticalEmbedding.E r := WithLp.toLp 2 (fun j => y (names.symm (.inr (.inr j))))
+  obtain ⟨v,hv⟩ := hG paid
+  obtain ⟨k,hk⟩ := hR (b w-R v)
+  have paidEq : G (v+k.val)=paid := by rw [map_add,k.property,add_zero,hv]
+  have weakEq : R (v+k.val)=b w := by
+    change R k.val = b w-R v at hk
+    rw [map_add,hk]
+    abel
+  refine ⟨v+k.val,?_⟩
+  funext i
+  obtain ⟨a,rfl⟩ := names.symm.surjective i
+  rcases a with a | (⟨⟩ | a)
+  · simpa [packetStratumRows,paidEq,paid]
+  · simpa [packetStratumRows,paidEq,paid]
+  · simp only [packetStratumRows,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
+      ContinuousLinearMap.coe_coe,innerSL_apply_apply,weakEq,b.inner_map_map,EuclideanSpace.basisFun_inner]
+    <;> rfl
+
 private theorem lift_from_held {V W : Type*} [AddCommGroup V] [Module ℝ V]
     [NormedAddCommGroup W] [InnerProductSpace ℝ W] {k h r : ℕ}
     (names : Fin h ≃ Fin k ⊕ (Unit ⊕ Fin r)) (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] W)
     (G : V →ₗ[ℝ] (Fin (k+1) → ℝ)) (R : V →ₗ[ℝ] W) (gonto : Surjective G)
-    (ronto : Surjective (R.domRestrict G.ker)) (L : Module.Dual ℝ V) (λ₀ : Module.Dual ℝ W)
-    (held : ∀ Q : G.ker,λ₀ (R Q.val)=L Q.val) :
-    let F := completePacketOperator names basis G R
-    ∃! e : Fin h → ℝ,(∀ Q,∑ i,e i*F Q i=L Q) ∧ weakNormalCovector names basis e=λ₀ := by
+    (ronto : Surjective (R.domRestrict G.ker)) (L : Module.Dual ℝ V) (weakCov : Module.Dual ℝ W)
+    (held : ∀ Q : G.ker,weakCov (R Q.val)=L Q.val) :
+    let F := packetStratumRows names basis G R
+    ∃! e : Fin h → ℝ,(∀ Q,∑ i,e i*F Q i=L Q) ∧ weakNormalCovector names basis e=weakCov := by
   intro F
   have kill (t : F.ker) : L t.val=0 := by
     have h := t.property
-    change t.val∈(completePacketOperator names basis G R).ker at h
-    rw [completePacketOperator_ker] at h
+    change t.val∈(packetStratumRows names basis G R).ker at h
+    rw [packetStratumRows_ker] at h
     have zero : R t.val=0 := h.2
     rw [←held ⟨t.val,h.1⟩,zero,map_zero]
-  obtain ⟨e,rep,unique⟩ := (normalCoefficient_iff F (completePacketOperator_onto names basis G R gonto ronto) L).mpr kill
-  exact ⟨e,⟨rep,((weakNormalCovector_unique names basis G R ronto L e rep).2 λ₀ held).symm⟩,
+  obtain ⟨e,rep,unique⟩ := (packetNormalCoefficient_iff F (held_packet_onto names basis G R gonto ronto) L).mpr kill
+  exact ⟨e,⟨rep,((weakNormalCovector_unique names basis G R ronto L e rep).2 weakCov held).symm⟩,
     fun e' he' => unique e' he'.1⟩
 
 /-- For each signed right direction, the weak component of the
@@ -178,7 +207,7 @@ theorem MaterialKernelPatch.signed_weak_vector (width : lo<hi) (q : Parameter) (
     let col := electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code ord radius B spray (materialRawDecode q)
       (fun _ => physicalPulseCoordinate width k.2.2)
     let R := originalFourierResidual «D» raw z sf ds k.1 (fun l => (col l k.1).toLinearMap) k.2.1
-    let F := completePacketOperator names basis (Hold k) R
+    let F := packetStratumRows names basis (Hold k) R
     let L := originalPolarRow k.1 (P.cotangentReindex s hs u) (P.cotangentReindex s hs v.val)
     ∃! e : Fin h → ℝ,(∀ t,∑ i,e i*F t i=L t) ∧
       weakNormalCovector names basis e=P.physicalWeakReading b q s hs imm onto u v := by
