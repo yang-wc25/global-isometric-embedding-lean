@@ -7,6 +7,10 @@ opening of one selected high group. The raw parameter, original
 compression and tangent basis remain fixed along the angular opening. -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2400000
+set_option synthInstance.maxHeartbeats 120000
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Module Function Filter MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
@@ -51,25 +55,27 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
-  {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) (««D»» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
   {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
   (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
-local notation "G" => (Probe D.atlas → ℝ)
 local notation "EC" => EnergyColumnSpace Amb
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "KP" => kernelProbe D raw z m ρ θ d ds δ C code ε g
-local notation "Proj" => heldProjection D raw z m ρ θ d ds δ C code ε g
-local notation "sol" => terminalSolvedScalars D raw z m ρ θ ds ε
-local notation "Read" => ambientRead D raw z sf ds
-local notation "Endp" ε' => UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+local notation "Hold" => originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
+local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
+local notation "Proj" => heldProjection (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε g
+local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
+local notation "Read" => ambientRead «D» raw z sf ds
+local notation:max "Endp" ε':arg => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
 
 
 open CategoryTheory
@@ -78,41 +84,41 @@ open scoped Manifold
 local notation "Pulse" => Icc (0:ℝ) 1
 local notation "UnitSlow" => M × Pulse
 local notation "UnitMark" => UnitSlow × Angles
-local notation "UnitModel" => IM.prod (𝓡∂ 1)
+local notation "UnitModel" => ModelWithCorners.prod IM (𝓡∂ 1)
 local notation "HeldIndex" => Fin ((n-2)*(n-1)/2)
 local notation "Label" => Fin (4*n)
 local notation "axis" => fundedTorusAxis n
-local notation "recv" => fundedReceiver D.name
-local notation "Sol" => terminalSolvedScalars D raw z m ρ θ ds ε
-local notation "Detector" => restoredMasterCode z D.name recv (rowCode code)
+local notation "recv" => fundedReceiver «D».name
+local notation "Sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
+local notation "Detector" => restoredMasterCode z «D».name recv (rowCode code)
 
 attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-local notation "MarkModel" => UnitModel.prod 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
-local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
-local notation "Held" => sprayHeld D raw z m ρ θ d ds ε δ C code
-local notation "Row" => sprayRow D raw z sf ds
+local notation "MarkModel" => ModelWithCorners.prod UnitModel 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
+local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
+local notation "Held" => sprayHeld «D» raw z m ρ θ d ds ε δ C code
+local notation "Row" => sprayRow «D» raw z sf ds
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 local notation "ℓ" => sprayLabel n
-local notation "wk" => SmallEndpoint.weak D raw z m ρ sf θ d ds ε δ C code f
+local notation "wk" => SmallEndpoint.weak «D» raw z m ρ sf θ d ds ε δ C code f
 
 local notation "SF" => SymmetricSquare Model
-local notation "HomTo" T:arg => (fun x : M => Old x →L[ℝ] (Bundle.Trivial M T) x)
+local notation:max "HomTo" T:arg => (fun x : M => Old x →L[ℝ] (Bundle.Trivial M T) x)
 
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
 local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
 local notation "Primitives" => (Fin ((n+1).choose 2) → ℝ)
 local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Pressed" ord v => (Hold (sprayMark ord v)).ker
-local notation "Patch" => MaterialKernelPatch D raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation:max "Pressed" ord:arg v:arg => (Hold (sprayMark ord v)).ker
+local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 
 local notation "Numerical" => AllCoordinates n pos (RemainingRegister n) (MasterRegister n)
-local notation "Site" => RetainedSite n (D.beforePulse+1)
-local notation "Runtime" => NativeMainlineGeometry D raw z m ρ sf θ d ds b g lo hi δ C code ε
-local notation "C05" => OriginalOptionalFloor D raw z sf ds m ρ θ d g lo hi δ C code ε
+local notation "Site" => RetainedSite n («D».beforePulse+1)
+local notation "Runtime" => NativeMainlineGeometry «D» raw z m ρ sf θ d ds b g lo hi δ C code ε
+local notation "C05" => OriginalOptionalFloor «D» raw z sf ds m ρ θ d g lo hi δ C code ε
 
 
 open CriticalEmbedding.SignedPencils
@@ -123,14 +129,14 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
 section Patch
-variable {D raw z m ρ sf θ d ds ε δ C code}
+variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
 variable (P : Patch ord radius B μ)
-local notation "Velocities" P => (Label → Nrm (μ P.center.2).1.1)
-local notation "Point" P => (ChartSpace×Velocities P)
-local notation "BaseOp" P => (P.compression P.center)
+local notation:max "Velocities" P:arg => (Label → Nrm (μ P.center.2).1.1)
+local notation:max "Point" P:arg => (ChartSpace×Velocities P)
+local notation:max "BaseOp" P:arg => (P.compression P.center)
 local notation "ModelKer" P:arg => (BaseOp P).ker
-local notation "Split" P => supportedRankKernelCoordinates (BaseOp P)
+local notation:max "Split" P:arg => supportedRankKernelCoordinates (BaseOp P)
 local notation "Slots" => FourCompletionSlots 96 (n-4*96)
 local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (P.cubicOperator b s)
 
@@ -140,7 +146,7 @@ private local instance atlasTableFormGroup {X : Type*} [AddCommGroup X] [Module 
 
 
 local notation "Kmark" s:arg => sprayMark ord (μ s.1)
-local notation "MC" => materialCompression D raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 local notation "Reg" s:arg => Submodule.span ℝ (Set.range (P.cubicBeta s))
 local notation "Dim" => (n-(pencilTestDim 96 n+1))
@@ -149,13 +155,13 @@ local notation "MarkAt" q:arg x:arg => (x,(P.rawRead (q,x)).2)
 local notation "AtCompression" q:arg x:arg hx:arg imm:arg =>
   P.cubicCompression b q (MarkAt q x) (P.within_support (materialRawDecode q,x) hx) imm
 local notation "G" => Fin (n/(17*96))
-local notation "NativeKer" => materialAmbientKernel D raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "NativeKer" => materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 local notation "Zraw" op:arg => ((Parameter×ChartSpace)×CubicKernelCoordinates (op).ker)
 
 local notation "Table" => (Fin 2 → Fin 96 → Fin 96 → ℝ)
 
-local notation "Moving" => MovingOriginalStressMarks D raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "Moving" => MovingOriginalStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
   (lo := lo) (hi := hi) radius B
 local notation "Foot" y:arg => ((y).val.1,((y).val.2.1.proj,(y).val.2.2))
 local notation "AtMark" t:arg => sprayMark ord (μ t)
@@ -204,13 +210,13 @@ It uses both the paid and the weak part of the packet. -/
 private theorem MaterialKernelPatch.openingSpeeds
     (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
     (p : Parameter) (x : ChartSpace) {h r : ℕ}
-    (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (normal : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
     (basis : Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1)) :
     let v := μ x
     let col := materialMarkColumn (f := f) ord radius B v p
     ∃ speed : Fin n → (Old v.1.1 →L[ℝ] (Fin h → ℝ)),∀ i Q e,
-      physicalFastCovector D raw z sf d ds δ C code v.1.1 Q v.2 col names normal e (basis i)=
+      physicalFastCovector «D» raw z sf d ds δ C code v.1.1 Q v.2 col names normal e (basis i)=
         ∑ k,e k*speed i Q k := by
   intro v col
   let k := sprayMark ord v
@@ -218,11 +224,11 @@ private theorem MaterialKernelPatch.openingSpeeds
   let curve (i : Fin n) (t : ℝ) :=
     let ang := torusLine v.2 (rate i) t
     completePacketOperator names normal (Hold (v.1.1,ang,k.2.2)).toLinearMap
-      (originalFourierResidual D raw z sf ds v.1.1 (fun l => (col l).toLinearMap) ang)
+      (originalFourierResidual «D» raw z sf ds v.1.1 (fun l => (col l).toLinearMap) ang)
   have each (i : Fin n) :=
     packetDerivativeReads (curve i)
-      (fun Q e => physicalFastCovector D raw z sf d ds δ C code v.1.1 Q v.2 col names normal e (basis i))
-      (fun Q e => physicalFastCovector_hasDerivAt D raw z m ρ sf θ d ds ε δ C code hf ord v.1.1 k.2.2
+      (fun Q e => physicalFastCovector «D» raw z sf d ds δ C code v.1.1 Q v.2 col names normal e (basis i))
+      (fun Q e => physicalFastCovector_hasDerivAt «D» raw z m ρ sf θ d ds ε δ C code hf ord v.1.1 k.2.2
         (basis i) v.2 Q col names normal e)
   choose speed reads using each
   exact ⟨speed,reads⟩
@@ -270,7 +276,7 @@ theorem MaterialKernelPatch.opening_gaussian_entries
     (P : Patch ord radius B μ) (b : Basis (Fin n) ℝ Model)
     (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
     (p : Parameter) (x : ChartSpace) (hx : (p,x)∈P.rawSource) (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
-    {h r : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (normal : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
     (basis : Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1)) :
     let s := MarkAt p x
@@ -286,7 +292,7 @@ theorem MaterialKernelPatch.opening_gaussian_entries
       ∀ (i : Fin n) (u v : Cov) (l : Y),
         let Q := (native (read.symm l)).val
         X i v l=basis.coord i (originalStressTangent k.1.1 Q (cot v)) ∧
-        V i u v l=physicalFastCovector D raw z sf d ds δ C code k.1.1 Q k.2 col names normal
+        V i u v l=physicalFastCovector «D» raw z sf d ds δ C code k.1.1 Q k.2 col names normal
           (P.gaussianNormalRead p x hx names normal u v) (basis i) := by
   classical
   intro s C' W' Y cot native read k col
@@ -297,7 +303,7 @@ theorem MaterialKernelPatch.opening_gaussian_entries
   let proj (i : Fin n) := (basis.coord i).toContinuousLinearMap
   let row (i : Fin n) := cot.symm (proj i)
   let X (i : Fin n) := ((ContinuousLinearMap.compL ℝ Y (Old k.1.1) ℝ).flip left).comp (pol (row i))
-  let packet := gaussianValuePacket D raw z m ρ sf θ d ds ε δ C code (ord := ord) radius B k names normal p
+  let packet := gaussianValuePacket «D» raw z m ρ sf θ d ds ε δ C code (ord := ord) radius B k names normal p
   let inverse := NativeNormalCoefficients.coefficients packet
   let coeff (j : Fin h) := openingPost ((ContinuousLinearMap.proj j).comp inverse) pol
   obtain ⟨speed,readSpeed⟩ := P.openingSpeeds hf p x names normal basis
