@@ -90,10 +90,10 @@ theorem markedReceiverRow_regular (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] Sy
   have static := physicalStressArrays_regular j G rows (0:StrongDual ℝ X₀) O op sg imm rowReg.1
   have root := (nativeRoot_material_entries H Ω hH symm positive).1
   have hess := whitenedHessian_material_entries H Ω hH symm positive
-  have fst {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {g : Z → V} (hg : ContDiffOn ℝ ∞ g Ω) :
+  have fst {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] {g : Z → V} (hg : ContDiffOn ℝ ∞ g Ω) :
       ContDiffOn ℝ ∞ (fun t : Z × X₀ => g t.1) (Ω ×ˢ O) :=
     hg.comp contDiffOn_fst (fun _ h => h.1)
-  have snd {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {g : X₀ → V} (hg : ContDiffOn ℝ ∞ g O) :
+  have snd {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] {g : X₀ → V} (hg : ContDiffOn ℝ ∞ g O) :
       ContDiffOn ℝ ∞ (fun t : Z × X₀ => g t.2) (Ω ×ˢ O) :=
     hg.comp contDiffOn_snd (fun _ h => h.2)
   have cp (i : I₀) := materialPoly_fst Ω O (fun z => f z i) (sf i)
@@ -101,7 +101,7 @@ theorem markedReceiverRow_regular (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] Sy
     let cov := InnerProductSpace.toDual ℝ X₀ (e₀ i)
     let row := (contractionKernelCovectorOperator j.toLinearMap) cov
     exact Complex.ofRealCLM.contDiff.comp_contDiffOn
-      ((fst hξ).clm_apply (row.contDiff.comp_contDiffOn (snd (rowReg.1 a))))
+      ((fst hξ).clm_apply (row.contDiff.comp_contDiffOn ((rowReg.1 a).comp contDiffOn_snd (fun _ h => h.2))))
   have derivative (l i : I₀) : ContDiffOn ℝ ∞ (fun z : Z × X₀ =>
       directionChange (nativeRoot (H z.1)) (fun v =>
         physicalKernelSymbol j rows (InnerProductSpace.toDual ℝ X₀ (e₀ v)) z.2) l a i) (Ω ×ˢ O) :=
@@ -145,7 +145,9 @@ theorem markedReceiverRow_same_section {κ : Type*} [Fintype κ]
     have raw : u.val<(normalizeHistory (b p) vs).length := by simpa only [normalizeHistory_length] using h
     have get : (fs.map (fun g => g p)).get ⟨u.val,idx⟩=(normalizeHistory (b p) vs).get ⟨u.val,raw⟩ := by
       have eq : fs.map (fun g => g p)=normalizeHistory (b p) vs := listed
-      simp only [eq]
+      have he := congrArg (fun l : List Col₀ => l[u.val]?) eq
+      rw [List.getElem?_eq_getElem idx,List.getElem?_eq_getElem raw] at he
+      exact Option.some.inj he
     exact (by simpa [List.get_eq_getElem] using get : (fs.get u) p=(normalizeHistory (b p) vs).get ⟨u.val,raw⟩).trans
       (normalizeHistory_get (b p) vs ⟨u.val,h⟩)
   unfold markedReceiverRow nativeReceiverPolynomial
@@ -373,11 +375,11 @@ theorem exists_receiver_energy_model [FiniteDimensional ℝ P] («D» : ℕ)
   intro F E
   let pr := ContinuousLinearMap.fst ℝ P X₀
   let py := ContinuousLinearMap.snd ℝ P X₀
-  let localized {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (f : P → V) := fun q : D₀ => η q.1 • f q.1
-  have growth {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (f : P → V) (sf : ContDiffOn ℝ ∞ f O) :
+  let localized {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] (f : P → V) := fun q : D₀ => η q.1 • f q.1
+  have growth {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] (f : P → V) (sf : ContDiffOn ℝ ∞ f O) :
       Function.HasTemperateGrowth (localized f) :=
     (cη.smul_right.hasTemperateGrowth (ground_cut_extension O op f sf η sη supp)).comp pr.hasTemperateGrowth
-  have germ {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (f : P → V) {p : P} (hp : p∈K) (Y : X₀) :
+  have germ {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] (f : P → V) {p : P} (hp : p∈K) (Y : X₀) :
       localized f =ᶠ[𝓝 (p,Y)] fun q => f q.1 := by
     filter_upwards [continuous_fst.continuousAt.eventually (one p hp)] with q h
     simp only [localized,h,one_smul]
@@ -611,7 +613,7 @@ theorem exists_marked_receiver_taylor (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ
           frechetTaylor (iteratedFDeriv ℝ k E) q (base,Y) (h • (v,0))‖≤
           C*h^(q+1)*Real.exp (-c*‖Y‖^2) := by
   intro E
-  let U := (univ ×ˢ Ω) ×ˢ O
+  let U : Set P₀ := (univ ×ˢ Ω) ×ˢ O
   let K₀ := (Icc (0:ℝ) 1 ×ˢ K) ×ˢ L
   have cc : IsCompact K₀ := (isCompact_Icc.prod ck).prod cl
   have sub : K₀⊆U := fun p hp => ⟨⟨mem_univ _,ko hp.1.2⟩,lo hp.2⟩
@@ -628,7 +630,7 @@ theorem exists_marked_receiver_taylor (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ
     have reg := markedReceiverRow_regular basis j μ α G frame strength H ξ (fs.get u.1) «D» Ω O op
       phys imm hf ht normal sH symm positive sξ (sf _ (List.get_mem _ _)) a u.2
     exact fun e => (reg e).comp view.contDiff.contDiffOn viewIn
-  have mp {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {f : Z → V} (h : ContDiffOn ℝ ∞ f Ω) :
+  have mp {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] {f : Z → V} (h : ContDiffOn ℝ ∞ f Ω) :
       ContDiffOn ℝ ∞ (fun p : P₀ => f (mark p)) U := h.comp mark.contDiff.contDiffOn markIn
   obtain ⟨c,hc,C,hC,_,paid⟩ := exists_receiver_hermitian_taylor m q (n*(«D»+1)) U K₀
     ((isOpen_univ.prod opΩ).prod op) cc sub grade shift (fun p => time p*b (mark p)) time
@@ -756,7 +758,7 @@ theorem material_column_physical_read (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ
       have h := congrArg (fun xs : List Col₀ => xs[u.val]?) listEq
       have lt₁ : u.val < (fs.map (fun f => f p)).length := by simpa using u.isLt
       have lt₂ : u.val < (normalizeHistory (b:ℂ) vs).length := by simpa [len] using u.isLt
-      dsimp only at h
+
       rw [List.getElem?_eq_getElem lt₁,List.getElem?_eq_getElem lt₂,List.getElem_map] at h
       exact Option.some.inj h
     have sameGrade : positiveGrade fs u=positiveGrade vs (e u) := by
@@ -766,7 +768,7 @@ theorem material_column_physical_read (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ
   rw [nativeReceiver_position basis j μ G frame strength (H p) hs hp (ξ p) z x d hd vs im a]
   apply congrArg (channelRead im)
   apply congrArg (fun t => (d:ℂ)^2*primaryCarrier (H p) (ξ p) z d x*t)
-  unfold receiverAmplitude
+  unfold F receiverAmplitude
   rw [Fintype.sum_prod_type]
   rw [← e.sum_comp]
   apply Finset.sum_congr rfl
@@ -801,7 +803,7 @@ theorem mixedAmplitude_smoothOn («D» : ℕ) (O : Set P) (grade shift : J → �
     (degree : ∀ i a,∀ p∈O,(rows i a p).totalDegree≤«D») (a : A₀) :
     ContDiffOn ℝ ∞ (mixedAmplitude grade shift width ratio rows a) (O ×ˢ univ) := by
   let U := O ×ˢ (univ : Set X₀)
-  have fst {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {f : P → V}
+  have fst {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] {f : P → V}
       (h : ContDiffOn ℝ ∞ f O) : ContDiffOn ℝ ∞ (fun q : P × X₀ => f q.1) U :=
     h.comp contDiffOn_fst (fun _ hp => hp.1)
   have coord (l : I₀) : ContDiffOn ℝ ∞ (fun q : P × X₀ => (q.2 l:ℂ)) U :=
@@ -862,7 +864,7 @@ theorem same_material_receiver_hermitian (basis : Basis τ ℝ S) (j : S ≃ₗ[
   let F := mixedAmplitude grade shift width ratio A
   let fiber := receiverAmplitude grade shift d h (fun u a y => A u a ((h,p),y))
   let Y := primaryOffset z d x
-  let U := (univ ×ˢ Ω) ×ˢ O
+  let U : Set P₀ := (univ ×ˢ Ω) ×ˢ O
   let v : P₀ := ((h,p),x)
   have openU : IsOpen U := (isOpen_univ.prod opΩ).prod op
   have g (u : Terms fs) (a) : SmoothCoefficientsOn U (A u a) := by
