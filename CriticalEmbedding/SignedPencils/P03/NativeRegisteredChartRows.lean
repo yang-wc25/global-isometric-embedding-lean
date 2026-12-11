@@ -44,7 +44,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] {n : ℕ} {pos : 0<n}
 
-local notation "Vold" => (stressBundleCore I M).Fiber
+set_option quotPrecheck false
+
+local notation "Vold" => VectorBundleCore.Fiber (stressBundleCore I M)
 private local instance (x : M) : NormedAddCommGroup (Vold x) :=
   inferInstanceAs (NormedAddCommGroup (SymmetricSquare E))
 private local instance (x : M) : NormedSpace ℝ (Vold x) :=
