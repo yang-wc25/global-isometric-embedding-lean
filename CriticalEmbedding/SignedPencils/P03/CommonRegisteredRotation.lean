@@ -37,15 +37,15 @@ can have its own radius and its own scale range. -/
 theorem finite_registered_raw_full_measure {I : Type*} [Fintype I] {p : ℕ}
     (good : I → ℝ → RealChartSpace p → Prop)
     (hlocal : ∀ i, ∃ r>0, ∃ δ>0, ∀ t : ℝ, 0<t → t<δ →
-      ∀ᵐ u : RealChartSpace p, u∈closedBall 0 r → good i t u) :
+      ∀ᵐ u : RealChartSpace p, u∈closedBall (0 : RealChartSpace p) r → good i t u) :
     ∃ η>0, ∀ t : ℝ, 0<t → t<η →
-      ∀ᵐ u : RealChartSpace p, u∈closedBall 0 η → ∀ i, good i t u := by
+      ∀ᵐ u : RealChartSpace p, u∈closedBall (0 : RealChartSpace p) η → ∀ i, good i t u := by
   classical
   choose r hr δ hδ he using hlocal
   obtain ⟨η,hη,hsmall⟩ := finite_positive_lower_pair r δ hr hδ
   refine ⟨η,hη,?_⟩
   intro t ht htη
-  have hall : ∀ᵐ u : RealChartSpace p, ∀ i, u∈closedBall 0 (r i) → good i t u :=
+  have hall : ∀ᵐ u : RealChartSpace p, ∀ i, u∈closedBall (0 : RealChartSpace p) (r i) → good i t u :=
     ae_all_iff.mpr (fun i => he i t ht (htη.trans_le (hsmall i).2))
   filter_upwards [hall] with u hu
   exact fun h i => hu i (mem_closedBall.mpr ((mem_closedBall.mp h).trans (hsmall i).1))
@@ -58,9 +58,9 @@ theorem physical_atlas_registered_raw_full_measure {I A : Type*} [Fintype I] {p 
     (K : Set A) (hcov : ∀ a∈K, ∃ i x, x∈domain i ∧ mark i x=a)
     (good : ℝ → RealChartSpace p → A → Prop)
     (hlocal : ∀ i, ∃ r>0, ∃ δ>0, ∀ t : ℝ, 0<t → t<δ →
-      ∀ᵐ u : RealChartSpace p, u∈closedBall 0 r → ∀ x∈domain i, good t u (mark i x)) :
+      ∀ᵐ u : RealChartSpace p, u∈closedBall (0 : RealChartSpace p) r → ∀ x∈domain i, good t u (mark i x)) :
     ∃ η>0, ∀ t : ℝ, 0<t → t<η →
-      ∀ᵐ u : RealChartSpace p, u∈closedBall 0 η → ∀ a∈K, good t u a := by
+      ∀ᵐ u : RealChartSpace p, u∈closedBall (0 : RealChartSpace p) η → ∀ a∈K, good t u a := by
   obtain ⟨η,hη,he⟩ := finite_registered_raw_full_measure
     (fun i t u => ∀ x∈domain i, good t u (mark i x)) hlocal
   refine ⟨η,hη,?_⟩
@@ -74,7 +74,7 @@ theorem physical_atlas_registered_raw_full_measure {I A : Type*} [Fintype I] {p 
 full-measure conditions expressed on the decoded physical parameter. -/
 theorem choose_registered_raw_from_full_measure {p : ℕ} {Q : Type*}
     (decode : RealChartSpace p → Q) (good : RealChartSpace p → Prop) {η : ℝ} (hη : 0<η)
-    (h : ∀ᵐ u : RealChartSpace p, u∈closedBall 0 η → good u)
+    (h : ∀ᵐ u : RealChartSpace p, u∈closedBall (0 : RealChartSpace p) η → good u)
     (r : ℝ) (hr : 0<r) (prior : Q → Prop) (hprior : ∀ᵐ u : RealChartSpace p, prior (decode u)) :
     ∃ u∈ball (0 : RealChartSpace p) (min r η), prior (decode u) ∧ good u := by
   have hne : (ball (0 : RealChartSpace p) (min r η)).Nonempty :=
