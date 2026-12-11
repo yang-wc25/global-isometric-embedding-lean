@@ -1,0 +1,71 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-3-1796971103876",
+  "timestamp_utc": "2026-12-11T06:59:33Z",
+  "commit_sha": "a72c942d2c8796057faf71d937fa687379290b3c",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 3,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.SignedPencils.P04.RegisteredPolarSplitting"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.SignedPencils.P04.initialRegisteredAxis",
+    "CriticalEmbedding.SignedPencils.P04.initialRegisteredResidual",
+    "CriticalEmbedding.SignedPencils.P04.registeredSplitMode",
+    "CriticalEmbedding.SignedPencils.P04.registeredSplitMode_pairings",
+    "CriticalEmbedding.SignedPencils.P04.realized_registered_split_pairings",
+    "CriticalEmbedding.SignedPencils.P04.registeredSplitTest",
+    "CriticalEmbedding.SignedPencils.P04.registeredSplitCoefficient",
+    "CriticalEmbedding.SignedPencils.P04.registered_split_packet_jet"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/SignedPencils/P04/RegisteredPolarSplitting.lean": {
+      "bytes": 10179,
+      "git_blob_sha": "574117cecec07ee91199c41bd35d167e9cd7c760"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.SignedPencils.P04.RegisteredPolarSplitting",
+      "exit_code": 0,
+      "duration_sec": 1250.12,
+      "output_bytes": 2154141
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 5.09,
+      "output_bytes": 10316
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 1280.12
+}
