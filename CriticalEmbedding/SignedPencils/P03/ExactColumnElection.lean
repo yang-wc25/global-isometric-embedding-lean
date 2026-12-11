@@ -9,6 +9,8 @@ mark, by equality of its measured table with the original columns.
 -/
 
 noncomputable section
+
+set_option quotPrecheck false
 namespace CriticalEmbedding.SignedPencils.P03
 
 open Set Filter Topology Module Submodule Manifold MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
@@ -22,30 +24,30 @@ variable {Mark Z Y V : Type*} [NormedAddCommGroup Mark] [NormedSpace ℝ Mark] [
     [NormedAddCommGroup Z] [InnerProductSpace ℝ Z] [FiniteDimensional ℝ Z]
     [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [FiniteDimensional ℝ Y]
     [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
-    {n p : ℕ} {ι : Type*} [Fintype ι]
+    {n p : ℕ} {«ι» : Type*} [Fintype «ι»]
 local notation "Raw" => RealChartSpace p
 local notation "Cov" => StrongDual ℝ (Eu n)
 local notation "Held" => PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ)
 
 def exactColumnCompression (basis : Basis (Fin n) ℝ Cov)
-    (frame : Mark → Z →L[ℝ] PencilStressCoordinates n) (β : Mark → ι → Cov) (mask : Mark → ι → ℝ)
-    (G : Raw × Mark → ι → Y) (w : Raw × Mark) : Z →L[ℝ] Y :=
+    (frame : Mark → Z →L[ℝ] PencilStressCoordinates n) (β : Mark → «ι» → Cov) (mask : Mark → «ι» → ℝ)
+    (G : Raw × Mark → «ι» → Y) (w : Raw × Mark) : Z →L[ℝ] Y :=
   ∑ i, (originalMaskedSquareRow basis (frame w.2) (β w.2) (mask w.2) i).smulRight (G w i)
 
-def exactColumnResidual (basis : Basis (Fin n) ℝ Cov) (β : ι → Cov) (mask : ι → ℝ) (g : ι → Y) :
+def exactColumnResidual (basis : Basis (Fin n) ℝ Cov) (β : «ι» → Cov) (mask : «ι» → ℝ) (g : «ι» → Y) :
     PencilStressCoordinates n →L[ℝ] Y :=
   ∑ i, (mask i • measuredSquareRow basis (β i)).smulRight (g i)
 
-theorem exactColumnResidual_single (basis : Basis (Fin n) ℝ Cov) (β : ι → Cov) (mask : ι → ℝ)
-    (g : ι → Y) (h : Fin ((n+1).choose 2)) :
+theorem exactColumnResidual_single (basis : Basis (Fin n) ℝ Cov) (β : «ι» → Cov) (mask : «ι» → ℝ)
+    (g : «ι» → Y) (h : Fin ((n+1).choose 2)) :
     exactColumnResidual basis β mask g (Pi.single h 1) =
       ∑ i, originalMaskedSquareEntry basis β mask i h • g i := by
   simp only [exactColumnResidual,originalMaskedSquareEntry,ContinuousLinearMap.sum_apply,
     ContinuousLinearMap.smulRight_apply,ContinuousLinearMap.smul_apply,smul_eq_mul]
 
 theorem exactColumnResidual_on_held (basis : Basis (Fin n) ℝ Cov) (B : Held)
-    (frame : Mark → Z →L[ℝ] PencilStressCoordinates n) (β : Mark → ι → Cov) (mask : Mark → ι → ℝ)
-    (G : Raw × Mark → ι → Y) (w : Raw × Mark) (hf : (frame w.2).range=B.ker)
+    (frame : Mark → Z →L[ℝ] PencilStressCoordinates n) (β : Mark → «ι» → Cov) (mask : Mark → «ι» → ℝ)
+    (G : Raw × Mark → «ι» → Y) (w : Raw × Mark) (hf : (frame w.2).range=B.ker)
     (hi : Function.Injective (frame w.2)) :
     (exactColumnCompression basis frame β mask G w).toLinearMap.comp
       (measuredStressCoefficientFrame B (frame w.2) hf hi).symm.toLinearMap =
@@ -61,8 +63,8 @@ theorem exactColumnResidual_on_held (basis : Basis (Fin n) ℝ Cov) (B : Held)
     ContinuousLinearMap.smulRight_apply,ContinuousLinearMap.smul_apply,ContinuousLinearMap.comp_apply] <;> rfl
 
 theorem exactColumnCompression_smooth (basis : Basis (Fin n) ℝ Cov)
-    (frame : Mark → Z →L[ℝ] PencilStressCoordinates n) (β : Mark → ι → Cov) (mask : Mark → ι → ℝ)
-    (G : Raw × Mark → ι → Y) (U : Set Mark) (hJ : ContDiffOn ℝ ∞ frame U)
+    (frame : Mark → Z →L[ℝ] PencilStressCoordinates n) (β : Mark → «ι» → Cov) (mask : Mark → «ι» → ℝ)
+    (G : Raw × Mark → «ι» → Y) (U : Set Mark) (hJ : ContDiffOn ℝ ∞ frame U)
     (hβ : ∀ i, ContDiffOn ℝ ∞ (fun a => β a i) U) (hm : ∀ i, ContDiffOn ℝ ∞ (fun a => mask a i) U)
     (hG : ContDiffOn ℝ ∞ G (univ ×ˢ U)) :
     ContDiffOn ℝ ∞ (exactColumnCompression basis frame β mask G) (univ ×ˢ U) := by
@@ -70,7 +72,7 @@ theorem exactColumnCompression_smooth (basis : Basis (Fin n) ℝ Cov)
   let J := fun w : Raw × Mark => frame w.2
   have hs : ContDiffOn ℝ ∞ J O := hJ.comp contDiff_snd.contDiffOn (fun _ h => h.2)
   let coef := fun (w : Raw × Mark) i h => originalMaskedSquareEntry basis (β w.2) (mask w.2) i h
-  have hcoef (i : ι) (h : Fin ((n+1).choose 2)) : ContDiffOn ℝ ∞ (fun w => coef w i h) O := by
+  have hcoef (i : «ι») (h : Fin ((n+1).choose 2)) : ContDiffOn ℝ ∞ (fun w => coef w i h) O := by
     let L := basis.equivFun.toContinuousLinearEquiv.toContinuousLinearMap
     let Q := measuredStressMaterialOperator (ContinuousLinearMap.id ℝ (PencilStressCoordinates n)) L (Pi.single h 1)
     have hb : ContDiffOn ℝ ∞ (fun w : Raw × Mark => β w.2 i) O :=
@@ -88,6 +90,29 @@ theorem exactColumnCompression_smooth (basis : Basis (Fin n) ℝ Cov)
         PencilStressCoordinates n →L[ℝ] ℝ).comp (J w)) O := contDiffOn_const.clm_comp hs
     exact ((ContinuousLinearMap.smulRightL ℝ Z Y).contDiff.comp_contDiffOn hr).clm_apply (hc h)
   exact ht.congr fun w _ => (measured_reference_columns basis (J w) (β w.2) (mask w.2) (G w)).symm
+
+private theorem submersion_locus_open {F : Type*}
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    (W : Set (Raw × Mark)) (hW : IsOpen W)
+    (G : Raw × Mark → F) (hG : ContDiffOn ℝ ∞ G W) :
+    IsOpen {z : Raw × Mark | z ∈ W ∧ Function.Surjective (fderiv ℝ (fun q => G (q,z.2)) z.1)} := by
+  let iQ := ContinuousLinearMap.inl ℝ Raw Mark
+  let P := fun z : Raw × Mark => (fderiv ℝ G z).comp iQ
+  have hP : ContinuousOn P W := (hG.continuousOn_fderiv_of_isOpen hW (by simp)).clm_comp continuousOn_const
+  have hed (z : Raw × Mark) (hz : z ∈ W) : fderiv ℝ (fun q => G (q,z.2)) z.1 = P z := by
+    have hi : HasFDerivAt (fun q : Raw => (q,z.2)) iQ z.1 :=
+      (hasFDerivAt_id z.1).prodMk (hasFDerivAt_const z.2 z.1)
+    exact (((hG.contDiffAt (hW.mem_nhds hz)).differentiableAt (by simp)).hasFDerivAt.comp z.1 hi).fderiv
+  have hs : {z : Raw × Mark | z ∈ W ∧ Function.Surjective (fderiv ℝ (fun q => G (q,z.2)) z.1)} =
+      W ∩ P ⁻¹' {L | Function.Surjective L} := by
+    ext z
+    constructor
+    · rintro ⟨hz,hq⟩
+      exact ⟨hz,show Function.Surjective (P z) from (hed z hz) ▸ hq⟩
+    · rintro ⟨hz,hq⟩
+      exact ⟨hz,show Function.Surjective (fderiv ℝ (fun q => G (q,z.2)) z.1) from (hed z hz).symm ▸ hq⟩
+  rw [hs]
+  exact hP.isOpen_inter_preimage hW isOpen_surjective_finite_target
 
 private theorem exact_column_submersion_open
     (B : Z →L[ℝ] Y) (hB : Function.Surjective B)
@@ -110,23 +135,10 @@ private theorem exact_column_submersion_open
     exact ((supportedKernelGraph_contDiffAt_of_rightBlock B hB (C z) e he.symm).comp z
       (hC.contDiffAt (hu.mem_nhds hz.1))).contDiffWithinAt
   have hG : ContDiffOn ℝ ∞ G W := hg.prodMk (hv.mono inter_subset_left)
-  let iQ := ContinuousLinearMap.inl ℝ Raw Mark
-  let P := fun z : Raw × Mark => (fderiv ℝ G z).comp iQ
-  have hP : ContinuousOn P W := (hG.continuousOn_fderiv_of_isOpen hW (by simp)).clm_comp continuousOn_const
-  have hed (z : Raw × Mark) (hz : z∈W) : fderiv ℝ (fun q => G (q,z.2)) z.1=P z := by
-    have hi : HasFDerivAt (fun q : Raw => (q,z.2)) iQ z.1 :=
-      (hasFDerivAt_id z.1).prodMk (hasFDerivAt_const z.2 z.1)
-    exact (((hG.contDiffAt (hW.mem_nhds hz)).differentiableAt (by simp)).hasFDerivAt.comp z.1 hi).fderiv
-  have hs : Ω = W∩P ⁻¹' {L | Function.Surjective L} := by
-    ext z
-    change (z∈U ∧ (T z).IsInvertible ∧ _) ↔ ((z∈U ∧ (T z).IsInvertible) ∧ _)
-    constructor
-    · rintro ⟨hz,hb,hq⟩
-      exact ⟨⟨hz,hb⟩,(hed z ⟨hz,hb⟩) ▸ hq⟩
-    · rintro ⟨⟨hz,hb⟩,hq⟩
-      exact ⟨hz,hb,(hed z ⟨hz,hb⟩).symm ▸ hq⟩
-  rw [hs]
-  exact ⟨hP.isOpen_inter_preimage hW isOpen_surjective_finite_target,hG.mono inter_subset_left⟩
+  have hΩeq : Ω = {z : Raw × Mark | z ∈ W ∧ Function.Surjective (fderiv ℝ (fun q => G (q,z.2)) z.1)} := by
+    ext z; simp [Ω, W, and_assoc]
+  rw [hΩeq]
+  exact ⟨submersion_locus_open W hW G hG, hG.mono fun _ hz => hz.1⟩
 
 /-- The compact full-measure result for the native measured compression.
 The pivot at each center is the true compression there. The open
@@ -136,7 +148,7 @@ theorem ae_exact_columns_on_compact {J b e l : ℕ}
     (c : ℝ) (hc : 0≤c) (hn : measuredSignedGroupThreshold c hc≤n) (hJ : (J:ℝ)≤c*Real.sqrt (n:ℝ))
     (basis : Basis (Fin n) ℝ Cov) (K U : Set Mark) (hK : IsCompact K) (hU : IsOpen U) (hKU : K⊆U)
     (held : Mark → Held) (frame : Mark → Z →L[ℝ] PencilStressCoordinates n)
-    (β : Mark → ι → Cov) (mask : Mark → ι → ℝ)
+    (β : Mark → «ι» → Cov) (mask : Mark → «ι» → ℝ)
     (hframe : ContDiffOn ℝ ∞ frame U) (hβ : ∀ i, ContDiffOn ℝ ∞ (fun a => β a i) U)
     (hmask : ∀ i, ContDiffOn ℝ ∞ (fun a => mask a i) U)
     (hker : ∀ a∈K, (frame a).range=(held a).ker) (hi : ∀ a∈K, Function.Injective (frame a))
@@ -147,13 +159,13 @@ theorem ae_exact_columns_on_compact {J b e l : ℕ}
     (hgraph : ∀ u∈Metric.closedBall (0:Raw) ρ, ∀ a∈K, ∀ (B : Z →L[ℝ] Y) (hB : Function.Surjective B),
       (supportedKernelRightBlock (supportedRankKernelChartOperator B hB (C (u,a)))).IsInvertible →
       Function.Surjective (fderiv ℝ (fun w => (supportedRankKernelGraph B hB (C (w,a)),second (w,a))) u)) :
-    ∃ δ>0, ∀ᵐ u : Raw, u∈Metric.closedBall 0 δ → ∀ a (ha : a∈K),
+    ∃ δ > (0 : ℝ), ∀ᵐ u : Raw, u∈Metric.closedBall (0 : Raw) δ → ∀ a (ha : a∈K),
       let E := measuredStressCoefficientFrame (held a) (frame a) (hker a ha) (hi a ha)
       measuredSignedPatchConclusion (measuredHeldForms basis (held a)) (measuredHeldResidual basis (held a)
         ((C (u,a)).toLinearMap.comp E.symm.toLinearMap)) (β a) (mask a) n J b e l := by
   classical
-  let D : Set (Raw × Mark) := univ ×ˢ U
-  have hD : IsOpen D := isOpen_univ.prod hU
+  let «D» : Set (Raw × Mark) := univ ×ˢ U
+  have hD : IsOpen «D» := isOpen_univ.prod hU
   obtain ⟨s,rad,r,hr,cover,_,hpiv⟩ := compact_reference_pivot_cover C (0:Raw) K hK
     (fun a ha => (hC.continuousOn (0,a) ⟨mem_univ _,hKU ha⟩).continuousAt (hD.mem_nhds ⟨mem_univ _,hKU ha⟩)) hseed
   let δ := min r ρ
@@ -163,11 +175,11 @@ theorem ae_exact_columns_on_compact {J b e l : ℕ}
   let O : Set (Mark × V) := U ×ˢ univ
   let G := fun (x : K) (z : Raw × Mark) =>
     (supportedRankKernelGraph (C (0,x.val)) (hseed x x.property) (C z),second z)
-  let Ω (x : K) := {z : Raw × Mark | z∈D ∧
+  let Ω (x : K) := {z : Raw × Mark | z∈«D» ∧
     (supportedKernelRightBlock (supportedRankKernelChartOperator (C (0,x.val)) (hseed x x.property) (C z))).IsInvertible ∧
     Function.Surjective (fderiv ℝ (fun q => G x (q,z.2)) z.1)}
   have reg (x : K) : IsOpen (Ω x) ∧ ContDiffOn ℝ ∞ (G x) (Ω x) :=
-    exact_column_submersion_open (C (0,x.val)) (hseed x x.property) D hD C second hC hsecond
+    exact_column_submersion_open (C (0,x.val)) (hseed x x.property) «D» hD C second hC hsecond
   let good := fun (x : ↥s) (q : Raw) => ∀ a (ha : a∈K), (q,a)∈Ω x.val →
     let E := measuredStressCoefficientFrame (held a) (frame a) (hker a ha) (hi a ha)
     measuredSignedPatchConclusion (measuredHeldForms basis (held a)) (measuredHeldResidual basis (held a)
