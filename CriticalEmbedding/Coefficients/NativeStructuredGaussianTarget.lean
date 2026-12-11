@@ -135,7 +135,7 @@ local notation "Ωat" B:arg radius:arg ord:arg => referenceNormalSprayGlobalFami
 
 open CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
 
-section Patch
+section MaterialPatchProofs
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
@@ -145,7 +145,7 @@ variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f :=
 local notation "Vel" => (Label → Nrm (Prod.fst (Prod.fst (μ (Prod.snd P.center)))))
 local notation "Forms" s:arg => materialCubicHeld (P.cubicOperator b s)
 local notation "Table" => (Fin 2 → Matrix (Fin 96) (Fin 96) ℝ)
-local notation "C₀" q:arg s:arg hs:arg => P.cubicCompression b q s hs
+local notation "C₀" q:arg s:arg hs:arg inj:arg => P.cubicCompression b q s hs inj
 local notation "Kmark" s:arg => sprayMark ord (μ (Prod.fst s))
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
@@ -169,7 +169,7 @@ theorem MaterialKernelPatch.physical_cubic_structured_submersion (hf : ∀ j,Con
     let x := v.1.1
     let A := materialMarkColumn (f := f) ord radius B v
     let H := materialPairRead z (f := f) ord radius B v
-    let F := completePacketOperator names basis (Hold (Kmark s)).toLinearMap
+    let F := packetStratumRows names basis (Hold (Kmark s)).toLinearMap
       (originalFourierResidual «D» raw z sf ds x (fun l => (A q l).toLinearMap) v.2)
     let Y := fun i j => P.heldTensor b s hs ((group i).leftVector j).val
     let ξ := fun i => P.cotangentReindex s hs (group i).u
@@ -243,5 +243,5 @@ theorem MaterialKernelPatch.physical_cubic_structured_submersion (hf : ∀ j,Con
   exact ⟨(cubicValueAndStructured V (Fin N)).contDiff.comp sf',
     cubicValueAndStructured_fderiv full q df.differentiableAt (df.fderiv.symm ▸ db.2)⟩
 
-end Patch
+end MaterialPatchProofs
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

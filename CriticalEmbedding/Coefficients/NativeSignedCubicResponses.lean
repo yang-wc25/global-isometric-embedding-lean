@@ -177,7 +177,7 @@ private def selectPair {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y] {J
     (j : Fin 2) : (J → Fin 2 → Y) →L[ℝ] (J → Y) :=
   ContinuousLinearMap.pi fun i => (ContinuousLinearMap.proj j).comp (ContinuousLinearMap.proj i)
 
-section Patch
+section MaterialPatchProofs
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
@@ -188,7 +188,7 @@ local notation "Vel" => (Label → Nrm (Prod.fst (Prod.fst (μ (Prod.snd P.cente
 local notation "Forms" s:arg => materialCubicHeld (P.cubicOperator b s)
 local notation "LeftPlane" => Fin 96
 local notation "Table" => (Fin 2 → Matrix (Fin 96) (Fin 96) ℝ)
-local notation "C₀" q:arg s:arg hs:arg => P.cubicCompression b q s hs
+local notation "C₀" q:arg s:arg hs:arg inj:arg => P.cubicCompression b q s hs inj
 
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
@@ -228,6 +228,6 @@ theorem MaterialKernelPatch.signed_cubic_raw_derivative
   obtain ⟨w,hw⟩ := maskedCubicReadings_surjective Λ weak col span target
   exact ⟨fun i => ![value i,w i],Prod.ext rfl hw⟩
 
-end Patch
+end MaterialPatchProofs
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
