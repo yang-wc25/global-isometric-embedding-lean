@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeCriticalGraphColumns
+import CriticalEmbedding.Coefficients.NativeFourDirectionPulsePacket
 import CriticalEmbedding.Installation.H2SingleWitness
 import CriticalEmbedding.Installation.H1FixedCoverTransport
 
@@ -11,13 +12,13 @@ noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open Function Set Manifold Topology Bundle GlobalEmbedding.Paper CriticalEmbedding.Reference
   Installation Installation.FiniteInstallationFamily Stress
-open scoped ContDiff Topology InnerProductSpace Classical
+open scoped ContDiff Topology InnerProductSpace Classical Bundle
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
   [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
 local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Amb" => ReferenceAmbient n
-local notation "Nrm" F x => normalSpace (I := IM) F x
+local notation "Nrm" F:arg x:arg => normalSpace (I := IM) F x
 
 def referenceDerivativeBound (g : Draft.Metric n M) (f P : M → Amb) (a : ℝ) : Prop :=
   ∀ x (v : TangentSpace IM x),
@@ -32,18 +33,21 @@ theorem reference_projection_estimate (g : Draft.Metric n M) (f P u : M → Amb)
     (p : referenceDerivativeBound g f P a) (h : referenceDerivativeBound g f u b) (x : M) :
     ‖(Nrm u x).starProjection-(Nrm P x).starProjection‖≤4*(a+b) := by
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+  have metric_sq (v : TangentSpace IM x) : g.inner x v v = ‖v‖^2 := by
+    change inner ℝ v v = ‖v‖^2
+    exact real_inner_self_eq_norm_sq v
   let A := mvfderiv IM f x
   let B := mvfderiv IM P x
   let C := mvfderiv IM u x
   have exactNorm (v : TangentSpace IM x) : ‖A v‖=‖v‖ := by
     have e := congrArg (fun q : Draft.Form n M => q x v v) hf.2.2
-    change inner ℝ (A v) (A v)=inner ℝ v v at e
-    rw [real_inner_self_eq_norm_sq,real_inner_self_eq_norm_sq] at e
+    change inner ℝ (A v) (A v)=g.inner x v v at e
+    rw [real_inner_self_eq_norm_sq,metric_sq v] at e
     exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp e
   have lift {e : ℝ} (positive : 0≤e) (v : TangentSpace IM x) (y : Amb)
       (small : ‖y‖^2≤e^2*g.inner x v v) : ‖y‖≤e*‖v‖ := by
     apply (sq_le_sq₀ (norm_nonneg _) (mul_nonneg positive (norm_nonneg _))).mp
-    rw [mul_pow,←real_inner_self_eq_norm_sq v]
+    rw [mul_pow,←metric_sq v]
     exact small
   have dB (v : TangentSpace IM x) : ‖B v-A v‖≤a*‖v‖ := lift ha v _ (p x v)
   have dC (v : TangentSpace IM x) : ‖C v-A v‖≤b*‖v‖ := lift hb v _ (h x v)
