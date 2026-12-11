@@ -385,6 +385,86 @@ def _root_.CriticalEmbedding.Endpoint.SampledPrimaryCosts.charged_reindex
 
 #print axioms CriticalEmbedding.Endpoint.SampledPrimaryCosts.charged_reindex
 
+/-- Convert the singleton register of each occupied site to the spatial
+primary's product order without choosing a new order of angular slots. -/
+def _root_.CriticalEmbedding.Endpoint.chargedSiteSpatialIndex
+    (C : Type*) [Fintype C] (slots : ℕ) :
+    Fin (Fintype.card (Σ _ : C, Fin 1 × Fin slots)) ≃ Fin (Fintype.card (C × Fin slots)) :=
+  let erase : (Σ _ : C, Fin 1 × Fin slots) ≃ C × Fin slots :=
+    { toFun := fun j ↦ (j.1,j.2.2)
+      invFun := fun j ↦ ⟨j.1,0,j.2⟩
+      left_inv := by
+        rintro ⟨c,i,j⟩
+        have zero : i = 0 := Subsingleton.elim _ _
+        subst i
+        rfl
+      right_inv := fun _ ↦ rfl }
+  (Fintype.equivFin (Σ _ : C, Fin 1 × Fin slots)).symm.trans
+    (erase.trans (spatialPrimaryIndex C slots).symm)
+
+theorem _root_.CriticalEmbedding.Endpoint.chargedSiteSpatialIndex_read
+    (C : Type*) [Fintype C] (slots : ℕ) (a : Fin (Fintype.card (Σ _ : C, Fin 1 × Fin slots))) :
+    let j := (Fintype.equivFin (Σ _ : C, Fin 1 × Fin slots)).symm a
+    spatialPrimaryIndex C slots (Endpoint.chargedSiteSpatialIndex C slots a) = (j.1,j.2.2) := by
+  intro j
+  exact (spatialPrimaryIndex C slots).apply_symm_apply (j.1,j.2.2)
+
+#print axioms CriticalEmbedding.Endpoint.chargedSiteSpatialIndex_read
+
+/-- In product order the spatial quadrature reads a product mass.
+In site order the same spatial factor already belongs to the primary.
+The singleton register therefore changes neither observed displacement
+nor the homogeneous debit, including when a spatial factor is zero. -/
+def _root_.CriticalEmbedding.Endpoint.SampledPrimaryCosts.charged_spatial_moments
+    {ι C Θ V : Type*} [Fintype ι] [Fintype C] [MeasurableSpace Θ]
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    {site : MixedPhysicalSite Key ι n M} {m d N : ℕ} {K fee : ℝ}
+    {μ : C → Measure Θ} {φ : C → Θ → V}
+    (R : ∀ c, PositiveMomentRule (μ c) (φ c) N)
+    (space : C → ℝ) (nn : ∀ c, 0 ≤ space c)
+    (G : C → GlobalSamplingPrimary Θ n M) (wave : C → Fin N → ℝ)
+    (cost : SampledPrimaryCosts (fixedLabelCells (Fintype.card (C × Fin N)))
+      (spatialPrimaryLaw R space) id (spatialPrimaryRaw R G)
+      (fun i ↦ wave (spatialPrimaryIndex C N i).1 (spatialPrimaryIndex C N i).2) site m d K fee)
+    (letters : Key → M → ℝ) (freq : Key → ℝ) :
+    let layout := Σ _ : C, Fin 1 × Fin N
+    let num := Fintype.card layout
+    let enum := (Fintype.equivFin layout).symm
+    let chosen := fun c ↦ (R c).positions ((G c).reweight (fun _ ↦ space c))
+    let flat : GlobalSamplingPrimary (Fin num) n M :=
+      ⟨fun j ↦ (chosen (enum j).1).realPosition (enum j).2.2,
+       fun j ↦ (chosen (enum j).1).imagPosition (enum j).2.2,
+       fun j ↦ (chosen (enum j).1).realSmooth (enum j).2.2,
+       fun j ↦ (chosen (enum j).1).imagSmooth (enum j).2.2⟩
+    let wave' := fun j ↦ wave (enum j).1 (enum j).2.2
+    SampledPrimaryCosts (fixedLabelCells num) (primaryAtomicLaw (fun _ : Fin num ↦ (1:ℝ)))
+      id flat wave' (site.withMaterialPhases letters freq) m d K fee := by
+  intro layout num enum chosen flat wave'
+  refine Endpoint.SampledPrimaryCosts.charged_reindex (spatialPrimaryLaw R space) (spatialPrimaryRaw R G)
+    (fun i ↦ wave (spatialPrimaryIndex C N i).1 (spatialPrimaryIndex C N i).2)
+    cost flat wave' (Endpoint.chargedSiteSpatialIndex C N) ?_ ?_ ?_ letters freq
+  · intro a
+    rw [Endpoint.chargedSiteSpatialIndex_read]
+    rfl
+  · intro a
+    rw [spatialPrimary_indexed_positions R space nn G,spatialPrimary_real_position R space nn G,
+      Endpoint.chargedSiteSpatialIndex_read]
+    let c := (enum a).1
+    let j := (enum a).2.2
+    change Real.sqrt ((R c).weight j) • (Real.sqrt (space c) • (G c).realPosition ((R c).node j)) =
+      Real.sqrt (space c) • (Real.sqrt ((R c).weight j) • (G c).realPosition ((R c).node j))
+    exact smul_comm _ _ _
+  · intro a
+    rw [spatialPrimary_indexed_positions R space nn G,spatialPrimary_imag_position R space nn G,
+      Endpoint.chargedSiteSpatialIndex_read]
+    let c := (enum a).1
+    let j := (enum a).2.2
+    change Real.sqrt ((R c).weight j) • (Real.sqrt (space c) • (G c).imagPosition ((R c).node j)) =
+      Real.sqrt (space c) • (Real.sqrt ((R c).weight j) • (G c).imagPosition ((R c).node j))
+    exact smul_comm _ _ _
+
+#print axioms CriticalEmbedding.Endpoint.SampledPrimaryCosts.charged_spatial_moments
+
 /-- Transport the same cover, including both charged constants, across an
 identification of full labelled weights. -/
 private theorem transport_primary_cover
