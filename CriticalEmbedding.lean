@@ -1955,6 +1955,58 @@ theorem ReferenceOutputRoom.SamplingTemplate.registered_material_center_price
 
 #print axioms ReferenceOutputRoom.SamplingTemplate.registered_material_center_price
 
+/-- A single determinant price for all the nominated centers, including
+an empty family. It is fixed before the receiver, angle and installed
+rows are read. The two row maps are common to the entire family. -/
+open GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01 CriticalEmbedding.Phase1 in
+theorem ReferenceOutputRoom.SamplingTemplate.uniform_measured_center_determinants
+    {A F : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] [CompleteSpace A]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    {k h p : ℕ} {f : M → CriticalEmbedding.E p} {body : Set A} {mat : A → M}
+    {names : Fin h ≃ Fin k ⊕ (Unit ⊕ Fin (p-n))}
+    {i : ReferenceOutputRoom f body mat names} {j : S ≃ₗ[ℝ] SymmetricSquare X}
+    {metric : S ≃L[ℝ] StrongDual ℝ S} {e : Module.Basis (Fin n) ℝ X}
+    {packet : A → S →L[ℝ] (CriticalEmbedding.E (k+1) × CriticalEmbedding.E p)}
+    {angular : A → X →L[ℝ] S →L[ℝ] (CriticalEmbedding.E (k+1) × CriticalEmbedding.E p)}
+    {σ : A → S} {sg : A → ℝ} {μ : body → ∀ d, Measure (NativeMarkSource 96 d)}
+    {marks : body → ∀ d, Set (NativeMarkSource 96 d)} {r : ℝ}
+    (T : ReferenceOutputRoom.SamplingTemplate i j metric e packet angular σ sg μ marks r)
+    (windows : T.QuadraticWindows)
+    (onto : ∀ cell : T.centers, Function.Surjective (T.nominatedShape cell))
+    (boundedNominals : ContinuousOn (outputOrbitShape (i.shape packet))
+      (i.core ×ˢ orthogonalOutputActions (CriticalEmbedding.E h)))
+    (dual registeredDual : Module.Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Module.Basis (Fin n) ℝ F)
+    (registeredRows : ∀ cell : T.centers, Module.Basis (Fin n) ℝ (T.nominatedShape cell).ker)
+    {Z : Type*} [AddCommGroup Z] [Module ℝ Z]
+    (H₀ : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ))
+    (Q₀ : PencilStressCoordinates n →ₗ[ℝ] Z) :
+    ∃ fee : ℝ, 1 ≤ fee ∧ ∀ cell : T.centers, ∀ z ∈ T.window cell,
+      ∀ (B : S →L[ℝ] CriticalEmbedding.E h), ‖B-outputOrbitShape (i.shape packet) z‖ ≤ r/2 →
+      ∀ (frame : B.ker ≃ₗᵢ[ℝ] F) (rows : InstalledPencilRows j B dual H₀ Q₀)
+        (ξ : StrongDual ℝ X) (cut debit quoted : ℝ), 0 ≤ debit → debit*fee ≤ quoted →
+        cut ≤ debit*|(nativeRegisteredPencilMatrix j registeredDual
+          (fun l ↦ rankQKernelGraph (T.nominatedShape cell) B (registeredRows cell l)) ξ).det| →
+        cut ≤ quoted*|(materialCenterCoefficientMatrix j dual basis B frame rows ξ).det| := by
+  classical
+  choose rate one compare using fun cell : T.centers ↦
+    T.registered_material_center_price windows cell (onto cell) boundedNominals dual registeredDual
+      basis (registeredRows cell)
+  have nonneg (cell : T.centers) : 0 ≤ rate cell := zero_le_one.trans (one cell)
+  let fee := 1 + ∑ cell : T.centers, rate cell
+  have lower : 1 ≤ fee := le_add_of_nonneg_right (Finset.sum_nonneg fun cell _ ↦ nonneg cell)
+  refine ⟨fee,lower,?_⟩
+  intro cell z hz B close frame rows ξ cut debit quoted hd paid received
+  have included : rate cell ≤ fee :=
+    (Finset.single_le_sum (f := rate) (fun a _ ↦ nonneg a) (Finset.mem_univ cell)).trans
+      (le_add_of_nonneg_left zero_le_one)
+  have bound := compare cell z hz B close frame ξ
+  rw [materialGridCenterMatrix_eq_measured j dual basis B frame rows ξ] at bound
+  refine received.trans ((mul_le_mul_of_nonneg_left bound hd).trans ?_)
+  rw [← mul_assoc]
+  exact mul_le_mul_of_nonneg_right ((mul_le_mul_of_nonneg_left included hd).trans paid) (abs_nonneg _)
+
+#print axioms ReferenceOutputRoom.SamplingTemplate.uniform_measured_center_determinants
+
 section OriginalMixedMomentCost
 
 open Module MeasureTheory GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01
