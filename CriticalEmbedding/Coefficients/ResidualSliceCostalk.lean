@@ -160,7 +160,8 @@ theorem chart_germs (e : OpenPartialHomeomorph X Z) (src : x∈e.source) (ctr : 
   subst z
   have tgt := e.map_source src
   have inv := e.left_inv src
-  have back : Tendsto e.symm (𝓝 (e x)) (𝓝 x) := inv ▸ (e.symm.continuousAt tgt).tendsto
+  have back : Tendsto e.symm (𝓝 (e x)) (𝓝 x) := by
+    simpa only [inv] using (e.symm.continuousAt tgt).tendsto
   have other : ∀ᶠ q in 𝓝 (e x),q∈V → e.symm q∈U := by
     filter_upwards [back near,e.open_target.mem_nhds tgt] with q hq ht
     rw [e.right_inv ht] at hq
@@ -169,10 +170,12 @@ theorem chart_germs (e : OpenPartialHomeomorph X Z) (src : x∈e.source) (ctr : 
     (near.mono fun _ hp => hp.mp) e.source (e.open_source.mem_nhds src) e.continuousOn
   let r : Germ V U (e x) x := ofEventually e.symm inv other
     e.target (e.open_target.mem_nhds tgt) e.symm.continuousOn
-  have left : r.f ∘ l.f =ᶠ[𝓝 x] id :=
-    (e.open_source.mem_nhds src).mono fun _ hp => e.left_inv hp
-  have right : l.f ∘ r.f =ᶠ[𝓝 (e x)] id :=
-    (e.open_target.mem_nhds tgt).mono fun _ hp => e.right_inv hp
+  have left : r.f ∘ l.f =ᶠ[𝓝 x] id := by
+    filter_upwards [e.open_source.mem_nhds src] with p hp
+    exact e.left_inv hp
+  have right : l.f ∘ r.f =ᶠ[𝓝 (e x)] id := by
+    filter_upwards [e.open_target.mem_nhds tgt] with p hp
+    exact e.right_inv hp
   exact ⟨l,r,rfl,rfl,fun k => (germIso l r left right k).bijective,
     fun k => (germIso r l right left k).bijective⟩
 
@@ -205,7 +208,9 @@ theorem retained_bijective (W G : Set X) (w : W) (ne : W∈𝓝 w.val) (k : ℕ)
       change (g p).val∈G
       rwa [eq p hp]⟩
   have left : j.f ∘ f.f =ᶠ[𝓝 w] id := Eventually.of_forall fun p => Subtype.ext (eq p.val p.property)
-  have right : f.f ∘ j.f =ᶠ[𝓝 w.val] id := ne.mono fun p hp => eq p hp
+  have right : f.f ∘ j.f =ᶠ[𝓝 w.val] id := by
+    filter_upwards [ne] with p hp
+    exact eq p hp
   exact (germIso f j left right k).bijective
 
 end GermTransfers
