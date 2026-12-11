@@ -320,7 +320,8 @@ private theorem same_master_mode (a b : MasterEntry four)
     rfl
   refine Prod.ext ?_ ?_
   · exact mode _ _ bank (congrArg Prod.fst ii)
-  · exact congrArg Prod.snd ii
+  · have last := congrArg Prod.snd ii
+    exact last
 
 def registeredPrivate (G : PhysicalVertices n (Fin «D».ordinaryCount) → M → ℝ) (inv : Src → M)
     (a : Fin 2) (j : Triples n) (x : Src) : StrongDual ℝ Src :=
@@ -457,7 +458,8 @@ theorem nativeOptionalMask_enabled [T2Space M] [CompactSpace M] [IsManifold IM �
     (sites : InstalledRewrittenSites (I:=IM) pos «D».name raw w ρ sf θ sw K O cut η floor)
     (i : OldLine n) (x : M) (active : nativeOptionalMask «D» sf η i x≠0) : ρ i x=0 := by
   by_contra hz
-  have plateau : sf i x=1 := interior_subset (sites.layout.flag_selector_plateau i (subset_tsupport _ hz))
+  have inside := sites.layout.flag_selector_plateau i (subset_tsupport _ hz)
+  have plateau := interior_subset inside
   exact active (oldOptionalMask_zero_at_flag _ _ sf _ i x plateau)
 
 /-- The rectangular integer old row and the old line's material
