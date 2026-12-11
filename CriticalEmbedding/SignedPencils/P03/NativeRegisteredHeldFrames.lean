@@ -11,6 +11,8 @@ reference inclusion for the positive-scale frame continuation.
 
 noncomputable section
 
+set_option quotPrecheck false
+
 namespace CriticalEmbedding.SignedPencils.P03
 
 open Module Set Submodule Bundle Manifold MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
@@ -99,19 +101,19 @@ local instance (k : ℕ) (hk : 0<k) : Fintype (RetainedFlag (RetainedPlanePoint 
   Fintype.ofFinite _
 
 
-variable (D : NativeInventory I M n pos) {Nmin : Fin 2 → ℕ}
-    (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable («D» : NativeInventory I M n pos) {Nmin : Fin 2 → ℕ}
+    (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
 
 
 variable (b : Basis (Fin n) ℝ E) (m : MasterChoices n) (ρ : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
 
 local notation "Marks" => HeldChartMark E (n/20)
 local notation "Native" => StressCoordinateModel n
 local notation "RawStress" => PencilStressCoordinates n
 local notation "Slots" => EuclideanSpace ℝ (Fin (2*n-1))
-local notation "HeldRows" => EuclideanSpace ℝ (Fin (D.beforePulse+1))
+local notation "HeldRows" => EuclideanSpace ℝ (Fin («D».beforePulse+1))
 
 /-- On the original window, the registered stress-coordinate frame and
 the actual held-coordinate matrix are obtained from the same native
@@ -120,17 +122,17 @@ the material points. -/
 theorem native_window_registered_held_frames (sf : OldLine n → M → ℝ)
     (metric : ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _)) (lo hi : ℝ)
     (hraw : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i)) (hd : ∀ t, ContMDiff I 𝓘(ℝ,ℝ) ∞ (d t))
-    (win : NativeExactHeldWindow D raw z m ρ sf θ d ds b metric lo hi δ C code) :
-    ∃ η>0, ∀ ε∈Ioc 0 η, ∀ (center x : M) (hx : x∈(extChartAt I center).source)
+    (win : NativeExactHeldWindow «D» raw z m ρ sf θ d ds b metric lo hi δ C code) :
+    ∃ η>(0 : ℝ), ∀ ε∈Ioc 0 η, ∀ (center x : M) (hx : x∈(extChartAt I center).source)
       (v : Fin (n/20) → ℝ) (s : Icc lo hi),
       let y : Marks := (extChartAt I center x,v,s.val)
-      let native := nativeIntegerHeldChart b center D raw z m ρ θ d ds δ C code ε
+      let native := nativeIntegerHeldChart b center «D» raw z m ρ θ d ds δ C code ε
       let stress := PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin ((n+1).choose 2) => ℝ)
       let H := fun z : Marks => (native z).comp stress.symm.toContinuousLinearMap
       ∃ U : Set Marks, IsOpen U ∧ y∈U ∧ ∃ Jref : Marks → Slots →L[ℝ] RawStress,
         ContDiffOn ℝ ∞ Jref U ∧ ∀ a∈U, (Jref a).range=(H a).ker ∧
           Function.Injective (Jref a) ∧ Function.Surjective (H a) := by
-  obtain ⟨η,hη,he⟩ := NativeExactHeldWindow.kernel_charts b D raw z m ρ θ d ds δ C code
+  obtain ⟨η,hη,he⟩ := NativeExactHeldWindow.kernel_charts b «D» raw z m ρ θ d ds δ C code
     sf metric lo hi hraw hd win
   refine ⟨η,hη,?_⟩
   intro ε hε center x hx v s y native stress H
@@ -148,7 +150,7 @@ theorem native_window_registered_held_frames (sf : OldLine n → M → ℝ)
   · rintro _ ⟨v,rfl⟩
     have hzero : native a (measuredVectorFrame (fun i => f i a) v)=0 := hkernel.le ⟨v,rfl⟩
     change native a (stress.symm (stress _))=0
-    simpa only [stress.symm_apply_apply] using hzero
+    rw [stress.symm_apply_apply]; exact hzero
   · intro Q hQ
     have hq : stress.symm Q∈(native a).ker := hQ
     obtain ⟨v,hv⟩ := hkernel.ge hq
@@ -164,28 +166,28 @@ table in any tangent basis. The change of source uses the native stress
 trivialization and the genuine symmetric-square coefficient equivalence,
 in addition to the choice of Euclidean coordinates. -/
 theorem native_chart_kernel_iff_measured {lo hi : ℝ} (ε : ℝ)
-    (charts : NativeHeldChartsOn b D raw z m ρ θ d ds δ C code ε lo hi)
+    (charts : NativeHeldChartsOn b «D» raw z m ρ θ d ds δ C code ε lo hi)
     (center x : M) (hx : x∈(extChartAt I center).source) (v : Fin (n/20) → ℝ) (s : Icc lo hi)
     (tangent : Basis (Fin n) ℝ (TangentSpace I x))
-    (order : Fin (verticalSlotCount n) ≃ Fin (D.beforePulse+1)) :
+    (order : Fin (verticalSlotCount n) ≃ Fin («D».beforePulse+1)) :
     let y : Marks := (extChartAt I center x,v,s.val)
     let a : PaidMark n M lo hi := (x,(fun i => (v i : Real.Angle)),s)
     let ξ := (originalStressFrame b center x hx).toLinearEquiv.trans
-      (physicalStressCoordinates tangent (stressFiberEquiv I M x))
-    ∀ w : Native, w∈(nativeIntegerHeldChart b center D raw z m ρ θ d ds δ C code ε y).ker ↔
-      ξ w∈(nativeMeasuredTable D raw z m ρ θ d ds δ C code ε a tangent order).ker := by
+      (physicalStressCoordinates (X := E) tangent (stressFiberEquiv I M x))
+    ∀ w : Native, w∈(nativeIntegerHeldChart b center «D» raw z m ρ θ d ds δ C code ε y).ker ↔
+      ξ w∈(nativeMeasuredTable «D» raw z m ρ θ d ds δ C code ε a tangent order).ker := by
   intro y a ξ w
   obtain ⟨_,_,_,_,_,_,_,_,_,hker⟩ := charts center x hx v s
-  let H := nativeIntegerHeldChart b center D raw z m ρ θ d ds δ C code ε y
+  let H := nativeIntegerHeldChart b center «D» raw z m ρ θ d ds δ C code ε y
   let e := originalStressFrame b center x hx
-  let B := (originalIntegerHeld D raw z m ρ θ d ds δ C code ε a).toLinearMap
+  let B := (originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε a).toLinearMap
   have hmap : H.ker.map e.toLinearMap=B.ker := hker
   have hw : w∈H.ker ↔ e w∈B.ker := by
     rw [← hmap]
     constructor
     · intro h; exact ⟨w,h,rfl⟩
     · rintro ⟨w',hw',h⟩; exact e.injective h ▸ hw'
-  let c := physicalStressCoordinates tangent (stressFiberEquiv I M x)
+  let c := physicalStressCoordinates (X := E) tangent (stressFiberEquiv I M x)
   change w∈H.ker ↔ reindexedPhysicalHeld order B (c.symm (c (e w)))=0
   rw [c.symm_apply_apply,reindexedPhysicalHeld_eq_zero_iff]
   exact hw
@@ -198,11 +200,11 @@ theorem native_registered_positive_scale_frames {Reading : Type*}
     [NormedAddCommGroup Reading] [NormedSpace ℝ Reading]
     (sf : OldLine n → M → ℝ) (metric : ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
     (lo hi : ℝ) (hraw : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i)) (hd : ∀ t, ContMDiff I 𝓘(ℝ,ℝ) ∞ (d t))
-    (win : NativeExactHeldWindow D raw z m ρ sf θ d ds b metric lo hi δ C code) :
-    ∃ η>0, ∀ ε∈Ioc 0 η, ∀ (center x : M) (hx : x∈(extChartAt I center).source)
+    (win : NativeExactHeldWindow «D» raw z m ρ sf θ d ds b metric lo hi δ C code) :
+    ∃ η>(0 : ℝ), ∀ ε∈Ioc 0 η, ∀ (center x : M) (hx : x∈(extChartAt I center).source)
       (v : Fin (n/20) → ℝ) (s : Icc lo hi),
       let y : Marks := (extChartAt I center x,v,s.val)
-      let native := nativeIntegerHeldChart b center D raw z m ρ θ d ds δ C code ε
+      let native := nativeIntegerHeldChart b center «D» raw z m ρ θ d ds δ C code ε
       let stress := PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin ((n+1).choose 2) => ℝ)
       let H := fun z : Marks => (native z).comp stress.symm.toContinuousLinearMap
       ∃ U : Set Marks, IsOpen U ∧ y∈U ∧ ∃ Jref : Marks → Slots →L[ℝ] RawStress,
@@ -213,7 +215,7 @@ theorem native_registered_positive_scale_frames {Reading : Type*}
             IsOpen W ∧ (y,second)∈W ∧ 0<κ ∧ ContDiffOn ℝ ∞ frame ((univ : Set ℝ) ×ˢ W) ∧
             ∀ t : ℝ, |t|≤κ → ∀ z∈W, (t,z)∈O ∧ z.1∈U ∧ (frame (t,z)).range=(B (t,z)).ker ∧
               Function.Injective (frame (t,z)) ∧ (B (t,z)=H z.1 → frame (t,z)=Jref z.1) := by
-  obtain ⟨η,hη,hcharts⟩ := native_window_registered_held_frames D raw z b m ρ θ d ds δ C code
+  obtain ⟨η,hη,hcharts⟩ := native_window_registered_held_frames «D» raw z b m ρ θ d ds δ C code
     sf metric lo hi hraw hd win
   refine ⟨η,hη,?_⟩
   intro ε hε center x hx v s y native stress H
