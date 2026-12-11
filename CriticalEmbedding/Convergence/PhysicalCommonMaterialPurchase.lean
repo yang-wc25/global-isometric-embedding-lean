@@ -4083,6 +4083,35 @@ theorem exists_short_seed_prepaid_material_run_of_smooth_prefix (hn : 7 ≤ n)
     (fun i hi ↦ (slopes i hi).ne')
   exact continueRun later debit width slope cost m J₀ μ grade hμ hμ1 slopes widths steps
 
+/-- The data priced at one physical block before its grid is elected. -/
+structure TerminalMaterialBlockPrices where
+  demand : ℕ
+  inverse : Fin 3 → MixedInverseRates
+  kernel : Fin 3 → MaterialGridKernelCosts
+  row : Fin 3 → ℝ≥0
+  bills : NativeGridSeedCosts
+  primaryMove : ℝ
+  primaryError : ℝ
+
+local notation "nextGradeₜ" => (fun r : ℕ ↦ Checks.outputGrade (blockExponent (r+1)))
+local notation "topOrderₜ" => (fun (r : ℕ) (T : TerminalMaterialBlockPrices) ↦ max (nextGradeₜ r) T.demand)
+local notation "terminalBooksₜ" => (fun (T : TerminalMaterialBlockPrices) (i : Fin 3) ↦
+  terminalMaterialRowBooks (T.inverse i) (T.kernel i) (T.row i))
+local notation "inputRatesₜ" => (fun (T : TerminalMaterialBlockPrices) (i : Fin 3) ↦
+  MaterialGridKernelCosts.rates u (terminalBooksₜ T i).1)
+local notation "parametersₜ" => (fun (A : BufferedScalarAtlas «ι» n M) (win : MixedPriceGeometry A)
+  (r : ℕ) (T : TerminalMaterialBlockPrices) ↦
+  pricedGridParameters (κ := κ) (q := q) j β u A win r (topOrderₜ r T) (inputRatesₜ T) T.bills)
+local notation "analyticCapₜ" => (fun (A : BufferedScalarAtlas «ι» n M) (win : MixedPriceGeometry A)
+  (r : ℕ) (T : TerminalMaterialBlockPrices) ↦
+  commonMaterialGridCap (κ := κ) (q := q) j β u (fun i ↦ (terminalBooksₜ T i).1)
+    (fun i ↦ (terminalBooksₜ T i).2) T.bills A win r (topOrderₜ r T))
+
+private abbrev purchasedBlockShape (A : BufferedScalarAtlas «ι» n M) (B : ℕ → TransferBlock)
+    (plan : ℕ → TerminalMaterialBlockPrices) : Prop :=
+  ∀ r : ℕ, (B r).grade = Checks.outputGrade (blockExponent r) ∧ (B r).ε = blockExponent r/2048 ∧
+    CorrectionSourceObservation A (B r) (quarticFeedbackOrder (topOrderₜ r (plan r)) (nativeGridFeedbackDepth n r))
+
 /-- Start at the short critical seed and buy the physical grid cap before the
 installation. After the guarded state is reached, the material factory reads
 the measured rows and returns the packet for precisely that state's demand. -/
@@ -4101,19 +4130,14 @@ theorem exists_short_seed_terminal_material_run_of_smooth_prefix (hn : 7 ≤ n)
         (demand : ℕ → ℕ) (baseRows : ℕ → Fin 3 → MixedInverseRates)
         (baseKernel : ℕ → Fin 3 → MaterialGridKernelCosts) (row : ℕ → Fin 3 → ℝ≥0)
         (bills : ℕ → NativeGridSeedCosts) (primaryMove primaryError : ℕ → ℝ),
-        let output := fun r : ℕ ↦ Checks.outputGrade (blockExponent (r+1))
-        let top := fun r ↦ max (output r) (demand r)
-        let inputRates := fun (r : ℕ) (i : Fin 3) ↦ MaterialGridKernelCosts.rates u (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).1
-        let params := fun (r : ℕ) ↦ pricedGridParameters (κ := κ) (q := q) j β u A windows r (top r) (inputRates r) (bills r)
-        let analytic := fun (r : ℕ) ↦ commonMaterialGridCap (κ := κ) (q := q)
-          j β u (fun i : Fin 3 ↦ (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).1)
-            (fun i : Fin 3 ↦ (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).2) (bills r) A windows r (top r)
-        let ha : ∀ r, 0 < analytic r := fun r ↦ (commonMaterialGridCap_spec (κ := κ) (q := q)
-          j β u (fun i : Fin 3 ↦ (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).1)
-            (fun i : Fin 3 ↦ (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).2) (bills r) A windows r (top r)).1
-        ∃ B : ℕ → TransferBlock,
-          ∃ shape : ∀ r : ℕ, (B r).grade = Checks.outputGrade (blockExponent r) ∧ (B r).ε = blockExponent r/2048 ∧
-            CorrectionSourceObservation A (B r) (quarticFeedbackOrder (top r) (nativeGridFeedbackDepth n r)),
+        let plan : ℕ → TerminalMaterialBlockPrices :=
+          fun r ↦ ⟨demand r,baseRows r,baseKernel r,row r,bills r,primaryMove r,primaryError r⟩
+        let params := fun r : ℕ ↦ parametersₜ A windows r (plan r)
+        let analytic := fun r : ℕ ↦ analyticCapₜ A windows r (plan r)
+        let ha : ∀ r, 0 < analytic r := fun r ↦ (commonMaterialGridCap_spec (κ := κ) (q := q) j β u
+          (fun i ↦ (terminalBooksₜ (plan r) i).1) (fun i ↦ (terminalBooksₜ (plan r) i).2)
+          (plan r).bills A windows r (topOrderₜ r (plan r))).1
+        ∃ B : ℕ → TransferBlock, ∃ shape : purchasedBlockShape A B plan,
           let threshold := physicalUniformThreshold A B analytic ρ hρ
           let h := physicalInitialAmplitude A B analytic ρ hρ
           let hp : 0 < h := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).1
@@ -4151,9 +4175,9 @@ theorem exists_short_seed_terminal_material_run_of_smooth_prefix (hn : 7 ≤ n)
                     r (params r).β (params r).beta_pos.le (params r).fine_width p
                     (fun (_ : «ι») (_ : κ) (_ : X) ↦ 0) (fun _ _ ↦ 1)
                   PhysicalIterationStandard.TerminalRunSupply (κ := κ) (q := q) (j := j) (β := β) (u := u)
-                    (inverse := baseRows r) (kernel := baseKernel r) (cost := bills r) (terminalRow := row r)
-                    (base := base) (m := top r) std rfl (shape r).2.1 small rfl carry
-                    (output r) (primaryMove r) (primaryError r)) →
+                    (inverse := (plan r).inverse) (kernel := (plan r).kernel) (cost := (plan r).bills) (terminalRow := (plan r).row)
+                    (base := base) (m := topOrderₜ r (plan r)) std rfl (shape r).2.1 small rfl carry
+                    (nextGradeₜ r) ((plan r).primaryMove) ((plan r).primaryError)) →
                 ∃ (entry : ℕ → ℕ) (state : ℕ → PhysicalIterationState (n := n) (M := M)),
                   entry 0 = 0 ∧ StrictMono entry ∧ state 0 = PhysicalIterationState.first h hp hsmall ∧
                   (∀ i, PhysicalFiniteStep A c s hs B g ((purchasedSeedPath seed later) m) σ (fun r ↦ (params r).β) threshold ρ
@@ -4179,11 +4203,10 @@ theorem exists_short_seed_terminal_material_run_of_smooth_prefix (hn : 7 ≤ n)
   refine ⟨seed,smoothSeed,embedded,seedRank,reserve,cb,db,upper,floor,ρ,?_,hu,hf,hρ,hρ1,?_⟩
   · rw [read]
     exact margins
-  intro windows carry demand baseRows baseKernel row bills primaryMove primaryError output top
-    inputRates params analytic ha
+  intro windows carry demand baseRows baseKernel row bills primaryMove primaryError plan params analytic ha
   obtain ⟨B,shape,observations,produce⟩ := exists_reserved_prepaid_grid_packets_and_steps (κ := κ) (q := q)
-    j β u A windows demand (fun r i ↦ (inputRates r i).buffered)
-    (fun r ↦ (bills r).physicalAtlasPrices A windows.window windows.closed windows.inside r (top r))
+    j β u A windows demand (fun r i ↦ (inputRatesₜ (plan r) i).buffered)
+    (fun r ↦ (bills r).physicalAtlasPrices A windows.window windows.closed windows.inside r (topOrderₜ r (plan r)))
     (fun _ ↦ nativeGridCountRate «ι» n) (fun r ↦ (bills r).primaryCount.coefficient) primaryMove primaryError
   refine ⟨B,shape,?_⟩
   intro threshold h hp hsmall
@@ -4218,7 +4241,7 @@ theorem exists_short_seed_terminal_material_run_of_smooth_prefix (hn : 7 ≤ n)
   obtain ⟨phase,wave,U,second,third,fourth,_,primary⟩ :=
     PhysicalIterationStandard.TerminalRunSupply.paid (κ := κ) (q := q) (j := j) (β := β) (u := u)
       (inverse := baseRows r) (kernel := baseKernel r) (cost := bills r) (terminalRow := row r)
-      (base := base) (m := top r) (std := standard) (same := rfl) (exp := (shape r).2.1)
+      (base := base) (m := topOrderₜ r (plan r)) (std := standard) (same := rfl) (exp := (shape r).2.1)
       (cap := small) (width := rfl) (carry := carry) ready
   exact (produce c s hs g (F₀ m) smooth μ hμ hμ1 threshold ρ r p
     (fun a k z ↦ phase k ((base.chart a).symm z)) (fun _ ↦ wave)
@@ -4242,19 +4265,14 @@ theorem exists_short_seed_chart_priced_terminal_material_run_with_metric (hn : 7
         (demand : ℕ → ℕ) (baseRows : ℕ → Fin 3 → MixedInverseRates)
         (baseKernel : ℕ → Fin 3 → MaterialGridKernelCosts) (row : ℕ → Fin 3 → ℝ≥0)
         (bills : ℕ → NativeGridSeedCosts) (primaryMove primaryError : ℕ → ℝ),
-        let output := fun r : ℕ ↦ Checks.outputGrade (blockExponent (r+1))
-        let top := fun r ↦ max (output r) (demand r)
-        let inputRates := fun (r : ℕ) (i : Fin 3) ↦ MaterialGridKernelCosts.rates u (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).1
-        let params := fun (r : ℕ) ↦ pricedGridParameters (κ := κ) (q := q) j β u A windows r (top r) (inputRates r) (bills r)
-        let analytic := fun (r : ℕ) ↦ commonMaterialGridCap (κ := κ) (q := q)
-          j β u (fun i : Fin 3 ↦ (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).1)
-            (fun i : Fin 3 ↦ (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).2) (bills r) A windows r (top r)
-        let ha : ∀ r, 0 < analytic r := fun r ↦ (commonMaterialGridCap_spec (κ := κ) (q := q)
-          j β u (fun i : Fin 3 ↦ (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).1)
-            (fun i : Fin 3 ↦ (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).2) (bills r) A windows r (top r)).1
-        ∃ B : ℕ → TransferBlock,
-          ∃ shape : ∀ r : ℕ, (B r).grade = Checks.outputGrade (blockExponent r) ∧ (B r).ε = blockExponent r/2048 ∧
-            CorrectionSourceObservation A (B r) (quarticFeedbackOrder (top r) (nativeGridFeedbackDepth n r)),
+        let plan : ℕ → TerminalMaterialBlockPrices :=
+          fun r ↦ ⟨demand r,baseRows r,baseKernel r,row r,bills r,primaryMove r,primaryError r⟩
+        let params := fun r : ℕ ↦ parametersₜ A windows r (plan r)
+        let analytic := fun r : ℕ ↦ analyticCapₜ A windows r (plan r)
+        let ha : ∀ r, 0 < analytic r := fun r ↦ (commonMaterialGridCap_spec (κ := κ) (q := q) j β u
+          (fun i ↦ (terminalBooksₜ (plan r) i).1) (fun i ↦ (terminalBooksₜ (plan r) i).2)
+          (plan r).bills A windows r (topOrderₜ r (plan r))).1
+        ∃ B : ℕ → TransferBlock, ∃ shape : purchasedBlockShape A B plan,
           let threshold := physicalUniformThreshold A B analytic ρ hρ
           let h := physicalInitialAmplitude A B analytic ρ hρ
           let hp : 0 < h := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).1
@@ -4294,9 +4312,9 @@ theorem exists_short_seed_chart_priced_terminal_material_run_with_metric (hn : 7
                     r (params r).β (params r).beta_pos.le (params r).fine_width p
                     (fun (_ : «ι») (_ : κ) (_ : X) ↦ 0) (fun _ _ ↦ 1)
                   PhysicalIterationStandard.TerminalRunSupply (κ := κ) (q := q) (j := j) (β := β) (u := u)
-                    (inverse := baseRows r) (kernel := baseKernel r) (cost := bills r) (terminalRow := row r)
-                    (base := base) (m := top r) std rfl (shape r).2.1 small rfl carry
-                    (output r) (primaryMove r) (primaryError r)) →
+                    (inverse := (plan r).inverse) (kernel := (plan r).kernel) (cost := (plan r).bills) (terminalRow := (plan r).row)
+                    (base := base) (m := topOrderₜ r (plan r)) std rfl (shape r).2.1 small rfl carry
+                    (nextGradeₜ r) ((plan r).primaryMove) ((plan r).primaryError)) →
                 ∃ (entry : ℕ → ℕ) (state : ℕ → PhysicalIterationState (n := n) (M := M)),
                   entry 0 = 0 ∧ StrictMono entry ∧ state 0 = PhysicalIterationState.first h hp hsmall ∧
                   (∀ i, PhysicalFiniteStep A c s hs B g ((purchasedSeedPath seed later) m) σ (fun r ↦ (params r).β) threshold ρ
@@ -4315,8 +4333,7 @@ theorem exists_short_seed_chart_priced_terminal_material_run_with_metric (hn : 7
   obtain ⟨seed,smoothSeed,embedded,seedRank,reserve,cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,run⟩ :=
     exists_short_seed_terminal_material_run_of_smooth_prefix (κ := κ) (q := q) j β u hn A hA g auxiliary
   refine ⟨seed,smoothSeed,embedded,seedRank,reserve,cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,?_⟩
-  intro windows carry demand baseRows baseKernel row bills primaryMove primaryError output top
-    inputRates params analytic ha
+  intro windows carry demand baseRows baseKernel row bills primaryMove primaryError plan params analytic ha
   obtain ⟨B,shape,installed⟩ := run windows carry demand baseRows baseKernel row bills primaryMove primaryError
   refine ⟨B,shape,?_⟩
   intro threshold h hp hsmall
@@ -4351,19 +4368,14 @@ theorem exists_short_seed_chart_priced_terminal_run_with_fourth_source (hn : 7 �
         (demand : ℕ → ℕ) (baseRows : ℕ → Fin 3 → MixedInverseRates)
         (baseKernel : ℕ → Fin 3 → MaterialGridKernelCosts) (row : ℕ → Fin 3 → ℝ≥0)
         (bills : ℕ → NativeGridSeedCosts) (primaryMove primaryError : ℕ → ℝ),
-        let output := fun r : ℕ ↦ Checks.outputGrade (blockExponent (r+1))
-        let top := fun r ↦ max (output r) (demand r)
-        let inputRates := fun (r : ℕ) (i : Fin 3) ↦ MaterialGridKernelCosts.rates u (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).1
-        let params := fun (r : ℕ) ↦ pricedGridParameters (κ := κ) (q := q) j β u A windows r (top r) (inputRates r) (bills r)
-        let analytic := fun (r : ℕ) ↦ commonMaterialGridCap (κ := κ) (q := q)
-          j β u (fun i : Fin 3 ↦ (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).1)
-            (fun i : Fin 3 ↦ (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).2) (bills r) A windows r (top r)
-        let ha : ∀ r, 0 < analytic r := fun r ↦ (commonMaterialGridCap_spec (κ := κ) (q := q)
-          j β u (fun i : Fin 3 ↦ (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).1)
-            (fun i : Fin 3 ↦ (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).2) (bills r) A windows r (top r)).1
-        ∃ B : ℕ → TransferBlock,
-          ∃ shape : ∀ r : ℕ, (B r).grade = Checks.outputGrade (blockExponent r) ∧ (B r).ε = blockExponent r/2048 ∧
-            CorrectionSourceObservation A (B r) (quarticFeedbackOrder (top r) (nativeGridFeedbackDepth n r)),
+        let plan : ℕ → TerminalMaterialBlockPrices :=
+          fun r ↦ ⟨demand r,baseRows r,baseKernel r,row r,bills r,primaryMove r,primaryError r⟩
+        let params := fun r : ℕ ↦ parametersₜ A windows r (plan r)
+        let analytic := fun r : ℕ ↦ analyticCapₜ A windows r (plan r)
+        let ha : ∀ r, 0 < analytic r := fun r ↦ (commonMaterialGridCap_spec (κ := κ) (q := q) j β u
+          (fun i ↦ (terminalBooksₜ (plan r) i).1) (fun i ↦ (terminalBooksₜ (plan r) i).2)
+          (plan r).bills A windows r (topOrderₜ r (plan r))).1
+        ∃ B : ℕ → TransferBlock, ∃ shape : purchasedBlockShape A B plan,
           let threshold := physicalUniformThreshold A B analytic ρ hρ
           let h := physicalInitialAmplitude A B analytic ρ hρ
           let hp : 0 < h := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).1
@@ -4403,9 +4415,9 @@ theorem exists_short_seed_chart_priced_terminal_run_with_fourth_source (hn : 7 �
                     r (params r).β (params r).beta_pos.le (params r).fine_width p
                     (fun (_ : «ι») (_ : κ) (_ : X) ↦ 0) (fun _ _ ↦ 1)
                   PhysicalIterationStandard.TerminalFourthSourceSupply (κ := κ) (q := q) (j := j) (β := β) (u := u)
-                    (inverse := baseRows r) (kernel := baseKernel r) (cost := bills r) (terminalRow := row r)
-                    (base := base) (m := top r) std rfl (shape r).2.1 small rfl carry
-                    (output r) (primaryMove r) (primaryError r)) →
+                    (inverse := (plan r).inverse) (kernel := (plan r).kernel) (cost := (plan r).bills) (terminalRow := (plan r).row)
+                    (base := base) (m := topOrderₜ r (plan r)) std rfl (shape r).2.1 small rfl carry
+                    (nextGradeₜ r) ((plan r).primaryMove) ((plan r).primaryError)) →
                 ∃ (entry : ℕ → ℕ) (state : ℕ → PhysicalIterationState (n := n) (M := M)),
                   entry 0 = 0 ∧ StrictMono entry ∧ state 0 = PhysicalIterationState.first h hp hsmall ∧
                   (∀ i, PhysicalFiniteStep A c s hs B g ((purchasedSeedPath seed later) m) σ (fun r ↦ (params r).β) threshold ρ
@@ -4424,8 +4436,7 @@ theorem exists_short_seed_chart_priced_terminal_run_with_fourth_source (hn : 7 �
   obtain ⟨seed,smoothSeed,embedded,seedRank,reserve,cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,run⟩ :=
     exists_short_seed_chart_priced_terminal_material_run_with_metric (κ := κ) (q := q) j β u hn A hA g auxiliary
   refine ⟨seed,smoothSeed,embedded,seedRank,reserve,cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,?_⟩
-  intro windows carry demand baseRows baseKernel row bills primaryMove primaryError output top
-    inputRates params analytic ha
+  intro windows carry demand baseRows baseKernel row bills primaryMove primaryError plan params analytic ha
   obtain ⟨B,shape,installed⟩ := run windows carry demand baseRows baseKernel row bills primaryMove primaryError
   refine ⟨B,shape,?_⟩
   intro threshold h hp hsmall
@@ -4450,7 +4461,7 @@ theorem exists_short_seed_chart_priced_terminal_run_with_fourth_source (hn : 7 �
     (fun (_ : «ι») (_ : κ) (_ : X) ↦ 0) (fun _ _ ↦ 1)
   exact PhysicalIterationStandard.TerminalRunSupply.of_fourth_source_geometry
     (κ := κ) (q := q) (j := j) (β := β) (u := u) (inverse := baseRows r) (kernel := baseKernel r)
-    (cost := bills r) (terminalRow := row r) (base := base) (m := top r) (std := std) (same := rfl)
+    (cost := bills r) (terminalRow := row r) (base := base) (m := topOrderₜ r (plan r)) (std := std) (same := rfl)
     (exp := (shape r).2.1) (cap := smallGrid) (width := rfl) (carry := carry)
     (supply r p std entry smallGrid low rawGuard smoothed rawHeight smoothedHeight)
 
@@ -4472,19 +4483,14 @@ theorem exists_short_seed_fixed_height_terminal_run_with_fourth_source (hn : 7 �
         (demand : ℕ → ℕ) (baseRows : ℕ → Fin 3 → MixedInverseRates)
         (baseKernel : ℕ → Fin 3 → MaterialGridKernelCosts) (row : ℕ → Fin 3 → ℝ≥0)
         (bills : ℕ → NativeGridSeedCosts) (primaryMove primaryError : ℕ → ℝ),
-        let output := fun r : ℕ ↦ Checks.outputGrade (blockExponent (r+1))
-        let top := fun r ↦ max (output r) (demand r)
-        let inputRates := fun (r : ℕ) (i : Fin 3) ↦ MaterialGridKernelCosts.rates u (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).1
-        let params := fun (r : ℕ) ↦ pricedGridParameters (κ := κ) (q := q) j β u A windows r (top r) (inputRates r) (bills r)
-        let analytic := fun (r : ℕ) ↦ commonMaterialGridCap (κ := κ) (q := q)
-          j β u (fun i : Fin 3 ↦ (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).1)
-            (fun i : Fin 3 ↦ (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).2) (bills r) A windows r (top r)
-        let ha : ∀ r, 0 < analytic r := fun r ↦ (commonMaterialGridCap_spec (κ := κ) (q := q)
-          j β u (fun i : Fin 3 ↦ (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).1)
-            (fun i : Fin 3 ↦ (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).2) (bills r) A windows r (top r)).1
-        ∃ B : ℕ → TransferBlock,
-          ∃ shape : ∀ r : ℕ, (B r).grade = Checks.outputGrade (blockExponent r) ∧ (B r).ε = blockExponent r/2048 ∧
-            CorrectionSourceObservation A (B r) (quarticFeedbackOrder (top r) (nativeGridFeedbackDepth n r)),
+        let plan : ℕ → TerminalMaterialBlockPrices :=
+          fun r ↦ ⟨demand r,baseRows r,baseKernel r,row r,bills r,primaryMove r,primaryError r⟩
+        let params := fun r : ℕ ↦ parametersₜ A windows r (plan r)
+        let analytic := fun r : ℕ ↦ analyticCapₜ A windows r (plan r)
+        let ha : ∀ r, 0 < analytic r := fun r ↦ (commonMaterialGridCap_spec (κ := κ) (q := q) j β u
+          (fun i ↦ (terminalBooksₜ (plan r) i).1) (fun i ↦ (terminalBooksₜ (plan r) i).2)
+          (plan r).bills A windows r (topOrderₜ r (plan r))).1
+        ∃ B : ℕ → TransferBlock, ∃ shape : purchasedBlockShape A B plan,
           let threshold := physicalUniformThreshold A B analytic ρ hρ
           let h := physicalInitialAmplitude A B analytic ρ hρ
           let hp : 0 < h := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).1
@@ -4522,9 +4528,9 @@ theorem exists_short_seed_fixed_height_terminal_run_with_fourth_source (hn : 7 �
                     r (params r).β (params r).beta_pos.le (params r).fine_width p
                     (fun (_ : «ι») (_ : κ) (_ : X) ↦ 0) (fun _ _ ↦ 1)
                   PhysicalIterationStandard.TerminalFourthSourceSupply (κ := κ) (q := q) (j := j) (β := β) (u := u)
-                    (inverse := baseRows r) (kernel := baseKernel r) (cost := bills r) (terminalRow := row r)
-                    (base := base) (m := top r) std rfl (shape r).2.1 small rfl carry
-                    (output r) (primaryMove r) (primaryError r)) →
+                    (inverse := (plan r).inverse) (kernel := (plan r).kernel) (cost := (plan r).bills) (terminalRow := (plan r).row)
+                    (base := base) (m := topOrderₜ r (plan r)) std rfl (shape r).2.1 small rfl carry
+                    (nextGradeₜ r) ((plan r).primaryMove) ((plan r).primaryError)) →
                 ∃ (entry : ℕ → ℕ) (state : ℕ → PhysicalIterationState (n := n) (M := M)),
                   entry 0 = 0 ∧ StrictMono entry ∧ state 0 = PhysicalIterationState.first h hp hsmall ∧
                   (∀ i, PhysicalFiniteStep A c s hs B g ((purchasedSeedPath seed (fun k x ↦ Reference.criticalGraphCoordinates n hn (Reference.referenceGraph (horizontal k) vertical 1 x))) m) σ (fun r ↦ (params r).β) threshold ρ
@@ -4549,11 +4555,10 @@ theorem exists_short_seed_fixed_height_terminal_run_with_fourth_source (hn : 7 �
     exists_original_installation_guarded_quartic_run_with_metric A hA g auxiliary project (project ∘ seed)
       (smoothHeight.of_le (by simp)) heightInjective heightRank
   refine ⟨seed,smoothSeed,embedded,seedRank,reserve,cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,?_⟩
-  intro windows carry demand baseRows baseKernel row bills primaryMove primaryError output top
-    inputRates params analytic ha
+  intro windows carry demand baseRows baseKernel row bills primaryMove primaryError plan params analytic ha
   obtain ⟨B,shape,observations,produce⟩ := exists_reserved_prepaid_grid_packets_and_steps (κ := κ) (q := q)
-    j β u A windows demand (fun r i ↦ (inputRates r i).buffered)
-    (fun r ↦ (bills r).physicalAtlasPrices A windows.window windows.closed windows.inside r (top r))
+    j β u A windows demand (fun r i ↦ (inputRatesₜ (plan r) i).buffered)
+    (fun r ↦ (bills r).physicalAtlasPrices A windows.window windows.closed windows.inside r (topOrderₜ r (plan r)))
     (fun _ ↦ nativeGridCountRate «ι» n) (fun r ↦ (bills r).primaryCount.coefficient) primaryMove primaryError
   refine ⟨B,shape,?_⟩
   intro threshold h hp hsmall
@@ -4595,13 +4600,13 @@ theorem exists_short_seed_fixed_height_terminal_run_with_fourth_source (hn : 7 �
     (fun (_ : «ι») (_ : κ) (_ : X) ↦ 0) (fun _ _ ↦ 1)
   have ready := PhysicalIterationStandard.TerminalRunSupply.of_fourth_source_geometry
     (κ := κ) (q := q) (j := j) (β := β) (u := u) (inverse := baseRows r) (kernel := baseKernel r)
-    (cost := bills r) (terminalRow := row r) (base := base) (m := top r) (std := standard) (same := rfl)
+    (cost := bills r) (terminalRow := row r) (base := base) (m := topOrderₜ r (plan r)) (std := standard) (same := rfl)
     (exp := (shape r).2.1) (cap := small) (width := rfl) (carry := carry)
     (supply r p standard entry small low rawGuard smoothed rawHeight smoothedHeight)
   obtain ⟨phase,wave,U,second,third,fourth,_,primary⟩ :=
     PhysicalIterationStandard.TerminalRunSupply.paid (κ := κ) (q := q) (j := j) (β := β) (u := u)
       (inverse := baseRows r) (kernel := baseKernel r) (cost := bills r) (terminalRow := row r)
-      (base := base) (m := top r) (std := standard) (same := rfl) (exp := (shape r).2.1)
+      (base := base) (m := topOrderₜ r (plan r)) (std := standard) (same := rfl) (exp := (shape r).2.1)
       (cap := small) (width := rfl) (carry := carry) ready
   exact (produce c s hs g (F₀ m) smooth μ hμ hμ1 threshold ρ r p
     (fun a k z ↦ phase k ((base.chart a).symm z)) (fun _ ↦ wave)
@@ -4634,19 +4639,14 @@ theorem exists_short_seed_terminal_material_run_with_initial_jet_bounds (hn : 7 
         (demand : ℕ → ℕ) (baseRows : ℕ → Fin 3 → MixedInverseRates)
         (baseKernel : ℕ → Fin 3 → MaterialGridKernelCosts) (row : ℕ → Fin 3 → ℝ≥0)
         (bills : ℕ → NativeGridSeedCosts) (primaryMove primaryError : ℕ → ℝ),
-        let output := fun r : ℕ ↦ Checks.outputGrade (blockExponent (r+1))
-        let top := fun r ↦ max (output r) (demand r)
-        let inputRates := fun (r : ℕ) (i : Fin 3) ↦ MaterialGridKernelCosts.rates u (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).1
-        let params := fun (r : ℕ) ↦ pricedGridParameters (κ := κ) (q := q) j β u A windows r (top r) (inputRates r) (bills r)
-        let analytic := fun (r : ℕ) ↦ commonMaterialGridCap (κ := κ) (q := q)
-          j β u (fun i : Fin 3 ↦ (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).1)
-            (fun i : Fin 3 ↦ (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).2) (bills r) A windows r (top r)
-        let ha : ∀ r, 0 < analytic r := fun r ↦ (commonMaterialGridCap_spec (κ := κ) (q := q)
-          j β u (fun i : Fin 3 ↦ (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).1)
-            (fun i : Fin 3 ↦ (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).2) (bills r) A windows r (top r)).1
-        ∃ B : ℕ → TransferBlock,
-          ∃ shape : ∀ r : ℕ, (B r).grade = Checks.outputGrade (blockExponent r) ∧ (B r).ε = blockExponent r/2048 ∧
-            CorrectionSourceObservation A (B r) (quarticFeedbackOrder (top r) (nativeGridFeedbackDepth n r)),
+        let plan : ℕ → TerminalMaterialBlockPrices :=
+          fun r ↦ ⟨demand r,baseRows r,baseKernel r,row r,bills r,primaryMove r,primaryError r⟩
+        let params := fun r : ℕ ↦ parametersₜ A windows r (plan r)
+        let analytic := fun r : ℕ ↦ analyticCapₜ A windows r (plan r)
+        let ha : ∀ r, 0 < analytic r := fun r ↦ (commonMaterialGridCap_spec (κ := κ) (q := q) j β u
+          (fun i ↦ (terminalBooksₜ (plan r) i).1) (fun i ↦ (terminalBooksₜ (plan r) i).2)
+          (plan r).bills A windows r (topOrderₜ r (plan r))).1
+        ∃ B : ℕ → TransferBlock, ∃ shape : purchasedBlockShape A B plan,
           let threshold := physicalUniformThreshold A B analytic ρ hρ
           let h := physicalInitialAmplitude A B analytic ρ hρ
           let hp : 0 < h := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).1
@@ -4683,12 +4683,12 @@ theorem exists_short_seed_terminal_material_run_with_initial_jet_bounds (hn : 7 
                     r (params r).β (params r).beta_pos.le (params r).fine_width p
                     (fun (_ : «ι») (_ : κ) (_ : X) ↦ 0) (fun _ _ ↦ 1)
                   PhysicalIterationStandard.TerminalFourthSourceSupply (κ := κ) (q := q) (j := j) (β := β) (u := u)
-                    (inverse := baseRows r) (kernel := baseKernel r) (cost := bills r) (terminalRow := row r)
-                    (base := base) (m := top r) (B := B) (metric := g) (Fstar := Fstar) (σ := σ) (r := r) (p := p) std rfl (shape r).2.1 small rfl carry
-                    (output r) (primaryMove r) (primaryError r) ∨
+                    (inverse := (plan r).inverse) (kernel := (plan r).kernel) (cost := (plan r).bills) (terminalRow := (plan r).row)
+                    (base := base) (m := topOrderₜ r (plan r)) std rfl (shape r).2.1 small rfl carry
+                    (nextGradeₜ r) ((plan r).primaryMove) ((plan r).primaryError) ∨
                   PhysicalIterationStandard.MaterialFactorySupply (κ := κ) (q := q) (j := j) (β := β) (u := u)
-                    (inverse := baseRows r) (kernel := baseKernel r) (cost := bills r) (terminalRow := row r)
-                    (base := base) (m := top r) (B := B) (metric := g) (Fstar := Fstar) (σ := σ) (r := r) (p := p) std (output r) (primaryMove r) (primaryError r)) →
+                    (inverse := (plan r).inverse) (kernel := (plan r).kernel) (cost := (plan r).bills) (terminalRow := (plan r).row)
+                    (base := base) (m := topOrderₜ r (plan r)) std (nextGradeₜ r) ((plan r).primaryMove) ((plan r).primaryError)) →
                 ∃ (entry : ℕ → ℕ) (state : ℕ → PhysicalIterationState (n := n) (M := M)),
                   entry 0 = 0 ∧ StrictMono entry ∧ state 0 = PhysicalIterationState.first h hp hsmall ∧
                   (∀ i, PhysicalFiniteStep A c s hs B g Fstar σ (fun r ↦ (params r).β) threshold ρ
@@ -4716,11 +4716,10 @@ theorem exists_short_seed_terminal_material_run_with_initial_jet_bounds (hn : 7 
     exists_original_installation_guarded_quartic_run_with_metric A hA g auxiliary project (project ∘ seed)
       (heightSmooth.of_le (by simp)) heightInjective heightRank
   refine ⟨refUpper,refFloor,hUpper,hFloor,seed,smoothSeed,embedded,seedRank,short,cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,?_⟩
-  intro windows carry demand baseRows baseKernel row bills primaryMove primaryError output top
-    inputRates params analytic ha
+  intro windows carry demand baseRows baseKernel row bills primaryMove primaryError plan params analytic ha
   obtain ⟨B,shape,observations,produce⟩ := exists_reserved_prepaid_grid_packets_and_steps (κ := κ) (q := q)
-    j β u A windows demand (fun r i ↦ (inputRates r i).buffered)
-    (fun r ↦ (bills r).physicalAtlasPrices A windows.window windows.closed windows.inside r (top r))
+    j β u A windows demand (fun r i ↦ (inputRatesₜ (plan r) i).buffered)
+    (fun r ↦ (bills r).physicalAtlasPrices A windows.window windows.closed windows.inside r (topOrderₜ r (plan r)))
     (fun _ ↦ nativeGridCountRate «ι» n) (fun r ↦ (bills r).primaryCount.coefficient) primaryMove primaryError
   refine ⟨B,shape,?_⟩
   intro threshold h hp hsmall
@@ -4782,36 +4781,12 @@ theorem exists_short_seed_terminal_material_run_with_initial_jet_bounds (hn : 7 
     obtain ⟨phase,wave,U,second,third,fourth,_,primary⟩ :=
       terminalPaidStages_of_fourth_source_or_material (κ := κ) (q := q) (j := j) (β := β) (u := u)
         (inverse := baseRows r) (kernel := baseKernel r) (cost := bills r) (terminalRow := row r)
-        (base := base) (m := top r) (std := standard) rfl (shape r).2.1 small rfl carry
+        (base := base) (m := topOrderₜ r (plan r)) (std := standard) rfl (shape r).2.1 small rfl carry
         (supply r p standard entry small low rawGuard smoothed rawHeight smoothedHeight)
     exact (produce c s hs g Fstar smooth 1 zero_lt_one le_rfl threshold ρ r p
       (fun a k z ↦ phase k ((base.chart a).symm z)) (fun _ ↦ wave)
       U second third fourth primary standard entry low).1
   simpa only [F,σ,mul_one] using atCenter c (observations c s hs) packets
-
-/-- The data priced at one physical block before its grid is elected. -/
-structure TerminalMaterialBlockPrices where
-  demand : ℕ
-  inverse : Fin 3 → MixedInverseRates
-  kernel : Fin 3 → MaterialGridKernelCosts
-  row : Fin 3 → ℝ≥0
-  bills : NativeGridSeedCosts
-  primaryMove : ℝ
-  primaryError : ℝ
-
-local notation "nextGradeₜ" => (fun r : ℕ ↦ Checks.outputGrade (blockExponent (r+1)))
-local notation "topOrderₜ" => (fun (r : ℕ) (T : TerminalMaterialBlockPrices) ↦ max (nextGradeₜ r) T.demand)
-local notation "terminalBooksₜ" => (fun (T : TerminalMaterialBlockPrices) (i : Fin 3) ↦
-  terminalMaterialRowBooks (T.inverse i) (T.kernel i) (T.row i))
-local notation "inputRatesₜ" => (fun (T : TerminalMaterialBlockPrices) (i : Fin 3) ↦
-  MaterialGridKernelCosts.rates u (terminalBooksₜ T i).1)
-local notation "parametersₜ" => (fun (A : BufferedScalarAtlas «ι» n M) (win : MixedPriceGeometry A)
-  (r : ℕ) (T : TerminalMaterialBlockPrices) ↦
-  pricedGridParameters (κ := κ) (q := q) j β u A win r (topOrderₜ r T) (inputRatesₜ T) T.bills)
-local notation "analyticCapₜ" => (fun (A : BufferedScalarAtlas «ι» n M) (win : MixedPriceGeometry A)
-  (r : ℕ) (T : TerminalMaterialBlockPrices) ↦
-  commonMaterialGridCap (κ := κ) (q := q) j β u (fun i ↦ (terminalBooksₜ T i).1)
-    (fun i ↦ (terminalBooksₜ T i).2) T.bills A win r (topOrderₜ r T))
 
 /-- Pay the quartic return of the installed endpoint on its chosen blocks.
 The common-grid cap and the installed amplitude are enforced on every
@@ -5093,19 +5068,14 @@ theorem exists_short_seed_small_residual_terminal_run_of_material_factory (hn : 
         (demand : ℕ → ℕ) (baseRows : ℕ → Fin 3 → MixedInverseRates)
         (baseKernel : ℕ → Fin 3 → MaterialGridKernelCosts) (row : ℕ → Fin 3 → ℝ≥0)
         (bills : ℕ → NativeGridSeedCosts) (primaryMove primaryError : ℕ → ℝ),
-        let output := fun r : ℕ ↦ Checks.outputGrade (blockExponent (r+1))
-        let top := fun r ↦ max (output r) (demand r)
-        let inputRates := fun (r : ℕ) (i : Fin 3) ↦ MaterialGridKernelCosts.rates u (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).1
-        let params := fun (r : ℕ) ↦ pricedGridParameters (κ := κ) (q := q) j β u A windows r (top r) (inputRates r) (bills r)
-        let analytic := fun (r : ℕ) ↦ commonMaterialGridCap (κ := κ) (q := q)
-          j β u (fun i : Fin 3 ↦ (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).1)
-            (fun i : Fin 3 ↦ (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).2) (bills r) A windows r (top r)
-        let ha : ∀ r, 0 < analytic r := fun r ↦ (commonMaterialGridCap_spec (κ := κ) (q := q)
-          j β u (fun i : Fin 3 ↦ (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).1)
-            (fun i : Fin 3 ↦ (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).2) (bills r) A windows r (top r)).1
-        ∃ B : ℕ → TransferBlock,
-          ∃ shape : ∀ r : ℕ, (B r).grade = Checks.outputGrade (blockExponent r) ∧ (B r).ε = blockExponent r/2048 ∧
-            CorrectionSourceObservation A (B r) (quarticFeedbackOrder (top r) (nativeGridFeedbackDepth n r)),
+        let plan : ℕ → TerminalMaterialBlockPrices :=
+          fun r ↦ ⟨demand r,baseRows r,baseKernel r,row r,bills r,primaryMove r,primaryError r⟩
+        let params := fun r : ℕ ↦ parametersₜ A windows r (plan r)
+        let analytic := fun r : ℕ ↦ analyticCapₜ A windows r (plan r)
+        let ha : ∀ r, 0 < analytic r := fun r ↦ (commonMaterialGridCap_spec (κ := κ) (q := q) j β u
+          (fun i ↦ (terminalBooksₜ (plan r) i).1) (fun i ↦ (terminalBooksₜ (plan r) i).2)
+          (plan r).bills A windows r (topOrderₜ r (plan r))).1
+        ∃ B : ℕ → TransferBlock, ∃ shape : purchasedBlockShape A B plan,
           let threshold := physicalUniformThreshold A B analytic ρ hρ
           let h := physicalInitialAmplitude A B analytic ρ hρ
           let hp : 0 < h := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).1
@@ -5133,12 +5103,12 @@ theorem exists_short_seed_small_residual_terminal_run_of_material_factory (hn : 
                     r (params r).β (params r).beta_pos.le (params r).fine_width p
                     (fun (_ : «ι») (_ : κ) (_ : X) ↦ 0) (fun _ _ ↦ 1)
                   PhysicalIterationStandard.TerminalFourthSourceSupply (κ := κ) (q := q) (j := j) (β := β) (u := u)
-                    (inverse := baseRows r) (kernel := baseKernel r) (cost := bills r) (terminalRow := row r)
-                    (base := base) (m := top r) (B := B) (metric := g) (Fstar := Fstar) (σ := σ) (r := r) (p := p) std rfl (shape r).2.1 small rfl carry
-                    (output r) (primaryMove r) (primaryError r) ∨
+                    (inverse := (plan r).inverse) (kernel := (plan r).kernel) (cost := (plan r).bills) (terminalRow := (plan r).row)
+                    (base := base) (m := topOrderₜ r (plan r)) std rfl (shape r).2.1 small rfl carry
+                    (nextGradeₜ r) ((plan r).primaryMove) ((plan r).primaryError) ∨
                   PhysicalIterationStandard.MaterialFactorySupply (κ := κ) (q := q) (j := j) (β := β) (u := u)
-                    (inverse := baseRows r) (kernel := baseKernel r) (cost := bills r) (terminalRow := row r)
-                    (base := base) (m := top r) (B := B) (metric := g) (Fstar := Fstar) (σ := σ) (r := r) (p := p) std (output r) (primaryMove r) (primaryError r)) →
+                    (inverse := (plan r).inverse) (kernel := (plan r).kernel) (cost := (plan r).bills) (terminalRow := (plan r).row)
+                    (base := base) (m := topOrderₜ r (plan r)) std (nextGradeₜ r) ((plan r).primaryMove) ((plan r).primaryError)) →
                 ∃ (entry : ℕ → ℕ) (state : ℕ → PhysicalIterationState (n := n) (M := M)),
                   entry 0 = 0 ∧ StrictMono entry ∧ state 0 = PhysicalIterationState.first h hp hsmall ∧
                   (∀ i, PhysicalFiniteStep A c s hs B g Fstar σ (fun r ↦ (params r).β) threshold ρ
@@ -5156,8 +5126,7 @@ theorem exists_short_seed_small_residual_terminal_run_of_material_factory (hn : 
   obtain ⟨_,_,_,_,seed,smoothSeed,embedded,seedRank,short,cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,run⟩ :=
     exists_short_seed_terminal_material_run_with_initial_jet_bounds (κ := κ) (q := q) j β u hn A hA g auxiliary
   refine ⟨seed,smoothSeed,embedded,seedRank,short,cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,?_⟩
-  intro windows carry demand baseRows baseKernel row bills primaryMove primaryError output top
-    inputRates params analytic ha
+  intro windows carry demand baseRows baseKernel row bills primaryMove primaryError plan params analytic ha
   obtain ⟨B,shape,installed⟩ := run windows carry demand baseRows baseKernel row bills primaryMove primaryError
   refine ⟨B,shape,?_⟩
   intro threshold h hp hsmall
@@ -5187,19 +5156,14 @@ theorem exists_short_seed_small_residual_terminal_run_with_fourth_source (hn : 7
         (demand : ℕ → ℕ) (baseRows : ℕ → Fin 3 → MixedInverseRates)
         (baseKernel : ℕ → Fin 3 → MaterialGridKernelCosts) (row : ℕ → Fin 3 → ℝ≥0)
         (bills : ℕ → NativeGridSeedCosts) (primaryMove primaryError : ℕ → ℝ),
-        let output := fun r : ℕ ↦ Checks.outputGrade (blockExponent (r+1))
-        let top := fun r ↦ max (output r) (demand r)
-        let inputRates := fun (r : ℕ) (i : Fin 3) ↦ MaterialGridKernelCosts.rates u (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).1
-        let params := fun (r : ℕ) ↦ pricedGridParameters (κ := κ) (q := q) j β u A windows r (top r) (inputRates r) (bills r)
-        let analytic := fun (r : ℕ) ↦ commonMaterialGridCap (κ := κ) (q := q)
-          j β u (fun i : Fin 3 ↦ (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).1)
-            (fun i : Fin 3 ↦ (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).2) (bills r) A windows r (top r)
-        let ha : ∀ r, 0 < analytic r := fun r ↦ (commonMaterialGridCap_spec (κ := κ) (q := q)
-          j β u (fun i : Fin 3 ↦ (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).1)
-            (fun i : Fin 3 ↦ (terminalMaterialRowBooks (baseRows r i) (baseKernel r i) (row r i)).2) (bills r) A windows r (top r)).1
-        ∃ B : ℕ → TransferBlock,
-          ∃ shape : ∀ r : ℕ, (B r).grade = Checks.outputGrade (blockExponent r) ∧ (B r).ε = blockExponent r/2048 ∧
-            CorrectionSourceObservation A (B r) (quarticFeedbackOrder (top r) (nativeGridFeedbackDepth n r)),
+        let plan : ℕ → TerminalMaterialBlockPrices :=
+          fun r ↦ ⟨demand r,baseRows r,baseKernel r,row r,bills r,primaryMove r,primaryError r⟩
+        let params := fun r : ℕ ↦ parametersₜ A windows r (plan r)
+        let analytic := fun r : ℕ ↦ analyticCapₜ A windows r (plan r)
+        let ha : ∀ r, 0 < analytic r := fun r ↦ (commonMaterialGridCap_spec (κ := κ) (q := q) j β u
+          (fun i ↦ (terminalBooksₜ (plan r) i).1) (fun i ↦ (terminalBooksₜ (plan r) i).2)
+          (plan r).bills A windows r (topOrderₜ r (plan r))).1
+        ∃ B : ℕ → TransferBlock, ∃ shape : purchasedBlockShape A B plan,
           let threshold := physicalUniformThreshold A B analytic ρ hρ
           let h := physicalInitialAmplitude A B analytic ρ hρ
           let hp : 0 < h := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).1
@@ -5227,9 +5191,9 @@ theorem exists_short_seed_small_residual_terminal_run_with_fourth_source (hn : 7
                     r (params r).β (params r).beta_pos.le (params r).fine_width p
                     (fun (_ : «ι») (_ : κ) (_ : X) ↦ 0) (fun _ _ ↦ 1)
                   PhysicalIterationStandard.TerminalFourthSourceSupply (κ := κ) (q := q) (j := j) (β := β) (u := u)
-                    (inverse := baseRows r) (kernel := baseKernel r) (cost := bills r) (terminalRow := row r)
-                    (base := base) (m := top r) (B := B) (metric := g) (Fstar := Fstar) (σ := σ) (r := r) (p := p) std rfl (shape r).2.1 small rfl carry
-                    (output r) (primaryMove r) (primaryError r)) →
+                    (inverse := (plan r).inverse) (kernel := (plan r).kernel) (cost := (plan r).bills) (terminalRow := (plan r).row)
+                    (base := base) (m := topOrderₜ r (plan r)) std rfl (shape r).2.1 small rfl carry
+                    (nextGradeₜ r) ((plan r).primaryMove) ((plan r).primaryError)) →
                 ∃ (entry : ℕ → ℕ) (state : ℕ → PhysicalIterationState (n := n) (M := M)),
                   entry 0 = 0 ∧ StrictMono entry ∧ state 0 = PhysicalIterationState.first h hp hsmall ∧
                   (∀ i, PhysicalFiniteStep A c s hs B g Fstar σ (fun r ↦ (params r).β) threshold ρ
@@ -5248,8 +5212,7 @@ theorem exists_short_seed_small_residual_terminal_run_with_fourth_source (hn : 7
   obtain ⟨seed,smoothSeed,embedded,seedRank,short,cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,run⟩ :=
     exists_short_seed_small_residual_terminal_run_of_material_factory (κ := κ) (q := q) j β u hn A hA g auxiliary
   refine ⟨seed,smoothSeed,embedded,seedRank,short,cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,?_⟩
-  intro windows carry demand baseRows baseKernel row bills primaryMove primaryError output top
-    inputRates params analytic ha
+  intro windows carry demand baseRows baseKernel row bills primaryMove primaryError plan params analytic ha
   obtain ⟨B,shape,installed⟩ := run windows carry demand baseRows baseKernel row bills primaryMove primaryError
   refine ⟨B,shape,?_⟩
   intro threshold h hp hsmall
