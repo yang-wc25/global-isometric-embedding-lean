@@ -155,6 +155,8 @@ section Pricing
 
 variable {n p J : ℕ}
 
+set_option diagnostics true in
+set_option maxHeartbeats 900000 in
 /-- The final normal projection costs only the last differential and
 its existing lower first-jet reserve. The price precedes every chart
 state and every positive physical width. -/
@@ -175,7 +177,7 @@ theorem exists_native_normal_projection_price (J n p : ℕ) (B a R : ℝ) (ha : 
   let K := ∑ j∈Finset.range (J+1), c j
   let «D» := 1+R
   have hK : 0≤K := Finset.sum_nonneg fun j _ => (hc j).le
-  have hD : 1≤«D» := by dsimp [«D»]; linarith
+  have hD : 1≤«D» := le_add_of_nonneg_right hR
   let C := 1+(J.factorial:ℝ)*K*«D»^J
   have hC : 0<C := by dsimp [C]; positivity
   refine ⟨C,hC,?_⟩
@@ -205,11 +207,11 @@ theorem exists_native_normal_projection_price (J n p : ℕ) (B a R : ℝ) (ha : 
     (fun i hi hij => by
       refine (shifted A i).le.trans ?_
       exact (paid.2 i (hij.trans hj) x hx).trans
-        ((show R≤«D» by dsimp [«D»]; linarith).trans (le_self_pow₀ hD (by omega))))
+        ((show R≤«D» from le_add_of_nonneg_left zero_le_one).trans (le_self_pow₀ hD (by omega))))
   refine (shifted (proj ∘ A) j).symm.le.trans ?_
   have fac : (j.factorial:ℝ)≤J.factorial := by exact_mod_cast Nat.factorial_le hj
   exact composite.trans ((mul_le_mul (mul_le_mul_of_nonneg_right fac hK) (pow_le_pow_right₀ hD hj)
-    (pow_nonneg (zero_le_one.trans hD) _) (by positivity)).trans (by dsimp [C]; linarith))
+    (pow_nonneg (zero_le_one.trans hD) _) (by positivity)).trans (le_add_of_nonneg_left zero_le_one))
 
 end Pricing
 
@@ -590,6 +592,17 @@ variable {n N m : ℕ} {Reg Ord Res Mode Site Donor Copy : Type*} [Fintype Reg] 
   {Y : Type*} [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
 local notation "Cov" => StrongDual ℝ (Eu n)
 
+private theorem packet_scale_two_readings {a s z u t : ℝ} (c : ℝ)
+    (h : a*s = a*z+(a*u-a*z)*t) :
+    c*a*s=c*a*z+(c*a*u-c*a*z)*t := by
+  rw [mul_assoc c a s, h]
+  ring
+
+private theorem packet_affine_smul {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (a b t : ℝ) (y : V) :
+    (a + (b-a)*t) • y = a • y + t • (b • y - a • y) := by
+  rw [add_smul, mul_comm (b-a) t, mul_smul, sub_smul]
+
 /-- The unallocated event, including every diagonal with zero paid
 positions, has the same two-point reconstruction as its eligible
 charges. This preserves the diagonal's nonzero tangent remainder. -/
@@ -615,23 +628,25 @@ theorem packet_event_two_readings
             (receivingScale H (fun a x => terminalNamedAxis (F x) a) u) ((.inr i,h),side) x =
           (if h=0 ∧ side=false then -2*H.masterAmplitude*H.code i.1 i.2.2.1*H.cutoff i.2.1 x*u i.1 x else 0) :=
         receiver_signed_scalar T H F id u i h side x
-      simp only [amp,MainPacket.amplitude,val]
-      split_ifs
-      · linear_combination (-2*H.masterAmplitude*H.code i.1 i.2.2.1)*(onSite i x)
-      · ring
+      by_cases active : h=0 ∧ side=false
+      · simp only [amp,MainPacket.amplitude,val,if_pos active]
+        exact packet_scale_two_readings (-2*H.masterAmplitude*H.code i.1 i.2.2.1) (onSite i x)
+      · simp only [amp,MainPacket.amplitude,val,if_neg active,sub_self,zero_mul,add_zero]
   | inl e =>
     have eqn : (carriedMainPacket T H L id).quadCoeff e x=(carriedMainPacket T H base id).quadCoeff e x := by
       rcases e with ⟨⟨⟨i,h⟩,⟨j,k⟩⟩,c⟩
       cases i with
       | inl i =>
         cases j with
-        | inl j => rw [residual_pair_signed_gram T H L id ref,residual_pair_signed_gram T H base id ref]
+        | inl j => exact (residual_pair_signed_gram T H L id ref i j h k c x).trans
+            (residual_pair_signed_gram T H base id ref i j h k c x).symm
         | inr j =>
           exact (mixed_pair_invoices_zero T H L id i j h k c x).1.trans
             (mixed_pair_invoices_zero T H base id i j h k c x).1.symm
       | inr i =>
         cases j with
-        | inr j => rw [master_pair_signed_gram,master_pair_signed_gram]
+        | inr j => exact (master_pair_signed_gram T H L id i j h k c x).trans
+            (master_pair_signed_gram T H base id i j h k c x).symm
         | inl j =>
           exact (mixed_pair_invoices_zero T H L id j i k h c x).2.trans
             (mixed_pair_invoices_zero T H base id j i k h c x).2.symm
@@ -654,6 +669,8 @@ theorem packet_funding_remainder_smooth (s : Funding Donor) (a b k shift step : 
   | ordinary l j v w name => exact (((ha.const_smul w).add (hb.const_smul v)).sub (hs.const_smul _)).const_smul _
   | measuring t name => exact (((ht.const_smul (2:ℝ)).add (ha.const_smul _)).add (hk.const_smul (65:ℝ))).const_smul _
 
+set_option diagnostics true in
+set_option maxHeartbeats 900000 in
 /-- On the original site-coded recipe the zero and unit scalar samples
 give the true tangent covector, even for zero-length diagonal funding
 programs. All material firsts stay those of the original plan. -/
@@ -687,11 +704,11 @@ theorem packet_tangent_covector_two_readings
         ((carriedMainPacket T H base id).amplitude (size base one) o x -
           (carriedMainPacket T H base id).amplitude (size base zero) o x) * radial x :=
     packet_event_two_readings T H ref base L strength zero one radial onSite o x
-  rw [linear L strength,linear base zero,linear base one,amount]
-  have affine {V : Type} [AddCommGroup V] [Module ℝ V] (a b t : ℝ) (y : V) :
-      (a + (b-a)*t) • y = a • y + t • (b • y - a • y) := by
-    rw [add_smul, mul_comm (b-a) t, mul_smul, sub_smul]
-  exact affine _ _ _ factor
+  exact (linear L strength).trans
+    ((congrArg (fun c : ℝ => c • factor) amount).trans
+      ((packet_affine_smul _ _ _ factor).trans
+        (congrArg₂ (fun a b : Cov => a + radial x • (b-a))
+          (linear base zero).symm (linear base one).symm)))
 
 end TangentMaterial
 
@@ -885,6 +902,8 @@ def nativeTangentPrices (r : PacketWidth) (R : MainPacket.Event Lab d → ℝ) (
   rTransport := fun _ => r
   rAccel := fun _ => r
 
+set_option diagnostics true in
+set_option maxHeartbeats 900000 in
 private theorem tangent_packet_price_of_lift (w : Window Reg Lab Donor Copy n d N)
     (r : PacketWidth) (R : MainPacket.Event Lab d → ℝ) (L : ℝ) (U : Set (Eu n))
     (opened : IsOpen U) (obs : w.point '' w.observations ⊆ U)
@@ -914,6 +933,8 @@ private theorem tangent_packet_price_of_lift (w : Window Reg Lab Donor Copy n d 
     rw [eq]
     exact packet_linear_price (J := J+1) (r := r) (f := ξ) opened obs A (cov o)
 
+set_option diagnostics true in
+set_option maxHeartbeats 900000 in
 theorem nativeTangentPrices_valid
     (w : Window Reg Lab Donor Copy n d N) (st : State M N) (loc : State (Eu n) N)
     (e : OpenPartialHomeomorph M (Eu n)) (he : e∈IsManifold.maximalAtlas (IM n) ∞ M)
