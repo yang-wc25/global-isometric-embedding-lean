@@ -93,6 +93,7 @@ private theorem read_three_tensor_dist {X Y : Type*}
   simp only [dist_eq_norm]
   exact (norm_add_le _ _).trans (add_le_add (norm_add_le _ _) le_rfl)
 
+set_option maxHeartbeats 5000000 in
 /-- Pay the complete shape and stress derivative discrepancy by the
 three actual material summands. The constant is the norm of the fixed
 registered stress and target reading in those same operator norms. -/
